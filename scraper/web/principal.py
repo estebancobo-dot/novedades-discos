@@ -19,12 +19,22 @@ from .fama import compartir_fama_artista, cortes_fama, fama, interes, senales_fa
 from .entidades import escribir_entidades
 from .feeds import _ics, _rss
 from .fichas import _fichas_por_disco, _paginas_disco
+from .niveles import ids_con, normalizar
 from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
 from .portadas import _portadas, compactar, compactar_portada, hosts_imagen, portada_permitida
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, regenerar_previa
 from .resenas import cita, es_destacado, etiquetas_visibles, listas_por_medio, medios_filtro, nombre_publico, nota_10, nota_agregada_disco, puestos_del_anio, puntuacion, resumen
 
+
+def _hay_variantes(indice) -> bool:
+    """True si casi todas las copias propias de portada tienen ya su variante pequeña en disco (si no, la web pediría 404)."""
+    from .portadas import LADO_PEQUENO, ruta_variante, comun
+    propias = [d.get("portada") for d in indice if isinstance(d, dict) and str(d.get("portada") or "").startswith("img/p/")]
+    if not propias:
+        return False
+    hay = sum(os.path.exists(comun.ruta("site/" + ruta_variante(u, LADO_PEQUENO))) for u in propias)
+    return hay >= 0.95 * len(propias)
 
 def main():
     if "--previa" in sys.argv:
@@ -175,8 +185,10 @@ def main():
     artistas_discos = json.load(open(p_ad, encoding="utf-8")) if os.path.exists(p_ad) else None      # N9.103-5.6: sin el fichero, páginas como hasta ahora
     _paginas_artista(base, discos, salida, artistas, parecidos, fama_art, indice, artistas_discos,
                      float(((cfg_web.get("artistas_colaboraciones") or {}).get("confianza_min", 0.7))))
+    niv = normalizar(cfg_web.get("niveles"))          # N9.327: qué se publica de cada disco según su antigüedad (por defecto, todo)
+    hoy_n = dt.date.fromisoformat(actualizado)
     _fichas_por_disco(base, salida, indice, fichas, int((cfg_web.get("ficha_relacionados") or {}).get("parecidos", 6)),
-                      int((cfg_web.get("ficha_relacionados") or {}).get("mismo_artista", 20)))
+                      int((cfg_web.get("ficha_relacionados") or {}).get("mismo_artista", 20)), ids_con(salida, hoy_n, niv, "ficha_json"))
     dir_fichas = _carpeta_nueva(base, "data/fichas")
     for mes, dets in fichas.items():
         with open(os.path.join(dir_fichas, f"{mes}.json"), "w", encoding="utf-8") as f:
@@ -207,6 +219,7 @@ def main():
                    **({"medios": medios} if medios else {}),
                    "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20}, "puesto_en_detalle": True,
                    "resenas_visibles": int(cfg_web.get("resenas_visibles", 6)),
+                   "variantes_propias": _hay_variantes(indice),     # N9.466b: la web pide las miniaturas de 200 px solo si ya existen
                    **({"hosts_imagen": hosts_img} if hosts_img else {}),          # N9.102-4.2: la web también cierra los hosts de portada
                    "fama_cortes": cortes_fama(famas, niveles),
                    "discos": indice}, f,
@@ -252,7 +265,8 @@ def main():
     _versionar_shell(base)
     _rss(base, salida, familias, nombres_sub, actualizado, (cfg_web.get("rss") or {}).get("max_ficheros", 40), (cfg_web.get("rss") or {}).get("subgeneros_min_discos", 0))
     _ics(base, salida, familias, actualizado)
-    n_pag = _paginas_disco(base, salida, idiomas[0])
+    con_d = ids_con(salida, hoy_n, niv, "pagina_d")
+    n_pag = _paginas_disco(base, [d for d in salida if d["id"] in con_d], idiomas[0])
     for tipo, r in escribir_entidades(base).items():          # N9.325: entidades de data/entidades.yaml con registros en el almacén (hoy ninguna)
         print(f"{tipo}: {r['paginas']} páginas" + (f" · FUERA DE PRESUPUESTO: {', '.join(r['excedidas'])}" if r['excedidas'] else ""))
     _intercambiar_carpetas(base)

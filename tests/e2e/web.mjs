@@ -66,6 +66,19 @@ const ordenar = (p, o) => enFiltros(p, () => p.selectOption('#orden', o));
 const vista = (p, v) => enFiltros(p, () => p.click(v));
 const seccion = async (p, s) => { await p.click(`#secciones [data-destino="${s}"]`); await p.waitForTimeout(300); };
 const navegador = await chromium.launch();
+// 21-dic: ninguna prueba depende de la red de fuera. Las portadas remotas (Deezer, Cover Art Archive) que aún no tienen copia propia dejaban
+// `goto(networkidle/load)` esperando hasta el límite de 30 s en GitHub. Todo contexto nuevo sirve una imagen mínima a las imágenes externas y
+// corta lo demás; las pruebas que ya ponían su propia ruta siguen mandando (la última ruta registrada tiene prioridad).
+{
+  const PNG_FUERA = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkaPhfDwAEhQHNwUYG6wAAAABJRU5ErkJggg==', 'base64');
+  const nuevo = navegador.newContext.bind(navegador);
+  navegador.newContext = async (...a) => {
+    const c = await nuevo(...a);
+    await c.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, r => r.request().resourceType() === 'image'
+      ? r.fulfill({ status: 200, contentType: 'image/png', body: PNG_FUERA }) : r.abort());
+    return c;
+  };
+}
 if (corre('A')) {
 for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['escritorio', { viewport: { width: 1280, height: 900 } }]]) {
   console.log(`— ${nombre}`);
@@ -1491,6 +1504,7 @@ async function estable(p, medir) {
   await p.selectOption('#fServicio', 'tidal');
   await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
   const guardado = await p.evaluate(() => localStorage.getItem('nd:servicio'));
+  await p.waitForFunction(() => document.querySelector('#ficha')?.open, null, { timeout: 3000 }).catch(() => {});   // la ficha de la URL se abre tras el pintado: no pulsar la tarjeta mientras tanto
   if (!(await p.evaluate(() => document.querySelector('#ficha').open))) await p.locator('.tarjeta').first().click();
   await p.waitForSelector('#fServicio', { timeout: 15000 });
   const sel = await p.evaluate(() => document.querySelector('#fServicio').value);
@@ -1620,6 +1634,8 @@ async function estable(p, medir) {
   const ms = await p.evaluate(async () => { const t0 = performance.now(); const antes = document.querySelector('#ficha .f-titulo').textContent;
     document.querySelector('#fSiguiente').click();
     await new Promise(r => { const iv = setInterval(() => { const n = document.querySelector('#ficha .f-titulo')?.textContent; if (n && n !== antes) { clearInterval(iv); r(); } }, 10); setTimeout(() => { clearInterval(iv); r(); }, 5000); });
+    // 21-dic: «con su portada» = hasta que la imagen termina de cargar (antes se miraba el primer instante y una imagen en vuelo contaba como fallo)
+    await new Promise(r => { const iv = setInterval(() => { const b = document.querySelector('#ficha .f-portada img.base, #ficha .f-portada img'); if (!b || b.complete || !b.src || performance.now() - t0 > 600) { clearInterval(iv); r(); } }, 5); });
     const base = document.querySelector('#ficha .f-portada img.base, #ficha .f-portada img'); const nuevo = POR_ID[document.querySelector('#ficha').dataset.id]; return { ms: Math.round(performance.now() - t0), img: base ? (base.complete || !base.src) : !(nuevo && nuevo.portada) }; });
   comprobar(ms.ms <= 600 && ms.img, `pasar al disco siguiente: ${ms.ms} ms hasta ver el nuevo disco con su portada (máximo 600)`, 'X53');
   await ctx.close();
@@ -3284,6 +3300,46 @@ if (corre('B')) {
     estado.destacados = true; irSeccion('mejor'); await esp(); o.mejor = estado.destacados + '|' + /dest=1/.test(location.search);
     estado.destacados = true; irSeccion('mia'); await esp(); o.mia = estado.destacados + '|' + /dest=1/.test(location.search); return o; });
   comprobar(r.ini === true && [r.rango, r.prox, r.mejor, r.mia].every(x => x === 'false|false'), `N9.116: «Destacados» se apaga al elegir un rango y al pasar a Próximos, Lo mejor o Mi música (${JSON.stringify(r)})`, 'X273');
+  await ctx.close();
+}
+// N9.471 (X280–X285, docs/referencias/ux/accesibilidad.md D1, D4, D5, D7, D11, D13, D15): accesibilidad rápida
+if (corre('B')) {
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoN9(p);
+  // X280 (D1): «Saltar al contenido» es lo primero que se enfoca, se ve al enfocarlo y lleva al contenido
+  await p.evaluate(() => { document.activeElement?.blur?.(); window.scrollTo(0, 0); });
+  await p.keyboard.press('Tab');
+  const sk = await p.evaluate(() => { const a = document.activeElement; const r = a.getBoundingClientRect(); return { clase: a.className, href: a.getAttribute('href'), visible: r.top >= 0 && r.width > 40 && r.height > 20 }; });
+  await p.keyboard.press('Enter'); await p.waitForTimeout(100);
+  const sk2 = await p.evaluate(() => ({ hash: location.hash, foco: document.activeElement?.id }));
+  comprobar(sk.clase === 'saltar' && sk.href === '#contenido' && sk.visible && sk2.foco === 'contenido', `N9.471 (D1): el primer Tab enfoca «Saltar al contenido» (${sk.clase}), se ve (${sk.visible}) y lleva a #contenido (${sk2.foco})`, 'X280');
+  // X281 (D4): al cambiar de sección cambia el título de la pestaña y el foco va al encabezado (o al contenido), no se queda en el botón
+  const antes = await p.title();
+  await p.click('#secciones [data-destino="mejor"]'); await p.waitForTimeout(500);
+  const sec = await p.evaluate(() => ({ titulo: document.title, dentro: !!document.activeElement?.closest('#contenido') || document.activeElement?.id === 'contenido', tag: document.activeElement?.tagName }));
+  comprobar(sec.titulo !== antes && /Lo mejor/.test(sec.titulo) && sec.dentro, `N9.471 (D4): al ir a «Lo mejor» el título pasa de «${antes}» a «${sec.titulo}» y el foco queda dentro del contenido (${sec.tag})`, 'X281');
+  // X282 (D5): escribir en el buscador anuncia «N sugerencias» en #vivo
+  await seccion(p, 'novedades');
+  const nom = await p.evaluate(() => DATOS.discos[0].artista.slice(0, 4));
+  await p.fill('#q', nom); await p.waitForTimeout(500);
+  const viv = await p.evaluate(() => ({ texto: document.querySelector('#vivo').textContent, ops: document.querySelectorAll('#sugerencias [role=option]').length, vivos: document.querySelectorAll('[aria-live]').length }));
+  comprobar(viv.ops > 0 && /sugerencia/i.test(viv.texto) && viv.texto.includes(String(viv.ops)), `N9.471 (D5): con ${viv.ops} sugerencias, #vivo dice «${viv.texto}» (un solo aviso: ${viv.vivos} regiones aria-live)`, 'X282');
+  // X283 (D7, D11): títulos y artistas llevan lang="en"; la reseña tiene <cite> y el enlace nombre propio con el medio
+  await p.fill('#q', ''); await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+  const idr = await p.evaluate(() => (DATOS.discos.find(d => d.n_resenas > 0) || {}).id);
+  await p.evaluate(i => abrirFicha(i), idr); await p.waitForSelector('#ficha .resena-tarjeta', { timeout: 20000 }).catch(() => {});
+  const en = await p.evaluate(() => ({ tit: document.querySelector('.tarjeta .t-titulo')?.lang, art: document.querySelector('.tarjeta .t-artista')?.lang, fich: document.querySelector('#ficha .f-titulo')?.lang,
+    cite: document.querySelectorAll('#ficha .resena-tarjeta cite.medio').length, etiq: [...document.querySelectorAll('#ficha .resena-tarjeta a[aria-label]')].filter(a => /·/.test(a.getAttribute('aria-label'))).length,
+    titulo: document.title }));
+  comprobar(en.tit === 'en' && en.art === 'en' && en.fich === 'en' && en.cite > 0 && en.etiq > 0, `N9.471 (D7, D11): lang="en" en tarjeta (${en.tit}/${en.art}) y ficha (${en.fich}); ${en.cite} <cite> y ${en.etiq} enlaces con el medio en su nombre`, 'X283');
+  comprobar(/·/.test(en.titulo) && en.titulo.split(' · ').length >= 3, `N9.471 (D4): con la ficha abierta el título de la pestaña lleva disco y artista («${en.titulo}»)`, 'X281');
+  await p.evaluate(() => cerrarFicha()); await p.waitForTimeout(500);
+  // X284 (D13): frase de privacidad en el pie
+  const pie = await p.evaluate(() => document.querySelector('.pie .pie-privacidad')?.textContent || '');
+  comprobar(/cookies/i.test(pie) && /dispositivo/i.test(pie), `N9.471 (D13): el pie dice «${pie}»`, 'X284');
+  // X285 (D15): un estado vacío explica qué pasa y ofrece una acción
+  await p.fill('#q', 'zzqxjwv'); await p.keyboard.press('Enter'); await p.waitForTimeout(900);
+  const vac = await p.evaluate(() => ({ txt: document.querySelector('.vacio-caja')?.textContent || '', accion: !!document.querySelector('.vacio-caja .vacio-salida') }));
+  comprobar(/Nada para/.test(vac.txt) && /todos los años/.test(vac.txt) && vac.accion, `N9.471 (D15): búsqueda sin resultados explica y ofrece acción («${vac.txt.trim().slice(0, 90)}»)`, 'X285');
   await ctx.close();
 }
 await navegador.close();

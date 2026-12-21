@@ -26,7 +26,7 @@
   "estado.ver_novedades": "Ver novedades",
   "estado.nada_para": "Nada para «{q}».",
   "busqueda.todos_los_anios": "Se busca en todos los años, no solo en los recientes.",
-  "estado.sin_resultados": "No hay discos con estos filtros.",
+  "estado.sin_resultados": "No hay discos con estos filtros. Prueba con menos filtros o con otro periodo.",
   "panel.cerrar": "Cerrar filtros",
   "panel.fechas": "Fechas",
   "panel.desde": "Desde",
@@ -240,6 +240,12 @@
   "ficha.siguiente": "Disco siguiente",
   "ficha.ver_todas_resenas": "Ver las {n} reseñas",
   "sug.titulo": "Sugerencias",
+  "sug.n": {
+    "one": "{n} sugerencia",
+    "other": "{n} sugerencias"
+  },
+  "pie.privacidad": "Sin cookies ni seguimiento: tu lista y tus ajustes se guardan solo en este dispositivo.",
+  "nav.saltar": "Saltar al contenido",
   "sug.artista": "Artista",
   "sug.disco": "Disco",
   "panel.buscar_sub": "Buscar subgénero",
