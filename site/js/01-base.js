@@ -21,7 +21,7 @@ const estado = { familia: "todas", subs: new Set(), desde: "", hasta: "", sello:
 
 // ------------------------------------------------------------ almacenamiento local (sin cuentas)
 // N9.102-4.3 (W3): vistas que se conservan al cambiar de sección o de artista (ver «ponerHTML»); «ver» sube cada vez que cambia algo que ellas pintan (lo guardado, los datos)
-const VISTAS = { ver: 0, nuevos: [], actual: null, pendiente: null, espera: false, parcial: false, guardadas: new Map(), MAX: 4 };
+const VISTAS = { ver: 0, nuevos: [], actual: null, pendiente: null, espera: false, parcial: false, guardadas: new Map(), MAX: 4, yPrevio: null, volverY: null };
 const local = {
   get(k, d) { try { const v = localStorage.getItem("nd:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { VISTAS.ver++; try { localStorage.setItem("nd:" + k, JSON.stringify(v)); } catch (e) { /* modo privado */ } },
@@ -81,7 +81,7 @@ function irArtista(nombre) {
     orden: "fecha", tandas: 1, artista: nombre, notaMin: 0, conResenas: false, misArtistas: false,
     discoTipo: "todos", discoOrden: "nuevo", discoQ: "", discografiaEntera: "" });
   FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
-  conTransicion(() => { actualizar(); window.scrollTo({ top: 0 }); });
+  conTransicion(() => { VISTAS.yPrevio = scrollY; VISTAS.volverY = null; actualizar(); window.scrollTo({ top: VISTAS.volverY ?? 0 }); });   // N9.102-4.3: actualizar() puede pintar después (datos por años): la pantalla que se guarda recuerda el scroll de antes de subir
 }
 // ------------------------------------------------------------ W9: secciones y páginas (docs/ux-navegacion.md)
 // Novedades · Lo mejor · Próximos · Mi música, en una barra siempre a la vista (X1); cada cambio de sección o de
@@ -98,7 +98,7 @@ function irSeccion(s) {
   else if (s === "proximos") estado.orden = "calendario";
   else if (estado.orden === "mejor" || estado.orden === "calendario") estado.orden = "fecha";
   if (s === "novedades" && !estado.desde) estado.desde = restarMeses(HOY, 5);
-  conTransicion(() => { actualizar(); window.scrollTo({ top: 0 }); });
+  conTransicion(() => { VISTAS.yPrevio = scrollY; VISTAS.volverY = null; actualizar(); window.scrollTo({ top: VISTAS.volverY ?? 0 }); });   // N9.102-4.3: actualizar() puede pintar después (datos por años): la pantalla que se guarda recuerda el scroll de antes de subir
 }
 function pintarSecciones() {
   const s = seccionActual();

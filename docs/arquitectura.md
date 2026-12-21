@@ -3465,6 +3465,89 @@ Reparto de la fase de MusicBrainz de #101 (237 min = 14.220 s): consultas 5.930 
 **Pendiente (no hecho).** (a) El índice del volcado necesita un workflow que baje el `release-group.tar.xz` (~1 GB) y lo convierta; el código y las pruebas están, no el workflow ni el fichero. (b) **A12 «JSONL.gz» no está hecha**: solo está hecho el troceado por mes. (c) Persistir `musicbrainz.json` en la caché de Actions además de git no se tocó.
 
 
+## N9.128-M. Dónde se fue el tiempo en las dos ejecuciones del 20-dic-2026 (medido con los registros completos)
+
+Método: registros completos de las dos ejecuciones de la carga incremental del 20-dic (la 1.ª de 12:46 a 18:10 solo hizo `recoger` parcial; la 2.ª de 18:10 a 23:34 hizo `recoger`, `enriquecer`, `criticas`, `busqueda_inversa`, `clasificar`, `mapear`, `clasificar_2` y `artistas` parcial; las dos pararon a los 320 min con código 75), más `data/estado_pipeline.json` (rama `datos`, contadores de la 2.ª ejecución) y `data/metricas_carga.json` (la carga completa del 13-dic como comparación). No se lanzó nada. Convención: **intento** = cada petición que sale a la red (cuenta `red`, también los reintentos); **final** = cada consulta lógica (la respuesta con la que se queda el programa, una por `llamadas_reales`).
+
+**Dato clave que el contador no enseña a primera vista.** En `http.py` el estado (200, 404, 5xx) se anota una sola vez por consulta, pero `red` cuenta cada intento. En la fase `recoger` de la 2.ª ejecución: `hallados` 2.859 + `5xx` 406 = **3.265 finales** (coincide con `consultas` del registro), y `red` = **7.819 intentos**. Es decir, 4.554 intentos fueron reintentos de una consulta que ya había fallado (el contador no dice el estado de cada reintento; con `4xx` = 0 y `errores` = 0 casi seguro son 503 de MusicBrainz, pero eso es una **deducción**, no un dato). Con los 406 que se rindieron, **unos 4.960 de 7.819 intentos (63 %) no dieron una respuesta buena**. Además `ms` mide todo `_pedir`: espera del cubo de fichas + red + pausas de reintento, así que los «21,5 s por llamada» son 8 hilos ÷ 0,37 finales/s (ley de Little: 21,5 s = 2,39 intentos × 9 s por intento), **no** la latencia de MusicBrainz.
+
+**1. Tiempo por fase (segundos)**
+
+| Tramo | Ejecución 1 (12:46→18:10, 19.426 s) | Ejecución 2 (18:10→23:34, 19.439 s) |
+|---|---|---|
+| Preparación (checkout, caché 796 MB, pip) | 77 | 97 |
+| Leer ~72 fuentes | **4.964** (83 min; la última, `radar_musicbrainz`; antes `louderthanwar` 13:45 y `psychedelicbaby` 13:47, con crawl-delay; el resto acabó a las 13:06) | ≈ 7 (todas desde `lecturas` guardadas por la ejecución 1) |
+| Emparejar MusicBrainz (+ Bandcamp en paralelo) | **14.235** (hasta la parada; 20.150 de 28.922 menciones) | **8.935** (acaba las 28.922) |
+| `enriquecer` | — | 2.588 |
+| `criticas` / `busqueda_inversa` | — | 16 / 272 |
+| `clasificar` / `mapear` / `clasificar_2` | — | 17 / **926** / 20 |
+| `artistas` (parcial, parada por tiempo) | — | **6.361**: fama y popularidad 66; `parecidos` 2.891; **un paso sin ninguna línea de registro 3.404 (57 min)** con unos 880 intentos a MusicBrainz (`contadores` 8.699 − `recoger` 7.819; ninguna otra fase usó MusicBrainz) |
+| Huecos entre fases | < 10 cada uno | < 10 cada uno |
+| Subidas a git de punto de control (5 de 64-66 MB de `novedades.db` en `recoger`) | sin medir: los huecos de hasta 172 s del registro son el propio emparejado en la cola (una línea cada 50 discos, 3 s por disco), no se pueden atribuir a git | sin medir |
+
+Lo que **no** se puede saber con estos registros: cuántas llamadas hizo `radar_musicbrainz` (el número de la 1.ª ejecución no se guardó; la 2.ª lo leyó de `lecturas`; `por_fuente` del 13-dic le suma todo MusicBrainz), cuánto duró cada subida a git, y qué hizo el paso silencioso de `artistas`.
+
+**2. Por servicio (ejecución 2, `estado_pipeline.json`) y ritmo frente al límite**
+
+| Servicio (fase) | Intentos red | Caché | 304 | Fallos finales | ms por intento (incluye espera) | Ritmo real | Límite configurado (publicado) |
+|---|---|---|---|---|---|---|---|
+| MusicBrainz (`recoger`) | 7.819 (3.265 finales) | 4 | 0 | 406 × 5xx, 0 × 4xx, 0 errores | 8.986 (21.500 por final) | **0,875/s** (intentos), 0,365/s (finales) | 0,909/s (1,1 s; MusicBrainz ≤ 1/s): al **96 %** del tope propio |
+| MusicBrainz (`artistas`, deducido) | ≈ 880 (≈ 282 finales) | — | 0 | 67 × 5xx, 4 errores | ≈ 6.900 | ≈ 0,26/s | 0,909/s |
+| Bandcamp (`recoger`) | 589 | 10 | 0 | 0 (33 «no hay» 404) | 3.681 | 0,066/s | 0,25/s (≤ 1 cada 4 s); la lectura se detuvo en el tope de **600 páginas** (alcanzado antes de las 19:31), no por tiempo |
+| TheAudioDB (`enriquecer`) | 1.099 | 0 | 0 | 0 | 8.705 | 0,42/s | 0,5/s (30/min): 1.099 × 2,0 s = **2.198 s = 85 % de la fase** |
+| Deezer (`enriquecer`) | 5.765 | 3 | 0 | 0 | 558 | 2,2/s | 4/s (publicado: 10/s) |
+| Discogs (`enriquecer`) | 492 | 351 (42 %) | 0 | 0 | 3.357 | 0,19/s | 0,4/s (2,5 s; sin clave) |
+| Wikidata (`mapear`) | 463 | 0 | 0 | 0 | 1.994 | **0,50/s** | 0,5/s (2,0 s): al 100 % |
+| ListenBrainz labs (`artistas`, parecidos) | 2.893 | 0 | 0 | 0 | 1.000 | **1,0/s** | 1,0/s: al 100 % |
+| Búsqueda inversa (8 webs) | 300 | 0 | 0 | 0 | `psychedelicbaby` 20.521 (13 × crawl-delay), `thequietus` 3.675 (72), `bluesblast` 2.008 (131) | 1,1/s en total | cada web a su ritmo; las 3 webs lentas tardan 263-267 s cada una y la fase 272 s: manda la más lenta |
+| **Total (ejecución 2 hasta las 23:32)** | **21.138** | **637 (2,9 %)** | **0** | 475 × 5xx (473 MusicBrainz), 0 × 4xx, 4 errores, 40 × 404 | | | |
+
+Nunca se superó un límite: MusicBrainz arranca como mucho 1 petición cada 1,1 s (cubo de fichas de `http.py`), y no hubo 4xx ni 429 finales. `304` = 0 en las 21.138 peticiones: la caché condicional (ETag) **no se ha podido medir todavía** (hace falta una segunda ejecución diaria seguida con las páginas ya caducadas; N9.106-A5).
+
+**3. Trabajo repetido por caché vacía (primera carga) frente a estado estable**
+
+- Caché global de la ejecución 2: **2,9 %** de aciertos (637 de 21.775 consultas). La carga completa del 13-dic: 4.386 de 45.497 (9,6 %). Una carga así es «primera carga» en casi todo: solo Discogs (42 %), `folking` (47 %) y `getreadytorock` (50 %) reutilizaron algo.
+- MusicBrainz: 4 aciertos de caché en 3.269 consultas de la ejecución 2, aunque la 1.ª había hecho 4.887 finales cuatro horas antes (se restauró la caché de 6,1 GB). En el mismo tramo de discos (los primeros 20.000) la 1.ª hizo 1.550 finales hasta el disco 5.000 y la 2.ª solo 513, o sea que **la 2.ª no repitió casi todo** (los ya emparejados se saltan antes de preguntar), pero sí **1.053 finales (21 % de los 4.887)** en el tramo que la 1.ª ya había recorrido. No se puede separar si eran fallos 5xx que no se guardan o caché perdida.
+- El **índice del volcado de MusicBrainz** no estaba en la ejecución 1 (`Cache not found for input keys: volcado-mb-no-existe, volcado-mb-`) y sí en la 2 (`volcado-mb-20261219-001001`): resolvió **1.262 de 4.531 búsquedas (27,9 %) sin red**. Ahorro medido en la 2: 1.262 × 2,39 intentos × 1,1 s ≈ **55 min**; lo que costó no tenerlo en la 1: (4.887 × 0,279) × 2,65 × 1,1 s ≈ **66 min** (estimado con la misma proporción).
+- Estado estable (no hay registro propio todavía: las ejecuciones incrementales del 19 y 20-dic de `metricas_carga.json` son solo `portadas`/`web`): cada «no encontrado» de MusicBrainz se vuelve a buscar cada 10-20-40 días; con los 7.974 de la caché del 13-dic (dato del texto de N9.81-H, no de estos registros) son ≈ 900 finales al día ≈ 40 min con la proporción actual de reintentos.
+
+**4. Qué fracción de las consultas dio resultado**
+
+| Consulta | Resultado | Fuente del dato |
+|---|---|---|
+| MusicBrainz, respuesta final buena (200) | 2.859 de 3.265 = **87,6 %**; 12,4 % se rindió tras 5 intentos (no se guarda, se vuelve a pedir) | contadores |
+| MusicBrainz, intentos que no fueron una respuesta buena | ≈ **63 %** (deducido) | `red` − finales |
+| MusicBrainz, de las búsquedas, atendidas por el volcado local | 27,9 % | registro de `recoger` |
+| Menciones emparejadas con un disco | 1.087 de 1.956 = 55,6 % | registro |
+| Discos sin subgénero resueltos con etiquetas extra (Deezer, TheAudioDB, Discogs, Tidal, Wikidata: 7.912 consultas) | 2.921 de 8.341 = 35 % | registro |
+| Tidal: el disco existe | 170 de 177 = 96 % | contadores |
+| Popularidad ListenBrainz, discos preguntados con dato | 427 de 5.204 = **8,2 %** | registro |
+| Búsqueda inversa: reseñas nuevas por consulta | 40 de 300 = 13,3 % | registro |
+| `mapear` (Wikidata): etiquetas resueltas / a un subgénero | 270 de 270 / **28 (10 %)**, con 463 llamadas (16,5 llamadas por subgénero ganado; 33 s de pared cada una) | registro |
+| Críticas de Wikipedia | 6 peticiones → 4.719 reseñas nuevas | registro |
+
+«Hallado» en los contadores es solo «HTTP 200»; no dice si la búsqueda encontró algo útil.
+
+**5. Las 5 acciones con más ahorro de tiempo sin tocar ningún límite ni robots**
+
+| # | Acción | Evidencia numérica | Ahorro posible | Tarea |
+|---|---|---|---|---|
+| 1 | **Averiguar por qué el 63 % de los intentos a MusicBrainz no sirven** y ajustar (intervalo 1,1 → 1,6 o 2,2 s, hilos 8 → 3-4, respetar `Retry-After`, repartir los reintentos). El ritmo de intentos ya está al 96 % del tope: **subirlo no es posible**; lo que se pierde es el rendimiento por intento. Primer paso: guardar el estado de **cada intento** y separar espera/red/pausa en `ms` (hoy no se sabe si es limitación por IP compartida de los runners, saturación de la búsqueda Lucene o un fallo nuestro) | 7.819 intentos para 3.265 finales (2,39 por final); 1.ª ejecución ≈ 2,65 (inferido de 14.235 s ÷ 1,1 s ÷ 4.887); intentos no válidos ≈ 4.960 × 1,1 s = **91 min** en la 2.ª y ≈ 148 min en la 1.ª | **0 a ≈ 4 h entre las dos ejecuciones (hasta ≈ 37 % de las 10,8 h)**; si el límite real fuera del servidor, 0 pero con menos reintentos inútiles | **N9.128** (reformular `valida`: el ritmo de intentos ya cumple ≥ 0,8/s; hay que medir finales buenos/s) |
+| 2 | **Tener siempre el índice del volcado de MusicBrainz antes de emparejar** (fallar o esperar si falta) y dejarlo en la caché de Actions con una clave que el `restore-keys` encuentre | 27,9 % de las búsquedas sin red; la 1.ª no lo encontró | 55 min ya ganados en la 2.ª; **≈ 66 min** que perdió la 1.ª; más si se usa el volcado también para «no encontrado» firme | **N9.103-1.11** (+ N9.81-A6 / B-R5) |
+| 3 | **Solapar fases que usan servidores distintos** (hoy cada servidor está parado casi todo el tiempo: MusicBrainz ocupó ≈ 9.570 s de 19.139 s de fases) y sacar `parecidos` (ListenBrainz labs, 2.891 s) y `mapear` (Wikidata, 926 s) a un trabajo paralelo | `enriquecer` no hizo ninguna llamada a MusicBrainz en 2.588 s; `parecidos` y `mapear` no usan MusicBrainz ni Deezer; cada uno va al 100 % de su intervalo, así que solo se acortan en paralelo | ≈ 48 min (parecidos) + 15 min (mapear) por ejecución completa; hasta ≈ 40 min más si TheAudioDB corre durante el emparejado | **N9.81-A9** (pendiente, «hoy sin medir»: estos son los números) |
+| 4 | **Leer solo lo nuevo en las fuentes con crawl-delay y el radar de MusicBrainz**: parar al llegar a lo ya visto en `louderthanwar` (286 páginas) y `psychedelicbaby` (149 páginas, ≈ 20 s cada una), y ventana delta en `radar_musicbrainz` | La lectura de fuentes tardó 83 min: 4 fuentes eran el camino crítico (radar_deezer 13:18, louderthanwar 13:45, psychedelicbaby 13:47, radar_musicbrainz 14:10); las otras 68 acabaron en 19 min | hasta ≈ 23 min quitando solo el radar, ≈ 50 min si además las dos con crawl-delay y `radar_deezer` (N9.81-B-R6) dejan de ser críticas; solo cuando las lecturas hayan caducado (20 h) | **Tarea nueva (no añadida)**: «Lectura incremental con parada en lo ya visto para `louderthanwar`, `psychedelicbaby` y ventana delta de `radar_musicbrainz` (hoy 83 min con las lecturas caducadas)»; valida: tiempo de la fase de fuentes ≤ 30 min en una carga con lecturas de ayer; relacionadas N9.81-F2-18, N9.81-B-R6 |
+| 5 | **`mapear`: no volver a preguntar a Wikidata lo ya preguntado** y medir si compensa; arreglar además la clave `www.theaudiodb.com` de `peticiones.intervalos` (nunca se aplica: `_host` quita el «www.», así que cae en el defecto de 2,0 s) | `mapear` 926 s = 463 llamadas × 2,0 s (100 % del intervalo) para 28 subgéneros (10 % de las etiquetas); quedan 392 pendientes que se volverían a preguntar. TheAudioDB: 85 % de `enriquecer` con el mismo intervalo al límite | ≈ 15 min por ejecución en estado estable (mapear) y 0 en TheAudioDB (su intervalo es el publicado; solo se quita el tope de 1.200/carga si ya no hay deuda) | N9.81-C-T-M6 (coste/beneficio de Wikidata, ahora con dato: 33 s de pared por subgénero), N9.81-C-T-M3 (reintento escalonado), N9.81-B-E2 (TheAudioDB solo a los que hace falta) |
+
+Fuera de la lista porque no ahorran tiempo (o no con certeza): Bandcamp (se para en 600 páginas, en paralelo), `busqueda_inversa` (272 s; la más lenta fija la fase), `criticas`, `clasificar` y las subidas a git (no medidas, pero sin parón visible fuera del emparejado).
+
+**6. Estimaciones (con las suposiciones a la vista)**
+
+*Cuántas ejecuciones de 320 min faltan para cerrar la primera carga.* La 2.ª ejecución dejó hechas hasta `clasificar_2` y la parte de `artistas` con `parecidos`. Falta: el resto de `artistas`, `informe`, `portadas`, `web`, `referencias`, `validar`, `auditoria`. Suposiciones: (a) resto de `artistas` ≤ 60 min (el paso silencioso ya lleva 57 min; en la completa del 13-dic todo `artistas` salvo `parecidos` fue de 2.087 s); si hubiera que rehacerlo entero serían 185 min (11.087 s del 13-dic); (b) `portadas`: 92-170 s en las ejecuciones del 20-dic con caché (4.645 s la primera vez, 13-dic); tomo ≤ 20 min por los discos nuevos; (c) `referencias` 2.016 s (13-dic; sin dato posterior) ≈ 34 min; (d) `web`+`informe`+`validar`+`auditoria` ≈ 1 min. Total ≈ 115 min (≤ 240 min en el peor caso de (a)), con 320 de tope: **falta 1 ejecución** (la diaria de las 04:47 UTC «reanudar»); **2 solo si** los 503 de MusicBrainz o `referencias` se comportan peor que el 13-dic. No hay dato posterior a `artistas` en los registros.
+
+*Cuánto durará una incremental en estado estable* (**no medida**: no hay ninguna incremental con `recoger` en `metricas_carga.json`; estimación por piezas): preparación 2 min; fuentes 30-83 min (83 si las lecturas caducan cada día, 20 h); emparejado MusicBrainz ≈ 30-45 min (≈ 900 reintentos de «no encontrado» + discos nuevos ≈ 26 netos al día, 17.908 → 18.091 en una semana, con 2,39 intentos por final y 28 % del volcado); `enriquecer` 5-45 min (TheAudioDB tiene tope de 1.200/carga = 40 min mientras haya deuda); `criticas`+`busqueda_inversa`+`clasificar` ≈ 6 min; `mapear` 0-15 min (hasta vaciar los 392 pendientes); `artistas` ≈ 5-20 min (`parecidos` 90 días ≈ 131 artistas/día ≈ 2 min; el paso silencioso es la incógnita); `portadas`+`web` ≈ 3-4 min; `referencias` incierto (34 min el 13-dic). **Hoy: entre 1,3 y 3,5 h (central ≈ 2,5 h); con las acciones 1-4: ≈ 1-1,5 h.** En ningún caso se acerca a los 320 min mientras las cachés estén llenas; la primera carga es la que se parte en varias ejecuciones.
+
+**7. Medidas que faltan (para que la próxima vez no haya que deducir).** (1) Estado de cada intento (503/429/red) y `ms` separado en espera de ficha / red / pausa de reintento, por servidor (`http.py`; N9.103-1.1). (2) `metricas_carga.json` no tiene todavía las dos ejecuciones del 20-dic (quedan «parciales») y `por_fuente` mezcla emparejado y radar bajo `radar_musicbrainz`. (3) Líneas de avance en el paso de `artistas` posterior a `parecidos`. (4) El contador de la 1.ª ejecución se pierde al reanudar.
+
 ---
 
 ## N9.102-1 Auditoría y rediseño: recogida (13-dic-2026)
