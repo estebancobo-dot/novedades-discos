@@ -889,7 +889,7 @@ requisitos:
   texto: Validación automática del procesamiento
   origen: docs/requisitos.md
   capa: procesos
-  comprobaciones: [descartes_con_resenas, descartes_revisados_sin_publicar]
+  comprobaciones: [descartes_con_resenas, descartes_revisados_sin_publicar, registros_danados]
 - id: P5
   texto: Estudio del estado del arte repetible
   origen: docs/requisitos.md

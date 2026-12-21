@@ -312,7 +312,7 @@ def main(args: list[str] | None = None) -> int:
     if reabiertas:
         print(f"Reintento escalonado: {reabiertas} «ninguno» de Wikidata con respuesta vieja vuelven a pendiente")
     pend = sorted((k for k, v in mapeo.items() if v["subgenero"] == "pendiente"),
-                  key=lambda k: -int(mapeo[k].get("veces") or 0))[:maximo]
+                  key=lambda k: -int(mapeo[k].get("veces") or 0))   # N9.306: el tope --max solo limita Wikidata (las reglas son gratis)
     # 0) Regla sin coste: sin ninguna palabra de género → "ninguno" (nombres, títulos, sellos, lugares).
     #    Revisada a mano en una muestra (28-nov-2026): 3202 de 3776 etiquetas, sin errores en la muestra.
     reglas = cargar_yaml(config["rutas"]["taxonomia"]).get("reglas") or {}
@@ -356,21 +356,27 @@ def main(args: list[str] | None = None) -> int:
     pend = [k for k in pend if mapeo[k]["subgenero"] == "pendiente"]
     # 1) Wikidata para lo que quede
     wd = Wikidata(Navegador(config, RAIZ))
-    hechas = sin_respuesta = con_sub = 0
-    for k in pend:
-        r = resolver(mapeo[k]["etiqueta"], wd, tax)
+    hechas = sin_respuesta = con_sub = seguidas = 0
+    for k in pend[:maximo]:
+        try:
+            r = resolver(mapeo[k]["etiqueta"], wd, tax)
+        except Exception as e:       # N9.306: un fallo imprevisto con una etiqueta (también robots) no para la carga: se queda pendiente
+            print(f"  aviso: «{mapeo[k]['etiqueta']}» no se pudo resolver ({type(e).__name__}: {e}); sigue pendiente")
+            r = None
         if r is None:
             sin_respuesta += 1
-            if sin_respuesta >= 5 and hechas == 0:
-                break                 # Wikidata no responde: se deja para la próxima vez
+            seguidas += 1
+            if seguidas >= 5:
+                break                 # Wikidata no responde (5 seguidas): se deja para la próxima vez
             continue
+        seguidas = 0
         sub, nota = r
         mapeo[k].update({"subgenero": sub, "origen": "wikidata", "fecha": hoy, "nota": nota})
         hechas += 1
         con_sub += sub != "ninguno"
         if hechas % 50 == 0:
             guardar_mapeo(p, mapeo)
-            print(f"  {hechas}/{len(pend)} etiquetas", flush=True)
+            print(f"  {hechas}/{min(len(pend), maximo)} etiquetas", flush=True)
     completar_mapeo(mapeo, tax)          # tipo / familia / confianza de lo recién resuelto
     guardar_mapeo(p, mapeo)
     quedan = sum(1 for v in mapeo.values() if v["subgenero"] == "pendiente")
