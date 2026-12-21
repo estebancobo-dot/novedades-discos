@@ -528,7 +528,7 @@ def fase_enriquecer(c):
                 if mb:
                     lat = mb.seg_en_get / max(1, mb.llamadas_reales)
                     log(f"  MusicBrainz {n}/{len(discos)} · consultas {mb.consultas} (red {mb.llamadas_reales}, caché {mb.desde_cache}, "
-                        f"volcado {mb.desde_local}) · {lat:.1f} s por llamada con {hilos} hilos · Bandcamp {bc.abiertas if bc else 0} páginas")
+                        f"volcado {mb.desde_local}, ya guardados {getattr(mb, 'reutilizados', 0)}) · {lat:.1f} s por llamada con {hilos} hilos · Bandcamp {bc.abiertas if bc else 0} páginas")
                 else:
                     log(f"  MusicBrainz {n}/{len(discos)} · consultas 0")
                 # guardar 26 MB cada 50 discos (0,6 s entre guardados cuando todo viene de caché) era trabajo inútil: cada 2 min
