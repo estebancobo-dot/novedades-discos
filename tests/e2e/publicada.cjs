@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const U = (process.argv[2] || 'https://estebancobo-dot.github.io/novedades-discos/').replace(/\/?$/, '/');
 let fallos = 0;
 const di = (id, ok, t) => { if (!ok) fallos++; console.log(`${ok ? '✓' : '✗'} ${id}: ${t}`); };
-const MAX = { cls: 0.01, lcpRecarga: 600, primerScrollKB: 100, fichaKB: 150, tareaLarga: 200, artistaKB: 260, hover: 150, loMejorKB: 40, letra: 13, control: 24 };
+const MAX = { cls: 0.01, lcpRecarga: 600, primerScrollKB: 100, fichaKB: 150, tareaLarga: 200, artistaKB: 260, hover: 150, loMejorKB: 40, buscarKB: 150, letra: 13, control: 24 };
 
 // sin service worker salvo en la recarga: con él las respuestas salen de su caché con tamaño 0 y los topes de KB no medirían nada
 async function abrir(b, movil = true, sw = false) {
@@ -64,6 +64,12 @@ const PARTES = {
     const antes = await p.evaluate(() => scrollY); p.datos.length = 0;
     await p.evaluate(() => [...document.querySelectorAll('nav button, nav a')].find(x => /Lo mejor/.test(x.textContent)).click()); await p.waitForTimeout(2500);
     di('N9.102-4.9', kb(p) <= MAX.loMejorKB, `«Lo mejor» pide ${kb(p)} KB`);
+    // N9.483 y N9.102-4.9: buscar encuentra lo de hace años y no baja los años enteros
+    const p2 = await abrir(b); await lista(p2); await p2.waitForTimeout(2500); p2.datos.length = 0;
+    await p2.fill('#q', 'wilco'); await p2.waitForSelector('#contenido .tarjeta', { timeout: 15000 }).catch(() => {}); await p2.waitForTimeout(1500);
+    const nw = await p2.locator('#contenido .tarjeta').count();
+    di('N9.483', nw > 0, `buscar «wilco» encuentra ${nw} discos`); di('N9.102-4.9 (buscar)', kb(p2) <= MAX.buscarKB, `buscar pide ${kb(p2)} KB ${p2.datos.map(r => r.u.split('/').pop()).join(', ')}`);
+    await p2.context().close();
     await p.goBack(); await p.waitForTimeout(1500);
     const ahora = await p.evaluate(() => scrollY);
     di('N9.102-4.3', antes > 0 && Math.abs(ahora - antes) < 60, `al volver, la lista sigue donde estaba (${antes} → ${ahora})`);
@@ -115,7 +121,10 @@ const PARTES = {
     p.datos.length = 0; await p.goto(`${U}?artista=Zzzz%20Nadie%20Existe`); await p.waitForSelector('[data-seccion="artista-no-encontrado"]', { timeout: 25000 });
     di('N9.96', kb(p) <= MAX.artistaKB, `un artista que no existe pide ${kb(p)} KB`);
     // N9.478: nadie con identificador de MusicBrainz sale como desconocido
-    const pend = []; for (const x of ind.slice(0, 40)) { const r = await p.request.get(`${U}data/artistas/${x.k}.json`); if (r.ok() && (await r.json()).artistas.some(a => a.pendiente)) { pend.push(x.n); break; } }
+    const pend = [], paso = Math.max(1, Math.floor(ind.length / 200)), muestra = ind.filter((_, i) => i % paso === 0);       // repartidos por todo el índice, de 20 en 20, hasta dar con uno
+    for (let i = 0; i < muestra.length && !pend.length; i += 20) await Promise.all(muestra.slice(i, i + 20).map(async x => {
+      const r = await p.request.get(`${U}data/artistas/${x.k}.json`); if (r.ok() && (await r.json()).artistas.some(a => a.pendiente)) pend.push(x.n); }));
+    if (!pend.length) console.log(`– N9.478: sin comprobar, ningún artista sin ficha recogida entre ${muestra.length} mirados`);
     if (pend.length) { await p.goto(`${U}?artista=${encodeURIComponent(pend[0])}`); await p.waitForSelector('#aCompartir'); await p.waitForTimeout(2500);
       di('N9.478', await p.evaluate(() => !document.querySelector('.a-sin-mb') && !!document.querySelector('[data-seccion=a-sin-disc]')), `«${pend[0]}», sin ficha recogida: el aviso es cierto`); }
     await p.context().close();

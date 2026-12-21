@@ -14,6 +14,7 @@ from ..consolidar import publicables
 from ..portadas import ventana_desde
 from . import comun
 from .artistas import _paginas_artista
+from .buscar import ficheros_buscar
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo, trozo_ficha
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
 from .fama import compartir_fama_artista, cortes_fama, fama, interes, senales_fama
@@ -212,6 +213,7 @@ def main():
     for mes, dets in fichas.items():
         with open(os.path.join(dir_fichas, f"{mes}.json"), "w", encoding="utf-8") as f:
             json.dump(dets, f, ensure_ascii=False, separators=(",", ":"))
+    buscador = ficheros_buscar(base, indice, cfg_web.get("buscar"))
     ficheros_top(base, indice, familias, [a for a, i in mejores.items() if i["tipo"] == "discos"], int((cfg_web.get("ranking_max") or {}).get("anio") or 100))
     # "Lo mejor" de años solo con listas de fin de año: en su propio archivo, que la web pide al abrirlo (U6)
     dir_mejores = os.path.join(base, "data/mejores")
@@ -237,7 +239,7 @@ def main():
                    "imprescindible": cfg_web.get("imprescindible") or {"nota": 8.0, "resenas": 3},
                    "under_radar": cfg_web.get("under_radar") or {"resenas": 2, "fama_max": 31, "max": 8},
                    **({"medios": medios} if medios else {}),
-                   "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20}, "puesto_en_detalle": True, "top_por_anio": True,
+                   "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20}, "puesto_en_detalle": True, "top_por_anio": True, "buscar": buscador,
                    "resenas_visibles": int(cfg_web.get("resenas_visibles", 6)),
                    "variantes_propias": _hay_variantes(indice),     # N9.466b: la web pide las miniaturas de 200 px solo si ya existen
                    **({"hosts_imagen": hosts_img} if hosts_img else {}),          # N9.102-4.2: la web también cierra los hosts de portada
