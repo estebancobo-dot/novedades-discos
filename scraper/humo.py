@@ -295,6 +295,26 @@ def comprobar_codigo(config: dict, sha: str | None, raiz: str = RAIZ) -> list[st
     return problemas
 
 
+def humo_vigente(resumen: dict | None, sha: str | None, ahora: dt.datetime, horas: float = 24) -> tuple[bool, str]:
+    """N9.317: ¿vale la última prueba de humo para lanzar una carga larga? Tiene que haber salido bien, con el MISMO SHA de código que
+    se va a cargar y hace menos de `horas` (config `humo.vigencia_horas`). Devuelve (vale, motivo)."""
+    if not resumen:
+        return False, "no hay prueba de humo guardada"
+    if not resumen.get("ok"):
+        return False, "la última prueba de humo falló"
+    if not sha or resumen.get("codigo_sha") != sha:
+        return False, "la prueba de humo se hizo con otro código (SHA distinto)"
+    try:
+        fin = dt.datetime.fromisoformat(str(resumen.get("fin")).replace("Z", "+00:00"))
+    except ValueError:
+        return False, "la prueba de humo no trae fecha"
+    if fin.tzinfo is None:
+        fin = fin.replace(tzinfo=dt.timezone.utc)
+    if (ahora - fin).total_seconds() > horas * 3600:
+        return False, f"la prueba de humo tiene más de {horas:g} h"
+    return True, "ok"
+
+
 # ----------------------------------------------------------------------------------------------- ejecución
 def ejecutar(args: list[str]) -> int:
     from . import pipeline as P
@@ -315,7 +335,7 @@ def ejecutar(args: list[str]) -> int:
     hoy = dt.date.today()
     t_ini = time.time()
     carpeta_m = None
-    res = {"modo": "humo", "inicio": P.ahora(), "ok": False, "max_minutos": h.get("max_minutos", 25), "fases": [], "problemas": [], "avisos": []}
+    res = {"modo": "humo", "inicio": P.ahora(), "codigo_sha": sha, "ok": False, "max_minutos": h.get("max_minutos", 25), "fases": [], "problemas": [], "avisos": []}
     try:
         sup = Superposicion()
         sup.__enter__()

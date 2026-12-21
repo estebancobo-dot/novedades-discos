@@ -28,6 +28,62 @@ def _json(p, defecto=None):
         return json.load(f)
 
 
+# ------------------------------------------------------------ tiempo medido por fase (N9.317)
+def registrar_unidades(fase: dict, hechas: int, total: int, t: float, maximo: int = 60) -> dict:
+    """Apunta en la fase cuántas unidades (artistas, discos, fuentes…) lleva hechas y cuántas son en total, con la hora `t` (segundos).
+    Se guardan las últimas `maximo` muestras: bastan para el ritmo reciente."""
+    u = fase.setdefault("unidades", {"muestras": []})
+    u["hechas"], u["total"] = int(hechas), int(total)
+    u["muestras"] = (u["muestras"] + [[round(float(t), 1), int(hechas)]])[-maximo:]
+    return u
+
+
+def ritmo_reciente(muestras: list, ventana_seg: float = 1200.0) -> float | None:
+    """Unidades por segundo en los últimos `ventana_seg` (no la media de toda la fase: un ritmo que cambia de 59 a 9 min por 1.000
+    daría una estimación absurda con la media). None si no hay dos muestras con avance."""
+    if len(muestras) < 2:
+        return None
+    t1, h1 = muestras[-1]
+    antes = [m for m in muestras if t1 - m[0] <= ventana_seg] or muestras[-2:]
+    t0, h0 = antes[0] if len(antes) >= 2 else muestras[-2]
+    if t1 <= t0 or h1 <= h0:
+        return None
+    return (h1 - h0) / (t1 - t0)
+
+
+def estimar_restante(muestras: list, total: int, ventana_seg: float = 1200.0) -> float | None:
+    """Segundos que faltan para acabar la fase con el ritmo reciente; None si aún no se puede saber."""
+    r = ritmo_reciente(muestras, ventana_seg)
+    return None if not r else max(0.0, (total - muestras[-1][1]) / r)
+
+
+def estimado_inicial(ejecuciones: list, fase: str) -> float | None:
+    """Segundos que tardó esta fase la última vez que acabó bien en el histórico (data/metricas_carga.json): el estimado al empezar."""
+    for e in reversed(ejecuciones or []):
+        f = (e.get("fases") or {}).get(fase) or {}
+        if f.get("estado") == "hecha" and f.get("segundos"):
+            return float(f["segundos"])
+    return None
+
+
+def desviacion_pct(estimado: float | None, real: float | None) -> float | None:
+    """Cuánto se equivocó el estimado respecto a lo real (en %; positivo = tardó más de lo estimado)."""
+    return None if not estimado or real is None else round(100 * (real - estimado) / estimado, 1)
+
+
+def resumen_fases_md(estado: dict) -> str:
+    """Tabla para GITHUB_STEP_SUMMARY: por fase, segundos, unidades, ritmo (minutos por 1.000) y estimado frente a real."""
+    L = ["### Tiempo medido por fase", "", "| Fase | Estado | Segundos | Unidades | Min por 1.000 | Estimado | Desvío |", "|---|---|---:|---:|---:|---:|---:|"]
+    for n, f in (estado.get("fases") or {}).items():
+        u = f.get("unidades") or {}
+        r = ritmo_reciente(u.get("muestras") or [])
+        ritmo = "—" if not r else "%.1f" % (1000 / r / 60)
+        desv = f.get("desviacion_pct")
+        L.append(f"| {n} | {f.get('estado', '—')} | {f.get('segundos', '—')} | {u.get('hechas', '—')}/{u.get('total', '—')} | "
+                 f"{ritmo} | {f.get('estimado_seg', '—')} | {'—' if desv is None else '%+.0f %%' % desv} |")
+    return "\n".join(L) + "\n"
+
+
 def texto_estado(val: dict, pipeline: dict | None, plan: dict, fases_orden: list[str], ahora: str, fuentes_artistas: dict | None = None) -> str:
     t = val.get("totales") or {}
     total = sum(t.values()) or 1
