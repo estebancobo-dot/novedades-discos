@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**788 tareas** · pendientes 459 · en curso 190 · hechas 139
+**789 tareas** · pendientes 460 · en curso 190 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -658,6 +658,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 647 | N9.473 | Tema Auto/Claro/Oscuro con interruptor, color-scheme y dos theme-color; letras secundarias a 13 px y controles menores de 24 px. Origen: N9.468 (docs/web.md, estado del arte de UX). | pendiente | N9.468 | no |  | después |
 | 648 | N9.474 | Filtros y navegación: chips combinables que se recuerdan, vista y orden como chips visibles, contador «Mostrando N de M», Géneros visible, cabecera más baja, esqueleto inicial y pantalla de error con Reintentar. Origen: N9.468 (docs/web.md, estado del arte de UX). | pendiente | N9.468 | no |  | después |
 | 649 | N9.475 | `recoger` volvía a pedir a MusicBrainz discos ya guardados: N9.311 los busca por id (`gid:`) y no miraba los guardados por nombre (`rg:`). Medido en el primer tramo de la carga 50832804126 (21-dic): 6.285 discos pedidos, 6.181 (98 %) ya completos. Ahora se reutiliza la entrada guardada con cualquier clave. | en_curso | — | **sí** |  | después |
+| 650 | N9.476 | Que una carga larga se vigile a sí misma: (a) contar en `recoger` cuántas peticiones son de cosas ya guardadas y avisar en los primeros minutos si pasan de un tope; (b) comparar el ritmo real con el estimado y avisar si se desvía mucho (el 21-dic se estimaron 2.955 s y pasaron más de 5 h sin aviso); (c) una prueba de «segunda pasada»: con la caché real de la rama `datos`, repetir la fase no debe pedir casi nada. La prueba humo no lo vio porque solo mira que las fases acaben, no cuánto piden. | pendiente | N9.475 | no |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -3136,3 +3137,4 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.473 | Tema Auto/Claro/Oscuro con interruptor, color-scheme y dos theme-color; letras secundarias a 13 px y controles menores de 24 px. Origen: N9.468 (docs/web.md, estado del arte de UX). | site/styles.css | Prueba de contraste y tamaño táctil | pendiente |
 | N9.474 | Filtros y navegación: chips combinables que se recuerdan, vista y orden como chips visibles, contador «Mostrando N de M», Géneros visible, cabecera más baja, esqueleto inicial y pantalla de error con Reintentar. Origen: N9.468 (docs/web.md, estado del arte de UX). | site/js/03-listado.js | Prueba e2e por cada requisito de la fase W correspondiente | pendiente |
 | N9.475 | `recoger` volvía a pedir a MusicBrainz discos ya guardados: N9.311 los busca por id (`gid:`) y no miraba los guardados por nombre (`rg:`). Medido en el primer tramo de la carga 50832804126 (21-dic): 6.285 discos pedidos, 6.181 (98 %) ya completos. Ahora se reutiliza la entrada guardada con cualquier clave. | scraper/musicbrainz.py, scraper/recoger.py, tests/test_n9311_mbid_radares.py | tests/test_n9311_mbid_radares.py en verde y, en la carga siguiente, el registro con «ya guardados» alto y pocas consultas de red | en_curso |
+| N9.476 | Que una carga larga se vigile a sí misma: (a) contar en `recoger` cuántas peticiones son de cosas ya guardadas y avisar en los primeros minutos si pasan de un tope; (b) comparar el ritmo real con el estimado y avisar si se desvía mucho (el 21-dic se estimaron 2.955 s y pasaron más de 5 h sin aviso); (c) una prueba de «segunda pasada»: con la caché real de la rama `datos`, repetir la fase no debe pedir casi nada. La prueba humo no lo vio porque solo mira que las fases acaben, no cuánto piden. | scraper/recoger.py, scraper/humo.py, data/config.yaml | Prueba que quita el arreglo N9.475 y comprueba que la alarma salta; y con el arreglo no salta | pendiente |
