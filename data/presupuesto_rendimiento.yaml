@@ -52,8 +52,7 @@ fluidez_primera_pantalla_kb_max: 150
 # 14-dic-2026: medido 1.025 KB (254 de red + 771 de portadas) con los datos de la rama datos: las portadas de los discos nuevos aún vienen de Deezer (≈ 20 × 38 KB) porque la fase
 # «portadas» (copias propias, 0 KB aquí) no ha corrido sobre la última carga; no se puede lanzar hasta que esta rama llegue a main. Se vuelve a 700 (y luego a 150) al regenerar las portadas. Tarea N9.109.
 fluidez_primera_pantalla_kb_hoy: 1100
-fluidez_nodos_3_scrolls_max: 1500         # elementos de #contenido tras 3 desplazamientos de una pantalla (objetivo de W7, «ventana de tarjetas»)
-fluidez_nodos_3_scrolls_hoy: 4000         # exigido hoy (medido 13-dic: 3.539 elementos con 186 tarjetas); baja a 1.500 al hacer W7
+fluidez_nodos_3_scrolls_max: 1500         # elementos del documento tras 3 desplazamientos de una pantalla (W7, N9.102-4.7, «ventana de tarjetas»); medido 21-dic: 1.438 con la ventana (2.214 sin ella; antes 3.539). Ya se exige el objetivo
 fluidez_imagen_kb_max: 120                # ninguna imagen del recorrido pesa más (las simuladas pesan según ancho/formato; las propias, su tamaño real)
 fluidez_hosts_imagen_max: 0               # peticiones de imagen a un host que no está en `imagen_hosts` (W2)
 # N9.102-4.2 (W2): hosts de los que la web puede pedir portadas. Cualquier otro (revistas: americana-uk.com pesó 836 KB en una portada) solo se enseña si hay copia propia reducida
