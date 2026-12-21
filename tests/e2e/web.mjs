@@ -1633,6 +1633,8 @@ async function estable(p, medir) {
   const ms = await p.evaluate(async () => { const t0 = performance.now(); const antes = document.querySelector('#ficha .f-titulo').textContent;
     document.querySelector('#fSiguiente').click();
     await new Promise(r => { const iv = setInterval(() => { const n = document.querySelector('#ficha .f-titulo')?.textContent; if (n && n !== antes) { clearInterval(iv); r(); } }, 10); setTimeout(() => { clearInterval(iv); r(); }, 5000); });
+    // 21-dic: «con su portada» = hasta que la imagen termina de cargar (antes se miraba el primer instante y una imagen en vuelo contaba como fallo)
+    await new Promise(r => { const iv = setInterval(() => { const b = document.querySelector('#ficha .f-portada img.base, #ficha .f-portada img'); if (!b || b.complete || !b.src || performance.now() - t0 > 600) { clearInterval(iv); r(); } }, 5); });
     const base = document.querySelector('#ficha .f-portada img.base, #ficha .f-portada img'); const nuevo = POR_ID[document.querySelector('#ficha').dataset.id]; return { ms: Math.round(performance.now() - t0), img: base ? (base.complete || !base.src) : !(nuevo && nuevo.portada) }; });
   comprobar(ms.ms <= 600 && ms.img, `pasar al disco siguiente: ${ms.ms} ms hasta ver el nuevo disco con su portada (máximo 600)`, 'X53');
   await ctx.close();
