@@ -1504,6 +1504,7 @@ async function estable(p, medir) {
   await p.selectOption('#fServicio', 'tidal');
   await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
   const guardado = await p.evaluate(() => localStorage.getItem('nd:servicio'));
+  await p.waitForFunction(() => document.querySelector('#ficha')?.open, null, { timeout: 3000 }).catch(() => {});   // la ficha de la URL se abre tras el pintado: no pulsar la tarjeta mientras tanto
   if (!(await p.evaluate(() => document.querySelector('#ficha').open))) await p.locator('.tarjeta').first().click();
   await p.waitForSelector('#fServicio', { timeout: 15000 });
   const sel = await p.evaluate(() => document.querySelector('#fServicio').value);
