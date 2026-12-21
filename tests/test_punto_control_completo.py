@@ -109,6 +109,7 @@ def test_sigterm_a_una_fase_de_juguete_guarda_antes_del_finally_y_sale_con_75(tm
                 with candado:
                     cache[f"k{{i}}"] = list(range(5))
                 i += 1
+                time.sleep(0.0005)   # sin pausa el diccionario crece sin límite y volcarlo tarda más que el tope
         threading.Thread(target=trabaja, daemon=True).start()
         try:
             time.sleep(0.3); print("listo", flush=True); time.sleep(600)
