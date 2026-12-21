@@ -664,3 +664,10 @@ vigilante:
   cache_actions_max_gb: 10       # tope de la caché de Actions por repositorio (GitHub)
   cache_actions_aviso_pct: 70    # aviso si el uso supera este % del tope (N9.106-A11)
   pr_aviso: 30
+
+# N9.326 (scraper/respaldo.py): respaldo del almacén en una Release de GitHub (snapshot .db.zst; el .db nunca va a git)
+respaldo:
+  tag: almacen-respaldo
+  prefijo: almacen
+  conservar: 3        # últimos snapshots que se guardan; se sube el nuevo ANTES de borrar los viejos
+  nivel_zstd: 10
