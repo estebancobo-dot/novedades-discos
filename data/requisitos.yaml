@@ -34,6 +34,7 @@ fases:
   W25: [X250, X251, X252, X253]      # página del artista frente a AllMusic/RYM/AOTY con datos existentes y estados claros (N9.99, docs/web.md «Detalle de artista» §5)
   W26: [X270, X271, X272]      # auditoría N9.102-4 (W1 presupuesto y buscador, W2 hosts de imagen cerrados, W3 vistas que no se destruyen; docs/web.md «N9.102-4»)
   W24: [X150, X151, X152, X153]      # listado y ficha frente a AllMusic, AOTY y RYM (N9.101–N9.103, docs/web.md «Listado y ficha, matriz frente a las referencias»)
+  W27: [X280, X281, X282, X283, X284, X285]      # accesibilidad rápida (N9.471, D1, D4, D5, D7, D11, D13, D15 de docs/estado-del-arte/ux/accesibilidad.md)
   W18: [X120, X121, X122]      # cabecera en una fila, teclado y filtro «Reseñado por» (N9.12, N9.22, N9.62, docs/web.md)
 # N9.103-7.4: severidad de cada requisito (la regla ejecutable es la función de scraper/validar.py que nombra en `comprobaciones`).
 #   bloquea → si no cumple, cierra la puerta que fusiona a main (python -m scraper.validar --puerta)
@@ -2081,3 +2082,39 @@ requisitos:
   capa: fuentes
   comprobaciones:
   - terminos_fuentes
+- id: X280
+  texto: 'D1: el primer elemento enfocable es «Saltar al contenido», solo se ve al enfocarlo y lleva al contenido principal'
+  origen: data/tareas.yaml (N9.471), docs/estado-del-arte/ux/accesibilidad.md
+  capa: web
+  comprobaciones:
+  - web:X280
+- id: X281
+  texto: 'D4: cada pantalla tiene su título de pestaña (también con la ficha abierta) y al cambiar de sección el foco va al encabezado o al contenido'
+  origen: data/tareas.yaml (N9.471), docs/estado-del-arte/ux/accesibilidad.md
+  capa: web
+  comprobaciones:
+  - web:X281
+- id: X282
+  texto: 'D5: al escribir en el buscador se anuncia «N sugerencias» en la zona de avisos #vivo (un solo aviso, sin repetir)'
+  origen: data/tareas.yaml (N9.471), docs/estado-del-arte/ux/accesibilidad.md
+  capa: web
+  comprobaciones:
+  - web:X282
+- id: X283
+  texto: 'D7 y D11: títulos, artistas y citas llevan lang=en en la web en español; el medio de una reseña va en <cite> y «Leer la reseña» lleva el medio en su nombre accesible'
+  origen: data/tareas.yaml (N9.471), docs/estado-del-arte/ux/accesibilidad.md
+  capa: web
+  comprobaciones:
+  - web:X283
+- id: X284
+  texto: 'D13: el pie dice que no hay cookies ni seguimiento y que los datos se guardan solo en este dispositivo (sin afirmar nada legal)'
+  origen: data/tareas.yaml (N9.471), docs/estado-del-arte/ux/accesibilidad.md
+  capa: web
+  comprobaciones:
+  - web:X284
+- id: X285
+  texto: 'D15: los estados vacíos explican qué pasa y ofrecen una acción concreta'
+  origen: data/tareas.yaml (N9.471), docs/estado-del-arte/ux/accesibilidad.md
+  capa: web
+  comprobaciones:
+  - web:X285
