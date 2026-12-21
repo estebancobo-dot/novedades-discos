@@ -240,6 +240,12 @@ class Indice:
     def __len__(self) -> int:
         return sum(len(v) for v in self.idx.values())
 
+    def por_id(self, gid: str) -> dict | None:
+        """N9.311: el release-group por su id (el índice se recorre una vez para armar el diccionario)."""
+        if not hasattr(self, "_ids"):
+            self._ids = {r["id"]: r for v in self.idx.values() for r in v}
+        return self._ids.get(gid)
+
     def candidatos(self, artista: str, titulo: str) -> list[dict]:
         return self.idx.get((normalizar(titulo), normalizar(artista)), [])
 

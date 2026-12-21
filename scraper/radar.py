@@ -128,7 +128,7 @@ def leer_radar(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente:
                 f = None
             res.items.append(Item(fuente=cfg["id"], artista=nombre, titulo=rg.get("title") or "", fecha=f,
                                   fecha_tipo="lanzamiento", tipo=rg.get("primary-type"),
-                                  url=f"https://musicbrainz.org/release-group/{rg['id']}"))
+                                  url=f"https://musicbrainz.org/release-group/{rg['id']}", mbid=rg["id"]))
     res.detalle = f"{len(ids)} artistas por id y {len(nombres)} por nombre"
     return res
 
@@ -300,7 +300,7 @@ def leer_radar_listenbrainz(nav, cfg, hoy, desde=None, config=None) -> Resultado
                 res.items.append(Item(fuente=cfg["id"], artista=x.get("artist_credit_name") or "", titulo=x.get("release_name") or "",
                                       fecha=f, fecha_tipo="lanzamiento", tipo="Album",
                                       url=f"https://musicbrainz.org/release-group/{x.get('release_group_mbid')}",
-                                      genero=", ".join(x.get("release_tags") or []) or None))
+                                      genero=", ".join(x.get("release_tags") or []) or None, mbid=x.get("release_group_mbid") or None))
         if fin >= hi:
             break
         fin += dt.timedelta(days=dias)
