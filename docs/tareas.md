@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**779 tareas** · pendientes 460 · en curso 180 · hechas 139
+**779 tareas** · pendientes 457 · en curso 183 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -180,10 +180,10 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 169 | N9.81-D-D.2.3 | Reducir las portadas CAA >100 KB con reducir() y guardar WebP opcional; medir MB de site/img/caa antes y después (esperable -20 % de 46 MB). | pendiente | N9.81-D-D.2.2 | no |  | después |
 | 170 | N9.81-D-D.2.4 | Primera ejecución de ext controlada: lanzar --fases=portadas una vez y medir tiempo y bloqueos (235 pendientes, ~26 min estimados). | pendiente | N9.81-D-D.2.1 | no |  | después |
 | 171 | N9.81-D-D.2.5 | Tiempos por servicio: registrar peticiones reales y espera por host de la fase portadas en el estado del pipeline. | pendiente | — | **sí** |  | después |
-| 172 | N9.81-D-D.3.3 | ICS estables: DTSTAMP = actualizado a las 00:00Z en vez de la hora actual. | pendiente | — | **sí** |  | después |
-| 173 | N9.81-D-D.3.4 | Escritura atómica por directorio de web: generar en site/.nuevo y renombrar al terminar. | pendiente | N9.81-D-D.1.3 | no |  | después |
+| 172 | N9.81-D-D.3.3 | ICS estables: DTSTAMP = actualizado a las 00:00Z en vez de la hora actual. | en_curso | — | **sí** |  | después |
+| 173 | N9.81-D-D.3.4 | Escritura atómica por directorio de web: generar en site/.nuevo y renombrar al terminar. | en_curso | N9.81-D-D.1.3 | no |  | después |
 | 174 | N9.81-D-D.3.5 | Dejar de generar site/data/discos.json (la web ya no lo pide) o convertirlo en fichero de prueba (tests/ y validar lo leen): 5 MB menos por despliegue. | pendiente | N9.81-D-D.3.2 | no |  | después |
-| 175 | N9.81-D-D.3.7 | Medir la cobertura de pruebas de web.py (pytest --cov=scraper.web) y completar los casos esquina. | pendiente | — | **sí** |  | después |
+| 175 | N9.81-D-D.3.7 | Medir la cobertura de pruebas de web.py (pytest --cov=scraper.web) y completar los casos esquina. | en_curso | — | **sí** |  | después |
 | 176 | N9.81-D-D.4.2 | Segunda referencia independiente (ListenBrainz fresh-releases) para reducir la dependencia de Metacritic. | pendiente | N9.81-D-D.4.1 | no |  | después |
 | 177 | N9.81-D-D.4.3 | current-year de Metacritic → ventana de fechas de config.yaml (leer también el año anterior hasta mediados de año). | pendiente | — | **sí** |  | después |
 | 178 | N9.81-D-D.4.4 | Reglas fijas de referencias (rx_extra, umbral 0,9, [:4] géneros, [:8] etiquetas) a config.yaml. | pendiente | — | **sí** |  | después |
@@ -1632,6 +1632,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 1. En web._ics (línea ~859) cambiar `sello = dt.datetime.now(...)` por el `actualizado` recibido convertido a `AAAAMMDDT000000Z`.
 2. Dejar el resto de `_ics` igual.
 3. Prueba que genera los .ics dos veces y compara md5.
+4. El código ya estaba hecho (feeds._ics: sello = actualizado a las 00:00Z, N9.106-C10). Se añade tests/test_web_y_fases.py::test_ics_dos_generaciones_dan_el_mismo_md5 (dos generaciones con 1 s de diferencia, md5 igual). Falta: Pruebas en verde en GitHub y comprobar en la web publicada.
 
 **N9.81-D-D.3.4** — Escritura atómica por directorio de web: generar en site/.nuevo y renombrar al terminar.
 
@@ -1639,6 +1640,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 2. Escribir cada directorio generado en `site/.nuevo/<dir>` y al final hacer `os.replace` de cada uno.
 3. Limpiar `.nuevo` al arrancar.
 4. Prueba que lanza una excepción a mitad y verifica el sitio anterior intacto.
+5. El código ya estaba hecho (comun._carpeta_nueva/_intercambiar_carpetas + main limpia site/.nuevo al arrancar). Se añade prueba de corte (test_corte_a_mitad_deja_el_sitio_anterior_intacto) y site/.nuevo/ en .gitignore. Falta: Pruebas en verde en GitHub y comprobar en la web publicada.
 
 **N9.81-D-D.3.5** — Dejar de generar site/data/discos.json (la web ya no lo pide) o convertirlo en fichero de prueba (tests/ y validar lo leen): 5 MB menos por despliegue.
 
@@ -1653,6 +1655,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 2. Listar líneas sin cubrir (esquinas: descripciones vacías, reseñas sin nota, portada None, homónimos).
 3. Añadir casos en tests/test_web_y_fases.py.
 4. Subir el umbral por módulo en .coveragerc.
+5. Medido en local (22 ficheros de prueba que usan scraper.web, sin los e2e que fallan sin datos): 76 % total; principal.py solo lo cubren los e2e en subproceso (14 % aquí). Añadidas 6 pruebas de esquina (cita, etiquetas, confianza, idiomas, portadas) en tests/test_web_y_fases.py: confianza 29→~100 %, idiomas 59→100 %. No se sube el umbral (coverage no admite umbral por módulo; el global 70 % de pruebas.yml se queda). Falta: ver la cobertura real en Actions y decidir el umbral.
 
 **N9.81-D-D.4.2** — Segunda referencia independiente (ListenBrainz fresh-releases) para reducir la dependencia de Metacritic.
 
@@ -2612,10 +2615,10 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.81-D-D.2.3 | Reducir las portadas CAA >100 KB con reducir() y guardar WebP opcional; medir MB de site/img/caa antes y después (esperable -20 % de 46 MB). | scraper/portadas.py, data/config.yaml | Medida automática: tamaño total de site/img/caa antes/después en la prueba y ninguna imagen CAA por encima del umbral configurado. | pendiente |
 | N9.81-D-D.2.4 | Primera ejecución de ext controlada: lanzar --fases=portadas una vez y medir tiempo y bloqueos (235 pendientes, ~26 min estimados). | scraper/portadas.py, docs/arquitectura.md | Registro de la ejecución en data/estado_pipeline_manual.json y comprobación de que site/img/ext tiene copias sin bloqueos. | pendiente |
 | N9.81-D-D.2.5 | Tiempos por servicio: registrar peticiones reales y espera por host de la fase portadas en el estado del pipeline. | scraper/portadas.py, scraper/pipeline.py, scraper/estado.py | Prueba de que tras ejecutar la fase el estado contiene peticiones y segundos de espera por host. | pendiente |
-| N9.81-D-D.3.3 | ICS estables: DTSTAMP = actualizado a las 00:00Z en vez de la hora actual. | scraper/web/, tests/test_web_y_fases.py | Dos ejecuciones seguidas de scraper.web producen md5 idéntico en site/cal/*.ics. | pendiente |
-| N9.81-D-D.3.4 | Escritura atómica por directorio de web: generar en site/.nuevo y renombrar al terminar. | scraper/web/, tests/test_web_y_fases.py | Prueba de corte: si la generación falla a mitad, fichas/, anio/, artistas/ y d/ anteriores siguen intactos. | pendiente |
+| N9.81-D-D.3.3 | ICS estables: DTSTAMP = actualizado a las 00:00Z en vez de la hora actual. | scraper/web/, tests/test_web_y_fases.py | Dos ejecuciones seguidas de scraper.web producen md5 idéntico en site/cal/*.ics. | en_curso |
+| N9.81-D-D.3.4 | Escritura atómica por directorio de web: generar en site/.nuevo y renombrar al terminar. | scraper/web/, tests/test_web_y_fases.py | Prueba de corte: si la generación falla a mitad, fichas/, anio/, artistas/ y d/ anteriores siguen intactos. | en_curso |
 | N9.81-D-D.3.5 | Dejar de generar site/data/discos.json (la web ya no lo pide) o convertirlo en fichero de prueba (tests/ y validar lo leen): 5 MB menos por despliegue. | scraper/web/, scraper/validar.py, site/js/, tests/test_web_y_fases.py | tests y validar leen la fuente alternativa; la web pasa web.mjs sin discos.json. | pendiente |
-| N9.81-D-D.3.7 | Medir la cobertura de pruebas de web.py (pytest --cov=scraper.web) y completar los casos esquina. | scraper/web/, tests/test_web_y_fases.py, tests/test_puesto_anio.py, .coveragerc | pytest --cov=scraper.web con umbral mínimo en .coveragerc/pruebas.yml. | pendiente |
+| N9.81-D-D.3.7 | Medir la cobertura de pruebas de web.py (pytest --cov=scraper.web) y completar los casos esquina. | scraper/web/, tests/test_web_y_fases.py, tests/test_puesto_anio.py, .coveragerc | pytest --cov=scraper.web con umbral mínimo en .coveragerc/pruebas.yml. | en_curso |
 | N9.81-D-D.4.2 | Segunda referencia independiente (ListenBrainz fresh-releases) para reducir la dependencia de Metacritic. | scraper/referencias.py, scraper/radar.py, data/config.yaml, scraper/validar.py | Comprobación perdidos_reportados con dos fuentes en validar. | pendiente |
 | N9.81-D-D.4.3 | current-year de Metacritic → ventana de fechas de config.yaml (leer también el año anterior hasta mediados de año). | scraper/referencias.py, data/config.yaml, tests/test_comparativa_referencias.py | Prueba con fecha simulada del 3-ene: se leen ambos años. | pendiente |
 | N9.81-D-D.4.4 | Reglas fijas de referencias (rx_extra, umbral 0,9, [:4] géneros, [:8] etiquetas) a config.yaml. | scraper/referencias.py, data/config.yaml | Prueba de que cambiar el valor en config.yaml cambia el resultado y de que el código no contiene la regex. | pendiente |

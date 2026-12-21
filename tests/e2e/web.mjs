@@ -66,6 +66,19 @@ const ordenar = (p, o) => enFiltros(p, () => p.selectOption('#orden', o));
 const vista = (p, v) => enFiltros(p, () => p.click(v));
 const seccion = async (p, s) => { await p.click(`#secciones [data-destino="${s}"]`); await p.waitForTimeout(300); };
 const navegador = await chromium.launch();
+// 21-dic: ninguna prueba depende de la red de fuera. Las portadas remotas (Deezer, Cover Art Archive) que aún no tienen copia propia dejaban
+// `goto(networkidle/load)` esperando hasta el límite de 30 s en GitHub. Todo contexto nuevo sirve una imagen mínima a las imágenes externas y
+// corta lo demás; las pruebas que ya ponían su propia ruta siguen mandando (la última ruta registrada tiene prioridad).
+{
+  const PNG_FUERA = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkaPhfDwAEhQHNwUYG6wAAAABJRU5ErkJggg==', 'base64');
+  const nuevo = navegador.newContext.bind(navegador);
+  navegador.newContext = async (...a) => {
+    const c = await nuevo(...a);
+    await c.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, r => r.request().resourceType() === 'image'
+      ? r.fulfill({ status: 200, contentType: 'image/png', body: PNG_FUERA }) : r.abort());
+    return c;
+  };
+}
 if (corre('A')) {
 for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['escritorio', { viewport: { width: 1280, height: 900 } }]]) {
   console.log(`— ${nombre}`);
