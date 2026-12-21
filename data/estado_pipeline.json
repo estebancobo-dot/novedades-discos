@@ -5001,8 +5001,49 @@
    "cache_nuevos": 0
   },
   "artistas": {
-   "estado": "en_curso",
-   "inicio": "2026-12-20T23:36:24+00:00"
+   "estado": "parcial",
+   "inicio": "2026-12-20T23:36:24+00:00",
+   "fin": "2026-12-21T04:56:25+00:00",
+   "segundos": 19197,
+   "servicios": {
+    "api.listenbrainz.org": {
+     "red": 57,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "musicbrainz.org": {
+     "red": 5335,
+     "cache": 211,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 3,
+     "ms": 18941572,
+     "bytes": 22858717,
+     "5xx": 44,
+     "hallados": 2620
+    },
+    "api.deezer.com": {
+     "red": 0,
+     "cache": 236,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "labs.api.listenbrainz.org": {
+     "red": 2896,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2918438,
+     "bytes": 14094738,
+     "hallados": 2893
+    }
+   },
+   "peticiones": 8288,
+   "cache_nuevos": 3
   }
  },
  "ejecucion": {
@@ -5024,15 +5065,15 @@
    "5xx": 2
   },
   "musicbrainz.org": {
-   "red": 8699,
-   "cache": 4,
+   "red": 13154,
+   "cache": 215,
    "304": 0,
    "404_cache": 0,
-   "errores": 4,
-   "ms": 76366609,
-   "bytes": 8246402,
-   "hallados": 3070,
-   "5xx": 473
+   "errores": 3,
+   "ms": 89200613,
+   "bytes": 30912335,
+   "hallados": 5479,
+   "5xx": 450
   },
   "matthewbarber.bandcamp.com": {
    "red": 1,
@@ -9479,14 +9520,14 @@
    "hallados": 488
   },
   "api.deezer.com": {
-   "red": 6010,
-   "cache": 3,
+   "red": 5765,
+   "cache": 239,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 3276525,
-   "bytes": 26247510,
-   "hallados": 6010
+   "ms": 3215379,
+   "bytes": 25984079,
+   "hallados": 5765
   },
   "theaudiodb.com": {
    "red": 1099,
@@ -9897,15 +9938,17 @@
    "errores": 0
   },
   "labs.api.listenbrainz.org": {
-   "red": 2893,
+   "red": 2896,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 2893431,
+   "ms": 2918438,
    "bytes": 14094738,
    "hallados": 2893
   }
  },
- "parada": "2026-12-20T23:32:07+00:00"
+ "parada": "2026-12-21T04:56:25+00:00",
+ "parcial": true,
+ "motivo_parcial": "tiempo"
 }
