@@ -11,7 +11,7 @@ function pintarFamilias() {
     + `<button role="tab" class="f-generos" data-generos="1" aria-selected="${!!estado.generos}">${esc(t("generos.boton"))}</button>`;
   nav.onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.generos) { nuevoPaso(); Object.assign(estado, { generos: !estado.generos, artista: "", q: "", tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    if (b.dataset.generos) { nuevoPaso(); Object.assign(estado, { generos: !estado.generos, artista: "", q: "", milista: false, tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
     estado.generos = false;
     estado.familia = b.dataset.f;
     if (estado.familia !== "todas") estado.subs = new Set([...estado.subs].filter(s => s === SIN_SUB || SUB[s]?.familias?.includes(estado.familia)));
@@ -36,6 +36,7 @@ function cajaNota(d, extra = "") {
   return d.nota != null ? `<span class="nota-caja ${claseNota(d.nota)}${extra}" title="${esc(t("nota.media_de", { n: d.n_notas }))}">${nota1(d.nota)}</span>` : "";
 }
 function fechaCorta(iso) { return FMT.corta.format(comoFecha(iso)); }
+const fechaDisco = d => d.fecha_exacta === false ? FMT.mes.format(comoFecha(d.fecha)) : fechaCorta(d.fecha);      // N9.484: si solo se sabe el mes, no se enseña un día
 
 // N9.119: en la vista de lista la portada mide 88 px (72 desde 560 px de ancho; styles.css), no lo que mide una tarjeta de la rejilla: así el navegador elige la copia pequeña
 const TAMANOS_LISTA = "(min-width: 560px) 72px, 88px";
@@ -47,7 +48,7 @@ function tarjeta(d) {
       ${MI_LISTA[d.id] ? `<span class="lista-badge" role="img" title="${t("lista.en_mi_lista")}" aria-label="${t("lista.en_mi_lista")}"></span>` : ""}</div>
     <div class="t-texto"><div class="t-titulo"${LE()}>${esc(d.titulo)}</div>
     <div class="t-artista"${LE()}>${esc(d.artista)}</div>
-    <div class="t-meta">${puntosInteres(d)}${fechaCorta(d.fecha)}${resenas}</div>${estilo ? `<div class="t-estilo">${esc(estilo)}</div>` : ""}${VISTA === "lista" ? extraLista(d) : ""}</div>
+    <div class="t-meta">${puntosInteres(d)}${fechaDisco(d)}${resenas}</div>${estilo ? `<div class="t-estilo">${esc(estilo)}</div>` : ""}${VISTA === "lista" ? extraLista(d) : ""}</div>
   </button>`;
 }
 
@@ -93,7 +94,7 @@ const finSemana = k => { const x = comoFecha(k); x.setUTCDate(x.getUTCDate() + 6
 // Fila compacta (próximos y mejores notas): abre la ficha igual que una tarjeta.
 function filaCompacta(d, conNota = false) {
   return `<li><button class="abre-ficha fila" data-id="${esc(d.id)}">
-    ${conNota ? cajaNota(d) : `<span class="f-fecha">${fechaCorta(d.fecha)}</span>`}
+    ${conNota ? cajaNota(d) : `<span class="f-fecha">${fechaDisco(d)}</span>`}
     <span class="f-texto"><b>${esc(d.titulo)}</b> <span>${esc(d.artista)}</span></span>
     ${conNota ? `<span class="f-extra">${t("resenas.n", { n: d.n_notas })}</span>` : ""}</button></li>`;
 }
@@ -156,6 +157,10 @@ function htmlFlechasSemana() {
 }
 
 let TURNO_PINTADO = 0;
+// N9.484: la nota ponderada por el número de reseñas (como AOTY), igual en la portada y en «Mejor valorados»: antes allí salían primero los discos con una sola reseña de 10
+const ponderada = d => { const { media = 7, peso = 2 } = DATOS.ponderacion || {}; return (d.nota * d.n_notas + media * peso) / (d.n_notas + peso); };
+// N9.484: lo guardado que ya no está en el catálogo no desaparece sin decir nada: se enseña con la copia mínima que se guardó
+const guardadosPerdidos = () => COMPLETO && !FALLO_COMPLETO ? Object.entries(MI_LISTA).filter(([id]) => !POR_ID[id]) : [];
 // N5.1: pantalla de géneros: cada subgénero de nuestra clasificación con su número real de discos; al tocarlo, esos discos
 function pintarGeneros() {
   const cuenta = {};
@@ -180,8 +185,7 @@ function pintarGeneros() {
     if (salto) { document.getElementById("fam-" + salto.dataset.salto)?.scrollIntoView({ behavior: "auto", block: "start" }); return; }
     const b = e.target.closest(".genero"); if (!b) return;
     nuevoPaso();
-    Object.assign(estado, { generos: false, familia: "todas", subs: new Set([b.dataset.sub]), desde: "", hasta: "", q: "", sello: "", notaMin: 0,
-      conResenas: false, misArtistas: false, pais: "", destacados: false, milista: false, artista: "", orden: "fecha", tandas: 1 });
+    Object.assign(estado, sinFiltros(), { subs: new Set([b.dataset.sub]), desde: "", hasta: "", milista: false, orden: "fecha" });
     actualizar(); window.scrollTo({ top: 0 });
   };
 }
@@ -211,14 +215,15 @@ function pintarVista() {
     if (FOCO_NOMBRE) { FOCO_NOMBRE = false; $(".a-nombre", main).focus({ preventScroll: true }); }
     return;
   }
-  if (!lista.length && !(info && info.tipo === "listas")) {
+  const perdidos = estado.milista ? guardadosPerdidos() : [];
+  if (!lista.length && !perdidos.length && !(info && info.tipo === "listas")) {
     // una búsqueda sin resultados (p. ej. con una errata: «Intesifier»): los artistas y discos de nombre más parecido
     const parecidos = estado.q && !estado.milista ? parecidosA(estado.q) : [];
     // N9.4: el vacío ofrece una salida dentro del propio contenido (nada de texto seco): ver novedades o quitar filtros
     const salida = estado.milista && !Object.keys(MI_LISTA).length
       ? `<button class="chip vacio-salida" data-vacio-salida="novedades">${t("estado.ver_novedades")}</button>`
       : `<button class="chip vacio-salida" data-vacio-salida="limpiar">${t("filtros.quitar_todo")}</button>`;
-    main.innerHTML = `<div class="estado vacio-caja"><p>${estado.milista ? t("estado.lista_vacia") : estado.q ? t("estado.nada_para", { q: estado.q }) : t("estado.sin_resultados")}</p>`
+    main.innerHTML = `<div class="estado vacio-caja"><p>${estado.milista && !Object.keys(MI_LISTA).length ? t("estado.lista_vacia") : estado.q ? t("estado.nada_para", { q: estado.q }) : t("estado.sin_resultados")}</p>`
       + (estado.q && !estado.milista ? `<p class="vacio-nota">${t("busqueda.todos_los_anios")}</p>` : "") + salida + `</div>`
       + (parecidos.length ? `<section class="bloque" data-seccion="quisiste"><h2><span>${t("busqueda.quisiste")}</span></h2><ul class="quisiste">${parecidos.map(x =>
         x.d ? `<li><button class="abre-ficha fila" data-id="${esc(x.d.id)}"><span class="s-tipo">${t("sug.disco")}</span> <b>${esc(x.d.titulo)}</b> <span>${esc(x.d.artista)}</span></button></li>`
@@ -249,10 +254,12 @@ function pintarVista() {
       if (ds.length) html += `<section class="semana" data-seccion="lista-${st}"><h2><span>${t("lista.sec_" + st)}</span><span>${ds.length}</span></h2>
         <div class="rejilla">${ds.map(tarjeta).join("")}</div></section>`;
     }
+    if (perdidos.length) html += `<section class="bloque" data-seccion="lista-perdidos"><h2><span>${t("lista.perdidos")}</span><span>${perdidos.length}</span></h2><p class="aviso">${t("lista.perdidos_aviso")}</p>
+      <ul class="f-lista">${perdidos.map(([id, x]) => `<li><b>${esc(x.t)}</b> – ${esc(x.a || "")} <button class="chip chip-sm" data-olvidar="${esc(id)}">${t("lista.quitar")}</button></li>`).join("")}</ul></section>`;
     main.innerHTML = html; pintarMeses(); return;
   }
   if (estado.orden !== "fecha") {
-    const clave = estado.orden === "nota" ? (d => (d.nota ?? -1) * 100 + d.n_notas) : estado.orden === "fama" ? (d => d.fama || 0) : (d => d.n_resenas * 100 + (d.nota ?? 0));
+    const clave = estado.orden === "nota" ? (d => d.nota == null ? -1 : ponderada(d) * 1000 + d.n_notas / 1000) : estado.orden === "fama" ? (d => d.fama || 0) : (d => d.n_resenas * 100 + (d.nota ?? 0));
     const orden = [...lista].sort(estado.orden === "artista"
       ? ((a, b) => norm(a.artista).localeCompare(norm(b.artista)) || b.fecha.localeCompare(a.fecha))
       : ((a, b) => clave(b) - clave(a) || b.fecha.localeCompare(a.fecha)));
@@ -312,8 +319,6 @@ function pintarVista() {
     // 2. Mejores notas recientes (último mes), como AnyDecentMusic
     const haceUnMes = restarMeses(HOY, 1);
     // ordenadas con la nota ponderada por el número de reseñas (como AOTY y "Lo mejor"): una sola reseña de 10 no gana
-    const { media = 7, peso = 2 } = DATOS.ponderacion || {};
-    const ponderada = d => (d.nota * d.n_notas + media * peso) / (d.n_notas + peso);
     const conNota = publ.filter(d => d.nota != null && d.fecha >= haceUnMes).sort((a, b) => ponderada(b) - ponderada(a) || b.n_notas - a.n_notas).slice(0, 8);
     if (conNota.length) html += `<section class="bloque" data-seccion="mejores-notas"><h2><span>${t("inicio.mejores_notas")}</span>${verTodo({ orden: "nota" })}</h2>
       <ol class="lista-notas">${conNota.map(d => filaCompacta(d, true)).join("")}</ol></section>`;
