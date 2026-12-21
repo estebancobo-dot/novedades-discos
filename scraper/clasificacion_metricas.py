@@ -121,3 +121,33 @@ def casos_desde_filas(filas: list[dict], discos: list[dict], conjunto: str = "pr
             continue
         casos.append({"id": r["id"], "esperado": set(v["pos"]), "prediccion": list(d.get("subgeneros") or [])})
     return casos
+
+
+def kappa_cohen(pasada1: dict[str, set], pasada2: dict[str, set], universo) -> dict:
+    """N9.319: acuerdo entre dos pasadas de revisión independientes (kappa de Cohen). Cada par (fila, subgénero del universo) es una
+    decisión sí/no; solo cuentan las filas que tienen las dos pasadas. kappa None si no hay filas comunes o el acuerdo esperado es 1."""
+    comunes = sorted(set(pasada1) & set(pasada2))
+    uni = sorted(universo)
+    n = len(comunes) * len(uni)
+    if not n:
+        return {"filas": len(comunes), "kappa": None, "acuerdo": None}
+    a = [(s in pasada1[i], s in pasada2[i]) for i in comunes for s in uni]
+    po = sum(x == y for x, y in a) / n
+    p1, p2 = sum(x for x, _ in a) / n, sum(y for _, y in a) / n
+    pe = p1 * p2 + (1 - p1) * (1 - p2)
+    return {"filas": len(comunes), "acuerdo": round(po, 3), "kappa": None if pe >= 1 else round((po - pe) / (1 - pe), 3)}
+
+
+def doble_pasada(filas: list[dict], universo, conjunto: str = "prueba") -> dict:
+    """Kappa entre `esperado` (1.ª pasada, o lo que dio por bueno `revision`) y `esperado_2` (2.ª pasada independiente; «fuera» = ninguno)."""
+    from .validar import _sp, verdad_de_fila
+    p1, p2 = {}, {}
+    for r in filas:
+        if ((r.get("conjunto") or "calibracion").strip() or "calibracion") != conjunto or not (r.get("esperado_2") or "").strip():
+            continue
+        v = verdad_de_fila(r)
+        if v is None:
+            continue
+        p1[r["id"]] = set() if v["fuera"] else set(v["pos"])
+        p2[r["id"]] = set() if r["esperado_2"].strip() == "fuera" else _sp(r["esperado_2"])
+    return kappa_cohen(p1, p2, universo)

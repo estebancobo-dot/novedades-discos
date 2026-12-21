@@ -265,7 +265,7 @@ def coherencia_fuentes(c):
 
 RUTA_MUESTRA = "data/revision_clasificacion.csv"
 COLUMNAS_MUESTRA = ["id", "artista", "titulo", "subgeneros", "familias", "resultado", "nota", "esperado", "no_esperado",
-                    "familia_esperada", "familia_no_esperada", "fuera", "conjunto", "prediccion", "revision", "revisor"]
+                    "familia_esperada", "familia_no_esperada", "fuera", "conjunto", "prediccion", "revision", "revisor", "esperado_2"]
 _ESPERA = ("esperado", "no_esperado", "familia_esperada", "familia_no_esperada", "fuera")
 _sp = lambda x: set(filter(None, (x or "").split("|")))
 
@@ -384,8 +384,11 @@ def muestra_de_referencia(c):
         nota = (f"; muestra ciega: {prueba['revisadas']} revisadas y {prueba['por_revisar']} por revisar" +
                 ("" if ciega else f" (mide la de calibración hasta llegar a {minimas} revisadas)"))
     des = base["desaparecidos"]
+    ic = wilson(base["bien"], base["revisadas"])        # N9.319: la medida con su intervalo de confianza (solo informa; la puerta sigue con `pct`)
+    c.muestra_ic95 = ic
     return R("ok" if pct >= minimo else "fallo", pct,
-             f"{base['bien']} de {base['revisadas']} discos de {'prueba ciega' if ciega else 'calibración'} exactamente bien; mínimo {minimo} %"
+             f"{base['bien']} de {base['revisadas']} discos de {'prueba ciega' if ciega else 'calibración'} exactamente bien"
+             + (f" (intervalo 95 %: {round(100 * ic[0], 1)}–{round(100 * ic[1], 1)} %)" if ic else "") + f"; mínimo {minimo} %"
              + nota + (f"; {len(des)} desaparecidos aparte (no cuentan como fallo)" if des else ""), base["errores"])
 
 
@@ -494,14 +497,20 @@ def metricas_clasificacion(c):
 def acierto_jerarquico(c):
     """N9.105-2: acierto del subgénero principal y F1 jerárquica (subgénero, grupo, familia) frente a la muestra ciega revisada
     (`clasificacion_metricas.metricas`). Solo informa (severidad `vigila`): el detalle va a `docs/validacion.md`. Sin muestra revisada → sin datos."""
-    from .clasificacion_metricas import arbol_de_taxonomia, casos_desde_filas, metricas
+    from .clasificacion_metricas import arbol_de_taxonomia, casos_desde_filas, doble_pasada, metricas
     casos = casos_desde_filas(leer_muestra(), c.discos)
     if not casos:
         return R("sin_datos", 0, "ninguna fila de la muestra ciega revisada con subgéneros esperados y disco clasificado")
     m = metricas(casos, arbol_de_taxonomia(c.tax_datos))
+    ac = m["principal"]
+    ic = wilson(round(ac["acierto"] * m["casos"]), m["casos"]) if isinstance(ac.get("acierto"), (int, float)) else None
+    m["principal_ic95"] = ic
+    dp = doble_pasada(leer_muestra(), subgeneros_de_taxonomia(c))     # N9.319: kappa entre dos pasadas de revisión (si hay segunda)
+    m["doble_pasada"] = dp
     c.metricas_acierto = m
-    return R("ok", m["casos"], f"{m['casos']} casos: acierto del principal {m['principal']['acierto']}, F1 jerárquica {m['f1_jerarquica']['hF']}, "
-             f"cobertura {m['abstencion']['cobertura']}")
+    return R("ok", m["casos"], f"{m['casos']} casos: acierto del principal {m['principal']['acierto']}"
+             + (f" (intervalo 95 %: {ic[0]}–{ic[1]})" if ic else "") + f", F1 jerárquica {m['f1_jerarquica']['hF']}, "
+             f"cobertura {m['abstencion']['cobertura']}" + (f"; kappa de la doble pasada {dp['kappa']} sobre {dp['filas']} filas" if dp["filas"] else "; sin segunda pasada"))
 
 
 def _id_de_descartado(x: dict) -> str:
@@ -572,9 +581,16 @@ def construir_muestra_ciega(c, total: int | None = None) -> list[dict]:
         nuevas.append(fila(d, False, "descartado: " + m[:120]))
         n_fuera += 1
     resto = [d for d in publicados if d["id"] not in elegidos]
-    rnd.shuffle(resto)
-    while len(ya_prueba) + len(nuevas) < total and resto:
-        nuevas.append(fila(resto.pop()))
+    por_anio = defaultdict(list)                    # N9.319: el resto se reparte por año de salida (a turnos), no solo al azar
+    for d in resto:
+        por_anio[str(d.get("fecha", ""))[:4]].append(d)
+    for lista in por_anio.values():
+        rnd.shuffle(lista)
+    anios = sorted(por_anio)
+    while len(ya_prueba) + len(nuevas) < total and any(por_anio.values()):
+        for a in anios:
+            if por_anio[a] and len(ya_prueba) + len(nuevas) < total:
+                nuevas.append(fila(por_anio[a].pop()))
     return filas + nuevas
 
 
