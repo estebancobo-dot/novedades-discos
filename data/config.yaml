@@ -391,12 +391,13 @@ artistas:
               api_wikidata: "https://www.wikidata.org/w/api.php", api_wikipedia: "https://en.wikipedia.org/w/api.php"}
   # N9.103-5.9: umbrales de la decisión sobre TheAudioDB (scraper/theaudiodb_artistas.py); ganancia = % de los sin país que ganarían país
   theaudiodb_decision: {acuerdo_pais_min: 95, acuerdo_inicio_min: 80, ganancia_pais_min: 10}
-  popularidad: {activo: true, lote: 100, pausa: 1.5, refrescar_dias: 30, sin_dato_dias: 90, reparto_caducidad_dias: 30,   # N9.103-5.11
+  popularidad: {activo: true, lote: 100, pausa: 1.5, refrescar_dias: 30, sin_dato_dias: 90, reparto_caducidad_dias: 30, guardar_cada_lotes: 10,   # N9.103-5.11
                 url: "https://api.listenbrainz.org/1/popularity/release-group"}
   # Fama del artista (4-dic): oyentes en ListenBrainz y seguidores en Deezer (gratis, sin clave). La web ordena
   # cada semana por fama (web.fama) para que los discos conocidos salgan primero.
+  # N9.301: parecidos.guardar_cada = consultas entre guardados a disco; popularidad.guardar_cada_lotes = lotes entre guardados (0 = solo al final)
   # N9.31: artistas parecidos (ListenBrainz «similar-artists», sin clave; medido 13-dic: 20 de 30 artistas con resultado)
-  parecidos: {activo: true, maximo: 9000, pausa: 0.6, refrescar_dias: 90, guardar: 12,
+  parecidos: {activo: true, maximo: 9000, pausa: 0.6, refrescar_dias: 90, guardar: 12, guardar_cada: 200,
               url: "https://labs.api.listenbrainz.org/similar-artists/json",
               algoritmo: "session_based_days_9000_session_300_contribution_5_threshold_15_limit_50_skip_30"}
   fama: {activo: true, lote: 100, pausa: 1.5, url_listenbrainz: "https://api.listenbrainz.org/1/popularity/artist",
@@ -412,7 +413,7 @@ persistencia:
   fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb, almacen_datos]
   git_rutas: [data, docs, site/data, site/rss, site/cal, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
-  caducidad_ejecucion_dias: 3    # una ejecución a medias más antigua no se reanuda
+  caducidad_ejecucion_dias: 7    # una ejecución a medias más antigua no se reanuda; cada reanudación renueva el plazo (N9.302)
   fases_no_criticas: [informe, referencias, auditoria]   # D.1.1/D.6.2: si fallan se apunta el aviso y la ejecución sigue
   codigo_parcial: 75             # código de salida del pipeline cuando se para por tiempo (EX_TEMPFAIL): no es éxito ni fallo
   punto_control:

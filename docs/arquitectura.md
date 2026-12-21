@@ -5465,3 +5465,15 @@ Conclusión: el motivo escrito es **desafío anti-bots de Cloudflare**, no `robo
 ## N9.106-B11 Contrato ODCS (comprobado el 20-dic-2026)
 
 El bloque `odcs:` de `data/contratos.yaml` (esquema de `disco`, `candidato` y `descartado`; `quality`: filas > 0 y sin duplicados; `slaProperties`: carga semanal y 36 h de latencia máxima) y su lectura (`almacen.validar_contrato_odcs`, `almacen.verificar_esquema`) ya existían desde el commit del almacén N9.106. Sin dependencia nueva. Se añadió `tests/test_contratos_odcs.py`: comprueba las tres partes ODCS y que lo anterior (`fases`, `claves`, `metricas`, `limites`) se sigue leyendo igual.
+
+## N9.301 / N9.302 Punto de control completo y ejecución que no caduca (21-dic-2026)
+
+**Causa comprobada** (informes 04-artistas §1 y 06-infra H4/H5): una parada por tiempo (SIGTERM → `os._exit(75)`, que no corre los `finally`) solo subía a `datos` las cinco cachés de `persistencia.punto_control.caches`; la fase `artistas` no registraba nada, así que fama, parecidos, popularidad, fichas y nombres resueltos se repetían en cada reanudación. Además la ejecución a medias caducaba a los 3 días contados desde el primer arranque.
+
+**Cómo funciona ahora**
+- Cada fase declara en `data/contratos.yaml` → `escribe` los ficheros que escribe a mano como `fichero:<clave de rutas>` (el almacén los ignora). `pipeline.rutas_punto_control` = esas rutas + la lista manual de `config.yaml` − `fuera_de_git`. Una fase nueva entra sola; `tests/test_punto_control_completo.py` comprueba que toda ruta que usa `artistas.py` está declarada y existe en `rutas`.
+- `punto_control.registrar_guardado(ruta, objeto, candado=None)`: la fase dice qué objeto en memoria va a qué fichero; al recibir SIGTERM se guarda una copia atómica (con reintentos si otro hilo cambia el diccionario) **antes** de salir. `punto_control.registrar(f)` sirve para lo que antes hacía un `finally` (p. ej. `componer_salida`). Se llama dentro de la función que carga el fichero, justo tras leerlo.
+- `artistas` registra sus 8 ficheros y guarda además cada `parecidos.guardar_cada` consultas y cada `popularidad.guardar_cada_lotes` lotes, para que la subida periódica (30 min) tenga algo que subir.
+- `caducidad_ejecucion_dias: 7` y cada reanudación apunta `renovada` en el estado: el plazo cuenta desde la última pasada.
+
+**Pendiente para otras fases** (no tocado aquí): `enriquecer` (y `mapear`, `busqueda_inversa`, `criticas`, `portadas`) deben llamar a `registrar_guardado(ruta, cache)` tras cargar cada caché y añadir `fichero:<clave>` a su `escribe` en `contratos.yaml`. Ojo con el tamaño: `cache_artistas` ronda 16 MB por commit de punto de control; si crece, pasarla a `.zst` o al almacén antes de los 85 MB.

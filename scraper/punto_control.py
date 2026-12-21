@@ -9,7 +9,13 @@ Sin este manejador la fase moría sin vaciar nada (#96, 7-dic: 5,3 h de trabajo 
 
 Una fase que guarde cachés en memoria solo tiene que hacer, una vez:
     from scraper.punto_control import registrar
-    registrar(lambda: guardar_json(ruta, cache))"""
+    registrar(lambda: guardar_json(ruta, cache))
+o, más corto y seguro con hilos (N9.301):
+    registrar_guardado(ruta, cache)          # guarda una copia de `cache` en esa ruta; volver a registrar la misma ruta no duplica
+
+IMPORTANTE: el vaciado ocurre en el manejador de SIGTERM y luego se sale con `os._exit`, que NO ejecuta los `finally` ni `atexit`.
+Todo lo que una fase escribe en un `finally` hay que registrarlo también aquí. Y cada fichero que se vacíe debe estar en el punto de
+control del orquestador: se declara como `fichero:<clave de rutas>` en `escribe` de la fase en data/contratos.yaml (pipeline.rutas_punto_control)."""
 from __future__ import annotations
 
 import atexit
@@ -22,11 +28,37 @@ import threading
 
 CODIGO_PARCIAL_DEFECTO = 75          # EX_TEMPFAIL; el valor real sale de data/config.yaml → persistencia.codigo_parcial
 _vaciadores: list = []
+_guardados: dict = {}                # ruta → (qué guardar, candado, opciones de json): una entrada por fichero (N9.301)
 
 
 def registrar(funcion) -> None:
     """La fase dice qué hay que vaciar a disco si la paran a mitad."""
     _vaciadores.append(funcion)
+
+
+def registrar_guardado(ruta: str, datos, candado=None, **kw) -> None:
+    """N9.301: la fase dice «este objeto (dict/lista, o una función sin argumentos que lo devuelva) va a esta ruta» y, si la paran a mitad,
+    se guarda una copia atómica. Registrar dos veces la misma ruta sustituye la anterior (la fase puede llamar a su función varias veces).
+    Se guarda con las mismas opciones que usan las fases (`ensure_ascii=False, indent=0, sort_keys=True`) salvo que se indiquen otras."""
+    kw = kw or {"ensure_ascii": False, "indent": 0, "sort_keys": True}
+    _guardados[os.path.abspath(ruta)] = (ruta, datos, candado, kw)
+
+
+def _guardar_registrado(ruta: str, datos, candado, kw: dict) -> None:
+    from .http import guardar_json
+    cogido = bool(candado) and candado.acquire(timeout=5)       # si el hilo principal lo tiene cogido, no esperamos más de 5 s
+    try:
+        for intento in range(5):
+            try:
+                obj = datos() if callable(datos) else datos
+                guardar_json(ruta, obj, **kw)
+                return
+            except RuntimeError:                                 # «el diccionario cambió de tamaño» mientras se guardaba: otra copia
+                if intento == 4:
+                    raise
+    finally:
+        if cogido:
+            candado.release()
 
 
 def vaciar_todo(tope_seg: float) -> int:
@@ -35,6 +67,12 @@ def vaciar_todo(tope_seg: float) -> int:
     hechos = []
 
     def tarea():
+        for ruta_, datos, candado, kw in list(_guardados.values()):
+            try:
+                _guardar_registrado(ruta_, datos, candado, kw)
+                hechos.append(ruta_)
+            except Exception as e:                      # noqa: BLE001
+                print(f"(punto de control: no se pudo guardar {ruta_}: {type(e).__name__}: {e})", flush=True)
         for f in list(_vaciadores):
             try:
                 f()
@@ -79,7 +117,7 @@ def instalar_manejador() -> None:
     def al_recibir_term(signum, frame):
         print(f"== SIGTERM: vacío las cachés de la fase y paro (código {codigo})", flush=True)
         n = vaciar_todo(tope)
-        print(f"== {n} de {len(_vaciadores)} vaciados hechos", flush=True)
+        print(f"== {n} de {len(_vaciadores) + len(_guardados)} vaciados hechos", flush=True)
         sys.stdout.flush()
         os._exit(codigo)                                 # no espera a hilos ni a `finally`: ya se vació lo registrado
 

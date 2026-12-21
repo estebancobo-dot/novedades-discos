@@ -399,6 +399,8 @@ class Almacen:
             return self.contar(nombre) > 0
         if tipo == "cache":
             return self.cache_contar(nombre) > 0
+        if tipo == "fichero":                       # N9.301: un fichero de data/ (lo sube el punto de control); no vive en el almacén
+            return True
         raise ValueError(f"elemento de contrato desconocido: {elemento!r} (usa tabla:<nombre> o cache:<espacio>)")
 
     def _contrato(self, fase: str) -> dict:
