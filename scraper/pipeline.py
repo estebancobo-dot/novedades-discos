@@ -33,27 +33,13 @@ import time
 
 from . import candidatos_io
 from .config import RAIZ, cargar_config, ruta
+from .fases import cargar_fases, modulo_existe
 from .estado import desviacion_pct, estimado_inicial
 from .http import guardar_json
 
-# (nombre, módulo, argumentos). "mapear" resuelve etiquetas nuevas sin LLM; después se
-# vuelve a clasificar para aprovecharlas.
-FASES = [
-    ("recoger", "scraper.recoger", []),
-    ("enriquecer", "scraper.enriquecer", []),
-    ("criticas", "scraper.criticas_wikipedia", []),   # tabla de críticas de Wikipedia de los discos conocidos
-    ("busqueda_inversa", "scraper.busqueda_inversa", []),   # N0.30: pregunta a las revistas de su género por los discos sin reseña
-    ("clasificar", "scraper.clasificar", []),
-    ("mapear", "scraper.mapear", []),
-    ("clasificar_2", "scraper.clasificar", []),
-    ("artistas", "scraper.artistas", []),       # origen y discografía (MusicBrainz) y popularidad (ListenBrainz)
-    ("informe", "scraper.informe", []),
-    ("portadas", "scraper.portadas", []),       # copia a la web las portadas lentas de Cover Art Archive
-    ("web", "scraper.web", []),
-    ("referencias", "scraper.referencias", []),  # ¿perdemos discos? frente a referencias independientes
-    ("validar", "scraper.validar", []),     # comprobación automática de todas las capas (docs/validacion.md)
-    ("auditoria", "scraper.auditoria", []),  # N2.7: cruza cada petición con su prueba (docs/auditoria-mensajes.md)
-]
+# (nombre, módulo, argumentos), en orden topológico. N9.323: salen de data/fases.yaml (scraper/fases.py); si falta, la lista de siempre.
+# "mapear" resuelve etiquetas nuevas sin LLM; después se vuelve a clasificar para aprovecharlas.
+FASES = cargar_fases()
 # Valores por defecto; los reales salen de data/config.yaml → persistencia (N9.84/A21)
 CADUCIDAD_DIAS = 7          # una ejecución a medias más antigua no se reanuda: se empieza otra (cada reanudación renueva el plazo: «renovada»)
 GIT_RUTAS = ["data", "docs", "site/data", "site/rss", "site/cal", "site/img", "site/index.html"]   # index.html: la previa de la portada depende de los datos
@@ -480,7 +466,7 @@ def _main(args: list[str]) -> int:
     for nombre, modulo, extra in pendientes(estado):
         if _PARANDO.is_set():
             return _cerrar_parcial(p_estado, estado, config, git, None, "tiempo")
-        if not os.path.exists(os.path.join(RAIZ, *modulo.split(".")) + ".py"):
+        if not modulo_existe(modulo):
             estado["fases"][nombre] = {"estado": "hecha", "nota": "módulo no disponible", "fin": ahora()}
             continue
         argv = [sys.executable, "-u", "-m", "scraper.punto_control", modulo, *extra]
