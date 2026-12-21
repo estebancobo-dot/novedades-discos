@@ -112,7 +112,7 @@ def _ctx(tmp_path, monkeypatch, umb):
     return c
 
 
-def test_tamano_sitio_avisa_al_85_y_falla_al_95(tmp_path, monkeypatch):
+def test_tamano_sitio_avisa_y_falla_segun_umbrales(tmp_path, monkeypatch):
     c = _ctx(tmp_path, monkeypatch, {"tamano_sitio": {"limite_mib": 1, "aviso_pct": 85, "fallo_pct": 95}})
     (tmp_path / "site/img").mkdir(parents=True)
     f = tmp_path / "site/img/x.bin"
