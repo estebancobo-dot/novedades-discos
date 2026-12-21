@@ -113,7 +113,8 @@ def test_i4_i6_una_revista_por_hilo_y_resumen_en_estado_fuentes(tmp_path, monkey
     from scraper import candidatos_io, busqueda_inversa as B
     hoy = dt.date.today()
     cfg = B.cargar_config()
-    cfg["rutas"] = dict(cfg["rutas"], candidatos=str(tmp_path / "c.json"), estado_fuentes=str(tmp_path / "e.json"))
+    cfg["rutas"] = dict(cfg["rutas"], candidatos=str(tmp_path / "c.json"), estado_fuentes=str(tmp_path / "e.json"),
+                    busqueda_inversa_resumen=str(tmp_path / "bi.json"))      # N9.305: antes escribía en data/busqueda_inversa.json real
     cfg["busqueda_inversa"] = dict(cfg["busqueda_inversa"], fuentes=["r1", "r2"], cache=str(tmp_path / "cache.json"), guardar_cada=1)
     fuentes = [{"id": i, "nombre": i.upper(), "web": f"https://{i}.example", "familia": "blues"} for i in ("r1", "r2")]
     disco = {"id": "d1", "artista": "Neon Macaw", "titulo": "Letters to Nora", "fecha": hoy.isoformat(), "familias": ["blues"], "fuentes": [{"id": "x"}]}
