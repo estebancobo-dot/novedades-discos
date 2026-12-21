@@ -1,18 +1,18 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-21 04:56 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-20T23:33:53+00:00.
+Escrito solo el 2026-12-21 04:59 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-21T04:57:21+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 285 de 331 en verde (**86 %**) · 🟡 aviso 15 · 🔴 fallo 18 · ⚫ sin comprobar 13
+- **Requisitos**: 286 de 332 en verde (**86 %**) · 🟡 aviso 15 · 🔴 fallo 18 · ⚫ sin comprobar 13
 - **Tus peticiones del chat**: 120 de 171 cumplidas (**70 %**); 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 17/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 7/9 · W8 18/18 · W9 9/9 · W10 6/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 4/5 · W18 3/3 · W19 8/8 · W20 4/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3
 
 ## En marcha
 
-- Proceso de datos (incremental), empezado el 2026-12-20 12:47 UTC: fase **—** (7 de 14). Faltan: artistas, informe, portadas, web, referencias, validar, auditoria.
+- Proceso de datos (incremental), empezado el 2026-12-20 12:47 UTC: fase **artistas** (8 de 14). Faltan: informe, portadas, web, referencias, validar, auditoria.
 
 ## Qué falta para terminar
 
@@ -41,9 +41,9 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 
 Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o casi nunca acierta).
 
-- 🟢 **MusicBrainz**: 9803 de 11134 fichas con país de origen (88,0 %)
+- 🟢 **MusicBrainz**: 9279 de 10477 fichas con país de origen (88,6 %)
 - 🟢 **ListenBrainz**: 11077 de 11912 artistas con oyentes (93,0 %)
-- 🟢 **Deezer**: 11792 de 14711 artistas con seguidores (80,2 %)
+- 🟢 **Deezer**: 11611 de 14186 artistas con seguidores (81,8 %)
 - 🟡 **Wikidata**: 0 de 0 biografías con texto (—) — ⚠ sin consultas guardadas: la fuente no ha aportado nada
 - 🟢 **TheAudioDB**: 1572 de 7005 artistas con género o estilo (22,4 %)
 
