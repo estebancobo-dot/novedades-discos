@@ -6,6 +6,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import random
 import sqlite3
 import threading
@@ -163,6 +164,13 @@ class Navegador:
         self.robots_info: dict[str, dict] = {}    # F1-47: por web, lo que dijo su robots.txt (estado, hash, grupos, contradicción, crawl-delay)
         self.robots_vetados: dict[str, str] = {}  # F1-04: webs cuyo robots.txt se contradice (no se leen)
         self.robots_bloqueo = set(p.get("robots_estados_bloqueo") or [403, 406])   # F1-07
+        # N9.316: un robots.txt que responde 5xx = «no se lee» (RFC 9309); lista vacía = como antes (permitido)
+        self.robots_no_leer = set(p.get("robots_estados_no_leer") if p.get("robots_estados_no_leer") is not None else [500, 502, 503, 504])
+        # N9.316: el robotparser solo mira el trozo anterior a «/» del agente («mozilla»): se le da el nombre del producto
+        self.token_robots = str(config["identificacion"].get("token_robots") or "")
+        # N9.316: tras un 503/429 la web descansa para TODOS los hilos (no solo el que lo recibió)
+        self.enfriamiento_global = bool(p.get("enfriamiento_global", True))
+        self._enfriada_hasta: dict[str, float] = {}
         self.crawl_delay_maximo = float(p.get("crawl_delay_maximo", 30))
         self._robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
         self.sesion = requests.Session()
@@ -190,10 +198,16 @@ class Navegador:
             candado = self._candados.setdefault(host, threading.Lock())
         with candado:
             ahora = time.time()
-            inicio = max(ahora, self.ultimo.get(host, 0) + self._intervalo(host))
+            inicio = max(ahora, self.ultimo.get(host, 0) + self._intervalo(host), self._enfriada_hasta.get(host, 0))
             self.ultimo[host] = inicio
         if inicio > ahora:
             time.sleep(inicio - ahora)
+
+    def _enfriar(self, host: str, seg: float) -> None:
+        """N9.316: la web pidió calma (503/429): ningún hilo le hace otra petición hasta pasados `seg` segundos."""
+        if self.enfriamiento_global and seg > 0:
+            with self._candado_global:
+                self._enfriada_hasta[host] = max(self._enfriada_hasta.get(host, 0), time.time() + seg)
 
     def _contar(self, host: str, clave: str, n: int = 1) -> None:
         with self._candado_global:
@@ -330,6 +344,14 @@ class Navegador:
         """MusicBrainz, ListenBrainz y los volcados de MetaBrainz piden identificarse con el agente del proyecto."""
         return self.ua_mb if any(h in url for h in ("musicbrainz.org", "listenbrainz.org", "metabrainz.org")) else self.ua
 
+    def _agente_robots(self, url: str) -> str:
+        """Lo que se da al robotparser: el nombre del producto (así aplica el grupo `User-agent: music-release-tracker-bot`)."""
+        ua = self._ua(url)
+        if self.token_robots:
+            return self.token_robots
+        m = re.search(r"([A-Za-z][\w.-]*bot)\b", ua)
+        return m.group(1) if m else ua
+
     def _limite_servidor(self, cabeceras) -> None:
         """ListenBrainz y otros avisan en cabeceras cuando se acaba el cupo: se espera a que se renueve."""
         try:
@@ -358,13 +380,16 @@ class Navegador:
                     texto, info["grupos_comodin"], info["contradiccion"] = fusionar_grupos_comodin(r.text)   # F1-04: RFC 9309
                     rp.parse(texto.splitlines())
                     self._robots[base] = rp
-                    cd = rp.crawl_delay(self._ua(url))
+                    cd = rp.crawl_delay(self._agente_robots(url))
                     if cd:
                         info["crawl_delay"] = float(cd)
                         self.crawl_delay[host] = min(float(cd), self.crawl_delay_maximo)
                     if info["contradiccion"]:      # F1-04: prudencia, mientras el robots.txt se contradiga no se lee
                         self._robots[base] = None
                         self.robots_vetados[base] = "robots.txt contradictorio (el mismo camino con Allow y Disallow)"
+                elif r.status_code in self.robots_no_leer:      # N9.316: robots.txt caído = no se lee esa web esta ejecución
+                    self._robots[base] = None
+                    self.robots_vetados[base] = f"robots.txt responde HTTP {r.status_code} (no se puede saber qué permite)"
                 elif r.status_code in self.robots_bloqueo:   # F1-07: PopMatters (ModSecurity) responde 406 a los clientes automáticos
                     self._robots[base] = None
                     self.hosts_bloqueados[host] = f"{host}: robots.txt responde HTTP {r.status_code} a nuestro cliente (bloqueo)"
@@ -378,7 +403,7 @@ class Navegador:
         if base in self.robots_vetados:
             return False
         rp = self._robots[base]
-        return True if rp is None else rp.can_fetch(self._ua(url), url)
+        return True if rp is None else rp.can_fetch(self._agente_robots(url), url)
 
     # ------------------------------------------------------------- principal
     def es_bloqueo(self, estado: int, texto: str, cabeceras: dict) -> str | None:
@@ -436,12 +461,15 @@ class Navegador:
         intento = 0
         esperado = 0.0
 
-        def dormir(seg: float) -> bool:
+        def dormir(seg: float, enfriar: bool = False) -> bool:
             nonlocal esperado
             if esperado + seg > self.espera_total_max:
                 return False
             esperado += seg
-            time.sleep(seg)
+            if enfriar and self.enfriamiento_global:
+                self._enfriar(host, seg)        # N9.316: el descanso lo cumple `_esperar` en el siguiente intento, igual para todos los hilos
+            else:
+                time.sleep(seg)
             return True
 
         while True:
@@ -468,7 +496,9 @@ class Navegador:
             if r.status_code in (500, 502, 503, 504):
                 if intento < maximo_5xx:
                     intento += 1
-                    if dormir(self._retroceso(self.espera_503, intento)):
+                    # Retry-After también en 503; el descanso vale para todos los hilos (N9.316)
+                    seg = max(self._retroceso(self.espera_503, intento), min(self._segundos_retry_after(r.headers.get("Retry-After")), self.retry_after_max))
+                    if dormir(seg, enfriar=True):
                         continue
                 self._fallo(host)
                 self._limite_servidor(r.headers)
@@ -477,7 +507,8 @@ class Navegador:
             # Si sigue, se trata como bloqueo y se deja la web.
             if r.status_code == 429 and intento < self.reintentos_429:
                 intento += 1
-                if dormir(min(self._segundos_retry_after(r.headers.get("Retry-After")), self.retry_after_max) or self.espera_429 * intento):
+                seg = min(self._segundos_retry_after(r.headers.get("Retry-After")), self.retry_after_max) or self.espera_429 * intento
+                if dormir(seg, enfriar=True):
                     continue
             self._exito(host)
             self._limite_servidor(r.headers)

@@ -43,6 +43,7 @@ recogida:
   dispersion_reintento_musicbrainz: *mb_disp
   # N9.81-H: un «no encontrado» que vuelve a no encontrarse espera el doble (10-20 días, 20-40, 40-80…) hasta ×4. 1 = como antes.
   factor_reintento_musicbrainz_max: *mb_factor
+  escalonar_no_encontrado_tras_volcado: true   # N9.316: un volcado nuevo no invalida todos los «no encontrado» a la vez: caducan escalonados por días
   # A22: una fuente que da menos de esta fracción de la media de sus últimas lecturas se avisa como posible caída/cambio de formato.
   caida_fuente: {lecturas_historial: 4, fraccion_minima: 0.5, minimo_media: 10}
   # A18: si tantas fuentes quedan «caídas» (red sin respuesta) la recogida termina PARCIAL (código 75) tras escribir lo leído.
@@ -65,6 +66,7 @@ identificacion:
   # repositorio, NUNCA un correo (decisión del usuario, N9.84/A15). MusicBrainz y Wikimedia piden un contacto.
   contacto_url: "https://github.com/estebancobo-dot/novedades-discos"
   user_agent: "Mozilla/5.0 (compatible; music-release-tracker-bot/0.1; +https://github.com/estebancobo-dot/novedades-discos)"
+  token_robots: music-release-tracker-bot   # N9.316: nombre del producto para los grupos `User-agent:` de robots.txt (el UA completo empieza por «Mozilla»)
   user_agent_musicbrainz: "music-release-tracker-bot/0.1 ( https://github.com/estebancobo-dot/novedades-discos )"
 
 peticiones:
@@ -112,6 +114,8 @@ peticiones:
   espera_red_seg: 5              # espera tras un fallo de conexión (se multiplica por el nº de intento)
   espera_503_seg: 3              # idem tras un 503 de MusicBrainz
   espera_429_seg: 20             # idem tras un 429 sin Retry-After
+  enfriamiento_global: true      # N9.316: tras un 503/429 la web descansa para todos los hilos, no solo para el que lo recibió
+  robots_estados_no_leer: [500, 502, 503, 504]   # N9.316: robots.txt caído = no se lee esa web (RFC 9309); [] = permitido, como antes
   retry_after_max_seg: 120       # tope de la espera que pida una web con Retry-After
   # N9.81-E5: retroceso exponencial (espera × 2^(intento-1)) con un añadido aleatorio, para 5xx y fallos de red
   reintentos_5xx: 2              # 500/502/503/504 de cualquier web (MusicBrainz usa reintentos_503)

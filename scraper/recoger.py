@@ -426,7 +426,8 @@ def fase_enriquecer(c):
                      int(rec.get("dias_reintento_musicbrainz", 10)),
                      int(rec.get("dispersion_reintento_musicbrainz", 0)),
                      int(rec.get("factor_reintento_musicbrainz_max", 1)),
-                     _indice_local(config), int(rec.get("max_llamadas_musicbrainz", 0))) \
+                     _indice_local(config), int(rec.get("max_llamadas_musicbrainz", 0)),
+                     bool(rec.get("escalonar_no_encontrado_tras_volcado", True))) \
         if config["enriquecimiento"].get("musicbrainz") and "--sin-mb" not in args else None
     # modo humo: MusicBrainz solo para los primeros N discos (0 = todos); el resto sigue sin MusicBrainz, no se descarta
     limite_mb = int(rec.get("max_discos_musicbrainz", 0))
