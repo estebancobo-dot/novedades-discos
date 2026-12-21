@@ -1,0 +1,21 @@
+# N9.312: qué se saca de cada volcado JSON de MusicBrainz (scraper/volcado_mb.py `extraer`). Un volcado = una entrada en `volcados`;
+# añadir otro (label, area…) es añadir aquí una entrada, no escribir código. Se lee en streaming: los .tar.xz no caben en memoria.
+base: https://data.metabrainz.org/pub/musicbrainz/data/json-dumps/
+salida: data/cache/volcado_artistas.jsonl.gz     # un solo fichero (caché de Actions: una ruta); 1.ª línea = cabecera, última = cierre con los recuentos
+max_dias: 14                                     # un índice más viejo que esto no se usa: artistas vuelve a la API
+volcados:
+  artistas:
+    fichero: artist.tar.xz                       # ~1,78 GB
+    ids: id                                      # dónde está el MBID de la fila (ruta con puntos; «*» recorre una lista)
+    conservar: [id, name, sort-name, type, country, area, begin-area, life-span, genres, tags]   # lo que lee artistas.origen()
+    relaciones:                                  # solo estas (el resto no se usa y pesaría varios GB): tipo de relación → se guarda recortada
+      tipos: ["member of band", collaboration, wikidata]
+    nombres:                                     # índice de nombre + alias para los artistas SIN MBID (se desambiguan con su discografía)
+      activo: true
+      conservar: [id, name, sort-name, type, country]
+    minimo_filas: 10000                          # menos filas que esto = descarga o filtro malos: no se sustituye el índice anterior
+  grupos:
+    fichero: release-group.tar.xz                # ~1 GB
+    ids: "artist-credit.*.artist.id"
+    conservar: [id, title, first-release-date, primary-type, secondary-types]
+    minimo_filas: 50000

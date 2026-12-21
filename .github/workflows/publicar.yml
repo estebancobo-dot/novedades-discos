@@ -45,7 +45,7 @@ jobs:
           URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
           git fetch -q origin datos
-          python -m scraper.ramas superponer --excluir=data/cache/http/    # la caché de páginas no se publica ni hace falta
+          python -m scraper.ramas superponer --excluir=data/cache/http/ --excluir=data/cache/radar_deezer.json    # la caché de páginas y la de Deezer (sus términos prohíben copias; N9.322) no se publican ni hacen falta
           # N9.84/A19: la web se regenera ENTERA (7,5 s; antes solo la previa) con el código de main y los datos de `datos`: un cambio en
           # el generador llega a Pages sin esperar a que acabe una carga de 5 h en la cola `datos` (y la previa de index.html sale de los mismos datos).
           python -m scraper.web

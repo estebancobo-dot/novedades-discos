@@ -33,6 +33,7 @@ import time
 
 from . import candidatos_io
 from .config import RAIZ, cargar_config, ruta
+from .estado import desviacion_pct, estimado_inicial
 from .http import guardar_json
 
 # (nombre, módulo, argumentos). "mapear" resuelve etiquetas nuevas sin LLM; después se
@@ -58,6 +59,7 @@ CADUCIDAD_DIAS = 7          # una ejecución a medias más antigua no se reanuda
 GIT_RUTAS = ["data", "docs", "site/data", "site/rss", "site/cal", "site/img", "site/index.html"]   # index.html: la previa de la portada depende de los datos
 CODIGO_PARCIAL = 75
 FUERA_DE_GIT = {"cache_http": "data/cache/http", "cache_lecturas": "data/cache/lecturas", "indice_volcado_mb": "data/cache/volcado_mb.jsonl.gz",
+                "indice_volcado_artistas": "data/cache/volcado_artistas.jsonl.gz",
                 "almacen_datos": "data/almacen_datos.db"}
 
 _CANDADO_GIT = threading.Lock()      # el hilo de subida periódica y el hilo principal no usan git a la vez
@@ -347,6 +349,19 @@ def registrar_metricas(estado: dict, config: dict | None = None, maximo: int = 5
     return reg
 
 
+def resumen_en_action(estado: dict) -> None:
+    """N9.317: métricas por fase en el resumen de la Action (GITHUB_STEP_SUMMARY); sin Action no hace nada y nunca falla."""
+    destino = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not destino:
+        return
+    try:
+        from .estado import resumen_fases_md
+        with open(destino, "a", encoding="utf-8") as f:
+            f.write(resumen_fases_md(estado))
+    except Exception:                                       # noqa: BLE001
+        pass
+
+
 def escribir_estado() -> None:
     """docs/estado.md al día (qué está hecho, en marcha y pendiente) sin que el usuario tenga que preguntar."""
     from .estado import escribir_sin_fallar
@@ -480,6 +495,12 @@ def _main(args: list[str]) -> int:
                 argv.append(f"--fechas={fechas}")
         print(f"== {nombre} ({ahora()})", flush=True)
         estado["fases"][nombre] = {"estado": "en_curso", "inicio": ahora()}
+        try:                                                # N9.317: estimado al empezar = lo que tardó la última vez
+            est0 = estimado_inicial((cargar_estado(ruta((config.get("rutas") or {}).get("metricas_carga", "data/metricas_carga.json"))) or {}).get("ejecuciones"), nombre)
+            if est0:
+                estado["fases"][nombre]["estimado_seg"] = round(est0)
+        except Exception:                                   # noqa: BLE001 — una métrica nunca para la carga
+            pass
         _guardar(p_estado, estado)
         escribir_estado()
         if git:
@@ -493,9 +514,12 @@ def _main(args: list[str]) -> int:
             r = _correr(argv, espera_parada)
         fase = estado["fases"][nombre]
         fase.update({"fin": ahora(), "segundos": round(time.time() - t0)})
+        fase["desviacion_pct"] = desviacion_pct(fase.get("estimado_seg"), fase["segundos"])      # N9.317: estimado frente a real
         if "NOVEDADES_METRICAS_FASE" not in env_previo:
             os.environ.pop("NOVEDADES_METRICAS_FASE", None)
             vol = cargar_estado(vol_fase) or {}
+            if vol.get("unidades"):                         # N9.317: unidades hechas y totales que la fase vuelca (si las sabe)
+                fase["unidades"] = vol["unidades"]
             if vol.get("hosts"):
                 fase["servicios"] = vol["hosts"]
                 fase["peticiones"] = vol.get("peticiones", 0)
@@ -527,6 +551,7 @@ def _main(args: list[str]) -> int:
             print(f"!! La fase {nombre} ha fallado (código {r}). Al relanzar se seguirá desde aquí.", flush=True)
             return 1
         fase["estado"] = "hecha"
+        resumen_en_action(estado)
         _guardar(p_estado, estado)
         escribir_estado()
         if git:

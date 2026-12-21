@@ -105,6 +105,13 @@ jobs:
           path: data/cache/volcado_mb.jsonl.gz
           key: volcado-mb-no-existe
           restore-keys: volcado-mb-
+      # N9.312: índice de artistas del volcado (fichas y discografías de nuestros artistas); si no existe, `artistas` usa la API.
+      - name: Recuperar el índice de artistas del volcado (si existe)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cache/volcado_artistas.jsonl.gz
+          key: volcado-artistas-no-existe
+          restore-keys: volcado-artistas-
       - name: Fases (recoger → enriquecer → clasificar → mapear → informe → web)
         id: fases
         env:

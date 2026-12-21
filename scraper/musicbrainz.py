@@ -48,7 +48,9 @@ def _serializar(v) -> str:
 
 class MusicBrainz:
     def __init__(self, nav: Navegador, ruta_cache: str, umbral: float = 0.86, dias_reintento: int = 10,
-                 dispersion_dias: int = 0, factor_reintento_max: int = 1, local=None, max_llamadas: int = 0):
+                 dispersion_dias: int = 0, factor_reintento_max: int = 1, local=None, max_llamadas: int = 0,
+                 escalonar_volcado: bool = True):
+        self.escalonar_volcado = escalonar_volcado      # N9.316: False = un volcado nuevo invalida todos los «no encontrado» a la vez (como antes)
         self.dias_reintento = dias_reintento
         # N9.81-H: cada «no encontrado» seguido de otro duplica la espera (10-20 días, 20-40, 40-80…) hasta ×factor_reintento_max;
         # 1 = como antes. `intentos` es una clave nueva y opcional: las entradas guardadas sin ella cuentan como 1.
@@ -168,12 +170,35 @@ class MusicBrainz:
             self.completar(res)
         return res or None
 
+    def por_gid(self, gid: str, completar: bool = True) -> dict | None:
+        """N9.311: el disco por su id de release-group (un radar ya lo trae): primero el índice local, si no UNA consulta
+        `release-group/<id>` (sin búsqueda por nombre). Devuelve lo mismo que `buscar`; None si no se pudo (entonces se busca por nombre)."""
+        k = f"gid:{gid}"
+        res = self.cache.get(k)
+        if res is None:
+            fila = self.local.por_id(gid) if self.local and hasattr(self.local, "por_id") else None
+            if fila:
+                self.desde_local += 1
+            else:
+                fila = self._json(f"release-group/{gid}?fmt=json&inc=artist-credits")
+            if not fila or not fila.get("id"):
+                return None                   # 404 o error de red: no se guarda nada
+            res = self._resultado(fila, 1.0)
+            self.cache[k] = res
+        if res and completar:
+            self.completar(res)
+        return res or None
+
     def _no_encontrado_vigente(self, res: dict, k: str) -> bool:
         """¿Sigue valiendo un «no encontrado»? Si se buscó con el índice de un volcado, vale hasta que cambie el volcado (no caduca por
         días); si no, la regla de siempre: días + dispersión fija por clave, × el nº de intentos hasta `factor_reintento_max`."""
         v = res.get("volcado")
-        if v is not None:
-            return self.volcado_id is None or v == self.volcado_id
+        if v is not None and (self.volcado_id is None or v == self.volcado_id):
+            return True
+        # Volcado NUEVO (N9.316): antes todos los «no encontrado» del volcado anterior caducaban a la vez (≈8.000 búsquedas en una carga).
+        # Ahora cada uno caduca por la regla de días (escalonada por clave), contando desde el día en que se buscó.
+        if v is not None and not self.escalonar_volcado:
+            return False
         dias = (dt.date.today() - dt.date.fromisoformat(res["no_encontrado"])).days
         factor = min(2 ** (int(res.get("intentos") or 1) - 1), self.factor_reintento_max)
         return dias < dias_escalonados(self.dias_reintento, self.dispersion_dias, k) * factor

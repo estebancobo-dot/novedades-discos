@@ -92,7 +92,40 @@ def etiqueta_de_interes(rg: dict, etiquetas: set[str]) -> bool:
     """¿El propio disco (release-group) lleva en MusicBrainz una de las etiquetas de `etiquetas_disco`?
     Sirve para géneros pequeños (synthwave) cuyos artistas casi nunca tienen etiquetas propias: el 8-dic-2026
     MusicBrainz tenía 100 álbumes de synthwave de 2025 y solo 5 estaban en la web."""
-    return bool(etiquetas) and any(normalizar(t.get("name")) in etiquetas for t in rg.get("tags") or [] if isinstance(t, dict))
+    return bool(etiquetas) and any(normalizar(t.get("name") if isinstance(t, dict) else t) in etiquetas for t in rg.get("tags") or [])
+
+
+def _indice_para_radar(cfg: dict, config: dict, lo: dt.date):
+    """N9.310: el índice del volcado si sirve para esta lectura (existe, es del formato con etiquetas y cubre desde `lo`); si no, None y se usa la API."""
+    if not cfg.get("desde_indice"):
+        return None, None
+    from .volcado_mb import FORMATO_INDICE, Indice
+    p = ruta(((config or {}).get("rutas") or {}).get("indice_volcado_mb", "data/cache/volcado_mb.jsonl.gz"))
+    try:
+        ind = Indice.cargar(p)
+        # el índice solo guarda álbumes y EP desde `volcados.desde_anio`: una ventana anterior no cabe
+        if ind.formato < FORMATO_INDICE or lo.year < int(((config or {}).get("volcados") or {}).get("desde_anio", 2023)):
+            return None, None
+        return ind, {"volcado": ind.version}
+    except (OSError, ValueError, TypeError):
+        return None, None
+
+
+def _fecha_inicio(f: str | None) -> dt.date | None:
+    """Primer día que cubre una fecha de MusicBrainz ('2026' → 1-ene, '2026-03' → 1-mar); None si no es una fecha."""
+    try:
+        partes = [int(x) for x in (f or "").split("-")]
+        return dt.date(partes[0], partes[1] if len(partes) > 1 else 1, partes[2] if len(partes) > 2 else 1)
+    except (ValueError, IndexError):
+        return None
+
+
+def _filas_del_indice(ind, lo: dt.date, hi: dt.date, tipos: set[str]):
+    """Las filas del índice con tipo principal en `tipos` y fecha de salida entre lo y hi (misma regla que la consulta a la API)."""
+    for fila in (r for v in ind.idx.values() for r in v):
+        ini = _fecha_inicio(fila.get("first-release-date"))
+        if fila.get("primary-type") in tipos and ini and lo <= ini <= hi:
+            yield fila
 
 
 def leer_radar(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente:
@@ -106,12 +139,18 @@ def leer_radar(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente:
     tipos = cfg.get("tipos", "primarytype:album")
     etiquetas_rg = {normalizar(str(e)) for e in cfg.get("etiquetas_disco") or []}
     vistos = set()
-    tramos = list(_trozos_mensuales(lo, hi))
-    # MusicBrainz tarda segundos en responder: varios tramos a la vez, sin pasar de su ritmo (candado por web)
-    with ThreadPoolExecutor(max_workers=max(1, int(cfg.get("hilos", 4)))) as ex:
-        resultados = list(ex.map(lambda t: _paginas(nav, t[0], t[1], tipos), tramos))
+    ind, meta = _indice_para_radar(cfg, config, lo)
+    if ind is not None:                       # N9.310: 0 peticiones a musicbrainz.org (el índice tiene hasta ~7 días de retraso)
+        filas = list(_filas_del_indice(ind, lo, hi, set(cfg.get("tipos_indice") or ["Album"])))
+        resultados, desde_indice = [filas], True
+    else:
+        tramos = list(_trozos_mensuales(lo, hi))
+        # MusicBrainz tarda segundos en responder: varios tramos a la vez, sin pasar de su ritmo (candado por web)
+        with ThreadPoolExecutor(max_workers=max(1, int(cfg.get("hilos", 4)))) as ex:
+            resultados = list(ex.map(lambda t: _paginas(nav, t[0], t[1], tipos), tramos))
+        desde_indice = False
     for filas in resultados:
-        res.paginas += 1
+        res.paginas += 0 if desde_indice else 1
         for rg in filas:
             if rg["id"] in vistos or rg.get("secondary-types"):
                 continue
@@ -128,8 +167,8 @@ def leer_radar(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente:
                 f = None
             res.items.append(Item(fuente=cfg["id"], artista=nombre, titulo=rg.get("title") or "", fecha=f,
                                   fecha_tipo="lanzamiento", tipo=rg.get("primary-type"),
-                                  url=f"https://musicbrainz.org/release-group/{rg['id']}"))
-    res.detalle = f"{len(ids)} artistas por id y {len(nombres)} por nombre"
+                                  url=f"https://musicbrainz.org/release-group/{rg['id']}", mbid=rg["id"]))
+    res.detalle = f"{len(ids)} artistas por id y {len(nombres)} por nombre" + (f" · desde el índice del volcado {meta.get('volcado')} (0 peticiones)" if desde_indice else "")
     return res
 
 
@@ -267,13 +306,14 @@ def leer_radar_listenbrainz(nav, cfg, hoy, desde=None, config=None) -> Resultado
     tax = Taxonomia(cargar_yaml(config["rutas"]["taxonomia"]))
     lo = desde or hoy - dt.timedelta(days=int(cfg.get("dias_atras", 28)))
     hi = hoy + dt.timedelta(days=int(cfg.get("dias_adelante", 90)))
-    dias = int(cfg.get("dias_por_peticion", 7))
+    dias = min(int(cfg.get("dias_por_peticion", 7)), int(cfg.get("dias_maximo_peticion", 90)))     # la API admite hasta 90 días por petición
     vistos = set()
     fin = lo + dt.timedelta(days=dias - 1)
     while True:
         fin = min(fin, hi)
         url = f"{LB_FRESCOS}?release_date={fin.isoformat()}&days={dias}&past=true&future={'true' if fin >= hoy else 'false'}&sort=release_date"
-        r = nav.get(url, acepta="application/json")
+        # las respuestas de 90 días pesan decenas de MB: con `guardar_en_cache: false` no se meten en la caché HTTP (N9.315)
+        r = nav.get(url, acepta="application/json", **({} if cfg.get("guardar_en_cache", True) else {"guardar": False, "usar_cache": False}))
         res.paginas += 1
         if r.estado == 200:
             try:
@@ -300,7 +340,7 @@ def leer_radar_listenbrainz(nav, cfg, hoy, desde=None, config=None) -> Resultado
                 res.items.append(Item(fuente=cfg["id"], artista=x.get("artist_credit_name") or "", titulo=x.get("release_name") or "",
                                       fecha=f, fecha_tipo="lanzamiento", tipo="Album",
                                       url=f"https://musicbrainz.org/release-group/{x.get('release_group_mbid')}",
-                                      genero=", ".join(x.get("release_tags") or []) or None))
+                                      genero=", ".join(x.get("release_tags") or []) or None, mbid=x.get("release_group_mbid") or None))
         if fin >= hi:
             break
         fin += dt.timedelta(days=dias)

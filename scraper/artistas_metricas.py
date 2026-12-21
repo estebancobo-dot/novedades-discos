@@ -54,9 +54,13 @@ class Medidor:
                 if d:
                     por_web[w] = d
             suma = lambda k: sum(x.get(k, 0) for x in por_web.values())
+            red, ms = suma("red"), suma("ms")
+            lat = sorted(x for w in webs for x in list((getattr(self.nav, "latencias_ms", {}) or {}).get(w, ())))
             reg = {"segundos": round(seg, 2), "peticiones": suma("red"),
                    "cache": suma("cache") + suma("304") + suma("404_cache"), "errores": suma("errores"),
                    "bytes": suma("bytes"), "por_web": por_web}
+            if red and ms:                    # N9.313: latencia real por petición (media y percentil 90) y fallos 5xx; solo si hay medida
+                reg.update({"ms_por_peticion": round(ms / red), "ms_p90": lat[int(len(lat) * 0.9)] if lat else 0, "5xx": suma("5xx")})
             with self._candado:
                 prev = self.trabajos.get(nombre)
                 self.trabajos[nombre] = reg if not prev else self._sumar(prev, reg)
@@ -67,7 +71,10 @@ class Medidor:
         out = {k: round(a[k] + b[k], 2) if k == "segundos" else a[k] + b[k] for k in ("segundos", "peticiones", "cache", "errores", "bytes")}
         pw = {w: {k: a["por_web"].get(w, {}).get(k, 0) + b["por_web"].get(w, {}).get(k, 0)
                   for k in set(a["por_web"].get(w, {})) | set(b["por_web"].get(w, {}))} for w in set(a["por_web"]) | set(b["por_web"])}
-        return {**out, "por_web": pw}
+        extra = {k: b[k] for k in ("ms_por_peticion", "ms_p90") if k in b}
+        if "5xx" in a or "5xx" in b:
+            extra["5xx"] = a.get("5xx", 0) + b.get("5xx", 0)
+        return {**out, **extra, "por_web": pw}
 
     def registro(self) -> dict:
         with self._candado:

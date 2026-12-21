@@ -1,0 +1,45 @@
+# N9.322 (21-dic-2026): términos de uso por servicio. Una entrada por dominio (se casa con el final del dominio de `web` de cada fuente
+# de data/fuentes.yaml); lo que no tenga entrada propia usa `por_defecto`. `scraper.validar` (comprobación `terminos_fuentes`) falla si una
+# fuente activa no tiene términos, si falta la fecha `revisado` o si pasaron más de `revision_max_dias` desde la revisión.
+#   uso            qué permiten los términos, en una frase (leído en la fuente indicada en `url`)
+#   revisado       fecha en que se leyó (AAAA-MM-DD)
+#   decision       qué hacemos y por qué
+#   no_publicar    ficheros (nombre) que NUNCA deben estar en site/ por esta fuente (la comprobación mira la web generada)
+# La web es un prototipo no comercial (decisión del usuario, 21-dic-2026). Si eso cambia, hay que volver a revisar las entradas con
+# `uso_no_comercial: true`.
+revision_max_dias: 400
+
+por_defecto:
+  uso: "Páginas públicas de revistas; se leen sus páginas y feeds permitidos por robots.txt, a ritmo bajo, y de cada reseña se guarda solo el enlace, el titular, la nota y una frase corta"
+  revisado: "2026-12-21"
+  decision: "Se respeta robots.txt (Navegador); si una web lo prohíbe o la vetan sus términos, se apaga la fuente (ver `activa: false` en fuentes.yaml)"
+
+dominios:
+  deezer.com:
+    uso: "Prohíben crear una copia o base de datos local del contenido (metadatos incluidos) y exigen uso privado y no comercial"
+    url: "https://developers.deezer.com/termsofuse"
+    revisado: "2026-12-21"
+    uso_no_comercial: true
+    decision: "Prototipo no comercial (decisión del usuario). Se usa solo como señal de «hay un álbum nuevo de este artista»; la caché de números de artista (radar_deezer.json) vive en la rama `datos` y no se publica nunca en la web; la web solo enseña título, artista y enlace/portada de cada disco, no copias del catálogo de Deezer."
+    no_publicar: [radar_deezer.json]
+  bandcamp.com:
+    uso: "Restringen guardar su contenido; se leen sus páginas públicas de forma educada"
+    url: "https://bandcamp.com/terms_of_use"
+    revisado: "2026-12-21"
+    decision: "Una petición cada 4 s como máximo, respetando robots.txt; se guardan solo metadatos de un disco (títulos, etiquetas, fecha, enlace), nunca audio ni textos largos"
+  musicbrainz.org:
+    uso: "Datos abiertos (CC0 y CC BY-NC-SA según la tabla); API a 1 petición por segundo y con User-Agent propio"
+    url: "https://musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting"
+    revisado: "2026-12-21"
+    uso_no_comercial: true
+    decision: "Máximo 1 petición por segundo; los datos con licencia NC solo se usan mientras la web sea no comercial"
+  listenbrainz.org:
+    uso: "API pública gratuita con límites de uso; datos abiertos"
+    url: "https://listenbrainz.readthedocs.io/en/latest/users/api/index.html"
+    revisado: "2026-12-21"
+    decision: "Peticiones por lotes y respetando las cabeceras de límite"
+  wikipedia.org:
+    uso: "Texto bajo CC BY-SA; API de MediaWiki con límite de cortesía"
+    url: "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use"
+    revisado: "2026-12-21"
+    decision: "De la plantilla de valoraciones se guarda la nota y el enlace a la cita original; se atribuye la fuente"

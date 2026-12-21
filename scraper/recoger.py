@@ -85,10 +85,21 @@ def _fin_periodo(s: str | None) -> dt.date | None:
 _CAMPOS_FECHA = ("fecha", "fecha_publicacion")
 
 
-def _huella(cfg: dict, lectura_desde: dt.date) -> str:
-    """Cambia si cambia la definición de la fuente o el tramo de fechas a leer."""
+def ventana_huella(config: dict, args: list, incremental: bool) -> list:
+    """Qué tramo se lee, SIN la fecha de hoy (N9.315): modo y tamaño de la ventana. Con la fecha, una reanudación tras
+    medianoche UTC invalidaba todas las lecturas aunque tuvieran pocas horas."""
+    rec = config.get("recogida") or {}
+    if incremental:
+        return ["incremental", int(rec.get("dias_relectura_incremental", 21))]
+    v = config.get("ventana") or {}
+    fechas = next((a.split("=", 1)[1] for a in args if a.startswith("--fechas=")), None)
+    return ["completa", v.get("meses_atras"), v.get("anios_completos"), (config.get("reglas") or {}).get("margen_dias"), fechas]
+
+
+def _huella(cfg: dict, ventana) -> str:
+    """Cambia si cambia la definición de la fuente o el tramo a leer (`ventana`: ver `ventana_huella`; una fecha también vale)."""
     from .lectores import VERSION_LECTURA     # y si cambia lo que sacan los lectores (VERSION_LECTURA)
-    return hashlib.sha1(json.dumps([cfg, lectura_desde.isoformat(), VERSION_LECTURA], sort_keys=True, default=str).encode()).hexdigest()
+    return hashlib.sha1(json.dumps([cfg, ventana.isoformat() if hasattr(ventana, 'isoformat') else ventana, VERSION_LECTURA], sort_keys=True, default=str).encode()).hexdigest()
 
 
 def guardar_lectura(carpeta: str, res: ResultadoFuente, huella: str) -> None:
@@ -239,6 +250,7 @@ def fase_preparar(c):
     fusionar = incremental or ("--fusionar" in args and hay_candidatos)
     rec = config.get("recogida") or {}
     lectura_desde = hoy - dt.timedelta(days=int(rec.get("dias_relectura_incremental", 21))) if incremental else desde - margen
+    c.huella_ventana = ventana_huella(config, args, incremental)
     nav = Navegador(config, RAIZ)
     por_id = {f["id"]: f for f in fuentes}
 
@@ -264,7 +276,7 @@ def fase_leer(c):
     carpeta_lecturas = ruta(config["rutas"].get("cache_lecturas", "data/cache/lecturas"))
     horas_lectura = 0 if "--refrescar" in args else float(rec.get("horas_validez_lecturas", 30))
     def leer_una(f):
-        huella = _huella(f, lectura_desde)
+        huella = _huella(f, c.huella_ventana)
         res = cargar_lectura(carpeta_lecturas, f["id"], huella, horas_lectura)
         if res is not None:
             res.detalle = (res.detalle + " (lectura guardada)").strip()
@@ -296,7 +308,7 @@ def fase_leer(c):
                 nuevo = ResultadoFuente(f["id"], "error", f"{type(e).__name__}: {str(e)[:200]}")
             if nuevo.items:
                 nuevo.detalle = (nuevo.detalle + " (al reintentar)").strip()
-                guardar_lectura(carpeta_lecturas, nuevo, _huella(f, lectura_desde))
+                guardar_lectura(carpeta_lecturas, nuevo, _huella(f, c.huella_ventana))
                 lecturas[i] = (f, nuevo)
     modo_lectura = "incremental" if incremental else "completa"
     cfg_caida = rec.get("caida_fuente") or {}
@@ -422,7 +434,8 @@ def fase_enriquecer(c):
                      int(rec.get("dias_reintento_musicbrainz", 10)),
                      int(rec.get("dispersion_reintento_musicbrainz", 0)),
                      int(rec.get("factor_reintento_musicbrainz_max", 1)),
-                     _indice_local(config), int(rec.get("max_llamadas_musicbrainz", 0))) \
+                     _indice_local(config), int(rec.get("max_llamadas_musicbrainz", 0)),
+                     bool(rec.get("escalonar_no_encontrado_tras_volcado", True))) \
         if config["enriquecimiento"].get("musicbrainz") and "--sin-mb" not in args else None
     # modo humo: MusicBrainz solo para los primeros N discos (0 = todos); el resto sigue sin MusicBrainz, no se descarta
     limite_mb = int(rec.get("max_discos_musicbrainz", 0))
@@ -467,7 +480,11 @@ def fase_enriquecer(c):
         if con_mb is not None and d["clave"] not in con_mb:
             d["mb"], d["mb_artistas"] = None, []
             return
-        d["mb"] = mb.buscar(it0.artista, it0.titulo, inter, completar=not solo_mixta) if mb else None
+        # N9.311: un disco de radar ya trae su mbid: se consulta por id (una ficha), no con la búsqueda por nombre; si falla, la de siempre
+        gid = mbid_rg_de(d)
+        d["mb"] = (mb.por_gid(gid, completar=not solo_mixta) if gid else None) if mb else None
+        if mb and not d["mb"]:
+            d["mb"] = mb.buscar(it0.artista, it0.titulo, inter, completar=not solo_mixta)
         d["mb_artistas"] = [mb.artista(a) for a in (d["mb"] or {}).get("artistas_id", [])[:int(rec.get("artistas_mb_por_disco", 2))]] if mb and d["mb"] else []
         if solo_mixta and d["mb"]:
             etiquetas = [e for a in d["mb_artistas"] for e in (a.get("generos") or []) + (a.get("etiquetas") or [])
@@ -912,6 +929,11 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
     for it in grupo:
         _anadir_fuente(disco, it, por_id)
     return disco
+
+
+def mbid_rg_de(d: dict) -> str | None:
+    """N9.311: el mbid del release-group que traen los items del grupo (los radares de MusicBrainz y ListenBrainz), o None."""
+    return next((i.mbid for i in d["items"] if getattr(i, "mbid", None)), None)
 
 
 def claves_item() -> list[str]:

@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**713 tareas** · pendientes 415 · en curso 159 · hechas 139
+**778 tareas** · pendientes 465 · en curso 174 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -563,26 +563,91 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 552 | N9.307 | enriquecer: try/except por disco (pool.map sin protección tumba la fase), escribir candidatos cada 2.000 discos con escritura atómica, refrescar entradas TheAudioDB con f=="0", Discogs a 1,1 s si hay DISCOGS_TOKEN, Bandcamp sin contar lecturas de caché contra el tope y con caducidad en errores. | en_curso | — | **sí** |  | después |
 | 553 | N9.308 | portadas: fase no crítica; topes altos (propias_max_por_ejecucion, variantes) y política de variantes (no generar -1000 de Deezer; 800 px solo para CAA y revistas); robots.txt y pausa por host en copiar_propias (hoy 8 hilos sin robots); `portadas --seco`; alarma de 1 GB de Pages en validar; condiciones de Deezer (C8) resueltas antes de seguir copiando. | en_curso | — | **sí** |  | después |
 | 554 | N9.309 | Tamaño y duplicados: ids de disco únicos (3 duplicados: 18.091 discos dan 18.088 páginas) y alarma a 85 MB por fichero versionado (discos.json 71,5 MB, novedades.db 69,6 MB; límite duro de GitHub 100 MB). | en_curso | — | **sí** |  | después |
-| 555 | N9.310 | Índice del volcado ampliado: release-group con tags, géneros, primera fecha, tipo y artist-credit (artista, país, géneros); sustituye a radar_musicbrainz (65-82 min) con 0 llamadas. Construcción medida: 8 min 44 s, 41 MB. | pendiente | — | **sí** |  | después |
-| 556 | N9.311 | mbid de los radares en `Item` y consulta por gid en recoger.py:462 (hoy se ignora y se busca por nombre; el 42 % de los candidatos aceptados vienen solo de radares). Sube la versión en contratos.yaml. | pendiente | — | **sí** |  | después |
-| 557 | N9.312 | Volcado de artistas como fuente primaria de ficha y discografía: extractor genérico (data/volcados.yaml) sobre artist.tar.xz (1,78 GB) y release-group.tar.xz, índice a nuestros ~12.500 MBID guardado en datos, índice local de nombre+alias para los 2.102 sin MBID. Une N9.134 y N9.81-C-T-A9. Medido: 4-12 min de CPU extrapolados; falta medir MB/s del runner. | pendiente | N9.301 | no |  | después |
-| 558 | N9.313 | artistas por subpasos: estado_artistas.json con huella y presupuesto en minutos por subpaso (fama, popularidad, nombres, fichas, parecidos, biografías), el bucle de fichas retoma sin repetir, `fallo` solo con 404 (no con 503), orden determinista, medir latencia por petición, popularidad_estado.json subido. Parte principal de N9.133. | pendiente | N9.301 | no |  | después |
-| 559 | N9.314 | Wikidata por SPARQL en lotes de 300-500 QIDs (de ~12.500 peticiones a ~35; tamaño de lote sin verificar) y parecidos de ListenBrainz en carril propio con presupuesto y guardado incremental (plan B local por tags o miembros). | pendiente | N9.313 | no |  | después |
-| 560 | N9.315 | ListenBrainz fresh-releases con days=90 (hoy 7 días por petición; respuesta de 33,7 MB que no debe ir a la caché HTTP) y huella de lectura sin la fecha de hoy (una reanudación tras medianoche UTC relee todo). | pendiente | — | **sí** |  | después |
-| 561 | N9.316 | Limpieza de MusicBrainz y HTTP: «no encontrado» con volcado caduca escalonado (hoy ~8.000 búsquedas a la vez en cada volcado nuevo), enfriamiento global por 503 y Retry-After, estado por intento (63 % de intentos perdidos), User-Agent y robots (grupos por nombre de bot, 5xx = no leer), estado «caída» real. | pendiente | — | **sí** |  | después |
-| 562 | N9.317 | Estimador de tiempo medido: guardar unidades hechas y totales por fase, calcular el restante con el ritmo reciente y comparar con lo real al acabar; prueba de humo con el mismo SHA de código antes de cada carga larga; métricas por fase en GITHUB_STEP_SUMMARY. | pendiente | — | **sí** |  | después |
-| 563 | N9.318 | Campo `prueba:` ejecutable en cada tarea y `python -m scraper.tareas --auditar`: una tarea hecha exige una prueba que pase (102 de 139 hechas no tienen evidencia); cerrar con evidencia las «hecha en código» desfasadas (≈60 identificadas en los informes). | pendiente | — | **sí** |  | después |
-| 564 | N9.319 | Medida de la muestra ciega con intervalo de Wilson al 95 % y doble pasada independiente con kappa; muestra estratificada también por año. La VARA del 85 % (exacta 69,4 % / principal 89,2 % / F1 0,88) la decide el usuario: no se cambia sin su decisión. | pendiente | — | **sí** |  | después |
+| 555 | N9.310 | Índice del volcado ampliado: release-group con tags, géneros, primera fecha, tipo y artist-credit (artista, país, géneros); sustituye a radar_musicbrainz (65-82 min) con 0 llamadas. Construcción medida: 8 min 44 s, 41 MB. | en_curso | — | **sí** |  | después |
+| 556 | N9.311 | mbid de los radares en `Item` y consulta por gid en recoger.py:462 (hoy se ignora y se busca por nombre; el 42 % de los candidatos aceptados vienen solo de radares). Sube la versión en contratos.yaml. | en_curso | — | **sí** |  | después |
+| 557 | N9.312 | Volcado de artistas como fuente primaria de ficha y discografía: extractor genérico (data/volcados.yaml) sobre artist.tar.xz (1,78 GB) y release-group.tar.xz, índice a nuestros ~12.500 MBID guardado en datos, índice local de nombre+alias para los 2.102 sin MBID. Une N9.134 y N9.81-C-T-A9. Medido: 4-12 min de CPU extrapolados; falta medir MB/s del runner. | en_curso | N9.301 | no |  | después |
+| 558 | N9.313 | artistas por subpasos: estado_artistas.json con huella y presupuesto en minutos por subpaso (fama, popularidad, nombres, fichas, parecidos, biografías), el bucle de fichas retoma sin repetir, `fallo` solo con 404 (no con 503), orden determinista, medir latencia por petición, popularidad_estado.json subido. Parte principal de N9.133. | en_curso | N9.301 | no |  | después |
+| 559 | N9.314 | Wikidata por SPARQL en lotes de 300-500 QIDs (de ~12.500 peticiones a ~35; tamaño de lote sin verificar) y parecidos de ListenBrainz en carril propio con presupuesto y guardado incremental (plan B local por tags o miembros). | en_curso | N9.313 | no |  | después |
+| 560 | N9.315 | ListenBrainz fresh-releases con days=90 (hoy 7 días por petición; respuesta de 33,7 MB que no debe ir a la caché HTTP) y huella de lectura sin la fecha de hoy (una reanudación tras medianoche UTC relee todo). | en_curso | — | **sí** |  | después |
+| 561 | N9.316 | Limpieza de MusicBrainz y HTTP: «no encontrado» con volcado caduca escalonado (hoy ~8.000 búsquedas a la vez en cada volcado nuevo), enfriamiento global por 503 y Retry-After, estado por intento (63 % de intentos perdidos), User-Agent y robots (grupos por nombre de bot, 5xx = no leer), estado «caída» real. | en_curso | — | **sí** |  | después |
+| 562 | N9.317 | Estimador de tiempo medido: guardar unidades hechas y totales por fase, calcular el restante con el ritmo reciente y comparar con lo real al acabar; prueba de humo con el mismo SHA de código antes de cada carga larga; métricas por fase en GITHUB_STEP_SUMMARY. | en_curso | — | **sí** |  | después |
+| 563 | N9.318 | Campo `prueba:` ejecutable en cada tarea y `python -m scraper.tareas --auditar`: una tarea hecha exige una prueba que pase (102 de 139 hechas no tienen evidencia); cerrar con evidencia las «hecha en código» desfasadas (≈60 identificadas en los informes). | en_curso | — | **sí** |  | después |
+| 564 | N9.319 | Medida de la muestra ciega con intervalo de Wilson al 95 % y doble pasada independiente con kappa; muestra estratificada también por año. La VARA del 85 % (exacta 69,4 % / principal 89,2 % / F1 0,88) la decide el usuario: no se cambia sin su decisión. | en_curso | — | **sí** |  | después |
 | 565 | N9.320 | Filtro por embeddings estáticos (Model2Vec) antes de Wikidata (umbral 0,7: cobertura 71 %, acuerdo 87 %; medido contra etiquetas clasificadas por Claude) y paso LLM del plan Pro movido entre mapear y clasificar_2 (hoy al final obliga a repetir artistas, web y validar); debe funcionar con 0 llamadas al LLM. | pendiente | — | **sí** |  | después |
-| 566 | N9.321 | Reseñas: es_resena con lista blanca (2 falsos positivos reales), webs vetadas recordadas, índice local por revista (descargar posts y casar en memoria: coste ∝ posts, no discos×revistas), búsqueda dirigida por oyentes del disco, nota normalizada por medio y bayesiana, denominador de cobertura configurable (decisión del usuario: universo «con señal» 8.008 discos = 45,9 %). | pendiente | — | **sí** |  | después |
-| 567 | N9.322 | Cumplimiento de términos: Deezer prohíbe copia o base de datos local del contenido y exige uso privado no comercial, y radar_deezer.json llega a la web; Bandcamp restringe guardar contenido; campo `terminos:` por fuente con test. Decisión del usuario sobre Deezer. | pendiente | — | **sí** |  | después |
+| 566 | N9.321 | Reseñas: es_resena con lista blanca (2 falsos positivos reales), webs vetadas recordadas, índice local por revista (descargar posts y casar en memoria: coste ∝ posts, no discos×revistas), búsqueda dirigida por oyentes del disco, nota normalizada por medio y bayesiana, denominador de cobertura configurable (decisión del usuario: universo «con señal» 8.008 discos = 45,9 %). | en_curso | — | **sí** |  | después |
+| 567 | N9.322 | Cumplimiento de términos: Deezer prohíbe copia o base de datos local del contenido y exige uso privado no comercial, y radar_deezer.json llega a la web; Bandcamp restringe guardar contenido; campo `terminos:` por fuente con test. Decisión del usuario sobre Deezer. | en_curso | — | **sí** |  | después |
 | 568 | N9.323 | Escalable y configurable: las fases en data/fases.yaml con depende/lee/escribe/particiones en lugar de la lista fija FASES (pipeline.py:41-48); importlib por nombre; orden topológico con graphlib; una fase nueva = un módulo + una entrada YAML. | pendiente | N9.304 | no |  | después |
-| 569 | N9.326 | Respaldo del almacén: snapshot comprimido .db.zst con VACUUM INTO (almacen_datos.db pesa 129 MB y no puede ir a git), Release de GitHub con rotación de 3 (subir antes de borrar; nunca --clobber sobre un único asset), .db fuera de git; plan B novedades.db.zst en git y squash periódico de la rama datos. | pendiente | — | **sí** |  | después |
+| 569 | N9.326 | Respaldo del almacén: snapshot comprimido .db.zst con VACUUM INTO (almacen_datos.db pesa 129 MB y no puede ir a git), Release de GitHub con rotación de 3 (subir antes de borrar; nunca --clobber sobre un único asset), .db fuera de git; plan B novedades.db.zst en git y squash periódico de la rama datos. | en_curso | — | **sí** |  | después |
 | 570 | N9.324 | Escala a 5-10 años: particiones por año (estado y huella por partición; añadir 2024 ejecuta solo 2024), discos/descartados/candidatos por mes, ningún fichero versionado crece con los años (discos.json pasaría de 69 MB a unos 345 MB a 10 años), ventana de años y partición (mes, trimestre, año) en configuración. | pendiente | N9.326 | no |  | después |
-| 571 | N9.325 | Entidades nuevas sin tocar el núcleo (sellos discográficos): data/entidades.yaml con tabla genérica y migraciones numeradas, escribir_entidad en la web (índice, ficha, página, sitemap, presupuesto), label.tar.xz (177 MB) y Discogs labels.xml.gz (88 MB) como primeras fuentes; plantilla probada «añadir una entidad». | pendiente | N9.323, N9.324 | no |  | después |
+| 571 | N9.325 | Entidades nuevas sin tocar el núcleo (sellos discográficos): data/entidades.yaml con tabla genérica y migraciones numeradas, escribir_entidad en la web (índice, ficha, página, sitemap, presupuesto), label.tar.xz (177 MB) y Discogs labels.xml.gz (88 MB) como primeras fuentes; plantilla probada «añadir una entidad». | en_curso | N9.323, N9.324 | no |  | después |
 | 572 | N9.327 | Nivel de detalle por antigüedad (web.niveles): portada propia, página d/ y ficha solo para lo reciente; archivo con enlace directo; a 10 años site/ quedaría ≈0,55 GB frente a 2,3 GB (cálculo sin medir). Alarma al 80 % de 1 GB o 100.000 ficheros. | pendiente | N9.324 | no |  | después |
-| 573 | N9.328 | Web: WebKit y web-vitals en fluidez.cjs (se mide solo Chromium y el usuario usa iPhone), tarjeta a 480 px con sizes exacto y comprobador naturalWidth frente a clientWidth·dpr (8 borrosas, 41 sobredimensionadas), tope de 6-8 peticiones de portada visibles primero, altura reservada de la cabecera de artista (une N9.130). | pendiente | — | **sí** |  | después |
+| 573 | N9.328 | Web: WebKit y web-vitals en fluidez.cjs (se mide solo Chromium y el usuario usa iPhone), tarjeta a 480 px con sizes exacto y comprobador naturalWidth frente a clientWidth·dpr (8 borrosas, 41 sobredimensionadas), tope de 6-8 peticiones de portada visibles primero, altura reservada de la cabecera de artista (une N9.130). | en_curso | — | **sí** |  | después |
 | 574 | N9.329 | Importar a tareas.yaml, con ids únicos y sin descartar ninguna, las tareas propuestas por los 15 informes de docs/pipeline/carga-2026-12-21/ que no estén ya cubiertas por N9.300-N9.328; fusionar las duplicadas indicando «cubierta por X»; cerrar con evidencia las hechas en código desfasadas. | pendiente | — | **sí** |  | después |
+| 575 | N9.401 | radar_deezer más rápido y seguro: 4 hilos con el mismo cubo de fichas (0,25 s entre inicios), escritura atómica, `radar_deezer.json` dentro del punto de control, y el presupuesto de 4.000 peticiones cuenta solo las de red (hoy 31 min con 1 hilo). Va después de la decisión de Deezer (N9.322). | pendiente | N9.322 | no |  | después |
+| 576 | N9.402 | `wp_rest` en louderthanwar y psychedelicbaby (si su robots.txt lo permite: una petición en vez de recorrer páginas con crawl-delay largo); hoy son 48 y 50 min de la primera carga completa. | pendiente | — | **sí** |  | después |
+| 577 | N9.403 | recoger no pierde lo ya leído: capturar el fallo por disco (emparejado), por página (rss/wp_rest) y por artista (radar MB), conservar lo leído al bloquear (N9.81-B-R7) y emparejar primero lo que más valor tiene (radares con mbid, ventana reciente). | pendiente | N9.311 | no |  | después |
+| 578 | N9.404 | Puerta del índice del volcado: una carga completa falla o avisa si falta la caché `volcado-mb-*` (en la ejecución 1 del 20-dic no se encontró y en la 2 sí; explicar por qué: ámbito de caché o referencia), y recoger imprime el modo y `lectura_desde` reales. | pendiente | N9.310 | no |  | después |
+| 579 | N9.405 | `completar` de MusicBrainz con tope y caducidad: créditos 300 por carga (≈57 cargas para todo con ese tope) y fallidos con caducidad; decidir si se sube el tope o se acepta hacerlo en incrementales (unifica N9.100 y N9.103-2.5). | pendiente | — | **sí** |  | después |
+| 580 | N9.406 | Fuentes frenadas por términos o robots que hay que decidir con el usuario: Loudwire («uso automatizado», vetos de IA), robots de Deezer (`Disallow: /*`), Heavy Harmonies, y corregir el motivo de AOTY/Metacritic en fuentes.yaml («términos/desafío», no `robots`). Nada se salta: se registra la decisión. | pendiente | N9.322 | no |  | después |
+| 581 | N9.407 | Medir el embudo de radar_listenbrainz con `universo_mb.json`: 28.922 candidatos de los que se descartan miles; probar el filtro de dos etiquetas de la taxonomía antes de convertir en candidato (decisión de producto: afecta a la cobertura, medir primero). | pendiente | N9.310 | no |  | después |
+| 582 | N9.408 | Ampliar el volcado de `universo.py` a las tablas release, release_label, label, language y portada de Cover Art Archive, para tener sellos, idioma y portada sin llamar a la API. | pendiente | N9.312 | no |  | después |
+| 583 | N9.409 | Lectura de fuentes por (fuente, año): cambiar `desde_anio` no invalida las lecturas de otros años y la huella no lleva la fecha de hoy (complementa N9.315 para escalar a 5-10 años). | pendiente | N9.315 | no |  | después |
+| 584 | N9.410 | Registro de lectores por decorador o por tipo (incluidos los radares): añadir un lector de prueba sin editar `leer_fuente`, y cada fuente declara su `ritmo_seg` y host (el limitador por host es configuración, no código). | pendiente | — | **sí** |  | después |
+| 585 | N9.411 | Pruebas de escala del volcado: 100.000 MBID sintéticos sobre el trozo de 80 MB (tiempo del filtro casi constante, tamaño del índice por artista estable) y una ejecución manual con `volcados.desde_anio: 2016` que escribe filas, MB y tiempos en el resumen del job. | pendiente | N9.312 | no |  | después |
+| 586 | N9.412 | Lector del volcado mensual de Discogs (artists.xml.gz, CC0) en streaming, unido por id de Discogs del volcado MB, para `profile` y miembros de artistas sin Wikipedia. | pendiente | N9.312 | no |  | después |
+| 587 | N9.413 | Config del enriquecido fuera del código: URL con la clave pública 123 de TheAudioDB, días de Tidal (60/14) y umbrales de similitud 0,86 pasan a `data/enriquecimiento.yaml`; además, buscar por id antes que por texto, tratar el idioma y poner un cortacircuitos por fuente que falla. | pendiente | N9.307 | no |  | después |
+| 588 | N9.414 | criticas (Wikipedia): caché negativa de artículos inexistentes, reintento o aviso de los lotes con `maxlag` y lote de 50 títulos. | pendiente | — | **sí** |  | después |
+| 589 | N9.415 | Muestra revisada de la búsqueda inversa: `data/revision_busqueda_inversa.csv` con 50 aciertos (y 100 casos para `categories/excerpt`) y comprobación semanal en validar (cierra N9.81-B-I5). | pendiente | N9.321 | no |  | después |
+| 590 | N9.416 | Términos de las fuentes de enriquecido sin leer: TheAudioDB (clave pública 123, anotar la decisión E4 en arquitectura.md), fanart.tv y Last.fm; registrar `terminos:` con fecha y enlace. Si no permiten el uso, se quitan. | pendiente | N9.322 | no |  | después |
+| 591 | N9.417 | Reseñas desde los enlaces «review» de MusicBrainz: contarlos y convertirlos en reseñas (primero medir cuántos release-groups los tienen). | pendiente | N9.321 | no |  | después |
+| 592 | N9.418 | Registro de lectores de medios por nombre en `medios.yaml` (jsonld, wp_rest, sitemap, selectores): una revista nueva se añade solo con yaml. | pendiente | N9.321 | no |  | después |
+| 593 | N9.419 | Búsqueda inversa por rango de años (`desde_año/hasta_año`), cola de histórico separada de las novedades y `version_reglas` en la caché de búsqueda (un cambio de regla invalida solo lo afectado). | pendiente | N9.321 | no |  | después |
+| 594 | N9.420 | Medidas opcionales de reseñas: un único SPARQL de P444 (valoraciones de Wikidata) en álbumes y recuento en arquitectura.md; y NLI `-c` sobre 50-100 coincidencias revisadas con precisión y recall en `data/revision_busqueda_inversa.csv` (módulo opcional, después de es_resena). | pendiente | N9.321 | no |  | después |
+| 595 | N9.421 | Módulo `agregados.py` genérico (sello, artista, familia) que reutiliza `nota_agregada` y `cobertura_resenas`, con su contrato en `contratos.yaml`; para la futura lista de sellos. | pendiente | N9.325 | no |  | después |
+| 596 | N9.422 | Wikidata en mapear acotado: conjunto fijo de unas 300 etiquetas con respuesta revisada para probar cada cambio, recorrido de 1-2 niveles y que el antepasado coincida con la familia; corregir `mathcore → grindcore` con un fichero de correcciones manuales que viva en `main` (el CSV está solo en `datos`). | pendiente | N9.306 | no |  | después |
+| 597 | N9.423 | `python -m scraper.clasificar --simular`: repite toda la clasificación sobre el almacén en solo lectura (≈8 s), imprime acierto exacto, principal y hF y cuántos discos cambian; para probar reglas sin lanzar la Action. | pendiente | — | **sí** |  | después |
+| 598 | N9.424 | Terminar la muestra de referencia: rellenar las 39 filas por revisar y reasignar ids a los 13 discos desaparecidos (la muestra actual la etiquetó Claude, no una persona, y es optimista). | pendiente | N9.319 | no |  | después |
+| 599 | N9.425 | Decisiones de alias pendientes del usuario, presentadas con su efecto medido (≈ +3 puntos de la exacta): R&B → soul-blues, vaporwave → synthwave, experimental/noise → experimental-rock, soft rock → aor, nashville; y la propuesta de qué cuenta como 85 % (exacta, o principal + hF). No se crean subgéneros nuevos ni se cambia la vara sin su decisión. | pendiente | N9.319 | no |  | después |
+| 600 | N9.426 | Retirar o marcar como históricos `scraper/simular_taxonomia.py` y `taxonomia-propuesta.md`, y llevar `_subgeneros_actuales` a validar para que nada vivo dependa de ellos. | pendiente | — | **sí** |  | después |
+| 601 | N9.427 | Peso de etiqueta por votos (`min_weight` al estilo beets) en clasificar, medido sobre las 278 filas de la muestra sin empeorar el subgénero principal. | pendiente | N9.423 | no |  | después |
+| 602 | N9.428 | Medir `llama-bench` con Qwen3-1.7B Q4 en el runner (5 min) sobre 100 etiquetas, solo si el filtro de embeddings deja ruido: tokens por segundo reales y acuerdo con la revisión. | pendiente | N9.320 | no |  | después |
+| 603 | N9.429 | Clave gratuita de Last.fm (0 €) y medir su aporte a los 35 discos pobres de etiquetas. Requiere que el usuario cree el secreto `LASTFM_KEY` en el repositorio (nunca en el chat). | pendiente | N9.307 | no |  | después |
+| 604 | N9.430 | artistas: la discografía y la ficha guardadas se leen sin edad (no depender de la caché HTTP de 20 h para reanudar) y los topes de primera carga (`biografia.maximo` 2.000 → 15.000 y `resolver_nombres.maximo` 300) pasan a presupuesto por minutos. | pendiente | N9.313 | no |  | después |
+| 605 | N9.431 | artistas: relleno de los que no estén en el volcado con `release-group?artist=…&type=album|ep` (menos páginas que el recorrido completo) y, si el volcado se retrasa, 3-4 hilos solo para ese relleno (≤1/s por el cubo de fichas). | pendiente | N9.312 | no |  | después |
+| 606 | N9.432 | Punto de control por fase con ritmo propio: `cada_minutos` por fase (la caché de artistas pesa 16 MB: subirla cada 30 min inflaría `datos`; solo en la parada y cada 60 min) y `rutas_punto_control(config, fase)`. | pendiente | N9.301 | no |  | después |
+| 607 | N9.433 | Normalizar guiones Unicode (U+2010, U+2011, U+2013) y espacios raros en `util.clave_nombre` para no duplicar artistas («Adam Majdecki‐Janicki»); comprobar que es la causa de los ejemplos que bajan `fama_cobertura`. | pendiente | — | **sí** |  | después |
+| 608 | N9.434 | `web.mjs` en tres partes dentro de `semanal.yml` con `tests/e2e/web_paralelo.sh` (de 8 a 3-4 min; margen contra el límite de 340 min). | pendiente | N9.303 | no |  | después |
+| 609 | N9.435 | `scripts/comprobar_salidas.sh`: receta de 2 minutos para comprobar las fases de salida sobre los datos reales (worktree de `datos`, informe, web, validar --puerta, auditoría, fluidez) sin lanzar la Action. | pendiente | N9.308 | no |  | después |
+| 610 | N9.436 | Presupuesto `anio/<año>.json` (78 % de 4 MB): alarma temprana (aviso al 70 %, fallo al 90 %) y que durante la carga sea aviso, no `SystemExit`; el fallo queda para la puerta. | pendiente | — | **sí** |  | después |
+| 611 | N9.437 | Quitar `site/img/caa` del paquete de Pages cuando todos los discos tengan copia propia (−206 MB) y valorar imágenes fuera de git (Release de GitHub, ≤2 GiB por fichero, o `tar.zst` en caché) si se mantiene `-1000`. | pendiente | N9.308 | no |  | después |
+| 612 | N9.438 | Pruebas de escala sintéticas de almacén y salidas: 18 mil discos (hoy) y 90 mil (10 años), midiendo tamaño de `site/`, de `discos.json` y de `novedades.db`, tiempos de preparar/terminar y proyección a 5 y 10 años; aviso al 85 % de 100 MB. Ninguna prueba ejecuta hoy las fases de salida con el volumen real. | pendiente | N9.324 | no |  | después |
+| 613 | N9.439 | `web.anio_particion: semestre`: partir `anio/<año>.json` por mitad de año si pasa del 70 % del presupuesto; probar añadir 2024 en una ejecución parcial (`--fechas`) midiendo MB y minutos. | pendiente | N9.324 | no |  | después |
+| 614 | N9.440 | Buscador con 90.000 discos: prueba sintética de 90.000 entradas (tiempo de consulta con CPU ×4) y, si pasa de límite, índice por año o por trozos (Pagefind o MiniSearch por año). Hoy no se adopta nada. | pendiente | N9.327 | no |  | después |
+| 615 | N9.441 | Color dominante de 3 bytes por disco en el índice como marcador mientras llega la portada, para bajar el CLS y las «portadas grises a 250 ms». | pendiente | N9.328 | no |  | después |
+| 616 | N9.442 | Prueba AVIF frente a webp con 50 portadas (tamaño y SSIM) para la variante grande; adoptar solo si pesa menos del 70 %. | pendiente | — | **sí** |  | después |
+| 617 | N9.443 | TTFB de GitHub Pages desde 3 regiones (index.html e inicio.json) y decisión sobre Cloudflare Pages (límite de 20.000 ficheros); si el TTFB es menos del 20 % del LCP, se cierra como descartado. | pendiente | — | **sí** |  | después |
+| 618 | N9.444 | Comprobar bfcache con Chrome real (navegar atrás/adelante) y registrar el resultado y la fecha como dato. | pendiente | — | **sí** |  | después |
+| 619 | N9.445 | Medir cuántas portadas propias faltan hoy y cuántas ejecuciones necesita `portadas` con el tope actual (3.400 discos ≈ 7 ejecuciones de 500, o 1 con los topes nuevos); el número entra en `docs/estado.md`. | pendiente | N9.308 | no |  | después |
+| 620 | N9.446 | Fijar las acciones de los workflows por SHA con `pinact run`, comprobar con `pinact run --check` y dejar a dependabot el mantenimiento (cierra A14; zizmor `unpinned-uses` limpio). | pendiente | N9.303 | no |  | después |
+| 621 | N9.447 | Métricas por fase también en cada punto de control (no solo al terminar), en `GITHUB_STEP_SUMMARY`, con alarma si la caché de Actions sirve menos del 50 % (R53 en validar). | pendiente | N9.317 | no |  | después |
+| 622 | N9.448 | Documentar y comprobar la decisión «no se reparte MusicBrainz en varios runners» (el límite de 1/s es del proyecto, no de la IP): sección de arquitectura.md y comprobación de que semanal.yml no tiene `strategy.matrix` sobre fases de MB; la alternativa es el volcado. | pendiente | — | **sí** |  | después |
+| 623 | N9.449 | Composite action local `.github/actions/datos` (checkout de `datos`, sincronizar, restaurar caché y guardar) usada por semanal, universo y volcados en lugar de copiar los pasos. | pendiente | N9.303 | no |  | después |
+| 624 | N9.450 | semanal.yml: límite de tiempo de la carga a 310 min o job a 350 (hoy 320/340 muy justo), `timeout` y umbrales leídos de `config.yaml` por un paso Python, y un paso que imprime `llamadas_cache/llamadas_red` y el registro de restauración de caché. | pendiente | N9.303 | no |  | después |
+| 625 | N9.451 | Escrituras atómicas (archivo temporal + reemplazo) en `radar.py`, `mapear.py`, `universo.py` y `estado.py`: D.1.3 solo cubre informe, web y referencias. | pendiente | — | **sí** |  | después |
+| 626 | N9.452 | `checkpoint_fichero` devuelve True cuando el almacén está ocupado aunque no haya copiado nada: usar `instantanea` (VACUUM INTO) y no dar por bueno un punto de control sin copia. | pendiente | N9.326 | no |  | después |
+| 627 | N9.453 | Corregir afirmaciones falsas en configuración y documentos: `config.yaml:337` («almacen_datos viaja con la caché»), la causa de N9.108 (los candidatos van a git en trozos y los borraba sincronizar), `cron` de N9.81-A5 («cada 6 h») frente a N9.106-B6 («semanal») frente a lo real (diario con autorrelanzado), P1b («DuckDB») frente al código (SQLite). | pendiente | — | **sí** |  | después |
+| 628 | N9.454 | Fijar el código de la carga: guardar en `estado_pipeline.json` el SHA de `main` con que empezó y que cada reanudación use ese SHA (o falle con motivo si `scraper/` cambió), para no mezclar versiones entre ejecuciones. | pendiente | N9.302 | no |  | después |
+| 629 | N9.455 | La publicación de datos espera a la carga: `ejecucion_sin_parar` y «carga terminada» pasan de aviso a bloqueo en `validar --puerta` cuando la carga es completa y no ha terminado. | pendiente | — | **sí** |  | después |
+| 630 | N9.456 | Recalibrar y documentar los mínimos de `resenas_cobertura` (50 %), `muestra_de_referencia` (85 %) y `fama_cobertura` (95 %) con la medida actual (34,7 %, 71,2 %, 94,4 %), apuntando en cada umbral la fecha y qué mide, para que la puerta distinga dato malo de umbral de otra escala. No baja ninguno sin decisión del usuario (N9.319, N9.321). | pendiente | N9.319, N9.321 | no |  | después |
+| 631 | N9.457 | Unir la rama del pipeline `worktree-agent-a82d62c92fe758baa` (huella de entradas, intentos, `ejecutar_fase`, prueba de recorrido) a la rama de trabajo, o decir que no se hace, y corregir `docs/relevo.md` (dice que se unió, falso) y `arquitectura.md §0 bis` (dice que la del almacén está sin unir, y sí lo está). | pendiente | — | **sí** |  | después |
+| 632 | N9.458 | Regla de `validar` `tareas_hechas_con_evidencia`: vigila (aviso) mientras haya hechas sin prueba y bloquea al llegar a 0; la cifra entra en `docs/validacion.md`. | pendiente | N9.318 | no |  | después |
+| 633 | N9.459 | Hypothesis en 3-4 funciones puras (normalización de artista y título, fechas, clave de disco, `mes_de`) con `max_examples` fijo y `derandomize` en CI. | pendiente | — | **sí** |  | después |
+| 634 | N9.460 | Prueba golden por lector (syrupy o JSON propio) y huella de estructura por fuente en `datos`, con una regla de `validar` si los items de una fuente caen más del 50 % sin cambio de código. | pendiente | — | **sí** |  | después |
+| 635 | N9.461 | Mutación manual con mutmut en `tareas.py`, `consolidar.py` y `clasificar.py` (workflow manual, nunca en push) y tabla de supervivientes por módulo. | pendiente | — | **sí** |  | después |
+| 636 | N9.462 | `vigilante.yml` abre o actualiza un Issue por alarma (etiqueta `vigilante`, idempotente) y lo cierra al resolverse. | pendiente | — | **sí** |  | después |
+| 637 | N9.463 | `datacontract lint` del bloque ODCS de `contratos.yaml` y decisión sobre subir de ODCS 3.1 a 3.2.0 (nota con las diferencias). | pendiente | — | **sí** |  | después |
+| 638 | N9.464 | `pytest-randomly` en una ejecución de prueba para listar los tests de orden dependiente; arreglar o dejar fuera con motivo. | pendiente | N9.305 | no |  | después |
+| 639 | N9.465 | Limpieza de tareas.yaml según los informes (sin borrar historia): anular N9.102-2.10 (918 agregadores: son 15), borrar el código y la config de iTunes y Last.fm sin clave (N9.102-2.11 ≡ N9.103-2.2), cerrar con la tabla actual N9.102-2.9 ≡ N9.103-3.8 (11.342, no 7.277), reformular N9.128 («finales buenos por segundo», no ≥0,8 consultas/s), corregir la contradicción de N9.103-5.7 (solo Álbum+EP, decidido en el mensaje 246), y fusionar duplicadas indicando «cubierta por». | pendiente | N9.318 | no |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -1703,42 +1768,410 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 **N9.300** — Los candidatos no se borran de `datos` (ramas.sincronizar los quitaba: data/candidatos/*.jsonl.gz no está en publicacion.datos_de_la_rama) y `recoger --incremental` sin candidatos FALLA con aviso en vez de convertirse en silencio en una carga completa (recoger.py:228).
 
 1. 21-dic: hecho en código (patrón data/candidatos/* y incremental exige candidatos); falta Pruebas verdes y comprobarlo en una carga real; la primera carga debe lanzarse con modo completa.
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 01 §11 #1 candidatos persistentes y fallar sin ellos; 06 §7 #1 datos_de_la_rama conserva data/candidatos; ea-02 N9.201 sincronizar conserva candidatos y .db.zst; 07 N9.135 (parte: nada de data/candidatos fuera de git).
 
 **N9.301** — Punto de control completo: las rutas que sube derivan de `contratos.yaml.escribe` (hoy una lista manual olvidó 11 ficheros, entre ellos los 7 de artistas), y enriquecer y artistas registran vaciadores al recibir SIGTERM (punto_control.py hace os._exit(75): no corren los finally).
 
 1. 21-dic: hecho en código (registrar_guardado, rutas derivadas de contratos, artistas registra sus 7 ficheros); falta Pruebas verdes y medir en una carga real; kill -9 no se cubre (N9.304).
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 02 §9 #2 enriquecer registra su vaciador; 04 §6 bloque 1 #1-5 y prueba estática (artistas en el punto de control y vaciadores); 04 faltan 1-2 artistas-persistir y artistas-vaciadores; 06 §7 #2 y #4 punto_control.caches ampliado y registrar vaciadores; ea-02 N9.213 punto_control.caches desde contratos.escribe; ea-01 N9.207 (mitad) punto_control.py:84 os._exit; 07 N9.144 vaciadores de enriquecer y artistas.
 
 **N9.302** — Reanudación segura: caducidad_ejecucion_dias 7 y renovada en cada reanudación (hoy 3 días desde el inicio); el relanzado conserva fases/solo/fechas; las cargas se lanzan con ref=main y se corrige CLAUDE.md §8 (la caché de Actions no se ve entre ramas).
 
 1. 21-dic: hecho en código (caducidad 7 días renovada, relanzado con parámetros, CLAUDE.md §8 ref=main); falta Pruebas verdes y una carga real.
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 06 §7 #3 caducidad_ejecucion_dias; 06 §7 #6 ref=main y CLAUDE.md §8; ea-01 N9.204 relanzado conserva fases/solo/fechas; 06 ausentes 3, 8 y 10.
 
 **N9.303** — semanal.yml: guardar la caché antes de validar, timeout propio de la validación, sincronizar .github desde main sin commit (X132 y 3 comprobaciones leen workflows viejos), auditoría después de la validación final y subida de sus ficheros, `concurrency: queue: max`, actionlint y zizmor con línea base.
 
 1. 21-dic: hecho en código (caché antes de validar, tope de validación, auditoría tras validar, .github de main, queue max, lint); falta ejecutar en GitHub y rellenar data/lint_workflows_base.txt quitando la marca SIN_LINEA_BASE.
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-01 N9.201 queue: max; ea-01 N9.202 actionlint y zizmor; ea-07 N9.207 actionlint en pruebas.yml; 05 §7 #3 sincronizar .github sin commit; 05 §7 #4 auditoría tras la validación final; 06 §7 #5 (parte) guardar caché antes de validar y timeout de validación.
 
 **N9.304** — Prueba de corte y reanudación de todas las fases (SIGTERM y SIGKILL × 14 fases × 3 puntos, remoto git bare local, hash final igual al de una ejecución sin cortes, ninguna petición repetida). Fusiona N9.81-E11, N9.102-P8 y N9.103-7.12. Es la puerta antes de cualquier carga larga.
 
 1. 21-dic: tests/test_corte_reanudacion.py escrito (fases de juguete con los 14 nombres, orquestador real con --git sobre remoto bare, SIGTERM y SIGKILL, hash igual, sin repetir, sin pérdida con SIGTERM; 78 s en local; comprobado que falla si una fase no registra su guardado). Falta: verde en GitHub y probar con las fases reales (modo humo).
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-01 N9.207 P8 con SIGKILL; ea-07 N9.205 prueba de corte por fase; 06 §6 diseño de P8 y §7 #11; 04 §5 pruebas 2-3 corte y reanudación de artistas.
 
 **N9.305** — Ningún test escribe en data/ ni en site/ reales (hoy test_busqueda_inversa.py:116 pisa data/busqueda_inversa.json): NOVEDADES_RAIZ temporal por defecto en conftest, guardia de hashes de data/, site/ y docs/ al final de la sesión y pytest-socket.
 
 1. 21-dic: guardia de ficheros versionados y pytest-socket; falta ver en GitHub que ningún test necesita red; la raíz temporal por defecto queda pendiente.
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 02 §9 #1 tests que escriben en data/; ea-05 N9.2510 tests no escriben busqueda_inversa.json; ea-07 N9.201 guardia de escritura; ea-07 N9.202 pytest-socket.
 
 **N9.306** — Robustez de mapear y clasificar: el tope --max de mapear solo para Wikidata (hoy deja 392 pendientes sin reglas gratuitas), try/except por etiqueta capturando Prohibido, cierre de N9.81-C-T-C1 (consolidación protegida, contador y comprobación en validar).
 
 1. 21-dic: hecho en código; falta Pruebas verdes y una carga real.
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 03 §7 #1 mapear --max solo Wikidata; 03 §7 #2 try/except por etiqueta y Prohibido; 03 §7 #3 consolidación protegida (C1); ea-04 N9.233 (parte) try/except por etiqueta.
 
 **N9.307** — enriquecer: try/except por disco (pool.map sin protección tumba la fase), escribir candidatos cada 2.000 discos con escritura atómica, refrescar entradas TheAudioDB con f=="0", Discogs a 1,1 s si hay DISCOGS_TOKEN, Bandcamp sin contar lecturas de caché contra el tope y con caducidad en errores.
 
 1. 21-dic: hecho en código; falta Pruebas verdes y medir en la próxima carga (Discogs a 1,1 s sin 429, discos_con_error).
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 02 §9 #3 try/except por disco y candidatos cada 2.000; 02 §9 #5 TheAudioDB f==0 y Discogs 1,1 s; 02 §9 #6 (parte) bandcamp sin contar caché.
 
 **N9.308** — portadas: fase no crítica; topes altos (propias_max_por_ejecucion, variantes) y política de variantes (no generar -1000 de Deezer; 800 px solo para CAA y revistas); robots.txt y pausa por host en copiar_propias (hoy 8 hilos sin robots); `portadas --seco`; alarma de 1 GB de Pages en validar; condiciones de Deezer (C8) resueltas antes de seguir copiando.
 
 1. 21-dic: hecho en código salvo copiar_ext sin robots, tope 3000 s frente al timeout del job y la condición C8 de Deezer; falta Pruebas verdes y --seco sobre datos reales.
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 05 §7 #1 portadas en fases_no_criticas; 05 §7 #2 topes y variantes; 05 §7 #8 copiar_propias robots y pausa por host; 05 §7 #9 portadas --seco; 05 §4 falta 2 política de variantes; 05 §4 falta 1 alarma de Pages (parte); 05 §4 falta 9; ea-06 N9.2202 política de variantes y tope de site/img; ea-06 N9.2210 / 03 C8 condiciones de Deezer sobre imágenes; 05 §4 falta 4 «cero datos» en portadas y web (existe D.1.2).
 
 **N9.309** — Tamaño y duplicados: ids de disco únicos (3 duplicados: 18.091 discos dan 18.088 páginas) y alarma a 85 MB por fichero versionado (discos.json 71,5 MB, novedades.db 69,6 MB; límite duro de GitHub 100 MB).
 
 1. 21-dic: hecho en código (ids únicos con sufijo, alarmas de tamaño); falta comprobar en la web publicada que 18.091 discos dan 18.091 páginas y revisar si Afton Wolfe es un duplicado real.
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 05 §7 #7 ids duplicados; 05 §7 #6 / falta 8 tamano_ficheros 100 MiB con aviso 70 y fallo 90; 06 §7 #8 fallo a 85 MB; ea-02 N9.203 sacar .db de git; ea-02 N9.207 validar falla a 85 MB; 07 N9.135 discos.json y novedades.db frente a 100 MB; 01 §11 #11 (parte) novedades.db < 100 MB.
+
+**N9.310** — Índice del volcado ampliado: release-group con tags, géneros, primera fecha, tipo y artist-credit (artista, país, géneros); sustituye a radar_musicbrainz (65-82 min) con 0 llamadas. Construcción medida: 8 min 44 s, 41 MB.
+
+1. 21-dic: índice del volcado ampliado (etiquetas, géneros, país del artista; FORMATO_INDICE=2), radar_musicbrainz lee del índice con 0 peticiones; tests/test_n9310_indice_ampliado.py (4). Falta: medir con volcado real (volcados.yml forzar), verificar claves del artist-credit.
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 01 §11 #4 radar_musicbrainz fuera del camino crítico; ea-03 N9.202 índice del volcado con tags; ea-03 N9.203 radar_musicbrainz con origen índice.
+
+**N9.311** — mbid de los radares en `Item` y consulta por gid en recoger.py:462 (hoy se ignora y se busca por nombre; el 42 % de los candidatos aceptados vienen solo de radares). Sube la versión en contratos.yaml.
+
+1. 21-dic: Item.mbid, MusicBrainz.por_gid, enriquecer_mb prueba el gid antes que el nombre; tests/test_n9311_mbid_radares.py (5). Falta: medir el efecto real en una carga.
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 01 §11 #2 mbid de radar al Item; ea-03 N9.201 Item.mbid_rg y consulta por gid.
+
+**N9.312** — Volcado de artistas como fuente primaria de ficha y discografía: extractor genérico (data/volcados.yaml) sobre artist.tar.xz (1,78 GB) y release-group.tar.xz, índice a nuestros ~12.500 MBID guardado en datos, índice local de nombre+alias para los 2.102 sin MBID. Une N9.134 y N9.81-C-T-A9. Medido: 4-12 min de CPU extrapolados; falta medir MB/s del runner.
+
+1. 21-dic: extractor genérico (data/volcados.yaml), IndiceArtistas, `volcado_mb artistas`, artistas usa el índice antes que la API, workflows volcados/semanal; tests/test_n9312_volcado_artistas.py (7). Falta: lanzar volcados.yml forzar para medir MB/s y ≥99 % de coincidencia con la API en 300 artistas; guardar el índice en `datos`; validar.py de equivalencia; decidir por_nombre en resolver_nombres.
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-03 N9.205 índice de artistas; ea-03 N9.207 volcados.yaml genérico; ea-08 N9.201 extractor de artistas y release-group; ea-08 N9.202 artistas lee primero el índice; ea-08 N9.203 nombres sin MBID con índice local; ea-08 N9.204 medir MB/s del runner; ea-08 N9.208 índice reducido en la rama datos; 04 §6 bloque 3 #12-16 volcado_artistas y equivalencia; 04 §4 N9.81-C-T-A9 ≡ N9.134.
+
+**N9.313** — artistas por subpasos: estado_artistas.json con huella y presupuesto en minutos por subpaso (fama, popularidad, nombres, fichas, parecidos, biografías), el bucle de fichas retoma sin repetir, `fallo` solo con 404 (no con 503), orden determinista, medir latencia por petición, popularidad_estado.json subido. Parte principal de N9.133.
+
+1. 21-dic: scraper/artistas_estado.py (estado_artistas.json: huella, peticiones y pendientes por subpaso; Plazo en minutos), 7 subpasos envueltos, 404≠5xx, orden (-discos, mbid), corte tras 30 fallos seguidos; tests/test_n9313_artistas_subpasos.py (13). Falta: Pruebas verdes en GitHub y ajustar los minutos (20,20,60,30,90,60,30: estimación) con metricas_artistas.json de una carga real.
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 04 faltan 3 presupuesto por subpaso; 04 faltan 4 fallo solo con 404; 04 faltan 5 latencia por petición; 04 faltan 8 orden determinista; 04 §6 bloque 2 #8-9 Plazo y estado_artistas.json; 04 §4 partir N9.133 en dos.
+
+**N9.314** — Wikidata por SPARQL en lotes de 300-500 QIDs (de ~12.500 peticiones a ~35; tamaño de lote sin verificar) y parecidos de ListenBrainz en carril propio con presupuesto y guardado incremental (plan B local por tags o miembros).
+
+1. 21-dic: Wikidata por SPARQL en lotes (artistas.biografia.sparql.lote=300, SIN VERIFICAR; robots de query.wikidata.org sin comprobar), parecidos en hilo propio con plan B local; mismos tests. Falta: probar un lote real de 300 en una Action y usar campos_sparql para país/inicio.
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-08 N9.205 Wikidata SPARQL en lotes y biografías con el sitelink de la misma consulta; ea-08 N9.207 parecidos en carril propio.
+
+**N9.315** — ListenBrainz fresh-releases con days=90 (hoy 7 días por petición; respuesta de 33,7 MB que no debe ir a la caché HTTP) y huella de lectura sin la fecha de hoy (una reanudación tras medianoche UTC relee todo).
+
+1. 21-dic: ListenBrainz days=90 sin guardar en caché HTTP, huella de lectura sin fecha de hoy; tests/test_n9315_listenbrainz_huella.py. Falta: comprobar que la API acepta days=90 con past/future; carga real.
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-03 N9.204 LB con 90 días y sin caché HTTP; 01 §11 #10 (parte) huella sin fecha.
+
+**N9.316** — Limpieza de MusicBrainz y HTTP: «no encontrado» con volcado caduca escalonado (hoy ~8.000 búsquedas a la vez en cada volcado nuevo), enfriamiento global por 503 y Retry-After, estado por intento (63 % de intentos perdidos), User-Agent y robots (grupos por nombre de bot, 5xx = no leer), estado «caída» real.
+
+1. 21-dic: enfriamiento global por 503/429 con Retry-After, «no encontrado» tras volcado escalonado, token de robots; tests/test_n9316_mb_http_limpieza.py (4). Falta: guardar el estado de cada intento a MusicBrainz (63 % perdidos) y el estado «caída» (lectores.py:293).
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 01 §11 #3 no encontrado + volcado escalonado; 01 §11 #7 enfriamiento global por 503; 01 §11 #9 token de producto de robots, robots 5xx, Caida real.
+
+**N9.317** — Estimador de tiempo medido: guardar unidades hechas y totales por fase, calcular el restante con el ritmo reciente y comparar con lo real al acabar; prueba de humo con el mismo SHA de código antes de cada carga larga; métricas por fase en GITHUB_STEP_SUMMARY.
+
+1. 21-dic: estimador (estado.py: registrar_unidades, ritmo_reciente, estimar_restante, desviacion_pct), tabla por fase en GITHUB_STEP_SUMMARY, humo_vigente; tests/test_n9317_estimador.py. Falta: que artistas/enriquecer vuelquen `unidades`; que semanal.yml exija humo_vigente antes de una carga larga.
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 07 N9.139 estimador de horas restantes; ea-07 N9.206 estimador medido; ea-01 N9.205 (parte) métricas por fase en el step summary.
+
+**N9.318** — Campo `prueba:` ejecutable en cada tarea y `python -m scraper.tareas --auditar`: una tarea hecha exige una prueba que pase (102 de 139 hechas no tienen evidencia); cerrar con evidencia las «hecha en código» desfasadas (≈60 identificadas en los informes).
+
+1. 21-dic: hecho en código: campo `prueba:` (nodo de pytest o lista), `python -m scraper.tareas --auditar [--ejecutar]`, y la comprobación de forma falla si una tarea hecha no tiene prueba salvo las 139 ya hechas, en data/tareas_sin_prueba.yaml. Falta: ir poniendo `prueba:` a las hechas desfasadas (y quitarlas de la lista) y lanzar --ejecutar en GitHub.
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 07 N9.142 cerrar con evidencia las en_curso; ea-07 N9.203 campo prueba y --auditar; 01 §11 #12 cerrar hechas y duplicadas; 03 §7 #4 cerrar tareas ya hechas.
+
+**N9.319** — Medida de la muestra ciega con intervalo de Wilson al 95 % y doble pasada independiente con kappa; muestra estratificada también por año. La VARA del 85 % (exacta 69,4 % / principal 89,2 % / F1 0,88) la decide el usuario: no se cambia sin su decisión.
+
+1. 21-dic: hecho en código: la medida de la muestra sale con su intervalo de Wilson 95 % (muestra_de_referencia y acierto_jerarquico), columna esperado_2 (2.ª pasada) con kappa de Cohen en clasificacion_metricas.doble_pasada, y el relleno de la muestra nueva se reparte por año. Falta: que alguien haga la 2.ª pasada (rellenar esperado_2) y ver el kappa; la vara (65 %) no se toca.
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-04 N9.230 intervalo de Wilson; ea-04 N9.235 doble pasada y kappa; ea-04 §7 estratificar por año.
+
+**N9.320** — Filtro por embeddings estáticos (Model2Vec) antes de Wikidata (umbral 0,7: cobertura 71 %, acuerdo 87 %; medido contra etiquetas clasificadas por Claude) y paso LLM del plan Pro movido entre mapear y clasificar_2 (hoy al final obliga a repetir artistas, web y validar); debe funcionar con 0 llamadas al LLM.
+
+1. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-04 N9.231 embeddings estáticos; ea-04 N9.232 LLM entre mapear y clasificar_2; 03 §7 #8 mover el paso LLM.
+
+**N9.321** — Reseñas: es_resena con lista blanca (2 falsos positivos reales), webs vetadas recordadas, índice local por revista (descargar posts y casar en memoria: coste ∝ posts, no discos×revistas), búsqueda dirigida por oyentes del disco, nota normalizada por medio y bayesiana, denominador de cobertura configurable (decisión del usuario: universo «con señal» 8.008 discos = 45,9 %).
+
+1. 21-dic: hecho: es_resena con lista blanca (config busqueda_inversa.es_resena_blanca, pisable por revista), webs vetadas recordadas (_vetada|id, vetada_dias), índice local por revista (modo indice: posts en data/cache/indice_revistas, retomable, casado en memoria; prueba tests/test_resenas_indice.py: 954 reseñas con ≤30 peticiones).
+2. Falta: búsqueda dirigida por oyentes del disco, nota normalizada por medio y bayesiana (no tocadas), medir en la Action el acierto real por revista (la lista blanca puede bajar el recall: ajustar por revista con busqueda_inversa.es_resena_blanca: []).
+3. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-05 N9.2501 denominador con señal; ea-05 N9.2502 es_resena con lista blanca; ea-05 N9.2503 índice local por revista; ea-05 N9.2504 dirigida por oyentes; ea-05 N9.2506 nota_10 con bestRating y agregada bayesiana; ea-05 N9.2509 webs vetadas recordadas; 02 §9 #4 (parte) webs vetadas y es_resena.
+
+**N9.322** — Cumplimiento de términos: Deezer prohíbe copia o base de datos local del contenido y exige uso privado no comercial, y radar_deezer.json llega a la web; Bandcamp restringe guardar contenido; campo `terminos:` por fuente con test. Decisión del usuario sobre Deezer.
+
+1. 21-dic: hecho: data/terminos.yaml (registro por dominio con revisado/uso/decision/no_publicar), comprobación validar.terminos_fuentes (requisito P17), publicar.yml ya no trae data/cache/radar_deezer.json; tests/test_terminos.py.
+2. Falta: cláusulas de Loudwire/Heavy Harmonies (decisión del usuario) y marcar fuentes concretas con términos propios cuando se lean.
+3. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-03 N9.209 decisión de cumplimiento de Deezer.
+
+**N9.323** — Escalable y configurable: las fases en data/fases.yaml con depende/lee/escribe/particiones en lugar de la lista fija FASES (pipeline.py:41-48); importlib por nombre; orden topológico con graphlib; una fase nueva = un módulo + una entrada YAML.
+
+1. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-01 N9.206 DAG de fases (depende en contratos); ea-01 §7 N9.210 FASES a data/fases.yaml.
+
+**N9.326** — Respaldo del almacén: snapshot comprimido .db.zst con VACUUM INTO (almacen_datos.db pesa 129 MB y no puede ir a git), Release de GitHub con rotación de 3 (subir antes de borrar; nunca --clobber sobre un único asset), .db fuera de git; plan B novedades.db.zst en git y squash periódico de la rama datos.
+
+1. 21-dic: scraper/respaldo.py (crear/restaurar/subir/bajar_ultimo, sin --clobber, rotación de 3), config `respaldo:`, .github/workflows/respaldo.yml escrito y NO ejecutado, tests/test_respaldo.py (4). Falta: lanzar respaldo.yml con gh real, ajustar la clave de caché del almacén en el workflow, cablear un punto de control en pipeline.py y el plan B (squash de datos).
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-02 N9.202 snapshot comprimido; ea-02 N9.204 respaldo en Release con rotación; ea-02 N9.206 squash de la historia de datos; 06 §5 opción B (Release como respaldo); 03 §7 #7 (N9.108) clasificar sola desde datos o Release.
+
+**N9.324** — Escala a 5-10 años: particiones por año (estado y huella por partición; añadir 2024 ejecuta solo 2024), discos/descartados/candidatos por mes, ningún fichero versionado crece con los años (discos.json pasaría de 69 MB a unos 345 MB a 10 años), ventana de años y partición (mes, trimestre, año) en configuración.
+
+1. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-02 N9.205 trocear discos y descartados por mes; ea-02 N9.211 almacen.particion configurable; ea-01 §7 N9.211 estado y huella por partición; ea-08 N9.209 universo.anios y volcados.yaml como fuente única del rango; ea-06 §7.3 discos por año.
+
+**N9.325** — Entidades nuevas sin tocar el núcleo (sellos discográficos): data/entidades.yaml con tabla genérica y migraciones numeradas, escribir_entidad en la web (índice, ficha, página, sitemap, presupuesto), label.tar.xz (177 MB) y Discogs labels.xml.gz (88 MB) como primeras fuentes; plantilla probada «añadir una entidad».
+
+1. 21-dic: HECHO: data/entidades.yaml (sello, sin datos), migración 5 `entidad` en almacen.py (solo añade) con escribir/leer/contar_entidad, scraper/web/entidades.py (índice, ficha, datos, sitemap, presupuesto; enganchado en principal.main, no escribe sin registros), plantilla en docs/arquitectura.md, prueba tests/test_entidades.py. FALTA: lectores de label.tar.xz y labels.xml.gz (sin escribir datos reales), contrato en contratos.yaml, enlace desde la web
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-02 N9.212 entidades en entidades.yaml; ea-03 N9.208 lista de sellos (Discogs y label.tar.xz); ea-01 §7 N9.213 plantilla «añadir una entidad»; ea-06 §7 escribir_entidad.
+
+**N9.327** — Nivel de detalle por antigüedad (web.niveles): portada propia, página d/ y ficha solo para lo reciente; archivo con enlace directo; a 10 años site/ quedaría ≈0,55 GB frente a 2,3 GB (cálculo sin medir). Alarma al 80 % de 1 GB o 100.000 ficheros.
+
+1. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-06 §7.2 niveles de detalle por antigüedad; ea-06 §7.6 criterio de cambio de hosting (80 % de 1 GB).
+
+**N9.328** — Web: WebKit y web-vitals en fluidez.cjs (se mide solo Chromium y el usuario usa iPhone), tarjeta a 480 px con sizes exacto y comprobador naturalWidth frente a clientWidth·dpr (8 borrosas, 41 sobredimensionadas), tope de 6-8 peticiones de portada visibles primero, altura reservada de la cabecera de artista (une N9.130).
+
+1. 21-dic: HECHO en tests/e2e: fluidez.cjs --motor webkit (se salta con aviso si WebKit no está instalado, salida 0; sin CPU×4 ni 4G emulada), comprobador naturalWidth frente a clientWidth·dpr (fluidez_imagenes.cjs; informa sobredimensionadas y borrosas, sin umbral nuevo: fluidez_sobredimensionadas_max / fluidez_borrosas_max opcionales en el yaml). Prueba tests/test_fluidez_webkit_imagenes.py. FALTA: web-vitals (paquete no instalado; no se añaden dependencias), tarjeta a 480 px y sizes exacto en site/js y portadas.py (cambia comportamiento, aparte), tope de 6-8 peticiones y altura reservada de la cabecera de artista, y medir en CI con WebKit instalado
+2. 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-06 N9.2201 WebKit y web-vitals; ea-06 N9.2203 tarjeta a 480 px y naturalWidth; ea-06 N9.2204 cola de peticiones de portada; ea-06 N9.2205 cabecera de artista con altura reservada.
+
+**N9.329** — Importar a tareas.yaml, con ids únicos y sin descartar ninguna, las tareas propuestas por los 15 informes de docs/pipeline/carga-2026-12-21/ que no estén ya cubiertas por N9.300-N9.328; fusionar las duplicadas indicando «cubierta por X»; cerrar con evidencia las hechas en código desfasadas.
+
+1. 21-dic: importadas 65 tareas nuevas N9.401–N9.465 (las que ninguna de N9.300–N9.328 cubre) y enlazadas en `pasos` de N9.300–N9.328 las 123 propuestas de los informes que ya cubren (cada una con su origen). Resumen en docs/arquitectura.md (sección N9.135, «Importación de las propuestas de los informes»).
+2. Falta: cerrar con evidencia las hechas en código desfasadas (eso es N9.318 y N9.465) y ver Pruebas en verde en GitHub.
+
+**N9.401** — radar_deezer más rápido y seguro: 4 hilos con el mismo cubo de fichas (0,25 s entre inicios), escritura atómica, `radar_deezer.json` dentro del punto de control, y el presupuesto de 4.000 peticiones cuenta solo las de red (hoy 31 min con 1 hilo). Va después de la decisión de Deezer (N9.322).
+
+1. Origen: informe 01-recoger §11 #5 y §0 falta 11 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.402** — `wp_rest` en louderthanwar y psychedelicbaby (si su robots.txt lo permite: una petición en vez de recorrer páginas con crawl-delay largo); hoy son 48 y 50 min de la primera carga completa.
+
+1. Origen: informe 01-recoger §11 #6 y §0 falta 10 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.403** — recoger no pierde lo ya leído: capturar el fallo por disco (emparejado), por página (rss/wp_rest) y por artista (radar MB), conservar lo leído al bloquear (N9.81-B-R7) y emparejar primero lo que más valor tiene (radares con mbid, ventana reciente).
+
+1. Origen: informe 01-recoger §11 #8 y §0 falta 6 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.404** — Puerta del índice del volcado: una carga completa falla o avisa si falta la caché `volcado-mb-*` (en la ejecución 1 del 20-dic no se encontró y en la 2 sí; explicar por qué: ámbito de caché o referencia), y recoger imprime el modo y `lectura_desde` reales.
+
+1. Origen: informe 01-recoger §11 #10, §0 falta 12-13; 07-tareas-docs N9.143 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.405** — `completar` de MusicBrainz con tope y caducidad: créditos 300 por carga (≈57 cargas para todo con ese tope) y fallidos con caducidad; decidir si se sube el tope o se acepta hacerlo en incrementales (unifica N9.100 y N9.103-2.5).
+
+1. Origen: informe 01-recoger §11 #11; 02-enriquecer-criticas §7 (N9.100 ≡ N9.103-2.5) (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.406** — Fuentes frenadas por términos o robots que hay que decidir con el usuario: Loudwire («uso automatizado», vetos de IA), robots de Deezer (`Disallow: /*`), Heavy Harmonies, y corregir el motivo de AOTY/Metacritic en fuentes.yaml («términos/desafío», no `robots`). Nada se salta: se registra la decisión.
+
+1. Origen: informe 01-recoger §9 (cumplimiento: F1-34/45, F2-21, F3-38, F1-04/05, N9.106-A7) (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.407** — Medir el embudo de radar_listenbrainz con `universo_mb.json`: 28.922 candidatos de los que se descartan miles; probar el filtro de dos etiquetas de la taxonomía antes de convertir en candidato (decisión de producto: afecta a la cobertura, medir primero).
+
+1. Origen: informe 01-recoger §3 D2 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.408** — Ampliar el volcado de `universo.py` a las tablas release, release_label, label, language y portada de Cover Art Archive, para tener sellos, idioma y portada sin llamar a la API.
+
+1. Origen: informe ea-03-recogida N9.206 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.409** — Lectura de fuentes por (fuente, año): cambiar `desde_anio` no invalida las lecturas de otros años y la huella no lleva la fecha de hoy (complementa N9.315 para escalar a 5-10 años).
+
+1. Origen: informe ea-03-recogida N9.210 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.410** — Registro de lectores por decorador o por tipo (incluidos los radares): añadir un lector de prueba sin editar `leer_fuente`, y cada fuente declara su `ritmo_seg` y host (el limitador por host es configuración, no código).
+
+1. Origen: informe ea-03-recogida N9.211; ea-01-orquestacion §7.3 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.411** — Pruebas de escala del volcado: 100.000 MBID sintéticos sobre el trozo de 80 MB (tiempo del filtro casi constante, tamaño del índice por artista estable) y una ejecución manual con `volcados.desde_anio: 2016` que escribe filas, MB y tiempos en el resumen del job.
+
+1. Origen: informe ea-03-recogida N9.212; ea-08-artistas N9.210 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.412** — Lector del volcado mensual de Discogs (artists.xml.gz, CC0) en streaming, unido por id de Discogs del volcado MB, para `profile` y miembros de artistas sin Wikipedia.
+
+1. Origen: informe ea-08-artistas N9.206 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.413** — Config del enriquecido fuera del código: URL con la clave pública 123 de TheAudioDB, días de Tidal (60/14) y umbrales de similitud 0,86 pasan a `data/enriquecimiento.yaml`; además, buscar por id antes que por texto, tratar el idioma y poner un cortacircuitos por fuente que falla.
+
+1. Origen: informe 02-enriquecer-criticas §8 y §7 (N9.103-2.9, 2.10, 2.13, 2.14) (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.414** — criticas (Wikipedia): caché negativa de artículos inexistentes, reintento o aviso de los lotes con `maxlag` y lote de 50 títulos.
+
+1. Origen: informe 02-enriquecer-criticas §9 #6 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.415** — Muestra revisada de la búsqueda inversa: `data/revision_busqueda_inversa.csv` con 50 aciertos (y 100 casos para `categories/excerpt`) y comprobación semanal en validar (cierra N9.81-B-I5).
+
+1. Origen: informe 02-enriquecer-criticas §9 #4 y §7 (N9.81-B-I5, N9.103-3.7) (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.416** — Términos de las fuentes de enriquecido sin leer: TheAudioDB (clave pública 123, anotar la decisión E4 en arquitectura.md), fanart.tv y Last.fm; registrar `terminos:` con fecha y enlace. Si no permiten el uso, se quitan.
+
+1. Origen: informe 02-enriquecer-criticas §7 (N9.81-B-E4); ea-08 §8 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.417** — Reseñas desde los enlaces «review» de MusicBrainz: contarlos y convertirlos en reseñas (primero medir cuántos release-groups los tienen).
+
+1. Origen: informe ea-05-resenas N9.2505 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.418** — Registro de lectores de medios por nombre en `medios.yaml` (jsonld, wp_rest, sitemap, selectores): una revista nueva se añade solo con yaml.
+
+1. Origen: informe ea-05-resenas N9.2511 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.419** — Búsqueda inversa por rango de años (`desde_año/hasta_año`), cola de histórico separada de las novedades y `version_reglas` en la caché de búsqueda (un cambio de regla invalida solo lo afectado).
+
+1. Origen: informe ea-05-resenas N9.2512 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.420** — Medidas opcionales de reseñas: un único SPARQL de P444 (valoraciones de Wikidata) en álbumes y recuento en arquitectura.md; y NLI `-c` sobre 50-100 coincidencias revisadas con precisión y recall en `data/revision_busqueda_inversa.csv` (módulo opcional, después de es_resena).
+
+1. Origen: informe ea-05-resenas N9.2507 y N9.2508 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.421** — Módulo `agregados.py` genérico (sello, artista, familia) que reutiliza `nota_agregada` y `cobertura_resenas`, con su contrato en `contratos.yaml`; para la futura lista de sellos.
+
+1. Origen: informe ea-05-resenas N9.2513 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.422** — Wikidata en mapear acotado: conjunto fijo de unas 300 etiquetas con respuesta revisada para probar cada cambio, recorrido de 1-2 niveles y que el antepasado coincida con la familia; corregir `mathcore → grindcore` con un fichero de correcciones manuales que viva en `main` (el CSV está solo en `datos`).
+
+1. Origen: informe 03-clasificar-mapear §4 y §7 #5 (B4, M2, M6); ea-04-clasificacion N9.233 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.423** — `python -m scraper.clasificar --simular`: repite toda la clasificación sobre el almacén en solo lectura (≈8 s), imprime acierto exacto, principal y hF y cuántos discos cambian; para probar reglas sin lanzar la Action.
+
+1. Origen: informe 03-clasificar-mapear §6 y §7 #6 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.424** — Terminar la muestra de referencia: rellenar las 39 filas por revisar y reasignar ids a los 13 discos desaparecidos (la muestra actual la etiquetó Claude, no una persona, y es optimista).
+
+1. Origen: informe 03-clasificar-mapear §5.3 y §7 #10 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.425** — Decisiones de alias pendientes del usuario, presentadas con su efecto medido (≈ +3 puntos de la exacta): R&B → soul-blues, vaporwave → synthwave, experimental/noise → experimental-rock, soft rock → aor, nashville; y la propuesta de qué cuenta como 85 % (exacta, o principal + hF). No se crean subgéneros nuevos ni se cambia la vara sin su decisión.
+
+1. Origen: informe 03-clasificar-mapear §5 (decisiones pendientes) (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.426** — Retirar o marcar como históricos `scraper/simular_taxonomia.py` y `taxonomia-propuesta.md`, y llevar `_subgeneros_actuales` a validar para que nada vivo dependa de ellos.
+
+1. Origen: informe 03-clasificar-mapear §4 (g) y §7 #4 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.427** — Peso de etiqueta por votos (`min_weight` al estilo beets) en clasificar, medido sobre las 278 filas de la muestra sin empeorar el subgénero principal.
+
+1. Origen: informe ea-04-clasificacion N9.236 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.428** — Medir `llama-bench` con Qwen3-1.7B Q4 en el runner (5 min) sobre 100 etiquetas, solo si el filtro de embeddings deja ruido: tokens por segundo reales y acuerdo con la revisión.
+
+1. Origen: informe ea-04-clasificacion N9.237 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.429** — Clave gratuita de Last.fm (0 €) y medir su aporte a los 35 discos pobres de etiquetas. Requiere que el usuario cree el secreto `LASTFM_KEY` en el repositorio (nunca en el chat).
+
+1. Origen: informe ea-04-clasificacion N9.238 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.430** — artistas: la discografía y la ficha guardadas se leen sin edad (no depender de la caché HTTP de 20 h para reanudar) y los topes de primera carga (`biografia.maximo` 2.000 → 15.000 y `resolver_nombres.maximo` 300) pasan a presupuesto por minutos.
+
+1. Origen: informe 04-artistas §4 (artistas-http-20h, artistas-carga-inicial-limites) y §6 #6c, #10 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.431** — artistas: relleno de los que no estén en el volcado con `release-group?artist=…&type=album|ep` (menos páginas que el recorrido completo) y, si el volcado se retrasa, 3-4 hilos solo para ese relleno (≤1/s por el cubo de fichas).
+
+1. Origen: informe 04-artistas §4 (artistas-filtro-tipo) y §6 #18 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.432** — Punto de control por fase con ritmo propio: `cada_minutos` por fase (la caché de artistas pesa 16 MB: subirla cada 30 min inflaría `datos`; solo en la parada y cada 60 min) y `rutas_punto_control(config, fase)`.
+
+1. Origen: informe 04-artistas §6 bloque 1 #1-2 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.433** — Normalizar guiones Unicode (U+2010, U+2011, U+2013) y espacios raros en `util.clave_nombre` para no duplicar artistas («Adam Majdecki‐Janicki»); comprobar que es la causa de los ejemplos que bajan `fama_cobertura`.
+
+1. Origen: informe 07-tareas-docs N9.141 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.434** — `web.mjs` en tres partes dentro de `semanal.yml` con `tests/e2e/web_paralelo.sh` (de 8 a 3-4 min; margen contra el límite de 340 min).
+
+1. Origen: informe 05-salidas §4 falta 5 y §7 #5 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.435** — `scripts/comprobar_salidas.sh`: receta de 2 minutos para comprobar las fases de salida sobre los datos reales (worktree de `datos`, informe, web, validar --puerta, auditoría, fluidez) sin lanzar la Action.
+
+1. Origen: informe 05-salidas §4 falta 7 y §6 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.436** — Presupuesto `anio/<año>.json` (78 % de 4 MB): alarma temprana (aviso al 70 %, fallo al 90 %) y que durante la carga sea aviso, no `SystemExit`; el fallo queda para la puerta.
+
+1. Origen: informe 05-salidas §4 falta 10 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.437** — Quitar `site/img/caa` del paquete de Pages cuando todos los discos tengan copia propia (−206 MB) y valorar imágenes fuera de git (Release de GitHub, ≤2 GiB por fichero, o `tar.zst` en caché) si se mantiene `-1000`.
+
+1. Origen: informe 05-salidas §5 opciones D y E (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.438** — Pruebas de escala sintéticas de almacén y salidas: 18 mil discos (hoy) y 90 mil (10 años), midiendo tamaño de `site/`, de `discos.json` y de `novedades.db`, tiempos de preparar/terminar y proyección a 5 y 10 años; aviso al 85 % de 100 MB. Ninguna prueba ejecuta hoy las fases de salida con el volumen real.
+
+1. Origen: informe ea-02-almacen N9.210; 05-salidas §6 huecos; ea-01-orquestacion N9.212 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.439** — `web.anio_particion: semestre`: partir `anio/<año>.json` por mitad de año si pasa del 70 % del presupuesto; probar añadir 2024 en una ejecución parcial (`--fechas`) midiendo MB y minutos.
+
+1. Origen: informe ea-06-web §7.1 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.440** — Buscador con 90.000 discos: prueba sintética de 90.000 entradas (tiempo de consulta con CPU ×4) y, si pasa de límite, índice por año o por trozos (Pagefind o MiniSearch por año). Hoy no se adopta nada.
+
+1. Origen: informe ea-06-web §7.5 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.441** — Color dominante de 3 bytes por disco en el índice como marcador mientras llega la portada, para bajar el CLS y las «portadas grises a 250 ms».
+
+1. Origen: informe ea-06-web N9.2206 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.442** — Prueba AVIF frente a webp con 50 portadas (tamaño y SSIM) para la variante grande; adoptar solo si pesa menos del 70 %.
+
+1. Origen: informe ea-06-web N9.2207 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.443** — TTFB de GitHub Pages desde 3 regiones (index.html e inicio.json) y decisión sobre Cloudflare Pages (límite de 20.000 ficheros); si el TTFB es menos del 20 % del LCP, se cierra como descartado.
+
+1. Origen: informe ea-06-web N9.2208 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.444** — Comprobar bfcache con Chrome real (navegar atrás/adelante) y registrar el resultado y la fecha como dato.
+
+1. Origen: informe ea-06-web N9.2209 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.445** — Medir cuántas portadas propias faltan hoy y cuántas ejecuciones necesita `portadas` con el tope actual (3.400 discos ≈ 7 ejecuciones de 500, o 1 con los topes nuevos); el número entra en `docs/estado.md`.
+
+1. Origen: informe 07-tareas-docs N9.146 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.446** — Fijar las acciones de los workflows por SHA con `pinact run`, comprobar con `pinact run --check` y dejar a dependabot el mantenimiento (cierra A14; zizmor `unpinned-uses` limpio).
+
+1. Origen: informe ea-01-orquestacion N9.203 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.447** — Métricas por fase también en cada punto de control (no solo al terminar), en `GITHUB_STEP_SUMMARY`, con alarma si la caché de Actions sirve menos del 50 % (R53 en validar).
+
+1. Origen: informe ea-01-orquestacion N9.205 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.448** — Documentar y comprobar la decisión «no se reparte MusicBrainz en varios runners» (el límite de 1/s es del proyecto, no de la IP): sección de arquitectura.md y comprobación de que semanal.yml no tiene `strategy.matrix` sobre fases de MB; la alternativa es el volcado.
+
+1. Origen: informe ea-01-orquestacion N9.208 y §2.3 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.449** — Composite action local `.github/actions/datos` (checkout de `datos`, sincronizar, restaurar caché y guardar) usada por semanal, universo y volcados en lugar de copiar los pasos.
+
+1. Origen: informe ea-01-orquestacion N9.209 y §2.8 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.450** — semanal.yml: límite de tiempo de la carga a 310 min o job a 350 (hoy 320/340 muy justo), `timeout` y umbrales leídos de `config.yaml` por un paso Python, y un paso que imprime `llamadas_cache/llamadas_red` y el registro de restauración de caché.
+
+1. Origen: informe 06-infra §7 #5; ea-01-orquestacion N9.214 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.451** — Escrituras atómicas (archivo temporal + reemplazo) en `radar.py`, `mapear.py`, `universo.py` y `estado.py`: D.1.3 solo cubre informe, web y referencias.
+
+1. Origen: informe 06-infra §4 ausente 9 y §7 #9 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.452** — `checkpoint_fichero` devuelve True cuando el almacén está ocupado aunque no haya copiado nada: usar `instantanea` (VACUUM INTO) y no dar por bueno un punto de control sin copia.
+
+1. Origen: informe 06-infra §4 ausente 5 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.453** — Corregir afirmaciones falsas en configuración y documentos: `config.yaml:337` («almacen_datos viaja con la caché»), la causa de N9.108 (los candidatos van a git en trozos y los borraba sincronizar), `cron` de N9.81-A5 («cada 6 h») frente a N9.106-B6 («semanal») frente a lo real (diario con autorrelanzado), P1b («DuckDB») frente al código (SQLite).
+
+1. Origen: informe 06-infra §4 contradictorias y §7 #7 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.454** — Fijar el código de la carga: guardar en `estado_pipeline.json` el SHA de `main` con que empezó y que cada reanudación use ese SHA (o falle con motivo si `scraper/` cambió), para no mezclar versiones entre ejecuciones.
+
+1. Origen: informe 07-tareas-docs N9.137 y §3 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.455** — La publicación de datos espera a la carga: `ejecucion_sin_parar` y «carga terminada» pasan de aviso a bloqueo en `validar --puerta` cuando la carga es completa y no ha terminado.
+
+1. Origen: informe 07-tareas-docs N9.138 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.456** — Recalibrar y documentar los mínimos de `resenas_cobertura` (50 %), `muestra_de_referencia` (85 %) y `fama_cobertura` (95 %) con la medida actual (34,7 %, 71,2 %, 94,4 %), apuntando en cada umbral la fecha y qué mide, para que la puerta distinga dato malo de umbral de otra escala. No baja ninguno sin decisión del usuario (N9.319, N9.321).
+
+1. Origen: informe 07-tareas-docs N9.140 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.457** — Unir la rama del pipeline `worktree-agent-a82d62c92fe758baa` (huella de entradas, intentos, `ejecutar_fase`, prueba de recorrido) a la rama de trabajo, o decir que no se hace, y corregir `docs/relevo.md` (dice que se unió, falso) y `arquitectura.md §0 bis` (dice que la del almacén está sin unir, y sí lo está).
+
+1. Origen: informe 07-tareas-docs N9.145 y §2.1 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.458** — Regla de `validar` `tareas_hechas_con_evidencia`: vigila (aviso) mientras haya hechas sin prueba y bloquea al llegar a 0; la cifra entra en `docs/validacion.md`.
+
+1. Origen: informe ea-07-calidad N9.204 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.459** — Hypothesis en 3-4 funciones puras (normalización de artista y título, fechas, clave de disco, `mes_de`) con `max_examples` fijo y `derandomize` en CI.
+
+1. Origen: informe ea-07-calidad N9.208 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.460** — Prueba golden por lector (syrupy o JSON propio) y huella de estructura por fuente en `datos`, con una regla de `validar` si los items de una fuente caen más del 50 % sin cambio de código.
+
+1. Origen: informe ea-07-calidad N9.209 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.461** — Mutación manual con mutmut en `tareas.py`, `consolidar.py` y `clasificar.py` (workflow manual, nunca en push) y tabla de supervivientes por módulo.
+
+1. Origen: informe ea-07-calidad N9.210 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.462** — `vigilante.yml` abre o actualiza un Issue por alarma (etiqueta `vigilante`, idempotente) y lo cierra al resolverse.
+
+1. Origen: informe ea-07-calidad N9.211 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.463** — `datacontract lint` del bloque ODCS de `contratos.yaml` y decisión sobre subir de ODCS 3.1 a 3.2.0 (nota con las diferencias).
+
+1. Origen: informe ea-07-calidad N9.212 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.464** — `pytest-randomly` en una ejecución de prueba para listar los tests de orden dependiente; arreglar o dejar fuera con motivo.
+
+1. Origen: informe ea-07-calidad N9.213 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
+
+**N9.465** — Limpieza de tareas.yaml según los informes (sin borrar historia): anular N9.102-2.10 (918 agregadores: son 15), borrar el código y la config de iTunes y Last.fm sin clave (N9.102-2.11 ≡ N9.103-2.2), cerrar con la tabla actual N9.102-2.9 ≡ N9.103-3.8 (11.342, no 7.277), reformular N9.128 («finales buenos por segundo», no ≥0,8 consultas/s), corregir la contradicción de N9.103-5.7 (solo Álbum+EP, decidido en el mensaje 246), y fusionar duplicadas indicando «cubierta por».
+
+1. Origen: informe 01-recoger §9; 02-enriquecer-criticas §7; 04-artistas §4; 05-salidas §4; 06-infra §4; 07-tareas-docs §1-2 (docs/pipeline/carga-2026-12-21/). Importada por N9.329 el 21-dic-2026; sin empezar.
 
 
 # Todas las tareas, por grupo
@@ -2541,23 +2974,88 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.307 | enriquecer: try/except por disco (pool.map sin protección tumba la fase), escribir candidatos cada 2.000 discos con escritura atómica, refrescar entradas TheAudioDB con f=="0", Discogs a 1,1 s si hay DISCOGS_TOKEN, Bandcamp sin contar lecturas de caché contra el tope y con caducidad en errores. | scraper/enriquecer.py, scraper/bandcamp.py | Prueba: un disco que falla se aparta con motivo; SIGTERM conserva lo hecho | en_curso |
 | N9.308 | portadas: fase no crítica; topes altos (propias_max_por_ejecucion, variantes) y política de variantes (no generar -1000 de Deezer; 800 px solo para CAA y revistas); robots.txt y pausa por host en copiar_propias (hoy 8 hilos sin robots); `portadas --seco`; alarma de 1 GB de Pages en validar; condiciones de Deezer (C8) resueltas antes de seguir copiando. | scraper/portadas.py, data/config.yaml, scraper/validar.py | Prueba: --seco calcula cuántas portadas y bytes sin red; validar falla si site/ supera el 85 % de 1 GB | en_curso |
 | N9.309 | Tamaño y duplicados: ids de disco únicos (3 duplicados: 18.091 discos dan 18.088 páginas) y alarma a 85 MB por fichero versionado (discos.json 71,5 MB, novedades.db 69,6 MB; límite duro de GitHub 100 MB). | scraper/validar.py, scraper/consolidar.py | Prueba: ids únicos; validar da rojo a 85 MB | en_curso |
-| N9.310 | Índice del volcado ampliado: release-group con tags, géneros, primera fecha, tipo y artist-credit (artista, país, géneros); sustituye a radar_musicbrainz (65-82 min) con 0 llamadas. Construcción medida: 8 min 44 s, 41 MB. | scraper/volcado_mb.py, scraper/recoger.py, scraper/radar.py, .github/workflows/volcados.yml | Prueba: con el índice, radar_musicbrainz hace 0 peticiones a musicbrainz.org y coincide ≥99 % con la API en una muestra de 300 | pendiente |
-| N9.311 | mbid de los radares en `Item` y consulta por gid en recoger.py:462 (hoy se ignora y se busca por nombre; el 42 % de los candidatos aceptados vienen solo de radares). Sube la versión en contratos.yaml. | scraper/lectores.py, scraper/recoger.py, data/contratos.yaml | Prueba: un disco de radar con mbid no hace búsqueda Lucene | pendiente |
-| N9.312 | Volcado de artistas como fuente primaria de ficha y discografía: extractor genérico (data/volcados.yaml) sobre artist.tar.xz (1,78 GB) y release-group.tar.xz, índice a nuestros ~12.500 MBID guardado en datos, índice local de nombre+alias para los 2.102 sin MBID. Une N9.134 y N9.81-C-T-A9. Medido: 4-12 min de CPU extrapolados; falta medir MB/s del runner. | scraper/artistas.py, scraper/volcado_mb.py, .github/workflows/volcados.yml, nuevo:data/volcados.yaml | Prueba: origen() del índice coincide ≥99 % con la API en 300 artistas; artistas hace 0 consultas a MusicBrainz para los que están en el índice; medido en un workflow real | pendiente |
-| N9.313 | artistas por subpasos: estado_artistas.json con huella y presupuesto en minutos por subpaso (fama, popularidad, nombres, fichas, parecidos, biografías), el bucle de fichas retoma sin repetir, `fallo` solo con 404 (no con 503), orden determinista, medir latencia por petición, popularidad_estado.json subido. Parte principal de N9.133. | scraper/artistas.py, scraper/popularidad.py, scraper/artistas_metricas.py | Prueba: 100 artistas con red falsa, corte en la petición 60 y reanudar con otra caché HTTP: ninguna URL repetida | pendiente |
-| N9.314 | Wikidata por SPARQL en lotes de 300-500 QIDs (de ~12.500 peticiones a ~35; tamaño de lote sin verificar) y parecidos de ListenBrainz en carril propio con presupuesto y guardado incremental (plan B local por tags o miembros). | scraper/wikidata_artistas.py, scraper/artistas.py | Prueba: 1 consulta de 300 QIDs devuelve lo mismo que la API por artista; corte en el artista 60 de 100 reanuda | pendiente |
-| N9.315 | ListenBrainz fresh-releases con days=90 (hoy 7 días por petición; respuesta de 33,7 MB que no debe ir a la caché HTTP) y huella de lectura sin la fecha de hoy (una reanudación tras medianoche UTC relee todo). | scraper/recoger.py, data/fuentes.yaml | Prueba: huella igual a distinta fecha; una petición de 90 días sustituye a 13 | pendiente |
-| N9.316 | Limpieza de MusicBrainz y HTTP: «no encontrado» con volcado caduca escalonado (hoy ~8.000 búsquedas a la vez en cada volcado nuevo), enfriamiento global por 503 y Retry-After, estado por intento (63 % de intentos perdidos), User-Agent y robots (grupos por nombre de bot, 5xx = no leer), estado «caída» real. | scraper/musicbrainz.py, scraper/http.py | Prueba: un 503 enfría a todos los hilos; un volcado nuevo no invalida todas las entradas a la vez | pendiente |
-| N9.317 | Estimador de tiempo medido: guardar unidades hechas y totales por fase, calcular el restante con el ritmo reciente y comparar con lo real al acabar; prueba de humo con el mismo SHA de código antes de cada carga larga; métricas por fase en GITHUB_STEP_SUMMARY. | scraper/pipeline.py, scraper/humo.py, scraper/estado.py | Prueba: la estimación de artistas con el ritmo real de c.log (59→9 min por 1.000) acierta ±20 % | pendiente |
-| N9.318 | Campo `prueba:` ejecutable en cada tarea y `python -m scraper.tareas --auditar`: una tarea hecha exige una prueba que pase (102 de 139 hechas no tienen evidencia); cerrar con evidencia las «hecha en código» desfasadas (≈60 identificadas en los informes). | scraper/tareas.py, tests/test_tareas.py | Prueba: --auditar lista las tareas hechas sin prueba y falla en las nuevas | pendiente |
-| N9.319 | Medida de la muestra ciega con intervalo de Wilson al 95 % y doble pasada independiente con kappa; muestra estratificada también por año. La VARA del 85 % (exacta 69,4 % / principal 89,2 % / F1 0,88) la decide el usuario: no se cambia sin su decisión. | scraper/validar.py, scraper/clasificacion_metricas.py | Prueba: validar informa la medida con su intervalo; la puerta no cambia hasta la decisión del usuario | pendiente |
+| N9.310 | Índice del volcado ampliado: release-group con tags, géneros, primera fecha, tipo y artist-credit (artista, país, géneros); sustituye a radar_musicbrainz (65-82 min) con 0 llamadas. Construcción medida: 8 min 44 s, 41 MB. | scraper/volcado_mb.py, scraper/recoger.py, scraper/radar.py, .github/workflows/volcados.yml | Prueba: con el índice, radar_musicbrainz hace 0 peticiones a musicbrainz.org y coincide ≥99 % con la API en una muestra de 300 | en_curso |
+| N9.311 | mbid de los radares en `Item` y consulta por gid en recoger.py:462 (hoy se ignora y se busca por nombre; el 42 % de los candidatos aceptados vienen solo de radares). Sube la versión en contratos.yaml. | scraper/lectores.py, scraper/recoger.py, data/contratos.yaml | Prueba: un disco de radar con mbid no hace búsqueda Lucene | en_curso |
+| N9.312 | Volcado de artistas como fuente primaria de ficha y discografía: extractor genérico (data/volcados.yaml) sobre artist.tar.xz (1,78 GB) y release-group.tar.xz, índice a nuestros ~12.500 MBID guardado en datos, índice local de nombre+alias para los 2.102 sin MBID. Une N9.134 y N9.81-C-T-A9. Medido: 4-12 min de CPU extrapolados; falta medir MB/s del runner. | scraper/artistas.py, scraper/volcado_mb.py, .github/workflows/volcados.yml, data/volcados.yaml | Prueba: origen() del índice coincide ≥99 % con la API en 300 artistas; artistas hace 0 consultas a MusicBrainz para los que están en el índice; medido en un workflow real | en_curso |
+| N9.313 | artistas por subpasos: estado_artistas.json con huella y presupuesto en minutos por subpaso (fama, popularidad, nombres, fichas, parecidos, biografías), el bucle de fichas retoma sin repetir, `fallo` solo con 404 (no con 503), orden determinista, medir latencia por petición, popularidad_estado.json subido. Parte principal de N9.133. | scraper/artistas.py, scraper/popularidad.py, scraper/artistas_metricas.py | Prueba: 100 artistas con red falsa, corte en la petición 60 y reanudar con otra caché HTTP: ninguna URL repetida | en_curso |
+| N9.314 | Wikidata por SPARQL en lotes de 300-500 QIDs (de ~12.500 peticiones a ~35; tamaño de lote sin verificar) y parecidos de ListenBrainz en carril propio con presupuesto y guardado incremental (plan B local por tags o miembros). | scraper/wikidata_artistas.py, scraper/artistas.py | Prueba: 1 consulta de 300 QIDs devuelve lo mismo que la API por artista; corte en el artista 60 de 100 reanuda | en_curso |
+| N9.315 | ListenBrainz fresh-releases con days=90 (hoy 7 días por petición; respuesta de 33,7 MB que no debe ir a la caché HTTP) y huella de lectura sin la fecha de hoy (una reanudación tras medianoche UTC relee todo). | scraper/recoger.py, data/fuentes.yaml | Prueba: huella igual a distinta fecha; una petición de 90 días sustituye a 13 | en_curso |
+| N9.316 | Limpieza de MusicBrainz y HTTP: «no encontrado» con volcado caduca escalonado (hoy ~8.000 búsquedas a la vez en cada volcado nuevo), enfriamiento global por 503 y Retry-After, estado por intento (63 % de intentos perdidos), User-Agent y robots (grupos por nombre de bot, 5xx = no leer), estado «caída» real. | scraper/musicbrainz.py, scraper/http.py | Prueba: un 503 enfría a todos los hilos; un volcado nuevo no invalida todas las entradas a la vez | en_curso |
+| N9.317 | Estimador de tiempo medido: guardar unidades hechas y totales por fase, calcular el restante con el ritmo reciente y comparar con lo real al acabar; prueba de humo con el mismo SHA de código antes de cada carga larga; métricas por fase en GITHUB_STEP_SUMMARY. | scraper/pipeline.py, scraper/humo.py, scraper/estado.py | Prueba: la estimación de artistas con el ritmo real de c.log (59→9 min por 1.000) acierta ±20 % | en_curso |
+| N9.318 | Campo `prueba:` ejecutable en cada tarea y `python -m scraper.tareas --auditar`: una tarea hecha exige una prueba que pase (102 de 139 hechas no tienen evidencia); cerrar con evidencia las «hecha en código» desfasadas (≈60 identificadas en los informes). | scraper/tareas.py, tests/test_tareas.py | Prueba: --auditar lista las tareas hechas sin prueba y falla en las nuevas | en_curso |
+| N9.319 | Medida de la muestra ciega con intervalo de Wilson al 95 % y doble pasada independiente con kappa; muestra estratificada también por año. La VARA del 85 % (exacta 69,4 % / principal 89,2 % / F1 0,88) la decide el usuario: no se cambia sin su decisión. | scraper/validar.py, scraper/clasificacion_metricas.py | Prueba: validar informa la medida con su intervalo; la puerta no cambia hasta la decisión del usuario | en_curso |
 | N9.320 | Filtro por embeddings estáticos (Model2Vec) antes de Wikidata (umbral 0,7: cobertura 71 %, acuerdo 87 %; medido contra etiquetas clasificadas por Claude) y paso LLM del plan Pro movido entre mapear y clasificar_2 (hoy al final obliga a repetir artistas, web y validar); debe funcionar con 0 llamadas al LLM. | scraper/mapear.py, .github/workflows/semanal.yml | Prueba: repetir el experimento contra filas revisadas por una persona; errores de Wikidata de 11-12 a ≤3 en las 45 etiquetas frecuentes | pendiente |
-| N9.321 | Reseñas: es_resena con lista blanca (2 falsos positivos reales), webs vetadas recordadas, índice local por revista (descargar posts y casar en memoria: coste ∝ posts, no discos×revistas), búsqueda dirigida por oyentes del disco, nota normalizada por medio y bayesiana, denominador de cobertura configurable (decisión del usuario: universo «con señal» 8.008 discos = 45,9 %). | scraper/busqueda_inversa.py, scraper/resenas.py, scraper/validar.py | Prueba: americanahighways (954 reseñas conocidas) se recupera con ≈30 peticiones; 0 falsos positivos en los casos conocidos | pendiente |
-| N9.322 | Cumplimiento de términos: Deezer prohíbe copia o base de datos local del contenido y exige uso privado no comercial, y radar_deezer.json llega a la web; Bandcamp restringe guardar contenido; campo `terminos:` por fuente con test. Decisión del usuario sobre Deezer. | scraper/radar.py, scraper/enriquecer.py, data/fuentes.yaml | Prueba: cada fuente activa tiene terminos con fecha de revisión | pendiente |
+| N9.321 | Reseñas: es_resena con lista blanca (2 falsos positivos reales), webs vetadas recordadas, índice local por revista (descargar posts y casar en memoria: coste ∝ posts, no discos×revistas), búsqueda dirigida por oyentes del disco, nota normalizada por medio y bayesiana, denominador de cobertura configurable (decisión del usuario: universo «con señal» 8.008 discos = 45,9 %). | scraper/busqueda_inversa.py, scraper/resenas.py, scraper/validar.py | Prueba: americanahighways (954 reseñas conocidas) se recupera con ≈30 peticiones; 0 falsos positivos en los casos conocidos | en_curso |
+| N9.322 | Cumplimiento de términos: Deezer prohíbe copia o base de datos local del contenido y exige uso privado no comercial, y radar_deezer.json llega a la web; Bandcamp restringe guardar contenido; campo `terminos:` por fuente con test. Decisión del usuario sobre Deezer. | scraper/radar.py, scraper/enriquecer.py, data/fuentes.yaml | Prueba: cada fuente activa tiene terminos con fecha de revisión | en_curso |
 | N9.323 | Escalable y configurable: las fases en data/fases.yaml con depende/lee/escribe/particiones en lugar de la lista fija FASES (pipeline.py:41-48); importlib por nombre; orden topológico con graphlib; una fase nueva = un módulo + una entrada YAML. | scraper/pipeline.py, nuevo:data/fases.yaml | Prueba: orden topológico igual al actual; una fase de juguete añadida solo por YAML se ejecuta | pendiente |
+| N9.326 | Respaldo del almacén: snapshot comprimido .db.zst con VACUUM INTO (almacen_datos.db pesa 129 MB y no puede ir a git), Release de GitHub con rotación de 3 (subir antes de borrar; nunca --clobber sobre un único asset), .db fuera de git; plan B novedades.db.zst en git y squash periódico de la rama datos. | scraper/almacen.py, scraper/pipeline.py | Prueba: restaurar el último snapshot reproduce el hash del almacén; fallo de subida no pierde el anterior | en_curso |
 | N9.324 | Escala a 5-10 años: particiones por año (estado y huella por partición; añadir 2024 ejecuta solo 2024), discos/descartados/candidatos por mes, ningún fichero versionado crece con los años (discos.json pasaría de 69 MB a unos 345 MB a 10 años), ventana de años y partición (mes, trimestre, año) en configuración. | scraper/almacen.py, scraper/candidatos_io.py, scraper/datos_io.py, data/config.yaml | Prueba: carga sintética de 100.000 discos sin superar 20 MB por fichero versionado | pendiente |
-| N9.325 | Entidades nuevas sin tocar el núcleo (sellos discográficos): data/entidades.yaml con tabla genérica y migraciones numeradas, escribir_entidad en la web (índice, ficha, página, sitemap, presupuesto), label.tar.xz (177 MB) y Discogs labels.xml.gz (88 MB) como primeras fuentes; plantilla probada «añadir una entidad». | scraper/almacen.py, scraper/web/principal.py, nuevo:data/entidades.yaml | Prueba: una entidad de juguete añadida solo con YAML y un módulo aparece en la web | pendiente |
-| N9.326 | Respaldo del almacén: snapshot comprimido .db.zst con VACUUM INTO (almacen_datos.db pesa 129 MB y no puede ir a git), Release de GitHub con rotación de 3 (subir antes de borrar; nunca --clobber sobre un único asset), .db fuera de git; plan B novedades.db.zst en git y squash periódico de la rama datos. | scraper/almacen.py, scraper/pipeline.py | Prueba: restaurar el último snapshot reproduce el hash del almacén; fallo de subida no pierde el anterior | pendiente |
+| N9.325 | Entidades nuevas sin tocar el núcleo (sellos discográficos): data/entidades.yaml con tabla genérica y migraciones numeradas, escribir_entidad en la web (índice, ficha, página, sitemap, presupuesto), label.tar.xz (177 MB) y Discogs labels.xml.gz (88 MB) como primeras fuentes; plantilla probada «añadir una entidad». | scraper/almacen.py, scraper/web/principal.py, data/entidades.yaml | Prueba: una entidad de juguete añadida solo con YAML y un módulo aparece en la web | en_curso |
 | N9.327 | Nivel de detalle por antigüedad (web.niveles): portada propia, página d/ y ficha solo para lo reciente; archivo con enlace directo; a 10 años site/ quedaría ≈0,55 GB frente a 2,3 GB (cálculo sin medir). Alarma al 80 % de 1 GB o 100.000 ficheros. | scraper/web/principal.py, data/config.yaml, scraper/validar.py | Prueba: carga sintética de 90.000 discos; site/ < 0,9 GB | pendiente |
-| N9.328 | Web: WebKit y web-vitals en fluidez.cjs (se mide solo Chromium y el usuario usa iPhone), tarjeta a 480 px con sizes exacto y comprobador naturalWidth frente a clientWidth·dpr (8 borrosas, 41 sobredimensionadas), tope de 6-8 peticiones de portada visibles primero, altura reservada de la cabecera de artista (une N9.130). | tests/e2e/fluidez.cjs, site/js/02-portadas.js, site/js/05-artista.js | Prueba: fluidez en WebKit con presupuestos; CLS de artista ≤0,010 | pendiente |
+| N9.328 | Web: WebKit y web-vitals en fluidez.cjs (se mide solo Chromium y el usuario usa iPhone), tarjeta a 480 px con sizes exacto y comprobador naturalWidth frente a clientWidth·dpr (8 borrosas, 41 sobredimensionadas), tope de 6-8 peticiones de portada visibles primero, altura reservada de la cabecera de artista (une N9.130). | tests/e2e/fluidez.cjs, site/js/02-portadas.js, site/js/05-artista.js | Prueba: fluidez en WebKit con presupuestos; CLS de artista ≤0,010 | en_curso |
 | N9.329 | Importar a tareas.yaml, con ids únicos y sin descartar ninguna, las tareas propuestas por los 15 informes de docs/pipeline/carga-2026-12-21/ que no estén ya cubiertas por N9.300-N9.328; fusionar las duplicadas indicando «cubierta por X»; cerrar con evidencia las hechas en código desfasadas. | data/tareas.yaml | Prueba: cada tarea propuesta por un informe tiene un id en tareas.yaml o una nota «cubierta por» | pendiente |
+| N9.401 | radar_deezer más rápido y seguro: 4 hilos con el mismo cubo de fichas (0,25 s entre inicios), escritura atómica, `radar_deezer.json` dentro del punto de control, y el presupuesto de 4.000 peticiones cuenta solo las de red (hoy 31 min con 1 hilo). Va después de la decisión de Deezer (N9.322). | scraper/radar.py, data/config.yaml, nuevo:tests/test_radar.py | Prueba: radar con red simulada acaba en menos tiempo y nunca hay dos inicios a menos de 0,25 s; un corte no deja el JSON a medias | pendiente |
+| N9.402 | `wp_rest` en louderthanwar y psychedelicbaby (si su robots.txt lo permite: una petición en vez de recorrer páginas con crawl-delay largo); hoy son 48 y 50 min de la primera carga completa. | data/fuentes.yaml, tests/test_fuentes_wp_rest.py | Prueba: test_fuentes_wp_rest con ambas fuentes; ejecución `--solo=` en la Action medida en minutos | pendiente |
+| N9.403 | recoger no pierde lo ya leído: capturar el fallo por disco (emparejado), por página (rss/wp_rest) y por artista (radar MB), conservar lo leído al bloquear (N9.81-B-R7) y emparejar primero lo que más valor tiene (radares con mbid, ventana reciente). | scraper/recoger.py, scraper/lectores.py, scraper/radar.py | Prueba: un 403 en la página 3 conserva las páginas 1-2; una excepción en un disco no tira el emparejado; el orden de emparejado es por valor | pendiente |
+| N9.404 | Puerta del índice del volcado: una carga completa falla o avisa si falta la caché `volcado-mb-*` (en la ejecución 1 del 20-dic no se encontró y en la 2 sí; explicar por qué: ámbito de caché o referencia), y recoger imprime el modo y `lectura_desde` reales. | .github/workflows/semanal.yml, .github/workflows/volcados.yml, scraper/recoger.py, tests/test_workflow.py | Prueba de workflow: sin índice, el paso falla o avisa; el registro de la primera ejecución muestra «Cache restored from key: volcado-mb-…» | pendiente |
+| N9.405 | `completar` de MusicBrainz con tope y caducidad: créditos 300 por carga (≈57 cargas para todo con ese tope) y fallidos con caducidad; decidir si se sube el tope o se acepta hacerlo en incrementales (unifica N9.100 y N9.103-2.5). | scraper/musicbrainz.py, data/config.yaml | Prueba: `completar` no pasa del tope por carga y no reintenta antes de la caducidad | pendiente |
+| N9.406 | Fuentes frenadas por términos o robots que hay que decidir con el usuario: Loudwire («uso automatizado», vetos de IA), robots de Deezer (`Disallow: /*`), Heavy Harmonies, y corregir el motivo de AOTY/Metacritic en fuentes.yaml («términos/desafío», no `robots`). Nada se salta: se registra la decisión. | data/fuentes.yaml, docs/fuentes-y-generos.md, tests/test_terminos.py | Prueba: cada fuente vetada tiene `motivo` y `terminos.revisado` con fecha; ninguna se lee sin decisión | pendiente |
+| N9.407 | Medir el embudo de radar_listenbrainz con `universo_mb.json`: 28.922 candidatos de los que se descartan miles; probar el filtro de dos etiquetas de la taxonomía antes de convertir en candidato (decisión de producto: afecta a la cobertura, medir primero). | scraper/radar.py, docs/arquitectura.md | Informe con cobertura perdida y consultas ahorradas del filtro de 2 etiquetas; sin cambiar el comportamiento hasta decidir | pendiente |
+| N9.408 | Ampliar el volcado de `universo.py` a las tablas release, release_label, label, language y portada de Cover Art Archive, para tener sellos, idioma y portada sin llamar a la API. | scraper/universo.py, scraper/musicbrainz.py, .github/workflows/universo.yml | Prueba: 100 discos con los mismos sellos, idioma y portada que `_releases`; tiempo del job medido | pendiente |
+| N9.409 | Lectura de fuentes por (fuente, año): cambiar `desde_anio` no invalida las lecturas de otros años y la huella no lleva la fecha de hoy (complementa N9.315 para escalar a 5-10 años). | scraper/recoger.py | Prueba: cambiar desde_anio relee solo el año nuevo; reanudar a otra hora no relee | pendiente |
+| N9.410 | Registro de lectores por decorador o por tipo (incluidos los radares): añadir un lector de prueba sin editar `leer_fuente`, y cada fuente declara su `ritmo_seg` y host (el limitador por host es configuración, no código). | scraper/lectores.py, scraper/radar.py, data/fuentes.yaml | Prueba: un lector de juguete registrado solo con el decorador y una fuente de tipo existente solo con yaml | pendiente |
+| N9.411 | Pruebas de escala del volcado: 100.000 MBID sintéticos sobre el trozo de 80 MB (tiempo del filtro casi constante, tamaño del índice por artista estable) y una ejecución manual con `volcados.desde_anio: 2016` que escribe filas, MB y tiempos en el resumen del job. | nuevo:tests/test_volcado_escala.py, .github/workflows/volcados.yml | Prueba: test de escala en verde; resumen del job con filas, MB y segundos de construcción y de consulta | pendiente |
+| N9.412 | Lector del volcado mensual de Discogs (artists.xml.gz, CC0) en streaming, unido por id de Discogs del volcado MB, para `profile` y miembros de artistas sin Wikipedia. | nuevo:scraper/discogs_artistas.py, data/config.yaml | Prueba: cobertura de biografía sobre artistas sin Wikipedia y texto limpio, medidos | pendiente |
+| N9.413 | Config del enriquecido fuera del código: URL con la clave pública 123 de TheAudioDB, días de Tidal (60/14) y umbrales de similitud 0,86 pasan a `data/enriquecimiento.yaml`; además, buscar por id antes que por texto, tratar el idioma y poner un cortacircuitos por fuente que falla. | scraper/enriquecer.py, nuevo:data/enriquecimiento.yaml, nuevo:tests/test_enriquecer.py | Prueba: ninguna cifra ni clave queda escrita en enriquecer.py; el cortacircuitos para una fuente tras N fallos seguidos | pendiente |
+| N9.414 | criticas (Wikipedia): caché negativa de artículos inexistentes, reintento o aviso de los lotes con `maxlag` y lote de 50 títulos. | scraper/criticas_wikipedia.py, data/config.yaml | Prueba: un artículo inexistente no se vuelve a pedir; un lote con maxlag se reintenta o avisa | pendiente |
+| N9.415 | Muestra revisada de la búsqueda inversa: `data/revision_busqueda_inversa.csv` con 50 aciertos (y 100 casos para `categories/excerpt`) y comprobación semanal en validar (cierra N9.81-B-I5). | nuevo:data/revision_busqueda_inversa.csv, scraper/validar.py, scraper/busqueda_inversa.py | Prueba: validar comprueba el CSV y falla si la precisión baja del mínimo configurado | pendiente |
+| N9.416 | Términos de las fuentes de enriquecido sin leer: TheAudioDB (clave pública 123, anotar la decisión E4 en arquitectura.md), fanart.tv y Last.fm; registrar `terminos:` con fecha y enlace. Si no permiten el uso, se quitan. | data/config.yaml, data/fuentes.yaml, tests/test_terminos.py, docs/arquitectura.md | Prueba: cada fuente de enriquecido tiene `terminos.revisado`; test_terminos falla si falta | pendiente |
+| N9.417 | Reseñas desde los enlaces «review» de MusicBrainz: contarlos y convertirlos en reseñas (primero medir cuántos release-groups los tienen). | scraper/musicbrainz.py, scraper/resenas.py | Prueba: recuento local de release-groups con review-URL y conversión a reseña con su medio | pendiente |
+| N9.418 | Registro de lectores de medios por nombre en `medios.yaml` (jsonld, wp_rest, sitemap, selectores): una revista nueva se añade solo con yaml. | scraper/medios_lectores.py, scraper/busqueda_inversa.py, data/medios.yaml | Prueba: una revista de prueba solo con yaml y un fixture se lee y casa | pendiente |
+| N9.419 | Búsqueda inversa por rango de años (`desde_año/hasta_año`), cola de histórico separada de las novedades y `version_reglas` en la caché de búsqueda (un cambio de regla invalida solo lo afectado). | scraper/busqueda_inversa.py, data/config.yaml | Prueba: una ejecución de un año antiguo no consume el tope de novedades; cambiar una regla invalida solo lo afectado | pendiente |
+| N9.420 | Medidas opcionales de reseñas: un único SPARQL de P444 (valoraciones de Wikidata) en álbumes y recuento en arquitectura.md; y NLI `-c` sobre 50-100 coincidencias revisadas con precisión y recall en `data/revision_busqueda_inversa.csv` (módulo opcional, después de es_resena). | scraper/busqueda_inversa.py, docs/arquitectura.md | Informe con el recuento de P444 y la precisión/recall del NLI; sin activarlo en producción hasta ver el resultado | pendiente |
+| N9.421 | Módulo `agregados.py` genérico (sello, artista, familia) que reutiliza `nota_agregada` y `cobertura_resenas`, con su contrato en `contratos.yaml`; para la futura lista de sellos. | scraper/resenas.py, nuevo:scraper/agregados.py, data/contratos.yaml | Prueba: agregar por sello con 3 discos de prueba | pendiente |
+| N9.422 | Wikidata en mapear acotado: conjunto fijo de unas 300 etiquetas con respuesta revisada para probar cada cambio, recorrido de 1-2 niveles y que el antepasado coincida con la familia; corregir `mathcore → grindcore` con un fichero de correcciones manuales que viva en `main` (el CSV está solo en `datos`). | scraper/mapear.py, data/clasificacion.yaml, tests/test_mapear_palabras.py | Prueba: las 45 etiquetas frecuentes dan ≤3 errores con Wikidata simulado; mathcore deja de caer en grindcore | pendiente |
+| N9.423 | `python -m scraper.clasificar --simular`: repite toda la clasificación sobre el almacén en solo lectura (≈8 s), imprime acierto exacto, principal y hF y cuántos discos cambian; para probar reglas sin lanzar la Action. | scraper/clasificar.py, tests/test_clasificar.py | Prueba: --simular no escribe nada y reproduce las cifras de la muestra | pendiente |
+| N9.424 | Terminar la muestra de referencia: rellenar las 39 filas por revisar y reasignar ids a los 13 discos desaparecidos (la muestra actual la etiquetó Claude, no una persona, y es optimista). | datos:data/revision_clasificacion.csv, scraper/validar.py | Prueba: validar no cuenta filas por revisar ni desaparecidas | pendiente |
+| N9.425 | Decisiones de alias pendientes del usuario, presentadas con su efecto medido (≈ +3 puntos de la exacta): R&B → soul-blues, vaporwave → synthwave, experimental/noise → experimental-rock, soft rock → aor, nashville; y la propuesta de qué cuenta como 85 % (exacta, o principal + hF). No se crean subgéneros nuevos ni se cambia la vara sin su decisión. | data/clasificacion.yaml, docs/requisitos.md | Decisión del usuario registrada en data/peticiones.yaml y alias aplicados con prueba, o rechazados con motivo | pendiente |
+| N9.426 | Retirar o marcar como históricos `scraper/simular_taxonomia.py` y `taxonomia-propuesta.md`, y llevar `_subgeneros_actuales` a validar para que nada vivo dependa de ellos. | scraper/simular_taxonomia.py, scraper/validar.py | Prueba: ningún módulo vivo importa simular_taxonomia | pendiente |
+| N9.427 | Peso de etiqueta por votos (`min_weight` al estilo beets) en clasificar, medido sobre las 278 filas de la muestra sin empeorar el subgénero principal. | scraper/clasificar.py, data/clasificacion.yaml | Prueba: calibración con y sin min_weight; solo se adopta si el principal no baja | pendiente |
+| N9.428 | Medir `llama-bench` con Qwen3-1.7B Q4 en el runner (5 min) sobre 100 etiquetas, solo si el filtro de embeddings deja ruido: tokens por segundo reales y acuerdo con la revisión. | nuevo:scripts/llama_bench.sh | Informe con tokens/s y acuerdo; sin pagar nada | pendiente |
+| N9.429 | Clave gratuita de Last.fm (0 €) y medir su aporte a los 35 discos pobres de etiquetas. Requiere que el usuario cree el secreto `LASTFM_KEY` en el repositorio (nunca en el chat). | scraper/enriquecer.py, data/config.yaml | Cobertura y subgénero principal en los 35 discos pobres con y sin Last.fm | pendiente |
+| N9.430 | artistas: la discografía y la ficha guardadas se leen sin edad (no depender de la caché HTTP de 20 h para reanudar) y los topes de primera carga (`biografia.maximo` 2.000 → 15.000 y `resolver_nombres.maximo` 300) pasan a presupuesto por minutos. | scraper/artistas.py, data/config.yaml | Prueba: reanudar con otra caché HTTP vacía no repite peticiones de MB; la primera carga no se queda en 2.000 biografías | pendiente |
+| N9.431 | artistas: relleno de los que no estén en el volcado con `release-group?artist=…&type=album|ep` (menos páginas que el recorrido completo) y, si el volcado se retrasa, 3-4 hilos solo para ese relleno (≤1/s por el cubo de fichas). | scraper/artistas.py, scraper/http.py | Prueba: menos páginas pedidas por artista con el filtro; nunca más de 1 petición/s a MB | pendiente |
+| N9.432 | Punto de control por fase con ritmo propio: `cada_minutos` por fase (la caché de artistas pesa 16 MB: subirla cada 30 min inflaría `datos`; solo en la parada y cada 60 min) y `rutas_punto_control(config, fase)`. | scraper/pipeline.py, data/config.yaml, tests/test_persistencia.py | Prueba: la fase artistas sube sus ficheros cada 60 min y en la parada; las demás fases mantienen su ritmo | pendiente |
+| N9.433 | Normalizar guiones Unicode (U+2010, U+2011, U+2013) y espacios raros en `util.clave_nombre` para no duplicar artistas («Adam Majdecki‐Janicki»); comprobar que es la causa de los ejemplos que bajan `fama_cobertura`. | scraper/util.py, tests/test_util.py | Prueba: clave_nombre('A‐B') == clave_nombre('A-B'); fama_cobertura ≥ 95 % tras la carga | pendiente |
+| N9.434 | `web.mjs` en tres partes dentro de `semanal.yml` con `tests/e2e/web_paralelo.sh` (de 8 a 3-4 min; margen contra el límite de 340 min). | .github/workflows/semanal.yml, tests/e2e/web_paralelo.sh, tests/test_workflow.py | Prueba: test_workflow comprueba que semanal.yml usa web_paralelo.sh; la validación final espera las tres partes | pendiente |
+| N9.435 | `scripts/comprobar_salidas.sh`: receta de 2 minutos para comprobar las fases de salida sobre los datos reales (worktree de `datos`, informe, web, validar --puerta, auditoría, fluidez) sin lanzar la Action. | nuevo:scripts/comprobar_salidas.sh | Ejecutar el script en una copia de `datos` y ver web + validar --puerta en < 10 min | pendiente |
+| N9.436 | Presupuesto `anio/<año>.json` (78 % de 4 MB): alarma temprana (aviso al 70 %, fallo al 90 %) y que durante la carga sea aviso, no `SystemExit`; el fallo queda para la puerta. | scraper/web/manifiesto.py, scraper/validar.py, data/config.yaml | Prueba: una carga con el año al 85 % avisa y sigue; la puerta falla al 91 % | pendiente |
+| N9.437 | Quitar `site/img/caa` del paquete de Pages cuando todos los discos tengan copia propia (−206 MB) y valorar imágenes fuera de git (Release de GitHub, ≤2 GiB por fichero, o `tar.zst` en caché) si se mantiene `-1000`. | .github/workflows/publicar.yml, scraper/portadas.py | Prueba: publicar.yml solo quita caa si no quedan discos que dependan de ella; tamaño de site/ medido antes y después | pendiente |
+| N9.438 | Pruebas de escala sintéticas de almacén y salidas: 18 mil discos (hoy) y 90 mil (10 años), midiendo tamaño de `site/`, de `discos.json` y de `novedades.db`, tiempos de preparar/terminar y proyección a 5 y 10 años; aviso al 85 % de 100 MB. Ninguna prueba ejecuta hoy las fases de salida con el volumen real. | scraper/datos_io.py, scraper/almacen.py, scraper/validar.py, nuevo:tests/test_escala_almacen.py | Prueba: 120 meses sin ningún fichero versionado > 25 MB; la proyección sale en `validar` | pendiente |
+| N9.439 | `web.anio_particion: semestre`: partir `anio/<año>.json` por mitad de año si pasa del 70 % del presupuesto; probar añadir 2024 en una ejecución parcial (`--fechas`) midiendo MB y minutos. | scraper/web/manifiesto.py, data/config.yaml, site/js/06-busqueda-datos.js | Prueba: con el año al 75 % se parte en dos ficheros y la web los lee | pendiente |
+| N9.440 | Buscador con 90.000 discos: prueba sintética de 90.000 entradas (tiempo de consulta con CPU ×4) y, si pasa de límite, índice por año o por trozos (Pagefind o MiniSearch por año). Hoy no se adopta nada. | nuevo:tests/e2e/busqueda_escala.cjs, docs/web.md | Medida: tiempo de consulta del filtro propio con 90.000 entradas; decisión escrita en web.md | pendiente |
+| N9.441 | Color dominante de 3 bytes por disco en el índice como marcador mientras llega la portada, para bajar el CLS y las «portadas grises a 250 ms». | scraper/web/fichas.py, site/js/02-portadas.js, tests/e2e/fluidez.cjs | Prueba: CLS y portadas grises a 250 ms en fluidez.cjs mejoran sin subir el presupuesto del índice | pendiente |
+| N9.442 | Prueba AVIF frente a webp con 50 portadas (tamaño y SSIM) para la variante grande; adoptar solo si pesa menos del 70 %. | nuevo:scripts/prueba_avif.py | Tabla de KB y SSIM; sin cambio en producción | pendiente |
+| N9.443 | TTFB de GitHub Pages desde 3 regiones (index.html e inicio.json) y decisión sobre Cloudflare Pages (límite de 20.000 ficheros); si el TTFB es menos del 20 % del LCP, se cierra como descartado. | nuevo:scripts/ttfb_regiones.sh, docs/web.md | Tabla de TTFB por región y decisión escrita en web.md | pendiente |
+| N9.444 | Comprobar bfcache con Chrome real (navegar atrás/adelante) y registrar el resultado y la fecha como dato. | docs/web.md, nuevo:data/medidas_web.yaml | Resultado y fecha guardados en `data/medidas_web.yaml` y citados en web.md | pendiente |
+| N9.445 | Medir cuántas portadas propias faltan hoy y cuántas ejecuciones necesita `portadas` con el tope actual (3.400 discos ≈ 7 ejecuciones de 500, o 1 con los topes nuevos); el número entra en `docs/estado.md`. | scraper/portadas.py, scraper/estado.py | `portadas --seco` da el número; validar `portadas_locales` ≥ 99 % de los que tienen portada tras N ejecuciones | pendiente |
+| N9.446 | Fijar las acciones de los workflows por SHA con `pinact run`, comprobar con `pinact run --check` y dejar a dependabot el mantenimiento (cierra A14; zizmor `unpinned-uses` limpio). | .github/workflows/pruebas.yml, .github/workflows/semanal.yml, .github/workflows/publicar.yml | Prueba: `pinact run --check` sin avisos; test_workflow falla si aparece una acción sin SHA | pendiente |
+| N9.447 | Métricas por fase también en cada punto de control (no solo al terminar), en `GITHUB_STEP_SUMMARY`, con alarma si la caché de Actions sirve menos del 50 % (R53 en validar). | scraper/pipeline.py, scraper/validar.py, .github/workflows/semanal.yml, data/requisitos.yaml | Prueba: `registrar_metricas_parcial` escribe tras cada fase; R53 falla con caché < 50 % | pendiente |
+| N9.448 | Documentar y comprobar la decisión «no se reparte MusicBrainz en varios runners» (el límite de 1/s es del proyecto, no de la IP): sección de arquitectura.md y comprobación de que semanal.yml no tiene `strategy.matrix` sobre fases de MB; la alternativa es el volcado. | docs/arquitectura.md, tests/test_workflow.py | Prueba: test_workflow falla si hay matrix sobre fases de MusicBrainz | pendiente |
+| N9.449 | Composite action local `.github/actions/datos` (checkout de `datos`, sincronizar, restaurar caché y guardar) usada por semanal, universo y volcados en lugar de copiar los pasos. | nuevo:.github/actions/datos/action.yml, .github/workflows/semanal.yml, .github/workflows/universo.yml, .github/workflows/volcados.yml | actionlint pasa y `universo.yml` en modo humo sigue verde | pendiente |
+| N9.450 | semanal.yml: límite de tiempo de la carga a 310 min o job a 350 (hoy 320/340 muy justo), `timeout` y umbrales leídos de `config.yaml` por un paso Python, y un paso que imprime `llamadas_cache/llamadas_red` y el registro de restauración de caché. | .github/workflows/semanal.yml, data/config.yaml, tests/test_workflow.py | Prueba: test_workflow lee el límite de config; el registro de la carga muestra el % de caché | pendiente |
+| N9.451 | Escrituras atómicas (archivo temporal + reemplazo) en `radar.py`, `mapear.py`, `universo.py` y `estado.py`: D.1.3 solo cubre informe, web y referencias. | scraper/radar.py, scraper/mapear.py, scraper/universo.py, scraper/estado.py | Prueba: un corte durante la escritura de cada uno deja el fichero anterior intacto | pendiente |
+| N9.452 | `checkpoint_fichero` devuelve True cuando el almacén está ocupado aunque no haya copiado nada: usar `instantanea` (VACUUM INTO) y no dar por bueno un punto de control sin copia. | scraper/almacen.py, tests/test_almacen.py | Prueba: con el almacén bloqueado el punto de control falla o reintenta, no devuelve True | pendiente |
+| N9.453 | Corregir afirmaciones falsas en configuración y documentos: `config.yaml:337` («almacen_datos viaja con la caché»), la causa de N9.108 (los candidatos van a git en trozos y los borraba sincronizar), `cron` de N9.81-A5 («cada 6 h») frente a N9.106-B6 («semanal») frente a lo real (diario con autorrelanzado), P1b («DuckDB») frente al código (SQLite). | data/config.yaml, docs/arquitectura.md, data/tareas.yaml | Prueba: test_docs/test_tareas no encuentran las afirmaciones viejas; cada texto dice lo que hace el código | pendiente |
+| N9.454 | Fijar el código de la carga: guardar en `estado_pipeline.json` el SHA de `main` con que empezó y que cada reanudación use ese SHA (o falle con motivo si `scraper/` cambió), para no mezclar versiones entre ejecuciones. | scraper/pipeline.py, .github/workflows/semanal.yml, tests/test_workflow.py | Prueba: una reanudación con `main` distinto usa el SHA del estado o falla con motivo; el registro de la 4.ª ejecución muestra el SHA | pendiente |
+| N9.455 | La publicación de datos espera a la carga: `ejecucion_sin_parar` y «carga terminada» pasan de aviso a bloqueo en `validar --puerta` cuando la carga es completa y no ha terminado. | scraper/validar.py, tests/test_validar.py | Prueba: puerta cerrada con `estado_pipeline.json.terminada` falso en modo completa; abierta en parcial | pendiente |
+| N9.456 | Recalibrar y documentar los mínimos de `resenas_cobertura` (50 %), `muestra_de_referencia` (85 %) y `fama_cobertura` (95 %) con la medida actual (34,7 %, 71,2 %, 94,4 %), apuntando en cada umbral la fecha y qué mide, para que la puerta distinga dato malo de umbral de otra escala. No baja ninguno sin decisión del usuario (N9.319, N9.321). | data/config.yaml, scraper/validar.py | Prueba: cada umbral en data/config.yaml lleva fecha y medida en el comentario y un test lo exige | pendiente |
+| N9.457 | Unir la rama del pipeline `worktree-agent-a82d62c92fe758baa` (huella de entradas, intentos, `ejecutar_fase`, prueba de recorrido) a la rama de trabajo, o decir que no se hace, y corregir `docs/relevo.md` (dice que se unió, falso) y `arquitectura.md §0 bis` (dice que la del almacén está sin unir, y sí lo está). | docs/relevo.md, docs/arquitectura.md, scraper/pipeline.py | Prueba: `git merge-base --is-ancestor` verdadero y tests/test_pipeline_recorrido.py presente; relevo y §0 bis coinciden con el repositorio | pendiente |
+| N9.458 | Regla de `validar` `tareas_hechas_con_evidencia`: vigila (aviso) mientras haya hechas sin prueba y bloquea al llegar a 0; la cifra entra en `docs/validacion.md`. | scraper/validar.py, data/requisitos.yaml, tests/test_validar.py | Prueba: validar lista las hechas sin evidencia y falla cuando la lista tolerada está vacía y aparece una | pendiente |
+| N9.459 | Hypothesis en 3-4 funciones puras (normalización de artista y título, fechas, clave de disco, `mes_de`) con `max_examples` fijo y `derandomize` en CI. | requirements-dev.txt, nuevo:tests/test_propiedades.py | Prueba: propiedades de idempotencia y estabilidad pasan en menos de 10 s | pendiente |
+| N9.460 | Prueba golden por lector (syrupy o JSON propio) y huella de estructura por fuente en `datos`, con una regla de `validar` si los items de una fuente caen más del 50 % sin cambio de código. | tests/test_lectores.py, scraper/validar.py | Prueba: 5 lectores convertidos a golden; la regla salta con una fuente simulada que cae un 60 % | pendiente |
+| N9.461 | Mutación manual con mutmut en `tareas.py`, `consolidar.py` y `clasificar.py` (workflow manual, nunca en push) y tabla de supervivientes por módulo. | nuevo:.github/workflows/mutacion.yml, nuevo:setup.cfg | Informe de supervivientes; al menos una prueba nueva por cada superviviente relevante | pendiente |
+| N9.462 | `vigilante.yml` abre o actualiza un Issue por alarma (etiqueta `vigilante`, idempotente) y lo cierra al resolverse. | scraper/vigilante.py, .github/workflows/vigilante.yml, tests/test_vigilante.py | Prueba: una alarma simulada crea un Issue una sola vez y se cierra al resolverse | pendiente |
+| N9.463 | `datacontract lint` del bloque ODCS de `contratos.yaml` y decisión sobre subir de ODCS 3.1 a 3.2.0 (nota con las diferencias). | data/contratos.yaml, tests/test_contratos_odcs.py | Prueba: lint pasa en un directorio temporal | pendiente |
+| N9.464 | `pytest-randomly` en una ejecución de prueba para listar los tests de orden dependiente; arreglar o dejar fuera con motivo. | requirements-dev.txt | Informe de fallos con la semilla | pendiente |
+| N9.465 | Limpieza de tareas.yaml según los informes (sin borrar historia): anular N9.102-2.10 (918 agregadores: son 15), borrar el código y la config de iTunes y Last.fm sin clave (N9.102-2.11 ≡ N9.103-2.2), cerrar con la tabla actual N9.102-2.9 ≡ N9.103-3.8 (11.342, no 7.277), reformular N9.128 («finales buenos por segundo», no ≥0,8 consultas/s), corregir la contradicción de N9.103-5.7 (solo Álbum+EP, decidido en el mensaje 246), y fusionar duplicadas indicando «cubierta por». | data/tareas.yaml | Prueba: test_tareas pasa; las tareas anuladas llevan «cubierta por» o «anulada» | pendiente |

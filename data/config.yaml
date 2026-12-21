@@ -44,6 +44,7 @@ recogida:
   dispersion_reintento_musicbrainz: *mb_disp
   # N9.81-H: un «no encontrado» que vuelve a no encontrarse espera el doble (10-20 días, 20-40, 40-80…) hasta ×4. 1 = como antes.
   factor_reintento_musicbrainz_max: *mb_factor
+  escalonar_no_encontrado_tras_volcado: true   # N9.316: un volcado nuevo no invalida todos los «no encontrado» a la vez: caducan escalonados por días
   # A22: una fuente que da menos de esta fracción de la media de sus últimas lecturas se avisa como posible caída/cambio de formato.
   caida_fuente: {lecturas_historial: 4, fraccion_minima: 0.5, minimo_media: 10}
   # A18: si tantas fuentes quedan «caídas» (red sin respuesta) la recogida termina PARCIAL (código 75) tras escribir lo leído.
@@ -66,6 +67,7 @@ identificacion:
   # repositorio, NUNCA un correo (decisión del usuario, N9.84/A15). MusicBrainz y Wikimedia piden un contacto.
   contacto_url: "https://github.com/estebancobo-dot/novedades-discos"
   user_agent: "Mozilla/5.0 (compatible; music-release-tracker-bot/0.1; +https://github.com/estebancobo-dot/novedades-discos)"
+  token_robots: music-release-tracker-bot   # N9.316: nombre del producto para los grupos `User-agent:` de robots.txt (el UA completo empieza por «Mozilla»)
   user_agent_musicbrainz: "music-release-tracker-bot/0.1 ( https://github.com/estebancobo-dot/novedades-discos )"
 
 peticiones:
@@ -77,6 +79,7 @@ peticiones:
     musicbrainz.org: 1.1
     bandcamp.com: 4.0
     api.discogs.com: 2.5          # sin clave: máximo 25 peticiones/minuto
+    query.wikidata.org: 6.0       # N9.314: SPARQL por lotes (límite publicado: 60 s de proceso por minuto y 30 errores por minuto)
     wikidata.org: 2.0             # 27-nov: 429 a 1/s (la conexión de salida se comparte)
     ws.audioscrobbler.com: 1.0
     api.listenbrainz.org: 1.0
@@ -95,6 +98,7 @@ peticiones:
     - https://musicbrainz.org/ws/2/     # https://musicbrainz.org/doc/MusicBrainz_API (1 petición/s)
     - https://www.wikidata.org/wiki/Special:EntityData/   # https://www.wikidata.org/wiki/Wikidata:Data_access
     - https://www.wikidata.org/w/api.php
+    - https://query.wikidata.org/sparql   # https://www.mediawiki.org/wiki/Wikidata_Query_Service/User_Manual (UA obligatorio; POST para consultas largas)
     - https://api.discogs.com/          # https://www.discogs.com/developers
     - https://ws.audioscrobbler.com/2.0/  # https://www.last.fm/api
     - https://tidal.com/album/                 # comprobación de existencia del enlace (página pública)
@@ -113,6 +117,8 @@ peticiones:
   espera_red_seg: 5              # espera tras un fallo de conexión (se multiplica por el nº de intento)
   espera_503_seg: 3              # idem tras un 503 de MusicBrainz
   espera_429_seg: 20             # idem tras un 429 sin Retry-After
+  enfriamiento_global: true      # N9.316: tras un 503/429 la web descansa para todos los hilos, no solo para el que lo recibió
+  robots_estados_no_leer: [500, 502, 503, 504]   # N9.316: robots.txt caído = no se lee esa web (RFC 9309); [] = permitido, como antes
   retry_after_max_seg: 120       # tope de la espera que pida una web con Retry-After
   # N9.81-E5: retroceso exponencial (espera × 2^(intento-1)) con un añadido aleatorio, para 5xx y fallos de red
   reintentos_5xx: 2              # 500/502/503/504 de cualquier web (MusicBrainz usa reintentos_503)
@@ -269,6 +275,14 @@ busqueda_inversa:
   max_discos: 250
   min_resenas: 3           # N9.103-3.7: se busca para los discos con menos de N reseñas (antes solo los de 0)
   no_es_resena: ['\binterview\b', '\bpremiere[sd]?\b', '\bnews\b', '\btour dates?\b', '\bannounces?\b', '\bplaylist\b', '\bbest of\b', '\bpodcast\b', '/(news|interviews?|features?|lists?)/']   # solo reseñas: titular o URL con esto no se acepta
+  # N9.321: lista blanca: además de no encajar con `no_es_resena`, el titular o la dirección deben encajar con alguna de estas (vacía = todo vale)
+  es_resena_blanca: ['review', 'reseña', 'rezension', 'critique', 'album', '\blp\b', '\bep\b']
+  vetada_dias: 30          # N9.321: una web que prohíbe (robots) o bloquea se recuerda y no se vuelve a pedir en este tiempo
+  # N9.321: índice local por revista (modo «indice»: se bajan sus posts, 100 por petición y retomable, y se casan en memoria con todos los
+  # discos; coste ∝ posts de la revista, no discos × revistas). `buscador` = el modo antiguo (una pregunta por disco y revista).
+  # Una revista concreta puede pisarlo en data/fuentes.yaml con `busqueda_inversa: {modo: buscador}`. Revista nueva = una entrada en
+  # fuentes.yaml y su id en `fuentes:` de arriba; nada más.
+  indice: {modo: buscador, carpeta: data/cache/indice_revistas, desde_dias: 400, por_pagina: 100, max_paginas: 40}   # 21-dic: por defecto el modo antiguo hasta MEDIR el índice en una Action (cambiar a `indice` = una línea)
   max_consultas: 300       # por ejecución (N9.103-3.1: tope bajo; sube cuando data/busqueda_inversa.json demuestre aciertos)
   max_segundos: 900        # N9.103-3.1: pasado este tiempo la fase deja de preguntar y escribe su resumen
   reintento_dias: 30       # lo que no se encontró no se vuelve a preguntar hasta pasado este tiempo
@@ -357,9 +371,11 @@ rutas:
   cache_bio_artistas: data/cache/bio_artistas.json   # biografía corta de cada artista (Wikidata → Wikipedia)
   metricas_artistas: data/metricas_artistas.json   # N9.103-5.12: segundos, peticiones, caché y errores de cada trabajo de la fase artistas
   indice_artistas: data/artistas_indice.json         # A–Z ligero de artistas (la web lo copia a site/data/artistas/indice.json)
+  estado_artistas: data/estado_artistas.json   # N9.313: qué subpasos de la fase artistas terminaron hoy (huella, peticiones, pendientes)
   fama_artistas: data/fama_artistas.json     # oyentes (ListenBrainz) y seguidores (Deezer) de cada artista
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
   indice_volcado_mb: data/cache/volcado_mb.jsonl.gz  # A6: índice local de release-groups (volcados.yml); viaja en la caché de Actions, no en git
+  indice_volcado_artistas: data/cache/volcado_artistas.jsonl.gz  # N9.312: fichas y discografías de nuestros artistas del volcado (volcados.yml); caché de Actions
   estado_pipeline_humo: data/estado_pipeline_humo.json   # modo humo (N9.81-H): su estado no pisa el de la carga real
   resumen_humo: data/resumen_humo.json                    # modo humo: resultado por fase (tiempo, peticiones, % caché, errores)
   peticiones: data/peticiones.yaml           # D.6.1: lo que lee la auditoría (scraper/auditoria.py)
@@ -379,17 +395,32 @@ artistas:
   reparto_caducidad_dias: 60          # T-A4 / N9.103-5.5: desplazamiento estable por artista (cubre toda la caducidad: ninguna semana > 15 %)
   refrescar_ficha_dias: 180           # N9.103-5.5: la ficha (origen, miembros, géneros) caduca; las guardadas sin fecha se reparten
   reparto_ficha_dias: 90
+  volcado: {activo: true}             # N9.312: ficha y discografía del índice del volcado (data/volcados.yaml) antes de preguntar a la API; si falta o es viejo, API
   max_artistas_disco: 4               # N9.103-5.6: artistas de cada disco con ficha propia (no solo el primero)
   # N9.103-5.10: nombres sin MBID → búsqueda en MusicBrainz (≤ 1/s) con umbral de nombre y puntuación; homónimos no se mezclan
   resolver_nombres: {activo: true, maximo: 300, umbral_nombre: 0.92, score_min: 95, margen: 10, reintento_dias: 90, refrescar_dias: 365}
   reintento_fallo_dias: 30            # T-A3: una ficha que falló no se repite antes
+  # N9.313: subpasos de la fase (scraper/artistas_estado.py). `minutos` = presupuesto de cada uno (0 = sin tope): al agotarse guarda lo hecho,
+  # apunta cuántos quedan y la fase sigue sin bloquear a las siguientes; la ejecución diaria continúa. `claves` = qué parte de esta sección
+  # cambia la huella (si cambian, el subpaso se repite aunque ya esté hecho hoy). Los minutos son una primera estimación: se ajustan con
+  # `data/metricas_artistas.json` (segundos y ms por petición de cada trabajo).
+  subpasos:
+    popularidad:      {minutos: 20, claves: [popularidad]}
+    fama_listenbrainz: {minutos: 20, claves: [fama]}
+    fama_deezer:      {minutos: 60, claves: [fama]}
+    resolver_nombres: {minutos: 30, claves: [resolver_nombres]}
+    fichas_y_discografias: {minutos: 90, claves: [tipos_discografia, refrescar_discografia_dias, refrescar_ficha_dias, max_paginas_discografia, max_artistas_disco, volcado]}
+    parecidos:        {minutos: 60, claves: [parecidos]}
+    biografias:       {minutos: 30, claves: [biografia]}
+  fallos_seguidos_mb: 30              # N9.313: fichas que fallan por 5xx/red seguidas → se deja el bucle (no se apunta `fallo`; eso es solo para un 404)
   max_paginas_discografia: 5          # T-A8: páginas de 100 release-groups por artista
   genero_max: 3                       # N9.100: géneros del artista (taxonomía cerrada) que se guardan
   max_miembros: 30                    # N9.100: miembros / grupos de pertenencia por artista (relaciones de MusicBrainz)
   max_colaboraciones: 20
   # N9.40: biografía corta (Wikidata `wbgetentities` 50 ids → Wikipedia `extracts` 20 títulos; API oficial, sin HTML).
   # El texto de Wikipedia es CC BY-SA: la web enseña «Wikipedia» con el enlace (bio_url).
-  biografia: {activo: true, maximo: 2000, caracteres: 600, refrescar_dias: 180, reintento_dias: 30, reparto_caducidad_dias: 30,
+  biografia: {activo: true, maximo: 2000, caracteres: 600, sparql: {activo: true, lote: 300},   # N9.314: `lote` SIN VERIFICAR contra el servicio real (se estima 300-500; el límite es 60 s por consulta); bájalo si hay 500/504
+              refrescar_dias: 180, reintento_dias: 30, reparto_caducidad_dias: 30,
               lote_wikidata: 50, lote_wikipedia: 20,
               api_wikidata: "https://www.wikidata.org/w/api.php", api_wikipedia: "https://en.wikipedia.org/w/api.php"}
   # N9.103-5.9: umbrales de la decisión sobre TheAudioDB (scraper/theaudiodb_artistas.py); ganancia = % de los sin país que ganarían país
@@ -400,6 +431,9 @@ artistas:
   # cada semana por fama (web.fama) para que los discos conocidos salgan primero.
   # N9.301: parecidos.guardar_cada = consultas entre guardados a disco; popularidad.guardar_cada_lotes = lotes entre guardados (0 = solo al final)
   # N9.31: artistas parecidos (ListenBrainz «similar-artists», sin clave; medido 13-dic: 20 de 30 artistas con resultado)
+  # N9.314: plan B local (sin red) para los artistas a los que ListenBrainz no devuelve parecidos: comparten géneros de la taxonomía o grupo
+  # (miembros / miembro_de) en la caché de artistas; `minimo_generos` = géneros en común exigidos si no hay miembros compartidos.
+  parecidos_local: {activo: true, maximo: 12, minimo_generos: 1}
   parecidos: {activo: true, maximo: 9000, pausa: 0.6, refrescar_dias: 90, guardar: 12, guardar_cada: 200,
               url: "https://labs.api.listenbrainz.org/similar-artists/json",
               algoritmo: "session_based_days_9000_session_300_contribution_5_threshold_15_limit_50_skip_30"}
@@ -413,7 +447,7 @@ mapear: {reintento_ninguno_wikidata_dias: 180, reintento_ninguno_maximo: 200}
 persistencia:
   # Claves de `rutas` que NO se guardan en git (son cachés y viajan en la caché de Actions como un solo fichero comprimido).
   # git_guardar las excluye al añadir y, si ya estaban versionadas, las saca con `git rm --cached` en el siguiente guardado.
-  fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb, almacen_datos]
+  fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb, indice_volcado_artistas, almacen_datos]
   git_rutas: [data, docs, site/data, site/rss, site/cal, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 7    # una ejecución a medias más antigua no se reanuda; cada reanudación renueva el plazo (N9.302)
@@ -627,6 +661,7 @@ volcados:
 humo:
   rama: datos-humo
   ventana_dias: 14                 # recoger lee solo los últimos N días (más un mes por delante)
+  vigencia_horas: 24               # N9.317: una prueba de humo vale para lanzar una carga larga si es del mismo SHA de código y de hace menos de esto
   max_minutos: 25                  # si la ejecución entera pasa de aquí, falla
   max_segundos_fase: {recoger: 600, enriquecer: 420, artistas: 300, portadas: 180, referencias: 240, default: 240}   # una fase que pasa de aquí se para (TERM) y cuenta como fallo
   fuentes: [melodicrock, glide, klof, wikipedia, radar_deezer, radar_listenbrainz, radar_musicbrainz, bandcamp]   # una de cada lector: rss, texto (2: revista y lista), wp_rest, radar_*, sonda
@@ -642,7 +677,7 @@ humo:
       etiquetas_extra:
         tidal: {max_por_carga: 40}
         theaudiodb: {max_por_carga: 40}
-    artistas: {max_consultas: 40, wd_max_por_ejecucion: 20, parecidos: {maximo: 40}, fama: {max_consultas_deezer: 40}}
+    artistas: {max_consultas: 40, wd_max_por_ejecucion: 20, parecidos: {maximo: 40}, fama: {max_consultas_deezer: 40}, subpasos: {popularidad: {minutos: 0.4}, fama_listenbrainz: {minutos: 0.4}, fama_deezer: {minutos: 0.4}, resolver_nombres: {minutos: 0.4}, fichas_y_discografias: {minutos: 1.2}, parecidos: {minutos: 0.6}, biografias: {minutos: 0.4}}}   # 21-dic (N9.313): cada subpaso con su presupuesto pequeño; la fase termina sola (código 0) dentro de los 300 s
     mapear: {reintento_ninguno_maximo: 20}
     portadas: {max_por_ejecucion: 30}
     criticas_wikipedia: {max_articulos: 40}
@@ -664,3 +699,10 @@ vigilante:
   cache_actions_max_gb: 10       # tope de la caché de Actions por repositorio (GitHub)
   cache_actions_aviso_pct: 70    # aviso si el uso supera este % del tope (N9.106-A11)
   pr_aviso: 30
+
+# N9.326 (scraper/respaldo.py): respaldo del almacén en una Release de GitHub (snapshot .db.zst; el .db nunca va a git)
+respaldo:
+  tag: almacen-respaldo
+  prefijo: almacen
+  conservar: 3        # últimos snapshots que se guardan; se sube el nuevo ANTES de borrar los viejos
+  nivel_zstd: 10

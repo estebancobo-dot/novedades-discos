@@ -2075,3 +2075,9 @@ requisitos:
   capa: procesos
   comprobaciones:
   - pruebas_web_que_faltan
+- id: P17
+  texto: 'Cada fuente activa tiene sus términos de uso revisados con fecha (data/terminos.yaml) y lo que un servicio prohíbe publicar (radar_deezer.json) no llega a la web'
+  origen: data/tareas.yaml (N9.322), docs/pipeline/carga-2026-12-21/ea-03-recogida.md
+  capa: fuentes
+  comprobaciones:
+  - terminos_fuentes

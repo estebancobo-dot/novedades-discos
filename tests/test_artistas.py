@@ -60,7 +60,7 @@ def entorno(tmp_path, monkeypatch):
     cfg = cargar_config()
     d = tmp_path
     cfg["rutas"] = dict(cfg["rutas"], cache_http=str(d / "http"), discos=str(d / "discos.json"), artistas=str(d / "artistas.json"),
-                        cache_artistas=str(d / "cache_artistas.json"), popularidad=str(d / "pop.json"), popularidad_estado=str(d / "pop_estado.json"), cache_artistas_busqueda=str(d / "busq.json"), fama_artistas=str(d / "fama.json"))
+                        cache_artistas=str(d / "cache_artistas.json"), estado_artistas=str(d / "estado_artistas.json"), parecidos_artistas=str(d / "parecidos.json"), cache_bio_artistas=str(d / "bio.json"), popularidad=str(d / "pop.json"), popularidad_estado=str(d / "pop_estado.json"), cache_artistas_busqueda=str(d / "busq.json"), fama_artistas=str(d / "fama.json"))
     cfg["peticiones"] = dict(cfg["peticiones"], intervalo_por_defecto=0.0, intervalos={})
     cfg["artistas"] = dict(cfg["artistas"], max_consultas=100)
     (d / "discos.json").write_text(json.dumps([{"mbid": "rg1", "mbid_artistas": [MBID], "artista": "Banda"}]), encoding="utf-8")
@@ -113,7 +113,9 @@ def test_429_persistente_de_listenbrainz_se_avisa_y_no_se_insiste(entorno, capsy
     entorno.f = lambda m, u, c: R(429) if "listenbrainz.org" in u else red_normal(m, u, c)
     assert A.main([]) == 1
     assert "en ListenBrainz" in capsys.readouterr().out
-    assert len([1 for m, u in entorno.sesiones[0].llamadas if "listenbrainz.org" in u]) == 3       # 1 + 2 reintentos, y para
+    ll = entorno.sesiones[0].llamadas
+    assert len([1 for m, u in ll if "//api.listenbrainz.org" in u]) == 3       # 1 + 2 reintentos, y para
+    assert len([1 for m, u in ll if "//labs.api.listenbrainz.org" in u]) <= 3   # N9.314: parecidos va en su carril; su web también para sola
     assert MBID in leer(entorno, "artistas.json")                                                  # lo de MusicBrainz sí se guardó
 
 
