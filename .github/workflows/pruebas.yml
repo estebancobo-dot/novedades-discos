@@ -67,7 +67,7 @@ jobs:
       - name: Analizar los workflows y comparar con la línea base
         run: |
           # actionlint sale con 1 si hay avisos: aquí solo importa la comparación con la línea base
-          actionlint -format '{{range $e := .}}{{json $e}}{{"\n"}}{{end}}' > "$RUNNER_TEMP/actionlint.jsonl" || [ $? -eq 1 ]
+          actionlint -format '{{json .}}' > "$RUNNER_TEMP/actionlint.jsonl" || [ $? -eq 1 ]
           zizmor --offline --no-exit-codes --format=json .github/workflows > "$RUNNER_TEMP/zizmor.json"
           python scripts/lint_workflows.py "$RUNNER_TEMP/actionlint.jsonl" "$RUNNER_TEMP/zizmor.json" | tee -a "$GITHUB_STEP_SUMMARY"
 

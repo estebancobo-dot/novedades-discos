@@ -5468,7 +5468,7 @@ El bloque `odcs:` de `data/contratos.yaml` (esquema de `disco`, `candidato` y `d
 
 ## N9.135 Plan de cierre de la carga de datos (21-dic-2026)
 
-Resultado de 15 análisis en paralelo (7 internos de código, docs, tareas y workflows; 8 de estado del arte con búsqueda en internet). Los informes completos, con fichero:línea, fuentes y fechas, están en `docs/estado-del-arte/carga-datos-2026-12-21/` (`01`–`07` internos, `ea-01`–`ea-08` estado del arte). Las cifras marcadas «estimado» no están medidas.
+Resultado de 15 análisis en paralelo (7 internos de código, docs, tareas y workflows; 8 de estado del arte con búsqueda en internet). Los informes completos, con fichero:línea, fuentes y fechas, están en `docs/pipeline/carga-2026-12-21/` (`01`–`07` internos, `ea-01`–`ea-08` estado del arte). Las cifras marcadas «estimado» no están medidas.
 
 ### Por qué la carga no acaba (causas comprobadas)
 1. **Los 7 ficheros de `artistas` no se suben a `datos` en una parada por tiempo** (`punto_control.py` sale con `os._exit(75)`; la lista de cachés del punto de control es manual y olvidó 11 ficheros). Cada reanudación repite fama, popularidad (5.204 preguntados), nombres y parecidos.

@@ -1,6 +1,6 @@
 """N9.301 / N9.302 (pipeline): el punto de control sube TODO lo que escribe cada fase y la ejecución a medias no caduca mientras se reanude.
 
-Causa (docs/estado-del-arte/carga-datos-2026-12-21, 04-artistas §1 y 06-infra H4/H5): la fase `artistas` no registraba vaciadores, `os._exit(75)` se
+Causa (docs/pipeline/carga-2026-12-21, 04-artistas §1 y 06-infra H4/H5): la fase `artistas` no registraba vaciadores, `os._exit(75)` se
 salta los `finally` y `persistencia.punto_control.caches` era una lista manual sin sus ficheros: cada parada por tiempo perdía horas de trabajo."""
 import datetime as dt
 import json

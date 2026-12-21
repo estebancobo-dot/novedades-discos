@@ -1139,13 +1139,13 @@ requisitos:
   - tamano_ficheros
 - id: P40
   texto: 'El sitio publicado (site/) no se acerca al límite de 1 GB de GitHub Pages: aviso al 85 %, fallo al 95 %'
-  origen: data/tareas.yaml (N9.308), docs/estado-del-arte/carga-datos-2026-12-21/05-salidas.md §3.1
+  origen: data/tareas.yaml (N9.308), docs/pipeline/carga-2026-12-21/05-salidas.md §3.1
   capa: procesos
   comprobaciones:
   - tamano_sitio
 - id: P41
   texto: 'Cada disco tiene un identificador propio: los discos y las páginas de disco coinciden (18.091 discos = 18.091 páginas)'
-  origen: data/tareas.yaml (N9.309), docs/estado-del-arte/carga-datos-2026-12-21/05-salidas.md §3.3
+  origen: data/tareas.yaml (N9.309), docs/pipeline/carga-2026-12-21/05-salidas.md §3.3
   capa: datos
   comprobaciones:
   - ids_unicos

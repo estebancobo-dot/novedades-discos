@@ -18,11 +18,12 @@ MARCA = "# SIN_LINEA_BASE"
 def claves_actionlint(texto: str) -> list[str]:
     """Una línea JSON por aviso (`-format '{{range $e := .}}{{json $e}}{{"\\n"}}{{end}}'`)."""
     out = []
-    for linea in texto.splitlines():
-        linea = linea.strip()
-        if not linea:
-            continue
-        e = json.loads(linea)
+    t = texto.strip()
+    if t.startswith("[") or t == "null":                         # `-format '{{json .}}'`: una lista (o null si no hay avisos)
+        avisos = json.loads(t) or []
+    else:                                                          # una línea JSON por aviso
+        avisos = [json.loads(l) for l in (x.strip() for x in texto.splitlines()) if l]
+    for e in avisos:
         out.append(f"actionlint|{e.get('filepath', '?')}|{' '.join(str(e.get('message', '?')).split())}")
     return out
 
