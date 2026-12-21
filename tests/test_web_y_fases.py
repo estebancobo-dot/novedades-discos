@@ -384,3 +384,44 @@ def test_nota_publicada_es_la_agregada_con_minimo_de_medios():
     rs = lambda *n: [{"nombre": f"Medio{i}", "nota": x} for i, x in enumerate(n)]
     assert nota_agregada_disco(rs("8/10", "6/10")) is None          # menos de notas.minimo_medios
     assert nota_agregada_disco(rs("8/10", "6/10", "7/10")) == 7.0
+
+
+def test_ics_dos_generaciones_dan_el_mismo_md5(tmp_path):
+    """N9.81-D-D.3.3: el DTSTAMP sale de la fecha de actualización (00:00Z), no de la hora actual."""
+    import hashlib
+    import time
+    from scraper import web
+    discos = [{"id": "a", "fecha": "2099-01-01", "artista": "A", "titulo": "T", "familias": ["country"], "sello": None}]
+    fam = {"country": {"nombre": "C"}}
+
+    def md5s(carpeta):
+        web._ics(str(carpeta), discos, fam, "2026-12-13")
+        return {str(p.relative_to(carpeta)): hashlib.md5(p.read_bytes()).hexdigest() for p in sorted((carpeta / "cal").rglob("*.ics"))}
+    a = md5s(tmp_path / "uno")
+    time.sleep(1.1)
+    b = md5s(tmp_path / "dos")
+    assert a and a == b
+
+
+def test_corte_a_mitad_deja_el_sitio_anterior_intacto(tmp_path):
+    """N9.81-D-D.3.4: si la generación falla antes de intercambiar, fichas/, anio/, artistas/ y d/ anteriores siguen igual."""
+    from scraper import web
+    base = str(tmp_path)
+    carpetas = ("fichas", "anio", "artistas", "d")
+    for c in carpetas:
+        os.makedirs(tmp_path / c)
+        (tmp_path / c / "viejo.html").write_text("v")
+    web.comun._ATOMICO = True
+    web.comun._PENDIENTES.clear()
+    try:
+        with pytest.raises(RuntimeError):
+            for c in carpetas:
+                nueva = web._carpeta_nueva(base, c)
+                open(os.path.join(nueva, "n.html"), "w").write("n")
+                if c == "anio":
+                    raise RuntimeError("corte")
+    finally:
+        web.comun._ATOMICO = False
+        web.comun._PENDIENTES.clear()
+    for c in carpetas:
+        assert (tmp_path / c / "viejo.html").read_text() == "v" and not (tmp_path / c / "n.html").exists()
