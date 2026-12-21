@@ -677,7 +677,7 @@ humo:
       etiquetas_extra:
         tidal: {max_por_carga: 40}
         theaudiodb: {max_por_carga: 40}
-    artistas: {max_consultas: 40, wd_max_por_ejecucion: 20, parecidos: {maximo: 40}, fama: {max_consultas_deezer: 40}}
+    artistas: {max_consultas: 40, wd_max_por_ejecucion: 20, parecidos: {maximo: 40}, fama: {max_consultas_deezer: 40}, subpasos: {popularidad: {minutos: 0.4}, fama_listenbrainz: {minutos: 0.4}, fama_deezer: {minutos: 0.4}, resolver_nombres: {minutos: 0.4}, fichas_y_discografias: {minutos: 1.2}, parecidos: {minutos: 0.6}, biografias: {minutos: 0.4}}}   # 21-dic (N9.313): cada subpaso con su presupuesto pequeño; la fase termina sola (código 0) dentro de los 300 s
     mapear: {reintento_ninguno_maximo: 20}
     portadas: {max_por_ejecucion: 30}
     criticas_wikipedia: {max_articulos: 40}
