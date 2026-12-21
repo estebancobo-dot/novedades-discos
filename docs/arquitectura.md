@@ -5554,7 +5554,10 @@ la base ocupa 75,4 MB; buscar «wilco» 0,01 ms y 0,5 KB; «live» (990 coincide
 | Seguir estática | GitHub Pages: 1 GB | funciona, pero cada pregunta nueva es otro juego de ficheros |
 | **Cloudflare Workers + D1** (SQLite con FTS5) | 500 MB por base, 5 millones de filas leídas y 100.000 escritas al día, 100.000 peticiones al día; al pasarse da error, no cobra | **elegida**: es SQLite, como el almacén de `scraper/almacen.py`, y no se duerme |
 | Supabase (PostgreSQL) | 500 MB; **se pausa tras una semana con poca actividad** | descartada: la web se quedaría sin datos |
-| Turso, Neon, Vercel, Netlify | no comprobado | no hace falta mientras D1 cumpla |
+| Turso (SQLite) | 5 GB, 500 millones de filas leídas al mes; su web dice que no pide tarjeta; al pasarse hay que cambiar de plan | **segunda opción**: valdría el mismo prototipo, pero solo es la base (falta el servidor) y acaba de unirse a Supabase |
+| Neon (PostgreSQL) | 1 GB y 100 horas de proceso al mes; no pide tarjeta ni cobra excesos en el plan gratuito | posible, pero la base se duerme a los 5 minutos sin uso y la primera consulta tendría que despertarla |
+| Vercel Hobby (solo servidor) | gratis; al pasarse, en la mayoría de casos se espera 30 días | peor que un límite que se renueva cada día |
+| Netlify, Deno Deploy | sin estudiar a fondo | — |
 
 **Decisión:** pasar las consultas a Workers + D1, empezando por un piloto de búsqueda y géneros. El proceso de datos sigue en GitHub Actions y los ficheros actuales quedan de respaldo si el servidor falla o se agota el límite.
 Si el piloto cumple, después van fichas, artistas y páginas para buscadores. Entonces sobran unos 69.000 ficheros y lo que queda (unos 9.900 de imágenes y 330 de la web) cabe en el límite de 20.000 de Cloudflare.
@@ -5566,6 +5569,6 @@ Si el piloto cumple, después van fichas, artistas y páginas para buscadores. E
 - Filas leídas (medido en local, 121 consultas): mediana 37, pero el catálogo entero sin filtros lee 54.168; de esas solo caben unas 92 al día. Por eso la portada sigue con sus ficheros, lo repetido sale de la caché y hay que abaratar el recuento de las listas grandes.
 - Mismo resultado: 120 de 121 consultas dan lo mismo que la web. La distinta es buscar solo `"`: la web enseña títulos con comillas y el servidor, nada.
 - Tiempo real desde el móvil: objetivo menos de 300 ms en el percentil 75. Si no lo cumple, no se cambia.
-- Hace falta una cuenta gratuita de Cloudflare del usuario y su clave como secreto del repositorio. No se activa ningún plan de pago. Falta confirmar al crearla que no pide tarjeta.
+- Hace falta una cuenta gratuita de Cloudflare del usuario y su clave como secreto del repositorio. No se activa ningún plan de pago (Workers Paid: 5 $ al mes, hay que contratarlo). Al pasar el límite gratuito D1 da error y Workers también (error 1027): lo dice su documentación. Que no pida tarjeta al crear la cuenta lo dicen guías de terceros, no una página oficial: regla, no poner tarjeta; si la pide, parar.
 
 Límites consultados el 21-dic-2026: developers.cloudflare.com/d1/platform/limits, /d1/platform/pricing, /workers/platform/limits, /d1/sql-api/sql-statements; supabase.com/pricing y supabase.com/kb/faqs/platform/free-project-pausing.
