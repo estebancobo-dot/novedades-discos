@@ -384,3 +384,113 @@ def test_nota_publicada_es_la_agregada_con_minimo_de_medios():
     rs = lambda *n: [{"nombre": f"Medio{i}", "nota": x} for i, x in enumerate(n)]
     assert nota_agregada_disco(rs("8/10", "6/10")) is None          # menos de notas.minimo_medios
     assert nota_agregada_disco(rs("8/10", "6/10", "7/10")) == 7.0
+
+
+def test_ics_dos_generaciones_dan_el_mismo_md5(tmp_path):
+    """N9.81-D-D.3.3: el DTSTAMP sale de la fecha de actualización (00:00Z), no de la hora actual."""
+    import hashlib
+    import time
+    from scraper import web
+    discos = [{"id": "a", "fecha": "2099-01-01", "artista": "A", "titulo": "T", "familias": ["country"], "sello": None}]
+    fam = {"country": {"nombre": "C"}}
+
+    def md5s(carpeta):
+        web._ics(str(carpeta), discos, fam, "2026-12-13")
+        return {str(p.relative_to(carpeta)): hashlib.md5(p.read_bytes()).hexdigest() for p in sorted((carpeta / "cal").rglob("*.ics"))}
+    a = md5s(tmp_path / "uno")
+    time.sleep(1.1)
+    b = md5s(tmp_path / "dos")
+    assert a and a == b
+
+
+def test_corte_a_mitad_deja_el_sitio_anterior_intacto(tmp_path):
+    """N9.81-D-D.3.4: si la generación falla antes de intercambiar, fichas/, anio/, artistas/ y d/ anteriores siguen igual."""
+    from scraper import web
+    base = str(tmp_path)
+    carpetas = ("fichas", "anio", "artistas", "d")
+    for c in carpetas:
+        os.makedirs(tmp_path / c)
+        (tmp_path / c / "viejo.html").write_text("v")
+    web.comun._ATOMICO = True
+    web.comun._PENDIENTES.clear()
+    try:
+        with pytest.raises(RuntimeError):
+            for c in carpetas:
+                nueva = web._carpeta_nueva(base, c)
+                open(os.path.join(nueva, "n.html"), "w").write("n")
+                if c == "anio":
+                    raise RuntimeError("corte")
+    finally:
+        web.comun._ATOMICO = False
+        web.comun._PENDIENTES.clear()
+    for c in carpetas:
+        assert (tmp_path / c / "viejo.html").read_text() == "v" and not (tmp_path / c / "n.html").exists()
+
+
+# ---- N9.81-D-D.3.7: casos esquina de scraper.web (sin datos reales ni red)
+def test_cita_esquinas():
+    from scraper.web.resenas import cita
+    assert cita({"resenas": []}) is None and cita({"resenas": [{"nombre": "M", "nota": "8/10"}]}) is None      # sin frase
+    sin_nota = cita({"resenas": [{"nombre": "M", "frase": "Muy bueno"}]})
+    assert sin_nota == {"f": "Muy bueno", "m": "M"}                                                              # sin nota: no hay «n»
+    larga = cita({"resenas": [{"nombre": "M", "frase": "palabra " * 80, "nota": "8/10"}]}, maximo=20)
+    assert larga["f"].endswith("…") and len(larga["f"]) <= 21 and larga["n"] == 8.0
+
+
+def test_etiquetas_visibles_esquinas():
+    from types import SimpleNamespace
+    from scraper.web.resenas import etiquetas_visibles
+    tax = SimpleNamespace(alias={"outlaw country"}, genericas={"rock"})
+    d = {"etiquetas_originales": ["Outlaw Country", "outlaw country", "ROCK", "Texas", "", "x" * 40, "Folk"],
+         "etiquetas_musicbrainz_bandcamp": []}
+    mapeo = {"folk": {"subgenero": "folk"}, "texas": {"subgenero": "ninguno"}}
+    assert etiquetas_visibles(d, tax, mapeo) == ["Outlaw Country", "rock", "Folk"]       # sin repetidas, sin ruido, MAYÚSCULAS en minúsculas
+    assert etiquetas_visibles(d, tax, mapeo, maximo=1) == ["Outlaw Country"]
+
+
+def test_confianza_fecha_y_exactitud_con_fuentes_sin_lanzamiento(monkeypatch):
+    from scraper.web import confianza
+    monkeypatch.setattr(confianza, "_SIN_LANZAMIENTO", {"alta_f"})
+    rol = sorted(confianza.ROLES_CON_FECHA_DE_LANZAMIENTO)[0]
+    d = {"fecha": "2026-01-01", "fuentes": [{"id": "a", "rol": rol, "fecha": "2026-01-01"},
+                                           {"id": "b", "rol": rol, "fecha": "2026-01-01"},
+                                           {"id": "alta_f", "rol": rol, "fecha": "2026-01-01"},      # fecha de alta, no de salida: no cuenta
+                                           {"id": "c", "rol": rol, "fecha": "2025-12-01"}]}
+    assert confianza.confianza_fecha(d) == ("alta", 2)
+    assert confianza.confianza_fecha({"fecha": "2026-01-01"}) == ("baja", 0)
+    assert confianza.confianza_fecha({"fecha": "2026-01-01", "fecha_origen": "musicbrainz"}) == ("media", 1)
+    assert confianza.confianza_fecha({"fecha": "2026-01-01", "fecha_origen": "musicbrainz", "fecha_exacta": False}) == ("baja", 0)
+    assert confianza.exactitud_fuentes([d, {"fecha": "x", "fuentes": []}]) == {
+        "a": {"con_fecha": 1, "coinciden": 1, "exactitud": 100.0}, "b": {"con_fecha": 1, "coinciden": 1, "exactitud": 100.0},
+        "c": {"con_fecha": 1, "coinciden": 0, "exactitud": 0.0}}
+
+
+def test_ids_sin_lanzamiento_lee_el_yaml_y_tolera_que_falte(monkeypatch):
+    from scraper.web import confianza
+    monkeypatch.setattr(confianza, "_SIN_LANZAMIENTO", None)
+    monkeypatch.setattr(confianza, "cargar_yaml", lambda p: {"fuentes": [{"id": "x", "fecha_es": "alta"}, {"id": "y", "fecha_es": "lanzamiento"}]})
+    assert confianza._ids_sin_lanzamiento() == {"x"}
+    monkeypatch.setattr(confianza, "_SIN_LANZAMIENTO", None)
+    monkeypatch.setattr(confianza, "cargar_yaml", lambda p: (_ for _ in ()).throw(OSError("no hay")))
+    assert confianza._ids_sin_lanzamiento() == set()
+
+
+def test_idiomas_en_html_esquinas(tmp_path):
+    from scraper.web.idiomas import _idiomas_en_html
+    _idiomas_en_html(str(tmp_path), ["es", "en"], "es")                      # sin index.html: no hace nada ni falla
+    assert not (tmp_path / "index.html").exists()
+    (tmp_path / "index.html").write_text('<html lang="x"><body></body></html>', encoding="utf-8")
+    _idiomas_en_html(str(tmp_path), ["es", "en"], "es")
+    t = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert 'lang="es" data-idiomas="es en" data-defecto="es"' in t
+    _idiomas_en_html(str(tmp_path), ["es", "en"], "es")                      # repetir no cambia nada
+    assert (tmp_path / "index.html").read_text(encoding="utf-8") == t
+
+
+def test_portada_permitida_esquinas():
+    from scraper.web.portadas import portada_permitida
+    assert portada_permitida(None, [".bcbits.com"]) is None and portada_permitida("", ["x"]) is None
+    assert portada_permitida("img/p/abc.webp", [".bcbits.com"]) == "img/p/abc.webp"           # copia propia
+    assert portada_permitida("https://f4.bcbits.com/img/a1_10.jpg", [".bcbits.com"])
+    assert portada_permitida("https://malo.example.org/a.jpg", [".bcbits.com"]) is None
+    assert portada_permitida("https://malo.example.org/a.jpg", []) == "https://malo.example.org/a.jpg"   # lista vacía: no se cierra nada
