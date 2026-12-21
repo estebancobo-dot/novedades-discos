@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**794 tareas** · pendientes 461 · en curso 169 · hechas 164
+**795 tareas** · pendientes 461 · en curso 172 · hechas 162
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -639,6 +639,9 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 628 | N9.479 | La puerta de publicación no frenaba nada desde el 5-dic: `validar --puerta | tee` devolvía el resultado de `tee` y se publicaba con «PUERTA: cerrada». Ahora su resultado para la publicación, se compara con la última validación (cierra lo que empeora, enseña aparte lo que ya fallaba) y corre sobre la web entera. El mismo fallo, corregido en la revisión de workflows. | en_curso | — | **sí** |  | después |
 | 629 | N9.480 | Medir la web publicada de verdad tras cada publicación (móvil 390×844, procesador ×4 más lento en ficha y filtro): saltos, KB por acción, letra, controles, volver, filtros, artista, compartir, mapa del sitio. Si algo no cumple, la publicación sale en rojo. | en_curso | — | **sí** |  | después |
 | 630 | N9.481 | Portadas nuevas en nuestra web cada día, sin esperar a una carga grande ni pedir permiso: portadas.yml mira cada noche si quedan portadas de webs ajenas y lanza solo las fases portadas y web. El 21-dic: 132 de 1.372 de inicio y ninguna miniatura de 200 px. | en_curso | — | **sí** |  | después |
+| 631 | N9.75 | No bajar el año entero al primer toque ni al abrir una ficha: la ficha pide solo lo suyo | en_curso | N9.71 | **sí** |  | después |
+| 632 | N9.102-4.9 | Índice anual en columnas y Lo mejor paginado; buscar.json mínimo bajo demanda. | en_curso | — | **sí** |  | después |
+| 633 | N9.482 | El año entero (722 KB) se bajaba por detrás al hacer scroll (en iPhone siempre) y al abrir «Lo mejor»: competía con las portadas. Ahora solo se pide al ir a buscar o al filtrar por fuera de lo cargado, y «Lo mejor» usa un fichero de 100 discos por año y familia (~15 KB). N9.75 y N9.102-4.9 lo daban por resuelto con una medida demasiado corta. | en_curso | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2205,6 +2208,10 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 1. Falta: ver la primera noche y medir la web
 
+**N9.482** — El año entero (722 KB) se bajaba por detrás al hacer scroll (en iPhone siempre) y al abrir «Lo mejor»: competía con las portadas. Ahora solo se pide al ir a buscar o al filtrar por fuera de lo cargado, y «Lo mejor» usa un fichero de 100 discos por año y familia (~15 KB). N9.75 y N9.102-4.9 lo daban por resuelto con una medida demasiado corta.
+
+1. Falta: Pruebas en verde y medirlo en la web publicada
+
 
 # Todas las tareas, por grupo
 
@@ -2220,7 +2227,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.79 | Apuntar no lanza workflows: pruebas.yml ignora los envíos que solo tocan docs, peticiones o tareas; la regla y el modo de no olvidar nada entre sesiones quedan en CLAUDE.md (punto 11) | .github/workflows/pruebas.yml, tests/test_workflow.py, CLAUDE.md | tests/test_workflow.py::test_apuntar_peticiones_o_tareas_no_lanza_las_pruebas; un envío solo de docs no crea ejecución de Pruebas en GitHub | en_curso |
 | N9.73 | Recarga sin parpadeo: un solo pintado (sin previa que se tira ni segundo repintado) y sin la espera de 600 ms antes de pedir inicio.json | site/js/, site/sw.js, scraper/web/, tests/e2e/web.mjs, data/requisitos.yaml | tests/e2e/rendimiento.cjs: CLS = 0 en la carga y LCP en móvil medio ≤ 2,0 s; prueba X en web.mjs: el nº de tarjetas no cambia entre el primer y el segundo pintado | hecha |
 | N9.74 | Service worker «stale-while-revalidate» para código, textos y datos, e inicio.json sin no-cache (con ETag) | site/js/, site/sw.js, scraper/web/, tests/e2e/web.mjs, data/requisitos.yaml | rendimiento.cjs: recarga en caliente con LCP ≤ 0,3 s en móvil medio y < 5 peticiones al servidor | hecha |
-| N9.75 | No bajar el año entero al primer toque ni al abrir una ficha: la ficha pide solo lo suyo | site/js/, site/sw.js, scraper/web/, tests/e2e/web.mjs, data/requisitos.yaml | rendimiento.cjs: primer scroll ≤ 100 KB y abrir ficha ≤ 100 KB en móvil lento | hecha |
+| N9.75 | No bajar el año entero al primer toque ni al abrir una ficha: la ficha pide solo lo suyo | site/js/, site/sw.js, scraper/web/, tests/e2e/web.mjs, data/requisitos.yaml | rendimiento.cjs: primer scroll ≤ 100 KB y abrir ficha ≤ 100 KB en móvil lento | en_curso |
 | N9.76 | Pintar listas por trozos y content-visibility: ninguna tarea larga de más de 100 ms al abrir ficha, artista o cambiar filtro | site/js/, site/sw.js, scraper/web/, tests/e2e/web.mjs, data/requisitos.yaml | rendimiento.cjs: tareas largas ≤ 100 ms por acción en móvil lento | en_curso |
 | N9.77 | Precargar ficha y artista al acercarse (hover/touchstart) y transición suave de vistas | site/js/, site/sw.js, scraper/web/, tests/e2e/web.mjs, data/requisitos.yaml | rendimiento.cjs: abrir ficha tras hover ≤ 150 ms medidos sin esperas | hecha |
 | N9.78 | Presupuesto de rendimiento en CI: Pruebas falla si LCP, CLS o KB pasan el límite | site/app.js, site/sw.js, scraper/web.py, tests/e2e/web.mjs, data/requisitos.yaml | Pruebas ejecuta rendimiento.cjs en local y compara con data/presupuesto_rendimiento.yaml | hecha |
@@ -2800,7 +2807,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.102-4.6 | Partir app.js en módulos ES con import() por pantalla. | site/js/, site/sw.js | JS inicial ≤ umbral fijado en la tarea 1. | pendiente |
 | N9.102-4.7 | Ventana de tarjetas del listado (quita las lejanas, huecos de altura conocida). | site/js/, site/styles.css | ≤ 1.500 nodos tras 3 scrolls; sin saltos de scroll. | en_curso |
 | N9.102-4.8 | Artista con portada y nota por álbum, orden por año y «mejor valorado». | site/js/, site/styles.css, scraper/web/ | ?artista= ≤ 80 KB y las 12 primeras filas con portada visible. | pendiente |
-| N9.102-4.9 | Índice anual en columnas y Lo mejor paginado; buscar.json mínimo bajo demanda. | scraper/web/, site/js/ | Lo mejor ≤ 40 KB y ≤ 50 imágenes; buscador sin bajar el índice grande. | hecha |
+| N9.102-4.9 | Índice anual en columnas y Lo mejor paginado; buscar.json mínimo bajo demanda. | scraper/web/, site/js/ | Lo mejor ≤ 40 KB y ≤ 50 imágenes; buscador sin bajar el índice grande. | en_curso |
 | N9.102-4.10 | CSS por pantalla y borrado de lo que la cobertura confirme muerto. | site/styles.css, site/index.html | Cobertura en 3 anchos; tamaño máximo de CSS como prueba. | pendiente |
 | N9.102-4.11 | View Transitions entre ficha, artista y lista con respaldo y prefers-reduced-motion. | site/js/, site/styles.css | Sin destellos por fotogramas en el cambio de pantalla (fluidez.cjs). | pendiente |
 | N9.102-1a | Medir antes de tocar: que una carga escriba metricas_carga.json real y que busqueda_inversa guarde su caché y resumen en datos. | scraper/pipeline.py, scraper/busqueda_inversa.py, data/config.yaml | La próxima carga deja metricas_carga.json y cache/busqueda_inversa.json en datos. | pendiente |
@@ -3107,3 +3114,4 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.479 | La puerta de publicación no frenaba nada desde el 5-dic: `validar --puerta | tee` devolvía el resultado de `tee` y se publicaba con «PUERTA: cerrada». Ahora su resultado para la publicación, se compara con la última validación (cierra lo que empeora, enseña aparte lo que ya fallaba) y corre sobre la web entera. El mismo fallo, corregido en la revisión de workflows. | .github/workflows/publicar-rama.yml, .github/workflows/pruebas.yml, scraper/validar.py, tests/test_validar.py, tests/test_workflow.py | tests/test_workflow.py y tests/test_validar.py en verde y el registro de «Publicar la rama de trabajo» con «PUERTA: abierta» | en_curso |
 | N9.480 | Medir la web publicada de verdad tras cada publicación (móvil 390×844, procesador ×4 más lento en ficha y filtro): saltos, KB por acción, letra, controles, volver, filtros, artista, compartir, mapa del sitio. Si algo no cumple, la publicación sale en rojo. | tests/e2e/publicada.cjs, .github/workflows/publicar.yml | El paso «Medir la web publicada en un móvil» en verde en la publicación | en_curso |
 | N9.481 | Portadas nuevas en nuestra web cada día, sin esperar a una carga grande ni pedir permiso: portadas.yml mira cada noche si quedan portadas de webs ajenas y lanza solo las fases portadas y web. El 21-dic: 132 de 1.372 de inicio y ninguna miniatura de 200 px. | .github/workflows/portadas.yml, scraper/portadas_diarias.py, data/config.yaml, tests/test_portadas_diarias.py | La primera ejecución nocturna en verde y, en la web publicada, menos de 5 portadas de inicio de webs ajenas (salvo las que no existen) | en_curso |
+| N9.482 | El año entero (722 KB) se bajaba por detrás al hacer scroll (en iPhone siempre) y al abrir «Lo mejor»: competía con las portadas. Ahora solo se pide al ir a buscar o al filtrar por fuera de lo cargado, y «Lo mejor» usa un fichero de 100 discos por año y familia (~15 KB). N9.75 y N9.102-4.9 lo daban por resuelto con una medida demasiado corta. | site/js/08-arranque.js, site/js/06-busqueda-datos.js, scraper/web/principal.py, scraper/web/manifiesto.py, tests/e2e/web.mjs, tests/e2e/publicada.cjs, tests/test_web_top.py, data/requisitos.yaml | X286 y X287 en verde y, en la web publicada, node tests/e2e/publicada.cjs con N9.75 y N9.102-4.9 en ✓ | en_curso |
