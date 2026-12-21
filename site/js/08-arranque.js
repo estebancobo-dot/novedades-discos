@@ -25,11 +25,13 @@ function eventos() {
   $("#q").value = estado.q;
   $("#q").addEventListener("input", e => {
     const v = e.target.value;
-    cargarCompleto().then(() => { if ($("#q").value === v) sugerir(v); });
     clearTimeout(TEMP_Q);
+    if (v.trim() && v.trim().length < 2) { cerrarSugerencias(); return; }          // con una letra no se busca todavía
+    const corta = !COMPLETO && /^[\x20-\x7e]*$/.test(v) && (!claveBuscar(v) || largoBuscado(v) < (DATOS.buscar?.letras || 0));      // «the w», «wi»: aún se está escribiendo; no se baja todo por eso
+    (corta && !claveBuscar(v) ? Promise.resolve() : cargarBuscar(v)).then(() => { if ($("#q").value === v) sugerir(v); });
     TEMP_Q = setTimeout(() => {           // escribir una búsqueda sale de la página del artista (antes la ignoraba)
       if (estado.artista) { estado.artista = ""; estado.desde = ""; }
-      estado.q = e.target.value.trim(); estado.tandas = 1; actualizar(); }, COMPLETO ? ESPERA_BUSQUEDA_MS : 200);      // N9.102-4.1: con el índice entero ya cargado la búsqueda tarda ~40 ms: se espera menos (medido: 216 → ~140 ms hasta el resultado)
+      estado.q = e.target.value.trim(); estado.tandas = 1; actualizar(); }, corta && v.trim() ? 900 : COMPLETO ? ESPERA_BUSQUEDA_MS : 200);      // N9.102-4.1: con el índice entero ya cargado la búsqueda tarda ~40 ms: se espera menos (medido: 216 → ~140 ms hasta el resultado)
   });
   $("#q").addEventListener("keydown", e => {
     const ul = $("#sugerencias"), ops = [...ul.querySelectorAll("[role=option]")];
@@ -238,8 +240,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     eventos(); actualizar();
     if (typeof iniciarNovedadesArtistas === "function") iniciarNovedadesArtistas();      // N9.118 / N9.106-C11 (09-novedades-artistas.js)
     // N9.482: el año entero (722 KB) ya no se baja «por si acaso» al bajar por la lista: competía con las portadas justo al hacer scroll, y en iPhone siempre
-    // (Safari no dice la velocidad de la conexión). Se pide cuando hace falta (aniosNecesarios) y, al ir a escribir en el buscador, un poco antes.
-    $("#q").addEventListener("focus", () => { if (conexionRapida()) cargarCompleto().catch(() => {}); }, { once: true });
+    // (Safari no dice la velocidad de la conexión). Se pide solo cuando hace falta (aniosNecesarios).
     if (RESTO_PENDIENTE && !INICIO_PENDIENTE && conexionRapida()) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(cargarResto, { timeout: 3000 }), 800);      // N9.102-4.9: la portada ya está pintada; el resto de la ventana, a mano sin que nadie espere
     if (INICIO_PENDIENTE && conexionRapida()) setTimeout(() => { if (INICIO_PENDIENTE) cargarInicio(); }, 10000);      // N9.95: el inicio, ya a mano por si se sale del artista
     const m = location.hash.match(/disco=([^&]+)/);

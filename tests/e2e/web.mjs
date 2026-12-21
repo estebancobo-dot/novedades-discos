@@ -2632,6 +2632,25 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   comprobar(sinAnio && pet.some(x => x.startsWith('top/')) && corto.length > 0 && corto === largo, `N9.482: «Lo mejor» pide ${pet.filter(x => /^top/.test(x)).join(', ')} y no el año; su orden es el mismo que con el año entero (${corto.split(',').length} discos)`, 'X287');
   await ctx.close();
 }
+// X288 y X289 (N9.483, N9.102-4.9): buscar encuentra lo de cualquier año y pide solo su trozo del índice
+{
+  const todos = fs.readdirSync(path.join(RAIZ, 'data/anio')).flatMap(f => JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/anio', f), 'utf8')).discos);
+  const base = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/base.json'), 'utf8')), corte = base.desde_inicio, ultimo = new Map();
+  for (const d of todos) if (d.fecha > (ultimo.get(d.artista) || '')) ultimo.set(d.artista, d.fecha);
+  const viejo = [...ultimo].find(([a, f]) => f < corte && /^[A-Za-z]{5,}( [A-Za-z]{4,})?$/.test(a) && !base.buscar.sin.includes(a.toLowerCase().slice(0, base.buscar.letras)))?.[0];
+  if (viejo) {
+    const ctx = await ctxN9(412); const p = await ctx.newPage(); const pet = [];
+    p.on('request', r => { const m = r.url().match(/\/data\/((?:anio|buscar)\/[^?]*)$/); if (m) pet.push(m[1]); });
+    await listoN9(p); await p.fill('#q', viejo); await p.waitForSelector('#contenido .tarjeta', { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(800);
+    const ids = () => p.evaluate(() => DATOS.discos.filter(d => pasa(d)).map(d => d.id).sort().join());
+    const n = await p.locator('#contenido .tarjeta').count(), corto = await ids();
+    comprobar(n > 0, `N9.483: buscar «${viejo}», sin discos recientes, los encuentra (${n})`, 'X288');
+    const sinAnio = !pet.some(x => x.startsWith('anio/'));
+    await p.evaluate(() => cargarCompleto()); const largo = await ids();
+    comprobar(sinAnio && corto === largo, `N9.102-4.9: buscar «${viejo}» pide ${pet.filter(x => /^buscar/.test(x)).join(', ')} y no los años; encuentra lo mismo que con todos los discos`, 'X289');
+    await ctx.close();
+  } else { comprobar(false, 'N9.483: no hay ningún artista sin discos recientes con el que probar', 'X288'); }
+}
 // X161 (N9.102-4.5): abrir una ficha = 1 petición a data/d/<id>.json (≤ 6 KB comprimidos) que ya trae «Parecidos» y «Más de este artista» con portada; sin trozos de mes ni años
 {
   const ctx = await ctxN9(412); const p = await ctx.newPage(); const pet = [];
