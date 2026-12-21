@@ -58,6 +58,8 @@ jobs:
           python -m scraper.unir_main
           git fetch -q --depth=1 origin datos
           python -m scraper.ramas superponer --excluir=data/cache/http/        # N1.3: el código no guarda datos; la prueba usa los de la rama `datos`
+          git show origin/datos:data/validacion.json > /tmp/validacion_base.json     # N9.479: con qué se compara la puerta
+          python -m scraper.web          # N9.479: la web entera con el código de esta rama, como en Pruebas; antes faltaban las páginas d/ y a/ y salían rojos falsos
       - uses: actions/setup-node@v4
         if: steps.previo.outputs.listo == 'si'
         with: {node-version: "22"}
@@ -91,8 +93,12 @@ jobs:
             npx playwright install --with-deps chromium
             tests/e2e/web_paralelo.sh site || echo "La prueba en navegador tiene fallos: la puerta decide"
           fi
-          python -m scraper.validar --puerta | tee puerta.txt
+          # N9.479: el resultado de la puerta es el del paso. Con `… | tee` a secas valía el de `tee` (siempre bien) y del 5 al 21-dic la puerta no frenó nada.
+          puerta=0
+          python -m scraper.validar --puerta --base=/tmp/validacion_base.json > puerta.txt || puerta=$?
+          cat puerta.txt
           { echo '### Puerta de publicación'; echo '```'; cat puerta.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$puerta"
       - name: Fusionar a main y publicar la web
         if: steps.previo.outputs.listo == 'si'
         run: |

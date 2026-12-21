@@ -474,3 +474,21 @@ def test_muestra_informa_intervalo_y_kappa_y_reparte_por_anio(monkeypatch):
     monkeypatch.setattr(validar, "subgeneros_de_taxonomia", lambda c: [])
     nuevas = validar.construir_muestra_ciega(c2)
     assert {d["id"][1:5] for d in nuevas} == {"2024", "2025", "2026"}
+
+
+def test_la_puerta_cierra_lo_que_empeora_y_no_lo_que_ya_fallaba():
+    """N9.479: comparada con la última validación, cierra solo lo que cumplía y deja de cumplir."""
+    cfg = {"fases": ["W1"]}
+    req = lambda **e: {i: {"severidad": "bloquea", "estado": x} for i, x in e.items()}
+    antes = {"fases": {"W1": {"faltan": ["VIEJO"]}}, "requisitos": req(VIEJO="fallo", SUELTO="fallo", BIEN="ok", OTRO="ok")}
+    ahora = {"fases": {"W1": {"faltan": ["VIEJO"]}}, "requisitos": req(VIEJO="fallo", SUELTO="fallo", BIEN="ok", OTRO="ok")}
+    ok, lineas = validar.puerta(ahora, cfg, antes)
+    assert ok and any("SUELTO, VIEJO" in x for x in lineas)
+    assert not validar.puerta(ahora, cfg)[0]                                   # sin comparación, como siempre: todo lo que no cumple cierra
+    ahora["fases"]["W1"]["faltan"].append("BIEN")
+    assert not validar.puerta(ahora, cfg, antes)[0]                            # dejó de cumplir en una fase
+    ahora["fases"]["W1"]["faltan"].remove("BIEN")
+    ahora["requisitos"]["OTRO"]["estado"] = "fallo"
+    assert not validar.puerta(ahora, cfg, antes)[0]                            # dejó de cumplir fuera de las fases
+    nuevo = {"fases": {"W1": {"faltan": ["NUEVO"]}}, "requisitos": req(NUEVO="fallo")}
+    assert not validar.puerta(nuevo, cfg, antes)[0]                            # un requisito nuevo que no cumple también cierra

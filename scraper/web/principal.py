@@ -10,6 +10,7 @@ from ..clasificar import Taxonomia
 from ..config import cargar_config
 from ..clasificar import cargar_mapeo
 from ..config import cargar_yaml
+from ..consolidar import publicables
 from ..portadas import ventana_desde
 from . import comun
 from .artistas import _paginas_artista
@@ -46,6 +47,9 @@ def main():
     tax = cargar_yaml(config["rutas"]["taxonomia"])
     with open(comun.ruta(config["rutas"]["discos"]), encoding="utf-8") as f:
         discos = json.load(f)
+    discos, fuera = publicables(discos, config)       # N9.478: una regla nueva vale ya, sin esperar a que otra carga reclasifique
+    if fuera:
+        print(f"Web: {len(fuera)} se quedan fuera (no son discos o repiten identificador): " + " · ".join(f"{d['artista']} – {d['titulo']}" for d in fuera[:12]))
     estado_p = comun.ruta(config["rutas"]["estado_fuentes"])
     actualizado = dt.date.today().isoformat()
     if os.path.exists(estado_p):

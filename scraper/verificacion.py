@@ -55,7 +55,9 @@ def comprobar(local: bool = False) -> list[dict]:
     cache, res = {}, []
     for c in cargar():
         try:
-            t = cache.setdefault(c["archivo"], texto(c["archivo"], local))
+            if c["archivo"] not in cache:         # no `setdefault(clave, texto(...))`: descargaba la web entera en cada comprobación y no acababa nunca
+                cache[c["archivo"]] = texto(c["archivo"], local)
+            t = cache[c["archivo"]]
             ok = c["marca"] in t
         except Exception as e:                      # sin red: se dice, no se da por bueno
             ok, c = None, {**c, "error": str(e)[:60]}

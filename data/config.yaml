@@ -199,7 +199,10 @@ reglas:
   resenas_que_confirman_album: 2
   # Titulares de noticia que no son discos (estreno de una canción, fichaje por un sello, anuncio…): se descartan
   # con su motivo. Buscado en artista y título (Twangville "X – a Premiere from Y", KLOF "… signs to Domino").
-  no_es_disco: '(?i)(\b(song |video )?premiere\b|\bsigns? (to|with)\b|\bannounced?\b|\bvideo pr(emiere)?\b|\bbonus \w+ video\b|\bspecial \(#\d+\)|\bto be given a (global )?release\b)'
+  # 21-dic (N9.478): listas de favoritos («Mayer’s Picks – Best of 2025, the Albums») y avisos («Kate Rusby – new album and tour dates»). «new album» solo en minúsculas:
+  # «New Album» puede ser un título de verdad. La web también la aplica al generarse (scraper/consolidar.py: publicables): no hace falta una carga.
+  # También el ruido blanco y las «frecuencias curativas» en serie (White Noise Radiance: 24 «discos» de rock experimental el 21-dic).
+  no_es_disco: '(?i)(\b(song |video )?premiere\b|\bsigns? (to|with)\b|\bannounced?\b|\bvideo pr(emiere)?\b|\bbonus \w+ video\b|\bspecial \(#\d+\)|\bto be given a (global )?release\b|\bWhite Noise (Radiance|Therapy)\b|\b\d{3} Hz - |\bloopable white noise\b|[’'']s Picks –|–\s+Best (songs|albums?) of (19|20)\d\d\b|–\s+(?-i:new (album|single|EP))( and tour( dates)?)?\s*$)'
   # Artista que no es un artista, sino un apartado de la fuente (Heavy Harmonies pone los recopilatorios de varios
   # bajo "Compilations"): se descarta como recopilatorio de varios artistas.
   # Familia que da una fuente especializada (p. ej. una revista de country): "si_no_hay_subgeneros_claros" (solo si el

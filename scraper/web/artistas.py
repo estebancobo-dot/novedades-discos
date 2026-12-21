@@ -30,14 +30,20 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
     for d in discos:
         m = (d.get("mbid_artistas") or [None])[0]
         k = clave_archivo(d["artista"])
-        if not m or m not in artistas or not k or d["id"] not in publicados:
+        if not m or not k or d["id"] not in publicados:
             continue
+        # N9.478: el artista está identificado aunque `artistas` aún no haya traído su ficha: sale con su identificador (enlace, foto, seguidores) y
+        # `pendiente`; antes la web decía de él «no está identificado en MusicBrainz», y era falso (1.761 artistas el 21-dic, Dolly Parton entre ellos)
+        falta = m not in artistas
+        if falta and indice is None:
+            continue
+        dato = artistas.get(m) or {}
         g = grupos.setdefault(k, {"nombre": d["artista"], "artistas": {}})
-        a = g["artistas"].setdefault(m, {"mbid": m, **(artistas[m].get("origen") or {}),
-                                         **{c: artistas[m][c] for c in CAMPOS_ARTISTA_OPCIONALES if artistas[m].get(c) not in (None, "", [], {})},
+        a = g["artistas"].setdefault(m, {"mbid": m, **({"pendiente": True} if falta else {}), **(dato.get("origen") or {}),
+                                         **{c: dato[c] for c in CAMPOS_ARTISTA_OPCIONALES if dato.get(c) not in (None, "", [], {})},
                                          **({"lb": fama_art["lb"][m]} if (fama_art.get("lb") or {}).get(m) else {}), "discos": [],
                                          "discografia": [{**x, **({"id": nuestros[x["rg"]]} if x.get("rg") in nuestros else {})}
-                                                         for x in artistas[m].get("discografia") or []]})
+                                                         for x in dato.get("discografia") or []]})
         a["discos"].append(d["id"])
         if d.get("enlace_artista_bandcamp") and not a.get("bandcamp"):
             a["bandcamp"] = d["enlace_artista_bandcamp"]

@@ -25,7 +25,7 @@ import yaml
 
 from .clasificar import Taxonomia, cargar_mapeo, etiquetas_de
 from .config import RAIZ, cargar_config, cargar_yaml, codigo_web, ruta
-from .consolidar import canon
+from .consolidar import canon, publicables
 from .http import guardar_json
 from .util import clave_nombre, normalizar
 
@@ -74,7 +74,8 @@ class Contexto:
         self.tax_datos = cargar_yaml(self.rutas["taxonomia"])
         self.tax = Taxonomia(self.tax_datos)
         self.fuentes = {f["id"]: f for f in cargar_yaml(self.rutas["fuentes"])["fuentes"]}
-        self.discos = _leer(self.rutas["discos"], []) or []
+        # N9.478: se valida lo que enseña la web; lo que la regla ya deja fuera al generarla se cuenta aparte (hasta que `clasificar` lo descarte)
+        self.discos, self.no_discos = publicables(_leer(self.rutas["discos"], []) or [], self.config)
         self.descartados = _leer(self.rutas["descartados"], []) or []
         self.estado_fuentes = _leer(self.rutas["estado_fuentes"], {}) or {}
         self.mapeo = cargar_mapeo(ruta(self.rutas["mapeo_etiquetas"]))
@@ -169,6 +170,9 @@ def titulos_de_noticia(c):
     dudosos = [texto(d) for d in c.discos if rx_sosp and rx_sosp.search(texto(d)) and texto(d) not in colados]
     if colados:
         return R("fallo", len(colados), "titulares de noticia publicados como discos", colados)
+    fuera = [texto(d) for d in getattr(c, "no_discos", [])]
+    if fuera:
+        return R("aviso", len(fuera), "no son discos o repiten identificador: siguen en los datos y la web ya los deja fuera (los quitará la próxima clasificación)", fuera)
     return R("aviso" if dudosos else "ok", len(dudosos), "títulos con palabras de titular (revisar si son discos)", dudosos)
 
 
@@ -2357,12 +2361,19 @@ def escribir_md(salida: dict, avisos: list[str]) -> str:
     return "\n".join(L) + "\n"
 
 
-def puerta(salida: dict, cfg: dict) -> tuple[bool, list[str]]:
+def puerta(salida: dict, cfg: dict, base: dict | None = None) -> tuple[bool, list[str]]:
     """¿Se puede fusionar a main? Cierra SOLO lo que `bloquea`: un requisito de una fase de `publicacion.fases` que no cumple y
     tiene severidad «bloquea», salvo los de `publicacion.aceptados` (pendientes conocidos, apuntados en docs/progreso.md), y
     cualquier requisito «bloquea» que esté en fallo aunque no sea de ninguna fase. Lo que «vigila» o es «info» se cuenta
-    aparte y no cierra. Devuelve (sí/no, líneas)."""
+    aparte y no cierra. Devuelve (sí/no, líneas).
+    N9.479: con `base` (la última validación de la rama `datos`), lo que ya no cumplía antes no cierra (no lo rompe este cambio: suele depender de una carga)
+    y se enseña aparte; cierra lo que cumplía y deja de cumplir. Sin `base`, cierra todo lo que no cumple."""
     aceptados = set(cfg.get("aceptados") or [])
+    de_antes = set()
+    if base and base.get("requisitos"):
+        de_antes = {i for f in cfg.get("fases") or [] for i in ((base.get("fases") or {}).get(f) or {}).get("faltan") or []}
+        de_antes |= {i for i, r in base["requisitos"].items() if r.get("estado") == "fallo"}
+    antiguos = set()
     reqs = salida.get("requisitos") or {}
     bloquea = lambda i: (reqs.get(i) or {}).get("severidad", "bloquea") == "bloquea"
     ok, lineas, vistos = True, [], set()
@@ -2374,15 +2385,21 @@ def puerta(salida: dict, cfg: dict) -> tuple[bool, list[str]]:
             continue
         vistos |= set(v["faltan"])
         faltan = [i for i in v["faltan"] if i not in aceptados and bloquea(i)]
+        antiguos |= set(faltan) & de_antes
+        faltan = [i for i in faltan if i not in de_antes]
         solo_vigila = [i for i in v["faltan"] if i not in aceptados and not bloquea(i)]
         lineas.append(f"Fase {f}: " + ("cumple" if not faltan else "faltan " + ", ".join(faltan))
                       + (f" (no cierran, vigila/info: {', '.join(solo_vigila)})" if solo_vigila else ""))
         ok = ok and not faltan
     sueltos = [i for i, r in reqs.items() if r.get("severidad") == "bloquea" and r.get("estado") == "fallo"
                and i not in aceptados and i not in vistos]
+    antiguos |= set(sueltos) & de_antes
+    sueltos = [i for i in sueltos if i not in de_antes]
     if sueltos:
         ok = False
         lineas.append("Requisitos que bloquean fuera de las fases: " + ", ".join(sueltos))
+    if antiguos:
+        lineas.append("Ya no cumplían antes de este cambio (no cierran): " + ", ".join(sorted(antiguos)))
     lineas.append("PUERTA: " + ("abierta, se puede fusionar" if ok else "cerrada"))
     return ok, lineas
 
@@ -2428,7 +2445,8 @@ def main(args: list[str] | None = None) -> int:
         print("Cambios bruscos: " + "; ".join(avisos[:5]))
     if "--puerta" in args:            # puerta para fusionar a main sin intervención (workflow publicar-rama.yml)
         cfg = (cargar_config().get("publicacion") or {})
-        ok, lineas = puerta(salida, cfg)
+        p_base = next((a.split("=", 1)[1] for a in args if a.startswith("--base=")), None)
+        ok, lineas = puerta(salida, cfg, _leer(p_base, {}) if p_base else None)
         print("\n".join(lineas))
         return 0 if ok else 1
     if "--fase" in args:              # puerta para publicar una fase de la web

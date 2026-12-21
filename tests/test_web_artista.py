@@ -109,3 +109,13 @@ def test_colaboracion_en_pagina_del_integrante_solo_con_artistas_discos(tmp_path
     import json
     d = lambda c: [x["id"] for x in json.load(open(c / "data/artistas/beto.json"))["d"]]
     assert d(sin) == ["x-b"] and d(baja) == ["x-b"] and sorted(d(con)) == ["x-a", "x-b"]
+
+
+def test_artista_identificado_sin_ficha_recogida_no_se_da_por_desconocido(tmp_path):
+    """N9.478: con identificador de MusicBrainz pero sin ficha aún (Dolly Parton, 21-dic) sale con su mbid y `pendiente`; sin identificador, `artistas: []`."""
+    indice = _indice()
+    discos = [{"id": x["id"], "artista": x["artista"], "mbid": None, "mbid_artistas": ["m1"] if x["id"].startswith("a-") else []} for x in indice]
+    web._paginas_artista(str(tmp_path), discos, indice, {}, indice=indice)
+    a = json.loads((tmp_path / "data/artistas/arbol-co.json").read_text(encoding="utf-8"))["artistas"]
+    assert [(x["mbid"], x["pendiente"], x["discografia"]) for x in a] == [("m1", True, [])]
+    assert json.loads((tmp_path / "data/artistas/sin-musicbrainz.json").read_text(encoding="utf-8"))["artistas"] == []

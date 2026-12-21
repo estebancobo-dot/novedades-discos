@@ -309,10 +309,6 @@
   "artista.homonimos": "{n} artistas con este nombre",
   "artista.sin_origen": "origen sin datos",
   "artista.otros_mismo_nombre": "Otros discos con este nombre",
-  "ficha.oyentes": {
-    "one": "{n} oyente en ListenBrainz",
-    "other": "{n} oyentes en ListenBrainz"
-  },
   "ficha.oyentes_dd": "{n} en ListenBrainz",
   "ficha.oyentes_fuente": "Personas que lo han escuchado según ListenBrainz",
   "ficha.cancion_deezer": "Escuchar «{titulo}» en Deezer",
@@ -345,7 +341,6 @@
   "dorden.popular": "Más popular",
   "d.en_listas": "Aparece en {n} listas de fin de año",
   "dorden.nota": "Mejor nota",
-  "ficha.puesto": "Puesto n.º {n} de {anio}",
   "generos.boton": "Géneros",
   "generos.saltos": "Ir a una familia",
   "generos.titulo": "Géneros",
@@ -374,6 +369,7 @@
   "ficha.ver_todas_listas": "Ver las {n} listas",
   "artista.no_encontrado": "No tenemos ningún disco de «{nombre}». Puede estar escrito de otra forma o no ser de los estilos que seguimos.",
   "artista.sin_mbid": "Sin discografía: este artista no está identificado en MusicBrainz, así que solo mostramos los discos que tenemos en Cara A.",
+  "artista.sin_discografia": "Todavía no tenemos su discografía completa: de momento, estos son sus discos en Cara A.",
   "artista.n_cara_a": {
     "one": "{n} disco en Cara A",
     "other": "{n} discos en Cara A"

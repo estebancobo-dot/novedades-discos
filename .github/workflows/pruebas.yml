@@ -66,6 +66,7 @@ jobs:
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: Analizar los workflows y comparar con la línea base
         run: |
+          set -o pipefail          # N9.479: sin esto el resultado de `lint_workflows.py | tee` era el de `tee` y un aviso nuevo no fallaba
           # actionlint sale con 1 si hay avisos: aquí solo importa la comparación con la línea base
           actionlint -format '{{json .}}' > "$RUNNER_TEMP/actionlint.jsonl" || [ $? -eq 1 ]
           zizmor --offline --no-exit-codes --format=json .github/workflows > "$RUNNER_TEMP/zizmor.json"
