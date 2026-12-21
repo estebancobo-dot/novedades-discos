@@ -1,4 +1,4 @@
-# Validación automática · 2026-12-20
+# Validación automática · 2026-12-21
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -9,7 +9,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Capa | 🟢 | 🟡 | 🔴 | ⚪ | ⚫ |
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
-| clasificacion | 6 | 3 | 1 | 0 | 0 |
+| clasificacion | 7 | 3 | 1 | 0 | 0 |
 | datos | 8 | 1 | 3 | 0 | 1 |
 | descubrimiento | 4 | 0 | 1 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
@@ -22,52 +22,11 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 227 | 2 | 7 | 0 | 5 |
 
-**Total: 331 requisitos** · cumplen 285 · aviso 15 · no cumplen 18 · sin datos 0 · sin comprobación 13
+**Total: 332 requisitos** · cumplen 286 · aviso 15 · no cumplen 18 · sin datos 0 · sin comprobación 13
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 4, 🟡 2) · vigila 176 (🔴 14, 🟡 13) · info 12 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 4, 🟡 2) · vigila 177 (🔴 14, 🟡 13) · info 12 (🔴 0, 🟡 0)
 
 Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3 (aviso), L5 (aviso), R42 (fallo)
-
-## Cambios bruscos frente a la ejecución anterior
-
-- familia «synthdark»: 1533 → 3526
-- familia «metal»: 2643 → 3612
-- familia «rock»: 2469 → 3342
-- familia «indiepop»: 3011 → 4229
-- familia «punkgarage»: 1416 → 2455
-- fuente «popmatters»: 94 → 0
-- fuente «americanauk»: 38 → 1003
-- fuente «klof»: 20 → 414
-- fuente «glide»: 87 → 742
-- fuente «americanahighways»: 21 → 1048
-- fuente «getreadytorock»: 24 → 541
-- fuente «louder»: 4000 → 90
-- fuente «pauseandplay»: 71 → 1676
-- fuente «sideline»: 64 → 932
-- fuente «angrymetalguy»: 45 → 1187
-- fuente «distortedsound»: 28 → 743
-- fuente «radar_musicbrainz»: 356 → 4177
-- fuente «radar_listenbrainz»: 468 → 21138
-- fuente «radar_deezer»: 348 → 3361
-- fuente «ohboy»: 30 → 10
-- fuente «frontiers»: 49 → 4
-- fuente «yearendlists»: 32895 → 14333
-- fuente «beatsperminute»: 41 → 355
-- motivo «fuera de la ventana»: 36 → 217
-- motivo «idioma deu»: 80 → 155
-- motivo «idioma fra»: 98 → 169
-- motivo «idioma ita»: 28 → 77
-- motivo «idioma jpn»: 42 → 59
-- motivo «idioma spa»: 65 → 142
-- motivo «idioma swe»: 27 → 43
-- motivo «no es un disco de un artista»: 795 → 336
-- motivo «no es un disco»: 46 → 7
-- motivo «otro género»: 1561 → 2228
-- motivo «reedición o formato especial»: 877 → 551
-- motivo «tipo excluido»: 538 → 1471
-- fuente «holler» ha dejado de dar discos (12 → 0)
-- fuente «popmatters» ha dejado de dar discos (94 → 0)
-- fuente «burningminds_aor» ha dejado de dar discos (4 → 0)
 
 ## Comprobaciones que fallan o avisan
 
@@ -79,21 +38,20 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
     - Andy Hedges – The Westerner: le falta americana
     - Saint Agnes – Your God Fearing Days are About to Begin: le falta blues-rock; sobra traditional-country
     - 38 Special – Milestone: le falta southern-rock
-- 🔴 **tamano_ficheros**: el fichero más grande ocupa el 327 % de 50 MiB (aviso 70 %, fallo 95 %) — 327.3
-    - data/almacen_datos.db: 163.7 MiB (327 % del aviso de GitHub)
+- 🔴 **tamano_ficheros**: el fichero más grande ocupa el 136 % de 50 MiB (aviso 70 %, fallo 95 %) — 136.5
     - data/discos.json: 68.2 MiB (136 % del aviso de GitHub)
     - data/novedades.db: 66.4 MiB (133 % del aviso de GitHub)
 - 🔴 **frescura_fuente**: fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días) — 8
-    - frontiers: último item 2025-01-31 (688 días; su cadencia es de 8 días y el umbral 30)
-    - scm_resenas: último item 2026-11-02 (48 días; su cadencia es de 11 días y el umbral 33)
-    - whiskeyriff: último item 2026-11-16 (34 días; su cadencia es de 5 días y el umbral 30)
-    - melodicrock: último item 2026-06-23 (180 días; su cadencia es de 14 días y el umbral 42)
-    - bandcampdaily: último item 2026-11-13 (37 días; su cadencia es de 7 días y el umbral 30)
+    - melodicrock: último item 2026-06-23 (181 días; su cadencia es de 14 días y el umbral 42)
+    - frontiers: último item 2025-01-31 (689 días; su cadencia es de 8 días y el umbral 30)
+    - scm_resenas: último item 2026-11-02 (49 días; su cadencia es de 11 días y el umbral 33)
+    - whiskeyriff: último item 2026-11-16 (35 días; su cadencia es de 5 días y el umbral 30)
+    - bandcampdaily: último item 2026-11-13 (38 días; su cadencia es de 7 días y el umbral 30)
 - 🔴 **terminos_de_uso_revisados**: falta data/revision_terminos.csv — None
 - 🔴 **robots_por_fuente**: fuentes activas cuya URL el robots.txt no permite (apagarlas con nota) — 2
     - heavyharmonies: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/newcds.cgi
     - hh_mejores: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/2019best.cg
-- 🔴 **resenas_cobertura**: 6178 de 17825 discos publicados tienen reseña = 34.7 % (mínimo 50.0 %); tres o más: 6.0 %; por familia: blues 57.9 %; country 58.0 %; folk 47.8 %; hardrock 36.0 %; indiepop 25.3 %; metal 43.8 %; punkgarage 28.8 %; rock 24.7 %; synthdark 11.1 %; 8517 discos solo de radar = 47.8 % (máximo 40.0 %) — 34.7
+- 🔴 **resenas_cobertura**: 6178 de 17828 discos publicados tienen reseña = 34.7 % (mínimo 50.0 %); tres o más: 6.0 %; por familia: blues 57.9 %; country 58.0 %; folk 47.8 %; hardrock 36.0 %; indiepop 25.3 %; metal 43.8 %; punkgarage 28.8 %; rock 24.7 %; synthdark 11.1 %; 8518 discos solo de radar = 47.8 % (máximo 40.0 %) — 34.7
 - 🔴 **web_publicada**: la web tiene 17188 discos y los datos 18091 — 17188
 - 🔴 **paginas_de_disco**: páginas de disco de 17188 (faltan 8457, sin vista previa 0, sobran 663) — 8731
     - teph-co-heights
@@ -113,14 +71,15 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
 - 🔴 **perdidos_reportados**: 1 de 3 en la web; 1 con causa apuntada — 1
     - Wycked Angel – Intensifier
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
-- 🔴 **fama_cobertura**: 16835 de 17825 discos con alguna medida de fama (mínimo 95.0 %) — 94.4
+- 🔴 **fama_cobertura**: 16838 de 17828 discos con alguna medida de fama (mínimo 95.0 %) — 94.4
     - ilearnedtotalkinspring – halflife
     - Adam Majdecki‐Janicki – Synthworks
     - Adam Majdecki‐Janicki – Nebulae Archipelago
     - Adam Majdecki‐Janicki – Neon City / Grzmiświt
     - Adam Majdecki‐Janicki – Bluesy Hindu Gardens to Eternity
-- 🔴 **calidad_artistas**: calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos) — discografia {'con_fecha': 10475, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 12.2}, parecidos {'con_fecha': 11893, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 75.7}, discos_sin_artista_pct 12.2
-    - 64 artistas con exactamente 100 filas de discografía sin marca truncada
+- 🔴 **calidad_artistas**: calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos) — ficha {'con_fecha': 7292, 'sin_fecha': 3842, 'caducados_pct': 0.0, 'max_semana_pct': 40.6}, discografia {'con_fecha': 11136, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 12.2}, parecidos {'con_fecha': 11893, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 75.7}, discos_sin_artista_pct 12.2
+    - 17 artistas con exactamente 100 filas de discografía sin marca truncada
+    - ficha: 40.6 % de las caducidades en una semana (máximo 15 %)
     - parecidos: 75.7 % de las caducidades en una semana (máximo 15 %)
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 4 ya revisados — 19
     - Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)
@@ -148,10 +107,10 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
     - «experimental» → experimental-rock: 11.1 % de acierto en 9 discos revisados (mínimo 70.0 %)
     - «pop rock» → pop-rock: 60.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
     - «soft rock» → aor: 30.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
-- 🟡 **reglas_y_cache_al_dia**: solo el 2.9 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 2.9
+- 🟡 **reglas_y_cache_al_dia**: solo el 4.1 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 4.1
 - 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-20T12:47 sigue a medias (tiempo); la diaria la continúa — parcial
     - artistas: parcial
-- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-21) — scm_radar [143, 59], scm_resenas [3, 1], scm_noticias [3, 1], whiskeyriff [9, 1], americanauk [112, 39], twangville [9, 0], cst [13, 6], nodepression [22, 2]
+- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-22) — scm_radar [143, 59], scm_resenas [3, 1], scm_noticias [3, 1], whiskeyriff [9, 1], americanauk [112, 39], twangville [9, 0], cst [13, 6], nodepression [22, 2]
     - twangville: 9 discos, 0 únicos
     - glide: 43 discos, 0 únicos
     - fireworks: 2 discos, 0 únicos
@@ -178,7 +137,7 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
 - 🟡 **modulos_con_prueba**: módulos de scraper/ que ninguna prueba nombra — 2
     - html_texto
     - probar
-- 🟡 **idiomas_completos**: textos en es, en completos y con los mismos huecos; 2 sin usar — 373
+- 🟡 **idiomas_completos**: textos en es, en completos y con los mismos huecos; 2 sin usar — 386
     - ficha.oyentes
     - ficha.puesto
 - 🟡 **duplicados_parecidos**: 37 pares sospechosos (aviso a partir de 30) — 37
@@ -187,7 +146,7 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
     - LiSA: «LiVE is Smile Always～COCKTAiL PARTY～ [SOUR] at 国立代々木競技場第一体育館» ~ «LiVE is Smile Always～COCKTAiL PARTY～ [SWEET] at 国立代々木競技場第一体育館» (92)
     - Yes: «Live at Roosevelt Stadium, Jersey City, 17 June 1976» ~ «Roosevelt Stadium, Jersey City, NJ, 17 June 1976» (91)
     - Brickmason: «r i n g t o n e . c o l l e c t i o n» ~ «r i n g t o n e . r e c o l l e c t i o n s» (92)
-- 🟡 **aportacion_fuentes_artistas**: aportación y acierto de cada fuente de artistas — musicbrainz {'consultas': 10477, 'aciertos': 9279, 'tasa_pct': 88.6}, listenbrainz {'consultas': 11912, 'aciertos': 11077, 'tasa_pct': 93.0}, deezer {'consultas': 14704, 'aciertos': 11788, 'tasa_pct': 80.2}, wikidata {'consultas': 0, 'aciertos': 0, 'tasa_pct': None}, theaudiodb {'consultas': 7005, 'aciertos': 1572, 'tasa_pct': 22.4}
+- 🟡 **aportacion_fuentes_artistas**: aportación y acierto de cada fuente de artistas — musicbrainz {'consultas': 11134, 'aciertos': 9803, 'tasa_pct': 88.0}, listenbrainz {'consultas': 11912, 'aciertos': 11077, 'tasa_pct': 93.0}, deezer {'consultas': 14711, 'aciertos': 11792, 'tasa_pct': 80.2}, wikidata {'consultas': 0, 'aciertos': 0, 'tasa_pct': None}, theaudiodb {'consultas': 7005, 'aciertos': 1572, 'tasa_pct': 22.4}
     - Wikidata: sin consultas guardadas: la fuente no ha aportado nada
 
 ## Tus peticiones (`data/peticiones.yaml`)
@@ -368,6 +327,28 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
 | Q170 | 362 | En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes sim | 🟢 cumplida | — |
 | Q171 | 368 | Saber cómo seguir en bloques con las ~600 tareas: agruparlas, ordenarlas y hacerlas en paralelo de la mejor ma | 🟢 cumplida | — |
 | Q172 | 374 | Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hech | 🟢 cumplida | — |
+
+## Acierto de la clasificación (muestra ciega revisada)
+
+229 casos. Acierto del subgénero principal **0.9083** (208 de 229) · F1 jerárquica **0.8861** (hP 0.8564, hR 0.9178) · cobertura 0.9913 (acierto sobre los respondidos 0.9163).
+
+| Nivel | Precisión | Recuerdo | F1 |
+|---|---:|---:|---:|
+| subgenero | 0.8309 | 0.9016 | 0.8648 |
+| grupo | 0.8667 | 0.9135 | 0.8895 |
+| familia | 0.8803 | 0.945 | 0.9115 |
+
+| Familia | Casos | Bien | Acierto |
+|---|---:|---:|---:|
+| blues | 23 | 22 | 0.9565 |
+| country | 39 | 35 | 0.8974 |
+| folk | 26 | 11 | 0.4231 |
+| hardrock | 32 | 17 | 0.5312 |
+| indiepop | 43 | 21 | 0.4884 |
+| metal | 65 | 58 | 0.8923 |
+| punkgarage | 35 | 19 | 0.5429 |
+| rock | 39 | 16 | 0.4103 |
+| synthdark | 25 | 17 | 0.68 |
 
 ## Fases de la web: ¿se pueden publicar?
 
@@ -735,5 +716,6 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R53 | Los discos están clasificados con la versión actual de las reglas y la caché sirve el míni | procesos | vigila | orquestacion | 🟡 aviso |
 | R54 | La muestra ciega de clasificación cubre cada subgénero con al menos 6 filas y tiene al men | clasificacion | vigila | clasificar | 🟢 cumple |
 | R55 | Precisión y recuerdo por subgénero y familia con su intervalo, medidos solo sobre las fila | clasificacion | vigila | clasificar | 🟡 aviso |
+| R57 | Acierto del subgénero principal y F1 jerárquica (subgénero, grupo, familia) frente a la mu | clasificacion | vigila | clasificar | 🟢 cumple |
 | R56 | Cada uno de los 9 alias dudosos tiene su revisión (10 discos) y acierta al menos el 70 % d | clasificacion | vigila | clasificar | 🟡 aviso |
 | P16 | Cada requisito que se mide con una prueba en navegador (web:NOMBRE) tiene esa prueba escri | procesos | vigila | orquestacion | 🟢 cumple |

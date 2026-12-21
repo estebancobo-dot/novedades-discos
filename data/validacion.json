@@ -1,11 +1,11 @@
 {
- "fecha": "2026-12-20T23:33:53+00:00",
+ "fecha": "2026-12-21T04:57:21+00:00",
  "capas": {
   "alcance": {
    "ok": 1
   },
   "clasificacion": {
-   "ok": 6,
+   "ok": 7,
    "aviso": 3,
    "fallo": 1
   },
@@ -3361,6 +3361,16 @@
    "severidad": "vigila",
    "fase_duena": "clasificar"
   },
+  "R57": {
+   "estado": "ok",
+   "capa": "clasificacion",
+   "texto": "Acierto del subgénero principal y F1 jerárquica (subgénero, grupo, familia) frente a la muestra ciega revisada, con cobertura y acierto por familia (se vigila, no cierra la puerta)",
+   "comprobaciones": [
+    "acierto_jerarquico"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "clasificar"
+  },
   "R56": {
    "estado": "aviso",
    "capa": "clasificacion",
@@ -3576,6 +3586,12 @@
     "singer-songwriter: precisión 0.375 (IC95 0.137–0.694, 8 casos)"
    ]
   },
+  "acierto_jerarquico": {
+   "estado": "ok",
+   "valor": 229,
+   "detalle": "229 casos: acierto del principal 0.9083, F1 jerárquica 0.8861, cobertura 0.9913",
+   "ejemplos": []
+  },
   "alias_dudosos": {
    "estado": "aviso",
    "valor": 89,
@@ -3653,10 +3669,9 @@
   },
   "tamano_ficheros": {
    "estado": "fallo",
-   "valor": 327.3,
-   "detalle": "el fichero más grande ocupa el 327 % de 50 MiB (aviso 70 %, fallo 95 %)",
+   "valor": 136.5,
+   "detalle": "el fichero más grande ocupa el 136 % de 50 MiB (aviso 70 %, fallo 95 %)",
    "ejemplos": [
-    "data/almacen_datos.db: 163.7 MiB (327 % del aviso de GitHub)",
     "data/discos.json: 68.2 MiB (136 % del aviso de GitHub)",
     "data/novedades.db: 66.4 MiB (133 % del aviso de GitHub)"
    ]
@@ -3677,9 +3692,9 @@
    "estado": "aviso",
    "valor": {
     "discos_viejos": 0,
-    "cache_pct": 2.9
+    "cache_pct": 4.1
    },
-   "detalle": "solo el 2.9 % de las peticiones vino de la caché (mínimo 50 %)",
+   "detalle": "solo el 4.1 % de las peticiones vino de la caché (mínimo 50 %)",
    "ejemplos": []
   },
   "cache_fuera_de_git": {
@@ -3821,8 +3836,8 @@
      0
     ],
     "quietus": [
-     42,
-     4
+     41,
+     3
     ],
     "sideline": [
      80,
@@ -3849,11 +3864,11 @@
      2
     ],
     "radar_musicbrainz": [
-     414,
+     410,
      6
     ],
     "radar_listenbrainz": [
-     1816,
+     1812,
      618
     ],
     "radar_deezer": [
@@ -3893,7 +3908,7 @@
      12
     ]
    },
-   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-21)",
+   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-22)",
    "ejemplos": [
     "twangville: 9 discos, 0 únicos",
     "glide: 43 discos, 0 únicos",
@@ -3937,14 +3952,14 @@
    "valor": 8,
    "detalle": "fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días)",
    "ejemplos": [
-    "frontiers: último item 2025-01-31 (688 días; su cadencia es de 8 días y el umbral 30)",
-    "scm_resenas: último item 2026-11-02 (48 días; su cadencia es de 11 días y el umbral 33)",
-    "whiskeyriff: último item 2026-11-16 (34 días; su cadencia es de 5 días y el umbral 30)",
-    "melodicrock: último item 2026-06-23 (180 días; su cadencia es de 14 días y el umbral 42)",
-    "bandcampdaily: último item 2026-11-13 (37 días; su cadencia es de 7 días y el umbral 30)",
-    "dyingscene: último item 2026-09-07 (104 días; su cadencia es de 16 días y el umbral 46)",
-    "psychedelicbaby: último item 2026-11-03 (47 días; su cadencia es de 8 días y el umbral 30)",
-    "newwest: último item 2026-09-15 (96 días; su cadencia es de 8 días y el umbral 30)"
+    "melodicrock: último item 2026-06-23 (181 días; su cadencia es de 14 días y el umbral 42)",
+    "frontiers: último item 2025-01-31 (689 días; su cadencia es de 8 días y el umbral 30)",
+    "scm_resenas: último item 2026-11-02 (49 días; su cadencia es de 11 días y el umbral 33)",
+    "whiskeyriff: último item 2026-11-16 (35 días; su cadencia es de 5 días y el umbral 30)",
+    "bandcampdaily: último item 2026-11-13 (38 días; su cadencia es de 7 días y el umbral 30)",
+    "dyingscene: último item 2026-09-07 (105 días; su cadencia es de 16 días y el umbral 46)",
+    "psychedelicbaby: último item 2026-11-03 (48 días; su cadencia es de 8 días y el umbral 30)",
+    "newwest: último item 2026-09-15 (97 días; su cadencia es de 8 días y el umbral 30)"
    ]
   },
   "caida_de_items": {
@@ -4074,7 +4089,7 @@
     "subgenero": 92.9,
     "enlace_escucha": 91.3
    },
-   "detalle": "17825 discos ya publicados",
+   "detalle": "17828 discos ya publicados",
    "ejemplos": []
   },
   "cobertura_portadas": {
@@ -4125,7 +4140,7 @@
   "resenas_cobertura": {
    "estado": "fallo",
    "valor": 34.7,
-   "detalle": "6178 de 17825 discos publicados tienen reseña = 34.7 % (mínimo 50.0 %); tres o más: 6.0 %; por familia: blues 57.9 %; country 58.0 %; folk 47.8 %; hardrock 36.0 %; indiepop 25.3 %; metal 43.8 %; punkgarage 28.8 %; rock 24.7 %; synthdark 11.1 %; 8517 discos solo de radar = 47.8 % (máximo 40.0 %)",
+   "detalle": "6178 de 17828 discos publicados tienen reseña = 34.7 % (mínimo 50.0 %); tres o más: 6.0 %; por familia: blues 57.9 %; country 58.0 %; folk 47.8 %; hardrock 36.0 %; indiepop 25.3 %; metal 43.8 %; punkgarage 28.8 %; rock 24.7 %; synthdark 11.1 %; 8518 discos solo de radar = 47.8 % (máximo 40.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
@@ -4154,17 +4169,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 98,
-   "detalle": "Lighthouse móvil 98 (mínimo 90) · 2026-12-20 · LCP 2.4 s · bloqueo 0 ms · 1642 elementos",
+   "valor": 92,
+   "detalle": "Lighthouse móvil 92 (mínimo 90) · 2026-12-21 · LCP 3.4 s · bloqueo 10 ms · 1642 elementos",
    "ejemplos": [
-    "fecha: 2026-12-20",
+    "fecha: 2026-12-21",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.4 s",
-    "tbt: 0 ms",
+    "lcp: 3.4 s",
+    "tbt: 10 ms",
     "cls: 0.002",
-    "fcp: 1.2 s",
+    "fcp: 1.1 s",
     "elementos: 1642",
-    "peso: Total size was 768 KiB"
+    "peso: Total size was 770 KiB"
    ]
   },
   "web_publicada": {
@@ -4229,7 +4244,7 @@
   },
   "idiomas_completos": {
    "estado": "aviso",
-   "valor": 373,
+   "valor": 386,
    "detalle": "textos en es, en completos y con los mismos huecos; 2 sin usar",
    "ejemplos": [
     "ficha.oyentes",
@@ -4545,8 +4560,8 @@
   },
   "datos_al_dia": {
    "estado": "ok",
-   "valor": 0,
-   "detalle": "última recogida de todas las fuentes el 2026-12-20 (hace 0 días; máximo 8)",
+   "valor": 1,
+   "detalle": "última recogida de todas las fuentes el 2026-12-20 (hace 1 días; máximo 8)",
    "ejemplos": []
   },
   "famosos_presentes": {
@@ -4608,7 +4623,7 @@
   "fama_cobertura": {
    "estado": "fallo",
    "valor": 94.4,
-   "detalle": "16835 de 17825 discos con alguna medida de fama (mínimo 95.0 %)",
+   "detalle": "16838 de 17828 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Adam Majdecki‐Janicki – Synthworks",
@@ -4663,8 +4678,14 @@
   "calidad_artistas": {
    "estado": "fallo",
    "valor": {
+    "ficha": {
+     "con_fecha": 7292,
+     "sin_fecha": 3842,
+     "caducados_pct": 0.0,
+     "max_semana_pct": 40.6
+    },
     "discografia": {
-     "con_fecha": 10475,
+     "con_fecha": 11136,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
      "max_semana_pct": 12.2
@@ -4679,7 +4700,8 @@
    },
    "detalle": "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)",
    "ejemplos": [
-    "64 artistas con exactamente 100 filas de discografía sin marca truncada",
+    "17 artistas con exactamente 100 filas de discografía sin marca truncada",
+    "ficha: 40.6 % de las caducidades en una semana (máximo 15 %)",
     "parecidos: 75.7 % de las caducidades en una semana (máximo 15 %)"
    ]
   },
@@ -4687,9 +4709,9 @@
    "estado": "aviso",
    "valor": {
     "musicbrainz": {
-     "consultas": 10477,
-     "aciertos": 9279,
-     "tasa_pct": 88.6
+     "consultas": 11134,
+     "aciertos": 9803,
+     "tasa_pct": 88.0
     },
     "listenbrainz": {
      "consultas": 11912,
@@ -4697,8 +4719,8 @@
      "tasa_pct": 93.0
     },
     "deezer": {
-     "consultas": 14704,
-     "aciertos": 11788,
+     "consultas": 14711,
+     "aciertos": 11792,
      "tasa_pct": 80.2
     },
     "wikidata": {
@@ -4892,7 +4914,7 @@
   }
  },
  "totales": {
-  "ok": 285,
+  "ok": 286,
   "aviso": 15,
   "fallo": 18,
   "sin_comprobar": 13
@@ -4904,7 +4926,7 @@
    "aviso": 2
   },
   "vigila": {
-   "ok": 148,
+   "ok": 149,
    "aviso": 13,
    "fallo": 14,
    "sin_comprobar": 1
@@ -7291,44 +7313,90 @@
    }
   }
  },
- "avisos_historial": [
-  "familia «synthdark»: 1533 → 3526",
-  "familia «metal»: 2643 → 3612",
-  "familia «rock»: 2469 → 3342",
-  "familia «indiepop»: 3011 → 4229",
-  "familia «punkgarage»: 1416 → 2455",
-  "fuente «popmatters»: 94 → 0",
-  "fuente «americanauk»: 38 → 1003",
-  "fuente «klof»: 20 → 414",
-  "fuente «glide»: 87 → 742",
-  "fuente «americanahighways»: 21 → 1048",
-  "fuente «getreadytorock»: 24 → 541",
-  "fuente «louder»: 4000 → 90",
-  "fuente «pauseandplay»: 71 → 1676",
-  "fuente «sideline»: 64 → 932",
-  "fuente «angrymetalguy»: 45 → 1187",
-  "fuente «distortedsound»: 28 → 743",
-  "fuente «radar_musicbrainz»: 356 → 4177",
-  "fuente «radar_listenbrainz»: 468 → 21138",
-  "fuente «radar_deezer»: 348 → 3361",
-  "fuente «ohboy»: 30 → 10",
-  "fuente «frontiers»: 49 → 4",
-  "fuente «yearendlists»: 32895 → 14333",
-  "fuente «beatsperminute»: 41 → 355",
-  "motivo «fuera de la ventana»: 36 → 217",
-  "motivo «idioma deu»: 80 → 155",
-  "motivo «idioma fra»: 98 → 169",
-  "motivo «idioma ita»: 28 → 77",
-  "motivo «idioma jpn»: 42 → 59",
-  "motivo «idioma spa»: 65 → 142",
-  "motivo «idioma swe»: 27 → 43",
-  "motivo «no es un disco de un artista»: 795 → 336",
-  "motivo «no es un disco»: 46 → 7",
-  "motivo «otro género»: 1561 → 2228",
-  "motivo «reedición o formato especial»: 877 → 551",
-  "motivo «tipo excluido»: 538 → 1471",
-  "fuente «holler» ha dejado de dar discos (12 → 0)",
-  "fuente «popmatters» ha dejado de dar discos (94 → 0)",
-  "fuente «burningminds_aor» ha dejado de dar discos (4 → 0)"
- ]
+ "metricas_acierto": {
+  "casos": 229,
+  "sin_esperado": 0,
+  "principal": {
+   "n": 229,
+   "bien": 208,
+   "acierto": 0.9083
+  },
+  "f1_nivel": {
+   "subgenero": {
+    "precision": 0.8309,
+    "recuerdo": 0.9016,
+    "f1": 0.8648
+   },
+   "grupo": {
+    "precision": 0.8667,
+    "recuerdo": 0.9135,
+    "f1": 0.8895
+   },
+   "familia": {
+    "precision": 0.8803,
+    "recuerdo": 0.945,
+    "f1": 0.9115
+   }
+  },
+  "f1_jerarquica": {
+   "hP": 0.8564,
+   "hR": 0.9178,
+   "hF": 0.8861
+  },
+  "por_familia": {
+   "blues": {
+    "n": 23,
+    "bien": 22,
+    "acierto": 0.9565
+   },
+   "country": {
+    "n": 39,
+    "bien": 35,
+    "acierto": 0.8974
+   },
+   "folk": {
+    "n": 26,
+    "bien": 11,
+    "acierto": 0.4231
+   },
+   "hardrock": {
+    "n": 32,
+    "bien": 17,
+    "acierto": 0.5312
+   },
+   "indiepop": {
+    "n": 43,
+    "bien": 21,
+    "acierto": 0.4884
+   },
+   "metal": {
+    "n": 65,
+    "bien": 58,
+    "acierto": 0.8923
+   },
+   "punkgarage": {
+    "n": 35,
+    "bien": 19,
+    "acierto": 0.5429
+   },
+   "rock": {
+    "n": 39,
+    "bien": 16,
+    "acierto": 0.4103
+   },
+   "synthdark": {
+    "n": 25,
+    "bien": 17,
+    "acierto": 0.68
+   }
+  },
+  "abstencion": {
+   "n": 229,
+   "respondidos": 227,
+   "abstenciones": 2,
+   "cobertura": 0.9913,
+   "acierto_sobre_respondidos": 0.9163
+  }
+ },
+ "avisos_historial": []
 }
