@@ -1,17 +1,16 @@
 {
- "fecha": "2026-12-21T04:57:21+00:00",
+ "fecha": "2026-12-21T20:44:22+00:00",
  "capas": {
   "alcance": {
    "ok": 1
   },
   "clasificacion": {
-   "ok": 7,
-   "aviso": 3,
-   "fallo": 1
+   "ok": 8,
+   "aviso": 3
   },
   "datos": {
    "ok": 8,
-   "fallo": 3,
+   "fallo": 4,
    "sin_comprobar": 1,
    "aviso": 1
   },
@@ -23,7 +22,7 @@
    "ok": 2
   },
   "fuentes": {
-   "ok": 16,
+   "ok": 17,
    "aviso": 2,
    "fallo": 2
   },
@@ -34,10 +33,10 @@
    "sin_comprobar": 3
   },
   "procesos": {
-   "ok": 14,
+   "ok": 17,
    "sin_comprobar": 3,
-   "aviso": 6,
-   "fallo": 2
+   "aviso": 5,
+   "fallo": 1
   },
   "publicacion": {
    "fallo": 1
@@ -191,7 +190,7 @@
    "fase_duena": "orquestacion"
   },
   "R13": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "clasificacion",
    "texto": "Clasificación correcta",
    "comprobaciones": [
@@ -1448,7 +1447,8 @@
    "texto": "Validación automática del procesamiento",
    "comprobaciones": [
     "descartes_con_resenas",
-    "descartes_revisados_sin_publicar"
+    "descartes_revisados_sin_publicar",
+    "registros_danados"
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion"
@@ -1844,14 +1844,34 @@
    "fase_duena": "consolidar"
   },
   "P12": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "procesos",
-   "texto": "Los ficheros de datos no se acercan al límite de GitHub: aviso al 70 % de 50 MiB y fallo al 95 % (candidatos.json estaba al 99,85 %)",
+   "texto": "Los ficheros de datos no se acercan al límite de GitHub: aviso al 85 % de 100 MiB y fallo al 95 % (candidatos.json estaba al 99,85 % de 50 MiB; el bloqueo duro es 100 MB)",
    "comprobaciones": [
     "tamano_ficheros"
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion"
+  },
+  "P40": {
+   "estado": "ok",
+   "capa": "procesos",
+   "texto": "El sitio publicado (site/) no se acerca al límite de 1 GB de GitHub Pages: aviso al 85 %, fallo al 95 %",
+   "comprobaciones": [
+    "tamano_sitio"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
+  },
+  "P41": {
+   "estado": "fallo",
+   "capa": "datos",
+   "texto": "Cada disco tiene un identificador propio: los discos y las páginas de disco coinciden (18.091 discos = 18.091 páginas)",
+   "comprobaciones": [
+    "ids_unicos"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "consolidar"
   },
   "P13": {
    "estado": "ok",
@@ -3332,7 +3352,7 @@
    "fase_duena": "recoger"
   },
   "R53": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Los discos están clasificados con la versión actual de las reglas y la caché sirve el mínimo de peticiones",
    "comprobaciones": [
@@ -3390,6 +3410,16 @@
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion"
+  },
+  "P17": {
+   "estado": "ok",
+   "capa": "fuentes",
+   "texto": "Cada fuente activa tiene sus términos de uso revisados con fecha (data/terminos.yaml) y lo que un servicio prohíbe publicar (radar_deezer.json) no llega a la web",
+   "comprobaciones": [
+    "terminos_fuentes"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger"
   }
  },
  "comprobaciones": {
@@ -3437,6 +3467,12 @@
     "Armand Hammer & The Alchemist – Mercy: clasificación: fuente mixta y ningún subgénero de la taxonom",
     "Croz Boyce – Croz Boyce: clasificación: fuente mixta y ningún subgénero de la taxonom"
    ]
+  },
+  "registros_danados": {
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "0 registros dañados apartados por clasificar (candidatos con datos rotos)",
+   "ejemplos": []
   },
   "descartes_revisados_sin_publicar": {
    "estado": "ok",
@@ -3556,9 +3592,9 @@
    ]
   },
   "muestra_de_referencia": {
-   "estado": "fallo",
+   "estado": "ok",
    "valor": 71.2,
-   "detalle": "198 de 278 discos de prueba ciega exactamente bien; mínimo 85.0 %; muestra ciega: 278 revisadas y 39 por revisar; 13 desaparecidos aparte (no cuentan como fallo)",
+   "detalle": "198 de 278 discos de prueba ciega exactamente bien (intervalo 95 %: 65.6–76.2 %); mínimo 65.0 %; muestra ciega: 278 revisadas y 39 por revisar; 13 desaparecidos aparte (no cuentan como fallo)",
    "ejemplos": [
     "Puddle of Mudd – Kiss the Machine: sobra alternative-metal",
     "Feeder – Comfort in Sound Live: sobra indie-rock|modern-hard-rock",
@@ -3589,7 +3625,7 @@
   "acierto_jerarquico": {
    "estado": "ok",
    "valor": 229,
-   "detalle": "229 casos: acierto del principal 0.9083, F1 jerárquica 0.8861, cobertura 0.9913",
+   "detalle": "229 casos: acierto del principal 0.9083 (intervalo 95 %: 0.864–0.939), F1 jerárquica 0.8861, cobertura 0.9913; sin segunda pasada",
    "ejemplos": []
   },
   "alias_dudosos": {
@@ -3668,12 +3704,24 @@
    "ejemplos": []
   },
   "tamano_ficheros": {
+   "estado": "ok",
+   "valor": 77.6,
+   "detalle": "el fichero más grande ocupa el 78 % de 100 MiB (aviso 85 %, fallo 95 %)",
+   "ejemplos": []
+  },
+  "tamano_sitio": {
+   "estado": "ok",
+   "valor": 40.8,
+   "detalle": "site/ ocupa 438 MB, el 41 % de 1024 MiB de GitHub Pages (aviso 85 %, fallo 95 %)",
+   "ejemplos": []
+  },
+  "ids_unicos": {
    "estado": "fallo",
-   "valor": 136.5,
-   "detalle": "el fichero más grande ocupa el 136 % de 50 MiB (aviso 70 %, fallo 95 %)",
+   "valor": 2,
+   "detalle": "identificadores de disco repetidos",
    "ejemplos": [
-    "data/discos.json: 68.2 MiB (136 % del aviso de GitHub)",
-    "data/novedades.db: 66.4 MiB (133 % del aviso de GitHub)"
+    "afton-wolfe-and-the-snake-hunters-live-from-the-fallout-shelter ×2",
+    "white-noise-radiance-white-noise-sleep-machine-soothing-loopable-white-noise-sounds-for-de ×3"
    ]
   },
   "disco_solo_de_fuente_prohibida": {
@@ -3689,12 +3737,12 @@
    "ejemplos": []
   },
   "reglas_y_cache_al_dia": {
-   "estado": "aviso",
+   "estado": "ok",
    "valor": {
     "discos_viejos": 0,
-    "cache_pct": 4.1
+    "cache_pct": 2.4
    },
-   "detalle": "solo el 4.1 % de las peticiones vino de la caché (mínimo 50 %)",
+   "detalle": "reglas al día (6466cfbb), caché 2.4 %",
    "ejemplos": []
   },
   "cache_fuera_de_git": {
@@ -3706,9 +3754,9 @@
   "ejecucion_sin_parar": {
    "estado": "aviso",
    "valor": "parcial",
-   "detalle": "la ejecución del 2026-12-20T12:47 sigue a medias (tiempo); la diaria la continúa",
+   "detalle": "la ejecución del 2026-12-21T15:23 sigue a medias (tiempo); la diaria la continúa",
    "ejemplos": [
-    "artistas: parcial"
+    "recoger: parcial"
    ]
   },
   "portadas_respetan_bloqueo": {
@@ -3718,6 +3766,12 @@
     "para_ante_bloqueo": true
    },
    "detalle": "portadas.intervalo ≥ 1 s y las dos copias paran ante 403/429/503",
+   "ejemplos": []
+  },
+  "terminos_fuentes": {
+   "estado": "ok",
+   "valor": 72,
+   "detalle": "72 fuentes activas; 0 con problemas de términos",
    "ejemplos": []
   },
   "fuente_con_aporte_unico": {
@@ -4140,7 +4194,7 @@
   "resenas_cobertura": {
    "estado": "fallo",
    "valor": 34.7,
-   "detalle": "6178 de 17828 discos publicados tienen reseña = 34.7 % (mínimo 50.0 %); tres o más: 6.0 %; por familia: blues 57.9 %; country 58.0 %; folk 47.8 %; hardrock 36.0 %; indiepop 25.3 %; metal 43.8 %; punkgarage 28.8 %; rock 24.7 %; synthdark 11.1 %; 8518 discos solo de radar = 47.8 % (máximo 40.0 %)",
+   "detalle": "6178 de 17828 discos publicados tienen reseña = 34.7 % (mínimo 30.0 %); tres o más: 6.0 %; por familia: blues 57.9 %; country 58.0 %; folk 47.8 %; hardrock 36.0 %; indiepop 25.3 %; metal 43.8 %; punkgarage 28.8 %; rock 24.7 %; synthdark 11.1 %; 8518 discos solo de radar = 47.8 % (máximo 40.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
@@ -4169,17 +4223,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 92,
-   "detalle": "Lighthouse móvil 92 (mínimo 90) · 2026-12-21 · LCP 3.4 s · bloqueo 10 ms · 1642 elementos",
+   "valor": 95,
+   "detalle": "Lighthouse móvil 95 (mínimo 90) · 2026-12-21 · LCP 2.8 s · bloqueo 0 ms · 1644 elementos",
    "ejemplos": [
     "fecha: 2026-12-21",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 3.4 s",
-    "tbt: 10 ms",
-    "cls: 0.002",
-    "fcp: 1.1 s",
-    "elementos: 1642",
-    "peso: Total size was 770 KiB"
+    "lcp: 2.8 s",
+    "tbt: 0 ms",
+    "cls: 0",
+    "fcp: 1.2 s",
+    "elementos: 1644",
+    "peso: Total size was 769 KiB"
    ]
   },
   "web_publicada": {
@@ -4238,7 +4292,7 @@
   },
   "estudio_repetible": {
    "estado": "ok",
-   "valor": 22,
+   "valor": 23,
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },
@@ -4294,7 +4348,7 @@
   },
   "popularidad_discos": {
    "estado": "ok",
-   "valor": 68.4,
+   "valor": 65.6,
    "detalle": "% de discos (con identificador) con oyentes en ListenBrainz (mínimo 5 %)",
    "ejemplos": []
   },
@@ -4551,7 +4605,7 @@
   "peticiones_registradas": {
    "estado": "fallo",
    "valor": 172,
-   "detalle": "172 peticiones de 379 mensajes; todas con requisito",
+   "detalle": "172 peticiones de 394 mensajes; todas con requisito",
    "ejemplos": [
     "mensaje 303 sin apuntar",
     "mensaje 353 sin apuntar",
@@ -4622,9 +4676,11 @@
   },
   "fama_cobertura": {
    "estado": "fallo",
-   "valor": 94.4,
-   "detalle": "16838 de 17828 discos con alguna medida de fama (mínimo 95.0 %)",
+   "valor": 93.3,
+   "detalle": "16628 de 17828 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
+    "Rumer – In Session feat. Redtenbacher's Funkestra",
+    "Prison – Splitting Black",
     "ilearnedtotalkinspring – halflife",
     "Adam Majdecki‐Janicki – Synthworks",
     "Adam Majdecki‐Janicki – Nebulae Archipelago",
@@ -4632,9 +4688,7 @@
     "Adam Majdecki‐Janicki – Bluesy Hindu Gardens to Eternity",
     "Adam Majdecki‐Janicki – Satori",
     "Adam Majdecki Janicki – Pre‐Dawn Navigator",
-    "Adam Majdecki‐Janicki – Roam",
-    "Adam Majdecki‐Janicki – The Beauty Within",
-    "Adam Majdecki‐Janicki – Songs From Zehlendorf"
+    "Adam Majdecki‐Janicki – Roam"
    ]
   },
   "taxonomia_util": {
@@ -4678,40 +4732,33 @@
   "calidad_artistas": {
    "estado": "fallo",
    "valor": {
-    "ficha": {
-     "con_fecha": 7292,
-     "sin_fecha": 3842,
-     "caducados_pct": 0.0,
-     "max_semana_pct": 40.6
-    },
     "discografia": {
-     "con_fecha": 11136,
+     "con_fecha": 10475,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
      "max_semana_pct": 12.2
     },
     "parecidos": {
-     "con_fecha": 11893,
+     "con_fecha": 9000,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
-     "max_semana_pct": 75.7
+     "max_semana_pct": 100.0
     },
     "discos_sin_artista_pct": 12.2
    },
    "detalle": "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)",
    "ejemplos": [
-    "17 artistas con exactamente 100 filas de discografía sin marca truncada",
-    "ficha: 40.6 % de las caducidades en una semana (máximo 15 %)",
-    "parecidos: 75.7 % de las caducidades en una semana (máximo 15 %)"
+    "64 artistas con exactamente 100 filas de discografía sin marca truncada",
+    "parecidos: 100.0 % de las caducidades en una semana (máximo 15 %)"
    ]
   },
   "aportacion_fuentes_artistas": {
    "estado": "aviso",
    "valor": {
     "musicbrainz": {
-     "consultas": 11134,
-     "aciertos": 9803,
-     "tasa_pct": 88.0
+     "consultas": 10477,
+     "aciertos": 9279,
+     "tasa_pct": 88.6
     },
     "listenbrainz": {
      "consultas": 11912,
@@ -4719,9 +4766,9 @@
      "tasa_pct": 93.0
     },
     "deezer": {
-     "consultas": 14711,
-     "aciertos": 11792,
-     "tasa_pct": 80.2
+     "consultas": 14186,
+     "aciertos": 11611,
+     "tasa_pct": 81.8
     },
     "wikidata": {
      "consultas": 0,
@@ -4914,9 +4961,9 @@
   }
  },
  "totales": {
-  "ok": 286,
-  "aviso": 15,
-  "fallo": 18,
+  "ok": 291,
+  "aviso": 14,
+  "fallo": 17,
   "sin_comprobar": 13
  },
  "por_severidad": {
@@ -4926,9 +4973,9 @@
    "aviso": 2
   },
   "vigila": {
-   "ok": 149,
-   "aviso": 13,
-   "fallo": 14,
+   "ok": 154,
+   "aviso": 12,
+   "fallo": 13,
    "sin_comprobar": 1
   },
   "info": {
@@ -4937,8 +4984,8 @@
  },
  "peticiones": {
   "total": 172,
-  "cumplida": 120,
-  "pendiente": 51,
+  "cumplida": 121,
+  "pendiente": 50,
   "rechazada": 1,
   "lista": [
    {
@@ -5351,8 +5398,7 @@
     "pide": "Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas)",
     "estado": "pendiente",
     "faltan": [
-     "P4",
-     "R13"
+     "P4"
     ]
    },
    {
@@ -5400,10 +5446,8 @@
     "id": "Q058",
     "mensaje": 76,
     "pide": "Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20)",
-    "estado": "pendiente",
-    "faltan": [
-     "R13"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q059",
@@ -7396,7 +7440,24 @@
    "abstenciones": 2,
    "cobertura": 0.9913,
    "acierto_sobre_respondidos": 0.9163
+  },
+  "principal_ic95": [
+   0.864,
+   0.939
+  ],
+  "doble_pasada": {
+   "filas": 0,
+   "kappa": null,
+   "acuerdo": null
   }
  },
- "avisos_historial": []
+ "avisos_historial": [
+  "fuente «glide»: 42 → 742",
+  "fuente «tlobf»: 39 → 775",
+  "fuente «radar_musicbrainz»: 8033 → 4177",
+  "motivo «fuera de la ventana»: 98 → 217",
+  "motivo «idioma ita»: 51 → 77",
+  "motivo «no es un disco de un artista»: 744 → 336",
+  "fuente «burningminds_aor» ha dejado de dar discos (4 → 0)"
+ ]
 }

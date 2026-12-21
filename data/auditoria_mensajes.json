@@ -1,10 +1,10 @@
 {
  "cuenta": {
-  "datos": 97,
-  "fallo": 33,
-  "navegador": 21,
+  "datos": 101,
+  "fallo": 36,
+  "navegador": 20,
   "sin_prueba": 8,
-  "pendiente": 8,
+  "pendiente": 6,
   "rechazada": 1
  },
  "peticiones": [
@@ -140,7 +140,7 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "R26 · cobertura_campos: fallo",
+    "R26 · cobertura_campos: ok (datos)",
     "R26 · resenas_cobertura: fallo",
     "R26 · resenas_por_mes: fallo",
     "R4 · sin_ep: ok (datos)"
@@ -197,9 +197,9 @@
     "R30",
     "X13"
    ],
-   "nivel": "navegador",
+   "nivel": "fallo",
    "detalle": [
-    "R30 · web:movil: pasa en el navegador",
+    "R30 · web:movil: falla",
     "X13 · web:X13: pasa en el navegador"
    ]
   },
@@ -213,9 +213,9 @@
     "R35",
     "P8"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R31 · web_publicada: ok (datos)",
+    "R31 · web_publicada: fallo",
     "R35 · datos_al_dia: ok (datos)",
     "P8 · datos_al_dia: ok (datos)"
    ]
@@ -592,7 +592,8 @@
     "R36 · datos_al_dia: ok (datos)",
     "R36 · llm_sin_pago: ok (datos)",
     "P4 · descartes_con_resenas: aviso",
-    "P4 · descartes_revisados_sin_publicar: ok (datos)"
+    "P4 · descartes_revisados_sin_publicar: ok (datos)",
+    "P4 · registros_danados: ok (datos)"
    ]
   },
   {
@@ -637,7 +638,7 @@
    "nivel": "fallo",
    "detalle": [
     "R37 · ejecucion_sin_parar: aviso",
-    "R31 · web_publicada: ok (datos)",
+    "R31 · web_publicada: fallo",
     "M11 · estudio_repetible: ok (datos)"
    ]
   },
@@ -683,6 +684,7 @@
     "P9 · peticiones_registradas: fallo",
     "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
+    "P4 · registros_danados: ok (datos)",
     "P5 · estudio_repetible: ok (datos)"
    ]
   },
@@ -730,7 +732,8 @@
     "R36 · datos_al_dia: ok (datos)",
     "R36 · llm_sin_pago: ok (datos)",
     "P4 · descartes_con_resenas: aviso",
-    "P4 · descartes_revisados_sin_publicar: ok (datos)"
+    "P4 · descartes_revisados_sin_publicar: ok (datos)",
+    "P4 · registros_danados: ok (datos)"
    ]
   },
   {
@@ -760,10 +763,10 @@
     "D1",
     "I3"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "B1 · web:B1: pasa en el navegador",
-    "J1 · cobertura_portadas: fallo",
+    "J1 · cobertura_portadas: ok (datos)",
     "B4 · web:B4: pasa en el navegador",
     "C4 · web:C4: pasa en el navegador",
     "C5 · web:C5: pasa en el navegador",
@@ -836,8 +839,9 @@
    "detalle": [
     "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
+    "P4 · registros_danados: ok (datos)",
     "R13 · coherencia_fuentes: ok (datos)",
-    "R13 · muestra_de_referencia: fallo",
+    "R13 · muestra_de_referencia: ok (datos)",
     "R13 · acuerdo_wikipedia: ok (datos)",
     "P3 · descubrimiento_referencias: ok (datos)"
    ]
@@ -856,6 +860,7 @@
    "detalle": [
     "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
+    "P4 · registros_danados: ok (datos)",
     "R37 · ejecucion_sin_parar: aviso",
     "K1 · capturas_al_dia: ok (datos)"
    ]
@@ -957,10 +962,10 @@
    "requisitos": [
     "R13"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "R13 · coherencia_fuentes: ok (datos)",
-    "R13 · muestra_de_referencia: fallo",
+    "R13 · muestra_de_referencia: ok (datos)",
     "R13 · acuerdo_wikipedia: ok (datos)"
    ]
   },
@@ -1527,9 +1532,9 @@
    "requisitos": [
     "R31"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R31 · web_publicada: ok (datos)"
+    "R31 · web_publicada: fallo"
    ]
   },
   {
@@ -1659,9 +1664,9 @@
     "R31",
     "N7"
    ],
-   "nivel": "pendiente",
+   "nivel": "fallo",
    "detalle": [
-    "R31 · web_publicada: ok (datos)",
+    "R31 · web_publicada: fallo",
     "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
    ]
   },
@@ -1674,9 +1679,9 @@
     "R31",
     "N7"
    ],
-   "nivel": "pendiente",
+   "nivel": "fallo",
    "detalle": [
-    "R31 · web_publicada: ok (datos)",
+    "R31 · web_publicada: fallo",
     "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
    ]
   },
@@ -2519,6 +2524,58 @@
    "mensaje": 340,
    "tambien": [],
    "pide": "Dejar «R&B» dentro de soul-blues y vaporwave dentro de synthwave; esperar al resultado de las tareas de análisis para decidir el resto",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q169",
+   "mensaje": 360,
+   "tambien": [],
+   "pide": "Diseño no monolítico: dividir la web (site/app.js 2.521 líneas, scraper/web.py 1.155) en módulos para poder desarrollar en paralelo sin pisarse",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q170",
+   "mensaje": 362,
+   "tambien": [],
+   "pide": "En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes similares salen tarde, lentos y pequeños; la foto redonda del artista y la discografía salen muy pequeñas; hay parpadeo y la navegación no es fluida",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q171",
+   "mensaje": 368,
+   "tambien": [],
+   "pide": "Saber cómo seguir en bloques con las ~600 tareas: agruparlas, ordenarlas y hacerlas en paralelo de la mejor manera",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q172",
+   "mensaje": 374,
+   "tambien": [],
+   "pide": "Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hecho ya está subido",
    "requisitos": [
     "P10"
    ],

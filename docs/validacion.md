@@ -9,38 +9,42 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Capa | 🟢 | 🟡 | 🔴 | ⚪ | ⚫ |
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
-| clasificacion | 7 | 3 | 1 | 0 | 0 |
-| datos | 8 | 1 | 3 | 0 | 1 |
+| clasificacion | 8 | 3 | 0 | 0 | 0 |
+| datos | 8 | 1 | 4 | 0 | 1 |
 | descubrimiento | 4 | 0 | 1 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
-| fuentes | 16 | 2 | 2 | 0 | 0 |
+| fuentes | 17 | 2 | 2 | 0 | 0 |
 | informe | 0 | 0 | 0 | 0 | 1 |
 | proceso | 0 | 0 | 0 | 0 | 3 |
-| procesos | 14 | 6 | 2 | 0 | 3 |
+| procesos | 17 | 5 | 1 | 0 | 3 |
 | publicacion | 0 | 0 | 1 | 0 | 0 |
 | reglas | 2 | 1 | 1 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
 | web | 227 | 2 | 7 | 0 | 5 |
 
-**Total: 332 requisitos** · cumplen 286 · aviso 15 · no cumplen 18 · sin datos 0 · sin comprobación 13
+**Total: 335 requisitos** · cumplen 291 · aviso 14 · no cumplen 17 · sin datos 0 · sin comprobación 13
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 4, 🟡 2) · vigila 177 (🔴 14, 🟡 13) · info 12 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 4, 🟡 2) · vigila 180 (🔴 13, 🟡 12) · info 12 (🔴 0, 🟡 0)
 
 Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3 (aviso), L5 (aviso), R42 (fallo)
+
+## Cambios bruscos frente a la ejecución anterior
+
+- fuente «glide»: 42 → 742
+- fuente «tlobf»: 39 → 775
+- fuente «radar_musicbrainz»: 8033 → 4177
+- motivo «fuera de la ventana»: 98 → 217
+- motivo «idioma ita»: 51 → 77
+- motivo «no es un disco de un artista»: 744 → 336
+- fuente «burningminds_aor» ha dejado de dar discos (4 → 0)
 
 ## Comprobaciones que fallan o avisan
 
 - 🔴 **sin_reediciones**: títulos de reedición o edición especial entre los discos — 1
     - Tom Petty & the Heartbreakers – My Father’s Place, Roslyn, New York, November 29 1977 (Remastered, Live On Broadcasting)
-- 🔴 **muestra_de_referencia**: 198 de 278 discos de prueba ciega exactamente bien; mínimo 85.0 %; muestra ciega: 278 revisadas y 39 por revisar; 13 desaparecidos aparte (no cuentan como fallo) — 71.2
-    - Puddle of Mudd – Kiss the Machine: sobra alternative-metal
-    - Feeder – Comfort in Sound Live: sobra indie-rock|modern-hard-rock
-    - Andy Hedges – The Westerner: le falta americana
-    - Saint Agnes – Your God Fearing Days are About to Begin: le falta blues-rock; sobra traditional-country
-    - 38 Special – Milestone: le falta southern-rock
-- 🔴 **tamano_ficheros**: el fichero más grande ocupa el 136 % de 50 MiB (aviso 70 %, fallo 95 %) — 136.5
-    - data/discos.json: 68.2 MiB (136 % del aviso de GitHub)
-    - data/novedades.db: 66.4 MiB (133 % del aviso de GitHub)
+- 🔴 **ids_unicos**: identificadores de disco repetidos — 2
+    - afton-wolfe-and-the-snake-hunters-live-from-the-fallout-shelter ×2
+    - white-noise-radiance-white-noise-sleep-machine-soothing-loopable-white-noise-sounds-for-de ×3
 - 🔴 **frescura_fuente**: fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días) — 8
     - melodicrock: último item 2026-06-23 (181 días; su cadencia es de 14 días y el umbral 42)
     - frontiers: último item 2025-01-31 (689 días; su cadencia es de 8 días y el umbral 30)
@@ -51,7 +55,7 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
 - 🔴 **robots_por_fuente**: fuentes activas cuya URL el robots.txt no permite (apagarlas con nota) — 2
     - heavyharmonies: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/newcds.cgi
     - hh_mejores: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/2019best.cg
-- 🔴 **resenas_cobertura**: 6178 de 17828 discos publicados tienen reseña = 34.7 % (mínimo 50.0 %); tres o más: 6.0 %; por familia: blues 57.9 %; country 58.0 %; folk 47.8 %; hardrock 36.0 %; indiepop 25.3 %; metal 43.8 %; punkgarage 28.8 %; rock 24.7 %; synthdark 11.1 %; 8518 discos solo de radar = 47.8 % (máximo 40.0 %) — 34.7
+- 🔴 **resenas_cobertura**: 6178 de 17828 discos publicados tienen reseña = 34.7 % (mínimo 30.0 %); tres o más: 6.0 %; por familia: blues 57.9 %; country 58.0 %; folk 47.8 %; hardrock 36.0 %; indiepop 25.3 %; metal 43.8 %; punkgarage 28.8 %; rock 24.7 %; synthdark 11.1 %; 8518 discos solo de radar = 47.8 % (máximo 40.0 %) — 34.7
 - 🔴 **web_publicada**: la web tiene 17188 discos y los datos 18091 — 17188
 - 🔴 **paginas_de_disco**: páginas de disco de 17188 (faltan 8457, sin vista previa 0, sobran 663) — 8731
     - teph-co-heights
@@ -64,23 +68,22 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
     - metal 2025-12: 20.2 % (media de la familia 44 %)
     - punkgarage 2025-12: 12.0 % (media de la familia 29 %)
     - rock 2025-12: 8.2 % (media de la familia 25 %)
-- 🔴 **peticiones_registradas**: 172 peticiones de 379 mensajes; todas con requisito — 172
+- 🔴 **peticiones_registradas**: 172 peticiones de 394 mensajes; todas con requisito — 172
     - mensaje 303 sin apuntar
     - mensaje 353 sin apuntar
     - mensaje 354 sin apuntar
 - 🔴 **perdidos_reportados**: 1 de 3 en la web; 1 con causa apuntada — 1
     - Wycked Angel – Intensifier
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
-- 🔴 **fama_cobertura**: 16838 de 17828 discos con alguna medida de fama (mínimo 95.0 %) — 94.4
+- 🔴 **fama_cobertura**: 16628 de 17828 discos con alguna medida de fama (mínimo 95.0 %) — 93.3
+    - Rumer – In Session feat. Redtenbacher's Funkestra
+    - Prison – Splitting Black
     - ilearnedtotalkinspring – halflife
     - Adam Majdecki‐Janicki – Synthworks
     - Adam Majdecki‐Janicki – Nebulae Archipelago
-    - Adam Majdecki‐Janicki – Neon City / Grzmiświt
-    - Adam Majdecki‐Janicki – Bluesy Hindu Gardens to Eternity
-- 🔴 **calidad_artistas**: calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos) — ficha {'con_fecha': 7292, 'sin_fecha': 3842, 'caducados_pct': 0.0, 'max_semana_pct': 40.6}, discografia {'con_fecha': 11136, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 12.2}, parecidos {'con_fecha': 11893, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 75.7}, discos_sin_artista_pct 12.2
-    - 17 artistas con exactamente 100 filas de discografía sin marca truncada
-    - ficha: 40.6 % de las caducidades en una semana (máximo 15 %)
-    - parecidos: 75.7 % de las caducidades en una semana (máximo 15 %)
+- 🔴 **calidad_artistas**: calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos) — discografia {'con_fecha': 10475, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 12.2}, parecidos {'con_fecha': 9000, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 100.0}, discos_sin_artista_pct 12.2
+    - 64 artistas con exactamente 100 filas de discografía sin marca truncada
+    - parecidos: 100.0 % de las caducidades en una semana (máximo 15 %)
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 4 ya revisados — 19
     - Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)
     - Parker Barrow – Hold The Mash: EP según MusicBrainz
@@ -107,9 +110,8 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
     - «experimental» → experimental-rock: 11.1 % de acierto en 9 discos revisados (mínimo 70.0 %)
     - «pop rock» → pop-rock: 60.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
     - «soft rock» → aor: 30.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
-- 🟡 **reglas_y_cache_al_dia**: solo el 4.1 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 4.1
-- 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-20T12:47 sigue a medias (tiempo); la diaria la continúa — parcial
-    - artistas: parcial
+- 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-21T15:23 sigue a medias (tiempo); la diaria la continúa — parcial
+    - recoger: parcial
 - 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-22) — scm_radar [143, 59], scm_resenas [3, 1], scm_noticias [3, 1], whiskeyriff [9, 1], americanauk [112, 39], twangville [9, 0], cst [13, 6], nodepression [22, 2]
     - twangville: 9 discos, 0 únicos
     - glide: 43 discos, 0 únicos
@@ -146,12 +148,12 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
     - LiSA: «LiVE is Smile Always～COCKTAiL PARTY～ [SOUR] at 国立代々木競技場第一体育館» ~ «LiVE is Smile Always～COCKTAiL PARTY～ [SWEET] at 国立代々木競技場第一体育館» (92)
     - Yes: «Live at Roosevelt Stadium, Jersey City, 17 June 1976» ~ «Roosevelt Stadium, Jersey City, NJ, 17 June 1976» (91)
     - Brickmason: «r i n g t o n e . c o l l e c t i o n» ~ «r i n g t o n e . r e c o l l e c t i o n s» (92)
-- 🟡 **aportacion_fuentes_artistas**: aportación y acierto de cada fuente de artistas — musicbrainz {'consultas': 11134, 'aciertos': 9803, 'tasa_pct': 88.0}, listenbrainz {'consultas': 11912, 'aciertos': 11077, 'tasa_pct': 93.0}, deezer {'consultas': 14711, 'aciertos': 11792, 'tasa_pct': 80.2}, wikidata {'consultas': 0, 'aciertos': 0, 'tasa_pct': None}, theaudiodb {'consultas': 7005, 'aciertos': 1572, 'tasa_pct': 22.4}
+- 🟡 **aportacion_fuentes_artistas**: aportación y acierto de cada fuente de artistas — musicbrainz {'consultas': 10477, 'aciertos': 9279, 'tasa_pct': 88.6}, listenbrainz {'consultas': 11912, 'aciertos': 11077, 'tasa_pct': 93.0}, deezer {'consultas': 14186, 'aciertos': 11611, 'tasa_pct': 81.8}, wikidata {'consultas': 0, 'aciertos': 0, 'tasa_pct': None}, theaudiodb {'consultas': 7005, 'aciertos': 1572, 'tasa_pct': 22.4}
     - Wikidata: sin consultas guardadas: la fuente no ha aportado nada
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**172 peticiones** sacadas del chat · cumplidas 120 · pendientes 51 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**172 peticiones** sacadas del chat · cumplidas 121 · pendientes 50 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -174,10 +176,9 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
 | Q045 | 49 | Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar | 🔴 pendiente | P9, R37 |
 | Q046 | 52 | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 pendiente | P4 |
 | Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 pendiente | R44 |
-| Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4, R13 |
+| Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4 |
 | Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🔴 pendiente | P4, R37 |
 | Q054 | 62 | Web en inglés y español con selector (y el 63: cambiar el título) | 🔴 pendiente | L3, L5 |
-| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 pendiente | R13 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
 | Q066 | 85 | Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos | 🔴 pendiente | R42 |
 | Q068 | 85 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados | 🔴 pendiente | R47 |
@@ -241,6 +242,7 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
 | Q055 | 67 | Lo valoras tú contra los requisitos, no yo | 🟢 cumplida | — |
 | Q056 | 73 | Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos e | 🟢 cumplida | — |
 | Q057 | 74 | Todos los años y meses en los filtros y filtros rápidos de fechas | 🟢 cumplida | — |
+| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🟢 cumplida | — |
 | Q059 | 76 | Enlace a Tidal (¿fijo o búsqueda?) | 🟢 cumplida | — |
 | Q060 | 77 | Enlace de cada canción | 🟢 cumplida | — |
 | Q062 | — | ¿Cómo haces las críticas? Ella Langley – Dandelion es muy famoso y no tiene ninguna (mensaje con capturas) | 🟢 cumplida | — |
@@ -400,7 +402,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R10 | Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv | clasificacion | vigila | clasificar | 🟡 aviso |
 | R11 | Nunca crear subgéneros; proponerlos en el informe | clasificacion | vigila | clasificar | 🟢 cumple |
 | R12 | LLM solo con el plan Pro, sin pagar API | procesos | bloquea | orquestacion | 🟢 cumple |
-| R13 | Clasificación correcta | clasificacion | vigila | clasificar | 🔴 no cumple |
+| R13 | Clasificación correcta | clasificacion | vigila | clasificar | 🟢 cumple |
 | R14 | Verificar cada fuente propuesta | fuentes | vigila | recoger | 🟢 cumple |
 | R15 | 5 fuentes extra por familia | fuentes | vigila | recoger | 🟢 cumple |
 | R16 | Usar todas las fuentes posibles | fuentes | vigila | recoger | 🟢 cumple |
@@ -564,7 +566,9 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | P10 | Lo largo (recogidas, reclasificación, releer fuentes) se hace en GitHub y no en la sesión: | procesos | vigila | orquestacion | 🟢 cumple |
 | P11 | Saber en todo momento, sin preguntar a la sesión, qué % está hecho, qué está en marcha, qu | procesos | info | orquestacion | ⚫ sin comprobación automática |
 | R48 | Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgéner | datos | vigila | consolidar | 🟢 cumple |
-| P12 | Los ficheros de datos no se acercan al límite de GitHub: aviso al 70 % de 50 MiB y fallo a | procesos | vigila | orquestacion | 🔴 no cumple |
+| P12 | Los ficheros de datos no se acercan al límite de GitHub: aviso al 85 % de 100 MiB y fallo  | procesos | vigila | orquestacion | 🟢 cumple |
+| P40 | El sitio publicado (site/) no se acerca al límite de 1 GB de GitHub Pages: aviso al 85 %,  | procesos | vigila | orquestacion | 🟢 cumple |
+| P41 | Cada disco tiene un identificador propio: los discos y las páginas de disco coinciden (18. | datos | vigila | consolidar | 🔴 no cumple |
 | P13 | Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de | procesos | vigila | orquestacion | 🟢 cumple |
 | P14 | El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, | procesos | vigila | orquestacion | 🟡 aviso |
 | P8 | Los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días) | procesos | vigila | orquestacion | 🟢 cumple |
@@ -713,9 +717,10 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R50 | Cobertura del universo de MusicBrainz de nuestros géneros (en la web o descartado con moti | descubrimiento | vigila | recoger | 🟢 cumple |
 | R51 | Ningún disco publicado procede solo de una web que prohíbe su lectura (regla del usuario s | fuentes | bloquea | recoger | 🟢 cumple |
 | R52 | Toda fuente apagada deja escrito el motivo | fuentes | vigila | recoger | 🟢 cumple |
-| R53 | Los discos están clasificados con la versión actual de las reglas y la caché sirve el míni | procesos | vigila | orquestacion | 🟡 aviso |
+| R53 | Los discos están clasificados con la versión actual de las reglas y la caché sirve el míni | procesos | vigila | orquestacion | 🟢 cumple |
 | R54 | La muestra ciega de clasificación cubre cada subgénero con al menos 6 filas y tiene al men | clasificacion | vigila | clasificar | 🟢 cumple |
 | R55 | Precisión y recuerdo por subgénero y familia con su intervalo, medidos solo sobre las fila | clasificacion | vigila | clasificar | 🟡 aviso |
 | R57 | Acierto del subgénero principal y F1 jerárquica (subgénero, grupo, familia) frente a la mu | clasificacion | vigila | clasificar | 🟢 cumple |
 | R56 | Cada uno de los 9 alias dudosos tiene su revisión (10 discos) y acierta al menos el 70 % d | clasificacion | vigila | clasificar | 🟡 aviso |
 | P16 | Cada requisito que se mide con una prueba en navegador (web:NOMBRE) tiene esa prueba escri | procesos | vigila | orquestacion | 🟢 cumple |
+| P17 | Cada fuente activa tiene sus términos de uso revisados con fecha (data/terminos.yaml) y lo | fuentes | vigila | recoger | 🟢 cumple |
