@@ -2047,6 +2047,13 @@ Es una herramienta de revisión, no una prueba de CI.
 | N9.123 | Cabecera de lista partida, enlaces/placeholder cortados, contraste de pestañas inactivas 3,46 (< 4,5), selector de fecha en inglés | **Hecho en código, ya en `main` y publicado (20-dic, 11:39); pendiente comprobar con `verificacion`** (`62e361852`; el selector de fecha en inglés no se comprobó aparte: sin verificar) |
 | N9.124 | «Todas» tarda ~5,7 s (4G): espera de red de los datos por años (`cargarAnios`), no CPU | **Apuntada, sin hacer** (el esqueleto de `6509d6bab` solo lo disimula) |
 
+**N9.123, resto (20-dic, medido a 412 y 1280 px con datos reales):** la cabecera «Resultados · Ordenar · N discos» ya no se parte (título arriba, orden y cifra en una fila, sin cortes ni desborde en
+es/en). Quedaba el enlace de lugar de origen del artista (`a.a-lugar`), que era `inline-flex` con altura de 44 px y se comportaba como una caja: «from» quedaba solo en una línea
+y el lugar saltaba abajo; ahora es `inline` con relleno vertical (6 px; 12 px en móvil) y el texto parte con normalidad. **Selector de fecha propio: no hecho, a propósito.** El `<input type="date">`
+(`site/index.html`, `#fDesde`/`#fHasta`) muestra el formato del navegador/sistema (en Chrome no lo cambia ni el atributo `lang`); sustituirlo exige un calendario propio accesible
+(teclado, lector de pantalla, 44 px) que toca `index.html`, `06-busqueda-datos.js` (estado y rango) y `08-arranque.js` (eventos), más pruebas de foco y de lector, y deja peor a quien hoy usa el
+selector nativo del móvil (rueda del sistema). No es una corrección sencilla; queda como tarea aparte si se quiere.
+
 «Publicado» = en `main`; a 20-dic `main` está en el PR n.º 149 (`1fdfe71b2`) y **ninguno de los commits de esta tabla está en `main`**: pasan por `publicar-rama.yml` si
 las pruebas y `validar --puerta` cumplen. Las tareas siguen `pendiente` en `data/tareas.yaml`: solo pasan a `hecha` con Pruebas en verde y comprobadas en la web publicada.
 
