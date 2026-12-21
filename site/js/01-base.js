@@ -68,6 +68,16 @@ function alternarSeguir(a) {
 const botonSeguir = (a, id = "") => `<button class="b-seguir"${id ? ` id="${id}"` : ""} data-seguir="${esc(a)}" aria-pressed="${sigue(a)}">${t(sigue(a) ? "artista.siguiendo" : "artista.seguir")}</button>`;
 // D1: la página del artista (todos sus discos, sin límite de fechas)
 let FOCO_NOMBRE = false;
+// N9.471 (D7): los títulos, artistas y citas están en inglés; en la web en español se marcan para que el lector de pantalla los pronuncie bien
+const LE = () => LANG === "en" ? "" : ' lang="en"';
+// N9.471 (D4): al cambiar de sección con los botones de la barra, el foco va al primer encabezado de la pantalla nueva (o al contenido)
+let FOCO_SECCION = false;
+function focoEncabezado() {
+  FOCO_SECCION = false;
+  const m = $("#contenido"), h = $("h1, h2", m) || m;
+  if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
+  h.focus({ preventScroll: true });
+}
 // N9.94 (F7): el cambio de pantalla (sección, artista, «atrás») es un fundido de 140 ms en lugar de un corte; sin navegador compatible, con «menos movimiento» o
 // bajo automatización (donde el repintado asíncrono estorba a las pruebas; una prueba concreta lo activa con window.__VT) se hace al instante, como siempre.
 function conTransicion(fn) {
@@ -91,7 +101,7 @@ let PASOS = 0;                  // pasos propios en el historial (para saber si 
 function nuevoPaso() { history.pushState({ app: ++PASOS }, "", location.pathname + location.search); }
 function irSeccion(s) {
   if ($("#ficha").open) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); }
-  nuevoPaso();
+  nuevoPaso(); FOCO_SECCION = true;
   Object.assign(estado, { artista: "", q: "", milista: s === "mia", tandas: 1, destacados: false });      // N9.116: «Destacados» no viaja de una pestaña a otra
   $("#q").value = "";
   if (s === "mejor") { estado.orden = "mejor"; if (!estado.anio) estado.anio = anioPorDefecto(); }

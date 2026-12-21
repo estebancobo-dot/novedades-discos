@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**787 tareas** · pendientes 462 · en curso 186 · hechas 139
+**787 tareas** · pendientes 461 · en curso 187 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -653,7 +653,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 642 | N9.468 | Estado del arte de UX completo por pantalla: 5 análisis independientes (apps móviles de música gratis y de pago; webs de reseñas y descubrimiento; patrones por pantalla; técnico: frameworks, librerías, rendimiento; accesibilidad y navegación) y un cruce que los reconcilia en una sección nueva de docs/web.md con decisiones y tareas. Sin saltar bloqueos ni captchas. | en_curso | — | **sí** |  | después |
 | 643 | N9.469 | Alarma de tamaño de site/ (avisar al 70 % y fallar al 90 % del tope de 1 GB de Pages) y medir el crecimiento previsto con las ~5.500 portadas pendientes. Origen: N9.468 (docs/web.md, estado del arte de UX). | pendiente | N9.468 | no |  | después |
 | 644 | N9.470 | Pruebas con WebKit de Playwright, axe-core y Lighthouse CI con presupuestos; medir LCP/CLS/INP y contar fetchpriority/preload reales. Origen: N9.468 (docs/web.md, estado del arte de UX). | pendiente | N9.468 | no |  | después |
-| 645 | N9.471 | Accesibilidad rápida: enlace «Saltar al contenido», título y foco por pantalla, anuncio de recuentos en #vivo, lang=en en títulos y citas, frase de privacidad, ayuda en estados vacíos. Origen: N9.468 (docs/web.md, estado del arte de UX). | pendiente | N9.468 | no |  | después |
+| 645 | N9.471 | Accesibilidad rápida: enlace «Saltar al contenido», título y foco por pantalla, anuncio de recuentos en #vivo, lang=en en títulos y citas, frase de privacidad, ayuda en estados vacíos. Origen: N9.468 (docs/web.md, estado del arte de UX). | en_curso | N9.468 | no |  | después |
 | 646 | N9.472 | SEO y compartir: sitemap.xml, robots.txt, canonical y og:image en a/ y d/, JSON-LD MusicAlbum solo con datos visibles. Origen: N9.468 (docs/web.md, estado del arte de UX). | pendiente | N9.468 | no |  | después |
 | 647 | N9.473 | Tema Auto/Claro/Oscuro con interruptor, color-scheme y dos theme-color; letras secundarias a 13 px y controles menores de 24 px. Origen: N9.468 (docs/web.md, estado del arte de UX). | pendiente | N9.468 | no |  | después |
 | 648 | N9.474 | Filtros y navegación: chips combinables que se recuerdan, vista y orden como chips visibles, contador «Mostrando N de M», Géneros visible, cabecera más baja, esqueleto inicial y pantalla de error con Reintentar. Origen: N9.468 (docs/web.md, estado del arte de UX). | pendiente | N9.468 | no |  | después |
@@ -2210,6 +2210,17 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 1. 21-dic: apuntada al saltar el aviso del vigilante durante la carga. Es destructiva: se hace después de la carga y con la lista de lo que se borra a la vista. No se ha tocado nada.
 
+**N9.471** — Accesibilidad rápida: enlace «Saltar al contenido», título y foco por pantalla, anuncio de recuentos en #vivo, lang=en en títulos y citas, frase de privacidad, ayuda en estados vacíos. Origen: N9.468 (docs/web.md, estado del arte de UX).
+
+1. HECHO en código 21-dic (sin push): D1 enlace «Saltar al contenido» (.saltar, primer Tab, visible al enfocar)
+2. HECHO: D4 título de pestaña también con la ficha abierta y foco al encabezado (o a #contenido) tras irSeccion; el título por sección ya existía
+3. HECHO: D5 «N sugerencias» en #vivo; con las sugerencias abiertas no se anuncia el recuento de la lista de detrás; «N discos» ya se anunciaba
+4. HECHO: D7 lang=en en títulos, artistas y frases de reseñas (solo si la web no está en inglés); D11 <cite> en el medio y aria-label «Leer la reseña · Medio»
+5. HECHO: D13 frase de privacidad en el pie (sin afirmar nada legal); D15 «sin resultados» con ayuda (menos filtros u otro periodo) — Mi lista vacía y búsqueda ya traían acción
+6. HECHO: bloque e2e N9.471 en la parte B de tests/e2e/web.mjs y requisitos X280–X285 (fase W27); pasó 7/7 en local con datos reales, solo ese bloque
+7. NO VERIFICADO: la prueba completa A/B/C (corre en GitHub); el foco al encabezado puede perderse si una carga parcial repinta después; lectores de pantalla reales; la frase de privacidad no tiene revisión legal; aviso de «Sin conexión» no tocado; sw.js y hashes ?v= de index.html no regenerados (scraper/web.py)
+8. FALTA: Pruebas en verde en GitHub y comprobar en la web publicada (python -m scraper.verificacion)
+
 
 # Todas las tareas, por grupo
 
@@ -3101,7 +3112,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.468 | Estado del arte de UX completo por pantalla: 5 análisis independientes (apps móviles de música gratis y de pago; webs de reseñas y descubrimiento; patrones por pantalla; técnico: frameworks, librerías, rendimiento; accesibilidad y navegación) y un cruce que los reconcilia en una sección nueva de docs/web.md con decisiones y tareas. Sin saltar bloqueos ni captchas. | docs/web.md | Sección en docs/web.md con fuentes leídas y no leídas marcadas, tabla de decisiones y tareas enlazadas (tests/test_docs.py) | en_curso |
 | N9.469 | Alarma de tamaño de site/ (avisar al 70 % y fallar al 90 % del tope de 1 GB de Pages) y medir el crecimiento previsto con las ~5.500 portadas pendientes. Origen: N9.468 (docs/web.md, estado del arte de UX). | scraper/validar.py | Prueba que falla al superar el 90 % y aviso al 70 % | pendiente |
 | N9.470 | Pruebas con WebKit de Playwright, axe-core y Lighthouse CI con presupuestos; medir LCP/CLS/INP y contar fetchpriority/preload reales. Origen: N9.468 (docs/web.md, estado del arte de UX). | tests/e2e/fluidez.cjs | Informe con medidas y presupuesto en data/presupuesto_rendimiento.yaml | pendiente |
-| N9.471 | Accesibilidad rápida: enlace «Saltar al contenido», título y foco por pantalla, anuncio de recuentos en #vivo, lang=en en títulos y citas, frase de privacidad, ayuda en estados vacíos. Origen: N9.468 (docs/web.md, estado del arte de UX). | site/index.html | Prueba e2e de cada punto | pendiente |
+| N9.471 | Accesibilidad rápida: enlace «Saltar al contenido», título y foco por pantalla, anuncio de recuentos en #vivo, lang=en en títulos y citas, frase de privacidad, ayuda en estados vacíos. Origen: N9.468 (docs/web.md, estado del arte de UX). | site/index.html, site/js/01-base.js, site/js/03-listado.js, site/js/04-vistas.js, site/js/05-artista.js, site/js/06-busqueda-datos.js, site/js/07-ficha.js, site/styles.css, site/i18n/es.json, site/i18n/en.json, tests/e2e/web.mjs, data/requisitos.yaml | Prueba e2e de cada punto | en_curso |
 | N9.472 | SEO y compartir: sitemap.xml, robots.txt, canonical y og:image en a/ y d/, JSON-LD MusicAlbum solo con datos visibles. Origen: N9.468 (docs/web.md, estado del arte de UX). | scraper/web/principal.py | Prueba que comprueba los ficheros y su contenido | pendiente |
 | N9.473 | Tema Auto/Claro/Oscuro con interruptor, color-scheme y dos theme-color; letras secundarias a 13 px y controles menores de 24 px. Origen: N9.468 (docs/web.md, estado del arte de UX). | site/styles.css | Prueba de contraste y tamaño táctil | pendiente |
 | N9.474 | Filtros y navegación: chips combinables que se recuerdan, vista y orden como chips visibles, contador «Mostrando N de M», Géneros visible, cabecera más baja, esqueleto inicial y pantalla de error con Reintentar. Origen: N9.468 (docs/web.md, estado del arte de UX). | site/js/03-listado.js | Prueba e2e por cada requisito de la fase W correspondiente | pendiente |

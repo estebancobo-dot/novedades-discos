@@ -43,6 +43,12 @@ body {
 }
 a { color: var(--acento); }
 button, input { font: inherit; color: inherit; }
+/* N9.471 (D1): «Saltar al contenido»: primer elemento enfocable, visible solo al enfocarlo */
+.saltar { position: absolute; left: 8px; top: -100px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--acento); color: var(--acento-tinta); font-weight: 600; text-decoration: none; }
+.saltar:focus { top: 8px; }
+#contenido:focus { outline: none; }
+.r-cab cite { font-style: normal; }
+.pie-privacidad { margin-top: 8px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* ---------- cabecera ---------- */
