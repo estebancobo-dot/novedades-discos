@@ -36,3 +36,4 @@
 1	zizmor|.github/workflows/volcados.yml|artipacked
 3	zizmor|.github/workflows/volcados.yml|template-injection
 6	zizmor|.github/workflows/volcados.yml|unpinned-uses
+2	zizmor|.github/workflows/portadas.yml|unpinned-uses

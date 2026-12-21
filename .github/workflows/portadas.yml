@@ -1,0 +1,45 @@
+name: Portadas del día
+
+# N9.481: cada día, si quedan portadas que la web pide a sitios ajenos (lentos), lanza «semanal.yml» solo con las fases portadas y web. No recoge discos ni
+# lee fuentes, tiene cola propia (no para ni espera a una carga grande) y publica al terminar. Si no hay nada que copiar, no hace nada.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "19 2 * * *"
+
+permissions:
+  contents: read
+  actions: write               # para lanzar semanal.yml
+
+concurrency:
+  group: portadas-del-dia
+  cancel-in-progress: false
+
+jobs:
+  portadas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Copiar las portadas que falten
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: |
+          curl -sfL "${URL_WEB}data/inicio.json" -o /tmp/inicio.json
+          gh api "repos/$REPO/contents/data/estado_pipeline.json?ref=datos" -H "Accept: application/vnd.github.raw" > /tmp/estado.json
+          hace_falta=$(python -m scraper.portadas_diarias --inicio=/tmp/inicio.json --estado=/tmp/estado.json)
+          echo "¿Hace falta?: $hace_falta"
+          if [ "$hace_falta" = "si" ]; then
+            gh workflow run semanal.yml --repo "$REPO" --ref main -f modo=incremental -f fases=portadas,web
+          fi

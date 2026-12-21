@@ -49,6 +49,12 @@ const PARTES = {
     di('N9.80', p.datos.length > 0 && kb(p) <= MAX.fichaKB && !p.datos.some(r => /\/data\/anio\//.test(r.u)), `abrir una ficha pide ${kb(p)} KB (${p.datos.length} ficheros) y no el año entero`);
     di('N9.76', larga <= MAX.tareaLarga, `abrir una ficha con el procesador ×4 más lento: tarea más larga ${larga} ms`);
     const letra = await letraPequena(p, '#ficha', MAX.letra);
+    // N9.29: de las primeras fichas con reseñas, la primera con datos de escuchas marca una sola canción como la más escuchada
+    const pop = await p.evaluate(async () => { for (const d of DATOS.discos.filter(x => x.n_resenas >= 2).slice(0, 25)) { const r = await fetch(`data/d/${d.id}.json`); if (r.ok && /"r":[1-9]/.test(await r.text())) return d.id; } return null; });
+    if (pop) { await p.evaluate(i => { location.hash = 'disco=' + i; }, pop); await p.waitForSelector('#ficha .c-popular', { timeout: 10000 }).catch(() => {}); }
+    const nPop = await p.locator('#ficha .c-popular').count();
+    di('N9.29', !!pop && nPop === 1, `la ficha marca la canción más escuchada (${pop || 'ningún disco trae el dato'}: ${nPop})`);
+    if (pop) { await p.goBack(); await p.waitForTimeout(500); }
     di('N9.41', !letra.length, `en la ficha no hay letra menor de ${MAX.letra} px ${letra.join(', ')}`);
     const peq = await p.evaluate(m => [...document.querySelectorAll('#ficha button, #ficha a')].filter(e => e.offsetHeight && e.offsetHeight < m && getComputedStyle(e).display !== 'inline').map(e => `${e.className}:${e.offsetHeight}`).slice(0, 5), MAX.control);
     di('controles', !peq.length, `en la ficha no hay botones de menos de ${MAX.control} px ${peq.join(', ')}`);
