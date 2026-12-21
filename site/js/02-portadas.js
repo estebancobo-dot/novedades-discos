@@ -24,8 +24,8 @@ function pedirPortada(im) {
   if (im.dataset.srcset) im.srcset = im.dataset.srcset;
   im.src = im.dataset.src;
   im.dataset.cargando = "1"; DIFERIDAS.delete(im); EN_VUELO.add(im); ponerMarcador(im);
-  const fin = () => { EN_VUELO.delete(im); quitarMarcador(im); };
-  im.addEventListener("load", () => { delete im.dataset.cargando; delete im.dataset.src; delete im.dataset.srcset; fin(); OBSERVADOR_PORTADAS?.unobserve(im); }, { once: true });
+  const fin = () => { EN_VUELO.delete(im); quitarMarcador(im); im.removeAttribute("fetchpriority"); };
+  im.addEventListener("load", () => { im.removeAttribute("fetchpriority"); delete im.dataset.cargando; delete im.dataset.src; delete im.dataset.srcset; fin(); OBSERVADOR_PORTADAS?.unobserve(im); }, { once: true });
   im.addEventListener("error", fin, { once: true });
 }
 function soltarPortada(im) {        // salió de la banda a medio bajar: se cancela (quitar src aborta la petición)

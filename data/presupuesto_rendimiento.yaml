@@ -62,3 +62,10 @@ fluidez_hosts_imagen_max: 0               # peticiones de imagen a un host que n
 imagen_hosts: [cdn-images.dzcdn.net, coverartarchive.org, .bcbits.com, .mzstatic.com]
 fluidez_buscador_ms_max: 200              # buscador con un caso con resultados (artista que existe), con el índice ya cargado: de escribir a ver sugerencias y de Intro a ver el resultado
 fluidez_buscador_resultados_min: 1        # y la búsqueda devuelve al menos una tarjeta
+
+# N9.470 (D1/D2): tests/e2e/vitales.cjs (informativa; móvil 412 px, CPU ×4, servidor local). Presupuestos LAXOS: solo avisan de una regresión grande.
+# Medido 21-dic en local con datos reales: LCP 284-624 ms, CLS 0, INP de abrir la ficha 40-56 ms, 2 portadas con fetchpriority alta (antes 4 imágenes + 2 precargas = 6 elementos «high»).
+vitales_lcp_ms_max: 2500          # LCP «Bueno» de Core Web Vitals
+vitales_cls_milli_max: 100        # CLS × 1000 («Bueno» ≤ 0,1)
+vitales_inp_ms_max: 200           # INP «Bueno» ≤ 200 ms
+vitales_portadas_high_max: 2      # portadas distintas con fetchpriority="high" (imagen o precarga) tras cargar la portada

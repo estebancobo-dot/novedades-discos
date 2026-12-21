@@ -118,10 +118,24 @@ jobs:
       - name: Fluidez de la web (N9.94, F2; presupuesto en data/presupuesto_rendimiento.yaml)
         if: matrix.parte == 'fluidez'
         run: node tests/e2e/fluidez.cjs site --veces 3 --json /tmp/fluidez.json
+      - name: Core Web Vitals, prioridad de imágenes y axe (N9.470; presupuestos laxos en data/presupuesto_rendimiento.yaml)
+        if: matrix.parte == 'fluidez'
+        run: node tests/e2e/vitales.cjs site --json /tmp/vitales.json
+        env:
+          NODE_PATH: ${{ github.workspace }}/node_modules
+      - name: Fluidez con WebKit (informativa, N9.328/N9.470; se salta sola si WebKit no está)
+        if: matrix.parte == 'fluidez'
+        continue-on-error: true
+        run: |
+          npx playwright install --with-deps webkit || true
+          node tests/e2e/fluidez.cjs site --motor webkit --veces 1 --json /tmp/fluidez_webkit.json
       - name: Fluidez (medidas)
         if: matrix.parte == 'fluidez' && always()
         uses: actions/upload-artifact@v4
         with:
           name: fluidez
-          path: /tmp/fluidez.json
+          path: |
+            /tmp/fluidez.json
+            /tmp/fluidez_webkit.json
+            /tmp/vitales.json
           if-no-files-found: ignore

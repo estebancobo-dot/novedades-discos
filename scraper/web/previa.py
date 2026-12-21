@@ -92,7 +92,8 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
         if d.get("portada"):
             juego = srcset_portada(d["portada"])
             srcset = f' srcset="{escape(juego)}" sizes="{TAMANOS_TARJETA}"' if juego else ""
-            carga = ' loading="eager" fetchpriority="high"' if i < 4 else ' loading="lazy"'
+            # N9.470 (D1): solo la primera portada lleva prioridad alta (la del LCP); las otras tres de la primera fila, «eager» sin prioridad
+            carga = (' loading="eager" fetchpriority="high"' if i == 0 else ' loading="eager"') if i < 4 else ' loading="lazy"'
             img = f'<img src="{escape(d["portada"])}"{srcset} alt=""{carga} decoding="async" data-previa="1">'
         nota = ""
         if d.get("nota") is not None:
@@ -129,11 +130,13 @@ def _precargar_portadas(base: str, discos: list[dict], hoy: str, n: int = 2) -> 
     esta.sort(key=_orden_semana)
     primeras = [d["portada"] for d in esta if d.get("portada")][:n]
 
-    def enlace(u: str) -> str:
+    def enlace(u: str, alta: bool = True) -> str:
         juego = srcset_portada(u)
         srcset = f' imagesrcset="{escape(juego)}" imagesizes="{TAMANOS_TARJETA}"' if juego else ""
-        return f'<link rel="preload" as="image" href="{escape(u)}"{srcset} fetchpriority="high">'
-    enlaces = "".join(enlace(u) for u in primeras)
+        prio = ' fetchpriority="high"' if alta else ""
+        return f'<link rel="preload" as="image" href="{escape(u)}"{srcset}{prio}>'
+    # N9.470 (D1): solo la primera precarga lleva fetchpriority="high" (con la <img> de la previa y el JSON de datos: 3 «high» en el DOM, no 7)
+    enlaces = "".join(enlace(u, i == 0) for i, u in enumerate(primeras))
     with open(p, encoding="utf-8") as f:
         html = f.read()
     nuevo = re.sub(r"<!-- precarga:inicio -->.*?<!-- precarga:fin -->",
