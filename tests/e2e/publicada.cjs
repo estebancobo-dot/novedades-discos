@@ -1,0 +1,136 @@
+// N9.480: medidas de la web PUBLICADA en un móvil (390×844), con los datos y la red de verdad: lo que Pruebas mide en local puede no cumplirse una vez
+// publicado. Lo ejecuta publicar.yml después de cada publicación.  node tests/e2e/publicada.cjs <url>   (sale con 1 si algo no cumple; ≈45 s)
+const { chromium } = require('playwright');
+const U = (process.argv[2] || 'https://estebancobo-dot.github.io/novedades-discos/').replace(/\/?$/, '/');
+let fallos = 0;
+const di = (id, ok, t) => { if (!ok) fallos++; console.log(`${ok ? '✓' : '✗'} ${id}: ${t}`); };
+const MAX = { cls: 0.01, lcpRecarga: 600, primerScrollKB: 100, fichaKB: 150, tareaLarga: 200, artistaKB: 260, hover: 150, loMejorKB: 40, letra: 13, control: 24 };
+
+// sin service worker salvo en la recarga: con él las respuestas salen de su caché con tamaño 0 y los topes de KB no medirían nada
+async function abrir(b, movil = true, sw = false) {
+  const c = await b.newContext({ serviceWorkers: sw ? 'allow' : 'block', ...(movil ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'es-ES' } : { viewport: { width: 1280, height: 900 }, locale: 'es-ES' }) });
+  await c.addInitScript(() => {
+    window.__cls = 0; window.__lt = []; window.__lcp = 0;
+    const mira = (type, f) => new PerformanceObserver(l => l.getEntries().forEach(f)).observe({ type, buffered: true });
+    mira('layout-shift', e => { if (!e.hadRecentInput) window.__cls += e.value; });
+    mira('longtask', e => window.__lt.push(Math.round(e.duration)));
+    mira('largest-contentful-paint', e => { window.__lcp = Math.round(e.startTime); });
+    navigator.share = d => { window.__compartido = d; return Promise.resolve(); };
+  });
+  const p = await c.newPage(); p.datos = []; p.mal = []; p.js = [];
+  p.on('pageerror', e => p.js.push(e.message));
+  p.on('response', r => { if (r.url().startsWith(U) && r.status() >= 400) p.mal.push(`${r.status()} ${r.url().slice(U.length)}`); });
+  p.on('requestfinished', async r => { try { if (r.resourceType() !== 'image') p.datos.push({ u: r.url(), b: Math.max(0, (await r.sizes()).responseBodySize) }); } catch (e) { /* cerrada */ } });
+  return p;
+}
+const kb = p => Math.round(p.datos.reduce((a, r) => a + r.b, 0) / 1024);
+const lista = async (p, q = '') => {
+  await p.goto(U + q, { waitUntil: 'load', timeout: 45000 });
+  await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && document.querySelector('.tarjeta'), null, { timeout: 25000 });
+  await p.waitForTimeout(2500);
+};
+const letraPequena = (p, raiz, min) => p.evaluate(([raiz, min]) => [...new Set([...document.querySelectorAll(raiz + ' *')].filter(e => e.offsetHeight && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())
+  && parseFloat(getComputedStyle(e).fontSize) < min).map(e => e.className || e.tagName))].slice(0, 6), [raiz, min]);
+
+const PARTES = {
+  async inicio(b) {
+    const p = await abrir(b); await lista(p);
+    const cls = await p.evaluate(() => +window.__cls.toFixed(4));
+    di('N9.73', cls <= MAX.cls, `la carga no da saltos (CLS ${cls})`);
+    di('N9.103-6.6', !p.datos.some(r => r.u.endsWith('/data/discos.json')), 'no se pide el índice entero (discos.json)');
+    p.datos.length = 0;
+    for (let k = 0; k < 3; k++) { await p.evaluate(() => scrollBy(0, innerHeight * 2)); await p.waitForTimeout(400); }
+    di('N9.75', kb(p) <= MAX.primerScrollKB, `el primer scroll pide ${kb(p)} KB de datos`);
+    await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(500);
+    const cdp = await p.context().newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });      // un móvil modesto
+    p.datos.length = 0; await p.evaluate(() => { window.__lt.length = 0; document.querySelector('.tarjeta').click(); });
+    await p.waitForFunction(() => document.querySelector('#ficha')?.open, null, { timeout: 10000 }); await p.waitForTimeout(3000);
+    const larga = await p.evaluate(() => Math.max(0, ...window.__lt)); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    di('N9.80', p.datos.length > 0 && kb(p) <= MAX.fichaKB && !p.datos.some(r => /\/data\/anio\//.test(r.u)), `abrir una ficha pide ${kb(p)} KB (${p.datos.length} ficheros) y no el año entero`);
+    di('N9.76', larga <= MAX.tareaLarga, `abrir una ficha con el procesador ×4 más lento: tarea más larga ${larga} ms`);
+    const letra = await letraPequena(p, '#ficha', MAX.letra);
+    di('N9.41', !letra.length, `en la ficha no hay letra menor de ${MAX.letra} px ${letra.join(', ')}`);
+    const peq = await p.evaluate(m => [...document.querySelectorAll('#ficha button, #ficha a')].filter(e => e.offsetHeight && e.offsetHeight < m && getComputedStyle(e).display !== 'inline').map(e => `${e.className}:${e.offsetHeight}`).slice(0, 5), MAX.control);
+    di('controles', !peq.length, `en la ficha no hay botones de menos de ${MAX.control} px ${peq.join(', ')}`);
+    await p.goBack(); await p.waitForTimeout(500);
+    await p.evaluate(() => scrollTo(0, 1500)); await p.waitForTimeout(1000);
+    const antes = await p.evaluate(() => scrollY); p.datos.length = 0;
+    await p.evaluate(() => [...document.querySelectorAll('nav button, nav a')].find(x => /Lo mejor/.test(x.textContent)).click()); await p.waitForTimeout(2500);
+    di('N9.102-4.9', kb(p) <= MAX.loMejorKB, `«Lo mejor» pide ${kb(p)} KB`);
+    await p.goBack(); await p.waitForTimeout(1500);
+    const ahora = await p.evaluate(() => scrollY);
+    di('N9.102-4.3', antes > 0 && Math.abs(ahora - antes) < 60, `al volver, la lista sigue donde estaba (${antes} → ${ahora})`);
+    di('N9.467', !p.mal.length, `ninguna petición propia falla ${p.mal.slice(0, 4).join(', ')}`);
+    di('errores', !p.js.length, `sin errores de JavaScript ${p.js.slice(0, 3).join(' | ')}`);
+    await p.context().close();
+  },
+  async recarga(b) {
+    const p = await abrir(b, true, true); await lista(p); await p.waitForTimeout(3000);
+    await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(2000);
+    const m = await p.evaluate(() => ({ lcp: window.__lcp, cls: +window.__cls.toFixed(4) }));
+    di('N9.74', m.lcp <= MAX.lcpRecarga && m.cls <= MAX.cls, `la recarga pinta en ${m.lcp} ms y sin saltos (${m.cls})`);
+    await p.context().close();
+  },
+  async filtros(b) {
+    const p = await abrir(b); await lista(p);
+    const medio = await p.evaluate(() => (DATOS.medios || [])[0]);
+    // como lo hace la persona: elegirlo en la lista del panel, con el procesador frenado (móvil modesto)
+    await p.evaluate(() => [...document.querySelectorAll('button')].find(x => /^Filtros/.test(x.textContent.trim())).click()); await p.waitForTimeout(800);
+    const cdp = await p.context().newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    const larga = await p.evaluate(async id => { window.__lt.length = 0; const s = document.querySelector('#fMedio'); s.value = id; s.dispatchEvent(new Event('change', { bubbles: true })); await new Promise(r => setTimeout(r, 2500)); return Math.max(0, ...window.__lt); }, medio?.id);
+    const m = await p.evaluate(() => ({ n: document.querySelectorAll('.tarjeta').length, t: [...document.querySelectorAll('button')].map(x => x.textContent.trim()).find(x => /^Filtros/.test(x)) || '' }));
+    di('N9.62', !!medio && m.n > 0 && p.url().includes('medio=' + medio.id), `filtrar por el medio que reseñó (${medio?.n}) da ${m.n} tarjetas`);
+    di('N9.98', /\d/.test(m.t), `el botón de filtros lleva la cuenta («${m.t}»)`);
+    di('N9.76 (filtro)', larga <= MAX.tareaLarga, `cambiar un filtro con el procesador ×4 más lento: tarea más larga ${larga} ms`);
+    await p.context().close();
+  },
+  async artista(b) {
+    // el artista con más discos de los que tienen discografía larga, foto y Deezer: sale de los datos publicados
+    const p = await abrir(b); const ind = await (await p.request.get(U + 'data/artistas/indice.json')).json();
+    let ficha = null;
+    for (const x of [{ k: 'pretenders' }, ...ind.sort((a, c) => c.d - a.d).slice(0, 25)]) {
+      const r = await p.request.get(`${U}data/artistas/${x.k}.json`); if (!r.ok()) continue;
+      const f = await r.json(), a = f.artistas.length === 1 && f.artistas[0];
+      if (a && a.dz && (a.discografia || []).length > 12) { ficha = { ...f, k: x.k }; break; }
+    }
+    if (!ficha) { di('artista', false, 'ningún artista publicado tiene foto y discografía larga'); return p.context().close(); }
+    p.datos.length = 0; await p.goto(`${U}?artista=${encodeURIComponent(ficha.nombre)}`); await p.waitForSelector('#aCompartir', { timeout: 25000 }); await p.waitForTimeout(3500);
+    const m = await p.evaluate(() => { const q = s => document.querySelector(s); return { foto: q('.a-foto img')?.naturalWidth || 0, error: !!q('.avisar-error'), fans: !!q('.a-fans'), escuchar: !!q('#aEscuchar'), buscar: !!q('[data-disco-q]'),
+      discos: document.querySelectorAll('.discografia li').length, desborde: document.documentElement.scrollWidth - innerWidth }; });
+    di('N9.33', m.error, `${ficha.nombre}: botón de avisar de un error`);
+    di('N9.35/36/37/39', m.foto > 0 && m.fans && m.escuchar && m.buscar && m.discos > 0, `${ficha.nombre}: ${JSON.stringify(m)}`);
+    di('N9.82-B1', kb(p) <= MAX.artistaKB, `abrir un artista pide ${kb(p)} KB de datos y código`);
+    const letra = await letraPequena(p, 'main', MAX.letra);
+    di('N9.42', !letra.length && m.desborde <= 0, `en el artista no hay letra menor de ${MAX.letra} px ni desborde ${letra.join(', ')}`);
+    await p.evaluate(() => document.querySelector('#aCompartir').click()); await p.waitForTimeout(400);
+    const url = await p.evaluate(() => window.__compartido?.url || '');
+    di('N9.97', url.endsWith(`/a/${ficha.k}.html`) && (await p.request.get(url)).ok(), `«Compartir» da la página propia del artista (${url})`);
+    p.datos.length = 0; await p.goto(`${U}?artista=Zzzz%20Nadie%20Existe`); await p.waitForSelector('[data-seccion="artista-no-encontrado"]', { timeout: 25000 });
+    di('N9.96', kb(p) <= MAX.artistaKB, `un artista que no existe pide ${kb(p)} KB`);
+    // N9.478: nadie con identificador de MusicBrainz sale como desconocido
+    const pend = []; for (const x of ind.slice(0, 40)) { const r = await p.request.get(`${U}data/artistas/${x.k}.json`); if (r.ok() && (await r.json()).artistas.some(a => a.pendiente)) { pend.push(x.n); break; } }
+    if (pend.length) { await p.goto(`${U}?artista=${encodeURIComponent(pend[0])}`); await p.waitForSelector('#aCompartir'); await p.waitForTimeout(2500);
+      di('N9.478', await p.evaluate(() => !document.querySelector('.a-sin-mb') && !!document.querySelector('[data-seccion=a-sin-disc]')), `«${pend[0]}», sin ficha recogida: el aviso es cierto`); }
+    await p.context().close();
+  },
+  async escritorio(b) {
+    const p = await abrir(b, false); await lista(p); await p.locator('.tarjeta').nth(3).hover(); await p.waitForTimeout(1000);
+    const ms = await p.evaluate(() => new Promise(r => { const t0 = performance.now(); document.querySelectorAll('.tarjeta')[3].click();
+      const f = () => document.querySelector('#ficha')?.open && document.querySelector('#ficha .f-titulo') ? r(Math.round(performance.now() - t0)) : requestAnimationFrame(f); f(); }));
+    di('N9.77', ms <= MAX.hover, `la ficha se abre en ${ms} ms tras acercar el ratón`);
+    await p.context().close();
+  },
+  async paginas(b) {
+    const p = await abrir(b);
+    const mapa = await (await p.request.get(U + 'sitemap.xml')).text(), locs = mapa.match(/<loc>[^<]+/g) || [];
+    const d = locs.find(x => x.includes('/d/'))?.slice(5), h = d ? await (await p.request.get(d)).text() : '';
+    const im = /property="og:image" content="([^"]+)"/.exec(h);
+    di('N9.103-6.1/6.7', locs.length > 1000 && /<h1>/.test(h) && /rel="canonical" href="https:/.test(h) && (!im || im[1].startsWith('https://')), `${locs.length} páginas en el mapa del sitio; las de disco, con título, dirección propia e imagen completa`);
+    await p.context().close();
+  },
+};
+(async () => {
+  const b = await chromium.launch({ proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined });
+  await Promise.all(Object.entries(PARTES).map(([k, f]) => f(b).catch(e => di(k, false, 'no se pudo medir: ' + e.message.split('\n')[0]))));
+  await b.close(); console.log(fallos ? `${fallos} no cumplen` : 'Todo cumple en la web publicada'); process.exit(fallos ? 1 : 0);
+})();
