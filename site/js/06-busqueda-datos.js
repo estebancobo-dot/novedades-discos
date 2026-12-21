@@ -133,6 +133,7 @@ function sugerir(texto) {
   }
   ul.innerHTML = arts.map(([a, n], i) => `<li role="option" id="sug${i}" aria-selected="false" data-artista="${esc(a)}"><span class="s-tipo">${t("sug.artista")}</span><span class="s-nombre">${esc(a)}</span><small>${t("discos.n", { n })}</small></li>`).join("")
     + discos.map((d, i) => `<li role="option" id="sug${arts.length + i}" aria-selected="false" data-id="${esc(d.id)}"><span class="s-tipo">${t("sug.disco")}</span><span class="s-nombre">${esc(d.titulo)}</span><small>${esc(d.artista)}</small></li>`).join("");
+  anunciar(t("sug.n", { n: arts.length + discos.length }));      // N9.471 (D5)
   ul.hidden = false; $("#q").setAttribute("aria-expanded", "true"); $("#q").removeAttribute("aria-activedescendant");
 }
 // Parecido entre dos textos (coeficiente de Dice con pares de letras): aguanta erratas y letras de más o de menos
@@ -155,6 +156,7 @@ function parecidosA(q, maximo = 6, minimo = 0.6) {
   return res.sort((x, y) => y.p - x.p).slice(0, maximo);
 }
 function cerrarSugerencias() {
+  ULTIMO_AVISO = "";      // N9.471: la próxima lista de sugerencias vuelve a anunciarse aunque tenga el mismo número
   $("#sugerencias").hidden = true; $("#q").setAttribute("aria-expanded", "false"); $("#q").removeAttribute("aria-activedescendant");
 }
 let TEMP_Q = null;           // la búsqueda se lanza 200 ms después de dejar de escribir

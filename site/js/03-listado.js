@@ -45,8 +45,8 @@ function tarjeta(d) {
   return `<button class="tarjeta" data-id="${esc(d.id)}"${d.nota != null ? ` data-nota="${d.nota}"` : ""}${d.portada ? " data-portada" : ""}>
     <div class="t-img"><div class="portada">${portadaHTML(d, false, VISTA === "lista" ? TAMANOS_LISTA : TAMANOS)}</div>${cajaNota(d)}${marcaTipo(d)}${d.destacado ? `<span class="t-dest" role="img" aria-label="${esc(t("tarjeta.destacado"))}" title="${esc(t("tarjeta.destacado"))}">★<span class="txt"> ${t("tarjeta.destacado")}</span></span>` : ""}
       ${MI_LISTA[d.id] ? `<span class="lista-badge" role="img" title="${t("lista.en_mi_lista")}" aria-label="${t("lista.en_mi_lista")}"></span>` : ""}</div>
-    <div class="t-texto"><div class="t-titulo">${esc(d.titulo)}</div>
-    <div class="t-artista">${esc(d.artista)}</div>
+    <div class="t-texto"><div class="t-titulo"${LE()}>${esc(d.titulo)}</div>
+    <div class="t-artista"${LE()}>${esc(d.artista)}</div>
     <div class="t-meta">${puntosInteres(d)}${fechaCorta(d.fecha)}${resenas}</div>${estilo ? `<div class="t-estilo">${esc(estilo)}</div>` : ""}${VISTA === "lista" ? extraLista(d) : ""}</div>
   </button>`;
 }
@@ -54,7 +54,7 @@ function tarjeta(d) {
 // N9.101: la vista de lista tiene sitio de sobra: sello y país (AllMusic) y la frase de la mejor reseña con su medio (AllMusic, AOTY)
 function extraLista(d) {
   const donde = [d.sello, d.pais && nombrePais(d.pais)].filter(Boolean).join(" · "), c = d.cita, frase = c?.f ? c.f.replace(SOLO_IMPRESA, "").trim() : "";
-  return (donde ? `<div class="t-sello">${esc(donde)}</div>` : "") + (frase ? `<div class="t-cita"><q>${esc(frase)}</q> <span class="t-cita-medio">${esc(c.m || "")}${c.n != null ? ` · ${nota1(c.n)}` : ""}</span></div>` : "");
+  return (donde ? `<div class="t-sello">${esc(donde)}</div>` : "") + (frase ? `<div class="t-cita"><q${LE()}>${esc(frase)}</q> <span class="t-cita-medio">${esc(c.m || "")}${c.n != null ? ` · ${nota1(c.n)}` : ""}</span></div>` : "");
 }
 // B6: marca cuando no es un disco de estudio (en directo, recopilatorio…), como New Music Tracker
 function marcaTipo(d) {
@@ -72,7 +72,7 @@ function puntosInteres(d) {
 function filaCita(d) {
   const c = d.cita;
   return `<li><button class="abre-ficha seguir" data-id="${esc(d.id)}"><div class="portada">${portadaHTML(d, false, "88px")}</div>
-    <span class="s-texto"><b class="s-titulo">${esc(d.titulo)}</b> <span class="s-artista">${esc(d.artista)}</span>
+    <span class="s-texto"><b class="s-titulo"${LE()}>${esc(d.titulo)}</b> <span class="s-artista"${LE()}>${esc(d.artista)}</span>
     <q class="frase">${esc(c.f)}</q>
     <span class="s-medio">${c.n != null ? `<span class="nota-caja ${claseNota(c.n)}">${nota1(c.n)}</span>` : ""}<span class="medio">${esc(c.m)}</span></span></span></button></li>`;
 }
@@ -188,21 +188,21 @@ function pintarGeneros() {
 
 function pintar() {
   const k = claveVista(), f = familiaVista();
-  if (restaurarVista(k)) { TURNO_PINTADO++; return; }
+  if (restaurarVista(k)) { TURNO_PINTADO++; if (FOCO_SECCION) focoEncabezado(); return; }
   VISTAS.pendiente = k; VISTAS.familia = f; VISTAS.espera = false; VISTAS.parcial = false;
-  pintarVista(); VISTAS.yPrevio = null;
+  pintarVista(); VISTAS.yPrevio = null; if (FOCO_SECCION) focoEncabezado();      // N9.471 (D4)
   VISTAS.actual = { k, f, ver: VISTAS.ver, ok: !VISTAS.espera && !VISTAS.parcial, tandas: estado.tandas, dep: depVista(), seq: VISTAS.seq };
 }
 function pintarVista() {
   TURNO_PINTADO++;
-  PRIORITARIAS = 4;
+  PRIORITARIAS = 4; ALTAS = 0;
   if (estado.generos) return pintarGeneros();
   const lista = DATOS.discos.filter(d => pasa(d)); VISTAS.seq = VISTAS.nuevos.length;
   const main = $("#contenido");
   main.classList.toggle("lista", VISTA === "lista");
   main.classList.toggle("tabla", VISTA === "tabla");
   main.classList.toggle("pagina-artista", !!estado.artista); document.documentElement.classList.remove("carga-artista");   // N9.88: desde aquí lo mantiene la clase de main
-  anunciar(t("discos.n", { n: lista.length }));
+  if ($("#sugerencias").hidden) anunciar(t("discos.n", { n: lista.length }));      // N9.471 (D5): con las sugerencias abiertas se anuncian ellas, no el recuento de la lista de detrás
   const info = estado.orden === "mejor" ? DATOS.mejores?.[estado.anio] : null;
   if (!lista.length && estado.artista) {        // N9.88 (A3): un artista que no existe no es «filtros sin resultados»
     main.innerHTML = `<div class="estado vacio-caja" data-seccion="artista-no-encontrado"><h1 class="a-nombre" tabindex="-1">${esc(estado.artista)}</h1>

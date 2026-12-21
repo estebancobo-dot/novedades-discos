@@ -2079,3 +2079,36 @@ Diferencias reales halladas (no corregidas; están fijadas en el JSON como `js_d
 - Redondeo: Python redondea el empate al par (`round(7.25,1)=7.2`) y JS lo sube (`7.3`); sin efecto hoy porque la nota ya llega con un decimal.
 - `notaDe` solo entiende «N/M»: no «85%» ni letras («B+»), no comprueba la escala («9/9», «11/10» dan 10 y 11 en vez de nada) y en dobles («1.5/5 4.0/5») toma la primera (3) en vez de la media (5.5).
 - Nota ponderada: el JS pondera la nota ya redondeada a 1 decimal (`d.nota`), Python las notas sueltas: hueco ≤ 0,04 (la prueba admite 0,05).
+
+## Estado del arte de UX completo (N9.468, 21-dic-2026): cruce de cinco análisis
+
+Cinco análisis independientes (informes completos, con fuente y marca de fiabilidad en cada dato, en `docs/referencias/ux/`): `apps.md` (apps de música gratis y de pago), `webs.md` (webs de reseñas y descubrimiento), `patrones-por-pantalla.md` (12 pantallas frente a NN/g, W3C, web.dev), `tecnico.md` (frameworks, librerías, imágenes, pruebas) y `accesibilidad.md` (WCAG 2.2, navegación, SEO, idioma).
+
+**Fiabilidad (dicho claro):** es un estudio de segunda mano; nadie abrió las apps ni midió tipografías o colores de otras webs (la herramienta no ejecuta navegador). No se saltó ningún bloqueo: no leídos por 403/402/captcha — Discogs, NME, Everynoise, Metal Archives, Sputnikmusic, Bandsintown, Last.fm, MusicBrainz (pantalla «Verifying your browser»), Pitchfork y Genius (herramienta); Material 3 y Apple HIG cargan con JavaScript y no se leyeron. «Cómo está hoy» sale de leer el código, no de ejecutar la web. Las estimaciones de esfuerzo son nuestras, sin medir.
+
+**Lo que coincide en varios informes (más confianza):**
+| Decisión | Apareció en | Estado |
+|---|---|---|
+| Filtros en chips combinables que se recuerdan; vista y orden como chips visibles, fuera de la hoja | apps, webs, patrones | propuesta |
+| Contador «Mostrando N de M» y anunciar el recuento por `#vivo` | webs, patrones, accesibilidad | propuesta |
+| Interruptor de tema Auto/Claro/Oscuro (el CSS `[data-theme]` ya existe, ningún JS lo activa) | webs, accesibilidad | propuesta |
+| «Mi música» con Pendiente/Escuchado, fijados y pista de estado vacío | apps, patrones | propuesta |
+| Filtro «solo con reseña» y notas de varias críticas | apps, webs | depende de datos (comprobar) |
+| Cabecera más baja y Géneros como destino visible | patrones, accesibilidad | propuesta |
+| Esqueleto desde el primer pintado y pantalla de error con «Reintentar» | patrones | propuesta (error sin comprobar) |
+| Enlace «Saltar al contenido», título de página por pantalla, `lang="en"` en títulos y citas | accesibilidad | propuesta |
+| `sitemap.xml`, `robots.txt`, `canonical`/`og:image` en artista y disco | accesibilidad | propuesta |
+
+**Hallazgos nuevos que cambian prioridades:**
+1. **Tamaño publicado:** `site/` pesa 422 MB y 75.639 ficheros (≈42 % del tope de 1 GB de GitHub Pages) y **no hay alarma**; crecerá cuando la fase `portadas` copie las ~5.500 portadas pendientes. Alarma al 70 % y fallo al 90 %. Cloudflare Pages gratis queda descartado (tope 20.000 ficheros, dato de buscador).
+2. **Pruebas solo con Chromium** aunque el usuario usa iPhone: probar con WebKit de Playwright (no es Safari exacto); añadir axe-core y Lighthouse CI (gratis, sin usar).
+3. **Carga:** medir LCP/CLS/INP en campo antes de tocar más; revisar el número real de `fetchpriority="high"` y los `preload` de imagen (hoy 5 y 2 en `index.html`).
+4. **Framework: se mantiene JS puro** (sin evidencia nueva); criterios para reabrir y, si hiciera falta, Preact+htm. Buscador propio se mantiene.
+
+**Descartado con motivo:** cuentas, feed social, reseñas de usuarios, marketplace/compra, escáner de código, «similares por sonido», muro de pago propio, mapa tipo Everynoise, panel lateral de filtros en móvil, depender de una API de terceros para novedades, Speculation Rules y `scheduler.yield()` como vía principal (no funcionan en Safari, dato de buscador), ThumbHash, virtualización completa.
+
+**Ventaja nuestra (sin comprobar de forma directa):** el `.ics` por álbum no consta en Songkick ni Bandsintown.
+
+**Sin decidir, pendientes de comprobar:** soporte de `@layer`, cabeceras personalizadas en GitHub Pages, condiciones de Deezer para copiar portadas, tamaños reales de librerías (los blogs se contradicen), marco legal EAA/WCAG 2.1 vs 2.2, y la frase de privacidad y las citas de reseñas (sin revisión legal).
+
+Las tareas que salen de este cruce se apuntan como N9.469–N9.474 en `data/tareas.yaml` (agrupadas por tema; ninguna está hecha).

@@ -797,7 +797,7 @@ def tamano_ficheros(c):
 # ---- N9.308 / N9.309 (bloque propio): tamaño del sitio publicado e identificadores únicos
 @comprobacion
 def tamano_sitio(c):
-    """N9.308: GitHub Pages admite un sitio publicado de hasta 1 GB. Mide `site/` y avisa al 85 %, falla al 95 % (umbrales en `validacion.tamano_sitio`)."""
+    """N9.308: GitHub Pages admite un sitio publicado de hasta 1 GB. Mide `site/` y avisa al 70 %, falla al 90 % (umbrales en `validacion.tamano_sitio`)."""
     u = {"limite_mib": 1024, "aviso_pct": 85, "fallo_pct": 95, **(c.umb.get("tamano_sitio") or {})}
     total = 0
     for dirpath, dirs, ficheros in os.walk(ruta("site")):
