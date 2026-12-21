@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**779 tareas** · pendientes 457 · en curso 183 · hechas 139
+**779 tareas** · pendientes 456 · en curso 184 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -355,7 +355,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 344 | N9.102-4.4 | primera.json incrustado en el HTML (24 discos, 6 campos). | en_curso | — | **sí** |  | después |
 | 345 | N9.102-4.5 | Ficha por disco (d/<id>.json) y reutilizar la portada de la tarjeta. | en_curso | — | **sí** |  | después |
 | 346 | N9.102-4.6 | Partir app.js en módulos ES con import() por pantalla. | pendiente | — | **sí** |  | después |
-| 347 | N9.102-4.7 | Ventana de tarjetas del listado (quita las lejanas, huecos de altura conocida). | pendiente | — | **sí** |  | después |
+| 347 | N9.102-4.7 | Ventana de tarjetas del listado (quita las lejanas, huecos de altura conocida). | en_curso | — | **sí** |  | después |
 | 348 | N9.102-4.8 | Artista con portada y nota por álbum, orden por año y «mejor valorado». | pendiente | — | **sí** |  | después |
 | 349 | N9.102-4.9 | Índice anual en columnas y Lo mejor paginado; buscar.json mínimo bajo demanda. | en_curso | — | **sí** |  | después |
 | 350 | N9.102-4.10 | CSS por pantalla y borrado de lo que la cobertura confirme muerto. | pendiente | — | **sí** |  | después |
@@ -1781,6 +1781,11 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 
 1. Revisado 21-dic: ya implementado (VISTAS en site/js/01-base.js y 02-portadas.js; X270 en web.mjs y tests/e2e/vistas_hermanas.cjs). Falta ver Pruebas en verde en GitHub y comprobarlo en la web publicada.
 
+**N9.102-4.7** — Ventana de tarjetas del listado (quita las lejanas, huecos de altura conocida).
+
+1. 21-dic: la ventana ya estaba en site/js/02-portadas.js (467c5fbbc). Medido con fluidez.cjs sobre datos reales: 1.438 elementos tras 3 scrolls (sin ventana 2.214), alto de página ±9 px, foco de teclado y Tab seguidos y Atrás a la misma posición (4000 → 4000). Hecho: se exige ya el tope 1.500 (quitado fluidez_nodos_3_scrolls_hoy). Falta: Pruebas en verde en GitHub y comprobar en la web publicada.
+2. 21-dic (decisión mía): NO se ha quitado el tope laxo `fluidez_nodos_3_scrolls_hoy: 4000` de data/presupuesto_rendimiento.yaml: el margen medido es del 4 % (1.438 de 1.500) y `fluidez_destellos_max` falla hoy (1 destello) también sin la ventana; primero medir en GitHub con datos reales.
+
 **N9.300** — Los candidatos no se borran de `datos` (ramas.sincronizar los quitaba: data/candidatos/*.jsonl.gz no está en publicacion.datos_de_la_rama) y `recoger --incremental` sin candidatos FALLA con aviso en vez de convertirse en silencio en una carga completa (recoger.py:228).
 
 1. 21-dic: hecho en código (patrón data/candidatos/* y incremental exige candidatos); falta Pruebas verdes y comprobarlo en una carga real; la primera carga debe lanzarse con modo completa.
@@ -2790,7 +2795,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.102-4.4 | primera.json incrustado en el HTML (24 discos, 6 campos). | scraper/web/, site/index.html, site/js/ | Primera pantalla completa sin JS y ≤ 150 KB hasta ella. | en_curso |
 | N9.102-4.5 | Ficha por disco (d/<id>.json) y reutilizar la portada de la tarjeta. | scraper/web/, site/js/ | Abrir ficha = 1 petición JSON ≤ 6 KB y 0 portadas nuevas. | en_curso |
 | N9.102-4.6 | Partir app.js en módulos ES con import() por pantalla. | site/js/, site/sw.js | JS inicial ≤ umbral fijado en la tarea 1. | pendiente |
-| N9.102-4.7 | Ventana de tarjetas del listado (quita las lejanas, huecos de altura conocida). | site/js/, site/styles.css | ≤ 1.500 nodos tras 3 scrolls; sin saltos de scroll. | pendiente |
+| N9.102-4.7 | Ventana de tarjetas del listado (quita las lejanas, huecos de altura conocida). | site/js/, site/styles.css | ≤ 1.500 nodos tras 3 scrolls; sin saltos de scroll. | en_curso |
 | N9.102-4.8 | Artista con portada y nota por álbum, orden por año y «mejor valorado». | site/js/, site/styles.css, scraper/web/ | ?artista= ≤ 80 KB y las 12 primeras filas con portada visible. | pendiente |
 | N9.102-4.9 | Índice anual en columnas y Lo mejor paginado; buscar.json mínimo bajo demanda. | scraper/web/, site/js/ | Lo mejor ≤ 40 KB y ≤ 50 imágenes; buscador sin bajar el índice grande. | en_curso |
 | N9.102-4.10 | CSS por pantalla y borrado de lo que la cobertura confirme muerto. | site/styles.css, site/index.html | Cobertura en 3 anchos; tamaño máximo de CSS como prueba. | pendiente |
