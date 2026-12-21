@@ -5465,3 +5465,36 @@ Conclusión: el motivo escrito es **desafío anti-bots de Cloudflare**, no `robo
 ## N9.106-B11 Contrato ODCS (comprobado el 20-dic-2026)
 
 El bloque `odcs:` de `data/contratos.yaml` (esquema de `disco`, `candidato` y `descartado`; `quality`: filas > 0 y sin duplicados; `slaProperties`: carga semanal y 36 h de latencia máxima) y su lectura (`almacen.validar_contrato_odcs`, `almacen.verificar_esquema`) ya existían desde el commit del almacén N9.106. Sin dependencia nueva. Se añadió `tests/test_contratos_odcs.py`: comprueba las tres partes ODCS y que lo anterior (`fases`, `claves`, `metricas`, `limites`) se sigue leyendo igual.
+
+## N9.135 Plan de cierre de la carga de datos (21-dic-2026)
+
+Resultado de 15 análisis en paralelo (7 internos de código, docs, tareas y workflows; 8 de estado del arte con búsqueda en internet). Los informes completos, con fichero:línea, fuentes y fechas, están en `docs/estado-del-arte/carga-datos-2026-12-21/` (`01`–`07` internos, `ea-01`–`ea-08` estado del arte). Las cifras marcadas «estimado» no están medidas.
+
+### Por qué la carga no acaba (causas comprobadas)
+1. **Los 7 ficheros de `artistas` no se suben a `datos` en una parada por tiempo** (`punto_control.py` sale con `os._exit(75)`; la lista de cachés del punto de control es manual y olvidó 11 ficheros). Cada reanudación repite fama, popularidad (5.204 preguntados), nombres y parecidos.
+2. **`ramas.sincronizar` borra `data/candidatos/*` en cada arranque** y `recoger --incremental` sin candidatos pasa en silencio a carga completa (`recoger.py:228`).
+3. **La ejecución a medias caduca a los 3 días y no se renueva** (`pipeline.py:57`).
+4. **Ritmo real de MusicBrainz en `artistas`: 6,9 s por petición** (1,1 s permitido); la primera carga necesita ≈29.000 peticiones en artistas y ≈61.000 en total.
+5. **`enriquecer` no vacía cachés con SIGTERM** y un error en un disco tumba la fase.
+6. Tareas «hechas en código» que no lo estaban, tests que escriben en `data/` real y estimaciones sin medir.
+
+### Orden de trabajo (cada bloque se prueba en minutos; nada se da por hecho sin Pruebas verdes y comprobación en la web publicada)
+- **Bloque A, persistencia (N9.300–N9.309, N9.326):** que ninguna parada pierda trabajo. Prueba de corte y reanudación de las 14 fases (N9.304) como puerta antes de cualquier carga larga.
+- **Bloque B, volcado de MusicBrainz (N9.310–N9.316):** índice de release-group ampliado (construcción medida: 8 min 44 s, 41 MB), mbid de radares, índice de artistas desde `artist.tar.xz` (1,78 GB). Es la única vía legítima para las 29.000 consultas de artistas: dividir `artistas` en varios runners se descarta porque el proyecto haría varias peticiones por segundo con el mismo User-Agent (regla del usuario: ≤1/s, tampoco desde otras máquinas).
+- **Bloque C, medir (N9.317–N9.318):** estimador medido, humo con el mismo SHA, campo `prueba:` en las tareas.
+- **Bloque D, calidad (N9.319–N9.322):** medida con intervalo, embeddings antes de Wikidata, LLM fuera del camino crítico, reseñas por índice local, términos de uso.
+- **Bloque E, escala y extensión (N9.323–N9.328):** fases en `data/fases.yaml`, particiones por año, entidades en `data/entidades.yaml` (sellos), respaldo del almacén en Release, nivel de detalle por antigüedad, web en WebKit.
+
+### Tiempos esperados (estimados, por medir)
+Sin el volcado, solo con el bloque A: primera carga ≈5 ejecuciones de `artistas` y después incremental de 35-45 min. Con el volcado: `artistas` ≈1-1,5 h y `recoger` ≈1-3 h con la caché intacta; salidas (`portadas`, `web`, `referencias`, `validar`) ≈70-85 min la primera vez (80 % portadas de Cover Art Archive). El tiempo real se mide en un workflow corto antes de lanzar nada.
+
+### Decisiones del usuario pendientes (no se deciden en su nombre)
+1. Vara del 85 % en la muestra ciega: exacta (69,4 %) o principal (89,2 %) + F1 jerárquica (0,88). Intervalos de Wilson: exacta [63,8; 74,5], principal [85,0; 92,3].
+2. Denominador de la cobertura de reseñas (hoy 33-35 % sobre todo el catálogo; 45,9 % sobre los 8.008 discos «con señal»).
+3. Alias dudosos (nashville, vaporwave, experimental, soft rock) y quién etiqueta la muestra ciega (hoy Claude).
+4. Términos de Deezer: `radar_deezer.json` llega a la web y sus términos prohíben una copia local.
+5. Uso del LLM del plan Pro en las Actions (no documentado para Actions): el diseño debe funcionar con 0 llamadas.
+6. Las 10 actualizaciones de `dependabot` (PR #2–#10 y #27).
+
+### Qué no se adopta (y por qué)
+Orquestadores externos (Dagster, Prefect, Airflow, Kestra, Luigi, Hamilton, Snakemake, dlt, DVC, Dagger), frameworks web, virtualización de listas, Git LFS, R2/B2/Litestream, Common Crawl/Wayback para saltar bloqueos, Great Expectations/Soda (licencia propietaria en PyPI), musicbrainz-docker (100-350 GB). Detalle y fuentes en `ea-01` a `ea-08`.
