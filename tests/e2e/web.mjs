@@ -66,6 +66,19 @@ const ordenar = (p, o) => enFiltros(p, () => p.selectOption('#orden', o));
 const vista = (p, v) => enFiltros(p, () => p.click(v));
 const seccion = async (p, s) => { await p.click(`#secciones [data-destino="${s}"]`); await p.waitForTimeout(300); };
 const navegador = await chromium.launch();
+// 21-dic: ninguna prueba depende de la red de fuera. Las portadas remotas (Deezer, Cover Art Archive) que aún no tienen copia propia dejaban
+// `goto(networkidle/load)` esperando hasta el límite de 30 s en GitHub. Todo contexto nuevo sirve una imagen mínima a las imágenes externas y
+// corta lo demás; las pruebas que ya ponían su propia ruta siguen mandando (la última ruta registrada tiene prioridad).
+{
+  const PNG_FUERA = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkaPhfDwAEhQHNwUYG6wAAAABJRU5ErkJggg==', 'base64');
+  const nuevo = navegador.newContext.bind(navegador);
+  navegador.newContext = async (...a) => {
+    const c = await nuevo(...a);
+    await c.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, r => r.request().resourceType() === 'image'
+      ? r.fulfill({ status: 200, contentType: 'image/png', body: PNG_FUERA }) : r.abort());
+    return c;
+  };
+}
 if (corre('A')) {
 for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['escritorio', { viewport: { width: 1280, height: 900 } }]]) {
   console.log(`— ${nombre}`);
@@ -1620,6 +1633,8 @@ async function estable(p, medir) {
   const ms = await p.evaluate(async () => { const t0 = performance.now(); const antes = document.querySelector('#ficha .f-titulo').textContent;
     document.querySelector('#fSiguiente').click();
     await new Promise(r => { const iv = setInterval(() => { const n = document.querySelector('#ficha .f-titulo')?.textContent; if (n && n !== antes) { clearInterval(iv); r(); } }, 10); setTimeout(() => { clearInterval(iv); r(); }, 5000); });
+    // 21-dic: «con su portada» = hasta que la imagen termina de cargar (antes se miraba el primer instante y una imagen en vuelo contaba como fallo)
+    await new Promise(r => { const iv = setInterval(() => { const b = document.querySelector('#ficha .f-portada img.base, #ficha .f-portada img'); if (!b || b.complete || !b.src || performance.now() - t0 > 600) { clearInterval(iv); r(); } }, 5); });
     const base = document.querySelector('#ficha .f-portada img.base, #ficha .f-portada img'); const nuevo = POR_ID[document.querySelector('#ficha').dataset.id]; return { ms: Math.round(performance.now() - t0), img: base ? (base.complete || !base.src) : !(nuevo && nuevo.portada) }; });
   comprobar(ms.ms <= 600 && ms.img, `pasar al disco siguiente: ${ms.ms} ms hasta ver el nuevo disco con su portada (máximo 600)`, 'X53');
   await ctx.close();
