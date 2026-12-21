@@ -31,7 +31,7 @@ function eventos() {
     (corta && !claveBuscar(v) ? Promise.resolve() : cargarBuscar(v)).then(() => { if ($("#q").value === v) sugerir(v); });
     TEMP_Q = setTimeout(() => {           // escribir una búsqueda sale de la página del artista (antes la ignoraba)
       if (estado.artista) { estado.artista = ""; estado.desde = ""; }
-      estado.q = e.target.value.trim(); estado.tandas = 1; actualizar(); }, corta && v.trim() ? 900 : COMPLETO ? ESPERA_BUSQUEDA_MS : 200);      // N9.102-4.1: con el índice entero ya cargado la búsqueda tarda ~40 ms: se espera menos (medido: 216 → ~140 ms hasta el resultado)
+      estado.q = e.target.value.trim(); estado.tandas = 1; actualizar(); }, corta && v.trim() ? 900 : COMPLETO || claveBuscar(v) ? ESPERA_BUSQUEDA_MS : 200);      // N9.102-4.1: con el índice entero ya cargado la búsqueda tarda ~40 ms: se espera menos (medido: 216 → ~140 ms hasta el resultado)
   });
   $("#q").addEventListener("keydown", e => {
     const ul = $("#sugerencias"), ops = [...ul.querySelectorAll("[role=option]")];
