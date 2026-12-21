@@ -63,3 +63,34 @@ def test_recoger_elige_el_mbid_del_grupo():
     from scraper.lectores import Item
     a, b = Item("f1", "A", "T"), Item("f2", "A", "T", mbid=GID)
     assert recoger.mbid_rg_de({"items": [a, b]}) == GID and recoger.mbid_rg_de({"items": [a]}) is None
+
+
+def test_no_se_vuelve_a_pedir_lo_guardado_con_otra_clave(tmp_path):
+    """N9.475: la carga del 21-dic pidió 6.285 discos por id y 6.181 ya estaban completos, guardados por nombre (`rg:`)."""
+    from scraper.musicbrainz import MusicBrainz
+    completo = {"rg": GID, "titulo": "Disco Uno", "artistas_id": ["aaaa"], "tipo": "Album", "release": "r1", "idioma": "eng", "sellos": ["S"],
+                "pistas": 10, "pais": "US", "fecha_release": "2026-03-01", "enlaces": {"bandcamp": "https://x"}, "creditos": [], "portada": None}
+    ruta = tmp_path / "mb.json"
+    ruta.write_text(json.dumps({"rg:grupo uno|disco uno": completo, "art:zz": {"nombre": "Z"}, "rg:nada|nada": {"no_encontrado": "2026-12-01"}}))
+    nav = _Nav()
+    mb = MusicBrainz(nav, str(ruta))
+    assert mb.por_gid(GID) == completo and nav.urls == [] and mb.reutilizados == 1
+    assert f"gid:{GID}" not in mb.cache                       # tampoco se guarda dos veces
+    # al revés: por nombre, con los detalles ya guardados por id
+    otro = MusicBrainz(nav, str(tmp_path / "vacia.json"))
+    otro.cache[f"gid:{GID}"] = otro._por_rg[GID] = completo
+    sin_detalle = {"rg": GID, "titulo": "Disco Uno"}
+    assert otro.completar(sin_detalle)["enlaces"] == completo["enlaces"] and sin_detalle["release"] == "r1" and nav.urls == []
+
+
+def test_un_disco_sin_detalles_se_pide_una_sola_vez(tmp_path):
+    from scraper.musicbrainz import MusicBrainz
+
+    class Nav(_Nav):
+        def get(self, url, **k):
+            self.urls.append(url)
+            return _R({"releases": [{"id": "r1", "text-representation": {"language": "eng"}}]} if "/release?" in url else FICHA)
+    nav = Nav()
+    mb = MusicBrainz(nav, str(tmp_path / "mb.json"))
+    assert mb.por_gid(GID)["release"] == "r1" and len(nav.urls) == 2
+    assert mb.completar({"rg": GID})["release"] == "r1" and len(nav.urls) == 2

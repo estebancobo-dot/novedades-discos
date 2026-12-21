@@ -2,7 +2,7 @@
 
 Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.
 
-**788 tareas** · pendientes 460 · en curso 189 · hechas 139
+**788 tareas** · pendientes 459 · en curso 190 · hechas 139
 
 
 ## Orden de trabajo (lo que falta, en el orden en que se hace)
@@ -657,7 +657,7 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | 646 | N9.472 | SEO y compartir: sitemap.xml, robots.txt, canonical y og:image en a/ y d/, JSON-LD MusicAlbum solo con datos visibles. Origen: N9.468 (docs/web.md, estado del arte de UX). | pendiente | N9.468 | no |  | después |
 | 647 | N9.473 | Tema Auto/Claro/Oscuro con interruptor, color-scheme y dos theme-color; letras secundarias a 13 px y controles menores de 24 px. Origen: N9.468 (docs/web.md, estado del arte de UX). | pendiente | N9.468 | no |  | después |
 | 648 | N9.474 | Filtros y navegación: chips combinables que se recuerdan, vista y orden como chips visibles, contador «Mostrando N de M», Géneros visible, cabecera más baja, esqueleto inicial y pantalla de error con Reintentar. Origen: N9.468 (docs/web.md, estado del arte de UX). | pendiente | N9.468 | no |  | después |
-| 649 | N9.475 | Menos llamadas a la API de MusicBrainz en `recoger`: la ficha de artista (`MusicBrainz.artista`) sale del índice del volcado de artistas, que hoy solo usa la fase artistas. Medido en la ejecución 50832804126 (21-dic): 11.553 intentos y 7.072 respuestas buenas (≈39 % sin respuesta útil); desde otra red, 4 de 9 peticiones de prueba dieron 503 con «x-ratelimit-zone: global» (servidor saturado para todos). Ir más rápido no ayuda: hay que pedir menos. | pendiente | — | **sí** |  | después |
+| 649 | N9.475 | `recoger` volvía a pedir a MusicBrainz discos ya guardados: N9.311 los busca por id (`gid:`) y no miraba los guardados por nombre (`rg:`). Medido en el primer tramo de la carga 50832804126 (21-dic): 6.285 discos pedidos, 6.181 (98 %) ya completos. Ahora se reutiliza la entrada guardada con cualquier clave. | en_curso | — | **sí** |  | después |
 
 ## Pasos de bajo nivel de lo abierto
 
@@ -2233,10 +2233,12 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 7. NO VERIFICADO: la prueba completa A/B/C (corre en GitHub); el foco al encabezado puede perderse si una carga parcial repinta después; lectores de pantalla reales; la frase de privacidad no tiene revisión legal; aviso de «Sin conexión» no tocado; sw.js y hashes ?v= de index.html no regenerados (scraper/web.py)
 8. FALTA: Pruebas en verde en GitHub y comprobar en la web publicada (python -m scraper.verificacion)
 
-**N9.475** — Menos llamadas a la API de MusicBrainz en `recoger`: la ficha de artista (`MusicBrainz.artista`) sale del índice del volcado de artistas, que hoy solo usa la fase artistas. Medido en la ejecución 50832804126 (21-dic): 11.553 intentos y 7.072 respuestas buenas (≈39 % sin respuesta útil); desde otra red, 4 de 9 peticiones de prueba dieron 503 con «x-ratelimit-zone: global» (servidor saturado para todos). Ir más rápido no ayuda: hay que pedir menos.
+**N9.475** — `recoger` volvía a pedir a MusicBrainz discos ya guardados: N9.311 los busca por id (`gid:`) y no miraba los guardados por nombre (`rg:`). Medido en el primer tramo de la carga 50832804126 (21-dic): 6.285 discos pedidos, 6.181 (98 %) ya completos. Ahora se reutiliza la entrada guardada con cualquier clave.
 
-1. Bloqueo encontrado: el índice actual recorta las relaciones y no lleva los enlaces de Bandcamp, Spotify, etc.; usarlo tal cual perdería enlaces y emparejados de Bandcamp. Primero ampliar los tipos de relación en data/volcados.yaml y regenerar el índice (volcados.yml).
-2. Medir antes cuántas de las llamadas son fichas de artista y cuántas `release` (sin medir).
+1. Descartado con datos: la idea inicial (fichas de artista desde el índice del volcado) solo ahorraba 66 de ~7.000 consultas.
+2. Simulado con la caché real de antes de la carga: los 6.395 discos por id pasan de 6.395 a 168 peticiones.
+3. Pendiente, para discos nuevos: pedir detalles por lotes (`release/?query=rgid:(…)`). Probado con 25 discos en una petición: 25 de 25 con idioma, país, sellos y pistas iguales; no trae enlaces, créditos ni portada.
+4. Vigilar: data/novedades.db pasó de 69,6 a 81,3 MB en un tramo (GitHub rechaza más de 100 MiB); al no duplicar entradas debería dejar de crecer así.
 
 
 # Todas las tareas, por grupo
@@ -3133,4 +3135,4 @@ Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea 
 | N9.472 | SEO y compartir: sitemap.xml, robots.txt, canonical y og:image en a/ y d/, JSON-LD MusicAlbum solo con datos visibles. Origen: N9.468 (docs/web.md, estado del arte de UX). | scraper/web/principal.py | Prueba que comprueba los ficheros y su contenido | pendiente |
 | N9.473 | Tema Auto/Claro/Oscuro con interruptor, color-scheme y dos theme-color; letras secundarias a 13 px y controles menores de 24 px. Origen: N9.468 (docs/web.md, estado del arte de UX). | site/styles.css | Prueba de contraste y tamaño táctil | pendiente |
 | N9.474 | Filtros y navegación: chips combinables que se recuerdan, vista y orden como chips visibles, contador «Mostrando N de M», Géneros visible, cabecera más baja, esqueleto inicial y pantalla de error con Reintentar. Origen: N9.468 (docs/web.md, estado del arte de UX). | site/js/03-listado.js | Prueba e2e por cada requisito de la fase W correspondiente | pendiente |
-| N9.475 | Menos llamadas a la API de MusicBrainz en `recoger`: la ficha de artista (`MusicBrainz.artista`) sale del índice del volcado de artistas, que hoy solo usa la fase artistas. Medido en la ejecución 50832804126 (21-dic): 11.553 intentos y 7.072 respuestas buenas (≈39 % sin respuesta útil); desde otra red, 4 de 9 peticiones de prueba dieron 503 con «x-ratelimit-zone: global» (servidor saturado para todos). Ir más rápido no ayuda: hay que pedir menos. | scraper/musicbrainz.py, scraper/recoger.py, data/volcados.yaml | Prueba con un índice sintético: un artista del índice no hace petición y conserva país, géneros, etiquetas y enlaces; y medida de peticiones por disco antes y después | pendiente |
+| N9.475 | `recoger` volvía a pedir a MusicBrainz discos ya guardados: N9.311 los busca por id (`gid:`) y no miraba los guardados por nombre (`rg:`). Medido en el primer tramo de la carga 50832804126 (21-dic): 6.285 discos pedidos, 6.181 (98 %) ya completos. Ahora se reutiliza la entrada guardada con cualquier clave. | scraper/musicbrainz.py, scraper/recoger.py, tests/test_n9311_mbid_radares.py | tests/test_n9311_mbid_radares.py en verde y, en la carga siguiente, el registro con «ya guardados» alto y pocas consultas de red | en_curso |

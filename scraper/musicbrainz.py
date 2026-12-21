@@ -27,6 +27,9 @@ API = "https://musicbrainz.org/ws/2/"
 INC_FICHA = "genres+tags+url-rels+artist-rels"
 
 
+CAMPOS_DETALLE = ("release", "fecha_release", "pais", "idioma", "sellos", "pistas", "enlaces", "creditos", "portada")   # lo que añade `_releases`
+
+
 def url_ficha(mbid: str) -> str:
     """URL completa de la ficha de un artista (la misma para recoger y artistas)."""
     return f"{API}artist/{mbid}?inc={INC_FICHA}&fmt=json"
@@ -82,6 +85,15 @@ class MusicBrainz:
         elif os.path.exists(ruta_cache):
             with open(ruta_cache, encoding="utf-8") as f:
                 self.cache = json.load(f)
+
+        # N9.475: qué discos ya tienen sus detalles, por id de release-group, estén guardados con la clave que estén (`rg:` nombre o `gid:` id)
+        self._por_rg: dict[str, dict] = {v["rg"]: v for v in self.cache.values()
+                                         if isinstance(v, dict) and v.get("rg") and "release" in v}
+        self.reutilizados = 0
+
+    def _guardado(self, rg: str | None) -> dict | None:
+        """La entrada completa (con detalles) de ese release-group, o None. `getattr`: hay pruebas que crean el objeto sin `__init__`."""
+        return (getattr(self, "_por_rg", None) or {}).get(rg)
 
     def guardar(self):
         if self._almacen is not None:
@@ -176,6 +188,11 @@ class MusicBrainz:
         k = f"gid:{gid}"
         res = self.cache.get(k)
         if res is None:
+            res = self._guardado(gid)         # N9.475: ya se leyó buscando por nombre: la misma entrada, sin pedirla ni guardarla dos veces
+            if res is not None:
+                with self._candado:
+                    self.reutilizados += 1
+        if res is None:
             fila = self.local.por_id(gid) if self.local and hasattr(self.local, "por_id") else None
             if fila:
                 self.desde_local += 1
@@ -207,9 +224,17 @@ class MusicBrainz:
         """Añade sellos, pistas, idioma, enlaces, créditos y portada (una consulta más). Un disco ya completado sin
         `creditos` (guardado antes de N9.100) los pide una vez, con tope `creditos_por_ejecucion` por carga."""
         if res.get("rg") and "release" not in res:
+            previo = self._guardado(res["rg"])
+            if previo is not None and previo is not res:      # N9.475: los detalles ya están bajo otra clave
+                res.update({c: previo[c] for c in CAMPOS_DETALLE if c in previo})
+                with self._candado:
+                    self.reutilizados += 1
+                return res
             extra = self._releases(res["rg"])
             if extra is not None:
                 res.update(extra)
+                if hasattr(self, "_por_rg"):
+                    self._por_rg[res["rg"]] = res
         elif res.get("rg") and res.get("release") and "creditos" not in res:
             with self._candado:
                 hay = self.creditos_pendientes > 0
