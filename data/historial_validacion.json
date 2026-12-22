@@ -4502,18 +4502,18 @@
 {
 "fecha": "2026-12-22",
 "modo": "completa",
-"discos": 18362,
+"discos": 17711,
 "descartados": 13391,
 "por_familia": {
-"synthdark": 3466,
-"metal": 3633,
-"rock": 3722,
-"indiepop": 4182,
-"punkgarage": 2449,
-"country": 2367,
-"blues": 1328,
-"folk": 2853,
-"hardrock": 1573
+"synthdark": 3419,
+"metal": 3617,
+"rock": 3253,
+"indiepop": 4150,
+"punkgarage": 2400,
+"country": 2310,
+"blues": 1312,
+"folk": 2844,
+"hardrock": 1538
 },
 "por_fuente": {
 "scm_radar": 722,
