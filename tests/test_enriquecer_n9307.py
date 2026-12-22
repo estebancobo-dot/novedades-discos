@@ -37,7 +37,7 @@ def _main(tmp_path, monkeypatch, n_discos=5, cada=2, tocar=lambda ee, candidatos
     cfg = E.cargar_config()
     cfg["rutas"] = dict(cfg["rutas"], cache_etiquetas_extra=str(tmp_path / "extra.json"), estado_fuentes=str(tmp_path / "estado.json"))
     ee = cfg["enriquecimiento"]["etiquetas_extra"]
-    for s in ("deezer", "wikidata", "discogs", "lastfm", "theaudiodb", "itunes"):
+    for s in ("deezer", "wikidata", "discogs", "theaudiodb"):
         ee[s] = {"activo": False}
     ee["tidal"] = {"comprobar": False}
     ee["guardar_candidatos_cada"] = cada
@@ -83,7 +83,7 @@ def test_theaudiodb_solo_se_pregunta_por_lo_que_nadie_mas_resolvio(tmp_path, mon
 def test_theaudiodb_entrada_antigua_sin_fecha_se_vuelve_a_pedir_y_se_fecha(tmp_path):
     p = tmp_path / "c.json"
     p.write_text(json.dumps({"tadb:banda x": ["Blues"]}))
-    ex = E.Extras(Nav(lambda u: Resp(200, json.dumps({"artists": [{"strArtist": "Banda X", "strGenre": "Rock"}]}))), {"theaudiodb": {}}, str(p))
+    ex = E.Extras(Nav(lambda u: Resp(200, json.dumps({"artists": [{"strArtist": "Banda X", "strGenre": "Rock"}]}))), {"theaudiodb": {"url": "https://tadb.example/?s={artista}"}}, str(p))
     assert ex.theaudiodb("Banda X") == ["Rock"] and len(ex.nav.urls) == 1
     assert ex.tadb_fecha("Banda X") == dt.date.today().isoformat()
 
@@ -91,7 +91,7 @@ def test_theaudiodb_entrada_antigua_sin_fecha_se_vuelve_a_pedir_y_se_fecha(tmp_p
 def test_theaudiodb_fecha_rota_no_tumba_y_peticion_fallida_conserva_lo_anterior(tmp_path):
     p = tmp_path / "c.json"
     p.write_text(json.dumps({"tadb:banda x": {"v": ["Blues"], "f": "ayer"}}))
-    ex = E.Extras(Nav(lambda u: Resp(500)), {"theaudiodb": {}}, str(p))
+    ex = E.Extras(Nav(lambda u: Resp(500)), {"theaudiodb": {"url": "https://tadb.example/?s={artista}"}}, str(p))
     assert ex.theaudiodb("Banda X") == ["Blues"]
 
 

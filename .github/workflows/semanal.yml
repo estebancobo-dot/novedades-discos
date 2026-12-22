@@ -54,11 +54,11 @@ jobs:
       # 7-dic (N1.2): las cargas de datos trabajan SOLO en la rama `datos` (con el código de main) y solo suben a `datos`.
       # Así un cambio de la web en main no choca con una carga larga, ni espera a que acabe. La web se publica
       # con el código de main y los datos de `datos` (publicar.yml).
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
           ref: datos
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with:
           python-version: "3.12"
           cache: pip
@@ -81,7 +81,7 @@ jobs:
       # no van a git (scraper.pipeline.git_guardar las excluye), así que esta caché es lo único que las conserva.
       - name: Recuperar páginas y lecturas guardadas de la ejecución anterior (un solo fichero)
         id: cache_restaurar
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: ${{ runner.temp }}/cache-datos/cache.tar.zst
           key: cache-datos-${{ github.run_id }}
@@ -96,14 +96,14 @@ jobs:
           fi
       # N9.81-A6: índice local de los release-groups de MusicBrainz (lo construye volcados.yml). Si no existe, recoger usa solo la API.
       - name: Recuperar el índice local de MusicBrainz (si existe)
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: data/cache/volcado_mb.jsonl.gz
           key: volcado-mb-no-existe
           restore-keys: volcado-mb-
       # N9.312: índice de artistas del volcado (fichas y discografías de nuestros artistas); si no existe, `artistas` usa la API.
       - name: Recuperar el índice de artistas del volcado (si existe)
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: data/cache/volcado_artistas.jsonl.gz
           key: volcado-artistas-no-existe
@@ -111,7 +111,6 @@ jobs:
       - name: Fases (recoger → enriquecer → clasificar → mapear → informe → web)
         id: fases
         env:
-          LASTFM_KEY: ${{ secrets.LASTFM_KEY }}
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
           URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           EVENTO: ${{ github.event_name }}
@@ -159,49 +158,6 @@ jobs:
             echo "resultado=fallo" >> "$GITHUB_OUTPUT"
             exit $c
           fi
-      # ---- Etiquetas que Wikidata no resolvió: Claude Code con el plan Pro (sin API de pago) ----
-      # Solo si existe el secreto CLAUDE_CODE_OAUTH_TOKEN (se genera con `claude setup-token`) y
-      # quedan etiquetas pendientes. Claude solo lee la lista y escribe un JSON de respuestas; el
-      # código las valida contra la taxonomía antes de aplicarlas.
-      - name: ¿Hay etiquetas pendientes para Claude?
-        id: pendientes
-        if: github.event.schedule != '47 4 * * *' && inputs.modo != 'reanudar' && steps.fases.outputs.resultado == 'ok'     # solo en la semanal o a mano, no en la reanudación diaria, y solo si la carga terminó
-        env:
-          TOKEN_CLAUDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-        run: |
-          if [ -z "$TOKEN_CLAUDE" ]; then
-            echo "Sin CLAUDE_CODE_OAUTH_TOKEN: las etiquetas quedan con Wikidata." ; echo "n=0" >> "$GITHUB_OUTPUT" ; exit 0
-          fi
-          python -m scraper.etiquetas_llm exportar --max=300
-          n=$(python -c "import json;print(len(json.load(open('data/etiquetas_pendientes.json'))))")
-          echo "n=$n" >> "$GITHUB_OUTPUT"
-      - name: Claude (plan Pro) clasifica las etiquetas pendientes
-        if: steps.pendientes.outputs.n != '' && steps.pendientes.outputs.n != '0'
-        continue-on-error: true            # si falla o se agota el límite del plan, se deja para otra semana
-        uses: anthropics/claude-code-action@v1
-        with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          claude_args: |
-            --max-turns 8
-            --allowedTools "Read,Write"
-          prompt: |
-            Read data/taxonomia.yaml (the subgenre ids are the keys under familias → grupos) and
-            data/etiquetas_pendientes.json (music tags with how often they appear and an example disc).
-            For every tag, decide which subgenre ids of the taxonomy it names (0 to 3, most specific first).
-            Use "ninguno" for anything that is not a style in the taxonomy: places, people, bands, labels,
-            moods, themes, instruments, decades, formats, or genres the taxonomy does not have.
-            If a tag is a real rock/pop/folk/country/blues genre missing from the taxonomy, answer
-            "ninguno" with the note "propuesta: <genre name>". Never invent ids.
-            Write only the file data/respuestas_llm.json with this exact shape and nothing else:
-            {"<tag exactly as given>": ["id-one|id-two" or "ninguno", "optional short note"], ...}
-            Do not modify any other file.
-      - name: Aplicar respuestas y volver a clasificar, informe y web
-        if: steps.pendientes.outputs.n != '' && steps.pendientes.outputs.n != '0'
-        env:
-          URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-        run: |
-          python -m scraper.etiquetas_llm aplicar
-          python -m scraper.pipeline --desde=clasificar_2 --git
       # 21-dic (N9.303): la caché de páginas y lecturas se guarda ANTES de validar. Antes iba la última y la validación (6-10 min con npm, Chromium y
       # Lighthouse, sin tope propio) se comía el margen que quedaba bajo el límite de 340 min: si GitHub cortaba el trabajo, se perdían horas de páginas leídas.
       - name: Empaquetar páginas y lecturas (un solo fichero)
@@ -218,13 +174,13 @@ jobs:
       - name: Guardar páginas y lecturas para la próxima ejecución
         id: cache_guardar
         if: always() && steps.cache_empaquetar.outputs.empaquetada == 'si'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: ${{ runner.temp }}/cache-datos/cache.tar.zst
           key: cache-datos-${{ github.run_id }}
       # ---- Validación automática de todas las capas (scraper/validar.py + prueba en navegador) ----
       # N9.84/A17: la validación (6-8 min) solo corre si la carga terminó o paró a propósito; tras un fallo temprano no tiene nada que validar
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         if: always() && (steps.fases.outputs.resultado == 'ok' || steps.fases.outputs.resultado == 'parcial')
         with: {node-version: 22}
       - name: Validación automática (prueba en navegador + comprobaciones de cada capa)
@@ -236,7 +192,7 @@ jobs:
           URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2 lighthouse@12.6.1
-          npx playwright install --with-deps chromium
+          scripts/instalar_chromium.sh
           python -m scraper.web --previa || echo "No se pudo regenerar la previa"      # 11-dic: sin esto la previa de index.html queda obsoleta en las reanudaciones
           # 20-dic: en una carga PARCIAL la fase `web` aún no ha corrido (no hay site/d/*.html) y la prueba se caía en C1 sin probar nada más
           if [ "${{ steps.fases.outputs.resultado }}" = "ok" ]; then
@@ -378,11 +334,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
           ref: datos
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with:
           python-version: "3.12"
           cache: pip
@@ -409,7 +365,7 @@ jobs:
           echo "HUMO_CODIGO_SHA=$SHA" >> "$GITHUB_ENV"
       - name: Recuperar páginas y lecturas guardadas (solo lectura; el humo no guarda caché)
         id: cache_restaurar
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: ${{ runner.temp }}/cache-datos/cache.tar.zst
           key: cache-datos-${{ github.run_id }}
@@ -419,14 +375,13 @@ jobs:
           f="$RUNNER_TEMP/cache-datos/cache.tar.zst"
           if [ -f "$f" ]; then tar -I zstd -xf "$f" && echo "Caché restaurada: $(find data/cache -type f | wc -l) ficheros"; else echo "Caché fría: todo se descarga (más lento)"; fi
       - name: Recuperar el índice local de MusicBrainz (si existe)
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: data/cache/volcado_mb.jsonl.gz
           key: volcado-mb-no-existe
           restore-keys: volcado-mb-
       - name: Prueba de humo (todas las fases)
         env:
-          LASTFM_KEY: ${{ secrets.LASTFM_KEY }}
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
           URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |

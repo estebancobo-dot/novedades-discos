@@ -67,7 +67,7 @@ const PARTES = {
     di('N9.102-4.9', kb(p) <= MAX.loMejorKB, `«Lo mejor» pide ${kb(p)} KB`);
     // N9.483 y N9.102-4.9: buscar encuentra lo de hace años y no baja los años enteros
     const p2 = await abrir(b); await lista(p2); await p2.waitForTimeout(2500); p2.datos.length = 0;
-    await p2.fill('#q', 'deftones'); await p2.waitForSelector('#contenido .tarjeta', { timeout: 15000 }).catch(() => {}); await p2.waitForTimeout(1500);
+    await p2.fill('#q', 'deftones'); await p2.locator('#contenido .tarjeta', { hasText: 'Deftones' }).first().waitFor({ timeout: 15000 }).catch(() => {});      // las tarjetas de la portada ya están: se espera a la buscada
     const nw = await p2.locator('#contenido .tarjeta', { hasText: 'Deftones' }).count();       // «Private Music», de agosto de 2025: fuera de los 5 meses
     di('N9.483', nw > 0, `buscar «deftones» encuentra ${nw} discos suyos`); di('N9.102-4.9 (buscar)', kb(p2) <= MAX.buscarKB, `buscar pide ${kb(p2)} KB ${p2.datos.map(r => r.u.split('/').pop()).join(', ')}`);
     await p2.context().close();

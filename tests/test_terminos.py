@@ -18,6 +18,15 @@ def test_cada_fuente_activa_del_repo_tiene_terminos_revisados():
     assert dom == "deezer.com" and "radar_deezer.json" in t["no_publicar"]
 
 
+def test_cada_servicio_de_enriquecido_tiene_sus_terminos():
+    """N9.416: TheAudioDB, Discogs, Wikidata… no están en fuentes.yaml y nadie veía que faltaban sus condiciones."""
+    from scraper.config import cargar_config
+    apis, ter = cargar_config()["peticiones"]["apis_documentadas"], cargar_yaml("data/terminos.yaml")
+    assert len(apis) > 8 and validar.terminos_pendientes({}, ter, HOY, None, apis) == []
+    ter["dominios"].pop("theaudiodb.com")
+    assert validar.terminos_pendientes({}, ter, HOY, None, apis) == ["https://www.theaudiodb.com/api/v1/json/: sin términos en data/terminos.yaml"]
+
+
 def test_falta_fecha_o_esta_caducada():
     f = {"a": {"id": "a", "web": "https://www.deezer.com"}, "b": {"id": "b", "web": "https://revista.com"}}
     assert validar.terminos_pendientes(f, T, HOY) == []

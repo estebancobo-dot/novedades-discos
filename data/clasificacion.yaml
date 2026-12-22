@@ -1,7 +1,7 @@
 # Política de clasificación (N9.102-2.5, 13-dic-2026): TODOS los pesos y umbrales con los que scraper/clasificar.py decide
 # subgéneros y familias. En el código no hay ninguna cifra de estas: si falta una clave, falla en voz alta.
 # Lo musical (subgéneros, alias, genéricas, géneros ajenos) sigue en data/taxonomia.yaml. Los subgéneros nuevos NUNCA se
-# crean aquí: se proponen (data/taxonomia_propuesta.yaml).
+# crean aquí: se proponen al usuario.
 # Orden de prioridad de `reglas`: lo que ponga data/taxonomia.yaml → reglas (útil en pruebas) > este fichero.
 
 # Cómo se decide: «puntos» (suma de pesos por origen, el de producción) | «evidencias» (fuentes distintas, N9.102-2.6: todavía
@@ -19,7 +19,7 @@ reglas:
   apoyo_minimo_relativo: 0.5
   # Puntos de cada etiqueta según de dónde viene (fuente = la web que anuncia o reseña el disco).
   pesos_origen: {fuente: 3, discogs: 3, bandcamp: 2, musicbrainz_top: 2, musicbrainz: 1, descripcion: 2,
-                 categoria: 1, wikidata: 2, lastfm: 2, itunes: 1, deezer: 2, theaudiodb: 1}
+                 categoria: 1, wikidata: 2, deezer: 2, theaudiodb: 1}
   # Etiquetas de MusicBrainz que se miran (están ordenadas por votos) y cuántas cuentan como «principales» (origen musicbrainz_top).
   max_etiquetas_musicbrainz: 8
   musicbrainz_top_n: 3

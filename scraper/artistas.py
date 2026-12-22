@@ -29,6 +29,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from .cache_almacen import registro_guardado
 from .config import RAIZ, cargar_config, ruta
+from .consolidar import quitar_artistas_especiales
 from .artistas_estado import Estado, Plazo, agotado, huella
 from .http import Bloqueado, Caida, Navegador, Prohibido, guardar_json
 from . import wikidata_artistas as W
@@ -1054,7 +1055,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     R = config["rutas"]
     discos = _leer_json(ruta(R["discos"]), [])
-    discos = discos["discos"] if isinstance(discos, dict) else discos
+    discos = quitar_artistas_especiales(discos["discos"] if isinstance(discos, dict) else discos, config)
     nav = Navegador(config, RAIZ)
     resueltos = {k: v for k, v in _leer_json(ruta(R.get("cache_artistas_busqueda", "data/cache/artistas_busqueda.json")), {}).items() if v.get("m")}
     aplicar_resueltos(discos, resueltos)             # N9.103-5.10: lo ya resuelto en cargas anteriores (sin peticiones)

@@ -89,6 +89,7 @@ def _clonar(remoto, trabajo):
         (trabajo / "data/config.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False))
         contratos = {"fases": {n: {"lee": [], "escribe": [f"fichero:cache_{n}", f"fichero:salida_{n}"]} for n in FASES}}
         (trabajo / "data/contratos.yaml").write_text(yaml.safe_dump(contratos))
+        shutil.copy(os.path.join(RAIZ, "data/fases.yaml"), trabajo / "data/fases.yaml")
         (trabajo / ".gitignore").write_text("*.pyc\n__pycache__/\n")
         (trabajo / "toyfase.py").write_text(FASE_JUGUETE % {"n": UNIDADES})
         (trabajo / "ejecutor.py").write_text(EJECUTOR % {"fases": FASES})

@@ -1,7 +1,6 @@
 """N9.323: las fases del pipeline salen de data/fases.yaml (módulo + dependencias), no de una lista fija en el código.
 
-  cargar_fases()  →  [(nombre, módulo, argumentos), ...] en orden topológico (graphlib); a igualdad, el orden del fichero.
-Si data/fases.yaml no existe, se usa FASES_POR_DEFECTO (la lista de siempre): el comportamiento es idéntico."""
+  cargar_fases()  →  [(nombre, módulo, argumentos), ...] en orden topológico (graphlib); a igualdad, el orden del fichero."""
 from __future__ import annotations
 
 import graphlib
@@ -10,23 +9,6 @@ import os
 
 from .config import RAIZ, ruta
 
-# Lista de siempre: solo se usa si falta data/fases.yaml (retrocompatible).
-FASES_POR_DEFECTO = [
-    ("recoger", "scraper.recoger", []),
-    ("enriquecer", "scraper.enriquecer", []),
-    ("criticas", "scraper.criticas_wikipedia", []),
-    ("busqueda_inversa", "scraper.busqueda_inversa", []),
-    ("clasificar", "scraper.clasificar", []),
-    ("mapear", "scraper.mapear", []),
-    ("clasificar_2", "scraper.clasificar", []),
-    ("artistas", "scraper.artistas", []),
-    ("informe", "scraper.informe", []),
-    ("portadas", "scraper.portadas", []),
-    ("web", "scraper.web", []),
-    ("referencias", "scraper.referencias", []),
-    ("validar", "scraper.validar", []),
-    ("auditoria", "scraper.auditoria", []),
-]
 RUTA_FASES = "data/fases.yaml"
 
 
@@ -82,8 +64,8 @@ def modulo_existe(modulo: str) -> bool:
 
 def cargar_fases(fichero: str | None = None) -> list[tuple[str, str, list[str]]]:
     d = leer_definicion(fichero)
-    if d is None:
-        return [(n, m, list(a)) for n, m, a in FASES_POR_DEFECTO]
+    if not d:
+        raise ValueError(f"no hay fases: falta {fichero or RUTA_FASES} o está vacío")
     return ordenar(d)
 
 

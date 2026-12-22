@@ -363,7 +363,9 @@ fuentes:
   filtro: '(?i)^album review'
   patrones:
     - '(?i)^album review\s*:\s*(?P<artista>.+?)\s+[–-]\s+(?P<titulo>.+?)(?:\s*\((?P<extra>[^)]*)\))?\s*$'
-  nota: '(?P<nota>\b\d{1,2}(?:\.\d)?\s?/\s?10\b|\b[1-5](?:\.5)?\s?/\s?5\b)'
+  detalle:                      # 22-dic: la nota son asteriscos al final de la página («***1/2», sobre 5); el RSS no la trae
+    max: 200
+    campos: {nota: '(?P<nota>\*{1,5}(?:\s?1/2)?)\s*\n?\s*Review by'}
 
 - id: loudwire
   nombre: Loudwire – Hard Rock + Metal Release Calendar
@@ -437,10 +439,14 @@ fuentes:
   # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 12 páginas
   # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
   paginacion: {plantilla: "https://www.loudersound.com/reviews/page/{n}", desde: 2, hasta: 400}
-  texto:
-    marcas: {".article-name": "«»"}
+  # 22-dic: el enlace envuelve la tarjeta entera. Sin él no había dirección ni fecha en ninguna de las 90. Solo discos: la misma lista
+  # trae tocadiscos, conciertos y libros.
+  texto: {enlaces: true, selector: "a.article-link"}
   patrones:
-    - '«(?P<mencion>[^»]{8,})»'
+    - '⟦(?P<url>https://www\.loudersound\.com/music/albums/[^⟧]+)⟧\s*(?P<mencion>[^\n]{8,})'
+  detalle:                      # el titular es una frase; la ficha de la página dice «Artista: Título» y la nota exacta
+    max: 120
+    ficha: true
 
 # ============================================================ GENERALISTAS (todas las familias)
 # Recomendadas en r/Music. Mezclan todos los géneros: sus discos solo entran
@@ -550,11 +556,13 @@ fuentes:
   lector: texto
   fecha_es: publicacion
   urls: [https://daily.bandcamp.com/essential-releases]
+  paginacion: {plantilla: "https://daily.bandcamp.com/essential-releases?page={n}", desde: 2, hasta: 12}   # 30 semanas por página
   texto: {enlaces: true}
   patrones:
-    - '⟦(?P<url>https://daily\.bandcamp\.com/essential-releases/essential-releases-[^⟧]+)⟧'
+    - '⟦(?P<url>https://daily\.bandcamp\.com/essential-releases/essential-releases-(?P<fecha>[a-z]+-\d{1,2}-20\d\d)[^⟧]*)⟧'
+  cache_cerrada_horas: 8760     # las selecciones de un año ya cerrado no cambian
   detalle:
-    max: 30
+    max: 120
     texto: {enlaces: true}
     patrones:
       - '^(?P<artista>[^\n⟦]+)\n⟦(?P<url>https://[^⟧]+/album/[^⟧]+)⟧(?P<titulo>[^\n]+)$'
@@ -645,6 +653,13 @@ fuentes:
   texto: {enlaces: true, selector: "a[href*='/albums/']"}
   patrones:
     - '⟦(?P<url>https://www\.thelineofbestfit\.com/albums/[a-z0-9-]+)⟧\s*(?P<mencion>[^⟦\n]{12,200})'
+  detalle:                      # 22-dic: la página trae artista, título, fecha de salida y nota, cada uno en su línea
+    max: 800
+    campos:
+      artista: '^(?P<artista>[^\n]+)\n[“"][^\n]+[”"]\nRelease date:'
+      titulo: '^[“"](?P<titulo>[^\n]+)[”"]\nRelease date:'
+      fecha: '^Release date:\s*(?P<fecha>[^\n]+)$'
+      nota: '^(?P<nota>\d{1,2}(?:\.\d)?\s?/\s?10)$'
 
 - id: quietus
   nombre: The Quietus
@@ -672,7 +687,7 @@ fuentes:
   mixta: true          # también industrial, ambient y experimental: solo entra con subgénero
   lector: rss
   urls: [https://www.side-line.com/feed/]
-  paginacion: {plantilla: "https://www.side-line.com/feed/?paged={n}", desde: 2, hasta: 75}
+  paginacion: {plantilla: "https://www.side-line.com/feed/?paged={n}", desde: 2, hasta: 120}      # se para sola al llegar a la ventana (la 77 en dic-2026)
   excluir: '(?i)reissue|re-?release|remaster|anniversary|for the first time|remix|\bsingle\b|\bEP\b|interview|birthday|tour|festival|lineup'
   patrones:
     # "Maciek Szymczuk – Gandobendy (Digital/CD Album – Zoharum)"
@@ -758,9 +773,9 @@ fuentes:
   familia: todas
   rol: resena
   mixta: true
-  lector: rss
-  urls: [https://louderthanwar.com/feed/]
-  paginacion: {plantilla: "https://louderthanwar.com/feed/?paged={n}", desde: 2, hasta: 340}     # F2-02 (13-dic-2026): tope antes en N páginas; la lectura para por fecha (medido: la página siguiente al tope seguía en 200)
+  lector: wp_rest
+  urls: [https://louderthanwar.com/wp-json/wp/v2/posts]
+  wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # N9.402: 2.828 entradas desde 2025 = 29 peticiones (por el feed eran 58 min, a 10 s cada una)
   excluir: '(?i)reissue|re-?release|box set|anniversary|live review|festival|single review|ep review|compilation|book'
   patrones:
     # "Armitage Shanks: Charge Of The Shite Brigade – album review"
@@ -776,9 +791,9 @@ fuentes:
   familia: todas
   rol: noticia
   mixta: true
-  lector: rss
-  urls: [https://www.psychedelicbabymag.com/feed]
-  paginacion: {plantilla: "https://www.psychedelicbabymag.com/feed?paged={n}", desde: 2, hasta: 200}     # F2-02 (13-dic-2026): tope antes en N páginas; la lectura para por fecha (medido: la página siguiente al tope seguía en 200)
+  lector: wp_rest
+  urls: [https://www.psychedelicbabymag.com/wp-json/wp/v2/posts]
+  wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # N9.402: 1.483 entradas desde 2025 = 15 peticiones (por el feed eran 50 min, a 20 s cada una)
   excluir: '(?i)reissue|re-?release|anniversary|interview|episode|\bEP\b|single|compilation'
   patrones:
     - '(?i)^{{ART}}\s+{{VERBO}}\b[^“"‘\n]*?\b(?:album|LP|record|full-length)\b[,:]?\s*{{T}}'

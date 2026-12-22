@@ -255,15 +255,13 @@ def main():
     cuentas = ficheros_genero(base, indice)
     ficheros_top(base, indice, familias, [a for a, i in mejores.items() if i["tipo"] == "discos"], int((cfg_web.get("ranking_max") or {}).get("anio") or 100))
     # "Lo mejor" de años solo con listas de fin de año: en su propio archivo, que la web pide al abrirlo (U6)
-    dir_mejores = os.path.join(base, "data/mejores")
-    os.makedirs(dir_mejores, exist_ok=True)
+    dir_mejores = _carpeta_nueva(base, "data/mejores")
     for anio, info in mejores.items():
         if info.get("lista") is not None:
             with open(os.path.join(dir_mejores, f"{anio}.json"), "w", encoding="utf-8") as f:
                 json.dump(info["lista"], f, ensure_ascii=False, separators=(",", ":"))
     # X28: las listas de fin de año completas, una por medio, con sus discos (se piden al desplegarlas)
-    dir_listas = os.path.join(base, "data/listas")
-    os.makedirs(dir_listas, exist_ok=True)
+    dir_listas = _carpeta_nueva(base, "data/listas")
     for anio, entradas in listas.items():
         por_lista = listas_con_foto(listas_por_medio(entradas), indice)
         if por_lista:

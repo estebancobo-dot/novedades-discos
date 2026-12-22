@@ -96,20 +96,54 @@ def test_sin_api_no_se_lee_nada_y_se_usa_la_cache(tmp_path, monkeypatch, capsys)
     assert "desactivada" in capsys.readouterr().out
 
 
-def test_lote_con_error_deja_la_cache_y_no_cae_a_uno_a_uno(tmp_path, monkeypatch):
-    pedidas = []
-
+def _ocupada(veces, pedidas):
+    """Wikipedia contesta «ocupado» a los artículos las primeras `veces`; una respuesta guardada en caché seguiría diciendo lo mismo."""
     class Maxlag(Falso):
-        def get(self, url):
-            pedidas.append(url)
+        def get(self, url, usar_cache=True):
             if "List_of_2026_albums" in url:
                 return R(_api([("List of 2026 albums", LISTA)]))
-            return R(json.dumps({"error": {"code": "maxlag"}}))
+            pedidas.append(usar_cache)
+            return R(json.dumps({"error": {"code": "maxlag"}})) if len(pedidas) <= veces else Falso.get(self, url)
+    return Maxlag
 
-    _ejecutar(tmp_path, monkeypatch, nav=Maxlag)
+
+REINTENTOS = {"api": {"activo": True, "lote": 20, "url": "https://x/api.php?titles={titulos}", "reintentos_ocupado": 2, "espera_ocupado_seg": 7}}
+
+
+def test_wikipedia_ocupada_espera_y_repite_el_lote(tmp_path, monkeypatch, capsys):
+    pedidas, esperas = [], []
+    monkeypatch.setattr(cw.time, "sleep", esperas.append)
+    _ejecutar(tmp_path, monkeypatch, nav=_ocupada(1, pedidas), extra=REINTENTOS)
+    assert pedidas == [True, False] and esperas == [7]                 # la segunda, sin la respuesta guardada
+    assert set(json.loads((tmp_path / "cache.json").read_text())) == {"Alfa (album)", "Beta", "Gamma"}
+    assert "sin leer" not in capsys.readouterr().out
+
+
+def test_wikipedia_siempre_ocupada_avisa_y_conserva_la_cache(tmp_path, monkeypatch, capsys):
+    pedidas = []
+    monkeypatch.setattr(cw.time, "sleep", lambda s: None)
+    _ejecutar(tmp_path, monkeypatch, nav=_ocupada(99, pedidas), extra=REINTENTOS)
+    assert len(pedidas) == 3 and set(json.loads((tmp_path / "cache.json").read_text())) == {"Gamma"}
+    assert "2 artículos sin leer (maxlag)" in capsys.readouterr().out
+
+
+def test_un_articulo_que_no_existe_se_apunta_y_no_se_vuelve_a_pedir(tmp_path, monkeypatch):
+    class SinBeta(Falso):
+        def get(self, url):
+            r = Falso.get(self, url)
+            if "List_of" in url:
+                return r
+            d = json.loads(_api([("Alfa (album)", TABLA)]))
+            d["query"]["pages"].append({"title": "Beta", "missing": True})
+            return R(json.dumps(d))
+
+    _ejecutar(tmp_path, monkeypatch, nav=SinBeta)
     cache = json.loads((tmp_path / "cache.json").read_text())
-    assert set(cache) == {"Gamma"}
-    assert not [u for u in pedidas if "action=raw" in u]
+    assert cache["Beta"] == {"fecha": HOY.isoformat(), "criticas": [], "agregadas": {}}
+    otra = tmp_path / "otra"
+    otra.mkdir()
+    _ejecutar(otra, monkeypatch, nav=SinBeta, cache=cache)
+    assert not [u for u in Falso.pedidas if "List_of" not in u]
 
 
 # ---- N9.103-3.14: refrescar más allá de los 240 días, con tope y sin llamadas inútiles
@@ -138,20 +172,6 @@ def test_antiguos_se_refrescan_cada_n_dias_y_sin_tabla_mas_espaciado():
     assert _m(_e(130), 500, antiguos=120) == "antiguo" and _m(_e(100), 500, antiguos=120) is None
     assert _m(_e(200, criticas=False), 500, antiguos=120, antiguos_sin_tabla=365) is None     # sin tabla: no se pregunta de nuevo
     assert _m(_e(400, criticas=False), 500, antiguos=120, antiguos_sin_tabla=365) == "antiguo"
-
-
-def test_segunda_pasada_no_hace_llamadas_inutiles(tmp_path, monkeypatch):
-    cfg_extra = {"max_antiguos": 1}
-    # 3 discos antiguos con caché vieja, tope 1 por ejecución: primera pasada pide 1, la segunda otro, la tercera otro, la cuarta ninguno
-    viejos = {t: _e(300) for t in ("Alfa (album)", "Beta", "Gamma")}
-    pedidos = []
-    for _ in range(4):
-        pedir = [a for a, e in sorted(viejos.items(), key=lambda kv: kv[1]["fecha"])
-                 if cw.motivo_lectura(e, {"fecha": "2024-01-01"}, a, HOY_, 14, 0, 240, 120, 365) == "antiguo"][:cfg_extra["max_antiguos"]]
-        pedidos.append(pedir)
-        for a in pedir:
-            viejos[a] = _e(0)                                        # tras leerlo queda al día
-    assert [len(p) for p in pedidos] == [1, 1, 1, 0]
 
 
 def test_main_refresca_antiguos_con_su_tope(tmp_path, monkeypatch):

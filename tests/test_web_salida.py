@@ -132,3 +132,13 @@ def test_sin_los_datos_de_artistas_o_popularidad_la_web_no_se_genera(tmp_path, c
         exigir_entradas([str(hay), str(tmp_path / "popularidad.json")], False)
     exigir_entradas([str(tmp_path / "popularidad.json")], True)
     assert "AVISO" in capsys.readouterr().err
+
+
+def test_la_web_no_muestra_estados_de_animo():
+    """N0.5: el usuario pidió quitarlos."""
+    import re
+    from pathlib import Path
+    from scraper.config import codigo_web
+    raiz = Path(__file__).resolve().parents[1]
+    textos = [codigo_web()] + [(raiz / r).read_text(encoding="utf-8") for r in ("site/index.html", "site/i18n/es.json", "site/i18n/en.json")]
+    assert not any(re.search(r"\bmoods?\b|estados? de [áa]nimo", t, re.I) for t in textos)

@@ -324,3 +324,39 @@ def test_n9103_metricas_por_fuente(monkeypatch, tmp_path):
     monkeypatch.setattr(pipeline, "cargar_estado", lambda p: est)
     r = pipeline.metricas_por_fuente({"web.example": {"red": 3, "hallados": 2, "ms": 10}}, {"rutas": {"estado_fuentes": "data/estado_fuentes.json"}})
     assert r["a"]["items"] == 5 and r["a"]["red"] == 3 and r["a"]["hallados"] == 2
+    est["fuentes"]["a"]["web"] = "https://www.web.example/x"          # las peticiones se cuentan sin «www.»
+    assert pipeline.metricas_por_fuente({"web.example": {"red": 3}}, {"rutas": {"estado_fuentes": "x"}})["a"]["red"] == 3
+
+
+def test_cada_intervalo_de_config_se_aplica_a_su_web(tmp_path):
+    """N9.132: una clave con «www.» no se aplicaba nunca, porque la web se cuenta sin él."""
+    cfg = cargar_config()
+    cfg["peticiones"] = {**cfg["peticiones"], "intervalos": {**cfg["peticiones"]["intervalos"], "www.x.org": 7.0}}
+    n = Navegador(cfg, str(tmp_path))
+    for k, v in cfg["peticiones"]["intervalos"].items():
+        assert n._intervalo(n._host(f"https://{k}/x")) == v, k
+    assert n._intervalo(n._host("https://x.org/a")) == 7.0
+
+
+@pytest.mark.parametrize("respuestas,lee", [
+    ([(404, "")], True), ([(200, "User-agent: *\nDisallow:")], True), ([(503, "")], False), ([(403, "")], False),
+    (["red", "red", "red"], False), (["red", (200, "User-agent: *\nDisallow: /b")], True)])
+def test_sin_saber_que_permite_robots_no_se_lee(nav, respuestas, lee):
+    """N9.81-B-R9: un corte de red al bajar robots.txt ya no cuenta como permiso; antes se reintenta."""
+    import requests
+
+    from scraper.http import Prohibido
+
+    class Sesion(SesionFalsa):
+        def get(self, url, **k):
+            r = super().get(url)
+            if r == "red":
+                raise requests.ConnectionError("corte")
+            return RespuestaFalsa(*r, url=url)
+
+    nav.robots, nav.sesion = True, Sesion(respuestas)
+    if lee:
+        assert nav._permitido("https://web.example/a")
+    else:
+        with pytest.raises((Bloqueado, Prohibido)):
+            nav.get("https://web.example/a")

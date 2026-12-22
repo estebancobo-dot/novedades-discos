@@ -1,5 +1,5 @@
 """Etiquetas pendientes ↔ respuestas de un LLM que trabaja con archivos (Claude Code con el
-plan Pro, en la Action o en una sesión). El LLM no toca el CSV: lee la lista y escribe un JSON
+plan Pro, en una sesión). El LLM no toca el CSV: lee la lista y escribe un JSON
 de respuestas; este módulo las valida contra la taxonomía y las aplica.
 
   python -m scraper.etiquetas_llm exportar [--max=N]     → data/etiquetas_pendientes.json

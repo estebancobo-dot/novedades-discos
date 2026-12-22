@@ -114,11 +114,10 @@ def _ics(base, discos, familias, actualizado):
     for d in discos:
         if d["fecha"] >= actualizado and d.get("artista"):
             por_artista.setdefault(comun.clave_archivo(d["artista"]), []).append(d)
-    if por_artista:
-        os.makedirs(os.path.join(base, "cal", "a"), exist_ok=True)
+    carpeta = comun._carpeta_nueva(base, "cal/a")          # N9.548: nueva cada vez; el artista que ya no tiene nada por salir pierde su calendario
     for clave, lista in sorted(por_artista.items()):
         txt = _calendario(f"Próximos discos · {lista[0]['artista']}", sorted(lista, key=lambda x: x["fecha"]), actualizado, sello)
-        with open(os.path.join(base, "cal", "a", f"{clave}.ics"), "w", encoding="utf-8", newline="") as f:
+        with open(os.path.join(carpeta, f"{clave}.ics"), "w", encoding="utf-8", newline="") as f:
             f.write(txt)
 
 

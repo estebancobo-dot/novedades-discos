@@ -26,8 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with:
           python-version: "3.12"
           cache: pip
@@ -39,9 +39,8 @@ jobs:
         run: |
           git fetch -q --depth=1 origin datos
           python -m scraper.ramas superponer --excluir=data/cache/http/
-          # 19-dic (N9.108): `datos` aún guarda discos que las reglas nuevas descartan (alfabeto no latino, id corto) y una carga de datos usa el código de main,
-          # que todavía no las tiene (círculo: sin pruebas verdes no llega a main). Se aplican aquí con el código de esta rama; al llegar a main una carga real
-          # (fases clasificar_2,web) limpia `datos` y este paso se quita.
+          # Una regla de clasificar nueva en esta rama aún no está aplicada en `datos` (las cargas usan el código de main): se aplica aquí, o las pruebas
+          # con datos reales mirarían el resultado de las reglas viejas.
           python -m scraper.clasificar
           python -m scraper.web
           python -m scraper.auditoria > /dev/null
@@ -56,8 +55,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with:
           python-version: "3.12"
       - name: Instalar actionlint y zizmor
@@ -85,8 +84,8 @@ jobs:
       matrix:
         parte: [A, B, C, fluidez, pantallas]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with:
           python-version: "3.12"
           cache: pip
@@ -100,19 +99,19 @@ jobs:
           # resto de site/data venían calculados con el código de main y una corrección de la rama no se podía probar (círculo: sin prueba
           # verde no llega a main y sin llegar a main los datos no se recalculan). Los datos están completos desde la carga del 8-dic.
           python -m scraper.web
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         with:
           node-version: "22"
       - name: Playwright y Chromium
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2
-          npx playwright install --with-deps chromium
+          scripts/instalar_chromium.sh
       - name: La web en móvil y escritorio (trozo ${{ matrix.parte }})
         if: matrix.parte != 'fluidez' && matrix.parte != 'pantallas'
         run: WEB_PARTE=${{ matrix.parte }} node tests/e2e/web.mjs site
       - name: Resultado del trozo (lo reutiliza publicar-rama si el código no cambia)
         if: matrix.parte != 'fluidez' && matrix.parte != 'pantallas' && always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
           name: validacion_web-${{ matrix.parte }}
           path: data/validacion_web.${{ matrix.parte }}.json
@@ -150,7 +149,7 @@ jobs:
           node tests/e2e/fluidez.cjs site --motor webkit --veces 1 --json /tmp/fluidez_webkit.json
       - name: Fluidez (medidas)
         if: matrix.parte == 'fluidez' && always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
           name: fluidez
           path: |

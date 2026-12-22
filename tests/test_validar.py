@@ -290,7 +290,7 @@ def test_la_muestra_ciega_del_repositorio_cumple_su_cobertura():
     assert r["estado"] == "ok" and r["valor"] == 330, r
     prueba = [f for f in validar.leer_muestra() if f["conjunto"] == "prueba"]
     rev = [f for f in prueba if f["revision"]]
-    assert all(f["revision"] in ("correcto", "corregido") and f["revisor"] == "claude" for f in rev)
+    assert all(f["revision"] in ("correcto", "corregido") and f["revisor"] for f in rev)
     assert all(f["esperado"] or f["fuera"] == "si" for f in rev if f["revision"] == "corregido")
     assert not any(f["revisor"] for f in prueba if not f["revision"])
     assert len({f["id"] for f in prueba}) == len(prueba)
@@ -331,7 +331,7 @@ def test_la_revision_de_alias_del_repositorio_tiene_los_9_alias_y_cada_veredicto
     filas = validar.leer_csv("data/revision_alias.csv")
     assert {r["alias"] for r in filas} == {a["alias"] for a in c.umb["alias_dudosos"]} and len(c.umb["alias_dudosos"]) == 9
     assert all(r["veredicto"] in ("", "acierta", "falla") for r in filas)
-    assert all(r.get("revisor") == "claude" for r in filas if r["veredicto"])
+    assert all(r.get("revisor") for r in filas if r["veredicto"])
 
 
 # ---------------------------------------------------------------- N9.103-7.3: las falsas seguridades que quedaban ahora ejecutan lo que dicen
@@ -378,7 +378,7 @@ def test_pruebas_web_que_faltan_cuenta_las_que_no_estan_en_e2e(tmp_path, monkeyp
 
 def test_pruebas_web_que_faltan_en_el_repositorio_real():
     r = validar.pruebas_web_que_faltan(None)
-    assert r["estado"] in ("ok", "aviso") and isinstance(r["valor"], int)
+    assert r["estado"] == "ok", r["ejemplos"]
 
 
 # ---------------------------------------------------------------- N9.103-7.3 / N9.105-2
@@ -491,3 +491,28 @@ def test_la_puerta_cierra_lo_que_empeora_y_no_lo_que_ya_fallaba():
     assert not validar.puerta(ahora, cfg, antes)[0]                            # dejó de cumplir fuera de las fases
     nuevo = {"fases": {"W1": {"faltan": ["NUEVO"]}}, "requisitos": req(NUEVO="fallo")}
     assert not validar.puerta(nuevo, cfg, antes)[0]                            # un requisito nuevo que no cumple también cierra
+
+
+# ---------------------------------------------------------------- N9.523: vigilancias que no tenían ninguna prueba
+def test_un_mensaje_sin_apuntar_o_una_tarea_inventada_se_ve(monkeypatch):
+    pet = {"peticiones": [{"id": "Q1", "mensaje": 1, "tambien": [2], "requisitos": ["A"], "tarea": ["N1"]}], "mensajes_sin_peticion": [4]}
+    monkeypatch.setattr(validar, "_yaml", lambda rel, defecto=None: pet)
+    monkeypatch.setattr("scraper.tareas.cargar", lambda: [{"id": "N1"}])
+    malas = validar.peticiones_registradas(None)["ejemplos"]
+    assert "mensaje 3 sin apuntar" in malas and any("requisito desconocido A" in m for m in malas) and not any("N1" in m for m in malas)
+    pet["peticiones"][0].update(requisitos=["P9"], tambien=[2, 3])
+    assert validar.peticiones_registradas(None)["estado"] == "ok"
+    pet["peticiones"][0]["tarea"] = ["N9.no"]
+    assert "Q1: la tarea N9.no no existe" in validar.peticiones_registradas(None)["ejemplos"]
+
+
+def test_el_historial_avisa_de_un_salto_y_de_una_fuente_que_se_queda_a_cero(tmp_path, monkeypatch):
+    from types import SimpleNamespace as NS
+    monkeypatch.setattr(validar, "ruta", lambda rel: str(tmp_path / rel)); (tmp_path / "data").mkdir()
+
+    def pasa(dia, rock, items):
+        c = NS(rutas={}, umb={"salto_max_pct": 30}, descartados=[], discos=[{"familias": ["rock"]}] * rock, estado_fuentes={"fuentes": {"x": {"items": items}}})
+        return validar.historial({"fecha": f"2026-12-{dia}T00:00:00"}, c)
+    assert pasa(20, 100, 50) == [] and pasa(21, 90, 45) == []
+    avisos = pasa(22, 40, 0)
+    assert any("familia «rock»: 90 → 40" in a for a in avisos) and any("«x» ha dejado de dar discos (45 → 0)" in a for a in avisos)

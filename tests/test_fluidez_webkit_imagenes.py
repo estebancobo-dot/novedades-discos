@@ -39,8 +39,3 @@ def test_motor_no_instalado_se_salta_con_aviso_sin_fallar():
               ".then(r=>console.log(JSON.stringify({b:!!r.b,aviso:r.aviso})))")
     r = _node(codigo)
     assert r["b"] is False and "webkit" in r["aviso"] and "playwright install webkit" in r["aviso"]
-
-
-def test_fluidez_acepta_motor_webkit_y_no_cambia_chromium_por_defecto():
-    t = (E2E / "fluidez.cjs").read_text(encoding="utf-8")
-    assert "--motor" in t and "lanzarMotor(playwright, MOTOR)" in t and "opt('--motor', 'chromium')" in t

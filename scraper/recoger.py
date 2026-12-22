@@ -201,9 +201,15 @@ def artista_desde_etiquetas(artista: str, etiquetas: list[str], rx_resto: re.Pat
     de la fuente que lo empieza ("Jack Barksdale"), siempre que lo que sobra encaje en `rx_resto` (regla
     reglas.artista_resto_titular). Solo etiquetas de 2 palabras o más; si no, se deja como estaba."""
     a = artista or ""
-    for e in sorted((e.strip() for e in etiquetas if e), key=len, reverse=True):
-        if len(e.split()) >= 2 and len(a) > len(e) and a.lower().startswith(e.lower()) and rx_resto.match(a[len(e):]):
-            return a[:len(e)]
+    palabras = list(re.finditer(r"\S+", a))
+    cortes = {}                                     # «dylan gossett» → dónde acaba en el titular; «Muscadine Bloodline’s» también es «muscadine bloodline»
+    for m in palabras:
+        fin = m.end() - (2 if re.search(r"[’']s$", m.group()) else 0)
+        cortes[normalizar(a[:fin])] = fin
+    for e in sorted((normalizar(e) for e in etiquetas if e), key=len, reverse=True):
+        fin = cortes.get(e)
+        if fin and len(e.split()) >= 2 and fin < len(a) and rx_resto.match(a[fin:]):
+            return a[:fin]
     return a
 
 def robots_de(nav, web: str | None) -> dict | None:
@@ -253,12 +259,12 @@ def fase_preparar(c):
         raise SystemExit("recoger --incremental: no hay candidatos previos (data/candidatos/*.jsonl.gz ni almacén). No se sigue en modo "
                          "completa a escondidas: lanza la carga completa (sin --incremental) o restaura la rama `datos`.")
     incremental = pide_incremental and hay_candidatos
-    log(f"Modo de lectura: {'incremental' if incremental else 'completa'} (pedido: {'incremental' if pide_incremental else 'completa'}; candidatos previos: {'sí' if hay_candidatos else 'no'})")
     # --fusionar: lee toda la ventana (no solo las últimas semanas) pero conserva lo recogido antes;
     # útil con --solo para añadir fuentes nuevas sin rehacer la recogida completa.
     fusionar = incremental or ("--fusionar" in args and hay_candidatos)
     rec = config.get("recogida") or {}
     lectura_desde = hoy - dt.timedelta(days=int(rec.get("dias_relectura_incremental", 21))) if incremental else desde - margen
+    log(f"Modo de lectura: {'incremental' if incremental else 'completa'} (pedido: {'incremental' if pide_incremental else 'completa'}; candidatos previos: {'sí' if hay_candidatos else 'no'}); se lee desde {lectura_desde.isoformat()}")
     c.huella_ventana = ventana_huella(config, args, incremental)
     nav = Navegador(config, RAIZ)
     por_id = {f["id"]: f for f in fuentes}
@@ -352,6 +358,7 @@ def fase_leer(c):
         estado["fuentes"][f["id"]]["historial_aporta"] = (previo.get(f["id"]) or {}).get("historial_aporta") or []      # N9.103-1.6
         log(f"  {res.estado} · {len(res.items)} items · {res.detalle.strip()[:120]}")
         items.extend(res.items)
+    estado["bloqueadas_nuevas"] = bloqueadas_nuevas(estado["fuentes"], previo)      # N9.81-A16: lo dice el aviso de fin de carga
     c.estado, c.items, c.lecturas, c.p_estado_prev = estado, items, lecturas, p_estado_prev
 
 def fase_agrupar(c):
@@ -397,8 +404,8 @@ def fase_agrupar(c):
         if rx_generico and rx_generico.match(it.artista or ""):
             descartados.append(_descartado([it], f"no es un disco de un artista: recopilatorio de varios («{it.artista}»)", por_id))
             continue
-        if rx_resto and it.etiquetas:
-            it.artista = artista_desde_etiquetas(it.artista, it.etiquetas, rx_resto)
+        if rx_resto and (it.etiquetas or it.nombres):
+            it.artista = artista_desde_etiquetas(it.artista, it.etiquetas + it.nombres, rx_resto)
         if rx_homo.match(it.titulo or ""):
             it.titulo = it.artista
         texto_tipo = " ".join(x for x in (it.tipo, it.extra, it.genero) if x)
@@ -740,10 +747,20 @@ def fase_escribir(c):
 
 
 # ---------------------------------------------------------------- helpers
+def bloqueadas_nuevas(ahora: dict, antes: dict) -> dict[str, str]:
+    """{nombre: motivo} de las fuentes que hoy no se dejan leer (bloqueada o prohibida) y en la recogida anterior sí."""
+    mal = ("bloqueada", "prohibida")
+    return {v.get("nombre") or k: f"{v['estado']}: {(v.get('detalle') or '').strip()[:120]}" for k, v in ahora.items()
+            if v.get("estado") in mal and (antes.get(k) or {}).get("estado") not in mal}
+
+
 def _indice_local(config: dict):
     """Índice del volcado de MusicBrainz si existe el fichero (`enriquecimiento.musicbrainz_indice`); si no, None (todo por la API)."""
     r = (config.get("enriquecimiento") or {}).get("musicbrainz_indice")
-    if not r or not os.path.exists(ruta(r)):
+    if not r:
+        return None
+    if not os.path.exists(ruta(r)):              # N9.404: sin él todo va por la API, a una petición por segundo: la carga pasa de horas a días
+        print(f"::warning title=Falta el índice de MusicBrainz::No está {r}: cada disco se preguntará por la API y la carga tardará mucho más. Lo construye el proceso «Volcados».", flush=True)
         return None
     try:
         from .volcado_mb import Indice
@@ -993,12 +1010,13 @@ def indexar_discos(discos: list[dict]) -> dict[str, list[tuple]]:
 
 def emparejar_mencion(texto: str | None, indice: dict[str, list[tuple]]) -> dict | None:
     """Disco cuyo artista y título normalizados aparecen enteros (como palabras) en el titular. Si encajan varios,
-    el de nombre más largo (el más específico) y, a igualdad, el primero de la lista."""
+    el de nombre más largo (el más específico) y, a igualdad, el primero de la lista. El artista también vale en posesivo («Ghost Wolf’s Iron Gold»)."""
     t = f" {normalizar(texto)} "
+    ta = t + normalizar(re.sub(r"['’`]s\b", "", texto or "")) + " "
     mejor = None
-    for palabra in set(t.split()):
+    for palabra in set(ta.split()):
         for na, nt, d, pos in indice.get(palabra, ()):
-            if f" {na} " in t and f" {nt} " in t:
+            if f" {na} " in ta and f" {nt} " in t:
                 clave = (-(len(na) + len(nt)), pos)
                 if mejor is None or clave < mejor[0]:
                     mejor = (clave, d)

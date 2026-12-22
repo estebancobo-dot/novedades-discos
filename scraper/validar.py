@@ -64,6 +64,17 @@ def _leer(rel, defecto=None):
         return json.load(f) if p.endswith(".json") else f.read()
 
 
+def _subgeneros_actuales(tax: dict) -> dict:
+    """id de subgénero → familia, de data/taxonomia.yaml."""
+    res = {}
+    for fk, f in tax["familias"].items():
+        grupos = f["grupos"]
+        for g in (grupos.values() if isinstance(grupos, dict) else grupos):
+            for s in g:
+                res.setdefault(s, fk)
+    return res
+
+
 class Contexto:
     """Todo lo que miran las comprobaciones, cargado una vez."""
 
@@ -406,7 +417,6 @@ def muestra_de_referencia(c):
 
 
 def subgeneros_de_taxonomia(c) -> list[str]:
-    from .simular_taxonomia import _subgeneros_actuales
     return sorted(_subgeneros_actuales(c.tax_datos))
 
 
@@ -442,7 +452,6 @@ def metricas_por_clase(filas: list[dict], discos: list[dict], tax_datos: dict, c
     del `conjunto`. Verdadero positivo = el código lo da y la persona lo da por bueno; falso positivo = lo da y la persona dice
     que no (en filas con lista completa, todo lo que no está en `esperado`; en las antiguas, solo `no_esperado`); falso negativo =
     la persona lo espera y el código no lo da. Los desaparecidos van aparte; los «fuera» tienen su propia fila."""
-    from .simular_taxonomia import _subgeneros_actuales
     por_id, por_clave = _indices(discos)
     sub_familia = _subgeneros_actuales(tax_datos)
     tablas = {"subgenero": defaultdict(lambda: Counter()), "familia": defaultdict(lambda: Counter())}
@@ -999,15 +1008,18 @@ def terminos_de(fuente: dict, terminos: dict) -> tuple[str, dict | None]:
     return "por_defecto", terminos.get("por_defecto")
 
 
-def terminos_pendientes(fuentes: dict, terminos: dict, hoy: dt.date, raiz_site: str | None = None) -> list[str]:
+def terminos_pendientes(fuentes: dict, terminos: dict, hoy: dt.date, raiz_site: str | None = None, apis: list[str] | None = None) -> list[str]:
     """N9.322: problemas del registro de términos (data/terminos.yaml): fuente activa sin términos, sin fecha `revisado` o con la
-    revisión más vieja que `revision_max_dias`; y ficheros `no_publicar` que están en `site/` (la web generada)."""
+    revisión más vieja que `revision_max_dias`; servicio de enriquecido (`apis`) sin entrada propia (N9.416); y ficheros `no_publicar` que están en `site/` (la web generada)."""
     max_dias = int(terminos.get("revision_max_dias", 400))
     out, vistos = [], set()
-    for i, f in fuentes.items():
+    servicios = {u: {"web": u} for u in apis or []}
+    for i, f in {**fuentes, **servicios}.items():
         if f.get("activa", f.get("activo")) is False:
             continue
         dom, t = terminos_de(f, terminos)
+        if i in servicios and dom == "por_defecto":        # lo de «páginas de revistas» no vale para una API
+            t = None
         if not t:
             out.append(f"{i}: sin términos en data/terminos.yaml")
             continue
@@ -1035,7 +1047,7 @@ def terminos_fuentes(c):
     p = ruta(c.rutas.get("terminos", "data/terminos.yaml"))
     if not os.path.exists(p):
         return R("fallo", None, "falta data/terminos.yaml")
-    mal = terminos_pendientes(c.fuentes, cargar_yaml(p), c.hoy, ruta("site"))
+    mal = terminos_pendientes(c.fuentes, cargar_yaml(p), c.hoy, ruta("site"), (c.config.get("peticiones") or {}).get("apis_documentadas"))
     n = sum(1 for f in c.fuentes.values() if f.get("activa", f.get("activo")) is not False)
     return R("fallo" if mal else "ok", n - len(mal), f"{n} fuentes activas; {len(mal)} con problemas de términos", mal)
 
@@ -1087,30 +1099,32 @@ def lectura_llega_al_inicio_de_ventana(c):
         return R("sin_datos")
     margen = int(c.config.get("recogida", {}).get("margen_dias_ventana", 45))
     limite = (dt.date.fromisoformat(ventana[0]) + dt.timedelta(days=margen)).isoformat()
+    # N9.543: una fuente de una sola página (calendarios, «lo último») no puede llegar más atrás: no es un fallo y tapaba las que sí se cortan.
+    # Tampoco las que se leen por años enteros: acaban siempre en el último año pedido.
+    pagina = {i: f for i, f in c.fuentes.items() if f.get("wp_rest") or (f.get("paginacion") or {}).get("plantilla")}
     minimas = {}
     for d in c.discos:
         for x in d.get("fuentes", []):
             f = x.get("fecha")
             if f and (x["id"] not in minimas or f < minimas[x["id"]]):
                 minimas[x["id"]] = f
-    cortas = []
-    for i, fe in c.fuentes.items():
-        if not fe.get("activa", True) or fe.get("rol") not in ("listado", "resena") or fe.get("lector") == "sonda":
+    cortas = lecturas_que_no_llegan(c.estado_fuentes.get("fuentes") or {}, pagina)
+    dichas = {x.split(":")[0] for x in cortas}
+    for i, fe in pagina.items():
+        if i in dichas or not fe.get("activa", True) or fe.get("rol") not in ("listado", "resena") or fe.get("lector") == "sonda":
             continue
         m = minimas.get(i)
         if m and m > limite:
             cortas.append(f"{i}: su fecha más antigua es {m}, inicio de ventana {ventana[0]}")
-    # F2-02: lo que dice la propia lectura (recoger guarda `fin` y `fecha_min` por fuente en estado_fuentes.json): una fuente paginada
-    # que se paró por tope de páginas o por error y cuya fecha más antigua queda por detrás de donde empezó a leerse no cubre la ventana.
-    cortas += lecturas_que_no_llegan(c.estado_fuentes.get("fuentes") or {}, c.fuentes)
     return R("aviso" if cortas else "ok", len(cortas), f"fuentes cuya lectura no llega a {limite} (o a su inicio de lectura)", cortas)
 
 
 def lecturas_que_no_llegan(estado_fuentes: dict, fuentes: dict) -> list[str]:
-    """Fuentes cuya lectura terminó por `tope` o `error_http` sin alcanzar la fecha de inicio de lectura (F2-02)."""
+    """Fuentes con páginas cuya lectura terminó por `tope` o `error_http` sin alcanzar la fecha de inicio de lectura (F2-02): lo dice la
+    propia lectura (recoger guarda `fin` y `fecha_min` por fuente en estado_fuentes.json)."""
     mal = []
     for i, e in estado_fuentes.items():
-        if (fuentes.get(i) or {}).get("activa", True) is False or e.get("estado") not in ("ok", None):
+        if i not in fuentes or fuentes[i].get("activa", True) is False or e.get("estado") not in ("ok", None):
             continue
         fin, fmin, desde = e.get("fin"), e.get("fecha_min"), e.get("lectura_desde")
         if fin in ("tope", "error_http") and desde and not (fmin and fmin <= desde):
@@ -2137,18 +2151,18 @@ def taxonomia_util(c):
     """R48 (5-dic): la lista de géneros está pensada para discos nuevos: cada subgénero tiene al menos
     `taxonomia_min_discos_subgenero` discos (si no, no ayuda a filtrar) y ninguna familia pasa de
     `taxonomia_max_pct_familia` % de los discos (una familia enorme no ayuda a elegir)."""
-    from .simular_taxonomia import _subgeneros_actuales, metricas
     pub = [d for d in _publicados(c) if d.get("familias")]
     if not pub:
         return R("sin_datos")
-    m = metricas([{"subgeneros": d.get("subgeneros") or [], "familias": d.get("familias") or []} for d in pub],
-                 _subgeneros_actuales(c.tax_datos), int(c.umb.get("taxonomia_min_discos_subgenero", 10)),
-                 float(c.umb.get("taxonomia_max_pct_familia", 30)))
-    malos = [f"familia con más del {c.umb.get('taxonomia_max_pct_familia', 30)} %: {f} ({m['familias'][f]} de {len(pub)})" for f in m["grandes"]]
-    malos += [f"subgénero con menos de {c.umb.get('taxonomia_min_discos_subgenero', 10)} discos: {s} ({m['subgeneros'][s]})" for s in m["pocos"]]
-    return R("fallo" if malos else "ok", {"subgeneros_pocos": len(m["pocos"]), "familias_grandes": len(m["grandes"])},
-             f"{len(m['pocos'])} de {m['n_subgeneros']} subgéneros con pocos discos; familias demasiado grandes: "
-             f"{', '.join(m['grandes']) or 'ninguna'} (se simula con scraper.simular_taxonomia)", malos)
+    fam, sub = (Counter(x for d in pub for x in d.get(k) or []) for k in ("familias", "subgeneros"))
+    todos_ = _subgeneros_actuales(c.tax_datos)
+    pocos = sorted(s for s in todos_ if sub[s] < int(c.umb.get("taxonomia_min_discos_subgenero", 10)))
+    grandes = sorted(f for f, n in fam.items() if 100 * n / len(pub) > float(c.umb.get("taxonomia_max_pct_familia", 30)))
+    malos = [f"familia con más del {c.umb.get('taxonomia_max_pct_familia', 30)} %: {f} ({fam[f]} de {len(pub)})" for f in grandes]
+    malos += [f"subgénero con menos de {c.umb.get('taxonomia_min_discos_subgenero', 10)} discos: {s} ({sub[s]})" for s in pocos]
+    return R("fallo" if malos else "ok", {"subgeneros_pocos": len(pocos), "familias_grandes": len(grandes)},
+             f"{len(pocos)} de {len(todos_)} subgéneros con pocos discos; familias demasiado grandes: "
+             f"{', '.join(grandes) or 'ninguna'}", malos)
 
 
 @comprobacion

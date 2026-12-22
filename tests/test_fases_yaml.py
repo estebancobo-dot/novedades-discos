@@ -9,14 +9,18 @@ from scraper import fases, pipeline
 from scraper.config import RAIZ
 
 
-def test_el_yaml_da_el_mismo_orden_nombres_y_argumentos_que_la_lista_de_siempre():
-    assert fases.cargar_fases() == fases.FASES_POR_DEFECTO
-    assert pipeline.FASES == fases.FASES_POR_DEFECTO
-    assert [f[0] for f in pipeline.FASES][:3] == ["recoger", "enriquecer", "criticas"]
+ORDEN = ["recoger", "enriquecer", "criticas", "busqueda_inversa", "clasificar", "mapear", "clasificar_2", "artistas", "informe", "portadas", "web", "referencias",
+         "validar", "auditoria"]
 
 
-def test_sin_yaml_se_usa_la_lista_actual(tmp_path):
-    assert fases.cargar_fases(str(tmp_path / "no_existe.yaml")) == fases.FASES_POR_DEFECTO
+def test_el_orden_de_las_fases_es_el_de_siempre():
+    assert [f[0] for f in pipeline.FASES] == ORDEN and pipeline.FASES == fases.cargar_fases()
+
+
+def test_sin_el_fichero_de_fases_se_para_y_lo_dice(tmp_path):
+    """N9.518: antes había una copia de la lista en el código, que se podía quedar vieja sin que nadie lo viera."""
+    with pytest.raises(ValueError, match="no hay fases"):
+        fases.cargar_fases(str(tmp_path / "no_existe.yaml"))
 
 
 def test_cada_modulo_de_las_fases_se_puede_importar_por_nombre():
@@ -54,7 +58,7 @@ def test_una_fase_nueva_solo_con_yaml_se_ejecuta(tmp_path, monkeypatch):
     import subprocess
     subprocess.run([sys.executable, "-m", lista[-1][1], *lista[-1][2]], check=True, cwd=tmp_path, env=dict(os.environ, PYTHONPATH=str(tmp_path)))
     assert marca.read_text() == "hecho"
-    assert [f[0] for f in pipeline.pendientes({"fases": {}})] == [f[0] for f in fases.FASES_POR_DEFECTO]
+    assert [f[0] for f in pipeline.pendientes({"fases": {}})] == ORDEN
 
 
 def test_lee_escribe_de_una_fase_nueva_completan_los_contratos(tmp_path):

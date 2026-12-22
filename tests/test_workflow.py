@@ -87,7 +87,7 @@ def test_aviso_no_interpola_el_evento_dentro_de_la_orden_y_dice_si_es_parcial():
     txt = open(os.path.join(RAIZ, ".github/workflows/aviso.yml"), encoding="utf-8").read()
     run = "\n".join(p["run"] for p in _wf("aviso.yml")["jobs"]["avisar"]["steps"] if "run" in p)
     assert "${{" not in run, "los valores del evento van por env:, no dentro del script"
-    assert "CARGA PARCIAL" in txt and "Pasos que fallaron" in txt
+    assert "scraper.aviso" in run and "Pasos que fallaron" in txt
 
 
 # ---- N1.4–N1.6 (7-dic-2026): publicar la web no espera a las cargas de datos ----
@@ -448,3 +448,60 @@ def test_un_paso_informativo_no_puede_parar_la_publicacion():
     w = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github/workflows/pruebas.yml").read_text(encoding="utf-8"))
     sin = [p.get("name") for t in w["jobs"].values() for p in t["steps"] if p.get("continue-on-error") is True and not p.get("timeout-minutes")]
     assert not sin, sin
+
+
+def test_la_carga_no_usa_claude():
+    """N9.320: el paso no contestaba nada desde el 28-nov y llevaba una contraseña a la carga."""
+    from pathlib import Path
+    assert "claude" not in (Path(__file__).resolve().parents[1] / ".github/workflows/semanal.yml").read_text(encoding="utf-8").lower()
+
+
+def _instalar_chromium(tmp_path, npx, node):
+    """Ejecuta scripts/instalar_chromium.sh con un `npx` y un `node` falsos; devuelve (código, órdenes que recibió npx, segundos)."""
+    import subprocess
+    import time
+    (tmp_path / "ordenes").write_text("")
+    for nombre, cuerpo in (("npx", f'echo "$*" >> {tmp_path}/ordenes\n{npx}'), ("node", node)):
+        (tmp_path / nombre).write_text(f"#!/bin/bash\n{cuerpo}\n")
+        (tmp_path / nombre).chmod(0o755)
+    env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}", "TOPE_CHROMIUM": "1"}
+    t0 = time.time()
+    r = subprocess.run([os.path.join(RAIZ, "scripts/instalar_chromium.sh")], env=env, capture_output=True)
+    return r.returncode, (tmp_path / "ordenes").read_text().split("\n")[:-1], time.time() - t0
+
+
+def test_la_descarga_del_navegador_se_corta_y_se_reintenta(tmp_path):
+    """22-dic: la instalación de Chromium se quedó parada 17 minutos y frenó una publicación ya terminada."""
+    n, solo, con = tmp_path / "ordenes", "playwright install chromium", "playwright install --with-deps chromium"
+    # la primera descarga se cuelga; la segunda termina: no se toca Ubuntu
+    codigo, ordenes, seg = _instalar_chromium(tmp_path, f"[ $(wc -l < {n}) -ge 2 ] || sleep 60", "exit 0")
+    assert (codigo, ordenes) == (0, [solo, solo]) and seg < 20
+    # baja pero no arranca (faltan librerías): entonces sí los paquetes de Ubuntu
+    codigo, ordenes, _ = _instalar_chromium(tmp_path, "exit 0", f"grep -q with-deps {n}")
+    assert (codigo, ordenes) == (0, [solo, con])
+    # nunca funciona: el paso falla, no se da por bueno
+    assert _instalar_chromium(tmp_path, "exit 0", "exit 1")[0] == 1
+
+
+def test_ningun_workflow_descarga_chromium_por_su_cuenta():
+    for f in glob.glob(os.path.join(RAIZ, ".github/workflows/*.yml")):
+        assert not re.search(r"playwright install[^\n]*chromium", open(f, encoding="utf-8").read()), f
+
+
+def test_cada_accion_va_fijada_por_su_numero_exacto():
+    """N9.446: con `@v4` un cambio ajeno en la acción entraba solo en la carga. La versión va al lado, en un comentario: dependabot la mantiene."""
+    sueltas = []
+    for f in glob.glob(os.path.join(RAIZ, ".github/workflows/*.yml")):
+        for l in open(f, encoding="utf-8"):
+            if (m := re.search(r"\buses:\s*(\S+)(.*)", l)) and not l.strip().startswith("#") and not m[1].startswith("./"):
+                if not re.search(r"@[0-9a-f]{40}$", m[1]) or not re.search(r"#\s*v\d", m[2]):
+                    sueltas.append(f"{os.path.basename(f)}: {m[1]}")
+    assert sueltas == []
+
+
+def test_lo_que_la_configuracion_dice_que_va_en_la_cache_va_de_verdad():
+    """N9.453: config.yaml decía que el almacén de datos viajaba con la caché de Actions y ningún proceso lo guardaba."""
+    config = open(os.path.join(RAIZ, "data/config.yaml"), encoding="utf-8").read()
+    dichos = re.findall(r"^\s+\w+:\s*(data/\S+)\s*#.*viaja con la caché", config, re.M)
+    empaqueta = next(l for l in open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8") if "rutas=$(ls -d" in l).split()
+    assert dichos and [r for r in dichos if not any(r.startswith(c) for c in empaqueta if c.startswith("data/"))] == []

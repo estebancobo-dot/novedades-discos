@@ -18,7 +18,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | Fase | Qué hace | Segundos (carga del 21-dic, solo última pasada) |
 |---|---|---:|
 | recoger | lee las fuentes, une repetidos, busca en MusicBrainz y Bandcamp | 8.763 |
-| enriquecer | Deezer, Wikidata, Discogs, Last.fm, TheAudioDB | 3.429 |
+| enriquecer | Deezer, Wikidata, Discogs, TheAudioDB | 3.429 |
 | criticas | tabla de críticas de Wikipedia | 17 |
 | busqueda_inversa | busca reseñas de discos sin nota | 387 |
 | clasificar | subgéneros | 25 |

@@ -43,3 +43,32 @@ dominios:
     url: "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use"
     revisado: "2026-12-21"
     decision: "De la plantilla de valoraciones se guarda la nota y el enlace a la cita original; se atribuye la fuente"
+  # Servicios de enriquecido (N9.416): no son fuentes de data/fuentes.yaml; se comprueban por las direcciones de `peticiones.apis_documentadas`
+  theaudiodb.com:
+    uso: "Se puede leer, copiar y modificar lo que devuelve su API usando sus direcciones oficiales; la clave gratuita no vale para publicar en una tienda de aplicaciones; no se puede raspar su web ni presentar sus imágenes como propias"
+    url: "https://www.theaudiodb.com/docs_terms_of_use.php"
+    revisado: "2026-12-22"
+    decision: "Se usa solo el género y el estilo del artista, por su API y con la clave pública. No se usan sus imágenes. Si esto llega a ser una aplicación de tienda, hay que quitarla o pagar"
+  discogs.com:
+    uso: "Volcados mensuales bajo CC0; en la API, una parte es CC0 (datos del disco) y otra restringida, sin uso comercial"
+    url: "https://support.discogs.com/hc/en-us/articles/360009334593"
+    revisado: "2026-12-22"
+    leido_en: "extractos de un buscador: su página responde 403 y no se insiste"
+    uso_no_comercial: true
+    decision: "Solo se leen los estilos y géneros de un disco o artista, con la clave y el ritmo permitidos. No se usan precios, fotos ni datos de usuarios"
+  wikidata.org:
+    uso: "Datos estructurados bajo CC0"
+    url: "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    revisado: "2026-12-22"
+    decision: "Se leen los géneros en lotes de 50 y a ritmo bajo"
+  tidal.com:
+    uso: "Su robots.txt deja leer las páginas públicas a cualquiera menos a los rastreadores para entrenar IA y se reserva los derechos sobre minería de datos"
+    url: "https://tidal.com/robots.txt"
+    revisado: "2026-12-22"
+    decision: "Solo se comprueba si la página de un disco existe (200 o 404); no se lee ni se guarda su contenido"
+  metabrainz.org:
+    uso: "Volcados oficiales de MusicBrainz: CC0 los datos principales, CC BY-NC-SA los suplementarios"
+    url: "https://metabrainz.org/datasets/postgres-dumps"
+    revisado: "2026-12-22"
+    uso_no_comercial: true
+    decision: "Una descarga completa por volcado, como piden; los datos con licencia NC solo se usan mientras la web sea no comercial"
