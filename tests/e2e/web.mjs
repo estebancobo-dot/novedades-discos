@@ -3678,17 +3678,18 @@ if (corre('B')) {
     comprobar(f.con.produccion === 'Ana Prod' && f.con.musicos === 'Luis Bat (batería, guitarra), Eva Voz (voz)' && f.con.masterizacion === 'Mar <b>Final</b>' && f.cona === 'https://musicbrainz.org/artist/' + m && !Object.keys(f.sin).length, `N9.100: la ficha enseña productor y músicos cuando existen (${JSON.stringify(f.con)}) y nada si no los hay (${JSON.stringify(f.sin)})`, 'X308');
     await ctx.close();
   }
-  // X312 (N9.491): lista fija de búsquedas reales, con y sin erratas: lo esperado sale entre las tres primeras sugerencias y no se baja ningún año entero; un sello se abre con su trozo
+  // X312 (N9.491, N9.563): lista fija de búsquedas reales, con y sin erratas: lo esperado sale entre las tres primeras sugerencias y no se baja ningún año entero; un sello se abre con su trozo
   {
     const lista = JSON.parse(fs.readFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), 'busquedas.json'), 'utf8'));
     const ctx = await ctxN9(412), p = await ctx.newPage(), pedidos = []; await listoN9(p); p.on('request', r => { if (/\/data\/(anio|mes)\//.test(r.url())) pedidos.push(r.url()); });
     const r = await p.evaluate(async lista => {
       await cargarNombres(); await cargarTitulos(); const hay = { artista: new Set(NOMBRES.a.map(x => x.t)), sello: new Set(NOMBRES.s.map(x => x.t)), disco: new Set(TITULOS.map(x => x.t)) };
       const mal = []; let hechas = 0; $('#q').focus();
-      for (const x of lista) { if (!hay[x.tipo].has(norm(x.espera))) continue;
-        hechas++; $('#q').value = x.q; await cargarBuscar(x.q); if (!hayCoincidencia(x.q)) await cargarParecidos(x.q); sugerir(x.q);
-        const tres = [...document.querySelectorAll('#sugerencias [role=option]')].slice(0, 3).map(li => li.dataset.artista ? 'artista:' + norm(li.dataset.artista) : li.dataset.sello ? 'sello:' + norm(li.dataset.sello) : 'disco:' + norm(li.querySelector('.s-nombre').textContent));
+      for (const x of lista) { await cargarCanciones(x.tipo === 'cancion' ? x.espera : x.q); if (x.tipo === 'cancion' ? !(CANCIONES.get(claveBuscar(x.espera)) || []).some(c => c.t === norm(x.espera)) : !hay[x.tipo].has(norm(x.espera))) continue;
+        hechas++; $('#q').value = x.q; await cargarBuscar(x.q); await cargarCanciones(x.q); if (!hayCoincidencia(x.q)) await cargarParecidos(x.q); sugerir(x.q);
+        const tres = [...document.querySelectorAll('#sugerencias [role=option]')].slice(0, 3).map(li => li.dataset.artista ? 'artista:' + norm(li.dataset.artista) : li.dataset.sello ? 'sello:' + norm(li.dataset.sello) : (li.dataset.cancion != null ? 'cancion:' : 'disco:') + norm(li.querySelector('.s-nombre').textContent));
         if (!tres.includes(x.tipo + ':' + norm(x.espera))) mal.push(`${x.q} → ${tres.join(', ') || 'nada'}`); }
+      for (const q of ['live', 'music']) { Object.assign(estado, sinFiltros(), { q, desde: '', hasta: '' }); actualizar(); await new Promise(f => setTimeout(f, 1200)); if (!busquedaLista()) mal.push(q + ': no llega'); }      // N9.563: ni una palabra muy corriente baja los años
       const sello = NOMBRES.s.find(x => claveBuscar(x.nombre) && x.n >= 5); irSello(sello.nombre); await new Promise(f => setTimeout(f, 1500));
       return { mal, hechas, sello: sello.nombre, n: sello.n, salen: DATOS.discos.filter(d => pasa(d)).length }; }, lista);
     comprobar(r.hechas >= lista.length / 2 && !r.mal.length && !pedidos.length && r.salen === r.n, `N9.491: ${r.hechas} de ${lista.length} búsquedas probadas (las demás no están en el catálogo), ${r.mal.length} mal ${r.mal.join(' | ')}; años bajados: ${pedidos.length}; el sello «${r.sello}» enseña ${r.salen} de ${r.n} discos`, 'X312');

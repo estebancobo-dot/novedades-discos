@@ -282,6 +282,7 @@ function pintarVista() {
       + (estado.q && !estado.milista ? `<p class="vacio-nota">${t("busqueda.todos_los_anios")}</p>` : "") + salida + `</div>`
       + (parecidos.length ? `<section class="bloque" data-seccion="quisiste"><h2><span>${t("busqueda.quisiste")}</span></h2><ul class="quisiste">${parecidos.map(x =>
         x.d ? `<li><button class="abre-ficha fila" data-id="${esc(x.d.id)}"><span class="portada t-mini">${portadaHTML(x.d, false, "48px")}</span><span class="s-tipo">${t("sug.disco")}</span> <b>${esc(x.d.titulo)}</b> <span>${esc(x.d.artista)}</span></button></li>`
+            : x.c ? `<li><button class="abre-ficha fila" data-id="${esc(x.id)}"><span class="s-tipo">${t("sug.cancion")}</span> <b>${esc(x.c)}</b> <span>${esc(x.a)}</span></button></li>`
             : x.s ? `<li><button class="enlace-filtro" data-ir-sello="${esc(x.s)}"><span class="s-tipo">${t("sug.sello")}</span> <b>${esc(x.s)}</b></button></li>`
             : `<li><button class="enlace-filtro" data-ir-artista="${esc(x.a)}"><span class="s-tipo">${t("sug.artista")}</span> <b>${esc(x.a)}</b></button></li>`).join("")}</ul></section>` : "");
     pintarMeses(); return;

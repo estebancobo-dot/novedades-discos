@@ -1,8 +1,8 @@
 """N9.102-4.9: `data/buscar/<clave>.json`, el buscador sin bajar los años enteros (1,5 MB).
 
 La clave de una palabra son sus primeras `letras` letras (o la palabra entera si es más corta); cada fichero lleva los discos, en el formato del índice, que
-tienen una palabra así en el artista, el título o el sello. La web pide solo el de la palabra más larga de lo buscado. Las claves tan corrientes que su fichero
-pesaría casi como los años («the», «records») no se escriben: van en `sin` y, si no hay otra palabra, la web baja los años como antes."""
+tienen una palabra así en el artista, el título o el sello. La web pide solo el de la palabra más larga de lo buscado. Las claves muy corrientes («the», «records»)
+van en `sin`: la web solo pide su fichero si no hay otra palabra (N9.563; antes no se escribían y se bajaban los años enteros)."""
 from __future__ import annotations
 
 import bisect
@@ -30,7 +30,7 @@ def claves(disco: dict, letras: int) -> set[str]:
 
 
 def ficheros_buscar(base: str, indice: list[dict], cfg: dict | None = None) -> dict:
-    """Escribe los ficheros y devuelve lo que necesita la web: {"letras": n, "sin": [claves no escritas]}."""
+    """Escribe los ficheros y devuelve lo que necesita la web: {"letras": n, "sin": [claves corrientes, solo si no hay otra]}."""
     cfg = cfg or {}
     letras, maximo = int(cfg.get("letras", 3)), int(cfg.get("trozo_max", 1000))
     trozos: dict[str, list[dict]] = {}
@@ -40,9 +40,8 @@ def ficheros_buscar(base: str, indice: list[dict], cfg: dict | None = None) -> d
     carpeta = _carpeta_nueva(base, "data/buscar")
     sin = sorted(c for c, ds in trozos.items() if len(ds) > maximo)
     for c, ds in trozos.items():
-        if len(ds) <= maximo:
-            with open(os.path.join(carpeta, f"{c}.json"), "w", encoding="utf-8") as f:
-                json.dump(ds, f, ensure_ascii=False, separators=(",", ":"))
+        with open(os.path.join(carpeta, f"{c}.json"), "w", encoding="utf-8") as f:
+            json.dump(ds, f, ensure_ascii=False, separators=ESPACIOS)
     return {"letras": letras, "sin": sin}
 
 
@@ -66,7 +65,7 @@ def _puestos(valores: dict[str, int]) -> dict[str, float]:
     return {k: bisect.bisect_left(orden, v) / len(orden) if v else 0.0 for k, v in valores.items()}
 
 
-def ficheros_nombres(base: str, discos: list[dict], senales: dict, famas: dict, sin: list[str], letras: int = 3) -> None:
+def ficheros_nombres(base: str, discos: list[dict], senales: dict, famas: dict, letras: int = 3) -> None:
     """N9.491: lo que el buscador necesita para sugerir y para las erratas sin bajar los años enteros.
 
     `data/nombres.json`: artistas [nombre, nº de discos] del más al menos conocido, y sellos [nombre, nº de discos] del que más tiene al que menos.
@@ -80,8 +79,30 @@ def ficheros_nombres(base: str, discos: list[dict], senales: dict, famas: dict, 
     titulos: dict[str, int] = {}
     for d in discos:
         t = norma(d["titulo"])
-        if claves({"artista": "", "titulo": t}, letras) - set(sin):          # sin una palabra que tenga fichero no se podría llegar al disco
+        if claves({"artista": "", "titulo": t}, letras):          # sin una palabra que tenga fichero no se podría llegar al disco
             titulos[t] = max(titulos.get(t, 0), famas.get(d["id"]) or 0)
     for nombre, x in (("nombres", datos), ("titulos", sorted(titulos, key=lambda t: (-titulos[t], t)))):
         with open(os.path.join(base, f"data/{nombre}.json"), "w", encoding="utf-8") as f:
             json.dump(x, f, ensure_ascii=False, separators=ESPACIOS)
+
+
+def ficheros_canciones(base: str, discos: list[dict], letras: int = 3, maximo: int = 400) -> int:
+    """N9.563: `data/canciones/<clave>.json`, las canciones con una palabra que empieza así: [título, id del disco, artista], de la más a la menos oída
+    (el puesto de Deezer que ya trae cada canción). Una canción en varios discos del mismo artista sale una vez, en el que más se oye. De cada clave se
+    guardan las `maximo` más oídas: una canción poco oída se encuentra por su palabra menos corriente. Devuelve cuántas canciones distintas hay."""
+    mejor: dict[tuple[str, str], tuple] = {}
+    for d in discos:
+        for c in d.get("canciones") or []:
+            titulo = (c.get("t") or "").strip()
+            k = (norma(titulo), norma(d["artista"]))
+            if titulo and (k not in mejor or (c.get("r") or 0) > mejor[k][0]):
+                mejor[k] = (c.get("r") or 0, titulo, d["id"], d["artista"])
+    trozos: dict[str, list[tuple]] = {}
+    for (t, _), x in mejor.items():
+        for c in claves({"artista": "", "titulo": t}, letras):
+            trozos.setdefault(c, []).append(x)
+    carpeta = _carpeta_nueva(base, "data/canciones")
+    for c, xs in trozos.items():
+        with open(os.path.join(carpeta, f"{c}.json"), "w", encoding="utf-8") as f:
+            json.dump([list(x[1:]) for x in sorted(xs, key=lambda x: (-x[0], x[1], x[2]))[:maximo]], f, ensure_ascii=False, separators=ESPACIOS)
+    return len(mejor)

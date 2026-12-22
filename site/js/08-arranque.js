@@ -31,13 +31,13 @@ function eventos() {
     const v = e.target.value;
     clearTimeout(TEMP_Q); ESCRIBIENDO = true;
     if (v.trim() && v.trim().length < 2) { cerrarSugerencias(); return; }          // con una letra no se busca todavía
-    const corta = !COMPLETO && /^[\x20-\x7e]*$/.test(v) && (!claveBuscar(v) || largoBuscado(v) < (DATOS.buscar?.letras || 0));      // «the w», «wi»: aún se está escribiendo; no se baja todo por eso
-    Promise.all([cargarNombres(), corta && !claveBuscar(v) ? null : cargarBuscar(v)]).then(() => { if ($("#q").value === v) sugerir(v); });
+    const corta = !COMPLETO && /^[\x20-\x7e]*$/.test(v) && (!claveBuscar(v, false) || largoBuscado(v) < (DATOS.buscar?.letras || 0));      // «the w», «wi»: aún se está escribiendo; no se baja todo por eso
+    Promise.all([cargarNombres(), corta && !claveBuscar(v, false) ? null : cargarBuscar(v), claveBuscar(v, false) ? cargarCanciones(v) : null]).then(() => { if ($("#q").value === v) sugerir(v); });
     TEMP_Q = setTimeout(() => {           // escribir una búsqueda sale de la página del artista (antes la ignoraba)
       // N9.484: y también de Géneros, Lo mejor y Próximos, que no enseñaban lo buscado («Nada para wilco» en Lo mejor 2026)
       const q = e.target.value.trim(); ESCRIBIENDO = false;
       if (q && (estado.artista || estado.generos || ["mejor", "calendario"].includes(estado.orden))) { nuevoPaso(); Object.assign(estado, { artista: "", generos: false, orden: "fecha" }, fechasRecientes()); }
-      estado.q = q; estado.tandas = 1; actualizar(); }, corta && v.trim() ? 900 : COMPLETO || claveBuscar(v) ? ESPERA_BUSQUEDA_MS : 200);      // N9.102-4.1: con el índice entero ya cargado la búsqueda tarda ~40 ms: se espera menos (medido: 216 → ~140 ms hasta el resultado)
+      estado.q = q; estado.tandas = 1; actualizar(); }, corta && v.trim() ? 900 : COMPLETO || claveBuscar(v, false) ? ESPERA_BUSQUEDA_MS : 200);      // N9.102-4.1: con el índice entero ya cargado la búsqueda tarda ~40 ms: se espera menos (medido: 216 → ~140 ms hasta el resultado)
   });
   $("#q").addEventListener("keydown", e => {
     const ul = $("#sugerencias"), ops = [...ul.querySelectorAll("[role=option]")];

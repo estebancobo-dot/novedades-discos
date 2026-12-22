@@ -2281,7 +2281,7 @@ requisitos:
   comprobaciones:
   - web:X311
 - id: X312
-  texto: El buscador sugiere artistas, discos y sellos, lo más conocido primero, y encuentra con erratas sin bajar los años enteros (lista fija de búsquedas)
+  texto: El buscador sugiere artistas, discos, canciones y sellos, lo más conocido primero, y encuentra con erratas sin bajar los años enteros (lista fija de búsquedas)
   origen: data/tareas.yaml (N9.491)
   capa: web
   comprobaciones:

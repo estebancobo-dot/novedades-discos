@@ -28,5 +28,12 @@
 {"q": "napalm", "tipo": "sello", "espera": "Napalm Records"},
 {"q": "the life of a showgirl", "tipo": "disco", "espera": "The Life of a Showgirl"},
 {"q": "age of quarell", "tipo": "disco", "espera": "Age of Quarrel: 40 Years of Quarrel"},
-{"q": "hard headed woman", "tipo": "disco", "espera": "Hard Headed Woman"}
+{"q": "hard headed woman", "tipo": "disco", "espera": "Hard Headed Woman"},
+{"q": "the fate of ophelia", "tipo": "cancion", "espera": "The Fate of Ophelia"},
+{"q": "ophelia taylor", "tipo": "cancion", "espera": "The Fate of Ophelia"},
+{"q": "zombie lady", "tipo": "cancion", "espera": "Zombie Lady"},
+{"q": "city walls", "tipo": "cancion", "espera": "City Walls"},
+{"q": "run to you", "tipo": "cancion", "espera": "Run To You"},
+{"q": "oldies station", "tipo": "cancion", "espera": "Oldies Station"},
+{"q": "look at my life", "tipo": "cancion", "espera": "Look at My Life"}
 ]

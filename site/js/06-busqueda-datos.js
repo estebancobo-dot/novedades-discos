@@ -132,6 +132,20 @@ let NOMBRES = null, NOMBRES_PROMESA = null, TITULOS = null, TITULOS_PROMESA = nu
 const PARECIDOS = new Map();                    // búsqueda normalizada → [{ a } | { s } | { d }]: lo más parecido, ya calculado
 const filaNombre = ([nombre, n]) => ({ nombre, n, t: norm(nombre) });
 const cargarNombres = () => NOMBRES_PROMESA ??= pedirJSON("data/nombres.json").then(x => { NOMBRES = { a: x.a.map(filaNombre), s: x.s.map(filaNombre) }; }).catch(() => { NOMBRES_PROMESA = null; });      // sin él, los de los discos ya cargados
+// N9.563: canciones con una palabra que empieza así: [título, id del disco, artista], la más oída primero (data/canciones/<clave>.json, unos 15 KB)
+const CANCIONES = new Map();
+function cargarCanciones(q) {
+  const k = claveBuscar(q); if (!k || !DATOS.buscar.canciones || Array.isArray(CANCIONES.get(k))) return Promise.resolve();
+  if (!CANCIONES.has(k)) CANCIONES.set(k, fetch(`data/canciones/${k}.json`).then(r => { if (r.status === 404) return []; if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(x => { CANCIONES.set(k, x.map(([c, id, a]) => ({ c, id, a, t: norm(c), ta: norm(a) }))); }).catch(() => { CANCIONES.delete(k); }));      // sin él, se busca sin canciones
+  return CANCIONES.get(k);
+}
+function cancionesDe(q, maximo) {
+  const l = CANCIONES.get(claveBuscar(q)), palabras = q.split(" "); if (!Array.isArray(l) || q.length < 3) return [];
+  const res = [];
+  for (const x of l) { let r = rango(x.t, q, palabras); if (r === 9 && palabras.length > 1 && palabras.some(p => empiezaPalabra(x.t, p)) && palabras.every(p => empiezaPalabra(x.t, p) || empiezaPalabra(x.ta, p))) r = 3; if (r < 9) res.push({ x, r }); }
+  return res.sort((a, b) => a.r - b.r).slice(0, maximo);      // (a igualdad, el orden del fichero: la más oída)
+}
 const cargarTitulos = () => TITULOS_PROMESA ??= pedirJSON("data/titulos.json").then(x => { TITULOS = x.map(t => ({ t })); }).catch(() => { TITULOS_PROMESA = null; });
 function nombresDe() {
   if (NOMBRES) return NOMBRES;
@@ -193,6 +207,7 @@ const discosConTitulo = ts => { const s = new Set(ts); return DATOS.discos.filte
 // lo más parecido a una búsqueda sin resultados; con lo que haya cargado (sin red)
 function parecidosA(texto, maximo = 6) {
   const q = limpiaBusqueda(texto), hechos = PARECIDOS.get(q); if (hechos) return hechos;
+  const cs = cancionesDe(q, maximo).filter(x => x.r < 9); if (cs.length) return cs.map(({ x }) => ({ c: x.c, id: x.id, a: x.a }));      // es una canción, no una errata
   const n = nombresDe(), a = conErratas(n.a, q, 3), s = conErratas(n.s, q, 2);
   const titulos = TITULOS || [...new Set(DATOS.discos.map(d => d._nt ??= norm(d.titulo)))].map(t => ({ t }));
   const ds = discosConTitulo(conErratas(titulos, q, 4).map(x => x.x.t));
@@ -201,11 +216,14 @@ function parecidosA(texto, maximo = 6) {
 // lo mismo, pidiendo antes los nombres, los títulos y el trozo de los discos que salgan
 function cargarParecidos(texto) {
   const q = limpiaBusqueda(texto); if (PARECIDOS.has(q)) return Promise.resolve();
+  return cargarCanciones(q).then(() => cancionesDe(q, 1).length ? PARECIDOS.set(q, parecidosA(texto)) : cargarErratas(texto, q));
+}
+function cargarErratas(texto, q) {
   return Promise.all([cargarNombres(), COMPLETO ? null : cargarTitulos()])
     .then(() => COMPLETO || !TITULOS ? null : Promise.all([...new Set(conErratas(TITULOS, q, 4).map(x => x.x.t).filter(claveBuscar))].map(cargarBuscar)))
     .then(() => { const r = parecidosA(texto); PARECIDOS.set(q, r); });
 }
-// U9 y N9.491: sugerencias mientras se escribe, en tres grupos (artistas, discos y sellos; teclado: flechas, Intro y Esc)
+// U9 y N9.491: sugerencias mientras se escribe, en grupos (artistas, discos, canciones y sellos; teclado: flechas, Intro y Esc)
 function sugerir(texto) {
   const ul = $("#sugerencias"), q = limpiaBusqueda(texto);
   if (q.length < 2) { cerrarSugerencias(); return; }
@@ -219,19 +237,21 @@ function sugerir(texto) {
     if (r < 9) discos.push({ d, r });
   }
   discos.sort((a, b) => a.r - b.r || b.d.puntos - a.d.puntos || (a.d.fecha < b.d.fecha ? 1 : -1));
-  if (!arts.length && !sellos.length && q.length >= 4) {          // errata: se comparan los nombres y, si tampoco, los títulos
+  const canciones = cancionesDe(q, 3);
+  if (!arts.length && !sellos.length && !canciones.length && q.length >= 4) {          // errata: se comparan los nombres y, si tampoco, los títulos
     arts = conErratas(nombres.a, q, 3); sellos = conErratas(nombres.s, q, 1);
     if (!discos.length && !PARECIDOS.has(q)) { cargarParecidos(texto).then(() => { if ($("#q").value === texto && document.activeElement === $("#q")) sugerir(texto); }); if (!arts.length && !sellos.length) { cerrarSugerencias(); return; } }
     if (!discos.length) for (const x of PARECIDOS.get(q) || []) if (x.d) discos.push({ d: x.d, r: 5 });
   }
-  const ds = discos.slice(0, 8 - arts.length - sellos.length);
-  if (!arts.length && !ds.length && !sellos.length) { cerrarSugerencias(); return; }
+  const ds = discos.slice(0, Math.max(2, 8 - arts.length - sellos.length - canciones.length));
+  if (!arts.length && !ds.length && !sellos.length && !canciones.length) { cerrarSugerencias(); return; }
   // qué grupo va primero: el que lleva el nombre exacto; si no, artistas, discos y sellos
-  const a0 = arts[0], s0 = sellos[0], d0 = ds[0];
+  const a0 = arts[0], s0 = sellos[0], d0 = ds[0], c0 = canciones[0];
   const grupos = [
     ["artistas", a0 ? (a0.r === 0 ? 0 : a0.r === 1 || (a0.r === 2 && a0.i < 1500) ? 1 : a0.r === 2 ? 3 : 6) : 9, arts.map(({ x }) => [`data-artista="${esc(x.nombre)}"`, `<span class="s-nombre">${esc(x.nombre)}</span><small>${t("discos.n", { n: x.n })}</small>`])],
     ["discos", d0 ? (d0.r === 0 ? 2 : d0.r < 3 ? 4 : d0.r === 3 ? 5 : 8) : 9, ds.map(({ d }) => [`data-id="${esc(d.id)}"`, `<span class="portada s-cara">${portadaHTML(d, false, "40px")}</span><span class="s-nombre">${esc(d.titulo)}</span><small>${esc(d.artista)}</small>`])],
-    ["sellos", s0 ? (s0.r === 0 && s0.x.n > 2 ? .5 : s0.r === 1 ? 4.5 : s0.r === 5 ? 7 : 5.5) : 9, sellos.map(({ x }) => [`data-sello="${esc(x.nombre)}"`, `<span class="s-nombre">${esc(x.nombre)}</span><small>${t("discos.n", { n: x.n })}</small>`])],
+    ["canciones", c0 ? (c0.r === 0 ? 2.5 : c0.r < 3 ? 4.7 : 5.2) : 9, canciones.map(({ x }) => [`data-id="${esc(x.id)}" data-cancion`, `<span class="s-nombre">${esc(x.c)}</span><small>${esc(x.a)}</small>`])],
+    ["sellos", s0 ? (s0.r === 0 && s0.x.n > 2 ? .5 : s0.r === 1 ? (s0.x.n >= 20 ? 2.2 : 4.5) : s0.r === 5 ? 7 : 5.5) : 9, sellos.map(({ x }) => [`data-sello="${esc(x.nombre)}"`, `<span class="s-nombre">${esc(x.nombre)}</span><small>${t("discos.n", { n: x.n })}</small>`])],
   ].filter(g => g[2].length).sort((x, y) => x[1] - y[1]);
   let i = 0;
   ul.innerHTML = grupos.map(([g, , filas]) => `<li class="s-grupo" role="presentation">${t("sug." + g)}</li>`
@@ -422,15 +442,16 @@ function cargarTop(k) {
 }
 // N9.102-4.9: buscar pide data/buscar/<clave>.json (los discos con una palabra que empieza así; scraper/web/buscar.py) en vez de los años enteros (1,5 MB).
 const BUSCAR = new Map();                    // clave → promesa de su fichero (o true si ya está)
-function claveBuscar(q) {                    // la de la palabra más larga; "" si solo hay palabras demasiado corrientes o en otro alfabeto
+function claveBuscar(q, corrientes = true) {      // la de la palabra más larga; las muy corrientes («the», «live»), solo si no hay otra; "" si todo está en otro alfabeto
   const c = DATOS.buscar; if (!c) return "";
-  let mejor = "", largo = 0;
+  let mejor = "", largo = 0, comun = "", largoComun = 0;
   for (const p of norm(q).split(/\s+/)) {
     const m = p.match(/[\p{L}\p{N}]+/u); if (!m) continue;
     const k = m[0].slice(0, c.letras), entera = m[0].length >= c.letras || m.index + m[0].length < p.length;      // «ma» puede seguir («margo»); «r» en «r.e.m.», no
-    if ((entera || p === norm(q).trim()) && m[0].length > largo && /^[a-z0-9]+$/.test(k) && !c.sin.includes(k)) { mejor = k; largo = m[0].length; }
+    if (!(entera || p === norm(q).trim()) || !/^[a-z0-9]+$/.test(k)) continue;
+    if (c.sin.includes(k)) { if (m[0].length > largoComun) { comun = k; largoComun = m[0].length; } } else if (m[0].length > largo) { mejor = k; largo = m[0].length; }
   }
-  return mejor;
+  return mejor || (corrientes ? comun : "");
 }
 function cargarBuscar(q) {
   const k = claveBuscar(q);
