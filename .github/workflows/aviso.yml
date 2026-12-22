@@ -25,7 +25,11 @@ jobs:
       || github.event.workflow_run.conclusion == 'failure'
     steps:
       # N9.84/A14+A16: los valores del evento se pasan por `env` (no se interpolan dentro de la orden: un nombre de rama con comillas no puede inyectar
-      # nada) y el aviso dice POR QUÉ: carga parcial (parada por tiempo), pasos que fallaron (p. ej. la caché no se guardó).
+      # nada) y el aviso dice POR QUÉ: pasos que fallaron (p. ej. la caché no se guardó), carga parcial y fuentes que se han bloqueado (scraper/aviso.py).
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          sparse-checkout: scraper
+          persist-credentials: false
       - name: Comentar en #30
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -44,12 +48,10 @@ jobs:
             # N9.81-H: prueba de humo. No tiene carga a medias ni estado en `datos`: el resultado por fase está en el resumen de la ejecución y en data/resumen_humo.json de la rama datos-humo
             extra="$extra **PRUEBA DE HUMO** (no publica nada; datos solo en la rama datos-humo): tabla por fase en el resumen de la ejecución."
           elif [ "$NOMBRE" = "Actualización de datos y web" ]; then
-            est=$(gh api "repos/$REPO/contents/data/estado_pipeline.json?ref=datos" --jq .content 2>/dev/null | base64 -d 2>/dev/null || echo '{}')
-            if [ "$(echo "$est" | jq -r '.parcial // false')" = "true" ]; then
-              pend=$(echo "$est" | jq -r '[.fases | to_entries[] | select(.value.estado != "hecha") | .key] | join(", ")')
-              extra="$extra **CARGA PARCIAL** ($(echo "$est" | jq -r '.motivo_parcial // "sin motivo"')): no está completa; fases pendientes: $pend. La ejecución diaria continúa."
-            elif [ "$(echo "$est" | jq -r '.terminada // false')" != "true" ] && [ "$(echo "$est" | jq -r '.modo // empty')" != "" ]; then
-              extra="$extra La ejecución sigue a medias (no terminada)."
-            fi
+            mkdir -p /tmp/estados
+            for f in estado_pipeline estado_pipeline_manual estado_fuentes; do
+              gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/data/$f.json?ref=datos" > "/tmp/estados/$f.json" 2>/dev/null || true
+            done
+            extra="$extra $(python3 -m scraper.aviso "$ID" /tmp/estados || echo 'No se pudo leer el estado de la carga.')"
           fi
           gh api "repos/$REPO/issues/30/comments" -f body="Aviso automático: «$NOMBRE» en \`$RAMA\` terminó con **$CONCLUSION** ($URL).$extra"

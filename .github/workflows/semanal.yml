@@ -54,11 +54,11 @@ jobs:
       # 7-dic (N1.2): las cargas de datos trabajan SOLO en la rama `datos` (con el código de main) y solo suben a `datos`.
       # Así un cambio de la web en main no choca con una carga larga, ni espera a que acabe. La web se publica
       # con el código de main y los datos de `datos` (publicar.yml).
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
           ref: datos
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with:
           python-version: "3.12"
           cache: pip
@@ -81,7 +81,7 @@ jobs:
       # no van a git (scraper.pipeline.git_guardar las excluye), así que esta caché es lo único que las conserva.
       - name: Recuperar páginas y lecturas guardadas de la ejecución anterior (un solo fichero)
         id: cache_restaurar
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: ${{ runner.temp }}/cache-datos/cache.tar.zst
           key: cache-datos-${{ github.run_id }}
@@ -96,14 +96,14 @@ jobs:
           fi
       # N9.81-A6: índice local de los release-groups de MusicBrainz (lo construye volcados.yml). Si no existe, recoger usa solo la API.
       - name: Recuperar el índice local de MusicBrainz (si existe)
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: data/cache/volcado_mb.jsonl.gz
           key: volcado-mb-no-existe
           restore-keys: volcado-mb-
       # N9.312: índice de artistas del volcado (fichas y discografías de nuestros artistas); si no existe, `artistas` usa la API.
       - name: Recuperar el índice de artistas del volcado (si existe)
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: data/cache/volcado_artistas.jsonl.gz
           key: volcado-artistas-no-existe
@@ -174,13 +174,13 @@ jobs:
       - name: Guardar páginas y lecturas para la próxima ejecución
         id: cache_guardar
         if: always() && steps.cache_empaquetar.outputs.empaquetada == 'si'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: ${{ runner.temp }}/cache-datos/cache.tar.zst
           key: cache-datos-${{ github.run_id }}
       # ---- Validación automática de todas las capas (scraper/validar.py + prueba en navegador) ----
       # N9.84/A17: la validación (6-8 min) solo corre si la carga terminó o paró a propósito; tras un fallo temprano no tiene nada que validar
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         if: always() && (steps.fases.outputs.resultado == 'ok' || steps.fases.outputs.resultado == 'parcial')
         with: {node-version: 22}
       - name: Validación automática (prueba en navegador + comprobaciones de cada capa)
@@ -334,11 +334,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
           ref: datos
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with:
           python-version: "3.12"
           cache: pip
@@ -365,7 +365,7 @@ jobs:
           echo "HUMO_CODIGO_SHA=$SHA" >> "$GITHUB_ENV"
       - name: Recuperar páginas y lecturas guardadas (solo lectura; el humo no guarda caché)
         id: cache_restaurar
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: ${{ runner.temp }}/cache-datos/cache.tar.zst
           key: cache-datos-${{ github.run_id }}
@@ -375,7 +375,7 @@ jobs:
           f="$RUNNER_TEMP/cache-datos/cache.tar.zst"
           if [ -f "$f" ]; then tar -I zstd -xf "$f" && echo "Caché restaurada: $(find data/cache -type f | wc -l) ficheros"; else echo "Caché fría: todo se descarga (más lento)"; fi
       - name: Recuperar el índice local de MusicBrainz (si existe)
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
         with:
           path: data/cache/volcado_mb.jsonl.gz
           key: volcado-mb-no-existe

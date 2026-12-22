@@ -312,9 +312,9 @@ def test_no_encontrado_frente_al_volcado_no_caduca_hasta_el_volcado_siguiente(tm
 
 
 def test_el_indice_del_volcado_lleva_version(tmp_path):
-    from scraper.volcado_mb import Indice
+    from scraper.volcado_mb import Indice, escribir_reducido
     p = str(tmp_path / "i.json.gz")
-    Indice().guardar(p)
+    escribir_reducido(iter([]), p)
     assert Indice.cargar(p).version and Indice().version is None
 
 

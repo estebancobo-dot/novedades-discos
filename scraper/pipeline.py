@@ -169,6 +169,29 @@ def ejecucion_vigente(estado: dict | None, modo: str, hoy: dt.datetime, dias: in
     return hoy - inicio < dt.timedelta(days=CADUCIDAD_DIAS if dias is None else dias)
 
 
+def sha_del_codigo() -> str | None:
+    """N9.454: la versión del código con la que corre la carga. En la Action es la de `main` (se copia sobre `datos` con `ramas sincronizar`),
+    no la de GITHUB_SHA ni la de HEAD, que es la de los datos."""
+    for ref in (["origin/main"] if os.environ.get("GITHUB_ACTIONS") else []) + ["HEAD"]:
+        try:
+            r = subprocess.run(["git", "rev-parse", "--short=10", "--verify", "-q", ref], cwd=RAIZ, capture_output=True, text=True, timeout=10)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        if r.returncode == 0:
+            return r.stdout.strip() or None
+    return None
+
+
+def apuntar_pasada(estado: dict) -> None:
+    """Quién y con qué código hizo cada pasada de esta ejecución. No se fija el código entre pasadas: el 21-dic convino que una reanudación
+    trajera los arreglos; así un resultado raro se puede explicar."""
+    pasada = {"id": identidad_ejecucion()["id"], "codigo": sha_del_codigo(), "fecha": ahora()}
+    previas = estado.setdefault("pasadas", [])
+    if previas and previas[-1].get("codigo") != pasada["codigo"]:
+        print(f"El código ha cambiado desde la pasada anterior: {previas[-1].get('codigo')} → {pasada['codigo']}", flush=True)
+    estado["pasadas"] = (previas + [pasada])[-50:]
+
+
 def nueva_ejecucion(modo: str) -> dict:
     inicio = ahora()
     os.environ["NOVEDADES_EJECUCION"] = inicio          # las fases (hijos) llevan la misma identidad
@@ -495,6 +518,7 @@ def _main(args: list[str]) -> int:
     if manual:
         estado["manual"] = True
         print(f"Ejecución a la carta: su estado va a {os.path.basename(p_estado)} (el de {os.path.basename(p_principal)} no se toca).", flush=True)
+    apuntar_pasada(estado)
     _guardar(p_estado, estado)
     git = "--git" in args
     os.environ["NOVEDADES_EJECUCION"] = estado.get("inicio") or ahora()

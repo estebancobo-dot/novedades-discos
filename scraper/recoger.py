@@ -259,12 +259,12 @@ def fase_preparar(c):
         raise SystemExit("recoger --incremental: no hay candidatos previos (data/candidatos/*.jsonl.gz ni almacén). No se sigue en modo "
                          "completa a escondidas: lanza la carga completa (sin --incremental) o restaura la rama `datos`.")
     incremental = pide_incremental and hay_candidatos
-    log(f"Modo de lectura: {'incremental' if incremental else 'completa'} (pedido: {'incremental' if pide_incremental else 'completa'}; candidatos previos: {'sí' if hay_candidatos else 'no'})")
     # --fusionar: lee toda la ventana (no solo las últimas semanas) pero conserva lo recogido antes;
     # útil con --solo para añadir fuentes nuevas sin rehacer la recogida completa.
     fusionar = incremental or ("--fusionar" in args and hay_candidatos)
     rec = config.get("recogida") or {}
     lectura_desde = hoy - dt.timedelta(days=int(rec.get("dias_relectura_incremental", 21))) if incremental else desde - margen
+    log(f"Modo de lectura: {'incremental' if incremental else 'completa'} (pedido: {'incremental' if pide_incremental else 'completa'}; candidatos previos: {'sí' if hay_candidatos else 'no'}); se lee desde {lectura_desde.isoformat()}")
     c.huella_ventana = ventana_huella(config, args, incremental)
     nav = Navegador(config, RAIZ)
     por_id = {f["id"]: f for f in fuentes}
@@ -358,6 +358,7 @@ def fase_leer(c):
         estado["fuentes"][f["id"]]["historial_aporta"] = (previo.get(f["id"]) or {}).get("historial_aporta") or []      # N9.103-1.6
         log(f"  {res.estado} · {len(res.items)} items · {res.detalle.strip()[:120]}")
         items.extend(res.items)
+    estado["bloqueadas_nuevas"] = bloqueadas_nuevas(estado["fuentes"], previo)      # N9.81-A16: lo dice el aviso de fin de carga
     c.estado, c.items, c.lecturas, c.p_estado_prev = estado, items, lecturas, p_estado_prev
 
 def fase_agrupar(c):
@@ -746,10 +747,20 @@ def fase_escribir(c):
 
 
 # ---------------------------------------------------------------- helpers
+def bloqueadas_nuevas(ahora: dict, antes: dict) -> dict[str, str]:
+    """{nombre: motivo} de las fuentes que hoy no se dejan leer (bloqueada o prohibida) y en la recogida anterior sí."""
+    mal = ("bloqueada", "prohibida")
+    return {v.get("nombre") or k: f"{v['estado']}: {(v.get('detalle') or '').strip()[:120]}" for k, v in ahora.items()
+            if v.get("estado") in mal and (antes.get(k) or {}).get("estado") not in mal}
+
+
 def _indice_local(config: dict):
     """Índice del volcado de MusicBrainz si existe el fichero (`enriquecimiento.musicbrainz_indice`); si no, None (todo por la API)."""
     r = (config.get("enriquecimiento") or {}).get("musicbrainz_indice")
-    if not r or not os.path.exists(ruta(r)):
+    if not r:
+        return None
+    if not os.path.exists(ruta(r)):              # N9.404: sin él todo va por la API, a una petición por segundo: la carga pasa de horas a días
+        print(f"::warning title=Falta el índice de MusicBrainz::No está {r}: cada disco se preguntará por la API y la carga tardará mucho más. Lo construye el proceso «Volcados».", flush=True)
         return None
     try:
         from .volcado_mb import Indice

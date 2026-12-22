@@ -419,13 +419,19 @@ def fusionar_etiquetas_extra(previas: list[dict] | None, nuevas: list[dict]) -> 
     return salida
 
 
-def portada_de_resena(d: dict, nav, roles: dict) -> str | None:
+def portada_de_resena(d: dict, nav, roles: dict, vistas: dict | None = None, dias: int = 180) -> str | None:
     """J1 (4-dic): sin portada en Deezer ni Cover Art Archive, la imagen principal de la página de su reseña
-    (solo si el archivo lleva el título del disco o "cover"; lectores.portada_de_pagina)."""
+    (solo si el archivo lleva el título del disco o "cover"; lectores.portada_de_pagina).
+    N9.551: `vistas` recuerda las páginas leídas sin portada, para no pedirlas otra vez en `dias`."""
     from .lectores import portada_de_pagina
+    vistas = {} if vistas is None else vistas
+    caduca = (dt.date.today() - dt.timedelta(days=dias)).isoformat()
     for r in (d.get("resenas") or []) + (d.get("fuentes") or []):
         url, fid = r.get("url"), (r.get("fuente") or r.get("id") or "")
         if not url or roles.get(fid.split(":")[0]) != "resena":
+            continue
+        k = f"sinp:{normalizar(d.get('titulo'))}|{url}"
+        if (vistas.get(k) or "") > caduca:
             continue
         try:
             pag = nav.get(url)
@@ -435,6 +441,8 @@ def portada_de_resena(d: dict, nav, roles: dict) -> str | None:
             img = portada_de_pagina(pag.texto, d.get("titulo"))
             if img:
                 return img
+        if pag.estado in (200, 404, 410):
+            vistas[k] = dt.date.today().isoformat()
     return None
 
 
@@ -554,7 +562,7 @@ def main():
             extra += [{"etiqueta": e, "origen": "discogs"}
                       for e in ex.discogs(d.get("enlaces", {}).get("discogs"), enl_art.get("discogs"), d["titulo"])]
         if not d.get("portada") and not (d.get("deezer") or {}).get("portada") and cfg.get("portada_de_resena", True):
-            pr = portada_de_resena(d, nav, roles)  # J1: la carátula de la página de su reseña
+            pr = portada_de_resena(d, nav, roles, ex.cache, int(cfg.get("portada_resena_dias", 180)))  # J1: la carátula de la página de su reseña
             if pr:
                 d["portada"], d["portada_origen"] = pr, "resena"
         u_tidal = (d.get("enlaces") or {}).get("tidal")

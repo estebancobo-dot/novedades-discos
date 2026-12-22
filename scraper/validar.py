@@ -1008,15 +1008,18 @@ def terminos_de(fuente: dict, terminos: dict) -> tuple[str, dict | None]:
     return "por_defecto", terminos.get("por_defecto")
 
 
-def terminos_pendientes(fuentes: dict, terminos: dict, hoy: dt.date, raiz_site: str | None = None) -> list[str]:
+def terminos_pendientes(fuentes: dict, terminos: dict, hoy: dt.date, raiz_site: str | None = None, apis: list[str] | None = None) -> list[str]:
     """N9.322: problemas del registro de términos (data/terminos.yaml): fuente activa sin términos, sin fecha `revisado` o con la
-    revisión más vieja que `revision_max_dias`; y ficheros `no_publicar` que están en `site/` (la web generada)."""
+    revisión más vieja que `revision_max_dias`; servicio de enriquecido (`apis`) sin entrada propia (N9.416); y ficheros `no_publicar` que están en `site/` (la web generada)."""
     max_dias = int(terminos.get("revision_max_dias", 400))
     out, vistos = [], set()
-    for i, f in fuentes.items():
+    servicios = {u: {"web": u} for u in apis or []}
+    for i, f in {**fuentes, **servicios}.items():
         if f.get("activa", f.get("activo")) is False:
             continue
         dom, t = terminos_de(f, terminos)
+        if i in servicios and dom == "por_defecto":        # lo de «páginas de revistas» no vale para una API
+            t = None
         if not t:
             out.append(f"{i}: sin términos en data/terminos.yaml")
             continue
@@ -1044,7 +1047,7 @@ def terminos_fuentes(c):
     p = ruta(c.rutas.get("terminos", "data/terminos.yaml"))
     if not os.path.exists(p):
         return R("fallo", None, "falta data/terminos.yaml")
-    mal = terminos_pendientes(c.fuentes, cargar_yaml(p), c.hoy, ruta("site"))
+    mal = terminos_pendientes(c.fuentes, cargar_yaml(p), c.hoy, ruta("site"), (c.config.get("peticiones") or {}).get("apis_documentadas"))
     n = sum(1 for f in c.fuentes.values() if f.get("activa", f.get("activo")) is not False)
     return R("fallo" if mal else "ok", n - len(mal), f"{n} fuentes activas; {len(mal)} con problemas de términos", mal)
 

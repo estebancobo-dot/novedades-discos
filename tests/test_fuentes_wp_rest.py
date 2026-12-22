@@ -5,7 +5,7 @@ import yaml
 
 RAIZ = Path(__file__).resolve().parent.parent
 FUENTES = {f["id"]: f for f in yaml.safe_load((RAIZ / "data" / "fuentes.yaml").read_text(encoding="utf8"))["fuentes"]}
-WP = ["scm_resenas", "scm_noticias", "whiskeyriff", "twangville", "klof", "metalplanet", "folking"]
+WP = ["scm_resenas", "scm_noticias", "whiskeyriff", "twangville", "klof", "metalplanet", "folking", "louderthanwar", "psychedelicbaby"]
 
 
 def test_fuentes_wp_rest_configuradas():

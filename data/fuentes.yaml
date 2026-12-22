@@ -773,9 +773,9 @@ fuentes:
   familia: todas
   rol: resena
   mixta: true
-  lector: rss
-  urls: [https://louderthanwar.com/feed/]
-  paginacion: {plantilla: "https://louderthanwar.com/feed/?paged={n}", desde: 2, hasta: 340}     # F2-02 (13-dic-2026): tope antes en N páginas; la lectura para por fecha (medido: la página siguiente al tope seguía en 200)
+  lector: wp_rest
+  urls: [https://louderthanwar.com/wp-json/wp/v2/posts]
+  wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # N9.402: 2.828 entradas desde 2025 = 29 peticiones (por el feed eran 58 min, a 10 s cada una)
   excluir: '(?i)reissue|re-?release|box set|anniversary|live review|festival|single review|ep review|compilation|book'
   patrones:
     # "Armitage Shanks: Charge Of The Shite Brigade – album review"
@@ -791,9 +791,9 @@ fuentes:
   familia: todas
   rol: noticia
   mixta: true
-  lector: rss
-  urls: [https://www.psychedelicbabymag.com/feed]
-  paginacion: {plantilla: "https://www.psychedelicbabymag.com/feed?paged={n}", desde: 2, hasta: 200}     # F2-02 (13-dic-2026): tope antes en N páginas; la lectura para por fecha (medido: la página siguiente al tope seguía en 200)
+  lector: wp_rest
+  urls: [https://www.psychedelicbabymag.com/wp-json/wp/v2/posts]
+  wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # N9.402: 1.483 entradas desde 2025 = 15 peticiones (por el feed eran 50 min, a 20 s cada una)
   excluir: '(?i)reissue|re-?release|anniversary|interview|episode|\bEP\b|single|compilation'
   patrones:
     - '(?i)^{{ART}}\s+{{VERBO}}\b[^“"‘\n]*?\b(?:album|LP|record|full-length)\b[,:]?\s*{{T}}'

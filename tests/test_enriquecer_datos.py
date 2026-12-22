@@ -69,3 +69,23 @@ def test_e2_entrada_antigua_en_lista_se_acepta_y_el_tope_no_la_pierde(tmp_path):
     ex = Extras(Nav(tadb), {"theaudiodb": {"max_por_carga": 0, "url": "https://tadb.example/?s={artista}"}}, str(p))
     assert ex.theaudiodb("Banda X") == ["Blues"] and ex.nav.urls == [] and ex.tadb_fecha("Banda X") == "0"
     assert ex.theaudiodb("Otra") == [] and ex.nav.urls == []  # tope 0: no pregunta
+
+
+def test_una_pagina_de_resena_sin_portada_no_se_vuelve_a_pedir():
+    """N9.551: cada carga bajaba unas 350 páginas de reseñas buscando una portada que no estaba."""
+    from scraper.enriquecer import portada_de_resena
+    pedidas = []
+
+    class Nav:
+        def get(self, url):
+            pedidas.append(url)
+            return Resp(200, "<html><body>sin imagen</body></html>")
+
+    d = {"titulo": "Disco", "resenas": [{"fuente": "r", "url": "https://r.example/1"}]}
+    vistas = {}
+    for _ in range(2):
+        assert portada_de_resena(d, Nav(), {"r": "resena"}, vistas, 180) is None
+    assert len(pedidas) == 1
+    vistas = {k: "2020-01-01" for k in vistas}
+    portada_de_resena(d, Nav(), {"r": "resena"}, vistas, 180)
+    assert len(pedidas) == 2

@@ -299,6 +299,8 @@ busqueda_inversa:
   reintento_dias: 30       # lo que no se encontró no se vuelve a preguntar hasta pasado este tiempo
   reintento_error_dias: 1  # un fallo pasajero (red, 5xx) se reintenta pronto, no a los 30 días (I3)
   sin_buscador_dias: 90    # una web sin buscador de WordPress (404 / no JSON) se deja este tiempo (I3)
+  sin_aciertos_tope: 100   # N9.551: revista con tantas preguntas y ninguna reseña hallada…
+  sin_aciertos_dias: 90    # …se deja este tiempo (Blues Blast: 339 preguntas, un tercio del total, y 0 reseñas)
   guardar_cada: 100        # punto de control de la caché cada N consultas (I4)
   coincide_titulo_min_letras: 3        # I5: un título más corto («Up», «Go») no basta para fiarse del titular
   coincide_fecha_tolerancia_dias: 120  # I5: la reseña debe caer a ± estos días de la fecha del disco (si se conocen las dos)
@@ -333,6 +335,7 @@ enriquecimiento:
     discogs: {activo: true, variable_token: DISCOGS_TOKEN, intervalo_con_token: 1.1}   # el token es opcional; con él el límite es 60/min (1,1 s), sin él 25/min (2,5 s en peticiones.intervalos)
     guardar_candidatos_cada: 2000   # N9.307: cada tantos discos se escribe `candidatos` (punto de control; un corte no pierde la fase)
     deezer: {activo: true, canciones: true, reintentar_dias: 7, dias_fecha_cercana: 60, ventana_reintento: {antes_dias: 7, despues_dias: 14}}   # N9.103-2.11: un «no está» con fecha solo se reintenta entre fecha−7 y fecha+14 días
+    portada_resena_dias: 180     # N9.551: la página de una reseña en la que no había portada no se vuelve a pedir en este tiempo (eran ~350 por carga)
     acumular_etiquetas: true     # N9.103-2.3: etiquetas_extra se acumulan (no se rehacen de cero) y no se repiten
     similitud_minima: 0.86       # búsquedas por texto (Deezer, Discogs, TheAudioDB): artista y título devueltos se parecen al menos esto (1 = iguales)
     tidal: {comprobar: true, max_por_carga: 1500, dias_vivo: 60, dias_muerto: 14}   # N0.17: quita los enlaces a discos que Tidal ya no tiene
@@ -354,7 +357,7 @@ rutas:
   cache_http: data/cache/http
   cache_lecturas: data/cache/lecturas  # lo leído de cada fuente (para reanudar)
   cache_musicbrainz: data/cache/musicbrainz.json   # caché ANTIGUA: con almacen.activo solo se lee una vez para importarla
-  almacen_datos: data/almacen_datos.db   # N9.102-P4: candidatos, discos y descartados (~100 MB: fuera de git, viaja con la caché de Actions)
+  almacen_datos: data/almacen_datos.db   # N9.102-P4: candidatos, discos y descartados (~100 MB, fuera de git). No se guarda entre cargas: se vuelve a llenar con los ficheros de la rama `datos`
   almacen: data/novedades.db           # N9.102-P3: almacén SQLite (WAL); MusicBrainz y, luego, el resto de datos
   almacen_http: data/cache/http/almacen.db   # N9.102-P3: páginas HTTP aparte (GB; fuera de git, viaja con la caché de Actions)
   cache_bandcamp: data/cache/bandcamp.json

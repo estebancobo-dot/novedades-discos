@@ -13,7 +13,7 @@ from scraper.config import cargar_config
 from scraper.http import Caida, Navegador, Respuesta
 from scraper.musicbrainz import MusicBrainz
 from scraper.util import dias_escalonados
-from scraper.volcado_mb import Indice, indexar
+from scraper.volcado_mb import Indice, escribir_reducido
 
 
 class NavMB:
@@ -65,7 +65,7 @@ def test_el_indice_local_evita_la_api_solo_en_aciertos(tmp_path):
     rgs = [{"id": f"loc{i}", "title": f"Disco Local {i}", "primary-type": "Album", "first-release-date": "2026-03-01",
             "artist-credit": [{"name": f"Artista Local {i}", "joinphrase": "", "artist": {"id": f"al{i}"}}]} for i in range(50)]
     ruta = str(tmp_path / "indice.json.gz")
-    Indice(indexar(rgs)).guardar(ruta)
+    escribir_reducido(iter(rgs), ruta)
     ind = Indice.cargar(ruta)
     assert len(ind) == 50
     nav = NavMB()

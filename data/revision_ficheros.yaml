@@ -124,6 +124,7 @@ bloques:
     requirements-dev.txt: {leido: 2026-12-22, veredicto: se_queda, alternativa: "pip con versiones fijas; uv sería más rápido", tareas: [N9.518]}
     requirements.txt: {leido: 2026-12-22, veredicto: se_queda, alternativa: "pip con versiones fijas; quitada una librería de pago que nadie usaba", tareas: [N9.518]}
     scraper/auditoria.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "sin equivalente: cruza peticiones con pruebas", tareas: [N9.522]}
+    scraper/aviso.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Antes era bash con jq dentro del proceso y no se podía probar", tareas: []}
     scraper/informe.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Datasette o Evidence para mirar los datos; el informe repite cuentas que ya hace validar", tareas: [N9.103-7.10, N9.493]}
     scraper/probar.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "herramienta manual para ajustar una fuente", tareas: [N9.523]}
     scraper/tareas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "GitHub Projects; se queda porque falla si una tarea no dice cómo se comprueba", tareas: [N9.522]}

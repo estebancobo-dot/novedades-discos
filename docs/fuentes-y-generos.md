@@ -213,7 +213,7 @@ Contando solo discos «con señal» (10 oyentes o 2 fuentes que no sean radar) l
 
 ### Decisiones que siguen vigentes
 - Ante un bloqueo se para y no se insiste. Bandcamp 1 petición cada 4 s. MusicBrainz 1 por segundo.
-- TheAudioDB se mantiene (217 discos dependen de él), pero sus condiciones no están registradas.
+- TheAudioDB se mantiene (217 discos dependen de él). Sus condiciones permiten usar los datos de su API (`data/terminos.yaml`).
 - Deezer: uso no comercial y su fichero de radar no se publica (`data/terminos.yaml`, vigilado por `tests/test_terminos.py`).
 - Umbral de reseñas 30 % y de muestra 65 %, ya decididos (`config.yaml:515-518`).
 
