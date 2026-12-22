@@ -1,0 +1,23 @@
+{
+ "fama_deezer": {
+  "hecho": "2026-12-22",
+  "huella": "664feff5c07049a0470824f3ba8012914edc7d9c",
+  "minutos": 1.17,
+  "pendientes": 0,
+  "peticiones": 281
+ },
+ "fama_listenbrainz": {
+  "hecho": "2026-12-22",
+  "huella": "5e58d783bdcc11bb3b232a2192ff2b88ebadb379",
+  "minutos": 0.12,
+  "pendientes": 0,
+  "peticiones": 14
+ },
+ "popularidad": {
+  "hecho": "2026-12-22",
+  "huella": "7509253fa099dc748b382e8b99227eae3c5bd7f3",
+  "minutos": 1.3,
+  "pendientes": 0,
+  "peticiones": 140
+ }
+}
