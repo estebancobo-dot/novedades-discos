@@ -658,6 +658,7 @@ fuentes:
   # el patrón solo vale para esa categoría (no para Books, Live Reviews, Columns of the Year…).
   patrones_categoria:
     Reviews: ['^(?P<artista>[^–\n]+?)\s+[–-]\s+(?P<titulo>[^\n]+?)\s*$']
+  resena_si_url: 'thequietus\.com/quietus-reviews/(?!live|book|film|art-|reissue)'      # 22-dic-2026: 266 discos salían sin su crítica
   patrones: *noticias
 
 # ============================================================ NUEVAS (22-nov): synth/dark, metal, punk
@@ -712,6 +713,8 @@ fuentes:
   patrones:
     - '^(?P<artista>.+?)\s+[–-]\s+(?P<titulo>.+?)\s+Review$'
   nota: '(?i)Rating:\s*(?P<nota>\d(?:\.\d)?\s*/\s*5)(?:\.0)?'
+  # N9.81-F2-20 (22-dic-2026): el feed corta el texto antes de la nota, pero la entrada la lleva como etiqueta («3.5»). Comprobado: coincide en 402 de 402
+  nota_etiqueta: {patron: '[0-5]\.[05]', sobre: 5}
 
 - id: distortedsound
   nombre: Distorted Sound – reseñas

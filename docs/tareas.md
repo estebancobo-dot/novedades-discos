@@ -74,11 +74,12 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 12. **N9.81-C-T-A7** · en curso — Que el bloqueo de un solo servidor (Wikidata, Deezer, ListenBrainz) no pare la carga entera: hoy la fase artistas devuelve error y no se llega a escribir la web.
    - Se comprueba: Prueba: con Deezer bloqueado la fase termina con aviso y las siguientes se ejecutan
    - Encontrado: 22-dic: artistas pasa a ser fase no crítica. Subido
-13. **N9.535** — Las alarmas de «esta fuente ha caído» no saltan en las cargas que se cortan y se reanudan: 65 de 72 fuentes no tienen historial (Get Ready to ROCK! bajó de 541 a 145 y sigue en verde).
+13. **N9.535** · en curso — Las alarmas de «esta fuente ha caído» no saltan en las cargas que se cortan y se reanudan: 65 de 72 fuentes no tienen historial (Get Ready to ROCK! bajó de 541 a 145 y sigue en verde).
    - Se comprueba: Prueba: leer, cortar antes de escribir y reanudar deja una sola entrada en el historial y la caída de 541 a 145 avisa
-14. **N9.403** — recoger no pierde lo ya leído: capturar el fallo por disco (emparejado), por página (rss/wp_rest) y por artista (radar MB), conservar lo leído al bloquear (N9.81-B-R7) y emparejar primero lo que más valor tiene (radares con mbid, ventana reciente).
+   - Encontrado: 22-dic: una lectura reutilizada tras un corte cuenta una vez. Hecho con su prueba; falta verlo en una carga
+14. **N9.403** · en curso — recoger no pierde lo ya leído: capturar el fallo por disco (emparejado), por página (rss/wp_rest) y por artista (radar MB), conservar lo leído al bloquear (N9.81-B-R7) y emparejar primero lo que más valor tiene (radares con mbid, ventana reciente).
    - Se comprueba: Prueba: un 403 en la página 3 conserva las páginas 1-2; una excepción en un disco no tira el emparejado; el orden de emparejado es por valor
-   - Encontrado: 22-dic: Si una web corta a mitad de la lectura, se tira todo lo que ya se había leído de ella.
+   - Encontrado: 22-dic: hecho por página en los tres lectores (rss, wp_rest y texto): si la web corta se para y se conserva lo leído. Falta por disco, por artista y el orden del emparejado
 15. **N9.476** — Que una carga larga se vigile a sí misma: (a) contar en `recoger` cuántas peticiones son de cosas ya guardadas y avisar en los primeros minutos si pasan de un tope; (b) comparar el ritmo real con el estimado y avisar si se desvía mucho (el 21-dic se estimaron 2.955 s y pasaron más de 5 h sin aviso); (c) una prueba de «segunda pasada»: con la caché real de la rama `datos`, repetir la fase no debe pedir casi nada. La prueba humo no lo vio porque solo mira que las fases acaben, no cuánto piden.
    - Se comprueba: Prueba que quita el arreglo N9.475 y comprueba que la alarma salta; y con el arreglo no salta
    - Encontrado: 22-dic: Evita otra carga perdida: el 21-dic se pidieron 6.181 discos que ya estaban guardados y nadie avisó en 5 horas. Ya se escribe el contador; falta la alarma y la prueba de «segunda pasada».
@@ -116,9 +117,9 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 25. **N9.423** — `python -m scraper.clasificar --simular`: repite toda la clasificación sobre el almacén en solo lectura (≈8 s), imprime acierto exacto, principal y hF y cuántos discos cambian; para probar reglas sin lanzar la Action.
    - Se comprueba: Prueba: --simular no escribe nada y reproduce las cifras de la muestra
    - Encontrado: 22-dic: Permite ver en 10 segundos qué discos entran y salen antes de tocar una etiqueta; sin eso se cambian reglas a ciegas
-26. **N9.422** — Wikidata en mapear acotado: conjunto fijo de unas 300 etiquetas con respuesta revisada para probar cada cambio, recorrido de 1-2 niveles y que el antepasado coincida con la familia; corregir `mathcore → grindcore` con un fichero de correcciones manuales que viva en `main` (el CSV está solo en `datos`).
+26. **N9.422** · en curso — Wikidata en mapear acotado: conjunto fijo de unas 300 etiquetas con respuesta revisada para probar cada cambio, recorrido de 1-2 niveles y que el antepasado coincida con la familia; corregir `mathcore → grindcore` con un fichero de correcciones manuales que viva en `main` (el CSV está solo en `datos`).
    - Se comprueba: Prueba: las 45 etiquetas frecuentes dan ≤3 errores con Wikidata simulado; mathcore deja de caer en grindcore
-   - Encontrado: 22-dic: Quita 427 discos que no son de los géneros del usuario (353 usos de «harsh noise wall»; música clásica; baile duro) y sube el acierto a 70,0 %. Añadir: fichero de correcciones a mano en main que mande sobre Wikidata y la regla de alias amplios también para lo que venga de Wikidata
+   - Encontrado: 22-dic: hecho con un fichero de correcciones (data/correcciones_etiquetas.yaml) que manda sobre lo automático: 435 discos fuera (249 de Rumonoise, clásica, tecno) y mathcore pasa a metalcore en la próxima clasificación. Falta: conjunto de etiquetas de prueba y limitar cuánto sube Wikidata
 27. **N9.498** · en curso — Un artista que publica en masa llena la web: Rumonoise (1 oyente en ListenBrainz) tiene 249 discos en el catálogo y ocupa 85 de los 1.497 del índice de la portada. Regla general y configurable (discos por artista y mes sin reseña ni oyentes), nunca un nombre escrito a mano.
    - Se comprueba: En la web publicada, ningún día o semana enseña más de dos discos de un mismo artista poco conocido sin desplegar (tests/test_portadas_propias.py y la vista por días de septiembre)
    - Encontrado: 22-dic: no se quita ninguno del catálogo; en cada semana o día, dos discos a la vista por artista poco conocido y el resto tras «Ver menos conocidos». Subido: falta verlo publicado
@@ -137,22 +138,22 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Registros 50832804126, 50904414854 y 50958663327
 32. **N9.107** · en curso — La carga de 14-dic dejó data/discos.json con 17.281 discos (antes 13.013), 474 con título en alfabeto no latino (japonés, cirílico, griego) y ids de 1 carácter ('7','x','11'): se coló música que no es en inglés y las pruebas de Pruebas fallan (id demasiado corto, índice de 5,84 MB frente a 338 B/disco, portada de 2.071 KB). Averiguar por qué entran (qué fuente, qué filtro de idioma falla), arreglar el filtro de idioma/alfabeto y la generación del id (mínimo y unicidad con alfabeto no latino), y comprobar que la web publicada no cambia hasta que esté arreglado.
    - Se comprueba: data/discos.json sin títulos en alfabeto no latino, ids de ≥3 caracteres únicos, tests/test_config_y_datos.py y fluidez verdes en Pruebas.
-   - Encontrado: 22-dic: 73 discos con el título entero en japonés u otro alfabeto siguen en la web: el filtro mira artista y título juntos, y un artista con nombre latino los salva. Los identificadores ya están bien. Ojo: las letras de adorno (𝒞𝑅𝒯) son latinas.
+   - Encontrado: 22-dic: los títulos enteros en otro alfabeto ya no salen (49 discos, 0 con reseña). Subido: falta verlo publicado
 33. **N9.538** — 4.771 de 12.745 artistas (The Cure, U2, Madonna…) siguen sin biografía ni miembros y 9.960 discografías se leyeron con una sola página: releerlas de la copia de MusicBrainz sin el tope de 1.000, que solo debe contar peticiones reales.
    - Se comprueba: En los 1.000 artistas más escuchados no queda ninguna ficha vieja y todas tienen rg_total
    - Une N9.103-5.7
    - Repartir de paso la fecha de los parecidos: el 74 % caduca la misma semana
 34. **N9.539** — La comprobación de discografías cortadas da un falso rojo (tres artistas completos con justo 100 filas) y no ve las 9.960 leídas a medias.
    - Se comprueba: J6 en verde con los datos del 22-dic y aviso con las que siguen sin total
-35. **N9.81-F1-44** — F1-44: `americanauk`: abrir solo las reseñas sin nota
+35. **N9.81-F1-44** · en curso — F1-44: `americanauk`: abrir solo las reseñas sin nota
    - Se comprueba: Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada
-   - Encontrado: 22-dic: 564 de las 945 críticas de Americana UK no tienen nota: siempre se abren las mismas 400 primeras, aunque ya la tengan, y nunca se llega a las demás.
-36. **N9.81-F2-05** — F2-05: Leer las reseñas de The Quietus
+   - Encontrado: 22-dic: las que ya tienen nota no gastan una de las 400 páginas. Hecho con su prueba; falta verlo en una carga
+36. **N9.81-F2-05** · en curso — F2-05: Leer las reseñas de The Quietus
    - Se comprueba: lector real sobre la página guardada da ≥ 10 items con artista y título correctos, 0 en «Books»/«Live Reviews»; los items sin datos no crecen
-   - Encontrado: 22-dic: Las críticas de The Quietus se leen pero se guardan como noticia: casi ninguna sale como crítica en la ficha del disco. Falta que la categoría Reviews cuente como reseña.
-37. **N9.81-F2-20** — F2-20: Angry Metal Guy: nota desde la etiqueta numérica
+   - Encontrado: 22-dic: 266 discos ganan su crítica de The Quietus sin otra carga (se reconocen por su dirección). Subido: falta verlo publicado
+37. **N9.81-F2-20** · en curso — F2-20: Angry Metal Guy: nota desde la etiqueta numérica
    - Se comprueba: ≥ 1.050 de 1.107 reseñas de AMG con nota; prueba con 5 casos reales
-   - Encontrado: 22-dic: 697 de las 1.118 críticas de Angry Metal Guy salen sin nota, y la nota está en las etiquetas de la entrada.
+   - Encontrado: 22-dic: la nota sale de la etiqueta: 1.105 de 1.118 con nota (coincide en las 402 que ya la tenían). Subido: falta verlo publicado
 38. **N9.550** — Quitar de la web lo que no es una reseña: unas 12 de las 51 que encontró la búsqueda por revistas son conciertos, vídeos, giras o avisos de venta, y se reponen en cada carga sin volver a mirarlas.
    - Se comprueba: Prueba con las 51 direcciones reales marcadas a mano: 0 malas aceptadas y ninguna buena perdida
    - Va antes de encender el índice por revista (N9.321), que multiplicaría las falsas

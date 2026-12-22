@@ -177,6 +177,7 @@ reglas:
   # Si MusicBrainz no sabe el idioma: "mantener" (marcado como sin verificar) o "descartar".
   idioma_desconocido: mantener
   max_no_latino: 0.5          # N9.107: se descarta el disco si más de esta parte de las letras de artista+título no son latinas (solo discos en inglés)
+  max_no_latino_titulo: 0.7   # N9.107: y si lo es más de esta parte de las letras del título solo (un artista de nombre latino salvaba un título entero en japonés)
   # EP: se descarta si alguna fuente o MusicBrainz lo dice. Si nadie dice el
   # tipo, cuenta como EP con <= pistas_max_ep pistas.
   pistas_max_ep: 6
