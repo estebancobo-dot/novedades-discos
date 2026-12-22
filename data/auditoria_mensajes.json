@@ -1,10 +1,10 @@
 {
  "cuenta": {
-  "datos": 101,
-  "fallo": 36,
+  "datos": 122,
+  "fallo": 31,
   "navegador": 20,
   "sin_prueba": 8,
-  "pendiente": 6,
+  "pendiente": 8,
   "rechazada": 1
  },
  "peticiones": [
@@ -61,9 +61,9 @@
    "requisitos": [
     "R10"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "R10 · mapeo_sin_pendientes: aviso"
+    "R10 · mapeo_sin_pendientes: ok (datos)"
    ]
   },
   {
@@ -197,9 +197,9 @@
     "R30",
     "X13"
    ],
-   "nivel": "fallo",
+   "nivel": "navegador",
    "detalle": [
-    "R30 · web:movil: falla",
+    "R30 · web:movil: pasa en el navegador",
     "X13 · web:X13: pasa en el navegador"
    ]
   },
@@ -213,9 +213,9 @@
     "R35",
     "P8"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "R31 · web_publicada: fallo",
+    "R31 · web_publicada: ok (datos)",
     "R35 · datos_al_dia: ok (datos)",
     "P8 · datos_al_dia: ok (datos)"
    ]
@@ -638,7 +638,7 @@
    "nivel": "fallo",
    "detalle": [
     "R37 · ejecucion_sin_parar: aviso",
-    "R31 · web_publicada: fallo",
+    "R31 · web_publicada: ok (datos)",
     "M11 · estudio_repetible: ok (datos)"
    ]
   },
@@ -820,7 +820,7 @@
     "P3 · descubrimiento_referencias: ok (datos)",
     "P8 · datos_al_dia: ok (datos)",
     "R43 · famosos_presentes: ok (datos)",
-    "R44 · perdidos_reportados: fallo"
+    "R44 · perdidos_reportados: aviso"
    ]
   },
   {
@@ -880,15 +880,15 @@
     "L5",
     "L6"
    ],
-   "nivel": "fallo",
+   "nivel": "navegador",
    "detalle": [
     "L1 · web:L1: pasa en el navegador",
     "L2 · web:L2: pasa en el navegador",
-    "L3 · idiomas_completos: aviso",
+    "L3 · idiomas_completos: ok (datos)",
     "L3 · web:L3: pasa en el navegador",
     "L4 · taxonomia_traducida: ok (datos)",
     "L4 · web:L4: pasa en el navegador",
-    "L5 · idiomas_completos: aviso",
+    "L5 · idiomas_completos: ok (datos)",
     "L5 · nombres_de_medios: ok (datos)",
     "L5 · web:L5: pasa en el navegador",
     "L6 · web:L6: pasa en el navegador"
@@ -924,7 +924,7 @@
     "U9",
     "U10"
    ],
-   "nivel": "navegador",
+   "nivel": "fallo",
    "detalle": [
     "U1 · web:U1: pasa en el navegador",
     "U2 · web:U2: pasa en el navegador",
@@ -936,7 +936,7 @@
     "U8 · web:U8: pasa en el navegador",
     "U9 · web:U9: pasa en el navegador",
     "U10 · rendimiento_movil: ok (datos)",
-    "U10 · web:U10: pasa en el navegador"
+    "U10 · web:U10: falla"
    ]
   },
   {
@@ -1010,7 +1010,7 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "R44 · perdidos_reportados: fallo",
+    "R44 · perdidos_reportados: aviso",
     "P3 · descubrimiento_referencias: ok (datos)",
     "R16 · fuentes_estado: ok (datos)"
    ]
@@ -1341,14 +1341,14 @@
     "X18",
     "U10"
    ],
-   "nivel": "navegador",
+   "nivel": "fallo",
    "detalle": [
     "X15 · web:X15: pasa en el navegador",
     "X16 · web:X16: pasa en el navegador",
     "X17 · web:X17: pasa en el navegador",
     "X18 · web:X18: pasa en el navegador",
     "U10 · rendimiento_movil: ok (datos)",
-    "U10 · web:U10: pasa en el navegador"
+    "U10 · web:U10: falla"
    ]
   },
   {
@@ -1532,9 +1532,9 @@
    "requisitos": [
     "R31"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "R31 · web_publicada: fallo"
+    "R31 · web_publicada: ok (datos)"
    ]
   },
   {
@@ -1664,9 +1664,9 @@
     "R31",
     "N7"
    ],
-   "nivel": "fallo",
+   "nivel": "pendiente",
    "detalle": [
-    "R31 · web_publicada: fallo",
+    "R31 · web_publicada: ok (datos)",
     "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
    ]
   },
@@ -1679,9 +1679,9 @@
     "R31",
     "N7"
    ],
-   "nivel": "fallo",
+   "nivel": "pendiente",
    "detalle": [
-    "R31 · web_publicada: fallo",
+    "R31 · web_publicada: ok (datos)",
     "N7 · paso del plan todavía sin hacer (data/plan_cierre.yaml)"
    ]
   },
@@ -2576,6 +2576,242 @@
    "mensaje": 374,
    "tambien": [],
    "pide": "Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hecho ya está subido",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q173",
+   "mensaje": 407,
+   "tambien": [],
+   "pide": "Las portadas y el resto de imágenes se siguen cargando muy lento",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q174",
+   "mensaje": 412,
+   "tambien": [],
+   "pide": "Estudio del estado del arte de UX moderna y usable, completo y por pantalla (funcional, estilos, usabilidad, navegación; técnico: frameworks y librerías; apps y webs similares gratis y de pago), con el mismo método que el rediseño de datos; lanzarlo en paralelo",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q175",
+   "mensaje": 418,
+   "tambien": [],
+   "pide": "Parar la carga y relanzarla con el arreglo; saber por qué hay fallos tan grandes en producción desde hace 3 semanas y que dejen de pasar",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q176",
+   "mensaje": 419,
+   "tambien": [],
+   "pide": "Pruebas de integración y validación de todo, como un producto profesional",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q177",
+   "mensaje": 420,
+   "tambien": [],
+   "pide": "No depender de una carga larga cada vez que hay algo nuevo: poder trabajar de otra forma",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q178",
+   "mensaje": 422,
+   "tambien": [],
+   "pide": "Seguir con las tareas de web a medias mientras corre la carga; saber si la carga global trae lo de la semanal y si lo hecho estas semanas vale para algo (lo da por deplorable)",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q179",
+   "mensaje": 423,
+   "tambien": [],
+   "pide": "Que copiar a la web las portadas de fuera y crear las miniaturas sea automático, sin tener que pedírselo",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q180",
+   "mensaje": 424,
+   "tambien": [],
+   "pide": "Seguir con las tareas de web; saber por qué aparecen fallos tan graves, si se ha revisado todo el código desde cero y por qué la web no hace consultas como una web normal",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q181",
+   "mensaje": 425,
+   "tambien": [],
+   "pide": "Analizar de verdad por qué todo es estático y cambiar la arquitectura si hace falta (pedido muchas veces)",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q182",
+   "mensaje": 426,
+   "tambien": [],
+   "pide": "Mirar el estado del arte de cómo están construidas las webs de este tipo antes de elegir la implementación",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q183",
+   "mensaje": 427,
+   "tambien": [
+    428
+   ],
+   "pide": "Saber qué se ha revisado y diseñado de verdad, y cómo lo hace la industria y las webs similares: que no sea un invento que siga funcionando mal",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q184",
+   "mensaje": 429,
+   "tambien": [],
+   "pide": "Que se contesten sus preguntas y se haga lo que dice, antes de ponerse a construir por cuenta propia",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q185",
+   "mensaje": 430,
+   "tambien": [],
+   "pide": "Confirmar al 100 % que el servidor no cobra y saber qué otras alternativas hay",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q186",
+   "mensaje": 431,
+   "tambien": [],
+   "pide": "Saber si todos los workflows se pasan al servidor nuevo o qué cambia exactamente",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q187",
+   "mensaje": 432,
+   "tambien": [],
+   "pide": "Que el servidor no sea solo para buscar: también filtrar por género, navegar, abrir un disco o un artista",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q188",
+   "mensaje": 433,
+   "tambien": [],
+   "pide": "Revisar los registros de las cargas y los ficheros que desbordan GitHub; no tener que crear una cuenta sin saber si cobra o si va a funcionar",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q189",
+   "mensaje": 434,
+   "tambien": [],
+   "pide": "Que las tareas tengan orden, fases y bloques claros en vez de cientos sueltas",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q190",
+   "mensaje": 436,
+   "tambien": [],
+   "pide": "Que aguante años de artistas, álbumes e información y entidades nuevas, en velocidad, búsqueda y cargas",
    "requisitos": [
     "P10"
    ],
