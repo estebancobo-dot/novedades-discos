@@ -831,11 +831,11 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       return !!e.offsetParent || getComputedStyle(e).position === 'fixed' ? r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight : false; }, sel);
     const x1 = { n: await p.locator('#secciones [data-destino]').count(), visible: await vis('#secciones'),
       activa: await p.getAttribute('#secciones [aria-current="page"]', 'data-destino') };
-    // X2: el primer disco empieza a ≤ 30 % del alto y no hay orden ni vistas encima
+    // X2: el contenido empieza a ≤ 30 % del alto y encima del primer disco solo están los botones de vista (N9.555, los pidió el usuario el 22-dic), no el orden
     const x2 = await p.evaluate(() => { const c = document.querySelector('#contenido').getBoundingClientRect().top;
       const t = document.querySelector('#contenido .tarjeta').getBoundingClientRect().top;
       const encima = [...document.querySelectorAll('#orden, .vistas')].filter(e => e.offsetParent && e.getBoundingClientRect().bottom <= t).length;
-      return { pct: Math.round(100 * c / innerHeight), disco: Math.round(100 * t / innerHeight), encima }; });
+      return { pct: Math.round(100 * c / innerHeight), disco: Math.round(100 * t / innerHeight), encima, orden: [...document.querySelectorAll('#orden')].filter(e => e.offsetParent && e.getBoundingClientRect().bottom <= t).length }; });
     // X3: ninguna sección en un desplegable
     const opciones = await p.evaluate(() => [...document.querySelectorAll('#orden option')].map(o => o.value));
     await seccion(p, 'mejor');
@@ -846,8 +846,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await p.waitForSelector('.cal-rejilla', { timeout: 10000 }).catch(() => {});
     const enProx = { cal: await p.locator('.cal-rejilla').count(), titulo: await p.title() };
     comprobar(x1.n === 4 && x1.visible && x1.activa === 'novedades' && enMejor.activa === 'mejor', `barra de 4 secciones a la vista, con la activa marcada (${x1.activa} → ${enMejor.activa})`, 'X1');
-    comprobar(x2.pct <= 30 && x2.disco <= 45 && x2.encima === 0,
-      `el contenido empieza al ${x2.pct} % de la pantalla (el primer disco, al ${x2.disco} %, máx. 45: los controles de 44 px de N9.122 subieron el tope desde 40) y sin orden ni vistas encima`, 'X2');
+    comprobar(x2.pct <= 30 && x2.disco <= 45 && x2.encima <= 1 && x2.orden === 0,
+      `el contenido empieza al ${x2.pct} % de la pantalla (el primer disco, al ${x2.disco} %, máx. 45: los controles de 44 px de N9.122 subieron el tope desde 40), sin orden encima y con un solo grupo de botones de vista (${x2.encima})`, 'X2');
     comprobar(!opciones.includes('mejor') && !opciones.includes('calendario') && enMejor.ranking > 0 && enProx.cal === 1,
       'Lo mejor y Próximos son secciones de la barra (no opciones del orden)', 'X3');
     // X6, X4, X8: Novedades → Lo mejor → disco → artista; «Atrás» dos veces vuelve paso a paso
@@ -3396,6 +3396,7 @@ if (corre('C')) {
       // N9.556: fotos donde no las había: Géneros y artistas parecidos
       await listoN9(p, '?generos=1&lang=es'); await p.waitForSelector('.genero');
       const gen = await p.evaluate(() => { const g = [...document.querySelectorAll('.genero')]; return { n: g.length, foto: g.filter(x => x.querySelector('.g-cara img')).length }; });
+      await listoN9(p, '?desde=2000-01-01&lang=es');      // en Géneros no hay discos cargados
       const par = await p.evaluate(async () => { const n = DATOS.discos[0].artista; ARTISTAS.set(claveArtista(n), { nombre: n, artistas: [], parecidos: [{ k: 'uno', n: 'Uno', dz: 27 }, { k: 'dos', n: 'Dos' }] }); irArtista(n); await new Promise(r => setTimeout(r, 800));
         const b = [...document.querySelectorAll('.a-parecidos .a-par')]; return { n: b.length, src: b[0]?.querySelector('img')?.src || '', redonda: Math.round(b[0]?.getBoundingClientRect().width || 0) }; });
       comprobar(gen.n > 40 && gen.foto >= gen.n - 3 && par.n === 2 && /deezer\.com\/artist\/27\/image/.test(par.src) && par.redonda === 88, `N9.556: ${gen.foto} de ${gen.n} géneros con portada y los artistas parecidos con su foto (${JSON.stringify(par)})`, 'X150');

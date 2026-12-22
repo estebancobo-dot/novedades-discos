@@ -1029,7 +1029,7 @@ requisitos:
   comprobaciones:
   - web:X1
 - id: X2
-  texto: 'El contenido empieza pronto: a ≤ 30 % del alto de pantalla (el primer disco a ≤ 40 %) y sin controles de orden ni de vista encima'
+  texto: 'El contenido empieza pronto: a ≤ 30 % del alto de pantalla (el primer disco a ≤ 45 %); encima solo van los botones de vista (N9.555), no el orden'
   origen: estudio de la web de diciembre de 2026
   capa: web
   comprobaciones:
