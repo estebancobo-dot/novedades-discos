@@ -1,7 +1,7 @@
 {
  "cuenta": {
-  "datos": 123,
-  "fallo": 30,
+  "datos": 124,
+  "fallo": 29,
   "navegador": 20,
   "sin_prueba": 8,
   "pendiente": 8,
@@ -524,7 +524,7 @@
    "nivel": "fallo",
    "detalle": [
     "P9 · peticiones_registradas: fallo",
-    "R37 · ejecucion_sin_parar: aviso"
+    "R37 · ejecucion_sin_parar: ok (datos)"
    ]
   },
   {
@@ -635,9 +635,9 @@
     "R31",
     "M11"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "R37 · ejecucion_sin_parar: aviso",
+    "R37 · ejecucion_sin_parar: ok (datos)",
     "R31 · web_publicada: ok (datos)",
     "M11 · estudio_repetible: ok (datos)"
    ]
@@ -658,9 +658,9 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: aviso",
+    "R37 · ejecucion_sin_parar: ok (datos)",
     "R38 · modulos_con_prueba: aviso",
-    "R39 · rendimiento_movil: fallo",
+    "R39 · rendimiento_movil: ok (datos)",
     "R12 · llm_sin_pago: ok (datos)",
     "R32 · web:mi_lista: pasa en el navegador",
     "R32 · web:calendario: pasa en el navegador",
@@ -713,7 +713,7 @@
    "nivel": "fallo",
    "detalle": [
     "P9 · peticiones_registradas: fallo",
-    "R37 · ejecucion_sin_parar: aviso"
+    "R37 · ejecucion_sin_parar: ok (datos)"
    ]
   },
   {
@@ -861,7 +861,7 @@
     "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)",
-    "R37 · ejecucion_sin_parar: aviso",
+    "R37 · ejecucion_sin_parar: ok (datos)",
     "K1 · capturas_al_dia: ok (datos)"
    ]
   },
@@ -935,7 +935,7 @@
     "U7 · web:U7: pasa en el navegador",
     "U8 · web:U8: pasa en el navegador",
     "U9 · web:U9: pasa en el navegador",
-    "U10 · rendimiento_movil: fallo",
+    "U10 · rendimiento_movil: ok (datos)",
     "U10 · web:U10: falla"
    ]
   },
@@ -1347,7 +1347,7 @@
     "X16 · web:X16: pasa en el navegador",
     "X17 · web:X17: pasa en el navegador",
     "X18 · web:X18: pasa en el navegador",
-    "U10 · rendimiento_movil: fallo",
+    "U10 · rendimiento_movil: ok (datos)",
     "U10 · web:U10: falla"
    ]
   },

@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-22T04:42:49+00:00",
+ "fecha": "2026-12-22T04:48:50+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -33,9 +33,9 @@
    "sin_comprobar": 3
   },
   "procesos": {
-   "ok": 16,
+   "ok": 18,
    "sin_comprobar": 3,
-   "aviso": 6,
+   "aviso": 4,
    "fallo": 1
   },
   "publicacion": {
@@ -47,13 +47,12 @@
    "fallo": 1
   },
   "validacion": {
-   "ok": 4,
-   "fallo": 1
+   "ok": 5
   },
   "web": {
-   "ok": 247,
-   "fallo": 3,
-   "sin_comprobar": 5
+   "ok": 248,
+   "sin_comprobar": 5,
+   "fallo": 2
   }
  },
  "requisitos": {
@@ -439,7 +438,7 @@
    "fase_duena": "orquestacion"
   },
   "R37": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Persistencia, tolerancia a fallos, reanudar",
    "comprobaciones": [
@@ -459,7 +458,7 @@
    "fase_duena": "orquestacion"
   },
   "R39": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Rendimiento",
    "comprobaciones": [
@@ -1402,7 +1401,7 @@
    "fase_duena": "validar"
   },
   "K5": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "validacion",
    "texto": "Rendimiento móvil ≥ 90",
    "comprobaciones": [
@@ -1884,7 +1883,7 @@
    "fase_duena": "orquestacion"
   },
   "P14": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación",
    "comprobaciones": [
@@ -3879,12 +3878,10 @@
    "ejemplos": []
   },
   "ejecucion_sin_parar": {
-   "estado": "aviso",
-   "valor": "a medias",
-   "detalle": "la ejecución del 2026-12-21T15:23 sigue a medias (sin terminar); la diaria la continúa",
-   "ejemplos": [
-    "validar: en_curso"
-   ]
+   "estado": "ok",
+   "valor": "terminada",
+   "detalle": "la última ejecución terminó",
+   "ejemplos": []
   },
   "portadas_respetan_bloqueo": {
    "estado": "ok",
@@ -4346,18 +4343,18 @@
    "ejemplos": []
   },
   "rendimiento_movil": {
-   "estado": "fallo",
-   "valor": 84,
-   "detalle": "Lighthouse móvil 84 (mínimo 90) · 2026-12-22 · LCP 4.5 s · bloqueo 10 ms · 1178 elementos",
+   "estado": "ok",
+   "valor": 95,
+   "detalle": "Lighthouse móvil 95 (mínimo 90) · 2026-12-22 · LCP 3.0 s · bloqueo 0 ms · 1227 elementos",
    "ejemplos": [
     "fecha: 2026-12-22",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 4.5 s",
-    "tbt: 10 ms",
+    "lcp: 3.0 s",
+    "tbt: 0 ms",
     "cls: 0",
     "fcp: 1.1 s",
-    "elementos: 1178",
-    "peso: Total size was 562 KiB"
+    "elementos: 1227",
+    "peso: Total size was 315 KiB"
    ]
   },
   "web_publicada": {
@@ -4383,7 +4380,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0.1,
+   "valor": 0.0,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -4959,10 +4956,9 @@
   },
   "W8": {
    "total": 18,
-   "ok": 16,
+   "ok": 17,
    "faltan": [
-    "U10",
-    "R39"
+    "U10"
    ],
    "lista": false
   },
@@ -5082,20 +5078,20 @@
   }
  },
  "totales": {
-  "ok": 313,
-  "aviso": 13,
-  "fallo": 10,
+  "ok": 317,
+  "aviso": 11,
+  "fallo": 8,
   "sin_comprobar": 13
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 139,
-   "fallo": 4
+   "ok": 140,
+   "fallo": 3
   },
   "vigila": {
-   "ok": 174,
-   "aviso": 13,
-   "fallo": 6,
+   "ok": 177,
+   "aviso": 11,
+   "fallo": 5,
    "sin_comprobar": 1
   },
   "info": {
@@ -5104,8 +5100,8 @@
  },
  "peticiones": {
   "total": 190,
-  "cumplida": 143,
-  "pendiente": 46,
+  "cumplida": 144,
+  "pendiente": 45,
   "rechazada": 1,
   "lista": [
    {
@@ -5363,8 +5359,7 @@
     "pide": "Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48)",
     "estado": "pendiente",
     "faltan": [
-     "P9",
-     "R37"
+     "P9"
     ]
    },
    {
@@ -5415,10 +5410,8 @@
     "id": "Q041",
     "mensaje": 42,
     "pide": "Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker?",
-    "estado": "pendiente",
-    "faltan": [
-     "R37"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q042",
@@ -5426,9 +5419,7 @@
     "pide": "Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar",
     "estado": "pendiente",
     "faltan": [
-     "R37",
-     "R38",
-     "R39"
+     "R38"
     ]
    },
    {
@@ -5456,8 +5447,7 @@
     "pide": "Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible",
     "estado": "pendiente",
     "faltan": [
-     "P9",
-     "R37"
+     "P9"
     ]
    },
    {
@@ -5521,8 +5511,7 @@
     "pide": "Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada",
     "estado": "pendiente",
     "faltan": [
-     "P4",
-     "R37"
+     "P4"
     ]
    },
    {
