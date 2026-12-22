@@ -240,6 +240,8 @@ class _Medido:
 
 def _construir_secuencial(nav, cfg, ultimo, ids, nombres, destino) -> int:
     import time
+
+    from .http import Bloqueado, EstadoHTTP, Prohibido
     flujos: dict = {}
 
     class Perezoso:
@@ -272,6 +274,11 @@ def _construir_secuencial(nav, cfg, ultimo, ids, nombres, destino) -> int:
     finally:
         for f in flujos.values():
             f.cerrar()
+    try:                                                   # N9.412: un añadido: sin él, el índice sirve igual
+        from .discogs_artistas import completar
+        meta["perfiles"] = completar(nav, cfg["discogs"], destino)
+    except (Bloqueado, EstadoHTTP, Prohibido, ConnectionError, OSError) as e:
+        print(f"!! Discogs: {e}. El índice queda sin sus textos.", flush=True)
     print(f"Índice de artistas listo: {meta} ({os.path.getsize(destino) / 1e6:.1f} MB)", flush=True)
     return 0
 
@@ -393,6 +400,7 @@ def construir_artistas(cfg: dict, ficheros: dict, ids: set[str], nombres: set[st
     try:
         with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=6) as f:
             f.write(json.dumps({"_cabecera": {"volcado": volcado, "fecha": dt.date.today().isoformat(), "version": 1}}) + "\n")
+            f.write(json.dumps({"t": "buscados", "nombres": sorted(nombres)}, ensure_ascii=False) + "\n")      # N9.103-5.10: para saber que un nombre no está, y no solo que no se buscó
             for nombre, spec in cfg["volcados"].items():
                 fuente = ficheros[nombre]
                 filas = lineas_volcado(str(fuente)) if isinstance(fuente, (str, os.PathLike)) else lineas_flujo(fuente, exigir_fin=True)
@@ -418,8 +426,10 @@ class IndiceArtistas:
 
     def __init__(self):
         self.fichas: dict[str, dict] = {}
+        self.perfiles: dict[str, dict] = {}         # N9.412: {MBID: {t: texto de Discogs, u: su página}}
         self._grupos: dict[str, list[dict]] = defaultdict(list)
         self._nombres: dict[str, set[str]] = defaultdict(set)
+        self.buscados: set[str] = set()
         self.volcado = ""
         self.fecha = ""
 
@@ -435,6 +445,10 @@ class IndiceArtistas:
                         ind.volcado, ind.fecha = fila["_cabecera"].get("volcado", ""), fila["_cabecera"].get("fecha", "")
                     elif "_fin" in fila:
                         cierre = True
+                    elif fila.get("t") == "buscados":
+                        ind.buscados = set(fila["nombres"])
+                    elif fila.get("t") == "perfiles":
+                        ind.perfiles[fila["id"]] = {"t": fila["texto"], "u": fila["url"]}
                     elif fila.get("t") == "grupos":
                         for a in fila.get("_ids") or []:
                             ind._grupos[a].append({k: v for k, v in fila.items() if k not in ("t", "_ids")})
@@ -455,8 +469,10 @@ class IndiceArtistas:
     def grupos(self, mbid: str) -> list[dict]:
         return self._grupos.get(mbid, [])
 
-    def por_nombre(self, nombre: str) -> list[str]:
-        return sorted(self._nombres.get(normalizar(nombre), ()))
+    def por_nombre(self, nombre: str) -> list[str] | None:
+        """MBID de los artistas que se llaman así (nombre o alias). [] = no hay ninguno en MusicBrainz; None = al hacer el índice no se buscó ese nombre."""
+        n = normalizar(nombre)
+        return sorted(self._nombres[n]) if n in self._nombres else [] if n in self.buscados else None
 
     def edad_dias(self, hoy: dt.date | None = None) -> int | None:
         try:

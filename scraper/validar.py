@@ -143,7 +143,7 @@ def descartes_con_resenas(c):
     rol = lambda f: (c.fuentes.get(f.split(":")[0]) or {}).get("rol")
     raros = [x for x in c.descartados
              if sum(1 for f in set(x.get("fuentes", [])) if rol(f) == "resena") >= 2
-             and not re.match(r"(idioma|fuera de la ventana|mencionado solo antes|no es nuevo|clasificación: no es un disco nuevo|clasificación: fuera de la ventana)", x["motivo"])]
+             and not re.match(r"((clasificación: )?idioma|fuera de la ventana|mencionado solo antes|no es nuevo|clasificación: no es un disco nuevo|clasificación: fuera de la ventana)", x["motivo"])]
     # los ya revisados (data/revision_descartes.csv, con sus pruebas) no vuelven a avisar; los nuevos, sí
     p = ruta("data/revision_descartes.csv")
     revisados = set()
@@ -892,7 +892,8 @@ def portadas_de_casa(c):
     fuera = [(d, p) for d, p in con if not p.startswith(("pa:", "img/"))]
     pct = 100 * (1 - len(fuera) / len(con))
     de = Counter("Deezer" if p.startswith("dz:") else "Cover Art Archive" if p.startswith("caa:") else "otras webs" for _, p in fuera)
-    detalle = f"{pct:.1f} % de {len(con)} portadas son copia nuestra; fuera: {', '.join(f'{k} {v}' for k, v in de.most_common()) or 'ninguna'}; {len(portadas) - len(con)} discos sin portada"
+    detalle = f"{pct:.1f} % de {len(con)} portadas son copia nuestra; fuera: {', '.join(f'{k} {v}' for k, v in de.most_common()) or 'ninguna'}; {len(portadas) - len(con)} discos sin portada; " \
+        f"la foto grande de la ficha también es nuestra en el {100 * sum(p.startswith(('pa:', 'img/caa/', 'img/ext/')) for _, p in con) / len(con):.1f} %"      # las de img/p son de 400 px: la grande se pide fuera
     return R("ok" if pct >= float(c.umb.get("portadas_de_casa_pct_min", 98)) else "aviso", round(pct, 1), detalle, [f"{d.get('artista')} – {d.get('titulo')}" for d, _ in fuera])
 
 
@@ -987,13 +988,11 @@ def ejecucion_sin_parar(c):
 
 @comprobacion
 def portadas_respetan_bloqueo(c):
-    """Las portadas (Cover Art Archive y revistas) van despacio y paran ante 403/429/503 (D.2.1)."""
-    iv = float((c.config.get("portadas") or {}).get("intervalo", 0))
-    codigo = open(ruta("scraper/portadas.py"), encoding="utf-8").read()
-    para = codigo.count("(403, 429, 503)") >= 2 and "parados" in codigo
-    ok = iv >= 1.0 and para
-    return R("ok" if ok else "fallo", {"intervalo": iv, "para_ante_bloqueo": para},
-             "portadas.intervalo ≥ 1 s y las dos copias paran ante 403/429/503")
+    """Las portadas van despacio y pasan por la capa de red común, que para ante 403/429/503 y cumple robots.txt (D.2.1, N9.81-A8)."""
+    iv = float((c.config.get("portadas_anio") or {}).get("intervalo", 0))
+    fuera = [f for f in ("scraper/portadas.py", "scraper/portadas_anio.py") if "urllib.request" in open(ruta(f), encoding="utf-8").read()]
+    return R("ok" if iv >= 1.0 and not fuera else "fallo", {"intervalo": iv, "por_su_cuenta": fuera},
+             "portadas_anio.intervalo ≥ 1 s y ninguna portada se pide fuera de scraper/http.py", fuera)
 
 
 def terminos_de(fuente: dict, terminos: dict) -> tuple[str, dict | None]:
@@ -1390,7 +1389,7 @@ def anios_por_plantilla(c):
     """Cargar otro año debe ser cambiar un número: ninguna fuente con un año escrito a mano en sus direcciones."""
     con_anio = [(f, u) for f in c.fuentes.values() if f.get("activa", True) for u in f.get("urls", [])
                 if re.search(r"(?<!\d)20\d\d(?!\d)", u) and "{anio}" not in u]
-    malas = [f"{f['id']}: {u}" for f, u in con_anio if not f.get("anio_escrito")]
+    malas = [f"{f['id']}: {u}" for f, u in con_anio if not f.get("anio_escrito") and not f.get("buscar")]      # con `buscar`, la de cada año nuevo se encuentra sola
     # excepciones con motivo (anio_escrito): artículos cuyo nombre no sigue un patrón; para otro año se añaden a mano
     conocidas = sorted({f"{f['id']}: {f['anio_escrito']}" for f, u in con_anio if f.get("anio_escrito")})
     if malas:
@@ -1503,6 +1502,36 @@ def resenas_discos_conocidos(c):
     return R("ok" if pct >= minimo else "fallo", pct,
              f"{len(conocidos) - len(pocos)} de {len(conocidos)} discos con nota de Metacritic tienen ≥ {minimo_n} reseñas (mínimo {minimo} %)",
              [f"{d['artista']} – {d['titulo']}: {len(d.get('resenas', []))} reseñas" for d in pocos])
+
+
+@comprobacion
+def resenas_enlazan_a_su_disco(c):
+    """N9.103-2.7: casi todas las revistas ponen el artista y el título en la dirección de la reseña. Si no aparece ninguno de los dos, la reseña es de otro
+    disco o el disco se emparejó mal. Es una prueba independiente de nuestro emparejado, con todos los discos y no con una muestra. No cuentan las páginas
+    con varios discos (misma dirección en dos fichas) ni las webs cuyas direcciones no llevan nombres (archive.org)."""
+    from urllib.parse import unquote, urlparse
+    palabras = lambda s: {x for x in re.findall(r"[a-z0-9]{2,}", normalizar(s or "")) if x not in {"the", "of", "and", "an", "in", "to", "for", "de", "la", "el"}}
+    veces = Counter(u for d in c.discos for u in {r["url"] for r in d.get("resenas") or [] if r.get("url")})
+    por_web, malas = defaultdict(lambda: [0, 0]), []
+    for d in c.discos:
+        nombres = palabras(d.get("artista")) | palabras(d.get("titulo"))
+        for r in d.get("resenas") or []:
+            camino = normalizar(unquote(urlparse(r.get("url") or "").path))
+            if not nombres or veces[r.get("url")] != 1 or len(re.findall(r"[a-z]{3,}", camino)) < 3:
+                continue
+            web, junto = urlparse(r["url"]).netloc.removeprefix("www."), re.sub(r"[^a-z0-9]", "", camino)
+            bien = any(x in junto for x in nombres)
+            por_web[web][0] += 1
+            por_web[web][1] += bien
+            if not bien:
+                malas.append((web, f"{d['artista']} – {d['titulo']}: {r['url']}"))
+    con_nombres = {w for w, (n, b) in por_web.items() if n >= 5 and b >= 0.7 * n}
+    n, malas = sum(por_web[w][0] for w in con_nombres), [x for w, x in malas if w in con_nombres]
+    if not n:
+        return R("sin_datos")
+    pct = round(100 * (1 - len(malas) / n), 2)
+    return R("ok" if pct >= float(c.umb.get("resenas_de_su_disco_min_pct", 98)) else "fallo", pct,
+             f"{n - len(malas)} de {n} direcciones de reseña nombran a su disco ({len(con_nombres)} webs)", malas)
 
 
 @comprobacion
@@ -2611,7 +2640,7 @@ def calidad_artistas(c):
     `artistas_caducado_max_pct` % (10); (c) hay artistas con exactamente 100 filas de discografía sin marca `truncada`. Avisa si una sola
     semana concentra más del `artistas_semana_max_pct` % (15) de las próximas caducidades, o si los discos sin artista pasan de
     `artistas_sin_mbid_max_pct` % (18, N9.92)."""
-    from . import artistas as A
+    from . import artistas_ficha
     r = c.rutas
     cache = _leer(r.get("cache_artistas", "data/cache/artistas.json"), None)
     if cache is None:
@@ -2638,12 +2667,12 @@ def calidad_artistas(c):
         con_fecha = {k: f for k, f in fechas.items() if f}
         if not con_fecha:
             continue
-        _, vencidas, _ = A.caducidades_por_semana(con_fecha, dias, reparto, c.hoy)
+        _, vencidas, _ = artistas_ficha.caducidades_por_semana(con_fecha, dias, reparto, c.hoy)
         pct = round(100 * vencidas / len(con_fecha), 1)
         valor[nombre] = {"con_fecha": len(con_fecha), "sin_fecha": len(fechas) - len(con_fecha), "caducados_pct": pct}
         if pct > maxc:
             fallos.append(f"{nombre}: {pct} % caducado (máximo {maxc:g} %)")
-        semana = A.max_pct_semana(con_fecha, dias, reparto, c.hoy)
+        semana = artistas_ficha.max_pct_semana(con_fecha, dias, reparto, c.hoy)
         valor[nombre]["max_semana_pct"] = semana
         if len(con_fecha) >= 100 and semana > maxs:
             avisos.append(f"{nombre}: {semana} % de las caducidades en una semana (máximo {maxs:g} %)")

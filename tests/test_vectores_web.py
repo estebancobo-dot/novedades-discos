@@ -21,7 +21,7 @@ NOTAS = [0.0, 0.1, 5.0, 7.1, 7.3, 7.4, 7.5, 8.7, 9.9, 10.0]      # las notas lle
 
 
 def _lunes(f):
-    from scraper.artistas import semana_de
+    from scraper.artistas_ficha import semana_de
     return semana_de(dt.date.fromisoformat(f))
 
 

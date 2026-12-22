@@ -157,13 +157,10 @@ ROBOTS_CONTRADICTORIO = "User-agent: *\nAllow: /\n\nUser-agent: *\nDisallow: /\n
 
 
 def test_robots_grupos_comodin_rfc9309():
-    from scraper.http import fusionar_grupos_comodin
-    texto, n, contradice = fusionar_grupos_comodin(ROBOTS_HOY)         # el archivo de muestra de hoy
-    assert n == 2 and not contradice and "GPTBot" in texto
-    _, n, contradice = fusionar_grupos_comodin(ROBOTS_CONTRADICTORIO)  # versión con Disallow: / en el segundo grupo `*`
-    assert n == 2 and contradice
-    _, n, contradice = fusionar_grupos_comodin("User-agent: *\nAllow: /\nDisallow: /privado/\n")
-    assert n == 1 and not contradice                                    # un solo grupo: se deja como estaba
+    from scraper.http import grupos_comodin
+    assert grupos_comodin(ROBOTS_HOY) == (2, False)                    # el archivo de muestra de hoy
+    assert grupos_comodin(ROBOTS_CONTRADICTORIO) == (2, True)          # versión con Disallow: / en el segundo grupo `*`
+    assert grupos_comodin("User-agent: *\nAllow: /\nDisallow: /privado/\n") == (1, False)
 
 
 class _Resp:
@@ -209,6 +206,16 @@ def test_robots_de_hoy_permite_y_guarda_hash_y_fecha(tmp_path, monkeypatch):
     assert i["estado"] == 200 and i["grupos_comodin"] == 2 and not i["contradiccion"] and i["fecha"]
 
 
+def test_robots_con_comodines_y_varios_grupos(tmp_path, monkeypatch):
+    """N9.512: el lector de Python no entendía `/*?s=` ni juntaba los grupos: se habría leído algo prohibido."""
+    from scraper.http import Prohibido
+    nav = _nav_robots(tmp_path, monkeypatch, _Resp(200, "User-agent: *\nAllow: /\n\nUser-agent: *\nDisallow: /*?s=\nDisallow: /privado/\n"))
+    assert nav.get("https://web.example/lista?page=2").estado == 200
+    for u in ("https://web.example/lista?s=x", "https://web.example/privado/a"):
+        with __import__("pytest").raises(Prohibido):
+            nav.get(u)
+
+
 def test_robots_406_es_bloqueo(tmp_path, monkeypatch):
     from scraper.http import Bloqueado
     nav = _nav_robots(tmp_path, monkeypatch, _Resp(406, "Not Acceptable"))      # F1-07: PopMatters
@@ -220,3 +227,34 @@ def test_robots_406_es_bloqueo(tmp_path, monkeypatch):
 def test_robots_404_no_es_bloqueo(tmp_path, monkeypatch):
     nav = _nav_robots(tmp_path, monkeypatch, _Resp(404, "no hay"))             # RFC 9309: sin robots.txt, todo permitido
     assert nav.get("https://web.example/lista").estado == 200
+
+
+def test_lista_del_anio_a_medias_avisa_y_la_nueva_se_busca_sola(nav_falso, hoy):
+    """N9.81-F3-19: Country Universe daba 10 de 40 sin avisar, y la de cada año nuevo no se leía porque su dirección lleva la fecha."""
+    api = "https://x.example/wp-json/wp/v2/posts"
+    a, vieja = hoy.year, "https://x.example/2020/01/01/best-albums-of-2019/"
+    nueva = f"https://x.example/{a}/12/16/best-albums-of-{a}/"
+    cfg = _cfg_texto(rol="lista_anual", urls=[], texto={}, anio_desde_url=r"albums-of-(\d{4})", discos_por_lista=2,
+                     buscar={"api": api, "texto": "best albums of", "enlace": r"best-albums-of-(\d{4})"})
+    busqueda = {f"{api}?search=best%20albums%20of&per_page=20&_fields=link": json.dumps([{"link": vieja}, {"link": nueva}, {"link": "https://x.example/otra"}])}
+    r = leer_fuente(nav_falso({**busqueda, nueva: "<p>Ana – Uno</p><p>Bea – Dos</p>"}), cfg, hoy)
+    assert r.estado == "ok" and [(i.artista, i.anio) for i in r.items] == [("Ana", a), ("Bea", a)]
+    r = leer_fuente(nav_falso({**busqueda, nueva: "<p>Ana – Uno</p>"}), cfg, hoy)
+    assert r.estado == "aviso" and "trae 1 de 2 discos" in r.detalle and len(r.items) == 1
+
+
+def test_formatos_reales_de_country_universe_y_classic_rock(nav_falso, hoy):
+    from scraper.config import cargar_config, cargar_fuentes
+    fs = {f["id"]: f for f in cargar_fuentes(cargar_config())}
+
+    def lee(i, html):
+        cfg = {**{k: v for k, v in fs[i].items() if k not in ("paginacion", "buscar", "discos_por_lista")}, "urls": ["https://x.example/albums-of-2026"]}
+        return [(x.artista, x.titulo) for x in leer_fuente(nav_falso({"https://x.example/albums-of-2026": f"<article>{html}</article>"}), cfg, hoy).items]
+
+    cu = ("<p><strong>Kane Brown</strong><br><em>The High Road</em></p><p><em><strong>Heirloom</strong></em><br>Nathan Evans Fox</p><p><strong><em>Wild</em><br></strong>Ashley McBryde</p>"
+          "<p>Willow Avalon, <em>Pink Pocket Pistol</em></p><p>Ned LeDoux<em>, Safe Haven</em></p><p>So, she sings on <em>The Mirror</em> again</p><p>Honorable Mentions</p><p>CMAT, <em>Euro-Country</em></p>")
+    assert sorted(lee("countryuniverse_mejores", cu)) == [("Ashley McBryde", "Wild"), ("Kane Brown", "The High Road"), ("Nathan Evans Fox", "Heirloom"),
+                                                          ("Ned LeDoux", "Safe Haven"), ("Willow Avalon", "Pink Pocket Pistol")]
+    lo = ("<p><strong>Neil Young - Talkin To The Trees (Warners)</strong><strong> </strong></p><p><strong>Killer track: Big Change</strong></p>"
+          "<p><strong>Die Spitz - Something To Consume (Third Man</strong><strong>)</strong></p><p><strong>Classic Rock - Best Of 2025 Edition</strong></p>")
+    assert lee("louder_mejores", lo) == [("Neil Young", "Talkin To The Trees"), ("Die Spitz", "Something To Consume")]

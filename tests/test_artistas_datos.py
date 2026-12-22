@@ -5,6 +5,7 @@ import json
 import pytest
 
 from scraper import artistas as A
+from scraper import artistas_ficha, artistas_nombres, artistas_textos
 from scraper.clasificar import Taxonomia
 from scraper.config import cargar_yaml
 from scraper.http import Bloqueado
@@ -28,7 +29,7 @@ FICHA = {"name": "The Band", "type": "Group", "country": "US", "life-span": {"be
 
 
 def test_origen_fin_genero_miembros_colaboraciones(tax):
-    o = A.origen(FICHA, tax)
+    o = artistas_ficha.origen(FICHA, tax)
     assert o["fin"] == "2004" and o["inicio"] == "1990" and o["wikidata"] == "Q42"
     assert "blues-rock" in o["genero"] and all(g in tax.sub for g in o["genero"])      # taxonomía cerrada: lo que no encaja se descarta
     assert {m["m"]: m.get("h") for m in o["miembros"]} == {"m1": "1999", "m2": None}
@@ -38,7 +39,7 @@ def test_origen_fin_genero_miembros_colaboraciones(tax):
 
 
 def test_origen_antiguo_sigue_funcionando_sin_taxonomia():
-    o = A.origen({"name": "X", "area": {"name": "Austin", "iso-3166-1-codes": ["US"]}, "life-span": {"begin": "1999", "ended": True}})
+    o = artistas_ficha.origen({"name": "X", "area": {"name": "Austin", "iso-3166-1-codes": ["US"]}, "life-span": {"begin": "1999", "ended": True}})
     assert o == {"pais": "US", "inicio": "1999", "disuelto": True}
 
 
@@ -69,24 +70,24 @@ def _cfg(tmp_path):
 
 
 def test_biografia_por_lotes_pocas_llamadas_y_sin_inventar(tmp_path, monkeypatch):
-    monkeypatch.setattr(A, "ruta", lambda r: r)
+    monkeypatch.setattr(artistas_textos, "ruta", lambda r: r)
     cache = {m: {"origen": {"wikidata": q}} for m, q in (("a", "Q1"), ("b", "Q2"), ("c", "Q3"), ("d", "Q1"), ("e", "sin")) if q}
     nav = NavWiki()
-    assert A.biografias(_cfg(tmp_path), cache, nav) is None
+    assert artistas_textos.biografias(_cfg(tmp_path), cache, nav) is None
     assert len(nav.urls) == 2                                           # 3 Q en un lote de Wikidata + 2 títulos en uno de Wikipedia
     bio = json.load(open(tmp_path / "bio.json"))
     assert bio["Q1"]["t"].startswith("Deerhoof is a band.") and len(bio["Q1"]["t"]) <= 121
     assert bio["Q1"]["u"] == "https://en.wikipedia.org/wiki/Deerhoof"
     assert "t" not in bio["Q2"] and "t" not in bio["Q3"] and bio["Q3"]["f"]      # sin artículo: sin texto y con fecha para no repetir
     nav2 = NavWiki()
-    A.biografias(_cfg(tmp_path), cache, nav2)
+    artistas_textos.biografias(_cfg(tmp_path), cache, nav2)
     assert nav2.urls == []                                              # reanudación: nada que repetir
 
 
 def test_biografia_bloqueo_para_y_avisa(tmp_path, monkeypatch):
-    monkeypatch.setattr(A, "ruta", lambda r: r)
+    monkeypatch.setattr(artistas_textos, "ruta", lambda r: r)
     nav = NavWiki(bloquear=True)
-    assert A.biografias(_cfg(tmp_path), {"a": {"origen": {"wikidata": "Q1"}}}, nav) == "429"
+    assert artistas_textos.biografias(_cfg(tmp_path), {"a": {"origen": {"wikidata": "Q1"}}}, nav) == "429"
     assert len(nav.urls) == 1
 
 
@@ -95,7 +96,7 @@ def test_nombres_conciliados_con_y_sin_the_acentos_y_y():
               {"artista": "Sigur Rós", "mbid_artistas": ["S"]}, {"artista": "Sigur Ros"},
               {"artista": "Simon & Garfunkel", "mbid_artistas": ["SG"]}, {"artista": "Simon and Garfunkel"},
               {"artista": "Dos", "mbid_artistas": ["D1"]}, {"artista": "Dos", "mbid_artistas": ["D2"]}, {"artista": "Dos"}]
-    al = A.conciliar_nombres(discos, {})
+    al = artistas_nombres.conciliar_nombres(discos, {})
     assert al == {"P": ["Pretenders"], "S": ["Sigur Ros"], "SG": ["Simon and Garfunkel"]}      # con dos candidatos no se adivina
 
 
@@ -143,3 +144,21 @@ def test_releases_pide_creditos_en_la_misma_llamada_y_los_antiguos_con_tope(tmp_
     mb.creditos_pendientes = 1
     mb.completar(viejo), mb.completar({"rg": "g3", "release": "r"})
     assert len(llamadas) == 2 and viejo["creditos"][0]["n"] == "Eng"   # una sola, la del tope
+
+
+def test_un_disco_sin_respuesta_no_gasta_el_tope_en_cada_carga(tmp_path):
+    """N9.405: el que falla espera `dias_reintento` y luego se vuelve a pedir."""
+    from scraper.musicbrainz import MusicBrainz
+    llamadas = []
+
+    class Nav:
+        def get(self, url, **k):
+            llamadas.append(url)
+            return type("P", (), {"estado": 404, "desde_cache": False, "texto": ""})()
+    mb = MusicBrainz(Nav(), str(tmp_path / "c.json"), dias_reintento=10)
+    mb.creditos_pendientes, d = 5, {"rg": "g1", "release": "r1"}
+    mb.completar(d), mb.completar(d)
+    assert len(llamadas) == 1 and mb.creditos_pendientes == 4 and "creditos" not in d
+    d["creditos_fallo"] = "2020-01-01"
+    mb.completar(d)
+    assert len(llamadas) == 2

@@ -253,6 +253,7 @@ fuentes:
   urls: [https://klofmag.com/wp-json/wp/v2/posts]
   # 12-dic: REST de WordPress en lugar de feed/?paged=N (comprobado en vivo: JSON 200, robots.txt lo permite, `after=2025-01-01` filtra la ventana)
   wp_rest: {per_page: 100, max_paginas: 60, categorias_nombre: [Albums], despues: "2025-01-01"}      # F1-20 (categoría Albums: 5.692 entradas); F1-15: 1.658 entradas desde 2025 ≈ 17 peticiones
+  busqueda_inversa: {secciones: {aceptan: ['review', '^albums$']}}      # sus críticas van en la sección «Albums»
   excluir: '(?i)(interview|^KLOF No|premiere|\blive at\b|session|playlist|in conversation|reissue|re-?release|remaster|anniversary)'
   patrones:
     - '^(?P<artista>[^–:\n“"‘]+?)\s+–\s+(?P<titulo>[^–\n]+)$'
@@ -607,6 +608,7 @@ fuentes:
   # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 30 páginas
   # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
   paginacion: {plantilla: "https://bluesrockreview.com/feed?paged={n}", desde: 2, hasta: 400}
+  excluir: '(?i)\b(gig|concert|live|show) review$'      # 22-dic: 8 críticas de conciertos («Portland Gig Review») habían entrado como discos
   patrones:
     - '^(?P<artista>[^:\n]{2,60}):\s*(?P<titulo>.+?)\s+Review$'
     - '^(?P<mencion>.+)\s+Review$'
@@ -868,6 +870,7 @@ fuentes:
   vecinos: {activo: true, min_coincidencias: 2, max: 6000, refrescar_dias: 30}   # 6-dic: con 3000 se cortaba entre los de 3 coincidencias (Caitlyn Smith)
   # N9.103-1.5 (13-dic): ~11.262 peticiones por carga → tope. Los artistas sin álbum en la ventana se recuerdan `sin_novedades_dias` (no se
   # vuelven a preguntar); con el tope agotado se sigue en la carga siguiente por los artistas consultados hace más.
+  hilos: 4                      # N9.401: a la vez; el ritmo (4 por segundo como mucho) no cambia
   presupuesto_peticiones: 4000
   presupuesto_fraccion_artistas: 0.75   # el resto del presupuesto es para los discos de los vecinos
   sin_novedades_dias: 14
@@ -1009,6 +1012,7 @@ fuentes:
   familia: country
   rol: lista_anual
   lector: texto
+  discos_por_lista: 25
   anio_desde_url: 'albums-(\d{4})'
   urls: []
   paginacion:
@@ -1024,15 +1028,20 @@ fuentes:
   familia: country
   rol: lista_anual
   lector: texto
-  con_puesto: true              # el artículo va del n.º 1 hacia abajo (comprobado: «The Mirror» n.º 1, luego «The Other Best», luego el resto del top 10) (N4.22)
+  discos_por_lista: 40
   anio_desde_url: 'albums-of-(\d{4})'
-  anio_escrito: "la dirección lleva el día de publicación: para otro año se añade aquí"
+  # sin puesto: solo el n.º 1 lo es; el resto va por orden alfabético dentro de cada bloque (lo dice la revista en la de 2026)
   urls: ["https://www.countryuniverse.net/2026/01/31/the-forty-best-country-albums-of-2025/"]
+  buscar: {api: "https://www.countryuniverse.net/wp-json/wp/v2/posts", texto: "Forty Best Country Albums", enlace: 'forty-best-country-albums-of-(\d{4})'}
+  marcadores_tolerancia: 0.5    # la de 2025 acaba en «Honorable Mentions» (fuera de los 40); la de 2026 no las tiene
   texto:
     selector: article
+    hasta: "Honorable Mentions"
     marcas: {"em, i": "«»", "strong, b": ["**", "**"]}
   patrones:
     - '^\*\*(?P<artista>[^*\n]{2,60})\*\*\n«(?P<titulo>[^»\n]+)»'
+    - '^(?P<artista>[^«»*\n]{2,60}?)(?:,\s*«|«,)\s*(?P<titulo>[^»\n]+?)\s*»$'                                              # «Artista, «Título»» (los puestos 11 a 40)
+    - '^(?:The)?(?:\*\*«|«\*\*)\s*(?P<titulo>[^»*\n]+?)[\s»*]*\n[*»]*(?P<artista>[^*«»\n]{2,60})'                          # 2026: el título encima del artista
 
 - id: rushonrock_mejores
   nombre: Rush On Rock – The best melodic rock albums
@@ -1042,8 +1051,9 @@ fuentes:
   lector: texto
   con_puesto: numerado          # la página numera de 10 a 1 (N4.22)
   anio_desde_url: 'albums-of-(\d{4})'
-  anio_escrito: "la dirección lleva el día de publicación: para otro año se añade aquí"
+  discos_por_lista: 10
   urls: ["https://rushonrock.com/2025/12/21/the-best-melodic-rock-albums-of-2025/"]
+  buscar: {api: "https://rushonrock.com/wp-json/wp/v2/posts", texto: "best melodic rock albums of", enlace: 'best-melodic-rock-albums-of-(\d{4})'}
   texto:
     marcas: {"em, i": "«»", "h2, h3, h4": ["##", ""]}
   patrones:
@@ -1055,6 +1065,7 @@ fuentes:
   familia: hardrock
   rol: lista_anual
   lector: texto
+  discos_por_lista: 50
   anio_desde_url: 'albums-(\d{4})'
   urls: []
   paginacion:
@@ -1062,7 +1073,7 @@ fuentes:
   texto:
     marcas: {"strong, b": ["**", "**"]}
   patrones:
-    - '^\*\*(?P<artista>[^*\n]{2,60}?)\s+-\s+(?P<titulo>[^*\n(]{1,100}?)\s*(?:\((?P<sello>[^)\n]+)\))?\*\*\s*$'
+    - '^\*{2,}(?!Classic Rock )(?P<artista>[^*\n]{2,60}?)\s+-\s+(?P<titulo>[^*\n(]{1,100}?)\s*(?:\((?P<sello>[^)*\n]+)[)*\s]*)?[*\s]*$'       # las negritas vienen partidas: «(Warners)**** **»
 
 - id: grtr_mejores
   nombre: Get Ready to ROCK! – Reviewer Selections
@@ -1072,7 +1083,7 @@ fuentes:
   lector: texto
   anio_desde_url: 'anio=(\d{4})'
   anio_escrito: "es una entrada del blog sin el año en la dirección (?p=número): para otro año se añade aquí"
-  urls: ["https://getreadytorock.me.uk/blog/?p=105829#anio=2025"]
+  urls: ["https://getreadytorock.me.uk/blog/?p=105829#anio=2025", "https://getreadytorock.me.uk/blog/2026/12/news-the-best-of-2026-the-get-ready-to-rock-reviewer-selections-december-2026/#anio=2026"]
   texto:
     marcas: {"strong, b": ["**", "**"]}
   patrones:
@@ -1164,6 +1175,7 @@ fuentes:
   rol: lista_anual
   lector: texto
   con_puesto: numerado          # el chart numera cada fila (N4.22)
+  discos_por_lista: 50
   anio_desde_url: 'yearly/(\d{4})'
   urls: []
   paginacion:
@@ -1180,6 +1192,7 @@ fuentes:
   rol: lista_anual
   lector: texto
   con_puesto: numerado          # el chart numera cada fila (N4.22)
+  discos_por_lista: 50
   anio_desde_url: 'yearly/(\d{4})'
   urls: []
   paginacion:
@@ -1194,6 +1207,7 @@ fuentes:
   rol: lista_anual
   lector: texto
   con_puesto: numerado          # el chart numera cada fila (N4.22)
+  discos_por_lista: 50
   anio_desde_url: 'yearly/(\d{4})'
   urls: []
   paginacion:
@@ -1208,6 +1222,7 @@ fuentes:
   rol: lista_anual
   lector: texto
   con_puesto: numerado          # el chart numera cada fila (N4.22)
+  discos_por_lista: 50
   anio_desde_url: 'yearly/(\d{4})'
   urls: []
   paginacion:
@@ -1222,6 +1237,7 @@ fuentes:
   rol: lista_anual
   lector: texto
   con_puesto: numerado          # el chart numera cada fila (N4.22)
+  discos_por_lista: 50
   anio_desde_url: 'yearly/(\d{4})'
   urls: []
   paginacion:
@@ -1237,8 +1253,9 @@ fuentes:
   lector: texto
   con_puesto: numerado          # la página numera de 10 a 1 (N4.22)
   anio_desde_url: 'albums-of-(\d{4})'
-  anio_escrito: "la dirección lleva el día de publicación: para otro año se añade aquí"
+  discos_por_lista: 10
   urls: ["https://rushonrock.com/2026/01/10/the-best-blues-albums-of-2025/"]
+  buscar: {api: "https://rushonrock.com/wp-json/wp/v2/posts", texto: "best blues albums of", enlace: 'best-blues-albums-of-(\d{4})'}
   texto:
     marcas: {"em, i": "«»", "h2, h3, h4": ["##", ""]}
   patrones:
@@ -1253,9 +1270,9 @@ fuentes:
   lector: texto
   con_puesto: numerado          # la página numera de 25 a 1 (N4.22)
   anio_desde_url: 'albums-of-(\d{4})'
-  urls: []
-  paginacion:
-    anios: {plantilla: "https://www.synthpopfanatic.com/best/the-25-best-synthpop-albums-of-{anio}/", desde: 2025, hasta: actual}
+  discos_por_lista: 25
+  urls: ["https://www.synthpopfanatic.com/best/the-25-best-synthpop-albums-of-2025/"]
+  buscar: {api: "https://www.synthpopfanatic.com/wp-json/wp/v2/posts", texto: "25 best synthpop albums of", enlace: '25-best-synthpop-albums-of-(\d{4})/?$'}   # la de 2026 cambió de carpeta
   patrones:
     # puesto, artista y disco en líneas seguidas: "25\nKite\nKite on Ice\n"
     - '^(?P<puesto>0?[1-9]|1\d|2[0-5])\n(?P<artista>[^\n]{1,80})\n(?P<titulo>[^\n]{1,100})\n'

@@ -6,3 +6,6 @@ PyYAML==6.0.3
 python-dateutil==2.9.0.post0
 Pillow==13.0.0
 rapidfuzz==3.14.7
+mwparserfromhell==0.7.3
+py3langid==0.4.0
+Protego==0.7.0

@@ -291,6 +291,25 @@ def _urls(cfg: dict, hoy: dt.date | None = None, desde: dt.date | None = None) -
     return urls
 
 
+def _buscar_en_wordpress(nav, cfg: dict, hoy: dt.date, res: ResultadoFuente) -> list[str]:
+    """N9.81-F3-19: direcciones que cambian cada año (llevan el día de publicación): se le preguntan al buscador de la propia web.
+    buscar: {api: "https://sitio/wp-json/wp/v2/posts", texto: "best albums of", enlace: 'best-albums-of-(\\d{4})'}   → una por año, desde el año anterior."""
+    b = cfg.get("buscar")
+    if not b:
+        return []
+    try:
+        r = nav.get(f"{b['api']}?search={quote(b['texto'])}&per_page=20&_fields=link", acepta="application/json")
+        enlaces = [str(x.get("link") or "") for x in json.loads(r.texto)] if r.estado == 200 else []
+    except (Bloqueado, Prohibido, ConnectionError, ValueError, AttributeError) as e:
+        res.detalle += f" no se pudo buscar la lista nueva ({e});"
+        return []
+    por_anio: dict[int, str] = {}
+    for u in enlaces:
+        if (m := re.search(b["enlace"], u)) and hoy.year - 1 <= int(m[1]) <= hoy.year:
+            por_anio.setdefault(int(m[1]), u)
+    return [por_anio[a] for a in sorted(por_anio) if por_anio[a] not in (cfg.get("urls") or [])]
+
+
 def recortar(texto: str, desde: str | None, hasta: str | None) -> str:
     if desde and desde in texto:
         texto = texto[texto.index(desde) + len(desde):]
@@ -319,7 +338,8 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     leidas_con_marcador, sin_marcador, corte = 0, [], ""
     rx_pagina_anio = _rx_pagina_anio(cfg)
     fin_anio: dict[str, int] = {}                  # año → primera página que dio 404 (F3-03: las siguientes no se piden)
-    for url in _urls(cfg, hoy, desde):
+    cortas = []                                    # N9.81-F3-19: listas de «lo mejor del año» que traen menos discos de los que dice su título
+    for url in [*_urls(cfg, hoy, desde), *_buscar_en_wordpress(nav, cfg, hoy, res)]:
         ma_ = rx_pagina_anio.fullmatch(url) if rx_pagina_anio else None
         if ma_ and int(ma_.group("n")) >= fin_anio.get(ma_.group("anio"), 10**9):
             continue
@@ -368,6 +388,8 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             ma = re.search(cfg["anio_desde_url"], url)
             for it in nuevos:
                 it.anio = it.anio or (int(ma.group(1)) if ma else None)
+        if cfg.get("discos_por_lista") and (n_ := len({(i.artista, i.titulo) for i in nuevos})) < 0.9 * int(cfg["discos_por_lista"]):
+            cortas.append(f"{url} trae {n_} de {cfg['discos_por_lista']} discos")
         if cfg.get("fecha_por_enlace"):      # F1-02: la fecha de cada reseña está en un <time datetime> junto a su enlace
             _fechas_por_enlace(r.texto, r.url, nuevos)
         for it in nuevos:
@@ -391,6 +413,8 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         res.fin, res.aviso = "cortada", corte
     elif leidas_con_marcador and len(sin_marcador) / leidas_con_marcador > float(cfg.get("marcadores_tolerancia", 0)):
         res.aviso = f"falta el marcador de recorte en {len(sin_marcador)} de {leidas_con_marcador} páginas ({sin_marcador[0]})"
+    elif cortas:
+        res.aviso = "lista a medias: " + "; ".join(cortas)
     _seguir_detalles(nav, cfg, res, hoy, desde)
     if cfg.get("dedup_variantes"):                 # F2-12: una ficha por formato del mismo disco
         res.items, res.duplicados = deduplicar_variantes(res.items)

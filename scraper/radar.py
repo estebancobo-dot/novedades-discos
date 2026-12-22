@@ -15,6 +15,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import threading
 from concurrent.futures import ThreadPoolExecutor
 import os
 import urllib.parse
@@ -22,7 +23,7 @@ import urllib.parse
 from .clasificar import Taxonomia
 from . import cache_almacen
 from .config import cargar_yaml, ruta
-from .http import guardar_json
+from .http import Bloqueado, guardar_json
 from .lectores import Item, ResultadoFuente
 from .util import normalizar
 
@@ -129,6 +130,14 @@ def _filas_del_indice(ind, lo: dt.date, hi: dt.date, tipos: set[str]):
             yield fila
 
 
+def _corte(res: ResultadoFuente, cortes: list, hay_algo: bool) -> None:
+    """N9.403: lo que no contestó se dice en el aviso y lo leído se conserva; si no se leyó nada, la fuente falla como siempre."""
+    if cortes and not hay_algo:
+        raise cortes[0]
+    if cortes:
+        res.aviso = f"{len(cortes)} consultas sin respuesta; se conserva lo leído: {cortes[0]}"
+
+
 def leer_radar(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente:
     res = ResultadoFuente(cfg["id"])
     ids, nombres = artistas_de_interes(config)
@@ -145,10 +154,18 @@ def leer_radar(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente:
         filas = list(_filas_del_indice(ind, lo, hi, set(cfg.get("tipos_indice") or ["Album"])))
         resultados, desde_indice = [filas], True
     else:
-        tramos = list(_trozos_mensuales(lo, hi))
+        tramos, cortes = list(_trozos_mensuales(lo, hi)), []
+
+        def tramo(t):                         # N9.403: si un mes falla, los demás se conservan
+            try:
+                return _paginas(nav, t[0], t[1], tipos)
+            except (Bloqueado, ConnectionError) as e:
+                cortes.append(e)
+                return []
         # MusicBrainz tarda segundos en responder: varios tramos a la vez, sin pasar de su ritmo (candado por web)
         with ThreadPoolExecutor(max_workers=max(1, int(cfg.get("hilos", 4)))) as ex:
-            resultados = list(ex.map(lambda t: _paginas(nav, t[0], t[1], tipos), tramos))
+            resultados = list(ex.map(tramo, tramos))
+        _corte(res, cortes, any(resultados))
         desde_indice = False
     for filas in resultados:
         res.paginas += 0 if desde_indice else 1
@@ -216,9 +233,19 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
         except ValueError:
             return False
 
+    candado = threading.Lock()
+
+    cortes: list = []
+
     def json_dz(url):
-        r = nav.get(url, acepta="application/json")
-        res.paginas += 1
+        try:
+            r = nav.get(url, acepta="application/json")
+        except ConnectionError as e:             # N9.403: se pierde este artista, no los demás
+            cortes.append(e)
+            return None
+        if not r.desde_cache:                    # el presupuesto es de peticiones de verdad
+            with candado:
+                res.paginas += 1
         if r.estado != 200:
             return None
         try:
@@ -226,13 +253,13 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
         except ValueError:
             return None
 
-    def albumes(aid, nombre):
-        """Mete los álbumes de la ventana; recuerda si el artista no tiene ninguno (no se vuelve a preguntar en `sin_novedades_dias`)."""
+    def albumes(aid, nombre) -> list[Item]:
+        """Los álbumes de la ventana; recuerda si el artista no tiene ninguno (no se vuelve a preguntar en `sin_novedades_dias`)."""
         if reciente(sin_nov.get(str(aid)), dias_sn):
-            omitidos["sin_novedades"] += 1
-            return
-        d = json_dz(f"https://api.deezer.com/artist/{aid}/albums?limit=50")
-        antes = len(res.items)
+            with candado:
+                omitidos["sin_novedades"] += 1
+            return []
+        d, out = json_dz(f"https://api.deezer.com/artist/{aid}/albums?limit=50"), []
         for a in (d or {}).get("data", []):
             if a.get("record_type") != "album" or not a.get("release_date"):
                 continue
@@ -241,57 +268,71 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
             except ValueError:
                 continue
             if lo <= f <= hi:
-                res.items.append(Item(fuente=cfg["id"], artista=nombre, titulo=a.get("title") or "", fecha=f,
-                                      fecha_tipo="lanzamiento", url=a.get("link"), portada=a.get("cover_medium")))
-        if d is not None and len(res.items) == antes:
-            sin_nov[str(aid)] = hoy.isoformat()
-        elif len(res.items) > antes:
+                out.append(Item(fuente=cfg["id"], artista=nombre, titulo=a.get("title") or "", fecha=f,
+                                fecha_tipo="lanzamiento", url=a.get("link"), portada=a.get("cover_medium")))
+        if out:
             sin_nov.pop(str(aid), None)
+        elif d is not None:
+            sin_nov[str(aid)] = hoy.isoformat()
+        return out
+
+    def artista(nombre) -> tuple[list[Item], list]:
+        """(álbumes, relacionados) de un artista nuestro."""
+        if not quedan(frac_artistas):
+            with candado:
+                omitidos["presupuesto"] += 1
+            return [], []
+        k = normalizar(nombre)
+        consultado[k] = hoy.isoformat()
+        if k not in ids_dz:
+            d = json_dz(f"https://api.deezer.com/search/artist?limit=5&q={urllib.parse.quote(nombre)}")
+            if d is None:
+                return [], []
+            cands = [a for a in d.get("data", []) if normalizar(a.get("name")) == k]
+            ids_dz[k] = cands[0]["id"] if len(cands) == 1 else None        # homónimos: no se adivina
+        aid = ids_dz.get(k)
+        if not aid:
+            return [], []
+        discos = albumes(aid, nombre)
+        e = relacionados.get(str(aid))
+        if vec.get("activo") and (not e or (hoy - dt.date.fromisoformat(e["fecha"])).days > dias_rel):
+            d = json_dz(f"https://api.deezer.com/artist/{aid}/related?limit=20")
+            if d is not None:
+                e = relacionados[str(aid)] = {"fecha": hoy.isoformat(), "lista": [[a["id"], a["name"]] for a in d.get("data", []) if a.get("id")]}
+        return discos, (e or {}).get("lista", []) if vec.get("activo") else []
+
+    def vecino(vid) -> list[Item]:
+        if quedan():
+            return albumes(vid, nombre_vecino[vid])
+        with candado:
+            omitidos["presupuesto"] += 1
+        return []
 
     vecinos, nombre_vecino = {}, {}
     elegidos = []
+    # N9.401: varios a la vez; el ritmo lo pone la capa de red (peticiones.intervalos.api.deezer.com), igual con uno que con cuatro
+    ex = ThreadPoolExecutor(int(cfg.get("hilos", 4)))
     try:
         # los artistas consultados hace más (o nunca) primero: con presupuesto agotado, la carga siguiente sigue por donde se quedó
-        orden = sorted(nombres[:maximo], key=lambda n: (consultado.get(normalizar(n), ""), n))
-        for i, nombre in enumerate(orden):
-            if not quedan(frac_artistas):
-                omitidos["presupuesto"] += len(orden) - i
-                break
-            k = normalizar(nombre)
-            consultado[k] = hoy.isoformat()
-            if k not in ids_dz:
-                d = json_dz(f"https://api.deezer.com/search/artist?limit=5&q={urllib.parse.quote(nombre)}")
-                if d is None:
-                    continue
-                cands = [a for a in d.get("data", []) if normalizar(a.get("name")) == k]
-                ids_dz[k] = cands[0]["id"] if len(cands) == 1 else None        # homónimos: no se adivina
-            aid = ids_dz.get(k)
-            if not aid:
-                continue
-            albumes(aid, nombre)
-            if vec.get("activo"):
-                e = relacionados.get(str(aid))
-                if not e or (hoy - dt.date.fromisoformat(e["fecha"])).days > dias_rel:
-                    d = json_dz(f"https://api.deezer.com/artist/{aid}/related?limit=20")
-                    if d is not None:
-                        e = relacionados[str(aid)] = {"fecha": hoy.isoformat(),
-                                                      "lista": [[a["id"], a["name"]] for a in d.get("data", []) if a.get("id")]}
-                for vid, vnombre in (e or {}).get("lista", []):
-                    if normalizar(vnombre) not in nombres_norm:
-                        vecinos[vid] = vecinos.get(vid, 0) + 1
-                        nombre_vecino[vid] = vnombre
+        for discos, lista in ex.map(artista, sorted(nombres[:maximo], key=lambda n: (consultado.get(normalizar(n), ""), n))):
+            res.items += discos
+            for vid, vnombre in lista:
+                if normalizar(vnombre) not in nombres_norm:
+                    vecinos[vid] = vecinos.get(vid, 0) + 1
+                    nombre_vecino[vid] = vnombre
         if vec.get("activo"):
             minimo = int(vec.get("min_coincidencias", 2))
             elegidos = sorted((v for v, n in vecinos.items() if n >= minimo), key=lambda v: -vecinos[v])[:int(vec.get("max", 3000))]
-            for i, vid in enumerate(elegidos):
-                if not quedan():
-                    omitidos["presupuesto"] += len(elegidos) - i
-                    break
-                albumes(vid, nombre_vecino[vid])
+            for discos in ex.map(vecino, elegidos):
+                res.items += discos
+    except Bloqueado as e:                       # no se insiste (la capa de red ya no pide más a esa web)
+        cortes.insert(0, e)
     finally:
+        ex.shutdown(cancel_futures=True)
         # N9.511: atómico y también si Deezer bloquea o la red cae a mitad: antes se perdía todo lo preguntado en esa lectura
         os.makedirs(os.path.dirname(p_rd), exist_ok=True)
         guardar_json(p_rd, rd, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    _corte(res, cortes, bool(res.items))
     res.detalle = (f"{min(len(nombres), maximo)} artistas y {len(elegidos)} relacionados (vecinos); {res.paginas} peticiones"
                    + (f" de {presupuesto}" if presupuesto else "") + f"; omitidos: {omitidos['sin_novedades']} sin novedades recientes, "
                    f"{omitidos['presupuesto']} por presupuesto")

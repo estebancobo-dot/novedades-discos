@@ -469,7 +469,7 @@ def _radar_deezer_de_prueba(tmp_path, monkeypatch, nombres, albumes_de, cfg_extr
             if f"/artist/{zlib.crc32(n.encode()) % 10000}/albums" in u:
                 return {"data": albs}
         return {"data": []}
-    cfg = {"id": "radar_deezer", **cfg_extra}
+    cfg = {"id": "radar_deezer", "hilos": 1, **cfg_extra}
     config = {"rutas": {"cache_radar_deezer": str(p_rd)}}
     res = radar.leer_radar_deezer(Nav(fn), cfg, hoy, desde=dt.date(2026, 1, 1), config=config)
     return res, llamadas, json.loads(p_rd.read_text())
@@ -486,6 +486,16 @@ def test_radar_deezer_respeta_presupuesto_y_continua_por_los_menos_recientes(tmp
     res2, _, rd2 = _radar_deezer_de_prueba(tmp_path, monkeypatch, nombres, {}, {"presupuesto_peticiones": 6}, hoy + dt.timedelta(days=1),
                                            previo=rd)
     assert hechos <= set(rd2["consultado"]) and len(rd2["consultado"]) > len(hechos)           # sigue con otros, no repite
+
+
+def test_radar_deezer_da_lo_mismo_con_varios_a_la_vez(tmp_path, monkeypatch):
+    """N9.401: cuatro a la vez, mismos discos en el mismo orden y lo mismo recordado. El ritmo no cambia: lo pone scraper/http.py."""
+    nombres = [f"Artista {c}" for c in "abcdefghij"]
+    con = {n: [{"title": f"Disco de {n}", "record_type": "album", "release_date": "2026-12-01", "link": "x"}] for n in nombres[::2]}
+    (tmp_path / "1").mkdir(), (tmp_path / "4").mkdir()
+    uno, cuatro = [_radar_deezer_de_prueba(tmp_path / str(h), monkeypatch, nombres, con, {"hilos": h}, dt.date(2026, 12, 13)) for h in (1, 4)]
+    assert [i.titulo for i in uno[0].items] == [i.titulo for i in cuatro[0].items] and len(uno[0].items) == 5
+    assert uno[2] == cuatro[2] and uno[0].paginas == cuatro[0].paginas == 20
 
 
 def test_radar_deezer_recuerda_sin_novedades_y_no_pierde_los_que_si_tienen(tmp_path, monkeypatch):

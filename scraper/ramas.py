@@ -70,12 +70,26 @@ def sincronizar(raiz: str, patrones: list[str], base: str = "origin/main") -> di
     return {"ok": ok, "traidos": len(traer), "quitados": len(quitar), "commit": hay}
 
 
+def _bajar_juntos(raiz: str, ref: str, rutas: list[str]) -> int:
+    """En una copia parcial (la de las sesiones), pide de una vez los ficheros que faltan: `git restore` los bajaba de uno en uno (22-dic: 14.000 en 5 minutos)."""
+    if (_git("config", "remote.origin.promisor", raiz=raiz) or "").strip() != "true":
+        return 0
+    quiero = set(rutas)
+    faltan = {campos.split()[2] for campos, _, r in (linea.partition("\t") for linea in (_git("ls-tree", "-r", ref, raiz=raiz) or "").split("\n")) if r in quiero}
+    faltan -= set((_git("cat-file", "--batch-all-objects", "--unordered", "--batch-check=%(objectname)", raiz=raiz) or "").split())
+    if faltan:
+        subprocess.run(["git", "-c", "fetch.negotiationAlgorithm=noop", "fetch", "origin", "--no-tags", "--no-write-fetch-head", "--filter=blob:none", "--stdin"],
+                       cwd=raiz, input="\n".join(sorted(faltan)), capture_output=True, text=True)
+    return len(faltan)
+
+
 def superponer(raiz: str, patrones: list[str], origen: str = "origin/datos", excluir: tuple[str, ...] = ()) -> dict:
     """En la copia de main que se va a publicar: los datos generados salen de `datos` (los de main, si hay, quedan
     sustituidos). No hace commit: solo prepara la carpeta que se publica."""
     en_origen = [r for r in (_git("ls-tree", "-r", "--name-only", origen, raiz=raiz) or "").split("\n") if r]
     # `excluir`: prefijos que no hacen falta (en las pruebas, `data/cache/http/` son 127.000 de 147.000 ficheros y nadie los lee)
     generados = [r for r in en_origen if es_generado(r, patrones) and not r.startswith(excluir)]
+    _bajar_juntos(raiz, origen, generados)
     ok = _pathspec(raiz, origen, generados, solo_carpeta=True)
     return {"ok": ok, "ficheros": len(generados), "index": _regiones_de_index(raiz, origen)}
 

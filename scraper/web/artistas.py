@@ -51,9 +51,10 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
             a["bandcamp"] = d["enlace_artista_bandcamp"]
         # N9.35: artista y seguidores en Deezer (datos de fama_artistas.json, sin peticiones nuevas)
         dz = artista_deezer_de(d, fama_art)
-        fans = ((fama_art.get("dz") or {}).get(str(dz)) or {}).get("fans") or 0
+        de_dz = (fama_art.get("dz") or {}).get(str(dz)) or {}
+        fans = de_dz.get("fans") or 0
         if dz and fans >= (a.get("dz") or {}).get("fans", 0):
-            a["dz"] = {"id": dz, "fans": fans}
+            a["dz"] = {"id": dz, "fans": fans, **({"foto": de_dz["foto"]} if "foto" in de_dz else {})}
     clave_de = {m: k for k, g in grupos.items() for m in g["artistas"]}
     por_clave: dict[str, list[dict]] = {}
     for x in indice or []:
@@ -80,7 +81,7 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
                 kk = clave_de.get(x["m"])
                 if kk and kk != k and all(y["k"] != kk for y in par):
                     dz = max((a["dz"] for a in grupos[kk]["artistas"].values() if a.get("dz")), key=lambda z: z.get("fans") or 0, default=None)
-                    par.append({"k": kk, "n": grupos[kk]["nombre"], **({"dz": dz["id"]} if dz else {})})          # N9.556: con su foto, como AOTY
+                    par.append({"k": kk, "n": grupos[kk]["nombre"], **({"dz": dz["id"], **({"foto": dz["foto"]} if "foto" in dz else {})} if dz and dz.get("foto") != "" else {})})          # N9.556: con su foto, como AOTY
         with escribir(os.path.join(carpeta, f"{k}.json")) as f:
             json.dump({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"parecidos": par[:6]} if par else {}),
                        **({"d": sorted(por_clave[k], key=lambda x: (x["fecha"], x["id"]), reverse=True)} if k in por_clave else {})},

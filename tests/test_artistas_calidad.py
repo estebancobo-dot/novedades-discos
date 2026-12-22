@@ -4,6 +4,7 @@ import datetime as dt
 import json
 
 from scraper import artistas as A
+from scraper import artistas_ficha, artistas_nombres
 from scraper import musicbrainz as MB
 from scraper import popularidad as P
 
@@ -16,49 +17,49 @@ def test_ficha_misma_url_en_recoger_y_artistas():            # 5.3
 
 
 def test_reparto_8000_fichas_sin_fecha_ninguna_semana_sobre_15():   # 5.5
-    fechas = {f"m{i}": A.fecha_repartida(f"m{i}", 180, HOY) for i in range(8000)}
-    assert A.max_pct_semana(fechas, 180, 0, HOY) <= 15
+    fechas = {f"m{i}": artistas_ficha.fecha_repartida(f"m{i}", 180, HOY) for i in range(8000)}
+    assert artistas_ficha.max_pct_semana(fechas, 180, 0, HOY) <= 15
     # misma fecha para todos (el caso de hoy: caducan juntos) con reparto pequeño → concentrado; con 60 días → repartido
     igual = {f"m{i}": "2026-12-06" for i in range(8000)}
-    assert A.max_pct_semana(igual, 60, 14, HOY) > 15
-    assert A.max_pct_semana(igual, 60, 60, HOY) <= 15
+    assert artistas_ficha.max_pct_semana(igual, 60, 14, HOY) > 15
+    assert artistas_ficha.max_pct_semana(igual, 60, 60, HOY) <= 15
     # 22-dic: repartir la fecha de partida y también la caducidad no puede anularse (caían en dos fechas)
-    assert A.max_pct_semana(fechas, 180, 90, HOY) <= 15
-    treinta = {m: A.fecha_repartida(m, 30, HOY) for m in fechas}      # popularidad: mismo número de días en los dos repartos
-    assert len(A.caducidades_por_semana(treinta, 30, 30, HOY)[0]) >= 8
+    assert artistas_ficha.max_pct_semana(fechas, 180, 90, HOY) <= 15
+    treinta = {m: artistas_ficha.fecha_repartida(m, 30, HOY) for m in fechas}      # popularidad: mismo número de días en los dos repartos
+    assert len(artistas_ficha.caducidades_por_semana(treinta, 30, 30, HOY)[0]) >= 8
 
 
 def test_todos_los_artistas_y_colaboraciones():              # 5.6
     discos = [{"id": "1", "mbid": "rg", "mbid_artistas": ["A", "B", "A"]}, {"id": "2", "mbid_artistas": ["B"], "artista": "Bee"}]
-    assert A.todos(discos[0]) == ["A", "B"]
-    r = A.discos_por_artista(discos)
+    assert artistas_ficha.todos(discos[0]) == ["A", "B"]
+    r = artistas_ficha.discos_por_artista(discos)
     assert [x["d"] for x in r["A"]] == ["1"] and [x["d"] for x in r["B"]] == ["1", "2"]     # el disco une a cada integrante
     assert r["B"][0]["colab"] and "colab" not in r["B"][1]
     assert r["A"][0]["metodo"] == "disco_mb" and r["B"][1]["metodo"] == "nombre_unico"
     homonimos = [{"id": "1", "mbid_artistas": ["X1"]}, {"id": "2", "mbid_artistas": ["X2"]}]
-    assert set(A.discos_por_artista(homonimos)) == {"X1", "X2"}             # MBID distinto = nunca mezclados
+    assert set(artistas_ficha.discos_por_artista(homonimos)) == {"X1", "X2"}             # MBID distinto = nunca mezclados
 
 
 def test_repaginar_los_cortados_a_100():                     # 5.7
     cortado = {"fecha_discografia": "2026-12-01", "discografia": [{}] * 100}
-    assert A.necesita_repaginar(cortado)
-    assert not A.necesita_repaginar({"fecha_discografia": "2026-12-01", "discografia": [{}] * 99})
-    assert not A.necesita_repaginar({**cortado, "rg_total": 100, "rg_leidos": 100})
-    assert A.necesita_repaginar({**cortado, "rg_total": 450, "rg_leidos": 100, "truncada": True})
-    assert not A.necesita_repaginar({**cortado, "rg_total": 900, "rg_leidos": 500, "truncada": True})
+    assert artistas_ficha.necesita_repaginar(cortado)
+    assert not artistas_ficha.necesita_repaginar({"fecha_discografia": "2026-12-01", "discografia": [{}] * 99})
+    assert not artistas_ficha.necesita_repaginar({**cortado, "rg_total": 100, "rg_leidos": 100})
+    assert artistas_ficha.necesita_repaginar({**cortado, "rg_total": 450, "rg_leidos": 100, "truncada": True})
+    assert not artistas_ficha.necesita_repaginar({**cortado, "rg_total": 900, "rg_leidos": 500, "truncada": True})
 
 
 def test_busqueda_con_umbral():                              # 5.10
     res = [{"id": "a", "name": "The Pretenders", "score": 100}, {"id": "b", "name": "Pretenders Tribute", "score": 60}]
-    assert A.elegir_por_busqueda(res, "Pretenders")["m"] == "a"
-    assert A.elegir_por_busqueda([{"id": "x", "name": "Otra Banda", "score": 100}], "Pretenders") is None     # nombre distinto
-    assert A.elegir_por_busqueda([{"id": "a", "name": "Nirvana", "score": 80}], "Nirvana") is None            # puntuación baja
+    assert artistas_nombres.elegir_por_busqueda(res, "Pretenders")["m"] == "a"
+    assert artistas_nombres.elegir_por_busqueda([{"id": "x", "name": "Otra Banda", "score": 100}], "Pretenders") is None     # nombre distinto
+    assert artistas_nombres.elegir_por_busqueda([{"id": "a", "name": "Nirvana", "score": 80}], "Nirvana") is None            # puntuación baja
     homonimos = [{"id": "a", "name": "Nirvana", "score": 100}, {"id": "b", "name": "Nirvana", "score": 100}]
-    assert A.elegir_por_busqueda(homonimos, "Nirvana") is None                                                  # ambiguo: no se adivina
+    assert artistas_nombres.elegir_por_busqueda(homonimos, "Nirvana") is None                                                  # ambiguo: no se adivina
 
 
 def test_resolver_nombres_y_aplicar(tmp_path, monkeypatch):  # 5.10
-    monkeypatch.setattr(A, "ruta", lambda r: str(tmp_path / r.replace("/", "_")))
+    monkeypatch.setattr(artistas_nombres, "ruta", lambda r: str(tmp_path / r.replace("/", "_")))
     cfg = {"rutas": {}, "artistas": {"resolver_nombres": {"maximo": 5}}}
     urls = []
 
@@ -71,12 +72,33 @@ def test_resolver_nombres_y_aplicar(tmp_path, monkeypatch):  # 5.10
             urls.append(url)
             return R_()
     discos = [{"artista": "Pretenders", "id": "1"}, {"artista": "Pretenders", "id": "2"}, {"artista": "Con", "id": "3", "mbid_artistas": ["Z"]}]
-    res, bloq = A.resolver_nombres(cfg, discos, Nav())
+    res, bloq = artistas_nombres.resolver_nombres(cfg, discos, Nav())
     assert len(urls) == 1 and bloq is None and list(res.values())[0]["m"] == "M1"      # una búsqueda por nombre, no por disco
-    assert A.aplicar_resueltos(discos, res) == 2 and discos[0]["mbid_artistas"] == ["M1"]
-    assert A.metodo_identidad(discos[0], res)[0] == "busqueda"
-    A.resolver_nombres(cfg, [{"artista": "Pretenders", "id": "1"}], Nav())
+    assert artistas_nombres.aplicar_resueltos(discos, res) == 2 and discos[0]["mbid_artistas"] == ["M1"]
+    assert artistas_ficha.metodo_identidad(discos[0], res)[0] == "busqueda"
+    artistas_nombres.resolver_nombres(cfg, [{"artista": "Pretenders", "id": "1"}], Nav())
     assert len(urls) == 1                                                                # segunda pasada: sin peticiones
+
+
+def test_los_nombres_se_resuelven_con_el_indice_sin_preguntar(tmp_path, monkeypatch):
+    """N9.103-5.10: un solo artista con ese nombre en todo MusicBrainz → ese; ninguno → no está; homónimos o nombre no buscado → se pregunta."""
+    from scraper.volcado_mb import IndiceArtistas
+    monkeypatch.setattr(artistas_nombres, "ruta", lambda r: str(tmp_path / r.replace("/", "_")))
+    ind = IndiceArtistas()
+    ind._nombres.update({"unico": {"M1"}, "memoriam": {"M2", "M3"}})
+    ind.buscados = {"unico", "memoriam", "nadie"}
+    urls = []
+
+    class Nav:
+        def get(s, url, **k):
+            urls.append(url)
+            return type("R", (), {"estado": 200, "texto": json.dumps({"artists": []})})()
+    discos = [{"artista": n, "id": n} for n in ("The Unico", "Memoriam", "Nadie", "Nuevo")]
+    cfg = {"rutas": {}, "artistas": {"resolver_nombres": {"maximo": 5}}}
+    res, _ = artistas_nombres.resolver_nombres(cfg, discos, Nav(), ind=ind)
+    assert {k: v["m"] for k, v in res.items()} == {"unico": "M1"} and len(urls) == 2 and not any("Nadie" in u or "Unico" in u for u in urls)
+    ind._nombres["nadie"] = {"M4"}                                                       # el volcado siguiente ya lo trae: no se espera a que caduque el «no está»
+    assert artistas_nombres.resolver_nombres(cfg, discos, Nav(), ind=ind)[0]["nadie"]["m"] == "M4" and len(urls) == 2
 
 
 def test_popularidad_sin_dato_y_no_preguntado():             # 5.11

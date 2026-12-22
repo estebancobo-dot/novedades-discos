@@ -4,6 +4,8 @@
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require('playwright');
+const { medirEnPagina, borrosas } = require('./fluidez_imagenes.cjs');
+const BORROSAS_MAX = 0.25;        // parte de las fotos de la portada: algunos sellos solo publican originales de 250 px (22-dic: 3 de 36)
 
 const B = (process.argv[2] || process.env.URL_WEB || '').replace(/\/?$/, '/');
 if (!B.startsWith('http')) { console.log('Falta la dirección de la web (URL_WEB)'); process.exit(2); }
@@ -20,6 +22,9 @@ for (const [idioma, locale] of [['es', 'es-ES'], ['en', 'en-US']]) {
     semana: !!document.querySelector('[data-seccion="semana"]'), datos: document.querySelector('#actualizado')?.textContent || '' }));
   comprobar(portada.lang === idioma && portada.semana && portada.tarjetas > 20,
     `[${idioma}] portada en su idioma con "Esta semana" y ${portada.tarjetas} tarjetas (${portada.datos})`);
+  for (let i = 0; i < 3; i++) { await p.mouse.wheel(0, 600); await p.waitForTimeout(700); }
+  const fotos = await p.evaluate(medirEnPagina, '.tarjeta img'), malas = borrosas(fotos);
+  comprobar(fotos.length >= 8 && malas.length <= BORROSAS_MAX * fotos.length, `[${idioma}] ${malas.length} fotos borrosas de ${fotos.length}${malas.length ? `: ${malas.slice(0, 3).map(m => `${m.natural} de ${m.necesita} px ${m.src.slice(-30)}`).join(', ')}` : ''}`);
   // la ficha más completa (con reseñas) desde su página propia
   const id = await p.evaluate(async () => { const x = await (await fetch('data/inicio.json', { cache: 'no-cache' })).json();
     return ([...x.discos].sort((a, b) => b.n_resenas - a.n_resenas)[0] || {}).id; });

@@ -31,7 +31,7 @@ import tempfile
 import threading
 import time
 
-from . import candidatos_io
+from . import candidatos_io, datos_io
 from .config import RAIZ, cargar_config, ruta
 from .fases import cargar_fases, modulo_existe
 from .estado import desviacion_pct, estimado_inicial
@@ -56,6 +56,9 @@ _t_term: float | None = None
 
 def _pers(config: dict | None = None) -> dict:
     return ((config if config is not None else cargar_config()).get("persistencia") or {})
+
+
+NADA = 3          # código de salida: no había nada que reanudar; semanal.yml no valida ni publica (N9.562)
 
 
 def codigo_parcial(config: dict | None = None) -> int:
@@ -467,13 +470,13 @@ def _main(args: list[str]) -> int:
             # N9.517: el usuario quitó la semanal el 19-dic, pero esto la volvía a lanzar sola a los 8 días: ahora solo con persistencia.semanal_automatica.
             if not _pers(config).get("semanal_automatica"):
                 print("No hay ninguna ejecución a medias: nada que reanudar (la recogida semanal automática está quitada).", flush=True)
-                return 0
+                return NADA
             p_fu = ruta(rutas.get("estado_fuentes", "data/estado_fuentes.json"))
             fecha = (json.load(open(p_fu, encoding="utf-8")).get("fecha") if os.path.exists(p_fu) else None) or "2000-01-01"
             dias_sin = (dt.date.today() - dt.date.fromisoformat(fecha[:10])).days
             if dias_sin <= int((config.get("validacion") or {}).get("datos_max_dias", 8)) - 1:
                 print("No hay ninguna ejecución a medias: nada que reanudar.", flush=True)
-                return 0
+                return NADA
             print(f"La última recogida es de hace {dias_sin} días (¿no se lanzó la del sábado?): hago la semanal.", flush=True)
             args = [a for a in args if a != "--solo-reanudar"] + ["--incremental", "--nueva"]
             return _main(args)
@@ -481,6 +484,8 @@ def _main(args: list[str]) -> int:
     desde = next((a.split("=", 1)[1] for a in args if a.startswith("--desde=")), None)
     opcion = lambda n: next((a.split("=", 1)[1] for a in args if a.startswith(f"--{n}=")), None)
     solo_fases, solo_fuentes, fechas = opcion("fases"), opcion("solo"), opcion("fechas")
+    if "--recalcular" in args and not solo_fases:           # N9.477: aplicar reglas nuevas a lo ya leído, sin volver a las revistas
+        solo_fases = ",".join(_pers(config).get("fases_recalculo") or [])
     # A4: una ejecución «a la carta» (--fases/--desde/--solo/--fechas) lleva su propio estado y no pisa el de la carga completa a medias
     manual = bool(solo_fases or desde or solo_fuentes or fechas)
     if manual:
@@ -508,6 +513,10 @@ def _main(args: list[str]) -> int:
     elif manual:
         estado = nueva_ejecucion(modo)                      # --solo / --fechas sueltos: toda la tubería, pero con estado propio
     elif "--nueva" in args or not ejecucion_vigente(estado, modo, utc(), dias):
+        if modo == "completa" and "--git" in args and "--con-motivo" not in args and datos_io.existe(config, "candidato"):
+            print("Ya hay discos leídos: una carga completa son unas 13 horas y casi nunca hace falta. Para ponerse al día, modo=incremental; para aplicar "
+                  "reglas nuevas, modo=recalcular; para releer un tramo o unas fuentes, `fechas` y `solo`. Si de verdad hace falta, escribe el `motivo`.", flush=True)
+            return 2
         estado = nueva_ejecucion(modo)
     else:
         hechas = [n for n, v in estado["fases"].items() if v.get("estado") == "hecha"]

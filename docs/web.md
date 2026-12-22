@@ -275,7 +275,7 @@ nuestro. Vive en la caché de GitHub, no en la rama `datos`. Si falta o está co
 - Si dos artistas se llaman igual **no se adivina**: salen por separado o no se une.
 - Sin singles en la discografía (decisión del usuario, mensaje 246; `tipos_discografia` en `data/config.yaml`).
 - Un 503 no se apunta como fallo del artista; un 404 sí. Ante un bloqueo se para y se avisa.
-- La biografía lleva siempre el crédito de Wikipedia (CC BY-SA).
+- La biografía lleva siempre su crédito: Wikipedia (CC BY-SA) o, si el artista no tiene página allí, Discogs (N9.412: volcado mensual, CC0; lo lee `scraper/discogs_artistas.py` al hacer el índice de artistas y solo se queda el texto corrido en inglés; medido el 22-dic: 2.120 artistas más, 24 s).
 - TheAudioDB, solo género: en 400 artistas aportó país nuevo al 4 % de los que no lo tenían y ninguna biografía.
 
 ### Trampas

@@ -1,0 +1,35 @@
+{
+ "url": "https://ohboy.com/collections/new-releases-from-oh-boy-records/products.json?limit=250&page=1",
+ "hoy": "2026-12-13",
+ "espera": [
+  {
+   "artista": "Arlo McKinley",
+   "titulo": "Untitled",
+   "fecha": "2026-11-11",
+   "fecha_tipo": "alta",
+   "url": "https://ohboy.com/products/arlo-mckinley-untitled-cd-pre-order"
+  },
+  {
+   "artista": "John Prine",
+   "titulo": "Live at Old Town School of Folk",
+   "fecha": "2026-09-04",
+   "fecha_tipo": "alta",
+   "url": "https://ohboy.com/products/john-prine-live-at-old-town-school-of-folk-cd-pre-order"
+  },
+  {
+   "artista": "John Prine",
+   "titulo": "Found Dogs",
+   "fecha": "2026-07-23",
+   "fecha_tipo": "alta",
+   "url": "https://ohboy.com/products/john-prine-found-dogs-cd-pre-order"
+  },
+  {
+   "artista": "Riley Downing",
+   "titulo": "Landfill Poetry",
+   "fecha": "2026-06-23",
+   "fecha_tipo": "alta",
+   "url": "https://ohboy.com/products/pre-order-riley-downing-landfill-poetry-cd"
+  }
+ ],
+ "pagina": "{\n\"products\": [\n{\n\"id\": 10429872079103,\n\"title\": \"Arlo McKinley - Untitled - CD (Pre-Order)\",\n\"handle\": \"arlo-mckinley-untitled-cd-pre-order\",\n\"published_at\": \"2026-11-11T13:24:16-06:00\",\n\"created_at\": \"2026-11-11T13:24:14-06:00\",\n\"updated_at\": \"2026-12-13T03:00:20-06:00\",\n\"vendor\": \"Oh Boy Records Shop\",\n\"product_type\": \"CD\",\n\"tags\": [\n\"Arlo McKinley\",\n\"CD\",\n\"Music\"\n],\n\"images\": [\n{\n\"id\": 50539602346239,\n\"created_at\": \"2026-11-11T13:24:10-06:00\",\n\"position\": 1,\n\"updated_at\": \"2026-11-11T13:24:12-06:00\",\n\"product_id\": 10429872079103,\n\"variant_ids\": [],\n\"src\": \"https://cdn.shopify.com/s/files/1/0450/1730/1152/files/djd.png?v=1794425052\",\n\"width\": 2048,\n\"height\": 2048\n}\n]\n},\n{\n\"id\": 9645918290175,\n\"title\": \"John Prine - Live at Old Town School of Folk - CD\",\n\"handle\": \"john-prine-live-at-old-town-school-of-folk-cd-pre-order\",\n\"published_at\": \"2026-09-04T13:23:13-05:00\",\n\"created_at\": \"2026-08-21T14:31:52-05:00\",\n\"updated_at\": \"2026-12-13T03:00:20-06:00\",\n\"vendor\": \"Oh Boy Records Shop\",\n\"product_type\": \"CD\",\n\"tags\": [\n\"CD\",\n\"John Prine\",\n\"Music\"\n],\n\"images\": [\n{\n\"id\": 49660767207679,\n\"created_at\": \"2026-09-09T14:35:55-05:00\",\n\"position\": 1,\n\"updated_at\": \"2026-09-09T14:35:56-05:00\",\n\"product_id\": 9645918290175,\n\"variant_ids\": [],\n\"src\": \"https://cdn.shopify.com/s/files/1/0450/1730/1152/files/Untitled_2048_x_2048_px.png?v=1788982556\",\n\"width\": 2048,\n\"height\": 2048\n}\n]\n},\n{\n\"id\": 9583863529727,\n\"title\": \"John Prine - Found Dogs - CD\",\n\"handle\": \"john-prine-found-dogs-cd-pre-order\",\n\"published_at\": \"2026-07-23T12:34:05-05:00\",\n\"created_at\": \"2026-07-20T12:59:34-05:00\",\n\"updated_at\": \"2026-12-13T03:00:20-06:00\",\n\"vendor\": \"Oh Boy Records Shop\",\n\"product_type\": \"CD\",\n\"tags\": [\n\"CD\",\n\"John Prine\",\n\"Music\"\n],\n\"images\": [\n{\n\"id\": 49107606307071,\n\"created_at\": \"2026-07-20T12:58:26-05:00\",\n\"position\": 1,\n\"updated_at\": \"2026-07-20T12:58:28-05:00\",\n\"product_id\": 9583863529727,\n\"variant_ids\": [],\n\"src\": \"https://cdn.shopify.com/s/files/1/0450/1730/1152/files/22.png?v=1784570308\",\n\"width\": 2048,\n\"height\": 2048\n},\n{\n\"id\": 49107606339839,\n\"created_at\": \"2026-07-20T12:58:26-05:00\",\n\"position\": 2,\n\"updated_at\": \"2026-07-20T12:58:28-05:00\",\n\"product_id\": 9583863529727,\n\"variant_ids\": [],\n\"src\": \"https://cdn.shopify.com/s/files/1/0450/1730/1152/files/21_320521df-b2cc-42ce-a2b7-20e666e7d739.png?v=1784570308\",\n\"width\": 2048,\n\"height\": 2048\n}\n]\n},\n{\n\"id\": 9583862972671,\n\"title\": \"John Prine - Found Dogs - LP\",\n\"handle\": \"john-prine-found-dogs-lp-pre-order\",\n\"published_at\": \"2026-07-23T12:34:03-05:00\",\n\"created_at\": \"2026-07-20T12:57:53-05:00\",\n\"updated_at\": \"2026-12-13T03:00:20-06:00\",\n\"vendor\": \"Oh Boy Records Shop\",\n\"product_type\": \"Vinyl\",\n\"tags\": [\n\"John Prine\",\n\"Music\",\n\"Vinyl\"\n],\n\"images\": [\n{\n\"id\": 49107578487039,\n\"created_at\": \"2026-07-20T12:56:31-05:00\",\n\"position\": 1,\n\"updated_at\": \"2026-07-20T12:56:33-05:00\",\n\"product_id\": 9583862972671,\n\"variant_ids\": [],\n\"src\": \"https://cdn.shopify.com/s/files/1/0450/1730/1152/files/23.png?v=1784570193\",\n\"width\": 2048,\n\"height\": 2048\n},\n{\n\"id\": 49107578519807,\n\"created_at\": \"2026-07-20T12:56:31-05:00\",\n\"position\": 2,\n\"updated_at\": \"2026-07-20T12:56:34-05:00\",\n\"product_id\": 9583862972671,\n\"variant_ids\": [],\n\"src\": \"https://cdn.shopify.com/s/files/1/0450/1730/1152/files/21.png?v=1784570194\",\n\"width\": 2048,\n\"height\": 2048\n}\n]\n},\n{\n\"id\": 9547436851455,\n\"title\": \"Riley Downing - Landfill Poetry - CD\",\n\"handle\": \"pre-order-riley-downing-landfill-poetry-cd\",\n\"published_at\": \"2026-06-23T12:00:57-05:00\",\n\"created_at\": \"2026-06-22T11:41:09-05:00\",\n\"updated_at\": \"2026-12-13T03:00:20-06:00\",\n\"vendor\": \"Oh Boy Records Shop\",\n\"product_type\": \"CD\",\n\"tags\": [\n\"CD\",\n\"Music\",\n\"Riley Downing\"\n],\n\"images\": [\n{\n\"id\": 48711548797183,\n\"created_at\": \"2026-06-22T11:34:06-05:00\",\n\"position\": 1,\n\"updated_at\": \"2026-06-22T11:34:10-05:00\",\n\"product_id\": 9547436851455,\n\"variant_ids\": [],\n\"src\": \"https://cdn.shopify.com/s/files/1/0450/1730/1152/files/RD_LandfillPoetry_Cover_3000px.jpg?v=1782146050\",\n\"width\": 3000,\n\"height\": 3000\n}\n]\n}\n]\n}"
+}

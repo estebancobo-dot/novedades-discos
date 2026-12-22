@@ -265,7 +265,8 @@ class MusicBrainz:
                 res.update(extra)
                 if hasattr(self, "_por_rg"):
                     self._por_rg[res["rg"]] = res
-        elif res.get("rg") and res.get("release") and "creditos" not in res:
+        elif res.get("rg") and res.get("release") and "creditos" not in res \
+                and res.get("creditos_fallo", "") <= (dt.date.today() - dt.timedelta(days=self.dias_reintento)).isoformat():
             with self._candado:
                 hay = self.creditos_pendientes > 0
                 self.creditos_pendientes -= 1 if hay else 0
@@ -273,6 +274,9 @@ class MusicBrainz:
                 extra = self._releases(res["rg"])
                 if extra is not None:
                     res["creditos"] = extra["creditos"]
+                    res.pop("creditos_fallo", None)
+                elif not self.bloqueado:             # N9.405: falló (disco borrado, red): no gasta sitio del tope en cada carga
+                    res["creditos_fallo"] = dt.date.today().isoformat()
         return res
 
     def _elegir(self, grupos: list[dict], artista: str, titulo: str) -> tuple[dict | None, float]:

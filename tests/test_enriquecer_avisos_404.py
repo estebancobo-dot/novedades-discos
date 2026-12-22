@@ -21,17 +21,17 @@ class Nav:
 
 def test_e7_404_de_discogs_no_se_repite_hasta_que_caduca(tmp_path):
     ex = Extras(Nav(lambda u: Resp(404)), {}, str(tmp_path / "c.json"))
-    assert ex._discogs_estilos("release", "9", "") == [] and ex.nav.llamadas == 1
-    assert ex._discogs_estilos("release", "9", "") == [] and ex.nav.llamadas == 1          # recordado: no pregunta otra vez
+    assert ex._discogs_estilos("release", "9") == [] and ex.nav.llamadas == 1
+    assert ex._discogs_estilos("release", "9") == [] and ex.nav.llamadas == 1          # recordado: no pregunta otra vez
     ex.cache["no404:dg:release:9"] = (dt.date.today() - dt.timedelta(days=61)).isoformat()   # caducó (60 días)
-    ex._discogs_estilos("release", "9", "")
+    ex._discogs_estilos("release", "9")
     assert ex.nav.llamadas == 2
 
 
 def test_e7_un_error_de_red_o_un_500_no_se_recuerda_como_inexistente(tmp_path):
     ex = Extras(Nav(lambda u: Resp(500)), {}, str(tmp_path / "c.json"))
-    ex._discogs_estilos("release", "9", "")
-    ex._discogs_estilos("release", "9", "")
+    ex._discogs_estilos("release", "9")
+    ex._discogs_estilos("release", "9")
     assert ex.nav.llamadas == 2 and "no404:dg:release:9" not in ex.cache
 
 

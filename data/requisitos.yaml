@@ -1105,6 +1105,7 @@ requisitos:
   capa: datos
   comprobaciones:
   - resenas_discos_conocidos
+  - resenas_enlazan_a_su_disco
 - id: R46
   texto: 'Decisiones de géneros y subgéneros explicadas (de dónde sale cada familia y cada regla) en docs/fuentes-y-generos.md'
   origen: data/peticiones.yaml (Q070, Q027)
@@ -1192,7 +1193,7 @@ requisitos:
   - datos_al_dia
 - id: P9
   general: true
-  texto: 'Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo (data/peticiones.yaml)'
+  texto: 'Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo'
   origen: data/peticiones.yaml (Q034, Q044, Q071)
   capa: procesos
   comprobaciones:

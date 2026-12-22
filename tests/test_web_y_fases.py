@@ -167,6 +167,19 @@ def test_mapear_genero_fuera_de_taxonomia_deja_la_cadena():
     assert sub == "ninguno" and "electronic music" in nota
 
 
+def test_mapear_lo_que_se_llama_metal_no_acaba_en_punk():
+    """N9.422: las 185 etiquetas que resolvió Wikidata, repasadas una a una el 22-dic (tests/datos/etiquetas_wikidata.json), siguen valiendo con la regla nueva."""
+    from scraper.config import cargar_yaml
+    from scraper.mapear import de_su_familia
+    tax = Taxonomia(cargar_yaml("data/taxonomia.yaml"))
+    wd = WikidataFalso({"horror metal": [{"id": "Q1", "label": "horror metal"}]},
+                       {"Q1": _ent("Q1", "horror metal", p31=["Q188451"], p279=["Q2"]), "Q2": _ent("Q2", "punk", p31=["Q188451"])})
+    assert resolver("horror metal", wd, tax)[0] == "ninguno"
+    with open(os.path.join(os.path.dirname(__file__), "datos/etiquetas_wikidata.json"), encoding="utf-8") as f:
+        buenas = json.load(f)
+    assert len(buenas) > 150 and [e for e, s in buenas.items() if not de_su_familia(e, set(s.split("|")), tax)] == []
+
+
 def test_mapear_ciclos_en_la_jerarquia_no_cuelgan():
     wd = WikidataFalso({"a": [{"id": "Q1", "label": "a"}]},
                        {"Q1": _ent("Q1", "a", p31=["Q188451"], p279=["Q2"]),
@@ -182,12 +195,12 @@ def test_pipeline_solo_reanudar_sin_nada_pendiente(tmp_path, monkeypatch):
     monkeypatch.setattr(pipeline, "cargar_config", lambda: {"rutas": {"estado_pipeline": str(p_estado), "estado_fuentes": str(p_fu)}, "persistencia": pers})
     monkeypatch.setattr(pipeline, "ruta", lambda r: r)
     monkeypatch.setattr(pipeline, "_correr", lambda *a, **k: (_ for _ in ()).throw(AssertionError("no debía ejecutar")))
-    assert pipeline.main(["--solo-reanudar"]) == 0
+    assert pipeline.main(["--solo-reanudar"]) == pipeline.NADA
     p_estado.write_text(json.dumps({"modo": "completa", "inicio": "2020-01-01T00:00:00+00:00", "fases": {}}))
-    assert pipeline.main(["--solo-reanudar"]) == 0        # caducada: tampoco
+    assert pipeline.main(["--solo-reanudar"]) == pipeline.NADA        # caducada: tampoco
     # N9.517: con datos de hace 8 días no se lanza nada solo, salvo que la semanal automática esté puesta (5-dic)
     p_fu.write_text(json.dumps({"fecha": (dt.date.today() - dt.timedelta(days=8)).isoformat()}))
-    assert pipeline.main(["--solo-reanudar"]) == 0
+    assert pipeline.main(["--solo-reanudar"]) == pipeline.NADA
     pers["semanal_automatica"] = True
     with pytest.raises(AssertionError, match="no debía ejecutar"):
         pipeline.main(["--solo-reanudar"])
@@ -290,7 +303,7 @@ def test_fama_pone_primero_a_los_conocidos():
 
 
 def test_artista_de_deezer_desde_las_canciones():
-    from scraper.artistas import artista_deezer
+    from scraper.artistas_fama import artista_deezer
     cs = [{"artist": {"id": 7, "name": "Invitado"}}, {"artist": {"id": 3, "name": "Ella Langley"}},
           {"artist": {"id": 3, "name": "Ella Langley"}}]
     assert artista_deezer(cs, "Ella Langley") == 3

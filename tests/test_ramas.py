@@ -101,3 +101,21 @@ def test_sincronizar_no_quita_los_candidatos(tmp_path):
     _g(r, "add", "-f", "-A"); _g(r, "commit", "-qm", "candidatos")
     ramas.sincronizar(r, ramas.patrones_generados(), base="main")
     assert "data/candidatos/2025-01.jsonl.gz" in _g(r, "ls-files")
+
+
+def test_en_una_copia_parcial_los_ficheros_que_faltan_se_bajan_juntos(tmp_path):
+    """22-dic: `git restore` los pedía de uno en uno (horas con 38.000 ficheros)."""
+    import subprocess
+    from scraper import ramas
+    g = lambda *a, d=tmp_path: subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@example.com", *a], cwd=d, check=True, capture_output=True, text=True).stdout
+    origen, copia = tmp_path / "origen", tmp_path / "copia"
+    origen.mkdir()
+    g("init", "-q", "-b", "datos", d=origen)
+    for n in range(5):
+        (origen / f"{n}.json").write_text(str(n))
+    g("add", ".", d=origen), g("commit", "-qm", "x", d=origen)
+    g("config", "uploadpack.allowFilter", "true", d=origen), g("config", "uploadpack.allowAnySHA1InWant", "true", d=origen)
+    g("clone", "-q", "--no-checkout", "--filter=blob:none", f"file://{origen}", str(copia))
+    assert ramas._bajar_juntos(str(copia), "origin/datos", ["0.json", "3.json"]) == 2
+    assert ramas._bajar_juntos(str(copia), "origin/datos", ["0.json", "3.json"]) == 0
+    assert ramas._bajar_juntos(str(origen), "datos", ["0.json"]) == 0

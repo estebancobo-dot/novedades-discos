@@ -20,7 +20,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | recoger | lee las fuentes, une repetidos, busca en MusicBrainz y Bandcamp | 8.763 |
 | enriquecer | Deezer, Wikidata, Discogs, TheAudioDB | 3.429 |
 | criticas | tabla de críticas de Wikipedia | 17 |
-| busqueda_inversa | busca reseñas de discos sin nota | 387 |
+| busqueda_inversa | busca cada disco en los titulares de las revistas | 120-300 (estimado; falta la primera carga) |
 | clasificar | subgéneros | 25 |
 | mapear | etiquetas nuevas con Wikidata | 393 |
 | clasificar_2 | repite con las etiquetas nuevas | 28 |
@@ -37,7 +37,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 - Añadir una entidad (por ejemplo, sellos) = una entrada en `data/entidades.yaml`; usa la tabla genérica `entidad` del almacén. Hoy no hay ninguna.
 
 ### El orquestador (`python -m scraper.pipeline`)
-- Opciones: `--incremental`, `--nueva`, `--git`, `--solo-reanudar`, `--desde=`, `--fases=`, `--solo=` (fuentes), `--fechas=`, `--humo`.
+- Opciones: `--incremental`, `--nueva`, `--git`, `--solo-reanudar`, `--recalcular`, `--con-motivo`, `--desde=`, `--fases=`, `--solo=` (fuentes), `--fechas=`, `--humo`.
 - Códigos de salida: 0 terminó, 1 falló una fase, 2 parámetro malo, **75 parada parcial** (a propósito, se reanuda).
 - Estado en `data/estado_pipeline.json`. Las ejecuciones a la carta (`--fases`, `--desde`, `--solo`, `--fechas`) usan `data/estado_pipeline_manual.json`, nuevo en cada pasada, y no pisan una carga a medias.
 - Una carga a medias se puede reanudar durante 7 días desde la última reanudación.
@@ -76,8 +76,8 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 
 | Workflow | Cuándo | Qué |
 |---|---|---|
-| `semanal.yml` | cada día 04:47 y a mano | la diaria **solo reanuda** algo a medias; a mano: `incremental`, `completa`, `reanudar`, `humo`, con `fases`, `solo`, `fechas` |
-| `portadas.yml` | cada día 02:19 | si faltan portadas propias, lanza `semanal` con `fases=portadas,web` |
+| `semanal.yml` | solo a mano hasta que la web esté terminada (N9.562) | `incremental` (lo normal), `recalcular` (reglas nuevas sobre lo ya leído, sin ir a las revistas), `reanudar`, `humo` y `completa` (pide `motivo` si ya hay discos), con `fases`, `solo`, `fechas` |
+| `portadas.yml` | solo a mano (N9.562) | si faltan portadas propias, lanza `semanal` con `fases=portadas,web` |
 | `vigilante.yml` | cada día 07:23 | datos viejos (8 días), carga a medias (36 h), volcado viejo (14 días), caché llena (70 %), fallos nuevos; comenta en la petición #30 |
 | `volcados.yml` | domingo 06:41 | construye los índices del volcado de MusicBrainz |
 | `universo.yml` | día 8, 03:17 | cuenta cuántos discos existen de nuestros géneros |
@@ -154,21 +154,15 @@ Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o un
 - **La ficha pide fuera la foto grande casi siempre**: 13.184 a Deezer (0,4 a 1,4 s) y 4.008 a Cover Art Archive (6 a 8 s). De esas 4.008, **2.847 ya
   tienen en casa una copia de 500 px (`<id>@2x.jpg`) que se publica y ninguna línea de la web pide**.
 
-### Las copias dentro de la web (`scraper/portadas.py`)
-| | Qué copia | Formato | Cuántas | Peso | Topes |
-|---|---|---|---:|---:|---|
-| caa | **retirada el 22-dic**: las copia `portadas_anio` en el repositorio de su año; las 4.242 que hay siguen hasta que estén las nuevas | jpg | 4.242 + 2.893 | ≈292 MB (estimado) | no pide nada |
-| ext (`copiar_ext`) | revistas | jpg 500 px | 343 | ≈10 MB | 400 por vez, sin tope de tiempo |
-| propia (`copiar_propias`) | cualquiera | webp 400 px, ≤24 KB (16 KB de media) | 10.247 | ≈165 MB | 6.000 y 3.000 s |
-| miniatura (`copiar_variantes`) | sale de la propia, sin red | webp 200 px, ≤10 KB (6 KB) | 10.247 | ≈62 MB | 12.000 y 1.800 s |
-
-- Orden en `web/portadas.py:39-75`: propia → Deezer → caa → Bandcamp → ext. Con copia propia no se guarda foto de respaldo.
-- El nombre de la propia es la huella de la dirección de origen más «v2». Si un disco cambia de origen, se copia otra vez.
-- De 10.247 propias se usan 9.491: **756 huérfanas** (≈17 MB). De 4.242 de caa se usan 2.741.
-- Cover Art Archive: una petición cada 5 s y una ejecución de 5 h al día (3.600) como mucho (el 22-dic pidió parar tras 9.322 en un día a 3 s).
-- Reglas de respeto: 403, 429 o 503 paran ese sitio; robots.txt; 1,5 s entre peticiones al mismo sitio que no sea una red de imágenes; 404 y foto
-  rota se apuntan en `data/portadas_*_sin.json` y no se repiten en 60 días; un fallo de red no se apunta. Hoy hay 1, 5 y 8 apuntadas.
-- `python -m scraper.portadas --seco` cuenta lo que falta y lo que pesaría, sin red.
+### Las copias de portadas (desde el 22-dic, N9.503)
+- **Cover Art Archive** (14.800 discos): un repositorio por año, `portadas-2025` y `portadas-2026` (`scraper/portadas_anio.py`), en AVIF de 400 px (16 KB, tarjetas) y 800 (43 KB, ficha). Una petición
+  cada 5 s y una tanda de 5 h al día (3.600) como mucho: el 22-dic pidió parar tras 9.322 seguidas a 3 s. La carga no le pide nada: solo baja las listas.
+- **Revistas y Bandcamp** (unos 420 discos sin foto en otro sitio): `scraper/portadas.py`, webp de 400 y 200 px en `site/img/p`, por la capa de red común.
+- **Deezer**: solo se enlaza (sus condiciones prohíben guardar copia).
+- Un 403, 429 o 503 para ese sitio y se sigue otro día; un 404, un veto de robots.txt o una foto rota se apuntan y no se repiten en 60 días; un fallo de red no se apunta.
+- Quedan de antes, hasta que estén las nuevas: `site/img/caa` (4.242 + 2.893, ≈292 MB), `site/img/ext` (343, ≈10 MB) y 10.247 en `site/img/p` (≈227 MB con miniaturas;
+  756 ya no las usa nadie). Se borran en N9.548.
+- El nombre de la copia es la huella de la dirección de origen más «v2». Si un disco cambia de origen, se copia otra vez.
 - Hosts cerrados (`imagen_hosts` en `data/presupuesto_rendimiento.yaml`): la web solo pide a Deezer, Cover Art Archive, Bandcamp y Apple.
 
 ### Cuándo corre
@@ -193,7 +187,7 @@ Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o un
 - Las entidades nuevas se declaran en `data/entidades.yaml` (probado con una de juguete; los sellos aún no lo usan).
 
 ### Límites
-- GitHub Pages: 1 GiB por sitio y 100 GB al mes (orientativo). Hoy 779 MB, el 72,5 % (aviso al 70 %, fallo al 90 %).
+- GitHub Pages: 1 GiB por sitio y 100 GB al mes (orientativo). El 22-dic, unos 490 MB en local (aviso al 70 %, fallo al 90 %).
 - ≈25 KB y 4 ficheros por disco. A 5 años ≈1,1 GB y a 10 ≈2,3 GB si no se recorta; por eso los 20 años son decisión aparte (N9.492).
 - Git: 100 MB por fichero; el mayor va al 56 %.
 
@@ -314,4 +308,15 @@ La lista de N9.489 (17 requisitos) está vieja: C1, J4, R30, R31, R42, X102, X13
 - **El usuario no quiere crear una cuenta** sin garantía de coste y de resultado: el prototipo se borró el 22-dic (N9.547; está en el historial de git, N9.485).
 - **Hecho sin servidor (N9.488):** recuento por género y año dentro de `inicio.json`, `data/genero/<clave>-<año>.json` y Mi música con los ficheros de sus artistas. Un género de un año pesa lo mismo con 2 años que con 20.
 - **Medido con 180.000 discos simulados** en una SQLite publicada como fichero y leída a trozos: las listas con el orden preparado piden 200–470 KB, pero en 50–120 lecturas; la búsqueda (1,8 MB) y combinar filtros (1 MB) no salen bien.
+- **Decisión del 22-dic (N9.507): los datos siguen en ficheros por pantalla, no en una sola base SQLite.** Medido con los 17.711 discos:
+
+  | Pantalla | Hoy (comprimido, en 1 petición) | SQLite a trozos (N9.492) |
+  |---|---|---|
+  | ficha de un disco | 2 KB | varias lecturas |
+  | género y año | 11 KB la mediana, 198 KB la mayor | 280 KB en 70 lecturas |
+  | artista | 1 KB la mediana | varias lecturas |
+  | búsqueda | menos de 1 KB por trozo, 537 KB si entra una palabra corriente | 1.824 KB |
+
+  Pesan 178 MB los datos y 34 MB las páginas para compartir; las fotos copiadas, 277 MB: lo que hay que quitar son las copias viejas (N9.548).
+  Recortar los «parecidos» que se repiten en cada ficha ahorraría unos 10 MB: no compensa.
 - **Conclusión:** género, año, orden y sellos caben sin servidor. Una búsqueda como la de Spotify y cualquier combinación de filtros sobre 20 años piden un servidor con base de datos. Se decide antes de cargar años viejos (N9.492).

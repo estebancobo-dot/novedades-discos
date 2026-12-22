@@ -2853,6 +2853,7 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
       const x = JSON.parse(JSON.stringify(base)); const a = x.artistas[0];
       for (const k of VACIOS) delete a[k];
       if (modo === 'completa') Object.assign(a, COMPLETA);
+      if (modo === 'discogs') Object.assign(a, { bio: 'Texto de prueba.', bio_url: 'https://www.discogs.com/artist/1' });
       r.fulfill({ contentType: 'application/json', body: JSON.stringify(x) });
     });
     await p.goto(`${BASE}?artista=${clave}`, { waitUntil: 'domcontentloaded' });
@@ -2865,7 +2866,8 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
       desborde: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
     await ctx.close(); return r;
   };
-  const con = await abrir('completa'), sin = await abrir('vacia');
+  const [con, sin, deDiscogs] = await Promise.all([abrir('completa'), abrir('vacia'), abrir('discogs')]);
+  comprobar(/discogs\.com/.test(deDiscogs.credito) && /Discogs/.test(deDiscogs.texto) && !/Wikipedia|CC BY/.test(deDiscogs.texto), `N9.412: el texto que viene de Discogs lleva su crédito y no el de Wikipedia (${deDiscogs.texto})`, 'X162');
   comprobar(con.bio && /wikipedia\.org/.test(con.credito) && /CC BY-SA/.test(con.texto) && con.genero === 1 && con.miembros === 2 && con.miembroDe === 1 && con.colab === 1 && con.alias && con.oyentes && /1999/.test(con.origen) && con.desborde <= 0,
     `N9.103-5.1: con dato, la página del artista enseña biografía con crédito, género, miembros, miembro de, colaboraciones, alias, oyentes y el final (${JSON.stringify(con)})`, 'X162');
   comprobar(!sin.ficha && !sin.bio && !sin.genero && !sin.miembros && !sin.miembroDe && !sin.colab && !sin.alias && !sin.oyentes && !/1999|disuelto|fallec/.test(sin.origen) && con.titulosVacios === 0,
