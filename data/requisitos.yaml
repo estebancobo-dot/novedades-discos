@@ -1192,7 +1192,7 @@ requisitos:
   - datos_al_dia
 - id: P9
   general: true
-  texto: 'Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo (data/peticiones.yaml)'
+  texto: 'Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo'
   origen: data/peticiones.yaml (Q034, Q044, Q071)
   capa: procesos
   comprobaciones:

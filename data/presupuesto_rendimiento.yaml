@@ -49,9 +49,8 @@ fluidez_en_blanco_max: 0                        # fotogramas con la lista vacía
 # porque la web aún baja todo el índice de inicio. Mientras W4 no esté hecha, el tope no se puede exigir en verde: `fluidez_primera_pantalla_kb_max` lleva el objetivo (150) y
 # `fluidez_primera_pantalla_kb_hoy` el límite que sí se exige (empeorar lo medido falla); al hacer W4 se borra `_hoy` y se exige 150.
 fluidez_primera_pantalla_kb_max: 150
-# 14-dic-2026: medido 1.025 KB (254 de red + 771 de portadas) con los datos de la rama datos: las portadas de los discos nuevos aún vienen de Deezer (≈ 20 × 38 KB) porque la fase
-# «portadas» (copias propias, 0 KB aquí) no ha corrido sobre la última carga; no se puede lanzar hasta que esta rama llegue a main. Se vuelve a 700 (y luego a 150) al regenerar las portadas. Tarea N9.109.
-fluidez_primera_pantalla_kb_hoy: 1100
+# 22-dic-2026: medido 524 KB con las portadas por año (el 14-dic eran 1.025, con las de Deezer). Vuelve a bajar cuando estén copiadas todas las de 2026. Tarea N9.109.
+fluidez_primera_pantalla_kb_hoy: 650
 fluidez_nodos_3_scrolls_max: 1500         # elementos de #contenido tras 3 desplazamientos de una pantalla (objetivo de W7, «ventana de tarjetas»)
 fluidez_nodos_3_scrolls_hoy: 4000         # exigido hoy (medido 13-dic: 3.539 elementos con 186 tarjetas); baja a 1.500 al hacer W7
 fluidez_imagen_kb_max: 120                # ninguna imagen del recorrido pesa más (las simuladas pesan según ancho/formato; las propias, su tamaño real)

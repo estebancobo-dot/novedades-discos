@@ -505,3 +505,11 @@ def test_lo_que_la_configuracion_dice_que_va_en_la_cache_va_de_verdad():
     dichos = re.findall(r"^\s+\w+:\s*(data/\S+)\s*#.*viaja con la caché", config, re.M)
     empaqueta = next(l for l in open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8") if "rutas=$(ls -d" in l).split()
     assert dichos and [r for r in dichos if not any(r.startswith(c) for c in empaqueta if c.startswith("data/"))] == []
+
+
+def test_la_validacion_sube_todo_lo_que_reescribe():
+    """22-dic: docs/estado.md se reescribía tras validar y no se subía: enseñaba 9 requisitos en rojo cuando ya eran 3."""
+    t = open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read()
+    subida = next(linea for linea in t.splitlines() if "git add -f data/validacion.json" in linea)
+    for f in ("data/validacion_web.json", "data/historial_validacion.json", "docs/validacion.md", "docs/estado.md", "docs/auditoria-mensajes.md"):
+        assert f" {f}" in subida, f
