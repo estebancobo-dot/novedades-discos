@@ -1144,6 +1144,12 @@ requisitos:
   capa: procesos
   comprobaciones:
   - tamano_sitio
+- id: P42
+  texto: 'Las portadas salen de copias propias y no de otra web: al menos el 98 %'
+  origen: data/tareas.yaml (N9.527)
+  capa: datos
+  comprobaciones:
+  - portadas_de_casa
 - id: P41
   texto: 'Cada disco tiene un identificador propio: los discos y las páginas de disco coinciden (18.091 discos = 18.091 páginas)'
   origen: data/tareas.yaml (N9.309)

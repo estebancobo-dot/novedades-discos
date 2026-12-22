@@ -148,3 +148,15 @@ def test_ids_unicos_validar_detecta_repetidos(tmp_path, monkeypatch):
     assert validar.ids_unicos(c)["estado"] == "fallo"
     c.discos = [{"id": "a"}, {"id": "b"}]
     assert validar.ids_unicos(c)["estado"] == "ok"
+
+
+def test_portadas_de_casa_cuenta_cada_origen(tmp_path, monkeypatch):
+    """N9.527: una de cada origen; las de Deezer, Cover Art Archive y revistas no son nuestras."""
+    c = _ctx(tmp_path, monkeypatch, {})
+    c.web = {"discos": [{"artista": p, "titulo": "x", "portada": p} for p in ("pa:2026/a", "img/p/b.webp", "caa:c", "dz:d", "https://revista.example/e.jpg", None)]}
+    r = validar.portadas_de_casa(c)
+    assert r["estado"] == "aviso" and r["valor"] == 40.0 and "1 discos sin portada" in r["detalle"] and "Deezer 1" in r["detalle"]
+    c.web["discos"] = c.web["discos"][:2]
+    assert validar.portadas_de_casa(c)["estado"] == "ok"
+    c.web["discos"] = []
+    assert validar.portadas_de_casa(c)["estado"] == "sin_datos"

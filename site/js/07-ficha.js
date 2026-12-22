@@ -192,6 +192,7 @@ function citaFicha(d) {
 }
 
 let LISTA_AL_ABRIR = "", FICHA_ABIERTA = null, FICHA_EN_HISTORIAL = false, NAV_FICHA = [];
+let VOLVIENDO = false;      // se ha cerrado la ficha y el navegador aún está volviendo atrás
 // Canciones con su duración (C10, como New Music Tracker), y el total.
 const duracion = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
 // N9.32: AnyDecentMusic marca con «Print edition only» las críticas que solo salen en la edición impresa (no hay texto en la web del medio)
@@ -252,8 +253,9 @@ function cerrarFicha() { const d = $("#ficha"); if (d.open) conTransicion(() => 
 // U1: al cerrar la ficha (antes un cierre dentro de abrirFicha; ahora a nivel global para que valga también para el esqueleto)
 let TITULO_FICHA = "";      // N9.471 (D4): el título de la pestaña con la ficha abierta es «Disco · Artista · Cara A»; al cerrar vuelve el de la sección
 function alCerrarFicha() {
+  if ($("#ficha").open) return;          // el aviso de cierre llega un poco después: si ya se abrió otra ficha, ese paso del historial es suyo (antes se cerraba sola)
   if (TITULO_FICHA) { document.title = TITULO_FICHA; TITULO_FICHA = ""; }
-  if (FICHA_EN_HISTORIAL) { FICHA_EN_HISTORIAL = false; if (location.hash.includes("disco=")) history.back(); }
+  if (FICHA_EN_HISTORIAL) { FICHA_EN_HISTORIAL = false; if (location.hash.includes("disco=")) { VOLVIENDO = true; history.back(); } }
   else if (location.hash) history.replaceState(null, "", location.pathname + location.search);
   // N9.94 (F4): si desde la ficha no cambió nada de lo que enseña la lista (ni Mi lista, ni a quién sigues, ni la dirección) no se repinta: «Atrás» deja la lista tal cual
   if (!(FIRMA_AL_ABRIR && FIRMA_AL_ABRIR === firmaLista() && $("#contenido .tarjeta, #contenido [data-id]"))) pintar();

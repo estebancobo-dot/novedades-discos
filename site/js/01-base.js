@@ -278,13 +278,14 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   if (!grande && PRIORITARIAS > 0) PRIORITARIAS--;
   const alta = grande || (prioritaria && ALTAS++ < 2);
   const carga = alta ? ' loading="eager" fetchpriority="high"' : prioritaria ? ' loading="eager"' : "";   // la de la ficha nunca es perezosa: es lo primero que se mira
-  if (grande && url && d.portada && url !== d.portada) {
+  if (grande && url) {
     // ficha (N9.94, F5): la portada «base» es EXACTAMENTE la que ya se ve en el listado (misma dirección, ya en la caché: sale pintada en el primer
     // fotograma); la grande (600 px) se pide detrás y entra con un fundido cuando está descodificada, no por franjas
-    const g = urlGrande(url);
     const lista = document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"] .portada img`);
-    const base = lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc ? lista.currentSrc : portadaMediana(d.portada);
-    return `${vacia}<img class="base" src="${esc(base)}" alt="" decoding="${base === lista?.currentSrc ? "sync" : "async"}"><img class="grande" src="${esc(g)}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
+    const vista = lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc;
+    const base = `<img class="base" src="${esc(vista || portadaMediana(d.portada || url))}" alt="" decoding="${vista ? "sync" : "async"}"`;
+    if (d.portada && url !== d.portada) return `${vacia}${base}><img class="grande" src="${esc(urlGrande(url))}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
+    if (vista) return `${vacia}${base}${alt} onerror="portadaFallida(this)">`;          // N9.526: el esqueleto aún no sabe la grande: la misma foto del listado, no otra versión
   }
   if (!url) return vacia;
   // N9.94 (F6): las portadas que no están en la primera pantalla no llevan «src»: las pide el cargador (más abajo) solo si se quedan a la vista

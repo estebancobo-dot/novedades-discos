@@ -819,6 +819,20 @@ def tamano_sitio(c):
 
 
 @comprobacion
+def portadas_de_casa(c):
+    """N9.527: qué parte de las portadas sale de nuestras copias (`pa:` = repositorio del año, `img/` = este sitio) y no de una web ajena, que es de donde venía la espera."""
+    portadas = [(d, d.get("portada") or "") for d in c.web.get("discos") or []]
+    con = [(d, p) for d, p in portadas if p]
+    if not con:
+        return R("sin_datos", None, "no hay portadas que medir")
+    fuera = [(d, p) for d, p in con if not p.startswith(("pa:", "img/"))]
+    pct = 100 * (1 - len(fuera) / len(con))
+    de = Counter("Deezer" if p.startswith("dz:") else "Cover Art Archive" if p.startswith("caa:") else "otras webs" for _, p in fuera)
+    detalle = f"{pct:.1f} % de {len(con)} portadas son copia nuestra; fuera: {', '.join(f'{k} {v}' for k, v in de.most_common()) or 'ninguna'}; {len(portadas) - len(con)} discos sin portada"
+    return R("ok" if pct >= float(c.umb.get("portadas_de_casa_pct_min", 98)) else "aviso", round(pct, 1), detalle, [f"{d.get('artista')} – {d.get('titulo')}" for d, _ in fuera])
+
+
+@comprobacion
 @sobre_discos
 def ids_unicos(c):
     """N9.309: ningún identificador de disco se repite (cada uno es una página `d/<id>`); 18.091 discos tienen que dar 18.091 páginas."""

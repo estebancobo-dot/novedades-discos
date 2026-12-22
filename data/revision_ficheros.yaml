@@ -77,7 +77,7 @@ bloques:
     scraper/portadas_diarias.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Solo decide si hace falta lanzar la copia diaria; no hay producto que sustituya 40 líneas", tareas: [N9.481]}
     scraper/web/portadas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Sin alternativa ya hecha: traduce direcciones a nuestras copias. Con un solo sistema de copia sobran las ramas de caa y ext y la dirección abreviada", tareas: [N9.503]}
     scraper/web/previa.py: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Repite en Python la tarjeta y el orden que ya hace la web; un generador de páginas (Astro, Eleventy) los hace con una sola plantilla", tareas: [N9.504]}
-    site/js/02-portadas.js: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Carga perezosa propia: el navegador trae loading=lazy. Comparar y mezclar pantallas a mano (fusionar, ampliar, piscina de imágenes): idiomorph o morphdom, gratuitos, hacen eso. Medir antes de cambiar", tareas: [N9.504]}
+    site/js/02-portadas.js: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Ya usa la carga perezosa del navegador; la propia se quitó el 22-dic", tareas: [N9.504]}
     site/sw.js: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Workbox trae hechas las tres estrategias que usa (caché primero, guardado y actualizar, tope de antigüedad); son 71 líneas y funcionan: solo se cambia si se toca", tareas: [N9.504]}
   "8. Almacén y cachés":
     data/campos.yaml: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Hecho a mano; solo lo lee una prueba y 13 campos siguen con la nota «revisar». Podría ser una columna del contrato (ODCS) de contratos.yaml", tareas: [N9.547]}
@@ -104,7 +104,7 @@ bloques:
     scraper/web/resenas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "La nota ponderada es la fórmula conocida (media bayesiana, la de IMDb); el resto son reglas de estos datos", tareas: [N9.501]}
   "10. La web":
     site/index.html: {leido: 2026-12-22, veredicto: se_queda, alternativa: "HTML a mano con tres trozos de código que evitan saltos al abrir. Corregido: el enlace «Fuentes» del pie daba error 404", tareas: [N9.519]}
-    site/js/01-base.js: {leido: 2026-12-22, veredicto: simplificar, alternativa: "JavaScript sin framework. Idiomas a mano (i18next es más de lo que hace falta). Aquí hay cuatro funciones de portadas que deberían estar en 02-portadas", tareas: [N9.504]}
+    site/js/01-base.js: {leido: 2026-12-22, veredicto: se_queda, alternativa: "fusionar comparada con idiomorph y morphdom (N9.504, tabla en docs/web.md): conserva las mismas fotos o más, tarda menos y no pesa. Hay cuatro funciones de portadas que deberían estar en 02-portadas", tareas: [N9.504]}
     site/js/03-listado.js: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Escribe el HTML como texto y sustituye la pantalla entera: de ahí venían los parpadeos. lit-html, Preact o Svelte solo cambian lo que cambia, y son gratuitos", tareas: [N9.504]}
     site/js/04-vistas.js: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Igual que 03-listado. El calendario y los puestos son propios y se quedan", tareas: [N9.504]}
     site/js/05-artista.js: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Igual que 03-listado; además pinta los discos dos veces, con saltos", tareas: [N9.504, N9.508]}
