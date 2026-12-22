@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import re
+from ..ficheros import escribir
 from ..util import normalizar
 
 
@@ -37,5 +38,5 @@ def _idiomas_en_html(base: str, idiomas: list[str], defecto: str) -> None:
     nuevo = re.sub(r"<html[^>]*>", f'<html lang="{idiomas[0]}" data-idiomas="{" ".join(idiomas)}" data-defecto="{defecto}">',
                    html, count=1)
     if nuevo != html:
-        with open(p, "w", encoding="utf-8") as f:
+        with escribir(p) as f:
             f.write(nuevo)

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+from ..ficheros import escribir
 
 ESQUEMA = 1          # sube cuando cambia la forma de un JSON de datos (la web puede rechazar o adaptar un esquema que no conoce)
 
@@ -97,7 +98,7 @@ def escribir_manifiesto(base: str, actualizado: str, presupuesto: dict | None = 
     for t, m in medidas.items():
         if t in pres:
             m["presupuesto"] = int(pres[t])
-    with open(os.path.join(base, "data/manifiesto.json"), "w", encoding="utf-8") as f:
+    with escribir(os.path.join(base, "data/manifiesto.json")) as f:
         json.dump({"esquema": ESQUEMA, "actualizado": actualizado, **({"cuentas": cuentas(discos)} if discos is not None else {}), "tipos": medidas}, f, ensure_ascii=False, indent=1, sort_keys=True)
     fallos = comprobar_presupuesto(medidas, pres)
     if fallos:

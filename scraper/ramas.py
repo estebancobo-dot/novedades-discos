@@ -17,6 +17,7 @@ import re
 import subprocess
 import sys
 
+from .ficheros import escribir
 from .config import RAIZ, cargar_config
 
 RAMA_DATOS = "datos"
@@ -98,7 +99,7 @@ def _regiones_de_index(raiz: str, origen: str) -> bool:
         if m and rx.search(nuevo):
             nuevo = rx.sub(lambda _: m.group(0), nuevo, count=1)
     if nuevo != html:
-        with open(ruta, "w", encoding="utf-8") as f:
+        with escribir(ruta) as f:
             f.write(nuevo)
     return nuevo != html
 

@@ -8,6 +8,8 @@ from pathlib import Path
 
 import yaml
 
+from .ficheros import escribir as escribir_fichero
+
 RAIZ = Path(__file__).resolve().parent.parent
 ABIERTAS, CERRADAS = "data/tareas.yaml", "data/tareas_cerradas.yaml"
 ESTADOS_ABIERTOS, ESTADOS_CERRADOS = ("pendiente", "en_curso"), ("hecha", "unida", "descartada")
@@ -147,7 +149,8 @@ def escribir():
             if x.get("nota"): L.append(f"   - Encontrado: {x['nota']}")
             L += [f"   - {s}" for s in x.get("pasos", [])]
         L.append("")
-    (RAIZ / "docs/tareas.md").write_text("\n".join(L).rstrip() + "\n", encoding="utf-8")
+    with escribir_fichero(RAIZ / "docs/tareas.md") as f:
+        f.write("\n".join(L).rstrip() + "\n")
     return len(ab)
 
 

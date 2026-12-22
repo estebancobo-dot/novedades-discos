@@ -148,7 +148,7 @@ class NavLB:
     def __init__(self):
         self.urls = []
 
-    def get(self, url, usar_cache=False, acepta=None):
+    def get(self, url, usar_cache=False, acepta=None, guardar=True):
         self.urls.append(url)
         return types.SimpleNamespace(estado=200, texto="[]")
 
@@ -222,7 +222,7 @@ def test_biografias_pide_los_titulos_por_sparql_en_lotes_configurables(tmp_path,
     ents = {f"Q{i}" for i in range(1, 121)}
 
     class Nav(NavSparql):
-        def get(self, url, usar_cache=True, acepta=None):
+        def get(self, url, usar_cache=True, acepta=None, guardar=True):
             self.gets.append(url)
             assert "wbgetentities" not in url                      # con SPARQL no hace falta la API por lotes de 50
             titulos = [urllib.parse.unquote(t) for t in re.search(r"titles=([^&]+)", url).group(1).split("|")]
@@ -245,7 +245,7 @@ def test_biografias_si_la_consulta_sparql_falla_usa_la_api_por_entidad(tmp_path,
         def post_json(self, *a, **k):
             return types.SimpleNamespace(estado=504, texto="")
 
-        def get(self, url, usar_cache=True, acepta=None):
+        def get(self, url, usar_cache=True, acepta=None, guardar=True):
             if "wbgetentities" in url:
                 return types.SimpleNamespace(estado=200, texto=json.dumps({"entities": {"Q1": {"sitelinks": {"enwiki": {"title": "Uno"}}}}}))
             return types.SimpleNamespace(estado=200, texto=json.dumps({"query": {"pages": [{"title": "Uno", "extract": "Texto."}]}}))

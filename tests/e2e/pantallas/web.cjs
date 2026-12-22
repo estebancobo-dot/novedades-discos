@@ -29,6 +29,7 @@ const test = base.test.extend({
     await page.addInitScript(css => { const poner = () => { const s = document.createElement('style'); s.textContent = css; document.head.append(s); }; document.head ? poner() : addEventListener('DOMContentLoaded', poner); }, ESTILO);
     if (process.env.URL) await page.route(u => u.hostname === new URL(baseURL).hostname, servirGuardado);
     await usar(page);
+    await page.unrouteAll({ behavior: 'ignoreErrors' });      // una petición aún en el aire al terminar no es un fallo (22-dic: puso en rojo una publicación buena)
     if (process.env.URL && await cortado()) throw new Error(CORTE);
     base.expect(errores, 'errores de JavaScript').toEqual([]);
   },

@@ -369,7 +369,6 @@ rutas:
   cache_criticas_wikipedia: data/cache/criticas_wikipedia.json  # tabla de críticas de cada artículo de Wikipedia
   referencia_wikipedia: data/referencia_wikipedia.json   # discos conocidos (con artículo) de las listas de Wikipedia (R43)
   portadas_copiadas: site/img                # N9.536: imágenes copiadas; un corte a mitad no las pierde
-  portadas_sin: data/portadas_sin.json
   portadas_ext_sin: data/portadas_ext_sin.json
   portadas_propias_sin: data/portadas_propias_sin.json
   portadas_anio: data/portadas_anio.json
@@ -638,15 +637,11 @@ publicacion:
     "site/img/*", "site/img/*/*"]     # al unir main, estos conflictos los gana la rama
   aceptados: []
 
-portadas:                  # copia de las portadas lentas de Cover Art Archive a la propia web (scraper/portadas.py)
+portadas:                  # copias en la propia web de las portadas de revistas (scraper/portadas.py); las de Cover Art Archive, en `portadas_anio`
   diaria_minimo: 5         # N9.481: el proceso diario (portadas.yml) solo corre si al menos estas portadas de inicio vienen de webs ajenas
-  max_por_ejecucion: 600
-  intervalo: 3             # segundos entre peticiones (a 1,2 s Cover Art Archive respondió 429 tras 124)
+  intervalo: 3             # segundos entre peticiones a las revistas
   no_copiar: [dzcdn.net]   # N9.503: las condiciones de Deezer prohíben guardar copia: sus fotos solo se enlazan
   reintento_dias: 60       # las que no tiene (404) no se vuelven a pedir hasta pasado este tiempo
-  max_kb_caa: 100          # D.2.3: ninguna portada CAA copiada pesa más (se recomprime)
-  retina: true             # D.2.3: baja la de 500 px y guarda también esa (id@2x.jpg) para pantallas retina; la normal es de 250 px
-  webp: false              # D.2.3: opcional; no se activa sin srcset en web.py y app.js
   # N9.104: copia propia en webp (site/img/p/<hash>.webp) de la portada de cada disco de la ventana de inicio: desde nuestro dominio llega en ~250 ms (la de Deezer, 688 ms)
   propia_lado: 400          # 14-dic: 250 px se veía borroso en móviles (tarjeta de 184 px × densidad 2,6 = 478 px)
   propia_max_bytes: 24000  # ninguna copia propia pesa más (baja la calidad y, si hace falta, el lado)
@@ -669,7 +664,7 @@ portadas:                  # copia de las portadas lentas de Cover Art Archive a
   propias_intervalo_host: 1.5      # segundos mínimos entre dos peticiones al mismo sitio que no sea una CDN
   propias_hosts_cdn: [dzcdn.net, bcbits.com, mzstatic.com]   # CDN de imágenes: solo `propias_intervalo` por hilo (siguen en paralelo)
   # N9.308: tamaño medio estimado (bytes) de cada tipo de copia, para `python -m scraper.portadas --seco` (medido el 21-dic en informe 05-salidas §2)
-  estimacion_bytes: {caa: 70000, ext: 45000, propia: 16000, variante_200: 6100, variante_1000: 60000}
+  estimacion_bytes: {ext: 45000, propia: 16000, variante_200: 6100, variante_1000: 60000}
 
 # N9.503: portadas de cada año en su propio repositorio (scraper/portadas_anio.py; lo lanza la Action de «portadas-AAAA»). GitHub Pages admite 1 GB por sitio
 portadas_anio:
@@ -677,9 +672,9 @@ portadas_anio:
   repositorios: ["2025", "2026"]
   lados: [400, 800]        # tarjeta y vista grande (Pixel 9a: 184 y 380 px × 2,6)
   calidad: 50              # AVIF: 14,7 y 46,5 KB de media en 39 portadas (22-dic)
-  intervalo: 3             # segundos entre peticiones: a 1,2 s Cover Art Archive respondió 429 tras 124
+  intervalo: 5             # segundos entre peticiones: Cover Art Archive respondió 429 a 1,2 s tras 124 y, el 22-dic, a 3 s tras 9.322 en el mismo día
   a_la_vez: 4              # descargas sin contestar como mucho: el sitio tarda 6-7 s desde GitHub; el ritmo lo sigue marcando `intervalo`
-  max_seg: 18000           # 5 h por ejecución (GitHub corta a las 6); la siguiente sigue donde quedó
+  max_seg: 18000           # 5 h (3.600 portadas) por ejecución, una al día (N9.503); la siguiente sigue donde quedó
   fallos_seguidos_max: 15  # red caída: parar y seguir en la próxima
   reintento_dias: 60
 

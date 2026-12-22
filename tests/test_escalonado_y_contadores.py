@@ -42,7 +42,7 @@ class _Nav:
     def __init__(self):
         self.cache = set()
 
-    def get(self, url, usar_cache=True, acepta=None):
+    def get(self, url, usar_cache=True, acepta=None, guardar=True):
         vista = url in self.cache
         self.cache.add(url)
         return Respuesta(url, 200, json.dumps({"release-groups": []}), vista)

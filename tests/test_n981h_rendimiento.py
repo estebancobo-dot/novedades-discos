@@ -23,7 +23,7 @@ class NavMB:
         self.n = 0
         self.conocidos = set(conocidos)
 
-    def get(self, url, usar_cache=True, acepta=None):
+    def get(self, url, usar_cache=True, acepta=None, guardar=True):
         self.n += 1
         import urllib.parse
         q = urllib.parse.unquote(url)

@@ -23,6 +23,7 @@ from functools import cached_property
 
 import yaml
 
+from .ficheros import escribir
 from .clasificar import Taxonomia, cargar_mapeo, etiquetas_de
 from .config import RAIZ, cargar_config, cargar_yaml, codigo_web, ruta
 from .consolidar import canon, publicables
@@ -617,7 +618,7 @@ def construir_muestra_ciega(c, total: int | None = None) -> list[dict]:
 
 
 def escribir_muestra(filas: list[dict]) -> None:
-    with open(ruta(RUTA_MUESTRA), "w", encoding="utf-8", newline="") as f:
+    with escribir(ruta(RUTA_MUESTRA), newline="") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNAS_MUESTRA, extrasaction="ignore", lineterminator="\n")
         w.writeheader()
         for r in filas:
@@ -2487,7 +2488,7 @@ def main(args: list[str] | None = None) -> int:
             print(f"{RUTA_MUESTRA}: {len(filas)} filas ({n} de prueba ciega, por revisar)")
         if "--alias" in args:
             filas = construir_revision_alias(c)
-            with open(ruta(RUTA_ALIAS), "w", encoding="utf-8", newline="") as f:
+            with escribir(ruta(RUTA_ALIAS), newline="") as f:
                 w = csv.DictWriter(f, fieldnames=COLUMNAS_ALIAS, lineterminator="\n")
                 w.writeheader()
                 w.writerows(filas)
@@ -2499,7 +2500,7 @@ def main(args: list[str] | None = None) -> int:
     avisos = historial(salida, c)
     salida["avisos_historial"] = avisos
     guardar_json(ruta("data/validacion.json"), salida, ensure_ascii=False, indent=1)
-    with open(ruta("docs/validacion.md"), "w", encoding="utf-8") as f:
+    with escribir(ruta("docs/validacion.md")) as f:
         f.write(escribir_md(salida, avisos))
     from .estado import escribir_sin_fallar
     escribir_sin_fallar()                    # docs/estado.md: hecho, en marcha y pendiente

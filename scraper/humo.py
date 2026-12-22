@@ -31,6 +31,7 @@ import time
 
 import yaml
 
+from .ficheros import escribir
 from . import almacen, candidatos_io, datos_io
 from .config import RAIZ, cargar_config, ruta
 from .http import guardar_json
@@ -112,7 +113,7 @@ class Superposicion:
             shutil.copy2(os.path.join(self.raiz, rel), self._copia(rel))
             self.copias[rel] = self._copia(rel)
         for rel, datos in nuevos.items():
-            with open(os.path.join(self.raiz, rel), "w", encoding="utf-8") as f:
+            with escribir(os.path.join(self.raiz, rel)) as f:
                 yaml.safe_dump(datos, f, allow_unicode=True, sort_keys=False, width=1000)
         return self
 

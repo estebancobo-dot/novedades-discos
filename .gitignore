@@ -33,3 +33,4 @@ data/validacion_web.?.json
 site/.nuevo/
 /test-results/
 /playwright-report/
+*.tmp

@@ -26,6 +26,7 @@ import signal
 import sys
 import threading
 import time
+from .ficheros import escribir
 
 CODIGO_PARCIAL_DEFECTO = 75          # EX_TEMPFAIL; el valor real sale de data/config.yaml → persistencia.codigo_parcial
 _vaciadores: list = []
@@ -141,10 +142,8 @@ def _escribir_metricas(destino: str, campos: dict) -> None:
             with open(destino, encoding="utf-8") as f:
                 actual = json.load(f)
         actual.update(campos)
-        tmp = destino + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
+        with escribir(destino) as f:
             json.dump(actual, f)
-        os.replace(tmp, destino)
     except (OSError, ValueError):
         pass
 

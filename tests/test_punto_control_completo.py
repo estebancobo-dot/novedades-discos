@@ -161,12 +161,12 @@ sys.path.insert(0, {RAIZ!r})
 from scraper import portadas, punto_control
 from scraper.config import cargar_config
 base = {str(tmp_path)!r}
-cfg = cargar_config(); cfg["portadas_anio"] = {{}}; cfg["portadas"] = dict(cfg["portadas"], intervalo=0.02, retina=False)
+cfg = cargar_config(); cfg["portadas_anio"] = {{}}; cfg["portadas"] = dict(cfg["portadas"], intervalo=0.02)
 portadas.cargar_config = lambda: cfg
 portadas.ruta = lambda p: base + "/" + p
 import os; os.makedirs(base + "/data"); os.makedirs(base + "/site")
 ids = [f"{{n:08x}}-2222-3333-4444-555555555555" for n in range(400)]
-json.dump([{{"artista": "A", "titulo": i, "fecha": "2026-12-01", "portada": f"https://coverartarchive.org/release-group/{{i}}/front-250"}} for i in ids], open(base + "/data/discos.json", "w"))
+json.dump([{{"artista": "A", "titulo": i, "fecha": "2026-12-01", "portada": f"https://revista.example/{{i}}.jpg"}} for i in ids], open(base + "/data/discos.json", "w"))
 from PIL import Image
 b = io.BytesIO(); Image.new("RGB", (300, 300), "red").save(b, "JPEG"); foto = b.getvalue()
 n = [0]
@@ -190,11 +190,11 @@ portadas.main()
     time.sleep(0.3)
     p.send_signal(signal.SIGTERM)
     assert p.wait(timeout=40) == 75
-    fotos = [f for f in os.listdir(tmp_path / "site/img/caa") if f.endswith(".jpg")]
-    sin = json.load(open(tmp_path / "data/portadas_sin.json"))
+    fotos = [f for f in os.listdir(tmp_path / "site/img/ext") if f.endswith(".jpg")]
+    sin = json.load(open(tmp_path / "data/portadas_ext_sin.json"))
     assert len(fotos) >= 7 and len(sin) >= 3 and len(fotos) + len(sin) < 400
     rutas = set(pipeline.rutas_punto_control(cargar_config()))
-    assert {"site/img", "data/portadas_sin.json", "data/mapeo_etiquetas.csv", "data/cache/criticas_wikipedia.json"} <= rutas
+    assert {"site/img", "data/portadas_ext_sin.json", "data/mapeo_etiquetas.csv", "data/cache/criticas_wikipedia.json"} <= rutas
 
 
 def test_toda_fase_que_registra_un_fichero_lo_declara_en_su_contrato():

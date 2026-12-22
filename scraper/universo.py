@@ -14,6 +14,7 @@ import sys
 import tarfile
 from collections import Counter, defaultdict
 
+from .ficheros import escribir
 from .clasificar import Taxonomia
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Navegador
@@ -103,7 +104,7 @@ def main():
         abrir = lambda n: tarfile.open(fileobj=nav.flujo(f"{BASE}{ultimo}/{n}").raw, mode="r|bz2")
         tar = [lambda: abrir("mbdump-derived.tar.bz2"), lambda: abrir("mbdump.tar.bz2")]      # el segundo pesa ~8 GB: va en streaming
     datos = resumen(*leer(tar, desde), nuestras)
-    with open(ruta(u.get("salida", "data/universo_mb.json")), "w", encoding="utf-8") as f:
+    with escribir(ruta(u.get("salida", "data/universo_mb.json"))) as f:
         json.dump(datos, f, ensure_ascii=False, indent=1)
     print(sum(m["albumes"] for m in datos["meses"].values()), "álbumes,", len(datos["discos"]), "con etiquetas de nuestros géneros")
 

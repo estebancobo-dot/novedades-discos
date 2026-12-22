@@ -1,10 +1,8 @@
-"""Copia a site/img/caa/ las portadas pequeñas de Cover Art Archive:  python -m scraper.portadas
+"""Copias de portadas dentro de la propia web:  python -m scraper.portadas
 
-Cover Art Archive encadena redirecciones (coverartarchive → archive.org → servidor) y cada portada tarda 1–2 s en llegar
-(medido con Lighthouse y con el navegador). Con la miniatura (250 px) en la propia web, que sirve GitHub Pages, la
-tarjeta aparece de golpe. Solo se copian las que la web usaría (sin portada de Deezer). Una ejecución baja como mucho
-`portadas.max_por_ejecucion` y a un ritmo de una por `portadas.intervalo` segundos; el resto, en la siguiente. Las que
-Cover Art Archive no tiene (404) se apuntan en data/portadas_sin.json y no se piden más hasta pasados `reintento_dias`."""
+Las de Cover Art Archive no se copian aquí: viven en un repositorio por año (scraper/portadas_anio.py, N9.503) y esta fase solo baja sus listas. Las de Deezer solo
+se enlazan (sus condiciones prohíben guardarlas). Quedan las de revistas (site/img/ext) y las copias webp de tarjeta (site/img/p). Lo que un sitio no tiene
+se apunta en data/portadas_*_sin.json y no se pide más hasta pasados `reintento_dias`."""
 from __future__ import annotations
 
 import datetime as dt
@@ -21,28 +19,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from .ficheros import escribir
 from .config import cargar_config, ruta
 from .punto_control import registrar_guardado
-
-RX_CAA = re.compile(r"https://coverartarchive\.org/release-group/([0-9a-f-]{36})/front-250$")
-CARPETA = "site/img/caa"
-
-
-def pendientes(discos: list[dict], existentes: set[str], sin: dict, hoy: dt.date, reintento_dias: int) -> list[str]:
-    """Identificadores de MusicBrainz cuya portada pequeña conviene copiar y aún no está copiada."""
-    ids = []
-    for d in discos:
-        if (d.get("deezer") or {}).get("portada"):
-            continue                                  # la web usa la de Deezer (su CDN responde en un paso)
-        m = RX_CAA.match(d.get("portada") or "")
-        if not m or m.group(1) in existentes or m.group(1) in ids:
-            continue
-        ultimo = sin.get(m.group(1))
-        if ultimo and (hoy - dt.date.fromisoformat(ultimo)).days < reintento_dias:
-            continue
-        ids.append(m.group(1))
-    return ids
-
 
 HOST_PROPIO = re.compile(r"^https://(coverartarchive\.org|cdn-images\.dzcdn\.net|f\d\.bcbits\.com|is\d-ssl\.mzstatic\.com)/")
 CARPETA_EXT = "site/img/ext"
@@ -81,31 +60,6 @@ def reducir(datos: bytes, lado: int = 500) -> bytes:
     return out.getvalue()
 
 
-def preparar_caa(datos: bytes, max_bytes: int = 100_000, lado: int = 250) -> bytes:
-    """Comprueba que la imagen se abre y, si pesa más de `max_bytes` (JPEG con mucho EXIF), la reduce y recomprime."""
-    from io import BytesIO
-    from PIL import Image
-    Image.open(BytesIO(datos)).verify()                       # lanza si está corrupta
-    if len(datos) <= max_bytes:
-        return datos
-    menor = reducir(datos, lado)
-    return menor if len(menor) < len(datos) else datos
-
-
-def preparar_retina(datos: bytes, max_bytes: int = 100_000, normal: int = 250, retina: int = 500) -> tuple[bytes, bytes]:
-    """De una portada de 500 px saca la normal (250 px, para pantallas corrientes) y la retina (500 px, para las de alta
-    densidad): no se recorta a 250 px si la pantalla lo necesita. Cada una se recomprime solo si pasa de `max_bytes`."""
-    Image = _imagen()
-    from io import BytesIO
-    Image.open(BytesIO(datos)).verify()
-    return reducir(datos, normal), preparar_caa(datos, max_bytes, retina)
-
-
-def _imagen():
-    from PIL import Image
-    return Image
-
-
 class Corrupta(Exception):
     """La imagen llegó entera pero no se puede abrir."""
 
@@ -116,42 +70,14 @@ def es_imagen_corrupta(e: Exception) -> bool:
     return isinstance(e, (UnidentifiedImageError, ValueError, SyntaxError, Corrupta)) or type(e).__name__ in ("DecompressionBombError", "DecompressionBombWarning")
 
 
-def reducir_existentes(carpeta: str, max_bytes: int) -> tuple[int, int, int]:
-    """D.2.3: recomprime las portadas ya copiadas que pesan más de `max_bytes` (las hubo de 2,7 MB). Devuelve (bytes antes, bytes después,
-    cuántas se tocaron) de toda la carpeta, para medir el ahorro. Una imagen que no se abre se deja como está."""
-    antes = despues = tocadas = 0
-    if not os.path.isdir(carpeta):
-        return 0, 0, 0
-    for f in os.listdir(carpeta):
-        if not f.endswith(".jpg"):
-            continue
-        p = os.path.join(carpeta, f)
-        n = os.path.getsize(p)
-        antes += n
-        if n > max_bytes:
-            try:
-                datos = open(p, "rb").read()
-                menor = reducir(datos, 500 if "@2x" in f else 250)
-                if len(menor) < n:
-                    guardar_atomico(p, menor)
-                    n = len(menor)
-                    tocadas += 1
-            except Exception:
-                pass
-        despues += n
-    return antes, despues, tocadas
-
-
 def guardar_sin(ruta_sin: str, sin: dict) -> None:
     guardar_atomico(ruta_sin, json.dumps(dict(sorted(sin.items())), indent=0).encode())
 
 
 def guardar_atomico(destino: str, datos: bytes) -> None:
     """Escribe en un fichero temporal y lo renombra: una muerte a mitad no deja una imagen truncada."""
-    tmp = destino + ".tmp"
-    with open(tmp, "wb") as f:
+    with escribir(destino, "wb") as f:
         f.write(datos)
-    os.replace(tmp, destino)
 
 
 def copiar_ext(discos, cfg, hoy) -> int:
@@ -326,15 +252,6 @@ def pendientes_propias(discos: list[dict], existentes: set[str], sin: dict, hoy:
     return cola
 
 
-def _copia_local_grande(fuente: str) -> str | None:
-    """Si la fuente es de Cover Art Archive y su copia de 500 px (`<mbid>@2x.jpg`) ya está en site/img/caa, esa ruta; si no, None."""
-    m = re.match(r"https://coverartarchive\.org/release(?:-group)?/([0-9a-f-]{36})/", fuente)
-    if not m:
-        return None
-    ruta_local = os.path.join(ruta(CARPETA), f"{m.group(1)}@2x.jpg")
-    return ruta_local if os.path.exists(ruta_local) else None
-
-
 def host_en(host: str, lista) -> bool:
     """¿El sitio es uno de la lista (o un subdominio suyo)? p. ej. cdn-images.dzcdn.net en [dzcdn.net]."""
     return any(host == h or host.endswith("." + h) for h in (lista or []))
@@ -424,20 +341,15 @@ def copiar_propias(discos, cfg, hoy, reloj=time.monotonic) -> int:
         host = urllib.parse.urlparse(fuente).netloc
         if reloj() - inicio > tope_seg or host in parados:
             return False
-        local = _copia_local_grande(fuente)
-        if not local and not robots.permitido(url_de_descarga(fuente)):
+        if not robots.permitido(url_de_descarga(fuente)):
             with cerrojo:
                 sin[n] = hoy.isoformat()                 # robots.txt lo veta: no se pide ni se repite hasta pasado el plazo
             return False
         try:
-            if local:
-                with open(local, "rb") as fh:          # la de 500 px que ya se copió de Cover Art Archive: sin red y sin espera
-                    datos = fh.read()
-            else:
-                if not host_en(host, cdn):
-                    pausa.esperar(host)                  # N9.308: una revista no es una CDN: una petición cada `propias_intervalo_host` s
-                r = urllib.request.urlopen(urllib.request.Request(url_de_descarga(fuente), headers={"User-Agent": ua}), timeout=30)
-                datos = r.read(8_000_000)
+            if not host_en(host, cdn):
+                pausa.esperar(host)                  # N9.308: una revista no es una CDN: una petición cada `propias_intervalo_host` s
+            r = urllib.request.urlopen(urllib.request.Request(url_de_descarga(fuente), headers={"User-Agent": ua}), timeout=30)
+            datos = r.read(8_000_000)
             try:
                 web_p = a_webp(datos, int(pc.get("propia_lado", 250)), int(pc.get("propia_max_bytes", 12_000)))
             except Exception as e:
@@ -463,19 +375,11 @@ def copiar_propias(discos, cfg, hoy, reloj=time.monotonic) -> int:
             if es_imagen_corrupta(e):
                 with cerrojo:
                     sin[n] = hoy.isoformat()
-        if not local:
-            time.sleep(float(pc.get("intervalo", 1.2)) if "coverartarchive" in host else float(pc.get("propias_intervalo", 0.3)))
+        time.sleep(float(pc.get("propias_intervalo", 0.3)))
         return ok
 
-    # Cover Art Archive pide ir despacio (un hilo, `intervalo`); el resto de CDN (Deezer, nuestro propio dominio...) se baja en paralelo.
-    # 19-dic: antes todo iba en serie y 500 portadas tardaban más de una hora en GitHub.
-    lentas = [(f, n) for f, n in cola if "coverartarchive" in urllib.parse.urlparse(f).netloc]
-    rapidas = [(f, n) for f, n in cola if "coverartarchive" not in urllib.parse.urlparse(f).netloc]
-    with concurrent.futures.ThreadPoolExecutor(max_workers=hilos) as pool:
-        futuros = [pool.submit(una, f, n) for f, n in rapidas]
-        for f, n in lentas:
-            una(f, n)
-        concurrent.futures.wait(futuros)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=hilos) as pool:      # 19-dic: en serie, 500 portadas tardaban más de una hora en GitHub
+        concurrent.futures.wait([pool.submit(una, f, n) for f, n in cola])
     if reloj() - inicio > tope_seg:
         print(f"Tope de {tope_seg:.0f} s: el resto, en la siguiente ejecución")
     guardar_sin(p_sin, sin)
@@ -583,7 +487,7 @@ def calcular_seco(discos: list[dict], cfg: dict, hoy: dt.date) -> dict:
     """N9.308: cuántas portadas y bytes se copiarían, sin red y sin escribir nada (mira lo que ya hay en site/img y las colas de cada tipo).
     Devuelve {tipo: {pendientes, por_ejecucion, ejecuciones, bytes}, bytes_total, sitio_bytes}."""
     pc = cfg.get("portadas") or {}
-    est = {"caa": 70_000, "ext": 45_000, "propia": 16_000, "variante_200": 6_100, "variante_1000": 60_000, **(pc.get("estimacion_bytes") or {})}
+    est = {"ext": 45_000, "propia": 16_000, "variante_200": 6_100, "variante_1000": 60_000, **(pc.get("estimacion_bytes") or {})}
     reintento = int(pc.get("reintento_dias", 60))
 
     def listar(rel, filtro=lambda f: True):
@@ -594,7 +498,8 @@ def calcular_seco(discos: list[dict], cfg: dict, hoy: dt.date) -> dict:
         p = ruta(rel)
         return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
 
-    caa = pendientes(discos, {f[:-4] for f in listar(CARPETA, lambda f: f.endswith(".jpg") and "@" not in f)}, leer("data/portadas_sin.json"), hoy, reintento)
+    from .portadas_anio import RX_CAA
+    discos = [d for d in discos if not RX_CAA.search(d.get("portada") or "")]
     ext = pendientes_ext(discos, {f[:-4] for f in listar(CARPETA_EXT, lambda f: f.endswith(".jpg"))}, leer("data/portadas_ext_sin.json"), hoy, reintento)
     ficheros_p = listar(CARPETA_PROPIA)
     bases = {f[:-5] for f in ficheros_p if f.endswith(".webp") and es_base(f[:-5])}
@@ -618,12 +523,12 @@ def calcular_seco(discos: list[dict], cfg: dict, hoy: dt.date) -> dict:
         por = min(n, int(pc.get(clave_tope, 10 ** 9)))
         return {"pendientes": n, "por_ejecucion": por, "ejecuciones": -(-n // por) if por else 0, "bytes": n * tam}
 
-    r = {"caa": fila(len(caa), est["caa"], "max_por_ejecucion"), "ext": fila(len(ext), est["ext"], "max_ext_por_ejecucion"),
+    r = {"ext": fila(len(ext), est["ext"], "max_ext_por_ejecucion"),
          "propias": fila(len(propias), est["propia"], "propias_max_por_ejecucion")}
     n_var = sum(variantes.values())
     r["variantes"] = {**fila(n_var, 0, "variantes_max_por_ejecucion"), "por_lado": variantes,
                       "bytes": sum(n * est.get(f"variante_{lado}", est["variante_200"]) for lado, n in variantes.items())}
-    r["bytes_total"] = sum(r[k]["bytes"] for k in ("caa", "ext", "propias", "variantes"))
+    r["bytes_total"] = sum(r[k]["bytes"] for k in ("ext", "propias", "variantes"))
     sitio = 0
     for dirpath, _, fs in os.walk(ruta("site")):
         sitio += sum(os.path.getsize(os.path.join(dirpath, f)) for f in fs if os.path.exists(os.path.join(dirpath, f)))
@@ -634,7 +539,7 @@ def calcular_seco(discos: list[dict], cfg: dict, hoy: dt.date) -> dict:
 def imprimir_seco(r: dict, cfg: dict) -> None:
     mb = lambda b: f"{b / 1e6:,.1f} MB"
     print("Portadas por copiar (sin red, no se escribe nada):")
-    for k, nombre in (("caa", "Cover Art Archive"), ("ext", "revistas"), ("propias", "copias propias (base)"), ("variantes", "variantes pequeñas")):
+    for k, nombre in (("ext", "revistas"), ("propias", "copias propias (base)"), ("variantes", "variantes pequeñas")):
         x = r[k]
         print(f"  {nombre:<24} {x['pendientes']:>6} pendientes · {x['por_ejecucion']:>6} por ejecución · {x['ejecuciones']:>3} ejecución(es) · ≈ {mb(x['bytes'])}")
     lim = float(((cfg.get("validacion") or {}).get("tamano_sitio") or {}).get("limite_mib", 1024)) * 1024 * 1024
@@ -647,66 +552,14 @@ def main() -> int:
     if "--seco" in sys.argv[1:]:                      # N9.308: solo contar, sin red ni escritura
         imprimir_seco(calcular_seco(json.load(open(ruta(cfg["rutas"]["discos"]), encoding="utf-8")), cfg, dt.date.today()), cfg)
         return 0
-    pc = cfg.get("portadas") or {}
     hoy = dt.date.today()
     discos = json.load(open(ruta(cfg["rutas"]["discos"]), encoding="utf-8"))
     if not discos:                                     # N9.106-B4: sin discos, todas las copias parecerían sobrar
         raise SystemExit("Portadas: data/discos.json no tiene ningún disco; no se toca ninguna imagen")
-    from .portadas_anio import RX_CAA as RX_ANIO, bajar_listas, navegador      # N9.503: las que ya están en el repositorio de su año no se copian aquí
+    from .portadas_anio import RX_CAA, bajar_listas, navegador      # N9.503: las de Cover Art Archive las copia el repositorio de su año
     if (cfg.get("portadas_anio") or {}).get("repositorios"):
         print(f"Portadas en los repositorios de cada año: {bajar_listas(cfg, navegador(cfg))}")
-    listas = json.load(open(ruta("data/portadas_anio.json"), encoding="utf-8")) if os.path.exists(ruta("data/portadas_anio.json")) else {}
-    en_anio = {rg for x in listas.values() for rg in x}
-    discos = [d for d in discos if not ((m := RX_ANIO.search(d.get("portada") or "")) and m[1] in en_anio)]
-    os.makedirs(ruta(CARPETA), exist_ok=True)
-    tope_kb = int(pc.get("max_kb_caa", 0) or 0)
-    if tope_kb:
-        antes, despues, n = reducir_existentes(ruta(CARPETA), tope_kb * 1000)
-        print(f"Portadas CAA: {antes / 1e6:.1f} MB → {despues / 1e6:.1f} MB ({n} recomprimidas por pasar de {tope_kb} KB)")
-    existentes = {f[:-4] for f in os.listdir(ruta(CARPETA)) if f.endswith(".jpg") and "@" not in f}
-    p_sin = ruta("data/portadas_sin.json")
-    sin = json.load(open(p_sin, encoding="utf-8")) if os.path.exists(p_sin) else {}
-    registrar_guardado(p_sin, sin, indent=0, sort_keys=True)      # N9.536
-    cola = pendientes(discos, existentes, sin, hoy, int(pc.get("reintento_dias", 60)))[: int(pc.get("max_por_ejecucion", 600))]
-    print(f"Portadas: {len(existentes)} copiadas, {len(cola)} por copiar en esta ejecución")
-    ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"
-    bajadas = 0
-    retina = bool(pc.get("retina", False))
-    tope = int(pc.get("max_kb_caa", 0) or 0) * 1000 or int(pc.get("caa_max_bytes", 100_000))
-    for mbid in cola:
-        url = f"https://coverartarchive.org/release-group/{mbid}/front-{500 if retina else 250}"
-        try:
-            r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": ua}), timeout=30)
-            datos = r.read()
-            if r.headers.get_content_type() not in ("image/jpeg", "image/png") or len(datos) < 500:
-                raise ValueError("no es una imagen")
-            try:
-                if retina:
-                    normal, grande = preparar_retina(datos, tope)
-                else:
-                    normal, grande = preparar_caa(datos, tope), None
-            except Exception as e:                            # truncada, formato raro…: es de la imagen, no de la red
-                raise Corrupta(str(e)) from e
-            if grande:
-                guardar_atomico(ruta(f"{CARPETA}/{mbid}@2x.jpg"), grande)
-            guardar_atomico(ruta(f"{CARPETA}/{mbid}.jpg"), normal)
-            bajadas += 1
-            if bajadas % 50 == 0:
-                guardar_sin(p_sin, sin)
-        except urllib.error.HTTPError as e:
-            if e.code in (404, 400):
-                sin[mbid] = hoy.isoformat()
-            elif e.code in (403, 429, 503):
-                print(f"Cover Art Archive responde {e.code}: se para (se sigue en la próxima ejecución)")
-                break
-        except (urllib.error.URLError, TimeoutError):
-            pass                                              # fallo de red pasajero: se reintenta en la próxima
-        except Exception as e:
-            if es_imagen_corrupta(e):
-                sin[mbid] = hoy.isoformat()                   # imagen que llegó pero no se abre: no se repide cada ejecución
-        time.sleep(float(pc.get("intervalo", 1.2)))
-    guardar_sin(p_sin, sin)
-    print(f"Portadas copiadas ahora: {bajadas}")
+    discos = [d for d in discos if not RX_CAA.search(d.get("portada") or "")]
     print(f"Portadas de revistas copiadas ahora: {copiar_ext(discos, cfg, hoy)}")
     print(f"Portadas propias (webp) hechas ahora: {copiar_propias(discos, cfg, hoy)}")
     return 0

@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+from .ficheros import escribir
 
 
 def _fecha(txt: str | None) -> dt.datetime | None:
@@ -165,13 +166,14 @@ def main(argv: list[str] | None = None) -> int:
     alertas = evaluar(snap, cfg, ahora)
     if a.salida:
         pausada = en_curso(snap, cfg, ahora) and previo is not None       # carga viva: no se mueve la base de «rojos nuevos»
-        with open(a.salida, "w", encoding="utf-8") as f:
+        with escribir(a.salida) as f:
             json.dump({"fecha": ahora.isoformat(timespec="seconds"), "rojos": (previo or {}).get("rojos") if pausada else rojos(snap["validacion"]), "alertas": [x["id"] for x in alertas]}, f)
     for x in alertas:
         print(f"!! {x['id']}: {x['texto']}")
     if alertas:
         if a.aviso:
-            open(a.aviso, "w", encoding="utf-8").write(texto_aviso(alertas))
+            with escribir(a.aviso) as f:
+                f.write(texto_aviso(alertas))
         return 1
     print("vigilante: sin alertas")
     return 0

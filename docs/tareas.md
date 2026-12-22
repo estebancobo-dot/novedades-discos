@@ -2,7 +2,7 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**70 abiertas** en 9 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 552 hechas, 106 unidas a otra y 158 descartadas.
+**67 abiertas** en 9 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 555 hechas, 106 unidas a otra y 158 descartadas.
 
 ## 1. Fotos y rapidez en todas las pantallas (6)
 
@@ -27,6 +27,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - 22-dic: la web ya sabe usarlas (índice «pa:<año>/<id>», 400 y 800 px, color medio, caché del móvil, respaldo al original); probado con la copia simulada completa. Faltan los pasos de docs/progreso.md al acabar la copia
    - 22-dic, contado en data/discos.json: 3.567 discos sin portada de Cover Art Archive: 1.180 de revista, 299 de Bandcamp, 1.336 solo de Deezer y 752 sin ninguna. 2.407 de ellos no están emparejados con MusicBrainz: emparejarlos es lo primero que hay que probar; los otros 1.160 sí lo están y allí no consta portada (volver a preguntar al acabar la copia, no a la vez)
    - 22-dic, probado sin red: emparejar los 2.407 con las discografías ya guardadas (data/artistas.json) solo da 38, y 22 son versiones de un disco que ya está enlazado. No sirve; queda preguntar a MusicBrainz (carga: avisar antes)
+   - 22-dic noche: 2025 completo (7.620) y 1.702 de 2026; Cover Art Archive respondió 429 a las 18:44 y se paró. Quedan 5.452: una tanda al día a 5 s (unos 2 días). El copiador antiguo de la carga se ha retirado
 2. **N9.500** · en curso — Lo que se ve al abrir y en la ficha: escribir la portada entera ya hecha dentro de la página (medido: lista completa de 1,4 a 0,7 s) y que la foto grande de la ficha salga de la copia propia al instante; de Cover Art Archive no se pide nada en vivo (6 a 8 s hoy). Quitar también el blanco de menos de 0,1 s al recargar.
    - Se comprueba: En la prueba por pantalla (N9.525) la portada enseña la lista completa sin esperar a los datos y la ficha su foto; en la web publicada, recarga mirada fotograma a fotograma
    - Publicado el 22-dic: fin de los saltos al recargar, cargador que no cancela, color medio
@@ -140,7 +141,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: Pytest verde y una sola cifra de peticiones cumplidas.
    - Encontrado: 22-dic: borrados mejoras.py, mejoras.yaml y docs/mejoras-backlog.md (sus 19 pendientes ya estaban en tareas, salvo buscar en Wikidata por nombre, que pasa a N9.568: casa con homónimos) y verificacion.py. Queda una sola cifra de peticiones
 
-## 8. Calidad de los datos, después (20)
+## 8. Calidad de los datos, después (19)
 
 30. **N9.103-5.10** — Resolver los 2.920 nombres sin MBID con búsqueda por nombre, umbral y revisión de muestra.
    - Se comprueba: Precisión ≥ 95 % en 100 casos; sube el 73,7 % de discos con artista identificado.
@@ -208,94 +209,76 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 47. **N9.543** · en curso — Side-Line se corta en la página 75 y le falta un mes; el aviso existe pero se pierde entre otros 45 de fuentes que tienen una sola página.
    - Se comprueba: Side-Line llega a 2024-12-18 y el aviso solo nombra las que de verdad se quedan cortas
    - Encontrado: 22-dic: hecho: Side-Line sigue hasta la ventana (la página 76 es de enero de 2025, la 82 de octubre de 2024) y el aviso solo mira las fuentes con páginas. Falta verlo en una carga
-48. **N9.549** · en curso — «[unknown]», «[no artist]» y «Various Artists» tienen página de artista (2.444 discos la primera): no son artistas.
-   - Se comprueba: No existe fichero de artista para ninguno
-   - Encontrado: 22-dic: hecho: los 12 artistas especiales de MusicBrainz (reglas.mbid_sin_artista) ya no dan foto, biografía ni discografía a ningún disco. Falta verlo en la web tras publicar
-49. **N9.574** · en curso — 56 discos salen dos veces: una bien y otra con un titular como nombre de artista («Luke Combs Is Giving Fans A Early – The Way I Am»). Unirlos al disco de verdad, y volver a leer los nombres de las etiquetas de WordPress, que se perdieron al cambiar de lector el 13-dic.
+48. **N9.574** · en curso — 56 discos salen dos veces: una bien y otra con un titular como nombre de artista («Luke Combs Is Giving Fans A Early – The Way I Am»). Unirlos al disco de verdad, y volver a leer los nombres de las etiquetas de WordPress, que se perdieron al cambiar de lector el 13-dic.
    - Se comprueba: Tras una carga, ningún disco sin identificar repite el título de otro cuyo artista está dentro de su nombre
    - Encontrado: 22-dic: hecho y repasados los 56 uno a uno con los datos del 21-dic. Falta verlo en una carga
 
-## 9. Orden interno, lo último (17)
+## 9. Orden interno, lo último (15)
 
-50. **N9.513** — Recogida: calcular una sola vez los artistas de interés para los tres radares, dejar una sola forma de búsqueda inversa y pasar menos variables sueltas entre fases.
+49. **N9.513** — Recogida: calcular una sola vez los artistas de interés para los tres radares, dejar una sola forma de búsqueda inversa y pasar menos variables sueltas entre fases.
    - Se comprueba: Misma salida que hoy en tests/test_recoger_equivalencia.py y menos segundos en la prueba de humo
    - Encontrado: 22-dic: Ahorra segundos de la recogida, no lo nota el usuario. Absorbe N9.103-1.12, que pide lo mismo
    - Encontrado el 22-dic al leer la recogida (N9.486)
-51. **N9.424** — Terminar la muestra de referencia: rellenar las 39 filas por revisar y reasignar ids a los 13 discos desaparecidos (la muestra actual la etiquetó Claude, no una persona, y es optimista).
+50. **N9.424** — Terminar la muestra de referencia: rellenar las 39 filas por revisar y reasignar ids a los 13 discos desaparecidos (la muestra actual la etiquetó Claude, no una persona, y es optimista).
    - Se comprueba: Prueba: validar no cuenta filas por revisar ni desaparecidas
    - Encontrado: 22-dic: Mantiene fiable la medida del acierto: hay 39 filas sin rellenar y 18 discos que ya no están
-52. **N9.81-B-R11** — No guardar en data/cache/http las URLs de musicbrainz.org/ws/2/ porque musicbrainz.json ya es la caché (G9: dos copias de lo mismo, menos ficheros en git).
-   - Se comprueba: Prueba: tras MusicBrainz.buscar() no hay fichero HTTP nuevo para musicbrainz.org.
-   - Encontrado: 22-dic: Ahorra espacio: cada respuesta de MusicBrainz se guarda dos veces (en su caché y en la de páginas).
-   - Añadir a config.yaml → peticiones una lista (p. ej. sin_cache_http: [https://musicbrainz.org/ws/2/]).
-   - En Navegador.get (http.py:165) no leer ni guardar en dir_cache las URLs que empiecen por esa lista.
-   - Comprobar que MusicBrainz._json sigue funcionando sin la caché HTTP (musicbrainz.json cubre búsquedas y artistas).
-   - Escribir prueba en tests/test_http.py con SesionFalsa: la URL de MusicBrainz no crea fichero en dir_cache.
-   - Valorar el ahorro de ficheros en data/cache/http (cifra de 127.357 sin repetir).
-53. **N9.102-1h** — Sacar candidatos_io.py y cache/* de git y mover las 7 fuentes inactivas a fuentes_candidatas.yaml.
+51. **N9.102-1h** — Sacar candidatos_io.py y cache/* de git y mover las 7 fuentes inactivas a fuentes_candidatas.yaml.
    - Se comprueba: datos no crece tras una carga; el JSON de la web sale igual.
    - Encontrado: 22-dic: La rama de datos pesa de más: sigue el fichero antiguo de MusicBrainz (26 MB), que ya solo se lee una vez para importarlo. Mover las fuentes apagadas a otro fichero no hace falta.
-54. **N9.324** · en curso — Escala a 5-10 años: particiones por año (estado y huella por partición; añadir 2024 ejecuta solo 2024), discos/descartados/candidatos por mes, ningún fichero versionado crece con los años (discos.json pasaría de 69 MB a unos 345 MB a 10 años), ventana de años y partición (mes, trimestre, año) en configuración.
+52. **N9.324** · en curso — Escala a 5-10 años: particiones por año (estado y huella por partición; añadir 2024 ejecuta solo 2024), discos/descartados/candidatos por mes, ningún fichero versionado crece con los años (discos.json pasaría de 69 MB a unos 345 MB a 10 años), ventana de años y partición (mes, trimestre, año) en configuración.
    - Se comprueba: Prueba: carga sintética de 100.000 discos sin superar 20 MB por fichero versionado
    - Encontrado: 22-dic: Hará falta si se añaden muchos años; hoy el fichero mayor (discos.json, 59 MB) va por el 56 % del límite.
    - 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-02 N9.205 trocear discos y descartados por mes; ea-02 N9.211 almacen.particion configurable; ea-01 §7 N9.211 estado y huella por partición; ea-08 N9.209 universo.anios y volcados.yaml como fuente única del rango; ea-06 §7.3 discos por año.
    - 21-dic: HECHO: scraper/particiones.py (clave mes/trimestre/anio, trozos .jsonl.gz por partición atómicos, huella y estado por partición: añadir un año ejecuta solo ese año), config.yaml → particiones, prueba tests/test_particiones.py (100.000 discos sintéticos, ningún fichero > 20 MB). FALTA: engancharlo a discos/descartados (almacen.py, datos_io.py) y a las fases con `particiones:` de data/fases.yaml; candidatos_io ya parte por mes; ventana de años única (ventana.anios_completos/volcados.yaml).
-55. **N9.405** — `completar` de MusicBrainz con tope y caducidad: créditos 300 por carga (≈57 cargas para todo con ese tope) y fallidos con caducidad; decidir si se sube el tope o se acepta hacerlo en incrementales (unifica N9.100 y N9.103-2.5).
+53. **N9.405** — `completar` de MusicBrainz con tope y caducidad: créditos 300 por carga (≈57 cargas para todo con ese tope) y fallidos con caducidad; decidir si se sube el tope o se acepta hacerlo en incrementales (unifica N9.100 y N9.103-2.5).
    - Se comprueba: Prueba: `completar` no pasa del tope por carga y no reintenta antes de la caducidad
    - Encontrado: 22-dic: Los créditos de discos se completan de 300 en 300 por carga; falta que los que fallan no se repitan antes de tiempo (sin comprobar cuántos hay).
-56. **N9.412** — Lector del volcado mensual de Discogs (artists.xml.gz, CC0) en streaming, unido por id de Discogs del volcado MB, para `profile` y miembros de artistas sin Wikipedia.
+54. **N9.412** — Lector del volcado mensual de Discogs (artists.xml.gz, CC0) en streaming, unido por id de Discogs del volcado MB, para `profile` y miembros de artistas sin Wikipedia.
    - Se comprueba: Prueba: cobertura de biografía sobre artistas sin Wikipedia y texto limpio, medidos
    - Encontrado: 22-dic: Daría texto a artistas sin Wikipedia. Medir antes a cuántos con el fichero gratuito de Discogs.
-57. **N9.512** — Usar Protego para leer robots.txt y feedparser para los RSS en lugar del código hecho a mano, si dan lo mismo.
+55. **N9.512** — Usar Protego para leer robots.txt y feedparser para los RSS en lugar del código hecho a mano, si dan lo mismo.
    - Se comprueba: Con los robots.txt y feeds guardados de todas las fuentes, mismas decisiones y mismas entradas que hoy; toda diferencia explicada
    - Encontrado: 22-dic: Menos código propio que mantener (robots.txt y RSS). Solo si da exactamente lo mismo con las fuentes reales; antes hay que guardar las muestras de N9.460.
    - Encontrado el 22-dic al leer la recogida (N9.486)
-58. **N9.520** — Ordenar los estilos: 147 selectores definidos más de una vez (la tarjeta de lista, 6 veces) y 12 clases sin uso. Una sola definición por pieza.
+56. **N9.520** — Ordenar los estilos: 147 selectores definidos más de una vez (la tarjeta de lista, 6 veces) y 12 clases sin uso. Una sola definición por pieza.
    - Se comprueba: Capturas de las pantallas iguales antes y después en móvil y escritorio, y ningún selector repetido fuera de los cambios por ancho
    - Encontrado: 22-dic: Orden interno de los estilos de la web; no es de recogida.
    - Encontrado el 22-dic en el repaso fichero a fichero (N9.486)
-59. **N9.103-2.15** — Mover etiquetas_extra.json y bandcamp.json al almacén y borrar el volcado duplicado.
+57. **N9.103-2.15** — Mover etiquetas_extra.json y bandcamp.json al almacén y borrar el volcado duplicado.
    - Se comprueba: Pruebas verdes y ficheros fuera de datos.
    - Encontrado: 22-dic: un fichero de 25 MB se reescribe entero cada 100 discos; llevarlo al almacén ahorra tiempo y riesgo de fichero cortado. La parte del volcado repetido es N9.518
-60. **N9.510** — Leer las tablas de críticas de Wikipedia con la librería mwparserfromhell en lugar del lector de plantillas hecho a mano, si da lo mismo o más.
+58. **N9.510** — Leer las tablas de críticas de Wikipedia con la librería mwparserfromhell en lugar del lector de plantillas hecho a mano, si da lo mismo o más.
    - Se comprueba: Con los artículos ya guardados, mismas críticas o más que con el lector actual, y menos líneas de código
    - Encontrado: 22-dic: el lector propio funciona (acuerdo con Wikipedia 95,7 %) y tiene pruebas de plantillas rotas; cambiarlo por la librería solo si en 200 artículos da más críticas
-61. **N9.81-D-D.1.3** — Escritura atómica (.tmp + os.replace) de los ficheros de salida de informe, web, referencias, validar y auditoria con la función común http.guardar_json / un guardar_texto.
-   - Se comprueba: Prueba que simula muerte a mitad de escritura y comprueba que el fichero anterior queda intacto.
-   - Encontrado: 22-dic: Falta en validar (docs/validacion.md), estado.md, inicio.json, base.json, inicio_resto.json, index.html, data/mejores y data/listas: un corte a mitad puede dejar un fichero roto en la rama datos
-   - Añadir `guardar_texto(ruta, texto)` junto a `guardar_json` en scraper/http.py con el mismo patrón .tmp + os.replace.
-   - Sustituir los `open(...,'w')`/`write_text` de informe.py (docs/informe.md), auditoria.py (líneas ~117-118), referencias.py y validar.py (validacion.json/md, estado.md) por esas funciones.
-   - En web.py usar `guardar_json` para site/data/*.json que hoy se escriben con open.
-   - Prueba en tests/test_http.py que mata la escritura (excepción en json.dump) y verifica el fichero previo intacto.
-62. **N9.548** · en curso — Ficheros viejos que nadie borra al generar la web: 263 calendarios de artistas, mejores, listas y 756 copias de portadas sin disco.
+59. **N9.548** · en curso — Ficheros viejos que nadie borra al generar la web: 263 calendarios de artistas, mejores, listas y 756 copias de portadas sin disco.
    - Se comprueba: Un artista sin discos por salir no conserva su calendario
    - Encontrado: 22-dic: hecho para calendarios, «mejores» y listas: se generan en carpeta nueva cada vez. Quedan las 756 copias de portadas sin disco: se quitan con el resto de copias viejas al terminar N9.503, enseñando antes cuáles son
-63. **N9.553** · en curso — Contraste medido de verdad en cada envío y no guardado en un fichero del 13-dic; y presupuesto de rendimiento sin los topes retirados.
+60. **N9.553** · en curso — Contraste medido de verdad en cada envío y no guardado en un fichero del 13-dic; y presupuesto de rendimiento sin los topes retirados.
    - Se comprueba: Bajar a propósito el contraste de una pestaña la pone en rojo
    - Encontrado: 22-dic: el contraste se mide en cada subida con axe-core en 30 pantallas y tres tamaños. Quedan los topes retirados del presupuesto, tras las portadas (N9.109)
-64. **N9.562** — Al terminar la web: reponer la actualización automática de datos (recogida semanal, reanudación y portadas del día), quitada el 19 y el 22-dic a petición del usuario. Antes, que una ejecución sin nada pendiente acabe sin probar ni publicar: la del 22-dic a las 12:06 probó una copia incompleta y dio rojo.
+61. **N9.562** — Al terminar la web: reponer la actualización automática de datos (recogida semanal, reanudación y portadas del día), quitada el 19 y el 22-dic a petición del usuario. Antes, que una ejecución sin nada pendiente acabe sin probar ni publicar: la del 22-dic a las 12:06 probó una copia incompleta y dio rojo.
    - Se comprueba: El usuario da la web por terminada; una ejecución sin nada pendiente acaba en verde sin validar ni publicar
-65. **N9.101** — ¿Pasar los datos de trabajo a una base de datos y dejar de guardarlos como ficheros en git? Lo pediste el 13-dic (mensaje 324).
+62. **N9.101** — ¿Pasar los datos de trabajo a una base de datos y dejar de guardarlos como ficheros en git? Lo pediste el 13-dic (mensaje 324).
    - Se comprueba: Una carga entera sin subir ficheros de trabajo a git, con la web igual que antes
    - Encontrado: El usuario decidió el 22-dic (mensaje 489): más adelante. No proponerlo de nuevo antes de terminar la web. Recomendación: no ahora. Son semanas de trabajo que no se notan en la web; hoy el fichero mayor va por el 56 % del límite. Sí, si se amplían los años (N9.492).
-70. **N9.559** — Partir scraper/artistas.py (1.150 líneas con seis trabajos distintos en un fichero) por trabajo: fichas, fama, biografías, nombres y salida. Y al acabar el repaso, quitar data/revision_ficheros.yaml y su prueba, que solo vigilan papeleo.
+67. **N9.559** — Partir scraper/artistas.py (1.150 líneas con seis trabajos distintos en un fichero) por trabajo: fichas, fama, biografías, nombres y salida. Y al acabar el repaso, quitar data/revision_ficheros.yaml y su prueba, que solo vigilan papeleo.
    - Se comprueba: tests/test_artistas_datos.py, test_artistas_calidad.py y test_n9313_artistas_subpasos.py en verde sin cambiar lo que comprueban
    - Encontrado: 22-dic: los otros 24 ficheros marcados ya están resueltos (quitados, corregidos o con motivo para quedarse en data/revision_ficheros.yaml).
    - Un fichero por trabajo dentro de scraper/artistas/
 
 ## 10. Esperan una decisión tuya (4)
 
-66. **N9.425** · Decisión del usuario — ¿Quitar vaporwave (681 discos entran solo por esa etiqueta) y R&B (373)? Son géneros ajenos a los que pediste.
+63. **N9.425** · Decisión del usuario — ¿Quitar vaporwave (681 discos entran solo por esa etiqueta) y R&B (373)? Son géneros ajenos a los que pediste.
    - Se comprueba: Decisión del usuario registrada en data/peticiones.yaml y alias aplicados con prueba, o rechazados con motivo
    - Encontrado: Recomendación: quitar los dos.
-67. **N9.406** · Decisión del usuario — ¿Apagar Loudwire (sus condiciones prohíben leerla con programas; aporta 20 discos únicos en 90 días)? ¿Dejar Heavy Harmonies, que también tiene condiciones propias? Deezer seguiría solo por su API.
+64. **N9.406** · Decisión del usuario — ¿Apagar Loudwire (sus condiciones prohíben leerla con programas; aporta 20 discos únicos en 90 días)? ¿Dejar Heavy Harmonies, que también tiene condiciones propias? Deezer seguiría solo por su API.
    - Se comprueba: Prueba: cada fuente vetada tiene `motivo` y `terminos.revisado` con fecha; ninguna se lee sin decisión
    - Encontrado: Recomendación: apagar Loudwire y dejar Heavy Harmonies mientras su web lo permita.
-68. **N9.492** · Decisión del usuario — ¿Quieres 20 años de discos? Género, año, orden y sellos caben sin servidor si se recorta el detalle de los años viejos; buscar y combinar filtros sobre 20 años, no. Hoy hay 2025, 2026 y lo anunciado de 2027.
+65. **N9.492** · Decisión del usuario — ¿Quieres 20 años de discos? Género, año, orden y sellos caben sin servidor si se recorta el detalle de los años viejos; buscar y combinar filtros sobre 20 años, no. Hoy hay 2025, 2026 y lo anunciado de 2027.
    - Se comprueba: Medida con 180.000 discos simulados: género y año, género en 20 años por nota, sello y búsqueda con erratas
    - Encontrado: Recomendación: primero dejar bien 2025-2027.
    - 21-dic, medido con 180.000 discos simulados y SQLite leída a trozos (GitHub Pages admite pedir trozos: 206): base de 129 MB; género de 2014 por nota 280 KB en 70 lecturas; género en 20 años por nota 472 KB en 118; un sello 196 KB; lista de sellos 16 KB; buscar «radio» 1.824 KB; género, país y nota a la vez 980 KB. Conclusión: sirve para listas con el orden preparado; para buscar y combinar filtros, no: eso pide un servidor.
    - 22-dic: sin fotos, el sitio pesa 447 MB con dos años: hacia el cuarto llegaría al tope de 1 GB. Repartir también los ficheros de cada año en su propio repositorio, igual que las portadas (N9.503)
-69. **N9.103-3.13** · Decisión del usuario — ¿Enseñar una nota media propia en los discos con 3 medios o más? Está hecha y probada, pero no se enseña.
+66. **N9.103-3.13** · Decisión del usuario — ¿Enseñar una nota media propia en los discos con 3 medios o más? Está hecha y probada, pero no se enseña.
    - Se comprueba: Prueba de umbral.
    - Encontrado: Recomendación: sí, con el número de medios al lado.

@@ -14,6 +14,7 @@ import sys
 
 import yaml
 
+from .ficheros import escribir as escribir_fichero
 from .config import ruta
 
 ICONO = {"ok": "🟢", "aviso": "🟡", "fallo": "🔴", "sin_datos": "⚪", "sin_comprobar": "⚫"}
@@ -157,7 +158,7 @@ def escribir() -> str:
     except (OSError, ValueError, yaml.YAMLError):
         fuentes = None
     texto = texto_estado(val, pipeline, tareas, [f[0] for f in FASES], ahora, fuentes)
-    with open(ruta("docs/estado.md"), "w", encoding="utf-8") as f:
+    with escribir_fichero(ruta("docs/estado.md")) as f:
         f.write(texto)
     return texto
 

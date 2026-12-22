@@ -68,56 +68,14 @@ def test_guardar_atomico(tmp_path):
     assert open(d, "rb").read() == b"abc" and not (tmp_path / "a.jpg.tmp").exists()
 
 
-def test_preparar_caa_reduce_las_pesadas():
-    from io import BytesIO
-    import os
-    from PIL import Image
-    im = Image.frombytes("RGB", (600, 600), os.urandom(600 * 600 * 3))
-    b = BytesIO(); im.save(b, "JPEG", quality=95)
-    grande = b.getvalue()
-    assert len(grande) > 100_000
-    assert len(portadas.preparar_caa(grande)) < len(grande)
-    import pytest
-    with pytest.raises(Exception):
-        portadas.preparar_caa(b"x" * 600)
-
-
-def test_retina_guarda_250_y_500():
-    from io import BytesIO
-    import os
-    from PIL import Image
-    im = Image.frombytes("RGB", (500, 500), os.urandom(500 * 500 * 3))
-    b = BytesIO(); im.save(b, "JPEG", quality=95)
-    normal, grande = portadas.preparar_retina(b.getvalue(), 100_000)
-    assert Image.open(BytesIO(normal)).size == (250, 250)
-    assert Image.open(BytesIO(grande)).size[0] == 500
-
-
-def test_imagen_corrupta_se_apunta_en_sin(tmp_path, monkeypatch):
+def test_la_carga_no_pide_nada_a_cover_art_archive(tmp_path, monkeypatch):
+    """N9.503: esas portadas las copia el repositorio de su año, a su ritmo; la carga solo baja las listas."""
     monkeypatch.setattr(portadas, "ruta", lambda r: str(tmp_path / r.replace("/", "_")))
-    (tmp_path / "site_img_caa").mkdir()
-    (tmp_path / "site_img_ext").mkdir()
-    (tmp_path / "data").mkdir()
-    mbid = "0" * 8 + "-0000-0000-0000-" + "0" * 12
-
-    class R:
-        headers = type("H", (), {"get_content_type": lambda s: "image/jpeg"})()
-        def read(self): return b"x" * 2000                    # llega entera pero no es una imagen
-    monkeypatch.setattr(portadas.urllib.request, "urlopen", lambda req, timeout=0: R())
+    pedidas = []
+    monkeypatch.setattr(portadas.urllib.request, "urlopen", lambda req, timeout=0: pedidas.append(req.full_url))
     monkeypatch.setattr(portadas.time, "sleep", lambda s: None)
-    cfg = {"portadas": {"intervalo": 0, "retina": True}, "rutas": {"discos": "d.json"}}
-    (tmp_path / "d.json").write_text(json.dumps([{"portada": f"https://coverartarchive.org/release-group/{mbid}/front-250"}]))
+    cfg = {"portadas": {"intervalo": 0, "propias_fuera_ventana": True}, "rutas": {"discos": "d.json"}}
+    (tmp_path / "d.json").write_text(json.dumps([{"fecha": dt.date.today().isoformat(), "resenas": [{}],
+                                                  "portada": "https://coverartarchive.org/release-group/" + "0" * 8 + "-0000-0000-0000-" + "0" * 12 + "/front-250"}]))
     monkeypatch.setattr(portadas, "cargar_config", lambda: cfg)
-    monkeypatch.setattr(portadas, "copiar_ext", lambda *a: 0)
-    portadas.main()
-    assert mbid in json.load(open(tmp_path / "data_portadas_sin.json"))
-
-
-def test_reducir_existentes_baja_las_pesadas(tmp_path):
-    from io import BytesIO
-    import os
-    from PIL import Image
-    b = BytesIO(); Image.frombytes("RGB", (900, 900), os.urandom(900 * 900 * 3)).save(b, "JPEG", quality=95)
-    (tmp_path / "a.jpg").write_bytes(b.getvalue())
-    antes, despues, n = portadas.reducir_existentes(str(tmp_path), 100_000)
-    assert n == 1 and despues < antes and (tmp_path / "a.jpg").stat().st_size < antes
+    assert portadas.main() == 0 and pedidas == []
