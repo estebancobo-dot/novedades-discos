@@ -97,7 +97,7 @@ function irArtista(nombre) {
   FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
   conTransicion(() => { VISTAS.yPrevio = scrollY; VISTAS.volverY = null; actualizar(); window.scrollTo({ top: VISTAS.volverY ?? 0 }); });   // N9.102-4.3: actualizar() puede pintar después (datos por años): la pantalla que se guarda recuerda el scroll de antes de subir
 }
-// ------------------------------------------------------------ W9: secciones y páginas (docs/ux-navegacion.md)
+// ------------------------------------------------------------ W9: secciones y páginas (docs/web.md)
 // Novedades · Lo mejor · Próximos · Mi música, en una barra siempre a la vista (X1); cada cambio de sección o de
 // página deja un paso en el historial, para que «Atrás» vuelva a donde se estaba (X6).
 const seccionActual = () => estado.milista ? "mia" : estado.orden === "mejor" ? "mejor" : estado.orden === "calendario" ? "proximos" : "novedades";

@@ -1,7 +1,7 @@
 # Webs de referencia para el estudio del estado del arte (estudio/capturar.mjs).
 # Para cada web: páginas fijas (urls) y páginas de detalle que se descubren desde una página
 # (descubrir: desde, patron = regex sobre el enlace, max). Si la web bloquea a los navegadores
-# automáticos, se usa la copia más reciente de la Wayback Machine (archive.org).
+# automáticos, se apunta como bloqueada y no se insiste ni se busca una copia en otro sitio.
 webs:
   - id: aoty
     nombre: Album of the Year

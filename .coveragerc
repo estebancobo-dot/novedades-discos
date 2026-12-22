@@ -5,7 +5,6 @@ patch = subprocess
 parallel = true
 # herramientas de uso manual, no forman parte del proceso automático
 omit =
-    scraper/importar_taxonomia.py
     scraper/probar.py
 
 [report]

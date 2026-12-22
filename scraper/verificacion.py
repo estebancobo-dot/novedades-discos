@@ -42,13 +42,7 @@ def texto(archivo: str, local: bool) -> str:
                 return "\n".join(_descargar(x) for x in rutas)
     if local:
         return (RAIZ / "site" / archivo).read_text(encoding="utf-8")
-    global _nav
-    if _nav is None:                       # N9.81-A8: por la capa común (ritmo, robots, reintentos); sin caché: se mira la web de ahora
-        _nav = Navegador(cargar_config(), str(RAIZ))
-    r = _nav.get(URL + archivo, usar_cache=False)
-    if r.estado != 200:
-        raise ConnectionError(f"HTTP {r.estado}")
-    return r.texto
+    return _descargar(archivo)
 
 
 def comprobar(local: bool = False) -> list[dict]:

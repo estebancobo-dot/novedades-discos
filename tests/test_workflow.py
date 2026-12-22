@@ -356,6 +356,9 @@ def test_la_linea_base_de_avisos_falla_solo_con_avisos_nuevos(tmp_path):
     assert lw.main([str(act), str(zz), "--base", str(base)]) == 0          # los mismos avisos: bien
     act.write_text(act.read_text() * 2, encoding="utf-8")                  # el mismo aviso dos veces: uno nuevo
     assert lw.main([str(act), str(zz), "--base", str(base)]) == 1
+    # shellcheck pone línea y columna del script en el texto: mover una línea no es un aviso nuevo (N9.516)
+    sc = '{"message":"SC2012:info:%d:78: usa find","filepath":".github/workflows/x.yml"}'
+    assert not lw.comparar(lw.claves_actionlint(sc % 8), lw.leer_base("1\t" + lw.claves_actionlint(sc % 7)[0])[0])
     # la línea base real del repositorio se puede leer
     lw.leer_base(open(os.path.join(RAIZ, "data/lint_workflows_base.txt"), encoding="utf-8").read())
 
