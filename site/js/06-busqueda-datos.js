@@ -517,9 +517,13 @@ function actualizar() {
   if (RANGO_PREVIO !== null && rango !== RANGO_PREVIO && estado.destacados) estado.destacados = false;
   RANGO_PREVIO = rango;
   if (estado.artista && !COMPLETO && !ARTISTA_PROBADO.has(claveArtista(estado.artista))) {          // N9.95 (B2): solo el fichero del artista
-    escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
-    const main = $("#contenido"); main.setAttribute("aria-busy", "true");
-    cargarDiscosArtista(estado.artista).then(() => { main.removeAttribute("aria-busy"); actualizar(); });
+    escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos();
+    // N9.494: la página del artista se abre AL TOCAR, con su nombre y los discos que ya se conocen; antes la pantalla vieja se quedaba quieta hasta que llegaba el fichero
+    const nombre = estado.artista, paso = PASOS;
+    datosArtista(nombre).then(() => { if (estado.artista === nombre) TURNO_PINTADO++; });      // (se repinta una vez, abajo, ya con sus discos)
+    const carga = cargarDiscosArtista(nombre);
+    pintar(); contarFiltros();
+    carga.then(() => { if (estado.artista === nombre && paso === PASOS) conFoco(actualizar); });
     return;
   }
   if (necesitaCompleto()) {          // lo pedido está fuera del índice de inicio: se pinta cuando llega el completo (U10)

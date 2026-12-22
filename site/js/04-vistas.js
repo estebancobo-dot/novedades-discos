@@ -31,7 +31,7 @@ function rejillaFama(ds) {
 
 function conectarMas() {
   const mas = $("#mas");
-  if (mas) mas.onclick = () => { estado.tandas++; if (mas.hasAttribute("data-resto") && RESTO_PENDIENTE) cargarResto().then(() => pintar()); else pintar(); };      // portada: las semanas anteriores esperan al resto (N9.102-4.9)
+  if (mas) mas.onclick = () => { if (mas.hasAttribute("data-resto") && RESTO_PENDIENTE) cargarResto().then(pintarMas); else pintarMas(); };      // portada: las semanas anteriores esperan al resto (N9.102-4.9)
   // carga continua: al acercarse el botón "Ver más", se pinta la tanda siguiente (el botón sigue para teclado)
   observadorMas?.disconnect();
   if (mas && "IntersectionObserver" in window) {
@@ -71,7 +71,7 @@ function pintarTabla(lista, main) {
     estado.tabla = { campo: c, dir: c === campo ? (dir === "asc" ? "desc" : "asc") : (["fecha", "nota", "resenas"].includes(c) ? "desc" : "asc") };
     estado.tandas = 1; pintar();
   };
-  const mas = $("#mas"); if (mas) mas.onclick = () => { estado.tandas++; pintar(); };
+  const mas = $("#mas"); if (mas) mas.onclick = pintarMas;
   pintarMeses();
 }
 

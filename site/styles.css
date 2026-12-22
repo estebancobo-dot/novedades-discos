@@ -952,8 +952,7 @@ small { font-size: 13px; }
 /* N9.73: los atajos de fecha ocupan su sitio antes de llegar los datos (antes 10 px → 44 px y toda la portada se movía: CLS 0,075) */
 .rapidos:empty { min-height: 44px; }
 
-/* N9.76: las semanas de más abajo no se miden ni se pintan hasta acercarse (menos trabajo al abrir y al cambiar de filtro) */
-section.semana:nth-of-type(n+3), .bloque:nth-of-type(n+3) { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+/* N9.494: fuera el «content-visibility» de las semanas: reservaba 700 px por semana (ocupan varios miles) y la página cambiaba de altura al bajar */
 
 /* N9.76: reseñas de la 4.ª en adelante y discografía larga: se miden al acercarse (la ficha y el artista pintan menos de golpe) */
 #ficha .resenas > li:nth-child(n+4), .discografia li:nth-child(n+13) { content-visibility: auto; contain-intrinsic-size: auto 120px; }
@@ -1104,8 +1103,6 @@ button.f-ins { cursor: pointer; }
 }
 @keyframes ficha-entra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes ficha-fondo { from { opacity: 0; } to { opacity: 1; } }
-/* Ventana de tarjetas (N9.102-4.7): una tarjeta lejana se vacía y conserva su altura medida (style="height") */
-.tarjeta[data-lejos] { contain: strict; }
 
 /* N9.121: tabla en móvil = fila de dos líneas (disco arriba, artista debajo; fecha a la izquierda, nota a la derecha); la nota vacía no ocupa sitio */
 @media (max-width: 700px) {

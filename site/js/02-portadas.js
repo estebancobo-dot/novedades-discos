@@ -2,105 +2,34 @@
 // Cargador de portadas (N9.94 F6), DOM estable entre pantallas (F4), vistas guardadas, avisos y compartir.
 // Script clásico (no módulo): comparte el ámbito global con los demás de site/js/ (se cargan en este orden desde index.html); N9.110.
 
-// ------------------------------------------------------------ N9.94 (F6): cargador de portadas
-// Antes cada portada era «loading=lazy» del navegador: al lanzar el dedo se pedían todas las que se pasaban a toda velocidad (el 83–87 % acababa fuera de
-// pantalla) y las que se quedaban a la vista hacían cola detrás. Ahora la imagen no lleva «src» (solo «data-src»): se pide cuando lleva ESPERA_PORTADA ms
-// dentro de una banda del 200 % de la pantalla (≈ 1.500 px, como el «lazy» nativo de Chrome) alrededor de lo visible y, si sale de la banda a medio bajar, se cancela.
-// N9.91 (medido con fotogramas): con 40 % y 150 ms las portadas llegaban TARDE al desplazarse a ritmo normal (mediana 133 ms y 31 % del tiempo sin pintar con 400 ms de latencia; antes 0): la banda ha de ser ancha y sin espera.
-const ESPERA_PORTADA = 0;
-const ESPERANDO = new Map();        // img → temporizador
-// N9.114: dirección del scroll (+1 baja, −1 sube). Hacia donde se va se precarga más lejos; hacia atrás, menos.
-let DIR_SCROLL = 1, ULTIMO_Y = scrollY, T_PARADA = 0, T_REPOSO = 0;
-const EN_VUELO = new Set();         // imágenes pedidas y aún sin llegar
-const DIFERIDAS = new Set();        // recortadas al parar el scroll (estaban lejos): se piden de nuevo cuando la pantalla se queda quieta
-// N9.114/N9.120: mientras llega la imagen se ve un tono liso (el del hueco de la portada), no el disco de «sin portada» ni un blanco; se quita al llegar o fallar
-const ponerMarcador = im => { if (!im.complete) im.style.background = "var(--linea)"; };
+// ------------------------------------------------------------ N9.494: cargador de portadas, lo más sencillo que funciona
+// Las portadas que no están en la primera pantalla no llevan «src» (solo «data-src»): se piden al acercarse a ellas. Una vez pedida, NUNCA se cancela ni se vuelve a
+// pedir. Hasta el 22-dic se cancelaban al alejarse o al parar el dedo y las que se veían empezaban de cero en cada parada; además las tarjetas lejanas se vaciaban y se
+// volvían a llenar. Resultado en un móvil: fotos que parpadean o no llegan. Las pruebas no lo veían porque esa parte se apagaba en ellas: aquí no hay nada que dependa de eso.
+const ponerMarcador = im => { if (!im.complete) im.style.background = "var(--linea)"; };        // un tono liso mientras llega
 const quitarMarcador = im => { im.style.background = ""; };
 function pedirPortada(im) {
-  if (!im.isConnected || im.dataset.src === undefined) return;
-  const r = im.getBoundingClientRect(), vh = innerHeight, delante = DIR_SCROLL > 0 ? r.top : -r.bottom + vh, detras = DIR_SCROLL > 0 ? -r.bottom : r.top - vh;
-  const visible = r.bottom > 0 && r.top < vh;
-  im.fetchPriority = visible ? "high" : (delante > vh * 2.5 || detras > vh * 0.5) ? "low" : "auto";           // lo que ya se ve, primero; lo lejano (N9.111), el último; hacia atrás, antes que hacia delante
-  if (im.dataset.srcset) im.srcset = im.dataset.srcset;
-  im.src = im.dataset.src;
-  im.dataset.cargando = "1"; DIFERIDAS.delete(im); EN_VUELO.add(im); ponerMarcador(im);
-  const fin = () => { EN_VUELO.delete(im); quitarMarcador(im); im.removeAttribute("fetchpriority"); };
-  im.addEventListener("load", () => { im.removeAttribute("fetchpriority"); delete im.dataset.cargando; delete im.dataset.src; delete im.dataset.srcset; fin(); OBSERVADOR_PORTADAS?.unobserve(im); }, { once: true });
-  im.addEventListener("error", fin, { once: true });
+  if (im.dataset.src === undefined) return;
+  const r = im.getBoundingClientRect();
+  im.fetchPriority = r.bottom > 0 && r.top < innerHeight ? "high" : "low";        // lo que se ve, primero
+  const fin = () => { quitarMarcador(im); im.removeAttribute("fetchpriority"); };
+  im.addEventListener("load", fin, { once: true }); im.addEventListener("error", fin, { once: true });
+  const { src, srcset } = im.dataset; im.dataset.srcOriginal = src; delete im.dataset.src; delete im.dataset.srcset;
+  if (srcset) im.srcset = srcset;
+  im.src = src; ponerMarcador(im);
 }
-function soltarPortada(im) {        // salió de la banda a medio bajar: se cancela (quitar src aborta la petición)
-  DIFERIDAS.delete(im);
-  if (im.dataset.cargando && !im.complete) { delete im.dataset.cargando; EN_VUELO.delete(im); quitarMarcador(im); im.removeAttribute("srcset"); im.removeAttribute("src"); }
-}
-// N9.114: al parar el scroll, lo que se pidió por el camino y quedó lejos (más de 2,5 pantallas por delante o 0,75 por detrás) se cancela para que lo que se ve use TODA la red
-// (con 4G, una lluvia de peticiones de baja prioridad retrasaba 1–3 s las portadas visibles); lo que sigue en vuelo y ya está a la vista pasa a prioridad alta. Las canceladas se
-// vuelven a pedir 700 ms después de quedarse quieta la pantalla (o antes, si el usuario se acerca a ellas).
-function alPararScroll() {
-  const vh = innerHeight, [atras, delante] = DIR_SCROLL > 0 ? [0.75, 2.5] : [2.5, 0.75];        // pantallas que se conservan detrás y delante
-  const lejos = [], visibles = [];
-  for (const im of EN_VUELO) {
-    if (!im.isConnected || im.complete) { EN_VUELO.delete(im); continue; }
-    const r = im.getBoundingClientRect();
-    if (r.bottom < -vh * atras || r.top > vh * (1 + delante)) lejos.push(im);
-    else if (r.bottom > 0 && r.top < vh && im.fetchPriority !== "high") visibles.push(im);
-  }
-  for (const im of lejos) { soltarPortada(im); DIFERIDAS.add(im); }
-  for (const im of visibles) { im.removeAttribute("src"); im.removeAttribute("srcset"); im.fetchPriority = "high"; if (im.dataset.srcset) im.srcset = im.dataset.srcset; im.src = im.dataset.src; }
-  clearTimeout(T_REPOSO); if (DIFERIDAS.size) T_REPOSO = setTimeout(() => { for (const im of [...DIFERIDAS]) { DIFERIDAS.delete(im); if (im.isConnected && im.dataset.src !== undefined && !im.dataset.cargando) pedirPortada(im); } }, 700);
-}
-addEventListener("scroll", () => {
-  const y = scrollY; if (y !== ULTIMO_Y) { DIR_SCROLL = y > ULTIMO_Y ? 1 : -1; ULTIMO_Y = y; }
-  clearTimeout(T_PARADA); T_PARADA = setTimeout(alPararScroll, 120);
-}, { passive: true });
-const crearObservadorPortadas = margen => new IntersectionObserver(es => {
-  for (const e of es) {
-    const im = e.target;
-    if (e.isIntersecting) { if (im.dataset.src !== undefined && !ESPERANDO.has(im) && !(im.dataset.cargando)) ESPERANDO.set(im, setTimeout(() => { ESPERANDO.delete(im); pedirPortada(im); }, ESPERA_PORTADA)); }
-    else { clearTimeout(ESPERANDO.get(im)); ESPERANDO.delete(im); soltarPortada(im); }
-  }
+const crearObservadorPortadas = margen => new IntersectionObserver((es, obs) => {
+  for (const e of es) if (e.isIntersecting) { obs.unobserve(e.target); pedirPortada(e.target); }
 }, { rootMargin: margen });
-// N9.109: en la carga solo se piden las portadas de lo que se ve (banda del 30 %: la primera pantalla pesaba 1.025 KB con la banda ancha); cuando la página ha terminado
-// de cargar y pasa un segundo se amplía a la banda ancha del 200 % (N9.91) para que el desplazamiento siga encontrando las portadas ya pedidas
+// N9.109: al abrir solo se piden las que se ven; un segundo después de cargar la página se amplía a dos pantallas por arriba y tres por abajo
 let OBSERVADOR_PORTADAS = "IntersectionObserver" in window ? crearObservadorPortadas("30% 0px") : null;
 if (OBSERVADOR_PORTADAS) addEventListener("load", () => setTimeout(() => {
-  const viejo = OBSERVADOR_PORTADAS; OBSERVADOR_PORTADAS = crearObservadorPortadas("400% 0px");   // N9.111: 200 → 400 % (medido en móvil 4G, scroll rápido: 22 % → 48 % pintadas a 250 ms con prioridad baja a las lejanas) viejo.disconnect();
+  OBSERVADOR_PORTADAS.disconnect(); OBSERVADOR_PORTADAS = crearObservadorPortadas("200% 0px 300% 0px");
   document.querySelectorAll("img[data-src]").forEach(im => OBSERVADOR_PORTADAS.observe(im));
 }, 1000), { once: true });
-// ------------------------------------------------------------ N9.102-4.7: ventana de tarjetas del listado
-// Las tarjetas a más de ~2 pantallas de lo que se ve se VACÍAN (sus nodos se guardan sin tocar en `__nodos`, así las imágenes no se recrean) y conservan la altura
-// medida: el listado largo pasa de ~19 elementos por tarjeta a ~1 fuera de la ventana y el scroll no salta. Al acercarse vuelven a su sitio.
-// Se activa siempre salvo bajo automatización (las pruebas recorren TODAS las tarjetas del DOM; fluidez.cjs lo activa con window.__VENTANA).
-const VENTANA = "IntersectionObserver" in window && (!navigator.webdriver || !!window.__VENTANA);
-function ventanaSoltar(c) {
-  if (!c.dataset.lejos) return;
-  c.replaceChildren(...c.__nodos); c.__nodos = null; c.style.height = ""; delete c.dataset.lejos;
-}
-const OBSERVADOR_VENTANA = VENTANA ? new IntersectionObserver(es => {
-  for (const e of es) {
-    const c = e.target;
-    if (e.isIntersecting) { ventanaSoltar(c); continue; }
-    if (c.dataset.lejos || !c.isConnected || !c.firstChild || c.contains(document.activeElement) || c.closest(".previa")) continue;
-    const h = Math.round(e.boundingClientRect.height); if (h < 20) continue;        // sin caja (sección plegada, content-visibility…): no se toca
-    c.__nodos = [...c.childNodes]; c.style.height = h + "px"; c.dataset.lejos = "1"; c.replaceChildren();
-  }
-}, { rootMargin: "200% 0px" }) : null;
-function ventanaObservar(raiz) {
-  if (!OBSERVADOR_VENTANA) return;
-  const cs = raiz.matches?.("#contenido .tarjeta") ? [raiz] : raiz.querySelectorAll ? raiz.querySelectorAll(".tarjeta") : [];
-  for (const c of cs) if (c.closest("#contenido")) OBSERVADOR_VENTANA.observe(c);
-}
-function ventanaRestaurarTodo(raiz) { raiz.querySelectorAll(".tarjeta[data-lejos]").forEach(ventanaSoltar); }
-if (VENTANA) {        // al cambiar el ancho las alturas guardadas dejan de valer: se vuelve a medir todo
-  let t0; addEventListener("resize", () => { clearTimeout(t0); t0 = setTimeout(() => {
-    const cs = [...document.querySelectorAll("#contenido .tarjeta")]; cs.forEach(c => { ventanaSoltar(c); OBSERVADOR_VENTANA.unobserve(c); });
-    cs.forEach(c => OBSERVADOR_VENTANA.observe(c)); }, 250); });
-}
 function registrarPortadas(raiz) {
-  ventanaObservar(raiz);
   const ims = raiz.matches?.("img[data-src]") ? [raiz] : raiz.querySelectorAll ? raiz.querySelectorAll("img[data-src]") : [];
   for (const im of ims) { if (OBSERVADOR_PORTADAS) OBSERVADOR_PORTADAS.observe(im); else pedirPortada(im); }
-  const directas = raiz.querySelectorAll ? raiz.querySelectorAll(".portada img[src]") : [];          // las primeras llevan «src» desde el principio: también tienen marcador mientras llegan
-  for (const im of directas) if (!im.complete && !EN_VUELO.has(im)) { ponerMarcador(im); const f = () => quitarMarcador(im); im.addEventListener("load", f, { once: true }); im.addEventListener("error", f, { once: true }); }
 }
 new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) registrarPortadas(n); }).observe(document.body, { childList: true, subtree: true });
 
@@ -171,7 +100,31 @@ function restaurarVista(k) {
   VISTAS.volverY = v.scroll; scrollTo(0, v.scroll);      // (volverY: el «ir arriba» de irSeccion/irArtista, que va justo después, no lo deshace)
   return true;
 }
-function ponerHTML(main, html) { if (!guardarVista(main)) { ventanaRestaurarTodo(main); guardarImagenes(main); } main.replaceChildren(plantilla(html)); }
+// N9.494: «Ver más» (y la carga continua al bajar) solo AÑADE. Antes se borraba y rehacía la pantalla entera en cada tanda: las portadas parpadeaban y la página saltaba.
+// Lo que ya está (misma tarjeta, misma fila) no se toca; solo se añade lo nuevo y se corrigen los recuentos de las cabeceras.
+let AMPLIANDO = false;
+const claveNodo = c => c.nodeType === 1 ? c.dataset.id || c.dataset.seccion || c.id || c.tagName : "#";
+function ampliar(viejo, nuevo) {
+  if (viejo.matches?.("[data-id], .menos-conocidos, .menos-conocidos + .rejilla")) return;        // una tarjeta que ya está, o los «menos conocidos» que quizá se han desplegado
+  const cola = new Map();
+  for (const c of [...viejo.childNodes]) { if (c.nodeType !== 1 && !c.textContent.trim()) continue; const k = claveNodo(c); if (!cola.has(k)) cola.set(k, []); cola.get(k).push(c); }
+  let antes = null;
+  for (const c of [...nuevo.childNodes]) {
+    if (c.nodeType !== 1 && !c.textContent.trim()) continue;
+    const w = cola.get(claveNodo(c))?.shift();
+    if (!w) { if (antes) antes.after(c); else viejo.prepend(c); antes = c; continue; }
+    if (c.nodeType === 1) ampliar(w, c); else if (w.data !== c.data) w.data = c.data;
+    antes = w;
+  }
+  for (const l of cola.values()) for (const c of l) c.remove();
+}
+function ponerHTML(main, html) {
+  if (AMPLIANDO && main.childNodes.length) { const tpl = document.createElement("template"); tpl.innerHTML = html; ampliar(main, tpl.content); return; }
+  if (!guardarVista(main)) guardarImagenes(main);
+  main.replaceChildren(plantilla(html));
+}
+// pinta la misma pantalla con una tanda más
+function pintarMas() { estado.tandas++; AMPLIANDO = true; try { pintar(); } finally { AMPLIANDO = false; } }
 // lo que se añade al final de una pantalla (el resto de la portada, tras las primeras tarjetas) reutiliza igual las imágenes
 function anadirHTML(main, html) { main.append(plantilla(html)); }
 {       // todas las pantallas escriben «main.innerHTML = …»: pasan por ponerHTML (sin tocar los ~15 sitios que lo hacen)

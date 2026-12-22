@@ -209,6 +209,12 @@ function pintarVista() {
   const cuantos = totalPerezoso() ?? lista.length;      // N9.488: con la lista a medias se dice el total de verdad, no lo cargado
   if ($("#sugerencias").hidden) anunciar(t("discos.n", { n: cuantos }));      // N9.471 (D5): con las sugerencias abiertas se anuncian ellas, no el recuento de la lista de detrás
   const info = estado.orden === "mejor" ? DATOS.mejores?.[estado.anio] : null;
+  if (!lista.length && estado.artista && !COMPLETO && !ARTISTA_PROBADO.has(claveArtista(estado.artista))) {      // N9.494: aún no hay ningún disco suyo cargado: su nombre y un hueco mientras llega
+    main.innerHTML = `<section class="artista-cab" data-seccion="artista"><div class="a-izq"><h1 class="a-nombre" tabindex="-1"${LE()}>${esc(estado.artista)}</h1>
+      <p class="a-origen a-cargando" aria-busy="true"><span class="sr">${t("artista.cargando_ficha")}</span></p></div></section>`;
+    VISTAS.espera = true; pintarMeses(); if (FOCO_NOMBRE) { FOCO_NOMBRE = false; $(".a-nombre", main).focus({ preventScroll: true }); }
+    return;
+  }
   if (!lista.length && estado.artista) {        // N9.88 (A3): un artista que no existe no es «filtros sin resultados»
     main.innerHTML = `<div class="estado vacio-caja" data-seccion="artista-no-encontrado"><h1 class="a-nombre" tabindex="-1">${esc(estado.artista)}</h1>
       <p>${t("artista.no_encontrado", { nombre: estado.artista })}</p><button class="chip vacio-salida" data-vacio-salida="novedades">${t("estado.ver_novedades")}</button></div>`;
@@ -278,15 +284,17 @@ function pintarVista() {
     // de búsqueda manda lo que más se parece (los más conocidos primero), como antes.
     // (ya salidos: del más reciente al más antiguo; los próximos, al final y por orden de salida)
     const porMeses = !estado.q && estado.orden === "fecha";
-    const orden = porMeses ? [...lista].sort((a, b) => ((a.fecha > HOY) - (b.fecha > HOY)) || (a.fecha > HOY ? a.fecha.localeCompare(b.fecha) : b.fecha.localeCompare(a.fecha))) : ordenFama([...lista]);
+    // N9.494: dentro de cada mes el orden se decide con TODOS sus discos, no con los pintados: si no, cada tanda recolocaba las tarjetas que ya se estaban viendo
+    const mesDe = d => (d.fecha > HOY ? "p" : "") + d.fecha.slice(0, 7), porMes = new Map();
+    if (porMeses) for (const d of [...lista].sort((a, b) => ((a.fecha > HOY) - (b.fecha > HOY)) || (a.fecha > HOY ? a.fecha.localeCompare(b.fecha) : b.fecha.localeCompare(a.fecha)))) { const m = mesDe(d); if (!porMes.has(m)) porMes.set(m, []); porMes.get(m).push(d); }
+    const orden = porMeses ? [...porMes.values()].flatMap(ds => ordenFama(ds)) : ordenFama([...lista]);
     const vis = orden.slice(0, estado.tandas * DISCOS_POR_TANDA);
     let cuerpo;
     if (porMeses) {
       const grupos = new Map();
-      for (const d of vis) { const m = d.fecha.slice(0, 7); if (!grupos.has(m)) grupos.set(m, []); grupos.get(m).push(d); }
-      const totales = {}; for (const d of orden) { const m = d.fecha.slice(0, 7); totales[m] = (totales[m] || 0) + 1; }
-      cuerpo = [...grupos].map(([m, ds]) => `<h3 class="mes-grupo" data-mes="${m}"><span>${esc(FMT.mesAnio.format(comoFecha(m + "-01")))}${m > HOY.slice(0, 7) ? ` · ${t("ficha.proximamente")}` : ""}</span><span>${t("discos.n", { n: totales[m] })}</span></h3>
-        <div class="rejilla">${ordenFama(ds).map(tarjeta).join("")}</div>`).join("");
+      for (const d of vis) { const m = mesDe(d); if (!grupos.has(m)) grupos.set(m, []); grupos.get(m).push(d); }
+      cuerpo = [...grupos].map(([m, ds]) => `<h3 class="mes-grupo" data-mes="${m.slice(-7)}"><span>${esc(FMT.mesAnio.format(comoFecha(m.slice(-7) + "-01")))}${m[0] === "p" ? ` · ${t("ficha.proximamente")}` : ""}</span><span>${t("discos.n", { n: porMes.get(m).length })}</span></h3>
+        <div class="rejilla">${ds.map(tarjeta).join("")}</div>`).join("");
     } else cuerpo = `<div class="rejilla">${vis.map(tarjeta).join("")}</div>`;
     html += `<section class="semana" data-seccion="resultados"><h2><span>${t("resultados.titulo")}</span><span>${selectorOrdenVista()} ${t("discos.n", { n: cuantos })}</span></h2>
       ${cuerpo}</section>`;
@@ -373,6 +381,7 @@ function pintarVista() {
     const previa = main.querySelector("section.previa");
     const tpl = document.createElement("template"); tpl.innerHTML = html.slice(0, corte);
     const nueva = tpl.content.querySelector('[data-seccion="semana"]');
+    if (AMPLIANDO) { main.innerHTML = html; pintarMeses(); conectarMas(); return; }      // N9.494: una semana más se añade al final, sin rehacer la página
     if (previa && nueva?.parentNode === tpl.content) {
       const nodos = [...tpl.content.childNodes], i = nodos.indexOf(nueva);
       for (const c of [...main.childNodes]) if (c !== previa) c.remove();

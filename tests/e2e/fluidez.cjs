@@ -134,8 +134,8 @@ function analizar(frames) {
     });
     else ctx.on('request', rq => { if (rq.resourceType() === 'image' && !rq.url().startsWith(BASE)) { cov.n++; } });
     ctx.on('response', async r => { try { if (r.request().resourceType() !== 'image' || !r.url().startsWith(BASE)) return; const n = +(r.headers()['content-length'] || 0) / 1024 || (await r.body()).length / 1024; pesada(Math.round(n), r.url()); } catch (e) {} });       // imágenes propias (img/…): su tamaño real
-    await ctx.addInitScript(() => { window.__VENTANA = true; });      // N9.102-4.7: la ventana de tarjetas está activa también bajo automatización
     await ctx.addInitScript(INSTRUMENTO);
+    await ctx.addInitScript(() => { window.__ESQUELETO = true; });      // la ficha se abre como en un móvil de verdad: primero el esqueleto
     const p = await ctx.newPage(), c = CDP ? await ctx.newCDPSession(p) : null;
     if (CDP) await c.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     if (CDP && red4g) await c.send('Network.emulateNetworkConditions', { offline: false, downloadThroughput: BW, uploadThroughput: BW / 3, latency: 170 });
@@ -160,7 +160,7 @@ function analizar(frames) {
       const r2 = await recoger(p); corridas.recarga.push({ ...r2, listo_ms: ms2, portadas: cov.n, portadas_kb: cov.kb });
       await ctx.close(); }
     // 3. navegación: lista → ficha → cerrar; lista → artista → atrás
-    { const { ctx, p, cov } = await abrir(false); await p.goto(BASE); await listo(p, 60); await p.waitForTimeout(1200);
+    { const { ctx, p, cov } = await abrir(false); await p.goto(BASE); await listo(p, 30); await p.waitForTimeout(1200);      // (30 y no 60: con pocos discos esa semana la portada entera tiene 54 tarjetas)
       const id = await p.evaluate(() => document.querySelector('#contenido .tarjeta[data-portada]')?.dataset.id || document.querySelector('#contenido .tarjeta').dataset.id);
       await p.evaluate(() => { __f.reset(); __f.ficha = { pintada: null, vacios: 0, t: performance.now() - __f.t0 }; });
       await p.evaluate(i => document.querySelector(`#contenido .tarjeta[data-id="${i}"]`).click(), id);
@@ -207,7 +207,7 @@ function analizar(frames) {
       await ctx.close(); }
     // 7. N9.102-4.1: el buscador con un caso CON resultados. Con el índice ya cargado (como la segunda búsqueda de una visita) se mide desde que se escribe hasta ver sugerencias
     //    y desde Intro hasta ver las tarjetas del resultado; la primera búsqueda (que baja los años enteros) se mide aparte como «fría».
-    { const { ctx, p } = await abrir(false); await p.goto(BASE); await listo(p, 60); await p.waitForTimeout(1200);
+    { const { ctx, p } = await abrir(false); await p.goto(BASE); await listo(p, 30); await p.waitForTimeout(1200);      // (30 y no 60: con pocos discos esa semana la portada entera tiene 54 tarjetas)
       const q = await p.evaluate(() => { const c = {}; for (const d of DATOS.discos) c[d.artista] = (c[d.artista] || 0) + 1; return Object.entries(c).filter(([a]) => a.length >= 5 && !/\d/.test(a)).sort((a, b) => b[1] - a[1])[0][0]; });
       const medir = async texto => p.evaluate(async v => {
         const caja = document.querySelector('#q'), t0 = performance.now(); caja.focus(); caja.value = v; caja.dispatchEvent(new Event('input', { bubbles: true }));

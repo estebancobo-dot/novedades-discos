@@ -2717,6 +2717,33 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   comprobar(m === viejos.length && !pet2.length, `N9.488: Mi música enseña ${m} de ${viejos.length} guardados antiguos sin bajar los años (${pet2.join()})`, 'X296');
   await c2.close();
 }
+// X297–X298 (N9.494): bajar por la portada o por una lista solo AÑADE (nada de lo que se ve se quita, se recoloca ni se vuelve a pedir) y un artista se abre al tocar.
+// Sin ningún interruptor de pruebas: mide lo mismo que recibe quien usa la web.
+for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas', '?genero']]) {
+  const ctx = await ctxN9(412), p = await ctx.newPage(), veces = {}; let cortadas = 0;
+  p.on('request', r => { if (r.resourceType() === 'image') veces[r.url()] = (veces[r.url()] || 0) + 1; });
+  p.on('requestfailed', r => { if (r.resourceType() === 'image' && /ABORTED/.test(r.failure()?.errorText || '')) cortadas++; });
+  await listoN9(p, url && '?sub=indie-rock&desde='); await p.waitForTimeout(1500);
+  await p.evaluate(() => { const m = document.querySelector('#contenido'); window.__antes = [...m.querySelectorAll('.tarjeta')]; window.__quitadas = 0;
+    new MutationObserver(l => { for (const x of l) for (const n of x.removedNodes) if (n.nodeType === 1) __quitadas += n.matches('.tarjeta, .t-img') ? 1 : n.querySelectorAll('.tarjeta').length; }).observe(m, { childList: true, subtree: true }); });
+  let tandas = 0;
+  for (let i = 0; i < 24; i++) { const h = await p.evaluate(() => document.querySelectorAll('#contenido .tarjeta').length); await p.evaluate(() => scrollBy(0, innerHeight * 1.5)); await p.waitForTimeout(130); if (await p.evaluate(() => document.querySelectorAll('#contenido .tarjeta').length) > h) tandas++; }
+  const r = await p.evaluate(() => { const v = [...document.querySelectorAll('#contenido .tarjeta')]; return { quitadas: __quitadas, antes: __antes.length, iguales: __antes.filter((c, i) => v[i] === c).length, ahora: v.length, repetidos: v.length - new Set(v).size }; });
+  const rep = Object.values(veces).filter(n => n > 1).length;
+  comprobar(tandas > 0 && r.ahora > r.antes && !r.quitadas && r.iguales === r.antes && !rep && !cortadas,
+    `N9.494: al bajar por ${donde} (${tandas} tandas, de ${r.antes} a ${r.ahora} tarjetas) se quitan ${r.quitadas}, siguen en su sitio ${r.iguales} de ${r.antes}, ${rep} portadas pedidas dos veces y ${cortadas} cortadas`, 'X297');
+  await ctx.close();
+}
+{
+  const ctx = await ctxN9(412), p = await ctx.newPage(); await ctx.route(u => u.pathname.includes('/data/artistas/'), async r => { await new Promise(x => setTimeout(x, 2000)); r.continue().catch(() => {}); });
+  await listoN9(p); const con = await p.evaluate(() => DATOS.discos[0].artista);
+  for (const [n, que] of [[con, 'con discos ya cargados'], ['The Beatles', 'sin ninguno cargado']]) {
+    const x = await p.evaluate(async a => { irArtista(a); const t0 = performance.now(); while (performance.now() - t0 < 1500) { if (document.querySelector('.a-nombre')?.textContent === a) return Math.round(performance.now() - t0); await new Promise(requestAnimationFrame); } return -1; }, n);
+    comprobar(x >= 0 && x < 1000, `N9.494: un artista ${que} se abre a los ${x} ms aunque su fichero tarde 2 s`, 'X298');
+    await p.waitForTimeout(2600);
+  }
+  await ctx.close();
+}
 // X161 (N9.102-4.5): abrir una ficha = 1 petición a data/d/<id>.json (≤ 6 KB comprimidos) que ya trae «Parecidos» y «Más de este artista» con portada; sin trozos de mes ni años
 {
   const ctx = await ctxN9(412); const p = await ctx.newPage(); const pet = [];
