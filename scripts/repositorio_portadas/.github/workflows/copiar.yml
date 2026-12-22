@@ -1,0 +1,59 @@
+name: Copiar portadas
+
+# N9.503 (novedades-discos): copia las portadas que falten, las guarda y publica la web de fotos. Si queda trabajo, se lanza otra vez sola.
+on:
+  workflow_dispatch:
+    inputs:
+      limite:
+        description: "Cuántas copiar (vacío: todas las que falten)"
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: copiar
+  cancel-in-progress: false
+
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: fotos}
+      - uses: actions/checkout@v4
+        with: {repository: "${{ github.repository_owner }}/novedades-discos", ref: main, path: codigo, persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r codigo/requirements.txt
+      - name: Lista de discos
+        run: curl -sfL --retry 3 "https://raw.githubusercontent.com/${{ github.repository_owner }}/novedades-discos/datos/data/discos.json" -o discos.json
+      - name: Copiar
+        id: copiar
+        working-directory: codigo
+        env:
+          LIMITE: ${{ inputs.limite }}
+        run: python -m scraper.portadas_anio --carpeta=../fotos --discos=../discos.json --limite="$LIMITE"
+      - name: Guardar
+        working-directory: fotos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit -qm "Portadas: ${{ steps.copiar.outputs.hechas }} nuevas, quedan ${{ steps.copiar.outputs.quedan }}"; git push -q; }
+          du -sh --exclude=.git .
+          mkdir -p ../web && cp -r p indice.json ../web/
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: web}
+      - uses: actions/deploy-pages@v4
+      - name: Seguir si queda trabajo
+        if: inputs.limite == '' && steps.copiar.outputs.parado == '' && steps.copiar.outputs.quedan != '0' && steps.copiar.outputs.hechas != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run copiar.yml --repo "$GITHUB_REPOSITORY"

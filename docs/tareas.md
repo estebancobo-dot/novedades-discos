@@ -25,10 +25,12 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Dejar la decisión escrita en data/terminos.yaml
    - Propuesta del 22-dic (el usuario dijo que sí el 22-dic, mensaje 470): las portadas salen del sitio principal a un repositorio público por año del disco, cada uno con su propia web de GitHub (1 GB cada una); sin cuenta nueva, gratis y sin tope por catálogo
    - Cada portada en AVIF a 400 y 800 px (calidad 50). Medido con 39 portadas: 14,7 y 46,5 KB de media; estimado 455 MB para 2025 y 419 MB para 2026. En WebP a 800 serían 1.177 MB
-   - La copia la hace la Action del propio repositorio de portadas (lee la lista pública de la web): no hace falta ningún secreto. Reanudable; estimado 3 a 4 horas en total
+   - La copia la hace la Action del propio repositorio de portadas (lee la lista pública de la web): no hace falta ningún secreto. Reanudable; con 3 s entre peticiones y 4,5 s reales por portada, unas 18 horas en total (la primera estimación de 3 a 4 horas no contaba con esa pausa)
    - Al terminar se quita site/img: el sitio baja de 738 a unos 447 MB
    - Descartado: guardar solo algunas a 800 px (el usuario no lo quiere a medias), wsrv.nl (límite de peticiones para galerías) y otros alojamientos (piden cuenta)
    - 22-dic, condiciones de Deezer releídas: el uso sin ánimo de lucro ya es el único que admiten, y aun así prohíben copiar (III.4) y juntar su contenido con imágenes (III.2). Pasar todas las portadas posibles a Cover Art Archive y buscar otra fuente para las 1.336 que solo están en Deezer (441 tienen ficha en MusicBrainz). Anotarlo en data/terminos.yaml
+   - 22-dic: creados portadas-2025 y portadas-2026 (públicos, vacíos). Hecho el copiador (scraper/portadas_anio.py) y la plantilla del repositorio (scripts/repositorio_portadas); probado con 6 portadas. Falta: que el usuario dé acceso a la aplicación de Claude en GitHub, subir la plantilla, activar Pages (origen: GitHub Actions), probar con 20 y pedir permiso para la copia entera
+   - Después: que la web use esas portadas (srcset 400 y 800, scraper/web/portadas.py y site/js/01-base.js) y quitar site/img
 4. **N9.554** · en curso — Portadas y fotos grandes en todas las pantallas, como en las otras webs de discos: Lo mejor y la discografía del artista en cuadrícula de portadas grandes (antes 64 px), y la foto del artista a todo el ancho en el móvil (antes un círculo de 144 px).
    - Se comprueba: X34 y X126 en tests/e2e/web.mjs: portadas de la discografía de 140 px o más a 360 px de ancho y foto del artista a todo el ancho; visto en la web publicada
    - Hecho el 22-dic, falta verlo publicado
