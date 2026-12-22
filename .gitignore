@@ -32,3 +32,5 @@ data/respuestas_llm.json
 /docs/capturas/
 data/validacion_web.?.json
 site/.nuevo/
+/test-results/
+/playwright-report/

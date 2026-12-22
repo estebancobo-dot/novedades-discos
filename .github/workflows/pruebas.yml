@@ -82,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [A, B, C, fluidez]
+        parte: [A, B, C, fluidez, pantallas]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -107,10 +107,10 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2
           npx playwright install --with-deps chromium
       - name: La web en móvil y escritorio (trozo ${{ matrix.parte }})
-        if: matrix.parte != 'fluidez'
+        if: matrix.parte != 'fluidez' && matrix.parte != 'pantallas'
         run: WEB_PARTE=${{ matrix.parte }} node tests/e2e/web.mjs site
       - name: Resultado del trozo (lo reutiliza publicar-rama si el código no cambia)
-        if: matrix.parte != 'fluidez' && always()
+        if: matrix.parte != 'fluidez' && matrix.parte != 'pantallas' && always()
         uses: actions/upload-artifact@v4
         with:
           name: validacion_web-${{ matrix.parte }}
@@ -122,9 +122,16 @@ jobs:
       - name: Cada pantalla con fotos lentas (N9.525; topes en data/presupuesto_rendimiento.yaml)
         if: matrix.parte == 'fluidez' && !cancelled()
         run: node tests/e2e/pantallas.cjs site --json /tmp/pantallas.json
-      - name: Todas las pantallas y filtros por las cuatro formas de ver (N9.557)
-        if: matrix.parte == 'fluidez' && !cancelled()
-        run: node tests/e2e/matriz_vistas.cjs site
+      - name: Todas las pantallas con Playwright Test, en dos idiomas y tres tamaños (N9.565)
+        if: matrix.parte == 'pantallas'
+        run: npx playwright test -c tests/e2e/pantallas
+      - name: Informe con capturas de lo que falla
+        if: matrix.parte == 'pantallas' && failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: informe-pantallas
+          path: playwright-report
+          if-no-files-found: ignore
       - name: Segunda visita y sin conexión (N9.532)
         if: matrix.parte == 'fluidez' && !cancelled()
         run: node tests/e2e/sw.cjs site

@@ -1,0 +1,46 @@
+// Lo que comparten las pruebas de pantallas: la letra del móvil, los casos y cómo se abre cada uno.
+const base = require('playwright/test'), fs = require('fs'), path = require('path');
+const LETRAS = path.join(__dirname, '../letras');
+const ESTILO = [['Movil', 'roboto'], ['MovilSerif', 'noto-serif']].flatMap(([n, f]) => [400, 600, 700].map(w =>
+  `@font-face{font-family:${n};font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(LETRAS, `${f}-latin-${w}-normal.woff2`)).toString('base64')})}`)).join('')
+  + 'html,body,button,input,select{font-family:Movil!important}:root{--serif:MovilSerif!important}';
+const PUNTO = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+
+const test = base.test.extend({
+  // Los datos de la web que se mira: de ahí salen el género, el país, el sello… con más discos
+  datos: [async ({ playwright }, usar, info) => {
+    const pide = await playwright.request.newContext({ baseURL: info.project.use.baseURL }), leer = async f => (await pide.get('data/' + f)).json();
+    const inicio = await leer('inicio.json'); await usar({ inicio, base: await leer('base.json'), top: await leer('top/2025-todas.json') }); await pide.dispose();
+  }, { scope: 'worker' }],
+  page: async ({ page, baseURL }, usar) => {
+    const errores = []; page.on('pageerror', e => errores.push(e.message));
+    // las fotos de fuera se cambian por un punto: aquí se mira la página, no la red
+    await page.route(u => u.hostname !== new URL(baseURL).hostname, r => r.request().resourceType() === 'image' ? r.fulfill({ body: PUNTO, contentType: 'image/png' }) : r.abort());
+    await page.addInitScript(css => { const poner = () => { const s = document.createElement('style'); s.textContent = css; document.head.append(s); }; document.head ? poner() : addEventListener('DOMContentLoaded', poner); }, ESTILO);
+    await usar(page);
+    base.expect(errores, 'errores de JavaScript').toEqual([]);
+  },
+});
+
+const e = encodeURIComponent, masDe = (discos, f) => Object.entries(discos.flatMap(f).filter(Boolean).reduce((m, x) => (m[x] = (m[x] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+// nombre: [dirección (con los datos), qué tocar después, tiene tope de altura antes del primer disco]
+const CASOS = {
+  portada: [() => ''], semana: [() => '', '[data-rapido="semana"]'], dias30: [() => '', '[data-rapido="30"]'], todas: [() => '?desde='],
+  anio_anterior: [() => '?desde=2025-01-01&hasta=2025-12-31'], destacados: [() => '?dest=1'], familia: [() => '?familia=country'],
+  genero: [d => '?sub=' + masDe(d.inicio.discos, x => x.subgeneros)], dos_generos: [d => '?sub=' + Object.keys(d.base.caras || {}).slice(0, 2).join(',')],
+  genero_por_nota: [d => `?sub=${masDe(d.inicio.discos, x => x.subgeneros)}&orden=nota`], orden_nota: [() => '?orden=nota'], orden_fama: [() => '?orden=fama'], orden_artista: [() => '?orden=artista'], orden_resenas: [() => '?orden=resenas'],
+  nota_minima: [() => '?nmin=8'], con_resenas: [() => '?resenas=1'], pais: [d => '?pais=' + masDe(d.inicio.discos, x => x.pais)], medio: [d => '?medio=' + e(d.base.medios?.[0]?.id || '')], sello: [d => '?sello=' + e(masDe(d.inicio.discos, x => x.sello))],
+  familia_nota_pais: [d => `?familia=rock&nmin=7&pais=${masDe(d.inicio.discos, x => x.pais)}`], buscar: [() => '?q=love'], mejor: [() => '?orden=mejor&anio=2025'], mejor_familia: [() => '?orden=mejor&anio=2025&familia=metal'],
+  esperados: [() => '?orden=calendario', '[data-vista-prox="esperados"]', false], calendario: [() => '?orden=calendario', null, false], calendario_dia: [() => '?orden=calendario', '#contenido .cal-dia:not([disabled])', false],
+  mi_musica: [() => '?milista=1', null, false], artista: [d => '?artista=' + e(d.top[0].artista), null, false],
+};
+async function preparar(page, { vista = 'rejilla', guardados = null } = {}) {
+  await page.addInitScript(([v, g]) => { if (!localStorage.getItem('nd:vista')) localStorage.setItem('nd:vista', JSON.stringify(v)); if (g) localStorage.setItem('nd:milista', JSON.stringify(g)); }, [vista, guardados]);
+}
+async function abrir(page, caso, datos) {
+  const [url, toque] = CASOS[caso]; await page.goto(url(datos) || './');
+  await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('#esqueletoLista, .a-cargando, .previa') && document.querySelector('#contenido [data-id], #contenido .cal-dia, #contenido .vacio-caja'));
+  if (toque) await page.locator(toque).first().click();
+  await page.waitForFunction(() => document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
+}
+module.exports = { test, expect: base.expect, CASOS, preparar, abrir };
