@@ -25,6 +25,7 @@ bloques:
     data/fuentes_candidatas.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Lista de fuentes descartadas y por qué; es memoria del proyecto", tareas: []}
     data/lenguaje.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Reglas propias de los textos de la web; 5 líneas", tareas: []}
     data/terminos.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Qué permite cada web, leído a mano; no hay producto que lo dé", tareas: []}
+    data/sellos.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Finales y nombres equivalentes de sellos, revisados a mano", tareas: [N9.490]}
     scraper/bandcamp.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Lee los datos estructurados (JSON-LD) que publica la página; Bandcamp no tiene API abierta", tareas: []}
     scraper/busqueda_inversa.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "API oficial de WordPress. Conviven dos formas de buscar (preguntar disco a disco y bajar el índice de cada revista): quedarse con el índice si está activo en todas", tareas: [N9.513]}
     scraper/candidatos_io.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Formato propio de trozos por mes; desaparece al quitar la doble escritura", tareas: [N9.102-1h]}
@@ -89,7 +90,8 @@ bloques:
     scraper/web/__init__.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Solo reexporta nombres internos para las pruebas", tareas: [N9.559]}
     scraper/web/__main__.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Arranque de 5 líneas", tareas: [N9.486]}
     scraper/web/artistas.py: {leido: 2026-12-22, veredicto: sustituir, alternativa: "La página a/ es un HTML escrito a mano que salta a la web; un generador (Astro, Eleventy) haría páginas de verdad con una plantilla", tareas: [N9.507]}
-    scraper/web/buscar.py: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Pagefind o MiniSearch traen índice, orden por acierto y erratas; este copia el disco entero en cada palabra (47 MB)", tareas: [N9.491, N9.507]}
+    scraper/web/buscar.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Pagefind o MiniSearch: no se han medido. Con N9.491 y N9.563 ya hay orden por fama, erratas y ningún año entero; MiniSearch pide bajar el índice completo. Sigue copiando el disco en cada palabra (53 MB)", tareas: [N9.491, N9.563, N9.507]}
+    scraper/web/sellos.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Junta las formas de escribir un sello; 35 líneas. MusicBrainz identifica sellos, pero data/discos.json no guarda ese identificador", tareas: [N9.490]}
     scraper/web/comun.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Piezas comunes: nombres de fichero y cambio de carpetas sin dejarlas a medias", tareas: [N9.486]}
     scraper/web/confianza.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Cálculo propio de estos datos; no hay producto equivalente", tareas: [N9.486]}
     scraper/web/entidades.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Sin datos todavía (sellos): se revisa cuando se use", tareas: [N9.486]}
