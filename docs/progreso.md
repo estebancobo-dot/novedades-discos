@@ -42,6 +42,8 @@ Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida 
 - Con comprobación anti-robots: AOTY, Rate Your Music, AllMusic y la lista anual de Paste. Metacritic deja leer sus listas de novedades.
 - Estuvieron cortadas y en la última carga figuran bien: Louder Than War (captcha, 29-nov), Americana UK (4-dic), Heavy Harmonies y Rush On Rock.
   La carga usó páginas ya guardadas, así que sin comprobar en directo.
+- Piden verificación al leer sus titulares (22-dic; se paró ahí): Metal Planet, Maximum Volume, The Punk Site, Blues Matters, Spectrum Culture, God Is in the TV,
+  Spill, The Progressive Aspect y Angry Metal Guy (esta se sigue leyendo por su feed).
 - Prohibidas por robots.txt: ReGen Magazine (desde el 21-dic), Sleaze Roxx, Rock and Blues Muse y song.link, que además cerró su acceso gratuito.
 - Apagadas porque no daban discos: Holler (parada), Country Universe, Bluegrass Today, Blabbermouth, Punk Rock Theory y Folk and Tumble (dominio suspendido).
 - Fallan en cada carga: PopMatters (406) y Beats Per Minute (0 discos); su lista anual da 404.

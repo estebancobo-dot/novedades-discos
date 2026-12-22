@@ -80,7 +80,7 @@ cada web, en `data/terminos.yaml`. Los análisis anteriores están en el histori
 **Decisiones tomadas**
 - Bandcamp y MusicBrainz, siempre a su ritmo. Contacto: la dirección del repositorio, nunca un correo.
 - Una fuente sin respuesta no para la carga: se avisa y se vuelve a leer en la siguiente.
-- Si MusicBrainz no sabe el idioma, el disco se queda marcado como «sin verificar» (hoy, 4.753).
+- Si MusicBrainz no sabe el idioma, lo dicen los títulos de sus canciones (`scraper/idioma.py`); si tampoco está claro, se queda «sin verificar».
 - Los EP se quitan: lo dice una fuente, lo dice MusicBrainz o tiene 6 canciones o menos.
 - Una fuente apagada lleva siempre su motivo en `nota`.
 - TheAudioDB se mantiene como fuente de estilos (E4): 1.080 discos solo tienen un estilo útil gracias a ella.
@@ -112,7 +112,7 @@ Queda una opción gratis sin explotar: el volcado mensual de Discogs (licencia l
 1. **recoger** junta discos y reseñas de las revistas y pregunta a **MusicBrainz** (primero al índice local, luego a su servicio).
 2. **enriquecer** añade portada, canciones, sello y etiquetas de género (Deezer, Discogs, Wikidata, TheAudioDB, Tidal) y lee Any Decent Music (ADM).
 3. **criticas** lee la tabla de críticas del artículo de Wikipedia de cada disco.
-4. **busqueda_inversa** pregunta a las revistas por discos con menos de 3 reseñas.
+4. **busqueda_inversa** baja los titulares de las revistas y busca en ellos cada disco.
 5. Después se clasifica, se escribe la web y se valida.
 
 Un disco con su reseña se une por el **medio** (`data/medios.yaml`, 25 medios con alias) y las notas se pasan a una escala de 0 a 10.
@@ -122,7 +122,7 @@ Un disco con su reseña se une por el **medio** (`data/medios.yaml`, 25 medios c
 |---|---|
 | Discos | 18.362 (18.098 publicados, 264 próximos) |
 | Con identificador de MusicBrainz | 86,9 % |
-| Sin idioma | 4.753 (2.346 están en MusicBrainz sin idioma; 2.407 no están en MusicBrainz) |
+| Sin idioma | 4.753 el 22-dic; 1.815 desde la próxima carga, con los títulos de las canciones |
 | Con canciones y popularidad de cada una | 13.258, todas con popularidad |
 | Con créditos (productor, músicos) | 879 (4,8 %), **no se ven en la web** |
 | Con al menos una reseña | 5.658 de 18.097 publicados = 31,3 % |
@@ -173,16 +173,15 @@ Con reseña por familia: country 57,7 · blues 56,6 · folk 46,4 · metal 41,6 �
 - También sirve de examen: 95,7 % de acuerdo entre nuestros géneros y los de Wikipedia.
 - **Trampa:** si Wikipedia contesta «ocupado» (`maxlag`) el lote se pierde sin avisar (líneas 206-236).
 
-### Búsqueda inversa (`scraper/busqueda_inversa.py`)
-- 17 revistas con buscador de WordPress (`config.yaml:276-307`). Discos de los últimos 150 días con menos de 3 reseñas.
-- **Topes:** 300 preguntas y 900 s por carga. Lo no hallado se repite a los 30 días; un fallo de red, a 1; web sin buscador, a 90; web vetada, a 30.
-- **Se acepta** si el titular nombra artista y disco enteros, el título tiene 3 letras o más, la fecha está a ±120 días,
-  no encaja con la lista de lo que no es reseña y encaja con la de lo que sí.
-- **Rendimiento real:** tres cargas de unas 300 preguntas: 27, ~13 y 13 aciertos. Por revista: The Quietus 105 preguntas/6 aciertos, Side-Line 7/5,
-  Louder Than War 37/1, ReGen 20/1, Psychedelic Baby 19/0, **Blues Blast 339/0**.
-- **Modo índice (escrito, apagado):** baja las entradas de la revista de 100 en 100 y las compara en memoria con todos los discos.
-  En la prueba inventada recupera 954 reseñas con 30 peticiones o menos. **Su acierto real está sin medir.**
-- **Modo dirigido** (`--famosos 500 --seco`): existe, nunca se ha lanzado de verdad.
+### Reseñas por revista (`scraper/busqueda_inversa.py`, nuevo el 22-dic)
+- Baja la lista de titulares de 35 revistas (interfaz pública de WordPress, de 100 en 100) y busca en ella todos los discos. La primera vez, dos años;
+  después solo lo nuevo. Antes preguntaba disco a disco: 300 preguntas y entre 13 y 53 reseñas por carga.
+- **Medido con los datos del 22-dic:** unas 4.170 reseñas nuevas; discos con alguna, de 5.662 a 6.843 (31 % → 37 %); con 3 o más, de 1.030 a 1.598.
+  En una muestra leída de 90, 89 buenas. Falta verlo en una carga real.
+- **Se acepta** si el titular nombra artista y disco enteros (dos veces si se llaman igual), la fecha está a ±200 días y la sección de la revista es de críticas.
+- **Dos listas en `config.yaml`:** `fuentes` (las que ya leemos) y `solo_titulares` (solo para esto; en ellas solo vale lo que dice «review»).
+  Las descartadas y su motivo están en el comentario de la propia lista: no volver a probarlas si piden verificación.
+- Una web que prohíbe, pide verificación o no tiene lista se deja 30 días.
 
 ### Notas y medios (`scraper/resenas.py`, `data/medios.yaml`)
 - `nota_10` entiende /5, /10, /100, %, letras y notas dobles (se hace la media). «Positive» y similares quedan sin nota: no se inventa.

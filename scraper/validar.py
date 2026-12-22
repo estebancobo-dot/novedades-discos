@@ -143,7 +143,7 @@ def descartes_con_resenas(c):
     rol = lambda f: (c.fuentes.get(f.split(":")[0]) or {}).get("rol")
     raros = [x for x in c.descartados
              if sum(1 for f in set(x.get("fuentes", [])) if rol(f) == "resena") >= 2
-             and not re.match(r"(idioma|fuera de la ventana|mencionado solo antes|no es nuevo|clasificación: no es un disco nuevo|clasificación: fuera de la ventana)", x["motivo"])]
+             and not re.match(r"((clasificación: )?idioma|fuera de la ventana|mencionado solo antes|no es nuevo|clasificación: no es un disco nuevo|clasificación: fuera de la ventana)", x["motivo"])]
     # los ya revisados (data/revision_descartes.csv, con sus pruebas) no vuelven a avisar; los nuevos, sí
     p = ruta("data/revision_descartes.csv")
     revisados = set()
@@ -1502,6 +1502,36 @@ def resenas_discos_conocidos(c):
     return R("ok" if pct >= minimo else "fallo", pct,
              f"{len(conocidos) - len(pocos)} de {len(conocidos)} discos con nota de Metacritic tienen ≥ {minimo_n} reseñas (mínimo {minimo} %)",
              [f"{d['artista']} – {d['titulo']}: {len(d.get('resenas', []))} reseñas" for d in pocos])
+
+
+@comprobacion
+def resenas_enlazan_a_su_disco(c):
+    """N9.103-2.7: casi todas las revistas ponen el artista y el título en la dirección de la reseña. Si no aparece ninguno de los dos, la reseña es de otro
+    disco o el disco se emparejó mal. Es una prueba independiente de nuestro emparejado, con todos los discos y no con una muestra. No cuentan las páginas
+    con varios discos (misma dirección en dos fichas) ni las webs cuyas direcciones no llevan nombres (archive.org)."""
+    from urllib.parse import unquote, urlparse
+    palabras = lambda s: {x for x in re.findall(r"[a-z0-9]{2,}", normalizar(s or "")) if x not in {"the", "of", "and", "an", "in", "to", "for", "de", "la", "el"}}
+    veces = Counter(u for d in c.discos for u in {r["url"] for r in d.get("resenas") or [] if r.get("url")})
+    por_web, malas = defaultdict(lambda: [0, 0]), []
+    for d in c.discos:
+        nombres = palabras(d.get("artista")) | palabras(d.get("titulo"))
+        for r in d.get("resenas") or []:
+            camino = normalizar(unquote(urlparse(r.get("url") or "").path))
+            if not nombres or veces[r.get("url")] != 1 or len(re.findall(r"[a-z]{3,}", camino)) < 3:
+                continue
+            web, junto = urlparse(r["url"]).netloc.removeprefix("www."), re.sub(r"[^a-z0-9]", "", camino)
+            bien = any(x in junto for x in nombres)
+            por_web[web][0] += 1
+            por_web[web][1] += bien
+            if not bien:
+                malas.append((web, f"{d['artista']} – {d['titulo']}: {r['url']}"))
+    con_nombres = {w for w, (n, b) in por_web.items() if n >= 5 and b >= 0.7 * n}
+    n, malas = sum(por_web[w][0] for w in con_nombres), [x for w, x in malas if w in con_nombres]
+    if not n:
+        return R("sin_datos")
+    pct = round(100 * (1 - len(malas) / n), 2)
+    return R("ok" if pct >= float(c.umb.get("resenas_de_su_disco_min_pct", 98)) else "fallo", pct,
+             f"{n - len(malas)} de {n} direcciones de reseña nombran a su disco ({len(con_nombres)} webs)", malas)
 
 
 @comprobacion

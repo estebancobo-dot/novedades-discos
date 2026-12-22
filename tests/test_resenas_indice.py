@@ -4,7 +4,7 @@ import datetime as dt
 import json
 from types import SimpleNamespace
 
-from scraper.busqueda_inversa import actualizar_indice, casar_indice, es_resena, pendiente
+from scraper.busqueda_inversa import actualizar_indice, casar_indice, es_resena
 
 HOY = dt.date(2026, 12, 21)
 NO = [r"\binterview\b", r"\bnews\b"]
@@ -61,9 +61,15 @@ def test_lista_blanca_rechaza_noticias_que_nombran_artista_y_disco():
     assert es_resena(noticia["titular"], noticia["url"], NO, [])          # sin lista blanca, todo lo que no es lista negra vale
 
 
-def test_web_vetada_se_recuerda():
-    d, f = {"id": "1"}, {"id": "rev"}
-    assert pendiente({}, d, f, HOY, 30)
-    cache = {"_vetada|rev": {"fecha": HOY.isoformat()}}
-    assert not pendiente(cache, d, f, HOY, 30, vetada=30)
-    assert pendiente(cache, d, f, HOY + dt.timedelta(days=31), 30, vetada=30)
+def test_del_disco_solo_se_sabe_el_anio():
+    """22-dic: 25 críticas ya conocidas de Americana Highways se perdían porque «1 de enero» quería decir «en 2025»."""
+    p = {"url": "https://rev/review/a/", "titular": "Debbie Bond – Live at the Song Theater", "fecha": "2025-11-29"}
+    d = {"id": "1", "artista": "Debbie Bond", "titulo": "Live At The Song Theater", "fecha": "2025-01-01"}
+    assert casar_indice([p], [d], NO, BLANCA, 3, 200) == {} and "1" in casar_indice([p], [{**d, "fecha_exacta": False}], NO, BLANCA, 3, 200)
+
+
+def test_una_pagina_de_verificacion_cuenta_como_bloqueo():
+    """22-dic: Metal Planet, Spill y otras seis contestaban 200 con «One moment, please...» y lo dábamos por página buena."""
+    from scraper.config import RAIZ, cargar_config
+    from scraper.http import Navegador
+    assert "one moment" in Navegador(cargar_config(), RAIZ).es_bloqueo(200, "<!DOCTYPE html><html><head><title>One moment, please...</title>", {})

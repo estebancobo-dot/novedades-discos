@@ -23,6 +23,7 @@ from . import datos_io
 from .config import cargar_config, cargar_yaml, ruta
 from .http import guardar_json
 from .consolidar import ampliaciones, ids_unicos, motivo_no_nuevo, unir_duplicados
+from .idioma import motivo_idioma
 from .util import fraccion_no_latina, normalizar
 
 # N9.102-2.5: pesos, umbrales y demás política viven en data/clasificacion.yaml (nada de cifras en el código).
@@ -506,6 +507,7 @@ def depurar_guardados(config) -> int:
             motivo = "identificador demasiado corto (alfabeto no latino)"
         elif tope is not None and fraccion_no_latina(f"{d['artista']} {d['titulo']}") > tope:
             motivo = "alfabeto no latino (no es un disco en inglés)"
+        motivo = motivo or motivo_idioma(d, config.get("reglas") or {})
         (fuera if motivo else quedan).append((d, motivo))
     # un mismo id dos veces (p. ej. «Afton Wolfe» + «& the Snake Hunters…» frente a «Afton Wolfe and The Snake Hunters»): queda la fila con el artista más
     # completo (el corte en «&» es el fallo conocido) y, a igualdad, la que tiene más campos rellenos
@@ -620,6 +622,7 @@ def main():
         motivo = ampliadas.get(i) or motivo_no_nuevo(d, cons)
         if not motivo and max_no_latino is not None and fraccion_no_latina(f"{d.get('artista')} {d.get('titulo')}") > max_no_latino:
             motivo = "alfabeto no latino (no es un disco en inglés)"       # N9.107: también aquí, para limpiar lo que ya estaba guardado
+        motivo = motivo or motivo_idioma(d, config["reglas"])
         if motivo:
             descartados.append({"artista": d.get("artista"), "titulo": d.get("titulo"), "motivo": "clasificación: " + motivo,
                                 "fuentes": [x.get("id") for x in d.get("fuentes") or [] if isinstance(x, dict)], "fecha": d.get("fecha")})

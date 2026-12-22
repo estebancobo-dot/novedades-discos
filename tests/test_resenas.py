@@ -238,3 +238,29 @@ def test_nota_agregada_solo_con_tres_medios_distintos():
     assert nota_agregada([r("Mojo", "10/10"), r("Uncut", "6/10"), r("NME", "6/10")], m) == 8.0
     m3 = {**base, "notas": {**base["notas"], "minimo_medios": 2}}
     assert nota_agregada([r("Mojo", "4/5"), r("Uncut", "8/10")], m3) == 8.0
+
+
+def test_url_limpia_con_los_casos_reales_del_22_dic():
+    from scraper.resenas import normalizar_resenas, url_limpia
+    casos = {"https://blabbermouth.net/reviews/not-your-kingdom/=24 July 2026": "https://blabbermouth.net/reviews/not-your-kingdom/",
+             "https://www.ox-fanzine.de/review/nowhere-bound-136308=13 August 2026": "https://www.ox-fanzine.de/review/nowhere-bound-136308",
+             "{{AllMusic|class=album|id=mw0004766688|pure_url=yes}}": "https://www.allmusic.com/album/mw0004766688",
+             "<!-- add Pitchfork review URL -->": None, None: None, "https://a.example/ver?id=13": "https://a.example/ver?id=13"}
+    assert {u: url_limpia(u) for u in casos} == casos
+    d = {"resenas": [{"fuente": "x", "nombre": "Pitchfork", "url": "<!-- add Pitchfork review URL -->"}]}
+    normalizar_resenas(d)
+    assert d["resenas"][0]["url"] is None
+
+
+def test_la_validacion_ve_las_resenas_de_otro_disco(tmp_path, monkeypatch):
+    from scraper import validar
+    rs = lambda u: [{"url": u}]
+    discos = [{"artista": f"Grupo{n}", "titulo": f"Disco{n}", "resenas": rs(f"https://www.revista.example/album/review/grupo{n}-disco{n}-review")} for n in range(9)]
+    discos += [{"artista": "Kings of Leon", "titulo": "O My Beloved", "resenas": rs("https://revista.example/album/review/u2-carnaval-de-luz-review")},
+               {"artista": "Lista A", "titulo": "Uno", "resenas": rs("https://revista.example/album/review/best-new-albums")},
+               {"artista": "Lista B", "titulo": "Dos", "resenas": rs("https://revista.example/album/review/best-new-albums")}]
+    c = type("C", (), {"discos": discos, "umb": {}})()
+    r = validar.resenas_enlazan_a_su_disco(c)
+    assert r["estado"] == "fallo" and r["valor"] == 90.0 and len(r["ejemplos"]) == 1 and "Kings of Leon" in r["ejemplos"][0]
+    c.discos = discos[:9]
+    assert validar.resenas_enlazan_a_su_disco(c)["estado"] == "ok"
