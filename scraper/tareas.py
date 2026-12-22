@@ -7,6 +7,9 @@ import yaml
 RAIZ = Path(__file__).resolve().parent.parent
 
 
+BLOQUES_AHORA = 6          # los bloques 1 a 6 de data/tareas.yaml son los que se hacen ahora; los demás esperan
+
+
 def cargar():
     t = yaml.safe_load((RAIZ / "data/tareas.yaml").read_text(encoding="utf-8"))["tareas"]
     pasos = {p["id"] for p in yaml.safe_load((RAIZ / "data/plan_cierre.yaml").read_text(encoding="utf-8"))["pasos"]}
@@ -64,6 +67,8 @@ def problemas(tareas, pasos):
             if d not in ids: p.append(f"{x['id']}: depende de {d}, que no existe")
             elif d in ord_de and isinstance(ord_de[d], int) and isinstance(x.get("orden"), int) and ord_de[d] > x["orden"]:
                 p.append(f"{x['id']}: depende de {d} pero está antes en el orden")
+        if not x.get("bloque"): p.append(f"{x['id']}: abierta sin `bloque`")
+        if x.get("cubierta_por") and x["cubierta_por"] not in ids: p.append(f"{x['id']}: cubierta por {x['cubierta_por']}, que no existe")
         if x.get("pasos") is not None and not isinstance(x["pasos"], list): p.append(f"{x['id']}: pasos debe ser una lista")
     ordenes = [x["orden"] for x in tareas if x.get("estado") != "hecha" and isinstance(x.get("orden"), int)]
     if len(ordenes) != len(set(ordenes)): p.append("hay números de orden repetidos")
@@ -95,8 +100,10 @@ def escribir():
     ab, bloques = sorted((x for x in t if x['estado'] != 'hecha'), key=lambda x: x['orden']), {}
     for x in ab:
         if x.get("bloque"): bloques.setdefault(x["bloque"], []).append(x)
-    L += [f"## Ahora: {sum(map(len, bloques.values()))} tareas en {len(bloques)} bloques", "", f"Se hacen en este orden. Las otras {len(ab) - sum(map(len, bloques.values()))} abiertas esperan detrás.", ""]
-    for b, xs in bloques.items(): L += [f"**{b}**", ""] + [f"- {x['id']} ({x['estado']}): {x['que']}" for x in xs] + [""]
+    ahora = {b: xs for b, xs in sorted(bloques.items(), key=lambda p: int(p[0].split(".")[0])) if int(b.split(".")[0]) <= BLOQUES_AHORA}
+    L += [f"## Ahora: {sum(map(len, ahora.values()))} tareas en {len(ahora)} bloques", "", "Se hacen en este orden. Detrás esperan: "
+          + " · ".join(f"{b} ({len(xs)})" for b, xs in sorted(bloques.items(), key=lambda p: int(p[0].split(".")[0])) if b not in ahora) + ".", ""]
+    for b, xs in ahora.items(): L += [f"**{b}**", ""] + [f"- {x['id']} ({x['estado']}): {x['que']}" for x in xs] + [""]
     L += ["", "## Orden de trabajo (lo que falta, en el orden en que se hace)", "", "| Nº | Tarea | Qué | Estado | Depende de | Listo | Bloqueo / espera | Para cerrar |", "|---|---|---|---|---|---|---|---|"]
     L += [f"| {x['orden']} | {x['id']} | {x['que']} | {x['estado']} | {', '.join(x.get('depende', [])) or '—'} | {'**sí**' if x in listas(t)[0] else 'no'} | {x.get('bloqueo', '')} | {'**sí**' if x.get('cierre') else 'después'} |" for x in sorted((y for y in t if y['estado'] != 'hecha'), key=lambda y: y['orden'])]
     L += ["", "## Pasos de bajo nivel de lo abierto", ""]
