@@ -23,7 +23,7 @@ function leerURL() {
   if (estado.artista) estado.desde = p.get("desde") || "";       // la página del artista no tiene fechas
   estado.anio = p.get("anio") || "";
   // N9.88 (A11): tipo, orden y búsqueda de la discografía del artista viven en la dirección
-  estado.discoTipo = TIPOS_DISCO.includes(p.get("dtipo")) ? p.get("dtipo") : "todos";
+  estado.discoTipo = TIPOS_DISCO.includes(p.get("dtipo")) ? p.get("dtipo") : "";
   estado.discoOrden = ["antiguo", "nota", "popular"].includes(p.get("dorden")) ? p.get("dorden") : "nuevo";
   estado.discoQ = p.get("dq") || "";
   estado.periodo = ["mes", "semana"].includes(p.get("periodo")) ? p.get("periodo") : "anio";
@@ -48,7 +48,7 @@ function urlEstado() {
   if (estado.misArtistas) p.set("mis", "1");
   if (estado.artista) {
     p.set("artista", estado.artista);
-    if (estado.discoTipo && estado.discoTipo !== "todos") p.set("dtipo", estado.discoTipo);
+    if (estado.discoTipo) p.set("dtipo", estado.discoTipo);
     if (estado.discoOrden && estado.discoOrden !== "nuevo") p.set("dorden", estado.discoOrden);
     if (estado.discoQ) p.set("dq", estado.discoQ);
   }
@@ -138,7 +138,7 @@ function sugerir(texto) {
     .sort((a, b) => primero(a.titulo) - primero(b.titulo) || b.puntos - a.puntos).slice(0, 8 - arts.length);
   if (!arts.length && !discos.length) {          // nada lo contiene: lo más parecido (erratas)
     if (hayCoincidencia(texto)) { cerrarSugerencias(); return; }          // «price margo», un sello: la lista ya lo encuentra
-    if (!COMPLETO && !FALLO_COMPLETO) {          // las erratas se buscan entre todos los discos: solo entonces se bajan los años
+    if (!COMPLETO && !FALLOS.size) {          // las erratas se buscan entre todos los discos: solo entonces se bajan los años
       cerrarSugerencias(); if (q.length >= 4 && claveBuscar(texto)) cargarCompleto().then(() => { if ($("#q").value === texto) sugerir(texto); }); return; }
     const p = q.length >= 4 ? parecidosA(texto, 6) : [];
     for (const x of p) if (x.d) discos.push(x.d); else arts.push([x.a, DATOS.discos.filter(d => norm(d.artista) === norm(x.a)).length]);
@@ -266,7 +266,26 @@ function pintarActivos() {
 // La portada usa el índice de inicio (data/inicio.json). Los demás discos están en un archivo por año
 // (data/anio/AAAA.json) y se piden solo los años que necesita lo que se ve: así cargar otro año no hace la web
 // más pesada para quien solo mira lo reciente.
-let COMPLETO = false, FALLO_COMPLETO = false;
+let COMPLETO = false;
+// N9.533: lo que no se ha podido bajar («2019», «inicio», «resto», «buscar», «mejores-2019»). Antes un solo fallo dejaba de pedir años toda la visita y las listas salían cortas sin decirlo.
+// Un fallo cuenta como «ya mirado» (se pinta lo que hay, sin reintentar sin fin) y, si afecta a lo que se ve, sale el aviso con «Reintentar» (09-novedades-artistas.js)
+const FALLOS = new Set();
+function anotarFallo(k) { FALLOS.add(k); if (VISTAS.actual) VISTAS.actual.ok = false; setTimeout(avisarFallo, 0); }
+const htmlFallo = (dato = "data-reintentar-carga") => `<div class="estado vacio-caja" data-seccion="fallo-carga"><p>${t("aviso.fallo")}</p><button class="chip" ${dato}>${t("estado.reintentar")}</button></div>`;
+function faltaPorFallo() {
+  if (!FALLOS.size || estado.artista || (estado.generos && DATOS.cuentas)) return false;      // (el artista tiene su propio aviso)
+  if (estado.orden === "mejor" && FALLOS.has("mejores-" + estado.anio)) return true;
+  if (COMPLETO) return false;
+  if (!sobraInicio() && (FALLOS.has("inicio") || (FALLOS.has("resto") && pideResto()))) return true;
+  if (bastaBuscar() || bastaTop() || bastaMias()) return false;
+  return aniosNecesarios().some(a => FALLOS.has(a) && !anioTraido(a));
+}
+function reintentarCarga() {
+  if (FALLOS.has("resto") && !COMPLETO) { RESTO_PENDIENTE = true; RESTO_PROMESA = null; }
+  if (FALLOS.has("inicio") && !COMPLETO) { INICIO_PENDIENTE = true; INICIO_PROMESA = null; }
+  FALLOS.clear(); TOP_FALLA.clear(); GENERO_FALLA = MES_FALLA = MIAS_FALLA = false;
+  avisarFallo(); actualizar();
+}
 const ANIOS = new Map();                 // año → promesa de su archivo (o true si ya está)
 function normalizar(ds) {          // índice ligero (U6): portadas abreviadas y valores por defecto omitidos
   for (const d of ds) {
@@ -296,7 +315,7 @@ function leerAnio(a, alLlegar) {
   });
 }
 function cargarAnios(anios) {
-  const faltan = anios.filter(a => !anioCargado(a));
+  const faltan = anios.filter(a => !anioCargado(a) && !FALLOS.has(a));
   for (const a of faltan) if (!ANIOS.has(a)) ANIOS.set(a, leerAnio(a, ds => {
       normalizar(ds.filter(d => !POR_ID[d.id]));
       for (const d of ds) sumarDisco(d);   // se conservan los ya cargados
@@ -304,19 +323,19 @@ function cargarAnios(anios) {
       ANIOS.set(a, true);
       COMPLETO = todosLosAnios().every(anioCargado);
       if (COMPLETO) INICIO_PENDIENTE = RESTO_PENDIENTE = false;          // los años ya traen todos los discos del índice de inicio
-    }).catch(() => { ANIOS.delete(a); FALLO_COMPLETO = true; }));         // sin él, se sigue con lo que hay
+    }).catch(() => { ANIOS.delete(a); anotarFallo(a); }));         // sin él, se sigue con lo que hay
   return Promise.all(faltan.map(a => ANIOS.get(a)));
 }
 // N9.482: «Lo mejor» de un año sin más filtros que la familia son 100 discos ya elegidos (data/top/<año>-<familia>.json, ~10 KB): no hace falta el año entero.
 // Por mes, por semana, uno por artista, con otros filtros o con el panel abierto (cuenta todo el año) se pide el año, como siempre.
-const TOP_LISTO = new Set(); let TOP_FALLA = false;
+const TOP_LISTO = new Set(); const TOP_FALLA = new Set();
 const claveTop = () => estado.anio + "-" + estado.familia;
-const bastaTop = () => estado.orden === "mejor" && !!DATOS.top_por_anio && !TOP_FALLA && DATOS.mejores?.[estado.anio]?.tipo === "discos" && estado.periodo === "anio" && !estado.unoPorArtista
+const bastaTop = () => estado.orden === "mejor" && !!DATOS.top_por_anio && !TOP_FALLA.has(claveTop()) && DATOS.mejores?.[estado.anio]?.tipo === "discos" && estado.periodo === "anio" && !estado.unoPorArtista
   && !estado.artista && !estado.q && !estado.sello && !estado.milista && !estado.notaMin && !estado.conResenas && !estado.misArtistas && !estado.pais && !estado.medio && !estado.subs.size
   && !estado.destacados && $("#panel").hidden;
 function cargarTop(k) {
   return fetch(`data/top/${k}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(ds => { mezclarDiscos(ds, true); TOP_LISTO.add(k); }).catch(() => { TOP_FALLA = true; });      // sin él, el camino de siempre
+    .then(ds => { mezclarDiscos(ds, true); TOP_LISTO.add(k); }).catch(() => { TOP_FALLA.add(k); });      // sin él, el camino de siempre
 }
 // N9.102-4.9: buscar pide data/buscar/<clave>.json (los discos con una palabra que empieza así; scraper/web/buscar.py) en vez de los años enteros (1,5 MB).
 const BUSCAR = new Map();                    // clave → promesa de su fichero (o true si ya está)
@@ -335,13 +354,13 @@ function cargarBuscar(q) {
   if (COMPLETO || BUSCAR.get(k) === true) return Promise.resolve();
   if (!k) return cargarCompleto();
   if (!BUSCAR.has(k)) BUSCAR.set(k, fetch(`data/buscar/${k}.json`).then(r => { if (r.status === 404) return []; if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(ds => { mezclarDiscos(ds, true); BUSCAR.set(k, true); }).catch(() => { BUSCAR.delete(k); return cargarCompleto(); }));      // sin él, el camino de siempre
+    .then(ds => { mezclarDiscos(ds, true); BUSCAR.set(k, true); }).catch(() => { BUSCAR.delete(k); anotarFallo("buscar"); return cargarCompleto(); }));      // sin él, el camino de siempre
   return BUSCAR.get(k);
 }
 const largoBuscado = q => Math.max(0, ...norm(q).split(/\s+/).map(p => p.length));
 const hayCoincidencia = q => { const ps = norm(q).split(/\s+/).filter(Boolean); return DATOS.discos.some(d => casaPalabras(d, ps)); };
 // ¿basta el trozo? No, si ya está y nada casa: para proponer lo más parecido (erratas) hacen falta todos los discos
-const bastaBuscar = () => !!estado.q && !COMPLETO && !estado.artista && !estado.generos && !estado.sello && !estado.milista && !!claveBuscar(estado.q)
+const bastaBuscar = () => !!estado.q && !COMPLETO && !FALLOS.has("buscar") && !estado.artista && !estado.generos && !estado.sello && !estado.milista && !!claveBuscar(estado.q)
   && (BUSCAR.get(claveBuscar(estado.q)) !== true || largoBuscado(estado.q) < (DATOS.buscar.letras) || hayCoincidencia(estado.q));
 // N9.488: un género (subgéneros elegidos o familia) pide sus propios ficheros por año (data/genero/<clave>-<año>.json; scraper/web/generos.py), no los años enteros
 const GENERO = new Map(); let GENERO_FALLA = false;                    // «clave-año» → promesa de su fichero (o true si ya está)
@@ -354,7 +373,8 @@ function clavesGenero() {          // de qué ficheros salen los discos de lo qu
   return estado.familia !== "todas" ? ["f-" + estado.familia] : [];
 }
 const generoListo = (k, a) => !DATOS.cuentas[k]?.[a] || GENERO.get(`${k}-${a}`) === true;
-function anioListo(a) { if (anioCargado(a)) return true; if (porMeses() && Object.keys(DATOS.meses).every(m => m.slice(0, 4) !== a || mesListo(m))) return true; const ks = clavesGenero(); return ks.length > 0 && ks.every(k => generoListo(k, a)); }
+const anioListo = a => FALLOS.has(a) || anioTraido(a);
+function anioTraido(a) { if (anioCargado(a)) return true; if (porMeses() && Object.keys(DATOS.meses).every(m => m.slice(0, 4) !== a || mesListo(m))) return true; const ks = clavesGenero(); return ks.length > 0 && ks.every(k => generoListo(k, a)); }
 function cargarGenero(anios) {
   return Promise.all(clavesGenero().flatMap(k => anios.filter(a => !generoListo(k, a)).map(a => {
     const c = `${k}-${a}`;
@@ -410,7 +430,7 @@ function cargarResto() {
   if (!RESTO_PENDIENTE) return Promise.resolve();
   RESTO_PROMESA ??= fetch("data/inicio_resto.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(x => { mezclarDiscos(x.discos, true); RESTO_PENDIENTE = false; })
-    .catch(() => { RESTO_PENDIENTE = false; FALLO_COMPLETO = true; });         // sin él, se sigue con lo que hay
+    .catch(() => { RESTO_PENDIENTE = false; anotarFallo("resto"); });         // sin él, se sigue con lo que hay
   return RESTO_PROMESA;
 }
 // ¿lo que se abre necesita el resto de la ventana de inicio? La portada y las listas que ya caen dentro de la primera parte, no (el resto llega después y en silencio)
@@ -436,7 +456,7 @@ function ponerGuardados() {
 // con los datos de verdad: se renueva la copia de cada guardado y se quitan las provisionales que ya no existen en la web (salen como «perdidos»)
 function renovarGuardados() {
   let cambia = false;
-  if (COMPLETO && !FALLO_COMPLETO) for (const d of PROVISIONAL) { delete POR_ID[d.id]; const i = DATOS.discos.indexOf(d); if (i >= 0) DATOS.discos.splice(i, 1); PROVISIONAL.delete(d); }
+  if (COMPLETO) for (const d of PROVISIONAL) { delete POR_ID[d.id]; const i = DATOS.discos.indexOf(d); if (i >= 0) DATOS.discos.splice(i, 1); PROVISIONAL.delete(d); }
   for (const [id, x] of Object.entries(MI_LISTA)) { if (faltaDisco(id)) continue;
     const n = copiaMinima(POR_ID[id]); if (JSON.stringify(n) !== JSON.stringify(x.d)) { x.d = n; cambia = true; } }
   if (cambia) local.set("milista", MI_LISTA);
@@ -454,7 +474,7 @@ function cargarInicio() {
   if (!INICIO_PENDIENTE) return cargarResto();
   INICIO_PROMESA ??= fetch("data/inicio.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(x => { mezclarDiscos(x.discos); INICIO_PENDIENTE = false; })
-    .catch(() => { INICIO_PENDIENTE = false; FALLO_COMPLETO = true; })         // sin él, se sigue con lo que hay
+    .catch(() => { INICIO_PENDIENTE = false; anotarFallo("inicio"); })         // sin él, se sigue con lo que hay
     .then(cargarResto);
   return INICIO_PROMESA;
 }
@@ -469,7 +489,7 @@ function necesitaCompleto() {
   if (bastaTop()) return !anioCargado(String(estado.anio)) && !TOP_LISTO.has(claveTop());
   if (bastaMias()) return !miasListas() || Object.keys(MI_LISTA).some(faltaDisco);
   if (RESTO_PENDIENTE && !sobraInicio() && pideResto()) return true;
-  return !COMPLETO && !FALLO_COMPLETO && aniosNecesarios().some(a => !anioListo(a));
+  return !COMPLETO && aniosNecesarios().some(a => !anioListo(a));
 }
 
 // N9.124: lista por meses (de lo más reciente a lo más antiguo) que se puede pintar ya sin esperar a los años viejos. Lo cargado es completo desde `cobertura`

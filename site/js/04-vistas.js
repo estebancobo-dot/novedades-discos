@@ -5,7 +5,7 @@
 // X14: «Esta semana» solo si de verdad es la semana de hoy (con el reloj del móvil, no con la fecha de los datos:
 // los datos se recogen los sábados y el viernes siguiente esa semana ya es «la pasada»).
 function tituloSemana(k) {
-  const hoyReal = new Date().toISOString().slice(0, 10), estaSemana = lunes(hoyReal);
+  const hoyReal = fechaMovil(), estaSemana = lunes(hoyReal);
   const pasada = comoFecha(estaSemana); pasada.setUTCDate(pasada.getUTCDate() - 7);
   return k === estaSemana ? t("inicio.esta_semana") : k === pasada.toISOString().slice(0, 10) ? t("inicio.semana_pasada")
     : t("inicio.semana_del", { fecha: fechaLarga(k) });
@@ -249,8 +249,9 @@ async function mostrarListasAnuales(anio) {
   sec.querySelectorAll("[data-anio-listas]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.anioListas === String(anio))));
   $(".lista-titulo", sec).textContent = t("listas.titulo", { anio: String(anio) }); $(".lista-n", sec).textContent = n;
   sec.dataset.anioMostrado = anio;
-  const ls = await fetch(`data/listas/${anio}.json`).then(r => r.ok ? r.json() : []).catch(() => []);
+  const ls = await fetch(`data/listas/${anio}.json`).then(r => r.ok ? r.json() : r.status === 404 ? [] : null).catch(() => null);
   if (sec.dataset.anioMostrado !== String(anio)) return;       // se pulsó otro año mientras llegaba este
+  if (!ls) { caja.innerHTML = htmlFallo("data-listas-otra-vez"); $("button", caja).onclick = () => mostrarListasAnuales(anio); return; }
   // N9.557: con portada donde la tenemos; se ponen al desplegar cada lista (158 listas con unos 20 discos: pintarlas todas de golpe serían miles de elementos)
   const conFotos = ls.some(l => l.d.some(d => d[3]));
   caja.innerHTML = ls.map(l => `<details class="lista-anual${conFotos ? " con-fotos" : ""}"><summary>${logoMedio(l.n)}<b>${esc(l.n)}</b> <span>${t("discos.n", { n: l.d.length })}</span></summary>
@@ -273,8 +274,11 @@ function pintarMejores(lista, main) {
   if (info.tipo === "discos") { pintarRanking(lista, main); return; }
   if (info.tipo === "listas" && !info.lista) {
     main.innerHTML = `<p class="estado">${t("estado.cargando")}</p>`; VISTAS.espera = true;
-    fetch(`data/mejores/${estado.anio}.json`).then(r => r.ok ? r.json() : []).catch(() => [])
-      .then(l => { info.lista = l; if (estado.orden === "mejor") pintar(); });
+    if (FALLOS.has("mejores-" + estado.anio)) { main.innerHTML = `<div class="periodos">${selectorAnio()}</div>${htmlFallo()}`; return; }
+    const anio = estado.anio;
+    fetch(`data/mejores/${anio}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(l => { info.lista = l; }).catch(() => anotarFallo("mejores-" + anio))      // N9.533: un fallo no es una lista vacía
+      .then(() => { if (estado.orden === "mejor" && estado.anio === anio) pintar(); });
     return;
   }
   const filas = (info.lista || []).filter(e => estado.familia === "todas" || (e.familias || []).includes(estado.familia))

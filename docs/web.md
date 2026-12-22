@@ -72,7 +72,8 @@ falla al 90 %. Cloudflare Pages gratis no vale: 20.000 ficheros como máximo y h
 - El Lighthouse simulado dice 3,0-4,1 s donde lo observado es 0,3-0,6 s: no perseguir esa cifra.
 - Un artista cuyo nombre no tiene letras latinas entraba en bucle; se guarda `null` para no volver a pedirlo.
 - La versión del cascarón va en `?v=<hash>`: cambiar un fichero sin regenerar deja la caché vieja.
-- `HOY` es la fecha de los datos, no la del reloj (N9.118).
+- `HOY` es el día del móvil (N9.118); la fecha de los datos es `FECHA_DATOS`. Con más de 90 días de diferencia manda la de los datos (reloj mal puesto). En `web.mjs` el reloj se pone en el día de los datos.
+- Un fichero que no baja se apunta en `FALLOS` (N9.533): cuenta como ya mirado, se avisa si afecta a lo que se ve y «Reintentar» lo borra. No guardar nunca una lista vacía por un fallo.
 
 ### Lo que se probó sobre fluidez y carga, con cifras
 | Qué | Resultado | Decisión |
@@ -166,6 +167,8 @@ todo. Foto de artista: todo el ancho en AllMusic y RYM, círculo de 170-208 en l
 **Sin foto:** «Lo mejor» y las listas de 2019 a 2024 se quedan con texto (22-dic: el usuario no quiere más años); en las de 2025 y 2026, los discos que no están en la web. Cover Art Archive tardó 4,3 s por foto (N9.503).
 **Publicado el 22-dic, antes → después** (Pixel 9a emulado, una medida; ms hasta ver todas las fotos de la pantalla): portada 2.312 → 804, género 2.738 → 1.357, familia 2.620 → 1.205, año 1.504 → 1.029, Lo mejor 1.132 → 929,
 calendario 1.774 → 1.260, buscar 1.336 → 822, artista 1.244 → 980, Mi música 774 → 587, sello 1.601 → 1.136, ficha 1.368 → 298. Géneros no tenía fotos: 1.020. Quedan lentas la portada de los discos que no son nuestros (más de 5 s) y el final de la ficha (2,2 s).
+**Segunda publicación del 22-dic** (tres medidas, la del medio): portada 493, género 1.268, año 893, Lo mejor 941, calendario 1.554, buscar 1.384, Mi música 816, sello 1.812, ficha 301, final de la ficha 2.158. Una medida suelta varía
+hasta 600 ms por la red: buscar, calendario y sello parecían peores y, con los mismos datos en local, el código de antes y el de ahora tardan igual.
 **Móvil del usuario, medida principal:** Pixel 9a (412 × 923 px, densidad 2,625), Chrome o Brave, 5G o WiFi. La red de 1,6 Mbit/s queda como caso peor.
 **No accesibles con navegador automático (22-dic), no insistir:** Bandcamp, Discogs y Tidal; Qobuz lo prohíbe en `robots.txt`.
 
@@ -222,6 +225,8 @@ nuestro. Vive en la caché de GitHub, no en la rama `datos`. Si falta o está co
 
 ### Decisiones que hay que respetar
 
+- Mientras llega su fichero se guarda el sitio de la foto y de la discografía, sin discos (N9.508): si se pintan los conocidos, luego cambian de sitio. Quien no tiene foto (19 %) pierde ese hueco al llegar.
+- La discografía se abre en «Álbumes» o en el primer tipo que haya (N9.529). Los discos nuestros de otro tipo salen siempre, detrás de ella.
 - Si dos artistas se llaman igual **no se adivina**: salen por separado o no se une.
 - Sin singles en la discografía (decisión del usuario, mensaje 246; `tipos_discografia` en `data/config.yaml`).
 - Un 503 no se apunta como fallo del artista; un 404 sí. Ante un bloqueo se para y se avisa.
@@ -234,7 +239,7 @@ nuestro. Vive en la caché de GitHub, no en la rama `datos`. Si falta o está co
 - **Contar 100 filas no dice si está cortada**: los singles se quitan después. Un artista con 183 fichas se queda en 87 y no se nota.
   Lo fiable es `rg_total` y `rg_leidos`; si no hay `rg_total`, se leyó con el método viejo.
 - La copia no dice si un disco es oficial o pirata, ni si tiene portada (`data/volcados.yaml`). MusicBrainz sí marca directo o recopilatorio.
-- Lo que falla en la web con guiones raros no viene de los datos: `clave_nombre` los iguala bien y el `norm` de la web no.
+- Guiones y apóstrofos tipográficos: los igualan `norm` (web) y `norma` (`scraper/web/buscar.py`), que deben dar lo mismo (`tests/vectores_web.json`, N9.534).
 - Una recarga grande pone la misma fecha a miles de fichas y salta un aviso de caducidad concentrada. Con la copia no importa.
 
 ### Probado o estudiado y descartado

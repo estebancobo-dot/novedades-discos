@@ -51,7 +51,11 @@ cambios:
   - {tarea: N9.88, ver: "Artista: «En Cara A» y discografía sin discos repetidos (A7)", archivo: app.js, marca: "artista.n_cara_a"}
   - {tarea: N9.88, ver: "Artista: enlace a MusicBrainz junto a «Compartir» (A10)", archivo: app.js, marca: "ab(\"musicbrainz\""}
   - {tarea: N9.88, ver: "Artista: la dirección guarda tipo, orden y búsqueda de la discografía (A11)", archivo: app.js, marca: "dtipo"}
-  - {tarea: N9.88, ver: "Artista con 100 discos: aviso del tope de MusicBrainz (A12)", archivo: app.js, marca: "d-tope"}
+  - {tarea: N9.529, ver: "La discografía del artista se abre en «Álbumes», con «Otros» y sin el aviso de los 100 primeros", archivo: app.js, marca: "tipoDefecto"}
+  - {tarea: N9.508, ver: "Artista: mientras llega su fichero se guarda el sitio de la foto y de los discos", archivo: app.js, marca: "esperaDiscos"}
+  - {tarea: N9.533, ver: "Una descarga que falla se avisa con «Reintentar»", archivo: app.js, marca: "reintentarCarga"}
+  - {tarea: N9.118, ver: "«Hoy» es el día del móvil, no el de los datos", archivo: app.js, marca: "hoyWeb"}
+  - {tarea: N9.100, ver: "La ficha enseña los créditos del disco", archivo: app.js, marca: "htmlCreditos"}
   - {tarea: N9.88, ver: "Escritorio: página del artista a 1040 px con cabecera en dos columnas (A13)", archivo: styles.css, marca: "pagina-artista"}
   - {tarea: N9.88, ver: "Un solo aviso para lectores de pantalla en lugar de todo main (A16)", archivo: index.html, marca: "id=\"vivo\""}
   - {tarea: N9.94, ver: "Recarga: la previa de la página se ve con sus portadas desde el primer momento (no discos grises con el icono de imagen rota)", archivo: index.html, marca: "l.as=\"fetch\";l.crossOrigin"}

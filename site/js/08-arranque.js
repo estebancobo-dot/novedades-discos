@@ -137,6 +137,7 @@ function eventos() {
     const q = e.target.closest("[data-buscar]"); if (q) { nuevoPaso(); Object.assign(estado, sinFiltros(), { q: q.dataset.buscar, orden: "fecha", desde: "", hasta: "" }); actualizar(); window.scrollTo({ top: 0 }); }
   });
   $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { estado.anio = e.target.value; actualizar(); } });
+  document.addEventListener("click", e => { if (e.target.closest("[data-reintentar-carga]")) reintentarCarga(); });      // N9.533: en el aviso fijo o dentro de una pantalla vacía
   $("#contenido").addEventListener("click", e => {       // N9.4: salida del estado vacío
     const b = e.target.closest("[data-vacio-salida]"); if (!b) return;
     if (b.dataset.vacioSalida === "novedades") irSeccion("novedades"); else $("#limpiar").click();
@@ -211,7 +212,8 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
   .then(([datos]) => {
     DATOS = datos;
     SIN_VARIANTES = !datos.variantes_propias;     // N9.466b: sin variantes de 200 px en disco no se piden (cada una era un 404 + reintento)
-    HOY = datos.actualizado;
+    FECHA_DATOS = datos.actualizado; HOY = hoyWeb(FECHA_DATOS);
+    SIGUIENDO = Object.fromEntries(Object.values(SIGUIENDO).map(a => [norm(a), a]));      // N9.534: las claves guardadas antes de igualar guiones y apóstrofos
     FAMA_CORTES = datos.fama_cortes || [];
     COMPLETO = !datos.desde_inicio || !datos.anios;            // sin índice de inicio por años: ya está todo
     RESTO_PENDIENTE = !COMPLETO && !!datos.desde_primera;      // N9.102-4.9

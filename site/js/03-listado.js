@@ -175,7 +175,7 @@ let TURNO_PINTADO = 0;
 // N9.484: la nota ponderada por el número de reseñas (como AOTY), igual en la portada y en «Mejor valorados»: antes allí salían primero los discos con una sola reseña de 10
 const ponderada = d => { const { media = 7, peso = 2 } = DATOS.ponderacion || {}; return (d.nota * d.n_notas + media * peso) / (d.n_notas + peso); };
 // N9.484: lo guardado que ya no está en el catálogo no desaparece sin decir nada: se enseña con la copia mínima que se guardó
-const guardadosPerdidos = () => COMPLETO && !FALLO_COMPLETO ? Object.entries(MI_LISTA).filter(([id]) => !POR_ID[id]) : [];
+const guardadosPerdidos = () => COMPLETO ? Object.entries(MI_LISTA).filter(([id]) => !POR_ID[id]) : [];
 // N5.1: pantalla de géneros: cada subgénero de nuestra clasificación con su número real de discos; al tocarlo, esos discos
 function pintarGeneros() {
   const cuenta = cuentasGenero() || {}, total = DATOS.cuentas ? DATOS.total : DATOS.discos.length;      // N9.488: el recuento ya viene hecho; no hace falta bajar los discos
@@ -207,10 +207,12 @@ function pintarGeneros() {
 
 function pintar() {
   const k = claveVista(), f = familiaVista();
-  if (restaurarVista(k)) { TURNO_PINTADO++; if (FOCO_SECCION) focoEncabezado(); return; }
+  if (restaurarVista(k)) { TURNO_PINTADO++; avisarFallo(); if (FOCO_SECCION) focoEncabezado(); return; }
   VISTAS.pendiente = k; VISTAS.familia = f; VISTAS.espera = false; VISTAS.parcial = false;
   pintarVista(); colocarBotonesVista($("#contenido")); VISTAS.yPrevio = null; if (FOCO_SECCION) focoEncabezado();      // N9.471 (D4)
+  if (faltaPorFallo()) VISTAS.espera = true;      // a medias: no se guarda para volver a ella
   VISTAS.actual = { k, f, ver: VISTAS.ver, ok: !VISTAS.espera && !VISTAS.parcial, tandas: estado.tandas, dep: depVista(), seq: VISTAS.seq };
+  avisarFallo();
 }
 function pintarVista() {
   TURNO_PINTADO++;
@@ -224,11 +226,9 @@ function pintarVista() {
   const cuantos = totalPerezoso() ?? lista.length;      // N9.488: con la lista a medias se dice el total de verdad, no lo cargado
   if ($("#sugerencias").hidden) anunciar(t("discos.n", { n: cuantos }));      // N9.471 (D5): con las sugerencias abiertas se anuncian ellas, no el recuento de la lista de detrás
   const info = estado.orden === "mejor" ? DATOS.mejores?.[estado.anio] : null;
-  if (!lista.length && estado.artista && !COMPLETO && !ARTISTA_PROBADO.has(claveArtista(estado.artista))) {      // N9.494: aún no hay ningún disco suyo cargado: su nombre y un hueco mientras llega
-    main.innerHTML = `<section class="artista-cab" data-seccion="artista"><div class="a-izq"><h1 class="a-nombre" tabindex="-1"${LE()}>${esc(estado.artista)}</h1>
-      <p class="a-origen a-cargando" aria-busy="true"><span class="sr">${t("artista.cargando_ficha")}</span></p></div></section>`;
-    VISTAS.espera = true; pintarMeses(); if (FOCO_NOMBRE) { FOCO_NOMBRE = false; $(".a-nombre", main).focus({ preventScroll: true }); }
-    return;
+  const claveA = estado.artista && claveArtista(estado.artista);
+  if (!lista.length && claveA && ((!COMPLETO && !ARTISTA_PROBADO.has(claveA)) || ARTISTAS.get(claveA) === null)) {      // N9.494: aún no hay ningún disco suyo: su nombre y el sitio de lo demás; si su fichero falló, el aviso con «Reintentar»
+    pintarArtista(lista, main); return;
   }
   if (!lista.length && estado.artista) {        // N9.88 (A3): un artista que no existe no es «filtros sin resultados»
     main.innerHTML = `<div class="estado vacio-caja" data-seccion="artista-no-encontrado"><h1 class="a-nombre" tabindex="-1">${esc(estado.artista)}</h1>
@@ -245,6 +245,7 @@ function pintarVista() {
     const salida = estado.milista && !Object.keys(MI_LISTA).length
       ? `<button class="chip vacio-salida" data-vacio-salida="novedades">${t("estado.ver_novedades")}</button>`
       : `<button class="chip vacio-salida" data-vacio-salida="limpiar">${t("filtros.quitar_todo")}</button>`;
+    if (faltaPorFallo()) { main.innerHTML = htmlFallo(); pintarMeses(); return; }      // N9.533: «no hay discos» sería mentira: no se han podido bajar
     main.innerHTML = `<div class="estado vacio-caja"><p>${estado.milista && !Object.keys(MI_LISTA).length ? t("estado.lista_vacia") : estado.q ? t("estado.nada_para", { q: estado.q }) : t("estado.sin_resultados")}</p>`
       + (estado.q && !estado.milista ? `<p class="vacio-nota">${t("busqueda.todos_los_anios")}</p>` : "") + salida + `</div>`
       + (parecidos.length ? `<section class="bloque" data-seccion="quisiste"><h2><span>${t("busqueda.quisiste")}</span></h2><ul class="quisiste">${parecidos.map(x =>

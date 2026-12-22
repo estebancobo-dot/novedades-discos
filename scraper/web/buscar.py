@@ -16,8 +16,9 @@ PALABRA = re.compile(r"[^\W_]+")
 
 
 def norma(texto: str | None) -> str:
-    """Igual que `norm` de site/js/01-base.js: sin tildes y en minúsculas."""
-    return re.sub("[\u0300-\u036f]", "", unicodedata.normalize("NFD", texto or "")).lower()
+    """Igual que `norm` de site/js/01-base.js: sin tildes, en minúsculas y con los guiones y apóstrofos del teclado (N9.534)."""
+    s = re.sub("[\u0300-\u036f]", "", unicodedata.normalize("NFD", texto or ""))
+    return re.sub("[\u2019`]", "'", re.sub("[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]", "-", s)).lower()
 
 
 def claves(disco: dict, letras: int) -> set[str]:

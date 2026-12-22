@@ -16,7 +16,7 @@ function visitaAnterior() {
     previa = local.get(AVISOS.clave, null);                // fecha de datos de la última visita de otra sesión
     try { sessionStorage.setItem("nd:visita_previa", previa || ""); } catch (e) { /* ok */ }
   } else previa = previa || null;
-  try { localStorage.setItem("nd:" + AVISOS.clave, JSON.stringify(HOY)); } catch (e) { /* modo privado */ }   // directo: local.set invalidaría las vistas guardadas
+  try { localStorage.setItem("nd:" + AVISOS.clave, JSON.stringify(FECHA_DATOS)); } catch (e) { /* modo privado */ }   // directo: local.set invalidaría las vistas guardadas
   return previa;
 }
 
@@ -40,8 +40,8 @@ const fechaAvisoLarga = iso => comoFecha(iso).toLocaleDateString(LANG, { day: "n
 
 function avisoDatosAntiguos() {
   const n = Number(DATOS.aviso_datos_dias);
-  if (!(n > 0) || !HOY) return null;
-  const edad = Math.floor((Date.now() - comoFecha(HOY).getTime()) / 864e5);
+  if (!(n > 0) || !FECHA_DATOS) return null;
+  const edad = Math.floor((Date.now() - comoFecha(FECHA_DATOS).getTime()) / 864e5);
   return edad > n ? edad : null;
 }
 
@@ -55,8 +55,12 @@ function pintarAvisos() {
     p.querySelector(".aviso-cerrar").onclick = () => cerrar(k);
     c.appendChild(p); return p;
   };
+  if (AVISOS.fallo && AVISOS.falloCerrado !== FALLOS.size) {      // N9.533
+    const p = fila("fallo", `<span>${esc(t("aviso.fallo"))}</span>`, ` <button type="button" data-reintentar-carga>${esc(t("estado.reintentar"))}</button>`);
+    p.querySelector(".aviso-cerrar").onclick = () => { AVISOS.falloCerrado = FALLOS.size; pintarAvisos(); };
+  }
   if (!hecho("datos") && avisoDatosAntiguos() !== null)
-    fila("datos", `<span>${esc(t("aviso.datos", { fecha: fechaAvisoLarga(HOY) }))}</span>`);
+    fila("datos", `<span>${esc(t("aviso.datos", { fecha: fechaAvisoLarga(FECHA_DATOS) }))}</span>`);
   if (!hecho("nuevos") && AVISOS.nuevos?.length) {
     const p = fila("nuevos", `<span>${esc(t("aviso.nuevos_artistas", { n: AVISOS.nuevos.length, fecha: fechaAvisoLarga(AVISOS.desde) }))}</span>`,
       ` <button type="button" class="aviso-ver">${esc(t("aviso.ver"))}</button>`);
@@ -67,6 +71,11 @@ function pintarAvisos() {
     };
   }
   c.hidden = !c.childElementCount;
+}
+
+function avisarFallo() {      // solo se repinta si cambia: la capa es un aviso para lectores de pantalla
+  const f = faltaPorFallo() && !$("#contenido [data-seccion=fallo-carga]"); if (!FALLOS.size) AVISOS.falloCerrado = 0;
+  if (f !== !!AVISOS.fallo) { AVISOS.fallo = f; pintarAvisos(); }
 }
 
 // ---- importar artistas desde texto pegado
