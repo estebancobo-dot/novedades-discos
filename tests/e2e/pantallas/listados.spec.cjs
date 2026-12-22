@@ -49,3 +49,14 @@ test('al bajar y volver a subir solo tapa la fila del buscador', async ({ page, 
     expect((await fila.boundingBox()).height).toBeLessThanOrEqual(64);
   });
 });
+
+test('al llegar los datos, la portada ya escrita en la página no se mueve', async ({ page }) => {
+  let soltar; const espera = new Promise(r => { soltar = r; });
+  await page.route('**/data/inicio.json*', async r => { await espera; await r.fallback(); });
+  await page.goto('./');
+  const primera = async s => page.locator(s).first().evaluate(async t => { await document.fonts.ready; const r = t.getBoundingClientRect(); return { y: r.top, ancho: r.width }; });
+  const antes = await primera('.previa .tarjeta'); soltar();
+  await page.waitForFunction(() => !document.querySelector('.previa') && document.querySelector('#contenido .tarjeta'));
+  const luego = await primera('#contenido .tarjeta');
+  expect(Math.abs(luego.y - antes.y), `de ${antes.y} a ${luego.y}`).toBeLessThanOrEqual(4); expect(luego.ancho).toBeCloseTo(antes.ancho, 0);
+});

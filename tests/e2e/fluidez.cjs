@@ -22,7 +22,8 @@ const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 // perfil de red de las portadas (4G de Lighthouse): 9 Mbit/s y 100 ms de ida y vuelta
 const BW = 9e6 / 8, RTT = 100;
 // peso medido de una portada de Deezer (KB) según el ancho y el formato (docs/web.md, N9.91 §3.4)
-const KB = { jpg: { 120: 8, 250: 24, 350: 39, 500: 68, 600: 90, 1000: 188 }, webp: { 120: 5, 250: 14, 350: 22, 500: 37, 600: 50, 1000: 100 } };
+const KB = { jpg: { 120: 8, 250: 24, 350: 39, 500: 68, 600: 90, 1000: 188 }, webp: { 120: 5, 250: 14, 350: 22, 500: 37, 600: 50, 1000: 100 },
+  avif: { 250: 16, 400: 16, 800: 43 } };      // nuestras copias por año (N9.503): media de las 7.620 de 2025, medida el 22-dic
 // PNG mínimo (8×8 gris, construido aquí con zlib): vale para «pintada» (naturalWidth > 0) sin cargar de verdad la imagen
 const PNG = (() => {
   const trozo = (tipo, datos) => { const t = Buffer.concat([Buffer.from(tipo), datos]), l = Buffer.alloc(4), c = Buffer.alloc(4); l.writeUInt32BE(datos.length); c.writeUInt32BE(zlib.crc32(t) >>> 0); return Buffer.concat([l, t, c]); };
@@ -126,7 +127,7 @@ function analizar(frames) {
     if (!REAL) await ctx.route(u => !/^https?:\/\/(localhost|127\.0\.0\.1)/.test(u.href) && !URL_EXTERNA?.startsWith(u.origin), async r => {
       const rq = r.request();
       if (rq.resourceType() !== 'image') return r.abort().catch(() => {});
-      const u = rq.url(), ext = /\.webp/.test(u) ? 'webp' : 'jpg', w = +((u.match(/\/(\d+)x\1/) || u.match(/front-(\d+)/) || [])[1]) || 250;
+      const u = rq.url(), ext = (u.match(/\.(webp|avif)/) || [])[1] || 'jpg', w = +((u.match(/\/(\d+)x\1/) || u.match(/front-(\d+)/) || u.match(/-(\d+)\.avif/) || [])[1]) || 250;
       const kb = (KB[ext][w] || KB[ext][250]); cov.n++; cov.kb += kb; cov.lista.push(u.slice(-40)); pesada(kb, u); if (!URL_EXTERNA && !hostOk(u)) cov.hostsMalos.add(new URL(u).hostname);
       const ahora = Date.now(), fin = Math.max(ahora + RTT, pipe.libre) + kb * 1024 / BW * 1000; pipe.libre = fin;
       await new Promise(x => setTimeout(x, fin - ahora));

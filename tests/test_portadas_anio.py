@@ -97,7 +97,7 @@ def test_la_web_usa_la_copia_del_anio_y_si_no_esta_sigue_como_antes(tmp_path, mo
     assert "dzcdn" in web._portadas(caa(B), dz)[0]
     corta = web.compactar_portada(f"{base}-400.avif")
     assert corta == f"pa:2025/{A}" and web.expandir_portada(corta) == f"{base}-400.avif"
-    assert web.srcset_portada(f"{base}-400.avif") == f"{base}-400.avif 400w, {base}-800.avif 800w"
+    assert web.srcset_portada(f"{base}-400.avif") == f"{base}-400.avif 500w, {base}-800.avif 800w"
     assert web.tono(corta) == web.tono(f"{base}-400.avif") == "aabbcc" and wp.es_nuestra(f"{base}-400.avif")
     assert web.portada_permitida(f"{base}-400.avif", web.hosts_imagen())
     assert comun._absoluta(f"{base}-800.avif") == f"https://coverartarchive.org/release-group/{A}/front-500"      # WhatsApp y RSS no abren AVIF
@@ -105,3 +105,13 @@ def test_la_web_usa_la_copia_del_anio_y_si_no_esta_sigue_como_antes(tmp_path, mo
 
 def test_la_direccion_es_la_misma_en_la_web():
     assert f'PORTADAS_ANIO = "{PC["base"]}"' in codigo_web()
+
+
+def test_la_direccion_de_muchas_portadas_lee_la_configuracion_una_vez(monkeypatch):
+    """22-dic: con 9.342 portadas propias se leía `config.yaml` una vez por portada y rehacer la portada de la web tardaba minutos."""
+    from scraper.web import portadas
+    veces, leer = [], portadas.cargar_yaml
+    monkeypatch.setattr(portadas, "cargar_yaml", lambda r: veces.append(r) or leer(r))
+    monkeypatch.setattr(portadas, "_LISTAS", {})
+    urls = {portadas.expandir_portada(f"pa:2026/{A[:-3]}{n:03d}") for n in range(50)}
+    assert len(urls) == 50 and all(u.startswith("https://") for u in urls) and len(veces) == 1

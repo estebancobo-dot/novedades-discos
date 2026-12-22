@@ -82,7 +82,7 @@ def test_portadas_de_casa_cuenta_cada_origen(tmp_path, monkeypatch):
     c = _ctx(tmp_path, monkeypatch, {})
     c.web = {"discos": [{"artista": p, "titulo": "x", "portada": p} for p in ("pa:2026/a", "img/p/b.webp", "caa:c", "dz:d", "https://revista.example/e.jpg", None)]}
     r = validar.portadas_de_casa(c)
-    assert r["estado"] == "aviso" and r["valor"] == 40.0 and "1 discos sin portada" in r["detalle"] and "Deezer 1" in r["detalle"]
+    assert r["estado"] == "aviso" and r["valor"] == 40.0 and "1 discos sin portada" in r["detalle"] and "Deezer 1" in r["detalle"] and "nuestra en el 20.0 %" in r["detalle"]
     c.web["discos"] = c.web["discos"][:2]
     assert validar.portadas_de_casa(c)["estado"] == "ok"
     c.web["discos"] = []

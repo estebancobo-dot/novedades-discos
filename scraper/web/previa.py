@@ -117,7 +117,7 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
         tarjetas.append(f'<button class="tarjeta" data-id="{escape(d["id"])}" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div>{img}</div>'
                         f'{nota}</div><div class="t-texto"><div class="t-titulo">{escape(d["titulo"])}</div>'
                         f'<div class="t-artista">{escape(d["artista"])}</div><div class="t-meta">&nbsp;</div>{estilo}</div></button>')
-    previa = (f'<section class="semana previa" aria-hidden="true"><h2><span>&nbsp;</span></h2><p class="sub-semana"><span class="fantasma">Semana del 30 de noviembre de 2026 · 158 discos</span> '
+    previa = (f'<section class="semana previa" aria-hidden="true"><h2 class="barra-lista"><span>&nbsp;</span><span class="vistas vistas-lista fantasma"><button tabindex="-1">&nbsp;</button></span></h2><p class="sub-semana"><span class="fantasma">Semana del 30 nov 2026 · 158 discos</span> '
               f'<button class="abre-leyenda fantasma" tabindex="-1">ⓘ</button></p>'
               f'<div class="rejilla">{"".join(tarjetas)}</div></section>') if tarjetas else ""
     with open(p, encoding="utf-8") as f:

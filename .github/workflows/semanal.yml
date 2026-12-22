@@ -210,7 +210,7 @@ jobs:
           # 21-dic (N9.303): la auditoría de mensajes cruza las peticiones con `data/validacion.json` y `data/validacion_web.json`. Dentro del pipeline
           # corría con la validación VIEJA (la de esta se genera aquí, después); ahora va tras la validación final y sus dos ficheros se suben con ella.
           python -m scraper.auditoria || echo "No se pudo regenerar la auditoría"
-          git add -f data/validacion.json data/validacion_web.json data/historial_validacion.json docs/validacion.md docs/capturas data/lighthouse.json docs/auditoria-mensajes.md data/auditoria_mensajes.json   # 11-dic: sin -f, docs/capturas (ignorada) hacía fallar el paso con código 1 y no se guardaba nada
+          git add -f data/validacion.json data/validacion_web.json data/historial_validacion.json docs/validacion.md docs/estado.md docs/capturas data/lighthouse.json docs/auditoria-mensajes.md data/auditoria_mensajes.json   # 11-dic: sin -f, docs/capturas (ignorada) hacía fallar el paso con código 1 y no se guardaba nada
           git commit -q -m "Validación automática $(date -u +%F)" || exit 0
           # D.0.3: tras una parada a los 320 min quedan ficheros a medias sin guardar y `git pull --rebase` fallaba tres veces con
           # «You have unstaged changes»: no se subía nada y la ejecución salía en verde. Con --autostash sí sube, y si no puede, falla a la vista.
