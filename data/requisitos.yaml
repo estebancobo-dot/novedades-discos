@@ -2268,3 +2268,15 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X309
+- id: X310
+  texto: Se puede elegir tema claro, oscuro o el del móvil; se recuerda, no hay destello al recargar y la barra del navegador lleva el mismo color
+  origen: data/tareas.yaml (N9.473)
+  capa: web
+  comprobaciones:
+  - web:X310
+- id: X311
+  texto: Las notas en porcentaje, letra o dobles salen como número en la ficha del disco
+  origen: data/tareas.yaml (N9.125)
+  capa: web
+  comprobaciones:
+  - web:X311

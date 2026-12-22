@@ -45,23 +45,28 @@ def nota_agregada_disco(resenas: list[dict]) -> float | None:
 def medios_filtro(discos: list[dict], salida: list[dict], cfg_fuentes: dict, minimo: int) -> list[dict]:
     """N9.62: los medios que reseñaron al menos `minimo` discos (data/config.yaml → web.filtro_medios.minimo_discos) para el filtro «Reseñado por».
     Devuelve [{"id", "n", "d"}] (más discos primero) y pone en cada disco de `salida` «medios»: los números de esa lista, que van en el índice."""
-    por_medio: dict[str, set] = {}
+    # N9.560: se agrupa por medio (scraper.resenas.medio_id), no por la fuente que trajo la reseña. El id público sigue siendo el de su fuente
+    # con más discos, así los enlaces ya compartidos (?medio=…) valen.
+    from ..resenas import medio_id
+    medios = _medios()
+    por_medio: dict[str, dict[str, set]] = {}
+    nombres, de_disco = {}, {}
     for d in discos:
         for r in d.get("resenas", []):
             if r.get("fuente"):
-                por_medio.setdefault(r["fuente"], set()).add(d["id"])
-    elegidos = sorted((m for m, ids in por_medio.items() if len(ids) >= minimo), key=lambda m: (-len(por_medio[m]), m))
-    nombres = {}
-    for d in discos:
-        for r in d.get("resenas", []):
-            if r.get("fuente") in elegidos and r["fuente"] not in nombres:
-                nombres[r["fuente"]] = nombre_publico(r["nombre"], cfg_fuentes.get(r["fuente"]))
-    posicion = {m: i for i, m in enumerate(elegidos)}
-    por_id = {d["id"]: sorted(posicion[r["fuente"]] for r in d.get("resenas", []) if r.get("fuente") in posicion) for d in discos}
+                mid = medio_id(r.get("nombre"), medios)
+                por_medio.setdefault(mid, {}).setdefault(r["fuente"], set()).add(d["id"])
+                nombres.setdefault(r["fuente"], nombre_publico(r["nombre"], cfg_fuentes.get(r["fuente"])))
+                de_disco.setdefault(d["id"], set()).add(mid)
+    total = {mid: len(set().union(*fs.values())) for mid, fs in por_medio.items()}
+    publico = {mid: max(sorted(fs), key=lambda f: len(fs[f])) for mid, fs in por_medio.items()}
+    elegidos = sorted((mid for mid, n in total.items() if n >= minimo), key=lambda mid: (-total[mid], publico[mid]))
+    posicion = {mid: i for i, mid in enumerate(elegidos)}
+    por_id = {i: sorted(posicion[mid] for mid in ms if mid in posicion) for i, ms in de_disco.items()}
     for x in salida:
         if por_id.get(x["id"]):
             x["medios"] = sorted(set(por_id[x["id"]]))
-    return [{"id": m, "n": nombres[m], "d": len(por_medio[m])} for m in elegidos]
+    return [{"id": publico[mid], "n": nombres[publico[mid]], "d": total[mid]} for mid in elegidos]
 
 
 def puestos_del_anio(discos: list[dict], maximo: int) -> None:

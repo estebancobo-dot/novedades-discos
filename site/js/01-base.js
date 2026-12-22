@@ -33,7 +33,7 @@ let MIS_ARTISTAS = null;
 // (también los que sigues, G4)
 const misArtistas = () => MIS_ARTISTAS ??= new Set([...Object.values(MI_LISTA).map(x => norm(x.a)), ...Object.keys(local.get("siguiendo", {}))]);
 // N4.26: copia de seguridad de Mi música (lo que vive solo en este navegador): se guarda en un archivo y se recupera desde él
-const CLAVES_COPIA = ["milista", "siguiendo", "servicio", "idioma", "vista"];
+const CLAVES_COPIA = ["milista", "siguiendo", "servicio", "idioma", "vista", "tema"];
 function copiaGuardar() {
   const datos = {};
   for (const k of CLAVES_COPIA) { const v = local.get(k, null); if (v !== null) datos[k] = v; }

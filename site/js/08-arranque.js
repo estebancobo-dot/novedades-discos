@@ -183,6 +183,8 @@ function eventos() {
   $("#contenido").addEventListener("click", e => { if (e.target.closest(".abre-leyenda")) $("#leyenda").showModal(); });
   $("#cerrarLeyenda").onclick = () => $("#leyenda").close();
   $("#leyenda").addEventListener("click", e => { if (e.target === $("#leyenda")) $("#leyenda").close(); });
+  // N9.473: tema claro, oscuro o el del móvil; `ponerTema` está en index.html porque corre antes de pintar
+  $("#tema").value = local.get("tema", "auto"); $("#tema").onchange = e => { local.set("tema", e.target.value); ponerTema(e.target.value); };
   // idioma: se guarda la elección; con el panel o una ficha abiertos, se repintan en el idioma nuevo
   $("#idioma").onchange = async e => {
     const l = e.target.value; local.set("idioma", l);

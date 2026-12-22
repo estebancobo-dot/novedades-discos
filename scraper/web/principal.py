@@ -27,6 +27,7 @@ from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
 from .portadas import _portadas, compactar, compactar_portada, es_nuestra, hosts_imagen, portada_permitida, tono
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, regenerar_previa
+from ..resenas import cargar_medios, deduplicar_medios
 from .resenas import cita, es_destacado, etiquetas_visibles, listas_con_foto, listas_por_medio, medios_filtro, nombre_publico, nota_10, nota_agregada_disco, puestos_del_anio, puntuacion, resumen
 
 
@@ -126,6 +127,9 @@ def main():
     # Para ordenar "lo mejor", nota media ponderada (bayesiana, como IMDb): con pocas reseñas se
     # acerca a la media de todas; una sola reseña de 10 no gana a cinco de 8,5. La nota que se
     # muestra sigue siendo la media real.
+    registro_medios = cargar_medios()
+    for d in discos:
+        deduplicar_medios(d, registro_medios)             # N9.560: el mismo medio, directo y por Wikipedia, cuenta y sale una sola vez
     todas = [n for d in discos for n in (nota_10(r.get("nota")) for r in d.get("resenas", [])) if n is not None]
     media_global = sum(todas) / len(todas) if todas else 7.0
     peso_prior = float(reglas.get("peso_media_global", 2))
@@ -179,6 +183,7 @@ def main():
             "creditos": d.get("creditos") or None,                  # créditos del disco (si la fase de artistas los trae)
             "dicen": resumen(d.get("descripciones", []), config.get("web") or {}),
             "resenas": [{"nombre": nombre_publico(r["nombre"], cfg_fuentes.get(r.get("fuente"))), "url": r.get("url"), "nota": r.get("nota"), "fecha": r.get("fecha"),
+                         **({"n": n10} if (n10 := nota_10(r.get("nota"))) is not None else {}),       # N9.125: la única conversión a 0-10; la web no la repite
                          **({"frase": r["frase"]} if r.get("frase") else {}), **({"autor": r["autor"]} if r.get("autor") else {})}
                         for r in d.get("resenas", [])],
             "fuentes": [{"nombre": nombre_publico(x["nombre"], cfg_fuentes.get(x.get("id"))), "url": x.get("url"), "fecha": x.get("fecha"), "rol": x.get("rol"),

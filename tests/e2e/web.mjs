@@ -3628,6 +3628,33 @@ if (corre('B')) {
     comprobar(r.HOY === r.hoy && r.datos < r.hoy && r.salidos > 0 && r.prox > 0 && !r.colados && +r.marcado === +r.hoy.slice(8), `N9.118: con datos del ${r.datos}, el calendario marca ${r.marcado} (hoy ${r.hoy}) y de los ${r.salidos} discos ya salidos ninguno está en Próximos (${r.colados} de ${r.prox})`, 'X306');
     await ctx.close();
   }
+  // X310 (N9.473): tema claro u oscuro elegido a mano, con la barra del navegador del mismo color, guardado y puesto antes de pintar
+  {
+    const ctx = await ctxN9(412, { colorScheme: 'dark' }), p = await ctx.newPage(); await listoN9(p);
+    const ver = () => p.evaluate(() => { const m = [...document.querySelectorAll('meta[name=theme-color]')].find(x => matchMedia(x.media).matches), v = getComputedStyle(document.documentElement).getPropertyValue('--fondo').trim();
+      return { barra: m.content, fondo: v, bien: m.content === v, sel: document.querySelector('#tema').value }; });
+    const elegir = async v => { await enFiltros(p, () => p.selectOption('#tema', v)); return ver(); };
+    const auto = await ver(), claro = await elegir('light'); await p.reload({ waitUntil: 'commit' });
+    const antes = await p.waitForFunction(() => document.body && getComputedStyle(document.body).backgroundColor).then(h => h.jsonValue());
+    await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS); await p.waitForTimeout(300); const tras = await ver();
+    await p.emulateMedia({ colorScheme: 'light' }); const oscuro = await elegir('dark'), vuelta = await elegir('auto');
+    comprobar(auto.fondo === '#14110f' && auto.bien && claro.fondo === '#f6f1ea' && claro.bien && antes === 'rgb(246, 241, 234)' && tras.fondo === '#f6f1ea' && tras.sel === 'light' && oscuro.fondo === '#14110f' && oscuro.bien && vuelta.fondo === '#f6f1ea' && vuelta.bien,
+      `N9.473: tema del móvil ${auto.fondo}, «Claro» ${claro.fondo} (barra ${claro.barra}), al recargar ${antes}, «Oscuro» ${oscuro.fondo} (barra ${oscuro.barra}) y vuelta al del móvil ${vuelta.fondo}`, 'X310');
+    await ctx.close();
+  }
+  // X311 (N9.125): las notas en porcentaje, letra o dobles salen como número en la ficha (no un guion)
+  {
+    const RAIZ_D = path.join(RAIZ, 'data/d'), casos = {}, tipo = r => /%/.test(r.nota) ? 'porcentaje' : /^[A-F][+\-–−]?/.test(r.nota || '') ? 'letra' : (String(r.nota || '').match(/\//g) || []).length > 1 ? 'doble' : null;
+    for (const f of fs.readdirSync(RAIZ_D)) { if (Object.keys(casos).length === 3) break; const j = JSON.parse(fs.readFileSync(path.join(RAIZ_D, f), 'utf8')); for (const r of j.f?.resenas || []) { const k = r.n != null && tipo(r); if (k && !casos[k]) casos[k] = { id: f.slice(0, -5), nombre: r.nombre, n: r.n, nota: r.nota }; } }
+    const ctx = await ctxN9(412), p = await ctx.newPage(); await listoN9(p); const vistos = [];
+    for (const [k, c] of Object.entries(casos)) {
+      await p.evaluate(id => abrirFicha(id), c.id); await p.waitForSelector('#ficha .resena-tarjeta');
+      const txt = await p.evaluate(n => [...document.querySelectorAll('#ficha .resena-tarjeta')].find(x => x.querySelector('.medio').textContent === n)?.querySelector('.nota-caja').textContent, c.nombre);
+      vistos.push({ k, nota: c.nota, txt, bien: Number(String(txt).replace(',', '.')) === c.n }); await p.evaluate(() => document.querySelector('#ficha').close()); await p.waitForTimeout(300);
+    }
+    comprobar(vistos.length >= 1 && vistos.every(v => v.bien), `N9.125: ${vistos.map(v => `«${v.nota}» → ${v.txt}`).join(', ')}`, 'X311');
+    await ctx.close();
+  }
   // X309: con el último fichero de código llegando después de los datos, la web termina de arrancar igual (avisos, «Atrás», importar artistas)
   {
     const ctx = await ctxN9(412), p = await ctx.newPage(), er = []; p.on('pageerror', e => er.push(e.message));

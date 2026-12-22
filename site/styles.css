@@ -32,7 +32,7 @@
 }
 :root[data-theme="dark"] {
   --fondo: #14110f; --superficie: #1f1a17; --tinta: #f1ebe4; --tinta-suave: #a99d91; --linea: #352d27;
-  --acento: #e08a45; --acento-tinta: #14110f; --country: #a9bf62; --hardrock: #e0675a; --fondo-cab: rgb(20 17 15 / .92); color-scheme: dark;
+  --acento: #e08a45; --acento-tinta: #14110f; --country: #a9bf62; --hardrock: #e0675a; --sombra: 0 1px 2px rgb(0 0 0 / .4); --fondo-cab: rgb(20 17 15 / .92); color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -660,7 +660,7 @@ dialog#ficha .f-barra .f-nav button { width: 44px; height: 44px; background: non
 .meses-plegados summary h3 { margin: 0; }
 .meses-plegados summary::after { content: "▾"; color: var(--tinta-suave); }
 .meses-plegados[open] summary::after { content: "▴"; }
-#idioma { min-height: 40px; border: 1px solid var(--linea); border-radius: 10px; background: var(--superficie); color: var(--tinta); padding: 6px 10px; font: inherit; }
+#idioma, #tema { min-height: 40px; border: 1px solid var(--linea); border-radius: 10px; background: var(--superficie); color: var(--tinta); padding: 6px 10px; font: inherit; }
 .anio-mejor select { min-height: 36px; }
 /* W9 (X2): cabecera más ajustada para que el contenido empiece antes */
 .cab { padding-top: max(8px, env(safe-area-inset-top)); }
@@ -1049,7 +1049,7 @@ small { font-size: 13px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --borde-campo: #7b6e63; } }
 :root[data-theme="dark"] { --borde-campo: #7b6e63; }
 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]), select:not([hidden]), textarea,
-.busca-sub input, .fila-ordenar select, .d-orden select, #ficha #fServicio, .panel input[type="date"], .panel #fSello, #fPais, #idioma, .idioma select { border-color: var(--borde-campo); }
+.busca-sub input, .fila-ordenar select, .d-orden select, #ficha #fServicio, .panel input[type="date"], .panel #fSello, #fPais, #idioma, #tema, .idioma select { border-color: var(--borde-campo); }
 
 /* N9.53 (buscador, 13-dic): en escritorio la lista de sugerencias mide como un cuadro de búsqueda (520 px, pegada a la derecha) y no 1.250 px, donde el tipo y el nº de discos quedaban a 1.000 px de distancia */
 @media (min-width: 900px) { .sugerencias { left: auto; right: 0; width: min(520px, 100%); } }
@@ -1059,7 +1059,7 @@ html.carga-artista #familias, html.carga-artista #rapidos { display: none; }
 html.carga-artista .pagina-barra[hidden] { display: flex !important; visibility: hidden; min-height: 54px; }       /* su sitio, reservado hasta que llega el artista */
 
 /* N9.24 (WCAG 2.4.7): las fechas Desde/Hasta del panel de filtros muestran el contorno al tabular (su regla de caja pisaba el contorno general) */
-.panel input[type="date"]:focus-visible, #fSello:focus-visible, #fPais:focus-visible, #idioma:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.panel input[type="date"]:focus-visible, #fSello:focus-visible, #fPais:focus-visible, #idioma:focus-visible, #tema:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 
 /* N9.101–N9.103 (listado y ficha, 13-dic): lista con sello, país y frase de la crítica; «Ordenar» a la vista; tabla con reseñas y país; insignias, frase y miniaturas en la ficha */
 .t-sello { font-size: 13px; color: var(--tinta-suave); margin-top: 2px; }
@@ -1133,7 +1133,7 @@ button.f-ins { cursor: pointer; }
   .buscar input, #q { min-height: 44px; }
   .btn-pill, .cal-nav { min-height: 44px; }
   .cal-nav { width: 44px; height: 44px; }
-  .orden select, .orden-vista select, .fila-ordenar select, .d-orden select, .anio-mejor select, .panel-caja select, #idioma, #fPais { min-height: 44px; }
+  .orden select, .orden-vista select, .fila-ordenar select, .d-orden select, .anio-mejor select, .panel-caja select, #idioma, #tema, #fPais { min-height: 44px; }
   .b-seguir, .de-artista .b-seguir { min-height: 44px; }
   .a-resumen .enlace-filtro, .artista-cab .enlace-filtro, .a-enlaces a { min-height: 44px; }
   .a-origen a.a-lugar { padding-block: 12px; }
