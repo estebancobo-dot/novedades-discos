@@ -26,7 +26,7 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 - `data/inicio.json`: 1.497 discos, 133 KB comprimido (tope 150, X160). `inicio_resto.json`: el resto de los primeros meses.
 - `data/anio/<año>.json`, en un proceso aparte (Worker) y por trozos de 250 para no parar la pantalla. Solo se pide al llegar bajando o con un filtro que lo necesita.
 - `data/top/<año>-<familia>.json` (Lo mejor), `data/buscar/<trozo>.json`, `data/genero/<género>-<año>.json`, `data/mejores/<año>.json`, `data/listas/<año>.json`.
-- `data/d/<id>.json`, unos 2 KB: la ficha entera con «Parecidos». Si falta, `data/fichas/` (N9.506 propone quitarlo).
+- `data/d/<id>.json`, unos 2 KB: la ficha entera con «Parecidos».
 - `data/artistas/<clave>.json` + `data/base.json`: abrir un artista directo no pide el índice (antes 1.956 KB, ahora unos 145).
 - También se publican `d/<id>.html` y `a/<clave>.html` (para compartir y buscadores), `sitemap.xml`, RSS y calendarios `.ics`.
 
@@ -104,7 +104,7 @@ falla al 90 %. Cloudflare Pages gratis no vale: 20.000 ficheros como máximo y h
 ### Qué se mide solo
 En cada subida: `web.mjs` en tres partes, `fluidez.cjs` tres veces, `vitales.cjs` (tiempos + axe en portada, ficha y artista) y WebKit informativo. Tras publicar: `publicada.cjs` contra la web real.
 Con Playwright Test (`pantallas/`), en dos idiomas y tres tamaños: cada pantalla en sus cuatro vistas, contraste, tamaños y foco con axe-core (`accesible.spec.cjs`) y las funciones que nadie más usa (`funciones.spec.cjs`).
-A mano, a propósito: `rendimiento.cjs` (móvil lento) y `servidor.mjs` (piloto del servidor de consultas). Cualquier otro sin lanzar pone `tests/test_workflow.py` en rojo.
+A mano, a propósito: `rendimiento.cjs` (móvil lento). Cualquier otro sin lanzar pone `tests/test_workflow.py` en rojo.
 
 ### Decisiones: lo adoptado de otras webs
 Nota en caja con palabra y barra (Metacritic); datos etiqueta → valor (AllMusic); orden por fama y listas de medios por año (AOTY); reseñas a 6 y listas a 5 plegadas; Escuchar y Comprar antes de la crítica
@@ -199,6 +199,8 @@ Con fotos lentas y red de 1,6 Mbit/s (`tests/e2e/pantallas.cjs`, N9.525; se mide
 | Lo mejor, enlace directo | 3.785 → 1.639 | 4.325 → 3.258 (portadas ahora de 184 px, antes 64) |
 | Mi música | 3.533 → 1.751 | 3.983 → 2.199 |
 | Portada · recarga · bajar rápido | sin cambio | 2.035 · 2.464 · 3.523 |
+
+N9.573 (22-dic): una semana o un mes antiguos ya no esperan a `data/anio/` (710 KB): `mesesTramo()` baja solo sus meses (hasta cuatro, unos 65 KB cada uno).
 
 Lo que queda es el peso de cada foto y que casi todas vienen de fuera: copias propias (N9.503).
 

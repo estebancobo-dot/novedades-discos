@@ -33,6 +33,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt   # sin esto el glob recorre todo el repo (miles de archivos de datos) y falla con «Maximum call stack size exceeded»
       - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: ruff check scraper scripts tests      # código sin uso y nombres que no existen (ruff.toml)
       # N1.3: el código no guarda datos generados; las pruebas los toman de la rama `datos` y regeneran lo que depende del código
       - name: Datos reales de la rama datos
         run: |
@@ -143,6 +144,7 @@ jobs:
       - name: Fluidez con WebKit (informativa, N9.328/N9.470; se salta sola si WebKit no está)
         if: matrix.parte == 'fluidez'
         continue-on-error: true
+        timeout-minutes: 4              # 22-dic: la descarga de WebKit se colgó, agotó los 15 min del trabajo y dejó sin publicar una subida con todo en verde
         run: |
           npx playwright install --with-deps webkit || true
           node tests/e2e/fluidez.cjs site --motor webkit --veces 1 --json /tmp/fluidez_webkit.json

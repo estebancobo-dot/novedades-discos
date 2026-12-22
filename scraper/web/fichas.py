@@ -20,7 +20,6 @@ def _fichas_por_disco(base: str, salida: list[dict], indice: list[dict], fichas:
     htmlRelacionados() de site/app.js. N9.327: con `solo_ids` solo se escriben esos discos (los demás se calculan igual, por si son parecidos de otros); None = todos."""
     carpeta = _carpeta_nueva(base, "data/d")
     reg = {x["id"]: x for x in indice}
-    det = {i: v for mes in fichas.values() for i, v in mes.items()}
     claves = [_norm_artista(d["artista"]) for d in salida]
     dias = [dt.date.fromisoformat(d["fecha"]).toordinal() for d in salida]
     por_sub: dict[str, list[int]] = {}
@@ -39,7 +38,7 @@ def _fichas_por_disco(base: str, salida: list[dict], indice: list[dict], fichas:
         cands = ((-n, abs(dias[j] - dias[i]), j) for j, n in cuenta.items() if claves[j] != claves[i])
         par = [salida[j]["id"] for _, _, j in heapq.nsmallest(n_parecidos, cands)]
         mismos = sorted((j for j in por_artista[claves[i]] if j != i), key=lambda j: (salida[j]["fecha"], j), reverse=True)[:n_mismo]
-        x = {"r": reg[d["id"]], "f": det.get(d["id"]) or {}}
+        x = {"r": reg[d["id"]], "f": fichas.get(d["id"]) or {}}
         if par:
             x["p"] = [reg[k] for k in par]
         if mismos:
@@ -66,11 +65,11 @@ def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
         frase = next(iter(d.get("dicen") or []), "")
         cuerpo = (f'<p>{escape(d["artista"])} · {escape(desc)}</p>' + (f'<p>{escape(frase)}</p>' if frase else "")
                   + (f'<p><a href="../a/{k_art}.html">{escape(d["artista"])}</a></p>' if k_art else ""))
-        meta = [f'<meta property="og:type" content="music.album">',
+        meta = ['<meta property="og:type" content="music.album">',
                 f'<meta property="og:title" content="{escape(nombre, {chr(34): "&quot;"})}">',
                 f'<meta property="og:description" content="{escape(desc, {chr(34): "&quot;"})}">',
                 f'<meta name="description" content="{escape(nombre + " · " + desc, {chr(34): "&quot;"})}">',
-                f'<meta property="og:site_name" content="Cara A">']
+                '<meta property="og:site_name" content="Cara A">']
         if img:
             meta += [f'<meta property="og:image" content="{escape(img, {chr(34): "&quot;"})}">',
                      '<meta name="twitter:card" content="summary_large_image">']

@@ -154,7 +154,6 @@ def test_cortar_portadas_de_verdad_no_pierde_lo_hecho(tmp_path):
     import signal
     import subprocess
     import sys
-    import time
     guion = tmp_path / "fase.py"
     guion.write_text(f"""
 import io, json, sys, time, urllib.error, urllib.request

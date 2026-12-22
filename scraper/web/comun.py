@@ -13,20 +13,7 @@ from ..config import ruta
 URL_WEB = os.environ.get("URL_WEB", "")
 
 
-TROZOS_FICHA = 32      # N3.2: los detalles de cada mes se reparten en 32 archivos pequeños (site/data/fichas/AAAA-MM-NN.json): abrir un disco baja ~10 KB, no 0,3 MB
-
-
-def trozo_ficha(id_: str) -> int:
-    """FNV-1a de 32 bits sobre las unidades UTF-16 del id; debe coincidir con trozoFicha() de site/app.js."""
-    h = 0x811C9DC5
-    datos = id_.encode("utf-16-le")
-    for i in range(0, len(datos), 2):
-        h ^= datos[i] | (datos[i + 1] << 8)
-        h = (h * 0x01000193) & 0xFFFFFFFF
-    return h % TROZOS_FICHA
-
-
-# Campos que solo usa la ficha: van en site/data/fichas/AAAA-MM-NN.json, no en el índice.
+# Campos que solo usa la ficha: van en site/data/d/<id>.json, no en el índice.
 CAMPOS_FICHA = ("confianza", "confianza_n", "portada_grande", "pistas", "idioma", "deezer_id", "dicen", "resenas", "fuentes", "enlaces", "etiquetas",
                 "canciones", "oyentes", "puesto_anio", "creditos", "portada_alt")          # N9.103-6.5: el respaldo de la portada ya no va en el índice (−8 %): la web lo pide solo si la portada falla
 
@@ -36,8 +23,9 @@ CAMPOS_ARTISTA_OPCIONALES = ("fin", "genero", "miembros", "colaboraciones", "bio
 
 
 # D.3.4: con `_ATOMICO` (lo activa main) cada carpeta generada se escribe en site/.nuevo/ y se cambia por la anterior al terminar todo:
-# si la generación se corta a mitad, fichas/, anio/, artistas/, a/ y d/ anteriores siguen intactos.
+# si la generación se corta a mitad, anio/, artistas/, a/ y d/ anteriores siguen intactos.
 _ATOMICO = False
+RETIRADAS = ("data/fichas",)      # N9.506: carpetas que ya no se generan; la rama de datos todavía las trae de cargas anteriores
 
 
 _PENDIENTES: list[tuple[str, str]] = []
@@ -59,6 +47,8 @@ def _carpeta_nueva(base: str, rel: str) -> str:
 
 
 def _intercambiar_carpetas(base: str) -> None:
+    for rel in RETIRADAS:
+        shutil.rmtree(os.path.join(base, rel), ignore_errors=True)
     for tmp, destino in _PENDIENTES:
         if os.path.isdir(destino):
             shutil.rmtree(destino)

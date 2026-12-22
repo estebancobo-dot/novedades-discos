@@ -1,9 +1,6 @@
 """N9.103-5.13: una sola función de exportación de artistas y código muerto marcado (no borrado)."""
-import glob
-import importlib
 import json
 import os
-import re
 
 from scraper import artistas as A
 
@@ -43,16 +40,3 @@ def test_ficheros_exportados_son_claves_de_rutas_reales():
     R = cargar_config()["rutas"]
     for clave, defecto in A.FICHEROS_FASE.items():
         assert R.get(clave, defecto) == defecto or clave in R
-
-
-def test_codigo_muerto_sigue_muerto_y_existe():
-    """Cada entrada existe y ningún camino de producción (scraper/) la usa: si alguien la usa, se saca de CODIGO_MUERTO."""
-    for ref, motivo in A.CODIGO_MUERTO.items():
-        modulo, nombre = ref.rsplit(".", 1)
-        assert hasattr(importlib.import_module(modulo), nombre) and motivo
-        usos = 0
-        for f in glob.glob(os.path.join(RAIZ, "scraper", "**", "*.py"), recursive=True):
-            for linea in open(f, encoding="utf-8"):
-                if re.search(rf"\b{nombre}\b", linea) and not re.match(rf"\s*def {nombre}\b", linea) and f'"{ref}"' not in linea:
-                    usos += 1
-        assert usos == 0, f"{ref} ya se usa en producción: sácalo de CODIGO_MUERTO"

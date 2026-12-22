@@ -481,7 +481,7 @@ function clavesGenero() {          // de qué ficheros salen los discos de lo qu
 }
 const generoListo = (k, a) => !DATOS.cuentas[k]?.[a] || GENERO.get(`${k}-${a}`) === true;
 const anioListo = a => FALLOS.has(a) || anioTraido(a);
-function anioTraido(a) { if (anioCargado(a)) return true; if (porMeses() && Object.keys(DATOS.meses).every(m => m.slice(0, 4) !== a || mesListo(m))) return true; const ks = clavesGenero(); return ks.length > 0 && ks.every(k => generoListo(k, a)); }
+function anioTraido(a) { if (anioCargado(a)) return true; if (porMeses() && (mesesTramo() || Object.keys(DATOS.meses)).every(m => m.slice(0, 4) !== a || mesListo(m))) return true; const ks = clavesGenero(); return ks.length > 0 && ks.every(k => generoListo(k, a)); }
 function cargarGenero(anios) {
   return Promise.all(clavesGenero().flatMap(k => anios.filter(a => !generoListo(k, a)).map(a => {
     const c = `${k}-${a}`;
@@ -497,11 +497,18 @@ const bastaMias = () => estado.milista && !COMPLETO && !MIAS_FALLA && !!DATOS.mi
 const miasListas = () => artistasMios().every(a => ARTISTA_LISTO.has(claveArtista(a)));
 const cargarMias = () => Promise.all(artistasMios().filter(a => !ARTISTA_LISTO.has(claveArtista(a))).map(cargarDiscosArtista))
   .then(() => { if (!miasListas() || Object.keys(MI_LISTA).some(faltaDisco)) MIAS_FALLA = true; });
-const cargarNecesario = (anios = aniosNecesarios()) => bastaMias() ? cargarMias() : bastaBuscar() ? cargarBusqueda() : bastaTop() ? cargarTop(claveTop()) : clavesGenero().length ? cargarGenero(anios) : cargarAnios(anios);
+const cargarNecesario = (anios = aniosNecesarios()) => bastaMias() ? cargarMias() : bastaBuscar() ? cargarBusqueda() : bastaTop() ? cargarTop(claveTop()) : clavesGenero().length ? cargarGenero(anios) : mesesTramo() ? cargarTramo(mesesTramo(), anios) : cargarAnios(anios);
 // N9.115: un rango antiguo (un año, un mes) por fechas se baja mes a mes, del más reciente al más antiguo (data/mes/AAAA-MM.json): se ve al llegar el primero
 const MESES = new Map(); let MES_FALLA = false;
 const mesListo = m => !DATOS.meses?.[m] || anioCargado(m.slice(0, 4)) || MESES.get(m) === true;
 const porMeses = () => !!DATOS.por_meses && !MES_FALLA && !clavesGenero().length;
+// un tramo corto (una semana, un mes, un día) sale solo de sus meses, unos 65 KB cada uno: antes esperaba al año entero (710 KB). null = no se puede o no compensa
+function mesesTramo() {
+  if (!porMeses() || !estado.desde || estado.orden === "mejor" || estado.q || estado.artista || estado.generos || estado.sello || estado.milista) return null;
+  const ini = estado.desde.slice(0, 7), fin = (estado.hasta || "9999").slice(0, 7), ms = Object.keys(DATOS.meses).filter(m => m >= ini && m <= fin && m <= DATOS.desde_inicio.slice(0, 7));
+  return ms.length <= 4 ? ms : null;
+}
+const cargarTramo = (ms, anios) => Promise.all(ms.map(m => mesListo(m) || cargarMes(m))).then(() => MES_FALLA ? cargarAnios(anios) : undefined);
 function cargarMes(m) {
   if (!MESES.has(m)) MESES.set(m, fetch(`data/mes/${m}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(x => { mezclarDiscos(x.discos, true); MESES.set(m, true); }).catch(() => { MESES.delete(m); MES_FALLA = true; }));      // sin él, el año entero, como siempre

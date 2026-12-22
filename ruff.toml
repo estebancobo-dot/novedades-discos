@@ -1,0 +1,5 @@
+# Código sin uso y nombres que no existen (N9.547). Lo ejecuta «Pruebas» en cada subida: `ruff check scraper scripts tests`.
+[lint]
+select = ["F"]
+[lint.per-file-ignores]
+"tests/*" = ["F811"]      # las fixtures de pytest importadas de otra prueba

@@ -6,7 +6,6 @@ import json
 
 from scraper import enriquecer as E
 from scraper.bandcamp import Bandcamp
-from scraper.http import Respuesta
 
 
 class Resp:
@@ -34,7 +33,7 @@ class Rota(dict):
         return super().get(k, *a)
 
 
-def _main(tmp_path, monkeypatch, n_discos=5, cada=2):
+def _main(tmp_path, monkeypatch, n_discos=5, cada=2, tocar=lambda ee, candidatos: None):
     cfg = E.cargar_config()
     cfg["rutas"] = dict(cfg["rutas"], cache_etiquetas_extra=str(tmp_path / "extra.json"), estado_fuentes=str(tmp_path / "estado.json"))
     ee = cfg["enriquecimiento"]["etiquetas_extra"]
@@ -49,6 +48,7 @@ def _main(tmp_path, monkeypatch, n_discos=5, cada=2):
     monkeypatch.setattr(E.cache_almacen, "musicbrainz", lambda c: {})
     candidatos = [{"artista": f"A{i}", "titulo": f"T{i}", "subgeneros": []} for i in range(n_discos)]
     candidatos[1] = Rota(candidatos[1])
+    tocar(ee, candidatos)
     escrituras, vaciadores = [], []
     monkeypatch.setattr(E.datos_io, "preparar", lambda c, f: None)
     monkeypatch.setattr(E.datos_io, "leer", lambda c, t: candidatos)
@@ -65,6 +65,18 @@ def test_main_vacia_en_sigterm_aparta_el_disco_roto_y_escribe_candidatos_por_blo
     assert len(escrituras) == 3                                                   # 5 discos, bloques de 2: 2 puntos de control + la escritura final
     ee = estado["etiquetas_extra"]
     assert ee["discos_con_error"] == 1 and "ValueError" in ee["errores_disco"][0]["motivo"] and "A1" in ee["errores_disco"][0]["disco"]
+
+
+def test_theaudiodb_solo_se_pregunta_por_lo_que_nadie_mas_resolvio(tmp_path, monkeypatch):
+    """N9.81-B-E2: el tope de consultas se gastaba siempre en los mismos, aunque ya tuvieran su estilo."""
+    preguntados = []
+    monkeypatch.setattr(E.Extras, "theaudiodb", lambda self, artista: preguntados.append(artista) or [])
+
+    def tocar(ee, candidatos):
+        ee["theaudiodb"] = {"activo": True}
+        candidatos[0]["etiquetas_extra"] = [{"etiqueta": "outlaw country", "origen": "wikidata"}]
+    _, _, estado = _main(tmp_path, monkeypatch, tocar=tocar)
+    assert sorted(preguntados) == ["A2", "A3", "A4"], preguntados          # A0 ya tiene estilo; A1 es el disco roto
 
 
 # ------------------------------------------------------------------ TheAudioDB «0» y Discogs con token

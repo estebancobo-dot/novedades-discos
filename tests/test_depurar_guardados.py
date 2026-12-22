@@ -1,6 +1,6 @@
 """N9.108: sin candidatos, clasificar limpia los discos ya guardados (alfabeto no latino, identificador corto) en vez de fallar."""
 import json
-from scraper import clasificar, datos_io
+from scraper import clasificar
 
 
 def test_depura_sin_candidatos(tmp_path):

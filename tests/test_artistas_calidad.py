@@ -81,9 +81,9 @@ def test_resolver_nombres_y_aplicar(tmp_path, monkeypatch):  # 5.10
 
 def test_popularidad_sin_dato_y_no_preguntado():             # 5.11
     pop, est = {}, {}
-    assert P.estado_de(est, "a") == P.NO_PREGUNTADO and P.toca_preguntar(est, "a", HOY)
+    assert "a" not in est and P.toca_preguntar(est, "a", HOY)
     P.registrar_lote(pop, est, ["a", "b"], [{"release_group_mbid": "a", "total_user_count": 5, "total_listen_count": 9}], HOY)
-    assert pop == {"a": {"oyentes": 5, "escuchas": 9}} and P.estado_de(est, "a") == P.DATO and P.estado_de(est, "b") == P.SIN_DATO
+    assert pop == {"a": {"oyentes": 5, "escuchas": 9}} and (est["a"]["r"], est["b"]["r"]) == (P.DATO, P.SIN_DATO)
     assert not P.toca_preguntar(est, "a", HOY) and not P.toca_preguntar(est, "b", HOY)          # segunda pasada: 0 llamadas
     assert P.toca_preguntar(est, "b", HOY + dt.timedelta(days=400), reparto=0)
 

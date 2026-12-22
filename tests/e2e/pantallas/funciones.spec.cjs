@@ -31,3 +31,25 @@ test('cada disco parecido dice por qué se parece', async ({ page, datos }) => {
   const filas = page.locator('#fRelacionados .f-lista li'); await expect(filas.first()).toBeAttached();
   expect(await filas.evaluateAll(f => f.filter(x => !x.querySelector('.motivo')?.textContent.trim()).length), 'parecidos sin motivo').toBe(0);
 });
+
+test('una semana, un mes o un día se ven sin bajar el año entero, y no falta ni sobra ninguno', async ({ page, datos }) => {
+  const pedidos = []; page.on('request', r => pedidos.push(r.url()));
+  await page.goto('./'); const base = await page.evaluate(() => fetch('data/base.json').then(r => r.json())), ini = base.desde_inicio, ms = Object.keys(base.meses).filter(m => m < ini.slice(0, 7)).sort();
+  // un mes entero, unos días entre dos meses y el mes que está a medias en los datos de inicio
+  for (const [desde, hasta] of [[ms.at(-3) + '-01', ms.at(-3) + '-28'], [ms.at(-5) + '-25', ms.at(-4) + '-05'], [ini.slice(0, 7) + '-01', ini.slice(0, 7) + '-28']]) {
+    const hay = await page.evaluate(async ([d, h]) => (await Promise.all([...new Set([d.slice(0, 7), h.slice(0, 7)])].map(m => fetch(`data/mes/${m}.json`).then(r => r.json())))).flatMap(x => x.discos).filter(x => x.fecha >= d && x.fecha <= h).length, [desde, hasta]);
+    pedidos.length = 0; await page.goto(`./?desde=${desde}&hasta=${hasta}`);
+    await expect(page.locator('#contenido [data-id]').first()).toBeVisible();
+    await expect.poll(async () => (await page.locator('.linea-tiempo small').allTextContents()).reduce((s, x) => s + +x, 0), `${desde} a ${hasta}`).toBe(hay);
+    expect(pedidos.filter(u => /data\/anio\//.test(u)), `${desde} a ${hasta}: ha bajado el año entero`).toEqual([]);
+  }
+});
+
+test('los meses se leen «Diciembre de 2026» y las fotos no son sellos', async ({ page, datos }) => {
+  await page.goto('./?desde=2000-01-01'); const mes = page.locator('.mes-grupo span').first(); await expect(mes).toBeVisible();
+  await expect(mes, '«Diciembre De 2026» (N8.3)').toHaveCSS('text-transform', 'none'); await expect(mes).not.toContainText(/ De /);
+  // N9.112: el usuario las vio «demasiado pequeñas»; medidas mínimas de lo que se ve hoy
+  await preparar(page); await abrir(page, 'mejor', datos); await page.locator('#contenido [data-id]').first().click();
+  const parecido = page.locator('#fRelacionados .f-lista img').first(); await expect(parecido).toBeAttached();
+  expect(await parecido.evaluate(i => i.getBoundingClientRect().width), 'portada de un parecido').toBeGreaterThanOrEqual(88);
+});

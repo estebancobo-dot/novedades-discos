@@ -13,7 +13,7 @@ def test_un_fichero_por_disco_con_parecidos_y_mismo_artista(tmp_path):
     salida = [_d("a1", "Ana", "2026-01-10", ["folk", "indie"]), _d("a2", "Ána", "2026-03-01", ["folk"]),
               _d("b1", "Bruno", "2026-01-12", ["folk", "indie"]), _d("c1", "Carla", "2026-06-01", ["metal"])]
     indice = [dict(x) for x in salida]
-    fichas = {"2026-01-00": {"a1": {"resenas": [1]}}}
+    fichas = {"a1": {"resenas": [1]}}
     assert web._fichas_por_disco(str(tmp_path), salida, indice, fichas) == 4
     web._intercambiar_carpetas(str(tmp_path))
     x = json.load(open(os.path.join(tmp_path, "data/d/a1.json"), encoding="utf-8"))

@@ -275,7 +275,6 @@ def main(argv: list[str] | None = None) -> int:
         cfg["max_consultas"] = args.max_consultas
     if args.fuentes:
         cfg["fuentes"] = [x for x in args.fuentes.split(",") if x in (cfg.get("fuentes") or [])]
-    R = config["rutas"]
     hoy = dt.date.today()
     if not cfg.get("activo", True) and not args.seco:
         # N9.103-3.1: aunque no busque, deja rastro (antes no había ni fichero y no se podía saber si la fase había corrido)

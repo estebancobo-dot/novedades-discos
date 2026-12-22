@@ -68,9 +68,6 @@ def _cache_http(nav: Navegador, url: str) -> dict | None:
 
 
 VERSION_FICHA = 2          # N9.100: las fichas guardadas con otra versión se recargan, escalonadas (`wd_max_por_ejecucion`)
-RELACIONES = "genres+tags+url-rels+artist-rels"       # una sola petición por artista (la misma de siempre, con más campos)
-
-
 def _anio(x) -> str | None:
     return (x or "")[:4] or None
 
@@ -956,9 +953,6 @@ FICHEROS_FASE = {**FICHEROS_EXPORTADOS, "fama_artistas": "data/fama_artistas.jso
                  "cache_artistas": "data/cache/artistas.json"}
 # N9.103-5.13: código que ya no usa ningún camino de producción (solo pruebas). NO se borra todavía: lo comprueba
 # tests/test_artistas_exportar.py (si alguien lo vuelve a usar o lo borra, la prueba avisa y se actualiza esta lista).
-CODIGO_MUERTO = {"scraper.popularidad.estado_de": "solo lo llaman pruebas; `toca_preguntar` y `registrar_lote` ya cubren el estado"}
-
-
 def exportar_artistas(config: dict, discos: list[dict], fama: dict | None = None, escribir: bool = True) -> dict:
     """UNA función para sacar los artistas: {artistas, indice, artistas_discos} a partir de lo ya guardado (sin peticiones).
     - artistas: la ficha de cada artista con MBID + `lb` (oyentes), `bandcamp`, `alias`, `bio` y `bio_url` dentro de `origen`

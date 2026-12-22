@@ -40,3 +40,4 @@ def test_el_fichero_de_deezer_en_site_falla(tmp_path):
 def test_la_publicacion_no_trae_la_cache_de_deezer():
     wf = open(".github/workflows/publicar.yml", encoding="utf-8").read()
     assert "--excluir=data/cache/radar_deezer.json" in wf
+    assert "--excluir=data/cache/http/" in wf          # N9.81-D-D.7.3-2: 127.000 páginas guardadas que publicar no usa

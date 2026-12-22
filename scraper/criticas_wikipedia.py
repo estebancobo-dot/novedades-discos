@@ -28,7 +28,7 @@ from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from .punto_control import registrar_guardado
 from .referencia_wikipedia import clave_disco, es_de_nuestras_familias, guardar_referencia  # noqa: F401  (reexportadas: antes vivían aquí)
 from .resenas import fusionar_resenas
-from .util import clave_nombre, dias_escalonados, normalizar, parse_fecha
+from .util import dias_escalonados, normalizar, parse_fecha
 
 _RX_REF = re.compile(r"<ref\b([^>]*?)/>|<ref\b([^>]*)>(.*?)</ref>", re.S | re.I)
 _RX_NOMBRE = re.compile(r"""name\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s/>]+))""", re.I)

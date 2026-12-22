@@ -1,7 +1,6 @@
 """N0.30 / N9.103-3.1: ejecución dirigida de la búsqueda inversa (famosos sin reseña) y plan en seco. Sin red."""
 import datetime as dt
 
-import pytest
 
 from scraper import busqueda_inversa as bi
 

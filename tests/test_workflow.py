@@ -393,7 +393,7 @@ def test_toda_prueba_de_navegador_la_lanza_alguien():
     """N9.545: siete guiones no los lanzaba nadie; uno de ellos habría visto que Mi música no enseñaba los artistas que sigues."""
     from pathlib import Path
     raiz = Path(__file__).resolve().parents[1]
-    a_mano = {"rendimiento.cjs", "servidor.mjs"}                     # manuales a propósito (docs/web.md, «Qué se mide solo»)
+    a_mano = {"rendimiento.cjs"}                     # manuales a propósito (docs/web.md, «Qué se mide solo»)
     lanza = "".join(p.read_text(encoding="utf-8") for p in [*raiz.glob(".github/workflows/*.yml"), *raiz.glob("tests/e2e/*.sh")])
     guiones = {p.name for p in raiz.glob("tests/e2e/*.*js")}
     usados = {g for g in guiones if g in lanza}
@@ -424,3 +424,27 @@ def test_quien_lanza_las_pantallas_instala_lo_que_piden():
             txt = f.read()
         if "tests/e2e/pantallas" in txt:
             assert not (falta := {m for m in piden if f"{m}@" not in txt}), f"{os.path.basename(p)} no instala {falta}"
+
+
+def test_la_copia_de_seguridad_sube_la_nueva_antes_de_borrar_las_viejas():
+    """N9.326: la copia anterior a esta nunca llegó a funcionar; si la subida falla no se borra ninguna."""
+    from pathlib import Path
+    t = (Path(__file__).resolve().parents[1] / ".github/workflows/respaldo.yml").read_text(encoding="utf-8")
+    assert 0 < t.index("gh release create") < t.index("gh release delete")
+
+
+def test_ruff_vigila_el_codigo_sin_uso():
+    """N9.547: había ocho módulos y una docena de importaciones que nadie usaba; la herramienta estándar lo mira en cada subida."""
+    from pathlib import Path
+    raiz = Path(__file__).resolve().parents[1]
+    assert "ruff check scraper scripts tests" in (raiz / ".github/workflows/pruebas.yml").read_text(encoding="utf-8")
+    assert "ruff==" in (raiz / "requirements-dev.txt").read_text(encoding="utf-8") and '"F"' in (raiz / "ruff.toml").read_text(encoding="utf-8")
+
+
+def test_un_paso_informativo_no_puede_parar_la_publicacion():
+    """22-dic: un paso con `continue-on-error` sin tiempo propio se colgó y canceló el trabajo entero."""
+    from pathlib import Path
+    import yaml
+    w = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github/workflows/pruebas.yml").read_text(encoding="utf-8"))
+    sin = [p.get("name") for t in w["jobs"].values() for p in t["steps"] if p.get("continue-on-error") is True and not p.get("timeout-minutes")]
+    assert not sin, sin

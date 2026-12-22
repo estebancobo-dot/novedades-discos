@@ -99,7 +99,6 @@ def test_regla_al_momento_apagada_no_cambia_nada():
 
 def _generar():
     """Regenera tests/fixtures/equivalencia_clasificar.json desde la rama `datos` (discos.json, mapeo_etiquetas.csv) en una carpeta que se pasa como argumento."""
-    import csv
     from scraper.config import cargar_config, cargar_yaml
     base = sys.argv[1]
     cfg = cargar_config()

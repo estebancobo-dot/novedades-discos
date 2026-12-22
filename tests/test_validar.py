@@ -35,7 +35,6 @@ def test_clave_de_referencias_iguala_grafias():
 
 
 def test_descubrimiento_cuenta_perdidos_frente_a_la_referencia(monkeypatch, tmp_path):
-    import json
     ref = {"referencias": {"m": {"nombre": "M", "estado": "ok", "items":
            [{"artista": "a", "titulo": "t", "resultado": "en_web"}] * 9 + [{"artista": "b", "titulo": "u", "resultado": "perdido", "generos": ["folk"]}]}}}
     real = validar._leer

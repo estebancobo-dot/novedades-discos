@@ -69,7 +69,6 @@ def test_tiendas_de_sellos_leen_products_json():
 def test_paginas_por_anio_paran_en_el_primer_404(nav_falso, hoy):
     base = "https://y.example/category/{anio}-albums"
     pag = "https://y.example/category/{anio}-albums/page/{n}"
-    item = lambda n: f"[{n}] x"                                                    # noqa: E731
     paginas = {base.format(anio=2025): "<p>sin patron</p>", pag.format(anio=2025, n=2): (200, "<p>otra</p>")}
     nav = nav_falso(paginas)       # la 3 da 404 → la 4 ... la 8 no se piden
     cfg = {"id": "ye", "nombre": "Y", "lector": "texto", "rol": "lista_anual", "familia": "todas", "urls": [],

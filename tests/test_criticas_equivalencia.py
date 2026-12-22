@@ -3,7 +3,6 @@ Wikipedia y la lectura «uno a uno». Prueba de caracterización: se escribió A
 import datetime as dt
 import json
 
-import pytest
 
 from scraper import criticas_wikipedia as cw
 from scraper.config import cargar_config

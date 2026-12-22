@@ -27,7 +27,7 @@ def test_el_codigo_no_guarda_datos_generados():
 def test_el_gitignore_cubre_cada_patron_de_datos_generados():
     """Si se añade un patrón a publicacion.datos_de_la_rama, su carpeta también debe estar ignorada en el código."""
     ejemplos = ["data/discos.json", "data/cache/musicbrainz.json", "data/candidatos/2026-12.json", "data/mapeo_etiquetas.csv", "site/data/discos.json",
-                "site/data/fichas/x.json", "site/d/x.html", "site/img/caa/x.jpg", "site/rss/x.xml", "site/cal/x.ics",
+                "site/data/d/x.json", "site/d/x.html", "site/img/caa/x.jpg", "site/rss/x.xml", "site/cal/x.ics",
                 "docs/estado.md", "docs/validacion.md", "docs/informe.md", "docs/auditoria-mensajes.md", "docs/capturas/a.png"]
     for e in ejemplos:
         assert ramas.es_generado(e, ramas.patrones_generados()), f"{e} no está en datos_de_la_rama"

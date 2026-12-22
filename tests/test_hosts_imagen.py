@@ -2,7 +2,7 @@
 import re
 
 from scraper import web
-from scraper.config import cargar_yaml, codigo_web, ruta
+from scraper.config import cargar_yaml, codigo_web
 
 HOSTS = ["cdn-images.dzcdn.net", "coverartarchive.org", ".bcbits.com", ".mzstatic.com", "estebancobo-dot.github.io"]
 

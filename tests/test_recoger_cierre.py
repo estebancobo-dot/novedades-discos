@@ -79,7 +79,6 @@ def test_d11_una_fase_no_critica_que_falla_no_detiene_la_ejecucion(tmp_path, mon
 
 
 def test_d11_una_fase_critica_que_falla_sigue_parando(tmp_path, monkeypatch):
-    import json
     from scraper import pipeline
     assert "recoger" not in pipeline.fases_no_criticas({}) and "validar" not in pipeline.fases_no_criticas({})
 

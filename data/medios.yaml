@@ -58,21 +58,21 @@ notas:
 lectores_pendientes:
   pitchfork:
     orden: 1
-    decision: leer
+    decision: descartar            # N9.509 (22-dic): no se han podido leer sus condiciones de uso; se queda con lo que llega por Wikipedia
     robots: "200; User-agent * con Disallow /*? (consultas con «?» prohibidas), permite *rss?; 8 sitemaps; sin Crawl-delay"
     via: "feed de reseñas (/feed/feed-album-reviews/rss, 200 el 13-dic) para lo reciente y sitemap de reseñas para el resto; nunca el buscador (lleva «?»)"
     urls_vetadas: ['/search', '/auth', '/account', '/user', '/preview']
-    nota: "0-10 en la ficha (musicRating.score del estado incrustado + JSON-LD Review): lector en scraper/medios_lectores.py (20-dic-2026)"
+    nota: "0-10 en la ficha (musicRating.score del estado incrustado + JSON-LD Review)"
     espera_segundos: 2
     cobertura_wikipedia: 340
     donde_gana: [indie, rock, synth]
   consequence:
     orden: 2
-    decision: leer
+    decision: descartar            # N9.509 (22-dic): no se han encontrado sus condiciones de uso y su lector nunca se probó en vivo
     robots: "200 (releído el 20-dic); veta /feed/ y */feed/ (el feed ya NO se puede leer), ?s=, /search/*; veta ClaudeBot/GPTBot/CCBot por nombre (no es nuestro user-agent); sin Crawl-delay"
     via: "solo sitemap_index.xml (permitido) y las fichas de reseña; NO feed (vetado), NO búsqueda inversa (?s= vetado). Sin verificar en vivo: el sitemap no contestó (timeout) el 20-dic"
     urls_vetadas: ['/feed', '/search', '/wp-admin']
-    nota: "letra (A+…F) en el JSON-LD Review de la ficha: ya la convierte nota_10. Lector probado solo con fixture sintética"
+    nota: "letra (A+…F) en el JSON-LD Review de la ficha: ya la convierte nota_10."
     espera_segundos: 2
     cobertura_wikipedia: null        # no medida en el repo
     donde_gana: [indie, rock, pop]

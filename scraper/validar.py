@@ -19,6 +19,7 @@ import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from functools import cached_property
 
 import yaml
 
@@ -81,6 +82,15 @@ class Contexto:
         self.web = _leer("site/data/discos.json", {}) or {}
         self.web_pruebas = _leer("data/validacion_web.json", {}) or {}
         self.hoy = dt.date.today()
+
+    @cached_property
+    def fichas(self) -> dict:
+        """El detalle de cada ficha publicada (site/data/d/<id>.json), leído una sola vez para todas las comprobaciones."""
+        res = {}
+        for p in glob.glob(ruta("site/data/d/*.json")):
+            with open(p, encoding="utf-8") as f:
+                res[os.path.basename(p)[:-5]] = json.load(f)["f"]
+        return res
 
 
 # ---------------------------------------------------------------- alcance y reglas
@@ -1508,11 +1518,10 @@ def resenas_cobertura(c):
 @comprobacion
 def reseñas_con_frase(c):
     total = con = 0
-    for f in glob.glob(ruta("site/data/fichas/*.json")):
-        for v in json.load(open(f, encoding="utf-8")).values():
-            for r in v.get("resenas", []):
-                total += 1
-                con += bool(r.get("frase"))
+    for v in c.fichas.values():
+        for r in v.get("resenas", []):
+            total += 1
+            con += bool(r.get("frase"))
     pct = round(100 * con / total, 1) if total else None
     return R("sin_datos") if pct is None else R("ok" if pct >= c.umb.get("frase_min_pct", 50) else "fallo", pct, f"{con} de {total} reseñas con frase")
 
@@ -1520,10 +1529,9 @@ def reseñas_con_frase(c):
 @comprobacion
 def canciones(c):
     total = con = 0
-    for f in glob.glob(ruta("site/data/fichas/*.json")):
-        for v in json.load(open(f, encoding="utf-8")).values():
-            total += 1
-            con += bool(v.get("canciones"))
+    for v in c.fichas.values():
+        total += 1
+        con += bool(v.get("canciones"))
     pct = round(100 * con / total, 1) if total else None
     return R("sin_datos") if pct is None else R("ok" if pct >= c.umb.get("canciones_min_pct", 60) else "fallo", pct, f"{con} de {total} fichas con lista de canciones")
 
@@ -1788,16 +1796,14 @@ def resumen_corto(c):
     maximo = int(cfg.get("resumen_max", 2))
     total = con = 0
     largos = []
-    for p in glob.glob(ruta("site/data/fichas/*.json")):
-        with open(p, encoding="utf-8") as f:
-            for i, d in json.load(f).items():
-                total += 1
-                if d.get("dicen"):
-                    con += 1
-                    if len(d["dicen"]) > maximo:
-                        largos.append(f"{i}: {len(d['dicen'])} frases")
-                    if set(d["dicen"]) & set(d.get("listas") or []):
-                        largos.append(f"{i}: el nombre de una lista de fin de año sale como resumen")
+    for i, d in c.fichas.items():
+        total += 1
+        if d.get("dicen"):
+            con += 1
+            if len(d["dicen"]) > maximo:
+                largos.append(f"{i}: {len(d['dicen'])} frases")
+            if set(d["dicen"]) & set(d.get("listas") or []):
+                largos.append(f"{i}: el nombre de una lista de fin de año sale como resumen")
     if not total:
         return R("sin_datos", detalle="la web aún no está generada")
     return R("fallo" if largos else "ok", round(100 * con / total, 1),
@@ -1809,13 +1815,11 @@ def nombres_de_medios(c):
     """Los medios y fuentes de la ficha publicada salen con su nombre, sin la descripción interna de
     data/fuentes.yaml en español ("– reseñas", "(punk)"): se verían igual en la web en inglés."""
     malos = {}
-    for p in glob.glob(ruta("site/data/fichas/*.json")):
-        with open(p, encoding="utf-8") as f:
-            for d in json.load(f).values():
-                for x in d.get("resenas", []) + d.get("fuentes", []):
-                    if re.search(r"\s[–—]\s|\(", x.get("nombre") or ""):
-                        malos[x["nombre"]] = malos.get(x["nombre"], 0) + 1
-    if not glob.glob(ruta("site/data/fichas/*.json")):
+    for d in c.fichas.values():
+        for x in d.get("resenas", []) + d.get("fuentes", []):
+            if re.search(r"\s[–—]\s|\(", x.get("nombre") or ""):
+                malos[x["nombre"]] = malos.get(x["nombre"], 0) + 1
+    if not c.fichas:
         return R("sin_datos", detalle="la web aún no está generada")
     return R("fallo" if malos else "ok", len(malos), "nombres de medios con descripción interna en la web",
              [f"{n} ({k} fichas)" for n, k in sorted(malos.items(), key=lambda x: -x[1])])
@@ -1965,6 +1969,9 @@ def peticiones_registradas(c):
     ids = {r["id"] for r in yaml.safe_load(open(ruta("data/requisitos.yaml"), encoding="utf-8"))["requisitos"]}
     malas = [f"{p['id']}: sin requisitos" for p in pet["peticiones"] if not p.get("requisitos")]
     malas += [f"{p['id']}: requisito desconocido {r}" for p in pet["peticiones"] for r in p.get("requisitos", []) if r not in ids]
+    from . import tareas
+    hay = {x["id"] for x in tareas.cargar()}
+    malas += [f"{p['id']}: la tarea {t} no existe" for p in pet["peticiones"] for t in tareas.tareas_de(p) if t not in hay]
     vistos = {p["mensaje"] for p in pet["peticiones"]} | {m for p in pet["peticiones"] for m in p.get("tambien", [])} \
         | set(pet.get("mensajes_sin_peticion") or [])
     ultimo = max(vistos - {0}) if vistos - {0} else 0
@@ -2306,12 +2313,13 @@ def rojos_sin_tarea(requisitos: dict, seguidas: int = 2) -> list[str]:
 
 
 def estado_peticiones(res_req: dict) -> dict:
-    """Estado de cada petición del usuario, calculado con el de sus requisitos (no se escribe a mano)."""
-    pet = _yaml("data/peticiones.yaml") or {}
-    lista = []
-    for p in pet.get("peticiones") or []:
-        faltan = [r for r in p.get("requisitos", []) if res_req.get(r, {}).get("estado") != "ok"]
-        estado = "rechazada" if p.get("rechazada") else ("cumplida" if not faltan else "pendiente")
+    """Estado de cada petición del usuario, calculado con sus requisitos y sus tareas (no se escribe a mano): `tareas.estado_peticion`."""
+    from . import tareas
+    generales = {r["id"] for r in cargar_requisitos()["requisitos"] if r.get("general")}
+    acaba, lista = tareas.como_acaba(tareas.cargar()), []
+    for p in (_yaml("data/peticiones.yaml") or {}).get("peticiones") or []:
+        mal = {r for r in p.get("requisitos", []) if res_req.get(r, {}).get("estado") != "ok"}
+        estado, faltan = tareas.estado_peticion(p, mal, generales, acaba)
         lista.append({"id": p["id"], "mensaje": p["mensaje"], "pide": p["pide"], "estado": estado, "faltan": faltan,
                       **({"rechazada": p["rechazada"]} if p.get("rechazada") else {})})
     return {"total": len(lista), **Counter(x["estado"] for x in lista), "lista": lista}
@@ -2378,12 +2386,12 @@ def escribir_md(salida: dict, avisos: list[str]) -> str:
     if pe.get("lista"):
         L += ["", "## Tus peticiones (`data/peticiones.yaml`)", "",
               f"**{pe['total']} peticiones** sacadas del chat · cumplidas {pe.get('cumplida', 0)} · pendientes "
-              f"{pe.get('pendiente', 0)} · rechazadas por una regla tuya {pe.get('rechazada', 0)}. El estado sale de "
-              "sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.", "",
-              "| Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |", "|---|---:|---|---|---|"]
-        icono = {"cumplida": "🟢", "pendiente": "🔴", "rechazada": "⛔"}
-        for x in sorted(pe["lista"], key=lambda x: ({"pendiente": 0, "rechazada": 1, "cumplida": 2}[x["estado"]], x["id"])):
-            L.append(f"| {x['id']} | {x['mensaje'] or '—'} | {x['pide'][:110]} | {icono[x['estado']]} {x['estado']} | "
+              f"{pe.get('pendiente', 0)} · sin comprobar {pe.get('sin_comprobar', 0)} · rechazadas por una regla tuya {pe.get('rechazada', 0)}. "
+              "Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.", "",
+              "| Petición | Mensaje | Qué pediste | Estado | Qué falta |", "|---|---:|---|---|---|"]
+        icono = {"cumplida": "🟢", "pendiente": "🔴", "rechazada": "⛔", "sin_comprobar": "⚪"}
+        for x in sorted(pe["lista"], key=lambda x: ({"pendiente": 0, "sin_comprobar": 1, "rechazada": 2, "cumplida": 3}[x["estado"]], x["id"])):
+            L.append(f"| {x['id']} | {x['mensaje'] or '—'} | {x['pide'][:110]} | {icono[x['estado']]} {x['estado'].replace('_', ' ')} | "
                      f"{', '.join(x['faltan']) if x['estado'] == 'pendiente' else (x.get('rechazada', '')[:80] or '—')} |")
     ma = salida.get("metricas_acierto")
     if ma:

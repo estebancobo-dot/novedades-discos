@@ -101,10 +101,8 @@ def test_cadena_completa(tmp_path):
     web = json.load(open(os.path.join(tmp, "site/data/discos.json"), encoding="utf-8"))
     assert [x["titulo"] for x in web["discos"]] == ["Long Gone Daddy"] and web["discos"][0]["nota"] == 8.0
     assert "fuentes" not in web["discos"][0] and web["discos"][0]["n_resenas"] == 1     # índice ligero
-    mes = web["discos"][0]["fecha"][:7]
-    from scraper.web import trozo_ficha
     id_ = web["discos"][0]["id"]
-    ficha = json.load(open(os.path.join(tmp, f"site/data/fichas/{mes}-{trozo_ficha(id_):02d}.json"), encoding="utf-8"))[id_]
+    ficha = json.load(open(os.path.join(tmp, f"site/data/d/{id_}.json"), encoding="utf-8"))["f"]
     assert {f["nombre"] for f in ficha["fuentes"]} == {"Lista de prueba", "Reseñas de prueba"}    # detalle aparte
     assert os.path.exists(os.path.join(tmp, "site/rss/todo.xml"))
     assert os.path.exists(os.path.join(tmp, "docs/informe.md"))

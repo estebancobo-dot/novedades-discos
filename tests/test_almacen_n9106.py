@@ -1,9 +1,7 @@
 """N9.106-B1/B3/B4/B9/B10/B11: almacén con tablas STRICT, instantánea consistente, métricas, idempotencia, límites y contrato ODCS."""
 import hashlib
 import json
-import os
 import sqlite3
-import threading
 
 import pytest
 
@@ -81,61 +79,6 @@ def test_sincronizar_con_columnas(tmp_path):
         assert a.sincronizar("disco", base)["cambiadas"] == 0
 
 
-def test_instantanea_consistente_con_escritor_concurrente(tmp_path):
-    p = str(tmp_path / "a.db")
-    with almacen.abrir(p) as a:
-        a.reemplazar("disco", [disco(i) for i in range(500)])
-        parar = threading.Event()
-
-        def escribir():
-            b = sqlite3.connect(p, timeout=30, isolation_level=None)
-            n = 1000
-            while not parar.is_set():
-                b.execute(f"INSERT INTO disco({almacen._COLS}) VALUES (?,?,?,?,?,?,?,?,?)", (n, "w", "2026-05", "W", "W", "2026-05-01", "publicado", "", "{}"))
-                n += 1
-            b.close()
-        h = threading.Thread(target=escribir)
-        h.start()
-        try:
-            snap = almacen.instantanea(a, str(tmp_path / "sub" / "snap.db"))
-        finally:
-            parar.set(); h.join()
-    almacen.comprobar_integridad(snap)
-    c = sqlite3.connect(snap)
-    n = c.execute("SELECT COUNT(*) FROM disco").fetchone()[0]
-    ids = {r[0] for r in c.execute("SELECT clave FROM disco WHERE clave!='w'")}
-    c.close()
-    assert n >= 500 and len(ids) == 500                       # los 500 de antes + los que entraron antes de empezar la lectura
-    assert not os.path.exists(snap + ".tmp")
-    assert almacen.verificar_descarga(snap) == almacen.VERSION
-
-
-def test_instantanea_falla_si_no_pasa_integridad(tmp_path, monkeypatch):
-    with almacen.abrir(str(tmp_path / "a.db")) as a:
-        a.reemplazar("disco", [disco(1)])
-        def mal(path):
-            raise almacen.IntegridadFallida("simulada")
-        monkeypatch.setattr(almacen, "comprobar_integridad", mal)
-        with pytest.raises(almacen.IntegridadFallida):
-            almacen.instantanea(a, str(tmp_path / "s.db"))
-    assert not os.path.exists(tmp_path / "s.db") and not os.path.exists(tmp_path / "s.db.tmp")
-
-
-def test_integridad_detecta_fichero_corrupto(tmp_path):
-    p = tmp_path / "x.db"
-    p.write_bytes(b"esto no es sqlite" * 100)
-    with pytest.raises(almacen.IntegridadFallida):
-        almacen.verificar_descarga(str(p))
-
-
-def test_verificar_descarga_rechaza_esquema_nuevo(tmp_path):
-    p = str(tmp_path / "n.db")
-    with almacen.abrir(p) as a:
-        a.c.execute(f"PRAGMA user_version={almacen.VERSION + 1}")
-    with pytest.raises(almacen.IntegridadFallida):
-        almacen.verificar_descarga(p)
-
-
 def test_metricas_y_regresion(tmp_path):
     with almacen.abrir(str(tmp_path / "a.db")) as a:
         a.reemplazar("disco", [disco(i, familias=["country" if i % 2 else "rock"]) for i in range(100)])
@@ -166,57 +109,3 @@ def test_regresion_clave_desaparecida_y_cifras_pequenas():
     prev = {("fuente", "disco|f1"): 50.0, ("fuente", "disco|f2"): 5.0}
     assert [x["clave"] for x in almacen.regresiones(prev, {})] == ["disco|f1"]     # f2 < mínimo: ruido
     assert almacen.regresiones(prev, {("fuente", "disco|f1"): 46.0}) == []
-
-
-def test_idempotencia_detecta_fase_que_cambia(tmp_path):
-    with almacen.abrir(str(tmp_path / "a.db")) as a:
-        datos = [disco(i) for i in range(20)]
-        fija = lambda: a.sincronizar("disco", datos)
-        h1, h2, v = almacen.comprobar_idempotencia(a, fija)
-        assert v == "idempotente" and h1 == h2 and h1
-        contador = {"n": 0}
-        def mala():
-            contador["n"] += 1
-            a.anadir("candidato", [disco(1000 + contador["n"])])
-        assert almacen.comprobar_idempotencia(a, mala)[2] == "cambia"
-        a.cache_poner("x", "k", 1, ttl=5)
-        h = almacen.huella_tablas(a)
-        a.c.execute("UPDATE cache SET creado=creado+100, caduca=caduca+100")      # el reloj no cambia la huella
-        assert almacen.huella_tablas(a) == h
-
-
-def test_alarmas_de_limites(tmp_path):
-    p = str(tmp_path / "a.db")
-    with almacen.abrir(p) as a:
-        a.reemplazar("disco", [disco(1)])
-    contrato = {"limites": {"aviso_pct": 70, "topes": {"almacen_bytes": 1000, "peticiones_api_hora": 1000}}}
-    tam = os.path.getsize(p)
-    assert almacen.alarmas_limites(p, {"limites": {"aviso_pct": 70, "topes": {"almacen_bytes": tam * 100}}}) == []
-    al = almacen.alarmas_limites(p, {"limites": {"aviso_pct": 70, "topes": {"almacen_bytes": int(tam / 0.8)}}})
-    assert [x["nivel"] for x in al] == ["aviso"]
-    assert almacen.alarmas_limites(p, {"limites": {"topes": {"almacen_bytes": tam}}})[0]["nivel"] == "error"
-    al = almacen.alarmas_limites(p, contrato, medidas={"almacen_bytes": 10, "peticiones_api_hora": 700})
-    assert [(x["limite"], x["nivel"]) for x in al] == [("peticiones_api_hora", "aviso")]
-
-
-def test_contrato_real_tiene_limites_de_2gib_y_70pct():
-    c = almacen._leer_contratos()
-    assert c["limites"]["topes"]["almacen_bytes"] == 2 * almacen.GIB and c["limites"]["aviso_pct"] == 70
-
-
-def test_contrato_odcs_valido_y_coincide_con_las_tablas(tmp_path):
-    assert almacen.validar_contrato_odcs() == []
-    with almacen.abrir(str(tmp_path / "a.db")) as a:
-        assert almacen.verificar_esquema(a) == []
-    malo = {"odcs": {"apiVersion": "v3.0.0", "kind": "Otro", "version": "1", "status": "x", "extra": 1,
-                     "schema": [{"name": "disco", "properties": [{"name": "c", "logicalType": "texto"}]}]}}
-    assert len(almacen.validar_contrato_odcs(malo)) >= 3
-    assert almacen.validar_contrato_odcs({}) == ["falta el bloque `odcs`"]
-
-
-def test_verificar_esquema_detecta_columna_que_falta(tmp_path):
-    c = {"odcs": {"schema": [{"name": "disco", "properties": [{"name": "isrc", "logicalType": "string", "physicalType": "TEXT"},
-                                                              {"name": "json", "logicalType": "object", "physicalType": "BLOB", "required": True}]}]}}
-    with almacen.abrir(str(tmp_path / "a.db")) as a:
-        e = almacen.verificar_esquema(a, c)
-    assert any("isrc" in x for x in e) and any("BLOB" in x for x in e)

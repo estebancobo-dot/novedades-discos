@@ -111,3 +111,18 @@ def test_sin_validacion_ni_validacion_web(tmp_path, monkeypatch):
     monkeypatch.setattr(auditoria, "RAIZ", tmp_path)
     filas, _ = auditoria.auditar()
     assert filas
+
+
+def test_cumplida_solo_si_se_hizo_lo_pedido():
+    """N9.544: «las fotos van lentas» salía cumplida porque su único requisito era «lo largo se hace en GitHub»."""
+    from scraper import tareas
+    t = [{"id": "A", "estado": "en_curso"}, {"id": "B", "estado": "hecha"}, {"id": "C", "estado": "unida", "une_con": "A"}, {"id": "D", "estado": "descartada"}]
+    fin = tareas.como_acaba(t)
+    assert fin == {"A": "abierta", "B": "hecha", "C": "abierta", "D": "descartada"}
+    est = lambda reqs, tarea=None, mal=(): tareas.estado_peticion({"requisitos": reqs, "tarea": tarea}, set(mal), {"P10"}, fin)
+    assert est(["P10"], ["B"]) == ("cumplida", []) and est(["X1"]) == ("cumplida", [])
+    assert est(["P10"], ["B", "C"]) == ("pendiente", ["C"]) and est(["X1"], mal=["X1"]) == ("pendiente", ["X1"])
+    assert est(["P10"])[0] == est(["P10"], ["D"])[0] == "sin_comprobar"
+    generales = {r["id"] for r in auditoria.cargar()[1].values() if r.get("general")}
+    fotos = next(p for p in auditoria.cargar()[0]["peticiones"] if p["id"] == "Q193")
+    assert "P10" in generales and tareas.estado_peticion(fotos, set(), generales, tareas.como_acaba(tareas.cargar()))[0] in ("pendiente", "cumplida")

@@ -104,7 +104,10 @@
   "inicio.mejores_notas": "Top recent scores",
   "inicio.proximos": "Upcoming releases",
   "inicio.ver_proximos": "See all {n} upcoming",
-  "inicio.menos_conocidos": "Show {n} lesser-known albums",
+  "inicio.menos_conocidos": {
+    "one": "Show 1 lesser-known album",
+    "other": "Show {n} lesser-known albums"
+  },
   "inicio.semanas_anteriores": "Show earlier weeks",
   "cal.dia": {
     "one": "{dia}: {n} album",
@@ -207,7 +210,10 @@
   "tabla.resenas": "Reviews",
   "tabla.pais": "Country",
   "ficha.dato.pais": "Country",
-  "ficha.en_listas": "On {n} lists",
+  "ficha.en_listas": {
+    "one": "On 1 list",
+    "other": "On {n} lists"
+  },
   "tabla.nota": "Score",
   "ficha.canciones": "Tracks",
   "ficha.creditos": "Credits",
@@ -343,7 +349,10 @@
   "artista.parecidos_fuente": "Based on ListenBrainz listening data",
   "ficha.solo_impresa": "print edition only",
   "ficha.solo_impresa_tip": "The outlet only runs it in print, per AnyDecentMusic",
-  "artista.fans": "{n} fans on Deezer",
+  "artista.fans": {
+    "one": "1 fan on Deezer",
+    "other": "{n} fans on Deezer"
+  },
   "artista.fans_tip": "Artist followers on Deezer",
   "artista.escuchar_aqui": "Play their most popular songs",
   "artista.reproductor": "Artist player from Deezer",
@@ -407,7 +416,10 @@
   "dorden.nuevo": "Newest",
   "dorden.antiguo": "Oldest",
   "dorden.popular": "Most popular",
-  "d.en_listas": "On {n} year-end lists",
+  "d.en_listas": {
+    "one": "On 1 year-end list",
+    "other": "On {n} year-end lists"
+  },
   "dorden.nota": "Best rated",
   "sellos.titulo": "Labels",
   "sellos.indices": "Genres or labels",
@@ -486,7 +498,10 @@
   "artista.fin_grupo_sin": "disbanded",
   "artista.fin_persona_sin": "deceased",
   "artista.fin_otro_sin": "no longer active",
-  "artista.oyentes": "{n} listeners on ListenBrainz",
+  "artista.oyentes": {
+    "one": "1 listener on ListenBrainz",
+    "other": "{n} listeners on ListenBrainz"
+  },
   "artista.oyentes_tip": "Distinct listeners of the artist on ListenBrainz (users who log their listens)",
   "artista.alias": "Also appears as: {nombres}",
   "artista.miembros": "Members",
@@ -503,7 +518,10 @@
   "importar.titulo": "Import artists from text",
   "importar.ayuda": "Paste a list with one artist per line (or comma-separated). They are added to the artists you follow, in this browser only.",
   "importar.boton": "Add to my artists",
-  "importar.hecho": "{n} new artists added; you now follow {total}.",
+  "importar.hecho": {
+    "one": "1 new artist added; you now follow {total}.",
+    "other": "{n} new artists added; you now follow {total}."
+  },
   "importar.vacio": "No names found in the text.",
   "ficha.sin_detalle": "The reviews and links for this album could not be loaded. It may be your connection.",
   "ficha.no_abre": "That album can't be opened: it is no longer on the site or the connection failed.",

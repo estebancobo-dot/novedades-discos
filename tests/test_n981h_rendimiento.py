@@ -45,9 +45,7 @@ def test_no_encontrados_con_espera_progresiva_hacen_menos_llamadas(tmp_path):
     for nombre, factor in (("antes", 1), ("despues", 4)):
         nav = NavMB()
         m = MusicBrainz(nav, str(tmp_path / f"{nombre}.json"), 0.86, 10, 10, factor_reintento_max=factor)
-        hoy = dt.date.today()
         for dia in range(0, 120, 5):
-            simulado = hoy + dt.timedelta(days=dia)
             # el tiempo avanza: se retrasan las fechas guardadas en vez de tocar el reloj
             for v in m.cache.values():
                 v["no_encontrado"] = (dt.date.fromisoformat(v["no_encontrado"]) - dt.timedelta(days=5 if dia else 0)).isoformat()

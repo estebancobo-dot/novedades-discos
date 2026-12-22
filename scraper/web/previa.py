@@ -41,7 +41,6 @@ def _versionar_shell(base: str) -> None:
     """N9.94 (F8): los scripts site/js/*.js (N9.110) y styles.css llevan en index.html su versión por contenido (?v=<hash>). GitHub Pages no deja cambiar cabeceras;
     así el service worker puede servir index.html «de lo guardado y actualizar detrás» sin que una página vieja pida un app.js nuevo:
     cada index.html pide exactamente los archivos con los que se publicó."""
-    import hashlib
     p = os.path.join(base, "index.html")
     if not os.path.exists(p):
         return
