@@ -243,7 +243,7 @@ jobs:
           python -m scraper.web --previa || echo "No se pudo regenerar la previa"      # 11-dic: sin esto la previa de index.html queda obsoleta en las reanudaciones
           # 20-dic: en una carga PARCIAL la fase `web` aún no ha corrido (no hay site/d/*.html) y la prueba se caía en C1 sin probar nada más
           if [ "${{ steps.fases.outputs.resultado }}" = "ok" ]; then
-            CAPTURAS=1 node tests/e2e/web.mjs site || echo "La prueba en navegador tiene fallos (ver docs/validacion.md)"
+            CAPTURAS=1 node tests/e2e/web.mjs site || { echo "La prueba en navegador tiene fallos (ver docs/validacion.md)"; echo "navegador=mal" >> "$GITHUB_OUTPUT"; }
           else
             echo "Carga parcial: la web aún no se ha construido, no se prueba en navegador"
           fi
@@ -345,6 +345,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/publicar.yml/dispatches" -f ref=main
+      # N9.497: la prueba en navegador fallaba en todas las cargas y la ejecución salía en verde. Va después de publicar: los datos y la
+      # publicación ya están hechos, y la comprobación de la caché corre igual (`always()`); solo pone la ejecución en rojo para que se vea (y `aviso.yml` nombra este paso).
+      - name: La web pasa su prueba en navegador con los datos nuevos
+        if: always() && steps.validacion.outputs.navegador == 'mal'
+        run: |
+          echo "::error title=La web falla con los datos nuevos::La prueba en navegador tiene fallos (ver el paso de validación y docs/validacion.md)"
+          echo "### 🔴 La prueba en navegador falla con los datos de esta carga" >> "$GITHUB_STEP_SUMMARY"
+          exit 1
       # N9.84/A1: `actions/cache/save` ha salido en verde con «Cache save failed» (11-dic). Aquí se comprueba de verdad que la
       # clave existe en el repositorio; si no, el paso FALLA a la vista (el resto de la ejecución ya está hecho y subido).
       - name: Comprobar que la caché se guardó

@@ -2053,8 +2053,15 @@ for (const ancho of [360, 412, 768, 1280]) {
   await p.goto(BASE, { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
   await p.waitForTimeout(800);
-  const nombre = await p.evaluate(() => { const m = {}; DATOS.discos.forEach(d => { (m[d.artista] = m[d.artista] || []).push(d); }); return Object.entries(m).sort((a, b) => b[1].length - a[1].length)[0][0]; });
-  await p.evaluate(n => irArtista(n), nombre); await p.waitForSelector('[data-artista-orden]', { timeout: 15000 });
+  // N9.497: el selector solo sale si quedan 3 discos o más fuera de la discografía completa (que tiene el suyo): se busca un artista así, no el que más discos tenga hoy
+  const nombres = await p.evaluate(() => { const m = {}; DATOS.discos.forEach(d => { m[d.artista] = (m[d.artista] || 0) + 1; }); return Object.entries(m).filter(x => x[1] >= 3).sort((a, b) => b[1] - a[1]).slice(0, 25).map(x => x[0]); });
+  let nombre = '';
+  for (const n of nombres) {
+    await p.evaluate(x => irArtista(x), n);
+    if (await p.waitForSelector('[data-artista-orden]', { timeout: 2500 }).then(() => true, () => false)) { nombre = n; break; }
+  }
+  if (!nombre) aceptacion(false, 'ficha de artista: orden de sus discos (hoy ningún artista tiene 3 discos fuera de su discografía)', 'D1');
+  else {
   const r = await p.evaluate(() => {
     const x = (f, n, d) => ({ fecha: f, nota: n, destacado: d });
     const a = [x('2026-01-01', 5, false), x('2026-03-01', 9, false), x('2026-02-01', 7, true)];
@@ -2066,6 +2073,7 @@ for (const ancho of [360, 412, 768, 1280]) {
   await p.selectOption('[data-artista-orden]', 'nota'); await p.waitForTimeout(400);
   const sel = await p.evaluate(() => ({ valor: document.querySelector('[data-artista-orden]').value, rej: document.querySelectorAll('[data-seccion$="-discos"] .tarjeta').length }));
   comprobar(r.nota === '9,7,5' && r.dest[0] === 'D' && r.fecha === '03,02,01' && r.opciones === 'fecha,nota,destacados' && sel.valor === 'nota' && sel.rej > 0, `ficha de artista (${nombre}): orden de sus discos por fecha, nota y destacados primero (${JSON.stringify({ ...r, ...sel })})`, 'D1');
+  }
   await ctx.close();
 }
 // N4.26: Mi música se puede guardar en un archivo y recuperar después de vaciar el navegador

@@ -277,6 +277,16 @@ def test_la_cache_de_actions_se_guarda_antes_de_validar():
     assert pasos[-1]["name"].startswith("Comprobar que la caché se guardó")
 
 
+def test_una_carga_con_la_web_rota_sale_en_rojo_sin_dejar_de_publicar_los_datos():
+    """N9.497: las 23 cargas del 14 al 22-dic que probaron la web fallaron y salieron en verde (`|| echo`)."""
+    pasos = _pasos_datos()
+    val = _indice(pasos, lambda p: p.get("id") == "validacion")
+    pub = _indice(pasos, lambda p: "publicar.yml/dispatches" in str(p.get("run", "")))
+    rojo = _indice(pasos, lambda p: "outputs.navegador" in str(p.get("if", "")))
+    assert "navegador=mal" in pasos[val]["run"] and val < pub < rojo
+    assert "always()" in pasos[rojo]["if"] and "exit 1" in pasos[rojo]["run"]
+
+
 def test_la_validacion_tiene_su_propio_tope_de_tiempo():
     val = next(p for p in _pasos_datos() if p.get("id") == "validacion")
     assert 5 <= val["timeout-minutes"] <= 20
