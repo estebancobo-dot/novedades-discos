@@ -2124,5 +2124,35 @@
    "sha": "8151332616",
    "fecha": "2026-12-20T21:29:30+00:00"
   }
+ },
+ "etiquetas_extra": {
+  "discos_sin_subgenero": 8601,
+  "con_subgenero_tras_extra": 2808,
+  "consultas": {
+   "wikidata": 23,
+   "deezer": 2756,
+   "discogs": 540,
+   "theaudiodb": 1205,
+   "tidal": 176
+  },
+  "omitidas": {
+   "theaudiodb": 2550
+  },
+  "llamadas_reales": {
+   "wikidata": 23,
+   "deezer": 2745,
+   "discogs": 278,
+   "theaudiodb": 1205,
+   "tidal": 176
+  },
+  "desde_cache": {
+   "discogs": 262,
+   "deezer": 11
+  },
+  "bloqueos": {},
+  "avisos": [],
+  "discos_con_error": 0,
+  "errores_disco": [],
+  "lastfm_sin_clave": true
  }
 }
