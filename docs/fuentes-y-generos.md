@@ -104,7 +104,7 @@ cada web, en `data/terminos.yaml`. Los análisis anteriores están en el histori
 | Exclaim, Albumism | su RSS da 404 |
 | Blabbermouth | 30 titulares y sin páginas |
 
-Queda una opción gratis sin explotar: el volcado mensual de Discogs (licencia libre), útil para estilos, sellos y textos de artista (N9.412).
+Queda una opción gratis sin explotar: el volcado mensual de Discogs (licencia libre), útil para estilos, sellos y textos de artista (N9.412); el 22-dic bloqueó al proceso de GitHub (403) y quedó apagada.
 
 ## Datos y reseñas de cada disco
 
