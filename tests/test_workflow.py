@@ -12,9 +12,12 @@ def test_la_recogida_se_para_sola_antes_del_limite_del_trabajo():
     txt = open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read()
     wf = yaml.safe_load(txt)
     limite_trabajo = wf["jobs"]["datos"]["timeout-minutes"]
-    m = re.search(r"timeout (?:--preserve-status )?-s TERM (\d+)m", txt)
-    assert m, "el paso de la recogida debe usar timeout"
-    assert int(m.group(1)) < limite_trabajo - 10
+    from scraper.config import cargar_config      # N9.450: los minutos salen de la configuración
+    assert "timeout --preserve-status -s TERM ${MIN}m" in txt and "['persistencia']['limite_carga_min']" in txt
+    # parada ordenada (90 s) + empaquetar y guardar la caché + validación con su tope: tiene que caber antes de que corte GitHub (360)
+    val = next(p for p in wf["jobs"]["datos"]["steps"] if p.get("id") == "validacion")["timeout-minutes"]
+    assert int(cargar_config()["persistencia"]["limite_carga_min"]) + 20 + val <= limite_trabajo < 360
+    assert "tests/e2e/web_paralelo.sh" in txt     # N9.434
     assert "-eq 124" in txt                      # el paro a propósito no es un fallo
     # y la memoria de páginas se guarda siempre, también si algo falla
     guardar = [p for p in wf["jobs"]["datos"]["steps"] if str(p.get("uses", "")).startswith("actions/cache/save")]
@@ -396,3 +399,28 @@ def test_toda_prueba_de_navegador_la_lanza_alguien():
     usados = {g for g in guiones if g in lanza}
     usados |= {g for g in guiones for u in usados if g in (raiz / "tests/e2e" / u).read_text(encoding="utf-8")}
     assert guiones - usados - a_mano == set()
+
+
+def test_todos_los_trabajos_tienen_tope_de_tiempo():
+    """N9.537: un trabajo sin tope se queda 6 horas colgado y bloquea su cola."""
+    import glob
+    for p in glob.glob(os.path.join(RAIZ, ".github/workflows/*.yml")):
+        with open(p, encoding="utf-8") as f:
+            for nombre, t in yaml.safe_load(f)["jobs"].items():
+                assert t.get("timeout-minutes"), f"{os.path.basename(p)}: {nombre}"
+
+
+def test_quien_lanza_las_pantallas_instala_lo_que_piden():
+    """22-dic-2026: la prueba de accesibilidad pidió axe-core y publicar.yml no lo instalaba: la comprobación de la web publicada falló sin mirar nada."""
+    import glob
+    piden = set()
+    for p in glob.glob(os.path.join(RAIZ, "tests/e2e/pantallas/*.cjs")):
+        with open(p, encoding="utf-8") as f:
+            piden |= {m.split("/")[0] for m in re.findall(r"""(?:require|require\.resolve)\(['"]([a-z][^'"]*)['"]\)""", f.read())}
+    piden -= {"path", "fs", "http", "os", "url"} | {m for m in piden if m.startswith("node:")}
+    assert "axe-core" in piden and "playwright" in piden
+    for p in glob.glob(os.path.join(RAIZ, ".github/workflows/*.yml")):
+        with open(p, encoding="utf-8") as f:
+            txt = f.read()
+        if "tests/e2e/pantallas" in txt:
+            assert not (falta := {m for m in piden if f"{m}@" not in txt}), f"{os.path.basename(p)} no instala {falta}"

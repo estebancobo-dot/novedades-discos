@@ -71,16 +71,25 @@ def desviacion_pct(estimado: float | None, real: float | None) -> float | None:
     return None if not estimado or real is None else round(100 * (real - estimado) / estimado, 1)
 
 
+def cache_de_fase(f: dict) -> str:
+    """N9.450: cuántas páginas salieron de las guardadas y cuántas se pidieron a la red en esta fase."""
+    s = list((f.get("servicios") or {}).values())
+    if not s:
+        return "—"
+    red, cache = (sum(int(x.get(k, 0)) for x in s for k in ks) for ks in (("red",), ("cache", "304", "404_cache")))
+    return f"{cache} / {red} ({100 * cache / ((red + cache) or 1):.0f} % guardadas)"
+
+
 def resumen_fases_md(estado: dict) -> str:
     """Tabla para GITHUB_STEP_SUMMARY: por fase, segundos, unidades, ritmo (minutos por 1.000) y estimado frente a real."""
-    L = ["### Tiempo medido por fase", "", "| Fase | Estado | Segundos | Unidades | Min por 1.000 | Estimado | Desvío |", "|---|---|---:|---:|---:|---:|---:|"]
+    L = ["### Tiempo medido por fase", "", "| Fase | Estado | Segundos | Unidades | Min por 1.000 | Estimado | Desvío | Guardadas / pedidas |", "|---|---|---:|---:|---:|---:|---:|---:|"]
     for n, f in (estado.get("fases") or {}).items():
         u = f.get("unidades") or {}
         r = ritmo_reciente(u.get("muestras") or [])
         ritmo = "—" if not r else "%.1f" % (1000 / r / 60)
         desv = f.get("desviacion_pct")
         L.append(f"| {n} | {f.get('estado', '—')} | {f.get('segundos', '—')} | {u.get('hechas', '—')}/{u.get('total', '—')} | "
-                 f"{ritmo} | {f.get('estimado_seg', '—')} | {'—' if desv is None else '%+.0f %%' % desv} |")
+                 f"{ritmo} | {f.get('estimado_seg', '—')} | {'—' if desv is None else '%+.0f %%' % desv} | {cache_de_fase(f)} |")
     return "\n".join(L) + "\n"
 
 

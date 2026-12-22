@@ -230,6 +230,18 @@ def git_guardar(mensaje: str, rutas: list[str] | None = None, config: dict | Non
         raise RuntimeError(f"no se pudo subir a git tras {reintentos} intentos")
 
 
+def guardar_cierre(estado: dict, mensaje: str, config: dict | None = None) -> bool:
+    """N9.537: guarda al cerrar una fase. Si la red falla, el commit queda hecho en local, se apunta el aviso y lo sube la fase siguiente;
+    la última subida («ejecución terminada») sí falla a la vista si tampoco puede."""
+    try:
+        git_guardar(mensaje, config=config)
+        return True
+    except (RuntimeError, OSError, subprocess.CalledProcessError) as e:
+        estado.setdefault("avisos", []).append(f"no se pudo subir «{mensaje}»: {e}")
+        print(f"::warning title=Subida pendiente::{mensaje}: {e}. Se vuelve a intentar al acabar la fase siguiente.", flush=True)
+        return False
+
+
 def punto_de_control(mensaje: str, p_estado: str, config: dict | None = None) -> bool:
     """A3: commit ligero con el estado de la ejecución y las cachés pequeñas. Nunca para el trabajo: devuelve False si falla."""
     config = config if config is not None else cargar_config()
@@ -379,6 +391,11 @@ def _cerrar_parcial(p_estado: str, estado: dict, config: dict, git: bool, nombre
         estado["fases"].setdefault(nombre, {}).update({"estado": "parcial", "fin": ahora()})
     estado.update({"parcial": True, "motivo_parcial": motivo, "parada": ahora(), "terminada": False})
     _guardar(p_estado, estado)
+    try:                                                    # N9.447: las cifras también se escriben al parar, no solo al terminar
+        registrar_metricas(estado, config)
+        resumen_en_action(estado)
+    except Exception as e:                                  # noqa: BLE001
+        print(f"(métricas no guardadas: {type(e).__name__}: {e})", flush=True)
     escribir_estado()
     if git:
         punto_de_control(f"Datos ({estado.get('modo')}): punto de control, parada parcial en {nombre or 'entre fases'}", p_estado, config)
@@ -484,9 +501,11 @@ def _main(args: list[str]) -> int:
     for nombre, modulo, extra in pendientes(estado):
         if _PARANDO.is_set():
             return _cerrar_parcial(p_estado, estado, config, git, None, "tiempo")
-        if not modulo_existe(modulo):
-            estado["fases"][nombre] = {"estado": "hecha", "nota": "módulo no disponible", "fin": ahora()}
-            continue
+        if not modulo_existe(modulo):                       # N9.537: antes se daba por hecha y la carga acababa en verde sin esa fase
+            estado["fases"][nombre] = {"estado": "fallida", "nota": f"no existe el módulo {modulo}", "fin": ahora()}
+            _guardar(p_estado, estado)
+            print(f"!! La fase {nombre} no se puede hacer: no existe el módulo {modulo}.", flush=True)
+            return 1
         argv = [sys.executable, "-u", "-m", "scraper.punto_control", modulo, *extra]
         if nombre == "recoger":
             # la completa también conserva lo recogido antes (--fusionar): fuentes como Heavy Harmonies solo enseñan lo
@@ -498,7 +517,10 @@ def _main(args: list[str]) -> int:
             if fechas:
                 argv.append(f"--fechas={fechas}")
         print(f"== {nombre} ({ahora()})", flush=True)
-        estado["fases"][nombre] = {"estado": "en_curso", "inicio": ahora()}
+        previa = estado["fases"].get(nombre) or {}          # N9.447: si ya se había empezado en otra pasada, su tiempo y sus peticiones se suman
+        previa = previa if previa.get("estado") in ("parcial", "fallida", "en_curso") else {}
+        estado["fases"][nombre] = {"estado": "en_curso", "inicio": ahora(), "segundos": previa.get("segundos", 0),
+                                   **({"servicios": previa["servicios"]} if previa.get("servicios") else {})}
         try:                                                # N9.317: estimado al empezar = lo que tardó la última vez
             est0 = estimado_inicial((cargar_estado(ruta((config.get("rutas") or {}).get("metricas_carga", "data/metricas_carga.json"))) or {}).get("ejecuciones"), nombre)
             if est0:
@@ -517,7 +539,7 @@ def _main(args: list[str]) -> int:
         with SubidaPeriodica(cada, lambda: punto_de_control(f"Datos ({modo}): punto de control en la fase {nombre}", p_estado, config)):
             r = _correr(argv, espera_parada)
         fase = estado["fases"][nombre]
-        fase.update({"fin": ahora(), "segundos": round(time.time() - t0)})
+        fase.update({"fin": ahora(), "segundos": previa.get("segundos", 0) + round(time.time() - t0), "pasadas": previa.get("pasadas", 0) + 1})
         fase["desviacion_pct"] = desviacion_pct(fase.get("estimado_seg"), fase["segundos"])      # N9.317: estimado frente a real
         if "NOVEDADES_METRICAS_FASE" not in env_previo:
             os.environ.pop("NOVEDADES_METRICAS_FASE", None)
@@ -525,11 +547,11 @@ def _main(args: list[str]) -> int:
             if vol.get("unidades"):                         # N9.317: unidades hechas y totales que la fase vuelca (si las sabe)
                 fase["unidades"] = vol["unidades"]
             if vol.get("hosts"):
-                fase["servicios"] = vol["hosts"]
-                fase["peticiones"] = vol.get("peticiones", 0)
+                fase["servicios"] = sumar_servicios([previa.get("servicios"), vol["hosts"]])
+                fase["peticiones"] = previa.get("peticiones", 0) + vol.get("peticiones", 0)
                 estado["contadores"] = sumar_servicios([f.get("servicios") for f in estado["fases"].values()])
         try:
-            fase["cache_nuevos"] = sum(contar_ficheros_nuevos(os.path.join(RAIZ, r), t0) for r in rutas_fuera_de_git(config))
+            fase["cache_nuevos"] = previa.get("cache_nuevos", 0) + sum(contar_ficheros_nuevos(os.path.join(RAIZ, r), t0) for r in rutas_fuera_de_git(config))
         except Exception:                                   # noqa: BLE001 — una métrica nunca para la carga
             pass
         if r == codigo_parcial(config) or (_PARANDO.is_set() and r != 0):
@@ -543,7 +565,7 @@ def _main(args: list[str]) -> int:
             _guardar(p_estado, estado)
             escribir_estado()
             if git:
-                git_guardar(f"Datos ({modo}): fase {nombre} fallida (no crítica)", config=config)
+                guardar_cierre(estado, f"Datos ({modo}): fase {nombre} fallida (no crítica)", config)
             continue
         if r != 0:
             fase["estado"] = "fallida"
@@ -559,7 +581,7 @@ def _main(args: list[str]) -> int:
         _guardar(p_estado, estado)
         escribir_estado()
         if git:
-            git_guardar(f"Datos ({modo}): fase {nombre}", config=config)
+            guardar_cierre(estado, f"Datos ({modo}): fase {nombre}", config)
     if _PARANDO.is_set():                                   # TERM durante la última fase, ya terminada
         return _cerrar_parcial(p_estado, estado, config, git, None, "tiempo")
     estado["terminada"] = True

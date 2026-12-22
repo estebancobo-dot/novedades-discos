@@ -530,3 +530,51 @@ def test_metricas_por_servicio_e_identidad_de_ejecucion(tmp_path, monkeypatch):
     assert reg["servicios"]["a.com"] == {"red": 7, "cache": 1, "304": 3}
     assert (reg["llamadas_red"], reg["llamadas_cache"]) == (7, 11)
     assert reg["ejecucion"]["id"] == "123-2" and reg["fases"]["recoger"]["servicios"]["a.com"]["red"] == 5
+
+
+def test_el_tiempo_y_las_peticiones_de_una_fase_cortada_se_suman(entorno, monkeypatch):
+    """N9.447: la carga del 21-dic duró 13 h 20 min y constaba como 5 h 19 min, porque cada reanudación pisaba lo anterior."""
+    estado, _ = entorno
+
+    def pasada(codigo, red):
+        def correr(argv, espera=90):
+            if argv[4] == "scraper.enriquecer":
+                with open(os.environ["NOVEDADES_METRICAS_FASE"], "w") as f:
+                    json.dump({"hosts": {"mb": {"red": red, "cache": 1}}, "peticiones": red}, f)
+                return codigo
+            return 0
+        return correr
+    monkeypatch.setattr(pipeline, "_correr", pasada(75, 40))
+    assert pipeline.main([]) == 75
+    e = json.loads(estado.read_text())
+    e["fases"]["enriquecer"]["segundos"] = 1000
+    estado.write_text(json.dumps(e))
+    monkeypatch.setattr(pipeline, "_correr", pasada(0, 2))
+    assert pipeline.main(["--solo-reanudar"]) == 0
+    f = json.loads(estado.read_text())["fases"]["enriquecer"]
+    assert f["segundos"] >= 1000 and f["servicios"]["mb"] == {"red": 42, "cache": 2} and f["peticiones"] == 42
+    from scraper.estado import cache_de_fase
+    assert cache_de_fase(f).startswith("2 / 42")
+
+
+def test_si_falta_un_modulo_la_carga_no_acaba_en_verde(entorno, monkeypatch):
+    estado, _ = entorno
+    monkeypatch.setattr(pipeline, "_correr", lambda argv, espera=90: 0)
+    monkeypatch.setattr(pipeline, "modulo_existe", lambda m: m != "scraper.clasificar")
+    assert pipeline.main([]) == 1
+    assert json.loads(estado.read_text())["fases"]["clasificar"]["estado"] == "fallida"
+
+
+def test_un_corte_de_red_al_cerrar_una_fase_no_mata_la_carga(entorno, monkeypatch):
+    estado, _ = entorno
+    monkeypatch.setattr(pipeline, "_correr", lambda argv, espera=90: 0)
+    subidas = []
+
+    def git(mensaje, rutas=None, config=None):
+        subidas.append(mensaje)
+        if mensaje.endswith(": fase recoger"):
+            raise RuntimeError("no se pudo subir a git tras 4 intentos")
+    monkeypatch.setattr(pipeline, "git_guardar", git)
+    assert pipeline.main(["--git"]) == 0
+    e = json.loads(estado.read_text())
+    assert e["terminada"] and any("no se pudo subir" in a for a in e["avisos"]) and subidas[-1].endswith("ejecución terminada")

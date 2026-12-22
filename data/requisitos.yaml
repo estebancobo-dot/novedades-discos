@@ -1138,6 +1138,12 @@ requisitos:
   capa: procesos
   comprobaciones:
   - tamano_ficheros
+- id: P43
+  texto: 'Ningún fichero de la web se acerca a su tope de tamaño sin avisar: aviso al 70 % y fallo al 90 %'
+  origen: data/tareas.yaml (N9.436)
+  capa: procesos
+  comprobaciones:
+  - presupuesto_web
 - id: P40
   texto: 'El sitio publicado (site/) no se acerca al límite de 1 GB de GitHub Pages: aviso al 85 %, fallo al 95 %'
   origen: data/tareas.yaml (N9.308)

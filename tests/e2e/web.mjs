@@ -589,7 +589,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const disco = x.discos.find(d => d.fecha <= hoy && /^[A-Za-z]{6}/.test(d.titulo) && d.titulo.length >= 8 && !/^(the|a|an)\b/i.test(d.titulo) && pre[d.titulo.slice(0, 7).toLowerCase()] === 1);
     return { artista, n: c[artista], disco: disco && { id: disco.id, q: disco.titulo.slice(0, 7), titulo: disco.titulo } };
   });
-  await p.fill('#q', sug.artista.slice(0, 5));
+  const trozo = sug.artista.slice(0, Math.max(5, sug.artista.length - 2));      // casi entero: con 5 letras («under») van antes, y bien, Underworld y Underoath
+  await p.fill('#q', trozo);
   await p.locator('#sugerencias:not([hidden]) [data-artista]').first().waitFor({ timeout: 8000 }).catch(() => {});
   const sugArt = await p.evaluate(a => [...document.querySelectorAll('#sugerencias [data-artista]')].some(li => li.dataset.artista === a), sug.artista);
   const aria = await p.getAttribute('#q', 'aria-expanded');
@@ -606,7 +607,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await p.locator(`#sugerencias [data-id="${sug.disco.id}"]`).first().click().catch(() => {});
   const abreDisco = await p.locator(`dialog#ficha[open]:not([aria-busy])[data-id="${sug.disco.id}"]`).waitFor({ timeout: 10000 }).then(() => true).catch(() => false);
   comprobar(sugArt && aria === 'true' && trasArtista.nombre === sug.artista && trasArtista.cerrada && trasArtista.tarjetas >= sug.n && abreDisco,
-    `buscador con sugerencias: «${sug.artista.slice(0, 5)}» sugiere ${sug.artista} (con el teclado abre su página) y un título abre su disco`, 'U9');
+    `buscador con sugerencias: «${trozo}» sugiere ${sug.artista} (con el teclado abre su página) y un título abre su disco`, 'U9');
   if (abreDisco) { await p.keyboard.press('Escape'); await p.waitForTimeout(200); }
   // una búsqueda con errata (le falta una letra: «Intesifier») propone los discos de nombre parecido
   const conErrata = sug.disco.titulo.slice(0, 4) + sug.disco.titulo.slice(5);

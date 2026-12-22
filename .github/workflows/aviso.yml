@@ -18,6 +18,7 @@ permissions:
 jobs:
   avisar:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     # ruido fuera: las pruebas solo avisan si fallan; la publicación de la rama, solo si falla
     if: >-
       github.event.workflow_run.name == 'Actualización de datos y web'

@@ -49,7 +49,7 @@ jobs:
   datos:
     if: inputs.modo != 'publicar' && inputs.modo != 'humo'
     runs-on: ubuntu-latest
-    timeout-minutes: 340          # el máximo de GitHub son 360; lo pendiente sigue al día siguiente
+    timeout-minutes: 355          # el máximo de GitHub son 360. La carga se para sola antes (persistencia.limite_carga_min) y quedan 45 min para guardar y validar
     steps:
       # 7-dic (N1.2): las cargas de datos trabajan SOLO en la rama `datos` (con el código de main) y solo suben a `datos`.
       # Así un cambio de la web en main no choca con una carga larga, ni espera a que acabe. La web se publica
@@ -123,11 +123,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # El proceso se para solo a los 320 min (antes del límite de 340): así el paso termina con normalidad, se guarda la
+          # El proceso se para solo a los minutos que dice data/config.yaml (persistencia.limite_carga_min): así el paso termina con normalidad, se guarda la
           # memoria de páginas leídas y la siguiente ejecución reanuda. (6-dic: GitHub lo cortó a mitad, la memoria no se guardó
           # y se perdieron 5 h 40 min de trabajo.)
           # --preserve-status: si el pipeline para ordenadamente (código 75), el paso ve ese 75 y no un 124 genérico.
-          LIMITE="timeout --preserve-status -s TERM 320m"
+          MIN=$(python -c "from scraper.config import cargar_config as c; print(int(c()['persistencia']['limite_carga_min']))")
+          LIMITE="timeout --preserve-status -s TERM ${MIN}m"
           if [ "$MODO" = "reanudar" ] || { [ "$EVENTO" = "schedule" ] && [ "$CRON" = "47 4 * * *" ]; }; then
             ORDEN="python -m scraper.pipeline --solo-reanudar --git"
           elif [ "$MODO" = "completa" ]; then
@@ -152,7 +153,7 @@ jobs:
             echo "resultado=ok" >> "$GITHUB_OUTPUT"
           elif [ $c -eq 75 ] || [ $c -eq 124 ] || [ $c -eq 143 ]; then
             echo "resultado=parcial" >> "$GITHUB_OUTPUT"
-            echo "::warning title=Carga PARCIAL (código $c)::Parada a los 320 min a propósito: el estado queda «parcial» en la rama datos y la siguiente ejecución continúa por la fase pendiente. No es un éxito completo."
+            echo "::warning title=Carga PARCIAL (código $c)::Parada a los $MIN min a propósito: el estado queda «parcial» en la rama datos y la siguiente ejecución continúa por la fase pendiente. No es un éxito completo."
             { echo "### ⚠️ Carga PARCIAL (código de salida $c)"; echo; echo "Se paró por tiempo antes del límite de GitHub. Las cachés pequeñas y el estado se subieron como punto de control; la siguiente ejecución sigue desde la fase pendiente."; echo; } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "resultado=fallo" >> "$GITHUB_OUTPUT"
@@ -230,7 +231,7 @@ jobs:
         id: validacion
         if: always() && (steps.fases.outputs.resultado == 'ok' || steps.fases.outputs.resultado == 'parcial')
         continue-on-error: true            # un fallo de validación se ve en rojo en el resumen; no borra los datos
-        timeout-minutes: 12                # 21-dic (N9.303): tope propio (suele tardar 6-10 min). Si se cuelga (npm, Chromium, Lighthouse), el paso se corta y no se come el margen del trabajo; la caché ya está guardada
+        timeout-minutes: 20                # 21-dic (N9.303): tope propio (suele tardar 6-10 min). Si se cuelga (npm, Chromium, Lighthouse), el paso se corta y no se come el margen del trabajo; la caché ya está guardada
         env:
           URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
@@ -239,7 +240,8 @@ jobs:
           python -m scraper.web --previa || echo "No se pudo regenerar la previa"      # 11-dic: sin esto la previa de index.html queda obsoleta en las reanudaciones
           # 20-dic: en una carga PARCIAL la fase `web` aún no ha corrido (no hay site/d/*.html) y la prueba se caía en C1 sin probar nada más
           if [ "${{ steps.fases.outputs.resultado }}" = "ok" ]; then
-            CAPTURAS=1 node tests/e2e/web.mjs site || { echo "La prueba en navegador tiene fallos (ver docs/validacion.md)"; echo "navegador=mal" >> "$GITHUB_OUTPUT"; }
+            # N9.434: las tres partes de la prueba a la vez
+            CAPTURAS=1 bash tests/e2e/web_paralelo.sh site || { echo "La prueba en navegador tiene fallos (ver docs/validacion.md)"; echo "navegador=mal" >> "$GITHUB_OUTPUT"; }
           else
             echo "Carga parcial: la web aún no se ha construido, no se prueba en navegador"
           fi

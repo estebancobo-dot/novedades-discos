@@ -28,6 +28,7 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
+    timeout-minutes: 45            # N9.537: sin tope, una publicación colgada bloqueaba la cola 6 horas
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
@@ -94,7 +95,7 @@ jobs:
         with: {node-version: 22}
       - name: Comprobar la web publicada
         run: |
-          npm install --no-save --no-package-lock playwright@1.63.0
+          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2
           npx playwright install --with-deps chromium
           sleep 30                         # GitHub Pages tarda unos segundos en servir la versión nueva
           node tests/e2e/vivo.mjs "${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}"

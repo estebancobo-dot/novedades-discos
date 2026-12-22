@@ -798,6 +798,24 @@ def tamano_ficheros(c):
 
 
 # ---- N9.308 / N9.309 (bloque propio): tamaño del sitio publicado e identificadores únicos
+def estado_presupuesto(ocup: list, u: dict) -> tuple[str, float, str, list]:
+    """N9.436: cuánto se acerca cada tipo de fichero de la web a su tope (`web.presupuesto_bytes`): avisa antes de llegar."""
+    peor, tipo, *_ = ocup[0]
+    aviso, fallo = float(u.get("aviso_pct", 70)), float(u.get("fallo_pct", 90))
+    return ("fallo" if peor >= fallo else "aviso" if peor >= aviso else "ok", peor,
+            f"el que más se acerca a su tope es «{tipo}», al {peor:.0f} % (aviso {aviso:.0f} %, fallo {fallo:.0f} %)",
+            [f"{t}: {m / 1e6:.2f} MB de {p / 1e6:.2f} ({pct:.0f} %)" for pct, t, m, p in ocup if pct >= aviso])
+
+
+@comprobacion
+def presupuesto_web(c):
+    from .web.manifiesto import ocupacion
+    ocup = ocupacion(ruta("site"), (c.config.get("web") or {}).get("presupuesto_bytes"))
+    if not any(t == "anio" for _, t, *_ in ocup):
+        return R("sin_datos", None, "la web no está generada")
+    return R(*estado_presupuesto(ocup, c.umb.get("presupuesto_web") or {}))
+
+
 @comprobacion
 def tamano_sitio(c):
     """N9.308: GitHub Pages admite un sitio publicado de hasta 1 GB. Mide `site/` y avisa al 70 %, falla al 90 % (umbrales en `validacion.tamano_sitio`)."""
