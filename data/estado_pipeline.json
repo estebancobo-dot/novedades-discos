@@ -7630,6 +7630,11 @@
    "segundos": 4,
    "desviacion_pct": 0.0,
    "cache_nuevos": 0
+  },
+  "portadas": {
+   "estado": "en_curso",
+   "inicio": "2026-12-22T03:37:47+00:00",
+   "estimado_seg": 4908
   }
  },
  "ejecucion": {
