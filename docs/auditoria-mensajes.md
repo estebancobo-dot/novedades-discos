@@ -4,11 +4,11 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 
 | Evidencia | Peticiones |
 |---|---:|
-| 🟢 navegador | 20 |
-| 🟡 solo datos | 124 |
+| 🟢 navegador | 24 |
+| 🟡 solo datos | 148 |
 | 🟠 sin prueba | 8 |
 | ⏳ pendiente del plan | 8 |
-| 🔴 falla | 29 |
+| 🔴 falla | 32 |
 | ⛔ rechazada por una regla tuya | 1 |
 
 ## Peticiones por revisar (naranja y rojo)
@@ -89,6 +89,12 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 - **Q121** (mensaje 218): Analizar todos los registros de las capturas de datos de las cargas largas: había muchos errores en el último día
   - P9 · peticiones_registradas: fallo
 - **Q122** (mensaje 221): Resultado de la prueba de Tidal en el móvil: funcionan todos menos 4 y 5 (búsquedas web de tidal.com); usar los que funcionan
+  - P9 · peticiones_registradas: fallo
+- **Q214** (mensaje 467): Saber si están todas las tareas, su orden y cómo hacerlas, y si se ha repasado también la auditoría anterior de código, documentos y tareas
+  - P9 · peticiones_registradas: fallo
+- **Q219** (mensaje 478): Que las funciones, el uso y la comodidad de nuestras pantallas frente a las mejores webs tengan su propio bloque de tareas
+  - P9 · peticiones_registradas: fallo
+- **Q220** (mensaje 479): No trabajar en más años que los del catálogo: no lo ha pedido
   - P9 · peticiones_registradas: fallo
 
 ## Todas las peticiones
@@ -285,7 +291,38 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q188 | 433 | Revisar los registros de las cargas y los ficheros que desbordan GitHub; no tener que crear una cuenta sin sab | 🟡 solo datos | P10 |
 | Q189 | 434 | Que las tareas tengan orden, fases y bloques claros en vez de cientos sueltas | 🟡 solo datos | P10 |
 | Q190 | 436 | Que aguante años de artistas, álbumes e información y entidades nuevas, en velocidad, búsqueda y cargas | 🟡 solo datos | P10 |
+| Q191 | 437 | Con 20 años de discos: filtrar 2014 por género y ordenarlo, un listado de sellos y una búsqueda como la de Spo | 🟡 solo datos | P10 |
+| Q192 | 438 | Revisar todos los documentos para saber de verdad las tareas, su estado, su validación y su orden | 🟡 solo datos | P10 |
+| Q193 | 439 | La portada parpadea y no carga al bajar; todas las imágenes van lentas; navegación mala y lenta | 🟡 solo datos | P10 |
+| Q194 | 439 | Qué documentos se usan de verdad y por qué hay tantos | 🟡 solo datos | P10 |
+| Q195 | 440 | Permiso para repetir la publicación del arreglo del parpadeo | 🟡 solo datos | P10 |
+| Q196 | 442 | Revisar al completo los registros de los workflows de datos | 🟡 solo datos | P10 |
+| Q197 | 444 | Las fotos salen lentas al bajar rápido y al abrir fichas; al recargar sigue el parpadeo | 🟡 solo datos | P10 |
+| Q198 | 444 | Revisar en detalle cada fichero del código subido y saber por qué se llenan los recursos de GitHub | 🟡 solo datos | P10 |
+| Q199 | 445 | Cuántos ficheros hay, si están revisados uno a uno por bloques funcionales y unidos a tareas; las imágenes se  | 🟡 solo datos | P10 |
+| Q200 | 446 | Revisar también todos los documentos (si sobran, su estructura y si se usan) y decir de cada fichero si está h | 🟡 solo datos | P10 |
+| Q201 | 448 | Ver en el chat la lista de tareas y que el trabajo avance de verdad entre mensajes | 🟡 solo datos | P10 |
+| Q202 | 450 | Hacer lo mejor con los documentos: mover o borrar los que no valgan y dejar solo los que sirvan al implementar | 🟡 solo datos | P10 |
+| Q203 | 451 | Que las imágenes vayan bien en todas las pantallas, no solo en el listado | 🟡 solo datos | P10 |
+| Q204 | 452 | El listado y el resto de pantallas tardan en cargar: auditoría de todas | 🟡 solo datos | P10 |
+| Q205 | 453 | No arreglar a medias ni improvisar: auditoría completa con causas, opciones y mejoras antes de tocar | 🟡 solo datos | P10 |
+| Q206 | 456 | Lanzar ayudantes en paralelo, acabar el análisis de todos los ficheros y documentos y dejar una lista de tarea | 🟡 solo datos | P10 |
+| Q207 | 459 | Fotos con soluciones conocidas y no código propio, y portadas grandes en listados y fichas y fotos grandes de  | 🟡 solo datos | P10 |
+| Q208 | 460 | Revisar los pantallazos y las webs accesibles y resolver el tema de las imágenes al completo, de una vez | 🟡 solo datos | P10 |
+| Q209 | 461 | Listas con fotos grandes como las de Rate Your Music, como otra opción además de los cuadros y la lista pequeñ | 🟢 navegador | X150 |
+| Q210 | 463 | Analizar las formas de ver los discos de las otras webs y dar esas opciones | 🟢 navegador | X150 |
+| Q211 | 464 | Revisar código, pantallas propias, webs accesibles y pantallazos, mezclarlo todo y cerrar la carga de imágenes | 🟡 solo datos | P10, X150 |
+| Q212 | 465 | Mirar todas las pantallas y no solo la principal, que además cambia según los filtros | 🟢 navegador | X150 |
+| Q213 | 466 | Que carguen bien las imágenes en la ficha del álbum, el artista, las listas del año, el calendario y los favor | 🟢 navegador | X150 |
+| Q214 | 467 | Saber si están todas las tareas, su orden y cómo hacerlas, y si se ha repasado también la auditoría anterior d | 🔴 falla | P9 |
+| Q215 | 469 | Nada a medias: si GitHub no puede guardar todos los ficheros al crecer, buscar otra solución | 🟡 solo datos | P10 |
+| Q216 | 470 | Sí a los repositorios de portadas de 2025 y 2026; y saber si Deezer deja copiar sus portadas a una web sin áni | 🟡 solo datos | P10 |
+| Q217 | 476 | Sí a la copia completa; qué queda para cerrar las imágenes, si se usa lo más moderno o algo hecho a mano, si s | 🟡 solo datos | P10 |
+| Q218 | 477 | Lanzar en paralelo todas las tareas del bloque de imágenes, si se puede | 🟡 solo datos | P10 |
+| Q219 | 478 | Que las funciones, el uso y la comodidad de nuestras pantallas frente a las mejores webs tengan su propio bloq | 🔴 falla | P9 |
+| Q220 | 479 | No trabajar en más años que los del catálogo: no lo ha pedido | 🔴 falla | P9 |
+| Q221 | 483 | Hacer las siete tareas de la web ya analizadas en una sola subida mientras se copian las portadas | 🟡 solo datos | P10 |
 
-## Mensajes que no piden nada (258)
+## Mensajes que no piden nada (276)
 
-435, 421, 416, 417, 413, 414, 415, 408, 409, 410, 411, 406, 404, 405, 403, 402, 401, 400, 399, 398, 397, 396, 395, 394, 393, 390, 391, 392, 386, 387, 388, 389, 384, 385, 383, 382, 380, 381, 379, 378, 377, 376, 375, 373, 372, 371, 370, 369, 367, 366, 365, 364, 363, 361, 359, 358, 357, 356, 355, 352, 351, 350, 349, 348, 347, 346, 345, 344, 343, 342, 341, 338, 337, 336, 335, 334, 333, 332, 331, 330, 329, 328, 327, 326, 325, 324, 323, 322, 321, 320, 319, 318, 317, 316, 315, 314, 313, 312, 311, 310, 309, 308, 307, 301, 299, 295, 294, 291, 290, 289, 288, 286, 285, 284, 283, 282, 280, 279, 277, 276, 275, 273, 272, 271, 269, 268, 267, 264, 261, 258, 255, 253, 249, 248, 244, 240, 239, 238, 237, 231, 230, 229, 228, 227, 226, 225, 224, 223, 222, 220, 219, 217, 216, 215, 214, 213, 209, 208, 5, 7, 12, 162, 163, 165, 166, 167, 169, 170, 171, 173, 174, 176, 177, 178, 179, 180, 181, 183, 184, 185, 186, 187, 189, 190, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99, 100, 101, 104, 106, 108, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 125, 126, 127, 128, 129, 130, 137, 140, 149, 150, 151, 152, 153, 155, 157, 158
+482, 481, 480, 475, 474, 473, 472, 471, 468, 462, 458, 457, 455, 454, 449, 447, 443, 441, 435, 421, 416, 417, 413, 414, 415, 408, 409, 410, 411, 406, 404, 405, 403, 402, 401, 400, 399, 398, 397, 396, 395, 394, 393, 390, 391, 392, 386, 387, 388, 389, 384, 385, 383, 382, 380, 381, 379, 378, 377, 376, 375, 373, 372, 371, 370, 369, 367, 366, 365, 364, 363, 361, 359, 358, 357, 356, 355, 352, 351, 350, 349, 348, 347, 346, 345, 344, 343, 342, 341, 338, 337, 336, 335, 334, 333, 332, 331, 330, 329, 328, 327, 326, 325, 324, 323, 322, 321, 320, 319, 318, 317, 316, 315, 314, 313, 312, 311, 310, 309, 308, 307, 301, 299, 295, 294, 291, 290, 289, 288, 286, 285, 284, 283, 282, 280, 279, 277, 276, 275, 273, 272, 271, 269, 268, 267, 264, 261, 258, 255, 253, 249, 248, 244, 240, 239, 238, 237, 231, 230, 229, 228, 227, 226, 225, 224, 223, 222, 220, 219, 217, 216, 215, 214, 213, 209, 208, 5, 7, 12, 162, 163, 165, 166, 167, 169, 170, 171, 173, 174, 176, 177, 178, 179, 180, 181, 183, 184, 185, 186, 187, 189, 190, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99, 100, 101, 104, 106, 108, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 125, 126, 127, 128, 129, 130, 137, 140, 149, 150, 151, 152, 153, 155, 157, 158

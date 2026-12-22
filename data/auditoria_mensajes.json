@@ -1,8 +1,8 @@
 {
  "cuenta": {
-  "datos": 124,
-  "fallo": 29,
-  "navegador": 20,
+  "datos": 148,
+  "fallo": 32,
+  "navegador": 24,
   "sin_prueba": 8,
   "pendiente": 8,
   "rechazada": 1
@@ -2812,6 +2812,411 @@
    "mensaje": 436,
    "tambien": [],
    "pide": "Que aguante años de artistas, álbumes e información y entidades nuevas, en velocidad, búsqueda y cargas",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q191",
+   "mensaje": 437,
+   "tambien": [],
+   "pide": "Con 20 años de discos: filtrar 2014 por género y ordenarlo, un listado de sellos y una búsqueda como la de Spotify o Tidal",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q192",
+   "mensaje": 438,
+   "tambien": [],
+   "pide": "Revisar todos los documentos para saber de verdad las tareas, su estado, su validación y su orden",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q193",
+   "mensaje": 439,
+   "tambien": [],
+   "pide": "La portada parpadea y no carga al bajar; todas las imágenes van lentas; navegación mala y lenta",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q194",
+   "mensaje": 439,
+   "tambien": [],
+   "pide": "Qué documentos se usan de verdad y por qué hay tantos",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q195",
+   "mensaje": 440,
+   "tambien": [],
+   "pide": "Permiso para repetir la publicación del arreglo del parpadeo",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q196",
+   "mensaje": 442,
+   "tambien": [],
+   "pide": "Revisar al completo los registros de los workflows de datos",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q197",
+   "mensaje": 444,
+   "tambien": [],
+   "pide": "Las fotos salen lentas al bajar rápido y al abrir fichas; al recargar sigue el parpadeo",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q198",
+   "mensaje": 444,
+   "tambien": [],
+   "pide": "Revisar en detalle cada fichero del código subido y saber por qué se llenan los recursos de GitHub",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q199",
+   "mensaje": 445,
+   "tambien": [],
+   "pide": "Cuántos ficheros hay, si están revisados uno a uno por bloques funcionales y unidos a tareas; las imágenes se han rehecho más de 20 veces",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q200",
+   "mensaje": 446,
+   "tambien": [],
+   "pide": "Revisar también todos los documentos (si sobran, su estructura y si se usan) y decir de cada fichero si está hecho de cero o con productos ya existentes, lo más avanzado posible",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q201",
+   "mensaje": 448,
+   "tambien": [],
+   "pide": "Ver en el chat la lista de tareas y que el trabajo avance de verdad entre mensajes",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q202",
+   "mensaje": 450,
+   "tambien": [],
+   "pide": "Hacer lo mejor con los documentos: mover o borrar los que no valgan y dejar solo los que sirvan al implementar las tareas",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q203",
+   "mensaje": 451,
+   "tambien": [],
+   "pide": "Que las imágenes vayan bien en todas las pantallas, no solo en el listado",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q204",
+   "mensaje": 452,
+   "tambien": [],
+   "pide": "El listado y el resto de pantallas tardan en cargar: auditoría de todas",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q205",
+   "mensaje": 453,
+   "tambien": [],
+   "pide": "No arreglar a medias ni improvisar: auditoría completa con causas, opciones y mejoras antes de tocar",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q206",
+   "mensaje": 456,
+   "tambien": [],
+   "pide": "Lanzar ayudantes en paralelo, acabar el análisis de todos los ficheros y documentos y dejar una lista de tareas final completa",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q207",
+   "mensaje": 459,
+   "tambien": [],
+   "pide": "Fotos con soluciones conocidas y no código propio, y portadas grandes en listados y fichas y fotos grandes de artistas, como en las otras webs",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q208",
+   "mensaje": 460,
+   "tambien": [],
+   "pide": "Revisar los pantallazos y las webs accesibles y resolver el tema de las imágenes al completo, de una vez",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q209",
+   "mensaje": 461,
+   "tambien": [],
+   "pide": "Listas con fotos grandes como las de Rate Your Music, como otra opción además de los cuadros y la lista pequeña",
+   "requisitos": [
+    "X150"
+   ],
+   "nivel": "navegador",
+   "detalle": [
+    "X150 · web:X150: pasa en el navegador"
+   ]
+  },
+  {
+   "id": "Q210",
+   "mensaje": 463,
+   "tambien": [],
+   "pide": "Analizar las formas de ver los discos de las otras webs y dar esas opciones",
+   "requisitos": [
+    "X150"
+   ],
+   "nivel": "navegador",
+   "detalle": [
+    "X150 · web:X150: pasa en el navegador"
+   ]
+  },
+  {
+   "id": "Q211",
+   "mensaje": 464,
+   "tambien": [],
+   "pide": "Revisar código, pantallas propias, webs accesibles y pantallazos, mezclarlo todo y cerrar la carga de imágenes. Su móvil: Google Pixel 9a, Chrome o Brave, 5G o WiFi",
+   "requisitos": [
+    "P10",
+    "X150"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "X150 · web:X150: pasa en el navegador"
+   ]
+  },
+  {
+   "id": "Q212",
+   "mensaje": 465,
+   "tambien": [],
+   "pide": "Mirar todas las pantallas y no solo la principal, que además cambia según los filtros",
+   "requisitos": [
+    "X150"
+   ],
+   "nivel": "navegador",
+   "detalle": [
+    "X150 · web:X150: pasa en el navegador"
+   ]
+  },
+  {
+   "id": "Q213",
+   "mensaje": 466,
+   "tambien": [],
+   "pide": "Que carguen bien las imágenes en la ficha del álbum, el artista, las listas del año, el calendario y los favoritos",
+   "requisitos": [
+    "X150"
+   ],
+   "nivel": "navegador",
+   "detalle": [
+    "X150 · web:X150: pasa en el navegador"
+   ]
+  },
+  {
+   "id": "Q214",
+   "mensaje": 467,
+   "tambien": [],
+   "pide": "Saber si están todas las tareas, su orden y cómo hacerlas, y si se ha repasado también la auditoría anterior de código, documentos y tareas",
+   "requisitos": [
+    "P9"
+   ],
+   "nivel": "fallo",
+   "detalle": [
+    "P9 · peticiones_registradas: fallo"
+   ]
+  },
+  {
+   "id": "Q215",
+   "mensaje": 469,
+   "tambien": [],
+   "pide": "Nada a medias: si GitHub no puede guardar todos los ficheros al crecer, buscar otra solución",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q216",
+   "mensaje": 470,
+   "tambien": [],
+   "pide": "Sí a los repositorios de portadas de 2025 y 2026; y saber si Deezer deja copiar sus portadas a una web sin ánimo de lucro",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q217",
+   "mensaje": 476,
+   "tambien": [],
+   "pide": "Sí a la copia completa; qué queda para cerrar las imágenes, si se usa lo más moderno o algo hecho a mano, si se puede acelerar y si se han mirado todas las alternativas",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q218",
+   "mensaje": 477,
+   "tambien": [],
+   "pide": "Lanzar en paralelo todas las tareas del bloque de imágenes, si se puede",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q219",
+   "mensaje": 478,
+   "tambien": [],
+   "pide": "Que las funciones, el uso y la comodidad de nuestras pantallas frente a las mejores webs tengan su propio bloque de tareas",
+   "requisitos": [
+    "P9"
+   ],
+   "nivel": "fallo",
+   "detalle": [
+    "P9 · peticiones_registradas: fallo"
+   ]
+  },
+  {
+   "id": "Q220",
+   "mensaje": 479,
+   "tambien": [],
+   "pide": "No trabajar en más años que los del catálogo: no lo ha pedido",
+   "requisitos": [
+    "P9"
+   ],
+   "nivel": "fallo",
+   "detalle": [
+    "P9 · peticiones_registradas: fallo"
+   ]
+  },
+  {
+   "id": "Q221",
+   "mensaje": 483,
+   "tambien": [],
+   "pide": "Hacer las siete tareas de la web ya analizadas en una sola subida mientras se copian las portadas",
    "requisitos": [
     "P10"
    ],

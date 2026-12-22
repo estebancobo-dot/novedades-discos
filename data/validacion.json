@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-22T04:48:50+00:00",
+ "fecha": "2026-12-22T12:16:50+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -12,7 +12,7 @@
    "ok": 10,
    "fallo": 2,
    "sin_comprobar": 1,
-   "aviso": 1
+   "aviso": 2
   },
   "descubrimiento": {
    "ok": 4,
@@ -33,9 +33,9 @@
    "sin_comprobar": 3
   },
   "procesos": {
-   "ok": 18,
+   "ok": 19,
    "sin_comprobar": 3,
-   "aviso": 4,
+   "aviso": 3,
    "fallo": 1
   },
   "publicacion": {
@@ -50,9 +50,9 @@
    "ok": 5
   },
   "web": {
-   "ok": 248,
-   "sin_comprobar": 5,
-   "fallo": 2
+   "ok": 247,
+   "fallo": 3,
+   "sin_comprobar": 20
   }
  },
  "requisitos": {
@@ -766,7 +766,7 @@
    "fase_duena": "web"
   },
   "C1": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Página propia que se puede compartir (hoy es una ventana con #id)",
    "comprobaciones": [
@@ -1680,7 +1680,7 @@
   "X2": {
    "estado": "ok",
    "capa": "web",
-   "texto": "El contenido empieza pronto: a ≤ 30 % del alto de pantalla (el primer disco a ≤ 40 %) y sin controles de orden ni de vista encima",
+   "texto": "El contenido empieza pronto: a ≤ 30 % del alto de pantalla (el primer disco a ≤ 45 %); encima solo van los botones de vista (N9.555), no el orden",
    "comprobaciones": [
     "web:X2"
    ],
@@ -1853,7 +1853,7 @@
    "fase_duena": "orquestacion"
   },
   "P40": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "El sitio publicado (site/) no se acerca al límite de 1 GB de GitHub Pages: aviso al 85 %, fallo al 95 %",
    "comprobaciones": [
@@ -1861,6 +1861,16 @@
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion"
+  },
+  "P42": {
+   "estado": "aviso",
+   "capa": "datos",
+   "texto": "Las portadas salen de copias propias y no de otra web: al menos el 98 %",
+   "comprobaciones": [
+    "portadas_de_casa"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "consolidar"
   },
   "P41": {
    "estado": "ok",
@@ -2442,7 +2452,7 @@
   "X58": {
    "estado": "ok",
    "capa": "web",
-   "texto": "Los títulos de las tarjetas y del ranking se leen enteros hasta en 2 líneas (no se cortan en una) y todas las tarjetas de una fila tienen la misma altura",
+   "texto": "Los títulos de las tarjetas y del ranking se leen enteros hasta en 2 líneas (no se cortan en una), sin hueco debajo de los cortos, y las portadas de una fila están alineadas",
    "comprobaciones": [
     "web:X58"
    ],
@@ -3559,6 +3569,156 @@
    ],
    "severidad": "vigila",
    "fase_duena": "web"
+  },
+  "X294": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La pantalla de géneros cuenta todos los discos sin bajarlos",
+   "comprobaciones": [
+    "web:X294"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X295": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Un género en todas las fechas, o en un año y ordenado por nota, enseña todos sus discos y pide solo los suyos",
+   "comprobaciones": [
+    "web:X295"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X296": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Mi música pide solo lo de los artistas guardados",
+   "comprobaciones": [
+    "web:X296"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X297": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Al bajar por la portada o por una lista solo se añaden discos; lo que ya se ve no se quita, no cambia de sitio y sus portadas no se vuelven a pedir",
+   "comprobaciones": [
+    "web:X297"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X298": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La página de un artista se abre al tocarlo, sin esperar a que lleguen sus datos",
+   "comprobaciones": [
+    "web:X298"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X299": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Al recargar la portada se ve ya la pantalla entera (destinos, familias, fechas y tarjetas), sin partes que aparezcan de golpe después",
+   "comprobaciones": [
+    "web:X299"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X300": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La portada de una ficha no se quita ni se vuelve a pintar cuando llega el detalle",
+   "comprobaciones": [
+    "web:X300"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X301": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "El hueco de una portada propia tiene el color de la foto mientras llega",
+   "comprobaciones": [
+    "web:X301"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X302": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Los géneros de la ficha del artista filtran también en el móvil",
+   "comprobaciones": [
+    "web:X302"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X303": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Al llegar la ficha del artista ningún disco cambia de sitio ni de formato (salto 0,010 o menos)",
+   "comprobaciones": [
+    "web:X303"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X304": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La discografía se abre en «Álbumes», con «Otros» y sin avisos falsos; nadie sale vacío",
+   "comprobaciones": [
+    "web:X304"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X305": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Si falla una descarga se avisa y se puede reintentar; lo demás se sigue pidiendo",
+   "comprobaciones": [
+    "web:X305"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X306": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "«Hoy» es el día del móvil aunque los datos sean de hace días",
+   "comprobaciones": [
+    "web:X306"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X307": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "Un artista escrito con guion normal o tipográfico es uno solo",
+   "comprobaciones": [
+    "web:X307"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X308": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La ficha enseña los créditos del disco cuando los hay",
+   "comprobaciones": [
+    "web:X308"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
   }
  },
  "comprobaciones": {
@@ -3839,10 +3999,27 @@
    "ejemplos": []
   },
   "tamano_sitio": {
-   "estado": "aviso",
-   "valor": 72.5,
-   "detalle": "site/ ocupa 779 MB, el 73 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "estado": "ok",
+   "valor": 69.0,
+   "detalle": "site/ ocupa 741 MB, el 69 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
+  },
+  "portadas_de_casa": {
+   "estado": "aviso",
+   "valor": 69.7,
+   "detalle": "69.7 % de 17606 portadas son copia nuestra; fuera: Deezer 5271, otras webs 68; 756 discos sin portada",
+   "ejemplos": [
+    "Zangoma – Faka Mulilo",
+    "XENNON – Neolopolis",
+    "Witches Exist – shelter in the cocoon",
+    "Witches Exist – Crashing",
+    "Void of Hope – Proof of Existence",
+    "The WAEVE – City Lights Sessions (Live)",
+    "The Rumjacks – Dead Anthems",
+    "The Laughing Chimes – Whispers In The Speech Machine",
+    "The Laughing Chimes – Behind Your Blue Fields",
+    "Revenge – Violation.Strife.Abominate"
+   ]
   },
   "ids_unicos": {
    "estado": "ok",
@@ -4344,17 +4521,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 95,
-   "detalle": "Lighthouse móvil 95 (mínimo 90) · 2026-12-22 · LCP 3.0 s · bloqueo 0 ms · 1227 elementos",
+   "valor": 99,
+   "detalle": "Lighthouse móvil 99 (mínimo 90) · 2026-12-22 · LCP 2.0 s · bloqueo 10 ms · 1300 elementos",
    "ejemplos": [
     "fecha: 2026-12-22",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 3.0 s",
-    "tbt: 0 ms",
+    "lcp: 2.0 s",
+    "tbt: 10 ms",
     "cls: 0",
     "fcp: 1.1 s",
-    "elementos: 1227",
-    "peso: Total size was 315 KiB"
+    "elementos: 1300",
+    "peso: Total size was 565 KiB"
    ]
   },
   "web_publicada": {
@@ -4393,7 +4570,7 @@
   "pruebas_web_que_faltan": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "0 de 241 nombres web: sin prueba en tests/e2e (escribir la prueba o retirar el requisito con `descartado:` y motivo)",
+   "detalle": "0 de 256 nombres web: sin prueba en tests/e2e (escribir la prueba o retirar el requisito con `descartado:` y motivo)",
    "ejemplos": []
   },
   "modulos_con_prueba": {
@@ -4413,21 +4590,32 @@
   },
   "estudio_repetible": {
    "estado": "ok",
-   "valor": 23,
+   "valor": 24,
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 393,
+   "valor": 449,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
   "paginas_de_disco": {
-   "estado": "ok",
-   "valor": 18362,
-   "detalle": "páginas de disco de 18362 (faltan 0, sin vista previa 0, sobran 0)",
-   "ejemplos": []
+   "estado": "fallo",
+   "valor": 8681,
+   "detalle": "páginas de disco de 18362 (faltan 9681, sin vista previa 0, sobran 713)",
+   "ejemplos": [
+    "teph-co-heights",
+    "xennon-neolopolis",
+    "witches-exist-shelter-in-the-cocoon",
+    "witches-exist-crashing",
+    "weeknd-hurry-up-tomorrow",
+    "waeve-city-lights-sessions-live",
+    "laughing-chimes-whispers-in-the-speech-machine",
+    "laughing-chimes-behind-your-blue-fields",
+    "sound-of-the-sirens-other-me",
+    "sister-wife-sex-strike-sister-wives-under-the-covers-vol-1"
+   ]
   },
   "resumen_corto": {
    "estado": "ok",
@@ -4713,8 +4901,8 @@
   },
   "peticiones_registradas": {
    "estado": "fallo",
-   "valor": 190,
-   "detalle": "190 peticiones de 436 mensajes; todas con requisito",
+   "valor": 221,
+   "detalle": "221 peticiones de 483 mensajes; todas con requisito",
    "ejemplos": [
     "mensaje 303 sin apuntar",
     "mensaje 353 sin apuntar",
@@ -4805,7 +4993,7 @@
     "subgeneros_pocos": 0,
     "familias_grandes": 0
    },
-   "detalle": "0 de 54 subgéneros con pocos discos; familias demasiado grandes: ninguna (propuesta en docs/taxonomia-propuesta.md)",
+   "detalle": "0 de 54 subgéneros con pocos discos; familias demasiado grandes: ninguna (se simula con scraper.simular_taxonomia)",
    "ejemplos": []
   },
   "trabajo_largo_en_github": {
@@ -4916,9 +5104,11 @@
   },
   "W2": {
    "total": 20,
-   "ok": 20,
-   "faltan": [],
-   "lista": true
+   "ok": 19,
+   "faltan": [
+    "C1"
+   ],
+   "lista": false
   },
   "W3": {
    "total": 3,
@@ -5065,10 +5255,19 @@
    "lista": true
   },
   "W27": {
-   "total": 14,
+   "total": 22,
    "ok": 14,
-   "faltan": [],
-   "lista": true
+   "faltan": [
+    "X294",
+    "X295",
+    "X296",
+    "X297",
+    "X298",
+    "X299",
+    "X300",
+    "X301"
+   ],
+   "lista": false
   },
   "W18": {
    "total": 3,
@@ -5080,28 +5279,28 @@
  "totales": {
   "ok": 317,
   "aviso": 11,
-  "fallo": 8,
-  "sin_comprobar": 13
+  "fallo": 9,
+  "sin_comprobar": 28
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 140,
-   "fallo": 3
+   "ok": 139,
+   "fallo": 4
   },
   "vigila": {
-   "ok": 177,
+   "ok": 178,
    "aviso": 11,
    "fallo": 5,
-   "sin_comprobar": 1
+   "sin_comprobar": 16
   },
   "info": {
    "sin_comprobar": 12
   }
  },
  "peticiones": {
-  "total": 190,
-  "cumplida": 144,
-  "pendiente": 45,
+  "total": 221,
+  "cumplida": 172,
+  "pendiente": 48,
   "rechazada": 1,
   "lista": [
    {
@@ -6532,6 +6731,229 @@
     "id": "Q190",
     "mensaje": 436,
     "pide": "Que aguante años de artistas, álbumes e información y entidades nuevas, en velocidad, búsqueda y cargas",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q191",
+    "mensaje": 437,
+    "pide": "Con 20 años de discos: filtrar 2014 por género y ordenarlo, un listado de sellos y una búsqueda como la de Spotify o Tidal",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q192",
+    "mensaje": 438,
+    "pide": "Revisar todos los documentos para saber de verdad las tareas, su estado, su validación y su orden",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q193",
+    "mensaje": 439,
+    "pide": "La portada parpadea y no carga al bajar; todas las imágenes van lentas; navegación mala y lenta",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q194",
+    "mensaje": 439,
+    "pide": "Qué documentos se usan de verdad y por qué hay tantos",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q195",
+    "mensaje": 440,
+    "pide": "Permiso para repetir la publicación del arreglo del parpadeo",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q196",
+    "mensaje": 442,
+    "pide": "Revisar al completo los registros de los workflows de datos",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q197",
+    "mensaje": 444,
+    "pide": "Las fotos salen lentas al bajar rápido y al abrir fichas; al recargar sigue el parpadeo",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q198",
+    "mensaje": 444,
+    "pide": "Revisar en detalle cada fichero del código subido y saber por qué se llenan los recursos de GitHub",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q199",
+    "mensaje": 445,
+    "pide": "Cuántos ficheros hay, si están revisados uno a uno por bloques funcionales y unidos a tareas; las imágenes se han rehecho más de 20 veces",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q200",
+    "mensaje": 446,
+    "pide": "Revisar también todos los documentos (si sobran, su estructura y si se usan) y decir de cada fichero si está hecho de cero o con productos ya existentes, lo más avanzado posible",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q201",
+    "mensaje": 448,
+    "pide": "Ver en el chat la lista de tareas y que el trabajo avance de verdad entre mensajes",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q202",
+    "mensaje": 450,
+    "pide": "Hacer lo mejor con los documentos: mover o borrar los que no valgan y dejar solo los que sirvan al implementar las tareas",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q203",
+    "mensaje": 451,
+    "pide": "Que las imágenes vayan bien en todas las pantallas, no solo en el listado",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q204",
+    "mensaje": 452,
+    "pide": "El listado y el resto de pantallas tardan en cargar: auditoría de todas",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q205",
+    "mensaje": 453,
+    "pide": "No arreglar a medias ni improvisar: auditoría completa con causas, opciones y mejoras antes de tocar",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q206",
+    "mensaje": 456,
+    "pide": "Lanzar ayudantes en paralelo, acabar el análisis de todos los ficheros y documentos y dejar una lista de tareas final completa",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q207",
+    "mensaje": 459,
+    "pide": "Fotos con soluciones conocidas y no código propio, y portadas grandes en listados y fichas y fotos grandes de artistas, como en las otras webs",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q208",
+    "mensaje": 460,
+    "pide": "Revisar los pantallazos y las webs accesibles y resolver el tema de las imágenes al completo, de una vez",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q209",
+    "mensaje": 461,
+    "pide": "Listas con fotos grandes como las de Rate Your Music, como otra opción además de los cuadros y la lista pequeña",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q210",
+    "mensaje": 463,
+    "pide": "Analizar las formas de ver los discos de las otras webs y dar esas opciones",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q211",
+    "mensaje": 464,
+    "pide": "Revisar código, pantallas propias, webs accesibles y pantallazos, mezclarlo todo y cerrar la carga de imágenes. Su móvil: Google Pixel 9a, Chrome o Brave, 5G o WiFi",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q212",
+    "mensaje": 465,
+    "pide": "Mirar todas las pantallas y no solo la principal, que además cambia según los filtros",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q213",
+    "mensaje": 466,
+    "pide": "Que carguen bien las imágenes en la ficha del álbum, el artista, las listas del año, el calendario y los favoritos",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q214",
+    "mensaje": 467,
+    "pide": "Saber si están todas las tareas, su orden y cómo hacerlas, y si se ha repasado también la auditoría anterior de código, documentos y tareas",
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
+   },
+   {
+    "id": "Q215",
+    "mensaje": 469,
+    "pide": "Nada a medias: si GitHub no puede guardar todos los ficheros al crecer, buscar otra solución",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q216",
+    "mensaje": 470,
+    "pide": "Sí a los repositorios de portadas de 2025 y 2026; y saber si Deezer deja copiar sus portadas a una web sin ánimo de lucro",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q217",
+    "mensaje": 476,
+    "pide": "Sí a la copia completa; qué queda para cerrar las imágenes, si se usa lo más moderno o algo hecho a mano, si se puede acelerar y si se han mirado todas las alternativas",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q218",
+    "mensaje": 477,
+    "pide": "Lanzar en paralelo todas las tareas del bloque de imágenes, si se puede",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q219",
+    "mensaje": 478,
+    "pide": "Que las funciones, el uso y la comodidad de nuestras pantallas frente a las mejores webs tengan su propio bloque de tareas",
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
+   },
+   {
+    "id": "Q220",
+    "mensaje": 479,
+    "pide": "No trabajar en más años que los del catálogo: no lo ha pedido",
+    "estado": "pendiente",
+    "faltan": [
+     "P9"
+    ]
+   },
+   {
+    "id": "Q221",
+    "mensaje": 483,
+    "pide": "Hacer las siete tareas de la web ya analizadas en una sola subida mientras se copian las portadas",
     "estado": "cumplida",
     "faltan": []
    }

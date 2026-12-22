@@ -10,23 +10,23 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
 | clasificacion | 9 | 2 | 0 | 0 | 0 |
-| datos | 10 | 1 | 2 | 0 | 1 |
+| datos | 10 | 2 | 2 | 0 | 1 |
 | descubrimiento | 4 | 1 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 17 | 2 | 2 | 0 | 0 |
 | informe | 0 | 0 | 0 | 0 | 1 |
 | proceso | 0 | 0 | 0 | 0 | 3 |
-| procesos | 18 | 4 | 1 | 0 | 3 |
+| procesos | 19 | 3 | 1 | 0 | 3 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 2 | 1 | 1 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 248 | 0 | 2 | 0 | 5 |
+| web | 247 | 0 | 3 | 0 | 20 |
 
-**Total: 349 requisitos** · cumplen 317 · aviso 11 · no cumplen 8 · sin datos 0 · sin comprobación 13
+**Total: 365 requisitos** · cumplen 317 · aviso 11 · no cumplen 9 · sin datos 0 · sin comprobación 28
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 3, 🟡 0) · vigila 194 (🔴 5, 🟡 11) · info 12 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 4, 🟡 0) · vigila 210 (🔴 5, 🟡 11) · info 12 (🔴 0, 🟡 0)
 
-Requisitos que bloquean y hoy no cumplen: D4 (fallo), J6 (fallo), U10 (fallo)
+Requisitos que bloquean y hoy no cumplen: C1 (fallo), D4 (fallo), J6 (fallo), U10 (fallo)
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -59,13 +59,19 @@ Requisitos que bloquean y hoy no cumplen: D4 (fallo), J6 (fallo), U10 (fallo)
 - 🔴 **robots_por_fuente**: fuentes activas cuya URL el robots.txt no permite (apagarlas con nota) — 1
     - regen: robots.txt de regenmag.com no permite https://www.regenmag.com/category/reviews/feed/
 - 🔴 **resenas_cobertura**: 5658 de 18097 discos publicados tienen reseña = 31.3 % (mínimo 30.0 %); tres o más: 5.7 %; por familia: blues 56.6 %; country 57.7 %; folk 46.4 %; hardrock 26.1 %; indiepop 23.7 %; metal 41.6 %; punkgarage 26.1 %; rock 19.9 %; synthdark 5.3 %; 9010 discos solo de radar = 49.8 % (máximo 40.0 %) — 31.3
+- 🔴 **paginas_de_disco**: páginas de disco de 18362 (faltan 9681, sin vista previa 0, sobran 713) — 8681
+    - teph-co-heights
+    - xennon-neolopolis
+    - witches-exist-shelter-in-the-cocoon
+    - witches-exist-crashing
+    - weeknd-hurry-up-tomorrow
 - 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 67.8, '2025-02': 61.7, '2025-03': 58.3, '2025-04': 60.7, '2025-05': 50.7, '2025-06': 56.7, '2025-07': 42.6, '2025-08': 66.2, '2025-09': 54.2, '2025-10': 55.0, '2025-11': 54.2, '2025-12': 57.7, '2026-01': 69.4, '2026-02': 62.5, '2026-03': 65.2, '2026-04': 41.9, '2026-05': 58.1, '2026-06': 50.0, '2026-07': 50.9, '2026-08': 55.6, '2026-09': 62.1, '2026-10': 54.5}, country {'2025-01': 64.1, '2025-02': 71.4, '2025-03': 56.5, '2025-04': 60.9, '2025-05': 63.4, '2025-06': 65.3, '2025-07': 57.4, '2025-08': 63.1, '2025-09': 69.1, '2025-10': 65.0, '2025-11': 63.5, '2025-12': 34.2, '2026-01': 56.8, '2026-02': 48.5, '2026-03': 54.0, '2026-04': 53.4, '2026-05': 52.5, '2026-06': 49.2, '2026-07': 52.6, '2026-08': 44.5, '2026-09': 63.2, '2026-10': 59.9}, folk {'2025-01': 50.5, '2025-02': 55.8, '2025-03': 43.5, '2025-04': 53.6, '2025-05': 45.8, '2025-06': 50.0, '2025-07': 43.8, '2025-08': 56.0, '2025-09': 60.5, '2025-10': 47.1, '2025-11': 39.5, '2025-12': 36.7, '2026-01': 37.6, '2026-02': 34.9, '2026-03': 48.6, '2026-04': 35.6, '2026-05': 45.9, '2026-06': 41.3, '2026-07': 45.5, '2026-08': 46.3, '2026-09': 56.3, '2026-10': 46.7}, hardrock {'2025-01': 29.5, '2025-02': 22.2, '2025-03': 25.6, '2025-04': 19.1, '2025-05': 23.7, '2025-06': 26.5, '2025-07': 30.2, '2025-08': 25.0, '2025-09': 30.3, '2025-10': 24.1, '2025-11': 22.1, '2025-12': 10.3, '2026-01': 26.0, '2026-02': 17.9, '2026-03': 35.3, '2026-04': 20.5, '2026-05': 30.5, '2026-06': 56.1, '2026-07': 22.9, '2026-08': 26.0, '2026-09': 27.3, '2026-10': 26.0}, indiepop {'2025-01': 20.0, '2025-02': 26.3, '2025-03': 26.0, '2025-04': 35.5, '2025-05': 32.5, '2025-06': 23.1, '2025-07': 22.7, '2025-08': 27.2, '2025-09': 24.1, '2025-10': 19.9, '2025-11': 21.9, '2025-12': 11.6, '2026-01': 22.1, '2026-02': 17.8, '2026-03': 21.1, '2026-04': 20.7, '2026-05': 26.2, '2026-06': 25.2, '2026-07': 30.6, '2026-08': 27.3, '2026-09': 28.6, '2026-10': 18.8}, metal {'2025-01': 47.2, '2025-02': 39.2, '2025-03': 42.8, '2025-04': 39.4, '2025-05': 41.3, '2025-06': 43.6, '2025-07': 42.1, '2025-08': 47.0, '2025-09': 36.1, '2025-10': 38.8, '2025-11': 41.4, '2025-12': 17.6, '2026-01': 41.4, '2026-02': 40.8, '2026-03': 46.5, '2026-04': 40.1, '2026-05': 44.4, '2026-06': 43.2, '2026-07': 44.3, '2026-08': 50.0, '2026-09': 45.7, '2026-10': 41.0}, punkgarage {'2025-01': 32.4, '2025-02': 34.0, '2025-03': 27.0, '2025-04': 25.0, '2025-05': 29.0, '2025-06': 25.2, '2025-07': 18.6, '2025-08': 31.6, '2025-09': 22.6, '2025-10': 18.4, '2025-11': 26.4, '2025-12': 6.2, '2026-01': 22.1, '2026-02': 21.0, '2026-03': 26.8, '2026-04': 30.2, '2026-05': 27.7, '2026-06': 26.3, '2026-07': 40.3, '2026-08': 27.3, '2026-09': 31.0, '2026-10': 22.7}, rock {'2025-01': 14.5, '2025-02': 26.2, '2025-03': 19.2, '2025-04': 26.9, '2025-05': 19.8, '2025-06': 25.3, '2025-07': 13.7, '2025-08': 26.1, '2025-09': 23.1, '2025-10': 21.2, '2025-11': 14.7, '2025-12': 3.3, '2026-01': 17.7, '2026-02': 15.6, '2026-03': 18.2, '2026-04': 19.2, '2026-05': 18.6, '2026-06': 24.0, '2026-07': 28.3, '2026-08': 27.3, '2026-09': 26.5, '2026-10': 19.6}
     - hardrock 2025-12: 10.3 % (media de la familia 26 %)
     - metal 2025-12: 17.6 % (media de la familia 42 %)
     - punkgarage 2025-12: 6.2 % (media de la familia 26 %)
     - rock 2025-12: 3.3 % (media de la familia 20 %)
     - synthdark 2025-12: 2.2 % (media de la familia 5 %)
-- 🔴 **peticiones_registradas**: 190 peticiones de 436 mensajes; todas con requisito — 190
+- 🔴 **peticiones_registradas**: 221 peticiones de 483 mensajes; todas con requisito — 221
     - mensaje 303 sin apuntar
     - mensaje 353 sin apuntar
     - mensaje 354 sin apuntar
@@ -94,7 +100,12 @@ Requisitos que bloquean y hoy no cumplen: D4 (fallo), J6 (fallo), U10 (fallo)
     - «experimental» → experimental-rock: 11.1 % de acierto en 9 discos revisados (mínimo 70.0 %)
     - «pop rock» → pop-rock: 60.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
     - «soft rock» → aor: 30.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
-- 🟡 **tamano_sitio**: site/ ocupa 779 MB, el 73 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %) — 72.5
+- 🟡 **portadas_de_casa**: 69.7 % de 17606 portadas son copia nuestra; fuera: Deezer 5271, otras webs 68; 756 discos sin portada — 69.7
+    - Zangoma – Faka Mulilo
+    - XENNON – Neolopolis
+    - Witches Exist – shelter in the cocoon
+    - Witches Exist – Crashing
+    - Void of Hope – Proof of Existence
 - 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-23) — scm_radar [144, 61], scm_resenas [5, 1], scm_noticias [3, 1], whiskeyriff [10, 1], americanauk [114, 38], twangville [9, 0], cst [14, 5], nodepression [22, 1]
     - twangville: 9 discos, 0 únicos
     - glide: 44 discos, 0 únicos
@@ -132,7 +143,7 @@ Requisitos que bloquean y hoy no cumplen: D4 (fallo), J6 (fallo), U10 (fallo)
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**190 peticiones** sacadas del chat · cumplidas 144 · pendientes 45 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**221 peticiones** sacadas del chat · cumplidas 172 · pendientes 48 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
@@ -181,6 +192,9 @@ Requisitos que bloquean y hoy no cumplen: D4 (fallo), J6 (fallo), U10 (fallo)
 | Q120 | 211 | Prueba de Tidal con datos reales: el disco salía como inexistente | 🔴 pendiente | P9 |
 | Q121 | 218 | Analizar todos los registros de las capturas de datos de las cargas largas: había muchos errores en el último  | 🔴 pendiente | P9 |
 | Q122 | 221 | Resultado de la prueba de Tidal en el móvil: funcionan todos menos 4 y 5 (búsquedas web de tidal.com); usar lo | 🔴 pendiente | P9 |
+| Q214 | 467 | Saber si están todas las tareas, su orden y cómo hacerlas, y si se ha repasado también la auditoría anterior d | 🔴 pendiente | P9 |
+| Q219 | 478 | Que las funciones, el uso y la comodidad de nuestras pantallas frente a las mejores webs tengan su propio bloq | 🔴 pendiente | P9 |
+| Q220 | 479 | No trabajar en más años que los del catálogo: no lo ha pedido | 🔴 pendiente | P9 |
 | Q025 | 10 | Pruebas de concepto saltándose Cloudflare con otras apps | ⛔ rechazada | La regla del propio usuario (mensaje 1 y CLAUDE.md) es no saltarse captchas ni b |
 | Q001 | 1 | Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés | 🟢 cumplida | — |
 | Q002 | 1 | Mejor que el mercado frente a AOTY y la prensa: más discos, antes y con el subgénero correcto; si no, decirlo | 🟢 cumplida | — |
@@ -326,6 +340,34 @@ Requisitos que bloquean y hoy no cumplen: D4 (fallo), J6 (fallo), U10 (fallo)
 | Q188 | 433 | Revisar los registros de las cargas y los ficheros que desbordan GitHub; no tener que crear una cuenta sin sab | 🟢 cumplida | — |
 | Q189 | 434 | Que las tareas tengan orden, fases y bloques claros en vez de cientos sueltas | 🟢 cumplida | — |
 | Q190 | 436 | Que aguante años de artistas, álbumes e información y entidades nuevas, en velocidad, búsqueda y cargas | 🟢 cumplida | — |
+| Q191 | 437 | Con 20 años de discos: filtrar 2014 por género y ordenarlo, un listado de sellos y una búsqueda como la de Spo | 🟢 cumplida | — |
+| Q192 | 438 | Revisar todos los documentos para saber de verdad las tareas, su estado, su validación y su orden | 🟢 cumplida | — |
+| Q193 | 439 | La portada parpadea y no carga al bajar; todas las imágenes van lentas; navegación mala y lenta | 🟢 cumplida | — |
+| Q194 | 439 | Qué documentos se usan de verdad y por qué hay tantos | 🟢 cumplida | — |
+| Q195 | 440 | Permiso para repetir la publicación del arreglo del parpadeo | 🟢 cumplida | — |
+| Q196 | 442 | Revisar al completo los registros de los workflows de datos | 🟢 cumplida | — |
+| Q197 | 444 | Las fotos salen lentas al bajar rápido y al abrir fichas; al recargar sigue el parpadeo | 🟢 cumplida | — |
+| Q198 | 444 | Revisar en detalle cada fichero del código subido y saber por qué se llenan los recursos de GitHub | 🟢 cumplida | — |
+| Q199 | 445 | Cuántos ficheros hay, si están revisados uno a uno por bloques funcionales y unidos a tareas; las imágenes se  | 🟢 cumplida | — |
+| Q200 | 446 | Revisar también todos los documentos (si sobran, su estructura y si se usan) y decir de cada fichero si está h | 🟢 cumplida | — |
+| Q201 | 448 | Ver en el chat la lista de tareas y que el trabajo avance de verdad entre mensajes | 🟢 cumplida | — |
+| Q202 | 450 | Hacer lo mejor con los documentos: mover o borrar los que no valgan y dejar solo los que sirvan al implementar | 🟢 cumplida | — |
+| Q203 | 451 | Que las imágenes vayan bien en todas las pantallas, no solo en el listado | 🟢 cumplida | — |
+| Q204 | 452 | El listado y el resto de pantallas tardan en cargar: auditoría de todas | 🟢 cumplida | — |
+| Q205 | 453 | No arreglar a medias ni improvisar: auditoría completa con causas, opciones y mejoras antes de tocar | 🟢 cumplida | — |
+| Q206 | 456 | Lanzar ayudantes en paralelo, acabar el análisis de todos los ficheros y documentos y dejar una lista de tarea | 🟢 cumplida | — |
+| Q207 | 459 | Fotos con soluciones conocidas y no código propio, y portadas grandes en listados y fichas y fotos grandes de  | 🟢 cumplida | — |
+| Q208 | 460 | Revisar los pantallazos y las webs accesibles y resolver el tema de las imágenes al completo, de una vez | 🟢 cumplida | — |
+| Q209 | 461 | Listas con fotos grandes como las de Rate Your Music, como otra opción además de los cuadros y la lista pequeñ | 🟢 cumplida | — |
+| Q210 | 463 | Analizar las formas de ver los discos de las otras webs y dar esas opciones | 🟢 cumplida | — |
+| Q211 | 464 | Revisar código, pantallas propias, webs accesibles y pantallazos, mezclarlo todo y cerrar la carga de imágenes | 🟢 cumplida | — |
+| Q212 | 465 | Mirar todas las pantallas y no solo la principal, que además cambia según los filtros | 🟢 cumplida | — |
+| Q213 | 466 | Que carguen bien las imágenes en la ficha del álbum, el artista, las listas del año, el calendario y los favor | 🟢 cumplida | — |
+| Q215 | 469 | Nada a medias: si GitHub no puede guardar todos los ficheros al crecer, buscar otra solución | 🟢 cumplida | — |
+| Q216 | 470 | Sí a los repositorios de portadas de 2025 y 2026; y saber si Deezer deja copiar sus portadas a una web sin áni | 🟢 cumplida | — |
+| Q217 | 476 | Sí a la copia completa; qué queda para cerrar las imágenes, si se usa lo más moderno o algo hecho a mano, si s | 🟢 cumplida | — |
+| Q218 | 477 | Lanzar en paralelo todas las tareas del bloque de imágenes, si se puede | 🟢 cumplida | — |
+| Q221 | 483 | Hacer las siete tareas de la web ya analizadas en una sola subida mientras se copian las portadas | 🟢 cumplida | — |
 
 ## Acierto de la clasificación (muestra ciega revisada)
 
@@ -356,7 +398,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | Fase | Cumplen | Faltan |
 |---|---|---|
 | W1 | 🟢 20 de 20 | — |
-| W2 | 🟢 20 de 20 | — |
+| W2 | 19 de 20 | C1 |
 | W3 | 🟢 3 de 3 | — |
 | W4 | 🟢 2 de 2 | — |
 | W5 | 4 de 5 | D4 |
@@ -380,7 +422,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W25 | 🟢 4 de 4 | — |
 | W26 | 🟢 3 de 3 | — |
 | W24 | 🟢 4 de 4 | — |
-| W27 | 🟢 14 de 14 | — |
+| W27 | 14 de 22 | X294, X295, X296, X297, X298, X299, X300, X301 |
 | W18 | 🟢 3 de 3 | — |
 
 ## Todos los requisitos
@@ -457,7 +499,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | B5 | Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT | web | bloquea | web | 🟢 cumple |
 | B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | web | bloquea | web | 🟢 cumple |
 | B7 | Guardar con un toque | web | vigila | web | 🟢 cumple |
-| C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | bloquea | web | 🟢 cumple |
+| C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | bloquea | web | 🔴 no cumple |
 | C2 | Migas: Artista / Disco | web | bloquea | web | 🟢 cumple |
 | C3 | Cabecera: portada + título grande + "de Artista" enlazado + tipo · fecha · sello | web | bloquea | web | 🟢 cumple |
 | C4 | Nota media grande + "según N reseñas" | web | bloquea | web | 🟢 cumple |
@@ -547,7 +589,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | E11 | Todos los años y meses con discos en los filtros, agrupados por año y con su número de dis | web | bloquea | web | 🟢 cumple |
 | E12 | Filtros rápidos de fecha: 5 a la vista (recientes, esta semana, 30 días, este año, todas)  | web | bloquea | web | 🟢 cumple |
 | X1 | Barra de secciones (Novedades, Lo mejor, Próximos, Mi música) siempre visible en móvil, co | web | bloquea | web | 🟢 cumple |
-| X2 | El contenido empieza pronto: a ≤ 30 % del alto de pantalla (el primer disco a ≤ 40 %) y si | web | bloquea | web | 🟢 cumple |
+| X2 | El contenido empieza pronto: a ≤ 30 % del alto de pantalla (el primer disco a ≤ 45 %); enc | web | bloquea | web | 🟢 cumple |
 | X3 | Ninguna sección dentro de un desplegable: Lo mejor, Próximos y Mi música se abren desde la | web | bloquea | web | 🟢 cumple |
 | X4 | Artista y disco son páginas: barra superior con «←» y título, sin controles de lista | web | bloquea | web | 🟢 cumple |
 | X5 | Filtros ordenados por uso (empiezan por Ordenar) y meses plegados | web | bloquea | web | 🟢 cumple |
@@ -565,7 +607,8 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | P11 | Saber en todo momento, sin preguntar a la sesión, qué % está hecho, qué está en marcha, qu | procesos | info | orquestacion | ⚫ sin comprobación automática |
 | R48 | Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgéner | datos | vigila | consolidar | 🟢 cumple |
 | P12 | Los ficheros de datos no se acercan al límite de GitHub: aviso al 85 % de 100 MiB y fallo  | procesos | vigila | orquestacion | 🟢 cumple |
-| P40 | El sitio publicado (site/) no se acerca al límite de 1 GB de GitHub Pages: aviso al 85 %,  | procesos | vigila | orquestacion | 🟡 aviso |
+| P40 | El sitio publicado (site/) no se acerca al límite de 1 GB de GitHub Pages: aviso al 85 %,  | procesos | vigila | orquestacion | 🟢 cumple |
+| P42 | Las portadas salen de copias propias y no de otra web: al menos el 98 % | datos | vigila | consolidar | 🟡 aviso |
 | P41 | Cada disco tiene un identificador propio: los discos y las páginas de disco coinciden (18. | datos | vigila | consolidar | 🟢 cumple |
 | P13 | Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de | procesos | vigila | orquestacion | 🟢 cumple |
 | P14 | El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, | procesos | vigila | orquestacion | 🟢 cumple |
@@ -736,3 +779,18 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X291 | Mi música enseña todo lo guardado, también lo que ya no está en el catálogo | web | vigila | web | 🟢 cumple |
 | X292 | Los fallos de red y los discos que no existen se dicen, con «Reintentar» | web | vigila | web | 🟢 cumple |
 | X293 | «Mejor valorados» pondera por número de reseñas; los meses se restan bien a fin de mes; no | web | vigila | web | 🟢 cumple |
+| X294 | La pantalla de géneros cuenta todos los discos sin bajarlos | web | vigila | web | ⚫ sin comprobación automática |
+| X295 | Un género en todas las fechas, o en un año y ordenado por nota, enseña todos sus discos y  | web | vigila | web | ⚫ sin comprobación automática |
+| X296 | Mi música pide solo lo de los artistas guardados | web | vigila | web | ⚫ sin comprobación automática |
+| X297 | Al bajar por la portada o por una lista solo se añaden discos; lo que ya se ve no se quita | web | vigila | web | ⚫ sin comprobación automática |
+| X298 | La página de un artista se abre al tocarlo, sin esperar a que lleguen sus datos | web | vigila | web | ⚫ sin comprobación automática |
+| X299 | Al recargar la portada se ve ya la pantalla entera (destinos, familias, fechas y tarjetas) | web | vigila | web | ⚫ sin comprobación automática |
+| X300 | La portada de una ficha no se quita ni se vuelve a pintar cuando llega el detalle | web | vigila | web | ⚫ sin comprobación automática |
+| X301 | El hueco de una portada propia tiene el color de la foto mientras llega | web | vigila | web | ⚫ sin comprobación automática |
+| X302 | Los géneros de la ficha del artista filtran también en el móvil | web | vigila | web | ⚫ sin comprobación automática |
+| X303 | Al llegar la ficha del artista ningún disco cambia de sitio ni de formato (salto 0,010 o m | web | vigila | web | ⚫ sin comprobación automática |
+| X304 | La discografía se abre en «Álbumes», con «Otros» y sin avisos falsos; nadie sale vacío | web | vigila | web | ⚫ sin comprobación automática |
+| X305 | Si falla una descarga se avisa y se puede reintentar; lo demás se sigue pidiendo | web | vigila | web | ⚫ sin comprobación automática |
+| X306 | «Hoy» es el día del móvil aunque los datos sean de hace días | web | vigila | web | ⚫ sin comprobación automática |
+| X307 | Un artista escrito con guion normal o tipográfico es uno solo | web | vigila | web | ⚫ sin comprobación automática |
+| X308 | La ficha enseña los créditos del disco cuando los hay | web | vigila | web | ⚫ sin comprobación automática |
