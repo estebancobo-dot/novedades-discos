@@ -91,38 +91,20 @@ function alternarEstado(d, st) {
   toast(x.e[st] ? t("lista.guardado") : t("lista.quitado"));
 }
 
-// Detalles de la ficha (enlaces, fuentes, reseñas…): un archivo por mes, que se pide al abrir un disco.
-const FICHAS = new Map();
-// N3.2: el detalle está repartido en 32 archivos pequeños por mes (debe coincidir con trozo_ficha() de scraper/web.py)
-function trozoFicha(id) {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
-  return h % 32;
-}
 // N9.102-4.5: lo que pide una ficha es UN fichero (data/d/<id>.json, ~2 KB): el registro del disco, su detalle y sus «Parecidos» y «Más de este artista»
-// ya elegidos y con portada. undefined = esta publicación aún no los tiene (404: se usa el camino de siempre); null = sin red.
+// ya elegidos y con portada. null = sin red o sin fichero: la ficha lo dice y deja reintentar.
 const DISCOS_D = new Map();
 function datosDisco(id) {
-  if (!DISCOS_D.has(id)) DISCOS_D.set(id, fetch(`data/d/${enc(id)}.json`).then(r => r.ok ? r.json() : r.status === 404 ? undefined : null).catch(() => null));
+  if (!DISCOS_D.has(id)) DISCOS_D.set(id, fetch(`data/d/${enc(id)}.json`).then(r => r.ok ? r.json() : null).catch(() => null));
   return DISCOS_D.get(id);
 }
 const relacionado = r => POR_ID[r.id] || (normalizar([r]), r);
 function cargarDetalle(d) {
   return datosDisco(d.id).then(x => {
-    if (x === undefined) return cargarDetalleViejo(d);
     if (x === null) DISCOS_D.delete(d.id);            // sin red: se volverá a intentar
     Object.assign(d, { resenas: [], fuentes: [], enlaces: {}, dicen: [] }, x?.f || {}, { _detalle: !!x });
     if (d.portada_alt) d.portada_alt = imagenPermitida(expandirPortada(d.portada_alt));
     if (x) d._rel = { p: (x.p || []).map(relacionado), m: (x.m || []).map(relacionado) };
-    return d;
-  });
-}
-function cargarDetalleViejo(d) {
-  const mes = `${d.fecha.slice(0, 7)}-${String(trozoFicha(d.id)).padStart(2, "0")}`;
-  if (!FICHAS.has(mes)) FICHAS.set(mes, fetch(`data/fichas/${mes}.json`).then(r => r.ok ? r.json() : {}).catch(() => null));
-  return FICHAS.get(mes).then(dets => {
-    if (dets === null) FICHAS.delete(mes);            // sin red: se volverá a intentar
-    Object.assign(d, { resenas: [], fuentes: [], enlaces: {}, dicen: [] }, (dets || {})[d.id] || {}, { _detalle: !!dets });
     return d;
   });
 }

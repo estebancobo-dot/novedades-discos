@@ -424,3 +424,10 @@ def test_quien_lanza_las_pantallas_instala_lo_que_piden():
             txt = f.read()
         if "tests/e2e/pantallas" in txt:
             assert not (falta := {m for m in piden if f"{m}@" not in txt}), f"{os.path.basename(p)} no instala {falta}"
+
+
+def test_la_copia_de_seguridad_sube_la_nueva_antes_de_borrar_las_viejas():
+    """N9.326: la copia anterior a esta nunca llegó a funcionar; si la subida falla no se borra ninguna."""
+    from pathlib import Path
+    t = (Path(__file__).resolve().parents[1] / ".github/workflows/respaldo.yml").read_text(encoding="utf-8")
+    assert 0 < t.index("gh release create") < t.index("gh release delete")

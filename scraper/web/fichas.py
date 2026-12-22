@@ -20,7 +20,6 @@ def _fichas_por_disco(base: str, salida: list[dict], indice: list[dict], fichas:
     htmlRelacionados() de site/app.js. N9.327: con `solo_ids` solo se escriben esos discos (los demás se calculan igual, por si son parecidos de otros); None = todos."""
     carpeta = _carpeta_nueva(base, "data/d")
     reg = {x["id"]: x for x in indice}
-    det = {i: v for mes in fichas.values() for i, v in mes.items()}
     claves = [_norm_artista(d["artista"]) for d in salida]
     dias = [dt.date.fromisoformat(d["fecha"]).toordinal() for d in salida]
     por_sub: dict[str, list[int]] = {}
@@ -39,7 +38,7 @@ def _fichas_por_disco(base: str, salida: list[dict], indice: list[dict], fichas:
         cands = ((-n, abs(dias[j] - dias[i]), j) for j, n in cuenta.items() if claves[j] != claves[i])
         par = [salida[j]["id"] for _, _, j in heapq.nsmallest(n_parecidos, cands)]
         mismos = sorted((j for j in por_artista[claves[i]] if j != i), key=lambda j: (salida[j]["fecha"], j), reverse=True)[:n_mismo]
-        x = {"r": reg[d["id"]], "f": det.get(d["id"]) or {}}
+        x = {"r": reg[d["id"]], "f": fichas.get(d["id"]) or {}}
         if par:
             x["p"] = [reg[k] for k in par]
         if mismos:

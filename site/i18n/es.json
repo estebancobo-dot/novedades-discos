@@ -104,7 +104,10 @@
   "inicio.mejores_notas": "Mejores notas recientes",
   "inicio.proximos": "Próximos lanzamientos",
   "inicio.ver_proximos": "Ver los {n} próximos",
-  "inicio.menos_conocidos": "Ver {n} discos menos conocidos",
+  "inicio.menos_conocidos": {
+    "one": "Ver 1 disco menos conocido",
+    "other": "Ver {n} discos menos conocidos"
+  },
   "inicio.semanas_anteriores": "Ver semanas anteriores",
   "cal.dia": {
     "one": "{dia}: {n} disco",
@@ -207,7 +210,10 @@
   "tabla.resenas": "Reseñas",
   "tabla.pais": "País",
   "ficha.dato.pais": "País",
-  "ficha.en_listas": "En {n} listas",
+  "ficha.en_listas": {
+    "one": "En 1 lista",
+    "other": "En {n} listas"
+  },
   "tabla.nota": "Nota",
   "ficha.canciones": "Canciones",
   "ficha.creditos": "Créditos",
@@ -343,7 +349,10 @@
   "artista.parecidos_fuente": "Según las escuchas de usuarios de ListenBrainz",
   "ficha.solo_impresa": "solo edición impresa",
   "ficha.solo_impresa_tip": "El medio solo la publica en su edición impresa, según AnyDecentMusic",
-  "artista.fans": "{n} fans en Deezer",
+  "artista.fans": {
+    "one": "1 fan en Deezer",
+    "other": "{n} fans en Deezer"
+  },
   "artista.fans_tip": "Seguidores del artista en Deezer",
   "artista.escuchar_aqui": "Escuchar sus canciones más populares",
   "artista.reproductor": "Reproductor de Deezer del artista",
@@ -407,7 +416,10 @@
   "dorden.nuevo": "Más nuevo",
   "dorden.antiguo": "Más antiguo",
   "dorden.popular": "Más popular",
-  "d.en_listas": "En {n} listas de fin de año",
+  "d.en_listas": {
+    "one": "En 1 lista de fin de año",
+    "other": "En {n} listas de fin de año"
+  },
   "dorden.nota": "Mejor nota",
   "sellos.titulo": "Sellos",
   "sellos.indices": "Géneros o sellos",
@@ -486,7 +498,10 @@
   "artista.fin_grupo_sin": "disuelto",
   "artista.fin_persona_sin": "fallecido",
   "artista.fin_otro_sin": "ya no está en activo",
-  "artista.oyentes": "{n} oyentes en ListenBrainz",
+  "artista.oyentes": {
+    "one": "1 oyente en ListenBrainz",
+    "other": "{n} oyentes en ListenBrainz"
+  },
   "artista.oyentes_tip": "Oyentes distintos del artista en ListenBrainz (usuarios que registran sus escuchas)",
   "artista.alias": "También aparece como: {nombres}",
   "artista.miembros": "Miembros",
@@ -503,7 +518,10 @@
   "importar.titulo": "Importar artistas desde un texto",
   "importar.ayuda": "Pega una lista con un artista por línea (o separados por comas). Se añaden a los que sigues, solo en este navegador.",
   "importar.boton": "Añadir a mis artistas",
-  "importar.hecho": "{n} artistas nuevos añadidos; ya sigues {total}.",
+  "importar.hecho": {
+    "one": "1 artista nuevo añadido; ya sigues {total}.",
+    "other": "{n} artistas nuevos añadidos; ya sigues {total}."
+  },
   "importar.vacio": "No he encontrado ningún nombre en el texto.",
   "ficha.sin_detalle": "No se han podido cargar las reseñas y los enlaces de este disco. Puede ser la conexión.",
   "ficha.no_abre": "Ese disco no se puede abrir: ya no está en la web o ha fallado la conexión.",

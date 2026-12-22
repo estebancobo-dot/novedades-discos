@@ -419,7 +419,7 @@ def test_corte_a_mitad_deja_el_sitio_anterior_intacto(tmp_path):
     """N9.81-D-D.3.4: si la generación falla antes de intercambiar, fichas/, anio/, artistas/ y d/ anteriores siguen igual."""
     from scraper import web
     base = str(tmp_path)
-    carpetas = ("fichas", "anio", "mes", "artistas", "d")
+    carpetas = ("anio", "mes", "artistas", "d")
     for c in carpetas:
         os.makedirs(tmp_path / c)
         (tmp_path / c / "viejo.html").write_text("v")

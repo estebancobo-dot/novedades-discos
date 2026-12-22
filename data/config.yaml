@@ -596,7 +596,7 @@ web:
   rss: {max_ficheros: 40, subgeneros_min_discos: 30}
   # N9.103-6.10: tope en bytes del fichero MÁS GRANDE de cada tipo (scraper/web/manifiesto.py trae los valores por defecto); si uno se pasa, la generación falla
   caida_maxima_pct: 10      # N9.106-B4: publicar.yml no publica si faltan más de este % de discos o reseñas (en total o en un año) frente a la web que hay puesta
-  presupuesto_bytes: {inicio: 1500000, inicio_resto: 3000000, base: 100000, anio: 4000000, artistas: 1000000, fichas: 400000, paginas_disco: 60000, rss: 120000}
+  presupuesto_bytes: {inicio: 1500000, inicio_resto: 3000000, base: 100000, anio: 4000000, artistas: 1000000, fichas: 60000, paginas_disco: 60000, rss: 120000}
   # N4.11: un disco es «destacado» con la misma regla para todos los años: nota ponderada (la de «Lo mejor») ≥ nota_ponderada,
   # o estar en `listas` o más listas de fin de año (hoy ≈ 14-15 % de los discos de 2025 y de 2026)
   destacado: {nota_ponderada: 7.5, listas: 2}

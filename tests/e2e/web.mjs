@@ -542,11 +542,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const x = await (await fetch('data/discos.json')).json(), vis = x.resenas_visibles || 6;
     const muchas = x.discos.filter(d => d.n_resenas > vis + 1).sort((a, b) => b.n_resenas - a.n_resenas)[0];
     let conDeezer = null;
-    for (const m of [...new Set(x.discos.map(d => d.fecha.slice(0, 7)))].sort().reverse().slice(0, 3)) {
-      for (let n = 0; n < 32 && !conDeezer; n++) {
-        const f = await (await fetch(`data/fichas/${m}-${String(n).padStart(2, '0')}.json`)).json().catch(() => ({}));
-        const id = Object.keys(f).find(k => f[k].deezer_id); if (id) conDeezer = id; }
-      if (conDeezer) break; }
+    for (const d of x.discos.slice(0, 300)) { if ((await (await fetch(`data/d/${encodeURIComponent(d.id)}.json`)).json().catch(() => ({}))).f?.deezer_id) { conDeezer = d.id; break; } }
     return { vis, muchas: muchas?.id, conDeezer };
   });
   if (w8f.muchas) {
@@ -766,11 +762,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   // C10: canciones con duración; C11: más de este artista con portadas
   const w6 = await p.evaluate(async () => {
     const x = await (await fetch('data/discos.json')).json();
-    const meses = [...new Set(x.discos.map(d => d.fecha.slice(0, 7)))].sort().reverse();
     let conCanciones = null;
-    for (const m of meses) { if (conCanciones) break;
-      for (let n = 0; n < 32 && !conCanciones; n++) { const f = await (await fetch(`data/fichas/${m}-${String(n).padStart(2, '0')}.json`)).json().catch(() => ({}));
-        const id = Object.keys(f).find(k => f[k].canciones?.length); if (id) conCanciones = { id, n: f[id].canciones.length }; } }
+    for (const d of x.discos.slice(0, 300)) { const n = (await (await fetch(`data/d/${encodeURIComponent(d.id)}.json`)).json().catch(() => ({}))).f?.canciones?.length; if (n) { conCanciones = { id: d.id, n }; break; } }
     const cuenta = {}; for (const d of x.discos) cuenta[d.artista] = (cuenta[d.artista] || 0) + 1;
     const conOtros = x.discos.find(d => cuenta[d.artista] > 1 && d.portada);
     return { conCanciones, conOtros: conOtros?.id };

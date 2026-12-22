@@ -17,7 +17,7 @@ from .artistas import _paginas_artista
 from .buscar import ficheros_buscar, ficheros_canciones, ficheros_nombres
 from .sellos import nombres_de_sello
 from .generos import ficheros_genero
-from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo, trozo_ficha
+from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
 from .fama import compartir_fama_artista, cortes_fama, fama, interes, quitar_homonimos_deezer, senales_fama
 from .entidades import escribir_entidades
@@ -218,7 +218,7 @@ def main():
             entradas = sorted(listas[anio].values(), key=lambda e: (-len(e["listas"]), e["artista"].lower()))
             mejores[anio] = {"tipo": "listas", "lista": entradas[:150]}
     # La web carga primero un índice ligero (lo que necesitan la cuadrícula, los filtros y el orden)
-    # y los detalles de la ficha (enlaces, fuentes, reseñas…) por meses, solo al abrir un disco.
+    # y el detalle de la ficha (enlaces, fuentes, reseñas…) en un fichero por disco, solo al abrirlo.
     indice, fichas = [], {}
     cfg_web = config.get("web") or {}
     compartir_fama_artista(senales, {d["id"]: d["artista"] for d in salida})
@@ -238,7 +238,7 @@ def main():
         det = {k: d[k] for k in CAMPOS_FICHA if d.get(k) not in (None, [], {})}
         if det.get("portada_alt"):
             det["portada_alt"] = compactar_portada(det["portada_alt"])
-        fichas.setdefault(f'{d["fecha"][:7]}-{trozo_ficha(d["id"]):02d}', {})[d["id"]] = det
+        fichas[d["id"]] = det
         # los puntos (interes) no van en el índice: la web los calcula con la fama y los cortes de cada nivel
         indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"])}))
     p_ad = comun.ruta(config["rutas"].get("artistas_discos", "data/artistas_discos.json"))
@@ -249,10 +249,6 @@ def main():
     hoy_n = dt.date.fromisoformat(actualizado)
     _fichas_por_disco(base, salida, indice, fichas, int((cfg_web.get("ficha_relacionados") or {}).get("parecidos", 6)),
                       int((cfg_web.get("ficha_relacionados") or {}).get("mismo_artista", 20)), ids_con(salida, hoy_n, niv, "ficha_json"))
-    dir_fichas = _carpeta_nueva(base, "data/fichas")
-    for mes, dets in fichas.items():
-        with open(os.path.join(dir_fichas, f"{mes}.json"), "w", encoding="utf-8") as f:
-            json.dump(dets, f, ensure_ascii=False, separators=(",", ":"))
     buscador = ficheros_buscar(base, indice, cfg_web.get("buscar"))
     ficheros_nombres(base, salida, senales, famas, buscador["letras"])          # N9.491
     buscador["canciones"] = ficheros_canciones(base, salida, buscador["letras"], int((cfg_web.get("buscar") or {}).get("canciones_max", 400)))          # N9.563

@@ -19,6 +19,7 @@ import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from functools import cached_property
 
 import yaml
 
@@ -81,6 +82,15 @@ class Contexto:
         self.web = _leer("site/data/discos.json", {}) or {}
         self.web_pruebas = _leer("data/validacion_web.json", {}) or {}
         self.hoy = dt.date.today()
+
+    @cached_property
+    def fichas(self) -> dict:
+        """El detalle de cada ficha publicada (site/data/d/<id>.json), leído una sola vez para todas las comprobaciones."""
+        res = {}
+        for p in glob.glob(ruta("site/data/d/*.json")):
+            with open(p, encoding="utf-8") as f:
+                res[os.path.basename(p)[:-5]] = json.load(f)["f"]
+        return res
 
 
 # ---------------------------------------------------------------- alcance y reglas
@@ -1508,11 +1518,10 @@ def resenas_cobertura(c):
 @comprobacion
 def reseñas_con_frase(c):
     total = con = 0
-    for f in glob.glob(ruta("site/data/fichas/*.json")):
-        for v in json.load(open(f, encoding="utf-8")).values():
-            for r in v.get("resenas", []):
-                total += 1
-                con += bool(r.get("frase"))
+    for v in c.fichas.values():
+        for r in v.get("resenas", []):
+            total += 1
+            con += bool(r.get("frase"))
     pct = round(100 * con / total, 1) if total else None
     return R("sin_datos") if pct is None else R("ok" if pct >= c.umb.get("frase_min_pct", 50) else "fallo", pct, f"{con} de {total} reseñas con frase")
 
@@ -1520,10 +1529,9 @@ def reseñas_con_frase(c):
 @comprobacion
 def canciones(c):
     total = con = 0
-    for f in glob.glob(ruta("site/data/fichas/*.json")):
-        for v in json.load(open(f, encoding="utf-8")).values():
-            total += 1
-            con += bool(v.get("canciones"))
+    for v in c.fichas.values():
+        total += 1
+        con += bool(v.get("canciones"))
     pct = round(100 * con / total, 1) if total else None
     return R("sin_datos") if pct is None else R("ok" if pct >= c.umb.get("canciones_min_pct", 60) else "fallo", pct, f"{con} de {total} fichas con lista de canciones")
 
@@ -1788,16 +1796,14 @@ def resumen_corto(c):
     maximo = int(cfg.get("resumen_max", 2))
     total = con = 0
     largos = []
-    for p in glob.glob(ruta("site/data/fichas/*.json")):
-        with open(p, encoding="utf-8") as f:
-            for i, d in json.load(f).items():
-                total += 1
-                if d.get("dicen"):
-                    con += 1
-                    if len(d["dicen"]) > maximo:
-                        largos.append(f"{i}: {len(d['dicen'])} frases")
-                    if set(d["dicen"]) & set(d.get("listas") or []):
-                        largos.append(f"{i}: el nombre de una lista de fin de año sale como resumen")
+    for i, d in c.fichas.items():
+        total += 1
+        if d.get("dicen"):
+            con += 1
+            if len(d["dicen"]) > maximo:
+                largos.append(f"{i}: {len(d['dicen'])} frases")
+            if set(d["dicen"]) & set(d.get("listas") or []):
+                largos.append(f"{i}: el nombre de una lista de fin de año sale como resumen")
     if not total:
         return R("sin_datos", detalle="la web aún no está generada")
     return R("fallo" if largos else "ok", round(100 * con / total, 1),
@@ -1809,13 +1815,11 @@ def nombres_de_medios(c):
     """Los medios y fuentes de la ficha publicada salen con su nombre, sin la descripción interna de
     data/fuentes.yaml en español ("– reseñas", "(punk)"): se verían igual en la web en inglés."""
     malos = {}
-    for p in glob.glob(ruta("site/data/fichas/*.json")):
-        with open(p, encoding="utf-8") as f:
-            for d in json.load(f).values():
-                for x in d.get("resenas", []) + d.get("fuentes", []):
-                    if re.search(r"\s[–—]\s|\(", x.get("nombre") or ""):
-                        malos[x["nombre"]] = malos.get(x["nombre"], 0) + 1
-    if not glob.glob(ruta("site/data/fichas/*.json")):
+    for d in c.fichas.values():
+        for x in d.get("resenas", []) + d.get("fuentes", []):
+            if re.search(r"\s[–—]\s|\(", x.get("nombre") or ""):
+                malos[x["nombre"]] = malos.get(x["nombre"], 0) + 1
+    if not c.fichas:
         return R("sin_datos", detalle="la web aún no está generada")
     return R("fallo" if malos else "ok", len(malos), "nombres de medios con descripción interna en la web",
              [f"{n} ({k} fichas)" for n, k in sorted(malos.items(), key=lambda x: -x[1])])

@@ -105,3 +105,18 @@ def test_con_cero_discos_la_web_y_las_fotos_no_se_tocan(tmp_path, monkeypatch):
     monkeypatch.setattr(portadas, "cargar_config", lambda: cfg)
     with pytest.raises(SystemExit, match="ningún disco"):
         portadas.main()
+
+
+def test_el_tamano_de_la_web_avisa_al_70_y_cierra_la_puerta_al_90():
+    """N9.436: antes no se sabía nada hasta pasarse, y entonces la carga se quedaba sin web."""
+    from scraper.validar import estado_presupuesto
+    u = {"aviso_pct": 70, "fallo_pct": 90}
+    assert [estado_presupuesto([(p, "anio", 1, 2)], u)[0] for p in (60, 85, 91)] == ["ok", "aviso", "fallo"]
+
+
+def test_lo_que_ya_no_se_genera_se_borra_al_publicar(tmp_path):
+    """N9.506: data/fichas repetía data/d (30 MB); la rama de datos aún la trae y no debe volver a publicarse."""
+    from scraper.web.comun import _intercambiar_carpetas
+    (tmp_path / "data/fichas").mkdir(parents=True); (tmp_path / "data/d").mkdir()
+    _intercambiar_carpetas(str(tmp_path))
+    assert not (tmp_path / "data/fichas").exists() and (tmp_path / "data/d").exists()

@@ -9,7 +9,7 @@ ESQUEMA = 1          # sube cuando cambia la forma de un JSON de datos (la web p
 # tipo → (carpeta o fichero relativo a site/, extensión); un tipo con carpeta suma todos sus ficheros, uno con fichero es uno solo
 TIPOS = {
     "discos": ("data/discos.json", None), "inicio": ("data/inicio.json", None), "inicio_resto": ("data/inicio_resto.json", None), "base": ("data/base.json", None),
-    "anio": ("data/anio", ".json"), "mes": ("data/mes", ".json"), "fichas": ("data/fichas", ".json"), "mejores": ("data/mejores", ".json"), "listas": ("data/listas", ".json"), "top": ("data/top", ".json"), "buscar": ("data/buscar", ".json"), "canciones": ("data/canciones", ".json"), "nombres": ("data/nombres.json", None), "titulos": ("data/titulos.json", None), "genero": ("data/genero", ".json"),
+    "anio": ("data/anio", ".json"), "mes": ("data/mes", ".json"), "fichas": ("data/d", ".json"), "mejores": ("data/mejores", ".json"), "listas": ("data/listas", ".json"), "top": ("data/top", ".json"), "buscar": ("data/buscar", ".json"), "canciones": ("data/canciones", ".json"), "nombres": ("data/nombres.json", None), "titulos": ("data/titulos.json", None), "genero": ("data/genero", ".json"),
     "artistas": ("data/artistas", ".json"), "paginas_disco": ("d", ".html"), "paginas_artista": ("a", ".html"), "rss": ("rss", ".xml"), "cal": ("cal", ".ics"),
 }
 
