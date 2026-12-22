@@ -156,30 +156,27 @@ def test_cortar_portadas_de_verdad_no_pierde_lo_hecho(tmp_path):
     import sys
     guion = tmp_path / "fase.py"
     guion.write_text(f"""
-import io, json, sys, time, urllib.error, urllib.request
+import io, json, os, sys, time
 sys.path.insert(0, {RAIZ!r})
-from scraper import portadas, punto_control
+from PIL import Image
+from scraper import portadas, portadas_anio, punto_control
 from scraper.config import cargar_config
+from scraper.http import EstadoHTTP
 base = {str(tmp_path)!r}
-cfg = cargar_config(); cfg["portadas_anio"] = {{}}; cfg["portadas"] = dict(cfg["portadas"], intervalo=0.02)
+cfg = cargar_config(); cfg["portadas_anio"] = {{}}
 portadas.cargar_config = lambda: cfg
 portadas.ruta = lambda p: base + "/" + p
-import os; os.makedirs(base + "/data"); os.makedirs(base + "/site")
-ids = [f"{{n:08x}}-2222-3333-4444-555555555555" for n in range(400)]
-json.dump([{{"artista": "A", "titulo": i, "fecha": "2026-12-01", "portada": f"https://revista.example/{{i}}.jpg"}} for i in ids], open(base + "/data/discos.json", "w"))
-from PIL import Image
-b = io.BytesIO(); Image.new("RGB", (300, 300), "red").save(b, "JPEG"); foto = b.getvalue()
-n = [0]
-class R:
-    headers = type("H", (), {{"get_content_type": staticmethod(lambda: "image/jpeg")}})
-    def read(self, *a): return foto
-def abrir(req, timeout=0):
-    n[0] += 1
-    if n[0] == 12: print("LISTO", flush=True)
-    if n[0] % 3 == 0: raise urllib.error.HTTPError(req.full_url, 404, "no", None, None)
-    return R()
-urllib.request.urlopen = abrir
-sys.argv = ["portadas"]
+os.makedirs(base + "/data")
+json.dump([{{"artista": "A", "titulo": str(i), "fecha": "2026-12-01", "portada": f"https://revista.example/{{i}}.jpg"}} for i in range(400)], open(base + "/data/discos.json", "w"))
+b = io.BytesIO(); Image.new("RGB", (300, 300), "red").save(b, "JPEG")
+class Nav:
+    n = 0
+    def flujo(self, url):
+        time.sleep(0.02); Nav.n += 1
+        if Nav.n == 12: print("LISTO", flush=True)
+        if Nav.n % 3 == 0: raise EstadoHTTP("revista.example", 404)
+        return type("R", (), {{"content": b.getvalue(), "close": lambda s: None}})()
+portadas_anio.navegador = lambda cfg: Nav()
 punto_control.instalar_manejador()
 portadas.main()
 """)
@@ -190,11 +187,11 @@ portadas.main()
     time.sleep(0.3)
     p.send_signal(signal.SIGTERM)
     assert p.wait(timeout=40) == 75
-    fotos = [f for f in os.listdir(tmp_path / "site/img/ext") if f.endswith(".jpg")]
-    sin = json.load(open(tmp_path / "data/portadas_ext_sin.json"))
+    fotos = [f for f in os.listdir(tmp_path / "site/img/p") if f.endswith(".webp")]
+    sin = json.load(open(tmp_path / "data/portadas_propias_sin.json"))
     assert len(fotos) >= 7 and len(sin) >= 3 and len(fotos) + len(sin) < 400
     rutas = set(pipeline.rutas_punto_control(cargar_config()))
-    assert {"site/img", "data/portadas_ext_sin.json", "data/mapeo_etiquetas.csv", "data/cache/criticas_wikipedia.json"} <= rutas
+    assert {"site/img", "data/portadas_propias_sin.json", "data/mapeo_etiquetas.csv", "data/cache/criticas_wikipedia.json"} <= rutas
 
 
 def test_toda_fase_que_registra_un_fichero_lo_declara_en_su_contrato():

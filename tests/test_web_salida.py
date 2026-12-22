@@ -142,3 +142,9 @@ def test_la_web_no_muestra_estados_de_animo():
     raiz = Path(__file__).resolve().parents[1]
     textos = [codigo_web()] + [(raiz / r).read_text(encoding="utf-8") for r in ("site/index.html", "site/i18n/es.json", "site/i18n/en.json")]
     assert not any(re.search(r"\bmoods?\b|estados? de [áa]nimo", t, re.I) for t in textos)
+
+
+def test_ventana_del_inicio():
+    import datetime as dt
+    from scraper.web.principal import ventana_desde
+    assert ventana_desde(dt.date(2026, 12, 13), 5) == "2026-06-24" and ventana_desde(dt.date(2026, 3, 1), 5) == "2025-09-24"

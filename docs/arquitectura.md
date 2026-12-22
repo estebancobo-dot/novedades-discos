@@ -154,21 +154,15 @@ Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o un
 - **La ficha pide fuera la foto grande casi siempre**: 13.184 a Deezer (0,4 a 1,4 s) y 4.008 a Cover Art Archive (6 a 8 s). De esas 4.008, **2.847 ya
   tienen en casa una copia de 500 px (`<id>@2x.jpg`) que se publica y ninguna línea de la web pide**.
 
-### Las copias dentro de la web (`scraper/portadas.py`)
-| | Qué copia | Formato | Cuántas | Peso | Topes |
-|---|---|---|---:|---:|---|
-| caa | **retirada el 22-dic**: las copia `portadas_anio` en el repositorio de su año; las 4.242 que hay siguen hasta que estén las nuevas | jpg | 4.242 + 2.893 | ≈292 MB (estimado) | no pide nada |
-| ext (`copiar_ext`) | revistas | jpg 500 px | 343 | ≈10 MB | 400 por vez, sin tope de tiempo |
-| propia (`copiar_propias`) | cualquiera | webp 400 px, ≤24 KB (16 KB de media) | 10.247 | ≈165 MB | 6.000 y 3.000 s |
-| miniatura (`copiar_variantes`) | sale de la propia, sin red | webp 200 px, ≤10 KB (6 KB) | 10.247 | ≈62 MB | 12.000 y 1.800 s |
-
-- Orden en `web/portadas.py:39-75`: propia → Deezer → caa → Bandcamp → ext. Con copia propia no se guarda foto de respaldo.
-- El nombre de la propia es la huella de la dirección de origen más «v2». Si un disco cambia de origen, se copia otra vez.
-- De 10.247 propias se usan 9.491: **756 huérfanas** (≈17 MB). De 4.242 de caa se usan 2.741.
-- Cover Art Archive: una petición cada 5 s y una ejecución de 5 h al día (3.600) como mucho (el 22-dic pidió parar tras 9.322 en un día a 3 s).
-- Reglas de respeto: 403, 429 o 503 paran ese sitio; robots.txt; 1,5 s entre peticiones al mismo sitio que no sea una red de imágenes; 404 y foto
-  rota se apuntan en `data/portadas_*_sin.json` y no se repiten en 60 días; un fallo de red no se apunta. Hoy hay 1, 5 y 8 apuntadas.
-- `python -m scraper.portadas --seco` cuenta lo que falta y lo que pesaría, sin red.
+### Las copias de portadas (desde el 22-dic, N9.503)
+- **Cover Art Archive** (14.800 discos): un repositorio por año, `portadas-2025` y `portadas-2026` (`scraper/portadas_anio.py`), en AVIF de 400 y 800 px. Una petición
+  cada 5 s y una tanda de 5 h al día (3.600) como mucho: el 22-dic pidió parar tras 9.322 seguidas a 3 s. La carga no le pide nada: solo baja las listas.
+- **Revistas y Bandcamp** (unos 420 discos sin foto en otro sitio): `scraper/portadas.py`, webp de 400 y 200 px en `site/img/p`, por la capa de red común.
+- **Deezer**: solo se enlaza (sus condiciones prohíben guardar copia).
+- Un 403, 429 o 503 para ese sitio y se sigue otro día; un 404, un veto de robots.txt o una foto rota se apuntan y no se repiten en 60 días; un fallo de red no se apunta.
+- Quedan de antes, hasta que estén las nuevas: `site/img/caa` (4.242 + 2.893, ≈292 MB), `site/img/ext` (343, ≈10 MB) y 10.247 en `site/img/p` (≈227 MB con miniaturas;
+  756 ya no las usa nadie). Se borran en N9.548.
+- El nombre de la copia es la huella de la dirección de origen más «v2». Si un disco cambia de origen, se copia otra vez.
 - Hosts cerrados (`imagen_hosts` en `data/presupuesto_rendimiento.yaml`): la web solo pide a Deezer, Cover Art Archive, Bandcamp y Apple.
 
 ### Cuándo corre

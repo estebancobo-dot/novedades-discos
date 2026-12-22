@@ -854,8 +854,10 @@ def aplicar_resueltos(discos: list[dict], busqueda: dict) -> int:
     return n
 
 
-def resolver_nombres(config: dict, discos: list[dict], nav: Navegador, plazo: Plazo | None = None) -> tuple[dict, str | None]:
-    """Resuelve por búsqueda (artist/?query=, ≤ 1/s, la capa común) los nombres sin MBID → data/cache/artistas_busqueda.json
+def resolver_nombres(config: dict, discos: list[dict], nav: Navegador, plazo: Plazo | None = None, ind=None) -> tuple[dict, str | None]:
+    """Resuelve los nombres sin MBID → data/cache/artistas_busqueda.json. Primero con el índice del volcado (`ind`), sin preguntar: si un solo artista de todo
+    MusicBrainz se llama así, es ese (22-dic: 2.338 de 2.343 aciertos con artistas conocidos, y las mismas 95 que dio la búsqueda); si no hay ninguno, no está.
+    Los homónimos y los nombres que el índice no buscó van por búsqueda (artist/?query=, ≤ 1/s).
     {clave: {n, m|None, score, confianza, f}}. Solo `maximo` por ejecución (los de más discos primero); un «ninguno» se repite a
     los `reintento_dias`. Devuelve (los resueltos {clave: {m, confianza}}, motivo si la web bloquea)."""
     cfg = (config.get("artistas") or {}).get("resolver_nombres") or {}
@@ -871,10 +873,15 @@ def resolver_nombres(config: dict, discos: list[dict], nav: Navegador, plazo: Pl
             k = _clave_nombre(nombre)
             if k and (k not in por_clave or n > por_clave[k][1]):
                 por_clave[k] = (nombre, n)
-        hechos, quedan = 0, 0
+        hechos, quedan, sin_preguntar = 0, 0, 0
         for k, (nombre, _) in sorted(por_clave.items(), key=lambda x: (-x[1][1], x[0])):
             e = cache.get(k)
-            if e and not caducado(e.get("f"), refresco if e.get("m") else reint, k, hoy, 30):
+            ids = ind.por_nombre(nombre) if ind else None
+            if e and not caducado(e.get("f"), refresco if e.get("m") else reint, k, hoy, 30) and (e.get("m") or ids is None or len(ids) != 1):
+                continue
+            if ids is not None and len(ids) < 2:
+                cache[k] = {"n": nombre, "f": hoy.isoformat(), **({"m": ids[0], "confianza": 0.95} if ids else {"m": None})}
+                sin_preguntar += 1
                 continue
             if hechos >= int(cfg.get("maximo", 300)) or agotado(plazo):
                 quedan += 1                       # N9.313: con tope o sin minutos, los que faltan se cuentan y siguen en la próxima ejecución
@@ -898,10 +905,10 @@ def resolver_nombres(config: dict, discos: list[dict], nav: Navegador, plazo: Pl
             cache[k] = {"n": nombre, "f": hoy.isoformat(), **({"m": el["m"], "score": el["score"], "confianza": el["confianza"]} if el else {"m": None})}
         if plazo:
             plazo.pendientes = quedan
-        if hechos:
+        if hechos or sin_preguntar:
             os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
             guardar_json(p, cache, ensure_ascii=False, indent=0, sort_keys=True)
-        print(f"resolver nombres: {hechos} búsquedas · {sum(1 for v in cache.values() if v.get('m'))} nombres resueltos de {len(cache)} buscados")
+        print(f"resolver nombres: {sin_preguntar} con el índice del volcado, {hechos} búsquedas · {sum(1 for v in cache.values() if v.get('m'))} nombres resueltos de {len(cache)} buscados")
     return {k: {"m": v["m"], "confianza": v.get("confianza") or 0.0} for k, v in cache.items() if v.get("m")}, bloqueo
 
 
@@ -1125,7 +1132,7 @@ def main(argv: list[str] | None = None) -> int:
         res: dict = {}
         def nombres_fn(pl):
             nonlocal res
-            res, b_ = resolver_nombres(config, discos, nav, pl)
+            res, b_ = resolver_nombres(config, discos, nav, pl, _indice_volcado(cfg, R, dt.date.today()))
             return b_
         b_res = subpaso("resolver_nombres", nombres, W_MB, nombres_fn)
         aplicar_resueltos(discos, res)

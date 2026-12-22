@@ -303,7 +303,7 @@ def test_flujo_para_ante_bloqueo_y_error(nav):
 def test_ningun_modulo_usa_urllib_directo():
     """A8: toda petición pasa por Navegador (portadas.py lo migra otro agente; se excluye hasta entonces)."""
     import glob
-    malos = [f for f in glob.glob("scraper/*.py") if f not in ("scraper/portadas.py",) and "urlopen" in open(f, encoding="utf-8").read()]
+    malos = [f for f in glob.glob("scraper/*.py") if "urlopen" in open(f, encoding="utf-8").read()]
     assert malos == []
 
 

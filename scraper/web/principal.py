@@ -12,7 +12,6 @@ from ..config import cargar_config
 from ..clasificar import cargar_mapeo
 from ..config import cargar_yaml
 from ..consolidar import publicables
-from ..portadas import ventana_desde
 from . import comun
 from .artistas import _paginas_artista
 from .buscar import ficheros_buscar, ficheros_canciones, ficheros_nombres
@@ -31,6 +30,13 @@ from .portadas import _portadas, compactar, compactar_portada, es_nuestra, hosts
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, regenerar_previa
 from ..resenas import cargar_medios, deduplicar_medios
 from .resenas import cita, es_destacado, etiquetas_visibles, listas_con_foto, listas_por_medio, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
+
+
+def ventana_desde(hoy: dt.date, meses: int) -> str:
+    """Fecha desde la que el índice de inicio lleva discos: un poco antes de los últimos `meses` meses."""
+    m = hoy.month - meses - 1
+    return (dt.date(hoy.year + m // 12, m % 12 + 1, 1) - dt.timedelta(days=7)).isoformat()
+
 
 
 def _hay_variantes(indice) -> bool:
