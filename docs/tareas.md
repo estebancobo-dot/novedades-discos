@@ -2,7 +2,7 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**115 abiertas** en 10 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 505 hechas, 105 unidas a otra y 153 descartadas.
+**115 abiertas** en 10 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 508 hechas, 105 unidas a otra y 153 descartadas.
 
 ## 1. Fotos y rapidez en todas las pantallas (6)
 
@@ -46,17 +46,18 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - 21-dic: HECHO en tests/e2e: fluidez.cjs --motor webkit (se salta con aviso si WebKit no está instalado, salida 0; sin CPU×4 ni 4G emulada), comprobador naturalWidth frente a clientWidth·dpr (fluidez_imagenes.cjs; informa sobredimensionadas y borrosas, sin umbral nuevo: fluidez_sobredimensionadas_max / fluidez_borrosas_max opcionales en el yaml). Prueba tests/test_fluidez_webkit_imagenes.py. FALTA: web-vitals (paquete no instalado; no se añaden dependencias), tarjeta a 480 px y sizes exacto en site/js y portadas.py (cambia comportamiento, aparte), tope de 6-8 peticiones y altura reservada de la cabecera de artista, y medir en CI con WebKit instalado
    - 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-06 N9.2201 WebKit y web-vitals; ea-06 N9.2203 tarjeta a 480 px y naturalWidth; ea-06 N9.2204 cola de peticiones de portada; ea-06 N9.2205 cabecera de artista con altura reservada.
 
-## 2. Pantallas y uso frente a las mejores webs de música (4)
+## 2. Pantallas y uso frente a las mejores webs de música (5)
 
-7. **N9.564** — Cabecera y fila de los listados en el móvil: los botones de vista rompían la portada en inglés con la letra del móvil del usuario; con un filtro el primer disco empezaba al 51 % de la pantalla y al volver a subir la cabecera tapaba el 29 %. La vista compacta decía 178 discos donde había 610.
-   - Se comprueba: Las 240 combinaciones de pantalla, vista e idioma pasan contra la web publicada (matriz_vistas.cjs --url), con la letra de Android
-8. **N9.565** — Pasar las pruebas de pantallas al sistema propio de Playwright (Playwright Test): móviles, idiomas y navegadores como proyectos, la web publicada como destino, informe con capturas y comparación de imágenes con datos fijos. Sustituye a matriz_vistas.cjs, no se suma.
+7. **N9.565** — Pasar las pruebas de pantallas al sistema propio de Playwright (Playwright Test): móviles, idiomas y navegadores como proyectos, la web publicada como destino, informe con capturas y comparación de imágenes con datos fijos. Sustituye a matriz_vistas.cjs, no se suma.
    - Se comprueba: matriz_vistas.cjs borrado; las mismas combinaciones corren con playwright test en Pruebas y contra la web publicada, y con la versión rota del 22-dic salen en rojo
-9. **N9.561** — Repasar nuestras pantallas función por función (listado, ficha, artista, Lo mejor, buscador, calendario, sellos, Mi música) frente a AllMusic, AOTY, RYM, New Music Tracker, Spotify y Tidal: qué tienen, qué tenemos y qué se hace. El estudio del 21-dic es anterior a los cambios de fotos y vistas.
-   - Se comprueba: Una tabla por pantalla en docs/web.md, cada función con su decisión (la tenemos, tarea o descartada con motivo), hecha mirando capturas propias del 22-dic o posteriores y las 105 del usuario
-   - Al cerrar el bloque de fotos
-   - AOTY, RYM, AllMusic y Metacritic bloquean a los programas: solo con las capturas del usuario (docs/referencias)
-10. **N9.531** · espera a N9.529, N9.503 — Fotos en la página de artista: la portada de los discos que no son nuestros (92 % de las filas salen sin nada) pedida solo al verse la fila, y la foto del artista sin pasar por Deezer en cada visita.
+8. **N9.567** — Página de artista en el móvil: el nombre salía dos veces, la foto cuadrada llenaba la pantalla y entre ella y los discos había gráfica, filtros en dos filas, buscador y orden (el primer disco, al 107 % de la pantalla). Nombre sobre la foto, una fila para seguir y géneros, otra para orden y tipo, y lo demás detrás de los discos.
+   - Se comprueba: tests/e2e/pantallas: el primer disco empieza antes del 82 % de la pantalla en la página de artista, en local y en la web publicada
+9. **N9.568** — Artistas sin foto ni seguidores (1.883 de 12.012, Queen y Metallica entre ellos): su número de Deezer por Wikidata, con el identificador de MusicBrainz y sin buscar por nombre. Y al revés: un grupo desconocido que se llama como uno famoso (hay otro «The Beatles») no lleva su foto ni sus seguidores.
+   - Se comprueba: Tras la próxima carga de artistas, Queen, David Bowie, The Cure y Metallica con foto y seguidores en la web publicada, y The Beatles (el desconocido) sin ellos
+   - Encontrado: 22-dic, medido con la función real: Wikidata enlaza 345 de 1.883, y 187 de los 201 con más de 10.000 oyentes
+10. **N9.569** — Ficha y Mi música, de la comparación con AllMusic y AOTY: el «Resumen» era el nombre de una lista de fin de año en 2.482 de 3.377 casos; guardar un disco obligaba a bajar; las definiciones de género empujaban la crítica; y Mi música abría con hasta 24 discos que no habías guardado.
+   - Se comprueba: En la web publicada: ningún resumen es el nombre de una lista (validar, resumen_corto), los botones de guardar caben en la primera pantalla y Mi música empieza por lo guardado (tests/e2e/pantallas/fichas.spec.cjs)
+11. **N9.531** · espera a N9.529, N9.503 — Fotos en la página de artista: la portada de los discos que no son nuestros (92 % de las filas salen sin nada) pedida solo al verse la fila, y la foto del artista sin pasar por Deezer en cada visita.
    - Se comprueba: En 20 artistas conocidos, al menos la mitad de las 12 primeras filas con foto, y abrir un artista no pide nada a api.deezer.com
    - Encontrado: 22-dic: hecha la primera parte: la portada de los discos que no son nuestros se pide a Cover Art Archive al acercarse a ella. Falta medir en 20 artistas y la foto del artista sin Deezer. 22-dic, en la web publicada: la portada de un disco que no es nuestro no llegó en 5 s en una prueba
    - Medir antes con 200 discos cuántas portadas existen y cuánto tardan
@@ -64,48 +65,44 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 
 ## 3. Que la web no falle ni confunda (3)
 
-11. **N9.501** · en curso — Fallos de la web con los datos del 22-dic: un disco con una sola reseña quedaba por encima de otro con 6 a 10 de nota parecida en Lo mejor; la cabecera del artista medía 766 px en el móvil (biografía y miembros tapaban los discos); y cuatro pruebas daban por fijos unos datos que cambian (portadas de la semana, discos del artista).
+12. **N9.501** · en curso — Fallos de la web con los datos del 22-dic: un disco con una sola reseña quedaba por encima de otro con 6 a 10 de nota parecida en Lo mejor; la cabecera del artista medía 766 px en el móvil (biografía y miembros tapaban los discos); y cuatro pruebas daban por fijos unos datos que cambian (portadas de la semana, discos del artista).
    - Se comprueba: F5, D1, D4, U9, U10 y X126 en verde en Pruebas con los datos del 22-dic y vistos en la web publicada
    - Encontrado: 22-dic: el código y las pruebas están subidos, pero la última validación guardada (22-dic 04:48, anterior al arreglo) aún tiene D4 y U10 en rojo. Falta ver Pruebas en verde y la web publicada
-12. **N9.505** — La comprobación contra la web publicada (docs/verificacion.md) solo busca una palabra en el fichero de código: da por buena la recarga sin saltos mientras el usuario veía el parpadeo. Cambiarla por acciones reales en un navegador sobre la web publicada.
+13. **N9.505** — La comprobación contra la web publicada (docs/verificacion.md) solo busca una palabra en el fichero de código: da por buena la recarga sin saltos mientras el usuario veía el parpadeo. Cambiarla por acciones reales en un navegador sobre la web publicada.
    - Se comprueba: Cada línea de docs/verificacion.md sale de una acción en el navegador; con el código del 21-dic la recarga saldría en rojo
    - Encontrado: 22-dic: Que «está en la web» se compruebe usando la web. Ya hay 29 comprobaciones reales en publicada.cjs tras cada publicación; falta retirar la búsqueda de palabras y su lista, y que docs/verificacion.md salga de esas acciones
-13. **N9.516** · en curso — Publicar repetía siempre unos 5 min de pruebas de navegador que ya habían pasado: comparaba el número de versión y nunca coincidía. Ahora compara el contenido.
+14. **N9.516** · en curso — Publicar repetía siempre unos 5 min de pruebas de navegador que ya habían pasado: comparaba el número de versión y nunca coincidía. Ahora compara el contenido.
    - Se comprueba: En la siguiente publicación (con esto ya en main) el paso dice «Reutilizo la prueba en navegador» y tarda menos de 2 min
    - Encontrado: 22-dic: Falta ver que la siguiente publicación reutiliza la prueba y tarda menos de 2 min
    - Encontrado el 22-dic en el repaso fichero a fichero (N9.486)
 
-## 4. Que una carga no pierda datos ni publique algo peor (15)
+## 4. Que una carga no pierda datos ni publique algo peor (14)
 
-14. **N9.106-B4** — Que una carga que pierde discos, reseñas o fuentes no se publique sola: el código para compararla con la anterior existe y nadie lo llama. Incluye que web y portadas se nieguen a trabajar con cero discos.
+15. **N9.106-B4** — Que una carga que pierde discos, reseñas o fuentes no se publique sola: el código para compararla con la anterior existe y nadie lo llama. Incluye que web y portadas se nieguen a trabajar con cero discos.
    - Se comprueba: Prueba: una carga con un 30 % menos de discos se guarda pero no pide publicar y lo dice; con cero discos la web anterior sigue intacta
-15. **N9.81-C-T-A7** — Que el bloqueo de un solo servidor (Wikidata, Deezer, ListenBrainz) no pare la carga entera: hoy la fase artistas devuelve error y no se llega a escribir la web.
+16. **N9.81-C-T-A7** — Que el bloqueo de un solo servidor (Wikidata, Deezer, ListenBrainz) no pare la carga entera: hoy la fase artistas devuelve error y no se llega a escribir la web.
    - Se comprueba: Prueba: con Deezer bloqueado la fase termina con aviso y las siguientes se ejecutan
-16. **N9.535** — Las alarmas de «esta fuente ha caído» no saltan en las cargas que se cortan y se reanudan: 65 de 72 fuentes no tienen historial (Get Ready to ROCK! bajó de 541 a 145 y sigue en verde).
+17. **N9.535** — Las alarmas de «esta fuente ha caído» no saltan en las cargas que se cortan y se reanudan: 65 de 72 fuentes no tienen historial (Get Ready to ROCK! bajó de 541 a 145 y sigue en verde).
    - Se comprueba: Prueba: leer, cortar antes de escribir y reanudar deja una sola entrada en el historial y la caída de 541 a 145 avisa
-17. **N9.403** — recoger no pierde lo ya leído: capturar el fallo por disco (emparejado), por página (rss/wp_rest) y por artista (radar MB), conservar lo leído al bloquear (N9.81-B-R7) y emparejar primero lo que más valor tiene (radares con mbid, ventana reciente).
+18. **N9.403** — recoger no pierde lo ya leído: capturar el fallo por disco (emparejado), por página (rss/wp_rest) y por artista (radar MB), conservar lo leído al bloquear (N9.81-B-R7) y emparejar primero lo que más valor tiene (radares con mbid, ventana reciente).
    - Se comprueba: Prueba: un 403 en la página 3 conserva las páginas 1-2; una excepción en un disco no tira el emparejado; el orden de emparejado es por valor
    - Encontrado: 22-dic: Si una web corta a mitad de la lectura, se tira todo lo que ya se había leído de ella.
-18. **N9.476** — Que una carga larga se vigile a sí misma: (a) contar en `recoger` cuántas peticiones son de cosas ya guardadas y avisar en los primeros minutos si pasan de un tope; (b) comparar el ritmo real con el estimado y avisar si se desvía mucho (el 21-dic se estimaron 2.955 s y pasaron más de 5 h sin aviso); (c) una prueba de «segunda pasada»: con la caché real de la rama `datos`, repetir la fase no debe pedir casi nada. La prueba humo no lo vio porque solo mira que las fases acaben, no cuánto piden.
+19. **N9.476** — Que una carga larga se vigile a sí misma: (a) contar en `recoger` cuántas peticiones son de cosas ya guardadas y avisar en los primeros minutos si pasan de un tope; (b) comparar el ritmo real con el estimado y avisar si se desvía mucho (el 21-dic se estimaron 2.955 s y pasaron más de 5 h sin aviso); (c) una prueba de «segunda pasada»: con la caché real de la rama `datos`, repetir la fase no debe pedir casi nada. La prueba humo no lo vio porque solo mira que las fases acaben, no cuánto piden.
    - Se comprueba: Prueba que quita el arreglo N9.475 y comprueba que la alarma salta; y con el arreglo no salta
    - Encontrado: 22-dic: Evita otra carga perdida: el 21-dic se pidieron 6.181 discos que ya estaban guardados y nadie avisó en 5 horas. Ya se escribe el contador; falta la alarma y la prueba de «segunda pasada».
-19. **N9.536** — Que cortar una carga en portadas, mapear o criticas no pierda lo hecho (en portadas puede ser casi una hora de imágenes).
+20. **N9.536** — Que cortar una carga en portadas, mapear o criticas no pierda lo hecho (en portadas puede ser casi una hora de imágenes).
    - Se comprueba: Prueba que recorre las fases con red y falla si una escribe algo costoso sin declararlo; corte real de portadas con imágenes de mentira
-20. **N9.537** — Que la carga no muera por un corte de red al cerrar una fase ni acabe en verde si falta un módulo, y que publicar tenga tope de tiempo.
+21. **N9.537** — Que la carga no muera por un corte de red al cerrar una fase ni acabe en verde si falta un módulo, y que publicar tenga tope de tiempo.
    - Se comprueba: Prueba: remoto que falla una vez al cerrar fase, módulo que no existe y todos los trabajos con tope
-21. **N9.452** — `checkpoint_fichero` devuelve True cuando el almacén está ocupado aunque no haya copiado nada: usar `instantanea` (VACUUM INTO) y no dar por bueno un punto de control sin copia.
+22. **N9.452** — `checkpoint_fichero` devuelve True cuando el almacén está ocupado aunque no haya copiado nada: usar `instantanea` (VACUUM INTO) y no dar por bueno un punto de control sin copia.
    - Se comprueba: Prueba: con el almacén bloqueado el punto de control falla o reintenta, no devuelve True
    - Encontrado: 22-dic: checkpoint_fichero da por buena la copia aunque la base estuviera ocupada; se podría subir un novedades.db sin lo último y repetir consultas a MusicBrainz al reanudar. Basta mirar la fila que devuelve wal_checkpoint
-22. **N9.450** — semanal.yml: límite de tiempo de la carga a 310 min o job a 350 (hoy 320/340 muy justo), `timeout` y umbrales leídos de `config.yaml` por un paso Python, y un paso que imprime `llamadas_cache/llamadas_red` y el registro de restauración de caché.
+23. **N9.450** — semanal.yml: límite de tiempo de la carga a 310 min o job a 350 (hoy 320/340 muy justo), `timeout` y umbrales leídos de `config.yaml` por un paso Python, y un paso que imprime `llamadas_cache/llamadas_red` y el registro de restauración de caché.
    - Se comprueba: Prueba: test_workflow lee el límite de config; el registro de la carga muestra el % de caché
    - Encontrado: 22-dic: el trabajo se corta a 340 min, la carga para a 320 y luego vienen hasta 90 s de parada, empaquetar y hasta 12 min de validación; si no cabe, GitHub mata el trabajo antes de relanzar. Bajar a 310 o subir a 355
-23. **N9.447** — Métricas por fase también en cada punto de control (no solo al terminar), en `GITHUB_STEP_SUMMARY`, con alarma si la caché de Actions sirve menos del 50 % (R53 en validar).
+24. **N9.447** — Métricas por fase también en cada punto de control (no solo al terminar), en `GITHUB_STEP_SUMMARY`, con alarma si la caché de Actions sirve menos del 50 % (R53 en validar).
    - Se comprueba: Prueba: `registrar_metricas_parcial` escribe tras cada fase; R53 falla con caché < 50 %
    - Encontrado: 22-dic: sin esto las cifras de duración mienten. La carga del 21-dic duró 13 h 20 min y consta como 5 h 19 min porque cada reanudación pisa los segundos y contadores de la anterior. Sumar por pasada y escribir también en las paradas parciales
-24. **N9.466** — Caché de Actions al 99 % (9,9 de 10 GB, aviso del vigilante del 21-dic durante la primera carga completa): GitHub expulsa las más viejas al llegar al tope y puede llevarse las cachés de páginas y lecturas o los índices de volcado. Limpieza propia en un workflow (gh cache delete con GITHUB_TOKEN; la sesión no puede listar cachés: el proxy lo prohíbe): borrar las de ramas cerradas, dependabot y humo, y conservar solo la última de cada familia de claves (cache-datos-*, volcado-mb-f2-*, volcado-artistas-*). Medir el tamaño por familia antes de decidir.
-   - Se comprueba: Prueba: la limpieza elige para borrar solo cachés fuera de las familias protegidas y conserva la última de cada una (lista simulada); el vigilante deja de avisar bajo el 70 %
-   - Encontrado: 22-dic: la caché de Actions está al 99 % de 10 GB; si GitHub borra las páginas leídas, la siguiente carga vuelve a pedirlas. La medida por familia ya está; falta borrar las copias viejas de cache-datos y dejar la última Medido el 22-dic a las 13:52 UTC: 10.602 MB son 13 copias de cache-datos (unos 815 MB cada una) y la carga solo usa la última; el resto suma 410 MB. GitHub borra las menos usadas, así que las que hacen falta no corren peligro inmediato. Propuesta al usuario: conservar las 2 últimas de cache-datos y borrar las 11 viejas, comprobando antes que la última no sea más pequeña que la anterior. Autorizado el 22-dic (mensaje 492): lo hace scripts/borrar_copias_viejas.sh tras cada carga y una vez al día
-   - 21-dic: apuntada al saltar el aviso del vigilante durante la carga. Es destructiva: se hace después de la carga y con la lista de lo que se borra a la vista. No se ha tocado nada.
 25. **N9.326** · en curso — Respaldo del almacén: snapshot comprimido .db.zst con VACUUM INTO (almacen_datos.db pesa 129 MB y no puede ir a git), Release de GitHub con rotación de 3 (subir antes de borrar; nunca --clobber sobre un único asset), .db fuera de git; plan B novedades.db.zst en git y squash periódico de la rama datos.
    - Se comprueba: Prueba: restaurar el último snapshot reproduce el hash del almacén; fallo de subida no pierde el anterior
    - Encontrado: 22-dic: hoy no hay ninguna copia fuera de la rama datos. respaldo.yml no puede funcionar porque busca una caché almacen- que nadie guarda. Lo más corto: que la copia sea de data/novedades.db y los JSON de datos (que sí están en git), no de almacen_datos.db, que se rehace

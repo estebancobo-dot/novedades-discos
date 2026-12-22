@@ -48,6 +48,22 @@ jobs:
           path: vigilante_previo.json
           key: vigilante-previo-${{ github.run_id }}
           restore-keys: vigilante-previo-
+      # N9.466: solo mide qué ocupa la caché, por familia de clave; no borra nada (la sesión no puede listar cachés); lo que borra es el paso siguiente
+      - name: Qué ocupa la caché
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/$REPO/actions/caches?per_page=100" --jq '.actions_caches' > caches.json
+          python -c "import json; from scraper.vigilante import caches_por_familia as f; [print(round(g['bytes']/1e6), 'MB', g['n'], g['familia'], g['ultimo_uso'][:16]) for g in f(json.load(open('caches.json')))]" > caches.txt
+          cat caches.txt; cat caches.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Borrar las copias viejas de las cargas
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: bash scripts/borrar_copias_viejas.sh
       - name: Reunir ejecuciones y caché con gh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -65,26 +81,12 @@ jobs:
           vivas=$(gh api "repos/$REPO/actions/workflows/semanal.yml/runs?per_page=20" --jq '[.workflow_runs[] | select(.status=="in_progress" or .status=="queued" or .status=="waiting" or .status=="pending")] | length' 2>/dev/null || echo 0)
           en_curso=false; if [ "${vivas:-0}" -gt 0 ]; then en_curso=true; fi
           # N9.106-A11: uso de la caché de Actions (solo lectura; si la API no responde queda null y no se avisa)
-          usada=$(gh api "repos/$REPO/actions/cache/usage" --jq '.active_caches_size_in_bytes // empty' 2>/dev/null || true)
+          # se suma lo que hay ahora: el total de GitHub (cache/usage) tarda minutos en enterarse de lo recién borrado y daba un rojo falso (22-dic)
+          usada=$(gh api "repos/$REPO/actions/caches?per_page=100" --jq 'if .total_count > 100 then empty else ([.actions_caches[].size_in_bytes] | add // 0) end' 2>/dev/null || true)
+          [ -n "$usada" ] || usada=$(gh api "repos/$REPO/actions/cache/usage" --jq '.active_caches_size_in_bytes // empty' 2>/dev/null || true)
           case "$usada" in ''|*[!0-9]*) usada=null ;; esac
           echo "{\"pasos_fallidos\": $pasos, \"volcado_cache_dias\": $dias, \"carga_en_curso\": $en_curso, \"cache_actions_bytes\": $usada}" > ejecucion.json
           cat ejecucion.json
-      # N9.466: solo mide qué ocupa la caché, por familia de clave; no borra nada (la sesión no puede listar cachés); lo que borra es el paso siguiente
-      - name: Qué ocupa la caché
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-        run: |
-          gh api "repos/$REPO/actions/caches?per_page=100" --jq '.actions_caches' > caches.json
-          python -c "import json; from scraper.vigilante import caches_por_familia as f; [print(round(g['bytes']/1e6), 'MB', g['n'], g['familia'], g['ultimo_uso'][:16]) for g in f(json.load(open('caches.json')))]" > caches.txt
-          cat caches.txt; cat caches.txt >> "$GITHUB_STEP_SUMMARY"
-      - name: Borrar las copias viejas de las cargas
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
-        run: bash scripts/borrar_copias_viejas.sh
       - name: Vigilar
         id: vigilar
         run: |

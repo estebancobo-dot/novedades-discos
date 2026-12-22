@@ -514,3 +514,20 @@ def test_textos_de_la_web_completos_y_sin_sobrantes():
         c = type("C", (), {"config": yaml.safe_load(f), "web": {}})()
     r = V.idiomas_completos(c)
     assert r["estado"] == "ok", (r["detalle"], r["ejemplos"])
+
+
+def test_un_homonimo_desconocido_no_lleva_la_fama_del_famoso():
+    from scraper.web.fama import quitar_homonimos_deezer
+    f = {"dz_disco": {"10": 1, "20": 1, "30": 2, "40": 3}, "dz": {"1": {"fans": 8_000_000}, "2": {"fans": 500}, "3": {"fans": 90_000}},
+         "lb": {"famoso": 400_000}, "lb_fecha": {"otro": "2026-12-14", "famoso": "2026-12-14", "chico": "2026-12-14"}}
+    def d(m, k): return {"artista": m, "mbid_artistas": [m], "deezer": {"id": k}}
+    # se quita solo el desconocido con millones; ni el famoso, ni el pequeño, ni uno al que ListenBrainz aún no ha contestado
+    assert quitar_homonimos_deezer([d("otro", 10), d("famoso", 20), d("chico", 30), d("sin_preguntar", 40)], f, 20000) == ["otro"]
+    assert sorted(f["dz_disco"]) == ["20", "30", "40"]
+
+
+def test_el_nombre_de_una_lista_no_es_un_resumen():
+    """N9.569: «Consequence: The 50 Best Albums of 2026» ya sale en «En listas de fin de año»; el resumen es lo que alguien cuenta del disco."""
+    from scraper.web.resenas import resumen
+    lista, texto = "Consequence: The 50 Best Albums of 2026", "Nashville-based folk trio’s fourth album; producer: Micah Tawlks"
+    assert resumen([lista, texto], {}, {lista}) == [texto] and resumen([lista], {}, {lista}) == []

@@ -447,7 +447,8 @@ artistas:
               url: "https://labs.api.listenbrainz.org/similar-artists/json",
               algoritmo: "session_based_days_9000_session_300_contribution_5_threshold_15_limit_50_skip_30"}
   fama: {activo: true, lote: 100, pausa: 1.5, url_listenbrainz: "https://api.listenbrainz.org/1/popularity/artist",
-         refrescar_dias: 90, refrescar_lb_dias: 14, max_consultas_deezer: 4000}
+         refrescar_dias: 90, refrescar_lb_dias: 14, max_consultas_deezer: 4000,
+         enlazar_wikidata: true, lote_enlace: 400, refrescar_enlace_dias: 180}   # N9.568: número de Deezer por Wikidata para los artistas sin ningún disco allí
 
 # T-M3 (scraper/mapear.py): una respuesta negativa de Wikidata se reintenta pasado este tiempo, con tope por ejecución
 mapear: {reintento_ninguno_wikidata_dias: 180, reintento_ninguno_maximo: 200}
@@ -594,7 +595,8 @@ web:
   # Fama de cada disco (R42, 4-dic), para poner primero los conocidos y para los puntos de la tarjeta: cada señal se
   # pasa a su posición entre todos los discos y se suman con estos pesos. "artista" = la mejor de seguidores en
   # Deezer y oyentes en ListenBrainz; "disco" = oyentes del disco en ListenBrainz; "wikipedia" = tiene artículo.
-  fama: {pesos: {artista: 3, disco: 1, resenas: 2, listas: 1, wikipedia: 1}}
+  # homonimo_fans_min: con estos seguidores en Deezer y ningún oyente en ListenBrainz, el artista de Deezer es otro que se llama igual
+  fama: {pesos: {artista: 3, disco: 1, resenas: 2, listas: 1, wikipedia: 1}, homonimo_fans_min: 20000}
   # "Discos a seguir" de la portada: discos de los últimos N días con la frase de su mejor reseña (máx. letras)
   citas_dias: 60
   # "Imprescindibles" (como los must-hear de AOTY): nota media mínima y número mínimo de reseñas con nota

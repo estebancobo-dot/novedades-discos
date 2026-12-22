@@ -6,10 +6,20 @@ const ESTILO = [['Movil', 'roboto'], ['MovilSerif', 'noto-serif']].flatMap(([n, 
   + 'html,body,button,input,select{font-family:Movil!important}:root{--serif:MovilSerif!important}';
 const PUNTO = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
 
+// Contra la web publicada, cada fichero se pide una vez y se guarda, como haría un navegador: sin esto eran más de mil peticiones en 40 s y
+// GitHub Pages cortaba («Rate limit exceeded», 429; el límite existe pero no publica la cifra). Si corta, se dice: no es un fallo de la web.
+const GUARDADO = new Map(), CORTE = 'GitHub Pages ha cortado por exceso de peticiones (429): no es un fallo de la web, hay que esperar unos minutos';
+async function servirGuardado(ruta) {
+  const u = ruta.request().url();
+  if (!GUARDADO.has(u)) GUARDADO.set(u, ruta.fetch().then(async r => ({ status: r.status(), headers: r.headers(), body: await r.body() })));
+  try { await ruta.fulfill(await GUARDADO.get(u)); } catch { GUARDADO.delete(u); await ruta.abort().catch(() => {}); }
+}
+const cortado = async () => { for (const p of GUARDADO.values()) if ((await p.catch(() => null))?.status === 429) return true; return false; };
+
 const test = base.test.extend({
   // Los datos de la web que se mira: de ahí salen el género, el país, el sello… con más discos
   datos: [async ({ playwright }, usar, info) => {
-    const pide = await playwright.request.newContext({ baseURL: info.project.use.baseURL }), leer = async f => (await pide.get('data/' + f)).json();
+    const pide = await playwright.request.newContext({ baseURL: info.project.use.baseURL }), leer = async f => { const r = await pide.get('data/' + f); if (r.status() === 429) throw new Error(CORTE); return r.json(); };
     const inicio = await leer('inicio.json'); await usar({ inicio, base: await leer('base.json'), top: await leer('top/2025-todas.json') }); await pide.dispose();
   }, { scope: 'worker' }],
   page: async ({ page, baseURL }, usar) => {
@@ -17,7 +27,9 @@ const test = base.test.extend({
     // las fotos de fuera se cambian por un punto: aquí se mira la página, no la red
     await page.route(u => u.hostname !== new URL(baseURL).hostname, r => r.request().resourceType() === 'image' ? r.fulfill({ body: PUNTO, contentType: 'image/png' }) : r.abort());
     await page.addInitScript(css => { const poner = () => { const s = document.createElement('style'); s.textContent = css; document.head.append(s); }; document.head ? poner() : addEventListener('DOMContentLoaded', poner); }, ESTILO);
+    if (process.env.URL) await page.route(u => u.hostname === new URL(baseURL).hostname, servirGuardado);
     await usar(page);
+    if (process.env.URL && await cortado()) throw new Error(CORTE);
     base.expect(errores, 'errores de JavaScript').toEqual([]);
   },
 });
@@ -32,7 +44,7 @@ const CASOS = {
   nota_minima: [() => '?nmin=8'], con_resenas: [() => '?resenas=1'], pais: [d => '?pais=' + masDe(d.inicio.discos, x => x.pais)], medio: [d => '?medio=' + e(d.base.medios?.[0]?.id || '')], sello: [d => '?sello=' + e(masDe(d.inicio.discos, x => x.sello))],
   familia_nota_pais: [d => `?familia=rock&nmin=7&pais=${masDe(d.inicio.discos, x => x.pais)}`], buscar: [() => '?q=love'], mejor: [() => '?orden=mejor&anio=2025'], mejor_familia: [() => '?orden=mejor&anio=2025&familia=metal'],
   esperados: [() => '?orden=calendario', '[data-vista-prox="esperados"]', false], calendario: [() => '?orden=calendario', null, false], calendario_dia: [() => '?orden=calendario', '#contenido .cal-dia:not([disabled])', false],
-  mi_musica: [() => '?milista=1', null, false], artista: [d => '?artista=' + e(d.top[0].artista), null, false],
+  mi_musica: [() => '?milista=1', null, false], artista: [d => '?artista=' + e(d.top[0].artista), null, 82],
 };
 async function preparar(page, { vista = 'rejilla', guardados = null } = {}) {
   await page.addInitScript(([v, g]) => { if (!localStorage.getItem('nd:vista')) localStorage.setItem('nd:vista', JSON.stringify(v)); if (g) localStorage.setItem('nd:milista', JSON.stringify(g)); }, [vista, guardados]);

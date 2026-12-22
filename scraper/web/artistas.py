@@ -7,6 +7,7 @@ from urllib.parse import quote
 from xml.sax.saxutils import escape
 from . import comun
 from .comun import CAMPOS_ARTISTA_OPCIONALES, _carpeta_nueva, clave_archivo
+from .fama import artista_deezer_de
 from .feeds import escribir_sitemap
 from .portadas import expandir_portada
 
@@ -48,7 +49,7 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
         if d.get("enlace_artista_bandcamp") and not a.get("bandcamp"):
             a["bandcamp"] = d["enlace_artista_bandcamp"]
         # N9.35: artista y seguidores en Deezer (datos de fama_artistas.json, sin peticiones nuevas)
-        dz = (fama_art.get("dz_disco") or {}).get(str((d.get("deezer") or {}).get("id")))
+        dz = artista_deezer_de(d, fama_art)
         fans = ((fama_art.get("dz") or {}).get(str(dz)) or {}).get("fans") or 0
         if dz and fans >= (a.get("dz") or {}).get("fans", 0):
             a["dz"] = {"id": dz, "fans": fans}

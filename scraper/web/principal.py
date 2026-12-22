@@ -19,7 +19,7 @@ from .sellos import nombres_de_sello
 from .generos import ficheros_genero
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo, trozo_ficha
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
-from .fama import compartir_fama_artista, cortes_fama, fama, interes, senales_fama
+from .fama import compartir_fama_artista, cortes_fama, fama, interes, quitar_homonimos_deezer, senales_fama
 from .entidades import escribir_entidades
 from .feeds import _ics, _rss
 from .fichas import _fichas_por_disco, _paginas_disco
@@ -122,6 +122,8 @@ def main():
             familias[fk]["grupos"].append({"nombre": "De otras familias", "otras": True, "subs": subs})
     p_listas = comun.ruta(config["rutas"].get("listas_anuales", "data/listas_anuales.json"))
     listas = json.load(open(p_listas, encoding="utf-8")) if os.path.exists(p_listas) else {}
+    nombres_listas = ({n for por_clave in listas.values() if isinstance(por_clave, dict) for e in por_clave.values() if isinstance(e, dict) for n in e.get("listas") or []}
+                      | {n for d in discos for n in d.get("listas_anuales") or []})
     reglas = (tax.get("reglas") or {})
     cfg_dest = ((config.get("web") or {}).get("destacado") or {})
     umbral_dest_nota, umbral_dest_listas = float(cfg_dest.get("nota_ponderada", 7.5)), int(cfg_dest.get("listas", 2))
@@ -141,6 +143,9 @@ def main():
     artistas = json.load(open(p_art, encoding="utf-8")) if os.path.exists(p_art) else {}
     popularidad = json.load(open(p_pop, encoding="utf-8")) if os.path.exists(p_pop) else {}
     fama_art = json.load(open(p_fama, encoding="utf-8")) if os.path.exists(p_fama) else {}
+    homonimos = quitar_homonimos_deezer(discos, fama_art, int(((config.get("web") or {}).get("fama") or {}).get("homonimo_fans_min", 20000)))
+    if homonimos:
+        print(f"  sin foto ni seguidores de Deezer (se llaman como un famoso y nadie los escucha): {', '.join(homonimos)}")
     p_par = comun.ruta(config["rutas"].get("parecidos_artistas", "data/parecidos_artistas.json"))
     parecidos = json.load(open(p_par, encoding="utf-8")) if os.path.exists(p_par) else {}     # N9.31
     sellos = nombres_de_sello(discos, cargar_yaml("data/sellos.yaml"))          # N9.490
@@ -183,7 +188,7 @@ def main():
             "deezer_id": (d.get("deezer") or {}).get("id"),
             "canciones": d.get("canciones") or None,
             "creditos": d.get("creditos") or None,                  # créditos del disco (si la fase de artistas los trae)
-            "dicen": resumen(d.get("descripciones", []), config.get("web") or {}),
+            "dicen": resumen(d.get("descripciones", []), config.get("web") or {}, nombres_listas),
             "resenas": [{"nombre": nombre_publico(r["nombre"], cfg_fuentes.get(r.get("fuente"))), "url": r.get("url"), "nota": r.get("nota"), "fecha": r.get("fecha"),
                          **({"n": n10} if (n10 := nota_10(r.get("nota"))) is not None else {}),       # N9.125: la única conversión a 0-10; la web no la repite
                          **({"frase": r["frase"]} if r.get("frase") else {}), **({"autor": r["autor"]} if r.get("autor") else {})}

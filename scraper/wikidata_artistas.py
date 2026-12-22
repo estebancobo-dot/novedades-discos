@@ -203,6 +203,27 @@ def traer_lote(nav, qs: list[str], url: str = URL_SPARQL) -> dict[str, dict] | N
     return out
 
 
+_MBID = re.compile(r"^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$")
+
+
+def deezer_por_mbid(nav, mbids: list[str], url: str = URL_SPARQL) -> dict[str, int] | None:
+    """El número de Deezer (P2722) de cada artista por su identificador de MusicBrainz (P434): {mbid: id}, solo los que Wikidata tiene.
+    No se busca por nombre: así no se cuela otro que se llame igual. Si hay varios números, el menor. None si la consulta falla."""
+    ms = [m for m in dict.fromkeys(mbids) if _MBID.match(m or "")]
+    if not ms:
+        return {}
+    consulta = "SELECT ?m (MIN(xsd:integer(?z)) AS ?dz) WHERE { VALUES ?m { %s } ?q wdt:P434 ?m ; wdt:P2722 ?z } GROUP BY ?m" % " ".join(f'"{m}"' for m in ms)
+    r = nav.post_json(url, ("query=" + urllib.parse.quote(consulta, safe="")).encode(), acepta="application/sparql-results+json",
+                      tipo="application/x-www-form-urlencoded")
+    if r.estado != 200:
+        return None
+    try:
+        filas = ((json.loads(r.texto) or {}).get("results") or {}).get("bindings") or []
+        return {f["m"]["value"]: int(f["dz"]["value"]) for f in filas if f.get("dz")}
+    except (ValueError, KeyError):
+        return None
+
+
 def _anio_sparql(v) -> str | None:
     try:
         n = int(float(v))

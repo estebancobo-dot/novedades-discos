@@ -31,6 +31,8 @@ def _red(urls, morir_en=None):
     def f(metodo, url, cuerpo):
         if "robots.txt" in url:
             return R(404)
+        if "sparql" in url:
+            return R(200, {"results": {"bindings": []}})
         if "musicbrainz.org/ws" in url:
             if morir_en and len(urls) + 1 >= morir_en:
                 raise Muerte(url)

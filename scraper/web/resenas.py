@@ -95,13 +95,14 @@ def cita(d: dict, maximo: int = 200) -> dict | None:
 
 
 # ------------------------------------------------------------------ RSS
-def resumen(textos: list[str], cfg: dict) -> list[str]:
-    """Frases limpias para el "Resumen" de la ficha: fuera las citas de reseñas y la parte de tienda."""
+def resumen(textos: list[str], cfg: dict, listas: set[str] | frozenset = frozenset()) -> list[str]:
+    """Frases limpias para el "Resumen" de la ficha: fuera las citas de reseñas, la parte de tienda y los nombres de `listas` de fin de
+    año, que ya tienen su sección (N9.569: 2.482 de 3.377 «resúmenes» eran «The 50 Best Albums of 2025»)."""
     cita = re.compile(cfg["resumen_cita_resena"]) if cfg.get("resumen_cita_resena") else None
     corte = re.compile(cfg["resumen_corte"]) if cfg.get("resumen_corte") else None
     out = []
     for t in textos:
-        if len(t) <= 30 or (cita and cita.search(t)):
+        if len(t) <= 30 or t in listas or (cita and cita.search(t)):
             continue
         trozos = []
         for p in (x.strip() for x in t.split(";")):

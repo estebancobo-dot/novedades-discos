@@ -38,10 +38,11 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 - **Lo mejor**: año (100), mes (50) y semana (20), un disco por artista. Nota = (nota × n + 7 × 2) / (n + 2), para que una sola reseña no gane. La semana y el mes abren en el último periodo con reseñas.
   Debajo, las listas de cada medio y «tal día como hoy».
 - **Próximos**: calendario o los 30 más esperados. **Géneros**: lista con recuentos; abrir uno enseña todas las fechas sin bajar los años enteros.
-- **Mi música**: guardados, escuchados y artistas seguidos; copia en fichero y pegar una lista de artistas.
+- **Mi música**: primero lo guardado (para escuchar, favoritos, escuchados) y detrás los artistas seguidos y sus otros discos; copia en fichero y pegar una lista de artistas.
 - **Ficha** (ventana `<dialog>`): portada ampliable, datos etiqueta → valor, nota con palabra, Escuchar y Comprar, guardar, críticas (6 visibles, con filtro si hay 3 notas), canciones con la más
   escuchada, más del artista, parecidos con su motivo, compartir, calendario y avisar de un error (abre un aviso en GitHub).
-- **Artista**: foto o monograma, origen, años, miembros, biografía de Wikipedia, discografía con nota y orden, próximos, parecidos y «buscar en otras webs». En móvil, los discos van antes que la biografía.
+- **Artista**: foto o monograma, origen, años, miembros, biografía de Wikipedia, discografía con nota y orden, próximos, parecidos y «buscar en otras webs». En móvil, los discos van antes que la biografía. El nombre va sobre
+  la foto, y la gráfica por años y los enlaces, detrás de los discos: el primero empieza antes del 82 % de la pantalla (antes, al 107 %).
 - **Géneros y Sellos**: dos índices con un botón para cada uno (`?generos=1`, `?generos=sellos`). Los sellos salen de `data/nombres.json`; las formas de escribir el mismo se juntan al preparar la web con `data/sellos.yaml` (N9.490).
 - **Buscador** (N9.491): hasta 8 sugerencias en grupos (artistas, discos, canciones, sellos), lo más conocido primero; tolera erratas y busca en todos los años. Al tocarlo pide `data/nombres.json` (175 KB comprimido); `data/titulos.json` (157 KB) solo si nada casa. Lista fija de búsquedas: `tests/e2e/busquedas.json` (X312). Un sello se abre con su trozo de `data/buscar/`. Las canciones están en `data/canciones/<clave>.json`, las 400 más oídas por clave (N9.563); no toleran erratas.
 - **Filtros**: orden, vista, fechas, nota, con reseñas, de mis artistas, sello, país, medio, subgéneros, suscribirse, idioma. Los activos salen como chips que se quitan. Todo va en la dirección.
@@ -68,6 +69,8 @@ GitHub Pages: 1 GB de sitio y 100 GB al mes orientativos, caché fija de 10 minu
 falla al 90 %. Cloudflare Pages gratis no vale: 20.000 ficheros como máximo y hay más de 75.000.
 
 ### Trampas (para no volver a caer)
+- **GitHub Pages corta a quien pide demasiado seguido** (429, «Rate limit exceeded»; no publica la cifra). Le pasó a la prueba de pantallas el 22-dic tras 40 pantallas en 40 s sin guardar nada. Un visitante pide
+  de 14 a 31 ficheros por pantalla. Las pruebas contra la web publicada piden cada fichero una vez (`tests/e2e/pantallas/web.cjs`).
 - La web **se comporta distinto con un robot**: sin esqueleto de ficha (07-ficha.js:292) y sin transición (01-base.js:89) si `navigator.webdriver`. Ya escondió un parpadeo que el usuario sí veía.
 - El indicador oficial de saltos (CLS) **no ve el parpadeo**: hay que mirar fotogramas y contar imágenes quitadas y repetidas.
 - El Lighthouse simulado dice 3,0-4,1 s donde lo observado es 0,3-0,6 s: no perseguir esa cifra.
@@ -141,6 +144,26 @@ con sello, país y cita; calendario y RSS.
 - **Diseño**: pestañas o acordeones en la ficha, guardar desde la tarjeta, texto o sello en la rejilla, etiqueta EP/LP, rejilla de solo portadas, iconos de escucha en la tarjeta, filas a rayas, panel lateral
   en móvil, menú hamburguesa, selector de fecha propio, ficha como página aparte, historial de búsqueda, tutorial, nube de etiquetas, mapa de géneros, precios, contadores sociales.
 - **Propuesto descartar en este repaso, sin beneficio medible**: JSON-LD, partir el CSS por pantalla, resaltar la coincidencia del buscador, disco al azar, recuento en cada filtro (hoy solo en subgéneros).
+
+### Pantalla por pantalla frente a las otras webs (N9.561, 22-dic)
+Mirando capturas propias del 22-dic y las del usuario (AllMusic 17, AOTY 34, RYM 1). «—» en la decisión: ya la tenemos.
+
+| Pantalla | Qué tienen ellas | Aquí | Decisión |
+|---|---|---|---|
+| Listado | AllMusic y AOTY: portada grande a dos columnas, nota, semana a elegir, «Editors' Choice»; AllMusic, una frase de la reseña | igual; la frase, en la vista de lista | — |
+| | AOTY: noticias, reseñas de usuarios | no | descartado: sin fuente propia y sin cuentas |
+| Ficha | AllMusic: guardar, justo detrás del título; datos; servicio de escucha; canciones; parecidos; avisar de un error | todo; guardar estaba detrás de los datos (a 910 px, fuera de la primera pantalla) | hecho: a 664 px |
+| | Ninguna define los géneros en la ficha | cuatro párrafos antes de Escuchar | hecho: plegados; Escuchar pasa de 1.440 a 1.241 px y la crítica de 1.722 a 1.523 |
+| | AllMusic: reseña entera, «Moods and Themes», otras ediciones | no | descartado: derechos; sin fuente gratuita; un disco, una entrada |
+| | AOTY: notas y comentarios de usuarios, nota por canción | no | descartado: pide cuentas |
+| Artista | AllMusic y AOTY: foto, nombre y seguir arriba; discos con filtro por tipo y orden; parecidos | igual desde N9.567 | hecho |
+| | AllMusic: discos en los que participa (créditos) | solo en la ficha del disco | descartado: solo 879 de 18.362 discos traen créditos; habría algo que enseñar en 44 artistas |
+| Lo mejor | AOTY: por año, mes y semana, listas de cada medio, los más citados | igual | — |
+| | AOTY: por década | no | descartado: el catálogo es de 2025 en adelante |
+| Buscador | AOTY lo esconde en el menú; AllMusic, bajo el logotipo | siempre a la vista, con sugerencias y erratas | — |
+| Próximos | AOTY: más esperados | calendario y más esperados; el título ocupaba tres líneas | hecho: una línea |
+| Géneros y sellos | AOTY: lista de géneros | con foto y definición; sellos con buscador | — |
+| Mi música | AOTY y AllMusic: listas y colección | lo guardado salía detrás de hasta 24 discos ajenos | hecho: lo guardado, primero |
 
 ### Ideas de los estudios que siguen sin decidir
 Interruptor de tema (N9.473); vista fuera de Filtros (N9.474); separar Ajustes (idioma, suscripción) de Filtros; aviso en Mi música de que solo está en este navegador; marcar reseñas de pago; probar

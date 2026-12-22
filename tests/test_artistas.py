@@ -32,7 +32,7 @@ class Red:
 
     def post(self, url, data=None, **kw):
         self.llamadas.append(("POST", url))
-        return self._r(self.f("POST", url, json.loads(data)))
+        return self._r(self.f("POST", url, None if "sparql" in url else json.loads(data)))
 
     @staticmethod
     def _r(x):
@@ -44,6 +44,8 @@ class Red:
 def red_normal(metodo, url, cuerpo):
     if "robots.txt" in url:
         return R(404)
+    if "sparql" in url:                                 # N9.568: Wikidata no conoce a nadie
+        return R(200, {"results": {"bindings": []}})
     if "/artist/" in url:
         return R(200, FICHA)
     if "release-group?artist" in url:

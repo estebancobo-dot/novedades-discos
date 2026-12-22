@@ -865,10 +865,10 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
         pantalla: r.top <= 1 && r.height >= innerHeight - 2, h1: d.querySelector('h1')?.textContent || '' }; });
     const artista = await p.locator('dialog#ficha #fichaArtista').innerText().catch(() => '');
     await p.click('dialog#ficha #fichaArtista'); await p.waitForTimeout(600);
-    const pag = { barra: await vis('#paginaBarra'), volver: await vis('#volver'), titulo: await p.textContent('#tituloPagina').catch(() => ''),
+    const pag = { nombre: await vis('#contenido .a-nombre'), volver: await vis('#volver'), titulo: (await p.textContent('#contenido .a-nombre').catch(() => '')).trim(),      // N9.567: el nombre va sobre la foto; en la barra solo queda «←»
       familias: await vis('#familias'), fechas: await vis('#rapidos'), activos: await vis('#activos'), filtros: await vis('#abrirFiltros'),
       tituloPestana: await p.title(), url: p.url() };
-    comprobar(ficha.barra && ficha.titulo === ficha.h1 && ficha.pantalla && pag.barra && pag.volver && pag.titulo === artista
+    comprobar(ficha.barra && ficha.titulo === ficha.h1 && ficha.pantalla && pag.nombre && pag.volver && pag.titulo === artista
       && !pag.familias && !pag.fechas && !pag.activos && !pag.filtros,
       `disco y artista son páginas: «←» y título, a pantalla completa, sin controles de lista (${artista})`, 'X4');
     await p.goBack(); await p.waitForTimeout(600);
@@ -2207,7 +2207,7 @@ for (const ancho of [412, 1280]) {
   await p.evaluate(i => { location.hash = 'disco=' + i; }, id);
   await p.waitForSelector('#ficha[open]:not([aria-busy]) .f-cuerpo', { timeout: 15000 }); await p.waitForTimeout(500);
   const r = await p.evaluate(() => {
-    const h = document.querySelector('#ficha .f-seccion'), desc = [...document.querySelectorAll('#ficha .sub-desc')].pop();
+    const h = document.querySelector('#ficha .f-seccion'), desc = document.querySelector('#ficha .sub-descs');      // N9.569: las definiciones van plegadas
     const nav = [];
     return { vacia: h?.classList.contains('vacia'), fs: h ? parseFloat(getComputedStyle(h).fontSize) : 99,
       aire: desc && h ? Math.round(h.getBoundingClientRect().top - desc.getBoundingClientRect().bottom) : -1, nav };
@@ -2387,7 +2387,7 @@ for (const esquema of ['light', 'dark']) {
   await listoN9(p, '');
   const r = await p.evaluate(async () => {
     const nombre = DATOS.discos[0].artista; irArtista(nombre); await new Promise(r => setTimeout(r, 1200));
-    const av = document.querySelector('.artista-cab a.avisar-error'); const u = av ? new URL(av.href) : null;
+    const av = document.querySelector('#contenido a.avisar-error'); const u = av ? new URL(av.href) : null;
     const pequenos = [...document.querySelectorAll('main button, main a, main select, main input, footer a, .pie a, header button, header a')].filter(x => x.offsetParent)
       .map(x => [x, x.getBoundingClientRect()]).filter(([x, q]) => (q.height < 23.5 || q.width < 23.5) && getComputedStyle(x).display !== 'inline')
       .map(([x, q]) => `${x.tagName}.${(x.className + '').split(' ')[0]}:${Math.round(q.width)}x${Math.round(q.height)}`);
@@ -2467,7 +2467,7 @@ for (const esquema of ['light', 'dark']) {
     irArtista(nombre); await new Promise(r => setTimeout(r, 1500));
     const els = [...document.querySelectorAll('main *')].filter(e => e.offsetParent && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
     const peq = [...new Set(els.filter(e => parseFloat(getComputedStyle(e).fontSize) < 13).map(e => e.tagName + '.' + (e.className + '').split(' ')[0] + ':' + getComputedStyle(e).fontSize))];
-    const av = document.querySelector('.artista-cab .avisar-error');
+    const av = document.querySelector('#contenido .avisar-error');
     return { peq, artistasRepetidos: [...document.querySelectorAll('.tarjeta .t-artista')].filter(e => e.offsetParent).length, avisoMayus: av ? getComputedStyle(av).textTransform : 'x', avisoTxt: av?.textContent, desborda: document.documentElement.scrollWidth - innerWidth }; });
   comprobar(r.peq.length === 0 && r.artistasRepetidos === 0 && r.avisoMayus === 'none' && !/ficha/.test(r.avisoTxt || '') && r.desborda <= 0, `N9.42: página del artista: textos < 13 px: ${r.peq.join(', ') || 'ninguno'}; artista repetido en ${r.artistasRepetidos} tarjetas; enlace de error «${r.avisoTxt}» (${r.avisoMayus}); desborde ${r.desborda}`, 'X86');
   await ctx.close();
@@ -3110,7 +3110,7 @@ if (corre('C') && arch88.length) {
     const sinDz = uno(a => !a.dz && a.discografia.length >= 2);
     const ctx = await ctxN9(412); const p = await ctx.newPage();
     const leer = () => p.evaluate(() => ({ origen: document.querySelector('.a-origen')?.textContent || '', activo: document.querySelector('.a-activo')?.textContent || '',
-      enl: [...document.querySelectorAll('.artista-cab .a-enl')].map(a => ({ k: a.dataset.enlace, rel: a.rel, h: Math.round(a.getBoundingClientRect().height), t: a.target })),
+      enl: [...document.querySelectorAll('.artista-cab .a-enl, #contenido > .a-enlaces .a-enl')].map(a => ({ k: a.dataset.enlace, rel: a.rel, h: Math.round(a.getBoundingClientRect().height), t: a.target })),
       otras: [...document.querySelectorAll('.a-otras .a-enl')].map(a => ({ k: a.dataset.enlace, rel: a.rel, t: a.target, h: Math.round(a.getBoundingClientRect().height), href: a.href })), enCab: !!document.querySelector('.a-otras') && !document.querySelector('.artista-cab .a-otras'), foto: !!document.querySelector('.artista-cab .a-foto img'), mono: document.querySelector('.artista-cab .a-mono')?.textContent || '' }));
     if (per) { await listoArt(p, per.nombre); const r = await leer(); const an = anios(per.artistas[0]);
       comprobar(/nacimiento: \d{4}/.test(r.origen) && !/formado/.test(r.origen), `N9.99: persona «${per.nombre}»: ${r.origen.trim()}`, 'X250');
@@ -3119,7 +3119,7 @@ if (corre('C') && arch88.length) {
       await p.evaluate(() => document.querySelector('.a-otras').open = true);
       const o = await leer();
       comprobar(/formado en \d{4}/.test(r.origen) && r.enl.some(e => e.k === 'mapa' && e.h >= 24 && /noopener/.test(e.rel) && e.t === '_blank') && r.enl.some(e => e.k === 'musicbrainz' && e.h >= 44) && r.foto,
-        `N9.99: grupo «${grp.nombre}»: «${r.origen.trim()}» con el lugar como enlace al mapa, enlace a MusicBrainz y foto (enlaces de la cabecera: ${r.enl.map(e => e.k).join(',')})`, 'X250');
+        `N9.99: grupo «${grp.nombre}»: «${r.origen.trim()}» con el lugar como enlace al mapa, enlace a MusicBrainz y foto (enlaces: ${r.enl.map(e => e.k).join(',')})`, 'X250');
       const dz = o.otras.find(e => e.k === 'deezer'), buscas = o.otras.filter(e => e.k !== 'deezer');
       comprobar(o.enCab && dz && buscas.length === 4 && o.otras.every(e => /noopener/.test(e.rel) && e.t === '_blank' && e.h >= 44) && buscas.every(e => e.href.includes(encodeURIComponent(grp.nombre))),
         `N9.99: al final de la página, «Buscar en otras webs» (${buscas.length} búsquedas con el nombre del artista) y Deezer, todos ≥ 44 px y noopener`, 'X250'); }

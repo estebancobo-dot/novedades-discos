@@ -903,6 +903,7 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
     portada = portada or next((i.portada for i in grupo if i.portada), None)
     ident = _slug(d["clave"])
     previo = previos.get(ident, {})
+    de_listas = {i.extra for i in grupo if por_id[i.fuente].get("rol") == "lista_anual"}
     disco = {
         "id": ident,
         "artista": limpiar(artista), "titulo": limpiar(titulo),
@@ -913,7 +914,9 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
                             if por_id[i.fuente].get("familia") not in (None, "todas", "ninguna")}),
         "subgeneros": previo.get("subgeneros", []),
         "etiquetas_originales": [],
-        "descripciones": sorted({i.extra for i in grupo if i.extra and len(i.extra) > 3})[:max_descripciones],
+        # N9.569: los nombres de las listas de fin de año, al final: empiezan por mayúscula y ocupaban las 5 plazas (247 discos perdían su descripción)
+        "descripciones": sorted({i.extra for i in grupo if i.extra and len(i.extra) > 3},
+                                key=lambda x: (x in de_listas, x))[:max_descripciones],
         "etiquetas_musicbrainz_bandcamp": etiquetas,
         "portada": portada,
         "pistas": pistas,

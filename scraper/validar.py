@@ -1782,6 +1782,8 @@ def resumen_corto(c):
                     con += 1
                     if len(d["dicen"]) > maximo:
                         largos.append(f"{i}: {len(d['dicen'])} frases")
+                    if set(d["dicen"]) & set(d.get("listas") or []):
+                        largos.append(f"{i}: el nombre de una lista de fin de año sale como resumen")
     if not total:
         return R("sin_datos", detalle="la web aún no está generada")
     return R("fallo" if largos else "ok", round(100 * con / total, 1),

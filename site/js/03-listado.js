@@ -293,17 +293,18 @@ function pintarVista() {
   if (estado.orden === "calendario") { pintarCalendario(lista, main); return; }
   if (VISTA === "tabla" && !estado.milista) { pintarTabla(lista, main); return; }
   if (estado.orden === "fecha" && !estado.milista && porDias()) { pintarPorDias(lista, main); return; }
+  let cola = "";      // N9.569: detrás de lo guardado (antes salían hasta 24 discos ajenos por delante de los tuyos)
   if (estado.milista) {      // discos de los artistas que has guardado y que aún no están en tu lista
     const tuyos = new Set(Object.values(MI_LISTA).map(x => norm(x.a)));
     const nuevos = DATOS.discos.filter(d => !MI_LISTA[d.id] && tuyos.has(norm(d.artista)))
       .sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 24);
-    if (nuevos.length) html += `<section class="semana prox"><h2><span>${t("lista.de_tus_artistas")}</span><span>${nuevos.length}</span></h2>
+    if (nuevos.length) cola = `<section class="semana prox" data-seccion="de-tus-artistas"><h2><span>${t("lista.de_tus_artistas")}</span><span>${nuevos.length}</span></h2>
       <p class="aviso">${t("lista.de_tus_artistas_aviso")}</p>
       <div class="rejilla">${nuevos.map(tarjeta).join("")}</div></section>`;
   }
   if (estado.milista && Object.keys(SIGUIENDO).length) {     // G4: los artistas que sigues, para ir a su página
-    html += `<section class="bloque" data-seccion="siguiendo"><h2><span>${t("artista.que_sigues")}</span><span>${Object.keys(SIGUIENDO).length}</span></h2>
-      <div class="chips">${Object.values(SIGUIENDO).sort((a, b) => a.localeCompare(b)).map(a => `<button class="chip" data-ir-artista="${esc(a)}">${esc(a)}</button>`).join("")}</div></section>`;
+    cola = `<section class="bloque" data-seccion="siguiendo"><h2><span>${t("artista.que_sigues")}</span><span>${Object.keys(SIGUIENDO).length}</span></h2>
+      <div class="chips">${Object.values(SIGUIENDO).sort((a, b) => a.localeCompare(b)).map(a => `<button class="chip" data-ir-artista="${esc(a)}">${esc(a)}</button>`).join("")}</div></section>` + cola;
   }
   if (estado.milista && estado.orden === "fecha") {     // Mi lista: para escuchar, favoritos y escuchados
     for (const st of ESTADOS) {
@@ -313,7 +314,7 @@ function pintarVista() {
     }
     if (perdidos.length) html += `<section class="bloque" data-seccion="lista-perdidos"><h2><span>${t("lista.perdidos")}</span><span>${perdidos.length}</span></h2><p class="aviso">${t("lista.perdidos_aviso")}</p>
       <ul class="f-lista">${perdidos.map(([id, x]) => `<li><b>${esc(x.t)}</b> – ${esc(x.a || "")} <button class="chip chip-sm" data-olvidar="${esc(id)}">${t("lista.quitar")}</button></li>`).join("")}</ul></section>`;
-    main.innerHTML = html; pintarMeses(); return;
+    main.innerHTML = html + cola; pintarMeses(); return;
   }
   if (estado.orden !== "fecha") {
     const clave = estado.orden === "nota" ? (d => d.nota == null ? -1 : ponderada(d) * 1000 + d.n_notas / 1000) : estado.orden === "fama" ? (d => d.fama || 0) : (d => d.n_resenas * 100 + (d.nota ?? 0));
@@ -325,7 +326,7 @@ function pintarVista() {
     html += `<section class="semana" data-seccion="orden" aria-label="${titulo}"><h2 class="barra-lista"><span class="b-n">${t("discos.n", { n: orden.length })}</span>${selectorOrdenVista()}${botonesVista()}</h2>
       <div class="rejilla">${vis.map(tarjeta).join("")}</div></section>`;
     if (orden.length > vis.length) html += `<button class="mas" id="mas">${t("comun.ver_mas")}</button>`;
-    main.innerHTML = html; pintarMeses();
+    main.innerHTML = html + cola; pintarMeses();
   } else if (hayBusqueda() && !porDias()) {
     // Con un filtro o una búsqueda: una sola lista de resultados, los más conocidos primero (no agrupada por semanas,
     // que enseñaba «La semana pasada · 2 discos» aunque el botón dijera «Ver 187»)
