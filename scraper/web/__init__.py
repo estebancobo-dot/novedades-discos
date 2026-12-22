@@ -24,7 +24,7 @@ from .confianza import (  # noqa: F401
     ROLES_CON_FECHA_DE_LANZAMIENTO, _SIN_LANZAMIENTO, _ids_sin_lanzamiento, _da_lanzamiento, confianza_fecha, exactitud_fuentes,
 )
 from .portadas import (  # noqa: F401
-    hosts_imagen, portada_permitida, _portadas, _portadas_remotas, expandir_portada, _RX_CAA, _RX_DZ, DEFECTOS_INDICE, compactar_portada, compactar, TAMANOS_TARJETA, srcset_portada,
+    hosts_imagen, portada_permitida, _portadas, _portadas_remotas, expandir_portada, _RX_CAA, _RX_DZ, DEFECTOS_INDICE, compactar_portada, compactar, TAMANOS_TARJETA, srcset_portada, tono,
 )
 from .resenas import (  # noqa: F401
     etiquetas_visibles, nota_10, nota_agregada_disco, medios_filtro, puestos_del_anio, cita, resumen, nombre_publico, listas_por_medio, es_destacado, puntuacion,

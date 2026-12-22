@@ -110,6 +110,23 @@ def compactar(d: dict) -> dict:
     return x
 
 
+def tono(url: str | None) -> str | None:
+    """N9.500: el color medio (rrggbb) de una copia propia: lo que se ve en su hueco mientras llega la foto. None si no es propia o no se puede leer."""
+    if not url or not url.startswith("img/"):
+        return None
+    from PIL import Image
+    peq = ruta_variante(url, LADO_PEQUENO) if _RX_PROPIA.match(url) else None
+    for r in (peq, url):
+        f = comun.ruta("site/" + r) if r else ""
+        if f and os.path.exists(f):
+            try:
+                with Image.open(f) as im:
+                    return "%02x%02x%02x" % im.convert("RGB").resize((1, 1), Image.Resampling.BOX).getpixel((0, 0))
+            except (OSError, ValueError):
+                return None
+    return None
+
+
 # Anchos en pantalla de la portada de una tarjeta (la rejilla de styles.css: 2, 3 o 4 columnas y, desde 900 px, de
 # unos 190 px). Debe coincidir con TAMANOS de site/app.js.
 TAMANOS_TARJETA = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw"

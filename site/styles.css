@@ -1181,3 +1181,6 @@ button.f-ins { cursor: pointer; }
 .mi-importar summary { cursor: pointer; display: flex; align-items: center; min-height: 44px; }
 .mi-importar textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 6px; border-radius: 8px; border: 1px solid var(--linea); background: var(--superficie); color: inherit; }
 .mi-importar button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--borde, #ccc); background: transparent; color: inherit; cursor: pointer; }
+
+/* N9.500: el punto de «Mi música» sin número no se ve (al abrir salía un punto naranja que luego desaparecía) */
+.secciones .contador-nav:empty { display: none; }

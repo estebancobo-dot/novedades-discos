@@ -6,12 +6,13 @@
 // Las portadas que no están en la primera pantalla no llevan «src» (solo «data-src»): se piden al acercarse a ellas. Una vez pedida, NUNCA se cancela ni se vuelve a
 // pedir. Hasta el 22-dic se cancelaban al alejarse o al parar el dedo y las que se veían empezaban de cero en cada parada; además las tarjetas lejanas se vaciaban y se
 // volvían a llenar. Resultado en un móvil: fotos que parpadean o no llegan. Las pruebas no lo veían porque esa parte se apagaba en ellas: aquí no hay nada que dependa de eso.
-const ponerMarcador = im => { if (!im.complete) im.style.background = "var(--linea)"; };        // un tono liso mientras llega
+const ponerMarcador = im => { if (!im.complete && !im.parentNode?.querySelector(".tono")) im.style.background = "var(--linea)"; };        // un tono liso mientras llega
 const quitarMarcador = im => { im.style.background = ""; };
 function pedirPortada(im) {
   if (im.dataset.src === undefined) return;
   const r = im.getBoundingClientRect();
-  im.fetchPriority = r.bottom > 0 && r.top < innerHeight ? "high" : "low";        // lo que se ve, primero
+  // N9.500: lo que se ve, con prioridad; el resto SIN marcar: el navegador la sube solo al entrar en pantalla. Con «low» fijo, al bajar rápido se quedaba la última de la cola aunque ya se estuviera mirando
+  if (r.bottom > 0 && r.top < innerHeight) im.fetchPriority = "high";
   const fin = () => { quitarMarcador(im); im.removeAttribute("fetchpriority"); };
   im.addEventListener("load", fin, { once: true }); im.addEventListener("error", fin, { once: true });
   const { src, srcset } = im.dataset; im.dataset.srcOriginal = src; delete im.dataset.src; delete im.dataset.srcset;

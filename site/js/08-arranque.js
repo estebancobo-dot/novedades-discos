@@ -272,6 +272,25 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     es.innerHTML = `${esc(TEXTOS["estado.error"] ? t("estado.error", { error: err.message }) : "No se pudieron cargar los datos.")} <button class="chip reintentar" id="reintentar">${esc(TEXTOS["estado.reintentar"] ? t("estado.reintentar") : "Reintentar")}</button>`;
     $("#reintentar").onclick = () => location.reload(); });
 
+// N9.500: la foto de la primera pantalla para la próxima recarga (la pone un guion corto de index.html antes del primer pintado; la web la transforma después sin quitarla).
+// Solo la portada sin filtros. Se guarda al esconderse la página (recargar, cambiar de pestaña), así no cuesta nada mientras se usa.
+const FOTO_CAB = ["secciones", "familias", "rapidos"], FOTO_TARJETAS = 6;
+function guardarFoto() {
+  try {
+    if (!DATOS || location.search || location.hash || estado.generos || estado.artista || seccionActual() !== "novedades" || VISTA !== "rejilla") return;
+    const orig = document.querySelector('#contenido > [data-seccion="semana"]'); if (!orig) return;
+    const sec = orig.cloneNode(true);
+    sec.classList.add("previa"); sec.setAttribute("aria-hidden", "true");
+    [...sec.querySelectorAll(".tarjeta")].slice(FOTO_TARJETAS).forEach(c => c.remove());
+    sec.querySelectorAll("button, a").forEach(b => { b.tabIndex = -1; });
+    sec.querySelectorAll("img").forEach(im => { im.removeAttribute("style"); im.dataset.previa = "1"; });
+    const cab = Object.fromEntries(FOTO_CAB.map(k => [k, document.getElementById(k).innerHTML]));
+    localStorage.setItem("nd:foto", JSON.stringify({ v: 1, ancho: innerWidth >= 900, cab, sec: sec.outerHTML }));
+  } catch (e) { /* modo privado o sin sitio: la próxima vez sale la previa de siempre */ }
+}
+addEventListener("pagehide", guardarFoto);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") guardarFoto(); });
+
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
 // cabecera que se esconde al bajar y reaparece al subir (solo pantallas estrechas)

@@ -25,7 +25,7 @@ from .fichas import _fichas_por_disco, _paginas_disco
 from .niveles import ids_con, normalizar
 from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
-from .portadas import _portadas, compactar, compactar_portada, hosts_imagen, portada_permitida
+from .portadas import _portadas, compactar, compactar_portada, hosts_imagen, portada_permitida, tono
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, regenerar_previa
 from .resenas import cita, es_destacado, etiquetas_visibles, listas_por_medio, medios_filtro, nombre_publico, nota_10, nota_agregada_disco, puestos_del_anio, puntuacion, resumen
 
@@ -279,6 +279,9 @@ def main():
     inicio = {**completo, "desde_inicio": desde_inicio, "aviso_datos_dias": int(cfg_web.get("aviso_datos_dias", 0)), "desde_primera": desde_primera, "total": len(completo["discos"]),
               "anios": {a: len(xs) for a, xs in sorted(por_anio.items())}, "meses": dict(sorted(meses.items())),
               "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera], "radar_discos": [x for x in radar if x["fecha"] < desde_primera]}
+    # N9.500: color medio de cada portada, solo en lo que enseña la primera pantalla (unos 8 KB comprimidos): el hueco no se ve gris mientras llega la foto
+    for clave in ("discos", "radar_discos"):
+        inicio[clave] = [{**x, "tono": c} if (c := tono(x.get("portada"))) else x for x in inicio[clave]]
     with open(os.path.join(base, "data/inicio.json"), "w", encoding="utf-8") as f:
         json.dump(con_esquema(inicio), f, ensure_ascii=False, separators=(",", ":"))
     # N9.95 (B2): lo mismo sin discos (7 KB comprimidos): con él y el fichero del artista se abre `?artista=` sin bajar `inicio.json` (400 KB)
