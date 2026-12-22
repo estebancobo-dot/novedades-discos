@@ -987,13 +987,11 @@ def ejecucion_sin_parar(c):
 
 @comprobacion
 def portadas_respetan_bloqueo(c):
-    """Las portadas (Cover Art Archive y revistas) van despacio y paran ante 403/429/503 (D.2.1)."""
-    iv = float((c.config.get("portadas") or {}).get("intervalo", 0))
-    codigo = open(ruta("scraper/portadas.py"), encoding="utf-8").read()
-    para = codigo.count("(403, 429, 503)") >= 2 and "parados" in codigo
-    ok = iv >= 1.0 and para
-    return R("ok" if ok else "fallo", {"intervalo": iv, "para_ante_bloqueo": para},
-             "portadas.intervalo ≥ 1 s y las dos copias paran ante 403/429/503")
+    """Las portadas van despacio y pasan por la capa de red común, que para ante 403/429/503 y cumple robots.txt (D.2.1, N9.81-A8)."""
+    iv = float((c.config.get("portadas_anio") or {}).get("intervalo", 0))
+    fuera = [f for f in ("scraper/portadas.py", "scraper/portadas_anio.py") if "urllib.request" in open(ruta(f), encoding="utf-8").read()]
+    return R("ok" if iv >= 1.0 and not fuera else "fallo", {"intervalo": iv, "por_su_cuenta": fuera},
+             "portadas_anio.intervalo ≥ 1 s y ninguna portada se pide fuera de scraper/http.py", fuera)
 
 
 def terminos_de(fuente: dict, terminos: dict) -> tuple[str, dict | None]:
@@ -1390,7 +1388,7 @@ def anios_por_plantilla(c):
     """Cargar otro año debe ser cambiar un número: ninguna fuente con un año escrito a mano en sus direcciones."""
     con_anio = [(f, u) for f in c.fuentes.values() if f.get("activa", True) for u in f.get("urls", [])
                 if re.search(r"(?<!\d)20\d\d(?!\d)", u) and "{anio}" not in u]
-    malas = [f"{f['id']}: {u}" for f, u in con_anio if not f.get("anio_escrito")]
+    malas = [f"{f['id']}: {u}" for f, u in con_anio if not f.get("anio_escrito") and not f.get("buscar")]      # con `buscar`, la de cada año nuevo se encuentra sola
     # excepciones con motivo (anio_escrito): artículos cuyo nombre no sigue un patrón; para otro año se añaden a mano
     conocidas = sorted({f"{f['id']}: {f['anio_escrito']}" for f, u in con_anio if f.get("anio_escrito")})
     if malas:

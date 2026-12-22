@@ -73,7 +73,7 @@ def test_construir_guarda_un_fichero_con_cabecera_y_cierre_y_no_pisa_uno_bueno_c
     ind = IndiceArtistas.cargar(str(salida))
     assert ind.volcado == "20261219-001001" and ind.ficha(A1)["name"] == "Los Conocidos" and ind.ficha("nadie") is None
     assert [g["id"] for g in ind.grupos(A1)] == ["rg1", "rg2"]
-    assert ind.por_nombre("The Otros") == [A2] and ind.por_nombre("sin pareja") == [A3] and ind.por_nombre("zzz") == []
+    assert ind.por_nombre("The Otros") == [A2] and ind.por_nombre("sin pareja") == [A3] and ind.por_nombre("zzz") is None      # no se buscó: no se puede decir que no esté
     # un mínimo no alcanzado falla y deja el índice anterior como estaba
     antes = salida.read_bytes()
     cfg["volcados"]["artistas"]["minimo_filas"] = 100

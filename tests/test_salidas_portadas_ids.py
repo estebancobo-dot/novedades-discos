@@ -2,12 +2,10 @@
 Sin red: todo con datos sintéticos y carpetas temporales."""
 import datetime as dt
 import os
-import shutil
 
-import pytest
 import yaml
 
-from scraper import portadas, validar
+from scraper import validar
 from scraper.consolidar import ids_unicos
 from scraper.config import cargar_config
 
@@ -28,78 +26,6 @@ def test_config_portadas_no_critica_y_topes_altos():
     assert "artistas" in cfg["persistencia"]["fases_no_criticas"]        # N9.81-C-T-A7: un corte de Wikidata o Deezer no deja la carga sin web
     pc = cfg["portadas"]
     assert pc["propias_variantes"] == [200]                       # sin -1000: la ficha lo pide a Deezer (site/js/01-base.js)
-    assert pc["propias_max_por_ejecucion"] >= 6000 and pc["propias_max_seg"] >= 3000
-    assert pc["variantes_max_por_ejecucion"] >= 12000 and pc["variantes_max_seg"] >= 1800
-
-
-def test_copiar_variantes_no_baja_la_grande_de_deezer(tmp_path, monkeypatch):
-    monkeypatch.setattr(portadas, "ruta", lambda r: str(tmp_path / r))
-    (tmp_path / "data").mkdir()
-    carpeta = tmp_path / "site/img/p"
-    carpeta.mkdir(parents=True)
-    d = {"id": "d1", "fecha": "2026-12-10", "portada": None, "deezer": {"portada": DZ.format("a" * 32)}}
-    n = portadas.nombre_propia(portadas.fuente_pequena(None, d["deezer"]))
-    shutil.copy(os.path.join(FIX, "portada_400.webp"), carpeta / f"{n}.webp")
-    pedidas = []
-    monkeypatch.setattr(portadas.urllib.request, "urlopen", lambda req, timeout=0: pedidas.append(req.full_url) or (_ for _ in ()).throw(OSError("sin red")))
-    monkeypatch.setattr(portadas.time, "sleep", lambda s: None)
-    cfg = {"portadas": {"propia_lado": 400, "propias_variantes": [200, 1000], "variantes_grandes_sin_hosts": ["dzcdn.net"]}}
-    portadas.copiar_variantes([d], cfg, HOY)
-    assert pedidas == [] and (carpeta / f"{n}-200.webp").exists()    # la pequeña sale de la copia; la grande de Deezer no se pide
-
-
-# ------------------------------------------------------------------ N9.308: robots.txt y pausa por host
-class _Resp:
-    def __init__(self, datos):
-        self._d = datos
-
-    def read(self, n=-1):
-        return self._d
-
-
-def test_copiar_propias_respeta_robots_y_no_pide_lo_vetado(tmp_path, monkeypatch):
-    monkeypatch.setattr(portadas, "ruta", lambda r: str(tmp_path / r))
-    (tmp_path / "data").mkdir()
-    discos = [{"id": "a", "fecha": "2026-12-10", "portada": "https://revista.test/img/a.jpg"},
-              {"id": "b", "fecha": "2026-12-10", "portada": "https://libre.test/img/b.jpg"}]
-    pedidas = []
-
-    def falso(req, timeout=0):
-        pedidas.append(req.full_url)
-        if req.full_url == "https://revista.test/robots.txt":
-            return _Resp(b"User-agent: *\nDisallow: /img/\n")
-        if req.full_url.endswith("/robots.txt"):
-            return _Resp(b"User-agent: *\nDisallow:\n")
-        raise OSError("sin red")
-    monkeypatch.setattr(portadas.urllib.request, "urlopen", falso)
-    monkeypatch.setattr(portadas.time, "sleep", lambda s: None)
-    portadas.copiar_propias(discos, {"portadas": {}}, HOY)
-    imagenes = [u for u in pedidas if not u.endswith("/robots.txt")]
-    assert imagenes == ["https://libre.test/img/b.jpg"]
-    assert "https://revista.test/robots.txt" in pedidas
-
-
-def test_pausa_por_host_espera_entre_peticiones_al_mismo_sitio(monkeypatch):
-    esperas = []
-    t = iter([100.0, 100.0, 100.2, 100.2])
-    monkeypatch.setattr(portadas.time, "sleep", lambda s: esperas.append(round(s, 2)))
-    p = portadas.PausaHost(1.0, reloj=lambda: next(t))
-    p.esperar("revista.test")
-    p.esperar("revista.test")                                      # 0,2 s después: debe esperar 0,8 s
-    assert esperas == [0.8]
-
-
-# ------------------------------------------------------------------ N9.308: --seco
-def test_seco_cuenta_portadas_y_bytes_sin_red(tmp_path, monkeypatch):
-    monkeypatch.setattr(portadas, "ruta", lambda r: str(tmp_path / r))
-    (tmp_path / "data").mkdir()
-    discos = [{"id": f"d{i}", "fecha": "2026-12-10", "portada": None, "deezer": {"portada": DZ.format(f"{i:032x}")}} for i in range(5)]
-    cfg = {"portadas": {"propias_max_por_ejecucion": 2, "propias_variantes": [200], "estimacion_bytes": {"propia": 1000, "variante_200": 100}}}
-    monkeypatch.setattr(portadas.urllib.request, "urlopen", lambda *a, **k: pytest.fail("--seco no usa la red"))
-    r = portadas.calcular_seco(discos, cfg, HOY)
-    assert r["propias"]["pendientes"] == 5 and r["propias"]["por_ejecucion"] == 2
-    assert r["propias"]["ejecuciones"] == 3
-    assert r["bytes_total"] >= 5 * 1000 + 5 * 100
 
 
 # ------------------------------------------------------------------ N9.308: alarma de tamaño de site/

@@ -79,6 +79,27 @@ def test_resolver_nombres_y_aplicar(tmp_path, monkeypatch):  # 5.10
     assert len(urls) == 1                                                                # segunda pasada: sin peticiones
 
 
+def test_los_nombres_se_resuelven_con_el_indice_sin_preguntar(tmp_path, monkeypatch):
+    """N9.103-5.10: un solo artista con ese nombre en todo MusicBrainz → ese; ninguno → no está; homónimos o nombre no buscado → se pregunta."""
+    from scraper.volcado_mb import IndiceArtistas
+    monkeypatch.setattr(A, "ruta", lambda r: str(tmp_path / r.replace("/", "_")))
+    ind = IndiceArtistas()
+    ind._nombres.update({"unico": {"M1"}, "memoriam": {"M2", "M3"}})
+    ind.buscados = {"unico", "memoriam", "nadie"}
+    urls = []
+
+    class Nav:
+        def get(s, url, **k):
+            urls.append(url)
+            return type("R", (), {"estado": 200, "texto": json.dumps({"artists": []})})()
+    discos = [{"artista": n, "id": n} for n in ("The Unico", "Memoriam", "Nadie", "Nuevo")]
+    cfg = {"rutas": {}, "artistas": {"resolver_nombres": {"maximo": 5}}}
+    res, _ = A.resolver_nombres(cfg, discos, Nav(), ind=ind)
+    assert {k: v["m"] for k, v in res.items()} == {"unico": "M1"} and len(urls) == 2 and not any("Nadie" in u or "Unico" in u for u in urls)
+    ind._nombres["nadie"] = {"M4"}                                                       # el volcado siguiente ya lo trae: no se espera a que caduque el «no está»
+    assert A.resolver_nombres(cfg, discos, Nav(), ind=ind)[0]["nadie"]["m"] == "M4" and len(urls) == 2
+
+
 def test_popularidad_sin_dato_y_no_preguntado():             # 5.11
     pop, est = {}, {}
     assert "a" not in est and P.toca_preguntar(est, "a", HOY)

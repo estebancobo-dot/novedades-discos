@@ -369,7 +369,6 @@ rutas:
   cache_criticas_wikipedia: data/cache/criticas_wikipedia.json  # tabla de críticas de cada artículo de Wikipedia
   referencia_wikipedia: data/referencia_wikipedia.json   # discos conocidos (con artículo) de las listas de Wikipedia (R43)
   portadas_copiadas: site/img                # N9.536: imágenes copiadas; un corte a mitad no las pierde
-  portadas_ext_sin: data/portadas_ext_sin.json
   portadas_propias_sin: data/portadas_propias_sin.json
   portadas_anio: data/portadas_anio.json
   artistas: data/artistas.json               # lo que usa la web (por identificador de MusicBrainz)
@@ -637,34 +636,15 @@ publicacion:
     "site/img/*", "site/img/*/*"]     # al unir main, estos conflictos los gana la rama
   aceptados: []
 
-portadas:                  # copias en la propia web de las portadas de revistas (scraper/portadas.py); las de Cover Art Archive, en `portadas_anio`
+portadas:                  # copias en la propia web de las portadas de revistas y Bandcamp (scraper/portadas.py); las de Cover Art Archive, en `portadas_anio`
   diaria_minimo: 5         # N9.481: el proceso diario (portadas.yml) solo corre si al menos estas portadas de inicio vienen de webs ajenas
-  intervalo: 3             # segundos entre peticiones a las revistas
+  max_por_ejecucion: 600   # unas 420 en total el 22-dic; al ritmo de `peticiones`, unos 20 minutos si faltaran todas
   no_copiar: [dzcdn.net]   # N9.503: las condiciones de Deezer prohíben guardar copia: sus fotos solo se enlazan
   reintento_dias: 60       # las que no tiene (404) no se vuelven a pedir hasta pasado este tiempo
-  # N9.104: copia propia en webp (site/img/p/<hash>.webp) de la portada de cada disco de la ventana de inicio: desde nuestro dominio llega en ~250 ms (la de Deezer, 688 ms)
-  propia_lado: 400          # 14-dic: 250 px se veía borroso en móviles (tarjeta de 184 px × densidad 2,6 = 478 px)
-  propia_max_bytes: 24000  # ninguna copia propia pesa más (baja la calidad y, si hace falta, el lado)
-  # N9.308: topes altos (informe 05-salidas §7): las copias propias y sus variantes caben en una sola ejecución; es reanudable, lo hecho queda si algo la corta
-  propias_max_por_ejecucion: 6000
-  propias_max_seg: 3000    # tope de tiempo real por ejecución; el resto, en la siguiente
-  # N9.119: variantes de cada copia propia (img/p/<hash>-<lado>.webp; la de siempre, <hash>.webp de 400 px, no cambia). Los lados menores que propia_lado salen de la copia
-  # (sin red) y sirven a las miniaturas (lista 56 px, Lo mejor 64 px, calendario 49 px); los mayores se bajan de la fuente (Deezer 1000…) y sirven a la ficha. Sin variante, la web usa la de 400 px.
-  # N9.308: sin -1000: llevaba el sitio a 1,1-1,6 GB (> 1 GB de Pages) y la ficha ya pide la grande a Deezer (site/js/01-base.js urlGrande). Sin variante grande propia la web usa la remota o la de 400 px.
-  propias_variantes: [200]
-  propias_variante_max_bytes: {200: 10000, 1000: 100000}
-  variantes_max_por_ejecucion: 12000
-  variantes_max_seg: 1800
-  variantes_grandes_sin_hosts: [dzcdn.net]   # si algún día se añade una variante grande, estos sitios nunca se copian (la ficha ya la pide a su CDN)
-  # N9.120: tras los discos de la ventana de inicio, se copian (con el mismo tope por ejecución) los anteriores con reseñas o en listas: salen en Lo mejor, Mi música, parecidos y artista
-  propias_fuera_ventana: true
-  propias_intervalo: 0.3   # segundos entre peticiones a una CDN (Cover Art Archive sigue con `intervalo`)
-  # N9.308: robots.txt y pausa por sitio en las copias propias (las revistas no son una CDN: antes 8 hilos a la vez y sin leer robots.txt)
-  propias_respetar_robots: true
-  propias_intervalo_host: 1.5      # segundos mínimos entre dos peticiones al mismo sitio que no sea una CDN
-  propias_hosts_cdn: [dzcdn.net, bcbits.com, mzstatic.com]   # CDN de imágenes: solo `propias_intervalo` por hilo (siguen en paralelo)
-  # N9.308: tamaño medio estimado (bytes) de cada tipo de copia, para `python -m scraper.portadas --seco` (medido el 21-dic en informe 05-salidas §2)
-  estimacion_bytes: {ext: 45000, propia: 16000, variante_200: 6100, variante_1000: 60000}
+  propia_lado: 400         # site/img/p/<hash>.webp. 14-dic: 250 px se veía borroso en móviles (tarjeta de 184 px × densidad 2,6 = 478 px)
+  propia_max_bytes: 24000  # ninguna pesa más (baja la calidad y, si hace falta, el lado)
+  propias_variantes: [200] # N9.119: miniaturas img/p/<hash>-200.webp (lista 56 px, Lo mejor 64 px, calendario 49 px); salen de la copia, sin red
+  propias_variante_max_bytes: {200: 10000}
 
 # N9.503: portadas de cada año en su propio repositorio (scraper/portadas_anio.py; lo lanza la Action de «portadas-AAAA»). GitHub Pages admite 1 GB por sitio
 portadas_anio:

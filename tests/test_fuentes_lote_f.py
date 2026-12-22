@@ -220,3 +220,34 @@ def test_robots_406_es_bloqueo(tmp_path, monkeypatch):
 def test_robots_404_no_es_bloqueo(tmp_path, monkeypatch):
     nav = _nav_robots(tmp_path, monkeypatch, _Resp(404, "no hay"))             # RFC 9309: sin robots.txt, todo permitido
     assert nav.get("https://web.example/lista").estado == 200
+
+
+def test_lista_del_anio_a_medias_avisa_y_la_nueva_se_busca_sola(nav_falso, hoy):
+    """N9.81-F3-19: Country Universe daba 10 de 40 sin avisar, y la de cada año nuevo no se leía porque su dirección lleva la fecha."""
+    api = "https://x.example/wp-json/wp/v2/posts"
+    a, vieja = hoy.year, "https://x.example/2020/01/01/best-albums-of-2019/"
+    nueva = f"https://x.example/{a}/12/16/best-albums-of-{a}/"
+    cfg = _cfg_texto(rol="lista_anual", urls=[], texto={}, anio_desde_url=r"albums-of-(\d{4})", discos_por_lista=2,
+                     buscar={"api": api, "texto": "best albums of", "enlace": r"best-albums-of-(\d{4})"})
+    busqueda = {f"{api}?search=best%20albums%20of&per_page=20&_fields=link": json.dumps([{"link": vieja}, {"link": nueva}, {"link": "https://x.example/otra"}])}
+    r = leer_fuente(nav_falso({**busqueda, nueva: "<p>Ana – Uno</p><p>Bea – Dos</p>"}), cfg, hoy)
+    assert r.estado == "ok" and [(i.artista, i.anio) for i in r.items] == [("Ana", a), ("Bea", a)]
+    r = leer_fuente(nav_falso({**busqueda, nueva: "<p>Ana – Uno</p>"}), cfg, hoy)
+    assert r.estado == "aviso" and "trae 1 de 2 discos" in r.detalle and len(r.items) == 1
+
+
+def test_formatos_reales_de_country_universe_y_classic_rock(nav_falso, hoy):
+    from scraper.config import cargar_config, cargar_fuentes
+    fs = {f["id"]: f for f in cargar_fuentes(cargar_config())}
+
+    def lee(i, html):
+        cfg = {**{k: v for k, v in fs[i].items() if k not in ("paginacion", "buscar", "discos_por_lista")}, "urls": ["https://x.example/albums-of-2026"]}
+        return [(x.artista, x.titulo) for x in leer_fuente(nav_falso({"https://x.example/albums-of-2026": f"<article>{html}</article>"}), cfg, hoy).items]
+
+    cu = ("<p><strong>Kane Brown</strong><br><em>The High Road</em></p><p><em><strong>Heirloom</strong></em><br>Nathan Evans Fox</p><p><strong><em>Wild</em><br></strong>Ashley McBryde</p>"
+          "<p>Willow Avalon, <em>Pink Pocket Pistol</em></p><p>Ned LeDoux<em>, Safe Haven</em></p><p>So, she sings on <em>The Mirror</em> again</p><p>Honorable Mentions</p><p>CMAT, <em>Euro-Country</em></p>")
+    assert sorted(lee("countryuniverse_mejores", cu)) == [("Ashley McBryde", "Wild"), ("Kane Brown", "The High Road"), ("Nathan Evans Fox", "Heirloom"),
+                                                          ("Ned LeDoux", "Safe Haven"), ("Willow Avalon", "Pink Pocket Pistol")]
+    lo = ("<p><strong>Neil Young - Talkin To The Trees (Warners)</strong><strong> </strong></p><p><strong>Killer track: Big Change</strong></p>"
+          "<p><strong>Die Spitz - Something To Consume (Third Man</strong><strong>)</strong></p><p><strong>Classic Rock - Best Of 2025 Edition</strong></p>")
+    assert lee("louder_mejores", lo) == [("Neil Young", "Talkin To The Trees"), ("Die Spitz", "Something To Consume")]
