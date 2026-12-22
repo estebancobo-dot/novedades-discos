@@ -53,14 +53,18 @@ Comprobado contra **la web publicada**. ✓ = el cambio está ahí; ✗ = todav�
 | N9.88 | ✓ | Artista: «En Cara A» y discografía sin discos repetidos (A7) |
 | N9.88 | ✓ | Artista: enlace a MusicBrainz junto a «Compartir» (A10) |
 | N9.88 | ✓ | Artista: la dirección guarda tipo, orden y búsqueda de la discografía (A11) |
-| N9.88 | ✓ | Artista con 100 discos: aviso del tope de MusicBrainz (A12) |
+| N9.529 | ✓ | La discografía del artista se abre en «Álbumes», con «Otros» y sin el aviso de los 100 primeros |
+| N9.508 | ✓ | Artista: mientras llega su fichero se guarda el sitio de la foto y de los discos |
+| N9.533 | ✓ | Una descarga que falla se avisa con «Reintentar» |
+| N9.118 | ✓ | «Hoy» es el día del móvil, no el de los datos |
+| N9.100 | ✓ | La ficha enseña los créditos del disco |
 | N9.88 | ✓ | Escritorio: página del artista a 1040 px con cabecera en dos columnas (A13) |
 | N9.88 | ✓ | Un solo aviso para lectores de pantalla en lugar de todo main (A16) |
 | N9.94 | ✓ | Recarga: la previa de la página se ve con sus portadas desde el primer momento (no discos grises con el icono de imagen rota) |
 | N9.94 | ✓ | Las portadas de Deezer se piden en webp (la mitad de bytes) |
 | N9.94 | ✓ | Ir a una ficha o a un artista y volver «Atrás» no recrea las imágenes de la lista |
 | N9.94 | ✓ | La portada de la ficha es la misma que ya se ve en la lista |
-| N9.94 | ✓ | Scroll rápido: solo se piden las portadas que se quedan a la vista |
+| N9.504 | ✓ | Las portadas de más abajo las pide el navegador al acercarse a ellas (carga perezosa nativa) |
 | N9.94 | ✓ | Cambio de pantalla con fundido corto (View Transitions) |
 | N9.94 | ✓ | Recarga con la caché caducada: la página sale de lo guardado y se actualiza detrás |
 | N9.2 | ✓ | Títulos de tarjeta hasta en 2 líneas (no «A Great Big Holiday J…») |

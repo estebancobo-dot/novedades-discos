@@ -280,6 +280,11 @@ function faltaPorFallo() {
   if (bastaBuscar() || bastaTop() || bastaMias()) return false;
   return aniosNecesarios().some(a => FALLOS.has(a) && !anioTraido(a));
 }
+const AVISO_FALLO = { hay: false, cerrado: 0 };
+function avisarFallo() {      // solo se repinta si cambia: la capa es un aviso para lectores de pantalla. Vive aquí y no en 09, que puede llegar después de pintar
+  const f = faltaPorFallo() && !$("#contenido [data-seccion=fallo-carga]"); if (!FALLOS.size) AVISO_FALLO.cerrado = 0;
+  if (f !== AVISO_FALLO.hay) { AVISO_FALLO.hay = f; if (typeof pintarAvisos === "function") pintarAvisos(); }
+}
 function reintentarCarga() {
   if (FALLOS.has("resto") && !COMPLETO) { RESTO_PENDIENTE = true; RESTO_PROMESA = null; }
   if (FALLOS.has("inicio") && !COMPLETO) { INICIO_PENDIENTE = true; INICIO_PROMESA = null; }
