@@ -74,6 +74,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch -q origin main
           python -m scraper.ramas sincronizar
+          pip install -q -r requirements.txt      # 22-dic: las librerías del código que se acaba de traer; las de antes eran las de la copia vieja de `datos` y la carga se caía al empezar si había una nueva
           # 21-dic (N9.303): `ramas sincronizar` NO toca `.github/` (a propósito: subir workflows con `github.token` está prohibido), así que en
           # `datos` quedaba una copia vieja de los workflows y `validar.py` (líneas 1486, 2009, 2018) y `web.mjs` (X132) comprobaban esa copia
           # y daban fallos falsos. Se ponen los de main SOLO en la carpeta de trabajo, sin índice ni commit: `skip-worktree` hace que ni el
@@ -366,6 +367,7 @@ jobs:
           # Primero se pone en el árbol el código de la rama que se prueba (incluido su ramas.py) y solo entonces se sincroniza con él.
           git checkout "$SHA" -- scraper data/config.yaml data/fuentes.yaml
           python -m scraper.ramas sincronizar --base="$SHA"
+          pip install -q -r requirements.txt      # 22-dic: las librerías del código que se acaba de traer; las de antes eran las de la copia vieja de `datos` y la carga se caía al empezar si había una nueva
           # guarda: sin el código de la rama (y su sección `humo`) no se sigue; falla en segundos y no a los 32 min
           if [ ! -f scraper/humo.py ] || ! grep -q '^humo:' data/config.yaml || ! git diff --quiet "$SHA" -- scraper data/config.yaml data/fuentes.yaml; then
             echo "::error title=Código equivocado::El árbol no tiene el código de $RAMA ($SHA): la prueba de humo no puede valer."

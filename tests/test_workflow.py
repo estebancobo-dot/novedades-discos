@@ -513,3 +513,13 @@ def test_la_validacion_sube_todo_lo_que_reescribe():
     subida = next(linea for linea in t.splitlines() if "git add -f data/validacion.json" in linea)
     for f in ("data/validacion_web.json", "data/historial_validacion.json", "docs/validacion.md", "docs/estado.md", "docs/auditoria-mensajes.md"):
         assert f" {f}" in subida, f
+
+
+def test_las_librerias_se_instalan_despues_de_traer_el_codigo_nuevo():
+    """22-dic: `datos` lleva una copia vieja de requirements.txt; la carga instalaba esa, traía el código de main y se caía por una librería nueva."""
+    texto = open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read()
+    partes = texto.split("python -m scraper.ramas sincronizar")[1:]
+    ordenes = [p for p in partes if p.lstrip(" ").startswith(("\n", "--base="))]          # las órdenes, no los comentarios que lo nombran
+    assert len(ordenes) == 2, "la carga y el humo"
+    for p in ordenes:
+        assert p.split("\n")[1].strip().startswith("pip install -q -r requirements.txt")
