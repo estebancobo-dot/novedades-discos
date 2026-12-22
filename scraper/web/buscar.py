@@ -5,12 +5,15 @@ tienen una palabra así en el artista, el título o el sello. La web pide solo e
 pesaría casi como los años («the», «records») no se escriben: van en `sin` y, si no hay otra palabra, la web baja los años como antes."""
 from __future__ import annotations
 
+import bisect
 import json
 import os
 import re
 import unicodedata
 
 from .comun import _carpeta_nueva
+
+ESPACIOS = (",", ":")
 
 PALABRA = re.compile(r"[^\W_]+")
 
@@ -41,3 +44,44 @@ def ficheros_buscar(base: str, indice: list[dict], cfg: dict | None = None) -> d
             with open(os.path.join(carpeta, f"{c}.json"), "w", encoding="utf-8") as f:
                 json.dump(ds, f, ensure_ascii=False, separators=(",", ":"))
     return {"letras": letras, "sin": sin}
+
+
+def _agrupar(pares) -> dict[str, dict]:
+    """Un nombre escrito de dos formas («Nuclear Dudes», «NUCLEAR DUDES») es uno solo: se enseña la forma con más discos."""
+    grupos: dict[str, dict] = {}
+    for i, nombre in pares:
+        g = grupos.setdefault(norma(nombre), {"formas": {}, "ids": []})
+        g["formas"][nombre] = g["formas"].get(nombre, 0) + 1
+        g["ids"].append(i)
+    return grupos
+
+
+def _forma(g: dict) -> str:
+    return max(g["formas"], key=lambda n: g["formas"][n])
+
+
+def _puestos(valores: dict[str, int]) -> dict[str, float]:
+    """De 0 (el que menos o sin dato) a 1 (el que más), por posición: Deezer y ListenBrainz tienen escalas distintas."""
+    orden = sorted(valores.values())
+    return {k: bisect.bisect_left(orden, v) / len(orden) if v else 0.0 for k, v in valores.items()}
+
+
+def ficheros_nombres(base: str, discos: list[dict], senales: dict, famas: dict, sin: list[str], letras: int = 3) -> None:
+    """N9.491: lo que el buscador necesita para sugerir y para las erratas sin bajar los años enteros.
+
+    `data/nombres.json`: artistas [nombre, nº de discos] del más al menos conocido, y sellos [nombre, nº de discos] del que más tiene al que menos.
+    `data/titulos.json`: los títulos ya normalizados, del disco más conocido al menos; solo se pide si lo buscado no aparece en ningún sitio."""
+    arts = _agrupar((d["id"], d["artista"]) for d in discos if norma(d["artista"]) and not d["artista"].startswith("["))
+    medida = {campo: _puestos({k: max((senales.get(i) or {}).get(campo) or 0 for i in g["ids"]) for k, g in arts.items()}) for campo in ("fans", "oyentes_artista")}
+    orden = sorted(arts, key=lambda k: (-max(m[k] for m in medida.values()), -len(arts[k]["ids"]), k))
+    sellos = _agrupar((d["id"], d["sello"]) for d in discos if norma(d.get("sello")) and not d["sello"].startswith("["))          # «[no label]»: así escribe MusicBrainz que no hay sello
+    datos = {"a": [[_forma(arts[k]), len(arts[k]["ids"])] for k in orden],
+             "s": [[_forma(g), len(g["ids"])] for k, g in sorted(sellos.items(), key=lambda x: (-len(x[1]["ids"]), x[0]))]}
+    titulos: dict[str, int] = {}
+    for d in discos:
+        t = norma(d["titulo"])
+        if claves({"artista": "", "titulo": t}, letras) - set(sin):          # sin una palabra que tenga fichero no se podría llegar al disco
+            titulos[t] = max(titulos.get(t, 0), famas.get(d["id"]) or 0)
+    for nombre, x in (("nombres", datos), ("titulos", sorted(titulos, key=lambda t: (-titulos[t], t)))):
+        with open(os.path.join(base, f"data/{nombre}.json"), "w", encoding="utf-8") as f:
+            json.dump(x, f, ensure_ascii=False, separators=ESPACIOS)

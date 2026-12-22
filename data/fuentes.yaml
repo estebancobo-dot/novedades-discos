@@ -679,6 +679,8 @@ fuentes:
     - '(?i)^{{ART}}\s+(?:share|unveil|drop|release|launch|unleash|premiere|debut|reveal|stream|issue)s?\b.*?\b(?:from|ahead of)\s+(?:the\s+|their\s+|his\s+|her\s+)?(?:upcoming|forthcoming|new|debut|latest|next)\s+(?:\w+\s+)?(?:album|record|LP)\s+{{T}}'
 
 - id: regen
+  activa: false
+  nota: "Apagada el 22-dic-2026: el robots.txt de regenmag.com no permite leer su lista de reseñas (visto por la carga del 21-dic); no se vuelve a leer mientras no lo permita"
   nombre: ReGen Magazine – reseñas (industrial, synthpop, darkwave)
   web: https://www.regenmag.com
   familia: synthdark

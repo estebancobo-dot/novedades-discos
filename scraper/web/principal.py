@@ -14,7 +14,7 @@ from ..consolidar import publicables
 from ..portadas import ventana_desde
 from . import comun
 from .artistas import _paginas_artista
-from .buscar import ficheros_buscar
+from .buscar import ficheros_buscar, ficheros_nombres
 from .generos import ficheros_genero
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo, trozo_ficha
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
@@ -245,6 +245,7 @@ def main():
         with open(os.path.join(dir_fichas, f"{mes}.json"), "w", encoding="utf-8") as f:
             json.dump(dets, f, ensure_ascii=False, separators=(",", ":"))
     buscador = ficheros_buscar(base, indice, cfg_web.get("buscar"))
+    ficheros_nombres(base, salida, senales, famas, buscador["sin"], buscador["letras"])          # N9.491
     cuentas = ficheros_genero(base, indice)
     ficheros_top(base, indice, familias, [a for a, i in mejores.items() if i["tipo"] == "discos"], int((cfg_web.get("ranking_max") or {}).get("anio") or 100))
     # "Lo mejor" de años solo con listas de fin de año: en su propio archivo, que la web pide al abrirlo (U6)

@@ -20,17 +20,19 @@ function eventos() {
     const v = e.target.closest(".ver-todo");
     if (v) { e.preventDefault(); nuevoPaso(); Object.assign(estado, JSON.parse(v.dataset.ver), { tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
     const vb = e.target.closest("[data-vista]"); if (vb) { ponerVista(vb.dataset.vista); return; }
+    const is = e.target.closest("[data-ir-sello]"); if (is) { irSello(is.dataset.irSello); return; }
     const ir = e.target.closest("[data-ir-artista]"); if (ir) { irArtista(ir.dataset.irArtista); return; }
     const ol = e.target.closest("[data-olvidar]"); if (ol) { delete MI_LISTA[ol.dataset.olvidar]; local.set("milista", MI_LISTA); MIS_ARTISTAS = null; actualizar(); return; }
     const x = e.target.closest(".tarjeta, .abre-ficha, [data-abrir]"); if (x) abrirFicha(x.dataset.id || x.dataset.abrir);
   });
   $("#q").value = estado.q;
+  $("#q").addEventListener("focus", cargarNombres);          // N9.491
   $("#q").addEventListener("input", e => {
     const v = e.target.value;
     clearTimeout(TEMP_Q); ESCRIBIENDO = true;
     if (v.trim() && v.trim().length < 2) { cerrarSugerencias(); return; }          // con una letra no se busca todavía
     const corta = !COMPLETO && /^[\x20-\x7e]*$/.test(v) && (!claveBuscar(v) || largoBuscado(v) < (DATOS.buscar?.letras || 0));      // «the w», «wi»: aún se está escribiendo; no se baja todo por eso
-    (corta && !claveBuscar(v) ? Promise.resolve() : cargarBuscar(v)).then(() => { if ($("#q").value === v) sugerir(v); });
+    Promise.all([cargarNombres(), corta && !claveBuscar(v) ? null : cargarBuscar(v)]).then(() => { if ($("#q").value === v) sugerir(v); });
     TEMP_Q = setTimeout(() => {           // escribir una búsqueda sale de la página del artista (antes la ignoraba)
       // N9.484: y también de Géneros, Lo mejor y Próximos, que no enseñaban lo buscado («Nada para wilco» en Lo mejor 2026)
       const q = e.target.value.trim(); ESCRIBIENDO = false;
@@ -232,8 +234,8 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     // las sugerencias de sello (~1.400) se crean al tocar el campo, no al abrir la web (eran el 40 % de la página; U10)
     $("#fSello").addEventListener("focus", async () => {
       if ($("#sellos").childElementCount) return;
-      await cargarCompleto();
-      const sellos = [...new Set(DATOS.discos.map(d => d.sello).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+      await cargarNombres();
+      const sellos = nombresDe().s.map(x => x.nombre).sort((a, b) => a.localeCompare(b));
       $("#sellos").innerHTML = sellos.map(s => `<option value="${esc(s)}">`).join("");
     });
     aplicarTextos();
