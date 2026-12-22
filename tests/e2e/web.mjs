@@ -689,10 +689,10 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await p.goto(`${BASE}?artista=${encodeURIComponent(artNuestro.nombre)}`, { waitUntil: 'domcontentloaded' });
     await p.locator('.discografia li.nuestro').first().waitFor({ timeout: 15000 }).catch(() => {});
     const r = await p.evaluate(() => { const f = [...document.querySelectorAll('.discografia li')], n = f.filter(l => l.classList.contains('nuestro'));
-      return { filas: f.length, conPortada: f.filter(l => l.querySelector('.d-port img') || (l.classList.contains('sin-portada') && !l.querySelector('.d-port'))).length, grises: f.filter(l => l.querySelector('.d-port .vacia') && !l.querySelector('.d-port img')).length, anioCortado: f.filter(l => { const e = l.querySelector('.d-anio'); return e && e.scrollWidth > e.clientWidth + 1; }).length, conAnio: f.filter(l => l.querySelector('.d-anio')?.textContent.trim()).length,
+      return { filas: f.length, conPortada: f.filter(l => l.querySelector('.d-port')?.getBoundingClientRect().width >= 140).length, grises: n.filter(l => POR_ID[l.dataset.id]?.portada && !l.querySelector('.d-port img')).length, anioCortado: f.filter(l => { const e = l.querySelector('.d-anio'); return e && e.scrollWidth > e.clientWidth + 1; }).length, conAnio: f.filter(l => l.querySelector('.d-anio')?.textContent.trim()).length,
         hayNota: n.some(l => l.querySelector('.d-nota .nota-caja')),
         ancho: document.documentElement.scrollWidth, vista: innerWidth }; });
-    comprobar(r.filas > 0 && r.conPortada === r.filas && r.grises === 0 && r.anioCortado === 0 && r.conAnio === r.filas && r.ancho <= r.vista + 1, `N9.117: discografía: ${r.filas} filas, todas con portada o compactas sin miniatura gris (${r.conPortada}; grises ${r.grises}; años cortados ${r.anioCortado}) y año (${r.conAnio}); a 360 px no se sale (${r.ancho} de ${r.vista})`, 'X34');
+    comprobar(r.filas > 0 && r.conPortada === r.filas && r.grises === 0 && r.anioCortado === 0 && r.conAnio === r.filas && r.ancho <= r.vista + 1, `N9.117: discografía: ${r.filas} discos, todos con portada grande, ≥ 140 px (${r.conPortada}; nuestros sin su foto ${r.grises}; años cortados ${r.anioCortado}) y año (${r.conAnio}); a 360 px no se sale (${r.ancho} de ${r.vista})`, 'X34');
     await p.setViewportSize(vistaAntes);
   } else aceptacion(false, 'discografía con filas completas (sin datos)', 'X34');
   // X31/X32: la discografía se filtra por tipo y se ordena (nuevo, antiguo, nota)
@@ -2724,6 +2724,13 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   const { media, peso } = base.ponderacion, mejor = Math.max(...real.filter(d => d.fecha.startsWith(a) && d.nota != null).map(d => (d.nota * d.n_notas + media * peso) / (d.n_notas + peso)));
   comprobar(Math.abs(o[0] - mejor) < 1e-9 && o.every((x, i) => !i || x <= o[i - 1] + 1e-9) && !anios(), `N9.488: ${sub} de ${a} por nota empieza por el mejor (${o[0]?.toFixed(2)} de ${mejor.toFixed(2)}) sin los años enteros (${anios()})`, 'X295');
   await ctx.close();
+  // N9.115: un año antiguo por fechas se ve con su último mes, sin el índice de inicio ni el año entero, y al final están todos sus discos
+  { const c3 = await ctxN9(412), y = await c3.newPage(), pide = []; y.on('request', r => { const m = r.url().match(/\/data\/([^?]*)$/); if (m) pide.push(m[1]); });
+    await listoN9(y, `?desde=${a}-01-01&hasta=${a}-12-31`); await y.waitForSelector('#contenido .tarjeta', { timeout: 20000 }); const al = [...pide];
+    const n = await y.evaluate(() => document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, '')), enA = todos.filter(d => d.fecha.startsWith(a)).length;
+    const fin = await y.evaluate(async k => { while (necesitaCompleto()) await avanzarPerezosa(99999); return DATOS.discos.filter(d => d.fecha.startsWith(k)).length; }, a);
+    comprobar(al.includes(`mes/${a}-12.json`) && !al.some(u => /^(anio|inicio)/.test(u)) && +n === enA && fin === enA, `N9.115: ${a} se abre con ${al.join(', ')}; dice ${n} de ${enA} y al llegar abajo tiene ${fin}`, 'X295');
+    await c3.close(); }
   const viejos = todos.filter(d => d.fecha < base.desde_inicio).slice(0, 8), ml = Object.fromEntries(viejos.map(d => [d.id, { a: d.artista, t: d.titulo, f: d.fecha, e: { luego: 1 } }]));
   const c2 = await ctxN9(412); await c2.addInitScript(x => localStorage.setItem('nd:milista', x), JSON.stringify(ml)); const q = await c2.newPage(); const pet2 = [];
   q.on('request', r => { const m = r.url().match(/\/data\/((?:genero|anio)\/[^?]*)$/); if (m) pet2.push(m[1]); });
@@ -3012,10 +3019,10 @@ if (corre('C') && art88) {
     const peq = [...document.querySelectorAll('main button, main a, main select, main input, header button, header a')].filter(x => x.offsetParent && getComputedStyle(x).display !== 'inline')
       .map(x => [x, x.getBoundingClientRect()]).filter(([x, b]) => b.height < 23.5 || b.width < 23.5).map(([x, b]) => `${x.tagName}.${(x.className + '').split(' ')[0]}:${Math.round(b.width)}x${Math.round(b.height)}`);
     const sel = q('main select').map(b => Math.round(b.height)), filas = q('.discografia li.nuestro').map(b => Math.round(b.height)), enl = q('.a-enlaces a').map(b => Math.round(b.height));
-    const cab = document.querySelector('.artista-cab').getBoundingClientRect();
-    return { peq, sel, filas, enl, cab: Math.round(cab.height), cabDet: [...document.querySelectorAll('.artista-cab .a-izq > *, .artista-cab .a-der > *, .artista-cab .a-ficha > *')].map(e => (e.dataset.seccion || e.className || e.tagName) + ':' + Math.round(e.getBoundingClientRect().height)).join(' '), desborda: document.documentElement.scrollWidth - innerWidth, firstCell: document.querySelector('.a-resumen dt')?.textContent, listasTxt: [...document.querySelectorAll('.a-resumen dt')].map(e => e.textContent.trim()) }; });
+    const cab = document.querySelector('.artista-cab').getBoundingClientRect(), foto = document.querySelector('.artista-cab .a-foto')?.getBoundingClientRect();
+    return { ancha: foto ? Math.round(foto.width) : 412, peq, sel, filas, enl, cab: Math.round(cab.height - (foto?.height || 0)), cabDet: [...document.querySelectorAll('.artista-cab .a-izq > *, .artista-cab .a-der > *, .artista-cab .a-ficha > *')].map(e => (e.dataset.seccion || e.className || e.tagName) + ':' + Math.round(e.getBoundingClientRect().height)).join(' '), desborda: document.documentElement.scrollWidth - innerWidth, firstCell: document.querySelector('.a-resumen dt')?.textContent, listasTxt: [...document.querySelectorAll('.a-resumen dt')].map(e => e.textContent.trim()) }; });
   comprobar(r.peq.length === 0 && r.sel.every(h => h >= 36) && r.filas.every(h => h >= 44) && r.enl.every(h => h >= 44) && r.desborda <= 0, `N9.88 (A5): sin controles < 24 px (${r.peq.join(', ') || 'ninguno'}); selectores ${r.sel.join('/')} px ≥ 36; filas nuestras ${r.filas.join('/')} px y enlaces ${r.enl.join('/')} px ≥ 44; desborde ${r.desborda}`, 'X126');
-  comprobar(r.cab <= 520 && !r.listasTxt.some(e => /primer disco/i.test(e)), `N9.88 (A6): la cabecera móvil mide ${r.cab} px (≤ 520) y ya no trae «Primer disco conocido» (${r.listasTxt.join(', ')})${r.cab > 520 ? ' · ' + r.cabDet : ''}`, 'X126');
+  comprobar(r.ancha === 412 && r.cab <= 520 && !r.listasTxt.some(e => /primer disco/i.test(e)), `N9.88 (A6): la foto del artista ocupa todo el ancho (${r.ancha} px) y el resto de la cabecera móvil mide ${r.cab} px (≤ 520) y ya no trae «Primer disco conocido» (${r.listasTxt.join(', ')})${r.cab > 520 ? ' · ' + r.cabDet : ''}`, 'X126');
   await ctx.close();
 }
 // X127 (A9, A10, A12): foto y fans con homónimos, enlaces externos con rel=noopener y aviso del tope de 100 de MusicBrainz
@@ -3224,17 +3231,17 @@ if (corre('C')) {
     comprobar(ok, `N9.94 (F5): ${txt}`, 'X135');
     await ctx.close();
   }
-  // X136 (F6): cargador de portadas: fuera de la banda no hay «src»; un scroll rápido no las pide todas y las que se quedan a la vista se pintan; webp en las de Deezer
+  // X136 (F6, N9.504): las portadas de fuera de la primera pantalla llevan la carga perezosa del navegador (sin código propio); tras un scroll rápido, las que quedan a la vista se pintan; webp en las de Deezer
   {
     const { ctx, reqs } = await ctxF(); const p = await ctx.newPage(); await listoN9(p, ''); await p.waitForTimeout(1200);
-    const ini = await p.evaluate(() => ({ diferidas: document.querySelectorAll('#contenido img[data-src]').length, conSrc: document.querySelectorAll('#contenido .tarjeta img[src]').length, tarjetas: document.querySelectorAll('#contenido .tarjeta').length }));
+    const ini = await p.evaluate(() => ({ perezosas: document.querySelectorAll('#contenido .tarjeta img[loading="lazy"]').length, conFoto: document.querySelectorAll('#contenido .tarjeta img').length, tarjetas: document.querySelectorAll('#contenido .tarjeta').length }));
     reqs.length = 0; await p.evaluate(() => scrollTo(0, 0)); await p.mouse.move(200, 400);
     for (let i = 0; i < 8; i++) { await p.mouse.wheel(0, 1000); await p.waitForTimeout(110); }
     await p.waitForTimeout(3000);
     const fin = await p.evaluate(() => { let vis = 0, pint = 0; for (const c of document.querySelectorAll('#contenido .tarjeta[data-portada]')) { const r = c.getBoundingClientRect(); if (r.height < 20 || r.bottom < 0 || r.top > innerHeight) continue; vis++; const i = c.querySelector('img'); if (i && i.complete && i.naturalWidth > 0) pint++; } return { vis, pint }; });
     const dz = reqs.filter(u => /dzcdn/.test(u));
-    comprobar(ini.diferidas >= Math.min(20, ini.tarjetas / 3) && ini.conSrc <= 40 && fin.vis > 0 && fin.pint === fin.vis && reqs.length <= 40 && (!dz.length || dz.every(u => /\.webp$/.test(u))) && /OBSERVADOR_PORTADAS/.test(appJs),
-      `N9.94 (F6): ${ini.diferidas} portadas sin pedir de ${ini.tarjetas} tarjetas y ${ini.conSrc} con src; tras un scroll rápido se pidieron ${reqs.length} (máx. 40; sin el cargador eran 48), ${fin.pint} de ${fin.vis} visibles pintadas a los 3 s, Deezer en webp (${dz.length} peticiones)`, 'X136');
+    comprobar(ini.conFoto - ini.perezosas <= 8 && ini.perezosas > 0 && fin.vis > 0 && fin.pint === fin.vis && (!dz.length || dz.every(u => /\.webp$/.test(u))) && !/data-src=/.test(appJs),
+      `N9.504: ${ini.perezosas} de ${ini.conFoto} portadas con la carga perezosa del navegador; tras un scroll rápido (${reqs.length} peticiones) ${fin.pint} de ${fin.vis} visibles pintadas a los 3 s, Deezer en webp (${dz.length})`, 'X136');
     await ctx.close();
   }
   // X137 (F7 y F8): fundido entre pantallas si el navegador lo soporta (y sigue funcionando si no); service worker con «stale-while-revalidate» del cascarón y versión por contenido

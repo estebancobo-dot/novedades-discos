@@ -205,7 +205,9 @@ const ARRANQUE = (ARTISTA_DIRECTO ? Promise.all([pedirJSON("data/base.json"), da
   if (!art || !art.d) throw new Error("sin discos en el fichero del artista");      // N9.99: sin red (null) o publicación antigua → camino de siempre; un 404 ya es {d: []} (no existe)
   INICIO_PENDIENTE = true; const k = claveArtista(ARTISTA_DIRECTO); ARTISTA_PROBADO.add(k); ARTISTA_LISTO.add(k);
   return { ...base, discos: art ? art.d : [] };
-}).catch(() => { INICIO_PENDIENTE = false; ARTISTA_PROBADO.clear(); ARTISTA_LISTO.clear(); return pedirJSON("data/inicio.json"); }) : pedirJSON("data/inicio.json"));
+}).catch(() => { INICIO_PENDIENTE = false; ARTISTA_PROBADO.clear(); ARTISTA_LISTO.clear(); return pedirJSON("data/inicio.json"); })
+  // N9.115: un enlace a «Lo mejor», Mi música, un género o un año antiguo sale de su propio fichero (index.html ya lo pide): basta base.json; el inicio se pide después
+  : window.SOLO_BASE ? pedirJSON("data/base.json").then(base => { INICIO_PENDIENTE = true; return { ...base, discos: [] }; }).catch(() => pedirJSON("data/inicio.json")) : pedirJSON("data/inicio.json"));
 Promise.all([ARRANQUE, IDIOMA_LISTO])
   .then(([datos]) => {
     DATOS = datos;

@@ -50,7 +50,7 @@ function INSTRUMENTO() {
   const F = window.__f = { frames: [], rec: 0, loafMax: 0, loaf: [], cls: 0, lcp: 0, fcp: 0, evMax: 0, ficha: null, recK: [], t0: performance.now() };
   F.reset = () => { F.recK = []; F.frames.length = 0; F.rec = 0; F.loafMax = 0; F.loaf.length = 0; F.ficha = null; F.t0 = performance.now(); };
   const VISTAS = new Map();   // clave → último <img> visto: solo es «recreada» si el anterior ya no está en el documento (un disco en dos secciones a la vez son dos imágenes vivas, no una recreada)
-  const clave = im => { const c = im.closest('[data-id]'); return c ? c.dataset.id + '|' + (im.getAttribute('src') || im.dataset.src || '') : null; };
+  const clave = im => { const c = im.closest('[data-id]'); return c ? c.dataset.id + '|' + (im.getAttribute('src') || '') : null; };
   const nuevas = ns => { for (const n of ns) { if (n.nodeType !== 1) continue; for (const im of (n.tagName === 'IMG' ? [n] : n.querySelectorAll('img'))) {
     if (im.__v) continue; im.__v = 1; const k = clave(im); if (!k) continue; const ant = VISTAS.get(k); if (ant && !ant.isConnected) { F.rec++; (F.recK ||= []).push(k.slice(0, 70)); } VISTAS.set(k, im); } } };
   new MutationObserver(ms => { for (const m of ms) nuevas(m.addedNodes); }).observe(document, { childList: true, subtree: true });

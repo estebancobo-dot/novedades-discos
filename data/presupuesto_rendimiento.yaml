@@ -69,3 +69,31 @@ vitales_lcp_ms_max: 2500          # LCP «Bueno» de Core Web Vitals
 vitales_cls_milli_max: 100        # CLS × 1000 («Bueno» ≤ 0,1)
 vitales_inp_ms_max: 200           # INP «Bueno» ≤ 200 ms
 vitales_portadas_high_max: 2      # portadas distintas con fetchpriority="high" (imagen o precarga) tras cargar la portada
+
+# N9.525 (22-dic-2026): por pantalla, con fotos lentas (tests/e2e/pantallas.cjs; móvil 412 px, CPU ×4, 1,6 Mbit/s compartidos, cada foto con 300 ms de espera).
+# «contenido» = primer disco a la vista; «fotos» = todas las de la pantalla pintadas. Medido antes de N9.115 y N9.554: año 7.655/>9.000, Lo mejor 3.785/4.325, Mi música 3.533/3.983.
+# Los topes llevan un margen de la mitad sobre lo medido con el arreglo. Bajarlos cuando las portadas salgan de copias propias (N9.503).
+pantalla_portada_contenido_ms_max: 1300
+pantalla_portada_fotos_ms_max: 3200
+pantalla_recarga_contenido_ms_max: 800
+pantalla_recarga_fotos_ms_max: 3600
+pantalla_bajar_rapido_contenido_ms_max: 300
+pantalla_bajar_rapido_fotos_ms_max: 5000
+pantalla_genero_contenido_ms_max: 2800
+pantalla_genero_fotos_ms_max: 4800
+pantalla_genero_tocando_contenido_ms_max: 500
+pantalla_genero_tocando_fotos_ms_max: 2600
+pantalla_anio_contenido_ms_max: 2600
+pantalla_anio_fotos_ms_max: 5000
+pantalla_mejor_contenido_ms_max: 2700
+pantalla_mejor_fotos_ms_max: 3900
+pantalla_calendario_contenido_ms_max: 500
+pantalla_calendario_fotos_ms_max: 4800
+pantalla_mi_musica_contenido_ms_max: 2700
+pantalla_mi_musica_fotos_ms_max: 3600
+pantalla_artista_contenido_ms_max: 2500
+pantalla_artista_fotos_ms_max: 4500
+pantalla_ficha_contenido_ms_max: 400
+pantalla_ficha_fotos_ms_max: 3900
+pantalla_atras_contenido_ms_max: 300
+pantalla_atras_fotos_ms_max: 600

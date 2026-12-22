@@ -6,6 +6,7 @@
 (`data/tareas_cerradas.yaml`); documentos rehechos.
 
 **En la web:** publicado el 22-dic el arreglo del parpadeo al recargar y del salto de la portada de la ficha. **Las fotos no están arregladas en todas las pantallas**: es el bloque 1.
+Subido después (falta verlo publicado): carga de fotos del navegador, años por meses, enlaces directos sin el índice entero, portadas grandes en Lo mejor y artista y prueba por pantalla. Lo siguiente: copias propias (N9.503).
 
 **Datos:** la carga completa terminó el 22-dic a las 04:49 UTC y está publicada. No hay ninguna en marcha.
 

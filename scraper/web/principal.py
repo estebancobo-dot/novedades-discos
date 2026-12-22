@@ -39,6 +39,20 @@ def _hay_variantes(indice) -> bool:
     hay = sum(os.path.exists(comun.ruta("site/" + ruta_variante(u, LADO_PEQUENO))) for u in propias)
     return hay >= 0.95 * len(propias)
 
+def ficheros_por_fecha(base: str, indice: list[dict]) -> tuple[dict, dict]:
+    """data/anio/AAAA.json y data/mes/AAAA-MM.json. N9.115: por meses (unos 60 KB comprimidos), un año por fechas se ve con el último mes, sin bajar los 700 KB del año."""
+    por_anio, por_mes = {}, {}
+    for x in indice:
+        por_anio.setdefault(x["fecha"][:4], []).append(x)
+        por_mes.setdefault(x["fecha"][:7], []).append(x)
+    for rel, trozos in (("data/anio", por_anio), ("data/mes", por_mes)):
+        carpeta = _carpeta_nueva(base, rel)
+        for clave, xs in trozos.items():
+            with open(os.path.join(carpeta, f"{clave}.json"), "w", encoding="utf-8") as f:
+                json.dump(con_esquema({"discos": xs}), f, ensure_ascii=False, separators=(",", ":"))
+    return por_anio, por_mes
+
+
 def ficheros_top(base: str, indice: list[dict], familias, anios: list[str], maximo: int) -> int:
     """N9.482: «Lo mejor» de un año enseña `maximo` discos; `data/top/<año>-<familia>.json` lleva solo esos, ya ordenados (mismo orden que pintarRanking), para
     no bajar el año entero (722 KB). Con otros filtros, por mes o por semana la web sigue pidiendo el año. Devuelve cuántos escribió."""
@@ -255,14 +269,7 @@ def main():
     with open(os.path.join(base, "data/discos.json"), encoding="utf-8") as f:
         completo = json.load(f)
     # P1: el resto, un archivo por año (data/anio/AAAA.json); la web pide solo los años que necesita lo que se ve
-    por_anio, meses = {}, {}
-    for x in completo["discos"]:
-        por_anio.setdefault(x["fecha"][:4], []).append(x)
-        meses[x["fecha"][:7]] = meses.get(x["fecha"][:7], 0) + 1
-    dir_anios = _carpeta_nueva(base, "data/anio")
-    for anio, xs in por_anio.items():
-        with open(os.path.join(dir_anios, f"{anio}.json"), "w", encoding="utf-8") as f:
-            json.dump(con_esquema({"discos": xs}), f, ensure_ascii=False, separators=(",", ":"))
+    por_anio, por_mes = ficheros_por_fecha(base, completo["discos"])
     # N9.102-4.9: la primera pantalla baja solo lo de las últimas semanas y lo próximo (`inicio.json`, ≤ 150 KB comprimidos); el resto de la
     # ventana de inicio va en `inicio_resto.json`, que la web pide ya con la portada pintada (o antes, si lo que se abre lo necesita)
     hoy_i = dt.date.fromisoformat(actualizado)
@@ -277,7 +284,7 @@ def main():
     radar = sorted((x for x in completo["discos"] if desde_inicio <= x["fecha"] <= actualizado and x.get("n_resenas", 0) >= ur.get("resenas", 2)
                     and (x.get("fama") or 0) < ur.get("fama_max", 31)), key=lambda x: -x.get("puntos", 0))[:int(ur.get("max", 8))]
     inicio = {**completo, "desde_inicio": desde_inicio, "aviso_datos_dias": int(cfg_web.get("aviso_datos_dias", 0)), "desde_primera": desde_primera, "total": len(completo["discos"]),
-              "anios": {a: len(xs) for a, xs in sorted(por_anio.items())}, "meses": dict(sorted(meses.items())),
+              "anios": {a: len(xs) for a, xs in sorted(por_anio.items())}, "meses": {m: len(xs) for m, xs in sorted(por_mes.items())}, "por_meses": True,
               "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera], "radar_discos": [x for x in radar if x["fecha"] < desde_primera]}
     # N9.500: color medio de cada portada, solo en lo que enseña la primera pantalla (unos 8 KB comprimidos): el hueco no se ve gris mientras llega la foto
     for clave in ("discos", "radar_discos"):

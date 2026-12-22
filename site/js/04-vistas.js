@@ -152,13 +152,13 @@ function puestoAnio(d) {
 // Fila del ranking (F1, estilo AOTY): puesto, portada, título y artista, fecha y estilo, nota y nº de reseñas.
 function filaRanking(d, i) {
   const estilo = d.subgeneros.slice(0, 2).map(nombreSub).join(" · ");
+  // N9.554: portada grande, como el resto de listados (antes 64 px): el puesto y la nota van sobre ella
   return `<li><button class="abre-ficha ranking-disco" data-id="${esc(d.id)}">
-    <span class="puesto">${i + 1}</span><div class="portada">${portadaHTML(d, false, "(min-width: 760px) 80px, 64px")}</div>
+    <span class="t-img"><span class="puesto">${i + 1}</span><span class="portada">${portadaHTML(d)}</span>${cajaNota(d)}</span>
     <span class="r-texto"><b class="r-titulo"${LE()}>${esc(d.titulo)}</b><span class="r-artista"${LE()}>${esc(d.artista)}</span>
+      <span class="r-nota"><small>${t("resenas.n", { n: d.n_notas || d.n_resenas })}</small>${d.listas?.length ? ` <small>${t("mejores.en_listas", { n: d.listas.length })}</small>` : ""}</span>
       <span class="r-meta">${fechaDisco(d)}${estilo ? " · " + esc(estilo) : ""}</span>
       ${imprescindible(d) ? ETIQUETA_IMPRESCINDIBLE() : ""}</span>
-    <span class="r-nota">${cajaNota(d)}<small>${d.n_notas ? t("resenas.n", { n: d.n_notas }) : t("resenas.n", { n: d.n_resenas })}</small>
-      ${d.listas?.length ? `<small>${t("mejores.en_listas", { n: d.listas.length })}</small>` : ""}</span>
   </button></li>`;
 }
 
