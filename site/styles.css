@@ -1160,9 +1160,6 @@ button.f-ins { cursor: pointer; }
 .d-buscar { width: 100%; border: 1px solid var(--borde-campo, var(--linea)); border-radius: 10px; background: var(--superficie); color: var(--tinta); padding: 6px 12px; margin: 4px 0 8px; }
 /* N9.123: los enlaces del artista pasan a una segunda línea en vez de cortarse («Avisar de un error en este a…») */
 /* N9.123: cabecera de la lista («RESULTADOS · Ordenar [..] · 17.188 discos»): sin romper palabras ni cifras; si no cabe, el bloque derecho baja entero a la línea siguiente */
-.semana[data-seccion="resultados"] > h2 { flex-wrap: wrap; align-items: center; }
-.semana[data-seccion="resultados"] > h2 > span:last-child { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 10px; margin-left: auto; white-space: nowrap; }
-.semana[data-seccion="resultados"] .orden-vista { margin-right: 0; white-space: nowrap; }
 @media (max-width: 480px) { #q { padding-inline: 10px; } #q::placeholder { font-size: 14px; text-overflow: ellipsis; } }
 /* N9.123: «Lo mejor» en escritorio: la fila no se estira a 1250 px (la nota quedaba a un palmo del título) */
 @media (max-width: 899px), (pointer: coarse) {
@@ -1205,14 +1202,10 @@ button.f-ins { cursor: pointer; }
 .lista .tarjeta .portada { width: 88px; }
 .vistas-lista { display: inline-flex; margin: 0; vertical-align: middle; }
 .vistas-lista button { color: var(--tinta-suave); }
-.sub-semana .vistas-lista { float: right; }
-.sub-semana .abre-leyenda { max-width: calc(100% - 190px); text-align: left; }
 .vistas.vistas-lista { gap: 0; }
 .vistas.vistas-lista button { border-radius: 0; margin-left: -1px; border: 1px solid var(--linea); }
 .vistas.vistas-lista button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
 .vistas.vistas-lista button:last-child { border-radius: 0 8px 8px 0; }
-.fila-vista { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.semana[data-seccion="resultados"] > h2 { align-items: center; }
 /* N9.556: vista compacta con foto pequeña, en los listados y en Lo mejor */
 .t-mini { display: inline-block; width: 44px; border-radius: 4px; vertical-align: middle; margin-right: 10px; cursor: pointer; }
 .tabla .ranking-lista { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -1224,7 +1217,7 @@ button.f-ins { cursor: pointer; }
 .tabla .ranking-disco .nota-caja { position: absolute; left: auto; right: 0; bottom: auto; top: 50%; transform: translateY(-50%); box-shadow: none; }
 .tabla .ranking-disco .r-nota, .tabla .ranking-disco .r-meta, .tabla .ranking-disco .imprescindible { display: none; }
 .tabla .ranking-disco .r-titulo { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
-@media (max-width: 700px) { .tabla-discos tbody tr { grid-template-columns: 112px minmax(0, 1fr) auto; } .tabla-discos td.t-fecha { white-space: nowrap; } .t-mini { margin-right: 8px; } }
+@media (max-width: 700px) { .tabla-discos tbody tr { grid-template-columns: 112px minmax(0, 1fr) auto; } .tabla-discos td.t-fecha { white-space: normal; } .tabla-discos td.t-fecha > span:last-child { display: inline-block; max-width: 58px; vertical-align: middle; line-height: 1.2; } .t-mini { margin-right: 8px; } }
 /* fotos en Géneros (Rate Your Music), en artistas parecidos (AOTY) y en las sugerencias del buscador */
 .genero { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; }
 .genero .g-cara { grid-row: 1 / span 2; width: 64px; border-radius: 6px; display: block; }
@@ -1236,10 +1229,33 @@ button.f-ins { cursor: pointer; }
 .a-par-nombre { overflow-wrap: anywhere; }
 .sugerencias li { align-items: center; }
 .sugerencias .s-cara { flex: none; width: 40px; border-radius: 4px; }
-.semana[data-seccion="tabla"] > h2 { align-items: center; }
 @media (max-width: 700px) { .tabla-discos td .enlace-filtro { display: block; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 10px 0 14px; line-height: 20px; } .tabla-discos td.c-disco { min-width: 0; } }
 /* N9.557: las cuatro vistas, también en el artista, el calendario, los días y Mi música */
-.semana h2:has(> .vistas-lista), .bloque h2:has(> .vistas-lista) { flex-wrap: wrap; align-items: center; row-gap: 6px; }
+/* N9.564: una sola fila encima de cualquier listado: título o número de discos, orden y las cuatro vistas al final. Si falta sitio encoge el orden y parte el título; los botones no bajan ni se meten entre las portadas */
+.semana h2.barra-lista, .bloque h2.barra-lista { flex-wrap: nowrap; justify-content: flex-start; align-items: center; gap: 8px; margin-bottom: 6px; }
+.barra-lista > * { flex: none; }
+.barra-lista > :first-child { flex: 1 1 0; min-width: 0; }
+.barra-lista > :first-child:not(.b-n) { line-height: 1.25; }
+.dia > h2 > :first-child { display: block; text-transform: none; letter-spacing: 0; font-size: 15px; }
+.dia > h2 > :first-child::first-letter { text-transform: uppercase; }
+.barra-lista + .mes-grupo { margin-top: 8px; }
+.barra-lista > .b-n { flex: none; white-space: nowrap; text-transform: none; letter-spacing: 0; margin-right: auto; }
+.barra-lista > .ver-todo { margin-right: 0; }
+.barra-lista > .orden-vista { flex: 0 1 auto; min-width: 76px; margin: 0; }
+.barra-lista > .orden-vista select { min-width: 0; width: 100%; text-overflow: ellipsis; }
+.barra-lista > .vistas-lista { display: flex; }
+@media (max-width: 759px) { .barra-lista .orden-vista > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 399px) { .barra-lista .vistas-lista button { min-width: 36px; width: 36px; } }
+.sub-semana .abre-leyenda, .barra-lista .abre-leyenda { margin: 0; font-size: 15px; padding: 0 8px; min-height: 28px; text-decoration: none; }
+/* N9.564: en el móvil la cabecera entera ya no va pegada (al subir tapaba un tercio de la pantalla): solo la fila del buscador; géneros y fechas se quedan en su sitio, arriba */
+@media (max-width: 759px) {
+  .cab { display: contents; }
+  .cab-fila { position: sticky; top: 0; z-index: 10; background: var(--fondo); margin: 0; padding: max(8px, env(safe-area-inset-top)) var(--gutter) 8px; transition: transform .22s ease; }
+  .cab.oculta .cab-fila { transform: translateY(-100%); }
+  .cab > .familias, .cab > .rapidos, .cab > .activos, .cab > .pagina-barra { margin-inline: 0; padding-inline: var(--gutter); }
+  .cab > .familias { margin-bottom: 4px; }
+}
+@media (max-width: 759px) and (prefers-reduced-motion: reduce) { .cab-fila { transition: none; } }
 .grande .discografia { grid-template-columns: minmax(0, 1fr); gap: 28px 24px; }
 @media (min-width: 560px) { .grande .discografia { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .grande .discografia { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

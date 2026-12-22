@@ -130,9 +130,20 @@ def caches_por_familia(lista: list[dict]) -> list[dict]:
     return sorted(grupos.values(), key=lambda g: -g["bytes"])
 
 
+def copias_sobrantes(lista: list[dict], conservar: int = 2, minimo_pct: float = 80) -> list[dict]:
+    """N9.466 (autorizado por el usuario el 22-dic): copias de `cache-datos-<ejecución>` que ya no lee nadie (cada carga solo restaura la última).
+    Conserva las `conservar` más nuevas; si la última es mucho más pequeña que la anterior puede estar a medias y no sobra ninguna."""
+    c = sorted((x for x in lista if re.fullmatch(r"cache-datos-\d+", str(x.get("key", ""))) and x.get("created_at") and x.get("id")), key=lambda x: x["created_at"], reverse=True)
+    conservar = max(2, int(conservar))
+    if len(c) <= conservar or int(c[0].get("size_in_bytes") or 0) < int(c[1].get("size_in_bytes") or 0) * minimo_pct / 100:
+        return []
+    return c[conservar:]
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--datos", default="data", help="carpeta con estado_fuentes.json, estado_pipeline.json y validacion.json")
+    ap.add_argument("--sobrantes", help="JSON con la lista de cachés de Actions: escribe el id de las copias viejas que se pueden borrar y termina")
     ap.add_argument("--ejecucion", help="JSON {pasos_fallidos: [...], volcado_cache_dias: n|null} reunido con gh")
     ap.add_argument("--previo", help="JSON de la pasada anterior (guarda los rojos para detectar los nuevos)")
     ap.add_argument("--salida", help="dónde dejar el estado de esta pasada (para --previo de la siguiente)")
@@ -140,6 +151,10 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     from .config import cargar_config
     cfg = cargar_config().get("vigilante") or {}
+    if a.sobrantes:
+        for c in copias_sobrantes(_json(a.sobrantes) or [], cfg.get("copias_conservar", 2), cfg.get("copias_minimo_pct", 80)):
+            print(c["id"], c["key"], round(int(c.get("size_in_bytes") or 0) / 1e6))
+        return 0
     ej = _json(a.ejecucion) or {}
     previo = _json(a.previo)
     snap = {"estado_fuentes": _json(os.path.join(a.datos, "estado_fuentes.json")), "estado_pipeline": _json(os.path.join(a.datos, "estado_pipeline.json")),

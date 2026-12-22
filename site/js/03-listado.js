@@ -94,7 +94,7 @@ const botonesVista = () => `<span class="vistas vistas-lista" role="group" aria-
 function colocarBotonesVista(main) {
   if ($("[data-vista]", main)) return;
   const titulo = $(".rejilla, .ranking-lista, .discografia", main)?.closest("section")?.querySelector("h2");
-  titulo?.firstElementChild?.insertAdjacentHTML("afterend", botonesVista());
+  if (titulo) { titulo.classList.add("barra-lista"); titulo.insertAdjacentHTML("beforeend", botonesVista()); }
 }
 function ponerVista(v) {
   const dentro = !!document.activeElement?.closest?.("#contenido [data-vista]");
@@ -322,7 +322,7 @@ function pintarVista() {
       : ((a, b) => clave(b) - clave(a) || b.fecha.localeCompare(a.fecha)));
     const vis = orden.slice(0, estado.tandas * DISCOS_POR_TANDA);
     const titulo = t("orden." + (["nota", "fama", "artista"].includes(estado.orden) ? estado.orden : "resenas"));
-    html += `<section class="semana"><h2><span>${titulo}</span><span>${selectorOrdenVista()} ${orden.length}</span></h2>
+    html += `<section class="semana" data-seccion="orden" aria-label="${titulo}"><h2 class="barra-lista"><span class="b-n">${t("discos.n", { n: orden.length })}</span>${selectorOrdenVista()}${botonesVista()}</h2>
       <div class="rejilla">${vis.map(tarjeta).join("")}</div></section>`;
     if (orden.length > vis.length) html += `<button class="mas" id="mas">${t("comun.ver_mas")}</button>`;
     main.innerHTML = html; pintarMeses();
@@ -346,7 +346,7 @@ function pintarVista() {
       cuerpo = [...grupos].map(([m, ds]) => `<h3 class="mes-grupo" data-mes="${m.slice(-7)}"><span>${esc(FMT.mesAnio.format(comoFecha(m.slice(-7) + "-01")))}${m[0] === "p" ? ` · ${t("ficha.proximamente")}` : ""}</span><span>${t("discos.n", { n: porMes.get(m).length })}</span></h3>
         <div class="rejilla">${ds.map(tarjeta).join("")}</div>`).join("");
     } else cuerpo = `<div class="rejilla">${vis.map(tarjeta).join("")}</div>`;
-    html += `<section class="semana" data-seccion="resultados"><h2><span>${t("resultados.titulo")}</span>${botonesVista()}<span>${selectorOrdenVista()} ${t("discos.n", { n: cuantos })}</span></h2>
+    html += `<section class="semana" data-seccion="resultados"><h2 class="barra-lista"><span class="b-n">${t("discos.n", { n: cuantos })}</span>${selectorOrdenVista()}${botonesVista()}</h2>
       ${cuerpo}</section>`;
     if (orden.length > vis.length) html += `<button class="mas" id="mas">${t("comun.ver_mas")}</button>`;
     main.innerHTML = html; pintarMeses();
@@ -370,9 +370,9 @@ function pintarVista() {
     // 1. Esta semana (la última semana con discos publicados)
     if (claves.length) {
       const k0 = claves[0], ds = ordenSemana(semanas.get(k0));
-      html += `<section class="semana" data-seccion="semana" data-mes="${k0.slice(0, 7)}"><h2><span>${tituloSemana(k0)}</span><span>${ds.length} ${verTodo({ desde: k0, hasta: finSemana(k0), orden: "fecha" })}</span></h2>
+      html += `<section class="semana" data-seccion="semana" data-mes="${k0.slice(0, 7)}"><h2 class="barra-lista"><span>${tituloSemana(k0)}</span>${verTodo({ desde: k0, hasta: finSemana(k0), orden: "fecha" })}${botonesVista()}</h2>
         <p class="sub-semana">${t("inicio.semana_del", { fecha: fechaLarga(k0) })} · ${t("discos.n", { n: ds.length })}
-          <button class="abre-leyenda" aria-haspopup="dialog">${t("leyenda.abrir")}</button>${botonesVista()}</p>
+          <button class="abre-leyenda" aria-haspopup="dialog" aria-label="${esc(t("leyenda.abrir"))}" title="${esc(t("leyenda.abrir"))}">ⓘ</button></p>
         ${rejillaFama(ds)}</section>`;
     }
     // 2. Mejores notas recientes (último mes), como AnyDecentMusic
@@ -467,7 +467,7 @@ function pintarPorDias(lista, main) {
     ${sinDia.length ? `<button class="chip chip-sm" data-dia="sin">${t("dias.sin_dia")}<small>${FMT.num.format(sinDia.length)}</small></button>` : ""}</nav>`;
   for (const k of visibles) {
     const ds = orden(dias.get(k));
-    html += `<section class="semana dia" id="dia-${k}" data-seccion="dia"><h2><span>${esc(FMT.diaLargo.format(comoFecha(k)))}${k > HOY ? ` · ${t("ficha.proximamente")}` : ""}</span><span>${t("discos.n", { n: ds.length })}</span></h2>
+    html += `<section class="semana dia" id="dia-${k}" data-seccion="dia"><h2><span>${esc(FMT.diaLargo.format(comoFecha(k)))}</span><span>${t("discos.n", { n: ds.length })}</span></h2>
       ${rejillaFama(ds)}</section>`;
   }
   const todos = visibles.length === claves.length;

@@ -729,6 +729,8 @@ vigilante:
   pasos_cache: ["caché"]         # un paso fallido de la última carga cuyo nombre contiene esto = caché sin guardar
   cache_actions_max_gb: 10       # tope de la caché de Actions por repositorio (GitHub)
   cache_actions_aviso_pct: 70    # aviso si el uso supera este % del tope (N9.106-A11)
+  copias_conservar: 2            # copias de cache-datos que se guardan (nunca menos de 2); las más viejas se borran (N9.466)
+  copias_minimo_pct: 80          # si la última pesa menos de este % de la anterior puede estar a medias: no se borra ninguna
   pr_aviso: 30
 
 # N9.326 (scraper/respaldo.py): respaldo del almacén en una Release de GitHub (snapshot .db.zst; el .db nunca va a git)

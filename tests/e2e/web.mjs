@@ -1141,14 +1141,16 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await p.click('#cerrarLeyenda'); await p.waitForTimeout(150);
   const cerrada = await p.evaluate(() => !document.querySelector('dialog#leyenda[open]'));
   comprobar(ley.abierta && ley.marcas >= 5 && ley.puntos && cerrada && gravesLey === 0, `leyenda de las marcas a un toque (${ley.marcas} marcas, se cierra, accesibilidad ${gravesLey})`, 'X12');
-  // X11: con un filtro, «Quitar filtros» se ve entero en pantalla sin desplazar nada, y lo quita todo
+  // X11: con un filtro que no se ve ya marcado arriba (aquí la nota), «Quitar filtros» se ve entero sin desplazar nada, y lo quita todo; el género solo no abre otra fila (N9.564)
   await p.locator('#familias [role=tab]').nth(1).click(); await p.waitForTimeout(300);
+  const soloGenero = await p.evaluate(() => document.querySelector('#activos').hidden);
+  await p.evaluate(() => document.querySelector('#notaMin [data-nmin="7"]').click()); await p.waitForTimeout(300);
   await capturar('3-filtro');
   const qf = await p.evaluate(() => { const b = document.querySelector('#activos:not([hidden]) .quitar-todo'); if (!b) return null;
     const r = b.getBoundingClientRect(); return { dentro: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, texto: b.textContent.trim() }; });
   if (qf) { await p.click('#activos .quitar-todo'); await p.waitForTimeout(300); }
-  const limpio = await p.evaluate(() => document.querySelector('#activos').hidden && !/[?&](fam|sub|sello|nmin)=/.test(location.search));
-  comprobar(!!qf && qf.dentro && /quitar filtros/i.test(qf.texto) && limpio, `«${qf?.texto}» a la vista con un solo filtro y lo quita todo`, 'X11');
+  const limpio = await p.evaluate(() => document.querySelector('#activos').hidden && !/[?&](familia|sub|sello|nmin)=/.test(location.search));
+  comprobar(soloGenero && !!qf && qf.dentro && /quitar filtros/i.test(qf.texto) && limpio, `«${qf?.texto}» a la vista con un solo filtro y lo quita todo`, 'X11');
   // X10: desde otra sección y con filtros, el logo vuelve al inicio (Novedades, sin filtros, arriba)
   await p.locator('#familias [role=tab]').nth(1).click(); await p.waitForTimeout(200);
   await p.click('#secciones [data-destino="mejor"]'); await p.waitForTimeout(300);
@@ -1627,8 +1629,9 @@ async function estable(p, medir) {
   // X52: aire entre las filas de la cabecera (logo/buscador, familias, fechas, filtros activos), con filtros activos como en la captura del usuario
   await p.locator('#familias [role=tab]').nth(1).click(); await p.waitForTimeout(300);
   await p.click('#rapidos [data-rapido="30"], #rapidos .chip:nth-child(3)').catch(() => {}); await p.waitForTimeout(300);
+  await p.evaluate(() => document.querySelector('#notaMin [data-nmin="6"]').click()); await p.waitForTimeout(300);
   const h = await p.evaluate(() => { const r = s => document.querySelector(s)?.getBoundingClientRect(); const hueco = (a, b) => (r(a) && r(b)) ? Math.round(r(b).top - r(a).bottom) : null;
-    return { fila_familias: hueco('.cab-fila', '#familias'), familias_rapidos: hueco('#familias button', '#rapidos .chip'), rapidos_activos: hueco('#rapidos .chip', '#activos .chip'),
+    return { fila_familias: hueco('.buscar', '#familias'), familias_rapidos: hueco('#familias button', '#rapidos .chip'), rapidos_activos: hueco('#rapidos .chip', '#activos .chip'),
       logo_buscar: Math.round(r('.buscar').left - r('.marca-enlace').right), activos: !document.querySelector('#activos').hidden }; });
   comprobar(h.activos && h.fila_familias >= 8 && h.familias_rapidos >= 4 && h.rapidos_activos >= 6 && h.logo_buscar >= 8,
     `cabecera con aire: logo→buscador ${h.logo_buscar} px, fila→familias ${h.fila_familias}, familias→fechas ${h.familias_rapidos}, fechas→activos ${h.rapidos_activos} (activos ${h.activos})`, 'X52');

@@ -31,7 +31,7 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 - También se publican `d/<id>.html` y `a/<clave>.html` (para compartir y buscadores), `sitemap.xml`, RSS y calendarios `.ics`.
 
 ### Pantallas
-- **Cabecera**: marca, buscador, Filtros, pestañas de familia (la última, Géneros), chips de fechas (Recientes = 5 meses, semana, 30 días, año, todo) y ★ Destacados. En móvil se esconde al bajar.
+- **Cabecera**: marca, buscador, Filtros, pestañas de familia (la última, Géneros), chips de fechas (Recientes = 5 meses, semana, 30 días, año, todo) y ★ Destacados. En móvil solo la fila del buscador queda pegada (se esconde al bajar); lo ya marcado arriba no se repite como etiqueta (N9.564).
   Cuatro destinos: Novedades, Lo mejor, Próximos, Mi música. Barra inferior por debajo de 760 px; dentro de la cabecera desde 900.
 - **Novedades**, en este orden: tus artistas, esta semana, mejores notas del mes, imprescindibles, poco conocidos con buena nota, a seguir, destacados, próximos, semanas anteriores.
   Con filtros: por meses, o por días si el tramo es de 31 días o menos, en tandas de 30. Tres vistas: rejilla, lista y tabla (100 filas por tanda; en móvil, fila de dos líneas).
@@ -164,7 +164,7 @@ Lo que queda es el peso de cada foto y que casi todas vienen de fuera: copias pr
 todo. Foto de artista: todo el ancho en AllMusic y RYM, círculo de 170-208 en las otras; aquí todo el ancho (antes 144). Discos del artista: AOTY 120, New Music Tracker 180; aquí 184 (antes 64). Lo mejor: aquí 184 (antes 64).
 **Formas de ver (N9.555):** solo Rate Your Music deja elegir, con cuatro botones; aquí las mismas cuatro, encima del listado: cuadros 184 px, portadas grandes 380 (un disco por fila), lista 88 y compacta 44.
 **Fotos por pantalla (N9.556):** Géneros lleva una portada por género (`caras` en `base.json`), los artistas parecidos su foto (`dz` en el fichero del artista) y el buscador la portada en las sugerencias.
-**Todas las pantallas (N9.557):** `tests/e2e/matriz_vistas.cjs` recorre 30 pantallas y filtros por las cuatro vistas (120 casos; antes 48 de 112 mal). Los botones los pone `colocarBotonesVista()` donde falten.
+**Todas las pantallas (N9.557):** `tests/e2e/matriz_vistas.cjs` recorre 30 pantallas y filtros por las cuatro vistas en español y en inglés, con la letra de Android (240 casos; `--url` mira la publicada). Topes: primer disco antes del 48 % de la pantalla y cabecera pegada del 12 % como mucho. Los botones los pone `colocarBotonesVista()` en la fila del título.
 **Sin foto:** «Lo mejor» y las listas de 2019 a 2024 se quedan con texto (22-dic: el usuario no quiere más años); en las de 2025 y 2026, los discos que no están en la web. Cover Art Archive tardó 4,3 s por foto (N9.503).
 **Publicado el 22-dic, antes → después** (Pixel 9a emulado, una medida; ms hasta ver todas las fotos de la pantalla): portada 2.312 → 804, género 2.738 → 1.357, familia 2.620 → 1.205, año 1.504 → 1.029, Lo mejor 1.132 → 929,
 calendario 1.774 → 1.260, buscar 1.336 → 822, artista 1.244 → 980, Mi música 774 → 587, sello 1.601 → 1.136, ficha 1.368 → 298. Géneros no tenía fotos: 1.020. Quedan lentas la portada de los discos que no son nuestros (más de 5 s) y el final de la ficha (2,2 s).

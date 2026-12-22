@@ -105,7 +105,7 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
                         f'{nota}</div><div class="t-texto"><div class="t-titulo">{escape(d["titulo"])}</div>'
                         f'<div class="t-artista">{escape(d["artista"])}</div><div class="t-meta">&nbsp;</div>{estilo}</div></button>')
     previa = (f'<section class="semana previa" aria-hidden="true"><h2><span>&nbsp;</span></h2><p class="sub-semana"><span class="fantasma">Semana del 30 de noviembre de 2026 · 158 discos</span> '
-              f'<button class="abre-leyenda fantasma" tabindex="-1">¿Qué significan las marcas?</button></p>'
+              f'<button class="abre-leyenda fantasma" tabindex="-1">ⓘ</button></p>'
               f'<div class="rejilla">{"".join(tarjetas)}</div></section>') if tarjetas else ""
     with open(p, encoding="utf-8") as f:
         html = f.read()

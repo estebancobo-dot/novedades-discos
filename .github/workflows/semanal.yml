@@ -355,10 +355,11 @@ jobs:
         if: always() && steps.cache_empaquetar.outputs.empaquetada == 'si'
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           for i in 1 2 3 4; do
             n=$(gh api "repos/${{ github.repository }}/actions/caches?key=cache-datos-${{ github.run_id }}" --jq '.total_count' || echo 0)
-            if [ "${n:-0}" -ge 1 ]; then echo "Caché guardada: cache-datos-${{ github.run_id }}"; exit 0; fi
+            if [ "${n:-0}" -ge 1 ]; then echo "Caché guardada: cache-datos-${{ github.run_id }}"; bash scripts/borrar_copias_viejas.sh || echo "::warning::no se pudieron borrar las copias viejas"; exit 0; fi
             sleep 10
           done
           echo "::error title=Caché NO guardada::La clave cache-datos-${{ github.run_id }} no existe tras guardar: la próxima carga empezará en frío (páginas y lecturas)."
