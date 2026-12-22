@@ -122,6 +122,110 @@
      "5xx": 5
     }
    }
+  },
+  {
+   "inicio": "2026-12-22T02:59:26+00:00",
+   "trabajos": {
+    "fama_listenbrainz": {
+     "segundos": 0.87,
+     "peticiones": 2,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 2,
+     "por_web": {
+      "api.listenbrainz.org": {
+       "red": 1
+      },
+      "labs.api.listenbrainz.org": {
+       "bytes": 2,
+       "hallados": 1,
+       "ms": 659,
+       "red": 1
+      }
+     },
+     "ms_por_peticion": 330,
+     "ms_p90": 659,
+     "5xx": 0
+    },
+    "parecidos": {
+     "segundos": 59.59,
+     "peticiones": 59,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 157542,
+     "por_web": {
+      "labs.api.listenbrainz.org": {
+       "bytes": 157542,
+       "hallados": 59,
+       "ms": 58170,
+       "red": 59
+      }
+     },
+     "ms_por_peticion": 986,
+     "ms_p90": 1010,
+     "5xx": 0
+    },
+    "resolver_nombres": {
+     "segundos": 1826.0,
+     "peticiones": 277,
+     "cache": 0,
+     "errores": 1,
+     "bytes": 86072,
+     "por_web": {
+      "musicbrainz.org": {
+       "errores": 1,
+       "bytes": 86072,
+       "5xx": 12,
+       "hallados": 78,
+       "ms": 1770477,
+       "red": 277
+      }
+     },
+     "ms_por_peticion": 6392,
+     "ms_p90": 51855,
+     "5xx": 12
+    },
+    "fichas_y_discografias": {
+     "segundos": 381.15,
+     "peticiones": 87,
+     "cache": 2,
+     "errores": 0,
+     "bytes": 281240,
+     "por_web": {
+      "musicbrainz.org": {
+       "cache": 2,
+       "bytes": 281240,
+       "hallados": 52,
+       "ms": 245093,
+       "red": 87
+      }
+     },
+     "ms_por_peticion": 2817,
+     "ms_p90": 51428,
+     "5xx": 0
+    },
+    "biografias": {
+     "segundos": 70.66,
+     "peticiones": 33,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 483644,
+     "por_web": {
+      "query.wikidata.org": {
+       "red": 3
+      },
+      "en.wikipedia.org": {
+       "bytes": 483644,
+       "hallados": 30,
+       "ms": 58022,
+       "red": 30
+      }
+     },
+     "ms_por_peticion": 1758,
+     "ms_p90": 2708,
+     "5xx": 0
+    }
+   }
   }
  ]
 }
