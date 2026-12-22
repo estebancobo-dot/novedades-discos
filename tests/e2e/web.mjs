@@ -3628,6 +3628,15 @@ if (corre('B')) {
     comprobar(r.HOY === r.hoy && r.datos < r.hoy && r.salidos > 0 && r.prox > 0 && !r.colados && +r.marcado === +r.hoy.slice(8), `N9.118: con datos del ${r.datos}, el calendario marca ${r.marcado} (hoy ${r.hoy}) y de los ${r.salidos} discos ya salidos ninguno está en Próximos (${r.colados} de ${r.prox})`, 'X306');
     await ctx.close();
   }
+  // X309: con el último fichero de código llegando después de los datos, la web termina de arrancar igual (avisos, «Atrás», importar artistas)
+  {
+    const ctx = await ctxN9(412), p = await ctx.newPage(), er = []; p.on('pageerror', e => er.push(e.message));
+    await ctx.route(u => u.pathname.includes('09-novedades-artistas'), async r => { await new Promise(x => setTimeout(x, 1500)); r.continue().catch(() => {}); });
+    await p.goto(BASE, { waitUntil: 'commit' }); await p.waitForFunction(() => typeof iniciarImportar === 'function', null, { timeout: 20000 }).catch(() => {}); await p.waitForTimeout(500);
+    const r = await p.evaluate(async () => { irArtista(DATOS.discos[0].artista); await new Promise(x => setTimeout(x, 700)); const dentro = !!estado.artista; history.back(); await new Promise(x => setTimeout(x, 900)); return { dentro, fuera: !estado.artista, importar: !!document.querySelector('#importarArtistas') }; });
+    comprobar(!er.length && r.dentro && r.fuera && r.importar, `con el último fichero de código tardando 1,5 s la web arranca entera: ${er.length} errores ${er.join(' | ')}, «Atrás» funciona (${r.fuera}) y está «importar artistas» (${r.importar})`, 'X309');
+    await ctx.close();
+  }
   // X307 (N9.534): el mismo artista con guion tipográfico o normal es uno solo; X308 (N9.100): la ficha enseña los créditos
   {
     const ctx = await ctxN9(412), p = await ctx.newPage(); await listoN9(p);
