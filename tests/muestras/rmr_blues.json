@@ -1,0 +1,39 @@
+{
+ "url": "https://www.rootsmusicreport.com/charts/print_chart/album/genre/blues/yearly/2025",
+ "hoy": "2026-12-12",
+ "espera": [
+  {
+   "artista": "Buddy Guy",
+   "titulo": "Ain't Done with the Blues",
+   "fecha_tipo": "lanzamiento",
+   "sello": "RCA/Silvertone",
+   "genero": "Electric Blues",
+   "anio": "2025"
+  },
+  {
+   "artista": "Tommy Castro",
+   "titulo": "Closer to the Bone",
+   "fecha_tipo": "lanzamiento",
+   "sello": "Alligator",
+   "genero": "Blues Rock",
+   "anio": "2025"
+  },
+  {
+   "artista": "Andrew Duncanson & Take a Ride",
+   "titulo": "California Trap (feat. Michael Peloquin)",
+   "fecha_tipo": "lanzamiento",
+   "sello": "Run It Back",
+   "genero": "Contemporary Blues",
+   "anio": "2025"
+  },
+  {
+   "artista": "D.K. Harrell",
+   "titulo": "Talkin' Heavy",
+   "fecha_tipo": "lanzamiento",
+   "sello": "Alligator",
+   "genero": "Classic Blues",
+   "anio": "2025"
+  }
+ ],
+ "pagina": "  \n                <th>Album Title</th>\n                <th>Band/Artist Name</th>\n                <th>Label</th>\n                <th>Sub Genre</th>            </tr>\n            <tr><td>1</td><td>Ain&#039;t Done with the Blues</td><td>Buddy Guy</td><td>RCA/Silvertone</td><td>Electric Blues</td></tr><tr><td>2</td><td>Closer to the Bone</td><td>Tommy Castro</td><td>Alligator</td><td>Blues Rock</td></tr><tr><td>3</td><td>California Trap (feat. Michael Peloquin)</td><td>Andrew Duncanson & Take a Ride</td><td>Run It Back</td><td>Contemporary Blues</td></tr><tr><td>4</td><td>Talkin&#039; Heavy</td><td>D.K. Harrell</td><td>Alligator</td><td>Classic Blues</td></tr"
+}

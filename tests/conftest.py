@@ -7,6 +7,11 @@ import sys
 
 import pytest
 
+# El bloqueo de red deja pasar 127.0.0.1; si la máquina sale por un intermediario local, todo pasaría y la prueba solo fallaría en GitHub (22-dic)
+for _v in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"):
+    os.environ.pop(_v, None), os.environ.pop(_v.lower(), None)
+
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 

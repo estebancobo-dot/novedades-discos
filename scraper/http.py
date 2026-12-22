@@ -12,11 +12,11 @@ import random
 import sqlite3
 import threading
 import time
-import urllib.robotparser
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
 import requests
+from protego import Protego
 
 from .ficheros import escribir
 from . import almacen as _almacen
@@ -39,57 +39,22 @@ def guardar_lineas(ruta: str, filas: list, default=None) -> None:
         f.write("\n]\n")
 
 
-def fusionar_grupos_comodin(texto: str) -> tuple[str, int, bool]:
-    """F1-04 (RFC 9309 §2.2.1): los grupos `User-agent: *` repetidos son uno solo, y a igual camino gana `Allow`.
-    `urllib.robotparser` solo mira el primer grupo `*`: con dos grupos contradictorios (Heavy Harmonies, 7-dic: uno con
-    `Allow: /` de Cloudflare y otro antiguo con `Disallow: /`) daba «permitido» en local y «no permite» en la Action.
-    Devuelve (texto con un solo grupo `*`, nº de grupos `*` que había, ¿hay contradicción?). Hay contradicción cuando el mismo
-    camino no vacío figura a la vez como Allow y Disallow en esos grupos; las reglas vacías (`Disallow:` = permitir todo) no cuentan."""
-    otros: list[str] = []
-    reglas: list[tuple[str, str]] = []        # (allow|disallow|otra, línea)
-    grupo: list[str] = []
-    agentes: list[str] = []
-    n_comodin = 0
-
-    def cerrar():
-        nonlocal n_comodin
-        if not grupo and not agentes:
-            return
-        if "*" in agentes:
-            n_comodin += 1
-            for l in grupo:
-                k = l.split(":", 1)[0].strip().lower()
-                reglas.append((k, l.strip()))
-        else:
-            otros.extend(f"User-agent: {a}" for a in agentes)
-            otros.extend(grupo)
-            otros.append("")
-    en_reglas = False
+def grupos_comodin(texto: str) -> tuple[int, bool]:
+    """(nº de grupos `User-agent: *`, ¿se contradicen?). Se contradicen si el mismo camino figura como Allow en uno y como Disallow en otro (Heavy
+    Harmonies, 7-dic: `Allow: /` de Cloudflare y `Disallow: /` del dueño). El estándar daría paso; aquí, por prudencia, no se lee. Lo demás es de Protego."""
+    n, agentes, en_reglas, caminos = 0, [], False, {"allow": set(), "disallow": set()}
     for linea in texto.splitlines():
-        l = linea.split("#", 1)[0].strip()
-        if not l or ":" not in l:
-            continue
-        k = l.split(":", 1)[0].strip().lower()
+        k, _, v = (x.strip() for x in linea.split("#", 1)[0].partition(":"))
+        k = k.lower()
         if k == "user-agent":
-            if en_reglas:
-                cerrar()
-                grupo, agentes, en_reglas = [], [], False
-            agentes.append(l.split(":", 1)[1].strip())
-        elif k in ("allow", "disallow", "crawl-delay", "content-signal"):
-            grupo.append(l)
+            agentes = [v] if en_reglas else [*agentes, v]
+            en_reglas = False
+        elif k in caminos or k == "crawl-delay":
+            n += not en_reglas and "*" in agentes
             en_reglas = True
-    cerrar()
-    permite = {l.split(":", 1)[1].strip() for k, l in reglas if k == "allow" and l.split(":", 1)[1].strip()}
-    veta = {l.split(":", 1)[1].strip() for k, l in reglas if k == "disallow" and l.split(":", 1)[1].strip()}
-    contradiccion = n_comodin > 1 and bool(permite & veta)
-    if n_comodin <= 1:
-        return texto, n_comodin, False         # un solo grupo `*`: se deja tal cual (lo que ya hacía el lector estándar)
-    # RFC 9309: gana la regla de camino más largo (más específica) y, a igual longitud, `Allow`; el lector estándar usa la primera que casa
-    def clave(x):
-        k, l = x
-        return (-len(l.split(":", 1)[1].strip()), {"allow": 0, "disallow": 1}.get(k, 2))
-    fusion = ["User-agent: *"] + [l for k, l in sorted(reglas, key=clave)]
-    return "\n".join(fusion + [""] + otros), n_comodin, contradiccion
+            if "*" in agentes and v and k in caminos:
+                caminos[k].add(v)
+    return n, n > 1 and bool(caminos["allow"] & caminos["disallow"])
 
 
 class Bloqueado(Exception):
@@ -132,6 +97,7 @@ class Navegador:
         self.ua_mb = config["identificacion"]["user_agent_musicbrainz"]
         self.intervalo_def = float(p["intervalo_por_defecto"])
         self.intervalos = {_sin_www(k): float(v) for k, v in (p.get("intervalos") or {}).items()}
+        self.cabeceras_host: dict[str, dict[str, str]] = {}      # claves de acceso: van en la cabecera y no se guardan con la página
         self.timeout = p.get("timeout", 30)
         self.robots = p.get("respetar_robots_txt", True)
         self.apis = list(p.get("apis_documentadas") or [])
@@ -184,13 +150,13 @@ class Navegador:
         self.robots_bloqueo = set(p.get("robots_estados_bloqueo") or [403, 406])   # F1-07
         # N9.316: un robots.txt que responde 5xx = «no se lee» (RFC 9309); lista vacía = como antes (permitido)
         self.robots_no_leer = set(p.get("robots_estados_no_leer") if p.get("robots_estados_no_leer") is not None else [500, 502, 503, 504])
-        # N9.316: el robotparser solo mira el trozo anterior a «/» del agente («mozilla»): se le da el nombre del producto
+        # N9.316: robots.txt nombra al producto, no al agente entero: se da el nombre del producto
         self.token_robots = str(config["identificacion"].get("token_robots") or "")
         # N9.316: tras un 503/429 la web descansa para TODOS los hilos (no solo el que lo recibió)
         self.enfriamiento_global = bool(p.get("enfriamiento_global", True))
         self._enfriada_hasta: dict[str, float] = {}
         self.crawl_delay_maximo = float(p.get("crawl_delay_maximo", 30))
-        self._robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+        self._robots: dict[str, Protego | None] = {}
         self.sesion = requests.Session()
         self.peticiones = 0
 
@@ -364,7 +330,7 @@ class Navegador:
         return self.ua_mb if any(h in url for h in ("musicbrainz.org", "listenbrainz.org", "metabrainz.org")) else self.ua
 
     def _agente_robots(self, url: str) -> str:
-        """Lo que se da al robotparser: el nombre del producto (así aplica el grupo `User-agent: music-release-tracker-bot`)."""
+        """Con qué nombre se pregunta a robots.txt: el nombre del producto (así aplica el grupo `User-agent: music-release-tracker-bot`)."""
         ua = self._ua(url)
         if self.token_robots:
             return self.token_robots
@@ -397,7 +363,6 @@ class Navegador:
         base = f"{u.scheme}://{u.netloc}"
         host = self._host(url)
         if base not in self._robots:
-            rp = urllib.robotparser.RobotFileParser()
             info = {"url": base + "/robots.txt", "fecha": self._ahora().isoformat(timespec="seconds"), "estado": None,
                     "hash": None, "grupos_comodin": 0, "contradiccion": False, "crawl_delay": None}
             try:
@@ -405,9 +370,8 @@ class Navegador:
                 info["estado"] = r.status_code
                 if r.status_code == 200 and "<html" not in r.text[:500].lower():
                     info["hash"] = hashlib.sha1(r.text.encode("utf-8", "replace")).hexdigest()[:12]
-                    texto, info["grupos_comodin"], info["contradiccion"] = fusionar_grupos_comodin(r.text)   # F1-04: RFC 9309
-                    rp.parse(texto.splitlines())
-                    self._robots[base] = rp
+                    info["grupos_comodin"], info["contradiccion"] = grupos_comodin(r.text)
+                    self._robots[base] = rp = Protego.parse(r.text)      # N9.512: RFC 9309 entero, comodines incluidos
                     cd = rp.crawl_delay(self._agente_robots(url))
                     if cd:
                         info["crawl_delay"] = float(cd)
@@ -432,7 +396,7 @@ class Navegador:
         if base in self.robots_vetados:
             return False
         rp = self._robots[base]
-        return True if rp is None else rp.can_fetch(self._agente_robots(url), url)
+        return True if rp is None else rp.can_fetch(url, self._agente_robots(url))
 
     # ------------------------------------------------------------- principal
     def es_bloqueo(self, estado: int, texto: str, cabeceras: dict) -> str | None:
@@ -607,6 +571,7 @@ class Navegador:
         if not self._permitido(url):
             raise Prohibido(f"robots.txt de {host} no permite {url}")
         cab = {"User-Agent": self._ua(url), "Accept-Language": "en-US,en;q=0.8"}
+        cab.update(self.cabeceras_host.get(host, {}))
         if acepta:
             cab["Accept"] = acepta
         # E1: con una copia caducada que trae validadores, se pregunta «¿ha cambiado?» y la web puede contestar 304 sin cuerpo

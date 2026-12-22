@@ -179,12 +179,10 @@ class Extras:
 
     # -------------------------------------------------------------- Discogs
     def discogs(self, url_disco: str | None, url_artista: str | None, titulo: str) -> list[str]:
-        token = os.environ.get(self.cfg.get("discogs", {}).get("variable_token", "DISCOGS_TOKEN"), "")
-        sufijo = f"&token={token}" if token else ""
         if url_disco:
             m = re.search(r"discogs\.com/(?:[^/]+/)?(release|master)/(\d+)", url_disco)
             if m:
-                return self._discogs_estilos(m.group(1), m.group(2), sufijo)
+                return self._discogs_estilos(m.group(1), m.group(2))
         m = re.search(r"discogs\.com/(?:[^/]+/)?artist/(\d+)", url_artista or "")
         if not m:
             return []
@@ -194,7 +192,7 @@ class Extras:
         if self._no_existe(k):
             return []
         d = self._json("discogs", f"https://api.discogs.com/artists/{m.group(1)}/releases"
-                                  f"?sort=year&sort_order=desc&per_page=40{sufijo}")
+                                  "?sort=year&sort_order=desc&per_page=40")
         if d is None:
             self._recordar_404(k)
             return []
@@ -202,16 +200,16 @@ class Extras:
         res = []
         if mejor and similitud(mejor.get("title"), titulo) >= self.parecido:
             tipo = "master" if mejor.get("type") == "master" else "release"
-            res = self._discogs_estilos(tipo, str(mejor["id"]), sufijo)
+            res = self._discogs_estilos(tipo, str(mejor["id"]))
         self.cache[k] = res
         return res
 
-    def _discogs_estilos(self, tipo: str, ident: str, sufijo: str) -> list[str]:
+    def _discogs_estilos(self, tipo: str, ident: str) -> list[str]:
         k = f"dg:{tipo}:{ident}"
         if k not in self.cache:
             if self._no_existe(k):
                 return []
-            d = self._json("discogs", f"https://api.discogs.com/{tipo}s/{ident}?{sufijo.lstrip('&')}")
+            d = self._json("discogs", f"https://api.discogs.com/{tipo}s/{ident}")
             if d is None:
                 self._recordar_404(k)
                 return []
@@ -487,7 +485,10 @@ def aplicar_intervalo_con_clave(nav, cfg: dict) -> float | None:
     así que el intervalo baja al de `discogs.intervalo_con_token` (1,1 s ≈ 54/min). Sin token o sin ese ajuste no cambia nada."""
     d = cfg.get("discogs") or {}
     iv = d.get("intervalo_con_token")
-    if iv and os.environ.get(d.get("variable_token", "DISCOGS_TOKEN"), ""):
+    token = os.environ.get(d.get("variable_token", "DISCOGS_TOKEN"), "")
+    if token:                    # en la cabecera, nunca en la dirección: la dirección se guarda con la página (22-dic: así llegó la clave al historial de git)
+        nav.cabeceras_host["api.discogs.com"] = {"Authorization": f"Discogs token={token}"}
+    if iv and token:
         nav.intervalos["api.discogs.com"] = float(iv)
         return float(iv)
     return None

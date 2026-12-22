@@ -16,6 +16,7 @@ class Resp:
 class Nav:
     def __init__(self, f):
         self.f, self.urls, self.intervalos = f, [], {"api.discogs.com": 2.5}
+        self.cabeceras_host = {}
 
     def get(self, url, usar_cache=True, acepta=None, guardar=True):
         self.urls.append(url)
@@ -103,6 +104,26 @@ def test_discogs_a_1_1_s_solo_con_token(monkeypatch):
     monkeypatch.setenv("DISCOGS_TOKEN", "x")
     assert E.aplicar_intervalo_con_clave(nav, cfg) == 1.1 and nav.intervalos["api.discogs.com"] == 1.1
     assert E.aplicar_intervalo_con_clave(Nav(None), {"discogs": {"variable_token": "DISCOGS_TOKEN"}}) is None     # sin ajuste en config: nada
+
+
+def test_la_clave_de_discogs_va_en_la_cabecera_y_no_se_guarda(tmp_path, monkeypatch):
+    """22-dic: iba en la dirección, la dirección se guarda con cada página y la caché estuvo en git hasta el 13-dic: la clave quedó a la vista."""
+    from scraper.config import cargar_config
+    from scraper.http import Navegador
+    config = cargar_config()
+    config["rutas"] = dict(config["rutas"], cache_http="http")
+    config["almacen"] = {}
+    nav, vistas, guardadas = Navegador(config, str(tmp_path)), [], []
+    monkeypatch.setenv("DISCOGS_TOKEN", "clave-secreta")
+    nav.robots = False
+    E.aplicar_intervalo_con_clave(nav, {"discogs": {"variable_token": "DISCOGS_TOKEN"}})
+    monkeypatch.setattr(nav, "_pedir", lambda m, url, host, cab, **k: vistas.append((url, cab)) or type("R", (), {
+        "url": url, "status_code": 200, "text": '{"styles": ["Folk Rock"]}', "content": b"", "headers": {}, "encoding": "utf-8"})())
+    monkeypatch.setattr(nav, "_guardar_registro", lambda url, reg: guardadas.append((url, reg)))
+    nav.get("https://api.discogs.com/masters/1")
+    nav.get("https://www.deezer.com/x", usar_cache=False)
+    assert vistas[0][1]["Authorization"] == "Discogs token=clave-secreta" and "Authorization" not in vistas[1][1]
+    assert guardadas and "clave-secreta" not in str(guardadas) + vistas[0][0]
 
 
 # ------------------------------------------------------------------ Bandcamp
