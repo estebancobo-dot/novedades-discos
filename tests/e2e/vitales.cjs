@@ -1,4 +1,4 @@
-// N9.470 (D1, D2 de docs/estado-del-arte/ux/patrones-por-pantalla.md): Core Web Vitals (LCP, CLS, INP) de portada y ficha, recuento de
+// N9.470 (D1, D2 de docs/web.md, «Reglas de diseño»): Core Web Vitals (LCP, CLS, INP) de portada y ficha, recuento de
 // fetchpriority="high" y precargas de imagen en el DOM real, y axe-core (serious/critical) en portada, ficha y artista.
 // Uso: node tests/e2e/vitales.cjs [carpeta_site=site] [--json salida.json] [--sin-axe]
 // Informativa: escribe las cifras y SOLO sale con 1 si se pasa un presupuesto laxo de data/presupuesto_rendimiento.yaml (vitales_*) o aparece

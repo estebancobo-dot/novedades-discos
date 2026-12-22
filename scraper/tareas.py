@@ -1,142 +1,134 @@
-"""Tareas detalladas (data/tareas.yaml) → docs/tareas.md. Falla si una tarea no dice cómo se comprueba o apunta a un paso que no existe."""
+"""Lista única de trabajo: data/tareas.yaml (lo que falta, por orden) y data/tareas_cerradas.yaml (hecho, unido o descartado) → docs/tareas.md.
+
+`python -m scraper.tareas` comprueba y escribe el documento; `--siguiente` enseña qué toca y qué leer; `--auditar [--ejecutar]` mira las pruebas de lo hecho."""
 import subprocess
 import sys
 from pathlib import Path
+
 import yaml
 
 RAIZ = Path(__file__).resolve().parent.parent
+ABIERTAS, CERRADAS = "data/tareas.yaml", "data/tareas_cerradas.yaml"
+ESTADOS_ABIERTOS, ESTADOS_CERRADOS = ("pendiente", "en_curso"), ("hecha", "unida", "descartada")
 
 
-BLOQUES_AHORA = 6          # los bloques 1 a 6 de data/tareas.yaml son los que se hacen ahora; los demás esperan
+def _leer(ruta):
+    return yaml.load((RAIZ / ruta).read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
 
 
 def cargar():
-    t = yaml.safe_load((RAIZ / "data/tareas.yaml").read_text(encoding="utf-8"))["tareas"]
-    pasos = {p["id"] for p in yaml.safe_load((RAIZ / "data/plan_cierre.yaml").read_text(encoding="utf-8"))["pasos"]}
-    return t, pasos
+    """Todas las tareas: primero las abiertas, después las cerradas."""
+    return _leer(ABIERTAS)["tareas"] + _leer(CERRADAS)["tareas"]
 
 
-def sin_prueba_tolerada():
-    """Ids de tareas ya hechas que no tienen `prueba:` (lista explícita en data/tareas_sin_prueba.yaml; no debe crecer)."""
-    f = RAIZ / "data/tareas_sin_prueba.yaml"
-    return set(yaml.safe_load(f.read_text(encoding="utf-8")).get("ids") or []) if f.exists() else set()
+def abiertas(t):
+    return sorted((x for x in t if x["estado"] in ESTADOS_ABIERTOS), key=lambda x: x["orden"])
 
 
 def prueba_de(x):
-    """`prueba:` de una tarea: nodo de pytest (`tests/test_x.py` o `tests/test_x.py::test_y`) o lista de ellos."""
+    """`prueba:` de una tarea: nodo de pytest o fichero de prueba, o lista de ellos."""
     pr = x.get("prueba")
     return [pr] if isinstance(pr, str) else list(pr or [])
 
 
-def sin_evidencia(tareas):
-    """Tareas hechas sin `prueba:` (N9.318). La auditoría las lista; la comprobación solo falla con las que no están en la lista tolerada."""
-    return [x["id"] for x in tareas if x.get("estado") == "hecha" and not prueba_de(x)]
+def sin_prueba(tareas):
+    """Hechas sin `prueba:`. Las antiguas llevan `sin_prueba` (dónde se ve o por qué) y su número no puede crecer (N9.546)."""
+    return [x["id"] for x in tareas if x["estado"] == "hecha" and not prueba_de(x)]
 
 
-def auditar(tareas, ejecutar=False):
-    """Devuelve (sin_prueba, rotas, fallan): hechas sin prueba, pruebas cuyo fichero no existe y (solo con `ejecutar`) pruebas que no pasan."""
-    sin, rotas, fallan = sin_evidencia(tareas), [], []
+def pruebas_rotas(tareas):
+    """Pruebas citadas que ya no existen: ni el fichero ni la función."""
+    rotas, textos = [], {}
     for x in tareas:
         for n in prueba_de(x):
-            if not (RAIZ / n.split("::", 1)[0]).exists():
-                rotas.append(f"{x['id']}: {n}")
-            elif ejecutar and x.get("estado") == "hecha":
-                if subprocess.run([sys.executable, "-m", "pytest", "-q", n], cwd=str(RAIZ), capture_output=True).returncode:
-                    fallan.append(f"{x['id']}: {n}")
-    return sin, rotas, fallan
+            f, _, caso = n.partition("::")
+            if f not in textos:
+                textos[f] = (RAIZ / f).read_text(encoding="utf-8") if (RAIZ / f).exists() else None
+            if textos[f] is None or (caso and f"def {caso.split('[')[0]}(" not in textos[f]): rotas.append(f"{x['id']}: {n}")
+    return rotas
 
 
-def problemas(tareas, pasos):
-    p, ids = [], set()
-    tolerada = sin_prueba_tolerada()
-    for i in sin_evidencia(tareas):
-        if i not in tolerada: p.append(f"{i}: hecha sin `prueba:` (una tarea hecha exige una prueba que pase)")
-    p += [f"prueba que no existe: {r}" for r in auditar(tareas)[1]]
-    for x in tareas:
-        if x["id"] in ids: p.append(f"{x['id']}: repetida")
-        ids.add(x["id"])
-        if not x.get("valida"): p.append(f"{x['id']}: sin forma de comprobarla")
-        if not x.get("cambios"): p.append(f"{x['id']}: sin ficheros/cambios")
-        if x["paso"] not in pasos | {"N7"}: p.append(f"{x['id']}: paso {x['paso']} no existe")
-        if x.get("estado") not in ("pendiente", "en_curso", "hecha"): p.append(f"{x['id']}: estado raro")
-        if x.get("estado") != "hecha" and not isinstance(x.get("orden"), int): p.append(f"{x['id']}: sin número de orden")
-    ord_de = {x["id"]: x.get("orden") for x in tareas if x.get("estado") != "hecha"}
-    for x in tareas:
-        if x.get("estado") == "hecha": continue
+def problemas(tareas, max_sin_prueba=None):
+    p, ids = [], [x["id"] for x in tareas]
+    estado = {x["id"]: x["estado"] for x in tareas}
+    p += [f"{i}: repetida" for i in sorted({i for i in ids if ids.count(i) > 1})] if len(ids) != len(set(ids)) else []
+    p += [f"{x['id']}: estado raro ({x['estado']})" for x in tareas if x["estado"] not in ESTADOS_ABIERTOS + ESTADOS_CERRADOS]
+    ab = [x for x in tareas if x["estado"] in ESTADOS_ABIERTOS]
+    orden = {x["id"]: x.get("orden") for x in ab}
+    for x in ab:
+        for campo, texto in (("que", "sin decir qué"), ("valida", "sin forma de comprobarla"), ("cambios", "sin ficheros"), ("bloque", "sin bloque")):
+            if not x.get(campo): p.append(f"{x['id']}: {texto}")
         for d in x.get("depende", []):
-            if d not in ids: p.append(f"{x['id']}: depende de {d}, que no existe")
-            elif d in ord_de and isinstance(ord_de[d], int) and isinstance(x.get("orden"), int) and ord_de[d] > x["orden"]:
-                p.append(f"{x['id']}: depende de {d} pero está antes en el orden")
-        if not x.get("bloque"): p.append(f"{x['id']}: abierta sin `bloque`")
-        if x.get("cubierta_por") and x["cubierta_por"] not in ids: p.append(f"{x['id']}: cubierta por {x['cubierta_por']}, que no existe")
-        if x.get("pasos") is not None and not isinstance(x["pasos"], list): p.append(f"{x['id']}: pasos debe ser una lista")
-    ordenes = [x["orden"] for x in tareas if x.get("estado") != "hecha" and isinstance(x.get("orden"), int)]
-    if len(ordenes) != len(set(ordenes)): p.append("hay números de orden repetidos")
-    if sorted(ordenes) != list(range(1, len(ordenes) + 1)): p.append("los números de orden deben ser 1..n sin huecos")
-    return p
+            if d not in estado: p.append(f"{x['id']}: depende de {d}, que no existe")
+            elif d in orden and (orden[d] or 0) > (x.get("orden") or 0): p.append(f"{x['id']}: depende de {d} pero está antes en el orden")
+    if sorted(o or 0 for o in orden.values()) != list(range(1, len(ab) + 1)): p.append("los números de orden deben ser 1..n, sin huecos ni repetidos")
+    for x in tareas:
+        if x["estado"] == "unida" and estado.get(x.get("une_con")) not in ESTADOS_ABIERTOS + ("hecha",): p.append(f"{x['id']}: unida a {x.get('une_con')}, que no existe o no se hace")
+        if x["estado"] == "descartada" and not x.get("motivo"): p.append(f"{x['id']}: descartada sin motivo")
+        if x["estado"] == "hecha" and not prueba_de(x) and not x.get("sin_prueba"): p.append(f"{x['id']}: hecha sin `prueba:`")
+    if max_sin_prueba is not None and len(sin_prueba(tareas)) > max_sin_prueba: p.append(f"{len(sin_prueba(tareas))} hechas sin prueba; el máximo es {max_sin_prueba}")
+    return p + [f"prueba que no existe: {r}" for r in pruebas_rotas(tareas)]
+
+
+def comprobar():
+    return problemas(cargar(), _leer(CERRADAS)["max_sin_prueba"])
 
 
 def listas(t):
-    """Tareas abiertas sin bloqueo cuyas dependencias están hechas, por orden."""
-    hechas = {x["id"] for x in t if x["estado"] == "hecha"}
-    ab = sorted((y for y in t if y["estado"] != "hecha"), key=lambda y: y["orden"])
-    return [x for x in ab if all(d in hechas for d in x.get("depende", [])) and not x.get("bloqueo")], ab
+    """Abiertas que se pueden empezar ya: sin bloqueo y con lo que necesitan hecho."""
+    vivas = {x["id"] for x in t if x["estado"] in ESTADOS_ABIERTOS}
+    return [x for x in abiertas(t) if not x.get("bloqueo") and not vivas & set(x.get("depende", []))]
 
 
-def siguiente():
-    t, _ = cargar()
-    ok, _ab = listas(t)
-    for x in ok[:3]:
-        print(f"{x['id']} [{x['estado']}] {'(bloque ' + x['bloque'] + ') ' if x.get('bloque') else ''}{x['que']}")
+def leer_antes(x, documentos):
+    """Documentos que explican lo que toca la tarea (mapa `documentos` de data/tareas.yaml)."""
+    rutas = [c.split(":", 1)[-1] for c in x["cambios"]]
+    return sorted({next((d for pre, d in documentos.items() if r.startswith(pre)), "docs/arquitectura.md") for r in rutas})
+
+
+def siguiente(n=3):
+    docs = _leer(ABIERTAS)["documentos"]
+    for x in listas(cargar())[:n]:
+        print(f"{x['id']} [{x['estado']}] (bloque {x['bloque']}) {x['que']}")
         for i, s in enumerate(x.get("pasos", []), 1): print(f"   {i}. {s}")
-    if not ok: print("Nada listo: todo lo abierto espera algo (mira «Bloqueo» en docs/tareas.md).")
+        if x.get("nota"): print("   Encontrado:", x["nota"])
+        print("   Se comprueba:", x["valida"], "\n   Toca:", ", ".join(x["cambios"]), "\n   Leer antes:", ", ".join(leer_antes(x, docs)))
 
 
 def escribir():
-    t, pasos = cargar()
-    L = ["# Tareas detalladas", "", "Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.", "",
-         f"**{len(t)} tareas** · pendientes {sum(x['estado']=='pendiente' for x in t)} · en curso {sum(x['estado']=='en_curso' for x in t)} · hechas {sum(x['estado']=='hecha' for x in t)}", ""]
-    # N9.487: lo que se hace ahora, en bloques y en orden; lo demás espera detrás
-    ab, bloques = sorted((x for x in t if x['estado'] != 'hecha'), key=lambda x: x['orden']), {}
-    for x in ab:
-        if x.get("bloque"): bloques.setdefault(x["bloque"], []).append(x)
-    ahora = {b: xs for b, xs in sorted(bloques.items(), key=lambda p: int(p[0].split(".")[0])) if int(b.split(".")[0]) <= BLOQUES_AHORA}
-    L += [f"## Ahora: {sum(map(len, ahora.values()))} tareas en {len(ahora)} bloques", "", "Se hacen en este orden. Detrás esperan: "
-          + " · ".join(f"{b} ({len(xs)})" for b, xs in sorted(bloques.items(), key=lambda p: int(p[0].split(".")[0])) if b not in ahora) + ".", ""]
-    for b, xs in ahora.items(): L += [f"**{b}**", ""] + [f"- {x['id']} ({x['estado']}): {x['que']}" for x in xs] + [""]
-    L += ["", "## Orden de trabajo (lo que falta, en el orden en que se hace)", "", "| Nº | Tarea | Qué | Estado | Depende de | Listo | Bloqueo / espera | Para cerrar |", "|---|---|---|---|---|---|---|---|"]
-    L += [f"| {x['orden']} | {x['id']} | {x['que']} | {x['estado']} | {', '.join(x.get('depende', [])) or '—'} | {'**sí**' if x in listas(t)[0] else 'no'} | {x.get('bloqueo', '')} | {'**sí**' if x.get('cierre') else 'después'} |" for x in sorted((y for y in t if y['estado'] != 'hecha'), key=lambda y: y['orden'])]
-    L += ["", "## Pasos de bajo nivel de lo abierto", ""]
-    for x in sorted((y for y in t if y['estado'] != 'hecha' and y.get('pasos')), key=lambda y: y['orden']):
-        L += [f"**{x['id']}** — {x['que']}", ""] + [f"{i}. {s}" for i, s in enumerate(x['pasos'], 1)] + [""]
-    L += ["", "# Todas las tareas, por grupo", ""]
-    grupo = None
-    for x in t:
-        g = x["id"].split(".")[0]
-        if g != grupo:
-            grupo = g; L += ["", f"## {g}", "", "| Tarea | Qué | Dónde | Cómo se comprueba solo | Estado |", "|---|---|---|---|---|"]
-        L.append(f"| {x['id']} | {x['que']} | {', '.join(x['cambios'])} | {x['valida']} | {x['estado']} |")
-    (RAIZ / "docs/tareas.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    return len(t)
+    t = cargar(); ab, listo = abiertas(t), {x["id"] for x in listas(t)}
+    cuenta = {e: sum(x["estado"] == e for x in t) for e in ESTADOS_CERRADOS}
+    bloques = {}
+    for x in ab: bloques.setdefault(x["bloque"], []).append(x)
+    L = ["# Lo que falta por hacer", "", "Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.", "",
+         f"**{len(ab)} abiertas** en {len(bloques)} bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): {cuenta['hecha']} hechas, {cuenta['unida']} unidas a otra y {cuenta['descartada']} descartadas.", ""]
+    for b, xs in bloques.items():
+        L += [f"## {b} ({len(xs)})", ""]
+        for x in xs:
+            espera = x.get("bloqueo") or ("" if x["id"] in listo else "espera a " + ", ".join(d for d in x["depende"]))
+            L += [f"{x['orden']}. **{x['id']}**{' · en curso' if x['estado'] == 'en_curso' else ''}{' · ' + espera if espera else ''} — {x['que']}", f"   - Se comprueba: {x['valida']}"]
+            if x.get("nota"): L.append(f"   - Encontrado: {x['nota']}")
+            L += [f"   - {s}" for s in x.get("pasos", [])]
+        L.append("")
+    (RAIZ / "docs/tareas.md").write_text("\n".join(L).rstrip() + "\n", encoding="utf-8")
+    return len(ab)
 
 
-def mostrar_auditoria(ejecutar=False):
-    t, _ = cargar()
-    sin, rotas, fallan = auditar(t, ejecutar)
-    tol = sin_prueba_tolerada()
-    print(f"Hechas: {sum(x['estado'] == 'hecha' for x in t)} · sin prueba: {len(sin)} (toleradas {len(tol & set(sin))}, nuevas {len(set(sin) - tol)})")
-    for i in sin: print("  sin prueba:", i, "" if i in tol else "← NUEVA")
+def auditar(ejecutar=False):
+    t = cargar(); sin, rotas = sin_prueba(t), pruebas_rotas(t)
+    print(f"Hechas: {sum(x['estado'] == 'hecha' for x in t)} · sin prueba: {len(sin)}")
+    for i in sin: print("  sin prueba:", i)
     for r in rotas: print("  prueba inexistente:", r)
-    for r in fallan: print("  prueba que falla:", r)
-    return 1 if (set(sin) - tol) or rotas or fallan else 0
+    fallan = 0
+    if ejecutar:
+        nodos = sorted({n for x in t if x["estado"] == "hecha" for n in prueba_de(x) if n.partition("::")[0].endswith(".py")})
+        fallan = subprocess.run([sys.executable, "-m", "pytest", "-q", *nodos], cwd=str(RAIZ)).returncode
+    return 1 if rotas or fallan else 0
 
 
 if __name__ == "__main__":
-    if "--auditar" in sys.argv:
-        sys.exit(mostrar_auditoria("--ejecutar" in sys.argv))
-    if "--siguiente" in sys.argv:
-        siguiente(); sys.exit(0)
-    t, pasos = cargar()
-    pr = problemas(t, pasos)
-    print(escribir(), "tareas", pr or "sin problemas")
+    if "--auditar" in sys.argv: sys.exit(auditar("--ejecutar" in sys.argv))
+    if "--siguiente" in sys.argv: siguiente(); sys.exit(0)
+    pr = comprobar()
+    print(escribir(), "tareas abiertas ·", pr or "sin problemas")
     sys.exit(1 if pr else 0)

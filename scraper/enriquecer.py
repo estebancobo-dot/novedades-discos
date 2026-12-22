@@ -487,7 +487,7 @@ def completar_con_deezer(d: dict, ex: "Extras", cfg: dict) -> bool:
 
 
 def aplicar_intervalo_con_clave(nav, cfg: dict) -> float | None:
-    """N9.307: con DISCOGS_TOKEN el límite publicado de Discogs es de 60 peticiones/min (25 sin él; docs/arquitectura.md, tabla de fuentes),
+    """N9.307: con DISCOGS_TOKEN el límite publicado de Discogs es de 60 peticiones/min (25 sin él; docs/fuentes-y-generos.md),
     así que el intervalo baja al de `discogs.intervalo_con_token` (1,1 s ≈ 54/min). Sin token o sin ese ajuste no cambia nada."""
     d = cfg.get("discogs") or {}
     iv = d.get("intervalo_con_token")

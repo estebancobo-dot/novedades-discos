@@ -1,61 +1,59 @@
+"""data/tareas.yaml (abiertas) y data/tareas_cerradas.yaml: cada tarea dice qué, dónde y cómo se comprueba, y nada se cierra sin motivo o sin prueba."""
+import subprocess
+
 from scraper import tareas
 
-
-def test_todas_las_tareas_dicen_como_se_comprueban():
-    t, pasos = tareas.cargar()
-    assert len(t) >= 50
-    assert not tareas.problemas(t, pasos)
+BIEN = {"id": "ZZ.1", "orden": 1, "bloque": "1. X", "que": "x", "cambios": ["scraper/tareas.py"], "valida": "v", "estado": "pendiente"}
 
 
-# Convenio de rutas en `cambios` de las tareas NO hechas (las hechas quedan exentas):
-#   ruta normal  → debe existir en el repo;
-#   nuevo:<ruta> → fichero o carpeta que la tarea va a crear: NO debe existir aún (si existe, quitar el prefijo);
-#   datos:<ruta> → fichero que vive solo en la rama `datos` (no está en main);
-#   o bien la `nota` de la tarea dice «ruta antigua <ruta>: pendiente de actualizar» (ruta borrada sin equivalente claro).
-def _rutas_rotas():
-    import pathlib
-    raiz = pathlib.Path(__file__).resolve().parent.parent
-    t, _ = tareas.cargar()
+def test_la_lista_del_repositorio_no_tiene_problemas():
+    assert tareas.comprobar() == []
+
+
+def test_problemas_detecta_tareas_mal_escritas():
+    assert tareas.problemas([BIEN]) == []
+    for cambio, texto in (({"valida": ""}, "sin forma de comprobarla"), ({"cambios": []}, "sin ficheros"), ({"bloque": ""}, "sin bloque"), ({"estado": "rara"}, "estado raro"),
+                          ({"orden": 2}, "orden"), ({"depende": ["NO"]}, "que no existe")):
+        assert any(texto in p for p in tareas.problemas([{**BIEN, **cambio}])), cambio
+    assert any("repetida" in p for p in tareas.problemas([BIEN, BIEN]))
+    segunda = {**BIEN, "id": "ZZ.2", "orden": 2}
+    assert any("antes en el orden" in p for p in tareas.problemas([{**BIEN, "depende": ["ZZ.2"]}, segunda]))
+
+
+def test_cerrar_exige_motivo_o_prueba():
+    def p(x, maximo=None): return " ".join(tareas.problemas([BIEN, {"id": "ZZ.9", "que": "y", **x}], maximo))
+    assert "hecha sin `prueba:`" in p({"estado": "hecha"})
+    assert p({"estado": "hecha", "prueba": "tests/test_tareas.py::test_cerrar_exige_motivo_o_prueba"}) == ""
+    assert "no existe" in p({"estado": "hecha", "prueba": "tests/no_existe.py"})
+    assert "no existe" in p({"estado": "hecha", "prueba": "tests/test_tareas.py::test_inventada"})
+    assert "el máximo es 0" in p({"estado": "hecha", "sin_prueba": "antigua"}, 0)
+    assert "descartada sin motivo" in p({"estado": "descartada"})
+    assert "que no existe o no se hace" in p({"estado": "unida", "une_con": "NO"}) and p({"estado": "unida", "une_con": "ZZ.1"}) == ""
+
+
+def test_lo_siguiente_salta_lo_que_espera_y_dice_que_leer():
+    t = [{**BIEN, "bloqueo": "decisión"}, {**BIEN, "id": "ZZ.2", "orden": 2}, {**BIEN, "id": "ZZ.3", "orden": 3, "depende": ["ZZ.2"]}]
+    assert [x["id"] for x in tareas.listas(t)] == ["ZZ.2"]
+    assert tareas.leer_antes({"cambios": ["site/js/01-base.js", "nuevo:tests/e2e/x.cjs", "scraper/recoger.py"]},
+                             {"site/": "docs/web.md", "tests/e2e/": "docs/web.md", "scraper/": "docs/fuentes-y-generos.md"}) == ["docs/fuentes-y-generos.md", "docs/web.md"]
+
+
+# En `cambios`: ruta normal = existe; «nuevo:<ruta>» = la va a crear la tarea; «datos:<ruta>» = vive solo en la rama `datos`.
+def test_las_tareas_abiertas_citan_rutas_que_existen():
+    en_git = subprocess.run(["git", "ls-files"], cwd=str(tareas.RAIZ), capture_output=True, text=True, check=True).stdout.splitlines()
     rotas = []
-    for x in t:
-        if x.get("estado") == "hecha":
-            continue
-        nota = x.get("nota") or ""
-        for c in x.get("cambios") or []:
-            existe = (raiz / c.split(":", 1)[1] if c.startswith(("nuevo:", "datos:")) else raiz / c).exists()
-            if c.startswith("nuevo:"):
-                ruta = c.split(":", 1)[1].rstrip("/")
-                existe = any(f == ruta or f.startswith(ruta + "/") for f in _versionados())   # un fichero generado e ignorado por git no cuenta
-                if existe:
-                    rotas.append((x["id"], c, "ya existe: quitar «nuevo:»"))
-            elif c.startswith("datos:"):
-                continue
-            elif not existe and f"ruta antigua {c}: pendiente de actualizar" not in nota:
-                rotas.append((x["id"], c, "no existe"))
-    return rotas
+    for x in tareas.abiertas(tareas.cargar()):
+        for c in x["cambios"]:
+            clase, _, ruta = c.rpartition(":")
+            esta = (tareas.RAIZ / ruta).exists() if clase == "" else any(f == ruta.rstrip("/") or f.startswith(ruta.rstrip("/") + "/") for f in en_git)
+            if (clase == "" and not esta) or (clase == "nuevo" and esta): rotas.append((x["id"], c))
+    assert not rotas
 
 
-def _versionados():
-    import pathlib, subprocess
-    return subprocess.run(["git", "ls-files"], cwd=str(pathlib.Path(__file__).resolve().parents[1]), capture_output=True, text=True, check=True).stdout.splitlines()
-
-
-def test_tareas_no_hechas_citan_rutas_que_existen():
-    assert not _rutas_rotas()
-
-
-# N9.318: una tarea hecha exige una prueba (`prueba:`); las anteriores al campo están en una lista explícita
-def test_tarea_hecha_sin_prueba_falla_salvo_las_toleradas(monkeypatch):
-    t, pasos = tareas.cargar()
-    assert not tareas.problemas(t, pasos)                               # hoy: todas las hechas sin prueba están en la lista
-    nueva = {"id": "ZZ.1", "orden": 0, "paso": t[0]["paso"], "que": "x", "cambios": ["scraper/tareas.py"], "valida": "v", "estado": "hecha"}
-    assert any("ZZ.1" in m and "prueba" in m for m in tareas.problemas(t + [nueva], pasos))
-    nueva["prueba"] = "tests/test_tareas.py::test_tarea_hecha_sin_prueba_falla_salvo_las_toleradas"
-    assert not any("ZZ.1" in m for m in tareas.problemas(t + [nueva], pasos))
-    nueva["prueba"] = "tests/no_existe.py"
-    assert any("no_existe" in m for m in tareas.problemas(t + [nueva], pasos))
-
-
-def test_auditar_lista_las_hechas_sin_prueba(capsys):
-    assert tareas.mostrar_auditoria() == 0
-    assert "sin prueba:" in capsys.readouterr().out
+def test_escribir_ensena_lo_abierto_en_orden(tmp_path, monkeypatch):
+    (tmp_path / "docs").mkdir()
+    monkeypatch.setattr(tareas, "RAIZ", tmp_path)
+    monkeypatch.setattr(tareas, "cargar", lambda: [{**BIEN, "id": "ZZ.2", "orden": 2, "depende": ["ZZ.1"]}, BIEN, {"id": "ZZ.0", "estado": "hecha", "que": "vieja", "prueba": "t"}])
+    assert tareas.escribir() == 2
+    doc = (tmp_path / "docs/tareas.md").read_text(encoding="utf-8")
+    assert doc.index("**ZZ.1**") < doc.index("**ZZ.2** · espera a ZZ.1") and "1 hechas" in doc and "vieja" not in doc

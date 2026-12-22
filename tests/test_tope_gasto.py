@@ -39,7 +39,7 @@ def test_runners_estandar():
 
 def test_la_regla_esta_escrita():
     s = (RAIZ / "docs/arquitectura.md").read_text(encoding="utf-8")
-    assert "## N9.106-A11" in s and "tests/test_tope_gasto.py" in s
+    assert "Tope de gasto cero" in s and "tests/test_tope_gasto.py" in s
 
 
 def test_el_detector_detecta():

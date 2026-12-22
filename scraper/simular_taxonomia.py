@@ -1,7 +1,7 @@
 """Simula una taxonomía propuesta con los discos reales:  python -m scraper.simular_taxonomia
 
 Lee data/taxonomia_propuesta.yaml (familias → grupos → subgéneros con los ids actuales que absorbe en «antes» y
-etiquetas de las fuentes en «etiquetas») y data/discos.json, y escribe docs/taxonomia-propuesta.md: cuántos discos
+etiquetas de las fuentes en «etiquetas») y data/discos.json, y escribe data/simulacion_taxonomia.md: cuántos discos
 caerían en cada familia y subgénero, cuántos subgéneros quedan con menos de `principios.min_discos_anio` discos,
 qué familia pasa de `principios.max_pct_familia` y cuántos discos se quedan sin subgénero, comparado con la
 taxonomía actual. Es una estimación: los números de verdad salen al clasificar con la lista nueva (scraper.clasificar),
@@ -19,7 +19,7 @@ from .config import ruta
 from .util import normalizar
 
 RUTA_PROPUESTA = "data/taxonomia_propuesta.yaml"
-RUTA_INFORME = "docs/taxonomia-propuesta.md"
+RUTA_INFORME = "data/simulacion_taxonomia.md"
 
 
 def _subgeneros_actuales(tax: dict) -> dict:

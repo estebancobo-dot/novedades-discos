@@ -11,7 +11,7 @@ lanza a mano, y la web se publica en GitHub Pages.
 - **Informe:** [`docs/informe.md`](docs/informe.md), con cifras, comparación con el mercado y etiquetas pendientes.
 - **Fuentes:** [`docs/fuentes-y-generos.md`](docs/fuentes-y-generos.md), con qué webs se leen, cómo y cuáles se descartaron.
 - **Arquitectura:** [`docs/arquitectura.md`](docs/arquitectura.md): persistencia, tolerancia a fallos, pruebas y qué está validado.
-- **Plan:** [`docs/progreso.md`](docs/progreso.md) (tareas con entradas, salida, validación y estado) · [`docs/requisitos.md`](docs/requisitos.md) (cada petición y su estado) · [`docs/arquitectura.md`](docs/arquitectura.md) (alternativas y decisiones por capa).
+- **Qué falta:** [`docs/tareas.md`](docs/tareas.md), en orden · [`docs/progreso.md`](docs/progreso.md), dónde estamos · [`docs/web.md`](docs/web.md), cómo funciona la web.
 
 ## Todo se configura sin tocar código
 
