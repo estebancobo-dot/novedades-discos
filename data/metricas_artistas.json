@@ -1,0 +1,127 @@
+{
+ "ejecuciones": [
+  {
+   "inicio": "2026-12-22T01:14:07+00:00",
+   "trabajos": {
+    "fama_deezer": {
+     "segundos": 70.31,
+     "peticiones": 281,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 279011,
+     "por_web": {
+      "api.deezer.com": {
+       "bytes": 279011,
+       "ms": 69515,
+       "red": 281,
+       "hallados": 281
+      }
+     },
+     "ms_por_peticion": 247,
+     "ms_p90": 271,
+     "5xx": 0
+    },
+    "popularidad": {
+     "segundos": 77.79,
+     "peticiones": 140,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 318662,
+     "por_web": {
+      "api.listenbrainz.org": {
+       "red": 62
+      },
+      "labs.api.listenbrainz.org": {
+       "bytes": 318662,
+       "ms": 77115,
+       "red": 78,
+       "hallados": 78
+      }
+     },
+     "ms_por_peticion": 551,
+     "ms_p90": 1046,
+     "5xx": 0
+    },
+    "fama_listenbrainz": {
+     "segundos": 7.09,
+     "peticiones": 14,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 49681,
+     "por_web": {
+      "api.listenbrainz.org": {
+       "red": 7
+      },
+      "labs.api.listenbrainz.org": {
+       "bytes": 49681,
+       "ms": 7189,
+       "red": 7,
+       "hallados": 7
+      }
+     },
+     "ms_por_peticion": 514,
+     "ms_p90": 1055,
+     "5xx": 0
+    },
+    "resolver_nombres": {
+     "segundos": 1809.18,
+     "peticiones": 310,
+     "cache": 0,
+     "errores": 1,
+     "bytes": 87150,
+     "por_web": {
+      "musicbrainz.org": {
+       "5xx": 14,
+       "bytes": 87150,
+       "ms": 1755336,
+       "red": 310,
+       "errores": 1,
+       "hallados": 107
+      }
+     },
+     "ms_por_peticion": 5662,
+     "ms_p90": 51399,
+     "5xx": 14
+    },
+    "parecidos": {
+     "segundos": 3206.5,
+     "peticiones": 3115,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 14925439,
+     "por_web": {
+      "labs.api.listenbrainz.org": {
+       "5xx": 1,
+       "bytes": 14925439,
+       "ms": 3197936,
+       "red": 3115,
+       "hallados": 3103
+      }
+     },
+     "ms_por_peticion": 1027,
+     "ms_p90": 1053,
+     "5xx": 1
+    },
+    "fichas_y_discografias": {
+     "segundos": 4076.68,
+     "peticiones": 1048,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 5551594,
+     "por_web": {
+      "musicbrainz.org": {
+       "5xx": 5,
+       "bytes": 5551594,
+       "ms": 3913028,
+       "red": 1048,
+       "hallados": 512
+      }
+     },
+     "ms_por_peticion": 3734,
+     "ms_p90": 24484,
+     "5xx": 5
+    }
+   }
+  }
+ ]
+}
