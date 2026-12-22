@@ -1,39 +1,44 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-22 04:43 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-22T04:42:49+00:00.
+Escrito solo el 2026-12-22 19:51 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-22T12:16:50+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 313 de 349 en verde (**90 %**) · 🟡 aviso 13 · 🔴 fallo 10 · ⚫ sin comprobar 13
-- **Tus peticiones del chat**: 143 de 189 cumplidas (**76 %**); 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 4/5 · W6 5/5 · W7 8/9 · W8 16/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 14/14
+- **Requisitos**: 317 de 365 en verde (**87 %**) · 🟡 aviso 11 · 🔴 fallo 9 · ⚫ sin comprobar 28
+- **Tus peticiones del chat**: 172 de 220 cumplidas (**78 %**); 48 pendientes, 0 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Fases de la web**: W1 20/20 · W2 19/20 · W3 3/3 · W4 2/2 · W5 4/5 · W6 5/5 · W7 8/9 · W8 17/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 14/22
 
 ## En marcha
 
-- Nada. Último proceso de datos terminado el 2026-12-22 04:43 UTC. El siguiente, solo: el sábado (y cada día de madrugada se retoma lo que quede a medias).
+- Nada. Último proceso de datos terminado el 2026-12-22 04:43 UTC. El siguiente se lanza a mano (cada día se retoma solo lo que quede a medias).
 
 ## Qué falta para terminar
 
-Un paso está hecho cuando todos sus requisitos están en verde. Los días son estimación.
+**67 tareas abiertas** (la lista entera, por orden, en `docs/tareas.md`). «A medias» = hecha en parte, o hecha y a la espera de verla en una carga o en la web.
 
-| Paso | Qué | Estado | Requisitos que faltan | Días |
-|---|---|---|---|---:|
-| K1 | Géneros pensados para discos: reclasificar y publicar (con el móvil Android y los conocidos primero) | 🟢 hecho | — | 0.5 |
-| K2 | Discos famosos al 95 % y los que dijiste que faltaban (Caitlyn Smith, Zeitgeist) | 🔴 falta | R44 | 1 |
-| K3 | Críticas de los discos conocidos (Dandelion…) y reseñas en todos los meses | 🔴 falta | R26 | 0.5 |
-| K4 | Comprobación automática de las preguntas ya contestadas (Tidal, repositorios, fuentes de la agenda, plan, sin jerga) | 🔴 falta | R34 | 0.5 |
-| K5 | Confianza por fuente en cada disco | 🟢 hecho | — | 0.5 |
-| K6 | 5 fuentes especializadas por familia (faltan en punk, indie, cantautores y synth) (continuo) | 🟢 hecho | — | 1 |
-| K7 | Cargar 2025 entero (hace funcionar «tal día como hoy») (opcional) | 🟢 hecho | — | 1 |
-| N1 | Separar la carga de datos del desarrollo de la web (rama de datos propia y publicación independiente) — se hace en cuanto acabe la carga de 2025 | 🔴 falta | N1 | 1 |
-| N2 | Revisar tus mensajes uno a uno contra lo que hace la web (empezando por 85, 109, 122, 123), con capturas | 🔴 falta | N2 | 1 |
-| N3 | Medir la velocidad de listados y navegación; copiar las portadas que faltan | 🔴 falta | N3 | 1 |
-| N4 | Discografía con tipo y orden, puesto del año en la ficha y puesto en las listas anuales | 🔴 falta | N4 | 1.5 |
-| N5 | Página de géneros y «Under the radar» | 🔴 falta | N5 | 1 |
-| N6 | «Elige tu servicio» de escucha | 🔴 falta | N6 | 0.5 |
-| N7 | Proceso sano: pruebas estables y nada se sube roto; cada mensaje genera sus tareas | 🔴 falta | N7 | 0.5 |
+| Bloque | Sin empezar | A medias |
+|---|---:|---:|
+| 1. Fotos y rapidez en todas las pantallas | 1 | 5 |
+| 2. Pantallas y uso frente a las mejores webs de música | 1 | 1 |
+| 4. Que una carga no pierda datos ni publique algo peor | 0 | 6 |
+| 5. Discos y géneros correctos y completos | 1 | 8 |
+| 6. Lo que pediste: sellos, búsqueda y ponerse al día sin cargas enormes | 2 | 0 |
+| 7. Que el estado y las pruebas digan la verdad | 0 | 4 |
+| 8. Calidad de los datos, después | 9 | 10 |
+| 9. Orden interno, lo último | 12 | 3 |
+| 10. Esperan una decisión tuya | 4 | 0 |
 
-**Quedan unos 8.5 días de trabajo** para lo necesario, más 0 de lo opcional o continuo.
+## Qué está mal ahora mismo
+
+- 🔴 R5: Descartar reediciones / remasters — **sin tarea que lo arregle**
+- 🔴 R19: Respetar robots.txt — **sin tarea que lo arregle**
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — **sin tarea que lo arregle**
+- 🔴 C1: Página propia que se puede compartir (hoy es una ventana con #id) — **sin tarea que lo arregle**
+- 🔴 D4: Seguir al artista → sus novedades arriba en la portada — **sin tarea que lo arregle**
+- 🔴 J6: Discografía del artista — **sin tarea que lo arregle**
+- 🔴 U10: Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente — **sin tarea que lo arregle**
+- 🔴 P9: Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo (data/peticiones.yaml) — **sin tarea que lo arregle**
+- 🔴 P15: Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía — **sin tarea que lo arregle**
 
 ## Fuentes de artistas
 
@@ -54,17 +59,16 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q016 (mensaje 1): Plan corto antes de programar y un commit por fase — falta R34
 - Q027 (mensaje 13): Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14) — falta R46
 - Q031 (mensaje 16): Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57) — falta P6
-- Q034 (mensaje 25): Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) — falta P9, R37
+- Q034 (mensaje 25): Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) — falta P9
 - Q038 (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) — falta P4
-- Q041 (mensaje 42): Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? — falta R37
-- Q042 (mensaje 43): Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar — falta R37, R38, R39
+- Q042 (mensaje 43): Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar — falta R38
 - Q043 (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? — falta P9, P4
 - Q044 (mensaje 48): Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado — falta P9
-- Q045 (mensaje 49): Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible — falta P9, R37
+- Q045 (mensaje 49): Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible — falta P9
 - Q046 (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) — falta P4
 - Q051 (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden — falta R44
 - Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta P4
-- Q053 (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada — falta P4, R37
+- Q053 (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada — falta P4
 - Q056 (mensaje 73): Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos en la web — falta U10
 - Q061 (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82) — falta R44
 - Q068 (mensaje 85): Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados — falta R47
@@ -93,3 +97,6 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q120 (mensaje 211): Prueba de Tidal con datos reales: el disco salía como inexistente — falta P9
 - Q121 (mensaje 218): Analizar todos los registros de las capturas de datos de las cargas largas: había muchos errores en el último día — falta P9
 - Q122 (mensaje 221): Resultado de la prueba de Tidal en el móvil: funcionan todos menos 4 y 5 (búsquedas web de tidal.com); usar los que funcionan — falta P9
+- Q214 (mensaje 467): Saber si están todas las tareas, su orden y cómo hacerlas, y si se ha repasado también la auditoría anterior de código, documentos y tareas — falta P9
+- Q219 (mensaje 478): Que las funciones, el uso y la comodidad de nuestras pantallas frente a las mejores webs tengan su propio bloque de tareas — falta P9
+- Q220 (mensaje 479): No trabajar en más años que los del catálogo: no lo ha pedido — falta P9
