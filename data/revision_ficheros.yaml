@@ -69,6 +69,10 @@ bloques:
     scraper/theaudiodb_artistas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Regla de decisión medida una vez, SIN CONECTAR: archivar la medida y quitar el código", tareas: [N9.547]}
     scraper/wikidata_artistas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "API y SPARQL oficiales. Conectada solo la parte de los títulos de Wikipedia; la que rellena país, inicio y fin está SIN CONECTAR", tareas: [N9.547]}
   "7. Portadas":
+    scripts/repositorio_portadas/README.md: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Plantilla de cada repositorio de portadas; GitHub no la trae hecha", tareas: [N9.503]}
+    scripts/repositorio_portadas/config.json: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Plantilla de cada repositorio de portadas; GitHub no la trae hecha", tareas: [N9.503]}
+    scripts/repositorio_portadas/.github/workflows/copiar.yml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Plantilla de cada repositorio de portadas; GitHub no la trae hecha", tareas: [N9.503]}
+    scraper/portadas_anio.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Ningún servicio gratuito sin cuenta guarda y sirve las portadas; Pillow hace la compresión", tareas: [N9.503]}
     scraper/portadas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Pillow ya hace la imagen (se queda). wsrv.nl (sin límites publicados) y Cloudflare Images (tope 5.000 al mes, pide cuenta): descartados. Lo propio que sobra: tres sistemas de copia (caa, ext y propia) para lo mismo", tareas: [N9.486, N9.502, N9.503]}
     scraper/portadas_diarias.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Solo decide si hace falta lanzar la copia diaria; no hay producto que sustituya 40 líneas", tareas: [N9.481]}
     scraper/web/portadas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Sin alternativa ya hecha: traduce direcciones a nuestras copias. Con un solo sistema de copia sobran las ramas de caa y ext y la dirección abreviada", tareas: [N9.503]}
