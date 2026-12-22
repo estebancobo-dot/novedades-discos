@@ -6968,9 +6968,126 @@
    "cache_nuevos": 1
   },
   "busqueda_inversa": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-22T00:59:35+00:00",
-   "estimado_seg": 225
+   "estimado_seg": 225,
+   "fin": "2026-12-22T01:06:04+00:00",
+   "segundos": 387,
+   "desviacion_pct": 72.0,
+   "servicios": {
+    "savingcountrymusic.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4438,
+     "bytes": 490,
+     "hallados": 2
+    },
+    "americana-uk.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 6044,
+     "bytes": 1162,
+     "hallados": 2
+    },
+    "twangville.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 3877,
+     "bytes": 4,
+     "hallados": 2
+    },
+    "americanahighways.org": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 5726,
+     "bytes": 186,
+     "hallados": 2
+    },
+    "bluesblastmagazine.com": {
+     "red": 102,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 204659,
+     "bytes": 19449,
+     "hallados": 102
+    },
+    "thequietus.com": {
+     "red": 105,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 368201,
+     "bytes": 37928,
+     "hallados": 105
+    },
+    "side-line.com": {
+     "red": 7,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 15467,
+     "bytes": 2891,
+     "hallados": 7
+    },
+    "regenmag.com": {
+     "red": 20,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 40517,
+     "bytes": 9244,
+     "hallados": 20
+    },
+    "klofmag.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 5793,
+     "bytes": 372,
+     "hallados": 2
+    },
+    "louderthanwar.com": {
+     "red": 37,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 374129,
+     "bytes": 15216,
+     "hallados": 37
+    },
+    "psychedelicbabymag.com": {
+     "red": 19,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 381423,
+     "bytes": 8082,
+     "hallados": 19
+    }
+   },
+   "peticiones": 300,
+   "cache_nuevos": 1
   }
  },
  "ejecucion": {
@@ -13133,13 +13250,14 @@
    "no_hallados": 3
   },
   "klofmag.com": {
-   "red": 39,
+   "red": 41,
    "cache": 18,
    "304": 39,
    "404_cache": 0,
    "errores": 0,
-   "ms": 18046,
-   "bytes": 0
+   "ms": 23839,
+   "bytes": 372,
+   "hallados": 2
   },
   "punktastic.com": {
    "red": 12,
@@ -13152,14 +13270,14 @@
    "hallados": 12
   },
   "louderthanwar.com": {
-   "red": 93,
+   "red": 130,
    "cache": 53,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 3757465,
-   "bytes": 21418665,
-   "hallados": 93
+   "ms": 4131594,
+   "bytes": 21433881,
+   "hallados": 130
   },
   "folking.com": {
    "red": 129,
@@ -13192,14 +13310,14 @@
    "hallados": 15
   },
   "bluesblastmagazine.com": {
-   "red": 19,
+   "red": 121,
    "cache": 17,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 11819,
-   "bytes": 1946700,
-   "hallados": 19
+   "ms": 216478,
+   "bytes": 1966149,
+   "hallados": 121
   },
   "bluesrockreview.com": {
    "red": 25,
@@ -13222,21 +13340,24 @@
    "hallados": 2
   },
   "savingcountrymusic.com": {
-   "red": 0,
+   "red": 2,
    "cache": 4,
    "304": 0,
    "404_cache": 0,
-   "errores": 0
+   "errores": 0,
+   "ms": 4438,
+   "bytes": 490,
+   "hallados": 2
   },
   "twangville.com": {
-   "red": 18,
+   "red": 20,
    "cache": 18,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 19936,
-   "bytes": 1418736,
-   "hallados": 18
+   "ms": 23813,
+   "bytes": 1418740,
+   "hallados": 20
   },
   "glidemagazine.com": {
    "red": 5,
@@ -13416,6 +13537,66 @@
    "ms": 9143,
    "bytes": 3422256,
    "hallados": 6
+  },
+  "americana-uk.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 6044,
+   "bytes": 1162,
+   "hallados": 2
+  },
+  "americanahighways.org": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 5726,
+   "bytes": 186,
+   "hallados": 2
+  },
+  "thequietus.com": {
+   "red": 105,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 368201,
+   "bytes": 37928,
+   "hallados": 105
+  },
+  "side-line.com": {
+   "red": 7,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 15467,
+   "bytes": 2891,
+   "hallados": 7
+  },
+  "regenmag.com": {
+   "red": 20,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 40517,
+   "bytes": 9244,
+   "hallados": 20
+  },
+  "psychedelicbabymag.com": {
+   "red": 19,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 381423,
+   "bytes": 8082,
+   "hallados": 19
   }
  },
  "parada": "2026-12-21T20:43:03+00:00",
