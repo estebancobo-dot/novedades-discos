@@ -7691,6 +7691,11 @@
    },
    "peticiones": 144,
    "cache_nuevos": 1
+  },
+  "validar": {
+   "estado": "en_curso",
+   "inicio": "2026-12-22T04:42:27+00:00",
+   "estimado_seg": 12
   }
  },
  "ejecucion": {
