@@ -21,6 +21,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from .ficheros import escribir
 from .config import cargar_config, ruta
 from .punto_control import registrar_guardado
 
@@ -148,10 +149,8 @@ def guardar_sin(ruta_sin: str, sin: dict) -> None:
 
 def guardar_atomico(destino: str, datos: bytes) -> None:
     """Escribe en un fichero temporal y lo renombra: una muerte a mitad no deja una imagen truncada."""
-    tmp = destino + ".tmp"
-    with open(tmp, "wb") as f:
+    with escribir(destino, "wb") as f:
         f.write(datos)
-    os.replace(tmp, destino)
 
 
 def copiar_ext(discos, cfg, hoy) -> int:

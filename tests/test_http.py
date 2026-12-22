@@ -360,3 +360,21 @@ def test_sin_saber_que_permite_robots_no_se_lee(nav, respuestas, lee):
     else:
         with pytest.raises((Bloqueado, Prohibido)):
             nav.get("https://web.example/a")
+
+
+def test_las_respuestas_de_musicbrainz_no_se_guardan_dos_veces(nav, tmp_path):
+    """N9.81-B-R11: lo que sirve de cada respuesta ya va a la caché de MusicBrainz; la página entera se guardaba otra vez."""
+    from scraper.musicbrainz import MusicBrainz
+
+    class R:
+        status_code, url, encoding, headers = 200, "https://musicbrainz.org/ws/2/x", "utf-8", {}
+        text = '{"release-groups": []}'
+        content = text.encode()
+
+    nav.sesion = SesionFalsa([R(), R()])
+    guardadas = []
+    nav._guardar_registro = lambda url, reg: guardadas.append(url)
+    mb = MusicBrainz(nav, str(tmp_path / "mb.json"))
+    assert mb._json("release-group?query=x") == {"release-groups": []} and guardadas == []
+    nav.get("https://revista.example/x")
+    assert guardadas == ["https://revista.example/x"]

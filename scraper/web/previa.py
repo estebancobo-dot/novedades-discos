@@ -7,6 +7,7 @@ import hashlib
 import os
 import re
 from xml.sax.saxutils import escape
+from ..ficheros import escribir
 from ..config import cargar_config
 from . import comun
 from .comun import marcar_modo
@@ -54,7 +55,7 @@ def _versionar_shell(base: str) -> None:
     nuevo = re.sub(r'(?P<ini><script src=")(?P<ruta>js/[\w.-]+\.js)(?:\?v=[0-9a-f]+)?(?P<fin>")', con_hash, html)
     nuevo = re.sub(r'(?P<ini><link rel="stylesheet" href=")(?P<ruta>styles\.css)(?:\?v=[0-9a-f]+)?(?P<fin>")', con_hash, nuevo)
     if nuevo != html:
-        with open(p, "w", encoding="utf-8") as f:
+        with escribir(p) as f:
             f.write(nuevo)
 
 
@@ -124,7 +125,7 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
     nuevo = re.sub(r"<!-- previa:inicio -->.*?<!-- previa:fin -->",
                    lambda m: f"<!-- previa:inicio -->{previa}<!-- previa:fin -->", html, flags=re.S)
     if nuevo != html:
-        with open(p, "w", encoding="utf-8") as f:
+        with escribir(p) as f:
             f.write(nuevo)
 
 
@@ -154,5 +155,5 @@ def _precargar_portadas(base: str, discos: list[dict], hoy: str, n: int = 2) -> 
     nuevo = re.sub(r"<!-- precarga:inicio -->.*?<!-- precarga:fin -->",
                    lambda m: f"<!-- precarga:inicio -->{enlaces}<!-- precarga:fin -->", html, flags=re.S)
     if nuevo != html:
-        with open(p, "w", encoding="utf-8") as f:
+        with escribir(p) as f:
             f.write(nuevo)

@@ -8,6 +8,7 @@ import shutil
 import unicodedata
 import re
 
+from ..ficheros import escribir
 from ..config import ruta
 
 URL_WEB = os.environ.get("URL_WEB", "")
@@ -85,7 +86,7 @@ def marcar_modo(base: str, modo: str, **extra) -> None:
     """site/data/generado.json: qué se generó la última vez («completa» o «previa»). La validación en vivo lo lee para comprobar solo lo que ese
     modo genera (la previa no escribe las páginas de disco: no tiene sentido decir que «faltan»)."""
     os.makedirs(os.path.join(base, "data"), exist_ok=True)
-    with open(os.path.join(base, "data/generado.json"), "w", encoding="utf-8") as f:
+    with escribir(os.path.join(base, "data/generado.json")) as f:
         json.dump({"modo": modo, **extra}, f, ensure_ascii=False)
 
 

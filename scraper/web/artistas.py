@@ -5,6 +5,7 @@ import json
 import os
 from urllib.parse import quote
 from xml.sax.saxutils import escape
+from ..ficheros import escribir
 from . import comun
 from .comun import CAMPOS_ARTISTA_OPCIONALES, _carpeta_nueva, clave_archivo
 from .fama import artista_deezer_de
@@ -80,12 +81,12 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
                 if kk and kk != k and all(y["k"] != kk for y in par):
                     dz = max((a["dz"] for a in grupos[kk]["artistas"].values() if a.get("dz")), key=lambda z: z.get("fans") or 0, default=None)
                     par.append({"k": kk, "n": grupos[kk]["nombre"], **({"dz": dz["id"]} if dz else {})})          # N9.556: con su foto, como AOTY
-        with open(os.path.join(carpeta, f"{k}.json"), "w", encoding="utf-8") as f:
+        with escribir(os.path.join(carpeta, f"{k}.json")) as f:
             json.dump({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"parecidos": par[:6]} if par else {}),
                        **({"d": sorted(por_clave[k], key=lambda x: (x["fecha"], x["id"]), reverse=True)} if k in por_clave else {})},
                       f, ensure_ascii=False, separators=(",", ":"))
     # Índice de artistas (site/data/artistas/indice.json): clave, nombre y número de discos de Cara A; lo usan el buscador y las páginas de artista
-    with open(os.path.join(carpeta, "indice.json"), "w", encoding="utf-8") as f:
+    with escribir(os.path.join(carpeta, "indice.json")) as f:
         json.dump([{"k": k, "n": g["nombre"], "d": len(por_clave.get(k) or []) or len({i for a in g["artistas"].values() for i in a["discos"]})}
                    for k, g in sorted(grupos.items())], f, ensure_ascii=False, separators=(",", ":"))
     if indice is not None:
@@ -125,7 +126,7 @@ def _paginas_artista_html(base: str, grupos: dict, por_clave: dict, maximo_lista
                   f'<script>var p=new URLSearchParams(location.search);p.set("artista",{json.dumps(nombre, ensure_ascii=False).replace("<", chr(92) + "u003c")});location.replace("../?"+p)</script>'
                   f'</head><body><h1>{escape(nombre)}</h1><p>{escape(desc)}</p><ul>{lista}</ul>'
                   f'<p><a href="{destino}">{escape(nombre)} · Cara A</a></p></body></html>')
-        with open(os.path.join(carpeta, f"{k}.html"), "w", encoding="utf-8") as f:
+        with escribir(os.path.join(carpeta, f"{k}.html")) as f:
             f.write(html_a)
         claves.append(k)
         n += 1

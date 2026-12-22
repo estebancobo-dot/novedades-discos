@@ -18,7 +18,7 @@ class Nav:
     def __init__(self, fn):
         self.fn, self.pedidas = fn, []
 
-    def get(self, url, usar_cache=True, acepta=None):
+    def get(self, url, usar_cache=True, acepta=None, guardar=True):
         self.pedidas.append(url)
         v = self.fn(url)
         if isinstance(v, Exception):

@@ -6,6 +6,7 @@ import json
 import heapq
 import os
 from xml.sax.saxutils import escape
+from ..ficheros import escribir
 from . import comun
 from .artistas import _CLAVES_ARTISTAS
 from .comun import _absoluta, _carpeta_nueva, _norm_artista, clave_archivo
@@ -43,7 +44,7 @@ def _fichas_por_disco(base: str, salida: list[dict], indice: list[dict], fichas:
             x["p"] = [reg[k] for k in par]
         if mismos:
             x["m"] = [reg[salida[j]["id"]] for j in mismos]
-        with open(os.path.join(carpeta, f'{d["id"]}.json'), "w", encoding="utf-8") as f:
+        with escribir(os.path.join(carpeta, f'{d["id"]}.json')) as f:
             json.dump(x, f, ensure_ascii=False, separators=(",", ":"))
     return len(salida) if solo_ids is None else sum(1 for d in salida if d["id"] in solo_ids)
 
@@ -82,7 +83,7 @@ def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
                   f'<script>location.replace("../" + location.search + "#disco={d["id"]}")</script>'
                   f'</head><body><h1>{escape(d["titulo"])}</h1>{cuerpo}'
                   f'<p><a href="{destino}">{escape(nombre)} · Cara A</a></p></body></html>')
-        with open(os.path.join(carpeta, f"{d['id']}.html"), "w", encoding="utf-8") as f:
+        with escribir(os.path.join(carpeta, f"{d['id']}.html")) as f:
             f.write(html_d)
     escribir_sitemap(base, _CLAVES_ARTISTAS, [d["id"] for d in discos])
     return len(discos)

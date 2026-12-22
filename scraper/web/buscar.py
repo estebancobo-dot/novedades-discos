@@ -11,6 +11,7 @@ import os
 import re
 import unicodedata
 
+from ..ficheros import escribir
 from .comun import _carpeta_nueva
 
 ESPACIOS = (",", ":")
@@ -40,7 +41,7 @@ def ficheros_buscar(base: str, indice: list[dict], cfg: dict | None = None) -> d
     carpeta = _carpeta_nueva(base, "data/buscar")
     sin = sorted(c for c, ds in trozos.items() if len(ds) > maximo)
     for c, ds in trozos.items():
-        with open(os.path.join(carpeta, f"{c}.json"), "w", encoding="utf-8") as f:
+        with escribir(os.path.join(carpeta, f"{c}.json")) as f:
             json.dump(ds, f, ensure_ascii=False, separators=ESPACIOS)
     return {"letras": letras, "sin": sin}
 
@@ -82,7 +83,7 @@ def ficheros_nombres(base: str, discos: list[dict], senales: dict, famas: dict, 
         if claves({"artista": "", "titulo": t}, letras):          # sin una palabra que tenga fichero no se podría llegar al disco
             titulos[t] = max(titulos.get(t, 0), famas.get(d["id"]) or 0)
     for nombre, x in (("nombres", datos), ("titulos", sorted(titulos, key=lambda t: (-titulos[t], t)))):
-        with open(os.path.join(base, f"data/{nombre}.json"), "w", encoding="utf-8") as f:
+        with escribir(os.path.join(base, f"data/{nombre}.json")) as f:
             json.dump(x, f, ensure_ascii=False, separators=ESPACIOS)
 
 
@@ -103,6 +104,6 @@ def ficheros_canciones(base: str, discos: list[dict], letras: int = 3, maximo: i
             trozos.setdefault(c, []).append(x)
     carpeta = _carpeta_nueva(base, "data/canciones")
     for c, xs in trozos.items():
-        with open(os.path.join(carpeta, f"{c}.json"), "w", encoding="utf-8") as f:
+        with escribir(os.path.join(carpeta, f"{c}.json")) as f:
             json.dump([list(x[1:]) for x in sorted(xs, key=lambda x: (-x[0], x[1], x[2]))[:maximo]], f, ensure_ascii=False, separators=ESPACIOS)
     return len(mejor)

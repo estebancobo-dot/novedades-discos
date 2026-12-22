@@ -10,6 +10,7 @@ bloques:
     data/volcados.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Qué se saca de cada volcado de MusicBrainz; 21 líneas", tareas: []}
     scraper/estado.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Informe propio; las cuentas de días salen de un plan viejo. Corregido: decía que la carga sale sola el sábado", tareas: [N9.493]}
     scraper/fases.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "graphlib; guarda una segunda copia de la lista de fases por si falta fases.yaml", tareas: [N9.518]}
+    scraper/ficheros.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "La librería atomicwrites está archivada por su autor, que recomienda os.replace. Sustituye a siete copias de lo mismo", tareas: []}
     scraper/humo.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Prueba rápida de toda la carga con límites pequeños; propia, no hay producto que la dé hecha", tareas: []}
     scraper/pipeline.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Orquestador propio que reanuda, guarda en git y mide; Prefect o Dagster necesitan un servidor encendido"}
     scraper/punto_control.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Guarda lo hecho cuando GitHub corta por tiempo; señales de Python, propio", tareas: []}

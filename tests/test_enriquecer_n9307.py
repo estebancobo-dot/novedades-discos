@@ -17,7 +17,7 @@ class Nav:
     def __init__(self, f):
         self.f, self.urls, self.intervalos = f, [], {"api.discogs.com": 2.5}
 
-    def get(self, url, usar_cache=True, acepta=None):
+    def get(self, url, usar_cache=True, acepta=None, guardar=True):
         self.urls.append(url)
         v = self.f(url)
         if isinstance(v, Exception):

@@ -18,6 +18,7 @@ import json
 import sys
 import urllib.parse
 
+from .ficheros import escribir
 from .clasificar import Taxonomia, cargar_mapeo, guardar_mapeo, tiene_palabra_de_genero      # noqa: F401 (reexportada: la regla vive en clasificar)
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador
@@ -289,7 +290,7 @@ def escribir_propuestas(mapeo: dict, destino: str, minimo: int = 1) -> int:
     lista = propuestas_subgenero(mapeo, minimo)
     cab = ("# Generado por `python -m scraper.mapear --propuestas` (N9.103-4.8). NUNCA crea subgéneros: son candidatos con el nº de discos\n"
            "# que los tienen; la taxonomía (data/taxonomia.yaml) solo la cambia una decisión explícita.\n")
-    with open(destino, "w", encoding="utf-8") as fh:
+    with escribir(destino) as fh:
         fh.write(cab + yaml.safe_dump({"total": len(lista), "propuestas": lista}, allow_unicode=True, sort_keys=False, width=140))
     return len(lista)
 

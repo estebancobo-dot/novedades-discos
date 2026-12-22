@@ -147,7 +147,7 @@ class MusicBrainz:
             return None                     # tope alcanzado (modo humo): como un fallo de red, no se guarda nada
         t0 = time.time()
         try:
-            r = self.nav.get(API + ruta, usar_cache=True, acepta="application/json")
+            r = self.nav.get(API + ruta, usar_cache=True, acepta="application/json", guardar=False)      # N9.81-B-R11: lo que sirve ya va a la caché de MusicBrainz
         except Bloqueado as e:
             self.bloqueado = str(e)
             return None

@@ -20,13 +20,13 @@ import hashlib
 import json
 import os
 import sqlite3
-import tempfile
 import threading
 import time
 import zlib
 from typing import Callable, Iterable
 
 from scraper.config import cargar_config, cargar_yaml, ruta
+from .ficheros import escribir
 
 TABLAS = ("disco", "candidato", "descartado")
 LOTE = 5000
@@ -679,17 +679,8 @@ class _Tx:
 def _escribir_atomico(path: str, texto: str) -> str:
     d = os.path.dirname(os.path.abspath(path))
     os.makedirs(d, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=d, suffix=".tmp")
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            f.write(texto)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp, path)
-    except BaseException:
-        if os.path.exists(tmp):
-            os.unlink(tmp)
-        raise
+    with escribir(path, a_disco=True) as f:
+        f.write(texto)
     return path
 
 

@@ -10,6 +10,7 @@ import json
 import os
 from collections import Counter, defaultdict
 
+from .ficheros import escribir
 from .clasificar import Taxonomia
 from .util import normalizar, similitud
 from .config import cargar_config, cargar_yaml, ruta
@@ -34,15 +35,8 @@ def _leer(p, defecto):
 
 def escribir_atomico(destino: str, texto: str) -> None:
     """Escribe a un fichero temporal y lo renombra: una muerte a mitad no deja un informe truncado."""
-    tmp = f"{destino}.{os.getpid()}.tmp"
-    try:
-        with open(tmp, "w", encoding="utf-8") as f:
-            f.write(texto)
-        os.replace(tmp, destino)
-    except BaseException:
-        if os.path.exists(tmp):
-            os.remove(tmp)
-        raise
+    with escribir(destino) as f:
+        f.write(texto)
 
 
 def exigir_discos(discos, fase: str) -> None:

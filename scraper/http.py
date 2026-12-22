@@ -18,38 +18,25 @@ from urllib.parse import urlparse
 
 import requests
 
+from .ficheros import escribir
 from . import almacen as _almacen
 from . import cache_almacen as _ca
 
 
 def guardar_json(ruta: str, datos, **kw) -> None:
     """Escritura atómica: si el proceso se corta a medias, el archivo anterior queda intacto."""
-    tmp = f"{ruta}.{os.getpid()}.{threading.get_ident()}.tmp"
-    try:
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(datos, f, **kw)
-        os.replace(tmp, ruta)
-    except BaseException:
-        if os.path.exists(tmp):
-            os.remove(tmp)
-        raise
+    with escribir(ruta) as f:
+        json.dump(datos, f, **kw)
 
 
 def guardar_lineas(ruta: str, filas: list, default=None) -> None:
     """N9.487: una lista JSON con un registro por línea, sin sangrías: discos.json pasa de 68 a 54 MB (GitHub no admite más de 100) y en
     git se sigue viendo qué disco cambió. Atómica, como `guardar_json`."""
-    tmp = f"{ruta}.{os.getpid()}.{threading.get_ident()}.tmp"
-    try:
-        with open(tmp, "w", encoding="utf-8") as f:
-            f.write("[")
-            for i, x in enumerate(filas):
-                f.write((",\n" if i else "\n") + json.dumps(x, ensure_ascii=False, separators=(",", ":"), default=default))
-            f.write("\n]\n")
-        os.replace(tmp, ruta)
-    except BaseException:
-        if os.path.exists(tmp):
-            os.remove(tmp)
-        raise
+    with escribir(ruta) as f:
+        f.write("[")
+        for i, x in enumerate(filas):
+            f.write((",\n" if i else "\n") + json.dumps(x, ensure_ascii=False, separators=(",", ":"), default=default))
+        f.write("\n]\n")
 
 
 def fusionar_grupos_comodin(texto: str) -> tuple[str, int, bool]:

@@ -235,7 +235,7 @@ class _NavMB:
         self.llamadas = []
         self.respuestas = respuestas or {}
 
-    def get(self, url, usar_cache=True, acepta=None):
+    def get(self, url, usar_cache=True, acepta=None, guardar=True):
         from scraper.http import Respuesta
         self.llamadas.append(url)
         cuerpo = {"release-groups": []}

@@ -6,6 +6,7 @@ import json
 import os
 import sys
 import shutil
+from ..ficheros import escribir
 from ..clasificar import Taxonomia
 from ..config import cargar_config
 from ..clasificar import cargar_mapeo
@@ -61,7 +62,7 @@ def ficheros_por_fecha(base: str, indice: list[dict]) -> tuple[dict, dict]:
     for rel, trozos in (("data/anio", por_anio), ("data/mes", por_mes)):
         carpeta = _carpeta_nueva(base, rel)
         for clave, xs in trozos.items():
-            with open(os.path.join(carpeta, f"{clave}.json"), "w", encoding="utf-8") as f:
+            with escribir(os.path.join(carpeta, f"{clave}.json")) as f:
                 json.dump(con_esquema({"discos": xs}), f, ensure_ascii=False, separators=(",", ":"))
     return por_anio, por_mes
 
@@ -75,7 +76,7 @@ def ficheros_top(base: str, indice: list[dict], familias, anios: list[str], maxi
         del_anio = sorted((x for x in indice if x["fecha"].startswith(anio)), key=lambda x: (x.get("puntos") or 0, x["fecha"]), reverse=True)
         for fam in ["todas", *familias]:
             elegidos = [x for x in del_anio if fam == "todas" or fam in x["familias"]][:maximo]
-            with open(os.path.join(carpeta, f"{anio}-{fam}.json"), "w", encoding="utf-8") as f:
+            with escribir(os.path.join(carpeta, f"{anio}-{fam}.json")) as f:
                 json.dump(elegidos, f, ensure_ascii=False, separators=(",", ":"))
             n += 1
     return n
@@ -204,7 +205,7 @@ def main():
         })
     base = comun.ruta("site")
     os.makedirs(os.path.join(base, "data"), exist_ok=True)
-    with open(comun.ruta("data/confianza_fuentes.json"), "w", encoding="utf-8") as fc:      # K5
+    with escribir(comun.ruta("data/confianza_fuentes.json")) as fc:      # K5
         json.dump(exactitud_fuentes(discos), fc, ensure_ascii=False, indent=1)
     # "Lo mejor de cada año": con nuestros discos si el año tiene datos; si no, con las listas de fin de año
     mejores = {}
@@ -258,18 +259,18 @@ def main():
     dir_mejores = _carpeta_nueva(base, "data/mejores")
     for anio, info in mejores.items():
         if info.get("lista") is not None:
-            with open(os.path.join(dir_mejores, f"{anio}.json"), "w", encoding="utf-8") as f:
+            with escribir(os.path.join(dir_mejores, f"{anio}.json")) as f:
                 json.dump(info["lista"], f, ensure_ascii=False, separators=(",", ":"))
     # X28: las listas de fin de año completas, una por medio, con sus discos (se piden al desplegarlas)
     dir_listas = _carpeta_nueva(base, "data/listas")
     for anio, entradas in listas.items():
         por_lista = listas_con_foto(listas_por_medio(entradas), indice)
         if por_lista:
-            with open(os.path.join(dir_listas, f"{anio}.json"), "w", encoding="utf-8") as f:
+            with escribir(os.path.join(dir_listas, f"{anio}.json")) as f:
                 json.dump(por_lista, f, ensure_ascii=False, separators=(",", ":"))
             mejores.setdefault(anio, {"tipo": "discos"})["n_listas"] = len(por_lista)
     mejores_ligero = {a: {k: v for k, v in i.items() if k != "lista"} for a, i in mejores.items()}
-    with open(os.path.join(base, "data/discos.json"), "w", encoding="utf-8") as f:
+    with escribir(os.path.join(base, "data/discos.json")) as f:
         json.dump({"esquema": ESQUEMA, "actualizado": actualizado, "familias": familias, "mejores": mejores_ligero,
                    "cifras": {"fuentes": len(ids_fuentes), "listas": sum(i.get("n_listas", 0) for i in mejores_ligero.values())},
                    "ponderacion": {"media": round(media_global, 2), "peso": peso_prior},
@@ -297,7 +298,7 @@ def main():
     h0 = min(hoy_i - dt.timedelta(days=int(cfg_web.get("inicio_primera_dias", 45))),
              (hoy_i.replace(day=1) - dt.timedelta(days=1)).replace(day=1))          # y, como poco, desde el principio del mes anterior («Imprescindibles» cae a él)
     desde_primera = max(desde_inicio, (h0 - dt.timedelta(days=h0.weekday())).isoformat())          # lunes: las semanas salen enteras
-    with open(os.path.join(base, "data/inicio_resto.json"), "w", encoding="utf-8") as f:
+    with escribir(os.path.join(base, "data/inicio_resto.json")) as f:
         json.dump(con_esquema({"discos": [x for x in completo["discos"] if desde_inicio <= x["fecha"] < desde_primera]}), f, ensure_ascii=False, separators=(",", ":"))
     # «Under the radar» se calcula sobre toda la ventana de inicio, no solo sobre `inicio.json`: sus discos (el criterio de `under_radar`) van aparte en
     # `radar_discos`, así la portada los pinta ya y no cambia cuando llega `inicio_resto.json` (que se pide en silencio)
@@ -310,10 +311,10 @@ def main():
     # N9.500: color medio de cada portada, solo en lo que enseña la primera pantalla (unos 8 KB comprimidos): el hueco no se ve gris mientras llega la foto
     for clave in ("discos", "radar_discos"):
         inicio[clave] = [{**x, "tono": c} if (c := tono(x.get("portada"))) else x for x in inicio[clave]]
-    with open(os.path.join(base, "data/inicio.json"), "w", encoding="utf-8") as f:
+    with escribir(os.path.join(base, "data/inicio.json")) as f:
         json.dump(con_esquema(inicio), f, ensure_ascii=False, separators=(",", ":"))
     # N9.95 (B2): lo mismo sin discos (7 KB comprimidos): con él y el fichero del artista se abre `?artista=` sin bajar `inicio.json` (400 KB)
-    with open(os.path.join(base, "data/base.json"), "w", encoding="utf-8") as f:
+    with escribir(os.path.join(base, "data/base.json")) as f:
         json.dump(con_esquema({k: v for k, v in inicio.items() if k not in ("discos", "radar_discos")}), f, ensure_ascii=False, separators=(",", ":"))
     _precargar_portadas(base, salida, actualizado)
     _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
