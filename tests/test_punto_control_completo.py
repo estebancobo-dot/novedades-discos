@@ -2,6 +2,7 @@
 
 Causa (21-dic-2026): la fase `artistas` no registraba vaciadores, `os._exit(75)` se
 salta los `finally` y `persistencia.punto_control.caches` era una lista manual sin sus ficheros: cada parada por tiempo perdía horas de trabajo."""
+import glob
 import datetime as dt
 import json
 import os
@@ -16,6 +17,7 @@ import pytest
 import yaml
 
 from scraper import artistas, pipeline, punto_control
+from scraper import artistas_fama, artistas_nombres, artistas_parecidos, artistas_textos
 from scraper.config import RAIZ, cargar_config
 
 FICHEROS_ARTISTAS = ["cache_artistas", "fama_artistas", "parecidos_artistas", "popularidad", "popularidad_estado",
@@ -48,10 +50,10 @@ def test_las_rutas_del_punto_de_control_salen_de_los_contratos():
 
 
 def test_toda_ruta_que_escribe_la_fase_artistas_esta_en_el_punto_de_control():
-    """Estática: cada clave de `rutas` que usa scraper/artistas.py (salvo las de solo lectura) está declarada en contratos → se sube."""
+    """Estática: cada clave de `rutas` que usan scraper/artistas*.py (salvo las de solo lectura) está declarada en contratos → se sube."""
     cfg, contratos = cargar_config(), _contratos()
     declaradas = set(pipeline.ficheros_de_contratos(contratos))
-    texto = open(os.path.join(RAIZ, "scraper/artistas.py"), encoding="utf-8").read()
+    texto = "".join(open(p, encoding="utf-8").read() for p in sorted(glob.glob(os.path.join(RAIZ, "scraper/artistas*.py"))))
     usadas = set(re.findall(r'\bR(?:\.get\(|\[)"([a-z_]+)"', texto)) | set(re.findall(r'config\["rutas"\]\.get\("([a-z_]+)"', texto))
     escritas = usadas - SOLO_LECTURA
     assert set(FICHEROS_ARTISTAS) <= escritas
@@ -74,10 +76,10 @@ def test_artistas_registra_sus_ficheros_en_el_punto_de_control(tmp_path, monkeyp
                      "discos": str(tmp_path / "d.json"), "taxonomia": "data/taxonomia.yaml"},
            "artistas": {"parecidos": {"activo": False}, "popularidad": {"activo": True}, "biografia": {"activo": True},
                         "resolver_nombres": {"activo": False}}}
-    artistas.parecidos_artistas(cfg, [], None)
-    artistas._popularidad(cfg["artistas"], cfg["rutas"], [], None)
-    artistas.resolver_nombres(cfg, [], None)
-    artistas.biografias(cfg, {}, None)
+    artistas_parecidos.parecidos_artistas(cfg, [], None)
+    artistas_fama._popularidad(cfg["artistas"], cfg["rutas"], [], None)
+    artistas_nombres.resolver_nombres(cfg, [], None)
+    artistas_textos.biografias(cfg, {}, None)
     registradas = set(punto_control._guardados)
     for k in ("par", "p", "pe", "b", "bio"):
         assert os.path.abspath(tmp_path / f"{k}.json") in registradas, k

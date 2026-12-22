@@ -1173,7 +1173,7 @@ button.f-ins { cursor: pointer; }
 .a-pares { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 10px; }
 .a-par { flex: none; width: 88px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 13.5px; line-height: 1.25; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 .a-par img, .a-par:not(:has(img))::before { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; background: var(--linea); display: block; }
-.a-par:not(:has(img))::before { content: ""; }
+.a-par:not(:has(img))::before { content: attr(data-inicial); display: flex; align-items: center; justify-content: center; color: var(--tinta-suave); font-size: 34px; font-weight: 700; }      /* sin foto, su inicial */
 .a-par-nombre { overflow-wrap: anywhere; }
 .sugerencias li { align-items: center; }
 .sugerencias .s-cara { flex: none; width: 40px; border-radius: 4px; }
@@ -1255,7 +1255,7 @@ button.f-ins { cursor: pointer; }
   .a-titulo .a-nombre { margin: 0 0 2px; }
   .a-titulo .a-origen { margin: 0; }
   .a-izq > :not(.a-foto):not(.a-titulo) { min-width: 0; }
-  .a-izq:not(:has(> .a-foto)) { padding-top: 46px; }      /* sin foto, el sitio de «←» */
+  .a-izq:not(:has(> .a-foto)) { padding-top: 60px; }      /* sin foto, el sitio de «←» (8 + 44 px): con 46 pisaba el nombre */
   .a-izq > .a-mono { grid-row: 1; justify-self: end; align-self: end; float: none; margin: 0 0 8px; width: 72px; height: 72px; font-size: 30px; }
   .a-izq > .a-mono + .a-titulo { padding-right: 84px; align-self: end; margin-bottom: 8px; }
   /* una sola fila que se desliza: seguir, compartir y géneros; y orden y tipo de disco */

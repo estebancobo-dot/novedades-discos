@@ -57,7 +57,7 @@ def test_deezer_por_wikidata_sin_buscar_por_nombre():
     import json as J
     import threading
     from types import SimpleNamespace as N
-    from scraper import artistas as A
+    from scraper import artistas_fama
     from scraper.web.fama import artista_deezer_de
     reina, otro, con = ("0383dadf-2a4e-4d10-a46a-e9e041da8eb3", "11111111-2222-3333-4444-555555555555", "66666666-2222-3333-4444-555555555555")
     pedidos = []
@@ -68,8 +68,8 @@ def test_deezer_por_wikidata_sin_buscar_por_nombre():
             return N(estado=200, texto=J.dumps({"results": {"bindings": [{"m": {"value": reina}, "dz": {"value": "412"}}]}}))
     discos = [{"mbid_artistas": [reina]}, {"mbid_artistas": [otro]}, {"mbid_artistas": [con], "deezer": {"id": 5}}, {"mbid_artistas": []}]
     fama = {"dz_disco": {"5": 99}, "dz": {}}
-    assert A.enlazar_deezer({}, discos, Nav(), fama, threading.Lock()) == [412]
+    assert artistas_fama.enlazar_deezer({}, discos, Nav(), fama, threading.Lock()) == [412]
     assert len(pedidos) == 1 and reina in pedidos[0] and con not in pedidos[0]
     assert "id" not in fama["dz_mb"][otro] and fama["dz_mb"][otro]["f"]          # sin dato: se apunta para no repetir cada día
-    assert A.enlazar_deezer({}, discos, Nav(), fama, threading.Lock()) == [412] and len(pedidos) == 1
+    assert artistas_fama.enlazar_deezer({}, discos, Nav(), fama, threading.Lock()) == [412] and len(pedidos) == 1
     assert [artista_deezer_de(d, fama) for d in discos] == [412, None, 99, None]

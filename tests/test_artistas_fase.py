@@ -3,17 +3,18 @@ import datetime as dt
 import json
 
 from scraper import artistas
+from scraper import artistas_ficha
 from scraper.http import Bloqueado
 
 
 def test_caducidad_escalonada():
     hoy = dt.date(2026, 12, 20)
     f = (hoy - dt.timedelta(days=61)).isoformat()
-    sin = artistas.caducado(f, 60, "x", hoy, 0)
+    sin = artistas_ficha.caducado(f, 60, "x", hoy, 0)
     assert sin
-    r = [artistas.caducado(f, 60, f"m{i}", hoy, 14) for i in range(200)]
+    r = [artistas_ficha.caducado(f, 60, f"m{i}", hoy, 14) for i in range(200)]
     assert 0 < sum(r) < 200            # se reparte: unos caducan y otros aún no
-    assert artistas.caducado(None, 60, "x", hoy, 14)
+    assert artistas_ficha.caducado(None, 60, "x", hoy, 14)
 
 
 def _montar(tmp_path, monkeypatch, cache, respuestas, bloquear=False):

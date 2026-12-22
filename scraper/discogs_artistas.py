@@ -13,7 +13,7 @@ from collections.abc import Iterator
 
 import py3langid
 
-from .artistas import _recortar as recortar
+from .artistas_ficha import _recortar as recortar
 from .ficheros import escribir
 
 RX_NUMERO = re.compile(r"discogs\.com/(?:[a-z]{2}/)?artist/(\d+)")

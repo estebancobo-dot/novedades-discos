@@ -6,7 +6,7 @@ import time
 import pytest
 import requests
 
-from scraper import artistas
+from scraper import artistas_ficha
 from scraper.config import cargar_config
 from scraper.http import Bloqueado, Navegador
 
@@ -48,20 +48,20 @@ def nav(tmp_path, monkeypatch):
 def test_reintenta_tras_un_corte(nav):
     ok = Resp(200, json.dumps([{"artist_mbid": "x", "total_user_count": 5}]))
     nav.sesion = Sesion([requests.ConnectionError("reset"), requests.ConnectionError("reset"), ok])
-    assert artistas._json_lb(nav, "https://api.listenbrainz.org/1/popularity/artist", {"artist_mbids": ["x"]})[0]["total_user_count"] == 5
+    assert artistas_ficha._json_lb(nav, "https://api.listenbrainz.org/1/popularity/artist", {"artist_mbids": ["x"]})[0]["total_user_count"] == 5
     assert len(nav.sesion.llamadas) == 3 and nav.sesion.llamadas[0][0] == "POST"
 
 
 def test_si_siempre_falla_lanza_connectionerror(nav):
     nav.sesion = Sesion([requests.ConnectionError("reset")] * 3)
     with pytest.raises(ConnectionError):
-        artistas._json_lb(nav, "https://api.listenbrainz.org/1/popularity/artist", {"a": 1})
+        artistas_ficha._json_lb(nav, "https://api.listenbrainz.org/1/popularity/artist", {"a": 1})
 
 
 def test_429_persistente_de_listenbrainz_es_bloqueo(nav):
     nav.sesion = Sesion([Resp(429)] * 3)
     with pytest.raises(Bloqueado):
-        artistas._json_lb(nav, "https://api.listenbrainz.org/1/popularity/artist", {"a": 1})
+        artistas_ficha._json_lb(nav, "https://api.listenbrainz.org/1/popularity/artist", {"a": 1})
     with pytest.raises(Bloqueado):          # la web queda marcada: ya no se pregunta más
-        artistas._json_lb(nav, "https://api.listenbrainz.org/1/popularity/artist", {"a": 1})
+        artistas_ficha._json_lb(nav, "https://api.listenbrainz.org/1/popularity/artist", {"a": 1})
     assert len(nav.sesion.llamadas) == 3

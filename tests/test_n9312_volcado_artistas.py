@@ -7,6 +7,7 @@ import tarfile
 import pytest
 
 from scraper import artistas
+from scraper import artistas_ficha
 
 A1, A2, A3 = "a1111111-0000-0000-0000-000000000001", "a2222222-0000-0000-0000-000000000002", "a3333333-0000-0000-0000-000000000003"
 
@@ -126,7 +127,7 @@ def test_artistas_no_consulta_musicbrainz_para_los_que_estan_en_el_indice(volcad
     json.dump(cache, open(tmp_path / "artistas.json", "w"))
     artistas._discografias({**c, "wd_max_por_ejecucion": 0}, R, discos, Nav())
     cache = json.load(open(tmp_path / "artistas.json"))
-    assert Nav.llamadas == [] and all(e["wd_visto"] == artistas.VERSION_FICHA and "rg_total" in e and e["discografia"] for e in cache.values())
+    assert Nav.llamadas == [] and all(e["wd_visto"] == artistas_ficha.VERSION_FICHA and "rg_total" in e and e["discografia"] for e in cache.values())
 
 
 def test_descarga_en_streaming_de_los_dos_volcados_sin_red_real(volcados, tmp_path, monkeypatch):
