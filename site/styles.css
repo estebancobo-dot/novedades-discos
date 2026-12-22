@@ -1261,3 +1261,11 @@ button.f-ins { cursor: pointer; }
 .lista-anual.con-fotos li > .l-mini[data-abrir] { cursor: pointer; }
 .lista-anual.con-fotos li > .l-mini + span { display: inline-block; vertical-align: middle; max-width: calc(100% - 58px); }
 .lista-anual.con-fotos li { padding: 5px 0; }
+/* N9.490: índice de sellos (sin portada: dos columnas de texto) */
+.genero.sello { grid-template-columns: minmax(0, 1fr) auto; min-height: 44px; align-items: center; }
+.genero.sello .g-nombre { overflow-wrap: anywhere; }
+.s-controles { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 4px 0 12px; }
+.s-controles input { flex: 1 1 200px; }
+.s-controles input, .s-controles select { min-height: 44px; font: inherit; font-size: 16px; color: inherit; background: var(--superficie); border: 1px solid var(--tinta-suave); border-radius: 10px; padding: 0 12px; }
+.s-mas { text-align: center; margin: 16px 0; }
+#sellosLista[aria-busy="true"] { min-height: 60vh; }

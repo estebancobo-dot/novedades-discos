@@ -30,7 +30,7 @@ function leerURL() {
   estado.mesRanking = p.get("mes") || "";
   estado.unoPorArtista = p.get("uno") === "1";
   estado.lang = IDIOMAS.includes(p.get("lang")) ? p.get("lang") : "";
-  estado.generos = p.get("generos") === "1";
+  estado.generos = ["1", "sellos"].includes(p.get("generos")) && p.get("generos");
 }
 function urlEstado() {
   const p = new URLSearchParams();
@@ -58,7 +58,7 @@ function urlEstado() {
   if (estado.orden === "mejor" && estado.periodo !== "anio") p.set("periodo", estado.periodo);
   if (estado.orden === "mejor" && estado.periodo === "mes" && estado.mesRanking) p.set("mes", estado.mesRanking);
   if (estado.orden === "mejor" && estado.unoPorArtista) p.set("uno", "1");
-  if (estado.generos) p.set("generos", "1");
+  if (estado.generos) p.set("generos", estado.generos);
   if (estado.lang) p.set("lang", LANG);           // el enlace con idioma lo conserva
   const qs = p.toString();
   return qs ? "?" + qs : location.pathname;

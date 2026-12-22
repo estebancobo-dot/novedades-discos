@@ -65,7 +65,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Encontrado: Separada de N9.491 el 22-dic
 11. **N9.490** — Listado de sellos: índice de los 6.857 sellos que ya tienen los discos, con su número de discos, buscador y orden, y la página de cada uno pidiendo solo sus discos (hoy filtrar por sello baja los años enteros y no hay listado). 2.090 discos no traen sello.
    - Se comprueba: Prueba en navegador: el listado cuenta como los datos y abrir un sello pide menos de 100 KB
-   - Encontrado: 22-dic: Hoy tocar un sello baja los años enteros y no hay listado de sellos. Desde N9.491 un sello ya se abre con su trozo de data/buscar; falta el listado y juntar las variantes («Nuclear Blast» y «Nuclear Blast Records»)
+   - Encontrado: 22-dic: Hoy tocar un sello baja los años enteros y no hay listado de sellos. Desde N9.491 un sello ya se abre con su trozo de data/buscar; falta el listado y juntar las variantes («Nuclear Blast» y «Nuclear Blast Records»). Hecho el 22-dic: índice con buscador y orden dentro de Géneros, 6.603 sellos (6.895 formas de escribirlos), a falta de comprobarlo en la web publicada
 
 ## 3. Que la web no falle ni confunda (3)
 
@@ -192,7 +192,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 
 49. **N9.477** — Trabajar sin cargas completas: un cambio de código recalcula solo las fases afectadas y las que dependen de ellas, sobre lo ya guardado; la carga normal es la incremental (21 días); la completa, solo la primera vez o al ampliar los años. (a) comprobar que esta carga deja los candidatos en `datos` (el 21-dic no había: «candidatos previos: no», por eso hubo que hacerla completa); (b) ejecutar de verdad una incremental y medirla; (c) que el workflow no acepte `completa` si ya hay candidatos, salvo que se pida expresamente con motivo; (d) al cambiar código, calcular qué fases tocan y lanzar solo esas (`fases=` ya existe, hoy se elige a mano).
    - Se comprueba: Una incremental real terminada y medida, y una prueba que cambia una regla de clasificación y no hace ninguna petición de red a las fuentes
-   - Encontrado: 22-dic: que un cambio de regla no obligue a otra carga de 13 horas y que los datos se pongan al día con una incremental (estimada en 1,3 a 3,5 h, sin medir). Los candidatos ya están en datos (32 ficheros); falta una incremental real medida y lanzar solo las fases afectadas
+   - Encontrado: 22-dic: que un cambio de regla no obligue a otra carga de 13 horas y que los datos se pongan al día con una incremental (estimada en 1,3 a 3,5 h, sin medir). Los candidatos ya están en datos (32 ficheros); falta una incremental real medida y lanzar solo las fases afectadas Hay un borrador del 20-dic con pruebas (huella por fase y reintentos) en la copia local worktree-agent-a82d62c92fe758baa, sin subir: mirarlo antes de empezar
 50. **N9.507** — Los datos de la web repiten cada disco en 8 clases de fichero (unos 310 MB, más 129 MB de páginas que solo saltan a la web; medido en local el 22-dic). Probar con datos reales dos caminos gratuitos y sin cuenta: una sola base SQLite leída por trozos desde el navegador, y Pagefind o MiniSearch para buscar. Medir género y año, artista, búsqueda y ficha en móvil, y peso total.
    - Se comprueba: Tabla con tiempos y peso de hoy y de cada camino en docs/arquitectura.md (N9.485), y decisión apuntada en data/revision_ficheros.yaml
    - Encontrado: 22-dic: Los datos repiten cada disco en 8 clases de fichero (unos 230 MB); con menos peso caben más años y las cargas suben antes

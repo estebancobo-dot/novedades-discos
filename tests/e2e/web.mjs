@@ -3694,6 +3694,22 @@ if (corre('B')) {
     comprobar(r.hechas >= lista.length / 2 && !r.mal.length && !pedidos.length && r.salen === r.n, `N9.491: ${r.hechas} de ${lista.length} búsquedas probadas (las demás no están en el catálogo), ${r.mal.length} mal ${r.mal.join(' | ')}; años bajados: ${pedidos.length}; el sello «${r.sello}» enseña ${r.salen} de ${r.n} discos`, 'X312');
     await ctx.close();
   }
+  // X313 (N9.490): índice de sellos: cuenta como los datos, se busca con erratas y abrir uno enseña todos sus discos pidiendo menos de 100 KB (comprimido) y ningún año
+  {
+    const N = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/nombres.json'), 'utf8')).s, ctx = await ctxN9(412), p = await ctx.newPage(), pet = []; await listoN9(p);
+    p.on('request', r => { const m = r.url().match(/\/data\/[^?]*\.json/); if (m) pet.push(decodeURIComponent(m[0])); });
+    await p.click('[data-generos]'); await p.click('[data-indice="sellos"]'); await p.waitForSelector('#sellosLista .sello', { timeout: 10000 }).catch(() => {});
+    const ini = await p.evaluate(() => ({ n: document.querySelector('#sellosN').textContent, filas: document.querySelectorAll('.sello').length, uno: document.querySelector('.sello .g-nombre')?.textContent, url: location.search, ancho: document.documentElement.scrollWidth <= innerWidth }));
+    await p.click('#sellosMas'); const mas = await p.locator('.sello').count();
+    const elegido = N.find(x => x[1] >= 20 && x[1] <= 60 && /^[A-Za-z]{6,} [A-Za-z]{5,}/.test(x[0])) || N[0], errata = elegido[0].slice(0, 3) + elegido[0].slice(4);
+    await p.fill('#sellosQ', errata); const conErrata = await p.locator(`.sello[data-ir-sello="${elegido[0].replace(/"/g, '\\"')}"]`).count(); pet.length = 0;
+    await p.locator(`.sello[data-ir-sello="${elegido[0].replace(/"/g, '\\"')}"]`).first().click().catch(() => {}); await p.waitForTimeout(1800);
+    const salen = await p.evaluate(() => DATOS.discos.filter(d => pasa(d)).length), kb = pet.filter(u => /\/buscar\/|\/anio\/|\/mes\//.test(u)).reduce((t, u) => t + zlib.gzipSync(fs.readFileSync(path.join(RAIZ, u.slice(u.indexOf('/data/'))))).length / 1024, 0);
+    await p.goBack(); await p.waitForSelector('#sellosLista .sello', { timeout: 8000 }).catch(() => {}); const vuelve = await p.locator('#sellosLista .sello').count();
+    comprobar(ini.n.replace(/\D/g, '') === String(N.length) && ini.filas === 60 && ini.uno === N[0][0] && ini.url.includes('generos=sellos') && ini.ancho && mas > 60 && conErrata === 1 && salen === elegido[1] && kb > 0 && kb < 100 && !pet.some(u => /\/anio\//.test(u)) && vuelve > 0,
+      `N9.490: el índice dice «${ini.n}» (${N.length} en los datos), el primero es ${ini.uno}; «${errata}» encuentra ${elegido[0]} (${conErrata}); al abrirlo salen ${salen} de ${elegido[1]} discos con ${Math.round(kb)} KB; «atrás» vuelve al índice (${vuelve})`, 'X313');
+    await ctx.close();
+  }
 }
 await navegador.close();
 servidor.close();

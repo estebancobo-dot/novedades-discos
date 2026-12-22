@@ -406,6 +406,18 @@
   "dorden.popular": "Más popular",
   "d.en_listas": "Aparece en {n} listas de fin de año",
   "dorden.nota": "Mejor nota",
+  "sellos.titulo": "Sellos",
+  "sellos.indices": "Géneros o sellos",
+  "sellos.intro": "Todos los sellos de la web con el número de discos de cada uno. Toca uno para ver sus discos.",
+  "sellos.buscar": "Buscar sello",
+  "sellos.orden": "Ordenar",
+  "sellos.orden_discos": "Más discos",
+  "sellos.orden_nombre": "Nombre",
+  "sellos.mas": "Ver más sellos",
+  "sellos.n": {
+    "one": "{n} sello",
+    "other": "{n} sellos"
+  },
   "generos.boton": "Géneros",
   "generos.saltos": "Ir a una familia",
   "generos.titulo": "Géneros",

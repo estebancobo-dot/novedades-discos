@@ -11,7 +11,7 @@ function pintarFamilias() {
     + `<button role="tab" class="f-generos" data-generos="1" aria-selected="${!!estado.generos}">${esc(t("generos.boton"))}</button>`;
   nav.onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.generos) { nuevoPaso(); Object.assign(estado, { generos: !estado.generos, artista: "", q: "", milista: false, tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    if (b.dataset.generos) { nuevoPaso(); Object.assign(estado, { generos: estado.generos ? false : "1", artista: "", q: "", milista: false, tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
     estado.generos = false;
     estado.familia = b.dataset.f;
     if (estado.familia !== "todas") estado.subs = new Set([...estado.subs].filter(s => s === SIN_SUB || SUB[s]?.familias?.includes(estado.familia)));
@@ -176,13 +176,44 @@ let TURNO_PINTADO = 0;
 const ponderada = d => { const { media = 7, peso = 2 } = DATOS.ponderacion || {}; return (d.nota * d.n_notas + media * peso) / (d.n_notas + peso); };
 // N9.484: lo guardado que ya no está en el catálogo no desaparece sin decir nada: se enseña con la copia mínima que se guardó
 const guardadosPerdidos = () => COMPLETO ? Object.entries(MI_LISTA).filter(([id]) => !POR_ID[id]) : [];
+// N9.490: Géneros y Sellos son dos índices de lo mismo: un botón para cada uno (estado.generos vale "1" o "sellos")
+const indiceHTML = cual => `<nav class="g-saltos g-indices" aria-label="${esc(t("sellos.indices"))}">${[["1", "generos.boton"], ["sellos", "sellos.titulo"]].map(([k, n]) => `<button class="chip chip-sm" data-indice="${k}" aria-pressed="${k === cual}">${esc(t(n))}</button>`).join("")}</nav>`;
+function irIndice(k) { if (estado.generos === k) return; nuevoPaso(); estado.generos = k; actualizar(); window.scrollTo({ top: 0 }); }
+// todos los sellos con su número de discos (data/nombres.json, el mismo fichero del buscador); al tocar uno, sus discos (su trozo de data/buscar)
+const SELLOS = { q: "", orden: "discos", ver: 60 };
+function pintarSellos() {
+  const main = $("#contenido"); main.classList.remove("lista", "tabla", "grande");
+  const falta = !NOMBRES;
+  main.innerHTML = `<section class="semana" data-seccion="sellos">${indiceHTML("sellos")}<h2><span>${esc(t("sellos.titulo"))}</span><span id="sellosN"></span></h2><p class="g-intro">${esc(t("sellos.intro"))}</p>
+    <div class="s-controles"><input id="sellosQ" type="search" autocomplete="off" placeholder="${esc(t("sellos.buscar"))}" aria-label="${esc(t("sellos.buscar"))}" value="${esc(SELLOS.q)}">
+    <label>${esc(t("sellos.orden"))} <select id="sellosOrden"><option value="discos">${esc(t("sellos.orden_discos"))}</option><option value="nombre">${esc(t("sellos.orden_nombre"))}</option></select></label></div>
+    <div class="generos" id="sellosLista" aria-busy="${falta}"></div><p class="s-mas"><button class="chip" id="sellosMas" hidden>${esc(t("sellos.mas"))}</button></p></section>`;
+  const filas = () => {
+    if (!NOMBRES) return;
+    const q = limpiaBusqueda(SELLOS.q); let l = NOMBRES.s;
+    if (q) { const ps = q.split(" "); l = l.filter(x => rango(x.t, q, ps) < 9); if (!l.length) l = conErratas(NOMBRES.s, q, 6).map(x => x.x); }
+    if (SELLOS.orden === "nombre") l = [...l].sort((a, b) => a.t.localeCompare(b.t));
+    $("#sellosN").textContent = t("sellos.n", { n: l.length }); $("#sellosLista").setAttribute("aria-busy", "false");
+    $("#sellosLista").innerHTML = l.slice(0, SELLOS.ver).map(x => `<button class="genero sello" data-ir-sello="${esc(x.nombre)}"><span class="g-nombre">${esc(x.nombre)}</span><span class="g-n">${FMT.num.format(x.n)}</span></button>`).join("")
+      || `<p class="vacio-nota">${esc(t("estado.nada_para", { q: SELLOS.q }))}</p>`;
+    $("#sellosMas").hidden = l.length <= SELLOS.ver;
+  };
+  $("#sellosOrden").value = SELLOS.orden;
+  $("#sellosQ").oninput = e => { SELLOS.q = e.target.value; SELLOS.ver = 60; filas(); };
+  $("#sellosOrden").onchange = e => { SELLOS.orden = e.target.value; SELLOS.ver = 60; filas(); };
+  $("#sellosMas").onclick = () => { const n = SELLOS.ver; SELLOS.ver += 120; filas(); $("#sellosLista").children[n]?.focus({ preventScroll: true }); };
+  main.onclick = e => { const i = e.target.closest("[data-indice]"); if (i) irIndice(i.dataset.indice); };
+  filas();
+  if (falta) cargarNombres().then(() => { if (estado.generos !== "sellos" || !$("#sellosLista")) return;
+    if (NOMBRES) filas(); else { main.innerHTML = htmlFallo("data-reintentar-sellos"); $("[data-reintentar-sellos]").onclick = pintarSellos; } });
+}
 // N5.1: pantalla de géneros: cada subgénero de nuestra clasificación con su número real de discos; al tocarlo, esos discos
 function pintarGeneros() {
   const cuenta = cuentasGenero() || {}, total = DATOS.cuentas ? DATOS.total : DATOS.discos.length;      // N9.488: el recuento ya viene hecho; no hace falta bajar los discos
   if (!DATOS.cuentas) for (const d of DATOS.discos) { for (const s of d.subgeneros) cuenta[s] = (cuenta[s] || 0) + 1; if (!d.subgeneros.length) cuenta[SIN_SUB] = (cuenta[SIN_SUB] || 0) + 1; }
   const fila = (id, nombre, desc) => `<button class="genero" data-sub="${id}" data-n="${cuenta[id] || 0}"><span class="portada g-cara">${portadaHTML({ portada: expandirPortada(DATOS.caras?.[id]) }, false, "64px")}</span><span class="g-nombre">${esc(nombre)}</span>
     <span class="g-n">${FMT.num.format(cuenta[id] || 0)}</span>${desc ? `<span class="g-desc">${esc(desc)}</span>` : ""}</button>`;
-  let html = `<section class="semana" data-seccion="generos"><h2><span>${esc(t("generos.titulo"))}</span><span>${t("discos.n", { n: total })}</span></h2><p class="g-intro">${esc(t("generos.intro"))}</p>
+  let html = `<section class="semana" data-seccion="generos">${indiceHTML("1")}<h2><span>${esc(t("generos.titulo"))}</span><span>${t("discos.n", { n: total })}</span></h2><p class="g-intro">${esc(t("generos.intro"))}</p>
     <nav class="g-saltos" aria-label="${esc(t("generos.saltos"))}">${Object.entries(DATOS.familias).map(([fk, fam]) => `<button class="chip chip-sm" data-salto="${fk}">${esc(tx(fam, "corto") || tx(fam, "nombre"))}</button>`).join("")}</nav>`;      // N9.10: saltar a cada familia
   for (const [fk, fam] of Object.entries(DATOS.familias)) {
     html += `<h3 class="fam-titulo fam-${fk}" id="fam-${fk}">${esc(tx(fam, "nombre"))}</h3>`;
@@ -196,6 +227,7 @@ function pintarGeneros() {
   main.classList.remove("lista", "tabla", "grande");
   main.innerHTML = html;
   main.onclick = e => {
+    const indice = e.target.closest("[data-indice]"); if (indice) { irIndice(indice.dataset.indice); return; }
     const salto = e.target.closest("[data-salto]");
     if (salto) { document.getElementById("fam-" + salto.dataset.salto)?.scrollIntoView({ behavior: "auto", block: "start" }); return; }
     const b = e.target.closest(".genero"); if (!b) return;
@@ -217,7 +249,7 @@ function pintar() {
 function pintarVista() {
   TURNO_PINTADO++;
   PRIORITARIAS = 4; ALTAS = 0;
-  if (estado.generos) return pintarGeneros();
+  if (estado.generos) return estado.generos === "sellos" ? pintarSellos() : pintarGeneros();
   const lista = DATOS.discos.filter(d => pasa(d)); VISTAS.seq = VISTAS.nuevos.length;
   const main = $("#contenido");
   main.classList.toggle("lista", VISTA === "lista"); main.classList.toggle("grande", VISTA === "grande");

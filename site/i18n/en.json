@@ -406,6 +406,18 @@
   "dorden.popular": "Most popular",
   "d.en_listas": "On {n} year-end lists",
   "dorden.nota": "Best rated",
+  "sellos.titulo": "Labels",
+  "sellos.indices": "Genres or labels",
+  "sellos.intro": "Every label on the site with its number of albums. Tap one to see its albums.",
+  "sellos.buscar": "Search label",
+  "sellos.orden": "Sort",
+  "sellos.orden_discos": "Most albums",
+  "sellos.orden_nombre": "Name",
+  "sellos.mas": "Show more labels",
+  "sellos.n": {
+    "one": "{n} label",
+    "other": "{n} labels"
+  },
   "generos.boton": "Genres",
   "generos.saltos": "Jump to a family",
   "generos.titulo": "Genres",

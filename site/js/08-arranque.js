@@ -118,7 +118,7 @@ function eventos() {
   // U2: quitar un filtro activo desde su etiqueta
   $("#activos").onclick = e => {
     const m = e.target.closest("button[data-miga]");
-    if (m) { nuevoPaso(); Object.assign(estado, { generos: true, subs: new Set(), tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    if (m) { nuevoPaso(); Object.assign(estado, { generos: "1", subs: new Set(), tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
     const b = e.target.closest("button[data-quitar]"); if (!b) return;
     const [tipo, valor] = b.dataset.quitar.split(":");
     if (tipo === "sub") estado.subs.delete(valor);
