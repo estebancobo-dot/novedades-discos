@@ -59,7 +59,12 @@ bloques:
     scraper/resenas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "BeautifulSoup para leer y reglas propias para unir reseñas del mismo medio; no hay producto para eso", tareas: []}
   "6. Artistas":
     data/entidades.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Lo usa N9.490 (sellos)"}
-    scraper/artistas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "API oficiales (MusicBrainz, ListenBrainz, Deezer, Wikidata) con código propio; 1.123 líneas con seis trabajos en un fichero: partirlo por trabajo. Existe musicbrainzngs, pero no aporta sobre la capa común", tareas: [N9.559]}
+    scraper/artistas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "API oficiales (MusicBrainz, ListenBrainz, Deezer, Wikidata) con código propio; partido por trabajo en seis ficheros. Existe musicbrainzngs, pero no aporta sobre la capa común", tareas: [N9.559]}
+    scraper/artistas_ficha.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Sale de artistas.py sin cambios: lectura de la ficha, funciones sin red", tareas: [N9.559]}
+    scraper/artistas_fama.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Sale de artistas.py sin cambios: oyentes, seguidores y foto por las API oficiales", tareas: [N9.559]}
+    scraper/artistas_parecidos.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Sale de artistas.py sin cambios: parecidos de ListenBrainz o por géneros", tareas: [N9.559]}
+    scraper/artistas_textos.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Sale de artistas.py sin cambios: biografía por la API de Wikipedia", tareas: [N9.559]}
+    scraper/artistas_nombres.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Sale de artistas.py sin cambios: artistas sin identificador, por nombre y discografía", tareas: [N9.559]}
     scraper/artistas_estado.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Estado y minutos por subpaso, a mano; pequeño (86 líneas). Dagster o Prefect lo darían, pero piden un servidor encendido", tareas: []}
     scraper/artistas_metricas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Contadores propios en un JSON; OpenTelemetry o Prometheus necesitan un servicio aparte", tareas: []}
     scraper/wikidata_artistas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "SPARQL oficial de Wikidata: una consulta por cientos de artistas. Lo que no se usaba se quitó (N9.547)"}

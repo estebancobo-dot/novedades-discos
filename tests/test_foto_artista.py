@@ -4,7 +4,7 @@ import json
 import threading
 from types import SimpleNamespace
 
-from scraper.artistas import _fama_dz, foto_deezer
+from scraper.artistas_fama import _fama_dz, foto_deezer
 
 H = "63ee5c28add70150aaff4f33371ab5a5"
 GRANDE = "https://cdn-images.dzcdn.net/images/artist/{}/500x500-000000-80-0-0.jpg"

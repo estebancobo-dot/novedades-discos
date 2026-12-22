@@ -8,6 +8,7 @@ import urllib.parse
 import pytest
 
 import scraper.artistas as A
+from scraper import artistas_parecidos, artistas_textos
 import scraper.wikidata_artistas as W
 from scraper import punto_control
 from scraper.artistas_estado import Estado, Plazo, huella
@@ -159,7 +160,7 @@ def _cfg_parecidos(tmp_path):
 
 
 def test_parecidos_corte_en_el_artista_60_de_100_y_la_siguiente_pide_solo_40(tmp_path, monkeypatch):
-    monkeypatch.setattr(A, "ruta", lambda r: r)
+    monkeypatch.setattr(artistas_parecidos, "ruta", lambda r: r)
     monkeypatch.setattr(punto_control, "_guardados", {})
     cfg = _cfg_parecidos(tmp_path)
     discos = [{"mbid_artistas": [f"{i:08d}-0000-0000-0000-000000000000"]} for i in range(100)]
@@ -170,11 +171,11 @@ def test_parecidos_corte_en_el_artista_60_de_100_y_la_siguiente_pide_solo_40(tmp
             self.cortado = self.n > 60
             return self.cortado
     nav1, pl1 = NavLB(), Corta(None)
-    A.parecidos_artistas(cfg, discos, nav1, pl1)
+    artistas_parecidos.parecidos_artistas(cfg, discos, nav1, pl1)
     assert len(nav1.urls) == 60 and pl1.pendientes == 40
     assert len(json.load(open(tmp_path / "par.json"))) == 60            # guardado a disco
     nav2, pl2 = NavLB(), Plazo(None)
-    A.parecidos_artistas(cfg, discos, nav2, pl2)
+    artistas_parecidos.parecidos_artistas(cfg, discos, nav2, pl2)
     assert len(nav2.urls) == 40 and pl2.pendientes == 0
     assert not set(nav1.urls) & set(nav2.urls)
 
@@ -185,7 +186,7 @@ def test_parecidos_plan_b_local_por_generos_y_miembros():
              "c": {"nombre": "C", "origen": {"genero": ["jazz"], "miembro_de": [{"m": "g1"}]}},
              "d": {"nombre": "D", "origen": {"genero": ["jazz"]}}}
     datos = {"a": {"f": "2026-12-01", "p": []}, "b": {"f": "2026-12-01", "p": [{"m": "x", "n": "X"}]}, "d": {"f": "2026-12-01", "p": []}}
-    assert A.parecidos_locales(cache, ["a", "b", "c", "d"], datos) == 2
+    assert artistas_parecidos.parecidos_locales(cache, ["a", "b", "c", "d"], datos) == 2
     assert [x["m"] for x in datos["a"]["p"]] == ["c", "b"]           # c comparte grupo (10), b comparte género (1)
     assert datos["a"]["o"] == "local" and [x["m"] for x in datos["d"]["p"]] == ["c"]
     assert datos["b"]["p"] == [{"m": "x", "n": "X"}] and "o" not in datos["b"]      # lo de ListenBrainz no se toca
@@ -217,7 +218,7 @@ def test_una_consulta_sparql_trae_los_titulos_de_300_artistas():
 
 
 def test_biografias_pide_los_titulos_por_sparql_en_lotes_configurables(tmp_path, monkeypatch):
-    monkeypatch.setattr(A, "ruta", lambda r: r)
+    monkeypatch.setattr(artistas_textos, "ruta", lambda r: r)
     monkeypatch.setattr(punto_control, "_guardados", {})
     ents = {f"Q{i}" for i in range(1, 121)}
 
@@ -231,14 +232,14 @@ def test_biografias_pide_los_titulos_por_sparql_en_lotes_configurables(tmp_path,
     cfg = {"artistas": {"biografia": {"maximo": 1000, "sparql": {"activo": True, "lote": 50}}}, "rutas": {"cache_bio_artistas": str(tmp_path / "bio.json")}}
     cache = {f"m{i}": {"origen": {"wikidata": f"Q{i}"}} for i in range(1, 121)}
     pl = Plazo(None)
-    assert A.biografias(cfg, cache, nav, pl) is None
+    assert artistas_textos.biografias(cfg, cache, nav, pl) is None
     assert len(nav.posts) == 3                                      # 120 Q en lotes de 50 → 3 consultas (la API pedía 3 de 50 igualmente, sin país ni fechas)
     bios = json.load(open(tmp_path / "bio.json"))
     assert len(bios) == 120 and bios["Q7"]["t"] == "Bio de Titulo Q7." and pl.pendientes == 0
 
 
 def test_biografias_si_la_consulta_sparql_falla_usa_la_api_por_entidad(tmp_path, monkeypatch):
-    monkeypatch.setattr(A, "ruta", lambda r: r)
+    monkeypatch.setattr(artistas_textos, "ruta", lambda r: r)
     monkeypatch.setattr(punto_control, "_guardados", {})
 
     class Nav:
@@ -250,7 +251,7 @@ def test_biografias_si_la_consulta_sparql_falla_usa_la_api_por_entidad(tmp_path,
                 return types.SimpleNamespace(estado=200, texto=json.dumps({"entities": {"Q1": {"sitelinks": {"enwiki": {"title": "Uno"}}}}}))
             return types.SimpleNamespace(estado=200, texto=json.dumps({"query": {"pages": [{"title": "Uno", "extract": "Texto."}]}}))
     cfg = {"artistas": {"biografia": {"sparql": {"activo": True, "lote": 300}}}, "rutas": {"cache_bio_artistas": str(tmp_path / "bio.json")}}
-    A.biografias(cfg, {"m": {"origen": {"wikidata": "Q1"}}}, Nav())
+    artistas_textos.biografias(cfg, {"m": {"origen": {"wikidata": "Q1"}}}, Nav())
     assert json.load(open(tmp_path / "bio.json"))["Q1"]["t"] == "Texto."
 
 

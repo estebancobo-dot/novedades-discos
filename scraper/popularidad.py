@@ -15,7 +15,7 @@ SIN_DATO, DATO = "sin_dato", "dato"
 
 def toca_preguntar(est: dict, mbid: str, hoy: dt.date, refrescar: int = 30, sin_dato: int = 90, reparto: int = 30) -> bool:
     """¿Hay que volver a preguntar por este disco? No preguntado → sí; con fecha → solo si caducó (sin dato, más tarde)."""
-    from .artistas import caducado
+    from .artistas_ficha import caducado
     e = est.get(mbid)
     if not e:
         return True

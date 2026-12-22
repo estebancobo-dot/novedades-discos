@@ -2640,7 +2640,7 @@ def calidad_artistas(c):
     `artistas_caducado_max_pct` % (10); (c) hay artistas con exactamente 100 filas de discografía sin marca `truncada`. Avisa si una sola
     semana concentra más del `artistas_semana_max_pct` % (15) de las próximas caducidades, o si los discos sin artista pasan de
     `artistas_sin_mbid_max_pct` % (18, N9.92)."""
-    from . import artistas as A
+    from . import artistas_ficha
     r = c.rutas
     cache = _leer(r.get("cache_artistas", "data/cache/artistas.json"), None)
     if cache is None:
@@ -2667,12 +2667,12 @@ def calidad_artistas(c):
         con_fecha = {k: f for k, f in fechas.items() if f}
         if not con_fecha:
             continue
-        _, vencidas, _ = A.caducidades_por_semana(con_fecha, dias, reparto, c.hoy)
+        _, vencidas, _ = artistas_ficha.caducidades_por_semana(con_fecha, dias, reparto, c.hoy)
         pct = round(100 * vencidas / len(con_fecha), 1)
         valor[nombre] = {"con_fecha": len(con_fecha), "sin_fecha": len(fechas) - len(con_fecha), "caducados_pct": pct}
         if pct > maxc:
             fallos.append(f"{nombre}: {pct} % caducado (máximo {maxc:g} %)")
-        semana = A.max_pct_semana(con_fecha, dias, reparto, c.hoy)
+        semana = artistas_ficha.max_pct_semana(con_fecha, dias, reparto, c.hoy)
         valor[nombre]["max_semana_pct"] = semana
         if len(con_fecha) >= 100 and semana > maxs:
             avisos.append(f"{nombre}: {semana} % de las caducidades en una semana (máximo {maxs:g} %)")

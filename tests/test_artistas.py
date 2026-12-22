@@ -6,6 +6,7 @@ import pytest
 import requests
 
 import scraper.artistas as A
+from scraper import artistas_ficha
 from scraper.config import cargar_config
 
 MBID = "11111111-1111-1111-1111-111111111111"
@@ -145,7 +146,7 @@ def test_n9100_llamadas_por_artista_no_crecen_y_la_ficha_vieja_se_recarga(entorn
     mb = [u for m, u in entorno.sesiones[0].llamadas if "musicbrainz.org/ws" in u]
     assert len(mb) == 1 and "artist-rels" in mb[0]                      # la ficha vieja se recargó; la discografía no caducó
     e = leer(entorno, "artistas.json")[MBID]
-    assert e["wd_visto"] == A.VERSION_FICHA and e["origen"]["lb"] == 99 and e["origen"]["inicio"] == "1999"
+    assert e["wd_visto"] == artistas_ficha.VERSION_FICHA and e["origen"]["lb"] == 99 and e["origen"]["inicio"] == "1999"
     A.main([])
     assert len([1 for m, u in entorno.sesiones[1].llamadas if "musicbrainz.org/ws" in u]) == 0
 

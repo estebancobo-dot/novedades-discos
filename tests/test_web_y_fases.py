@@ -303,7 +303,7 @@ def test_fama_pone_primero_a_los_conocidos():
 
 
 def test_artista_de_deezer_desde_las_canciones():
-    from scraper.artistas import artista_deezer
+    from scraper.artistas_fama import artista_deezer
     cs = [{"artist": {"id": 7, "name": "Invitado"}}, {"artist": {"id": 3, "name": "Ella Langley"}},
           {"artist": {"id": 3, "name": "Ella Langley"}}]
     assert artista_deezer(cs, "Ella Langley") == 3

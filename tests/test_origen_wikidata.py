@@ -1,5 +1,5 @@
 """N9.40: el origen del artista guarda su identificador de Wikidata (viene en la misma petición de MusicBrainz)."""
-from scraper.artistas import origen
+from scraper.artistas_ficha import origen
 
 
 def test_guarda_wikidata():
