@@ -45,7 +45,7 @@ corta (límite de tokens, de sesión o semanal).
    aunque haya trabajo en marcha; después se sigue. Nunca se queda un mensaje horas sin respuesta.
 8. **Lo largo, en GitHub y no en la sesión** (5-dic-2026, P10): recogidas completas, reclasificaciones y relecturas se
    lanzan con la Action (`gh api repos/estebancobo-dot/novedades-discos/actions/workflows/semanal.yml/dispatches -f
-   ref=main -f 'inputs[modo]=completa'`); guarda los datos en `datos` y no publica. La sesión solo mira el resultado.
+   ref=main -f 'inputs[modo]=incremental'`; con `recalcular`, reglas nuevas sobre lo ya leído, sin ir a las revistas; `completa` pide `motivo`); guarda los datos en `datos` y no publica. La sesión solo mira el resultado.
    Así no se gastan los tokens del plan esperando.
    **Siempre `ref=main`** (21-dic-2026, N9.303): la caché de Actions (páginas y lecturas) no se ve entre ramas (una rama lee la suya y la de
    la rama por defecto, no al revés), y el autorrelanzado y el cron corren en `main`; una carga lanzada desde otra rama empezaba «en frío» y las

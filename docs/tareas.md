@@ -2,7 +2,7 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**48 abiertas** en 9 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 575 hechas, 106 unidas a otra y 158 descartadas.
+**47 abiertas** en 9 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 576 hechas, 106 unidas a otra y 158 descartadas.
 
 ## 1. Fotos y rapidez en todas las pantallas (4)
 
@@ -100,9 +100,9 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 
 ## 6. Lo que pediste: sellos, búsqueda y ponerse al día sin cargas enormes (1)
 
-19. **N9.477** — Trabajar sin cargas completas: un cambio de código recalcula solo las fases afectadas y las que dependen de ellas, sobre lo ya guardado; la carga normal es la incremental (21 días); la completa, solo la primera vez o al ampliar los años. (a) comprobar que esta carga deja los candidatos en `datos` (el 21-dic no había: «candidatos previos: no», por eso hubo que hacerla completa); (b) ejecutar de verdad una incremental y medirla; (c) que el workflow no acepte `completa` si ya hay candidatos, salvo que se pida expresamente con motivo; (d) al cambiar código, calcular qué fases tocan y lanzar solo esas (`fases=` ya existe, hoy se elige a mano).
+19. **N9.477** · en curso — Trabajar sin cargas completas: un cambio de código recalcula solo las fases afectadas y las que dependen de ellas, sobre lo ya guardado; la carga normal es la incremental (21 días); la completa, solo la primera vez o al ampliar los años. (a) comprobar que esta carga deja los candidatos en `datos` (el 21-dic no había: «candidatos previos: no», por eso hubo que hacerla completa); (b) ejecutar de verdad una incremental y medirla; (c) que el workflow no acepte `completa` si ya hay candidatos, salvo que se pida expresamente con motivo; (d) al cambiar código, calcular qué fases tocan y lanzar solo esas (`fases=` ya existe, hoy se elige a mano).
    - Se comprueba: Una incremental real terminada y medida, y una prueba que cambia una regla de clasificación y no hace ninguna petición de red a las fuentes
-   - Encontrado: 22-dic: que un cambio de regla no obligue a otra carga de 13 horas y que los datos se pongan al día con una incremental (estimada en 1,3 a 3,5 h, sin medir). Los candidatos ya están en datos (32 ficheros); falta una incremental real medida y lanzar solo las fases afectadas Hay un borrador del 20-dic con pruebas (huella por fase y reintentos) en la copia local worktree-agent-a82d62c92fe758baa, sin subir: mirarlo antes de empezar
+   - Encontrado: 22-dic: (c) hecho: la completa no empieza si ya hay discos leídos, salvo que se escriba el motivo; (d) hecho de la forma sencilla: modo=recalcular aplica reglas nuevas a lo ya leído sin ir a las revistas (esas fases sumaron 9 min en la última carga, frente a más de 7 h). Se descartó el borrador del 20-dic (huella por fase): repetía fases por cualquier comentario del código. Falta (b): una incremental real medida, y un recálculo real.
 
 ## 7. Que el estado y las pruebas digan la verdad (1)
 
@@ -157,7 +157,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: Tras una carga, ningún disco sin identificar repite el título de otro cuyo artista está dentro de su nombre
    - Encontrado: 22-dic: hecho y repasados los 56 uno a uno con los datos del 21-dic. Falta verlo en una carga
 
-## 9. Orden interno, lo último (9)
+## 9. Orden interno, lo último (8)
 
 34. **N9.424** — Terminar la muestra de referencia: rellenar las 39 filas por revisar y reasignar ids a los 13 discos desaparecidos (la muestra actual la etiquetó Claude, no una persona, y es optimista).
    - Se comprueba: Prueba: validar no cuenta filas por revisar ni desaparecidas
@@ -170,44 +170,41 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Encontrado: 22-dic: Hará falta si se añaden muchos años; hoy el fichero mayor (discos.json, 59 MB) va por el 56 % del límite.
    - 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-02 N9.205 trocear discos y descartados por mes; ea-02 N9.211 almacen.particion configurable; ea-01 §7 N9.211 estado y huella por partición; ea-08 N9.209 universo.anios y volcados.yaml como fuente única del rango; ea-06 §7.3 discos por año.
    - 21-dic: HECHO: scraper/particiones.py (clave mes/trimestre/anio, trozos .jsonl.gz por partición atómicos, huella y estado por partición: añadir un año ejecuta solo ese año), config.yaml → particiones, prueba tests/test_particiones.py (100.000 discos sintéticos, ningún fichero > 20 MB). FALTA: engancharlo a discos/descartados (almacen.py, datos_io.py) y a las fases con `particiones:` de data/fases.yaml; candidatos_io ya parte por mes; ventana de años única (ventana.anios_completos/volcados.yaml).
-37. **N9.103-2.15** — Mover etiquetas_extra.json y bandcamp.json al almacén y borrar el volcado duplicado.
-   - Se comprueba: Pruebas verdes y ficheros fuera de datos.
-   - Encontrado: 22-dic: un fichero de 25 MB se reescribe entero cada 100 discos; llevarlo al almacén ahorra tiempo y riesgo de fichero cortado. La parte del volcado repetido es N9.518
-38. **N9.548** · en curso — Ficheros viejos que nadie borra al generar la web: 263 calendarios de artistas, mejores, listas y 756 copias de portadas sin disco.
+37. **N9.548** · en curso — Ficheros viejos que nadie borra al generar la web: 263 calendarios de artistas, mejores, listas y 756 copias de portadas sin disco.
    - Se comprueba: Un artista sin discos por salir no conserva su calendario
    - Encontrado: 22-dic: hecho para calendarios, «mejores» y listas: se generan en carpeta nueva cada vez. Quedan las 756 copias de portadas sin disco: se quitan con el resto de copias viejas al terminar N9.503, enseñando antes cuáles son
-39. **N9.553** · en curso — Contraste medido de verdad en cada envío y no guardado en un fichero del 13-dic; y presupuesto de rendimiento sin los topes retirados.
+38. **N9.553** · en curso — Contraste medido de verdad en cada envío y no guardado en un fichero del 13-dic; y presupuesto de rendimiento sin los topes retirados.
    - Se comprueba: Bajar a propósito el contraste de una pestaña la pone en rojo
    - Encontrado: 22-dic: el contraste se mide en cada subida con axe-core en 30 pantallas y tres tamaños. Quedan los topes retirados del presupuesto, tras las portadas (N9.109)
-40. **N9.562** — Al terminar la web: reponer la actualización automática de datos (recogida semanal, reanudación y portadas del día), quitada el 19 y el 22-dic a petición del usuario. Antes, que una ejecución sin nada pendiente acabe sin probar ni publicar: la del 22-dic a las 12:06 probó una copia incompleta y dio rojo.
+39. **N9.562** — Al terminar la web: reponer la actualización automática de datos (recogida semanal, reanudación y portadas del día), quitada el 19 y el 22-dic a petición del usuario. Antes, que una ejecución sin nada pendiente acabe sin probar ni publicar: la del 22-dic a las 12:06 probó una copia incompleta y dio rojo.
    - Se comprueba: El usuario da la web por terminada; una ejecución sin nada pendiente acaba en verde sin validar ni publicar
-41. **N9.101** — ¿Pasar los datos de trabajo a una base de datos y dejar de guardarlos como ficheros en git? Lo pediste el 13-dic (mensaje 324).
+40. **N9.101** — ¿Pasar los datos de trabajo a una base de datos y dejar de guardarlos como ficheros en git? Lo pediste el 13-dic (mensaje 324).
    - Se comprueba: Una carga entera sin subir ficheros de trabajo a git, con la web igual que antes
    - Encontrado: El usuario decidió el 22-dic (mensaje 489): más adelante. No proponerlo de nuevo antes de terminar la web. Recomendación: no ahora. Son semanas de trabajo que no se notan en la web; hoy el fichero mayor va por el 56 % del límite. Sí, si se amplían los años (N9.492).
-46. **N9.559** — Partir scraper/artistas.py (1.150 líneas con seis trabajos distintos en un fichero) por trabajo: fichas, fama, biografías, nombres y salida. Y al acabar el repaso, quitar data/revision_ficheros.yaml y su prueba, que solo vigilan papeleo.
+45. **N9.559** — Partir scraper/artistas.py (1.150 líneas con seis trabajos distintos en un fichero) por trabajo: fichas, fama, biografías, nombres y salida. Y al acabar el repaso, quitar data/revision_ficheros.yaml y su prueba, que solo vigilan papeleo.
    - Se comprueba: tests/test_artistas_datos.py, test_artistas_calidad.py y test_n9313_artistas_subpasos.py en verde sin cambiar lo que comprueban
    - Encontrado: 22-dic: los otros 24 ficheros marcados ya están resueltos (quitados, corregidos o con motivo para quedarse en data/revision_ficheros.yaml).
    - Un fichero por trabajo dentro de scraper/artistas/
 
 ## 10. Esperan una decisión tuya (6)
 
-42. **N9.425** · Decisión del usuario — ¿Quitar vaporwave (681 discos entran solo por esa etiqueta) y R&B (373)? Son géneros ajenos a los que pediste.
+41. **N9.425** · Decisión del usuario — ¿Quitar vaporwave (681 discos entran solo por esa etiqueta) y R&B (373)? Son géneros ajenos a los que pediste.
    - Se comprueba: Decisión del usuario registrada en data/peticiones.yaml y alias aplicados con prueba, o rechazados con motivo
    - Encontrado: Recomendación: quitar los dos. Medido el 22-dic: 421 discos están en «soul-blues y R&B» y en 287 es su único género, casi siempre por la etiqueta «R&B» sola (Ariana Grande, SZA, Brent Faiyaz).
-43. **N9.406** · Decisión del usuario — ¿Apagar Loudwire (sus condiciones prohíben leerla con programas; aporta 20 discos únicos en 90 días)? ¿Dejar Heavy Harmonies, que también tiene condiciones propias? Deezer seguiría solo por su API.
+42. **N9.406** · Decisión del usuario — ¿Apagar Loudwire (sus condiciones prohíben leerla con programas; aporta 20 discos únicos en 90 días)? ¿Dejar Heavy Harmonies, que también tiene condiciones propias? Deezer seguiría solo por su API.
    - Se comprueba: Prueba: cada fuente vetada tiene `motivo` y `terminos.revisado` con fecha; ninguna se lee sin decisión
    - Encontrado: Recomendación: apagar Loudwire y dejar Heavy Harmonies mientras su web lo permita.
-44. **N9.492** · Decisión del usuario — ¿Quieres 20 años de discos? Género, año, orden y sellos caben sin servidor si se recorta el detalle de los años viejos; buscar y combinar filtros sobre 20 años, no. Hoy hay 2025, 2026 y lo anunciado de 2027.
+43. **N9.492** · Decisión del usuario — ¿Quieres 20 años de discos? Género, año, orden y sellos caben sin servidor si se recorta el detalle de los años viejos; buscar y combinar filtros sobre 20 años, no. Hoy hay 2025, 2026 y lo anunciado de 2027.
    - Se comprueba: Medida con 180.000 discos simulados: género y año, género en 20 años por nota, sello y búsqueda con erratas
    - Encontrado: Recomendación: primero dejar bien 2025-2027.
    - 21-dic, medido con 180.000 discos simulados y SQLite leída a trozos (GitHub Pages admite pedir trozos: 206): base de 129 MB; género de 2014 por nota 280 KB en 70 lecturas; género en 20 años por nota 472 KB en 118; un sello 196 KB; lista de sellos 16 KB; buscar «radio» 1.824 KB; género, país y nota a la vez 980 KB. Conclusión: sirve para listas con el orden preparado; para buscar y combinar filtros, no: eso pide un servidor.
    - 22-dic: sin fotos, el sitio pesa 447 MB con dos años: hacia el cuarto llegaría al tope de 1 GB. Repartir también los ficheros de cada año en su propio repositorio, igual que las portadas (N9.503)
-45. **N9.103-3.13** · Decisión del usuario — ¿Enseñar una nota media propia en los discos con 3 medios o más? Está hecha y probada, pero no se enseña.
+44. **N9.103-3.13** · Decisión del usuario — ¿Enseñar una nota media propia en los discos con 3 medios o más? Está hecha y probada, pero no se enseña.
    - Se comprueba: Prueba de umbral.
    - Encontrado: Recomendación: sí, con el número de medios al lado.
-47. **N9.575** — El usuario cambia la clave de Discogs: en discogs.com, Ajustes → Desarrolladores → generar clave nueva, y la guarda en GitHub como DISCOGS_TOKEN (Ajustes del repositorio → Secrets → Actions).
+46. **N9.575** — El usuario cambia la clave de Discogs: en discogs.com, Ajustes → Desarrolladores → generar clave nueva, y la guarda en GitHub como DISCOGS_TOKEN (Ajustes del repositorio → Secrets → Actions).
    - Se comprueba: Con la clave vieja, api.discogs.com/oauth/identity responde 401, y la siguiente carga lee Discogs con la nueva
    - Encontrado: 22-dic: la clave iba en la dirección de cada petición, la dirección se guardaba con la página y esas páginas estuvieron en la rama `datos` hasta el 13-dic: se puede leer en el historial público. Arreglado para adelante (va en la cabecera). Cambiarla solo puede hacerlo el usuario.
-48. **N9.407** · Decisión del usuario — ¿Quitar los discos que solo salen en bases de datos (MusicBrainz, ListenBrainz, Deezer) y que nadie más menciona, o dejarlos?
+47. **N9.407** · Decisión del usuario — ¿Quitar los discos que solo salen en bases de datos (MusicBrainz, ListenBrainz, Deezer) y que nadie más menciona, o dejarlos?
    - Se comprueba: Decisión del usuario; si pide quitarlos, prueba en tests/ de la regla y número de discos que salen
    - Encontrado: Recomendación: dejarlos. Medido el 22-dic: son 9.075 de 18.362. Con las 35 revistas nuevas, 317 ganan crítica. Exigir una segunda señal (dos etiquetas de género, 1.000 seguidores del artista o una crítica) quitaría 2.232; casi todos son discos reales de grupos pequeños.

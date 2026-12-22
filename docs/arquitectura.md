@@ -37,7 +37,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 - Añadir una entidad (por ejemplo, sellos) = una entrada en `data/entidades.yaml`; usa la tabla genérica `entidad` del almacén. Hoy no hay ninguna.
 
 ### El orquestador (`python -m scraper.pipeline`)
-- Opciones: `--incremental`, `--nueva`, `--git`, `--solo-reanudar`, `--desde=`, `--fases=`, `--solo=` (fuentes), `--fechas=`, `--humo`.
+- Opciones: `--incremental`, `--nueva`, `--git`, `--solo-reanudar`, `--recalcular`, `--con-motivo`, `--desde=`, `--fases=`, `--solo=` (fuentes), `--fechas=`, `--humo`.
 - Códigos de salida: 0 terminó, 1 falló una fase, 2 parámetro malo, **75 parada parcial** (a propósito, se reanuda).
 - Estado en `data/estado_pipeline.json`. Las ejecuciones a la carta (`--fases`, `--desde`, `--solo`, `--fechas`) usan `data/estado_pipeline_manual.json`, nuevo en cada pasada, y no pisan una carga a medias.
 - Una carga a medias se puede reanudar durante 7 días desde la última reanudación.
@@ -76,8 +76,8 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 
 | Workflow | Cuándo | Qué |
 |---|---|---|
-| `semanal.yml` | cada día 04:47 y a mano | la diaria **solo reanuda** algo a medias; a mano: `incremental`, `completa`, `reanudar`, `humo`, con `fases`, `solo`, `fechas` |
-| `portadas.yml` | cada día 02:19 | si faltan portadas propias, lanza `semanal` con `fases=portadas,web` |
+| `semanal.yml` | solo a mano hasta que la web esté terminada (N9.562) | `incremental` (lo normal), `recalcular` (reglas nuevas sobre lo ya leído, sin ir a las revistas), `reanudar`, `humo` y `completa` (pide `motivo` si ya hay discos), con `fases`, `solo`, `fechas` |
+| `portadas.yml` | solo a mano (N9.562) | si faltan portadas propias, lanza `semanal` con `fases=portadas,web` |
 | `vigilante.yml` | cada día 07:23 | datos viejos (8 días), carga a medias (36 h), volcado viejo (14 días), caché llena (70 %), fallos nuevos; comenta en la petición #30 |
 | `volcados.yml` | domingo 06:41 | construye los índices del volcado de MusicBrainz |
 | `universo.yml` | día 8, 03:17 | cuenta cuántos discos existen de nuestros géneros |

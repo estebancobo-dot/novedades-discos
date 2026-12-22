@@ -15,6 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 import os
 import re
 import threading
+import time
 import urllib.parse
 from collections import Counter
 
@@ -49,6 +50,7 @@ class Extras:
         self.nav, self.cfg, self.ruta = nav, cfg, ruta_cache
         self.cache = json.load(open(ruta_cache, encoding="utf-8")) if os.path.exists(ruta_cache) else {}
         self.parecido = float(cfg.get("similitud_minima", 0.86))      # nombre y título que devuelve una búsqueda por texto: lo que se tienen que parecer
+        self.guardado = time.monotonic()
         self.bloqueos: dict[str, str] = {}
         self.consultas = Counter()   # peticiones que llegaron a la capa HTTP (con caché incluida): las usan los topes
         self.reales = Counter()      # las que salieron a la red (R10/E1: contadores honestos, por servicio)
@@ -58,7 +60,16 @@ class Extras:
         self.vacias = Counter()      # E6: respondió 200 con un JSON vacío ({} o []): señal de formato cambiado o servicio caído
         self.estado_ultimo = threading.local()   # E7: estado HTTP de la última petición de ESTE hilo (404 ≠ error)
 
+    def guardar_a_ratos(self) -> bool:
+        """N9.103-2.15: escribir el fichero entero cuesta 1,4 s (25 MB) y se hacía cada 100 discos: unos 4 min por carga completa. Ahora, como mucho una
+        vez cada `guardar_cada_seg`; al parar o al terminar se guarda siempre."""
+        if time.monotonic() - self.guardado < float(self.cfg.get("guardar_cada_seg", 60)):
+            return False
+        self.guardar()
+        return True
+
     def guardar(self):
+        self.guardado = time.monotonic()
         for _ in range(5):          # otro hilo puede estar añadiendo una entrada justo ahora
             try:
                 guardar_json(self.ruta, dict(self.cache), ensure_ascii=False, indent=0, sort_keys=True)
@@ -607,7 +618,7 @@ def main():
                 pendientes += p_
                 resueltos += r_
                 if n % 100 == 0:
-                    ex.guardar()
+                    ex.guardar_a_ratos()
                     print(f"  {n}/{len(candidatos)} · consultas {dict(ex.consultas)}", flush=True)
             if ini + bloque < len(lista):
                 ex.guardar()
