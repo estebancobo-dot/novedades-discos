@@ -2,15 +2,12 @@
 import datetime as dt
 import time
 from types import SimpleNamespace
-from unittest import mock
 
 import pytest
-import requests
 
 from scraper.config import cargar_config
 from scraper.http import Navegador
 from scraper.musicbrainz import MusicBrainz
-from scraper.util import normalizar
 
 
 @pytest.fixture

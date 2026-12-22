@@ -1,7 +1,6 @@
 """Prototipo del volcado de MusicBrainz (A6/R5): lectura en streaming de un .tar.xz y emparejado exacto."""
 import io
 import json
-import lzma
 import tarfile
 
 from scraper.volcado_mb import indexar, lineas_volcado

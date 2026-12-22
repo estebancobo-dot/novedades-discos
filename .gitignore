@@ -4,7 +4,6 @@ data/cache/http/
 .venv/
 data/cache/lecturas/
 node_modules/
-servidor/.wrangler/
 data/etiquetas_pendientes.json
 data/respuestas_llm.json
 .coverage

@@ -4,7 +4,7 @@ import os
 import subprocess
 import sys
 
-from scraper import estado, pipeline, punto_control
+from scraper import pipeline, punto_control
 
 FASE_JUGUETE = """
 import sys
@@ -27,12 +27,11 @@ def test_fase_de_juguete_vuelca_unidades_y_el_orquestador_las_recoge(tmp_path):
     vol_json = json.loads(vol.read_text(encoding="utf-8"))
     u = vol_json["unidades"]
     assert (u["hechas"], u["total"]) == (10, 10) and len(u["muestras"]) >= 2
-    # lo mismo que hace pipeline.py: copia `unidades` a la fase; estado.py estima con ellas
+    # lo mismo que hace pipeline.py: copia `unidades` a la fase
     fase: dict = {}
     if vol_json.get("unidades"):
         fase["unidades"] = vol_json["unidades"]
     assert pipeline.cargar_estado(str(vol)).get("unidades") == fase["unidades"]
-    assert estado.estimar_restante([[0, 0], [10, 5]], 10) == 10.0
 
 
 def test_las_unidades_sobreviven_al_volcado_de_contadores(tmp_path):

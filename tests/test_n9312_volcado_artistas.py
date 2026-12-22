@@ -95,21 +95,6 @@ def test_un_indice_cortado_no_se_carga(volcados, tmp_path):
     assert IndiceArtistas.cargar(str(tmp_path / "corto.jsonl.gz")) is None
 
 
-def test_origen_del_volcado_coincide_con_la_ficha_de_la_api(volcados, tmp_path):
-    """El origen sacado del volcado (recortado) es el mismo que el de la ficha completa de la API (medida real: ≥ 99 % en 300)."""
-    from scraper.volcado_mb import IndiceArtistas, comparar_origen, construir_artistas
-    cfg = _cfg()
-    cfg["volcados"]["artistas"]["minimo_filas"] = cfg["volcados"]["grupos"]["minimo_filas"] = 1
-    salida = tmp_path / "s.jsonl.gz"
-    construir_artistas(cfg, {"artistas": volcados[0], "grupos": volcados[1]}, {A1, A2}, set(), str(salida), "v")
-    ind = IndiceArtistas.cargar(str(salida))
-    api = {A1: _artista(A1, "Los Conocidos"), A2: _artista(A2, "Otro Grupo", alias=["The Otros"])}
-    api[A2]["country"] = "CA"                                                  # una discrepancia de dos
-    r = comparar_origen(ind, api)
-    assert r["comparados"] == 2 and r["pais_igual"] == 1 and r["pct_pais"] == 50.0
-    assert comparar_origen(ind, {A1: api[A1]})["pct_pais"] == 100.0
-
-
 def test_artistas_no_consulta_musicbrainz_para_los_que_estan_en_el_indice(volcados, tmp_path, monkeypatch):
     from scraper.volcado_mb import IndiceArtistas, construir_artistas
     cfg = _cfg()
@@ -123,7 +108,6 @@ def test_artistas_no_consulta_musicbrainz_para_los_que_estan_en_el_indice(volcad
             Nav.llamadas.append(url)
             raise ConnectionError("sin red en la prueba")
 
-    import datetime as dt
     discos = [{"artista": "Los Conocidos", "mbid_artistas": [A1]}, {"artista": "Otro Grupo", "mbid_artistas": [A2]}]
     ind = IndiceArtistas.cargar(str(salida))
     assert ind and ind.edad_dias() == 0

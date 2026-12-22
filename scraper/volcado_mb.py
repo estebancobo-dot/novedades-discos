@@ -241,7 +241,6 @@ def descargar_artistas(forzar: bool = False) -> int:
     """`artistas [--forzar]` (N9.312): baja `artist.tar.xz` y `release-group.tar.xz` del último volcado en streaming (nunca enteros en disco),
     se queda con nuestros artistas (data/volcados.yaml) y escribe el índice `rutas.indice_volcado_artistas`. Imprime los segundos y MB/s de
     cada volcado: es la medida que falta del runner."""
-    import time
 
     from .config import RAIZ, cargar_config, cargar_yaml, ruta
     from .http import Navegador
@@ -540,23 +539,6 @@ class IndiceArtistas:
             return ((hoy or dt.date.today()) - dt.date.fromisoformat(self.fecha)).days
         except ValueError:
             return None
-
-
-def comparar_origen(ind: IndiceArtistas, api: dict[str, dict], tax=None) -> dict:
-    """Equivalencia con la API (tarea A9): para cada artista que está en el índice y en `api` ({mbid: ficha de la API}) compara el `origen()` de
-    las dos fichas. → {comparados, pais_igual, pct_pais, origen_igual, pct_origen}. El umbral (≥ 99 %) lo pone quien lo mide."""
-    from .artistas import origen
-    comp = pais = igual = 0
-    for m, ficha_api in api.items():
-        local = ind.ficha(m)
-        if not local:
-            continue
-        comp += 1
-        a, b = origen(ficha_api, tax), origen(local, tax)
-        pais += a.get("pais") == b.get("pais")
-        igual += a == b
-    return {"comparados": comp, "pais_igual": pais, "pct_pais": round(100 * pais / comp, 1) if comp else 0.0,
-            "origen_igual": igual, "pct_origen": round(100 * igual / comp, 1) if comp else 0.0}
 
 
 if __name__ == "__main__":

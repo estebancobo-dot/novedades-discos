@@ -17,7 +17,6 @@ import hashlib
 import json
 import os
 import re
-import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 import sys
@@ -35,7 +34,7 @@ from .lectores import Item, ResultadoFuente, leer_fuente, primera_frase
 from .musicbrainz import MusicBrainz, alarma_repetidas
 from .pipeline import identidad_ejecucion
 from .resenas import es_resena_por_url
-from .util import clave, fraccion_no_latina, limpiar, normalizar, parse_fecha, restar_meses
+from .util import clave, fraccion_no_latina, limpiar, normalizar, restar_meses
 
 NUMEROS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
                                        "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}

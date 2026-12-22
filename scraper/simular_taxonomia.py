@@ -9,7 +9,6 @@ pero los subgéneros actuales se trasladan uno a uno, así que la diferencia es 
 from __future__ import annotations
 
 import json
-import os
 import sys
 from collections import Counter
 

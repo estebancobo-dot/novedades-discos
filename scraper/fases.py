@@ -87,11 +87,6 @@ def cargar_fases(fichero: str | None = None) -> list[tuple[str, str, list[str]]]
     return ordenar(d)
 
 
-def particiones_de(nombre: str, fichero: str | None = None) -> dict | None:
-    """`particiones:` de una fase en data/fases.yaml (None si no tiene)."""
-    return ((leer_definicion(fichero) or {}).get(nombre) or {}).get("particiones")
-
-
 def contratos_extra(fichero: str | None = None) -> dict:
     """`lee`/`escribe` que data/fases.yaml declara por fase (para completar data/contratos.yaml)."""
     return {n: {k: list(d[k]) for k in ("lee", "escribe") if d.get(k) is not None}

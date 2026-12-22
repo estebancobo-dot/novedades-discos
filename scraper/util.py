@@ -15,9 +15,6 @@ try:        # N9.81-E3: rapidfuzz (en requirements.txt) es ~36 veces más rápid
 except ImportError:                                  # pragma: no cover
     _fuzz = None
 
-MARCAS = "«»⟦⟧⟪⟫"
-
-
 def limpiar(valor: str | None) -> str | None:
     """Quita marcas internas, entidades y espacios sobrantes."""
     if valor is None:

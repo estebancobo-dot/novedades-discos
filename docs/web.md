@@ -104,7 +104,7 @@ falla al 90 %. Cloudflare Pages gratis no vale: 20.000 ficheros como máximo y h
 ### Qué se mide solo
 En cada subida: `web.mjs` en tres partes, `fluidez.cjs` tres veces, `vitales.cjs` (tiempos + axe en portada, ficha y artista) y WebKit informativo. Tras publicar: `publicada.cjs` contra la web real.
 Con Playwright Test (`pantallas/`), en dos idiomas y tres tamaños: cada pantalla en sus cuatro vistas, contraste, tamaños y foco con axe-core (`accesible.spec.cjs`) y las funciones que nadie más usa (`funciones.spec.cjs`).
-A mano, a propósito: `rendimiento.cjs` (móvil lento) y `servidor.mjs` (piloto del servidor de consultas). Cualquier otro sin lanzar pone `tests/test_workflow.py` en rojo.
+A mano, a propósito: `rendimiento.cjs` (móvil lento). Cualquier otro sin lanzar pone `tests/test_workflow.py` en rojo.
 
 ### Decisiones: lo adoptado de otras webs
 Nota en caja con palabra y barra (Metacritic); datos etiqueta → valor (AllMusic); orden por fama y listas de medios por año (AOTY); reseñas a 6 y listas a 5 plegadas; Escuchar y Comprar antes de la crítica

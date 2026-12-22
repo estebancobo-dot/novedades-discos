@@ -311,7 +311,7 @@ La lista de N9.489 (17 requisitos) está vieja: C1, J4, R30, R31, R42, X102, X13
 
 ## Cuántos años caben sin servidor
 
-- **El usuario no quiere crear una cuenta** sin garantía de coste y de resultado: el prototipo de `servidor/` queda parado (N9.485).
+- **El usuario no quiere crear una cuenta** sin garantía de coste y de resultado: el prototipo se borró el 22-dic (N9.547; está en el historial de git, N9.485).
 - **Hecho sin servidor (N9.488):** recuento por género y año dentro de `inicio.json`, `data/genero/<clave>-<año>.json` y Mi música con los ficheros de sus artistas. Un género de un año pesa lo mismo con 2 años que con 20.
 - **Medido con 180.000 discos simulados** en una SQLite publicada como fichero y leída a trozos: las listas con el orden preparado piden 200–470 KB, pero en 50–120 lecturas; la búsqueda (1,8 MB) y combinar filtros (1 MB) no salen bien.
 - **Conclusión:** género, año, orden y sellos caben sin servidor. Una búsqueda como la de Spotify y cualquier combinación de filtros sobre 20 años piden un servidor con base de datos. Se decide antes de cargar años viejos (N9.492).

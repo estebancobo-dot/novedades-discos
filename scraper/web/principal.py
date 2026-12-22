@@ -29,7 +29,7 @@ from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
 from .portadas import _portadas, compactar, compactar_portada, es_nuestra, hosts_imagen, portada_permitida, tono
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, regenerar_previa
 from ..resenas import cargar_medios, deduplicar_medios
-from .resenas import cita, es_destacado, etiquetas_visibles, listas_con_foto, listas_por_medio, medios_filtro, nombre_publico, nota_10, nota_agregada_disco, puestos_del_anio, puntuacion, resumen
+from .resenas import cita, es_destacado, etiquetas_visibles, listas_con_foto, listas_por_medio, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
 
 
 def _hay_variantes(indice) -> bool:

@@ -33,6 +33,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt   # sin esto el glob recorre todo el repo (miles de archivos de datos) y falla con «Maximum call stack size exceeded»
       - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: ruff check scraper scripts tests      # código sin uso y nombres que no existen (ruff.toml)
       # N1.3: el código no guarda datos generados; las pruebas los toman de la rama `datos` y regeneran lo que depende del código
       - name: Datos reales de la rama datos
         run: |

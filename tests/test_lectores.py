@@ -52,7 +52,7 @@ def test_rss_paginado_para_al_llegar_a_lo_antiguo(nav_falso, hoy):
     nav = nav_falso({"https://x.example/feed": RSS, "https://x.example/feed?p=2": RSS_VIEJO,
                      "https://x.example/feed?p=3": RSS})
     cfg = cfg_rss(paginacion={"plantilla": "https://x.example/feed?p={n}", "desde": 2, "hasta": 3})
-    res = leer_fuente(nav, cfg, hoy, desde=dt.date(2026, 6, 1))
+    leer_fuente(nav, cfg, hoy, desde=dt.date(2026, 6, 1))
     assert "https://x.example/feed?p=3" not in nav.pedidas     # la página 2 ya era toda antigua
 
 

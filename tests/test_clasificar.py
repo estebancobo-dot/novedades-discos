@@ -223,7 +223,7 @@ def test_cambiar_un_peso_cambia_el_resultado():
 
 def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, monkeypatch):
     """T-D2: con las mismas reglas y entradas no se repite; T-D1: si cambia el mapeo, cuenta cuántos discos cambian de subgénero."""
-    import json, shutil
+    import json
     from scraper import clasificar as C
     cfg = C.cargar_config()
     R = dict(cfg["rutas"])
@@ -263,7 +263,6 @@ def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, 
 def test_disco_danado_no_para_la_fase(tmp_path, monkeypatch):
     """T-C1: un registro roto se aparta con su motivo y los demás siguen."""
     import json
-    import shutil
     from scraper import clasificar as c
     cfg = c.cargar_config()
     for k in ("candidatos", "descartados", "discos", "mapeo_etiquetas", "estado_fuentes"):

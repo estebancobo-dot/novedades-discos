@@ -1,5 +1,5 @@
 """Si Wikipedia frena (429/bloqueo), la fase «criticas» no tumba la ejecución: avisa, no insiste y deja seguir."""
-import json, os
+import json
 from scraper import criticas_wikipedia as cw
 from scraper.http import Bloqueado
 

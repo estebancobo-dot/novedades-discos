@@ -3,7 +3,6 @@
 #   args:        argumentos extra (lista)
 #   depende:     fases que deben ir antes. El orden de ejecución es el topológico; a igualdad, el de este fichero.
 #   lee/escribe: opcionales; si se ponen, completan data/contratos.yaml (que manda si la fase está en los dos)
-#   particiones: opcional; {por: anio|trimestre|mes} → la fase se ejecuta por partición (N9.324, scraper/particiones.py)
 # Si este fichero falta, el pipeline usa la lista que trae scraper/fases.py (FASES_POR_DEFECTO): mismo orden y mismos argumentos.
 fases:
   recoger:          {modulo: scraper.recoger,            depende: []}

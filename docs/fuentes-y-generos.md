@@ -232,10 +232,7 @@ añade lo reciente y lo que Wikipedia no recoge. Orden por retorno y por riesgo.
 | 4 | Clash | **descartado** | el 20-dic-2026 `sitemap_index.xml` contestó 403 de Cloudflare: bloqueo, parar y no insistir (regla del usuario); solo entra por Wikipedia (252 reseñas) | 0–10 | — | 252 | — |
 | 5 | AllMusic | **descartado** | 403 con Cloudflare («Just a moment»): bloqueo, parar y no insistir (regla del usuario); solo entra por Wikipedia (444 reseñas) | estrellas | — | 444 | — |
 
-Aviso de método: `python -m scraper.medios_rendimiento` (sin red) solo ordena; sobrevalora porque los discos sin reseña son los más oscuros. Estado (20-dic-2026): `scraper/medios_lectores.py` tiene
-el lector de Pitchfork (feed + ficha, probado con una ficha y un feed reales recortados en `tests/fixtures/medios/`) y el de Consequence (sitemap + ficha JSON-LD,
-probado **solo con fixture sintética**: el sitio no contestó y su estructura real está sin verificar). Todo pasa por `Navegador` (robots, ritmo) y se salta las
-URL con «?» o de las rutas vetadas (`urls_vetadas`). Aún no se llama desde el pipeline (no se tocó `scraper/pipeline.py`); falta engancharlo y decidir el tope por carga.
+Decidido el 22-dic (N9.509): ninguno de los cinco se lee directamente. De Pitchfork y Consequence no se pudieron leer las condiciones de uso; sus reseñas siguen llegando por Wikipedia (309 de Pitchfork).
 
 ## Webs revisadas y por qué se usan o no
 
@@ -524,7 +521,7 @@ Model2Vec es lo único con cifras aceptables, pero ahorraría minutos de Wikidat
 ### TheAudioDB: solo para el género
 
 **Pregunta:** ¿vale TheAudioDB como segunda opinión de los campos del ARTISTA (país, año de inicio, biografía), además de lo que ya aporta al género del disco?
-**Medida** (`scraper/theaudiodb_artistas.py`; muestra guardada de 400 artistas en `tests/fixtures/theaudiodb_muestra.json`; la prueba reproduce tabla y decisión;
+**Medida** (muestra de 400 artistas; el código de la medida se borró el 22-dic, N9.547;
 clave pública 123, mismo corte de nombre ≥ 0,86 que `enriquecer.theaudiodb`):
 
 | Medida | Resultado |

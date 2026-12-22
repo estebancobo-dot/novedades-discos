@@ -1,5 +1,4 @@
 """N9.31: artistas parecidos de ListenBrainz (guardado, límite por ejecución, parada ante 429, solo los que están en la web)."""
-import json
 import scraper.artistas as A
 
 

@@ -65,11 +65,11 @@ def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
         frase = next(iter(d.get("dicen") or []), "")
         cuerpo = (f'<p>{escape(d["artista"])} · {escape(desc)}</p>' + (f'<p>{escape(frase)}</p>' if frase else "")
                   + (f'<p><a href="../a/{k_art}.html">{escape(d["artista"])}</a></p>' if k_art else ""))
-        meta = [f'<meta property="og:type" content="music.album">',
+        meta = ['<meta property="og:type" content="music.album">',
                 f'<meta property="og:title" content="{escape(nombre, {chr(34): "&quot;"})}">',
                 f'<meta property="og:description" content="{escape(desc, {chr(34): "&quot;"})}">',
                 f'<meta name="description" content="{escape(nombre + " · " + desc, {chr(34): "&quot;"})}">',
-                f'<meta property="og:site_name" content="Cara A">']
+                '<meta property="og:site_name" content="Cara A">']
         if img:
             meta += [f'<meta property="og:image" content="{escape(img, {chr(34): "&quot;"})}">',
                      '<meta name="twitter:card" content="summary_large_image">']

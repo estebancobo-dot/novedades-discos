@@ -230,7 +230,7 @@ def test_guardar_json_es_atomico(tmp_path):
 
 
 def test_pagina_de_verificacion_en_cache_no_se_reutiliza(nav):
-    import hashlib, json as _j
+    import json as _j
     url = "https://web.example/lista"
     ruta = nav._ruta_cache(url)
     os.makedirs(os.path.dirname(ruta), exist_ok=True)

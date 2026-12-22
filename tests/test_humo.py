@@ -1,8 +1,6 @@
 """N9.81-H: la prueba de humo (scraper/humo.py) con red simulada: páginas sembradas en la caché, sin salir a internet."""
-import datetime as dt
 import json
 import os
-import shutil
 import sys
 
 import pytest
@@ -118,7 +116,7 @@ def _preparar(tmp_path, monkeypatch, fases, humo_extra=None):
 
 def test_humo_recorre_las_fases_mide_cada_una_y_restaura_la_configuracion(tmp_path, monkeypatch, capsys):
     fases = [("recoger", "scraper.recoger", []), ("clasificar", "scraper.clasificar", []), ("informe", "scraper.informe", []), ("web", "scraper.web", [])]
-    tmp = _preparar(tmp_path, monkeypatch, fases)
+    _preparar(tmp_path, monkeypatch, fases)
     # una salida antigua que debe quitarse al empezar de cero
     os.makedirs(tmp_path / "data", exist_ok=True)
     (tmp_path / "data/discos.json").write_text(json.dumps([{"id": "viejo"}]), encoding="utf-8")
@@ -154,7 +152,7 @@ def test_humo_falla_con_claridad_si_una_fase_falla_pero_sigue_con_las_demas(tmp_
 
 
 def test_humo_para_una_fase_que_pasa_de_su_tope(tmp_path, monkeypatch, capsys):
-    tmp = _preparar(tmp_path, monkeypatch, [("lenta", "fase_lenta", [])], {"max_segundos_fase": {"default": 2}})
+    _preparar(tmp_path, monkeypatch, [("lenta", "fase_lenta", [])], {"max_segundos_fase": {"default": 2}})
     import time
     from scraper import pipeline as P
     t0 = time.time()

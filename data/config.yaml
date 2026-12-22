@@ -7,12 +7,6 @@ ventana:
   meses_adelante: 6       # ...y anunciados hasta dentro de N meses ("próximamente")
   anios_completos: [2025, 2026] # años enteros que se recogen además de los últimos N meses
 
-# N9.324: partición de los datos y del trabajo en el tiempo (scraper/particiones.py): por = mes | trimestre | anio.
-# `anios` = años que cubre la carga; vacío = los de `ventana.anios_completos`. Añadir un año ejecuta solo ese año.
-particiones:
-  por: mes
-  anios: []
-
 # N9.102-P3: UNA regla de caducidad por servicio (antes cinco relojes sueltos: peticiones.cache_horas, cache_404_horas,
 # recogida.dias/dispersion/factor_reintento_musicbrainz). Es la única fuente: lo demás (recogida.*) apunta aquí con anclas YAML.
 # Pendientes de pasar aquí (siguen en su sitio): Deezer 7 días, discografía de artistas 60, biografías 180 (ver arquitectura N9.102-3).
@@ -265,19 +259,6 @@ criticas_wikipedia:
   # `{titulos}` = títulos separados por «|». Si el lote falla, el artículo se lee uno a uno como antes.
   api: {activo: true, lote: 20, url: "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&redirects=1&format=json&formatversion=2&maxlag=5&titles={titulos}"}
 
-# N9.103-3.14: recomprobación de los enlaces de las reseñas (scraper/medios_enlaces.py: solo la lógica; ninguna fase la lanza todavía).
-# Topes para no gastar peticiones: cada enlace se mira cada `cada_dias`; los que fallaron, cada `cada_dias_fallo`; con `fallos_para_muerto`
-# fallos seguidos (404/410) se da por muerto y deja de mirarse (`cada_dias_muerto`: 0 = nunca). Una web que frena (401/403/429) se aparta.
-enlaces_resenas:
-  activo: false
-  cada_dias: 90
-  cada_dias_fallo: 7
-  cada_dias_muerto: 0
-  fallos_para_muerto: 2
-  max_enlaces: 200
-  max_por_web: 15
-  ignorar: ['^https?://([a-z]+\.)?wikipedia\.org/', '^https?://(www\.)?anydecentmusic\.com/', '^https?://(www\.)?metacritic\.com/']
-
 # Búsqueda inversa de reseñas (scraper/busqueda_inversa.py, N0.30, 11-dic-2026): para discos sin reseña, se pregunta al
 # buscador público de WordPress (/wp-json/wp/v2/posts?search=) de las revistas de su género. Fuentes comprobadas el 11-dic
 # (wp-json responde y robots.txt lo permite). Solo se acepta un titular que nombra artista y disco enteros.
@@ -444,8 +425,6 @@ artistas:
               refrescar_dias: 180, reintento_dias: 30, reparto_caducidad_dias: 60,
               lote_wikidata: 50, lote_wikipedia: 20,
               api_wikidata: "https://www.wikidata.org/w/api.php", api_wikipedia: "https://en.wikipedia.org/w/api.php"}
-  # N9.103-5.9: umbrales de la decisión sobre TheAudioDB (scraper/theaudiodb_artistas.py); ganancia = % de los sin país que ganarían país
-  theaudiodb_decision: {acuerdo_pais_min: 95, acuerdo_inicio_min: 80, ganancia_pais_min: 10}
   popularidad: {activo: true, lote: 100, pausa: 1.5, refrescar_dias: 30, sin_dato_dias: 90, reparto_caducidad_dias: 30, guardar_cada_lotes: 10,   # N9.103-5.11
                 url: "https://api.listenbrainz.org/1/popularity/release-group"}
   # Fama del artista (4-dic): oyentes en ListenBrainz y seguidores en Deezer (gratis, sin clave). La web ordena
@@ -714,7 +693,6 @@ volcados:
 humo:
   rama: datos-humo
   ventana_dias: 14                 # recoger lee solo los últimos N días (más un mes por delante)
-  vigencia_horas: 24               # N9.317: una prueba de humo vale para lanzar una carga larga si es del mismo SHA de código y de hace menos de esto
   max_minutos: 25                  # si la ejecución entera pasa de aquí, falla
   max_segundos_fase: {recoger: 600, enriquecer: 420, artistas: 300, portadas: 180, referencias: 240, default: 240}   # una fase que pasa de aquí se para (TERM) y cuenta como fallo
   fuentes: [melodicrock, glide, klof, wikipedia, radar_deezer, radar_listenbrainz, radar_musicbrainz, bandcamp]   # una de cada lector: rss, texto (2: revista y lista), wp_rest, radar_*, sonda

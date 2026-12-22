@@ -6,7 +6,6 @@ import json
 
 from scraper import enriquecer as E
 from scraper.bandcamp import Bandcamp
-from scraper.http import Respuesta
 
 
 class Resp:
