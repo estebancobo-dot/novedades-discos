@@ -5,7 +5,7 @@ Solo para los discos que, con lo ya recogido, no tienen ningún subgénero
   - Wikidata: géneros del artista (P136). API pública, sin clave.
   - Discogs: estilos del disco. API pública; sin clave solo por identificador
     (el enlace sale de MusicBrainz); con DISCOGS_TOKEN también busca.
-  - Last.fm: etiquetas de los oyentes del disco o del artista (necesita LASTFM_KEY).
+  - Deezer: el disco exacto si MusicBrainz trae su enlace; si no, por nombre. TheAudioDB: género del artista, si nada de lo anterior lo resolvió.
 El resultado se guarda en cada candidato (etiquetas_extra) y en una caché."""
 from __future__ import annotations
 
@@ -48,6 +48,7 @@ class Extras:
     def __init__(self, nav: Navegador, cfg: dict, ruta_cache: str):
         self.nav, self.cfg, self.ruta = nav, cfg, ruta_cache
         self.cache = json.load(open(ruta_cache, encoding="utf-8")) if os.path.exists(ruta_cache) else {}
+        self.parecido = float(cfg.get("similitud_minima", 0.86))      # nombre y título que devuelve una búsqueda por texto: lo que se tienen que parecer
         self.bloqueos: dict[str, str] = {}
         self.consultas = Counter()   # peticiones que llegaron a la capa HTTP (con caché incluida): las usan los topes
         self.reales = Counter()      # las que salieron a la red (R10/E1: contadores honestos, por servicio)
@@ -199,7 +200,7 @@ class Extras:
             return []
         mejor = max(d.get("releases", []), key=lambda r: similitud(r.get("title"), titulo), default=None)
         res = []
-        if mejor and similitud(mejor.get("title"), titulo) >= 0.86:
+        if mejor and similitud(mejor.get("title"), titulo) >= self.parecido:
             tipo = "master" if mejor.get("type") == "master" else "release"
             res = self._discogs_estilos(tipo, str(mejor["id"]), sufijo)
         self.cache[k] = res
@@ -258,7 +259,7 @@ class Extras:
                 return {}
             for a in d.get("data", []):
                 st, sa = similitud(a.get("title"), titulo), similitud((a.get("artist") or {}).get("name"), artista)
-                if st >= 0.86 and sa >= 0.86 and st + sa > puntos:
+                if min(st, sa) >= self.parecido and st + sa > puntos:
                     mejor, puntos = a, st + sa
             if mejor:
                 break
@@ -268,15 +269,37 @@ class Extras:
                 d = self._json("deezer", f'https://api.deezer.com/search/album?limit=10&q={urllib.parse.quote(f"artist:{chr(34)}{art2}{chr(34)} album:{chr(34)}{tit2}{chr(34)}")}')
                 for a in (d or {}).get("data", []):
                     st, sa = similitud(a.get("title"), tit2), similitud((a.get("artist") or {}).get("name"), art2)
-                    if st >= 0.86 and sa >= 0.86 and st + sa > puntos:
+                    if min(st, sa) >= self.parecido and st + sa > puntos:
                         mejor, puntos = a, st + sa
         res = {"_no": dt.date.today().isoformat()}
         if mejor:
-            res = {"id": mejor["id"], "url": mejor.get("link"), "tipo": mejor.get("record_type"),
-                   "pistas": mejor.get("nb_tracks"), "portada": mejor.get("cover_medium"),
-                   "portada_grande": mejor.get("cover_xl") or mejor.get("cover_big")}
+            res = self._ficha_deezer(mejor)
         self.cache[k] = res
         return {} if res.get("_no") else res
+
+    def deezer_exacto(self, enlace: str | None, artista: str, titulo: str) -> dict:
+        """N9.103-2.9: el disco del enlace que da MusicBrainz, sin buscar por texto (que confundía «Odyssey of Noise Vol. IV» y «Vol. V»). Si lo
+        encontrado antes por nombre ya es ese mismo disco, no se pide nada. {} = sin enlace o Deezer ya no lo tiene: se busca por nombre."""
+        m = re.search(r"deezer\.com/(?:[a-z-]+/)?album/(\d+)", enlace or "")
+        if not m:
+            return {}
+        k = f"dzi:{m.group(1)}"
+        for previo in (self.cache.get(k), self.cache.get(f"dz:{normalizar(artista)}|{normalizar(titulo)}")):
+            if previo and str(previo.get("id")) == m.group(1):
+                return previo
+        if self.cache.get(k):                       # «no está» de otra carga
+            if not self._toca_reintentar_deezer(self.cache[k], None, int((self.cfg.get("deezer") or {}).get("reintentar_dias", 7))):
+                return {}
+        d = self._json("deezer", f"https://api.deezer.com/album/{m.group(1)}")
+        if d is None:
+            return {}
+        self.cache[k] = self._ficha_deezer(d) if d.get("id") else {"_no": dt.date.today().isoformat()}
+        return self.cache[k] if d.get("id") else {}
+
+    @staticmethod
+    def _ficha_deezer(a: dict) -> dict:
+        return {"id": a["id"], "url": a.get("link"), "tipo": a.get("record_type"), "pistas": a.get("nb_tracks"), "portada": a.get("cover_medium"),
+                "portada_grande": a.get("cover_xl") or a.get("cover_big")}
 
     def canciones_deezer(self, album_id) -> list[dict]:
         """Lista de canciones del disco en Deezer (API pública, sin clave): [{"t": título, "s": segundos, "i": id de
@@ -323,34 +346,6 @@ class Extras:
         except (ValueError, KeyError, TypeError):
             return None
 
-    # ---------------------------------------------------------------- iTunes
-    def itunes(self, artista: str, titulo: str) -> dict:
-        """Disco en Apple (API de búsqueda de iTunes, sin clave): enlace, género, pistas."""
-        k = f"it:{normalizar(artista)}|{normalizar(titulo)}"
-        # las guardadas antes del 29-nov no tienen la portada: se completan (con la respuesta guardada si está)
-        if k in self.cache and (not self.cache[k] or "portada" in self.cache[k]):
-            return self.cache[k]
-        q = urllib.parse.quote(f"{artista} {titulo}")
-        url = f"https://itunes.apple.com/search?entity=album&limit=10&term={q}"
-        d = self._guardada(url) or self._json("itunes", url)
-        if d is None:
-            return self.cache.get(k, {})
-        mejor, puntos = None, 0.0
-        for a in d.get("results", []):
-            st, sa = similitud(a.get("collectionName"), titulo), similitud(a.get("artistName"), artista)
-            if st >= 0.86 and sa >= 0.86 and st + sa > puntos:
-                mejor, puntos = a, st + sa
-        res = {}
-        if mejor:
-            arte = mejor.get("artworkUrl100") or ""
-            res = {"url": mejor.get("collectionViewUrl"), "genero": mejor.get("primaryGenreName"),
-                   "pistas": mejor.get("trackCount"), "fecha": (mejor.get("releaseDate") or "")[:10],
-                   # J1: la portada de Apple (la de 100 px se puede pedir de otros tamaños cambiando "100x100bb")
-                   "portada": arte.replace("100x100bb", "250x250bb") if "100x100bb" in arte else None,
-                   "portada_grande": arte.replace("100x100bb", "1000x1000bb") if "100x100bb" in arte else None}
-        self.cache[k] = res
-        return res
-
     # ----------------------------------------------------------------- Tidal
     def tidal_vivo(self, url: str) -> bool:
         """¿Existe el disco en Tidal? Una página «Not Found» (404) responde sin sesión. N0.17: 3 de 60 enlaces de MusicBrainz estaban muertos.
@@ -372,7 +367,8 @@ class Extras:
         if r.estado not in (200, 404):
             return True
         vivo = r.estado == 200
-        dias = 60 if vivo else 14
+        cad = self.cfg.get("tidal") or {}
+        dias = int(cad.get("dias_vivo", 60) if vivo else cad.get("dias_muerto", 14))
         self.cache[k] = {"vivo": vivo, "hasta": (dt.date.today() + dt.timedelta(days=dias)).isoformat()}
         return vivo
 
@@ -398,33 +394,15 @@ class Extras:
                 return e.get("v", []) if isinstance(e, dict) else e
         if self.consultas["theaudiodb"] >= int(cfg.get("max_por_carga", 1200)):
             return (e.get("v", []) if isinstance(e, dict) else e) if e is not None else []      # 1200 × 2,2 s ≈ 45 min por carga
-        d = self._json("theaudiodb", f"https://www.theaudiodb.com/api/v1/json/123/search.php?s={urllib.parse.quote(artista)}")
+        d = self._json("theaudiodb", cfg["url"].format(artista=urllib.parse.quote(artista)))
         if d is None:
             return (e.get("v", []) if isinstance(e, dict) else e) if e is not None else []     # falló la petición: se conserva lo que había
         a = next(iter((d or {}).get("artists") or []), None)
         res = []
-        if a and similitud(a.get("strArtist"), artista) >= 0.86:
+        if a and similitud(a.get("strArtist"), artista) >= self.parecido:
             res = list(dict.fromkeys(x for x in (a.get("strGenre"), a.get("strStyle")) if x))
         self.cache[k] = {"v": res, "f": dt.date.today().isoformat()}
         return res
-
-    # --------------------------------------------------------------- Last.fm
-    def lastfm(self, artista: str, titulo: str) -> list[str]:
-        clave = os.environ.get(self.cfg.get("lastfm", {}).get("variable_clave", "LASTFM_KEY"), "")
-        if not clave:
-            return []
-        k = f"lfm:{normalizar(artista)}|{normalizar(titulo)}"
-        if k in self.cache:
-            return self.cache[k]
-        base = "https://ws.audioscrobbler.com/2.0/?format=json&autocorrect=1&api_key=" + clave
-        q = "&artist=" + urllib.parse.quote(artista)
-        d = self._json("lastfm", base + "&method=album.gettoptags" + q + "&album=" + urllib.parse.quote(titulo))
-        tags = [t["name"] for t in ((d or {}).get("toptags") or {}).get("tag", []) if int(t.get("count", 0)) >= 10]
-        if not tags:
-            d = self._json("lastfm", base + "&method=artist.gettoptags" + q)
-            tags = [t["name"] for t in ((d or {}).get("toptags") or {}).get("tag", []) if int(t.get("count", 0)) >= 10]
-        self.cache[k] = tags[:12]
-        return self.cache[k]
 
 
 def fusionar_etiquetas_extra(previas: list[dict] | None, nuevas: list[dict]) -> list[dict]:
@@ -442,7 +420,7 @@ def fusionar_etiquetas_extra(previas: list[dict] | None, nuevas: list[dict]) -> 
 
 
 def portada_de_resena(d: dict, nav, roles: dict) -> str | None:
-    """J1 (4-dic): sin portada en Deezer, Apple ni Cover Art Archive, la imagen principal de la página de su reseña
+    """J1 (4-dic): sin portada en Deezer ni Cover Art Archive, la imagen principal de la página de su reseña
     (solo si el archivo lleva el título del disco o "cover"; lectores.portada_de_pagina)."""
     from .lectores import portada_de_pagina
     for r in (d.get("resenas") or []) + (d.get("fuentes") or []):
@@ -458,6 +436,18 @@ def portada_de_resena(d: dict, nav, roles: dict) -> str | None:
             if img:
                 return img
     return None
+
+
+def poner_deezer(d: dict, dz: dict) -> None:
+    """La ficha de Deezer en el disco. Si antes tenía la de otro disco (emparejado por nombre), sus canciones, su portada y su enlace se van con ella."""
+    viejo = d.get("deezer") or {}
+    if viejo.get("id") and viejo["id"] != dz["id"]:
+        d["canciones"] = []
+        if d.get("portada") and d["portada"] == viejo.get("portada"):
+            d["portada"] = None
+        if (d.get("enlaces") or {}).get("deezer") == viejo.get("url"):
+            d["enlaces"]["deezer"] = dz.get("url")
+    d["deezer"] = dz
 
 
 def completar_con_deezer(d: dict, ex: "Extras", cfg: dict) -> bool:
@@ -524,7 +514,6 @@ def main():
     agregadores = [(a, re.compile(a["url"])) for a in config["enriquecimiento"].get("resenas_agregadores") or []]
     usar_deezer = cfg.get("deezer", {}).get("activo")
     usar_canciones = usar_deezer and cfg.get("deezer", {}).get("canciones", True)
-    usar_itunes = cfg.get("itunes", {}).get("activo")
     roles = {f["id"]: f.get("rol") for f in (cargar_yaml(R["fuentes"]).get("fuentes") or []) if f.get("id")}
 
     def procesar(d) -> tuple[int, int]:
@@ -539,9 +528,9 @@ def main():
                 if lista:
                     fusionar_resenas(d, lista, ag["id"])
         if usar_deezer:                          # a todos: enlace, tipo, reproductor y portada
-            dz = ex.deezer(d["artista"], d["titulo"], d.get("fecha"))
+            dz = ex.deezer_exacto((d.get("enlaces") or {}).get("deezer"), d["artista"], d["titulo"]) or ex.deezer(d["artista"], d["titulo"], d.get("fecha"))
             if dz:
-                d["deezer"] = dz
+                poner_deezer(d, dz)
                 d.setdefault("enlaces", {}).setdefault("deezer", dz.get("url"))
                 if not d.get("portada") and dz.get("portada"):
                     d["portada"] = dz["portada"]
@@ -564,23 +553,10 @@ def main():
         if cfg.get("discogs", {}).get("activo"):
             extra += [{"etiqueta": e, "origen": "discogs"}
                       for e in ex.discogs(d.get("enlaces", {}).get("discogs"), enl_art.get("discogs"), d["titulo"])]
-        if cfg.get("lastfm", {}).get("activo"):
-            extra += [{"etiqueta": e, "origen": "lastfm"} for e in ex.lastfm(d["artista"], d["titulo"])]
         if not d.get("portada") and not (d.get("deezer") or {}).get("portada") and cfg.get("portada_de_resena", True):
             pr = portada_de_resena(d, nav, roles)  # J1: la carátula de la página de su reseña
             if pr:
                 d["portada"], d["portada_origen"] = pr, "resena"
-        if usar_itunes and not d.get("portada"):     # J1: sin portada, la de Apple
-            it = ex.itunes(d["artista"], d["titulo"])
-            if it.get("portada"):
-                d["portada"], d["portada_origen"] = it["portada"], "apple"
-                d.setdefault("enlaces", {}).setdefault("apple", it.get("url"))
-        if usar_itunes:                          # solo a los que siguen sin subgénero (va a 20/min)
-            it = ex.itunes(d["artista"], d["titulo"])
-            if it:
-                d.setdefault("enlaces", {}).setdefault("apple", it.get("url"))
-                if it.get("genero"):
-                    extra.append({"etiqueta": it["genero"], "origen": "itunes"})
         u_tidal = (d.get("enlaces") or {}).get("tidal")
         if u_tidal and cfg.get("tidal", {}).get("comprobar", True) and not ex.tidal_vivo(u_tidal):
             d["enlaces"].pop("tidal", None)         # disco que Tidal ya no tiene: la web ofrece la búsqueda
@@ -598,7 +574,7 @@ def main():
         d["etiquetas_extra"] = extra
         return 1, int(bool(extra and clasificar_disco(d, tax, mapeo, Counter(), {})["subgeneros"]))
 
-    # Discos en paralelo: Deezer, iTunes, Wikidata, Discogs y Last.fm son webs distintas y cada una
+    # Discos en paralelo: Deezer, Wikidata, Discogs y TheAudioDB son webs distintas y cada una
     # conserva su ritmo (candado por web), así que mientras una espera avanzan las otras.
     pendientes = resueltos = 0
     hilos = max(1, int(config["peticiones"].get("hilos_enriquecer", 1)))
@@ -636,8 +612,7 @@ def main():
                                  "consultas": dict(ex.consultas), "omitidas": dict(ex.consultas_omitidas), "llamadas_reales": dict(getattr(ex, "reales", {})),
                                  "desde_cache": dict(getattr(ex, "de_cache", {})), "bloqueos": ex.bloqueos,
                                  "avisos": ex.avisos(),
-                                 "discos_con_error": len(errores_disco), "errores_disco": errores_disco[:50],
-                                 "lastfm_sin_clave": not os.environ.get(cfg.get("lastfm", {}).get("variable_clave", "LASTFM_KEY"))}
+                                 "discos_con_error": len(errores_disco), "errores_disco": errores_disco[:50]}
     guardar_json(estado_p, estado, ensure_ascii=False, indent=1)
     for a in ex.avisos():
         print(f"  ⚠ aviso (formato cambiado o servicio caído): {a}")

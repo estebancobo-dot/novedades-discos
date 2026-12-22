@@ -91,7 +91,7 @@ jobs:
           fi
           if [ "$reutiliza" = no ]; then
             npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2
-            npx playwright install --with-deps chromium
+            scripts/instalar_chromium.sh
             tests/e2e/web_paralelo.sh site || echo "La prueba en navegador tiene fallos: la puerta decide"
           fi
           # N9.479: el resultado de la puerta es el del paso. Con `… | tee` a secas valía el de `tee` (siempre bien) y del 5 al 21-dic la puerta no frenó nada.

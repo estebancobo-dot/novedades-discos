@@ -43,7 +43,7 @@ Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida 
 - Prohibidas por robots.txt: ReGen Magazine (desde el 21-dic), Sleaze Roxx, Rock and Blues Muse y song.link, que además cerró su acceso gratuito.
 - Apagadas porque no daban discos: Holler (parada), Country Universe, Bluegrass Today, Blabbermouth, Punk Rock Theory y Folk and Tumble (dominio suspendido).
 - Fallan en cada carga: PopMatters (406) y Beats Per Minute (0 discos); su lista anual da 404.
-- iTunes respondió 403 y Wikidata 429 al ir deprisa: iTunes, 1 consulta cada 4 s. Tidal bloquea que se compruebe su búsqueda.
+- iTunes respondió 403 (quitado el 22-dic) y Wikidata 429 al ir deprisa. Tidal bloquea que se compruebe su búsqueda.
 - No se usan: Spotify (su API útil pide cuenta de pago), los filtros de New Music Tracker (robots.txt), ReccoBeats (catálogo hasta 2024) y Wikimedia Commons.
 
 ## Trampas de los datos

@@ -106,7 +106,7 @@ jobs:
       - name: Playwright y Chromium
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2
-          npx playwright install --with-deps chromium
+          scripts/instalar_chromium.sh
       - name: La web en móvil y escritorio (trozo ${{ matrix.parte }})
         if: matrix.parte != 'fluidez' && matrix.parte != 'pantallas'
         run: WEB_PARTE=${{ matrix.parte }} node tests/e2e/web.mjs site

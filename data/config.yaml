@@ -82,14 +82,12 @@ peticiones:
     api.discogs.com: 2.5          # sin clave: máximo 25 peticiones/minuto
     query.wikidata.org: 6.0       # N9.314: SPARQL por lotes (límite publicado: 60 s de proceso por minuto y 30 errores por minuto)
     wikidata.org: 2.0             # 27-nov: 429 a 1/s (la conexión de salida se comparte)
-    ws.audioscrobbler.com: 1.0
     api.listenbrainz.org: 1.0
     labs.api.listenbrainz.org: 1.0   # parecidos de artistas (misma política que la API)
     data.metabrainz.org: 2.0         # volcados (descarga única en streaming)
     tidal.com: 1.0                # solo comprobar que el disco existe (200/404)
     theaudiodb.com: 2.2           # clave pública gratuita: 30 peticiones/minuto
     api.deezer.com: 0.25          # límite publicado: 50 peticiones cada 5 s (aquí, 4 por segundo)
-    itunes.apple.com: 4.0         # "unas 20 por minuto"; a 3,1 s respondió 403 (28-nov)
     coverartarchive.org: 1.0
   timeout: 30
   respetar_robots_txt: true
@@ -101,7 +99,6 @@ peticiones:
     - https://www.wikidata.org/w/api.php
     - https://query.wikidata.org/sparql   # https://www.mediawiki.org/wiki/Wikidata_Query_Service/User_Manual (UA obligatorio; POST para consultas largas)
     - https://api.discogs.com/          # https://www.discogs.com/developers
-    - https://ws.audioscrobbler.com/2.0/  # https://www.last.fm/api
     - https://tidal.com/album/                 # comprobación de existencia del enlace (página pública)
     - https://www.theaudiodb.com/api/v1/json/   # https://www.theaudiodb.com/api_guide.php (clave de prueba 123)
     - https://api.deezer.com/           # https://developers.deezer.com/api
@@ -110,7 +107,6 @@ peticiones:
     - https://labs.api.listenbrainz.org/similar-artists/   # artistas parecidos (ListenBrainz Labs)
     - https://data.metabrainz.org/pub/musicbrainz/data/fullexport/   # volcados oficiales de MusicBrainz (universo.py)
     - https://api.listenbrainz.org/1/explore/   # https://listenbrainz.readthedocs.io/en/latest/users/api/explore.html (fresh-releases)
-    - https://itunes.apple.com/search   # API de búsqueda de iTunes (Apple)
   # cache_horas y cache_404_horas pasaron a `caducidad.http` (P3)
   reintentos_503: 5              # MusicBrainz responde 503 cuando está saturado
   # N9.84/A21: reintentos y esperas de scraper/http.py (antes escritos en el código)
@@ -336,12 +332,11 @@ enriquecimiento:
     wikidata: {activo: true, lote: 50}   # E3: wbgetentities con hasta 50 ids por llamada
     discogs: {activo: true, variable_token: DISCOGS_TOKEN, intervalo_con_token: 1.1}   # el token es opcional; con él el límite es 60/min (1,1 s), sin él 25/min (2,5 s en peticiones.intervalos)
     guardar_candidatos_cada: 2000   # N9.307: cada tantos discos se escribe `candidatos` (punto de control; un corte no pierde la fase)
-    lastfm: {activo: true, variable_clave: LASTFM_KEY}       # sin clave, se omite
     deezer: {activo: true, canciones: true, reintentar_dias: 7, dias_fecha_cercana: 60, ventana_reintento: {antes_dias: 7, despues_dias: 14}}   # N9.103-2.11: un «no está» con fecha solo se reintenta entre fecha−7 y fecha+14 días
     acumular_etiquetas: true     # N9.103-2.3: etiquetas_extra se acumulan (no se rehacen de cero) y no se repiten
-    tidal: {comprobar: true, max_por_carga: 1500}   # N0.17: quita los enlaces a discos que Tidal ya no tiene
-    theaudiodb: {activo: true, max_por_carga: 1200, solo_si_sin_resolver: true, refrescar_dias: 180}   # género/estilo del artista (clave pública 123). E4 (13-dic, medido con la rama datos): SE MANTIENE, 1.080 discos tienen subgénero útil solo por ella; E2: solo se pregunta si lo demás no resolvió, y con tope se empieza por los artistas sin consultar
-    itunes: {activo: false}    # desactivado: bloqueó (403) dos veces el 28-nov-2026; regla del usuario: ante un bloqueo, no insistir
+    similitud_minima: 0.86       # búsquedas por texto (Deezer, Discogs, TheAudioDB): artista y título devueltos se parecen al menos esto (1 = iguales)
+    tidal: {comprobar: true, max_por_carga: 1500, dias_vivo: 60, dias_muerto: 14}   # N0.17: quita los enlaces a discos que Tidal ya no tiene
+    theaudiodb: {activo: true, max_por_carga: 1200, solo_si_sin_resolver: true, refrescar_dias: 180, url: "https://www.theaudiodb.com/api/v1/json/123/search.php?s={artista}"}   # género/estilo del artista (clave pública 123). E4 (13-dic, medido con la rama datos): SE MANTIENE, 1.080 discos tienen subgénero útil solo por ella; E2: solo se pregunta si lo demás no resolvió, y con tope se empieza por los artistas sin consultar
   # Mapeo de etiquetas con la API de pago de Anthropic: DESACTIVADO (decisión del usuario: sin gasto).
   # Si alguna vez quedan etiquetas que Wikidata no resuelve, se contestan en una sesión con scraper.etiquetas_llm (plan Pro).
   llm: {activo: false}

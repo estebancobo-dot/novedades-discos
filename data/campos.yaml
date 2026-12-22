@@ -15,7 +15,6 @@ licencias:
   discogs_api:          {licencia: por comprobar, nota: "condiciones propias y datos restringidos; la página de términos devolvió 403"}
   wikidata:             {licencia: CC0}
   deezer:               {licencia: por comprobar, nota: "solo consta «API pública»"}
-  itunes:               {licencia: por comprobar, nota: "solo consta el límite de ~20 peticiones/min"}
   bandcamp:             {licencia: por comprobar}
   wikipedia:            {licencia: por comprobar, nota: "no consta por escrito en el repo (se leen reseñas y notas con cita y enlace)"}
   revistas:             {licencia: por comprobar, nota: "cada web tiene sus términos; solo se guardan nombre, nota, frase corta y enlace"}

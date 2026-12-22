@@ -111,7 +111,6 @@ jobs:
       - name: Fases (recoger → enriquecer → clasificar → mapear → informe → web)
         id: fases
         env:
-          LASTFM_KEY: ${{ secrets.LASTFM_KEY }}
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
           URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
           EVENTO: ${{ github.event_name }}
@@ -193,7 +192,7 @@ jobs:
           URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2 lighthouse@12.6.1
-          npx playwright install --with-deps chromium
+          scripts/instalar_chromium.sh
           python -m scraper.web --previa || echo "No se pudo regenerar la previa"      # 11-dic: sin esto la previa de index.html queda obsoleta en las reanudaciones
           # 20-dic: en una carga PARCIAL la fase `web` aún no ha corrido (no hay site/d/*.html) y la prueba se caía en C1 sin probar nada más
           if [ "${{ steps.fases.outputs.resultado }}" = "ok" ]; then
@@ -383,7 +382,6 @@ jobs:
           restore-keys: volcado-mb-
       - name: Prueba de humo (todas las fases)
         env:
-          LASTFM_KEY: ${{ secrets.LASTFM_KEY }}
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
           URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |

@@ -157,7 +157,6 @@ Con reseña por familia: country 57,7 · blues 56,6 · folk 46,4 · metal 41,6 �
 | Wikidata | géneros del artista | lotes de 50 | 23 | 277 |
 | TheAudioDB | géneros del artista | 2,2 s, clave pública, caduca a 180 días | 1.205 (~44 min: **el cuello de la fase**) | 217 |
 | Tidal | comprobar que existe | 60/14 días, solo discos sin subgénero | 176 | — |
-| iTunes, Last.fm | apagados, siguen en el código | — | 0 | 0 |
 
 - La fase tardó 3.429 s (6.266 s el 13-dic) con 0 discos con error. Quedan 1.327 discos sin subgénero.
 - **Un disco que falla se aparta** y la fase sigue; se guardan los candidatos cada 2.000 y la caché al recibir la señal de parada.
@@ -458,8 +457,8 @@ para que no cambien las direcciones de los RSS y calendarios; `rockmetal` se par
 | Revisión de alias dudosos (90 filas) | `data/revision_alias.csv` |
 
 ### Cómo decide
-- Cada etiqueta suma puntos según quién la dice: medio de reseñas 3, Discogs 3; Bandcamp, tres primeras de MusicBrainz, descripción, Wikidata,
-  Last.fm y Deezer 2; resto de MusicBrainz, categoría, iTunes y TheAudioDB 1.
+- Cada etiqueta suma puntos según quién la dice: medio de reseñas 3, Discogs 3; Bandcamp, tres primeras de MusicBrainz, descripción, Wikidata
+  y Deezer 2; resto de MusicBrainz, categoría y TheAudioDB 1.
 - Se queda con un máximo de 4 subgéneros; cada uno necesita al menos la mitad de puntos que el primero.
 - Un alias **amplio** (experimental, soft rock, noise) solo cuenta si otra etiqueta lo apoya.
 - Si los géneros ajenos (K-pop, EDM, rap) pesan claramente más, no se le pone subgénero; en fuentes mixtas el disco se descarta.

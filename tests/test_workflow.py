@@ -454,3 +454,25 @@ def test_la_carga_no_usa_claude():
     """N9.320: el paso no contestaba nada desde el 28-nov y llevaba una contraseña a la carga."""
     from pathlib import Path
     assert "claude" not in (Path(__file__).resolve().parents[1] / ".github/workflows/semanal.yml").read_text(encoding="utf-8").lower()
+
+
+def test_la_descarga_del_navegador_se_corta_y_se_reintenta(tmp_path):
+    """22-dic: Chromium se quedó descargando 17 minutos y paró una publicación ya terminada. Un `npx` falso que se cuelga la primera vez."""
+    import os
+    import subprocess
+    import time
+    npx = tmp_path / "npx"
+    npx.write_text(f"#!/bin/bash\necho x >> {tmp_path}/veces\n[ $(wc -l < {tmp_path}/veces) -ge ${{A_LA:-2}} ] && exit 0\nsleep 60\n")
+    npx.chmod(0o755)
+    orden = [os.path.join(RAIZ, "scripts/instalar_chromium.sh")]
+    env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}", "TOPE_CHROMIUM": "1"}
+    t0 = time.time()
+    assert subprocess.run(orden, env=env, capture_output=True).returncode == 0 and time.time() - t0 < 20
+    assert len((tmp_path / "veces").read_text().split()) == 2
+    (tmp_path / "veces").unlink()
+    assert subprocess.run(orden, env={**env, "A_LA": "9"}, capture_output=True).returncode == 1      # si nunca baja, el paso falla: no se da por bueno
+
+
+def test_ningun_workflow_descarga_chromium_por_su_cuenta():
+    for f in glob.glob(os.path.join(RAIZ, ".github/workflows/*.yml")):
+        assert not re.search(r"playwright install[^\n]*chromium", open(f, encoding="utf-8").read()), f
