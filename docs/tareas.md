@@ -23,8 +23,11 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Sustituir las copias que salieron de Deezer por las de Cover Art Archive; donde no haya otra, enseñar la de Deezer sin copiarla
    - Quitar los bucles y ramas de caa y ext; borrar esas carpetas solo con el 98 % copiado (estimado: de 779 a unos 656 MB)
    - Dejar la decisión escrita en data/terminos.yaml
-   - Guardar también a 800 px: la vista de portadas grandes (N9.555) mide 380 px y el móvil del usuario pide unos 1.000
-   - Antes de la carga: medir cuánto pesan a 800 px. GitHub Pages admite 1 GB en total; si no caben todas, solo las que más se enseñan
+   - Propuesta del 22-dic (falta el sí del usuario): las portadas salen del sitio principal a un repositorio público por año del disco, cada uno con su propia web de GitHub (1 GB cada una); sin cuenta nueva, gratis y sin tope por catálogo
+   - Cada portada en AVIF a 400 y 800 px (calidad 50). Medido con 39 portadas: 14,7 y 46,5 KB de media; estimado 455 MB para 2025 y 419 MB para 2026. En WebP a 800 serían 1.177 MB
+   - La copia la hace la Action del propio repositorio de portadas (lee la lista pública de la web): no hace falta ningún secreto. Reanudable; estimado 3 a 4 horas en total
+   - Al terminar se quita site/img: el sitio baja de 738 a unos 447 MB
+   - Descartado: guardar solo algunas a 800 px (el usuario no lo quiere a medias), wsrv.nl (límite de peticiones para galerías) y otros alojamientos (piden cuenta)
 4. **N9.554** · en curso — Portadas y fotos grandes en todas las pantallas, como en las otras webs de discos: Lo mejor y la discografía del artista en cuadrícula de portadas grandes (antes 64 px), y la foto del artista a todo el ancho en el móvil (antes un círculo de 144 px).
    - Se comprueba: X34 y X126 en tests/e2e/web.mjs: portadas de la discografía de 140 px o más a 360 px de ancho y foto del artista a todo el ancho; visto en la web publicada
    - Hecho el 22-dic, falta verlo publicado
@@ -490,6 +493,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: Medida con 180.000 discos simulados: género y año, género en 20 años por nota, sello y búsqueda con erratas
    - Encontrado: Recomendación: primero dejar bien 2025-2027.
    - 21-dic, medido con 180.000 discos simulados y SQLite leída a trozos (GitHub Pages admite pedir trozos: 206): base de 129 MB; género de 2014 por nota 280 KB en 70 lecturas; género en 20 años por nota 472 KB en 118; un sello 196 KB; lista de sellos 16 KB; buscar «radio» 1.824 KB; género, país y nota a la vez 980 KB. Conclusión: sirve para listas con el orden preparado; para buscar y combinar filtros, no: eso pide un servidor.
+   - 22-dic: sin fotos, el sitio pesa 447 MB con dos años: hacia el cuarto llegaría al tope de 1 GB. Repartir también los ficheros de cada año en su propio repositorio, igual que las portadas (N9.503)
 136. **N9.103-3.13** · Decisión del usuario — ¿Enseñar una nota media propia en los discos con 3 medios o más? Está hecha y probada, pero no se enseña.
    - Se comprueba: Prueba de umbral.
    - Encontrado: Recomendación: sí, con el número de medios al lado.
