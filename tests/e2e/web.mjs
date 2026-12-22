@@ -99,6 +99,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await p.goto(BASE, { waitUntil: 'networkidle' });
   // capturas de cada pantalla en cada ejecución (CAPTURAS=1): docs/capturas/, para verlas desde el móvil
   const CAP = process.env.CAPTURAS ? path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../docs/capturas') : null;
+  if (CAP) { fs.mkdirSync(CAP, { recursive: true }); fs.writeFileSync(path.join(CAP, 'fecha.json'), JSON.stringify({ fecha: new Date().toISOString() })); }
   const capturar = async (nombreCap) => { if (!CAP) return; fs.mkdirSync(CAP, { recursive: true });
     await p.screenshot({ path: path.join(CAP, `${nombreCap}-${nombre === 'móvil' ? 'movil' : 'escritorio'}.jpg`), type: 'jpeg', quality: 50 }); };
   await capturar('portada');

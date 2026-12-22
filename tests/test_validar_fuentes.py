@@ -117,12 +117,6 @@ def test_url_del_anio_en_curso():
     assert validar.sin_url_del_anio(f, dt.date(2027, 1, 5))[0].startswith("scm_radar")      # en enero hay que añadir la de 2027
 
 
-def test_terminos_faltan_y_se_ven():
-    f = {"a": {"activa": True, "lector": "rss"}, "b": {"activa": True, "lector": "texto"}, "c": {"activa": False, "lector": "rss"},
-         "radar_deezer": {"activa": True, "lector": "radar_deezer"}}
-    assert validar.terminos_que_faltan(f, [{"fuentes": "a x"}]) == ["b"]
-
-
 # ---------------------------------------------------------------- N9.103-1.1 / 1.6: aportación y métricas por fuente
 def test_fuente_sin_aportacion_marca_las_que_recoger_avisa_y_ignora_las_apagadas():
     est = {"popmatters": {"aporta": {"discos": 0}, "aviso_aportacion": "3 cargas seguidas sin aportar nada"},

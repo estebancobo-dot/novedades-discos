@@ -67,7 +67,7 @@ corta (límite de tokens, de sesión o semanal).
     paso pequeño: agrupa el trabajo de un mismo tema en **un solo commit** (el usuario lo pide: «no lo hagas a cachos»); (c) un envío que mezcla código y
     documentos sí lanza pruebas. Para no olvidar nada entre sesiones: lo pendiente está en `data/tareas.yaml` (`python -m scraper.tareas --siguiente`),
     lo pedido en `data/peticiones.yaml` y lo hecho en `docs/progreso.md`; una tarea solo pasa a `hecha` con Pruebas en verde **y** comprobada en la web
-    publicada (`python -m scraper.verificacion`).
+    publicada (el paso «Todas las pantallas» y «Medir la web publicada» de `publicar.yml`, que la usan como una persona; su resumen sale en la propia ejecución).
 
 12. **Un documento por tema, no uno por petición** (13-dic-2026, mensaje 291): hay 6 documentos a mano (`docs/README.md`), cortos (lo limita `tests/test_docs.py`). Un análisis nuevo es una
     sección de `web.md`, `arquitectura.md`, `requisitos.md` o `fuentes-y-generos.md`; nunca un fichero nuevo en `docs/`. Antes de analizar algo, leer la sección que ya existe

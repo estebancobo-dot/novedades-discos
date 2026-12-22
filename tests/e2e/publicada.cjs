@@ -3,7 +3,8 @@
 const { chromium } = require('playwright');
 const U = (process.argv[2] || 'https://estebancobo-dot.github.io/novedades-discos/').replace(/\/?$/, '/');
 let fallos = 0;
-const di = (id, ok, t) => { if (!ok) fallos++; console.log(`${ok ? '✓' : '✗'} ${id}: ${t}`); };
+const filas = [];
+const di = (id, ok, t) => { if (!ok) fallos++; filas.push(`| ${ok ? '✓' : '✗'} | ${id} | ${t.replace(/\|/g, '/')} |`); console.log(`${ok ? '✓' : '✗'} ${id}: ${t}`); };
 const MAX = { cls: 0.01, lcpRecarga: 600, primerScrollKB: 100, fichaKB: 150, tareaLarga: 200, artistaKB: 260, hover: 150, loMejorKB: 40, buscarKB: 220, letra: 13, control: 24 };
 
 // sin service worker salvo en la recarga: con él las respuestas salen de su caché con tamaño 0 y los topes de KB no medirían nada
@@ -161,5 +162,7 @@ const PARTES = {
 (async () => {
   const b = await chromium.launch({ proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined });
   await Promise.all(Object.entries(PARTES).map(([k, f]) => f(b).catch(e => di(k, false, 'no se pudo medir: ' + e.message.split('\n')[0]))));
+  // N9.505: lo que se ha hecho en la web publicada y cómo ha salido queda en el resumen de la publicación (antes, una lista de palabras buscadas en el código)
+  if (process.env.GITHUB_STEP_SUMMARY) require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## La web publicada, usada en un móvil\n\n| | Tarea | Qué se ha comprobado |\n|---|---|---|\n${filas.join('\n')}\n`);
   await b.close(); console.log(fallos ? `${fallos} no cumplen` : 'Todo cumple en la web publicada'); process.exit(fallos ? 1 : 0);
 })();

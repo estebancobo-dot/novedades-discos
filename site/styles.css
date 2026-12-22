@@ -1046,7 +1046,7 @@ small { font-size: 13px; }
 @media (prefers-reduced-motion: reduce) { #contenido[aria-busy="true"] { transition: none; } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 
-/* N9.24 (WCAG 1.4.11, 13-dic): el borde de los campos de texto, fechas y selectores se distingue del fondo con ≥ 3:1 (antes 1,2–1,6:1, medido con tests/e2e/auditoria_visual.cjs en la web publicada) */
+/* N9.24 (WCAG 1.4.11, 13-dic): el borde de los campos de texto, fechas y selectores se distingue del fondo con ≥ 3:1 (antes 1,2–1,6:1) */
 :root { --borde-campo: #857a6d; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --borde-campo: #7b6e63; } }
 :root[data-theme="dark"] { --borde-campo: #7b6e63; }
@@ -1125,7 +1125,7 @@ button.f-ins { cursor: pointer; }
   .tabla-discos td .enlace-filtro { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; }
 }
 
-/* N9.122: en táctil / pantallas estrechas toda diana mide ≥ 44 px y las vecinas se separan ≥ 8 px (WCAG 2.5.5; lo mide tests/e2e/revision_pantallas.cjs) */
+/* N9.122: en táctil / pantallas estrechas toda diana mide ≥ 44 px y las vecinas se separan ≥ 8 px (WCAG 2.5.5; lo mide tests/e2e/pantallas/accesible.spec.cjs) */
 @media (max-width: 899px), (pointer: coarse) {
   .familias { gap: 8px; }
   .familias button { min-height: 44px; padding-top: 10px; padding-bottom: 8px; }

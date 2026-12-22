@@ -237,6 +237,12 @@ function pintarGeneros() {
   };
 }
 
+// G4: los artistas que sigues, para ir a su página; también cuando aún no has guardado ningún disco (N9.570: antes no salían)
+function seccionSiguiendo() {
+  const n = Object.keys(SIGUIENDO).length;
+  return !n ? "" : `<section class="bloque" data-seccion="siguiendo"><h2><span>${t("artista.que_sigues")}</span><span>${n}</span></h2>
+      <div class="chips">${Object.values(SIGUIENDO).sort((a, b) => a.localeCompare(b)).map(a => `<button class="chip" data-ir-artista="${esc(a)}">${esc(a)}</button>`).join("")}</div></section>`;
+}
 function pintar() {
   const k = claveVista(), f = familiaVista();
   if (restaurarVista(k)) { TURNO_PINTADO++; avisarFallo(); if (FOCO_SECCION) focoEncabezado(); return; }
@@ -279,7 +285,7 @@ function pintarVista() {
       : `<button class="chip vacio-salida" data-vacio-salida="limpiar">${t("filtros.quitar_todo")}</button>`;
     if (faltaPorFallo()) { main.innerHTML = htmlFallo(); pintarMeses(); return; }      // N9.533: «no hay discos» sería mentira: no se han podido bajar
     main.innerHTML = `<div class="estado vacio-caja"><p>${estado.milista && !Object.keys(MI_LISTA).length ? t("estado.lista_vacia") : estado.q ? t("estado.nada_para", { q: estado.q }) : t("estado.sin_resultados")}</p>`
-      + (estado.q && !estado.milista ? `<p class="vacio-nota">${t("busqueda.todos_los_anios")}</p>` : "") + salida + `</div>`
+      + (estado.q && !estado.milista ? `<p class="vacio-nota">${t("busqueda.todos_los_anios")}</p>` : "") + salida + `</div>` + (estado.milista ? seccionSiguiendo() : "")
       + (parecidos.length ? `<section class="bloque" data-seccion="quisiste"><h2><span>${t("busqueda.quisiste")}</span></h2><ul class="quisiste">${parecidos.map(x =>
         x.d ? `<li><button class="abre-ficha fila" data-id="${esc(x.d.id)}"><span class="portada t-mini">${portadaHTML(x.d, false, "48px")}</span><span class="s-tipo">${t("sug.disco")}</span> <b>${esc(x.d.titulo)}</b> <span>${esc(x.d.artista)}</span></button></li>`
             : x.c ? `<li><button class="abre-ficha fila" data-id="${esc(x.id)}"><span class="s-tipo">${t("sug.cancion")}</span> <b>${esc(x.c)}</b> <span>${esc(x.a)}</span></button></li>`
@@ -302,10 +308,7 @@ function pintarVista() {
       <p class="aviso">${t("lista.de_tus_artistas_aviso")}</p>
       <div class="rejilla">${nuevos.map(tarjeta).join("")}</div></section>`;
   }
-  if (estado.milista && Object.keys(SIGUIENDO).length) {     // G4: los artistas que sigues, para ir a su página
-    cola = `<section class="bloque" data-seccion="siguiendo"><h2><span>${t("artista.que_sigues")}</span><span>${Object.keys(SIGUIENDO).length}</span></h2>
-      <div class="chips">${Object.values(SIGUIENDO).sort((a, b) => a.localeCompare(b)).map(a => `<button class="chip" data-ir-artista="${esc(a)}">${esc(a)}</button>`).join("")}</div></section>` + cola;
-  }
+  if (estado.milista) cola = seccionSiguiendo() + cola;
   if (estado.milista && estado.orden === "fecha") {     // Mi lista: para escuchar, favoritos y escuchados
     for (const st of ESTADOS) {
       const ds = lista.filter(d => MI_LISTA[d.id]?.e?.[st]).sort((a, b) => b.fecha.localeCompare(a.fecha));
