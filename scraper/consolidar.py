@@ -224,8 +224,17 @@ def motivo_no_nuevo(d: dict, reglas: dict) -> str | None:
     return None
 
 
+def sin_confirmar(d: dict, esperas: dict, hoy: dt.date) -> bool:
+    """N9.571: solo lo dice una fuente de las que se equivocan a menudo (reglas.fuentes_a_confirmar) y nadie más lo confirma."""
+    fuentes = {f.get("id") for f in d.get("fuentes") or []}
+    if not fuentes or d.get("mbid") or d.get("resenas") or len(fuentes) > 1 or not fuentes <= set(esperas):
+        return False
+    espera = esperas[next(iter(fuentes))]
+    return espera == "siempre" or d["fecha"] < (hoy - dt.timedelta(days=int(espera))).isoformat()
+
+
 def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict]]:
-    """N9.478: (los que se publican, los que no). «No es un disco» = lo que descarta `reglas.no_es_disco` o `consolidacion.titulo_no_nuevo`, o un descarte ya revisado a mano
+    """N9.478: (los que se publican, los que no). «No es un disco» = lo que nadie confirma (`sin_confirmar`), lo que descarta `reglas.no_es_disco` o `consolidacion.titulo_no_nuevo`, o un descarte ya revisado a mano
     (data/revision_descartes.csv). `clasificar` aplica lo mismo, pero solo cuando se ejecuta: aquí se usa al generar la web y al validar, para que una regla
     nueva valga en la siguiente publicación sin esperar a una carga."""
     patron = (config.get("reglas") or {}).get("no_es_disco")
@@ -236,10 +245,11 @@ def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict
     if os.path.exists(p):
         with open(p, encoding="utf-8", newline="") as f:
             revisados = {(normalizar(r["artista"]), normalizar(r["titulo"])) for r in csv.DictReader(f) if r.get("veredicto") == "descarte correcto"}
+    esperas, hoy = (config.get("reglas") or {}).get("fuentes_a_confirmar") or {}, dt.date.today()
     si, no = [], []
     for d in discos:
         malo = (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados \
-            or (rx_viejo and rx_viejo.search(d["titulo"] or ""))
+            or (rx_viejo and rx_viejo.search(d["titulo"] or "")) or sin_confirmar(d, esperas, hoy)
         (no if malo else si).append(d)
     # dos registros con el mismo identificador son una sola página: queda el que más reseñas y fuentes tiene
     peso = lambda d: (len(d.get("resenas") or []), len(d.get("fuentes") or []))

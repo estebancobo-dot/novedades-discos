@@ -85,14 +85,14 @@ def main():
     if "--previa" in sys.argv:
         return regenerar_previa()
     config = cargar_config()
-    comun._ATOMICO = True
-    comun._PENDIENTES.clear()
-    shutil.rmtree(comun.ruta("site/.nuevo"), ignore_errors=True)
     tax = cargar_yaml(config["rutas"]["taxonomia"])
     with open(comun.ruta(config["rutas"]["discos"]), encoding="utf-8") as f:
         discos = json.load(f)
     if not discos:                                     # N9.106-B4: con cero discos la web anterior se queda como está
         raise SystemExit("Web: data/discos.json no tiene ningún disco; no se toca la web")
+    comun._ATOMICO = True
+    comun._PENDIENTES.clear()
+    shutil.rmtree(comun.ruta("site/.nuevo"), ignore_errors=True)
     discos, fuera = publicables(discos, config)       # N9.478: una regla nueva vale ya, sin esperar a que otra carga reclasifique
     if fuera:
         print(f"Web: {len(fuera)} se quedan fuera (no son discos o repiten identificador): " + " · ".join(f"{d['artista']} – {d['titulo']}" for d in fuera[:12]))

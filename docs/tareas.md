@@ -2,7 +2,7 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**111 abiertas** en 10 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 513 hechas, 105 unidas a otra y 153 descartadas.
+**112 abiertas** en 10 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 513 hechas, 105 unidas a otra y 153 descartadas.
 
 ## 1. Fotos y rapidez en todas las pantallas (6)
 
@@ -54,9 +54,9 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 8. **N9.570** · en curso — Mi música con artistas seguidos y sin discos guardados decía «Aún no has guardado discos» y no enseñaba a tus artistas; y entrando directamente por Mi música no salía el aviso de sus discos nuevos.
    - Se comprueba: Importar tres artistas en Mi música los enseña al momento y ofrece ver sus discos nuevos, en los dos idiomas y tres tamaños
    - Encontrado: 22-dic: arreglado en local con su prueba. Falta publicado
-9. **N9.531** · espera a N9.529, N9.503 — Fotos en la página de artista: la portada de los discos que no son nuestros (92 % de las filas salen sin nada) pedida solo al verse la fila, y la foto del artista sin pasar por Deezer en cada visita.
+9. **N9.531** · en curso · espera a N9.529, N9.503 — Fotos en la página de artista: la portada de los discos que no son nuestros (92 % de las filas salen sin nada) pedida solo al verse la fila, y la foto del artista sin pasar por Deezer en cada visita.
    - Se comprueba: En 20 artistas conocidos, al menos la mitad de las 12 primeras filas con foto, y abrir un artista no pide nada a api.deezer.com
-   - Encontrado: 22-dic: hecha la primera parte: la portada de los discos que no son nuestros se pide a Cover Art Archive al acercarse a ella. Falta medir en 20 artistas y la foto del artista sin Deezer. 22-dic, en la web publicada: la portada de un disco que no es nuestro no llegó en 5 s en una prueba
+   - Encontrado: 22-dic: en la web publicada, 55 de 70 filas con foto en 6 artistas conocidos (Bowie 11 de 12, Deftones 10 de 10, Metallica 6 de 12; antes, el 92 % sin nada). Cover Art Archive falla a ratos: se pide una segunda vez a los 4 s. Queda la foto del artista sin pasar por Deezer
    - Medir antes con 200 discos cuántas portadas existen y cuánto tardan
    - Foto del artista: Wikidata exige citar al autor; la de Deezer no se puede copiar
 
@@ -111,7 +111,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: prueba unitaria con respuesta simulada
    - Encontrado: 22-dic: Si una web no responde, hoy se apunta como «error» o «vacía», se vuelve a esperar por ella y el aviso de «varias webs caídas» no puede saltar nunca. La prueba que hay solo busca la palabra en el código.
 
-## 5. Discos y géneros correctos y completos (19)
+## 5. Discos y géneros correctos y completos (20)
 
 25. **N9.423** — `python -m scraper.clasificar --simular`: repite toda la clasificación sobre el almacén en solo lectura (≈8 s), imprime acierto exacto, principal y hF y cuántos discos cambian; para probar reglas sin lanzar la Action.
    - Se comprueba: Prueba: --simular no escribe nada y reproduce las cifras de la muestra
@@ -125,108 +125,111 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 28. **N9.540** · en curso — Que no entren grabaciones antiguas de radio como novedades (Tom Petty 2, Judas Priest 1): «Remastered, Live On Broadcasting» en el título.
    - Se comprueba: Los tres títulos quedan fuera, R5 en verde y un directo nuevo sin «Remastered» sigue dentro
    - Encontrado: 22-dic: la regla quita 13 (Tom Petty 2, Judas Priest, Tool 1993, Pink Floyd 1970…), los 13 sin reseñas, y vale al publicar. Subido: falta verlo publicado
-29. **N9.81-F3-25** · en curso — F3-25: `ucr_lanzamientos`: pedir `{año+1}` desde el 1-nov
+29. **N9.571** · en curso — Reediciones y titulares publicados como discos nuevos: el calendario de Ultimate Classic Rock trae reediciones («Television – Marquee Moon; Adventure», 2026) y Whiskey Riff, titulares leídos como artista («Luke Combs Is Giving Fans A Early – The Way I Am»). Lo que solo dicen esas fuentes espera a que lo confirme MusicBrainz, otra fuente o una reseña.
+   - Se comprueba: En la web publicada no está ninguno de los 127, y un disco confirmado después vuelve solo (prueba)
+   - Encontrado: 22-dic: 127 discos fuera, ninguno con reseñas. Entre ellos hay algunos de verdad (Down, Channing Wilson) que volverán al confirmarse. Se deshace vaciando reglas.fuentes_a_confirmar
+30. **N9.81-F3-25** · en curso — F3-25: `ucr_lanzamientos`: pedir `{año+1}` desde el 1-nov
    - Se comprueba: aparecen items de enero del año siguiente cuando exista la página
    - Encontrado: 22-dic: cambiado; la página de 2027 existe. Falta ver discos suyos tras la próxima carga
-30. **N9.499** — Fuentes que ya no dan nada en la carga: `popmatters` (bloqueo HTTP 406 en todas las cargas), `beatsperminute` (355 → 0) y `bpm_mejores` (50 → 0; la lista de 2026 responde 404), y `getreadytorock` (541 → 145). Saber la causa de cada una sin saltarse ningún bloqueo; si está bloqueada, apagarla con nota.
+31. **N9.499** — Fuentes que ya no dan nada en la carga: `popmatters` (bloqueo HTTP 406 en todas las cargas), `beatsperminute` (355 → 0) y `bpm_mejores` (50 → 0; la lista de 2026 responde 404), y `getreadytorock` (541 → 145). Saber la causa de cada una sin saltarse ningún bloqueo; si está bloqueada, apagarla con nota.
    - Se comprueba: Cada fuente activa da datos o está apagada con su motivo (R5 y robots_por_fuente en verde)
    - Encontrado: 22-dic: Fuentes que fallan en cada carga: PopMatters (406), Beats Per Minute (0), su lista anual (404) y Get Ready to ROCK! (corta en la página 47; faltan 18 meses). Añadir ReGen, prohibida por robots.txt y aún encendida: mantiene R19 en rojo.
    - Registros 50832804126, 50904414854 y 50958663327
-31. **N9.107** · en curso — La carga de 14-dic dejó data/discos.json con 17.281 discos (antes 13.013), 474 con título en alfabeto no latino (japonés, cirílico, griego) y ids de 1 carácter ('7','x','11'): se coló música que no es en inglés y las pruebas de Pruebas fallan (id demasiado corto, índice de 5,84 MB frente a 338 B/disco, portada de 2.071 KB). Averiguar por qué entran (qué fuente, qué filtro de idioma falla), arreglar el filtro de idioma/alfabeto y la generación del id (mínimo y unicidad con alfabeto no latino), y comprobar que la web publicada no cambia hasta que esté arreglado.
+32. **N9.107** · en curso — La carga de 14-dic dejó data/discos.json con 17.281 discos (antes 13.013), 474 con título en alfabeto no latino (japonés, cirílico, griego) y ids de 1 carácter ('7','x','11'): se coló música que no es en inglés y las pruebas de Pruebas fallan (id demasiado corto, índice de 5,84 MB frente a 338 B/disco, portada de 2.071 KB). Averiguar por qué entran (qué fuente, qué filtro de idioma falla), arreglar el filtro de idioma/alfabeto y la generación del id (mínimo y unicidad con alfabeto no latino), y comprobar que la web publicada no cambia hasta que esté arreglado.
    - Se comprueba: data/discos.json sin títulos en alfabeto no latino, ids de ≥3 caracteres únicos, tests/test_config_y_datos.py y fluidez verdes en Pruebas.
    - Encontrado: 22-dic: 73 discos con el título entero en japonés u otro alfabeto siguen en la web: el filtro mira artista y título juntos, y un artista con nombre latino los salva. Los identificadores ya están bien. Ojo: las letras de adorno (𝒞𝑅𝒯) son latinas.
-32. **N9.538** — 4.771 de 12.745 artistas (The Cure, U2, Madonna…) siguen sin biografía ni miembros y 9.960 discografías se leyeron con una sola página: releerlas de la copia de MusicBrainz sin el tope de 1.000, que solo debe contar peticiones reales.
+33. **N9.538** — 4.771 de 12.745 artistas (The Cure, U2, Madonna…) siguen sin biografía ni miembros y 9.960 discografías se leyeron con una sola página: releerlas de la copia de MusicBrainz sin el tope de 1.000, que solo debe contar peticiones reales.
    - Se comprueba: En los 1.000 artistas más escuchados no queda ninguna ficha vieja y todas tienen rg_total
    - Une N9.103-5.7
    - Repartir de paso la fecha de los parecidos: el 74 % caduca la misma semana
-33. **N9.539** — La comprobación de discografías cortadas da un falso rojo (tres artistas completos con justo 100 filas) y no ve las 9.960 leídas a medias.
+34. **N9.539** — La comprobación de discografías cortadas da un falso rojo (tres artistas completos con justo 100 filas) y no ve las 9.960 leídas a medias.
    - Se comprueba: J6 en verde con los datos del 22-dic y aviso con las que siguen sin total
-34. **N9.81-F1-44** — F1-44: `americanauk`: abrir solo las reseñas sin nota
+35. **N9.81-F1-44** — F1-44: `americanauk`: abrir solo las reseñas sin nota
    - Se comprueba: Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada
    - Encontrado: 22-dic: 564 de las 945 críticas de Americana UK no tienen nota: siempre se abren las mismas 400 primeras, aunque ya la tengan, y nunca se llega a las demás.
-35. **N9.81-F2-05** — F2-05: Leer las reseñas de The Quietus
+36. **N9.81-F2-05** — F2-05: Leer las reseñas de The Quietus
    - Se comprueba: lector real sobre la página guardada da ≥ 10 items con artista y título correctos, 0 en «Books»/«Live Reviews»; los items sin datos no crecen
    - Encontrado: 22-dic: Las críticas de The Quietus se leen pero se guardan como noticia: casi ninguna sale como crítica en la ficha del disco. Falta que la categoría Reviews cuente como reseña.
-36. **N9.81-F2-20** — F2-20: Angry Metal Guy: nota desde la etiqueta numérica
+37. **N9.81-F2-20** — F2-20: Angry Metal Guy: nota desde la etiqueta numérica
    - Se comprueba: ≥ 1.050 de 1.107 reseñas de AMG con nota; prueba con 5 casos reales
    - Encontrado: 22-dic: 697 de las 1.118 críticas de Angry Metal Guy salen sin nota, y la nota está en las etiquetas de la entrada.
-37. **N9.550** — Quitar de la web lo que no es una reseña: unas 12 de las 51 que encontró la búsqueda por revistas son conciertos, vídeos, giras o avisos de venta, y se reponen en cada carga sin volver a mirarlas.
+38. **N9.550** — Quitar de la web lo que no es una reseña: unas 12 de las 51 que encontró la búsqueda por revistas son conciertos, vídeos, giras o avisos de venta, y se reponen en cada carga sin volver a mirarlas.
    - Se comprueba: Prueba con las 51 direcciones reales marcadas a mano: 0 malas aceptadas y ninguna buena perdida
    - Va antes de encender el índice por revista (N9.321), que multiplicaría las falsas
-38. **N9.321** · en curso — Reseñas: es_resena con lista blanca (2 falsos positivos reales), webs vetadas recordadas, índice local por revista (descargar posts y casar en memoria: coste ∝ posts, no discos×revistas), búsqueda dirigida por oyentes del disco, nota normalizada por medio y bayesiana, denominador de cobertura configurable (decisión del usuario: universo «con señal» 8.008 discos = 45,9 %).
+39. **N9.321** · en curso — Reseñas: es_resena con lista blanca (2 falsos positivos reales), webs vetadas recordadas, índice local por revista (descargar posts y casar en memoria: coste ∝ posts, no discos×revistas), búsqueda dirigida por oyentes del disco, nota normalizada por medio y bayesiana, denominador de cobertura configurable (decisión del usuario: universo «con señal» 8.008 discos = 45,9 %).
    - Se comprueba: Prueba: americanahighways (954 reseñas conocidas) se recupera con ≈30 peticiones; 0 falsos positivos en los casos conocidos
    - Encontrado: 22-dic: dos de cada tres discos no tienen ninguna reseña y la búsqueda actual gasta 300 preguntas por carga para 13 aciertos. Falta activar el índice por revista, medir su acierto y empezar por los discos con más oyentes
    - 21-dic: hecho: es_resena con lista blanca (config busqueda_inversa.es_resena_blanca, pisable por revista), webs vetadas recordadas (_vetada|id, vetada_dias), índice local por revista (modo indice: posts en data/cache/indice_revistas, retomable, casado en memoria; prueba tests/test_resenas_indice.py: 954 reseñas con ≤30 peticiones).
    - Falta: búsqueda dirigida por oyentes del disco, nota normalizada por medio y bayesiana (no tocadas), medir en la Action el acierto real por revista (la lista blanca puede bajar el recall: ajustar por revista con busqueda_inversa.es_resena_blanca: []).
    - 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-05 N9.2501 denominador con señal; ea-05 N9.2502 es_resena con lista blanca; ea-05 N9.2503 índice local por revista; ea-05 N9.2504 dirigida por oyentes; ea-05 N9.2506 nota_10 con bestRating y agregada bayesiana; ea-05 N9.2509 webs vetadas recordadas; 02 §9 #4 (parte) webs vetadas y es_resena.
-39. **N0.27** · en curso — Más reseñas agregadas (petición del 11-dic): buscar fuentes nuevas de reseñas con feed RSS permitido por robots.txt (PopMatters, Exclaim, Clash, DIY, Slant, God Is in the TV, Backseat Mafia, Ghost Cult, Metal Injection, Albumism, Treble, American Songwriter, Tiny Mix Tapes) y medir cuántos discos sin reseña cubren
+40. **N0.27** · en curso — Más reseñas agregadas (petición del 11-dic): buscar fuentes nuevas de reseñas con feed RSS permitido por robots.txt (PopMatters, Exclaim, Clash, DIY, Slant, God Is in the TV, Backseat Mafia, Ghost Cult, Metal Injection, Albumism, Treble, American Songwriter, Tiny Mix Tapes) y medir cuántos discos sin reseña cubren
    - Se comprueba: resenas_cobertura sube y solo_radar_max_pct baja; cada fuente nueva lee 20 o más entradas con patrón de título
    - Encontrado: 22-dic: Más discos con crítica: hoy la tienen el 31 % y casi la mitad de los discos (9.010) solo salen en bases de datos, sin ninguna revista.
-40. **N9.509** — Decidir si se usa código que ya está escrito y probado y ninguna carga llama: lector de reseñas de Pitchfork y Consequence, comprobación de enlaces de reseñas rotos, y país y años de artistas desde Wikidata. Lo que no compense se borra con N9.547.
+41. **N9.509** — Decidir si se usa código que ya está escrito y probado y ninguna carga llama: lector de reseñas de Pitchfork y Consequence, comprobación de enlaces de reseñas rotos, y país y años de artistas desde Wikidata. Lo que no compense se borra con N9.547.
    - Se comprueba: Medido con 20 discos por revista (robots.txt y condiciones leídos antes): cuántos discos sin reseña ganan una; cada pieza queda conectada en una carga o borrada
    - Encontrado: 22-dic: reabierta. Se había unido por error a N9.547 (borrar código sin uso). Incluye N9.103-3.9 y N9.103-3.14
-41. **N9.407** — Medir el embudo de radar_listenbrainz con `universo_mb.json`: 28.922 candidatos de los que se descartan miles; probar el filtro de dos etiquetas de la taxonomía antes de convertir en candidato (decisión de producto: afecta a la cobertura, medir primero).
+42. **N9.407** — Medir el embudo de radar_listenbrainz con `universo_mb.json`: 28.922 candidatos de los que se descartan miles; probar el filtro de dos etiquetas de la taxonomía antes de convertir en candidato (decisión de producto: afecta a la cobertura, medir primero).
    - Se comprueba: Informe con cobertura perdida y consultas ahorradas del filtro de 2 etiquetas; sin cambiar el comportamiento hasta decidir
    - Encontrado: 22-dic: La mitad de la web (9.075 discos) son discos que solo salen en bases de datos y casi ninguno tiene crítica (2). Medir qué se perdería si se exige una segunda señal y proponérselo al usuario.
-42. **N9.541** — El acierto por familia está mal calculado: rock sale 42 % y es 90 %.
+43. **N9.541** — El acierto por familia está mal calculado: rock sale 42 % y es 90 %.
    - Se comprueba: Un disco de dos familias acertadas cuenta entero; con los datos del 22-dic rock da 90 %
-43. **N9.542** — Avisar cuando una sola etiqueta sostiene demasiados discos (habría cazado vaporwave, R&B y ruido) y cuando pase del 8 % los discos sin subgénero.
+44. **N9.542** — Avisar cuando una sola etiqueta sostiene demasiados discos (habría cazado vaporwave, R&B y ruido) y cuando pase del 8 % los discos sin subgénero.
    - Se comprueba: Prueba con tres discos inventados
 
 ## 6. Lo que pediste: sellos, búsqueda y ponerse al día sin cargas enormes (3)
 
-44. **N9.477** — Trabajar sin cargas completas: un cambio de código recalcula solo las fases afectadas y las que dependen de ellas, sobre lo ya guardado; la carga normal es la incremental (21 días); la completa, solo la primera vez o al ampliar los años. (a) comprobar que esta carga deja los candidatos en `datos` (el 21-dic no había: «candidatos previos: no», por eso hubo que hacerla completa); (b) ejecutar de verdad una incremental y medirla; (c) que el workflow no acepte `completa` si ya hay candidatos, salvo que se pida expresamente con motivo; (d) al cambiar código, calcular qué fases tocan y lanzar solo esas (`fases=` ya existe, hoy se elige a mano).
+45. **N9.477** — Trabajar sin cargas completas: un cambio de código recalcula solo las fases afectadas y las que dependen de ellas, sobre lo ya guardado; la carga normal es la incremental (21 días); la completa, solo la primera vez o al ampliar los años. (a) comprobar que esta carga deja los candidatos en `datos` (el 21-dic no había: «candidatos previos: no», por eso hubo que hacerla completa); (b) ejecutar de verdad una incremental y medirla; (c) que el workflow no acepte `completa` si ya hay candidatos, salvo que se pida expresamente con motivo; (d) al cambiar código, calcular qué fases tocan y lanzar solo esas (`fases=` ya existe, hoy se elige a mano).
    - Se comprueba: Una incremental real terminada y medida, y una prueba que cambia una regla de clasificación y no hace ninguna petición de red a las fuentes
    - Encontrado: 22-dic: que un cambio de regla no obligue a otra carga de 13 horas y que los datos se pongan al día con una incremental (estimada en 1,3 a 3,5 h, sin medir). Los candidatos ya están en datos (32 ficheros); falta una incremental real medida y lanzar solo las fases afectadas Hay un borrador del 20-dic con pruebas (huella por fase y reintentos) en la copia local worktree-agent-a82d62c92fe758baa, sin subir: mirarlo antes de empezar
-45. **N9.507** — Los datos de la web repiten cada disco en 8 clases de fichero (unos 310 MB, más 129 MB de páginas que solo saltan a la web; medido en local el 22-dic). Probar con datos reales una sola base SQLite leída por trozos desde el navegador, gratuita y sin cuenta. Medir género y año, artista, búsqueda y ficha en móvil, y peso total. Pagefind y MiniSearch ya están medidos y descartados (docs/web.md).
+46. **N9.507** — Los datos de la web repiten cada disco en 8 clases de fichero (unos 310 MB, más 129 MB de páginas que solo saltan a la web; medido en local el 22-dic). Probar con datos reales una sola base SQLite leída por trozos desde el navegador, gratuita y sin cuenta. Medir género y año, artista, búsqueda y ficha en móvil, y peso total. Pagefind y MiniSearch ya están medidos y descartados (docs/web.md).
    - Se comprueba: Tabla con tiempos y peso de hoy y de cada camino en docs/arquitectura.md (N9.485), y decisión apuntada en data/revision_ficheros.yaml
    - Encontrado: 22-dic: Los datos repiten cada disco en 8 clases de fichero (unos 230 MB); con menos peso caben más años y las cargas suben antes
    - Ya hay un análisis en docs/arquitectura.md (N9.106-B, tabla 2, 14-dic): se mantuvo el JSON troceado con 108 MB; hoy son unos 430 MB, así que hay que repetir la decisión, no el estudio. sql.js-httpvfs: su autor no lo da por apto para producción
-46. **N9.506** — Quitar data/fichas (30 MB): repite lo que ya va en el fichero de cada disco (data/d) y la web solo lo usa si ese falta.
+47. **N9.506** — Quitar data/fichas (30 MB): repite lo que ya va en el fichero de cada disco (data/d) y la web solo lo usa si ese falta.
    - Se comprueba: La ficha se abre igual por clic y por enlace directo, y un disco inexistente avisa; el sitio pesa 30 MB menos
    - Encontrado: 22-dic: data/fichas repite data/d: 29 MB y 869 ficheros menos
 
 ## 7. Que el estado y las pruebas digan la verdad (10)
 
-47. **N9.544** — Que «petición cumplida» signifique hecha: 75 de las 144 que salen cumplidas solo citan un requisito general que no mira lo pedido (las fotos lentas, por ejemplo, pedidas al menos 8 veces).
+48. **N9.544** — Que «petición cumplida» signifique hecha: 75 de las 144 que salen cumplidas solo citan un requisito general que no mira lo pedido (las fotos lentas, por ejemplo, pedidas al menos 8 veces).
    - Se comprueba: Cumplida solo con sus requisitos en verde y sus tareas hechas; con solo un requisito general, «sin comprobar»; Q193 deja de salir cumplida
    - Estado nuevo «en pausa» (servidor con base de datos)
    - Una tarea que no existe es un error; quitar el comentario pegado en unas 200 líneas
-48. **N9.489** — Los 8 requisitos en rojo de la última carga (R5, R19, R26, D4, J6, U10, P9 y P15): cada uno con su tarea, y avisar cuando uno lleve dos validaciones seguidas en rojo, porque hoy lo que ya estaba en rojo deja de reclamarse.
+49. **N9.489** — Los 8 requisitos en rojo de la última carga (R5, R19, R26, D4, J6, U10, P9 y P15): cada uno con su tarea, y avisar cuando uno lleve dos validaciones seguidas en rojo, porque hoy lo que ya estaba en rojo deja de reclamarse.
    - Se comprueba: La siguiente validación sin esos rojos, o con su causa escrita; prueba con tres validaciones seguidas en rojo
    - R5 → N9.540 · R19 → N9.499 · R26 → N0.27 y N9.407 · J6 → N9.539 · P9 y P15 → N9.521 · D4 y U10: la prueba cambió después; mirar en la siguiente carga
-49. **N9.493** — Que el estado diga la verdad: `docs/estado.md` calcula «quedan 9 días» con un plan del 5-dic (data/plan_cierre.yaml) y 618 de 636 tareas cuelgan del mismo paso (K2). Lo que falta sale de los bloques de data/tareas.yaml; lo «hecho en código» se cierra con el registro de la carga o vuelve a pendiente (N9.129).
+50. **N9.493** — Que el estado diga la verdad: `docs/estado.md` calcula «quedan 9 días» con un plan del 5-dic (data/plan_cierre.yaml) y 618 de 636 tareas cuelgan del mismo paso (K2). Lo que falta sale de los bloques de data/tareas.yaml; lo «hecho en código» se cierra con el registro de la carga o vuelve a pendiente (N9.129).
    - Se comprueba: Prueba: estado.md enseña tareas abiertas por bloque y ninguna cifra de días escrita a mano
    - Encontrado: 22-dic: docs/estado.md le dice al usuario días que salen de un plan del 5-dic y no de las tareas abiertas
-50. **N9.521** · en curso — Comprobaciones que no comprueban (vistas al leer scraper/validar.py entero, 22-dic): (a) `capturas_al_dia` mira la fecha del fichero en disco, que en GitHub es siempre la de la descarga: da 0 días aunque las capturas sean viejas; (b) hay dos registros de términos de uso y el segundo (revision_terminos.csv) no se guardó nunca: su comprobación está en rojo desde que se creó; (c) el contraste y el foco se midieron una vez el 13-dic y la prueba lee ese fichero fijo, no la web; (d) `verificacion` da por hecho un cambio si un texto aparece en el código; (e) mínimos de 50 % y 60 % escritos en el código; (f) los mensajes 303, 353 y 354 no están apuntados; (g) el peso de la primera pantalla tiene un objetivo de 150 KB, pero el límite que se exige se subió de forma provisional a 1.100 KB el 14-dic y sigue ahí.
+51. **N9.521** · en curso — Comprobaciones que no comprueban (vistas al leer scraper/validar.py entero, 22-dic): (a) `capturas_al_dia` mira la fecha del fichero en disco, que en GitHub es siempre la de la descarga: da 0 días aunque las capturas sean viejas; (b) hay dos registros de términos de uso y el segundo (revision_terminos.csv) no se guardó nunca: su comprobación está en rojo desde que se creó; (c) el contraste y el foco se midieron una vez el 13-dic y la prueba lee ese fichero fijo, no la web; (d) `verificacion` da por hecho un cambio si un texto aparece en el código; (e) mínimos de 50 % y 60 % escritos en el código; (f) los mensajes 303, 353 y 354 no están apuntados; (g) el peso de la primera pantalla tiene un objetivo de 150 KB, pero el límite que se exige se subió de forma provisional a 1.100 KB el 14-dic y sigue ahí.
    - Se comprueba: Pruebas en verde con las comprobaciones nuevas y el tope de la primera pantalla en su objetivo
    - Encontrado: 22-dic: hechas a (las capturas llevan su fecha), b (un solo registro de términos), c (axe en todas las pantallas), d (N9.505), e (en config.yaml) y f (353 y 354 apuntados; el 303 era un número saltado). Queda g: el tope de la primera pantalla baja cuando estén las portadas (N9.109)
-51. **N9.523** — Repasar los 170 ficheros de pruebas, que no estaban en el repaso: qué comprueba cada uno de verdad, cuáles solo buscan un texto en el código o leen datos fijos, y cuáles se repiten.
+52. **N9.523** — Repasar los 170 ficheros de pruebas, que no estaban en el repaso: qué comprueba cada uno de verdad, cuáles solo buscan un texto en el código o leen datos fijos, y cuáles se repiten.
    - Se comprueba: Los 170 con conclusión en data/revision_ficheros.yaml y las pruebas débiles apuntadas
    - Encontrado: 22-dic: El repaso de las 170 pruebas lo hace este barrido; falta aplicarlo: quitar las que miran documentos o ficheros viejos y arreglar las que siempre dan bien
-52. **N9.546** — Pruebas que faltan de 32 cosas ya hechas (marcadas `sin_prueba` en data/tareas_cerradas.yaml): escribir la de las que protegen algo y dejar dicho cuáles no la necesitan. Y volver a comprobar las 66 cerradas el 22-dic con el motivo genérico «El código ya lo hace y la prueba lo comprueba»: que la prueba citada demuestre lo que pedía la tarea; la que no, se reabre.
+53. **N9.546** — Pruebas que faltan de 32 cosas ya hechas (marcadas `sin_prueba` en data/tareas_cerradas.yaml): escribir la de las que protegen algo y dejar dicho cuáles no la necesitan. Y volver a comprobar las 66 cerradas el 22-dic con el motivo genérico «El código ya lo hace y la prueba lo comprueba»: que la prueba citada demuestre lo que pedía la tarea; la que no, se reabre.
    - Se comprueba: Ninguna tarea cerrada con `sin_prueba` salvo las que digan por qué no la necesitan
-53. **N9.545** · en curso — Pruebas de navegador que no lanza nadie: rescatar novedades_artistas y parecidos_motivo dentro de web.mjs y retirar siete que solo sacaban capturas de un día.
+54. **N9.545** · en curso — Pruebas de navegador que no lanza nadie: rescatar novedades_artistas y parecidos_motivo dentro de web.mjs y retirar siete que solo sacaban capturas de un día.
    - Se comprueba: Ningún fichero de tests/e2e sin lanzar, salvo los marcados como manuales
    - Encontrado: 22-dic: dos rescatadas en tests/e2e/pantallas/funciones.spec.cjs (encontraron dos fallos de verdad: N9.570), diez retiradas y una prueba que impide que vuelva a pasar. Falta Pruebas en verde
-54. **N9.547** — Quitar lo que nadie usa: informe.py y docs/informe.md, la variante de 1.000 px, servidor.py con su piloto, particiones, humo_vigente, alarmas_limites, artistas_esquema, theaudiodb_artistas y las listas viejas de trabajo. Antes de borrar los lectores de Pitchfork y Consequence o la comprobación de enlaces, decidir N9.509.
+55. **N9.547** — Quitar lo que nadie usa: informe.py y docs/informe.md, la variante de 1.000 px, servidor.py con su piloto, particiones, humo_vigente, alarmas_limites, artistas_esquema, theaudiodb_artistas y las listas viejas de trabajo. Antes de borrar los lectores de Pitchfork y Consequence o la comprobación de enlaces, decidir N9.509.
    - Se comprueba: La carga de humo termina igual y las pruebas pasan sin esos ficheros
    - Une N9.509; mirar antes cada fichero: si alguien lo usa, se queda
-55. **N9.559** — Ficheros que la auditoría del 22-dic marcó para simplificar, sustituir o archivar y que se quedaron sin tarea (26): sobre todo pruebas que nadie lanza o que solo miran palabras.
+56. **N9.559** — Ficheros que la auditoría del 22-dic marcó para simplificar, sustituir o archivar y que se quedaron sin tarea (26): sobre todo pruebas que nadie lanza o que solo miran palabras.
    - Se comprueba: tests/test_revision_ficheros.py: ninguno queda con esa conclusión sin tarea abierta
    - Encontrado: 22-dic: ya retirados capturas_n9.cjs, capturas_n9b.cjs, novedades_artistas.cjs, parecidos_motivo.cjs, revision.mjs, revision_web.mjs, tamano_objetivo_ficha.cjs, vistas_hermanas.cjs (N9.545).
    - Archivar lo que no lanza nadie; antes, pasar a web.mjs lo único que comprueba parecidos_motivo.cjs y novedades_artistas.cjs
    - Qué hacer en cada uno: campo alternativa de data/revision_ficheros.yaml
-56. **N9.103-7.10** · en curso — Una sola cifra de peticiones cumplidas: unir auditoria.py con estado_peticiones.
+57. **N9.103-7.10** · en curso — Una sola cifra de peticiones cumplidas: unir auditoria.py con estado_peticiones.
    - Se comprueba: Pytest verde y una sola cifra de peticiones cumplidas.
    - Encontrado: 22-dic: borrados mejoras.py, mejoras.yaml y docs/mejoras-backlog.md (sus 19 pendientes ya estaban en tareas, salvo buscar en Wikidata por nombre, que pasa a N9.568: casa con homónimos) y verificacion.py. Queda una sola cifra de peticiones
 
 ## 8. Calidad de los datos, después (26)
 
-57. **N9.103-5.10** — Resolver los 2.920 nombres sin MBID con búsqueda por nombre, umbral y revisión de muestra.
+58. **N9.103-5.10** — Resolver los 2.920 nombres sin MBID con búsqueda por nombre, umbral y revisión de muestra.
    - Se comprueba: Precisión ≥ 95 % en 100 casos; sube el 73,7 % de discos con artista identificado.
    - Encontrado: 22-dic: El código funciona, pero pregunta a MusicBrainz nombre a nombre (unos 6 s cada uno): 185 hechos y 1.622 pendientes, unas 6 cargas más. El índice del volcado ya sabe buscar por nombre y nadie lo usa: haría casi todo sin peticiones. Los que se resuelvan ganan página completa. Une la parte pendiente de N9.312 y N9.430
-58. **N9.81-A8** · en curso — Una sola capa HTTP: artistas.py, portadas.py y universo.py pasan por Navegador (robots, bloqueo, candado, métricas); 5xx con retroceso exponencial y aleatoriedad en todos.
+59. **N9.81-A8** · en curso — Una sola capa HTTP: artistas.py, portadas.py y universo.py pasan por Navegador (robots, bloqueo, candado, métricas); 5xx con retroceso exponencial y aleatoriedad en todos.
    - Se comprueba: grep urlopen scraper/*.py vacío (prueba); pruebas de 429/503 también en los módulos migrados.
    - Encontrado: 22-dic: portadas.py sigue pidiendo imágenes con su propio código (5 urlopen, líneas 176, 354, 436, 548 y 666), sin contadores ni bloqueo común; la prueba la excluye a propósito. Se evita no saber cuántas peticiones hace (la carga de portadas consta con 0 llamadas)
    - artistas.py: sustituir _abrir_con_reintentos (urllib.request.urlopen, línea ~42) por Navegador.get con 'acepta=application/json' y reintentos en la capa común; adaptar tests/test_listenbrainz_reintentos.py.
@@ -234,14 +237,14 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - universo.py: la lectura en streaming del volcado de ~8 GB (tarfile r|bz2 sobre urlopen) no cabe en Navegador.get; añadir un método de streaming con ritmo y User-Agent comunes, o documentar la excepción.
    - Añadir test que haga grep de 'urlopen' en scraper/*.py y falle si aparece fuera de la lista de excepciones.
    - Añadir pruebas de 429/503 en los módulos migrados (servidor simulado).
-59. **N9.81-A16** · en curso — Avisos que se ven: aviso.yml y el resumen distinguen 'parcial', 'caché no guardada' y 'fuente que pasa a bloqueada'; el aviso incluye el motivo. Estado: parcial y pasos fallidos hechos; falta 'fuente que pasa a bloqueada'.
+60. **N9.81-A16** · en curso — Avisos que se ven: aviso.yml y el resumen distinguen 'parcial', 'caché no guardada' y 'fuente que pasa a bloqueada'; el aviso incluye el motivo. Estado: parcial y pasos fallidos hechos; falta 'fuente que pasa a bloqueada'.
    - Se comprueba: Simulacro con un registro de ejemplo (prueba del texto del aviso).
    - Encontrado: 22-dic: aviso.yml no dice qué fuentes han pasado a bloqueadas y además lee siempre el estado de la carga grande aunque la ejecución sea de otras fases (aviso.yml:46), así que el usuario puede recibir un aviso equivocado
    - Verificar que aviso.yml lee estado_pipeline.json de datos y añade CARGA PARCIAL con motivo_parcial y fases pendientes.
    - Verificar que el aviso lista los pasos fallidos (jobs API), incluida 'Comprobar que la caché se guardó'.
    - Añadir a aviso.yml (o al resumen de semanal.yml) la lista de fuentes que pasan a estado 'bloqueada' leyendo data/estado_fuentes.json de datos.
    - Añadir en tests/test_workflow.py una prueba con un registro de ejemplo que compruebe el texto del aviso.
-60. **N9.81-B-R9** — robots.txt: guardarlo en disco con caducidad de 24 h y tratar 5xx/401/403 del propio robots.txt como «no leer» (G7, falla abierto).
+61. **N9.81-B-R9** — robots.txt: guardarlo en disco con caducidad de 24 h y tratar 5xx/401/403 del propio robots.txt como «no leer» (G7, falla abierto).
    - Se comprueba: Prueba con robots.txt simulado 503 y 403: la URL no se permite; y otra con 404: se permite.
    - Encontrado: 22-dic: Evita leer una web sin saber si lo permite: si robots.txt no se puede bajar por un corte de red, hoy se toma como «permitido». Lo de los errores 5xx ya está hecho.
    - En Navegador._permitido (http.py:131) distinguir 404/410 (todo permitido) de 5xx/401/403 (no leer) según RFC 9309.
@@ -249,60 +252,60 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Mantener la excepción para apis_documentadas.
    - Añadir a tests/test_http.py casos con SesionFalsa: 503, 403, 404 y 200 con HTML.
    - Comprobar con validar.robots_activo que sigue activo y medir cuántas fuentes pasan a Prohibido.
-61. **N9.81-F1-02** · en curso — F1-02: Louder: leer la fecha de publicación de cada reseña
+62. **N9.81-F1-02** · en curso — F1-02: Louder: leer la fecha de publicación de cada reseña
    - Se comprueba: prueba con la muestra guardada: fechas ≥ 27-jul-2026 y 0 sin fecha
    - Encontrado: 22-dic: Las 90 críticas de Louder entran sin fecha, así que ninguna cuenta como reciente ni ayuda a encontrar discos: 0 discos solo suyos.
-62. **N9.81-F1-23** — F1-23: `getreadytorock`: leer la nota abriendo la reseña
+63. **N9.81-F1-23** — F1-23: `getreadytorock`: leer la nota abriendo la reseña
    - Se comprueba: Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada
    - Encontrado: 22-dic: Ninguna de las 107 críticas de Get Ready to ROCK! trae nota. Hacerla después de N9.499, que arregla su lectura.
-63. **N9.81-F2-17** — F2-17: The Line of Best Fit (reseñas): artista y título exactos
+64. **N9.81-F2-17** — F2-17: The Line of Best Fit (reseñas): artista y título exactos
    - Se comprueba: ≥ 80 % de las 537 como candidato con artista, título y fecha
    - Encontrado: 22-dic: 867 de 1.956 titulares de revistas (44 %) no se enlazan con su disco, y esas críticas se pierden. Una sola tarea para Line of Best Fit (366 sin pareja), Glide (315), No Depression (106) y Louder (64): apuntar cuáles son y mejorar el patrón de cada una. También Stereogum (8 de 40, N9.81-F2-19)
-64. **N9.81-F2-24** — F2-24: Bandcamp Daily: llegar al inicio de la ventana
+65. **N9.81-F2-24** — F2-24: Bandcamp Daily: llegar al inicio de la ventana
    - Se comprueba: fecha mínima de `lecturas/bandcampdaily.json` ≤ 2025-01-15; la carga larga se hace una sola vez y luego es incremental
    - Encontrado: 22-dic: Bandcamp Daily solo se lee desde marzo de 2026 (1 página): faltan 14 meses de su selección.
-65. **N9.81-F3-19** — F3-19: Validar el tamaño esperado de cada lista
+66. **N9.81-F3-19** — F3-19: Validar el tamaño esperado de cada lista
    - Se comprueba: `validar`
    - Encontrado: 22-dic: Las listas de «lo mejor del año» salen a medias sin que nadie avise (10 de 40 en Country Universe, 34 de 50 en Louder). Apuntar cuántos discos debe traer cada lista, avisar si faltan y arreglar esas dos.
-66. **N9.103-1.1** · en curso — Guardar metricas_carga.json por servicio y por fuente (peticiones red/caché/304, segundos, bytes).
+67. **N9.103-1.1** · en curso — Guardar metricas_carga.json por servicio y por fuente (peticiones red/caché/304, segundos, bytes).
    - Se comprueba: Prueba de red simulada y comprobación en validar.
    - Encontrado: 22-dic: El registro ya se guarda por servicio y por fuente, pero 35 fuentes (todas las que empiezan por «www.») salen sin peticiones ni segundos porque se busca su nombre con «www.» y se guardó sin él: no se sabe cuáles van lentas.
-67. **N9.401** — radar_deezer más rápido y seguro: 4 hilos con el mismo cubo de fichas (0,25 s entre inicios), escritura atómica, `radar_deezer.json` dentro del punto de control, y el presupuesto de 4.000 peticiones cuenta solo las de red (hoy 31 min con 1 hilo). Va después de la decisión de Deezer (N9.322).
+68. **N9.401** — radar_deezer más rápido y seguro: 4 hilos con el mismo cubo de fichas (0,25 s entre inicios), escritura atómica, `radar_deezer.json` dentro del punto de control, y el presupuesto de 4.000 peticiones cuenta solo las de red (hoy 31 min con 1 hilo). Va después de la decisión de Deezer (N9.322).
    - Se comprueba: Prueba: radar con red simulada acaba en menos tiempo y nunca hay dos inicios a menos de 0,25 s; un corte no deja el JSON a medias
    - Encontrado: 22-dic: El radar de Deezer es el único que va de uno en uno (unos 31 min). Con 4 a la vez y el mismo ritmo permitido, baja. Depende de lo que se decida en N9.322 y N9.406.
-68. **N9.402** — `wp_rest` en louderthanwar y psychedelicbaby (si su robots.txt lo permite: una petición en vez de recorrer páginas con crawl-delay largo); hoy son 48 y 50 min de la primera carga completa.
+69. **N9.402** — `wp_rest` en louderthanwar y psychedelicbaby (si su robots.txt lo permite: una petición en vez de recorrer páginas con crawl-delay largo); hoy son 48 y 50 min de la primera carga completa.
    - Se comprueba: Prueba: test_fuentes_wp_rest con ambas fuentes; ejecución `--solo=` en la Action medida en minutos
    - Encontrado: 22-dic: Louder Than War (58 min) y Psychedelic Baby (50 min) son lo que más tarda al leer revistas; por la API de WordPress serían unas pocas páginas, si su robots.txt lo permite.
-69. **N9.404** — Puerta del índice del volcado: una carga completa falla o avisa si falta la caché `volcado-mb-*` (en la ejecución 1 del 20-dic no se encontró y en la 2 sí; explicar por qué: ámbito de caché o referencia), y recoger imprime el modo y `lectura_desde` reales.
+70. **N9.404** — Puerta del índice del volcado: una carga completa falla o avisa si falta la caché `volcado-mb-*` (en la ejecución 1 del 20-dic no se encontró y en la 2 sí; explicar por qué: ámbito de caché o referencia), y recoger imprime el modo y `lectura_desde` reales.
    - Se comprueba: Prueba de workflow: sin índice, el paso falla o avisa; el registro de la primera ejecución muestra «Cache restored from key: volcado-mb-…»
    - Encontrado: 22-dic: Sin el índice de MusicBrainz una carga pasa de horas a días, y recoger no lo dice. El vigilante ya avisa si falta o es viejo y el modo ya se escribe en el registro; falta el aviso dentro de la carga.
-70. **N9.460** — Prueba golden por lector (syrupy o JSON propio) y huella de estructura por fuente en `datos`, con una regla de `validar` si los items de una fuente caen más del 50 % sin cambio de código.
+71. **N9.460** — Prueba golden por lector (syrupy o JSON propio) y huella de estructura por fuente en `datos`, con una regla de `validar` si los items de una fuente caen más del 50 % sin cambio de código.
    - Se comprueba: Prueba: 5 lectores convertidos a golden; la regla salta con una fuente simulada que cae un 60 %
    - Encontrado: 22-dic: Cuando una web cambia de diseño, la fuente se queda a cero y las pruebas siguen bien porque usan textos inventados. Guardar una muestra real pequeña por lector.
-71. **N9.103-2.7** — Conjunto de 300 pares de prueba de emparejado con comprobación semanal.
+72. **N9.103-2.7** — Conjunto de 300 pares de prueba de emparejado con comprobación semanal.
    - Se comprueba: Precisión ≥ 98 %.
    - Encontrado: 22-dic: si un disco se empareja con otro distinto, la ficha enseña portada, sello y enlaces equivocados, y hoy nada lo vigila. No existe la muestra revisada
-72. **N9.103-2.9** — Emparejar por identificador antes que por texto (Deezer, Bandcamp, Discogs ya vienen de MusicBrainz).
+73. **N9.103-2.9** — Emparejar por identificador antes que por texto (Deezer, Bandcamp, Discogs ya vienen de MusicBrainz).
    - Se comprueba: 30 % menos búsquedas por texto con los mismos aciertos.
    - Encontrado: 22-dic: MusicBrainz ya nos da el enlace exacto de Deezer de 12.812 discos y aun así se busca en Deezer por texto; usar el enlace evita errores de emparejado y peticiones
-73. **N9.103-2.13** — Otra vía de idioma para los 4.608 discos sin él (Bandcamp, Discogs, texto de reseña).
+74. **N9.103-2.13** — Otra vía de idioma para los 4.608 discos sin él (Bandcamp, Discogs, texto de reseña).
    - Se comprueba: Sin idioma < 2.000.
    - Encontrado: 22-dic: 4.753 discos no tienen idioma y pueden colarse discos que no son en inglés; 2.346 de ellos están en MusicBrainz sin idioma y 2.407 no están en MusicBrainz
-74. **N9.106-A4** — Resolver el artículo de Wikipedia por `P436`/enlaces de MB y no solo por la lista del año (3.080 álbumes 2025+ enlazables)
+75. **N9.106-A4** — Resolver el artículo de Wikipedia por `P436`/enlaces de MB y no solo por la lista del año (3.080 álbumes 2025+ enlazables)
    - Se comprueba: discos con tabla de críticas antes/después; objetivo +X puntos medido, sin cifra prometida
    - Encontrado: 22-dic: solo 837 discos tienen artículo de Wikipedia porque se busca únicamente en las listas del año; con el enlace que guardan MusicBrainz y Wikidata entrarían más discos con críticas, y Wikipedia da ya el 37 % de las reseñas
-75. **N9.316** · en curso — Limpieza de MusicBrainz y HTTP: «no encontrado» con volcado caduca escalonado (hoy ~8.000 búsquedas a la vez en cada volcado nuevo), enfriamiento global por 503 y Retry-After, estado por intento (63 % de intentos perdidos), User-Agent y robots (grupos por nombre de bot, 5xx = no leer), estado «caída» real.
+76. **N9.316** · en curso — Limpieza de MusicBrainz y HTTP: «no encontrado» con volcado caduca escalonado (hoy ~8.000 búsquedas a la vez en cada volcado nuevo), enfriamiento global por 503 y Retry-After, estado por intento (63 % de intentos perdidos), User-Agent y robots (grupos por nombre de bot, 5xx = no leer), estado «caída» real.
    - Se comprueba: Prueba: un 503 enfría a todos los hilos; un volcado nuevo no invalida todas las entradas a la vez
    - Encontrado: 22-dic: en la última carga hicieron falta 5.537 peticiones para 2.746 respuestas buenas y la fase tardó 2 horas y 23 minutos; falta guardar qué pasó en cada intento para arreglar la causa. El resto está hecho
    - 21-dic: enfriamiento global por 503/429 con Retry-After, «no encontrado» tras volcado escalonado, token de robots; tests/test_n9316_mb_http_limpieza.py (4). Falta: guardar el estado de cada intento a MusicBrainz (63 % perdidos) y el estado «caída» (lectores.py:293).
    - 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: 01 §11 #3 no encontrado + volcado escalonado; 01 §11 #7 enfriamiento global por 503; 01 §11 #9 token de producto de robots, robots 5xx, Caida real.
-76. **N9.414** — criticas (Wikipedia): caché negativa de artículos inexistentes, reintento o aviso de los lotes con `maxlag` y lote de 50 títulos.
+77. **N9.414** — criticas (Wikipedia): caché negativa de artículos inexistentes, reintento o aviso de los lotes con `maxlag` y lote de 50 títulos.
    - Se comprueba: Prueba: un artículo inexistente no se vuelve a pedir; un lote con maxlag se reintenta o avisa
    - Encontrado: 22-dic: si Wikipedia contesta «ocupado», ese grupo de 20 artículos se pierde en silencio hasta la siguiente carga
-77. **N9.416** — Términos de las fuentes de enriquecido sin leer: TheAudioDB (clave pública 123, anotar la decisión E4 en arquitectura.md), fanart.tv y Last.fm; registrar `terminos:` con fecha y enlace. Si no permiten el uso, se quitan.
+78. **N9.416** — Términos de las fuentes de enriquecido sin leer: TheAudioDB (clave pública 123, anotar la decisión E4 en arquitectura.md), fanart.tv y Last.fm; registrar `terminos:` con fecha y enlace. Si no permiten el uso, se quitan.
    - Se comprueba: Prueba: cada fuente de enriquecido tiene `terminos.revisado`; test_terminos falla si falta
    - Encontrado: 22-dic: las condiciones de TheAudioDB no están registradas y la comprobación no lo ve porque solo mira las fuentes de fuentes.yaml, no los servicios de enriquecido. Last.fm sobra (N9.103-2.2)
-78. **N9.81-D-D.3.2** — Dejar de guardar en datos lo que se regenera (site/d, site/data/{anio,fichas,artistas}, rss, cal, discos.json): quitarlo de GIT_RUTAS/datos_de_la_rama y generarlo en publicar/pruebas.
+79. **N9.81-D-D.3.2** — Dejar de guardar en datos lo que se regenera (site/d, site/data/{anio,fichas,artistas}, rss, cal, discos.json): quitarlo de GIT_RUTAS/datos_de_la_rama y generarlo en publicar/pruebas.
    - Se comprueba: Medir tamaño del repositorio y tiempo de git_guardar; tests/test_separacion_codigo_datos.py y test_ramas.py actualizados.
    - Encontrado: 22-dic: La web se regenera entera al publicar, así que guardar unos 47.000 ficheros generados en la rama datos solo hace lentas las subidas y las descargas y da choques. Quitar site/d, site/data, rss y cal
    - Quitar de `GIT_RUTAS` en pipeline.py (y `persistencia.git_rutas` en data/config.yaml) site/rss, site/cal y los subdirectorios regenerables de site/data.
@@ -310,40 +313,40 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Asegurar que publicar.yml y pruebas.yml (job web) ejecutan `python -m scraper.web` completo antes de subir/probar.
    - Actualizar tests/test_ramas.py y test_separacion_codigo_datos.py.
    - Limpiar de la rama datos lo ya versionado (git rm --cached) en un commit aparte.
-79. **N9.128** — MusicBrainz tarda unos 23 s por llamada con 8 hilos en la carga (4.763 consultas en 5 h: 0,33/s frente al 1/s permitido). Medir dónde se pierde (esperas, 503, reintentos, hilos que se bloquean entre sí en el límite por servidor) y subir el ritmo sin pasar de 1/s.
+80. **N9.128** — MusicBrainz tarda unos 23 s por llamada con 8 hilos en la carga (4.763 consultas en 5 h: 0,33/s frente al 1/s permitido). Medir dónde se pierde (esperas, 503, reintentos, hilos que se bloquean entre sí en el límite por servidor) y subir el ritmo sin pasar de 1/s.
    - Se comprueba: metricas_carga.json: ≥ 0,8 consultas/s sostenidas a MusicBrainz sin superar 1/s ni dar 503/429 repetidos
    - Encontrado: 22-dic: Ahorrar horas de carga: el ritmo ya va al tope permitido, pero el 63 % de los intentos a MusicBrainz no dan respuesta buena. Guardar el resultado de cada intento y probar menos hilos; cambiar el objetivo a respuestas buenas por segundo
-80. **N9.543** — Side-Line se corta en la página 75 y le falta un mes; el aviso existe pero se pierde entre otros 45 de fuentes que tienen una sola página.
+81. **N9.543** — Side-Line se corta en la página 75 y le falta un mes; el aviso existe pero se pierde entre otros 45 de fuentes que tienen una sola página.
    - Se comprueba: Side-Line llega a 2024-12-18 y el aviso solo nombra las que de verdad se quedan cortas
-81. **N9.549** — «[unknown]», «[no artist]» y «Various Artists» tienen página de artista (2.444 discos la primera): no son artistas.
+82. **N9.549** — «[unknown]», «[no artist]» y «Various Artists» tienen página de artista (2.444 discos la primera): no son artistas.
    - Se comprueba: No existe fichero de artista para ninguno
-82. **N9.551** — No gastar peticiones donde no hay nada: un tercio de las preguntas de la búsqueda por revistas va a Blues Blast (339 preguntas, 0 aciertos) y en cada carga se bajan unas 350 páginas buscando una portada que no está.
+83. **N9.551** — No gastar peticiones donde no hay nada: un tercio de las preguntas de la búsqueda por revistas va a Blues Blast (339 preguntas, 0 aciertos) y en cada carga se bajan unas 350 páginas buscando una portada que no está.
    - Se comprueba: Prueba: tras 100 preguntas sin acierto deja de preguntar, y la segunda carga pide 0 páginas ya vistas sin portada; el resumen separa nuevas y repuestas
 
 ## 9. Orden interno, lo último (25)
 
-83. **N9.513** — Recogida: calcular una sola vez los artistas de interés para los tres radares, dejar una sola forma de búsqueda inversa y pasar menos variables sueltas entre fases.
+84. **N9.513** — Recogida: calcular una sola vez los artistas de interés para los tres radares, dejar una sola forma de búsqueda inversa y pasar menos variables sueltas entre fases.
    - Se comprueba: Misma salida que hoy en tests/test_recoger_equivalencia.py y menos segundos en la prueba de humo
    - Encontrado: 22-dic: Ahorra segundos de la recogida, no lo nota el usuario. Absorbe N9.103-1.12, que pide lo mismo
    - Encontrado el 22-dic al leer la recogida (N9.486)
-84. **N9.320** — Filtro por embeddings estáticos (Model2Vec) antes de Wikidata (umbral 0,7: cobertura 71 %, acuerdo 87 %; medido contra etiquetas clasificadas por Claude) y paso LLM del plan Pro movido entre mapear y clasificar_2 (hoy al final obliga a repetir artistas, web y validar); debe funcionar con 0 llamadas al LLM.
+85. **N9.320** — Filtro por embeddings estáticos (Model2Vec) antes de Wikidata (umbral 0,7: cobertura 71 %, acuerdo 87 %; medido contra etiquetas clasificadas por Claude) y paso LLM del plan Pro movido entre mapear y clasificar_2 (hoy al final obliga a repetir artistas, web y validar); debe funcionar con 0 llamadas al LLM.
    - Se comprueba: Prueba: repetir el experimento contra filas revisadas por una persona; errores de Wikidata de 11-12 a ≤3 en las 45 etiquetas frecuentes
    - Encontrado: 22-dic: Reescribir: quitar el paso de Claude de la carga. No contesta una etiqueta desde el 28-nov porque Wikidata responde antes a todo; y si contestara repetiría artistas y web. Se evita un paso con contraseña que no hace nada. El filtro por embeddings se descarta
    - 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-04 N9.231 embeddings estáticos; ea-04 N9.232 LLM entre mapear y clasificar_2; 03 §7 #8 mover el paso LLM.
-85. **N9.424** — Terminar la muestra de referencia: rellenar las 39 filas por revisar y reasignar ids a los 13 discos desaparecidos (la muestra actual la etiquetó Claude, no una persona, y es optimista).
+86. **N9.424** — Terminar la muestra de referencia: rellenar las 39 filas por revisar y reasignar ids a los 13 discos desaparecidos (la muestra actual la etiquetó Claude, no una persona, y es optimista).
    - Se comprueba: Prueba: validar no cuenta filas por revisar ni desaparecidas
    - Encontrado: 22-dic: Mantiene fiable la medida del acierto: hay 39 filas sin rellenar y 18 discos que ya no están
-86. **N9.515** — Archivar la propuesta de géneros ya aplicada (taxonomia_propuesta, simular_taxonomia y su documento), con el visto bueno del usuario; antes, mover a la validación las dos funciones que usa.
+87. **N9.515** — Archivar la propuesta de géneros ya aplicada (taxonomia_propuesta, simular_taxonomia y su documento), con el visto bueno del usuario; antes, mover a la validación las dos funciones que usa.
    - Se comprueba: Pruebas en verde y la validación da el mismo resultado; ningún texto cita programas que no existen
    - Encontrado: 22-dic: Quita código y un documento que ya se aplicaron el 5-dic. Antes hay que mover dos funciones a validar y cambiar la cita a migrar_taxonomia, que no existe
    - Encontrado el 22-dic en el repaso fichero a fichero (N9.486)
-87. **N9.446** — Fijar las acciones de los workflows por SHA con `pinact run`, comprobar con `pinact run --check` y dejar a dependabot el mantenimiento (cierra A14; zizmor `unpinned-uses` limpio).
+88. **N9.446** — Fijar las acciones de los workflows por SHA con `pinact run`, comprobar con `pinact run --check` y dejar a dependabot el mantenimiento (cierra A14; zizmor `unpinned-uses` limpio).
    - Se comprueba: Prueba: `pinact run --check` sin avisos; test_workflow falla si aparece una acción sin SHA
    - Encontrado: 22-dic: fijar las acciones por su número exacto evita que un cambio ajeno en una de ellas entre en la carga; hay 9 avisos aceptados en la línea base
-88. **N9.454** — Fijar el código de la carga: guardar en `estado_pipeline.json` el SHA de `main` con que empezó y que cada reanudación use ese SHA (o falle con motivo si `scraper/` cambió), para no mezclar versiones entre ejecuciones.
+89. **N9.454** — Fijar el código de la carga: guardar en `estado_pipeline.json` el SHA de `main` con que empezó y que cada reanudación use ese SHA (o falle con motivo si `scraper/` cambió), para no mezclar versiones entre ejecuciones.
    - Se comprueba: Prueba: una reanudación con `main` distinto usa el SHA del estado o falla con motivo; el registro de la 4.ª ejecución muestra el SHA
    - Encontrado: 22-dic: guardar en el estado qué versión del código hizo cada pasada, para poder explicar resultados raros. No fijar el código entre pasadas: el 21-dic convino que las reanudaciones trajeran los arreglos
-89. **N9.81-B-R11** — No guardar en data/cache/http las URLs de musicbrainz.org/ws/2/ porque musicbrainz.json ya es la caché (G9: dos copias de lo mismo, menos ficheros en git).
+90. **N9.81-B-R11** — No guardar en data/cache/http las URLs de musicbrainz.org/ws/2/ porque musicbrainz.json ya es la caché (G9: dos copias de lo mismo, menos ficheros en git).
    - Se comprueba: Prueba: tras MusicBrainz.buscar() no hay fichero HTTP nuevo para musicbrainz.org.
    - Encontrado: 22-dic: Ahorra espacio: cada respuesta de MusicBrainz se guarda dos veces (en su caché y en la de páginas).
    - Añadir a config.yaml → peticiones una lista (p. ej. sin_cache_http: [https://musicbrainz.org/ws/2/]).
@@ -351,81 +354,81 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Comprobar que MusicBrainz._json sigue funcionando sin la caché HTTP (musicbrainz.json cubre búsquedas y artistas).
    - Escribir prueba en tests/test_http.py con SesionFalsa: la URL de MusicBrainz no crea fichero en dir_cache.
    - Valorar el ahorro de ficheros en data/cache/http (cifra de 127.357 sin repetir).
-90. **N9.102-1h** — Sacar candidatos_io.py y cache/* de git y mover las 7 fuentes inactivas a fuentes_candidatas.yaml.
+91. **N9.102-1h** — Sacar candidatos_io.py y cache/* de git y mover las 7 fuentes inactivas a fuentes_candidatas.yaml.
    - Se comprueba: datos no crece tras una carga; el JSON de la web sale igual.
    - Encontrado: 22-dic: La rama de datos pesa de más: sigue el fichero antiguo de MusicBrainz (26 MB), que ya solo se lee una vez para importarlo. Mover las fuentes apagadas a otro fichero no hace falta.
-91. **N9.132** — La clave `www.theaudiodb.com` de peticiones.intervalos nunca se aplica porque `_host` quita el «www.»: cae en el intervalo por defecto (2,0 s, que coincide con el límite publicado, por eso no es grave hoy). Normalizar las claves de intervalos con la misma función y probar que cada clave de data/config.yaml se aplica a algún host.
+92. **N9.132** — La clave `www.theaudiodb.com` de peticiones.intervalos nunca se aplica porque `_host` quita el «www.»: cae en el intervalo por defecto (2,0 s, que coincide con el límite publicado, por eso no es grave hoy). Normalizar las claves de intervalos con la misma función y probar que cada clave de data/config.yaml se aplica a algún host.
    - Se comprueba: Prueba: todas las claves de peticiones.intervalos coinciden con el host normalizado de al menos una fuente o servicio
    - Encontrado: 22-dic: El ritmo puesto a TheAudioDB no se aplica porque se escribió con «www.»; hoy no pasa nada porque el de por defecto es igual de prudente.
-92. **N9.324** · en curso — Escala a 5-10 años: particiones por año (estado y huella por partición; añadir 2024 ejecuta solo 2024), discos/descartados/candidatos por mes, ningún fichero versionado crece con los años (discos.json pasaría de 69 MB a unos 345 MB a 10 años), ventana de años y partición (mes, trimestre, año) en configuración.
+93. **N9.324** · en curso — Escala a 5-10 años: particiones por año (estado y huella por partición; añadir 2024 ejecuta solo 2024), discos/descartados/candidatos por mes, ningún fichero versionado crece con los años (discos.json pasaría de 69 MB a unos 345 MB a 10 años), ventana de años y partición (mes, trimestre, año) en configuración.
    - Se comprueba: Prueba: carga sintética de 100.000 discos sin superar 20 MB por fichero versionado
    - Encontrado: 22-dic: Hará falta si se añaden muchos años; hoy el fichero mayor (discos.json, 59 MB) va por el 56 % del límite.
    - 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-02 N9.205 trocear discos y descartados por mes; ea-02 N9.211 almacen.particion configurable; ea-01 §7 N9.211 estado y huella por partición; ea-08 N9.209 universo.anios y volcados.yaml como fuente única del rango; ea-06 §7.3 discos por año.
    - 21-dic: HECHO: scraper/particiones.py (clave mes/trimestre/anio, trozos .jsonl.gz por partición atómicos, huella y estado por partición: añadir un año ejecuta solo ese año), config.yaml → particiones, prueba tests/test_particiones.py (100.000 discos sintéticos, ningún fichero > 20 MB). FALTA: engancharlo a discos/descartados (almacen.py, datos_io.py) y a las fases con `particiones:` de data/fases.yaml; candidatos_io ya parte por mes; ventana de años única (ventana.anios_completos/volcados.yaml).
-93. **N9.405** — `completar` de MusicBrainz con tope y caducidad: créditos 300 por carga (≈57 cargas para todo con ese tope) y fallidos con caducidad; decidir si se sube el tope o se acepta hacerlo en incrementales (unifica N9.100 y N9.103-2.5).
+94. **N9.405** — `completar` de MusicBrainz con tope y caducidad: créditos 300 por carga (≈57 cargas para todo con ese tope) y fallidos con caducidad; decidir si se sube el tope o se acepta hacerlo en incrementales (unifica N9.100 y N9.103-2.5).
    - Se comprueba: Prueba: `completar` no pasa del tope por carga y no reintenta antes de la caducidad
    - Encontrado: 22-dic: Los créditos de discos se completan de 300 en 300 por carga; falta que los que fallan no se repitan antes de tiempo (sin comprobar cuántos hay).
-94. **N9.412** — Lector del volcado mensual de Discogs (artists.xml.gz, CC0) en streaming, unido por id de Discogs del volcado MB, para `profile` y miembros de artistas sin Wikipedia.
+95. **N9.412** — Lector del volcado mensual de Discogs (artists.xml.gz, CC0) en streaming, unido por id de Discogs del volcado MB, para `profile` y miembros de artistas sin Wikipedia.
    - Se comprueba: Prueba: cobertura de biografía sobre artistas sin Wikipedia y texto limpio, medidos
    - Encontrado: 22-dic: Daría texto a artistas sin Wikipedia. Medir antes a cuántos con el fichero gratuito de Discogs.
-95. **N9.512** — Usar Protego para leer robots.txt y feedparser para los RSS en lugar del código hecho a mano, si dan lo mismo.
+96. **N9.512** — Usar Protego para leer robots.txt y feedparser para los RSS en lugar del código hecho a mano, si dan lo mismo.
    - Se comprueba: Con los robots.txt y feeds guardados de todas las fuentes, mismas decisiones y mismas entradas que hoy; toda diferencia explicada
    - Encontrado: 22-dic: Menos código propio que mantener (robots.txt y RSS). Solo si da exactamente lo mismo con las fuentes reales; antes hay que guardar las muestras de N9.460.
    - Encontrado el 22-dic al leer la recogida (N9.486)
-96. **N9.520** — Ordenar los estilos: 147 selectores definidos más de una vez (la tarjeta de lista, 6 veces) y 12 clases sin uso. Una sola definición por pieza.
+97. **N9.520** — Ordenar los estilos: 147 selectores definidos más de una vez (la tarjeta de lista, 6 veces) y 12 clases sin uso. Una sola definición por pieza.
    - Se comprueba: Capturas de las pantallas iguales antes y después en móvil y escritorio, y ningún selector repetido fuera de los cambios por ancho
    - Encontrado: 22-dic: Orden interno de los estilos de la web; no es de recogida.
    - Encontrado el 22-dic en el repaso fichero a fichero (N9.486)
-97. **N9.103-2.2** — Quitar iTunes y Last.fm (aportan 0).
+98. **N9.103-2.2** — Quitar iTunes y Last.fm (aportan 0).
    - Se comprueba: Pruebas verdes y sin rastro de ambos.
    - Encontrado: 22-dic: Last.fm e iTunes están apagados pero siguen en el código, en la configuración y en una prueba; quitarlos evita confusiones (952 entradas muertas de iTunes en la caché)
-98. **N9.103-2.15** — Mover etiquetas_extra.json y bandcamp.json al almacén y borrar el volcado duplicado.
+99. **N9.103-2.15** — Mover etiquetas_extra.json y bandcamp.json al almacén y borrar el volcado duplicado.
    - Se comprueba: Pruebas verdes y ficheros fuera de datos.
    - Encontrado: 22-dic: un fichero de 25 MB se reescribe entero cada 100 discos; llevarlo al almacén ahorra tiempo y riesgo de fichero cortado. La parte del volcado repetido es N9.518
-99. **N9.413** — Config del enriquecido fuera del código: URL con la clave pública 123 de TheAudioDB, días de Tidal (60/14) y umbrales de similitud 0,86 pasan a `data/enriquecimiento.yaml`; además, buscar por id antes que por texto, tratar el idioma y poner un cortacircuitos por fuente que falla.
+100. **N9.413** — Config del enriquecido fuera del código: URL con la clave pública 123 de TheAudioDB, días de Tidal (60/14) y umbrales de similitud 0,86 pasan a `data/enriquecimiento.yaml`; además, buscar por id antes que por texto, tratar el idioma y poner un cortacircuitos por fuente que falla.
    - Se comprueba: Prueba: ninguna cifra ni clave queda escrita en enriquecer.py; el cortacircuitos para una fuente tras N fallos seguidos
    - Encontrado: 22-dic: la dirección con clave de TheAudioDB, los días de Tidal y el parecido 0,86 están escritos en el código y la regla del proyecto es que todo sea configurable
-100. **N9.510** — Leer las tablas de críticas de Wikipedia con la librería mwparserfromhell en lugar del lector de plantillas hecho a mano, si da lo mismo o más.
+101. **N9.510** — Leer las tablas de críticas de Wikipedia con la librería mwparserfromhell en lugar del lector de plantillas hecho a mano, si da lo mismo o más.
    - Se comprueba: Con los artículos ya guardados, mismas críticas o más que con el lector actual, y menos líneas de código
    - Encontrado: 22-dic: el lector propio funciona (acuerdo con Wikipedia 95,7 %) y tiene pruebas de plantillas rotas; cambiarlo por la librería solo si en 200 artículos da más críticas
-101. **N9.518** — Limpieza del arranque: órdenes y formato antiguos de volcado_mb, la lista de fases repetida en fases.py y el paso provisional de Pruebas que reclasifica los datos.
+102. **N9.518** — Limpieza del arranque: órdenes y formato antiguos de volcado_mb, la lista de fases repetida en fases.py y el paso provisional de Pruebas que reclasifica los datos.
    - Se comprueba: Pruebas en verde con el mismo resultado y volcado construido igual
    - Encontrado: 22-dic: volcado_mb.py conserva órdenes y un formato que solo usan las pruebas, y su descripción dice «no se usa todavía», que es falso
    - Encontrado el 22-dic en el repaso fichero a fichero (N9.486)
-102. **N9.81-D-D.1.3** — Escritura atómica (.tmp + os.replace) de los ficheros de salida de informe, web, referencias, validar y auditoria con la función común http.guardar_json / un guardar_texto.
+103. **N9.81-D-D.1.3** — Escritura atómica (.tmp + os.replace) de los ficheros de salida de informe, web, referencias, validar y auditoria con la función común http.guardar_json / un guardar_texto.
    - Se comprueba: Prueba que simula muerte a mitad de escritura y comprueba que el fichero anterior queda intacto.
    - Encontrado: 22-dic: Falta en validar (docs/validacion.md), estado.md, inicio.json, base.json, inicio_resto.json, index.html, data/mejores y data/listas: un corte a mitad puede dejar un fichero roto en la rama datos
    - Añadir `guardar_texto(ruta, texto)` junto a `guardar_json` en scraper/http.py con el mismo patrón .tmp + os.replace.
    - Sustituir los `open(...,'w')`/`write_text` de informe.py (docs/informe.md), auditoria.py (líneas ~117-118), referencias.py y validar.py (validacion.json/md, estado.md) por esas funciones.
    - En web.py usar `guardar_json` para site/data/*.json que hoy se escriben con open.
    - Prueba en tests/test_http.py que mata la escritura (excepción en json.dump) y verifica el fichero previo intacto.
-103. **N9.453** — Corregir afirmaciones falsas en configuración y documentos: `config.yaml:337` («almacen_datos viaja con la caché»), la causa de N9.108 (los candidatos van a git en trozos y los borraba sincronizar), `cron` de N9.81-A5 («cada 6 h») frente a N9.106-B6 («semanal») frente a lo real (diario con autorrelanzado), P1b («DuckDB») frente al código (SQLite).
+104. **N9.453** — Corregir afirmaciones falsas en configuración y documentos: `config.yaml:337` («almacen_datos viaja con la caché»), la causa de N9.108 (los candidatos van a git en trozos y los borraba sincronizar), `cron` de N9.81-A5 («cada 6 h») frente a N9.106-B6 («semanal») frente a lo real (diario con autorrelanzado), P1b («DuckDB») frente al código (SQLite).
    - Se comprueba: Prueba: test_docs/test_tareas no encuentran las afirmaciones viejas; cada texto dice lo que hace el código
    - Encontrado: 22-dic: Queda una frase falsa en la configuración: dice que el almacén de datos viaja con la caché de Actions y ningún workflow de carga lo guarda. Lo demás estaba en documentos que se sustituyen (N9.495)
-104. **N9.548** — Ficheros viejos que nadie borra al generar la web: 263 calendarios de artistas, mejores, listas y 756 copias de portadas sin disco.
+105. **N9.548** — Ficheros viejos que nadie borra al generar la web: 263 calendarios de artistas, mejores, listas y 756 copias de portadas sin disco.
    - Se comprueba: Un artista sin discos por salir no conserva su calendario
-105. **N9.553** · en curso — Contraste medido de verdad en cada envío y no guardado en un fichero del 13-dic; y presupuesto de rendimiento sin los topes retirados.
+106. **N9.553** · en curso — Contraste medido de verdad en cada envío y no guardado en un fichero del 13-dic; y presupuesto de rendimiento sin los topes retirados.
    - Se comprueba: Bajar a propósito el contraste de una pestaña la pone en rojo
    - Encontrado: 22-dic: el contraste se mide en cada subida con axe-core en 30 pantallas y tres tamaños. Quedan los topes retirados del presupuesto, tras las portadas (N9.109)
-106. **N9.562** — Al terminar la web: reponer la actualización automática de datos (recogida semanal, reanudación y portadas del día), quitada el 19 y el 22-dic a petición del usuario. Antes, que una ejecución sin nada pendiente acabe sin probar ni publicar: la del 22-dic a las 12:06 probó una copia incompleta y dio rojo.
+107. **N9.562** — Al terminar la web: reponer la actualización automática de datos (recogida semanal, reanudación y portadas del día), quitada el 19 y el 22-dic a petición del usuario. Antes, que una ejecución sin nada pendiente acabe sin probar ni publicar: la del 22-dic a las 12:06 probó una copia incompleta y dio rojo.
    - Se comprueba: El usuario da la web por terminada; una ejecución sin nada pendiente acaba en verde sin validar ni publicar
-107. **N9.101** — ¿Pasar los datos de trabajo a una base de datos y dejar de guardarlos como ficheros en git? Lo pediste el 13-dic (mensaje 324).
+108. **N9.101** — ¿Pasar los datos de trabajo a una base de datos y dejar de guardarlos como ficheros en git? Lo pediste el 13-dic (mensaje 324).
    - Se comprueba: Una carga entera sin subir ficheros de trabajo a git, con la web igual que antes
    - Encontrado: El usuario decidió el 22-dic (mensaje 489): más adelante. No proponerlo de nuevo antes de terminar la web. Recomendación: no ahora. Son semanas de trabajo que no se notan en la web; hoy el fichero mayor va por el 56 % del límite. Sí, si se amplían los años (N9.492).
 
 ## 10. Esperan una decisión tuya (4)
 
-108. **N9.425** · Decisión del usuario — ¿Quitar vaporwave (681 discos entran solo por esa etiqueta) y R&B (373)? Son géneros ajenos a los que pediste.
+109. **N9.425** · Decisión del usuario — ¿Quitar vaporwave (681 discos entran solo por esa etiqueta) y R&B (373)? Son géneros ajenos a los que pediste.
    - Se comprueba: Decisión del usuario registrada en data/peticiones.yaml y alias aplicados con prueba, o rechazados con motivo
    - Encontrado: Recomendación: quitar los dos.
-109. **N9.406** · Decisión del usuario — ¿Apagar Loudwire (sus condiciones prohíben leerla con programas; aporta 20 discos únicos en 90 días)? ¿Dejar Heavy Harmonies, que también tiene condiciones propias? Deezer seguiría solo por su API.
+110. **N9.406** · Decisión del usuario — ¿Apagar Loudwire (sus condiciones prohíben leerla con programas; aporta 20 discos únicos en 90 días)? ¿Dejar Heavy Harmonies, que también tiene condiciones propias? Deezer seguiría solo por su API.
    - Se comprueba: Prueba: cada fuente vetada tiene `motivo` y `terminos.revisado` con fecha; ninguna se lee sin decisión
    - Encontrado: Recomendación: apagar Loudwire y dejar Heavy Harmonies mientras su web lo permita.
-110. **N9.492** · Decisión del usuario — ¿Quieres 20 años de discos? Género, año, orden y sellos caben sin servidor si se recorta el detalle de los años viejos; buscar y combinar filtros sobre 20 años, no. Hoy hay 2025, 2026 y lo anunciado de 2027.
+111. **N9.492** · Decisión del usuario — ¿Quieres 20 años de discos? Género, año, orden y sellos caben sin servidor si se recorta el detalle de los años viejos; buscar y combinar filtros sobre 20 años, no. Hoy hay 2025, 2026 y lo anunciado de 2027.
    - Se comprueba: Medida con 180.000 discos simulados: género y año, género en 20 años por nota, sello y búsqueda con erratas
    - Encontrado: Recomendación: primero dejar bien 2025-2027.
    - 21-dic, medido con 180.000 discos simulados y SQLite leída a trozos (GitHub Pages admite pedir trozos: 206): base de 129 MB; género de 2014 por nota 280 KB en 70 lecturas; género en 20 años por nota 472 KB en 118; un sello 196 KB; lista de sellos 16 KB; buscar «radio» 1.824 KB; género, país y nota a la vez 980 KB. Conclusión: sirve para listas con el orden preparado; para buscar y combinar filtros, no: eso pide un servidor.
    - 22-dic: sin fotos, el sitio pesa 447 MB con dos años: hacia el cuarto llegaría al tope de 1 GB. Repartir también los ficheros de cada año en su propio repositorio, igual que las portadas (N9.503)
-111. **N9.103-3.13** · Decisión del usuario — ¿Enseñar una nota media propia en los discos con 3 medios o más? Está hecha y probada, pero no se enseña.
+112. **N9.103-3.13** · Decisión del usuario — ¿Enseñar una nota media propia en los discos con 3 medios o más? Está hecha y probada, pero no se enseña.
    - Se comprueba: Prueba de umbral.
    - Encontrado: Recomendación: sí, con el número de medios al lado.

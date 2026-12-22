@@ -203,6 +203,10 @@ reglas:
   # «New Album» puede ser un título de verdad. La web también la aplica al generarse (scraper/consolidar.py: publicables): no hace falta una carga.
   # También el ruido blanco y las «frecuencias curativas» en serie (White Noise Radiance: 24 «discos» de rock experimental el 21-dic).
   no_es_disco: '(?i)(\b(song |video )?premiere\b|\bsigns? (to|with)\b|\bannounced?\b|\bvideo pr(emiere)?\b|\bbonus \w+ video\b|\bspecial \(#\d+\)|\bto be given a (global )?release\b|\bWhite Noise (Radiance|Therapy)\b|\b\d{3} Hz - |\bloopable white noise\b|[’'']s Picks –|–\s+Best (songs|albums?) of (19|20)\d\d\b|–\s+(?-i:new (album|single|EP))( and tour( dates)?)?\s*$)'
+  # N9.571: fuentes que sacan discos de titulares («Luke Combs Is Giving Fans A Early – The Way I Am») o de calendarios llenos de reediciones («Television – Marquee Moon; Adventure»,
+  # 2026). Lo que solo dicen ellas no se publica hasta que lo confirme MusicBrainz, otra fuente o una reseña; si se confirma, sale solo en la siguiente publicación.
+  # Días tras la fecha de salida que se espera la confirmación con el disco ya a la vista; «siempre» = nunca sin confirmar.
+  fuentes_a_confirmar: {ucr_lanzamientos: 14, whiskeyriff: siempre, scm_noticias: siempre, newwest: siempre}
   # Artista que no es un artista, sino un apartado de la fuente (Heavy Harmonies pone los recopilatorios de varios
   # bajo "Compilations"): se descarta como recopilatorio de varios artistas.
   # Familia que da una fuente especializada (p. ej. una revista de country): "si_no_hay_subgeneros_claros" (solo si el
