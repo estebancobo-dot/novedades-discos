@@ -35,6 +35,23 @@ def guardar_json(ruta: str, datos, **kw) -> None:
         raise
 
 
+def guardar_lineas(ruta: str, filas: list, default=None) -> None:
+    """N9.487: una lista JSON con un registro por línea, sin sangrías: discos.json pasa de 68 a 54 MB (GitHub no admite más de 100) y en
+    git se sigue viendo qué disco cambió. Atómica, como `guardar_json`."""
+    tmp = f"{ruta}.{os.getpid()}.{threading.get_ident()}.tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write("[")
+            for i, x in enumerate(filas):
+                f.write((",\n" if i else "\n") + json.dumps(x, ensure_ascii=False, separators=(",", ":"), default=default))
+            f.write("\n]\n")
+        os.replace(tmp, ruta)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        raise
+
+
 def fusionar_grupos_comodin(texto: str) -> tuple[str, int, bool]:
     """F1-04 (RFC 9309 §2.2.1): los grupos `User-agent: *` repetidos son uno solo, y a igual camino gana `Allow`.
     `urllib.robotparser` solo mira el primer grupo `*`: con dos grupos contradictorios (Heavy Harmonies, 7-dic: uno con

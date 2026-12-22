@@ -58,7 +58,7 @@ function pintarTabla(lista, main) {
   const cab = COLUMNAS.map(([c]) => `<th scope="col" aria-sort="${c === campo ? (dir === "asc" ? "ascending" : "descending") : "none"}">
       <button data-col="${c}">${t("tabla." + c)}${c === campo ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>`).join("");
   // N9.121: cada celda lleva su clase para que en móvil la fila sea de dos líneas (disco + artista) y sin celdas vacías
-  const filas = vis.map(d => `<tr><td class="t-fecha">${d.fecha.startsWith(HOY.slice(0, 4)) ? fechaCorta(d.fecha) : fechaLarga(d.fecha)}</td><td class="c-artista" title="${esc(d.artista)}">${esc(d.artista)}</td>
+  const filas = vis.map(d => `<tr><td class="t-fecha">${d.fecha.startsWith(HOY.slice(0, 4)) || d.fecha_exacta === false ? fechaDisco(d) : fechaLarga(d.fecha)}</td><td class="c-artista" title="${esc(d.artista)}">${esc(d.artista)}</td>
       <td class="c-disco"><button class="abre-ficha enlace-filtro" data-id="${esc(d.id)}" title="${esc(d.titulo)}">${esc(d.titulo)}</button></td>
       <td class="c-sello" title="${esc(d.sello || "")}">${esc(d.sello || "")}</td><td class="c-genero">${esc(d.subgeneros.length ? nombreSub(d.subgeneros[0]) : "")}</td>
       <td class="c-nota">${cajaNota(d)}</td><td class="t-num c-resenas">${d.n_resenas || ""}</td><td class="c-pais">${esc(d.pais ? nombrePais(d.pais) : "")}</td></tr>`).join("");
@@ -90,7 +90,8 @@ function pintarCalendario(lista, main) {
     return;
   }
   const porDia = new Map();
-  for (const d of lista) { if (!porDia.has(d.fecha)) porDia.set(d.fecha, []); porDia.get(d.fecha).push(d); }
+  const sinDia = lista.filter(d => d.fecha_exacta === false);       // N9.484: de estos solo se sabe el mes: van aparte, no en un día inventado
+  for (const d of lista) if (d.fecha_exacta !== false) { if (!porDia.has(d.fecha)) porDia.set(d.fecha, []); porDia.get(d.fecha).push(d); }
   const meses = [...new Set(lista.map(d => d.fecha.slice(0, 7)))].sort();
   if (!estado.mesCal || !meses.includes(estado.mesCal)) estado.mesCal = meses.includes(HOY.slice(0, 7)) ? HOY.slice(0, 7) : meses[meses.length - 1];
   const mes = estado.mesCal, [y, m] = mes.split("-").map(Number);
@@ -107,6 +108,7 @@ function pintarCalendario(lista, main) {
           ${portada ? `<img src="${esc(portada)}"${srcsetPortada(portada) ? ` srcset="${esc(srcsetPortada(portada))}" sizes="64px"` : ""} alt="" loading="lazy" onerror="portadaFallida(this)">` : ""}<span class="n">${dia}</span><b>${ds.length}</b></button>`
       : `<div class="cal-dia${f === HOY ? " hoy" : ""}"><span class="n">${dia}</span></div>`;
   }
+  const sinDiaMes = ordenFama(sinDia.filter(d => d.fecha.startsWith(mes)));
   const delDia = estado.diaCal?.startsWith(mes) ? (porDia.get(estado.diaCal) || []) : [];
   main.innerHTML = `${pestanas}<section class="semana calendario"><h2>
       <button class="cal-nav" id="calAnt" ${i <= 0 ? "disabled" : ""} aria-label="${t("cal.anterior")}">‹</button>
@@ -115,7 +117,8 @@ function pintarCalendario(lista, main) {
       <div class="cal-cab">${[1, 2, 3, 4, 5, 6, 7].map(k => `<span>${FMT.diaSemana.format(new Date(Date.UTC(2024, 0, k)))}</span>`).join("")}</div>
       <div class="cal-rejilla">${celdas}</div></section>
     ${delDia.length ? `<section class="semana"><h2><span>${fechaLarga(estado.diaCal)}</span><span>${delDia.length}</span></h2>
-      <div class="rejilla">${delDia.map(tarjeta).join("")}</div></section>` : `<p class="aviso">${t("cal.toca_dia")}</p>`}`;
+      <div class="rejilla">${delDia.map(tarjeta).join("")}</div></section>` : `<p class="aviso">${t("cal.toca_dia")}</p>`}${sinDiaMes.length ? `<section class="semana" data-seccion="cal-sin-dia"><h2><span>${t("dias.sin_dia")}</span><span>${sinDiaMes.length}</span></h2>
+      <div class="rejilla">${sinDiaMes.map(tarjeta).join("")}</div></section>` : ""}`;
   main.querySelectorAll("[data-vista-prox]").forEach(b => { b.onclick = () => { estado.vistaProx = b.dataset.vistaProx; pintar(); }; });
   $("#calAnt").onclick = () => { estado.mesCal = meses[i - 1]; pintar(); };
   $("#calSig").onclick = () => { estado.mesCal = meses[i + 1]; pintar(); };
@@ -152,7 +155,7 @@ function filaRanking(d, i) {
   return `<li><button class="abre-ficha ranking-disco" data-id="${esc(d.id)}">
     <span class="puesto">${i + 1}</span><div class="portada">${portadaHTML(d, false, "(min-width: 760px) 80px, 64px")}</div>
     <span class="r-texto"><b class="r-titulo"${LE()}>${esc(d.titulo)}</b><span class="r-artista"${LE()}>${esc(d.artista)}</span>
-      <span class="r-meta">${fechaCorta(d.fecha)}${estilo ? " · " + esc(estilo) : ""}</span>
+      <span class="r-meta">${fechaDisco(d)}${estilo ? " · " + esc(estilo) : ""}</span>
       ${imprescindible(d) ? ETIQUETA_IMPRESCINDIBLE() : ""}</span>
     <span class="r-nota">${cajaNota(d)}<small>${d.n_notas ? t("resenas.n", { n: d.n_notas }) : t("resenas.n", { n: d.n_resenas })}</small>
       ${d.listas?.length ? `<small>${t("mejores.en_listas", { n: d.listas.length })}</small>` : ""}</span>

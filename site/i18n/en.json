@@ -309,10 +309,6 @@
   "artista.homonimos": "{n} artists with this name",
   "artista.sin_origen": "origin unknown",
   "artista.otros_mismo_nombre": "Other albums with this name",
-  "ficha.oyentes": {
-    "one": "{n} listener on ListenBrainz",
-    "other": "{n} listeners on ListenBrainz"
-  },
   "ficha.oyentes_dd": "{n} on ListenBrainz",
   "ficha.oyentes_fuente": "People who have listened to it according to ListenBrainz",
   "ficha.cancion_deezer": "Listen to “{titulo}” on Deezer",
@@ -345,7 +341,6 @@
   "dorden.popular": "Most popular",
   "d.en_listas": "On {n} year-end lists",
   "dorden.nota": "Best rated",
-  "ficha.puesto": "Ranked #{n} for {anio}",
   "generos.boton": "Genres",
   "generos.saltos": "Jump to a family",
   "generos.titulo": "Genres",
@@ -374,6 +369,7 @@
   "ficha.ver_todas_listas": "See all {n} lists",
   "artista.no_encontrado": "We have no records by “{nombre}”. It may be spelled differently or outside the styles we follow.",
   "artista.sin_mbid": "No discography: this artist is not identified in MusicBrainz, so we only show the records we have in Cara A.",
+  "artista.sin_discografia": "We do not have the full discography yet: for now, these are the records we have in Cara A.",
   "artista.n_cara_a": {
     "one": "{n} record in Cara A",
     "other": "{n} records in Cara A"
@@ -429,5 +425,10 @@
   "importar.ayuda": "Paste a list with one artist per line (or comma-separated). They are added to the artists you follow, in this browser only.",
   "importar.boton": "Add to my artists",
   "importar.hecho": "{n} new artists added; you now follow {total}.",
-  "importar.vacio": "No names found in the text."
+  "importar.vacio": "No names found in the text.",
+  "ficha.sin_detalle": "The reviews and links for this album could not be loaded. It may be your connection.",
+  "ficha.no_abre": "That album can't be opened: it is no longer on the site or the connection failed.",
+  "lista.perdidos": "No longer in the catalogue",
+  "lista.perdidos_aviso": "You saved these, but the site no longer has them. They stay in your list until you remove them.",
+  "lista.quitar": "Remove"
 }

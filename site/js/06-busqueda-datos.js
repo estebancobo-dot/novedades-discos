@@ -78,6 +78,17 @@ function pasa(d, ignorar = "") {
   }
   return pasaSinFechas(d, ignorar, true);
 }
+// N9.102-4.9: lo buscado casa por el principio de las palabras («land» no encuentra «Cleveland»): es lo que permite pedir solo el trozo del índice que hace falta
+const LETRA = /[\p{L}\p{N}]/u;
+function empiezaPalabra(texto, p) {
+  if (!LETRA.test(p[0] || "")) return texto.includes(p);
+  for (let i = texto.indexOf(p); i >= 0; i = texto.indexOf(p, i + 1)) if (i === 0 || !LETRA.test(texto[i - 1])) return true;
+  return false;
+}
+const casaPalabras = (d, palabras) => { const texto = d._tx ??= norm(`${d.artista} ${d.titulo} ${d.sello || ""}`); return palabras.every(p => empiezaPalabra(texto, p)); };
+// N9.483: «Reciente» (5 meses) no se enseña al buscar, así que tampoco recorta: «wilco» decía «Nada para wilco. Se busca en todos los años». Un rango elegido sí, y se ve su etiqueta
+let DESDE_DEFECTO = "";
+const rangoPorDefecto = () => !estado.hasta && estado.desde === (DESDE_DEFECTO ||= restarMeses(HOY, 5));
 function pasaSinFechas(d, ignorar = "", conFechas = false) {
   if (estado.milista && !MI_LISTA[d.id]) return false;
   if (estado.notaMin && (d.nota == null || d.nota < estado.notaMin)) return false;      // U3
@@ -91,15 +102,14 @@ function pasaSinFechas(d, ignorar = "", conFechas = false) {
     if (!ok) return false;
   }
   if (estado.destacados && !d.destacado) return false;
-  if (conFechas && !estado.milista) {
+  if (conFechas && !estado.milista && !((estado.q || estado.sello) && rangoPorDefecto())) {
     if (estado.desde && d.fecha < estado.desde) return false;
     if (estado.hasta && d.fecha > estado.hasta) return false;
   }
   if (estado.sello && norm(d.sello) !== norm(estado.sello)) return false;
   if (estado.q) {               // todas las palabras, en cualquier orden ("price margo" → Margo Price)
     if (NORMA.q !== estado.q) { NORMA.q = estado.q; NORMA.palabras = norm(estado.q).split(/\s+/).filter(Boolean); }
-    const texto = d._tx ??= norm(`${d.artista} ${d.titulo} ${d.sello || ""}`);
-    if (!NORMA.palabras.every(p => texto.includes(p))) return false;
+    if (!casaPalabras(d, NORMA.palabras)) return false;
   }
   return true;
 }
@@ -122,11 +132,14 @@ function sugerir(texto) {
   if (q.length < 2) { cerrarSugerencias(); return; }
   const primero = x => norm(x).startsWith(q) || norm(x).includes(" " + q) ? 0 : 1;
   const artistas = new Map();
-  for (const d of DATOS.discos) if (normArtista(d).includes(q)) artistas.set(d.artista, (artistas.get(d.artista) || 0) + 1);
+  for (const d of DATOS.discos) if (empiezaPalabra(normArtista(d), q)) artistas.set(d.artista, (artistas.get(d.artista) || 0) + 1);
   const arts = [...artistas].sort((a, b) => primero(a[0]) - primero(b[0]) || b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 4);
-  const discos = DATOS.discos.filter(d => (d._nt ??= norm(d.titulo)).includes(q))
+  const discos = DATOS.discos.filter(d => empiezaPalabra(d._nt ??= norm(d.titulo), q))
     .sort((a, b) => primero(a.titulo) - primero(b.titulo) || b.puntos - a.puntos).slice(0, 8 - arts.length);
   if (!arts.length && !discos.length) {          // nada lo contiene: lo más parecido (erratas)
+    if (hayCoincidencia(texto)) { cerrarSugerencias(); return; }          // «price margo», un sello: la lista ya lo encuentra
+    if (!COMPLETO && !FALLO_COMPLETO) {          // las erratas se buscan entre todos los discos: solo entonces se bajan los años
+      cerrarSugerencias(); if (q.length >= 4 && claveBuscar(texto)) cargarCompleto().then(() => { if ($("#q").value === texto) sugerir(texto); }); return; }
     const p = q.length >= 4 ? parecidosA(texto, 6) : [];
     for (const x of p) if (x.d) discos.push(x.d); else arts.push([x.a, DATOS.discos.filter(d => norm(d.artista) === norm(x.a)).length]);
     if (!arts.length && !discos.length) { cerrarSugerencias(); return; }
@@ -292,6 +305,42 @@ function cargarAnios(anios) {
     }).catch(() => { ANIOS.delete(a); FALLO_COMPLETO = true; }));         // sin él, se sigue con lo que hay
   return Promise.all(faltan.map(a => ANIOS.get(a)));
 }
+// N9.482: «Lo mejor» de un año sin más filtros que la familia son 100 discos ya elegidos (data/top/<año>-<familia>.json, ~10 KB): no hace falta el año entero.
+// Por mes, por semana, uno por artista, con otros filtros o con el panel abierto (cuenta todo el año) se pide el año, como siempre.
+const TOP_LISTO = new Set(); let TOP_FALLA = false;
+const claveTop = () => estado.anio + "-" + estado.familia;
+const bastaTop = () => estado.orden === "mejor" && !!DATOS.top_por_anio && !TOP_FALLA && DATOS.mejores?.[estado.anio]?.tipo === "discos" && estado.periodo === "anio" && !estado.unoPorArtista
+  && !estado.artista && !estado.q && !estado.sello && !estado.milista && !estado.notaMin && !estado.conResenas && !estado.misArtistas && !estado.pais && !estado.medio && !estado.subs.size
+  && !estado.destacados && $("#panel").hidden;
+function cargarTop(k) {
+  return fetch(`data/top/${k}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(ds => { mezclarDiscos(ds, true); TOP_LISTO.add(k); }).catch(() => { TOP_FALLA = true; });      // sin él, el camino de siempre
+}
+// N9.102-4.9: buscar pide data/buscar/<clave>.json (los discos con una palabra que empieza así; scraper/web/buscar.py) en vez de los años enteros (1,5 MB).
+const BUSCAR = new Map();                    // clave → promesa de su fichero (o true si ya está)
+function claveBuscar(q) {                    // la de la palabra más larga; "" si solo hay palabras demasiado corrientes o en otro alfabeto
+  const c = DATOS.buscar; if (!c) return "";
+  let mejor = "", largo = 0;
+  for (const p of norm(q).split(/\s+/)) {
+    const m = p.match(/[\p{L}\p{N}]+/u); if (!m) continue;
+    const k = m[0].slice(0, c.letras), entera = m[0].length >= c.letras || m.index + m[0].length < p.length;      // «ma» puede seguir («margo»); «r» en «r.e.m.», no
+    if ((entera || p === norm(q).trim()) && m[0].length > largo && /^[a-z0-9]+$/.test(k) && !c.sin.includes(k)) { mejor = k; largo = m[0].length; }
+  }
+  return mejor;
+}
+function cargarBuscar(q) {
+  const k = claveBuscar(q);
+  if (COMPLETO || BUSCAR.get(k) === true) return Promise.resolve();
+  if (!k) return cargarCompleto();
+  if (!BUSCAR.has(k)) BUSCAR.set(k, fetch(`data/buscar/${k}.json`).then(r => { if (r.status === 404) return []; if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(ds => { mezclarDiscos(ds, true); BUSCAR.set(k, true); }).catch(() => { BUSCAR.delete(k); return cargarCompleto(); }));      // sin él, el camino de siempre
+  return BUSCAR.get(k);
+}
+const largoBuscado = q => Math.max(0, ...norm(q).split(/\s+/).map(p => p.length));
+const hayCoincidencia = q => { const ps = norm(q).split(/\s+/).filter(Boolean); return DATOS.discos.some(d => casaPalabras(d, ps)); };
+// ¿basta el trozo? No, si ya está y nada casa: para proponer lo más parecido (erratas) hacen falta todos los discos
+const bastaBuscar = () => !!estado.q && !COMPLETO && !estado.artista && !estado.generos && !estado.sello && !estado.milista && !!claveBuscar(estado.q)
+  && (BUSCAR.get(claveBuscar(estado.q)) !== true || largoBuscado(estado.q) < (DATOS.buscar.letras) || hayCoincidencia(estado.q));
 const cargarCompleto = () => COMPLETO ? Promise.resolve() : Promise.all([cargarInicio(), cargarAnios(todosLosAnios())]);
 // lo reciente: este año y los siguientes (próximos); lo que suele hacer falta al empezar a usar la página
 // N9.75: con conexión lenta (3G o menos) o ahorro de datos no se bajan años enteros (722 KB) «por si acaso»: se pide solo lo que lo visible necesita
@@ -354,6 +403,8 @@ function cargarDiscosArtista(nombre) {
 function necesitaCompleto() {
   if (artistaLocal()) return false;
   if (INICIO_PENDIENTE) return true;
+  if (bastaBuscar()) return BUSCAR.get(claveBuscar(estado.q)) !== true;
+  if (bastaTop()) return !anioCargado(String(estado.anio)) && !TOP_LISTO.has(claveTop());
   if (RESTO_PENDIENTE && pideResto()) return true;
   return !COMPLETO && !FALLO_COMPLETO && aniosNecesarios().some(a => !anioCargado(a));
 }
@@ -400,8 +451,9 @@ function completarParcial(carga) {
   });
 }
 
-let RANGO_PREVIO = null;
+let RANGO_PREVIO = null, ESCRIBIENDO = false;
 function actualizar() {
+  if (!ESCRIBIENDO && $("#q").value.trim() !== estado.q) $("#q").value = estado.q;      // N9.484: el buscador siempre dice lo que se está buscando («Quitar filtros» y Géneros dejaban el texto)
   // N9.116: elegir otro rango de fechas (chips, semana, panel) apaga «Destacados» (que es un interruptor aparte y deja Próximos casi vacío)
   const rango = estado.desde + "|" + estado.hasta;
   if (RANGO_PREVIO !== null && rango !== RANGO_PREVIO && estado.destacados) estado.destacados = false;
@@ -413,7 +465,7 @@ function actualizar() {
     return;
   }
   if (necesitaCompleto()) {          // lo pedido está fuera del índice de inicio: se pinta cuando llega el completo (U10)
-    const carga = Promise.all([cargarInicio(), cargarAnios(aniosNecesarios())]);
+    const carga = Promise.all([cargarInicio(), bastaBuscar() ? cargarBuscar(estado.q) : bastaTop() ? cargarTop(claveTop()) : cargarAnios(aniosNecesarios())]);
     if (listaParcialValida()) {      // N9.124: «Todas», un año…: lo primero que se ve ya está cargado (lo reciente); los años viejos llegan detrás y no mueven nada
       escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
       if (!$("#panel").hidden) pintarPanel();
