@@ -27,9 +27,9 @@ const OBS = () => { const W = window.__v = { lcp: 0, cls: 0, inp: 0, evs: new Ma
   new PerformanceObserver(l => { for (const e of l.getEntries()) { if (!e.interactionId) continue; W.evs.set(e.interactionId, Math.max(W.evs.get(e.interactionId) || 0, e.duration)); W.inp = Math.max(...W.evs.values()); } }).observe({ type: 'event', buffered: true, durationThreshold: 16 }); };
 const PRIORIDAD = () => { const q = s => [...document.querySelectorAll(s)];
   const imgs = q('img[fetchpriority="high"]').map(i => i.currentSrc || i.src), pre = q('link[rel="preload"][as="image"]').map(l => l.href), preAlta = q('link[rel="preload"][as="image"][fetchpriority="high"]').map(l => l.href);
-  const abs = u => new URL(u, location.href).href;
+  const abs = u => new URL(u, location.href).href;      // N9.501: la misma portada en otro tamaño (precarga de 250 px e imagen de 500) cuenta como una
   return { elementos_high: q('[fetchpriority="high"]').length, imagenes_high: imgs.length, precargas_imagen: pre.length, precargas_imagen_high: preAlta.length,
-    portadas_high_distintas: new Set([...imgs, ...preAlta].map(abs)).size, fetch_high: q('link[rel="preload"][as="fetch"][fetchpriority="high"]').length }; };
+    portadas_high_distintas: new Set([...imgs, ...preAlta].map(u => abs(u).replace(/\/\d+x\d+[^/]*$/, '').replace(/(-\d{3,4})?\.(jpg|png|webp)$/, ''))).size, fetch_high: q('link[rel="preload"][as="fetch"][fetchpriority="high"]').length }; };
 (async () => {
   const srv = await servir(), URLB = 'http://localhost:' + srv.address().port + '/';
   let navegador;

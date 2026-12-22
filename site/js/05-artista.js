@@ -218,6 +218,7 @@ function pintarArtista(lista, main) {
   const sinDisc = cargada && !falloFicha && !homonimos.some(a => (a.discografia || []).length);      // N9.88 (A3): sin discografía que enseñar
   const sinMbid = sinDisc && !homonimos.length;       // N9.478: «no está identificado» solo si de verdad no lo está
   const avisar = `<a class="avisar-error" href="${esc(urlAvisoArtista(nombre))}" target="_blank" rel="noopener">${t("artista.avisar_error")}</a>`;
+  const unaColumna = !matchMedia("(min-width: 900px)").matches;       // N9.501: en el móvil la biografía y los miembros van detrás de los discos (la cabecera ocupaba 766 px y los tapaba)
   let html = `<section class="artista-cab" data-seccion="artista"><div class="a-izq">${homonimos.length > 1 ? "" : fotoArtista(dzA, nombre)}
     <h1 class="a-nombre" tabindex="-1"${LE()}>${esc(nombre)}</h1>
     ${!cargada ? `<p class="a-origen a-cargando" aria-busy="true"><span class="sr">${t("artista.cargando_ficha")}</span></p>`
@@ -227,7 +228,7 @@ function pintarArtista(lista, main) {
     <div class="a-acciones">${botonSeguir(nombre, "seguirArtista")}
       <button class="b-seguir b-compartir" id="aCompartir">${t("ficha.compartir")}</button></div>
     ${enlacesArtista(unico, avisar)}</div>
-    <div class="a-der">${fichaArtista(unico)}${resumenArtista(ds, homonimos)}
+    <div class="a-der">${unaColumna ? "" : fichaArtista(unico)}${resumenArtista(ds, homonimos)}
     ${dzA ? `<div class="reproductor"><button class="b-escuchar" id="aEscuchar">${t("artista.escuchar_aqui")}</button></div>` : ""}</div></section>
     ${cargada && info && info.parecidos?.length ? `<div class="a-parecidos" data-seccion="a-parecidos"><p class="aviso">${t("artista.parecidos")}</p>
       <div class="chips">${info.parecidos.map(x => `<button class="chip chip-sm" data-ir-artista="${esc(x.n)}">${esc(x.n)}</button>`).join("")}</div>
@@ -260,7 +261,7 @@ function pintarArtista(lista, main) {
     if (otros.length) html += `<div class="homonimo"><h2 class="h-nombre">${t("artista.otros_mismo_nombre")}</h2>${bloque("", otros, "artista")}</div>`;
   } else {
     html += bloque("", ds, "artista", unico ? idsDisc(unico) : new Set());
-    if (unico) html += htmlDiscografia(unico, unico.mbid, idsProx(ds));
+    if (unico) html += htmlDiscografia(unico, unico.mbid, idsProx(ds)) + (unaColumna ? fichaArtista(unico) : "");
   }
   html += otrasWebs(nombre, dzA);      // N9.99: al final de la página (en la cabecera del móvil no cabe)
   main.innerHTML = html; pintarMeses();

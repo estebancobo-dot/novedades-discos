@@ -265,8 +265,9 @@ const TAMANOS = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 
 const urlGrande = u => { const lado = (window.devicePixelRatio || 1) >= 2 ? "1000" : "600";
   return (u || "").replace("/1000x1000-", `/${lado}x${lado}-`).replace(new RegExp(`(dzcdn\\.net/.*/${lado}x${lado}-[^/]*)\\.jpg$`), "$1.webp"); };
 function portadaHTML(d, grande = false, tamanos = TAMANOS) {
-  const vacia = `<div class="vacia" aria-hidden="true"></div>`;     // sin portada: marcador neutro, sin texto
   const url = grande ? (imagenPermitida(d.portada_grande) || d.portada) : d.portada;
+  // sin portada: marcador neutro, sin texto. N9.500: con portada, el color medio de la foto (`tono`, scraper/web/portadas.py) mientras llega, en vez de un hueco gris
+  const vacia = url && /^[0-9a-f]{6}$/.test(d.tono || "") ? `<div class="vacia tono" style="background:#${d.tono}" aria-hidden="true"></div>` : `<div class="vacia" aria-hidden="true"></div>`;
   const alt = d.portada_alt ? ` data-alt="${esc(d.portada_alt)}"` : "";
   const juego = grande ? null : srcsetPortada(url);
   const srcset = juego ? ` srcset="${esc(juego)}" sizes="${tamanos}"` : "";

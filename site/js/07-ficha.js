@@ -377,7 +377,14 @@ async function abrirFicha(id) {
       ${d.enlaces?.musicbrainz ? `<p class="aviso"><a href="${esc(d.enlaces.musicbrainz)}" target="_blank" rel="noopener">${t("ficha.musicbrainz")}</a></p>` : ""}
       ${d.idioma ? "" : `<p class="aviso">${t("ficha.idioma_sin_verificar")}</p>`}
       <p class="aviso"><a class="avisar-error" href="${esc(urlAvisoError(d))}" target="_blank" rel="noopener">${t("ficha.avisar_error")}</a></p>`;
+  const yaPintada = diferir && dlg.open && dlg.dataset.id === d.id ? $(".f-portada", dlg) : null;       // N9.500: la portada del esqueleto se queda tal cual (antes se tiraba y se pintaba otra: parpadeo)
   dlg.innerHTML = htmlCab + `<div class="f-cuerpo">${diferir ? "" : htmlCuerpo}</div>`;
+  const vista = yaPintada?.querySelector("img");
+  if (vista) {          // (el esqueleto aún no sabía la dirección de la grande: se añade encima y entra con su fundido)
+    const nueva = $(".f-portada", dlg), grande = nueva.querySelector("img.grande");
+    if (grande && !yaPintada.querySelector("img.grande")) { vista.classList.add("base"); yaPintada.append(grande); }
+    nueva.replaceWith(yaPintada);
+  }
   if (!TITULO_FICHA) TITULO_FICHA = document.title; document.title = `${d.titulo} · ${d.artista} · ${t("marca")}`;
   dlg.dataset.id = d.id;              // qué disco muestra la ficha (lo usan las pruebas al saltar de una a otra)
   const enlazar = () => {          // idempotente: con el cuerpo diferido se ejecuta tras la cabecera y otra vez tras el cuerpo (lo que aún no existe se ignora)

@@ -1,0 +1,197 @@
+# Repaso fichero a fichero por bloques (N9.486 y N9.495; mensajes 445 y 446). Una línea por fichero:
+#   leido: fecha en que se leyó ENTERO (null = pendiente). Leer un trozo no cuenta.
+#   veredicto: se_queda | simplificar | sustituir | archivar (null hasta leerlo)
+#   alternativa: qué producto o librería gratuita y probada hace lo mismo, y por qué sí o por qué no
+#   tareas: identificadores de data/tareas.yaml que salen de esa lectura
+# tests/test_revision_ficheros.py falla si aparece un fichero sin apuntar o si uno con veredicto no se ha leído o no dice qué alternativa se miró. Borrar o archivar: solo con el visto bueno del usuario.
+bloques:
+  "1. Orquestación, cortes y reanudación":
+    data/fases.yaml: {leido: null}
+    data/plan_cierre.yaml: {leido: null}
+    data/volcados.yaml: {leido: null}
+    scraper/estado.py: {leido: null}
+    scraper/fases.py: {leido: null}
+    scraper/humo.py: {leido: null}
+    scraper/particiones.py: {leido: null}
+    scraper/pipeline.py: {leido: null}
+    scraper/punto_control.py: {leido: null}
+    scraper/ramas.py: {leido: null}
+    scraper/respaldo.py: {leido: null}
+    scraper/unir_main.py: {leido: null}
+    scraper/universo.py: {leido: null}
+    scraper/volcado_mb.py: {leido: null}
+  "2. Recogida de discos":
+    data/fuentes.yaml: {leido: null}
+    data/fuentes_candidatas.yaml: {leido: null}
+    data/lenguaje.yaml: {leido: null}
+    data/terminos.yaml: {leido: null}
+    scraper/bandcamp.py: {leido: null}
+    scraper/busqueda_inversa.py: {leido: null}
+    scraper/candidatos_io.py: {leido: null}
+    scraper/consolidar.py: {leido: null}
+    scraper/html_texto.py: {leido: null}
+    scraper/http.py: {leido: null}
+    scraper/lectores.py: {leido: null}
+    scraper/radar.py: {leido: null}
+    scraper/recoger.py: {leido: null}
+  "3. Enriquecer e identificar":
+    data/config.yaml: {leido: null}
+    scraper/config.py: {leido: null}
+    scraper/enriquecer.py: {leido: null}
+    scraper/musicbrainz.py: {leido: null}
+    scraper/popularidad.py: {leido: null}
+    scraper/referencia_wikipedia.py: {leido: null}
+    scraper/referencias.py: {leido: null}
+    scraper/util.py: {leido: null}
+  "4. Clasificación por género":
+    data/clasificacion.yaml: {leido: null}
+    data/respuestas.yaml: {leido: null}
+    data/taxonomia.yaml: {leido: null}
+    data/taxonomia_propuesta.yaml: {leido: null}
+    scraper/clasificacion_metricas.py: {leido: null}
+    scraper/clasificar.py: {leido: null}
+    scraper/etiquetas_llm.py: {leido: null}
+    scraper/mapear.py: {leido: null}
+    scraper/simular_taxonomia.py: {leido: null}
+  "5. Reseñas y medios":
+    data/medios.yaml: {leido: null}
+    scraper/criticas_wikipedia.py: {leido: null}
+    scraper/medios_enlaces.py: {leido: null}
+    scraper/medios_lectores.py: {leido: null}
+    scraper/medios_rendimiento.py: {leido: null}
+    scraper/resenas.py: {leido: null}
+  "6. Artistas":
+    data/entidades.yaml: {leido: null}
+    scraper/artistas.py: {leido: null}
+    scraper/artistas_esquema.py: {leido: null}
+    scraper/artistas_estado.py: {leido: null}
+    scraper/artistas_metricas.py: {leido: null}
+    scraper/theaudiodb_artistas.py: {leido: null}
+    scraper/wikidata_artistas.py: {leido: null}
+  "7. Portadas":
+    scraper/portadas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Pillow ya hace la imagen (se queda). wsrv.nl (sin límites publicados) y Cloudflare Images (tope 5.000 al mes, pide cuenta): descartados. Lo propio que sobra: tres sistemas de copia (caa, ext y propia) para lo mismo", tareas: [N9.486, N9.502, N9.503]}
+    scraper/portadas_diarias.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Solo decide si hace falta lanzar la copia diaria; no hay producto que sustituya 40 líneas", tareas: [N9.481]}
+    scraper/web/portadas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Sin alternativa ya hecha: traduce direcciones a nuestras copias. Con un solo sistema de copia sobran las ramas de caa y ext y la dirección abreviada", tareas: [N9.503]}
+    scraper/web/previa.py: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Repite en Python la tarjeta y el orden que ya hace la web; un generador de páginas (Astro, Eleventy) los hace con una sola plantilla", tareas: [N9.504]}
+    site/js/02-portadas.js: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Carga perezosa propia: el navegador trae loading=lazy. Comparar y mezclar pantallas a mano (fusionar, ampliar, piscina de imágenes): idiomorph o morphdom, gratuitos, hacen eso. Medir antes de cambiar", tareas: [N9.504]}
+    site/sw.js: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Workbox trae hechas las tres estrategias que usa (caché primero, guardado y actualizar, tope de antigüedad); son 71 líneas y funcionan: solo se cambia si se toca", tareas: [N9.504]}
+  "8. Almacén y cachés":
+    data/campos.yaml: {leido: null}
+    data/contratos.yaml: {leido: null}
+    scraper/almacen.py: {leido: null}
+    scraper/cache_almacen.py: {leido: null}
+    scraper/datos_io.py: {leido: null}
+  "9. Preparar los datos de la web":
+    scraper/web/__init__.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Solo reexporta nombres internos para las pruebas", tareas: [N9.486]}
+    scraper/web/__main__.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Arranque de 5 líneas", tareas: [N9.486]}
+    scraper/web/artistas.py: {leido: 2026-12-22, veredicto: sustituir, alternativa: "La página a/ es un HTML escrito a mano que salta a la web; un generador (Astro, Eleventy) haría páginas de verdad con una plantilla", tareas: [N9.507]}
+    scraper/web/buscar.py: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Pagefind o MiniSearch traen índice, orden por acierto y erratas; este copia el disco entero en cada palabra (47 MB)", tareas: [N9.490, N9.507]}
+    scraper/web/comun.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Piezas comunes: nombres de fichero y cambio de carpetas sin dejarlas a medias", tareas: [N9.486]}
+    scraper/web/confianza.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Cálculo propio de estos datos; no hay producto equivalente", tareas: [N9.486]}
+    scraper/web/entidades.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Sin datos todavía (sellos): se revisa cuando se use", tareas: [N9.486]}
+    scraper/web/fama.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Cálculo propio de estos datos; no hay producto equivalente", tareas: [N9.486]}
+    scraper/web/feeds.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "feedgen e icalendar existen y son gratuitas; el código propio cumple la norma y tiene pruebas: cambiarlo no aporta nada que se vea", tareas: [N9.486]}
+    scraper/web/fichas.py: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Igual que artistas.py: d/ solo salta a la web (73 MB). El cálculo de parecidos se queda, es propio de estos datos", tareas: [N9.507]}
+    scraper/web/generos.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Copia el disco entero por género y año (20 MB); con SQLite leída por trozos sobra", tareas: [N9.507]}
+    scraper/web/idiomas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Pone los idiomas en la página: 45 líneas", tareas: [N9.486]}
+    scraper/web/manifiesto.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Control de tamaño propio; size-limit hace algo parecido pero para código, no para datos", tareas: [N9.486]}
+    scraper/web/niveles.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Decide qué se publica según la antigüedad; hoy lo publica todo", tareas: [N9.486]}
+    scraper/web/principal.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Un generador de páginas (Astro, Eleventy) o una base SQLite leída por trozos desde el navegador evitarían escribir el mismo disco en 8 clases de fichero. Lo propio que sobra: data/fichas (30 MB) repite data/d", tareas: [N9.506, N9.507]}
+    scraper/web/resenas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "La nota ponderada es la fórmula conocida (media bayesiana, la de IMDb); el resto son reglas de estos datos", tareas: [N9.501]}
+  "10. La web":
+    site/index.html: {leido: null}
+    site/js/01-base.js: {leido: 2026-12-22, veredicto: null, alternativa: null, tareas: [N9.486]}
+    site/js/03-listado.js: {leido: 2026-12-22, veredicto: null, alternativa: null, tareas: [N9.486]}
+    site/js/04-vistas.js: {leido: 2026-12-22, veredicto: null, alternativa: null, tareas: [N9.486]}
+    site/js/05-artista.js: {leido: 2026-12-22, veredicto: null, alternativa: null, tareas: [N9.486]}
+    site/js/06-busqueda-datos.js: {leido: 2026-12-22, veredicto: null, alternativa: null, tareas: [N9.486]}
+    site/js/07-ficha.js: {leido: 2026-12-22, veredicto: null, alternativa: null, tareas: [N9.486]}
+    site/js/08-arranque.js: {leido: 2026-12-22, veredicto: null, alternativa: null, tareas: [N9.486]}
+    site/js/09-novedades-artistas.js: {leido: 2026-12-22, veredicto: null, alternativa: null, tareas: [N9.486]}
+    site/manifest.webmanifest: {leido: null}
+    site/prueba-tidal.html: {leido: null}
+    site/styles.css: {leido: null}
+  "11. Validación y vigilancia":
+    .coveragerc: {leido: null}
+    data/axe_base.yaml: {leido: null}
+    data/contraste_foco.yaml: {leido: null}
+    data/lint_workflows_base.txt: {leido: null}
+    data/mejoras.yaml: {leido: null}
+    data/peticiones.yaml: {leido: null}
+    data/presupuesto_rendimiento.yaml: {leido: null}
+    data/requisitos.yaml: {leido: null}
+    data/revision_ficheros.yaml: {leido: null}
+    data/tareas.yaml: {leido: null}
+    data/tareas_sin_prueba.yaml: {leido: null}
+    data/verificacion.yaml: {leido: null}
+    estudio/capturar.mjs: {leido: null}
+    estudio/referencias.yaml: {leido: null}
+    pytest.ini: {leido: null}
+    requirements-dev.txt: {leido: null}
+    requirements.txt: {leido: null}
+    scraper/auditoria.py: {leido: null}
+    scraper/informe.py: {leido: null}
+    scraper/mejoras.py: {leido: null}
+    scraper/probar.py: {leido: null}
+    scraper/tareas.py: {leido: null}
+    scraper/validar.py: {leido: null}
+    scraper/verificacion.py: {leido: null}
+    scraper/vigilante.py: {leido: null}
+    scripts/lint_workflows.py: {leido: null}
+    scripts/subir.sh: {leido: null}
+  "12. Workflows":
+    .github/dependabot.yml: {leido: null}
+    .github/workflows/aviso.yml: {leido: null}
+    .github/workflows/portadas.yml: {leido: null}
+    .github/workflows/pruebas.yml: {leido: null}
+    .github/workflows/publicar-rama.yml: {leido: null}
+    .github/workflows/publicar.yml: {leido: null}
+    .github/workflows/respaldo.yml: {leido: null}
+    .github/workflows/semanal.yml: {leido: 2026-12-22, veredicto: simplificar, alternativa: "GitHub Actions ya es el producto; Dagster y Prefect necesitan un servidor siempre encendido (docs/arquitectura.md, N9.106-B tabla 3). Sobra repetición: los pasos de preparar y restaurar la caché están dos veces (carga y humo) y caben en una acción compuesta", tareas: [N9.486, N9.497]}
+    .github/workflows/universo.yml: {leido: null}
+    .github/workflows/vigilante.yml: {leido: null}
+    .github/workflows/volcados.yml: {leido: null}
+  "13. Servidor (prueba sin usar)":
+    scraper/servidor.py: {leido: null}
+    servidor/esquema.sql: {leido: null}
+    servidor/src/index.js: {leido: null}
+    servidor/wrangler.toml: {leido: null}
+  "14. Documentos":
+    CLAUDE.md: {leido: null}
+    README.md: {leido: null}
+    docs/README.md: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Índice; dice 7 documentos y son 38 con las carpetas", tareas: [N9.495]}
+    docs/arquitectura.md: {leido: null}
+    docs/estado-del-arte/README.md: {leido: null}
+    docs/estado-del-arte/resenas.md: {leido: null}
+    docs/fuentes-y-generos.md: {leido: null}
+    docs/mejoras-backlog.md: {leido: 2026-12-22, veredicto: archivar, alternativa: "Lo escribe la máquina y repite lo que ya está en data/tareas.yaml", tareas: [N9.495]}
+    docs/pipeline/carga-2026-12-21/01-recoger.md: {leido: null}
+    docs/pipeline/carga-2026-12-21/02-enriquecer-criticas.md: {leido: null}
+    docs/pipeline/carga-2026-12-21/03-clasificar-mapear.md: {leido: null}
+    docs/pipeline/carga-2026-12-21/04-artistas.md: {leido: null}
+    docs/pipeline/carga-2026-12-21/05-salidas.md: {leido: null}
+    docs/pipeline/carga-2026-12-21/06-infra.md: {leido: null}
+    docs/pipeline/carga-2026-12-21/07-tareas-docs.md: {leido: null}
+    docs/pipeline/carga-2026-12-21/ea-01-orquestacion.md: {leido: null}
+    docs/pipeline/carga-2026-12-21/ea-02-almacen.md: {leido: null}
+    docs/pipeline/carga-2026-12-21/ea-03-recogida.md: {leido: null}
+    docs/pipeline/carga-2026-12-21/ea-04-clasificacion.md: {leido: null}
+    docs/pipeline/carga-2026-12-21/ea-05-resenas.md: {leido: null}
+    docs/pipeline/carga-2026-12-21/ea-06-web.md: {leido: null}
+    docs/pipeline/carga-2026-12-21/ea-07-calidad.md: {leido: null}
+    docs/pipeline/carga-2026-12-21/ea-08-artistas.md: {leido: null}
+    docs/progreso.md: {leido: null}
+    docs/referencias/allmusic/LEEME.md: {leido: null}
+    docs/referencias/aoty/LEEME.md: {leido: null}
+    docs/referencias/rym/LEEME.md: {leido: null}
+    docs/referencias/ux/accesibilidad.md: {leido: null}
+    docs/referencias/ux/apps.md: {leido: null}
+    docs/referencias/ux/patrones-por-pantalla.md: {leido: null}
+    docs/referencias/ux/tecnico.md: {leido: null}
+    docs/referencias/ux/webs.md: {leido: null}
+    docs/relevo.md: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Una página al día para seguir en otra sesión", tareas: [N9.495]}
+    docs/requisitos.md: {leido: null}
+    docs/tareas.md: {leido: null}
+    docs/taxonomia-propuesta.md: {leido: null}
+    docs/verificacion.md: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Playwright, que ya se usa, puede hacer la acción en la web publicada en vez de buscar una palabra en el código (N9.505)", tareas: [N9.495]}
+    docs/web.md: {leido: null}

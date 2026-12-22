@@ -3,13 +3,17 @@
 // pasados los 10 min de caché de GitHub Pages la recarga ya no espera una ida y vuelta por archivo. index.html lleva js/<tema>.js?v=<hash> y styles.css?v=<hash>
 // (scraper/web.py), así que una página guardada pide siempre los archivos con los que se publicó: nunca se mezclan versiones.
 const VERSION = "v18";
-// N9.106-C6: portadas propias (img/…) «caché primero» en su propia caché, con tope de 400 (se descartan las más antiguas); sobreviven a las versiones del cascarón.
-const PORTADAS = "portadas-v1", TOPE_PORTADAS = 400;
+// N9.106-C6: portadas propias (img/…) «caché primero» en su propia caché, con tope de 1.200 (se descartan las más antiguas); sobreviven a las versiones del cascarón.
+const PORTADAS = "portadas-v1", TOPE_PORTADAS = 1200;
+let GUARDADAS = 0;
 async function portadaPropia(e) {
   const c = await caches.open(PORTADAS), guardada = await c.match(e.request);
   if (guardada) return guardada;
   const r = await fetch(e.request);
-  if (r.status === 200) e.waitUntil(c.put(e.request, r.clone()).then(async () => { const ks = await c.keys(); for (let i = 0; i < ks.length - TOPE_PORTADAS; i++) await c.delete(ks[i]); }));
+  if (r.status === 200) e.waitUntil(c.put(e.request, r.clone()).then(async () => {
+    if (++GUARDADAS % 50) return;          // N9.500: se cuenta y se limpia cada 50 fotos: hacerlo con cada una frenaba las que esperaban al bajar rápido
+    const ks = await c.keys(); for (let i = 0; i < ks.length - TOPE_PORTADAS; i++) await c.delete(ks[i]);
+  }));
   return r;
 }
 const CARCASA = ["manifest.webmanifest", "icono-192.png", "icono-512.png", "i18n/es.json", "i18n/en.json"];

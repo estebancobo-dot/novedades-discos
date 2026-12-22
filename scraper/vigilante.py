@@ -21,6 +21,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 
 
@@ -114,6 +115,19 @@ def _json(p: str | None):
         return json.load(open(p, encoding="utf-8"))
     except (OSError, ValueError):
         return None
+
+
+def caches_por_familia(lista: list[dict]) -> list[dict]:
+    """N9.466: qué ocupa la caché de Actions, agrupado por familia de clave (sin el número o la fecha del final). Solo mide: no borra nada."""
+    grupos: dict[str, dict] = {}
+    for c in lista:
+        clave = str(c.get("key", ""))
+        familia = re.split(r"\d{6,}|[0-9a-f]{40,}", clave)[0].rstrip("-") or clave
+        g = grupos.setdefault(familia, {"familia": familia, "n": 0, "bytes": 0, "ultimo_uso": ""})
+        g["n"] += 1
+        g["bytes"] += int(c.get("size_in_bytes") or 0)
+        g["ultimo_uso"] = max(g["ultimo_uso"], str(c.get("last_accessed_at") or ""))
+    return sorted(grupos.values(), key=lambda g: -g["bytes"])
 
 
 def main(argv: list[str] | None = None) -> int:

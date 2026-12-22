@@ -154,4 +154,9 @@ def puntuacion(notas: list[float], n_listas: int, n_resenas: int, n_fuentes: int
     # 11-dic: con una sola nota (o ninguna) las reseñas sin nota suman como mucho 2: «The Rub» (1 nota y 4 reseñas) pasaba por delante
     # de «O My Beloved» (11 notas de nota parecida) y rompía la prueba F5
     tope_resenas = 5 if len(notas) >= 2 else 2
+    # N9.501 (22-dic): una sola reseña no basta para ganar a seis de nota parecida: no suma por «destacado» (salvo que esté en listas) y, si es
+    # baja, la media general no la sube (un 5,0 suelto quedaba por encima de un 5,9 con diez reseñas)
+    if len(notas) == 1:
+        ponderada = min(ponderada, notas[0])
+        destacado = destacado and n_listas > 0
     return round(ponderada + 1.5 * n_listas + 0.3 * min(n_resenas, tope_resenas) + 0.2 * min(n_fuentes, 5) + (1 if destacado else 0), 2)

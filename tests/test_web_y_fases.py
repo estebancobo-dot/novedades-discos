@@ -331,6 +331,14 @@ def test_una_sola_nota_no_sube_por_reseñas_sin_nota():
     assert poco < mucho
 
 
+def test_una_sola_resena_no_gana_a_seis_de_nota_parecida():
+    """N9.501: casos reales de la carga del 22-dic («Diamonds» > «In Metal», «Domination» > «Play»); en listas de fin de año sí suma."""
+    from scraper.web import puntuacion
+    assert puntuacion([7.8], 0, 1, 5, True, 7.62) < puntuacion([7.4] * 6, 0, 6, 5, False, 7.62)
+    assert puntuacion([5.0], 0, 1, 5, False, 7.62) < puntuacion([5.9] * 10, 0, 10, 1, False, 7.62)
+    assert puntuacion([7.8], 2, 1, 5, True, 7.62) > puntuacion([7.8], 0, 1, 5, True, 7.62) + 3
+
+
 def test_la_previa_de_index_no_lleva_direcciones_abreviadas(tmp_path, monkeypatch):
     """N9.94 (F1): discos.json lleva las portadas abreviadas ("dz:<id>", "caa:<id>"); la previa y la precarga de index.html las escribían tal cual
     (src="dz:…", que ningún navegador entiende: discos grises con el icono de imagen rota y precarga inútil). Tienen que salir con la dirección completa."""
