@@ -842,6 +842,7 @@ label.con-resenas { display: flex; align-items: center; gap: 8px; min-height: 44
 .f-seccion.vacia { font-family: inherit; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-suave); margin: 20px 0 4px; }
 .f-seccion.vacia + .aviso { margin-top: 0; }
 .sub-desc:last-of-type { margin-bottom: 16px; }
+.sub-descs summary { cursor: pointer; padding: 12px 0; min-height: 44px; font-size: 14.5px; color: var(--tinta-suave); }
 /* anterior / siguiente: un solo borde (antes cada botón era un círculo dentro de una píldora) */
 dialog#ficha .f-barra .f-nav button { border-radius: 0; width: 48px; }
 
@@ -1322,4 +1323,10 @@ button.f-ins { cursor: pointer; }
   .pagina-barra .pagina-titulo { display: none; }
   .pagina-barra .volver { margin-top: 8px; background: rgb(0 0 0 / .55); color: #fff; }
   .pagina-barra .volver:hover { background: rgb(0 0 0 / .75); }
+}
+
+/* N9.569: en la ficha, los botones de guardar van detrás de la nota; en el móvil, una fila que se desliza */
+@media (max-width: 899px) {
+  #ficha .f-acciones { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  #ficha .f-acciones > * { flex: none; }
 }

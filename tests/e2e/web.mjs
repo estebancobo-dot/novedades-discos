@@ -865,10 +865,10 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
         pantalla: r.top <= 1 && r.height >= innerHeight - 2, h1: d.querySelector('h1')?.textContent || '' }; });
     const artista = await p.locator('dialog#ficha #fichaArtista').innerText().catch(() => '');
     await p.click('dialog#ficha #fichaArtista'); await p.waitForTimeout(600);
-    const pag = { barra: await vis('#paginaBarra'), volver: await vis('#volver'), titulo: await p.textContent('#tituloPagina').catch(() => ''),
+    const pag = { nombre: await vis('#contenido .a-nombre'), volver: await vis('#volver'), titulo: (await p.textContent('#contenido .a-nombre').catch(() => '')).trim(),      // N9.567: el nombre va sobre la foto; en la barra solo queda «←»
       familias: await vis('#familias'), fechas: await vis('#rapidos'), activos: await vis('#activos'), filtros: await vis('#abrirFiltros'),
       tituloPestana: await p.title(), url: p.url() };
-    comprobar(ficha.barra && ficha.titulo === ficha.h1 && ficha.pantalla && pag.barra && pag.volver && pag.titulo === artista
+    comprobar(ficha.barra && ficha.titulo === ficha.h1 && ficha.pantalla && pag.nombre && pag.volver && pag.titulo === artista
       && !pag.familias && !pag.fechas && !pag.activos && !pag.filtros,
       `disco y artista son páginas: «←» y título, a pantalla completa, sin controles de lista (${artista})`, 'X4');
     await p.goBack(); await p.waitForTimeout(600);
@@ -2207,7 +2207,7 @@ for (const ancho of [412, 1280]) {
   await p.evaluate(i => { location.hash = 'disco=' + i; }, id);
   await p.waitForSelector('#ficha[open]:not([aria-busy]) .f-cuerpo', { timeout: 15000 }); await p.waitForTimeout(500);
   const r = await p.evaluate(() => {
-    const h = document.querySelector('#ficha .f-seccion'), desc = [...document.querySelectorAll('#ficha .sub-desc')].pop();
+    const h = document.querySelector('#ficha .f-seccion'), desc = document.querySelector('#ficha .sub-descs');      // N9.569: las definiciones van plegadas
     const nav = [];
     return { vacia: h?.classList.contains('vacia'), fs: h ? parseFloat(getComputedStyle(h).fontSize) : 99,
       aire: desc && h ? Math.round(h.getBoundingClientRect().top - desc.getBoundingClientRect().bottom) : -1, nav };

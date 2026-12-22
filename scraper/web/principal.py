@@ -122,6 +122,8 @@ def main():
             familias[fk]["grupos"].append({"nombre": "De otras familias", "otras": True, "subs": subs})
     p_listas = comun.ruta(config["rutas"].get("listas_anuales", "data/listas_anuales.json"))
     listas = json.load(open(p_listas, encoding="utf-8")) if os.path.exists(p_listas) else {}
+    nombres_listas = ({n for por_clave in listas.values() if isinstance(por_clave, dict) for e in por_clave.values() if isinstance(e, dict) for n in e.get("listas") or []}
+                      | {n for d in discos for n in d.get("listas_anuales") or []})
     reglas = (tax.get("reglas") or {})
     cfg_dest = ((config.get("web") or {}).get("destacado") or {})
     umbral_dest_nota, umbral_dest_listas = float(cfg_dest.get("nota_ponderada", 7.5)), int(cfg_dest.get("listas", 2))
@@ -186,7 +188,7 @@ def main():
             "deezer_id": (d.get("deezer") or {}).get("id"),
             "canciones": d.get("canciones") or None,
             "creditos": d.get("creditos") or None,                  # créditos del disco (si la fase de artistas los trae)
-            "dicen": resumen(d.get("descripciones", []), config.get("web") or {}),
+            "dicen": resumen(d.get("descripciones", []), config.get("web") or {}, nombres_listas),
             "resenas": [{"nombre": nombre_publico(r["nombre"], cfg_fuentes.get(r.get("fuente"))), "url": r.get("url"), "nota": r.get("nota"), "fecha": r.get("fecha"),
                          **({"n": n10} if (n10 := nota_10(r.get("nota"))) is not None else {}),       # N9.125: la única conversión a 0-10; la web no la repite
                          **({"frase": r["frase"]} if r.get("frase") else {}), **({"autor": r["autor"]} if r.get("autor") else {})}

@@ -6,7 +6,7 @@ const URL_WEB = process.env.URL || 'http://localhost:8791/', RAIZ = path.join(__
 // Pixel 9a: 412 × 923 de pantalla, 412 × 762 lo que deja ver Chrome con su barra
 const movil = { ...devices['Pixel 9'], viewport: { width: 412, height: 762 }, deviceScaleFactor: 1, colorScheme: 'dark' };
 module.exports = defineConfig({
-  testDir: __dirname, outputDir: path.join(RAIZ, 'test-results'), fullyParallel: true, forbidOnly: !!process.env.CI, retries: process.env.CI ? 1 : 0, workers: process.env.CI ? 2 : 4, timeout: 60000,
+  testDir: __dirname, outputDir: path.join(RAIZ, 'test-results'), fullyParallel: true, forbidOnly: !!process.env.CI, retries: process.env.CI ? 1 : 0, workers: process.env.URL ? 1 : process.env.CI ? 2 : 4, maxFailures: process.env.URL ? 6 : 0, timeout: 60000,
   reporter: process.env.CI ? [['list'], ['github'], ['html', { open: 'never', outputFolder: path.join(RAIZ, 'playwright-report') }]] : [['line']],
   use: { baseURL: URL_WEB, serviceWorkers: 'block', screenshot: 'only-on-failure', trace: 'off' },
   webServer: process.env.URL ? undefined : { command: 'npx --yes http-server@14.1.1 site -p 8791 --silent', cwd: RAIZ, url: URL_WEB, reuseExistingServer: true },
