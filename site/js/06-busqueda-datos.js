@@ -30,7 +30,7 @@ function leerURL() {
   estado.mesRanking = p.get("mes") || "";
   estado.unoPorArtista = p.get("uno") === "1";
   estado.lang = IDIOMAS.includes(p.get("lang")) ? p.get("lang") : "";
-  estado.generos = p.get("generos") === "1";
+  estado.generos = ["1", "sellos"].includes(p.get("generos")) && p.get("generos");
 }
 function urlEstado() {
   const p = new URLSearchParams();
@@ -58,7 +58,7 @@ function urlEstado() {
   if (estado.orden === "mejor" && estado.periodo !== "anio") p.set("periodo", estado.periodo);
   if (estado.orden === "mejor" && estado.periodo === "mes" && estado.mesRanking) p.set("mes", estado.mesRanking);
   if (estado.orden === "mejor" && estado.unoPorArtista) p.set("uno", "1");
-  if (estado.generos) p.set("generos", "1");
+  if (estado.generos) p.set("generos", estado.generos);
   if (estado.lang) p.set("lang", LANG);           // el enlace con idioma lo conserva
   const qs = p.toString();
   return qs ? "?" + qs : location.pathname;
@@ -126,47 +126,138 @@ function filtrarSubs() {
   $("#subNada").hidden = !q || !!caja.querySelector(".chip-grupo:not([hidden])");
 }
 
-// U9: sugerencias de artistas y discos mientras se escribe en el buscador (teclado: flechas, Intro y Esc)
+// N9.491: los nombres de artistas (del más al menos conocido) y sellos están en data/nombres.json, que se pide al tocar el buscador; los títulos, en
+// data/titulos.json, solo cuando lo escrito no aparece en ningún sitio (una errata). Ninguna búsqueda baja ya los años enteros por eso (eran 1,7 MB).
+let NOMBRES = null, NOMBRES_PROMESA = null, TITULOS = null, TITULOS_PROMESA = null;
+const PARECIDOS = new Map();                    // búsqueda normalizada → [{ a } | { s } | { d }]: lo más parecido, ya calculado
+const filaNombre = ([nombre, n]) => ({ nombre, n, t: norm(nombre) });
+const cargarNombres = () => NOMBRES_PROMESA ??= pedirJSON("data/nombres.json").then(x => { NOMBRES = { a: x.a.map(filaNombre), s: x.s.map(filaNombre) }; }).catch(() => { NOMBRES_PROMESA = null; });      // sin él, los de los discos ya cargados
+// N9.563: canciones con una palabra que empieza así: [título, id del disco, artista], la más oída primero (data/canciones/<clave>.json, unos 15 KB)
+const CANCIONES = new Map();
+function cargarCanciones(q) {
+  const k = claveBuscar(q); if (!k || !DATOS.buscar.canciones || Array.isArray(CANCIONES.get(k))) return Promise.resolve();
+  if (!CANCIONES.has(k)) CANCIONES.set(k, fetch(`data/canciones/${k}.json`).then(r => { if (r.status === 404) return []; if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(x => { CANCIONES.set(k, x.map(([c, id, a]) => ({ c, id, a, t: norm(c), ta: norm(a) }))); }).catch(() => { CANCIONES.delete(k); }));      // sin él, se busca sin canciones
+  return CANCIONES.get(k);
+}
+function cancionesDe(q, maximo) {
+  const l = CANCIONES.get(claveBuscar(q)), palabras = q.split(" "); if (!Array.isArray(l) || q.length < 3) return [];
+  const res = [];
+  for (const x of l) { let r = rango(x.t, q, palabras); if (r === 9 && palabras.length > 1 && palabras.some(p => empiezaPalabra(x.t, p)) && palabras.every(p => empiezaPalabra(x.t, p) || empiezaPalabra(x.ta, p))) r = 3; if (r < 9) res.push({ x, r }); }
+  return res.sort((a, b) => a.r - b.r).slice(0, maximo);      // (a igualdad, el orden del fichero: la más oída)
+}
+const cargarTitulos = () => TITULOS_PROMESA ??= pedirJSON("data/titulos.json").then(x => { TITULOS = x.map(t => ({ t })); }).catch(() => { TITULOS_PROMESA = null; });
+function nombresDe() {
+  if (NOMBRES) return NOMBRES;
+  const cuenta = campo => { const m = new Map(); for (const d of DATOS.discos) if (d[campo]) m.set(d[campo], (m.get(d[campo]) || 0) + 1); return [...m].sort((x, y) => y[1] - x[1]).map(filaNombre); };
+  return { a: cuenta("artista"), s: cuenta("sello") };
+}
+const limpiaBusqueda = texto => norm(texto).trim().replace(/\s+/g, " ");
+const sinArticulo = x => x.replace(/^(the|a|an) /, "");
+// 0: es ese nombre («cure» y «the cure» valen igual); 1: empieza así; 2: cada palabra buscada empieza una suya; 9: no
+function rango(t, q, palabras) {
+  const corto = sinArticulo(t);
+  if (t === q || corto === q) return 0;
+  if (t.startsWith(q) || corto.startsWith(q)) return 1;
+  return palabras.every(p => empiezaPalabra(t, p)) ? 2 : 9;
+}
+// los mejores de una lista ya ordenada por lo conocidos que son: «dylan» da antes a Bob Dylan que a un Dylan que casi nadie oye
+function mejoresNombres(lista, q, maximo) {
+  const palabras = q.split(" "), res = [];
+  lista.forEach((x, i) => { const r = rango(x.t, q, palabras); if (r < 9) res.push({ x, r, i, p: r === 0 ? -1 : r === 1 ? i : i * 2 + 150 }); });
+  return res.sort((a, b) => a.p - b.p || a.i - b.i).slice(0, maximo);
+}
+// letras de diferencia entre dos palabras (cambiar, quitar, añadir o cruzar dos seguidas); más de `maximo` da igual cuántas
+function distancia(a, b, maximo) {
+  if (Math.abs(a.length - b.length) > maximo) return maximo + 1;
+  let antes = [], fila = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const nueva = [i]; let menor = i;
+    for (let j = 1; j <= b.length; j++) {
+      let v = Math.min(fila[j] + 1, nueva[j - 1] + 1, fila[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, antes[j - 2] + 1);
+      nueva[j] = v; if (v < menor) menor = v;
+    }
+    if (menor > maximo) return maximo + 1;
+    antes = fila; fila = nueva;
+  }
+  return fila[b.length];
+}
+const tolerancia = n => n < 4 ? 0 : n < 7 ? 1 : 2;
+const sueltas = x => sinArticulo(x).replace(/[&+]/g, " and ").split(/[^\p{L}\p{N}]+/u).filter(Boolean);      // «mumford and sons» es Mumford & Sons
+// los de menos letras de diferencia con lo buscado (juntos o palabra a palabra); a igualdad, el que tiene menos palabras de más y es más conocido
+function conErratas(lista, q, maximo) {
+  const palabras = sueltas(q), junto = palabras.join("");      // juntas, «acdc» es AC/DC
+  let mejor = 3, res = [];
+  if (junto.length < 4) return [];
+  lista.forEach((x, i) => {
+    x.palabras ??= sueltas(x.t); x.junto ??= x.palabras.join("");
+    let dif = distancia(x.junto, junto, Math.min(mejor, tolerancia(junto.length))), sobran = 0;
+    if (dif > tolerancia(junto.length) || dif > mejor) {
+      dif = 0; sobran = Math.max(0, x.palabras.length - palabras.length);
+      for (const p of palabras) { let m = 9; for (const w of x.palabras) { m = Math.min(m, w.startsWith(p) ? 0 : distancia(w, p, tolerancia(p.length)) > tolerancia(p.length) ? 9 : distancia(w, p, tolerancia(p.length))); if (!m) break; }
+        dif += m; if (dif > mejor) return; }
+    }
+    if (dif < mejor) { mejor = dif; res = []; }
+    res.push({ x, r: 5, i, p: i + sobran * 2000 });
+  });
+  return res.sort((a, b) => a.p - b.p).slice(0, maximo);
+}
+const discosConTitulo = ts => { const s = new Set(ts); return DATOS.discos.filter(d => s.has(d._nt ??= norm(d.titulo))).sort((a, b) => b.puntos - a.puntos); };
+// lo más parecido a una búsqueda sin resultados; con lo que haya cargado (sin red)
+function parecidosA(texto, maximo = 6) {
+  const q = limpiaBusqueda(texto), hechos = PARECIDOS.get(q); if (hechos) return hechos;
+  const cs = cancionesDe(q, maximo).filter(x => x.r < 9); if (cs.length) return cs.map(({ x }) => ({ c: x.c, id: x.id, a: x.a }));      // es una canción, no una errata
+  const n = nombresDe(), a = conErratas(n.a, q, 3), s = conErratas(n.s, q, 2);
+  const titulos = TITULOS || [...new Set(DATOS.discos.map(d => d._nt ??= norm(d.titulo)))].map(t => ({ t }));
+  const ds = discosConTitulo(conErratas(titulos, q, 4).map(x => x.x.t));
+  return [...a.map(x => ({ a: x.x.nombre, n: x.x.n })), ...ds.slice(0, 4).map(d => ({ d })), ...s.map(x => ({ s: x.x.nombre, n: x.x.n }))].slice(0, maximo);
+}
+// lo mismo, pidiendo antes los nombres, los títulos y el trozo de los discos que salgan
+function cargarParecidos(texto) {
+  const q = limpiaBusqueda(texto); if (PARECIDOS.has(q)) return Promise.resolve();
+  return cargarCanciones(q).then(() => cancionesDe(q, 1).length ? PARECIDOS.set(q, parecidosA(texto)) : cargarErratas(texto, q));
+}
+function cargarErratas(texto, q) {
+  return Promise.all([cargarNombres(), COMPLETO ? null : cargarTitulos()])
+    .then(() => COMPLETO || !TITULOS ? null : Promise.all([...new Set(conErratas(TITULOS, q, 4).map(x => x.x.t).filter(claveBuscar))].map(cargarBuscar)))
+    .then(() => { const r = parecidosA(texto); PARECIDOS.set(q, r); });
+}
+// U9 y N9.491: sugerencias mientras se escribe, en grupos (artistas, discos, canciones y sellos; teclado: flechas, Intro y Esc)
 function sugerir(texto) {
-  const ul = $("#sugerencias"), q = norm(texto.trim());
+  const ul = $("#sugerencias"), q = limpiaBusqueda(texto);
   if (q.length < 2) { cerrarSugerencias(); return; }
-  const primero = x => norm(x).startsWith(q) || norm(x).includes(" " + q) ? 0 : 1;
-  const artistas = new Map();
-  for (const d of DATOS.discos) if (empiezaPalabra(normArtista(d), q)) artistas.set(d.artista, (artistas.get(d.artista) || 0) + 1);
-  const arts = [...artistas].sort((a, b) => primero(a[0]) - primero(b[0]) || b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 4);
-  const discos = DATOS.discos.filter(d => empiezaPalabra(d._nt ??= norm(d.titulo), q))
-    .sort((a, b) => primero(a.titulo) - primero(b.titulo) || b.puntos - a.puntos).slice(0, 8 - arts.length);
-  if (!arts.length && !discos.length) {          // nada lo contiene: lo más parecido (erratas)
-    if (hayCoincidencia(texto)) { cerrarSugerencias(); return; }          // «price margo», un sello: la lista ya lo encuentra
-    if (!COMPLETO && !FALLOS.size) {          // las erratas se buscan entre todos los discos: solo entonces se bajan los años
-      cerrarSugerencias(); if (q.length >= 4 && claveBuscar(texto)) cargarCompleto().then(() => { if ($("#q").value === texto) sugerir(texto); }); return; }
-    const p = q.length >= 4 ? parecidosA(texto, 6) : [];
-    for (const x of p) if (x.d) discos.push(x.d); else arts.push([x.a, DATOS.discos.filter(d => norm(d.artista) === norm(x.a)).length]);
-    if (!arts.length && !discos.length) { cerrarSugerencias(); return; }
-  }
-  ul.innerHTML = arts.map(([a, n], i) => `<li role="option" id="sug${i}" aria-selected="false" data-artista="${esc(a)}"><span class="s-tipo">${t("sug.artista")}</span><span class="s-nombre">${esc(a)}</span><small>${t("discos.n", { n })}</small></li>`).join("")
-    + discos.map((d, i) => `<li role="option" id="sug${arts.length + i}" aria-selected="false" data-id="${esc(d.id)}"><span class="s-tipo">${t("sug.disco")}</span><span class="portada s-cara">${portadaHTML(d, false, "40px")}</span><span class="s-nombre">${esc(d.titulo)}</span><small>${esc(d.artista)}</small></li>`).join("");
-  anunciar(t("sug.n", { n: arts.length + discos.length }));      // N9.471 (D5)
-  ul.hidden = false; $("#q").setAttribute("aria-expanded", "true"); $("#q").removeAttribute("aria-activedescendant");
-}
-// Parecido entre dos textos (coeficiente de Dice con pares de letras): aguanta erratas y letras de más o de menos
-function pares(x) { const n = norm(x).replace(/[^a-z0-9]+/g, " ").trim(), r = new Map();
-  for (let i = 0; i < n.length - 1; i++) { const p = n.slice(i, i + 2); r.set(p, (r.get(p) || 0) + 1); } return r; }
-function parecido(a, b) {
-  const x = pares(a), y = pares(b); let comun = 0, tx = 0, ty = 0;
-  for (const v of x.values()) tx += v; for (const v of y.values()) ty += v;
-  for (const [p, v] of x) comun += Math.min(v, y.get(p) || 0);
-  return tx + ty ? 2 * comun / (tx + ty) : 0;
-}
-// los 6 artistas o discos de nombre más parecido a lo buscado (sin contar los que no se parecen nada)
-function parecidosA(q, maximo = 6, minimo = 0.6) {
-  const vistos = new Set(), res = [];
+  const nombres = nombresDe(), palabras = q.split(" ");
+  let arts = mejoresNombres(nombres.a, q, 4);
+  let sellos = mejoresNombres(nombres.s, q, 6).filter(s => !arts.some(a => a.x.t === s.x.t)).slice(0, 2);      // quien se autoedita ya sale como artista
+  const discos = [];
   for (const d of DATOS.discos) {
-    const sa = parecido(q, d.artista), st = parecido(q, d.titulo);
-    if (sa >= minimo && !vistos.has("a:" + norm(d.artista))) { vistos.add("a:" + norm(d.artista)); res.push({ a: d.artista, p: sa }); }
-    if (st >= minimo) res.push({ d, p: st });
+    let r = rango(d._nt ??= norm(d.titulo), q, palabras);
+    if (r === 9 && palabras.every(p => empiezaPalabra(normArtista(d), p) || empiezaPalabra(d._nt, p))) r = 3;      // «cure songs»: el artista y el título, o los discos del artista
+    if (r < 9) discos.push({ d, r });
   }
-  return res.sort((x, y) => y.p - x.p).slice(0, maximo);
+  discos.sort((a, b) => a.r - b.r || b.d.puntos - a.d.puntos || (a.d.fecha < b.d.fecha ? 1 : -1));
+  const canciones = cancionesDe(q, 3);
+  if (!arts.length && !sellos.length && !canciones.length && q.length >= 4) {          // errata: se comparan los nombres y, si tampoco, los títulos
+    arts = conErratas(nombres.a, q, 3); sellos = conErratas(nombres.s, q, 1);
+    if (!discos.length && !PARECIDOS.has(q)) { cargarParecidos(texto).then(() => { if ($("#q").value === texto && document.activeElement === $("#q")) sugerir(texto); }); if (!arts.length && !sellos.length) { cerrarSugerencias(); return; } }
+    if (!discos.length) for (const x of PARECIDOS.get(q) || []) if (x.d) discos.push({ d: x.d, r: 5 });
+  }
+  const ds = discos.slice(0, Math.max(2, 8 - arts.length - sellos.length - canciones.length));
+  if (!arts.length && !ds.length && !sellos.length && !canciones.length) { cerrarSugerencias(); return; }
+  // qué grupo va primero: el que lleva el nombre exacto; si no, artistas, discos y sellos
+  const a0 = arts[0], s0 = sellos[0], d0 = ds[0], c0 = canciones[0];
+  const grupos = [
+    ["artistas", a0 ? (a0.r === 0 ? 0 : a0.r === 1 || (a0.r === 2 && a0.i < 1500) ? 1 : a0.r === 2 ? 3 : 6) : 9, arts.map(({ x }) => [`data-artista="${esc(x.nombre)}"`, `<span class="s-nombre">${esc(x.nombre)}</span><small>${t("discos.n", { n: x.n })}</small>`])],
+    ["discos", d0 ? (d0.r === 0 ? 2 : d0.r < 3 ? 4 : d0.r === 3 ? 5 : 8) : 9, ds.map(({ d }) => [`data-id="${esc(d.id)}"`, `<span class="portada s-cara">${portadaHTML(d, false, "40px")}</span><span class="s-nombre">${esc(d.titulo)}</span><small>${esc(d.artista)}</small>`])],
+    ["canciones", c0 ? (c0.r === 0 ? 2.5 : c0.r < 3 ? 4.7 : 5.2) : 9, canciones.map(({ x }) => [`data-id="${esc(x.id)}" data-cancion`, `<span class="s-nombre">${esc(x.c)}</span><small>${esc(x.a)}</small>`])],
+    ["sellos", s0 ? (s0.r === 0 && s0.x.n > 2 ? .5 : s0.r === 1 ? (s0.x.n >= 20 ? 2.2 : 4.5) : s0.r === 5 ? 7 : 5.5) : 9, sellos.map(({ x }) => [`data-sello="${esc(x.nombre)}"`, `<span class="s-nombre">${esc(x.nombre)}</span><small>${t("discos.n", { n: x.n })}</small>`])],
+  ].filter(g => g[2].length).sort((x, y) => x[1] - y[1]);
+  let i = 0;
+  ul.innerHTML = grupos.map(([g, , filas]) => `<li class="s-grupo" role="presentation">${t("sug." + g)}</li>`
+    + filas.map(([dato, dentro]) => `<li role="option" id="sug${i++}" aria-selected="false" ${dato}>${dentro}</li>`).join("")).join("");
+  anunciar(t("sug.n", { n: i }));      // N9.471 (D5)
+  ul.hidden = false; $("#q").setAttribute("aria-expanded", "true"); $("#q").removeAttribute("aria-activedescendant");
 }
 function cerrarSugerencias() {
   ULTIMO_AVISO = "";      // N9.471: la próxima lista de sugerencias vuelve a anunciarse aunque tenga el mismo número
@@ -177,8 +268,15 @@ function elegirSugerencia(li) {
   clearTimeout(TEMP_Q);        // elegir una sugerencia anula la búsqueda que estaba por lanzarse
   cerrarSugerencias();
   if (li.dataset.id) { abrirFicha(li.dataset.id); return; }
+  if (li.dataset.sello) { irSello(li.dataset.sello); return; }
   // un artista: su página, con todos sus discos (D1)
   $("#q").value = ""; irArtista(li.dataset.artista);
+}
+
+function irSello(nombre) {
+  nuevoPaso(); $("#q").value = "";
+  Object.assign(estado, sinFiltros(), { desde: "", hasta: "", milista: false, orden: "fecha", sello: nombre });
+  actualizar(); window.scrollTo({ top: 0 });
 }
 
 function pintarPanel() {
@@ -344,15 +442,16 @@ function cargarTop(k) {
 }
 // N9.102-4.9: buscar pide data/buscar/<clave>.json (los discos con una palabra que empieza así; scraper/web/buscar.py) en vez de los años enteros (1,5 MB).
 const BUSCAR = new Map();                    // clave → promesa de su fichero (o true si ya está)
-function claveBuscar(q) {                    // la de la palabra más larga; "" si solo hay palabras demasiado corrientes o en otro alfabeto
+function claveBuscar(q, corrientes = true) {      // la de la palabra más larga; las muy corrientes («the», «live»), solo si no hay otra; "" si todo está en otro alfabeto
   const c = DATOS.buscar; if (!c) return "";
-  let mejor = "", largo = 0;
+  let mejor = "", largo = 0, comun = "", largoComun = 0;
   for (const p of norm(q).split(/\s+/)) {
     const m = p.match(/[\p{L}\p{N}]+/u); if (!m) continue;
     const k = m[0].slice(0, c.letras), entera = m[0].length >= c.letras || m.index + m[0].length < p.length;      // «ma» puede seguir («margo»); «r» en «r.e.m.», no
-    if ((entera || p === norm(q).trim()) && m[0].length > largo && /^[a-z0-9]+$/.test(k) && !c.sin.includes(k)) { mejor = k; largo = m[0].length; }
+    if (!(entera || p === norm(q).trim()) || !/^[a-z0-9]+$/.test(k)) continue;
+    if (c.sin.includes(k)) { if (m[0].length > largoComun) { comun = k; largoComun = m[0].length; } } else if (m[0].length > largo) { mejor = k; largo = m[0].length; }
   }
-  return mejor;
+  return mejor || (corrientes ? comun : "");
 }
 function cargarBuscar(q) {
   const k = claveBuscar(q);
@@ -364,9 +463,12 @@ function cargarBuscar(q) {
 }
 const largoBuscado = q => Math.max(0, ...norm(q).split(/\s+/).map(p => p.length));
 const hayCoincidencia = q => { const ps = norm(q).split(/\s+/).filter(Boolean); return DATOS.discos.some(d => casaPalabras(d, ps)); };
-// ¿basta el trozo? No, si ya está y nada casa: para proponer lo más parecido (erratas) hacen falta todos los discos
-const bastaBuscar = () => !!estado.q && !COMPLETO && !FALLOS.has("buscar") && !estado.artista && !estado.generos && !estado.sello && !estado.milista && !!claveBuscar(estado.q)
-  && (BUSCAR.get(claveBuscar(estado.q)) !== true || largoBuscado(estado.q) < (DATOS.buscar.letras) || hayCoincidencia(estado.q));
+// N9.491: buscar y filtrar por un sello salen de su trozo; si nada casa, de lo más parecido (cargarParecidos). Los años enteros, solo si el trozo falla o no lo hay
+const textoPedido = () => estado.q || estado.sello;
+const bastaBuscar = () => !!textoPedido() && !COMPLETO && !FALLOS.has("buscar") && !estado.artista && !estado.generos && !estado.milista && !!claveBuscar(textoPedido());
+const busquedaLista = () => BUSCAR.get(claveBuscar(textoPedido())) === true
+  && (!estado.q || largoBuscado(estado.q) < DATOS.buscar.letras || hayCoincidencia(estado.q) || PARECIDOS.has(limpiaBusqueda(estado.q)));
+const cargarBusqueda = () => { const q = estado.q; return cargarBuscar(textoPedido()).then(() => q && !COMPLETO && !hayCoincidencia(q) ? cargarParecidos(q) : undefined); };
 // N9.488: un género (subgéneros elegidos o familia) pide sus propios ficheros por año (data/genero/<clave>-<año>.json; scraper/web/generos.py), no los años enteros
 const GENERO = new Map(); let GENERO_FALLA = false;                    // «clave-año» → promesa de su fichero (o true si ya está)
 const cuentasGenero = () => DATOS.cuentas ? Object.fromEntries(Object.entries(DATOS.cuentas).filter(([k]) => k.startsWith("s-")).map(([k, x]) => [k.slice(2), Object.values(x).reduce((s, n) => s + n, 0)])) : null;
@@ -395,7 +497,7 @@ const bastaMias = () => estado.milista && !COMPLETO && !MIAS_FALLA && !!DATOS.mi
 const miasListas = () => artistasMios().every(a => ARTISTA_LISTO.has(claveArtista(a)));
 const cargarMias = () => Promise.all(artistasMios().filter(a => !ARTISTA_LISTO.has(claveArtista(a))).map(cargarDiscosArtista))
   .then(() => { if (!miasListas() || Object.keys(MI_LISTA).some(faltaDisco)) MIAS_FALLA = true; });
-const cargarNecesario = (anios = aniosNecesarios()) => bastaMias() ? cargarMias() : bastaBuscar() ? cargarBuscar(estado.q) : bastaTop() ? cargarTop(claveTop()) : clavesGenero().length ? cargarGenero(anios) : cargarAnios(anios);
+const cargarNecesario = (anios = aniosNecesarios()) => bastaMias() ? cargarMias() : bastaBuscar() ? cargarBusqueda() : bastaTop() ? cargarTop(claveTop()) : clavesGenero().length ? cargarGenero(anios) : cargarAnios(anios);
 // N9.115: un rango antiguo (un año, un mes) por fechas se baja mes a mes, del más reciente al más antiguo (data/mes/AAAA-MM.json): se ve al llegar el primero
 const MESES = new Map(); let MES_FALLA = false;
 const mesListo = m => !DATOS.meses?.[m] || anioCargado(m.slice(0, 4)) || MESES.get(m) === true;
@@ -490,7 +592,7 @@ function cargarDiscosArtista(nombre) {
 function necesitaCompleto() {
   if (artistaLocal() || (estado.generos && DATOS.cuentas)) return false;      // N9.488: la pantalla de géneros solo necesita el recuento
   if (INICIO_PENDIENTE && !sobraInicio()) return true;
-  if (bastaBuscar()) return BUSCAR.get(claveBuscar(estado.q)) !== true;
+  if (bastaBuscar()) return !busquedaLista();
   if (bastaTop()) return !anioCargado(String(estado.anio)) && !TOP_LISTO.has(claveTop());
   if (bastaMias()) return !miasListas() || Object.keys(MI_LISTA).some(faltaDisco);
   if (RESTO_PENDIENTE && !sobraInicio() && pideResto()) return true;

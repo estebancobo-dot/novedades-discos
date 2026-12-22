@@ -110,7 +110,8 @@ button, input { font: inherit; color: inherit; }
   max-height: 60vh; overflow: auto; }
 .sugerencias li { display: flex; gap: 10px; align-items: baseline; padding: 10px; border-radius: 8px; cursor: pointer; min-height: 44px; }
 .sugerencias li[aria-selected="true"], .sugerencias li:hover { background: var(--linea); }
-.sugerencias .s-tipo { flex: none; width: 52px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--tinta-suave); }
+.sugerencias .s-grupo { min-height: 0; padding: 10px 10px 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--tinta-suave); cursor: default; }
+.sugerencias .s-grupo:hover { background: none; }
 .sugerencias .s-nombre { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sugerencias small { color: var(--tinta-suave); margin-left: auto; flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* U4: buscador de subgéneros del panel */
@@ -1260,3 +1261,11 @@ button.f-ins { cursor: pointer; }
 .lista-anual.con-fotos li > .l-mini[data-abrir] { cursor: pointer; }
 .lista-anual.con-fotos li > .l-mini + span { display: inline-block; vertical-align: middle; max-width: calc(100% - 58px); }
 .lista-anual.con-fotos li { padding: 5px 0; }
+/* N9.490: índice de sellos (sin portada: dos columnas de texto) */
+.genero.sello { grid-template-columns: minmax(0, 1fr) auto; min-height: 44px; align-items: center; }
+.genero.sello .g-nombre { overflow-wrap: anywhere; }
+.s-controles { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 4px 0 12px; }
+.s-controles input { flex: 1 1 200px; }
+.s-controles input, .s-controles select { min-height: 44px; font: inherit; font-size: 16px; color: inherit; background: var(--superficie); border: 1px solid var(--tinta-suave); border-radius: 10px; padding: 0 12px; }
+.s-mas { text-align: center; margin: 16px 0; }
+#sellosLista[aria-busy="true"] { min-height: 60vh; }

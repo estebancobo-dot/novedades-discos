@@ -30,7 +30,7 @@ def _montar(tmp):
     hoy = dt.date.today()
     reciente = hoy - dt.timedelta(days=10)
     antiguo = dt.date(hoy.year - 2, 3, 1)
-    for rel in ("data/config.yaml", "data/taxonomia.yaml", "data/clasificacion.yaml", "data/mapeo_etiquetas.csv"):
+    for rel in ("data/config.yaml", "data/taxonomia.yaml", "data/clasificacion.yaml", "data/sellos.yaml", "data/mapeo_etiquetas.csv"):
         os.makedirs(os.path.join(tmp, os.path.dirname(rel)), exist_ok=True)
         shutil.copy(os.path.join(RAIZ, rel), os.path.join(tmp, rel))
     with open(os.path.join(RAIZ, "data/fuentes.yaml"), encoding="utf-8") as f:

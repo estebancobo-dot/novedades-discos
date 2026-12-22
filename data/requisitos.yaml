@@ -2280,3 +2280,15 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X311
+- id: X312
+  texto: El buscador sugiere artistas, discos, canciones y sellos, lo más conocido primero, y encuentra con erratas sin bajar los años enteros (lista fija de búsquedas)
+  origen: data/tareas.yaml (N9.491)
+  capa: web
+  comprobaciones:
+  - web:X312
+- id: X313
+  texto: Hay un índice de sellos con buscador y orden, cada sello sale una vez y al abrirlo se piden solo sus discos (menos de 100 KB)
+  origen: data/tareas.yaml (N9.490)
+  capa: web
+  comprobaciones:
+  - web:X313

@@ -14,7 +14,8 @@ from ..consolidar import publicables
 from ..portadas import ventana_desde
 from . import comun
 from .artistas import _paginas_artista
-from .buscar import ficheros_buscar
+from .buscar import ficheros_buscar, ficheros_canciones, ficheros_nombres
+from .sellos import nombres_de_sello
 from .generos import ficheros_genero
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo, trozo_ficha
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
@@ -142,6 +143,7 @@ def main():
     fama_art = json.load(open(p_fama, encoding="utf-8")) if os.path.exists(p_fama) else {}
     p_par = comun.ruta(config["rutas"].get("parecidos_artistas", "data/parecidos_artistas.json"))
     parecidos = json.load(open(p_par, encoding="utf-8")) if os.path.exists(p_par) else {}     # N9.31
+    sellos = nombres_de_sello(discos, cargar_yaml("data/sellos.yaml"))          # N9.490
     senales = {}            # señales de fama de cada disco (se convierten en la fama 0–100 al final)
     principal = lambda d: (d.get("mbid_artistas") or [None])[0]
     salida = []
@@ -169,7 +171,7 @@ def main():
         salida.append({
             "id": d["id"], "artista": d["artista"], "titulo": d["titulo"],
             "fecha": d["fecha"], "fecha_exacta": d.get("fecha_exacta", True),
-            "sello": d.get("sello"), "familias": d.get("familias", []), "subgeneros": d.get("subgeneros", []),
+            "sello": sellos.get(d.get("sello")), "familias": d.get("familias", []), "subgeneros": d.get("subgeneros", []),
             "portada": peq, "portada_grande": gra,
             # si la portada principal no carga (p. ej. Cover Art Archive sin imagen), la de Deezer
             "portada_alt": alt[0] if alt else None,
@@ -245,6 +247,8 @@ def main():
         with open(os.path.join(dir_fichas, f"{mes}.json"), "w", encoding="utf-8") as f:
             json.dump(dets, f, ensure_ascii=False, separators=(",", ":"))
     buscador = ficheros_buscar(base, indice, cfg_web.get("buscar"))
+    ficheros_nombres(base, salida, senales, famas, buscador["letras"])          # N9.491
+    buscador["canciones"] = ficheros_canciones(base, salida, buscador["letras"], int((cfg_web.get("buscar") or {}).get("canciones_max", 400)))          # N9.563
     cuentas = ficheros_genero(base, indice)
     ficheros_top(base, indice, familias, [a for a, i in mejores.items() if i["tipo"] == "discos"], int((cfg_web.get("ranking_max") or {}).get("anio") or 100))
     # "Lo mejor" de años solo con listas de fin de año: en su propio archivo, que la web pide al abrirlo (U6)

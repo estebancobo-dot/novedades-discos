@@ -42,7 +42,8 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 - **Ficha** (ventana `<dialog>`): portada ampliable, datos etiqueta → valor, nota con palabra, Escuchar y Comprar, guardar, críticas (6 visibles, con filtro si hay 3 notas), canciones con la más
   escuchada, más del artista, parecidos con su motivo, compartir, calendario y avisar de un error (abre un aviso en GitHub).
 - **Artista**: foto o monograma, origen, años, miembros, biografía de Wikipedia, discografía con nota y orden, próximos, parecidos y «buscar en otras webs». En móvil, los discos van antes que la biografía.
-- **Buscador**: principio de palabra, hasta 8 sugerencias (4 artistas), tolera erratas, busca en todos los años aunque haya rango de fechas.
+- **Géneros y Sellos**: dos índices con un botón para cada uno (`?generos=1`, `?generos=sellos`). Los sellos salen de `data/nombres.json`; las formas de escribir el mismo se juntan al preparar la web con `data/sellos.yaml` (N9.490).
+- **Buscador** (N9.491): hasta 8 sugerencias en grupos (artistas, discos, canciones, sellos), lo más conocido primero; tolera erratas y busca en todos los años. Al tocarlo pide `data/nombres.json` (175 KB comprimido); `data/titulos.json` (157 KB) solo si nada casa. Lista fija de búsquedas: `tests/e2e/busquedas.json` (X312). Un sello se abre con su trozo de `data/buscar/`. Las canciones están en `data/canciones/<clave>.json`, las 400 más oídas por clave (N9.563); no toleran erratas.
 - **Filtros**: orden, vista, fechas, nota, con reseñas, de mis artistas, sello, país, medio, subgéneros, suscribirse, idioma. Los activos salen como chips que se quitan. Todo va en la dirección.
 
 ### Cómo se cargan las portadas

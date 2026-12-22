@@ -1,0 +1,11 @@
+# N9.490 (22-dic-2026): el mismo sello escrito de varias formas es uno solo en la web («Nuclear Blast» y «Nuclear Blast Records»). Se enseña la forma con más discos.
+# Los datos guardados no cambian: se junta al preparar la web (scraper/web/sellos.py).
+# Finales que no distinguen a un sello de otro (sin mayúsculas ni signos). «Music» y «Group» no están: «Warner Records» y «Warner Music Group» no son lo mismo.
+finales: [records, recordings, recording co, record label, records label, record company, llc, ltd, limited, inc, srl, gmbh, co]
+# Sellos que se escriben de otra forma y son el mismo (el primero de cada lista es el nombre que se enseña)
+iguales:
+  - [Frontiers Music Srl, Frontiers, Frontiers Music, Frontiers Records]
+  - [Nettwerk Music Group, Nettwerk, Nettwerk Music Group Inc.]
+  - [Reigning Phoenix Music, Reigning Phoenix, Reigning Phoenix Music GmbH]
+  - [Inside Out Music, InsideOut, InsideOutMusic]
+  - [Ripple Music, Ripple]
