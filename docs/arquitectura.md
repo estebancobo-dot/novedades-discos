@@ -65,7 +65,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | Tablas de discos, candidatos y descartados | `data/almacen_datos.db` | **no**: se rehace desde los JSON en cada máquina |
 | Web generada | `site/` en `datos`; se vuelve a generar al publicar | sí |
 
-- `config.yaml:363` y `respaldo.yml:4` dicen que `almacen_datos.db` viaja en la caché de Actions. **Es falso**: el tar solo lleva `cache/http` y `cache/lecturas`.
+- `config.yaml:363` dice que `almacen_datos.db` viaja en la caché de Actions. **Es falso**: el tar solo lleva `cache/http` y `cache/lecturas`.
 - Doble escritura (`almacen.doble_escritura: true`): manda el JSON. Usan el almacén recoger, enriquecer, criticas, busqueda_inversa y clasificar; las demás leen JSON.
 - Migraciones numeradas en `almacen.py` (versión 5). Una migración publicada no se edita: se añade otra.
 - Los `.db-wal`, `.nuevo` y `.viejo` nunca van a git. Un fichero de más de 95 MB se aparta y se sube el resto.
@@ -85,7 +85,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | `publicar-rama.yml` | tras Pruebas en verde | puerta de validación y fusión a `main` |
 | `publicar.yml` | cambios de `site/` en `main`, tras una carga o a mano | datos + web + despliegue + prueba en vivo |
 | `aviso.yml` | cuando termina un workflow | comentario en la petición #30 |
-| `respaldo.yml` | solo a mano | **no puede funcionar hoy** (N9.326) |
+| `respaldo.yml` | al acabar una carga y a mano | copia de `data/` y `docs/` de `datos` en una Release; quedan las 3 últimas |
 
 - **No hay recogida automática.** La semanal se quitó el 19-dic por decisión del usuario; los datos nuevos llegan cuando alguien lanza una carga. El vigilante avisa a los 8 días.
 - Colas: `datos` (una carga detrás de otra, hasta 100 esperando), `portadas`, `humo`, `publicar`.

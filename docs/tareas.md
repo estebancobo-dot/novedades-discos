@@ -71,9 +71,9 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 12. **N9.403** · en curso — recoger no pierde lo ya leído: capturar el fallo por disco (emparejado), por página (rss/wp_rest) y por artista (radar MB), conservar lo leído al bloquear (N9.81-B-R7) y emparejar primero lo que más valor tiene (radares con mbid, ventana reciente).
    - Se comprueba: Prueba: un 403 en la página 3 conserva las páginas 1-2; una excepción en un disco no tira el emparejado; el orden de emparejado es por valor
    - Encontrado: 22-dic: hecho por página en los tres lectores (rss, wp_rest y texto): si la web corta se para y se conserva lo leído. Falta por disco, por artista y el orden del emparejado
-13. **N9.476** — Que una carga larga se vigile a sí misma: (a) contar en `recoger` cuántas peticiones son de cosas ya guardadas y avisar en los primeros minutos si pasan de un tope; (b) comparar el ritmo real con el estimado y avisar si se desvía mucho (el 21-dic se estimaron 2.955 s y pasaron más de 5 h sin aviso); (c) una prueba de «segunda pasada»: con la caché real de la rama `datos`, repetir la fase no debe pedir casi nada. La prueba humo no lo vio porque solo mira que las fases acaben, no cuánto piden.
+13. **N9.476** · en curso — Que una carga larga se vigile a sí misma: (a) contar en `recoger` cuántas peticiones son de cosas ya guardadas y avisar en los primeros minutos si pasan de un tope; (b) comparar el ritmo real con el estimado y avisar si se desvía mucho (el 21-dic se estimaron 2.955 s y pasaron más de 5 h sin aviso); (c) una prueba de «segunda pasada»: con la caché real de la rama `datos`, repetir la fase no debe pedir casi nada. La prueba humo no lo vio porque solo mira que las fases acaben, no cuánto piden.
    - Se comprueba: Prueba que quita el arreglo N9.475 y comprueba que la alarma salta; y con el arreglo no salta
-   - Encontrado: 22-dic: Evita otra carga perdida: el 21-dic se pidieron 6.181 discos que ya estaban guardados y nadie avisó en 5 horas. Ya se escribe el contador; falta la alarma y la prueba de «segunda pasada».
+   - Encontrado: 22-dic: hechas las dos alarmas (pide lo que ya tenía; tarda más del doble) con su prueba, que falla si se quita el arreglo N9.475. Falta la «segunda pasada» con la caché real y verlas en una carga
 14. **N9.536** — Que cortar una carga en portadas, mapear o criticas no pierda lo hecho (en portadas puede ser casi una hora de imágenes).
    - Se comprueba: Prueba que recorre las fases con red y falla si una escribe algo costoso sin declararlo; corte real de portadas con imágenes de mentira
 15. **N9.537** · en curso — Que la carga no muera por un corte de red al cerrar una fase ni acabe en verde si falta un módulo, y que publicar tenga tope de tiempo.
@@ -85,12 +85,9 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 17. **N9.447** · en curso — Métricas por fase también en cada punto de control (no solo al terminar), en `GITHUB_STEP_SUMMARY`, con alarma si la caché de Actions sirve menos del 50 % (R53 en validar).
    - Se comprueba: Prueba: `registrar_metricas_parcial` escribe tras cada fase; R53 falla con caché < 50 %
    - Encontrado: 22-dic: el tiempo y las peticiones se suman entre pasadas y se escriben también al parar. Falta la alarma de caché (va en N9.476)
-18. **N9.326** · en curso — Respaldo del almacén: snapshot comprimido .db.zst con VACUUM INTO (almacen_datos.db pesa 129 MB y no puede ir a git), Release de GitHub con rotación de 3 (subir antes de borrar; nunca --clobber sobre un único asset), .db fuera de git; plan B novedades.db.zst en git y squash periódico de la rama datos.
+18. **N9.326** · en curso — Copia de seguridad de los datos fuera de la rama datos: data/ y docs/ comprimidos en una Release de GitHub, con las 3 últimas (subir antes de borrar).
    - Se comprueba: Prueba: restaurar el último snapshot reproduce el hash del almacén; fallo de subida no pierde el anterior
-   - Encontrado: 22-dic: hoy no hay ninguna copia fuera de la rama datos. respaldo.yml no puede funcionar porque busca una caché almacen- que nadie guarda. Lo más corto: que la copia sea de data/novedades.db y los JSON de datos (que sí están en git), no de almacen_datos.db, que se rehace
-   - 21-dic: scraper/respaldo.py (crear/restaurar/subir/bajar_ultimo, sin --clobber, rotación de 3), config `respaldo:`, .github/workflows/respaldo.yml escrito y NO ejecutado, tests/test_respaldo.py (4). Falta: lanzar respaldo.yml con gh real, ajustar la clave de caché del almacén en el workflow, cablear un punto de control en pipeline.py y el plan B (squash de datos).
-   - 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-02 N9.202 snapshot comprimido; ea-02 N9.204 respaldo en Release con rotación; ea-02 N9.206 squash de la historia de datos; 06 §5 opción B (Release como respaldo); 03 §7 #7 (N9.108) clasificar sola desde datos o Release.
-   - 22-dic: el workflow no puede funcionar: recupera una caché «almacen-» que ninguna carga guarda, y cada carga empieza sin la base. Los datos no corren peligro (están en la rama datos). Falta que la carga guarde la base antes de poder copiarla.
+   - Encontrado: 22-dic: rehecho sin código propio (tar y gh release), se comprueba que se recupera igual y quedan las 3 últimas; lo lanza cada carga. Falta: lanzarlo una vez
 19. **N9.434** · en curso — `web.mjs` en tres partes dentro de `semanal.yml` con `tests/e2e/web_paralelo.sh` (de 8 a 3-4 min; margen contra el límite de 340 min).
    - Se comprueba: Prueba: test_workflow comprueba que semanal.yml usa web_paralelo.sh; la validación final espera las tres partes
    - Encontrado: 22-dic: las tres partes a la vez en semanal.yml. Subido; falta verlo en una carga
@@ -103,9 +100,9 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 
 ## 5. Discos y géneros correctos y completos (18)
 
-22. **N9.423** — `python -m scraper.clasificar --simular`: repite toda la clasificación sobre el almacén en solo lectura (≈8 s), imprime acierto exacto, principal y hF y cuántos discos cambian; para probar reglas sin lanzar la Action.
+22. **N9.423** · en curso — `python -m scraper.clasificar --simular`: repite toda la clasificación sobre el almacén en solo lectura (≈8 s), imprime acierto exacto, principal y hF y cuántos discos cambian; para probar reglas sin lanzar la Action.
    - Se comprueba: Prueba: --simular no escribe nada y reproduce las cifras de la muestra
-   - Encontrado: 22-dic: Permite ver en 10 segundos qué discos entran y salen antes de tocar una etiqueta; sin eso se cambian reglas a ciegas
+   - Encontrado: 22-dic: hecho; tarda 25 s en local. Con las correcciones de hoy, el acierto en la muestra pasa de 69,2 a 70,0 %. Subido
 23. **N9.422** · en curso — Wikidata en mapear acotado: conjunto fijo de unas 300 etiquetas con respuesta revisada para probar cada cambio, recorrido de 1-2 niveles y que el antepasado coincida con la familia; corregir `mathcore → grindcore` con un fichero de correcciones manuales que viva en `main` (el CSV está solo en `datos`).
    - Se comprueba: Prueba: las 45 etiquetas frecuentes dan ≤3 errores con Wikidata simulado; mathcore deja de caer en grindcore
    - Encontrado: 22-dic: hecho con un fichero de correcciones (data/correcciones_etiquetas.yaml) que manda sobre lo automático: 435 discos fuera (249 de Rumonoise, clásica, tecno) y mathcore pasa a metalcore en la próxima clasificación. Falta: conjunto de etiquetas de prueba y limitar cuánto sube Wikidata
@@ -115,9 +112,9 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 25. **N9.81-F3-25** · en curso — F3-25: `ucr_lanzamientos`: pedir `{año+1}` desde el 1-nov
    - Se comprueba: aparecen items de enero del año siguiente cuando exista la página
    - Encontrado: 22-dic: cambiado; la página de 2027 existe. Falta ver discos suyos tras la próxima carga
-26. **N9.499** — Fuentes que ya no dan nada en la carga: `popmatters` (bloqueo HTTP 406 en todas las cargas), `beatsperminute` (355 → 0) y `bpm_mejores` (50 → 0; la lista de 2026 responde 404), y `getreadytorock` (541 → 145). Saber la causa de cada una sin saltarse ningún bloqueo; si está bloqueada, apagarla con nota.
+26. **N9.499** · en curso — Fuentes que ya no dan nada en la carga: `popmatters` (bloqueo HTTP 406 en todas las cargas), `beatsperminute` (355 → 0) y `bpm_mejores` (50 → 0; la lista de 2026 responde 404), y `getreadytorock` (541 → 145). Saber la causa de cada una sin saltarse ningún bloqueo; si está bloqueada, apagarla con nota.
    - Se comprueba: Cada fuente activa da datos o está apagada con su motivo (R5 y robots_por_fuente en verde)
-   - Encontrado: 22-dic: Fuentes que fallan en cada carga: PopMatters (406), Beats Per Minute (0), su lista anual (404) y Get Ready to ROCK! (corta en la página 47; faltan 18 meses). Añadir ReGen, prohibida por robots.txt y aún encendida: mantiene R19 en rojo.
+   - Encontrado: 22-dic: apagadas PopMatters (bloquea) y las dos de Beats Per Minute (ahora es otra web); ReGen ya lo estaba. Get Ready to ROCK! se cortaba por un error pasajero del servidor: ahora se salta la página. Falta verlo en una carga
    - Registros 50832804126, 50904414854 y 50958663327
 27. **N9.107** · en curso — La carga de 14-dic dejó data/discos.json con 17.281 discos (antes 13.013), 474 con título en alfabeto no latino (japonés, cirílico, griego) y ids de 1 carácter ('7','x','11'): se coló música que no es en inglés y las pruebas de Pruebas fallan (id demasiado corto, índice de 5,84 MB frente a 338 B/disco, portada de 2.071 KB). Averiguar por qué entran (qué fuente, qué filtro de idioma falla), arreglar el filtro de idioma/alfabeto y la generación del id (mínimo y unicidad con alfabeto no latino), y comprobar que la web publicada no cambia hasta que esté arreglado.
    - Se comprueba: data/discos.json sin títulos en alfabeto no latino, ids de ≥3 caracteres únicos, tests/test_config_y_datos.py y fluidez verdes en Pruebas.
@@ -126,8 +123,9 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: En los 1.000 artistas más escuchados no queda ninguna ficha vieja y todas tienen rg_total
    - Une N9.103-5.7
    - Repartir de paso la fecha de los parecidos: el 74 % caduca la misma semana
-29. **N9.539** — La comprobación de discografías cortadas da un falso rojo (tres artistas completos con justo 100 filas) y no ve las 9.960 leídas a medias.
+29. **N9.539** · en curso — La comprobación de discografías cortadas da un falso rojo (tres artistas completos con justo 100 filas) y no ve las 9.960 leídas a medias.
    - Se comprueba: J6 en verde con los datos del 22-dic y aviso con las que siguen sin total
+   - Encontrado: 22-dic: el falso rojo ya no sale y avisa de 10.377 discografías leídas con una sola página (releerlas es N9.538). Subido
 30. **N9.81-F1-44** · en curso — F1-44: `americanauk`: abrir solo las reseñas sin nota
    - Se comprueba: Prueba automática del cambio y comprobación en validar.py; cierre con Pruebas en verde y carga comprobada
    - Encontrado: 22-dic: las que ya tienen nota no gastan una de las 400 páginas. Hecho con su prueba; falta verlo en una carga
@@ -137,8 +135,9 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 32. **N9.81-F2-20** · en curso — F2-20: Angry Metal Guy: nota desde la etiqueta numérica
    - Se comprueba: ≥ 1.050 de 1.107 reseñas de AMG con nota; prueba con 5 casos reales
    - Encontrado: 22-dic: la nota sale de la etiqueta: 1.105 de 1.118 con nota (coincide en las 402 que ya la tenían). Subido: falta verlo publicado
-33. **N9.550** — Quitar de la web lo que no es una reseña: unas 12 de las 51 que encontró la búsqueda por revistas son conciertos, vídeos, giras o avisos de venta, y se reponen en cada carga sin volver a mirarlas.
+33. **N9.550** · en curso — Quitar de la web lo que no es una reseña: unas 12 de las 51 que encontró la búsqueda por revistas son conciertos, vídeos, giras o avisos de venta, y se reponen en cada carga sin volver a mirarlas.
    - Se comprueba: Prueba con las 51 direcciones reales marcadas a mano: 0 malas aceptadas y ninguna buena perdida
+   - Encontrado: 22-dic: 28 de las 51 no eran reseñas (noticias, vídeos, conciertos, entrevistas). Fuera, y ahora manda la sección donde lo publica cada revista. Subido: falta verlo publicado
    - Va antes de encender el índice por revista (N9.321), que multiplicaría las falsas
 34. **N9.321** · en curso — Reseñas: es_resena con lista blanca (2 falsos positivos reales), webs vetadas recordadas, índice local por revista (descargar posts y casar en memoria: coste ∝ posts, no discos×revistas), búsqueda dirigida por oyentes del disco, nota normalizada por medio y bayesiana, denominador de cobertura configurable (decisión del usuario: universo «con señal» 8.008 discos = 45,9 %).
    - Se comprueba: Prueba: americanahighways (954 reseñas conocidas) se recupera con ≈30 peticiones; 0 falsos positivos en los casos conocidos
@@ -155,10 +154,12 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 37. **N9.407** — Medir el embudo de radar_listenbrainz con `universo_mb.json`: 28.922 candidatos de los que se descartan miles; probar el filtro de dos etiquetas de la taxonomía antes de convertir en candidato (decisión de producto: afecta a la cobertura, medir primero).
    - Se comprueba: Informe con cobertura perdida y consultas ahorradas del filtro de 2 etiquetas; sin cambiar el comportamiento hasta decidir
    - Encontrado: 22-dic: La mitad de la web (9.075 discos) son discos que solo salen en bases de datos y casi ninguno tiene crítica (2). Medir qué se perdería si se exige una segunda señal y proponérselo al usuario.
-38. **N9.541** — El acierto por familia está mal calculado: rock sale 42 % y es 90 %.
+38. **N9.541** · en curso — El acierto por familia está mal calculado: rock sale 42 % y es 90 %.
    - Se comprueba: Un disco de dos familias acertadas cuenta entero; con los datos del 22-dic rock da 90 %
-39. **N9.542** — Avisar cuando una sola etiqueta sostiene demasiados discos (habría cazado vaporwave, R&B y ruido) y cuando pase del 8 % los discos sin subgénero.
+   - Encontrado: 22-dic: hecho: rock 90 %, folk 86 %, las demás entre 88 y 100 %. Subido
+39. **N9.542** · en curso — Avisar cuando una sola etiqueta sostiene demasiados discos (habría cazado vaporwave, R&B y ruido) y cuando pase del 8 % los discos sin subgénero.
    - Se comprueba: Prueba con tres discos inventados
+   - Encontrado: 22-dic: hecho (tope 3 % por etiqueta). Hoy ninguna lo pasa y hay un 7,3 % sin subgénero. Subido
 
 ## 6. Lo que pediste: sellos, búsqueda y ponerse al día sin cargas enormes (3)
 

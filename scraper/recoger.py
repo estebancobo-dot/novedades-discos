@@ -32,7 +32,7 @@ from .clasificar import Taxonomia, cargar_mapeo
 from .config import RAIZ, cargar_config, cargar_fuentes, cargar_yaml, ruta
 from .http import Caida, Navegador, guardar_json
 from .lectores import Item, ResultadoFuente, leer_fuente, primera_frase
-from .musicbrainz import MusicBrainz
+from .musicbrainz import MusicBrainz, alarma_repetidas
 from .pipeline import identidad_ejecucion
 from .resenas import es_resena_por_url
 from .util import clave, fraccion_no_latina, limpiar, normalizar, parse_fecha, restar_meses
@@ -536,7 +536,7 @@ def fase_enriquecer(c):
         if a:
             ex_bc.submit(_bc_seguro, bc, *a)
     ultimo_guardado = time.time()
-    t_mb = time.time()
+    t_mb, avisado = time.time(), False
     with ThreadPoolExecutor(max_workers=hilos) as ex:
         for n, _ in enumerate(ex.map(enriquecer_mb, discos), 1):
             volcar_unidades(n, len(discos), "discos_mb", forzar=n == len(discos))      # N9.317: ritmo para estimar el restante
@@ -545,6 +545,9 @@ def fase_enriquecer(c):
                     lat = mb.seg_en_get / max(1, mb.llamadas_reales)
                     log(f"  MusicBrainz {n}/{len(discos)} · consultas {mb.consultas} (red {mb.llamadas_reales}, caché {mb.desde_cache}, "
                         f"volcado {mb.desde_local}, ya guardados {getattr(mb, 'reutilizados', 0)}) · {lat:.1f} s por llamada con {hilos} hilos · Bandcamp {bc.abiertas if bc else 0} páginas")
+                    if not avisado and (aviso := alarma_repetidas(mb, **(rec.get("alarma_repetidas") or {}))):      # N9.476: en los primeros minutos, no a las 5 h
+                        avisado = True
+                        log(f"::warning title=Carga pidiendo lo que ya tiene::{aviso}")
                 else:
                     log(f"  MusicBrainz {n}/{len(discos)} · consultas 0")
                 # guardar 26 MB cada 50 discos (0,6 s entre guardados cuando todo viene de caché) era trabajo inútil: cada 2 min

@@ -77,3 +77,19 @@ def test_una_lectura_reutilizada_tras_un_corte_cuenta_una_vez(tmp_path, veces):
             avisos.append(a)
         contada = r.leida or contada
     assert hist == [["completa", 541], ["completa", 145]] and len(avisos) == 1 and "145" in avisos[0]
+
+
+def test_un_tropiezo_del_servidor_en_una_pagina_no_corta_la_lectura():
+    """N9.499: Get Ready to ROCK! pasó de 541 a 145 reseñas por un error en la página 47, y la fuente salía «ok»."""
+    class Nav(_Nav):
+        def __init__(self, malas):
+            super().__init__(99)
+            self.malas = malas
+
+        def get(self, url, **k):
+            r = super().get(url, **k)
+            return SimpleNamespace(estado=500, url=url, texto="") if len(self.pedidas) in self.malas else r
+    leer = lambda malas: lectores.leer_fuente(Nav(malas), CFG, dt.date(2025, 12, 5), dt.date(2025, 1, 1))
+    assert len(leer({3}).items) == 8 and leer({3}).estado == "ok"
+    r = leer({3, 4, 5})
+    assert len(r.items) == 2 and r.estado == "aviso" and "se dejó de leer en la página 5" in r.detalle

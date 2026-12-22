@@ -413,7 +413,7 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     res = ResultadoFuente(cfg["id"])
     comp = _comp(cfg)
     diag = {"http": None, "bytes": 0, "entradas": 0, "sin_patron": 0}      # 11-dic: por qué una fuente sale vacía
-    res.fin = "tope"
+    res.fin, saltadas = "tope", 0
     for url in _urls(cfg, hoy):
         r = _pagina_o_corte(res, nav, url, "application/rss+xml, application/xml, text/xml")
         if r is None:
@@ -421,7 +421,13 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         res.paginas += 1
         diag["http"], diag["bytes"] = r.estado, len(r.texto or "")
         if r.estado != 200:
+            if r.estado >= 500 and res.items and saltadas < int(cfg.get("paginas_con_error_max", 2)):
+                saltadas += 1                    # N9.499: un tropiezo del servidor en una página no es el final (Get Ready to ROCK! se quedaba en la 47)
+                res.detalle += f" {url} → HTTP {r.estado}, se salta;"
+                continue
             res.fin = "error_http"
+            if res.items and r.estado not in (400, 404, 410):       # esos tres son «no hay más páginas»; con otro, falta algo por leer
+                res.aviso = f"se dejó de leer en la página {res.paginas} (HTTP {r.estado}): falta lo anterior a {res.fecha_min or 'esa página'}"
             break
         soup = BeautifulSoup(r.texto, "xml")
         entradas = soup.find_all(["item", "entry"])

@@ -1138,6 +1138,12 @@ requisitos:
   capa: procesos
   comprobaciones:
   - tamano_ficheros
+- id: D6
+  texto: 'Ninguna etiqueta sola sostiene más del 3 % de los discos sin que se avise, y como mucho el 8 % está sin subgénero'
+  origen: data/tareas.yaml (N9.542)
+  capa: datos
+  comprobaciones:
+  - generos_apoyados
 - id: P43
   texto: 'Ningún fichero de la web se acerca a su tope de tamaño sin avisar: aviso al 70 % y fallo al 90 %'
   origen: data/tareas.yaml (N9.436)

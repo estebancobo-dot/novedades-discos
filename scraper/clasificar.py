@@ -556,6 +556,22 @@ def _apartar_dañados(discos: list) -> tuple[list, list]:
     return buenos, malos
 
 
+def informe_simulacion(antes: list[dict], despues: list[dict], ejemplos: int = 15) -> dict:
+    """N9.423: qué discos entran, salen o cambian de género con las reglas de ahora frente a lo guardado, y el acierto en la muestra revisada."""
+    clave = lambda d: (normalizar(d.get("artista")), normalizar(d.get("titulo")))
+    a, b = {clave(d): d for d in antes}, {clave(d): d for d in despues}
+    nombre = lambda d: f"{d['artista']} – {d['titulo']}"
+    res = {"antes": len(a), "despues": len(b), "salen": [nombre(a[k]) for k in a if k not in b], "entran": [nombre(b[k]) for k in b if k not in a],
+           "cambian": [f"{nombre(b[k])}: {', '.join(a[k].get('subgeneros') or []) or '—'} → {', '.join(b[k]['subgeneros']) or '—'}"
+                       for k in b if k in a and a[k].get("subgeneros") != b[k]["subgeneros"]]}
+    print(f"SIMULACIÓN (no se escribe nada): {res['antes']} discos → {res['despues']}")
+    for q in ("salen", "entran", "cambian"):
+        print(f"\n{q}: {len(res[q])}" + "".join(f"\n  {x}" for x in res[q][:ejemplos]))
+    res["acierto"] = {"antes": acierto_muestra(antes), "despues": acierto_muestra(despues)}
+    print(f"\nacierto en la muestra revisada: {res['acierto']['antes']} → {res['acierto']['despues']}")
+    return res
+
+
 def main():
     config = cargar_config()
     rutas = config["rutas"]
@@ -572,7 +588,8 @@ def main():
     p_mapeo = ruta(rutas["mapeo_etiquetas"])
     mapeo = cargar_mapeo(p_mapeo)
     from .mapear import completar_mapeo          # import tardío: mapear importa este módulo
-    if completar_mapeo(mapeo, tax):              # 2.1 / 2.2: tipo, familia y confianza de cada fila (idempotente)
+    simular = "--simular" in sys.argv[1:]        # N9.423: repite toda la clasificación sin escribir nada y dice qué cambiaría
+    if completar_mapeo(mapeo, tax) and not simular:              # 2.1 / 2.2: tipo, familia y confianza de cada fila (idempotente)
         guardar_mapeo(p_mapeo, mapeo)
     # T-C4 / T-D2: huella de las reglas y de las entradas; si nada cambió desde la última pasada (p. ej. clasificar_2 tras un mapear
     # sin etiquetas nuevas), no se repite: ahorra el tiempo y el commit. `--forzar` la repite siempre.
@@ -582,7 +599,7 @@ def main():
     version = version_reglas(tax_datos, mapeo, config.get("reglas"))
     huella = _huella_entradas(config, rutas, version, ventana)
     prev_c = estado_prev.get("clasificacion") or {}
-    if "--forzar" not in sys.argv[1:] and prev_c.get("huella") == huella and datos_io.existe(config, "disco"):
+    if not simular and "--forzar" not in sys.argv[1:] and prev_c.get("huella") == huella and datos_io.existe(config, "disco"):
         print(f"Clasificación sin cambios (reglas {version}): no se repite. (--forzar para repetirla)")
         return                                    # no se escribe nada: no hay nada que verificar
     discos_prev = datos_io.leer(config, "disco", []) if prev_c.get("candidatos") == _sha(datos_io.huella(config, "candidato")) else None
@@ -677,6 +694,8 @@ def main():
         except Exception as e:          # T-C1: un disco dañado no para la fase; se aparta con su motivo
             descartados.append(_registro_dañado(d, f"{type(e).__name__}: {e}"))
 
+    if simular:
+        return informe_simulacion(datos_io.leer(config, "disco", []) or [], quedan)
     hoy = dt.date.today().isoformat()
     for n, veces in desconocidas.items():
         if n in mapeo:

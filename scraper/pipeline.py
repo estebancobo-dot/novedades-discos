@@ -257,6 +257,12 @@ def punto_de_control(mensaje: str, p_estado: str, config: dict | None = None) ->
         return False
 
 
+def aviso_lentitud(fase: str, segundos: float, estimado: float | None, veces: float = 2) -> str | None:
+    if not estimado or segundos < 600 or segundos <= estimado * veces:
+        return None
+    return f"{fase} lleva {segundos / 60:.0f} min y la última vez tardó {estimado / 60:.0f}"
+
+
 class SubidaPeriodica:
     """A3: mientras una fase sigue en marcha, sube las cachés pequeñas cada N minutos (una carga que muere de golpe pierde como mucho ese rato)."""
 
@@ -521,6 +527,7 @@ def _main(args: list[str]) -> int:
         previa = previa if previa.get("estado") in ("parcial", "fallida", "en_curso") else {}
         estado["fases"][nombre] = {"estado": "en_curso", "inicio": ahora(), "segundos": previa.get("segundos", 0),
                                    **({"servicios": previa["servicios"]} if previa.get("servicios") else {})}
+        est0 = None
         try:                                                # N9.317: estimado al empezar = lo que tardó la última vez
             est0 = estimado_inicial((cargar_estado(ruta((config.get("rutas") or {}).get("metricas_carga", "data/metricas_carga.json"))) or {}).get("ejecuciones"), nombre)
             if est0:
@@ -536,7 +543,14 @@ def _main(args: list[str]) -> int:
         vol_fase = os.path.join(carpeta_metricas, f"{nombre}.json")           # N9.102-1a: contadores de red/caché que vuelca la fase al acabar
         if "NOVEDADES_METRICAS_FASE" not in env_previo:
             os.environ["NOVEDADES_METRICAS_FASE"] = vol_fase
-        with SubidaPeriodica(cada, lambda: punto_de_control(f"Datos ({modo}): punto de control en la fase {nombre}", p_estado, config)):
+        lento = {"avisado": False}
+
+        def cada_rato():
+            if not lento["avisado"] and (aviso := aviso_lentitud(nombre, time.time() - t0 + previa.get("segundos", 0), est0, float(pc.get("aviso_veces_estimado", 2)))):
+                lento["avisado"] = True                      # N9.476: el 21-dic se estimaron 49 min y pasaron 5 h sin un aviso
+                print(f"::warning title=Fase más lenta de lo normal::{aviso}", flush=True)
+            punto_de_control(f"Datos ({modo}): punto de control en la fase {nombre}", p_estado, config)
+        with SubidaPeriodica(cada, cada_rato):
             r = _correr(argv, espera_parada)
         fase = estado["fases"][nombre]
         fase.update({"fin": ahora(), "segundos": previa.get("segundos", 0) + round(time.time() - t0), "pasadas": previa.get("pasadas", 0) + 1})

@@ -60,3 +60,31 @@ def test_abstencion():
 def test_metricas_descarta_sin_esperado():
     m = metricas(CASOS + [{"id": "z", "esperado": set(), "prediccion": ["blues-rock"]}], ARB)
     assert m["casos"] == 5 and m["sin_esperado"] == 1
+
+
+def test_un_disco_bien_puesto_en_dos_familias_cuenta_en_las_dos():
+    """N9.541: solo se miraba el género principal y rock salía 42 % cuando acierta el 90 %."""
+    from scraper.clasificacion_metricas import acierto_por_familia
+    arbol = {"doom-metal": ("metal/0", "metal"), "stoner-rock": ("rock/0", "rock"), "punk": ("punk/0", "punk")}
+    r = acierto_por_familia([{"esperado": {"doom-metal", "stoner-rock"}, "prediccion": ["doom-metal", "stoner-rock"]},
+                             {"esperado": {"stoner-rock"}, "prediccion": ["punk"]}], arbol)
+    assert r["metal"]["acierto"] == 1 and r["rock"] == {"n": 2, "bien": 1, "acierto": 0.5}
+
+
+def test_se_avisa_si_una_etiqueta_sola_sostiene_demasiados_discos():
+    from scraper.validar import etiquetas_dominantes
+    d = lambda *es: {"evidencia": [{"etiqueta": e, "usada": True, "subgenero": "x"} for e in es]}
+    discos = [d("Harsh Noise Wall")] * 3 + [d("rock", "folk")] * 5 + [d("folk")] + [{}]
+    assert etiquetas_dominantes(discos, 20, 2) == [("harsh noise wall", 3, 30.0)] and etiquetas_dominantes(discos, 50, 2) == []
+
+
+def test_simular_dice_que_cambia_sin_escribir(capsys):
+    """N9.423."""
+    from inspect import getsource
+    from scraper import clasificar
+    antes = [{"artista": "A", "titulo": "1", "subgeneros": ["punk"]}, {"artista": "B", "titulo": "2", "subgeneros": ["aor"]}]
+    r = clasificar.informe_simulacion(antes, [{"artista": "A", "titulo": "1", "subgeneros": ["emo"]}, {"artista": "C", "titulo": "3", "subgeneros": []}])
+    assert (r["salen"], r["entran"], r["cambian"]) == (["B – 2"], ["C – 3"], ["A – 1: punk → emo"]) and "no se escribe nada" in capsys.readouterr().out
+    f = getsource(clasificar.main)
+    corte = f.index("return informe_simulacion(")
+    assert all(f.index(x) > corte for x in ("datos_io.escribir(", "guardar_json(")) and "and not simular:" in f[:f.index("guardar_mapeo(")]
