@@ -166,6 +166,8 @@ todo. Foto de artista: todo el ancho en AllMusic y RYM, círculo de 170-208 en l
 **Sin foto:** «Lo mejor» y las listas de 2019 a 2024 se quedan con texto (22-dic: el usuario no quiere más años); en las de 2025 y 2026, los discos que no están en la web. Cover Art Archive tardó 4,3 s por foto (N9.503).
 **Publicado el 22-dic, antes → después** (Pixel 9a emulado, una medida; ms hasta ver todas las fotos de la pantalla): portada 2.312 → 804, género 2.738 → 1.357, familia 2.620 → 1.205, año 1.504 → 1.029, Lo mejor 1.132 → 929,
 calendario 1.774 → 1.260, buscar 1.336 → 822, artista 1.244 → 980, Mi música 774 → 587, sello 1.601 → 1.136, ficha 1.368 → 298. Géneros no tenía fotos: 1.020. Quedan lentas la portada de los discos que no son nuestros (más de 5 s) y el final de la ficha (2,2 s).
+**Segunda publicación del 22-dic** (tres medidas, la del medio): portada 493, género 1.268, año 893, Lo mejor 941, calendario 1.554, buscar 1.384, Mi música 816, sello 1.812, ficha 301, final de la ficha 2.158. Una medida suelta varía
+hasta 600 ms por la red: buscar, calendario y sello parecían peores y, con los mismos datos en local, el código de antes y el de ahora tardan igual.
 **Móvil del usuario, medida principal:** Pixel 9a (412 × 923 px, densidad 2,625), Chrome o Brave, 5G o WiFi. La red de 1,6 Mbit/s queda como caso peor.
 **No accesibles con navegador automático (22-dic), no insistir:** Bandcamp, Discogs y Tidal; Qobuz lo prohíbe en `robots.txt`.
 
