@@ -1158,11 +1158,11 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     nombre: document.querySelector('#irInicio')?.getAttribute('aria-label') || '' }));
   comprobar(inicio.seccion === 'novedades' && inicio.sinFiltros && inicio.semana && inicio.arriba && !!inicio.nombre,
     `el logo lleva al inicio (sección ${inicio.seccion}, sin filtros: ${inicio.sinFiltros})`, 'X10');
-  // X14: «Esta semana» solo si es la semana de hoy; con el reloj del móvil dos semanas después, «Semana del …»
+  // X14: «Esta semana» solo si es la semana de hoy; con el reloj del móvil dos semanas después, la que de verdad sea (N9.118: hoy es el día del móvil), y con datos de hace 100 días, «Semana del …»
   const semanaDe = async () => p.evaluate(async () => {
     const x = await (await fetch('data/discos.json')).json();
     const lunes = f => { const d = new Date(f + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); };
-    const max = x.discos.filter(d => d.fecha <= x.actualizado).reduce((m, d) => d.fecha > m ? d.fecha : m, '');
+    const max = x.discos.filter(d => d.fecha <= HOY).reduce((m, d) => d.fecha > m ? d.fecha : m, '');
     const hoy = new Date().toISOString().slice(0, 10), pas = new Date(lunes(hoy) + 'T12:00:00Z'); pas.setUTCDate(pas.getUTCDate() - 7);
     const k0 = lunes(max), h = document.querySelector('[data-seccion="semana"] h2 span')?.textContent.trim() || '';
     const esperado = k0 === lunes(hoy) ? /^esta semana$/i : k0 === pas.toISOString().slice(0, 10) ? /^la semana pasada$/i : /^semana del /i;
@@ -1170,12 +1170,12 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   });
   const hoyReal = await semanaDe();
   const act = await p.evaluate(async () => (await (await fetch('data/discos.json')).json()).actualizado);
-  const despues = new Date(act + 'T12:00:00Z'); despues.setUTCDate(despues.getUTCDate() + 14);
-  await p.clock.setFixedTime(despues);
-  await p.reload({ waitUntil: 'networkidle' });
-  await p.locator('[data-seccion="semana"] h2').first().waitFor({ timeout: 8000 }).catch(() => {});
-  const luego = await semanaDe();
-  comprobar(hoyReal.ok && luego.ok && /^semana del /i.test(luego.h), `encabezado veraz: hoy «${hoyReal.h}», dos semanas después «${luego.h}»`, 'X14');
+  const conReloj = async dias => {
+    const f = new Date(act + 'T12:00:00Z'); f.setUTCDate(f.getUTCDate() + dias); await p.clock.setFixedTime(f);
+    await p.reload({ waitUntil: 'networkidle' }); await p.locator('[data-seccion="semana"] h2').first().waitFor({ timeout: 8000 }).catch(() => {});
+    return semanaDe(); };
+  const luego = await conReloj(14), viejo = await conReloj(100);
+  comprobar(hoyReal.ok && luego.ok && viejo.ok && /^semana del /i.test(viejo.h), `encabezado veraz: hoy «${hoyReal.h}», dos semanas después «${luego.h}», cien días después «${viejo.h}»`, 'X14');
   comprobar(x13.ancho <= 1 && x13.barra && x13.primera <= 0.4 && errores.length === 0,
     `Pixel 9: sin desplazamiento lateral, barra abajo, primer disco a ${Math.round(x13.primera * 100)} % del alto${errores.length ? '; errores: ' + errores.slice(0, 2).join(' | ') : ''}`, 'X13');
   await ctx.close();
