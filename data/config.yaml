@@ -458,6 +458,7 @@ persistencia:
   # git_guardar las excluye al añadir y, si ya estaban versionadas, las saca con `git rm --cached` en el siguiente guardado.
   fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb, indice_volcado_artistas, almacen_datos]
   git_rutas: [data, docs, site/data, site/rss, site/cal, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
+  git_max_mb: 95                 # N9.487: un fichero más grande no se sube (GitHub rechaza la subida entera a partir de 100)
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 7    # una ejecución a medias más antigua no se reanuda; cada reanudación renueva el plazo (N9.302)
   fases_no_criticas: [informe, portadas, referencias, auditoria]   # D.1.1/D.6.2/N9.308: si fallan se apunta el aviso y la ejecución sigue (una portada rota no para web ni validar)

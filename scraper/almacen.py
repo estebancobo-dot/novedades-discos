@@ -11,7 +11,7 @@ solo da la capa de acceso y los contratos de cada fase.
 - `disco`, `candidato`, `descartado`: una fila por registro con el JSON entero (de momento) y su posición, para exportar con el mismo
   orden. `clave` es el `id` si lo hay (no es única: hay un candidato sin id).
 - Escritura por lotes y atómica: `reemplazar` y `anadir` van en una sola transacción; si algo falla a mitad no queda nada a medias.
-- `exportar_json` escribe el JSON como lo escribe hoy el proyecto (`ensure_ascii=False, indent=1`), a un temporal y con `os.replace`.
+- `exportar_json` escribe el JSON como lo escribe hoy el proyecto (un registro por línea), a un temporal y con `os.replace`.
 - Contratos por fase (`data/contratos.yaml`): `exigir(fase)` antes de ejecutarla y `verificar(fase)` después.
 """
 from __future__ import annotations
@@ -23,6 +23,7 @@ import sqlite3
 import tempfile
 import threading
 import time
+import zlib
 from typing import Callable, Iterable
 
 from scraper.config import cargar_config, cargar_yaml, ruta
@@ -167,9 +168,15 @@ def _dumps(x, default=None) -> str:
     return json.dumps(x, ensure_ascii=False, separators=(",", ":"), default=default)
 
 
+def _valor(v) -> str:
+    """El JSON de una entrada de la caché, esté guardada como texto o comprimida (N9.487)."""
+    return zlib.decompress(v).decode("utf-8") if isinstance(v, (bytes, memoryview)) else v
+
+
 class Almacen:
     def __init__(self, path: str, crear: bool = True):
         self.path = path
+        self.comprimir = False          # N9.487: solo la caché que va a git (MusicBrainz); la de páginas ya viaja comprimida
         if path != ":memory:":
             if not crear and not os.path.exists(path):
                 raise FileNotFoundError(path)
@@ -384,12 +391,44 @@ class Almacen:
         return self.reemplazar(t, datos)
 
     def exportar_json(self, t: str, path: str, **kw) -> str:
-        """Escribe la tabla como JSON (lista) igual que el proyecto: ensure_ascii=False, indent=1. Atómico. Devuelve la ruta."""
+        """Escribe la tabla como JSON (lista) igual que `datos_io`: un registro por línea (N9.487). Atómico. Devuelve la ruta."""
+        if not kw:
+            from .http import guardar_lineas
+            guardar_lineas(path, self.leer(t))
+            return path
         kw.setdefault("ensure_ascii", False)
         kw.setdefault("indent", 1)
         return _escribir_atomico(path, json.dumps(self.leer(t), **kw))
 
     # ---- caché clave-valor con caducidad
+    def _empaquetar(self, texto: str):
+        if not self.comprimir or len(texto) < 200:
+            return texto
+        z = zlib.compress(texto.encode("utf-8"), 9)
+        return z if len(z) < len(texto) else texto
+
+    def comprimir_cache(self) -> int:
+        """N9.487: a partir de ahora los valores nuevos se guardan comprimidos y, la primera vez, también los que ya hay (con VACUUM: el
+        fichero encoge de verdad). El 21-dic-2026 eran 37 MB de texto en un fichero de 81,5 MB, y GitHub rechaza los de más de 100."""
+        self.comprimir = True
+        if self.meta("cache_comprimida"):
+            return 0
+        n = 0
+        with self._tx():
+            filas = self.c.execute("SELECT ns, clave, valor FROM cache WHERE typeof(valor)='text'").fetchall()
+            for ns, k, v in filas:
+                z = self._empaquetar(v)
+                if z is not v:
+                    self.c.execute("UPDATE cache SET valor=? WHERE ns=? AND clave=?", (z, ns, k))
+                    n += 1
+            self.c.execute("INSERT OR REPLACE INTO meta VALUES ('cache_comprimida', 'zlib')")
+        with self.cerrojo:
+            try:
+                self.c.execute("VACUUM")
+            except sqlite3.Error as e:      # otro proceso lo tiene abierto: los datos ya están bien; el hueco se reutiliza
+                print(f"(almacén: sin compactar: {e})", flush=True)
+        return n
+
     def cache_poner(self, ns: str, clave: str, valor, ttl: float | None = None) -> None:
         self.cache_poner_muchos(ns, [(clave, valor)], ttl)
 
@@ -402,7 +441,7 @@ class Almacen:
         with self._tx():
             buf = []
             for k, v in (pares.items() if isinstance(pares, dict) else pares):
-                buf.append((ns, k, _dumps(v), ahora, caduca))
+                buf.append((ns, k, self._empaquetar(_dumps(v)), ahora, caduca))
                 n += 1
                 if len(buf) >= LOTE:
                     self.c.executemany(f"{orden} INTO cache VALUES (?,?,?,?,?)", buf)
@@ -416,13 +455,13 @@ class Almacen:
             r = self.c.execute("SELECT valor, caduca FROM cache WHERE ns=? AND clave=?", (ns, clave)).fetchone()
         if r is None or (r[1] is not None and r[1] <= (time.time() if ahora is None else ahora)):
             return defecto
-        return json.loads(r[0])
+        return json.loads(_valor(r[0]))
 
     def cache_todo(self, ns: str, ahora: float | None = None) -> dict:
         t = time.time() if ahora is None else ahora
         with self.cerrojo:
             filas = self.c.execute("SELECT clave, valor FROM cache WHERE ns=? AND (caduca IS NULL OR caduca>?)", (ns, t)).fetchall()
-        return {k: json.loads(v) for k, v in filas}
+        return {k: json.loads(_valor(v)) for k, v in filas}
 
     def cache_borrar(self, ns: str, clave: str) -> None:
         with self._tx():
@@ -646,7 +685,7 @@ def huella_tablas(a: "Almacen", incluir_cache: bool = True) -> str:
         if incluir_cache:
             h.update(b"#cache\n")
             for fila in a.c.execute("SELECT ns, clave, valor FROM cache ORDER BY ns, clave"):
-                h.update(_dumps(list(fila)).encode("utf-8"))
+                h.update(_dumps([fila[0], fila[1], _valor(fila[2])]).encode("utf-8"))
                 h.update(b"\n")
     return h.hexdigest()
 

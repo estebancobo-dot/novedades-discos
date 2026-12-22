@@ -7,6 +7,7 @@ import textwrap
 
 import pytest
 
+from scraper.http import guardar_lineas
 from scraper import almacen
 from scraper.config import RAIZ, cargar_yaml
 
@@ -22,7 +23,7 @@ def _sha(p):
 
 def test_ida_y_vuelta_de_discos_con_el_mismo_hash(tmp_path):
     origen = tmp_path / "discos.json"
-    origen.write_text(json.dumps(_discos(), ensure_ascii=False, indent=1), encoding="utf-8")
+    guardar_lineas(str(origen), _discos())          # N9.487: el formato de data/discos.json, un registro por línea
     with almacen.abrir(str(tmp_path / "a.db")) as a:
         assert a.importar_json("disco", str(origen)) == 51
         assert a.contar("disco") == 51
@@ -38,7 +39,8 @@ def test_ida_y_vuelta_con_el_fichero_real_si_esta_superpuesto(tmp_path):
     with almacen.abrir(str(tmp_path / "a.db")) as a:
         a.importar_json("disco", p)
         a.exportar_json("disco", str(tmp_path / "o.json"))
-    assert _sha(tmp_path / "o.json") == _sha(p)
+    with open(p, encoding="utf-8") as f, open(tmp_path / "o.json", encoding="utf-8") as g:
+        assert json.load(g) == json.load(f)          # el contenido; el fichero publicado puede tener aún el formato con sangrías
 
 
 def test_migraciones_versionadas_y_reapertura(tmp_path):

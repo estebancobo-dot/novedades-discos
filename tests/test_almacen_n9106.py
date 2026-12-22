@@ -8,6 +8,7 @@ import threading
 import pytest
 
 from scraper import almacen
+from scraper.http import guardar_lineas
 
 
 def disco(i, **kw):
@@ -60,7 +61,7 @@ def test_migracion_3_desde_v2_conserva_filas(tmp_path):
 def test_ida_y_vuelta_json_mismo_hash(tmp_path):
     datos = [disco(i) for i in range(50)] + [{"id": "x", "estado": "cosa", "fecha": ""}]
     src = tmp_path / "in.json"
-    src.write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
+    guardar_lineas(str(src), datos)          # N9.487: el formato de data/discos.json
     with almacen.abrir(str(tmp_path / "a.db")) as a:
         a.importar_json("disco", str(src))
         out = a.exportar_json("disco", str(tmp_path / "out.json"))
