@@ -59,7 +59,7 @@ def _versionar_shell(base: str) -> None:
             f.write(nuevo)
 
 
-_RX_LIGERA = re.compile(r"^img/|dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com")
+_RX_LIGERA = re.compile(r"^img/|/portadas-\d+/|dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com")
 
 
 def _orden_semana(d: dict) -> tuple:

@@ -59,7 +59,7 @@ fluidez_hosts_imagen_max: 0               # peticiones de imagen a un host que n
 # N9.102-4.2 (W2): hosts de los que la web puede pedir portadas. Cualquier otro (revistas: americana-uk.com pesó 836 KB en una portada) solo se enseña si hay copia propia reducida
 # (img/ext/<hash>.jpg, scraper/portadas.py); si no, el disco sale sin portada. Una entrada con «.» delante vale para todo el dominio. Lo lee scraper/web.py (escribe `hosts_imagen`
 # en el índice), site/app.js (cierre en el navegador) y tests/e2e/fluidez.cjs (falla si aparece un host nuevo); tests/test_hosts_imagen.py comprueba que el respaldo de app.js coincide.
-imagen_hosts: [cdn-images.dzcdn.net, coverartarchive.org, .bcbits.com, .mzstatic.com]
+imagen_hosts: [cdn-images.dzcdn.net, coverartarchive.org, .bcbits.com, .mzstatic.com, estebancobo-dot.github.io]     # la última: nuestras portadas por año (N9.503)
 fluidez_buscador_ms_max: 200              # buscador con un caso con resultados (artista que existe), con el índice ya cargado: de escribir a ver sugerencias y de Intro a ver el resultado
 fluidez_buscador_resultados_min: 1        # y la búsqueda devuelve al menos una tarjeta
 

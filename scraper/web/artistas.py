@@ -111,8 +111,7 @@ def _paginas_artista_html(base: str, grupos: dict, por_clave: dict, maximo_lista
                 f'<meta property="og:description" content="{escape(desc, q)}">',
                 f'<meta name="description" content="{escape(desc, q)}">',
                 '<meta property="og:site_name" content="Cara A">']
-        if img and not img.startswith("http") and comun.URL_WEB:
-            img = comun.URL_WEB + img                      # copia propia (img/caa/…): og:image necesita la dirección completa
+        img = comun._absoluta(img)                         # copia propia (img/caa/…): og:image necesita la dirección completa
         if img and img.startswith("http"):
             meta += [f'<meta property="og:image" content="{escape(img, q)}">', '<meta name="twitter:card" content="summary">']
         if comun.URL_WEB:

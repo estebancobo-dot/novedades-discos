@@ -18,9 +18,9 @@ dominios:
   deezer.com:
     uso: "Prohíben crear una copia o base de datos local del contenido (metadatos incluidos) y exigen uso privado y no comercial"
     url: "https://developers.deezer.com/termsofuse"
-    revisado: "2026-12-21"
+    revisado: "2026-12-22"
     uso_no_comercial: true
-    decision: "Prototipo no comercial (decisión del usuario). Se usa solo como señal de «hay un álbum nuevo de este artista»; la caché de números de artista (radar_deezer.json) vive en la rama `datos` y no se publica nunca en la web; la web solo enseña título, artista y enlace/portada de cada disco, no copias del catálogo de Deezer."
+    decision: "Prototipo no comercial (decisión del usuario). Se usa solo como señal de «hay un álbum nuevo de este artista»; la caché de números de artista (radar_deezer.json) vive en la rama `datos` y no se publica nunca en la web; la web solo enseña título, artista y enlace/portada de cada disco, no copias del catálogo de Deezer. 22-dic (condiciones del 27-oct-2026, solo uso no comercial): no se guarda copia de sus portadas (portadas.no_copiar en data/config.yaml); se enlazan solo donde Cover Art Archive no tiene la portada (N9.503)"
     no_publicar: [radar_deezer.json]
   bandcamp.com:
     uso: "Restringen guardar su contenido; se leen sus páginas públicas de forma educada"

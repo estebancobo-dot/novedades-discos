@@ -106,7 +106,7 @@ Nota en caja con palabra y barra (Metacritic); datos etiqueta → valor (AllMusi
 con sello, país y cita; calendario y RSS.
 
 ### Decisiones: lo descartado y por qué (no volver a proponer)
-- **Técnica**: Astro, Qwik, Svelte, módulos por pantalla, filtrar en un Worker, precarga especulativa de páginas (Safari no la tiene), AVIF, miniatura borrosa en la lista, base de datos en el navegador.
+- **Técnica**: Astro, Qwik, Svelte, módulos por pantalla, filtrar en un Worker, precarga especulativa de páginas (Safari no la tiene), miniatura borrosa en la lista, base de datos en el navegador.
   *Abierto*: N9.504 pide comparar con medidas idiomorph, morphdom o Preact frente al redibujado a mano; el criterio anterior era cambiar solo si aparecían destellos, y aparecieron el 20-22 dic.
 - **Servidor**: avisos push, cuentas, comentarios, reseñas o notas de usuarios, boletín.
 - **Derechos**: reseña completa y logotipos de medios (se usan iniciales).
@@ -155,7 +155,7 @@ todo. Foto de artista: todo el ancho en AllMusic y RYM, círculo de 170-208 en l
 **Formas de ver (N9.555):** solo Rate Your Music deja elegir, con cuatro botones; aquí las mismas cuatro, encima del listado: cuadros 184 px, portadas grandes 380 (un disco por fila), lista 88 y compacta 44.
 **Fotos por pantalla (N9.556):** Géneros lleva una portada por género (`caras` en `base.json`), los artistas parecidos su foto (`dz` en el fichero del artista) y el buscador la portada en las sugerencias.
 **Todas las pantallas (N9.557):** `tests/e2e/matriz_vistas.cjs` recorre 30 pantallas y filtros por las cuatro vistas (120 casos; antes 48 de 112 mal). Los botones los pone `colocarBotonesVista()` donde falten.
-**Sin foto todavía:** «Lo mejor» y las listas de 2019 a 2024 (N9.558); en las de 2025 y 2026, los discos que no están en la web. Cover Art Archive tardó 4,3 s por foto (N9.503).
+**Sin foto:** «Lo mejor» y las listas de 2019 a 2024 se quedan con texto (22-dic: el usuario no quiere más años); en las de 2025 y 2026, los discos que no están en la web. Cover Art Archive tardó 4,3 s por foto (N9.503).
 **Publicado el 22-dic, antes → después** (Pixel 9a emulado, una medida; ms hasta ver todas las fotos de la pantalla): portada 2.312 → 804, género 2.738 → 1.357, familia 2.620 → 1.205, año 1.504 → 1.029, Lo mejor 1.132 → 929,
 calendario 1.774 → 1.260, buscar 1.336 → 822, artista 1.244 → 980, Mi música 774 → 587, sello 1.601 → 1.136, ficha 1.368 → 298. Géneros no tenía fotos: 1.020. Quedan lentas la portada de los discos que no son nuestros (más de 5 s) y el final de la ficha (2,2 s).
 **Móvil del usuario, medida principal:** Pixel 9a (412 × 923 px, densidad 2,625), Chrome o Brave, 5G o WiFi. La red de 1,6 Mbit/s queda como caso peor.

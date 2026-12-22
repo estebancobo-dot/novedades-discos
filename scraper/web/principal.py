@@ -25,7 +25,7 @@ from .fichas import _fichas_por_disco, _paginas_disco
 from .niveles import ids_con, normalizar
 from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
-from .portadas import _portadas, compactar, compactar_portada, hosts_imagen, portada_permitida, tono
+from .portadas import _portadas, compactar, compactar_portada, es_nuestra, hosts_imagen, portada_permitida, tono
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, regenerar_previa
 from .resenas import cita, es_destacado, etiquetas_visibles, listas_con_foto, listas_por_medio, medios_filtro, nombre_publico, nota_10, nota_agregada_disco, puestos_del_anio, puntuacion, resumen
 
@@ -148,7 +148,7 @@ def main():
         peq, gra = _portadas(d.get("portada"), d.get("deezer"))
         peq, gra = portada_permitida(peq, hosts_img), portada_permitida(gra, hosts_img)       # N9.102-4.2: host cerrado (o copia propia); si no, sin portada
         alt = [u for u in (portada_permitida(x, hosts_img) for x in (d.get("portada"), (d.get("deezer") or {}).get("portada"))) if u and u != peq]
-        if peq and peq.startswith("img/p/"):
+        if es_nuestra(peq) and not peq.startswith(("img/caa", "img/ext")):
             alt = []                              # N9.103-6.5: la copia propia existe (se comprobó al generar): no hace falta respaldo en el índice
         if not peq and alt:                       # la principal no es de un host permitido: la alternativa (p. ej. Deezer) pasa a principal
             peq, gra, alt = alt[0], gra or alt[0], alt[1:]

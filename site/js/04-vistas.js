@@ -13,7 +13,7 @@ function tituloSemana(k) {
 // R42 (4-dic): los discos más conocidos primero. Por puntos (la fama en quintiles: seguidores y oyentes del artista,
 // reseñas, listas, Wikipedia); dentro de cada nivel, con portada antes y por fama. Debe coincidir con
 // scraper/web.py (_orden_semana): las primeras tarjetas ya vienen escritas en la página.
-const LIGERA = /^img\/|dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com/;
+const LIGERA = /^img\/|\/portadas-\d+\/|dzcdn\.net|coverartarchive\.org|bcbits\.com|mzstatic\.com/;
 function ordenFama(ds) {
   return ds.sort((a, b) => (b.interes || 0) - (a.interes || 0) || (!!b.portada - !!a.portada) || (b.fama || 0) - (a.fama || 0)
     || (LIGERA.test(b.portada || "") - LIGERA.test(a.portada || "")) || b.n_resenas - a.n_resenas || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));   // el id desempata igual que en scraper/web.py (_orden_semana)

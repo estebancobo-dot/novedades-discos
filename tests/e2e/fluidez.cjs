@@ -135,7 +135,7 @@ function analizar(frames) {
     else ctx.on('request', rq => { if (rq.resourceType() === 'image' && !rq.url().startsWith(BASE)) { cov.n++; } });
     ctx.on('response', async r => { try { if (r.request().resourceType() !== 'image' || !r.url().startsWith(BASE)) return; const n = +(r.headers()['content-length'] || 0) / 1024 || (await r.body()).length / 1024; pesada(Math.round(n), r.url()); } catch (e) {} });       // imágenes propias (img/…): su tamaño real
     await ctx.addInitScript(INSTRUMENTO);
-    await ctx.addInitScript(() => { window.__ESQUELETO = true; });      // la ficha se abre como en un móvil de verdad: primero el esqueleto
+    
     const p = await ctx.newPage(), c = CDP ? await ctx.newCDPSession(p) : null;
     if (CDP) await c.send('Emulation.setCPUThrottlingRate', { rate: 4 });
     if (CDP && red4g) await c.send('Network.emulateNetworkConditions', { offline: false, downloadThroughput: BW, uploadThroughput: BW / 3, latency: 170 });

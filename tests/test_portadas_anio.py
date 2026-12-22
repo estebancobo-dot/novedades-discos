@@ -5,7 +5,8 @@ import json
 
 from PIL import Image
 
-from scraper.config import cargar_config
+from scraper import portadas_anio
+from scraper.config import cargar_config, codigo_web
 from scraper.http import Bloqueado, EstadoHTTP
 from scraper.portadas_anio import cola_del_anio, copiar, navegador
 
@@ -62,3 +63,45 @@ def test_un_bloqueo_para_y_un_404_se_apunta(tmp_path):
 def test_ritmo_y_429_los_cumple_el_modulo_comun():
     nav = navegador(cargar_config())
     assert nav._intervalo("coverartarchive.org") >= 3 and nav.reintentos_429 == 0 and nav.robots
+
+
+def test_guarda_el_color_medio_de_cada_portada(tmp_path):
+    copiar(str(tmp_path), DISCOS, ["2025"], PC, Nav(lambda u: _foto(900)), HOY)
+    tonos = json.loads((tmp_path / "tonos.json").read_text())
+    assert set(tonos) == {A, B} and all(t.startswith("f") and len(t) == 6 for t in tonos.values())
+
+
+def test_bajar_listas_conserva_la_anterior_si_un_repositorio_no_contesta(tmp_path, monkeypatch):
+    monkeypatch.setattr(portadas_anio, "ruta", lambda r: str(tmp_path / "listas.json"))
+    (tmp_path / "listas.json").write_text(json.dumps({"2026": {C: "aabbcc"}}))
+
+    class N:
+        def get(self, url, **kw):
+            if "2026" in url or "tonos" in url:
+                raise ConnectionError("caido")
+            return type("R", (), {"texto": json.dumps({A: 800})})()
+    assert portadas_anio.bajar_listas(cargar_config(), N()) == 2
+    assert json.loads((tmp_path / "listas.json").read_text()) == {"2025": {A: ""}, "2026": {C: "aabbcc"}}
+
+
+
+def test_la_web_usa_la_copia_del_anio_y_si_no_esta_sigue_como_antes(tmp_path, monkeypatch):
+    from scraper import web
+    from scraper.web import comun, portadas as wp
+    monkeypatch.setattr(comun, "ruta", lambda r: str(tmp_path / r))
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/portadas_anio.json").write_text(json.dumps({"2025": {A: "aabbcc"}}))
+    dz = {"portada": "https://cdn-images.dzcdn.net/images/cover/x/250x250-000000-80-0-0.jpg"}
+    base = f"{PC['base']}2025/p/{A[:2]}/{A}"
+    assert web._portadas(caa(A), dz) == (f"{base}-400.avif", f"{base}-800.avif")
+    assert "dzcdn" in web._portadas(caa(B), dz)[0]
+    corta = web.compactar_portada(f"{base}-400.avif")
+    assert corta == f"pa:2025/{A}" and web.expandir_portada(corta) == f"{base}-400.avif"
+    assert web.srcset_portada(f"{base}-400.avif") == f"{base}-400.avif 400w, {base}-800.avif 800w"
+    assert web.tono(corta) == web.tono(f"{base}-400.avif") == "aabbcc" and wp.es_nuestra(f"{base}-400.avif")
+    assert web.portada_permitida(f"{base}-400.avif", web.hosts_imagen())
+    assert comun._absoluta(f"{base}-800.avif") == f"https://coverartarchive.org/release-group/{A}/front-500"      # WhatsApp y RSS no abren AVIF
+
+
+def test_la_direccion_es_la_misma_en_la_web():
+    assert f'PORTADAS_ANIO = "{PC["base"]}"' in codigo_web()

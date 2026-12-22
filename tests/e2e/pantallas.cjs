@@ -85,7 +85,7 @@ function resumir(serie, vacias) {
   const sub = Object.entries(ini.cuentas).filter(([k]) => k.startsWith('s-')).sort((x, y) => (y[1]['2025'] || 0) - (x[1]['2025'] || 0))[0][0].slice(2);
   async function abrir(previo) {
     const ctx = await b.newContext({ viewport: { width: 412, height: 780 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block', ignoreHTTPSErrors: true });
-    await ctx.addInitScript(INSTRUMENTO); await ctx.addInitScript(() => { window.__ESQUELETO = true; window.__VT = true; });
+    await ctx.addInitScript(INSTRUMENTO);
     if (previo) await ctx.addInitScript(previo.f, previo.x);
     const p = await ctx.newPage(), c = await ctx.newCDPSession(p);
     await c.send('Network.enable'); await c.send('Network.emulateNetworkConditions', { offline: false, latency: RTT, downloadThroughput: BW, uploadThroughput: BW / 3 });
