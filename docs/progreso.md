@@ -118,6 +118,8 @@ Pasos 3, 4 y parte del 7 (28-nov-2026). Hallazgos reales: 12 direcciones con el 
 
 ## Siguiente paso
 
+**El siguiente paso está en `docs/relevo.md` y en `python -m scraper.tareas --siguiente`.** Lo que sigue es del 13-dic y ya no vale (se conserva como historial).
+
 **13-dic 00:57 UTC: carga completa LANZADA (run 49048478303, rama de trabajo, modo=completa); espera en cola detrás de una ejecución programada de main (49025023006, empezó 20:53 del 12-dic) por el grupo `datos`. No lanzar otra.
 
 **13-dic (el usuario no mira el móvil hasta las 10:00 y autorizó lanzar la carga; no depender de él):**
