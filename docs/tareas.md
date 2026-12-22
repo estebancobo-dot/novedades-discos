@@ -2,7 +2,7 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**127 abiertas** en 10 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 490 hechas, 101 unidas a otra y 155 descartadas.
+**128 abiertas** en 10 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 490 hechas, 101 unidas a otra y 155 descartadas.
 
 ## 1. Fotos y rapidez en todas las pantallas (7)
 
@@ -372,7 +372,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 99. **N9.552** — El mismo medio sale partido en dos en «Reseñado por» según llegue directo o por Wikipedia (The Line of Best Fit: 255 y 35): juntarlos.
    - Se comprueba: El mismo medio directo y por Wikipedia sale una vez y ningún disco repite medio
 
-## 9. Orden interno, lo último (24)
+## 9. Orden interno, lo último (25)
 
 100. **N9.513** — Recogida: calcular una sola vez los artistas de interés para los tres radares, dejar una sola forma de búsqueda inversa y pasar menos variables sueltas entre fases.
    - Se comprueba: Misma salida que hoy en tests/test_recoger_equivalencia.py y menos segundos en la prueba de humo
@@ -461,6 +461,8 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: Un artista sin discos por salir no conserva su calendario
 123. **N9.553** — Contraste medido de verdad en cada envío y no guardado en un fichero del 13-dic; y presupuesto de rendimiento sin los topes retirados.
    - Se comprueba: Bajar a propósito el contraste de una pestaña la pone en rojo
+128. **N9.562** — Al terminar la web: reponer la actualización automática de datos (recogida semanal, reanudación y portadas del día), quitada el 19 y el 22-dic a petición del usuario. Antes, que una ejecución sin nada pendiente acabe sin probar ni publicar: la del 22-dic a las 12:06 probó una copia incompleta y dio rojo.
+   - Se comprueba: El usuario da la web por terminada; una ejecución sin nada pendiente acaba en verde sin validar ni publicar
 
 ## 10. Esperan una decisión tuya (4)
 
