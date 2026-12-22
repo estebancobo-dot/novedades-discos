@@ -1105,6 +1105,7 @@ requisitos:
   capa: datos
   comprobaciones:
   - resenas_discos_conocidos
+  - resenas_enlazan_a_su_disco
 - id: R46
   texto: 'Decisiones de géneros y subgéneros explicadas (de dónde sale cada familia y cada regla) en docs/fuentes-y-generos.md'
   origen: data/peticiones.yaml (Q070, Q027)

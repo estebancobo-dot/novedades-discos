@@ -20,7 +20,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | recoger | lee las fuentes, une repetidos, busca en MusicBrainz y Bandcamp | 8.763 |
 | enriquecer | Deezer, Wikidata, Discogs, TheAudioDB | 3.429 |
 | criticas | tabla de críticas de Wikipedia | 17 |
-| busqueda_inversa | busca reseñas de discos sin nota | 387 |
+| busqueda_inversa | busca cada disco en los titulares de las revistas | 120-300 (estimado; falta la primera carga) |
 | clasificar | subgéneros | 25 |
 | mapear | etiquetas nuevas con Wikidata | 393 |
 | clasificar_2 | repite con las etiquetas nuevas | 28 |

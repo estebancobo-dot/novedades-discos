@@ -147,10 +147,26 @@ def completar_resenas(d: dict, fuentes: dict[str, dict]) -> None:
                 r["nota"] = f"{notas.pop()}/{regla['sobre']}"
 
 
+_RX_URL = re.compile(r"https?://[^\s<>{}|\[\]]+")
+_RX_ALLMUSIC = re.compile(r"\{\{\s*AllMusic\b.*?\bid\s*=\s*(m[wn]\d+)", re.I)
+
+
+def url_limpia(url: str | None) -> str | None:
+    """La dirección que hay en lo que escribió el editor de Wikipedia: con la fecha pegada («…/=24 July 2026»), una plantilla de AllMusic o un comentario
+    sin dirección (None). Son 11 casos de 14.000 el 22-dic."""
+    if m := _RX_ALLMUSIC.search(url or ""):
+        return f"https://www.allmusic.com/album/{m[1].lower()}"
+    if not (m := _RX_URL.search(url or "")):
+        return None
+    return re.sub(r"=\d{1,2}$", "", m[0]) if m[0] != url else url
+
+
 def normalizar_resenas(d: dict, medios: dict | None = None) -> None:
     """Pone en cada reseña del disco `medio_id` y `nota_10` (idempotente; el resto de campos no se toca) y deja una por medio."""
     deduplicar_medios(d, medios)
     for r in d.get("resenas") or []:
+        if r.get("url"):
+            r["url"] = url_limpia(r["url"])
         r["medio_id"] = medio_id(r.get("nombre"), medios)
         r["nota_10"] = nota_10(r.get("nota"), medios)
 

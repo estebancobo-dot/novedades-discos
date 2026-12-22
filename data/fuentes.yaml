@@ -253,6 +253,7 @@ fuentes:
   urls: [https://klofmag.com/wp-json/wp/v2/posts]
   # 12-dic: REST de WordPress en lugar de feed/?paged=N (comprobado en vivo: JSON 200, robots.txt lo permite, `after=2025-01-01` filtra la ventana)
   wp_rest: {per_page: 100, max_paginas: 60, categorias_nombre: [Albums], despues: "2025-01-01"}      # F1-20 (categoría Albums: 5.692 entradas); F1-15: 1.658 entradas desde 2025 ≈ 17 peticiones
+  busqueda_inversa: {secciones: {aceptan: ['review', '^albums$']}}      # sus críticas van en la sección «Albums»
   excluir: '(?i)(interview|^KLOF No|premiere|\blive at\b|session|playlist|in conversation|reissue|re-?release|remaster|anniversary)'
   patrones:
     - '^(?P<artista>[^–:\n“"‘]+?)\s+–\s+(?P<titulo>[^–\n]+)$'
@@ -607,6 +608,7 @@ fuentes:
   # 30-nov: hasta el principio de la ventana (se para sola al llegar a lo anterior); antes 30 páginas
   # solo llegaban a unos meses atrás y faltaban reseñas de enero–junio (p. ej. Ella Langley – Dandelion)
   paginacion: {plantilla: "https://bluesrockreview.com/feed?paged={n}", desde: 2, hasta: 400}
+  excluir: '(?i)\b(gig|concert|live|show) review$'      # 22-dic: 8 críticas de conciertos («Portland Gig Review») habían entrado como discos
   patrones:
     - '^(?P<artista>[^:\n]{2,60}):\s*(?P<titulo>.+?)\s+Review$'
     - '^(?P<mencion>.+)\s+Review$'

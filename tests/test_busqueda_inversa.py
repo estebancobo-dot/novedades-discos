@@ -1,9 +1,7 @@
-"""Búsqueda inversa de reseñas (N0.30): solo vale un titular que nombra artista y disco enteros."""
+"""Reseñas por revista (N0.30): solo vale un titular que nombra artista y disco enteros."""
 import datetime as dt
 
-import pytest
-
-from scraper.busqueda_inversa import SinBuscador, _poner, buscar, coincide, elegir_discos, pendiente, vale
+from scraper.busqueda_inversa import _poner, coincide, es_resena
 
 
 def test_coincide_exige_artista_y_titulo_enteros():
@@ -13,14 +11,10 @@ def test_coincide_exige_artista_y_titulo_enteros():
     assert not coincide("Sharon Van Etten: Eight Ball", "Shinedown", "Eight")
 
 
-def test_elegir_solo_sin_resena_de_familia_y_ventana():
-    hoy = dt.date(2026, 12, 11)
-    d = [{"id": "a", "fecha": "2026-11-01", "familias": ["country"], "fuentes": [1, 2]},
-         {"id": "b", "fecha": "2026-11-01", "familias": ["country"], "resenas": [{"url": "x"}]},
-         {"id": "c", "fecha": "2026-11-01", "familias": ["metal"]},
-         {"id": "d", "fecha": "2025-01-01", "familias": ["country"]},
-         {"id": "e", "fecha": "2026-12-20", "familias": ["country"]}]
-    assert [x["id"] for x in elegir_discos(d, hoy, 150, 0, 10, {"country"})] == ["a"]
+def test_un_homonimo_tiene_que_nombrarse_dos_veces():
+    """22-dic, casos reales: «The Rose – ROSE» se llevaba la crítica de «Rose of Nevada», de otro artista."""
+    assert not coincide("Mark Jenkin – Rose of Nevada", "The Rose", "ROSE")
+    assert coincide("Jana Horn – Jana Horn", "Jana Horn", "Jana Horn") and coincide("Bleed: Bleed review", "Bleed", "Bleed")
 
 
 def test_poner_no_duplica():
@@ -31,115 +25,12 @@ def test_poner_no_duplica():
     assert d["resenas"][0]["via"] == "busqueda_inversa" and d["resenas"][0]["nota"] is None
 
 
-HOY = dt.date(2026, 12, 11)
-BLUES = {"id": "bb", "familia": "todas", "nombre": "Blues Blast", "web": "https://x"}
-COUNTRY = {"id": "klof", "familia": "country", "nombre": "KLOF", "web": "https://y"}
-
-
-def test_i1_familia_todas_vale_para_cualquier_disco():
-    d = {"id": "a", "fecha": "2026-11-01", "familias": ["blues"], "fuentes": [1]}
-    assert vale(BLUES, d) and not vale(COUNTRY, d)
-    assert [x["id"] for x in elegir_discos([d], HOY, 150, 0, 10, [BLUES, COUNTRY])] == ["a"]
-    assert elegir_discos([d], HOY, 150, 0, 10, [COUNTRY]) == []
-
-
-def test_i2_lo_ya_preguntado_no_ocupa_plaza():
-    discos = [{"id": str(i), "fecha": "2026-11-01", "familias": ["country"], "fuentes": [1] * (10 - i)} for i in range(6)]
-    cache = {}
-    primera = elegir_discos(discos, HOY, 150, 0, 3, [COUNTRY], cache)
-    assert [d["id"] for d in primera] == ["0", "1", "2"]
-    for d in primera:                                   # se preguntan y no se encuentra
-        cache[f"{d['id']}|klof"] = {"fecha": HOY.isoformat(), "url": None}
-    segunda = elegir_discos(discos, HOY, 150, 0, 3, [COUNTRY], cache)
-    assert [d["id"] for d in segunda] == ["3", "4", "5"]
-    # pasados 30 días vuelven a ser pendientes
-    assert [d["id"] for d in elegir_discos(discos, HOY + dt.timedelta(days=31), 150, 0, 3, [COUNTRY], cache)] == ["0", "1", "2"]
-
-
-def test_i2_lo_hallado_no_es_pendiente():
-    d = {"id": "a"}
-    assert not pendiente({"a|klof": {"fecha": "2026-01-01", "url": "https://x/1"}}, d, COUNTRY, HOY, 30)
-
-
-def test_i3_error_pasajero_se_reintenta_a_un_dia_y_no_a_treinta():
-    d = {"id": "a"}
-    err = {"a|klof": {"fecha": HOY.isoformat(), "url": None, "error": True}}
-    assert not pendiente(err, d, COUNTRY, HOY, 30)
-    assert pendiente(err, d, COUNTRY, HOY + dt.timedelta(days=1), 30)
-    no_hay = {"a|klof": {"fecha": HOY.isoformat(), "url": None}}
-    assert not pendiente(no_hay, d, COUNTRY, HOY + dt.timedelta(days=1), 30)
-
-
-def test_i3_web_sin_buscador_se_deja_90_dias():
-    cache = {"_sin_buscador|klof": {"fecha": HOY.isoformat()}}
-    assert not pendiente(cache, {"id": "a"}, COUNTRY, HOY + dt.timedelta(days=89), 30)
-    assert pendiente(cache, {"id": "a"}, COUNTRY, HOY + dt.timedelta(days=91), 30)
-
-
-class _R:
-    def __init__(self, estado, texto=""):
-        self.estado, self.texto = estado, texto
-
-
-class _Nav:
-    def __init__(self, r):
-        self.r = r
-
-    def get(self, url):
-        return self.r
-
-
-def test_i3_buscar_distingue_5xx_de_web_sin_buscador():
-    with pytest.raises(ConnectionError):
-        buscar(_Nav(_R(503)), "https://x", "a", "b")
-    with pytest.raises(SinBuscador):
-        buscar(_Nav(_R(404)), "https://x", "a", "b")
-    with pytest.raises(SinBuscador):
-        buscar(_Nav(_R(200, "<html>")), "https://x", "a", "b")
-    assert buscar(_Nav(_R(200, '[{"link": "https://x/1", "title": {"rendered": "A &amp; B"}, "date": "2026-01-02T00:00"}]')),
-                  "https://x", "a", "b") == [{"url": "https://x/1", "titular": "A & B", "fecha": "2026-01-02", "categorias": []}]
-
-
 def test_i5_titulo_corto_y_fecha_lejana_no_valen():
     assert coincide("Neon Macaw: Up", "Neon Macaw", "Up", titulo_min=1)
     assert not coincide("Neon Macaw: Up", "Neon Macaw", "Up", titulo_min=3)             # título de 2 letras
     assert coincide("Neon Macaw “Letters”", "Neon Macaw", "Letters", 3, "2026-05-01", "2026-05-20", 120)
     assert not coincide("Neon Macaw “Letters”", "Neon Macaw", "Letters", 3, "2026-05-01", "2019-03-02", 120)   # reseña de otro año
     assert coincide("Neon Macaw “Letters”", "Neon Macaw", "Letters", 3, "2026-05-01", None, 120)              # sin fecha de reseña: se acepta
-
-
-def test_i4_i6_una_revista_por_hilo_y_resumen_en_estado_fuentes(tmp_path, monkeypatch):
-    import json
-    from scraper import candidatos_io, busqueda_inversa as B
-    hoy = dt.date.today()
-    cfg = B.cargar_config()
-    cfg["rutas"] = dict(cfg["rutas"], candidatos=str(tmp_path / "c.json"), estado_fuentes=str(tmp_path / "e.json"),
-                    busqueda_inversa_resumen=str(tmp_path / "bi.json"))      # N9.305: antes escribía en data/busqueda_inversa.json real
-    cfg["busqueda_inversa"] = dict(cfg["busqueda_inversa"], fuentes=["r1", "r2"], cache=str(tmp_path / "cache.json"), guardar_cada=1,
-                                indice={"modo": "buscador"})      # N9.321: este caso prueba el modo antiguo (una pregunta por disco)
-    fuentes = [{"id": i, "nombre": i.upper(), "web": f"https://{i}.example", "familia": "blues"} for i in ("r1", "r2")]
-    disco = {"id": "d1", "artista": "Neon Macaw", "titulo": "Letters to Nora", "fecha": hoy.isoformat(), "familias": ["blues"], "fuentes": [{"id": "x"}]}
-    (tmp_path / "c.json").write_text(json.dumps([disco]), encoding="utf-8")
-    (tmp_path / "e.json").write_text('{"ventana": []}', encoding="utf-8")
-    monkeypatch.setattr(B, "cargar_config", lambda: cfg)
-    monkeypatch.setattr(B, "cargar_yaml", lambda r: {"fuentes": fuentes})
-    monkeypatch.setattr(B, "ruta", lambda r: r)
-    hilos = set()
-
-    def falso_buscar(nav, host, artista, titulo):
-        import threading
-        hilos.add(threading.get_ident())
-        if "r1" in host:
-            return [{"url": "https://r1.example/review/p", "titular": "Neon Macaw “Letters to Nora”", "fecha": hoy.isoformat()}]
-        return [{"url": "https://r2.example/p", "titular": "Otra cosa", "fecha": hoy.isoformat()}]
-    monkeypatch.setattr(B, "buscar", falso_buscar)
-    monkeypatch.setattr(B, "Navegador", lambda c, r: object())
-    assert B.main() == 0
-    res = json.loads((tmp_path / "e.json").read_text(encoding="utf-8"))["busqueda_inversa"]
-    assert res["consultas"] == 2 and res["resenas_nuevas"] == 1 and res["por_revista"]["r1"]["aciertos"] == 1 and res["por_revista"]["r2"]["aciertos"] == 0
-    assert json.loads((tmp_path / "e.json").read_text(encoding="utf-8"))["ventana"] == []             # lo demás del estado se conserva
-    assert candidatos_io.leer(str(tmp_path / "c.json"))[0]["resenas"][0]["fuente"] == "r1"
-    assert json.loads((tmp_path / "cache.json").read_text(encoding="utf-8"))["d1|r2"]["url"] is None
 
 
 def test_resumen_deja_rastro_propio_con_la_identidad_de_la_carga(tmp_path, monkeypatch):
@@ -175,21 +66,13 @@ def test_n9103_31_desactivada_deja_resumen(monkeypatch, tmp_path):
     monkeypatch.setattr(pipeline, "identidad_ejecucion", lambda *a, **k: {"id": "x", "rama": "r"})
     assert bi.main() == 0
     d = json.load(open(tmp_path / "bi.json", encoding="utf-8"))
-    assert d["ultima"]["consultas"] == 0 and "desactivada" in d["ultima"]["motivo"]
+    assert d["ultima"]["peticiones"] == 0 and "desactivada" in d["ultima"]["motivo"]
 
 
-def test_n9103_37_deficit_menos_de_tres_resenas_y_solo_resenas():
-    """N9.103-3.7: con min_resenas=3 entran los discos con 1-2 reseñas (los de menos primero); un medio que ya reseñó no se repite;
-    entrevistas y noticias no se aceptan como reseña."""
-    from scraper.busqueda_inversa import es_resena
-    d = [{"id": "a", "fecha": "2026-11-01", "familias": ["country"], "resenas": [{"url": "1"}, {"url": "2"}]},
-         {"id": "b", "fecha": "2026-11-01", "familias": ["country"], "resenas": [{"url": "1"}]},
-         {"id": "c", "fecha": "2026-11-01", "familias": ["country"], "resenas": [{"url": "1"}, {"url": "2"}, {"url": "3"}]},
-         {"id": "d", "fecha": "2026-11-01", "familias": ["country"]}]
-    assert [x["id"] for x in elegir_discos(d, HOY, 150, 0, 10, [COUNTRY], min_resenas=3)] == ["d", "b", "a"]
-    assert [x["id"] for x in elegir_discos(d, HOY, 150, 0, 10, [COUNTRY])] == ["d"]            # por defecto, el comportamiento antiguo
+def test_un_medio_una_resena_y_solo_resenas():
+    """N9.103-3.7: un medio que ya reseñó no se repite; entrevistas y noticias no se aceptan como reseña."""
     x = {"id": "a", "resenas": [{"nombre": "KLOF – reseñas", "url": "https://y/1"}]}
-    assert _poner(x, COUNTRY, "https://y/2", None) == 0                                          # mismo medio, otra URL: no se duplica
+    assert _poner(x, {"id": "klof", "nombre": "KLOF"}, "https://y/2", None) == 0
     nor = ["\\binterview\\b", "/(news|interviews?)/"]
     assert not es_resena("Neon Macaw interview about Letters to Nora", "https://y/a", nor)
     assert not es_resena("Neon Macaw – Letters to Nora", "https://y/news/a", nor)
@@ -208,7 +91,7 @@ def test_las_51_direcciones_revisadas_se_clasifican_bien():
     with open(f"{RAIZ}/data/revision_resenas.csv", encoding="utf-8", newline="") as f:
         filas = list(csv.DictReader(f))
     mal = [(r["url"], r["veredicto"]) for r in filas if (r["veredicto"] == "reseña") != es_resena(
-        r["titular"], r["url"], cfg["no_es_resena"], blancas[r["url"].split("/")[2].removeprefix("www.")], r["categorias"].split(), cfg["secciones"])]
+        r["titular"], r["url"], cfg["no_es_resena"], blancas.get(r["url"].split("/")[2].removeprefix("www."), cfg["es_resena_blanca"]), r["categorias"].split(), cfg["secciones"])]
     assert len(filas) == 51 and not mal, mal
     # y las que ya estaban guardadas ni se publican ni se vuelven a poner
     mala, buena = next(iter(no_son_resenas())), next(r["url"] for r in filas if r["veredicto"] == "reseña")
@@ -217,41 +100,45 @@ def test_las_51_direcciones_revisadas_se_clasifican_bien():
     assert [r["url"] for r in d["resenas"]] == [buena] and _poner({"resenas": []}, {"id": "x", "nombre": "X"}, mala, None) == 0
 
 
-def test_una_revista_que_nunca_acierta_se_deja_y_lo_repuesto_no_cuenta_como_nuevo(tmp_path, monkeypatch):
-    """N9.551: Blues Blast se llevaba un tercio de las preguntas de cada carga (339) sin una sola reseña hallada."""
+def test_carga_completa_con_una_revista_que_corta_y_otra_que_falla(tmp_path, monkeypatch):
+    """Una da titulares, otra pide verificación (se recuerda y no se vuelve a pedir) y otra falla por red. Lo hallado se conserva aunque la web cierre."""
     import json
-    from scraper import busqueda_inversa as B
-    hoy = dt.date.today()
+    from scraper import busqueda_inversa as B, candidatos_io
+    hoy = dt.date.today().isoformat()
     cfg = B.cargar_config()
     cfg["rutas"] = dict(cfg["rutas"], candidatos=str(tmp_path / "c.json"), estado_fuentes=str(tmp_path / "e.json"), busqueda_inversa_resumen=str(tmp_path / "bi.json"))
-    cfg["busqueda_inversa"] = dict(cfg["busqueda_inversa"], fuentes=["nada", "algo"], cache=str(tmp_path / "cache.json"), sin_aciertos_tope=3, sin_aciertos_dias=90)
-    fuentes = [{"id": i, "nombre": i.upper(), "web": f"https://{i}.example", "familia": "blues"} for i in ("nada", "algo")]
-    discos = [{"id": f"d{n}", "artista": f"Artista {n}", "titulo": f"Disco Largo {n}", "fecha": hoy.isoformat(), "familias": ["blues"], "fuentes": [{"id": "x"}]}
-              for n in range(6)]
+    cfg["busqueda_inversa"] = dict(cfg["busqueda_inversa"], fuentes=["r1", "apagada"], cache=str(tmp_path / "cache.json"), carpeta=str(tmp_path / "ind"),
+                                solo_titulares=[{"id": "corta", "nombre": "Corta", "web": "https://corta.example"}, {"id": "falla", "nombre": "Falla", "web": "https://falla.example"}])
+    fuentes = [{"id": "r1", "nombre": "R1", "web": "https://r1.example/criticas", "busqueda_inversa": {"secciones": {"aceptan": ["^albums$"]}}},
+               {"id": "apagada", "nombre": "A", "web": "https://a.example", "activa": False}]
+    discos = [{"id": f"d{n}", "artista": f"Neon Macaw {n}", "titulo": f"Letters to Nora {n}", "fecha": hoy, "familias": ["metal"], "fuentes": [{"id": "x"}]} for n in range(3)]
     (tmp_path / "c.json").write_text(json.dumps(discos), encoding="utf-8")
+    (tmp_path / "e.json").write_text('{"ventana": []}', encoding="utf-8")
+    (tmp_path / "cache.json").write_text(json.dumps({"d1|corta": {"url": "https://corta.example/d1", "fecha_resena": hoy}, "d2|r1": {"url": None, "fecha": hoy},
+                                                     "d2|r1x": {"url": None, "error": True}}), encoding="utf-8")
+    pedidas = []
+
+    class Nav:
+        def get(self, url):
+            pedidas.append(url)
+            if "corta" in url:
+                raise B.Bloqueado("corta.example: página de verificación")
+            if "falla" in url:
+                raise ConnectionError("sin red")
+            posts = [] if "page=2" in url or len([u for u in pedidas if "r1" in u]) > 1 else [
+                {"link": "https://r1.example/p", "date": hoy + "T10:00:00", "title": {"rendered": "Neon Macaw 0 &#8211; Letters to Nora 0"}, "class_list": ["category-albums"]}]
+            return type("R", (), {"estado": 200, "texto": json.dumps(posts)})()
+
     monkeypatch.setattr(B, "cargar_config", lambda: cfg)
     monkeypatch.setattr(B, "cargar_yaml", lambda r: {"fuentes": fuentes})
     monkeypatch.setattr(B, "ruta", lambda r: r)
-    monkeypatch.setattr(B, "Navegador", lambda c, r: object())
-    pedidas = []
-
-    def falso_buscar(nav, host, artista, titulo):
-        pedidas.append(host)
-        return [{"url": f"{host}/review/{titulo[-1]}", "titular": f"{artista} “{titulo}”", "fecha": hoy.isoformat()}] if "algo" in host and titulo.endswith("5") else []
-    monkeypatch.setattr(B, "buscar", falso_buscar)
-    leer = lambda: json.loads((tmp_path / "bi.json").read_text(encoding="utf-8"))["ultima"]
-    B.main()
-    assert pedidas.count("https://nada.example") == 3 and pedidas.count("https://algo.example") == 3      # las 3 primeras de cada una fallan
-    pedidas.clear()
-    B.main()
-    assert "https://nada.example" not in pedidas
-    # lo hallado en otra carga se repone sin preguntar y sin contarlo como nuevo
-    (tmp_path / "c.json").write_text(json.dumps(discos), encoding="utf-8")
-    (tmp_path / "cache.json").write_text(json.dumps({"d5|algo": {"fecha": hoy.isoformat(), "url": "https://algo.example/review/5", "fecha_resena": hoy.isoformat()},
-                                                     **{f"d{n}|nada": {"fecha": hoy.isoformat(), "url": None} for n in range(6)}}), encoding="utf-8")
-    B.main()
-    assert leer()["resenas_repuestas"] == 1 and leer()["resenas_nuevas"] == 0 and leer()["por_revista"]["nada"]["consultas"] == 0
-    # pasado el plazo se le vuelve a preguntar
-    vieja = (hoy - dt.timedelta(days=91)).isoformat()
-    cache = {**{f"d{n}|nada": {"fecha": vieja, "url": None} for n in range(6)}, "_sin_aciertos|nada": {"fecha": vieja}}
-    assert not B.no_acierta_nunca(cache, fuentes[0], hoy, 3, 90) and B.pendiente(cache, discos[0], fuentes[0], hoy, 30)
+    monkeypatch.setattr(B, "Navegador", lambda c, r: Nav())
+    for vez in (1, 2):
+        (tmp_path / "c.json").write_text(json.dumps(discos), encoding="utf-8")       # recoger rehace los candidatos en cada carga
+        assert B.main() == 0
+        c = {d["id"]: [r["url"] for r in d.get("resenas") or []] for d in candidatos_io.leer(str(tmp_path / "c.json"))}
+        assert c == {"d0": ["https://r1.example/p"], "d1": ["https://corta.example/d1"], "d2": []}
+        e = json.loads((tmp_path / "e.json").read_text(encoding="utf-8"))
+        assert e["ventana"] == [] and e["busqueda_inversa"]["errores"] == 1 and (vez > 1 or e["busqueda_inversa"]["resenas_nuevas"] == 2)
+    assert sum("corta" in u for u in pedidas) == 1 and sum("falla" in u for u in pedidas) == 2 and not any("//a.example" in u for u in pedidas)
+    assert set(json.loads((tmp_path / "cache.json").read_text(encoding="utf-8"))) == {"_vetada|corta", "d0|r1", "d1|corta"}
