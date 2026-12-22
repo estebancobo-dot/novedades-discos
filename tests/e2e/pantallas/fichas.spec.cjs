@@ -17,6 +17,20 @@ test('ficha: portada a todo el ancho y fotos en los otros discos', async ({ page
   expect.soft(await sinDesborde(page), 'nada se sale a lo ancho').toBeLessThanOrEqual(0);
 });
 
+test('una foto que Deezer ha retirado no tapa la portada de la ficha', async ({ page, datos }) => {
+  // N9.577: Deezer no da error: redirige a un dibujo genérico. Se simula la dirección final, que es lo que mira la web
+  await page.addInitScript(() => { const pedir = window.fetch; window.fetch = (u, o) => o?.method === 'HEAD' && String(u).includes('dzcdn.net/')
+    ? Promise.resolve({ url: window.RETIRADA ? 'https://cdn-images.dzcdn.net/images/cover/d41d8cd98f00b204e9800998ecf8427e/1000x1000-000000-80-0-0.webp' : String(u) }) : pedir(u, o); });
+  await preparar(page); await abrir(page, 'mejor', datos);
+  const foto = page.locator('#ficha .f-portada img');
+  for (const retirada of [false, true]) {
+    await page.evaluate(r => { window.RETIRADA = r; }, retirada);
+    await page.evaluate(() => { const d = document.createElement('div'); d.className = 'f-portada'; d.innerHTML = portadaHTML({ id: 'x', portada: 'img/p/x.webp', portada_grande: 'https://cdn-images.dzcdn.net/images/cover/0a/1000x1000-000000-80-0-0.jpg' }, true); const f = document.querySelector('#ficha'); f.replaceChildren(d); });
+    await expect(foto).toHaveCount(retirada ? 1 : 2);
+    if (!retirada) await expect(foto.last()).toHaveClass(/lista/);
+  }
+});
+
 test('listas del año: cada disco con su hueco para la foto', async ({ page, datos }) => {
   await preparar(page); await abrir(page, 'mejor', datos);
   await page.locator('#verListas').click(); await page.locator('.lista-anual summary').first().click();

@@ -304,7 +304,12 @@ function portadaMediana(url) {
   return (c.find(x => x[1] >= 350) || c[c.length - 1])[0];
 }
 // la portada grande de la ficha entra cuando está descodificada (sin pintarse por franjas)
-function portadaLista(img) { img.decode().then(() => img.classList.add("lista"), () => img.classList.add("lista")); }
+// N9.577: si Deezer ha retirado una foto, no da error: redirige a su dibujo genérico (el md5 de «nada»), que taparía nuestra portada buena
+const VACIA_DZ = "/d41d8cd98f00b204e9800998ecf8427e/";
+function portadaLista(img) {
+  const esFoto = img.src.includes("dzcdn.net/") ? fetch(img.src, { method: "HEAD" }).then(r => !r.url.includes(VACIA_DZ), () => true) : true;
+  Promise.all([esFoto, img.decode().catch(() => {})]).then(([si]) => si ? img.classList.add("lista") : img.remove());
+}
 window.portadaLista = portadaLista;
 // N9.102-4.2 (W2): solo se piden portadas de una lista cerrada de hosts (data/presupuesto_rendimiento.yaml → imagen_hosts; scraper/web.py la escribe en el índice como
 // `hosts_imagen`) o copias propias (img/…). Una portada de revista sin copia (americana-uk.com llegó a pesar 836 KB) no se pide: el disco sale con el marcador neutro.
