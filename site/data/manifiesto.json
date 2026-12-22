@@ -3,15 +3,15 @@
  "esquema": 1,
  "tipos": {
   "anio": {
-   "bytes": 6163806,
+   "bytes": 6188773,
    "ficheros": 3,
-   "mayor": 3119099,
+   "mayor": 3127016,
    "presupuesto": 4000000
   },
   "artistas": {
-   "bytes": 25703826,
+   "bytes": 44331691,
    "ficheros": 14164,
-   "mayor": 686003,
+   "mayor": 686012,
    "presupuesto": 1000000
   },
   "base": {
@@ -21,9 +21,9 @@
    "presupuesto": 100000
   },
   "buscar": {
-   "bytes": 36730887,
+   "bytes": 36873030,
    "ficheros": 4274,
-   "mayor": 354102,
+   "mayor": 355463,
    "presupuesto": 600000
   },
   "cal": {
@@ -33,26 +33,26 @@
    "presupuesto": 400000
   },
   "discos": {
-   "bytes": 6190551,
+   "bytes": 6215518,
    "ficheros": 1,
-   "mayor": 6190551
+   "mayor": 6215518
   },
   "fichas": {
-   "bytes": 29070887,
+   "bytes": 29095852,
    "ficheros": 869,
-   "mayor": 81500,
+   "mayor": 81443,
    "presupuesto": 400000
   },
   "inicio": {
-   "bytes": 544116,
+   "bytes": 546070,
    "ficheros": 1,
-   "mayor": 544116,
+   "mayor": 546070,
    "presupuesto": 1500000
   },
   "inicio_resto": {
-   "bytes": 1060627,
+   "bytes": 1065160,
    "ficheros": 1,
-   "mayor": 1060627,
+   "mayor": 1065160,
    "presupuesto": 3000000
   },
   "listas": {
@@ -68,27 +68,27 @@
    "presupuesto": 400000
   },
   "paginas_artista": {
-   "bytes": 19025004,
+   "bytes": 19143118,
    "ficheros": 14163,
    "mayor": 8049,
    "presupuesto": 400000
   },
   "paginas_disco": {
-   "bytes": 24616570,
+   "bytes": 24617774,
    "ficheros": 18362,
    "mayor": 3773,
    "presupuesto": 60000
   },
   "rss": {
-   "bytes": 1946848,
+   "bytes": 1944985,
    "ficheros": 40,
-   "mayor": 52681,
+   "mayor": 52588,
    "presupuesto": 120000
   },
   "top": {
-   "bytes": 1379459,
+   "bytes": 1380413,
    "ficheros": 30,
-   "mayor": 116105,
+   "mayor": 116177,
    "presupuesto": 200000
   }
  }
