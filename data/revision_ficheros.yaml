@@ -69,12 +69,12 @@ bloques:
     scraper/theaudiodb_artistas.py: {leido: null}
     scraper/wikidata_artistas.py: {leido: null}
   "7. Portadas":
-    scraper/portadas.py: {leido: null}
-    scraper/portadas_diarias.py: {leido: null}
-    scraper/web/portadas.py: {leido: null}
-    scraper/web/previa.py: {leido: null}
-    site/js/02-portadas.js: {leido: 2026-12-22, veredicto: null, alternativa: null, tareas: [N9.486]}
-    site/sw.js: {leido: 2026-12-22, veredicto: null, alternativa: null, tareas: [N9.486]}
+    scraper/portadas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Pillow ya hace la imagen (se queda). wsrv.nl (sin límites publicados) y Cloudflare Images (tope 5.000 al mes, pide cuenta): descartados. Lo propio que sobra: tres sistemas de copia (caa, ext y propia) para lo mismo", tareas: [N9.486, N9.502, N9.503]}
+    scraper/portadas_diarias.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Solo decide si hace falta lanzar la copia diaria; no hay producto que sustituya 40 líneas", tareas: [N9.481]}
+    scraper/web/portadas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Sin alternativa ya hecha: traduce direcciones a nuestras copias. Con un solo sistema de copia sobran las ramas de caa y ext y la dirección abreviada", tareas: [N9.503]}
+    scraper/web/previa.py: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Repite en Python la tarjeta y el orden que ya hace la web; un generador de páginas (Astro, Eleventy) los hace con una sola plantilla", tareas: [N9.504]}
+    site/js/02-portadas.js: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Carga perezosa propia: el navegador trae loading=lazy. Comparar y mezclar pantallas a mano (fusionar, ampliar, piscina de imágenes): idiomorph o morphdom, gratuitos, hacen eso. Medir antes de cambiar", tareas: [N9.504]}
+    site/sw.js: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Workbox trae hechas las tres estrategias que usa (caché primero, guardado y actualizar, tope de antigüedad); son 71 líneas y funcionan: solo se cambia si se toca", tareas: [N9.504]}
   "8. Almacén y cachés":
     data/campos.yaml: {leido: null}
     data/contratos.yaml: {leido: null}
@@ -120,6 +120,7 @@ bloques:
     data/peticiones.yaml: {leido: null}
     data/presupuesto_rendimiento.yaml: {leido: null}
     data/requisitos.yaml: {leido: null}
+    data/revision_ficheros.yaml: {leido: null}
     data/tareas.yaml: {leido: null}
     data/tareas_sin_prueba.yaml: {leido: null}
     data/verificacion.yaml: {leido: null}

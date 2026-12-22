@@ -164,14 +164,21 @@ def copiar_ext(discos, cfg, hoy) -> int:
     ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"
     bajadas = 0
     parados: set[str] = set()                                 # sitios que han bloqueado: no se les pide más en esta ejecución
+    robots = Robots(ua, bool(pc.get("propias_respetar_robots", True)))      # N9.502: las revistas también (solo lo miraban las copias propias)
     for u in cola:
         host = urllib.parse.urlparse(u).netloc
         if host in parados:
             continue
         n = nombre_ext(u)
+        if not robots.permitido(u):
+            continue
         try:
             r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": ua}), timeout=30)
-            datos = reducir(r.read(8_000_000))
+            datos = r.read(8_000_000)
+            try:
+                datos = reducir(datos)
+            except Exception as e:                            # N9.502: el error de Pillow es un OSError: se tomaba por fallo de red y se repetía en cada ejecución
+                raise Corrupta(str(e)) from e
             guardar_atomico(ruta(f"{CARPETA_EXT}/{n}.jpg"), datos)
             bajadas += 1
             if bajadas % 50 == 0:
@@ -521,6 +528,7 @@ def copiar_variantes(discos, cfg, hoy, reloj=time.monotonic) -> int:
         cola = [(f, n) for f, n in cola if n in bases                        # solo las que ya tienen copia base
                 and not host_en(urllib.parse.urlparse(f).netloc, sin_hosts)]   # N9.308: nada de grandes de Deezer (la ficha ya se las pide)
         parados: set[str] = set()
+        robots = Robots(ua, bool(pc.get("propias_respetar_robots", True)))      # N9.502
         for lado in grandes:
             for f, n in cola:
                 if not tope_ok():
@@ -534,12 +542,18 @@ def copiar_variantes(discos, cfg, hoy, reloj=time.monotonic) -> int:
                 host = urllib.parse.urlparse(f).netloc
                 if host in parados:
                     continue
+                if not robots.permitido(url_de_descarga_grande(f, lado)):
+                    continue
                 try:
                     r = urllib.request.urlopen(urllib.request.Request(url_de_descarga_grande(f, lado), headers={"User-Agent": ua}), timeout=30)
                     datos = r.read(10_000_000)
                     from io import BytesIO
                     from PIL import Image
-                    if max(Image.open(BytesIO(datos)).size) < lado * 0.6:
+                    try:
+                        mayor = max(Image.open(BytesIO(datos)).size)
+                    except Exception as e:                   # N9.502: imagen ilegible, no fallo de red
+                        raise Corrupta(str(e)) from e
+                    if mayor < lado * 0.6:
                         sin[clave] = hoy.isoformat()                         # la fuente no da ese tamaño: no se amplía
                     else:
                         guardar_atomico(os.path.join(carpeta, f"{clave}.webp"), a_webp(datos, lado, topes.get(lado, 100_000)))
