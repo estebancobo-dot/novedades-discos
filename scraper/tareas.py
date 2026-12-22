@@ -82,7 +82,7 @@ def siguiente():
     t, _ = cargar()
     ok, _ab = listas(t)
     for x in ok[:3]:
-        print(f"{x['id']} [{x['estado']}] {x['que']}")
+        print(f"{x['id']} [{x['estado']}] {'(bloque ' + x['bloque'] + ') ' if x.get('bloque') else ''}{x['que']}")
         for i, s in enumerate(x.get("pasos", []), 1): print(f"   {i}. {s}")
     if not ok: print("Nada listo: todo lo abierto espera algo (mira «Bloqueo» en docs/tareas.md).")
 
@@ -91,6 +91,12 @@ def escribir():
     t, pasos = cargar()
     L = ["# Tareas detalladas", "", "Escrito solo por `python -m scraper.tareas` desde `data/tareas.yaml`. Una tarea está hecha cuando **su comprobación pasa**.", "",
          f"**{len(t)} tareas** · pendientes {sum(x['estado']=='pendiente' for x in t)} · en curso {sum(x['estado']=='en_curso' for x in t)} · hechas {sum(x['estado']=='hecha' for x in t)}", ""]
+    # N9.487: lo que se hace ahora, en bloques y en orden; lo demás espera detrás
+    ab, bloques = sorted((x for x in t if x['estado'] != 'hecha'), key=lambda x: x['orden']), {}
+    for x in ab:
+        if x.get("bloque"): bloques.setdefault(x["bloque"], []).append(x)
+    L += [f"## Ahora: {sum(map(len, bloques.values()))} tareas en {len(bloques)} bloques", "", f"Se hacen en este orden. Las otras {len(ab) - sum(map(len, bloques.values()))} abiertas esperan detrás.", ""]
+    for b, xs in bloques.items(): L += [f"**{b}**", ""] + [f"- {x['id']} ({x['estado']}): {x['que']}" for x in xs] + [""]
     L += ["", "## Orden de trabajo (lo que falta, en el orden en que se hace)", "", "| Nº | Tarea | Qué | Estado | Depende de | Listo | Bloqueo / espera | Para cerrar |", "|---|---|---|---|---|---|---|---|"]
     L += [f"| {x['orden']} | {x['id']} | {x['que']} | {x['estado']} | {', '.join(x.get('depende', [])) or '—'} | {'**sí**' if x in listas(t)[0] else 'no'} | {x.get('bloqueo', '')} | {'**sí**' if x.get('cierre') else 'después'} |" for x in sorted((y for y in t if y['estado'] != 'hecha'), key=lambda y: y['orden'])]
     L += ["", "## Pasos de bajo nivel de lo abierto", ""]

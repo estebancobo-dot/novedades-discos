@@ -50,6 +50,7 @@ def abrir_mb(path: str, ruta_json: str | None):
             with open(ruta_json, encoding="utf-8") as f:
                 n = a.cache_poner_muchos(NS_MB, json.load(f), ignorar_existentes=True)
         a.meta("migrado_musicbrainz", f"{dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')} · {n} entradas")
+    a.comprimir_cache()
     return a
 
 

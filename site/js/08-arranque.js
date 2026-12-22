@@ -18,18 +18,23 @@ function eventos() {
     const mc = e.target.closest(".menos-conocidos");
     if (mc) { const r = mc.nextElementSibling; const tp = r.querySelector(":scope > template"); if (tp) { r.innerHTML = tp.innerHTML; } r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
     const v = e.target.closest(".ver-todo");
-    if (v) { e.preventDefault(); Object.assign(estado, JSON.parse(v.dataset.ver), { tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    if (v) { e.preventDefault(); nuevoPaso(); Object.assign(estado, JSON.parse(v.dataset.ver), { tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
     const ir = e.target.closest("[data-ir-artista]"); if (ir) { irArtista(ir.dataset.irArtista); return; }
+    const ol = e.target.closest("[data-olvidar]"); if (ol) { delete MI_LISTA[ol.dataset.olvidar]; local.set("milista", MI_LISTA); MIS_ARTISTAS = null; actualizar(); return; }
     const x = e.target.closest(".tarjeta, .abre-ficha"); if (x) abrirFicha(x.dataset.id);
   });
   $("#q").value = estado.q;
   $("#q").addEventListener("input", e => {
     const v = e.target.value;
-    cargarCompleto().then(() => { if ($("#q").value === v) sugerir(v); });
-    clearTimeout(TEMP_Q);
+    clearTimeout(TEMP_Q); ESCRIBIENDO = true;
+    if (v.trim() && v.trim().length < 2) { cerrarSugerencias(); return; }          // con una letra no se busca todavía
+    const corta = !COMPLETO && /^[\x20-\x7e]*$/.test(v) && (!claveBuscar(v) || largoBuscado(v) < (DATOS.buscar?.letras || 0));      // «the w», «wi»: aún se está escribiendo; no se baja todo por eso
+    (corta && !claveBuscar(v) ? Promise.resolve() : cargarBuscar(v)).then(() => { if ($("#q").value === v) sugerir(v); });
     TEMP_Q = setTimeout(() => {           // escribir una búsqueda sale de la página del artista (antes la ignoraba)
-      if (estado.artista) { estado.artista = ""; estado.desde = ""; }
-      estado.q = e.target.value.trim(); estado.tandas = 1; actualizar(); }, COMPLETO ? ESPERA_BUSQUEDA_MS : 200);      // N9.102-4.1: con el índice entero ya cargado la búsqueda tarda ~40 ms: se espera menos (medido: 216 → ~140 ms hasta el resultado)
+      // N9.484: y también de Géneros, Lo mejor y Próximos, que no enseñaban lo buscado («Nada para wilco» en Lo mejor 2026)
+      const q = e.target.value.trim(); ESCRIBIENDO = false;
+      if (q && (estado.artista || estado.generos || ["mejor", "calendario"].includes(estado.orden))) { nuevoPaso(); Object.assign(estado, { artista: "", generos: false, orden: "fecha" }, fechasRecientes()); }
+      estado.q = q; estado.tandas = 1; actualizar(); }, corta && v.trim() ? 900 : COMPLETO || claveBuscar(v) ? ESPERA_BUSQUEDA_MS : 200);      // N9.102-4.1: con el índice entero ya cargado la búsqueda tarda ~40 ms: se espera menos (medido: 216 → ~140 ms hasta el resultado)
   });
   $("#q").addEventListener("keydown", e => {
     const ul = $("#sugerencias"), ops = [...ul.querySelectorAll("[role=option]")];
@@ -57,7 +62,8 @@ function eventos() {
   const abrir = () => { panel.hidden = false; document.documentElement.classList.add("con-panel");
     detras().forEach(n => n.inert = true);
     $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel();
-    if (INICIO_PENDIENTE) cargarInicio().then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.95: las cuentas del panel necesitan el inicio
+    if (estado.orden === "mejor" && !anioCargado(String(estado.anio))) cargarAnios([String(estado.anio)]).then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.482: el ranking solo trae sus 100
+    if (INICIO_PENDIENTE || RESTO_PENDIENTE) cargarInicio().then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.95: las cuentas del panel necesitan el inicio
     $("#cerrarFiltros").focus({ preventScroll: true });
   };
   const cerrar = () => { const abierto = !panel.hidden; panel.hidden = true; document.documentElement.classList.remove("con-panel");
@@ -96,11 +102,8 @@ function eventos() {
   $("#fDesde").onchange = e => { estado.desde = e.target.value; actualizar(); };
   $("#fHasta").onchange = e => { estado.hasta = e.target.value; actualizar(); };
   $("#fSello").onchange = e => { estado.sello = e.target.value.trim(); actualizar(); };
-  $("#limpiar").onclick = () => { estado.subs.clear(); estado.sello = ""; estado.hasta = ""; estado.desde = restarMeses(HOY, 5);
-    estado.notaMin = 0; estado.conResenas = false; estado.misArtistas = false; estado.pais = ""; estado.medio = "";
-    estado.orden = "fecha"; estado.destacados = false; estado.tandas = 1;
-    // «Limpiar» deja la página como al entrar: también la búsqueda, el género de arriba y el artista (antes seguían puestos)
-    estado.q = ""; $("#q").value = ""; estado.familia = "todas"; estado.artista = ""; actualizar(); };
+  // «Limpiar» deja la página como al entrar: también la búsqueda, el género de arriba y el artista (antes seguían puestos)
+  $("#limpiar").onclick = () => { clearTimeout(TEMP_Q); ESCRIBIENDO = false; Object.assign(estado, sinFiltros(), fechasRecientes(), { orden: "fecha" }); actualizar(); };
   // U3: nota mínima y solo con reseñas
   $("#notaMin").onclick = e => { const b = e.target.closest("button[data-nmin]"); if (!b) return;
     estado.notaMin = +b.dataset.nmin || 0; estado.tandas = 1; actualizar(); };
@@ -116,8 +119,7 @@ function eventos() {
     const [tipo, valor] = b.dataset.quitar.split(":");
     if (tipo === "sub") estado.subs.delete(valor);
     else if (tipo === "fechas") { estado.desde = restarMeses(HOY, 5); estado.hasta = ""; }
-    else if (tipo === "todo") Object.assign(estado, { familia: "todas", subs: new Set(), sello: "", q: "", destacados: false,
-      notaMin: 0, conResenas: false, misArtistas: false, pais: "", medio: "", desde: restarMeses(HOY, 5), hasta: "" });
+    else if (tipo === "todo") clearTimeout(TEMP_Q), ESCRIBIENDO = false, Object.assign(estado, sinFiltros(), fechasRecientes());
     else if (tipo === "q") { estado.q = ""; $("#q").value = ""; }
     else if (tipo === "artista") { estado.artista = ""; estado.desde = restarMeses(HOY, 5); }
     else if (tipo === "familia") estado.familia = "todas";
@@ -130,7 +132,7 @@ function eventos() {
   $("#contenido").addEventListener("click", e => {          // X28: desplegar las listas de fin de año
     const b = e.target.closest("#verListas"); if (b) mostrarListasAnuales(b.dataset.anio);
     const tp = e.target.closest("[data-anio-listas]"); if (tp) mostrarListasAnuales(tp.dataset.anioListas);
-    const q = e.target.closest("[data-buscar]"); if (q) { estado.q = q.dataset.buscar; $("#q").value = estado.q; estado.orden = "fecha"; estado.desde = ""; estado.hasta = ""; estado.tandas = 1; actualizar(); }
+    const q = e.target.closest("[data-buscar]"); if (q) { nuevoPaso(); Object.assign(estado, sinFiltros(), { q: q.dataset.buscar, orden: "fecha", desde: "", hasta: "" }); actualizar(); window.scrollTo({ top: 0 }); }
   });
   $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { estado.anio = e.target.value; actualizar(); } });
   $("#contenido").addEventListener("click", e => {       // N9.4: salida del estado vacío
@@ -173,8 +175,7 @@ function eventos() {
   // X10: el logo vuelve al inicio (Novedades, sin filtros)
   $("#irInicio").onclick = e => {
     e.preventDefault();
-    Object.assign(estado, { familia: "todas", subs: new Set(), sello: "", destacados: false, notaMin: 0, conResenas: false,
-      misArtistas: false, pais: "", desde: restarMeses(HOY, 5), hasta: "", orden: "fecha" });
+    Object.assign(estado, sinFiltros(), fechasRecientes(), { orden: "fecha" });
     irSeccion("novedades");
   };
   // X12: leyenda de las marcas
@@ -236,13 +237,8 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
 
     eventos(); actualizar();
     if (typeof iniciarNovedadesArtistas === "function") iniciarNovedadesArtistas();      // N9.118 / N9.106-C11 (09-novedades-artistas.js)
-    // el completo se pide en cuanto se usa la página (bajar, tocar, teclado); quien solo mira la portada no lo descarga
-    // N9.75: solo bajar (scroll) lo adelanta; tocar un disco (abrir su ficha) o escribir no bajan el año entero: la ficha lleva lo suyo en data/d/<id>.json
-    const USO = ["scroll"];
-    // N9.75: con conexión lenta o ahorro de datos no se baja el año (722 KB) por tocar la pantalla: se pide cuando lo necesita lo que se hace
-    const rapida = conexionRapida();
-    const alUsar = () => { for (const ev of USO) removeEventListener(ev, alUsar, true); if (rapida && !estado.artista) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(() => { if (!FICHA_ABIERTA) cargarRecientes(); }, { timeout: 8000 }), 1500); };      // N9.95: en un hueco, no en pleno gesto
-    for (const ev of USO) addEventListener(ev, alUsar, { capture: true, passive: true });
+    // N9.482: el año entero (722 KB) ya no se baja «por si acaso» al bajar por la lista: competía con las portadas justo al hacer scroll, y en iPhone siempre
+    // (Safari no dice la velocidad de la conexión). Se pide solo cuando hace falta (aniosNecesarios).
     if (RESTO_PENDIENTE && !INICIO_PENDIENTE && conexionRapida()) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(cargarResto, { timeout: 3000 }), 800);      // N9.102-4.9: la portada ya está pintada; el resto de la ventana, a mano sin que nadie espere
     if (INICIO_PENDIENTE && conexionRapida()) setTimeout(() => { if (INICIO_PENDIENTE) cargarInicio(); }, 10000);      // N9.95: el inicio, ya a mano por si se sale del artista
     const m = location.hash.match(/disco=([^&]+)/);

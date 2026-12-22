@@ -10,9 +10,11 @@ from ..clasificar import Taxonomia
 from ..config import cargar_config
 from ..clasificar import cargar_mapeo
 from ..config import cargar_yaml
+from ..consolidar import publicables
 from ..portadas import ventana_desde
 from . import comun
 from .artistas import _paginas_artista
+from .buscar import ficheros_buscar
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo, trozo_ficha
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
 from .fama import compartir_fama_artista, cortes_fama, fama, interes, senales_fama
@@ -36,6 +38,21 @@ def _hay_variantes(indice) -> bool:
     hay = sum(os.path.exists(comun.ruta("site/" + ruta_variante(u, LADO_PEQUENO))) for u in propias)
     return hay >= 0.95 * len(propias)
 
+def ficheros_top(base: str, indice: list[dict], familias, anios: list[str], maximo: int) -> int:
+    """N9.482: «Lo mejor» de un año enseña `maximo` discos; `data/top/<año>-<familia>.json` lleva solo esos, ya ordenados (mismo orden que pintarRanking), para
+    no bajar el año entero (722 KB). Con otros filtros, por mes o por semana la web sigue pidiendo el año. Devuelve cuántos escribió."""
+    carpeta = _carpeta_nueva(base, "data/top")
+    n = 0
+    for anio in anios:
+        del_anio = sorted((x for x in indice if x["fecha"].startswith(anio)), key=lambda x: (x.get("puntos") or 0, x["fecha"]), reverse=True)
+        for fam in ["todas", *familias]:
+            elegidos = [x for x in del_anio if fam == "todas" or fam in x["familias"]][:maximo]
+            with open(os.path.join(carpeta, f"{anio}-{fam}.json"), "w", encoding="utf-8") as f:
+                json.dump(elegidos, f, ensure_ascii=False, separators=(",", ":"))
+            n += 1
+    return n
+
+
 def main():
     if "--previa" in sys.argv:
         return regenerar_previa()
@@ -46,6 +63,9 @@ def main():
     tax = cargar_yaml(config["rutas"]["taxonomia"])
     with open(comun.ruta(config["rutas"]["discos"]), encoding="utf-8") as f:
         discos = json.load(f)
+    discos, fuera = publicables(discos, config)       # N9.478: una regla nueva vale ya, sin esperar a que otra carga reclasifique
+    if fuera:
+        print(f"Web: {len(fuera)} se quedan fuera (no son discos o repiten identificador): " + " · ".join(f"{d['artista']} – {d['titulo']}" for d in fuera[:12]))
     estado_p = comun.ruta(config["rutas"]["estado_fuentes"])
     actualizado = dt.date.today().isoformat()
     if os.path.exists(estado_p):
@@ -193,6 +213,8 @@ def main():
     for mes, dets in fichas.items():
         with open(os.path.join(dir_fichas, f"{mes}.json"), "w", encoding="utf-8") as f:
             json.dump(dets, f, ensure_ascii=False, separators=(",", ":"))
+    buscador = ficheros_buscar(base, indice, cfg_web.get("buscar"))
+    ficheros_top(base, indice, familias, [a for a, i in mejores.items() if i["tipo"] == "discos"], int((cfg_web.get("ranking_max") or {}).get("anio") or 100))
     # "Lo mejor" de años solo con listas de fin de año: en su propio archivo, que la web pide al abrirlo (U6)
     dir_mejores = os.path.join(base, "data/mejores")
     os.makedirs(dir_mejores, exist_ok=True)
@@ -217,7 +239,7 @@ def main():
                    "imprescindible": cfg_web.get("imprescindible") or {"nota": 8.0, "resenas": 3},
                    "under_radar": cfg_web.get("under_radar") or {"resenas": 2, "fama_max": 31, "max": 8},
                    **({"medios": medios} if medios else {}),
-                   "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20}, "puesto_en_detalle": True,
+                   "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20}, "puesto_en_detalle": True, "top_por_anio": True, "buscar": buscador,
                    "resenas_visibles": int(cfg_web.get("resenas_visibles", 6)),
                    "variantes_propias": _hay_variantes(indice),     # N9.466b: la web pide las miniaturas de 200 px solo si ya existen
                    **({"hosts_imagen": hosts_img} if hosts_img else {}),          # N9.102-4.2: la web también cierra los hosts de portada

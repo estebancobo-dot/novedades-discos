@@ -25,7 +25,7 @@ import os
 
 from . import almacen, candidatos_io
 from .config import ruta
-from .http import guardar_json
+from .http import guardar_lineas
 
 CANDIDATO, DISCO, DESCARTADO = "candidato", "disco", "descartado"
 _CLAVE_RUTA = {CANDIDATO: "candidatos", DISCO: "discos", DESCARTADO: "descartados"}
@@ -95,7 +95,7 @@ def _json_escribir(config, t: str, filas: list, default) -> None:
         candidatos_io.escribir(p, filas, default=default)
         return
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    guardar_json(p, filas, ensure_ascii=False, indent=1, default=default)
+    guardar_lineas(p, filas, default=default)
 
 
 # ---------------------------------------------------------------- sincronía almacén <-> JSON

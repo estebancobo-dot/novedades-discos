@@ -8,11 +8,14 @@
 Las reglas (expresiones y umbrales) están en data/config.yaml → consolidacion."""
 from __future__ import annotations
 
+import csv
 import datetime as dt
 import hashlib
+import os
 import re
 from collections import defaultdict
 
+from .config import ruta
 from .util import clave_nombre, normalizar, similitud
 
 LISTAS = ("fuentes", "resenas", "etiquetas_originales", "etiquetas_musicbrainz_bandcamp", "descripciones")
@@ -219,3 +222,28 @@ def motivo_no_nuevo(d: dict, reglas: dict) -> str | None:
             if re.search(rx_etq, e):
                 return f"no es un disco nuevo (la fuente lo etiqueta «{e}»)"
     return None
+
+
+def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict]]:
+    """N9.478: (los que se publican, los que no). «No es un disco» = lo que descarta `reglas.no_es_disco` o un descarte ya revisado a mano
+    (data/revision_descartes.csv). `clasificar` aplica lo mismo, pero solo cuando se ejecuta: aquí se usa al generar la web y al validar, para que una regla
+    nueva valga en la siguiente publicación sin esperar a una carga."""
+    patron = (config.get("reglas") or {}).get("no_es_disco")
+    rx = re.compile(patron) if patron else None
+    revisados, p = set(), ruta("data/revision_descartes.csv")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8", newline="") as f:
+            revisados = {(normalizar(r["artista"]), normalizar(r["titulo"])) for r in csv.DictReader(f) if r.get("veredicto") == "descarte correcto"}
+    si, no = [], []
+    for d in discos:
+        malo = (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados
+        (no if malo else si).append(d)
+    # dos registros con el mismo identificador son una sola página: queda el que más reseñas y fuentes tiene
+    peso = lambda d: (len(d.get("resenas") or []), len(d.get("fuentes") or []))
+    mejor: dict[str, dict] = {}
+    for d in si:
+        i = d.get("id")
+        if i and (i not in mejor or peso(d) > peso(mejor[i])):
+            mejor[i] = d
+    unicos = [d for d in si if not d.get("id") or mejor[d["id"]] is d]
+    return unicos, no + [d for d in si if d.get("id") and mejor[d["id"]] is not d]

@@ -1,4 +1,5 @@
 """N7.4: la carga larga se para sola antes del límite de GitHub, para que se guarde lo hecho."""
+import glob
 import os
 import re
 
@@ -353,3 +354,17 @@ def test_las_cargas_se_lanzan_desde_main_en_la_guia():
     i = claude.index("**Lo largo, en GitHub")
     parrafo = claude[i:claude.index("9. **Ahorrar cuota**")]
     assert "ref=main" in parrafo and "ref=<rama> -f 'inputs[modo]=completa'" not in parrafo
+
+
+def test_ninguna_comprobacion_pierde_su_resultado_en_una_tuberia():
+    """N9.479: `orden | tee` devuelve el resultado de `tee` (GitHub usa `bash -e`, sin pipefail): del 5 al 21-dic la puerta decía «cerrada» y se publicaba igual."""
+    malas = []
+    for f in sorted(glob.glob(os.path.join(RAIZ, ".github/workflows/*.yml"))):
+        for trabajo in (yaml.safe_load(open(f, encoding="utf-8")).get("jobs") or {}).values():
+            for paso in trabajo.get("steps") or []:
+                orden = paso.get("run") or ""
+                if re.search(r"^\s*(?!#)\S.*\|\s*tee\b", orden, re.M) and "pipefail" not in orden and paso.get("shell") != "bash":
+                    malas.append(f"{os.path.basename(f)}: {paso.get('name')}")
+    assert not malas, malas
+    t = open(os.path.join(RAIZ, ".github/workflows/publicar-rama.yml"), encoding="utf-8").read()
+    assert "--puerta --base=/tmp/validacion_base.json > puerta.txt || puerta=$?" in t and 'exit "$puerta"' in t

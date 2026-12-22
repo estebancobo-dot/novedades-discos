@@ -8,6 +8,12 @@ Si la sesión se corta, la siguiente empieza por aquí. Cada línea de "Hecho" e
 (bloque V de `docs/progreso.md`), y después la web nueva (W1–W7). Pedido por el usuario el 28-nov-2026:
 "revisar todo automático y al 100 % en profundidad, de todas las capas y procesos; todo reanudable".
 
+**21-dic-2026 (N9.484–N9.486):** leído entero el JavaScript de la web: 13 fallos confirmados en la web publicada y corregidos en la rama (X290–X293). Decidido probar servidor con base de datos (`docs/arquitectura.md`, N9.485);
+falta la cuenta gratuita de Cloudflare del usuario. Siguiente: comprobar N9.484 en la web publicada y seguir la lectura por `scraper/web/`.
+
+**Orden vigente (21-dic-2026, noche):** cinco bloques en `data/tareas.yaml` (`bloque:`), arriba en `docs/tareas.md`: 1 que la carga termine y se guarde · 2 que la web no falle · 3 datos completos · 4 terminar la revisión del código · 5 aguantar más años.
+No se empieza otra cosa sin cerrar lo de antes, salvo que esté esperando a una carga o a las pruebas.
+
 ## Pasos
 
 | # | Paso | Estado |
@@ -344,3 +350,5 @@ cortas (portadas y subgéneros) y de la cuota del plan: a 7-dic estaba al 84 % s
   `scraper/web.py` la usa si existe (`_portadas`), quita `portada_alt` de esos discos (N9.103-6.5 en parte), pone dirección completa en `og:image` y RSS y `canonical` en `d/` (6.1),
   y escribe en `index.html` las tarjetas visibles de «Esta semana» (hasta `web.previa_tarjetas: 24`; N9.102-4.4 sin JSON aparte). `publicar.yml` borra `site/data/discos.json` antes de subir (6.6).
 - **Siguiente paso:** lanzar la fase `portadas` con la Action (`propias_max_por_ejecucion: 500`; ~3.400 discos = unas 7 ejecuciones) y medir con `tests/e2e/fluidez.cjs --url … --real`.
+
+- **21-dic (auditoría de la web publicada, N9.478 y N9.479)**: carga relanzada con N9.475 (50904414854). Medido en móvil sobre la web real. Corregido: 1.800 páginas de artista decían «no está identificado» siendo falso; 35 registros que no son discos (listas, homenaje, ruido blanco) o repiten identificador salen de la web sin esperar carga; la puerta de publicación no frenaba nada desde el 5-dic (`| tee`) y la revisión de workflows no tenía lista de referencia. **Siguiente paso**: comprobarlo en la web publicada; copiar las 132 portadas remotas y las miniaturas de 200 px (`fases=portadas,web`, cola propia; pedir permiso antes); seguir con las tareas web `en_curso`.

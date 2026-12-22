@@ -199,7 +199,10 @@ reglas:
   resenas_que_confirman_album: 2
   # Titulares de noticia que no son discos (estreno de una canción, fichaje por un sello, anuncio…): se descartan
   # con su motivo. Buscado en artista y título (Twangville "X – a Premiere from Y", KLOF "… signs to Domino").
-  no_es_disco: '(?i)(\b(song |video )?premiere\b|\bsigns? (to|with)\b|\bannounced?\b|\bvideo pr(emiere)?\b|\bbonus \w+ video\b|\bspecial \(#\d+\)|\bto be given a (global )?release\b)'
+  # 21-dic (N9.478): listas de favoritos («Mayer’s Picks – Best of 2025, the Albums») y avisos («Kate Rusby – new album and tour dates»). «new album» solo en minúsculas:
+  # «New Album» puede ser un título de verdad. La web también la aplica al generarse (scraper/consolidar.py: publicables): no hace falta una carga.
+  # También el ruido blanco y las «frecuencias curativas» en serie (White Noise Radiance: 24 «discos» de rock experimental el 21-dic).
+  no_es_disco: '(?i)(\b(song |video )?premiere\b|\bsigns? (to|with)\b|\bannounced?\b|\bvideo pr(emiere)?\b|\bbonus \w+ video\b|\bspecial \(#\d+\)|\bto be given a (global )?release\b|\bWhite Noise (Radiance|Therapy)\b|\b\d{3} Hz - |\bloopable white noise\b|[’'']s Picks –|–\s+Best (songs|albums?) of (19|20)\d\d\b|–\s+(?-i:new (album|single|EP))( and tour( dates)?)?\s*$)'
   # Artista que no es un artista, sino un apartado de la fuente (Heavy Harmonies pone los recopilatorios de varios
   # bajo "Compilations"): se descarta como recopilatorio de varios artistas.
   # Familia que da una fuente especializada (p. ej. una revista de country): "si_no_hay_subgeneros_claros" (solo si el
@@ -455,6 +458,7 @@ persistencia:
   # git_guardar las excluye al añadir y, si ya estaban versionadas, las saca con `git rm --cached` en el siguiente guardado.
   fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb, indice_volcado_artistas, almacen_datos]
   git_rutas: [data, docs, site/data, site/rss, site/cal, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
+  git_max_mb: 95                 # N9.487: un fichero más grande no se sube (GitHub rechaza la subida entera a partir de 100)
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 7    # una ejecución a medias más antigua no se reanuda; cada reanudación renueva el plazo (N9.302)
   fases_no_criticas: [informe, portadas, referencias, auditoria]   # D.1.1/D.6.2/N9.308: si fallan se apunta el aviso y la ejecución sigue (una portada rota no para web ni validar)
@@ -597,6 +601,8 @@ web:
   under_radar: {resenas: 2, fama_max: 31, max: 8}
   # Cuántos discos enseña cada ranking de "Lo mejor"
   ranking_max: {anio: 100, mes: 50, semana: 20}
+  # N9.102-4.9: buscador por trozos (scraper/web/buscar.py): letras de la clave y discos como mucho en un fichero (los más grandes no se escriben)
+  buscar: {letras: 3, trozo_max: 1000}
   # N9.62: filtro «Reseñado por»: solo los medios que reseñaron al menos este número de discos
   filtro_medios: {minimo_discos: 200}
   # Ficha: reseñas que se ven antes de «Ver las N reseñas» (U5)
@@ -619,6 +625,7 @@ publicacion:
   aceptados: []
 
 portadas:                  # copia de las portadas lentas de Cover Art Archive a la propia web (scraper/portadas.py)
+  diaria_minimo: 5         # N9.481: el proceso diario (portadas.yml) solo corre si al menos estas portadas de inicio vienen de webs ajenas
   max_por_ejecucion: 600
   intervalo: 3             # segundos entre peticiones (a 1,2 s Cover Art Archive respondió 429 tras 124)
   reintento_dias: 60       # las que no tiene (404) no se vuelven a pedir hasta pasado este tiempo

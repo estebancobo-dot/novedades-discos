@@ -309,10 +309,6 @@
   "artista.homonimos": "{n} artistas con este nombre",
   "artista.sin_origen": "origen sin datos",
   "artista.otros_mismo_nombre": "Otros discos con este nombre",
-  "ficha.oyentes": {
-    "one": "{n} oyente en ListenBrainz",
-    "other": "{n} oyentes en ListenBrainz"
-  },
   "ficha.oyentes_dd": "{n} en ListenBrainz",
   "ficha.oyentes_fuente": "Personas que lo han escuchado según ListenBrainz",
   "ficha.cancion_deezer": "Escuchar «{titulo}» en Deezer",
@@ -345,7 +341,6 @@
   "dorden.popular": "Más popular",
   "d.en_listas": "Aparece en {n} listas de fin de año",
   "dorden.nota": "Mejor nota",
-  "ficha.puesto": "Puesto n.º {n} de {anio}",
   "generos.boton": "Géneros",
   "generos.saltos": "Ir a una familia",
   "generos.titulo": "Géneros",
@@ -374,6 +369,7 @@
   "ficha.ver_todas_listas": "Ver las {n} listas",
   "artista.no_encontrado": "No tenemos ningún disco de «{nombre}». Puede estar escrito de otra forma o no ser de los estilos que seguimos.",
   "artista.sin_mbid": "Sin discografía: este artista no está identificado en MusicBrainz, así que solo mostramos los discos que tenemos en Cara A.",
+  "artista.sin_discografia": "Todavía no tenemos su discografía completa: de momento, estos son sus discos en Cara A.",
   "artista.n_cara_a": {
     "one": "{n} disco en Cara A",
     "other": "{n} discos en Cara A"
@@ -429,5 +425,10 @@
   "importar.ayuda": "Pega una lista con un artista por línea (o separados por comas). Se añaden a los que sigues, solo en este navegador.",
   "importar.boton": "Añadir a mis artistas",
   "importar.hecho": "{n} artistas nuevos añadidos; ya sigues {total}.",
-  "importar.vacio": "No he encontrado ningún nombre en el texto."
+  "importar.vacio": "No he encontrado ningún nombre en el texto.",
+  "ficha.sin_detalle": "No se han podido cargar las reseñas y los enlaces de este disco. Puede ser la conexión.",
+  "ficha.no_abre": "Ese disco no se puede abrir: ya no está en la web o ha fallado la conexión.",
+  "lista.perdidos": "Ya no están en el catálogo",
+  "lista.perdidos_aviso": "Los guardaste, pero la web ya no los tiene. Siguen en tu lista hasta que los quites.",
+  "lista.quitar": "Quitar"
 }

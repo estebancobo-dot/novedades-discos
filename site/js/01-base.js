@@ -67,6 +67,10 @@ function alternarSeguir(a) {
   local.set("siguiendo", SIGUIENDO); MIS_ARTISTAS = null;
 }
 const botonSeguir = (a, id = "") => `<button class="b-seguir"${id ? ` id="${id}"` : ""} data-seguir="${esc(a)}" aria-pressed="${sigue(a)}">${t(sigue(a) ? "artista.siguiendo" : "artista.seguir")}</button>`;
+// N9.484: todos los filtros a cero, en un solo sitio. Antes cada botón borraba su propia lista a mano y a cada uno se le olvidaba alguno (Géneros, país, medio…)
+const sinFiltros = () => ({ familia: "todas", subs: new Set(), sello: "", q: "", destacados: false, notaMin: 0, conResenas: false, misArtistas: false, pais: "", medio: "",
+  generos: false, artista: "", tandas: 1 });
+const fechasRecientes = () => ({ desde: restarMeses(HOY, 5), hasta: "" });
 // D1: la página del artista (todos sus discos, sin límite de fechas)
 let FOCO_NOMBRE = false;
 // N9.471 (D7): los títulos, artistas y citas están en inglés; en la web en español se marcan para que el lector de pantalla los pronuncie bien
@@ -88,8 +92,7 @@ function conTransicion(fn) {
 }
 function irArtista(nombre) {
   nuevoPaso();
-  Object.assign(estado, { familia: "todas", subs: new Set(), desde: "", hasta: "", q: "", sello: "", milista: false, destacados: false,
-    orden: "fecha", tandas: 1, artista: nombre, notaMin: 0, conResenas: false, misArtistas: false,
+  Object.assign(estado, sinFiltros(), { desde: "", hasta: "", milista: false, orden: "fecha", artista: nombre,
     discoTipo: "todos", discoOrden: "nuevo", discoQ: "", discografiaEntera: "" });
   FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
   conTransicion(() => { VISTAS.yPrevio = scrollY; VISTAS.volverY = null; actualizar(); window.scrollTo({ top: VISTAS.volverY ?? 0 }); });   // N9.102-4.3: actualizar() puede pintar después (datos por años): la pantalla que se guarda recuerda el scroll de antes de subir
@@ -99,12 +102,12 @@ function irArtista(nombre) {
 // página deja un paso en el historial, para que «Atrás» vuelva a donde se estaba (X6).
 const seccionActual = () => estado.milista ? "mia" : estado.orden === "mejor" ? "mejor" : estado.orden === "calendario" ? "proximos" : "novedades";
 let PASOS = 0;                  // pasos propios en el historial (para saber si «←» puede volver atrás)
-function nuevoPaso() { history.pushState({ app: ++PASOS }, "", location.pathname + location.search); }
+function nuevoPaso() { clearTimeout(TEMP_Q); ESCRIBIENDO = false; history.pushState({ app: ++PASOS }, "", location.pathname + location.search); }
 function irSeccion(s) {
   if ($("#ficha").open) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); }
   nuevoPaso(); FOCO_SECCION = true;
-  Object.assign(estado, { artista: "", q: "", milista: s === "mia", tandas: 1, destacados: false });      // N9.116: «Destacados» no viaja de una pestaña a otra
-  $("#q").value = "";
+  // N9.484: Mi música se abre entera (un filtro de otra pantalla la dejaba en «Aún no has guardado discos») y Próximos sin el rango de fechas («30 días» lo dejaba vacío)
+  Object.assign(estado, s === "mia" ? sinFiltros() : { artista: "", q: "", generos: false, tandas: 1, destacados: false }, { milista: s === "mia" }, s === "proximos" || s === "mia" ? fechasRecientes() : {});      // N9.116
   if (s === "mejor") { estado.orden = "mejor"; if (!estado.anio) estado.anio = anioPorDefecto(); }
   else if (s === "proximos") estado.orden = "calendario";
   else if (estado.orden === "mejor" || estado.orden === "calendario") estado.orden = "fecha";
@@ -245,8 +248,9 @@ function lunes(iso) {
   return d.toISOString().slice(0, 10);
 }
 function restarMeses(iso, n) {
-  const d = new Date(iso + "T12:00:00Z");
+  const d = new Date(iso + "T12:00:00Z"), dia = d.getUTCDate();
   d.setUTCMonth(d.getUTCMonth() - n);
+  if (d.getUTCDate() !== dia) d.setUTCDate(0);       // N9.484: el 31 de marzo menos un mes es el 28 de febrero, no el 3 de marzo
   return d.toISOString().slice(0, 10);
 }
 function color(texto) {

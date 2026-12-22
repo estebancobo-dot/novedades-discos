@@ -144,6 +144,7 @@ function botonEstado(d, st, id) {
 function htmlCritica(d) {
   const clase = n => n == null ? "sin" : n >= 7 ? "pos" : n >= 5 ? "mix" : "neg";
   const lista = d.resenas.map(r => ({ ...r, n: notaDe(r) })).sort((a, b) => (b.n ?? -1) - (a.n ?? -1));
+  if (!d._detalle) return `<p class="aviso" data-sin-detalle role="status">${t("ficha.sin_detalle")} <button class="chip chip-sm" data-reintentar-disco>${t("estado.reintentar")}</button></p>`;      // N9.484: sin red no se dice «sin reseñas»
   if (!lista.length) return `<p class="aviso">${t("ficha.sin_resenas")}</p>`;
   const cuenta = c => lista.filter(r => clase(r.n) === c).length;
   const filtro = lista.filter(r => r.n != null).length >= 3 ? `<div class="filtro-resenas" role="group" aria-label="${t("ficha.filtrar_resenas")}">
@@ -302,7 +303,7 @@ async function abrirFicha(id) {
     const x = await datosDisco(id);
     if (x?.r) mezclarDiscos([x.r]); else await cargarCompleto();
     d = POR_ID[id];
-    if (!d) { if (dlg.dataset.esqueleto) dlg.close(); return; }
+    if (!d) { if (dlg.dataset.esqueleto && dlg.open) dlg.close(); toast(t("ficha.no_abre")); return; }      // N9.484: antes no pasaba nada
   }
   await (d._detalle || cargarDetalle(d));          // N3.2: la ficha sale con su detalle; el índice del año (0,5 MB) solo completa «Parecidos» y «Más del artista»
   if (FICHA_ABIERTA !== id || (dlg.dataset.esqueleto && !dlg.open)) return;          // se cerró (o se pasó a otro disco) mientras llegaba el detalle
@@ -346,7 +347,7 @@ async function abrirFicha(id) {
         <div class="f-acciones">
           ${botonEstado(d, "luego", "fGuardar")}${botonEstado(d, "escuchado", "fEscuchado")}${botonEstado(d, "fav", "fFavorito")}
           <button id="fCompartir">${t("ficha.compartir")}</button>
-          ${proximo ? `<button id="fCal">${t("ficha.calendario")}</button>` : ""}
+          ${proximo && d.fecha_exacta !== false ? `<button id="fCal">${t("ficha.calendario")}</button>` : ""}
         </div>
         ${insigniasFicha(d)}
         ${citaFicha(d)}
@@ -388,11 +389,11 @@ async function abrirFicha(id) {
   dlg.querySelectorAll("[data-estado]").forEach(b => { b.onclick = alPulsarEstado; });
   $("#fCompartir", dlg).onclick = () => compartir(`${d.artista} – ${d.titulo}`, `${d.artista} – ${d.titulo}`,
     new URL(`d/${enc(d.id)}.html`, location.origin + location.pathname).href);
-  if (proximo) $("#fCal", dlg).onclick = () => icsDisco(d);
+  dlg.querySelectorAll("[data-reintentar-disco]").forEach(b => { b.onclick = () => abrirFicha(d.id); });
+  if ($("#fCal", dlg)) $("#fCal", dlg).onclick = () => icsDisco(d);
   // artista y sello: cierran la ficha y filtran todos sus discos (sin límite de fechas)
   const filtrarPor = (campo, valor) => {
-    Object.assign(estado, { familia: "todas", subs: new Set(), desde: "", hasta: "", q: "", sello: "", milista: false, destacados: false, orden: "fecha", tandas: 1,
-      artista: "", notaMin: 0, conResenas: false, misArtistas: false });
+    Object.assign(estado, sinFiltros(), { desde: "", hasta: "", milista: false, orden: "fecha" });
     if (campo === "sub") estado.subs = new Set([valor]); else estado[campo] = valor;
     $("#q").value = estado.q;
     FICHA_EN_HISTORIAL = false;          // el paso de la ficha pasa a ser el del listado filtrado (sin volver atrás)

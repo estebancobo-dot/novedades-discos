@@ -2619,6 +2619,74 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   comprobar(iD >= 0 && (iA === -1 || iD < iA), `N9.75: al abrir una ficha el detalle se pide antes que el año (orden: ${orden.join(' → ') || 'sin peticiones'})`, 'X101');
   await ctx.close();
 }
+// X286 y X287 (N9.482): bajar por la lista no baja el año entero por detrás; «Lo mejor» sale de su fichero de 100 y da lo mismo que con el año entero
+{
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); const pet = [];
+  p.on('request', r => { const m = r.url().match(/\/data\/((?:anio|top)\/[^?]*)$/); if (m) pet.push(m[1]); });
+  await listoN9(p); await p.mouse.wheel(0, 1500); await p.waitForTimeout(4500);
+  comprobar(!pet.length, `N9.482: bajar por la lista no pide años enteros (${pet.join(', ') || 'ninguno'})`, 'X286');
+  await listoN9(p, '?orden=mejor'); await p.waitForSelector('.ranking-lista li', { timeout: 20000 });
+  const orden = () => p.evaluate(() => [...document.querySelectorAll('.ranking-lista [data-id], .ranking-lista [data-abrir]')].map(x => x.dataset.id || x.dataset.abrir).join());
+  const sinAnio = !pet.some(x => x.startsWith('anio/')), corto = await orden();
+  await p.evaluate(async () => { await cargarAnios([String(estado.anio)]); pintar(); }); const largo = await orden();
+  comprobar(sinAnio && pet.some(x => x.startsWith('top/')) && corto.length > 0 && corto === largo, `N9.482: «Lo mejor» pide ${pet.filter(x => /^top/.test(x)).join(', ')} y no el año; su orden es el mismo que con el año entero (${corto.split(',').length} discos)`, 'X287');
+  await ctx.close();
+}
+// X288 y X289 (N9.483, N9.102-4.9): buscar encuentra lo de cualquier año y pide solo su trozo del índice
+{
+  const todos = fs.readdirSync(path.join(RAIZ, 'data/anio')).flatMap(f => JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/anio', f), 'utf8')).discos);
+  const base = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/base.json'), 'utf8')), corte = base.desde_inicio, ultimo = new Map();
+  for (const d of todos) if (d.fecha > (ultimo.get(d.artista) || '')) ultimo.set(d.artista, d.fecha);
+  const viejo = [...ultimo].find(([a, f]) => f < corte && /^[A-Za-z]{5,}( [A-Za-z]{4,})?$/.test(a) && !base.buscar.sin.includes(a.toLowerCase().slice(0, base.buscar.letras)))?.[0];
+  if (viejo) {
+    const ctx = await ctxN9(412); const p = await ctx.newPage(); const pet = [];
+    p.on('request', r => { const m = r.url().match(/\/data\/((?:anio|buscar)\/[^?]*)$/); if (m) pet.push(m[1]); });
+    await listoN9(p); await p.fill('#q', viejo); await p.waitForSelector('#contenido .tarjeta', { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(800);
+    const ids = () => p.evaluate(() => DATOS.discos.filter(d => pasa(d)).map(d => d.id).sort().join());
+    const n = await p.locator('#contenido .tarjeta').count(), corto = await ids();
+    comprobar(n > 0, `N9.483: buscar «${viejo}», sin discos recientes, los encuentra (${n})`, 'X288');
+    const sinAnio = !pet.some(x => x.startsWith('anio/'));
+    await p.evaluate(() => cargarCompleto()); const largo = await ids();
+    comprobar(sinAnio && corto === largo, `N9.102-4.9: buscar «${viejo}» pide ${pet.filter(x => /^buscar/.test(x)).join(', ')} y no los años; encuentra lo mismo que con todos los discos`, 'X289');
+    await ctx.close();
+  } else { comprobar(false, 'N9.483: no hay ningún artista sin discos recientes con el que probar', 'X288'); }
+}
+// X290 a X293 (N9.484): ir de una pantalla a otra no arrastra filtros, los fallos se dicen y las fechas sin día no se inventan
+{
+  const secciones = p => p.evaluate(() => [...document.querySelectorAll('#contenido [data-seccion]')].map(x => x.dataset.seccion).join());
+  const ir = (p, k) => p.evaluate(k => document.querySelector(`#secciones [data-destino=${k}]`).click(), k);
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); const mal = [];
+  await listoN9(p); const artista = await p.evaluate(() => DATOS.discos.find(d => /^[A-Za-z]{5,}$/.test(d.artista) && d.fecha <= HOY && d.fecha >= estado.desde).artista);
+  for (const desde of ['?generos=1', '?orden=mejor', '?orden=calendario']) {
+    await listoN9(p, desde); await p.fill('#q', artista);
+    if (!await p.waitForSelector('#contenido [data-seccion=resultados] .tarjeta', { timeout: 15000 }).catch(() => 0)) mal.push('buscar desde ' + desde);
+  }
+  await listoN9(p, '?generos=1'); await ir(p, 'mejor'); await p.waitForTimeout(1500); if (!/ranking/.test(await secciones(p))) mal.push('Géneros → Lo mejor');
+  await listoN9(p); await p.evaluate(() => document.querySelector('[data-rapido="30"]').click()); await ir(p, 'proximos'); await p.waitForTimeout(1200);
+  if (!await p.evaluate(() => DATOS.discos.some(d => pasa(d) && d.fecha > HOY))) mal.push('30 días → Próximos vacío');
+  await listoN9(p, '?q=' + artista); await p.evaluate(() => document.querySelector('[data-quitar=todo]').click()); if (await p.inputValue('#q')) mal.push('Quitar filtros deja el texto');
+  await listoN9(p); const pasos = await p.evaluate(() => { const n = history.length; document.querySelector('.ver-todo').click(); return history.length - n; }); if (pasos !== 1) mal.push(`Ver todo: ${pasos} pasos de historial`);
+  const g = await (async () => { await listoN9(p); await p.evaluate(() => { estado.medio = DATOS.medios[0].id; estado.generos = true; actualizar(); }); await p.waitForSelector('.genero', { timeout: 20000 });
+    const n = await p.evaluate(() => { const b = document.querySelector('.genero'), n = b.dataset.n; b.click(); return n; }); await p.waitForTimeout(1500); return [Number(n), await p.evaluate(() => DATOS.discos.filter(d => pasa(d)).length)]; })();
+  if (g[0] !== g[1]) mal.push(`el género dice ${g[0]} y salen ${g[1]}`);
+  comprobar(!mal.length, `N9.484: cambiar de pantalla no arrastra filtros ${mal.join(' · ')}`, 'X290');
+  // guardados: Mi música entera aunque se venga con un filtro, y lo que ya no está en el catálogo se enseña
+  await listoN9(p); await p.evaluate(() => { const d = DATOS.discos.find(d => !d.familias.includes('metal')); MI_LISTA[d.id] = { a: d.artista, t: d.titulo, f: d.fecha, e: { luego: 1 } };
+    MI_LISTA['no-existe-x'] = { a: 'Artista Guardado', t: 'Disco Perdido', f: '2025-05-05', e: { fav: 1 } }; estado.familia = 'metal'; actualizar(); });
+  await ir(p, 'mia'); const per = await p.waitForFunction(() => document.querySelector('[data-seccion=lista-perdidos]')?.textContent, null, { timeout: 20000 }).then(h => h.jsonValue(), () => '');
+  comprobar(/Disco Perdido/.test(per) && await p.locator('#contenido [data-seccion=lista-luego] .tarjeta').count() === 1, 'N9.484: Mi música enseña todo lo guardado, también lo que ya no está en el catálogo', 'X291');
+  // fallos: sin red la ficha no dice «sin reseñas» y un enlace a un disco que no existe avisa
+  await listoN9(p); await p.route(/data\/(d|fichas)\//, r => r.abort()); await p.evaluate(() => abrirFicha(DATOS.discos.find(d => d.n_resenas > 3 && !d._detalle).id));
+  const aviso = await p.waitForSelector('#ficha [data-sin-detalle] [data-reintentar-disco]', { timeout: 15000 }).catch(() => 0); await p.unroute(/data\/(d|fichas)\//);
+  let vuelve = 0; if (aviso) { await aviso.click(); vuelve = await p.waitForSelector('#ficha .resena-tarjeta', { timeout: 15000 }).catch(() => 0); }
+  await p.goto('about:blank'); await p.goto(BASE + '#disco=no-existe-nada'); const no = await p.waitForFunction(() => !document.querySelector('#toast').hidden && document.querySelector('#toast').textContent, null, { timeout: 15000 }).catch(() => 0);
+  comprobar(!!aviso && !!vuelve && !!no, `N9.484: sin red la ficha lo dice (${!!aviso}) y «Reintentar» trae las reseñas (${!!vuelve}); un disco que no existe avisa (${!!no})`, 'X292');
+  // orden por nota ponderada, meses de fin de mes y fechas de las que solo se sabe el mes
+  await listoN9(p, '?orden=nota'); const o = await p.evaluate(() => { const v = [...document.querySelectorAll('#contenido .tarjeta')].slice(0, 20).map(x => ponderada(POR_ID[x.dataset.id]));
+    const d = DATOS.discos.find(d => d.fecha_exacta === false); return { nota: v.every((x, i) => !i || x <= v[i - 1] + 1e-9), mes: restarMeses('2027-03-31', 1) + restarMeses('2026-12-31', 1), dia: d ? /\d{1,2} /.test(fechaDisco(d)) : false }; });
+  comprobar(o.nota && o.mes === '2027-02-282026-11-30' && !o.dia, `N9.484: «Mejor valorados» pondera por reseñas (${o.nota}); fin de mes ${o.mes}; sin día inventado (${!o.dia})`, 'X293');
+  await ctx.close();
+}
 // X161 (N9.102-4.5): abrir una ficha = 1 petición a data/d/<id>.json (≤ 6 KB comprimidos) que ya trae «Parecidos» y «Más de este artista» con portada; sin trozos de mes ni años
 {
   const ctx = await ctxN9(412); const p = await ctx.newPage(); const pet = [];
