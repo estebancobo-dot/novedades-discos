@@ -33,7 +33,7 @@ for (const caso of Object.keys(CASOS)) test(`${caso}: se ve bien en las cuatro v
       const toca = { rejilla: (ancho - 12) / 2, grande: ancho, lista: 88, tabla: 44 }[vista];
       for (const w of m.fotos) expect.soft(Math.abs(w - toca), `${vista}: la foto mide ${w} px y toca ${Math.round(toca)}`).toBeLessThanOrEqual(3);
       expect.soft(m.barra, `${vista}: alto de la fila de los botones`).toBeLessThanOrEqual(56);
-      if (CASOS[caso][2] !== false && info.project.name !== 'movil-estrecho') expect.soft(m.antes, `${vista}: % de pantalla antes del primer disco`).toBeLessThanOrEqual(48);
+      if (CASOS[caso][2] !== false && info.project.name !== 'movil-estrecho') expect.soft(m.antes, `${vista}: % de pantalla antes del primer disco`).toBeLessThanOrEqual(CASOS[caso][2] || 48);
     }
   });
 });

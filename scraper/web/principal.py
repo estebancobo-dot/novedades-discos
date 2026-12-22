@@ -19,7 +19,7 @@ from .sellos import nombres_de_sello
 from .generos import ficheros_genero
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo, trozo_ficha
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
-from .fama import compartir_fama_artista, cortes_fama, fama, interes, senales_fama
+from .fama import compartir_fama_artista, cortes_fama, fama, interes, quitar_homonimos_deezer, senales_fama
 from .entidades import escribir_entidades
 from .feeds import _ics, _rss
 from .fichas import _fichas_por_disco, _paginas_disco
@@ -141,6 +141,9 @@ def main():
     artistas = json.load(open(p_art, encoding="utf-8")) if os.path.exists(p_art) else {}
     popularidad = json.load(open(p_pop, encoding="utf-8")) if os.path.exists(p_pop) else {}
     fama_art = json.load(open(p_fama, encoding="utf-8")) if os.path.exists(p_fama) else {}
+    homonimos = quitar_homonimos_deezer(discos, fama_art, int(((config.get("web") or {}).get("fama") or {}).get("homonimo_fans_min", 20000)))
+    if homonimos:
+        print(f"  sin foto ni seguidores de Deezer (se llaman como un famoso y nadie los escucha): {', '.join(homonimos)}")
     p_par = comun.ruta(config["rutas"].get("parecidos_artistas", "data/parecidos_artistas.json"))
     parecidos = json.load(open(p_par, encoding="utf-8")) if os.path.exists(p_par) else {}     # N9.31
     sellos = nombres_de_sello(discos, cargar_yaml("data/sellos.yaml"))          # N9.490

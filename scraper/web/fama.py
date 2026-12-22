@@ -4,11 +4,31 @@ from __future__ import annotations
 
 
 
+def artista_deezer_de(d: dict, fama_art: dict) -> int | None:
+    """El número de Deezer del artista de un disco: por el propio disco o, si no está en Deezer, por Wikidata (`dz_mb`)."""
+    return (fama_art.get("dz_disco") or {}).get(str((d.get("deezer") or {}).get("id"))) \
+        or ((fama_art.get("dz_mb") or {}).get((d.get("mbid_artistas") or [None])[0]) or {}).get("id")
+
+
+def quitar_homonimos_deezer(discos: list[dict], fama_art: dict, fans_min: int) -> list[str]:
+    """Un grupo desconocido que se llama como uno famoso (hay otro «The Beatles») salía con la foto y los seguidores del famoso, porque Deezer
+    solo mira el nombre. Si MusicBrainz sabe quién es, ListenBrainz ya contestó que no lo escucha nadie y Deezer le da `fans_min` seguidores o más,
+    no es el mismo: se quita su enlace con Deezer. Devuelve los nombres (22-dic: 2 de 1.030 artistas con más de 20.000)."""
+    dz_disco, dz, lb, vistos = (fama_art.get(k) or {} for k in ("dz_disco", "dz", "lb", "lb_fecha"))
+    fuera = set()
+    for d in discos:
+        m, k = (d.get("mbid_artistas") or [None])[0], str((d.get("deezer") or {}).get("id"))
+        if m in vistos and not lb.get(m) and ((dz.get(str(dz_disco.get(k))) or {}).get("fans") or 0) >= fans_min:
+            del dz_disco[k]
+            fuera.add(d.get("artista") or "")
+    return sorted(fuera)
+
+
 def senales_fama(d: dict, fama_art: dict, popularidad: dict) -> dict:
     """Lo que dice lo conocido que es un disco (4-dic): seguidores del artista en Deezer, oyentes del artista y del
     disco en ListenBrainz, reseñas de prensa, listas de fin de año y si tiene artículo en Wikipedia."""
     mb = (d.get("mbid_artistas") or [None])[0]
-    dz = (fama_art.get("dz_disco") or {}).get(str((d.get("deezer") or {}).get("id")))
+    dz = artista_deezer_de(d, fama_art)
     return {"fans": ((fama_art.get("dz") or {}).get(str(dz)) or {}).get("fans") or 0,
             "oyentes_artista": (fama_art.get("lb") or {}).get(mb) or 0,
             "oyentes_disco": (popularidad.get(d.get("mbid")) or {}).get("oyentes") or 0,

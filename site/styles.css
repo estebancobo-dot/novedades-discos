@@ -1285,3 +1285,41 @@ button.f-ins { cursor: pointer; }
 .s-controles input, .s-controles select { min-height: 44px; font: inherit; font-size: 16px; color: inherit; background: var(--superficie); border: 1px solid var(--tinta-suave); border-radius: 10px; padding: 0 12px; }
 .s-mas { text-align: center; margin: 16px 0; }
 #sellosLista[aria-busy="true"] { min-height: 60vh; }
+/* N9.567: página de artista en el móvil. El nombre va sobre la foto (Spotify) y los discos empiezan en la primera pantalla; datos, gráfica y enlaces, detrás */
+.a-fila, .d-tipos { display: flex; align-items: center; gap: 8px; }
+.a-fila { flex-wrap: wrap; }
+[data-seccion="discografia"] .a-activo { margin-top: 20px; }
+.a-fila .a-acciones { margin: 0; }
+.a-fila .chips, .d-tipos .chips { margin: 0; }
+.d-tipos { flex: 1 1 100%; flex-wrap: wrap; }
+@media (max-width: 899px) {
+  .artista-cab { padding: 0 0 4px; border-bottom: 0; margin-bottom: 8px; }
+  .pagina-artista .artista-cab .a-izq { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .pagina-artista .a-izq > * { grid-column: 1; }
+  .pagina-artista .a-izq > .a-foto, .pagina-artista .a-izq > .a-titulo { grid-row: 1; }
+  .artista-cab .a-foto { position: relative; margin-bottom: 8px; }
+  .artista-cab .a-foto img, .artista-cab .a-foto-espera { aspect-ratio: 3 / 2; max-height: 46vh; }
+  .artista-cab a.a-foto::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / .82)); }
+  .a-izq > .a-foto + .a-titulo { align-self: end; position: relative; z-index: 1; padding-bottom: 14px; pointer-events: none; }
+  .a-izq > a.a-foto + .a-titulo { color: #fff; text-shadow: 0 1px 6px rgb(0 0 0 / .7); }
+  .a-foto + .a-titulo a { pointer-events: auto; }
+  .a-izq > a.a-foto + .a-titulo .a-origen { color: inherit; }
+  .a-titulo .a-nombre { margin: 0 0 2px; }
+  .a-titulo .a-origen { margin: 0; }
+  .a-izq > :not(.a-foto):not(.a-titulo) { min-width: 0; }
+  .a-izq:not(:has(> .a-foto)) { padding-top: 46px; }      /* sin foto, el sitio de «←» */
+  .a-izq > .a-mono { grid-row: 1; justify-self: end; align-self: end; float: none; margin: 0 0 8px; width: 72px; height: 72px; font-size: 30px; }
+  .a-izq > .a-mono + .a-titulo { padding-right: 84px; align-self: end; margin-bottom: 8px; }
+  /* una sola fila que se desliza: seguir, compartir y géneros; y orden y tipo de disco */
+  .a-fila, .d-tipos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .a-fila > *, .d-tipos > *, .a-fila .chips, .d-tipos .chips { flex: none; flex-wrap: nowrap; }
+  .d-tipos .d-orden > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .d-controles { margin: 0 0 10px; }
+  .d-buscar { margin: 0; }
+  /* «←» sobre la foto; el nombre ya está en ella, no se repite */
+  .cab > .pagina-barra, html.carga-artista .cab > .pagina-barra[hidden] { position: relative; z-index: 2; height: 0; min-height: 0; padding-block: 0; align-items: flex-start; overflow: visible; }
+  .cab > .pagina-barra[hidden] { display: none; }
+  .pagina-barra .pagina-titulo { display: none; }
+  .pagina-barra .volver { margin-top: 8px; background: rgb(0 0 0 / .55); color: #fff; }
+  .pagina-barra .volver:hover { background: rgb(0 0 0 / .75); }
+}
