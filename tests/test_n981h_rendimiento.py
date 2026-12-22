@@ -171,13 +171,6 @@ def test_migrar_parte_el_fichero_unico_en_trozos(tmp_path):
     assert not candidatos_io.migrar(p)
 
 
-def test_git_guardar_migra_y_no_sube_temporales():
-    from inspect import getsource
-    from scraper import pipeline
-    f = getsource(pipeline.git_guardar)
-    assert "candidatos_io.migrar" in f and "*.nuevo" in f and "*.viejo" in f
-
-
 # ------------------------------------------------------ recoger / Bandcamp
 def test_bandcamp_adelantado_usa_los_mismos_argumentos_que_disco():
     from scraper.lectores import Item

@@ -993,12 +993,13 @@ def indexar_discos(discos: list[dict]) -> dict[str, list[tuple]]:
 
 def emparejar_mencion(texto: str | None, indice: dict[str, list[tuple]]) -> dict | None:
     """Disco cuyo artista y título normalizados aparecen enteros (como palabras) en el titular. Si encajan varios,
-    el de nombre más largo (el más específico) y, a igualdad, el primero de la lista."""
+    el de nombre más largo (el más específico) y, a igualdad, el primero de la lista. El artista también vale en posesivo («Ghost Wolf’s Iron Gold»)."""
     t = f" {normalizar(texto)} "
+    ta = t + normalizar(re.sub(r"['’`]s\b", "", texto or "")) + " "
     mejor = None
-    for palabra in set(t.split()):
+    for palabra in set(ta.split()):
         for na, nt, d, pos in indice.get(palabra, ()):
-            if f" {na} " in t and f" {nt} " in t:
+            if f" {na} " in ta and f" {nt} " in t:
                 clave = (-(len(na) + len(nt)), pos)
                 if mejor is None or clave < mejor[0]:
                     mejor = (clave, d)

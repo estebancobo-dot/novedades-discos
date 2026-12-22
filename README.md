@@ -59,7 +59,6 @@ En **Settings → Secrets and variables → Actions → New repository secret**:
 |---|---|---|
 | `LASTFM_KEY` | Etiquetas de los oyentes de Last.fm para clasificar mejor | Se omite Last.fm |
 | `DISCOGS_TOKEN` | Buscar en Discogs discos sin enlace directo | Solo se consultan los discos con enlace en MusicBrainz |
-| `CLAUDE_CODE_OAUTH_TOKEN` | Que Claude, **con tu plan Pro (sin coste extra)**, clasifique cada semana las etiquetas que Wikidata no resuelva. Se genera una vez en tu ordenador con Claude Code: `claude setup-token` | Las etiquetas se resuelven solo con Wikidata |
 
 ## Publicación (una sola vez)
 

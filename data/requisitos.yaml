@@ -1131,7 +1131,7 @@ requisitos:
   comprobaciones:
   - prueba:tests/test_web_y_fases.py::test_estado_del_proyecto_suma_lo_que_falta
 - id: R48
-  texto: 'Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgénero con ≥ 10 discos y ninguna familia con más del 30 % (propuesta en data/taxonomia_propuesta.yaml; la decide el usuario)'
+  texto: 'Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgénero con ≥ 10 discos y ninguna familia con más del 30 % (la lista la decide el usuario)'
   origen: data/peticiones.yaml (Q072)
   capa: datos
   comprobaciones:

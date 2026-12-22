@@ -422,10 +422,9 @@ para que no cambien las direcciones de los RSS y calendarios; `rockmetal` se par
 
 ### Cómo se cambia (nunca sola)
 
-1. Propuesta en `data/taxonomia_propuesta.yaml`.
-2. `python -m scraper.simular_taxonomia` escribe `data/simulacion_taxonomia.md`: cuántos discos caerían en cada parte.
-3. Decide el usuario.
-4. Se cambia `data/taxonomia.yaml` y se reclasifica.
+1. Se propone y decide el usuario.
+2. Se cambia `data/taxonomia.yaml`; `python -m scraper.clasificar --simular` dice qué discos cambiarían, sin guardar nada.
+3. Se reclasifica en la siguiente carga.
 
 ### Reglas que puso el usuario
 

@@ -69,7 +69,7 @@ def test_taxonomia_coherente():
             assert fam in TAX["familias"], f"{sid}: tambien_en {fam} no existe"
     re.compile(TAX["ignorar_regex"])
     # ninguna genérica debería ser a la vez alias (el alias gana y la genérica no serviría)
-    assert not (set(tax.genericas) & set(tax.alias)) or True
+    assert not (set(tax.genericas) & set(tax.alias))
 
 
 def test_mapeo_de_etiquetas_valido():

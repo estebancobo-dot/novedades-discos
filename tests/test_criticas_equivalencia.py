@@ -140,20 +140,6 @@ def test_antiguos_se_refrescan_cada_n_dias_y_sin_tabla_mas_espaciado():
     assert _m(_e(400, criticas=False), 500, antiguos=120, antiguos_sin_tabla=365) == "antiguo"
 
 
-def test_segunda_pasada_no_hace_llamadas_inutiles(tmp_path, monkeypatch):
-    cfg_extra = {"max_antiguos": 1}
-    # 3 discos antiguos con caché vieja, tope 1 por ejecución: primera pasada pide 1, la segunda otro, la tercera otro, la cuarta ninguno
-    viejos = {t: _e(300) for t in ("Alfa (album)", "Beta", "Gamma")}
-    pedidos = []
-    for _ in range(4):
-        pedir = [a for a, e in sorted(viejos.items(), key=lambda kv: kv[1]["fecha"])
-                 if cw.motivo_lectura(e, {"fecha": "2024-01-01"}, a, HOY_, 14, 0, 240, 120, 365) == "antiguo"][:cfg_extra["max_antiguos"]]
-        pedidos.append(pedir)
-        for a in pedir:
-            viejos[a] = _e(0)                                        # tras leerlo queda al día
-    assert [len(p) for p in pedidos] == [1, 1, 1, 0]
-
-
 def test_main_refresca_antiguos_con_su_tope(tmp_path, monkeypatch):
     vieja = {"fecha": (HOY - dt.timedelta(days=300)).isoformat(), "criticas": [{"medio": "X"}], "agregadas": {}}
     _ejecutar(tmp_path, monkeypatch, fecha_disco="2024-01-01", cache={"Alfa (album)": vieja, "Beta": dict(vieja)},

@@ -1,6 +1,6 @@
 """Mapeo automático de etiquetas:  python -m scraper.mapear [--max=N]
 
-Sin ninguna API de pago (N9.103-4.12; el LLM del plan Pro entra por scraper.etiquetas_llm en la Action).
+Sin ninguna API de pago (N9.103-4.12; el LLM del plan Pro entra por scraper.etiquetas_llm en una sesión).
 Para cada etiqueta que siga "pendiente" en data/mapeo_etiquetas.csv, tras las reglas de palabras:
   1. busca en Wikidata un elemento que sea un género musical con ese nombre;
   2. sube por "subclase de" (P279) hasta 3 niveles;

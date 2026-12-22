@@ -64,6 +64,17 @@ def _leer(rel, defecto=None):
         return json.load(f) if p.endswith(".json") else f.read()
 
 
+def _subgeneros_actuales(tax: dict) -> dict:
+    """id de subgénero → familia, de data/taxonomia.yaml."""
+    res = {}
+    for fk, f in tax["familias"].items():
+        grupos = f["grupos"]
+        for g in (grupos.values() if isinstance(grupos, dict) else grupos):
+            for s in g:
+                res.setdefault(s, fk)
+    return res
+
+
 class Contexto:
     """Todo lo que miran las comprobaciones, cargado una vez."""
 
@@ -406,7 +417,6 @@ def muestra_de_referencia(c):
 
 
 def subgeneros_de_taxonomia(c) -> list[str]:
-    from .simular_taxonomia import _subgeneros_actuales
     return sorted(_subgeneros_actuales(c.tax_datos))
 
 
@@ -442,7 +452,6 @@ def metricas_por_clase(filas: list[dict], discos: list[dict], tax_datos: dict, c
     del `conjunto`. Verdadero positivo = el código lo da y la persona lo da por bueno; falso positivo = lo da y la persona dice
     que no (en filas con lista completa, todo lo que no está en `esperado`; en las antiguas, solo `no_esperado`); falso negativo =
     la persona lo espera y el código no lo da. Los desaparecidos van aparte; los «fuera» tienen su propia fila."""
-    from .simular_taxonomia import _subgeneros_actuales
     por_id, por_clave = _indices(discos)
     sub_familia = _subgeneros_actuales(tax_datos)
     tablas = {"subgenero": defaultdict(lambda: Counter()), "familia": defaultdict(lambda: Counter())}
@@ -2137,18 +2146,18 @@ def taxonomia_util(c):
     """R48 (5-dic): la lista de géneros está pensada para discos nuevos: cada subgénero tiene al menos
     `taxonomia_min_discos_subgenero` discos (si no, no ayuda a filtrar) y ninguna familia pasa de
     `taxonomia_max_pct_familia` % de los discos (una familia enorme no ayuda a elegir)."""
-    from .simular_taxonomia import _subgeneros_actuales, metricas
     pub = [d for d in _publicados(c) if d.get("familias")]
     if not pub:
         return R("sin_datos")
-    m = metricas([{"subgeneros": d.get("subgeneros") or [], "familias": d.get("familias") or []} for d in pub],
-                 _subgeneros_actuales(c.tax_datos), int(c.umb.get("taxonomia_min_discos_subgenero", 10)),
-                 float(c.umb.get("taxonomia_max_pct_familia", 30)))
-    malos = [f"familia con más del {c.umb.get('taxonomia_max_pct_familia', 30)} %: {f} ({m['familias'][f]} de {len(pub)})" for f in m["grandes"]]
-    malos += [f"subgénero con menos de {c.umb.get('taxonomia_min_discos_subgenero', 10)} discos: {s} ({m['subgeneros'][s]})" for s in m["pocos"]]
-    return R("fallo" if malos else "ok", {"subgeneros_pocos": len(m["pocos"]), "familias_grandes": len(m["grandes"])},
-             f"{len(m['pocos'])} de {m['n_subgeneros']} subgéneros con pocos discos; familias demasiado grandes: "
-             f"{', '.join(m['grandes']) or 'ninguna'} (se simula con scraper.simular_taxonomia)", malos)
+    fam, sub = (Counter(x for d in pub for x in d.get(k) or []) for k in ("familias", "subgeneros"))
+    todos_ = _subgeneros_actuales(c.tax_datos)
+    pocos = sorted(s for s in todos_ if sub[s] < int(c.umb.get("taxonomia_min_discos_subgenero", 10)))
+    grandes = sorted(f for f, n in fam.items() if 100 * n / len(pub) > float(c.umb.get("taxonomia_max_pct_familia", 30)))
+    malos = [f"familia con más del {c.umb.get('taxonomia_max_pct_familia', 30)} %: {f} ({fam[f]} de {len(pub)})" for f in grandes]
+    malos += [f"subgénero con menos de {c.umb.get('taxonomia_min_discos_subgenero', 10)} discos: {s} ({sub[s]})" for s in pocos]
+    return R("fallo" if malos else "ok", {"subgeneros_pocos": len(pocos), "familias_grandes": len(grandes)},
+             f"{len(pocos)} de {len(todos_)} subgéneros con pocos discos; familias demasiado grandes: "
+             f"{', '.join(grandes) or 'ninguna'}", malos)
 
 
 @comprobacion

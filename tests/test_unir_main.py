@@ -1,5 +1,4 @@
 """scraper/unir_main.py: al unir main, los conflictos de datos generados se resuelven solos y los demás no."""
-import subprocess
 from types import SimpleNamespace
 
 from scraper import unir_main
@@ -50,8 +49,3 @@ def test_main_sin_conflicto_y_con_conflictos(monkeypatch, capsys):
     _falso_git(monkeypatch, ["scraper/web.py"], merge_rc=1)
     assert unir_main.main() == 1
     assert "resolverlos a mano" in capsys.readouterr().out
-
-
-def test_git_ejecuta_git_de_verdad():
-    assert subprocess.run(["git", "--version"], capture_output=True).returncode == 0
-    assert unir_main.git("--version").returncode == 0

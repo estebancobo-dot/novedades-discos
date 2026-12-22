@@ -326,15 +326,8 @@ enriquecimiento:
     theaudiodb: {activo: true, max_por_carga: 1200, solo_si_sin_resolver: true, refrescar_dias: 180}   # género/estilo del artista (clave pública 123). E4 (13-dic, medido con la rama datos): SE MANTIENE, 1.080 discos tienen subgénero útil solo por ella; E2: solo se pregunta si lo demás no resolvió, y con tope se empieza por los artistas sin consultar
     itunes: {activo: false}    # desactivado: bloqueó (403) dos veces el 28-nov-2026; regla del usuario: ante un bloqueo, no insistir
   # Mapeo de etiquetas con la API de pago de Anthropic: DESACTIVADO (decisión del usuario: sin gasto).
-  # El LLM se usa con el plan Pro a través de Claude Code (Action con CLAUDE_CODE_OAUTH_TOKEN, ver
-  # .github/workflows/semanal.yml, o en una sesión) mediante scraper.etiquetas_llm. Wikidata, siempre.
-  llm:
-    activo: false
-    variable_clave: ANTHROPIC_API_KEY
-    modelo: claude-opus-5-5          # claude-haiku-5-5 sería ~40 veces más barato
-    esfuerzo: low                    # clasificar etiquetas no necesita razonar mucho
-    lote: 50                         # etiquetas por petición
-    max_etiquetas_por_ejecucion: 600
+  # Si alguna vez quedan etiquetas que Wikidata no resuelve, se contestan en una sesión con scraper.etiquetas_llm (plan Pro).
+  llm: {activo: false}
 
 rutas:
   fuentes: data/fuentes.yaml

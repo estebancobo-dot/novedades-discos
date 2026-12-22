@@ -1,7 +1,7 @@
 # Política de clasificación (N9.102-2.5, 13-dic-2026): TODOS los pesos y umbrales con los que scraper/clasificar.py decide
 # subgéneros y familias. En el código no hay ninguna cifra de estas: si falta una clave, falla en voz alta.
 # Lo musical (subgéneros, alias, genéricas, géneros ajenos) sigue en data/taxonomia.yaml. Los subgéneros nuevos NUNCA se
-# crean aquí: se proponen (data/taxonomia_propuesta.yaml).
+# crean aquí: se proponen al usuario.
 # Orden de prioridad de `reglas`: lo que ponga data/taxonomia.yaml → reglas (útil en pruebas) > este fichero.
 
 # Cómo se decide: «puntos» (suma de pesos por origen, el de producción) | «evidencias» (fuentes distintas, N9.102-2.6: todavía

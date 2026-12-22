@@ -448,3 +448,9 @@ def test_un_paso_informativo_no_puede_parar_la_publicacion():
     w = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github/workflows/pruebas.yml").read_text(encoding="utf-8"))
     sin = [p.get("name") for t in w["jobs"].values() for p in t["steps"] if p.get("continue-on-error") is True and not p.get("timeout-minutes")]
     assert not sin, sin
+
+
+def test_la_carga_no_usa_claude():
+    """N9.320: el paso no contestaba nada desde el 28-nov y llevaba una contraseña a la carga."""
+    from pathlib import Path
+    assert "claude" not in (Path(__file__).resolve().parents[1] / ".github/workflows/semanal.yml").read_text(encoding="utf-8").lower()
