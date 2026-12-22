@@ -39,10 +39,13 @@ test('Mi música: lo guardado va primero', async ({ page, datos }) => {
 
 test('la foto del artista se pide directa, y quien no tiene enseña su inicial', async ({ page }) => {
   const H = '63ee5c28add70150aaff4f33371ab5a5'; let foto = H;
-  await page.route('**/data/artistas/turnstile.json*', async r => { const x = await (await r.fetch()).json(); x.artistas[0].dz = { id: 1, fans: 9, foto }; x.parecidos = [{ k: 'a', n: 'A', dz: 2, foto: H }, { k: 'b', n: 'B' }]; await r.fulfill({ json: x }); });
+  await page.route('**/data/artistas/turnstile.json*', async r => { const x = await (await r.fetch()).json(); x.artistas[0].dz = { id: 1, fans: 9, foto }; x.parecidos = [{ k: 'a', n: 'A', dz: 2, foto: H }, { k: 'b', n: '(Black Sabbath)' }, { k: 'c', n: 'C', dz: 3, foto: '' }]; await r.fulfill({ json: x }); });
   await page.goto('./?artista=Turnstile');
   await expect(page.locator('.a-foto img')).toHaveAttribute('src', `https://cdn-images.dzcdn.net/images/artist/${H}/500x500-000000-80-0-0.jpg`);
   await expect(page.locator('.a-par img')).toHaveCount(1); await expect(page.locator('.a-par img')).toHaveAttribute('src', new RegExp(`${H}/120x120`));
+  expect(await page.locator('.a-par:not(:has(img))').evaluateAll(l => l.map(b => getComputedStyle(b, '::before').content))).toEqual(['"B"', '"C"']);
   foto = ''; await page.reload();
   await expect(page.locator('.a-mono').first()).toHaveText('T'); await expect(page.locator('.a-foto')).toHaveCount(0);
+  const [volver, nombre] = await Promise.all(['.pagina-barra .volver', '.a-nombre'].map(s => page.locator(s).first().boundingBox()));
+  if (volver && nombre) expect(nombre.y >= volver.y + volver.height || nombre.x >= volver.x + volver.width, `«←» pisa el nombre: ${JSON.stringify([volver, nombre])}`).toBe(true);
 });
