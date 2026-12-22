@@ -3,7 +3,8 @@
 GitHub Pages admite 1 GB por sitio: las portadas viven en un repositorio por año («portadas-2025», …) y la web principal las pide allí. Lo lanza la Action de
 cada repositorio, que lee sus años en `config.json`. Salen solo de Cover Art Archive (Deezer no deja copiar las suyas): una descarga de 1.200 px por disco y dos
 copias en AVIF, `p/<2 letras>/<id>-400.avif` y `-800.avif`. `indice.json` dice cuáles hay ({id: lado de la grande}); `sin.json`, las que allí no existen.
-Reanudable: lo hecho no se repite. Un 403, 429 o 503 para la ejecución (no se insiste): sigue en la próxima."""
+`tonos.json`, el color medio de cada una (lo que se ve en su hueco mientras llega).
+La web lee las tres listas de `data/portadas_anio.json` (la escribe la fase `portadas`, con `bajar_listas`). Reanudable: lo hecho no se repite. Un 403, 429 o 503 para la ejecución (no se insiste): sigue en la próxima."""
 from __future__ import annotations
 
 import concurrent.futures
@@ -15,10 +16,11 @@ import re
 import sys
 import time
 
-from .config import RAIZ, cargar_config
+from .config import RAIZ, cargar_config, ruta
 from .http import Bloqueado, EstadoHTTP, Navegador, Prohibido
 from .portadas import guardar_atomico
 
+LISTAS = "data/portadas_anio.json"
 RX_CAA = re.compile(r"coverartarchive\.org/release-group/([0-9a-f-]{36})/")
 
 
@@ -49,6 +51,32 @@ def copias(datos: bytes, lados: tuple[int, int], calidad: int) -> tuple[bytes, b
         ImageOps.fit(im, (n, n), Image.LANCZOS).save(b, "avif", quality=calidad, speed=6)
         salida.append((b.getvalue(), n))
     return salida[0][0], salida[1][0], salida[1][1]
+
+
+def color_medio(fichero: str) -> str:
+    from PIL import Image
+    with Image.open(fichero) as im:
+        return "%02x%02x%02x" % im.convert("RGB").resize((1, 1), Image.Resampling.BOX).getpixel((0, 0))
+
+
+def bajar_listas(cfg: dict, nav) -> int:
+    """data/portadas_anio.json = {repositorio: {id: color}}: qué portadas puede pedir la web a cada repositorio. Si uno no contesta, se queda su lista anterior."""
+    pc, p = cfg.get("portadas_anio") or {}, ruta(LISTAS)
+    listas = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    for repo in pc.get("repositorios") or []:
+        leer = lambda n: json.loads(nav.get(f"{pc['base']}{repo}/{n}.json", usar_cache=False, guardar=False).texto)
+        try:
+            indice = leer("indice")
+        except (Bloqueado, Prohibido, OSError, ValueError) as e:
+            print(f"Portadas de {repo}: sin lista nueva ({e})")
+            continue
+        try:
+            tonos = leer("tonos")
+        except (Bloqueado, Prohibido, OSError, ValueError):
+            tonos = {}                                   # el color es un adorno: sin él, el hueco sale gris
+        listas[repo] = {rg: tonos.get(rg, "") for rg in indice}
+    guardar_atomico(p, json.dumps(listas, sort_keys=True, separators=(",", ":")).encode())
+    return sum(map(len, listas.values()))
 
 
 def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, hoy: dt.date, limite: int | None = None, reloj=time.monotonic) -> dict:
@@ -114,6 +142,11 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, ho
         for x in en_vuelo:
             recoger(*x)
     guardar()
+    tonos = leer("tonos.json")
+    for rg in indice:
+        if rg not in tonos and os.path.exists(f := os.path.join(carpeta, "p", rg[:2], f"{rg}-{lados[0]}.avif")):
+            tonos[rg] = color_medio(f)
+    guardar_atomico(os.path.join(carpeta, "tonos.json"), json.dumps(tonos, sort_keys=True, separators=(",", ":")).encode())
     r["quedan"] = len(cola) - r["hechas"] - r["sin"]
     return r
 

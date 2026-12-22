@@ -121,6 +121,8 @@ def _absoluta(u: str | None) -> str | None:
     """N9.103-6.1: og:image y las imágenes del RSS necesitan la dirección completa: una copia propia (img/…) lleva delante la de la web; sin ella (carpeta de prueba) no se usa."""
     if not u:
         return None
+    if m := re.search(r"/([0-9a-f-]{36})-\d+\.avif$", u):       # N9.503: WhatsApp y los lectores de RSS no abren AVIF: el jpg del original
+        return f"https://coverartarchive.org/release-group/{m[1]}/front-500"
     if re.match(r"https?://", u):
         return u
     return URL_WEB + u if URL_WEB else None

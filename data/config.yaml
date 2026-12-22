@@ -500,6 +500,7 @@ validacion:
   # N9.84/A12: un fichero de git pesa como mucho `limite_mib` (aviso de GitHub a 50 MiB, bloqueo a 100 MiB)
   tamano_ficheros: {limite_mib: 100, aviso_pct: 85, fallo_pct: 95}   # N9.309: el límite duro de GitHub es 100 MB (el aviso de 50 MiB es solo de empuje); alarma a 85 MiB
   # N9.308: el sitio publicado (site/) no pasa de 1 GB en GitHub Pages; aviso al 85 %, fallo al 95 %
+  portadas_de_casa_pct_min: 98      # N9.527: parte de las portadas que sale de copias propias; por debajo, aviso
   tamano_sitio: {limite_mib: 1024, aviso_pct: 70, fallo_pct: 90}
   # Con la taxonomía de 9 familias (5-dic), una fuente de una familia también reseña estas otras (R13, coherencia con las fuentes)
   # N0.12: Get Ready to Rock y Louder (rock) reseñan también blues y folk; KLOF y Americana UK (americana) reseñan indie y rock experimental. Revisado a mano sobre una muestra: la clasificación es correcta.
@@ -631,6 +632,7 @@ portadas:                  # copia de las portadas lentas de Cover Art Archive a
   diaria_minimo: 5         # N9.481: el proceso diario (portadas.yml) solo corre si al menos estas portadas de inicio vienen de webs ajenas
   max_por_ejecucion: 600
   intervalo: 3             # segundos entre peticiones (a 1,2 s Cover Art Archive respondió 429 tras 124)
+  no_copiar: [dzcdn.net]   # N9.503: las condiciones de Deezer prohíben guardar copia: sus fotos solo se enlazan
   reintento_dias: 60       # las que no tiene (404) no se vuelven a pedir hasta pasado este tiempo
   max_kb_caa: 100          # D.2.3: ninguna portada CAA copiada pesa más (se recomprime)
   retina: true             # D.2.3: baja la de 500 px y guarda también esa (id@2x.jpg) para pantallas retina; la normal es de 250 px
@@ -661,6 +663,8 @@ portadas:                  # copia de las portadas lentas de Cover Art Archive a
 
 # N9.503: portadas de cada año en su propio repositorio (scraper/portadas_anio.py; lo lanza la Action de «portadas-AAAA»). GitHub Pages admite 1 GB por sitio
 portadas_anio:
+  base: https://estebancobo-dot.github.io/portadas-   # + año del repositorio; la misma dirección en site/js/01-base.js (PORTADAS_ANIO)
+  repositorios: ["2025", "2026"]
   lados: [400, 800]        # tarjeta y vista grande (Pixel 9a: 184 y 380 px × 2,6)
   calidad: 50              # AVIF: 14,7 y 46,5 KB de media en 39 portadas (22-dic)
   intervalo: 3             # segundos entre peticiones: a 1,2 s Cover Art Archive respondió 429 tras 124

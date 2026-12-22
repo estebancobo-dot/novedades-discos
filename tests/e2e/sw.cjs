@@ -3,13 +3,18 @@
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os');
 const { chromium } = require('playwright');
 const root = path.resolve(process.argv[2] || 'site');
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sw-')); fs.cpSync(root, tmp, { recursive: true });   // copia: el test cambia los datos
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sw-')); for (const x of fs.readdirSync(root)) if (!['data', 'img', 'd', 'a'].includes(x)) fs.cpSync(path.join(root, x), path.join(tmp, x), { recursive: true });   // copia: el test cambia los datos
+const VERSION = /const VERSION = "(v\d+)"/.exec(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'))[1];
+// N9.503: una portada propia y una de «portadas-<año>» (otro repositorio, mismo dominio)
+const RG = '01234567-89ab-cdef-0123-456789abcdef', FOTOS = ['/img/p/0123456789abcdef.webp', `/portadas-2025/p/01/${RG}-400.avif`];
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
 fs.mkdirSync(path.join(tmp, 'data'), { recursive: true }); fs.writeFileSync(path.join(tmp, 'data/inicio.json'), '{"v":1}'); fs.writeFileSync(path.join(tmp, 'data/otro.json'), '{"o":1}');
 const hits = {}; let fallos = 0;
 const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALLA ') + m); if (!c) fallos++; };
 const tipos = { json: 'application/json', js: 'text/javascript', html: 'text/html', css: 'text/css' };
 const srv = http.createServer((q, r) => {
   const u = q.url.split('?')[0]; hits[u] = (hits[u] || 0) + 1;
+  if (FOTOS.includes(u)) { r.setHeader('content-type', 'image/png'); r.setHeader('cache-control', 'no-store'); return r.end(PNG); }
   if (u === '/data/parcial.json') { r.statusCode = 206; r.setHeader('content-range', 'bytes 0-1/3'); return r.end('{}'); }
   const f = path.join(tmp, u === '/' ? 'index.html' : u);
   if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.statusCode = 404; return r.end('no'); }
@@ -24,7 +29,7 @@ const srv = http.createServer((q, r) => {
   await p.evaluate(() => navigator.serviceWorker.register('sw.js')); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(1500);
   await p.reload(); await p.waitForTimeout(500);
   ok(await p.evaluate(() => !!navigator.serviceWorker.controller), 'la página está controlada por el SW');
-  const caches0 = await p.evaluate(() => caches.keys()); ok(caches0.includes('v17'), 'caché de la versión v17 creada: ' + caches0.join(','));
+  const caches0 = await p.evaluate(() => caches.keys()); ok(caches0.includes(VERSION), `caché de la versión ${VERSION} creada: ` + caches0.join(','));
   const h0 = () => hits['/data/inicio.json'] || 0;
   let n = h0(); ok(await get() === 1, '1ª lectura con SW (nada guardado): red'); ok(h0() === n + 1, '  → fue a la red una vez');
   fs.writeFileSync(path.join(tmp, 'data/inicio.json'), '{"v":2}'); n = h0();
@@ -32,17 +37,20 @@ const srv = http.createServer((q, r) => {
   ok(await get() === 2, '3ª lectura: ya es lo nuevo (2)'); await p.waitForTimeout(500);
   // con ?v= (una clave distinta por versión) no rompe y no acumula claves viejas
   ok(await get('data/inicio.json?v=aaa') === 2, 'inicio.json?v=aaa funciona'); await p.waitForTimeout(500); ok(await get('data/inicio.json?v=bbb') === 2, 'inicio.json?v=bbb funciona'); await p.waitForTimeout(500);
-  const conV = await p.evaluate(async () => (await (await caches.open('v17')).keys()).filter(k => k.url.includes('/data/inicio.json')).map(k => new URL(k.url).search));
+  const conV = await p.evaluate(async v => (await (await caches.open(v)).keys()).filter(k => k.url.includes('/data/inicio.json')).map(k => new URL(k.url).search), VERSION);
   ok(conV.length === 1, 'solo queda una clave de inicio.json en la caché: ' + JSON.stringify(conV));
   // cabeceras del navegador (Range / If-None-Match) no rompen: un fetch con cabecera propia pasa igual
   ok(await p.evaluate(async () => (await (await fetch('data/inicio.json', { headers: { 'x-prueba': '1' } })).json()).v) === 2, 'fetch con cabecera propia funciona');
   // 404 y 206 no se guardan
   ok(await get('data/noexiste.json') === 404, '404 se devuelve tal cual'); await p.waitForTimeout(300);
   ok(await get('data/parcial.json') === 206, '206 se devuelve tal cual'); await p.waitForTimeout(300);
-  const urls = await p.evaluate(async () => (await (await caches.open('v17')).keys()).map(k => new URL(k.url).pathname));
+  const urls = await p.evaluate(async v => (await (await caches.open(v)).keys()).map(k => new URL(k.url).pathname), VERSION);
   ok(!urls.includes('/data/noexiste.json') && !urls.includes('/data/parcial.json'), '404 y 206 no están en la caché');
   // offline: lo guardado se sirve
-  await ctx.setOffline(true); ok(await get() === 2, 'offline: sirve lo guardado (2)'); await ctx.setOffline(false);
+  const foto = u => p.evaluate(u => new Promise(res => { const i = new Image(); i.onload = () => res(i.naturalWidth); i.onerror = () => res(0); i.src = u; }), u);
+  for (const u of FOTOS) { await foto(u); await p.waitForTimeout(300); await foto(u + '#2'); ok(hits[u] === 1, `portada ${u.slice(0, 16)}…: la segunda vez sale del móvil (${hits[u]} petición)`); }
+  await ctx.setOffline(true); ok(await get() === 2, 'offline: sirve lo guardado (2)');
+  for (const u of FOTOS) ok(await foto(u + '#3') === 1, `sin conexión: se ve la portada ${u.slice(0, 16)}…`); await ctx.setOffline(false);
   // cachés viejas: se borran al activar la nueva versión
   await p.evaluate(async () => { await caches.open('v15'); await caches.open('v9'); });
   const ctx2 = await b.newContext(); const q = await ctx2.newPage(); await q.goto(base);

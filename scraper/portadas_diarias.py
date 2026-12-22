@@ -15,7 +15,7 @@ FASES_QUE_CHOCAN_DESDE = "clasificar_2"
 
 def decidir(inicio: dict, estado: dict, minimo: int = 5) -> tuple[bool, str]:
     """`inicio`: el índice publicado; `estado`: data/estado_pipeline.json de la rama `datos`."""
-    fuera = sum(1 for d in inicio.get("discos") or [] if d.get("portada") and not str(d["portada"]).startswith("img/"))
+    fuera = sum(1 for d in inicio.get("discos") or [] if d.get("portada") and not str(d["portada"]).startswith(("img/", "pa:", "dz:")))      # las de Deezer no se pueden copiar
     sin_miniaturas = not inicio.get("variantes_propias")
     if not estado.get("terminada") and ((estado.get("fases") or {}).get(FASES_QUE_CHOCAN_DESDE) or {}).get("estado") in ("en_curso", "hecha"):
         return False, "la carga grande ya va por el final y copia las portadas ella misma"

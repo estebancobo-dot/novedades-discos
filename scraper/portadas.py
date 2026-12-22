@@ -292,7 +292,7 @@ def _relevancia(d: dict) -> int:
 
 
 def pendientes_propias(discos: list[dict], existentes: set[str], sin: dict, hoy: dt.date, reintento_dias: int, desde: str, limite: int | None = None,
-                       fuera: bool = False) -> list[tuple[str, str]]:
+                       fuera: bool = False, no_copiar=()) -> list[tuple[str, str]]:
     """(dirección de la fuente, nombre) de las portadas que aún no tienen copia propia; primero las de la ventana de inicio, de las más cercanas a hoy.
     N9.120: con `fuera`, si queda hueco en el tope, siguen los discos anteriores a la ventana que más se enseñan en Lo mejor, Mi música, parecidos y artista (con reseñas o en listas)."""
     cola, vistos = [], set()
@@ -302,7 +302,7 @@ def pendientes_propias(discos: list[dict], existentes: set[str], sin: dict, hoy:
         if not f:
             return False
         n = nombre_propia(f)
-        if n in existentes or n in vistos:
+        if n in existentes or n in vistos or host_en(urllib.parse.urlparse(f).netloc, no_copiar):
             return False
         ultimo = sin.get(n)
         if ultimo and (hoy - dt.date.fromisoformat(ultimo)).days < reintento_dias:
@@ -402,7 +402,7 @@ def copiar_propias(discos, cfg, hoy, reloj=time.monotonic) -> int:
     sin = json.load(open(p_sin, encoding="utf-8")) if os.path.exists(p_sin) else {}
     desde = ventana_desde(hoy, int(web.get("inicio_meses", 5)))
     cola = pendientes_propias(discos, existentes, sin, hoy, int(pc.get("reintento_dias", 60)), desde, int(pc.get("propias_max_por_ejecucion", 500)),
-                             fuera=bool(pc.get("propias_fuera_ventana", False)))
+                             fuera=bool(pc.get("propias_fuera_ventana", False)), no_copiar=pc.get("no_copiar") or [])
     print(f"Portadas propias (webp ≤ {int(pc.get('propia_max_bytes', 12000))} bytes): {len(existentes)} hechas, {len(cola)} por hacer en esta ejecución")
     ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"
     tope_seg = float(pc.get("propias_max_seg", 1500))
@@ -646,6 +646,12 @@ def main() -> int:
     pc = cfg.get("portadas") or {}
     hoy = dt.date.today()
     discos = json.load(open(ruta(cfg["rutas"]["discos"]), encoding="utf-8"))
+    from .portadas_anio import RX_CAA as RX_ANIO, bajar_listas, navegador      # N9.503: las que ya están en el repositorio de su año no se copian aquí
+    if (cfg.get("portadas_anio") or {}).get("repositorios"):
+        print(f"Portadas en los repositorios de cada año: {bajar_listas(cfg, navegador(cfg))}")
+    listas = json.load(open(ruta("data/portadas_anio.json"), encoding="utf-8")) if os.path.exists(ruta("data/portadas_anio.json")) else {}
+    en_anio = {rg for x in listas.values() for rg in x}
+    discos = [d for d in discos if not ((m := RX_ANIO.search(d.get("portada") or "")) and m[1] in en_anio)]
     os.makedirs(ruta(CARPETA), exist_ok=True)
     tope_kb = int(pc.get("max_kb_caa", 0) or 0)
     if tope_kb:

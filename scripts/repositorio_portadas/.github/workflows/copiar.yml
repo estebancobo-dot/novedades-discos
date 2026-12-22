@@ -2,6 +2,8 @@ name: Copiar portadas
 
 # N9.503 (novedades-discos): copia las portadas que falten, las guarda y publica la web de fotos. Si queda trabajo, se lanza otra vez sola.
 on:
+  schedule:
+    - cron: "17 4 * * *"        # cada día, los discos nuevos; a otra hora que el otro repositorio (se turnan)
   workflow_dispatch:
     inputs:
       limite:
@@ -67,9 +69,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || { git commit -qm "Portadas: ${{ steps.copiar.outputs.hechas }} nuevas, quedan ${{ steps.copiar.outputs.quedan }}"; git push -q; }
+          git diff --cached --quiet || { git commit -qm "Portadas: ${{ steps.copiar.outputs.hechas }} nuevas, quedan ${{ steps.copiar.outputs.quedan }}"; git pull -q --rebase; git push -q; }     # por si alguien subió algo mientras copiaba
           du -sh --exclude=.git .
-          mkdir -p p ../web && cp -r p indice.json ../web/
+          mkdir -p p ../web && cp -r p *.json ../web/
       - uses: actions/upload-pages-artifact@v3
         with: {path: web}
       - uses: actions/deploy-pages@v4

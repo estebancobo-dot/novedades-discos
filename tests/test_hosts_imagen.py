@@ -4,7 +4,7 @@ import re
 from scraper import web
 from scraper.config import cargar_yaml, codigo_web, ruta
 
-HOSTS = ["cdn-images.dzcdn.net", "coverartarchive.org", ".bcbits.com", ".mzstatic.com"]
+HOSTS = ["cdn-images.dzcdn.net", "coverartarchive.org", ".bcbits.com", ".mzstatic.com", "estebancobo-dot.github.io"]
 
 
 def test_portada_permitida_solo_hosts_de_la_lista_o_copias_propias():

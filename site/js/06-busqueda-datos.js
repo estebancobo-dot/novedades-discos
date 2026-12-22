@@ -369,7 +369,7 @@ const artistasMios = () => [...new Set(Object.values(MI_LISTA).map(x => x.a).fil
 const bastaMias = () => estado.milista && !COMPLETO && !MIAS_FALLA && !!DATOS.mi_musica_artistas && artistasMios().length <= DATOS.mi_musica_artistas;
 const miasListas = () => artistasMios().every(a => ARTISTA_LISTO.has(claveArtista(a)));
 const cargarMias = () => Promise.all(artistasMios().filter(a => !ARTISTA_LISTO.has(claveArtista(a))).map(cargarDiscosArtista))
-  .then(() => { if (!miasListas() || Object.keys(MI_LISTA).some(id => !POR_ID[id])) MIAS_FALLA = true; });
+  .then(() => { if (!miasListas() || Object.keys(MI_LISTA).some(faltaDisco)) MIAS_FALLA = true; });
 const cargarNecesario = (anios = aniosNecesarios()) => bastaMias() ? cargarMias() : bastaBuscar() ? cargarBuscar(estado.q) : bastaTop() ? cargarTop(claveTop()) : clavesGenero().length ? cargarGenero(anios) : cargarAnios(anios);
 // N9.115: un rango antiguo (un año, un mes) por fechas se baja mes a mes, del más reciente al más antiguo (data/mes/AAAA-MM.json): se ve al llegar el primero
 const MESES = new Map(); let MES_FALLA = false;
@@ -424,12 +424,30 @@ const artistaLocal = () => !!estado.artista && (ARTISTA_LISTO.has(claveArtista(e
 // `RADAR_EXTRA`: discos de «Under the radar» que caen en la parte de `inicio_resto.json` (van en `inicio.json` como `radar_discos`); ya están en POR_ID, pero no en DATOS.discos
 // hasta que llega su parte: entonces se reutiliza ese mismo objeto (`RADAR_PEND`)
 const RADAR_EXTRA = [], RADAR_PEND = new Set();
+// N9.115: lo guardado en Mi música lleva lo justo para pintar su tarjeta; esa copia se enseña al abrir y la completa el disco de verdad en cuanto llega
+const PROVISIONAL = new Set();
+const copiaMinima = d => Object.fromEntries(["portada", "sello", "subgeneros", "familias", "nota", "n_resenas", "n_notas", "fama", "tipo", "destacado", "pais", "fecha_exacta"].filter(k => d[k] != null).map(k => [k, d[k]]));
+const faltaDisco = id => !POR_ID[id] || PROVISIONAL.has(POR_ID[id]);
+function ponerGuardados() {
+  const ds = Object.entries(MI_LISTA).filter(([id, x]) => !POR_ID[id] && x.d && x.f).map(([id, x]) => ({ id, artista: x.a, titulo: x.t, fecha: x.f, subgeneros: [], familias: [], n_resenas: 0, n_notas: 0, ...x.d }));
+  mezclarDiscos(ds); for (const d of ds) PROVISIONAL.add(d);
+  return Object.keys(MI_LISTA).length > 0 && Object.keys(MI_LISTA).every(id => POR_ID[id]);
+}
+// con los datos de verdad: se renueva la copia de cada guardado y se quitan las provisionales que ya no existen en la web (salen como «perdidos»)
+function renovarGuardados() {
+  let cambia = false;
+  if (COMPLETO && !FALLO_COMPLETO) for (const d of PROVISIONAL) { delete POR_ID[d.id]; const i = DATOS.discos.indexOf(d); if (i >= 0) DATOS.discos.splice(i, 1); PROVISIONAL.delete(d); }
+  for (const [id, x] of Object.entries(MI_LISTA)) { if (faltaDisco(id)) continue;
+    const n = copiaMinima(POR_ID[id]); if (JSON.stringify(n) !== JSON.stringify(x.d)) { x.d = n; cambia = true; } }
+  if (cambia) local.set("milista", MI_LISTA);
+}
 function sumarDisco(d0, resto = false) {
-  const v = POR_ID[d0.id]; if (v && !RADAR_PEND.has(v)) return;
+  const v = POR_ID[d0.id]; if (v && PROVISIONAL.delete(v)) { Object.assign(v, d0); if (!resto) VISTAS.nuevos.push(v); return; }
+  if (v && !RADAR_PEND.has(v)) return;
   const d = v || d0; RADAR_PEND.delete(d); POR_ID[d.id] = d; DATOS.discos.push(d); if (!resto) VISTAS.nuevos.push(d);
 }
 function mezclarDiscos(ds, resto = false) {
-  normalizar(ds.filter(d => !POR_ID[d.id]));
+  normalizar(ds.filter(d => faltaDisco(d.id)));
   for (const d of ds) sumarDisco(d, resto);
 }
 function cargarInicio() {
@@ -449,7 +467,7 @@ function necesitaCompleto() {
   if (INICIO_PENDIENTE && !sobraInicio()) return true;
   if (bastaBuscar()) return BUSCAR.get(claveBuscar(estado.q)) !== true;
   if (bastaTop()) return !anioCargado(String(estado.anio)) && !TOP_LISTO.has(claveTop());
-  if (bastaMias()) return !miasListas() || Object.keys(MI_LISTA).some(id => !POR_ID[id]);
+  if (bastaMias()) return !miasListas() || Object.keys(MI_LISTA).some(faltaDisco);
   if (RESTO_PENDIENTE && !sobraInicio() && pideResto()) return true;
   return !COMPLETO && !FALLO_COMPLETO && aniosNecesarios().some(a => !anioListo(a));
 }
@@ -564,9 +582,14 @@ function actualizar() {
       completarParcial(carga);
       return;
     }
+    if (estado.milista && ponerGuardados()) {      // N9.115: Mi música sale ya con lo guardado en el móvil, también sin conexión
+      escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
+      const paso = PASOS; carga.then(() => { renovarGuardados(); if (estado.milista && paso === PASOS && !necesitaCompleto()) conFoco(actualizar); });
+      return;
+    }
     escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
     const main = $("#contenido"); main.setAttribute("aria-busy", "true");
-    carga.then(() => { main.removeAttribute("aria-busy"); actualizar(); });
+    carga.then(() => { main.removeAttribute("aria-busy"); if (estado.milista) renovarGuardados(); actualizar(); });
     return;
   }
   escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();

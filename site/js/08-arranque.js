@@ -249,6 +249,10 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       abrirFicha(decodeURIComponent(m[1]));
     }
     addEventListener("popstate", e => {
+      const vuelta = VOLVIENDO; VOLVIENDO = false;
+      if (vuelta && $("#ficha").open) {          // se abrió otra ficha mientras se volvía de la anterior: se queda, con su propio paso
+        history[location.hash.includes("disco=") ? "replaceState" : "pushState"]({ ficha: true }, "", location.pathname + location.search + "#disco=" + enc(FICHA_ABIERTA)); FICHA_EN_HISTORIAL = true; return;
+      }
       if ($("#ficha").open && !location.hash.includes("disco=")) { FICHA_EN_HISTORIAL = false; cerrarFicha(); return; }
       // X6: «Atrás» vuelve a la sección o página anterior (y reabre la ficha si se venía de ella)
       PASOS = Math.max(0, (e.state && e.state.app) || 0);

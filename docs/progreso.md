@@ -7,7 +7,10 @@
 
 **En la web:** publicado el 22-dic el arreglo del parpadeo al recargar y del salto de la portada de la ficha. **Las fotos no están arregladas en todas las pantallas**: es el bloque 1.
 Publicado y comprobado después, el 22-dic: carga de fotos del navegador, años por meses, enlaces directos sin el índice entero, prueba por pantalla, cuatro formas de ver (N9.555),
-fotos en Géneros, parecidos, buscador y listas de 2025 y 2026 (N9.556 y N9.557). Lo siguiente, con una carga de datos que hay que avisar antes: copias propias en `portadas-2025` y `portadas-2026` (N9.503; probado con 20 en cada uno, falta el permiso del usuario para la copia entera) y portadas de 2019 a 2024 (N9.558).
+fotos en Géneros, parecidos, buscador y listas de 2025 y 2026 (N9.556 y N9.557). Copia entera de portadas en marcha desde el 22-dic a las 10:29 UTC (N9.503): 2025 primero; 2026, a las 17:47 UTC.
+**No subir nada a `portadas-2025` mientras copia**: su guardado final fallaría. Al acabar las dos: lanzar `fases=portadas,web` para que la web las use (`data/portadas_anio.json`), medir en la web publicada, quitar `site/img/caa` y las copias
+sacadas de Deezer, y buscar portada para los que no la tienen en Cover Art Archive.
+**Solo los años del catálogo** (22-dic, mensaje 479): no trabajar en 2019 a 2024.
 Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida principal.
 
 **Datos:** la carga completa terminó el 22-dic a las 04:49 UTC y está publicada. No hay ninguna en marcha.

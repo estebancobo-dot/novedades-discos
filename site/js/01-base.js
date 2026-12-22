@@ -84,9 +84,9 @@ function focoEncabezado() {
   h.focus({ preventScroll: true });
 }
 // N9.94 (F7): el cambio de pantalla (sección, artista, «atrás») es un fundido de 140 ms en lugar de un corte; sin navegador compatible, con «menos movimiento» o
-// bajo automatización (donde el repintado asíncrono estorba a las pruebas; una prueba concreta lo activa con window.__VT) se hace al instante, como siempre.
+// se hace al instante.
 function conTransicion(fn) {
-  const ok = document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches && (!navigator.webdriver || window.__VT);
+  const ok = document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!ok) { fn(); return; }
   try { document.startViewTransition(fn); } catch (e) { fn(); }
 }
@@ -278,13 +278,14 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   if (!grande && PRIORITARIAS > 0) PRIORITARIAS--;
   const alta = grande || (prioritaria && ALTAS++ < 2);
   const carga = alta ? ' loading="eager" fetchpriority="high"' : prioritaria ? ' loading="eager"' : "";   // la de la ficha nunca es perezosa: es lo primero que se mira
-  if (grande && url && d.portada && url !== d.portada) {
+  if (grande && url) {
     // ficha (N9.94, F5): la portada «base» es EXACTAMENTE la que ya se ve en el listado (misma dirección, ya en la caché: sale pintada en el primer
     // fotograma); la grande (600 px) se pide detrás y entra con un fundido cuando está descodificada, no por franjas
-    const g = urlGrande(url);
     const lista = document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"] .portada img`);
-    const base = lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc ? lista.currentSrc : portadaMediana(d.portada);
-    return `${vacia}<img class="base" src="${esc(base)}" alt="" decoding="${base === lista?.currentSrc ? "sync" : "async"}"><img class="grande" src="${esc(g)}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
+    const vista = lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc;
+    const base = `<img class="base" src="${esc(vista || portadaMediana(d.portada || url))}" alt="" decoding="${vista ? "sync" : "async"}"`;
+    if (d.portada && url !== d.portada) return `${vacia}${base}><img class="grande" src="${esc(urlGrande(url))}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
+    if (vista) return `${vacia}${base}${alt} onerror="portadaFallida(this)">`;          // N9.526: el esqueleto aún no sabe la grande: la misma foto del listado, no otra versión
   }
   if (!url) return vacia;
   // N9.94 (F6): las portadas que no están en la primera pantalla no llevan «src»: las pide el cargador (más abajo) solo si se quedan a la vista
@@ -303,15 +304,18 @@ window.portadaLista = portadaLista;
 // N9.102-4.2 (W2): solo se piden portadas de una lista cerrada de hosts (data/presupuesto_rendimiento.yaml → imagen_hosts; scraper/web.py la escribe en el índice como
 // `hosts_imagen`) o copias propias (img/…). Una portada de revista sin copia (americana-uk.com llegó a pesar 836 KB) no se pide: el disco sale con el marcador neutro.
 // El respaldo es solo para un índice antiguo sin la lista; tests/test_hosts_imagen.py comprueba que coincide con el yaml.
-const HOSTS_IMAGEN_RESPALDO = ["cdn-images.dzcdn.net", "coverartarchive.org", ".bcbits.com", ".mzstatic.com"];
+const HOSTS_IMAGEN_RESPALDO = ["cdn-images.dzcdn.net", "coverartarchive.org", ".bcbits.com", ".mzstatic.com", "estebancobo-dot.github.io"];
 function imagenPermitida(u) {
   if (!u || !/^https?:\/\//i.test(u)) return u || null;
   let h = ""; try { h = new URL(u).hostname.toLowerCase(); } catch (e) { return null; }
   return (DATOS?.hosts_imagen || HOSTS_IMAGEN_RESPALDO).some(x => x.startsWith(".") ? h.endsWith(x) : h === x) ? u : null;
 }
 // Portada abreviada en el índice ("caa:<id>", "dz:<id>"): debe coincidir con compactar_portada() de scraper/web.py.
+// N9.503: nuestras copias en AVIF (400 y 800 px), en el repositorio de su año: "pa:<año>/<id>". Debe coincidir con data/config.yaml → portadas_anio.base
+const PORTADAS_ANIO = "https://estebancobo-dot.github.io/portadas-", RX_ANIO = /\/portadas-\d+\/p\/..\/([0-9a-f-]{36})-\d+\.avif$/;
 function expandirPortada(u) {
   if (!u) return u;
+  if (u.startsWith("pa:")) return `${PORTADAS_ANIO}${u.slice(3, 7)}/p/${u.slice(8, 10)}/${u.slice(8)}-400.avif`;
   if (u.startsWith("caa:")) return `https://coverartarchive.org/release-group/${u.slice(4)}/front-250`;
   if (u.startsWith("dz:")) return `https://cdn-images.dzcdn.net/images/cover/${u.slice(3)}/250x250-000000-80-0-0.jpg`;
   return u;
@@ -325,6 +329,7 @@ let SIN_VARIANTES = false;
 function srcsetPortada(url) {
   if (!url) return null;
   if (RX_COPIA_PROPIA.test(url)) return SIN_VARIANTES ? null : `${url.replace(/\.webp$/, `-${COPIA_PEQUENA}.webp`)} ${COPIA_PEQUENA}w, ${url} ${COPIA_BASE}w`;
+  if (RX_ANIO.test(url)) return `${url} 400w, ${url.replace("-400.avif", "-800.avif")} 800w`;
   if (url.includes("coverartarchive.org") && url.endsWith("front-250")) return `${url} 250w, ${url.slice(0, -3)}500 500w`;
   if (url.includes("dzcdn.net") && url.includes("/250x250-")) return [250, 350, 500].map(n => `${url.replace("/250x250-", `/${n}x${n}-`).replace(/\.jpg$/, ".webp")} ${n}w`).join(", ");   // N9.94 (F6): webp, −46 % de bytes
   if (url.includes("mzstatic.com") && url.includes("/250x250bb")) return [250, 350, 500].map(n => `${url.replace("/250x250bb", `/${n}x${n}bb`)} ${n}w`).join(", ");
@@ -363,6 +368,8 @@ function portadaFallida(img) {
   const actual = img.currentSrc || img.src || "";
   const v = RX_VARIANTE_PROPIA.exec(actual);      // N9.119: la variante (200 o 1000) aún no existe: la copia de 400 px de siempre
   if (v && !img.dataset.base) { SIN_VARIANTES = SIN_VARIANTES || actual.includes(`-${COPIA_PEQUENA}.webp`); img.dataset.base = "1"; img.removeAttribute("srcset"); img.src = `img/p/${v[1]}.webp`; return; }
+  const a = RX_ANIO.exec(actual);                  // N9.503: nuestra copia no llega (o el navegador no abre AVIF): el original
+  if (a) { img.removeAttribute("srcset"); img.src = `https://coverartarchive.org/release-group/${a[1]}/front-500`; return; }
   if (/\/\d+x\d+-000000-80-0-0\.webp$/.test(actual) && !img.dataset.jpg) {       // N9.94: la webp no está: la jpg de siempre (la grande de la ficha, a su tamaño)
     img.dataset.jpg = "1"; img.removeAttribute("srcset");
     img.src = img.classList.contains("grande") ? actual.replace(/\.webp$/, ".jpg") : actual.replace(/\/\d+x\d+-000000-80-0-0\.webp$/, "/250x250-000000-80-0-0.jpg"); return;
