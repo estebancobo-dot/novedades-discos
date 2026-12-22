@@ -26,23 +26,25 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 - `data/inicio.json`: 1.497 discos, 133 KB comprimido (tope 150, X160). `inicio_resto.json`: el resto de los primeros meses.
 - `data/anio/<año>.json`, en un proceso aparte (Worker) y por trozos de 250 para no parar la pantalla. Solo se pide al llegar bajando o con un filtro que lo necesita.
 - `data/top/<año>-<familia>.json` (Lo mejor), `data/buscar/<trozo>.json`, `data/genero/<género>-<año>.json`, `data/mejores/<año>.json`, `data/listas/<año>.json`.
-- `data/d/<id>.json`, unos 2 KB: la ficha entera con «Parecidos». Si falta, `data/fichas/` (N9.506 propone quitarlo).
+- `data/d/<id>.json`, unos 2 KB: la ficha entera con «Parecidos».
 - `data/artistas/<clave>.json` + `data/base.json`: abrir un artista directo no pide el índice (antes 1.956 KB, ahora unos 145).
 - También se publican `d/<id>.html` y `a/<clave>.html` (para compartir y buscadores), `sitemap.xml`, RSS y calendarios `.ics`.
 
 ### Pantallas
-- **Cabecera**: marca, buscador, Filtros, pestañas de familia (la última, Géneros), chips de fechas (Recientes = 5 meses, semana, 30 días, año, todo) y ★ Destacados. En móvil se esconde al bajar.
+- **Cabecera**: marca, buscador, Filtros, pestañas de familia (la última, Géneros), chips de fechas (Recientes = 5 meses, semana, 30 días, año, todo) y ★ Destacados. En móvil solo la fila del buscador queda pegada (se esconde al bajar); lo ya marcado arriba no se repite como etiqueta (N9.564).
   Cuatro destinos: Novedades, Lo mejor, Próximos, Mi música. Barra inferior por debajo de 760 px; dentro de la cabecera desde 900.
 - **Novedades**, en este orden: tus artistas, esta semana, mejores notas del mes, imprescindibles, poco conocidos con buena nota, a seguir, destacados, próximos, semanas anteriores.
   Con filtros: por meses, o por días si el tramo es de 31 días o menos, en tandas de 30. Tres vistas: rejilla, lista y tabla (100 filas por tanda; en móvil, fila de dos líneas).
 - **Lo mejor**: año (100), mes (50) y semana (20), un disco por artista. Nota = (nota × n + 7 × 2) / (n + 2), para que una sola reseña no gane. La semana y el mes abren en el último periodo con reseñas.
   Debajo, las listas de cada medio y «tal día como hoy».
 - **Próximos**: calendario o los 30 más esperados. **Géneros**: lista con recuentos; abrir uno enseña todas las fechas sin bajar los años enteros.
-- **Mi música**: guardados, escuchados y artistas seguidos; copia en fichero y pegar una lista de artistas.
+- **Mi música**: primero lo guardado (para escuchar, favoritos, escuchados) y detrás los artistas seguidos y sus otros discos; copia en fichero y pegar una lista de artistas.
 - **Ficha** (ventana `<dialog>`): portada ampliable, datos etiqueta → valor, nota con palabra, Escuchar y Comprar, guardar, críticas (6 visibles, con filtro si hay 3 notas), canciones con la más
   escuchada, más del artista, parecidos con su motivo, compartir, calendario y avisar de un error (abre un aviso en GitHub).
-- **Artista**: foto o monograma, origen, años, miembros, biografía de Wikipedia, discografía con nota y orden, próximos, parecidos y «buscar en otras webs». En móvil, los discos van antes que la biografía.
-- **Buscador**: principio de palabra, hasta 8 sugerencias (4 artistas), tolera erratas, busca en todos los años aunque haya rango de fechas.
+- **Artista**: foto o monograma, origen, años, miembros, biografía de Wikipedia, discografía con nota y orden, próximos, parecidos y «buscar en otras webs». En móvil, los discos van antes que la biografía. El nombre va sobre
+  la foto, y la gráfica por años y los enlaces, detrás de los discos: el primero empieza antes del 82 % de la pantalla (antes, al 107 %).
+- **Géneros y Sellos**: dos índices con un botón para cada uno (`?generos=1`, `?generos=sellos`). Los sellos salen de `data/nombres.json`; las formas de escribir el mismo se juntan al preparar la web con `data/sellos.yaml` (N9.490).
+- **Buscador** (N9.491): hasta 8 sugerencias en grupos (artistas, discos, canciones, sellos), lo más conocido primero; tolera erratas y busca en todos los años. Al tocarlo pide `data/nombres.json` (175 KB comprimido); `data/titulos.json` (157 KB) solo si nada casa. Lista fija de búsquedas: `tests/e2e/busquedas.json` (X312). Un sello se abre con su trozo de `data/buscar/`. Las canciones están en `data/canciones/<clave>.json`, las 400 más oídas por clave (N9.563); no toleran erratas.
 - **Filtros**: orden, vista, fechas, nota, con reseñas, de mis artistas, sello, país, medio, subgéneros, suscribirse, idioma. Los activos salen como chips que se quitan. Todo va en la dirección.
 
 ### Cómo se cargan las portadas
@@ -60,13 +62,15 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 - El primer disco empieza antes del 45 % de la pantalla (X2). Título a 2 líneas con altura reservada. Portadas: lista 88 px, parecidos 112, más del artista 160, discografía 64, foto de artista 144.
 - «Ver N discos» en el botón de Filtros. Una pantalla vacía dice por qué y ofrece salida. «Atrás» deshace un paso cada vez y devuelve la posición.
 - Lo que cambia sin recargar se anuncia a los lectores de pantalla (`#vivo`); el foco vuelve a la tarjeta al cerrar la ficha; se respeta «menos movimiento»; títulos en inglés con `lang="en"`.
-- El tema claro u oscuro lo decide el sistema.
+- Tema: el del móvil, o claro u oscuro elegido en Filtros («Tema», guardado en `nd:tema`). `ponerTema` está en `index.html` para que no haya destello, y cambia también la barra del navegador (N9.473).
 
 ### Límites del alojamiento
 GitHub Pages: 1 GB de sitio y 100 GB al mes orientativos, caché fija de 10 minutos, sin cabeceras propias. **El 22-dic la validación midió 779 MB, el 73 %** (el documento anterior anotaba 422 MB el 21-dic; no se ha mirado por qué sube tanto); la validación avisa al 70 % y
 falla al 90 %. Cloudflare Pages gratis no vale: 20.000 ficheros como máximo y hay más de 75.000.
 
 ### Trampas (para no volver a caer)
+- **GitHub Pages corta a quien pide demasiado seguido** (429, «Rate limit exceeded»; no publica la cifra). Le pasó a la prueba de pantallas el 22-dic tras 40 pantallas en 40 s sin guardar nada. Un visitante pide
+  de 14 a 31 ficheros por pantalla. Las pruebas contra la web publicada piden cada fichero una vez (`tests/e2e/pantallas/web.cjs`).
 - La web **se comporta distinto con un robot**: sin esqueleto de ficha (07-ficha.js:292) y sin transición (01-base.js:89) si `navigator.webdriver`. Ya escondió un parpadeo que el usuario sí veía.
 - El indicador oficial de saltos (CLS) **no ve el parpadeo**: hay que mirar fotogramas y contar imágenes quitadas y repetidas.
 - El Lighthouse simulado dice 3,0-4,1 s donde lo observado es 0,3-0,6 s: no perseguir esa cifra.
@@ -99,7 +103,8 @@ falla al 90 %. Cloudflare Pages gratis no vale: 20.000 ficheros como máximo y h
 
 ### Qué se mide solo
 En cada subida: `web.mjs` en tres partes, `fluidez.cjs` tres veces, `vitales.cjs` (tiempos + axe en portada, ficha y artista) y WebKit informativo. Tras publicar: `publicada.cjs` contra la web real.
-No los lanza nadie: `sw.cjs`, `novedades_artistas.cjs`, `parecidos_motivo.cjs`, `revision_pantallas.cjs`, `auditoria_visual.cjs`, `vistas_hermanas.cjs`, `rendimiento.cjs` (N9.545).
+Con Playwright Test (`pantallas/`), en dos idiomas y tres tamaños: cada pantalla en sus cuatro vistas, contraste, tamaños y foco con axe-core (`accesible.spec.cjs`) y las funciones que nadie más usa (`funciones.spec.cjs`).
+A mano, a propósito: `rendimiento.cjs` (móvil lento). Cualquier otro sin lanzar pone `tests/test_workflow.py` en rojo.
 
 ### Decisiones: lo adoptado de otras webs
 Nota en caja con palabra y barra (Metacritic); datos etiqueta → valor (AllMusic); orden por fama y listas de medios por año (AOTY); reseñas a 6 y listas a 5 plegadas; Escuchar y Comprar antes de la crítica
@@ -107,7 +112,7 @@ Nota en caja con palabra y barra (Metacritic); datos etiqueta → valor (AllMusi
 con sello, país y cita; calendario y RSS.
 
 ### Decisiones: lo descartado y por qué (no volver a proponer)
-- **Técnica**: Astro, Qwik, Svelte, módulos por pantalla, filtrar en un Worker, precarga especulativa de páginas (Safari no la tiene), miniatura borrosa en la lista, base de datos en el navegador.
+- **Técnica**: Astro, Qwik, módulos por pantalla, filtrar en un Worker, precarga especulativa de páginas (Safari no la tiene), miniatura borrosa en la lista, base de datos en el navegador.
 - **Librerías para unir la página ya escrita con los datos** (N9.504, 22-dic; 3 repeticiones, móvil con procesador 4 veces más lento, misma pantalla final en las tres). Se queda lo propio:
 
   | | Fotos que siguen puestas | Igual, pero con un disco nuevo delante | Tiempo | Peso |
@@ -116,12 +121,50 @@ con sello, país y cita; calendario y RSS.
   | idiomorph 0.8.0 | 2 de 2 | 0 de 1 | 9,2 ms | 10,6 KB |
   | morphdom 2.7.8 | 0 de 2 | 0 de 1 | 6,7 ms | no medido |
 
-  Preact, lit-html o Svelte no se han medido: obligan a reescribir todas las pantallas. Solo se vuelve a mirar si aparece un parpadeo que no se pueda quitar.
+- **Rehacer la web con Svelte o Preact** (N9.566, 22-dic; la misma lista de discos hecha de las tres maneras dentro de la web real; móvil de 412 px con procesador 4 veces más lento, mediana de 9; el tiempo incluye
+  colocar la página). Se queda lo propio: Preact empata y Svelte sale algo más lento; ninguna de las tres deja fotos a la vista en blanco al ver más o filtrar. Rehacer 3.280 líneas no daría nada que se note.
+
+  | | Abrir 120 discos | Ver 30 más | Filtrar por rock | Quitar el filtro | Ordenar por nota | Peso añadido |
+  |---|---|---|---|---|---|---|
+  | Lo propio | 100 ms | 56 ms | 125 ms | 113 ms | 147 ms | 0 |
+  | Preact 11.3.0 | 161 ms | 43 ms | 122 ms | 125 ms | 176 ms | 7 KB |
+  | Svelte 5.63.0 | 180 ms | 74 ms | 190 ms | 228 ms | 381 ms | 18 KB |
+
+  Repetido dos veces: los tiempos bailan hasta un 40 %, así que diferencias menores no cuentan. Lo que sí ahorraría un framework son unas 60 líneas propias que conservan las fotos (`02-portadas.js`).
+- **Pagefind o MiniSearch en lugar del buscador propio** (N9.507, 22-dic; mismos discos, artistas y sellos). Se queda lo propio. «Azar»: 300 nombres sacados al azar, 139 con una errata puesta por un programa.
+
+  | | Lo esperado entre los 3 primeros, lista fija | Azar | De ellos, con errata | Se baja una vez | Por búsqueda |
+  |---|---|---|---|---|---|
+  | Lo propio | 37 de 37 | 288 de 300 | 135 de 139 | 319 KB | 15 KB |
+  | MiniSearch 7.2.0 | 29 de 30 (sin canciones) | 270 de 300 | no separado | 1.753 KB; con canciones, 7.986 KB | 0 |
+  | Pagefind 1.6.0 | 18 de 30 (sin canciones) | 167 de 300 | 11 de 139 | 400 KB | 1 KB, y 39.199 ficheros más que publicar (157 MB) |
+
+  Los fallos del propio son sobre todo sellos muy pequeños y títulos de una palabra que comparten varios discos («forever», «rage»).
 - **Servidor**: avisos push, cuentas, comentarios, reseñas o notas de usuarios, boletín.
 - **Derechos**: reseña completa y logotipos de medios (se usan iniciales).
 - **Diseño**: pestañas o acordeones en la ficha, guardar desde la tarjeta, texto o sello en la rejilla, etiqueta EP/LP, rejilla de solo portadas, iconos de escucha en la tarjeta, filas a rayas, panel lateral
   en móvil, menú hamburguesa, selector de fecha propio, ficha como página aparte, historial de búsqueda, tutorial, nube de etiquetas, mapa de géneros, precios, contadores sociales.
 - **Propuesto descartar en este repaso, sin beneficio medible**: JSON-LD, partir el CSS por pantalla, resaltar la coincidencia del buscador, disco al azar, recuento en cada filtro (hoy solo en subgéneros).
+
+### Pantalla por pantalla frente a las otras webs (N9.561, 22-dic)
+Mirando capturas propias del 22-dic y las del usuario (AllMusic 17, AOTY 34, RYM 1). «—» en la decisión: ya la tenemos.
+
+| Pantalla | Qué tienen ellas | Aquí | Decisión |
+|---|---|---|---|
+| Listado | AllMusic y AOTY: portada grande a dos columnas, nota, semana a elegir, «Editors' Choice»; AllMusic, una frase de la reseña | igual; la frase, en la vista de lista | — |
+| | AOTY: noticias, reseñas de usuarios | no | descartado: sin fuente propia y sin cuentas |
+| Ficha | AllMusic: guardar, justo detrás del título; datos; servicio de escucha; canciones; parecidos; avisar de un error | todo; guardar estaba detrás de los datos (a 910 px, fuera de la primera pantalla) | hecho: a 664 px |
+| | Ninguna define los géneros en la ficha | cuatro párrafos antes de Escuchar | hecho: plegados; Escuchar pasa de 1.440 a 1.241 px y la crítica de 1.722 a 1.523 |
+| | AllMusic: reseña entera, «Moods and Themes», otras ediciones | no | descartado: derechos; sin fuente gratuita; un disco, una entrada |
+| | AOTY: notas y comentarios de usuarios, nota por canción | no | descartado: pide cuentas |
+| Artista | AllMusic y AOTY: foto, nombre y seguir arriba; discos con filtro por tipo y orden; parecidos | igual desde N9.567 | hecho |
+| | AllMusic: discos en los que participa (créditos) | solo en la ficha del disco | descartado: solo 879 de 18.362 discos traen créditos; habría algo que enseñar en 44 artistas |
+| Lo mejor | AOTY: por año, mes y semana, listas de cada medio, los más citados | igual | — |
+| | AOTY: por década | no | descartado: el catálogo es de 2025 en adelante |
+| Buscador | AOTY lo esconde en el menú; AllMusic, bajo el logotipo | siempre a la vista, con sugerencias y erratas | — |
+| Próximos | AOTY: más esperados | calendario y más esperados; el título ocupaba tres líneas | hecho: una línea |
+| Géneros y sellos | AOTY: lista de géneros | con foto y definición; sellos con buscador | — |
+| Mi música | AOTY y AllMusic: listas y colección | lo guardado salía detrás de hasta 24 discos ajenos | hecho: lo guardado, primero |
 
 ### Ideas de los estudios que siguen sin decidir
 Interruptor de tema (N9.473); vista fuera de Filtros (N9.474); separar Ajustes (idioma, suscripción) de Filtros; aviso en Mi música de que solo está en este navegador; marcar reseñas de pago; probar
@@ -157,13 +200,15 @@ Con fotos lentas y red de 1,6 Mbit/s (`tests/e2e/pantallas.cjs`, N9.525; se mide
 | Mi música | 3.533 → 1.751 | 3.983 → 2.199 |
 | Portada · recarga · bajar rápido | sin cambio | 2.035 · 2.464 · 3.523 |
 
+N9.573 (22-dic): una semana o un mes antiguos ya no esperan a `data/anio/` (710 KB): `mesesTramo()` baja solo sus meses (hasta cuatro, unos 65 KB cada uno).
+
 Lo que queda es el peso de cada foto y que casi todas vienen de fuera: copias propias (N9.503).
 
 **Tamaños (N9.554), medidos en los 105 pantallazos del usuario y 29 capturas de webs, en móvil:** listado AllMusic 160 px, AOTY 185, New Music Tracker 180, aquí 184. Ficha: casi todo el ancho en todas menos AOTY (208); aquí,
 todo. Foto de artista: todo el ancho en AllMusic y RYM, círculo de 170-208 en las otras; aquí todo el ancho (antes 144). Discos del artista: AOTY 120, New Music Tracker 180; aquí 184 (antes 64). Lo mejor: aquí 184 (antes 64).
 **Formas de ver (N9.555):** solo Rate Your Music deja elegir, con cuatro botones; aquí las mismas cuatro, encima del listado: cuadros 184 px, portadas grandes 380 (un disco por fila), lista 88 y compacta 44.
 **Fotos por pantalla (N9.556):** Géneros lleva una portada por género (`caras` en `base.json`), los artistas parecidos su foto (`dz` en el fichero del artista) y el buscador la portada en las sugerencias.
-**Todas las pantallas (N9.557):** `tests/e2e/matriz_vistas.cjs` recorre 30 pantallas y filtros por las cuatro vistas (120 casos; antes 48 de 112 mal). Los botones los pone `colocarBotonesVista()` donde falten.
+**Todas las pantallas (N9.557):** `tests/e2e/pantallas` (Playwright Test) recorre 30 pantallas y filtros por las cuatro vistas en cuatro proyectos (móvil en español, en inglés, móvil estrecho y escritorio), con la letra de Android; con `URL=…` mira la publicada, y `publicar.yml` lo hace siempre. Topes: primer disco antes del 48 % de la pantalla y cabecera pegada del 12 % como mucho. Los botones los pone `colocarBotonesVista()` en la fila del título.
 **Sin foto:** «Lo mejor» y las listas de 2019 a 2024 se quedan con texto (22-dic: el usuario no quiere más años); en las de 2025 y 2026, los discos que no están en la web. Cover Art Archive tardó 4,3 s por foto (N9.503).
 **Publicado el 22-dic, antes → después** (Pixel 9a emulado, una medida; ms hasta ver todas las fotos de la pantalla): portada 2.312 → 804, género 2.738 → 1.357, familia 2.620 → 1.205, año 1.504 → 1.029, Lo mejor 1.132 → 929,
 calendario 1.774 → 1.260, buscar 1.336 → 822, artista 1.244 → 980, Mi música 774 → 587, sello 1.601 → 1.136, ficha 1.368 → 298. Géneros no tenía fotos: 1.020. Quedan lentas la portada de los discos que no son nuestros (más de 5 s) y el final de la ficha (2,2 s).

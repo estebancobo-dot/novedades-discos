@@ -1,4 +1,4 @@
-"""Servicios externos sin red: MusicBrainz, Bandcamp, Deezer, iTunes y el radar, con respuestas
+"""Servicios externos sin red: MusicBrainz, Bandcamp, Deezer y el radar, con respuestas
 de ejemplo. Escenarios: coincidencia, homónimos, sin resultado, caché, red caída, bloqueo, límites."""
 import datetime as dt
 import json
@@ -18,7 +18,7 @@ class Nav:
     def __init__(self, fn):
         self.fn, self.pedidas = fn, []
 
-    def get(self, url, usar_cache=True, acepta=None):
+    def get(self, url, usar_cache=True, acepta=None, guardar=True):
         self.pedidas.append(url)
         v = self.fn(url)
         if isinstance(v, Exception):
@@ -163,7 +163,7 @@ def test_bandcamp_pagina_sin_datos_estructurados(tmp_path):
     assert bc.disco("T", "https://a.bandcamp.com/album/t", None) is None
 
 
-# ------------------------------------------------------------------ Deezer e iTunes
+# ------------------------------------------------------------------ Deezer
 def test_deezer_tipo_y_umbral(tmp_path):
     ex = Extras(Nav(lambda u: {"data": [
         {"id": 1, "title": "Hard Headed Woman (Single)", "artist": {"name": "Margo Price"}, "record_type": "single"},
@@ -173,15 +173,62 @@ def test_deezer_tipo_y_umbral(tmp_path):
     assert (d["id"], d["tipo"], d["pistas"], d["portada_grande"]) == (2, "album", 12, "c1000")
 
 
-def test_itunes_genero_y_servicio_bloqueado(tmp_path):
-    ex = Extras(Nav(lambda u: {"results": [{"collectionName": "Pieces", "artistName": "Ian Noe", "primaryGenreName": "Country",
-                                            "trackCount": 11, "releaseDate": "2026-09-05T07:00:00Z"}]}), {}, str(tmp_path / "x.json"))
-    assert ex.itunes("Ian Noe", "Pieces") == {"url": None, "genero": "Country", "pistas": 11, "fecha": "2026-09-05",
-                                              "portada": None, "portada_grande": None}     # sin portada en la respuesta
-    ex2 = Extras(Nav(lambda u: Bloqueado("itunes: 403")), {}, str(tmp_path / "y.json"))
-    assert ex2.itunes("A", "B") == {} and "itunes" in ex2.bloqueos
-    ex2.itunes("C", "D")
-    assert len(ex2.nav.pedidas) == 1                                         # no insiste en un servicio bloqueado
+def _album(i, titulo, tipo="album"):
+    return {"id": i, "title": titulo, "artist": {"name": "Occams Laser"}, "record_type": tipo, "nb_tracks": 9, "link": f"https://www.deezer.com/album/{i}",
+            "cover_medium": f"c{i}", "cover_xl": f"g{i}"}
+
+
+def test_deezer_por_el_enlace_de_musicbrainz_y_no_por_el_nombre(tmp_path):
+    """22-dic: «Odyssey of Noise Vol. IV» y «Vol. V» tenían en la web la misma ficha de Deezer, la de otro volumen."""
+    ex = Extras(Nav(lambda u: _album(915, "Odyssey of Noise Vol. IV") if u.endswith("/album/915") else {"data": [_album(172, "Odyssey of Noise Vol. II")]}),
+                {}, str(tmp_path / "x.json"))
+    d = ex.deezer_exacto("https://www.deezer.com/album/915", "Occams Laser", "Odyssey of Noise Vol. IV")
+    assert (d["id"], d["pistas"], d["portada_grande"]) == (915, 9, "g915") and len(ex.nav.pedidas) == 1
+    assert ex.deezer_exacto("https://www.deezer.com/album/915", "Occams Laser", "Odyssey of Noise Vol. IV") == d and len(ex.nav.pedidas) == 1
+    assert ex.deezer_exacto(None, "A", "B") == {} and ex.deezer_exacto("https://www.deezer.com/artist/3", "A", "B") == {} and len(ex.nav.pedidas) == 1
+
+
+def test_deezer_exacto_no_pide_nada_si_lo_buscado_por_nombre_ya_es_ese(tmp_path):
+    ex = Extras(Nav(lambda u: {"data": [_album(2, "Disco")]}), {}, str(tmp_path / "x.json"))
+    ex.deezer("Occams Laser", "Disco")
+    n = len(ex.nav.pedidas)
+    assert ex.deezer_exacto("https://www.deezer.com/es/album/2", "Occams Laser", "Disco")["id"] == 2 and len(ex.nav.pedidas) == n
+
+
+def test_deezer_exacto_que_ya_no_existe_se_recuerda(tmp_path):
+    ex = Extras(Nav(lambda u: {"error": {"code": 800}}), {}, str(tmp_path / "x.json"))
+    for _ in range(2):
+        assert ex.deezer_exacto("https://www.deezer.com/album/7", "A", "B") == {}
+    assert len(ex.nav.pedidas) == 1
+
+
+def test_al_cambiar_de_ficha_de_deezer_se_van_sus_canciones_y_su_portada():
+    from scraper.enriquecer import poner_deezer
+    viejo, nuevo = {"id": 1, "url": "u1", "portada": "p1"}, {"id": 2, "url": "u2", "portada": "p2"}
+    d = {"deezer": viejo, "canciones": [{"t": "de otro disco"}], "portada": "p1", "enlaces": {"deezer": "u1"}}
+    poner_deezer(d, nuevo)
+    assert d == {"deezer": nuevo, "canciones": [], "portada": None, "enlaces": {"deezer": "u2"}}
+    d = {"deezer": nuevo, "canciones": [{"t": "suya"}], "portada": "caa", "enlaces": {}}
+    poner_deezer(d, dict(nuevo))
+    assert d["canciones"] == [{"t": "suya"}] and d["portada"] == "caa"
+
+
+def test_un_servicio_bloqueado_no_se_vuelve_a_pedir(tmp_path):
+    ex = Extras(Nav(lambda u: Bloqueado("deezer: 403")), {}, str(tmp_path / "y.json"))
+    assert ex.deezer("A", "B") == {} and "deezer" in ex.bloqueos
+    ex.deezer("C", "D")
+    assert len(ex.nav.pedidas) == 1
+
+
+def test_enriquecer_no_lleva_cifras_ni_claves_escritas():
+    """N9.413: el parecido, los días de Tidal y la dirección con clave salen de data/config.yaml."""
+    from pathlib import Path
+
+    from scraper.config import cargar_config
+    c = cargar_config()["enriquecimiento"]["etiquetas_extra"]
+    assert c["similitud_minima"] and c["tidal"]["dias_vivo"] and c["tidal"]["dias_muerto"] and "{artista}" in c["theaudiodb"]["url"]
+    codigo = Path("scraper/enriquecer.py").read_text(encoding="utf-8")
+    assert "theaudiodb.com" not in codigo and codigo.count("0.86") == 1
 
 
 # ------------------------------------------------------------------ radar de MusicBrainz
@@ -280,25 +327,6 @@ def test_sello_y_fecha_de_deezer_solo_del_disco_completo():
     d = base(sello="Propio")                         # lo que ya hay no se cambia
     completar_con_deezer(d, Ex({"tipo": "album", "sello": "Otro", "fecha": "2026-11-20"}), {})
     assert d["sello"] == "Propio" and d["fecha"] == "2026-11-20"
-
-
-def test_itunes_da_la_portada_en_tamanos(tmp_path):
-    """J1: la portada de Apple (artworkUrl100) se guarda en 250 px para la tarjeta y 1000 px para la ficha."""
-    import json
-    from scraper.enriquecer import Extras
-
-    class Resp:
-        estado = 200
-        texto = json.dumps({"results": [{"collectionName": "Sun Creek", "artistName": "Jolene Marie",
-                                         "collectionViewUrl": "https://music.apple.com/us/album/1", "trackCount": 10,
-                                         "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/a/b.jpg/100x100bb.jpg"}]})
-
-    class Nav:
-        def get(self, url, acepta=None):
-            return Resp()
-
-    it = Extras(Nav(), {}, str(tmp_path / "c.json")).itunes("Jolene Marie", "Sun Creek")
-    assert it["portada"].endswith("/250x250bb.jpg") and it["portada_grande"].endswith("/1000x1000bb.jpg")
 
 
 def test_radar_deezer_mira_los_artistas_relacionados(tmp_path, monkeypatch):

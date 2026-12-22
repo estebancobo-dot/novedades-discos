@@ -55,9 +55,9 @@ function pintarAvisos() {
     p.querySelector(".aviso-cerrar").onclick = () => cerrar(k);
     c.appendChild(p); return p;
   };
-  if (AVISOS.fallo && AVISOS.falloCerrado !== FALLOS.size) {      // N9.533
+  if (AVISO_FALLO.hay && AVISO_FALLO.cerrado !== FALLOS.size) {      // N9.533
     const p = fila("fallo", `<span>${esc(t("aviso.fallo"))}</span>`, ` <button type="button" data-reintentar-carga>${esc(t("estado.reintentar"))}</button>`);
-    p.querySelector(".aviso-cerrar").onclick = () => { AVISOS.falloCerrado = FALLOS.size; pintarAvisos(); };
+    p.querySelector(".aviso-cerrar").onclick = () => { AVISO_FALLO.cerrado = FALLOS.size; pintarAvisos(); };
   }
   if (!hecho("datos") && avisoDatosAntiguos() !== null)
     fila("datos", `<span>${esc(t("aviso.datos", { fecha: fechaAvisoLarga(FECHA_DATOS) }))}</span>`);
@@ -71,11 +71,6 @@ function pintarAvisos() {
     };
   }
   c.hidden = !c.childElementCount;
-}
-
-function avisarFallo() {      // solo se repinta si cambia: la capa es un aviso para lectores de pantalla
-  const f = faltaPorFallo() && !$("#contenido [data-seccion=fallo-carga]"); if (!FALLOS.size) AVISOS.falloCerrado = 0;
-  if (f !== !!AVISOS.fallo) { AVISOS.fallo = f; pintarAvisos(); }
 }
 
 // ---- importar artistas desde texto pegado
@@ -113,6 +108,7 @@ function iniciarImportar() {
   };
 }
 function novedadesYAvisos(recalcular) {
+  if (INICIO_PENDIENTE && AVISOS.desde && misArtistas().size) cargarInicio().then(() => novedadesYAvisos(false));      // N9.570: entrando por Mi música los discos nuevos aún no están
   AVISOS.nuevos = novedadesDeMisArtistas(AVISOS.desde);
   if (recalcular) try { sessionStorage.removeItem("nd:aviso_nuevos"); } catch (e) { /* ok */ }
   pintarAvisos();
@@ -122,3 +118,5 @@ function iniciarNovedadesArtistas() {
   iniciarImportar();
   novedadesYAvisos(false);
 }
+// Si este fichero llega después de los datos, 08-arranque.js ya ha terminado sin él: se empieza aquí
+if (DATOS) iniciarNovedadesArtistas();

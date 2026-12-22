@@ -5,6 +5,7 @@ import datetime as dt
 import os
 from email.utils import format_datetime
 from xml.sax.saxutils import escape
+from ..ficheros import escribir
 from . import comun
 from .comun import _absoluta
 
@@ -14,11 +15,11 @@ def escribir_sitemap(base: str, claves: list[str], ids_disco: list[str] | None =
     completas), y `robots.txt` que lo señala. Devuelve cuántas direcciones lista."""
     raiz = comun.URL_WEB or ""
     urls = [raiz or "./"] + [f"{raiz}a/{k}.html" for k in sorted(claves)] + [f"{raiz}d/{i}.html" for i in sorted(ids_disco or [])]          # N9.103-6.7: también las fichas
-    with open(os.path.join(base, "sitemap.xml"), "w", encoding="utf-8") as f:
+    with escribir(os.path.join(base, "sitemap.xml")) as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 + "".join(f"<url><loc>{escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n")
     if raiz:
-        with open(os.path.join(base, "robots.txt"), "w", encoding="utf-8") as f:
+        with escribir(os.path.join(base, "robots.txt")) as f:
             f.write(f"User-agent: *\nAllow: /\n\nSitemap: {raiz}sitemap.xml\n")
     return len(urls)
 
@@ -58,7 +59,7 @@ def _rss(base, discos, familias, nombres_sub, actualizado, max_ficheros=40, subg
                f"<description>Álbumes nuevos: {escape(titulo)}</description><language>es</language>"
                f"<lastBuildDate>{format_datetime(dt.datetime.fromisoformat(actualizado + 'T06:00:00+00:00'))}</lastBuildDate>"
                + "".join(items) + "</channel></rss>")
-        with open(os.path.join(base, "rss", f"{clave}.xml"), "w", encoding="utf-8") as f:
+        with escribir(os.path.join(base, "rss", f"{clave}.xml")) as f:
             f.write(xml)
 
 
@@ -107,18 +108,17 @@ def _ics(base, discos, familias, actualizado):
     grupos = {"todo": discos, **{fk: [d for d in discos if fk in d["familias"]] for fk in familias}}
     for clave, lista in grupos.items():
         txt = _calendario(f"Próximos discos · {familias.get(clave, {}).get('nombre', 'todo')}", lista, actualizado, sello)
-        with open(os.path.join(base, "cal", f"{clave}.ics"), "w", encoding="utf-8", newline="") as f:
+        with escribir(os.path.join(base, "cal", f"{clave}.ics"), newline="") as f:
             f.write(txt)
     # N9.106-C10: un calendario por artista, solo si tiene algún disco por salir (`cal/a/<clave>.ics`)
     por_artista: dict[str, list[dict]] = {}
     for d in discos:
         if d["fecha"] >= actualizado and d.get("artista"):
             por_artista.setdefault(comun.clave_archivo(d["artista"]), []).append(d)
-    if por_artista:
-        os.makedirs(os.path.join(base, "cal", "a"), exist_ok=True)
+    carpeta = comun._carpeta_nueva(base, "cal/a")          # N9.548: nueva cada vez; el artista que ya no tiene nada por salir pierde su calendario
     for clave, lista in sorted(por_artista.items()):
         txt = _calendario(f"Próximos discos · {lista[0]['artista']}", sorted(lista, key=lambda x: x["fecha"]), actualizado, sello)
-        with open(os.path.join(base, "cal", "a", f"{clave}.ics"), "w", encoding="utf-8", newline="") as f:
+        with escribir(os.path.join(carpeta, f"{clave}.ics"), newline="") as f:
             f.write(txt)
 
 

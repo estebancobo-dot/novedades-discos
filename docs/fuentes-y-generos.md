@@ -157,7 +157,6 @@ Con reseña por familia: country 57,7 · blues 56,6 · folk 46,4 · metal 41,6 �
 | Wikidata | géneros del artista | lotes de 50 | 23 | 277 |
 | TheAudioDB | géneros del artista | 2,2 s, clave pública, caduca a 180 días | 1.205 (~44 min: **el cuello de la fase**) | 217 |
 | Tidal | comprobar que existe | 60/14 días, solo discos sin subgénero | 176 | — |
-| iTunes, Last.fm | apagados, siguen en el código | — | 0 | 0 |
 
 - La fase tardó 3.429 s (6.266 s el 13-dic) con 0 discos con error. Quedan 1.327 discos sin subgénero.
 - **Un disco que falla se aparta** y la fase sigue; se guardan los candidatos cada 2.000 y la caché al recibir la señal de parada.
@@ -214,7 +213,7 @@ Contando solo discos «con señal» (10 oyentes o 2 fuentes que no sean radar) l
 
 ### Decisiones que siguen vigentes
 - Ante un bloqueo se para y no se insiste. Bandcamp 1 petición cada 4 s. MusicBrainz 1 por segundo.
-- TheAudioDB se mantiene (217 discos dependen de él), pero sus condiciones no están registradas.
+- TheAudioDB se mantiene (217 discos dependen de él). Sus condiciones permiten usar los datos de su API (`data/terminos.yaml`).
 - Deezer: uso no comercial y su fichero de radar no se publica (`data/terminos.yaml`, vigilado por `tests/test_terminos.py`).
 - Umbral de reseñas 30 % y de muestra 65 %, ya decididos (`config.yaml:515-518`).
 
@@ -232,10 +231,7 @@ añade lo reciente y lo que Wikipedia no recoge. Orden por retorno y por riesgo.
 | 4 | Clash | **descartado** | el 20-dic-2026 `sitemap_index.xml` contestó 403 de Cloudflare: bloqueo, parar y no insistir (regla del usuario); solo entra por Wikipedia (252 reseñas) | 0–10 | — | 252 | — |
 | 5 | AllMusic | **descartado** | 403 con Cloudflare («Just a moment»): bloqueo, parar y no insistir (regla del usuario); solo entra por Wikipedia (444 reseñas) | estrellas | — | 444 | — |
 
-Aviso de método: `python -m scraper.medios_rendimiento` (sin red) solo ordena; sobrevalora porque los discos sin reseña son los más oscuros. Estado (20-dic-2026): `scraper/medios_lectores.py` tiene
-el lector de Pitchfork (feed + ficha, probado con una ficha y un feed reales recortados en `tests/fixtures/medios/`) y el de Consequence (sitemap + ficha JSON-LD,
-probado **solo con fixture sintética**: el sitio no contestó y su estructura real está sin verificar). Todo pasa por `Navegador` (robots, ritmo) y se salta las
-URL con «?» o de las rutas vetadas (`urls_vetadas`). Aún no se llama desde el pipeline (no se tocó `scraper/pipeline.py`); falta engancharlo y decidir el tope por carga.
+Decidido el 22-dic (N9.509): ninguno de los cinco se lee directamente. De Pitchfork y Consequence no se pudieron leer las condiciones de uso; sus reseñas siguen llegando por Wikipedia (309 de Pitchfork).
 
 ## Webs revisadas y por qué se usan o no
 
@@ -425,10 +421,9 @@ para que no cambien las direcciones de los RSS y calendarios; `rockmetal` se par
 
 ### Cómo se cambia (nunca sola)
 
-1. Propuesta en `data/taxonomia_propuesta.yaml`.
-2. `python -m scraper.simular_taxonomia` escribe `data/simulacion_taxonomia.md`: cuántos discos caerían en cada parte.
-3. Decide el usuario.
-4. Se cambia `data/taxonomia.yaml` y se reclasifica.
+1. Se propone y decide el usuario.
+2. Se cambia `data/taxonomia.yaml`; `python -m scraper.clasificar --simular` dice qué discos cambiarían, sin guardar nada.
+3. Se reclasifica en la siguiente carga.
 
 ### Reglas que puso el usuario
 
@@ -462,8 +457,8 @@ para que no cambien las direcciones de los RSS y calendarios; `rockmetal` se par
 | Revisión de alias dudosos (90 filas) | `data/revision_alias.csv` |
 
 ### Cómo decide
-- Cada etiqueta suma puntos según quién la dice: medio de reseñas 3, Discogs 3; Bandcamp, tres primeras de MusicBrainz, descripción, Wikidata,
-  Last.fm y Deezer 2; resto de MusicBrainz, categoría, iTunes y TheAudioDB 1.
+- Cada etiqueta suma puntos según quién la dice: medio de reseñas 3, Discogs 3; Bandcamp, tres primeras de MusicBrainz, descripción, Wikidata
+  y Deezer 2; resto de MusicBrainz, categoría y TheAudioDB 1.
 - Se queda con un máximo de 4 subgéneros; cada uno necesita al menos la mitad de puntos que el primero.
 - Un alias **amplio** (experimental, soft rock, noise) solo cuenta si otra etiqueta lo apoya.
 - Si los géneros ajenos (K-pop, EDM, rap) pesan claramente más, no se le pone subgénero; en fuentes mixtas el disco se descarta.
@@ -524,7 +519,7 @@ Model2Vec es lo único con cifras aceptables, pero ahorraría minutos de Wikidat
 ### TheAudioDB: solo para el género
 
 **Pregunta:** ¿vale TheAudioDB como segunda opinión de los campos del ARTISTA (país, año de inicio, biografía), además de lo que ya aporta al género del disco?
-**Medida** (`scraper/theaudiodb_artistas.py`; muestra guardada de 400 artistas en `tests/fixtures/theaudiodb_muestra.json`; la prueba reproduce tabla y decisión;
+**Medida** (muestra de 400 artistas; el código de la medida se borró el 22-dic, N9.547;
 clave pública 123, mismo corte de nombre ≥ 0,86 que `enriquecer.theaudiodb`):
 
 | Medida | Resultado |

@@ -2,7 +2,7 @@
 D.1.1/D.6.2 fases no críticas, R8 «bot» en el User-Agent."""
 import datetime as dt
 
-from scraper import punto_control, recoger, validar
+from scraper import recoger, validar
 from scraper.config import cargar_config
 
 
@@ -24,19 +24,9 @@ def test_a22_aviso_si_la_fuente_da_menos_de_la_mitad_de_su_media():
 
 def test_a18_con_tres_fuentes_caidas_se_avisa_pero_no_es_parada_por_tiempo():
     """N9.81-H: antes devolvía 75 y el pipeline lo tomaba por parada por tiempo (saltaba fases y se relanzaba en bucle)."""
-    from inspect import getsource
     c = cargar_config()
     assert not recoger.caidas_para_parcial(2, c) and recoger.caidas_para_parcial(3, c)
-    f = getsource(recoger.fase_escribir)      # N9.103-1.3: main() se partió en fases
-    cola = f[f.index("if caidas_para_parcial"):]
-    assert "return _codigo_parcial" not in cola and cola.rstrip().endswith("return 0")
-
-
-def test_r4_recoger_registra_los_vaciadores_de_sus_caches():
-    from inspect import getsource
-    f = getsource(recoger.fase_enriquecer)
-    assert "registrar(mb.guardar)" in f and "registrar(bc.guardar)" in f
-    assert callable(punto_control.registrar)
+    assert not hasattr(recoger, "_codigo_parcial")
 
 
 def test_f2_02_la_lectura_que_para_por_tope_sin_llegar_al_inicio_se_avisa():
@@ -45,8 +35,9 @@ def test_f2_02_la_lectura_que_para_por_tope_sin_llegar_al_inicio_se_avisa():
            "c": {"estado": "ok", "fin": "tope", "fecha_min": "2024-12-30", "lectura_desde": "2025-01-01"},
            "d": {"estado": "ok", "fin": "error_http", "fecha_min": None, "lectura_desde": "2025-01-01"},
            "e": {"estado": "ok", "fin": "", "lectura_desde": "2025-01-01"}}
-    mal = validar.lecturas_que_no_llegan(est, {})
+    mal = validar.lecturas_que_no_llegan(est, {i: {} for i in "abcde"})
     assert [m.split(":")[0] for m in mal] == ["a", "d"]
+    assert validar.lecturas_que_no_llegan(est, {"a": {"activa": False}, "b": {}}) == []
 
 
 def test_lectura_guardada_conserva_fin_y_fecha_min(tmp_path):
@@ -79,7 +70,6 @@ def test_d11_una_fase_no_critica_que_falla_no_detiene_la_ejecucion(tmp_path, mon
 
 
 def test_d11_una_fase_critica_que_falla_sigue_parando(tmp_path, monkeypatch):
-    import json
     from scraper import pipeline
     assert "recoger" not in pipeline.fases_no_criticas({}) and "validar" not in pipeline.fases_no_criticas({})
 

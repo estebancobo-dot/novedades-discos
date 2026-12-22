@@ -45,7 +45,6 @@ def test_artista_principal_y_titulo_base():
 
 
 def test_tidal_vivo_quita_404_y_cachea():
-    import datetime as dt
     from collections import Counter
     from scraper.enriquecer import Extras
 

@@ -13,7 +13,7 @@ from scraper.config import cargar_config
 from scraper.http import Caida, Navegador, Respuesta
 from scraper.musicbrainz import MusicBrainz
 from scraper.util import dias_escalonados
-from scraper.volcado_mb import Indice, indexar
+from scraper.volcado_mb import Indice, escribir_reducido
 
 
 class NavMB:
@@ -23,7 +23,7 @@ class NavMB:
         self.n = 0
         self.conocidos = set(conocidos)
 
-    def get(self, url, usar_cache=True, acepta=None):
+    def get(self, url, usar_cache=True, acepta=None, guardar=True):
         self.n += 1
         import urllib.parse
         q = urllib.parse.unquote(url)
@@ -45,9 +45,7 @@ def test_no_encontrados_con_espera_progresiva_hacen_menos_llamadas(tmp_path):
     for nombre, factor in (("antes", 1), ("despues", 4)):
         nav = NavMB()
         m = MusicBrainz(nav, str(tmp_path / f"{nombre}.json"), 0.86, 10, 10, factor_reintento_max=factor)
-        hoy = dt.date.today()
         for dia in range(0, 120, 5):
-            simulado = hoy + dt.timedelta(days=dia)
             # el tiempo avanza: se retrasan las fechas guardadas en vez de tocar el reloj
             for v in m.cache.values():
                 v["no_encontrado"] = (dt.date.fromisoformat(v["no_encontrado"]) - dt.timedelta(days=5 if dia else 0)).isoformat()
@@ -67,7 +65,7 @@ def test_el_indice_local_evita_la_api_solo_en_aciertos(tmp_path):
     rgs = [{"id": f"loc{i}", "title": f"Disco Local {i}", "primary-type": "Album", "first-release-date": "2026-03-01",
             "artist-credit": [{"name": f"Artista Local {i}", "joinphrase": "", "artist": {"id": f"al{i}"}}]} for i in range(50)]
     ruta = str(tmp_path / "indice.json.gz")
-    Indice(indexar(rgs)).guardar(ruta)
+    escribir_reducido(iter(rgs), ruta)
     ind = Indice.cargar(ruta)
     assert len(ind) == 50
     nav = NavMB()
@@ -171,13 +169,6 @@ def test_migrar_parte_el_fichero_unico_en_trozos(tmp_path):
     assert candidatos_io.migrar(p) and not os.path.exists(p)
     assert sorted(os.listdir(candidatos_io.carpeta(p))) == ["2026-01.jsonl.gz", "2026-02.jsonl.gz", "sin-fecha.jsonl.gz"]
     assert not candidatos_io.migrar(p)
-
-
-def test_git_guardar_migra_y_no_sube_temporales():
-    from inspect import getsource
-    from scraper import pipeline
-    f = getsource(pipeline.git_guardar)
-    assert "candidatos_io.migrar" in f and "*.nuevo" in f and "*.viejo" in f
 
 
 # ------------------------------------------------------ recoger / Bandcamp

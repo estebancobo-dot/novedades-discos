@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import os
 
+from ..ficheros import escribir
 from .comun import _carpeta_nueva
 
 SIN_SUB = "_sin"          # discos sin subgénero: igual que en site/js/01-base.js
@@ -25,6 +26,6 @@ def ficheros_genero(base: str, indice: list[dict]) -> dict[str, dict[str, int]]:
     carpeta = _carpeta_nueva(base, "data/genero")
     for c, anios in trozos.items():
         for a, ds in anios.items():
-            with open(os.path.join(carpeta, f"{c}-{a}.json"), "w", encoding="utf-8") as f:
+            with escribir(os.path.join(carpeta, f"{c}-{a}.json")) as f:
                 json.dump(ds, f, ensure_ascii=False, separators=(",", ":"))
     return {c: {a: len(ds) for a, ds in sorted(anios.items())} for c, anios in sorted(trozos.items())}

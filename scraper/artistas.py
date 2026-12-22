@@ -29,6 +29,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from .cache_almacen import registro_guardado
 from .config import RAIZ, cargar_config, ruta
+from .consolidar import quitar_artistas_especiales
 from .artistas_estado import Estado, Plazo, agotado, huella
 from .http import Bloqueado, Caida, Navegador, Prohibido, guardar_json
 from . import wikidata_artistas as W
@@ -68,9 +69,6 @@ def _cache_http(nav: Navegador, url: str) -> dict | None:
 
 
 VERSION_FICHA = 2          # N9.100: las fichas guardadas con otra versión se recargan, escalonadas (`wd_max_por_ejecucion`)
-RELACIONES = "genres+tags+url-rels+artist-rels"       # una sola petición por artista (la misma de siempre, con más campos)
-
-
 def _anio(x) -> str | None:
     return (x or "")[:4] or None
 
@@ -166,11 +164,17 @@ def desplazamiento(clave: str, dias: int) -> int:
     return int(hashlib.md5(clave.encode()).hexdigest(), 16) % max(1, dias)
 
 
+def margen(clave: str, reparto: int) -> int:
+    """Días de más (0..reparto-1) que se le dan a cada clave antes de caducar. No es el mismo número que usa `fecha_repartida`: restar uno y
+    sumar el otro se anulaba, y las fichas repartidas en 180 días caducaban todas en dos fechas (22-dic: 32,7 % en una semana)."""
+    return desplazamiento("vence:" + clave, reparto) if reparto else 0
+
+
 def caducado(fecha: str | None, dias: int, clave: str, hoy: dt.date, reparto: int = 0) -> bool:
     """¿Hay que volver a pedir? Sin fecha, sí; si no, pasados `dias` + un desplazamiento estable de 0..reparto-1 días."""
     if not fecha:
         return True
-    return (hoy - dt.date.fromisoformat(fecha)).days > dias + (desplazamiento(clave, reparto) if reparto else 0)
+    return (hoy - dt.date.fromisoformat(fecha)).days > dias + margen(clave, reparto)
 
 
 def principal(d: dict) -> str | None:
@@ -242,7 +246,7 @@ def caducidades_por_semana(fechas: dict[str, str | None], dias: int, reparto: in
         if not f:
             sin += 1
             continue
-        cad = dt.date.fromisoformat(f) + dt.timedelta(days=dias + (desplazamiento(clave, reparto) if reparto else 0))
+        cad = dt.date.fromisoformat(f) + dt.timedelta(days=dias + margen(clave, reparto))
         if cad < hoy:
             vencidas += 1
         else:
@@ -313,21 +317,57 @@ def _fama_lb(cfg: dict, discos: list[dict], nav: Navegador, fama: dict, candado:
     return None
 
 
+def enlazar_deezer(cfg: dict, discos: list[dict], nav: Navegador, fama: dict, candado: threading.Lock) -> list[int]:
+    """Los artistas sin enlace con Deezer (sus discos no están allí: conciertos, reediciones) salían sin foto ni seguidores: 1.883 el 22-dic,
+    Queen y Metallica entre ellos. Su número se pide a Wikidata, en lotes, y se guarda en `fama["dz_mb"]` {mbid: {id?, f}}. Devuelve los números."""
+    hoy, dias, lote = dt.date.today(), int(cfg.get("refrescar_enlace_dias", 180)), int(cfg.get("lote_enlace", 400))
+    con, todos_ = set(), []
+    for d in discos:
+        m = principal(d)
+        if m:
+            todos_.append(m)
+            if fama["dz_disco"].get(str((d.get("deezer") or {}).get("id"))):
+                con.add(m)
+    enlaces = fama.setdefault("dz_mb", {})
+    sin = [m for m in dict.fromkeys(todos_) if m not in con]
+    pedir = [m for m in sin if caducado((enlaces.get(m) or {}).get("f"), dias, m, hoy, 60)]
+    for j in range(0, len(pedir), lote):
+        try:
+            r = W.deezer_por_mbid(nav, pedir[j:j + lote])
+        except (Bloqueado, Prohibido) as e:              # regla del usuario: parar y avisar; Deezer sigue con lo que ya sabe
+            print(f"  ⚠ Wikidata bloquea: {e}. Se para y se avisa.")
+            break
+        except ConnectionError as e:
+            print(f"  fama Deezer: Wikidata sin respuesta ({e}); se pide en la próxima ejecución")
+            break
+        if r is None:
+            print(f"  fama Deezer: falló la consulta a Wikidata de {len(pedir[j:j + lote])} artistas; se repite en la próxima ejecución")
+            continue
+        with candado:
+            for m in pedir[j:j + lote]:
+                enlaces[m] = {"f": hoy.isoformat(), **({"id": r[m]} if m in r else {})}
+    ids = [enlaces[m]["id"] for m in sin if (enlaces.get(m) or {}).get("id")]
+    if sin:
+        print(f"fama: {len(ids)} de {len(sin)} artistas sin disco en Deezer, enlazados por Wikidata")
+    return ids
+
+
 def _fama_dz(cfg: dict, discos: list[dict], nav: Navegador, fama: dict, candado: threading.Lock, p: str, plazo: Plazo | None = None) -> str | None:
     """Deezer: el número del artista sale de las canciones del disco (ya guardadas) y sus seguidores, de su ficha."""
     hoy = dt.date.today()
     refrescar, maximo = int(cfg.get("refrescar_dias", 90)), int(cfg.get("max_consultas_deezer", 4000))
     consultas, cortado = 0, False
-    for i, d in enumerate(discos):
+    enlazados = enlazar_deezer(cfg, discos, nav, fama, candado) if cfg.get("enlazar_wikidata", True) else []
+    for i, d in enumerate([*discos, *({"_dz": a} for a in dict.fromkeys(enlazados))]):
         if agotado(plazo):
             cortado = True
             print("  fama Deezer: se acabó el presupuesto de minutos; el resto sigue en la próxima ejecución")
             break
         alb = (d.get("deezer") or {}).get("id")
-        if not alb:
+        if not alb and not d.get("_dz"):
             continue
         k = str(alb)
-        if k not in fama["dz_disco"]:
+        if alb and k not in fama["dz_disco"]:
             url = f"https://api.deezer.com/album/{alb}/tracks?limit=100"
             r = _cache_http(nav, url)
             if r is None and consultas < maximo:
@@ -344,7 +384,7 @@ def _fama_dz(cfg: dict, discos: list[dict], nav: Navegador, fama: dict, candado:
             if aid:
                 with candado:
                     fama["dz_disco"][k] = aid
-        aid = fama["dz_disco"].get(k)
+        aid = d.get("_dz") or fama["dz_disco"].get(k)
         if not aid:
             continue
         e = fama["dz"].get(str(aid)) or {}
@@ -446,9 +486,9 @@ def parecidos_artistas(config: dict, discos: list[dict], nav: Navegador, plazo: 
     if not cfg.get("activo", True):
         return datos
     hoy = dt.date.today()
-    limite = (hoy - dt.timedelta(days=int(cfg.get("refrescar_dias", 90)))).isoformat()
+    vence, reparto = int(cfg.get("refrescar_dias", 90)), int(cfg.get("reparto_caducidad_dias", 60))
     mbids = sorted({m for d in discos for m in (d.get("mbid_artistas") or [])[:1]})
-    pendientes = sorted((m for m in mbids if m not in datos or datos[m].get("f", "") < limite), key=lambda m: datos.get(m, {}).get("f", ""))
+    pendientes = sorted((m for m in mbids if m not in datos or caducado(datos[m].get("f"), vence, m, hoy, reparto)), key=lambda m: datos.get(m, {}).get("f", ""))
     url = cfg.get("url", "https://labs.api.listenbrainz.org/similar-artists/json")
     hechos = 0
     cada = int(cfg.get("guardar_cada", 200))
@@ -581,17 +621,16 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador, plazo:
             e["fecha_ficha"] = fecha_repartida(m, dias_ficha, hoy)   # N9.103-5.5: ficha sin fecha → se reparte, no caduca toda junta
         falta_origen = "origen" not in e
         falta_wd = not falta_origen and (e.get("wd_visto") != VERSION_FICHA or caducado(e.get("fecha_ficha"), dias_ficha, m, hoy, reparto_ficha))
-        if falta_wd and wd_recargas >= wd_tope:
+        info = vol.ficha(m) if vol else None                   # N9.538: lo que está en la copia de MusicBrainz no gasta el tope (no se pide nada)
+        if falta_wd and not info and wd_recargas >= wd_tope:
             falta_wd = False
         fallo_reciente = e.get("fallo") and not caducado(e["fallo"], reintento_fallo, m, hoy)
         if (falta_origen or falta_wd) and not fallo_reciente:
             url = url_ficha(m)          # N9.103-5.3: la misma URL que usa recoger → su respuesta ya está en la caché
-            if falta_wd:
-                wd_recargas += 1
-            info = vol.ficha(m) if vol else None
             if info:
                 e["fuente_ficha"] = "volcado"
             else:
+                wd_recargas += 1 if falta_wd else 0
                 info = _cache_http(nav, url) or pedir(url)
                 e.pop("fuente_ficha", None)
             if info:
@@ -602,7 +641,8 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador, plazo:
                 e["fallo"] = hoy.isoformat()                         # T-A3: no repetir cada día un 404 (N9.313: solo con 404; un 5xx o un corte se reintenta)
             else:
                 temporales += 1
-        if caducado(e.get("fecha_discografia"), refrescar, m, hoy, reparto) or necesita_repaginar(e, pagina, max_paginas):
+        gratis = vol and m in vol.fichas and "rg_total" not in e           # N9.538: leída con una sola página y ahora la copia la tiene entera
+        if gratis or caducado(e.get("fecha_discografia"), refrescar, m, hoy, reparto) or necesita_repaginar(e, pagina, max_paginas):
             grupos, total, off, completo = [], None, 0, True
             if vol and m in vol.fichas:                    # N9.312: el volcado trae TODOS sus release-groups (sin páginas ni tope)
                 grupos = vol.grupos(m)
@@ -914,9 +954,6 @@ FICHEROS_FASE = {**FICHEROS_EXPORTADOS, "fama_artistas": "data/fama_artistas.jso
                  "cache_artistas": "data/cache/artistas.json"}
 # N9.103-5.13: código que ya no usa ningún camino de producción (solo pruebas). NO se borra todavía: lo comprueba
 # tests/test_artistas_exportar.py (si alguien lo vuelve a usar o lo borra, la prueba avisa y se actualiza esta lista).
-CODIGO_MUERTO = {"scraper.popularidad.estado_de": "solo lo llaman pruebas; `toca_preguntar` y `registrar_lote` ya cubren el estado"}
-
-
 def exportar_artistas(config: dict, discos: list[dict], fama: dict | None = None, escribir: bool = True) -> dict:
     """UNA función para sacar los artistas: {artistas, indice, artistas_discos} a partir de lo ya guardado (sin peticiones).
     - artistas: la ficha de cada artista con MBID + `lb` (oyentes), `bandcamp`, `alias`, `bio` y `bio_url` dentro de `origen`
@@ -1018,7 +1055,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     R = config["rutas"]
     discos = _leer_json(ruta(R["discos"]), [])
-    discos = discos["discos"] if isinstance(discos, dict) else discos
+    discos = quitar_artistas_especiales(discos["discos"] if isinstance(discos, dict) else discos, config)
     nav = Navegador(config, RAIZ)
     resueltos = {k: v for k, v in _leer_json(ruta(R.get("cache_artistas_busqueda", "data/cache/artistas_busqueda.json")), {}).items() if v.get("m")}
     aplicar_resueltos(discos, resueltos)             # N9.103-5.10: lo ya resuelto en cargas anteriores (sin peticiones)
@@ -1080,7 +1117,7 @@ def main(argv: list[str] | None = None) -> int:
     def dz():
         if not fama_cfg.get("activo", True):
             return None
-        return subpaso("fama_deezer", lambda: [str((d.get("deezer") or {}).get("id")) for d in discos if (d.get("deezer") or {}).get("id")],
+        return subpaso("fama_deezer", lambda: [str((d.get("deezer") or {}).get("id") or principal(d)) for d in discos if (d.get("deezer") or {}).get("id") or principal(d)],
                        W_DZ, lambda pl: _fama_dz(fama_cfg, discos, nav, fama, candado, fama_p, pl))
 
     def mb():

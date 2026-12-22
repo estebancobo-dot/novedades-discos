@@ -28,7 +28,7 @@ def html_a_texto(html: str, base_url: str = "", selector: str | None = None, mar
     if selector:
         encontrados = soup.select(selector)
         if encontrados:
-            raiz = encontrados[0] if len(encontrados) == 1 else _envolver(soup, encontrados)
+            raiz = encontrados[0] if len(encontrados) == 1 and encontrados[0].name != "a" else _envolver(soup, encontrados)   # un solo enlace también se marca
     if raiz is None:
         raiz = soup.body or soup
     if quitar:

@@ -16,7 +16,6 @@ import time
 import urllib.parse
 from collections import Counter
 
-from . import almacen as _almacen
 from . import cache_almacen as _ca
 from .http import Bloqueado, Navegador, guardar_json
 from .util import dias_escalonados, normalizar, similitud
@@ -47,6 +46,17 @@ def _mismo_apellido_e_inicial(a: str, b: str) -> bool:
 
 def _serializar(v) -> str:
     return json.dumps(v, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+_RX_RG = re.compile(r"release-group[/=]([0-9a-f]{8}-[0-9a-f-]{27})")
+
+
+def alarma_repetidas(mb, minimo: int = 100, pct: float = 10) -> str | None:
+    """N9.476: aviso si más del `pct` % de lo pedido a MusicBrainz ya estaba guardado (el 21-dic fueron 6.181 discos y nadie lo vio en 5 horas)."""
+    n, rep = getattr(mb, "llamadas_reales", 0), getattr(mb, "repetidas", 0)
+    if n < minimo or 100 * rep / n <= pct:
+        return None
+    return f"{rep} de {n} peticiones a MusicBrainz son de discos que ya estaban guardados completos: la memoria no se está usando; conviene parar la carga"
 
 
 class MusicBrainz:
@@ -90,6 +100,9 @@ class MusicBrainz:
         self._por_rg: dict[str, dict] = {v["rg"]: v for v in self.cache.values()
                                          if isinstance(v, dict) and v.get("rg") and "release" in v}
         self.reutilizados = 0
+        # N9.476: lo que ya estaba completo (con créditos) al empezar. Si algo de esto se pide a la red, la caché no se está usando: `repetidas` lo cuenta
+        self._completos = frozenset(r for r, v in self._por_rg.items() if "creditos" in v)
+        self.repetidas = 0
 
     def _guardado(self, rg: str | None) -> dict | None:
         """La entrada completa (con detalles) de ese release-group, o None. `getattr`: hay pruebas que crean el objeto sin `__init__`."""
@@ -134,7 +147,7 @@ class MusicBrainz:
             return None                     # tope alcanzado (modo humo): como un fallo de red, no se guarda nada
         t0 = time.time()
         try:
-            r = self.nav.get(API + ruta, usar_cache=True, acepta="application/json")
+            r = self.nav.get(API + ruta, usar_cache=True, acepta="application/json", guardar=False)      # N9.81-B-R11: lo que sirve ya va a la caché de MusicBrainz
         except Bloqueado as e:
             self.bloqueado = str(e)
             return None
@@ -147,6 +160,8 @@ class MusicBrainz:
                 self.desde_cache += 1
             else:
                 self.llamadas_reales += 1
+                m = _RX_RG.search(ruta)
+                self.repetidas += 1 if m and m.group(1) in getattr(self, "_completos", ()) else 0
         if r.estado != 200:
             return None
         try:

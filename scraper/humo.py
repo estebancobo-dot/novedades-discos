@@ -31,6 +31,7 @@ import time
 
 import yaml
 
+from .ficheros import escribir
 from . import almacen, candidatos_io, datos_io
 from .config import RAIZ, cargar_config, ruta
 from .http import guardar_json
@@ -112,7 +113,7 @@ class Superposicion:
             shutil.copy2(os.path.join(self.raiz, rel), self._copia(rel))
             self.copias[rel] = self._copia(rel)
         for rel, datos in nuevos.items():
-            with open(os.path.join(self.raiz, rel), "w", encoding="utf-8") as f:
+            with escribir(os.path.join(self.raiz, rel)) as f:
                 yaml.safe_dump(datos, f, allow_unicode=True, sort_keys=False, width=1000)
         return self
 
@@ -293,26 +294,6 @@ def comprobar_codigo(config: dict, sha: str | None, raiz: str = RAIZ) -> list[st
         elif r.returncode != 0:
             problemas.append(f"no se pudo comparar el código con {sha[:10]}: {(r.stderr or '').strip()[:200]}")
     return problemas
-
-
-def humo_vigente(resumen: dict | None, sha: str | None, ahora: dt.datetime, horas: float = 24) -> tuple[bool, str]:
-    """N9.317: ¿vale la última prueba de humo para lanzar una carga larga? Tiene que haber salido bien, con el MISMO SHA de código que
-    se va a cargar y hace menos de `horas` (config `humo.vigencia_horas`). Devuelve (vale, motivo)."""
-    if not resumen:
-        return False, "no hay prueba de humo guardada"
-    if not resumen.get("ok"):
-        return False, "la última prueba de humo falló"
-    if not sha or resumen.get("codigo_sha") != sha:
-        return False, "la prueba de humo se hizo con otro código (SHA distinto)"
-    try:
-        fin = dt.datetime.fromisoformat(str(resumen.get("fin")).replace("Z", "+00:00"))
-    except ValueError:
-        return False, "la prueba de humo no trae fecha"
-    if fin.tzinfo is None:
-        fin = fin.replace(tzinfo=dt.timezone.utc)
-    if (ahora - fin).total_seconds() > horas * 3600:
-        return False, f"la prueba de humo tiene más de {horas:g} h"
-    return True, "ok"
 
 
 # ----------------------------------------------------------------------------------------------- ejecución

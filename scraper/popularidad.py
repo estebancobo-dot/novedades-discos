@@ -10,14 +10,7 @@ from __future__ import annotations
 
 import datetime as dt
 
-NO_PREGUNTADO, SIN_DATO, DATO = "no_preguntado", "sin_dato", "dato"
-
-
-def estado_de(est: dict, mbid: str) -> str:
-    e = est.get(mbid)
-    if not e:
-        return NO_PREGUNTADO
-    return SIN_DATO if e.get("r") == SIN_DATO else DATO
+SIN_DATO, DATO = "sin_dato", "dato"
 
 
 def toca_preguntar(est: dict, mbid: str, hoy: dt.date, refrescar: int = 30, sin_dato: int = 90, reparto: int = 30) -> bool:

@@ -21,7 +21,8 @@ from urllib.parse import quote
 from bs4 import BeautifulSoup
 
 from .html_texto import html_a_texto
-from .http import Bloqueado, Navegador, Prohibido
+from .http import Bloqueado, Caida, Navegador, Prohibido
+from .resenas import es_resena_por_url
 from .util import limpiar, normalizar, parse_fecha
 
 CAMPOS = ("artista", "titulo", "sello", "fecha", "genero", "tipo", "nota", "url", "portada", "extra", "anio", "pistas")
@@ -48,6 +49,7 @@ class Item:
     resenas_extra: list = field(default_factory=list)   # reseñas citadas: [{"medio", "nota"}]
     fecha_publicacion: dt.date | None = None
     etiquetas: list[str] = field(default_factory=list)
+    nombres: list[str] = field(default_factory=list)   # nombres que la fuente pone en sus etiquetas (en minúsculas y sin signos): sirven para separar artista y titular
     frase: str | None = None       # reseñas: primeras frases de la entrada del medio (su extracto en el RSS)
     mbid: str | None = None        # N9.311: id del release-group de MusicBrainz cuando la fuente (los radares) ya lo trae: se consulta por id, no por nombre
 
@@ -63,6 +65,7 @@ class ResultadoFuente:
     fecha_min: dt.date | None = None   # fecha más antigua vista en la lectura (para comprobar que la ventana se cubre entera)
     duplicados: int = 0           # F1-30/F2-12: items descartados por ser variantes (o repeticiones) de otro ya leído
     aviso: str = ""               # F1-28: la fuente funciona pero algo cambió (p. ej. falta un marcador `texto.desde`/`hasta`); estado final «aviso»
+    leida: str = ""               # N9.535: momento de la lectura; si se reutiliza en otra ejecución es el mismo, y así cuenta una sola vez en el historial
     leidas: int = 0               # F1-37: entradas (o páginas) que la web devolvió bien; con 0 items distingue «vacía» (nada que leer) de «sin_novedades»
     anteriores: int = 0           # F2-13: items descartados en origen por ser anteriores al inicio de la lectura
 
@@ -164,7 +167,8 @@ def _aplicar_campos(it: Item, campos: dict | None, texto: str, hoy: dt.date) -> 
         m = re.search(rx, texto, re.M)
         if not m:
             continue
-        v = limpiar(m.groupdict().get(campo) or (m.group(1) if m.groups() else m.group(0)))
+        crudo = m.groupdict().get(campo) or (m.group(1) if m.groups() else m.group(0))
+        v = limpiar(nota_de_estrellas(crudo) if campo == "nota" else crudo)      # antes de limpiar: `limpiar` quita los asteriscos
         if campo == "fecha":
             f = parse_fecha(v, hoy)
             if f:
@@ -173,6 +177,31 @@ def _aplicar_campos(it: Item, campos: dict | None, texto: str, hoy: dt.date) -> 
             it.anio = int(v[:4])
         elif v:
             setattr(it, campo, v)
+
+
+def nota_de_estrellas(v: str) -> str:
+    """«***1/2» → «3.5/5». Lo que no son asteriscos se devuelve igual."""
+    m = re.fullmatch(r"(\*{1,5})\s?(1/2)?", v.strip())
+    return f"{len(m.group(1)) + (0.5 if m.group(2) else 0):g}/5" if m else v
+
+
+def _aplicar_ficha(it: Item, html: str) -> None:
+    """La ficha que la propia página declara para los buscadores (schema.org, JSON-LD) en una reseña: «Artista: Título» y nota exacta.
+    El nombre sustituye al titular como mención: sigue sumando reseñas solo a discos ya conocidos."""
+    for guion in BeautifulSoup(html, "lxml").find_all("script", type="application/ld+json"):
+        try:
+            d = json.loads(guion.string or "", strict=False)
+        except ValueError:
+            continue
+        r = d.get("review") if isinstance(d, dict) else None
+        if not isinstance(r, dict):
+            continue
+        n = r.get("reviewRating") or {}
+        if n.get("ratingValue") and n.get("bestRating"):
+            it.nota = f"{n['ratingValue']}/{n['bestRating']}"
+        if d.get("name") and it.mencion:
+            it.mencion = limpiar(d["name"])
+        return
 
 
 def _detalle(nav: Navegador, it: Item, cfg: dict, hoy: dt.date) -> list[Item]:
@@ -193,6 +222,11 @@ def _detalle(nav: Navegador, it: Item, cfg: dict, hoy: dt.date) -> list[Item]:
             h.url = h.url or it.url
         return hijos
     _aplicar_campos(it, cfg.get("campos"), t, hoy)
+    if cfg.get("ficha"):
+        _aplicar_ficha(it, r.texto)
+    if it.mencion and it.artista and it.titulo:      # la página ya dice cuál es: deja de ser un titular por emparejar
+        it.mencion = None
+        it.fecha_publicacion = it.fecha_publicacion or fecha_de_pagina(r.texto)
     for campo, rx in (cfg.get("contar") or {}).items():
         n = len(re.findall(rx, t, re.M))
         if n:
@@ -282,7 +316,7 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     rx_fpag = _rx(cfg.get("fecha_pagina"))
     res.fin = "tope"
     vistas: set = set()          # F1-01: si una página repite entera lo ya leído, la paginación se acabó
-    leidas_con_marcador, sin_marcador = 0, []
+    leidas_con_marcador, sin_marcador, corte = 0, [], ""
     rx_pagina_anio = _rx_pagina_anio(cfg)
     fin_anio: dict[str, int] = {}                  # año → primera página que dio 404 (F3-03: las siguientes no se piden)
     for url in _urls(cfg, hoy, desde):
@@ -292,8 +326,15 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         try:
             r = _get(nav, url, cfg, hoy)
         except ConnectionError as e:
+            if isinstance(e, Caida) and not res.items:          # F3-02: la web no está; pedirle las demás páginas solo es esperar
+                raise
             res.detalle += f" {url} → {e};"
             continue
+        except (Bloqueado, Prohibido) as e:      # N9.403: se para, sin insistir, y se conserva lo ya leído
+            if not res.items:
+                raise
+            corte = f"la web cortó en la página {res.paginas + 1} y se conserva lo leído antes: {e}"
+            break
         res.paginas += 1
         if r.estado == 404 and ma_:
             fin_anio[ma_.group("anio")] = int(ma_.group("n"))
@@ -346,7 +387,9 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         if cfg.get("paginacion") and not por_fechas and not por_anios and (not nuevos or _todo_antiguo([i.fecha for i in nuevos], desde)):
             res.fin = "sin_entradas" if not nuevos else "fecha"
             break
-    if leidas_con_marcador and len(sin_marcador) / leidas_con_marcador > float(cfg.get("marcadores_tolerancia", 0)):
+    if corte:
+        res.fin, res.aviso = "cortada", corte
+    elif leidas_con_marcador and len(sin_marcador) / leidas_con_marcador > float(cfg.get("marcadores_tolerancia", 0)):
         res.aviso = f"falta el marcador de recorte en {len(sin_marcador)} de {leidas_con_marcador} páginas ({sin_marcador[0]})"
     _seguir_detalles(nav, cfg, res, hoy, desde)
     if cfg.get("dedup_variantes"):                 # F2-12: una ficha por formato del mismo disco
@@ -388,17 +431,37 @@ def _todo_antiguo(fechas, desde) -> bool:
     return bool(desde and fechas and max(fechas) < desde)
 
 
+def _pagina_o_corte(res: ResultadoFuente, nav, url: str, acepta: str):
+    """N9.403: pide una página de la lista. Si la web corta o bloquea cuando ya se ha leído algo, se para ahí (nunca se insiste) pero se conserva
+    lo leído, con el aviso; si es la primera página, el fallo sigue su camino y la fuente queda «bloqueada» o con error."""
+    try:
+        return nav.get(url, acepta=acepta)
+    except (Bloqueado, Prohibido, ConnectionError) as e:
+        if not res.items:
+            raise
+        res.fin, res.aviso = "cortada", f"la web cortó en la página {res.paginas + 1} y se conserva lo leído antes: {e}"
+        return None
+
+
 def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     res = ResultadoFuente(cfg["id"])
     comp = _comp(cfg)
     diag = {"http": None, "bytes": 0, "entradas": 0, "sin_patron": 0}      # 11-dic: por qué una fuente sale vacía
-    res.fin = "tope"
+    res.fin, saltadas = "tope", 0
     for url in _urls(cfg, hoy):
-        r = nav.get(url, acepta="application/rss+xml, application/xml, text/xml")
+        r = _pagina_o_corte(res, nav, url, "application/rss+xml, application/xml, text/xml")
+        if r is None:
+            break
         res.paginas += 1
         diag["http"], diag["bytes"] = r.estado, len(r.texto or "")
         if r.estado != 200:
+            if r.estado >= 500 and res.items and saltadas < int(cfg.get("paginas_con_error_max", 2)):
+                saltadas += 1                    # N9.499: un tropiezo del servidor en una página no es el final (Get Ready to ROCK! se quedaba en la 47)
+                res.detalle += f" {url} → HTTP {r.estado}, se salta;"
+                continue
             res.fin = "error_http"
+            if res.items and r.estado not in (400, 404, 410):       # esos tres son «no hay más páginas»; con otro, falta algo por leer
+                res.aviso = f"se dejó de leer en la página {res.paginas} (HTTP {r.estado}): falta lo anterior a {res.fecha_min or 'esa página'}"
             break
         soup = BeautifulSoup(r.texto, "xml")
         entradas = soup.find_all(["item", "entry"])
@@ -487,7 +550,7 @@ def _entrada(cfg, comp, res, diag, hoy, titulo, enlace, fecha, cats, contenido, 
             if mn:
                 it.nota = limpiar(mn.groupdict().get("nota") or mn.group(0))
         _aplicar_campos(it, cfg.get("campos_contenido"), texto_cont, hoy)
-        if cfg.get("rol") == "resena":
+        if cfg.get("rol") == "resena" or es_resena_por_url(cfg, enlace):
             it.frase = primera_frase(extracto, quitar=cfg.get("frase_quitar"), artista=it.artista, titulo=it.titulo)
         if cfg.get("portada_rss") and not it.portada:
             it.portada = portada_de_rss(contenido + " " + extracto_crudo, cfg["portada_rss"], it.titulo)
@@ -541,7 +604,7 @@ def leer_wp_rest(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     w = cfg.get("wp_rest") or {}
     base = (cfg.get("urls") or [cfg.get("api")])[0]
     por = max(1, min(100, int(w.get("per_page", 100))))
-    params = {"per_page": por, "_fields": "id,date,title,link,excerpt,categories"}
+    params = {"per_page": por, "_fields": "id,date,title,link,excerpt,categories,class_list"}
     ids = [str(c) for c in (w.get("categorias") or [])]
     if w.get("categorias_nombre"):
         ids += _ids_categoria_por_nombre(nav, base, w["categorias_nombre"], res)
@@ -566,7 +629,9 @@ def leer_wp_rest(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     res.fin = "tope"
     for n in range(1, int(w.get("max_paginas", 60)) + 1):
         url = f"{base}{'&' if '?' in base else '?'}" + "&".join(f"{k}={quote(str(v), safe=',:')}" for k, v in {**params, "page": n}.items())
-        r = nav.get(url, acepta="application/json")
+        r = _pagina_o_corte(res, nav, url, "application/json")
+        if r is None:
+            break
         res.paginas += 1
         diag["http"], diag["bytes"] = r.estado, len(r.texto or "")
         if r.estado != 200:
@@ -593,7 +658,11 @@ def leer_wp_rest(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             titulo = re.sub(r"\s+", " ", html.unescape(BeautifulSoup((p.get("title") or {}).get("rendered") or "", "lxml").get_text())).strip()
             extracto = (p.get("excerpt") or {}).get("rendered") or ""
             contenido = (p.get("content") or {}).get("rendered") or extracto
+            antes = len(res.items)
             _entrada(cfg, comp, res, diag, hoy, titulo, p.get("link"), fecha, [], contenido, extracto, _destacada(p))
+            nombres = [c[4:].replace("-", " ") for c in p.get("class_list") or [] if c.startswith("tag-")]      # «tag-dylan-gossett»
+            for it in res.items[antes:]:
+                it.nombres = nombres
         _anotar_fechas(res, fechas)
         if len(posts) < por:
             res.fin = "sin_entradas"
@@ -619,11 +688,12 @@ def _seguir_detalles(nav, cfg, res: ResultadoFuente, hoy, desde=None):
         return
     maximo = int(det.get("max", 100))
     solo_si = re.compile(det["solo_si"]) if det.get("solo_si") else None
+    ya = cfg.get("con_nota") or ()          # N9.81-F1-44: reseñas cuya nota ya se guardó en otra carga: no gastan una de las `max` páginas
     nuevos, abiertos, parar, abiertas = [], 0, False, set()
     for it in res.items:
         if det.get("patrones") and it.url in abiertas:
             continue
-        quiere = it.url and not parar and abiertos < maximo
+        quiere = it.url and not parar and abiertos < maximo and it.url not in ya
         if quiere and desde and it.fecha and it.fecha < desde:
             quiere = False          # fuera de la lectura de esta ejecución
         if quiere and solo_si:
@@ -642,6 +712,7 @@ def _seguir_detalles(nav, cfg, res: ResultadoFuente, hoy, desde=None):
                 nuevos.append(it)
             parar = isinstance(e, Bloqueado)
     res.items = nuevos
+    _anotar_fechas(res, [i.fecha_publicacion for i in nuevos])      # las listas sin fechas la tienen dentro (The Line of Best Fit)
 
 
 # Lo que no es parte de la reseña en los extractos de los RSS (WordPress y similares).
@@ -653,7 +724,7 @@ _RX_METADATO = re.compile(r"(?i)^(rating|score|label|release[ds]?(?: date)?|out 
 
 # Cambia este número cuando cambie lo que los lectores sacan de cada entrada: las lecturas guardadas
 # (data/cache/lecturas/) dejan de valer y se vuelven a leer (2: frase de las reseñas).
-VERSION_LECTURA = 5          # 3: portada del RSS (portada_rss); 4: regla "titulo"; 5: mbid de los radares (N9.311)
+VERSION_LECTURA = 6          # 6: nombres de las etiquetas de WordPress y enlace único; 3: portada del RSS (portada_rss); 4: regla "titulo"; 5: mbid de los radares (N9.311)
 
 _RX_IMG = re.compile(r"""<img[^>]+src=["']([^"']+)["']""", re.I)
 _RX_CUADRADA = re.compile(r"-(\d{3,4})x\1\.(?:jpe?g|png|webp)(?:\?|$)", re.I)
@@ -861,6 +932,8 @@ def leer_fuente(nav: Navegador, cfg: dict, hoy: dt.date, desde: dt.date | None =
         res = ResultadoFuente(cfg["id"], "bloqueada", str(e))
     except Prohibido as e:
         res = ResultadoFuente(cfg["id"], "prohibida", str(e))
+    except Caida as e:              # F3-02/A18: web sin respuesta, suspendida o redirigida; no se reintenta y cuenta para «varias webs caídas»
+        res = ResultadoFuente(cfg["id"], "caida", f"sin respuesta: {str(e)[:200]}")
     except ConnectionError as e:
         res = ResultadoFuente(cfg["id"], "error", str(e))
     return res

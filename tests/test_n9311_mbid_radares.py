@@ -112,3 +112,30 @@ def test_un_volcado_nuevo_pone_al_dia_la_fecha_guardada_sin_red(tmp_path):
     assert mb.por_gid(GID)["primera_fecha"] == "2026-04-01"
     sin = MusicBrainz(nav, str(ruta))                       # sin índice todo sigue como antes
     assert sin.buscar("Grupo Uno", "Disco Uno")["primera_fecha"] == "2026"
+
+
+def test_salta_la_alarma_si_se_pide_lo_que_ya_estaba_guardado(tmp_path, monkeypatch):
+    """N9.476: sin el arreglo N9.475 (`_guardado`) la alarma salta en las primeras 100 peticiones; con él, no se pide nada."""
+    from scraper.musicbrainz import MusicBrainz, alarma_repetidas
+    ids = [f"{n:08x}-2222-3333-4444-555555555555" for n in range(120)]
+    ruta = tmp_path / "mb.json"
+    ruta.write_text(json.dumps({f"rg:a|{i}": {"rg": i, "titulo": "T", "release": "r1", "creditos": []} for i in ids}))
+    bien = MusicBrainz(_Nav(), str(ruta))
+    for i in ids:
+        bien.por_gid(i)
+    assert bien.llamadas_reales == 0 and alarma_repetidas(bien) is None
+    mal = MusicBrainz(_Nav(), str(ruta))
+    monkeypatch.setattr(mal, "_guardado", lambda rg: None)
+    for i in ids:
+        mal.por_gid(i, completar=False)
+    assert mal.repetidas == 120 and "120 de 120" in alarma_repetidas(mal)
+    nuevos = MusicBrainz(_Nav(), str(tmp_path / "vacia.json"))
+    for i in ids:
+        nuevos.por_gid(i, completar=False)
+    assert nuevos.llamadas_reales == 120 and alarma_repetidas(nuevos) is None       # pedir lo nuevo es normal
+
+
+def test_aviso_si_una_fase_tarda_mucho_mas_que_la_ultima_vez():
+    from scraper.pipeline import aviso_lentitud
+    assert aviso_lentitud("recoger", 5 * 3600, 2955) == "recoger lleva 300 min y la última vez tardó 49"
+    assert aviso_lentitud("recoger", 3000, 2955) is None and aviso_lentitud("web", 90, 30) is None and aviso_lentitud("x", 9999, None) is None

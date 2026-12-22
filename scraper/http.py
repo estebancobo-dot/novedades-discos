@@ -18,38 +18,25 @@ from urllib.parse import urlparse
 
 import requests
 
+from .ficheros import escribir
 from . import almacen as _almacen
 from . import cache_almacen as _ca
 
 
 def guardar_json(ruta: str, datos, **kw) -> None:
     """Escritura atómica: si el proceso se corta a medias, el archivo anterior queda intacto."""
-    tmp = f"{ruta}.{os.getpid()}.{threading.get_ident()}.tmp"
-    try:
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(datos, f, **kw)
-        os.replace(tmp, ruta)
-    except BaseException:
-        if os.path.exists(tmp):
-            os.remove(tmp)
-        raise
+    with escribir(ruta) as f:
+        json.dump(datos, f, **kw)
 
 
 def guardar_lineas(ruta: str, filas: list, default=None) -> None:
     """N9.487: una lista JSON con un registro por línea, sin sangrías: discos.json pasa de 68 a 54 MB (GitHub no admite más de 100) y en
     git se sigue viendo qué disco cambió. Atómica, como `guardar_json`."""
-    tmp = f"{ruta}.{os.getpid()}.{threading.get_ident()}.tmp"
-    try:
-        with open(tmp, "w", encoding="utf-8") as f:
-            f.write("[")
-            for i, x in enumerate(filas):
-                f.write((",\n" if i else "\n") + json.dumps(x, ensure_ascii=False, separators=(",", ":"), default=default))
-            f.write("\n]\n")
-        os.replace(tmp, ruta)
-    except BaseException:
-        if os.path.exists(tmp):
-            os.remove(tmp)
-        raise
+    with escribir(ruta) as f:
+        f.write("[")
+        for i, x in enumerate(filas):
+            f.write((",\n" if i else "\n") + json.dumps(x, ensure_ascii=False, separators=(",", ":"), default=default))
+        f.write("\n]\n")
 
 
 def fusionar_grupos_comodin(texto: str) -> tuple[str, int, bool]:
@@ -133,13 +120,18 @@ class Respuesta:
     revalidada: bool = False      # E1: la caché había caducado y la web contestó 304 (sin descargar el cuerpo)
 
 
+def _sin_www(host: str) -> str:
+    """Una web se cuenta siempre sin «www.»: en las peticiones, en las métricas y en las claves de data/config.yaml."""
+    return host.removeprefix("www.")
+
+
 class Navegador:
     def __init__(self, config: dict, raiz: str):
         p = config["peticiones"]
         self.ua = config["identificacion"]["user_agent"]
         self.ua_mb = config["identificacion"]["user_agent_musicbrainz"]
         self.intervalo_def = float(p["intervalo_por_defecto"])
-        self.intervalos = {k: float(v) for k, v in (p.get("intervalos") or {}).items()}
+        self.intervalos = {_sin_www(k): float(v) for k, v in (p.get("intervalos") or {}).items()}
         self.timeout = p.get("timeout", 30)
         self.robots = p.get("respetar_robots_txt", True)
         self.apis = list(p.get("apis_documentadas") or [])
@@ -167,7 +159,7 @@ class Navegador:
         # N9.81-H/A18: tope del retroceso total por petición y cortacircuitos por servidor (0 = sin cortacircuitos)
         self.espera_total_max = float(p.get("espera_total_max_seg", 60))
         self.cortacircuitos = int(p.get("cortacircuitos_fallos", 5))
-        self.cortacircuitos_host = {k: int(v) for k, v in (p.get("cortacircuitos_por_host") or {}).items()}
+        self.cortacircuitos_host = {_sin_www(k): int(v) for k, v in (p.get("cortacircuitos_por_host") or {}).items()}
         self._fallos_seguidos: dict[str, int] = {}
         self.hosts_caidos: dict[str, str] = {}
         self.latencias_ms: dict[str, collections.deque] = {}      # N9.313: ms de las últimas 2000 peticiones reales de cada web
@@ -204,8 +196,7 @@ class Navegador:
 
     # ------------------------------------------------------------------ util
     def _host(self, url: str) -> str:
-        h = urlparse(url).hostname or ""
-        return h[4:] if h.startswith("www.") else h
+        return _sin_www(urlparse(url).hostname or "")
 
     def _intervalo(self, host: str) -> float:
         """Intervalo de la web; si varias claves valen (labs.api.x.org y api.x.org), gana la más específica."""
@@ -389,6 +380,16 @@ class Navegador:
             pass
 
     # ---------------------------------------------------------------- robots
+    def _pedir_robots(self, base: str, host: str, url: str):
+        for intento in range(self.reintentos_red + 1):
+            try:
+                self._esperar(host)
+                return self.sesion.get(base + "/robots.txt", headers={"User-Agent": self._ua(url)}, timeout=self.timeout)
+            except requests.RequestException:
+                if intento == self.reintentos_red:
+                    raise
+                time.sleep(self.espera_red)
+
     def _permitido(self, url: str) -> bool:
         if not self.robots or any(url.startswith(a) for a in self.apis):
             return True
@@ -400,8 +401,7 @@ class Navegador:
             info = {"url": base + "/robots.txt", "fecha": self._ahora().isoformat(timespec="seconds"), "estado": None,
                     "hash": None, "grupos_comodin": 0, "contradiccion": False, "crawl_delay": None}
             try:
-                self._esperar(host)
-                r = self.sesion.get(base + "/robots.txt", headers={"User-Agent": self._ua(url)}, timeout=self.timeout)
+                r = self._pedir_robots(base, host, url)
                 info["estado"] = r.status_code
                 if r.status_code == 200 and "<html" not in r.text[:500].lower():
                     info["hash"] = hashlib.sha1(r.text.encode("utf-8", "replace")).hexdigest()[:12]
@@ -423,8 +423,9 @@ class Navegador:
                     self.hosts_bloqueados[host] = f"{host}: robots.txt responde HTTP {r.status_code} a nuestro cliente (bloqueo)"
                 else:
                     self._robots[base] = None
-            except requests.RequestException:
+            except requests.RequestException as e:      # sin saber qué permite no se lee (N9.81-B-R9); se prueba otra vez en la próxima carga
                 self._robots[base] = None
+                self.robots_vetados[base] = f"robots.txt no se pudo bajar ({type(e).__name__}): no se puede saber qué permite"
             self.robots_info[host] = info          # F1-47: el hash y el grupo aplicado, para ver cambios entre cargas
         if host in self.hosts_bloqueados:
             raise Bloqueado(self.hosts_bloqueados[host])

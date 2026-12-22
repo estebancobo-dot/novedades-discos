@@ -30,7 +30,7 @@ def _montar(tmp):
     hoy = dt.date.today()
     reciente = hoy - dt.timedelta(days=10)
     antiguo = dt.date(hoy.year - 2, 3, 1)
-    for rel in ("data/config.yaml", "data/taxonomia.yaml", "data/clasificacion.yaml", "data/mapeo_etiquetas.csv"):
+    for rel in ("data/config.yaml", "data/taxonomia.yaml", "data/clasificacion.yaml", "data/sellos.yaml", "data/fases.yaml", "data/mapeo_etiquetas.csv"):
         os.makedirs(os.path.join(tmp, os.path.dirname(rel)), exist_ok=True)
         shutil.copy(os.path.join(RAIZ, rel), os.path.join(tmp, rel))
     with open(os.path.join(RAIZ, "data/fuentes.yaml"), encoding="utf-8") as f:
@@ -101,10 +101,8 @@ def test_cadena_completa(tmp_path):
     web = json.load(open(os.path.join(tmp, "site/data/discos.json"), encoding="utf-8"))
     assert [x["titulo"] for x in web["discos"]] == ["Long Gone Daddy"] and web["discos"][0]["nota"] == 8.0
     assert "fuentes" not in web["discos"][0] and web["discos"][0]["n_resenas"] == 1     # índice ligero
-    mes = web["discos"][0]["fecha"][:7]
-    from scraper.web import trozo_ficha
     id_ = web["discos"][0]["id"]
-    ficha = json.load(open(os.path.join(tmp, f"site/data/fichas/{mes}-{trozo_ficha(id_):02d}.json"), encoding="utf-8"))[id_]
+    ficha = json.load(open(os.path.join(tmp, f"site/data/d/{id_}.json"), encoding="utf-8"))["f"]
     assert {f["nombre"] for f in ficha["fuentes"]} == {"Lista de prueba", "Reseñas de prueba"}    # detalle aparte
     assert os.path.exists(os.path.join(tmp, "site/rss/todo.xml"))
     assert os.path.exists(os.path.join(tmp, "docs/informe.md"))

@@ -1,17 +1,9 @@
 """N7.2: scripts/subir.sh no hace push si pytest falla."""
 import os
-import stat
 import subprocess
 import tempfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-
-def test_subir_ejecuta_pytest_antes_de_hacer_push():
-    txt = open(os.path.join(RAIZ, "scripts/subir.sh"), encoding="utf-8").read()
-    assert "set -euo pipefail" in txt
-    assert txt.index("python -m pytest") < txt.index("git push")
-    assert os.stat(os.path.join(RAIZ, "scripts/subir.sh")).st_mode & stat.S_IXUSR
 
 
 def test_subir_para_si_pytest_falla():

@@ -97,7 +97,7 @@ def test_i3_buscar_distingue_5xx_de_web_sin_buscador():
     with pytest.raises(SinBuscador):
         buscar(_Nav(_R(200, "<html>")), "https://x", "a", "b")
     assert buscar(_Nav(_R(200, '[{"link": "https://x/1", "title": {"rendered": "A &amp; B"}, "date": "2026-01-02T00:00"}]')),
-                  "https://x", "a", "b") == [{"url": "https://x/1", "titular": "A & B", "fecha": "2026-01-02"}]
+                  "https://x", "a", "b") == [{"url": "https://x/1", "titular": "A & B", "fecha": "2026-01-02", "categorias": []}]
 
 
 def test_i5_titulo_corto_y_fecha_lejana_no_valen():
@@ -194,3 +194,64 @@ def test_n9103_37_deficit_menos_de_tres_resenas_y_solo_resenas():
     assert not es_resena("Neon Macaw interview about Letters to Nora", "https://y/a", nor)
     assert not es_resena("Neon Macaw – Letters to Nora", "https://y/news/a", nor)
     assert es_resena("Neon Macaw – Letters to Nora review", "https://y/reviews/a", nor) and es_resena("x", None, None)
+
+
+def test_las_51_direcciones_revisadas_se_clasifican_bien():
+    """N9.550: 28 de las 51 «reseñas» halladas eran noticias, vídeos, conciertos o entrevistas: 0 malas aceptadas y ninguna buena perdida."""
+    import csv
+    from scraper.busqueda_inversa import _poner, es_resena
+    from scraper.config import RAIZ, cargar_config, cargar_yaml
+    from scraper.resenas import completar_resenas, no_son_resenas
+    cfg = cargar_config()["busqueda_inversa"]
+    blancas = {f["web"].split("//")[-1].removeprefix("www."): (f.get("busqueda_inversa") or {}).get("es_resena_blanca", cfg["es_resena_blanca"])
+               for f in cargar_yaml("data/fuentes.yaml")["fuentes"] if f.get("web") and f["id"] in cfg["fuentes"]}
+    with open(f"{RAIZ}/data/revision_resenas.csv", encoding="utf-8", newline="") as f:
+        filas = list(csv.DictReader(f))
+    mal = [(r["url"], r["veredicto"]) for r in filas if (r["veredicto"] == "reseña") != es_resena(
+        r["titular"], r["url"], cfg["no_es_resena"], blancas[r["url"].split("/")[2].removeprefix("www.")], r["categorias"].split(), cfg["secciones"])]
+    assert len(filas) == 51 and not mal, mal
+    # y las que ya estaban guardadas ni se publican ni se vuelven a poner
+    mala, buena = next(iter(no_son_resenas())), next(r["url"] for r in filas if r["veredicto"] == "reseña")
+    d = {"resenas": [{"fuente": "x", "url": mala}, {"fuente": "y", "url": buena}]}
+    completar_resenas(d, {})
+    assert [r["url"] for r in d["resenas"]] == [buena] and _poner({"resenas": []}, {"id": "x", "nombre": "X"}, mala, None) == 0
+
+
+def test_una_revista_que_nunca_acierta_se_deja_y_lo_repuesto_no_cuenta_como_nuevo(tmp_path, monkeypatch):
+    """N9.551: Blues Blast se llevaba un tercio de las preguntas de cada carga (339) sin una sola reseña hallada."""
+    import json
+    from scraper import busqueda_inversa as B
+    hoy = dt.date.today()
+    cfg = B.cargar_config()
+    cfg["rutas"] = dict(cfg["rutas"], candidatos=str(tmp_path / "c.json"), estado_fuentes=str(tmp_path / "e.json"), busqueda_inversa_resumen=str(tmp_path / "bi.json"))
+    cfg["busqueda_inversa"] = dict(cfg["busqueda_inversa"], fuentes=["nada", "algo"], cache=str(tmp_path / "cache.json"), sin_aciertos_tope=3, sin_aciertos_dias=90)
+    fuentes = [{"id": i, "nombre": i.upper(), "web": f"https://{i}.example", "familia": "blues"} for i in ("nada", "algo")]
+    discos = [{"id": f"d{n}", "artista": f"Artista {n}", "titulo": f"Disco Largo {n}", "fecha": hoy.isoformat(), "familias": ["blues"], "fuentes": [{"id": "x"}]}
+              for n in range(6)]
+    (tmp_path / "c.json").write_text(json.dumps(discos), encoding="utf-8")
+    monkeypatch.setattr(B, "cargar_config", lambda: cfg)
+    monkeypatch.setattr(B, "cargar_yaml", lambda r: {"fuentes": fuentes})
+    monkeypatch.setattr(B, "ruta", lambda r: r)
+    monkeypatch.setattr(B, "Navegador", lambda c, r: object())
+    pedidas = []
+
+    def falso_buscar(nav, host, artista, titulo):
+        pedidas.append(host)
+        return [{"url": f"{host}/review/{titulo[-1]}", "titular": f"{artista} “{titulo}”", "fecha": hoy.isoformat()}] if "algo" in host and titulo.endswith("5") else []
+    monkeypatch.setattr(B, "buscar", falso_buscar)
+    leer = lambda: json.loads((tmp_path / "bi.json").read_text(encoding="utf-8"))["ultima"]
+    B.main()
+    assert pedidas.count("https://nada.example") == 3 and pedidas.count("https://algo.example") == 3      # las 3 primeras de cada una fallan
+    pedidas.clear()
+    B.main()
+    assert "https://nada.example" not in pedidas
+    # lo hallado en otra carga se repone sin preguntar y sin contarlo como nuevo
+    (tmp_path / "c.json").write_text(json.dumps(discos), encoding="utf-8")
+    (tmp_path / "cache.json").write_text(json.dumps({"d5|algo": {"fecha": hoy.isoformat(), "url": "https://algo.example/review/5", "fecha_resena": hoy.isoformat()},
+                                                     **{f"d{n}|nada": {"fecha": hoy.isoformat(), "url": None} for n in range(6)}}), encoding="utf-8")
+    B.main()
+    assert leer()["resenas_repuestas"] == 1 and leer()["resenas_nuevas"] == 0 and leer()["por_revista"]["nada"]["consultas"] == 0
+    # pasado el plazo se le vuelve a preguntar
+    vieja = (hoy - dt.timedelta(days=91)).isoformat()
+    cache = {**{f"d{n}|nada": {"fecha": vieja, "url": None} for n in range(6)}, "_sin_aciertos|nada": {"fecha": vieja}}
+    assert not B.no_acierta_nunca(cache, fuentes[0], hoy, 3, 90) and B.pendiente(cache, discos[0], fuentes[0], hoy, 30)

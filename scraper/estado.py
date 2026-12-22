@@ -3,8 +3,7 @@
 Lo escriben solos el orquestador (al empezar y al acabar cada fase) y la validación. Junta:
 - cuánto está hecho: requisitos en verde (data/validacion.json) y peticiones del chat cumplidas (data/peticiones.yaml);
 - qué está en marcha: la ejecución de data/estado_pipeline.json (fase actual y cuántas van);
-- qué falta y cuántos días: data/plan_cierre.yaml (cada paso está hecho cuando sus requisitos están en verde; los días
-  son la estimación escrita en ese archivo);
+- qué falta: las tareas abiertas de data/tareas.yaml, por bloques, y lo que está en rojo con la tarea que lo arregla;
 - cada petición pendiente con los requisitos que le faltan."""
 from __future__ import annotations
 
@@ -15,6 +14,7 @@ import sys
 
 import yaml
 
+from .ficheros import escribir as escribir_fichero
 from .config import ruta
 
 ICONO = {"ok": "🟢", "aviso": "🟡", "fallo": "🔴", "sin_datos": "⚪", "sin_comprobar": "⚫"}
@@ -28,16 +28,6 @@ def _json(p, defecto=None):
         return json.load(f)
 
 
-# ------------------------------------------------------------ tiempo medido por fase (N9.317)
-def registrar_unidades(fase: dict, hechas: int, total: int, t: float, maximo: int = 60) -> dict:
-    """Apunta en la fase cuántas unidades (artistas, discos, fuentes…) lleva hechas y cuántas son en total, con la hora `t` (segundos).
-    Se guardan las últimas `maximo` muestras: bastan para el ritmo reciente."""
-    u = fase.setdefault("unidades", {"muestras": []})
-    u["hechas"], u["total"] = int(hechas), int(total)
-    u["muestras"] = (u["muestras"] + [[round(float(t), 1), int(hechas)]])[-maximo:]
-    return u
-
-
 def ritmo_reciente(muestras: list, ventana_seg: float = 1200.0) -> float | None:
     """Unidades por segundo en los últimos `ventana_seg` (no la media de toda la fase: un ritmo que cambia de 59 a 9 min por 1.000
     daría una estimación absurda con la media). None si no hay dos muestras con avance."""
@@ -49,12 +39,6 @@ def ritmo_reciente(muestras: list, ventana_seg: float = 1200.0) -> float | None:
     if t1 <= t0 or h1 <= h0:
         return None
     return (h1 - h0) / (t1 - t0)
-
-
-def estimar_restante(muestras: list, total: int, ventana_seg: float = 1200.0) -> float | None:
-    """Segundos que faltan para acabar la fase con el ritmo reciente; None si aún no se puede saber."""
-    r = ritmo_reciente(muestras, ventana_seg)
-    return None if not r else max(0.0, (total - muestras[-1][1]) / r)
 
 
 def estimado_inicial(ejecuciones: list, fase: str) -> float | None:
@@ -71,26 +55,49 @@ def desviacion_pct(estimado: float | None, real: float | None) -> float | None:
     return None if not estimado or real is None else round(100 * (real - estimado) / estimado, 1)
 
 
+def cache_de_fase(f: dict) -> str:
+    """N9.450: cuántas páginas salieron de las guardadas y cuántas se pidieron a la red en esta fase."""
+    s = list((f.get("servicios") or {}).values())
+    if not s:
+        return "—"
+    red, cache = (sum(int(x.get(k, 0)) for x in s for k in ks) for ks in (("red",), ("cache", "304", "404_cache")))
+    return f"{cache} / {red} ({100 * cache / ((red + cache) or 1):.0f} % guardadas)"
+
+
 def resumen_fases_md(estado: dict) -> str:
     """Tabla para GITHUB_STEP_SUMMARY: por fase, segundos, unidades, ritmo (minutos por 1.000) y estimado frente a real."""
-    L = ["### Tiempo medido por fase", "", "| Fase | Estado | Segundos | Unidades | Min por 1.000 | Estimado | Desvío |", "|---|---|---:|---:|---:|---:|---:|"]
+    L = ["### Tiempo medido por fase", "", "| Fase | Estado | Segundos | Unidades | Min por 1.000 | Estimado | Desvío | Guardadas / pedidas |", "|---|---|---:|---:|---:|---:|---:|---:|"]
     for n, f in (estado.get("fases") or {}).items():
         u = f.get("unidades") or {}
         r = ritmo_reciente(u.get("muestras") or [])
         ritmo = "—" if not r else "%.1f" % (1000 / r / 60)
         desv = f.get("desviacion_pct")
         L.append(f"| {n} | {f.get('estado', '—')} | {f.get('segundos', '—')} | {u.get('hechas', '—')}/{u.get('total', '—')} | "
-                 f"{ritmo} | {f.get('estimado_seg', '—')} | {'—' if desv is None else '%+.0f %%' % desv} |")
+                 f"{ritmo} | {f.get('estimado_seg', '—')} | {'—' if desv is None else '%+.0f %%' % desv} | {cache_de_fase(f)} |")
     return "\n".join(L) + "\n"
 
 
-def texto_estado(val: dict, pipeline: dict | None, plan: dict, fases_orden: list[str], ahora: str, fuentes_artistas: dict | None = None) -> str:
+def lineas_tareas(tareas: list[dict]) -> list[str]:
+    """N9.493: lo que falta, por bloques de data/tareas.yaml. Sin días: no hay una medida honesta de cuánto tarda cada tarea."""
+    from collections import Counter
+    if not tareas:
+        return ["No queda ninguna tarea abierta."]
+    por = {}
+    for t in sorted(tareas, key=lambda t: t["orden"]):
+        por.setdefault(t["bloque"], Counter())["en_curso" if t["estado"] == "en_curso" else "pendiente"] += 1
+    n = sum(sum(c.values()) for c in por.values())
+    L = [f"**{n} tareas abiertas** (la lista entera, por orden, en `docs/tareas.md`). «A medias» = hecha en parte, o hecha y a la espera de verla en una carga o en la web.", "",
+         "| Bloque | Sin empezar | A medias |", "|---|---:|---:|"]
+    return L + [f"| {b} | {c['pendiente']} | {c['en_curso']} |" for b, c in por.items()]
+
+
+def texto_estado(val: dict, pipeline: dict | None, tareas: list[dict], fases_orden: list[str], ahora: str, fuentes_artistas: dict | None = None) -> str:
     t = val.get("totales") or {}
     total = sum(t.values()) or 1
     req = val.get("requisitos") or {}
     pet = val.get("peticiones") or {}
     n_pet = (pet.get("total") or 0) - (pet.get("rechazada") or 0)
-    L = [f"# Estado del proyecto", "", f"Escrito solo el {ahora} (proceso y validación: `python -m scraper.estado`). "
+    L = ["# Estado del proyecto", "", f"Escrito solo el {ahora} (proceso y validación: `python -m scraper.estado`). "
          f"Última validación: {val.get('fecha', '—')}.", ""]
     en_marcha = pipeline and not pipeline.get("terminada")
     if en_marcha:
@@ -100,7 +107,8 @@ def texto_estado(val: dict, pipeline: dict | None, plan: dict, fases_orden: list
           f"- **Requisitos**: {t.get('ok', 0)} de {total} en verde (**{100 * t.get('ok', 0) / total:.0f} %**) · "
           + " · ".join(f"{ICONO.get(k, '')} {k.replace('_', ' ')} {v}" for k, v in t.items() if k != "ok"),
           f"- **Tus peticiones del chat**: {pet.get('cumplida', 0)} de {n_pet} cumplidas "
-          f"(**{100 * (pet.get('cumplida') or 0) / (n_pet or 1):.0f} %**); {pet.get('rechazada', 0)} rechazada por una regla tuya",
+          f"(**{100 * (pet.get('cumplida') or 0) / (n_pet or 1):.0f} %**); {pet.get('pendiente', 0)} pendientes, "
+          f"{pet.get('sin_comprobar', 0)} sin nada que las compruebe y {pet.get('rechazada', 0)} rechazada por una regla tuya",
           "- **Fases de la web**: " + " · ".join(f"{k} {v['ok']}/{v['total']}" for k, v in sorted(
               (val.get("fases") or {}).items(), key=lambda kv: int(kv[0][1:]))), ""]
     L += ["## En marcha", ""]
@@ -118,22 +126,12 @@ def texto_estado(val: dict, pipeline: dict | None, plan: dict, fases_orden: list
         fin = (pipeline or {}).get("fin", "")
         L.append(f"- Nada. Último proceso de datos terminado el {fin[:16].replace('T', ' ') or '—'} UTC. "
                  "El siguiente se lanza a mano (cada día se retoma solo lo que quede a medias).")
-    L += ["", "## Qué falta para terminar", "",
-          "Un paso está hecho cuando todos sus requisitos están en verde. Los días son estimación.", "",
-          "| Paso | Qué | Estado | Requisitos que faltan | Días |", "|---|---|---|---|---:|"]
-    quedan = quedan_opc = 0.0
-    for p in plan.get("pasos") or []:
-        faltan = [r for r in p.get("requisitos") or [] if (req.get(r) or {}).get("estado") != "ok"]
-        dias = float(p.get("dias") or 0)
-        tipo = " (opcional)" if p.get("opcional") else (" (continuo)" if p.get("continuo") else "")
-        if faltan:
-            if p.get("opcional") or p.get("continuo"):
-                quedan_opc += dias
-            else:
-                quedan += dias
-        L.append(f"| {p['id']} | {p['que']}{tipo} | {'🟢 hecho' if not faltan else '🔴 falta'} | "
-                 f"{', '.join(faltan) or '—'} | {dias:g} |")
-    L += ["", f"**Quedan unos {quedan:g} días de trabajo** para lo necesario, más {quedan_opc:g} de lo opcional o continuo.", ""]
+    L += ["", "## Qué falta para terminar", ""] + lineas_tareas(tareas) + [""]
+    rojos = [(i, r) for i, r in req.items() if r.get("estado") == "fallo"]
+    L += ["## Qué está mal ahora mismo", ""]
+    L += [f"- 🔴 {i}: {r.get('texto', '')} — {'lo arregla ' + r['tarea'] if r.get('tarea') else '**sin tarea que lo arregle**'}"
+          + (f" (lleva {r['rojo_seguidas']} validaciones seguidas en rojo)" if r.get("rojo_seguidas", 0) > 1 else "") for i, r in rojos] or ["- Nada en rojo."]
+    L.append("")
     from .artistas_metricas import lineas_fuentes
     L += ["## Fuentes de artistas", "", "Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o casi nunca acierta).", ""]
     L += lineas_fuentes(fuentes_artistas) + [""]
@@ -148,8 +146,8 @@ def escribir() -> str:
     from .pipeline import FASES
     val = _json("data/validacion.json", {}) or {}
     pipeline = _json("data/estado_pipeline.json")
-    with open(ruta("data/plan_cierre.yaml"), encoding="utf-8") as f:
-        plan = yaml.safe_load(f) or {}
+    from .tareas import abiertas, cargar
+    tareas = abiertas(cargar())
     ahora = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     from .artistas_metricas import cargar_aportacion
     leer = lambda p, d=None: _json(p, d)
@@ -159,8 +157,8 @@ def escribir() -> str:
         fuentes = cargar_aportacion(leer, rutas)
     except (OSError, ValueError, yaml.YAMLError):
         fuentes = None
-    texto = texto_estado(val, pipeline, plan, [f[0] for f in FASES], ahora, fuentes)
-    with open(ruta("docs/estado.md"), "w", encoding="utf-8") as f:
+    texto = texto_estado(val, pipeline, tareas, [f[0] for f in FASES], ahora, fuentes)
+    with escribir_fichero(ruta("docs/estado.md")) as f:
         f.write(texto)
     return texto
 

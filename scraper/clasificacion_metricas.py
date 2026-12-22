@@ -72,13 +72,14 @@ def f1_jerarquica(casos: list[dict], arbol: dict) -> dict:
 
 
 def acierto_por_familia(casos: list[dict], arbol: dict) -> dict:
-    """Por familia esperada (la del primer subgénero esperado): cuántos casos y en cuántos el principal cae en esa familia."""
+    """Por familia esperada: cuántos casos y en cuántos sale esa familia entre los géneros puestos. (N9.541: antes solo se miraba el principal, y un
+    disco de rock y metal bien puesto en las dos contaba como fallo en una: rock salía 42 % y es 90 %.)"""
     t = defaultdict(lambda: [0, 0])
     for c in casos:
         fams = sorted(_nivel(c["esperado"], arbol, "familia"))
         if not fams:
             continue
-        pf = _nivel(c["prediccion"][:1], arbol, "familia")
+        pf = _nivel(c["prediccion"], arbol, "familia")
         for f in fams:
             t[f][0] += 1
             t[f][1] += 1 if f in pf else 0

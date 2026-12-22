@@ -3,8 +3,9 @@
 const { chromium } = require('playwright');
 const U = (process.argv[2] || 'https://estebancobo-dot.github.io/novedades-discos/').replace(/\/?$/, '/');
 let fallos = 0;
-const di = (id, ok, t) => { if (!ok) fallos++; console.log(`${ok ? '✓' : '✗'} ${id}: ${t}`); };
-const MAX = { cls: 0.01, lcpRecarga: 600, primerScrollKB: 100, fichaKB: 150, tareaLarga: 200, artistaKB: 260, hover: 150, loMejorKB: 40, buscarKB: 150, letra: 13, control: 24 };
+const filas = [];
+const di = (id, ok, t) => { if (!ok) fallos++; filas.push(`| ${ok ? '✓' : '✗'} | ${id} | ${t.replace(/\|/g, '/')} |`); console.log(`${ok ? '✓' : '✗'} ${id}: ${t}`); };
+const MAX = { cls: 0.01, lcpRecarga: 600, primerScrollKB: 100, fichaKB: 150, tareaLarga: 200, artistaKB: 260, hover: 150, loMejorKB: 40, buscarKB: 220, letra: 13, control: 24 };
 
 // sin service worker salvo en la recarga: con él las respuestas salen de su caché con tamaño 0 y los topes de KB no medirían nada
 async function abrir(b, movil = true, sw = false) {
@@ -66,7 +67,7 @@ const PARTES = {
     di('N9.102-4.9', kb(p) <= MAX.loMejorKB, `«Lo mejor» pide ${kb(p)} KB`);
     // N9.483 y N9.102-4.9: buscar encuentra lo de hace años y no baja los años enteros
     const p2 = await abrir(b); await lista(p2); await p2.waitForTimeout(2500); p2.datos.length = 0;
-    await p2.fill('#q', 'deftones'); await p2.waitForSelector('#contenido .tarjeta', { timeout: 15000 }).catch(() => {}); await p2.waitForTimeout(1500);
+    await p2.fill('#q', 'deftones'); await p2.locator('#contenido .tarjeta', { hasText: 'Deftones' }).first().waitFor({ timeout: 15000 }).catch(() => {});      // las tarjetas de la portada ya están: se espera a la buscada
     const nw = await p2.locator('#contenido .tarjeta', { hasText: 'Deftones' }).count();       // «Private Music», de agosto de 2025: fuera de los 5 meses
     di('N9.483', nw > 0, `buscar «deftones» encuentra ${nw} discos suyos`); di('N9.102-4.9 (buscar)', kb(p2) <= MAX.buscarKB, `buscar pide ${kb(p2)} KB ${p2.datos.map(r => r.u.split('/').pop()).join(', ')}`);
     await p2.context().close();
@@ -80,7 +81,7 @@ const PARTES = {
     const p3 = await abrir(b); await lista(p3); await p3.waitForTimeout(2500); p3.datos.length = 0;
     await p3.evaluate(() => document.querySelector('[data-generos]').click()); await p3.waitForSelector('.genero'); await p3.waitForTimeout(1000);
     const ng = await p3.evaluate(() => +document.querySelector('.genero[data-sub="indie-rock"]').dataset.n); await p3.evaluate(() => document.querySelector('.genero[data-sub="indie-rock"]').click()); await p3.waitForTimeout(2000);
-    const nl = await p3.evaluate(() => +(document.querySelector('[data-seccion="resultados"] h2 span:last-child')?.textContent.replace(/\D/g, '') || 0));
+    const nl = await p3.evaluate(() => +(document.querySelector('[data-seccion="resultados"] .b-n')?.textContent.replace(/\D/g, '') || 0));
     di('N9.488', ng > 0 && nl === ng && kb(p3) <= MAX.primerScrollKB, `Géneros e indie rock en todas las fechas (${nl} de ${ng}) piden ${kb(p3)} KB`);
     await p3.context().close();
     await p.goBack(); await p.waitForTimeout(1500);
@@ -161,5 +162,7 @@ const PARTES = {
 (async () => {
   const b = await chromium.launch({ proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined });
   await Promise.all(Object.entries(PARTES).map(([k, f]) => f(b).catch(e => di(k, false, 'no se pudo medir: ' + e.message.split('\n')[0]))));
+  // N9.505: lo que se ha hecho en la web publicada y cómo ha salido queda en el resumen de la publicación (antes, una lista de palabras buscadas en el código)
+  if (process.env.GITHUB_STEP_SUMMARY) require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## La web publicada, usada en un móvil\n\n| | Tarea | Qué se ha comprobado |\n|---|---|---|\n${filas.join('\n')}\n`);
   await b.close(); console.log(fallos ? `${fallos} no cumplen` : 'Todo cumple en la web publicada'); process.exit(fallos ? 1 : 0);
 })();

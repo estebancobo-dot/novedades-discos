@@ -17,7 +17,6 @@ import hashlib
 import json
 import os
 import re
-import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 import sys
@@ -30,11 +29,12 @@ from .punto_control import volcar_unidades          # N9.317: unidades hechas/to
 from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo
 from .config import RAIZ, cargar_config, cargar_fuentes, cargar_yaml, ruta
-from .http import Caida, Navegador, guardar_json
+from .http import Navegador, guardar_json
 from .lectores import Item, ResultadoFuente, leer_fuente, primera_frase
-from .musicbrainz import MusicBrainz
+from .musicbrainz import MusicBrainz, alarma_repetidas
 from .pipeline import identidad_ejecucion
-from .util import clave, fraccion_no_latina, limpiar, normalizar, parse_fecha, restar_meses
+from .resenas import es_resena_por_url
+from .util import clave, fraccion_no_latina, limpiar, normalizar, restar_meses
 
 NUMEROS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
                                        "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
@@ -105,9 +105,10 @@ def _huella(cfg: dict, ventana) -> str:
 
 def guardar_lectura(carpeta: str, res: ResultadoFuente, huella: str) -> None:
     os.makedirs(carpeta, exist_ok=True)
+    res.leida = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     items = [{k: _iso(v) for k, v in dataclasses.asdict(it).items()} for it in res.items]
     guardar_json(os.path.join(carpeta, f"{res.id}.json"),
-                 {"leida": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "huella": huella,
+                 {"leida": res.leida, "huella": huella,
                   "estado": res.estado, "detalle": res.detalle, "paginas": res.paginas, "items": items,
                   "fin": res.fin, "fecha_min": _iso(res.fecha_min), "leidas": res.leidas, "duplicados": res.duplicados,
                   "anteriores": res.anteriores, "aviso": res.aviso},
@@ -134,9 +135,16 @@ def cargar_lectura(carpeta: str, id_: str, huella: str, horas: float) -> Resulta
         fmin = dt.date.fromisoformat(d["fecha_min"]) if d.get("fecha_min") else None
         return ResultadoFuente(id_, d["estado"], d.get("detalle", ""), d.get("paginas", 0), items, d.get("fin", ""), fmin,
                                duplicados=int(d.get("duplicados") or 0), aviso=d.get("aviso") or "", leidas=int(d.get("leidas") or 0),
-                               anteriores=int(d.get("anteriores") or 0))
+                               anteriores=int(d.get("anteriores") or 0), leida=d["leida"])
     except (ValueError, KeyError, TypeError, OSError):
         return None          # lectura guardada dañada o de otra versión: se vuelve a leer
+
+
+def cuenta_en_historial(res: ResultadoFuente, contada: str | None) -> bool:
+    """N9.535: una lectura hecha antes de un corte y reutilizada al reanudar cuenta igual, una sola vez (se conoce por su momento)."""
+    if res.estado == "caida":
+        return False
+    return res.leida != contada if res.leida else "(lectura guardada)" not in res.detalle
 
 
 def evaluar_caida(historial: list, modo: str, n_items: int, cfg: dict | None = None) -> tuple[list, str | None]:
@@ -193,9 +201,15 @@ def artista_desde_etiquetas(artista: str, etiquetas: list[str], rx_resto: re.Pat
     de la fuente que lo empieza ("Jack Barksdale"), siempre que lo que sobra encaje en `rx_resto` (regla
     reglas.artista_resto_titular). Solo etiquetas de 2 palabras o más; si no, se deja como estaba."""
     a = artista or ""
-    for e in sorted((e.strip() for e in etiquetas if e), key=len, reverse=True):
-        if len(e.split()) >= 2 and len(a) > len(e) and a.lower().startswith(e.lower()) and rx_resto.match(a[len(e):]):
-            return a[:len(e)]
+    palabras = list(re.finditer(r"\S+", a))
+    cortes = {}                                     # «dylan gossett» → dónde acaba en el titular; «Muscadine Bloodline’s» también es «muscadine bloodline»
+    for m in palabras:
+        fin = m.end() - (2 if re.search(r"[’']s$", m.group()) else 0)
+        cortes[normalizar(a[:fin])] = fin
+    for e in sorted((normalizar(e) for e in etiquetas if e), key=len, reverse=True):
+        fin = cortes.get(e)
+        if fin and len(e.split()) >= 2 and fin < len(a) and rx_resto.match(a[fin:]):
+            return a[:fin]
     return a
 
 def robots_de(nav, web: str | None) -> dict | None:
@@ -245,12 +259,12 @@ def fase_preparar(c):
         raise SystemExit("recoger --incremental: no hay candidatos previos (data/candidatos/*.jsonl.gz ni almacén). No se sigue en modo "
                          "completa a escondidas: lanza la carga completa (sin --incremental) o restaura la rama `datos`.")
     incremental = pide_incremental and hay_candidatos
-    log(f"Modo de lectura: {'incremental' if incremental else 'completa'} (pedido: {'incremental' if pide_incremental else 'completa'}; candidatos previos: {'sí' if hay_candidatos else 'no'})")
     # --fusionar: lee toda la ventana (no solo las últimas semanas) pero conserva lo recogido antes;
     # útil con --solo para añadir fuentes nuevas sin rehacer la recogida completa.
     fusionar = incremental or ("--fusionar" in args and hay_candidatos)
     rec = config.get("recogida") or {}
     lectura_desde = hoy - dt.timedelta(days=int(rec.get("dias_relectura_incremental", 21))) if incremental else desde - margen
+    log(f"Modo de lectura: {'incremental' if incremental else 'completa'} (pedido: {'incremental' if pide_incremental else 'completa'}; candidatos previos: {'sí' if hay_candidatos else 'no'}); se lee desde {lectura_desde.isoformat()}")
     c.huella_ventana = ventana_huella(config, args, incremental)
     nav = Navegador(config, RAIZ)
     por_id = {f["id"]: f for f in fuentes}
@@ -276,6 +290,11 @@ def fase_leer(c):
     items: list[Item] = []
     carpeta_lecturas = ruta(config["rutas"].get("cache_lecturas", "data/cache/lecturas"))
     horas_lectura = 0 if "--refrescar" in args else float(rec.get("horas_validez_lecturas", 30))
+    con_nota: dict[str, set] = defaultdict(set)      # N9.81-F1-44: direcciones de reseñas con la nota ya guardada
+    for d in datos_io.leer(config, "disco", []) or []:
+        for r in d.get("resenas") or []:
+            if r.get("nota") and r.get("url"):
+                con_nota[r["fuente"]].add(r["url"])
     leidas_f: list[int] = []                # N9.317: fuentes ya leídas (append es atómico entre hilos)
     def leer_una(f):
         huella = _huella(f, c.huella_ventana)
@@ -284,9 +303,7 @@ def fase_leer(c):
             res.detalle = (res.detalle + " (lectura guardada)").strip()
         else:
             try:
-                res = leer_fuente(nav, f, hoy, lectura_desde)
-            except Caida as e:              # A18: web sin respuesta; no se reintenta (otra espera inútil) y la recogida acabará parcial
-                res = ResultadoFuente(f["id"], "caida", f"sin respuesta: {str(e)[:200]}")
+                res = leer_fuente(nav, {**f, "con_nota": con_nota.get(f["id"]) or ()} if f.get("detalle") else f, hoy, lectura_desde)
             except Exception as e:          # un fallo inesperado en una fuente no tumba la recogida
                 res = ResultadoFuente(f["id"], "error", f"{type(e).__name__}: {str(e)[:200]}")
             guardar_lectura(carpeta_lecturas, res, huella)
@@ -330,15 +347,18 @@ def fase_leer(c):
             estado["fuentes"][f["id"]]["robots_info"] = ri
         # A22: historial de items por modo y aviso si la fuente da muchos menos de lo habitual (una lectura guardada no cuenta dos veces)
         hist = (previo.get(f["id"]) or {}).get("historial_items") or []
-        if res.estado != "caida" and "(lectura guardada)" not in res.detalle:
+        contada = (previo.get(f["id"]) or {}).get("historial_leida")
+        if cuenta_en_historial(res, contada):
             hist, aviso = evaluar_caida(hist, modo_lectura, len(res.items), cfg_caida)
             if aviso:
                 log(f"  !! {f['id']}: {aviso}")
             estado["fuentes"][f["id"]]["aviso_caida"] = aviso
         estado["fuentes"][f["id"]]["historial_items"] = hist
+        estado["fuentes"][f["id"]]["historial_leida"] = res.leida or contada
         estado["fuentes"][f["id"]]["historial_aporta"] = (previo.get(f["id"]) or {}).get("historial_aporta") or []      # N9.103-1.6
         log(f"  {res.estado} · {len(res.items)} items · {res.detalle.strip()[:120]}")
         items.extend(res.items)
+    estado["bloqueadas_nuevas"] = bloqueadas_nuevas(estado["fuentes"], previo)      # N9.81-A16: lo dice el aviso de fin de carga
     c.estado, c.items, c.lecturas, c.p_estado_prev = estado, items, lecturas, p_estado_prev
 
 def fase_agrupar(c):
@@ -384,8 +404,8 @@ def fase_agrupar(c):
         if rx_generico and rx_generico.match(it.artista or ""):
             descartados.append(_descartado([it], f"no es un disco de un artista: recopilatorio de varios («{it.artista}»)", por_id))
             continue
-        if rx_resto and it.etiquetas:
-            it.artista = artista_desde_etiquetas(it.artista, it.etiquetas, rx_resto)
+        if rx_resto and (it.etiquetas or it.nombres):
+            it.artista = artista_desde_etiquetas(it.artista, it.etiquetas + it.nombres, rx_resto)
         if rx_homo.match(it.titulo or ""):
             it.titulo = it.artista
         texto_tipo = " ".join(x for x in (it.tipo, it.extra, it.genero) if x)
@@ -520,7 +540,7 @@ def fase_enriquecer(c):
         if a:
             ex_bc.submit(_bc_seguro, bc, *a)
     ultimo_guardado = time.time()
-    t_mb = time.time()
+    t_mb, avisado = time.time(), False
     with ThreadPoolExecutor(max_workers=hilos) as ex:
         for n, _ in enumerate(ex.map(enriquecer_mb, discos), 1):
             volcar_unidades(n, len(discos), "discos_mb", forzar=n == len(discos))      # N9.317: ritmo para estimar el restante
@@ -529,6 +549,9 @@ def fase_enriquecer(c):
                     lat = mb.seg_en_get / max(1, mb.llamadas_reales)
                     log(f"  MusicBrainz {n}/{len(discos)} · consultas {mb.consultas} (red {mb.llamadas_reales}, caché {mb.desde_cache}, "
                         f"volcado {mb.desde_local}, ya guardados {getattr(mb, 'reutilizados', 0)}) · {lat:.1f} s por llamada con {hilos} hilos · Bandcamp {bc.abiertas if bc else 0} páginas")
+                    if not avisado and (aviso := alarma_repetidas(mb, **(rec.get("alarma_repetidas") or {}))):      # N9.476: en los primeros minutos, no a las 5 h
+                        avisado = True
+                        log(f"::warning title=Carga pidiendo lo que ya tiene::{aviso}")
                 else:
                     log(f"  MusicBrainz {n}/{len(discos)} · consultas 0")
                 # guardar 26 MB cada 50 discos (0,6 s entre guardados cuando todo viene de caché) era trabajo inútil: cada 2 min
@@ -724,10 +747,20 @@ def fase_escribir(c):
 
 
 # ---------------------------------------------------------------- helpers
+def bloqueadas_nuevas(ahora: dict, antes: dict) -> dict[str, str]:
+    """{nombre: motivo} de las fuentes que hoy no se dejan leer (bloqueada o prohibida) y en la recogida anterior sí."""
+    mal = ("bloqueada", "prohibida")
+    return {v.get("nombre") or k: f"{v['estado']}: {(v.get('detalle') or '').strip()[:120]}" for k, v in ahora.items()
+            if v.get("estado") in mal and (antes.get(k) or {}).get("estado") not in mal}
+
+
 def _indice_local(config: dict):
     """Índice del volcado de MusicBrainz si existe el fichero (`enriquecimiento.musicbrainz_indice`); si no, None (todo por la API)."""
     r = (config.get("enriquecimiento") or {}).get("musicbrainz_indice")
-    if not r or not os.path.exists(ruta(r)):
+    if not r:
+        return None
+    if not os.path.exists(ruta(r)):              # N9.404: sin él todo va por la API, a una petición por segundo: la carga pasa de horas a días
+        print(f"::warning title=Falta el índice de MusicBrainz::No está {r}: cada disco se preguntará por la API y la carga tardará mucho más. Lo construye el proceso «Volcados».", flush=True)
         return None
     try:
         from .volcado_mb import Indice
@@ -841,7 +874,7 @@ def _anadir_fuente(disco, it: Item, por_id):
     if not any(x["id"] == f["id"] for x in disco["fuentes"]):
         disco["fuentes"].append({"id": f["id"], "nombre": f["nombre"], "rol": f.get("rol"), "url": it.url or f.get("web"),
                                  "fecha": _iso(it.fecha_publicacion or (it.fecha if it.fecha_tipo != "lanzamiento" else None))})
-    if f.get("rol") == "resena" and not it.resenas_extra:
+    if (f.get("rol") == "resena" or es_resena_por_url(f, it.url)) and not it.resenas_extra:
         if not it.frase and it.extra:       # lectores de páginas: la descripción de la entrada
             it.frase = primera_frase(it.extra, quitar=f.get("frase_quitar"), artista=it.artista, titulo=it.titulo)
         previa = next((r for r in disco["resenas"] if r["fuente"] == f["id"]), None)
@@ -849,8 +882,10 @@ def _anadir_fuente(disco, it: Item, por_id):
             disco["resenas"].append({"fuente": f["id"], "nombre": f["nombre"], "url": it.url, "nota": it.nota,
                                      "fecha": _iso(it.fecha_publicacion or it.fecha),
                                      **({"frase": it.frase} if it.frase else {})})
-        elif it.frase and not previa.get("frase"):
-            previa["frase"] = it.frase          # una lectura nueva completa la reseña guardada antes
+        else:                                   # una lectura nueva completa la reseña guardada antes
+            for campo in ("frase", "nota"):
+                if getattr(it, campo) and not previa.get(campo):
+                    previa[campo] = getattr(it, campo)
     for rx in it.resenas_extra:      # reseñas de otros medios citadas por un agregador
         clave_r = f"{f['id']}:{normalizar(rx['medio'])}"
         if not any(r["fuente"] == clave_r for r in disco["resenas"]):
@@ -903,6 +938,7 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
     portada = portada or next((i.portada for i in grupo if i.portada), None)
     ident = _slug(d["clave"])
     previo = previos.get(ident, {})
+    de_listas = {i.extra for i in grupo if por_id[i.fuente].get("rol") == "lista_anual"}
     disco = {
         "id": ident,
         "artista": limpiar(artista), "titulo": limpiar(titulo),
@@ -913,7 +949,9 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
                             if por_id[i.fuente].get("familia") not in (None, "todas", "ninguna")}),
         "subgeneros": previo.get("subgeneros", []),
         "etiquetas_originales": [],
-        "descripciones": sorted({i.extra for i in grupo if i.extra and len(i.extra) > 3})[:max_descripciones],
+        # N9.569: los nombres de las listas de fin de año, al final: empiezan por mayúscula y ocupaban las 5 plazas (247 discos perdían su descripción)
+        "descripciones": sorted({i.extra for i in grupo if i.extra and len(i.extra) > 3},
+                                key=lambda x: (x in de_listas, x))[:max_descripciones],
         "etiquetas_musicbrainz_bandcamp": etiquetas,
         "portada": portada,
         "pistas": pistas,
@@ -972,12 +1010,13 @@ def indexar_discos(discos: list[dict]) -> dict[str, list[tuple]]:
 
 def emparejar_mencion(texto: str | None, indice: dict[str, list[tuple]]) -> dict | None:
     """Disco cuyo artista y título normalizados aparecen enteros (como palabras) en el titular. Si encajan varios,
-    el de nombre más largo (el más específico) y, a igualdad, el primero de la lista."""
+    el de nombre más largo (el más específico) y, a igualdad, el primero de la lista. El artista también vale en posesivo («Ghost Wolf’s Iron Gold»)."""
     t = f" {normalizar(texto)} "
+    ta = t + normalizar(re.sub(r"['’`]s\b", "", texto or "")) + " "
     mejor = None
-    for palabra in set(t.split()):
+    for palabra in set(ta.split()):
         for na, nt, d, pos in indice.get(palabra, ()):
-            if f" {na} " in t and f" {nt} " in t:
+            if f" {na} " in ta and f" {nt} " in t:
                 clave = (-(len(na) + len(nt)), pos)
                 if mejor is None or clave < mejor[0]:
                     mejor = (clave, d)

@@ -20,13 +20,13 @@ import hashlib
 import json
 import os
 import sqlite3
-import tempfile
 import threading
 import time
 import zlib
 from typing import Callable, Iterable
 
 from scraper.config import cargar_config, cargar_yaml, ruta
+from .ficheros import escribir
 
 TABLAS = ("disco", "candidato", "descartado")
 LOTE = 5000
@@ -531,57 +531,6 @@ def verificar(fase: str, path: str | None = None) -> None:
 
 
 # ---------------------------------------------------------------- N9.106-B3: instantánea consistente e integridad
-class IntegridadFallida(RuntimeError):
-    pass
-
-
-def comprobar_integridad(path: str) -> None:
-    """`PRAGMA integrity_check` (y `foreign_key_check`) sobre un fichero ya cerrado o una copia. Lanza `IntegridadFallida` si no da «ok»."""
-    c = sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=30)
-    try:
-        r = [f[0] for f in c.execute("PRAGMA integrity_check").fetchall()]
-        fk = c.execute("PRAGMA foreign_key_check").fetchall()
-    except sqlite3.DatabaseError as e:      # fichero que no es SQLite o está dañado
-        raise IntegridadFallida(f"{path}: {e}") from e
-    finally:
-        c.close()
-    if r != ["ok"] or fk:
-        raise IntegridadFallida(f"{path}: integrity_check={r[:5]} foreign_key_check={len(fk)} filas")
-
-
-def instantanea(origen: Almacen, destino: str) -> str:
-    """Copia consistente del almacén con `VACUUM INTO` (una sola lectura: ve la base tal como estaba al empezar aunque otro proceso escriba
-    después) y `integrity_check` de la copia. Si falla, la copia se borra y se lanza `IntegridadFallida`: lo que no pasa no se sube.
-    Escribe en un temporal y renombra, así `destino` nunca queda a medias. Devuelve `destino`."""
-    tmp = destino + ".tmp"
-    os.makedirs(os.path.dirname(os.path.abspath(destino)), exist_ok=True)
-    if os.path.exists(tmp):
-        os.remove(tmp)
-    try:
-        with origen.cerrojo:
-            origen.c.execute("VACUUM INTO ?", (tmp,))
-        comprobar_integridad(tmp)
-    except BaseException:
-        if os.path.exists(tmp):
-            os.remove(tmp)
-        raise
-    os.replace(tmp, destino)
-    return destino
-
-
-def verificar_descarga(path: str) -> int:
-    """Tras bajar el almacén de la Release: integridad y versión de esquema aceptable. Devuelve `user_version`; lanza si no sirve."""
-    comprobar_integridad(path)
-    c = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
-    try:
-        v = c.execute("PRAGMA user_version").fetchone()[0]
-    finally:
-        c.close()
-    if v > VERSION:
-        raise IntegridadFallida(f"{path}: esquema {v} más nuevo que el código ({VERSION})")
-    return v
-
-
 # ---------------------------------------------------------------- N9.106-B4: métricas por ejecución y regresión de datos
 _CAMPOS_RELLENOS = ("artista", "titulo", "fecha", "familia", "portada", "sello", "pistas", "mbid", "tipo", "idioma")
 
@@ -690,48 +639,8 @@ def huella_tablas(a: "Almacen", incluir_cache: bool = True) -> str:
     return h.hexdigest()
 
 
-def comprobar_idempotencia(a: "Almacen", fase: Callable[[], object], incluir_cache: bool = True) -> tuple[str, str, str]:
-    """Ejecuta `fase()` dos veces seguidas y devuelve (huella tras la 1.ª, huella tras la 2.ª, veredicto «idempotente»/«cambia»)."""
-    fase()
-    h1 = huella_tablas(a, incluir_cache)
-    fase()
-    h2 = huella_tablas(a, incluir_cache)
-    return h1, h2, "idempotente" if h1 == h2 else "cambia"
-
-
 # ---------------------------------------------------------------- N9.106-B10: alarmas de límites
-GIB = 1024 ** 3
-
-
-def alarmas_limites(path: str | None = None, contrato: dict | None = None, medidas: dict | None = None) -> list[dict]:
-    """Para que `validar` la llame. Compara tamaños con los límites de `limites:` en contratos.yaml (`almacen_bytes` = 2 GiB, `aviso_pct` =
-    70). `medidas` permite pasar otras cifras ya medidas {nombre: valor} (p. ej. `pages_bytes`, `peticiones_api_hora`) si el contrato
-    declara su límite. Devuelve [{limite, valor, tope, pct, nivel}] de lo que pasa del aviso (`aviso`) o del tope (`error`); [] si todo bien.
-    El tamaño del almacén es el del `.db` más su `-wal` (el WAL también va a la Release si no se ha pasado)."""
-    cfg = (_leer_contratos() if contrato is None else contrato).get("limites") or {}
-    aviso = float(cfg.get("aviso_pct", 70))
-    valores = dict(medidas or {})
-    p = path or ruta_por_defecto()
-    if "almacen_bytes" not in valores and os.path.exists(p):
-        valores["almacen_bytes"] = sum(os.path.getsize(f) for f in (p, p + "-wal") if os.path.exists(f))
-    out = []
-    for nombre, tope in (cfg.get("topes") or {}).items():
-        if nombre not in valores or not tope:
-            continue
-        pct = 100.0 * valores[nombre] / tope
-        if pct >= 100:
-            out.append({"limite": nombre, "valor": valores[nombre], "tope": tope, "pct": round(pct, 1), "nivel": "error"})
-        elif pct >= aviso:
-            out.append({"limite": nombre, "valor": valores[nombre], "tope": tope, "pct": round(pct, 1), "nivel": "aviso"})
-    return out
-
-
 # ---------------------------------------------------------------- N9.106-B11: contrato de datos con el vocabulario de ODCS
-_ODCS_CLAVES = {"apiVersion", "kind", "id", "name", "version", "status", "description", "schema", "quality", "slaProperties"}
-_PROP_CLAVES = {"name", "logicalType", "physicalType", "required", "unique", "description", "enum", "pattern", "quality"}
-_LOGICOS = {"string", "integer", "number", "boolean", "date", "timestamp", "array", "object"}
-
-
 def _leer_contratos() -> dict:
     try:
         c = cargar_yaml("data/contratos.yaml") or {}
@@ -745,56 +654,6 @@ def _leer_contratos() -> dict:
         if n not in fases:
             fases[n] = {"lee": d.get("lee", []), "escribe": d.get("escribe", [])}
     return c
-
-
-def validar_contrato_odcs(contrato: dict | None = None) -> list[str]:
-    """Errores del bloque `odcs:` de contratos.yaml respecto al vocabulario de ODCS que usamos (sin dependencia: es solo una comprobación
-    de forma, no el validador oficial). [] si está bien."""
-    d = (_leer_contratos() if contrato is None else contrato).get("odcs")
-    if not isinstance(d, dict):
-        return ["falta el bloque `odcs`"]
-    err = [f"clave desconocida en odcs: {k}" for k in d if k not in _ODCS_CLAVES]
-    err += [f"falta odcs.{k}" for k in ("apiVersion", "kind", "version", "status", "schema") if k not in d]
-    if d.get("kind") not in (None, "DataContract"):
-        err.append("odcs.kind debe ser DataContract")
-    for t in d.get("schema") or []:
-        if not isinstance(t, dict) or not t.get("name"):
-            err.append("cada tabla de odcs.schema necesita name")
-            continue
-        for p in t.get("properties") or []:
-            if not isinstance(p, dict) or not p.get("name"):
-                err.append(f"{t['name']}: propiedad sin name")
-                continue
-            err += [f"{t['name']}.{p['name']}: clave desconocida {k}" for k in p if k not in _PROP_CLAVES]
-            if p.get("logicalType") not in _LOGICOS:
-                err.append(f"{t['name']}.{p['name']}: logicalType {p.get('logicalType')!r} no vale")
-    for q in d.get("quality") or []:
-        if not isinstance(q, dict) or not q.get("rule"):
-            err.append("cada elemento de odcs.quality necesita rule")
-    for s_ in d.get("slaProperties") or []:
-        if not isinstance(s_, dict) or not s_.get("property") or "value" not in s_:
-            err.append("cada slaProperty necesita property y value")
-    return err
-
-
-def verificar_esquema(a: "Almacen", contrato: dict | None = None) -> list[str]:
-    """El esquema ODCS declarado coincide con las tablas reales: columnas, tipo físico y NOT NULL de las `required`. [] si coincide."""
-    err = []
-    for t in ((_leer_contratos() if contrato is None else contrato).get("odcs") or {}).get("schema") or []:
-        reales = {r[1]: r for r in a.c.execute(f"PRAGMA table_info({t['name']})")}
-        if not reales:
-            err.append(f"tabla {t['name']} no existe")
-            continue
-        for p in t.get("properties") or []:
-            r = reales.get(p["name"])
-            if r is None:
-                err.append(f"{t['name']}.{p['name']}: columna no existe")
-                continue
-            if p.get("physicalType") and r[2].upper() != str(p["physicalType"]).upper():
-                err.append(f"{t['name']}.{p['name']}: tipo {r[2]} != {p['physicalType']}")
-            if p.get("required") and not (r[3] or r[5]):
-                err.append(f"{t['name']}.{p['name']}: declarada required pero admite NULL")
-    return err
 
 
 class _Tx:
@@ -820,17 +679,8 @@ class _Tx:
 def _escribir_atomico(path: str, texto: str) -> str:
     d = os.path.dirname(os.path.abspath(path))
     os.makedirs(d, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=d, suffix=".tmp")
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            f.write(texto)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(tmp, path)
-    except BaseException:
-        if os.path.exists(tmp):
-            os.unlink(tmp)
-        raise
+    with escribir(path, a_disco=True) as f:
+        f.write(texto)
     return path
 
 
@@ -876,16 +726,17 @@ def cerrar_todos() -> None:
 
 
 def checkpoint_fichero(path: str) -> bool:
-    """Desde OTRO proceso (el orquestador antes de subir el fichero a git): pasa el WAL al principal. False si no hay fichero o está ocupado."""
+    """Desde OTRO proceso (el orquestador antes de subir el fichero a git): pasa el WAL al principal. False si no hay fichero o está ocupado
+    (N9.452: `wal_checkpoint` no da error si otro lo tiene cogido, lo dice en su primera columna; antes se daba por hecha una copia sin lo último)."""
     if not os.path.exists(path):
         return False
     try:
         c = sqlite3.connect(path, isolation_level=None, timeout=30)
         try:
-            c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+            ocupado = c.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0]
         finally:
             c.close()
-        return True
+        return not ocupado
     except sqlite3.Error:
         return False
 

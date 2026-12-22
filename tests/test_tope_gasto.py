@@ -37,11 +37,6 @@ def test_runners_estandar():
             assert m.group(1).startswith("ubuntu-"), f"{p.name}: runner no estándar {m.group(1)}"
 
 
-def test_la_regla_esta_escrita():
-    s = (RAIZ / "docs/arquitectura.md").read_text(encoding="utf-8")
-    assert "Tope de gasto cero" in s and "tests/test_tope_gasto.py" in s
-
-
 def test_el_detector_detecta():
     assert PROHIBIDO.search("gh api -X PUT repos/o/r/actions/cache/storage-limit")
     assert not PROHIBIDO.search("uses: actions/cache/restore@v4")

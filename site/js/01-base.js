@@ -33,7 +33,7 @@ let MIS_ARTISTAS = null;
 // (también los que sigues, G4)
 const misArtistas = () => MIS_ARTISTAS ??= new Set([...Object.values(MI_LISTA).map(x => norm(x.a)), ...Object.keys(local.get("siguiendo", {}))]);
 // N4.26: copia de seguridad de Mi música (lo que vive solo en este navegador): se guarda en un archivo y se recupera desde él
-const CLAVES_COPIA = ["milista", "siguiendo", "servicio", "idioma", "vista"];
+const CLAVES_COPIA = ["milista", "siguiendo", "servicio", "idioma", "vista", "tema"];
 function copiaGuardar() {
   const datos = {};
   for (const k of CLAVES_COPIA) { const v = local.get(k, null); if (v !== null) datos[k] = v; }
@@ -368,6 +368,7 @@ function fusionar(viejo, nuevo) {
   for (const c of v.slice(n.length)) c.remove();
 }
 
+const ESPERA_CAA = 4000;
 // portada que no carga: primero la versión jpg (si falló la webp), luego la alternativa (Deezer) y, si tampoco, queda el fondo con el nombre
 function portadaFallida(img) {
   const actual = img.currentSrc || img.src || "";
@@ -385,9 +386,16 @@ function portadaFallida(img) {
   const id = img.closest("[data-id]")?.dataset.id;
   if (id && !img.dataset.respaldo && typeof datosDisco === "function") {
     img.dataset.respaldo = "1";
-    datosDisco(id).then(x => { const r = imagenPermitida(expandirPortada(x?.f?.portada_alt)); if (r && r !== img.src && img.isConnected) { img.removeAttribute("srcset"); img.src = r; } else img.remove(); }, () => img.remove());
+    datosDisco(id).then(x => { const r = imagenPermitida(expandirPortada(x?.f?.portada_alt)); if (r && r !== img.src && img.isConnected) { img.removeAttribute("srcset"); img.src = r; } else sinPortada(img); }, () => sinPortada(img));
     return;
   }
-  img.remove();
+  sinPortada(img);
+}
+// N9.531: Cover Art Archive falla a ratos (la misma portada llega unos segundos después): se pide una vez más antes de dejar el hueco
+function sinPortada(img) {
+  const dir = img.src;
+  if (!dir.includes("coverartarchive.org") || img.dataset.otra) { img.remove(); return; }
+  img.dataset.otra = "1"; img.removeAttribute("srcset");
+  setTimeout(() => { if (img.isConnected) img.src = dir; }, ESPERA_CAA);
 }
 window.portadaFallida = portadaFallida;

@@ -8,6 +8,7 @@ import os
 import re
 from xml.sax.saxutils import escape
 
+from ..ficheros import escribir
 from .. import almacen
 from . import comun
 from .comun import _carpeta_nueva, clave_archivo
@@ -43,7 +44,7 @@ def _anadir_al_sitemap(base: str, rutas: list[str]) -> None:
     with open(p, encoding="utf-8") as f:
         xml = f.read()
     nuevas = "".join(f"<url><loc>{escape((comun.URL_WEB or '') + r)}</loc></url>\n" for r in rutas if f"<loc>{escape((comun.URL_WEB or '') + r)}</loc>" not in xml)
-    with open(p, "w", encoding="utf-8") as f:
+    with escribir(p) as f:
         f.write(xml.replace("</urlset>", nuevas + "</urlset>"))
 
 
@@ -75,12 +76,12 @@ def escribir_entidades(base: str, almacen_ruta: str | None = None, declaradas: d
         pares = sorted(claves.items())
         excedidas, tope_p, tope_i = [], int(e.get("max_kb_pagina") or 0) * 1024, int(e.get("max_kb_indice") or 0) * 1024
         for nombre, html, tope in [("index", _indice(e, pares), tope_i)] + [(k, _ficha(e, r, k), tope_p) for k, r in pares]:
-            with open(os.path.join(carpeta, f"{nombre}.html"), "w", encoding="utf-8") as f:
+            with escribir(os.path.join(carpeta, f"{nombre}.html")) as f:
                 f.write(html)
             if tope and len(html.encode("utf-8")) > tope:
                 excedidas.append(f"{e['carpeta']}/{nombre}.html")
         os.makedirs(os.path.join(base, "data", "entidades"), exist_ok=True)
-        with open(os.path.join(base, "data", "entidades", f"{tipo}.json"), "w", encoding="utf-8") as f:
+        with escribir(os.path.join(base, "data", "entidades", f"{tipo}.json")) as f:
             json.dump({"tipo": tipo, "n": len(pares), "registros": [r for _, r in pares]}, f, ensure_ascii=False, separators=(",", ":"))
         rutas += [f"{e['carpeta']}/"] + [f"{e['carpeta']}/{k}.html" for k, _ in pares]
         salida[tipo] = {"paginas": len(pares) + 1, "excedidas": excedidas}

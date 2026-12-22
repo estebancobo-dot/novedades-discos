@@ -313,13 +313,15 @@ def test_estado_del_proyecto_suma_lo_que_falta():
            "peticiones": {"total": 4, "cumplida": 2, "rechazada": 1, "pendiente": 1,
                           "lista": [{"id": "Q1", "mensaje": 3, "pide": "algo", "estado": "pendiente", "faltan": ["B"]}]},
            "fases": {"W1": {"ok": 2, "total": 2}, "W10": {"ok": 1, "total": 1}}}
-    plan = {"pasos": [{"id": "K1", "que": "x", "requisitos": ["A"], "dias": 2}, {"id": "K2", "que": "y", "requisitos": ["B"], "dias": 1.5},
-                      {"id": "K3", "que": "z", "requisitos": ["B"], "dias": 1, "opcional": True}]}
+    val["requisitos"]["B"].update(texto="algo roto", rojo_seguidas=3)
+    plan = [{"bloque": "1. Fotos", "orden": 1, "estado": "en_curso"}, {"bloque": "1. Fotos", "orden": 2, "estado": "pendiente"},
+            {"bloque": "2. Datos", "orden": 3, "estado": "pendiente"}]
     en_marcha = {"modo": "completa", "inicio": "2026-12-05T07:29", "terminada": False,
                  "fases": {"recoger": {"estado": "hecha"}, "web": {"estado": "en_curso"}}}
     t = texto_estado(val, en_marcha, plan, ["recoger", "web", "validar"], "ahora")
     assert "**90 %**" in t and "2 de 3 cumplidas" in t and "fase **web** (2 de 3)" in t and "Faltan: validar" in t
-    assert "Quedan unos 1.5 días" in t and "más 1 de lo opcional" in t and "Q1 (mensaje 3)" in t
+    assert "**3 tareas abiertas**" in t and "| 1. Fotos | 1 | 1 |" in t and "| 2. Datos | 1 | 0 |" in t and "días" not in t and "Q1 (mensaje 3)" in t      # N9.493
+    assert "B: algo roto — **sin tarea que lo arregle** (lleva 3 validaciones" in t
     assert "W1 2/2 · W10 1/1" in t
     t2 = texto_estado(val, {**en_marcha, "terminada": True, "fin": "2026-12-05T09:00"}, plan, ["recoger"], "ahora")
     assert "- Nada." in t2
@@ -417,7 +419,7 @@ def test_corte_a_mitad_deja_el_sitio_anterior_intacto(tmp_path):
     """N9.81-D-D.3.4: si la generación falla antes de intercambiar, fichas/, anio/, artistas/ y d/ anteriores siguen igual."""
     from scraper import web
     base = str(tmp_path)
-    carpetas = ("fichas", "anio", "mes", "artistas", "d")
+    carpetas = ("anio", "mes", "artistas", "d")
     for c in carpetas:
         os.makedirs(tmp_path / c)
         (tmp_path / c / "viejo.html").write_text("v")
@@ -504,3 +506,30 @@ def test_portada_permitida_esquinas():
     assert portada_permitida("https://f4.bcbits.com/img/a1_10.jpg", [".bcbits.com"])
     assert portada_permitida("https://malo.example.org/a.jpg", [".bcbits.com"]) is None
     assert portada_permitida("https://malo.example.org/a.jpg", []) == "https://malo.example.org/a.jpg"   # lista vacía: no se cierra nada
+
+
+def test_textos_de_la_web_completos_y_sin_sobrantes():
+    """22-dic: un texto que ya no se usaba paró la publicación en la puerta con las pruebas en verde. Aquí se ve al subir."""
+    import yaml
+    from scraper import validar as V
+    with open(V.ruta("data/config.yaml"), encoding="utf-8") as f:
+        c = type("C", (), {"config": yaml.safe_load(f), "web": {}})()
+    r = V.idiomas_completos(c)
+    assert r["estado"] == "ok", (r["detalle"], r["ejemplos"])
+
+
+def test_un_homonimo_desconocido_no_lleva_la_fama_del_famoso():
+    from scraper.web.fama import quitar_homonimos_deezer
+    f = {"dz_disco": {"10": 1, "20": 1, "30": 2, "40": 3}, "dz": {"1": {"fans": 8_000_000}, "2": {"fans": 500}, "3": {"fans": 90_000}},
+         "lb": {"famoso": 400_000}, "lb_fecha": {"otro": "2026-12-14", "famoso": "2026-12-14", "chico": "2026-12-14"}}
+    def d(m, k): return {"artista": m, "mbid_artistas": [m], "deezer": {"id": k}}
+    # se quita solo el desconocido con millones; ni el famoso, ni el pequeño, ni uno al que ListenBrainz aún no ha contestado
+    assert quitar_homonimos_deezer([d("otro", 10), d("famoso", 20), d("chico", 30), d("sin_preguntar", 40)], f, 20000) == ["otro"]
+    assert sorted(f["dz_disco"]) == ["20", "30", "40"]
+
+
+def test_el_nombre_de_una_lista_no_es_un_resumen():
+    """N9.569: «Consequence: The 50 Best Albums of 2026» ya sale en «En listas de fin de año»; el resumen es lo que alguien cuenta del disco."""
+    from scraper.web.resenas import resumen
+    lista, texto = "Consequence: The 50 Best Albums of 2026", "Nashville-based folk trio’s fourth album; producer: Micah Tawlks"
+    assert resumen([lista, texto], {}, {lista}) == [texto] and resumen([lista], {}, {lista}) == []

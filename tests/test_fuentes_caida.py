@@ -69,8 +69,22 @@ def test_302_a_suspendedpage_en_cada_fuente_activa_es_caida(nav):
             nav.get(f"https://{h}/prueba-caida")
 
 
-def test_caida_se_anota_como_estado_caida_en_la_fuente():
-    """F3-02: recoger convierte `Caida` en estado «caida» (no «error» ni datos); lo comprueba el código fuente de leer_una."""
-    src = open(os.path.join(RAIZ, "scraper/recoger.py"), encoding="utf-8").read()
-    assert "except Caida" in src and 'ResultadoFuente(f["id"], "caida"' in src
-    assert issubclass(Caida, ConnectionError)
+def test_una_web_que_no_responde_se_apunta_como_caida_en_todos_los_lectores():
+    """F3-02: antes daba «error» o «vacía» (cada lector se tragaba la caída), se la volvía a esperar y «varias webs caídas» no podía saltar."""
+    import datetime as dt
+    from scraper.lectores import LECTORES, leer_fuente
+
+    class Red:
+        n = 0
+
+        def get(self, url, **k):
+            self.n += 1
+            raise Caida("web.example: sin respuesta")
+    vistos = set()
+    for f in cargar_fuentes(cargar_config()):
+        if f["lector"] in LECTORES and f["lector"] != "sonda" and f["lector"] not in vistos and f.get("urls"):
+            red = Red()
+            r = leer_fuente(red, f, dt.date(2026, 12, 22), None)
+            assert (r.estado, red.n) == ("caida", 1), (f["id"], f["lector"], r.estado, r.detalle, red.n)
+            vistos.add(f["lector"])
+    assert {"rss", "texto", "wp_rest"} <= vistos

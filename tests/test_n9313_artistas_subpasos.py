@@ -31,6 +31,8 @@ def _red(urls, morir_en=None):
     def f(metodo, url, cuerpo):
         if "robots.txt" in url:
             return R(404)
+        if "sparql" in url:
+            return R(200, {"results": {"bindings": []}})
         if "musicbrainz.org/ws" in url:
             if morir_en and len(urls) + 1 >= morir_en:
                 raise Muerte(url)
@@ -114,7 +116,7 @@ def test_un_503_de_la_ficha_no_apunta_fallo_pero_un_404_si(entorno):
 
 
 def test_el_orden_es_determinista_con_discos_empatados(entorno, monkeypatch):
-    cfg = _dibujar(entorno, n=30)
+    _dibujar(entorno, n=30)
     (entorno.dir / "discos.json").write_text(json.dumps(list(reversed(json.loads((entorno.dir / "discos.json").read_text())))), encoding="utf-8")
     urls = []
     entorno.f = _red(urls)
@@ -146,7 +148,7 @@ class NavLB:
     def __init__(self):
         self.urls = []
 
-    def get(self, url, usar_cache=False, acepta=None):
+    def get(self, url, usar_cache=False, acepta=None, guardar=True):
         self.urls.append(url)
         return types.SimpleNamespace(estado=200, texto="[]")
 
@@ -190,21 +192,6 @@ def test_parecidos_plan_b_local_por_generos_y_miembros():
 
 
 # ----------------------------------------------------------------------------------------------- N9.314: Wikidata por SPARQL
-def _entidad(i):
-    persona = i % 2 == 0
-    pais = f"Q{9000 + i % 3}"
-    d = lambda p, a, prec=9: {p: [{"rank": "normal", "mainsnak": {"snaktype": "value", "datavalue": {"value": {"time": f"+{a}-01-01T00:00:00Z", "precision": prec}}}}]}
-    claims = {"P31": [{"rank": "normal", "mainsnak": {"snaktype": "value", "datavalue": {"value": {"id": "Q5" if persona else "Q215380"}}}}],
-              "P495": [{"rank": "normal", "mainsnak": {"snaktype": "value", "datavalue": {"value": {"id": pais}}}}],
-              "P18": [{"rank": "normal", "mainsnak": {"snaktype": "value", "datavalue": {"value": f"Foto {i}.jpg"}}}]}
-    claims.update(d("P569", 1950 + i % 40) if persona else d("P571", 1960 + i % 40))
-    return {"claims": claims}
-
-
-PAISES = {f"Q{9000 + k}": {"claims": {"P297": [{"rank": "normal", "mainsnak": {"snaktype": "value", "datavalue": {"value": iso}}}]}}
-          for k, iso in enumerate(("US", "GB", "CA"))}
-
-
 class NavSparql:
     """Un Wikidata de juguete: contesta la consulta SPARQL con los mismos datos que la API por entidad."""
     def __init__(self, entidades):
@@ -215,43 +202,27 @@ class NavSparql:
         consulta = urllib.parse.parse_qs(cuerpo.decode())["query"][0]
         filas = []
         for q in re.findall(r"wd:(Q\d+)", consulta):
-            e = self.entidades[q]
-            c = e["claims"]
-            val = lambda p: c[p][0]["mainsnak"]["datavalue"]["value"] if p in c else None
-            fila = {"q": {"value": "http://www.wikidata.org/entity/" + q}}
-            if val("P31")["id"] == "Q5":
-                fila["persona"] = {"value": "1"}
-            for p, k in (("P569", "p569"), ("P571", "p571")):
-                if val(p):
-                    fila[k] = {"value": val(p)["time"][1:5]}
-            iso = W.pais_iso(PAISES[val("P495")["id"]])
-            fila["pais495"] = {"value": iso}
-            fila["imagen"] = {"value": "http://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(val("P18"))}
-            fila["enwiki"] = {"value": f"Titulo {q}"}
+            assert q in self.entidades
+            fila = {"q": {"value": "http://www.wikidata.org/entity/" + q}, "enwiki": {"value": f"Titulo {q}"}}
             filas.append(fila)
         return types.SimpleNamespace(estado=200, texto=json.dumps({"results": {"bindings": filas}}))
 
 
-def test_una_consulta_sparql_de_300_qids_da_lo_mismo_que_la_api_por_artista():
-    ents = {f"Q{i}": _entidad(i) for i in range(1, 301)}
-    nav = NavSparql(ents)
-    filas = W.traer_lote(nav, list(ents))
+def test_una_consulta_sparql_trae_los_titulos_de_300_artistas():
+    qs = [f"Q{i}" for i in range(1, 301)]
+    nav = NavSparql(set(qs))
+    filas = W.traer_lote(nav, qs)
     assert len(nav.posts) == 1 and nav.posts[0][1] == "application/x-www-form-urlencoded"        # 1 petición en vez de 300
-    assert len(filas) == 300
-    for q, ent in ents.items():
-        api = {k: v for k, v in W.campos(ent, PAISES).items() if k != "miembros"}
-        sp = {k: v for k, v in W.campos_sparql(filas[q]).items() if k != "enwiki"}
-        assert sp == api, q
-        assert W.campos_sparql(filas[q])["enwiki"] == f"Titulo {q}"
+    assert filas == {q: {"enwiki": f"Titulo {q}"} for q in qs}
 
 
 def test_biografias_pide_los_titulos_por_sparql_en_lotes_configurables(tmp_path, monkeypatch):
     monkeypatch.setattr(A, "ruta", lambda r: r)
     monkeypatch.setattr(punto_control, "_guardados", {})
-    ents = {f"Q{i}": _entidad(i) for i in range(1, 121)}
+    ents = {f"Q{i}" for i in range(1, 121)}
 
     class Nav(NavSparql):
-        def get(self, url, usar_cache=True, acepta=None):
+        def get(self, url, usar_cache=True, acepta=None, guardar=True):
             self.gets.append(url)
             assert "wbgetentities" not in url                      # con SPARQL no hace falta la API por lotes de 50
             titulos = [urllib.parse.unquote(t) for t in re.search(r"titles=([^&]+)", url).group(1).split("|")]
@@ -274,7 +245,7 @@ def test_biografias_si_la_consulta_sparql_falla_usa_la_api_por_entidad(tmp_path,
         def post_json(self, *a, **k):
             return types.SimpleNamespace(estado=504, texto="")
 
-        def get(self, url, usar_cache=True, acepta=None):
+        def get(self, url, usar_cache=True, acepta=None, guardar=True):
             if "wbgetentities" in url:
                 return types.SimpleNamespace(estado=200, texto=json.dumps({"entities": {"Q1": {"sitelinks": {"enwiki": {"title": "Uno"}}}}}))
             return types.SimpleNamespace(estado=200, texto=json.dumps({"query": {"pages": [{"title": "Uno", "extract": "Texto."}]}}))

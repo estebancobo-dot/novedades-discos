@@ -15,9 +15,6 @@ try:        # N9.81-E3: rapidfuzz (en requirements.txt) es ~36 veces más rápid
 except ImportError:                                  # pragma: no cover
     _fuzz = None
 
-MARCAS = "«»⟦⟧⟪⟫"
-
-
 def limpiar(valor: str | None) -> str | None:
     """Quita marcas internas, entidades y espacios sobrantes."""
     if valor is None:
@@ -152,7 +149,7 @@ def clave_nombre(texto: str | None) -> str:
 
 def fraccion_no_latina(texto: str) -> float:
     """Parte de las letras del texto que no son latinas (japonés, cirílico, griego, coreano, árabe…)."""
-    letras = [c for c in texto if c.isalpha()]
+    letras = [c for c in unicodedata.normalize("NFKC", texto) if c.isalpha()]        # NFKC: las letras de adorno (𝒞𝑅𝒯, Ａ) son latinas
     if not letras:
         return 0.0
     return sum(1 for c in letras if not unicodedata.name(c, "LATIN").startswith(("LATIN", "FULLWIDTH LATIN"))) / len(letras)

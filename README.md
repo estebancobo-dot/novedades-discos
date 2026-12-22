@@ -35,7 +35,7 @@ Fase a fase:
 ```
 python -m scraper.recoger [--incremental]   # lee las fuentes, MusicBrainz y Bandcamp → data/candidatos.json
 python -m scraper.recoger --solo=ID1,ID2 --fusionar   # relee solo esas fuentes y las suma a lo ya recogido
-python -m scraper.enriquecer                # Deezer (todos), Wikidata, Discogs, iTunes y Last.fm (sin subgénero)
+python -m scraper.enriquecer                # Deezer (todos), Wikidata, Discogs y TheAudioDB (sin subgénero)
 python -m scraper.clasificar                # taxonomía + mapeo de etiquetas → data/discos.json
 python -m scraper.mapear                    # etiquetas nuevas → subgénero con Wikidata (sin LLM)
 python -m scraper.informe                   # → docs/informe.md
@@ -57,9 +57,7 @@ En **Settings → Secrets and variables → Actions → New repository secret**:
 
 | Secreto | Para qué | Sin él |
 |---|---|---|
-| `LASTFM_KEY` | Etiquetas de los oyentes de Last.fm para clasificar mejor | Se omite Last.fm |
 | `DISCOGS_TOKEN` | Buscar en Discogs discos sin enlace directo | Solo se consultan los discos con enlace en MusicBrainz |
-| `CLAUDE_CODE_OAUTH_TOKEN` | Que Claude, **con tu plan Pro (sin coste extra)**, clasifique cada semana las etiquetas que Wikidata no resuelva. Se genera una vez en tu ordenador con Claude Code: `claude setup-token` | Las etiquetas se resuelven solo con Wikidata |
 
 ## Publicación (una sola vez)
 

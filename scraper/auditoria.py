@@ -35,9 +35,6 @@ def _json_o_vacio(p: Path) -> dict:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
-_PLAN: dict = {}
-
-
 def cargar():
     peticiones = yaml.safe_load(_ruta("peticiones", "data/peticiones.yaml").read_text(encoding="utf-8"))
     reqs = {r["id"]: r for r in yaml.safe_load(_ruta("requisitos", "data/requisitos.yaml").read_text(encoding="utf-8"))["requisitos"]}
@@ -45,17 +42,7 @@ def cargar():
     val.setdefault("comprobaciones", {})
     pw = _ruta("validacion_web", "data/validacion_web.json")
     web = _json_o_vacio(pw) if pw.exists() else None          # None = la rama datos no está superpuesta
-    p = _ruta("plan_cierre", "data/plan_cierre.yaml")
-    pasos = yaml.safe_load(p.read_text(encoding="utf-8"))["pasos"] if p.exists() else []
-    _PLAN["pendientes"] = {r for x in pasos for r in x.get("requisitos", [])}      # D.6.3: una sola lectura por ejecución
     return peticiones, reqs, val, web
-
-
-def pendientes_del_plan():
-    """Requisitos de pasos del plan que aún no tienen su comprobación (se hacen con el paso)."""
-    if "pendientes" not in _PLAN:
-        cargar()
-    return _PLAN["pendientes"]
 
 
 def _definidas():
@@ -67,8 +54,8 @@ def evidencia_requisito(r, val, web):
     """Devuelve (nivel, [detalles]) de un requisito."""
     comp = r.get("comprobaciones") or []
     if not comp:
-        if r["id"] in pendientes_del_plan():
-            return "pendiente", ["paso del plan todavía sin hacer (data/plan_cierre.yaml)"]
+        if r.get("tarea"):
+            return "pendiente", [f"lo hace la tarea {r['tarea']}"]
         return "sin_prueba", ["sin ninguna comprobación"]
     nivel, det = "datos", []
     hay_nav = False
@@ -83,6 +70,12 @@ def evidencia_requisito(r, val, web):
                 nivel = "fallo"; det.append(f"{c}: falla")
             else:
                 hay_nav = True; det.append(f"{c}: pasa en el navegador")
+        elif c.startswith("prueba:"):
+            from .tareas import prueba_existe
+            if prueba_existe(c[7:]):
+                det.append(f"{c}: la ejecutan las Pruebas en cada subida")
+            else:
+                nivel = "fallo"; det.append(f"{c}: esa prueba no existe")
         else:
             e = (val["comprobaciones"].get(c) or {}).get("estado")
             if e is None and c in _definidas():
@@ -99,12 +92,13 @@ def evidencia_requisito(r, val, web):
 
 
 ORDEN = {"fallo": 0, "pendiente": 0.5, "sin_prueba": 1, "datos": 2, "navegador": 3}
-ETIQ = {"pendiente": "⏳ pendiente del plan", "fallo": "🔴 falla", "sin_prueba": "🟠 sin prueba", "datos": "🟡 solo datos", "navegador": "🟢 navegador"}
+ETIQ = {"general": "⚪ sin comprobar: solo cita un requisito general", "pendiente": "⏳ pendiente de una tarea", "fallo": "🔴 falla", "sin_prueba": "🟠 sin prueba", "datos": "🟡 solo datos", "navegador": "🟢 navegador"}
 
 
 def auditar():
     pet, reqs, val, web = cargar()
-    filas = []
+    from . import tareas
+    generales, acaba, filas = {r["id"] for r in reqs.values() if r.get("general")}, tareas.como_acaba(tareas.cargar()), []
     for p in pet["peticiones"]:
         niveles, det = [], []
         for rid in p.get("requisitos") or []:
@@ -117,6 +111,10 @@ def auditar():
             nivel = "rechazada"
         else:
             nivel = min(niveles, key=lambda n: ORDEN[n]) if niveles else "sin_prueba"
+            estado, faltan = tareas.estado_peticion(p, set(), generales, acaba)          # N9.544: un requisito general no comprueba lo pedido
+            if nivel in ("datos", "navegador") and estado != "cumplida":
+                nivel = "general" if estado == "sin_comprobar" else "pendiente"
+                det.append("solo cita un requisito general y ninguna tarea hecha" if nivel == "general" else f"faltan {', '.join(faltan)}")
         filas.append({"id": p["id"], "mensaje": p["mensaje"], "tambien": p.get("tambien", []), "pide": p["pide"],
                       "requisitos": p.get("requisitos") or [], "nivel": nivel, "detalle": det})
     return filas, pet
@@ -132,7 +130,7 @@ def escribir(filas, pet):
          "**Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); "
          "naranja = falta la prueba; rojo = falla.**", "",
          "| Evidencia | Peticiones |", "|---|---:|"]
-    for k in ("navegador", "datos", "sin_prueba", "pendiente", "fallo", "rechazada"):
+    for k in ("navegador", "datos", "general", "sin_prueba", "pendiente", "fallo", "rechazada"):
         L.append(f"| {ETIQ.get(k, '⛔ rechazada por una regla tuya')} | {cuenta.get(k, 0)} |")
     L += ["", "## Peticiones por revisar (naranja y rojo)", ""]
     malas = [f for f in filas if f["nivel"] in ("sin_prueba", "fallo")]

@@ -91,25 +91,16 @@ function alternarEstado(d, st) {
   toast(x.e[st] ? t("lista.guardado") : t("lista.quitado"));
 }
 
-// Detalles de la ficha (enlaces, fuentes, reseñas…): un archivo por mes, que se pide al abrir un disco.
-const FICHAS = new Map();
-// N3.2: el detalle está repartido en 32 archivos pequeños por mes (debe coincidir con trozo_ficha() de scraper/web.py)
-function trozoFicha(id) {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
-  return h % 32;
-}
 // N9.102-4.5: lo que pide una ficha es UN fichero (data/d/<id>.json, ~2 KB): el registro del disco, su detalle y sus «Parecidos» y «Más de este artista»
-// ya elegidos y con portada. undefined = esta publicación aún no los tiene (404: se usa el camino de siempre); null = sin red.
+// ya elegidos y con portada. null = sin red o sin fichero: la ficha lo dice y deja reintentar.
 const DISCOS_D = new Map();
 function datosDisco(id) {
-  if (!DISCOS_D.has(id)) DISCOS_D.set(id, fetch(`data/d/${enc(id)}.json`).then(r => r.ok ? r.json() : r.status === 404 ? undefined : null).catch(() => null));
+  if (!DISCOS_D.has(id)) DISCOS_D.set(id, fetch(`data/d/${enc(id)}.json`).then(r => r.ok ? r.json() : null).catch(() => null));
   return DISCOS_D.get(id);
 }
 const relacionado = r => POR_ID[r.id] || (normalizar([r]), r);
 function cargarDetalle(d) {
   return datosDisco(d.id).then(x => {
-    if (x === undefined) return cargarDetalleViejo(d);
     if (x === null) DISCOS_D.delete(d.id);            // sin red: se volverá a intentar
     Object.assign(d, { resenas: [], fuentes: [], enlaces: {}, dicen: [] }, x?.f || {}, { _detalle: !!x });
     if (d.portada_alt) d.portada_alt = imagenPermitida(expandirPortada(d.portada_alt));
@@ -117,19 +108,9 @@ function cargarDetalle(d) {
     return d;
   });
 }
-function cargarDetalleViejo(d) {
-  const mes = `${d.fecha.slice(0, 7)}-${String(trozoFicha(d.id)).padStart(2, "0")}`;
-  if (!FICHAS.has(mes)) FICHAS.set(mes, fetch(`data/fichas/${mes}.json`).then(r => r.ok ? r.json() : {}).catch(() => null));
-  return FICHAS.get(mes).then(dets => {
-    if (dets === null) FICHAS.delete(mes);            // sin red: se volverá a intentar
-    Object.assign(d, { resenas: [], fuentes: [], enlaces: {}, dicen: [] }, (dets || {})[d.id] || {}, { _detalle: !!dets });
-    return d;
-  });
-}
 
 // Nota con palabra y reseñas positivas / mixtas / negativas, como Metacritic (escala de 10).
 function palabraNota(n) { return t(n >= 8.1 ? "nota.muy_favorable" : n >= 6.1 ? "nota.favorable" : n >= 4 ? "nota.dividida" : "nota.desfavorable"); }
-function notaDe(r) { const m = String(r.nota || "").replace(",", ".").match(/([\d.]+)\s*\/\s*(\d+)/); return m ? +m[1] * 10 / +m[2] : null; }
 const ICO_BUSCAR = '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const ICO_GUARDAR = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 const ICO_GUARDADO = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" fill="currentColor"/></svg>';
@@ -142,9 +123,10 @@ function botonEstado(d, st, id) {
   return `<button id="${id}" data-estado="${st}" aria-pressed="${on}">${ICONO_ESTADO[st](on)} ${t("lista." + st)}</button>`;
 }
 
+// N9.125: la nota de cada reseña (`n`, sobre 10) la calcula solo Python (scraper/resenas.py: también «85%», «B+» y notas dobles)
 function htmlCritica(d) {
   const clase = n => n == null ? "sin" : n >= 7 ? "pos" : n >= 5 ? "mix" : "neg";
-  const lista = d.resenas.map(r => ({ ...r, n: notaDe(r) })).sort((a, b) => (b.n ?? -1) - (a.n ?? -1));
+  const lista = d.resenas.map(r => ({ ...r, n: r.n ?? null })).sort((a, b) => (b.n ?? -1) - (a.n ?? -1));
   if (!d._detalle) return `<p class="aviso" data-sin-detalle role="status">${t("ficha.sin_detalle")} <button class="chip chip-sm" data-reintentar-disco>${t("estado.reintentar")}</button></p>`;      // N9.484: sin red no se dice «sin reseñas»
   if (!lista.length) return `<p class="aviso">${t("ficha.sin_resenas")}</p>`;
   const cuenta = c => lista.filter(r => clase(r.n) === c).length;
@@ -164,7 +146,7 @@ function htmlCritica(d) {
 }
 
 function htmlNotaGrande(d) {
-  const notas = d.resenas.map(notaDe).filter(n => n != null);
+  const notas = d.resenas.map(r => r.n).filter(n => n != null);
   if (d.nota == null || !notas.length) return d.resenas.length
     ? `<p class="f-sin-nota">${t("nota.sin_numero", { n: d.resenas.length })}</p>` : "";
   const pos = notas.filter(n => n >= 7).length, mix = notas.filter(n => n >= 5 && n < 7).length, neg = notas.length - pos - mix;
@@ -330,6 +312,7 @@ async function abrirFicha(id) {
   delete dlg.dataset.esqueleto;
   const subs = d.subgeneros.map(s => `<button class="chip" data-filtro-sub="${esc(s)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(s) }))}">${esc(nombreSub(s))}</button>`).join(" ");
   const descs = d.subgeneros.filter(s => tx(SUB[s], "descripcion")).map(s => `<p class="sub-desc"><b>${esc(nombreSub(s))}:</b> ${esc(tx(SUB[s], "descripcion"))}</p>`).join("");
+  const htmlDescs = descs && `<details class="sub-descs"><summary>${t("ficha.que_significan")}</summary>${descs}</details>`;
   const fuentes = d.fuentes.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nombre)}</a>
       <span class="aviso">${f.fecha ? fechaLarga(f.fecha) : ""}${f.coincide === false ? " · " + t("ficha.fecha_distinta") : ""}</span></li>`).join("");
   const q = enc(`${d.artista} ${d.titulo}`);
@@ -362,18 +345,18 @@ async function abrirFicha(id) {
         <h1 id="fichaTitulo" class="f-titulo"${LE()}>${esc(d.titulo)}</h1>
         <p class="de-artista">${t("ficha.de")} <button class="enlace-filtro" id="fichaArtista" title="${t("ficha.ver_artista")}">${esc(d.artista)}</button> ${botonSeguir(d.artista, "fSeguir")}</p>
         ${htmlNotaGrande(d)}
-        ${datos}
         <div class="f-acciones">
           ${botonEstado(d, "luego", "fGuardar")}${botonEstado(d, "escuchado", "fEscuchado")}${botonEstado(d, "fav", "fFavorito")}
           <button id="fCompartir">${t("ficha.compartir")}</button>
           ${proximo && d.fecha_exacta !== false ? `<button id="fCal">${t("ficha.calendario")}</button>` : ""}
         </div>
+        ${datos}
         ${insigniasFicha(d)}
         ${citaFicha(d)}
       </div>
     </div>`;
   const htmlCuerpo = `
-      <div class="chips">${subs || `<span class="aviso">${t("ficha.sin_subgenero")}</span>`}</div>${descs}
+      <div class="chips">${subs || `<span class="aviso">${t("ficha.sin_subgenero")}</span>`}</div>${htmlDescs}
       ${d.dicen?.length ? `<h3>${t("ficha.resumen")}</h3><ul class="dicen">${d.dicen.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
       <h3>${t("ficha.escuchar")}</h3>
       <div class="mi-servicio"><label>${t("ficha.mi_servicio")} <select id="fServicio"><option value="">${t("ficha.sin_servicio")}</option>${Object.entries(SERVICIOS_ESC).map(([k, n]) => `<option value="${k}"${k === SERVICIO_ESC ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label></div>

@@ -7,17 +7,6 @@ import pytest
 
 from scraper import recoger
 from scraper.recoger import emparejar_mencion, indexar_discos
-from scraper.util import normalizar
-
-
-def _antiguo(texto, discos):
-    """La función de antes (O(M·N), dos `normalizar` por par): referencia de que las parejas no cambian."""
-    t = f" {normalizar(texto)} "
-    for s in discos:
-        na, nt = normalizar(s["artista"]), normalizar(s["titulo"])
-        if len(na) >= 3 and len(nt) >= 3 and f" {na} " in t and f" {nt} " in t:
-            return s
-    return None
 
 
 def _discos(n):
@@ -30,18 +19,14 @@ def _discos(n):
     return out
 
 
-def test_mismas_parejas_que_la_funcion_antigua():
-    discos = _discos(600)
-    indice = indexar_discos(discos)
-    rnd = random.Random(2)
-    textos = []
-    for d in rnd.sample(discos, 150):
-        textos.append(f"Review: {d['artista']} – “{d['titulo']}” is out now")
-    textos += ["Nothing to see here", "The Ghost Wolf 3 announces tour", "Velvet Ghost 5 and more"]
-    for t in textos:
-        a, b = _antiguo(t, discos), emparejar_mencion(t, indice)
-        assert (a and a["id"]) == (b and b["id"]), t
-    assert sum(1 for t in textos if emparejar_mencion(t, indice)) >= 150
+def test_empareja_por_nombres_enteros_y_no_por_trozos():
+    indice = indexar_discos([{"id": "1", "artista": "Sigur Rós", "titulo": "Átta"}, {"id": "2", "artista": "Ghost", "titulo": "Meliora"},
+                             {"id": "3", "artista": "Ghost Wolf", "titulo": "Iron Gold"}, {"id": "4", "artista": "U2", "titulo": "Songs"}])
+    halla = lambda t: (emparejar_mencion(t, indice) or {}).get("id")
+    assert halla("Album review: SIGUR ROS – “atta”") == "1"                   # sin acentos, mayúsculas ni comillas
+    assert halla("Ghost Wolf’s Iron Gold, track by track") == "3"      # posesivo
+    assert halla("Ghosts of Meliora") is None and halla("Ghost announce tour") is None      # trozo de palabra; falta el título
+    assert halla("Ghost: Iron Gold") is None and halla("U2 – Songs") is None   # disco de otro; nombre demasiado corto para fiarse
 
 
 def test_si_encajan_varios_gana_el_nombre_mas_largo():

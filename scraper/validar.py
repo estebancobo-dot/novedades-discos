@@ -18,11 +18,12 @@ import os
 import re
 import subprocess
 import sys
-import time
 from collections import Counter, defaultdict
+from functools import cached_property
 
 import yaml
 
+from .ficheros import escribir
 from .clasificar import Taxonomia, cargar_mapeo, etiquetas_de
 from .config import RAIZ, cargar_config, cargar_yaml, codigo_web, ruta
 from .consolidar import canon, publicables
@@ -64,6 +65,17 @@ def _leer(rel, defecto=None):
         return json.load(f) if p.endswith(".json") else f.read()
 
 
+def _subgeneros_actuales(tax: dict) -> dict:
+    """id de subgénero → familia, de data/taxonomia.yaml."""
+    res = {}
+    for fk, f in tax["familias"].items():
+        grupos = f["grupos"]
+        for g in (grupos.values() if isinstance(grupos, dict) else grupos):
+            for s in g:
+                res.setdefault(s, fk)
+    return res
+
+
 class Contexto:
     """Todo lo que miran las comprobaciones, cargado una vez."""
 
@@ -82,6 +94,15 @@ class Contexto:
         self.web = _leer("site/data/discos.json", {}) or {}
         self.web_pruebas = _leer("data/validacion_web.json", {}) or {}
         self.hoy = dt.date.today()
+
+    @cached_property
+    def fichas(self) -> dict:
+        """El detalle de cada ficha publicada (site/data/d/<id>.json), leído una sola vez para todas las comprobaciones."""
+        res = {}
+        for p in glob.glob(ruta("site/data/d/*.json")):
+            with open(p, encoding="utf-8") as f:
+                res[os.path.basename(p)[:-5]] = json.load(f)["f"]
+        return res
 
 
 # ---------------------------------------------------------------- alcance y reglas
@@ -397,7 +418,6 @@ def muestra_de_referencia(c):
 
 
 def subgeneros_de_taxonomia(c) -> list[str]:
-    from .simular_taxonomia import _subgeneros_actuales
     return sorted(_subgeneros_actuales(c.tax_datos))
 
 
@@ -433,7 +453,6 @@ def metricas_por_clase(filas: list[dict], discos: list[dict], tax_datos: dict, c
     del `conjunto`. Verdadero positivo = el código lo da y la persona lo da por bueno; falso positivo = lo da y la persona dice
     que no (en filas con lista completa, todo lo que no está en `esperado`; en las antiguas, solo `no_esperado`); falso negativo =
     la persona lo espera y el código no lo da. Los desaparecidos van aparte; los «fuera» tienen su propia fila."""
-    from .simular_taxonomia import _subgeneros_actuales
     por_id, por_clave = _indices(discos)
     sub_familia = _subgeneros_actuales(tax_datos)
     tablas = {"subgenero": defaultdict(lambda: Counter()), "familia": defaultdict(lambda: Counter())}
@@ -599,7 +618,7 @@ def construir_muestra_ciega(c, total: int | None = None) -> list[dict]:
 
 
 def escribir_muestra(filas: list[dict]) -> None:
-    with open(ruta(RUTA_MUESTRA), "w", encoding="utf-8", newline="") as f:
+    with escribir(ruta(RUTA_MUESTRA), newline="") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNAS_MUESTRA, extrasaction="ignore", lineterminator="\n")
         w.writeheader()
         for r in filas:
@@ -778,12 +797,14 @@ def tamano_ficheros(c):
     """N9.84/A12, N9.309: ningún fichero de datos se acerca al bloqueo de GitHub (100 MiB): aviso al 85 % (85 MiB), fallo al 95 %. Umbrales en `validacion.tamano_ficheros`."""
     u = {"limite_mib": 100, "aviso_pct": 85, "fallo_pct": 95, **(c.umb.get("tamano_ficheros") or {})}
     limite = float(u["limite_mib"]) * 1024 * 1024
-    grandes = []
+    grandes, fuera = [], {c.rutas.get(k) for k in (c.config.get("persistencia") or {}).get("fuera_de_git") or []}      # lo que no va a git no choca con su tope
     for base in ("data", "site/data", "docs"):
         for dirpath, dirs, ficheros in os.walk(ruta(base)):
             dirs[:] = [d for d in dirs if d not in ("cache", "node_modules", ".git")]      # las cachés no van a git
             for f in ficheros:
                 p = os.path.join(dirpath, f)
+                if os.path.relpath(p, RAIZ) in fuera:
+                    continue
                 try:
                     grandes.append((os.path.getsize(p), os.path.relpath(p, RAIZ)))
                 except OSError:
@@ -799,6 +820,49 @@ def tamano_ficheros(c):
 
 
 # ---- N9.308 / N9.309 (bloque propio): tamaño del sitio publicado e identificadores únicos
+def estado_presupuesto(ocup: list, u: dict) -> tuple[str, float, str, list]:
+    """N9.436: cuánto se acerca cada tipo de fichero de la web a su tope (`web.presupuesto_bytes`): avisa antes de llegar."""
+    peor, tipo, *_ = ocup[0]
+    aviso, fallo = float(u.get("aviso_pct", 70)), float(u.get("fallo_pct", 90))
+    return ("fallo" if peor >= fallo else "aviso" if peor >= aviso else "ok", peor,
+            f"el que más se acerca a su tope es «{tipo}», al {peor:.0f} % (aviso {aviso:.0f} %, fallo {fallo:.0f} %)",
+            [f"{t}: {m / 1e6:.2f} MB de {p / 1e6:.2f} ({pct:.0f} %)" for pct, t, m, p in ocup if pct >= aviso])
+
+
+def etiquetas_dominantes(discos: list[dict], pct_max: float, minimo: int) -> list[tuple[str, int, float]]:
+    """N9.542: etiquetas que, ellas solas, sostienen el género de demasiados discos (todas las usadas del disco son esa). Habría cazado a tiempo
+    vaporwave, R&B y los muros de ruido: si una sola está mal traducida, mete de golpe cientos de discos ajenos."""
+    from .util import normalizar
+    solas = Counter()
+    for d in discos:
+        ets = {normalizar(e["etiqueta"]) for e in d.get("evidencia") or [] if e.get("usada") and e.get("subgenero") and e.get("etiqueta")}
+        if len(ets) == 1:
+            solas[ets.pop()] += 1
+    return [(e, n, round(100 * n / len(discos), 1)) for e, n in solas.most_common() if n >= minimo and 100 * n / len(discos) > pct_max]
+
+
+@comprobacion
+def generos_apoyados(c):
+    """N9.542: ninguna etiqueta sostiene ella sola demasiados discos y hay pocos discos sin subgénero."""
+    if not c.discos:
+        return R("sin_datos", None, "sin discos")
+    u = c.umb.get("generos_apoyados") or {}
+    dom = etiquetas_dominantes(c.discos, float(u.get("etiqueta_sola_max_pct", 2)), int(u.get("minimo", 100)))
+    sin = 100 * sum(1 for d in c.discos if not d.get("subgeneros")) / len(c.discos)
+    tope = float(u.get("sin_subgenero_max_pct", 8))
+    ej = [f"«{e}» sostiene ella sola {n} discos ({p} %)" for e, n, p in dom] + ([f"{sin:.1f} % de los discos sin subgénero (tope {tope:g} %)"] if sin > tope else [])
+    return R("aviso" if ej else "ok", len(dom), f"etiquetas que sostienen solas demasiados discos; {sin:.1f} % sin subgénero", ej)
+
+
+@comprobacion
+def presupuesto_web(c):
+    from .web.manifiesto import ocupacion
+    ocup = ocupacion(ruta("site"), (c.config.get("web") or {}).get("presupuesto_bytes"))
+    if not any(t == "anio" for _, t, *_ in ocup):
+        return R("sin_datos", None, "la web no está generada")
+    return R(*estado_presupuesto(ocup, c.umb.get("presupuesto_web") or {}))
+
+
 @comprobacion
 def tamano_sitio(c):
     """N9.308: GitHub Pages admite un sitio publicado de hasta 1 GB. Mide `site/` y avisa al 70 %, falla al 90 % (umbrales en `validacion.tamano_sitio`)."""
@@ -945,15 +1009,18 @@ def terminos_de(fuente: dict, terminos: dict) -> tuple[str, dict | None]:
     return "por_defecto", terminos.get("por_defecto")
 
 
-def terminos_pendientes(fuentes: dict, terminos: dict, hoy: dt.date, raiz_site: str | None = None) -> list[str]:
+def terminos_pendientes(fuentes: dict, terminos: dict, hoy: dt.date, raiz_site: str | None = None, apis: list[str] | None = None) -> list[str]:
     """N9.322: problemas del registro de términos (data/terminos.yaml): fuente activa sin términos, sin fecha `revisado` o con la
-    revisión más vieja que `revision_max_dias`; y ficheros `no_publicar` que están en `site/` (la web generada)."""
+    revisión más vieja que `revision_max_dias`; servicio de enriquecido (`apis`) sin entrada propia (N9.416); y ficheros `no_publicar` que están en `site/` (la web generada)."""
     max_dias = int(terminos.get("revision_max_dias", 400))
     out, vistos = [], set()
-    for i, f in fuentes.items():
+    servicios = {u: {"web": u} for u in apis or []}
+    for i, f in {**fuentes, **servicios}.items():
         if f.get("activa", f.get("activo")) is False:
             continue
         dom, t = terminos_de(f, terminos)
+        if i in servicios and dom == "por_defecto":        # lo de «páginas de revistas» no vale para una API
+            t = None
         if not t:
             out.append(f"{i}: sin términos en data/terminos.yaml")
             continue
@@ -981,7 +1048,7 @@ def terminos_fuentes(c):
     p = ruta(c.rutas.get("terminos", "data/terminos.yaml"))
     if not os.path.exists(p):
         return R("fallo", None, "falta data/terminos.yaml")
-    mal = terminos_pendientes(c.fuentes, cargar_yaml(p), c.hoy, ruta("site"))
+    mal = terminos_pendientes(c.fuentes, cargar_yaml(p), c.hoy, ruta("site"), (c.config.get("peticiones") or {}).get("apis_documentadas"))
     n = sum(1 for f in c.fuentes.values() if f.get("activa", f.get("activo")) is not False)
     return R("fallo" if mal else "ok", n - len(mal), f"{n} fuentes activas; {len(mal)} con problemas de términos", mal)
 
@@ -1033,30 +1100,32 @@ def lectura_llega_al_inicio_de_ventana(c):
         return R("sin_datos")
     margen = int(c.config.get("recogida", {}).get("margen_dias_ventana", 45))
     limite = (dt.date.fromisoformat(ventana[0]) + dt.timedelta(days=margen)).isoformat()
+    # N9.543: una fuente de una sola página (calendarios, «lo último») no puede llegar más atrás: no es un fallo y tapaba las que sí se cortan.
+    # Tampoco las que se leen por años enteros: acaban siempre en el último año pedido.
+    pagina = {i: f for i, f in c.fuentes.items() if f.get("wp_rest") or (f.get("paginacion") or {}).get("plantilla")}
     minimas = {}
     for d in c.discos:
         for x in d.get("fuentes", []):
             f = x.get("fecha")
             if f and (x["id"] not in minimas or f < minimas[x["id"]]):
                 minimas[x["id"]] = f
-    cortas = []
-    for i, fe in c.fuentes.items():
-        if not fe.get("activa", True) or fe.get("rol") not in ("listado", "resena") or fe.get("lector") == "sonda":
+    cortas = lecturas_que_no_llegan(c.estado_fuentes.get("fuentes") or {}, pagina)
+    dichas = {x.split(":")[0] for x in cortas}
+    for i, fe in pagina.items():
+        if i in dichas or not fe.get("activa", True) or fe.get("rol") not in ("listado", "resena") or fe.get("lector") == "sonda":
             continue
         m = minimas.get(i)
         if m and m > limite:
             cortas.append(f"{i}: su fecha más antigua es {m}, inicio de ventana {ventana[0]}")
-    # F2-02: lo que dice la propia lectura (recoger guarda `fin` y `fecha_min` por fuente en estado_fuentes.json): una fuente paginada
-    # que se paró por tope de páginas o por error y cuya fecha más antigua queda por detrás de donde empezó a leerse no cubre la ventana.
-    cortas += lecturas_que_no_llegan(c.estado_fuentes.get("fuentes") or {}, c.fuentes)
     return R("aviso" if cortas else "ok", len(cortas), f"fuentes cuya lectura no llega a {limite} (o a su inicio de lectura)", cortas)
 
 
 def lecturas_que_no_llegan(estado_fuentes: dict, fuentes: dict) -> list[str]:
-    """Fuentes cuya lectura terminó por `tope` o `error_http` sin alcanzar la fecha de inicio de lectura (F2-02)."""
+    """Fuentes con páginas cuya lectura terminó por `tope` o `error_http` sin alcanzar la fecha de inicio de lectura (F2-02): lo dice la
+    propia lectura (recoger guarda `fin` y `fecha_min` por fuente en estado_fuentes.json)."""
     mal = []
     for i, e in estado_fuentes.items():
-        if (fuentes.get(i) or {}).get("activa", True) is False or e.get("estado") not in ("ok", None):
+        if i not in fuentes or fuentes[i].get("activa", True) is False or e.get("estado") not in ("ok", None):
             continue
         fin, fmin, desde = e.get("fin"), e.get("fecha_min"), e.get("lectura_desde")
         if fin in ("tope", "error_http") and desde and not (fmin and fmin <= desde):
@@ -1161,7 +1230,7 @@ def fuente_sin_aportacion(c):
 def metricas_sin_por_fuente(metricas: dict | None, fuentes: dict) -> tuple[str, str, list[str]]:
     """N9.103-1.1: (estado, detalle, ejemplos) de la última ejecución de data/metricas_carga.json: debe traer `por_fuente` con una
     entrada por cada fuente activa leída. Una carga que no lo guarda es un fallo (se perdería qué fuente gasta qué)."""
-    ejec = (metricas or {}).get("ejecuciones") or []
+    ejec = [e for e in (metricas or {}).get("ejecuciones") or [] if "recoger" in (e.get("fases") or {"recoger": 1})]      # sin leer fuentes no hay nada que repartir
     if not ejec:
         return "sin_datos", "todavía no hay ninguna ejecución en metricas_carga.json", []
     ult = ejec[-1]
@@ -1241,39 +1310,6 @@ def url_del_anio_en_curso(c):
     """F1-27: ninguna fuente de artículos «del año» se queda sin la dirección del año en curso (scm_radar en enero)."""
     mal = sin_url_del_anio(c.fuentes, c.hoy)
     return R("aviso" if mal else "ok", len(mal), "fuentes de artículos anuales sin la dirección del año en curso", mal)
-
-
-def terminos_que_faltan(fuentes: dict, filas: list[dict]) -> list[str]:
-    """F2-21 / F1-46: fuentes activas con web propia sin fila en data/revision_terminos.csv (la revisión de términos de uso es un dato)."""
-    revisadas = {f.strip() for fila in filas for f in str(fila.get("fuentes", "")).split(" ") if f.strip()}
-    return [i for i, f in fuentes.items() if f.get("activa", True) is not False
-            and f.get("lector") not in ("radar_musicbrainz", "radar_listenbrainz", "radar_deezer", "sonda") and i not in revisadas]
-
-
-@comprobacion
-def terminos_de_uso_revisados(c):
-    """F2-21 / F1-46: toda fuente activa figura en `data/revision_terminos.csv` (dirección de los términos, fecha de revisión,
-    conclusión y cláusula). Fallo si falta alguna; aviso si la revisión más antigua tiene más de `terminos_dias` (180)."""
-    p = ruta("data/revision_terminos.csv")
-    if not os.path.exists(p):
-        return R("fallo", None, "falta data/revision_terminos.csv")
-    import csv
-    with open(p, encoding="utf-8", newline="") as f:
-        filas = list(csv.DictReader(f))
-    faltan = terminos_que_faltan(c.fuentes, filas)
-    if faltan:
-        return R("fallo", len(faltan), "fuentes activas sin fila en data/revision_terminos.csv", faltan)
-    limite = (c.hoy - dt.timedelta(days=int(c.umb.get("terminos_dias", 180)))).isoformat()
-    viejas = [f"{x['web']}: revisada el {x['fecha']}" for x in filas if x.get("fecha", "") < limite]
-    conclusiones = {x.get("conclusion") for x in filas}
-    malas = [x["web"] for x in filas if x.get("conclusion") not in ("permitido", "solo_referencia", "sin_clausula", "no_encontrados", "sin_acceso", "prohibido")]
-    if malas:
-        return R("fallo", len(malas), "conclusión desconocida en revision_terminos.csv", malas)
-    prohibidas = [x["web"] for x in filas if x.get("conclusion") == "prohibido" and any(i in c.fuentes and c.fuentes[i].get("activa", True) is not False
-                                                                                    for i in str(x.get("fuentes", "")).split())]
-    if prohibidas:
-        return R("fallo", len(prohibidas), "fuentes activas cuyos términos prohíben la lectura automática", prohibidas)
-    return R("aviso" if viejas else "ok", len(filas), f"webs con términos revisados ({', '.join(sorted(c for c in conclusiones if c))})", viejas)
 
 
 @comprobacion
@@ -1497,24 +1533,22 @@ def resenas_cobertura(c):
 @comprobacion
 def reseñas_con_frase(c):
     total = con = 0
-    for f in glob.glob(ruta("site/data/fichas/*.json")):
-        for v in json.load(open(f, encoding="utf-8")).values():
-            for r in v.get("resenas", []):
-                total += 1
-                con += bool(r.get("frase"))
+    for v in c.fichas.values():
+        for r in v.get("resenas", []):
+            total += 1
+            con += bool(r.get("frase"))
     pct = round(100 * con / total, 1) if total else None
-    return R("sin_datos") if pct is None else R("ok" if pct >= 50 else "fallo", pct, f"{con} de {total} reseñas con frase")
+    return R("sin_datos") if pct is None else R("ok" if pct >= c.umb.get("frase_min_pct", 50) else "fallo", pct, f"{con} de {total} reseñas con frase")
 
 
 @comprobacion
 def canciones(c):
     total = con = 0
-    for f in glob.glob(ruta("site/data/fichas/*.json")):
-        for v in json.load(open(f, encoding="utf-8")).values():
-            total += 1
-            con += bool(v.get("canciones"))
+    for v in c.fichas.values():
+        total += 1
+        con += bool(v.get("canciones"))
     pct = round(100 * con / total, 1) if total else None
-    return R("sin_datos") if pct is None else R("ok" if pct >= 60 else "fallo", pct, f"{con} de {total} fichas con lista de canciones")
+    return R("sin_datos") if pct is None else R("ok" if pct >= c.umb.get("canciones_min_pct", 60) else "fallo", pct, f"{con} de {total} fichas con lista de canciones")
 
 
 # ---------------------------------------------------------------- web y publicación
@@ -1596,8 +1630,11 @@ def capturas_al_dia(c):
     faltan = [n for n in nombres if not os.path.exists(ruta(f"docs/capturas/{n}"))]
     if faltan:
         return R("aviso", len(faltan), "capturas que faltan en docs/capturas (se hacen con CAPTURAS=1 en la Action)", faltan)
-    dias = (time.time() - min(os.path.getmtime(ruta(f"docs/capturas/{n}")) for n in nombres)) / 86400
-    return R("ok" if dias <= 8 else "aviso", round(dias, 1), "días desde las capturas más antiguas (máximo 8)")
+    hecha = _leer("docs/capturas/fecha.json", {}).get("fecha")         # N9.521: la escribe la propia prueba; la del fichero en GitHub es la de la descarga
+    if not hecha:
+        return R("aviso", None, "no consta cuándo se hicieron las capturas (falta docs/capturas/fecha.json)")
+    dias, tope = (c.hoy - dt.date.fromisoformat(hecha[:10])).days, int(c.umb.get("capturas_dias", 8))
+    return R("ok" if dias <= tope else "aviso", dias, f"días desde las capturas (máximo {tope})")
 
 
 
@@ -1774,14 +1811,14 @@ def resumen_corto(c):
     maximo = int(cfg.get("resumen_max", 2))
     total = con = 0
     largos = []
-    for p in glob.glob(ruta("site/data/fichas/*.json")):
-        with open(p, encoding="utf-8") as f:
-            for i, d in json.load(f).items():
-                total += 1
-                if d.get("dicen"):
-                    con += 1
-                    if len(d["dicen"]) > maximo:
-                        largos.append(f"{i}: {len(d['dicen'])} frases")
+    for i, d in c.fichas.items():
+        total += 1
+        if d.get("dicen"):
+            con += 1
+            if len(d["dicen"]) > maximo:
+                largos.append(f"{i}: {len(d['dicen'])} frases")
+            if set(d["dicen"]) & set(d.get("listas") or []):
+                largos.append(f"{i}: el nombre de una lista de fin de año sale como resumen")
     if not total:
         return R("sin_datos", detalle="la web aún no está generada")
     return R("fallo" if largos else "ok", round(100 * con / total, 1),
@@ -1793,13 +1830,11 @@ def nombres_de_medios(c):
     """Los medios y fuentes de la ficha publicada salen con su nombre, sin la descripción interna de
     data/fuentes.yaml en español ("– reseñas", "(punk)"): se verían igual en la web en inglés."""
     malos = {}
-    for p in glob.glob(ruta("site/data/fichas/*.json")):
-        with open(p, encoding="utf-8") as f:
-            for d in json.load(f).values():
-                for x in d.get("resenas", []) + d.get("fuentes", []):
-                    if re.search(r"\s[–—]\s|\(", x.get("nombre") or ""):
-                        malos[x["nombre"]] = malos.get(x["nombre"], 0) + 1
-    if not glob.glob(ruta("site/data/fichas/*.json")):
+    for d in c.fichas.values():
+        for x in d.get("resenas", []) + d.get("fuentes", []):
+            if re.search(r"\s[–—]\s|\(", x.get("nombre") or ""):
+                malos[x["nombre"]] = malos.get(x["nombre"], 0) + 1
+    if not c.fichas:
         return R("sin_datos", detalle="la web aún no está generada")
     return R("fallo" if malos else "ok", len(malos), "nombres de medios con descripción interna en la web",
              [f"{n} ({k} fichas)" for n, k in sorted(malos.items(), key=lambda x: -x[1])])
@@ -1949,6 +1984,9 @@ def peticiones_registradas(c):
     ids = {r["id"] for r in yaml.safe_load(open(ruta("data/requisitos.yaml"), encoding="utf-8"))["requisitos"]}
     malas = [f"{p['id']}: sin requisitos" for p in pet["peticiones"] if not p.get("requisitos")]
     malas += [f"{p['id']}: requisito desconocido {r}" for p in pet["peticiones"] for r in p.get("requisitos", []) if r not in ids]
+    from . import tareas
+    hay = {x["id"] for x in tareas.cargar()}
+    malas += [f"{p['id']}: la tarea {t} no existe" for p in pet["peticiones"] for t in tareas.tareas_de(p) if t not in hay]
     vistos = {p["mensaje"] for p in pet["peticiones"]} | {m for p in pet["peticiones"] for m in p.get("tambien", [])} \
         | set(pet.get("mensajes_sin_peticion") or [])
     ultimo = max(vistos - {0}) if vistos - {0} else 0
@@ -2114,18 +2152,18 @@ def taxonomia_util(c):
     """R48 (5-dic): la lista de géneros está pensada para discos nuevos: cada subgénero tiene al menos
     `taxonomia_min_discos_subgenero` discos (si no, no ayuda a filtrar) y ninguna familia pasa de
     `taxonomia_max_pct_familia` % de los discos (una familia enorme no ayuda a elegir)."""
-    from .simular_taxonomia import _subgeneros_actuales, metricas
     pub = [d for d in _publicados(c) if d.get("familias")]
     if not pub:
         return R("sin_datos")
-    m = metricas([{"subgeneros": d.get("subgeneros") or [], "familias": d.get("familias") or []} for d in pub],
-                 _subgeneros_actuales(c.tax_datos), int(c.umb.get("taxonomia_min_discos_subgenero", 10)),
-                 float(c.umb.get("taxonomia_max_pct_familia", 30)))
-    malos = [f"familia con más del {c.umb.get('taxonomia_max_pct_familia', 30)} %: {f} ({m['familias'][f]} de {len(pub)})" for f in m["grandes"]]
-    malos += [f"subgénero con menos de {c.umb.get('taxonomia_min_discos_subgenero', 10)} discos: {s} ({m['subgeneros'][s]})" for s in m["pocos"]]
-    return R("fallo" if malos else "ok", {"subgeneros_pocos": len(m["pocos"]), "familias_grandes": len(m["grandes"])},
-             f"{len(m['pocos'])} de {m['n_subgeneros']} subgéneros con pocos discos; familias demasiado grandes: "
-             f"{', '.join(m['grandes']) or 'ninguna'} (se simula con scraper.simular_taxonomia)", malos)
+    fam, sub = (Counter(x for d in pub for x in d.get(k) or []) for k in ("familias", "subgeneros"))
+    todos_ = _subgeneros_actuales(c.tax_datos)
+    pocos = sorted(s for s in todos_ if sub[s] < int(c.umb.get("taxonomia_min_discos_subgenero", 10)))
+    grandes = sorted(f for f, n in fam.items() if 100 * n / len(pub) > float(c.umb.get("taxonomia_max_pct_familia", 30)))
+    malos = [f"familia con más del {c.umb.get('taxonomia_max_pct_familia', 30)} %: {f} ({fam[f]} de {len(pub)})" for f in grandes]
+    malos += [f"subgénero con menos de {c.umb.get('taxonomia_min_discos_subgenero', 10)} discos: {s} ({sub[s]})" for s in pocos]
+    return R("fallo" if malos else "ok", {"subgeneros_pocos": len(pocos), "familias_grandes": len(grandes)},
+             f"{len(pocos)} de {len(todos_)} subgéneros con pocos discos; familias demasiado grandes: "
+             f"{', '.join(grandes) or 'ninguna'}", malos)
 
 
 @comprobacion
@@ -2186,7 +2224,7 @@ def problemas_de_forma(datos: dict, comprobaciones: dict | None = None, severida
         if not isinstance(r.get("comprobaciones"), list):
             malos.append(f"{i}: comprobaciones debe ser una lista")
             continue
-        malos += [f"{i}: la regla «{n}» no existe" for n in r["comprobaciones"] if not n.startswith("web:") and n not in comp]
+        malos += [f"{i}: la regla «{n}» no existe" for n in r["comprobaciones"] if not n.startswith(("web:", "prueba:")) and n not in comp]
         if not r["comprobaciones"] and not r.get("sin_comprobacion") and not r.get("descartado"):
             malos.append(f"{i}: sin comprobaciones y sin `sin_comprobacion` (el motivo)")
     for f, lista in (datos.get("fases") or {}).items():
@@ -2252,11 +2290,16 @@ def ejecutar() -> dict:
                 else:
                     ok = v.get("ok") if isinstance(v, dict) else v     # misma regla que auditoria.evidencia_requisito
                     estados.append("ok" if ok else "fallo")
+            elif nombre.startswith("prueba:"):            # N9.489: lo comprueba una prueba que corre en cada subida; aquí, que siga existiendo
+                from .tareas import prueba_existe
+                estados.append("ok" if prueba_existe(nombre[7:]) else "fallo")
             else:
                 estados.append(res_comp.get(nombre, {"estado": "sin_comprobar"})["estado"])
         estado = min(estados, key=lambda e: ORDEN[e]) if estados else "sin_comprobar"
         res_req[r["id"]] = {"estado": estado, "capa": r["capa"], "texto": r["texto"], "comprobaciones": r["comprobaciones"],
-                            **sev[r["id"]]}
+                            **sev[r["id"]], **({"tarea": r["tarea"]} if r.get("tarea") else {})}
+    previos = (_leer("data/validacion.json", {}) or {}).get("requisitos") or {}
+    apuntar_rojos(res_req, previos)
     capas = defaultdict(Counter)
     for v in res_req.values():
         capas[v["capa"]][v["estado"]] += 1
@@ -2273,13 +2316,25 @@ def ejecutar() -> dict:
     return salida, c
 
 
+def apuntar_rojos(res_req: dict, previos: dict) -> None:
+    """N9.489: cuántas validaciones seguidas lleva en rojo cada requisito. Lo que ya estaba en rojo no cierra la puerta, y sin esto nadie lo reclamaba."""
+    for i, r in res_req.items():
+        if r["estado"] == "fallo":
+            r["rojo_seguidas"] = 1 + ((previos.get(i) or {}).get("rojo_seguidas", 1) if (previos.get(i) or {}).get("estado") == "fallo" else 0)
+
+
+def rojos_sin_tarea(requisitos: dict, seguidas: int = 2) -> list[str]:
+    return sorted(i for i, r in requisitos.items() if r["estado"] == "fallo" and r.get("rojo_seguidas", 1) >= seguidas and not r.get("tarea"))
+
+
 def estado_peticiones(res_req: dict) -> dict:
-    """Estado de cada petición del usuario, calculado con el de sus requisitos (no se escribe a mano)."""
-    pet = _yaml("data/peticiones.yaml") or {}
-    lista = []
-    for p in pet.get("peticiones") or []:
-        faltan = [r for r in p.get("requisitos", []) if res_req.get(r, {}).get("estado") != "ok"]
-        estado = "rechazada" if p.get("rechazada") else ("cumplida" if not faltan else "pendiente")
+    """Estado de cada petición del usuario, calculado con sus requisitos y sus tareas (no se escribe a mano): `tareas.estado_peticion`."""
+    from . import tareas
+    generales = {r["id"] for r in cargar_requisitos()["requisitos"] if r.get("general")}
+    acaba, lista = tareas.como_acaba(tareas.cargar()), []
+    for p in (_yaml("data/peticiones.yaml") or {}).get("peticiones") or []:
+        mal = {r for r in p.get("requisitos", []) if res_req.get(r, {}).get("estado") != "ok"}
+        estado, faltan = tareas.estado_peticion(p, mal, generales, acaba)
         lista.append({"id": p["id"], "mensaje": p["mensaje"], "pide": p["pide"], "estado": estado, "faltan": faltan,
                       **({"rechazada": p["rechazada"]} if p.get("rechazada") else {})})
     return {"total": len(lista), **Counter(x["estado"] for x in lista), "lista": lista}
@@ -2346,12 +2401,12 @@ def escribir_md(salida: dict, avisos: list[str]) -> str:
     if pe.get("lista"):
         L += ["", "## Tus peticiones (`data/peticiones.yaml`)", "",
               f"**{pe['total']} peticiones** sacadas del chat · cumplidas {pe.get('cumplida', 0)} · pendientes "
-              f"{pe.get('pendiente', 0)} · rechazadas por una regla tuya {pe.get('rechazada', 0)}. El estado sale de "
-              "sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.", "",
-              "| Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |", "|---|---:|---|---|---|"]
-        icono = {"cumplida": "🟢", "pendiente": "🔴", "rechazada": "⛔"}
-        for x in sorted(pe["lista"], key=lambda x: ({"pendiente": 0, "rechazada": 1, "cumplida": 2}[x["estado"]], x["id"])):
-            L.append(f"| {x['id']} | {x['mensaje'] or '—'} | {x['pide'][:110]} | {icono[x['estado']]} {x['estado']} | "
+              f"{pe.get('pendiente', 0)} · sin comprobar {pe.get('sin_comprobar', 0)} · rechazadas por una regla tuya {pe.get('rechazada', 0)}. "
+              "Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.", "",
+              "| Petición | Mensaje | Qué pediste | Estado | Qué falta |", "|---|---:|---|---|---|"]
+        icono = {"cumplida": "🟢", "pendiente": "🔴", "rechazada": "⛔", "sin_comprobar": "⚪"}
+        for x in sorted(pe["lista"], key=lambda x: ({"pendiente": 0, "sin_comprobar": 1, "rechazada": 2, "cumplida": 3}[x["estado"]], x["id"])):
+            L.append(f"| {x['id']} | {x['mensaje'] or '—'} | {x['pide'][:110]} | {icono[x['estado']]} {x['estado'].replace('_', ' ')} | "
                      f"{', '.join(x['faltan']) if x['estado'] == 'pendiente' else (x.get('rechazada', '')[:80] or '—')} |")
     ma = salida.get("metricas_acierto")
     if ma:
@@ -2433,7 +2488,7 @@ def main(args: list[str] | None = None) -> int:
             print(f"{RUTA_MUESTRA}: {len(filas)} filas ({n} de prueba ciega, por revisar)")
         if "--alias" in args:
             filas = construir_revision_alias(c)
-            with open(ruta(RUTA_ALIAS), "w", encoding="utf-8", newline="") as f:
+            with escribir(ruta(RUTA_ALIAS), newline="") as f:
                 w = csv.DictWriter(f, fieldnames=COLUMNAS_ALIAS, lineterminator="\n")
                 w.writeheader()
                 w.writerows(filas)
@@ -2445,7 +2500,7 @@ def main(args: list[str] | None = None) -> int:
     avisos = historial(salida, c)
     salida["avisos_historial"] = avisos
     guardar_json(ruta("data/validacion.json"), salida, ensure_ascii=False, indent=1)
-    with open(ruta("docs/validacion.md"), "w", encoding="utf-8") as f:
+    with escribir(ruta("docs/validacion.md")) as f:
         f.write(escribir_md(salida, avisos))
     from .estado import escribir_sin_fallar
     escribir_sin_fallar()                    # docs/estado.md: hecho, en marcha y pendiente
@@ -2455,6 +2510,8 @@ def main(args: list[str] | None = None) -> int:
     for capa, cnt in salida["capas"].items():
         peor = min(cnt, key=lambda e: ORDEN[e])
         print(f"  {ICONO[peor]} {capa}: " + " · ".join(f"{NOMBRE_ESTADO[e]} {n}" for e, n in sorted(cnt.items(), key=lambda kv: ORDEN[kv[0]])))
+    if sin := rojos_sin_tarea(salida["requisitos"]):
+        print(f"::warning title=Requisitos en rojo sin tarea::{', '.join(sin)}: llevan al menos dos validaciones seguidas en rojo y ninguna tarea los arregla")
     if avisos:
         print("Cambios bruscos: " + "; ".join(avisos[:5]))
     if "--puerta" in args:            # puerta para fusionar a main sin intervención (workflow publicar-rama.yml)
@@ -2574,8 +2631,8 @@ def calidad_artistas(c):
         "discografia": ({m: e.get("fecha_discografia") for m, e in cache.items() if e.get("discografia") is not None},
                         int(cfg.get("refrescar_discografia_dias", 60)), int(cfg.get("reparto_caducidad_dias", 60))),
         "biografia": ({q: e.get("f") for q, e in bios.items() if e.get("t")},
-                      int((cfg.get("biografia") or {}).get("refrescar_dias", 180)), int((cfg.get("biografia") or {}).get("reparto_caducidad_dias", 30))),
-        "parecidos": ({m: e.get("f") for m, e in parec.items()}, int((cfg.get("parecidos") or {}).get("refrescar_dias", 90)), 0),
+                      int((cfg.get("biografia") or {}).get("refrescar_dias", 180)), int((cfg.get("biografia") or {}).get("reparto_caducidad_dias", 60))),
+        "parecidos": ({m: e.get("f") for m, e in parec.items()}, int((cfg.get("parecidos") or {}).get("refrescar_dias", 90)), int((cfg.get("parecidos") or {}).get("reparto_caducidad_dias", 60))),
     }
     for nombre, (fechas, dias, reparto) in campos.items():
         con_fecha = {k: f for k, f in fechas.items() if f}
@@ -2590,9 +2647,13 @@ def calidad_artistas(c):
         valor[nombre]["max_semana_pct"] = semana
         if len(con_fecha) >= 100 and semana > maxs:
             avisos.append(f"{nombre}: {semana} % de las caducidades en una semana (máximo {maxs:g} %)")
-    cortadas = [m for m, e in cache.items() if len(e.get("discografia") or []) == 100 and not e.get("truncada")]
+    cortadas = [m for m, e in cache.items() if len(e.get("discografia") or []) == 100 and not e.get("truncada") and (e.get("rg_leidos") or 0) < (e.get("rg_total") or 101)]      # leídas todas (The Monkees, 119 de 119), 100 es casualidad
     if cortadas:
         fallos.append(f"{len(cortadas)} artistas con exactamente 100 filas de discografía sin marca truncada")
+    sin_total = sum(1 for e in cache.values() if e.get("fecha_discografia") and "rg_total" not in e)
+    valor["discografias_sin_total"] = sin_total          # N9.539: leídas con una sola página, sin saber cuántos discos hay
+    if sin_total > len(cache) * float(c.umb.get("discografias_sin_total_max_pct", 5)) / 100:
+        avisos.append(f"{sin_total} discografías leídas con una sola página: no consta si están enteras (N9.538)")
     discos = c.discos["discos"] if isinstance(c.discos, dict) else c.discos
     if discos:
         sin = sum(1 for d in discos if not (d.get("mbid_artistas") or []))

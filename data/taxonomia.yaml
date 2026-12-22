@@ -5,8 +5,8 @@
 # - antes: subgéneros de la lista anterior que este junta (sus alias están aquí; no se pierde ninguno).
 # - Cada subgénero tiene que servir para filtrar: ≥ 10 discos al año y ninguna familia con más del 30 % de los
 #   discos (comprobación taxonomia_util). Ningún subgénero en dos familias.
-# - Los subgéneros nuevos NUNCA se crean solos: se proponen (data/taxonomia_propuesta.yaml,
-#   `python -m scraper.simular_taxonomia`) y, si el usuario los aprueba, `python -m scraper.migrar_taxonomia`.
+# - Los subgéneros nuevos NUNCA se crean solos: se proponen al usuario; si los aprueba se escriben aquí
+#   y `python -m scraper.clasificar --simular` dice qué discos cambiarían antes de guardar nada.
 
 reglas:
   # Pesos y umbrales de la clasificación (max_subgeneros, apoyo_minimo_relativo, pesos_origen, ajenos_*, ...): data/clasificacion.yaml (N9.102-2.5).

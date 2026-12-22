@@ -20,10 +20,11 @@ function ordenFama(ds) {
 }
 // Rejilla de una semana o un día: los conocidos a la vista y los poco conocidos (1–2 puntos) plegados detrás de un
 // botón, para que no tapen a los importantes. Si casi todos son poco conocidos, se enseñan al menos MIN_VISIBLES.
-const MIN_VISIBLES = 8;
+const MIN_VISIBLES = 8, MAX_POR_ARTISTA = 2;
 function rejillaFama(ds) {
-  const n = Math.max(MIN_VISIBLES, ds.filter(d => (d.interes || 0) >= 3).length);
-  const vis = ds.slice(0, n), resto = ds.slice(n);
+  // N9.498: de un artista poco conocido, dos a la vista como mucho (Rumonoise, 249 discos en un año, llenaba los días flojos)
+  const n = Math.max(MIN_VISIBLES, ds.filter(d => (d.interes || 0) >= 3).length), vis = [], resto = [], de = {};
+  for (const d of ds) ((d.interes || 0) >= 3 || (vis.length < n && (de[d.artista] = (de[d.artista] || 0) + 1) <= MAX_POR_ARTISTA) ? vis : resto).push(d);
   return `<div class="rejilla">${vis.map(tarjeta).join("")}</div>` + (resto.length
     ? `<button class="mas menos-conocidos" aria-expanded="false">${t("inicio.menos_conocidos", { n: resto.length })}</button>
        <div class="rejilla" hidden><template>${resto.map(tarjeta).join("")}</template></div>` : "");
@@ -62,7 +63,7 @@ function pintarTabla(lista, main) {
       <td class="c-disco"><button class="abre-ficha enlace-filtro" data-id="${esc(d.id)}" title="${esc(d.titulo)}">${esc(d.titulo)}</button></td>
       <td class="c-sello" title="${esc(d.sello || "")}">${esc(d.sello || "")}</td><td class="c-genero">${esc(d.subgeneros.length ? nombreSub(d.subgeneros[0]) : "")}</td>
       <td class="c-nota">${cajaNota(d)}</td><td class="t-num c-resenas">${d.n_resenas || ""}</td><td class="c-pais">${esc(d.pais ? nombrePais(d.pais) : "")}</td></tr>`).join("");
-  main.innerHTML = `<section class="semana" data-seccion="tabla"><h2><span>${t("resultados.titulo")}</span>${botonesVista()}<span>${t("discos.n", { n: totalPerezoso() ?? orden.length })}</span></h2>
+  main.innerHTML = `<section class="semana" data-seccion="tabla"><h2 class="barra-lista"><span class="b-n">${t("discos.n", { n: totalPerezoso() ?? orden.length })}${RESTO_PENDIENTE ? "+" : ""}</span>${botonesVista()}</h2>
     <div class="tabla-caja"><table class="tabla-discos"><thead><tr>${cab}</tr></thead><tbody>${filas}</tbody></table></div>
     ${orden.length > vis.length ? `<button class="mas" id="mas">${t("comun.ver_mas")}</button>` : ""}</section>`;
   main.querySelector("thead").onclick = e => {
@@ -189,15 +190,15 @@ function pintarRanking(lista, main) {
   const r = DATOS.imprescindible || { nota: 8, resenas: 3 };
   const boton = (p, txt) => `<button data-periodo="${p}" aria-pressed="${estado.periodo === p}">${txt}</button>`;
   const selAnio = selectorAnio();
-  main.innerHTML = `<section class="semana" data-seccion="ranking"><h2><span>${esc(titulo)}</span><span>${t("mejores.top", { n: orden.length })}</span></h2>
+  main.innerHTML = `<section class="semana" data-seccion="ranking"><h2 class="barra-lista"><span>${esc(titulo)}</span><button class="abre-leyenda" aria-haspopup="dialog" aria-label="${esc(t("leyenda.abrir"))}" title="${esc(t("leyenda.abrir"))}">ⓘ</button>${botonesVista()}</h2>
     <div class="periodos" role="group" aria-label="${t("mejores.periodo")}">
       ${selAnio}${boton("anio", t("mejores.anio"))}${boton("mes", t("mejores.mes"))}${boton("semana", t("mejores.semana"))}
       ${estado.periodo === "mes" ? `<label class="orden"><span class="sr">${t("mejores.mes")}</span><select id="mesRanking">${meses.slice().reverse().map(m =>
         `<option value="${m}"${m === estado.mesRanking ? " selected" : ""}>${esc(FMT.mesAnio.format(comoFecha(m + "-01")))}</option>`).join("")}</select></label>` : ""}
     </div>
-    <div class="fila-vista"><label class="con-resenas"><input type="checkbox" id="unoPorArtista"${estado.unoPorArtista ? " checked" : ""}> <span>${t("mejores.uno_por_artista")}</span></label>${botonesVista()}</div>
-    <p class="aviso">${t("mejores.orden")} ${t("mejores.imprescindible_def", { nota: nota1(r.nota), n: r.resenas })}</p>
-    ${orden.length ? `<ol class="ranking-lista">${orden.map(filaRanking).join("")}</ol>` : `<p class="estado">${t("mejores.sin_discos")}</p>`}</section>`;
+    <label class="con-resenas"><input type="checkbox" id="unoPorArtista"${estado.unoPorArtista ? " checked" : ""}> <span>${t("mejores.uno_por_artista")}</span></label>
+    ${orden.length ? `<ol class="ranking-lista">${orden.map(filaRanking).join("")}</ol>` : `<p class="estado">${t("mejores.sin_discos")}</p>`}
+    <p class="aviso">${t("mejores.top", { n: orden.length })} · ${t("mejores.orden")} ${t("mejores.imprescindible_def", { nota: nota1(r.nota), n: r.resenas })}</p></section>`;
   main.insertAdjacentHTML("beforeend", seccionListasAnuales());
   main.insertAdjacentHTML("beforeend", seccionTalDia());
   main.querySelector(".periodos").onclick = e => {

@@ -19,7 +19,6 @@ def test_los_numeros_sacados_del_codigo_estan_en_config_con_su_valor_de_siempre(
 
 
 def test_descripciones_max_cambia_el_resultado():
-    import dataclasses
     from scraper.lectores import Item
     items = [Item("x", "A", "T", dt.date(2026, 1, 1), extra=f"descripcion {i}") for i in range(8)]
     d = {"clave": "a|t", "items": items}

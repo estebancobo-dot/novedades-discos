@@ -69,7 +69,7 @@ def test_taxonomia_coherente():
             assert fam in TAX["familias"], f"{sid}: tambien_en {fam} no existe"
     re.compile(TAX["ignorar_regex"])
     # ninguna genérica debería ser a la vez alias (el alias gana y la genérica no serviría)
-    assert not (set(tax.genericas) & set(tax.alias)) or True
+    assert not (set(tax.genericas) & set(tax.alias))
 
 
 def test_mapeo_de_etiquetas_valido():
@@ -182,7 +182,10 @@ def test_titular_leido_como_artista_se_corrige_con_las_etiquetas():
     assert artista_desde_etiquetas("Jack Barksdale Finds His Place on", ["Reviews", "Jack Barksdale"], rx) == "Jack Barksdale"
     assert artista_desde_etiquetas("Michael Hurley’s 1964", ["News", "Michael Hurley"], rx) == "Michael Hurley"
     assert artista_desde_etiquetas("Charley Crockett Surprise", ["Charley Crockett"], rx) == "Charley Crockett"
-    for a, e in [("Buck Owens and the Buckaroos", "Buck Owens"), ("Brad Wolfe & the Moon", "Brad Wolfe"),
+    assert artista_desde_etiquetas("Lance Roark Proves He Is Here To Stay With Killer", ["country music", "lance roark"], rx) == "Lance Roark"
+    assert artista_desde_etiquetas("Clay Street Unit’s Eclectic Sound Shines On Heavily Anticipated", ["clay street unit"], rx) == "Clay Street Unit"
+    for a, e in [("Corey Ledet Zydeco & Black Magic", "corey ledet"), ("Billy Price featuring The Billy Price Band", "billy price"),
+                 ("Buck Owens and the Buckaroos", "Buck Owens"), ("Brad Wolfe & the Moon", "Brad Wolfe"),
                  ("Ned Hill Band", "Ned Hill"), ("Ritchie Blackmore’s RAINBOW", "Ritchie Blackmore"),
                  ("Bruce Springsteen", "Bruce")]:
         assert artista_desde_etiquetas(a, [e], rx) == a

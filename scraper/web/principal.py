@@ -6,6 +6,7 @@ import json
 import os
 import sys
 import shutil
+from ..ficheros import escribir
 from ..clasificar import Taxonomia
 from ..config import cargar_config
 from ..clasificar import cargar_mapeo
@@ -14,11 +15,12 @@ from ..consolidar import publicables
 from ..portadas import ventana_desde
 from . import comun
 from .artistas import _paginas_artista
-from .buscar import ficheros_buscar
+from .buscar import ficheros_buscar, ficheros_canciones, ficheros_nombres
+from .sellos import nombres_de_sello
 from .generos import ficheros_genero
-from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo, trozo_ficha
+from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
-from .fama import compartir_fama_artista, cortes_fama, fama, interes, senales_fama
+from .fama import compartir_fama_artista, cortes_fama, fama, interes, quitar_homonimos_deezer, senales_fama
 from .entidades import escribir_entidades
 from .feeds import _ics, _rss
 from .fichas import _fichas_por_disco, _paginas_disco
@@ -27,7 +29,8 @@ from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
 from .portadas import _portadas, compactar, compactar_portada, es_nuestra, hosts_imagen, portada_permitida, tono
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, regenerar_previa
-from .resenas import cita, es_destacado, etiquetas_visibles, listas_con_foto, listas_por_medio, medios_filtro, nombre_publico, nota_10, nota_agregada_disco, puestos_del_anio, puntuacion, resumen
+from ..resenas import cargar_medios, deduplicar_medios
+from .resenas import cita, es_destacado, etiquetas_visibles, listas_con_foto, listas_por_medio, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
 
 
 def _hay_variantes(indice) -> bool:
@@ -59,7 +62,7 @@ def ficheros_por_fecha(base: str, indice: list[dict]) -> tuple[dict, dict]:
     for rel, trozos in (("data/anio", por_anio), ("data/mes", por_mes)):
         carpeta = _carpeta_nueva(base, rel)
         for clave, xs in trozos.items():
-            with open(os.path.join(carpeta, f"{clave}.json"), "w", encoding="utf-8") as f:
+            with escribir(os.path.join(carpeta, f"{clave}.json")) as f:
                 json.dump(con_esquema({"discos": xs}), f, ensure_ascii=False, separators=(",", ":"))
     return por_anio, por_mes
 
@@ -73,7 +76,7 @@ def ficheros_top(base: str, indice: list[dict], familias, anios: list[str], maxi
         del_anio = sorted((x for x in indice if x["fecha"].startswith(anio)), key=lambda x: (x.get("puntos") or 0, x["fecha"]), reverse=True)
         for fam in ["todas", *familias]:
             elegidos = [x for x in del_anio if fam == "todas" or fam in x["familias"]][:maximo]
-            with open(os.path.join(carpeta, f"{anio}-{fam}.json"), "w", encoding="utf-8") as f:
+            with escribir(os.path.join(carpeta, f"{anio}-{fam}.json")) as f:
                 json.dump(elegidos, f, ensure_ascii=False, separators=(",", ":"))
             n += 1
     return n
@@ -83,12 +86,14 @@ def main():
     if "--previa" in sys.argv:
         return regenerar_previa()
     config = cargar_config()
-    comun._ATOMICO = True
-    comun._PENDIENTES.clear()
-    shutil.rmtree(comun.ruta("site/.nuevo"), ignore_errors=True)
     tax = cargar_yaml(config["rutas"]["taxonomia"])
     with open(comun.ruta(config["rutas"]["discos"]), encoding="utf-8") as f:
         discos = json.load(f)
+    if not discos:                                     # N9.106-B4: con cero discos la web anterior se queda como está
+        raise SystemExit("Web: data/discos.json no tiene ningún disco; no se toca la web")
+    comun._ATOMICO = True
+    comun._PENDIENTES.clear()
+    shutil.rmtree(comun.ruta("site/.nuevo"), ignore_errors=True)
     discos, fuera = publicables(discos, config)       # N9.478: una regla nueva vale ya, sin esperar a que otra carga reclasifique
     if fuera:
         print(f"Web: {len(fuera)} se quedan fuera (no son discos o repiten identificador): " + " · ".join(f"{d['artista']} – {d['titulo']}" for d in fuera[:12]))
@@ -120,12 +125,17 @@ def main():
             familias[fk]["grupos"].append({"nombre": "De otras familias", "otras": True, "subs": subs})
     p_listas = comun.ruta(config["rutas"].get("listas_anuales", "data/listas_anuales.json"))
     listas = json.load(open(p_listas, encoding="utf-8")) if os.path.exists(p_listas) else {}
+    nombres_listas = ({n for por_clave in listas.values() if isinstance(por_clave, dict) for e in por_clave.values() if isinstance(e, dict) for n in e.get("listas") or []}
+                      | {n for d in discos for n in d.get("listas_anuales") or []})
     reglas = (tax.get("reglas") or {})
     cfg_dest = ((config.get("web") or {}).get("destacado") or {})
     umbral_dest_nota, umbral_dest_listas = float(cfg_dest.get("nota_ponderada", 7.5)), int(cfg_dest.get("listas", 2))
     # Para ordenar "lo mejor", nota media ponderada (bayesiana, como IMDb): con pocas reseñas se
     # acerca a la media de todas; una sola reseña de 10 no gana a cinco de 8,5. La nota que se
     # muestra sigue siendo la media real.
+    registro_medios = cargar_medios()
+    for d in discos:
+        deduplicar_medios(d, registro_medios)             # N9.560: el mismo medio, directo y por Wikipedia, cuenta y sale una sola vez
     todas = [n for d in discos for n in (nota_10(r.get("nota")) for r in d.get("resenas", [])) if n is not None]
     media_global = sum(todas) / len(todas) if todas else 7.0
     peso_prior = float(reglas.get("peso_media_global", 2))
@@ -136,8 +146,12 @@ def main():
     artistas = json.load(open(p_art, encoding="utf-8")) if os.path.exists(p_art) else {}
     popularidad = json.load(open(p_pop, encoding="utf-8")) if os.path.exists(p_pop) else {}
     fama_art = json.load(open(p_fama, encoding="utf-8")) if os.path.exists(p_fama) else {}
+    homonimos = quitar_homonimos_deezer(discos, fama_art, int(((config.get("web") or {}).get("fama") or {}).get("homonimo_fans_min", 20000)))
+    if homonimos:
+        print(f"  sin foto ni seguidores de Deezer (se llaman como un famoso y nadie los escucha): {', '.join(homonimos)}")
     p_par = comun.ruta(config["rutas"].get("parecidos_artistas", "data/parecidos_artistas.json"))
     parecidos = json.load(open(p_par, encoding="utf-8")) if os.path.exists(p_par) else {}     # N9.31
+    sellos = nombres_de_sello(discos, cargar_yaml("data/sellos.yaml"))          # N9.490
     senales = {}            # señales de fama de cada disco (se convierten en la fama 0–100 al final)
     principal = lambda d: (d.get("mbid_artistas") or [None])[0]
     salida = []
@@ -165,7 +179,7 @@ def main():
         salida.append({
             "id": d["id"], "artista": d["artista"], "titulo": d["titulo"],
             "fecha": d["fecha"], "fecha_exacta": d.get("fecha_exacta", True),
-            "sello": d.get("sello"), "familias": d.get("familias", []), "subgeneros": d.get("subgeneros", []),
+            "sello": sellos.get(d.get("sello")), "familias": d.get("familias", []), "subgeneros": d.get("subgeneros", []),
             "portada": peq, "portada_grande": gra,
             # si la portada principal no carga (p. ej. Cover Art Archive sin imagen), la de Deezer
             "portada_alt": alt[0] if alt else None,
@@ -177,8 +191,9 @@ def main():
             "deezer_id": (d.get("deezer") or {}).get("id"),
             "canciones": d.get("canciones") or None,
             "creditos": d.get("creditos") or None,                  # créditos del disco (si la fase de artistas los trae)
-            "dicen": resumen(d.get("descripciones", []), config.get("web") or {}),
+            "dicen": resumen(d.get("descripciones", []), config.get("web") or {}, nombres_listas),
             "resenas": [{"nombre": nombre_publico(r["nombre"], cfg_fuentes.get(r.get("fuente"))), "url": r.get("url"), "nota": r.get("nota"), "fecha": r.get("fecha"),
+                         **({"n": n10} if (n10 := nota_10(r.get("nota"))) is not None else {}),       # N9.125: la única conversión a 0-10; la web no la repite
                          **({"frase": r["frase"]} if r.get("frase") else {}), **({"autor": r["autor"]} if r.get("autor") else {})}
                         for r in d.get("resenas", [])],
             "fuentes": [{"nombre": nombre_publico(x["nombre"], cfg_fuentes.get(x.get("id"))), "url": x.get("url"), "fecha": x.get("fecha"), "rol": x.get("rol"),
@@ -190,7 +205,7 @@ def main():
         })
     base = comun.ruta("site")
     os.makedirs(os.path.join(base, "data"), exist_ok=True)
-    with open(comun.ruta("data/confianza_fuentes.json"), "w", encoding="utf-8") as fc:      # K5
+    with escribir(comun.ruta("data/confianza_fuentes.json")) as fc:      # K5
         json.dump(exactitud_fuentes(discos), fc, ensure_ascii=False, indent=1)
     # "Lo mejor de cada año": con nuestros discos si el año tiene datos; si no, con las listas de fin de año
     mejores = {}
@@ -204,7 +219,7 @@ def main():
             entradas = sorted(listas[anio].values(), key=lambda e: (-len(e["listas"]), e["artista"].lower()))
             mejores[anio] = {"tipo": "listas", "lista": entradas[:150]}
     # La web carga primero un índice ligero (lo que necesitan la cuadrícula, los filtros y el orden)
-    # y los detalles de la ficha (enlaces, fuentes, reseñas…) por meses, solo al abrir un disco.
+    # y el detalle de la ficha (enlaces, fuentes, reseñas…) en un fichero por disco, solo al abrirlo.
     indice, fichas = [], {}
     cfg_web = config.get("web") or {}
     compartir_fama_artista(senales, {d["id"]: d["artista"] for d in salida})
@@ -224,7 +239,7 @@ def main():
         det = {k: d[k] for k in CAMPOS_FICHA if d.get(k) not in (None, [], {})}
         if det.get("portada_alt"):
             det["portada_alt"] = compactar_portada(det["portada_alt"])
-        fichas.setdefault(f'{d["fecha"][:7]}-{trozo_ficha(d["id"]):02d}', {})[d["id"]] = det
+        fichas[d["id"]] = det
         # los puntos (interes) no van en el índice: la web los calcula con la fama y los cortes de cada nivel
         indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"])}))
     p_ad = comun.ruta(config["rutas"].get("artistas_discos", "data/artistas_discos.json"))
@@ -235,31 +250,27 @@ def main():
     hoy_n = dt.date.fromisoformat(actualizado)
     _fichas_por_disco(base, salida, indice, fichas, int((cfg_web.get("ficha_relacionados") or {}).get("parecidos", 6)),
                       int((cfg_web.get("ficha_relacionados") or {}).get("mismo_artista", 20)), ids_con(salida, hoy_n, niv, "ficha_json"))
-    dir_fichas = _carpeta_nueva(base, "data/fichas")
-    for mes, dets in fichas.items():
-        with open(os.path.join(dir_fichas, f"{mes}.json"), "w", encoding="utf-8") as f:
-            json.dump(dets, f, ensure_ascii=False, separators=(",", ":"))
     buscador = ficheros_buscar(base, indice, cfg_web.get("buscar"))
+    ficheros_nombres(base, salida, senales, famas, buscador["letras"])          # N9.491
+    buscador["canciones"] = ficheros_canciones(base, salida, buscador["letras"], int((cfg_web.get("buscar") or {}).get("canciones_max", 400)))          # N9.563
     cuentas = ficheros_genero(base, indice)
     ficheros_top(base, indice, familias, [a for a, i in mejores.items() if i["tipo"] == "discos"], int((cfg_web.get("ranking_max") or {}).get("anio") or 100))
     # "Lo mejor" de años solo con listas de fin de año: en su propio archivo, que la web pide al abrirlo (U6)
-    dir_mejores = os.path.join(base, "data/mejores")
-    os.makedirs(dir_mejores, exist_ok=True)
+    dir_mejores = _carpeta_nueva(base, "data/mejores")
     for anio, info in mejores.items():
         if info.get("lista") is not None:
-            with open(os.path.join(dir_mejores, f"{anio}.json"), "w", encoding="utf-8") as f:
+            with escribir(os.path.join(dir_mejores, f"{anio}.json")) as f:
                 json.dump(info["lista"], f, ensure_ascii=False, separators=(",", ":"))
     # X28: las listas de fin de año completas, una por medio, con sus discos (se piden al desplegarlas)
-    dir_listas = os.path.join(base, "data/listas")
-    os.makedirs(dir_listas, exist_ok=True)
+    dir_listas = _carpeta_nueva(base, "data/listas")
     for anio, entradas in listas.items():
         por_lista = listas_con_foto(listas_por_medio(entradas), indice)
         if por_lista:
-            with open(os.path.join(dir_listas, f"{anio}.json"), "w", encoding="utf-8") as f:
+            with escribir(os.path.join(dir_listas, f"{anio}.json")) as f:
                 json.dump(por_lista, f, ensure_ascii=False, separators=(",", ":"))
             mejores.setdefault(anio, {"tipo": "discos"})["n_listas"] = len(por_lista)
     mejores_ligero = {a: {k: v for k, v in i.items() if k != "lista"} for a, i in mejores.items()}
-    with open(os.path.join(base, "data/discos.json"), "w", encoding="utf-8") as f:
+    with escribir(os.path.join(base, "data/discos.json")) as f:
         json.dump({"esquema": ESQUEMA, "actualizado": actualizado, "familias": familias, "mejores": mejores_ligero,
                    "cifras": {"fuentes": len(ids_fuentes), "listas": sum(i.get("n_listas", 0) for i in mejores_ligero.values())},
                    "ponderacion": {"media": round(media_global, 2), "peso": peso_prior},
@@ -287,7 +298,7 @@ def main():
     h0 = min(hoy_i - dt.timedelta(days=int(cfg_web.get("inicio_primera_dias", 45))),
              (hoy_i.replace(day=1) - dt.timedelta(days=1)).replace(day=1))          # y, como poco, desde el principio del mes anterior («Imprescindibles» cae a él)
     desde_primera = max(desde_inicio, (h0 - dt.timedelta(days=h0.weekday())).isoformat())          # lunes: las semanas salen enteras
-    with open(os.path.join(base, "data/inicio_resto.json"), "w", encoding="utf-8") as f:
+    with escribir(os.path.join(base, "data/inicio_resto.json")) as f:
         json.dump(con_esquema({"discos": [x for x in completo["discos"] if desde_inicio <= x["fecha"] < desde_primera]}), f, ensure_ascii=False, separators=(",", ":"))
     # «Under the radar» se calcula sobre toda la ventana de inicio, no solo sobre `inicio.json`: sus discos (el criterio de `under_radar`) van aparte en
     # `radar_discos`, así la portada los pinta ya y no cambia cuando llega `inicio_resto.json` (que se pide en silencio)
@@ -300,10 +311,10 @@ def main():
     # N9.500: color medio de cada portada, solo en lo que enseña la primera pantalla (unos 8 KB comprimidos): el hueco no se ve gris mientras llega la foto
     for clave in ("discos", "radar_discos"):
         inicio[clave] = [{**x, "tono": c} if (c := tono(x.get("portada"))) else x for x in inicio[clave]]
-    with open(os.path.join(base, "data/inicio.json"), "w", encoding="utf-8") as f:
+    with escribir(os.path.join(base, "data/inicio.json")) as f:
         json.dump(con_esquema(inicio), f, ensure_ascii=False, separators=(",", ":"))
     # N9.95 (B2): lo mismo sin discos (7 KB comprimidos): con él y el fichero del artista se abre `?artista=` sin bajar `inicio.json` (400 KB)
-    with open(os.path.join(base, "data/base.json"), "w", encoding="utf-8") as f:
+    with escribir(os.path.join(base, "data/base.json")) as f:
         json.dump(con_esquema({k: v for k, v in inicio.items() if k not in ("discos", "radar_discos")}), f, ensure_ascii=False, separators=(",", ":"))
     _precargar_portadas(base, salida, actualizado)
     _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
@@ -316,6 +327,6 @@ def main():
     for tipo, r in escribir_entidades(base).items():          # N9.325: entidades de data/entidades.yaml con registros en el almacén (hoy ninguna)
         print(f"{tipo}: {r['paginas']} páginas" + (f" · FUERA DE PRESUPUESTO: {', '.join(r['excedidas'])}" if r['excedidas'] else ""))
     _intercambiar_carpetas(base)
-    escribir_manifiesto(base, actualizado, cfg_web.get("presupuesto_bytes"))          # N9.103-6.10: falla si un tipo de fichero se pasa de su presupuesto
+    escribir_manifiesto(base, actualizado, cfg_web.get("presupuesto_bytes"), discos)          # N9.103-6.10: falla si un tipo de fichero se pasa de su presupuesto
     marcar_modo(base, "completa", paginas_disco=n_pag)
     print(f"site/data/discos.json: {len(salida)} discos · {n_pag} páginas de disco · RSS y calendarios generados")

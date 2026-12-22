@@ -22,6 +22,10 @@ def test_reparto_8000_fichas_sin_fecha_ninguna_semana_sobre_15():   # 5.5
     igual = {f"m{i}": "2026-12-06" for i in range(8000)}
     assert A.max_pct_semana(igual, 60, 14, HOY) > 15
     assert A.max_pct_semana(igual, 60, 60, HOY) <= 15
+    # 22-dic: repartir la fecha de partida y también la caducidad no puede anularse (caían en dos fechas)
+    assert A.max_pct_semana(fechas, 180, 90, HOY) <= 15
+    treinta = {m: A.fecha_repartida(m, 30, HOY) for m in fechas}      # popularidad: mismo número de días en los dos repartos
+    assert len(A.caducidades_por_semana(treinta, 30, 30, HOY)[0]) >= 8
 
 
 def test_todos_los_artistas_y_colaboraciones():              # 5.6
@@ -77,9 +81,9 @@ def test_resolver_nombres_y_aplicar(tmp_path, monkeypatch):  # 5.10
 
 def test_popularidad_sin_dato_y_no_preguntado():             # 5.11
     pop, est = {}, {}
-    assert P.estado_de(est, "a") == P.NO_PREGUNTADO and P.toca_preguntar(est, "a", HOY)
+    assert "a" not in est and P.toca_preguntar(est, "a", HOY)
     P.registrar_lote(pop, est, ["a", "b"], [{"release_group_mbid": "a", "total_user_count": 5, "total_listen_count": 9}], HOY)
-    assert pop == {"a": {"oyentes": 5, "escuchas": 9}} and P.estado_de(est, "a") == P.DATO and P.estado_de(est, "b") == P.SIN_DATO
+    assert pop == {"a": {"oyentes": 5, "escuchas": 9}} and (est["a"]["r"], est["b"]["r"]) == (P.DATO, P.SIN_DATO)
     assert not P.toca_preguntar(est, "a", HOY) and not P.toca_preguntar(est, "b", HOY)          # segunda pasada: 0 llamadas
     assert P.toca_preguntar(est, "b", HOY + dt.timedelta(days=400), reparto=0)
 

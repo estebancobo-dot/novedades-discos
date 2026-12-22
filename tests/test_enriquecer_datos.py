@@ -52,7 +52,7 @@ def tadb(url):
 
 
 def test_e2_theaudiodb_guarda_fecha_y_caduca(tmp_path):
-    ex = Extras(Nav(tadb), {"theaudiodb": {"refrescar_dias": 180}}, str(tmp_path / "c.json"))
+    ex = Extras(Nav(tadb), {"theaudiodb": {"refrescar_dias": 180, "url": "https://tadb.example/?s={artista}"}}, str(tmp_path / "c.json"))
     assert ex.tadb_fecha("Banda X") == ""
     assert ex.theaudiodb("Banda X") == ["Rock", "Punk"] and len(ex.nav.urls) == 1
     assert ex.tadb_fecha("Banda X") == dt.date.today().isoformat()
@@ -66,6 +66,26 @@ def test_e2_theaudiodb_guarda_fecha_y_caduca(tmp_path):
 def test_e2_entrada_antigua_en_lista_se_acepta_y_el_tope_no_la_pierde(tmp_path):
     p = tmp_path / "c.json"
     p.write_text(json.dumps({"tadb:banda x": ["Blues"]}))
-    ex = Extras(Nav(tadb), {"theaudiodb": {"max_por_carga": 0}}, str(p))
+    ex = Extras(Nav(tadb), {"theaudiodb": {"max_por_carga": 0, "url": "https://tadb.example/?s={artista}"}}, str(p))
     assert ex.theaudiodb("Banda X") == ["Blues"] and ex.nav.urls == [] and ex.tadb_fecha("Banda X") == "0"
     assert ex.theaudiodb("Otra") == [] and ex.nav.urls == []  # tope 0: no pregunta
+
+
+def test_una_pagina_de_resena_sin_portada_no_se_vuelve_a_pedir():
+    """N9.551: cada carga bajaba unas 350 páginas de reseñas buscando una portada que no estaba."""
+    from scraper.enriquecer import portada_de_resena
+    pedidas = []
+
+    class Nav:
+        def get(self, url):
+            pedidas.append(url)
+            return Resp(200, "<html><body>sin imagen</body></html>")
+
+    d = {"titulo": "Disco", "resenas": [{"fuente": "r", "url": "https://r.example/1"}]}
+    vistas = {}
+    for _ in range(2):
+        assert portada_de_resena(d, Nav(), {"r": "resena"}, vistas, 180) is None
+    assert len(pedidas) == 1
+    vistas = {k: "2020-01-01" for k in vistas}
+    portada_de_resena(d, Nav(), {"r": "resena"}, vistas, 180)
+    assert len(pedidas) == 2

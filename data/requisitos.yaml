@@ -2,6 +2,7 @@
 # Lo lee scraper/validar.py en cada ejecución. comprobaciones:
 #   nombre        → función de scraper/validar.py (sobre los datos, la configuración o el repositorio)
 #   web:NOMBRE    → comprobación de la prueba en navegador (tests/e2e/web.mjs) con ese nombre
+# `general: true`: mira cómo se trabaja, no lo que se pidió; por sí solo no da por cumplida una petición (N9.544)
 #   []            → todavía sin comprobación automática: sale como "sin comprobar", nunca como hecho
 # Origen del texto: la lista del 28-nov-2026 (R1–R40, M1–M11, A–K y P) y los mensajes del usuario (data/peticiones.yaml).
 # Fases de la web . Una fase se publica en main SOLO si todos sus
@@ -221,6 +222,7 @@ requisitos:
   - cobertura_campos
   - resenas_cobertura
   - resenas_por_mes
+  tarea: N9.321
 - id: R27
   texto: Cuadrícula de portadas por semanas, lo más reciente arriba
   origen: lista de requisitos del 28-nov-2026
@@ -839,6 +841,7 @@ requisitos:
   - calidad_artistas
   - aportacion_fuentes_artistas
   - discografia_artistas
+  tarea: N9.538
 - id: K1
   texto: 'Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica solo si cumple todos sus requisitos (lo valora la validación, no el usuario)'
   origen: lista de requisitos del 28-nov-2026
@@ -1115,6 +1118,7 @@ requisitos:
   comprobaciones: []
   sin_comprobacion: 'Proceso humano o de redacción: sin medida honesta en validar (buscar una frase en un texto no demuestra nada).'
 - id: P10
+  general: true
   texto: 'Lo largo (recogidas, reclasificación, releer fuentes) se hace en GitHub y no en la sesión: la Action se lanza a mano también en la rama de trabajo y solo publica desde main'
   origen: data/peticiones.yaml (Q074)
   capa: procesos
@@ -1124,10 +1128,10 @@ requisitos:
   texto: 'Saber en todo momento, sin preguntar a la sesión, qué % está hecho, qué está en marcha, qué falta y cuántos días (docs/estado.md, escrito solo por el proceso y la validación)'
   origen: data/peticiones.yaml (Q075)
   capa: procesos
-  comprobaciones: []
-  sin_comprobacion: 'Proceso humano o de redacción: sin medida honesta en validar (buscar una frase en un texto no demuestra nada). docs/estado.md se escribe solo en cada validación.'
+  comprobaciones:
+  - prueba:tests/test_web_y_fases.py::test_estado_del_proyecto_suma_lo_que_falta
 - id: R48
-  texto: 'Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgénero con ≥ 10 discos y ninguna familia con más del 30 % (propuesta en data/taxonomia_propuesta.yaml; la decide el usuario)'
+  texto: 'Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgénero con ≥ 10 discos y ninguna familia con más del 30 % (la lista la decide el usuario)'
   origen: data/peticiones.yaml (Q072)
   capa: datos
   comprobaciones:
@@ -1138,6 +1142,18 @@ requisitos:
   capa: procesos
   comprobaciones:
   - tamano_ficheros
+- id: D6
+  texto: 'Ninguna etiqueta sola sostiene más del 3 % de los discos sin que se avise, y como mucho el 8 % está sin subgénero'
+  origen: data/tareas.yaml (N9.542)
+  capa: datos
+  comprobaciones:
+  - generos_apoyados
+- id: P43
+  texto: 'Ningún fichero de la web se acerca a su tope de tamaño sin avisar: aviso al 70 % y fallo al 90 %'
+  origen: data/tareas.yaml (N9.436)
+  capa: procesos
+  comprobaciones:
+  - presupuesto_web
 - id: P40
   texto: 'El sitio publicado (site/) no se acerca al límite de 1 GB de GitHub Pages: aviso al 85 %, fallo al 95 %'
   origen: data/tareas.yaml (N9.308)
@@ -1175,6 +1191,7 @@ requisitos:
   comprobaciones:
   - datos_al_dia
 - id: P9
+  general: true
   texto: 'Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo (data/peticiones.yaml)'
   origen: data/peticiones.yaml (Q034, Q044, Q071)
   capa: procesos
@@ -1317,44 +1334,53 @@ requisitos:
   texto: 'La carga de datos y el desarrollo de la web no se pisan: los datos generados van a su propia rama y la web se publica sin esperar a la carga (Q094)'
   origen: data/peticiones.yaml
   capa: proceso
-  comprobaciones: []
-  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
+  comprobaciones:
+  - prueba:tests/test_separacion_codigo_datos.py
 - id: N2
   texto: 'La auditoría de mensajes revisa, petición por petición de la web, que la prueba mide lo pedido (con capturas) (Q093)'
   origen: data/peticiones.yaml
   capa: proceso
-  comprobaciones: []
-  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
+  comprobaciones:
+  - prueba:tests/test_auditoria.py::test_cumplida_solo_si_se_hizo_lo_pedido
 - id: N3
   texto: 'Velocidad medida de los listados y de la navegación entre ellos; portadas que faltan copiadas a la propia web (Q085)'
   origen: data/peticiones.yaml
   capa: web
-  comprobaciones: []
-  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
+  comprobaciones:
+  - rendimiento_movil
+  - portadas_de_casa
 - id: N4
   texto: 'Discografía del artista con tipo, orden y «ocultar singles»; puesto del año en la ficha; puesto en cada lista anual (AllMusic, AOTY, RYM; Q087–Q092)'
   origen: data/peticiones.yaml
   capa: web
-  comprobaciones: []
-  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
+  comprobaciones:
+  - web:X31
+  - web:X32
+  - web:X104
+  - listas_anuales
 - id: N5
   texto: 'Página de géneros con descripción y número de discos; «Under the radar» (RYM, AOTY; Q090–Q092)'
   origen: data/peticiones.yaml
   capa: web
-  comprobaciones: []
-  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
+  comprobaciones:
+  - web:X38
+  - web:X40
 - id: N6
   texto: '«Elige tu servicio» de escucha: el botón principal lleva al servicio preferido (Q085)'
   origen: data/peticiones.yaml
   capa: web
-  comprobaciones: []
-  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
+  comprobaciones:
+  - web:X42
+  - web:X43
 - id: N7
+  general: true
   texto: 'Proceso sano: pruebas estables en GitHub y nada se sube con pruebas rotas; cada mensaje del usuario genera su petición y sus tareas (data/tareas.yaml)'
   origen: data/peticiones.yaml (Q095)
   capa: proceso
-  comprobaciones: []
-  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
+  comprobaciones:
+  - prueba:tests/test_workflow.py
+  - prueba:tests/test_tareas.py
+  - peticiones_registradas
 - id: X31
   texto: 'En la página del artista, la discografía se puede filtrar por tipo (álbumes, EP, directos, recopilatorios) y el número cuadra'
   origen: data/tareas.yaml (N4.2)
@@ -2029,8 +2055,8 @@ requisitos:
   - metricas_por_fuente_guardadas
   - estado_sin_novedades_o_aviso
   - url_del_anio_en_curso
-  - terminos_de_uso_revisados
   - robots_por_fuente
+  tarea: N9.572
 - id: R49
   texto: Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz) ni pares de títulos casi iguales sin unir
   origen: data/tareas.yaml (N9.103-7.3, N0.21)
@@ -2262,3 +2288,33 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X308
+- id: X309
+  texto: La web termina de arrancar aunque su último fichero de código llegue después de los datos
+  origen: data/tareas.yaml (N9.533)
+  capa: web
+  comprobaciones:
+  - web:X309
+- id: X310
+  texto: Se puede elegir tema claro, oscuro o el del móvil; se recuerda, no hay destello al recargar y la barra del navegador lleva el mismo color
+  origen: data/tareas.yaml (N9.473)
+  capa: web
+  comprobaciones:
+  - web:X310
+- id: X311
+  texto: Las notas en porcentaje, letra o dobles salen como número en la ficha del disco
+  origen: data/tareas.yaml (N9.125)
+  capa: web
+  comprobaciones:
+  - web:X311
+- id: X312
+  texto: El buscador sugiere artistas, discos, canciones y sellos, lo más conocido primero, y encuentra con erratas sin bajar los años enteros (lista fija de búsquedas)
+  origen: data/tareas.yaml (N9.491)
+  capa: web
+  comprobaciones:
+  - web:X312
+- id: X313
+  texto: Hay un índice de sellos con buscador y orden, cada sello sale una vez y al abrirlo se piden solo sus discos (menos de 100 KB)
+  origen: data/tareas.yaml (N9.490)
+  capa: web
+  comprobaciones:
+  - web:X313

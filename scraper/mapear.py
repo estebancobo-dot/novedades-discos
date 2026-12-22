@@ -1,6 +1,6 @@
 """Mapeo automático de etiquetas:  python -m scraper.mapear [--max=N]
 
-Sin ninguna API de pago (N9.103-4.12; el LLM del plan Pro entra por scraper.etiquetas_llm en la Action).
+Sin ninguna API de pago (N9.103-4.12; el LLM del plan Pro entra por scraper.etiquetas_llm en una sesión).
 Para cada etiqueta que siga "pendiente" en data/mapeo_etiquetas.csv, tras las reglas de palabras:
   1. busca en Wikidata un elemento que sea un género musical con ese nombre;
   2. sube por "subclase de" (P279) hasta 3 niveles;
@@ -18,10 +18,11 @@ import json
 import sys
 import urllib.parse
 
+from .ficheros import escribir
 from .clasificar import Taxonomia, cargar_mapeo, guardar_mapeo, tiene_palabra_de_genero      # noqa: F401 (reexportada: la regla vive en clasificar)
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador
-from .punto_control import volcar_unidades
+from .punto_control import registrar, volcar_unidades
 from .util import normalizar
 
 API = "https://www.wikidata.org/w/api.php?format=json&"
@@ -289,7 +290,7 @@ def escribir_propuestas(mapeo: dict, destino: str, minimo: int = 1) -> int:
     lista = propuestas_subgenero(mapeo, minimo)
     cab = ("# Generado por `python -m scraper.mapear --propuestas` (N9.103-4.8). NUNCA crea subgéneros: son candidatos con el nº de discos\n"
            "# que los tienen; la taxonomía (data/taxonomia.yaml) solo la cambia una decisión explícita.\n")
-    with open(destino, "w", encoding="utf-8") as fh:
+    with escribir(destino) as fh:
         fh.write(cab + yaml.safe_dump({"total": len(lista), "propuestas": lista}, allow_unicode=True, sort_keys=False, width=140))
     return len(lista)
 
@@ -357,6 +358,7 @@ def main(args: list[str] | None = None) -> int:
     pend = [k for k in pend if mapeo[k]["subgenero"] == "pendiente"]
     # 1) Wikidata para lo que quede
     wd = Wikidata(Navegador(config, RAIZ))
+    registrar(lambda: guardar_mapeo(p, mapeo))      # N9.536: si la paran a mitad, no se pierden las últimas 50
     hechas = sin_respuesta = con_sub = seguidas = 0
     a_resolver = pend[:maximo]
     for i_, k in enumerate(a_resolver, 1):

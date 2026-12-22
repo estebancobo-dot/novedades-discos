@@ -24,17 +24,16 @@ let n = 0, fallos = [];
 const cierra = (a, b) => (typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) < 1e-9 : a === b);
 function caso(grupo, entrada, obtenido, v) {
   n++;
-  const ok = 'js_difiere' in v ? cierra(obtenido, v.js_difiere) && !cierra(obtenido, v.esperado) : cierra(obtenido, v.esperado);
-  if (mostrar && obtenido !== v.esperado && !cierra(obtenido, v.esperado)) console.log(`${grupo}: ${JSON.stringify(entrada)}  python=${JSON.stringify(v.esperado)}  js=${JSON.stringify(obtenido)}${'js_difiere' in v ? '  (documentada)' : ''}`);
-  if (!ok) fallos.push(`${grupo}: ${JSON.stringify(entrada)} esperado ${JSON.stringify('js_difiere' in v ? v.js_difiere : v.esperado)} (python ${JSON.stringify(v.esperado)}), JS da ${JSON.stringify(obtenido)}`);
+  const ok = cierra(obtenido, v.esperado);
+  if (mostrar && obtenido !== v.esperado && !cierra(obtenido, v.esperado)) console.log(`${grupo}: ${JSON.stringify(entrada)}  python=${JSON.stringify(v.esperado)}  js=${JSON.stringify(obtenido)}`);
+  if (!ok) fallos.push(`${grupo}: ${JSON.stringify(entrada)} esperado ${JSON.stringify(v.esperado)}, JS da ${JSON.stringify(obtenido)}`);
 }
 for (const v of V.clave_archivo) caso('clave_archivo', v.entrada, js('claveArtista', v.entrada), v);
 for (const v of V.clave_respaldo) caso('clave_respaldo', v.entrada, js('claveRespaldo', v.entrada), v);
 for (const v of V.clave_etiqueta) caso('clave_etiqueta', v.entrada, js('claveEtiqueta', v.entrada), v);
 for (const v of V.norma) caso('norma', v.entrada, js('norm', v.entrada), v);
 for (const v of V.semana_lunes) caso('semana_lunes', v.entrada, js('lunes', v.entrada), v);
-for (const v of V.redondeo_nota) caso('redondeo_nota', v.entrada, Number(js('nota1', v.entrada)), v);
-for (const v of V.nota_texto) caso('nota_texto', v.entrada, js('notaDe', { nota: v.entrada }), v);
+for (const v of V.nota_en_pantalla) caso('nota_en_pantalla', v.entrada, Number(js('nota1', v.entrada)), v);
 for (const v of V.ponderada) {
   // principal.py escribe d.nota = media redondeada a 1 decimal; el JS pondera ESA nota, no las notas sueltas
   const d = { nota: v.nota_redondeada, n_notas: v.n };

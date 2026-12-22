@@ -2,7 +2,7 @@
 // N9.94 (F8): el «cascarón» (página, código, estilos, textos, iconos) se sirve al instante de lo guardado y se actualiza detrás (stale-while-revalidate):
 // pasados los 10 min de caché de GitHub Pages la recarga ya no espera una ida y vuelta por archivo. index.html lleva js/<tema>.js?v=<hash> y styles.css?v=<hash>
 // (scraper/web.py), así que una página guardada pide siempre los archivos con los que se publicó: nunca se mezclan versiones.
-const VERSION = "v19";
+const VERSION = "v20";
 // N9.106-C6 y N9.503: portadas propias (img/… y las AVIF de portadas-<año>, en el mismo dominio) «caché primero» en su propia caché, con tope de 1.200 (se descartan las más antiguas); sobreviven a las versiones del cascarón.
 const PORTADAS = "portadas-v1", TOPE_PORTADAS = 1200;
 let GUARDADAS = 0;

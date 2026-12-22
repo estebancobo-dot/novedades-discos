@@ -12,10 +12,10 @@
 fases:
   recoger:          {lee: [],                                  escribe: [tabla:candidato]}
   enriquecer:       {lee: [tabla:candidato],                   escribe: [tabla:candidato]}
-  criticas:         {lee: [tabla:candidato],                   escribe: [tabla:candidato]}
+  criticas:         {lee: [tabla:candidato],                   escribe: [tabla:candidato, fichero:cache_criticas_wikipedia, fichero:referencia_wikipedia]}
   busqueda_inversa: {lee: [tabla:candidato],                   escribe: [tabla:candidato]}
   clasificar:       {lee: [tabla:candidato],                   escribe: [tabla:disco]}
-  mapear:           {lee: [tabla:disco],                       escribe: [tabla:disco]}
+  mapear:           {lee: [tabla:disco],                       escribe: [tabla:disco, fichero:mapeo_etiquetas]}
   clasificar_2:     {lee: [tabla:disco],                       escribe: [tabla:disco]}
   artistas:         {lee: [tabla:disco],                       escribe: [cache:artistas,
                                                                         fichero:cache_artistas, fichero:fama_artistas, fichero:parecidos_artistas,
@@ -23,7 +23,8 @@ fases:
                                                                         fichero:cache_bio_artistas, fichero:metricas_artistas, fichero:estado_artistas,
                                                                         fichero:artistas, fichero:indice_artistas, fichero:artistas_discos]}
   informe:          {lee: [tabla:disco],                       escribe: []}
-  portadas:         {lee: [tabla:disco],                       escribe: []}
+  portadas:         {lee: [tabla:disco],                       escribe: [fichero:portadas_copiadas, fichero:portadas_ext_sin,
+                                                                        fichero:portadas_propias_sin, fichero:portadas_anio]}      # N9.536
   web:              {lee: [tabla:disco, cache:artistas],       escribe: []}
   referencias:      {lee: [tabla:disco],                       escribe: []}
   validar:          {lee: [tabla:disco],                       escribe: []}
@@ -34,47 +35,13 @@ fases:
 # (2) subir `version` y (3) apuntar en `versiones` la huella nueva (la prueba de tests/test_almacen.py la imprime al fallar).
 # Las versiones anteriores se conservan: así el historial de cambios del formato queda a la vista.
 claves:
-  version: 2          # 2 = N9.311: Item.mbid
+  version: 3          # 2 = N9.311: Item.mbid; 3 = Item.nombres (etiquetas de WordPress)
   item: [fuente, artista, titulo, fecha, fecha_tipo, sello, genero, tipo, nota, url, portada, extra, anio, pistas, puesto, mencion,
-         resenas_extra, fecha_publicacion, etiquetas, frase, mbid]
+         resenas_extra, fecha_publicacion, etiquetas, nombres, frase, mbid]
   candidato: [id, artista, titulo, fecha, fecha_exacta, fecha_origen, estado, sello, familias, subgeneros, etiquetas_originales,
               descripciones, etiquetas_musicbrainz_bandcamp, portada, pistas, tipo, tipo_verificado, idioma, creditos, fuentes, resenas,
               enlaces, enlace_artista_bandcamp, en_bandcamp, mbid, mbid_artistas, requiere_subgenero, primera_mencion, detectado]
-  versiones: {1: 8d80a2333ae3d021, 2: 4f50272d7f3486d1}
-
-# N9.106-B11: contrato de datos con el vocabulario de ODCS (Open Data Contract Standard: apiVersion, kind, schema/properties, quality,
-# slaProperties) SIN dependencia nueva: scraper/almacen.py `validar_contrato_odcs()` comprueba la forma y `verificar_esquema()` que las
-# columnas reales coinciden. Las columnas obligatorias de las tres tablas son las de la migración 3 (N9.106-B1).
-odcs:
-  apiVersion: v3.0.0
-  kind: DataContract
-  id: novedades-almacen
-  name: Almacén de novedades discográficas
-  version: 1.0.0
-  status: active
-  description: Tablas de registros del almacén SQLite; el resto de campos va en `json`.
-  schema:
-    - name: disco
-      properties: &columnas
-        - {name: pos,     logicalType: integer, physicalType: INTEGER, required: true, unique: true}
-        - {name: clave,   logicalType: string,  physicalType: TEXT, required: true}
-        - {name: mes,     logicalType: string,  physicalType: TEXT, required: true}
-        - {name: artista, logicalType: string,  physicalType: TEXT, required: true}
-        - {name: titulo,  logicalType: string,  physicalType: TEXT, required: true}
-        - {name: fecha,   logicalType: string,  physicalType: TEXT, required: true, pattern: '^(\d{4}(-\d{2}(-\d{2})?)?)?$'}
-        - {name: estado,  logicalType: string,  physicalType: TEXT, required: true, enum: [publicado, proximamente, descartado, desconocido]}
-        - {name: familia, logicalType: string,  physicalType: TEXT, required: true}
-        - {name: json,    logicalType: object,  physicalType: TEXT, required: true}
-    - name: candidato
-      properties: *columnas
-    - name: descartado
-      properties: *columnas
-  quality:
-    - {type: library, rule: rowCount, mustBeGreaterThan: 0, description: la tabla `disco` no queda vacía tras `clasificar`}
-    - {type: library, rule: duplicateCount, mustBe: 0, description: sin discos con la misma clave (id)}
-  slaProperties:
-    - {property: frequency, value: 1, unit: w, description: carga completa semanal}
-    - {property: latency, value: 36, unit: h, description: tiempo máximo sin una carga correcta (N9.106-B7)}
+  versiones: {1: 8d80a2333ae3d021, 2: 4f50272d7f3486d1, 3: c4039ba801ae4562}
 
 # N9.106-B4: regresión de datos. `validar` compara la ejecución con la anterior (almacen.comprobar_regresion) y falla si una cifra baja
 # más de `caida_maxima_pct` %. Cada excepción lleva `tipo`, `clave` y `motivo` (sin motivo no vale).
@@ -82,11 +49,3 @@ metricas:
   caida_maxima_pct: 10
   minimo_previo: 20
   excepciones: []
-
-# N9.106-B10: alarmas de límites (almacen.alarmas_limites). `aviso_pct`: se avisa al llegar a ese % del tope.
-limites:
-  aviso_pct: 70
-  topes:
-    almacen_bytes: 2147483648       # una Release admite ficheros de menos de 2 GiB
-    pages_bytes: 1073741824         # sitio de Pages <= 1 GB (la medida la aporta quien llame)
-    peticiones_api_hora: 1000       # GITHUB_TOKEN: 1.000 peticiones/hora por repositorio

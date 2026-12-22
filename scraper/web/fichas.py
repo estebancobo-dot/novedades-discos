@@ -6,6 +6,7 @@ import json
 import heapq
 import os
 from xml.sax.saxutils import escape
+from ..ficheros import escribir
 from . import comun
 from .artistas import _CLAVES_ARTISTAS
 from .comun import _absoluta, _carpeta_nueva, _norm_artista, clave_archivo
@@ -20,7 +21,6 @@ def _fichas_por_disco(base: str, salida: list[dict], indice: list[dict], fichas:
     htmlRelacionados() de site/app.js. N9.327: con `solo_ids` solo se escriben esos discos (los demás se calculan igual, por si son parecidos de otros); None = todos."""
     carpeta = _carpeta_nueva(base, "data/d")
     reg = {x["id"]: x for x in indice}
-    det = {i: v for mes in fichas.values() for i, v in mes.items()}
     claves = [_norm_artista(d["artista"]) for d in salida]
     dias = [dt.date.fromisoformat(d["fecha"]).toordinal() for d in salida]
     por_sub: dict[str, list[int]] = {}
@@ -39,12 +39,12 @@ def _fichas_por_disco(base: str, salida: list[dict], indice: list[dict], fichas:
         cands = ((-n, abs(dias[j] - dias[i]), j) for j, n in cuenta.items() if claves[j] != claves[i])
         par = [salida[j]["id"] for _, _, j in heapq.nsmallest(n_parecidos, cands)]
         mismos = sorted((j for j in por_artista[claves[i]] if j != i), key=lambda j: (salida[j]["fecha"], j), reverse=True)[:n_mismo]
-        x = {"r": reg[d["id"]], "f": det.get(d["id"]) or {}}
+        x = {"r": reg[d["id"]], "f": fichas.get(d["id"]) or {}}
         if par:
             x["p"] = [reg[k] for k in par]
         if mismos:
             x["m"] = [reg[salida[j]["id"]] for j in mismos]
-        with open(os.path.join(carpeta, f'{d["id"]}.json'), "w", encoding="utf-8") as f:
+        with escribir(os.path.join(carpeta, f'{d["id"]}.json')) as f:
             json.dump(x, f, ensure_ascii=False, separators=(",", ":"))
     return len(salida) if solo_ids is None else sum(1 for d in salida if d["id"] in solo_ids)
 
@@ -66,11 +66,11 @@ def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
         frase = next(iter(d.get("dicen") or []), "")
         cuerpo = (f'<p>{escape(d["artista"])} · {escape(desc)}</p>' + (f'<p>{escape(frase)}</p>' if frase else "")
                   + (f'<p><a href="../a/{k_art}.html">{escape(d["artista"])}</a></p>' if k_art else ""))
-        meta = [f'<meta property="og:type" content="music.album">',
+        meta = ['<meta property="og:type" content="music.album">',
                 f'<meta property="og:title" content="{escape(nombre, {chr(34): "&quot;"})}">',
                 f'<meta property="og:description" content="{escape(desc, {chr(34): "&quot;"})}">',
                 f'<meta name="description" content="{escape(nombre + " · " + desc, {chr(34): "&quot;"})}">',
-                f'<meta property="og:site_name" content="Cara A">']
+                '<meta property="og:site_name" content="Cara A">']
         if img:
             meta += [f'<meta property="og:image" content="{escape(img, {chr(34): "&quot;"})}">',
                      '<meta name="twitter:card" content="summary_large_image">']
@@ -83,7 +83,7 @@ def _paginas_disco(base: str, discos: list[dict], idioma: str) -> int:
                   f'<script>location.replace("../" + location.search + "#disco={d["id"]}")</script>'
                   f'</head><body><h1>{escape(d["titulo"])}</h1>{cuerpo}'
                   f'<p><a href="{destino}">{escape(nombre)} · Cara A</a></p></body></html>')
-        with open(os.path.join(carpeta, f"{d['id']}.html"), "w", encoding="utf-8") as f:
+        with escribir(os.path.join(carpeta, f"{d['id']}.html")) as f:
             f.write(html_d)
     escribir_sitemap(base, _CLAVES_ARTISTAS, [d["id"] for d in discos])
     return len(discos)

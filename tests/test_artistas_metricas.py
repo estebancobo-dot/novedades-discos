@@ -30,7 +30,7 @@ def test_cada_trabajo_solo_cuenta_sus_webs():
 
 
 def test_un_fallo_dentro_del_bloque_tambien_se_mide():
-    nav, m = _Nav(), Medidor(_Nav())
+    m = Medidor(_Nav())
     try:
         with m.trabajo("x", ["a.org"]):
             raise RuntimeError("boom")

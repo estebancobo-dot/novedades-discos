@@ -15,7 +15,6 @@ import shutil
 import signal
 import subprocess
 import sys
-import textwrap
 import time
 
 import pytest
@@ -80,7 +79,6 @@ def _clonar(remoto, trabajo):
         _git(trabajo, "init", "-q", "-b", "main")
         _git(trabajo, "remote", "add", "origin", str(remoto))
         os.makedirs(trabajo / "data")
-        shutil.copy(os.path.join(RAIZ, "data/plan_cierre.yaml"), trabajo / "data/plan_cierre.yaml")
         with open(os.path.join(RAIZ, "data/config.yaml"), encoding="utf-8") as f:
             cfg = yaml.safe_load(f)
         claves = {}
@@ -91,6 +89,7 @@ def _clonar(remoto, trabajo):
         (trabajo / "data/config.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False))
         contratos = {"fases": {n: {"lee": [], "escribe": [f"fichero:cache_{n}", f"fichero:salida_{n}"]} for n in FASES}}
         (trabajo / "data/contratos.yaml").write_text(yaml.safe_dump(contratos))
+        shutil.copy(os.path.join(RAIZ, "data/fases.yaml"), trabajo / "data/fases.yaml")
         (trabajo / ".gitignore").write_text("*.pyc\n__pycache__/\n")
         (trabajo / "toyfase.py").write_text(FASE_JUGUETE % {"n": UNIDADES})
         (trabajo / "ejecutor.py").write_text(EJECUTOR % {"fases": FASES})

@@ -1,0 +1,13 @@
+# N9.422: etiquetas que la resolución automática (Wikidata o por palabras) lleva a un género equivocado. Mandan sobre data/mapeo_etiquetas.csv, que lo escribe la máquina.
+# `ninguno`: no es de nuestros géneros. Un disco que solo se sostenía por estas etiquetas deja de publicarse en la siguiente publicación (scraper/consolidar.py: publicables).
+# Revisadas el 22-dic-2026 mirando los discos que traían (Mendelssohn como post-rock, 249 «muros de ruido» de un mismo artista como rock experimental, house como garage rock).
+correcciones:
+  # muros de ruido, ruido y electrónica abstracta: no son rock
+  ninguno: [harsh noise wall, harsh noise, ambient noise wall, static noise wall, flashcore, drone ambient, drone music, electro acoustic music, sonic art, live electronics,
+    # música clásica
+    symphonic poem, symphonic music,
+    # «hardcore» del tecno (gabber), no del punk
+    lolicore, speedcore, mashcore, frenchcore, terrorcore, doomcore, gloomcore, industrial hardcore, uk hardcore, raggacore, bouncy techno, rave techno, j core, gabberpop, artcore,
+    # baile
+    speed garage, space disco, electro disco, neo disco, disco pop, progressive breaks, noise rap]
+  metalcore: [mathcore]          # no es grindcore

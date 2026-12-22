@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 
+import pytest
 import yaml
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -19,7 +20,7 @@ def test_cada_campo_del_contrato_tiene_fuente_y_licencia():
 def test_campos_de_discos_json_si_existe():
     p = RAIZ / "data/discos.json"
     if not p.exists():  # está en la rama `datos`, no en main
-        return
+        pytest.skip("sin discos.json (vive en la rama datos)")
     datos = json.loads(p.read_text(encoding="utf-8"))
     discos = datos if isinstance(datos, list) else datos.get("discos", [])
     vistos = {k for d in discos for k in d}

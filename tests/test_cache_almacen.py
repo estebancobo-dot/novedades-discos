@@ -9,7 +9,6 @@ import subprocess
 import sys
 import textwrap
 import threading
-import time
 from concurrent.futures import ThreadPoolExecutor
 
 import pytest
@@ -236,7 +235,7 @@ class _NavMB:
         self.llamadas = []
         self.respuestas = respuestas or {}
 
-    def get(self, url, usar_cache=True, acepta=None):
+    def get(self, url, usar_cache=True, acepta=None, guardar=True):
         from scraper.http import Respuesta
         self.llamadas.append(url)
         cuerpo = {"release-groups": []}
@@ -313,7 +312,23 @@ def test_no_encontrado_frente_al_volcado_no_caduca_hasta_el_volcado_siguiente(tm
 
 
 def test_el_indice_del_volcado_lleva_version(tmp_path):
-    from scraper.volcado_mb import Indice
+    from scraper.volcado_mb import Indice, escribir_reducido
     p = str(tmp_path / "i.json.gz")
-    Indice().guardar(p)
+    escribir_reducido(iter([]), p)
     assert Indice.cargar(p).version and Indice().version is None
+
+
+def test_punto_de_control_con_el_almacen_ocupado_lo_dice(tmp_path, monkeypatch):
+    """N9.452: SQLite no da error si otro está leyendo: lo dice en la respuesta. Antes se daba por hecha una copia sin lo último."""
+    db = str(tmp_path / "ocupado.db")
+    a = almacen.compartido(db, autocheckpoint=False)
+    a.cache_poner("musicbrainz", "k0", {"i": 0})
+    otro = sqlite3.connect(db, isolation_level=None)
+    otro.execute("BEGIN")
+    otro.execute("SELECT COUNT(*) FROM cache").fetchone()                # una lectura abierta: el WAL no se puede vaciar
+    a.cache_poner("musicbrainz", "k1", {"i": 1})
+    real = sqlite3.connect
+    monkeypatch.setattr(almacen.sqlite3, "connect", lambda *x, **k: real(*x, **{**k, "timeout": 0.1}))
+    assert almacen.checkpoint_fichero(db) is False
+    otro.close()
+    assert almacen.checkpoint_fichero(db) is True

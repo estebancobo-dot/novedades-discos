@@ -25,6 +25,34 @@ def test_erratas_y_espacios_mismo_artista_y_fechas_cercanas():
     assert n == 2 and len(r) == 2
 
 
+def test_un_titular_leido_como_artista_se_une_al_disco_de_verdad():
+    """Visto en la web el 22-dic: 56 discos salían dos veces, una con el titular como nombre de artista."""
+    buenos = [disco("a", "Luke Combs", "The Way I Am", "2026-03-20", mbid="m1"), disco("b", "Garrett Boys", "It Runs Deep", "2026-02-27", mbid="m2"),
+              disco("c", "Ernest", "Deep Blue", "2026-03-27", mbid="m3")]
+    malos = [disco("x", "Luke Combs Is Giving Fans A Early", "The Way I Am", "2026-03-02"),
+             disco("y", "A Remarkable Debut from the Garrett Boys", "It Runs Deep", "2026-02-23"), disco("z", "Clay Street Unit’s Eclectic Sound", "Sin", "2026-02-15")]
+    r, n = unir_duplicados(malos + buenos)
+    assert n == 2 and sorted(d["artista"] for d in r) == ["Clay Street Unit’s Eclectic Sound", "Ernest", "Garrett Boys", "Luke Combs"]
+    assert all(len(d["fuentes"]) == 2 for d in r if d["artista"] in ("Luke Combs", "Garrett Boys"))
+
+
+def test_no_se_une_por_contener_otro_nombre_a_medias_ni_con_dudas():
+    bueno = disco("a", "Ernest", "Deep Blue", mbid="m1")
+    for otro in (disco("b", "Ernestine Jones", "Deep Blue"), disco("b", "Ernest Officially", "Deep Red"), disco("b", "Ernest Officially", "Deep Blue", "2025-01-10"),
+                 disco("b", "Ernest Tubb", "Deep Blue", mbid="m2")):
+        assert unir_duplicados([bueno, otro])[1] == 0, otro["artista"]
+    dos = [disco("a", "Ernest", "Deep Blue", mbid="m1"), disco("c", "Tubb", "Deep Blue", mbid="m2"), disco("b", "Ernest Meets Tubb", "Deep Blue")]
+    assert unir_duplicados(dos)[1] == 0
+
+
+def test_los_artistas_especiales_de_musicbrainz_no_son_artistas():
+    from scraper.config import cargar_config
+    from scraper.consolidar import quitar_artistas_especiales
+    unknown, varios = "125ec42a-7229-4250-afc5-e057484327fe", "89ad4ac3-39f7-470e-963a-56509c546377"
+    r = quitar_artistas_especiales([{"mbid_artistas": [unknown]}, {"mbid_artistas": [varios, "oram"]}, {"mbid_artistas": ["x"]}, {}], cargar_config())
+    assert [d.get("mbid_artistas") for d in r] == [[], ["oram"], ["x"], None]
+
+
 def test_mismo_dia_titulo_contenido_o_muy_parecido():
     r, n = unir_duplicados([disco("a", "Pug Johnson", "A Beaumont Bar", "2026-10-23"), disco("b", "Pug Johnson", "From a Beaumont Bar", "2026-10-23"),
                             disco("c", "Kaz Murphy", "Songs of Rebellion & Redemption", "2026-09-17"),
@@ -149,5 +177,59 @@ def test_listas_y_avisos_no_son_discos_sin_esperar_a_una_carga():
     d = lambda xs: [{"artista": a, "titulo": t} for a, t in xs]
     si, no = publicables(d(fuera + dentro), cargar_config())
     assert no == d(fuera) and si == d(dentro)
-    a, b = {"id": "x", "artista": "A", "titulo": "T", "resenas": []}, {"id": "x", "artista": "A", "titulo": "T", "resenas": [1]}
+    a, b = {"id": "x", "artista": "A", "titulo": "T", "resenas": []}, {"id": "x", "artista": "A", "titulo": "T", "resenas": [{"fuente": "x"}]}
     assert publicables([a, b], cargar_config()) == ([b], [a])
+
+
+def test_una_grabacion_antigua_de_radio_no_es_una_novedad():
+    """N9.540: se descartan al publicar, sin esperar a una carga; un directo o un disco que habla de la radio se quedan."""
+    from scraper.config import cargar_config
+    from scraper.consolidar import publicables
+    fuera = ["Paradise Theater, Boston, July 16th, 1978 (Remastered, Live On Broadcasting)", "Live, Cold & Ugly – Live Broadcast Recording 1993",
+             "Python Boot (Buffalo '74 WNEW broadcast)", "Live in Germany (Official Radio Broadcast, 2004)"]
+    dentro = ["Broadcast to the Surf Ballroom", "BBC Radio 6 Music Sessions", "Live at Third Man Records", "PublicBroadcast", "Radio!! Radio!!", "1989"]
+    si, no = publicables([{"artista": "X", "titulo": t} for t in fuera + dentro], cargar_config())
+    assert [d["titulo"] for d in no] == fuera and [d["titulo"] for d in si] == dentro
+
+
+def test_lo_que_solo_dice_una_fuente_que_se_equivoca_espera_confirmacion():
+    """N9.571: el calendario de Ultimate Classic Rock trae reediciones y Whiskey Riff, titulares leídos como artista: no se publican hasta que alguien más lo diga."""
+    import datetime as dt
+    from scraper.consolidar import sin_confirmar
+    hoy, esperas = dt.date(2026, 12, 22), {"ucr_lanzamientos": 14, "whiskeyriff": "siempre"}
+    d = lambda *fuentes, fecha="2026-04-17", **x: {"fuentes": [{"id": f} for f in fuentes], "fecha": fecha, **x}
+    assert sin_confirmar(d("ucr_lanzamientos"), esperas, hoy) and sin_confirmar(d("whiskeyriff", fecha="2027-02-01"), esperas, hoy)
+    assert not sin_confirmar(d("ucr_lanzamientos", fecha="2026-12-18"), esperas, hoy)            # recién salido: se le da tiempo
+    assert not sin_confirmar(d("ucr_lanzamientos", fecha="2027-03-05"), esperas, hoy)            # anunciado para 2027: sale en Próximos
+    assert not sin_confirmar(d("ucr_lanzamientos", "loudwire"), esperas, hoy)
+    assert not sin_confirmar(d("ucr_lanzamientos", mbid="x"), esperas, hoy) and not sin_confirmar(d("whiskeyriff", resenas=[{}]), esperas, hoy)
+    assert not sin_confirmar(d("loudwire"), esperas, hoy) and not sin_confirmar(d(), esperas, hoy)
+
+
+def test_un_disco_que_solo_se_sostiene_por_etiquetas_corregidas_no_se_publica(tmp_path):
+    """N9.422: Mendelssohn salía como post-rock por «symphonic music» y Rumonoise, con 249 «muros de ruido», como rock experimental."""
+    from scraper.clasificar import cargar_mapeo, correcciones_etiquetas, guardar_mapeo
+    from scraper.consolidar import solo_por_etiquetas_corregidas
+    corr = correcciones_etiquetas()
+    ev = lambda *es: {"evidencia": [{"etiqueta": e, "usada": True, "subgenero": "x"} for e in es]}
+    assert solo_por_etiquetas_corregidas(ev("Symphonic Music"), corr) and solo_por_etiquetas_corregidas(ev("harsh noise wall", "Harsh Noise"), corr)
+    assert not solo_por_etiquetas_corregidas(ev("harsh noise", "noise rock"), corr) and not solo_por_etiquetas_corregidas(ev("mathcore"), corr) and not solo_por_etiquetas_corregidas({}, corr)
+    p = str(tmp_path / "m.csv")
+    guardar_mapeo(p, {e: {"etiqueta": e, "subgenero": s, "origen": "wikidata"} for e, s in (("mathcore", "grindcore"), ("speed garage", "garage-rock"), ("shoegaze", "shoegaze"))})
+    assert {k: r["subgenero"] for k, r in cargar_mapeo(p).items()} == {"mathcore": "metalcore", "speed garage": "ninguno", "shoegaze": "shoegaze"}
+
+
+def test_correcciones_apuntan_a_subgeneros_que_existen():
+    from scraper.clasificar import correcciones_etiquetas
+    from scraper.clasificar import Taxonomia
+    from scraper.config import cargar_yaml
+    assert set(correcciones_etiquetas().values()) - {"ninguno"} <= {s for v in Taxonomia(cargar_yaml("data/taxonomia.yaml")).alias.values() for s in v}
+
+
+def test_titulo_entero_en_otro_alfabeto_no_se_publica():
+    """N9.107: antes se miraban artista y título juntos y un artista con nombre latino salvaba un título en japonés. Las letras de adorno sí son latinas."""
+    from scraper.config import cargar_config
+    from scraper.consolidar import publicables
+    fuera, dentro = ["ショートバースト送信", "Память", "2025年の桜の開花予想 ❀"], ["𝒞𝑅𝒯 𝒮𝓌𝑜𝓇𝒹 & 𝒮𝑜𝓇𝒸𝑒𝓇𝓎", "★", "Björk Orkestral", "夢 (Dream State)", "1984", "Ａｆｔｅｒ"]
+    si, no = publicables([{"artista": "Nova Dive", "titulo": t} for t in fuera + dentro], cargar_config())
+    assert [d["titulo"] for d in no] == fuera and [d["titulo"] for d in si] == dentro

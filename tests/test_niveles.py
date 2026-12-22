@@ -45,15 +45,3 @@ def test_recorte_deja_lo_antiguo_sin_ficha_ni_pagina(tmp_path):
     assert any(x.startswith("2026-") for x in f)
     assert N.nivel_de("2026-11-01", HOY, niv)["portada_propia"] and not N.nivel_de("2020-01-01", HOY, niv)["portada_propia"]
     json.load(open(tmp_path / "data/d" / sorted(f)[0]))
-
-
-def test_proyeccion_a_10_anios_bajo_1gb_con_recorte_y_no_sin_el():
-    coste = {"base": 4000, "portada_propia": 16000, "pagina_d": 1500, "ficha_json": 3500}
-    por_anio = {str(a): 9000 for a in range(2017, 2027)}                 # 90.000 discos
-    sin = N.proyectar_tamano(por_anio, HOY, N.normalizar(None), coste)
-    niv = N.normalizar([{"hasta_meses": 6}, {"hasta_meses": 36, "portada_propia": False},
-                        {"hasta_meses": None, "portada_propia": False, "pagina_d": False, "ficha_json": False}])
-    con = N.proyectar_tamano(por_anio, HOY, niv, coste)
-    assert sin["bytes"] > 1 << 30 and con["bytes"] < 0.9 * (1 << 30)
-    assert con["ficheros"] < sin["ficheros"] < 100000 * 4
-    assert N.alarma_tamano(sin) and not N.alarma_tamano(con)

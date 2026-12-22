@@ -7,7 +7,7 @@ def test_todas_las_peticiones_tienen_evidencia():
     assert len(filas) == len(pet["peticiones"])
     # 13-dic (N9.103-7.3): estas peticiones antes «pasaban» con una comprobación vacía; ahora se dice la verdad (siguen sin prueba
     # real; se cierran con N9.103-7.11 y las tareas de cada una). La lista solo puede encogerse: una petición nueva sin prueba falla.
-    conocidas = {"Q015", "Q027", "Q068", "Q070", "Q073", "Q075", "Q076", "Q079"}
+    conocidas = {"Q015", "Q016", "Q027", "Q068", "Q070", "Q073"}      # Q016 (un commit por fase) solo salía «pendiente» por el plan borrado en N9.493
     sin = [f["id"] for f in filas if f["nivel"] == "sin_prueba" and f["id"] not in conocidas]
     assert not sin, f"peticiones sin ninguna prueba que las compruebe: {sin}"
 
@@ -22,7 +22,7 @@ def test_peticion_de_web_no_se_da_por_buena_solo_con_datos():
     for f in filas:
         for rid in f["requisitos"]:
             r = reqs[rid]
-            if r["capa"] == "web" and r.get("comprobaciones") and not any(c.startswith("web:") for c in r.get("comprobaciones", [])) and rid not in ("R39", "F5"):
+            if r["capa"] == "web" and r.get("comprobaciones") and not any(c.startswith("web:") for c in r.get("comprobaciones", [])) and rid not in ("R39", "F5", "N3"):
                 flojas.append((f["id"], rid))
     assert not flojas, f"requisitos de web comprobados solo con datos: {flojas}"
 
@@ -66,9 +66,22 @@ def test_niveles_de_evidencia_de_un_requisito():
     assert ev({"id": "T", "comprobaciones": []}, val, {})[0] == "sin_prueba"
 
 
-def test_requisito_sin_comprobaciones_de_un_paso_del_plan_esta_pendiente(monkeypatch):
-    monkeypatch.setattr(auditoria, "pendientes_del_plan", lambda: {"T"})
-    assert auditoria.evidencia_requisito({"id": "T", "comprobaciones": []}, {"comprobaciones": {}}, {})[0] == "pendiente"
+def test_requisito_sin_comprobaciones_con_su_tarea_esta_pendiente():
+    ev = auditoria.evidencia_requisito
+    assert ev({"id": "T", "comprobaciones": [], "tarea": "N9.1"}, {"comprobaciones": {}}, {}) == ("pendiente", ["lo hace la tarea N9.1"])
+    assert ev({"id": "T", "comprobaciones": ["prueba:tests/test_auditoria.py::test_sin_validacion_ni_validacion_web"]}, {"comprobaciones": {}}, {})[0] == "datos"
+    assert ev({"id": "T", "comprobaciones": ["prueba:tests/test_auditoria.py::test_que_no_existe"]}, {"comprobaciones": {}}, {})[0] == "fallo"
+
+
+def test_lo_que_lleva_dos_validaciones_en_rojo_tiene_que_tener_tarea():
+    """N9.489: Frontiers llevaba 690 días sin dar discos y salía en rojo en cada validación, pero lo que ya estaba en rojo no se reclamaba."""
+    from scraper import tareas, validar
+    r = {"A": {"estado": "fallo"}, "B": {"estado": "fallo", "tarea": "N9.1"}, "C": {"estado": "ok"}, "D": {"estado": "fallo"}}
+    validar.apuntar_rojos(r, {"A": {"estado": "fallo", "rojo_seguidas": 3}, "B": {"estado": "fallo"}, "D": {"estado": "ok"}})
+    assert [r[k].get("rojo_seguidas") for k in "ABCD"] == [4, 2, None, 1] and validar.rojos_sin_tarea(r) == ["A"]
+    vivas = {t["id"] for t in tareas.abiertas(tareas.cargar())}
+    citadas = {x["id"]: x["tarea"] for x in validar.cargar_requisitos()["requisitos"] if x.get("tarea")}
+    assert citadas and set(citadas.values()) <= vivas, "un requisito cita una tarea que ya no está abierta"
 
 
 def test_el_informe_de_auditoria_incluye_todas_las_peticiones():
@@ -93,17 +106,23 @@ def test_sin_validacion_ni_validacion_web(tmp_path, monkeypatch):
     """D.6.1: en main faltan validacion.json y validacion_web.json (viven en la rama datos): no es un error."""
     import shutil
     (tmp_path / "data").mkdir()
-    for f in ("peticiones.yaml", "requisitos.yaml", "plan_cierre.yaml"):
+    for f in ("peticiones.yaml", "requisitos.yaml"):
         shutil.copy(auditoria.RAIZ / "data" / f, tmp_path / "data" / f)
     monkeypatch.setattr(auditoria, "RAIZ", tmp_path)
     filas, _ = auditoria.auditar()
     assert filas
 
 
-def test_plan_se_lee_una_vez(monkeypatch):
-    """D.6.3: plan_cierre.yaml se lee una sola vez por ejecución (en cargar()), no una por requisito."""
-    lecturas = []
-    real = auditoria.Path.read_text
-    monkeypatch.setattr(auditoria.Path, "read_text", lambda self, *a, **k: (lecturas.append(self.name), real(self, *a, **k))[1])
-    auditoria.auditar()
-    assert lecturas.count("plan_cierre.yaml") == 1
+def test_cumplida_solo_si_se_hizo_lo_pedido():
+    """N9.544: «las fotos van lentas» salía cumplida porque su único requisito era «lo largo se hace en GitHub»."""
+    from scraper import tareas
+    t = [{"id": "A", "estado": "en_curso"}, {"id": "B", "estado": "hecha"}, {"id": "C", "estado": "unida", "une_con": "A"}, {"id": "D", "estado": "descartada"}]
+    fin = tareas.como_acaba(t)
+    assert fin == {"A": "abierta", "B": "hecha", "C": "abierta", "D": "descartada"}
+    est = lambda reqs, tarea=None, mal=(): tareas.estado_peticion({"requisitos": reqs, "tarea": tarea}, set(mal), {"P10"}, fin)
+    assert est(["P10"], ["B"]) == ("cumplida", []) and est(["X1"]) == ("cumplida", [])
+    assert est(["P10"], ["B", "C"]) == ("pendiente", ["C"]) and est(["X1"], mal=["X1"]) == ("pendiente", ["X1"])
+    assert est(["P10"])[0] == est(["P10"], ["D"])[0] == "sin_comprobar"
+    generales = {r["id"] for r in auditoria.cargar()[1].values() if r.get("general")}
+    fotos = next(p for p in auditoria.cargar()[0]["peticiones"] if p["id"] == "Q193")
+    assert "P10" in generales and tareas.estado_peticion(fotos, set(), generales, tareas.como_acaba(tareas.cargar()))[0] in ("pendiente", "cumplida")

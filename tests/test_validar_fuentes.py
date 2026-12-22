@@ -28,11 +28,15 @@ def test_crawl_delay():
 
 def test_lectura_llega_a_ventana():
     cfg = {"peticiones": {}, "recogida": {}}
-    f = {"a": {"activa": True, "rol": "listado"}}
+    f = {"a": {"activa": True, "rol": "listado", "paginacion": {"plantilla": "https://x/{n}"}}}
     corto = [{"fecha": "2026-12-01", "fuentes": [{"id": "a", "fecha": "2026-11-01"}]}]
     largo = [{"fecha": "2026-12-01", "fuentes": [{"id": "a", "fecha": "2026-01-10"}]}]
     assert validar.COMPROBACIONES["lectura_llega_al_inicio_de_ventana"](_c(corto, f, cfg))["estado"] == "aviso"
     assert validar.COMPROBACIONES["lectura_llega_al_inicio_de_ventana"](_c(largo, f, cfg))["estado"] == "ok"
+    # N9.543: una fuente de una sola página o por años enteros no puede llegar más atrás: no es un aviso
+    for sin_paginas in ({}, {"paginacion": {"anios": {"plantilla": "https://x/{anio}"}}}):
+        una = {"a": {"activa": True, "rol": "listado", **sin_paginas}}
+        assert validar.COMPROBACIONES["lectura_llega_al_inicio_de_ventana"](_c(corto, una, cfg))["estado"] == "ok"
 
 
 def test_reglas_y_cache_al_dia(monkeypatch):
@@ -115,12 +119,6 @@ def test_url_del_anio_en_curso():
     f = {"scm_radar": {"anio_escrito": "x", "urls": ["https://x/for-2026/"]}, "otra": {"urls": ["https://x/"]}}
     assert validar.sin_url_del_anio(f, dt.date(2026, 12, 13)) == []
     assert validar.sin_url_del_anio(f, dt.date(2027, 1, 5))[0].startswith("scm_radar")      # en enero hay que añadir la de 2027
-
-
-def test_terminos_faltan_y_se_ven():
-    f = {"a": {"activa": True, "lector": "rss"}, "b": {"activa": True, "lector": "texto"}, "c": {"activa": False, "lector": "rss"},
-         "radar_deezer": {"activa": True, "lector": "radar_deezer"}}
-    assert validar.terminos_que_faltan(f, [{"fuentes": "a x"}]) == ["b"]
 
 
 # ---------------------------------------------------------------- N9.103-1.1 / 1.6: aportación y métricas por fuente

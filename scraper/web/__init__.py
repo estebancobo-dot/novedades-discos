@@ -18,7 +18,7 @@ Ojo con lo que se cambia en las pruebas: URL_WEB, ruta y _ATOMICO se leen de `sc
 from __future__ import annotations
 
 from .comun import (  # noqa: F401
-    URL_WEB, TROZOS_FICHA, trozo_ficha, CAMPOS_FICHA, CAMPOS_ARTISTA_OPCIONALES, _ATOMICO, _PENDIENTES, _carpeta_nueva, _intercambiar_carpetas, clave_archivo, clave_respaldo, marcar_modo, exigir_entradas, _norm_artista, _absoluta,
+    URL_WEB, CAMPOS_FICHA, CAMPOS_ARTISTA_OPCIONALES, _ATOMICO, _PENDIENTES, _carpeta_nueva, _intercambiar_carpetas, clave_archivo, clave_respaldo, marcar_modo, exigir_entradas, _norm_artista, _absoluta,
 )
 from .confianza import (  # noqa: F401
     ROLES_CON_FECHA_DE_LANZAMIENTO, _SIN_LANZAMIENTO, _ids_sin_lanzamiento, _da_lanzamiento, confianza_fecha, exactitud_fuentes,

@@ -12,9 +12,12 @@ def test_la_recogida_se_para_sola_antes_del_limite_del_trabajo():
     txt = open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read()
     wf = yaml.safe_load(txt)
     limite_trabajo = wf["jobs"]["datos"]["timeout-minutes"]
-    m = re.search(r"timeout (?:--preserve-status )?-s TERM (\d+)m", txt)
-    assert m, "el paso de la recogida debe usar timeout"
-    assert int(m.group(1)) < limite_trabajo - 10
+    from scraper.config import cargar_config      # N9.450: los minutos salen de la configuración
+    assert "timeout --preserve-status -s TERM ${MIN}m" in txt and "['persistencia']['limite_carga_min']" in txt
+    # parada ordenada (90 s) + empaquetar y guardar la caché + validación con su tope: tiene que caber antes de que corte GitHub (360)
+    val = next(p for p in wf["jobs"]["datos"]["steps"] if p.get("id") == "validacion")["timeout-minutes"]
+    assert int(cargar_config()["persistencia"]["limite_carga_min"]) + 20 + val <= limite_trabajo < 360
+    assert "tests/e2e/web_paralelo.sh" in txt     # N9.434
     assert "-eq 124" in txt                      # el paro a propósito no es un fallo
     # y la memoria de páginas se guarda siempre, también si algo falla
     guardar = [p for p in wf["jobs"]["datos"]["steps"] if str(p.get("uses", "")).startswith("actions/cache/save")]
@@ -84,7 +87,7 @@ def test_aviso_no_interpola_el_evento_dentro_de_la_orden_y_dice_si_es_parcial():
     txt = open(os.path.join(RAIZ, ".github/workflows/aviso.yml"), encoding="utf-8").read()
     run = "\n".join(p["run"] for p in _wf("aviso.yml")["jobs"]["avisar"]["steps"] if "run" in p)
     assert "${{" not in run, "los valores del evento van por env:, no dentro del script"
-    assert "CARGA PARCIAL" in txt and "Pasos que fallaron" in txt
+    assert "scraper.aviso" in run and "Pasos que fallaron" in txt
 
 
 # ---- N1.4–N1.6 (7-dic-2026): publicar la web no espera a las cargas de datos ----
@@ -247,11 +250,13 @@ def test_pruebas_web_corre_en_jobs_paralelos_y_publicar_rama_reutiliza_su_result
     """N9.109-CI / N9.103-7.8: los trozos A, B, C de web.mjs y la fluidez son jobs paralelos (nada se quita), y publicar-rama
     reutiliza el resultado del navegador solo si lo unido tiene el mismo contenido que ya probó Pruebas."""
     web = _wf("pruebas.yml")["jobs"]["web"]
-    assert set(web["strategy"]["matrix"]["parte"]) == {"A", "B", "C", "fluidez"}
+    assert set(web["strategy"]["matrix"]["parte"]) == {"A", "B", "C", "fluidez", "pantallas"}
     assert web["strategy"]["fail-fast"] is False
     txt = open(os.path.join(RAIZ, ".github/workflows/pruebas.yml"), encoding="utf-8").read()
     assert "WEB_PARTE=${{ matrix.parte }} node tests/e2e/web.mjs" in txt and "fluidez.cjs" in txt
     assert "validacion_web-${{ matrix.parte }}" in txt
+    assert "playwright test -c tests/e2e/pantallas" in txt
+    assert "playwright test -c tests/e2e/pantallas" in open(os.path.join(RAIZ, ".github/workflows/publicar.yml"), encoding="utf-8").read(), "N9.565: también contra la web publicada"
     pub = open(os.path.join(RAIZ, ".github/workflows/publicar-rama.yml"), encoding="utf-8").read()
     assert "validacion_web-*" in pub and "github.event.workflow_run.head_sha" in pub
     assert "tests/e2e/web_paralelo.sh site" in pub, "con otro contenido se sigue probando en el navegador"
@@ -382,3 +387,121 @@ def test_ninguna_comprobacion_pierde_su_resultado_en_una_tuberia():
     assert not malas, malas
     t = open(os.path.join(RAIZ, ".github/workflows/publicar-rama.yml"), encoding="utf-8").read()
     assert "--puerta --base=/tmp/validacion_base.json > puerta.txt || puerta=$?" in t and 'exit "$puerta"' in t
+
+
+def test_toda_prueba_de_navegador_la_lanza_alguien():
+    """N9.545: siete guiones no los lanzaba nadie; uno de ellos habría visto que Mi música no enseñaba los artistas que sigues."""
+    from pathlib import Path
+    raiz = Path(__file__).resolve().parents[1]
+    a_mano = {"rendimiento.cjs"}                     # manuales a propósito (docs/web.md, «Qué se mide solo»)
+    lanza = "".join(p.read_text(encoding="utf-8") for p in [*raiz.glob(".github/workflows/*.yml"), *raiz.glob("tests/e2e/*.sh")])
+    guiones = {p.name for p in raiz.glob("tests/e2e/*.*js")}
+    usados = {g for g in guiones if g in lanza}
+    usados |= {g for g in guiones for u in usados if g in (raiz / "tests/e2e" / u).read_text(encoding="utf-8")}
+    assert guiones - usados - a_mano == set()
+
+
+def test_todos_los_trabajos_tienen_tope_de_tiempo():
+    """N9.537: un trabajo sin tope se queda 6 horas colgado y bloquea su cola."""
+    import glob
+    for p in glob.glob(os.path.join(RAIZ, ".github/workflows/*.yml")):
+        with open(p, encoding="utf-8") as f:
+            for nombre, t in yaml.safe_load(f)["jobs"].items():
+                assert t.get("timeout-minutes"), f"{os.path.basename(p)}: {nombre}"
+
+
+def test_quien_lanza_las_pantallas_instala_lo_que_piden():
+    """22-dic-2026: la prueba de accesibilidad pidió axe-core y publicar.yml no lo instalaba: la comprobación de la web publicada falló sin mirar nada."""
+    import glob
+    piden = set()
+    for p in glob.glob(os.path.join(RAIZ, "tests/e2e/pantallas/*.cjs")):
+        with open(p, encoding="utf-8") as f:
+            piden |= {m.split("/")[0] for m in re.findall(r"""(?:require|require\.resolve)\(['"]([a-z][^'"]*)['"]\)""", f.read())}
+    piden -= {"path", "fs", "http", "os", "url"} | {m for m in piden if m.startswith("node:")}
+    assert "axe-core" in piden and "playwright" in piden
+    for p in glob.glob(os.path.join(RAIZ, ".github/workflows/*.yml")):
+        with open(p, encoding="utf-8") as f:
+            txt = f.read()
+        if "tests/e2e/pantallas" in txt:
+            assert not (falta := {m for m in piden if f"{m}@" not in txt}), f"{os.path.basename(p)} no instala {falta}"
+
+
+def test_la_copia_de_seguridad_sube_la_nueva_antes_de_borrar_las_viejas():
+    """N9.326: la copia anterior a esta nunca llegó a funcionar; si la subida falla no se borra ninguna."""
+    from pathlib import Path
+    t = (Path(__file__).resolve().parents[1] / ".github/workflows/respaldo.yml").read_text(encoding="utf-8")
+    assert 0 < t.index("gh release create") < t.index("gh release delete")
+
+
+def test_ruff_vigila_el_codigo_sin_uso():
+    """N9.547: había ocho módulos y una docena de importaciones que nadie usaba; la herramienta estándar lo mira en cada subida."""
+    from pathlib import Path
+    raiz = Path(__file__).resolve().parents[1]
+    assert "ruff check scraper scripts tests" in (raiz / ".github/workflows/pruebas.yml").read_text(encoding="utf-8")
+    assert "ruff==" in (raiz / "requirements-dev.txt").read_text(encoding="utf-8") and '"F"' in (raiz / "ruff.toml").read_text(encoding="utf-8")
+
+
+def test_un_paso_informativo_no_puede_parar_la_publicacion():
+    """22-dic: un paso con `continue-on-error` sin tiempo propio se colgó y canceló el trabajo entero."""
+    from pathlib import Path
+    import yaml
+    w = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github/workflows/pruebas.yml").read_text(encoding="utf-8"))
+    sin = [p.get("name") for t in w["jobs"].values() for p in t["steps"] if p.get("continue-on-error") is True and not p.get("timeout-minutes")]
+    assert not sin, sin
+
+
+def test_la_carga_no_usa_claude():
+    """N9.320: el paso no contestaba nada desde el 28-nov y llevaba una contraseña a la carga."""
+    from pathlib import Path
+    assert "claude" not in (Path(__file__).resolve().parents[1] / ".github/workflows/semanal.yml").read_text(encoding="utf-8").lower()
+
+
+def _instalar_chromium(tmp_path, npx, node):
+    """Ejecuta scripts/instalar_chromium.sh con un `npx` y un `node` falsos; devuelve (código, órdenes que recibió npx, segundos)."""
+    import subprocess
+    import time
+    (tmp_path / "ordenes").write_text("")
+    for nombre, cuerpo in (("npx", f'echo "$*" >> {tmp_path}/ordenes\n{npx}'), ("node", node)):
+        (tmp_path / nombre).write_text(f"#!/bin/bash\n{cuerpo}\n")
+        (tmp_path / nombre).chmod(0o755)
+    env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}", "TOPE_CHROMIUM": "1"}
+    t0 = time.time()
+    r = subprocess.run([os.path.join(RAIZ, "scripts/instalar_chromium.sh")], env=env, capture_output=True)
+    return r.returncode, (tmp_path / "ordenes").read_text().split("\n")[:-1], time.time() - t0
+
+
+def test_la_descarga_del_navegador_se_corta_y_se_reintenta(tmp_path):
+    """22-dic: la instalación de Chromium se quedó parada 17 minutos y frenó una publicación ya terminada."""
+    n, solo, con = tmp_path / "ordenes", "playwright install chromium", "playwright install --with-deps chromium"
+    # la primera descarga se cuelga; la segunda termina: no se toca Ubuntu
+    codigo, ordenes, seg = _instalar_chromium(tmp_path, f"[ $(wc -l < {n}) -ge 2 ] || sleep 60", "exit 0")
+    assert (codigo, ordenes) == (0, [solo, solo]) and seg < 20
+    # baja pero no arranca (faltan librerías): entonces sí los paquetes de Ubuntu
+    codigo, ordenes, _ = _instalar_chromium(tmp_path, "exit 0", f"grep -q with-deps {n}")
+    assert (codigo, ordenes) == (0, [solo, con])
+    # nunca funciona: el paso falla, no se da por bueno
+    assert _instalar_chromium(tmp_path, "exit 0", "exit 1")[0] == 1
+
+
+def test_ningun_workflow_descarga_chromium_por_su_cuenta():
+    for f in glob.glob(os.path.join(RAIZ, ".github/workflows/*.yml")):
+        assert not re.search(r"playwright install[^\n]*chromium", open(f, encoding="utf-8").read()), f
+
+
+def test_cada_accion_va_fijada_por_su_numero_exacto():
+    """N9.446: con `@v4` un cambio ajeno en la acción entraba solo en la carga. La versión va al lado, en un comentario: dependabot la mantiene."""
+    sueltas = []
+    for f in glob.glob(os.path.join(RAIZ, ".github/workflows/*.yml")):
+        for l in open(f, encoding="utf-8"):
+            if (m := re.search(r"\buses:\s*(\S+)(.*)", l)) and not l.strip().startswith("#") and not m[1].startswith("./"):
+                if not re.search(r"@[0-9a-f]{40}$", m[1]) or not re.search(r"#\s*v\d", m[2]):
+                    sueltas.append(f"{os.path.basename(f)}: {m[1]}")
+    assert sueltas == []
+
+
+def test_lo_que_la_configuracion_dice_que_va_en_la_cache_va_de_verdad():
+    """N9.453: config.yaml decía que el almacén de datos viajaba con la caché de Actions y ningún proceso lo guardaba."""
+    config = open(os.path.join(RAIZ, "data/config.yaml"), encoding="utf-8").read()
+    dichos = re.findall(r"^\s+\w+:\s*(data/\S+)\s*#.*viaja con la caché", config, re.M)
+    empaqueta = next(l for l in open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8") if "rutas=$(ls -d" in l).split()
+    assert dichos and [r for r in dichos if not any(r.startswith(c) for c in empaqueta if c.startswith("data/"))] == []

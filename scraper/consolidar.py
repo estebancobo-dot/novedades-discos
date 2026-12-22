@@ -15,8 +15,9 @@ import os
 import re
 from collections import defaultdict
 
-from .config import ruta
-from .util import clave_nombre, normalizar, similitud
+from .config import cargar_yaml, ruta
+from .resenas import completar_resenas
+from .util import clave_nombre, fraccion_no_latina, normalizar, similitud
 
 LISTAS = ("fuentes", "resenas", "etiquetas_originales", "etiquetas_musicbrainz_bandcamp", "descripciones")
 
@@ -111,6 +112,30 @@ def _solo_resenas_posterior(d: dict, q: dict, fa, fb) -> bool:
     return False
 
 
+def _artista_dentro_del_titular(discos: list[dict], dias: int, equivalentes: dict | None = None) -> list[dict]:
+    """Un titular leído como artista («Gary Louris Reflects on Love and Time in» – «Dark Country») es el disco de verdad si el catálogo ya
+    tiene, identificado en MusicBrainz, ese mismo título de un artista cuyo nombre entero está dentro del titular: pasa a ser de ese artista
+    y se une a su ficha, con su reseña."""
+    por_titulo = defaultdict(list)
+    for d in discos:
+        if d.get("mbid") and canon(d.get("titulo"), equivalentes):
+            por_titulo[canon(d["titulo"], equivalentes)].append(d)
+    out = []
+    for d in discos:
+        a = f" {normalizar(re.sub(r"[’']s(?![\w])", "", d.get('artista') or ''))} "
+        buenos = [] if d.get("mbid") else [
+            q for q in por_titulo.get(canon(d.get("titulo"), equivalentes), [])
+            if len(normalizar(q.get("artista"))) >= 4 and f" {normalizar(q['artista'])} " in a and normalizar(q["artista"]) != a.strip()
+            and _cerca(d, q, dias)]
+        out.append({**d, "artista": buenos[0]["artista"]} if len(buenos) == 1 else d)
+    return out
+
+
+def _cerca(d: dict, q: dict, dias: int) -> bool:
+    fa, fb = _fecha(d.get("fecha")), _fecha(q.get("fecha"))
+    return not (fa and fb) or abs((fa - fb).days) <= dias
+
+
 def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
                     dias_identico: int = 200, equivalentes: dict | None = None) -> tuple[list[dict], int]:
     """→ (discos sin duplicados, nº de uniones). Con el título idéntico (tras quitar abreviaturas,
@@ -127,7 +152,7 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
         if m and clave_nombre(a) not in artistas - {clave_nombre(a)} and clave_nombre(m.group(1)) in artistas:
             d = {**d, "artista": m.group(1).strip(), "titulo": f"{m.group(2).strip()} {d.get('titulo') or ''}".strip()}
         reparados.append(d)
-    discos = reparados
+    discos = _artista_dentro_del_titular(reparados, dias_identico, equivalentes)
     # 1) mismo MBID
     por_mbid, sin_mbid = {}, []
     for d in discos:
@@ -224,20 +249,56 @@ def motivo_no_nuevo(d: dict, reglas: dict) -> str | None:
     return None
 
 
+def sin_confirmar(d: dict, esperas: dict, hoy: dt.date) -> bool:
+    """N9.571: solo lo dice una fuente de las que se equivocan a menudo (reglas.fuentes_a_confirmar) y nadie más lo confirma."""
+    fuentes = {f.get("id") for f in d.get("fuentes") or []}
+    if not fuentes or d.get("mbid") or d.get("resenas") or len(fuentes) > 1 or not fuentes <= set(esperas):
+        return False
+    espera = esperas[next(iter(fuentes))]
+    return espera == "siempre" or d["fecha"] < (hoy - dt.timedelta(days=int(espera))).isoformat()
+
+
+def solo_por_etiquetas_corregidas(d: dict, correcciones: dict) -> bool:
+    """N9.422: todas las etiquetas que le dieron género están corregidas a «ninguno» (Mendelssohn como post-rock por «symphonic music»)."""
+    ev = [e for e in d.get("evidencia") or [] if e.get("usada") and e.get("subgenero")]
+    return bool(ev) and all(correcciones.get(normalizar(e.get("etiqueta") or "")) == "ninguno" for e in ev)
+
+
+def quitar_artistas_especiales(discos: list[dict], config: dict) -> list[dict]:
+    """N9.549: «[unknown]», «Various Artists»… no son artistas (reglas.mbid_sin_artista): el disco se queda sin ese identificador."""
+    no = set((config.get("reglas") or {}).get("mbid_sin_artista") or [])
+    for d in discos:
+        if no & set(d.get("mbid_artistas") or []):
+            d["mbid_artistas"] = [m for m in d["mbid_artistas"] if m not in no]
+    return discos
+
+
 def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict]]:
-    """N9.478: (los que se publican, los que no). «No es un disco» = lo que descarta `reglas.no_es_disco` o un descarte ya revisado a mano
+    """N9.478: (los que se publican, los que no). «No es un disco» = lo que nadie confirma (`sin_confirmar`), lo que descarta `reglas.no_es_disco` o `consolidacion.titulo_no_nuevo`, o un descarte ya revisado a mano
     (data/revision_descartes.csv). `clasificar` aplica lo mismo, pero solo cuando se ejecuta: aquí se usa al generar la web y al validar, para que una regla
     nueva valga en la siguiente publicación sin esperar a una carga."""
     patron = (config.get("reglas") or {}).get("no_es_disco")
     rx = re.compile(patron) if patron else None
+    viejo = (config.get("consolidacion") or {}).get("titulo_no_nuevo")
+    rx_viejo = re.compile(viejo) if viejo else None
     revisados, p = set(), ruta("data/revision_descartes.csv")
     if os.path.exists(p):
         with open(p, encoding="utf-8", newline="") as f:
             revisados = {(normalizar(r["artista"]), normalizar(r["titulo"])) for r in csv.DictReader(f) if r.get("veredicto") == "descarte correcto"}
+    quitar_artistas_especiales(discos, config)
+    esperas, hoy = (config.get("reglas") or {}).get("fuentes_a_confirmar") or {}, dt.date.today()
+    from .clasificar import correcciones_etiquetas          # import tardío: clasificar importa este módulo
+    corr, tope_titulo = correcciones_etiquetas(), float((config.get("reglas") or {}).get("max_no_latino_titulo", 1))
     si, no = [], []
     for d in discos:
-        malo = (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados
+        malo = (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados \
+            or (rx_viejo and rx_viejo.search(d["titulo"] or "")) or sin_confirmar(d, esperas, hoy) \
+            or solo_por_etiquetas_corregidas(d, corr) \
+            or fraccion_no_latina(d["titulo"] or "") > tope_titulo
         (no if malo else si).append(d)
+    fuentes = {f["id"]: f for f in cargar_yaml((config.get("rutas") or {}).get("fuentes", "data/fuentes.yaml"))["fuentes"]}
+    for d in si:
+        completar_resenas(d, fuentes)
     # dos registros con el mismo identificador son una sola página: queda el que más reseñas y fuentes tiene
     peso = lambda d: (len(d.get("resenas") or []), len(d.get("fuentes") or []))
     mejor: dict[str, dict] = {}

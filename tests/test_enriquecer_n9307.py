@@ -6,7 +6,6 @@ import json
 
 from scraper import enriquecer as E
 from scraper.bandcamp import Bandcamp
-from scraper.http import Respuesta
 
 
 class Resp:
@@ -18,7 +17,7 @@ class Nav:
     def __init__(self, f):
         self.f, self.urls, self.intervalos = f, [], {"api.discogs.com": 2.5}
 
-    def get(self, url, usar_cache=True, acepta=None):
+    def get(self, url, usar_cache=True, acepta=None, guardar=True):
         self.urls.append(url)
         v = self.f(url)
         if isinstance(v, Exception):
@@ -34,11 +33,11 @@ class Rota(dict):
         return super().get(k, *a)
 
 
-def _main(tmp_path, monkeypatch, n_discos=5, cada=2):
+def _main(tmp_path, monkeypatch, n_discos=5, cada=2, tocar=lambda ee, candidatos: None):
     cfg = E.cargar_config()
     cfg["rutas"] = dict(cfg["rutas"], cache_etiquetas_extra=str(tmp_path / "extra.json"), estado_fuentes=str(tmp_path / "estado.json"))
     ee = cfg["enriquecimiento"]["etiquetas_extra"]
-    for s in ("deezer", "wikidata", "discogs", "lastfm", "theaudiodb", "itunes"):
+    for s in ("deezer", "wikidata", "discogs", "theaudiodb"):
         ee[s] = {"activo": False}
     ee["tidal"] = {"comprobar": False}
     ee["guardar_candidatos_cada"] = cada
@@ -49,6 +48,7 @@ def _main(tmp_path, monkeypatch, n_discos=5, cada=2):
     monkeypatch.setattr(E.cache_almacen, "musicbrainz", lambda c: {})
     candidatos = [{"artista": f"A{i}", "titulo": f"T{i}", "subgeneros": []} for i in range(n_discos)]
     candidatos[1] = Rota(candidatos[1])
+    tocar(ee, candidatos)
     escrituras, vaciadores = [], []
     monkeypatch.setattr(E.datos_io, "preparar", lambda c, f: None)
     monkeypatch.setattr(E.datos_io, "leer", lambda c, t: candidatos)
@@ -67,11 +67,23 @@ def test_main_vacia_en_sigterm_aparta_el_disco_roto_y_escribe_candidatos_por_blo
     assert ee["discos_con_error"] == 1 and "ValueError" in ee["errores_disco"][0]["motivo"] and "A1" in ee["errores_disco"][0]["disco"]
 
 
+def test_theaudiodb_solo_se_pregunta_por_lo_que_nadie_mas_resolvio(tmp_path, monkeypatch):
+    """N9.81-B-E2: el tope de consultas se gastaba siempre en los mismos, aunque ya tuvieran su estilo."""
+    preguntados = []
+    monkeypatch.setattr(E.Extras, "theaudiodb", lambda self, artista: preguntados.append(artista) or [])
+
+    def tocar(ee, candidatos):
+        ee["theaudiodb"] = {"activo": True}
+        candidatos[0]["etiquetas_extra"] = [{"etiqueta": "outlaw country", "origen": "wikidata"}]
+    _, _, estado = _main(tmp_path, monkeypatch, tocar=tocar)
+    assert sorted(preguntados) == ["A2", "A3", "A4"], preguntados          # A0 ya tiene estilo; A1 es el disco roto
+
+
 # ------------------------------------------------------------------ TheAudioDB «0» y Discogs con token
 def test_theaudiodb_entrada_antigua_sin_fecha_se_vuelve_a_pedir_y_se_fecha(tmp_path):
     p = tmp_path / "c.json"
     p.write_text(json.dumps({"tadb:banda x": ["Blues"]}))
-    ex = E.Extras(Nav(lambda u: Resp(200, json.dumps({"artists": [{"strArtist": "Banda X", "strGenre": "Rock"}]}))), {"theaudiodb": {}}, str(p))
+    ex = E.Extras(Nav(lambda u: Resp(200, json.dumps({"artists": [{"strArtist": "Banda X", "strGenre": "Rock"}]}))), {"theaudiodb": {"url": "https://tadb.example/?s={artista}"}}, str(p))
     assert ex.theaudiodb("Banda X") == ["Rock"] and len(ex.nav.urls) == 1
     assert ex.tadb_fecha("Banda X") == dt.date.today().isoformat()
 
@@ -79,7 +91,7 @@ def test_theaudiodb_entrada_antigua_sin_fecha_se_vuelve_a_pedir_y_se_fecha(tmp_p
 def test_theaudiodb_fecha_rota_no_tumba_y_peticion_fallida_conserva_lo_anterior(tmp_path):
     p = tmp_path / "c.json"
     p.write_text(json.dumps({"tadb:banda x": {"v": ["Blues"], "f": "ayer"}}))
-    ex = E.Extras(Nav(lambda u: Resp(500)), {"theaudiodb": {}}, str(p))
+    ex = E.Extras(Nav(lambda u: Resp(500)), {"theaudiodb": {"url": "https://tadb.example/?s={artista}"}}, str(p))
     assert ex.theaudiodb("Banda X") == ["Blues"]
 
 

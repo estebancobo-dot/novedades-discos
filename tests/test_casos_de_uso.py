@@ -15,14 +15,19 @@ def test_la_accion_ofrece_los_parametros_de_cada_caso():
     assert {"modo", "fases", "solo", "fechas"} <= set(entradas)
 
 
-def test_recoger_acepta_un_tramo_de_fechas():
-    fuente = open("scraper/recoger.py", encoding="utf-8").read()
-    assert '"--fechas="' in fuente or "--fechas=" in fuente
-
-
-def test_un_tramo_de_fechas_no_descarta_los_discos_proximos():
+def test_un_tramo_de_fechas_limita_lo_que_se_lee_pero_no_descarta_los_proximos(monkeypatch):
     """8-dic: «--fechas=2025-01-01:2026-12-08» dejó la web sin discos próximos; el tramo solo limita lo que se lee."""
-    import inspect
+    import datetime as dt
+    import sys
+    from types import SimpleNamespace
     from scraper import recoger
-    src = inspect.getsource(recoger.fase_preparar)      # N9.103-1.3
-    assert "hasta = max(hasta_pedida, hasta)" in src
+    monkeypatch.setattr(recoger.datos_io, "preparar", lambda c, f: None)
+    monkeypatch.setattr(recoger.datos_io, "existe", lambda c, t: False)
+
+    def ventana(*args):
+        monkeypatch.setattr(sys, "argv", ["recoger", *args])
+        c = SimpleNamespace(); recoger.fase_preparar(c)
+        return c.desde, c.hasta
+    normal, lejos = ventana()[1], dt.date.today() + dt.timedelta(days=3000)
+    assert ventana("--fechas=2025-03-01:2025-03-31") == (dt.date(2025, 3, 1), normal)
+    assert ventana(f"--fechas=2025-03-01:{lejos}") == (dt.date(2025, 3, 1), lejos)
