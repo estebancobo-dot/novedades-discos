@@ -7097,6 +7097,11 @@
    "segundos": 25,
    "desviacion_pct": 108.3,
    "cache_nuevos": 0
+  },
+  "mapear": {
+   "estado": "en_curso",
+   "inicio": "2026-12-22T01:06:46+00:00",
+   "estimado_seg": 741
   }
  },
  "ejecucion": {
