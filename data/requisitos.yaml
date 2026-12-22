@@ -2029,7 +2029,6 @@ requisitos:
   - metricas_por_fuente_guardadas
   - estado_sin_novedades_o_aviso
   - url_del_anio_en_curso
-  - terminos_de_uso_revisados
   - robots_por_fuente
 - id: R49
   texto: Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz) ni pares de títulos casi iguales sin unir

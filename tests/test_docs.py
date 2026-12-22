@@ -3,8 +3,7 @@ from pathlib import Path
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 A_MANO = {"README.md", "progreso.md", "requisitos.md", "arquitectura.md", "web.md", "fuentes-y-generos.md"}
-GENERADOS = {"tareas.md", "mejoras-backlog.md", "verificacion.md",
-             "estado.md", "validacion.md", "informe.md", "auditoria-mensajes.md"}
+GENERADOS = {"tareas.md", "estado.md", "validacion.md", "informe.md", "auditoria-mensajes.md"}
 
 
 def test_no_hay_documentos_sueltos_nuevos():

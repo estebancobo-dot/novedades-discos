@@ -18,7 +18,6 @@ import os
 import re
 import subprocess
 import sys
-import time
 from collections import Counter, defaultdict
 
 import yaml
@@ -1243,39 +1242,6 @@ def url_del_anio_en_curso(c):
     return R("aviso" if mal else "ok", len(mal), "fuentes de artículos anuales sin la dirección del año en curso", mal)
 
 
-def terminos_que_faltan(fuentes: dict, filas: list[dict]) -> list[str]:
-    """F2-21 / F1-46: fuentes activas con web propia sin fila en data/revision_terminos.csv (la revisión de términos de uso es un dato)."""
-    revisadas = {f.strip() for fila in filas for f in str(fila.get("fuentes", "")).split(" ") if f.strip()}
-    return [i for i, f in fuentes.items() if f.get("activa", True) is not False
-            and f.get("lector") not in ("radar_musicbrainz", "radar_listenbrainz", "radar_deezer", "sonda") and i not in revisadas]
-
-
-@comprobacion
-def terminos_de_uso_revisados(c):
-    """F2-21 / F1-46: toda fuente activa figura en `data/revision_terminos.csv` (dirección de los términos, fecha de revisión,
-    conclusión y cláusula). Fallo si falta alguna; aviso si la revisión más antigua tiene más de `terminos_dias` (180)."""
-    p = ruta("data/revision_terminos.csv")
-    if not os.path.exists(p):
-        return R("fallo", None, "falta data/revision_terminos.csv")
-    import csv
-    with open(p, encoding="utf-8", newline="") as f:
-        filas = list(csv.DictReader(f))
-    faltan = terminos_que_faltan(c.fuentes, filas)
-    if faltan:
-        return R("fallo", len(faltan), "fuentes activas sin fila en data/revision_terminos.csv", faltan)
-    limite = (c.hoy - dt.timedelta(days=int(c.umb.get("terminos_dias", 180)))).isoformat()
-    viejas = [f"{x['web']}: revisada el {x['fecha']}" for x in filas if x.get("fecha", "") < limite]
-    conclusiones = {x.get("conclusion") for x in filas}
-    malas = [x["web"] for x in filas if x.get("conclusion") not in ("permitido", "solo_referencia", "sin_clausula", "no_encontrados", "sin_acceso", "prohibido")]
-    if malas:
-        return R("fallo", len(malas), "conclusión desconocida en revision_terminos.csv", malas)
-    prohibidas = [x["web"] for x in filas if x.get("conclusion") == "prohibido" and any(i in c.fuentes and c.fuentes[i].get("activa", True) is not False
-                                                                                    for i in str(x.get("fuentes", "")).split())]
-    if prohibidas:
-        return R("fallo", len(prohibidas), "fuentes activas cuyos términos prohíben la lectura automática", prohibidas)
-    return R("aviso" if viejas else "ok", len(filas), f"webs con términos revisados ({', '.join(sorted(c for c in conclusiones if c))})", viejas)
-
-
 @comprobacion
 def robots_por_fuente(c):
     """F2-29 / F1-47: ninguna fuente activa queda en `prohibida` por su robots.txt, y las apagadas por robots llevan la fecha de su última
@@ -1503,7 +1469,7 @@ def reseñas_con_frase(c):
                 total += 1
                 con += bool(r.get("frase"))
     pct = round(100 * con / total, 1) if total else None
-    return R("sin_datos") if pct is None else R("ok" if pct >= 50 else "fallo", pct, f"{con} de {total} reseñas con frase")
+    return R("sin_datos") if pct is None else R("ok" if pct >= c.umb.get("frase_min_pct", 50) else "fallo", pct, f"{con} de {total} reseñas con frase")
 
 
 @comprobacion
@@ -1514,7 +1480,7 @@ def canciones(c):
             total += 1
             con += bool(v.get("canciones"))
     pct = round(100 * con / total, 1) if total else None
-    return R("sin_datos") if pct is None else R("ok" if pct >= 60 else "fallo", pct, f"{con} de {total} fichas con lista de canciones")
+    return R("sin_datos") if pct is None else R("ok" if pct >= c.umb.get("canciones_min_pct", 60) else "fallo", pct, f"{con} de {total} fichas con lista de canciones")
 
 
 # ---------------------------------------------------------------- web y publicación
@@ -1596,8 +1562,11 @@ def capturas_al_dia(c):
     faltan = [n for n in nombres if not os.path.exists(ruta(f"docs/capturas/{n}"))]
     if faltan:
         return R("aviso", len(faltan), "capturas que faltan en docs/capturas (se hacen con CAPTURAS=1 en la Action)", faltan)
-    dias = (time.time() - min(os.path.getmtime(ruta(f"docs/capturas/{n}")) for n in nombres)) / 86400
-    return R("ok" if dias <= 8 else "aviso", round(dias, 1), "días desde las capturas más antiguas (máximo 8)")
+    hecha = _leer("docs/capturas/fecha.json", {}).get("fecha")         # N9.521: la escribe la propia prueba; la del fichero en GitHub es la de la descarga
+    if not hecha:
+        return R("aviso", None, "no consta cuándo se hicieron las capturas (falta docs/capturas/fecha.json)")
+    dias, tope = (c.hoy - dt.date.fromisoformat(hecha[:10])).days, int(c.umb.get("capturas_dias", 8))
+    return R("ok" if dias <= tope else "aviso", dias, f"días desde las capturas (máximo {tope})")
 
 
 

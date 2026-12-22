@@ -10,7 +10,7 @@
 | `docs/fuentes-y-generos.md` | Recogida, reseñas y géneros | antes de tocar fuentes, reseñas o clasificación |
 | `docs/requisitos.md` | Cómo se usan los requisitos y preguntas ya contestadas | antes de añadir uno o de volver a preguntar algo |
 
-Los escribe la máquina: `docs/tareas.md`, `docs/verificacion.md`, `docs/mejoras-backlog.md` y, en la rama `datos`, `docs/estado.md`, `docs/validacion.md`, `docs/informe.md` y `docs/auditoria-mensajes.md`.
+Los escribe la máquina: `docs/tareas.md` y, en la rama `datos`, `docs/estado.md`, `docs/validacion.md`, `docs/informe.md` y `docs/auditoria-mensajes.md`.
 `docs/referencias/` son las capturas que mandó el usuario; `docs/estado-del-arte/`, las que saca `estudio/capturar.mjs`.
 
 ## Reglas

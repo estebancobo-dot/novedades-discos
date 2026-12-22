@@ -203,6 +203,10 @@ reglas:
   # «New Album» puede ser un título de verdad. La web también la aplica al generarse (scraper/consolidar.py: publicables): no hace falta una carga.
   # También el ruido blanco y las «frecuencias curativas» en serie (White Noise Radiance: 24 «discos» de rock experimental el 21-dic).
   no_es_disco: '(?i)(\b(song |video )?premiere\b|\bsigns? (to|with)\b|\bannounced?\b|\bvideo pr(emiere)?\b|\bbonus \w+ video\b|\bspecial \(#\d+\)|\bto be given a (global )?release\b|\bWhite Noise (Radiance|Therapy)\b|\b\d{3} Hz - |\bloopable white noise\b|[’'']s Picks –|–\s+Best (songs|albums?) of (19|20)\d\d\b|–\s+(?-i:new (album|single|EP))( and tour( dates)?)?\s*$)'
+  # N9.571: fuentes que sacan discos de titulares («Luke Combs Is Giving Fans A Early – The Way I Am») o de calendarios llenos de reediciones («Television – Marquee Moon; Adventure»,
+  # 2026). Lo que solo dicen ellas no se publica hasta que lo confirme MusicBrainz, otra fuente o una reseña; si se confirma, sale solo en la siguiente publicación.
+  # Días tras la fecha de salida que se espera la confirmación con el disco ya a la vista; «siempre» = nunca sin confirmar.
+  fuentes_a_confirmar: {ucr_lanzamientos: 14, whiskeyriff: siempre, scm_noticias: siempre, newwest: siempre}
   # Artista que no es un artista, sino un apartado de la fuente (Heavy Harmonies pone los recopilatorios de varios
   # bajo "Compilations"): se descarta como recopilatorio de varios artistas.
   # Familia que da una fuente especializada (p. ej. una revista de country): "si_no_hay_subgeneros_claros" (solo si el
@@ -234,7 +238,7 @@ consolidacion:
   titulos_equivalentes:         # grafías especiales del mismo título (se comparan normalizadas)
     ei8ht: eight
   artista_recopilatorio: '(?i)^\s*(various artists|various|va|v\.a\.|tributes?|multiple artists|varios artistas)\s*$'
-  titulo_no_nuevo: '(?i)(^\s*(watch (the )?(new |official )?video for|listen to )|original (motion picture )?soundtrack|\bOST\b|music from the (motion picture|series|film)|\bthe best of (19|20)\d\d\b|\(so far\)|\bgreatest hits\b|\bthe very best of\b|\b(19|20)\d\d\s*[-–]\s*(19|20)?\d\d\b|(?<=\w)\s+(deluxe|redux|expanded)( edition| version)?\s*$|[(\[-]\s*(deluxe|redux|expanded|anniversary)\b)'
+  titulo_no_nuevo: '(?i)(^\s*(watch (the )?(new |official )?video for|listen to )|original (motion picture )?soundtrack|\bOST\b|music from the (motion picture|series|film)|\bthe best of (19|20)\d\d\b|\(so far\)|\bgreatest hits\b|\bthe very best of\b|\b(19|20)\d\d\s*[-–]\s*(19|20)?\d\d\b|(?<=\w)\s+(deluxe|redux|expanded)( edition| version)?\s*$|[(\[-]\s*(deluxe|redux|expanded|anniversary)\b|\bremaster(ed)?\b|\bbroadcast(ing|s)?\b.*\b(19\d\d|20[01]\d)\b|(\b19\d\d|\b20[01]\d|[''’]\d\d)\b.*\bbroadcast(ing|s)?\b)'   # N9.540: grabaciones antiguas de radio (Tom Petty 1977, Tool 1993)
 
 # Críticas de los medios desde Wikipedia (scraper/criticas_wikipedia.py, fase "criticas", 4-dic-2026): la tabla
 # «Album ratings» del artículo de cada disco conocido (medio, nota y la cita: enlace, titular, autor, fecha) y la nota
@@ -463,7 +467,7 @@ persistencia:
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 7    # una ejecución a medias más antigua no se reanuda; cada reanudación renueva el plazo (N9.302)
   semanal_automatica: false      # N9.517: true = si la última recogida tiene más de `validacion.datos_max_dias` − 1 días, la revisión diaria lanza la semanal
-  fases_no_criticas: [informe, portadas, referencias, auditoria]   # D.1.1/D.6.2/N9.308: si fallan se apunta el aviso y la ejecución sigue (una portada rota no para web ni validar)
+  fases_no_criticas: [artistas, informe, portadas, referencias, auditoria]   # `artistas` (N9.81-C-T-A7): si Wikidata, Deezer o ListenBrainz cortan, se para y se avisa, pero la web sale con lo que había. D.1.1/D.6.2/N9.308: si fallan se apunta el aviso y la ejecución sigue (una portada rota no para web ni validar)
   codigo_parcial: 75             # código de salida del pipeline cuando se para por tiempo (EX_TEMPFAIL): no es éxito ni fallo
   punto_control:
     cada_minutos: 30             # subida periódica de las cachés pequeñas mientras una fase sigue en marcha
@@ -473,6 +477,9 @@ persistencia:
 
 # Validación automática de todas las capas (scraper/validar.py). Umbrales de cada comprobación.
 validacion:
+  frase_min_pct: 50          # % de reseñas con su frase
+  canciones_min_pct: 60      # % de fichas con lista de canciones
+  capturas_dias: 8           # días máximos desde las últimas capturas de pantalla
   # N9.103-7.4: fase del pipeline que produce lo que mide cada capa de requisitos (la «dueña» a quien avisar); una capa que no
   # está aquí se dueña a sí misma. Se puede fijar un requisito concreto con `duena:` en data/requisitos.yaml.
   fase_duena_por_capa: {alcance: recoger, descubrimiento: recoger, fuentes: recoger, reglas: clasificar, clasificacion: clasificar,
@@ -576,6 +583,7 @@ web:
   # N9.103-6.11: RSS de «todo», de cada familia y de los subgéneros más grandes (≥ subgeneros_min_discos y, en total, ≤ max_ficheros). Los pequeños no tienen RSS propio
   rss: {max_ficheros: 40, subgeneros_min_discos: 30}
   # N9.103-6.10: tope en bytes del fichero MÁS GRANDE de cada tipo (scraper/web/manifiesto.py trae los valores por defecto); si uno se pasa, la generación falla
+  caida_maxima_pct: 10      # N9.106-B4: publicar.yml no publica si faltan más de este % de discos o reseñas (en total o en un año) frente a la web que hay puesta
   presupuesto_bytes: {inicio: 1500000, inicio_resto: 3000000, base: 100000, anio: 4000000, artistas: 1000000, fichas: 400000, paginas_disco: 60000, rss: 120000}
   # N4.11: un disco es «destacado» con la misma regla para todos los años: nota ponderada (la de «Lo mejor») ≥ nota_ponderada,
   # o estar en `listas` o más listas de fin de año (hoy ≈ 14-15 % de los discos de 2025 y de 2026)

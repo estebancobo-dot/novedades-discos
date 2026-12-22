@@ -85,12 +85,14 @@ def main():
     if "--previa" in sys.argv:
         return regenerar_previa()
     config = cargar_config()
-    comun._ATOMICO = True
-    comun._PENDIENTES.clear()
-    shutil.rmtree(comun.ruta("site/.nuevo"), ignore_errors=True)
     tax = cargar_yaml(config["rutas"]["taxonomia"])
     with open(comun.ruta(config["rutas"]["discos"]), encoding="utf-8") as f:
         discos = json.load(f)
+    if not discos:                                     # N9.106-B4: con cero discos la web anterior se queda como está
+        raise SystemExit("Web: data/discos.json no tiene ningún disco; no se toca la web")
+    comun._ATOMICO = True
+    comun._PENDIENTES.clear()
+    shutil.rmtree(comun.ruta("site/.nuevo"), ignore_errors=True)
     discos, fuera = publicables(discos, config)       # N9.478: una regla nueva vale ya, sin esperar a que otra carga reclasifique
     if fuera:
         print(f"Web: {len(fuera)} se quedan fuera (no son discos o repiten identificador): " + " · ".join(f"{d['artista']} – {d['titulo']}" for d in fuera[:12]))
@@ -330,6 +332,6 @@ def main():
     for tipo, r in escribir_entidades(base).items():          # N9.325: entidades de data/entidades.yaml con registros en el almacén (hoy ninguna)
         print(f"{tipo}: {r['paginas']} páginas" + (f" · FUERA DE PRESUPUESTO: {', '.join(r['excedidas'])}" if r['excedidas'] else ""))
     _intercambiar_carpetas(base)
-    escribir_manifiesto(base, actualizado, cfg_web.get("presupuesto_bytes"))          # N9.103-6.10: falla si un tipo de fichero se pasa de su presupuesto
+    escribir_manifiesto(base, actualizado, cfg_web.get("presupuesto_bytes"), discos)          # N9.103-6.10: falla si un tipo de fichero se pasa de su presupuesto
     marcar_modo(base, "completa", paginas_disco=n_pag)
     print(f"site/data/discos.json: {len(salida)} discos · {n_pag} páginas de disco · RSS y calendarios generados")

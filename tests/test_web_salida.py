@@ -64,3 +64,42 @@ def test_manifiesto_mide_por_tipo_y_falla_si_se_pasa(tmp_path):
     with pytest.raises(SystemExit) as e:
         manifiesto.escribir_manifiesto(str(tmp_path), "2026-12-13", {"anio": 99})
     assert "anio" in str(e.value)
+
+
+def test_no_se_publica_una_web_que_ha_perdido_discos(tmp_path, monkeypatch, capsys):
+    """N9.106-B4: publicar.yml compara con la web puesta: un 30 % menos (o un año entero, aunque el total apenas baje) no se publica."""
+    import io
+    import urllib.request
+    discos = lambda n25, n26: [{"fecha": "2025-03-01", "resenas": [1]}] * n25 + [{"fecha": "2026-03-01", "resenas": []}] * n26
+    viva = manifiesto.cuentas(discos(1000, 9000))
+    assert viva == {"discos": 10000, "resenas": 1000, "discos 2025": 1000, "resenas 2025": 1000, "discos 2026": 9000, "resenas 2026": 0}
+    (tmp_path / "data").mkdir()
+
+    def publica(n25, n26, contesta=True):
+        manifiesto.escribir_manifiesto(str(tmp_path), "2026-12-22", {}, discos(n25, n26))
+
+        def abrir(url, timeout=0):
+            if not contesta:
+                raise OSError("sin red")
+            return io.BytesIO(json.dumps({"cuentas": viva}).encode())
+        monkeypatch.setattr(urllib.request, "urlopen", abrir)
+        return manifiesto.comparar_con_publicada(str(tmp_path), "https://x.test/", 10) == 0
+    assert publica(1000, 9000) and publica(950, 8800) and publica(1100, 9500)
+    assert not publica(1000, 6000) and not publica(300, 9600) and "discos 2025: 1000 → 300" in capsys.readouterr().out
+    assert publica(1000, 6000, contesta=False) and not publica(0, 0, contesta=False)
+
+
+def test_con_cero_discos_la_web_y_las_fotos_no_se_tocan(tmp_path, monkeypatch):
+    from scraper import portadas
+    from scraper.web import comun, principal
+    (tmp_path / "discos.json").write_text("[]")
+    cfg = {"rutas": {"discos": "discos.json", "taxonomia": "data/taxonomia.yaml"}, "web": {}}
+    monkeypatch.setattr(comun, "ruta", lambda p: str(tmp_path / p))
+    monkeypatch.setattr(principal, "cargar_config", lambda: cfg)
+    monkeypatch.setattr("sys.argv", ["web"])
+    with pytest.raises(SystemExit, match="ningún disco"):
+        principal.main()
+    monkeypatch.setattr(portadas, "ruta", lambda p: str(tmp_path / p))
+    monkeypatch.setattr(portadas, "cargar_config", lambda: cfg)
+    with pytest.raises(SystemExit, match="ningún disco"):
+        portadas.main()

@@ -188,7 +188,7 @@ Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o un
 - Si falta artistas, popularidad o fama, se para (`exigir_entradas`). Si un fichero pasa de su tope, se para (`manifiesto.py:58`): el de 2025 va al 78 %.
 - Las carpetas se cambian de golpe al terminar; los ficheros sueltos, no.
 - Pesos: por disco 82 MB, artistas 44, buscar 37, fichas 29, género 20, años 6. Cada disco está en 8 clases de fichero.
-- `publicar.yml` genera la web entera otra vez, borra `discos.json`, publica y comprueba la web real en un móvil simulado.
+- `publicar.yml` genera la web entera otra vez, borra `discos.json`, publica y comprueba la web real en un móvil simulado. Antes compara con la web puesta y no publica si faltan más del 10 % de discos o reseñas, en total o en un año (`web.caida_maxima_pct`; a propósito: «aceptar_menos»).
 - `discos.json` (6 MB) solo sirve a las pruebas y a la validación.
 - Las entidades nuevas se declaran en `data/entidades.yaml` (probado con una de juguete; los sellos aún no lo usan).
 

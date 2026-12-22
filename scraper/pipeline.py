@@ -236,7 +236,8 @@ def punto_de_control(mensaje: str, p_estado: str, config: dict | None = None) ->
     rutas = [r for r in [_rel(p_estado), "docs/estado.md", *rutas_punto_control(config)] if r]
     try:
         from .punto_control import preparar_copia
-        preparar_copia(config)                   # N9.102-P3: el fichero del almacén (WAL) se copia completo
+        if not preparar_copia(config) and os.path.exists(os.path.join(RAIZ, (config.get("rutas") or {}).get("almacen") or "data/novedades.db")):
+            print("!! El almacén estaba ocupado: este punto de control va sin lo último que se ha escrito; lo lleva el siguiente", flush=True)      # N9.102-P3: el fichero del almacén (WAL) se copia completo
         git_guardar(mensaje, rutas=rutas, config=config)
         return True
     except Exception as e:                       # noqa: BLE001

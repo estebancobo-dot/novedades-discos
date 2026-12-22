@@ -876,16 +876,17 @@ def cerrar_todos() -> None:
 
 
 def checkpoint_fichero(path: str) -> bool:
-    """Desde OTRO proceso (el orquestador antes de subir el fichero a git): pasa el WAL al principal. False si no hay fichero o está ocupado."""
+    """Desde OTRO proceso (el orquestador antes de subir el fichero a git): pasa el WAL al principal. False si no hay fichero o está ocupado
+    (N9.452: `wal_checkpoint` no da error si otro lo tiene cogido, lo dice en su primera columna; antes se daba por hecha una copia sin lo último)."""
     if not os.path.exists(path):
         return False
     try:
         c = sqlite3.connect(path, isolation_level=None, timeout=30)
         try:
-            c.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+            ocupado = c.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0]
         finally:
             c.close()
-        return True
+        return not ocupado
     except sqlite3.Error:
         return False
 

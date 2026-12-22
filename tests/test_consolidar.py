@@ -151,3 +151,28 @@ def test_listas_y_avisos_no_son_discos_sin_esperar_a_una_carga():
     assert no == d(fuera) and si == d(dentro)
     a, b = {"id": "x", "artista": "A", "titulo": "T", "resenas": []}, {"id": "x", "artista": "A", "titulo": "T", "resenas": [1]}
     assert publicables([a, b], cargar_config()) == ([b], [a])
+
+
+def test_una_grabacion_antigua_de_radio_no_es_una_novedad():
+    """N9.540: se descartan al publicar, sin esperar a una carga; un directo o un disco que habla de la radio se quedan."""
+    from scraper.config import cargar_config
+    from scraper.consolidar import publicables
+    fuera = ["Paradise Theater, Boston, July 16th, 1978 (Remastered, Live On Broadcasting)", "Live, Cold & Ugly – Live Broadcast Recording 1993",
+             "Python Boot (Buffalo '74 WNEW broadcast)", "Live in Germany (Official Radio Broadcast, 2004)"]
+    dentro = ["Broadcast to the Surf Ballroom", "BBC Radio 6 Music Sessions", "Live at Third Man Records", "PublicBroadcast", "Radio!! Radio!!", "1989"]
+    si, no = publicables([{"artista": "X", "titulo": t} for t in fuera + dentro], cargar_config())
+    assert [d["titulo"] for d in no] == fuera and [d["titulo"] for d in si] == dentro
+
+
+def test_lo_que_solo_dice_una_fuente_que_se_equivoca_espera_confirmacion():
+    """N9.571: el calendario de Ultimate Classic Rock trae reediciones y Whiskey Riff, titulares leídos como artista: no se publican hasta que alguien más lo diga."""
+    import datetime as dt
+    from scraper.consolidar import sin_confirmar
+    hoy, esperas = dt.date(2026, 12, 22), {"ucr_lanzamientos": 14, "whiskeyriff": "siempre"}
+    d = lambda *fuentes, fecha="2026-04-17", **x: {"fuentes": [{"id": f} for f in fuentes], "fecha": fecha, **x}
+    assert sin_confirmar(d("ucr_lanzamientos"), esperas, hoy) and sin_confirmar(d("whiskeyriff", fecha="2027-02-01"), esperas, hoy)
+    assert not sin_confirmar(d("ucr_lanzamientos", fecha="2026-12-18"), esperas, hoy)            # recién salido: se le da tiempo
+    assert not sin_confirmar(d("ucr_lanzamientos", fecha="2027-03-05"), esperas, hoy)            # anunciado para 2027: sale en Próximos
+    assert not sin_confirmar(d("ucr_lanzamientos", "loudwire"), esperas, hoy)
+    assert not sin_confirmar(d("ucr_lanzamientos", mbid="x"), esperas, hoy) and not sin_confirmar(d("whiskeyriff", resenas=[{}]), esperas, hoy)
+    assert not sin_confirmar(d("loudwire"), esperas, hoy) and not sin_confirmar(d(), esperas, hoy)

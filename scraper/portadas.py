@@ -646,6 +646,8 @@ def main() -> int:
     pc = cfg.get("portadas") or {}
     hoy = dt.date.today()
     discos = json.load(open(ruta(cfg["rutas"]["discos"]), encoding="utf-8"))
+    if not discos:                                     # N9.106-B4: sin discos, todas las copias parecerían sobrar
+        raise SystemExit("Portadas: data/discos.json no tiene ningún disco; no se toca ninguna imagen")
     from .portadas_anio import RX_CAA as RX_ANIO, bajar_listas, navegador      # N9.503: las que ya están en el repositorio de su año no se copian aquí
     if (cfg.get("portadas_anio") or {}).get("repositorios"):
         print(f"Portadas en los repositorios de cada año: {bajar_listas(cfg, navegador(cfg))}")

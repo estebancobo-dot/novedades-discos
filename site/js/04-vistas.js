@@ -20,10 +20,11 @@ function ordenFama(ds) {
 }
 // Rejilla de una semana o un día: los conocidos a la vista y los poco conocidos (1–2 puntos) plegados detrás de un
 // botón, para que no tapen a los importantes. Si casi todos son poco conocidos, se enseñan al menos MIN_VISIBLES.
-const MIN_VISIBLES = 8;
+const MIN_VISIBLES = 8, MAX_POR_ARTISTA = 2;
 function rejillaFama(ds) {
-  const n = Math.max(MIN_VISIBLES, ds.filter(d => (d.interes || 0) >= 3).length);
-  const vis = ds.slice(0, n), resto = ds.slice(n);
+  // N9.498: de un artista poco conocido, dos a la vista como mucho (Rumonoise, 249 discos en un año, llenaba los días flojos)
+  const n = Math.max(MIN_VISIBLES, ds.filter(d => (d.interes || 0) >= 3).length), vis = [], resto = [], de = {};
+  for (const d of ds) ((d.interes || 0) >= 3 || (vis.length < n && (de[d.artista] = (de[d.artista] || 0) + 1) <= MAX_POR_ARTISTA) ? vis : resto).push(d);
   return `<div class="rejilla">${vis.map(tarjeta).join("")}</div>` + (resto.length
     ? `<button class="mas menos-conocidos" aria-expanded="false">${t("inicio.menos_conocidos", { n: resto.length })}</button>
        <div class="rejilla" hidden><template>${resto.map(tarjeta).join("")}</template></div>` : "");

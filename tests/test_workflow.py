@@ -384,3 +384,15 @@ def test_ninguna_comprobacion_pierde_su_resultado_en_una_tuberia():
     assert not malas, malas
     t = open(os.path.join(RAIZ, ".github/workflows/publicar-rama.yml"), encoding="utf-8").read()
     assert "--puerta --base=/tmp/validacion_base.json > puerta.txt || puerta=$?" in t and 'exit "$puerta"' in t
+
+
+def test_toda_prueba_de_navegador_la_lanza_alguien():
+    """N9.545: siete guiones no los lanzaba nadie; uno de ellos habría visto que Mi música no enseñaba los artistas que sigues."""
+    from pathlib import Path
+    raiz = Path(__file__).resolve().parents[1]
+    a_mano = {"rendimiento.cjs", "servidor.mjs"}                     # manuales a propósito (docs/web.md, «Qué se mide solo»)
+    lanza = "".join(p.read_text(encoding="utf-8") for p in [*raiz.glob(".github/workflows/*.yml"), *raiz.glob("tests/e2e/*.sh")])
+    guiones = {p.name for p in raiz.glob("tests/e2e/*.*js")}
+    usados = {g for g in guiones if g in lanza}
+    usados |= {g for g in guiones for u in usados if g in (raiz / "tests/e2e" / u).read_text(encoding="utf-8")}
+    assert guiones - usados - a_mano == set()

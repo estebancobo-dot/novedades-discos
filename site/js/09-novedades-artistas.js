@@ -108,6 +108,7 @@ function iniciarImportar() {
   };
 }
 function novedadesYAvisos(recalcular) {
+  if (INICIO_PENDIENTE && AVISOS.desde && misArtistas().size) cargarInicio().then(() => novedadesYAvisos(false));      // N9.570: entrando por Mi música los discos nuevos aún no están
   AVISOS.nuevos = novedadesDeMisArtistas(AVISOS.desde);
   if (recalcular) try { sessionStorage.removeItem("nd:aviso_nuevos"); } catch (e) { /* ok */ }
   pintarAvisos();
