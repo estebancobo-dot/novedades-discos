@@ -1,7 +1,7 @@
 # N9.78: límites de la carga de la portada; los comprueba tests/e2e/web.mjs (X102). Se miden sin comprimir contra el servidor de la prueba.
 # Subirlos exige una razón escrita aquí; bajarlos, cuando una mejora lo permita.
-carga_kb_max: 3500        # medido 13-dic: 2.760 KB sin comprimir (inicio.json 1,4 MB + previa + código + textos); margen del 25 %
-carga_peticiones_max: 24      # medido 13-dic: 16 peticiones; desde 14-dic cuenta solo lo que no es portada (código, datos, textos)
+carga_kb_max: 2600        # medido 22-dic: 2.016 KB sin comprimir (N9.109; antes 3.500); margen del 25 %
+carga_peticiones_max: 18      # medido 22-dic: 14 peticiones (antes, tope 24); no cuenta las portadas
 carga_portadas_max: 40        # portadas pedidas en la carga: previa + banda del 400 % tras 1 s (N9.111); medido 19-dic: 27 con portadas propias de 400 px
 # N9.88 (A14): abrir directamente ?artista= en la web PUBLICADA (tests/e2e/rendimiento.cjs, caso «artista_directo», perfil móvil medio).
 # Medido 13-dic en la publicada (Deerhoof): 1,9 MB por la red, 11 peticiones, 1,7 s (inicio.json + dos años de discos). El presupuesto
@@ -45,14 +45,10 @@ fluidez_en_blanco_max: 0                        # fotogramas con la lista vacía
 
 # N9.102-4.1 (W1): presupuesto de la primera pantalla y del DOM, medido por tests/e2e/fluidez.cjs (móvil 412 px, CPU ×4, 4G; KB = los que bajan de verdad hasta ver las
 # primeras tarjetas, sin comprimir las imágenes simuladas: se cuenta lo que pesan las de verdad según su ancho y formato). El objetivo es el de docs/web.md «N9.102-4» §4.
-# Medido el 13-dic-2026 (local, datos de la rama datos) ANTES de W4 (primera.json): primera pantalla 554 KB (517 KB de red: inicio.json comprimido ≈ 400 KB + código + CSS; 37 KB de portadas),
-# porque la web aún baja todo el índice de inicio. Mientras W4 no esté hecha, el tope no se puede exigir en verde: `fluidez_primera_pantalla_kb_max` lleva el objetivo (150) y
-# `fluidez_primera_pantalla_kb_hoy` el límite que sí se exige (empeorar lo medido falla); al hacer W4 se borra `_hoy` y se exige 150.
-fluidez_primera_pantalla_kb_max: 150
-# 22-dic-2026: medido 524 KB con las portadas por año (el 14-dic eran 1.025, con las de Deezer). Vuelve a bajar cuando estén copiadas todas las de 2026. Tarea N9.109.
-fluidez_primera_pantalla_kb_hoy: 650
-fluidez_nodos_3_scrolls_max: 1500         # elementos de #contenido tras 3 desplazamientos de una pantalla (objetivo de W7, «ventana de tarjetas»)
-fluidez_nodos_3_scrolls_hoy: 4000         # exigido hoy (medido 13-dic: 3.539 elementos con 186 tarjetas); baja a 1.500 al hacer W7
+# 22-dic-2026 (N9.109): un solo tope por medida, el que se exige. Medido en GitHub: 486 KB (310 de datos, código y estilos, más 176 de 12 portadas) y 1.349 elementos; el 14-dic eran
+# 1.025 KB y 4.195. El objetivo de 150 KB del 13-dic se retira: era para los datos (inicio.json, 143 KB, lo cumple) y con 12 portadas de unos 15 KB no cabe.
+fluidez_primera_pantalla_kb_max: 600      # 486 en GitHub y 524 en local; margen del 15 % por las portadas de cada semana
+fluidez_nodos_3_scrolls_max: 1500         # elementos del documento tras 3 desplazamientos de una pantalla
 fluidez_imagen_kb_max: 120                # ninguna imagen del recorrido pesa más (las simuladas pesan según ancho/formato; las propias, su tamaño real)
 fluidez_hosts_imagen_max: 0               # peticiones de imagen a un host que no está en `imagen_hosts` (W2)
 # N9.102-4.2 (W2): hosts de los que la web puede pedir portadas. Cualquier otro (revistas: americana-uk.com pesó 836 KB en una portada) solo se enseña si hay copia propia reducida
