@@ -42,7 +42,7 @@ from .http import guardar_json
 FASES = cargar_fases()
 # Valores por defecto; los reales salen de data/config.yaml → persistencia (N9.84/A21)
 CADUCIDAD_DIAS = 7          # una ejecución a medias más antigua no se reanuda: se empieza otra (cada reanudación renueva el plazo: «renovada»)
-GIT_RUTAS = ["data", "docs", "site/data", "site/rss", "site/cal", "site/img", "site/index.html"]   # index.html: la previa de la portada depende de los datos
+GIT_RUTAS = ["data", "docs", "site/img", "site/index.html"]   # index.html: la previa de la portada depende de los datos
 CODIGO_PARCIAL = 75
 FUERA_DE_GIT = {"cache_http": "data/cache/http", "cache_lecturas": "data/cache/lecturas", "indice_volcado_mb": "data/cache/volcado_mb.jsonl.gz",
                 "indice_volcado_artistas": "data/cache/volcado_artistas.jsonl.gz",
@@ -223,7 +223,7 @@ def git_guardar(mensaje: str, rutas: list[str] | None = None, config: dict | Non
     A1 (N9.84): las cachés de páginas y lecturas NO se añaden (el `-f` fuerza lo ignorado, pero con esas rutas excluidas) y,
     si una rama las tenía ya versionadas, se sacan del índice con `git rm --cached` (los ficheros siguen en disco)."""
     config = config if config is not None else cargar_config()
-    fuera = rutas_fuera_de_git(config)
+    fuera = rutas_fuera_de_git(config) + list(_pers(config).get("se_rehace") or [])
     extra = []
     try:                                        # N9.81-H: el fichero único de candidatos (al 111 % de 50 MiB) se parte antes de subir, también en paradas parciales
         p_cand = os.path.join(RAIZ, (config.get("rutas") or {}).get("candidatos", "data/candidatos.json"))
@@ -541,6 +541,9 @@ def _main(args: list[str]) -> int:
     for nombre, modulo, extra in pendientes(estado):
         if _PARANDO.is_set():
             return _cerrar_parcial(p_estado, estado, config, git, None, "tiempo")
+        if nombre == "validar" and _pers(config).get("se_rehace") and not os.path.exists(os.path.join(RAIZ, "site/data/discos.json")):
+            print("La web no está hecha en esta máquina (no se guarda en `datos`): se genera antes de validar.", flush=True)
+            _correr([sys.executable, "-u", "-m", "scraper.punto_control", "scraper.web"], espera_parada)
         if not modulo_existe(modulo):                       # N9.537: antes se daba por hecha y la carga acababa en verde sin esa fase
             estado["fases"][nombre] = {"estado": "fallida", "nota": f"no existe el módulo {modulo}", "fin": ahora()}
             _guardar(p_estado, estado)

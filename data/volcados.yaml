@@ -2,7 +2,8 @@
 # añadir otro (label, area…) es añadir aquí una entrada, no escribir código. Se lee en streaming: los .tar.xz no caben en memoria.
 base: https://data.metabrainz.org/pub/musicbrainz/data/json-dumps/
 salida: data/cache/volcado_artistas.jsonl.gz     # un solo fichero (caché de Actions: una ruta); 1.ª línea = cabecera, última = cierre con los recuentos
-discogs: {base: "https://data.discogs.com/", minimo_letras: 80, letras: 600}   # N9.412: volcado mensual (CC0) con el texto de presentación de los artistas sin Wikipedia
+# 22-dic: apagado. data.discogs.com respondió 403 al proceso de GitHub (bloqueo): se para y no se busca otra vía. Volver a encenderlo, solo si Discogs lo permite.
+discogs: {activo: false, base: "https://data.discogs.com/", minimo_letras: 80, letras: 600}   # N9.412: volcado mensual (CC0) con el texto de presentación de los artistas sin Wikipedia
 max_dias: 14                                     # un índice más viejo que esto no se usa: artistas vuelve a la API
 volcados:
   artistas:
