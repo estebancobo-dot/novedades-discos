@@ -132,6 +132,7 @@ class Navegador:
         self.ua_mb = config["identificacion"]["user_agent_musicbrainz"]
         self.intervalo_def = float(p["intervalo_por_defecto"])
         self.intervalos = {_sin_www(k): float(v) for k, v in (p.get("intervalos") or {}).items()}
+        self.cabeceras_host: dict[str, dict[str, str]] = {}      # claves de acceso: van en la cabecera y no se guardan con la página
         self.timeout = p.get("timeout", 30)
         self.robots = p.get("respetar_robots_txt", True)
         self.apis = list(p.get("apis_documentadas") or [])
@@ -607,6 +608,7 @@ class Navegador:
         if not self._permitido(url):
             raise Prohibido(f"robots.txt de {host} no permite {url}")
         cab = {"User-Agent": self._ua(url), "Accept-Language": "en-US,en;q=0.8"}
+        cab.update(self.cabeceras_host.get(host, {}))
         if acepta:
             cab["Accept"] = acepta
         # E1: con una copia caducada que trae validadores, se pregunta «¿ha cambiado?» y la web puede contestar 304 sin cuerpo
