@@ -9,7 +9,7 @@ def test_cada_comprobacion_nombrada_existe():
     reqs = yaml.safe_load(open(f"{RAIZ}/data/requisitos.yaml", encoding="utf-8"))["requisitos"]
     assert len(reqs) >= 140 and len({r["id"] for r in reqs}) == len(reqs)
     faltan = [(r["id"], n) for r in reqs for n in r["comprobaciones"]
-              if not n.startswith("web:") and n not in validar.COMPROBACIONES]
+              if not n.startswith(("web:", "prueba:")) and n not in validar.COMPROBACIONES]
     assert not faltan, faltan
 
 

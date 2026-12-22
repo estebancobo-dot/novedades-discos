@@ -80,7 +80,6 @@ def _clonar(remoto, trabajo):
         _git(trabajo, "init", "-q", "-b", "main")
         _git(trabajo, "remote", "add", "origin", str(remoto))
         os.makedirs(trabajo / "data")
-        shutil.copy(os.path.join(RAIZ, "data/plan_cierre.yaml"), trabajo / "data/plan_cierre.yaml")
         with open(os.path.join(RAIZ, "data/config.yaml"), encoding="utf-8") as f:
             cfg = yaml.safe_load(f)
         claves = {}

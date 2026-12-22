@@ -36,6 +36,11 @@ def sin_prueba(tareas):
     return [x["id"] for x in tareas if x["estado"] == "hecha" and not prueba_de(x)]
 
 
+def prueba_existe(nodo):
+    """`tests/fichero.py::funcion` o solo el fichero."""
+    return not pruebas_rotas([{"id": "", "prueba": nodo}])
+
+
 def pruebas_rotas(tareas):
     """Pruebas citadas que ya no existen: ni el fichero ni la función."""
     rotas, textos = [], {}

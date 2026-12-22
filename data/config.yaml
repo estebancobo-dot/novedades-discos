@@ -404,7 +404,6 @@ rutas:
   requisitos: data/requisitos.yaml
   validacion: data/validacion.json           # resultado de la última validación (rama datos; puede faltar)
   validacion_web: data/validacion_web.json   # resultado de la prueba en navegador (rama datos; puede faltar)
-  plan_cierre: data/plan_cierre.yaml
 
 # Datos de artista (scraper/artistas.py, W7): origen y discografía de MusicBrainz (≤ 1 petición/s) y popularidad
 # de cada disco en ListenBrainz (en lotes, sin clave).

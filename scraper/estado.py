@@ -3,8 +3,7 @@
 Lo escriben solos el orquestador (al empezar y al acabar cada fase) y la validación. Junta:
 - cuánto está hecho: requisitos en verde (data/validacion.json) y peticiones del chat cumplidas (data/peticiones.yaml);
 - qué está en marcha: la ejecución de data/estado_pipeline.json (fase actual y cuántas van);
-- qué falta y cuántos días: data/plan_cierre.yaml (cada paso está hecho cuando sus requisitos están en verde; los días
-  son la estimación escrita en ese archivo);
+- qué falta: las tareas abiertas de data/tareas.yaml, por bloques, y lo que está en rojo con la tarea que lo arregla;
 - cada petición pendiente con los requisitos que le faltan."""
 from __future__ import annotations
 
@@ -93,7 +92,21 @@ def resumen_fases_md(estado: dict) -> str:
     return "\n".join(L) + "\n"
 
 
-def texto_estado(val: dict, pipeline: dict | None, plan: dict, fases_orden: list[str], ahora: str, fuentes_artistas: dict | None = None) -> str:
+def lineas_tareas(tareas: list[dict]) -> list[str]:
+    """N9.493: lo que falta, por bloques de data/tareas.yaml. Sin días: no hay una medida honesta de cuánto tarda cada tarea."""
+    from collections import Counter
+    if not tareas:
+        return ["No queda ninguna tarea abierta."]
+    por = {}
+    for t in sorted(tareas, key=lambda t: t["orden"]):
+        por.setdefault(t["bloque"], Counter())["en_curso" if t["estado"] == "en_curso" else "pendiente"] += 1
+    n = sum(sum(c.values()) for c in por.values())
+    L = [f"**{n} tareas abiertas** (la lista entera, por orden, en `docs/tareas.md`). «A medias» = hecha en parte, o hecha y a la espera de verla en una carga o en la web.", "",
+         "| Bloque | Sin empezar | A medias |", "|---|---:|---:|"]
+    return L + [f"| {b} | {c['pendiente']} | {c['en_curso']} |" for b, c in por.items()]
+
+
+def texto_estado(val: dict, pipeline: dict | None, tareas: list[dict], fases_orden: list[str], ahora: str, fuentes_artistas: dict | None = None) -> str:
     t = val.get("totales") or {}
     total = sum(t.values()) or 1
     req = val.get("requisitos") or {}
@@ -127,22 +140,12 @@ def texto_estado(val: dict, pipeline: dict | None, plan: dict, fases_orden: list
         fin = (pipeline or {}).get("fin", "")
         L.append(f"- Nada. Último proceso de datos terminado el {fin[:16].replace('T', ' ') or '—'} UTC. "
                  "El siguiente se lanza a mano (cada día se retoma solo lo que quede a medias).")
-    L += ["", "## Qué falta para terminar", "",
-          "Un paso está hecho cuando todos sus requisitos están en verde. Los días son estimación.", "",
-          "| Paso | Qué | Estado | Requisitos que faltan | Días |", "|---|---|---|---|---:|"]
-    quedan = quedan_opc = 0.0
-    for p in plan.get("pasos") or []:
-        faltan = [r for r in p.get("requisitos") or [] if (req.get(r) or {}).get("estado") != "ok"]
-        dias = float(p.get("dias") or 0)
-        tipo = " (opcional)" if p.get("opcional") else (" (continuo)" if p.get("continuo") else "")
-        if faltan:
-            if p.get("opcional") or p.get("continuo"):
-                quedan_opc += dias
-            else:
-                quedan += dias
-        L.append(f"| {p['id']} | {p['que']}{tipo} | {'🟢 hecho' if not faltan else '🔴 falta'} | "
-                 f"{', '.join(faltan) or '—'} | {dias:g} |")
-    L += ["", f"**Quedan unos {quedan:g} días de trabajo** para lo necesario, más {quedan_opc:g} de lo opcional o continuo.", ""]
+    L += ["", "## Qué falta para terminar", ""] + lineas_tareas(tareas) + [""]
+    rojos = [(i, r) for i, r in req.items() if r.get("estado") == "fallo"]
+    L += ["## Qué está mal ahora mismo", ""]
+    L += [f"- 🔴 {i}: {r.get('texto', '')} — {'lo arregla ' + r['tarea'] if r.get('tarea') else '**sin tarea que lo arregle**'}"
+          + (f" (lleva {r['rojo_seguidas']} validaciones seguidas en rojo)" if r.get("rojo_seguidas", 0) > 1 else "") for i, r in rojos] or ["- Nada en rojo."]
+    L.append("")
     from .artistas_metricas import lineas_fuentes
     L += ["## Fuentes de artistas", "", "Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o casi nunca acierta).", ""]
     L += lineas_fuentes(fuentes_artistas) + [""]
@@ -157,8 +160,8 @@ def escribir() -> str:
     from .pipeline import FASES
     val = _json("data/validacion.json", {}) or {}
     pipeline = _json("data/estado_pipeline.json")
-    with open(ruta("data/plan_cierre.yaml"), encoding="utf-8") as f:
-        plan = yaml.safe_load(f) or {}
+    from .tareas import abiertas, cargar
+    tareas = abiertas(cargar())
     ahora = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     from .artistas_metricas import cargar_aportacion
     leer = lambda p, d=None: _json(p, d)
@@ -168,7 +171,7 @@ def escribir() -> str:
         fuentes = cargar_aportacion(leer, rutas)
     except (OSError, ValueError, yaml.YAMLError):
         fuentes = None
-    texto = texto_estado(val, pipeline, plan, [f[0] for f in FASES], ahora, fuentes)
+    texto = texto_estado(val, pipeline, tareas, [f[0] for f in FASES], ahora, fuentes)
     with open(ruta("docs/estado.md"), "w", encoding="utf-8") as f:
         f.write(texto)
     return texto

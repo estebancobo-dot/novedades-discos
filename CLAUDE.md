@@ -10,7 +10,7 @@ corta (límite de tokens, de sesión o semanal).
 | **Dónde estamos, decisiones del usuario y trampas (una página)** | `docs/progreso.md` ← **empieza aquí** |
 | **Siguiente tarea, qué leer antes y cómo se comprueba** | `python -m scraper.tareas --siguiente` (la lista entera, en orden: `docs/tareas.md`, que sale de `data/tareas.yaml`) |
 | Tareas ya hechas, unidas o descartadas, con su motivo (mirar antes de proponer algo) | `data/tareas_cerradas.yaml` |
-| Estado para el usuario: % hecho, en marcha, qué falta y días (se escribe solo) | `docs/estado.md` (pasos en `data/plan_cierre.yaml`) |
+| Estado para el usuario: % hecho, en marcha, qué falta y qué está en rojo (se escribe solo) | `docs/estado.md` (sale de `data/tareas.yaml` y de la validación) |
 | Documentos y cuándo leer cada uno | `docs/README.md` (6 escritos a mano; no crear más) |
 | Cómo se usan los requisitos y preguntas ya contestadas | `docs/requisitos.md` |
 | Requisitos en formato que lee la validación automática | `data/requisitos.yaml` |

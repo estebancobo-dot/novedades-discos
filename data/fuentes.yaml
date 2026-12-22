@@ -896,8 +896,8 @@ fuentes:
   sello: Frontiers Music
   lector: shopify
   fecha_es: alta
-  urls: [https://frontiers-us.shop/collections/new-releases]
-  shopify: {limit: 250, max_paginas: 6, tipos_excluidos: [T-shirt, Bundle, Merch, Gift Card]}
+  urls: [https://frontiers-us.shop/collections/all]      # N9.572: la sección «new-releases» no se actualiza desde enero de 2025
+  shopify: {limit: 250, max_paginas: 10, tipos_excluidos: [T-shirt, Bundle, Merch, Gift Card, Pullover Hoodie, Hoodie]}
   patrones:
     - '^(?P<artista>[^\n]+?) - (?P<titulo>[^\n]+?) - (?P<extra>[^\n]*)$'
 
