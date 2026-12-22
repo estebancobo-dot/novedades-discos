@@ -2120,7 +2120,7 @@ const ctxN9 = async (ancho = 412, extra = {}) => { const c = await navegador.new
   await c.route(u => /^https:\/\/api\.deezer\.com\/artist\/[^/]+\/image/.test(u.href), r => r.fulfill({ status: 200, contentType: 'image/png', body: PNG_1 })); return c; };
 const listoN9 = async (p, url = '') => { await p.goto(BASE + url, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 }); await p.waitForTimeout(500); };
 if (corre('B')) {
-// X58 (N9.2): un título largo se ve en 2 líneas (no se corta en una) y la altura de la tarjeta no depende del título
+// X58 (N9.2): un título largo se ve en 2 líneas (no se corta en una), sin hueco bajo los cortos (N9.556), y las portadas de cada fila siguen alineadas
 for (const ancho of [412, 1280]) {
   const ctx = await ctxN9(ancho); const p = await ctx.newPage();
   await listoN9(p, '?desde=2000-01-01');
@@ -2129,10 +2129,13 @@ for (const ancho of [412, 1280]) {
     const lh = e => parseFloat(getComputedStyle(e).lineHeight) || parseFloat(getComputedStyle(e).fontSize) * 1.2;
     const largos = ts.filter(e => e.textContent.length > 40).slice(0, 5);
     const lineas = e => Math.round(e.getBoundingClientRect().height / lh(e));
-    const alturas = new Set(ts.slice(0, 12).map(e => Math.round(e.getBoundingClientRect().height)));
-    return { n: ts.length, largos: largos.length, dos: largos.every(e => lineas(e) === 2), mas: ts.every(e => lineas(e) <= 2), alturas: [...alturas] };
+    const filas = new Map();      // portadas de la misma rejilla y fila: mismo borde de arriba
+    for (const c of [...document.querySelectorAll('.rejilla')].slice(0, 3).flatMap((g, i) => [...g.querySelectorAll('.tarjeta')].slice(0, 24).map(x => [i, x]))) { const y = c[1].getBoundingClientRect().top, k = c[0] + ':' + Math.round(y / 40); if (!filas.has(k)) filas.set(k, new Set()); filas.get(k).add(Math.round(c[1].querySelector('.portada').getBoundingClientRect().top)); }
+    const torcidas = [...filas.values()].filter(x => Math.max(...x) - Math.min(...x) > 1).length;
+    const hueco = ts.slice(0, 24).filter(e => { const g = document.createRange(); g.selectNodeContents(e); return e.getBoundingClientRect().height - g.getBoundingClientRect().height > 8; }).length;
+    return { n: ts.length, largos: largos.length, dos: largos.every(e => lineas(e) === 2), mas: ts.every(e => lineas(e) <= 2), torcidas, hueco, filas: filas.size };
   });
-  comprobar(r.n > 0 && r.mas && (r.largos === 0 || r.dos) && r.alturas.length === 1, `N9.2 (${ancho} px): títulos largos en 2 líneas (${r.largos} largos), ninguno en más de 2 y misma altura en todas las tarjetas (${r.alturas})`, 'X58');
+  comprobar(r.n > 0 && r.mas && (r.largos === 0 || r.dos) && r.filas > 1 && !r.torcidas && !r.hueco, `N9.2 (${ancho} px): títulos largos en 2 líneas (${r.largos} largos), ninguno en más de 2, sin hueco debajo (${r.hueco}) y portadas alineadas en cada fila (${r.torcidas} torcidas de ${r.filas})`, 'X58');
   await ctx.close();
 }
 // X63 (N9.7): ningún control visible por debajo de 24 px (WCAG 2.5.8; los enlaces dentro de un texto están exentos) y «Ver todo» y casillas con zona de 44 px
