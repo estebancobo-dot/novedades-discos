@@ -7623,9 +7623,13 @@
    "cache_nuevos": 1
   },
   "informe": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-22T03:37:38+00:00",
-   "estimado_seg": 4
+   "estimado_seg": 4,
+   "fin": "2026-12-22T03:37:44+00:00",
+   "segundos": 4,
+   "desviacion_pct": 0.0,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
