@@ -226,9 +226,10 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(gzInicio <= 150 * 1024, `N9.102-4.9: la primera pantalla baja inicio.json de ${(gzInicio / 1024).toFixed(0)} KB comprimidos (tope 150 KB)`, 'X160');
   if (nombre === 'móvil') {
     // la portada se ve solo con el índice de inicio (sin pedir el completo), y un mes antiguo sale cuando llega el completo
-    const q = await ctx.newPage(); const pedidas = [], anios = [];
+    const q = await ctx.newPage(); const pedidas = [], anios = [], meses = [];
     q.on('request', r => { if (r.url().includes('/data/discos.json')) pedidas.push(r.url());
-      const m = r.url().match(/\/data\/anio\/(\d{4})\.json/); if (m) anios.push(m[1]); });
+      const m = r.url().match(/\/data\/anio\/(\d{4})\.json/); if (m) anios.push(m[1]);
+      const n = r.url().match(/\/data\/mes\/([\d-]{7})\.json/); if (n) meses.push(n[1]); });
     await q.goto(BASE, { waitUntil: 'networkidle' });
     const pie = await q.locator('#actualizado').innerText();
     const soloInicio = { tarjetas: await q.locator('[data-seccion="semana"] .tarjeta').count(), completo: pedidas.length,
@@ -243,10 +244,10 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       await q.waitForSelector(`.tarjeta[data-id="${viejo.id}"]`, { timeout: 8000 }).catch(() => {});
       antiguo = await q.evaluate(id => !!document.querySelector(`.tarjeta[data-id="${id}"]`) || [...document.querySelectorAll('template')].some(t => t.content.querySelector(`.tarjeta[data-id="${id}"]`)), viejo.id);      // puede estar entre los plegados (N9.109)
     }
-    // P1: un periodo de un año solo pide el archivo de ese año (los demás años no se descargan)
-    const soloSuAnio = !viejo || (anios.length >= 1 && anios.every(a => a === viejo.fecha.slice(0, 4)));
-    comprobar(soloInicio.tarjetas > 0 && soloInicio.completo === 0 && soloInicio.previa >= fotosPrevia && soloInicio.total && antiguo && soloSuAnio,
-      `la portada se pinta solo con el índice de inicio (${soloInicio.tarjetas} tarjetas, la previa se transforma sin quitarla, el pie cuenta todos los discos) y un mes antiguo aparece al pedir solo su año (${[...new Set(anios)].join(', ')}) [completo ${soloInicio.completo}, previa ${soloInicio.previa}, total ${soloInicio.total}, antiguo ${antiguo}, soloSuAnio ${soloSuAnio}]`, 'U10');
+    // P1 y N9.573: un tramo corto solo pide el fichero de su mes; ningún año entero
+    const soloSuMes = !viejo || (anios.length === 0 && meses.length >= 1 && meses.every(m => m === viejo.fecha.slice(0, 7)));
+    comprobar(soloInicio.tarjetas > 0 && soloInicio.completo === 0 && soloInicio.previa >= fotosPrevia && soloInicio.total && antiguo && soloSuMes,
+      `la portada se pinta solo con el índice de inicio (${soloInicio.tarjetas} tarjetas, la previa se transforma sin quitarla, el pie cuenta todos los discos) y un mes antiguo aparece al pedir solo su mes (${[...new Set([...meses, ...anios])].join(', ')}) [completo ${soloInicio.completo}, previa ${soloInicio.previa}, total ${soloInicio.total}, antiguo ${antiguo}, soloSuMes ${soloSuMes}]`, 'U10');
     await q.close();
   }
   // U6: carga ligera: la portada no pinta cientos de tarjetas de golpe, el índice no pesa de más y al bajar se carga más

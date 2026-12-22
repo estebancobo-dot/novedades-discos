@@ -2,6 +2,7 @@
 # Lo lee scraper/validar.py en cada ejecución. comprobaciones:
 #   nombre        → función de scraper/validar.py (sobre los datos, la configuración o el repositorio)
 #   web:NOMBRE    → comprobación de la prueba en navegador (tests/e2e/web.mjs) con ese nombre
+# `general: true`: mira cómo se trabaja, no lo que se pidió; por sí solo no da por cumplida una petición (N9.544)
 #   []            → todavía sin comprobación automática: sale como "sin comprobar", nunca como hecho
 # Origen del texto: la lista del 28-nov-2026 (R1–R40, M1–M11, A–K y P) y los mensajes del usuario (data/peticiones.yaml).
 # Fases de la web . Una fase se publica en main SOLO si todos sus
@@ -1117,6 +1118,7 @@ requisitos:
   comprobaciones: []
   sin_comprobacion: 'Proceso humano o de redacción: sin medida honesta en validar (buscar una frase en un texto no demuestra nada).'
 - id: P10
+  general: true
   texto: 'Lo largo (recogidas, reclasificación, releer fuentes) se hace en GitHub y no en la sesión: la Action se lanza a mano también en la rama de trabajo y solo publica desde main'
   origen: data/peticiones.yaml (Q074)
   capa: procesos
@@ -1189,6 +1191,7 @@ requisitos:
   comprobaciones:
   - datos_al_dia
 - id: P9
+  general: true
   texto: 'Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo (data/peticiones.yaml)'
   origen: data/peticiones.yaml (Q034, Q044, Q071)
   capa: procesos
@@ -1337,9 +1340,8 @@ requisitos:
   texto: 'La auditoría de mensajes revisa, petición por petición de la web, que la prueba mide lo pedido (con capturas) (Q093)'
   origen: data/peticiones.yaml
   capa: proceso
-  comprobaciones: []
-  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
-  tarea: N9.544
+  comprobaciones:
+  - prueba:tests/test_auditoria.py::test_cumplida_solo_si_se_hizo_lo_pedido
 - id: N3
   texto: 'Velocidad medida de los listados y de la navegación entre ellos; portadas que faltan copiadas a la propia web (Q085)'
   origen: data/peticiones.yaml
@@ -1371,6 +1373,7 @@ requisitos:
   - web:X42
   - web:X43
 - id: N7
+  general: true
   texto: 'Proceso sano: pruebas estables en GitHub y nada se sube con pruebas rotas; cada mensaje del usuario genera su petición y sus tareas (data/tareas.yaml)'
   origen: data/peticiones.yaml (Q095)
   capa: proceso

@@ -79,6 +79,36 @@ def comprobar():
     return problemas(cargar(), _leer(CERRADAS)["max_sin_prueba"])
 
 
+def como_acaba(t):
+    """{id: "abierta" | "hecha" | "descartada"}: una tarea unida a otra acaba como esa otra."""
+    por_id = {x["id"]: x for x in t}
+
+    def fin(i, vistas=()):
+        x = por_id.get(i)
+        if not x or i in vistas:
+            return "descartada"
+        return "abierta" if x["estado"] in ESTADOS_ABIERTOS else fin(x.get("une_con"), (*vistas, i)) if x["estado"] == "unida" else x["estado"]
+    return {i: fin(i) for i in por_id}
+
+
+def tareas_de(peticion):
+    x = peticion.get("tarea") or []
+    return x if isinstance(x, list) else [x]
+
+
+def estado_peticion(peticion, req_mal, generales, acaba):
+    """(estado, qué falta) de una petición del usuario (N9.544). Cumplida: sus requisitos en verde y sus tareas hechas. Si solo cita requisitos generales
+    (`general: true` en data/requisitos.yaml: miran cómo se trabaja, no lo pedido) y ninguna tarea hecha, no hay nada que lo compruebe y se dice."""
+    if peticion.get("rechazada"):
+        return "rechazada", []
+    propias = [r for r in peticion.get("requisitos") or [] if r not in generales]
+    fines = {i: acaba.get(i, "descartada") for i in tareas_de(peticion)}
+    faltan = [r for r in propias if r in req_mal] + [i for i, f in fines.items() if f == "abierta"]
+    if faltan:
+        return "pendiente", faltan
+    return ("cumplida" if propias or "hecha" in fines.values() else "sin_comprobar"), []
+
+
 def listas(t):
     """Abiertas que se pueden empezar ya: sin bloqueo y con lo que necesitan hecho."""
     vivas = {x["id"] for x in t if x["estado"] in ESTADOS_ABIERTOS}

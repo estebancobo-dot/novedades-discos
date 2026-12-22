@@ -92,12 +92,13 @@ def evidencia_requisito(r, val, web):
 
 
 ORDEN = {"fallo": 0, "pendiente": 0.5, "sin_prueba": 1, "datos": 2, "navegador": 3}
-ETIQ = {"pendiente": "⏳ pendiente de una tarea", "fallo": "🔴 falla", "sin_prueba": "🟠 sin prueba", "datos": "🟡 solo datos", "navegador": "🟢 navegador"}
+ETIQ = {"general": "⚪ sin comprobar: solo cita un requisito general", "pendiente": "⏳ pendiente de una tarea", "fallo": "🔴 falla", "sin_prueba": "🟠 sin prueba", "datos": "🟡 solo datos", "navegador": "🟢 navegador"}
 
 
 def auditar():
     pet, reqs, val, web = cargar()
-    filas = []
+    from . import tareas
+    generales, acaba, filas = {r["id"] for r in reqs.values() if r.get("general")}, tareas.como_acaba(tareas.cargar()), []
     for p in pet["peticiones"]:
         niveles, det = [], []
         for rid in p.get("requisitos") or []:
@@ -110,6 +111,10 @@ def auditar():
             nivel = "rechazada"
         else:
             nivel = min(niveles, key=lambda n: ORDEN[n]) if niveles else "sin_prueba"
+            estado, faltan = tareas.estado_peticion(p, set(), generales, acaba)          # N9.544: un requisito general no comprueba lo pedido
+            if nivel in ("datos", "navegador") and estado != "cumplida":
+                nivel = "general" if estado == "sin_comprobar" else "pendiente"
+                det.append("solo cita un requisito general y ninguna tarea hecha" if nivel == "general" else f"faltan {', '.join(faltan)}")
         filas.append({"id": p["id"], "mensaje": p["mensaje"], "tambien": p.get("tambien", []), "pide": p["pide"],
                       "requisitos": p.get("requisitos") or [], "nivel": nivel, "detalle": det})
     return filas, pet
@@ -125,7 +130,7 @@ def escribir(filas, pet):
          "**Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); "
          "naranja = falta la prueba; rojo = falla.**", "",
          "| Evidencia | Peticiones |", "|---|---:|"]
-    for k in ("navegador", "datos", "sin_prueba", "pendiente", "fallo", "rechazada"):
+    for k in ("navegador", "datos", "general", "sin_prueba", "pendiente", "fallo", "rechazada"):
         L.append(f"| {ETIQ.get(k, '⛔ rechazada por una regla tuya')} | {cuenta.get(k, 0)} |")
     L += ["", "## Peticiones por revisar (naranja y rojo)", ""]
     malas = [f for f in filas if f["nivel"] in ("sin_prueba", "fallo")]

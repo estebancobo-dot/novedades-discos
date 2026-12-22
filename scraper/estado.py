@@ -122,7 +122,8 @@ def texto_estado(val: dict, pipeline: dict | None, tareas: list[dict], fases_ord
           f"- **Requisitos**: {t.get('ok', 0)} de {total} en verde (**{100 * t.get('ok', 0) / total:.0f} %**) · "
           + " · ".join(f"{ICONO.get(k, '')} {k.replace('_', ' ')} {v}" for k, v in t.items() if k != "ok"),
           f"- **Tus peticiones del chat**: {pet.get('cumplida', 0)} de {n_pet} cumplidas "
-          f"(**{100 * (pet.get('cumplida') or 0) / (n_pet or 1):.0f} %**); {pet.get('rechazada', 0)} rechazada por una regla tuya",
+          f"(**{100 * (pet.get('cumplida') or 0) / (n_pet or 1):.0f} %**); {pet.get('pendiente', 0)} pendientes, "
+          f"{pet.get('sin_comprobar', 0)} sin nada que las compruebe y {pet.get('rechazada', 0)} rechazada por una regla tuya",
           "- **Fases de la web**: " + " · ".join(f"{k} {v['ok']}/{v['total']}" for k, v in sorted(
               (val.get("fases") or {}).items(), key=lambda kv: int(kv[0][1:]))), ""]
     L += ["## En marcha", ""]
