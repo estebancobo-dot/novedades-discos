@@ -22,6 +22,7 @@ import urllib.parse
 from .clasificar import Taxonomia
 from . import cache_almacen
 from .config import cargar_yaml, ruta
+from .http import guardar_json
 from .lectores import Item, ResultadoFuente
 from .util import normalizar
 
@@ -192,7 +193,11 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
     maximo = int(cfg.get("max_artistas", 1000))
     vec = cfg.get("vecinos") or {}
     p_rd = ruta(config["rutas"].get("cache_radar_deezer", "data/cache/radar_deezer.json"))
-    rd = json.load(open(p_rd, encoding="utf-8")) if os.path.exists(p_rd) else {}
+    try:
+        with open(p_rd, encoding="utf-8") as f:
+            rd = json.load(f)
+    except (OSError, ValueError):       # no existe, o quedó a medias por un corte: se empieza de nuevo en vez de dejar la fuente rota para siempre
+        rd = {}
     ids_dz, relacionados = rd.setdefault("ids", {}), rd.setdefault("relacionados", {})
     dias_rel = int(vec.get("refrescar_dias", 30))
     # N9.103-1.5: presupuesto de peticiones por carga (None = sin tope) y recuerdo de «sin novedades» por artista
@@ -244,47 +249,49 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
             sin_nov.pop(str(aid), None)
 
     vecinos, nombre_vecino = {}, {}
-    # los artistas consultados hace más (o nunca) primero: con presupuesto agotado, la carga siguiente sigue por donde se quedó
-    orden = sorted(nombres[:maximo], key=lambda n: (consultado.get(normalizar(n), ""), n))
-    for i, nombre in enumerate(orden):
-        if not quedan(frac_artistas):
-            omitidos["presupuesto"] += len(orden) - i
-            break
-        k = normalizar(nombre)
-        consultado[k] = hoy.isoformat()
-        if k not in ids_dz:
-            d = json_dz(f"https://api.deezer.com/search/artist?limit=5&q={urllib.parse.quote(nombre)}")
-            if d is None:
-                continue
-            cands = [a for a in d.get("data", []) if normalizar(a.get("name")) == k]
-            ids_dz[k] = cands[0]["id"] if len(cands) == 1 else None        # homónimos: no se adivina
-        aid = ids_dz.get(k)
-        if not aid:
-            continue
-        albumes(aid, nombre)
-        if vec.get("activo"):
-            e = relacionados.get(str(aid))
-            if not e or (hoy - dt.date.fromisoformat(e["fecha"])).days > dias_rel:
-                d = json_dz(f"https://api.deezer.com/artist/{aid}/related?limit=20")
-                if d is not None:
-                    e = relacionados[str(aid)] = {"fecha": hoy.isoformat(),
-                                                  "lista": [[a["id"], a["name"]] for a in d.get("data", []) if a.get("id")]}
-            for vid, vnombre in (e or {}).get("lista", []):
-                if normalizar(vnombre) not in nombres_norm:
-                    vecinos[vid] = vecinos.get(vid, 0) + 1
-                    nombre_vecino[vid] = vnombre
     elegidos = []
-    if vec.get("activo"):
-        minimo = int(vec.get("min_coincidencias", 2))
-        elegidos = sorted((v for v, n in vecinos.items() if n >= minimo), key=lambda v: -vecinos[v])[:int(vec.get("max", 3000))]
-        for i, vid in enumerate(elegidos):
-            if not quedan():
-                omitidos["presupuesto"] += len(elegidos) - i
+    try:
+        # los artistas consultados hace más (o nunca) primero: con presupuesto agotado, la carga siguiente sigue por donde se quedó
+        orden = sorted(nombres[:maximo], key=lambda n: (consultado.get(normalizar(n), ""), n))
+        for i, nombre in enumerate(orden):
+            if not quedan(frac_artistas):
+                omitidos["presupuesto"] += len(orden) - i
                 break
-            albumes(vid, nombre_vecino[vid])
-    os.makedirs(os.path.dirname(p_rd), exist_ok=True)
-    with open(p_rd, "w", encoding="utf-8") as f:
-        json.dump(rd, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+            k = normalizar(nombre)
+            consultado[k] = hoy.isoformat()
+            if k not in ids_dz:
+                d = json_dz(f"https://api.deezer.com/search/artist?limit=5&q={urllib.parse.quote(nombre)}")
+                if d is None:
+                    continue
+                cands = [a for a in d.get("data", []) if normalizar(a.get("name")) == k]
+                ids_dz[k] = cands[0]["id"] if len(cands) == 1 else None        # homónimos: no se adivina
+            aid = ids_dz.get(k)
+            if not aid:
+                continue
+            albumes(aid, nombre)
+            if vec.get("activo"):
+                e = relacionados.get(str(aid))
+                if not e or (hoy - dt.date.fromisoformat(e["fecha"])).days > dias_rel:
+                    d = json_dz(f"https://api.deezer.com/artist/{aid}/related?limit=20")
+                    if d is not None:
+                        e = relacionados[str(aid)] = {"fecha": hoy.isoformat(),
+                                                      "lista": [[a["id"], a["name"]] for a in d.get("data", []) if a.get("id")]}
+                for vid, vnombre in (e or {}).get("lista", []):
+                    if normalizar(vnombre) not in nombres_norm:
+                        vecinos[vid] = vecinos.get(vid, 0) + 1
+                        nombre_vecino[vid] = vnombre
+        if vec.get("activo"):
+            minimo = int(vec.get("min_coincidencias", 2))
+            elegidos = sorted((v for v, n in vecinos.items() if n >= minimo), key=lambda v: -vecinos[v])[:int(vec.get("max", 3000))]
+            for i, vid in enumerate(elegidos):
+                if not quedan():
+                    omitidos["presupuesto"] += len(elegidos) - i
+                    break
+                albumes(vid, nombre_vecino[vid])
+    finally:
+        # N9.511: atómico y también si Deezer bloquea o la red cae a mitad: antes se perdía todo lo preguntado en esa lectura
+        os.makedirs(os.path.dirname(p_rd), exist_ok=True)
+        guardar_json(p_rd, rd, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     res.detalle = (f"{min(len(nombres), maximo)} artistas y {len(elegidos)} relacionados (vecinos); {res.paginas} peticiones"
                    + (f" de {presupuesto}" if presupuesto else "") + f"; omitidos: {omitidos['sin_novedades']} sin novedades recientes, "
                    f"{omitidos['presupuesto']} por presupuesto")

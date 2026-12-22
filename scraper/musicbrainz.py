@@ -172,10 +172,12 @@ class MusicBrainz:
             res = self._buscar(artista, titulo)
             if res is None:          # error de red o bloqueo: no se guarda
                 return None
-            self.cache[k] = res or {"no_encontrado": dt.date.today().isoformat(), "intentos": previos + 1,
-                                    **({"volcado": self.volcado_id} if self.volcado_id else {})}
+            self.cache[k] = {**(res or {"no_encontrado": dt.date.today().isoformat(), "intentos": previos + 1}),
+                             **({"volcado": self.volcado_id} if self.volcado_id else {})}
+            res = self.cache[k]
         if "no_encontrado" in res:
             res = {}
+        self._al_dia(res)
         if not res and intercambiable:
             return self.buscar(titulo, artista, False, completar)
         if res and completar:
@@ -200,11 +202,24 @@ class MusicBrainz:
                 fila = self._json(f"release-group/{gid}?fmt=json&inc=artist-credits")
             if not fila or not fila.get("id"):
                 return None                   # 404 o error de red: no se guarda nada
-            res = self._resultado(fila, 1.0)
+            res = {**self._resultado(fila, 1.0), **({"volcado": self.volcado_id} if self.volcado_id else {})}
             self.cache[k] = res
+        self._al_dia(res)
         if res and completar:
             self.completar(res)
         return res or None
+
+    def _al_dia(self, res: dict) -> None:
+        """N9.514: un disco encontrado se guardaba para siempre: si MusicBrainz cambiaba su fecha (un retraso, o «2026» → el día exacto) o su
+        tipo, no se veía nunca. Con un volcado más nuevo que lo guardado se ponen al día desde el índice local, sin peticiones."""
+        vid = getattr(self, "volcado_id", None)
+        if not res.get("rg") or not vid or res.get("volcado") == vid or not hasattr(self.local, "por_id"):
+            return
+        fila = self.local.por_id(res["rg"]) or {}
+        for campo, origen in (("primera_fecha", "first-release-date"), ("tipo", "primary-type"), ("tipos_secundarios", "secondary-types")):
+            if fila.get(origen):
+                res[campo] = fila[origen]
+        res["volcado"] = vid
 
     def _no_encontrado_vigente(self, res: dict, k: str) -> bool:
         """¿Sigue valiendo un «no encontrado»? Si se buscó con el índice de un volcado, vale hasta que cambie el volcado (no caduca por

@@ -461,6 +461,7 @@ persistencia:
   git_max_mb: 95                 # N9.487: un fichero más grande no se sube (GitHub rechaza la subida entera a partir de 100)
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 7    # una ejecución a medias más antigua no se reanuda; cada reanudación renueva el plazo (N9.302)
+  semanal_automatica: false      # N9.517: true = si la última recogida tiene más de `validacion.datos_max_dias` − 1 días, la revisión diaria lanza la semanal
   fases_no_criticas: [informe, portadas, referencias, auditoria]   # D.1.1/D.6.2/N9.308: si fallan se apunta el aviso y la ejecución sigue (una portada rota no para web ni validar)
   codigo_parcial: 75             # código de salida del pipeline cuando se para por tiempo (EX_TEMPFAIL): no es éxito ni fallo
   punto_control:

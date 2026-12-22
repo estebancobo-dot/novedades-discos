@@ -22,3 +22,12 @@ def test_informe_sin_textos_obsoletos():
     """D.1.4: el informe no lleva la «primera carga» ni la ventana fija de 5 meses: salen de los datos y de config.yaml."""
     fuente = open("scraper/informe.py", encoding="utf-8").read()
     assert "primera carga" not in fuente and "(5 meses atrás)" not in fuente
+
+
+def test_los_enlaces_de_la_web_a_documentos_del_repositorio_existen():
+    """N9.519: el enlace «Fuentes» del pie apuntaba a docs/fuentes.md, que ya no existía (404 en la web publicada)."""
+    import re
+    enlaces = re.findall(r"novedades-discos/blob/(\w+)/([^\"#]+)", (DOCS.parent / "site/index.html").read_text(encoding="utf-8"))
+    assert enlaces
+    malos = [ruta for rama, ruta in enlaces if not ((DOCS.parent / ruta).exists() or (rama == "datos" and Path(ruta).name in GENERADOS))]
+    assert not malos, malos

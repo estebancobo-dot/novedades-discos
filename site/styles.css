@@ -599,7 +599,7 @@ main#contenido { min-height: 100vh; }
 .activos .quitar-todo { background: none; color: var(--acento); border-style: dashed; }
 .con-resenas { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; }
 
-/* ===================================================================== W9: navegación (docs/ux-navegacion.md) */
+/* ===================================================================== W9: navegación (docs/web.md) */
 /* cabecera compacta: marca, buscador y Filtros en una fila */
 .cab-fila { flex-wrap: nowrap; }
 .cab-fila .buscar { flex: 1; min-width: 0; }

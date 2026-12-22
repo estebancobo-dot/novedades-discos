@@ -70,10 +70,11 @@ jobs:
           RUN_PRUEBAS: ${{ github.event.workflow_run.id }}
         run: |
           pip install -r requirements.txt
-          # N9.103-7.8: si tras unir main el código es el mismo que acaba de probar `Pruebas` (mismo SHA: main no traía nada nuevo),
-          # el resultado del navegador ya existe (artefactos validacion_web-A/B/C) y no se repite (≈ 5 min y una instalación de Chromium).
+          # N9.103-7.8: si tras unir main el código es el mismo que acaba de probar `Pruebas` (main no traía nada nuevo), el resultado del navegador
+          # ya existe (artefactos validacion_web-A/B/C) y no se repite (≈ 5 min y una instalación de Chromium).
+          # N9.516: se compara el contenido, no el SHA: main siempre lleva la fusión de la publicación anterior, el SHA nunca coincidía y se repetía siempre.
           reutiliza=no
-          if [ -n "$SHA_PROBADO" ] && [ "$(git rev-parse HEAD)" = "$SHA_PROBADO" ]; then
+          if [ -n "$SHA_PROBADO" ] && git diff --quiet "$SHA_PROBADO" HEAD; then
             mkdir -p /tmp/vw
             if gh run download "$RUN_PRUEBAS" -p 'validacion_web-*' -D /tmp/vw && [ "$(ls /tmp/vw/*/*.json 2>/dev/null | wc -l)" = 3 ]; then
               python3 - <<'P'

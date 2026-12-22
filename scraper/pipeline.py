@@ -416,6 +416,10 @@ def _main(args: list[str]) -> int:
         if not estado or estado.get("terminada") or not ejecucion_vigente(estado, estado.get("modo"), utc(), dias):
             # 5-dic: GitHub no lanzó la recogida del sábado. Si la última recogida completa tiene más de una semana,
             # la revisión diaria hace la semanal (incremental) en vez de no hacer nada.
+            # N9.517: el usuario quitó la semanal el 19-dic, pero esto la volvía a lanzar sola a los 8 días: ahora solo con persistencia.semanal_automatica.
+            if not _pers(config).get("semanal_automatica"):
+                print("No hay ninguna ejecución a medias: nada que reanudar (la recogida semanal automática está quitada).", flush=True)
+                return 0
             p_fu = ruta(rutas.get("estado_fuentes", "data/estado_fuentes.json"))
             fecha = (json.load(open(p_fu, encoding="utf-8")).get("fecha") if os.path.exists(p_fu) else None) or "2000-01-01"
             dias_sin = (dt.date.today() - dt.date.fromisoformat(fecha[:10])).days
