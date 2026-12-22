@@ -165,10 +165,11 @@ function filaRanking(d, i) {
 // Lo mejor del año, de un mes o de la semana (F1, F3): por puntos (nota ponderada, listas, reseñas, fuentes).
 function pintarRanking(lista, main) {
   const max = DATOS.ranking_max || { anio: 100, mes: 50, semana: 20 };
-  const meses = [...new Set(lista.filter(d => d.fecha <= HOY).map(d => d.fecha.slice(0, 7)))].sort();
+  const cuentan = lista.filter(d => d.fecha <= HOY && (d.n_resenas || d.listas?.length));        // un lunes, o el día 1, lo nuevo aún no tiene reseñas: se abre el último mes o semana que sí
+  const meses = [...new Set(cuentan.map(d => d.fecha.slice(0, 7)))].sort();
   if (estado.periodo === "mes" && !meses.includes(estado.mesRanking))
     estado.mesRanking = meses.includes(HOY.slice(0, 7)) ? HOY.slice(0, 7) : meses[meses.length - 1] || "";
-  const semana = lunes([...lista].filter(d => d.fecha <= HOY).map(d => d.fecha).sort().pop() || HOY);
+  const semana = lunes(cuentan.map(d => d.fecha).sort().pop() || HOY);
   let ds = lista, titulo = t("mejores.titulo", { anio: String(estado.anio) });
   if (estado.periodo === "mes") {
     ds = lista.filter(d => d.fecha.startsWith(estado.mesRanking));

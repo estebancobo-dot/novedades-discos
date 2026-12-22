@@ -198,12 +198,14 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const htmlInicial = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
   const previa = [...htmlInicial.matchAll(/<button class="tarjeta"[^>]*>.*?<div class="t-titulo">([^<]*)</g)].map(m => m[1]);
   const pintadas = await p.evaluate(n => [...document.querySelectorAll('[data-seccion="semana"] .t-titulo')].slice(0, n).map(e => e.innerHTML), previa.length);
-  comprobar(previa.length >= 4 && previa.every((t, i) => t === pintadas[i]) && /<img [^>]*fetchpriority="high"/.test(htmlInicial),
+  // (a principio de semana puede haber menos de 4 discos: el 22-dic eran 3 y estas pruebas cerraban la publicación por el calendario)
+  const deSemana = await p.evaluate(() => document.querySelectorAll('[data-seccion="semana"] .rejilla:not([hidden]) .tarjeta').length), minPrevia = Math.min(4, deSemana);
+  comprobar(minPrevia > 0 && previa.length >= minPrevia && previa.every((t, i) => t === pintadas[i]) && /<img [^>]*fetchpriority="high"/.test(htmlInicial),
     `las primeras ${previa.length} tarjetas ya vienen en la página y coinciden con "Esta semana"`, 'U10');
   // y la web reutiliza sus imágenes (no crea otras): la primera portada no espera a los datos
   const reutilizadas = await p.evaluate(() => [...document.querySelectorAll('[data-seccion="semana"] .tarjeta img')].slice(0, 4)
     .filter(i => i.dataset.previa === '1').length);
-  comprobar(reutilizadas >= 4, `la web reutiliza las imágenes de las tarjetas que ya venían en la página (${reutilizadas})`, 'U10');
+  comprobar(reutilizadas >= minPrevia, `la web reutiliza las imágenes de las tarjetas que ya venían en la página (${reutilizadas})`, 'U10');
   // U10: índice de inicio pequeño, que cubre la vista por defecto; el completo, aparte
   const leer = r => JSON.parse(fs.readFileSync(path.join(RAIZ, r), 'utf8'));
   const inicioJ = leer('data/inicio.json'), completoJ = leer('data/discos.json');
@@ -238,7 +240,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     }
     // P1: un periodo de un año solo pide el archivo de ese año (los demás años no se descargan)
     const soloSuAnio = !viejo || (anios.length >= 1 && anios.every(a => a === viejo.fecha.slice(0, 4)));
-    comprobar(soloInicio.tarjetas > 0 && soloInicio.completo === 0 && soloInicio.previa >= 4 && soloInicio.total && antiguo && soloSuAnio,
+    comprobar(soloInicio.tarjetas > 0 && soloInicio.completo === 0 && soloInicio.previa >= minPrevia && soloInicio.total && antiguo && soloSuAnio,
       `la portada se pinta solo con el índice de inicio (${soloInicio.tarjetas} tarjetas, la previa se transforma sin quitarla, el pie cuenta todos los discos) y un mes antiguo aparece al pedir solo su año (${[...new Set(anios)].join(', ')}) [completo ${soloInicio.completo}, previa ${soloInicio.previa}, total ${soloInicio.total}, antiguo ${antiguo}, soloSuAnio ${soloSuAnio}]`, 'U10');
     await q.close();
   }
