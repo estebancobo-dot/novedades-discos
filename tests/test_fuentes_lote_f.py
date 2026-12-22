@@ -157,13 +157,10 @@ ROBOTS_CONTRADICTORIO = "User-agent: *\nAllow: /\n\nUser-agent: *\nDisallow: /\n
 
 
 def test_robots_grupos_comodin_rfc9309():
-    from scraper.http import fusionar_grupos_comodin
-    texto, n, contradice = fusionar_grupos_comodin(ROBOTS_HOY)         # el archivo de muestra de hoy
-    assert n == 2 and not contradice and "GPTBot" in texto
-    _, n, contradice = fusionar_grupos_comodin(ROBOTS_CONTRADICTORIO)  # versión con Disallow: / en el segundo grupo `*`
-    assert n == 2 and contradice
-    _, n, contradice = fusionar_grupos_comodin("User-agent: *\nAllow: /\nDisallow: /privado/\n")
-    assert n == 1 and not contradice                                    # un solo grupo: se deja como estaba
+    from scraper.http import grupos_comodin
+    assert grupos_comodin(ROBOTS_HOY) == (2, False)                    # el archivo de muestra de hoy
+    assert grupos_comodin(ROBOTS_CONTRADICTORIO) == (2, True)          # versión con Disallow: / en el segundo grupo `*`
+    assert grupos_comodin("User-agent: *\nAllow: /\nDisallow: /privado/\n") == (1, False)
 
 
 class _Resp:
@@ -207,6 +204,16 @@ def test_robots_de_hoy_permite_y_guarda_hash_y_fecha(tmp_path, monkeypatch):
     assert nav.get("https://web.example/lista").estado == 200
     i = nav.robots_info["web.example"]
     assert i["estado"] == 200 and i["grupos_comodin"] == 2 and not i["contradiccion"] and i["fecha"]
+
+
+def test_robots_con_comodines_y_varios_grupos(tmp_path, monkeypatch):
+    """N9.512: el lector de Python no entendía `/*?s=` ni juntaba los grupos: se habría leído algo prohibido."""
+    from scraper.http import Prohibido
+    nav = _nav_robots(tmp_path, monkeypatch, _Resp(200, "User-agent: *\nAllow: /\n\nUser-agent: *\nDisallow: /*?s=\nDisallow: /privado/\n"))
+    assert nav.get("https://web.example/lista?page=2").estado == 200
+    for u in ("https://web.example/lista?s=x", "https://web.example/privado/a"):
+        with __import__("pytest").raises(Prohibido):
+            nav.get(u)
 
 
 def test_robots_406_es_bloqueo(tmp_path, monkeypatch):

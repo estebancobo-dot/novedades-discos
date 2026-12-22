@@ -115,6 +115,7 @@ def test_la_clave_de_discogs_va_en_la_cabecera_y_no_se_guarda(tmp_path, monkeypa
     config["almacen"] = {}
     nav, vistas, guardadas = Navegador(config, str(tmp_path)), [], []
     monkeypatch.setenv("DISCOGS_TOKEN", "clave-secreta")
+    nav.robots = False
     E.aplicar_intervalo_con_clave(nav, {"discogs": {"variable_token": "DISCOGS_TOKEN"}})
     monkeypatch.setattr(nav, "_pedir", lambda m, url, host, cab, **k: vistas.append((url, cab)) or type("R", (), {
         "url": url, "status_code": 200, "text": '{"styles": ["Folk Rock"]}', "content": b"", "headers": {}, "encoding": "utf-8"})())

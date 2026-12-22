@@ -143,3 +143,21 @@ def test_releases_pide_creditos_en_la_misma_llamada_y_los_antiguos_con_tope(tmp_
     mb.creditos_pendientes = 1
     mb.completar(viejo), mb.completar({"rg": "g3", "release": "r"})
     assert len(llamadas) == 2 and viejo["creditos"][0]["n"] == "Eng"   # una sola, la del tope
+
+
+def test_un_disco_sin_respuesta_no_gasta_el_tope_en_cada_carga(tmp_path):
+    """N9.405: el que falla espera `dias_reintento` y luego se vuelve a pedir."""
+    from scraper.musicbrainz import MusicBrainz
+    llamadas = []
+
+    class Nav:
+        def get(self, url, **k):
+            llamadas.append(url)
+            return type("P", (), {"estado": 404, "desde_cache": False, "texto": ""})()
+    mb = MusicBrainz(Nav(), str(tmp_path / "c.json"), dias_reintento=10)
+    mb.creditos_pendientes, d = 5, {"rg": "g1", "release": "r1"}
+    mb.completar(d), mb.completar(d)
+    assert len(llamadas) == 1 and mb.creditos_pendientes == 4 and "creditos" not in d
+    d["creditos_fallo"] = "2020-01-01"
+    mb.completar(d)
+    assert len(llamadas) == 2
