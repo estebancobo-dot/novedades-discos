@@ -9,5 +9,9 @@ correcciones:
     # «hardcore» del tecno (gabber), no del punk
     lolicore, speedcore, mashcore, frenchcore, terrorcore, doomcore, gloomcore, industrial hardcore, uk hardcore, raggacore, bouncy techno, rave techno, j core, gabberpop, artcore,
     # baile
-    speed garage, space disco, electro disco, neo disco, disco pop, progressive breaks, noise rap]
+    speed garage, space disco, electro disco, neo disco, disco pop, progressive breaks, noise rap,
+    # ambiental sin rock
+    experimental ambient]
   metalcore: [mathcore]          # no es grindcore
+  heavy-metal: [horror metal, jazz metal]          # salían como punk
+  indie-pop: [orchestral pop]          # salía como post-rock

@@ -187,7 +187,7 @@ Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o un
 - Las entidades nuevas se declaran en `data/entidades.yaml` (probado con una de juguete; los sellos aún no lo usan).
 
 ### Límites
-- GitHub Pages: 1 GiB por sitio y 100 GB al mes (orientativo). Hoy 779 MB, el 72,5 % (aviso al 70 %, fallo al 90 %).
+- GitHub Pages: 1 GiB por sitio y 100 GB al mes (orientativo). El 22-dic, unos 490 MB en local (aviso al 70 %, fallo al 90 %).
 - ≈25 KB y 4 ficheros por disco. A 5 años ≈1,1 GB y a 10 ≈2,3 GB si no se recorta; por eso los 20 años son decisión aparte (N9.492).
 - Git: 100 MB por fichero; el mayor va al 56 %.
 
@@ -308,4 +308,15 @@ La lista de N9.489 (17 requisitos) está vieja: C1, J4, R30, R31, R42, X102, X13
 - **El usuario no quiere crear una cuenta** sin garantía de coste y de resultado: el prototipo se borró el 22-dic (N9.547; está en el historial de git, N9.485).
 - **Hecho sin servidor (N9.488):** recuento por género y año dentro de `inicio.json`, `data/genero/<clave>-<año>.json` y Mi música con los ficheros de sus artistas. Un género de un año pesa lo mismo con 2 años que con 20.
 - **Medido con 180.000 discos simulados** en una SQLite publicada como fichero y leída a trozos: las listas con el orden preparado piden 200–470 KB, pero en 50–120 lecturas; la búsqueda (1,8 MB) y combinar filtros (1 MB) no salen bien.
+- **Decisión del 22-dic (N9.507): los datos siguen en ficheros por pantalla, no en una sola base SQLite.** Medido con los 17.711 discos:
+
+  | Pantalla | Hoy (comprimido, en 1 petición) | SQLite a trozos (N9.492) |
+  |---|---|---|
+  | ficha de un disco | 2 KB | varias lecturas |
+  | género y año | 11 KB la mediana, 198 KB la mayor | 280 KB en 70 lecturas |
+  | artista | 1 KB la mediana | varias lecturas |
+  | búsqueda | menos de 1 KB por trozo, 537 KB si entra una palabra corriente | 1.824 KB |
+
+  Pesan 178 MB los datos y 34 MB las páginas para compartir; las fotos copiadas, 277 MB: lo que hay que quitar son las copias viejas (N9.548).
+  Recortar los «parecidos» que se repiten en cada ficha ahorraría unos 10 MB: no compensa.
 - **Conclusión:** género, año, orden y sellos caben sin servidor. Una búsqueda como la de Spotify y cualquier combinación de filtros sobre 20 años piden un servidor con base de datos. Se decide antes de cargar años viejos (N9.492).

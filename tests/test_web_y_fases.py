@@ -167,6 +167,19 @@ def test_mapear_genero_fuera_de_taxonomia_deja_la_cadena():
     assert sub == "ninguno" and "electronic music" in nota
 
 
+def test_mapear_lo_que_se_llama_metal_no_acaba_en_punk():
+    """N9.422: las 185 etiquetas que resolvió Wikidata, repasadas una a una el 22-dic (tests/datos/etiquetas_wikidata.json), siguen valiendo con la regla nueva."""
+    from scraper.config import cargar_yaml
+    from scraper.mapear import de_su_familia
+    tax = Taxonomia(cargar_yaml("data/taxonomia.yaml"))
+    wd = WikidataFalso({"horror metal": [{"id": "Q1", "label": "horror metal"}]},
+                       {"Q1": _ent("Q1", "horror metal", p31=["Q188451"], p279=["Q2"]), "Q2": _ent("Q2", "punk", p31=["Q188451"])})
+    assert resolver("horror metal", wd, tax)[0] == "ninguno"
+    with open(os.path.join(os.path.dirname(__file__), "datos/etiquetas_wikidata.json"), encoding="utf-8") as f:
+        buenas = json.load(f)
+    assert len(buenas) > 150 and [e for e, s in buenas.items() if not de_su_familia(e, set(s.split("|")), tax)] == []
+
+
 def test_mapear_ciclos_en_la_jerarquia_no_cuelgan():
     wd = WikidataFalso({"a": [{"id": "Q1", "label": "a"}]},
                        {"Q1": _ent("Q1", "a", p31=["Q188451"], p279=["Q2"]),

@@ -91,6 +91,13 @@ def subgeneros_de(entidad: dict, tax: Taxonomia) -> set[str]:
     return subs
 
 
+def de_su_familia(etiqueta: str, subs: set[str], tax: Taxonomia) -> bool:
+    """N9.422: lo que se llama «… metal», «… blues» o «… country» tiene que acabar en su familia («horror metal» y «jazz metal» subían en Wikidata hasta punk).
+    Con «rock» o «indie» no se exige: son nombres de varias familias."""
+    fam = tax.genericas.get((normalizar(etiqueta).split() or [""])[-1])
+    return fam not in ("metal", "blues", "country") or any(fam in tax.sub[s]["familias"] for s in subs if s in tax.sub)
+
+
 def resolver(etiqueta: str, wd: Wikidata, tax: Taxonomia) -> tuple[str, str] | None:
     """(subgéneros separados por '|' o 'ninguno', nota) — None si Wikidata no responde."""
     cand = wd.buscar(etiqueta)
@@ -119,6 +126,8 @@ def resolver(etiqueta: str, wd: Wikidata, tax: Taxonomia) -> tuple[str, str] | N
             if s:
                 encontrados |= s
                 via.append(camino.get(e.get("id"), ""))
+        if encontrados and not de_su_familia(etiqueta, encontrados, tax):
+            return "ninguno", f"automático: género fuera de la taxonomía (Wikidata {g.get('id')}: {nombre_g} → {normalizar(etiqueta).split()[-1]})"
         if encontrados:
             return "|".join(sorted(encontrados)), f"automático (Wikidata {g.get('id')}): {nombre_g} → {', '.join(via)}"
         padres = [p for e in nivel for p in _ids(e, "P279") if p not in vistos]

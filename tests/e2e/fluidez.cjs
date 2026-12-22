@@ -6,7 +6,7 @@
 //   --url   mide una web ya publicada en lugar de servir la carpeta (con --real: portadas reales, sin sustituir)
 // Presupuestos: data/presupuesto_rendimiento.yaml (claves fluidez_*). Sale con código 1 si se supera alguno.
 const playwright = require('playwright');
-const { medirEnPagina, resumir, lanzarMotor } = require('./fluidez_imagenes.cjs');
+const { lanzarMotor } = require('./fluidez_imagenes.cjs');
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 
 const args = process.argv.slice(2);
@@ -146,7 +146,6 @@ function analizar(frames) {
   const listo = (p, n = 20) => p.waitForFunction(m => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#mas') && document.querySelectorAll('#contenido .tarjeta').length >= m, n, { timeout: 90000 });
   const recoger = async p => { const f = await p.evaluate(() => ({ frames: __f.frames.slice(), rec: __f.rec, recK: __f.recK, loafMax: __f.loafMax, cls: __f.cls, shifts: __f.shifts || [], altos: __f.altos || [], lcp: __f.lcp, fcp: __f.fcp, ev: __f.evMax, ficha: __f.ficha })); return { ...f, ...analizar(f.frames) }; };
 
-  const pres_img = (() => { const y = fs.readFileSync(path.join(__dirname, '../../data/presupuesto_rendimiento.yaml'), 'utf8'), n = k => { const m = y.match(new RegExp('^' + k + ':\\s*([\\d.]+)', 'm')); return m ? +m[1] : undefined; }; return { alto: n('fluidez_img_ratio_alto'), bajo: n('fluidez_img_ratio_bajo') }; })();
   const corridas = { carga_fria: [], recarga: [], navegacion: [], scroll_rapido: [], scroll_normal: [], nodos: [], buscador: [] };
   for (let k = 0; k < VECES; k++) {
     // 1. carga en frío (4G) y 2. recarga
@@ -204,8 +203,7 @@ function analizar(frames) {
       const ini = await p.evaluate(() => document.getElementsByTagName('*').length);
       for (let i = 0; i < 3; i++) { await p.evaluate(() => scrollBy(0, innerHeight)); await p.waitForTimeout(900); }
       const nodos = await p.evaluate(() => ({ doc: document.getElementsByTagName('*').length, contenido: document.querySelectorAll('#contenido *').length, tarjetas: document.querySelectorAll('#contenido .tarjeta').length }));
-      const tam = resumir(await p.evaluate(medirEnPagina, { selector: '#contenido img', solo_propias: true }), pres_img);   // N9.328
-      corridas.nodos.push({ ini, ...nodos, tam, hostsMalos: [...cov.hostsMalos], imgMaxKb: cov.imgMaxKb, imgMax: cov.imgMax });
+      corridas.nodos.push({ ini, ...nodos, hostsMalos: [...cov.hostsMalos], imgMaxKb: cov.imgMaxKb, imgMax: cov.imgMax });
       await ctx.close(); }
     // 7. N9.102-4.1: el buscador con un caso CON resultados. Con el índice ya cargado (como la segunda búsqueda de una visita) se mide desde que se escribe hasta ver sugerencias
     //    y desde Intro hasta ver las tarjetas del resultado; la primera búsqueda (que baja los años enteros) se mide aparte como «fría».
@@ -242,7 +240,6 @@ function analizar(frames) {
   const malos = [...new Set([...cf, ...corridas.nodos].flatMap(x => x.hostsMalos))];
   const pes = [...cf, ...corridas.nodos].sort((a, b) => b.imgMaxKb - a.imgMaxKb)[0];
   E.imagenes = { mayor_kb: pes.imgMaxKb, mayor: pes.imgMax, hosts_no_permitidos: malos };
-  { const t = corridas.nodos.map(x => x.tam); E.imagenes_tamano = { analizadas: Math.max(...t.map(x => x.total)), sobredimensionadas: Math.max(...t.map(x => x.sobredimensionadas)), borrosas: Math.max(...t.map(x => x.borrosas)), peor_ratio: Math.max(...t.map(x => x.peor_ratio)), por_contenedor: t[0].por_contenedor, ejemplos: t[0].ejemplos }; }
   E.buscador = { consulta: corridas.buscador[0]?.q, sugerencias_caliente_ms: mediana(corridas.buscador.map(x => x.caliente.sugerencias_ms)), resultado_caliente_ms: mediana(corridas.buscador.map(x => x.caliente.resultado_ms)),
     tarjetas: Math.min(...corridas.buscador.map(x => x.caliente.n)), sugerencias_fria_ms: mediana(corridas.buscador.map(x => x.fria.sugerencias_ms)), resultado_fria_ms: mediana(corridas.buscador.map(x => x.fria.resultado_ms)) };
   R.crudo = corridas;
@@ -278,9 +275,6 @@ function analizar(frames) {
     ['fluidez_imagen_kb_max', E.imagenes.mayor_kb, 'max', 'la imagen más pesada del recorrido (KB)'],
     ['fluidez_hosts_imagen_max', E.imagenes.hosts_no_permitidos.length, 'max', 'hosts de imagen fuera de la lista cerrada (imagen_hosts)'],
     ['fluidez_buscador_ms_max', Math.max(E.buscador.sugerencias_caliente_ms, E.buscador.resultado_caliente_ms), 'max', 'buscador con resultados: de escribir a ver sugerencias y de Intro a ver el resultado (índice ya cargado, ms)'],
-    // N9.328: tamaño de las portadas propias (naturalWidth frente a clientWidth·dpr). Sin clave en el yaml solo se informa; con `fluidez_sobredimensionadas_max` / `fluidez_borrosas_max` se exige.
-    ['fluidez_sobredimensionadas_max', E.imagenes_tamano.sobredimensionadas, 'max', 'portadas propias que bajan más del doble de lo que se ve (naturalWidth > 2·clientWidth·dpr)'],
-    ['fluidez_borrosas_max', E.imagenes_tamano.borrosas, 'max', 'portadas propias estiradas (naturalWidth < 0,9·clientWidth·dpr)'],
     ['fluidez_buscador_resultados_min', E.buscador.tarjetas, 'min', 'tarjetas que devuelve la búsqueda de un artista que existe'],
   ];
   R.presupuesto = T.map(([k, v, tipo, txt]) => { const objetivo = pres[k] ?? null, tope = pres[k.replace(/_max$/, '_hoy')] ?? objetivo;

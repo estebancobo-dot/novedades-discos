@@ -106,11 +106,13 @@ def auditar():
             if not r:
                 niveles.append("sin_prueba"); det.append(f"{rid}: no existe"); continue
             n, d = evidencia_requisito(r, val, web)
-            niveles.append(n); det += [f"{rid} · {x}" for x in d]
+            det += [f"{rid} · {x}" for x in d]
+            if rid not in generales:                 # un requisito general mira cómo se trabaja, no lo pedido (la misma regla que tareas.estado_peticion)
+                niveles.append(n)
         if p.get("rechazada"):
             nivel = "rechazada"
         else:
-            nivel = min(niveles, key=lambda n: ORDEN[n]) if niveles else "sin_prueba"
+            nivel = min(niveles, key=lambda n: ORDEN[n]) if niveles else "datos" if p.get("requisitos") else "sin_prueba"
             estado, faltan = tareas.estado_peticion(p, set(), generales, acaba)          # N9.544: un requisito general no comprueba lo pedido
             if nivel in ("datos", "navegador") and estado != "cumplida":
                 nivel = "general" if estado == "sin_comprobar" else "pendiente"
@@ -129,6 +131,7 @@ def escribir(filas, pet):
          "la evidencia real de la última validación (comprobaciones de datos y prueba en navegador). "
          "**Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); "
          "naranja = falta la prueba; rojo = falla.**", "",
+         f"**{cuenta.get('navegador', 0) + cuenta.get('datos', 0)} de {len(filas)} cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.", "",
          "| Evidencia | Peticiones |", "|---|---:|"]
     for k in ("navegador", "datos", "general", "sin_prueba", "pendiente", "fallo", "rechazada"):
         L.append(f"| {ETIQ.get(k, '⛔ rechazada por una regla tuya')} | {cuenta.get(k, 0)} |")

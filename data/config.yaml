@@ -466,7 +466,7 @@ artistas:
               url: "https://labs.api.listenbrainz.org/similar-artists/json",
               algoritmo: "session_based_days_9000_session_300_contribution_5_threshold_15_limit_50_skip_30"}
   fama: {activo: true, lote: 100, pausa: 1.5, url_listenbrainz: "https://api.listenbrainz.org/1/popularity/artist",
-         refrescar_dias: 90, refrescar_lb_dias: 14, max_consultas_deezer: 4000,
+         refrescar_dias: 90, refrescar_lb_dias: 14, max_consultas_deezer: 12000,     # 4 por segundo: caben en los 60 min de subpasos.fama_deezer
          enlazar_wikidata: true, lote_enlace: 400, refrescar_enlace_dias: 180}   # N9.568: número de Deezer por Wikidata para los artistas sin ningún disco allí
 
 # T-M3 (scraper/mapear.py): una respuesta negativa de Wikidata se reintenta pasado este tiempo, con tope por ejecución

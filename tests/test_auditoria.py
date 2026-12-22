@@ -126,3 +126,17 @@ def test_cumplida_solo_si_se_hizo_lo_pedido():
     generales = {r["id"] for r in auditoria.cargar()[1].values() if r.get("general")}
     fotos = next(p for p in auditoria.cargar()[0]["peticiones"] if p["id"] == "Q193")
     assert "P10" in generales and tareas.estado_peticion(fotos, set(), generales, tareas.como_acaba(tareas.cargar()))[0] in ("pendiente", "cumplida")
+
+
+def test_la_auditoria_y_la_validacion_dan_la_misma_cifra_de_cumplidas(monkeypatch):
+    """N9.103-7.10: dos cuentas de lo mismo, con un tercio de las comprobaciones en rojo a propósito."""
+    from scraper import auditoria, validar
+    pet, reqs, _, _ = auditoria.cargar()
+    comps = sorted({c for r in reqs.values() for c in r.get("comprobaciones") or [] if not c.startswith("prueba:")})
+    bien = {c: i % 3 != 0 for i, c in enumerate(comps)}
+    val = {"comprobaciones": {c: {"estado": "ok" if b else "fallo"} for c, b in bien.items() if not c.startswith("web:")}}
+    monkeypatch.setattr(auditoria, "cargar", lambda: (pet, reqs, val, {c[4:]: b for c, b in bien.items() if c.startswith("web:")}))
+    res = {i: {"estado": "ok" if r.get("comprobaciones") and all(bien.get(c, True) for c in r["comprobaciones"]) else "fallo"} for i, r in reqs.items()}
+    cumplidas = {x["id"] for x in validar.estado_peticiones(res)["lista"] if x["estado"] == "cumplida"}
+    assert 20 < len(cumplidas) < 200
+    assert cumplidas == {f["id"] for f in auditoria.auditar()[0] if f["nivel"] in ("datos", "navegador")}
