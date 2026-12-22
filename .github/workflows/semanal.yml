@@ -204,7 +204,8 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2 lighthouse@12.6.1
           scripts/instalar_chromium.sh
-          python -m scraper.web --previa || echo "No se pudo regenerar la previa"      # 11-dic: sin esto la previa de index.html queda obsoleta en las reanudaciones
+          if [ -d site/data/d ]; then PREVIA=--previa; else PREVIA=; fi      # N9.81-D-D.3.2: la web no se guarda en `datos`; si esta ejecución no la ha hecho, se hace entera
+          python -m scraper.web $PREVIA || echo "No se pudo regenerar la previa"      # 11-dic: sin esto la previa de index.html queda obsoleta en las reanudaciones
           # 20-dic: en una carga PARCIAL la fase `web` aún no ha corrido (no hay site/d/*.html) y la prueba se caía en C1 sin probar nada más
           if [ "${{ steps.fases.outputs.resultado }}" = "ok" ]; then
             # N9.434: las tres partes de la prueba a la vez

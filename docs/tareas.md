@@ -139,7 +139,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 29. **N9.106-A4** · en curso — Resolver el artículo de Wikipedia por `P436`/enlaces de MB y no solo por la lista del año (3.080 álbumes 2025+ enlazables)
    - Se comprueba: discos con tabla de críticas antes/después; objetivo +X puntos medido, sin cifra prometida
    - Encontrado: 22-dic: hecho. Medido: Wikidata une a su artículo 550 de 15.955 discos (los 3.080 del documento no eran ciertos); 163 no los leíamos y 17 de ellos traen 91 críticas. Además, 12 discos recuperan 59 críticas que se perdían por un comentario del editor. Falta verlo en una carga
-30. **N9.81-D-D.3.2** — Dejar de guardar en datos lo que se regenera (site/d, site/data/{anio,fichas,artistas}, rss, cal, discos.json): quitarlo de GIT_RUTAS/datos_de_la_rama y generarlo en publicar/pruebas.
+30. **N9.81-D-D.3.2** · en curso — Dejar de guardar en datos lo que se regenera (site/d, site/data/{anio,fichas,artistas}, rss, cal, discos.json): quitarlo de GIT_RUTAS/datos_de_la_rama y generarlo en publicar/pruebas.
    - Se comprueba: Medir tamaño del repositorio y tiempo de git_guardar; tests/test_separacion_codigo_datos.py y test_ramas.py actualizados.
    - Encontrado: 22-dic: La web se regenera entera al publicar, así que guardar unos 47.000 ficheros generados en la rama datos solo hace lentas las subidas y las descargas y da choques. Quitar site/d, site/data, rss y cal
    - Quitar de `GIT_RUTAS` en pipeline.py (y `persistencia.git_rutas` en data/config.yaml) site/rss, site/cal y los subdirectorios regenerables de site/data.

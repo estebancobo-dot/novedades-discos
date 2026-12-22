@@ -101,6 +101,25 @@ def test_punto_de_control_sube_solo_estado_y_caches_pequenas(tmp_path, monkeypat
     assert _git(repo, "rev-parse", "HEAD").stdout == _git(repo, "rev-parse", "origin/datos").stdout
 
 
+def test_la_web_que_se_rehace_sola_no_se_guarda_y_la_que_estaba_sale(tmp_path, monkeypatch):
+    """N9.81-D-D.3.2: 50.801 ficheros de site/ que `scraper.web` rehace siempre; en `datos` solo hacían lentas las subidas."""
+    repo, _ = _repo(tmp_path)
+    monkeypatch.setattr(pipeline, "RAIZ", str(repo))
+    viejos = ["site/data/discos.json", "site/d/x.html", "site/a/y.html", "site/rss/todo.xml", "site/cal/todo.ics"]
+    for r in viejos:
+        _escribir(repo, r)
+    _escribir(repo, "site/index.html")
+    _git(repo, "add", "-A", "-f", "site")
+    _git(repo, "commit", "-q", "-m", "antes")
+    _git(repo, "push", "-q", "-u", "origin", "datos")
+    _escribir(repo, "data/discos.json", "{}")
+    _escribir(repo, "site/data/discos.json", "nuevo")
+    pipeline.git_guardar("Datos: prueba", config=_config_pruebas())
+    versionados = set(_git(repo, "ls-files").stdout.split())
+    assert not versionados & set(viejos) and {"data/discos.json", "site/index.html"} <= versionados
+    assert all((repo / r).exists() for r in viejos), "siguen en disco para validarlos y publicarlos"
+
+
 def test_punto_de_control_que_falla_no_para_el_trabajo(tmp_path, monkeypatch):
     repo, _ = _repo(tmp_path)
     monkeypatch.setattr(pipeline, "RAIZ", str(repo))
@@ -406,7 +425,7 @@ def test_la_configuracion_trae_todas_las_constantes_de_http_y_pipeline():
     c = cargar_config()
     for k in ("reintentos_red", "espera_red_seg", "espera_503_seg", "espera_429_seg", "retry_after_max_seg"):
         assert k in c["peticiones"], k
-    for k in ("fuera_de_git", "git_rutas", "git_reintentos", "caducidad_ejecucion_dias", "codigo_parcial", "punto_control"):
+    for k in ("fuera_de_git", "se_rehace", "git_rutas", "git_reintentos", "caducidad_ejecucion_dias", "codigo_parcial", "punto_control"):
         assert k in c["persistencia"], k
     fuente = open(os.path.join(RAIZ, "scraper/http.py"), encoding="utf-8").read()
     assert "time.sleep(5 *" not in fuente and "time.sleep(3 *" not in fuente and "Retry-After\")), 120)" not in fuente

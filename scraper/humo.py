@@ -260,7 +260,7 @@ def guardar_en_rama(config: dict, h: dict) -> bool:
     if rama in RAMAS_PROHIBIDAS or not rama.startswith("datos-humo"):
         print(f"!! humo.rama={rama!r} no es una rama de humo (debe empezar por «datos-humo»): no se guarda nada.", flush=True)
         return False
-    rutas = [r for r in (h.get("git_rutas") or ["data", "docs", "site/data"]) if os.path.exists(os.path.join(RAIZ, r))]
+    rutas = [r for r in (h.get("git_rutas") or ["data", "docs"]) if os.path.exists(os.path.join(RAIZ, r))]
     fuera = rutas_fuera_de_git(config)
 
     def git(*a, comprobar=True):
