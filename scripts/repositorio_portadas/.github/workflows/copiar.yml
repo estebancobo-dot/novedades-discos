@@ -7,6 +7,9 @@ on:
       limite:
         description: "Cuántas copiar (vacío: todas las que falten)"
         default: ""
+      rama:
+        description: "Rama de novedades-discos con el programa (para probar cambios)"
+        default: main
 
 permissions:
   contents: write
@@ -19,7 +22,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Cover Art Archive pide ir despacio: los repositorios de portadas se turnan. Si otro empezó antes y sigue, este no hace nada
+  turno:
+    runs-on: ubuntu-latest
+    outputs:
+      libre: ${{ steps.ver.outputs.libre }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ver
+        run: |
+          libre=si
+          for otro in $(jq -r '.turnarse_con[]' config.json); do
+            n=$(curl -sf --retry 3 "https://api.github.com/repos/$GITHUB_REPOSITORY_OWNER/$otro/actions/runs?per_page=10" | jq "[.workflow_runs[] | select(.status != \"completed\" and .id < $GITHUB_RUN_ID)] | length")
+            [ "$n" = 0 ] || { libre=no; echo "$otro está copiando (o no se sabe): se deja para otro momento"; }
+          done
+          echo "libre=$libre" >> "$GITHUB_OUTPUT"
+
   copiar:
+    needs: turno
+    if: needs.turno.outputs.libre == 'si'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     environment:
@@ -28,7 +49,7 @@ jobs:
       - uses: actions/checkout@v4
         with: {path: fotos}
       - uses: actions/checkout@v4
-        with: {repository: "${{ github.repository_owner }}/novedades-discos", ref: main, path: codigo, persist-credentials: false}
+        with: {repository: "${{ github.repository_owner }}/novedades-discos", ref: "${{ inputs.rama || 'main' }}", path: codigo, persist-credentials: false}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q -r codigo/requirements.txt
@@ -48,7 +69,7 @@ jobs:
           git add -A
           git diff --cached --quiet || { git commit -qm "Portadas: ${{ steps.copiar.outputs.hechas }} nuevas, quedan ${{ steps.copiar.outputs.quedan }}"; git push -q; }
           du -sh --exclude=.git .
-          mkdir -p ../web && cp -r p indice.json ../web/
+          mkdir -p p ../web && cp -r p indice.json ../web/
       - uses: actions/upload-pages-artifact@v3
         with: {path: web}
       - uses: actions/deploy-pages@v4

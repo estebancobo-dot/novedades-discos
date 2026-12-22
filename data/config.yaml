@@ -664,6 +664,7 @@ portadas_anio:
   lados: [400, 800]        # tarjeta y vista grande (Pixel 9a: 184 y 380 px × 2,6)
   calidad: 50              # AVIF: 14,7 y 46,5 KB de media en 39 portadas (22-dic)
   intervalo: 3             # segundos entre peticiones: a 1,2 s Cover Art Archive respondió 429 tras 124
+  a_la_vez: 4              # descargas sin contestar como mucho: el sitio tarda 6-7 s desde GitHub; el ritmo lo sigue marcando `intervalo`
   max_seg: 18000           # 5 h por ejecución (GitHub corta a las 6); la siguiente sigue donde quedó
   fallos_seguidos_max: 15  # red caída: parar y seguir en la próxima
   reintento_dias: 60

@@ -6,6 +6,7 @@ copias en AVIF, `p/<2 letras>/<id>-400.avif` y `-800.avif`. `indice.json` dice c
 Reanudable: lo hecho no se repite. Un 403, 429 o 503 para la ejecución (no se insiste): sigue en la próxima."""
 from __future__ import annotations
 
+import concurrent.futures
 import datetime as dt
 import io
 import json
@@ -13,10 +14,9 @@ import os
 import re
 import sys
 import time
-import urllib.error
-import urllib.request
 
-from .config import cargar_config
+from .config import RAIZ, cargar_config
+from .http import Bloqueado, EstadoHTTP, Navegador, Prohibido
 from .portadas import guardar_atomico
 
 RX_CAA = re.compile(r"coverartarchive\.org/release-group/([0-9a-f-]{36})/")
@@ -51,9 +51,9 @@ def copias(datos: bytes, lados: tuple[int, int], calidad: int) -> tuple[bytes, b
     return salida[0][0], salida[1][0], salida[1][1]
 
 
-def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, ua: str, hoy: dt.date, limite: int | None = None,
-           abrir=urllib.request.urlopen, esperar=time.sleep, reloj=time.monotonic) -> dict:
-    """Copia lo que falte. Devuelve {"hechas", "sin", "fallos", "quedan", "parado"}; `parado` es el código con el que el sitio pidió parar."""
+def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, hoy: dt.date, limite: int | None = None, reloj=time.monotonic) -> dict:
+    """Copia lo que falte. Devuelve {"hechas", "sin", "fallos", "quedan", "parado"}; `parado` dice por qué pidió parar el sitio.
+    El ritmo y robots.txt los cumple `nav` (scraper/http.py): entre dos peticiones pasa siempre el intervalo, con cualquier número de hilos."""
     leer = lambda n: json.load(open(p, encoding="utf-8")) if os.path.exists(p := os.path.join(carpeta, n)) else {}
     indice, sin = leer("indice.json"), leer("sin.json")
     cola = cola_del_anio(discos, anios, indice, sin, hoy, int(pc.get("reintento_dias", 60)))
@@ -65,14 +65,17 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, ua: str
         for nombre, x in (("indice.json", indice), ("sin.json", sin)):
             guardar_atomico(os.path.join(carpeta, nombre), json.dumps(x, sort_keys=True, separators=(",", ":")).encode())
 
-    for i, rg in enumerate(cola[:limite]):
-        if reloj() - inicio > float(pc["max_seg"]) or seguidos >= int(pc["fallos_seguidos_max"]):
-            break
-        if i:
-            esperar(float(pc["intervalo"]))
+    def bajar(rg):
+        resp = nav.flujo(f"https://coverartarchive.org/release-group/{rg}/front-1200")
         try:
-            with abrir(urllib.request.Request(f"https://coverartarchive.org/release-group/{rg}/front-1200", headers={"User-Agent": ua}), timeout=60) as resp:
-                pequena, grande, lado = copias(resp.read(20_000_000), lados, calidad)
+            return copias(resp.content, lados, calidad)
+        finally:
+            resp.close()
+
+    def recoger(rg, futuro):
+        nonlocal seguidos
+        try:
+            pequena, grande, lado = futuro.result()
             base = os.path.join(carpeta, "p", rg[:2], rg)
             os.makedirs(os.path.dirname(base), exist_ok=True)
             guardar_atomico(f"{base}-{lados[0]}.avif", pequena)
@@ -81,25 +84,44 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, ua: str
             sin.pop(rg, None)
             r["hechas"] += 1
             seguidos = 0
-        except urllib.error.HTTPError as e:
-            if e.code in (403, 429, 503):
-                r["parado"] = e.code
-                break
-            if e.code in (400, 404, 410):
+        except (Bloqueado, Prohibido) as e:
+            r["parado"] = str(e)
+        except EstadoHTTP as e:
+            if e.estado == 503:
+                r["parado"] = str(e)
+            elif e.estado in (400, 404, 410):
                 sin[rg] = hoy.isoformat()
                 r["sin"] += 1
             else:
                 r["fallos"] += 1
                 seguidos += 1
-        except (urllib.error.URLError, TimeoutError, OSError, ValueError, SyntaxError):      # red cortada o imagen que no se abre: en la próxima
+        except (OSError, ValueError, SyntaxError):      # red cortada o imagen que no se abre: en la próxima
             r["fallos"] += 1
             seguidos += 1
-        if (i + 1) % 100 == 0:
-            guardar()
-            print(f"{i + 1} de {len(cola)} · {r}", flush=True)
+
+    # Varias sin contestar porque cada una tarda 6-7 s desde GitHub; el ritmo no cambia: lo marca `nav`
+    en_vuelo: list = []
+    with concurrent.futures.ThreadPoolExecutor(int(pc["a_la_vez"])) as pool:
+        for i, rg in enumerate(cola[:limite]):
+            while en_vuelo and (en_vuelo[0][1].done() or len(en_vuelo) >= int(pc["a_la_vez"])):
+                recoger(*en_vuelo.pop(0))
+            if r["parado"] or reloj() - inicio > float(pc["max_seg"]) or seguidos >= int(pc["fallos_seguidos_max"]):
+                break
+            en_vuelo.append((rg, pool.submit(bajar, rg)))
+            if (i + 1) % 100 == 0:
+                guardar()
+                print(f"{i + 1} de {len(cola)} · {r}", flush=True)
+        for x in en_vuelo:
+            recoger(*x)
     guardar()
     r["quedan"] = len(cola) - r["hechas"] - r["sin"]
     return r
+
+
+def navegador(cfg: dict) -> Navegador:
+    """El de siempre, con el intervalo de esta copia y sin repetir tras un 429: a la primera se para."""
+    pc, p = cfg["portadas_anio"], cfg["peticiones"]
+    return Navegador({**cfg, "peticiones": {**p, "reintentos_429": 0, "intervalos": {**p["intervalos"], "coverartarchive.org": pc["intervalo"]}}}, RAIZ)
 
 
 def main() -> int:
@@ -107,8 +129,7 @@ def main() -> int:
     cfg = cargar_config()
     anios = json.load(open(os.path.join(op["carpeta"], "config.json"), encoding="utf-8"))["anios"]
     discos = json.load(open(op["discos"], encoding="utf-8"))
-    ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"
-    r = copiar(op["carpeta"], discos, [str(a) for a in anios], cfg["portadas_anio"], ua, dt.date.today(), int(op["limite"]) if op.get("limite") else None)
+    r = copiar(op["carpeta"], discos, [str(a) for a in anios], cfg["portadas_anio"], navegador(cfg), dt.date.today(), int(op["limite"]) if op.get("limite") else None)
     print(f"Portadas de {', '.join(map(str, anios))}: {r}")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
