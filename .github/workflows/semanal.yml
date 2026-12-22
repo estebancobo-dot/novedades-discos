@@ -10,10 +10,14 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "incremental (últimas semanas) o completa (toda la ventana); humo = prueba rápida de todas las fases (14 días, pocas fuentes, <25 min; datos solo en la rama datos-humo, no publica)"
+        description: "incremental (últimas semanas); recalcular = reglas nuevas sobre lo ya leído; completa (toda la ventana, pide motivo); humo = prueba rápida de todas las fases (14 días, pocas fuentes, <25 min; datos solo en la rama datos-humo, no publica)"
         type: choice
-        options: [incremental, completa, publicar, reanudar, humo]   # «publicar»: ya no hace nada (la publicación vive en publicar.yml); se conserva para no romper versiones antiguas de publicar-rama.yml
+        options: [incremental, recalcular, completa, publicar, reanudar, humo]   # «publicar»: ya no hace nada (la publicación vive en publicar.yml); se conserva para no romper versiones antiguas de publicar-rama.yml
         default: incremental
+      motivo:
+        description: "Solo para modo=completa cuando ya hay discos leídos: por qué hace falta releerlo todo"
+        type: string
+        default: ""
       intento:
         description: "Interno (A5): nº de autorrelanzados seguidos tras una parada parcial; no tocar"
         type: string
@@ -119,6 +123,7 @@ jobs:
           FASES: ${{ inputs.fases }}
           SOLO: ${{ inputs.solo }}
           FECHAS: ${{ inputs.fechas }}
+          MOTIVO: ${{ inputs.motivo }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -132,6 +137,9 @@ jobs:
             ORDEN="python -m scraper.pipeline --solo-reanudar --git"
           elif [ "$MODO" = "completa" ]; then
             ORDEN="python -m scraper.pipeline --git"
+            [ -n "$MOTIVO" ] && ORDEN="$ORDEN --con-motivo"          # N9.477: sin motivo y con discos ya leídos, el pipeline no empieza
+          elif [ "$MODO" = "recalcular" ]; then
+            ORDEN="python -m scraper.pipeline --recalcular --git"
           else
             ORDEN="python -m scraper.pipeline --incremental --git"
           fi

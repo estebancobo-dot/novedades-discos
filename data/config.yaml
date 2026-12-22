@@ -355,6 +355,7 @@ enriquecimiento:
   etiquetas_extra:
     wikidata: {activo: true, lote: 50}   # E3: wbgetentities con hasta 50 ids por llamada
     discogs: {activo: true, variable_token: DISCOGS_TOKEN, intervalo_con_token: 1.1}   # el token es opcional; con él el límite es 60/min (1,1 s), sin él 25/min (2,5 s en peticiones.intervalos)
+    guardar_cada_seg: 60            # N9.103-2.15: las respuestas guardadas (25 MB) se escriben como mucho una vez por minuto; al parar, siempre
     guardar_candidatos_cada: 2000   # N9.307: cada tantos discos se escribe `candidatos` (punto de control; un corte no pierde la fase)
     deezer: {activo: true, canciones: true, reintentar_dias: 7, dias_fecha_cercana: 60, ventana_reintento: {antes_dias: 7, despues_dias: 14}}   # N9.103-2.11: un «no está» con fecha solo se reintenta entre fecha−7 y fecha+14 días
     portada_resena_dias: 180     # N9.551: la página de una reseña en la que no había portada no se vuelve a pedir en este tiempo (eran ~350 por carga)
@@ -484,6 +485,7 @@ persistencia:
   caducidad_ejecucion_dias: 7    # una ejecución a medias más antigua no se reanuda; cada reanudación renueva el plazo (N9.302)
   semanal_automatica: false      # N9.517: true = si la última recogida tiene más de `validacion.datos_max_dias` − 1 días, la revisión diaria lanza la semanal
   fases_no_criticas: [artistas, informe, portadas, referencias, auditoria]   # `artistas` (N9.81-C-T-A7): si Wikidata, Deezer o ListenBrainz cortan, se para y se avisa, pero la web sale con lo que había. D.1.1/D.6.2/N9.308: si fallan se apunta el aviso y la ejecución sigue (una portada rota no para web ni validar)
+  fases_recalculo: [clasificar, mapear, clasificar_2, informe, web, validar, auditoria]   # N9.477: modo=recalcular: reglas nuevas sobre lo ya leído, sin ir a las revistas (el 22-dic estas fases sumaron unos 9 min; la carga completa, más de 7 h)
   codigo_parcial: 75             # código de salida del pipeline cuando se para por tiempo (EX_TEMPFAIL): no es éxito ni fallo
   punto_control:
     cada_minutos: 30             # subida periódica de las cachés pequeñas mientras una fase sigue en marcha

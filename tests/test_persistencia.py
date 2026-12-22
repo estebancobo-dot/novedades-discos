@@ -146,6 +146,7 @@ def entorno(tmp_path, monkeypatch):
                                                            "persistencia": {"codigo_parcial": 75}})
     monkeypatch.setattr(pipeline, "ruta", lambda r: r)
     monkeypatch.setattr(pipeline, "escribir_estado", lambda: None)
+    monkeypatch.setattr(pipeline.datos_io, "existe", lambda c, t: False)      # sin discos leídos antes: la completa no pide motivo (N9.477)
     monkeypatch.setattr(pipeline.os.path, "exists", lambda p: True if str(p).endswith(".py") else os.path.isfile(p))
     return estado, manual
 
@@ -578,3 +579,32 @@ def test_un_corte_de_red_al_cerrar_una_fase_no_mata_la_carga(entorno, monkeypatc
     assert pipeline.main(["--git"]) == 0
     e = json.loads(estado.read_text())
     assert e["terminada"] and any("no se pudo subir" in a for a in e["avisos"]) and subidas[-1].endswith("ejecución terminada")
+
+
+def test_recalcular_aplica_reglas_nuevas_sin_volver_a_las_revistas(entorno, monkeypatch):
+    """N9.477: un cambio de regla no obliga a otra carga: solo corren las fases que trabajan con lo ya leído, y la carga a medias no se toca."""
+    estado, manual = entorno
+    from scraper.config import cargar_config
+    fases = cargar_config()["persistencia"]["fases_recalculo"]          # las de verdad, de data/config.yaml
+    actual = pipeline.cargar_config()
+    monkeypatch.setattr(pipeline, "cargar_config", lambda: {**actual, "persistencia": {**(actual.get("persistencia") or {}), "fases_recalculo": fases}})
+    llamadas = []
+    monkeypatch.setattr(pipeline, "_correr", lambda argv, espera=90: llamadas.append(argv[4]) or 0)
+    assert pipeline.main(["--recalcular"]) == 0
+    assert llamadas == ["scraper.clasificar", "scraper.mapear", "scraper.clasificar", "scraper.informe", "scraper.web", "scraper.validar", "scraper.auditoria"]
+    assert not {"scraper.recoger", "scraper.enriquecer", "scraper.criticas_wikipedia", "scraper.busqueda_inversa", "scraper.artistas"} & set(llamadas)
+    assert not estado.exists() and json.loads(manual.read_text())["terminada"] is True
+
+
+def test_la_carga_completa_pide_motivo_si_ya_hay_discos_leidos(entorno, monkeypatch, capsys):
+    """N9.477: la completa del 21-dic duró unas 13 horas; lanzarla sin querer cuesta un día."""
+    monkeypatch.setattr(pipeline, "punto_de_control", lambda msg, p, cfg=None: True)
+    monkeypatch.setattr(pipeline, "git_guardar", lambda msg, **k: None)
+    llamadas = []
+    monkeypatch.setattr(pipeline, "_correr", lambda argv, espera=90: llamadas.append(argv[4]) or 0)
+    monkeypatch.setattr(pipeline.datos_io, "existe", lambda c, t: True)
+    assert pipeline.main(["--git"]) == 2 and not llamadas and "modo=recalcular" in capsys.readouterr().out
+    assert pipeline.main(["--incremental", "--git"]) == 0 and llamadas
+    assert pipeline.main(["--git", "--con-motivo"]) == 0
+    monkeypatch.setattr(pipeline.datos_io, "existe", lambda c, t: False)
+    assert pipeline.main(["--git"]) == 0

@@ -31,7 +31,7 @@ import tempfile
 import threading
 import time
 
-from . import candidatos_io
+from . import candidatos_io, datos_io
 from .config import RAIZ, cargar_config, ruta
 from .fases import cargar_fases, modulo_existe
 from .estado import desviacion_pct, estimado_inicial
@@ -484,6 +484,8 @@ def _main(args: list[str]) -> int:
     desde = next((a.split("=", 1)[1] for a in args if a.startswith("--desde=")), None)
     opcion = lambda n: next((a.split("=", 1)[1] for a in args if a.startswith(f"--{n}=")), None)
     solo_fases, solo_fuentes, fechas = opcion("fases"), opcion("solo"), opcion("fechas")
+    if "--recalcular" in args and not solo_fases:           # N9.477: aplicar reglas nuevas a lo ya leído, sin volver a las revistas
+        solo_fases = ",".join(_pers(config).get("fases_recalculo") or [])
     # A4: una ejecución «a la carta» (--fases/--desde/--solo/--fechas) lleva su propio estado y no pisa el de la carga completa a medias
     manual = bool(solo_fases or desde or solo_fuentes or fechas)
     if manual:
@@ -511,6 +513,10 @@ def _main(args: list[str]) -> int:
     elif manual:
         estado = nueva_ejecucion(modo)                      # --solo / --fechas sueltos: toda la tubería, pero con estado propio
     elif "--nueva" in args or not ejecucion_vigente(estado, modo, utc(), dias):
+        if modo == "completa" and "--git" in args and "--con-motivo" not in args and datos_io.existe(config, "candidato"):
+            print("Ya hay discos leídos: una carga completa son unas 13 horas y casi nunca hace falta. Para ponerse al día, modo=incremental; para aplicar "
+                  "reglas nuevas, modo=recalcular; para releer un tramo o unas fuentes, `fechas` y `solo`. Si de verdad hace falta, escribe el `motivo`.", flush=True)
+            return 2
         estado = nueva_ejecucion(modo)
     else:
         hechas = [n for n, v in estado["fases"].items() if v.get("estado") == "hecha"]
