@@ -9,6 +9,11 @@ on:
     branches: [main]
     paths: ["site/**"]
   workflow_dispatch:
+    inputs:
+      aceptar_menos:
+        description: "Publicar aunque haya bastantes menos discos o reseñas que en la web de ahora (solo si es a propósito)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -51,6 +56,12 @@ jobs:
           python -m scraper.web
           # N9.103-6.6: la web nunca pide data/discos.json (5 MB; es el índice completo del que salen inicio.json, base.json y anio/): se usa al generar y no se publica
           rm -f site/data/discos.json
+      # N9.106-B4: una carga que pierde discos, reseñas o un año entero no llega a la web: se queda la que hay
+      - name: Comprobar que no se han perdido datos frente a la web publicada
+        if: ${{ !inputs.aceptar_menos }}
+        env:
+          URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python -m scraper.web.manifiesto "$URL_WEB"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

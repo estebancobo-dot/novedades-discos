@@ -71,7 +71,21 @@ def _orden_semana(d: dict) -> tuple:
             not _RX_LIGERA.search(d.get("portada") or ""), -len(d.get("resenas", [])), d["id"])
 
 
-MIN_VISIBLES = 8        # debe coincidir con MIN_VISIBLES de site/app.js (rejillaFama)
+MIN_VISIBLES, MAX_POR_ARTISTA = 8, 2        # deben coincidir con los de site/js/04-vistas.js (rejillaFama)
+
+
+def _a_la_vista(discos: list[dict]) -> list[dict]:
+    """Los que la web enseña sin desplegar (igual que rejillaFama): los conocidos y, hasta 8, los demás, con dos por artista como mucho (N9.498)."""
+    n, vis, de = max(MIN_VISIBLES, sum(1 for d in discos if (d.get("interes") or 0) >= 3)), [], {}
+    for d in discos:
+        if (d.get("interes") or 0) < 3:
+            if len(vis) >= n:
+                continue
+            de[d["artista"]] = de.get(d["artista"], 0) + 1
+            if de[d["artista"]] > MAX_POR_ARTISTA:
+                continue
+        vis.append(d)
+    return vis
 
 
 def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None:
@@ -86,8 +100,7 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
     semana = max((lunes(d["fecha"]) for d in publ), default=None)
     esta = sorted((d for d in publ if lunes(d["fecha"]) == semana), key=_orden_semana)
     tarjetas = []
-    visibles = max(MIN_VISIBLES, sum(1 for d in esta if (d.get("interes") or 0) >= 3))      # la web pliega el resto tras «menos conocidos» (rejillaFama): la previa solo lleva lo que se ve
-    for i, d in enumerate(esta[:min(n, visibles)]):
+    for i, d in enumerate(_a_la_vista(esta)[:n]):      # la web pliega el resto tras «menos conocidos» (rejillaFama): la previa solo lleva lo que se ve
         img = ""
         if d.get("portada"):
             juego = srcset_portada(d["portada"])
@@ -127,7 +140,7 @@ def _precargar_portadas(base: str, discos: list[dict], hoy: str, n: int = 2) -> 
     publ = [d for d in discos if d["fecha"] <= hoy]
     semana = max((lunes(d["fecha"]) for d in publ), default=None)
     esta = [d for d in publ if lunes(d["fecha"]) == semana]
-    esta.sort(key=_orden_semana)
+    esta = _a_la_vista(sorted(esta, key=_orden_semana))
     primeras = [d["portada"] for d in esta if d.get("portada")][:n]
 
     def enlace(u: str, alta: bool = True) -> str:

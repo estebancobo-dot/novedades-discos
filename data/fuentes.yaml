@@ -1271,7 +1271,7 @@ fuentes:
   lector: texto
   fecha_es: lanzamiento
   urls: []
-  paginacion: {anios: {plantilla: "https://ultimateclassicrock.com/{anio}-new-music-releases/", desde: 2026, hasta: actual}}
+  paginacion: {anios: {plantilla: "https://ultimateclassicrock.com/{anio}-new-music-releases/", desde: 2026, hasta: siguiente}}
   anio_desde_url: '(\d{4})-new-music-releases'
   texto: {desde: "Who's Releasing New Rock Records"}
   cabecera_fecha: '^(?P<fecha>(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2})$'   # "Nov. 6", "Sept. 18"

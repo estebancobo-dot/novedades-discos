@@ -225,18 +225,21 @@ def motivo_no_nuevo(d: dict, reglas: dict) -> str | None:
 
 
 def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict]]:
-    """N9.478: (los que se publican, los que no). «No es un disco» = lo que descarta `reglas.no_es_disco` o un descarte ya revisado a mano
+    """N9.478: (los que se publican, los que no). «No es un disco» = lo que descarta `reglas.no_es_disco` o `consolidacion.titulo_no_nuevo`, o un descarte ya revisado a mano
     (data/revision_descartes.csv). `clasificar` aplica lo mismo, pero solo cuando se ejecuta: aquí se usa al generar la web y al validar, para que una regla
     nueva valga en la siguiente publicación sin esperar a una carga."""
     patron = (config.get("reglas") or {}).get("no_es_disco")
     rx = re.compile(patron) if patron else None
+    viejo = (config.get("consolidacion") or {}).get("titulo_no_nuevo")
+    rx_viejo = re.compile(viejo) if viejo else None
     revisados, p = set(), ruta("data/revision_descartes.csv")
     if os.path.exists(p):
         with open(p, encoding="utf-8", newline="") as f:
             revisados = {(normalizar(r["artista"]), normalizar(r["titulo"])) for r in csv.DictReader(f) if r.get("veredicto") == "descarte correcto"}
     si, no = [], []
     for d in discos:
-        malo = (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados
+        malo = (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados \
+            or (rx_viejo and rx_viejo.search(d["titulo"] or ""))
         (no if malo else si).append(d)
     # dos registros con el mismo identificador son una sola página: queda el que más reseñas y fuentes tiene
     peso = lambda d: (len(d.get("resenas") or []), len(d.get("fuentes") or []))

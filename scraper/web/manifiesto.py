@@ -44,7 +44,42 @@ def comprobar_presupuesto(medidas: dict, presupuesto: dict) -> list[str]:
             if t in presupuesto and m["mayor"] > int(presupuesto[t])]
 
 
-def escribir_manifiesto(base: str, actualizado: str, presupuesto: dict | None = None) -> dict:
+def cuentas(discos: list[dict]) -> dict:
+    """Lo que hay publicado, en total y por año: con esto la siguiente publicación sabe si ha perdido algo."""
+    out = {"discos": len(discos), "resenas": sum(len(d.get("resenas") or []) for d in discos)}
+    for d in discos:
+        for k, n in (("discos", 1), ("resenas", len(d.get("resenas") or []))):
+            out[f"{k} {d['fecha'][:4]}"] = out.get(f"{k} {d['fecha'][:4]}", 0) + n
+    return out
+
+
+def perdidas(viva: dict, nueva: dict, caida_max_pct: float, minimo: int = 200) -> list[str]:
+    """N9.106-B4: qué cuentas bajan más de `caida_max_pct` % de la web publicada a la nueva. Las de menos de `minimo` no cuentan (bailan solas)."""
+    return [f"{k}: {a} → {nueva.get(k, 0)}" for k, a in sorted(viva.items())
+            if a >= minimo and 100 * (a - nueva.get(k, 0)) / a > caida_max_pct]
+
+
+def comparar_con_publicada(base: str, url: str, caida_max_pct: float) -> int:
+    """La usa publicar.yml justo antes de subir la web: 1 = se ha perdido demasiado, no publicar. Si la publicada no contesta, se sigue."""
+    import urllib.request
+    with open(os.path.join(base, "data/manifiesto.json"), encoding="utf-8") as f:
+        nueva = json.load(f).get("cuentas") or {}
+    try:
+        with urllib.request.urlopen(url.rstrip("/") + "/data/manifiesto.json", timeout=30) as r:
+            viva = json.load(r).get("cuentas") or {}
+    except (OSError, ValueError) as e:
+        print(f"::warning::no se ha podido leer la web publicada ({e}); se publica sin comparar")
+        viva = {}
+    mal = perdidas(viva, nueva, caida_max_pct)
+    print(f"Publicada: {viva or 'sin cuentas'}\nNueva: {nueva}")
+    if not nueva.get("discos"):
+        mal.append("la web nueva no tiene discos")
+    if mal:
+        print("::error title=No se publica: se han perdido datos::" + " · ".join(mal) + ". La web sigue como estaba. Si es a propósito, lanzar «Publicar la web» con «aceptar_menos».")
+    return 1 if mal else 0
+
+
+def escribir_manifiesto(base: str, actualizado: str, presupuesto: dict | None = None, discos: list[dict] | None = None) -> dict:
     """Escribe site/data/manifiesto.json y falla (SystemExit) si un tipo se pasa de su presupuesto: no se publica una web que se ha hinchado sin avisar."""
     pres = {**PRESUPUESTO_DEFECTO, **(presupuesto or {})}
     medidas = medir(base)
@@ -52,8 +87,15 @@ def escribir_manifiesto(base: str, actualizado: str, presupuesto: dict | None = 
         if t in pres:
             m["presupuesto"] = int(pres[t])
     with open(os.path.join(base, "data/manifiesto.json"), "w", encoding="utf-8") as f:
-        json.dump({"esquema": ESQUEMA, "actualizado": actualizado, "tipos": medidas}, f, ensure_ascii=False, indent=1, sort_keys=True)
+        json.dump({"esquema": ESQUEMA, "actualizado": actualizado, **({"cuentas": cuentas(discos)} if discos is not None else {}), "tipos": medidas}, f, ensure_ascii=False, indent=1, sort_keys=True)
     fallos = comprobar_presupuesto(medidas, pres)
     if fallos:
         raise SystemExit("Presupuesto de bytes superado (web.presupuesto_bytes en data/config.yaml):\n  " + "\n  ".join(fallos))
     return medidas
+
+
+if __name__ == "__main__":       # python -m scraper.web.manifiesto <dirección de la web publicada>
+    import sys
+    from ..config import cargar_config
+    from .comun import ruta
+    sys.exit(comparar_con_publicada(ruta("site"), sys.argv[1], float((cargar_config().get("web") or {}).get("caida_maxima_pct", 10))))

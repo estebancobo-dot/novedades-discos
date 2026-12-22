@@ -108,12 +108,17 @@ def test_og_image_y_rss_con_direccion_completa(tmp_path, monkeypatch):
 
 def test_la_previa_solo_lleva_las_tarjetas_que_la_web_enseña(tmp_path):
     (tmp_path / "index.html").write_text("<html><!-- previa:inicio --><!-- previa:fin --></html>", encoding="utf-8")
-    ds = [{"id": f"d{i:02d}", "titulo": f"T{i}", "artista": "A", "fecha": "2026-12-08", "fama": 90 - i, "interes": 5 if i < 11 else 1, "portada": "img/p/x.webp"}
+    ds = [{"id": f"d{i:02d}", "titulo": f"T{i}", "artista": f"A{i}", "fecha": "2026-12-08", "fama": 90 - i, "interes": 5 if i < 11 else 1, "portada": "img/p/x.webp"}
           for i in range(30)]
     web._previa_portada(str(tmp_path), ds, "2026-12-13", 24)
     assert (tmp_path / "index.html").read_text(encoding="utf-8").count('class="tarjeta"') == 11        # los de 3+ puntos (11) > MIN_VISIBLES: el resto va plegado
     web._previa_portada(str(tmp_path), ds[11:], "2026-12-13", 24)
     assert (tmp_path / "index.html").read_text(encoding="utf-8").count('class="tarjeta"') == web.MIN_VISIBLES
+    # N9.498: de un artista poco conocido, dos como mucho; de uno conocido, todos
+    web._previa_portada(str(tmp_path), [{**d, "artista": "Uno"} for d in ds[11:]], "2026-12-13", 24)
+    assert (tmp_path / "index.html").read_text(encoding="utf-8").count('class="tarjeta"') == 2
+    web._previa_portada(str(tmp_path), [{**d, "artista": "Uno"} for d in ds[:11]], "2026-12-13", 24)
+    assert (tmp_path / "index.html").read_text(encoding="utf-8").count('class="tarjeta"') == 11
 
 
 def test_publicar_no_despliega_discos_json_y_el_tamano_esta_en_la_config():

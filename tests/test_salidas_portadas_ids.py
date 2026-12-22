@@ -25,6 +25,7 @@ def _cfg():
 def test_config_portadas_no_critica_y_topes_altos():
     cfg = _cfg()
     assert "portadas" in cfg["persistencia"]["fases_no_criticas"]
+    assert "artistas" in cfg["persistencia"]["fases_no_criticas"]        # N9.81-C-T-A7: un corte de Wikidata o Deezer no deja la carga sin web
     pc = cfg["portadas"]
     assert pc["propias_variantes"] == [200]                       # sin -1000: la ficha lo pide a Deezer (site/js/01-base.js)
     assert pc["propias_max_por_ejecucion"] >= 6000 and pc["propias_max_seg"] >= 3000

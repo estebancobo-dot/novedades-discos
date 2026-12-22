@@ -78,10 +78,12 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 
 ## 4. Que una carga no pierda datos ni publique algo peor (14)
 
-15. **N9.106-B4** — Que una carga que pierde discos, reseñas o fuentes no se publique sola: el código para compararla con la anterior existe y nadie lo llama. Incluye que web y portadas se nieguen a trabajar con cero discos.
+15. **N9.106-B4** · en curso — Que una carga que pierde discos, reseñas o fuentes no se publique sola: el código para compararla con la anterior existe y nadie lo llama. Incluye que web y portadas se nieguen a trabajar con cero discos.
    - Se comprueba: Prueba: una carga con un 30 % menos de discos se guarda pero no pide publicar y lo dice; con cero discos la web anterior sigue intacta
-16. **N9.81-C-T-A7** — Que el bloqueo de un solo servidor (Wikidata, Deezer, ListenBrainz) no pare la carga entera: hoy la fase artistas devuelve error y no se llega a escribir la web.
+   - Encontrado: 22-dic: el freno está en publicar.yml: compara con data/manifiesto.json de la web puesta. Funciona desde la segunda publicación (la primera deja las cuentas)
+16. **N9.81-C-T-A7** · en curso — Que el bloqueo de un solo servidor (Wikidata, Deezer, ListenBrainz) no pare la carga entera: hoy la fase artistas devuelve error y no se llega a escribir la web.
    - Se comprueba: Prueba: con Deezer bloqueado la fase termina con aviso y las siguientes se ejecutan
+   - Encontrado: 22-dic: artistas pasa a ser fase no crítica. Subido
 17. **N9.535** — Las alarmas de «esta fuente ha caído» no saltan en las cargas que se cortan y se reanudan: 65 de 72 fuentes no tienen historial (Get Ready to ROCK! bajó de 541 a 145 y sigue en verde).
    - Se comprueba: Prueba: leer, cortar antes de escribir y reanudar deja una sola entrada en el historial y la caída de 541 a 145 avisa
 18. **N9.403** — recoger no pierde lo ya leído: capturar el fallo por disco (emparejado), por página (rss/wp_rest) y por artista (radar MB), conservar lo leído al bloquear (N9.81-B-R7) y emparejar primero lo que más valor tiene (radares con mbid, ventana reciente).
@@ -94,9 +96,9 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: Prueba que recorre las fases con red y falla si una escribe algo costoso sin declararlo; corte real de portadas con imágenes de mentira
 21. **N9.537** — Que la carga no muera por un corte de red al cerrar una fase ni acabe en verde si falta un módulo, y que publicar tenga tope de tiempo.
    - Se comprueba: Prueba: remoto que falla una vez al cerrar fase, módulo que no existe y todos los trabajos con tope
-22. **N9.452** — `checkpoint_fichero` devuelve True cuando el almacén está ocupado aunque no haya copiado nada: usar `instantanea` (VACUUM INTO) y no dar por bueno un punto de control sin copia.
+22. **N9.452** · en curso — `checkpoint_fichero` devuelve True cuando el almacén está ocupado aunque no haya copiado nada: usar `instantanea` (VACUUM INTO) y no dar por bueno un punto de control sin copia.
    - Se comprueba: Prueba: con el almacén bloqueado el punto de control falla o reintenta, no devuelve True
-   - Encontrado: 22-dic: checkpoint_fichero da por buena la copia aunque la base estuviera ocupada; se podría subir un novedades.db sin lo último y repetir consultas a MusicBrainz al reanudar. Basta mirar la fila que devuelve wal_checkpoint
+   - Encontrado: 22-dic: hecho con su prueba. Subido
 23. **N9.450** — semanal.yml: límite de tiempo de la carga a 310 min o job a 350 (hoy 320/340 muy justo), `timeout` y umbrales leídos de `config.yaml` por un paso Python, y un paso que imprime `llamadas_cache/llamadas_red` y el registro de restauración de caché.
    - Se comprueba: Prueba: test_workflow lee el límite de config; el registro de la carga muestra el % de caché
    - Encontrado: 22-dic: el trabajo se corta a 340 min, la carga para a 320 y luego vienen hasta 90 s de parada, empaquetar y hasta 12 min de validación; si no cabe, GitHub mata el trabajo antes de relanzar. Bajar a 310 o subir a 355
@@ -127,14 +129,15 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 30. **N9.422** — Wikidata en mapear acotado: conjunto fijo de unas 300 etiquetas con respuesta revisada para probar cada cambio, recorrido de 1-2 niveles y que el antepasado coincida con la familia; corregir `mathcore → grindcore` con un fichero de correcciones manuales que viva en `main` (el CSV está solo en `datos`).
    - Se comprueba: Prueba: las 45 etiquetas frecuentes dan ≤3 errores con Wikidata simulado; mathcore deja de caer en grindcore
    - Encontrado: 22-dic: Quita 427 discos que no son de los géneros del usuario (353 usos de «harsh noise wall»; música clásica; baile duro) y sube el acierto a 70,0 %. Añadir: fichero de correcciones a mano en main que mande sobre Wikidata y la regla de alias amplios también para lo que venga de Wikidata
-31. **N9.498** — Un artista que publica en masa llena la web: Rumonoise (1 oyente en ListenBrainz) tiene 249 discos en el catálogo y ocupa 85 de los 1.497 del índice de la portada. Regla general y configurable (discos por artista y mes sin reseña ni oyentes), nunca un nombre escrito a mano.
-   - Se comprueba: Ningún artista sin reseñas pasa del tope configurado en el índice de la portada (comprobación en scraper/validar.py)
-   - Encontrado: 22-dic: Confirmado: 249 discos de Rumonoise en los datos del 22-dic. Quita sitio a discos que interesan en la portada. No hay regla que lo limite
-32. **N9.540** — Que no entren grabaciones antiguas de radio como novedades (Tom Petty 2, Judas Priest 1): «Remastered, Live On Broadcasting» en el título.
+31. **N9.498** · en curso — Un artista que publica en masa llena la web: Rumonoise (1 oyente en ListenBrainz) tiene 249 discos en el catálogo y ocupa 85 de los 1.497 del índice de la portada. Regla general y configurable (discos por artista y mes sin reseña ni oyentes), nunca un nombre escrito a mano.
+   - Se comprueba: En la web publicada, ningún día o semana enseña más de dos discos de un mismo artista poco conocido sin desplegar (tests/test_portadas_propias.py y la vista por días de septiembre)
+   - Encontrado: 22-dic: no se quita ninguno del catálogo; en cada semana o día, dos discos a la vista por artista poco conocido y el resto tras «Ver menos conocidos». Subido: falta verlo publicado
+32. **N9.540** · en curso — Que no entren grabaciones antiguas de radio como novedades (Tom Petty 2, Judas Priest 1): «Remastered, Live On Broadcasting» en el título.
    - Se comprueba: Los tres títulos quedan fuera, R5 en verde y un directo nuevo sin «Remastered» sigue dentro
-33. **N9.81-F3-25** — F3-25: `ucr_lanzamientos`: pedir `{año+1}` desde el 1-nov
+   - Encontrado: 22-dic: la regla quita 13 (Tom Petty 2, Judas Priest, Tool 1993, Pink Floyd 1970…), los 13 sin reseñas, y vale al publicar. Subido: falta verlo publicado
+33. **N9.81-F3-25** · en curso — F3-25: `ucr_lanzamientos`: pedir `{año+1}` desde el 1-nov
    - Se comprueba: aparecen items de enero del año siguiente cuando exista la página
-   - Encontrado: 22-dic: Los lanzamientos de rock de 2027 no se están leyendo y hoy es 22 de diciembre. Es cambiar una palabra: hasta «siguiente» en vez de «actual».
+   - Encontrado: 22-dic: cambiado; la página de 2027 existe. Falta ver discos suyos tras la próxima carga
 34. **N9.499** — Fuentes que ya no dan nada en la carga: `popmatters` (bloqueo HTTP 406 en todas las cargas), `beatsperminute` (355 → 0) y `bpm_mejores` (50 → 0; la lista de 2026 responde 404), y `getreadytorock` (541 → 145). Saber la causa de cada una sin saltarse ningún bloqueo; si está bloqueada, apagarla con nota.
    - Se comprueba: Cada fuente activa da datos o está apagada con su motivo (R5 y robots_por_fuente en verde)
    - Encontrado: 22-dic: Fuentes que fallan en cada carga: PopMatters (406), Beats Per Minute (0), su lista anual (404) y Get Ready to ROCK! (corta en la página 47; faltan 18 meses). Añadir ReGen, prohibida por robots.txt y aún encendida: mantiene R19 en rojo.
