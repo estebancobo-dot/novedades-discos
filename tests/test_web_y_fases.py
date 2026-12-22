@@ -182,12 +182,12 @@ def test_pipeline_solo_reanudar_sin_nada_pendiente(tmp_path, monkeypatch):
     monkeypatch.setattr(pipeline, "cargar_config", lambda: {"rutas": {"estado_pipeline": str(p_estado), "estado_fuentes": str(p_fu)}, "persistencia": pers})
     monkeypatch.setattr(pipeline, "ruta", lambda r: r)
     monkeypatch.setattr(pipeline, "_correr", lambda *a, **k: (_ for _ in ()).throw(AssertionError("no debía ejecutar")))
-    assert pipeline.main(["--solo-reanudar"]) == 0
+    assert pipeline.main(["--solo-reanudar"]) == pipeline.NADA
     p_estado.write_text(json.dumps({"modo": "completa", "inicio": "2020-01-01T00:00:00+00:00", "fases": {}}))
-    assert pipeline.main(["--solo-reanudar"]) == 0        # caducada: tampoco
+    assert pipeline.main(["--solo-reanudar"]) == pipeline.NADA        # caducada: tampoco
     # N9.517: con datos de hace 8 días no se lanza nada solo, salvo que la semanal automática esté puesta (5-dic)
     p_fu.write_text(json.dumps({"fecha": (dt.date.today() - dt.timedelta(days=8)).isoformat()}))
-    assert pipeline.main(["--solo-reanudar"]) == 0
+    assert pipeline.main(["--solo-reanudar"]) == pipeline.NADA
     pers["semanal_automatica"] = True
     with pytest.raises(AssertionError, match="no debía ejecutar"):
         pipeline.main(["--solo-reanudar"])

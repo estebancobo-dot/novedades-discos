@@ -539,10 +539,21 @@ def fase_enriquecer(c):
         a = _args_bandcamp(d, por_id)
         if a:
             ex_bc.submit(_bc_seguro, bc, *a)
+    fallos: list[str] = []
+
+    def uno(d: dict) -> None:
+        """N9.403: un disco que falla se queda sin MusicBrainz en esta carga; los demás siguen."""
+        try:
+            enriquecer_mb(d)
+        except Exception as e:
+            d["mb"], d["mb_artistas"] = None, []
+            fallos.append(f"{d['clave']}: {type(e).__name__}: {e}")
+            if len(fallos) > max(20, len(discos) * float(rec.get("max_discos_con_fallo", 0.01))):      # tantos no son discos raros: es un error nuestro
+                raise
     ultimo_guardado = time.time()
     t_mb, avisado = time.time(), False
     with ThreadPoolExecutor(max_workers=hilos) as ex:
-        for n, _ in enumerate(ex.map(enriquecer_mb, discos), 1):
+        for n, _ in enumerate(ex.map(uno, orden_emparejado(discos)), 1):
             volcar_unidades(n, len(discos), "discos_mb", forzar=n == len(discos))      # N9.317: ritmo para estimar el restante
             if n % int(rec.get("log_cada_discos", 50)) == 0:
                 if mb:
@@ -560,6 +571,8 @@ def fase_enriquecer(c):
                     ultimo_guardado = time.time()
     if ex_bc:
         ex_bc.shutdown(wait=True)
+    if fallos:
+        log(f"::warning title=Discos sin emparejar por un error::{len(fallos)} de {len(discos)}: " + " · ".join(fallos[:5]))
     seg_mb = time.time() - t_mb
     if mb:
         mb.guardar()
@@ -972,6 +985,12 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
     for it in grupo:
         _anadir_fuente(disco, it, por_id)
     return disco
+
+
+def orden_emparejado(discos: list[dict]) -> list[dict]:
+    """Primero los que más valen si la carga se corta (N9.403): los que ya traen su identificador de MusicBrainz y, dentro de cada grupo, los más recientes."""
+    fecha = lambda d: max((i.fecha for i in d["items"] if i.fecha), default=dt.date.min)
+    return sorted(discos, key=lambda d: (mbid_rg_de(d) is None, -fecha(d).toordinal()))
 
 
 def mbid_rg_de(d: dict) -> str | None:

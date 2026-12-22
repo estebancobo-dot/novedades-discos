@@ -23,7 +23,7 @@ import urllib.parse
 from .clasificar import Taxonomia
 from . import cache_almacen
 from .config import cargar_yaml, ruta
-from .http import guardar_json
+from .http import Bloqueado, guardar_json
 from .lectores import Item, ResultadoFuente
 from .util import normalizar
 
@@ -130,6 +130,14 @@ def _filas_del_indice(ind, lo: dt.date, hi: dt.date, tipos: set[str]):
             yield fila
 
 
+def _corte(res: ResultadoFuente, cortes: list, hay_algo: bool) -> None:
+    """N9.403: lo que no contestó se dice en el aviso y lo leído se conserva; si no se leyó nada, la fuente falla como siempre."""
+    if cortes and not hay_algo:
+        raise cortes[0]
+    if cortes:
+        res.aviso = f"{len(cortes)} consultas sin respuesta; se conserva lo leído: {cortes[0]}"
+
+
 def leer_radar(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente:
     res = ResultadoFuente(cfg["id"])
     ids, nombres = artistas_de_interes(config)
@@ -146,10 +154,18 @@ def leer_radar(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente:
         filas = list(_filas_del_indice(ind, lo, hi, set(cfg.get("tipos_indice") or ["Album"])))
         resultados, desde_indice = [filas], True
     else:
-        tramos = list(_trozos_mensuales(lo, hi))
+        tramos, cortes = list(_trozos_mensuales(lo, hi)), []
+
+        def tramo(t):                         # N9.403: si un mes falla, los demás se conservan
+            try:
+                return _paginas(nav, t[0], t[1], tipos)
+            except (Bloqueado, ConnectionError) as e:
+                cortes.append(e)
+                return []
         # MusicBrainz tarda segundos en responder: varios tramos a la vez, sin pasar de su ritmo (candado por web)
         with ThreadPoolExecutor(max_workers=max(1, int(cfg.get("hilos", 4)))) as ex:
-            resultados = list(ex.map(lambda t: _paginas(nav, t[0], t[1], tipos), tramos))
+            resultados = list(ex.map(tramo, tramos))
+        _corte(res, cortes, any(resultados))
         desde_indice = False
     for filas in resultados:
         res.paginas += 0 if desde_indice else 1
@@ -219,8 +235,14 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
 
     candado = threading.Lock()
 
+    cortes: list = []
+
     def json_dz(url):
-        r = nav.get(url, acepta="application/json")
+        try:
+            r = nav.get(url, acepta="application/json")
+        except ConnectionError as e:             # N9.403: se pierde este artista, no los demás
+            cortes.append(e)
+            return None
         if not r.desde_cache:                    # el presupuesto es de peticiones de verdad
             with candado:
                 res.paginas += 1
@@ -303,11 +325,14 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
             elegidos = sorted((v for v, n in vecinos.items() if n >= minimo), key=lambda v: -vecinos[v])[:int(vec.get("max", 3000))]
             for discos in ex.map(vecino, elegidos):
                 res.items += discos
+    except Bloqueado as e:                       # no se insiste (la capa de red ya no pide más a esa web)
+        cortes.insert(0, e)
     finally:
         ex.shutdown(cancel_futures=True)
         # N9.511: atómico y también si Deezer bloquea o la red cae a mitad: antes se perdía todo lo preguntado en esa lectura
         os.makedirs(os.path.dirname(p_rd), exist_ok=True)
         guardar_json(p_rd, rd, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    _corte(res, cortes, bool(res.items))
     res.detalle = (f"{min(len(nombres), maximo)} artistas y {len(elegidos)} relacionados (vecinos); {res.paginas} peticiones"
                    + (f" de {presupuesto}" if presupuesto else "") + f"; omitidos: {omitidos['sin_novedades']} sin novedades recientes, "
                    f"{omitidos['presupuesto']} por presupuesto")

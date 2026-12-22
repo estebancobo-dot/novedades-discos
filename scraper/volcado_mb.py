@@ -240,6 +240,8 @@ class _Medido:
 
 def _construir_secuencial(nav, cfg, ultimo, ids, nombres, destino) -> int:
     import time
+
+    from .http import Bloqueado, EstadoHTTP, Prohibido
     flujos: dict = {}
 
     class Perezoso:
@@ -272,6 +274,11 @@ def _construir_secuencial(nav, cfg, ultimo, ids, nombres, destino) -> int:
     finally:
         for f in flujos.values():
             f.cerrar()
+    try:                                                   # N9.412: un añadido: sin él, el índice sirve igual
+        from .discogs_artistas import completar
+        meta["perfiles"] = completar(nav, cfg["discogs"], destino)
+    except (Bloqueado, EstadoHTTP, Prohibido, ConnectionError, OSError) as e:
+        print(f"!! Discogs: {e}. El índice queda sin sus textos.", flush=True)
     print(f"Índice de artistas listo: {meta} ({os.path.getsize(destino) / 1e6:.1f} MB)", flush=True)
     return 0
 
@@ -419,6 +426,7 @@ class IndiceArtistas:
 
     def __init__(self):
         self.fichas: dict[str, dict] = {}
+        self.perfiles: dict[str, dict] = {}         # N9.412: {MBID: {t: texto de Discogs, u: su página}}
         self._grupos: dict[str, list[dict]] = defaultdict(list)
         self._nombres: dict[str, set[str]] = defaultdict(set)
         self.buscados: set[str] = set()
@@ -439,6 +447,8 @@ class IndiceArtistas:
                         cierre = True
                     elif fila.get("t") == "buscados":
                         ind.buscados = set(fila["nombres"])
+                    elif fila.get("t") == "perfiles":
+                        ind.perfiles[fila["id"]] = {"t": fila["texto"], "u": fila["url"]}
                     elif fila.get("t") == "grupos":
                         for a in fila.get("_ids") or []:
                             ind._grupos[a].append({k: v for k, v in fila.items() if k not in ("t", "_ids")})

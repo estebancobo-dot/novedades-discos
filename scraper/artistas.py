@@ -677,6 +677,9 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador, plazo:
             guardar_json(p_cache, cache, ensure_ascii=False, indent=0, sort_keys=True)
             lat = (getattr(nav, "latencias_ms", {}) or {}).get("musicbrainz.org")
             print(f"  {i}/{len(mbids)} · {consultas} consultas" + (f" · {sum(lat) // len(lat)} ms por petición" if lat else ""), flush=True)
+    for m, perfil in (vol.perfiles if vol else {}).items():      # N9.412: texto de Discogs, para los que no tienen Wikipedia
+        if m in cache:
+            cache[m]["perfil"] = perfil
     guardar_json(p_cache, cache, ensure_ascii=False, indent=0, sort_keys=True)
     if plazo:                                        # N9.313: los artistas con ficha o discografía sin hacer (al volver a pasar, se retoman por su fecha)
         plazo.pendientes = sin_hacer + temporales
@@ -983,6 +986,8 @@ def exportar_artistas(config: dict, discos: list[dict], fama: dict | None = None
         e = dict(cache[m])
         o = dict(e.get("origen") or {})
         bio = bios.get(o.get("wikidata") or "") or {}
+        bio = bio if bio.get("t") else e.pop("perfil", None) or {}
+        e.pop("perfil", None)
         extra = {"lb": (fama.get("lb") or {}).get(m), "bandcamp": bandcamp.get(m), "alias": alias.get(m),
                  "bio": bio.get("t"), "bio_url": bio.get("u") if bio.get("t") else None}
         e["origen"] = {**o, **{k: v for k, v in extra.items() if v}}

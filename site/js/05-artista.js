@@ -65,9 +65,10 @@ function fichaArtista(a) {
   const gen = (Array.isArray(a.genero) ? a.genero : []).filter(g => SUB[g]);
   const alias = (Array.isArray(a.alias) ? a.alias : []).filter(Boolean);
   const bio = typeof a.bio === "string" && a.bio.trim() ? a.bio.trim() : "";
-  const url = typeof a.bio_url === "string" && /^https:\/\/[a-z-]+\.wikipedia\.org\//.test(a.bio_url) ? a.bio_url : "";
+  const url = typeof a.bio_url === "string" && /^https:\/\/([a-z-]+\.wikipedia|www\.discogs)\.(org|com)\//.test(a.bio_url) ? a.bio_url : "";
+  const deDiscogs = url.includes("discogs.com");
   const h = [
-    bio ? `<div class="a-bio" data-seccion="a-bio"><p>${esc(bio)}</p><p class="aviso">${esc(t("artista.bio_fuente"))}${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener">Wikipedia</a>` : " Wikipedia"} · CC BY-SA 4.0</p></div>` : "",
+    bio ? `<div class="a-bio" data-seccion="a-bio"><p>${esc(bio)}</p><p class="aviso">${esc(t("artista.bio_fuente"))}${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener">${deDiscogs ? "Discogs" : "Wikipedia"}</a>` : " Wikipedia"}${deDiscogs ? "" : " · CC BY-SA 4.0"}</p></div>` : "",
     gen.length ? `<div class="a-rel" data-seccion="a-genero"><h3>${esc(t("artista.genero"))}</h3><div class="chips">${gen.map(g => `<button class="chip chip-sm" data-filtro-sub="${esc(g)}">${esc(nombreSub(g))}</button>`).join("")}</div></div>` : "",
     listaRel("miembros", a.miembros), listaRel("miembro_de", a.miembro_de), listaRel("colaboraciones", a.colaboraciones),
     alias.length ? `<p class="a-alias" data-seccion="a-alias">${esc(t("artista.alias", { nombres: alias.join(", ") }))}</p>` : ""].join("");
