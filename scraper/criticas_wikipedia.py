@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 
 from . import datos_io
@@ -206,8 +207,8 @@ def _frase(titulo_cita: str | None, d: dict) -> str | None:
 # ------------------------------------------------------------------ lectura por lotes (C3, decisión del usuario 13-dic)
 def textos_de_lote(respuesta: str, pedidos: list[str]) -> dict[str, str]:
     """Texto wiki de cada título pedido a partir de una respuesta de `action=query&prop=revisions` (con `redirects=1`,
-    `formatversion=2`). Solo devuelve los que existen; sigue las normalizaciones y redirecciones de la API. Una respuesta
-    con `error` (p. ej. `maxlag`) o que no es JSON da {} y el llamador lee esos artículos de uno en uno."""
+    `formatversion=2`). El que la API dice que no existe (`missing`) da "": así se apunta y no se vuelve a pedir en cada carga. Sigue las
+    normalizaciones y redirecciones de la API. Una respuesta con `error` o que no es JSON da {}."""
     try:
         d = json.loads(respuesta)
     except ValueError:
@@ -217,6 +218,9 @@ def textos_de_lote(respuesta: str, pedidos: list[str]) -> dict[str, str]:
         return {}
     destino = {}
     for pagina in q.get("pages") or []:
+        if pagina.get("missing"):
+            destino[pagina["title"]] = ""
+            continue
         try:
             destino[pagina["title"]] = pagina["revisions"][0]["slots"]["main"]["content"]
         except (KeyError, IndexError, TypeError):
@@ -235,6 +239,15 @@ def textos_de_lote(respuesta: str, pedidos: list[str]) -> dict[str, str]:
         if t2 in destino:
             out[t] = destino[t2]
     return out
+
+
+def ocupada(respuesta: str) -> str | None:
+    """El código con el que la API pide volver más tarde (https://www.mediawiki.org/wiki/Manual:Maxlag_parameter), o None."""
+    try:
+        codigo = (json.loads(respuesta).get("error") or {}).get("code")
+    except (ValueError, AttributeError):
+        return None
+    return codigo if codigo in ("maxlag", "ratelimited", "readonly") else None
 
 
 def lotes(titulos: list[str], n: int):
@@ -268,8 +281,10 @@ def motivo_lectura(e: dict | None, d: dict, art: str, hoy: dt.date, refrescar: i
 
 def leer_por_lotes(nav, api: dict, titulos: list[str], bloqueo: list[str]) -> dict[str, str]:
     """{título: texto wiki} de los títulos que existen, pedidos a la API de MediaWiki en lotes. Un bloqueo (429, captcha) corta
-    todo y se anota en `bloqueo`: no se insiste ni se busca otro camino (regla del usuario). Un lote con error se salta."""
+    todo y se anota en `bloqueo`: no se insiste ni se busca otro camino (regla del usuario). Un lote «ocupado» se repite tras esperar;
+    los que no se pudieron leer se avisan y quedan para la próxima carga."""
     out: dict[str, str] = {}
+    perdidos, motivos = 0, set()
     if not (api.get("activo") and api.get("url")):
         if titulos:
             print("!! críticas de Wikipedia: la API por lotes está desactivada (criticas_wikipedia.api.activo): no se lee nada nuevo.", flush=True)
@@ -280,15 +295,25 @@ def leer_por_lotes(nav, api: dict, titulos: list[str], bloqueo: list[str]) -> di
         url = api["url"].format(titulos=urllib.parse.quote("|".join(t.replace(" ", "_") for t in grupo), safe="_(),'!-."))
         try:
             r = nav.get(url)
+            for _ in range(int(api.get("reintentos_ocupado", 0))):
+                if not ocupada(r.texto):
+                    break
+                time.sleep(float(api.get("espera_ocupado_seg", 5)))
+                r = nav.get(url, usar_cache=False)
         except (Bloqueado, Prohibido) as e:               # regla del usuario: parar y avisar (sin saltarlo)
             bloqueo.append(str(e))
             print(f"!! críticas de Wikipedia (API): {e}. No se le pide nada más a Wikipedia en esta ejecución; "
                   f"se usan las críticas ya guardadas y el resto de fases sigue.", flush=True)
             break
-        except ConnectionError:
+        except ConnectionError as e:
+            perdidos, motivos = perdidos + len(grupo), motivos | {str(e)[:80]}
             continue
-        if r.estado == 200:
-            out.update(textos_de_lote(r.texto, grupo))
+        textos = textos_de_lote(r.texto, grupo) if r.estado == 200 else {}
+        if not textos:
+            perdidos, motivos = perdidos + len(grupo), motivos | {ocupada(r.texto) or f"HTTP {r.estado}"}
+        out.update(textos)
+    if perdidos:
+        print(f"!! críticas de Wikipedia: {perdidos} artículos sin leer ({', '.join(sorted(motivos))}); quedan para la próxima carga.", flush=True)
     return out
 
 

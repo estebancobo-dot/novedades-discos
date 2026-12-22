@@ -333,10 +333,11 @@ def metricas_por_fuente(servicios: dict, config: dict) -> dict:
     """N9.103-1.1: por fuente de recogida, sus peticiones (red/caché/304/hallados/no hallados, ms, bytes: las de su web) junto a lo que
     aportó (items leídos, páginas). Las fuentes que comparten web repiten los números de la web."""
     from urllib.parse import urlparse
+    from .http import _sin_www
     est = cargar_estado(ruta(config["rutas"]["estado_fuentes"])) or {}
     out = {}
     for fid, f in (est.get("fuentes") or {}).items():
-        host = urlparse(f.get("web") or "").netloc
+        host = _sin_www(urlparse(f.get("web") or "").netloc)
         out[fid] = {"web": host, "items": f.get("items", 0), "paginas": f.get("paginas", 0), **(servicios.get(host) or {})}
     return out
 

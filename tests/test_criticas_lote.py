@@ -16,7 +16,7 @@ def test_textos_de_lote_sigue_normalizaciones_y_redirecciones():
     r = _api([("No such", None), ("Dandelion (album)", "TEXTO")],
              normalizados=[("Dandelion_(Ella_Langley_album)", "Dandelion (Ella Langley album)"), ("No_such", "No such")],
              redirecciones=[("Dandelion (Ella Langley album)", "Dandelion (album)")])
-    assert cw.textos_de_lote(r, ["Dandelion_(Ella_Langley_album)", "No_such"]) == {"Dandelion_(Ella_Langley_album)": "TEXTO"}
+    assert cw.textos_de_lote(r, ["Dandelion_(Ella_Langley_album)", "No_such"]) == {"Dandelion_(Ella_Langley_album)": "TEXTO", "No_such": ""}      # el que no existe se apunta
 
 
 def test_error_o_basura_no_da_texto():

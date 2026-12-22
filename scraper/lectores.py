@@ -49,6 +49,7 @@ class Item:
     resenas_extra: list = field(default_factory=list)   # reseñas citadas: [{"medio", "nota"}]
     fecha_publicacion: dt.date | None = None
     etiquetas: list[str] = field(default_factory=list)
+    nombres: list[str] = field(default_factory=list)   # nombres que la fuente pone en sus etiquetas (en minúsculas y sin signos): sirven para separar artista y titular
     frase: str | None = None       # reseñas: primeras frases de la entrada del medio (su extracto en el RSS)
     mbid: str | None = None        # N9.311: id del release-group de MusicBrainz cuando la fuente (los radares) ya lo trae: se consulta por id, no por nombre
 
@@ -166,7 +167,8 @@ def _aplicar_campos(it: Item, campos: dict | None, texto: str, hoy: dt.date) -> 
         m = re.search(rx, texto, re.M)
         if not m:
             continue
-        v = limpiar(m.groupdict().get(campo) or (m.group(1) if m.groups() else m.group(0)))
+        crudo = m.groupdict().get(campo) or (m.group(1) if m.groups() else m.group(0))
+        v = limpiar(nota_de_estrellas(crudo) if campo == "nota" else crudo)      # antes de limpiar: `limpiar` quita los asteriscos
         if campo == "fecha":
             f = parse_fecha(v, hoy)
             if f:
@@ -175,6 +177,31 @@ def _aplicar_campos(it: Item, campos: dict | None, texto: str, hoy: dt.date) -> 
             it.anio = int(v[:4])
         elif v:
             setattr(it, campo, v)
+
+
+def nota_de_estrellas(v: str) -> str:
+    """«***1/2» → «3.5/5». Lo que no son asteriscos se devuelve igual."""
+    m = re.fullmatch(r"(\*{1,5})\s?(1/2)?", v.strip())
+    return f"{len(m.group(1)) + (0.5 if m.group(2) else 0):g}/5" if m else v
+
+
+def _aplicar_ficha(it: Item, html: str) -> None:
+    """La ficha que la propia página declara para los buscadores (schema.org, JSON-LD) en una reseña: «Artista: Título» y nota exacta.
+    El nombre sustituye al titular como mención: sigue sumando reseñas solo a discos ya conocidos."""
+    for guion in BeautifulSoup(html, "lxml").find_all("script", type="application/ld+json"):
+        try:
+            d = json.loads(guion.string or "", strict=False)
+        except ValueError:
+            continue
+        r = d.get("review") if isinstance(d, dict) else None
+        if not isinstance(r, dict):
+            continue
+        n = r.get("reviewRating") or {}
+        if n.get("ratingValue") and n.get("bestRating"):
+            it.nota = f"{n['ratingValue']}/{n['bestRating']}"
+        if d.get("name") and it.mencion:
+            it.mencion = limpiar(d["name"])
+        return
 
 
 def _detalle(nav: Navegador, it: Item, cfg: dict, hoy: dt.date) -> list[Item]:
@@ -195,6 +222,11 @@ def _detalle(nav: Navegador, it: Item, cfg: dict, hoy: dt.date) -> list[Item]:
             h.url = h.url or it.url
         return hijos
     _aplicar_campos(it, cfg.get("campos"), t, hoy)
+    if cfg.get("ficha"):
+        _aplicar_ficha(it, r.texto)
+    if it.mencion and it.artista and it.titulo:      # la página ya dice cuál es: deja de ser un titular por emparejar
+        it.mencion = None
+        it.fecha_publicacion = it.fecha_publicacion or fecha_de_pagina(r.texto)
     for campo, rx in (cfg.get("contar") or {}).items():
         n = len(re.findall(rx, t, re.M))
         if n:
@@ -572,7 +604,7 @@ def leer_wp_rest(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     w = cfg.get("wp_rest") or {}
     base = (cfg.get("urls") or [cfg.get("api")])[0]
     por = max(1, min(100, int(w.get("per_page", 100))))
-    params = {"per_page": por, "_fields": "id,date,title,link,excerpt,categories"}
+    params = {"per_page": por, "_fields": "id,date,title,link,excerpt,categories,class_list"}
     ids = [str(c) for c in (w.get("categorias") or [])]
     if w.get("categorias_nombre"):
         ids += _ids_categoria_por_nombre(nav, base, w["categorias_nombre"], res)
@@ -626,7 +658,11 @@ def leer_wp_rest(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             titulo = re.sub(r"\s+", " ", html.unescape(BeautifulSoup((p.get("title") or {}).get("rendered") or "", "lxml").get_text())).strip()
             extracto = (p.get("excerpt") or {}).get("rendered") or ""
             contenido = (p.get("content") or {}).get("rendered") or extracto
+            antes = len(res.items)
             _entrada(cfg, comp, res, diag, hoy, titulo, p.get("link"), fecha, [], contenido, extracto, _destacada(p))
+            nombres = [c[4:].replace("-", " ") for c in p.get("class_list") or [] if c.startswith("tag-")]      # «tag-dylan-gossett»
+            for it in res.items[antes:]:
+                it.nombres = nombres
         _anotar_fechas(res, fechas)
         if len(posts) < por:
             res.fin = "sin_entradas"
@@ -676,6 +712,7 @@ def _seguir_detalles(nav, cfg, res: ResultadoFuente, hoy, desde=None):
                 nuevos.append(it)
             parar = isinstance(e, Bloqueado)
     res.items = nuevos
+    _anotar_fechas(res, [i.fecha_publicacion for i in nuevos])      # las listas sin fechas la tienen dentro (The Line of Best Fit)
 
 
 # Lo que no es parte de la reseña en los extractos de los RSS (WordPress y similares).
@@ -687,7 +724,7 @@ _RX_METADATO = re.compile(r"(?i)^(rating|score|label|release[ds]?(?: date)?|out 
 
 # Cambia este número cuando cambie lo que los lectores sacan de cada entrada: las lecturas guardadas
 # (data/cache/lecturas/) dejan de valer y se vuelven a leer (2: frase de las reseñas).
-VERSION_LECTURA = 5          # 3: portada del RSS (portada_rss); 4: regla "titulo"; 5: mbid de los radares (N9.311)
+VERSION_LECTURA = 6          # 6: nombres de las etiquetas de WordPress y enlace único; 3: portada del RSS (portada_rss); 4: regla "titulo"; 5: mbid de los radares (N9.311)
 
 _RX_IMG = re.compile(r"""<img[^>]+src=["']([^"']+)["']""", re.I)
 _RX_CUADRADA = re.compile(r"-(\d{3,4})x\1\.(?:jpe?g|png|webp)(?:\?|$)", re.I)

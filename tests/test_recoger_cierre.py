@@ -35,8 +35,9 @@ def test_f2_02_la_lectura_que_para_por_tope_sin_llegar_al_inicio_se_avisa():
            "c": {"estado": "ok", "fin": "tope", "fecha_min": "2024-12-30", "lectura_desde": "2025-01-01"},
            "d": {"estado": "ok", "fin": "error_http", "fecha_min": None, "lectura_desde": "2025-01-01"},
            "e": {"estado": "ok", "fin": "", "lectura_desde": "2025-01-01"}}
-    mal = validar.lecturas_que_no_llegan(est, {})
+    mal = validar.lecturas_que_no_llegan(est, {i: {} for i in "abcde"})
     assert [m.split(":")[0] for m in mal] == ["a", "d"]
+    assert validar.lecturas_que_no_llegan(est, {"a": {"activa": False}, "b": {}}) == []
 
 
 def test_lectura_guardada_conserva_fin_y_fecha_min(tmp_path):

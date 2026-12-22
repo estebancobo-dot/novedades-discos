@@ -143,7 +143,7 @@ def test_wp_rest_da_los_mismos_titulos_que_el_rss(nav_falso, hoy):
              _post(3, "Interview with a producer", "2026-11-18"),
              _post(4, "Margo Price – Hard Headed Woman | Album Review", "2026-11-20")]
     posts[3]["link"] = posts[0]["link"]                                       # mismo enlace = duplicado
-    url = "https://x.example/wp-json/wp/v2/posts?per_page=100&_fields=id,date,title,link,excerpt,categories&page=1"
+    url = "https://x.example/wp-json/wp/v2/posts?per_page=100&_fields=id,date,title,link,excerpt,categories,class_list&page=1"
     res = leer_fuente(nav_falso({url: _json.dumps(posts)}), _cfg_rest(), hoy)
     assert {(i.artista, i.titulo) for i in res.items} == por_rss and len(res.items) == 2
     assert res.items[0].fecha == dt.date(2026, 11, 20) and res.items[0].fecha_tipo == "publicacion"
@@ -151,7 +151,7 @@ def test_wp_rest_da_los_mismos_titulos_que_el_rss(nav_falso, hoy):
 
 
 def test_wp_rest_pagina_filtra_por_fecha_y_para_al_llegar_a_lo_antiguo(nav_falso, hoy):
-    base = "https://x.example/wp-json/wp/v2/posts?per_page=2&_fields=id,date,title,link,excerpt,categories&categories=3,5&search=album&after=2026-06-01T00:00:00&page="
+    base = "https://x.example/wp-json/wp/v2/posts?per_page=2&_fields=id,date,title,link,excerpt,categories,class_list&categories=3,5&search=album&after=2026-06-01T00:00:00&page="
     p1 = [_post(1, "A – Uno | Album Review", "2026-11-20"), _post(2, "B – Dos | Album Review", "2026-11-19")]
     p2 = [_post(3, "C – Tres | Album Review", "2026-03-01"), _post(4, "D – Cuatro | Album Review", "2026-02-01")]
     nav = nav_falso({base + "1": _json.dumps(p1), base + "2": _json.dumps(p2), base + "3": _json.dumps(p1)})
@@ -162,7 +162,7 @@ def test_wp_rest_pagina_filtra_por_fecha_y_para_al_llegar_a_lo_antiguo(nav_falso
 
 
 def test_wp_rest_pagina_pasada_la_ultima_o_error_no_rompe(nav_falso, hoy):
-    base = "https://x.example/wp-json/wp/v2/posts?per_page=1&_fields=id,date,title,link,excerpt,categories&page="
+    base = "https://x.example/wp-json/wp/v2/posts?per_page=1&_fields=id,date,title,link,excerpt,categories,class_list&page="
     p1 = [_post(1, "A – Uno | Album Review", "2026-11-20")]
     res = leer_fuente(nav_falso({base + "1": _json.dumps(p1), base + "2": (400, "{}")}), _cfg_rest(per_page=1), hoy)
     assert res.fin == "sin_entradas" and len(res.items) == 1
@@ -173,7 +173,7 @@ def test_wp_rest_pagina_pasada_la_ultima_o_error_no_rompe(nav_falso, hoy):
 def test_wp_rest_portada_destacada_y_categoria_por_nombre(nav_falso, hoy):
     """N9.95: la categoría se busca por nombre y la imagen destacada sirve de carátula si el contenido no la trae."""
     cats = "https://x.example/wp-json/wp/v2/categories?per_page=100&search=Reviews&_fields=id,name"
-    base = "https://x.example/wp-json/wp/v2/posts?per_page=100&_fields=id,date,title,link,excerpt,categories,content,jetpack_featured_media_url,_links,_embedded&categories=7&_embed=wp:featuredmedia&page=1"
+    base = "https://x.example/wp-json/wp/v2/posts?per_page=100&_fields=id,date,title,link,excerpt,categories,class_list,content,jetpack_featured_media_url,_links,_embedded&categories=7&_embed=wp:featuredmedia&page=1"
     p = _post(1, "Margo Price – Hard Headed Woman | Album Review", "2026-11-20")
     p["content"] = {"rendered": "<p>sin imagen</p>"}
     p["_embedded"] = {"wp:featuredmedia": [{"source_url": "https://x.example/img/portada.jpg"}]}

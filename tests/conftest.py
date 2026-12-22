@@ -23,7 +23,7 @@ class NavegadorFalso:
         self.paginas = paginas
         self.pedidas: list[str] = []
 
-    def get(self, url, usar_cache=True, acepta=None):
+    def get(self, url, usar_cache=True, acepta=None, cache_horas=None):
         self.pedidas.append(url)
         v = self.paginas.get(url)
         if v is None:

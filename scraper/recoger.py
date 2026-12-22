@@ -201,9 +201,15 @@ def artista_desde_etiquetas(artista: str, etiquetas: list[str], rx_resto: re.Pat
     de la fuente que lo empieza ("Jack Barksdale"), siempre que lo que sobra encaje en `rx_resto` (regla
     reglas.artista_resto_titular). Solo etiquetas de 2 palabras o más; si no, se deja como estaba."""
     a = artista or ""
-    for e in sorted((e.strip() for e in etiquetas if e), key=len, reverse=True):
-        if len(e.split()) >= 2 and len(a) > len(e) and a.lower().startswith(e.lower()) and rx_resto.match(a[len(e):]):
-            return a[:len(e)]
+    palabras = list(re.finditer(r"\S+", a))
+    cortes = {}                                     # «dylan gossett» → dónde acaba en el titular; «Muscadine Bloodline’s» también es «muscadine bloodline»
+    for m in palabras:
+        fin = m.end() - (2 if re.search(r"[’']s$", m.group()) else 0)
+        cortes[normalizar(a[:fin])] = fin
+    for e in sorted((normalizar(e) for e in etiquetas if e), key=len, reverse=True):
+        fin = cortes.get(e)
+        if fin and len(e.split()) >= 2 and fin < len(a) and rx_resto.match(a[fin:]):
+            return a[:fin]
     return a
 
 def robots_de(nav, web: str | None) -> dict | None:
@@ -397,8 +403,8 @@ def fase_agrupar(c):
         if rx_generico and rx_generico.match(it.artista or ""):
             descartados.append(_descartado([it], f"no es un disco de un artista: recopilatorio de varios («{it.artista}»)", por_id))
             continue
-        if rx_resto and it.etiquetas:
-            it.artista = artista_desde_etiquetas(it.artista, it.etiquetas, rx_resto)
+        if rx_resto and (it.etiquetas or it.nombres):
+            it.artista = artista_desde_etiquetas(it.artista, it.etiquetas + it.nombres, rx_resto)
         if rx_homo.match(it.titulo or ""):
             it.titulo = it.artista
         texto_tipo = " ".join(x for x in (it.tipo, it.extra, it.genero) if x)

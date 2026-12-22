@@ -87,7 +87,7 @@ peticiones:
     labs.api.listenbrainz.org: 1.0   # parecidos de artistas (misma política que la API)
     data.metabrainz.org: 2.0         # volcados (descarga única en streaming)
     tidal.com: 1.0                # solo comprobar que el disco existe (200/404)
-    www.theaudiodb.com: 2.2       # clave pública gratuita: 30 peticiones/minuto
+    theaudiodb.com: 2.2           # clave pública gratuita: 30 peticiones/minuto
     api.deezer.com: 0.25          # límite publicado: 50 peticiones cada 5 s (aquí, 4 por segundo)
     itunes.apple.com: 4.0         # "unas 20 por minuto"; a 3,1 s respondió 403 (28-nov)
     coverartarchive.org: 1.0
@@ -210,9 +210,25 @@ reglas:
   familia_de_la_fuente: si_no_hay_subgeneros_claros
   # Titular leído como nombre de artista ("Jack Barksdale Finds His Place on", "Michael Hurley’s 1964"): si una
   # etiqueta de la propia fuente (de 2 palabras o más) es el principio del nombre leído y lo que sobra encaja aquí,
-  # el artista es la etiqueta. Lo que sobra en un nombre de grupo ("& The Moon", "Band") no encaja (4-dic).
-  artista_resto_titular: '^(?:[''’]s\s+\d{4}\b.*|\s+Surprise\b.*|.*\s[a-z]+)$'
+  # el artista es la etiqueta. Lo que sobra en un nombre de grupo ("& The Moon", "Band") no encaja (4-dic). También vale lo que sobra si son
+  # cuatro palabras o más y no une a nadie («Proves He Is Here To Stay With Killer»; no «Zydeco & Black Magic»).
+  artista_resto_titular: '^(?:[''’]s\s+\d{4}\b.*|\s+Surprise\b.*|.*\s[a-z]+|(?!.*(?:&|\b(?i:and|feat|featuring)\b))(?:[''’]s)?(?:\s+\S+){4,})$'
   artista_generico: '(?i)^\s*(compilations?|various( artists)?|varios( artistas)?|v\.?/?a\.?|soundtracks?|ost|unknown artist)\s*$'
+  # Artistas que MusicBrainz usa para decir «no hay artista» (https://musicbrainz.org/doc/Style/Unknown_and_untitled/Special_purpose_artist; comprobados
+  # el 22-dic): el disco se queda, pero no se le da ni la foto, ni la biografía, ni los 2.444 discos de «[unknown]» como si fueran suyos.
+  mbid_sin_artista:
+    - 89ad4ac3-39f7-470e-963a-56509c546377   # Various Artists
+    - 125ec42a-7229-4250-afc5-e057484327fe   # [unknown]
+    - eec63d3c-3b81-4ad4-b1e4-7c147d4d2b61   # [no artist]
+    - f731ccc4-e22a-43af-a747-64213329e088   # [anonymous]
+    - 9be7f096-97ec-4615-8957-8d40b5dcbc41   # [traditional]
+    - 33cf029c-63b0-41a0-9855-be2a3665fb3b   # [data]
+    - 314e1c25-dde7-4e4d-b2f4-0a7b9f7c56dc   # [dialogue]
+    - 66ea0139-149f-4a0c-8fbf-5ea9ec4a6e49   # [Disney]
+    - a0ef7e1d-44ff-4039-9435-7d5fefdeecc9   # [theatre]
+    - 90068d37-bae7-4292-be4a-704c145bd616   # [church chimes]
+    - 80a8851f-444c-4539-892b-ad2a49292aa9   # [language instruction]
+    - 459a4aa6-b6b7-4c89-a42b-03acddbe1f80   # [unknown animal]
   # Número de canciones mencionado en una descripción ("13-song record", "five-song EP").
   pistas_en_texto: '(?i)\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)[- ](?:song|track)s?\b'
   # Discos que solo vienen de fuentes generalistas ("mixtas"): si la descripción
@@ -256,8 +272,9 @@ criticas_wikipedia:
   refrescar_antiguos_sin_tabla_dias: 365
   max_antiguos: 60
   # C3: lectura por lotes con la API documentada de MediaWiki (hasta 50 títulos por petición; decisión del usuario 13-dic, mensaje 296).
-  # `{titulos}` = títulos separados por «|». Si el lote falla, el artículo se lee uno a uno como antes.
-  api: {activo: true, lote: 20, url: "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&redirects=1&format=json&formatversion=2&maxlag=5&titles={titulos}"}
+  # `{titulos}` = títulos separados por «|». Un artículo que no existe se apunta como leído y sin críticas; si Wikipedia
+  # contesta «ocupado» (maxlag, ratelimited), se espera y se repite el mismo lote; si sigue igual, se avisa y queda para la próxima carga.
+  api: {activo: true, lote: 50, reintentos_ocupado: 3, espera_ocupado_seg: 5, url: "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&redirects=1&format=json&formatversion=2&maxlag=5&titles={titulos}"}
 
 # Búsqueda inversa de reseñas (scraper/busqueda_inversa.py, N0.30, 11-dic-2026): para discos sin reseña, se pregunta al
 # buscador público de WordPress (/wp-json/wp/v2/posts?search=) de las revistas de su género. Fuentes comprobadas el 11-dic

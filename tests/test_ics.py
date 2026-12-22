@@ -53,6 +53,13 @@ def test_ics_por_artista_solo_con_proximo(tmp_path):
     assert "REFRESH-INTERVAL;VALUE=DURATION:PT6H" in ls
 
 
+def test_el_artista_que_ya_no_tiene_nada_por_salir_pierde_su_calendario(tmp_path):
+    cal = _generar(tmp_path)
+    assert (cal / "a" / "otro.ics").exists()
+    web._ics(str(tmp_path), DISCOS, FAM, "2199-01-01")
+    assert (cal / "a").is_dir() and not list((cal / "a").iterdir())
+
+
 def test_estable_y_sequence_crece(tmp_path):
     a = (_generar(tmp_path) / "todo.ics").read_bytes().decode("utf-8")
     assert a == (_generar(tmp_path) / "todo.ics").read_bytes().decode("utf-8")

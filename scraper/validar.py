@@ -1096,30 +1096,32 @@ def lectura_llega_al_inicio_de_ventana(c):
         return R("sin_datos")
     margen = int(c.config.get("recogida", {}).get("margen_dias_ventana", 45))
     limite = (dt.date.fromisoformat(ventana[0]) + dt.timedelta(days=margen)).isoformat()
+    # N9.543: una fuente de una sola página (calendarios, «lo último») no puede llegar más atrás: no es un fallo y tapaba las que sí se cortan.
+    # Tampoco las que se leen por años enteros: acaban siempre en el último año pedido.
+    pagina = {i: f for i, f in c.fuentes.items() if f.get("wp_rest") or (f.get("paginacion") or {}).get("plantilla")}
     minimas = {}
     for d in c.discos:
         for x in d.get("fuentes", []):
             f = x.get("fecha")
             if f and (x["id"] not in minimas or f < minimas[x["id"]]):
                 minimas[x["id"]] = f
-    cortas = []
-    for i, fe in c.fuentes.items():
-        if not fe.get("activa", True) or fe.get("rol") not in ("listado", "resena") or fe.get("lector") == "sonda":
+    cortas = lecturas_que_no_llegan(c.estado_fuentes.get("fuentes") or {}, pagina)
+    dichas = {x.split(":")[0] for x in cortas}
+    for i, fe in pagina.items():
+        if i in dichas or not fe.get("activa", True) or fe.get("rol") not in ("listado", "resena") or fe.get("lector") == "sonda":
             continue
         m = minimas.get(i)
         if m and m > limite:
             cortas.append(f"{i}: su fecha más antigua es {m}, inicio de ventana {ventana[0]}")
-    # F2-02: lo que dice la propia lectura (recoger guarda `fin` y `fecha_min` por fuente en estado_fuentes.json): una fuente paginada
-    # que se paró por tope de páginas o por error y cuya fecha más antigua queda por detrás de donde empezó a leerse no cubre la ventana.
-    cortas += lecturas_que_no_llegan(c.estado_fuentes.get("fuentes") or {}, c.fuentes)
     return R("aviso" if cortas else "ok", len(cortas), f"fuentes cuya lectura no llega a {limite} (o a su inicio de lectura)", cortas)
 
 
 def lecturas_que_no_llegan(estado_fuentes: dict, fuentes: dict) -> list[str]:
-    """Fuentes cuya lectura terminó por `tope` o `error_http` sin alcanzar la fecha de inicio de lectura (F2-02)."""
+    """Fuentes con páginas cuya lectura terminó por `tope` o `error_http` sin alcanzar la fecha de inicio de lectura (F2-02): lo dice la
+    propia lectura (recoger guarda `fin` y `fecha_min` por fuente en estado_fuentes.json)."""
     mal = []
     for i, e in estado_fuentes.items():
-        if (fuentes.get(i) or {}).get("activa", True) is False or e.get("estado") not in ("ok", None):
+        if i not in fuentes or fuentes[i].get("activa", True) is False or e.get("estado") not in ("ok", None):
             continue
         fin, fmin, desde = e.get("fin"), e.get("fecha_min"), e.get("lectura_desde")
         if fin in ("tope", "error_http") and desde and not (fmin and fmin <= desde):

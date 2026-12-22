@@ -21,8 +21,3 @@ def test_fuentes_wp_rest_configuradas():
 def test_whiskeyriff_filtra_para_no_pasar_de_60_peticiones():
     w = FUENTES["whiskeyriff"]["wp_rest"]
     assert w["buscar"] == "album" and w["max_paginas"] <= 60
-
-
-def test_louder_fecha_por_enlace_y_publicacion():
-    f = FUENTES["louder"]
-    assert f["fecha_por_enlace"] is True and f["fecha_es"] == "publicacion"

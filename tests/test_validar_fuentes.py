@@ -28,11 +28,15 @@ def test_crawl_delay():
 
 def test_lectura_llega_a_ventana():
     cfg = {"peticiones": {}, "recogida": {}}
-    f = {"a": {"activa": True, "rol": "listado"}}
+    f = {"a": {"activa": True, "rol": "listado", "paginacion": {"plantilla": "https://x/{n}"}}}
     corto = [{"fecha": "2026-12-01", "fuentes": [{"id": "a", "fecha": "2026-11-01"}]}]
     largo = [{"fecha": "2026-12-01", "fuentes": [{"id": "a", "fecha": "2026-01-10"}]}]
     assert validar.COMPROBACIONES["lectura_llega_al_inicio_de_ventana"](_c(corto, f, cfg))["estado"] == "aviso"
     assert validar.COMPROBACIONES["lectura_llega_al_inicio_de_ventana"](_c(largo, f, cfg))["estado"] == "ok"
+    # N9.543: una fuente de una sola página o por años enteros no puede llegar más atrás: no es un aviso
+    for sin_paginas in ({}, {"paginacion": {"anios": {"plantilla": "https://x/{anio}"}}}):
+        una = {"a": {"activa": True, "rol": "listado", **sin_paginas}}
+        assert validar.COMPROBACIONES["lectura_llega_al_inicio_de_ventana"](_c(corto, una, cfg))["estado"] == "ok"
 
 
 def test_reglas_y_cache_al_dia(monkeypatch):

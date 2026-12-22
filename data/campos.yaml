@@ -58,6 +58,7 @@ campos:
   etiquetas_musicbrainz_bandcamp: {fuentes: [musicbrainz_etiquetas, bandcamp], licencia: CC BY-NC-SA 3.0, caducidad: "caducidad.musicbrainz", publicar: por comprobar, nota: "mezcla de MusicBrainz (NC-SA) y Bandcamp (por comprobar)"}
   descripciones: {fuentes: [revistas, bandcamp], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "texto de terceros: máx. 5 por disco (recoger._disco); lo publicable no consta"}
   frase:     {fuentes: [revistas, wikipedia], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "cita corta de una reseña; términos de cada medio sin comprobar"}
+  nombres:   {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: "no", nota: "nombres de las etiquetas de cada entrada: solo sirven para separar el artista del titular al leer; no se guardan ni se publican"}
   # ---- reseñas y notas
   nota:      {fuentes: [wikipedia, revistas], licencia: por comprobar, caducidad: "criticas_wikipedia.refrescar_dias (14 + dispersión 7)", publicar: si}
   resenas:   {fuentes: [wikipedia, revistas], licencia: por comprobar, caducidad: "criticas_wikipedia.refrescar_dias (14 + dispersión 7)", publicar: si, nota: "solo medio, nota, frase corta, fecha y enlace"}
