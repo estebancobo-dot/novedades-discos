@@ -17,7 +17,7 @@ El estado está en data/estado_pipeline.json. Las ejecuciones manuales (--fases,
 data/estado_pipeline_manual.json: nunca pisan una ejecución completa a medias (N9.84/A4).
 
 Códigos de salida: 0 terminado · 1 una fase falló · 2 parámetro no válido · 75 PARADA PARCIAL (por tiempo: TERM de `timeout`);
-el estado queda `parcial` y la ejecución diaria continúa. Cada fase se lanza con scraper.punto_control (vacía sus cachés al recibir
+el estado queda `parcial` y la siguiente ejecución continúa. Cada fase se lanza con scraper.punto_control (vacía sus cachés al recibir
 TERM) y, con --git, las cachés pequeñas se suben cada 30 min y al parar (A3)."""
 from __future__ import annotations
 
@@ -381,7 +381,7 @@ def _cerrar_parcial(p_estado: str, estado: dict, config: dict, git: bool, nombre
     escribir_estado()
     if git:
         punto_de_control(f"Datos ({estado.get('modo')}): punto de control, parada parcial en {nombre or 'entre fases'}", p_estado, config)
-    print(f"!! PARADA PARCIAL ({motivo}) en {nombre or 'entre fases'}: la ejecución diaria continuará desde aquí.", flush=True)
+    print(f"!! PARADA PARCIAL ({motivo}) en {nombre or 'entre fases'}: la siguiente ejecución continuará desde aquí.", flush=True)
     return codigo_parcial(config)
 
 

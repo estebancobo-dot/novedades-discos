@@ -1,16 +1,12 @@
 name: Actualización de datos y web
 
 # Todo el proceso corre en GitHub, sin depender de ninguna sesión ni gastar tokens:
-#   - sábados: recogida semanal (incremental) y publicación;
-#   - cada día: si la última ejecución se cortó (límite de tiempo, error de red), se reanuda
-#     por la fase pendiente; si no hay nada a medias, no hace nada;
+#   - nada arranca solo hasta que la web esté terminada (22-dic, mensaje 484): ni la recogida semanal (quitada el 19-dic) ni la reanudación diaria. Se reponen en N9.562;
+#   - si una carga se para por tiempo, ella misma pide la siguiente (tope de 4 seguidas); después, a mano con modo=reanudar;
 #   - a mano (pestaña Actions → Run workflow): incremental o completa.
 # Tras cada fase se guardan los datos en el repositorio, así que nada de lo hecho se pierde.
 
 on:
-  schedule:
-    # 19-dic: quitada la recogida semanal del sábado (carga de un día) a petición del usuario hasta cerrar las tareas de datos; se lanza a mano.
-    - cron: "47 4 * * *"        # cada día 04:47 UTC: reanudar si quedó algo a medias
   workflow_dispatch:
     inputs:
       modo:
@@ -128,7 +124,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # El proceso se para solo a los 320 min (antes del límite de 340): así el paso termina con normalidad, se guarda la
-          # memoria de páginas leídas y la ejecución diaria reanuda. (6-dic: GitHub lo cortó a mitad, la memoria no se guardó
+          # memoria de páginas leídas y la siguiente ejecución reanuda. (6-dic: GitHub lo cortó a mitad, la memoria no se guardó
           # y se perdieron 5 h 40 min de trabajo.)
           # --preserve-status: si el pipeline para ordenadamente (código 75), el paso ve ese 75 y no un 124 genérico.
           LIMITE="timeout --preserve-status -s TERM 320m"
@@ -151,13 +147,13 @@ jobs:
           c=$?
           set -e
           # N9.84/A4: tres resultados distintos, ninguno «silencioso». 0 = terminó; 75 (o 124/143 si la fase no pudo parar bien) = parada
-          # PARCIAL por tiempo (aviso visible, el estado queda `parcial` en `datos` y la diaria continúa); otro = fallo (el paso falla).
+          # PARCIAL por tiempo (aviso visible, el estado queda `parcial` en `datos` y la siguiente ejecución continúa); otro = fallo (el paso falla).
           if [ $c -eq 0 ]; then
             echo "resultado=ok" >> "$GITHUB_OUTPUT"
           elif [ $c -eq 75 ] || [ $c -eq 124 ] || [ $c -eq 143 ]; then
             echo "resultado=parcial" >> "$GITHUB_OUTPUT"
-            echo "::warning title=Carga PARCIAL (código $c)::Parada a los 320 min a propósito: el estado queda «parcial» en la rama datos y la ejecución diaria continúa por la fase pendiente. No es un éxito completo."
-            { echo "### ⚠️ Carga PARCIAL (código de salida $c)"; echo; echo "Se paró por tiempo antes del límite de GitHub. Las cachés pequeñas y el estado se subieron como punto de control; la ejecución diaria sigue desde la fase pendiente."; echo; } >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning title=Carga PARCIAL (código $c)::Parada a los 320 min a propósito: el estado queda «parcial» en la rama datos y la siguiente ejecución continúa por la fase pendiente. No es un éxito completo."
+            { echo "### ⚠️ Carga PARCIAL (código de salida $c)"; echo; echo "Se paró por tiempo antes del límite de GitHub. Las cachés pequeñas y el estado se subieron como punto de control; la siguiente ejecución sigue desde la fase pendiente."; echo; } >> "$GITHUB_STEP_SUMMARY"
           else
             echo "resultado=fallo" >> "$GITHUB_OUTPUT"
             exit $c
@@ -270,7 +266,7 @@ jobs:
           echo "::error title=Validación sin subir::La validación no llegó a la rama datos"
           echo "### 🔴 La validación NO se subió a la rama datos" >> "$GITHUB_STEP_SUMMARY"
           exit 1
-      # A5: tras una parada parcial no se espera al cron diario (retrasos de 11-17 h): se pide otra ejecución que reanude.
+      # A5: tras una parada parcial se pide otra ejecución que reanude.
       # Tope de 4 seguidas para que una fase que no avanza no encadene ejecuciones sin fin.
       # 21-dic (N9.302): antes el relanzado era siempre `modo=reanudar` y perdía `fases`, `solo` y `fechas`: una carga de un año (fechas=2025-01-01:2025-12-31) o
       # de unas fases se reanudaba como carga entera, o como «nada que reanudar». Ahora, si la ejecución llevaba alguno, se relanza con el MISMO modo y los
@@ -290,7 +286,7 @@ jobs:
           n=${INTENTO:-0}
           case "$n" in ''|*[!0-9]*) n=0;; esac
           if [ "$n" -ge 4 ]; then
-            echo "::warning title=Sin más relanzados::Ya van 4 reanudaciones seguidas: lo sigue la ejecución diaria."
+            echo "::warning title=Sin más relanzados::Ya van 4 reanudaciones seguidas: hay que seguir a mano con modo=reanudar."
             exit 0
           fi
           for v in "$FASES" "$SOLO" "$FECHAS"; do
@@ -299,10 +295,10 @@ jobs:
           if [ -n "$FASES$SOLO$FECHAS" ] && [ "$MODO" != "reanudar" ]; then
             # carga «a la carta»: mismo modo y mismos parámetros (el modo `reanudar` ignora fases/solo/fechas)
             gh workflow run semanal.yml --repo "$REPO" --ref main -f modo="$MODO" -f fases="$FASES" -f solo="$SOLO" -f fechas="$FECHAS" -f intento=$((n + 1)) \
-              || echo "::warning title=No se pudo relanzar::La ejecución diaria reanudará."
+              || echo "::warning title=No se pudo relanzar::Hay que seguir a mano con modo=reanudar."
           else
             gh workflow run semanal.yml --repo "$REPO" --ref main -f modo=reanudar -f intento=$((n + 1)) \
-              || echo "::warning title=No se pudo relanzar::La ejecución diaria reanudará."
+              || echo "::warning title=No se pudo relanzar::Hay que seguir a mano con modo=reanudar."
           fi
       - name: Resumen (fases y estado de cada fuente)
         if: always()
@@ -324,7 +320,7 @@ jobs:
               print("\nDetalle: docs/validacion.md\n")
           if os.path.exists("data/estado_pipeline.json"):
               p = json.load(open("data/estado_pipeline.json"))
-              print(f"### Ejecución {p.get('modo')} del {p.get('inicio')} — {'terminada' if p.get('terminada') else ('PARCIAL, parada por tiempo (continúa la diaria)' if p.get('parcial') else 'a medias')}\n")
+              print(f"### Ejecución {p.get('modo')} del {p.get('inicio')} — {'terminada' if p.get('terminada') else ('PARCIAL, parada por tiempo (sigue la próxima ejecución)' if p.get('parcial') else 'a medias')}\n")
               print("| Fase | Estado | Segundos |\n|---|---|---:|")
               for k, v in p.get("fases", {}).items():
                   print(f"| {k} | {v.get('estado')} | {v.get('segundos', '')} |")
