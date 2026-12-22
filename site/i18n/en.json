@@ -19,6 +19,7 @@
   "orden.anio": "Year",
   "vista.etiqueta": "View",
   "vista.rejilla": "Grid",
+  "vista.grande": "Large covers",
   "vista.lista": "List",
   "estado.cargando": "Loading albums…",
   "estado.error": "Couldn't load the data. Check your connection and try again.",
@@ -193,7 +194,7 @@
     "one": "on {n} list",
     "other": "on {n} lists"
   },
-  "vista.tabla": "Table",
+  "vista.tabla": "Compact",
   "tabla.fecha": "Date",
   "tabla.artista": "Artist",
   "tabla.disco": "Album",

@@ -1029,7 +1029,7 @@ requisitos:
   comprobaciones:
   - web:X1
 - id: X2
-  texto: 'El contenido empieza pronto: a ≤ 30 % del alto de pantalla (el primer disco a ≤ 40 %) y sin controles de orden ni de vista encima'
+  texto: 'El contenido empieza pronto: a ≤ 30 % del alto de pantalla (el primer disco a ≤ 45 %); encima solo van los botones de vista (N9.555), no el orden'
   origen: estudio de la web de diciembre de 2026
   capa: web
   comprobaciones:
@@ -1500,7 +1500,7 @@ requisitos:
   comprobaciones:
   - web:X57
 - id: X58
-  texto: 'Los títulos de las tarjetas y del ranking se leen enteros hasta en 2 líneas (no se cortan en una) y todas las tarjetas de una fila tienen la misma altura'
+  texto: 'Los títulos de las tarjetas y del ranking se leen enteros hasta en 2 líneas (no se cortan en una), sin hueco debajo de los cortos, y las portadas de una fila están alineadas'
   origen: data/tareas.yaml (N9.2)
   capa: web
   comprobaciones:

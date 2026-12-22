@@ -259,6 +259,8 @@ function color(texto) {
   return `linear-gradient(135deg, hsl(${h} 45% 38%), hsl(${(h + 40) % 360} 50% 26%))`;
 }
 // Anchos en pantalla de la portada de una tarjeta (rejilla de styles.css). Debe coincidir con scraper/web.py.
+// N9.555 (como las listas de éxitos de Rate Your Music): un disco por fila con la portada a todo el ancho. A ese tamaño, 500 px se ven borrosos en un móvil: Deezer da también 800
+const TAMANOS_GRANDE = "(min-width: 900px) 380px, (min-width: 560px) 46vw, 92vw";
 const TAMANOS = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw";
 // N9.95: la portada grande de la ficha (600 px) en webp cuando el servicio la sirve (Deezer: 47 KB frente a 86 KB en jpg, medido); si falla, vuelve a la jpg (portadaFallida)
 // 19-dic: en pantallas de alta densidad (móviles: 412 px × 2,6 = 1.070 px) 600 px se ve borroso; allí se pide la de 1.000 px (también webp)
@@ -269,7 +271,8 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   // sin portada: marcador neutro, sin texto. N9.500: con portada, el color medio de la foto (`tono`, scraper/web/portadas.py) mientras llega, en vez de un hueco gris
   const vacia = url && /^[0-9a-f]{6}$/.test(d.tono || "") ? `<div class="vacia tono" style="background:#${d.tono}" aria-hidden="true"></div>` : `<div class="vacia" aria-hidden="true"></div>`;
   const alt = d.portada_alt ? ` data-alt="${esc(d.portada_alt)}"` : "";
-  const juego = grande ? null : srcsetPortada(url);
+  let juego = grande ? null : srcsetPortada(url);
+  if (juego && tamanos === TAMANOS_GRANDE && url.includes("dzcdn.net")) juego += `, ${url.replace("/250x250-", "/800x800-").replace(/\.jpg$/, ".webp")} 800w`;
   const srcset = juego ? ` srcset="${esc(juego)}" sizes="${tamanos}"` : "";
   const prioritaria = grande || PRIORITARIAS > 0;
   if (!grande && PRIORITARIAS > 0) PRIORITARIAS--;
@@ -285,7 +288,7 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   }
   if (!url) return vacia;
   // N9.94 (F6): las portadas que no están en la primera pantalla no llevan «src»: las pide el cargador (más abajo) solo si se quedan a la vista
-  if (!prioritaria) return `${vacia}<img data-src="${esc(url)}"${juego ? ` data-srcset="${esc(juego)}" sizes="${tamanos}"` : ""}${alt} alt="" decoding="async" onerror="portadaFallida(this)">`;
+  if (!prioritaria) return `${vacia}<img loading="lazy" src="${esc(url)}"${srcset}${alt} alt="" decoding="async" onerror="portadaFallida(this)">`;
   return `${vacia}<img src="${esc(url)}"${srcset}${alt} alt=""${carga} decoding="async" onerror="portadaFallida(this)">`;
 }
 // la versión mediana (≥ 350 px) del juego de imágenes de una portada: la que se usa cuando no hay otra ya descargada

@@ -2,46 +2,14 @@
 // Cargador de portadas (N9.94 F6), DOM estable entre pantallas (F4), vistas guardadas, avisos y compartir.
 // Script clásico (no módulo): comparte el ámbito global con los demás de site/js/ (se cargan en este orden desde index.html); N9.110.
 
-// ------------------------------------------------------------ N9.494: cargador de portadas, lo más sencillo que funciona
-// Las portadas que no están en la primera pantalla no llevan «src» (solo «data-src»): se piden al acercarse a ellas. Una vez pedida, NUNCA se cancela ni se vuelve a
-// pedir. Hasta el 22-dic se cancelaban al alejarse o al parar el dedo y las que se veían empezaban de cero en cada parada; además las tarjetas lejanas se vaciaban y se
-// volvían a llenar. Resultado en un móvil: fotos que parpadean o no llegan. Las pruebas no lo veían porque esa parte se apagaba en ellas: aquí no hay nada que dependa de eso.
-const ponerMarcador = im => { if (!im.complete && !im.parentNode?.querySelector(".tono")) im.style.background = "var(--linea)"; };        // un tono liso mientras llega
-const quitarMarcador = im => { im.style.background = ""; };
-function pedirPortada(im) {
-  if (im.dataset.src === undefined) return;
-  const r = im.getBoundingClientRect();
-  // N9.500: lo que se ve, con prioridad; el resto SIN marcar: el navegador la sube solo al entrar en pantalla. Con «low» fijo, al bajar rápido se quedaba la última de la cola aunque ya se estuviera mirando
-  if (r.bottom > 0 && r.top < innerHeight) im.fetchPriority = "high";
-  const fin = () => { quitarMarcador(im); im.removeAttribute("fetchpriority"); };
-  im.addEventListener("load", fin, { once: true }); im.addEventListener("error", fin, { once: true });
-  const { src, srcset } = im.dataset; im.dataset.srcOriginal = src; delete im.dataset.src; delete im.dataset.srcset;
-  if (srcset) im.srcset = srcset;
-  im.src = src; ponerMarcador(im);
-}
-const crearObservadorPortadas = margen => new IntersectionObserver((es, obs) => {
-  for (const e of es) if (e.isIntersecting) { obs.unobserve(e.target); pedirPortada(e.target); }
-}, { rootMargin: margen });
-// N9.109: al abrir solo se piden las que se ven; un segundo después de cargar la página se amplía a dos pantallas por arriba y tres por abajo
-let OBSERVADOR_PORTADAS = "IntersectionObserver" in window ? crearObservadorPortadas("30% 0px") : null;
-if (OBSERVADOR_PORTADAS) addEventListener("load", () => setTimeout(() => {
-  OBSERVADOR_PORTADAS.disconnect(); OBSERVADOR_PORTADAS = crearObservadorPortadas("200% 0px 300% 0px");
-  document.querySelectorAll("img[data-src]").forEach(im => OBSERVADOR_PORTADAS.observe(im));
-}, 1000), { once: true });
-function registrarPortadas(raiz) {
-  const ims = raiz.matches?.("img[data-src]") ? [raiz] : raiz.querySelectorAll ? raiz.querySelectorAll("img[data-src]") : [];
-  for (const im of ims) { if (OBSERVADOR_PORTADAS) OBSERVADOR_PORTADAS.observe(im); else pedirPortada(im); }
-}
-new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) registrarPortadas(n); }).observe(document.body, { childList: true, subtree: true });
-
 // ------------------------------------------------------------ N9.94 (F4): DOM estable entre pantallas
 // Cada pantalla se hace con «main.innerHTML = …»: antes quitaba las ~150 imágenes ya descargadas y creaba otras 150 (al volver de una ficha o de un artista).
 // Ahora las imágenes de las tarjetas que siguen (mismo disco y misma portada) se REUTILIZAN: se guardan al quitar la pantalla vieja y se colocan en la nueva.
 const PISCINA_IMG = new Map();      // «id|portada» → [<img> ya creadas] (las más recientes; tope para no crecer sin fin)
-const claveImg = im => { const c = im.closest("[data-id]"); const u = im.dataset.src ?? im.dataset.srcOriginal ?? im.getAttribute("src"); return c && u ? `${c.dataset.id}|${u}` : null; };
+const claveImg = im => { const c = im.closest("[data-id]"); const u = im.dataset.srcOriginal ?? im.getAttribute("src"); return c && u ? `${c.dataset.id}|${u}` : null; };
 function guardarImagenes(main) {
   for (const im of main.querySelectorAll("[data-id] img")) {
-    if (!im.dataset.srcOriginal) im.dataset.srcOriginal = im.dataset.src ?? im.getAttribute("src") ?? "";
+    if (!im.dataset.srcOriginal) im.dataset.srcOriginal = im.getAttribute("src") ?? "";
     const k = claveImg(im); if (!k || (im.complete && im.getAttribute("src") && !im.naturalWidth)) continue;     // las rotas no se guardan
     const l = PISCINA_IMG.get(k) || []; l.push(im); PISCINA_IMG.delete(k); PISCINA_IMG.set(k, l);      // (un disco puede salir en varias secciones: una imagen por sitio)
   }
@@ -50,7 +18,7 @@ function guardarImagenes(main) {
 function plantilla(html) {       // el HTML ya hecho nodos, con las imágenes de la piscina en lugar de las nuevas
   const tpl = document.createElement("template"); tpl.innerHTML = html;
   for (const nueva of tpl.content.querySelectorAll("[data-id] img")) {
-    const origen = nueva.dataset.src ?? nueva.getAttribute("src") ?? "";
+    const origen = nueva.getAttribute("src") ?? "";
     const c = nueva.closest("[data-id]"), k = `${c.dataset.id}|${origen}`, l = PISCINA_IMG.get(k), vieja = l?.shift();
     if (!vieja) continue;
     if (!l.length) PISCINA_IMG.delete(k);

@@ -1,7 +1,7 @@
 """N9.482: «Lo mejor» de un año sale de un fichero con solo los discos que enseña."""
 import json
 
-from scraper.web.principal import ficheros_top
+from scraper.web.principal import caras_genero, ficheros_por_fecha, ficheros_top
 
 
 def test_top_por_anio_y_familia_en_el_orden_del_ranking(tmp_path, monkeypatch):
@@ -11,3 +11,26 @@ def test_top_por_anio_y_familia_en_el_orden_del_ranking(tmp_path, monkeypatch):
     ids = lambda n: [x["id"] for x in json.loads(next(tmp_path.rglob(n)).read_text(encoding="utf-8"))]
     assert ids("2026-todas.json") == ["b", "c"]          # más puntos primero; a igualdad, el más reciente; tope de 2
     assert ids("2026-rock.json") == ["c", "a"] and ids("2026-folk.json") == ["b"]
+
+
+def test_cada_mes_en_su_fichero_y_el_anio_es_la_suma(tmp_path):
+    """N9.115: un año por fechas se baja mes a mes; juntos, los meses tienen los mismos discos que el año."""
+    indice = [{"id": i, "fecha": f} for i, f in (("a", "2025-12-05"), ("b", "2025-12-31"), ("c", "2025-01-01"), ("x", "2026-01-01"))]
+    anios, meses = ficheros_por_fecha(str(tmp_path), indice)
+    leer = lambda r: [x["id"] for x in json.loads((tmp_path / "data" / r).read_text(encoding="utf-8"))["discos"]]
+    assert leer("mes/2025-12.json") == ["a", "b"] and leer("mes/2025-01.json") == ["c"] and leer("anio/2025.json") == ["a", "b", "c"]
+    assert sorted(meses) == ["2025-01", "2025-12", "2026-01"] and sorted(anios) == ["2025", "2026"]
+
+
+def test_cada_genero_tiene_una_portada_distinta():
+    """N9.556: la del disco con más puntos; sin repetir la de otro género ni usar discos sin foto."""
+    d = lambda i, p, subs, foto: {"id": i, "puntos": p, "subgeneros": subs, "portada": foto}
+    assert caras_genero([d("a", 9, ["punk"], None), d("b", 8, ["punk", "metal"], "dz:1"), d("c", 5, ["metal"], "dz:2")]) == {"punk": "dz:1", "metal": "dz:2"}
+
+
+def test_los_discos_de_las_listas_del_anio_llevan_su_portada():
+    """N9.557: el que está en la web lleva id y foto (sin contar mayúsculas ni signos); el que no, se queda en artista y título."""
+    from scraper.web.resenas import listas_con_foto
+    ind = [{"id": "g", "artista": "Geese", "titulo": "Getting Killed", "portada": "dz:1"}, {"id": "s", "artista": "Sin", "titulo": "Foto", "portada": None}]
+    r = listas_con_foto([{"n": "NME", "d": [["GEESE", "Getting killed!"], ["Sin", "Foto"], ["Otro", "Disco"]]}], ind)
+    assert r[0]["d"] == [["GEESE", "Getting killed!", "g", "dz:1"], ["Sin", "Foto"], ["Otro", "Disco"]]

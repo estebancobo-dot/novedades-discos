@@ -19,6 +19,7 @@
   "orden.anio": "Año",
   "vista.etiqueta": "Vista",
   "vista.rejilla": "Cuadrícula",
+  "vista.grande": "Portadas grandes",
   "vista.lista": "Lista",
   "estado.cargando": "Cargando discos…",
   "estado.error": "No se pudieron cargar los datos. Revisa la conexión e inténtalo otra vez.",
@@ -193,7 +194,7 @@
     "one": "en {n} lista",
     "other": "en {n} listas"
   },
-  "vista.tabla": "Tabla",
+  "vista.tabla": "Compacta",
   "tabla.fecha": "Fecha",
   "tabla.artista": "Artista",
   "tabla.disco": "Disco",

@@ -77,7 +77,8 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
             for x in (parecidos.get(m) or {}).get("p", []):
                 kk = clave_de.get(x["m"])
                 if kk and kk != k and all(y["k"] != kk for y in par):
-                    par.append({"k": kk, "n": grupos[kk]["nombre"]})
+                    dz = max((a["dz"] for a in grupos[kk]["artistas"].values() if a.get("dz")), key=lambda z: z.get("fans") or 0, default=None)
+                    par.append({"k": kk, "n": grupos[kk]["nombre"], **({"dz": dz["id"]} if dz else {})})          # N9.556: con su foto, como AOTY
         with open(os.path.join(carpeta, f"{k}.json"), "w", encoding="utf-8") as f:
             json.dump({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"parecidos": par[:6]} if par else {}),
                        **({"d": sorted(por_clave[k], key=lambda x: (x["fecha"], x["id"]), reverse=True)} if k in por_clave else {})},
