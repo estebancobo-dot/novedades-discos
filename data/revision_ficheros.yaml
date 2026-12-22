@@ -6,68 +6,68 @@
 # tests/test_revision_ficheros.py falla si aparece un fichero sin apuntar o si uno con veredicto no se ha leído o no dice qué alternativa se miró. Borrar o archivar: solo con el visto bueno del usuario.
 bloques:
   "1. Orquestación, cortes y reanudación":
-    data/fases.yaml: {leido: null}
-    data/plan_cierre.yaml: {leido: null}
-    data/volcados.yaml: {leido: null}
-    scraper/estado.py: {leido: null}
-    scraper/fases.py: {leido: null}
-    scraper/humo.py: {leido: null}
-    scraper/particiones.py: {leido: null}
-    scraper/pipeline.py: {leido: null}
-    scraper/punto_control.py: {leido: null}
-    scraper/ramas.py: {leido: null}
-    scraper/respaldo.py: {leido: null}
-    scraper/unir_main.py: {leido: null}
-    scraper/universo.py: {leido: null}
-    scraper/volcado_mb.py: {leido: null}
+    data/fases.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Lista propia de fases ordenada con graphlib (Python). Alternativas: Snakemake, Prefect o Dagster; piden un servidor o rehacer el estado que ya se guarda en git", tareas: []}
+    data/plan_cierre.yaml: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Plan del 5-dic; las tareas por bloques ya lo sustituyen", tareas: [N9.493]}
+    data/volcados.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Qué se saca de cada volcado de MusicBrainz; 21 líneas", tareas: []}
+    scraper/estado.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Informe propio; las cuentas de días salen de un plan viejo. Corregido: decía que la carga sale sola el sábado", tareas: [N9.493]}
+    scraper/fases.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "graphlib; guarda una segunda copia de la lista de fases por si falta fases.yaml", tareas: [N9.518]}
+    scraper/humo.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Prueba rápida de toda la carga con límites pequeños; propia, no hay producto que la dé hecha", tareas: []}
+    scraper/particiones.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Escrito y probado, pero ninguna fase lo usa", tareas: [N9.509]}
+    scraper/pipeline.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Orquestador propio de 580 líneas: reanuda, guarda en git y mide. Prefect o Dagster lo darían hecho, pero necesitan un servidor encendido. Corregido: volvía a lanzar sola la carga semanal que el usuario quitó", tareas: [N9.517, N9.102-P7]}
+    scraper/punto_control.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Guarda lo hecho cuando GitHub corta por tiempo; señales de Python, propio", tareas: []}
+    scraper/ramas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Git. La mezcla de datos y código en dos ramas desaparece si los datos salen a otro sitio", tareas: [N9.102-P10]}
+    scraper/respaldo.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "SQLite VACUUM INTO, zstandard y Releases de GitHub. No ha funcionado nunca: nadie guarda la base que tendría que copiar", tareas: [N9.326]}
+    scraper/unir_main.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Git; sobra cuando código y datos dejen de compartir ficheros", tareas: [N9.102-P9]}
+    scraper/universo.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Lee el volcado oficial en streaming; solo cuenta discos para medir la cobertura", tareas: []}
+    scraper/volcado_mb.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Índice propio del volcado. Conserva órdenes y un formato antiguos, y el comentario dice que no se usa aunque sí se usa", tareas: [N9.518]}
   "2. Recogida de discos":
-    data/fuentes.yaml: {leido: null}
-    data/fuentes_candidatas.yaml: {leido: null}
-    data/lenguaje.yaml: {leido: null}
-    data/terminos.yaml: {leido: null}
-    scraper/bandcamp.py: {leido: null}
-    scraper/busqueda_inversa.py: {leido: null}
-    scraper/candidatos_io.py: {leido: null}
-    scraper/consolidar.py: {leido: null}
-    scraper/html_texto.py: {leido: null}
-    scraper/http.py: {leido: null}
-    scraper/lectores.py: {leido: null}
-    scraper/radar.py: {leido: null}
-    scraper/recoger.py: {leido: null}
+    data/fuentes.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "81 fuentes descritas sin código, 72 activas; no hay producto que traiga estas reglas. 14 revistas se leen aún página a página (hasta 400): pasar las que lo permitan a la API de WordPress, 100 entradas por petición", tareas: [N9.402]}
+    data/fuentes_candidatas.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Lista de fuentes descartadas y por qué; es memoria del proyecto", tareas: []}
+    data/lenguaje.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Reglas propias de los textos de la web; 5 líneas", tareas: []}
+    data/terminos.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Qué permite cada web, leído a mano; no hay producto que lo dé", tareas: []}
+    scraper/bandcamp.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Lee los datos estructurados (JSON-LD) que publica la página; Bandcamp no tiene API abierta", tareas: []}
+    scraper/busqueda_inversa.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "API oficial de WordPress. Conviven dos formas de buscar (preguntar disco a disco y bajar el índice de cada revista): quedarse con el índice si está activo en todas", tareas: [N9.513]}
+    scraper/candidatos_io.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Formato propio de trozos por mes; desaparece al quitar la doble escritura", tareas: [N9.102-P10]}
+    scraper/consolidar.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Parecido de textos con rapidfuzz y reglas propias; existen Splink y dedupe, pensados para millones de registros sin identificador, y aquí manda el MBID", tareas: []}
+    scraper/html_texto.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "BeautifulSoup y lxml; añade marcas propias que usan las reglas de fuentes.yaml, que html2text o trafilatura no dan", tareas: []}
+    scraper/http.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "requests con ritmo, reintentos, caché y robots.txt hechos a mano (642 líneas). Scrapy trae todo eso; cambiar entero tiene riesgo. Primer paso: Protego (el lector de robots.txt de Scrapy) en lugar del arreglo propio sobre urllib", tareas: [N9.512]}
+    scraper/lectores.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "API de WordPress y products.json de Shopify oficiales; los RSS se leen a mano con BeautifulSoup y existe feedparser", tareas: [N9.512]}
+    scraper/radar.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "API oficiales. Los tres radares calculan por separado los mismos artistas de interés y releen discos.json entero cada vez; corregido el guardado de Deezer", tareas: [N9.511, N9.513]}
+    scraper/recoger.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Reglas propias del proyecto en 6 fases; las fases se pasan unas 30 variables sueltas. No hay producto que lo haga", tareas: [N9.513]}
   "3. Enriquecer e identificar":
-    data/config.yaml: {leido: null}
-    scraper/config.py: {leido: null}
-    scraper/enriquecer.py: {leido: null}
-    scraper/musicbrainz.py: {leido: null}
-    scraper/popularidad.py: {leido: null}
-    scraper/referencia_wikipedia.py: {leido: null}
-    scraper/referencias.py: {leido: null}
-    scraper/util.py: {leido: null}
+    data/config.yaml: {leido: 2026-12-22, veredicto: simplificar, alternativa: "723 líneas; muchos comentarios cuentan la historia en vez de explicar el valor. Las caducidades están repartidas entre varias secciones", tareas: [N9.103-2.10]}
+    scraper/config.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "PyYAML; 47 líneas", tareas: []}
+    scraper/enriquecer.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "API oficiales. Un solo fichero lleva siete servicios y repite la misma caché en cada uno; existen clientes hechos (python3-discogs-client, pylast), pero no llevan nuestro ritmo ni la caché. iTunes está apagado por bloqueo", tareas: [N9.103-2.10]}
+    scraper/musicbrainz.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "API oficial con caché e índice propio; existe musicbrainzngs, pero no usa el volcado. Corregido: la fecha de un disco encontrado no se actualizaba nunca", tareas: [N9.514]}
+    scraper/popularidad.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "API de ListenBrainz; reglas propias de caducidad, 49 líneas", tareas: []}
+    scraper/referencia_wikipedia.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "56 líneas; saca la lista de discos conocidos de lo ya leído", tareas: []}
+    scraper/referencias.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Compara con Metacritic y ListenBrainz para ver si faltan discos; reglas propias", tareas: []}
+    scraper/util.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "rapidfuzz y dateutil; el resto son normalizaciones propias del proyecto", tareas: []}
   "4. Clasificación por género":
-    data/clasificacion.yaml: {leido: null}
-    data/respuestas.yaml: {leido: null}
-    data/taxonomia.yaml: {leido: null}
-    data/taxonomia_propuesta.yaml: {leido: null}
-    scraper/clasificacion_metricas.py: {leido: null}
-    scraper/clasificar.py: {leido: null}
-    scraper/etiquetas_llm.py: {leido: null}
-    scraper/mapear.py: {leido: null}
-    scraper/simular_taxonomia.py: {leido: null}
+    data/clasificacion.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Pesos y umbrales medidos con la muestra revisada", tareas: []}
+    data/respuestas.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "14 líneas; se revisa con los documentos", tareas: [N9.495]}
+    data/taxonomia.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Lista cerrada aprobada por el usuario; el comentario cita un programa que ya no existe (migrar_taxonomia)", tareas: [N9.515]}
+    data/taxonomia_propuesta.yaml: {leido: 2026-12-22, veredicto: archivar, alternativa: "Propuesta aprobada y aplicada el 5-dic; ya solo la leen su simulador y sus pruebas", tareas: [N9.515]}
+    scraper/clasificacion_metricas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "F1 y kappa hechos a mano; scikit-learn los trae, pero pesa mucho para 153 líneas con pruebas. Se queda así", tareas: []}
+    scraper/clasificar.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Reglas propias sobre etiquetas: explicables y sin coste. Un modelo entrenado (scikit-learn o SetFit) necesita bastante más muestra revisada que las 330 filas de hoy", tareas: []}
+    scraper/etiquetas_llm.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Usa Claude del plan Pro sin API de pago; 101 líneas", tareas: []}
+    scraper/mapear.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Sube por el árbol de géneros de Wikidata; no hay producto que lo lleve a esta taxonomía", tareas: []}
+    scraper/simular_taxonomia.py: {leido: 2026-12-22, veredicto: archivar, alternativa: "Escribía el informe de la propuesta ya aplicada; dos funciones pequeñas las usa la validación y habría que moverlas antes", tareas: [N9.515]}
   "5. Reseñas y medios":
-    data/medios.yaml: {leido: null}
-    scraper/criticas_wikipedia.py: {leido: null}
-    scraper/medios_enlaces.py: {leido: null}
-    scraper/medios_lectores.py: {leido: null}
-    scraper/medios_rendimiento.py: {leido: null}
-    scraper/resenas.py: {leido: null}
+    data/medios.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Lista propia de medios, alias y escalas de nota: es configuración, no hay producto que la dé", tareas: []}
+    scraper/criticas_wikipedia.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "El lector de plantillas de Wikipedia está hecho a mano (unas 100 líneas); existe mwparserfromhell, gratuito y mantenido. La API por lotes es la oficial", tareas: [N9.510]}
+    scraper/medios_enlaces.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Hecho a mano, probado y SIN CONECTAR: ninguna fase lo llama. Existe lychee para comprobar enlaces", tareas: [N9.509, N9.103-3.14]}
+    scraper/medios_lectores.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Lector de Pitchfork y Consequence probado y SIN CONECTAR: ninguna fase lo llama, así que no trae ninguna reseña", tareas: [N9.509, N9.103-3.9]}
+    scraper/medios_rendimiento.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Herramienta suelta de medida, se lanza a mano; pequeña", tareas: []}
+    scraper/resenas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "BeautifulSoup para leer y reglas propias para unir reseñas del mismo medio; no hay producto para eso", tareas: []}
   "6. Artistas":
-    data/entidades.yaml: {leido: null}
-    scraper/artistas.py: {leido: null}
-    scraper/artistas_esquema.py: {leido: null}
-    scraper/artistas_estado.py: {leido: null}
-    scraper/artistas_metricas.py: {leido: null}
-    scraper/theaudiodb_artistas.py: {leido: null}
-    scraper/wikidata_artistas.py: {leido: null}
+    data/entidades.yaml: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Preparado para sellos discográficos; sin ningún dato todavía", tareas: [N9.325]}
+    scraper/artistas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "API oficiales (MusicBrainz, ListenBrainz, Deezer, Wikidata) con código propio; 1.123 líneas con seis trabajos en un fichero: partirlo por trabajo. Existe musicbrainzngs, pero no aporta sobre la capa común", tareas: [N9.103-5.4]}
+    scraper/artistas_esquema.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Solo diseño, SIN CONECTAR: nada lo usa fuera de las pruebas", tareas: [N9.509, N9.103-5.4]}
+    scraper/artistas_estado.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Estado y minutos por subpaso, a mano; pequeño (86 líneas). Dagster o Prefect lo darían, pero piden un servidor encendido", tareas: []}
+    scraper/artistas_metricas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Contadores propios en un JSON; OpenTelemetry o Prometheus necesitan un servicio aparte", tareas: []}
+    scraper/theaudiodb_artistas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Regla de decisión medida una vez, SIN CONECTAR: archivar la medida y quitar el código", tareas: [N9.509, N9.103-5.9]}
+    scraper/wikidata_artistas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "API y SPARQL oficiales. Conectada solo la parte de los títulos de Wikipedia; la que rellena país, inicio y fin está SIN CONECTAR", tareas: [N9.509, N9.103-5.8, N9.314]}
   "7. Portadas":
     scraper/portadas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Pillow ya hace la imagen (se queda). wsrv.nl (sin límites publicados) y Cloudflare Images (tope 5.000 al mes, pide cuenta): descartados. Lo propio que sobra: tres sistemas de copia (caa, ext y propia) para lo mismo", tareas: [N9.486, N9.502, N9.503]}
     scraper/portadas_diarias.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Solo decide si hace falta lanzar la copia diaria; no hay producto que sustituya 40 líneas", tareas: [N9.481]}
@@ -76,11 +76,11 @@ bloques:
     site/js/02-portadas.js: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Carga perezosa propia: el navegador trae loading=lazy. Comparar y mezclar pantallas a mano (fusionar, ampliar, piscina de imágenes): idiomorph o morphdom, gratuitos, hacen eso. Medir antes de cambiar", tareas: [N9.504]}
     site/sw.js: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Workbox trae hechas las tres estrategias que usa (caché primero, guardado y actualizar, tope de antigüedad); son 71 líneas y funcionan: solo se cambia si se toca", tareas: [N9.504]}
   "8. Almacén y cachés":
-    data/campos.yaml: {leido: null}
-    data/contratos.yaml: {leido: null}
-    scraper/almacen.py: {leido: null}
-    scraper/cache_almacen.py: {leido: null}
-    scraper/datos_io.py: {leido: null}
+    data/campos.yaml: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Hecho a mano; solo lo lee una prueba y 13 campos siguen con la nota «revisar». Podría ser una columna del contrato (ODCS) de contratos.yaml", tareas: [N9.509]}
+    data/contratos.yaml: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Usa el vocabulario de ODCS (estándar abierto), pero lo comprueba código propio; el contrato ODCS, las regresiones y las alarmas solo se ejecutan en pruebas", tareas: [N9.509]}
+    scraper/almacen.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "SQLite (sqlite3 estándar), lo adecuado para un solo proceso. Migraciones a mano: correctas y pequeñas. Sobran o faltan por conectar las funciones que solo llaman las pruebas", tareas: [N9.509, N9.102-P10]}
+    scraper/cache_almacen.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Caché HTTP sobre SQLite; ya existe requests-cache, que hace lo mismo con caducidad por web: comparar al leer http.py", tareas: [N9.486]}
+    scraper/datos_io.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Capa propia para escribir en SQLite y en JSON a la vez; desaparece casi entera al quitar la doble escritura, y para eso 20 ficheros dejan de leer el JSON", tareas: [N9.102-P10]}
   "9. Preparar los datos de la web":
     scraper/web/__init__.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Solo reexporta nombres internos para las pruebas", tareas: [N9.486]}
     scraper/web/__main__.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Arranque de 5 líneas", tareas: [N9.486]}
@@ -140,22 +140,22 @@ bloques:
     scripts/lint_workflows.py: {leido: null}
     scripts/subir.sh: {leido: null}
   "12. Workflows":
-    .github/dependabot.yml: {leido: null}
-    .github/workflows/aviso.yml: {leido: null}
-    .github/workflows/portadas.yml: {leido: null}
-    .github/workflows/pruebas.yml: {leido: null}
-    .github/workflows/publicar-rama.yml: {leido: null}
-    .github/workflows/publicar.yml: {leido: null}
-    .github/workflows/respaldo.yml: {leido: null}
+    .github/dependabot.yml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Dependabot de GitHub", tareas: []}
+    .github/workflows/aviso.yml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "GitHub Actions; avisa a la sesión al terminar", tareas: []}
+    .github/workflows/portadas.yml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "GitHub Actions; el aviso diario aún no ha salido solo ninguna vez (nuevo)", tareas: [N9.481]}
+    .github/workflows/pruebas.yml: {leido: 2026-12-22, veredicto: simplificar, alternativa: "pytest, Playwright, axe, actionlint y zizmor. Queda un paso provisional del 19-dic (reclasificar los datos antes de probar)", tareas: [N9.518]}
+    .github/workflows/publicar-rama.yml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "GitHub Actions. Corregido: repetía siempre 5 min de pruebas de navegador ya pasadas. La cola de fusión de GitHub (merge queue) haría lo mismo, pero solo se ofrece a organizaciones", tareas: [N9.516]}
+    .github/workflows/publicar.yml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "GitHub Pages con las acciones oficiales; comprueba la web publicada al final", tareas: []}
+    .github/workflows/respaldo.yml: {leido: 2026-12-22, veredicto: simplificar, alternativa: "No puede funcionar: recupera una caché «almacen-» que ninguna carga guarda", tareas: [N9.326]}
     .github/workflows/semanal.yml: {leido: 2026-12-22, veredicto: simplificar, alternativa: "GitHub Actions ya es el producto; Dagster y Prefect necesitan un servidor siempre encendido (docs/arquitectura.md, N9.106-B tabla 3). Sobra repetición: los pasos de preparar y restaurar la caché están dos veces (carga y humo) y caben en una acción compuesta", tareas: [N9.486, N9.497]}
-    .github/workflows/universo.yml: {leido: null}
-    .github/workflows/vigilante.yml: {leido: null}
-    .github/workflows/volcados.yml: {leido: null}
+    .github/workflows/universo.yml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "GitHub Actions; una vez al mes", tareas: []}
+    .github/workflows/vigilante.yml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "GitHub Actions; revisión diaria. Sale en rojo cada vez que hay algo que avisar, a propósito", tareas: []}
+    .github/workflows/volcados.yml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "GitHub Actions; baja el volcado de MusicBrainz cada domingo", tareas: []}
   "13. Servidor (prueba sin usar)":
-    scraper/servidor.py: {leido: null}
-    servidor/esquema.sql: {leido: null}
-    servidor/src/index.js: {leido: null}
-    servidor/wrangler.toml: {leido: null}
+    scraper/servidor.py: {leido: 2026-12-22, veredicto: archivar, alternativa: "Prueba con Cloudflare D1. El usuario no quiere crear una cuenta: guardada sin usar", tareas: [N9.485]}
+    servidor/esquema.sql: {leido: 2026-12-22, veredicto: archivar, alternativa: "SQLite con FTS5; parte de la prueba sin usar", tareas: [N9.485]}
+    servidor/src/index.js: {leido: 2026-12-22, veredicto: archivar, alternativa: "Cloudflare Workers; parte de la prueba sin usar", tareas: [N9.485]}
+    servidor/wrangler.toml: {leido: 2026-12-22, veredicto: archivar, alternativa: "Ajustes de la prueba sin usar", tareas: [N9.485]}
   "14. Documentos":
     CLAUDE.md: {leido: null}
     README.md: {leido: null}

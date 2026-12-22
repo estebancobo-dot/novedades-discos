@@ -245,7 +245,7 @@ def test_pruebas_cancela_la_ejecucion_anterior_de_la_misma_rama():
 
 def test_pruebas_web_corre_en_jobs_paralelos_y_publicar_rama_reutiliza_su_resultado():
     """N9.109-CI / N9.103-7.8: los trozos A, B, C de web.mjs y la fluidez son jobs paralelos (nada se quita), y publicar-rama
-    reutiliza el resultado del navegador solo si el SHA unido es el que ya probó Pruebas."""
+    reutiliza el resultado del navegador solo si lo unido tiene el mismo contenido que ya probó Pruebas."""
     web = _wf("pruebas.yml")["jobs"]["web"]
     assert set(web["strategy"]["matrix"]["parte"]) == {"A", "B", "C", "fluidez"}
     assert web["strategy"]["fail-fast"] is False
@@ -254,7 +254,8 @@ def test_pruebas_web_corre_en_jobs_paralelos_y_publicar_rama_reutiliza_su_result
     assert "validacion_web-${{ matrix.parte }}" in txt
     pub = open(os.path.join(RAIZ, ".github/workflows/publicar-rama.yml"), encoding="utf-8").read()
     assert "validacion_web-*" in pub and "github.event.workflow_run.head_sha" in pub
-    assert "tests/e2e/web_paralelo.sh site" in pub, "sin SHA coincidente se sigue probando en el navegador"
+    assert "tests/e2e/web_paralelo.sh site" in pub, "con otro contenido se sigue probando en el navegador"
+    assert 'git diff --quiet "$SHA_PROBADO" HEAD' in pub, "N9.516: por SHA no coincidía nunca (main lleva la fusión anterior)"
 
 
 # ---- N9.302 / N9.303 (21-dic-2026): infraestructura de la carga (informes 06-infra y ea-01) ----

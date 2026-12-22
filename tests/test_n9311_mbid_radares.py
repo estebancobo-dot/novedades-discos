@@ -94,3 +94,21 @@ def test_un_disco_sin_detalles_se_pide_una_sola_vez(tmp_path):
     mb = MusicBrainz(nav, str(tmp_path / "mb.json"))
     assert mb.por_gid(GID)["release"] == "r1" and len(nav.urls) == 2
     assert mb.completar({"rg": GID})["release"] == "r1" and len(nav.urls) == 2
+
+
+def test_un_volcado_nuevo_pone_al_dia_la_fecha_guardada_sin_red(tmp_path):
+    """N9.514: un disco guardado con fecha «2026» que luego se retrasa al 1-mar se corrige desde el índice; con el mismo volcado no se toca."""
+    from scraper.musicbrainz import MusicBrainz
+    from scraper.volcado_mb import Indice, indexar
+    ruta = tmp_path / "mb.json"
+    ruta.write_text(json.dumps({"rg:grupo uno|disco uno": {"rg": GID, "titulo": "Disco Uno", "primera_fecha": "2026", "release": "r1", "creditos": []}}))
+    ind = Indice(indexar([FICHA]))
+    ind.version = "v2"
+    nav = _Nav()
+    mb = MusicBrainz(nav, str(ruta), local=ind)
+    r = mb.buscar("Grupo Uno", "Disco Uno")
+    assert r["primera_fecha"] == "2026-03-01" and r["volcado"] == "v2" and r["release"] == "r1" and nav.urls == []
+    r["primera_fecha"] = "2026-04-01"                       # leído de la API después de ese volcado: no se pisa
+    assert mb.por_gid(GID)["primera_fecha"] == "2026-04-01"
+    sin = MusicBrainz(nav, str(ruta))                       # sin índice todo sigue como antes
+    assert sin.buscar("Grupo Uno", "Disco Uno")["primera_fecha"] == "2026"

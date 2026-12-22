@@ -469,3 +469,22 @@ def test_radar_deezer_recuerda_sin_novedades_y_no_pierde_los_que_si_tienen(tmp_p
                                            hoy + dt.timedelta(days=3), previo=rd)
     assert [i.titulo for i in res2.items] == ["Nuevo"]                                         # el que tiene novedades se sigue leyendo
     assert len(ll2) == len(ll1) - 3                      # sin las 2 búsquedas de id (ya guardados) ni el álbum de «Sin Disco»
+
+
+def test_radar_deezer_guarda_lo_preguntado_aunque_se_corte_y_aguanta_un_fichero_roto(tmp_path, monkeypatch):
+    """N9.511: un bloqueo a mitad no pierde los números de artista ya averiguados, y un fichero a medias no deja la fuente rota."""
+    import scraper.radar as radar
+    from scraper.http import Bloqueado
+    p_rd = tmp_path / "rd.json"
+    p_rd.write_text('{"ids": {"a')
+    monkeypatch.setattr(radar, "artistas_de_interes", lambda c: (set(), {"ana", "bea"}))
+    monkeypatch.setattr(radar, "ruta", lambda p: str(p))
+    monkeypatch.setattr(radar.cache_almacen, "musicbrainz", lambda c: {"art:1": {"nombre": "Ana"}, "art:2": {"nombre": "Bea"}})
+
+    def fn(u):
+        if "q=Bea" in u:
+            raise Bloqueado("deezer")
+        return {"data": [{"id": 5, "name": "Ana"}]} if "search/artist" in u else {"data": []}
+    with pytest.raises(Bloqueado):
+        radar.leer_radar_deezer(Nav(fn), {"id": "radar_deezer"}, dt.date(2026, 12, 1), config={"rutas": {"cache_radar_deezer": str(p_rd)}})
+    assert json.loads(p_rd.read_text())["ids"] == {"ana": 5}
