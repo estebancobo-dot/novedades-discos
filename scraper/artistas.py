@@ -21,6 +21,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import sys
 import threading
 import urllib.parse
@@ -352,6 +353,13 @@ def enlazar_deezer(cfg: dict, discos: list[dict], nav: Navegador, fama: dict, ca
     return ids
 
 
+def foto_deezer(info: dict) -> str:
+    """El identificador de la foto en el servidor de imágenes de Deezer ('' = no tiene): la web la pide directamente (medido el 22-dic: 0,2 s en vez
+    de 1 s pasando por api.deezer.com, que contesta con otra dirección). Es un enlace, no una copia: sus condiciones no dejan copiarla."""
+    m = re.search(r"/artist/([0-9a-f]{32})/", info.get("picture_big") or "")
+    return m[1] if m else ""
+
+
 def _fama_dz(cfg: dict, discos: list[dict], nav: Navegador, fama: dict, candado: threading.Lock, p: str, plazo: Plazo | None = None) -> str | None:
     """Deezer: el número del artista sale de las canciones del disco (ya guardadas) y sus seguidores, de su ficha."""
     hoy = dt.date.today()
@@ -388,7 +396,7 @@ def _fama_dz(cfg: dict, discos: list[dict], nav: Navegador, fama: dict, candado:
         if not aid:
             continue
         e = fama["dz"].get(str(aid)) or {}
-        if e.get("fecha") and (hoy - dt.date.fromisoformat(e["fecha"])).days <= refrescar:
+        if e.get("fecha") and "foto" in e and (hoy - dt.date.fromisoformat(e["fecha"])).days <= refrescar:
             continue
         if consultas >= maximo:
             cortado = True
@@ -404,7 +412,7 @@ def _fama_dz(cfg: dict, discos: list[dict], nav: Navegador, fama: dict, candado:
             continue
         if "nb_fan" in info:
             with candado:
-                fama["dz"][str(aid)] = {"fans": info["nb_fan"], "fecha": hoy.isoformat()}
+                fama["dz"][str(aid)] = {"fans": info["nb_fan"], "foto": foto_deezer(info), "fecha": hoy.isoformat()}
         if consultas % 200 == 0:
             _guardar_fama(p, fama, candado)
             print(f"  fama: {i}/{len(discos)} discos · {consultas} consultas a Deezer", flush=True)
@@ -416,7 +424,7 @@ def _fama_dz(cfg: dict, discos: list[dict], nav: Navegador, fama: dict, candado:
 
 def fama_artistas(config: dict, discos: list[dict], nav: Navegador) -> dict:
     """Oyentes de cada artista en ListenBrainz y seguidores en Deezer → data/fama_artistas.json
-    {lb: {mbid: oyentes}, dz: {id_deezer: {fans, fecha}}, dz_disco: {id_album_deezer: id_artista_deezer}}.
+    {lb: {mbid: oyentes}, dz: {id_deezer: {fans, foto, fecha}}, dz_disco: {id_album_deezer: id_artista_deezer}}.
     T-A10: ListenBrainz y Deezer van a la vez (un hilo por servidor)."""
     cfg = (config.get("artistas") or {}).get("fama") or {}
     p = ruta(config["rutas"].get("fama_artistas", "data/fama_artistas.json"))

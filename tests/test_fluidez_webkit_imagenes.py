@@ -1,5 +1,5 @@
-"""N9.328 (W): fluidez.cjs mide también con WebKit (se salta con aviso si no está instalado) y comprueba el tamaño de las portadas
-(naturalWidth frente a clientWidth·dpr). Se prueba la parte pura con node, sin navegador ni red."""
+"""N9.328 (W): fluidez.cjs mide también con WebKit (se salta con aviso si no está instalado) y vivo.mjs cuenta las fotos borrosas
+de la web publicada. Se prueba la parte pura con node, sin navegador ni red."""
 import json
 import shutil
 import subprocess
@@ -17,20 +17,10 @@ def _node(codigo: str):
     return json.loads(r.stdout)
 
 
-def test_comprobador_clasifica_borrosas_y_sobredimensionadas():
-    m = [{"contenedor": "tarjeta", "natural": 400, "necesita": 480},    # 0,83 → borrosa
-         {"contenedor": "tarjeta", "natural": 480, "necesita": 480},    # justa
-         {"contenedor": "otro", "natural": 400, "necesita": 112},       # 3,6 → sobredimensionada
-         {"contenedor": "otro", "natural": 200, "necesita": 112}]       # 1,8 → vale
-    r = _node(f"console.log(JSON.stringify(require('./fluidez_imagenes.cjs').resumir({json.dumps(m)})))")
-    assert (r["total"], r["borrosas"], r["sobredimensionadas"]) == (4, 1, 1)
-    assert r["por_contenedor"]["tarjeta"]["borrosas"] == 1 and r["por_contenedor"]["otro"]["sobredimensionadas"] == 1
-
-
-def test_umbrales_configurables():
-    m = [{"contenedor": "tarjeta", "natural": 200, "necesita": 112}]
-    r = _node(f"console.log(JSON.stringify(require('./fluidez_imagenes.cjs').resumir({json.dumps(m)}, {{alto: 1.5}})))")
-    assert r["sobredimensionadas"] == 1
+def test_borrosa_es_la_que_tiene_pocos_puntos_para_su_hueco():
+    m = [{"natural": 400, "necesita": 552}, {"natural": 250, "necesita": 552}, {"natural": 0, "necesita": 552}]
+    r = _node(f"console.log(JSON.stringify(require('./fluidez_imagenes.cjs').borrosas({json.dumps(m)}).map(x => x.natural)))")
+    assert r == [250, 0]
 
 
 def test_motor_no_instalado_se_salta_con_aviso_sin_fallar():
