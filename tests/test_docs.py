@@ -1,21 +1,27 @@
-"""Regla 12 de CLAUDE.md: los documentos escritos a mano son pocos y se listan en docs/README.md."""
+"""Regla 12 de CLAUDE.md: los documentos escritos a mano son pocos, cortos y se listan en docs/README.md."""
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
-A_MANO = {"README.md", "relevo.md", "progreso.md", "requisitos.md", "arquitectura.md", "web.md", "fuentes-y-generos.md"}
-GENERADOS = {"tareas.md", "mejoras-backlog.md", "verificacion.md", "taxonomia-propuesta.md",
+A_MANO = {"README.md", "progreso.md", "requisitos.md", "arquitectura.md", "web.md", "fuentes-y-generos.md"}
+GENERADOS = {"tareas.md", "mejoras-backlog.md", "verificacion.md",
              "estado.md", "validacion.md", "informe.md", "auditoria-mensajes.md"}
 
 
 def test_no_hay_documentos_sueltos_nuevos():
     extra = {p.name for p in DOCS.glob("*.md")} - A_MANO - GENERADOS
-    assert not extra, f"documento nuevo en docs/: {sorted(extra)}. Añade una sección a uno de los 7 (docs/README.md)"
+    assert not extra, f"documento nuevo en docs/: {sorted(extra)}. Añade una sección a uno de los que hay (docs/README.md)"
 
 
 def test_el_indice_los_lista_todos():
     indice = (DOCS / "README.md").read_text(encoding="utf-8")
     for n in A_MANO - {"README.md"}:
         assert n in indice, n
+
+
+def test_los_documentos_a_mano_se_pueden_leer_enteros():
+    """N9.495: eran 1,35 MB en 7 ficheros y nadie los leía. Si uno crece, se corrige lo que dice en vez de añadir otra sección."""
+    peso = {n: (DOCS / n).stat().st_size for n in A_MANO}
+    assert sum(peso.values()) < 150_000 and max(peso.values()) < 60_000, peso
 
 
 def test_informe_sin_textos_obsoletos():

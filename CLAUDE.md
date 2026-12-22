@@ -7,27 +7,26 @@ corta (límite de tokens, de sesión o semanal).
 
 | Qué | Dónde |
 |---|---|
-| **Siguiente tarea y sus pasos** | `python -m scraper.tareas --siguiente` ← **lo primero** (orden, dependencias y bloqueos en `docs/tareas.md`; índice de docs en `docs/README.md`) |
-| **Relevo de una página (si el contexto se corta)** | `docs/relevo.md` |
-| **Progreso: qué se está haciendo, último paso y el siguiente** | `docs/progreso.md` ← **empieza aquí** |
+| **Dónde estamos, decisiones del usuario y trampas (una página)** | `docs/progreso.md` ← **empieza aquí** |
+| **Siguiente tarea, qué leer antes y cómo se comprueba** | `python -m scraper.tareas --siguiente` (la lista entera, en orden: `docs/tareas.md`, que sale de `data/tareas.yaml`) |
+| Tareas ya hechas, unidas o descartadas, con su motivo (mirar antes de proponer algo) | `data/tareas_cerradas.yaml` |
 | Estado para el usuario: % hecho, en marcha, qué falta y días (se escribe solo) | `docs/estado.md` (pasos en `data/plan_cierre.yaml`) |
-| Plan, requisitos, arquitectura, web, fuentes | `docs/README.md` (7 documentos; no crear más: añadir sección a uno) |
-| Requisitos de la web y de los procesos (IDs A–K, P) y de datos y fuentes (1–40) | `docs/requisitos.md` |
+| Documentos y cuándo leer cada uno | `docs/README.md` (6 escritos a mano; no crear más) |
+| Cómo se usan los requisitos y preguntas ya contestadas | `docs/requisitos.md` |
 | Requisitos en formato que lee la validación automática | `data/requisitos.yaml` |
 | Validación automática (resultado de la última ejecución) | `docs/validacion.md`, `data/validacion.json` |
 | Estudio del estado del arte (repetible) | `docs/estado-del-arte/README.md`, `estudio/` |
-| Arquitectura | `docs/arquitectura.md` |
+| Cargas, datos, publicación y validación · la web · fuentes, reseñas y géneros | `docs/arquitectura.md` · `docs/web.md` · `docs/fuentes-y-generos.md` |
 
-> **Dos carriles (7-dic-2026, `docs/arquitectura.md` §0):** el código vive en `main` y los datos que escribe la máquina en la rama `datos`.
+> **Dos carriles (7-dic-2026, `docs/arquitectura.md`, «Visión general»):** el código vive en `main` y los datos que escribe la máquina en la rama `datos`.
 > Los ficheros de `docs/estado.md`, `docs/validacion.md`, `docs/informe.md` y `docs/auditoria-mensajes.md`, `data/*.json` y `site/data` **no están
 > en `main`**: están en `datos`. Para tenerlos en local: `git fetch origin datos && python -m scraper.ramas superponer`. Nunca subir datos a
 > `main` ni a la rama de trabajo (lo comprueba `tests/test_separacion_codigo_datos.py`); las cargas largas suben solo a `datos`.
 
 ## Cómo se trabaja
 
-1. Lee `docs/progreso.md` y sigue con el "Siguiente paso".
-2. Trabaja en pasos pequeños. **Después de cada paso**: pruebas (`python -m pytest -q`; si toca la web,
-   `node tests/e2e/web.mjs site`), actualiza `docs/progreso.md` y sube (`git commit` + `git push`).
+1. Lee `docs/progreso.md` y sigue con `python -m scraper.tareas --siguiente`.
+2. **Después de cada paso**: prueba rápida de lo cambiado (las completas corren en GitHub, regla 10), actualiza `docs/progreso.md` y sube (`git commit` + `git push`).
    Nada importante puede quedar solo en el chat.
    Para subir usa `scripts/subir.sh "mensaje"`: ejecuta pytest (y la web si tocaste `site/`), y solo entonces hace commit, fusiona y sube.
 3. Lo que se valide debe quedar **automático** (una comprobación en `scraper/validar.py`, una prueba o una
@@ -70,7 +69,7 @@ corta (límite de tokens, de sesión o semanal).
     lo pedido en `data/peticiones.yaml` y lo hecho en `docs/progreso.md`; una tarea solo pasa a `hecha` con Pruebas en verde **y** comprobada en la web
     publicada (`python -m scraper.verificacion`).
 
-12. **Un documento por tema, no uno por petición** (13-dic-2026, mensaje 291): hay 7 documentos a mano (`docs/README.md`). Un análisis nuevo es una
+12. **Un documento por tema, no uno por petición** (13-dic-2026, mensaje 291): hay 6 documentos a mano (`docs/README.md`), cortos (lo limita `tests/test_docs.py`). Un análisis nuevo es una
     sección de `web.md`, `arquitectura.md`, `requisitos.md` o `fuentes-y-generos.md`; nunca un fichero nuevo en `docs/`. Antes de analizar algo, leer la sección que ya existe
     y corregirla en lugar de escribir otra (lo comprueba `tests/test_docs.py`).
 

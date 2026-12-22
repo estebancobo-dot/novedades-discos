@@ -9,7 +9,7 @@ on:
     branches-ignore: [datos, datos-humo]     # datos-humo: la prueba de humo (semanal.yml, modo=humo) sube allí datos de prueba, no código
     # 13-dic: apuntar un mensaje, una tarea o un texto no cambia código: no se lanzan pruebas (solo se saltan si TODOS los ficheros del envío están aquí;
     # si el envío lleva también código, corren). `python -m scraper.tareas` y la auditoría se ejecutan en local antes de subir.
-    paths-ignore: ['docs/**', '*.md', 'data/peticiones.yaml', 'data/tareas.yaml']
+    paths-ignore: ['docs/**', '*.md', 'data/peticiones.yaml', 'data/tareas.yaml', 'data/tareas_cerradas.yaml']
     # cubre también las ramas con PR; el «pull_request» extra salía en rojo sin ejecutar nada cuando el PR automático se fusiona al instante
   workflow_dispatch:
 

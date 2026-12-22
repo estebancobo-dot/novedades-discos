@@ -1,20 +1,19 @@
-# Índice de documentos
+# Documentos: qué es cada uno y cuándo se lee
 
-Hay **7 documentos escritos a mano** y unos pocos que escribe la máquina. Antes de crear otro, añade una sección a uno de estos.
-
-| Documento | Para qué | Cuándo se lee |
+| Documento | Para qué | Cuándo |
 |---|---|---|
-| `python -m scraper.tareas --siguiente` | La tarea siguiente y sus pasos (de `data/tareas.yaml`) | **al empezar, siempre** |
-| `relevo.md` | Una página: dónde estamos y qué sigue | **al empezar, siempre** |
-| `progreso.md` | Diario (solo se añade al final) + plan y criterios de cierre históricos | solo el final |
-| `requisitos.md` | Qué debe cumplir los datos (1–40) y la web (A–K, P) — lo comprueba `data/requisitos.yaml` | al tocar un requisito |
-| `arquitectura.md` | Dos carriles, workflows, fases de la carga, casos de uso, auditoría de la carga, alternativas y mejoras por fase, análisis de los procesos de datos (N9.81) | al tocar datos o workflows |
-| `web.md` | Todo el análisis de la web: UX, ficha, listado, artista, capturas, guías, decisiones, rendimiento | al tocar la web |
-| `fuentes-y-generos.md` | Fuentes de datos y taxonomía cerrada de géneros | al tocar fuentes o géneros |
+| `python -m scraper.tareas --siguiente` | La tarea siguiente, qué leer y cómo se comprueba | **al empezar, siempre** |
+| `docs/progreso.md` | Dónde estamos, decisiones del usuario, webs bloqueadas, trampas de los datos | al empezar o si se corta el contexto |
+| `docs/tareas.md` | Todo lo que falta, en orden (se escribe solo desde `data/tareas.yaml`) | para ver el conjunto |
+| `docs/web.md` | La web, sus pantallas, artistas, fotos en el navegador y sus pruebas | antes de tocar `site/`, `scraper/web/` o `tests/e2e/` |
+| `docs/arquitectura.md` | Cargas, datos, portadas, publicación y validación | antes de tocar el resto de `scraper/` o `.github/` |
+| `docs/fuentes-y-generos.md` | Recogida, reseñas y géneros | antes de tocar fuentes, reseñas o clasificación |
+| `docs/requisitos.md` | Cómo se usan los requisitos y preguntas ya contestadas | antes de añadir uno o de volver a preguntar algo |
 
-**Generados por la máquina (no se editan):** `tareas.md`, `mejoras-backlog.md`, `verificacion.md`, `taxonomia-propuesta.md` (en `main`); `estado.md`, `validacion.md`, `informe.md`, `auditoria-mensajes.md` (rama `datos`). Capturas y estudios de otras webs: `docs/capturas/`, `docs/referencias/`, `docs/estado-del-arte/`.
+Los escribe la máquina: `docs/tareas.md`, `docs/verificacion.md`, `docs/mejoras-backlog.md` y, en la rama `datos`, `docs/estado.md`, `docs/validacion.md`, `docs/informe.md` y `docs/auditoria-mensajes.md`.
+`docs/referencias/` son las capturas que mandó el usuario; `docs/estado-del-arte/`, las que saca `estudio/capturar.mjs`.
 
-## Cómo no se pierde nada
-1. Cada mensaje del usuario → `data/peticiones.yaml`.
-2. Cada necesidad → tarea en `data/tareas.yaml` (con `orden`, `depende`, `pasos`, `valida`).
-3. Al acabar un paso → `docs/relevo.md` + commit + push.
+## Reglas
+1. Cada tema se explica **una vez**. Si algo cambia, se corrige en su sitio; no se añade otra sección con fecha.
+2. Un análisis termina en tareas y en dos líneas de «se probó y no sirvió». El análisis no se guarda.
+3. Cada mensaje del usuario va a `data/peticiones.yaml`; cada necesidad, a `data/tareas.yaml`.

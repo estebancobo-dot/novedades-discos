@@ -6,7 +6,7 @@
 
 # Cómo se decide: «puntos» (suma de pesos por origen, el de producción) | «evidencias» (fuentes distintas, N9.102-2.6: todavía
 # sin implementar; pedirlo falla a propósito). No se cambia el valor sin pasar la muestra data/revision_clasificacion.csv:
-# medida del 13-dic-2026 con el modelo «puntos» = ver docs/arquitectura.md, sección N9.102-2.
+# medida del 13-dic-2026 con el modelo «puntos» = ver docs/fuentes-y-generos.md, «Géneros: cómo se decide».
 modelo: puntos
 
 reglas:
@@ -53,7 +53,7 @@ motivos_sin_subgenero:
 # Mapeo de etiquetas (data/mapeo_etiquetas.csv): tipos y confianza (N9.102-2.1/2.2).
 mapeo:
   tipos: [subgenero, generica, ajeno, entidad, ruido, ninguno, pendiente]
-  # Confianza por origen = acierto MEDIDO frente a lo que clasificó Claude (docs/arquitectura.md N9.102-2): llm 71,7 %, palabras 88 %.
+  # Confianza por origen = acierto MEDIDO frente a lo que clasificó Claude (docs/fuentes-y-generos.md): llm 71,7 %, palabras 88 %.
   # Sin medir (regla, wikidata) se deja vacía: «desconocida», no inventada. La genérica exacta de la taxonomía es 1,0 (es la propia taxonomía).
   confianza_por_origen: {llm: 0.72, palabras: 0.88, taxonomia: 1.0}
   # Lo que dio el LLM con confianza menor se rehace (vuelve a «pendiente») en la siguiente pasada de mapear.

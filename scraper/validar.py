@@ -2111,7 +2111,7 @@ def taxonomia_util(c):
     malos += [f"subgénero con menos de {c.umb.get('taxonomia_min_discos_subgenero', 10)} discos: {s} ({m['subgeneros'][s]})" for s in m["pocos"]]
     return R("fallo" if malos else "ok", {"subgeneros_pocos": len(m["pocos"]), "familias_grandes": len(m["grandes"])},
              f"{len(m['pocos'])} de {m['n_subgeneros']} subgéneros con pocos discos; familias demasiado grandes: "
-             f"{', '.join(m['grandes']) or 'ninguna'} (propuesta en docs/taxonomia-propuesta.md)", malos)
+             f"{', '.join(m['grandes']) or 'ninguna'} (se simula con scraper.simular_taxonomia)", malos)
 
 
 @comprobacion
@@ -2363,7 +2363,7 @@ def escribir_md(salida: dict, avisos: list[str]) -> str:
 
 def puerta(salida: dict, cfg: dict, base: dict | None = None) -> tuple[bool, list[str]]:
     """¿Se puede fusionar a main? Cierra SOLO lo que `bloquea`: un requisito de una fase de `publicacion.fases` que no cumple y
-    tiene severidad «bloquea», salvo los de `publicacion.aceptados` (pendientes conocidos, apuntados en docs/progreso.md), y
+    tiene severidad «bloquea», salvo los de `publicacion.aceptados` (pendientes conocidos), y
     cualquier requisito «bloquea» que esté en fallo aunque no sea de ninguna fase. Lo que «vigila» o es «info» se cuenta
     aparte y no cierra. Devuelve (sí/no, líneas).
     N9.479: con `base` (la última validación de la rama `datos`), lo que ya no cumplía antes no cierra (no lo rompe este cambio: suele depender de una carga)
