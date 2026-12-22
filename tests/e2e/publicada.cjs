@@ -121,11 +121,14 @@ const PARTES = {
       if (a && a.dz && (a.discografia || []).length > 12) { ficha = { ...f, k: x.k }; break; }
     }
     if (!ficha) { di('artista', false, 'ningún artista publicado tiene foto y discografía larga'); return p.context().close(); }
+    // 22-dic: Deezer respondió 403 a los ordenadores de GitHub y esta medida dio en rojo una web que se veía bien: si es Deezer quien no contesta, se dice y no cuenta
+    let corteDz = 0; p.on('response', r => { if (/(deezer|dzcdn)\./.test(new URL(r.url()).hostname) && [403, 429].includes(r.status())) corteDz = r.status(); });
     p.datos.length = 0; await p.goto(`${U}?artista=${encodeURIComponent(ficha.nombre)}`); await p.waitForSelector('#aCompartir', { timeout: 25000 }); await p.waitForTimeout(3500);
     const m = await p.evaluate(() => { const q = s => document.querySelector(s); return { foto: q('.a-foto img')?.naturalWidth || 0, error: !!q('.avisar-error'), fans: !!q('.a-fans'), escuchar: !!q('#aEscuchar'), buscar: !!q('[data-disco-q]'),
       discos: document.querySelectorAll('.discografia li').length, desborde: document.documentElement.scrollWidth - innerWidth }; });
     di('N9.33', m.error, `${ficha.nombre}: botón de avisar de un error`);
-    di('N9.35/36/37/39', m.foto > 0 && m.fans && m.escuchar && m.buscar && m.discos > 0, `${ficha.nombre}: ${JSON.stringify(m)}`);
+    if (!m.foto && corteDz) console.log(`– N9.35: foto sin comprobar, Deezer no atiende a este ordenador (HTTP ${corteDz})`);
+    di('N9.35/36/37/39', (m.foto > 0 || corteDz > 0) && m.fans && m.escuchar && m.buscar && m.discos > 0, `${ficha.nombre}: ${JSON.stringify(m)}`);
     di('N9.82-B1', kb(p) <= MAX.artistaKB, `abrir un artista pide ${kb(p)} KB de datos y código`);
     const letra = await letraPequena(p, 'main', MAX.letra);
     di('N9.42', !letra.length && m.desborde <= 0, `en el artista no hay letra menor de ${MAX.letra} px ni desborde ${letra.join(', ')}`);
