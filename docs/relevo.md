@@ -6,7 +6,7 @@
 - **Carga completa** (GitHub): hechas todas las fases hasta `clasificar_2`; el 22-dic a las 02:58 UTC se reanudó sola en `artistas`. No lanzar otra.
 - **N9.487** (ficheros grandes): en `main`; `novedades.db` bajará de 85,6 MB a unos 34 la próxima vez que corra `recoger`. Mirarlo entonces.
 - **N9.484** (13 fallos de la web): publicado y comprobado en la web.
-- **N9.494 y N9.488** (parpadeo al bajar; Géneros ligero): en la rama, Pruebas 50935474123 en verde, **sin publicar**. La puerta (50936625395) cerró por R51 (ReGen, N9.496), que ya está en verde en `datos`. Se ha pedido permiso al usuario para repetirla: **no repetirla ni publicar por otro camino sin su respuesta**. Después, `node tests/e2e/publicada.cjs`.
+- **N9.494 y N9.488** (parpadeo al bajar; Géneros ligero): publicadas el 22-dic y comprobadas en la web.
 - **Sin servidor por ahora:** el usuario no quiere crear una cuenta sin garantía de coste. No volver a pedirla (N9.485 en pausa; medidas en `docs/arquitectura.md`, N9.492).
 
 **Qué se revisó de las tareas (21-dic)**
