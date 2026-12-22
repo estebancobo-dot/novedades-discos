@@ -6,7 +6,9 @@
 (`data/tareas_cerradas.yaml`); documentos rehechos.
 
 **En la web:** publicado el 22-dic el arreglo del parpadeo al recargar y del salto de la portada de la ficha. **Las fotos no están arregladas en todas las pantallas**: es el bloque 1.
-Subido después (falta verlo publicado): carga de fotos del navegador, años por meses, enlaces directos sin el índice entero, portadas grandes en Lo mejor y artista y prueba por pantalla. Lo siguiente: copias propias (N9.503).
+Subido después (falta verlo publicado): carga de fotos del navegador, años por meses, enlaces directos sin el índice entero, prueba por pantalla, cuatro formas de ver (N9.555),
+fotos en Géneros, parecidos, buscador y listas de 2025 y 2026 (N9.556 y N9.557). Lo siguiente, con una carga de datos que hay que avisar antes: copias propias (N9.503) y portadas de 2019 a 2024 (N9.558).
+Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida principal.
 
 **Datos:** la carga completa terminó el 22-dic a las 04:49 UTC y está publicada. No hay ninguna en marcha.
 

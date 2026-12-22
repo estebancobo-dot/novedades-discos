@@ -19,9 +19,10 @@ function eventos() {
     if (mc) { const r = mc.nextElementSibling; const tp = r.querySelector(":scope > template"); if (tp) { r.innerHTML = tp.innerHTML; } r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
     const v = e.target.closest(".ver-todo");
     if (v) { e.preventDefault(); nuevoPaso(); Object.assign(estado, JSON.parse(v.dataset.ver), { tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    const vb = e.target.closest("[data-vista]"); if (vb) { ponerVista(vb.dataset.vista); return; }
     const ir = e.target.closest("[data-ir-artista]"); if (ir) { irArtista(ir.dataset.irArtista); return; }
     const ol = e.target.closest("[data-olvidar]"); if (ol) { delete MI_LISTA[ol.dataset.olvidar]; local.set("milista", MI_LISTA); MIS_ARTISTAS = null; actualizar(); return; }
-    const x = e.target.closest(".tarjeta, .abre-ficha"); if (x) abrirFicha(x.dataset.id);
+    const x = e.target.closest(".tarjeta, .abre-ficha, [data-abrir]"); if (x) abrirFicha(x.dataset.id || x.dataset.abrir);
   });
   $("#q").value = estado.q;
   $("#q").addEventListener("input", e => {
@@ -160,9 +161,7 @@ function eventos() {
   $("#btnDest").onclick = () => { estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); };
 
   iniciarCopia();
-  $("#vRejilla").onclick = () => { VISTA = "rejilla"; local.set("vista", VISTA); actualizar(); };
-  $("#vLista").onclick = () => { VISTA = "lista"; local.set("vista", VISTA); actualizar(); };
-  $("#vTabla").onclick = () => { VISTA = "tabla"; local.set("vista", VISTA); estado.tandas = 1; actualizar(); };
+  for (const v of ["Rejilla", "Grande", "Lista", "Tabla"]) $("#v" + v).onclick = () => ponerVista(v.toLowerCase());
   $("#rapidos").onclick = $("#rapidosPanel").onclick = e => {
     const f = e.target.closest("button[data-semana]");
     if (f && !f.disabled) { nuevoPaso(); Object.assign(estado, { desde: f.dataset.semana, hasta: finSemana(f.dataset.semana), tandas: 1 }); actualizar(); return; }

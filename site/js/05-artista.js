@@ -129,7 +129,7 @@ function htmlDiscografia(a, id, ocultar = new Set()) {
     <ol class="discografia">${filas.map(x => { const d = x.id ? POR_ID[x.id] : null;       // N4.5: portada, año, reseñas y nota (solo de los discos que tenemos)
       // N9.554: portadas grandes en cuadrícula, como en los listados (antes filas de 64 px). La de un disco que no es nuestro se pide a Cover Art Archive al acercarse a ella (N9.531)
       const cara = d && d.portada ? d : x.rg ? { id: "", portada: expandirPortada("caa:" + x.rg) } : {};
-      return `<li class="${x.id ? "nuestro" : ""}" data-clase="${claseDisco(x)}"${x.id ? ` data-id="${esc(x.id)}"` : ""}><span class="t-img"><span class="portada d-port">${portadaHTML(cara)}</span><span class="d-nota">${d ? cajaNota(d) : ""}</span></span>
+      return `<li class="${x.id ? "nuestro" : ""}" data-clase="${claseDisco(x)}"${x.id ? ` data-id="${esc(x.id)}"` : ""}><span class="t-img"><span class="portada d-port">${portadaHTML(cara, false, tamanosVista())}</span><span class="d-nota">${d ? cajaNota(d) : ""}</span></span>
       <span class="d-cuerpo">${x.id ? `<button class="enlace-filtro abre-ficha" data-id="${esc(x.id)}">${esc(x.t)}</button>` : x.rg ? `<a class="d-titulo d-ext" href="https://musicbrainz.org/release-group/${enc(x.rg)}" target="_blank" rel="noopener" aria-label="${esc(t("artista.ext_mb", { titulo: x.t }))}">${esc(x.t)}</a>` : `<span class="d-titulo">${esc(x.t)}</span>`}
       <small><span class="d-anio">${x.a || "—"}</span> · <span class="d-tipo">${tipoDisco(x)}</span></small>
       ${d && d.n_resenas ? `<small class="d-resenas">${t("resenas.n", { n: d.n_resenas })}</small>` : ""}
@@ -222,7 +222,7 @@ function pintarArtista(lista, main) {
   const detalles = () => `<div class="a-der">${unaColumna ? "" : fichaArtista(unico)}${resumenArtista(ds, homonimos)}
     ${dzA ? `<div class="reproductor"><button class="b-escuchar" id="aEscuchar">${t("artista.escuchar_aqui")}</button></div>` : ""}</div>`;
   const parecidos = () => cargada && info && info.parecidos?.length ? `<div class="a-parecidos" data-seccion="a-parecidos"><p class="aviso">${t("artista.parecidos")}</p>
-      <div class="chips">${info.parecidos.map(x => `<button class="chip chip-sm" data-ir-artista="${esc(x.n)}">${esc(x.n)}</button>`).join("")}</div>
+      <div class="a-pares">${info.parecidos.map(x => `<button class="a-par" data-ir-artista="${esc(x.n)}">${x.dz ? `<img src="https://api.deezer.com/artist/${enc(x.dz)}/image?size=medium" alt="" width="88" height="88" loading="lazy" decoding="async" onerror="this.remove()">` : ""}<span class="a-par-nombre"${LE()}>${esc(x.n)}</span></button>`).join("")}</div>
       <p class="aviso">${t("artista.parecidos_fuente")}</p></div>` : "";
   let html = `<section class="artista-cab" data-seccion="artista"><div class="a-izq">${homonimos.length > 1 ? "" : fotoArtista(dzA, nombre)}
     <h1 class="a-nombre" tabindex="-1"${LE()}>${esc(nombre)}</h1>

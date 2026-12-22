@@ -150,8 +150,14 @@ Con fotos lentas y red de 1,6 Mbit/s (`tests/e2e/pantallas.cjs`, N9.525; se mide
 
 Lo que queda es el peso de cada foto y que casi todas vienen de fuera: copias propias (N9.503).
 
-**Tamaños (N9.554), medidos en los 108 pantallazos del usuario y 29 capturas de webs, en móvil:** listado AllMusic 160 px, AOTY 185, New Music Tracker 180, aquí 184. Ficha: casi todo el ancho en todas menos AOTY (208); aquí,
+**Tamaños (N9.554), medidos en los 105 pantallazos del usuario y 29 capturas de webs, en móvil:** listado AllMusic 160 px, AOTY 185, New Music Tracker 180, aquí 184. Ficha: casi todo el ancho en todas menos AOTY (208); aquí,
 todo. Foto de artista: todo el ancho en AllMusic y RYM, círculo de 170-208 en las otras; aquí todo el ancho (antes 144). Discos del artista: AOTY 120, New Music Tracker 180; aquí 184 (antes 64). Lo mejor: aquí 184 (antes 64).
+**Formas de ver (N9.555):** solo Rate Your Music deja elegir, con cuatro botones; aquí las mismas cuatro, encima del listado: cuadros 184 px, portadas grandes 380 (un disco por fila), lista 88 y compacta 44.
+**Fotos por pantalla (N9.556):** Géneros lleva una portada por género (`caras` en `base.json`), los artistas parecidos su foto (`dz` en el fichero del artista) y el buscador la portada en las sugerencias.
+**Todas las pantallas (N9.557):** `tests/e2e/matriz_vistas.cjs` recorre 30 pantallas y filtros por las cuatro vistas (120 casos; antes 48 de 112 mal). Los botones los pone `colocarBotonesVista()` donde falten.
+**Sin foto todavía:** «Lo mejor» y las listas de 2019 a 2024 (N9.558); en las de 2025 y 2026, los discos que no están en la web. Cover Art Archive tardó 4,3 s por foto (N9.503).
+**Móvil del usuario, medida principal:** Pixel 9a (412 × 923 px, densidad 2,625), Chrome o Brave, 5G o WiFi. La red de 1,6 Mbit/s queda como caso peor.
+**No accesibles con navegador automático (22-dic), no insistir:** Bandcamp, Discogs y Tidal; Qobuz lo prohíbe en `robots.txt`.
 
 | Opción | Antes → después | Decisión |
 |---|---|---|

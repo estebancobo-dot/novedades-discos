@@ -818,7 +818,6 @@ dialog#ficha .ampliada .amp-x { position: absolute; top: 8px; right: 8px; width:
   white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   overflow: hidden; text-overflow: ellipsis; overflow-wrap: anywhere;
 }
-.tarjeta .t-titulo { min-height: 2.4em; }      /* altura de 2 líneas reservada: la fila no baila entre títulos cortos y largos */
 
 /* N9.7: zonas de toque de al menos 44 px sin cambiar el aspecto ni empujar nada (WCAG 2.5.8: mínimo 24 px) */
 .ver-todo { padding: 15px 8px; margin: -15px -8px -15px 2px; display: inline-block; }
@@ -1180,3 +1179,79 @@ button.f-ins { cursor: pointer; }
 
 /* N9.500: el punto de «Mi música» sin número no se ve (al abrir salía un punto naranja que luego desaparecía) */
 .secciones .contador-nav:empty { display: none; }
+
+/* N9.555: portadas grandes, un disco por fila en el móvil (Rate Your Music, «Top albums»), y los botones de vista encima del listado */
+.grande .rejilla, .grande .ranking-lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px 24px; }
+@media (min-width: 560px) { .grande .rejilla, .grande .ranking-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .grande .rejilla, .grande .ranking-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.grande .tarjeta .t-titulo, .grande .r-titulo { font-size: 21px; min-height: 0; }
+.grande .t-artista, .grande .r-artista { font-size: 17px; }
+.grande .t-img .nota-caja { min-width: 48px; height: 40px; font-size: 20px; left: 10px; bottom: 10px; }
+.grande .ranking-disco .puesto { font-size: 22px; padding: 4px 14px; }
+/* Lo mejor en modo lista: filas con la portada a la izquierda */
+.lista .ranking-lista { grid-template-columns: minmax(0, 1fr); gap: 0; }
+@media (min-width: 900px) { .lista .ranking-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } }
+.lista .ranking-disco { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+.lista .ranking-disco .t-img { margin: 0; }
+.lista .ranking-disco .portada { width: auto; }
+.lista .ranking-disco .puesto { font-size: 13px; padding: 1px 7px; }
+.lista .tarjeta { grid-template-columns: 88px minmax(0, 1fr); }
+.lista .tarjeta .portada { width: 88px; }
+.vistas-lista { display: inline-flex; margin: 0; vertical-align: middle; }
+.vistas-lista button { color: var(--tinta-suave); }
+.sub-semana .vistas-lista { float: right; }
+.sub-semana .abre-leyenda { max-width: calc(100% - 190px); text-align: left; }
+.vistas.vistas-lista { gap: 0; }
+.vistas.vistas-lista button { border-radius: 0; margin-left: -1px; border: 1px solid var(--linea); }
+.vistas.vistas-lista button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.vistas.vistas-lista button:last-child { border-radius: 0 8px 8px 0; }
+.fila-vista { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.semana[data-seccion="resultados"] > h2 { align-items: center; }
+/* N9.556: vista compacta con foto pequeña, en los listados y en Lo mejor */
+.t-mini { display: inline-block; width: 44px; border-radius: 4px; vertical-align: middle; margin-right: 10px; cursor: pointer; }
+.tabla .ranking-lista { grid-template-columns: minmax(0, 1fr); gap: 0; }
+@media (min-width: 900px) { .tabla .ranking-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } }
+.tabla .ranking-disco { position: relative; display: grid; grid-template-columns: 30px 44px minmax(0, 1fr); gap: 10px; align-items: center; padding: 6px 46px 6px 0; border-bottom: 1px solid var(--linea); }
+.tabla .ranking-disco .t-img { display: contents; }
+.tabla .ranking-disco .puesto { position: static; background: none; color: var(--tinta-suave); padding: 0; font-size: 15px; text-align: center; }
+.tabla .ranking-disco .portada { width: 44px; border-radius: 4px; }
+.tabla .ranking-disco .nota-caja { position: absolute; left: auto; right: 0; bottom: auto; top: 50%; transform: translateY(-50%); box-shadow: none; }
+.tabla .ranking-disco .r-nota, .tabla .ranking-disco .r-meta, .tabla .ranking-disco .imprescindible { display: none; }
+.tabla .ranking-disco .r-titulo { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
+@media (max-width: 700px) { .tabla-discos tbody tr { grid-template-columns: 112px minmax(0, 1fr) auto; } .tabla-discos td.t-fecha { white-space: nowrap; } .t-mini { margin-right: 8px; } }
+/* fotos en Géneros (Rate Your Music), en artistas parecidos (AOTY) y en las sugerencias del buscador */
+.genero { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; }
+.genero .g-cara { grid-row: 1 / span 2; width: 64px; border-radius: 6px; display: block; }
+.genero .g-desc { grid-column: 2 / -1; }
+.a-pares { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 10px; }
+.a-par { flex: none; width: 88px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 13.5px; line-height: 1.25; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.a-par img, .a-par:not(:has(img))::before { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; background: var(--linea); display: block; }
+.a-par:not(:has(img))::before { content: ""; }
+.a-par-nombre { overflow-wrap: anywhere; }
+.sugerencias li { align-items: center; }
+.sugerencias .s-cara { flex: none; width: 40px; border-radius: 4px; }
+.semana[data-seccion="tabla"] > h2 { align-items: center; }
+@media (max-width: 700px) { .tabla-discos td .enlace-filtro { display: block; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 10px 0 14px; line-height: 20px; } .tabla-discos td.c-disco { min-width: 0; } }
+/* N9.557: las cuatro vistas, también en el artista, el calendario, los días y Mi música */
+.semana h2:has(> .vistas-lista), .bloque h2:has(> .vistas-lista) { flex-wrap: wrap; align-items: center; row-gap: 6px; }
+.grande .discografia { grid-template-columns: minmax(0, 1fr); gap: 28px 24px; }
+@media (min-width: 560px) { .grande .discografia { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .grande .discografia { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.lista .discografia, .tabla .discografia, .tabla .rejilla { grid-template-columns: minmax(0, 1fr); gap: 0; }
+@media (min-width: 900px) { .lista .discografia, .tabla .discografia, .tabla .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } }
+.lista .discografia li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 14px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+.tabla .discografia li, .tabla .rejilla .tarjeta { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 46px 6px 0; border-bottom: 1px solid var(--linea); box-sizing: border-box; width: 100%; }
+.lista .discografia .t-img, .tabla .discografia .t-img { margin: 0; }
+.lista .discografia .d-port, .lista .discografia .t-img { width: 88px; }
+.tabla .t-img { position: static; }
+.tabla .rejilla .portada, .tabla .discografia .d-port { width: 44px; border-radius: 4px; }
+.tabla .rejilla .nota-caja, .tabla .discografia .nota-caja { position: absolute; left: auto; right: 0; bottom: auto; top: 50%; transform: translateY(-50%); box-shadow: none; }
+.tabla .rejilla .t-estilo, .tabla .rejilla .t-tipo, .tabla .rejilla .t-dest, .tabla .rejilla .lista-badge, .tabla .discografia .d-resenas, .tabla .discografia .d-listas { display: none; }
+.tabla .rejilla .t-titulo { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; font-size: 15px; }
+/* filas de «Mejores notas» y «Próximos»: con foto, y el título y el artista en dos líneas */
+.fila .t-mini { flex: none; margin-right: 0; }
+.fila .f-texto b, .fila .f-texto > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lista-anual.con-fotos li > .l-mini { display: inline-block; width: 44px; border-radius: 4px; vertical-align: middle; margin-right: 10px; }
+.lista-anual.con-fotos li > .l-mini[data-abrir] { cursor: pointer; }
+.lista-anual.con-fotos li > .l-mini + span { display: inline-block; vertical-align: middle; max-width: calc(100% - 58px); }
+.lista-anual.con-fotos li { padding: 5px 0; }

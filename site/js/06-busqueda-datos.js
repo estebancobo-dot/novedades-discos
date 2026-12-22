@@ -145,7 +145,7 @@ function sugerir(texto) {
     if (!arts.length && !discos.length) { cerrarSugerencias(); return; }
   }
   ul.innerHTML = arts.map(([a, n], i) => `<li role="option" id="sug${i}" aria-selected="false" data-artista="${esc(a)}"><span class="s-tipo">${t("sug.artista")}</span><span class="s-nombre">${esc(a)}</span><small>${t("discos.n", { n })}</small></li>`).join("")
-    + discos.map((d, i) => `<li role="option" id="sug${arts.length + i}" aria-selected="false" data-id="${esc(d.id)}"><span class="s-tipo">${t("sug.disco")}</span><span class="s-nombre">${esc(d.titulo)}</span><small>${esc(d.artista)}</small></li>`).join("");
+    + discos.map((d, i) => `<li role="option" id="sug${arts.length + i}" aria-selected="false" data-id="${esc(d.id)}"><span class="s-tipo">${t("sug.disco")}</span><span class="portada s-cara">${portadaHTML(d, false, "40px")}</span><span class="s-nombre">${esc(d.titulo)}</span><small>${esc(d.artista)}</small></li>`).join("");
   anunciar(t("sug.n", { n: arts.length + discos.length }));      // N9.471 (D5)
   ul.hidden = false; $("#q").setAttribute("aria-expanded", "true"); $("#q").removeAttribute("aria-activedescendant");
 }
@@ -232,6 +232,7 @@ function contarFiltros() {
   $("#btnDest").setAttribute("aria-pressed", estado.destacados);
   if (["fecha", "nota", "resenas", "fama", "artista"].includes(estado.orden)) $("#orden").value = estado.orden;
   $("#vRejilla").setAttribute("aria-pressed", VISTA === "rejilla");
+  $("#vGrande").setAttribute("aria-pressed", VISTA === "grande");
   $("#vLista").setAttribute("aria-pressed", VISTA === "lista");
   $("#vTabla").setAttribute("aria-pressed", VISTA === "tabla");
 }

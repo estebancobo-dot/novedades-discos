@@ -27,7 +27,7 @@ from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
 from .portadas import _portadas, compactar, compactar_portada, hosts_imagen, portada_permitida, tono
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, regenerar_previa
-from .resenas import cita, es_destacado, etiquetas_visibles, listas_por_medio, medios_filtro, nombre_publico, nota_10, nota_agregada_disco, puestos_del_anio, puntuacion, resumen
+from .resenas import cita, es_destacado, etiquetas_visibles, listas_con_foto, listas_por_medio, medios_filtro, nombre_publico, nota_10, nota_agregada_disco, puestos_del_anio, puntuacion, resumen
 
 
 def _hay_variantes(indice) -> bool:
@@ -38,6 +38,17 @@ def _hay_variantes(indice) -> bool:
         return False
     hay = sum(os.path.exists(comun.ruta("site/" + ruta_variante(u, LADO_PEQUENO))) for u in propias)
     return hay >= 0.95 * len(propias)
+
+def caras_genero(indice: list[dict]) -> dict:
+    """N9.556: una portada por subgénero para la pantalla de Géneros (como Rate Your Music): la del disco con más puntos que no represente ya a otro."""
+    caras, usadas = {}, set()
+    for x in sorted((x for x in indice if x.get("portada")), key=lambda x: (-(x.get("puntos") or 0), x["id"])):
+        for s in x.get("subgeneros") or []:
+            if s not in caras and x["portada"] not in usadas:
+                caras[s] = x["portada"]
+                usadas.add(x["portada"])
+    return caras
+
 
 def ficheros_por_fecha(base: str, indice: list[dict]) -> tuple[dict, dict]:
     """data/anio/AAAA.json y data/mes/AAAA-MM.json. N9.115: por meses (unos 60 KB comprimidos), un año por fechas se ve con el último mes, sin bajar los 700 KB del año."""
@@ -242,7 +253,7 @@ def main():
     dir_listas = os.path.join(base, "data/listas")
     os.makedirs(dir_listas, exist_ok=True)
     for anio, entradas in listas.items():
-        por_lista = listas_por_medio(entradas)
+        por_lista = listas_con_foto(listas_por_medio(entradas), indice)
         if por_lista:
             with open(os.path.join(dir_listas, f"{anio}.json"), "w", encoding="utf-8") as f:
                 json.dump(por_lista, f, ensure_ascii=False, separators=(",", ":"))
@@ -256,7 +267,7 @@ def main():
                    "under_radar": cfg_web.get("under_radar") or {"resenas": 2, "fama_max": 31, "max": 8},
                    **({"medios": medios} if medios else {}),
                    "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20}, "puesto_en_detalle": True, "top_por_anio": True, "buscar": buscador,
-                   "cuentas": cuentas, "mi_musica_artistas": int(cfg_web.get("mi_musica_artistas", 60)),
+                   "cuentas": cuentas, "caras": caras_genero(indice), "mi_musica_artistas": int(cfg_web.get("mi_musica_artistas", 60)),
                    "resenas_visibles": int(cfg_web.get("resenas_visibles", 6)),
                    "variantes_propias": _hay_variantes(indice),     # N9.466b: la web pide las miniaturas de 200 px solo si ya existen
                    **({"hosts_imagen": hosts_img} if hosts_img else {}),          # N9.102-4.2: la web también cierra los hosts de portada

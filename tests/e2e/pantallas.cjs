@@ -57,7 +57,9 @@ function INSTRUMENTO() {
     const raiz = document.querySelector(M.caja), t = Math.round(performance.now() - M.t0);
     if (raiz) {
       const ims = [...raiz.querySelectorAll('img')].filter(i => ve(i.getBoundingClientRect())), ahora = new Map(); let sin = 0;
-      for (const i of ims) { const ok = i.complete && i.naturalWidth > 0, c = i.closest('[data-id]'); if (!ok) sin++; const k = c ? c.dataset.id : i; if (antes.get(k) && !ok && scrollY === y) M.vacias++; ahora.set(k, ok); }
+      for (const i of ims) { const ok = i.complete && i.naturalWidth > 0, c = i.closest('[data-id]'), hueco = i.closest('.f-portada, .a-foto'); if (!ok) sin++;
+        const k = hueco ? hueco.className : c && c !== raiz ? c.dataset.id + (i.closest('[data-seccion]')?.dataset.seccion || '') : i; ahora.set(k, ahora.get(k) || ok); }      // la ficha pone la foto grande encima de la pequeña: el hueco está lleno si se ve una
+      if (scrollY === y) for (const [k, ok] of ahora) if (antes.get(k) && !ok) M.vacias++;
       antes = ahora; y = scrollY;
       const cargando = raiz.getAttribute('aria-busy') === 'true' || !!document.querySelector('#esqueletoLista');
       const cont = cargando ? 0 : [...raiz.querySelectorAll(M.sel)].filter(e => ve(e.getBoundingClientRect())).length, u = M.serie[M.serie.length - 1];

@@ -2407,7 +2407,7 @@ for (const esquema of ['light', 'dark']) {
     irArtista(nombre); await new Promise(r => setTimeout(r, 900));
     const fans = document.querySelector('.a-fans')?.textContent || '';
     document.querySelector('#aEscuchar')?.click();
-    const marco = document.querySelector('.artista-cab iframe')?.src || '';
+    const marco = document.querySelector('main .reproductor iframe')?.src || '';
     const inp = document.querySelector('[data-disco-q]'); inp.value = 'zeta'; inp.dispatchEvent(new Event('input', { bubbles: true }));
     await new Promise(r => setTimeout(r, 400));
     return { fans, marco, filas: document.querySelectorAll('.discografia li').length, foco: document.activeElement?.hasAttribute('data-disco-q'), n: document.querySelector('[data-disco-n]')?.textContent };
@@ -2682,8 +2682,11 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   await listoN9(p, '?q=' + artista); await p.evaluate(() => document.querySelector('[data-quitar=todo]').click()); if (await p.inputValue('#q')) mal.push('Quitar filtros deja el texto');
   await listoN9(p); const pasos = await p.evaluate(() => { const n = history.length; document.querySelector('.ver-todo').click(); return history.length - n; }); if (pasos !== 1) mal.push(`Ver todo: ${pasos} pasos de historial`);
   const g = await (async () => { await listoN9(p); await p.evaluate(() => { estado.medio = DATOS.medios[0].id; estado.generos = true; actualizar(); }); await p.waitForSelector('.genero', { timeout: 20000 });
-    const n = await p.evaluate(() => { const b = document.querySelector('.genero'), n = b.dataset.n; b.click(); return n; }); await p.waitForTimeout(1500); return [Number(n), await p.evaluate(() => DATOS.discos.filter(d => pasa(d)).length)]; })();
-  if (g[0] !== g[1]) mal.push(`el género dice ${g[0]} y salen ${g[1]}`);
+    const n = await p.evaluate(() => { const b = document.querySelector('.genero'), n = b.dataset.n; b.click(); return n; }); await p.waitForTimeout(1500);
+    const cab = await p.evaluate(() => Number(document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, '')));      // lo antiguo se baja al llegar a ello (N9.488): se baja hasta el final de la lista
+    for (let i = 0; i < 60 && await p.$('#mas'); i++) { await p.evaluate(() => document.querySelector('#mas')?.click()); await p.waitForTimeout(100); }
+    return [Number(n), cab, await p.evaluate(() => new Set([...document.querySelectorAll('[data-seccion="resultados"] .tarjeta')].map(x => x.dataset.id)).size)]; })();
+  if (g[0] !== g[1] || g[0] !== g[2]) mal.push(`el género dice ${g[0]}, su lista ${g[1]} y al final salen ${g[2]}`);
   comprobar(!mal.length, `N9.484: cambiar de pantalla no arrastra filtros ${mal.join(' · ')}`, 'X290');
   // guardados: Mi música entera aunque se venga con un filtro, y lo que ya no está en el catálogo se enseña
   await listoN9(p); await p.evaluate(() => { const d = DATOS.discos.find(d => !d.familias.includes('metal')); MI_LISTA[d.id] = { a: d.artista, t: d.titulo, f: d.fecha, e: { luego: 1 } };
@@ -3376,6 +3379,24 @@ if (corre('C')) {
         solapa: [...document.querySelectorAll('.lista .tarjeta')].slice(0, 20).filter(c => c.querySelector('.t-texto').getBoundingClientRect().right > c.getBoundingClientRect().right + 1).length,
         fs: Math.min(...[...document.querySelectorAll('.lista .t-cita, .lista .t-sello')].map(e => parseFloat(getComputedStyle(e).fontSize)), 99) }));
       comprobar(q.n >= 1 && q.desborde <= 0 && q.solapa === 0 && q.fs >= 13, `N9.101: en la lista (412 px) hay ${q.n} frases de crítica, sin desborde (${q.desborde}), sin texto fuera de la tarjeta (${q.solapa}) y letra ≥ 13 px (${q.fs})`, 'X150');
+      // N9.555 (Rate Your Music): cuatro formas de ver con botones encima del listado, también en Lo mejor, y se recuerda la elegida
+      const medir = () => p.evaluate(() => { const c = [...document.querySelectorAll('#contenido .portada')].map(e => e.getBoundingClientRect()).filter(r => r.width).slice(0, 4), b = document.querySelector('#contenido [data-vista]').getBoundingClientRect();
+        return { ancho: Math.round(c[0].width), fila: c.length > 1 && c[1].top >= c[0].bottom, desborde: document.documentElement.scrollWidth - innerWidth, pulsado: document.querySelector('#contenido [data-vista][aria-pressed="true"]')?.dataset.vista, toque: Math.round(Math.min(b.width, b.height)) }; });
+      const RANGO = { rejilla: [180, 190, false], grande: [370, 390, true], lista: [86, 90, true], tabla: [40, 50, true] }, malas = [];
+      for (const q of ['?desde=2000-01-01&lang=es', '?orden=mejor&lang=es']) for (const v of ['grande', 'lista', 'tabla', 'rejilla']) {
+        await listoN9(p, q); await p.waitForSelector('#contenido [data-vista]', { timeout: 20000 }); await p.click(`#contenido [data-vista="${v}"]`);
+        await listoN9(p, q); await p.waitForSelector(`#contenido [data-vista="${v}"][aria-pressed="true"]`, { timeout: 20000 }).catch(() => {});      // tras recargar sigue la elegida
+        const m = await medir(), [min, max, fila] = RANGO[v];
+        if (m.ancho < min || m.ancho > max || m.fila !== fila || m.pulsado !== v || m.toque < 43 || m.desborde > 0) malas.push(`${q} ${v}: ${JSON.stringify(m)}`);
+      }
+      comprobar(!malas.length, `N9.555: cuadros, portadas grandes, lista y compacta en el listado y en Lo mejor, con botones a la vista y recordadas al recargar (${malas.join(' · ') || 'las 8 bien'})`, 'X150');
+      // N9.556: fotos donde no las había: Géneros y artistas parecidos
+      await listoN9(p, '?generos=1&lang=es'); await p.waitForSelector('.genero');
+      const gen = await p.evaluate(() => { const g = [...document.querySelectorAll('.genero')]; return { n: g.length, foto: g.filter(x => x.querySelector('.g-cara img')).length }; });
+      const par = await p.evaluate(async () => { const n = DATOS.discos[0].artista; ARTISTAS.set(claveArtista(n), { nombre: n, artistas: [], parecidos: [{ k: 'uno', n: 'Uno', dz: 27 }, { k: 'dos', n: 'Dos' }] }); irArtista(n); await new Promise(r => setTimeout(r, 800));
+        const b = [...document.querySelectorAll('.a-parecidos .a-par')]; return { n: b.length, src: b[0]?.querySelector('img')?.src || '', redonda: Math.round(b[0]?.getBoundingClientRect().width || 0) }; });
+      comprobar(gen.n > 40 && gen.foto >= gen.n - 3 && par.n === 2 && /deezer\.com\/artist\/27\/image/.test(par.src) && par.redonda === 88, `N9.556: ${gen.foto} de ${gen.n} géneros con portada y los artistas parecidos con su foto (${JSON.stringify(par)})`, 'X150');
+      await listoN9(p, '?desde=2000-01-01&lang=es');
       await p.evaluate(() => document.querySelector('#vTabla').click()); await p.waitForSelector('.tabla-discos', { timeout: 10000 });
       const m = await p.evaluate(() => ({ cab: [...document.querySelectorAll('.tabla-discos th')].map(x => x.textContent.trim().replace(/[▲▼]/g, '').trim()), desborde: document.documentElement.scrollWidth - innerWidth,
         visibles: [...document.querySelectorAll('.tabla-discos th')].filter(x => x.offsetParent).length }));
