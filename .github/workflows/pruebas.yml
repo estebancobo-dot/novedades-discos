@@ -144,6 +144,7 @@ jobs:
       - name: Fluidez con WebKit (informativa, N9.328/N9.470; se salta sola si WebKit no está)
         if: matrix.parte == 'fluidez'
         continue-on-error: true
+        timeout-minutes: 4              # 22-dic: la descarga de WebKit se colgó, agotó los 15 min del trabajo y dejó sin publicar una subida con todo en verde
         run: |
           npx playwright install --with-deps webkit || true
           node tests/e2e/fluidez.cjs site --motor webkit --veces 1 --json /tmp/fluidez_webkit.json

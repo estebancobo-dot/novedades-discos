@@ -120,3 +120,15 @@ def test_lo_que_ya_no_se_genera_se_borra_al_publicar(tmp_path):
     (tmp_path / "data/fichas").mkdir(parents=True); (tmp_path / "data/d").mkdir()
     _intercambiar_carpetas(str(tmp_path))
     assert not (tmp_path / "data/fichas").exists() and (tmp_path / "data/d").exists()
+
+
+def test_sin_los_datos_de_artistas_o_popularidad_la_web_no_se_genera(tmp_path, capsys):
+    """N9.81-D-D.3.6: antes salía sin oyentes ni fama y se publicaba igual."""
+    import pytest
+    from scraper.web.comun import exigir_entradas
+    hay = tmp_path / "artistas.json"; hay.write_text("{}")
+    exigir_entradas([str(hay)], False)
+    with pytest.raises(SystemExit, match="popularidad.json"):
+        exigir_entradas([str(hay), str(tmp_path / "popularidad.json")], False)
+    exigir_entradas([str(tmp_path / "popularidad.json")], True)
+    assert "AVISO" in capsys.readouterr().err

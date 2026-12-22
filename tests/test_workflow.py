@@ -439,3 +439,12 @@ def test_ruff_vigila_el_codigo_sin_uso():
     raiz = Path(__file__).resolve().parents[1]
     assert "ruff check scraper scripts tests" in (raiz / ".github/workflows/pruebas.yml").read_text(encoding="utf-8")
     assert "ruff==" in (raiz / "requirements-dev.txt").read_text(encoding="utf-8") and '"F"' in (raiz / "ruff.toml").read_text(encoding="utf-8")
+
+
+def test_un_paso_informativo_no_puede_parar_la_publicacion():
+    """22-dic: un paso con `continue-on-error` sin tiempo propio se colgó y canceló el trabajo entero."""
+    from pathlib import Path
+    import yaml
+    w = yaml.safe_load((Path(__file__).resolve().parents[1] / ".github/workflows/pruebas.yml").read_text(encoding="utf-8"))
+    sin = [p.get("name") for t in w["jobs"].values() for p in t["steps"] if p.get("continue-on-error") is True and not p.get("timeout-minutes")]
+    assert not sin, sin

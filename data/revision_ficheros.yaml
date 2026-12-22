@@ -61,7 +61,7 @@ bloques:
     scraper/artistas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "API oficiales (MusicBrainz, ListenBrainz, Deezer, Wikidata) con código propio; 1.123 líneas con seis trabajos en un fichero: partirlo por trabajo. Existe musicbrainzngs, pero no aporta sobre la capa común", tareas: [N9.559]}
     scraper/artistas_estado.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Estado y minutos por subpaso, a mano; pequeño (86 líneas). Dagster o Prefect lo darían, pero piden un servidor encendido", tareas: []}
     scraper/artistas_metricas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Contadores propios en un JSON; OpenTelemetry o Prometheus necesitan un servicio aparte", tareas: []}
-    scraper/wikidata_artistas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "API y SPARQL oficiales. Conectada solo la parte de los títulos de Wikipedia; la que rellena país, inicio y fin está SIN CONECTAR", tareas: [N9.547]}
+    scraper/wikidata_artistas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "SPARQL oficial de Wikidata: una consulta por cientos de artistas. Lo que no se usaba se quitó (N9.547)"}
   "7. Portadas":
     scripts/repositorio_portadas/README.md: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Plantilla de cada repositorio de portadas; GitHub no la trae hecha", tareas: [N9.503]}
     scripts/repositorio_portadas/config.json: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Plantilla de cada repositorio de portadas; GitHub no la trae hecha", tareas: [N9.503]}

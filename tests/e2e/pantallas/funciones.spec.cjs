@@ -44,3 +44,12 @@ test('una semana, un mes o un día se ven sin bajar el año entero, y no falta n
     expect(pedidos.filter(u => /data\/anio\//.test(u)), `${desde} a ${hasta}: ha bajado el año entero`).toEqual([]);
   }
 });
+
+test('los meses se leen «Diciembre de 2026» y las fotos no son sellos', async ({ page, datos }) => {
+  await page.goto('./?desde=2000-01-01'); const mes = page.locator('.mes-grupo span').first(); await expect(mes).toBeVisible();
+  await expect(mes, '«Diciembre De 2026» (N8.3)').toHaveCSS('text-transform', 'none'); await expect(mes).not.toContainText(/ De /);
+  // N9.112: el usuario las vio «demasiado pequeñas»; medidas mínimas de lo que se ve hoy
+  await preparar(page); await abrir(page, 'mejor', datos); await page.locator('#contenido [data-id]').first().click();
+  const parecido = page.locator('#fRelacionados .f-lista img').first(); await expect(parecido).toBeAttached();
+  expect(await parecido.evaluate(i => i.getBoundingClientRect().width), 'portada de un parecido').toBeGreaterThanOrEqual(88);
+});

@@ -2,6 +2,7 @@
 
 `python -m scraper.tareas` comprueba y escribe el documento; `--siguiente` enseña qué toca y qué leer; `--auditar [--ejecutar]` mira las pruebas de lo hecho."""
 import subprocess
+import re
 import sys
 from pathlib import Path
 
@@ -42,14 +43,15 @@ def prueba_existe(nodo):
 
 
 def pruebas_rotas(tareas):
-    """Pruebas citadas que ya no existen: ni el fichero ni la función."""
+    """Pruebas citadas que ya no existen: ni el fichero ni el caso. En Python el caso es la función; en las del navegador y en requisitos.yaml, un texto suyo."""
     rotas, textos = [], {}
     for x in tareas:
         for n in prueba_de(x):
             f, _, caso = n.partition("::")
             if f not in textos:
                 textos[f] = (RAIZ / f).read_text(encoding="utf-8") if (RAIZ / f).exists() else None
-            if textos[f] is None or (caso and f"def {caso.split('[')[0]}(" not in textos[f]): rotas.append(f"{x['id']}: {n}")
+            busca = f"def {caso.split('[')[0]}(" if f.endswith(".py") else caso
+            if textos[f] is None or (caso and not re.search(re.escape(busca) + (r"\b" if busca[-1:].isalnum() else ""), textos[f])): rotas.append(f"{x['id']}: {n}")
     return rotas
 
 

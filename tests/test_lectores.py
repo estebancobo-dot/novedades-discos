@@ -203,3 +203,11 @@ def test_texto_fecha_de_publicacion_junto_a_cada_enlace(nav_falso, hoy):
     its = [Item("l", "A", "Uno", url="https://x.example/uno"), Item("l", "B", "Dos", url="/dos"), Item("l", "C", "Tres", url="https://x.example/tres")]
     _fechas_por_enlace(html_, "https://x.example/lista", its)
     assert its[0].fecha == dt.date(2026, 9, 2) and its[1].fecha == dt.date(2026, 8, 1) and its[2].fecha is None
+
+
+def test_un_feed_que_repite_la_misma_pagina_se_deja_de_pedir(nav_falso, hoy):
+    """N9.81-F1-01: Louder contestaba la misma página a cualquier número; se pedían 400."""
+    u = "https://web.example/feed/?paged={}"
+    nav = nav_falso({u.format(n): RSS for n in range(1, 6)})
+    res = leer_fuente(nav, cfg_rss(urls=[u.format(1)], paginacion={"plantilla": u.replace("{}", "{n}"), "desde": 2, "hasta": 5}), hoy)
+    assert res.fin == "repetida" and res.paginas == 2 and len(res.items) == len(leer_fuente(nav, cfg_rss(urls=[u.format(1)]), hoy).items)
