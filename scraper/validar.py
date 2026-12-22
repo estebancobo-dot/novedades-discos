@@ -777,12 +777,14 @@ def tamano_ficheros(c):
     """N9.84/A12, N9.309: ningún fichero de datos se acerca al bloqueo de GitHub (100 MiB): aviso al 85 % (85 MiB), fallo al 95 %. Umbrales en `validacion.tamano_ficheros`."""
     u = {"limite_mib": 100, "aviso_pct": 85, "fallo_pct": 95, **(c.umb.get("tamano_ficheros") or {})}
     limite = float(u["limite_mib"]) * 1024 * 1024
-    grandes = []
+    grandes, fuera = [], {c.rutas.get(k) for k in (c.config.get("persistencia") or {}).get("fuera_de_git") or []}      # lo que no va a git no choca con su tope
     for base in ("data", "site/data", "docs"):
         for dirpath, dirs, ficheros in os.walk(ruta(base)):
             dirs[:] = [d for d in dirs if d not in ("cache", "node_modules", ".git")]      # las cachés no van a git
             for f in ficheros:
                 p = os.path.join(dirpath, f)
+                if os.path.relpath(p, RAIZ) in fuera:
+                    continue
                 try:
                     grandes.append((os.path.getsize(p), os.path.relpath(p, RAIZ)))
                 except OSError:
@@ -1203,7 +1205,7 @@ def fuente_sin_aportacion(c):
 def metricas_sin_por_fuente(metricas: dict | None, fuentes: dict) -> tuple[str, str, list[str]]:
     """N9.103-1.1: (estado, detalle, ejemplos) de la última ejecución de data/metricas_carga.json: debe traer `por_fuente` con una
     entrada por cada fuente activa leída. Una carga que no lo guarda es un fallo (se perdería qué fuente gasta qué)."""
-    ejec = (metricas or {}).get("ejecuciones") or []
+    ejec = [e for e in (metricas or {}).get("ejecuciones") or [] if "recoger" in (e.get("fases") or {"recoger": 1})]      # sin leer fuentes no hay nada que repartir
     if not ejec:
         return "sin_datos", "todavía no hay ninguna ejecución en metricas_carga.json", []
     ult = ejec[-1]
@@ -2200,7 +2202,7 @@ def problemas_de_forma(datos: dict, comprobaciones: dict | None = None, severida
         if not isinstance(r.get("comprobaciones"), list):
             malos.append(f"{i}: comprobaciones debe ser una lista")
             continue
-        malos += [f"{i}: la regla «{n}» no existe" for n in r["comprobaciones"] if not n.startswith("web:") and n not in comp]
+        malos += [f"{i}: la regla «{n}» no existe" for n in r["comprobaciones"] if not n.startswith(("web:", "prueba:")) and n not in comp]
         if not r["comprobaciones"] and not r.get("sin_comprobacion") and not r.get("descartado"):
             malos.append(f"{i}: sin comprobaciones y sin `sin_comprobacion` (el motivo)")
     for f, lista in (datos.get("fases") or {}).items():
@@ -2266,11 +2268,16 @@ def ejecutar() -> dict:
                 else:
                     ok = v.get("ok") if isinstance(v, dict) else v     # misma regla que auditoria.evidencia_requisito
                     estados.append("ok" if ok else "fallo")
+            elif nombre.startswith("prueba:"):            # N9.489: lo comprueba una prueba que corre en cada subida; aquí, que siga existiendo
+                from .tareas import prueba_existe
+                estados.append("ok" if prueba_existe(nombre[7:]) else "fallo")
             else:
                 estados.append(res_comp.get(nombre, {"estado": "sin_comprobar"})["estado"])
         estado = min(estados, key=lambda e: ORDEN[e]) if estados else "sin_comprobar"
         res_req[r["id"]] = {"estado": estado, "capa": r["capa"], "texto": r["texto"], "comprobaciones": r["comprobaciones"],
-                            **sev[r["id"]]}
+                            **sev[r["id"]], **({"tarea": r["tarea"]} if r.get("tarea") else {})}
+    previos = (_leer("data/validacion.json", {}) or {}).get("requisitos") or {}
+    apuntar_rojos(res_req, previos)
     capas = defaultdict(Counter)
     for v in res_req.values():
         capas[v["capa"]][v["estado"]] += 1
@@ -2285,6 +2292,17 @@ def ejecutar() -> dict:
               "totales": dict(Counter(v["estado"] for v in res_req.values())), "por_severidad": por_sev,
               "peticiones": estado_peticiones(res_req)}
     return salida, c
+
+
+def apuntar_rojos(res_req: dict, previos: dict) -> None:
+    """N9.489: cuántas validaciones seguidas lleva en rojo cada requisito. Lo que ya estaba en rojo no cierra la puerta, y sin esto nadie lo reclamaba."""
+    for i, r in res_req.items():
+        if r["estado"] == "fallo":
+            r["rojo_seguidas"] = 1 + ((previos.get(i) or {}).get("rojo_seguidas", 1) if (previos.get(i) or {}).get("estado") == "fallo" else 0)
+
+
+def rojos_sin_tarea(requisitos: dict, seguidas: int = 2) -> list[str]:
+    return sorted(i for i, r in requisitos.items() if r["estado"] == "fallo" and r.get("rojo_seguidas", 1) >= seguidas and not r.get("tarea"))
 
 
 def estado_peticiones(res_req: dict) -> dict:
@@ -2469,6 +2487,8 @@ def main(args: list[str] | None = None) -> int:
     for capa, cnt in salida["capas"].items():
         peor = min(cnt, key=lambda e: ORDEN[e])
         print(f"  {ICONO[peor]} {capa}: " + " · ".join(f"{NOMBRE_ESTADO[e]} {n}" for e, n in sorted(cnt.items(), key=lambda kv: ORDEN[kv[0]])))
+    if sin := rojos_sin_tarea(salida["requisitos"]):
+        print(f"::warning title=Requisitos en rojo sin tarea::{', '.join(sin)}: llevan al menos dos validaciones seguidas en rojo y ninguna tarea los arregla")
     if avisos:
         print("Cambios bruscos: " + "; ".join(avisos[:5]))
     if "--puerta" in args:            # puerta para fusionar a main sin intervención (workflow publicar-rama.yml)

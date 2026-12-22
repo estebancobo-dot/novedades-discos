@@ -21,7 +21,7 @@ from urllib.parse import quote
 from bs4 import BeautifulSoup
 
 from .html_texto import html_a_texto
-from .http import Bloqueado, Navegador, Prohibido
+from .http import Bloqueado, Caida, Navegador, Prohibido
 from .resenas import es_resena_por_url
 from .util import limpiar, normalizar, parse_fecha
 
@@ -294,6 +294,8 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         try:
             r = _get(nav, url, cfg, hoy)
         except ConnectionError as e:
+            if isinstance(e, Caida) and not res.items:          # F3-02: la web no está; pedirle las demás páginas solo es esperar
+                raise
             res.detalle += f" {url} → {e};"
             continue
         except (Bloqueado, Prohibido) as e:      # N9.403: se para, sin insistir, y se conserva lo ya leído
@@ -893,6 +895,8 @@ def leer_fuente(nav: Navegador, cfg: dict, hoy: dt.date, desde: dt.date | None =
         res = ResultadoFuente(cfg["id"], "bloqueada", str(e))
     except Prohibido as e:
         res = ResultadoFuente(cfg["id"], "prohibida", str(e))
+    except Caida as e:              # F3-02/A18: web sin respuesta, suspendida o redirigida; no se reintenta y cuenta para «varias webs caídas»
+        res = ResultadoFuente(cfg["id"], "caida", f"sin respuesta: {str(e)[:200]}")
     except ConnectionError as e:
         res = ResultadoFuente(cfg["id"], "error", str(e))
     return res

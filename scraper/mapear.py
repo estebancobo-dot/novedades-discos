@@ -21,7 +21,7 @@ import urllib.parse
 from .clasificar import Taxonomia, cargar_mapeo, guardar_mapeo, tiene_palabra_de_genero      # noqa: F401 (reexportada: la regla vive en clasificar)
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador
-from .punto_control import volcar_unidades
+from .punto_control import registrar, volcar_unidades
 from .util import normalizar
 
 API = "https://www.wikidata.org/w/api.php?format=json&"
@@ -357,6 +357,7 @@ def main(args: list[str] | None = None) -> int:
     pend = [k for k in pend if mapeo[k]["subgenero"] == "pendiente"]
     # 1) Wikidata para lo que quede
     wd = Wikidata(Navegador(config, RAIZ))
+    registrar(lambda: guardar_mapeo(p, mapeo))      # N9.536: si la paran a mitad, no se pierden las últimas 50
     hechas = sin_respuesta = con_sub = seguidas = 0
     a_resolver = pend[:maximo]
     for i_, k in enumerate(a_resolver, 1):

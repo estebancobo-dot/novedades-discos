@@ -30,7 +30,7 @@ from .punto_control import volcar_unidades          # N9.317: unidades hechas/to
 from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo
 from .config import RAIZ, cargar_config, cargar_fuentes, cargar_yaml, ruta
-from .http import Caida, Navegador, guardar_json
+from .http import Navegador, guardar_json
 from .lectores import Item, ResultadoFuente, leer_fuente, primera_frase
 from .musicbrainz import MusicBrainz, alarma_repetidas
 from .pipeline import identidad_ejecucion
@@ -299,8 +299,6 @@ def fase_leer(c):
         else:
             try:
                 res = leer_fuente(nav, {**f, "con_nota": con_nota.get(f["id"]) or ()} if f.get("detalle") else f, hoy, lectura_desde)
-            except Caida as e:              # A18: web sin respuesta; no se reintenta (otra espera inútil) y la recogida acabará parcial
-                res = ResultadoFuente(f["id"], "caida", f"sin respuesta: {str(e)[:200]}")
             except Exception as e:          # un fallo inesperado en una fuente no tumba la recogida
                 res = ResultadoFuente(f["id"], "error", f"{type(e).__name__}: {str(e)[:200]}")
             guardar_lectura(carpeta_lecturas, res, huella)

@@ -33,9 +33,9 @@ def test_aviso_aportacion_sin_consultas_sin_aciertos_tasa_baja_y_errores():
 
 def test_estado_y_validar_muestran_las_fuentes(monkeypatch):
     f = M.aportacion_fuentes(*_datos())
-    t = texto_estado({}, None, {}, [], "ahora", f)
+    t = texto_estado({}, None, [], [], "ahora", f)
     assert "## Fuentes de artistas" in t and "**TheAudioDB**: 1 de 2" in t and "66,7 %" in t
-    assert "Aún no se ha ejecutado" in texto_estado({}, None, {}, [], "ahora")
+    assert "Aún no se ha ejecutado" in texto_estado({}, None, [], [], "ahora")
     cache, fama, bios, extra = _datos()
     datos = {"data/cache/artistas.json": cache, "data/fama_artistas.json": fama, "data/cache/bio_artistas.json": bios,
              "data/cache/etiquetas_extra.json": extra}

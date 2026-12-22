@@ -25,6 +25,7 @@ import urllib.parse
 from . import datos_io
 from .config import RAIZ, cargar_config, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
+from .punto_control import registrar_guardado
 from .referencia_wikipedia import clave_disco, es_de_nuestras_familias, guardar_referencia  # noqa: F401  (reexportadas: antes vivían aquí)
 from .resenas import fusionar_resenas
 from .util import clave_nombre, dias_escalonados, normalizar, parse_fecha
@@ -330,6 +331,7 @@ def main(argv: list[str] | None = None) -> int:
     antiguos = int(cfg.get("refrescar_antiguos_dias", 0))        # N9.103-3.14: 0 = los discos de 240+ días no se vuelven a leer (como antes)
     antiguos_sin_tabla = int(cfg.get("refrescar_antiguos_sin_tabla_dias", 0))
     max_antiguos = int(cfg.get("max_antiguos", 0))
+    registrar_guardado(p_cache, cache)                          # N9.536
     leidos = con_tabla = nuevas = 0
     # Los artículos que toca leer se piden por lotes a la API de Wikipedia (N9.103-3.6: ya no hay camino «uno a uno»). Lo que el
     # lote no trae (error, maxlag, bloqueo) conserva su caché y se vuelve a intentar en la próxima ejecución.

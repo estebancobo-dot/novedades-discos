@@ -221,6 +221,7 @@ requisitos:
   - cobertura_campos
   - resenas_cobertura
   - resenas_por_mes
+  tarea: N9.321
 - id: R27
   texto: Cuadrícula de portadas por semanas, lo más reciente arriba
   origen: lista de requisitos del 28-nov-2026
@@ -839,6 +840,7 @@ requisitos:
   - calidad_artistas
   - aportacion_fuentes_artistas
   - discografia_artistas
+  tarea: N9.538
 - id: K1
   texto: 'Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica solo si cumple todos sus requisitos (lo valora la validación, no el usuario)'
   origen: lista de requisitos del 28-nov-2026
@@ -1124,8 +1126,8 @@ requisitos:
   texto: 'Saber en todo momento, sin preguntar a la sesión, qué % está hecho, qué está en marcha, qué falta y cuántos días (docs/estado.md, escrito solo por el proceso y la validación)'
   origen: data/peticiones.yaml (Q075)
   capa: procesos
-  comprobaciones: []
-  sin_comprobacion: 'Proceso humano o de redacción: sin medida honesta en validar (buscar una frase en un texto no demuestra nada). docs/estado.md se escribe solo en cada validación.'
+  comprobaciones:
+  - prueba:tests/test_web_y_fases.py::test_estado_del_proyecto_suma_lo_que_falta
 - id: R48
   texto: 'Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgénero con ≥ 10 discos y ninguna familia con más del 30 % (propuesta en data/taxonomia_propuesta.yaml; la decide el usuario)'
   origen: data/peticiones.yaml (Q072)
@@ -1329,44 +1331,53 @@ requisitos:
   texto: 'La carga de datos y el desarrollo de la web no se pisan: los datos generados van a su propia rama y la web se publica sin esperar a la carga (Q094)'
   origen: data/peticiones.yaml
   capa: proceso
-  comprobaciones: []
-  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
+  comprobaciones:
+  - prueba:tests/test_separacion_codigo_datos.py
 - id: N2
   texto: 'La auditoría de mensajes revisa, petición por petición de la web, que la prueba mide lo pedido (con capturas) (Q093)'
   origen: data/peticiones.yaml
   capa: proceso
   comprobaciones: []
   sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
+  tarea: N9.544
 - id: N3
   texto: 'Velocidad medida de los listados y de la navegación entre ellos; portadas que faltan copiadas a la propia web (Q085)'
   origen: data/peticiones.yaml
   capa: web
-  comprobaciones: []
-  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
+  comprobaciones:
+  - rendimiento_movil
+  - portadas_de_casa
 - id: N4
   texto: 'Discografía del artista con tipo, orden y «ocultar singles»; puesto del año en la ficha; puesto en cada lista anual (AllMusic, AOTY, RYM; Q087–Q092)'
   origen: data/peticiones.yaml
   capa: web
-  comprobaciones: []
-  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
+  comprobaciones:
+  - web:X31
+  - web:X32
+  - web:X104
+  - listas_anuales
 - id: N5
   texto: 'Página de géneros con descripción y número de discos; «Under the radar» (RYM, AOTY; Q090–Q092)'
   origen: data/peticiones.yaml
   capa: web
-  comprobaciones: []
-  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
+  comprobaciones:
+  - web:X38
+  - web:X40
 - id: N6
   texto: '«Elige tu servicio» de escucha: el botón principal lleva al servicio preferido (Q085)'
   origen: data/peticiones.yaml
   capa: web
-  comprobaciones: []
-  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
+  comprobaciones:
+  - web:X42
+  - web:X43
 - id: N7
   texto: 'Proceso sano: pruebas estables en GitHub y nada se sube con pruebas rotas; cada mensaje del usuario genera su petición y sus tareas (data/tareas.yaml)'
   origen: data/peticiones.yaml (Q095)
   capa: proceso
-  comprobaciones: []
-  sin_comprobacion: 'Todavía sin prueba escrita (N9.103-7.11: escribirla o retirar el requisito con motivo)'
+  comprobaciones:
+  - prueba:tests/test_workflow.py
+  - prueba:tests/test_tareas.py
+  - peticiones_registradas
 - id: X31
   texto: 'En la página del artista, la discografía se puede filtrar por tipo (álbumes, EP, directos, recopilatorios) y el número cuadra'
   origen: data/tareas.yaml (N4.2)
@@ -2042,6 +2053,7 @@ requisitos:
   - estado_sin_novedades_o_aviso
   - url_del_anio_en_curso
   - robots_por_fuente
+  tarea: N9.572
 - id: R49
   texto: Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz) ni pares de títulos casi iguales sin unir
   origen: data/tareas.yaml (N9.103-7.3, N0.21)

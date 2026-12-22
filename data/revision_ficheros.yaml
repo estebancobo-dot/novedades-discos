@@ -7,7 +7,6 @@
 bloques:
   "1. Orquestación, cortes y reanudación":
     data/fases.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Lista propia de fases ordenada con graphlib (Python). Alternativas: Snakemake, Prefect o Dagster; piden un servidor o rehacer el estado que ya se guarda en git", tareas: []}
-    data/plan_cierre.yaml: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Plan del 5-dic; las tareas por bloques ya lo sustituyen", tareas: [N9.493]}
     data/volcados.yaml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Qué se saca de cada volcado de MusicBrainz; 21 líneas", tareas: []}
     scraper/estado.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Informe propio; las cuentas de días salen de un plan viejo. Corregido: decía que la carga sale sola el sábado", tareas: [N9.493]}
     scraper/fases.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "graphlib; guarda una segunda copia de la lista de fases por si falta fases.yaml", tareas: [N9.518]}
