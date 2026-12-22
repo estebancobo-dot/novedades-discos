@@ -82,22 +82,22 @@ bloques:
     scraper/cache_almacen.py: {leido: null}
     scraper/datos_io.py: {leido: null}
   "9. Preparar los datos de la web":
-    scraper/web/__init__.py: {leido: null}
-    scraper/web/__main__.py: {leido: null}
-    scraper/web/artistas.py: {leido: null}
-    scraper/web/buscar.py: {leido: null}
-    scraper/web/comun.py: {leido: null}
-    scraper/web/confianza.py: {leido: null}
-    scraper/web/entidades.py: {leido: null}
-    scraper/web/fama.py: {leido: null}
-    scraper/web/feeds.py: {leido: null}
-    scraper/web/fichas.py: {leido: null}
-    scraper/web/generos.py: {leido: null}
-    scraper/web/idiomas.py: {leido: null}
-    scraper/web/manifiesto.py: {leido: null}
-    scraper/web/niveles.py: {leido: null}
-    scraper/web/principal.py: {leido: null}
-    scraper/web/resenas.py: {leido: null}
+    scraper/web/__init__.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Solo reexporta nombres internos para las pruebas", tareas: [N9.486]}
+    scraper/web/__main__.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Arranque de 5 líneas", tareas: [N9.486]}
+    scraper/web/artistas.py: {leido: 2026-12-22, veredicto: sustituir, alternativa: "La página a/ es un HTML escrito a mano que salta a la web; un generador (Astro, Eleventy) haría páginas de verdad con una plantilla", tareas: [N9.507]}
+    scraper/web/buscar.py: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Pagefind o MiniSearch traen índice, orden por acierto y erratas; este copia el disco entero en cada palabra (47 MB)", tareas: [N9.490, N9.507]}
+    scraper/web/comun.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Piezas comunes: nombres de fichero y cambio de carpetas sin dejarlas a medias", tareas: [N9.486]}
+    scraper/web/confianza.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Cálculo propio de estos datos; no hay producto equivalente", tareas: [N9.486]}
+    scraper/web/entidades.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Sin datos todavía (sellos): se revisa cuando se use", tareas: [N9.486]}
+    scraper/web/fama.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Cálculo propio de estos datos; no hay producto equivalente", tareas: [N9.486]}
+    scraper/web/feeds.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "feedgen e icalendar existen y son gratuitas; el código propio cumple la norma y tiene pruebas: cambiarlo no aporta nada que se vea", tareas: [N9.486]}
+    scraper/web/fichas.py: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Igual que artistas.py: d/ solo salta a la web (73 MB). El cálculo de parecidos se queda, es propio de estos datos", tareas: [N9.507]}
+    scraper/web/generos.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Copia el disco entero por género y año (20 MB); con SQLite leída por trozos sobra", tareas: [N9.507]}
+    scraper/web/idiomas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Pone los idiomas en la página: 45 líneas", tareas: [N9.486]}
+    scraper/web/manifiesto.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Control de tamaño propio; size-limit hace algo parecido pero para código, no para datos", tareas: [N9.486]}
+    scraper/web/niveles.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Decide qué se publica según la antigüedad; hoy lo publica todo", tareas: [N9.486]}
+    scraper/web/principal.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Un generador de páginas (Astro, Eleventy) o una base SQLite leída por trozos desde el navegador evitarían escribir el mismo disco en 8 clases de fichero. Lo propio que sobra: data/fichas (30 MB) repite data/d", tareas: [N9.506, N9.507]}
+    scraper/web/resenas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "La nota ponderada es la fórmula conocida (media bayesiana, la de IMDb); el resto son reglas de estos datos", tareas: [N9.501]}
   "10. La web":
     site/index.html: {leido: null}
     site/js/01-base.js: {leido: 2026-12-22, veredicto: null, alternativa: null, tareas: [N9.486]}
@@ -147,7 +147,7 @@ bloques:
     .github/workflows/publicar-rama.yml: {leido: null}
     .github/workflows/publicar.yml: {leido: null}
     .github/workflows/respaldo.yml: {leido: null}
-    .github/workflows/semanal.yml: {leido: null}
+    .github/workflows/semanal.yml: {leido: 2026-12-22, veredicto: simplificar, alternativa: "GitHub Actions ya es el producto; Dagster y Prefect necesitan un servidor siempre encendido (docs/arquitectura.md, N9.106-B tabla 3). Sobra repetición: los pasos de preparar y restaurar la caché están dos veces (carga y humo) y caben en una acción compuesta", tareas: [N9.486, N9.497]}
     .github/workflows/universo.yml: {leido: null}
     .github/workflows/vigilante.yml: {leido: null}
     .github/workflows/volcados.yml: {leido: null}
@@ -159,12 +159,12 @@ bloques:
   "14. Documentos":
     CLAUDE.md: {leido: null}
     README.md: {leido: null}
-    docs/README.md: {leido: null}
+    docs/README.md: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Índice; dice 7 documentos y son 38 con las carpetas", tareas: [N9.495]}
     docs/arquitectura.md: {leido: null}
     docs/estado-del-arte/README.md: {leido: null}
     docs/estado-del-arte/resenas.md: {leido: null}
     docs/fuentes-y-generos.md: {leido: null}
-    docs/mejoras-backlog.md: {leido: null}
+    docs/mejoras-backlog.md: {leido: 2026-12-22, veredicto: archivar, alternativa: "Lo escribe la máquina y repite lo que ya está en data/tareas.yaml", tareas: [N9.495]}
     docs/pipeline/carga-2026-12-21/01-recoger.md: {leido: null}
     docs/pipeline/carga-2026-12-21/02-enriquecer-criticas.md: {leido: null}
     docs/pipeline/carga-2026-12-21/03-clasificar-mapear.md: {leido: null}
@@ -189,9 +189,9 @@ bloques:
     docs/referencias/ux/patrones-por-pantalla.md: {leido: null}
     docs/referencias/ux/tecnico.md: {leido: null}
     docs/referencias/ux/webs.md: {leido: null}
-    docs/relevo.md: {leido: null}
+    docs/relevo.md: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Una página al día para seguir en otra sesión", tareas: [N9.495]}
     docs/requisitos.md: {leido: null}
     docs/tareas.md: {leido: null}
     docs/taxonomia-propuesta.md: {leido: null}
-    docs/verificacion.md: {leido: null}
+    docs/verificacion.md: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Playwright, que ya se usa, puede hacer la acción en la web publicada en vez de buscar una palabra en el código (N9.505)", tareas: [N9.495]}
     docs/web.md: {leido: null}
