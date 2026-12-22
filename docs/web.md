@@ -72,7 +72,8 @@ falla al 90 %. Cloudflare Pages gratis no vale: 20.000 ficheros como máximo y h
 - El Lighthouse simulado dice 3,0-4,1 s donde lo observado es 0,3-0,6 s: no perseguir esa cifra.
 - Un artista cuyo nombre no tiene letras latinas entraba en bucle; se guarda `null` para no volver a pedirlo.
 - La versión del cascarón va en `?v=<hash>`: cambiar un fichero sin regenerar deja la caché vieja.
-- `HOY` es la fecha de los datos, no la del reloj (N9.118).
+- `HOY` es el día del móvil (N9.118); la fecha de los datos es `FECHA_DATOS`. Con más de 90 días de diferencia manda la de los datos (reloj mal puesto). En `web.mjs` el reloj se pone en el día de los datos.
+- Un fichero que no baja se apunta en `FALLOS` (N9.533): cuenta como ya mirado, se avisa si afecta a lo que se ve y «Reintentar» lo borra. No guardar nunca una lista vacía por un fallo.
 
 ### Lo que se probó sobre fluidez y carga, con cifras
 | Qué | Resultado | Decisión |
@@ -224,6 +225,8 @@ nuestro. Vive en la caché de GitHub, no en la rama `datos`. Si falta o está co
 
 ### Decisiones que hay que respetar
 
+- Mientras llega su fichero se guarda el sitio de la foto y de la discografía, sin discos (N9.508): si se pintan los conocidos, luego cambian de sitio. Quien no tiene foto (19 %) pierde ese hueco al llegar.
+- La discografía se abre en «Álbumes» o en el primer tipo que haya (N9.529). Los discos nuestros de otro tipo salen siempre, detrás de ella.
 - Si dos artistas se llaman igual **no se adivina**: salen por separado o no se une.
 - Sin singles en la discografía (decisión del usuario, mensaje 246; `tipos_discografia` en `data/config.yaml`).
 - Un 503 no se apunta como fallo del artista; un 404 sí. Ante un bloqueo se para y se avisa.
@@ -236,7 +239,7 @@ nuestro. Vive en la caché de GitHub, no en la rama `datos`. Si falta o está co
 - **Contar 100 filas no dice si está cortada**: los singles se quitan después. Un artista con 183 fichas se queda en 87 y no se nota.
   Lo fiable es `rg_total` y `rg_leidos`; si no hay `rg_total`, se leyó con el método viejo.
 - La copia no dice si un disco es oficial o pirata, ni si tiene portada (`data/volcados.yaml`). MusicBrainz sí marca directo o recopilatorio.
-- Lo que falla en la web con guiones raros no viene de los datos: `clave_nombre` los iguala bien y el `norm` de la web no.
+- Guiones y apóstrofos tipográficos: los igualan `norm` (web) y `norma` (`scraper/web/buscar.py`), que deben dar lo mismo (`tests/vectores_web.json`, N9.534).
 - Una recarga grande pone la misma fecha a miles de fichas y salta un aviso de caducidad concentrada. Con la copia no importa.
 
 ### Probado o estudiado y descartado

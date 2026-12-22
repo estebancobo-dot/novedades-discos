@@ -11,6 +11,7 @@ fotos en Géneros, parecidos, buscador y listas de 2025 y 2026 (N9.556 y N9.557)
 Copia entera de portadas en marcha desde el 22-dic a las 10:29 UTC (N9.503): 2025 primero; 2026, a las 17:47 UTC.
 **No subir nada a `portadas-2025` mientras copia**: su guardado final fallaría. Al acabar las dos: lanzar `fases=portadas,web` para que la web las use (`data/portadas_anio.json`), medir en la web publicada, quitar `site/img/caa` y las copias
 sacadas de Deezer, y buscar portada para los que no la tienen en Cover Art Archive.
+Subidas juntas el 22-dic, **a falta de comprobar en la web publicada**: N9.533, N9.118, N9.530, N9.508, N9.529, N9.100 y N9.534 (pruebas X302 a X308).
 **Solo los años del catálogo** (22-dic, mensaje 479): no trabajar en 2019 a 2024.
 Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida principal.
 

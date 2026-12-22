@@ -2220,3 +2220,45 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X301
+- id: X302
+  texto: "Los géneros de la ficha del artista filtran también en el móvil"
+  origen: data/tareas.yaml (N9.530)
+  capa: web
+  comprobaciones:
+  - web:X302
+- id: X303
+  texto: "Al llegar la ficha del artista ningún disco cambia de sitio ni de formato (salto 0,010 o menos)"
+  origen: data/tareas.yaml (N9.508)
+  capa: web
+  comprobaciones:
+  - web:X303
+- id: X304
+  texto: "La discografía se abre en «Álbumes», con «Otros» y sin avisos falsos; nadie sale vacío"
+  origen: data/tareas.yaml (N9.529)
+  capa: web
+  comprobaciones:
+  - web:X304
+- id: X305
+  texto: "Si falla una descarga se avisa y se puede reintentar; lo demás se sigue pidiendo"
+  origen: data/tareas.yaml (N9.533)
+  capa: web
+  comprobaciones:
+  - web:X305
+- id: X306
+  texto: "«Hoy» es el día del móvil aunque los datos sean de hace días"
+  origen: data/tareas.yaml (N9.118)
+  capa: web
+  comprobaciones:
+  - web:X306
+- id: X307
+  texto: "Un artista escrito con guion normal o tipográfico es uno solo"
+  origen: data/tareas.yaml (N9.534)
+  capa: web
+  comprobaciones:
+  - web:X307
+- id: X308
+  texto: "La ficha enseña los créditos del disco cuando los hay"
+  origen: data/tareas.yaml (N9.100)
+  capa: web
+  comprobaciones:
+  - web:X308

@@ -197,6 +197,21 @@ let VOLVIENDO = false;      // se ha cerrado la ficha y el navegador aún está 
 const duracion = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
 // N9.32: AnyDecentMusic marca con «Print edition only» las críticas que solo salen en la edición impresa (no hay texto en la web del medio)
 const SOLO_IMPRESA = /\s*Print edition only\.?\s*$/i;
+// N9.100: créditos del disco (relaciones de MusicBrainz, ya en su fichero de detalle): cada persona una vez por apartado, con lo que tocó. Sin créditos, nada
+const GRUPOS_CREDITO = { produccion: ["producer"], musicos: ["instrument", "vocal", "performer"], composicion: ["composer", "lyricist", "writer", "arranger", "orchestrator"],
+  grabacion: ["engineer", "recording", "programming", "sound", "audio", "conductor"], mezcla: ["mix", "remixer"], masterizacion: ["mastering"], imagen: ["art direction", "photography"] };
+const CREDITO_SIN_VALOR = new Set(["task", "guest", "additional", "other instruments", "solo", "vocal"]);      // MusicBrainz los usa de comodín: no dicen qué hizo
+const nombreInstrumento = x => { const k = "instr." + x.replace(/ \(.*\)$/, "").replace(/[^a-z]+/g, "_"); return TEXTOS[k] ? t(k) : x.replace(/ \(.*\)$/, ""); };
+function htmlCreditos(cs) {
+  const filas = Object.entries(GRUPOS_CREDITO).map(([k, roles]) => {
+    const gente = new Map();
+    for (const c of cs || []) { if (!roles.includes(c.r) || !c.n) continue;
+      const g = gente.get(c.m || c.n) || gente.set(c.m || c.n, { n: c.n, m: c.m, a: new Set() }).get(c.m || c.n);
+      if (k === "musicos") { if (c.r === "vocal" && !(c.a || []).some(x => !CREDITO_SIN_VALOR.has(x))) g.a.add(t("instr.voz")); for (const x of c.a || []) if (!CREDITO_SIN_VALOR.has(x)) g.a.add(nombreInstrumento(x)); } }
+    return gente.size ? `<div data-credito="${k}"><dt>${t("credito." + k)}</dt><dd>${[...gente.values()].map(g => `${g.m ? `<a href="https://musicbrainz.org/artist/${enc(g.m)}" target="_blank" rel="noopener">${esc(g.n)}</a>` : esc(g.n)}${g.a.size ? ` <small>(${esc([...g.a].join(", "))})</small>` : ""}`).join(", ")}</dd></div>` : "";
+  }).join("");
+  return filas ? `<h3>${t("ficha.creditos")}</h3><dl class="f-creditos" data-seccion="creditos">${filas}</dl><p class="aviso">${t("ficha.creditos_fuente")}</p>` : "";
+}
 function htmlCanciones(cs, d) {
   const total = cs.reduce((a, c) => a + (c.s || 0), 0);
   // cada canción enlaza a su página en Deezer (enlace fijo, del mismo disco de Deezer)
@@ -370,7 +385,7 @@ async function abrirFicha(id) {
       ${htmlCritica(d)}
       ${d.listas?.length ? `<h3 id="fListas">${t("ficha.listas")}</h3><ul class="f-lista listas-anio">${d.listas.map((l, i) => `<li${i >= 5 && d.listas.length > 6 ? " data-plegada-lista hidden" : ""}>${esc(l)}</li>`).join("")}</ul>${d.listas.length > 6 ? `<button class="mas" id="verListas">${t("ficha.ver_todas_listas", { n: d.listas.length })}</button>` : ""}` : ""}
       ${d.canciones?.length ? htmlCanciones(d.canciones, d) : ""}
-      
+      ${htmlCreditos(d.creditos)}
       ${d.etiquetas?.length ? `<h3>${t("ficha.etiquetas")}</h3><p class="etiquetas">${d.etiquetas.map(e => { const sb = ALIAS_SUB[claveEtiqueta(e)];
         return sb ? `<button class="etiqueta-enlace" data-filtro-sub="${esc(sb)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(sb) }))}">${esc(e)}</button>` : `<span>${esc(e)}</span>`; }).join("")}</p>` : ""}
       <div id="fRelacionados">${htmlRelacionados(d)}</div>

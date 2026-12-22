@@ -542,6 +542,7 @@ main#contenido { min-height: 100vh; }
 /* foto del artista a todo el ancho en el móvil; el nombre va debajo */
 .artista-cab .a-foto { display: block; margin: -6px calc(-1 * var(--gutter)) 14px; line-height: 0; }
 .artista-cab .a-foto img { width: 100%; height: auto; aspect-ratio: 1; max-height: 62vh; object-fit: cover; object-position: 50% 25%; background: var(--linea); display: block; }
+.artista-cab .a-foto-espera { aspect-ratio: 1; max-height: 62vh; background: var(--linea); }      /* N9.508: el sitio de la foto mientras llega el fichero del artista */
 .homonimo .a-foto { float: right; margin: 0 0 8px 12px; line-height: 0; }
 .homonimo .a-foto img { border-radius: 50%; object-fit: cover; background: var(--linea); display: block; }
 @media (min-width: 900px) { .artista-cab .a-foto { margin: 0 0 14px; max-width: 400px; } .artista-cab .a-foto img { border-radius: var(--radio); max-height: none; } }
@@ -893,6 +894,12 @@ dialog#ficha .f-barra .f-nav button { border-radius: 0; width: 48px; }
 #ficha .r-cab .medio { font-size: 16px; overflow-wrap: normal; word-break: normal; flex: none; max-width: 100%; }
 #ficha .r-autor { flex: 1 1 4ch; }
 #ficha .canciones li { font-size: 15.5px; }
+.f-creditos { margin: 4px 0; font-size: 15.5px; }
+.f-creditos > div { padding: 8px 0; border-bottom: 1px solid var(--linea); }
+.f-creditos dt { font-size: 13px; color: var(--tinta-suave); }
+.f-creditos dd { margin: 2px 0 0; line-height: 1.7; overflow-wrap: anywhere; }
+.f-creditos a { color: inherit; text-decoration-color: var(--linea); text-underline-offset: 3px; }
+.f-creditos small { color: var(--tinta-suave); font-size: 14px; }
 #ficha .c-dur { font-size: 14px; }
 #ficha .etiquetas span, #ficha .etiqueta-enlace, #ficha .chips button { font-size: 14.5px; }
 #ficha .sub-desc { font-size: 14.5px; }
@@ -992,8 +999,6 @@ small { font-size: 13px; }
 /* A9: homónimos con su foto */
 .homonimo .a-foto img { width: 96px; height: 96px; }
 .homonimo .a-datos { margin: 0 0 6px; }
-.d-tope { margin: 6px 0 0; }
-.d-tope a { display: inline-flex; align-items: center; min-height: 24px; }
 /* A13: escritorio: contenido del artista a un ancho de lectura y cabecera en dos columnas */
 @media (min-width: 900px) {
   main.pagina-artista, html.carga-artista main { max-width: 1040px; }

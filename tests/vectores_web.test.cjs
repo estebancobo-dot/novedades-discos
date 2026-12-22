@@ -31,6 +31,7 @@ function caso(grupo, entrada, obtenido, v) {
 for (const v of V.clave_archivo) caso('clave_archivo', v.entrada, js('claveArtista', v.entrada), v);
 for (const v of V.clave_respaldo) caso('clave_respaldo', v.entrada, js('claveRespaldo', v.entrada), v);
 for (const v of V.clave_etiqueta) caso('clave_etiqueta', v.entrada, js('claveEtiqueta', v.entrada), v);
+for (const v of V.norma) caso('norma', v.entrada, js('norm', v.entrada), v);
 for (const v of V.semana_lunes) caso('semana_lunes', v.entrada, js('lunes', v.entrada), v);
 for (const v of V.redondeo_nota) caso('redondeo_nota', v.entrada, Number(js('nota1', v.entrada)), v);
 for (const v of V.nota_texto) caso('nota_texto', v.entrada, js('notaDe', { nota: v.entrada }), v);

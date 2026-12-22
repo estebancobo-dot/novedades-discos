@@ -57,11 +57,11 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: Una tabla por pantalla en docs/web.md, cada función con su decisión (la tenemos, tarea o descartada con motivo), hecha mirando capturas propias del 22-dic o posteriores y las 105 del usuario
    - Al cerrar el bloque de fotos
    - AOTY, RYM, AllMusic y Metacritic bloquean a los programas: solo con las capturas del usuario (docs/referencias)
-9. **N9.530** — En el móvil los botones de género del artista no hacen nada: el clic solo se conecta a los de la cabecera.
+9. **N9.530** · en curso — En el móvil los botones de género del artista no hacen nada: el clic solo se conecta a los de la cabecera.
    - Se comprueba: La prueba pulsa uno a 412 px de ancho y cambia el listado
-10. **N9.529** — Discografía del artista ordenada por tipo: abrir en «Álbumes» (Metallica: 17 en vez de 1.017 filas mezcladas con directos y piratas), con el número en cada tipo y botón «Otros». Quitar el aviso falso «Mostramos los 100 primeros».
+10. **N9.529** · en curso — Discografía del artista ordenada por tipo: abrir en «Álbumes» (Metallica: 17 en vez de 1.017 filas mezcladas con directos y piratas), con el número en cada tipo y botón «Otros». Quitar el aviso falso «Mostramos los 100 primeros».
    - Se comprueba: Metallica abre con 17 álbumes y sin el aviso; un artista que solo tiene EP no sale vacío
-11. **N9.508** — Página de artista: los discos salen primero como tarjetas y, al llegar su fichero, desaparecen y salen como lista de la discografía. Es un salto que se ve. Pintarlos desde el principio donde van a quedarse.
+11. **N9.508** · en curso — Página de artista: los discos salen primero como tarjetas y, al llegar su fichero, desaparecen y salen como lista de la discografía. Es un salto que se ve. Pintarlos desde el principio donde van a quedarse.
    - Se comprueba: Prueba: con el fichero del artista tardando 2 s, ningún disco cambia de sitio ni de formato al llegar
    - Encontrado: 22-dic: Confirmado en el código: primero pinta tarjetas y al llegar el fichero las quita y las pasa a la lista. Es el salto que ve el usuario. Absorbe N9.130 con su medida (0,010 o menos)
    - Encontrado el 22-dic porque la prueba del orden del artista pillaba la pantalla intermedia
@@ -79,7 +79,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 15. **N9.490** — Listado de sellos: índice de los 6.857 sellos que ya tienen los discos, con su número de discos, buscador y orden, y la página de cada uno pidiendo solo sus discos (hoy filtrar por sello baja los años enteros y no hay listado). 2.090 discos no traen sello.
    - Se comprueba: Prueba en navegador: el listado cuenta como los datos y abrir un sello pide menos de 100 KB
    - Encontrado: 22-dic: Hoy tocar un sello baja los años enteros y no hay listado de sellos
-16. **N9.100** — Créditos completos del disco (productor, músicos, estudio) con las relaciones de MusicBrainz (gratis) y mostrarlos en la ficha
+16. **N9.100** · en curso — Créditos completos del disco (productor, músicos, estudio) con las relaciones de MusicBrainz (gratis) y mostrarlos en la ficha
    - Se comprueba: Prueba con respuesta de MusicBrainz de ejemplo y bloque de web.mjs: la ficha muestra productor y músicos cuando existen
    - Encontrado: 22-dic: 879 discos ya traen productor, músicos y estudio y esos datos llegan a los ficheros de la web, pero ninguna pantalla los pinta. Solo hay que enseñarlos en la ficha y añadir la prueba de navegador
 17. **N9.473** — Tema Auto/Claro/Oscuro con interruptor, color-scheme y dos theme-color; letras secundarias a 13 px y controles menores de 24 px. Origen: N9.468 (docs/web.md, estado del arte de UX).
@@ -88,14 +88,14 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 
 ## 3. Que la web no falle ni confunda (8)
 
-18. **N9.533** — Si falla una sola descarga, la web deja de pedir los demás años durante toda la visita: las listas salen cortas, sin aviso ni «Reintentar». En Lo mejor, un fallo se guarda como lista vacía.
+18. **N9.533** · en curso — Si falla una sola descarga, la web deja de pedir los demás años durante toda la visita: las listas salen cortas, sin aviso ni «Reintentar». En Lo mejor, un fallo se guarda como lista vacía.
    - Se comprueba: Prueba que corta la red al pedir un año y Lo mejor, ve «No se pudo cargar todo · Reintentar», la devuelve y ve la lista completa
 19. **N9.118** · en curso — El «hoy» de la web es la fecha de los datos, no la del reloj: sin carga durante días, un disco ya publicado sigue en Próximos y el calendario marca otro día.
    - Se comprueba: Prueba con datos de hace 5 días: el calendario marca el día real y un disco de ayer no sale en Próximos
 20. **N9.501** · en curso — Fallos de la web con los datos del 22-dic: un disco con una sola reseña quedaba por encima de otro con 6 a 10 de nota parecida en Lo mejor; la cabecera del artista medía 766 px en el móvil (biografía y miembros tapaban los discos); y cuatro pruebas daban por fijos unos datos que cambian (portadas de la semana, discos del artista).
    - Se comprueba: F5, D1, D4, U9, U10 y X126 en verde en Pruebas con los datos del 22-dic y vistos en la web publicada
    - Encontrado: 22-dic: el código y las pruebas están subidos, pero la última validación guardada (22-dic 04:48, anterior al arreglo) aún tiene D4 y U10 en rojo. Falta ver Pruebas en verde y la web publicada
-21. **N9.534** — Seis artistas salen partidos en dos y no se encuentran al buscar por tener un guion distinto (Cro-Mags, Bong-Ra…): igualar guiones en la web como ya hace scraper/util.py.
+21. **N9.534** · en curso — Seis artistas salen partidos en dos y no se encuentran al buscar por tener un guion distinto (Cro-Mags, Bong-Ra…): igualar guiones en la web como ya hace scraper/util.py.
    - Se comprueba: Buscar «cro-mags» enseña todos sus discos juntos
 22. **N9.125** — Python y JS no calculan lo mismo (hallado por tests/vectores_web.json, 20-dic): claveEtiqueta no quita calificadores («Abbey Road (Deluxe Edition)»), nota1 redondea los empates hacia arriba y Python al par, notaDe no entiende «85%» ni «B+» ni comprueba la escala («9/9», «11/10») y con dos notas toma la primera en vez de la media, y la nota ponderada del JS parte de la nota ya redondeada. Decidir la regla correcta en cada caso y alinear el lado equivocado.
    - Se comprueba: tests/test_vectores_web.py sin ninguna entrada js_difiere
