@@ -23,7 +23,7 @@ def test_bloqueo_detiene_el_sitio(tmp_path, monkeypatch):
     discos = [{"portada": f"https://revista.example/{i}.jpg"} for i in range(5)] + \
              [{"portada": "https://otra.example/a.jpg"}]
     portadas.copiar_ext(discos, {"portadas": {"intervalo": 0}}, dt.date(2026, 12, 12))
-    assert sum("revista.example" in u for u in llamadas) == 1      # una sola petición al sitio bloqueado
+    assert sum("revista.example" in u and not u.endswith("robots.txt") for u in llamadas) == 1      # una sola petición al sitio bloqueado
     assert any("otra.example" in u for u in llamadas)              # los demás siguen
     sin = json.load(open(tmp_path / "data_portadas_ext_sin.json"))
     assert sin == {}                                               # el bloqueo no se apunta
@@ -39,6 +39,27 @@ def test_fallo_de_red_no_apunta(tmp_path, monkeypatch):
     monkeypatch.setattr(portadas.time, "sleep", lambda s: None)
     portadas.copiar_ext([{"portada": "https://r.example/1.jpg"}], {"portadas": {"intervalo": 0}}, dt.date(2026, 12, 12))
     assert json.load(open(tmp_path / "data_portadas_ext_sin.json")) == {}
+
+
+def test_revista_con_robots_o_imagen_ilegible(tmp_path, monkeypatch):
+    """N9.502: robots.txt también vale para las portadas de revistas, y una imagen que no se abre se apunta (antes se tomaba por fallo de red y se repetía siempre)."""
+    import io
+    monkeypatch.setattr(portadas, "ruta", lambda r: str(tmp_path / r.replace("/", "_")))
+    (tmp_path / "site_img_ext").mkdir()
+    pedidas = []
+
+    def falso(req, timeout=0):
+        u = req.full_url
+        if u.endswith("robots.txt"):
+            return io.BytesIO(b"User-agent: *\nDisallow: /" if "vetada" in u else b"")
+        pedidas.append(u)
+        return io.BytesIO(b"esto no es una imagen")
+    monkeypatch.setattr(portadas.urllib.request, "urlopen", falso)
+    monkeypatch.setattr(portadas.time, "sleep", lambda s: None)
+    mala = "https://abierta.example/1.jpg"
+    portadas.copiar_ext([{"portada": "https://vetada.example/1.jpg"}, {"portada": mala}], {"portadas": {"intervalo": 0}}, dt.date(2026, 12, 22))
+    assert pedidas == [mala]
+    assert json.load(open(tmp_path / "data_portadas_ext_sin.json")) == {portadas.nombre_ext(mala): "2026-12-22"}
 
 
 def test_guardar_atomico(tmp_path):

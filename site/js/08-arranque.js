@@ -19,9 +19,10 @@ function eventos() {
     if (mc) { const r = mc.nextElementSibling; const tp = r.querySelector(":scope > template"); if (tp) { r.innerHTML = tp.innerHTML; } r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
     const v = e.target.closest(".ver-todo");
     if (v) { e.preventDefault(); nuevoPaso(); Object.assign(estado, JSON.parse(v.dataset.ver), { tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    const vb = e.target.closest("[data-vista]"); if (vb) { ponerVista(vb.dataset.vista); return; }
     const ir = e.target.closest("[data-ir-artista]"); if (ir) { irArtista(ir.dataset.irArtista); return; }
     const ol = e.target.closest("[data-olvidar]"); if (ol) { delete MI_LISTA[ol.dataset.olvidar]; local.set("milista", MI_LISTA); MIS_ARTISTAS = null; actualizar(); return; }
-    const x = e.target.closest(".tarjeta, .abre-ficha"); if (x) abrirFicha(x.dataset.id);
+    const x = e.target.closest(".tarjeta, .abre-ficha, [data-abrir]"); if (x) abrirFicha(x.dataset.id || x.dataset.abrir);
   });
   $("#q").value = estado.q;
   $("#q").addEventListener("input", e => {
@@ -63,6 +64,7 @@ function eventos() {
     detras().forEach(n => n.inert = true);
     $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel();
     if (estado.orden === "mejor" && !anioCargado(String(estado.anio))) cargarAnios([String(estado.anio)]).then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.482: el ranking solo trae sus 100
+    if (estado.orden !== "mejor" && necesitaCompleto()) Promise.all([cargarInicio(), cargarNecesario()]).then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.488: la lista puede estar a medias (se baja según se avanza)
     if (INICIO_PENDIENTE || RESTO_PENDIENTE) cargarInicio().then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.95: las cuentas del panel necesitan el inicio
     $("#cerrarFiltros").focus({ preventScroll: true });
   };
@@ -135,6 +137,7 @@ function eventos() {
     const q = e.target.closest("[data-buscar]"); if (q) { nuevoPaso(); Object.assign(estado, sinFiltros(), { q: q.dataset.buscar, orden: "fecha", desde: "", hasta: "" }); actualizar(); window.scrollTo({ top: 0 }); }
   });
   $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { estado.anio = e.target.value; actualizar(); } });
+  document.addEventListener("click", e => { if (e.target.closest("[data-reintentar-carga]")) reintentarCarga(); });      // N9.533: en el aviso fijo o dentro de una pantalla vacía
   $("#contenido").addEventListener("click", e => {       // N9.4: salida del estado vacío
     const b = e.target.closest("[data-vacio-salida]"); if (!b) return;
     if (b.dataset.vacioSalida === "novedades") irSeccion("novedades"); else $("#limpiar").click();
@@ -159,9 +162,7 @@ function eventos() {
   $("#btnDest").onclick = () => { estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); };
 
   iniciarCopia();
-  $("#vRejilla").onclick = () => { VISTA = "rejilla"; local.set("vista", VISTA); actualizar(); };
-  $("#vLista").onclick = () => { VISTA = "lista"; local.set("vista", VISTA); actualizar(); };
-  $("#vTabla").onclick = () => { VISTA = "tabla"; local.set("vista", VISTA); estado.tandas = 1; actualizar(); };
+  for (const v of ["Rejilla", "Grande", "Lista", "Tabla"]) $("#v" + v).onclick = () => ponerVista(v.toLowerCase());
   $("#rapidos").onclick = $("#rapidosPanel").onclick = e => {
     const f = e.target.closest("button[data-semana]");
     if (f && !f.disabled) { nuevoPaso(); Object.assign(estado, { desde: f.dataset.semana, hasta: finSemana(f.dataset.semana), tandas: 1 }); actualizar(); return; }
@@ -204,12 +205,15 @@ const ARRANQUE = (ARTISTA_DIRECTO ? Promise.all([pedirJSON("data/base.json"), da
   if (!art || !art.d) throw new Error("sin discos en el fichero del artista");      // N9.99: sin red (null) o publicación antigua → camino de siempre; un 404 ya es {d: []} (no existe)
   INICIO_PENDIENTE = true; const k = claveArtista(ARTISTA_DIRECTO); ARTISTA_PROBADO.add(k); ARTISTA_LISTO.add(k);
   return { ...base, discos: art ? art.d : [] };
-}).catch(() => { INICIO_PENDIENTE = false; ARTISTA_PROBADO.clear(); ARTISTA_LISTO.clear(); return pedirJSON("data/inicio.json"); }) : pedirJSON("data/inicio.json"));
+}).catch(() => { INICIO_PENDIENTE = false; ARTISTA_PROBADO.clear(); ARTISTA_LISTO.clear(); return pedirJSON("data/inicio.json"); })
+  // N9.115: un enlace a «Lo mejor», Mi música, un género o un año antiguo sale de su propio fichero (index.html ya lo pide): basta base.json; el inicio se pide después
+  : window.SOLO_BASE ? pedirJSON("data/base.json").then(base => { INICIO_PENDIENTE = true; return { ...base, discos: [] }; }).catch(() => pedirJSON("data/inicio.json")) : pedirJSON("data/inicio.json"));
 Promise.all([ARRANQUE, IDIOMA_LISTO])
   .then(([datos]) => {
     DATOS = datos;
     SIN_VARIANTES = !datos.variantes_propias;     // N9.466b: sin variantes de 200 px en disco no se piden (cada una era un 404 + reintento)
-    HOY = datos.actualizado;
+    FECHA_DATOS = datos.actualizado; HOY = hoyWeb(FECHA_DATOS);
+    SIGUIENDO = Object.fromEntries(Object.values(SIGUIENDO).map(a => [norm(a), a]));      // N9.534: las claves guardadas antes de igualar guiones y apóstrofos
     FAMA_CORTES = datos.fama_cortes || [];
     COMPLETO = !datos.desde_inicio || !datos.anios;            // sin índice de inicio por años: ya está todo
     RESTO_PENDIENTE = !COMPLETO && !!datos.desde_primera;      // N9.102-4.9
@@ -247,6 +251,10 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       abrirFicha(decodeURIComponent(m[1]));
     }
     addEventListener("popstate", e => {
+      const vuelta = VOLVIENDO; VOLVIENDO = false;
+      if (vuelta && $("#ficha").open) {          // se abrió otra ficha mientras se volvía de la anterior: se queda, con su propio paso
+        history[location.hash.includes("disco=") ? "replaceState" : "pushState"]({ ficha: true }, "", location.pathname + location.search + "#disco=" + enc(FICHA_ABIERTA)); FICHA_EN_HISTORIAL = true; return;
+      }
       if ($("#ficha").open && !location.hash.includes("disco=")) { FICHA_EN_HISTORIAL = false; cerrarFicha(); return; }
       // X6: «Atrás» vuelve a la sección o página anterior (y reabre la ficha si se venía de ella)
       PASOS = Math.max(0, (e.state && e.state.app) || 0);
@@ -270,6 +278,25 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     document.querySelectorAll(".previa").forEach(e => e.remove());      // N9.61: con la previa estática delante el aviso quedaba oculto (#contenido:has(.previa) #estado)
     es.innerHTML = `${esc(TEXTOS["estado.error"] ? t("estado.error", { error: err.message }) : "No se pudieron cargar los datos.")} <button class="chip reintentar" id="reintentar">${esc(TEXTOS["estado.reintentar"] ? t("estado.reintentar") : "Reintentar")}</button>`;
     $("#reintentar").onclick = () => location.reload(); });
+
+// N9.500: la foto de la primera pantalla para la próxima recarga (la pone un guion corto de index.html antes del primer pintado; la web la transforma después sin quitarla).
+// Solo la portada sin filtros. Se guarda al esconderse la página (recargar, cambiar de pestaña), así no cuesta nada mientras se usa.
+const FOTO_CAB = ["secciones", "familias", "rapidos"], FOTO_TARJETAS = 6;
+function guardarFoto() {
+  try {
+    if (!DATOS || location.search || location.hash || estado.generos || estado.artista || seccionActual() !== "novedades" || VISTA !== "rejilla") return;
+    const orig = document.querySelector('#contenido > [data-seccion="semana"]'); if (!orig) return;
+    const sec = orig.cloneNode(true);
+    sec.classList.add("previa"); sec.setAttribute("aria-hidden", "true");
+    [...sec.querySelectorAll(".tarjeta")].slice(FOTO_TARJETAS).forEach(c => c.remove());
+    sec.querySelectorAll("button, a").forEach(b => { b.tabIndex = -1; });
+    sec.querySelectorAll("img").forEach(im => { im.removeAttribute("style"); im.dataset.previa = "1"; });
+    const cab = Object.fromEntries(FOTO_CAB.map(k => [k, document.getElementById(k).innerHTML]));
+    localStorage.setItem("nd:foto", JSON.stringify({ v: 1, ancho: innerWidth >= 900, cab, sec: sec.outerHTML }));
+  } catch (e) { /* modo privado o sin sitio: la próxima vez sale la previa de siempre */ }
+}
+addEventListener("pagehide", guardarFoto);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") guardarFoto(); });
 
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 

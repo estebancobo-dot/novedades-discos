@@ -9,5 +9,5 @@ def test_las_marcas_estan_en_la_rama():
 
 
 def test_las_tareas_existen():
-    ids = {x["id"] for x in tareas.cargar()[0]}
+    ids = {x["id"] for x in tareas.cargar()}
     assert [c["tarea"] for c in verificacion.cargar() if c["tarea"] not in ids] == []

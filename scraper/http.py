@@ -113,6 +113,13 @@ class Caida(ConnectionError):
     """F3-02: la web ya no es la que era (dominio suspendido o redirigido a otro dominio). Es un error, no datos."""
 
 
+class EstadoHTTP(ConnectionError):
+    """`flujo` recibió otra respuesta que no es 200; `estado` dice cuál (404 = no existe)."""
+    def __init__(self, host: str, estado: int):
+        super().__init__(f"{host}: HTTP {estado}")
+        self.estado = estado
+
+
 class Prohibido(Exception):
     """robots.txt no permite leer esa dirección."""
 
@@ -571,7 +578,7 @@ class Navegador:
             raise Bloqueado(self.hosts_bloqueados[host])
         if r.status_code != 200:
             r.close()
-            raise ConnectionError(f"{host}: HTTP {r.status_code}")
+            raise EstadoHTTP(host, r.status_code)
         return r
 
     def get(self, url: str, usar_cache: bool = True, acepta: str | None = None, cache_horas: float | None = None, guardar: bool = True) -> Respuesta:

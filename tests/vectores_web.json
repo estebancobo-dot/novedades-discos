@@ -244,6 +244,36 @@
    "js_difiere": "rumours remastered"
   }
  ],
+ "norma": [
+  {
+   "entrada": "Cro‐Mags",
+   "esperado": "cro-mags"
+  },
+  {
+   "entrada": "Cro-Mags",
+   "esperado": "cro-mags"
+  },
+  {
+   "entrada": "Bong‑Ra",
+   "esperado": "bong-ra"
+  },
+  {
+   "entrada": "Macross 82–99",
+   "esperado": "macross 82-99"
+  },
+  {
+   "entrada": "Don’t Look Back",
+   "esperado": "don't look back"
+  },
+  {
+   "entrada": "Sigur Rós",
+   "esperado": "sigur ros"
+  },
+  {
+   "entrada": "A—B",
+   "esperado": "a-b"
+  }
+ ],
  "semana_lunes": [
   {
    "entrada": "2026-01-01",

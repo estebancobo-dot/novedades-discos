@@ -84,7 +84,9 @@ function claseDisco(x) {
   const sec = x.sec || [];
   return sec.includes("Live") ? "directo" : sec.includes("Compilation") ? "recopilatorio" : x.tipo === "EP" ? "ep" : sec.length ? "otro" : "album";
 }
-const TIPOS_DISCO = ["todos", "album", "ep", "directo", "recopilatorio"];
+const TIPOS_DISCO = ["todos", "album", "ep", "directo", "recopilatorio", "otro"];
+// N9.529: sin elegir nada se abre en «Álbumes» (Metallica: 17 y no 1.017 mezclados con directos); quien no tiene álbumes, en el primer tipo que tenga
+const tipoDefecto = ds => { const hay = new Set(ds.map(claseDisco)); return TIPOS_DISCO.find(k => hay.has(k)) || "todos"; };
 function ordenarDiscografia(ds, orden) {
   const nota = x => { const d = x.id ? POR_ID[x.id] : null; return d && d.nota != null ? d.nota : -1; };
   const anio = x => parseInt(x.a, 10) || 0;
@@ -107,13 +109,12 @@ function lineaTiempo(a) {
   return `<figure class="a-linea" data-seccion="a-linea"><figcaption>${t("artista.linea")}</figcaption>
     <div class="a-barras" role="img" aria-label="${esc(t("artista.linea_alt", { desde: d, hasta: h, n: max, anio: pico }))}">${barras.join("")}</div></figure>`;
 }
-const TOPE_MB = 100;      // MusicBrainz entrega como mucho 100 discos por artista
 function htmlDiscografia(a, id, ocultar = new Set()) {
   const todos = (a.discografia || []).filter(x => !x.id || !ocultar.has(x.id));      // N9.88 (A7): los que ya salen como tarjeta no se repiten
   if (!todos.length) return "";
-  const tipo = TIPOS_DISCO.includes(estado.discoTipo) ? estado.discoTipo : "todos", orden = estado.discoOrden || "nuevo";
-  const hay = new Set(todos.map(claseDisco));
+  const hay = new Set(todos.map(claseDisco)), orden = estado.discoOrden || "nuevo";
   const q = norm(estado.discoQ || "");           // N9.37: buscador dentro de la discografía (solo si hay más de 12 discos)
+  const tipo = TIPOS_DISCO.includes(estado.discoTipo) ? estado.discoTipo : q ? "todos" : tipoDefecto(todos);      // buscar por título mira en todos los tipos
   const ds = ordenarDiscografia((tipo === "todos" ? todos : todos.filter(x => claseDisco(x) === tipo)).filter(x => !q || norm(x.t).includes(q)), orden);
   const n = estado.discografiaEntera === id ? ds.length : 12;
   const filas = ds.filter((x, k) => k < n || x.id);          // los discos de Cara A siempre se ven, aunque pasen del 12
@@ -127,17 +128,20 @@ function htmlDiscografia(a, id, ocultar = new Set()) {
   return `<section class="bloque" data-seccion="discografia"><h2><span>${t("artista.discografia")}</span><span data-disco-n>${ds.length}</span></h2>
     ${lineaActividad(a)}${lineaTiempo(a)}${controles}${vacio}
     <ol class="discografia">${filas.map(x => { const d = x.id ? POR_ID[x.id] : null;       // N4.5: portada, año, reseñas y nota (solo de los discos que tenemos)
-      // N9.117: el año va en su propia columna y, sin portada, la fila no lleva miniatura gris (se compacta)
-      const conPortada = !!(d && d.portada);
-      return `<li class="${[x.id ? "nuestro" : "", conPortada ? "" : "sin-portada"].filter(Boolean).join(" ")}" data-clase="${claseDisco(x)}"${x.id ? ` data-id="${esc(x.id)}"` : ""}><span class="d-anio">${x.a || "—"}</span>${conPortada ? `<span class="portada d-port">${portadaHTML(d, false, "64px")}</span>` : ""}
+      // N9.554: portadas grandes en cuadrícula, como en los listados (antes filas de 64 px). La de un disco que no es nuestro se pide a Cover Art Archive al acercarse a ella (N9.531)
+      const cara = d && d.portada ? d : x.rg ? { id: "", portada: expandirPortada("caa:" + x.rg) } : {};
+      return `<li class="${x.id ? "nuestro" : ""}" data-clase="${claseDisco(x)}"${x.id ? ` data-id="${esc(x.id)}"` : ""}><span class="t-img"><span class="portada d-port">${portadaHTML(cara, false, tamanosVista())}</span><span class="d-nota">${d ? cajaNota(d) : ""}</span></span>
       <span class="d-cuerpo">${x.id ? `<button class="enlace-filtro abre-ficha" data-id="${esc(x.id)}">${esc(x.t)}</button>` : x.rg ? `<a class="d-titulo d-ext" href="https://musicbrainz.org/release-group/${enc(x.rg)}" target="_blank" rel="noopener" aria-label="${esc(t("artista.ext_mb", { titulo: x.t }))}">${esc(x.t)}</a>` : `<span class="d-titulo">${esc(x.t)}</span>`}
+      <small><span class="d-anio">${x.a || "—"}</span> · <span class="d-tipo">${tipoDisco(x)}</span></small>
       ${d && d.n_resenas ? `<small class="d-resenas">${t("resenas.n", { n: d.n_resenas })}</small>` : ""}
-      ${d && d.listas?.length ? `<small class="d-listas">${t("d.en_listas", { n: d.listas.length })}</small>` : ""}</span>
-      <span class="d-tipo">${tipoDisco(x)}</span><span class="d-nota">${d ? cajaNota(d) : ""}</span></li>`; }).join("")}</ol>
+      ${d && d.listas?.length ? `<small class="d-listas">${t("d.en_listas", { n: d.listas.length })}</small>` : ""}</span></li>`; }).join("")}</ol>
     ${ds.length > filas.length ? `<button class="mas" data-discografia="${esc(id)}">${t("artista.discografia_entera", { n: ds.length })}</button>` : ""}
-    ${(a.discografia || []).length >= TOPE_MB && a.mbid ? `<p class="aviso d-tope">${t("artista.tope_mb", { n: TOPE_MB })} <a href="https://musicbrainz.org/artist/${enc(a.mbid)}" target="_blank" rel="noopener">${t("artista.tope_ver")}</a></p>` : ""}
     <p class="aviso">${t("artista.fuente_mb")}${filas.some(x => x.id) ? " " + t("artista.leyenda_punto") : ""}</p></section>`;
 }
+// N9.508: mientras llega el fichero del artista se guarda el sitio de su foto y de su discografía. Antes salían tarjetas que luego desaparecían y volvían como lista
+const esperaFoto = () => `<span class="a-foto a-foto-espera" aria-hidden="true"></span>`;
+const esperaDiscos = () => `<section class="bloque" data-seccion="discografia-espera" aria-hidden="true"><h2><span>${t("artista.discografia")}</span></h2>
+    <ol class="discografia">${`<li><span class="t-img"><span class="portada d-port"><span class="vacia"></span></span></span><span class="d-cuerpo"><span class="d-titulo">&nbsp;</span><small>&nbsp;</small></span></li>`.repeat(12)}</ol></section>`;
 // N9-aparte (7-dic, mensaje 197): resumen de la ficha del artista con lo que ya tenemos (sin tocar la recogida)
 // orden de los discos de un artista: más recientes (por defecto), mejor nota, o destacados primero
 function ordenDiscosArtista(a, b) {
@@ -184,7 +188,7 @@ function conFoco(fn) {
 // N9.88 (A9/A10): foto, fans y enlaces externos por artista (también con homónimos)
 const inicialArtista = n => ([...String(n).trim().replace(/^the\s+/i, "")][0] || "?").toUpperCase();
 const monogramaArtista = nombre => `<span class="a-mono" aria-hidden="true">${esc(inicialArtista(nombre))}</span>`;       // N9.99: sin foto (11 % de los artistas) o si no carga, la inicial en un círculo, nunca un hueco
-const fotoArtista = (dz, nombre) => dz ? `<a class="a-foto" href="https://www.deezer.com/artist/${enc(dz.id)}" target="_blank" rel="noopener" title="${esc(t("artista.foto_tip"))}"><img src="https://api.deezer.com/artist/${enc(dz.id)}/image?size=big" alt="${esc(t("artista.foto_alt", { nombre }))}" width="144" height="144" referrerpolicy="no-referrer" data-ini="${esc(inicialArtista(nombre))}" onerror="const q=this.parentElement;q.removeAttribute('href');q.removeAttribute('title');q.className='a-mono';q.setAttribute('aria-hidden','true');q.textContent=this.dataset.ini"></a>` : monogramaArtista(nombre);
+const fotoArtista = (dz, nombre) => dz ? `<a class="a-foto" href="https://www.deezer.com/artist/${enc(dz.id)}" target="_blank" rel="noopener" title="${esc(t("artista.foto_tip"))}"><img src="https://api.deezer.com/artist/${enc(dz.id)}/image?size=big" srcset="https://api.deezer.com/artist/${enc(dz.id)}/image?size=big 500w, https://api.deezer.com/artist/${enc(dz.id)}/image?size=xl 1000w" sizes="(min-width: 900px) 420px, 100vw" alt="${esc(t("artista.foto_alt", { nombre }))}" width="500" height="500" fetchpriority="high" referrerpolicy="no-referrer" data-ini="${esc(inicialArtista(nombre))}" onerror="const q=this.parentElement;q.removeAttribute('href');q.removeAttribute('title');q.className='a-mono';q.setAttribute('aria-hidden','true');q.textContent=this.dataset.ini"></a>` : monogramaArtista(nombre);
 const fansArtista = dz => dz && dz.fans > 0 ? ` · <span class="a-fans" title="${esc(t("artista.fans_tip"))}">${t("artista.fans", { n: FMT.num.format(dz.fans) })}</span>` : "";
 // N9.99: enlaces del artista: MusicBrainz, Bandcamp (si el dato llega), Deezer y el lugar en el mapa (búsqueda en OpenStreetMap: no hay coordenadas), más búsquedas en otras webs que abre la persona
 function enlacesArtista(a, extra = "", nombre = "") {
@@ -218,20 +222,22 @@ function pintarArtista(lista, main) {
   const sinDisc = cargada && !falloFicha && !homonimos.some(a => (a.discografia || []).length);      // N9.88 (A3): sin discografía que enseñar
   const sinMbid = sinDisc && !homonimos.length;       // N9.478: «no está identificado» solo si de verdad no lo está
   const avisar = `<a class="avisar-error" href="${esc(urlAvisoArtista(nombre))}" target="_blank" rel="noopener">${t("artista.avisar_error")}</a>`;
-  let html = `<section class="artista-cab" data-seccion="artista"><div class="a-izq">${homonimos.length > 1 ? "" : fotoArtista(dzA, nombre)}
+  const unaColumna = !matchMedia("(min-width: 900px)").matches;       // N9.501: en el móvil la biografía y los miembros van detrás de los discos (la cabecera ocupaba 766 px y los tapaba)
+  const detalles = () => `<div class="a-der">${unaColumna ? "" : fichaArtista(unico)}${resumenArtista(ds, homonimos)}
+    ${dzA ? `<div class="reproductor"><button class="b-escuchar" id="aEscuchar">${t("artista.escuchar_aqui")}</button></div>` : ""}</div>`;
+  const parecidos = () => cargada && info && info.parecidos?.length ? `<div class="a-parecidos" data-seccion="a-parecidos"><p class="aviso">${t("artista.parecidos")}</p>
+      <div class="a-pares">${info.parecidos.map(x => `<button class="a-par" data-ir-artista="${esc(x.n)}">${x.dz ? `<img src="https://api.deezer.com/artist/${enc(x.dz)}/image?size=medium" alt="" width="88" height="88" loading="lazy" decoding="async" onerror="this.remove()">` : ""}<span class="a-par-nombre"${LE()}>${esc(x.n)}</span></button>`).join("")}</div>
+      <p class="aviso">${t("artista.parecidos_fuente")}</p></div>` : "";
+  let html = `<section class="artista-cab" data-seccion="artista"><div class="a-izq">${!cargada ? esperaFoto() : homonimos.length > 1 ? "" : fotoArtista(dzA, nombre)}
     <h1 class="a-nombre" tabindex="-1"${LE()}>${esc(nombre)}</h1>
     ${!cargada ? `<p class="a-origen a-cargando" aria-busy="true"><span class="sr">${t("artista.cargando_ficha")}</span></p>`
       : unico ? lineaOrigen(unico, true) : homonimos.length > 1 ? `<p class="a-origen">${t("artista.homonimos", { n: homonimos.length })}</p>` : ""}
-    <p class="a-datos">${t("artista.n_cara_a", { n: ds.length })}${media != null ? ` · ${t("artista.nota_media", { n: nota1(media) })}` : ""}${sellos.length ? `<span class="a-sello"> · ${esc(sellos.join(", "))}</span>` : ""}${fansArtista(dzA)}${oyentesArtista(unico)}</p>
+    <p class="a-datos">${!cargada || (falloFicha && !ds.length) ? "&nbsp;" : `${t("artista.n_cara_a", { n: ds.length })}${media != null ? ` · ${t("artista.nota_media", { n: nota1(media) })}` : ""}${sellos.length ? `<span class="a-sello"> · ${esc(sellos.join(", "))}</span>` : ""}${fansArtista(dzA)}${oyentesArtista(unico)}`}</p>
     ${subs.length ? `<div class="chips">${subs.map(s => `<button class="chip chip-sm" data-filtro-sub="${esc(s)}">${esc(nombreSub(s))}</button>`).join("")}</div>` : ""}
     <div class="a-acciones">${botonSeguir(nombre, "seguirArtista")}
       <button class="b-seguir b-compartir" id="aCompartir">${t("ficha.compartir")}</button></div>
     ${enlacesArtista(unico, avisar)}</div>
-    <div class="a-der">${fichaArtista(unico)}${resumenArtista(ds, homonimos)}
-    ${dzA ? `<div class="reproductor"><button class="b-escuchar" id="aEscuchar">${t("artista.escuchar_aqui")}</button></div>` : ""}</div></section>
-    ${cargada && info && info.parecidos?.length ? `<div class="a-parecidos" data-seccion="a-parecidos"><p class="aviso">${t("artista.parecidos")}</p>
-      <div class="chips">${info.parecidos.map(x => `<button class="chip chip-sm" data-ir-artista="${esc(x.n)}">${esc(x.n)}</button>`).join("")}</div>
-      <p class="aviso">${t("artista.parecidos_fuente")}</p></div>` : ""}
+    ${unaColumna ? "" : detalles()}</section>${unaColumna ? "" : parecidos()}
     ${sinMbid ? `<p class="aviso a-sin-mb" data-seccion="a-sin-mb">${t("artista.sin_mbid")} <a href="https://musicbrainz.org/search?type=artist&query=${enc(nombre)}" target="_blank" rel="noopener">${t("artista.buscar_mb")}</a></p>` : ""}
     ${sinDisc && !sinMbid ? `<p class="aviso" data-seccion="a-sin-disc">${t("artista.sin_discografia")}</p>` : ""}
     ${falloFicha ? `<p class="aviso a-sin-mb" data-seccion="a-ficha-error" role="status">${t("artista.ficha_error")} <button class="chip chip-sm" data-reintentar-ficha>${t("estado.reintentar")}</button></p>` : ""}`;
@@ -249,29 +255,35 @@ function pintarArtista(lista, main) {
   };
   const idsProx = lista2 => new Set(lista2.filter(d => d.fecha > HOY).map(d => d.id));
   const idsDisc = a => new Set((a.discografia || []).filter(x => x.id).map(x => x.id));
+  // N9.529: los nuestros que no son del tipo con el que se abre la discografía (un directo, un EP) salen siempre, detrás de ella
+  const deOtroTipo = (a, suyos) => { const prox = idsProx(suyos), l = (a.discografia || []).filter(x => !prox.has(x.id)), k = tipoDefecto(l), ids = new Set(l.filter(x => x.id && claseDisco(x) !== k).map(x => x.id));
+    const ds2 = suyos.filter(d => ids.has(d.id)).sort(ordenDiscosArtista);
+    return ds2.length ? `<section class="semana" data-seccion="artista-otros"><h2><span>${t("artista.otros_tipos")}</span><span>${ds2.length}</span></h2><div class="rejilla">${ds2.map(tarjeta).join("")}</div></section>` : ""; };
   if (homonimos.length > 1) {        // cada homónimo con su origen, su foto, sus discos y su discografía
     const usados = new Set();
     homonimos.forEach((a, i) => {
       const suyos = ds.filter(d => a.discos.includes(d.id)); suyos.forEach(d => usados.add(d.id));
       html += `<div class="homonimo" data-seccion="homonimo">${fotoArtista(a.dz, nombre)}<h2 class="h-nombre">${esc(nombre)} <small>${esc(lugarArtista(a) || t("artista.sin_origen"))}</small></h2>
-        ${lineaOrigen(a, true)}${a.dz && a.dz.fans > 0 || a.lb > 0 ? `<p class="a-datos">${(fansArtista(a.dz) + oyentesArtista(a)).replace(/^ · /, "")}</p>` : ""}${fichaArtista(a)}${enlacesArtista(a)}${bloque("", suyos, "artista", idsDisc(a))}${htmlDiscografia(a, a.mbid, idsProx(suyos))}</div>`;
+        ${lineaOrigen(a, true)}${a.dz && a.dz.fans > 0 || a.lb > 0 ? `<p class="a-datos">${(fansArtista(a.dz) + oyentesArtista(a)).replace(/^ · /, "")}</p>` : ""}${fichaArtista(a)}${enlacesArtista(a)}${bloque("", suyos, "artista", idsDisc(a))}${htmlDiscografia(a, a.mbid, idsProx(suyos))}${deOtroTipo(a, suyos)}</div>`;
     });
     const otros = ds.filter(d => !usados.has(d.id));
     if (otros.length) html += `<div class="homonimo"><h2 class="h-nombre">${t("artista.otros_mismo_nombre")}</h2>${bloque("", otros, "artista")}</div>`;
-  } else {
+  } else if (!cargada) html += esperaDiscos();
+  else {
     html += bloque("", ds, "artista", unico ? idsDisc(unico) : new Set());
-    if (unico) html += htmlDiscografia(unico, unico.mbid, idsProx(ds));
+    if (unico) html += htmlDiscografia(unico, unico.mbid, idsProx(ds)) + deOtroTipo(unico, ds) + (unaColumna ? fichaArtista(unico) : "");
   }
+  if (unaColumna) html += detalles() + parecidos();
   html += otrasWebs(nombre, dzA);      // N9.99: al final de la página (en la cabecera del móvil no cabe)
   main.innerHTML = html; pintarMeses();
-  anunciar(main.querySelector(".vacio-disco") ? main.querySelector(".vacio-disco").textContent.trim() : t("artista.n_cara_a", { n: ds.length }) + (estado.discoQ || estado.discoTipo !== "todos" ? " · " + [...main.querySelectorAll("[data-disco-n]")].map(e => e.textContent).join(" + ") : ""));
+  if (cargada) anunciar(main.querySelector(".vacio-disco") ? main.querySelector(".vacio-disco").textContent.trim() : t("artista.n_cara_a", { n: ds.length }) + (estado.discoQ || estado.discoTipo ? " · " + [...main.querySelectorAll("[data-disco-n]")].map(e => e.textContent).join(" + ") : ""));
   if (FOCO_NOMBRE) { FOCO_NOMBRE = false; const h = $(".a-nombre", main); if (h) h.focus({ preventScroll: true }); }
   const aEsc = $("#aEscuchar", main);       // N9.36: reproductor de Deezer con las canciones más escuchadas del artista (se carga al pulsar)
   if (aEsc) aEsc.onclick = () => { aEsc.outerHTML = `<iframe title="${esc(t("artista.reproductor"))}" src="https://widget.deezer.com/widget/auto/artist/${enc(dzA.id)}/top_tracks" allow="encrypted-media; clipboard-write"></iframe>`; };
   $("#aCompartir", main).onclick = () => compartir(nombre, nombre, urlArtistaEstatica(nombre));   // N9.33 / N9.97: la página estática a/<clave>.html (título y vista previa propios; ella pasa a ?artista=)
-  main.querySelectorAll("[data-reintentar-ficha]").forEach(b => { b.onclick = () => { ARTISTAS.delete(claveArtista(nombre)); conFoco(pintar); }; });
+  main.querySelectorAll("[data-reintentar-ficha]").forEach(b => { b.onclick = () => { const k = claveArtista(nombre); ARTISTAS.delete(k); ARTISTA_PROBADO.delete(k); conFoco(actualizar); }; });
   main.querySelectorAll("[data-artista-orden]").forEach(x => { x.onchange = () => { estado.artistaOrden = x.value; conFoco(pintar); }; });
-  main.querySelectorAll(".artista-cab [data-filtro-sub]").forEach(b => { b.onclick = () => {
+  main.querySelectorAll("[data-filtro-sub]").forEach(b => { b.onclick = () => {
     nuevoPaso(); Object.assign(estado, sinFiltros(), { subs: new Set([b.dataset.filtroSub]), desde: "", hasta: "" }); actualizar(); window.scrollTo({ top: 0 }); }; });
   const repintar = () => { escribirURL(); conFoco(pintar); };      // N9.88 (A1/A11): el foco vuelve al control y la dirección guarda el filtro
   main.querySelectorAll("[data-disco-tipo]").forEach(b => { b.onclick = () => { estado.discoTipo = b.dataset.discoTipo; repintar(); }; });
@@ -279,5 +291,5 @@ function pintarArtista(lista, main) {
     const n = main.querySelector("[data-disco-q]"); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }; });
   main.querySelectorAll("[data-disco-orden]").forEach(s => { s.onchange = () => { estado.discoOrden = s.value; repintar(); }; });
   main.querySelectorAll("[data-discografia]").forEach(b => { b.onclick = () => { estado.discografiaEntera = b.dataset.discografia; repintar(); }; });
-  main.querySelectorAll("[data-disco-limpiar]").forEach(b => { b.onclick = () => { estado.discoQ = ""; estado.discoTipo = "todos"; escribirURL(); pintar(); const c = $("[data-disco-tipo=todos]", main); if (c) c.focus({ preventScroll: true }); }; });
+  main.querySelectorAll("[data-disco-limpiar]").forEach(b => { b.onclick = () => { estado.discoQ = ""; estado.discoTipo = ""; escribirURL(); pintar(); const c = $("[data-disco-tipo][aria-pressed=true]", main); if (c) c.focus({ preventScroll: true }); }; });
 }

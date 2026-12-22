@@ -245,7 +245,7 @@ def test_pruebas_cancela_la_ejecucion_anterior_de_la_misma_rama():
 
 def test_pruebas_web_corre_en_jobs_paralelos_y_publicar_rama_reutiliza_su_resultado():
     """N9.109-CI / N9.103-7.8: los trozos A, B, C de web.mjs y la fluidez son jobs paralelos (nada se quita), y publicar-rama
-    reutiliza el resultado del navegador solo si el SHA unido es el que ya probó Pruebas."""
+    reutiliza el resultado del navegador solo si lo unido tiene el mismo contenido que ya probó Pruebas."""
     web = _wf("pruebas.yml")["jobs"]["web"]
     assert set(web["strategy"]["matrix"]["parte"]) == {"A", "B", "C", "fluidez"}
     assert web["strategy"]["fail-fast"] is False
@@ -254,7 +254,8 @@ def test_pruebas_web_corre_en_jobs_paralelos_y_publicar_rama_reutiliza_su_result
     assert "validacion_web-${{ matrix.parte }}" in txt
     pub = open(os.path.join(RAIZ, ".github/workflows/publicar-rama.yml"), encoding="utf-8").read()
     assert "validacion_web-*" in pub and "github.event.workflow_run.head_sha" in pub
-    assert "tests/e2e/web_paralelo.sh site" in pub, "sin SHA coincidente se sigue probando en el navegador"
+    assert "tests/e2e/web_paralelo.sh site" in pub, "con otro contenido se sigue probando en el navegador"
+    assert 'git diff --quiet "$SHA_PROBADO" HEAD' in pub, "N9.516: por SHA no coincidía nunca (main lleva la fusión anterior)"
 
 
 # ---- N9.302 / N9.303 (21-dic-2026): infraestructura de la carga (informes 06-infra y ea-01) ----
@@ -275,6 +276,16 @@ def test_la_cache_de_actions_se_guarda_antes_de_validar():
     assert emp < gua < val
     assert str(pasos[emp].get("if")).startswith("always()") and str(pasos[gua].get("if")).startswith("always()")
     assert pasos[-1]["name"].startswith("Comprobar que la caché se guardó")
+
+
+def test_una_carga_con_la_web_rota_sale_en_rojo_sin_dejar_de_publicar_los_datos():
+    """N9.497: las 23 cargas del 14 al 22-dic que probaron la web fallaron y salieron en verde (`|| echo`)."""
+    pasos = _pasos_datos()
+    val = _indice(pasos, lambda p: p.get("id") == "validacion")
+    pub = _indice(pasos, lambda p: "publicar.yml/dispatches" in str(p.get("run", "")))
+    rojo = _indice(pasos, lambda p: "outputs.navegador" in str(p.get("if", "")))
+    assert "navegador=mal" in pasos[val]["run"] and val < pub < rojo
+    assert "always()" in pasos[rojo]["if"] and "exit 1" in pasos[rojo]["run"]
 
 
 def test_la_validacion_tiene_su_propio_tope_de_tiempo():
@@ -345,6 +356,9 @@ def test_la_linea_base_de_avisos_falla_solo_con_avisos_nuevos(tmp_path):
     assert lw.main([str(act), str(zz), "--base", str(base)]) == 0          # los mismos avisos: bien
     act.write_text(act.read_text() * 2, encoding="utf-8")                  # el mismo aviso dos veces: uno nuevo
     assert lw.main([str(act), str(zz), "--base", str(base)]) == 1
+    # shellcheck pone línea y columna del script en el texto: mover una línea no es un aviso nuevo (N9.516)
+    sc = '{"message":"SC2012:info:%d:78: usa find","filepath":".github/workflows/x.yml"}'
+    assert not lw.comparar(lw.claves_actionlint(sc % 8), lw.leer_base("1\t" + lw.claves_actionlint(sc % 7)[0])[0])
     # la línea base real del repositorio se puede leer
     lw.leer_base(open(os.path.join(RAIZ, "data/lint_workflows_base.txt"), encoding="utf-8").read())
 

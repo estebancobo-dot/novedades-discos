@@ -1,7 +1,7 @@
 // Estudio del estado del arte, repetible: node estudio/capturar.mjs [salida]
-// Para cada web de estudio/referencias.yaml: abre las páginas en móvil y escritorio (en directo o,
-// si la web bloquea, la copia más reciente de la Wayback Machine), guarda capturas y la estructura
-// de cada página (títulos, controles, campos de las tarjetas) en <salida>/<web>/.
+// Para cada web de estudio/referencias.yaml: abre las páginas en móvil y escritorio, siempre en directo. Si una web
+// bloquea, se apunta y no se le pide nada más (regla del usuario: no saltarse bloqueos, tampoco con copias de terceros).
+// Guarda capturas y la estructura de cada página (títulos, controles, campos de las tarjetas) en <salida>/<web>/.
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
 const require = createRequire(new URL('../tests/e2e/web.mjs', import.meta.url));
 const { chromium, devices } = require('playwright');
@@ -13,19 +13,18 @@ const BLOQUEO = /just a moment|attention required|access denied|verify you are h
 const b = await chromium.launch();
 const resumen = {};
 
+const bloqueadas = new Set();
 async function abrir(ctx, url) {
+  const host = new URL(url).host;
+  if (bloqueadas.has(host)) return null;
   const p = await ctx.newPage();
-  for (const [via, u] of [['directo', url], ['wayback', 'https://web.archive.org/web/2026/' + url]]) {
-    try {
-      const r = await p.goto(u, { waitUntil: 'domcontentloaded', timeout: 45000 });
-      await p.waitForTimeout(via === 'wayback' ? 5000 : 3500);
-      const t = (await p.title()) + ' ' + (await p.evaluate(() => document.body.innerText.slice(0, 400)));
-      if (r && r.status() < 400 && !BLOQUEO.test(t)) {
-        if (via === 'wayback') await p.addStyleTag({ content: '#wm-ipp-base,#wm-ipp,#donato{display:none!important}' }).catch(() => {});
-        return { p, via, final: p.url(), estado: r.status() };
-      }
-    } catch (e) { /* se prueba la siguiente vía */ }
-  }
+  try {
+    const r = await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await p.waitForTimeout(3500);
+    const t = (await p.title()) + ' ' + (await p.evaluate(() => document.body.innerText.slice(0, 400)));
+    if ((r && [401, 403, 429].includes(r.status())) || BLOQUEO.test(t)) { bloqueadas.add(host); console.log('BLOQUEADA, no se insiste:', host); }
+    else if (r && r.status() < 400) return { p, via: 'directo', final: p.url(), estado: r.status() };
+  } catch (e) { /* sin red: se apunta como no accesible */ }
   await p.close(); return null;
 }
 
@@ -57,8 +56,8 @@ for (const web of webs) {
       const enl = await r.p.evaluate(() => [...document.querySelectorAll('a[href]')].map(a => a.href));
       const re = new RegExp(d.patron); const vistos = new Set();
       for (const e of enl) {
-        const orig = e.replace(/^https?:\/\/web\.archive\.org\/web\/\d+[a-z_]*\//, '');
-        if (re.test(orig) && !vistos.has(orig.split('#')[0]) && vistos.size < d.max) vistos.add(orig.split('#')[0]);
+        const u = e.split('#')[0];
+        if (re.test(e) && !vistos.has(u) && vistos.size < d.max) vistos.add(u);
       }
       paginas.push(...vistos);
     }
@@ -71,7 +70,7 @@ for (const web of webs) {
     for (const [disp, opc] of [['movil', { ...devices['iPhone 13'] }], ['escritorio', { viewport: { width: 1280, height: 900 } }]]) {
       const ctx = await b.newContext(opc);
       const r = await abrir(ctx, url);
-      if (!r) { fila[disp] = 'no accesible (ni en directo ni en Wayback)'; await ctx.close(); continue; }
+      if (!r) { fila[disp] = 'no accesible'; await ctx.close(); continue; }
       const img = `${String(n).padStart(2, '0')}-${disp}.jpg`;
       await r.p.screenshot({ path: path.join(dir, img), type: 'jpeg', quality: 55, fullPage: true, clip: { x: 0, y: 0, width: disp === 'movil' ? 390 : 1280, height: disp === 'movil' ? 3000 : 2200 } })
         .catch(() => r.p.screenshot({ path: path.join(dir, img), type: 'jpeg', quality: 55 }));

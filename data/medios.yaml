@@ -48,9 +48,9 @@ notas:
   letras: {"A+": 10, "A": 9.5, "A-": 9, "B+": 8.5, "B": 8, "B-": 7.5, "C+": 7, "C": 6.5, "C-": 6, "D+": 5.5, "D": 5, "D-": 4.5, "E": 3, "F": 1}
 
 # N9.103-3.9 (20-dic-2026): qué lectores de medios grandes escribir primero. Decisión tomada SOLO con lo ya documentado en el repo
-# (docs/arquitectura.md §«Fuentes de reseña del mundo que no usamos», comprobado el 13-dic con una petición a robots.txt por sitio; y
+# (docs/fuentes-y-generos.md, «Medios grandes», comprobado el 13-dic con una petición a robots.txt por sitio; y
 # docs/fuentes-y-generos.md); no se ha hecho ninguna petición nueva. `cobertura_wikipedia` = reseñas de ese medio que ya entran vía la
-# tabla «Album ratings» de Wikipedia (docs/arquitectura.md, tabla de fuentes): lo que un lector directo NO añadiría ya por esa vía es
+# tabla «Album ratings» de Wikipedia (docs/fuentes-y-generos.md): lo que un lector directo NO añadiría ya por esa vía es
 # lo reciente y lo que Wikipedia no recoge. `robots`: lo que dice el robots.txt documentado. `decision`: leer | descartar | comprobar_robots.
 # Orden por retorno (cobertura × viabilidad) y por riesgo (primero lo que no exige ritmo especial). Lo comprueba tests/test_medios_lectores.py.
 lectores_pendientes:

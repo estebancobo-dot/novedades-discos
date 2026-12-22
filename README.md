@@ -4,14 +4,14 @@ Web estática con los álbumes nuevos en inglés de las dos familias principales
 americana · folk y hard rock · AOR) y de las familias "en foco" de rock, pop y afines (rock y
 metal, punk y garage, indie y pop-rock, blues, synthwave y dark wave, cantautores). Recoge todo
 2026 y lo anunciado para los próximos meses, y tiene una vista "Lo mejor del año" a partir de
-las reseñas y de las listas de fin de año. Se actualiza cada semana con una GitHub Action y se
-publica en GitHub Pages.
+las reseñas y de las listas de fin de año. Los datos se actualizan con una GitHub Action que se
+lanza a mano, y la web se publica en GitHub Pages.
 
 - **Web:** `site/`, una cuadrícula de portadas por semana, con ficha y filtros. Pensada para móvil.
 - **Informe:** [`docs/informe.md`](docs/informe.md), con cifras, comparación con el mercado y etiquetas pendientes.
 - **Fuentes:** [`docs/fuentes-y-generos.md`](docs/fuentes-y-generos.md), con qué webs se leen, cómo y cuáles se descartaron.
 - **Arquitectura:** [`docs/arquitectura.md`](docs/arquitectura.md): persistencia, tolerancia a fallos, pruebas y qué está validado.
-- **Plan:** [`docs/progreso.md`](docs/progreso.md) (tareas con entradas, salida, validación y estado) · [`docs/requisitos.md`](docs/requisitos.md) (cada petición y su estado) · [`docs/arquitectura.md`](docs/arquitectura.md) (alternativas y decisiones por capa).
+- **Qué falta:** [`docs/tareas.md`](docs/tareas.md), en orden · [`docs/progreso.md`](docs/progreso.md), dónde estamos · [`docs/web.md`](docs/web.md), cómo funciona la web.
 
 ## Todo se configura sin tocar código
 
@@ -66,13 +66,13 @@ En **Settings → Secrets and variables → Actions → New repository secret**:
 1. Fusiona la rama de trabajo en `main`. Las Actions programadas solo se ejecutan en la rama principal.
 2. En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. En **Actions → Actualización de datos y web → Run workflow**, lánzala la primera vez a mano.
-   Después se ejecuta sola cada sábado.
+   La carga de datos se lanza a mano (la semanal automática está apagada desde el 19-dic-2026).
 
 ## Pruebas
 
 ```
 pip install -r requirements.txt -r requirements-dev.txt
-python -m pytest              # 85 pruebas: escenarios normales, de borde, de error y de extremo a extremo
+python -m pytest              # escenarios normales, de borde, de error y de extremo a extremo
 node tests/e2e/web.mjs site   # la web en un navegador real (móvil y escritorio); requiere Playwright
 ```
 

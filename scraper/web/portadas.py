@@ -2,17 +2,46 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 from ..config import cargar_yaml
 from ..portadas import fuente_pequena
 from ..portadas import ruta_propia, ruta_variante
+from ..portadas_anio import LISTAS, RX_CAA as _RX_RG
 from . import comun
 
 
 # N9.119: lados de las variantes de las copias propias (data/config.yaml → portadas.propias_variantes: [pequeña, grande]). Deben coincidir con COPIA_PEQUENA/COPIA_GRANDE de site/js/01-base.js.
 LADO_PEQUENO, LADO_GRANDE, LADO_BASE = 200, 1000, 400
 _RX_PROPIA = re.compile(r"^img/p/([0-9a-f]{16})\.webp$")
+
+
+# N9.503: portadas en AVIF en el repositorio de su año («portadas-2025»…). En el índice, «pa:<año>/<id>». Debe coincidir con PORTADAS_ANIO de site/js/01-base.js
+_RX_ANIO = re.compile(r"^(https://.+/portadas-)(\d{4})/p/[0-9a-f]{2}/([0-9a-f-]{36})-400\.avif$")
+_LISTAS: dict = {}
+
+
+def base_anio() -> str:
+    return (cargar_yaml("data/config.yaml").get("portadas_anio") or {}).get("base") or ""
+
+
+def _anio_de(rg: str) -> tuple[str, str] | None:
+    """(repositorio, color medio) de la portada si ya está copiada; None si no. La lista la baja la fase `portadas` (scraper/portadas_anio.py)."""
+    p = comun.ruta(LISTAS)
+    clave = (p, os.path.getmtime(p) if os.path.exists(p) else 0)
+    if _LISTAS.get("clave") != clave:
+        datos = json.load(open(p, encoding="utf-8")) if clave[1] else {}
+        _LISTAS.update(clave=clave, base=base_anio(), ids={rg: (repo, c) for repo, x in datos.items() for rg, c in x.items()})
+    return _LISTAS["ids"].get(rg)
+
+
+def url_anio(repo: str, rg: str, lado: int = 400) -> str:
+    return f"{_LISTAS.get('base') or base_anio()}{repo}/p/{rg[:2]}/{rg}-{lado}.avif"
+
+
+def es_nuestra(url: str | None) -> bool:
+    return bool(url) and (url.startswith("img/") or bool(_RX_ANIO.match(url)))
 
 
 def hosts_imagen() -> list[str]:
@@ -37,6 +66,8 @@ def portada_permitida(url: str | None, hosts: list[str] | None = None) -> str | 
 
 def _portadas(url: str | None, deezer: dict | None) -> tuple[str | None, str | None]:
     """(pequeña, grande). N9.104: si hay copia propia en webp (site/img/p/<hash>.webp, scraper/portadas.py) la pequeña es esa: sale de nuestro dominio."""
+    if (m := _RX_RG.search(url or "")) and (x := _anio_de(m[1])):
+        return url_anio(x[0], m[1]), url_anio(x[0], m[1], 800)
     peq, gra = _portadas_remotas(url, deezer)
     propia = ruta_propia(fuente_pequena(url, deezer))
     if propia and os.path.exists(comun.ruta("site/" + propia)):
@@ -72,6 +103,8 @@ def expandir_portada(u: str | None) -> str | None:
     N9.94 (F1): discos.json lleva las portadas abreviadas y la previa de index.html las escribía tal cual (src="dz:…", que ningún navegador entiende)."""
     if not u:
         return u
+    if u.startswith("pa:"):
+        return url_anio(u[3:7], u[8:])
     if u.startswith("caa:"):
         return f"https://coverartarchive.org/release-group/{u[4:]}/front-250"
     if u.startswith("dz:"):
@@ -95,6 +128,8 @@ def compactar_portada(url: str | None) -> str | None:
     Debe coincidir con expandirPortada() de site/app.js."""
     if not url:
         return url
+    if m := _RX_ANIO.match(url):
+        return f"pa:{m[2]}/{m[3]}"
     m = _RX_CAA.match(url) or _RX_DZ.match(url)
     if not m:
         return url
@@ -108,6 +143,25 @@ def compactar(d: dict) -> dict:
         if x.get(k):
             x[k] = compactar_portada(x[k])
     return x
+
+
+def tono(url: str | None) -> str | None:
+    """N9.500: el color medio (rrggbb) de una copia propia: lo que se ve en su hueco mientras llega la foto. None si no es propia o no se puede leer."""
+    if m := (_RX_ANIO.match(expandir_portada(url) or "") if url else None):
+        return (_anio_de(m[3]) or ("", ""))[1] or None
+    if not url or not url.startswith("img/"):
+        return None
+    from PIL import Image
+    peq = ruta_variante(url, LADO_PEQUENO) if _RX_PROPIA.match(url) else None
+    for r in (peq, url):
+        f = comun.ruta("site/" + r) if r else ""
+        if f and os.path.exists(f):
+            try:
+                with Image.open(f) as im:
+                    return "%02x%02x%02x" % im.convert("RGB").resize((1, 1), Image.Resampling.BOX).getpixel((0, 0))
+            except (OSError, ValueError):
+                return None
+    return None
 
 
 # Anchos en pantalla de la portada de una tarjeta (la rejilla de styles.css: 2, 3 o 4 columnas y, desde 900 px, de
@@ -124,6 +178,8 @@ def srcset_portada(url: str | None) -> str | None:
     if m:     # N9.119: copia propia: la pequeña (solo si ya existe en disco) y la de siempre (400 px)
         peq = ruta_variante(url, LADO_PEQUENO)
         return f"{peq} {LADO_PEQUENO}w, {url} {LADO_BASE}w" if os.path.exists(comun.ruta("site/" + peq)) else None
+    if _RX_ANIO.match(url):
+        return f"{url} 400w, {url.replace('-400.avif', '-800.avif')} 800w"
     if "coverartarchive.org" in url and url.endswith("front-250"):
         return f"{url} 250w, {url[:-3]}500 500w"
     if "dzcdn.net" in url and "/250x250-" in url:

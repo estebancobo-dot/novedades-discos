@@ -85,6 +85,7 @@ function icsDisco(d) {
 function alternarEstado(d, st) {
   const x = MI_LISTA[d.id] || { a: d.artista, t: d.titulo, f: d.fecha, guardado: HOY, e: {} };
   if (x.e[st]) delete x.e[st]; else x.e[st] = 1;
+  x.d = copiaMinima(d);
   if (Object.keys(x.e).length) MI_LISTA[d.id] = x; else delete MI_LISTA[d.id];
   local.set("milista", MI_LISTA); MIS_ARTISTAS = null;
   toast(x.e[st] ? t("lista.guardado") : t("lista.quitado"));
@@ -191,10 +192,26 @@ function citaFicha(d) {
 }
 
 let LISTA_AL_ABRIR = "", FICHA_ABIERTA = null, FICHA_EN_HISTORIAL = false, NAV_FICHA = [];
+let VOLVIENDO = false;      // se ha cerrado la ficha y el navegador aún está volviendo atrás
 // Canciones con su duración (C10, como New Music Tracker), y el total.
 const duracion = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
 // N9.32: AnyDecentMusic marca con «Print edition only» las críticas que solo salen en la edición impresa (no hay texto en la web del medio)
 const SOLO_IMPRESA = /\s*Print edition only\.?\s*$/i;
+// N9.100: créditos del disco (relaciones de MusicBrainz, ya en su fichero de detalle): cada persona una vez por apartado, con lo que tocó. Sin créditos, nada
+const GRUPOS_CREDITO = { produccion: ["producer"], musicos: ["instrument", "vocal", "performer"], composicion: ["composer", "lyricist", "writer", "arranger", "orchestrator"],
+  grabacion: ["engineer", "recording", "programming", "sound", "audio", "conductor"], mezcla: ["mix", "remixer"], masterizacion: ["mastering"], imagen: ["art direction", "photography"] };
+const CREDITO_SIN_VALOR = new Set(["task", "guest", "additional", "other instruments", "solo", "vocal"]);      // MusicBrainz los usa de comodín: no dicen qué hizo
+const nombreInstrumento = x => { const k = "instr." + x.replace(/ \(.*\)$/, "").replace(/[^a-z]+/g, "_"); return TEXTOS[k] ? t(k) : x.replace(/ \(.*\)$/, ""); };
+function htmlCreditos(cs) {
+  const filas = Object.entries(GRUPOS_CREDITO).map(([k, roles]) => {
+    const gente = new Map();
+    for (const c of cs || []) { if (!roles.includes(c.r) || !c.n) continue;
+      const g = gente.get(c.m || c.n) || gente.set(c.m || c.n, { n: c.n, m: c.m, a: new Set() }).get(c.m || c.n);
+      if (k === "musicos") { if (c.r === "vocal" && !(c.a || []).some(x => !CREDITO_SIN_VALOR.has(x))) g.a.add(t("instr.voz")); for (const x of c.a || []) if (!CREDITO_SIN_VALOR.has(x)) g.a.add(nombreInstrumento(x)); } }
+    return gente.size ? `<div data-credito="${k}"><dt>${t("credito." + k)}</dt><dd>${[...gente.values()].map(g => `${g.m ? `<a href="https://musicbrainz.org/artist/${enc(g.m)}" target="_blank" rel="noopener">${esc(g.n)}</a>` : esc(g.n)}${g.a.size ? ` <small>(${esc([...g.a].join(", "))})</small>` : ""}`).join(", ")}</dd></div>` : "";
+  }).join("");
+  return filas ? `<h3>${t("ficha.creditos")}</h3><dl class="f-creditos" data-seccion="creditos">${filas}</dl><p class="aviso">${t("ficha.creditos_fuente")}</p>` : "";
+}
 function htmlCanciones(cs, d) {
   const total = cs.reduce((a, c) => a + (c.s || 0), 0);
   // cada canción enlaza a su página en Deezer (enlace fijo, del mismo disco de Deezer)
@@ -251,8 +268,9 @@ function cerrarFicha() { const d = $("#ficha"); if (d.open) conTransicion(() => 
 // U1: al cerrar la ficha (antes un cierre dentro de abrirFicha; ahora a nivel global para que valga también para el esqueleto)
 let TITULO_FICHA = "";      // N9.471 (D4): el título de la pestaña con la ficha abierta es «Disco · Artista · Cara A»; al cerrar vuelve el de la sección
 function alCerrarFicha() {
+  if ($("#ficha").open) return;          // el aviso de cierre llega un poco después: si ya se abrió otra ficha, ese paso del historial es suyo (antes se cerraba sola)
   if (TITULO_FICHA) { document.title = TITULO_FICHA; TITULO_FICHA = ""; }
-  if (FICHA_EN_HISTORIAL) { FICHA_EN_HISTORIAL = false; if (location.hash.includes("disco=")) history.back(); }
+  if (FICHA_EN_HISTORIAL) { FICHA_EN_HISTORIAL = false; if (location.hash.includes("disco=")) { VOLVIENDO = true; history.back(); } }
   else if (location.hash) history.replaceState(null, "", location.pathname + location.search);
   // N9.94 (F4): si desde la ficha no cambió nada de lo que enseña la lista (ni Mi lista, ni a quién sigues, ni la dirección) no se repinta: «Atrás» deja la lista tal cual
   if (!(FIRMA_AL_ABRIR && FIRMA_AL_ABRIR === firmaLista() && $("#contenido .tarjeta, #contenido [data-id]"))) pintar();
@@ -298,7 +316,8 @@ async function abrirFicha(id) {
   }
   let d = POR_ID[id];
   FICHA_ABIERTA = id;
-  if (VENTANA && !dlg.open && !d?._detalle) abrirEsqueleto(dlg, id, d);          // (como la ventana de tarjetas: no bajo automatización, que espera la ficha completa de una vez; fluidez/revisión lo activan con window.__VENTANA)
+  dlg.setAttribute("aria-busy", "true");          // N9.526: hasta que está entera (cabecera y cuerpo); las pruebas esperan a que se quite, igual que un lector de pantalla
+  if (!dlg.open && !d?._detalle) abrirEsqueleto(dlg, id, d);
   if (!d) {          // N9.102-4.5: un enlace a un disco se abre con su fichero (2 KB), sin bajar los años enteros; solo si la publicación no lo tiene se baja lo de siempre
     const x = await datosDisco(id);
     if (x?.r) mezclarDiscos([x.r]); else await cargarCompleto();
@@ -307,7 +326,7 @@ async function abrirFicha(id) {
   }
   await (d._detalle || cargarDetalle(d));          // N3.2: la ficha sale con su detalle; el índice del año (0,5 MB) solo completa «Parecidos» y «Más del artista»
   if (FICHA_ABIERTA !== id || (dlg.dataset.esqueleto && !dlg.open)) return;          // se cerró (o se pasó a otro disco) mientras llegaba el detalle
-  const diferir = VENTANA && (!dlg.open || dlg.dataset.esqueleto === "1");          // N9.115: la cabecera sale primero y el cuerpo, un fotograma después (la ficha entera de una vez costaba ~2 s con CPU lenta)
+  const diferir = (!dlg.open || dlg.dataset.esqueleto === "1");          // N9.115: la cabecera sale primero y el cuerpo, un fotograma después (la ficha entera de una vez costaba ~2 s con CPU lenta)
   delete dlg.dataset.esqueleto;
   const subs = d.subgeneros.map(s => `<button class="chip" data-filtro-sub="${esc(s)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(s) }))}">${esc(nombreSub(s))}</button>`).join(" ");
   const descs = d.subgeneros.filter(s => tx(SUB[s], "descripcion")).map(s => `<p class="sub-desc"><b>${esc(nombreSub(s))}:</b> ${esc(tx(SUB[s], "descripcion"))}</p>`).join("");
@@ -366,7 +385,7 @@ async function abrirFicha(id) {
       ${htmlCritica(d)}
       ${d.listas?.length ? `<h3 id="fListas">${t("ficha.listas")}</h3><ul class="f-lista listas-anio">${d.listas.map((l, i) => `<li${i >= 5 && d.listas.length > 6 ? " data-plegada-lista hidden" : ""}>${esc(l)}</li>`).join("")}</ul>${d.listas.length > 6 ? `<button class="mas" id="verListas">${t("ficha.ver_todas_listas", { n: d.listas.length })}</button>` : ""}` : ""}
       ${d.canciones?.length ? htmlCanciones(d.canciones, d) : ""}
-      
+      ${htmlCreditos(d.creditos)}
       ${d.etiquetas?.length ? `<h3>${t("ficha.etiquetas")}</h3><p class="etiquetas">${d.etiquetas.map(e => { const sb = ALIAS_SUB[claveEtiqueta(e)];
         return sb ? `<button class="etiqueta-enlace" data-filtro-sub="${esc(sb)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(sb) }))}">${esc(e)}</button>` : `<span>${esc(e)}</span>`; }).join("")}</p>` : ""}
       <div id="fRelacionados">${htmlRelacionados(d)}</div>
@@ -376,7 +395,14 @@ async function abrirFicha(id) {
       ${d.enlaces?.musicbrainz ? `<p class="aviso"><a href="${esc(d.enlaces.musicbrainz)}" target="_blank" rel="noopener">${t("ficha.musicbrainz")}</a></p>` : ""}
       ${d.idioma ? "" : `<p class="aviso">${t("ficha.idioma_sin_verificar")}</p>`}
       <p class="aviso"><a class="avisar-error" href="${esc(urlAvisoError(d))}" target="_blank" rel="noopener">${t("ficha.avisar_error")}</a></p>`;
+  const yaPintada = diferir && dlg.open && dlg.dataset.id === d.id ? $(".f-portada", dlg) : null;       // N9.500: la portada del esqueleto se queda tal cual (antes se tiraba y se pintaba otra: parpadeo)
   dlg.innerHTML = htmlCab + `<div class="f-cuerpo">${diferir ? "" : htmlCuerpo}</div>`;
+  const vista = yaPintada?.querySelector("img");
+  if (vista) {          // (el esqueleto aún no sabía la dirección de la grande: se añade encima y entra con su fundido)
+    const nueva = $(".f-portada", dlg), grande = nueva.querySelector("img.grande");
+    if (grande && !yaPintada.querySelector("img.grande")) { vista.classList.add("base"); yaPintada.append(grande); }
+    nueva.replaceWith(yaPintada);
+  }
   if (!TITULO_FICHA) TITULO_FICHA = document.title; document.title = `${d.titulo} · ${d.artista} · ${t("marca")}`;
   dlg.dataset.id = d.id;              // qué disco muestra la ficha (lo usan las pruebas al saltar de una a otra)
   const enlazar = () => {          // idempotente: con el cuerpo diferido se ejecuta tras la cabecera y otra vez tras el cuerpo (lo que aún no existe se ignora)
@@ -462,6 +488,7 @@ async function abrirFicha(id) {
   else { history.pushState({ ficha: true }, "", conFicha); FICHA_EN_HISTORIAL = true; }
   if (diferir) { await unFotograma(); if (FICHA_ABIERTA !== id || !dlg.open) return;          // N9.115: el cuerpo (críticas, canciones, enlaces…) un fotograma después de la cabecera
     $(".f-cuerpo", dlg).innerHTML = htmlCuerpo; enlazar(); }
+  dlg.removeAttribute("aria-busy");
 }
 
 function ampliarPortada(dlg, d) {

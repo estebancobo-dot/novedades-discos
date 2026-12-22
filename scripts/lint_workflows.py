@@ -10,9 +10,15 @@ Uso (lo ejecuta .github/workflows/pruebas.yml):
 import argparse
 import collections
 import json
+import re
 import sys
 
 MARCA = "# SIN_LINEA_BASE"
+
+
+def sin_posicion(clave: str) -> str:
+    """shellcheck escribe «SC2012:info:7:78:» (línea y columna del script): se quitan, o añadir una línea encima cuenta como aviso nuevo (N9.516)."""
+    return re.sub(r"(SC\d+:\w+):\d+:\d+:", r"\1:", clave)
 
 
 def claves_actionlint(texto: str) -> list[str]:
@@ -24,7 +30,7 @@ def claves_actionlint(texto: str) -> list[str]:
     else:                                                          # una línea JSON por aviso
         avisos = [json.loads(l) for l in (x.strip() for x in texto.splitlines()) if l]
     for e in avisos:
-        out.append(f"actionlint|{e.get('filepath', '?')}|{' '.join(str(e.get('message', '?')).split())}")
+        out.append(sin_posicion(f"actionlint|{e.get('filepath', '?')}|{' '.join(str(e.get('message', '?')).split())}"))
     return out
 
 
@@ -49,7 +55,7 @@ def leer_base(texto: str) -> tuple[collections.Counter, bool]:
         if not linea.strip() or linea.startswith("#"):
             continue
         n, clave = linea.split("\t", 1)
-        base[clave] += int(n)
+        base[sin_posicion(clave)] += int(n)
     return base, sin
 
 

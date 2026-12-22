@@ -177,16 +177,18 @@ def test_mapear_ciclos_en_la_jerarquia_no_cuelgan():
 def test_pipeline_solo_reanudar_sin_nada_pendiente(tmp_path, monkeypatch):
     import datetime as dt
     import pytest
-    p_estado, p_fu = tmp_path / "estado.json", tmp_path / "fuentes.json"
+    p_estado, p_fu, pers = tmp_path / "estado.json", tmp_path / "fuentes.json", {}
     p_fu.write_text(json.dumps({"fecha": dt.date.today().isoformat()}))
-    monkeypatch.setattr(pipeline, "cargar_config", lambda: {"rutas": {"estado_pipeline": str(p_estado), "estado_fuentes": str(p_fu)}})
+    monkeypatch.setattr(pipeline, "cargar_config", lambda: {"rutas": {"estado_pipeline": str(p_estado), "estado_fuentes": str(p_fu)}, "persistencia": pers})
     monkeypatch.setattr(pipeline, "ruta", lambda r: r)
     monkeypatch.setattr(pipeline, "_correr", lambda *a, **k: (_ for _ in ()).throw(AssertionError("no debía ejecutar")))
     assert pipeline.main(["--solo-reanudar"]) == 0
     p_estado.write_text(json.dumps({"modo": "completa", "inicio": "2020-01-01T00:00:00+00:00", "fases": {}}))
     assert pipeline.main(["--solo-reanudar"]) == 0        # caducada: tampoco
-    # 5-dic: si la última recogida tiene más de 7 días (GitHub no lanzó la del sábado), la revisión diaria la hace
+    # N9.517: con datos de hace 8 días no se lanza nada solo, salvo que la semanal automática esté puesta (5-dic)
     p_fu.write_text(json.dumps({"fecha": (dt.date.today() - dt.timedelta(days=8)).isoformat()}))
+    assert pipeline.main(["--solo-reanudar"]) == 0
+    pers["semanal_automatica"] = True
     with pytest.raises(AssertionError, match="no debía ejecutar"):
         pipeline.main(["--solo-reanudar"])
 
@@ -331,6 +333,14 @@ def test_una_sola_nota_no_sube_por_reseñas_sin_nota():
     assert poco < mucho
 
 
+def test_una_sola_resena_no_gana_a_seis_de_nota_parecida():
+    """N9.501: casos reales de la carga del 22-dic («Diamonds» > «In Metal», «Domination» > «Play»); en listas de fin de año sí suma."""
+    from scraper.web import puntuacion
+    assert puntuacion([7.8], 0, 1, 5, True, 7.62) < puntuacion([7.4] * 6, 0, 6, 5, False, 7.62)
+    assert puntuacion([5.0], 0, 1, 5, False, 7.62) < puntuacion([5.9] * 10, 0, 10, 1, False, 7.62)
+    assert puntuacion([7.8], 2, 1, 5, True, 7.62) > puntuacion([7.8], 0, 1, 5, True, 7.62) + 3
+
+
 def test_la_previa_de_index_no_lleva_direcciones_abreviadas(tmp_path, monkeypatch):
     """N9.94 (F1): discos.json lleva las portadas abreviadas ("dz:<id>", "caa:<id>"); la previa y la precarga de index.html las escribían tal cual
     (src="dz:…", que ningún navegador entiende: discos grises con el icono de imagen rota y precarga inútil). Tienen que salir con la dirección completa."""
@@ -407,7 +417,7 @@ def test_corte_a_mitad_deja_el_sitio_anterior_intacto(tmp_path):
     """N9.81-D-D.3.4: si la generación falla antes de intercambiar, fichas/, anio/, artistas/ y d/ anteriores siguen igual."""
     from scraper import web
     base = str(tmp_path)
-    carpetas = ("fichas", "anio", "artistas", "d")
+    carpetas = ("fichas", "anio", "mes", "artistas", "d")
     for c in carpetas:
         os.makedirs(tmp_path / c)
         (tmp_path / c / "viejo.html").write_text("v")

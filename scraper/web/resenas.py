@@ -120,6 +120,18 @@ def nombre_publico(nombre: str | None, fuente: dict | None = None) -> str:
     return re.sub(r"\s*\([^)]*\)\s*$", "", n).strip() or (nombre or "")
 
 
+def _clave_disco(artista: str, titulo: str) -> tuple:
+    return tuple(re.sub(r"\W", "", normalizar(x or "")) for x in (artista, titulo))
+
+
+def listas_con_foto(por_lista: list[dict], indice: list[dict]) -> list[dict]:
+    """N9.557: cada disco de una lista de fin de año que está en la web lleva también su id y su portada ([artista, título, id, portada]); los demás se quedan como estaban."""
+    nuestros = {_clave_disco(x["artista"], x["titulo"]): x for x in indice if x.get("portada")}
+    for li in por_lista:
+        li["d"] = [[*d[:2], x["id"], x["portada"]] if (x := nuestros.get(_clave_disco(*d[:2]))) else d for d in li["d"]]
+    return por_lista
+
+
 def listas_por_medio(entradas: dict) -> list[dict]:
     """X28: de «disco → listas en las que sale» a «lista → discos»: [{"n": nombre, "d": [[artista, título], …]}], las más largas primero.
     N4.7: si la fuente da el puesto de todos sus discos, la lista sale en ese orden y lleva "o": 1 (los números son reales);
@@ -154,4 +166,9 @@ def puntuacion(notas: list[float], n_listas: int, n_resenas: int, n_fuentes: int
     # 11-dic: con una sola nota (o ninguna) las reseñas sin nota suman como mucho 2: «The Rub» (1 nota y 4 reseñas) pasaba por delante
     # de «O My Beloved» (11 notas de nota parecida) y rompía la prueba F5
     tope_resenas = 5 if len(notas) >= 2 else 2
+    # N9.501 (22-dic): una sola reseña no basta para ganar a seis de nota parecida: no suma por «destacado» (salvo que esté en listas) y, si es
+    # baja, la media general no la sube (un 5,0 suelto quedaba por encima de un 5,9 con diez reseñas)
+    if len(notas) == 1:
+        ponderada = min(ponderada, notas[0])
+        destacado = destacado and n_listas > 0
     return round(ponderada + 1.5 * n_listas + 0.3 * min(n_resenas, tope_resenas) + 0.2 * min(n_fuentes, 5) + (1 if destacado else 0), 2)

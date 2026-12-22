@@ -70,6 +70,19 @@ const PARTES = {
     const nw = await p2.locator('#contenido .tarjeta', { hasText: 'Deftones' }).count();       // «Private Music», de agosto de 2025: fuera de los 5 meses
     di('N9.483', nw > 0, `buscar «deftones» encuentra ${nw} discos suyos`); di('N9.102-4.9 (buscar)', kb(p2) <= MAX.buscarKB, `buscar pide ${kb(p2)} KB ${p2.datos.map(r => r.u.split('/').pop()).join(', ')}`);
     await p2.context().close();
+    // N9.494: al bajar por la portada nada se quita ni se pide dos veces
+    const p4 = await abrir(b), im4 = {}; p4.on('request', r => { if (r.resourceType() === 'image') im4[r.url()] = (im4[r.url()] || 0) + 1; }); await lista(p4); await p4.waitForTimeout(2500);
+    await p4.evaluate(() => { window.__q = 0; new MutationObserver(l => { for (const x of l) for (const n of x.removedNodes) if (n.nodeType === 1) __q += n.matches('.tarjeta, .t-img') ? 1 : n.querySelectorAll('.tarjeta').length; }).observe(document.querySelector('#contenido'), { childList: true, subtree: true }); });
+    for (let i = 0; i < 20; i++) { await p4.evaluate(() => scrollBy(0, innerHeight * 1.5)); await p4.waitForTimeout(200); }
+    const q4 = await p4.evaluate(() => __q), r4 = Object.values(im4).filter(n => n > 1).length; di('N9.494', !q4 && !r4, `al bajar por la portada se quitan ${q4} tarjetas y ${r4} portadas se piden dos veces`);
+    await p4.context().close();
+    // N9.488: géneros y un género en todas las fechas
+    const p3 = await abrir(b); await lista(p3); await p3.waitForTimeout(2500); p3.datos.length = 0;
+    await p3.evaluate(() => document.querySelector('[data-generos]').click()); await p3.waitForSelector('.genero'); await p3.waitForTimeout(1000);
+    const ng = await p3.evaluate(() => +document.querySelector('.genero[data-sub="indie-rock"]').dataset.n); await p3.evaluate(() => document.querySelector('.genero[data-sub="indie-rock"]').click()); await p3.waitForTimeout(2000);
+    const nl = await p3.evaluate(() => +(document.querySelector('[data-seccion="resultados"] h2 span:last-child')?.textContent.replace(/\D/g, '') || 0));
+    di('N9.488', ng > 0 && nl === ng && kb(p3) <= MAX.primerScrollKB, `Géneros e indie rock en todas las fechas (${nl} de ${ng}) piden ${kb(p3)} KB`);
+    await p3.context().close();
     await p.goBack(); await p.waitForTimeout(1500);
     const ahora = await p.evaluate(() => scrollY);
     di('N9.102-4.3', antes > 0 && Math.abs(ahora - antes) < 60, `al volver, la lista sigue donde estaba (${antes} → ${ahora})`);

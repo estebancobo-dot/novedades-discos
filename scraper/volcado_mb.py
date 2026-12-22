@@ -3,7 +3,7 @@
 El volcado (`data.metabrainz.org/pub/musicbrainz/data/json-dumps/<fecha>/release-group.tar.xz`, ~1 GB) es de descarga
 libre y trae una línea JSON por release-group. Aquí solo se lee (en streaming, sin guardar el descomprimido) y se indexa por
 (título, artista) normalizados; el emparejado definitivo seguiría usando `MusicBrainz._elegir`. No se usa todavía en `recoger`:
-la tarea precisa está en docs/arquitectura.md (N9.85). Se puede probar con un trozo: `curl -r 0-25000000 … -o parte.xz`."""
+explicado en docs/arquitectura.md, «Prueba de humo». Se puede probar con un trozo: `curl -r 0-25000000 … -o parte.xz`."""
 from __future__ import annotations
 
 import gzip

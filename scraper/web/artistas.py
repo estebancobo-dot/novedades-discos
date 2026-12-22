@@ -77,7 +77,8 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
             for x in (parecidos.get(m) or {}).get("p", []):
                 kk = clave_de.get(x["m"])
                 if kk and kk != k and all(y["k"] != kk for y in par):
-                    par.append({"k": kk, "n": grupos[kk]["nombre"]})
+                    dz = max((a["dz"] for a in grupos[kk]["artistas"].values() if a.get("dz")), key=lambda z: z.get("fans") or 0, default=None)
+                    par.append({"k": kk, "n": grupos[kk]["nombre"], **({"dz": dz["id"]} if dz else {})})          # N9.556: con su foto, como AOTY
         with open(os.path.join(carpeta, f"{k}.json"), "w", encoding="utf-8") as f:
             json.dump({"nombre": g["nombre"], "artistas": list(g["artistas"].values()), **({"parecidos": par[:6]} if par else {}),
                        **({"d": sorted(por_clave[k], key=lambda x: (x["fecha"], x["id"]), reverse=True)} if k in por_clave else {})},
@@ -110,8 +111,7 @@ def _paginas_artista_html(base: str, grupos: dict, por_clave: dict, maximo_lista
                 f'<meta property="og:description" content="{escape(desc, q)}">',
                 f'<meta name="description" content="{escape(desc, q)}">',
                 '<meta property="og:site_name" content="Cara A">']
-        if img and not img.startswith("http") and comun.URL_WEB:
-            img = comun.URL_WEB + img                      # copia propia (img/caa/…): og:image necesita la dirección completa
+        img = comun._absoluta(img)                         # copia propia (img/caa/…): og:image necesita la dirección completa
         if img and img.startswith("http"):
             meta += [f'<meta property="og:image" content="{escape(img, q)}">', '<meta name="twitter:card" content="summary">']
         if comun.URL_WEB:

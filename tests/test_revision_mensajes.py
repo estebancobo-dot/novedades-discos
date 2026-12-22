@@ -4,6 +4,8 @@ import os
 
 import yaml
 
+from scraper.tareas import cargar
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -11,7 +13,7 @@ def _cargar():
     filas = list(csv.DictReader(open(os.path.join(RAIZ, "data/revision_mensajes.csv"), encoding="utf-8")))
     reqs = {r["id"]: r for r in yaml.safe_load(open(os.path.join(RAIZ, "data/requisitos.yaml"), encoding="utf-8"))["requisitos"]}
     pet = yaml.safe_load(open(os.path.join(RAIZ, "data/peticiones.yaml"), encoding="utf-8"))["peticiones"]
-    tareas = {t["id"] for t in yaml.safe_load(open(os.path.join(RAIZ, "data/tareas.yaml"), encoding="utf-8"))["tareas"]}
+    tareas = {t["id"] for t in cargar()}
     return filas, reqs, pet, tareas
 
 

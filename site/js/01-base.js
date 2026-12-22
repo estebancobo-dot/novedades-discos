@@ -84,20 +84,20 @@ function focoEncabezado() {
   h.focus({ preventScroll: true });
 }
 // N9.94 (F7): el cambio de pantalla (sección, artista, «atrás») es un fundido de 140 ms en lugar de un corte; sin navegador compatible, con «menos movimiento» o
-// bajo automatización (donde el repintado asíncrono estorba a las pruebas; una prueba concreta lo activa con window.__VT) se hace al instante, como siempre.
+// se hace al instante.
 function conTransicion(fn) {
-  const ok = document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches && (!navigator.webdriver || window.__VT);
+  const ok = document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!ok) { fn(); return; }
   try { document.startViewTransition(fn); } catch (e) { fn(); }
 }
 function irArtista(nombre) {
   nuevoPaso();
   Object.assign(estado, sinFiltros(), { desde: "", hasta: "", milista: false, orden: "fecha", artista: nombre,
-    discoTipo: "todos", discoOrden: "nuevo", discoQ: "", discografiaEntera: "" });
+    discoTipo: "", discoOrden: "nuevo", discoQ: "", discografiaEntera: "" });
   FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
   conTransicion(() => { VISTAS.yPrevio = scrollY; VISTAS.volverY = null; actualizar(); window.scrollTo({ top: VISTAS.volverY ?? 0 }); });   // N9.102-4.3: actualizar() puede pintar después (datos por años): la pantalla que se guarda recuerda el scroll de antes de subir
 }
-// ------------------------------------------------------------ W9: secciones y páginas (docs/ux-navegacion.md)
+// ------------------------------------------------------------ W9: secciones y páginas (docs/web.md)
 // Novedades · Lo mejor · Próximos · Mi música, en una barra siempre a la vista (X1); cada cambio de sección o de
 // página deja un paso en el historial, para que «Atrás» vuelva a donde se estaba (X6).
 const seccionActual = () => estado.milista ? "mia" : estado.orden === "mejor" ? "mejor" : estado.orden === "calendario" ? "proximos" : "novedades";
@@ -228,10 +228,15 @@ function aplicarTextos() {
 
 // ------------------------------------------------------------ utilidades
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+// N9.534: los guiones y apóstrofos tipográficos valen lo mismo que los del teclado («Cro‐Mags» y «Cro-Mags» son el mismo grupo); igual que `norma` de scraper/web/buscar.py
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]/g, "-").replace(/[\u2019`]/g, "'").toLowerCase();
 // igual que scraper.util.normalizar (la clave con la que el servidor guarda los alias de cada subgénero)
 const claveEtiqueta = s => norm(s).replace(/[&+]/g, " and ").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(the|a|an) /, "").replace(/\s+/g, " ").trim();
 const enc = encodeURIComponent;
+// N9.118: «hoy» es el día del móvil, no el de los datos (sin carga durante días, un disco ya publicado seguía en Próximos). Con un desfase de más de 90 días manda la fecha de los datos: es un reloj mal puesto
+let FECHA_DATOS = "";
+const fechaMovil = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const hoyWeb = datos => { const real = fechaMovil(), dias = (comoFecha(real) - comoFecha(datos)) / 864e5; return dias > 0 && dias <= 90 ? real : datos; };
 const comoFecha = iso => new Date(iso.slice(0, 10) + "T12:00:00Z");
 function fechaLarga(iso, exacta = true) {
   return exacta ? FMT.larga.format(comoFecha(iso)) : t("fecha.aprox", { mes: FMT.mes.format(comoFecha(iso)) });
@@ -259,32 +264,37 @@ function color(texto) {
   return `linear-gradient(135deg, hsl(${h} 45% 38%), hsl(${(h + 40) % 360} 50% 26%))`;
 }
 // Anchos en pantalla de la portada de una tarjeta (rejilla de styles.css). Debe coincidir con scraper/web.py.
+// N9.555 (como las listas de éxitos de Rate Your Music): un disco por fila con la portada a todo el ancho. A ese tamaño, 500 px se ven borrosos en un móvil: Deezer da también 800
+const TAMANOS_GRANDE = "(min-width: 900px) 380px, (min-width: 560px) 46vw, 92vw";
 const TAMANOS = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw";
 // N9.95: la portada grande de la ficha (600 px) en webp cuando el servicio la sirve (Deezer: 47 KB frente a 86 KB en jpg, medido); si falla, vuelve a la jpg (portadaFallida)
 // 19-dic: en pantallas de alta densidad (móviles: 412 px × 2,6 = 1.070 px) 600 px se ve borroso; allí se pide la de 1.000 px (también webp)
 const urlGrande = u => { const lado = (window.devicePixelRatio || 1) >= 2 ? "1000" : "600";
   return (u || "").replace("/1000x1000-", `/${lado}x${lado}-`).replace(new RegExp(`(dzcdn\\.net/.*/${lado}x${lado}-[^/]*)\\.jpg$`), "$1.webp"); };
 function portadaHTML(d, grande = false, tamanos = TAMANOS) {
-  const vacia = `<div class="vacia" aria-hidden="true"></div>`;     // sin portada: marcador neutro, sin texto
   const url = grande ? (imagenPermitida(d.portada_grande) || d.portada) : d.portada;
+  // sin portada: marcador neutro, sin texto. N9.500: con portada, el color medio de la foto (`tono`, scraper/web/portadas.py) mientras llega, en vez de un hueco gris
+  const vacia = url && /^[0-9a-f]{6}$/.test(d.tono || "") ? `<div class="vacia tono" style="background:#${d.tono}" aria-hidden="true"></div>` : `<div class="vacia" aria-hidden="true"></div>`;
   const alt = d.portada_alt ? ` data-alt="${esc(d.portada_alt)}"` : "";
-  const juego = grande ? null : srcsetPortada(url);
+  let juego = grande ? null : srcsetPortada(url);
+  if (juego && tamanos === TAMANOS_GRANDE && url.includes("dzcdn.net")) juego += `, ${url.replace("/250x250-", "/800x800-").replace(/\.jpg$/, ".webp")} 800w`;
   const srcset = juego ? ` srcset="${esc(juego)}" sizes="${tamanos}"` : "";
   const prioritaria = grande || PRIORITARIAS > 0;
   if (!grande && PRIORITARIAS > 0) PRIORITARIAS--;
   const alta = grande || (prioritaria && ALTAS++ < 2);
   const carga = alta ? ' loading="eager" fetchpriority="high"' : prioritaria ? ' loading="eager"' : "";   // la de la ficha nunca es perezosa: es lo primero que se mira
-  if (grande && url && d.portada && url !== d.portada) {
+  if (grande && url) {
     // ficha (N9.94, F5): la portada «base» es EXACTAMENTE la que ya se ve en el listado (misma dirección, ya en la caché: sale pintada en el primer
     // fotograma); la grande (600 px) se pide detrás y entra con un fundido cuando está descodificada, no por franjas
-    const g = urlGrande(url);
     const lista = document.querySelector(`#contenido [data-id="${CSS.escape(d.id)}"] .portada img`);
-    const base = lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc ? lista.currentSrc : portadaMediana(d.portada);
-    return `${vacia}<img class="base" src="${esc(base)}" alt="" decoding="${base === lista?.currentSrc ? "sync" : "async"}"><img class="grande" src="${esc(g)}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
+    const vista = lista && lista.complete && lista.naturalWidth > 0 && lista.currentSrc;
+    const base = `<img class="base" src="${esc(vista || portadaMediana(d.portada || url))}" alt="" decoding="${vista ? "sync" : "async"}"`;
+    if (d.portada && url !== d.portada) return `${vacia}${base}><img class="grande" src="${esc(urlGrande(url))}"${alt} alt="" decoding="async" fetchpriority="high" onload="portadaLista(this)" onerror="portadaFallida(this)">`;
+    if (vista) return `${vacia}${base}${alt} onerror="portadaFallida(this)">`;          // N9.526: el esqueleto aún no sabe la grande: la misma foto del listado, no otra versión
   }
   if (!url) return vacia;
   // N9.94 (F6): las portadas que no están en la primera pantalla no llevan «src»: las pide el cargador (más abajo) solo si se quedan a la vista
-  if (!prioritaria) return `${vacia}<img data-src="${esc(url)}"${juego ? ` data-srcset="${esc(juego)}" sizes="${tamanos}"` : ""}${alt} alt="" decoding="async" onerror="portadaFallida(this)">`;
+  if (!prioritaria) return `${vacia}<img loading="lazy" src="${esc(url)}"${srcset}${alt} alt="" decoding="async" onerror="portadaFallida(this)">`;
   return `${vacia}<img src="${esc(url)}"${srcset}${alt} alt=""${carga} decoding="async" onerror="portadaFallida(this)">`;
 }
 // la versión mediana (≥ 350 px) del juego de imágenes de una portada: la que se usa cuando no hay otra ya descargada
@@ -299,15 +309,18 @@ window.portadaLista = portadaLista;
 // N9.102-4.2 (W2): solo se piden portadas de una lista cerrada de hosts (data/presupuesto_rendimiento.yaml → imagen_hosts; scraper/web.py la escribe en el índice como
 // `hosts_imagen`) o copias propias (img/…). Una portada de revista sin copia (americana-uk.com llegó a pesar 836 KB) no se pide: el disco sale con el marcador neutro.
 // El respaldo es solo para un índice antiguo sin la lista; tests/test_hosts_imagen.py comprueba que coincide con el yaml.
-const HOSTS_IMAGEN_RESPALDO = ["cdn-images.dzcdn.net", "coverartarchive.org", ".bcbits.com", ".mzstatic.com"];
+const HOSTS_IMAGEN_RESPALDO = ["cdn-images.dzcdn.net", "coverartarchive.org", ".bcbits.com", ".mzstatic.com", "estebancobo-dot.github.io"];
 function imagenPermitida(u) {
   if (!u || !/^https?:\/\//i.test(u)) return u || null;
   let h = ""; try { h = new URL(u).hostname.toLowerCase(); } catch (e) { return null; }
   return (DATOS?.hosts_imagen || HOSTS_IMAGEN_RESPALDO).some(x => x.startsWith(".") ? h.endsWith(x) : h === x) ? u : null;
 }
 // Portada abreviada en el índice ("caa:<id>", "dz:<id>"): debe coincidir con compactar_portada() de scraper/web.py.
+// N9.503: nuestras copias en AVIF (400 y 800 px), en el repositorio de su año: "pa:<año>/<id>". Debe coincidir con data/config.yaml → portadas_anio.base
+const PORTADAS_ANIO = "https://estebancobo-dot.github.io/portadas-", RX_ANIO = /\/portadas-\d+\/p\/..\/([0-9a-f-]{36})-\d+\.avif$/;
 function expandirPortada(u) {
   if (!u) return u;
+  if (u.startsWith("pa:")) return `${PORTADAS_ANIO}${u.slice(3, 7)}/p/${u.slice(8, 10)}/${u.slice(8)}-400.avif`;
   if (u.startsWith("caa:")) return `https://coverartarchive.org/release-group/${u.slice(4)}/front-250`;
   if (u.startsWith("dz:")) return `https://cdn-images.dzcdn.net/images/cover/${u.slice(3)}/250x250-000000-80-0-0.jpg`;
   return u;
@@ -321,6 +334,7 @@ let SIN_VARIANTES = false;
 function srcsetPortada(url) {
   if (!url) return null;
   if (RX_COPIA_PROPIA.test(url)) return SIN_VARIANTES ? null : `${url.replace(/\.webp$/, `-${COPIA_PEQUENA}.webp`)} ${COPIA_PEQUENA}w, ${url} ${COPIA_BASE}w`;
+  if (RX_ANIO.test(url)) return `${url} 400w, ${url.replace("-400.avif", "-800.avif")} 800w`;
   if (url.includes("coverartarchive.org") && url.endsWith("front-250")) return `${url} 250w, ${url.slice(0, -3)}500 500w`;
   if (url.includes("dzcdn.net") && url.includes("/250x250-")) return [250, 350, 500].map(n => `${url.replace("/250x250-", `/${n}x${n}-`).replace(/\.jpg$/, ".webp")} ${n}w`).join(", ");   // N9.94 (F6): webp, −46 % de bytes
   if (url.includes("mzstatic.com") && url.includes("/250x250bb")) return [250, 350, 500].map(n => `${url.replace("/250x250bb", `/${n}x${n}bb`)} ${n}w`).join(", ");
@@ -359,6 +373,8 @@ function portadaFallida(img) {
   const actual = img.currentSrc || img.src || "";
   const v = RX_VARIANTE_PROPIA.exec(actual);      // N9.119: la variante (200 o 1000) aún no existe: la copia de 400 px de siempre
   if (v && !img.dataset.base) { SIN_VARIANTES = SIN_VARIANTES || actual.includes(`-${COPIA_PEQUENA}.webp`); img.dataset.base = "1"; img.removeAttribute("srcset"); img.src = `img/p/${v[1]}.webp`; return; }
+  const a = RX_ANIO.exec(actual);                  // N9.503: nuestra copia no llega (o el navegador no abre AVIF): el original
+  if (a) { img.removeAttribute("srcset"); img.src = `https://coverartarchive.org/release-group/${a[1]}/front-500`; return; }
   if (/\/\d+x\d+-000000-80-0-0\.webp$/.test(actual) && !img.dataset.jpg) {       // N9.94: la webp no está: la jpg de siempre (la grande de la ficha, a su tamaño)
     img.dataset.jpg = "1"; img.removeAttribute("srcset");
     img.src = img.classList.contains("grande") ? actual.replace(/\.webp$/, ".jpg") : actual.replace(/\/\d+x\d+-000000-80-0-0\.webp$/, "/250x250-000000-80-0-0.jpg"); return;

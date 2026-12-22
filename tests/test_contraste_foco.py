@@ -22,8 +22,3 @@ def test_ninguna_pantalla_falla_contraste_tamano_ni_foco():
             assert m["letra_menor_13"] == 0, f"{nombre} {modo}: letra pequeña"
             assert not m.get("foco_sin_contorno"), f"{nombre} {modo}: sin contorno {m['foco_sin_contorno']}"
             assert not m.get("foco_tapado"), f"{nombre} {modo}: foco tapado {m['foco_tapado']}"
-
-
-def test_el_resumen_de_docs_cita_el_json():
-    web = (RAIZ / "docs" / "web.md").read_text(encoding="utf-8")
-    assert "data/contraste_foco.yaml" in web

@@ -78,7 +78,7 @@ def test_variante_grande_se_baja_de_la_fuente_y_no_se_amplia(tmp_path, monkeypat
         pedidas.append(req.full_url)
         return R(open(os.path.join(FIX, "portada_1000.jpg"), "rb").read() if "0000000000000000000000000000001" in req.full_url else pequena.getvalue())
     monkeypatch.setattr(portadas.urllib.request, "urlopen", abrir)
-    cfg = {"portadas": {"propias_variantes": [1000], "propias_variante_max_bytes": {"1000": 100000}, "intervalo": 0, "propias_intervalo": 0}}
+    cfg = {"portadas": {"propias_respetar_robots": False, "propias_variantes": [1000], "propias_variante_max_bytes": {"1000": 100000}, "intervalo": 0, "propias_intervalo": 0}}
     assert portadas.copiar_variantes(ds, cfg, HOY) == 1
     assert all("/1000x1000-" in u for u in pedidas) and len(pedidas) == 2
     grandes = [f for f in os.listdir(carpeta) if f.endswith("-1000.webp")]
@@ -97,7 +97,7 @@ def test_variante_grande_para_en_429(tmp_path, monkeypatch):
         n.append(1)
         raise urllib.error.HTTPError(req.full_url, 429, "x", {}, None)
     monkeypatch.setattr(portadas.urllib.request, "urlopen", abrir)
-    cfg = {"portadas": {"propias_variantes": [1000], "intervalo": 0, "propias_intervalo": 0}}
+    cfg = {"portadas": {"propias_respetar_robots": False, "propias_variantes": [1000], "intervalo": 0, "propias_intervalo": 0}}
     assert portadas.copiar_variantes(ds, cfg, HOY) == 0 and len(n) == 1
 
 

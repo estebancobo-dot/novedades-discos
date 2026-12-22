@@ -461,6 +461,7 @@ persistencia:
   git_max_mb: 95                 # N9.487: un fichero más grande no se sube (GitHub rechaza la subida entera a partir de 100)
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 7    # una ejecución a medias más antigua no se reanuda; cada reanudación renueva el plazo (N9.302)
+  semanal_automatica: false      # N9.517: true = si la última recogida tiene más de `validacion.datos_max_dias` − 1 días, la revisión diaria lanza la semanal
   fases_no_criticas: [informe, portadas, referencias, auditoria]   # D.1.1/D.6.2/N9.308: si fallan se apunta el aviso y la ejecución sigue (una portada rota no para web ni validar)
   codigo_parcial: 75             # código de salida del pipeline cuando se para por tiempo (EX_TEMPFAIL): no es éxito ni fallo
   punto_control:
@@ -486,7 +487,7 @@ validacion:
   alias_revision_discos: 10             # discos por alias dudoso en data/revision_alias.csv
   alias_revisados_min: 5
   alias_acierto_min_pct: 70             # aviso semanal si un alias acierta menos
-  alias_dudosos:                        # los 9 de docs/arquitectura.md N9.103-4 §3.4
+  alias_dudosos:                        # los 9 revisados en data/revision_alias.csv
     - {alias: "R&B", subgenero: soul-blues}
     - {alias: industrial, subgenero: ebm}
     - {alias: vaporwave, subgenero: synthwave}
@@ -499,6 +500,7 @@ validacion:
   # N9.84/A12: un fichero de git pesa como mucho `limite_mib` (aviso de GitHub a 50 MiB, bloqueo a 100 MiB)
   tamano_ficheros: {limite_mib: 100, aviso_pct: 85, fallo_pct: 95}   # N9.309: el límite duro de GitHub es 100 MB (el aviso de 50 MiB es solo de empuje); alarma a 85 MiB
   # N9.308: el sitio publicado (site/) no pasa de 1 GB en GitHub Pages; aviso al 85 %, fallo al 95 %
+  portadas_de_casa_pct_min: 98      # N9.527: parte de las portadas que sale de copias propias; por debajo, aviso
   tamano_sitio: {limite_mib: 1024, aviso_pct: 70, fallo_pct: 90}
   # Con la taxonomía de 9 familias (5-dic), una fuente de una familia también reseña estas otras (R13, coherencia con las fuentes)
   # N0.12: Get Ready to Rock y Louder (rock) reseñan también blues y folk; KLOF y Americana UK (americana) reseñan indie y rock experimental. Revisado a mano sobre una muestra: la clasificación es correcta.
@@ -603,6 +605,8 @@ web:
   ranking_max: {anio: 100, mes: 50, semana: 20}
   # N9.102-4.9: buscador por trozos (scraper/web/buscar.py): letras de la clave y discos como mucho en un fichero (los más grandes no se escriben)
   buscar: {letras: 3, trozo_max: 1000}
+  # N9.488: Mi música pide solo los ficheros de los artistas guardados (unos 3 KB cada uno); con más artistas que estos se bajan los años enteros
+  mi_musica_artistas: 60
   # N9.62: filtro «Reseñado por»: solo los medios que reseñaron al menos este número de discos
   filtro_medios: {minimo_discos: 200}
   # Ficha: reseñas que se ven antes de «Ver las N reseñas» (U5)
@@ -628,6 +632,7 @@ portadas:                  # copia de las portadas lentas de Cover Art Archive a
   diaria_minimo: 5         # N9.481: el proceso diario (portadas.yml) solo corre si al menos estas portadas de inicio vienen de webs ajenas
   max_por_ejecucion: 600
   intervalo: 3             # segundos entre peticiones (a 1,2 s Cover Art Archive respondió 429 tras 124)
+  no_copiar: [dzcdn.net]   # N9.503: las condiciones de Deezer prohíben guardar copia: sus fotos solo se enlazan
   reintento_dias: 60       # las que no tiene (404) no se vuelven a pedir hasta pasado este tiempo
   max_kb_caa: 100          # D.2.3: ninguna portada CAA copiada pesa más (se recomprime)
   retina: true             # D.2.3: baja la de 500 px y guarda también esa (id@2x.jpg) para pantallas retina; la normal es de 250 px
@@ -655,6 +660,18 @@ portadas:                  # copia de las portadas lentas de Cover Art Archive a
   propias_hosts_cdn: [dzcdn.net, bcbits.com, mzstatic.com]   # CDN de imágenes: solo `propias_intervalo` por hilo (siguen en paralelo)
   # N9.308: tamaño medio estimado (bytes) de cada tipo de copia, para `python -m scraper.portadas --seco` (medido el 21-dic en informe 05-salidas §2)
   estimacion_bytes: {caa: 70000, ext: 45000, propia: 16000, variante_200: 6100, variante_1000: 60000}
+
+# N9.503: portadas de cada año en su propio repositorio (scraper/portadas_anio.py; lo lanza la Action de «portadas-AAAA»). GitHub Pages admite 1 GB por sitio
+portadas_anio:
+  base: https://estebancobo-dot.github.io/portadas-   # + año del repositorio; la misma dirección en site/js/01-base.js (PORTADAS_ANIO)
+  repositorios: ["2025", "2026"]
+  lados: [400, 800]        # tarjeta y vista grande (Pixel 9a: 184 y 380 px × 2,6)
+  calidad: 50              # AVIF: 14,7 y 46,5 KB de media en 39 portadas (22-dic)
+  intervalo: 3             # segundos entre peticiones: a 1,2 s Cover Art Archive respondió 429 tras 124
+  a_la_vez: 4              # descargas sin contestar como mucho: el sitio tarda 6-7 s desde GitHub; el ritmo lo sigue marcando `intervalo`
+  max_seg: 18000           # 5 h por ejecución (GitHub corta a las 6); la siguiente sigue donde quedó
+  fallos_seguidos_max: 15  # red caída: parar y seguir en la próxima
+  reintento_dias: 60
 
 # N0.20/N0.23: universo de discos del mundo (volcado de MusicBrainz, workflow universo.yml)
 universo:

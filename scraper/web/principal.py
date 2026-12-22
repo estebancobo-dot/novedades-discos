@@ -15,6 +15,7 @@ from ..portadas import ventana_desde
 from . import comun
 from .artistas import _paginas_artista
 from .buscar import ficheros_buscar
+from .generos import ficheros_genero
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo, trozo_ficha
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
 from .fama import compartir_fama_artista, cortes_fama, fama, interes, senales_fama
@@ -24,9 +25,9 @@ from .fichas import _fichas_por_disco, _paginas_disco
 from .niveles import ids_con, normalizar
 from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
-from .portadas import _portadas, compactar, compactar_portada, hosts_imagen, portada_permitida
+from .portadas import _portadas, compactar, compactar_portada, es_nuestra, hosts_imagen, portada_permitida, tono
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, regenerar_previa
-from .resenas import cita, es_destacado, etiquetas_visibles, listas_por_medio, medios_filtro, nombre_publico, nota_10, nota_agregada_disco, puestos_del_anio, puntuacion, resumen
+from .resenas import cita, es_destacado, etiquetas_visibles, listas_con_foto, listas_por_medio, medios_filtro, nombre_publico, nota_10, nota_agregada_disco, puestos_del_anio, puntuacion, resumen
 
 
 def _hay_variantes(indice) -> bool:
@@ -37,6 +38,31 @@ def _hay_variantes(indice) -> bool:
         return False
     hay = sum(os.path.exists(comun.ruta("site/" + ruta_variante(u, LADO_PEQUENO))) for u in propias)
     return hay >= 0.95 * len(propias)
+
+def caras_genero(indice: list[dict]) -> dict:
+    """N9.556: una portada por subgénero para la pantalla de Géneros (como Rate Your Music): la del disco con más puntos que no represente ya a otro."""
+    caras, usadas = {}, set()
+    for x in sorted((x for x in indice if x.get("portada")), key=lambda x: (-(x.get("puntos") or 0), x["id"])):
+        for s in x.get("subgeneros") or []:
+            if s not in caras and x["portada"] not in usadas:
+                caras[s] = x["portada"]
+                usadas.add(x["portada"])
+    return caras
+
+
+def ficheros_por_fecha(base: str, indice: list[dict]) -> tuple[dict, dict]:
+    """data/anio/AAAA.json y data/mes/AAAA-MM.json. N9.115: por meses (unos 60 KB comprimidos), un año por fechas se ve con el último mes, sin bajar los 700 KB del año."""
+    por_anio, por_mes = {}, {}
+    for x in indice:
+        por_anio.setdefault(x["fecha"][:4], []).append(x)
+        por_mes.setdefault(x["fecha"][:7], []).append(x)
+    for rel, trozos in (("data/anio", por_anio), ("data/mes", por_mes)):
+        carpeta = _carpeta_nueva(base, rel)
+        for clave, xs in trozos.items():
+            with open(os.path.join(carpeta, f"{clave}.json"), "w", encoding="utf-8") as f:
+                json.dump(con_esquema({"discos": xs}), f, ensure_ascii=False, separators=(",", ":"))
+    return por_anio, por_mes
+
 
 def ficheros_top(base: str, indice: list[dict], familias, anios: list[str], maximo: int) -> int:
     """N9.482: «Lo mejor» de un año enseña `maximo` discos; `data/top/<año>-<familia>.json` lleva solo esos, ya ordenados (mismo orden que pintarRanking), para
@@ -122,7 +148,7 @@ def main():
         peq, gra = _portadas(d.get("portada"), d.get("deezer"))
         peq, gra = portada_permitida(peq, hosts_img), portada_permitida(gra, hosts_img)       # N9.102-4.2: host cerrado (o copia propia); si no, sin portada
         alt = [u for u in (portada_permitida(x, hosts_img) for x in (d.get("portada"), (d.get("deezer") or {}).get("portada"))) if u and u != peq]
-        if peq and peq.startswith("img/p/"):
+        if es_nuestra(peq) and not peq.startswith(("img/caa", "img/ext")):
             alt = []                              # N9.103-6.5: la copia propia existe (se comprobó al generar): no hace falta respaldo en el índice
         if not peq and alt:                       # la principal no es de un host permitido: la alternativa (p. ej. Deezer) pasa a principal
             peq, gra, alt = alt[0], gra or alt[0], alt[1:]
@@ -214,6 +240,7 @@ def main():
         with open(os.path.join(dir_fichas, f"{mes}.json"), "w", encoding="utf-8") as f:
             json.dump(dets, f, ensure_ascii=False, separators=(",", ":"))
     buscador = ficheros_buscar(base, indice, cfg_web.get("buscar"))
+    cuentas = ficheros_genero(base, indice)
     ficheros_top(base, indice, familias, [a for a, i in mejores.items() if i["tipo"] == "discos"], int((cfg_web.get("ranking_max") or {}).get("anio") or 100))
     # "Lo mejor" de años solo con listas de fin de año: en su propio archivo, que la web pide al abrirlo (U6)
     dir_mejores = os.path.join(base, "data/mejores")
@@ -226,7 +253,7 @@ def main():
     dir_listas = os.path.join(base, "data/listas")
     os.makedirs(dir_listas, exist_ok=True)
     for anio, entradas in listas.items():
-        por_lista = listas_por_medio(entradas)
+        por_lista = listas_con_foto(listas_por_medio(entradas), indice)
         if por_lista:
             with open(os.path.join(dir_listas, f"{anio}.json"), "w", encoding="utf-8") as f:
                 json.dump(por_lista, f, ensure_ascii=False, separators=(",", ":"))
@@ -240,6 +267,7 @@ def main():
                    "under_radar": cfg_web.get("under_radar") or {"resenas": 2, "fama_max": 31, "max": 8},
                    **({"medios": medios} if medios else {}),
                    "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20}, "puesto_en_detalle": True, "top_por_anio": True, "buscar": buscador,
+                   "cuentas": cuentas, "caras": caras_genero(indice), "mi_musica_artistas": int(cfg_web.get("mi_musica_artistas", 60)),
                    "resenas_visibles": int(cfg_web.get("resenas_visibles", 6)),
                    "variantes_propias": _hay_variantes(indice),     # N9.466b: la web pide las miniaturas de 200 px solo si ya existen
                    **({"hosts_imagen": hosts_img} if hosts_img else {}),          # N9.102-4.2: la web también cierra los hosts de portada
@@ -252,14 +280,7 @@ def main():
     with open(os.path.join(base, "data/discos.json"), encoding="utf-8") as f:
         completo = json.load(f)
     # P1: el resto, un archivo por año (data/anio/AAAA.json); la web pide solo los años que necesita lo que se ve
-    por_anio, meses = {}, {}
-    for x in completo["discos"]:
-        por_anio.setdefault(x["fecha"][:4], []).append(x)
-        meses[x["fecha"][:7]] = meses.get(x["fecha"][:7], 0) + 1
-    dir_anios = _carpeta_nueva(base, "data/anio")
-    for anio, xs in por_anio.items():
-        with open(os.path.join(dir_anios, f"{anio}.json"), "w", encoding="utf-8") as f:
-            json.dump(con_esquema({"discos": xs}), f, ensure_ascii=False, separators=(",", ":"))
+    por_anio, por_mes = ficheros_por_fecha(base, completo["discos"])
     # N9.102-4.9: la primera pantalla baja solo lo de las últimas semanas y lo próximo (`inicio.json`, ≤ 150 KB comprimidos); el resto de la
     # ventana de inicio va en `inicio_resto.json`, que la web pide ya con la portada pintada (o antes, si lo que se abre lo necesita)
     hoy_i = dt.date.fromisoformat(actualizado)
@@ -274,8 +295,11 @@ def main():
     radar = sorted((x for x in completo["discos"] if desde_inicio <= x["fecha"] <= actualizado and x.get("n_resenas", 0) >= ur.get("resenas", 2)
                     and (x.get("fama") or 0) < ur.get("fama_max", 31)), key=lambda x: -x.get("puntos", 0))[:int(ur.get("max", 8))]
     inicio = {**completo, "desde_inicio": desde_inicio, "aviso_datos_dias": int(cfg_web.get("aviso_datos_dias", 0)), "desde_primera": desde_primera, "total": len(completo["discos"]),
-              "anios": {a: len(xs) for a, xs in sorted(por_anio.items())}, "meses": dict(sorted(meses.items())),
+              "anios": {a: len(xs) for a, xs in sorted(por_anio.items())}, "meses": {m: len(xs) for m, xs in sorted(por_mes.items())}, "por_meses": True,
               "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera], "radar_discos": [x for x in radar if x["fecha"] < desde_primera]}
+    # N9.500: color medio de cada portada, solo en lo que enseña la primera pantalla (unos 8 KB comprimidos): el hueco no se ve gris mientras llega la foto
+    for clave in ("discos", "radar_discos"):
+        inicio[clave] = [{**x, "tono": c} if (c := tono(x.get("portada"))) else x for x in inicio[clave]]
     with open(os.path.join(base, "data/inicio.json"), "w", encoding="utf-8") as f:
         json.dump(con_esquema(inicio), f, ensure_ascii=False, separators=(",", ":"))
     # N9.95 (B2): lo mismo sin discos (7 KB comprimidos): con él y el fichero del artista se abre `?artista=` sin bajar `inicio.json` (400 KB)

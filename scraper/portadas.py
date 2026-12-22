@@ -164,14 +164,21 @@ def copiar_ext(discos, cfg, hoy) -> int:
     ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"
     bajadas = 0
     parados: set[str] = set()                                 # sitios que han bloqueado: no se les pide más en esta ejecución
+    robots = Robots(ua, bool(pc.get("propias_respetar_robots", True)))      # N9.502: las revistas también (solo lo miraban las copias propias)
     for u in cola:
         host = urllib.parse.urlparse(u).netloc
         if host in parados:
             continue
         n = nombre_ext(u)
+        if not robots.permitido(u):
+            continue
         try:
             r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": ua}), timeout=30)
-            datos = reducir(r.read(8_000_000))
+            datos = r.read(8_000_000)
+            try:
+                datos = reducir(datos)
+            except Exception as e:                            # N9.502: el error de Pillow es un OSError: se tomaba por fallo de red y se repetía en cada ejecución
+                raise Corrupta(str(e)) from e
             guardar_atomico(ruta(f"{CARPETA_EXT}/{n}.jpg"), datos)
             bajadas += 1
             if bajadas % 50 == 0:
@@ -285,7 +292,7 @@ def _relevancia(d: dict) -> int:
 
 
 def pendientes_propias(discos: list[dict], existentes: set[str], sin: dict, hoy: dt.date, reintento_dias: int, desde: str, limite: int | None = None,
-                       fuera: bool = False) -> list[tuple[str, str]]:
+                       fuera: bool = False, no_copiar=()) -> list[tuple[str, str]]:
     """(dirección de la fuente, nombre) de las portadas que aún no tienen copia propia; primero las de la ventana de inicio, de las más cercanas a hoy.
     N9.120: con `fuera`, si queda hueco en el tope, siguen los discos anteriores a la ventana que más se enseñan en Lo mejor, Mi música, parecidos y artista (con reseñas o en listas)."""
     cola, vistos = [], set()
@@ -295,7 +302,7 @@ def pendientes_propias(discos: list[dict], existentes: set[str], sin: dict, hoy:
         if not f:
             return False
         n = nombre_propia(f)
-        if n in existentes or n in vistos:
+        if n in existentes or n in vistos or host_en(urllib.parse.urlparse(f).netloc, no_copiar):
             return False
         ultimo = sin.get(n)
         if ultimo and (hoy - dt.date.fromisoformat(ultimo)).days < reintento_dias:
@@ -395,7 +402,7 @@ def copiar_propias(discos, cfg, hoy, reloj=time.monotonic) -> int:
     sin = json.load(open(p_sin, encoding="utf-8")) if os.path.exists(p_sin) else {}
     desde = ventana_desde(hoy, int(web.get("inicio_meses", 5)))
     cola = pendientes_propias(discos, existentes, sin, hoy, int(pc.get("reintento_dias", 60)), desde, int(pc.get("propias_max_por_ejecucion", 500)),
-                             fuera=bool(pc.get("propias_fuera_ventana", False)))
+                             fuera=bool(pc.get("propias_fuera_ventana", False)), no_copiar=pc.get("no_copiar") or [])
     print(f"Portadas propias (webp ≤ {int(pc.get('propia_max_bytes', 12000))} bytes): {len(existentes)} hechas, {len(cola)} por hacer en esta ejecución")
     ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"
     tope_seg = float(pc.get("propias_max_seg", 1500))
@@ -521,6 +528,7 @@ def copiar_variantes(discos, cfg, hoy, reloj=time.monotonic) -> int:
         cola = [(f, n) for f, n in cola if n in bases                        # solo las que ya tienen copia base
                 and not host_en(urllib.parse.urlparse(f).netloc, sin_hosts)]   # N9.308: nada de grandes de Deezer (la ficha ya se las pide)
         parados: set[str] = set()
+        robots = Robots(ua, bool(pc.get("propias_respetar_robots", True)))      # N9.502
         for lado in grandes:
             for f, n in cola:
                 if not tope_ok():
@@ -534,12 +542,18 @@ def copiar_variantes(discos, cfg, hoy, reloj=time.monotonic) -> int:
                 host = urllib.parse.urlparse(f).netloc
                 if host in parados:
                     continue
+                if not robots.permitido(url_de_descarga_grande(f, lado)):
+                    continue
                 try:
                     r = urllib.request.urlopen(urllib.request.Request(url_de_descarga_grande(f, lado), headers={"User-Agent": ua}), timeout=30)
                     datos = r.read(10_000_000)
                     from io import BytesIO
                     from PIL import Image
-                    if max(Image.open(BytesIO(datos)).size) < lado * 0.6:
+                    try:
+                        mayor = max(Image.open(BytesIO(datos)).size)
+                    except Exception as e:                   # N9.502: imagen ilegible, no fallo de red
+                        raise Corrupta(str(e)) from e
+                    if mayor < lado * 0.6:
                         sin[clave] = hoy.isoformat()                         # la fuente no da ese tamaño: no se amplía
                     else:
                         guardar_atomico(os.path.join(carpeta, f"{clave}.webp"), a_webp(datos, lado, topes.get(lado, 100_000)))
@@ -632,6 +646,12 @@ def main() -> int:
     pc = cfg.get("portadas") or {}
     hoy = dt.date.today()
     discos = json.load(open(ruta(cfg["rutas"]["discos"]), encoding="utf-8"))
+    from .portadas_anio import RX_CAA as RX_ANIO, bajar_listas, navegador      # N9.503: las que ya están en el repositorio de su año no se copian aquí
+    if (cfg.get("portadas_anio") or {}).get("repositorios"):
+        print(f"Portadas en los repositorios de cada año: {bajar_listas(cfg, navegador(cfg))}")
+    listas = json.load(open(ruta("data/portadas_anio.json"), encoding="utf-8")) if os.path.exists(ruta("data/portadas_anio.json")) else {}
+    en_anio = {rg for x in listas.values() for rg in x}
+    discos = [d for d in discos if not ((m := RX_ANIO.search(d.get("portada") or "")) and m[1] in en_anio)]
     os.makedirs(ruta(CARPETA), exist_ok=True)
     tope_kb = int(pc.get("max_kb_caa", 0) or 0)
     if tope_kb:

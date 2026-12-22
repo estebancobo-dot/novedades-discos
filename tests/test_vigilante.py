@@ -154,3 +154,14 @@ def test_el_workflow_consulta_el_uso_de_cache_sin_fallar():
     assert "|| true" in w.split("actions/cache/usage")[1].split("\n")[0]
     cfg = yaml.safe_load(open(os.path.join(RAIZ, "data/config.yaml"), encoding="utf-8"))["vigilante"]
     assert cfg["cache_actions_max_gb"] == 10 and cfg["cache_actions_aviso_pct"] == 70
+
+
+def test_la_cache_se_mide_por_familia_y_no_se_borra_nada():
+    """N9.466: antes de limpiar hay que ver qué ocupa los 10 GB."""
+    r = vigilante.caches_por_familia([{"key": "cache-datos-50958663327", "size_in_bytes": 800, "last_accessed_at": "2026-12-22"},
+                                      {"key": "cache-datos-50904414854", "size_in_bytes": 700, "last_accessed_at": "2026-12-21"},
+                                      {"key": "volcado-mb-f2-20261219-001001", "size_in_bytes": 900, "last_accessed_at": "2026-12-22"}])
+    assert [(g["familia"], g["n"], g["bytes"]) for g in r] == [("cache-datos", 2, 1500), ("volcado-mb-f2", 1, 900)]
+    assert r[0]["ultimo_uso"] == "2026-12-22"
+    txt = open(os.path.join(RAIZ, ".github/workflows/vigilante.yml"), encoding="utf-8").read()
+    assert "caches_por_familia" in txt and "-X DELETE" not in txt and "gh cache delete" not in txt
