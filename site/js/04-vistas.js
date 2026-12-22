@@ -31,7 +31,7 @@ function rejillaFama(ds) {
 
 function conectarMas() {
   const mas = $("#mas");
-  if (mas) mas.onclick = () => { estado.tandas++; if (mas.hasAttribute("data-resto") && RESTO_PENDIENTE) cargarResto().then(() => pintar()); else pintar(); };      // portada: las semanas anteriores esperan al resto (N9.102-4.9)
+  if (mas) mas.onclick = () => { if (mas.hasAttribute("data-resto") && RESTO_PENDIENTE) cargarResto().then(pintarMas); else pintarMas(); };      // portada: las semanas anteriores esperan al resto (N9.102-4.9)
   // carga continua: al acercarse el botón "Ver más", se pinta la tanda siguiente (el botón sigue para teclado)
   observadorMas?.disconnect();
   if (mas && "IntersectionObserver" in window) {
@@ -62,7 +62,7 @@ function pintarTabla(lista, main) {
       <td class="c-disco"><button class="abre-ficha enlace-filtro" data-id="${esc(d.id)}" title="${esc(d.titulo)}">${esc(d.titulo)}</button></td>
       <td class="c-sello" title="${esc(d.sello || "")}">${esc(d.sello || "")}</td><td class="c-genero">${esc(d.subgeneros.length ? nombreSub(d.subgeneros[0]) : "")}</td>
       <td class="c-nota">${cajaNota(d)}</td><td class="t-num c-resenas">${d.n_resenas || ""}</td><td class="c-pais">${esc(d.pais ? nombrePais(d.pais) : "")}</td></tr>`).join("");
-  main.innerHTML = `<section class="semana" data-seccion="tabla"><h2><span>${t("vista.tabla")}</span><span>${t("discos.n", { n: orden.length })}</span></h2>
+  main.innerHTML = `<section class="semana" data-seccion="tabla"><h2><span>${t("vista.tabla")}</span><span>${t("discos.n", { n: totalPerezoso() ?? orden.length })}</span></h2>
     <div class="tabla-caja"><table class="tabla-discos"><thead><tr>${cab}</tr></thead><tbody>${filas}</tbody></table></div>
     ${orden.length > vis.length ? `<button class="mas" id="mas">${t("comun.ver_mas")}</button>` : ""}</section>`;
   main.querySelector("thead").onclick = e => {
@@ -71,7 +71,7 @@ function pintarTabla(lista, main) {
     estado.tabla = { campo: c, dir: c === campo ? (dir === "asc" ? "desc" : "asc") : (["fecha", "nota", "resenas"].includes(c) ? "desc" : "asc") };
     estado.tandas = 1; pintar();
   };
-  const mas = $("#mas"); if (mas) mas.onclick = () => { estado.tandas++; pintar(); };
+  const mas = $("#mas"); if (mas) mas.onclick = pintarMas;
   pintarMeses();
 }
 
@@ -165,10 +165,11 @@ function filaRanking(d, i) {
 // Lo mejor del año, de un mes o de la semana (F1, F3): por puntos (nota ponderada, listas, reseñas, fuentes).
 function pintarRanking(lista, main) {
   const max = DATOS.ranking_max || { anio: 100, mes: 50, semana: 20 };
-  const meses = [...new Set(lista.filter(d => d.fecha <= HOY).map(d => d.fecha.slice(0, 7)))].sort();
+  const cuentan = lista.filter(d => d.fecha <= HOY && (d.n_resenas || d.listas?.length));        // un lunes, o el día 1, lo nuevo aún no tiene reseñas: se abre el último mes o semana que sí
+  const meses = [...new Set(cuentan.map(d => d.fecha.slice(0, 7)))].sort();
   if (estado.periodo === "mes" && !meses.includes(estado.mesRanking))
     estado.mesRanking = meses.includes(HOY.slice(0, 7)) ? HOY.slice(0, 7) : meses[meses.length - 1] || "";
-  const semana = lunes([...lista].filter(d => d.fecha <= HOY).map(d => d.fecha).sort().pop() || HOY);
+  const semana = lunes(cuentan.map(d => d.fecha).sort().pop() || HOY);
   let ds = lista, titulo = t("mejores.titulo", { anio: String(estado.anio) });
   if (estado.periodo === "mes") {
     ds = lista.filter(d => d.fecha.startsWith(estado.mesRanking));

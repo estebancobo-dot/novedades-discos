@@ -289,6 +289,7 @@ function abrirEsqueleto(dlg, id, d) {
   else { history.pushState({ ficha: true }, "", location.pathname + location.search + "#disco=" + enc(id)); FICHA_EN_HISTORIAL = true; }
 }
 const unFotograma = () => new Promise(r => { const t = setTimeout(r, 120); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); r(); }, 0)); });
+const CON_ESQUELETO = !navigator.webdriver || !!window.__ESQUELETO;        // (N9.494: única diferencia que queda entre las pruebas y un móvil de verdad)
 async function abrirFicha(id) {
   const dlg = $("#ficha");
   if (!dlg.open) {
@@ -298,7 +299,7 @@ async function abrirFicha(id) {
   }
   let d = POR_ID[id];
   FICHA_ABIERTA = id;
-  if (VENTANA && !dlg.open && !d?._detalle) abrirEsqueleto(dlg, id, d);          // (como la ventana de tarjetas: no bajo automatización, que espera la ficha completa de una vez; fluidez/revisión lo activan con window.__VENTANA)
+  if (CON_ESQUELETO && !dlg.open && !d?._detalle) abrirEsqueleto(dlg, id, d);          // (no bajo automatización, que espera la ficha completa de una vez; se activa con window.__ESQUELETO)
   if (!d) {          // N9.102-4.5: un enlace a un disco se abre con su fichero (2 KB), sin bajar los años enteros; solo si la publicación no lo tiene se baja lo de siempre
     const x = await datosDisco(id);
     if (x?.r) mezclarDiscos([x.r]); else await cargarCompleto();
@@ -307,7 +308,7 @@ async function abrirFicha(id) {
   }
   await (d._detalle || cargarDetalle(d));          // N3.2: la ficha sale con su detalle; el índice del año (0,5 MB) solo completa «Parecidos» y «Más del artista»
   if (FICHA_ABIERTA !== id || (dlg.dataset.esqueleto && !dlg.open)) return;          // se cerró (o se pasó a otro disco) mientras llegaba el detalle
-  const diferir = VENTANA && (!dlg.open || dlg.dataset.esqueleto === "1");          // N9.115: la cabecera sale primero y el cuerpo, un fotograma después (la ficha entera de una vez costaba ~2 s con CPU lenta)
+  const diferir = CON_ESQUELETO && (!dlg.open || dlg.dataset.esqueleto === "1");          // N9.115: la cabecera sale primero y el cuerpo, un fotograma después (la ficha entera de una vez costaba ~2 s con CPU lenta)
   delete dlg.dataset.esqueleto;
   const subs = d.subgeneros.map(s => `<button class="chip" data-filtro-sub="${esc(s)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(s) }))}">${esc(nombreSub(s))}</button>`).join(" ");
   const descs = d.subgeneros.filter(s => tx(SUB[s], "descripcion")).map(s => `<p class="sub-desc"><b>${esc(nombreSub(s))}:</b> ${esc(tx(SUB[s], "descripcion"))}</p>`).join("");

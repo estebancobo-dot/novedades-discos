@@ -5576,3 +5576,10 @@ fichas y artistas ya van ligeros y pasarlos solo quita ficheros.
 - Hace falta una cuenta gratuita de Cloudflare del usuario y su clave como secreto del repositorio. No se activa ningún plan de pago (Workers Paid: 5 $ al mes, hay que contratarlo). Al pasar el límite gratuito D1 da error y Workers también (error 1027): lo dice su documentación. Que no pida tarjeta al crear la cuenta lo dicen guías de terceros, no una página oficial: regla, no poner tarjeta; si la pide, parar.
 
 Límites consultados el 21-dic-2026: developers.cloudflare.com/d1/platform/limits, /d1/platform/pricing, /workers/platform/limits, /d1/sql-api/sql-statements; supabase.com/pricing y supabase.com/kb/faqs/platform/free-project-pausing.
+
+### N9.488 y N9.492 · Qué aguanta sin servidor y qué no (21-dic-2026)
+
+- **El usuario no quiere crear una cuenta** sin garantía de coste y de resultado: el prototipo de `servidor/` queda parado (N9.485).
+- **Hecho sin servidor (N9.488):** recuento por género y año dentro de `inicio.json`, `data/genero/<clave>-<año>.json` y Mi música con los ficheros de sus artistas. Un género de un año pesa lo mismo con 2 años que con 20.
+- **Medido con 180.000 discos simulados** en una SQLite publicada como fichero y leída a trozos: las listas con el orden preparado piden 200–470 KB, pero en 50–120 lecturas; la búsqueda (1,8 MB) y combinar filtros (1 MB) no salen bien.
+- **Conclusión:** género, año, orden y sellos caben sin servidor. Una búsqueda como la de Spotify y cualquier combinación de filtros sobre 20 años piden un servidor con base de datos. Se decide antes de cargar años viejos (N9.492).

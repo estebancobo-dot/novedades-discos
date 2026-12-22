@@ -603,6 +603,8 @@ web:
   ranking_max: {anio: 100, mes: 50, semana: 20}
   # N9.102-4.9: buscador por trozos (scraper/web/buscar.py): letras de la clave y discos como mucho en un fichero (los más grandes no se escriben)
   buscar: {letras: 3, trozo_max: 1000}
+  # N9.488: Mi música pide solo los ficheros de los artistas guardados (unos 3 KB cada uno); con más artistas que estos se bajan los años enteros
+  mi_musica_artistas: 60
   # N9.62: filtro «Reseñado por»: solo los medios que reseñaron al menos este número de discos
   filtro_medios: {minimo_discos: 200}
   # Ficha: reseñas que se ven antes de «Ver las N reseñas» (U5)

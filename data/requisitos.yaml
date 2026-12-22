@@ -34,7 +34,7 @@ fases:
   W25: [X250, X251, X252, X253]      # página del artista frente a AllMusic/RYM/AOTY con datos existentes y estados claros (N9.99, docs/web.md «Detalle de artista» §5)
   W26: [X270, X271, X272]      # auditoría N9.102-4 (W1 presupuesto y buscador, W2 hosts de imagen cerrados, W3 vistas que no se destruyen; docs/web.md «N9.102-4»)
   W24: [X150, X151, X152, X153]      # listado y ficha frente a AllMusic, AOTY y RYM (N9.101–N9.103, docs/web.md «Listado y ficha, matriz frente a las referencias»)
-  W27: [X280, X281, X282, X283, X284, X285, X286, X287, X288, X289, X290, X291, X292, X293]      # accesibilidad rápida (N9.471, D1, D4, D5, D7, D11, D13, D15 de docs/estado-del-arte/ux/accesibilidad.md)
+  W27: [X280, X281, X282, X283, X284, X285, X286, X287, X288, X289, X290, X291, X292, X293, X294, X295, X296, X297, X298]      # accesibilidad rápida (N9.471, D1, D4, D5, D7, D11, D13, D15 de docs/estado-del-arte/ux/accesibilidad.md)
   W18: [X120, X121, X122]      # cabecera en una fila, teclado y filtro «Reseñado por» (N9.12, N9.22, N9.62, docs/web.md)
 # N9.103-7.4: severidad de cada requisito (la regla ejecutable es la función de scraper/validar.py que nombra en `comprobaciones`).
 #   bloquea → si no cumple, cierra la puerta que fusiona a main (python -m scraper.validar --puerta)
@@ -2166,3 +2166,33 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X293
+- id: X294
+  texto: La pantalla de géneros cuenta todos los discos sin bajarlos
+  origen: data/tareas.yaml (N9.488)
+  capa: web
+  comprobaciones:
+  - web:X294
+- id: X295
+  texto: Un género en todas las fechas, o en un año y ordenado por nota, enseña todos sus discos y pide solo los suyos
+  origen: data/tareas.yaml (N9.488)
+  capa: web
+  comprobaciones:
+  - web:X295
+- id: X296
+  texto: Mi música pide solo lo de los artistas guardados
+  origen: data/tareas.yaml (N9.488)
+  capa: web
+  comprobaciones:
+  - web:X296
+- id: X297
+  texto: Al bajar por la portada o por una lista solo se añaden discos; lo que ya se ve no se quita, no cambia de sitio y sus portadas no se vuelven a pedir
+  origen: data/tareas.yaml (N9.494)
+  capa: web
+  comprobaciones:
+  - web:X297
+- id: X298
+  texto: La página de un artista se abre al tocarlo, sin esperar a que lleguen sus datos
+  origen: data/tareas.yaml (N9.494)
+  capa: web
+  comprobaciones:
+  - web:X298

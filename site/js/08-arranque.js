@@ -63,6 +63,7 @@ function eventos() {
     detras().forEach(n => n.inert = true);
     $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel();
     if (estado.orden === "mejor" && !anioCargado(String(estado.anio))) cargarAnios([String(estado.anio)]).then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.482: el ranking solo trae sus 100
+    if (estado.orden !== "mejor" && necesitaCompleto()) Promise.all([cargarInicio(), cargarNecesario()]).then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.488: la lista puede estar a medias (se baja según se avanza)
     if (INICIO_PENDIENTE || RESTO_PENDIENTE) cargarInicio().then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.95: las cuentas del panel necesitan el inicio
     $("#cerrarFiltros").focus({ preventScroll: true });
   };
