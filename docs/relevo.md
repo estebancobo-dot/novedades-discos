@@ -3,9 +3,10 @@
 **Qué sigue:** `docs/tareas.md` → «Ahora» (bloques 1 a 6 de `data/tareas.yaml`). Es el único orden que vale; `data/plan_cierre.yaml` es del 5-dic.
 
 **Dónde estamos**
-- **Carga completa en marcha** (GitHub, `ref=main`): fase `recoger`, 1 de 14. Corta a los 320 min y se relanza sola con el código de `main`. No lanzar otra.
-- **N9.487** (ficheros por debajo de 100 MB): probado; tiene que estar en `main` antes de ese relanzado. Después, mirar en `datos` que `novedades.db` baja de 45 MB.
-- **N9.484** (13 fallos de la web): publicado y comprobado en la web. **N9.488** (Géneros, un género en todas las fechas y Mi música sin bajar 1,5 MB): hecho en la rama, falta Pruebas y la web publicada.
+- **Carga completa** (GitHub): hechas todas las fases hasta `clasificar_2`; el 22-dic a las 02:58 UTC se reanudó sola en `artistas`. No lanzar otra.
+- **N9.487** (ficheros grandes): en `main`; `novedades.db` bajará de 85,6 MB a unos 34 la próxima vez que corra `recoger`. Mirarlo entonces.
+- **N9.484** (13 fallos de la web): publicado y comprobado en la web.
+- **N9.494 y N9.488** (parpadeo al bajar; Géneros ligero): en la rama, Pruebas 50935474123 en verde, **sin publicar**. La puerta (50936625395) cerró por R51 (ReGen, N9.496), que ya está en verde en `datos`. Se ha pedido permiso al usuario para repetirla: **no repetirla ni publicar por otro camino sin su respuesta**. Después, `node tests/e2e/publicada.cjs`.
 - **Sin servidor por ahora:** el usuario no quiere crear una cuenta sin garantía de coste. No volver a pedirla (N9.485 en pausa; medidas en `docs/arquitectura.md`, N9.492).
 
 **Qué se revisó de las tareas (21-dic)**
