@@ -26152,6 +26152,421 @@
      "paginas": 6
     }
    }
+  },
+  {
+   "inicio": "2026-12-22T19:51:11+00:00",
+   "fin": "2026-12-22T19:52:56+00:00",
+   "modo": "incremental",
+   "terminada": true,
+   "ejecucion": {
+    "id": "51153545829-1",
+    "rama": "main",
+    "sha": "2687b3764f",
+    "fecha": "2026-12-22T19:51:11+00:00",
+    "modo": "incremental"
+   },
+   "segundos": 56,
+   "llamadas_nuevas": 0,
+   "llamadas_red": 4,
+   "llamadas_cache": 0,
+   "servicios": {
+    "estebancobo-dot.github.io": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 8090,
+     "bytes": 850126,
+     "hallados": 4
+    }
+   },
+   "fases": {
+    "portadas": {
+     "segundos": 13,
+     "llamadas_nuevas": 0,
+     "estado": "hecha",
+     "servicios": {
+      "estebancobo-dot.github.io": {
+       "red": 4,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 8090,
+       "bytes": 850126,
+       "hallados": 4
+      }
+     }
+    },
+    "web": {
+     "segundos": 43,
+     "llamadas_nuevas": 0,
+     "estado": "hecha"
+    }
+   },
+   "por_fuente": {
+    "scm_radar": {
+     "web": "savingcountrymusic.com",
+     "items": 722,
+     "paginas": 3
+    },
+    "scm_resenas": {
+     "web": "savingcountrymusic.com",
+     "items": 46,
+     "paginas": 5
+    },
+    "scm_noticias": {
+     "web": "savingcountrymusic.com",
+     "items": 38,
+     "paginas": 13
+    },
+    "whiskeyriff": {
+     "web": "whiskeyriff.com",
+     "items": 137,
+     "paginas": 45
+    },
+    "popmatters": {
+     "web": "popmatters.com",
+     "items": 0,
+     "paginas": 0
+    },
+    "americanauk": {
+     "web": "americana-uk.com",
+     "items": 1005,
+     "paginas": 12
+    },
+    "twangville": {
+     "web": "twangville.com",
+     "items": 108,
+     "paginas": 4
+    },
+    "cst": {
+     "web": "countrystandardtime.com",
+     "items": 17,
+     "paginas": 1
+    },
+    "nodepression": {
+     "web": "nodepression.org",
+     "items": 341,
+     "paginas": 55
+    },
+    "klof": {
+     "web": "klofmag.com",
+     "items": 414,
+     "paginas": 6
+    },
+    "glide": {
+     "web": "glidemagazine.com",
+     "items": 742,
+     "paginas": 18
+    },
+    "americanahighways": {
+     "web": "americanahighways.org",
+     "items": 1057,
+     "paginas": 15
+    },
+    "heavyharmonies": {
+     "web": "heavyharmonies.com",
+     "items": 300,
+     "paginas": 1
+    },
+    "melodicrock": {
+     "web": "melodicrock.com",
+     "items": 6,
+     "paginas": 1
+    },
+    "fireworks": {
+     "web": "fireworks-magazine.com",
+     "items": 9,
+     "paginas": 1
+    },
+    "angelicwarlord": {
+     "web": "angelicwarlord.com",
+     "items": 184,
+     "paginas": 1
+    },
+    "getreadytorock": {
+     "web": "getreadytorock.me.uk",
+     "items": 145,
+     "paginas": 47
+    },
+    "loudwire": {
+     "web": "loudwire.com",
+     "items": 2097,
+     "paginas": 3
+    },
+    "metalplanet": {
+     "web": "metalplanetmusic.com",
+     "items": 250,
+     "paginas": 21
+    },
+    "louder": {
+     "web": "loudersound.com",
+     "items": 90,
+     "paginas": 10
+    },
+    "pauseandplay": {
+     "web": "pauseandplay.com",
+     "items": 1676,
+     "paginas": 106
+    },
+    "wikipedia": {
+     "web": "en.wikipedia.org",
+     "items": 3605,
+     "paginas": 9
+    },
+    "pitchfork_proximos": {
+     "web": "pitchfork.com",
+     "items": 39,
+     "paginas": 1
+    },
+    "lineofbestfit": {
+     "web": "thelineofbestfit.com",
+     "items": 80,
+     "paginas": 1
+    },
+    "anydecentmusic": {
+     "web": "anydecentmusic.com",
+     "items": 48,
+     "paginas": 3
+    },
+    "bandcampdaily": {
+     "web": "daily.bandcamp.com",
+     "items": 179,
+     "paginas": 1
+    },
+    "stereogum_aotw": {
+     "web": "stereogum.com",
+     "items": 40,
+     "paginas": 1
+    },
+    "bluesblast": {
+     "web": "bluesblastmagazine.com",
+     "items": 511,
+     "paginas": 69
+    },
+    "bluesrockreview": {
+     "web": "bluesrockreview.com",
+     "items": 206,
+     "paginas": 114
+    },
+    "dyingscene": {
+     "web": "dyingscene.com",
+     "items": 29,
+     "paginas": 61
+    },
+    "punktastic": {
+     "web": "punktastic.com",
+     "items": 198,
+     "paginas": 41
+    },
+    "tlobf": {
+     "web": "thelineofbestfit.com",
+     "items": 775,
+     "paginas": 20
+    },
+    "quietus": {
+     "web": "thequietus.com",
+     "items": 727,
+     "paginas": 80
+    },
+    "sideline": {
+     "web": "side-line.com",
+     "items": 935,
+     "paginas": 75
+    },
+    "regen": {
+     "web": "regenmag.com",
+     "items": 0,
+     "paginas": 0
+    },
+    "angrymetalguy": {
+     "web": "angrymetalguy.com",
+     "items": 1186,
+     "paginas": 140
+    },
+    "distortedsound": {
+     "web": "distortedsoundmag.com",
+     "items": 743,
+     "paginas": 103
+    },
+    "louderthanwar": {
+     "web": "louderthanwar.com",
+     "items": 647,
+     "paginas": 287
+    },
+    "psychedelicbaby": {
+     "web": "psychedelicbabymag.com",
+     "items": 100,
+     "paginas": 150
+    },
+    "radar_musicbrainz": {
+     "web": "musicbrainz.org",
+     "items": 19658,
+     "paginas": 0
+    },
+    "radar_listenbrainz": {
+     "web": "listenbrainz.org",
+     "items": 22208,
+     "paginas": 10
+    },
+    "radar_deezer": {
+     "web": "deezer.com",
+     "items": 3374,
+     "paginas": 4000
+    },
+    "newwest": {
+     "web": "newwestrecords.com",
+     "items": 75,
+     "paginas": 5
+    },
+    "ohboy": {
+     "web": "ohboy.com",
+     "items": 10,
+     "paginas": 1
+    },
+    "frontiers": {
+     "web": "frontiers-us.shop",
+     "items": 4,
+     "paginas": 1
+    },
+    "roar": {
+     "web": "reigningphoenixmusic.com",
+     "items": 64,
+     "paginas": 1
+    },
+    "silverlining": {
+     "web": "silverliningmusic.co.uk",
+     "items": 7,
+     "paginas": 1
+    },
+    "escape": {
+     "web": "escape-music.com",
+     "items": 2,
+     "paginas": 1
+    },
+    "hh_mejores": {
+     "web": "heavyharmonies.com",
+     "items": 866,
+     "paginas": 8
+    },
+    "scm_esenciales": {
+     "web": "savingcountrymusic.com",
+     "items": 170,
+     "paginas": 7
+    },
+    "scm_nominados": {
+     "web": "savingcountrymusic.com",
+     "items": 36,
+     "paginas": 2
+    },
+    "holler_mejores": {
+     "web": "holler.country",
+     "items": 25,
+     "paginas": 2
+    },
+    "countryuniverse_mejores": {
+     "web": "countryuniverse.net",
+     "items": 10,
+     "paginas": 1
+    },
+    "rushonrock_mejores": {
+     "web": "rushonrock.com",
+     "items": 10,
+     "paginas": 1
+    },
+    "louder_mejores": {
+     "web": "loudersound.com",
+     "items": 34,
+     "paginas": 2
+    },
+    "grtr_mejores": {
+     "web": "getreadytorock.me.uk",
+     "items": 5,
+     "paginas": 1
+    },
+    "bpm_mejores": {
+     "web": "beatsperminute.com",
+     "items": 0,
+     "paginas": 2
+    },
+    "yearendlists": {
+     "web": "yearendlists.com",
+     "items": 14468,
+     "paginas": 20
+    },
+    "shfl": {
+     "web": "theshfl.com",
+     "items": 40,
+     "paginas": 2
+    },
+    "rmr_blues": {
+     "web": "rootsmusicreport.com",
+     "items": 50,
+     "paginas": 1
+    },
+    "rmr_country": {
+     "web": "rootsmusicreport.com",
+     "items": 50,
+     "paginas": 1
+    },
+    "rmr_folk": {
+     "web": "rootsmusicreport.com",
+     "items": 50,
+     "paginas": 1
+    },
+    "rmr_bluegrass": {
+     "web": "rootsmusicreport.com",
+     "items": 50,
+     "paginas": 1
+    },
+    "rmr_bluesrock": {
+     "web": "rootsmusicreport.com",
+     "items": 50,
+     "paginas": 1
+    },
+    "rushonrock_blues": {
+     "web": "rushonrock.com",
+     "items": 10,
+     "paginas": 1
+    },
+    "synthpopfanatic_mejores": {
+     "web": "synthpopfanatic.com",
+     "items": 25,
+     "paginas": 2
+    },
+    "postpunk_mejores": {
+     "web": "post-punk.com",
+     "items": 35,
+     "paginas": 2
+    },
+    "bandcamp": {
+     "web": "bandcamp.com",
+     "items": 0,
+     "paginas": 1
+    },
+    "ucr_lanzamientos": {
+     "web": "ultimateclassicrock.com",
+     "items": 576,
+     "paginas": 1
+    },
+    "burningminds_aor": {
+     "web": "burningmindsgroup.com",
+     "items": 3,
+     "paginas": 1
+    },
+    "beatsperminute": {
+     "web": "beatsperminute.com",
+     "items": 0,
+     "paginas": 1
+    },
+    "folking": {
+     "web": "folking.com",
+     "items": 384,
+     "paginas": 6
+    }
+   }
   }
  ]
 }
