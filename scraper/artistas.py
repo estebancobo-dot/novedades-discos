@@ -166,11 +166,17 @@ def desplazamiento(clave: str, dias: int) -> int:
     return int(hashlib.md5(clave.encode()).hexdigest(), 16) % max(1, dias)
 
 
+def margen(clave: str, reparto: int) -> int:
+    """Días de más (0..reparto-1) que se le dan a cada clave antes de caducar. No es el mismo número que usa `fecha_repartida`: restar uno y
+    sumar el otro se anulaba, y las fichas repartidas en 180 días caducaban todas en dos fechas (22-dic: 32,7 % en una semana)."""
+    return desplazamiento("vence:" + clave, reparto) if reparto else 0
+
+
 def caducado(fecha: str | None, dias: int, clave: str, hoy: dt.date, reparto: int = 0) -> bool:
     """¿Hay que volver a pedir? Sin fecha, sí; si no, pasados `dias` + un desplazamiento estable de 0..reparto-1 días."""
     if not fecha:
         return True
-    return (hoy - dt.date.fromisoformat(fecha)).days > dias + (desplazamiento(clave, reparto) if reparto else 0)
+    return (hoy - dt.date.fromisoformat(fecha)).days > dias + margen(clave, reparto)
 
 
 def principal(d: dict) -> str | None:
@@ -242,7 +248,7 @@ def caducidades_por_semana(fechas: dict[str, str | None], dias: int, reparto: in
         if not f:
             sin += 1
             continue
-        cad = dt.date.fromisoformat(f) + dt.timedelta(days=dias + (desplazamiento(clave, reparto) if reparto else 0))
+        cad = dt.date.fromisoformat(f) + dt.timedelta(days=dias + margen(clave, reparto))
         if cad < hoy:
             vencidas += 1
         else:
@@ -446,9 +452,9 @@ def parecidos_artistas(config: dict, discos: list[dict], nav: Navegador, plazo: 
     if not cfg.get("activo", True):
         return datos
     hoy = dt.date.today()
-    limite = (hoy - dt.timedelta(days=int(cfg.get("refrescar_dias", 90)))).isoformat()
+    vence, reparto = int(cfg.get("refrescar_dias", 90)), int(cfg.get("reparto_caducidad_dias", 60))
     mbids = sorted({m for d in discos for m in (d.get("mbid_artistas") or [])[:1]})
-    pendientes = sorted((m for m in mbids if m not in datos or datos[m].get("f", "") < limite), key=lambda m: datos.get(m, {}).get("f", ""))
+    pendientes = sorted((m for m in mbids if m not in datos or caducado(datos[m].get("f"), vence, m, hoy, reparto)), key=lambda m: datos.get(m, {}).get("f", ""))
     url = cfg.get("url", "https://labs.api.listenbrainz.org/similar-artists/json")
     hechos = 0
     cada = int(cfg.get("guardar_cada", 200))

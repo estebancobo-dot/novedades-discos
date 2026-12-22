@@ -108,7 +108,7 @@ Nota en caja con palabra y barra (Metacritic); datos etiqueta → valor (AllMusi
 con sello, país y cita; calendario y RSS.
 
 ### Decisiones: lo descartado y por qué (no volver a proponer)
-- **Técnica**: Astro, Qwik, Svelte, módulos por pantalla, filtrar en un Worker, precarga especulativa de páginas (Safari no la tiene), miniatura borrosa en la lista, base de datos en el navegador.
+- **Técnica**: Astro, Qwik, módulos por pantalla, filtrar en un Worker, precarga especulativa de páginas (Safari no la tiene), miniatura borrosa en la lista, base de datos en el navegador.
 - **Librerías para unir la página ya escrita con los datos** (N9.504, 22-dic; 3 repeticiones, móvil con procesador 4 veces más lento, misma pantalla final en las tres). Se queda lo propio:
 
   | | Fotos que siguen puestas | Igual, pero con un disco nuevo delante | Tiempo | Peso |
@@ -117,7 +117,25 @@ con sello, país y cita; calendario y RSS.
   | idiomorph 0.8.0 | 2 de 2 | 0 de 1 | 9,2 ms | 10,6 KB |
   | morphdom 2.7.8 | 0 de 2 | 0 de 1 | 6,7 ms | no medido |
 
-  Preact, lit-html o Svelte no se han medido: obligan a reescribir todas las pantallas. Solo se vuelve a mirar si aparece un parpadeo que no se pueda quitar.
+- **Rehacer la web con Svelte o Preact** (N9.566, 22-dic; la misma lista de discos hecha de las tres maneras dentro de la web real; móvil de 412 px con procesador 4 veces más lento, mediana de 9; el tiempo incluye
+  colocar la página). Se queda lo propio: Preact empata y Svelte sale algo más lento; ninguna de las tres deja fotos a la vista en blanco al ver más o filtrar. Rehacer 3.280 líneas no daría nada que se note.
+
+  | | Abrir 120 discos | Ver 30 más | Filtrar por rock | Quitar el filtro | Ordenar por nota | Peso añadido |
+  |---|---|---|---|---|---|---|
+  | Lo propio | 100 ms | 56 ms | 125 ms | 113 ms | 147 ms | 0 |
+  | Preact 11.3.0 | 161 ms | 43 ms | 122 ms | 125 ms | 176 ms | 7 KB |
+  | Svelte 5.63.0 | 180 ms | 74 ms | 190 ms | 228 ms | 381 ms | 18 KB |
+
+  Repetido dos veces: los tiempos bailan hasta un 40 %, así que diferencias menores no cuentan. Lo que sí ahorraría un framework son unas 60 líneas propias que conservan las fotos (`02-portadas.js`).
+- **Pagefind o MiniSearch en lugar del buscador propio** (N9.507, 22-dic; mismos discos, artistas y sellos). Se queda lo propio. «Azar»: 300 nombres sacados al azar, 139 con una errata puesta por un programa.
+
+  | | Lo esperado entre los 3 primeros, lista fija | Azar | De ellos, con errata | Se baja una vez | Por búsqueda |
+  |---|---|---|---|---|---|
+  | Lo propio | 37 de 37 | 288 de 300 | 135 de 139 | 319 KB | 15 KB |
+  | MiniSearch 7.2.0 | 29 de 30 (sin canciones) | 270 de 300 | no separado | 1.753 KB; con canciones, 7.986 KB | 0 |
+  | Pagefind 1.6.0 | 18 de 30 (sin canciones) | 167 de 300 | 11 de 139 | 400 KB | 1 KB, y 39.199 ficheros más que publicar (157 MB) |
+
+  Los fallos del propio son sobre todo sellos muy pequeños y títulos de una palabra que comparten varios discos («forever», «rage»).
 - **Servidor**: avisos push, cuentas, comentarios, reseñas o notas de usuarios, boletín.
 - **Derechos**: reseña completa y logotipos de medios (se usan iniciales).
 - **Diseño**: pestañas o acordeones en la ficha, guardar desde la tarjeta, texto o sello en la rejilla, etiqueta EP/LP, rejilla de solo portadas, iconos de escucha en la tarjeta, filas a rayas, panel lateral

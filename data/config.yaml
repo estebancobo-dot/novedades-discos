@@ -429,7 +429,7 @@ artistas:
   # N9.40: biografía corta (Wikidata `wbgetentities` 50 ids → Wikipedia `extracts` 20 títulos; API oficial, sin HTML).
   # El texto de Wikipedia es CC BY-SA: la web enseña «Wikipedia» con el enlace (bio_url).
   biografia: {activo: true, maximo: 2000, caracteres: 600, sparql: {activo: true, lote: 300},   # N9.314: `lote` SIN VERIFICAR contra el servicio real (se estima 300-500; el límite es 60 s por consulta); bájalo si hay 500/504
-              refrescar_dias: 180, reintento_dias: 30, reparto_caducidad_dias: 30,
+              refrescar_dias: 180, reintento_dias: 30, reparto_caducidad_dias: 60,
               lote_wikidata: 50, lote_wikipedia: 20,
               api_wikidata: "https://www.wikidata.org/w/api.php", api_wikipedia: "https://en.wikipedia.org/w/api.php"}
   # N9.103-5.9: umbrales de la decisión sobre TheAudioDB (scraper/theaudiodb_artistas.py); ganancia = % de los sin país que ganarían país
@@ -443,7 +443,7 @@ artistas:
   # N9.314: plan B local (sin red) para los artistas a los que ListenBrainz no devuelve parecidos: comparten géneros de la taxonomía o grupo
   # (miembros / miembro_de) en la caché de artistas; `minimo_generos` = géneros en común exigidos si no hay miembros compartidos.
   parecidos_local: {activo: true, maximo: 12, minimo_generos: 1}
-  parecidos: {activo: true, maximo: 9000, pausa: 0.6, refrescar_dias: 90, guardar: 12, guardar_cada: 200,
+  parecidos: {activo: true, maximo: 9000, pausa: 0.6, refrescar_dias: 90, reparto_caducidad_dias: 60, guardar: 12, guardar_cada: 200,
               url: "https://labs.api.listenbrainz.org/similar-artists/json",
               algoritmo: "session_based_days_9000_session_300_contribution_5_threshold_15_limit_50_skip_30"}
   fama: {activo: true, lote: 100, pausa: 1.5, url_listenbrainz: "https://api.listenbrainz.org/1/popularity/artist",

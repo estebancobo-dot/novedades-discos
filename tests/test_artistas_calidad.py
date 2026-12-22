@@ -22,6 +22,10 @@ def test_reparto_8000_fichas_sin_fecha_ninguna_semana_sobre_15():   # 5.5
     igual = {f"m{i}": "2026-12-06" for i in range(8000)}
     assert A.max_pct_semana(igual, 60, 14, HOY) > 15
     assert A.max_pct_semana(igual, 60, 60, HOY) <= 15
+    # 22-dic: repartir la fecha de partida y también la caducidad no puede anularse (caían en dos fechas)
+    assert A.max_pct_semana(fechas, 180, 90, HOY) <= 15
+    treinta = {m: A.fecha_repartida(m, 30, HOY) for m in fechas}      # popularidad: mismo número de días en los dos repartos
+    assert len(A.caducidades_por_semana(treinta, 30, 30, HOY)[0]) >= 8
 
 
 def test_todos_los_artistas_y_colaboraciones():              # 5.6
