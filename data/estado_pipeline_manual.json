@@ -1,7 +1,7 @@
 {
  "modo": "incremental",
  "inicio": "2026-12-22T00:17:40+00:00",
- "terminada": false,
+ "terminada": true,
  "fases": {
   "recoger": {
    "estado": "hecha",
@@ -64,9 +64,22 @@
    "fin": "2026-12-22T00:17:40+00:00"
   },
   "portadas": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-22T00:17:40+00:00",
-   "estimado_seg": 92
+   "estimado_seg": 92,
+   "fin": "2026-12-22T01:39:30+00:00",
+   "segundos": 4908,
+   "desviacion_pct": 5234.8,
+   "cache_nuevos": 0
+  },
+  "web": {
+   "estado": "hecha",
+   "inicio": "2026-12-22T01:39:57+00:00",
+   "estimado_seg": 27,
+   "fin": "2026-12-22T01:40:23+00:00",
+   "segundos": 24,
+   "desviacion_pct": -11.1,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
@@ -76,5 +89,6 @@
   "fecha": "2026-12-22T00:17:40+00:00",
   "modo": "incremental"
  },
- "manual": true
+ "manual": true,
+ "fin": "2026-12-22T01:40:53+00:00"
 }
