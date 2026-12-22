@@ -2057,11 +2057,13 @@ for (const ancho of [360, 412, 768, 1280]) {
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
   await p.waitForTimeout(800);
   // N9.497: el selector solo sale si quedan 3 discos o más fuera de la discografía completa (que tiene el suyo): se busca un artista así, no el que más discos tenga hoy
-  const nombres = await p.evaluate(() => { const m = {}; DATOS.discos.forEach(d => { m[d.artista] = (m[d.artista] || 0) + 1; }); return Object.entries(m).filter(x => x[1] >= 3).sort((a, b) => b[1] - a[1]).slice(0, 25).map(x => x[0]); });
+  const nombres = await p.evaluate(() => { const m = {}; DATOS.discos.forEach(d => { m[d.artista] = (m[d.artista] || 0) + 1; }); return Object.entries(m).filter(x => x[1] >= 3).sort((a, b) => b[1] - a[1]).slice(0, 80).map(x => x[0]); });
   let nombre = '';
   for (const n of nombres) {
     await p.evaluate(x => irArtista(x), n);
-    if (await p.waitForSelector('[data-artista-orden]', { timeout: 2500 }).then(() => true, () => false)) { nombre = n; break; }
+    // (con su fichero ya llegado: mientras carga, los discos salen como tarjetas con selector y luego pasan a la discografía)
+    await p.waitForFunction(x => document.querySelector('.artista-cab .a-nombre')?.textContent === x && !document.querySelector('.a-cargando'), n, { timeout: 8000 }).catch(() => {});
+    if (await p.locator('[data-artista-orden]').count()) { nombre = n; break; }
   }
   if (!nombre) aceptacion(false, 'ficha de artista: orden de sus discos (hoy ningún artista tiene 3 discos fuera de su discografía)', 'D1');
   else {
