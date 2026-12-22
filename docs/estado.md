@@ -1,18 +1,18 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-22 02:55 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-22T01:50:26+00:00.
+Escrito solo el 2026-12-22 02:59 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-22T02:57:19+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 314 de 349 en verde (**90 %**) · 🟡 aviso 12 · 🔴 fallo 10 · ⚫ sin comprobar 13
-- **Tus peticiones del chat**: 142 de 189 cumplidas (**75 %**); 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 4/5 · W6 5/5 · W7 7/9 · W8 17/18 · W9 9/9 · W10 6/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 14/14
+- **Requisitos**: 312 de 349 en verde (**89 %**) · 🟡 aviso 12 · 🔴 fallo 12 · ⚫ sin comprobar 13
+- **Tus peticiones del chat**: 143 de 189 cumplidas (**76 %**); 1 rechazada por una regla tuya
+- **Fases de la web**: W1 20/20 · W2 19/20 · W3 3/3 · W4 2/2 · W5 4/5 · W6 5/5 · W7 8/9 · W8 16/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 14/14
 
 ## En marcha
 
-- Proceso de datos (completa), empezado el 2026-12-21 15:23 UTC: fase **—** (7 de 14). Faltan: artistas, informe, portadas, web, referencias, validar, auditoria.
+- Proceso de datos (completa), empezado el 2026-12-21 15:23 UTC: fase **artistas** (8 de 14). Faltan: informe, portadas, web, referencias, validar, auditoria.
 
 ## Qué falta para terminar
 
@@ -20,7 +20,7 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 
 | Paso | Qué | Estado | Requisitos que faltan | Días |
 |---|---|---|---|---:|
-| K1 | Géneros pensados para discos: reclasificar y publicar (con el móvil Android y los conocidos primero) | 🔴 falta | R42 | 0.5 |
+| K1 | Géneros pensados para discos: reclasificar y publicar (con el móvil Android y los conocidos primero) | 🟢 hecho | — | 0.5 |
 | K2 | Discos famosos al 95 % y los que dijiste que faltaban (Caitlyn Smith, Zeitgeist) | 🔴 falta | R44 | 1 |
 | K3 | Críticas de los discos conocidos (Dandelion…) y reseñas en todos los meses | 🔴 falta | R26 | 0.5 |
 | K4 | Comprobación automática de las preguntas ya contestadas (Tidal, repositorios, fuentes de la agenda, plan, sin jerga) | 🔴 falta | R34 | 0.5 |
@@ -35,7 +35,7 @@ Un paso está hecho cuando todos sus requisitos están en verde. Los días son e
 | N6 | «Elige tu servicio» de escucha | 🔴 falta | N6 | 0.5 |
 | N7 | Proceso sano: pruebas estables y nada se sube roto; cada mensaje genera sus tareas | 🔴 falta | N7 | 0.5 |
 
-**Quedan unos 9 días de trabajo** para lo necesario, más 0 de lo opcional o continuo.
+**Quedan unos 8.5 días de trabajo** para lo necesario, más 0 de lo opcional o continuo.
 
 ## Fuentes de artistas
 
@@ -59,7 +59,7 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q034 (mensaje 25): Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) — falta P9, R37
 - Q038 (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) — falta P4
 - Q041 (mensaje 42): Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? — falta R37
-- Q042 (mensaje 43): Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar — falta R37, R38
+- Q042 (mensaje 43): Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar — falta R37, R38, R39
 - Q043 (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? — falta P9, P4
 - Q044 (mensaje 48): Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado — falta P9
 - Q045 (mensaje 49): Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible — falta P9, R37
@@ -69,7 +69,6 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q053 (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada — falta P4, R37
 - Q056 (mensaje 73): Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos en la web — falta U10
 - Q061 (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82) — falta R44
-- Q066 (mensaje 85): Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos — falta R42
 - Q068 (mensaje 85): Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados — falta R47
 - Q070 (mensaje 85): Cómo se decidieron los géneros y subgéneros — falta R46
 - Q071 (mensaje 85): Todo lo del chat grabado en tareas validadas; proceso automático y que no dependa del chat — falta P9
