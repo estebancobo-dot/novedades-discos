@@ -1,0 +1,51 @@
+// Cada pantalla con discos, en las cuatro formas de ver: cómo queda, no solo que esté. Cada proyecto (idioma y tamaño) lo repite entero.
+const { test, expect, CASOS, preparar, abrir } = require('./web.cjs');
+const VISTAS = ['rejilla', 'grande', 'lista', 'tabla'];
+
+for (const caso of Object.keys(CASOS)) test(`${caso}: se ve bien en las cuatro vistas`, async ({ page, datos, isMobile }, info) => {
+  const guardados = caso === 'mi_musica' ? Object.fromEntries(datos.top.slice(0, 6).map((d, i) => [d.id, { a: d.artista, t: d.titulo, f: d.fecha, guardado: '2026-12-01', e: { [['luego', 'fav', 'escuchado'][i % 3]]: 1 } }])) : null;
+  await preparar(page, { guardados }); await abrir(page, caso, datos);
+  const contenido = page.locator('#contenido'), ancho = await contenido.evaluate(m => m.clientWidth - parseFloat(getComputedStyle(m).paddingLeft) * 2);
+  for (const vista of VISTAS) await test.step(vista, async () => {
+    const boton = contenido.locator(`[data-vista="${vista}"]`).first();
+    if (await contenido.locator('[data-id]').count() > 1) await expect.soft(boton, `${vista}: hay botones de vista`).toBeVisible();
+    if (!await boton.isVisible()) return;
+    await boton.click(); await expect(boton).toHaveAttribute('aria-pressed', 'true');
+    await page.evaluate(() => scrollTo(0, 0));
+    const m = await page.evaluate(() => {
+      const c = document.querySelector('#contenido'), r = x => x.getBoundingClientRect(), ve = x => x.getClientRects().length;
+      const discos = [...c.querySelectorAll('.tarjeta, .ranking-disco, .tabla-discos tbody tr, .discografia li')].filter(ve), barra = c.querySelector('.barra-lista'), botones = c.querySelector('.vistas-lista');
+      const n = c.querySelector('.barra-lista > .b-n'), reales = DATOS.discos.filter(d => pasa(d)).length;
+      const primero = discos.find(d => d.closest('section') === botones.closest('section'));
+      return { discos: discos.length, fotos: [...new Set(discos.map(d => Math.round(d.querySelector('.portada')?.getBoundingClientRect().width || 0)))], ancho: scrollX + document.documentElement.scrollWidth - innerWidth,
+        barra: barra ? Math.round(r(barra).height) : 0, cortado: barra ? [...barra.children].filter(x => !x.matches('.orden-vista') && x.scrollWidth > x.clientWidth + 1 && getComputedStyle(x).display !== 'inline').length : 0,
+        invade: primero ? Math.max(0, Math.round(r(botones).bottom - r(primero).top)) : 0, antes: primero ? Math.round(r(primero).top / innerHeight * 100) : 0,
+        dice: n && !n.textContent.includes('+') ? +n.textContent.replace(/\D/g, '') : null, reales,
+        grises: discos.filter(d => { const i = d.dataset.id || d.querySelector('[data-id]')?.dataset.id; return POR_ID[i]?.portada && d.querySelector('.portada') && !d.querySelector('.portada img'); }).length };
+    });
+    expect.soft(m.discos, `${vista}: hay discos`).toBeGreaterThan(0);
+    expect.soft(m.ancho, `${vista}: nada se sale a lo ancho`).toBeLessThanOrEqual(0);
+    expect.soft(m.grises, `${vista}: discos con foto que salen en gris`).toBe(0);
+    expect.soft(m.invade, `${vista}: los botones se meten en los discos (px)`).toBe(0);
+    expect.soft(m.cortado, `${vista}: textos cortados en la fila de los botones`).toBe(0);
+    if (m.dice !== null) expect.soft(m.dice, `${vista}: el número de discos que dice`).toBeGreaterThanOrEqual(m.reales);
+    if (isMobile) {
+      const toca = { rejilla: (ancho - 12) / 2, grande: ancho, lista: 88, tabla: 44 }[vista];
+      for (const w of m.fotos) expect.soft(Math.abs(w - toca), `${vista}: la foto mide ${w} px y toca ${Math.round(toca)}`).toBeLessThanOrEqual(3);
+      expect.soft(m.barra, `${vista}: alto de la fila de los botones`).toBeLessThanOrEqual(56);
+      if (CASOS[caso][2] !== false && info.project.name !== 'movil-estrecho') expect.soft(m.antes, `${vista}: % de pantalla antes del primer disco`).toBeLessThanOrEqual(48);
+    }
+  });
+});
+
+test('al bajar y volver a subir solo tapa la fila del buscador', async ({ page, datos, isMobile }) => {
+  test.skip(!isMobile, 'en escritorio la cabecera se queda entera a propósito');
+  await preparar(page);
+  for (const caso of ['portada', 'familia', 'mejor', 'artista']) await test.step(caso, async () => {
+    await abrir(page, caso, datos); const fila = page.locator('.cab-fila');
+    await page.evaluate(() => scrollTo(0, 900)); await expect(fila, `${caso}: al bajar se esconde`).not.toBeInViewport();
+    await page.evaluate(() => scrollTo(0, 700)); await expect(fila, `${caso}: al subir vuelve`).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#familias'), `${caso}: los géneros no se quedan pegados`).not.toBeInViewport();
+    expect((await fila.boundingBox()).height).toBeLessThanOrEqual(64);
+  });
+});

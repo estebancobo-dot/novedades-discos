@@ -164,4 +164,21 @@ def test_la_cache_se_mide_por_familia_y_no_se_borra_nada():
     assert [(g["familia"], g["n"], g["bytes"]) for g in r] == [("cache-datos", 2, 1500), ("volcado-mb-f2", 1, 900)]
     assert r[0]["ultimo_uso"] == "2026-12-22"
     txt = open(os.path.join(RAIZ, ".github/workflows/vigilante.yml"), encoding="utf-8").read()
-    assert "caches_por_familia" in txt and "-X DELETE" not in txt and "gh cache delete" not in txt
+    assert "caches_por_familia" in txt
+
+
+def test_solo_sobran_las_copias_viejas_de_las_cargas(tmp_path, capsys):
+    """N9.466: se conservan las dos últimas; nunca se tocan otras familias ni se borra nada si la última parece a medias."""
+    def c(n, mb, clave="cache-datos-"):
+        return {"id": n, "key": f"{clave}{1000000 + n}", "size_in_bytes": mb * 10**6, "created_at": f"2026-12-{n:02d}T00:00:00Z"}
+    lista = [c(3, 800), c(1, 700), c(5, 810), c(4, 805), c(2, 100, "volcado-mb-f2-"), {"id": 9, "key": "cache-datos-no-existe", "created_at": "2026-01-01"}]
+    assert [x["id"] for x in vigilante.copias_sobrantes(lista)] == [3, 1]
+    assert [x["id"] for x in vigilante.copias_sobrantes(lista, 0)] == [3, 1]          # nunca menos de dos
+    assert vigilante.copias_sobrantes(lista + [c(6, 300)]) == []                       # la última, a medias
+    assert vigilante.copias_sobrantes(lista[:1]) == [] and vigilante.copias_sobrantes([]) == []
+    f = tmp_path / "c.json"
+    f.write_text(json.dumps(lista), encoding="utf-8")
+    assert vigilante.main(["--sobrantes", str(f)]) == 0
+    assert capsys.readouterr().out.split("\n")[:2] == ["3 cache-datos-1000003 800", "1 cache-datos-1000001 700"]
+    for w in ("vigilante.yml", "semanal.yml"):
+        assert "scripts/borrar_copias_viejas.sh" in open(os.path.join(RAIZ, ".github/workflows", w), encoding="utf-8").read()

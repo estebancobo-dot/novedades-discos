@@ -341,7 +341,7 @@ function pintarActivos() {
   const etiqueta = (quitar, texto) => et.push(`<button class="chip chip-sm activo" data-quitar="${esc(quitar)}" aria-label="${esc(t("filtros.quitar", { nombre: texto }))}">${esc(texto)} <span aria-hidden="true">×</span></button>`);
   if (estado.artista) { const caja = $("#activos"); caja.innerHTML = ""; caja.hidden = true; return; }
   if (estado.q) etiqueta("q", `«${estado.q}»`);
-  if (estado.familia !== "todas") etiqueta("familia", tx(DATOS.familias[estado.familia], "corto") || estado.familia);
+  // N9.564: lo que ya se ve marcado encima (la pestaña del género, el botón de fecha, ★ Destacados) no se repite como etiqueta: la cabecera llegaba a media pantalla
   for (const s of estado.subs) etiqueta("sub:" + s, s === SIN_SUB ? t("panel.sin_subgenero") : nombreSub(s));
   if (estado.sello) etiqueta("sello", estado.sello);
   if (estado.notaMin) etiqueta("notaMin", t("filtros.nota", { n: estado.notaMin }));
@@ -349,10 +349,10 @@ function pintarActivos() {
   if (estado.misArtistas) etiqueta("misArtistas", t("panel.mis_artistas"));
   if (estado.pais) etiqueta("pais", nombrePais(estado.pais));
   if (estado.medio) etiqueta("medio", t("filtros.medio", { n: (DATOS.medios || []).find(m => m.id === estado.medio)?.n || estado.medio }));
-  if (estado.destacados) etiqueta("destacados", t("cab.destacados"));
   const rapido = rangosRapidos().find(([, d, h]) => estado.desde === d && estado.hasta === h);
+  if (estado.destacados && $("#rapidos").hidden) etiqueta("destacados", t("cab.destacados"));
+  if (rapido && rapido[0] !== "recientes" && ($("#rapidos").hidden || !RAPIDOS_ARRIBA.includes(rapido[0]))) etiqueta("fechas", t("rapido." + rapido[0]));
   if (!rapido) etiqueta("fechas", `${estado.desde ? fechaLarga(estado.desde) : "…"} – ${estado.hasta ? fechaLarga(estado.hasta) : "…"}`);
-  else if (rapido[0] !== "recientes") etiqueta("fechas", t("rapido." + rapido[0]));
   // X11: «Quitar filtros» en cuanto hay alguno, el primero (a la vista sin desplazar la fila)
   if (et.length) et.unshift(`<button class="chip chip-sm quitar-todo" data-quitar="todo">${t("filtros.quitar_todo")}</button>`);
   // N5.2: migas: con un solo género elegido, «‹ Géneros» vuelve a la pantalla de géneros
@@ -536,7 +536,7 @@ const enVentana = d => !DATOS.desde_primera || d.fecha >= DATOS.desde_primera;  
 function cargarResto() {
   if (!RESTO_PENDIENTE) return Promise.resolve();
   RESTO_PROMESA ??= fetch("data/inicio_resto.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(x => { mezclarDiscos(x.discos, true); RESTO_PENDIENTE = false; })
+    .then(x => { mezclarDiscos(x.discos, true); RESTO_PENDIENTE = false; totalTabla(); })
     .catch(() => { RESTO_PENDIENTE = false; anotarFallo("resto"); });         // sin él, se sigue con lo que hay
   return RESTO_PROMESA;
 }
@@ -627,8 +627,12 @@ function listaParcialValida(tandas = estado.tandas) {
 }
 // El total de la cabecera («1.234 discos») cuenta solo lo cargado: lleva «+» hasta que llegan todos los años y entonces se corrige en su sitio (sin repintar la lista)
 function totalCabecera(antes, despues) {
-  const span = $('#contenido [data-seccion="resultados"] > h2 > span:last-child'); if (!span) return;
+  const span = $("#contenido .barra-lista > .b-n"); if (!span) return;
   const tn = [...span.childNodes].reverse().find(n => n.nodeType === 3 && n.nodeValue.includes(antes)); if (tn) tn.nodeValue = tn.nodeValue.replace(antes, despues);
+}
+// N9.564: en la portada, la vista compacta se quedaba con el total de lo primero que llega (1.497 de 4.141)
+function totalTabla() {
+  const n = $('#contenido [data-seccion="tabla"] .b-n'); if (n && !necesitaCompleto() && !estado.artista) n.textContent = t("discos.n", { n: DATOS.discos.filter(d => pasa(d)).length });
 }
 function completarParcial(carga) {
   const turno = TURNO_PINTADO, n0 = FMT.num.format(DATOS.discos.filter(d => pasa(d)).length);

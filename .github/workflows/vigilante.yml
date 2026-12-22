@@ -11,7 +11,7 @@ on:
 
 permissions:
   contents: read
-  actions: read
+  actions: write                # solo para borrar las copias viejas de la caché de las cargas (N9.466)
   issues: write
   pull-requests: write
 
@@ -69,7 +69,7 @@ jobs:
           case "$usada" in ''|*[!0-9]*) usada=null ;; esac
           echo "{\"pasos_fallidos\": $pasos, \"volcado_cache_dias\": $dias, \"carga_en_curso\": $en_curso, \"cache_actions_bytes\": $usada}" > ejecucion.json
           cat ejecucion.json
-      # N9.466: solo mide qué ocupa la caché, por familia de clave; no borra nada (la sesión no puede listar cachés)
+      # N9.466: solo mide qué ocupa la caché, por familia de clave; no borra nada (la sesión no puede listar cachés); lo que borra es el paso siguiente
       - name: Qué ocupa la caché
         continue-on-error: true
         env:
@@ -79,6 +79,12 @@ jobs:
           gh api "repos/$REPO/actions/caches?per_page=100" --jq '.actions_caches' > caches.json
           python -c "import json; from scraper.vigilante import caches_por_familia as f; [print(round(g['bytes']/1e6), 'MB', g['n'], g['familia'], g['ultimo_uso'][:16]) for g in f(json.load(open('caches.json')))]" > caches.txt
           cat caches.txt; cat caches.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Borrar las copias viejas de las cargas
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: bash scripts/borrar_copias_viejas.sh
       - name: Vigilar
         id: vigilar
         run: |

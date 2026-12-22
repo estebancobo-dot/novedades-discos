@@ -2574,8 +2574,8 @@ def calidad_artistas(c):
         "discografia": ({m: e.get("fecha_discografia") for m, e in cache.items() if e.get("discografia") is not None},
                         int(cfg.get("refrescar_discografia_dias", 60)), int(cfg.get("reparto_caducidad_dias", 60))),
         "biografia": ({q: e.get("f") for q, e in bios.items() if e.get("t")},
-                      int((cfg.get("biografia") or {}).get("refrescar_dias", 180)), int((cfg.get("biografia") or {}).get("reparto_caducidad_dias", 30))),
-        "parecidos": ({m: e.get("f") for m, e in parec.items()}, int((cfg.get("parecidos") or {}).get("refrescar_dias", 90)), 0),
+                      int((cfg.get("biografia") or {}).get("refrescar_dias", 180)), int((cfg.get("biografia") or {}).get("reparto_caducidad_dias", 60))),
+        "parecidos": ({m: e.get("f") for m, e in parec.items()}, int((cfg.get("parecidos") or {}).get("refrescar_dias", 90)), int((cfg.get("parecidos") or {}).get("reparto_caducidad_dias", 60))),
     }
     for nombre, (fechas, dias, reparto) in campos.items():
         con_fecha = {k: f for k, f in fechas.items() if f}
@@ -2590,7 +2590,7 @@ def calidad_artistas(c):
         valor[nombre]["max_semana_pct"] = semana
         if len(con_fecha) >= 100 and semana > maxs:
             avisos.append(f"{nombre}: {semana} % de las caducidades en una semana (máximo {maxs:g} %)")
-    cortadas = [m for m, e in cache.items() if len(e.get("discografia") or []) == 100 and not e.get("truncada")]
+    cortadas = [m for m, e in cache.items() if len(e.get("discografia") or []) == 100 and not e.get("truncada") and (e.get("rg_leidos") or 0) < (e.get("rg_total") or 101)]      # leídas todas (The Monkees, 119 de 119), 100 es casualidad
     if cortadas:
         fallos.append(f"{len(cortadas)} artistas con exactamente 100 filas de discografía sin marca truncada")
     discos = c.discos["discos"] if isinstance(c.discos, dict) else c.discos

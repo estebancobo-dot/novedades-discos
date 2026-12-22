@@ -91,3 +91,15 @@ jobs:
         env:
           PAGINA: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
         run: node tests/e2e/publicada.cjs "$PAGINA"
+      - name: Todas las pantallas de la web publicada, en español e inglés (N9.565)
+        if: "!cancelled() && (steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url)"
+        env:
+          URL: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
+        run: npx playwright test -c tests/e2e/pantallas --project=movil-es --project=movil-en
+      - name: Informe con capturas de lo que falla
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: informe-pantallas
+          path: playwright-report
+          if-no-files-found: ignore

@@ -504,3 +504,13 @@ def test_portada_permitida_esquinas():
     assert portada_permitida("https://f4.bcbits.com/img/a1_10.jpg", [".bcbits.com"])
     assert portada_permitida("https://malo.example.org/a.jpg", [".bcbits.com"]) is None
     assert portada_permitida("https://malo.example.org/a.jpg", []) == "https://malo.example.org/a.jpg"   # lista vacía: no se cierra nada
+
+
+def test_textos_de_la_web_completos_y_sin_sobrantes():
+    """22-dic: un texto que ya no se usaba paró la publicación en la puerta con las pruebas en verde. Aquí se ve al subir."""
+    import yaml
+    from scraper import validar as V
+    with open(V.ruta("data/config.yaml"), encoding="utf-8") as f:
+        c = type("C", (), {"config": yaml.safe_load(f), "web": {}})()
+    r = V.idiomas_completos(c)
+    assert r["estado"] == "ok", (r["detalle"], r["ejemplos"])

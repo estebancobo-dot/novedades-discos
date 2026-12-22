@@ -1141,14 +1141,16 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await p.click('#cerrarLeyenda'); await p.waitForTimeout(150);
   const cerrada = await p.evaluate(() => !document.querySelector('dialog#leyenda[open]'));
   comprobar(ley.abierta && ley.marcas >= 5 && ley.puntos && cerrada && gravesLey === 0, `leyenda de las marcas a un toque (${ley.marcas} marcas, se cierra, accesibilidad ${gravesLey})`, 'X12');
-  // X11: con un filtro, «Quitar filtros» se ve entero en pantalla sin desplazar nada, y lo quita todo
+  // X11: con un filtro que no se ve ya marcado arriba (aquí la nota), «Quitar filtros» se ve entero sin desplazar nada, y lo quita todo; el género solo no abre otra fila (N9.564)
   await p.locator('#familias [role=tab]').nth(1).click(); await p.waitForTimeout(300);
+  const soloGenero = await p.evaluate(() => document.querySelector('#activos').hidden);
+  await p.evaluate(() => document.querySelector('#notaMin [data-nmin="7"]').click()); await p.waitForTimeout(300);
   await capturar('3-filtro');
   const qf = await p.evaluate(() => { const b = document.querySelector('#activos:not([hidden]) .quitar-todo'); if (!b) return null;
     const r = b.getBoundingClientRect(); return { dentro: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, texto: b.textContent.trim() }; });
   if (qf) { await p.click('#activos .quitar-todo'); await p.waitForTimeout(300); }
-  const limpio = await p.evaluate(() => document.querySelector('#activos').hidden && !/[?&](fam|sub|sello|nmin)=/.test(location.search));
-  comprobar(!!qf && qf.dentro && /quitar filtros/i.test(qf.texto) && limpio, `«${qf?.texto}» a la vista con un solo filtro y lo quita todo`, 'X11');
+  const limpio = await p.evaluate(() => document.querySelector('#activos').hidden && !/[?&](familia|sub|sello|nmin)=/.test(location.search));
+  comprobar(soloGenero && !!qf && qf.dentro && /quitar filtros/i.test(qf.texto) && limpio, `«${qf?.texto}» a la vista con un solo filtro y lo quita todo`, 'X11');
   // X10: desde otra sección y con filtros, el logo vuelve al inicio (Novedades, sin filtros, arriba)
   await p.locator('#familias [role=tab]').nth(1).click(); await p.waitForTimeout(200);
   await p.click('#secciones [data-destino="mejor"]'); await p.waitForTimeout(300);
@@ -1434,9 +1436,9 @@ async function estable(p, medir) {
   for (const g of muestra) {
     await p.goto(url, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('.genero', { timeout: 30000 });
     await p.click(`.genero[data-sub="${g.id}"]`);
-    await p.waitForSelector('[data-seccion="resultados"] h2 span:last-child', { timeout: 30000 });
+    await p.waitForSelector('[data-seccion="resultados"] .b-n', { timeout: 30000 });
     await p.waitForFunction(() => !document.querySelector('#contenido').hasAttribute('aria-busy'), null, { timeout: 30000 });
-    const n = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
+    const n = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] .b-n').textContent.replace(/\D/g, ''));
     det.push(`${g.id}: ${g.n}→${n}`); if (n !== g.n) ok = false;
   }
   comprobar(ok, `pantalla Géneros: cada subgénero con su nº real y al tocarlo filtra con el mismo (${det.join('; ')})`, 'X38');
@@ -1450,16 +1452,16 @@ async function estable(p, medir) {
   await p.goto(BASE + sep + 'generos=1', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('.genero', { timeout: 30000 });
   await p.click('.genero[data-sub="doom-metal"]');
   await p.waitForSelector('[data-seccion="resultados"]', { timeout: 30000 });
-  const n1 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
+  const n1 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] .b-n').textContent.replace(/\D/g, ''));
   await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForSelector('[data-seccion="resultados"]', { timeout: 30000 });
   // N9.124: tras recargar la lista puede pintarse ya con lo reciente y el total lleva «+» hasta que llegan los años viejos: se espera al total final
-  await p.waitForFunction(() => { const s = document.querySelector('[data-seccion="resultados"] h2 span:last-child'); return s && !s.textContent.includes('+'); }, null, { timeout: 30000 }).catch(() => {});
-  const n2 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
+  await p.waitForFunction(() => { const s = document.querySelector('[data-seccion="resultados"] .b-n'); return s && !s.textContent.includes('+'); }, null, { timeout: 30000 }).catch(() => {});
+  const n2 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] .b-n').textContent.replace(/\D/g, ''));
   await p.goBack(); await p.waitForSelector('.genero', { timeout: 30000 });
   const atras = await p.evaluate(() => !!document.querySelector('.genero'));
   await p.goto(BASE + sep + 'genero=doom-metal&desde=', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('[data-seccion="resultados"]', { timeout: 30000 });
-  await p.waitForFunction(() => { const s = document.querySelector('[data-seccion="resultados"] h2 span:last-child'); return s && !s.textContent.includes('+'); }, null, { timeout: 30000 }).catch(() => {});
-  const n3 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
+  await p.waitForFunction(() => { const s = document.querySelector('[data-seccion="resultados"] .b-n'); return s && !s.textContent.includes('+'); }, null, { timeout: 30000 }).catch(() => {});
+  const n3 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] .b-n').textContent.replace(/\D/g, ''));
   await p.click('.miga-generos'); await p.waitForSelector('.genero', { timeout: 30000 });
   const miga = await p.evaluate(() => !!document.querySelector('.genero'));
   comprobar(n1 > 0 && n1 === n2 && n3 === n1 && atras && miga, `género con dirección propia: tocar ${n1}, recargar ${n2}, ?genero= ${n3}, «Atrás» a Géneros (${atras}), miga (${miga})`, 'X39');
@@ -1627,8 +1629,9 @@ async function estable(p, medir) {
   // X52: aire entre las filas de la cabecera (logo/buscador, familias, fechas, filtros activos), con filtros activos como en la captura del usuario
   await p.locator('#familias [role=tab]').nth(1).click(); await p.waitForTimeout(300);
   await p.click('#rapidos [data-rapido="30"], #rapidos .chip:nth-child(3)').catch(() => {}); await p.waitForTimeout(300);
+  await p.evaluate(() => document.querySelector('#notaMin [data-nmin="6"]').click()); await p.waitForTimeout(300);
   const h = await p.evaluate(() => { const r = s => document.querySelector(s)?.getBoundingClientRect(); const hueco = (a, b) => (r(a) && r(b)) ? Math.round(r(b).top - r(a).bottom) : null;
-    return { fila_familias: hueco('.cab-fila', '#familias'), familias_rapidos: hueco('#familias button', '#rapidos .chip'), rapidos_activos: hueco('#rapidos .chip', '#activos .chip'),
+    return { fila_familias: hueco('.buscar', '#familias'), familias_rapidos: hueco('#familias button', '#rapidos .chip'), rapidos_activos: hueco('#rapidos .chip', '#activos .chip'),
       logo_buscar: Math.round(r('.buscar').left - r('.marca-enlace').right), activos: !document.querySelector('#activos').hidden }; });
   comprobar(h.activos && h.fila_familias >= 8 && h.familias_rapidos >= 4 && h.rapidos_activos >= 6 && h.logo_buscar >= 8,
     `cabecera con aire: logo→buscador ${h.logo_buscar} px, fila→familias ${h.fila_familias}, familias→fechas ${h.familias_rapidos}, fechas→activos ${h.rapidos_activos} (activos ${h.activos})`, 'X52');
@@ -2692,7 +2695,7 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   await listoN9(p); const pasos = await p.evaluate(() => { const n = history.length; document.querySelector('.ver-todo').click(); return history.length - n; }); if (pasos !== 1) mal.push(`Ver todo: ${pasos} pasos de historial`);
   const g = await (async () => { await listoN9(p); await p.evaluate(() => { estado.medio = DATOS.medios[0].id; estado.generos = true; actualizar(); }); await p.waitForSelector('.genero', { timeout: 20000 });
     const n = await p.evaluate(() => { const b = document.querySelector('.genero'), n = b.dataset.n; b.click(); return n; }); await p.waitForTimeout(1500);
-    const cab = await p.evaluate(() => Number(document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, '')));      // lo antiguo se baja al llegar a ello (N9.488): se baja hasta el final de la lista
+    const cab = await p.evaluate(() => Number(document.querySelector('[data-seccion="resultados"] .b-n').textContent.replace(/\D/g, '')));      // lo antiguo se baja al llegar a ello (N9.488): se baja hasta el final de la lista
     for (let i = 0; i < 60 && await p.$('#mas'); i++) { await p.evaluate(() => document.querySelector('#mas')?.click()); await p.waitForTimeout(100); }
     return [Number(n), cab, await p.evaluate(() => new Set([...document.querySelectorAll('[data-seccion="resultados"] .tarjeta')].map(x => x.dataset.id)).size)]; })();
   if (g[0] !== g[1] || g[0] !== g[2]) mal.push(`el género dice ${g[0]}, su lista ${g[1]} y al final salen ${g[2]}`);
@@ -2721,7 +2724,7 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   const leer = f => JSON.parse(fs.readFileSync(path.join(RAIZ, 'data', f), 'utf8')), base = leer('base.json');
   const todos = Object.keys(base.anios).flatMap(a => leer(`anio/${a}.json`).discos), anios = () => pet.filter(u => /^anio/.test(u)).length;
   const sub = Object.entries(base.cuentas).filter(([k]) => /^s-[^_]/.test(k)).map(([k, x]) => [k.slice(2), Object.values(x).reduce((s, n) => s + n, 0)]).sort((a, b) => Math.abs(a[1] - 300) - Math.abs(b[1] - 300))[0][0];
-  const real = todos.filter(d => d.subgeneros.includes(sub)), cab = () => p.evaluate(() => +document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, ''));
+  const real = todos.filter(d => d.subgeneros.includes(sub)), cab = () => p.evaluate(() => +document.querySelector('[data-seccion="resultados"] .b-n').textContent.replace(/\D/g, ''));
   await listoN9(p, '?generos=1'); await p.waitForSelector('.genero');
   const g = await p.evaluate(s => ({ n: +document.querySelector(`.genero[data-sub="${s}"]`).dataset.n, total: +document.querySelector('[data-seccion="generos"] h2 span:last-child').textContent.replace(/\D/g, '') }), sub);
   comprobar(g.n === real.length && g.total === todos.length && !pet.length, `N9.488: Géneros cuenta bien (${sub} ${g.n} de ${real.length}; total ${g.total} de ${todos.length}) sin bajar discos (${pet.join()})`, 'X294');
@@ -2739,7 +2742,7 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   // N9.115: un año antiguo por fechas se ve con su último mes, sin el índice de inicio ni el año entero, y al final están todos sus discos
   { const c3 = await ctxN9(412), y = await c3.newPage(), pide = []; y.on('request', r => { const m = r.url().match(/\/data\/([^?]*)$/); if (m) pide.push(m[1]); });
     await listoN9(y, `?desde=${a}-01-01&hasta=${a}-12-31`); await y.waitForSelector('#contenido .tarjeta', { timeout: 20000 }); const al = [...pide];
-    const n = await y.evaluate(() => document.querySelector('[data-seccion="resultados"] h2 span:last-child').textContent.replace(/\D/g, '')), enA = todos.filter(d => d.fecha.startsWith(a)).length;
+    const n = await y.evaluate(() => document.querySelector('[data-seccion="resultados"] .b-n').textContent.replace(/\D/g, '')), enA = todos.filter(d => d.fecha.startsWith(a)).length;
     const fin = await y.evaluate(async k => { while (necesitaCompleto()) await avanzarPerezosa(99999); return DATOS.discos.filter(d => d.fecha.startsWith(k)).length; }, a);
     comprobar(al.includes(`mes/${a}-12.json`) && !al.some(u => /^(anio|inicio)/.test(u)) && +n === enA && fin === enA, `N9.115: ${a} se abre con ${al.join(', ')}; dice ${n} de ${enA} y al llegar abajo tiene ${fin}`, 'X295');
     await c3.close(); }
@@ -3603,7 +3606,7 @@ if (corre('B')) {
     await listoN9(p, `?desde=${mal}-01-01&hasta=${mal}-12-31`); await sinCarga(); const uno = await estadoDe();
     await p.evaluate(a => { estado.desde = a + '-01-01'; estado.hasta = a + '-12-31'; actualizar(); }, bien); await sinCarga(); const otro = await estadoDe();
     await p.evaluate(a => { estado.desde = a + '-01-01'; estado.hasta = a + '-12-31'; actualizar(); }, mal); await sinCarga();
-    corta = false; await p.click('[data-reintentar-carga]').catch(() => {}); await p.waitForSelector('#contenido .tarjeta', { timeout: 15000 }).catch(() => {}); await sinCarga(); const fin = await estadoDe(), total = await p.evaluate(() => +(document.querySelector('[data-seccion="resultados"] > h2 > span:last-child')?.textContent || '').replace(/\D/g, ''));
+    corta = false; await p.click('[data-reintentar-carga]').catch(() => {}); await p.waitForSelector('#contenido .tarjeta', { timeout: 15000 }).catch(() => {}); await sinCarga(); const fin = await estadoDe(), total = await p.evaluate(() => +(document.querySelector('[data-seccion="resultados"] .b-n')?.textContent || '').replace(/\D/g, ''));
     comprobar(uno.aviso > 0 && /no se pudo cargar/i.test(uno.txt) && otro.n > 0 && !otro.aviso && fin.n > 0 && !fin.aviso && total === ds.filter(d => d.fecha.startsWith(mal)).length,
       `N9.533: sin poder bajar ${mal} se avisa («${uno.txt.trim()}»); ${bien} se sigue pidiendo (${otro.n} discos, ${otro.aviso} avisos) y «Reintentar» trae los ${total} de ${mal}`, 'X305');
     if (listas) { corta = true; await listoN9(p, `?orden=mejor&anio=${listas}`); await p.waitForSelector('[data-reintentar-carga]', { timeout: 8000 }).catch(() => {}); const a = await estadoDe();

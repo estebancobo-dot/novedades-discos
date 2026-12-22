@@ -31,7 +31,7 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 - También se publican `d/<id>.html` y `a/<clave>.html` (para compartir y buscadores), `sitemap.xml`, RSS y calendarios `.ics`.
 
 ### Pantallas
-- **Cabecera**: marca, buscador, Filtros, pestañas de familia (la última, Géneros), chips de fechas (Recientes = 5 meses, semana, 30 días, año, todo) y ★ Destacados. En móvil se esconde al bajar.
+- **Cabecera**: marca, buscador, Filtros, pestañas de familia (la última, Géneros), chips de fechas (Recientes = 5 meses, semana, 30 días, año, todo) y ★ Destacados. En móvil solo la fila del buscador queda pegada (se esconde al bajar); lo ya marcado arriba no se repite como etiqueta (N9.564).
   Cuatro destinos: Novedades, Lo mejor, Próximos, Mi música. Barra inferior por debajo de 760 px; dentro de la cabecera desde 900.
 - **Novedades**, en este orden: tus artistas, esta semana, mejores notas del mes, imprescindibles, poco conocidos con buena nota, a seguir, destacados, próximos, semanas anteriores.
   Con filtros: por meses, o por días si el tramo es de 31 días o menos, en tandas de 30. Tres vistas: rejilla, lista y tabla (100 filas por tanda; en móvil, fila de dos líneas).
@@ -108,7 +108,7 @@ Nota en caja con palabra y barra (Metacritic); datos etiqueta → valor (AllMusi
 con sello, país y cita; calendario y RSS.
 
 ### Decisiones: lo descartado y por qué (no volver a proponer)
-- **Técnica**: Astro, Qwik, Svelte, módulos por pantalla, filtrar en un Worker, precarga especulativa de páginas (Safari no la tiene), miniatura borrosa en la lista, base de datos en el navegador.
+- **Técnica**: Astro, Qwik, módulos por pantalla, filtrar en un Worker, precarga especulativa de páginas (Safari no la tiene), miniatura borrosa en la lista, base de datos en el navegador.
 - **Librerías para unir la página ya escrita con los datos** (N9.504, 22-dic; 3 repeticiones, móvil con procesador 4 veces más lento, misma pantalla final en las tres). Se queda lo propio:
 
   | | Fotos que siguen puestas | Igual, pero con un disco nuevo delante | Tiempo | Peso |
@@ -117,7 +117,25 @@ con sello, país y cita; calendario y RSS.
   | idiomorph 0.8.0 | 2 de 2 | 0 de 1 | 9,2 ms | 10,6 KB |
   | morphdom 2.7.8 | 0 de 2 | 0 de 1 | 6,7 ms | no medido |
 
-  Preact, lit-html o Svelte no se han medido: obligan a reescribir todas las pantallas. Solo se vuelve a mirar si aparece un parpadeo que no se pueda quitar.
+- **Rehacer la web con Svelte o Preact** (N9.566, 22-dic; la misma lista de discos hecha de las tres maneras dentro de la web real; móvil de 412 px con procesador 4 veces más lento, mediana de 9; el tiempo incluye
+  colocar la página). Se queda lo propio: Preact empata y Svelte sale algo más lento; ninguna de las tres deja fotos a la vista en blanco al ver más o filtrar. Rehacer 3.280 líneas no daría nada que se note.
+
+  | | Abrir 120 discos | Ver 30 más | Filtrar por rock | Quitar el filtro | Ordenar por nota | Peso añadido |
+  |---|---|---|---|---|---|---|
+  | Lo propio | 100 ms | 56 ms | 125 ms | 113 ms | 147 ms | 0 |
+  | Preact 11.3.0 | 161 ms | 43 ms | 122 ms | 125 ms | 176 ms | 7 KB |
+  | Svelte 5.63.0 | 180 ms | 74 ms | 190 ms | 228 ms | 381 ms | 18 KB |
+
+  Repetido dos veces: los tiempos bailan hasta un 40 %, así que diferencias menores no cuentan. Lo que sí ahorraría un framework son unas 60 líneas propias que conservan las fotos (`02-portadas.js`).
+- **Pagefind o MiniSearch en lugar del buscador propio** (N9.507, 22-dic; mismos discos, artistas y sellos). Se queda lo propio. «Azar»: 300 nombres sacados al azar, 139 con una errata puesta por un programa.
+
+  | | Lo esperado entre los 3 primeros, lista fija | Azar | De ellos, con errata | Se baja una vez | Por búsqueda |
+  |---|---|---|---|---|---|
+  | Lo propio | 37 de 37 | 288 de 300 | 135 de 139 | 319 KB | 15 KB |
+  | MiniSearch 7.2.0 | 29 de 30 (sin canciones) | 270 de 300 | no separado | 1.753 KB; con canciones, 7.986 KB | 0 |
+  | Pagefind 1.6.0 | 18 de 30 (sin canciones) | 167 de 300 | 11 de 139 | 400 KB | 1 KB, y 39.199 ficheros más que publicar (157 MB) |
+
+  Los fallos del propio son sobre todo sellos muy pequeños y títulos de una palabra que comparten varios discos («forever», «rage»).
 - **Servidor**: avisos push, cuentas, comentarios, reseñas o notas de usuarios, boletín.
 - **Derechos**: reseña completa y logotipos de medios (se usan iniciales).
 - **Diseño**: pestañas o acordeones en la ficha, guardar desde la tarjeta, texto o sello en la rejilla, etiqueta EP/LP, rejilla de solo portadas, iconos de escucha en la tarjeta, filas a rayas, panel lateral
@@ -164,7 +182,7 @@ Lo que queda es el peso de cada foto y que casi todas vienen de fuera: copias pr
 todo. Foto de artista: todo el ancho en AllMusic y RYM, círculo de 170-208 en las otras; aquí todo el ancho (antes 144). Discos del artista: AOTY 120, New Music Tracker 180; aquí 184 (antes 64). Lo mejor: aquí 184 (antes 64).
 **Formas de ver (N9.555):** solo Rate Your Music deja elegir, con cuatro botones; aquí las mismas cuatro, encima del listado: cuadros 184 px, portadas grandes 380 (un disco por fila), lista 88 y compacta 44.
 **Fotos por pantalla (N9.556):** Géneros lleva una portada por género (`caras` en `base.json`), los artistas parecidos su foto (`dz` en el fichero del artista) y el buscador la portada en las sugerencias.
-**Todas las pantallas (N9.557):** `tests/e2e/matriz_vistas.cjs` recorre 30 pantallas y filtros por las cuatro vistas (120 casos; antes 48 de 112 mal). Los botones los pone `colocarBotonesVista()` donde falten.
+**Todas las pantallas (N9.557):** `tests/e2e/pantallas` (Playwright Test) recorre 30 pantallas y filtros por las cuatro vistas en cuatro proyectos (móvil en español, en inglés, móvil estrecho y escritorio), con la letra de Android; con `URL=…` mira la publicada, y `publicar.yml` lo hace siempre. Topes: primer disco antes del 48 % de la pantalla y cabecera pegada del 12 % como mucho. Los botones los pone `colocarBotonesVista()` en la fila del título.
 **Sin foto:** «Lo mejor» y las listas de 2019 a 2024 se quedan con texto (22-dic: el usuario no quiere más años); en las de 2025 y 2026, los discos que no están en la web. Cover Art Archive tardó 4,3 s por foto (N9.503).
 **Publicado el 22-dic, antes → después** (Pixel 9a emulado, una medida; ms hasta ver todas las fotos de la pantalla): portada 2.312 → 804, género 2.738 → 1.357, familia 2.620 → 1.205, año 1.504 → 1.029, Lo mejor 1.132 → 929,
 calendario 1.774 → 1.260, buscar 1.336 → 822, artista 1.244 → 980, Mi música 774 → 587, sello 1.601 → 1.136, ficha 1.368 → 298. Géneros no tenía fotos: 1.020. Quedan lentas la portada de los discos que no son nuestros (más de 5 s) y el final de la ficha (2,2 s).
