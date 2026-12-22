@@ -129,7 +129,6 @@ function cargarDetalleViejo(d) {
 
 // Nota con palabra y reseñas positivas / mixtas / negativas, como Metacritic (escala de 10).
 function palabraNota(n) { return t(n >= 8.1 ? "nota.muy_favorable" : n >= 6.1 ? "nota.favorable" : n >= 4 ? "nota.dividida" : "nota.desfavorable"); }
-function notaDe(r) { const m = String(r.nota || "").replace(",", ".").match(/([\d.]+)\s*\/\s*(\d+)/); return m ? +m[1] * 10 / +m[2] : null; }
 const ICO_BUSCAR = '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const ICO_GUARDAR = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 const ICO_GUARDADO = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z" fill="currentColor"/></svg>';
@@ -142,9 +141,10 @@ function botonEstado(d, st, id) {
   return `<button id="${id}" data-estado="${st}" aria-pressed="${on}">${ICONO_ESTADO[st](on)} ${t("lista." + st)}</button>`;
 }
 
+// N9.125: la nota de cada reseña (`n`, sobre 10) la calcula solo Python (scraper/resenas.py: también «85%», «B+» y notas dobles)
 function htmlCritica(d) {
   const clase = n => n == null ? "sin" : n >= 7 ? "pos" : n >= 5 ? "mix" : "neg";
-  const lista = d.resenas.map(r => ({ ...r, n: notaDe(r) })).sort((a, b) => (b.n ?? -1) - (a.n ?? -1));
+  const lista = d.resenas.map(r => ({ ...r, n: r.n ?? null })).sort((a, b) => (b.n ?? -1) - (a.n ?? -1));
   if (!d._detalle) return `<p class="aviso" data-sin-detalle role="status">${t("ficha.sin_detalle")} <button class="chip chip-sm" data-reintentar-disco>${t("estado.reintentar")}</button></p>`;      // N9.484: sin red no se dice «sin reseñas»
   if (!lista.length) return `<p class="aviso">${t("ficha.sin_resenas")}</p>`;
   const cuenta = c => lista.filter(r => clase(r.n) === c).length;
@@ -164,7 +164,7 @@ function htmlCritica(d) {
 }
 
 function htmlNotaGrande(d) {
-  const notas = d.resenas.map(notaDe).filter(n => n != null);
+  const notas = d.resenas.map(r => r.n).filter(n => n != null);
   if (d.nota == null || !notas.length) return d.resenas.length
     ? `<p class="f-sin-nota">${t("nota.sin_numero", { n: d.resenas.length })}</p>` : "";
   const pos = notas.filter(n => n >= 7).length, mix = notas.filter(n => n >= 5 && n < 7).length, neg = notas.length - pos - mix;

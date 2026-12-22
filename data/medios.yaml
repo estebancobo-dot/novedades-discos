@@ -27,6 +27,8 @@ medios:
   metal-hammer:   {nombre: Metal Hammer, alias: [], peso: 1.0}
   consequence:    {nombre: Consequence, alias: [consequence of sound, consequence of sound com], peso: 1.0}
   clash:          {nombre: Clash, alias: [clash magazine, clashmusic, clashmusic com], peso: 1.0}
+  louder-than-war: {nombre: Louder Than War, alias: [louder than war punk post punk indie], peso: 1.0}
+  diy:            {nombre: DIY, alias: [diy magazine], peso: 1.0}
   popmatters:     {nombre: PopMatters, alias: [pop matters], peso: 1.0}
   paste:          {nombre: Paste, alias: [paste magazine], peso: 1.0}
   spin:           {nombre: Spin, alias: [spin magazine], peso: 1.0}

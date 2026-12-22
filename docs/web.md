@@ -60,7 +60,7 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 - El primer disco empieza antes del 45 % de la pantalla (X2). Título a 2 líneas con altura reservada. Portadas: lista 88 px, parecidos 112, más del artista 160, discografía 64, foto de artista 144.
 - «Ver N discos» en el botón de Filtros. Una pantalla vacía dice por qué y ofrece salida. «Atrás» deshace un paso cada vez y devuelve la posición.
 - Lo que cambia sin recargar se anuncia a los lectores de pantalla (`#vivo`); el foco vuelve a la tarjeta al cerrar la ficha; se respeta «menos movimiento»; títulos en inglés con `lang="en"`.
-- El tema claro u oscuro lo decide el sistema.
+- Tema: el del móvil, o claro u oscuro elegido en Filtros («Tema», guardado en `nd:tema`). `ponerTema` está en `index.html` para que no haya destello, y cambia también la barra del navegador (N9.473).
 
 ### Límites del alojamiento
 GitHub Pages: 1 GB de sitio y 100 GB al mes orientativos, caché fija de 10 minutos, sin cabeceras propias. **El 22-dic la validación midió 779 MB, el 73 %** (el documento anterior anotaba 422 MB el 21-dic; no se ha mirado por qué sube tanto); la validación avisa al 70 % y

@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cara A · Discos nuevos con notas de la crítica</title>
 <meta name="description" content="Cara A: discos nuevos de country, americana, folk, rock, metal, punk, indie y blues, con las notas y reseñas de la crítica. Actualizado cada semana.">
-<meta name="theme-color" content="#14110f">
+<!-- N9.473: la barra del navegador acompaña al tema. `ponerTema` corre antes de pintar (sin destello) y la usa también el selector «Tema» (08-arranque.js) -->
+<meta name="theme-color" content="#f6f1ea" media="(prefers-color-scheme: light)" data-tema="light">
+<meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)" data-tema="dark">
+<script>function ponerTema(v){var fijo=v==="light"||v==="dark",r=document.documentElement;if(fijo)r.dataset.theme=v;else delete r.dataset.theme;document.querySelectorAll("meta[data-tema]").forEach(function(m){m.media=fijo?(m.dataset.tema===v?"all":"not all"):"(prefers-color-scheme: "+m.dataset.tema+")"})}try{ponerTema(JSON.parse(localStorage.getItem("nd:tema")))}catch(e){}</script>
 <!-- las portadas vienen de estos servicios: abrir la conexión antes acelera la primera imagen -->
 <link rel="preconnect" href="https://coverartarchive.org">
 <link rel="preconnect" href="https://archive.org">
@@ -139,6 +142,14 @@
     <section>
       <h3><label for="idioma" data-i18n="idioma.etiqueta">Idioma</label></h3>
       <select id="idioma"></select>
+    </section>
+    <section>
+      <h3><label for="tema" data-i18n="tema.etiqueta">Tema</label></h3>
+      <select id="tema">
+        <option value="auto" data-i18n="tema.auto">Como el móvil</option>
+        <option value="light" data-i18n="tema.claro">Claro</option>
+        <option value="dark" data-i18n="tema.oscuro">Oscuro</option>
+      </select>
     </section>
     </div>
     <div class="panel-pie">
