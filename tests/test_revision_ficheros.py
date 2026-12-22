@@ -29,3 +29,11 @@ def test_un_fichero_con_veredicto_se_ha_leido():
     for f, x in _apuntados():
         v = x.get("veredicto")
         assert v is None or (v in VEREDICTOS and x.get("leido") and x.get("alternativa")), f"{f}: veredicto sin leer, sin alternativa mirada o desconocido"
+
+
+def test_lo_que_hay_que_cambiar_tiene_una_tarea_abierta():
+    """N9.559 (22-dic): 27 ficheros marcados para cambiar o quitar se quedaron sin tarea al cerrar o unir las suyas. Al hacerla, el fichero se borra de aquí o pasa a se_queda."""
+    from scraper.tareas import cargar
+    abiertas = {t["id"] for t in cargar()}
+    sin = [f for f, x in _apuntados() if x.get("veredicto") not in (None, "se_queda") and not abiertas & set(x.get("tareas") or [])]
+    assert not sin, f"marcados para cambiar y sin tarea abierta: {sin}"
