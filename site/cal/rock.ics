@@ -373,7 +373,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Palaye Royale – Amsterdamage
-DESCRIPTION:Sumerian
+DESCRIPTION:Sumerian Records
 END:VEVENT
 BEGIN:VEVENT
 UID:kate-nash-cailin@novedades-discos
@@ -384,16 +384,6 @@ DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Kate Nash – Cailín
 DESCRIPTION:Kill Rock Stars
-END:VEVENT
-BEGIN:VEVENT
-UID:kenneth-james-gibson-liturgies-of-erosion-and-return@novedades-discos
-DTSTAMP:20261221T000000Z
-LAST-MODIFIED:20261221T000000Z
-SEQUENCE:739971
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
-SUMMARY:Kenneth James Gibson – Liturgies of Erosion and Return
-DESCRIPTION:Past Inside the Present
 END:VEVENT
 BEGIN:VEVENT
 UID:this-is-the-kit-ghost-coat@novedades-discos

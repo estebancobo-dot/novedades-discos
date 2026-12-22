@@ -53,7 +53,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Guided By Voices – Speculation and Gossip
-DESCRIPTION:Guided By Voices Inc
+DESCRIPTION:Guided by Voices Inc.
 END:VEVENT
 BEGIN:VEVENT
 UID:cleopatrick-big-onee@novedades-discos
@@ -535,7 +535,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:SNAYX – Greed
-DESCRIPTION:Nettwerk Music Group Inc.
+DESCRIPTION:Nettwerk Music Group
 END:VEVENT
 BEGIN:VEVENT
 UID:helado-negro-and-so-percussion-paper-sky@novedades-discos
@@ -675,7 +675,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Bess Atwell – Cut a Figure
-DESCRIPTION:Nettwerk Music Group Inc.
+DESCRIPTION:Nettwerk Music Group
 END:VEVENT
 BEGIN:VEVENT
 UID:lanterns-on-the-lake-theres-a-bird-in-my-ribcage@novedades-discos

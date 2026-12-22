@@ -53,7 +53,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Dynazty – Dark Arts
-DESCRIPTION:Napalm
+DESCRIPTION:Napalm Records
 END:VEVENT
 BEGIN:VEVENT
 UID:dawn-of-solace-skeletons@novedades-discos
@@ -103,7 +103,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Heathen – Lifetime in Hell
-DESCRIPTION:Napalm
+DESCRIPTION:Napalm Records
 END:VEVENT
 BEGIN:VEVENT
 UID:divide-and-dissolve-for-when-i-forget-to-breathe@novedades-discos
@@ -185,7 +185,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Battlesnake – Bogpocalypse and the Annihilation of Lucifer
-DESCRIPTION:[no label]
+DESCRIPTION:
 END:VEVENT
 BEGIN:VEVENT
 UID:bruce-dickinson-psychogod@novedades-discos
@@ -215,7 +215,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270424
 SUMMARY:Primal Fear – Shadow Riders
-DESCRIPTION:Reigning Phoenix
+DESCRIPTION:Reigning Phoenix Music
 END:VEVENT
 BEGIN:VEVENT
 UID:defecto-72-minutes@novedades-discos
@@ -315,7 +315,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Seven Kingdoms – Sono Sola
-DESCRIPTION:Reigning Phoenix
+DESCRIPTION:Reigning Phoenix Music
 END:VEVENT
 BEGIN:VEVENT
 UID:words-of-farewell-heirs-to-apathy@novedades-discos
@@ -435,7 +435,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Reliqa – High Risk Thoughts
-DESCRIPTION:Nuclear Blast Records
+DESCRIPTION:Nuclear Blast
 END:VEVENT
 BEGIN:VEVENT
 UID:kerry-king-end-of-all-gods@novedades-discos
@@ -525,7 +525,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270410
 SUMMARY:Fear Factory – Roboticist
-DESCRIPTION:Nuclear Blast Records
+DESCRIPTION:Nuclear Blast
 END:VEVENT
 BEGIN:VEVENT
 UID:delain-lyra@novedades-discos
@@ -565,7 +565,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Orden Ogan – Lords of the Grave
-DESCRIPTION:Reigning Phoenix
+DESCRIPTION:Reigning Phoenix Music
 END:VEVENT
 BEGIN:VEVENT
 UID:obsessed-live-fast-love-hard-die-free@novedades-discos
@@ -575,7 +575,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:The Obsessed – Live Fast\, Love Hard\, Die Free
-DESCRIPTION:Heavy Psych Sounds Records
+DESCRIPTION:Heavy Psych Sounds
 END:VEVENT
 BEGIN:VEVENT
 UID:enforcer-metal-commandments@novedades-discos
@@ -585,7 +585,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:Enforcer – Metal Commandments
-DESCRIPTION:Napalm
+DESCRIPTION:Napalm Records
 END:VEVENT
 BEGIN:VEVENT
 UID:dragonforce-dragonforce@novedades-discos
@@ -595,7 +595,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:DragonForce – DragonForce
-DESCRIPTION:Napalm
+DESCRIPTION:Napalm Records
 END:VEVENT
 BEGIN:VEVENT
 UID:tesseract-arc-one-obscura@novedades-discos
@@ -615,7 +615,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270403
 SUMMARY:Korpiklaani – Kaarne
-DESCRIPTION:Napalm
+DESCRIPTION:Napalm Records
 END:VEVENT
 BEGIN:VEVENT
 UID:bombus-no-magic@novedades-discos
@@ -625,6 +625,6 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270604
 DTEND;VALUE=DATE:20270605
 SUMMARY:Bombus – No Magic
-DESCRIPTION:Black Lodge
+DESCRIPTION:Black Lodge Records
 END:VEVENT
 END:VCALENDAR

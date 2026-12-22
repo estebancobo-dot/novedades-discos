@@ -13,7 +13,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Sam Amidon – Willing Brother Knowing
-DESCRIPTION:River Lea Records
+DESCRIPTION:River Lea
 END:VEVENT
 BEGIN:VEVENT
 UID:olivia-wolf-snake-of-diamonds@novedades-discos
@@ -176,7 +176,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Gillian Welch & David Rawlings – Boots No. 3: The Hickory Show
-DESCRIPTION:Acony Records
+DESCRIPTION:Acony
 END:VEVENT
 BEGIN:VEVENT
 UID:gillian-welch-and-david-rawlings-boots-3-the-hickory-show@novedades-dis
@@ -209,7 +209,7 @@ DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Stephen Wilson Jr. – Impressiøn of a Human // Children of the C
  ørnerman
-DESCRIPTION:Big Loud
+DESCRIPTION:Big Loud Records
 END:VEVENT
 BEGIN:VEVENT
 UID:ollee-owens-from-now-on@novedades-discos
@@ -389,6 +389,6 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:Mo Pitney – Outskirts of Town
-DESCRIPTION:Curb
+DESCRIPTION:Curb Records
 END:VEVENT
 END:VCALENDAR

@@ -23,7 +23,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Sam Amidon – Willing Brother Knowing
-DESCRIPTION:River Lea Records
+DESCRIPTION:River Lea
 END:VEVENT
 BEGIN:VEVENT
 UID:steve-hackett-through-a-sea-of-flames@novedades-discos
@@ -183,7 +183,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Dynazty – Dark Arts
-DESCRIPTION:Napalm
+DESCRIPTION:Napalm Records
 END:VEVENT
 BEGIN:VEVENT
 UID:dawn-of-solace-skeletons@novedades-discos
@@ -223,7 +223,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Guided By Voices – Speculation and Gossip
-DESCRIPTION:Guided By Voices Inc
+DESCRIPTION:Guided by Voices Inc.
 END:VEVENT
 BEGIN:VEVENT
 UID:dream-theater-living-the-dream-live-in-santiago@novedades-discos
@@ -283,7 +283,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Heathen – Lifetime in Hell
-DESCRIPTION:Napalm
+DESCRIPTION:Napalm Records
 END:VEVENT
 BEGIN:VEVENT
 UID:cleopatrick-big-onee@novedades-discos
@@ -433,7 +433,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Asia – Alpha – Live in England
-DESCRIPTION:Frontiers
+DESCRIPTION:Frontiers Music Srl
 END:VEVENT
 BEGIN:VEVENT
 UID:grogans-kiss-me-stupid@novedades-discos
@@ -463,7 +463,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Amble – Love and All Its Wares
-DESCRIPTION:Warner
+DESCRIPTION:Warner Records
 END:VEVENT
 BEGIN:VEVENT
 UID:m-h-aol-slander@novedades-discos
@@ -565,7 +565,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Battlesnake – Bogpocalypse and the Annihilation of Lucifer
-DESCRIPTION:[no label]
+DESCRIPTION:
 END:VEVENT
 BEGIN:VEVENT
 UID:big-thief-horsepower@novedades-discos
@@ -735,7 +735,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270423
 DTEND;VALUE=DATE:20270424
 SUMMARY:Primal Fear – Shadow Riders
-DESCRIPTION:Reigning Phoenix
+DESCRIPTION:Reigning Phoenix Music
 END:VEVENT
 BEGIN:VEVENT
 UID:dancing-plague-endlessness@novedades-discos
@@ -1065,7 +1065,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Seven Kingdoms – Sono Sola
-DESCRIPTION:Reigning Phoenix
+DESCRIPTION:Reigning Phoenix Music
 END:VEVENT
 BEGIN:VEVENT
 UID:painted-vein-sinners-paradise@novedades-discos
@@ -1195,7 +1195,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Palaye Royale – Amsterdamage
-DESCRIPTION:Sumerian
+DESCRIPTION:Sumerian Records
 END:VEVENT
 BEGIN:VEVENT
 UID:laurel-crying-on-the-tennis-court@novedades-discos
@@ -1286,16 +1286,6 @@ DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:Words of Farewell – Heirs to Apathy
 DESCRIPTION:Words Of Farewell
-END:VEVENT
-BEGIN:VEVENT
-UID:kenneth-james-gibson-liturgies-of-erosion-and-return@novedades-discos
-DTSTAMP:20261221T000000Z
-LAST-MODIFIED:20261221T000000Z
-SEQUENCE:739971
-DTSTART;VALUE=DATE:20270120
-DTEND;VALUE=DATE:20270121
-SUMMARY:Kenneth James Gibson – Liturgies of Erosion and Return
-DESCRIPTION:Past Inside the Present
 END:VEVENT
 BEGIN:VEVENT
 UID:valley-do-you-need-to-be-entertained@novedades-discos
@@ -1640,7 +1630,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:SNAYX – Greed
-DESCRIPTION:Nettwerk Music Group Inc.
+DESCRIPTION:Nettwerk Music Group
 END:VEVENT
 BEGIN:VEVENT
 UID:marika-hackman-false-dogs@novedades-discos
@@ -1760,7 +1750,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Reliqa – High Risk Thoughts
-DESCRIPTION:Nuclear Blast Records
+DESCRIPTION:Nuclear Blast
 END:VEVENT
 BEGIN:VEVENT
 UID:pulled-apart-by-horses-dopamine-hits@novedades-discos
@@ -1831,7 +1821,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Gillian Welch & David Rawlings – Boots No. 3: The Hickory Show
-DESCRIPTION:Acony Records
+DESCRIPTION:Acony
 END:VEVENT
 BEGIN:VEVENT
 UID:gillian-welch-and-david-rawlings-boots-3-the-hickory-show@novedades-dis
@@ -1932,7 +1922,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Bess Atwell – Cut a Figure
-DESCRIPTION:Nettwerk Music Group Inc.
+DESCRIPTION:Nettwerk Music Group
 END:VEVENT
 BEGIN:VEVENT
 UID:as-i-lay-dying-as-i-lay-dying@novedades-discos
@@ -2142,7 +2132,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270409
 DTEND;VALUE=DATE:20270410
 SUMMARY:Fear Factory – Roboticist
-DESCRIPTION:Nuclear Blast Records
+DESCRIPTION:Nuclear Blast
 END:VEVENT
 BEGIN:VEVENT
 UID:delain-lyra@novedades-discos
@@ -2185,7 +2175,7 @@ DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Stephen Wilson Jr. – Impressiøn of a Human // Children of the C
  ørnerman
-DESCRIPTION:Big Loud
+DESCRIPTION:Big Loud Records
 END:VEVENT
 BEGIN:VEVENT
 UID:ollee-owens-from-now-on@novedades-discos
@@ -2486,7 +2476,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Tommy Castro – Can't Stop Now
-DESCRIPTION:Alligator Records
+DESCRIPTION:Alligator
 END:VEVENT
 BEGIN:VEVENT
 UID:orden-ogan-lords-of-the-grave@novedades-discos
@@ -2496,7 +2486,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Orden Ogan – Lords of the Grave
-DESCRIPTION:Reigning Phoenix
+DESCRIPTION:Reigning Phoenix Music
 END:VEVENT
 BEGIN:VEVENT
 UID:shudder-to-think-yes-machine@novedades-discos
@@ -2577,7 +2567,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:The 69 Eyes – Acustica
-DESCRIPTION:BlkIIBlk
+DESCRIPTION:BlkIIBlk Records
 END:VEVENT
 BEGIN:VEVENT
 UID:extreme-paris-rising@novedades-discos
@@ -2597,7 +2587,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:Mo Pitney – Outskirts of Town
-DESCRIPTION:Curb
+DESCRIPTION:Curb Records
 END:VEVENT
 BEGIN:VEVENT
 UID:zeke-thunder-in-the-ozarks@novedades-discos
@@ -2617,7 +2607,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:The Obsessed – Live Fast\, Love Hard\, Die Free
-DESCRIPTION:Heavy Psych Sounds Records
+DESCRIPTION:Heavy Psych Sounds
 END:VEVENT
 BEGIN:VEVENT
 UID:nelson-amazing@novedades-discos
@@ -2627,7 +2617,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:Nelson – Amazing
-DESCRIPTION:Frontiers Music
+DESCRIPTION:Frontiers Music Srl
 END:VEVENT
 BEGIN:VEVENT
 UID:enforcer-metal-commandments@novedades-discos
@@ -2637,7 +2627,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:Enforcer – Metal Commandments
-DESCRIPTION:Napalm
+DESCRIPTION:Napalm Records
 END:VEVENT
 BEGIN:VEVENT
 UID:dragonforce-dragonforce@novedades-discos
@@ -2647,7 +2637,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:DragonForce – DragonForce
-DESCRIPTION:Napalm
+DESCRIPTION:Napalm Records
 END:VEVENT
 BEGIN:VEVENT
 UID:tesseract-arc-one-obscura@novedades-discos
@@ -2697,7 +2687,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270403
 SUMMARY:Korpiklaani – Kaarne
-DESCRIPTION:Napalm
+DESCRIPTION:Napalm Records
 END:VEVENT
 BEGIN:VEVENT
 UID:bombus-no-magic@novedades-discos
@@ -2707,6 +2697,6 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270604
 DTEND;VALUE=DATE:20270605
 SUMMARY:Bombus – No Magic
-DESCRIPTION:Black Lodge
+DESCRIPTION:Black Lodge Records
 END:VEVENT
 END:VCALENDAR

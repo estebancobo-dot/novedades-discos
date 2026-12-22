@@ -33,7 +33,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
 SUMMARY:Dynazty – Dark Arts
-DESCRIPTION:Napalm
+DESCRIPTION:Napalm Records
 END:VEVENT
 BEGIN:VEVENT
 UID:thundermother-mothers-of-thunder@novedades-discos
@@ -83,7 +83,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Asia – Alpha – Live in England
-DESCRIPTION:Frontiers
+DESCRIPTION:Frontiers Music Srl
 END:VEVENT
 BEGIN:VEVENT
 UID:psychedelic-porn-crumpets-eudaemonia@novedades-discos
@@ -124,7 +124,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270219
 DTEND;VALUE=DATE:20270220
 SUMMARY:Battlesnake – Bogpocalypse and the Annihilation of Lucifer
-DESCRIPTION:[no label]
+DESCRIPTION:
 END:VEVENT
 BEGIN:VEVENT
 UID:airbag-while-evading-attackers@novedades-discos
@@ -164,7 +164,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Palaye Royale – Amsterdamage
-DESCRIPTION:Sumerian
+DESCRIPTION:Sumerian Records
 END:VEVENT
 BEGIN:VEVENT
 UID:clutch-wasted-lands@novedades-discos
@@ -285,7 +285,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:The 69 Eyes – Acustica
-DESCRIPTION:BlkIIBlk
+DESCRIPTION:BlkIIBlk Records
 END:VEVENT
 BEGIN:VEVENT
 UID:extreme-paris-rising@novedades-discos
@@ -315,7 +315,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:Nelson – Amazing
-DESCRIPTION:Frontiers Music
+DESCRIPTION:Frontiers Music Srl
 END:VEVENT
 BEGIN:VEVENT
 UID:mavis-chrysalis@novedades-discos

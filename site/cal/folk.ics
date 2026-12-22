@@ -13,7 +13,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Sam Amidon – Willing Brother Knowing
-DESCRIPTION:River Lea Records
+DESCRIPTION:River Lea
 END:VEVENT
 BEGIN:VEVENT
 UID:olivia-wolf-snake-of-diamonds@novedades-discos
@@ -53,7 +53,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Amble – Love and All Its Wares
-DESCRIPTION:Warner
+DESCRIPTION:Warner Records
 END:VEVENT
 BEGIN:VEVENT
 UID:adeline-hotel-source-of-magic@novedades-discos
@@ -334,7 +334,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
 SUMMARY:Gillian Welch & David Rawlings – Boots No. 3: The Hickory Show
-DESCRIPTION:Acony Records
+DESCRIPTION:Acony
 END:VEVENT
 BEGIN:VEVENT
 UID:gillian-welch-and-david-rawlings-boots-3-the-hickory-show@novedades-dis
@@ -365,7 +365,7 @@ SEQUENCE:739971
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 SUMMARY:Bess Atwell – Cut a Figure
-DESCRIPTION:Nettwerk Music Group Inc.
+DESCRIPTION:Nettwerk Music Group
 END:VEVENT
 BEGIN:VEVENT
 UID:cloudy-june-berlin-melancholia@novedades-discos
