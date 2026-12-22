@@ -54,7 +54,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Encontrado: 22-dic: hecho y probado en local con ese disco; falta verlo publicado
 8. **N9.578** · en curso — Combinaciones de filtros y búsquedas al azar, comparadas con lo que sale de contar en los datos por separado (mensaje 497: hay cientos de combinaciones y no se probaban).
    - Se comprueba: En cada subida, 60 combinaciones y 30 búsquedas en cuatro tamaños de pantalla; quitar a propósito el filtro de país la pone en rojo
-   - Encontrado: 22-dic: más de 500 combinaciones y 300 búsquedas en local, ninguna mal; y las 128 pantallas de «Lo mejor» por género y año. Falta verla en verde en GitHub
+   - Encontrado: 22-dic: más de 500 combinaciones y 300 búsquedas en local, ninguna mal; y las 128 pantallas de «Lo mejor» por género y año. Encontró dos fallos de la web, ya corregidos con su prueba: al volver atrás a otras fechas se apagaba «Destacados» (151 discos en vez de 20), y un error de JavaScript al cambiar de pantalla muy rápido. Falta verla en verde en GitHub
 
 ## 4. Que una carga no pierda datos ni publique algo peor (5)
 

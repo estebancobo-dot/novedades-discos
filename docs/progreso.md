@@ -2,7 +2,7 @@
 
 **Qué sigue:** `python -m scraper.tareas --siguiente`. Enseña la tarea, qué documento leer antes y cómo se comprueba. La lista entera, en orden, está en `docs/tareas.md`.
 
-**Hecho hoy:** repaso de todos los ficheros de código, configuración, procesos, documentos y pruebas (`data/revision_ficheros.yaml`); de 664 tareas abiertas a 129, cada una decidida con su motivo
+**Hecho hoy:** repaso de todos los ficheros de código, configuración, procesos, documentos y pruebas (`data/revision_ficheros.yaml`); de 664 tareas abiertas a 45, cada una decidida con su motivo
 (`data/tareas_cerradas.yaml`); documentos rehechos.
 
 **En la web:** publicado el 22-dic el arreglo del parpadeo al recargar y del salto de la portada de la ficha. **Las fotos no están arregladas en todas las pantallas**: es el bloque 1.
@@ -16,7 +16,10 @@ Publicadas y comprobadas el 22-dic: N9.473 (tema), N9.125 (notas con guion) y N9
 **Publicado el 22-dic a las 18:08 UTC y comprobado desde la sesión** (74 pruebas de pantalla en verde): el freno de discos perdidos (N9.106-B4), cargas que no se quedan a medias (N9.81-C-T-A7, N9.452), 13 grabaciones de radio (N9.540) y 127
 reediciones o titulares mal leídos fuera (N9.571), series que llenan un día (N9.498), artistas seguidos (N9.570), accesibilidad en cada subida (N9.521, N9.553, N9.545), semanas y meses sin bajar el año (N9.573) y sin `data/fichas` (N9.506).
 **En `main` desde la tarde del 22-dic, se ve tras la próxima carga**: revistas bien leídas y repetidos (N9.574), Deezer por el enlace exacto (N9.103-2.9), la API de WordPress (N9.402), una carga
-que falla no pierde lo leído (N9.403), foto de artista directa de Deezer (N9.531), y lo que se llama «metal», «blues» o «country» no acaba en otra familia (N9.422). Siguiente paso: volcado de artistas y, con él, la carga incremental (`ref=main`).
+que falla no pierde lo leído (N9.403), foto de artista directa de Deezer (N9.531), y lo que se llama «metal», «blues» o «country» no acaba en otra familia (N9.422). La carga incremental (51190964212) corre desde las 22:53 UTC.
+**Noche del 22-dic:** `artistas.py` partido en seis (N9.559); la web que se rehace sola ya no se guarda en `datos` (N9.81-D-D.3.2: hace falta `python -m scraper.web` tras `ramas superponer`); portadas de reseña para discos que ya
+tienen género (N9.576); fotos retiradas por Deezer (N9.577); combinaciones de filtros al azar contra los datos (N9.578). Discogs (descargas) y, desde las 23:03, la API de Deezer responden 403 a GitHub: no insistir ni buscar otra vía.
+Trampa: la carga instala las librerías después de traer el código de `main`; antes usaba la lista vieja de `datos` y se caía con una librería nueva.
 Decidido y medido: los datos siguen en ficheros por pantalla (N9.507, `docs/arquitectura.md`). Las dos cuentas de peticiones cumplidas ya son una (N9.103-7.10).
 Trampa: en GitHub, `playwright install --with-deps` se cuelga si el servidor de Ubuntu va lento; por eso existe `scripts/instalar_chromium.sh`.
 Mensaje 498: no reinventar, mirar primero lo que ya existe. Mensajes 501 y 502: comparados Svelte, Preact, Pagefind y MiniSearch con lo propio (tablas en `docs/web.md`): se queda lo propio; seguir solo encadenando tareas. Antes de subir algo de la web, pasar la puerta en local (`validar --puerta`): el 22-dic paró una publicación por un texto sin usar. Al mover algo de sitio, buscar en `tests/e2e/web.mjs` quien lo mire: la página de artista salió roja por eso. Caducidad de los datos de artista repartida (ninguna semana pasa del 15 %). La base de datos (N9.101), más adelante por decisión del usuario (mensaje 489). ReGen, apagada: su robots.txt no permite leer las reseñas.
@@ -26,7 +29,7 @@ falta que el usuario genere otra. No reescribir el historial sin permiso.
 **Solo los años del catálogo** (22-dic, mensaje 479): no trabajar en 2019 a 2024.
 Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida principal.
 
-**Datos:** la carga completa terminó el 22-dic a las 04:49 UTC y está publicada. No hay ninguna en marcha.
+**Datos:** la carga completa terminó el 22-dic a las 04:49 UTC y está publicada. La incremental del 22-dic por la noche está en marcha.
 
 **Al acabar un paso:** actualizar este fichero (corregir, no añadir debajo), cerrar la tarea con su prueba y subir.
 
