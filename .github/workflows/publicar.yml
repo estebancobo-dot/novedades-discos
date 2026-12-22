@@ -82,14 +82,14 @@ jobs:
       # Aun así, la publicación a veces no lo ve (29-nov, #23: la API lo listaba y deploy-pages no, medio segundo
       # después): si falla, se espera y se intenta una segunda vez; si vuelve a fallar, la ejecución sale en rojo.
       - id: deploy
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
         continue-on-error: true
       - name: Esperar antes del segundo intento
         if: steps.deploy.outcome == 'failure'
         run: sleep 30
       - id: deploy2
         if: steps.deploy.outcome == 'failure'
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
       # ---- La web PUBLICADA funciona (navegador real, español e inglés): si no, la ejecución sale en rojo ----
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         with: {node-version: 22}
