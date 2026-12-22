@@ -141,7 +141,8 @@ function analizar(frames) {
     if (CDP && red4g) await c.send('Network.emulateNetworkConditions', { offline: false, downloadThroughput: BW, uploadThroughput: BW / 3, latency: 170 });
     return { ctx, p, c, cov };
   }
-  const listo = (p, n = 20) => p.waitForFunction(m => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelectorAll('#contenido .tarjeta').length >= m, n, { timeout: 90000 });
+  // (la pantalla está entera: ya sale «Ver más». Pedir 60 tarjetas fallaba a principio de semana: el 22-dic la portada tenía 35)
+  const listo = (p, n = 20) => p.waitForFunction(m => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#mas') && document.querySelectorAll('#contenido .tarjeta').length >= m, n, { timeout: 90000 });
   const recoger = async p => { const f = await p.evaluate(() => ({ frames: __f.frames.slice(), rec: __f.rec, recK: __f.recK, loafMax: __f.loafMax, cls: __f.cls, shifts: __f.shifts || [], altos: __f.altos || [], lcp: __f.lcp, fcp: __f.fcp, ev: __f.evMax, ficha: __f.ficha })); return { ...f, ...analizar(f.frames) }; };
 
   const pres_img = (() => { const y = fs.readFileSync(path.join(__dirname, '../../data/presupuesto_rendimiento.yaml'), 'utf8'), n = k => { const m = y.match(new RegExp('^' + k + ':\\s*([\\d.]+)', 'm')); return m ? +m[1] : undefined; }; return { alto: n('fluidez_img_ratio_alto'), bajo: n('fluidez_img_ratio_bajo') }; })();
@@ -160,7 +161,7 @@ function analizar(frames) {
       const r2 = await recoger(p); corridas.recarga.push({ ...r2, listo_ms: ms2, portadas: cov.n, portadas_kb: cov.kb });
       await ctx.close(); }
     // 3. navegación: lista → ficha → cerrar; lista → artista → atrás
-    { const { ctx, p, cov } = await abrir(false); await p.goto(BASE); await listo(p, 30); await p.waitForTimeout(1200);      // (30 y no 60: con pocos discos esa semana la portada entera tiene 54 tarjetas)
+    { const { ctx, p, cov } = await abrir(false); await p.goto(BASE); await listo(p); await p.waitForTimeout(1200);
       const id = await p.evaluate(() => document.querySelector('#contenido .tarjeta[data-portada]')?.dataset.id || document.querySelector('#contenido .tarjeta').dataset.id);
       await p.evaluate(() => { __f.reset(); __f.ficha = { pintada: null, vacios: 0, t: performance.now() - __f.t0 }; });
       await p.evaluate(i => document.querySelector(`#contenido .tarjeta[data-id="${i}"]`).click(), id);
@@ -172,14 +173,14 @@ function analizar(frames) {
       const nom = await p.evaluate(i => POR_ID[i].artista, id);
       await p.evaluate(n => irArtista(n), nom); await p.waitForSelector('.artista-cab', { timeout: 30000 }); await p.waitForTimeout(1200);
       const alArt = await recoger(p); await p.evaluate(() => { __f.reset(); });
-      await p.evaluate(() => history.back()); await listo(p, 30); await p.waitForTimeout(1500);
+      await p.evaluate(() => history.back()); await listo(p); await p.waitForTimeout(1500);
       const vuelta = await recoger(p);
       corridas.navegacion.push({ ficha_portada_pintada_ms: fich && fich.pintada != null ? Math.round(fich.pintada - fich.t) : 99999, ficha_fotogramas_vacios: fich ? fich.vacios : 0,
         ficha_recreadas: ant.rec, cerrar_recreadas: atras.rec, cerrar_salto_y_px: saltoY(atras.frames), cerrar_repintados: repintados(atras.frames), cerrar_destellos: atras.destellos, cerrar_loaf_ms: Math.round(atras.loafMax), artista_loaf_ms: Math.round(alArt.loafMax),
         volver_recreadas: vuelta.rec, _k: [atras.recK, vuelta.recK], volver_destellos: vuelta.destellos, volver_loaf_ms: Math.round(vuelta.loafMax), volver_rotas: vuelta.rotas, evento_max_ms: Math.round(Math.max(ant.ev, atras.ev, alArt.ev, vuelta.ev)) });
       await ctx.close(); }
     // 4. scroll rápido: 8 deslizamientos de 1.000 px en 0,9 s desde arriba
-    { const { ctx, p, cov } = await abrir(false); await p.goto(BASE); await listo(p, 60); await p.waitForTimeout(2500);
+    { const { ctx, p, cov } = await abrir(false); await p.goto(BASE); await listo(p); await p.waitForTimeout(2500);
       await p.evaluate(() => { scrollTo(0, 0); __f.reset(); }); await p.waitForTimeout(400); cov.n = 0; cov.kb = 0;
       await p.mouse.move(200, 400); for (let i = 0; i < 8; i++) { await p.mouse.wheel(0, 1000); await p.waitForTimeout(110); }
       const cob = {}; const t0 = Date.now();
@@ -189,7 +190,7 @@ function analizar(frames) {
       await ctx.close(); }
     // 5. N9.91: desplazamiento a ritmo NORMAL (1.200 px/s durante 3,3 s, como un dedo que lee). Lo que se ve es la fracción del tiempo con portadas a la vista aún sin pintar
     //    (con el cargador de 40 % y 150 ms de N9.94 salía 15–31 %; con el «lazy» nativo y con el actual, 0) y el tiempo máximo que una portada visible espera.
-    { const { ctx, p, c, cov } = await abrir(false); await p.goto(BASE); await listo(p, 60); await p.waitForTimeout(2500);
+    { const { ctx, p, c, cov } = await abrir(false); await p.goto(BASE); await listo(p); await p.waitForTimeout(2500);
       await p.evaluate(() => { scrollTo(0, 0); }); await p.waitForTimeout(500); await p.evaluate(() => __f.reset());
       const ini = Date.now(); let ult = ini; while (Date.now() - ini < 3300) { await new Promise(r => setTimeout(r, 16)); const a = Date.now(), dt = (a - ult) / 1000; ult = a; if (c) await c.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 200, y: 400, deltaX: 0, deltaY: 1200 * dt }); else await p.mouse.wheel(0, 1200 * dt); }
       await p.waitForTimeout(1500);
@@ -198,7 +199,7 @@ function analizar(frames) {
       corridas.scroll_normal.push({ sin_pintar_pct: visT ? Math.round(100 * sinT / visT) : 0, espera_max_ms: Math.round(rachaMax), en_blanco: Math.max(...r.frames.map(f => f.n === 0 ? 1 : 0)) });
       await ctx.close(); }
     // 6. N9.102-4.1: nodos del documento tras 3 desplazamientos de una pantalla, y la mayor imagen y los hosts de imagen de todo el recorrido
-    { const { ctx, p, cov } = await abrir(false); await p.goto(BASE); await listo(p, 60); await p.waitForTimeout(1500);
+    { const { ctx, p, cov } = await abrir(false); await p.goto(BASE); await listo(p); await p.waitForTimeout(1500);
       const ini = await p.evaluate(() => document.getElementsByTagName('*').length);
       for (let i = 0; i < 3; i++) { await p.evaluate(() => scrollBy(0, innerHeight)); await p.waitForTimeout(900); }
       const nodos = await p.evaluate(() => ({ doc: document.getElementsByTagName('*').length, contenido: document.querySelectorAll('#contenido *').length, tarjetas: document.querySelectorAll('#contenido .tarjeta').length }));
@@ -207,7 +208,7 @@ function analizar(frames) {
       await ctx.close(); }
     // 7. N9.102-4.1: el buscador con un caso CON resultados. Con el índice ya cargado (como la segunda búsqueda de una visita) se mide desde que se escribe hasta ver sugerencias
     //    y desde Intro hasta ver las tarjetas del resultado; la primera búsqueda (que baja los años enteros) se mide aparte como «fría».
-    { const { ctx, p } = await abrir(false); await p.goto(BASE); await listo(p, 30); await p.waitForTimeout(1200);      // (30 y no 60: con pocos discos esa semana la portada entera tiene 54 tarjetas)
+    { const { ctx, p } = await abrir(false); await p.goto(BASE); await listo(p); await p.waitForTimeout(1200);
       const q = await p.evaluate(() => { const c = {}; for (const d of DATOS.discos) c[d.artista] = (c[d.artista] || 0) + 1; return Object.entries(c).filter(([a]) => a.length >= 5 && !/\d/.test(a)).sort((a, b) => b[1] - a[1])[0][0]; });
       const medir = async texto => p.evaluate(async v => {
         const caja = document.querySelector('#q'), t0 = performance.now(); caja.focus(); caja.value = v; caja.dispatchEvent(new Event('input', { bubbles: true }));

@@ -3168,9 +3168,9 @@ if (corre('C')) {
     const trasFicha = await quedan();
     const art = await p.evaluate(i => POR_ID[i].artista, id);
     await p.evaluate(a => irArtista(a), art); await p.waitForSelector('.artista-cab', { timeout: 30000 }); await p.waitForTimeout(500);
-    await p.evaluate(() => history.back()); await p.waitForFunction(() => document.querySelectorAll('#contenido .tarjeta').length > 30 && !document.querySelector('.artista-cab')); await p.waitForTimeout(900);
+    await p.evaluate(() => history.back()); await p.waitForFunction(() => document.querySelectorAll('#contenido .tarjeta').length > 15 && !document.querySelector('.artista-cab')); await p.waitForTimeout(900);
     const trasArtista = await quedan();
-    comprobar(n >= 20 && trasFicha === n && trasArtista >= n - 1, `N9.94 (F4): de ${n} imágenes de tarjeta marcadas siguen siendo las mismas ${trasFicha} tras abrir y cerrar la ficha y ${trasArtista} tras ir a un artista y volver`, 'X134');
+    comprobar(n >= 10 && trasFicha === n && trasArtista >= n - 1, `N9.94 (F4): de ${n} imágenes de tarjeta marcadas siguen siendo las mismas ${trasFicha} tras abrir y cerrar la ficha y ${trasArtista} tras ir a un artista y volver`, 'X134');
     await ctx.close();
   }
   // X135 (F5): la portada de la ficha es la misma dirección que ya se ve en el listado (sin pedir otra) y sale pintada en el primer fotograma
@@ -3195,7 +3195,7 @@ if (corre('C')) {
     await p.waitForTimeout(3000);
     const fin = await p.evaluate(() => { let vis = 0, pint = 0; for (const c of document.querySelectorAll('#contenido .tarjeta[data-portada]')) { const r = c.getBoundingClientRect(); if (r.height < 20 || r.bottom < 0 || r.top > innerHeight) continue; vis++; const i = c.querySelector('img'); if (i && i.complete && i.naturalWidth > 0) pint++; } return { vis, pint }; });
     const dz = reqs.filter(u => /dzcdn/.test(u));
-    comprobar(ini.diferidas >= 20 && ini.conSrc <= 40 && fin.vis > 0 && fin.pint === fin.vis && reqs.length <= 40 && (!dz.length || dz.every(u => /\.webp$/.test(u))) && /OBSERVADOR_PORTADAS/.test(appJs),
+    comprobar(ini.diferidas >= Math.min(20, ini.tarjetas / 3) && ini.conSrc <= 40 && fin.vis > 0 && fin.pint === fin.vis && reqs.length <= 40 && (!dz.length || dz.every(u => /\.webp$/.test(u))) && /OBSERVADOR_PORTADAS/.test(appJs),
       `N9.94 (F6): ${ini.diferidas} portadas sin pedir de ${ini.tarjetas} tarjetas y ${ini.conSrc} con src; tras un scroll rápido se pidieron ${reqs.length} (máx. 40; sin el cargador eran 48), ${fin.pint} de ${fin.vis} visibles pintadas a los 3 s, Deezer en webp (${dz.length} peticiones)`, 'X136');
     await ctx.close();
   }
