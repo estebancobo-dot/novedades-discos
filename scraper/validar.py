@@ -807,6 +807,31 @@ def estado_presupuesto(ocup: list, u: dict) -> tuple[str, float, str, list]:
             [f"{t}: {m / 1e6:.2f} MB de {p / 1e6:.2f} ({pct:.0f} %)" for pct, t, m, p in ocup if pct >= aviso])
 
 
+def etiquetas_dominantes(discos: list[dict], pct_max: float, minimo: int) -> list[tuple[str, int, float]]:
+    """N9.542: etiquetas que, ellas solas, sostienen el género de demasiados discos (todas las usadas del disco son esa). Habría cazado a tiempo
+    vaporwave, R&B y los muros de ruido: si una sola está mal traducida, mete de golpe cientos de discos ajenos."""
+    from .util import normalizar
+    solas = Counter()
+    for d in discos:
+        ets = {normalizar(e["etiqueta"]) for e in d.get("evidencia") or [] if e.get("usada") and e.get("subgenero") and e.get("etiqueta")}
+        if len(ets) == 1:
+            solas[ets.pop()] += 1
+    return [(e, n, round(100 * n / len(discos), 1)) for e, n in solas.most_common() if n >= minimo and 100 * n / len(discos) > pct_max]
+
+
+@comprobacion
+def generos_apoyados(c):
+    """N9.542: ninguna etiqueta sostiene ella sola demasiados discos y hay pocos discos sin subgénero."""
+    if not c.discos:
+        return R("sin_datos", None, "sin discos")
+    u = c.umb.get("generos_apoyados") or {}
+    dom = etiquetas_dominantes(c.discos, float(u.get("etiqueta_sola_max_pct", 2)), int(u.get("minimo", 100)))
+    sin = 100 * sum(1 for d in c.discos if not d.get("subgeneros")) / len(c.discos)
+    tope = float(u.get("sin_subgenero_max_pct", 8))
+    ej = [f"«{e}» sostiene ella sola {n} discos ({p} %)" for e, n, p in dom] + ([f"{sin:.1f} % de los discos sin subgénero (tope {tope:g} %)"] if sin > tope else [])
+    return R("aviso" if ej else "ok", len(dom), f"etiquetas que sostienen solas demasiados discos; {sin:.1f} % sin subgénero", ej)
+
+
 @comprobacion
 def presupuesto_web(c):
     from .web.manifiesto import ocupacion
@@ -2582,6 +2607,10 @@ def calidad_artistas(c):
     cortadas = [m for m, e in cache.items() if len(e.get("discografia") or []) == 100 and not e.get("truncada") and (e.get("rg_leidos") or 0) < (e.get("rg_total") or 101)]      # leídas todas (The Monkees, 119 de 119), 100 es casualidad
     if cortadas:
         fallos.append(f"{len(cortadas)} artistas con exactamente 100 filas de discografía sin marca truncada")
+    sin_total = sum(1 for e in cache.values() if e.get("fecha_discografia") and "rg_total" not in e)
+    valor["discografias_sin_total"] = sin_total          # N9.539: leídas con una sola página, sin saber cuántos discos hay
+    if sin_total > len(cache) * float(c.umb.get("discografias_sin_total_max_pct", 5)) / 100:
+        avisos.append(f"{sin_total} discografías leídas con una sola página: no consta si están enteras (N9.538)")
     discos = c.discos["discos"] if isinstance(c.discos, dict) else c.discos
     if discos:
         sin = sum(1 for d in discos if not (d.get("mbid_artistas") or []))

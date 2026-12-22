@@ -283,14 +283,16 @@ enlaces_resenas:
 busqueda_inversa:
   activo: true
   fuentes: [scm_resenas, americanauk, twangville, klof, americanahighways, metalplanet, bluesblast, bluesrockreview, punktastic,
-            quietus, sideline, regen, distortedsound, louderthanwar, psychedelicbaby, beatsperminute, folking]
+            quietus, sideline, regen, distortedsound, louderthanwar, psychedelicbaby, folking]
   dias_atras: 150          # discos de los últimos N días (y los próximos `dias_adelante`)
   dias_adelante: 0
   max_discos: 250
   min_resenas: 3           # N9.103-3.7: se busca para los discos con menos de N reseñas (antes solo los de 0)
-  no_es_resena: ['\binterview\b', '\bpremiere[sd]?\b', '\bnews\b', '\btour dates?\b', '\bannounces?\b', '\bplaylist\b', '\bbest of\b', '\bpodcast\b', '/(news|interviews?|features?|lists?)/']   # solo reseñas: titular o URL con esto no se acepta
+  no_es_resena: ['\binterview\b', '\bpremiere[sd]?\b', '\bnews\b', '\btour dates?\b', '\bannounces?\b', '\bplaylist\b', '\bbest of\b', '\bpodcast\b', '\breveals?\b.*\btrack ?list\b', '/(news|interviews?|features?|lists?)/']   # solo reseñas: titular o URL con esto no se acepta
   # N9.321: lista blanca: además de no encajar con `no_es_resena`, el titular o la dirección deben encajar con alguna de estas (vacía = todo vale)
   es_resena_blanca: ['review', 'reseña', 'rezension', 'critique', 'album', '\blp\b', '\bep\b']
+  # N9.550: la sección (categoría de WordPress) en la que la revista lo publica manda sobre lo anterior, por este orden. 22-dic: 29 de las 51 halladas eran noticias
+  secciones: {vetan: ['live', 'film', 'book', 'interview', 'video', 'pick'], aceptan: ['review'], descartan: ['news', 'feature', 'tour']}
   vetada_dias: 30          # N9.321: una web que prohíbe (robots) o bloquea se recuerda y no se vuelve a pedir en este tiempo
   # N9.321: índice local por revista (modo «indice»: se bajan sus posts, 100 por petición y retomable, y se casan en memoria con todos los
   # discos; coste ∝ posts de la revista, no discos × revistas). `buscador` = el modo antiguo (una pregunta por disco y revista).
@@ -512,6 +514,8 @@ validacion:
   # N9.308: el sitio publicado (site/) no pasa de 1 GB en GitHub Pages; aviso al 85 %, fallo al 95 %
   portadas_de_casa_pct_min: 98      # N9.527: parte de las portadas que sale de copias propias; por debajo, aviso
   tamano_sitio: {limite_mib: 1024, aviso_pct: 70, fallo_pct: 90}
+  generos_apoyados: {etiqueta_sola_max_pct: 3, minimo: 100, sin_subgenero_max_pct: 8}      # N9.542
+  discografias_sin_total_max_pct: 5      # N9.539
   presupuesto_web: {aviso_pct: 70, fallo_pct: 90}      # N9.436: cuánto se acerca el fichero mayor de cada tipo a su tope (web.presupuesto_bytes)
   # Con la taxonomía de 9 familias (5-dic), una fuente de una familia también reseña estas otras (R13, coherencia con las fuentes)
   # N0.12: Get Ready to Rock y Louder (rock) reseñan también blues y folk; KLOF y Americana UK (americana) reseñan indie y rock experimental. Revisado a mano sobre una muestra: la clasificación es correcta.

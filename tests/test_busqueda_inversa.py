@@ -97,7 +97,7 @@ def test_i3_buscar_distingue_5xx_de_web_sin_buscador():
     with pytest.raises(SinBuscador):
         buscar(_Nav(_R(200, "<html>")), "https://x", "a", "b")
     assert buscar(_Nav(_R(200, '[{"link": "https://x/1", "title": {"rendered": "A &amp; B"}, "date": "2026-01-02T00:00"}]')),
-                  "https://x", "a", "b") == [{"url": "https://x/1", "titular": "A & B", "fecha": "2026-01-02"}]
+                  "https://x", "a", "b") == [{"url": "https://x/1", "titular": "A & B", "fecha": "2026-01-02", "categorias": []}]
 
 
 def test_i5_titulo_corto_y_fecha_lejana_no_valen():
@@ -194,3 +194,24 @@ def test_n9103_37_deficit_menos_de_tres_resenas_y_solo_resenas():
     assert not es_resena("Neon Macaw interview about Letters to Nora", "https://y/a", nor)
     assert not es_resena("Neon Macaw – Letters to Nora", "https://y/news/a", nor)
     assert es_resena("Neon Macaw – Letters to Nora review", "https://y/reviews/a", nor) and es_resena("x", None, None)
+
+
+def test_las_51_direcciones_revisadas_se_clasifican_bien():
+    """N9.550: 28 de las 51 «reseñas» halladas eran noticias, vídeos, conciertos o entrevistas: 0 malas aceptadas y ninguna buena perdida."""
+    import csv
+    from scraper.busqueda_inversa import _poner, es_resena
+    from scraper.config import RAIZ, cargar_config, cargar_yaml
+    from scraper.resenas import completar_resenas, no_son_resenas
+    cfg = cargar_config()["busqueda_inversa"]
+    blancas = {f["web"].split("//")[-1].removeprefix("www."): (f.get("busqueda_inversa") or {}).get("es_resena_blanca", cfg["es_resena_blanca"])
+               for f in cargar_yaml("data/fuentes.yaml")["fuentes"] if f.get("web") and f["id"] in cfg["fuentes"]}
+    with open(f"{RAIZ}/data/revision_resenas.csv", encoding="utf-8", newline="") as f:
+        filas = list(csv.DictReader(f))
+    mal = [(r["url"], r["veredicto"]) for r in filas if (r["veredicto"] == "reseña") != es_resena(
+        r["titular"], r["url"], cfg["no_es_resena"], blancas[r["url"].split("/")[2].removeprefix("www.")], r["categorias"].split(), cfg["secciones"])]
+    assert len(filas) == 51 and not mal, mal
+    # y las que ya estaban guardadas ni se publican ni se vuelven a poner
+    mala, buena = next(iter(no_son_resenas())), next(r["url"] for r in filas if r["veredicto"] == "reseña")
+    d = {"resenas": [{"fuente": "x", "url": mala}, {"fuente": "y", "url": buena}]}
+    completar_resenas(d, {})
+    assert [r["url"] for r in d["resenas"]] == [buena] and _poner({"resenas": []}, {"id": "x", "nombre": "X"}, mala, None) == 0

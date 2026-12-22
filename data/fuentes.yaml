@@ -144,7 +144,8 @@ fuentes:
 - id: popmatters
   nombre: PopMatters – reseñas de discos
   web: https://www.popmatters.com
-  activa: true                  # 11-dic (N0.27) la activó; 12-dic F1-07: su servidor (ModSecurity) responde 406 incluso a /robots.txt, así que no consta que el robots permita el feed; si la carga sale «bloqueada», apagarla (sin saltar el bloqueo)
+  activa: false
+  nota: "Apagada el 22-dic-2026: su servidor responde 406 a nuestro programa incluso en robots.txt (bloqueo) en todas las cargas; no se insiste. Sus críticas de Wikipedia siguen entrando"
   familia: todas
   rol: resena
   lector: rss
@@ -174,6 +175,7 @@ fuentes:
 
 - id: twangville
   nombre: Twangville
+  busqueda_inversa: {es_resena_blanca: []}      # N9.550: publica casi solo reseñas y no lo dice en el titular ni en la sección
   web: https://twangville.com
   familia: country
   rol: resena
@@ -1079,6 +1081,8 @@ fuentes:
     - '^##\s*\d+\.\s*(?P<artista>[^:«\n]+?):\s*«(?P<titulo>[^»]+)»'
 
 - id: bpm_mejores
+  activa: false
+  nota: "Apagada el 22-dic-2026: la dirección es ahora otra web (una aplicación para apuntar lo que se escucha), sin sus reseñas ni sus listas; comprobado a mano"
   nombre: Beats Per Minute – Top 50 albums
   web: https://beatsperminute.com
   familia: todas
@@ -1296,6 +1300,8 @@ fuentes:
 
 # ---- K6 (6-dic-2026): fuentes nuevas probadas con `python -m scraper.probar` (candidatas en data/fuentes_candidatas.yaml)
 - id: beatsperminute
+  activa: false
+  nota: "Apagada el 22-dic-2026: la dirección es ahora otra web (una aplicación para apuntar lo que se escucha), sin sus reseñas ni sus listas; comprobado a mano"
   nombre: Beats Per Minute – reseñas (indie)
   web: https://www.beatsperminute.com
   familia: indiepop
