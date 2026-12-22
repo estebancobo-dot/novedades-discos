@@ -154,10 +154,10 @@ Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o un
 - **La ficha pide fuera la foto grande casi siempre**: 13.184 a Deezer (0,4 a 1,4 s) y 4.008 a Cover Art Archive (6 a 8 s). De esas 4.008, **2.847 ya
   tienen en casa una copia de 500 px (`<id>@2x.jpg`) que se publica y ninguna línea de la web pide**.
 
-### Los tres sistemas de copia (`scraper/portadas.py`, 703 líneas)
+### Las copias dentro de la web (`scraper/portadas.py`)
 | | Qué copia | Formato | Cuántas | Peso | Topes |
 |---|---|---|---:|---:|---|
-| caa (`main`) | Cover Art Archive, solo discos sin foto de Deezer | jpg 250 y 500 px, ≤100 KB | 4.242 + 2.893 | ≈292 MB (estimado) | 600 por vez, 3 s entre peticiones, sin tope de tiempo |
+| caa | **retirada el 22-dic**: las copia `portadas_anio` en el repositorio de su año; las 4.242 que hay siguen hasta que estén las nuevas | jpg | 4.242 + 2.893 | ≈292 MB (estimado) | no pide nada |
 | ext (`copiar_ext`) | revistas | jpg 500 px | 343 | ≈10 MB | 400 por vez, sin tope de tiempo |
 | propia (`copiar_propias`) | cualquiera | webp 400 px, ≤24 KB (16 KB de media) | 10.247 | ≈165 MB | 6.000 y 3.000 s |
 | miniatura (`copiar_variantes`) | sale de la propia, sin red | webp 200 px, ≤10 KB (6 KB) | 10.247 | ≈62 MB | 12.000 y 1.800 s |
@@ -165,7 +165,7 @@ Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o un
 - Orden en `web/portadas.py:39-75`: propia → Deezer → caa → Bandcamp → ext. Con copia propia no se guarda foto de respaldo.
 - El nombre de la propia es la huella de la dirección de origen más «v2». Si un disco cambia de origen, se copia otra vez.
 - De 10.247 propias se usan 9.491: **756 huérfanas** (≈17 MB). De 4.242 de caa se usan 2.741.
-- Una foto de Cover Art Archive se copia dos veces: primero a caa y de ahí a propia (`_copia_local_grande`, línea 327).
+- Cover Art Archive: una petición cada 5 s y una ejecución de 5 h al día (3.600) como mucho (el 22-dic pidió parar tras 9.322 en un día a 3 s).
 - Reglas de respeto: 403, 429 o 503 paran ese sitio; robots.txt; 1,5 s entre peticiones al mismo sitio que no sea una red de imágenes; 404 y foto
   rota se apuntan en `data/portadas_*_sin.json` y no se repiten en 60 días; un fallo de red no se apunta. Hoy hay 1, 5 y 8 apuntadas.
 - `python -m scraper.portadas --seco` cuenta lo que falta y lo que pesaría, sin red.
