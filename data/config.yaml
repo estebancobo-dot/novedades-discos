@@ -177,6 +177,7 @@ reglas:
   # Si MusicBrainz no sabe el idioma: "mantener" (marcado como sin verificar) o "descartar".
   idioma_desconocido: mantener
   max_no_latino: 0.5          # N9.107: se descarta el disco si más de esta parte de las letras de artista+título no son latinas (solo discos en inglés)
+  max_no_latino_titulo: 0.7   # N9.107: y si lo es más de esta parte de las letras del título solo (un artista de nombre latino salvaba un título entero en japonés)
   # EP: se descarta si alguna fuente o MusicBrainz lo dice. Si nadie dice el
   # tipo, cuenta como EP con <= pistas_max_ep pistas.
   pistas_max_ep: 6
@@ -464,6 +465,7 @@ persistencia:
   fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb, indice_volcado_artistas, almacen_datos]
   git_rutas: [data, docs, site/data, site/rss, site/cal, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
   git_max_mb: 95                 # N9.487: un fichero más grande no se sube (GitHub rechaza la subida entera a partir de 100)
+  limite_carga_min: 310          # N9.450: minutos tras los que una carga se para sola y sigue en otra ejecución (GitHub corta a los 360; el trabajo, a los 355)
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 7    # una ejecución a medias más antigua no se reanuda; cada reanudación renueva el plazo (N9.302)
   semanal_automatica: false      # N9.517: true = si la última recogida tiene más de `validacion.datos_max_dias` − 1 días, la revisión diaria lanza la semanal
@@ -510,6 +512,7 @@ validacion:
   # N9.308: el sitio publicado (site/) no pasa de 1 GB en GitHub Pages; aviso al 85 %, fallo al 95 %
   portadas_de_casa_pct_min: 98      # N9.527: parte de las portadas que sale de copias propias; por debajo, aviso
   tamano_sitio: {limite_mib: 1024, aviso_pct: 70, fallo_pct: 90}
+  presupuesto_web: {aviso_pct: 70, fallo_pct: 90}      # N9.436: cuánto se acerca el fichero mayor de cada tipo a su tope (web.presupuesto_bytes)
   # Con la taxonomía de 9 familias (5-dic), una fuente de una familia también reseña estas otras (R13, coherencia con las fuentes)
   # N0.12: Get Ready to Rock y Louder (rock) reseñan también blues y folk; KLOF y Americana UK (americana) reseñan indie y rock experimental. Revisado a mano sobre una muestra: la clasificación es correcta.
   familias_afines: {country: [folk, blues, rock, indiepop], hardrock: [metal, rock, blues, folk], metal: [hardrock]}

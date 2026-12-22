@@ -53,7 +53,7 @@ def test_con_esquema_pone_el_campo_el_primero():
     assert manifiesto.con_esquema({"a": 1})["esquema"] == manifiesto.ESQUEMA
 
 
-def test_manifiesto_mide_por_tipo_y_falla_si_se_pasa(tmp_path):
+def test_manifiesto_mide_por_tipo_y_no_se_publica_si_se_pasa(tmp_path, capsys):
     (tmp_path / "data/anio").mkdir(parents=True)
     (tmp_path / "data/anio/2026.json").write_text("x" * 100)
     (tmp_path / "data/anio/2025.json").write_text("x" * 40)
@@ -61,9 +61,11 @@ def test_manifiesto_mide_por_tipo_y_falla_si_se_pasa(tmp_path):
     m = manifiesto.escribir_manifiesto(str(tmp_path), "2026-12-13", {"anio": 1000})
     j = json.loads((tmp_path / "data/manifiesto.json").read_text())
     assert j["esquema"] == manifiesto.ESQUEMA and j["tipos"]["anio"] == {"ficheros": 2, "bytes": 140, "mayor": 100, "presupuesto": 1000} and "inicio" in m
-    with pytest.raises(SystemExit) as e:
-        manifiesto.escribir_manifiesto(str(tmp_path), "2026-12-13", {"anio": 99})
-    assert "anio" in str(e.value)
+    manifiesto.escribir_manifiesto(str(tmp_path), "2026-12-13", {"anio": 99})          # N9.436: avisa y sigue; no deja una carga sin web
+    assert "anio" in capsys.readouterr().out
+    assert manifiesto.ocupacion(str(tmp_path), {"anio": 125})[0] == (80.0, "anio", 100, 125)
+    assert manifiesto.comparar_con_publicada(str(tmp_path), "file:///no/existe", 10, {"anio": 99}) == 1      # y no se publica
+    assert "demasiado grandes" in capsys.readouterr().out
 
 
 def test_no_se_publica_una_web_que_ha_perdido_discos(tmp_path, monkeypatch, capsys):

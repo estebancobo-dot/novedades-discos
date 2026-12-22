@@ -34,6 +34,7 @@ from .http import Caida, Navegador, guardar_json
 from .lectores import Item, ResultadoFuente, leer_fuente, primera_frase
 from .musicbrainz import MusicBrainz
 from .pipeline import identidad_ejecucion
+from .resenas import es_resena_por_url
 from .util import clave, fraccion_no_latina, limpiar, normalizar, parse_fecha, restar_meses
 
 NUMEROS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
@@ -105,9 +106,10 @@ def _huella(cfg: dict, ventana) -> str:
 
 def guardar_lectura(carpeta: str, res: ResultadoFuente, huella: str) -> None:
     os.makedirs(carpeta, exist_ok=True)
+    res.leida = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     items = [{k: _iso(v) for k, v in dataclasses.asdict(it).items()} for it in res.items]
     guardar_json(os.path.join(carpeta, f"{res.id}.json"),
-                 {"leida": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "huella": huella,
+                 {"leida": res.leida, "huella": huella,
                   "estado": res.estado, "detalle": res.detalle, "paginas": res.paginas, "items": items,
                   "fin": res.fin, "fecha_min": _iso(res.fecha_min), "leidas": res.leidas, "duplicados": res.duplicados,
                   "anteriores": res.anteriores, "aviso": res.aviso},
@@ -134,9 +136,16 @@ def cargar_lectura(carpeta: str, id_: str, huella: str, horas: float) -> Resulta
         fmin = dt.date.fromisoformat(d["fecha_min"]) if d.get("fecha_min") else None
         return ResultadoFuente(id_, d["estado"], d.get("detalle", ""), d.get("paginas", 0), items, d.get("fin", ""), fmin,
                                duplicados=int(d.get("duplicados") or 0), aviso=d.get("aviso") or "", leidas=int(d.get("leidas") or 0),
-                               anteriores=int(d.get("anteriores") or 0))
+                               anteriores=int(d.get("anteriores") or 0), leida=d["leida"])
     except (ValueError, KeyError, TypeError, OSError):
         return None          # lectura guardada dañada o de otra versión: se vuelve a leer
+
+
+def cuenta_en_historial(res: ResultadoFuente, contada: str | None) -> bool:
+    """N9.535: una lectura hecha antes de un corte y reutilizada al reanudar cuenta igual, una sola vez (se conoce por su momento)."""
+    if res.estado == "caida":
+        return False
+    return res.leida != contada if res.leida else "(lectura guardada)" not in res.detalle
 
 
 def evaluar_caida(historial: list, modo: str, n_items: int, cfg: dict | None = None) -> tuple[list, str | None]:
@@ -276,6 +285,11 @@ def fase_leer(c):
     items: list[Item] = []
     carpeta_lecturas = ruta(config["rutas"].get("cache_lecturas", "data/cache/lecturas"))
     horas_lectura = 0 if "--refrescar" in args else float(rec.get("horas_validez_lecturas", 30))
+    con_nota: dict[str, set] = defaultdict(set)      # N9.81-F1-44: direcciones de reseñas con la nota ya guardada
+    for d in datos_io.leer(config, "disco", []) or []:
+        for r in d.get("resenas") or []:
+            if r.get("nota") and r.get("url"):
+                con_nota[r["fuente"]].add(r["url"])
     leidas_f: list[int] = []                # N9.317: fuentes ya leídas (append es atómico entre hilos)
     def leer_una(f):
         huella = _huella(f, c.huella_ventana)
@@ -284,7 +298,7 @@ def fase_leer(c):
             res.detalle = (res.detalle + " (lectura guardada)").strip()
         else:
             try:
-                res = leer_fuente(nav, f, hoy, lectura_desde)
+                res = leer_fuente(nav, {**f, "con_nota": con_nota.get(f["id"]) or ()} if f.get("detalle") else f, hoy, lectura_desde)
             except Caida as e:              # A18: web sin respuesta; no se reintenta (otra espera inútil) y la recogida acabará parcial
                 res = ResultadoFuente(f["id"], "caida", f"sin respuesta: {str(e)[:200]}")
             except Exception as e:          # un fallo inesperado en una fuente no tumba la recogida
@@ -330,12 +344,14 @@ def fase_leer(c):
             estado["fuentes"][f["id"]]["robots_info"] = ri
         # A22: historial de items por modo y aviso si la fuente da muchos menos de lo habitual (una lectura guardada no cuenta dos veces)
         hist = (previo.get(f["id"]) or {}).get("historial_items") or []
-        if res.estado != "caida" and "(lectura guardada)" not in res.detalle:
+        contada = (previo.get(f["id"]) or {}).get("historial_leida")
+        if cuenta_en_historial(res, contada):
             hist, aviso = evaluar_caida(hist, modo_lectura, len(res.items), cfg_caida)
             if aviso:
                 log(f"  !! {f['id']}: {aviso}")
             estado["fuentes"][f["id"]]["aviso_caida"] = aviso
         estado["fuentes"][f["id"]]["historial_items"] = hist
+        estado["fuentes"][f["id"]]["historial_leida"] = res.leida or contada
         estado["fuentes"][f["id"]]["historial_aporta"] = (previo.get(f["id"]) or {}).get("historial_aporta") or []      # N9.103-1.6
         log(f"  {res.estado} · {len(res.items)} items · {res.detalle.strip()[:120]}")
         items.extend(res.items)
@@ -841,7 +857,7 @@ def _anadir_fuente(disco, it: Item, por_id):
     if not any(x["id"] == f["id"] for x in disco["fuentes"]):
         disco["fuentes"].append({"id": f["id"], "nombre": f["nombre"], "rol": f.get("rol"), "url": it.url or f.get("web"),
                                  "fecha": _iso(it.fecha_publicacion or (it.fecha if it.fecha_tipo != "lanzamiento" else None))})
-    if f.get("rol") == "resena" and not it.resenas_extra:
+    if (f.get("rol") == "resena" or es_resena_por_url(f, it.url)) and not it.resenas_extra:
         if not it.frase and it.extra:       # lectores de páginas: la descripción de la entrada
             it.frase = primera_frase(it.extra, quitar=f.get("frase_quitar"), artista=it.artista, titulo=it.titulo)
         previa = next((r for r in disco["resenas"] if r["fuente"] == f["id"]), None)
@@ -849,8 +865,10 @@ def _anadir_fuente(disco, it: Item, por_id):
             disco["resenas"].append({"fuente": f["id"], "nombre": f["nombre"], "url": it.url, "nota": it.nota,
                                      "fecha": _iso(it.fecha_publicacion or it.fecha),
                                      **({"frase": it.frase} if it.frase else {})})
-        elif it.frase and not previa.get("frase"):
-            previa["frase"] = it.frase          # una lectura nueva completa la reseña guardada antes
+        else:                                   # una lectura nueva completa la reseña guardada antes
+            for campo in ("frase", "nota"):
+                if getattr(it, campo) and not previa.get(campo):
+                    previa[campo] = getattr(it, campo)
     for rx in it.resenas_extra:      # reseñas de otros medios citadas por un agregador
         clave_r = f"{f['id']}:{normalizar(rx['medio'])}"
         if not any(r["fuente"] == clave_r for r in disco["resenas"]):

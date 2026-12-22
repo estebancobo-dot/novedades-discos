@@ -15,8 +15,9 @@ import os
 import re
 from collections import defaultdict
 
-from .config import ruta
-from .util import clave_nombre, normalizar, similitud
+from .config import cargar_yaml, ruta
+from .resenas import completar_resenas
+from .util import clave_nombre, fraccion_no_latina, normalizar, similitud
 
 LISTAS = ("fuentes", "resenas", "etiquetas_originales", "etiquetas_musicbrainz_bandcamp", "descripciones")
 
@@ -233,6 +234,12 @@ def sin_confirmar(d: dict, esperas: dict, hoy: dt.date) -> bool:
     return espera == "siempre" or d["fecha"] < (hoy - dt.timedelta(days=int(espera))).isoformat()
 
 
+def solo_por_etiquetas_corregidas(d: dict, correcciones: dict) -> bool:
+    """N9.422: todas las etiquetas que le dieron género están corregidas a «ninguno» (Mendelssohn como post-rock por «symphonic music»)."""
+    ev = [e for e in d.get("evidencia") or [] if e.get("usada") and e.get("subgenero")]
+    return bool(ev) and all(correcciones.get(normalizar(e.get("etiqueta") or "")) == "ninguno" for e in ev)
+
+
 def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict]]:
     """N9.478: (los que se publican, los que no). «No es un disco» = lo que nadie confirma (`sin_confirmar`), lo que descarta `reglas.no_es_disco` o `consolidacion.titulo_no_nuevo`, o un descarte ya revisado a mano
     (data/revision_descartes.csv). `clasificar` aplica lo mismo, pero solo cuando se ejecuta: aquí se usa al generar la web y al validar, para que una regla
@@ -246,11 +253,18 @@ def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict
         with open(p, encoding="utf-8", newline="") as f:
             revisados = {(normalizar(r["artista"]), normalizar(r["titulo"])) for r in csv.DictReader(f) if r.get("veredicto") == "descarte correcto"}
     esperas, hoy = (config.get("reglas") or {}).get("fuentes_a_confirmar") or {}, dt.date.today()
+    from .clasificar import correcciones_etiquetas          # import tardío: clasificar importa este módulo
+    corr, tope_titulo = correcciones_etiquetas(), float((config.get("reglas") or {}).get("max_no_latino_titulo", 1))
     si, no = [], []
     for d in discos:
         malo = (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados \
-            or (rx_viejo and rx_viejo.search(d["titulo"] or "")) or sin_confirmar(d, esperas, hoy)
+            or (rx_viejo and rx_viejo.search(d["titulo"] or "")) or sin_confirmar(d, esperas, hoy) \
+            or solo_por_etiquetas_corregidas(d, corr) \
+            or fraccion_no_latina(d["titulo"] or "") > tope_titulo
         (no if malo else si).append(d)
+    fuentes = {f["id"]: f for f in cargar_yaml((config.get("rutas") or {}).get("fuentes", "data/fuentes.yaml"))["fuentes"]}
+    for d in si:
+        completar_resenas(d, fuentes)
     # dos registros con el mismo identificador son una sola página: queda el que más reseñas y fuentes tiene
     peso = lambda d: (len(d.get("resenas") or []), len(d.get("fuentes") or []))
     mejor: dict[str, dict] = {}

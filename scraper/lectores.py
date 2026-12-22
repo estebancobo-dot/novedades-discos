@@ -22,6 +22,7 @@ from bs4 import BeautifulSoup
 
 from .html_texto import html_a_texto
 from .http import Bloqueado, Navegador, Prohibido
+from .resenas import es_resena_por_url
 from .util import limpiar, normalizar, parse_fecha
 
 CAMPOS = ("artista", "titulo", "sello", "fecha", "genero", "tipo", "nota", "url", "portada", "extra", "anio", "pistas")
@@ -63,6 +64,7 @@ class ResultadoFuente:
     fecha_min: dt.date | None = None   # fecha más antigua vista en la lectura (para comprobar que la ventana se cubre entera)
     duplicados: int = 0           # F1-30/F2-12: items descartados por ser variantes (o repeticiones) de otro ya leído
     aviso: str = ""               # F1-28: la fuente funciona pero algo cambió (p. ej. falta un marcador `texto.desde`/`hasta`); estado final «aviso»
+    leida: str = ""               # N9.535: momento de la lectura; si se reutiliza en otra ejecución es el mismo, y así cuenta una sola vez en el historial
     leidas: int = 0               # F1-37: entradas (o páginas) que la web devolvió bien; con 0 items distingue «vacía» (nada que leer) de «sin_novedades»
     anteriores: int = 0           # F2-13: items descartados en origen por ser anteriores al inicio de la lectura
 
@@ -282,7 +284,7 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     rx_fpag = _rx(cfg.get("fecha_pagina"))
     res.fin = "tope"
     vistas: set = set()          # F1-01: si una página repite entera lo ya leído, la paginación se acabó
-    leidas_con_marcador, sin_marcador = 0, []
+    leidas_con_marcador, sin_marcador, corte = 0, [], ""
     rx_pagina_anio = _rx_pagina_anio(cfg)
     fin_anio: dict[str, int] = {}                  # año → primera página que dio 404 (F3-03: las siguientes no se piden)
     for url in _urls(cfg, hoy, desde):
@@ -294,6 +296,11 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         except ConnectionError as e:
             res.detalle += f" {url} → {e};"
             continue
+        except (Bloqueado, Prohibido) as e:      # N9.403: se para, sin insistir, y se conserva lo ya leído
+            if not res.items:
+                raise
+            corte = f"la web cortó en la página {res.paginas + 1} y se conserva lo leído antes: {e}"
+            break
         res.paginas += 1
         if r.estado == 404 and ma_:
             fin_anio[ma_.group("anio")] = int(ma_.group("n"))
@@ -346,7 +353,9 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         if cfg.get("paginacion") and not por_fechas and not por_anios and (not nuevos or _todo_antiguo([i.fecha for i in nuevos], desde)):
             res.fin = "sin_entradas" if not nuevos else "fecha"
             break
-    if leidas_con_marcador and len(sin_marcador) / leidas_con_marcador > float(cfg.get("marcadores_tolerancia", 0)):
+    if corte:
+        res.fin, res.aviso = "cortada", corte
+    elif leidas_con_marcador and len(sin_marcador) / leidas_con_marcador > float(cfg.get("marcadores_tolerancia", 0)):
         res.aviso = f"falta el marcador de recorte en {len(sin_marcador)} de {leidas_con_marcador} páginas ({sin_marcador[0]})"
     _seguir_detalles(nav, cfg, res, hoy, desde)
     if cfg.get("dedup_variantes"):                 # F2-12: una ficha por formato del mismo disco
@@ -388,13 +397,27 @@ def _todo_antiguo(fechas, desde) -> bool:
     return bool(desde and fechas and max(fechas) < desde)
 
 
+def _pagina_o_corte(res: ResultadoFuente, nav, url: str, acepta: str):
+    """N9.403: pide una página de la lista. Si la web corta o bloquea cuando ya se ha leído algo, se para ahí (nunca se insiste) pero se conserva
+    lo leído, con el aviso; si es la primera página, el fallo sigue su camino y la fuente queda «bloqueada» o con error."""
+    try:
+        return nav.get(url, acepta=acepta)
+    except (Bloqueado, Prohibido, ConnectionError) as e:
+        if not res.items:
+            raise
+        res.fin, res.aviso = "cortada", f"la web cortó en la página {res.paginas + 1} y se conserva lo leído antes: {e}"
+        return None
+
+
 def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     res = ResultadoFuente(cfg["id"])
     comp = _comp(cfg)
     diag = {"http": None, "bytes": 0, "entradas": 0, "sin_patron": 0}      # 11-dic: por qué una fuente sale vacía
     res.fin = "tope"
     for url in _urls(cfg, hoy):
-        r = nav.get(url, acepta="application/rss+xml, application/xml, text/xml")
+        r = _pagina_o_corte(res, nav, url, "application/rss+xml, application/xml, text/xml")
+        if r is None:
+            break
         res.paginas += 1
         diag["http"], diag["bytes"] = r.estado, len(r.texto or "")
         if r.estado != 200:
@@ -487,7 +510,7 @@ def _entrada(cfg, comp, res, diag, hoy, titulo, enlace, fecha, cats, contenido, 
             if mn:
                 it.nota = limpiar(mn.groupdict().get("nota") or mn.group(0))
         _aplicar_campos(it, cfg.get("campos_contenido"), texto_cont, hoy)
-        if cfg.get("rol") == "resena":
+        if cfg.get("rol") == "resena" or es_resena_por_url(cfg, enlace):
             it.frase = primera_frase(extracto, quitar=cfg.get("frase_quitar"), artista=it.artista, titulo=it.titulo)
         if cfg.get("portada_rss") and not it.portada:
             it.portada = portada_de_rss(contenido + " " + extracto_crudo, cfg["portada_rss"], it.titulo)
@@ -566,7 +589,9 @@ def leer_wp_rest(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     res.fin = "tope"
     for n in range(1, int(w.get("max_paginas", 60)) + 1):
         url = f"{base}{'&' if '?' in base else '?'}" + "&".join(f"{k}={quote(str(v), safe=',:')}" for k, v in {**params, "page": n}.items())
-        r = nav.get(url, acepta="application/json")
+        r = _pagina_o_corte(res, nav, url, "application/json")
+        if r is None:
+            break
         res.paginas += 1
         diag["http"], diag["bytes"] = r.estado, len(r.texto or "")
         if r.estado != 200:
@@ -619,11 +644,12 @@ def _seguir_detalles(nav, cfg, res: ResultadoFuente, hoy, desde=None):
         return
     maximo = int(det.get("max", 100))
     solo_si = re.compile(det["solo_si"]) if det.get("solo_si") else None
+    ya = cfg.get("con_nota") or ()          # N9.81-F1-44: reseñas cuya nota ya se guardó en otra carga: no gastan una de las `max` páginas
     nuevos, abiertos, parar, abiertas = [], 0, False, set()
     for it in res.items:
         if det.get("patrones") and it.url in abiertas:
             continue
-        quiere = it.url and not parar and abiertos < maximo
+        quiere = it.url and not parar and abiertos < maximo and it.url not in ya
         if quiere and desde and it.fecha and it.fecha < desde:
             quiere = False          # fuera de la lectura de esta ejecución
         if quiere and solo_si:

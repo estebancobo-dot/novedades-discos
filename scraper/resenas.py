@@ -111,6 +111,28 @@ def deduplicar_medios(d: dict, medios: dict | None = None) -> int:
     return len(rs) - len(salida)
 
 
+def es_resena_por_url(fuente: dict, url: str | None) -> bool:
+    """N9.81-F2-05: una revista leída como noticias puede publicar también reseñas; se conocen por su dirección (`resena_si_url` en fuentes.yaml)."""
+    rx = fuente.get("resena_si_url")
+    return bool(rx and url and re.search(rx, url))
+
+
+def completar_resenas(d: dict, fuentes: dict[str, dict]) -> None:
+    """Lo que ya se leyó y no llegaba a la ficha (idempotente; se aplica al publicar, sin esperar a otra carga): la reseña de una revista de noticias
+    (`resena_si_url`) y la nota que la revista pone como etiqueta de la entrada (`nota_etiqueta`: Angry Metal Guy, «3.5» sobre 5).
+    Si el disco lleva dos etiquetas de nota distintas no se sabe cuál es la suya y no se pone ninguna."""
+    for f in d.get("fuentes") or []:
+        cfg = fuentes.get(f["id"]) or {}
+        if es_resena_por_url(cfg, f.get("url")) and not any(r.get("url") == f["url"] or r["fuente"] == f["id"] for r in d.get("resenas") or []):
+            d.setdefault("resenas", []).append({"fuente": f["id"], "nombre": f["nombre"], "url": f["url"], "nota": None, "fecha": f.get("fecha")})
+    for r in d.get("resenas") or []:
+        regla = (fuentes.get(r["fuente"]) or {}).get("nota_etiqueta")
+        if regla and not r.get("nota"):
+            notas = {e.strip() for e in d.get("etiquetas_originales") or [] if re.fullmatch(regla["patron"], e.strip())}
+            if len(notas) == 1:
+                r["nota"] = f"{notas.pop()}/{regla['sobre']}"
+
+
 def normalizar_resenas(d: dict, medios: dict | None = None) -> None:
     """Pone en cada reseña del disco `medio_id` y `nota_10` (idempotente; el resto de campos no se toca) y deja una por medio."""
     deduplicar_medios(d, medios)

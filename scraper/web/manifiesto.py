@@ -44,6 +44,12 @@ def comprobar_presupuesto(medidas: dict, presupuesto: dict) -> list[str]:
             if t in presupuesto and m["mayor"] > int(presupuesto[t])]
 
 
+def ocupacion(base: str, presupuesto: dict | None = None) -> list[tuple[float, str, int, int]]:
+    """(% del tope, tipo, bytes del mayor, tope), de más a menos lleno."""
+    pres = {**PRESUPUESTO_DEFECTO, **(presupuesto or {})}
+    return sorted(((round(100 * m["mayor"] / int(pres[t]), 1), t, m["mayor"], int(pres[t])) for t, m in medir(base).items() if t in pres), reverse=True)
+
+
 def cuentas(discos: list[dict]) -> dict:
     """Lo que hay publicado, en total y por año: con esto la siguiente publicación sabe si ha perdido algo."""
     out = {"discos": len(discos), "resenas": sum(len(d.get("resenas") or []) for d in discos)}
@@ -59,7 +65,7 @@ def perdidas(viva: dict, nueva: dict, caida_max_pct: float, minimo: int = 200) -
             if a >= minimo and 100 * (a - nueva.get(k, 0)) / a > caida_max_pct]
 
 
-def comparar_con_publicada(base: str, url: str, caida_max_pct: float) -> int:
+def comparar_con_publicada(base: str, url: str, caida_max_pct: float, presupuesto: dict | None = None) -> int:
     """La usa publicar.yml justo antes de subir la web: 1 = se ha perdido demasiado, no publicar. Si la publicada no contesta, se sigue."""
     import urllib.request
     with open(os.path.join(base, "data/manifiesto.json"), encoding="utf-8") as f:
@@ -74,13 +80,18 @@ def comparar_con_publicada(base: str, url: str, caida_max_pct: float) -> int:
     print(f"Publicada: {viva or 'sin cuentas'}\nNueva: {nueva}")
     if not nueva.get("discos"):
         mal.append("la web nueva no tiene discos")
+    gordos = [f"{t} pesa {m:,} bytes y el tope es {p:,}" for pct, t, m, p in ocupacion(base, presupuesto) if pct > 100]
+    if gordos:
+        print("::error title=No se publica: ficheros demasiado grandes::" + " · ".join(gordos))
+        return 1
     if mal:
         print("::error title=No se publica: se han perdido datos::" + " · ".join(mal) + ". La web sigue como estaba. Si es a propósito, lanzar «Publicar la web» con «aceptar_menos».")
     return 1 if mal else 0
 
 
 def escribir_manifiesto(base: str, actualizado: str, presupuesto: dict | None = None, discos: list[dict] | None = None) -> dict:
-    """Escribe site/data/manifiesto.json y falla (SystemExit) si un tipo se pasa de su presupuesto: no se publica una web que se ha hinchado sin avisar."""
+    """Escribe site/data/manifiesto.json y avisa si un tipo se pasa de su presupuesto. Aquí no se para (N9.436): una
+    carga de horas se quedaba sin web por esto; lo para la puerta (`validar.presupuesto_web`) y, al publicar, `comparar_con_publicada`."""
     pres = {**PRESUPUESTO_DEFECTO, **(presupuesto or {})}
     medidas = medir(base)
     for t, m in medidas.items():
@@ -90,7 +101,7 @@ def escribir_manifiesto(base: str, actualizado: str, presupuesto: dict | None = 
         json.dump({"esquema": ESQUEMA, "actualizado": actualizado, **({"cuentas": cuentas(discos)} if discos is not None else {}), "tipos": medidas}, f, ensure_ascii=False, indent=1, sort_keys=True)
     fallos = comprobar_presupuesto(medidas, pres)
     if fallos:
-        raise SystemExit("Presupuesto de bytes superado (web.presupuesto_bytes en data/config.yaml):\n  " + "\n  ".join(fallos))
+        print("::warning title=Presupuesto de bytes superado::" + " · ".join(fallos) + " (web.presupuesto_bytes en data/config.yaml)", flush=True)
     return medidas
 
 
@@ -98,4 +109,5 @@ if __name__ == "__main__":       # python -m scraper.web.manifiesto <dirección 
     import sys
     from ..config import cargar_config
     from .comun import ruta
-    sys.exit(comparar_con_publicada(ruta("site"), sys.argv[1], float((cargar_config().get("web") or {}).get("caida_maxima_pct", 10))))
+    web = cargar_config().get("web") or {}
+    sys.exit(comparar_con_publicada(ruta("site"), sys.argv[1], float(web.get("caida_maxima_pct", 10)), web.get("presupuesto_bytes")))

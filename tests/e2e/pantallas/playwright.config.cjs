@@ -2,7 +2,7 @@
 //   npx playwright test -c tests/e2e/pantallas                      (todo)
 //   npx playwright test -c tests/e2e/pantallas --project=movil-en -g familia
 const { defineConfig, devices } = require('playwright/test'), path = require('path');
-const URL_WEB = process.env.URL || 'http://localhost:8791/', RAIZ = path.join(__dirname, '../../..');
+const URL_WEB = (process.env.URL || 'http://localhost:8791/').replace(/\/*$/, '/'), RAIZ = path.join(__dirname, '../../..');
 // Pixel 9a: 412 × 923 de pantalla, 412 × 762 lo que deja ver Chrome con su barra
 const movil = { ...devices['Pixel 9'], viewport: { width: 412, height: 762 }, deviceScaleFactor: 1, colorScheme: 'dark' };
 module.exports = defineConfig({

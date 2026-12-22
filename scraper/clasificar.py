@@ -159,6 +159,22 @@ def _trocear(etiqueta: str, rx) -> list[str]:
     return [etiqueta] + [p for p in partes if p and p != etiqueta]
 
 
+def correcciones_etiquetas() -> dict[str, str]:
+    """N9.422: etiqueta normalizada → subgénero (o «ninguno») de data/correcciones_etiquetas.yaml; manda sobre lo resuelto solo."""
+    from .config import RAIZ, cargar_yaml
+    p = os.path.join(RAIZ, "data/correcciones_etiquetas.yaml")      # vive en `main`, con las reglas: no es un dato de la máquina
+    c = (cargar_yaml(p) or {}).get("correcciones") or {} if os.path.exists(p) else {}
+    return {normalizar(e): sub for sub, es in c.items() for e in es}
+
+
+def _corregir(mapeo: dict[str, dict]) -> dict[str, dict]:
+    for k, sub in correcciones_etiquetas().items():
+        r = mapeo.get(k)
+        if r and r.get("subgenero") != sub:
+            r.update(subgenero=sub, origen="correccion", nota="corregida a mano (data/correcciones_etiquetas.yaml)", tipo="ninguno" if sub == "ninguno" else "subgenero", familia="", confianza="1.0")
+    return mapeo
+
+
 def cargar_mapeo(p: str) -> dict[str, dict]:
     """Lee el mapeo. Retrocompatible (2.2): un CSV sin las columnas tipo / familia / confianza se lee igual, con valores vacíos."""
     if not os.path.exists(p):
@@ -169,7 +185,7 @@ def cargar_mapeo(p: str) -> dict[str, dict]:
         for c in CAMPOS_CSV:
             if r.get(c) is None:
                 r[c] = ""
-    return filas
+    return _corregir(filas)
 
 
 def es_generica_mapeada(fila: dict | None) -> str | None:
@@ -183,6 +199,7 @@ def guardar_mapeo(p: str, mapeo: dict[str, dict]):
     """Escritura atómica (archivo temporal + renombrado): quien lea la tabla a la vez nunca ve
     un archivo a medias."""
     tmp = p + ".tmp"
+    _corregir(mapeo)                                                # también lo que mapear acaba de resolver
     try:
         with open(tmp, "w", encoding="utf-8", newline="") as f:
             w = csv.DictWriter(f, fieldnames=CAMPOS_CSV)

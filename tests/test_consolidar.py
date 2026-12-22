@@ -149,7 +149,7 @@ def test_listas_y_avisos_no_son_discos_sin_esperar_a_una_carga():
     d = lambda xs: [{"artista": a, "titulo": t} for a, t in xs]
     si, no = publicables(d(fuera + dentro), cargar_config())
     assert no == d(fuera) and si == d(dentro)
-    a, b = {"id": "x", "artista": "A", "titulo": "T", "resenas": []}, {"id": "x", "artista": "A", "titulo": "T", "resenas": [1]}
+    a, b = {"id": "x", "artista": "A", "titulo": "T", "resenas": []}, {"id": "x", "artista": "A", "titulo": "T", "resenas": [{"fuente": "x"}]}
     assert publicables([a, b], cargar_config()) == ([b], [a])
 
 
@@ -176,3 +176,32 @@ def test_lo_que_solo_dice_una_fuente_que_se_equivoca_espera_confirmacion():
     assert not sin_confirmar(d("ucr_lanzamientos", "loudwire"), esperas, hoy)
     assert not sin_confirmar(d("ucr_lanzamientos", mbid="x"), esperas, hoy) and not sin_confirmar(d("whiskeyriff", resenas=[{}]), esperas, hoy)
     assert not sin_confirmar(d("loudwire"), esperas, hoy) and not sin_confirmar(d(), esperas, hoy)
+
+
+def test_un_disco_que_solo_se_sostiene_por_etiquetas_corregidas_no_se_publica(tmp_path):
+    """N9.422: Mendelssohn salía como post-rock por «symphonic music» y Rumonoise, con 249 «muros de ruido», como rock experimental."""
+    from scraper.clasificar import cargar_mapeo, correcciones_etiquetas, guardar_mapeo
+    from scraper.consolidar import solo_por_etiquetas_corregidas
+    corr = correcciones_etiquetas()
+    ev = lambda *es: {"evidencia": [{"etiqueta": e, "usada": True, "subgenero": "x"} for e in es]}
+    assert solo_por_etiquetas_corregidas(ev("Symphonic Music"), corr) and solo_por_etiquetas_corregidas(ev("harsh noise wall", "Harsh Noise"), corr)
+    assert not solo_por_etiquetas_corregidas(ev("harsh noise", "noise rock"), corr) and not solo_por_etiquetas_corregidas(ev("mathcore"), corr) and not solo_por_etiquetas_corregidas({}, corr)
+    p = str(tmp_path / "m.csv")
+    guardar_mapeo(p, {e: {"etiqueta": e, "subgenero": s, "origen": "wikidata"} for e, s in (("mathcore", "grindcore"), ("speed garage", "garage-rock"), ("shoegaze", "shoegaze"))})
+    assert {k: r["subgenero"] for k, r in cargar_mapeo(p).items()} == {"mathcore": "metalcore", "speed garage": "ninguno", "shoegaze": "shoegaze"}
+
+
+def test_correcciones_apuntan_a_subgeneros_que_existen():
+    from scraper.clasificar import correcciones_etiquetas
+    from scraper.clasificar import Taxonomia
+    from scraper.config import cargar_yaml
+    assert set(correcciones_etiquetas().values()) - {"ninguno"} <= {s for v in Taxonomia(cargar_yaml("data/taxonomia.yaml")).alias.values() for s in v}
+
+
+def test_titulo_entero_en_otro_alfabeto_no_se_publica():
+    """N9.107: antes se miraban artista y título juntos y un artista con nombre latino salvaba un título en japonés. Las letras de adorno sí son latinas."""
+    from scraper.config import cargar_config
+    from scraper.consolidar import publicables
+    fuera, dentro = ["ショートバースト送信", "Память", "2025年の桜の開花予想 ❀"], ["𝒞𝑅𝒯 𝒮𝓌𝑜𝓇𝒹 & 𝒮𝑜𝓇𝒸𝑒𝓇𝓎", "★", "Björk Orkestral", "夢 (Dream State)", "1984", "Ａｆｔｅｒ"]
+    si, no = publicables([{"artista": "Nova Dive", "titulo": t} for t in fuera + dentro], cargar_config())
+    assert [d["titulo"] for d in no] == fuera and [d["titulo"] for d in si] == dentro

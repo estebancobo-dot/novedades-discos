@@ -44,7 +44,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 - «Hecha» significa solo que el estado lo dice. No hay huella: si cambia el código entre pasadas, lo ya hecho no se repite (pendiente en N9.477).
 
 ### Cortes y reanudación (`scraper/punto_control.py`)
-1. GitHub corta un trabajo a las 6 h; el nuestro tiene 340 min y la carga se para sola a los 320 (`semanal.yml:56,134`).
+1. GitHub corta un trabajo a las 6 h; el nuestro tiene 355 min y la carga se para sola a los 310 (`persistencia.limite_carga_min`).
 2. El orquestador recibe TERM y lo pasa a la fase. La fase vacía lo que haya **registrado** (`registrar`, `registrar_guardado`; tope 20 s) y sale con 75. Si en 90 s no sale, se la mata.
 3. **Trampa**: sale con `os._exit`, así que ni `finally` ni `atexit` corren. Lo que no esté registrado se pierde.
 4. Se sube un punto de control: estado, `docs/estado.md` y dos grupos de ficheros: `persistencia.punto_control.caches` y lo que cada fase declara como `fichero:` en `contratos.yaml` (hoy solo `artistas`, 12 ficheros).
