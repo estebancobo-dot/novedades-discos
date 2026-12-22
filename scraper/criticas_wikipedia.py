@@ -23,6 +23,8 @@ import sys
 import time
 import urllib.parse
 
+import mwparserfromhell as mw
+
 from . import datos_io
 from .config import RAIZ, cargar_config, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
@@ -30,151 +32,84 @@ from .punto_control import registrar_guardado
 from .referencia_wikipedia import clave_disco, es_de_nuestras_familias, guardar_referencia  # noqa: F401  (reexportadas: antes vivían aquí)
 from .resenas import fusionar_resenas
 from .util import dias_escalonados, normalizar, parse_fecha
+from .wikidata_artistas import articulos_por_mbid
 
-_RX_REF = re.compile(r"<ref\b([^>]*?)/>|<ref\b([^>]*)>(.*?)</ref>", re.S | re.I)
-_RX_NOMBRE = re.compile(r"""name\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s/>]+))""", re.I)
-
-
-# ------------------------------------------------------------------ texto de Wikipedia
-def _balanceado(texto: str, inicio: int) -> int:
-    """Posición justo después del «}}» que cierra la plantilla que empieza en `inicio` («{{»); -1 si nunca se cierra (C2: antes
-    devolvía el final del texto y la plantilla se tragaba el resto del artículo, mezclando discos)."""
-    prof, i = 0, inicio
-    while i < len(texto) - 1:
-        par = texto[i:i + 2]
-        if par == "{{":
-            prof += 1
-            i += 2
-            continue
-        if par == "}}":
-            prof -= 1
-            i += 2
-            if prof == 0:
-                return i
-            continue
-        i += 1
-    return -1
+VERSION_LECTURA = 2          # 2 = 22-dic: tablas con comentarios y «Album reviews». Al subirla se releen los artículos que quedaron sin críticas
+_CITAS = ("cite web", "cite news", "cite magazine", "cite journal", "cite av media", "cite")
 
 
-def plantilla(texto: str, nombres: list[str]) -> str | None:
-    """El contenido de la primera plantilla con uno de esos nombres (sin las llaves)."""
-    alternativas = "|".join(re.escape(n).replace(r"\ ", r"[ _]+") for n in nombres)
-    m = re.search(r"\{\{\s*(?:" + alternativas + r")\s*(?=[|}])", texto, re.I)
-    if not m:
-        return None
-    fin = _balanceado(texto, m.start())
-    return None if fin < 0 else texto[m.end():fin - 2]
+# ------------------------------------------------------------------ texto de Wikipedia (N9.510: lo lee la librería mwparserfromhell)
+def _referencias(codigo):
+    return codigo.ifilter_tags(matches=lambda t: str(t.tag).strip().lower() == "ref")
 
 
-def _partir(cuerpo: str) -> list[str]:
-    """Separa los parámetros de una plantilla por «|» de primer nivel (no dentro de {{ }}, [[ ]])."""
-    partes, prof, actual, i = [], 0, [], 0
-    while i < len(cuerpo):
-        par = cuerpo[i:i + 2]
-        if par in ("{{", "[["):
-            prof += 1
-            actual.append(par)
-            i += 2
-            continue
-        if par in ("}}", "]]"):
-            prof -= 1
-            actual.append(par)
-            i += 2
-            continue
-        if cuerpo[i] == "|" and prof == 0:
-            partes.append("".join(actual))
-            actual = []
-        else:
-            actual.append(cuerpo[i])
-        i += 1
-    partes.append("".join(actual))
-    return partes
+def limpiar_wiki(valor) -> str:
+    """El texto a la vista: [[A|B]] → B, ''x'' → x, sin plantillas, referencias ni comentarios."""
+    codigo = mw.parse(str(valor or ""))
+    for t in list(_referencias(codigo)):
+        codigo.remove(t)
+    return re.sub(r"\s+", " ", codigo.strip_code().replace("\xa0", " ")).strip()
 
 
-def parametros(cuerpo: str) -> dict[str, str]:
-    out = {}
-    for p in _partir(cuerpo):
-        if "=" in p:
-            k, v = p.split("=", 1)
-            out[k.strip().lower()] = v.strip()
-    return out
+def plantilla(codigo, nombres):
+    """La primera plantilla con uno de esos nombres (los comentarios y los «_» no cuentan), o None."""
+    buscados = {normalizar(n) for n in nombres}
+    return next((p for p in codigo.ifilter_templates() if normalizar(p.name.strip_code().replace("_", " ")) in buscados), None)
 
 
-def limpiar_wiki(s: str) -> str:
-    """Quita el formato de Wikipedia: [[A|B]] → B, ''x'' → x, plantillas y etiquetas."""
-    s = _RX_REF.sub("", s or "")
-    s = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", s)
-    s = re.sub(r"\[https?://\S+\s+([^\]]+)\]", r"\1", s)
-    while re.search(r"\{\{[^{}]*\}\}", s):
-        s = re.sub(r"\{\{[^{}]*\}\}", "", s)
-    s = re.sub(r"<[^>]+>", "", s).replace("'''", "").replace("''", "")
-    s = s.replace("&nbsp;", " ").replace("&amp;", "&")
-    return re.sub(r"\s+", " ", s).strip()
+def parametros(p) -> dict:
+    return {str(x.name.strip_code()).strip().lower(): x.value for x in p.params if x.showkey}
 
 
-def nota(valor: str) -> str | None:
+def nota(valor) -> str | None:
     """«{{Rating|4.5|5}}» → «4.5/5»; «{{Rating-10|8}}» → «8/10»; «7.5/10», «B+» se dejan como están."""
-    v = _RX_REF.sub("", valor or "")
-    m = re.search(r"\{\{\s*rating\s*\|\s*([\d.]+)\s*\|\s*(\d+)", v, re.I)
-    if m:
-        return f"{float(m.group(1)):g}/{m.group(2)}"
-    m = re.search(r"\{\{\s*rating-(\d+)\s*\|\s*([\d.]+)", v, re.I)
-    if m:
-        return f"{float(m.group(2)):g}/{m.group(1)}"
-    t = limpiar_wiki(v)
-    return t[:20] or None
+    for p in mw.parse(valor).ifilter_templates(recursive=False):
+        m = re.fullmatch(r"rating(?:-(\d+))?", str(p.name).strip().lower())
+        v = [limpiar_wiki(x.value) for x in p.params if not x.showkey]
+        if m and v and re.fullmatch(r"[\d.]+", v[0]) and (m.group(1) or v[1:] and v[1].isdigit()):
+            return f"{float(v[0]):g}/{m.group(1) or v[1]}"
+    return limpiar_wiki(valor)[:20] or None
 
 
-def referencias_con_nombre(texto: str) -> dict[str, str]:
-    """{nombre: contenido} de las <ref name=…>…</ref> del artículo (para resolver <ref name=… />)."""
-    out = {}
-    for m in _RX_REF.finditer(texto):
-        if m.group(3) is None:
-            continue
-        n = _RX_NOMBRE.search(m.group(2) or "")
-        if n:
-            out.setdefault(next(g for g in n.groups() if g).strip(), m.group(3))
-    return out
+def _nombre_ref(t) -> str | None:
+    return next((str(a.value).strip() for a in t.attributes if str(a.name).strip().lower() == "name" and a.value), None)
 
 
-def cita(valor: str, con_nombre: dict[str, str]) -> dict:
+def cita(valor, con_nombre: dict) -> dict:
     """{url, titulo, fecha, autor} de la referencia que acompaña a la nota (en línea o por nombre)."""
-    for m in _RX_REF.finditer(valor or ""):
-        contenido = m.group(3)
-        if contenido is None:                                    # <ref name="X" />
-            n = _RX_NOMBRE.search(m.group(1) or "")
-            contenido = con_nombre.get(next(g for g in n.groups() if g).strip()) if n else None
+    for t in _referencias(mw.parse(valor)):
+        contenido = con_nombre.get(_nombre_ref(t)) if t.self_closing or not t.contents else t.contents
         if not contenido:
             continue
-        cuerpo = plantilla(contenido, ["cite web", "cite news", "cite magazine", "cite journal", "cite AV media", "cite"])
-        if cuerpo is None:
-            mu = re.search(r"https?://[^\s\]|}]+", contenido)
-            if mu:
-                return {"url": mu.group(0)}
+        p = plantilla(contenido, _CITAS)
+        if p is None:
+            enlace = next(contenido.ifilter_external_links(), None)
+            if enlace is not None:
+                return {"url": str(enlace.url)}
             continue
-        p = parametros(cuerpo)
-        autor = p.get("author") or " ".join(x for x in (p.get("first") or p.get("first1"), p.get("last") or p.get("last1")) if x)
-        return {k: v for k, v in {"url": p.get("url"), "titulo": limpiar_wiki(p.get("title", "")) or None,
-                                  "fecha": p.get("date"), "autor": limpiar_wiki(autor) or None}.items() if v}
+        c = {k: limpiar_wiki(v) for k, v in parametros(p).items()}
+        autor = c.get("author") or " ".join(x for x in (c.get("first") or c.get("first1"), c.get("last") or c.get("last1")) if x)
+        return {k: v for k, v in {"url": c.get("url"), "titulo": c.get("title"), "fecha": c.get("date"), "autor": autor}.items() if v}
     return {}
 
 
 def criticas(texto: str, nombres: list[str]) -> tuple[list[dict], dict]:
     """→ ([{medio, nota, url, titulo, fecha, autor}], {"MC": "86/100", …}) de la tabla de críticas del artículo."""
-    cuerpo = plantilla(texto, nombres)
-    if cuerpo is None:
+    codigo = mw.parse(texto)
+    tabla = plantilla(codigo, nombres)
+    if tabla is None:
         return [], {}
-    p = parametros(cuerpo)
-    con_nombre = referencias_con_nombre(texto)
+    p = parametros(tabla)
+    con_nombre: dict = {}
+    for t in _referencias(codigo):
+        if _nombre_ref(t) and not t.self_closing and t.contents:
+            con_nombre.setdefault(_nombre_ref(t), t.contents)
     out = []
     for k in sorted((k for k in p if re.fullmatch(r"rev\d+", k)), key=lambda k: int(k[3:])):
-        medio = limpiar_wiki(p[k])
-        valor = p.get(f"{k}score", "")
-        if not medio:
-            continue
-        out.append({"medio": medio, "nota": nota(valor), **cita(valor, con_nombre)})
-    agregadas = {k.upper(): nota(v) for k, v in p.items() if k in ("mc", "adm", "aoty") and nota(v)}
-    return out, agregadas
+        medio, valor = limpiar_wiki(p[k]), p.get(f"{k}score", "")
+        if medio:
+            out.append({"medio": medio, "nota": nota(valor), **cita(valor, con_nombre)})
+    return out, {k.upper(): nota(v) for k, v in p.items() if k in ("mc", "adm", "aoty") and nota(v)}
 
 
 def articulos_de_lista(texto: str) -> dict[str, str]:
@@ -258,10 +193,10 @@ def lotes(titulos: list[str], n: int):
 def motivo_lectura(e: dict | None, d: dict, art: str, hoy: dt.date, refrescar: int, dispersion: int, recientes: int,
                    antiguos: int = 0, antiguos_sin_tabla: int = 0) -> str | None:
     """Por qué hay que (volver a) leer un artículo, o None si no hace falta (N9.103-3.14):
-    - "nuevo": sin caché.  - "caducado": disco reciente (< `recientes` días) y caché más vieja que `refrescar` (+ dispersión por artículo).
+    - "nuevo": sin caché, o leído sin críticas por una versión anterior de esta lectura.  - "caducado": disco reciente (< `recientes` días) y caché más vieja que `refrescar` (+ dispersión por artículo).
     - "antiguo": disco de `recientes` días o más: antes NO se volvía a leer nunca; ahora, cada `antiguos` días (0 = como antes, nunca), y si la
       última lectura no tenía tabla de críticas, solo cada `antiguos_sin_tabla` días (0 = igual que `antiguos`): sin llamadas inútiles."""
-    if not e:
+    if not e or (not e.get("criticas") and e.get("v") != VERSION_LECTURA):
         return "nuevo"
     try:
         edad = (hoy - dt.date.fromisoformat(d["fecha"])).days
@@ -345,6 +280,16 @@ def main(argv: list[str] | None = None) -> int:
         articulos.update(articulos_de_lista(texto))
     print(f"críticas de Wikipedia: {len(articulos)} discos con artículo en las listas de {', '.join(anios)}")
     guardar_referencia(config, articulos)
+    por_id = {}
+    if cfg.get("por_identificador") and anios:        # N9.106-A4: los que no están en las listas, por su identificador de MusicBrainz
+        try:
+            por_id = articulos_por_mbid(nav, f"{anios[0]}-01-01") or {}
+        except (Bloqueado, Prohibido, ConnectionError) as e:
+            print(f"!! críticas de Wikipedia: Wikidata no contesta ({e}); solo se usan las listas del año", flush=True)
+
+    def articulo(d: dict) -> str | None:
+        return articulos.get(clave_disco(d.get("artista", ""), d.get("titulo", ""))) or por_id.get(d.get("mbid"))
+    print(f"  por identificador: {sum(1 for d in discos if articulo(d) and d.get('mbid') in por_id and clave_disco(d.get('artista', ''), d.get('titulo', '')) not in articulos)} discos más")
 
     # 2. críticas de cada artículo (con caché)
     p_cache = ruta(R.get("cache_criticas_wikipedia", "data/cache/criticas_wikipedia.json"))
@@ -362,7 +307,7 @@ def main(argv: list[str] | None = None) -> int:
     # lote no trae (error, maxlag, bloqueo) conserva su caché y se vuelve a intentar en la próxima ejecución.
     toca, viejos, vistos = [], [], set()
     for d in discos:
-        art = articulos.get(clave_disco(d.get("artista", ""), d.get("titulo", "")))
+        art = articulo(d)
         if not art or art in vistos:
             continue
         m = motivo_lectura(cache.get(art), d, art, hoy, refrescar, dispersion, recientes, antiguos, antiguos_sin_tabla)
@@ -375,14 +320,14 @@ def main(argv: list[str] | None = None) -> int:
     por_lote = leer_lotes(pedir)
     print(f"  API de Wikipedia: {len(por_lote)} de {len(pedir)} artículos por lotes ({len(viejos[:max_antiguos])} antiguos de {len(viejos)} que tocan)", flush=True)
     for d in discos:
-        art = articulos.get(clave_disco(d.get("artista", ""), d.get("titulo", "")))
+        art = articulo(d)
         if not art:
             continue
         e = cache.get(art)
         if art in por_lote:
             lista, agregadas = criticas(por_lote.pop(art), nombres)
             leidos += 1
-            e = cache[art] = {"fecha": hoy.isoformat(), "criticas": lista, "agregadas": agregadas}
+            e = cache[art] = {"fecha": hoy.isoformat(), "criticas": lista, "agregadas": agregadas, "v": VERSION_LECTURA}
         if not e or not e.get("criticas"):
             continue
         con_tabla += 1

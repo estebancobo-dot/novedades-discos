@@ -43,6 +43,16 @@ def test_retry_after_en_503(nav):
     assert 7 in [round(x) for x in nav.dormido] or any(x >= 7 for x in nav.dormido)
 
 
+def test_se_apunta_que_contesto_cada_intento(nav):
+    """N9.316/N9.128: sin esto no se sabía por qué hacían falta dos peticiones por respuesta buena."""
+    nav.robots = False
+    serie = iter([_resp(503, "", {"X-RateLimit-Zone": "global"}), _resp(503, "", {"X-RateLimit-Zone": "ws-ip"}), _resp(502), _resp(200, "{}")])
+    nav.sesion = SimpleNamespace(get=lambda *a, **k: next(serie))
+    assert nav.get("https://musicbrainz.org/ws/2/x").estado == 200
+    c = nav.contadores["musicbrainz.org"]
+    assert (c["red"], c["intentos_503_global"], c["intentos_503_ws-ip"], c["intentos_502"]) == (4, 1, 1, 1)
+
+
 def test_volcado_nuevo_no_invalida_todo_a_la_vez(tmp_path):
     local = SimpleNamespace(version="v2", buscar=lambda *a, **k: None)
     m = MusicBrainz(SimpleNamespace(), str(tmp_path / "mb.json"), 0.86, 10, 10, factor_reintento_max=1, local=local)

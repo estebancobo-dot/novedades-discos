@@ -44,7 +44,7 @@ def _ejecutar(tmp_path, monkeypatch, api=True, nav=None, extra=None, fecha_disco
         {"artista": "Uno", "titulo": "Alfa", "fecha": fecha_disco or "2026-05-01"},
         {"artista": "Dos", "titulo": "Beta", "fecha": fecha_disco or "2026-05-02"},
         {"artista": "Tres", "titulo": "Gamma", "fecha": "2026-05-03"},     # artículo fresco en caché: no se vuelve a leer
-        {"artista": "Cuatro", "titulo": "Delta", "fecha": "2026-05-04"}]}))   # sin artículo en la lista
+        {"artista": "Cuatro", "titulo": "Delta", "fecha": "2026-05-04", "mbid": "mb-delta"}]}))   # sin artículo en la lista
     lec = tmp_path / "lec"
     lec.mkdir()
     (lec / "wikipedia.json").write_text(json.dumps({"items": [
@@ -139,7 +139,7 @@ def test_un_articulo_que_no_existe_se_apunta_y_no_se_vuelve_a_pedir(tmp_path, mo
 
     _ejecutar(tmp_path, monkeypatch, nav=SinBeta)
     cache = json.loads((tmp_path / "cache.json").read_text())
-    assert cache["Beta"] == {"fecha": HOY.isoformat(), "criticas": [], "agregadas": {}}
+    assert cache["Beta"] == {"fecha": HOY.isoformat(), "criticas": [], "agregadas": {}, "v": cw.VERSION_LECTURA}
     otra = tmp_path / "otra"
     otra.mkdir()
     _ejecutar(otra, monkeypatch, nav=SinBeta, cache=cache)
@@ -151,7 +151,7 @@ HOY_ = dt.date(2026, 12, 20)
 
 
 def _e(dias, criticas=True):
-    return {"fecha": (HOY_ - dt.timedelta(days=dias)).isoformat(), "criticas": [{"medio": "X"}] if criticas else [], "agregadas": {}}
+    return {"fecha": (HOY_ - dt.timedelta(days=dias)).isoformat(), "criticas": [{"medio": "X"}] if criticas else [], "agregadas": {}, "v": cw.VERSION_LECTURA}
 
 
 def _m(e, disco_dias, **k):
@@ -187,3 +187,26 @@ def test_main_sin_antiguos_configurados_no_los_lee(tmp_path, monkeypatch):
     _ejecutar(tmp_path, monkeypatch, fecha_disco="2024-01-01", cache={"Alfa (album)": vieja, "Beta": dict(vieja)})
     pedido = "".join(u for u in Falso.pedidas if "api.php" in u and "List_of" not in u)
     assert "Alfa" not in pedido and "Beta" not in pedido                  # solo el artículo nuevo (Gamma)
+
+
+def test_el_articulo_tambien_sale_del_identificador_del_disco(tmp_path, monkeypatch, capsys):
+    """N9.106-A4: Delta no está en ninguna lista del año, pero Wikidata une su identificador a su artículo; si Wikidata falla, siguen las listas."""
+    class ConWikidata(Falso):
+        filas: list = [("mb-delta", "Beta"), ("mb-otro", "Cloud 9 (Megan Moroney song)")]
+
+        def post_json(self, url, cuerpo, **k):
+            assert "P436" in cuerpo.decode() and "2026-01-01" in cuerpo.decode()
+            if self.filas is None:
+                raise ConnectionError("sin red")
+            return R(json.dumps({"results": {"bindings": [{"m": {"value": m}, "t": {"value": t}} for m, t in self.filas]}}))
+    filas = _ejecutar(tmp_path, monkeypatch, nav=ConWikidata, extra={"por_identificador": True})
+    assert next(d for d in filas if d["titulo"] == "Delta")["wikipedia"] == "Beta"
+    from scraper.wikidata_artistas import articulos_por_mbid
+    assert articulos_por_mbid(ConWikidata(), "2026-01-01") == {"mb-delta": "Beta"}                     # el enlace a la canción no vale
+
+
+def test_lo_leido_sin_criticas_por_la_version_anterior_se_relee_una_vez():
+    d = {"fecha": (HOY - dt.timedelta(days=300)).isoformat()}
+    vieja = {"fecha": HOY.isoformat(), "criticas": []}
+    assert cw.motivo_lectura(vieja, d, "X", HOY, 14, 0, 240, 120, 365) == "nuevo"
+    assert cw.motivo_lectura({**vieja, "v": cw.VERSION_LECTURA}, d, "X", HOY, 14, 0, 240, 120, 365) is None
