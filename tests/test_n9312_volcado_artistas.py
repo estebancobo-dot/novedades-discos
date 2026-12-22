@@ -136,6 +136,13 @@ def test_artistas_no_consulta_musicbrainz_para_los_que_estan_en_el_indice(volcad
     assert cache[A1]["origen"]["pais"] == "US" and cache[A1]["origen"]["wikidata"] == "Q123" and cache[A1]["fuente_ficha"] == "volcado" and cache[A1]["fuente_discografia"] == "volcado"
     assert [d["rg"] for d in cache[A1]["discografia"]] == ["rg1", "rg2"] and cache[A2]["discografia"][0]["tipo"] == "EP"
     assert cache[A1]["rg_total"] == cache[A1]["rg_leidos"] == 2 and "truncada" not in cache[A1]
+    # N9.538: fichas viejas y discografías de una sola página se rehacen todas de la copia aunque el tope de peticiones ya esté gastado
+    for e in cache.values():
+        e.pop("wd_visto"), e.pop("rg_total"), e.update(discografia=[])
+    json.dump(cache, open(tmp_path / "artistas.json", "w"))
+    artistas._discografias({**c, "wd_max_por_ejecucion": 0}, R, discos, Nav())
+    cache = json.load(open(tmp_path / "artistas.json"))
+    assert Nav.llamadas == [] and all(e["wd_visto"] == artistas.VERSION_FICHA and "rg_total" in e and e["discografia"] for e in cache.values())
 
 
 def test_descarga_en_streaming_de_los_dos_volcados_sin_red_real(volcados, tmp_path, monkeypatch):

@@ -22,6 +22,7 @@ import urllib.parse
 import urllib.request
 
 from .config import cargar_config, ruta
+from .punto_control import registrar_guardado
 
 RX_CAA = re.compile(r"https://coverartarchive\.org/release-group/([0-9a-f-]{36})/front-250$")
 CARPETA = "site/img/caa"
@@ -159,6 +160,7 @@ def copiar_ext(discos, cfg, hoy) -> int:
     existentes = {f[:-4] for f in os.listdir(ruta(CARPETA_EXT)) if f.endswith(".jpg")}
     p_sin = ruta("data/portadas_ext_sin.json")
     sin = json.load(open(p_sin, encoding="utf-8")) if os.path.exists(p_sin) else {}
+    registrar_guardado(p_sin, sin, indent=0, sort_keys=True)      # N9.536
     cola = pendientes_ext(discos, existentes, sin, hoy, int(pc.get("reintento_dias", 60)))[: int(pc.get("max_ext_por_ejecucion", 400))]
     print(f"Portadas de revistas: {len(existentes)} copiadas, {len(cola)} por copiar")
     ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"
@@ -400,6 +402,7 @@ def copiar_propias(discos, cfg, hoy, reloj=time.monotonic) -> int:
     existentes = {f[:-5] for f in os.listdir(carpeta) if f.endswith(".webp") and es_base(f[:-5])}
     p_sin = ruta("data/portadas_propias_sin.json")
     sin = json.load(open(p_sin, encoding="utf-8")) if os.path.exists(p_sin) else {}
+    registrar_guardado(p_sin, sin, indent=0, sort_keys=True)      # N9.536
     desde = ventana_desde(hoy, int(web.get("inicio_meses", 5)))
     cola = pendientes_propias(discos, existentes, sin, hoy, int(pc.get("reintento_dias", 60)), desde, int(pc.get("propias_max_por_ejecucion", 500)),
                              fuera=bool(pc.get("propias_fuera_ventana", False)), no_copiar=pc.get("no_copiar") or [])
@@ -503,6 +506,7 @@ def copiar_variantes(discos, cfg, hoy, reloj=time.monotonic) -> int:
     bases = {f[:-5] for f in ficheros if f.endswith(".webp") and es_base(f[:-5])}
     p_sin = ruta("data/portadas_propias_sin.json")
     sin = json.load(open(p_sin, encoding="utf-8")) if os.path.exists(p_sin) else {}
+    registrar_guardado(p_sin, sin, indent=0, sort_keys=True)      # N9.536
     reintento = int(pc.get("reintento_dias", 60))
     inicio, hechas = reloj(), 0
     ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"
@@ -662,6 +666,7 @@ def main() -> int:
     existentes = {f[:-4] for f in os.listdir(ruta(CARPETA)) if f.endswith(".jpg") and "@" not in f}
     p_sin = ruta("data/portadas_sin.json")
     sin = json.load(open(p_sin, encoding="utf-8")) if os.path.exists(p_sin) else {}
+    registrar_guardado(p_sin, sin, indent=0, sort_keys=True)      # N9.536
     cola = pendientes(discos, existentes, sin, hoy, int(pc.get("reintento_dias", 60)))[: int(pc.get("max_por_ejecucion", 600))]
     print(f"Portadas: {len(existentes)} copiadas, {len(cola)} por copiar en esta ejecución")
     ua = (cfg.get("peticiones") or {}).get("user_agent") or "music-release-tracker/0.1 ( generic research client )"

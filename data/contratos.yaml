@@ -12,10 +12,10 @@
 fases:
   recoger:          {lee: [],                                  escribe: [tabla:candidato]}
   enriquecer:       {lee: [tabla:candidato],                   escribe: [tabla:candidato]}
-  criticas:         {lee: [tabla:candidato],                   escribe: [tabla:candidato]}
+  criticas:         {lee: [tabla:candidato],                   escribe: [tabla:candidato, fichero:cache_criticas_wikipedia, fichero:referencia_wikipedia]}
   busqueda_inversa: {lee: [tabla:candidato],                   escribe: [tabla:candidato]}
   clasificar:       {lee: [tabla:candidato],                   escribe: [tabla:disco]}
-  mapear:           {lee: [tabla:disco],                       escribe: [tabla:disco]}
+  mapear:           {lee: [tabla:disco],                       escribe: [tabla:disco, fichero:mapeo_etiquetas]}
   clasificar_2:     {lee: [tabla:disco],                       escribe: [tabla:disco]}
   artistas:         {lee: [tabla:disco],                       escribe: [cache:artistas,
                                                                         fichero:cache_artistas, fichero:fama_artistas, fichero:parecidos_artistas,
@@ -23,7 +23,8 @@ fases:
                                                                         fichero:cache_bio_artistas, fichero:metricas_artistas, fichero:estado_artistas,
                                                                         fichero:artistas, fichero:indice_artistas, fichero:artistas_discos]}
   informe:          {lee: [tabla:disco],                       escribe: []}
-  portadas:         {lee: [tabla:disco],                       escribe: []}
+  portadas:         {lee: [tabla:disco],                       escribe: [fichero:portadas_copiadas, fichero:portadas_sin, fichero:portadas_ext_sin,
+                                                                        fichero:portadas_propias_sin, fichero:portadas_anio]}      # N9.536
   web:              {lee: [tabla:disco, cache:artistas],       escribe: []}
   referencias:      {lee: [tabla:disco],                       escribe: []}
   validar:          {lee: [tabla:disco],                       escribe: []}

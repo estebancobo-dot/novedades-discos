@@ -623,17 +623,16 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador, plazo:
             e["fecha_ficha"] = fecha_repartida(m, dias_ficha, hoy)   # N9.103-5.5: ficha sin fecha → se reparte, no caduca toda junta
         falta_origen = "origen" not in e
         falta_wd = not falta_origen and (e.get("wd_visto") != VERSION_FICHA or caducado(e.get("fecha_ficha"), dias_ficha, m, hoy, reparto_ficha))
-        if falta_wd and wd_recargas >= wd_tope:
+        info = vol.ficha(m) if vol else None                   # N9.538: lo que está en la copia de MusicBrainz no gasta el tope (no se pide nada)
+        if falta_wd and not info and wd_recargas >= wd_tope:
             falta_wd = False
         fallo_reciente = e.get("fallo") and not caducado(e["fallo"], reintento_fallo, m, hoy)
         if (falta_origen or falta_wd) and not fallo_reciente:
             url = url_ficha(m)          # N9.103-5.3: la misma URL que usa recoger → su respuesta ya está en la caché
-            if falta_wd:
-                wd_recargas += 1
-            info = vol.ficha(m) if vol else None
             if info:
                 e["fuente_ficha"] = "volcado"
             else:
+                wd_recargas += 1 if falta_wd else 0
                 info = _cache_http(nav, url) or pedir(url)
                 e.pop("fuente_ficha", None)
             if info:
@@ -644,7 +643,8 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador, plazo:
                 e["fallo"] = hoy.isoformat()                         # T-A3: no repetir cada día un 404 (N9.313: solo con 404; un 5xx o un corte se reintenta)
             else:
                 temporales += 1
-        if caducado(e.get("fecha_discografia"), refrescar, m, hoy, reparto) or necesita_repaginar(e, pagina, max_paginas):
+        gratis = vol and m in vol.fichas and "rg_total" not in e           # N9.538: leída con una sola página y ahora la copia la tiene entera
+        if gratis or caducado(e.get("fecha_discografia"), refrescar, m, hoy, reparto) or necesita_repaginar(e, pagina, max_paginas):
             grupos, total, off, completo = [], None, 0, True
             if vol and m in vol.fichas:                    # N9.312: el volcado trae TODOS sus release-groups (sin páginas ni tope)
                 grupos = vol.grupos(m)

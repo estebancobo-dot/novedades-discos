@@ -74,8 +74,9 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 13. **N9.476** · en curso — Que una carga larga se vigile a sí misma: (a) contar en `recoger` cuántas peticiones son de cosas ya guardadas y avisar en los primeros minutos si pasan de un tope; (b) comparar el ritmo real con el estimado y avisar si se desvía mucho (el 21-dic se estimaron 2.955 s y pasaron más de 5 h sin aviso); (c) una prueba de «segunda pasada»: con la caché real de la rama `datos`, repetir la fase no debe pedir casi nada. La prueba humo no lo vio porque solo mira que las fases acaben, no cuánto piden.
    - Se comprueba: Prueba que quita el arreglo N9.475 y comprueba que la alarma salta; y con el arreglo no salta
    - Encontrado: 22-dic: hechas las dos alarmas (pide lo que ya tenía; tarda más del doble) con su prueba, que falla si se quita el arreglo N9.475. Falta la «segunda pasada» con la caché real y verlas en una carga
-14. **N9.536** — Que cortar una carga en portadas, mapear o criticas no pierda lo hecho (en portadas puede ser casi una hora de imágenes).
+14. **N9.536** · en curso — Que cortar una carga en portadas, mapear o criticas no pierda lo hecho (en portadas puede ser casi una hora de imágenes).
    - Se comprueba: Prueba que recorre las fases con red y falla si una escribe algo costoso sin declararlo; corte real de portadas con imágenes de mentira
+   - Encontrado: 22-dic: hecho: al parar la carga, las imágenes, las críticas de Wikipedia y las etiquetas ya resueltas se guardan y se suben (antes las imágenes se perdían). Probado cortando la fase de verdad con imágenes de mentira. Subido: falta que pasen las Pruebas
 15. **N9.537** · en curso — Que la carga no muera por un corte de red al cerrar una fase ni acabe en verde si falta un módulo, y que publicar tenga tope de tiempo.
    - Se comprueba: Prueba: remoto que falla una vez al cerrar fase, módulo que no existe y todos los trabajos con tope
    - Encontrado: 22-dic: hecho con sus pruebas (corte de red al cerrar fase, módulo que falta, topes). Subido
@@ -96,7 +97,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Encontrado: 22-dic: avisa al 70 % y falla al 90 % en la puerta (presupuesto_web); la carga ya no se queda sin web. Subido
 21. **N9.81-F3-02** · en curso — F3-02: Estado «caída» para dominio suspendido o redirigido
    - Se comprueba: prueba unitaria con respuesta simulada
-   - Encontrado: 22-dic: Si una web no responde, hoy se apunta como «error» o «vacía», se vuelve a esperar por ella y el aviso de «varias webs caídas» no puede saltar nunca. La prueba que hay solo busca la palabra en el código.
+   - Encontrado: 22-dic: hecho: una web que no responde se apunta como «caída», se le pide una sola vez y ya cuenta para el aviso de «varias webs caídas»; probado con los lectores reales. Subido: falta que pasen las Pruebas
 
 ## 5. Discos y géneros correctos y completos (18)
 
@@ -119,8 +120,9 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 27. **N9.107** · en curso — La carga de 14-dic dejó data/discos.json con 17.281 discos (antes 13.013), 474 con título en alfabeto no latino (japonés, cirílico, griego) y ids de 1 carácter ('7','x','11'): se coló música que no es en inglés y las pruebas de Pruebas fallan (id demasiado corto, índice de 5,84 MB frente a 338 B/disco, portada de 2.071 KB). Averiguar por qué entran (qué fuente, qué filtro de idioma falla), arreglar el filtro de idioma/alfabeto y la generación del id (mínimo y unicidad con alfabeto no latino), y comprobar que la web publicada no cambia hasta que esté arreglado.
    - Se comprueba: data/discos.json sin títulos en alfabeto no latino, ids de ≥3 caracteres únicos, tests/test_config_y_datos.py y fluidez verdes en Pruebas.
    - Encontrado: 22-dic: los títulos enteros en otro alfabeto ya no salen (49 discos, 0 con reseña). Subido: falta verlo publicado
-28. **N9.538** — 4.771 de 12.745 artistas (The Cure, U2, Madonna…) siguen sin biografía ni miembros y 9.960 discografías se leyeron con una sola página: releerlas de la copia de MusicBrainz sin el tope de 1.000, que solo debe contar peticiones reales.
+28. **N9.538** · en curso — 4.771 de 12.745 artistas (The Cure, U2, Madonna…) siguen sin biografía ni miembros y 9.960 discografías se leyeron con una sola página: releerlas de la copia de MusicBrainz sin el tope de 1.000, que solo debe contar peticiones reales.
    - Se comprueba: En los 1.000 artistas más escuchados no queda ninguna ficha vieja y todas tienen rg_total
+   - Encontrado: 22-dic: hecho en código: lo que está en la copia de MusicBrainz ya no gasta el tope de 1.000 y las discografías leídas con una página se rehacen enteras de ella. Falta una carga con la copia para ver las 4.771 fichas
    - Une N9.103-5.7
    - Repartir de paso la fecha de los parecidos: el 74 % caduca la misma semana
 29. **N9.539** · en curso — La comprobación de discografías cortadas da un falso rojo (tres artistas completos con justo 100 filas) y no ve las 9.960 leídas a medias.

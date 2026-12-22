@@ -379,6 +379,11 @@ rutas:
   cache_artistas: data/cache/artistas.json   # origen y discografía de cada artista (MusicBrainz)
   cache_criticas_wikipedia: data/cache/criticas_wikipedia.json  # tabla de críticas de cada artículo de Wikipedia
   referencia_wikipedia: data/referencia_wikipedia.json   # discos conocidos (con artículo) de las listas de Wikipedia (R43)
+  portadas_copiadas: site/img                # N9.536: imágenes copiadas; un corte a mitad no las pierde
+  portadas_sin: data/portadas_sin.json
+  portadas_ext_sin: data/portadas_ext_sin.json
+  portadas_propias_sin: data/portadas_propias_sin.json
+  portadas_anio: data/portadas_anio.json
   artistas: data/artistas.json               # lo que usa la web (por identificador de MusicBrainz)
   popularidad: data/popularidad.json         # oyentes de cada disco (ListenBrainz)
   popularidad_estado: data/popularidad_estado.json   # N9.103-5.11: fecha y «dato / sin dato» de cada disco preguntado
