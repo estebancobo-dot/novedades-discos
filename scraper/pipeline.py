@@ -58,6 +58,9 @@ def _pers(config: dict | None = None) -> dict:
     return ((config if config is not None else cargar_config()).get("persistencia") or {})
 
 
+NADA = 3          # código de salida: no había nada que reanudar; semanal.yml no valida ni publica (N9.562)
+
+
 def codigo_parcial(config: dict | None = None) -> int:
     return int(_pers(config).get("codigo_parcial", CODIGO_PARCIAL))
 
@@ -467,13 +470,13 @@ def _main(args: list[str]) -> int:
             # N9.517: el usuario quitó la semanal el 19-dic, pero esto la volvía a lanzar sola a los 8 días: ahora solo con persistencia.semanal_automatica.
             if not _pers(config).get("semanal_automatica"):
                 print("No hay ninguna ejecución a medias: nada que reanudar (la recogida semanal automática está quitada).", flush=True)
-                return 0
+                return NADA
             p_fu = ruta(rutas.get("estado_fuentes", "data/estado_fuentes.json"))
             fecha = (json.load(open(p_fu, encoding="utf-8")).get("fecha") if os.path.exists(p_fu) else None) or "2000-01-01"
             dias_sin = (dt.date.today() - dt.date.fromisoformat(fecha[:10])).days
             if dias_sin <= int((config.get("validacion") or {}).get("datos_max_dias", 8)) - 1:
                 print("No hay ninguna ejecución a medias: nada que reanudar.", flush=True)
-                return 0
+                return NADA
             print(f"La última recogida es de hace {dias_sin} días (¿no se lanzó la del sábado?): hago la semanal.", flush=True)
             args = [a for a in args if a != "--solo-reanudar"] + ["--incremental", "--nueva"]
             return _main(args)

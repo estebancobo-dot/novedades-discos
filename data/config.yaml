@@ -56,6 +56,7 @@ recogida:
   dias_mencion_antes_ventana: 60    # una reseña sin fecha de salida anterior a la ventana en más de estos días no cuenta como novedad
   artistas_mb_por_disco: 2          # artistas de MusicBrainz que se consultan por disco (los primeros del crédito)
   descripciones_max: 5              # descripciones de la fuente que se guardan por disco
+  max_discos_con_fallo: 0.01        # N9.403: parte de los discos que pueden fallar al emparejar sin parar la carga (mínimo 20)
   log_cada_discos: 50               # cada cuántos discos emparejados se escribe una línea de avance
   guardar_mb_cada_seg: 120          # cada cuántos segundos se vacía a disco la caché de MusicBrainz durante el emparejado
   guardar_bandcamp_cada: 25         # cada cuántos discos aceptados se vacía a disco la caché de Bandcamp
