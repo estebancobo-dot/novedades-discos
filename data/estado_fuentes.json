@@ -1,8 +1,8 @@
 {
- "fecha": "2026-12-20",
+ "fecha": "2026-12-21",
  "ventana": [
   "2025-01-01",
-  "2027-06-20"
+  "2027-06-21"
  ],
  "fuentes": {
   "scm_radar": {
@@ -13,7 +13,7 @@
    "estado": "ok",
    "detalle": "(lectura guardada)",
    "paginas": 3,
-   "items": 721,
+   "items": 722,
    "fin": "tope",
    "fecha_min": "2025-09-14",
    "lectura_desde": "2024-12-18",
@@ -24,8 +24,8 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 512,
-    "unicos": 187,
+    "discos": 513,
+    "unicos": 188,
     "resenas": 0,
     "menciones": 0
    }
@@ -42,16 +42,16 @@
    "fin": "sin_entradas",
    "fecha_min": "2024-12-19",
    "lectura_desde": "2024-12-18",
-   "leidas": 350,
+   "leidas": 351,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 40,
+    "discos": 42,
     "unicos": 8,
-    "resenas": 40,
+    "resenas": 42,
     "menciones": 0
    }
   },
@@ -67,7 +67,7 @@
    "fin": "sin_entradas",
    "fecha_min": "2024-12-18",
    "lectura_desde": "2024-12-18",
-   "leidas": 1282,
+   "leidas": 1283,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
@@ -92,15 +92,15 @@
    "fin": "sin_entradas",
    "fecha_min": "2024-12-18",
    "lectura_desde": "2024-12-18",
-   "leidas": 4407,
+   "leidas": 4408,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 117,
-    "unicos": 45,
+    "discos": 118,
+    "unicos": 44,
     "resenas": 0,
     "menciones": 0
    }
@@ -123,7 +123,7 @@
    "aviso": "",
    "robots_info": {
     "url": "https://www.popmatters.com/robots.txt",
-    "fecha": "2026-12-20T18:12:13+00:00",
+    "fecha": "2026-12-21T21:35:41+00:00",
     "estado": 406,
     "hash": null,
     "grupos_comodin": 0,
@@ -139,9 +139,14 @@
     [
      "completa",
      0
+    ],
+    [
+     "completa",
+     0
     ]
    ],
    "historial_aporta": [
+    0,
     0
    ],
    "aporta": {
@@ -160,20 +165,20 @@
    "estado": "ok",
    "detalle": "(lectura guardada)",
    "paginas": 12,
-   "items": 1003,
+   "items": 1005,
    "fin": "sin_entradas",
    "fecha_min": "2024-12-18",
    "lectura_desde": "2024-12-18",
-   "leidas": 1049,
+   "leidas": 1051,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 960,
-    "unicos": 287,
-    "resenas": 960,
+    "discos": 961,
+    "unicos": 280,
+    "resenas": 961,
     "menciones": 0
    }
   },
@@ -221,8 +226,8 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 14,
-    "unicos": 7,
+    "discos": 15,
+    "unicos": 6,
     "resenas": 0,
     "menciones": 0
    }
@@ -247,14 +252,14 @@
    "historial_aporta": [],
    "menciones": {
     "total": 298,
-    "emparejadas": 193,
-    "sin_pareja": 105
+    "emparejadas": 192,
+    "sin_pareja": 106
    },
    "aporta": {
-    "discos": 230,
-    "unicos": 7,
-    "resenas": 230,
-    "menciones": 193
+    "discos": 229,
+    "unicos": 6,
+    "resenas": 229,
+    "menciones": 192
    }
   },
   "klof": {
@@ -277,7 +282,7 @@
    "historial_aporta": [],
    "aporta": {
     "discos": 378,
-    "unicos": 83,
+    "unicos": 81,
     "resenas": 378,
     "menciones": 0
    }
@@ -302,14 +307,14 @@
    "historial_aporta": [],
    "menciones": {
     "total": 742,
-    "emparejadas": 426,
-    "sin_pareja": 316
+    "emparejadas": 427,
+    "sin_pareja": 315
    },
    "aporta": {
-    "discos": 422,
+    "discos": 423,
     "unicos": 0,
-    "resenas": 422,
-    "menciones": 426
+    "resenas": 423,
+    "menciones": 427
    }
   },
   "americanahighways": {
@@ -320,20 +325,20 @@
    "estado": "ok",
    "detalle": "(lectura guardada)",
    "paginas": 15,
-   "items": 1048,
+   "items": 1057,
    "fin": "sin_entradas",
    "fecha_min": "2024-12-18",
    "lectura_desde": "2024-12-18",
-   "leidas": 1342,
+   "leidas": 1343,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 997,
-    "unicos": 425,
-    "resenas": 997,
+    "discos": 1003,
+    "unicos": 426,
+    "resenas": 1003,
     "menciones": 0
    }
   },
@@ -342,14 +347,14 @@
    "web": "https://heavyharmonies.com",
    "familia": "hardrock",
    "rol": "listado",
-   "estado": "prohibida",
-   "detalle": "robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/newcds.cgi",
-   "paginas": 0,
-   "items": 0,
-   "fin": "",
-   "fecha_min": null,
+   "estado": "ok",
+   "detalle": "(lectura guardada)",
+   "paginas": 1,
+   "items": 300,
+   "fin": "tope",
+   "fecha_min": "2026-07-27",
    "lectura_desde": "2024-12-18",
-   "leidas": 0,
+   "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
@@ -362,7 +367,6 @@
     "contradiccion": false,
     "crawl_delay": null
    },
-   "aviso_caida": null,
    "historial_items": [
     [
      "completa",
@@ -377,12 +381,11 @@
     0
    ],
    "aporta": {
-    "discos": 0,
-    "unicos": 0,
+    "discos": 213,
+    "unicos": 106,
     "resenas": 0,
     "menciones": 0
-   },
-   "aviso_aportacion": null
+   }
   },
   "melodicrock": {
    "nombre": "MelodicRock.com",
@@ -454,7 +457,7 @@
    "historial_aporta": [],
    "aporta": {
     "discos": 58,
-    "unicos": 42,
+    "unicos": 38,
     "resenas": 0,
     "menciones": 0
    }
@@ -466,21 +469,21 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "(lectura guardada)",
-   "paginas": 182,
-   "items": 541,
-   "fin": "fecha",
-   "fecha_min": "2024-12-09",
+   "paginas": 47,
+   "items": 145,
+   "fin": "error_http",
+   "fecha_min": "2026-07-07",
    "lectura_desde": "2024-12-18",
-   "leidas": 910,
+   "leidas": 230,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 478,
-    "unicos": 171,
-    "resenas": 478,
+    "discos": 125,
+    "unicos": 42,
+    "resenas": 125,
     "menciones": 0
    }
   },
@@ -503,8 +506,8 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 1626,
-    "unicos": 213,
+    "discos": 1624,
+    "unicos": 207,
     "resenas": 0,
     "menciones": 0
    }
@@ -521,16 +524,16 @@
    "fin": "sin_entradas",
    "fecha_min": "2024-12-18",
    "lectura_desde": "2024-12-18",
-   "leidas": 2087,
+   "leidas": 2091,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 215,
-    "unicos": 29,
-    "resenas": 215,
+    "discos": 214,
+    "unicos": 30,
+    "resenas": 214,
     "menciones": 0
    }
   },
@@ -554,14 +557,14 @@
    "historial_aporta": [],
    "menciones": {
     "total": 90,
-    "emparejadas": 27,
-    "sin_pareja": 63
+    "emparejadas": 26,
+    "sin_pareja": 64
    },
    "aporta": {
-    "discos": 24,
+    "discos": 23,
     "unicos": 0,
-    "resenas": 24,
-    "menciones": 27
+    "resenas": 23,
+    "menciones": 26
    }
   },
   "pauseandplay": {
@@ -583,8 +586,8 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 1223,
-    "unicos": 165,
+    "discos": 1225,
+    "unicos": 166,
     "resenas": 0,
     "menciones": 0
    }
@@ -608,8 +611,8 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 2684,
-    "unicos": 315,
+    "discos": 2685,
+    "unicos": 302,
     "resenas": 0,
     "menciones": 0
    }
@@ -622,9 +625,9 @@
    "estado": "ok",
    "detalle": "(lectura guardada)",
    "paginas": 1,
-   "items": 44,
+   "items": 39,
    "fin": "tope",
-   "fecha_min": "2026-12-11",
+   "fecha_min": "2027-01-08",
    "lectura_desde": "2024-12-18",
    "leidas": 1,
    "duplicados": 0,
@@ -633,8 +636,8 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 41,
-    "unicos": 4,
+    "discos": 36,
+    "unicos": 2,
     "resenas": 0,
     "menciones": 0
    }
@@ -752,9 +755,9 @@
    "estado": "ok",
    "detalle": "(lectura guardada)",
    "paginas": 69,
-   "items": 510,
+   "items": 511,
    "fin": "fecha",
-   "fecha_min": "2024-12-08",
+   "fecha_min": "2024-12-09",
    "lectura_desde": "2024-12-18",
    "leidas": 690,
    "duplicados": 0,
@@ -764,7 +767,7 @@
    "historial_aporta": [],
    "aporta": {
     "discos": 466,
-    "unicos": 264,
+    "unicos": 262,
     "resenas": 466,
     "menciones": 0
    }
@@ -779,7 +782,7 @@
    "paginas": 114,
    "items": 206,
    "fin": "fecha",
-   "fecha_min": "2024-12-09",
+   "fecha_min": "2024-12-10",
    "lectura_desde": "2024-12-18",
    "leidas": 1140,
    "duplicados": 0,
@@ -794,7 +797,7 @@
    },
    "aporta": {
     "discos": 185,
-    "unicos": 46,
+    "unicos": 47,
     "resenas": 185,
     "menciones": 3
    }
@@ -869,14 +872,14 @@
    "historial_aporta": [],
    "menciones": {
     "total": 775,
-    "emparejadas": 406,
-    "sin_pareja": 369
+    "emparejadas": 409,
+    "sin_pareja": 366
    },
    "aporta": {
-    "discos": 276,
+    "discos": 278,
     "unicos": 0,
-    "resenas": 276,
-    "menciones": 406
+    "resenas": 278,
+    "menciones": 409
    }
   },
   "quietus": {
@@ -889,7 +892,7 @@
    "paginas": 80,
    "items": 727,
    "fin": "fecha",
-   "fecha_min": "2024-12-04",
+   "fecha_min": "2024-12-05",
    "lectura_desde": "2024-12-18",
    "leidas": 2560,
    "duplicados": 0,
@@ -898,7 +901,7 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 534,
+    "discos": 537,
     "unicos": 153,
     "resenas": 0,
     "menciones": 0
@@ -912,9 +915,9 @@
    "estado": "ok",
    "detalle": "(lectura guardada)",
    "paginas": 75,
-   "items": 932,
+   "items": 935,
    "fin": "tope",
-   "fecha_min": "2025-01-22",
+   "fecha_min": "2025-01-27",
    "lectura_desde": "2024-12-18",
    "leidas": 3750,
    "duplicados": 0,
@@ -924,7 +927,7 @@
    "historial_aporta": [],
    "aporta": {
     "discos": 711,
-    "unicos": 371,
+    "unicos": 380,
     "resenas": 0,
     "menciones": 0
    }
@@ -934,39 +937,47 @@
    "web": "https://www.regenmag.com",
    "familia": "synthdark",
    "rol": "resena",
-   "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 64,
-   "items": 633,
-   "fin": "fecha",
-   "fecha_min": "2024-11-30",
+   "estado": "prohibida",
+   "detalle": "robots.txt de regenmag.com no permite https://www.regenmag.com/category/reviews/feed/",
+   "paginas": 0,
+   "items": 0,
+   "fin": "",
+   "fecha_min": null,
    "lectura_desde": "2024-12-18",
-   "leidas": 640,
+   "leidas": 0,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.regenmag.com/robots.txt",
-    "fecha": "2026-12-14T06:18:07+00:00",
+    "fecha": "2026-12-21T21:35:41+00:00",
     "estado": 200,
-    "hash": "e126902ed474",
+    "hash": "19bdd873bcea",
     "grupos_comodin": 4,
-    "contradiccion": false,
+    "contradiccion": true,
     "crawl_delay": 1.0
    },
+   "aviso_caida": null,
    "historial_items": [
+    [
+     "completa",
+     0
+    ],
     [
      "completa",
      0
     ]
    ],
-   "historial_aporta": [],
+   "historial_aporta": [
+    0
+   ],
    "aporta": {
-    "discos": 337,
-    "unicos": 132,
-    "resenas": 337,
+    "discos": 0,
+    "unicos": 0,
+    "resenas": 0,
     "menciones": 0
-   }
+   },
+   "aviso_aportacion": null
   },
   "angrymetalguy": {
    "nombre": "Angry Metal Guy – reseñas",
@@ -976,9 +987,9 @@
    "estado": "ok",
    "detalle": "(lectura guardada)",
    "paginas": 140,
-   "items": 1187,
+   "items": 1186,
    "fin": "tope",
-   "fecha_min": "2024-12-18",
+   "fecha_min": "2024-12-19",
    "lectura_desde": "2024-12-18",
    "leidas": 1400,
    "duplicados": 0,
@@ -988,7 +999,7 @@
    "historial_aporta": [],
    "aporta": {
     "discos": 1118,
-    "unicos": 57,
+    "unicos": 54,
     "resenas": 1118,
     "menciones": 0
    }
@@ -1013,7 +1024,7 @@
    "historial_aporta": [],
    "aporta": {
     "discos": 706,
-    "unicos": 22,
+    "unicos": 23,
     "resenas": 706,
     "menciones": 0
    }
@@ -1037,9 +1048,9 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 578,
-    "unicos": 221,
-    "resenas": 578,
+    "discos": 577,
+    "unicos": 222,
+    "resenas": 577,
     "menciones": 0
    }
   },
@@ -1074,9 +1085,9 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "13046 artistas por id y 14168 por nombre (lectura guardada)",
-   "paginas": 31,
-   "items": 4177,
+   "detalle": "13451 artistas por id y 14554 por nombre · desde el índice del volcado 46481978-1797862995 (0 peticiones) (lectura guardada)",
+   "paginas": 0,
+   "items": 19658,
    "fin": "",
    "fecha_min": null,
    "lectura_desde": "2024-12-18",
@@ -1087,8 +1098,8 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 3528,
-    "unicos": 36,
+    "discos": 16271,
+    "unicos": 246,
     "resenas": 0,
     "menciones": 0
    }
@@ -1099,9 +1110,9 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "21138 álbumes de nuestros géneros o artistas entre 2024-12-18 y 2027-03-20 (lectura guardada)",
-   "paginas": 118,
-   "items": 21138,
+   "detalle": "22208 álbumes de nuestros géneros o artistas entre 2024-12-18 y 2027-03-21 (lectura guardada)",
+   "paginas": 10,
+   "items": 22208,
    "fin": "",
    "fecha_min": null,
    "lectura_desde": "2024-12-18",
@@ -1112,8 +1123,8 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 16906,
-    "unicos": 7292,
+    "discos": 17531,
+    "unicos": 1382,
     "resenas": 0,
     "menciones": 0
    }
@@ -1124,9 +1135,9 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "6000 artistas y 2280 relacionados (vecinos); 4000 peticiones de 4000; omitidos: 2 sin novedades recientes, 5141 por presupuesto (lectura guardada)",
+   "detalle": "6000 artistas y 2207 relacionados (vecinos); 4000 peticiones de 4000; omitidos: 2 sin novedades recientes, 5114 por presupuesto (lectura guardada)",
    "paginas": 4000,
-   "items": 3361,
+   "items": 3374,
    "fin": "",
    "fecha_min": null,
    "lectura_desde": "2024-12-18",
@@ -1137,8 +1148,8 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 2635,
-    "unicos": 848,
+    "discos": 2629,
+    "unicos": 906,
     "resenas": 0,
     "menciones": 0
    }
@@ -1162,8 +1173,8 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 39,
-    "unicos": 15,
+    "discos": 35,
+    "unicos": 11,
     "resenas": 0,
     "menciones": 0
    }
@@ -1237,7 +1248,7 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 24,
+    "discos": 25,
     "unicos": 1,
     "resenas": 0,
     "menciones": 0
@@ -1298,14 +1309,14 @@
    "web": "https://heavyharmonies.com",
    "familia": "hardrock",
    "rol": "lista_anual",
-   "estado": "prohibida",
-   "detalle": "robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/2019best.cgi",
-   "paginas": 0,
-   "items": 0,
-   "fin": "",
+   "estado": "ok",
+   "detalle": "https://heavyharmonies.com/cgi-bin/2026best.cgi → HTTP 404; (lectura guardada)",
+   "paginas": 8,
+   "items": 866,
+   "fin": "tope",
    "fecha_min": null,
    "lectura_desde": "2024-12-18",
-   "leidas": 0,
+   "leidas": 7,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
@@ -1318,7 +1329,6 @@
     "contradiccion": false,
     "crawl_delay": null
    },
-   "aviso_caida": null,
    "historial_items": [
     [
      "completa",
@@ -1333,12 +1343,11 @@
     0
    ],
    "aporta": {
-    "discos": 0,
-    "unicos": 0,
+    "discos": 30,
+    "unicos": 8,
     "resenas": 0,
     "menciones": 0
-   },
-   "aviso_aportacion": null
+   }
   },
   "scm_esenciales": {
    "nombre": "Saving Country Music – Essential Albums",
@@ -1384,7 +1393,7 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 33,
+    "discos": 32,
     "unicos": 2,
     "resenas": 0,
     "menciones": 0
@@ -1496,7 +1505,7 @@
    "familia": "hardrock",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
+   "detalle": "(al reintentar) (lectura guardada)",
    "paginas": 1,
    "items": 5,
    "fin": "tope",
@@ -1520,25 +1529,34 @@
    "web": "https://beatsperminute.com",
    "familia": "todas",
    "rol": "lista_anual",
-   "estado": "ok",
-   "detalle": "https://beatsperminute.com/bpms-top-50-albums-of-2026/ → HTTP 404; (lectura guardada)",
+   "estado": "vacia",
+   "detalle": "https://beatsperminute.com/bpms-top-50-albums-of-2026/ → HTTP 404;",
    "paginas": 2,
-   "items": 50,
+   "items": 0,
    "fin": "tope",
    "fecha_min": null,
    "lectura_desde": "2024-12-18",
-   "leidas": 1,
+   "leidas": 0,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
-   "historial_items": [],
-   "historial_aporta": [],
+   "aviso_caida": null,
+   "historial_items": [
+    [
+     "completa",
+     0
+    ]
+   ],
+   "historial_aporta": [
+    0
+   ],
    "aporta": {
-    "discos": 40,
+    "discos": 0,
     "unicos": 0,
     "resenas": 0,
     "menciones": 0
-   }
+   },
+   "aviso_aportacion": null
   },
   "yearendlists": {
    "nombre": "Year End Lists – listas de discos del año (Mojo, Uncut, Decibel, AllMusic, Clash…)",
@@ -1548,7 +1566,7 @@
    "estado": "ok",
    "detalle": "https://www.yearendlists.com/category/2024-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2025-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/6 → HTTP 404; (lectura guardada)",
    "paginas": 20,
-   "items": 14333,
+   "items": 14468,
    "fin": "tope",
    "fecha_min": null,
    "lectura_desde": "2024-12-18",
@@ -1559,8 +1577,8 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 2350,
-    "unicos": 394,
+    "discos": 2369,
+    "unicos": 376,
     "resenas": 0,
     "menciones": 0
    }
@@ -1609,8 +1627,8 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 37,
-    "unicos": 1,
+    "discos": 36,
+    "unicos": 0,
     "resenas": 0,
     "menciones": 0
    }
@@ -1685,7 +1703,7 @@
    "historial_aporta": [],
    "aporta": {
     "discos": 22,
-    "unicos": 3,
+    "unicos": 1,
     "resenas": 0,
     "menciones": 0
    }
@@ -1709,7 +1727,7 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 26,
+    "discos": 25,
     "unicos": 1,
     "resenas": 0,
     "menciones": 0
@@ -1785,7 +1803,7 @@
    "historial_aporta": [],
    "aporta": {
     "discos": 24,
-    "unicos": 1,
+    "unicos": 0,
     "resenas": 0,
     "menciones": 0
    }
@@ -1834,8 +1852,8 @@
    "historial_items": [],
    "historial_aporta": [],
    "aporta": {
-    "discos": 336,
-    "unicos": 208,
+    "discos": 334,
+    "unicos": 206,
     "resenas": 0,
     "menciones": 0
    }
@@ -1845,14 +1863,14 @@
    "web": "https://www.burningmindsgroup.com",
    "familia": "hardrock",
    "rol": "listado",
-   "estado": "vacia",
-   "detalle": "https://www.burningmindsgroup.com/art-of-melody-music/releases/ → HTTP 503;",
+   "estado": "ok",
+   "detalle": "(lectura guardada)",
    "paginas": 1,
-   "items": 0,
+   "items": 3,
    "fin": "tope",
-   "fecha_min": null,
+   "fecha_min": "2026-03-13",
    "lectura_desde": "2024-12-18",
-   "leidas": 0,
+   "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
@@ -1865,6 +1883,38 @@
     "contradiccion": false,
     "crawl_delay": null
    },
+   "historial_items": [
+    [
+     "completa",
+     0
+    ]
+   ],
+   "historial_aporta": [
+    0
+   ],
+   "aporta": {
+    "discos": 3,
+    "unicos": 2,
+    "resenas": 0,
+    "menciones": 0
+   }
+  },
+  "beatsperminute": {
+   "nombre": "Beats Per Minute – reseñas (indie)",
+   "web": "https://www.beatsperminute.com",
+   "familia": "indiepop",
+   "rol": "resena",
+   "estado": "vacia",
+   "detalle": "vacía: HTTP 200, 3079 bytes, 0 entradas, 0 sin patrón",
+   "paginas": 1,
+   "items": 0,
+   "fin": "sin_entradas",
+   "fecha_min": null,
+   "lectura_desde": "2024-12-18",
+   "leidas": 0,
+   "duplicados": 0,
+   "anteriores": 0,
+   "aviso": "",
    "aviso_caida": null,
    "historial_items": [
     [
@@ -1882,31 +1932,6 @@
     "menciones": 0
    },
    "aviso_aportacion": null
-  },
-  "beatsperminute": {
-   "nombre": "Beats Per Minute – reseñas (indie)",
-   "web": "https://www.beatsperminute.com",
-   "familia": "indiepop",
-   "rol": "resena",
-   "estado": "ok",
-   "detalle": "(lectura guardada)",
-   "paginas": 30,
-   "items": 355,
-   "fin": "fecha",
-   "fecha_min": "2024-10-15",
-   "lectura_desde": "2024-12-18",
-   "leidas": 900,
-   "duplicados": 0,
-   "anteriores": 0,
-   "aviso": "",
-   "historial_items": [],
-   "historial_aporta": [],
-   "aporta": {
-    "discos": 267,
-    "unicos": 19,
-    "resenas": 267,
-    "menciones": 0
-   }
   },
   "folking": {
    "nombre": "Folking.com – reseñas (folk)",
@@ -1928,28 +1953,28 @@
    "historial_aporta": [],
    "aporta": {
     "discos": 363,
-    "unicos": 229,
+    "unicos": 233,
     "resenas": 363,
     "menciones": 0
    }
   }
  },
  "ejecucion": {
-  "id": "50661284388-1",
+  "id": "50904414854-1",
   "rama": "main",
-  "sha": "8151332616",
-  "fecha": "2026-12-20T18:12:12+00:00",
+  "sha": "b2069cbb6e",
+  "fecha": "2026-12-21T21:35:41+00:00",
   "modo": "completa"
  },
  "lectura_desde": "2024-12-18",
  "musicbrainz": {
-  "consultas": 3269,
-  "llamadas_reales": 3265,
-  "desde_cache": 4,
+  "consultas": 2944,
+  "llamadas_reales": 2847,
+  "desde_cache": 97,
   "bloqueado": null,
-  "desde_volcado": 1263,
-  "segundos_fase": 8813,
-  "segundos_por_llamada": 21.52,
+  "desde_volcado": 2058,
+  "segundos_fase": 8610,
+  "segundos_por_llamada": 23.87,
   "hilos": 8
  },
  "hosts_caidos": {},
@@ -1957,14 +1982,14 @@
   "paginas": 600,
   "bloqueado": null
  },
- "peticiones": 8414,
+ "peticiones": 6139,
  "hosts_bloqueados": {
   "popmatters.com": "popmatters.com: robots.txt responde HTTP 406 a nuestro cliente (bloqueo)"
  },
  "menciones": {
   "total": 1956,
-  "sin_pareja": 869,
-  "emparejadas": 1087,
+  "sin_pareja": 867,
+  "emparejadas": 1089,
   "por_fuente": {
    "bluesrockreview": {
     "total": 11,
@@ -1973,18 +1998,18 @@
    },
    "glide": {
     "total": 742,
-    "emparejadas": 426,
-    "sin_pareja": 316
+    "emparejadas": 427,
+    "sin_pareja": 315
    },
    "louder": {
     "total": 90,
-    "emparejadas": 27,
-    "sin_pareja": 63
+    "emparejadas": 26,
+    "sin_pareja": 64
    },
    "nodepression": {
     "total": 298,
-    "emparejadas": 193,
-    "sin_pareja": 105
+    "emparejadas": 192,
+    "sin_pareja": 106
    },
    "stereogum_aotw": {
     "total": 40,
@@ -1993,8 +2018,8 @@
    },
    "tlobf": {
     "total": 775,
-    "emparejadas": 406,
-    "sin_pareja": 369
+    "emparejadas": 409,
+    "sin_pareja": 366
    }
   }
  },
@@ -2099,272 +2124,5 @@
    "sha": "8151332616",
    "fecha": "2026-12-20T21:29:30+00:00"
   }
- },
- "etiquetas_extra": {
-  "discos_sin_subgenero": 8341,
-  "con_subgenero_tras_extra": 2921,
-  "consultas": {
-   "wikidata": 25,
-   "deezer": 5768,
-   "theaudiodb": 1099,
-   "discogs": 843,
-   "tidal": 177
-  },
-  "omitidas": {
-   "theaudiodb": 2589
-  },
-  "llamadas_reales": {
-   "wikidata": 25,
-   "deezer": 5765,
-   "theaudiodb": 1099,
-   "discogs": 492,
-   "tidal": 177
-  },
-  "desde_cache": {
-   "discogs": 351,
-   "deezer": 3
-  },
-  "bloqueos": {},
-  "avisos": [],
-  "lastfm_sin_clave": true
- },
- "clasificacion": {
-  "version_reglas": "6466cfbb0824",
-  "huella": "1d015b72026e",
-  "candidatos": "fb7525950ed8",
-  "fecha": "2026-12-20",
-  "discos": 18091,
-  "cambian_subgenero_segunda_pasada": 58,
-  "etiquetas_pendientes": 392,
-  "acierto": {
-   "calibracion": 82.2,
-   "prueba": 71.2
-  },
-  "descartes_por_motivo": {
-   "clasificación: edición ampliada de «Fireworks» (2025-01-31)": 1,
-   "clasificación: no es un disco nuevo («OST» en el título)": 8,
-   "clasificación: no es un disco nuevo («1991-08» en el título)": 1,
-   "clasificación: no es un disco nuevo («1990-03» en el título)": 1,
-   "clasificación: no es un disco nuevo («(Deluxe» en el título)": 64,
-   "clasificación: no es un disco nuevo («2006–2008» en el título)": 1,
-   "clasificación: no es un disco nuevo («2026-08» en el título)": 1,
-   "clasificación: no es un disco nuevo («Original Soundtrack» en el título)": 15,
-   "clasificación: edición ampliada de «Chrysopoeian Waves» (2025-01-01)": 3,
-   "clasificación: no es un disco nuevo («1991-1997» en el título)": 4,
-   "clasificación: no es un disco nuevo («1972-1984» en el título)": 1,
-   "clasificación: edición ampliada de «Burnout Days» (2025-01-24)": 1,
-   "clasificación: edición ampliada de «Eusexua» (2025-01-24)": 1,
-   "clasificación: no es un disco nuevo («Deluxe» en el título)": 10,
-   "clasificación: edición ampliada de «POST» (2025-09-08)": 1,
-   "clasificación: edición ampliada de «Slowly, It Dawns» (2025-01-17)": 1,
-   "clasificación: no es un disco nuevo (la fuente lo etiqueta «boxset»)": 4,
-   "clasificación: no es un disco nuevo («1989–1991» en el título)": 1,
-   "clasificación: edición ampliada de «The Animal» (2025-10-03)": 1,
-   "clasificación: no es un disco nuevo («2008 - 2023» en el título)": 1,
-   "clasificación: no es un disco nuevo («2018-2021» en el título)": 1,
-   "clasificación: no es un disco nuevo («Deluxe Edition» en el título)": 5,
-   "clasificación: no es un disco nuevo (la fuente lo etiqueta «Reissues»)": 13,
-   "clasificación: no es un disco nuevo («(deluxe» en el título)": 4,
-   "clasificación: edición ampliada de «Memory Eternal» (2025-01-03)": 2,
-   "clasificación: edición ampliada de «Fire & Dust» (2025-01-01)": 1,
-   "clasificación: edición ampliada de «Ghostwriter» (2025-01-17)": 1,
-   "clasificación: edición ampliada de «Wildfires» (2025-02-28)": 1,
-   "clasificación: edición ampliada de «Northern Sky» (2025-02-21)": 1,
-   "clasificación: edición ampliada de «Clann» (2025-04-04)": 1,
-   "clasificación: edición ampliada de «WONDERLOVE» (2025-02-07)": 2,
-   "clasificación: no es un disco nuevo («1996-1997» en el título)": 1,
-   "clasificación: no es un disco nuevo («(Redux» en el título)": 5,
-   "clasificación: no es un disco nuevo («2009 - 2012» en el título)": 1,
-   "clasificación: no es un disco nuevo («Expanded» en el título)": 2,
-   "clasificación: edición ampliada de «The Great Western Road» (2025-03-21)": 1,
-   "clasificación: edición ampliada de «LOVER ON RENT» (2025-04-30)": 1,
-   "clasificación: edición ampliada de «Halo on the Inside» (2025-03-14)": 1,
-   "clasificación: edición ampliada de «Mayhem» (2025-03-07)": 1,
-   "clasificación: edición ampliada de «…and The Mermaid» (2025-09-26)": 1,
-   "clasificación: edición ampliada de «KOREAN» (2025-04-28)": 1,
-   "clasificación: no es un disco nuevo («2015-2025» en el título)": 1,
-   "clasificación: no es un disco nuevo («2002 – 2016» en el título)": 1,
-   "clasificación: no es un disco nuevo («1977–1978» en el título)": 1,
-   "clasificación: no es un disco nuevo («1981-82» en el título)": 1,
-   "clasificación: edición ampliada de «A Requiem» (2025-04-04)": 1,
-   "clasificación: edición ampliada de «FOREVER» (2025-05-16)": 1,
-   "clasificación: no es un disco nuevo («2018-2023» en el título)": 1,
-   "clasificación: no es un disco nuevo («(DELUXE» en el título)": 1,
-   "clasificación: no es un disco nuevo («1963–1971» en el título)": 1,
-   "clasificación: edición ampliada de «Foreign Tongues» (2026-07-10)": 1,
-   "clasificación: edición ampliada de «Evangeline vs. The Machine» (2025-05-02)": 1,
-   "clasificación: no es un disco nuevo («2021–2026» en el título)": 1,
-   "clasificación: no es un disco nuevo («Greatest Hits» en el título)": 13,
-   "clasificación: no es un disco nuevo («1996-1998» en el título)": 1,
-   "clasificación: edición ampliada de «Idols» (2025-06-20)": 1,
-   "clasificación: no es un disco nuevo («2019–2025» en el título)": 1,
-   "clasificación: edición ampliada de «Brett Young (Platinum Edition)» (2026-08-07)": 1,
-   "clasificación: no es un disco nuevo («DELUXE» en el título)": 3,
-   "clasificación: no es un disco nuevo («1979-1988» en el título)": 1,
-   "clasificación: no es un disco nuevo («(Expanded» en el título)": 10,
-   "clasificación: edición ampliada de «Iron» (2025-07-25)": 1,
-   "clasificación: edición ampliada de «The Revenge of Alice Cooper» (2025-07-25)": 1,
-   "clasificación: no es un disco nuevo («2003-2021» en el título)": 1,
-   "clasificación: edición ampliada de «NOTHING LEFT TO SAY» (2026-05-17)": 1,
-   "clasificación: edición ampliada de «Portal» (2025-08-29)": 1,
-   "clasificación: edición ampliada de «All Is Beautiful...Because We're Doomed» (2025-08-22)": 1,
-   "clasificación: no es un disco nuevo («Redux» en el título)": 4,
-   "clasificación: no es un disco nuevo («2003–2009» en el título)": 1,
-   "clasificación: no es un disco nuevo («2022-2024» en el título)": 1,
-   "clasificación: edición ampliada de «PNEUMA» (2025-11-08)": 1,
-   "clasificación: edición ampliada de «Everything I Wanted» (2025-09-19)": 1,
-   "clasificación: edición ampliada de «Back To Earth» (2025-09-19)": 1,
-   "clasificación: no es un disco nuevo («1970 – 1988» en el título)": 1,
-   "clasificación: no es un disco nuevo («1991-1998» en el título)": 1,
-   "clasificación: edición ampliada de «White's Dream» (2025-12-04)": 1,
-   "clasificación: edición ampliada de «Shadows» (2025-10-20)": 2,
-   "clasificación: no es un disco nuevo («Original Motion Picture Soundtrack» en el título)": 7,
-   "clasificación: no es un disco nuevo («1977-1979» en el título)": 1,
-   "clasificación: edición ampliada de «Oblio» (2025-10-16)": 1,
-   "clasificación: no es un disco nuevo («Listen to» en el título)": 2,
-   "clasificación: edición ampliada de «Love Isn't Easy» (2025-10-10)": 1,
-   "clasificación: edición ampliada de «Greetings from Soulgaria» (2025-10-10)": 1,
-   "clasificación: no es un disco nuevo («1970-1981» en el título)": 3,
-   "clasificación: edición ampliada de «Stay Here Where It's Warm» (2025-10-09)": 1,
-   "clasificación: edición ampliada de «Worldwide» (2025-10-03)": 1,
-   "clasificación: no es un disco nuevo («1980 - 1984» en el título)": 1,
-   "clasificación: no es un disco nuevo («1980-1984» en el título)": 1,
-   "clasificación: edición ampliada de «Cherry Valley» (2025-10-03)": 1,
-   "clasificación: edición ampliada de «With You» (2025-11-14)": 1,
-   "clasificación: edición ampliada de «Everyone’s a Star!» (2025-11-14)": 1,
-   "clasificación: no es un disco nuevo («2024–09» en el título)": 1,
-   "clasificación: no es un disco nuevo («ost» en el título)": 3,
-   "clasificación: edición ampliada de «The Haunting of Us» (2025-12-05)": 1,
-   "clasificación: edición ampliada de «Waking Up» (2026-01-30)": 1,
-   "clasificación: edición ampliada de «Act 1» (2026-02-03)": 1,
-   "clasificación: edición ampliada de «Speed Kills» (2026-02-19)": 1,
-   "clasificación: edición ampliada de «VICECORE» (2026-02-06)": 1,
-   "clasificación: edición ampliada de «Torn» (2026-03-06)": 1,
-   "clasificación: edición ampliada de «The Great Divide» (2026-04-24)": 1,
-   "clasificación: no es un disco nuevo («1970-1978» en el título)": 1,
-   "clasificación: edición ampliada de «Don’t Be So Mean!» (2026-04-17)": 1,
-   "clasificación: no es un disco nuevo («1992–1999» en el título)": 1,
-   "clasificación: edición ampliada de «Musick» (2026-05-01)": 1,
-   "clasificación: no es un disco nuevo («2016-2026» en el título)": 1,
-   "clasificación: edición ampliada de «Dirty Blonde» (2026-06-12)": 1,
-   "clasificación: edición ampliada de «Sunriser» (2026-06-05)": 1,
-   "clasificación: edición ampliada de «Wicked: For Good – The Soundtrack» (2025-11-21)": 1,
-   "clasificación: edición ampliada de «Get It Honest» (2026-07-24)": 1,
-   "clasificación: no es un disco nuevo («1976-1977» en el título)": 1,
-   "clasificación: no es un disco nuevo («1995-1998» en el título)": 1,
-   "clasificación: no es un disco nuevo («2026-04» en el título)": 2,
-   "clasificación: no es un disco nuevo («2026-11» en el título)": 1,
-   "clasificación: no es un disco nuevo («2006-2012» en el título)": 1,
-   "clasificación: no es un disco nuevo («1956-1963» en el título)": 2,
-   "clasificación: no es un disco nuevo («2021–2023» en el título)": 1,
-   "clasificación: no es un disco nuevo («1978–81» en el título)": 1,
-   "clasificación: no es un disco nuevo (la fuente lo etiqueta «compilation»)": 1,
-   "clasificación: no es un disco nuevo («2006-2009» en el título)": 1,
-   "clasificación: no es un disco nuevo («1968-75» en el título)": 1,
-   "clasificación: no es un disco nuevo («1984-1991» en el título)": 1,
-   "clasificación: no es un disco nuevo («1993-2011» en el título)": 1,
-   "clasificación: no es un disco nuevo («1992-2011» en el título)": 1,
-   "clasificación: no es un disco nuevo (la fuente lo etiqueta «Box Set»)": 1,
-   "clasificación: edición ampliada de «The Standard School Broadcast» (2025-02-28)": 1,
-   "clasificación: no es un disco nuevo («1978-1982» en el título)": 1,
-   "clasificación: no es un disco nuevo («1930 – 1940» en el título)": 1,
-   "clasificación: no es un disco nuevo («1973-1983» en el título)": 1,
-   "clasificación: no es un disco nuevo («1973-75» en el título)": 2,
-   "clasificación: no es un disco nuevo («The Best Of 1979» en el título)": 1,
-   "clasificación: no es un disco nuevo («1989-93» en el título)": 1,
-   "clasificación: no es un disco nuevo («2003 - 2008» en el título)": 1,
-   "clasificación: no es un disco nuevo («1974-76» en el título)": 1,
-   "clasificación: no es un disco nuevo («1981-85» en el título)": 1,
-   "clasificación: no es un disco nuevo («1975-2025» en el título)": 1,
-   "clasificación: no es un disco nuevo («1967-70» en el título)": 2,
-   "clasificación: no es un disco nuevo («1982-92» en el título)": 1,
-   "clasificación: no es un disco nuevo («2006–2012» en el título)": 1,
-   "clasificación: no es un disco nuevo («1974-1982» en el título)": 1,
-   "clasificación: no es un disco nuevo («2020 – 2025» en el título)": 1,
-   "clasificación: no es un disco nuevo («Music From The Motion Picture» en el título)": 1,
-   "clasificación: edición ampliada de «Hymnal» (2025-06-13)": 1,
-   "clasificación: no es un disco nuevo («1962-79» en el título)": 1,
-   "clasificación: no es un disco nuevo («1963-1970» en el título)": 1,
-   "clasificación: no es un disco nuevo («1969-78» en el título)": 1,
-   "clasificación: no es un disco nuevo («The Best of 2025» en el título)": 1,
-   "clasificación: no es un disco nuevo («The Best of 2026» en el título)": 1,
-   "clasificación: edición ampliada de «Imperium» (2026-07-14)": 1,
-   "clasificación: no es un disco nuevo («1995 – 2002» en el título)": 1,
-   "clasificación: no es un disco nuevo («1976-78» en el título)": 1,
-   "clasificación: no es un disco nuevo («1972-74» en el título)": 2,
-   "clasificación: no es un disco nuevo («1973-74» en el título)": 1,
-   "clasificación: no es un disco nuevo («1975-77» en el título)": 1,
-   "clasificación: no es un disco nuevo («1965-99» en el título)": 1,
-   "clasificación: no es un disco nuevo («1982-2021» en el título)": 1,
-   "clasificación: no es un disco nuevo («1987-1992» en el título)": 1,
-   "clasificación: no es un disco nuevo («1987-92» en el título)": 1,
-   "clasificación: no es un disco nuevo («1963-70» en el título)": 1,
-   "clasificación: no es un disco nuevo («1997-1999» en el título)": 1,
-   "clasificación: no es un disco nuevo («1961-1962» en el título)": 1,
-   "clasificación: no es un disco nuevo («deluxe» en el título)": 1,
-   "clasificación: no es un disco nuevo («1963-64» en el título)": 1,
-   "clasificación: no es un disco nuevo («1987 -1990» en el título)": 1,
-   "clasificación: no es un disco nuevo («1969-74» en el título)": 1,
-   "clasificación: no es un disco nuevo («1977-88» en el título)": 1,
-   "clasificación: no es un disco nuevo («1979-1985» en el título)": 1,
-   "clasificación: no es un disco nuevo («1971-1972» en el título)": 1,
-   "clasificación: no es un disco nuevo («1976-77» en el título)": 1,
-   "clasificación: no es un disco nuevo («1969-1974» en el título)": 1,
-   "clasificación: no es un disco nuevo («1965-69» en el título)": 1,
-   "clasificación: no es un disco nuevo (la fuente lo etiqueta «Box sets»)": 4,
-   "clasificación: no es un disco nuevo («2009-2012» en el título)": 1,
-   "clasificación: no es un disco nuevo («2001–2003» en el título)": 1,
-   "clasificación: no es un disco nuevo («1985-1999» en el título)": 1,
-   "clasificación: no es un disco nuevo («1976-1978» en el título)": 1,
-   "clasificación: no es un disco nuevo («1970-72» en el título)": 1,
-   "clasificación: no es un disco nuevo («1981-1990» en el título)": 1,
-   "clasificación: no es un disco nuevo («1999-2007» en el título)": 1,
-   "clasificación: edición ampliada de «Weezer» (2026-04-10)": 1,
-   "clasificación: no es un disco nuevo («1984-1992» en el título)": 1,
-   "clasificación: no es un disco nuevo («[deluxe» en el título)": 1,
-   "clasificación: no es un disco nuevo («1972-1980» en el título)": 1,
-   "clasificación: no es un disco nuevo («1929-41» en el título)": 1,
-   "clasificación: no es un disco nuevo («1975-83» en el título)": 1,
-   "clasificación: no es un disco nuevo («1984–2025» en el título)": 1,
-   "clasificación: no es un disco nuevo («1992–2010» en el título)": 1,
-   "clasificación: no es un disco nuevo («1923-1928» en el título)": 1,
-   "clasificación: no es un disco nuevo («1993-1997» en el título)": 1,
-   "clasificación: no es un disco nuevo («1980-85» en el título)": 1,
-   "clasificación: no es un disco nuevo («1970-1974» en el título)": 1,
-   "clasificación: no es un disco nuevo («1992-2025» en el título)": 1,
-   "clasificación: no es un disco nuevo («2019-2024» en el título)": 1,
-   "clasificación: no es un disco nuevo («1996-2006» en el título)": 1,
-   "clasificación: no es un disco nuevo («1974-1976» en el título)": 1,
-   "clasificación: no es un disco nuevo («1982-1987» en el título)": 1,
-   "clasificación: no es un disco nuevo («1981-1984» en el título)": 1,
-   "clasificación: no es un disco nuevo («1998–2003» en el título)": 1,
-   "clasificación: sin datos aún (fuente mixta y ninguna etiqueta; se reintenta al llegar etiquetas)": 957,
-   "clasificación: fuente mixta y ningún subgénero de la taxonomía": 2870,
-   "clasificación: revisado a mano, recopilatorio": 1,
-   "clasificación: SINGLE según Deezer": 80,
-   "clasificación: EP según Deezer": 106,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-20 (2024-11-22)": 1,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-20 (2024-11-16)": 1,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-20 (2024-12-16)": 1,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-20 (2024-12-08)": 1,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-20 (2024-12-12)": 1,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-20 (2024-12-01)": 1,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-20 (2024-12-06)": 2,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-20 (2024-12-09)": 1
-  },
-  "historial": [
-   {
-    "fecha": "2026-12-20",
-    "version_reglas": "b126e19ba806",
-    "huella": "f1f445a9a5df",
-    "discos": 18082,
-    "cambian_subgenero_segunda_pasada": null,
-    "etiquetas_pendientes": 1392,
-    "acierto": {
-     "calibracion": 82.2,
-     "prueba": 71.2
-    }
-   }
-  ]
  }
 }
