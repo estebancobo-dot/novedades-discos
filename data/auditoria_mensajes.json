@@ -1,7 +1,7 @@
 {
  "cuenta": {
-  "datos": 122,
-  "fallo": 31,
+  "datos": 123,
+  "fallo": 30,
   "navegador": 20,
   "sin_prueba": 8,
   "pendiente": 8,
@@ -660,7 +660,7 @@
    "detalle": [
     "R37 · ejecucion_sin_parar: aviso",
     "R38 · modulos_con_prueba: aviso",
-    "R39 · rendimiento_movil: ok (datos)",
+    "R39 · rendimiento_movil: fallo",
     "R12 · llm_sin_pago: ok (datos)",
     "R32 · web:mi_lista: pasa en el navegador",
     "R32 · web:calendario: pasa en el navegador",
@@ -935,7 +935,7 @@
     "U7 · web:U7: pasa en el navegador",
     "U8 · web:U8: pasa en el navegador",
     "U9 · web:U9: pasa en el navegador",
-    "U10 · rendimiento_movil: ok (datos)",
+    "U10 · rendimiento_movil: fallo",
     "U10 · web:U10: falla"
    ]
   },
@@ -1098,9 +1098,9 @@
     "R42",
     "R43"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "R42 · fama_cobertura: fallo",
+    "R42 · fama_cobertura: ok (datos)",
     "R42 · web:R42: pasa en el navegador",
     "R43 · famosos_presentes: ok (datos)"
    ]
@@ -1347,7 +1347,7 @@
     "X16 · web:X16: pasa en el navegador",
     "X17 · web:X17: pasa en el navegador",
     "X18 · web:X18: pasa en el navegador",
-    "U10 · rendimiento_movil: ok (datos)",
+    "U10 · rendimiento_movil: fallo",
     "U10 · web:U10: falla"
    ]
   },

@@ -5,10 +5,10 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Evidencia | Peticiones |
 |---|---:|
 | 🟢 navegador | 20 |
-| 🟡 solo datos | 122 |
+| 🟡 solo datos | 123 |
 | 🟠 sin prueba | 8 |
 | ⏳ pendiente del plan | 8 |
-| 🔴 falla | 31 |
+| 🔴 falla | 30 |
 | ⛔ rechazada por una regla tuya | 1 |
 
 ## Peticiones por revisar (naranja y rojo)
@@ -37,6 +37,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 - **Q042** (mensaje 43): Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar
   - R37 · ejecucion_sin_parar: aviso
   - R38 · modulos_con_prueba: aviso
+  - R39 · rendimiento_movil: fallo
 - **Q043** (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa?
   - P9 · peticiones_registradas: fallo
   - P4 · descartes_con_resenas: aviso
@@ -55,11 +56,10 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
   - P4 · descartes_con_resenas: aviso
   - R37 · ejecucion_sin_parar: aviso
 - **Q056** (mensaje 73): Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos en la web
+  - U10 · rendimiento_movil: fallo
   - U10 · web:U10: falla
 - **Q061** (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82)
   - R44 · perdidos_reportados: aviso
-- **Q066** (mensaje 85): Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos
-  - R42 · fama_cobertura: fallo
 - **Q068** (mensaje 85): Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados
   - R47 · sin ninguna comprobación
 - **Q070** (mensaje 85): Cómo se decidieron los géneros y subgéneros
@@ -77,6 +77,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 - **Q079** (mensaje 97): ¿Todo es automático y tú no haces nada? Gastar pocos tokens pero acabar todas las tareas pendientes del plan; la sesión nueva no debe perder el contexto
   - P11 · sin ninguna comprobación
 - **Q082** (mensaje 109): Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, portadas lentas, filtros que no funcionan
+  - U10 · rendimiento_movil: fallo
   - U10 · web:U10: falla
 - **Q113** (mensaje 203): Hacer sin parar y en orden N3.3, N3.4, N4.22, N4.7, N3.5, N4.26; confirmar que yearendlists se recorre por año; listar las páginas de reseñas y buscar todas las posibles (generales, especializadas, agregadores, APIs); revisar si de verdad solo quedan esas tareas (docs, chat, revisión de la web, estado del arte; enlaces de Tidal); fuentes especializadas por género; por qué faltan discos de synthwave/retrowave; de dónde salen y cómo se clasifican géneros y subgéneros con todos los casos
   - P9 · peticiones_registradas: fallo
@@ -168,7 +169,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q063 | 83 | Navegación y usabilidad con un estudio de la UX más moderna | 🟢 navegador | X1, X2, X3, X4, X5, X6, X7, X8, X9 |
 | Q064 | 85 | En el móvil (Pixel 9): cómo se vuelve al inicio y cómo se limpian los filtros; menos confuso | 🟢 navegador | X10, X11, X13, X14 |
 | Q065 | 85 | Qué significan Destacados (Featured) y los distintos iconos | 🟢 navegador | X12 |
-| Q066 | 85 | Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos | 🔴 falla | R42, R43 |
+| Q066 | 85 | Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos | 🟡 solo datos | R42, R43 |
 | Q067 | 85 | Que los discos de cada semana entren solos | 🟡 solo datos | P2, P8 |
 | Q068 | 85 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados | 🟠 sin prueba | P7, P1, R47 |
 | Q069 | 85 | ¿Se han tenido en cuenta las listas de años que pasé? | 🟡 solo datos | R24, F4 |

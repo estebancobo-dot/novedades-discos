@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-22T01:50:26+00:00",
+ "fecha": "2026-12-22T02:57:19+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -9,8 +9,8 @@
    "aviso": 2
   },
   "datos": {
-   "ok": 9,
-   "fallo": 3,
+   "ok": 10,
+   "fallo": 2,
    "sin_comprobar": 1,
    "aviso": 1
   },
@@ -33,10 +33,10 @@
    "sin_comprobar": 3
   },
   "procesos": {
-   "ok": 17,
+   "ok": 16,
    "sin_comprobar": 3,
    "aviso": 5,
-   "fallo": 1
+   "fallo": 2
   },
   "publicacion": {
    "ok": 1
@@ -47,12 +47,13 @@
    "fallo": 1
   },
   "validacion": {
-   "ok": 5
+   "ok": 4,
+   "fallo": 1
   },
   "web": {
-   "ok": 247,
-   "sin_comprobar": 5,
-   "fallo": 3
+   "ok": 246,
+   "fallo": 4,
+   "sin_comprobar": 5
   }
  },
  "requisitos": {
@@ -458,7 +459,7 @@
    "fase_duena": "orquestacion"
   },
   "R39": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Rendimiento",
    "comprobaciones": [
@@ -766,7 +767,7 @@
    "fase_duena": "web"
   },
   "C1": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Página propia que se puede compartir (hoy es una ventana con #id)",
    "comprobaciones": [
@@ -1329,7 +1330,7 @@
    "fase_duena": "consolidar"
   },
   "J4": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "datos",
    "texto": "Origen del artista",
    "comprobaciones": [
@@ -1401,7 +1402,7 @@
    "fase_duena": "validar"
   },
   "K5": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "validacion",
    "texto": "Rendimiento móvil ≥ 90",
    "comprobaciones": [
@@ -1758,7 +1759,7 @@
    "fase_duena": "web"
   },
   "R42": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Los discos conocidos primero (dentro de cada semana, por fama real: oyentes, seguidores, críticas, Wikipedia)",
    "comprobaciones": [
@@ -1843,7 +1844,7 @@
    "fase_duena": "consolidar"
   },
   "P12": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "procesos",
    "texto": "Los ficheros de datos no se acercan al límite de GitHub: aviso al 85 % de 100 MiB y fallo al 95 % (candidatos.json estaba al 99,85 % de 50 MiB; el bloqueo duro es 100 MB)",
    "comprobaciones": [
@@ -3833,15 +3834,17 @@
    "ejemplos": []
   },
   "tamano_ficheros": {
-   "estado": "ok",
-   "valor": 81.6,
-   "detalle": "el fichero más grande ocupa el 82 % de 100 MiB (aviso 85 %, fallo 95 %)",
-   "ejemplos": []
+   "estado": "fallo",
+   "valor": 170.8,
+   "detalle": "el fichero más grande ocupa el 171 % de 100 MiB (aviso 85 %, fallo 95 %)",
+   "ejemplos": [
+    "data/almacen_datos.db: 170.8 MiB (171 % del aviso de GitHub)"
+   ]
   },
   "tamano_sitio": {
    "estado": "ok",
-   "valor": 66.4,
-   "detalle": "site/ ocupa 712 MB, el 66 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "valor": 62.9,
+   "detalle": "site/ ocupa 675 MB, el 63 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "ids_unicos": {
@@ -3866,9 +3869,9 @@
    "estado": "ok",
    "valor": {
     "discos_viejos": 0,
-    "cache_pct": 8.1
+    "cache_pct": 5.8
    },
-   "detalle": "reglas al día (bb602991), caché 8.1 %",
+   "detalle": "reglas al día (bb602991), caché 5.8 %",
    "ejemplos": []
   },
   "cache_fuera_de_git": {
@@ -3879,10 +3882,10 @@
   },
   "ejecucion_sin_parar": {
    "estado": "aviso",
-   "valor": "a medias",
-   "detalle": "la ejecución del 2026-12-21T15:23 sigue a medias (sin terminar); la diaria la continúa",
+   "valor": "parcial",
+   "detalle": "la ejecución del 2026-12-21T15:23 sigue a medias (tiempo); la diaria la continúa",
    "ejemplos": [
-    "artistas: en_curso"
+    "artistas: parcial"
    ]
   },
   "portadas_respetan_bloqueo": {
@@ -4345,18 +4348,18 @@
    "ejemplos": []
   },
   "rendimiento_movil": {
-   "estado": "ok",
-   "valor": 97,
-   "detalle": "Lighthouse móvil 97 (mínimo 90) · 2026-12-22 · LCP 2.3 s · bloqueo 0 ms · 1146 elementos",
+   "estado": "fallo",
+   "valor": 84,
+   "detalle": "Lighthouse móvil 84 (mínimo 90) · 2026-12-22 · LCP 4.5 s · bloqueo 10 ms · 1178 elementos",
    "ejemplos": [
     "fecha: 2026-12-22",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.3 s",
-    "tbt: 0 ms",
+    "lcp: 4.5 s",
+    "tbt: 10 ms",
     "cls: 0",
     "fcp: 1.1 s",
-    "elementos: 1146",
-    "peso: Total size was 734 KiB"
+    "elementos: 1178",
+    "peso: Total size was 562 KiB"
    ]
   },
   "web_publicada": {
@@ -4426,10 +4429,21 @@
    "ejemplos": []
   },
   "paginas_de_disco": {
-   "estado": "ok",
-   "valor": 18362,
-   "detalle": "páginas de disco de 18362 (faltan 0, sin vista previa 0, sobran 0)",
-   "ejemplos": []
+   "estado": "fallo",
+   "valor": 8681,
+   "detalle": "páginas de disco de 18362 (faltan 9681, sin vista previa 0, sobran 713)",
+   "ejemplos": [
+    "teph-co-heights",
+    "xennon-neolopolis",
+    "witches-exist-shelter-in-the-cocoon",
+    "witches-exist-crashing",
+    "weeknd-hurry-up-tomorrow",
+    "waeve-city-lights-sessions-live",
+    "laughing-chimes-whispers-in-the-speech-machine",
+    "laughing-chimes-behind-your-blue-fields",
+    "sound-of-the-sirens-other-me",
+    "sister-wife-sex-strike-sister-wives-under-the-covers-vol-1"
+   ]
   },
   "resumen_corto": {
    "estado": "ok",
@@ -4444,20 +4458,20 @@
    "ejemplos": []
   },
   "origen_artistas": {
-   "estado": "fallo",
-   "valor": 74.8,
+   "estado": "ok",
+   "valor": 88.1,
    "detalle": "% de discos (con artista en MusicBrainz) con el país del artista (mínimo 80 %)",
    "ejemplos": []
   },
   "discografia_artistas": {
    "estado": "ok",
-   "valor": 83.4,
+   "valor": 100.0,
    "detalle": "% de artistas con su discografía consultada en MusicBrainz (mínimo 80 %)",
    "ejemplos": []
   },
   "popularidad_discos": {
    "estado": "ok",
-   "valor": 62.4,
+   "valor": 67.0,
    "detalle": "% de discos (con identificador) con oyentes en ListenBrainz (mínimo 5 %)",
    "ejemplos": []
   },
@@ -4785,20 +4799,20 @@
    ]
   },
   "fama_cobertura": {
-   "estado": "fallo",
-   "valor": 90.9,
-   "detalle": "16449 de 18097 discos con alguna medida de fama (mínimo 95.0 %)",
+   "estado": "ok",
+   "valor": 95.2,
+   "detalle": "17230 de 18097 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
-    "Rumer – In Session feat. Redtenbacher's Funkestra",
-    "Prison – Splitting Black",
-    "Michael Medrano – The Penthouse",
-    "Liszt, Rachmaninoff; Dmitry Masleev, Svetlanov Symphony Orchestra – Dies Irae",
     "ilearnedtotalkinspring – halflife",
     "Adam Majdecki‐Janicki – Synthworks",
     "Adam Majdecki‐Janicki – Drogi wiatru",
     "Adam Majdecki‐Janicki – Nebulae Archipelago",
     "Adam Majdecki‐Janicki – Neon City / Grzmiświt",
-    "Adam Majdecki‐Janicki – Bluesy Hindu Gardens to Eternity"
+    "Adam Majdecki‐Janicki – Bluesy Hindu Gardens to Eternity",
+    "Adam Majdecki‐Janicki – Satori",
+    "Adam Majdecki Janicki – Pre‐Dawn Navigator",
+    "Adam Majdecki‐Janicki – Space Shaman",
+    "Adam Majdecki‐Janicki – The Beauty Within"
    ]
   },
   "taxonomia_util": {
@@ -4842,48 +4856,62 @@
   "calidad_artistas": {
    "estado": "fallo",
    "valor": {
+    "ficha": {
+     "con_fecha": 12698,
+     "sin_fecha": 417,
+     "caducados_pct": 0.0,
+     "max_semana_pct": 36.8
+    },
     "discografia": {
-     "con_fecha": 10475,
+     "con_fecha": 13113,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
-     "max_semana_pct": 12.2
+     "max_semana_pct": 12.0
+    },
+    "biografia": {
+     "con_fecha": 1620,
+     "sin_fecha": 0,
+     "caducados_pct": 0.0,
+     "max_semana_pct": 25.1
     },
     "parecidos": {
-     "con_fecha": 9000,
+     "con_fecha": 12103,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
-     "max_semana_pct": 100.0
+     "max_semana_pct": 74.4
     },
     "discos_sin_artista_pct": 10.3
    },
    "detalle": "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)",
    "ejemplos": [
-    "64 artistas con exactamente 100 filas de discografía sin marca truncada",
-    "parecidos: 100.0 % de las caducidades en una semana (máximo 15 %)"
+    "3 artistas con exactamente 100 filas de discografía sin marca truncada",
+    "ficha: 36.8 % de las caducidades en una semana (máximo 15 %)",
+    "biografia: 25.1 % de las caducidades en una semana (máximo 15 %)",
+    "parecidos: 74.4 % de las caducidades en una semana (máximo 15 %)"
    ]
   },
   "aportacion_fuentes_artistas": {
-   "estado": "aviso",
+   "estado": "ok",
    "valor": {
     "musicbrainz": {
-     "consultas": 10477,
-     "aciertos": 9279,
-     "tasa_pct": 88.6
+     "consultas": 13115,
+     "aciertos": 11419,
+     "tasa_pct": 87.1
     },
     "listenbrainz": {
-     "consultas": 11912,
-     "aciertos": 11077,
-     "tasa_pct": 93.0
+     "consultas": 12491,
+     "aciertos": 11556,
+     "tasa_pct": 92.5
     },
     "deezer": {
-     "consultas": 14186,
-     "aciertos": 11611,
-     "tasa_pct": 81.8
+     "consultas": 14840,
+     "aciertos": 11867,
+     "tasa_pct": 80.0
     },
     "wikidata": {
-     "consultas": 0,
-     "aciertos": 0,
-     "tasa_pct": null
+     "consultas": 1875,
+     "aciertos": 1620,
+     "tasa_pct": 86.4
     },
     "theaudiodb": {
      "consultas": 7298,
@@ -4892,9 +4920,7 @@
     }
    },
    "detalle": "aportación y acierto de cada fuente de artistas",
-   "ejemplos": [
-    "Wikidata: sin consultas guardadas: la fuente no ha aportado nada"
-   ]
+   "ejemplos": []
   }
  },
  "fases": {
@@ -4906,9 +4932,11 @@
   },
   "W2": {
    "total": 20,
-   "ok": 20,
-   "faltan": [],
-   "lista": true
+   "ok": 19,
+   "faltan": [
+    "C1"
+   ],
+   "lista": false
   },
   "W3": {
    "total": 3,
@@ -4938,18 +4966,18 @@
   },
   "W7": {
    "total": 9,
-   "ok": 7,
+   "ok": 8,
    "faltan": [
-    "J4",
     "J6"
    ],
    "lista": false
   },
   "W8": {
    "total": 18,
-   "ok": 17,
+   "ok": 16,
    "faltan": [
-    "U10"
+    "U10",
+    "R39"
    ],
    "lista": false
   },
@@ -4961,11 +4989,9 @@
   },
   "W10": {
    "total": 7,
-   "ok": 6,
-   "faltan": [
-    "R42"
-   ],
-   "lista": false
+   "ok": 7,
+   "faltan": [],
+   "lista": true
   },
   "W11": {
    "total": 5,
@@ -5071,9 +5097,9 @@
   }
  },
  "totales": {
-  "ok": 314,
+  "ok": 312,
   "aviso": 12,
-  "fallo": 10,
+  "fallo": 12,
   "sin_comprobar": 13
  },
  "por_severidad": {
@@ -5082,9 +5108,9 @@
    "fallo": 5
   },
   "vigila": {
-   "ok": 176,
+   "ok": 174,
    "aviso": 12,
-   "fallo": 5,
+   "fallo": 7,
    "sin_comprobar": 1
   },
   "info": {
@@ -5093,8 +5119,8 @@
  },
  "peticiones": {
   "total": 190,
-  "cumplida": 142,
-  "pendiente": 47,
+  "cumplida": 143,
+  "pendiente": 46,
   "rechazada": 1,
   "lista": [
    {
@@ -5416,7 +5442,8 @@
     "estado": "pendiente",
     "faltan": [
      "R37",
-     "R38"
+     "R38",
+     "R39"
     ]
    },
    {
@@ -5605,10 +5632,8 @@
     "id": "Q066",
     "mensaje": 85,
     "pide": "Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos",
-    "estado": "pendiente",
-    "faltan": [
-     "R42"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q067",
