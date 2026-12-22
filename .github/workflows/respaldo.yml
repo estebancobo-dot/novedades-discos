@@ -1,13 +1,12 @@
-name: Respaldo del almacén
+name: Copia de seguridad de los datos
 
-# N9.326: sube un snapshot comprimido (.db.zst, VACUUM INTO) del almacén a una Release (`respaldo.tag` en data/config.yaml) y rota a los
-# últimos `respaldo.conservar`. Nunca pisa un asset. El almacén viaja en la caché de Actions (no en git); aquí solo se restaura y se sube.
-# Escrito pero NO ejecutado todavía: falta comprobarlo con `modo=humo`/lanzamiento manual.
+# N9.326: guarda la carpeta data/ y docs/ de la rama `datos` en un fichero comprimido dentro de una Release y deja las 3 últimas.
+# La lanza semanal.yml al acabar una carga, y a mano. Recuperar: gh release download <etiqueta> -p datos.tar.zst && tar --zstd -xf datos.tar.zst
 on:
   workflow_dispatch:
 
 permissions:
-  contents: write     # crear Release y subir assets
+  contents: write     # crear la Release y borrar las viejas
 
 concurrency:
   group: respaldo
@@ -16,26 +15,30 @@ concurrency:
 jobs:
   respaldo:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      CONSERVAR: 3
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: requirements.txt
-      - run: pip install -r requirements.txt
-      - name: Restaurar el almacén de la caché de Actions
-        uses: actions/cache/restore@v4
-        with:
-          path: data/almacen_datos.db
-          key: almacen-respaldo-inexistente      # solo prefijo: coge la caché más reciente
-          restore-keys: |
-            almacen-
-      - name: Subir el snapshot (nuevo antes de borrar viejos)
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: python -m scraper.respaldo subir
+          ref: datos
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            docs
+      - name: Comprimir y comprobar que se puede recuperar igual
+        run: |
+          python3 -c "import json; n = len(json.load(open('data/discos.json'))); assert n > 1000, n; print(n, 'discos')"
+          tar --zstd -cf "$RUNNER_TEMP/datos.tar.zst" data docs
+          mkdir "$RUNNER_TEMP/vuelta" && tar --zstd -xf "$RUNNER_TEMP/datos.tar.zst" -C "$RUNNER_TEMP/vuelta"
+          diff -r data "$RUNNER_TEMP/vuelta/data" && diff -r docs "$RUNNER_TEMP/vuelta/docs"
+          ls -lh "$RUNNER_TEMP/datos.tar.zst"
+      - name: Subir la nueva y, solo si está, borrar las que sobran
+        run: |
+          et="respaldo-$(date -u +%Y%m%d-%H%M%S)"
+          gh release create "$et" "$RUNNER_TEMP/datos.tar.zst" --target datos --prerelease --title "Copia de los datos $(date -u +%F)" --notes "Copia automática de data/ y docs/ de la rama datos (N9.326)."
+          gh release view "$et" --json assets --jq '.assets[].name' | grep -qx datos.tar.zst
+          gh release list --limit 50 --json tagName --jq '.[].tagName' | grep '^respaldo-[0-9]*-[0-9]*$' | sort -r | tail -n +$((CONSERVAR + 1)) | while read -r v; do gh release delete "$v" --yes --cleanup-tag; done
+          echo "Copia guardada: $et" >> "$GITHUB_STEP_SUMMARY"

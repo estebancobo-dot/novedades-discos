@@ -52,6 +52,7 @@ recogida:
   factor_reintento_musicbrainz_max: *mb_factor
   escalonar_no_encontrado_tras_volcado: true   # N9.316: un volcado nuevo no invalida todos los «no encontrado» a la vez: caducan escalonados por días
   # A22: una fuente que da menos de esta fracción de la media de sus últimas lecturas se avisa como posible caída/cambio de formato.
+  alarma_repetidas: {minimo: 100, pct: 10}      # N9.476: aviso si más de este % de lo pedido a MusicBrainz ya estaba guardado completo
   caida_fuente: {lecturas_historial: 4, fraccion_minima: 0.5, minimo_media: 10}
   # A18: si tantas fuentes quedan «caídas» (red sin respuesta) la recogida termina PARCIAL (código 75) tras escribir lo leído.
   fuentes_caidas_para_parcial: 3
@@ -749,10 +750,3 @@ vigilante:
   copias_conservar: 2            # copias de cache-datos que se guardan (nunca menos de 2); las más viejas se borran (N9.466)
   copias_minimo_pct: 80          # si la última pesa menos de este % de la anterior puede estar a medias: no se borra ninguna
   pr_aviso: 30
-
-# N9.326 (scraper/respaldo.py): respaldo del almacén en una Release de GitHub (snapshot .db.zst; el .db nunca va a git)
-respaldo:
-  tag: almacen-respaldo
-  prefijo: almacen
-  conservar: 3        # últimos snapshots que se guardan; se sube el nuevo ANTES de borrar los viejos
-  nivel_zstd: 10
