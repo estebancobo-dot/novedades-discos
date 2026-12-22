@@ -1,5 +1,5 @@
 {
-"fecha": "2026-12-20",
+"fecha": "2026-12-22",
 "discos": [
 {
 "artista": "Edward Skeletrix",
@@ -13290,6 +13290,15 @@
 "titulo": "Home",
 "articulo": "Home (BoyNextDoor album)",
 "fecha": "2026-06-08",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "YHWH Nailgun",
+"titulo": "Magazine",
+"articulo": "Magazine (YHWH Nailgun album)",
+"fecha": "2026-06-11",
 "genero": null,
 "nuestro": false,
 "ep": false

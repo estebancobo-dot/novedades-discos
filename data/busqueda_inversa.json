@@ -1,34 +1,34 @@
 {
  "ultima": {
-  "fecha": "2026-12-20",
-  "segundos": 270.3,
+  "fecha": "2026-12-22",
+  "segundos": 385.2,
   "discos": 250,
   "consultas": 300,
   "errores": 0,
-  "resenas_nuevas": 40,
+  "resenas_nuevas": 53,
   "por_revista": {
    "scm_resenas": {
-    "consultas": 30,
-    "aciertos": 1,
+    "consultas": 2,
+    "aciertos": 0,
     "errores": 0
    },
    "americanauk": {
-    "consultas": 6,
-    "aciertos": 2,
+    "consultas": 2,
+    "aciertos": 0,
     "errores": 0
    },
    "twangville": {
-    "consultas": 6,
+    "consultas": 2,
     "aciertos": 0,
     "errores": 0
    },
    "klof": {
-    "consultas": 30,
-    "aciertos": 1,
+    "consultas": 2,
+    "aciertos": 0,
     "errores": 0
    },
    "americanahighways": {
-    "consultas": 6,
+    "consultas": 2,
     "aciertos": 0,
     "errores": 0
    },
@@ -38,7 +38,7 @@
     "errores": 0
    },
    "bluesblast": {
-    "consultas": 131,
+    "consultas": 102,
     "aciertos": 0,
     "errores": 0
    },
@@ -53,18 +53,18 @@
     "errores": 0
    },
    "quietus": {
-    "consultas": 72,
+    "consultas": 105,
     "aciertos": 6,
     "errores": 0
    },
    "sideline": {
-    "consultas": 4,
-    "aciertos": 3,
+    "consultas": 7,
+    "aciertos": 5,
     "errores": 0
    },
    "regen": {
-    "consultas": 1,
-    "aciertos": 0,
+    "consultas": 20,
+    "aciertos": 1,
     "errores": 0
    },
    "distortedsound": {
@@ -73,12 +73,12 @@
     "errores": 0
    },
    "louderthanwar": {
-    "consultas": 1,
-    "aciertos": 0,
+    "consultas": 37,
+    "aciertos": 1,
     "errores": 0
    },
    "psychedelicbaby": {
-    "consultas": 13,
+    "consultas": 19,
     "aciertos": 0,
     "errores": 0
    },
@@ -95,10 +95,10 @@
   },
   "motivo": "tope de consultas",
   "ejecucion": {
-   "id": "50661284388-1",
+   "id": "50904414854-1",
    "rama": "main",
-   "sha": "8151332616",
-   "fecha": "2026-12-20T21:29:30+00:00"
+   "sha": "b2069cbb6e",
+   "fecha": "2026-12-22T01:06:04+00:00"
   }
  },
  "ejecuciones": [
@@ -304,6 +304,108 @@
     "rama": "main",
     "sha": "8151332616",
     "fecha": "2026-12-20T21:29:30+00:00"
+   }
+  },
+  {
+   "fecha": "2026-12-22",
+   "segundos": 385.2,
+   "discos": 250,
+   "consultas": 300,
+   "errores": 0,
+   "resenas_nuevas": 53,
+   "por_revista": {
+    "scm_resenas": {
+     "consultas": 2,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "americanauk": {
+     "consultas": 2,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "twangville": {
+     "consultas": 2,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "klof": {
+     "consultas": 2,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "americanahighways": {
+     "consultas": 2,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "metalplanet": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "bluesblast": {
+     "consultas": 102,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "bluesrockreview": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "punktastic": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "quietus": {
+     "consultas": 105,
+     "aciertos": 6,
+     "errores": 0
+    },
+    "sideline": {
+     "consultas": 7,
+     "aciertos": 5,
+     "errores": 0
+    },
+    "regen": {
+     "consultas": 20,
+     "aciertos": 1,
+     "errores": 0
+    },
+    "distortedsound": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "louderthanwar": {
+     "consultas": 37,
+     "aciertos": 1,
+     "errores": 0
+    },
+    "psychedelicbaby": {
+     "consultas": 19,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "beatsperminute": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    },
+    "folking": {
+     "consultas": 0,
+     "aciertos": 0,
+     "errores": 0
+    }
+   },
+   "motivo": "tope de consultas",
+   "ejecucion": {
+    "id": "50904414854-1",
+    "rama": "main",
+    "sha": "b2069cbb6e",
+    "fecha": "2026-12-22T01:06:04+00:00"
    }
   }
  ]
