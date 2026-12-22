@@ -1,4 +1,4 @@
-# Validación automática · 2026-12-21
+# Validación automática · 2026-12-22
 
 Generado por `python -m scraper.validar` (cada semana en la Action). Cada requisito de `data/requisitos.yaml` se comprueba solo, con los datos; nada se revisa a mano.
 
@@ -9,100 +9,89 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Capa | 🟢 | 🟡 | 🔴 | ⚪ | ⚫ |
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
-| clasificacion | 8 | 3 | 0 | 0 | 0 |
-| datos | 8 | 1 | 4 | 0 | 1 |
-| descubrimiento | 4 | 0 | 1 | 0 | 0 |
+| clasificacion | 9 | 2 | 0 | 0 | 0 |
+| datos | 9 | 1 | 3 | 0 | 1 |
+| descubrimiento | 4 | 1 | 0 | 0 | 0 |
 | estudio | 2 | 0 | 0 | 0 | 0 |
 | fuentes | 17 | 2 | 2 | 0 | 0 |
 | informe | 0 | 0 | 0 | 0 | 1 |
 | proceso | 0 | 0 | 0 | 0 | 3 |
 | procesos | 17 | 5 | 1 | 0 | 3 |
-| publicacion | 0 | 0 | 1 | 0 | 0 |
+| publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 2 | 1 | 1 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 227 | 2 | 7 | 0 | 5 |
+| web | 247 | 0 | 3 | 0 | 5 |
 
-**Total: 335 requisitos** · cumplen 291 · aviso 14 · no cumplen 17 · sin datos 0 · sin comprobación 13
+**Total: 349 requisitos** · cumplen 314 · aviso 12 · no cumplen 10 · sin datos 0 · sin comprobación 13
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 4, 🟡 2) · vigila 180 (🔴 13, 🟡 12) · info 12 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 5, 🟡 0) · vigila 194 (🔴 5, 🟡 12) · info 12 (🔴 0, 🟡 0)
 
-Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3 (aviso), L5 (aviso), R42 (fallo)
+Requisitos que bloquean y hoy no cumplen: D4 (fallo), J4 (fallo), J6 (fallo), U10 (fallo), R42 (fallo)
 
 ## Cambios bruscos frente a la ejecución anterior
 
-- fuente «glide»: 42 → 742
-- fuente «tlobf»: 39 → 775
-- fuente «radar_musicbrainz»: 8033 → 4177
-- motivo «fuera de la ventana»: 98 → 217
-- motivo «idioma ita»: 51 → 77
-- motivo «no es un disco de un artista»: 744 → 336
-- fuente «burningminds_aor» ha dejado de dar discos (4 → 0)
+- fuente «getreadytorock»: 541 → 145
+- fuente «regen»: 633 → 0
+- fuente «radar_musicbrainz»: 4177 → 19658
+- fuente «bpm_mejores»: 50 → 0
+- fuente «beatsperminute»: 355 → 0
+- motivo «fuera de la ventana»: 217 → 76
+- motivo «idioma ita»: 77 → 119
+- motivo «idioma jpn»: 59 → 95
+- motivo «no es un disco de un artista»: 336 → 1254
+- fuente «regen» ha dejado de dar discos (633 → 0)
+- fuente «bpm_mejores» ha dejado de dar discos (50 → 0)
+- fuente «beatsperminute» ha dejado de dar discos (355 → 0)
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **sin_reediciones**: títulos de reedición o edición especial entre los discos — 1
+- 🔴 **sin_reediciones**: títulos de reedición o edición especial entre los discos — 3
     - Tom Petty & the Heartbreakers – My Father’s Place, Roslyn, New York, November 29 1977 (Remastered, Live On Broadcasting)
-- 🔴 **ids_unicos**: identificadores de disco repetidos — 2
-    - afton-wolfe-and-the-snake-hunters-live-from-the-fallout-shelter ×2
-    - white-noise-radiance-white-noise-sleep-machine-soothing-loopable-white-noise-sounds-for-de ×3
-- 🔴 **frescura_fuente**: fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días) — 8
-    - melodicrock: último item 2026-06-23 (181 días; su cadencia es de 14 días y el umbral 42)
-    - frontiers: último item 2025-01-31 (689 días; su cadencia es de 8 días y el umbral 30)
-    - scm_resenas: último item 2026-11-02 (49 días; su cadencia es de 11 días y el umbral 33)
-    - whiskeyriff: último item 2026-11-16 (35 días; su cadencia es de 5 días y el umbral 30)
-    - bandcampdaily: último item 2026-11-13 (38 días; su cadencia es de 7 días y el umbral 30)
+    - Tom Petty & The Heartbreakers – Paradise Theater, Boston, July 16th, 1978 (Remastered, Live On Broadcasting)
+    - Judas Priest – Electric Eye - Live in New Haven, August 7th, 1988 (Remastered, Live On Broadcasting)
+- 🔴 **frescura_fuente**: fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días) — 7
+    - melodicrock: último item 2026-06-23 (182 días; su cadencia es de 14 días y el umbral 42)
+    - frontiers: último item 2025-01-31 (690 días; su cadencia es de 8 días y el umbral 30)
+    - whiskeyriff: último item 2026-11-16 (36 días; su cadencia es de 5 días y el umbral 30)
+    - bandcampdaily: último item 2026-11-13 (39 días; su cadencia es de 7 días y el umbral 30)
+    - dyingscene: último item 2026-09-07 (106 días; su cadencia es de 16 días y el umbral 46)
 - 🔴 **terminos_de_uso_revisados**: falta data/revision_terminos.csv — None
-- 🔴 **robots_por_fuente**: fuentes activas cuya URL el robots.txt no permite (apagarlas con nota) — 2
-    - heavyharmonies: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/newcds.cgi
-    - hh_mejores: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/2019best.cg
-- 🔴 **resenas_cobertura**: 6178 de 17828 discos publicados tienen reseña = 34.7 % (mínimo 30.0 %); tres o más: 6.0 %; por familia: blues 57.9 %; country 58.0 %; folk 47.8 %; hardrock 36.0 %; indiepop 25.3 %; metal 43.8 %; punkgarage 28.8 %; rock 24.7 %; synthdark 11.1 %; 8518 discos solo de radar = 47.8 % (máximo 40.0 %) — 34.7
-- 🔴 **web_publicada**: la web tiene 17188 discos y los datos 18091 — 17188
-- 🔴 **paginas_de_disco**: páginas de disco de 17188 (faltan 8457, sin vista previa 0, sobran 663) — 8731
-    - teph-co-heights
-    - xennon-neolopolis
-    - weeknd-hurry-up-tomorrow
-    - weeknd
-    - waeve-city-lights-sessions-live
-- 🔴 **origen_artistas**: % de discos (con artista en MusicBrainz) con el país del artista (mínimo 80 %) — 77.6
-- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 69.6, '2025-02': 61.7, '2025-03': 60.4, '2025-04': 57.8, '2025-05': 54.9, '2025-06': 59.0, '2025-07': 46.9, '2025-08': 67.6, '2025-09': 51.0, '2025-10': 56.2, '2025-11': 56.5, '2025-12': 66.7, '2026-01': 71.2, '2026-02': 63.3, '2026-03': 63.6, '2026-04': 42.4, '2026-05': 64.2, '2026-06': 55.7, '2026-07': 51.9, '2026-08': 55.6, '2026-09': 58.6, '2026-10': 54.5}, country {'2025-01': 66.2, '2025-02': 71.8, '2025-03': 55.3, '2025-04': 62.8, '2025-05': 63.7, '2025-06': 65.7, '2025-07': 58.6, '2025-08': 64.7, '2025-09': 71.1, '2025-10': 65.7, '2025-11': 63.5, '2025-12': 39.0, '2026-01': 55.7, '2026-02': 49.0, '2026-03': 54.3, '2026-04': 53.3, '2026-05': 51.7, '2026-06': 49.6, '2026-07': 52.6, '2026-08': 44.6, '2026-09': 62.5, '2026-10': 60.4}, folk {'2025-01': 55.8, '2025-02': 60.2, '2025-03': 46.2, '2025-04': 53.6, '2025-05': 46.9, '2025-06': 52.5, '2025-07': 45.8, '2025-08': 56.4, '2025-09': 61.1, '2025-10': 47.7, '2025-11': 39.7, '2025-12': 40.7, '2026-01': 40.2, '2026-02': 37.1, '2026-03': 50.7, '2026-04': 36.9, '2026-05': 46.3, '2026-06': 44.7, '2026-07': 44.9, '2026-08': 48.6, '2026-09': 56.7, '2026-10': 47.0}, hardrock {'2025-01': 41.8, '2025-02': 29.6, '2025-03': 39.3, '2025-04': 31.9, '2025-05': 34.2, '2025-06': 32.4, '2025-07': 47.4, '2025-08': 34.7, '2025-09': 41.3, '2025-10': 30.5, '2025-11': 34.3, '2025-12': 23.8, '2026-01': 36.8, '2026-02': 30.4, '2026-03': 49.1, '2026-04': 31.5, '2026-05': 41.5, '2026-06': 62.2, '2026-07': 28.9, '2026-08': 39.2, '2026-09': 34.6, '2026-10': 31.0}, indiepop {'2025-01': 20.6, '2025-02': 28.5, '2025-03': 26.3, '2025-04': 35.8, '2025-05': 34.1, '2025-06': 25.4, '2025-07': 28.9, '2025-08': 27.6, '2025-09': 25.4, '2025-10': 21.5, '2025-11': 23.9, '2025-12': 13.7, '2026-01': 25.9, '2026-02': 23.6, '2026-03': 22.7, '2026-04': 21.5, '2026-05': 26.6, '2026-06': 28.5, '2026-07': 30.9, '2026-08': 27.9, '2026-09': 29.3, '2026-10': 19.6}, metal {'2025-01': 51.4, '2025-02': 44.0, '2025-03': 44.1, '2025-04': 42.0, '2025-05': 43.3, '2025-06': 46.4, '2025-07': 45.8, '2025-08': 48.7, '2025-09': 38.3, '2025-10': 44.4, '2025-11': 44.3, '2025-12': 20.2, '2026-01': 43.0, '2026-02': 42.7, '2026-03': 48.1, '2026-04': 42.3, '2026-05': 46.5, '2026-06': 43.6, '2026-07': 44.3, '2026-08': 52.0, '2026-09': 45.7, '2026-10': 41.9}, punkgarage {'2025-01': 38.0, '2025-02': 37.9, '2025-03': 30.9, '2025-04': 28.4, '2025-05': 34.7, '2025-06': 30.6, '2025-07': 23.3, '2025-08': 32.3, '2025-09': 23.0, '2025-10': 20.4, '2025-11': 28.8, '2025-12': 12.0, '2026-01': 30.2, '2026-02': 26.7, '2026-03': 27.8, '2026-04': 32.0, '2026-05': 30.3, '2026-06': 30.3, '2026-07': 41.0, '2026-08': 28.7, '2026-09': 31.6, '2026-10': 22.4}, rock {'2025-01': 20.2, '2025-02': 28.1, '2025-03': 25.5, '2025-04': 29.7, '2025-05': 21.7, '2025-06': 30.4, '2025-07': 19.2, '2025-08': 28.9, '2025-09': 25.5, '2025-10': 25.5, '2025-11': 19.0, '2025-12': 8.2, '2026-01': 20.9, '2026-02': 20.6, '2026-03': 19.9, '2026-04': 23.8, '2026-05': 24.8, '2026-06': 32.0, '2026-07': 30.3, '2026-08': 30.3, '2026-09': 40.0, '2026-10': 25.3}
-    - metal 2025-12: 20.2 % (media de la familia 44 %)
-    - punkgarage 2025-12: 12.0 % (media de la familia 29 %)
-    - rock 2025-12: 8.2 % (media de la familia 25 %)
-- 🔴 **peticiones_registradas**: 172 peticiones de 394 mensajes; todas con requisito — 172
+- 🔴 **robots_por_fuente**: fuentes activas cuya URL el robots.txt no permite (apagarlas con nota) — 1
+    - regen: robots.txt de regenmag.com no permite https://www.regenmag.com/category/reviews/feed/
+- 🔴 **resenas_cobertura**: 5658 de 18097 discos publicados tienen reseña = 31.3 % (mínimo 30.0 %); tres o más: 5.7 %; por familia: blues 56.6 %; country 57.7 %; folk 46.4 %; hardrock 26.1 %; indiepop 23.7 %; metal 41.6 %; punkgarage 26.1 %; rock 19.9 %; synthdark 5.3 %; 9010 discos solo de radar = 49.8 % (máximo 40.0 %) — 31.3
+- 🔴 **origen_artistas**: % de discos (con artista en MusicBrainz) con el país del artista (mínimo 80 %) — 74.8
+- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 67.8, '2025-02': 61.7, '2025-03': 58.3, '2025-04': 60.7, '2025-05': 50.7, '2025-06': 56.7, '2025-07': 42.6, '2025-08': 66.2, '2025-09': 54.2, '2025-10': 55.0, '2025-11': 54.2, '2025-12': 57.7, '2026-01': 69.4, '2026-02': 62.5, '2026-03': 65.2, '2026-04': 41.9, '2026-05': 58.1, '2026-06': 50.0, '2026-07': 50.9, '2026-08': 55.6, '2026-09': 62.1, '2026-10': 54.5}, country {'2025-01': 64.1, '2025-02': 71.4, '2025-03': 56.5, '2025-04': 60.9, '2025-05': 63.4, '2025-06': 65.3, '2025-07': 57.4, '2025-08': 63.1, '2025-09': 69.1, '2025-10': 65.0, '2025-11': 63.5, '2025-12': 34.2, '2026-01': 56.8, '2026-02': 48.5, '2026-03': 54.0, '2026-04': 53.4, '2026-05': 52.5, '2026-06': 49.2, '2026-07': 52.6, '2026-08': 44.5, '2026-09': 63.2, '2026-10': 59.9}, folk {'2025-01': 50.5, '2025-02': 55.8, '2025-03': 43.5, '2025-04': 53.6, '2025-05': 45.8, '2025-06': 50.0, '2025-07': 43.8, '2025-08': 56.0, '2025-09': 60.5, '2025-10': 47.1, '2025-11': 39.5, '2025-12': 36.7, '2026-01': 37.6, '2026-02': 34.9, '2026-03': 48.6, '2026-04': 35.6, '2026-05': 45.9, '2026-06': 41.3, '2026-07': 45.5, '2026-08': 46.3, '2026-09': 56.3, '2026-10': 46.7}, hardrock {'2025-01': 29.5, '2025-02': 22.2, '2025-03': 25.6, '2025-04': 19.1, '2025-05': 23.7, '2025-06': 26.5, '2025-07': 30.2, '2025-08': 25.0, '2025-09': 30.3, '2025-10': 24.1, '2025-11': 22.1, '2025-12': 10.3, '2026-01': 26.0, '2026-02': 17.9, '2026-03': 35.3, '2026-04': 20.5, '2026-05': 30.5, '2026-06': 56.1, '2026-07': 22.9, '2026-08': 26.0, '2026-09': 27.3, '2026-10': 26.0}, indiepop {'2025-01': 20.0, '2025-02': 26.3, '2025-03': 26.0, '2025-04': 35.5, '2025-05': 32.5, '2025-06': 23.1, '2025-07': 22.7, '2025-08': 27.2, '2025-09': 24.1, '2025-10': 19.9, '2025-11': 21.9, '2025-12': 11.6, '2026-01': 22.1, '2026-02': 17.8, '2026-03': 21.1, '2026-04': 20.7, '2026-05': 26.2, '2026-06': 25.2, '2026-07': 30.6, '2026-08': 27.3, '2026-09': 28.6, '2026-10': 18.8}, metal {'2025-01': 47.2, '2025-02': 39.2, '2025-03': 42.8, '2025-04': 39.4, '2025-05': 41.3, '2025-06': 43.6, '2025-07': 42.1, '2025-08': 47.0, '2025-09': 36.1, '2025-10': 38.8, '2025-11': 41.4, '2025-12': 17.6, '2026-01': 41.4, '2026-02': 40.8, '2026-03': 46.5, '2026-04': 40.1, '2026-05': 44.4, '2026-06': 43.2, '2026-07': 44.3, '2026-08': 50.0, '2026-09': 45.7, '2026-10': 41.0}, punkgarage {'2025-01': 32.4, '2025-02': 34.0, '2025-03': 27.0, '2025-04': 25.0, '2025-05': 29.0, '2025-06': 25.2, '2025-07': 18.6, '2025-08': 31.6, '2025-09': 22.6, '2025-10': 18.4, '2025-11': 26.4, '2025-12': 6.2, '2026-01': 22.1, '2026-02': 21.0, '2026-03': 26.8, '2026-04': 30.2, '2026-05': 27.7, '2026-06': 26.3, '2026-07': 40.3, '2026-08': 27.3, '2026-09': 31.0, '2026-10': 22.7}, rock {'2025-01': 14.5, '2025-02': 26.2, '2025-03': 19.2, '2025-04': 26.9, '2025-05': 19.8, '2025-06': 25.3, '2025-07': 13.7, '2025-08': 26.1, '2025-09': 23.1, '2025-10': 21.2, '2025-11': 14.7, '2025-12': 3.3, '2026-01': 17.7, '2026-02': 15.6, '2026-03': 18.2, '2026-04': 19.2, '2026-05': 18.6, '2026-06': 24.0, '2026-07': 28.3, '2026-08': 27.3, '2026-09': 26.5, '2026-10': 19.6}
+    - hardrock 2025-12: 10.3 % (media de la familia 26 %)
+    - metal 2025-12: 17.6 % (media de la familia 42 %)
+    - punkgarage 2025-12: 6.2 % (media de la familia 26 %)
+    - rock 2025-12: 3.3 % (media de la familia 20 %)
+    - synthdark 2025-12: 2.2 % (media de la familia 5 %)
+- 🔴 **peticiones_registradas**: 190 peticiones de 436 mensajes; todas con requisito — 190
     - mensaje 303 sin apuntar
     - mensaje 353 sin apuntar
     - mensaje 354 sin apuntar
-- 🔴 **perdidos_reportados**: 1 de 3 en la web; 1 con causa apuntada — 1
-    - Wycked Angel – Intensifier
-    - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
-- 🔴 **fama_cobertura**: 16628 de 17828 discos con alguna medida de fama (mínimo 95.0 %) — 93.3
+- 🔴 **fama_cobertura**: 16449 de 18097 discos con alguna medida de fama (mínimo 95.0 %) — 90.9
     - Rumer – In Session feat. Redtenbacher's Funkestra
     - Prison – Splitting Black
+    - Michael Medrano – The Penthouse
+    - Liszt, Rachmaninoff; Dmitry Masleev, Svetlanov Symphony Orchestra – Dies Irae
     - ilearnedtotalkinspring – halflife
-    - Adam Majdecki‐Janicki – Synthworks
-    - Adam Majdecki‐Janicki – Nebulae Archipelago
-- 🔴 **calidad_artistas**: calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos) — discografia {'con_fecha': 10475, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 12.2}, parecidos {'con_fecha': 9000, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 100.0}, discos_sin_artista_pct 12.2
+- 🔴 **calidad_artistas**: calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos) — discografia {'con_fecha': 10475, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 12.2}, parecidos {'con_fecha': 9000, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 100.0}, discos_sin_artista_pct 10.3
     - 64 artistas con exactamente 100 filas de discografía sin marca truncada
     - parecidos: 100.0 % de las caducidades en una semana (máximo 15 %)
-- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 4 ya revisados — 19
+- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 4 ya revisados — 13
     - Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)
     - Parker Barrow – Hold The Mash: EP según MusicBrainz
     - John Lee Hooker – The Standard School Broadcast Recordings: clasificación: edición ampliada de «The Standard School Broa
     - Femi Kuti – Journey Through Life: clasificación: fuente mixta y ningún subgénero de la taxonom
-    - 100%WET – 100%WET: clasificación: fuente mixta y ningún subgénero de la taxonom
-- 🟡 **titulos_de_noticia**: títulos con palabras de titular (revisar si son discos) — 10
+    - LIFE – LIFE: clasificación: fuente mixta y ningún subgénero de la taxonom
+- 🟡 **titulos_de_noticia**: títulos con palabras de titular (revisar si son discos) — 9
     - Daniel Tidwell – Versus Video Games 5
     - Playlist Influencer – Ctrl+F Discovery
     - Playlist Influencer – New Scene
     - Playlist Influencer – Echoes of a Streamed Rerun
     - Playlist Influencer – Mixtape Therapist [Extended Session Edition]
-- 🟡 **mapeo_sin_pendientes**: etiquetas pendientes que dejan discos sin subgénero; ids que no existen — pendientes 392, en_discos_sin_subgenero 92, ids_invalidos 0
-    - A Sinner's Prayer
-    - Robert Frahm
-    - Robert Hill
-    - Roger Strauss
-    - Ron Baldwin
-- 🟡 **metricas_clasificacion**: 278 filas ciegas revisadas, 54 subgéneros medidos, 13 desaparecidos aparte — 278
+- 🟡 **metricas_clasificacion**: 273 filas ciegas revisadas, 54 subgéneros medidos, 18 desaparecidos aparte — 273
     - singer-songwriter: precisión 0.375 (IC95 0.137–0.694, 8 casos)
 - 🟡 **alias_dudosos**: 89 discos de alias dudosos revisados — 89
     - «R&B» → soul-blues: 10.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
@@ -110,66 +99,61 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
     - «experimental» → experimental-rock: 11.1 % de acierto en 9 discos revisados (mínimo 70.0 %)
     - «pop rock» → pop-rock: 60.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
     - «soft rock» → aor: 30.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
-- 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-21T15:23 sigue a medias (tiempo); la diaria la continúa — parcial
-    - recoger: parcial
-- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-22) — scm_radar [143, 59], scm_resenas [3, 1], scm_noticias [3, 1], whiskeyriff [9, 1], americanauk [112, 39], twangville [9, 0], cst [13, 6], nodepression [22, 2]
+- 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-21T15:23 sigue a medias (sin terminar); la diaria la continúa — a medias
+    - artistas: en_curso
+- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-23) — scm_radar [144, 61], scm_resenas [5, 1], scm_noticias [3, 1], whiskeyriff [10, 1], americanauk [114, 38], twangville [9, 0], cst [14, 5], nodepression [22, 1]
     - twangville: 9 discos, 0 únicos
-    - glide: 43 discos, 0 únicos
+    - glide: 44 discos, 0 únicos
     - fireworks: 2 discos, 0 únicos
     - louder: 12 discos, 0 únicos
     - lineofbestfit: 42 discos, 0 únicos
-- 🟡 **lectura_llega_al_inicio_de_ventana**: fuentes cuya lectura no llega a 2025-02-15 (o a su inicio de lectura) — 40
+- 🟡 **lectura_llega_al_inicio_de_ventana**: fuentes cuya lectura no llega a 2025-02-15 (o a su inicio de lectura) — 46
+    - heavyharmonies: su fecha más antigua es 2026-07-27, inicio de ventana 2025-01-01
     - melodicrock: su fecha más antigua es 2026-04-09, inicio de ventana 2025-01-01
+    - getreadytorock: su fecha más antigua es 2026-07-08, inicio de ventana 2025-01-01
     - bandcampdaily: su fecha más antigua es 2026-03-13, inicio de ventana 2025-01-01
     - stereogum_aotw: su fecha más antigua es 2026-03-10, inicio de ventana 2025-01-01
-    - dyingscene: su fecha más antigua es 2025-04-17, inicio de ventana 2025-01-01
-    - scm_radar: la lectura paró por «tope» con fecha más antigua 2025-09-14; debía llegar a 2024-12-18
 - 🟡 **acierto_por_fuente**: fuentes con acierto casi nulo (items / entradas leídas) — 4
-    - scm_noticias: 38 items de 1282 entradas leídas (3%; mínimo 10%)
-    - whiskeyriff: 137 items de 4407 entradas leídas (3%; mínimo 10%)
+    - scm_noticias: 38 items de 1283 entradas leídas (3%; mínimo 10%)
+    - whiskeyriff: 137 items de 4408 entradas leídas (3%; mínimo 10%)
     - dyingscene: 29 items de 610 entradas leídas (5%; mínimo 10%)
     - psychedelicbaby: 100 items de 1500 entradas leídas (7%; mínimo 10%)
 - 🟡 **url_del_anio_en_curso**: fuentes de artículos anuales sin la dirección del año en curso — 2
     - rushonrock_mejores: ninguna dirección de 2026 en `urls` (añadir la del año nuevo; su nombre no sigue un patrón)
     - grtr_mejores: ninguna dirección de 2026 en `urls` (añadir la del año nuevo; su nombre no sigue un patrón)
-- 🟡 **bloqueos_respetados**: fuentes bloqueadas o prohibidas ahora mismo (se dejan de leer) — 3
+- 🟡 **bloqueos_respetados**: fuentes bloqueadas o prohibidas ahora mismo (se dejan de leer) — 2
     - PopMatters – reseñas de discos: popmatters.com: robots.txt responde HTTP 406 a nuestro cliente (bloqueo)
-    - Heavy Harmonies – New Additions: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/n
-    - Heavy Harmonies – Best CDs of the year: robots.txt de heavyharmonies.com no permite https://heavyharmonies.com/cgi-bin/2
+    - ReGen Magazine – reseñas (industrial, synthpop, darkwave): robots.txt de regenmag.com no permite https://www.regenmag.com/category/reviews/
 - 🟡 **modulos_con_prueba**: módulos de scraper/ que ninguna prueba nombra — 2
     - html_texto
     - probar
-- 🟡 **idiomas_completos**: textos en es, en completos y con los mismos huecos; 2 sin usar — 386
-    - ficha.oyentes
-    - ficha.puesto
-- 🟡 **duplicados_parecidos**: 37 pares sospechosos (aviso a partir de 30) — 37
+- 🟡 **perdidos_reportados**: 2 de 3 en la web; 1 con causa apuntada — 2
+    - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
+- 🟡 **duplicados_parecidos**: 1347 pares sospechosos (aviso a partir de 30) — 1347
     - haircuts for men: «DELUXE ’70, V6» ~ «DELUXE ’70, V7» (92)
     - NEEDTOBREATHE: «Best of the Insiders: 4th Edition» ~ «Best of the Insiders: 5th Edition» (97)
+    - Little Freddie King: «I Used to Be Down» ~ «I Use To Be Down» (97)
     - LiSA: «LiVE is Smile Always～COCKTAiL PARTY～ [SOUR] at 国立代々木競技場第一体育館» ~ «LiVE is Smile Always～COCKTAiL PARTY～ [SWEET] at 国立代々木競技場第一体育館» (92)
-    - Yes: «Live at Roosevelt Stadium, Jersey City, 17 June 1976» ~ «Roosevelt Stadium, Jersey City, NJ, 17 June 1976» (91)
-    - Brickmason: «r i n g t o n e . c o l l e c t i o n» ~ «r i n g t o n e . r e c o l l e c t i o n s» (92)
-- 🟡 **aportacion_fuentes_artistas**: aportación y acierto de cada fuente de artistas — musicbrainz {'consultas': 10477, 'aciertos': 9279, 'tasa_pct': 88.6}, listenbrainz {'consultas': 11912, 'aciertos': 11077, 'tasa_pct': 93.0}, deezer {'consultas': 14186, 'aciertos': 11611, 'tasa_pct': 81.8}, wikidata {'consultas': 0, 'aciertos': 0, 'tasa_pct': None}, theaudiodb {'consultas': 7005, 'aciertos': 1572, 'tasa_pct': 22.4}
+    - known artiste: «𝗢𝗠𝗡𝗜 𝗘𝗡𝗖𝗢𝗗𝗘» ~ «𝗢𝗠𝗡𝗜 𝗗𝗘𝗖𝗢𝗗𝗘» (91)
+- 🟡 **aportacion_fuentes_artistas**: aportación y acierto de cada fuente de artistas — musicbrainz {'consultas': 10477, 'aciertos': 9279, 'tasa_pct': 88.6}, listenbrainz {'consultas': 11912, 'aciertos': 11077, 'tasa_pct': 93.0}, deezer {'consultas': 14186, 'aciertos': 11611, 'tasa_pct': 81.8}, wikidata {'consultas': 0, 'aciertos': 0, 'tasa_pct': None}, theaudiodb {'consultas': 7298, 'aciertos': 1589, 'tasa_pct': 21.8}
     - Wikidata: sin consultas guardadas: la fuente no ha aportado nada
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**172 peticiones** sacadas del chat · cumplidas 121 · pendientes 50 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
+**190 peticiones** sacadas del chat · cumplidas 142 · pendientes 47 · rechazadas por una regla tuya 1. El estado sale de sus requisitos: una petición está cumplida solo si todos sus requisitos están en verde.
 
 | Petición | Mensaje | Qué pediste | Estado | Requisitos que faltan |
 |---|---:|---|---|---|
-| Q004 | 1 | Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv | 🔴 pendiente | R10 |
 | Q006 | 1 | Fuentes de prensa, listados y sellos concretos, verificadas una a una; descartar las de captcha | 🔴 pendiente | R18 |
 | Q007 | 1 | Enriquecer con Bandcamp y MusicBrainz a 1 petición/4 s y 1/s; ante captcha o bloqueo, parar y avisar | 🔴 pendiente | R18, R19 |
 | Q009 | 1 | Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, res | 🔴 pendiente | R26 |
-| Q013 | 1 | Pensada primero para móvil | 🔴 pendiente | R30 |
-| Q014 | 1 | Estática en GitHub Pages y datos actualizados cada semana con una Action | 🔴 pendiente | R31 |
 | Q015 | 1 | Informe: discos por familia y subgénero, % con subgénero, % en Bandcamp, solo en una fuente, comparación con A | 🔴 pendiente | M1 |
 | Q016 | 1 | Plan corto antes de programar y un commit por fase | 🔴 pendiente | R34 |
 | Q027 | 13 | Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14) | 🔴 pendiente | R46 |
 | Q031 | 16 | Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57) | 🔴 pendiente | P6 |
 | Q034 | 25 | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🔴 pendiente | P9, R37 |
 | Q038 | 32 | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🔴 pendiente | P4 |
-| Q041 | 42 | Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? | 🔴 pendiente | R37, R31 |
+| Q041 | 42 | Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? | 🔴 pendiente | R37 |
 | Q042 | 43 | Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad,  | 🔴 pendiente | R37, R38 |
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 pendiente | P9, P4 |
 | Q044 | 48 | Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado | 🔴 pendiente | P9 |
@@ -178,7 +162,7 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
 | Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 pendiente | R44 |
 | Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4 |
 | Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🔴 pendiente | P4, R37 |
-| Q054 | 62 | Web en inglés y español con selector (y el 63: cambiar el título) | 🔴 pendiente | L3, L5 |
+| Q056 | 73 | Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos e | 🔴 pendiente | U10 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
 | Q066 | 85 | Demasiados discos al azar y nada famosos; faltan los importantes de artistas de éxito, en todos los estilos | 🔴 pendiente | R42 |
 | Q068 | 85 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados | 🔴 pendiente | R47 |
@@ -189,14 +173,14 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
 | Q075 | 91 | Saber el estado de las tareas: hecho, en marcha, pendiente, % acabado y cuántos días faltan | 🔴 pendiente | P11 |
 | Q076 | 92 | Gastar mucho menos cuota (18 % de la semanal desde las 22 h) y no quedarse parado de madrugada | 🔴 pendiente | P11 |
 | Q079 | 97 | ¿Todo es automático y tú no haces nada? Gastar pocos tokens pero acabar todas las tareas pendientes del plan;  | 🔴 pendiente | P11 |
-| Q094 | 141 | Separar el desarrollo de la interfaz de la web de la carga de discos (hoy chocan y no se puede publicar mientr | 🔴 pendiente | R31 |
+| Q082 | 109 | Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, por | 🔴 pendiente | U10 |
 | Q095 | 143 | ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del pl | 🔴 pendiente | N1, N2, N3, N4, N5, N6 |
 | Q096 | 144 | Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel  | 🔴 pendiente | N7 |
 | Q099 | 156 | Cuánto queda de 2025 (gestión asíncrona sola, sin que él vigile); comparar una por una las capturas de AllMusi | 🔴 pendiente | N4, N7 |
 | Q100 | 159 | Que el listado de tareas esté en orden y completo (una sola lista ordenada de lo que falta) | 🔴 pendiente | N7 |
 | Q101 | 160 | Queja grave: cerca de 3 semanas sin producto cerrado ni horizonte; duda de que el plan tenga todo y de cómo se | 🔴 pendiente | N7 |
-| Q102 | 161 | Que una subida por mejora de la web no lance todo entero ni espere a la carga de datos (decenas de tareas de l | 🔴 pendiente | R31, N7 |
-| Q103 | 164 | No decir que la web funciona sin revisarla: contar tareas de web frente a backend; arreglar el listado de todo | 🔴 pendiente | R31, N7 |
+| Q102 | 161 | Que una subida por mejora de la web no lance todo entero ni espere a la carga de datos (decenas de tareas de l | 🔴 pendiente | N7 |
+| Q103 | 164 | No decir que la web funciona sin revisarla: contar tareas de web frente a backend; arreglar el listado de todo | 🔴 pendiente | N7 |
 | Q113 | 203 | Hacer sin parar y en orden N3.3, N3.4, N4.22, N4.7, N3.5, N4.26; confirmar que yearendlists se recorre por año | 🔴 pendiente | P9 |
 | Q114 | 204 | Tidal abre el navegador y no la app (Spotify sí abre la app); en la web Spotify sale destacado y Tidal con lup | 🔴 pendiente | P9 |
 | Q115 | 205 | Por qué las fases son así, qué hacen las apps profesionales, qué frameworks, proyectos de GitHub, persistencia | 🔴 pendiente | P9 |
@@ -211,11 +195,14 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
 | Q001 | 1 | Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés | 🟢 cumplida | — |
 | Q002 | 1 | Mejor que el mercado frente a AOTY y la prensa: más discos, antes y con el subgénero correcto; si no, decirlo | 🟢 cumplida | — |
 | Q003 | 1 | Taxonomía cerrada con alias, varios subgéneros por disco y subgéneros frontera | 🟢 cumplida | — |
+| Q004 | 1 | Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv | 🟢 cumplida | — |
 | Q005 | 1 | Nunca crear subgéneros automáticamente: proponerlos en el informe | 🟢 cumplida | — |
 | Q008 | 1 | Buscar 5 fuentes más por familia y proponerlas | 🟢 cumplida | — |
 | Q010 | 1 | Portada: cuadrícula de portadas por semana, la más reciente arriba | 🟢 cumplida | — |
 | Q011 | 1 | Ficha: portada, artista, título, fecha, sello, subgéneros, reseñado en (con notas) y enlaces | 🟢 cumplida | — |
 | Q012 | 1 | Filtros: familia, subgénero múltiple, fechas (5 meses por defecto), sello y búsqueda | 🟢 cumplida | — |
+| Q013 | 1 | Pensada primero para móvil | 🟢 cumplida | — |
+| Q014 | 1 | Estática en GitHub Pages y datos actualizados cada semana con una Action | 🟢 cumplida | — |
 | Q017 | 1 | No inventar datos ni fuentes; si algo no funciona, decirlo y seguir | 🟢 cumplida | — |
 | Q018 | 2 | Preguntas y explicaciones sin tecnicismos | 🟢 cumplida | — |
 | Q019 | 3 | LLM solo con el plan Pro, sin clave ni gasto (repetido en los mensajes 44, 45, 46 y 51) | 🟢 cumplida | — |
@@ -239,8 +226,8 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
 | Q048 | 55 | Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros | 🟢 cumplida | — |
 | Q049 | 56 | Revisar a fondo New Music Tracker | 🟢 cumplida | — |
 | Q050 | 57 | Poder cargar el año 2025 en el futuro | 🟢 cumplida | — |
+| Q054 | 62 | Web en inglés y español con selector (y el 63: cambiar el título) | 🟢 cumplida | — |
 | Q055 | 67 | Lo valoras tú contra los requisitos, no yo | 🟢 cumplida | — |
-| Q056 | 73 | Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos e | 🟢 cumplida | — |
 | Q057 | 74 | Todos los años y meses en los filtros y filtros rápidos de fechas | 🟢 cumplida | — |
 | Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🟢 cumplida | — |
 | Q059 | 76 | Enlace a Tidal (¿fijo o búsqueda?) | 🟢 cumplida | — |
@@ -256,7 +243,6 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
 | Q078 | 95 | No perder trabajo por cortes (¿qué persistencia y cada cuánto?) y no tener que abrir él sesiones nuevas | 🟢 cumplida | — |
 | Q080 | 102 | Que decida yo la arquitectura y el orden: sin ruido, sin gastar tokens, automático y asíncrono (fusión automát | 🟢 cumplida | — |
 | Q081 | 107 | Seguir todo de forma automática sin consultarle, salvo lo que se salga de lo planeado | 🟢 cumplida | — |
-| Q082 | 109 | Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, por | 🟢 cumplida | — |
 | Q083 | 117 | Hacer de forma continuada todas las tareas posibles hasta acabar el plan, validado al 100 % y automático (sin  | 🟢 cumplida | — |
 | Q084 | 122 | Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta;  | 🟢 cumplida | — |
 | Q085 | 123 | La foto del detalle de un disco tarda ~2 s con 5G/wifi y los listados tardan; comprobar que «Limpiar filtros»  | 🟢 cumplida | — |
@@ -268,6 +254,7 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
 | Q091 | 135 | Lote 2 de capturas de RYM (resto de la discografía por tipo y la página de géneros con sus subgéneros) como re | 🟢 cumplida | — |
 | Q092 | 136 | Último lote de capturas de RYM (fin de géneros, listas de éxitos del año con notas y enlaces de escucha, y lis | 🟢 cumplida | — |
 | Q093 | 139 | Analizar al 100 % y a bajo nivel las 3 webs de referencia (AllMusic, AOTY, RYM) para saber qué cambiar y en qu | 🟢 cumplida | — |
+| Q094 | 141 | Separar el desarrollo de la interfaz de la web de la carga de discos (hoy chocan y no se puede publicar mientr | 🟢 cumplida | — |
 | Q097 | 147 | Hacer ya lo que dije que se podía hacer en paralelo sin chocar con la carga: N4.5 (filas de discografía con po | 🟢 cumplida | — |
 | Q098 | 154 | En el móvil: la cabecera está muy junta y sin espacio; al pulsar un disco sale un color azul raro; y al ir al  | 🟢 cumplida | — |
 | Q104 | 168 | Dos fallos de scroll: en el detalle de un disco, al pasar a otro el nuevo no empieza arriba sino en el scroll  | 🟢 cumplida | — |
@@ -329,28 +316,46 @@ Requisitos que bloquean y hoy no cumplen: C1 (fallo), J4 (fallo), J6 (fallo), L3
 | Q170 | 362 | En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes sim | 🟢 cumplida | — |
 | Q171 | 368 | Saber cómo seguir en bloques con las ~600 tareas: agruparlas, ordenarlas y hacerlas en paralelo de la mejor ma | 🟢 cumplida | — |
 | Q172 | 374 | Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hech | 🟢 cumplida | — |
+| Q173 | 407 | Las portadas y el resto de imágenes se siguen cargando muy lento | 🟢 cumplida | — |
+| Q174 | 412 | Estudio del estado del arte de UX moderna y usable, completo y por pantalla (funcional, estilos, usabilidad, n | 🟢 cumplida | — |
+| Q175 | 418 | Parar la carga y relanzarla con el arreglo; saber por qué hay fallos tan grandes en producción desde hace 3 se | 🟢 cumplida | — |
+| Q176 | 419 | Pruebas de integración y validación de todo, como un producto profesional | 🟢 cumplida | — |
+| Q177 | 420 | No depender de una carga larga cada vez que hay algo nuevo: poder trabajar de otra forma | 🟢 cumplida | — |
+| Q178 | 422 | Seguir con las tareas de web a medias mientras corre la carga; saber si la carga global trae lo de la semanal  | 🟢 cumplida | — |
+| Q179 | 423 | Que copiar a la web las portadas de fuera y crear las miniaturas sea automático, sin tener que pedírselo | 🟢 cumplida | — |
+| Q180 | 424 | Seguir con las tareas de web; saber por qué aparecen fallos tan graves, si se ha revisado todo el código desde | 🟢 cumplida | — |
+| Q181 | 425 | Analizar de verdad por qué todo es estático y cambiar la arquitectura si hace falta (pedido muchas veces) | 🟢 cumplida | — |
+| Q182 | 426 | Mirar el estado del arte de cómo están construidas las webs de este tipo antes de elegir la implementación | 🟢 cumplida | — |
+| Q183 | 427 | Saber qué se ha revisado y diseñado de verdad, y cómo lo hace la industria y las webs similares: que no sea un | 🟢 cumplida | — |
+| Q184 | 429 | Que se contesten sus preguntas y se haga lo que dice, antes de ponerse a construir por cuenta propia | 🟢 cumplida | — |
+| Q185 | 430 | Confirmar al 100 % que el servidor no cobra y saber qué otras alternativas hay | 🟢 cumplida | — |
+| Q186 | 431 | Saber si todos los workflows se pasan al servidor nuevo o qué cambia exactamente | 🟢 cumplida | — |
+| Q187 | 432 | Que el servidor no sea solo para buscar: también filtrar por género, navegar, abrir un disco o un artista | 🟢 cumplida | — |
+| Q188 | 433 | Revisar los registros de las cargas y los ficheros que desbordan GitHub; no tener que crear una cuenta sin sab | 🟢 cumplida | — |
+| Q189 | 434 | Que las tareas tengan orden, fases y bloques claros en vez de cientos sueltas | 🟢 cumplida | — |
+| Q190 | 436 | Que aguante años de artistas, álbumes e información y entidades nuevas, en velocidad, búsqueda y cargas | 🟢 cumplida | — |
 
 ## Acierto de la clasificación (muestra ciega revisada)
 
-229 casos. Acierto del subgénero principal **0.9083** (208 de 229) · F1 jerárquica **0.8861** (hP 0.8564, hR 0.9178) · cobertura 0.9913 (acierto sobre los respondidos 0.9163).
+224 casos. Acierto del subgénero principal **0.9018** (202 de 224) · F1 jerárquica **0.8771** (hP 0.8525, hR 0.9032) · cobertura 0.9911 (acierto sobre los respondidos 0.9099).
 
 | Nivel | Precisión | Recuerdo | F1 |
 |---|---:|---:|---:|
-| subgenero | 0.8309 | 0.9016 | 0.8648 |
-| grupo | 0.8667 | 0.9135 | 0.8895 |
-| familia | 0.8803 | 0.945 | 0.9115 |
+| subgenero | 0.8186 | 0.8818 | 0.849 |
+| grupo | 0.8681 | 0.9038 | 0.8856 |
+| familia | 0.8824 | 0.9317 | 0.9063 |
 
 | Familia | Casos | Bien | Acierto |
 |---|---:|---:|---:|
 | blues | 23 | 22 | 0.9565 |
 | country | 39 | 35 | 0.8974 |
-| folk | 26 | 11 | 0.4231 |
-| hardrock | 32 | 17 | 0.5312 |
-| indiepop | 43 | 21 | 0.4884 |
-| metal | 65 | 58 | 0.8923 |
+| folk | 28 | 12 | 0.4286 |
+| hardrock | 29 | 14 | 0.4828 |
+| indiepop | 41 | 19 | 0.4634 |
+| metal | 64 | 58 | 0.9062 |
 | punkgarage | 35 | 19 | 0.5429 |
-| rock | 39 | 16 | 0.4103 |
-| synthdark | 25 | 17 | 0.68 |
+| rock | 40 | 17 | 0.425 |
+| synthdark | 23 | 16 | 0.6957 |
 
 ## Fases de la web: ¿se pueden publicar?
 
@@ -359,13 +364,13 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | Fase | Cumplen | Faltan |
 |---|---|---|
 | W1 | 🟢 20 de 20 | — |
-| W2 | 17 de 20 | C1, L3, L5 |
+| W2 | 🟢 20 de 20 | — |
 | W3 | 🟢 3 de 3 | — |
 | W4 | 🟢 2 de 2 | — |
-| W5 | 🟢 5 de 5 | — |
+| W5 | 4 de 5 | D4 |
 | W6 | 🟢 5 de 5 | — |
 | W7 | 7 de 9 | J4, J6 |
-| W8 | 🟢 18 de 18 | — |
+| W8 | 17 de 18 | U10 |
 | W9 | 🟢 9 de 9 | — |
 | W10 | 6 de 7 | R42 |
 | W11 | 🟢 5 de 5 | — |
@@ -373,16 +378,17 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W13 | 🟢 10 de 10 | — |
 | W14 | 🟢 19 de 19 | — |
 | W15 | 🟢 8 de 8 | — |
-| W17 | 4 de 5 | X102 |
+| W17 | 🟢 5 de 5 | — |
 | W16 | 🟢 4 de 4 | — |
 | W19 | 🟢 8 de 8 | — |
-| W20 | 4 de 7 | X132, X133, X135 |
+| W20 | 🟢 7 de 7 | — |
 | W21 | 🟢 2 de 2 | — |
 | W22 | 🟢 1 de 1 | — |
 | W23 | 🟢 3 de 3 | — |
 | W25 | 🟢 4 de 4 | — |
 | W26 | 🟢 3 de 3 | — |
 | W24 | 🟢 4 de 4 | — |
+| W27 | 🟢 14 de 14 | — |
 | W18 | 🟢 3 de 3 | — |
 
 ## Todos los requisitos
@@ -399,7 +405,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R7 | "Lo mejor de cada año" | web | vigila | web | 🟢 cumple |
 | R8 | Taxonomía cerrada del usuario con alias | clasificacion | vigila | clasificar | 🟢 cumple |
 | R9 | Familias "en foco" de agenda-conciertos (rock y metal, punk y garage, indie y pop-rock, bl | clasificacion | vigila | clasificar | 🟢 cumple |
-| R10 | Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv | clasificacion | vigila | clasificar | 🟡 aviso |
+| R10 | Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv | clasificacion | vigila | clasificar | 🟢 cumple |
 | R11 | Nunca crear subgéneros; proponerlos en el informe | clasificacion | vigila | clasificar | 🟢 cumple |
 | R12 | LLM solo con el plan Pro, sin pagar API | procesos | bloquea | orquestacion | 🟢 cumple |
 | R13 | Clasificación correcta | clasificacion | vigila | clasificar | 🟢 cumple |
@@ -419,8 +425,8 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R27 | Cuadrícula de portadas por semanas, lo más reciente arriba | web | vigila | web | 🟢 cumple |
 | R28 | Ficha del disco | web | vigila | web | 🟢 cumple |
 | R29 | Filtros: familia, subgénero múltiple, fechas (5 meses por defecto), sello, búsqueda | web | vigila | web | 🟢 cumple |
-| R30 | Pensada para móvil | web | vigila | web | 🔴 no cumple |
-| R31 | Estática en GitHub Pages | publicacion | vigila | web | 🔴 no cumple |
+| R30 | Pensada para móvil | web | vigila | web | 🟢 cumple |
+| R31 | Estática en GitHub Pages | publicacion | vigila | web | 🟢 cumple |
 | R32 | Mejoras de UX del estudio (Mi lista, nota, orden, lista, compartir, calendario .ics, RSS,  | web | vigila | web | 🟢 cumple |
 | R33 | Estudio de las funciones de AOTY, RYM, Metacritic, AllMusic | estudio | vigila | estado_del_arte | 🟢 cumple |
 | R34 | Plan corto y OK antes de programar; un commit por fase | procesos | info | orquestacion | ⚫ sin comprobación automática |
@@ -459,7 +465,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | B5 | Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT | web | bloquea | web | 🟢 cumple |
 | B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | web | bloquea | web | 🟢 cumple |
 | B7 | Guardar con un toque | web | vigila | web | 🟢 cumple |
-| C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | bloquea | web | 🔴 no cumple |
+| C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | bloquea | web | 🟢 cumple |
 | C2 | Migas: Artista / Disco | web | bloquea | web | 🟢 cumple |
 | C3 | Cabecera: portada + título grande + "de Artista" enlazado + tipo · fecha · sello | web | bloquea | web | 🟢 cumple |
 | C4 | Nota media grande + "según N reseñas" | web | bloquea | web | 🟢 cumple |
@@ -482,7 +488,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | D1 | Página del artista con sus discos | web | bloquea | web | 🟢 cumple |
 | D2 | Origen ("de Nashville, EE. UU.") | web | bloquea | web | 🟢 cumple |
 | D3 | Discografía: álbumes, EP, directos | web | bloquea | web | 🟢 cumple |
-| D4 | Seguir al artista → sus novedades arriba en la portada | web | bloquea | web | 🟢 cumple |
+| D4 | Seguir al artista → sus novedades arriba en la portada | web | bloquea | web | 🔴 no cumple |
 | E1 | Periodo: esta semana · 30 días · año a un toque; 90 días y este mes en Filtros → Fechas (4 | web | bloquea | web | 🟢 cumple |
 | E2 | Familia (chips) y subgénero dentro | web | vigila | web | 🟢 cumple |
 | E3 | Orden: más nuevos · mejor nota · más reseñados | web | vigila | web | 🟢 cumple |
@@ -532,9 +538,9 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | P6 | Webs que bloquean (AOTY, RYM, AllMusic) | procesos | vigila | orquestacion | 🟡 aviso |
 | L1 | Web en español e inglés, con selector ES / EN en la cabecera | web | bloquea | web | 🟢 cumple |
 | L2 | Idioma inicial el del móvil; se recuerda la elección; enlace con ?lang=en | web | bloquea | web | 🟢 cumple |
-| L3 | Textos en archivos por idioma (site/i18n/es.json, en.json) | web | bloquea | web | 🟡 aviso |
+| L3 | Textos en archivos por idioma (site/i18n/es.json, en.json) | web | bloquea | web | 🟢 cumple |
 | L4 | Familias y grupos con nombre en los dos idiomas; fechas y números según el idioma | web | bloquea | web | 🟢 cumple |
-| L5 | Todos los textos existen en los dos idiomas y no queda texto sin traducir | web | bloquea | web | 🟡 aviso |
+| L5 | Todos los textos existen en los dos idiomas y no queda texto sin traducir | web | bloquea | web | 🟢 cumple |
 | L6 | Nombre propio: Cara A (Side A) y logo de etiqueta de disco | web | bloquea | web | 🟢 cumple |
 | U1 | El botón «atrás» del móvil cierra la ficha (no sale de la web) | web | bloquea | web | 🟢 cumple |
 | U2 | Filtros activos a la vista, como etiquetas con × encima de los resultados | web | bloquea | web | 🟢 cumple |
@@ -545,7 +551,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | U7 | El reproductor de Deezer se carga solo al pulsar «Escuchar» | web | bloquea | web | 🟢 cumple |
 | U8 | Pasar al disco anterior o siguiente desde la ficha | web | bloquea | web | 🟢 cumple |
 | U9 | Buscador con sugerencias de artistas y discos | web | bloquea | web | 🟢 cumple |
-| U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | bloquea | web | 🟢 cumple |
+| U10 | Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente | web | bloquea | web | 🔴 no cumple |
 | E11 | Todos los años y meses con discos en los filtros, agrupados por año y con su número de dis | web | bloquea | web | 🟢 cumple |
 | E12 | Filtros rápidos de fecha: 5 a la vista (recientes, esta semana, 30 días, este año, todas)  | web | bloquea | web | 🟢 cumple |
 | X1 | Barra de secciones (Novedades, Lo mejor, Próximos, Mi música) siempre visible en móvil, co | web | bloquea | web | 🟢 cumple |
@@ -559,7 +565,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X9 | Tareas típicas en ≤ 3 toques (6 tareas automatizadas) | web | bloquea | web | 🟢 cumple |
 | R42 | Los discos conocidos primero (dentro de cada semana, por fama real: oyentes, seguidores, c | web | bloquea | web | 🔴 no cumple |
 | R43 | Ningún disco conocido perdido (≥ 95 % de los discos con artículo en las listas de Wikipedi | descubrimiento | vigila | recoger | 🟢 cumple |
-| R44 | Los discos que el usuario dijo que faltaban están en la web o tienen su causa apuntada (da | descubrimiento | vigila | recoger | 🔴 no cumple |
+| R44 | Los discos que el usuario dijo que faltaban están en la web o tienen su causa apuntada (da | descubrimiento | vigila | recoger | 🟡 aviso |
 | R45 | Los discos conocidos tienen sus críticas (≥ 3 reseñas en el 90 % de los que tienen nota de | datos | vigila | consolidar | 🟢 cumple |
 | R46 | Decisiones de géneros y subgéneros explicadas (de dónde sale cada familia y cada regla) en | datos | info | consolidar | ⚫ sin comprobación automática |
 | R47 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados, | procesos | info | orquestacion | ⚫ sin comprobación automática |
@@ -568,7 +574,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R48 | Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgéner | datos | vigila | consolidar | 🟢 cumple |
 | P12 | Los ficheros de datos no se acercan al límite de GitHub: aviso al 85 % de 100 MiB y fallo  | procesos | vigila | orquestacion | 🟢 cumple |
 | P40 | El sitio publicado (site/) no se acerca al límite de 1 GB de GitHub Pages: aviso al 85 %,  | procesos | vigila | orquestacion | 🟢 cumple |
-| P41 | Cada disco tiene un identificador propio: los discos y las páginas de disco coinciden (18. | datos | vigila | consolidar | 🔴 no cumple |
+| P41 | Cada disco tiene un identificador propio: los discos y las páginas de disco coinciden (18. | datos | vigila | consolidar | 🟢 cumple |
 | P13 | Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de | procesos | vigila | orquestacion | 🟢 cumple |
 | P14 | El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, | procesos | vigila | orquestacion | 🟡 aviso |
 | P8 | Los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días) | procesos | vigila | orquestacion | 🟢 cumple |
@@ -670,7 +676,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X99 | Los títulos de sección de la ficha tienen el mismo nivel, hay separación antes de la críti | web | vigila | web | 🟢 cumple |
 | X100 | La portada no salta al llegar los datos: el desplazamiento de diseño (CLS) de la carga es  | web | vigila | web | 🟢 cumple |
 | X101 | Abrir una ficha no descarga el año entero antes de pintarla: el archivo del año se pide de | web | vigila | web | 🟢 cumple |
-| X102 | La carga de la portada respeta el presupuesto de data/presupuesto_rendimiento.yaml (peso y | web | vigila | web | 🔴 no cumple |
+| X102 | La carga de la portada respeta el presupuesto de data/presupuesto_rendimiento.yaml (peso y | web | vigila | web | 🟢 cumple |
 | X103 | Con conexión lenta (3G o ahorro de datos) abrir una ficha no descarga el año entero y la f | web | vigila | web | 🟢 cumple |
 | X104 | El puesto del año de la ficha viene en el detalle del disco, coincide con el calculado con | web | vigila | web | 🟢 cumple |
 | X120 | En escritorio (1280 px) los 4 destinos están en la misma fila que la marca y el buscador ( | web | vigila | web | 🟢 cumple |
@@ -685,10 +691,10 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X129 | A13 y A14: en escritorio el contenido del artista mide 1040 px como mucho con la cabecera  | web | vigila | web | 🟢 cumple |
 | X130 | A15: contraste real (axe-core, color-contrast) sin fallos en la página del artista, con y  | web | vigila | web | 🟢 cumple |
 | X131 | F1: la previa de index.html (y su precarga) solo lleva direcciones de imagen válidas (nada | web | vigila | web | 🟢 cumple |
-| X132 | F2: tests/e2e/fluidez.cjs mide por fotograma destellos A→B→A, imágenes recreadas, saltos d | web | vigila | web | 🔴 no cumple |
-| X133 | F3: inicio.json se precarga en <head> y no espera a las portadas; las portadas de la previ | web | vigila | web | 🔴 no cumple |
+| X132 | F2: tests/e2e/fluidez.cjs mide por fotograma destellos A→B→A, imágenes recreadas, saltos d | web | vigila | web | 🟢 cumple |
+| X133 | F3: inicio.json se precarga en <head> y no espera a las portadas; las portadas de la previ | web | vigila | web | 🟢 cumple |
 | X134 | F4: abrir y cerrar una ficha, o ir a un artista y volver con «Atrás», conserva las mismas  | web | vigila | web | 🟢 cumple |
-| X135 | F5: la portada de la ficha usa la misma dirección que ya se ve en el listado (sin otra pet | web | vigila | web | 🔴 no cumple |
+| X135 | F5: la portada de la ficha usa la misma dirección que ya se ve en el listado (sin otra pet | web | vigila | web | 🟢 cumple |
 | X136 | F6: las portadas fuera de la pantalla no llevan «src» (las pide un cargador con Intersecti | web | vigila | web | 🟢 cumple |
 | X137 | F7 y F8: el cambio de pantalla es un fundido (View Transitions) si el navegador lo soporta | web | vigila | web | 🟢 cumple |
 | X138 | N9.24: el borde de los campos de texto, fechas y selectores se distingue del fondo con al  | web | vigila | web | 🟢 cumple |
@@ -724,3 +730,17 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R56 | Cada uno de los 9 alias dudosos tiene su revisión (10 discos) y acierta al menos el 70 % d | clasificacion | vigila | clasificar | 🟡 aviso |
 | P16 | Cada requisito que se mide con una prueba en navegador (web:NOMBRE) tiene esa prueba escri | procesos | vigila | orquestacion | 🟢 cumple |
 | P17 | Cada fuente activa tiene sus términos de uso revisados con fecha (data/terminos.yaml) y lo | fuentes | vigila | recoger | 🟢 cumple |
+| X280 | D1: el primer elemento enfocable es «Saltar al contenido», solo se ve al enfocarlo y lleva | web | vigila | web | 🟢 cumple |
+| X281 | D4: cada pantalla tiene su título de pestaña (también con la ficha abierta) y al cambiar d | web | vigila | web | 🟢 cumple |
+| X282 | D5: al escribir en el buscador se anuncia «N sugerencias» en la zona de avisos #vivo (un s | web | vigila | web | 🟢 cumple |
+| X283 | D7 y D11: títulos, artistas y citas llevan lang=en en la web en español; el medio de una r | web | vigila | web | 🟢 cumple |
+| X284 | D13: el pie dice que no hay cookies ni seguimiento y que los datos se guardan solo en este | web | vigila | web | 🟢 cumple |
+| X285 | D15: los estados vacíos explican qué pasa y ofrecen una acción concreta | web | vigila | web | 🟢 cumple |
+| X286 | Bajar por la lista no descarga el año entero (722 KB) por detrás: no compite con las porta | web | vigila | web | 🟢 cumple |
+| X287 | «Lo mejor» de un año se abre con su fichero de 100 discos, sin el año entero, y el orden e | web | vigila | web | 🟢 cumple |
+| X288 | Buscar encuentra los discos de todos los años, también los de hace más de cinco meses; un  | web | vigila | web | 🟢 cumple |
+| X289 | Buscar pide solo el trozo del índice que hace falta, no los años enteros, y encuentra lo m | web | vigila | web | 🟢 cumple |
+| X290 | Cambiar de pantalla o buscar no arrastra filtros de la anterior ni deja texto en el buscad | web | vigila | web | 🟢 cumple |
+| X291 | Mi música enseña todo lo guardado, también lo que ya no está en el catálogo | web | vigila | web | 🟢 cumple |
+| X292 | Los fallos de red y los discos que no existen se dicen, con «Reintentar» | web | vigila | web | 🟢 cumple |
+| X293 | «Mejor valorados» pondera por número de reseñas; los meses se restan bien a fin de mes; no | web | vigila | web | 🟢 cumple |
