@@ -256,7 +256,8 @@ consolidacion:
 criticas_wikipedia:
   activo: true
   listas: ["List_of_{anio}_albums", "List_of_{anio}_albums_(January–June)", "List_of_{anio}_albums_(July–December)"]   # una o dos páginas por año; la que no existe da 404 y se salta
-  plantillas: ["Album ratings", "Music ratings"]
+  por_identificador: true             # N9.106-A4: además de las listas, el artículo que Wikidata une a cada disco (una consulta por carga)
+  plantillas: ["Album ratings", "Music ratings", "Album reviews"]
   refrescar_dias: 14
   dispersion_dias: 7                  # C1: cada artículo se refresca a los 14 + (0..7) días según su título (no todos el mismo día)
   refrescar_si_menos_de_dias: 240

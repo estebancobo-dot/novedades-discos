@@ -514,6 +514,7 @@ class Navegador:
                 else:
                     r = self.sesion.get(url, headers=cab, timeout=self.timeout)
             except requests.RequestException as e:
+                self._contar(host, "intentos_sin_respuesta")
                 if intento < self.reintentos_red:
                     intento += 1
                     if dormir(self._retroceso(self.espera_red, intento)):
@@ -521,6 +522,11 @@ class Navegador:
                 self._contar(host, "errores")
                 self._fallo(host)
                 raise ConnectionError(f"{host}: {type(e).__name__}") from e
+            if r.status_code == 429 or r.status_code >= 500:
+                # N9.316: qué contestó cada intento, también los que luego salen bien. MusicBrainz dice en X-RateLimit-Zone quién se pasó: «global» = está
+                # saturado él (22-dic: 29 de 64 intentos a 1,1 s, todos «global»); otro valor = nosotros
+                zona = r.headers.get("X-RateLimit-Zone")
+                self._contar(host, f"intentos_{r.status_code}" + (f"_{zona}" if zona else ""))
             # 5xx: MusicBrainz (saturado) aguanta más reintentos; el resto, `reintentos_5xx`. Siempre con retroceso aleatorio.
             maximo_5xx = self.reintentos_503 if "musicbrainz.org" in host else self.reintentos_5xx
             if r.status_code in (500, 502, 503, 504):
