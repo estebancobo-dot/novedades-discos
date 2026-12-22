@@ -71,6 +71,11 @@
    "segundos": 4908,
    "desviacion_pct": 5234.8,
    "cache_nuevos": 0
+  },
+  "web": {
+   "estado": "en_curso",
+   "inicio": "2026-12-22T01:39:57+00:00",
+   "estimado_seg": 27
   }
  },
  "ejecucion": {
