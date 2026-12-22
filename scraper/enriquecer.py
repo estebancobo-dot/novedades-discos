@@ -559,6 +559,10 @@ def main():
                 if usar_canciones and (not d.get("canciones") or not all("i" in c and "r" in c for c in d["canciones"])):   # W6/J3 (+ enlace)
                     d["canciones"] = ex.canciones_deezer(dz.get("id"))
                 completar_con_deezer(d, ex, cfg.get("deezer", {}))
+        if not d.get("portada") and not (d.get("deezer") or {}).get("portada") and cfg.get("portada_de_resena", True):
+            pr = portada_de_resena(d, nav, roles, ex.cache, int(cfg.get("portada_resena_dias", 180)))  # J1: la carátula de la página de su reseña; a todos, también a los que ya tienen género (N9.576)
+            if pr:
+                d["portada"], d["portada_origen"] = pr, "resena"
         r = clasificar_disco(d, tax, mapeo, Counter(), {})
         utiles = [s for s in r["subgeneros"] if not tax.sub[s]["frontera"]]
         if utiles and not cfg.get("todos"):
@@ -573,10 +577,6 @@ def main():
         if cfg.get("discogs", {}).get("activo"):
             extra += [{"etiqueta": e, "origen": "discogs"}
                       for e in ex.discogs(d.get("enlaces", {}).get("discogs"), enl_art.get("discogs"), d["titulo"])]
-        if not d.get("portada") and not (d.get("deezer") or {}).get("portada") and cfg.get("portada_de_resena", True):
-            pr = portada_de_resena(d, nav, roles, ex.cache, int(cfg.get("portada_resena_dias", 180)))  # J1: la carátula de la página de su reseña
-            if pr:
-                d["portada"], d["portada_origen"] = pr, "resena"
         u_tidal = (d.get("enlaces") or {}).get("tidal")
         if u_tidal and cfg.get("tidal", {}).get("comprobar", True) and not ex.tidal_vivo(u_tidal):
             d["enlaces"].pop("tidal", None)         # disco que Tidal ya no tiene: la web ofrece la búsqueda

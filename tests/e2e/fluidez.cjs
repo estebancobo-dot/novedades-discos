@@ -269,7 +269,6 @@ function analizar(frames) {
     ['fluidez_loaf_ms_max', Math.max(E.navegacion.cerrar_loaf_ms, E.navegacion.volver_loaf_ms, E.navegacion.artista_loaf_ms), 'max', 'LoAF máximo por acción (ms)'],
     ['fluidez_ficha_portada_ms_max', E.navegacion.ficha_portada_pintada_ms, 'max', 'ficha: portada pintada tras el toque (ms)'],
     ['fluidez_evento_ms_max', E.navegacion.evento_max_ms, 'max', 'clic más lento (Event Timing, ms)'],
-    // N9.102-4.1 (W1): objetivo de docs/web.md «N9.102-4»; mientras W4/W7 no estén, se exige `_hoy` (no empeorar) y el objetivo se avisa
     ['fluidez_primera_pantalla_kb_max', E.primera_pantalla.kb, 'max', 'KB hasta la primera pantalla (red + portadas)'],
     ['fluidez_nodos_3_scrolls_max', E.dom.nodos_documento_tras_3_scrolls, 'max', 'elementos del documento tras 3 desplazamientos'],
     ['fluidez_imagen_kb_max', E.imagenes.mayor_kb, 'max', 'la imagen más pesada del recorrido (KB)'],
@@ -277,12 +276,11 @@ function analizar(frames) {
     ['fluidez_buscador_ms_max', Math.max(E.buscador.sugerencias_caliente_ms, E.buscador.resultado_caliente_ms), 'max', 'buscador con resultados: de escribir a ver sugerencias y de Intro a ver el resultado (índice ya cargado, ms)'],
     ['fluidez_buscador_resultados_min', E.buscador.tarjetas, 'min', 'tarjetas que devuelve la búsqueda de un artista que existe'],
   ];
-  R.presupuesto = T.map(([k, v, tipo, txt]) => { const objetivo = pres[k] ?? null, tope = pres[k.replace(/_max$/, '_hoy')] ?? objetivo;
-    return { clave: k, medido: v, tope, objetivo, tipo, texto: txt, ok: tope == null ? null : tipo === 'max' ? v <= tope : v >= tope, objetivo_cumplido: objetivo == null ? null : tipo === 'max' ? v <= objetivo : v >= objetivo }; });
+  R.presupuesto = T.map(([k, v, tipo, txt]) => { const tope = pres[k] ?? null;
+    return { clave: k, medido: v, tope, tipo, texto: txt, ok: tope == null ? null : tipo === 'max' ? v <= tope : v >= tope }; });
   if (!CDP) console.log('AVISO motor ' + MOTOR + ': sin CPU ×4 ni red 4G emulada (solo Chromium las tiene); los presupuestos se aplican a esta medida más suave.');
   const txt = JSON.stringify({ ...R, crudo: undefined }, null, 1); if (SALIDA) fs.writeFileSync(SALIDA, JSON.stringify(R, null, 1));
   console.log(txt);
-  for (const f of R.presupuesto.filter(x => x.ok !== false && x.objetivo_cumplido === false)) console.log(`AVISO objetivo aún no cumplido ${f.clave}: ${f.texto} = ${f.medido} (objetivo ${f.tipo === 'max' ? '≤' : '≥'} ${f.objetivo}; se exige ${f.tope})`);
   const fallos = R.presupuesto.filter(x => x.ok === false);
   for (const f of fallos) console.log(`FALLA ${f.clave}: ${f.texto} = ${f.medido} (tope ${f.tipo === 'max' ? '≤' : '≥'} ${f.tope})`);
   if (!args.includes('--sin-presupuesto') && fallos.length) process.exit(1);

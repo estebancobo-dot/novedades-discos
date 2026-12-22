@@ -761,11 +761,14 @@ def _slug(texto: str) -> str:
     return re.sub(r"[^a-z0-9]", "", normalizar(texto or ""))
 
 
+_RX_ALBUM = re.compile(r"album(?:-\d+x\d+)?\.(?:jpe?g|png|webp)$", re.I)       # N9.576: imageofbluealbum.jpg
+
+
 def portada_de_rss(html_entrada: str, regla, titulo: str | None = None) -> str | None:
     """Primera imagen de la entrada del RSS como portada, solo en las fuentes donde se ha comprobado que es la
     carátula (portada_rss en data/fuentes.yaml):
       "cuadrada": solo si el archivo es cuadrado (300x300…): las fotos del grupo no suelen serlo;
-      "titulo":   solo si el nombre del archivo lleva el título del disco o "cover" (en estas webs la imagen
+      "titulo":   solo si el nombre del archivo lleva el título del disco o "cover", o acaba en "album" como en Blues Blast (en estas webs la imagen
                   destacada suele ser una foto del grupo); se usa la imagen original, no la miniatura."""
     for url in _RX_IMG.findall(html_entrada or ""):
         if regla == "cuadrada" and not _RX_CUADRADA.search(url):
@@ -773,7 +776,7 @@ def portada_de_rss(html_entrada: str, regla, titulo: str | None = None) -> str |
         if regla == "titulo":
             archivo = _slug(url.rsplit("/", 1)[-1].split("?")[0])
             t = _slug(titulo)
-            if not ((len(t) >= 4 and t in archivo) or "cover" in archivo):
+            if not ((len(t) >= 4 and t in archivo) or "cover" in archivo or _RX_ALBUM.search(url.split("?")[0])):
                 continue
             url = _RX_TAMANO_WP.sub("", url.split("?")[0])
         return re.sub(r"^http://", "https://", html.unescape(url))
