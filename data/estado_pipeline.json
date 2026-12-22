@@ -7088,6 +7088,11 @@
    },
    "peticiones": 300,
    "cache_nuevos": 1
+  },
+  "clasificar": {
+   "estado": "en_curso",
+   "inicio": "2026-12-22T01:06:08+00:00",
+   "estimado_seg": 12
   }
  },
  "ejecucion": {
