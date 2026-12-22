@@ -24,6 +24,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Quitar los bucles y ramas de caa y ext; borrar esas carpetas solo con el 98 % copiado (estimado: de 779 a unos 656 MB)
    - Dejar la decisión escrita en data/terminos.yaml
    - Guardar también a 800 px: la vista de portadas grandes (N9.555) mide 380 px y el móvil del usuario pide unos 1.000
+   - Antes de la carga: medir cuánto pesan a 800 px. GitHub Pages admite 1 GB en total; si no caben todas, solo las que más se enseñan
 4. **N9.554** · en curso — Portadas y fotos grandes en todas las pantallas, como en las otras webs de discos: Lo mejor y la discografía del artista en cuadrícula de portadas grandes (antes 64 px), y la foto del artista a todo el ancho en el móvil (antes un círculo de 144 px).
    - Se comprueba: X34 y X126 en tests/e2e/web.mjs: portadas de la discografía de 140 px o más a 360 px de ancho y foto del artista a todo el ancho; visto en la web publicada
    - Hecho el 22-dic, falta verlo publicado
