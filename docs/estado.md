@@ -1,18 +1,18 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-22 04:42 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-22T02:57:19+00:00.
+Escrito solo el 2026-12-22 04:42 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-22T04:42:49+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 312 de 349 en verde (**89 %**) · 🟡 aviso 12 · 🔴 fallo 12 · ⚫ sin comprobar 13
+- **Requisitos**: 313 de 349 en verde (**90 %**) · 🟡 aviso 13 · 🔴 fallo 10 · ⚫ sin comprobar 13
 - **Tus peticiones del chat**: 143 de 189 cumplidas (**76 %**); 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 19/20 · W3 3/3 · W4 2/2 · W5 4/5 · W6 5/5 · W7 8/9 · W8 16/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 14/14
+- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 4/5 · W6 5/5 · W7 8/9 · W8 16/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 14/14
 
 ## En marcha
 
-- Proceso de datos (completa), empezado el 2026-12-21 15:23 UTC: fase **validar** (13 de 14). Faltan: auditoria.
+- Proceso de datos (completa), empezado el 2026-12-21 15:23 UTC: fase **—** (13 de 14). Faltan: auditoria.
 
 ## Qué falta para terminar
 

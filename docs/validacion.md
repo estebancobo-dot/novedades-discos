@@ -16,17 +16,17 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | fuentes | 17 | 2 | 2 | 0 | 0 |
 | informe | 0 | 0 | 0 | 0 | 1 |
 | proceso | 0 | 0 | 0 | 0 | 3 |
-| procesos | 16 | 5 | 2 | 0 | 3 |
+| procesos | 16 | 6 | 1 | 0 | 3 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 2 | 1 | 1 | 0 | 0 |
 | validacion | 4 | 0 | 1 | 0 | 0 |
-| web | 246 | 0 | 4 | 0 | 5 |
+| web | 247 | 0 | 3 | 0 | 5 |
 
-**Total: 349 requisitos** · cumplen 312 · aviso 12 · no cumplen 12 · sin datos 0 · sin comprobación 13
+**Total: 349 requisitos** · cumplen 313 · aviso 13 · no cumplen 10 · sin datos 0 · sin comprobación 13
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 5, 🟡 0) · vigila 194 (🔴 7, 🟡 12) · info 12 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 4, 🟡 0) · vigila 194 (🔴 6, 🟡 13) · info 12 (🔴 0, 🟡 0)
 
-Requisitos que bloquean y hoy no cumplen: R39 (fallo), C1 (fallo), D4 (fallo), J6 (fallo), U10 (fallo)
+Requisitos que bloquean y hoy no cumplen: R39 (fallo), D4 (fallo), J6 (fallo), U10 (fallo)
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -49,8 +49,6 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), C1 (fallo), D4 (fallo), J
     - Tom Petty & the Heartbreakers – My Father’s Place, Roslyn, New York, November 29 1977 (Remastered, Live On Broadcasting)
     - Tom Petty & The Heartbreakers – Paradise Theater, Boston, July 16th, 1978 (Remastered, Live On Broadcasting)
     - Judas Priest – Electric Eye - Live in New Haven, August 7th, 1988 (Remastered, Live On Broadcasting)
-- 🔴 **tamano_ficheros**: el fichero más grande ocupa el 171 % de 100 MiB (aviso 85 %, fallo 95 %) — 170.8
-    - data/almacen_datos.db: 170.8 MiB (171 % del aviso de GitHub)
 - 🔴 **frescura_fuente**: fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días) — 7
     - melodicrock: último item 2026-06-23 (182 días; su cadencia es de 14 días y el umbral 42)
     - frontiers: último item 2025-01-31 (690 días; su cadencia es de 8 días y el umbral 30)
@@ -67,12 +65,6 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), C1 (fallo), D4 (fallo), J
     - lcp: 4.5 s
     - tbt: 10 ms
     - cls: 0
-- 🔴 **paginas_de_disco**: páginas de disco de 18362 (faltan 9681, sin vista previa 0, sobran 713) — 8681
-    - teph-co-heights
-    - xennon-neolopolis
-    - witches-exist-shelter-in-the-cocoon
-    - witches-exist-crashing
-    - weeknd-hurry-up-tomorrow
 - 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 67.8, '2025-02': 61.7, '2025-03': 58.3, '2025-04': 60.7, '2025-05': 50.7, '2025-06': 56.7, '2025-07': 42.6, '2025-08': 66.2, '2025-09': 54.2, '2025-10': 55.0, '2025-11': 54.2, '2025-12': 57.7, '2026-01': 69.4, '2026-02': 62.5, '2026-03': 65.2, '2026-04': 41.9, '2026-05': 58.1, '2026-06': 50.0, '2026-07': 50.9, '2026-08': 55.6, '2026-09': 62.1, '2026-10': 54.5}, country {'2025-01': 64.1, '2025-02': 71.4, '2025-03': 56.5, '2025-04': 60.9, '2025-05': 63.4, '2025-06': 65.3, '2025-07': 57.4, '2025-08': 63.1, '2025-09': 69.1, '2025-10': 65.0, '2025-11': 63.5, '2025-12': 34.2, '2026-01': 56.8, '2026-02': 48.5, '2026-03': 54.0, '2026-04': 53.4, '2026-05': 52.5, '2026-06': 49.2, '2026-07': 52.6, '2026-08': 44.5, '2026-09': 63.2, '2026-10': 59.9}, folk {'2025-01': 50.5, '2025-02': 55.8, '2025-03': 43.5, '2025-04': 53.6, '2025-05': 45.8, '2025-06': 50.0, '2025-07': 43.8, '2025-08': 56.0, '2025-09': 60.5, '2025-10': 47.1, '2025-11': 39.5, '2025-12': 36.7, '2026-01': 37.6, '2026-02': 34.9, '2026-03': 48.6, '2026-04': 35.6, '2026-05': 45.9, '2026-06': 41.3, '2026-07': 45.5, '2026-08': 46.3, '2026-09': 56.3, '2026-10': 46.7}, hardrock {'2025-01': 29.5, '2025-02': 22.2, '2025-03': 25.6, '2025-04': 19.1, '2025-05': 23.7, '2025-06': 26.5, '2025-07': 30.2, '2025-08': 25.0, '2025-09': 30.3, '2025-10': 24.1, '2025-11': 22.1, '2025-12': 10.3, '2026-01': 26.0, '2026-02': 17.9, '2026-03': 35.3, '2026-04': 20.5, '2026-05': 30.5, '2026-06': 56.1, '2026-07': 22.9, '2026-08': 26.0, '2026-09': 27.3, '2026-10': 26.0}, indiepop {'2025-01': 20.0, '2025-02': 26.3, '2025-03': 26.0, '2025-04': 35.5, '2025-05': 32.5, '2025-06': 23.1, '2025-07': 22.7, '2025-08': 27.2, '2025-09': 24.1, '2025-10': 19.9, '2025-11': 21.9, '2025-12': 11.6, '2026-01': 22.1, '2026-02': 17.8, '2026-03': 21.1, '2026-04': 20.7, '2026-05': 26.2, '2026-06': 25.2, '2026-07': 30.6, '2026-08': 27.3, '2026-09': 28.6, '2026-10': 18.8}, metal {'2025-01': 47.2, '2025-02': 39.2, '2025-03': 42.8, '2025-04': 39.4, '2025-05': 41.3, '2025-06': 43.6, '2025-07': 42.1, '2025-08': 47.0, '2025-09': 36.1, '2025-10': 38.8, '2025-11': 41.4, '2025-12': 17.6, '2026-01': 41.4, '2026-02': 40.8, '2026-03': 46.5, '2026-04': 40.1, '2026-05': 44.4, '2026-06': 43.2, '2026-07': 44.3, '2026-08': 50.0, '2026-09': 45.7, '2026-10': 41.0}, punkgarage {'2025-01': 32.4, '2025-02': 34.0, '2025-03': 27.0, '2025-04': 25.0, '2025-05': 29.0, '2025-06': 25.2, '2025-07': 18.6, '2025-08': 31.6, '2025-09': 22.6, '2025-10': 18.4, '2025-11': 26.4, '2025-12': 6.2, '2026-01': 22.1, '2026-02': 21.0, '2026-03': 26.8, '2026-04': 30.2, '2026-05': 27.7, '2026-06': 26.3, '2026-07': 40.3, '2026-08': 27.3, '2026-09': 31.0, '2026-10': 22.7}, rock {'2025-01': 14.5, '2025-02': 26.2, '2025-03': 19.2, '2025-04': 26.9, '2025-05': 19.8, '2025-06': 25.3, '2025-07': 13.7, '2025-08': 26.1, '2025-09': 23.1, '2025-10': 21.2, '2025-11': 14.7, '2025-12': 3.3, '2026-01': 17.7, '2026-02': 15.6, '2026-03': 18.2, '2026-04': 19.2, '2026-05': 18.6, '2026-06': 24.0, '2026-07': 28.3, '2026-08': 27.3, '2026-09': 26.5, '2026-10': 19.6}
     - hardrock 2025-12: 10.3 % (media de la familia 26 %)
     - metal 2025-12: 17.6 % (media de la familia 42 %)
@@ -83,11 +75,11 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), C1 (fallo), D4 (fallo), J
     - mensaje 303 sin apuntar
     - mensaje 353 sin apuntar
     - mensaje 354 sin apuntar
-- 🔴 **calidad_artistas**: calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos) — ficha {'con_fecha': 12698, 'sin_fecha': 417, 'caducados_pct': 0.0, 'max_semana_pct': 36.8}, discografia {'con_fecha': 13113, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 12.0}, biografia {'con_fecha': 1620, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 25.1}, parecidos {'con_fecha': 12103, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 74.4}, discos_sin_artista_pct 10.3
+- 🔴 **calidad_artistas**: calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos) — ficha {'con_fecha': 12744, 'sin_fecha': 417, 'caducados_pct': 0.0, 'max_semana_pct': 32.7}, discografia {'con_fecha': 13162, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 12.0}, biografia {'con_fecha': 2216, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 24.2}, parecidos {'con_fecha': 12162, 'sin_fecha': 0, 'caducados_pct': 0.0, 'max_semana_pct': 74.0}, discos_sin_artista_pct 10.3
     - 3 artistas con exactamente 100 filas de discografía sin marca truncada
-    - ficha: 36.8 % de las caducidades en una semana (máximo 15 %)
-    - biografia: 25.1 % de las caducidades en una semana (máximo 15 %)
-    - parecidos: 74.4 % de las caducidades en una semana (máximo 15 %)
+    - ficha: 32.7 % de las caducidades en una semana (máximo 15 %)
+    - biografia: 24.2 % de las caducidades en una semana (máximo 15 %)
+    - parecidos: 74.0 % de las caducidades en una semana (máximo 15 %)
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 4 ya revisados — 13
     - Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)
     - Parker Barrow – Hold The Mash: EP según MusicBrainz
@@ -108,8 +100,9 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), C1 (fallo), D4 (fallo), J
     - «experimental» → experimental-rock: 11.1 % de acierto en 9 discos revisados (mínimo 70.0 %)
     - «pop rock» → pop-rock: 60.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
     - «soft rock» → aor: 30.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
-- 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-21T15:23 sigue a medias (tiempo); la diaria la continúa — parcial
-    - artistas: parcial
+- 🟡 **tamano_sitio**: site/ ocupa 779 MB, el 73 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %) — 72.5
+- 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-21T15:23 sigue a medias (sin terminar); la diaria la continúa — a medias
+    - validar: en_curso
 - 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-23) — scm_radar [144, 61], scm_resenas [5, 1], scm_noticias [3, 1], whiskeyriff [10, 1], americanauk [114, 38], twangville [9, 0], cst [14, 5], nodepression [22, 1]
     - twangville: 9 discos, 0 únicos
     - glide: 44 discos, 0 únicos
@@ -371,7 +364,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | Fase | Cumplen | Faltan |
 |---|---|---|
 | W1 | 🟢 20 de 20 | — |
-| W2 | 19 de 20 | C1 |
+| W2 | 🟢 20 de 20 | — |
 | W3 | 🟢 3 de 3 | — |
 | W4 | 🟢 2 de 2 | — |
 | W5 | 4 de 5 | D4 |
@@ -472,7 +465,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | B5 | Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT | web | bloquea | web | 🟢 cumple |
 | B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | web | bloquea | web | 🟢 cumple |
 | B7 | Guardar con un toque | web | vigila | web | 🟢 cumple |
-| C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | bloquea | web | 🔴 no cumple |
+| C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | bloquea | web | 🟢 cumple |
 | C2 | Migas: Artista / Disco | web | bloquea | web | 🟢 cumple |
 | C3 | Cabecera: portada + título grande + "de Artista" enlazado + tipo · fecha · sello | web | bloquea | web | 🟢 cumple |
 | C4 | Nota media grande + "según N reseñas" | web | bloquea | web | 🟢 cumple |
@@ -579,8 +572,8 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | P10 | Lo largo (recogidas, reclasificación, releer fuentes) se hace en GitHub y no en la sesión: | procesos | vigila | orquestacion | 🟢 cumple |
 | P11 | Saber en todo momento, sin preguntar a la sesión, qué % está hecho, qué está en marcha, qu | procesos | info | orquestacion | ⚫ sin comprobación automática |
 | R48 | Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgéner | datos | vigila | consolidar | 🟢 cumple |
-| P12 | Los ficheros de datos no se acercan al límite de GitHub: aviso al 85 % de 100 MiB y fallo  | procesos | vigila | orquestacion | 🔴 no cumple |
-| P40 | El sitio publicado (site/) no se acerca al límite de 1 GB de GitHub Pages: aviso al 85 %,  | procesos | vigila | orquestacion | 🟢 cumple |
+| P12 | Los ficheros de datos no se acercan al límite de GitHub: aviso al 85 % de 100 MiB y fallo  | procesos | vigila | orquestacion | 🟢 cumple |
+| P40 | El sitio publicado (site/) no se acerca al límite de 1 GB de GitHub Pages: aviso al 85 %,  | procesos | vigila | orquestacion | 🟡 aviso |
 | P41 | Cada disco tiene un identificador propio: los discos y las páginas de disco coinciden (18. | datos | vigila | consolidar | 🟢 cumple |
 | P13 | Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de | procesos | vigila | orquestacion | 🟢 cumple |
 | P14 | El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, | procesos | vigila | orquestacion | 🟡 aviso |

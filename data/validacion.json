@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-22T02:57:19+00:00",
+ "fecha": "2026-12-22T04:42:49+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -35,8 +35,8 @@
   "procesos": {
    "ok": 16,
    "sin_comprobar": 3,
-   "aviso": 5,
-   "fallo": 2
+   "aviso": 6,
+   "fallo": 1
   },
   "publicacion": {
    "ok": 1
@@ -51,8 +51,8 @@
    "fallo": 1
   },
   "web": {
-   "ok": 246,
-   "fallo": 4,
+   "ok": 247,
+   "fallo": 3,
    "sin_comprobar": 5
   }
  },
@@ -767,7 +767,7 @@
    "fase_duena": "web"
   },
   "C1": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Página propia que se puede compartir (hoy es una ventana con #id)",
    "comprobaciones": [
@@ -1844,7 +1844,7 @@
    "fase_duena": "consolidar"
   },
   "P12": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Los ficheros de datos no se acercan al límite de GitHub: aviso al 85 % de 100 MiB y fallo al 95 % (candidatos.json estaba al 99,85 % de 50 MiB; el bloqueo duro es 100 MB)",
    "comprobaciones": [
@@ -1854,7 +1854,7 @@
    "fase_duena": "orquestacion"
   },
   "P40": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "procesos",
    "texto": "El sitio publicado (site/) no se acerca al límite de 1 GB de GitHub Pages: aviso al 85 %, fallo al 95 %",
    "comprobaciones": [
@@ -3834,17 +3834,15 @@
    "ejemplos": []
   },
   "tamano_ficheros": {
-   "estado": "fallo",
-   "valor": 170.8,
-   "detalle": "el fichero más grande ocupa el 171 % de 100 MiB (aviso 85 %, fallo 95 %)",
-   "ejemplos": [
-    "data/almacen_datos.db: 170.8 MiB (171 % del aviso de GitHub)"
-   ]
+   "estado": "ok",
+   "valor": 56.3,
+   "detalle": "el fichero más grande ocupa el 56 % de 100 MiB (aviso 85 %, fallo 95 %)",
+   "ejemplos": []
   },
   "tamano_sitio": {
-   "estado": "ok",
-   "valor": 62.9,
-   "detalle": "site/ ocupa 675 MB, el 63 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "estado": "aviso",
+   "valor": 72.5,
+   "detalle": "site/ ocupa 779 MB, el 73 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "ids_unicos": {
@@ -3869,9 +3867,9 @@
    "estado": "ok",
    "valor": {
     "discos_viejos": 0,
-    "cache_pct": 5.8
+    "cache_pct": 7.7
    },
-   "detalle": "reglas al día (bb602991), caché 5.8 %",
+   "detalle": "reglas al día (bb602991), caché 7.7 %",
    "ejemplos": []
   },
   "cache_fuera_de_git": {
@@ -3882,10 +3880,10 @@
   },
   "ejecucion_sin_parar": {
    "estado": "aviso",
-   "valor": "parcial",
-   "detalle": "la ejecución del 2026-12-21T15:23 sigue a medias (tiempo); la diaria la continúa",
+   "valor": "a medias",
+   "detalle": "la ejecución del 2026-12-21T15:23 sigue a medias (sin terminar); la diaria la continúa",
    "ejemplos": [
-    "artistas: parcial"
+    "validar: en_curso"
    ]
   },
   "portadas_respetan_bloqueo": {
@@ -4385,7 +4383,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0.0,
+   "valor": 0.1,
    "detalle": "días desde las capturas más antiguas (máximo 8)",
    "ejemplos": []
   },
@@ -4429,21 +4427,10 @@
    "ejemplos": []
   },
   "paginas_de_disco": {
-   "estado": "fallo",
-   "valor": 8681,
-   "detalle": "páginas de disco de 18362 (faltan 9681, sin vista previa 0, sobran 713)",
-   "ejemplos": [
-    "teph-co-heights",
-    "xennon-neolopolis",
-    "witches-exist-shelter-in-the-cocoon",
-    "witches-exist-crashing",
-    "weeknd-hurry-up-tomorrow",
-    "waeve-city-lights-sessions-live",
-    "laughing-chimes-whispers-in-the-speech-machine",
-    "laughing-chimes-behind-your-blue-fields",
-    "sound-of-the-sirens-other-me",
-    "sister-wife-sex-strike-sister-wives-under-the-covers-vol-1"
-   ]
+   "estado": "ok",
+   "valor": 18362,
+   "detalle": "páginas de disco de 18362 (faltan 0, sin vista previa 0, sobran 0)",
+   "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
@@ -4713,18 +4700,18 @@
   "descubrimiento_referencias": {
    "estado": "ok",
    "valor": null,
-   "detalle": "Metacritic – All New Music by Release Date: ok, 148 discos · en la web 99 · perdidos 2 (2.0 %) · descartados con motivo 33 · no son novedad 9 · de otros géneros 1 · sin poder saber su género 4 | ListenBrainz – fresh releases: ok, 232 discos · en la web 94 · perdidos 5 (5.1 %) · descartados con motivo 36 · no son novedad 5 · de otros géneros 53 · sin poder saber su género 39 (máximo 10.0 % perdidos)",
+   "detalle": "Metacritic – All New Music by Release Date: ok, 148 discos · en la web 98 · perdidos 2 (2.0 %) · descartados con motivo 34 · no son novedad 9 · de otros géneros 1 · sin poder saber su género 4 | ListenBrainz – fresh releases: ok, 225 discos · en la web 85 · perdidos 2 (2.3 %) · descartados con motivo 51 · no son novedad 6 · de otros géneros 38 · sin poder saber su género 43 (máximo 10.0 % perdidos)",
    "ejemplos": [
     "perdido: susanne sundfor – revelations of divine love (art pop, electropop, jazz)",
     "perdido: faust – moi (krautrock, experimental rock, progressive rock)",
     "sin género: all – all",
-    "sin género: howlin rain – watermelon",
     "sin género: anna butterss john raymond ben lumsdaine – beginningless",
+    "sin género: howlin rain – watermelon",
     "sin género:  at – autosmile",
-    "perdido: inertia. – the lighthouse II (synthwave)",
-    "perdido: Lotic – The Only Way Through Is Through (art pop, avant-garde, electronic)",
     "perdido: Aaron Kos – TAKA VEIKA ROCK (phonk, rock)",
-    "perdido: Super Piano 64 – Poké & Sleep 3 (instrumental, lo-fi)"
+    "perdido: Iggy and The Stooges – Head On: 1974 (proto-punk, punk rock, punk)",
+    "sin género: Vincenzo Malsano – Yule Die! Original Score",
+    "sin género: ANNA Z – Komiverse"
    ]
   },
   "peticiones_registradas": {
@@ -4857,51 +4844,51 @@
    "estado": "fallo",
    "valor": {
     "ficha": {
-     "con_fecha": 12698,
+     "con_fecha": 12744,
      "sin_fecha": 417,
      "caducados_pct": 0.0,
-     "max_semana_pct": 36.8
+     "max_semana_pct": 32.7
     },
     "discografia": {
-     "con_fecha": 13113,
+     "con_fecha": 13162,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
      "max_semana_pct": 12.0
     },
     "biografia": {
-     "con_fecha": 1620,
+     "con_fecha": 2216,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
-     "max_semana_pct": 25.1
+     "max_semana_pct": 24.2
     },
     "parecidos": {
-     "con_fecha": 12103,
+     "con_fecha": 12162,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
-     "max_semana_pct": 74.4
+     "max_semana_pct": 74.0
     },
     "discos_sin_artista_pct": 10.3
    },
    "detalle": "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)",
    "ejemplos": [
     "3 artistas con exactamente 100 filas de discografía sin marca truncada",
-    "ficha: 36.8 % de las caducidades en una semana (máximo 15 %)",
-    "biografia: 25.1 % de las caducidades en una semana (máximo 15 %)",
-    "parecidos: 74.4 % de las caducidades en una semana (máximo 15 %)"
+    "ficha: 32.7 % de las caducidades en una semana (máximo 15 %)",
+    "biografia: 24.2 % de las caducidades en una semana (máximo 15 %)",
+    "parecidos: 74.0 % de las caducidades en una semana (máximo 15 %)"
    ]
   },
   "aportacion_fuentes_artistas": {
    "estado": "ok",
    "valor": {
     "musicbrainz": {
-     "consultas": 13115,
-     "aciertos": 11419,
-     "tasa_pct": 87.1
+     "consultas": 13161,
+     "aciertos": 11452,
+     "tasa_pct": 87.0
     },
     "listenbrainz": {
-     "consultas": 12491,
-     "aciertos": 11556,
-     "tasa_pct": 92.5
+     "consultas": 12549,
+     "aciertos": 11598,
+     "tasa_pct": 92.4
     },
     "deezer": {
      "consultas": 14840,
@@ -4909,9 +4896,9 @@
      "tasa_pct": 80.0
     },
     "wikidata": {
-     "consultas": 1875,
-     "aciertos": 1620,
-     "tasa_pct": 86.4
+     "consultas": 2518,
+     "aciertos": 2216,
+     "tasa_pct": 88.0
     },
     "theaudiodb": {
      "consultas": 7298,
@@ -4932,11 +4919,9 @@
   },
   "W2": {
    "total": 20,
-   "ok": 19,
-   "faltan": [
-    "C1"
-   ],
-   "lista": false
+   "ok": 20,
+   "faltan": [],
+   "lista": true
   },
   "W3": {
    "total": 3,
@@ -5097,20 +5082,20 @@
   }
  },
  "totales": {
-  "ok": 312,
-  "aviso": 12,
-  "fallo": 12,
+  "ok": 313,
+  "aviso": 13,
+  "fallo": 10,
   "sin_comprobar": 13
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 138,
-   "fallo": 5
+   "ok": 139,
+   "fallo": 4
   },
   "vigila": {
    "ok": 174,
-   "aviso": 12,
-   "fallo": 7,
+   "aviso": 13,
+   "fallo": 6,
    "sin_comprobar": 1
   },
   "info": {
