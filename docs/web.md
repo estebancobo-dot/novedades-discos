@@ -48,7 +48,7 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 - **Filtros**: orden, vista, fechas, nota, con reseñas, de mis artistas, sello, país, medio, subgéneros, suscribirse, idioma. Los activos salen como chips que se quitan. Todo va en la dirección.
 
 ### Cómo se cargan las portadas
-1. `portadaHTML` (01-base.js:267) pone la dirección y los tamaños: copia propia 200/400, Deezer 250/350/500 en WebP, Cover Art Archive 250/500. Solo 4 servidores permitidos (`imagen_hosts` en
+1. `portadaHTML` (01-base.js:267) pone la dirección y los tamaños: copia de Cover Art Archive 400/800, copia de revistas 200/600, Deezer 250/350/500 en WebP. Solo 4 servidores permitidos (`imagen_hosts` en
    `data/presupuesto_rendimiento.yaml`); una portada de revista sin copia propia no se pide.
 2. Las 4 primeras se piden ya (2 con prioridad alta); el resto lleva la carga perezosa del navegador (`loading="lazy"`), adelantada a 3.000 px (`MARGEN_FOTOS`, mensaje 506: con los 1.250 px del navegador, un tercio de los huecos a la vista estaba vacío al bajar deprisa). Es lo que recomienda web.dev y lo que usan New Music Tracker y
    Apple Music; medido el 22-dic, igual que el cargador propio que había (portada 2,03 s frente a 2,04; bajar rápido 3,5 frente a 3,3). No volver a escribir uno.
