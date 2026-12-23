@@ -48,6 +48,6 @@ def test_lo_que_cambia_despues_de_leerse_se_ve():
     assert repaso.releer(lista, lambda f: b"hola\n" if f == "a" else b"otra") == (["c"], 2)
     linea = '    a.py: {leido: 2026-01-01, huella: "0000000000", veredicto: se_queda}'
     assert repaso.apuntar(linea, "a.py", h, "2026-02-02") == f'    a.py: {{leido: 2026-02-02, huella: "{h}", veredicto: se_queda}}'
-    assert "1 de los 2 ficheros" in estado.texto_estado({}, None, [], [], "hoy", repaso=(["c"], 2))
+    assert "1 de los 2 ficheros han cambiado" in estado.texto_estado({}, None, [], [], "hoy", repaso=(["c"], 2))
     datos = yaml.safe_load((RAIZ / repaso.LISTA).read_text(encoding="utf-8"))
     assert not [f for f, x in _apuntados() if x.get("leido") and not x.get("huella") and f not in datos["registros"]], "leídos sin huella: python -m scraper.repaso --leido FICHERO"

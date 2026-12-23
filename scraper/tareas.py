@@ -65,9 +65,11 @@ def mensajes():
 
 def cuentas(t):
     """N9.622 (mensaje 526): «hecha» no es «comprobada» ni «aceptada». Aceptada, solo con el número del mensaje en que el usuario lo dice (`aceptada: 530`);
-    `publicada` (fecha) en una tarea abierta: está en la web y espera su visto bueno. `sin_preguntar`: descartadas cuyo motivo no nombra al usuario."""
+    `publicada` (fecha) en una tarea abierta: está en la web y espera su visto bueno. `sin_preguntar`: descartadas cuyo motivo no nombra al usuario.
+    `revisada` (fecha) en una cerrada: vuelta a comprobar una a una en la fase siguiente (N9.627)."""
     hechas = [x for x in t if x["estado"] == "hecha"]
     return {"hechas": len(hechas), "con_prueba": sum(bool(prueba_de(x)) for x in hechas), "aceptadas": sum(bool(x.get("aceptada")) for x in t),
+            "cerradas": sum(x["estado"] in ESTADOS_CERRADOS for x in t), "por_revisar": sum(x["estado"] in ESTADOS_CERRADOS and not x.get("revisada") for x in t),
             "esperan": [x for x in t if x.get("publicada") and not x.get("aceptada")],
             "sin_preguntar": [x for x in t if x["estado"] == "descartada" and not re.search(r"usuario|mensaje \d", x["motivo"], re.I)]}
 

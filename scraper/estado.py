@@ -116,8 +116,11 @@ def texto_estado(val: dict, pipeline: dict | None, tareas: list[dict], fases_ord
         c, corto = cuentas, lambda x, n: x if len(x) <= n else x[:n].rsplit(" ", 1)[0].rstrip("…,;:") + "…"
         L[-1:] = [f"- **Tareas cerradas**: {c['hechas']} hechas · {c['con_prueba']} citan una prueba (que esa prueba sea buena está por medir) · **{c['aceptadas']} aceptadas por ti**", "",
                   "## Publicado, a la espera de que digas si vale", "", *([f"- {x['id']} (en la web desde el {x['publicada']}): {corto(x['que'], 160)}" for x in c["esperan"]] or ["- Nada."]), ""]
-    if repaso:
-        L += ["## Ficheros por volver a leer", "", f"{len(repaso[0])} de los {repaso[1]} ficheros del proyecto han cambiado desde que se leyeron enteros. La lista: `python -m scraper.repaso`.", ""]
+    if repaso or cuentas:
+        L += ["## Fase siguiente: revisarlo todo, uno a uno", ""]
+        L += [f"- {cuentas['por_revisar']} de las {cuentas['cerradas']} tareas cerradas, por volver a comprobar (`data/tareas_cerradas.yaml`)."] if cuentas else []
+        L += [f"- {len(repaso[0])} de los {repaso[1]} ficheros han cambiado desde que se leyeron enteros (la lista: `python -m scraper.repaso`)."] if repaso else []
+        L.append("")
     L += ["## En marcha", ""]
     if en_marcha:
         fases = pipeline.get("fases") or {}
