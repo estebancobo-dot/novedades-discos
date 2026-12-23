@@ -6,7 +6,7 @@ de 26 MB que se reescribía entero cada 2 minutos.
   `<cache_http>/almacen.db`): las páginas, aparte porque son GB y no van a git (viajan en la caché de Actions).
 - Caducidad: una sola regla por servicio en `caducidad:` del config (`almacen.regla`).
 - Migración: la primera vez que se abre, lo que haya en la caché antigua (JSON / un fichero por página) se importa y se
-  deja de leer (los ficheros no se borran). Las páginas se importan una a una, al pedirlas (lazy); `importar_http` las pasa todas.
+  deja de leer. El JSON de MusicBrainz se borra al abrir de nuevo, si todas sus entradas están en el almacén (N9.102-1h). Las páginas se importan una a una, al pedirlas (lazy); `importar_http` las pasa todas.
 """
 from __future__ import annotations
 
@@ -50,8 +50,24 @@ def abrir_mb(path: str, ruta_json: str | None):
             with open(ruta_json, encoding="utf-8") as f:
                 n = a.cache_poner_muchos(NS_MB, json.load(f), ignorar_existentes=True)
         a.meta("migrado_musicbrainz", f"{dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')} · {n} entradas")
+    elif ruta_json:
+        _quitar_json_importado(a, ruta_json)
     a.comprimir_cache()
     return a
+
+
+def _quitar_json_importado(a, ruta_json: str) -> bool:
+    """N9.102-1h: 26 MB repetidos en cada copia de la rama `datos`. Se borra solo si el almacén tiene todas sus entradas."""
+    try:
+        with open(ruta_json, encoding="utf-8") as f:
+            claves = set(json.load(f))
+    except (OSError, ValueError):
+        return False
+    if not claves or claves - set(a.cache_todo(NS_MB)):
+        return False
+    os.remove(ruta_json)
+    print(f"Caché antigua de MusicBrainz: sus {len(claves)} entradas están en el almacén; se quita {os.path.basename(ruta_json)}.")
+    return True
 
 
 def musicbrainz(config: dict) -> dict:

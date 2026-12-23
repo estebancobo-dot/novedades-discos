@@ -110,7 +110,7 @@ def test_popularidad_sin_dato_y_no_preguntado():             # 5.11
     assert P.toca_preguntar(est, "b", HOY + dt.timedelta(days=400), reparto=0)
 
 
-def test_calidad_validar(tmp_path, monkeypatch):             # 5.14 / 5.2 / N9.92
+def test_calidad_validar(tmp_path, en_validar):             # 5.14 / 5.2 / N9.92
     from scraper import validar as V
     hoy = dt.date.today()
     viejo = (hoy - dt.timedelta(days=400)).isoformat()
@@ -121,7 +121,7 @@ def test_calidad_validar(tmp_path, monkeypatch):             # 5.14 / 5.2 / N9.9
     ficheros["par"].write_text("{}")
     rutas = {"cache_artistas": str(ficheros["cache"]), "parecidos_artistas": str(ficheros["par"]),
              "indice_artistas": str(ficheros["idx"]), "cache_bio_artistas": str(ficheros["bio"])}
-    monkeypatch.setattr(V, "ruta", lambda r: r)
+    en_validar("ruta", lambda r: r)
     c = type("C", (), {"rutas": rutas, "config": {"artistas": {}}, "umb": {}, "hoy": hoy, "discos": [{"mbid_artistas": ["m1"]}, {}]})()
     r = V.calidad_artistas(c)
     txt = " ".join(r["ejemplos"])

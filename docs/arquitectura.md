@@ -140,40 +140,35 @@ ritmo; ajustes en `data/config.yaml` → `humo`. No guarda caché ni toca `datos
 Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o una revista). La fase `portadas` guarda copias en `site/img` y la fase
 `web` decide, disco a disco, si usa la copia o manda al navegador a buscarla fuera.
 
-### De dónde sale la foto de cada disco (contado el 22-dic en `site/data/anio/*.json`)
+### De dónde sale la foto de cada disco (contado el 23-dic en la web publicada, 18.429 discos)
 | Origen | Discos | Cómo se ve |
 |---|---:|---|
-| Copia propia `img/p` (webp de 400 y 200 px) | 9.526 | rápida (0,14 s) y nítida |
-| Copia antigua `img/caa` (jpg de 250 px) | 2.741 | rápida pero borrosa en el móvil: no tiene tamaño mayor |
-| Deezer, pedida fuera | 5.271 | lenta (0,9 s) |
-| Bandcamp, pedida fuera | 68 | lenta |
-| Sin foto en ninguna fuente | 756 | hueco |
-
-- **En la portada de inicio están todas en casa**: 1.334 de 1.334 con foto (163 discos no tienen). Por eso parece arreglado al abrir.
-- **Los 5.339 de fuera y los 2.741 borrosos son, sin excepción, discos sin reseñas**: salen en géneros, años, artista, sello y al bajar.
-- **La ficha pide fuera la foto grande casi siempre**: 13.184 a Deezer (0,4 a 1,4 s) y 4.008 a Cover Art Archive (6 a 8 s). De esas 4.008, **2.847 ya
-  tienen en casa una copia de 500 px (`<id>@2x.jpg`) que se publica y ninguna línea de la web pide**.
+| Copia de Cover Art Archive (`portadas-2025` y `portadas-2026`, 400 y 800 px) | 14.583 | rápida y nítida |
+| Deezer, enlazada (sus condiciones no dejan copiar) | 2.625 | nítida; algo más lenta |
+| Copia de revistas y Bandcamp `img/p` (600 y 200 px) | 483 | rápida; 228 siguen a 400 px (su web no dejó volver a pedirlas) |
+| Otras (copia antigua o Cover Art Archive directa) | 5 | — |
+| Sin foto en ninguna fuente | 733 | dibujo con el nombre |
 
 ### Las copias de portadas (desde el 22-dic, N9.503)
 - **Cover Art Archive** (14.800 discos): un repositorio por año, `portadas-2025` y `portadas-2026` (`scraper/portadas_anio.py`), en AVIF de 400 px (16 KB, tarjetas) y 800 (43 KB, ficha). Una petición
   cada 5 s y una tanda de 5 h al día (3.600) como mucho: el 22-dic pidió parar tras 9.322 seguidas a 3 s. La carga no le pide nada: solo baja las listas.
-- **Revistas y Bandcamp** (unos 420 discos sin foto en otro sitio): `scraper/portadas.py`, webp de 400 y 200 px en `site/img/p`, por la capa de red común.
+- **Revistas y Bandcamp** (483 discos sin foto en otro sitio): `scraper/portadas.py`, webp de 600 y 200 px en `site/img/p`, por la capa de red común.
 - **Deezer**: solo se enlaza (sus condiciones prohíben guardar copia).
 - Un 403, 429 o 503 para ese sitio y se sigue otro día; un 404, un veto de robots.txt o una foto rota se apuntan y no se repiten en 60 días; un fallo de red no se apunta.
-- Quedan de antes, hasta que estén las nuevas: `site/img/caa` (4.242 + 2.893, ≈292 MB), `site/img/ext` (343, ≈10 MB) y 10.247 en `site/img/p` (≈227 MB con miniaturas;
-  756 ya no las usa nadie). Se borran en N9.548.
+- Borradas el 23-dic, con permiso (N9.548): 15.362 fotos que la web ya no usaba. Quedan 4.562 ficheros en `site/img/p` (60 MB), 274 en `site/img/ext` y 4 en `site/img/caa`;
+  de ellos, 1.783 copias de Deezer que nadie usa y que esperan permiso para borrarse.
 - El nombre de la copia es la huella de la dirección de origen más «v2». Si un disco cambia de origen, se copia otra vez.
 - Hosts cerrados (`imagen_hosts` en `data/presupuesto_rendimiento.yaml`): la web solo pide a Deezer, Cover Art Archive, Bandcamp y Apple.
 
 ### Cuándo corre
 - En cada carga grande, tras `informe` y antes de `web`. No es crítica: si falla, la web sigue.
-- `portadas.yml`, cada noche a las 02:19 UTC: si en la portada de inicio publicada quedan 5 o más fotos de fuera, lanza `semanal.yml` con
+- `portadas.yml`, ahora solo a mano (el horario se quitó hasta que la web esté terminada, N9.562): si en la portada de inicio publicada quedan 5 o más fotos de fuera, lanza `semanal.yml` con
   `fases=portadas,web`, que tiene cola propia. No lo hace si una carga grande ya pasó de `clasificar_2` (reescribirían los mismos ficheros).
 - El 22-dic: 4.908 s en la ejecución suelta y 3.134 s dentro de la carga.
 
 ### La web en el navegador (`site/js/01-base.js`, `02-portadas.js`, `site/sw.js`)
 - Las fotos se piden cuando se acercan (30 % de pantalla al abrir; 200-300 % desde 1 s después). Una petición empezada nunca se cancela.
-- Prioridad alta solo a lo visible; 200 px o 400 px según el hueco; color medio de la foto mientras llega (solo primera pantalla).
+- Prioridad alta solo a lo visible; 200, 400 o 600 px según el hueco; color medio de la foto mientras llega (solo primera pantalla).
 - El navegador guarda hasta 1.200 fotos nuestras; las de fuera no.
 
 ### Los ficheros de la web (`scraper/web/`, unos 35 s)
@@ -223,7 +218,11 @@ Lo medido antes sigue en «Decisiones tomadas y lo que se probó» de cada parte
 | Vigilancia | `vigilante.yml` | [Healthchecks.io](https://healthchecks.io) (20 avisos gratis, pide cuenta), Uptime Kuma (pide servidor), Upptime (usa el mismo reloj de GitHub que falla) | Se queda |
 | Comprobar datos | `validar.py` | Soda Core (licencia restrictiva desde enero de 2026), Great Expectations, Pandera | Se queda; hay que partir `validar.py` (N9.599) |
 | Leer la nota de una reseña | 1 función con BeautifulSoup | [extruct](https://pypi.org/project/extruct/): última versión de noviembre de 2024 | Se queda |
-| Pruebas de imagen | capturas miradas a mano | [`toHaveScreenshot` de Playwright](https://playwright.dev/docs/test-snapshots) (gratis, ya instalado), Argos y Percy (5.000 capturas al mes, piden cuenta), Lost Pixel (cierra) | **Cambiar**: probar la de Playwright (N9.602) |
+| Recoger de revistas y tiendas | `navegador.py` y `lectores.py` | [Scrapy y Crawlee](https://dev.to/crawlee/scrapy-vs-crawlee-3omi) (gratis; su ventaja es rastrear a gran escala o con navegador). `feedparser`, medido el 23-dic con los 12 feeds activos: 251 de 251 entradas con el mismo título, enlace y fecha, y tarda más | Se queda: aquí se piden pocas páginas, despacio y con `robots.txt` |
+| Discos nuevos del mundo | MusicBrainz, ListenBrainz y Deezer | [«Fresh releases» de ListenBrainz](https://listenbrainz.readthedocs.io/en/latest/users/api/misc.html) (hasta 90 días por petición) | Ya es una de nuestras fuentes (`radar_listenbrainz`) |
+| Completar la ficha del disco | `enriquecer.py`: primero el identificador, luego el texto con rapidfuzz | [beets](https://pypi.org/p/beets) (ordena archivos de música propios: compara canción a canción, y no tenemos archivos), [MusicMetaLinker](https://awesome.ecosyste.ms/projects/github.com%2Fandreamust%2FMusicMetaLinker) (enlaza canciones, 5 estrellas) | Se queda; hay que partirlo (N9.599) |
+| Fichas de artista | volcado semanal de MusicBrainz, Wikidata y Wikipedia | [copia en directo de MusicBrainz](https://musicbrainz-docs-development.readthedocs.io/en/latest/products/live_data_feed.html) (cada hora, pide cuenta y un servidor PostgreSQL), [Last.fm](https://www.last.fm/api/tos) (pide clave, solo uso no comercial), TheAudioDB (2 de 40) | Se queda |
+| Pruebas de imagen | capturas miradas a mano | [`toHaveScreenshot` de Playwright](https://playwright.dev/docs/test-snapshots) (gratis, ya instalado), Argos y Percy (5.000 capturas al mes, piden cuenta), Lost Pixel (cierra) | **Cambiado** el 23-dic: la de Playwright (N9.602) |
 | Hacer las páginas | Python, 18.395 fichas en menos de un minuto | Hugo, Astro, Eleventy, Zola | Se queda: no ganaría tiempo que se note |
 | Aplicaciones parecidas | — | MusicHarbor, Opus, AlbumsRadar, MusicDrops (iPhone); albumz, Trackly, MusicReleaseTracker (GitHub) | Ninguna junta críticas por género. Avisan al móvil cuando sale un disco de tus artistas; nosotros solo al abrir la web |
 | Spotify como fuente | descartada | en 2026 [pide cuenta Premium y 5 usuarios como máximo](https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security) | Sigue descartada |
@@ -263,7 +262,7 @@ reseñas» se puso cuando el tope era de 500 y no se quitó al subirlo a 6.000.
 | Pieza | Qué hace | Cuándo corre |
 |---|---|---|
 | `tests/` (pytest) y `tests/e2e/web.mjs` (navegador) | que el código y la web funcionen, con datos reales guardados | cada envío con código (`pruebas.yml`) |
-| `scraper/validar.py` (97 comprobaciones) | que los **datos** y la web cumplan `data/requisitos.yaml` | al acabar una carga (`semanal.yml`) y antes de fusionar (`publicar-rama.yml`) |
+| `scraper/validar/` (97 comprobaciones) | que los **datos** y la web cumplan `data/requisitos.yaml` | al acabar una carga (`semanal.yml`) y antes de fusionar (`publicar-rama.yml`) |
 | `scraper/auditoria.py` | por cada petición del usuario, qué prueba la respalda | tras la validación de la carga |
 | `tests/e2e/vivo.mjs` y `publicada.cjs` | la web **publicada**, en móvil: saltos, peso, letra, buscar, género, artista, recarga | tras cada publicación (`publicar.yml:89-93`) |
 | `scraper/vigilante.py` | datos viejos, carga a medias, caché llena, rojos nuevos | cada día; comenta en la petición #30 |

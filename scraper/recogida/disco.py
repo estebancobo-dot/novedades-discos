@@ -1,0 +1,276 @@
+"""De las líneas que cada fuente da de un disco a una sola ficha: nombre, fecha, sello, enlaces, reseñas y descartes."""
+from __future__ import annotations
+
+import dataclasses
+import datetime as dt
+import hashlib
+import json
+import re
+
+from .. import fusion
+from ..lectores import Item, primera_frase
+from ..resenas import es_anuncio_por_url, es_resena_por_url
+from ..util import clave, limpiar, normalizar
+from .lecturas import _iso
+
+
+def _fecha_mb(s: str | None) -> tuple[dt.date | None, bool]:
+    """'2026-09-25' → (fecha, exacta). '2026-09' o '2026' → (primer día, aproximada)."""
+    if not s:
+        return None, False
+    p = s.split("-")
+    try:
+        if len(p) == 3:
+            return dt.date(int(p[0]), int(p[1]), int(p[2])), True
+        if len(p) == 2:
+            return dt.date(int(p[0]), int(p[1]), 1), False
+        return dt.date(int(p[0]), 1, 1), False
+    except ValueError:
+        return None, False
+
+
+def _fin_periodo(s: str | None) -> dt.date | None:
+    """Último día que cubre una fecha de MusicBrainz ('2026' → 31-dic-2026)."""
+    if not s:
+        return None
+    p = s.split("-")
+    try:
+        if len(p) == 3:
+            return dt.date(int(p[0]), int(p[1]), int(p[2]))
+        if len(p) == 2:
+            y, mth = int(p[0]), int(p[1])
+            return (dt.date(y + (mth == 12), mth % 12 + 1, 1) - dt.timedelta(days=1))
+        return dt.date(int(p[0]), 12, 31)
+    except ValueError:
+        return None
+
+
+def _mayusculas(s: str) -> bool:
+    letras = [c for c in s if c.isalpha()]
+    return len(letras) > 3 and sum(c.isupper() for c in letras) / len(letras) > 0.8
+
+
+def artista_desde_etiquetas(artista: str, etiquetas: list[str], rx_resto: re.Pattern) -> str:
+    """Si el titular se leyó entero como artista ("Jack Barksdale Finds His Place on"), el artista es la etiqueta
+    de la fuente que lo empieza ("Jack Barksdale"), siempre que lo que sobra encaje en `rx_resto` (regla
+    reglas.artista_resto_titular). Solo etiquetas de 2 palabras o más; si no, se deja como estaba."""
+    a = artista or ""
+    palabras = list(re.finditer(r"\S+", a))
+    cortes = {}                                     # «dylan gossett» → dónde acaba en el titular; «Muscadine Bloodline’s» también es «muscadine bloodline»
+    for m in palabras:
+        fin = m.end() - (2 if re.search(r"[’']s$", m.group()) else 0)
+        cortes[normalizar(a[:fin])] = fin
+    for e in sorted((normalizar(e) for e in etiquetas if e), key=len, reverse=True):
+        fin = cortes.get(e)
+        if fin and len(e.split()) >= 2 and fin < len(a) and rx_resto.match(a[fin:]):
+            return a[:fin]
+    return a
+
+
+def sencillo_previo(m: dict, fecha_fuente: dt.date | None, dias: int) -> bool:
+    """N9.603: MusicBrainz solo tiene el sencillo que se llama como el álbum: salió semanas antes que el disco que anuncia la fuente («Arion – Like The
+    Phoenix I Will Rise», 17-ene y 28-feb). Si las fechas casi coinciden, es de verdad un sencillo."""
+    f, exacta = _fecha_mb(m.get("primera_fecha"))
+    return (m.get("tipo") or "").lower() == "single" and bool(f and exacta and fecha_fuente) and (fecha_fuente - f).days >= dias
+
+
+def _args_bandcamp(d: dict, por_id: dict):
+    """(título, enlace al disco, enlace del artista) con los que `_disco` pedirá la página de Bandcamp; None si no hay enlace."""
+    grupo, m = d["items"], d.get("mb") or {}
+    cand = sorted(grupo, key=lambda i: (_mayusculas(i.artista) or _mayusculas(i.titulo), por_id[i.fuente].get("rol") != "listado"))
+    titulo = m.get("titulo") or cand[0].titulo
+    if _mayusculas(titulo) and not _mayusculas(cand[0].titulo):
+        titulo = cand[0].titulo
+    enl = (m.get("enlaces") or {}).get("bandcamp")
+    art = {}
+    for a in d.get("mb_artistas") or []:
+        for k, v in (a.get("enlaces") or {}).items():
+            art.setdefault(k, v)
+    if not (enl or art.get("bandcamp")):
+        return None
+    return titulo, enl if "/album/" in (enl or "") else None, art.get("bandcamp")
+
+
+def _bc_seguro(bc, titulo, url_disco, url_artista) -> None:
+    try:
+        bc.disco(titulo, url_disco, url_artista)
+    except Exception:            # noqa: BLE001 — la lectura adelantada nunca tumba la recogida; `_disco` lo reintentará
+        pass
+
+
+def _fusionar(nuevos: list[dict], previos: dict, limite: dt.date, hoy: dt.date, max_descripciones: int = 5) -> list[dict]:
+    """Modo incremental: conserva lo recogido antes (si sigue en la ventana) y lo suma a lo recién leído de cada disco (fusion.sumar)."""
+    por_id = {d["id"]: d for d in nuevos}
+    for pid, p in previos.items():
+        if pid in por_id:
+            fusion.sumar(por_id[pid], p, hoy, max_descripciones)
+        elif p.get("fecha", "") >= limite.isoformat():
+            por_id[pid] = p
+    return list(por_id.values())
+
+
+def fusionar_descartados(previos: list[dict], nuevos: list[dict], aceptados: list[dict], leidas: set | None,
+                         desde: str) -> list[dict]:
+    """Lecturas parciales (la semanal solo relee las últimas semanas; --solo, unas pocas fuentes): se conservan los
+    descartes anteriores para que siga apuntado por qué falta un disco. Antes se sobrescribían (4-dic). Se quita un
+    descarte anterior si el disco ya entró, si se ha vuelto a descartar ahora, si viene solo de fuentes releídas
+    con --solo o si quedó fuera de la ventana de fechas."""
+    clave_d = lambda x: clave(x.get("artista") or "", x.get("titulo") or "")
+    fuera = {clave_d(x) for x in aceptados} | {clave_d(x) for x in nuevos}
+    quedan = [x for x in previos if clave_d(x) not in fuera and (x.get("fecha") or "9999") >= desde
+              and not (leidas and set(x.get("fuentes") or []) <= leidas)]
+    return quedan + nuevos
+
+
+def _descartado(grupo, motivo, por_id):
+    i = grupo[0]
+    return {"artista": i.artista, "titulo": i.titulo, "motivo": motivo,
+            "fuentes": sorted({g.fuente for g in grupo}),
+            "fecha": _iso(i.fecha), "familia": sorted({str(por_id[g.fuente].get("familia")) for g in grupo})}
+
+
+def _mixta(f: dict) -> bool:
+    """Fuente que mezcla géneros: las marcadas como mixtas y las listas de fin de año generales (cuando
+    aportan discos, solo entran los de nuestros géneros)."""
+    return bool(f.get("mixta")) or (f.get("rol") == "lista_anual" and f.get("familia") in (None, "todas"))
+
+
+def _slug(s):
+    r = re.sub(r"[^a-z0-9]+", "-", normalizar(s.replace("|", " – "))).strip("-")[:90]
+    if len(r) < 3:     # 14-dic (N9.107): un título sin letras latinas dejaba ids como «7» o vacíos, y discos distintos se fundían; se añade una huella
+        r = (r + "-" if r else "") + hashlib.sha1(s.encode("utf-8")).hexdigest()[:8]
+    return r
+
+
+def _anadir_fuente(disco, it: Item, por_id):
+    f = por_id[it.fuente]
+    if not any(x["id"] == f["id"] for x in disco["fuentes"]):
+        disco["fuentes"].append({"id": f["id"], "nombre": f["nombre"], "rol": f.get("rol"), "url": it.url or f.get("web"),
+                                 "fecha": _iso(it.fecha_publicacion or (it.fecha if it.fecha_tipo != "lanzamiento" else None))})
+    if ((f.get("rol") == "resena" and not es_anuncio_por_url(f, it.url)) or es_resena_por_url(f, it.url)) and not it.resenas_extra:
+        if not it.frase and it.extra:       # lectores de páginas: la descripción de la entrada
+            it.frase = primera_frase(it.extra, quitar=f.get("frase_quitar"), artista=it.artista, titulo=it.titulo)
+        previa = next((r for r in disco["resenas"] if r["fuente"] == f["id"]), None)
+        if not previa:
+            disco["resenas"].append({"fuente": f["id"], "nombre": f["nombre"], "url": it.url, "nota": it.nota,
+                                     "fecha": _iso(it.fecha_publicacion or it.fecha),
+                                     **({"frase": it.frase} if it.frase else {})})
+        else:                                   # una lectura nueva completa la reseña guardada antes
+            for campo in ("frase", "nota"):
+                if getattr(it, campo) and not previa.get(campo):
+                    previa[campo] = getattr(it, campo)
+    for rx in it.resenas_extra:      # reseñas de otros medios citadas por un agregador
+        clave_r = f"{f['id']}:{normalizar(rx['medio'])}"
+        if not any(r["fuente"] == clave_r for r in disco["resenas"]):
+            disco["resenas"].append({"fuente": clave_r, "nombre": f"{rx['medio']} (vía {f['nombre'].split(' –')[0]})",
+                                     "url": it.url, "nota": rx.get("nota"), "fecha": _iso(it.fecha_publicacion)})
+    for e in it.etiquetas + ([it.genero] if it.genero else []):
+        if e and e not in disco["etiquetas_originales"]:
+            disco["etiquetas_originales"].append(e)
+    fp = it.fecha_publicacion or (it.fecha if it.fecha_tipo == "publicacion" else None)
+    if fp and (not disco.get("primera_mencion") or _iso(fp) < disco["primera_mencion"]):
+        disco["primera_mencion"] = _iso(fp)
+
+
+def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_descripciones: int = 5):
+    grupo, m = d["items"], d.get("mb") or {}
+    # nombre a mostrar: MusicBrainz, o la versión de la fuente que no esté en mayúsculas
+    cand = sorted(grupo, key=lambda i: (_mayusculas(i.artista) or _mayusculas(i.titulo), por_id[i.fuente].get("rol") != "listado"))
+    artista = m.get("artista") or cand[0].artista
+    titulo = m.get("titulo") or cand[0].titulo
+    if _mayusculas(artista) and not _mayusculas(cand[0].artista):
+        artista = cand[0].artista
+    if _mayusculas(titulo) and not _mayusculas(cand[0].titulo):
+        titulo = cand[0].titulo
+    sello = (m.get("sellos") or [None])[0] or next((i.sello for i in cand if i.sello), None) \
+        or next((por_id[i.fuente].get("sello") for i in grupo if por_id[i.fuente].get("sello")), None)
+    enlaces = dict(m.get("enlaces") or {})
+    art_enl = {}
+    etiquetas = []
+    for a in d.get("mb_artistas") or []:
+        for k, v in (a.get("enlaces") or {}).items():
+            art_enl.setdefault(k, v)
+        for e in (a.get("generos") or []) + (a.get("etiquetas") or []):
+            if e not in etiquetas:
+                etiquetas.append(e)
+    if m.get("rg"):
+        enlaces["musicbrainz"] = f"https://musicbrainz.org/release-group/{m['rg']}"
+    portada = m.get("portada")
+    # Bandcamp
+    bcd = None
+    if bc and (enlaces.get("bandcamp") or art_enl.get("bandcamp")):
+        bcd = bc.disco(titulo, enlaces.get("bandcamp") if "/album/" in (enlaces.get("bandcamp") or "") else None,
+                       art_enl.get("bandcamp"))
+    if bcd:
+        enlaces["bandcamp"] = bcd["url"]
+        portada = portada or bcd.get("portada")
+        pistas = pistas or bcd.get("pistas")
+        for e in bcd.get("etiquetas") or []:
+            if e not in etiquetas:
+                etiquetas.append(e)
+    portada = portada or next((i.portada for i in grupo if i.portada), None)
+    ident = _slug(d["clave"])
+    previo = previos.get(ident, {})
+    de_listas = {i.extra for i in grupo if por_id[i.fuente].get("rol") == "lista_anual"}
+    disco = {
+        "id": ident,
+        "artista": limpiar(artista), "titulo": limpiar(titulo),
+        "fecha": fecha.isoformat(), "fecha_exacta": exacta, "fecha_origen": origen,
+        "estado": "proximamente" if fecha > hoy else "publicado",
+        "sello": sello,
+        "familias": sorted({por_id[i.fuente].get("familia") for i in grupo
+                            if por_id[i.fuente].get("familia") not in (None, "todas", "ninguna")}),
+        "subgeneros": previo.get("subgeneros", []),
+        "etiquetas_originales": [],
+        # N9.569: los nombres de las listas de fin de año, al final: empiezan por mayúscula y ocupaban las 5 plazas (247 discos perdían su descripción)
+        "descripciones": sorted({i.extra for i in grupo if i.extra and len(i.extra) > 3},
+                                key=lambda x: (x in de_listas, x))[:max_descripciones],
+        "etiquetas_musicbrainz_bandcamp": etiquetas,
+        "portada": portada,
+        "pistas": pistas,
+        "tipo": "álbum (directo)" if "Live" in sec else "álbum",
+        "tipo_verificado": bool(m.get("tipo")),
+        "idioma": m.get("idioma"),
+        "creditos": m.get("creditos") or [],        # N9.100: productor y músicos (relaciones de MusicBrainz)
+        "fuentes": [], "resenas": [],
+        "enlaces": enlaces,
+        "enlace_artista_bandcamp": art_enl.get("bandcamp"),
+        "en_bandcamp": bool(enlaces.get("bandcamp") or art_enl.get("bandcamp")),
+        "mbid": m.get("rg"),
+        "mbid_artistas": m.get("artistas_id", []),
+        "requiere_subgenero": all(_mixta(por_id[i.fuente]) for i in grupo),
+        "primera_mencion": None,
+        "detectado": previo.get("detectado") or hoy.isoformat(),
+    }
+    for it in grupo:
+        _anadir_fuente(disco, it, por_id)
+    return disco
+
+
+def orden_emparejado(discos: list[dict]) -> list[dict]:
+    """Primero los que más valen si la carga se corta (N9.403): los que ya traen su identificador de MusicBrainz y, dentro de cada grupo, los más recientes."""
+    fecha = lambda d: max((i.fecha for i in d["items"] if i.fecha), default=dt.date.min)
+    return sorted(discos, key=lambda d: (mbid_rg_de(d) is None, -fecha(d).toordinal()))
+
+
+def mbid_rg_de(d: dict) -> str | None:
+    """N9.311: el mbid del release-group que traen los items del grupo (los radares de MusicBrainz y ListenBrainz), o None."""
+    return next((i.mbid for i in d["items"] if getattr(i, "mbid", None)), None)
+
+
+def claves_item() -> list[str]:
+    """N9.103-1.9: las claves de un Item (lo que leen los lectores), en orden de declaración."""
+    return [f.name for f in dataclasses.fields(Item)]
+
+
+def claves_candidato() -> list[str]:
+    """N9.103-1.9: las claves con las que `_disco` crea un candidato (sin las opcionales que se añaden después, como `listas_anuales`)."""
+    it = Item("x", "A", "T", dt.date(2000, 1, 1))
+    d = _disco({"clave": "a|t", "items": [it]}, dt.date(2000, 1, 1), True, "fuente", None, set(),
+               {"x": {"id": "x", "nombre": "X", "familia": "f"}}, dt.date(2000, 1, 2), {}, None)
+    return list(d)
+
+
+def huella_contrato(item: list[str], candidato: list[str]) -> str:
+    """N9.103-1.9: huella corta de las claves de Item y candidato (la versión del contrato se fija a esta huella en data/contratos.yaml)."""
+    return hashlib.sha256(json.dumps([list(item), list(candidato)]).encode()).hexdigest()[:16]

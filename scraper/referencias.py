@@ -3,7 +3,7 @@
 Lee las listas de novedades de referencias independientes (config → validacion.referencias; hoy
 Metacritic), y para cada disco mira si está en la web, si lo vimos y lo descartamos (y por qué) o si no
 lo vimos nunca. De los no vistos pregunta a MusicBrainz su género: si es de nuestras familias, es un disco
-**perdido**; si no, está bien fuera. Escribe data/referencias.json, que lee scraper/validar.py."""
+**perdido**; si no, está bien fuera. Escribe data/referencias.json, que lee scraper/validar/."""
 from __future__ import annotations
 
 import datetime as dt

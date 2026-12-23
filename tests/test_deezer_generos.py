@@ -36,7 +36,7 @@ def test_theaudiodb_estilo_da_subgenero():
 
 
 def test_artista_principal_y_titulo_base():
-    from scraper.enriquecer import artista_principal, titulo_base
+    from scraper.servicios import artista_principal, titulo_base
     assert artista_principal("Julien Baker & TORRES") == "Julien Baker"
     assert artista_principal("Ike Reilly feat. Shane Reilly") == "Ike Reilly"
     assert artista_principal("Simon & Garfunkel") == "Simon"      # límite conocido: solo se usa como segundo intento
@@ -46,7 +46,7 @@ def test_artista_principal_y_titulo_base():
 
 def test_tidal_vivo_quita_404_y_cachea():
     from collections import Counter
-    from scraper.enriquecer import Extras
+    from scraper.servicios import Extras
 
     class R:
         def __init__(s, e): s.estado = e

@@ -23,7 +23,10 @@ const test = base.test.extend({
     const inicio = await leer('inicio.json'); await usar({ inicio, base: await leer('base.json'), top: await leer('top/2025-todas.json') }); await pide.dispose();
   }, { scope: 'worker' }],
   page: async ({ page, baseURL }, usar) => {
-    const errores = []; page.on('pageerror', e => errores.push(e.message));
+    const errores = [];
+    // iPhone (WebKit) avisa así de una descarga de la propia web cortada al cambiar de página; el código ya la recoge (cargarResto)
+    const cortada = m => m.endsWith('due to access control checks.') && m.includes(new URL(baseURL).host + '/');
+    page.on('pageerror', e => { if (!cortada(e.message)) errores.push(e.message); });
     // las fotos de fuera se cambian por un punto: aquí se mira la página, no la red
     await page.route(u => u.hostname !== new URL(baseURL).hostname, r => r.request().resourceType() === 'image' ? r.fulfill({ body: PUNTO, contentType: 'image/png' }) : r.abort());
     await page.addInitScript(css => { const poner = () => { const s = document.createElement('style'); s.textContent = css; document.head.append(s); }; document.head ? poner() : addEventListener('DOMContentLoaded', poner); }, ESTILO);

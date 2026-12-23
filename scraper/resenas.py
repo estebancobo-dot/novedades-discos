@@ -160,7 +160,8 @@ def completar_resenas(d: dict, fuentes: dict[str, dict]) -> None:
     (`resena_si_url`) y la nota que la revista pone como etiqueta de la entrada (`nota_etiqueta`: Angry Metal Guy, «3.5» sobre 5).
     Si el disco lleva dos etiquetas de nota distintas no se sabe cuál es la suya y no se pone ninguna."""
     if d.get("resenas"):
-        d["resenas"] = [r for r in d["resenas"] if r.get("url") not in no_son_resenas() and not es_anuncio_por_url(fuentes.get(r["fuente"]) or {}, r.get("url"))]
+        d["resenas"] = [r for r in d["resenas"] if (r.get("url") or r.get("nota") or r.get("frase"))          # sin nada que leer no es una reseña (9 el 23-dic)
+                        and r.get("url") not in no_son_resenas() and not es_anuncio_por_url(fuentes.get(r["fuente"]) or {}, r.get("url"))]
         quitar_fecha_imposible(d)
     for f in d.get("fuentes") or []:
         cfg = fuentes.get(f["id"]) or {}

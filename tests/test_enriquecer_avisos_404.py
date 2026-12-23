@@ -2,7 +2,7 @@
 import datetime as dt
 import json
 
-from scraper.enriquecer import Extras
+from scraper.servicios import Extras
 
 
 class Resp:

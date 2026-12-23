@@ -175,13 +175,14 @@ main { padding: 0 var(--gutter) 40px; max-width: 1280px; margin: 0 auto; }
   display: flex; flex-direction: column;
 }
 html.con-panel, html.con-panel body { overflow: hidden; }
-.panel-cuerpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.panel-cuerpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0 -5px; padding: 0 5px; }          /* el margen deja ver entero el borde del campo marcado */
 @media (min-width: 820px) {
   .panel { align-items: stretch; justify-content: flex-end; }
   .panel-caja { width: 420px; max-height: none; border-radius: 0; }
 }
 .panel-cab { flex: none; background: var(--superficie); display: flex; align-items: center; padding: 14px 0 6px; }
 .panel-cab h2 { flex: 1; margin: 0; font-size: 18px; }
+.ir-ajustes { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--acento); min-height: 44px; padding: 0 12px; cursor: pointer; }
 .cerrar { border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; width: 40px; height: 40px; }
 .panel section { border-top: 1px solid var(--linea); }
 .panel h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-suave); }

@@ -39,11 +39,11 @@ def test_lectura_llega_a_ventana():
         assert validar.COMPROBACIONES["lectura_llega_al_inicio_de_ventana"](_c(corto, una, cfg))["estado"] == "ok"
 
 
-def test_reglas_y_cache_al_dia(monkeypatch):
+def test_reglas_y_cache_al_dia(monkeypatch, en_validar):
     """N9.99: aviso con discos de versión de reglas vieja; ok con la actual."""
     from scraper import clasificar
     monkeypatch.setattr(clasificar, "version_reglas", lambda *a, **k: "actual123456")
-    monkeypatch.setattr(validar, "_leer", lambda rel, defecto=None: {"modo": "diaria", "contadores": {"x.com": {"red": 90, "cache": 10}}})
+    en_validar("_leer", lambda rel, defecto=None: {"modo": "diaria", "contadores": {"x.com": {"red": 90, "cache": 10}}})
     base = dict(tax_datos={}, mapeo={}, rutas={}, umb={})
     c = _c([{"artista": "A", "titulo": "T", "version_reglas": "vieja0000000"}], {})
     c.__dict__.update(base)
@@ -89,6 +89,11 @@ def test_frescura_holler_falla_y_melodicrock_avisa():
     avisos, fallos = validar.fuentes_sin_frescura(discos, f, hoy)
     assert any(x.startswith("holler") for x in fallos) and any(x.startswith("melodicrock") for x in avisos)
     assert not any("viva" in x for x in avisos + fallos)
+    f["holler"]["frescura_revisada"] = {"fecha": "2026-12-01", "dice": "sigue viva"}      # N9.572: mirada a mano hace poco: avisa y dice por qué
+    avisos, fallos = validar.fuentes_sin_frescura(discos, f, hoy)
+    assert not fallos and any("sigue viva" in x for x in avisos)
+    f["holler"]["frescura_revisada"]["fecha"] = "2026-05-01"        # y caduca: hay que volver a mirarla
+    assert validar.fuentes_sin_frescura(discos, f, hoy)[1]
     f["holler"]["activa"] = False                                   # apagada: ya no se vigila
     assert not validar.fuentes_sin_frescura(discos, f, hoy)[1]
     r = validar.COMPROBACIONES["frescura_fuente"](_c(discos, {i: {**v, "activa": True} for i, v in f.items()}))
