@@ -1942,6 +1942,12 @@
    },
    "peticiones": 106,
    "cache_nuevos": 0
+  },
+  "web": {
+   "estado": "en_curso",
+   "inicio": "2026-12-23T16:53:14+00:00",
+   "segundos": 0,
+   "estimado_seg": 33
   }
  },
  "ejecucion": {
