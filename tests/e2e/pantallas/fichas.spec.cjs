@@ -63,3 +63,22 @@ test('la foto del artista se pide directa, y quien no tiene enseña su inicial',
   const [volver, nombre] = await Promise.all(['.pagina-barra .volver', '.a-nombre'].map(s => page.locator(s).first().boundingBox()));
   if (volver && nombre) expect(nombre.y >= volver.y + volver.height || nombre.x >= volver.x + volver.width, `«←» pisa el nombre: ${JSON.stringify([volver, nombre])}`).toBe(true);
 });
+
+test('nada se corta por la derecha, del móvil estrecho a la tableta y el ordenador', async ({ page, datos }, info) => {
+  test.skip(info.project.name !== 'movil-es', 'cambia el ancho ella misma: una vez basta'); test.setTimeout(120000);
+  const cortados = () => page.evaluate(() => {
+    const raiz = document.querySelector('dialog[open]') || document.body, tope = Math.min(innerWidth, raiz.getBoundingClientRect().right) + 1, mal = [];
+    for (const e of raiz.querySelectorAll('*')) {
+      const r = e.getBoundingClientRect(); if (!r.width || !r.height || r.right <= tope || getComputedStyle(e).position === 'fixed' || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      // lo que se desliza con el dedo (géneros, botones de la ficha) no está cortado; lo que solo se esconde (overflow: hidden), sí
+      let desliza = false; for (let q = e.parentElement; q && q !== raiz; q = q.parentElement) if (/auto|scroll/.test(getComputedStyle(q).overflowX) && q.getBoundingClientRect().right <= tope) desliza = true;
+      if (!desliza) mal.push(`${e.tagName}.${String(e.className).slice(0, 30)}`);
+    }
+    return [...new Set(mal)].slice(0, 6);
+  });
+  const d = datos.top[0], V = ['./', './?orden=mejor', './?orden=calendario', './?milista=1', './?artista=' + encodeURIComponent(d.artista), './#disco=' + d.id];
+  for (const [w, h] of [[320, 640], [412, 839], [600, 960], [768, 1024], [863, 360], [1280, 800]]) {
+    await page.setViewportSize({ width: w, height: h });
+    for (const u of V) { await page.goto('about:blank'); await page.goto(u); await page.locator(u.includes('#') ? '#ficha[open] .f-titulo' : '#contenido:not([aria-busy]) *').first().waitFor(); await page.waitForTimeout(300); expect.soft(await cortados(), `${u} a ${w} px`).toEqual([]); }
+  }
+});
