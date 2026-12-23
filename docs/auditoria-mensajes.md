@@ -2,16 +2,16 @@
 
 Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/peticiones.yaml` con sus requisitos y con la evidencia real de la última validación (comprobaciones de datos y prueba en navegador). **Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); naranja = falta la prueba; rojo = falla.**
 
-**157 de 230 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
+**158 de 230 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
 
 | Evidencia | Peticiones |
 |---|---:|
 | 🟢 navegador | 28 |
-| 🟡 solo datos | 129 |
+| 🟡 solo datos | 130 |
 | ⚪ sin comprobar: solo cita un requisito general | 25 |
 | 🟠 sin prueba | 6 |
 | ⏳ pendiente de una tarea | 30 |
-| 🔴 falla | 11 |
+| 🔴 falla | 10 |
 | ⛔ rechazada por una regla tuya | 1 |
 
 ## Peticiones por revisar (naranja y rojo)
@@ -23,8 +23,6 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
   - M1 · sin ninguna comprobación
 - **Q016** (mensaje 1): Plan corto antes de programar y un commit por fase
   - R34 · sin ninguna comprobación
-- **Q018** (mensaje 2): Preguntas y explicaciones sin tecnicismos
-  - M5 · sin_jerga: fallo
 - **Q027** (mensaje 13): Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14)
   - R46 · sin ninguna comprobación
 - **Q038** (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33)
@@ -75,7 +73,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q015 | 1 | Informe: discos por familia y subgénero, % con subgénero, % en Bandcamp, solo en una fuente, comparación con A | 🟠 sin prueba | M1 |
 | Q016 | 1 | Plan corto antes de programar y un commit por fase | 🟠 sin prueba | R34 |
 | Q017 | 1 | No inventar datos ni fuentes; si algo no funciona, decirlo y seguir | 🟡 solo datos | R20 |
-| Q018 | 2 | Preguntas y explicaciones sin tecnicismos | 🔴 falla | M5 |
+| Q018 | 2 | Preguntas y explicaciones sin tecnicismos | 🟡 solo datos | M5 |
 | Q019 | 3 (+44,45,46,51) | LLM solo con el plan Pro, sin clave ni gasto (repetido en los mensajes 44, 45, 46 y 51) | 🟡 solo datos | R12 |
 | Q020 | 4 | Extensible sin código escrito a mano: todo configurable | 🟡 solo datos | R21 |
 | Q021 | 4 (+6) | Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMusic, AOTY (también e | 🟡 solo datos | M6 |
