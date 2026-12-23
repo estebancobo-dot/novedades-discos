@@ -67,11 +67,15 @@ ABREVIATURAS = {"pt": "part", "pts": "parts", "vol": "volume", "vols": "volumes"
 
 def canon(t: str | None, equivalentes: dict | None = None) -> str:
     """Título normalizado y sin abreviaturas ("Pt. III" = "Part III", "Vol. 2" = "Volume 2").
-    'equivalentes' (config) iguala grafías especiales: "ei8ht" = "eight"."""
-    n = " ".join(ABREVIATURAS.get(x, x) for x in normalizar(t).split())
+    'equivalentes' (config) iguala grafías especiales: "ei8ht" = "eight". El número de una parte, volumen o acto, o el del final, en cifras:
+    "Part I" = "Part 1", "Volume Two" = "Volume 2", "Month of May I" = "Month of May 1"."""
+    p = [ABREVIATURAS.get(x, x) for x in normalizar(t).split()]
+    p = [CIFRAS[x] if x in CIFRAS and i and (p[i - 1] in ("volume", "part", "chapter", "act", "book") or i == len(p) - 1) else x for i, x in enumerate(p)]
+    n = " ".join(p)
     return (equivalentes or {}).get(n, n)
 
 
+CIFRAS = {x: str(n) for v in ("i ii iii iv v vi vii viii ix x", "one two three four five six seven eight nine ten") for n, x in enumerate(v.split(), 1)}
 NUMERALES = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "vol", "volume", "part", "pt", "chapter"}
 
 
@@ -88,6 +92,22 @@ def _solo_cambia_el_numero(t1: str, t2: str) -> bool:
     return any(x.isdigit() or x in NUMERALES or x in DISTINTIVAS for x in dif)
 
 
+def _misma_salida(d: dict, breve: str, largo: str, dias: int, equivalentes: dict | None) -> bool:
+    """El disco de MusicBrainz y el mismo leído en otra fuente, que lo escribe distinto (23-dic: unos 40 salían dos veces):
+    con el nombre del grupo delante («Hollywood Vampires at Montreux…»), solo uno dice que es en directo («Stage (Live)»), o solo uno
+    lleva el nombre de la serie («Vaxis – Act III: The Father of Make Believe»)."""
+    a = canon(d.get("artista"), equivalentes)
+    sin = [t[len(a) + 1:] if t.startswith(a + " ") and " " in t[len(a) + 1:] else t for t in (breve, largo)]
+    if sin[0] == sin[1]:
+        return True
+    if dias > 3 or not f" {largo} ".startswith(f" {breve} ") and not f" {largo} ".endswith(f" {breve} "):
+        return False
+    sobra = set(largo.replace(breve, " ", 1).split())
+    if "live" in sobra:
+        return not sobra & (DISTINTIVAS - {"live"})
+    return largo.endswith(breve) and len(breve.split()) >= 3 and not sobra & DISTINTIVAS
+
+
 def _mismo_titulo(d: dict, q: dict, umbral: float, dias_entre: int | None, equivalentes: dict | None = None) -> bool:
     t1, t2 = canon(d.get("titulo"), equivalentes), canon(q.get("titulo"), equivalentes)
     if t1 and t1.replace(" ", "") == t2.replace(" ", ""):      # «Hayward x Dälek» = «HAYWARDxDÄLEK» (la «x» no es un número)
@@ -95,6 +115,8 @@ def _mismo_titulo(d: dict, q: dict, umbral: float, dias_entre: int | None, equiv
     breve, largo = sorted((t1, t2), key=len)                    # «Dave's Picks Volume 61» = «Dave's Picks Vol. 61: Campus Stadium… 5/25/74» (mismo día)
     if dias_entre is not None and dias_entre <= 3 and re.search(r" volume \d+$", breve) and re.match(re.escape(breve) + r" (?!\d)", largo):
         return not DISTINTIVAS & set(largo[len(breve):].split())
+    if t1 and t2 and dias_entre is not None and dias_entre <= 7 and bool(d.get("mbid")) != bool(q.get("mbid")) and _misma_salida(d, breve, largo, dias_entre, equivalentes):
+        return True
     if not t1 or not t2 or _solo_cambia_el_numero(t1, t2):
         return False
     if similitud(t1, t2) >= umbral or t1.replace(" ", "") == t2.replace(" ", ""):
@@ -324,9 +346,11 @@ def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict
     from .clasificar import correcciones_etiquetas          # import tardío: clasificar importa este módulo
     corr, tope_titulo = correcciones_etiquetas(), float((config.get("reglas") or {}).get("max_no_latino_titulo", 1))
     rx_ep = [re.compile(p) for k in ("ep_en_descripcion", "ep_en_resena") if (p := (config.get("reglas") or {}).get(k))]
+    recop = (config.get("consolidacion") or {}).get("titulo_recopilatorio")
+    rx_recop = re.compile(recop) if recop else None
     si, no = [], []
     for d in discos:
-        malo = ep_segun_resena(d, rx_ep) or (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados \
+        malo = ep_segun_resena(d, rx_ep) or (rx_recop and not d.get("mbid") and rx_recop.search(d["titulo"] or "")) or (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados \
             or (rx_viejo and rx_viejo.search(d["titulo"] or "")) or sin_confirmar(d, esperas, hoy, fechas_mal) \
             or solo_por_etiquetas_corregidas(d, corr) \
             or fraccion_no_latina(d["titulo"] or "") > tope_titulo
