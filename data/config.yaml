@@ -34,9 +34,7 @@ recogida:
   # En la ejecución semanal (--incremental) solo se releen las páginas de los
   # últimos N días; lo recogido antes se conserva mientras siga en la ventana.
   dias_relectura_incremental: 21
-  # N9.586: copia buena de los candidatos (commit de la rama `datos`: carga completa del 22-dic) con la que se recupera, una sola vez, lo que pisó la
-  # puesta al día del 22-dic. Hecho y comprobado, se quita esta línea.
-  reparar_desde: 404421ea266ecdbe1b7eca6b38b8576555469ecd
+  # N9.586: `reparar_desde: <commit de la rama datos>` recupera una sola vez lo que una puesta al día haya pisado (python -m scraper.fusion). Usado el 23-dic; hoy, sin usar.
   incremental_exige_candidatos: true   # N9.300: --incremental sin candidatos previos falla con aviso (false = degrada a completa, como antes)
   descubrir_en_listas_anuales: true   # las listas de fin de año del año en curso también aportan discos
   # MusicBrainz: si un disco no aparece, se vuelve a buscar pasados N días.

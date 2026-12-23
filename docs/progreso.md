@@ -16,11 +16,14 @@ Publicadas y comprobadas el 22-dic: N9.473 (tema), N9.125 (notas con guion) y N9
 **Publicado el 22-dic a las 18:08 UTC y comprobado desde la sesión** (74 pruebas de pantalla en verde): el freno de discos perdidos (N9.106-B4), cargas que no se quedan a medias (N9.81-C-T-A7, N9.452), 13 grabaciones de radio (N9.540) y 127
 reediciones o titulares mal leídos fuera (N9.571), series que llenan un día (N9.498), artistas seguidos (N9.570), accesibilidad en cada subida (N9.521, N9.553, N9.545), semanas y meses sin bajar el año (N9.573) y sin `data/fichas` (N9.506).
 **En `main` desde la tarde del 22-dic, se ve tras la próxima carga**: revistas bien leídas y repetidos (N9.574), Deezer por el enlace exacto (N9.103-2.9), la API de WordPress (N9.402), una carga
-que falla no pierde lo leído (N9.403), foto de artista directa de Deezer (N9.531), y lo que se llama «metal», «blues» o «country» no acaba en otra familia (N9.422). La carga incremental (51190964212) corre desde las 22:53 UTC.
+que falla no pierde lo leído (N9.403), foto de artista directa de Deezer (N9.531), y lo que se llama «metal», «blues» o «country» no acaba en otra familia (N9.422).
 **Noche del 22-dic:** `artistas.py` partido en seis (N9.559); la web que se rehace sola ya no se guarda en `datos` (N9.81-D-D.3.2: hace falta `python -m scraper.web` tras `ramas superponer`); portadas de reseña para discos que ya
 tienen género (N9.576); fotos retiradas por Deezer (N9.577); combinaciones de filtros al azar contra los datos (N9.578). Las pruebas de pantalla aceptan `DIA=2027-01-01` (así salió N9.579); la ficha en tableta, N9.580. Discogs (descargas) y, desde las 23:03, la API de Deezer responden 403 a GitHub: no insistir ni buscar otra vía.
 **Madrugada del 23-dic:** comparar lo recogido por fuente y mes destapó fuentes a medias que ninguna alarma veía: Pause & Play sin cinco meses de cada año (N9.582), los calendarios de country de 2025 sin leer (N9.583) y
-Stereogum desde marzo de 2026. **Siguiente al acabar la carga 51190964212:** releer enteras solo las fuentes arregladas (N9.584: `semanal.yml`, `ref=main`, `modo=completa`, `motivo`, `solo=…`), porque la incremental solo mira desde el 1-dic.
+Stereogum desde marzo de 2026. La lista principal de country perdía uno de cada cuatro discos (N9.589) y 176 de sus 221 reseñas (N9.591); Wikipedia, Line of Best Fit y Loudwire, renglones (N9.592). Con alarmas.
+**Mañana del 23-dic:** la carga 51190964212 terminó y está publicada (17.820 discos). La puesta al día corta (`modo=recalcular`, 51250366509) reparó 3.077 discos (N9.586). **En marcha la relectura de 31 fuentes** (51252218187, N9.584).
+**La versión nueva no se publica todavía:** el freno de «no perder datos» ve 2027 bajar de 288 a 242 (47 rumores con fecha inventada, fuera a propósito). No saltárselo: si tras la relectura sigue por debajo, decide el usuario («Publicar la web» con `aceptar_menos`).
+Un «1 de enero» de MusicBrainz suele significar «este año» (N9.593): no fiarse de esa fecha.
 Trampa: la carga instala las librerías después de traer el código de `main`; antes usaba la lista vieja de `datos` y se caía con una librería nueva.
 Decidido y medido: los datos siguen en ficheros por pantalla (N9.507, `docs/arquitectura.md`). Las dos cuentas de peticiones cumplidas ya son una (N9.103-7.10).
 Trampa: en GitHub, `playwright install --with-deps` se cuelga si el servidor de Ubuntu va lento; por eso existe `scripts/instalar_chromium.sh`.
@@ -31,7 +34,7 @@ falta que el usuario genere otra. No reescribir el historial sin permiso.
 **Solo los años del catálogo** (22-dic, mensaje 479): no trabajar en 2019 a 2024.
 Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida principal.
 
-**Datos:** la carga completa terminó el 22-dic a las 04:49 UTC y está publicada. La incremental del 22-dic por la noche está en marcha.
+**Datos:** publicada la carga del 22 al 23-dic; en marcha la relectura de 31 fuentes.
 
 **Al acabar un paso:** actualizar este fichero (corregir, no añadir debajo), cerrar la tarea con su prueba y subir.
 

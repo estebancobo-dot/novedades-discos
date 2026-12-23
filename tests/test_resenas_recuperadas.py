@@ -93,3 +93,18 @@ def test_un_tropiezo_del_servidor_en_una_pagina_no_corta_la_lectura():
     assert len(leer({3}).items) == 8 and leer({3}).estado == "ok"
     r = leer({3, 4, 5})
     assert len(r.items) == 2 and r.estado == "aviso" and "se dejó de leer en la página 5" in r.detalle
+
+
+def test_un_anuncio_no_es_una_critica_y_una_fecha_imposible_se_quita():
+    """N9.594, visto en la web el 23-dic: 13 «announce new album» de Louder Than War contaban como críticas, y «Kevin Morby», de 2026, llevaba una de 2022."""
+    from scraper.config import cargar_yaml
+    from scraper.resenas import completar_resenas
+    fuentes = {f["id"]: f for f in cargar_yaml("data/fuentes.yaml")["fuentes"]}
+    ltw = lambda s: {"fuente": "louderthanwar", "nombre": "Louder Than War", "url": f"https://louderthanwar.com/{s}/", "fecha": "2026-10-28"}
+    d = {"fecha": "2027-03-05", "fecha_exacta": True, "fuentes": [], "resenas": [ltw("the-chats-announce-new-album-half-cut"), ltw("the-chats-half-cut-album-review")]}
+    completar_resenas(d, fuentes)
+    assert [r["url"].split("/")[-2] for r in d["resenas"]] == ["the-chats-half-cut-album-review"] and d["resenas"][0]["fecha"] == "2026-10-28"
+    wiki = lambda f: {"fuente": "wikipedia:x", "nombre": "X", "url": "https://x.test/a", "fecha": f}
+    d = {"fecha": "2026-05-15", "fecha_exacta": True, "fuentes": [], "resenas": [wiki("2022-05-14"), wiki("2026-01-01"), wiki("2026-05-13"), wiki(None)]}
+    completar_resenas(d, fuentes)
+    assert [r["fecha"] for r in d["resenas"]] == [None, None, "2026-05-13", None]

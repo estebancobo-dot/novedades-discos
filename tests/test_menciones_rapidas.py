@@ -35,6 +35,21 @@ def test_si_encajan_varios_gana_el_nombre_mas_largo():
     assert emparejar_mencion("Neon Macaw: Letters to Nora", indexar_discos(discos))["id"] == "b"
 
 
+def test_un_disco_que_se_llama_como_su_grupo_pide_mas_que_el_nombre_suelto():
+    """N9.594, visto en la web el 23-dic: «TEN», «Nite», «The Rose» o «Rún» llevaban la crítica de otro disco."""
+    d = lambda n, f: {"id": n, "artista": n, "titulo": n, "fecha": f}
+    indice = indexar_discos([d("TEN", "2026-08-26"), d("The Rose", "2026-08-30"), d("Rún", "2025-08-22"), d("Lucius", "2025-05-02"), d("Megadeth", "2026-01-23"),
+                             d("AVTT/PTTN", "2025-11-14"), d("Idlewild", "2025-10-03")])
+    halla = lambda t, f=None: (emparejar_mencion(t, indice, f) or {}).get("id")
+    assert not halla("Bright Dog Red Celebrates Ten Years With Poetic ‘Never Would We’ (ALBUM REVIEW)", "2025-10-14")
+    assert not halla("Baby Rose: YEARNALISM wears her heart on her sleeve") and not halla("Kim Gordon’s Fearless Late Career Run Continues", "2026-03-10")
+    assert not halla("Tomoko Omura – Run, Run, Run", "2025-11-01")                       # sale repetido, pero meses después
+    assert halla("Lucius Balance Indie-Pop Sing-Alongs on Self-Titled LP (ALBUM REVIEW)", "2025-05-01") == "Lucius"
+    assert halla("Megadeth Sign Off With Final Last Blast on Eponymous Album", "2026-01-21") == "Megadeth"
+    assert halla("The Avett Brothers & Mike Patton Serve Up Twists on ‘AVTT/PTTN’ (ALBUM REVIEW)", "2025-11-13") == "AVTT/PTTN"
+    assert halla("Idlewild: Idlewild – march of time can’t diminish") == "Idlewild"
+
+
 def test_rapido_con_muchos_discos():
     discos = _discos(18000)
     indice = indexar_discos(discos)

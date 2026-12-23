@@ -33,7 +33,7 @@ from .http import Navegador, guardar_json
 from .lectores import Item, ResultadoFuente, leer_fuente, primera_frase
 from .musicbrainz import MusicBrainz, alarma_repetidas
 from .pipeline import identidad_ejecucion
-from .resenas import es_resena_por_url
+from .resenas import es_anuncio_por_url, es_resena_por_url
 from .util import clave, fraccion_no_latina, limpiar, normalizar, restar_meses
 
 NUMEROS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
@@ -602,7 +602,8 @@ def fase_reglas(c):
                 and normalizar(grupo[0].titulo) == normalizar(grupo[0].artista):
             d["mb"], m, d["mb_artistas"] = None, {}, d.get("mb_artistas")
             fmb, exacta_mb, fmb_fin = None, False, None
-        if fmb and exacta_mb:
+        relleno = fmb and (fmb.month, fmb.day) == (1, 1) and d["fecha_fuente"] and d["fecha_fuente"].year == fmb.year      # N9.593: «1 de enero» es «este año»
+        if fmb and exacta_mb and not relleno:
             fecha, exacta, origen = fmb, True, "musicbrainz"
         elif d["fecha_fuente"]:
             fecha, exacta, origen = d["fecha_fuente"], True, "fuente"
@@ -652,7 +653,7 @@ def fase_menciones(c):
     sin_pareja = 0
     men_fuente: dict[str, dict[str, int]] = defaultdict(lambda: {"total": 0, "emparejadas": 0, "sin_pareja": 0})
     for it in menciones:
-        encontrado = emparejar_mencion(it.mencion, indice)
+        encontrado = emparejar_mencion(it.mencion, indice, _iso(it.fecha_publicacion))
         mf = men_fuente[it.fuente]
         mf["total"] += 1
         if encontrado:
@@ -877,7 +878,7 @@ def _anadir_fuente(disco, it: Item, por_id):
     if not any(x["id"] == f["id"] for x in disco["fuentes"]):
         disco["fuentes"].append({"id": f["id"], "nombre": f["nombre"], "rol": f.get("rol"), "url": it.url or f.get("web"),
                                  "fecha": _iso(it.fecha_publicacion or (it.fecha if it.fecha_tipo != "lanzamiento" else None))})
-    if (f.get("rol") == "resena" or es_resena_por_url(f, it.url)) and not it.resenas_extra:
+    if ((f.get("rol") == "resena" and not es_anuncio_por_url(f, it.url)) or es_resena_por_url(f, it.url)) and not it.resenas_extra:
         if not it.frase and it.extra:       # lectores de páginas: la descripción de la entrada
             it.frase = primera_frase(it.extra, quitar=f.get("frase_quitar"), artista=it.artista, titulo=it.titulo)
         previa = next((r for r in disco["resenas"] if r["fuente"] == f["id"]), None)
@@ -1017,7 +1018,17 @@ def indexar_discos(discos: list[dict]) -> dict[str, list[tuple]]:
     return indice
 
 
-def emparejar_mencion(texto: str | None, indice: dict[str, list[tuple]]) -> dict | None:
+def _nombra_al_homonimo(t: str, nombre: str, disco: dict, fecha: str | None, dias: int = 60) -> bool:
+    """N9.594: un disco que se llama como su grupo («TEN», «Nite», «The Rose») necesita más que el nombre suelto en el titular («Celebrates Ten Years»):
+    que salga dos veces, que diga «self-titled» o que acabe en «on NOMBRE (album review)»; y la reseña, cerca de la salida."""
+    if fecha and disco.get("fecha") and disco.get("fecha_exacta", True) \
+            and abs((dt.date.fromisoformat(fecha) - dt.date.fromisoformat(disco["fecha"])).days) > dias:
+        return False
+    n = re.escape(nombre)
+    return len(re.findall(rf"(?<= ){n}(?= )", t)) > 1 or re.search(rf" (self titled|eponymous) | on {n} (album review )?$", t) is not None
+
+
+def emparejar_mencion(texto: str | None, indice: dict[str, list[tuple]], fecha: str | None = None) -> dict | None:
     """Disco cuyo artista y título normalizados aparecen enteros (como palabras) en el titular. Si encajan varios,
     el de nombre más largo (el más específico) y, a igualdad, el primero de la lista. El artista también vale en posesivo («Ghost Wolf’s Iron Gold»)."""
     t = f" {normalizar(texto)} "
@@ -1025,7 +1036,7 @@ def emparejar_mencion(texto: str | None, indice: dict[str, list[tuple]]) -> dict
     mejor = None
     for palabra in set(ta.split()):
         for na, nt, d, pos in indice.get(palabra, ()):
-            if f" {na} " in ta and f" {nt} " in t:
+            if f" {na} " in ta and f" {nt} " in t and (na != nt or _nombra_al_homonimo(t, na, d, fecha)):
                 clave = (-(len(na) + len(nt)), pos)
                 if mejor is None or clave < mejor[0]:
                     mejor = (clave, d)

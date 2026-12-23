@@ -222,7 +222,7 @@ requisitos:
   - cobertura_campos
   - resenas_cobertura
   - resenas_por_mes
-  tarea: N9.321
+  tarea: N9.584
 - id: R27
   texto: Cuadrícula de portadas por semanas, lo más reciente arriba
   origen: lista de requisitos del 28-nov-2026
@@ -815,6 +815,7 @@ requisitos:
   capa: datos
   comprobaciones:
   - reseñas_con_frase
+  tarea: N9.588
 - id: J3
   texto: Lista de canciones
   origen: lista de requisitos del 28-nov-2026
