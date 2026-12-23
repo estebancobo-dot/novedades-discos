@@ -5657,10 +5657,48 @@
    "cache_nuevos": 0
   },
   "portadas": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-23T04:01:36+00:00",
-   "segundos": 0,
-   "estimado_seg": 13
+   "segundos": 17,
+   "estimado_seg": 13,
+   "fin": "2026-12-23T04:01:55+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 30.8,
+   "servicios": {
+    "estebancobo-dot.github.io": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 8084,
+     "bytes": 1164713,
+     "hallados": 4
+    },
+    "bluesblastmagazine.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "americana-uk.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "cdn.craft.cloud": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    }
+   },
+   "peticiones": 7,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
@@ -5689,7 +5727,7 @@
    "hallados": 25
   },
   "americana-uk.com": {
-   "red": 50,
+   "red": 51,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
@@ -5923,7 +5961,7 @@
    "bytes": 0
   },
   "bluesblastmagazine.com": {
-   "red": 26,
+   "red": 27,
    "cache": 0,
    "304": 3,
    "404_cache": 0,
@@ -10091,6 +10129,23 @@
    "ms": 146450,
    "bytes": 845109,
    "hallados": 139
+  },
+  "estebancobo-dot.github.io": {
+   "red": 4,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 8084,
+   "bytes": 1164713,
+   "hallados": 4
+  },
+  "cdn.craft.cloud": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
   }
  },
  "avisos": [
