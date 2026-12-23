@@ -17,5 +17,7 @@ module.exports = defineConfig({
     { name: 'movil-en', use: { ...movil, locale: 'en-GB' } },
     { name: 'movil-estrecho', use: { ...movil, viewport: { width: 360, height: 640 }, locale: 'es-ES', colorScheme: 'light' } },
     { name: 'escritorio', use: { ...devices['Desktop Chrome'], locale: 'es-ES' } },
+    // N9.605: el motor del iPhone; las capturas (aspecto) y axe ya se miran con los otros cuatro
+    { name: 'iphone', testIgnore: /aspecto|accesible/, use: { ...devices['iPhone 14'], locale: 'es-ES', launchOptions: {} } },
   ],
 });

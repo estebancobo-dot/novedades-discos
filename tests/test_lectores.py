@@ -253,7 +253,26 @@ def test_las_ultimas_semanas_mudas_avisan_y_el_registro_dice_lo_mas_nuevo():
     dice = lo_mas_nuevo(cfg, r, hoy)
     assert dice.startswith("lo más nuevo: 2026-11-06") and "¿ha cambiado?" in dice
     assert lo_mas_nuevo(cfg, r, dt.date(2026, 11, 10)) == "lo más nuevo: 2026-11-06"
-    assert muestra_de("⟦https://a.com/1⟧Uno ⟦https://a.com/1⟧Uno ⟦https://a.com/2⟧Dos") == "https://a.com/1 https://a.com/2"
+    assert muestra_de("⟦https://a.com/menu⟧Menú\n⟦https://a.com/s/1⟧Uno ⟦https://a.com/s/1⟧Uno ⟦https://a.com/s/2⟧Dos", "https://a.com/s?page=2") == "https://a.com/s/1 https://a.com/s/2"
+    assert muestra_de("Uno\n\nDos") == "Uno ⏎ Dos"
+
+
+def test_pause_and_play_con_la_rejilla_nueva():
+    """N9.582: desde el 13-nov-2026 artista, disco y sello van en casillas sueltas (texto real de la carga 51330568714, sin barras)."""
+    import datetime as dt
+    from scraper.config import cargar_yaml
+    from scraper.http import Respuesta
+    from scraper.lectores import leer_fuente
+    cfg = next(f for f in cargar_yaml("data/fuentes.yaml")["fuentes"] if f["id"] == "pauseandplay")
+    casillas = ["Artist", "Title and release details", "Label", "Björk", "“Björk Orkestral with the Hamrahlíð Choir” (recorded at Reykjavík’s Harpa (Hall); Vinyl; Blu-ray)", "One Little Independent",
+                "Otro Grupo", "“Sin paréntesis”", "Sub Pop"]
+    for html in ("".join(f"<div>{x}</div>" for x in casillas), "<p>" + "</p><p>".join([" ".join(casillas[:3]), " ".join(casillas[3:6]), " | ".join(casillas[6:])]) + "</p>"):
+        class Nav:
+            def get(self, url, **_):
+                return Respuesta(url, 200, f"<p>New Releases: December 18, 2026</p><p>New Releases (CDs + Vinyl)</p>{html}<p>Reissues (CDs + Vinyl)</p>")
+        r = leer_fuente(Nav(), cfg, dt.date(2026, 12, 22), dt.date(2026, 12, 1))
+        vistos = {(i.artista, i.titulo) for i in r.items}
+        assert ("Otro Grupo", "Sin paréntesis") in vistos and any("Orkestral" in t for _, t in vistos), vistos
 
 
 def test_saving_country_music_lee_los_calendarios_de_todos_los_anios_de_la_ventana():

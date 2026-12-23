@@ -82,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [A, B, C, fluidez, pantallas]
+        parte: [A, B, C, fluidez, pantallas, iphone]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
@@ -107,10 +107,10 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2
           scripts/instalar_chromium.sh
       - name: La web en móvil y escritorio (trozo ${{ matrix.parte }})
-        if: matrix.parte != 'fluidez' && matrix.parte != 'pantallas'
+        if: ${{ !contains(fromJSON('["fluidez", "pantallas", "iphone"]'), matrix.parte) }}
         run: WEB_PARTE=${{ matrix.parte }} node tests/e2e/web.mjs site
       - name: Resultado del trozo (lo reutiliza publicar-rama si el código no cambia)
-        if: matrix.parte != 'fluidez' && matrix.parte != 'pantallas' && always()
+        if: ${{ !contains(fromJSON('["fluidez", "pantallas", "iphone"]'), matrix.parte) && always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
           name: validacion_web-${{ matrix.parte }}
@@ -124,12 +124,19 @@ jobs:
         run: node tests/e2e/pantallas.cjs site --json /tmp/pantallas.json
       - name: Todas las pantallas con Playwright Test, en dos idiomas y tres tamaños (N9.565)
         if: matrix.parte == 'pantallas'
-        run: npx playwright test -c tests/e2e/pantallas
+        run: npx playwright test -c tests/e2e/pantallas --project='movil-*' --project=escritorio
+      - name: Las mismas pantallas y los recorridos con el motor del iPhone (N9.605)
+        if: matrix.parte == 'iphone'
+        run: |
+          # la descarga de WebKit se cuelga a veces (22-dic): dos intentos con tope; si no llega, se avisa y no se para una subida por eso
+          for i in 1 2; do timeout 180 npx playwright install --with-deps webkit && listo=1 && break; done
+          if [ -z "${listo:-}" ]; then echo "::warning title=iPhone sin probar::no se pudo descargar WebKit"; exit 0; fi
+          npx playwright test -c tests/e2e/pantallas --project=iphone
       - name: Informe con capturas de lo que falla
-        if: matrix.parte == 'pantallas' && failure()
+        if: (matrix.parte == 'pantallas' || matrix.parte == 'iphone') && failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
-          name: informe-pantallas
+          name: informe-${{ matrix.parte }}
           path: playwright-report
           if-no-files-found: ignore
       - name: Segunda visita y sin conexión (N9.532)

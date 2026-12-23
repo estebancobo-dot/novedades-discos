@@ -387,13 +387,13 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             continue
         completo = html_a_texto(r.texto, r.url, **tcfg)
         res.leidas += 1 if completo.strip() else 0
-        res.muestra = res.muestra or muestra_de(completo)
         if desde_txt or hasta_txt:               # F1-28: sin su marcador `recortar` no corta y el patrón se aplicaría a todo el artículo
             leidas_con_marcador += 1
             faltan = [m for m in (desde_txt, hasta_txt) if m and m not in completo]
             if faltan:
                 sin_marcador.append(f"{url} sin «{faltan[0][:40]}»")
         t = recortar(completo, desde_txt, hasta_txt)
+        res.muestra = res.muestra or muestra_de(t, url)
         if cfg.get("parar"):                     # N9.589: de aquí al final no hay fechas de salida (rumores); no todas las páginas lo traen
             t = re.split(cfg["parar"], t, maxsplit=1, flags=re.M)[0]
         ref = (fecha_de_pagina(r.texto) if cfg.get("anio_desde_publicacion") else None) or hoy
@@ -564,10 +564,12 @@ def _comp(cfg: dict) -> dict:
             "nota": _rx(cfg.get("nota")), "vistos": set()}
 
 
-def muestra_de(texto: str, enlaces: int = 25, letras: int = 600) -> str:
-    """Lo que hace falta para saber desde el registro si una página ha cambiado: sus primeros enlaces distintos o, si no los trae, sus primeras líneas."""
-    urls = list(dict.fromkeys(re.findall(r"⟦(https?://[^⟧\s]+)", texto)))
-    return " ".join(urls[:enlaces]) if urls else " ".join(texto.split())[:letras]
+def muestra_de(texto: str, url: str = "", enlaces: int = 8, letras: int = 700) -> str:
+    """Lo que hace falta para saber desde el registro si una página ha cambiado: los primeros enlaces de su misma sección (no los del menú) o,
+    si no los hay, sus primeras líneas, con «⏎» donde salta la línea (los patrones van línea a línea)."""
+    base = url.split("?")[0].rstrip("/") + "/"
+    urls = list(dict.fromkeys(u for u in re.findall(r"⟦(https?://[^⟧\s]+)", texto) if url and u.startswith(base) and len(u) > len(base)))
+    return " ".join(urls[:enlaces]) if urls else " ⏎ ".join(x for ln in texto.split("\n") if (x := ln.strip()))[:letras]
 
 
 def _anotar_fechas(res: ResultadoFuente, fechas) -> None:

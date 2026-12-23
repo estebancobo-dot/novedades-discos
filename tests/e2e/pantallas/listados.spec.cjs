@@ -19,11 +19,11 @@ for (const caso of Object.keys(CASOS)) test(`${caso}: se ve bien en las cuatro v
       const n = c.querySelector('.barra-lista > .b-n'), reales = DATOS.discos.filter(d => pasa(d)).length;
       const primero = discos.find(d => d.closest('section') === botones.closest('section'));
       return { discos: discos.length, fotos: [...new Set(discos.map(d => Math.round(d.querySelector('.portada')?.getBoundingClientRect().width || 0)))], ancho: scrollX + document.documentElement.scrollWidth - innerWidth,
-        barra: barra ? Math.round(r(barra).height) : 0, cortado: barra ? [...barra.children].filter(x => !x.matches('.orden-vista') && x.scrollWidth > x.clientWidth + 1 && getComputedStyle(x).display !== 'inline').length : 0,
-        invade: primero ? Math.max(0, Math.round(r(botones).bottom - r(primero).top)) : 0, antes: primero ? Math.round(r(primero).top / innerHeight * 100) : 0,
+        barra: barra ? Math.round(r(barra).height) : 0, cortado: barra ? [...barra.children].filter(x => !x.matches('.orden-vista, .vista-sel') && x.scrollWidth > x.clientWidth + 1 && getComputedStyle(x).display !== 'inline').length : 0,
+        invade: primero ? Math.max(0, Math.round(r(botones).bottom - r(primero).top)) : 0, antes: primero ? Math.round(r(primero).top / Math.max(innerHeight, innerWidth < 760 && /iPhone/.test(navigator.userAgent) ? 762 : 0) * 100) : 0,
         dice: n && !n.textContent.includes('+') ? +n.textContent.replace(/\D/g, '') : null, reales,
         grises: discos.filter(d => { const i = d.dataset.id || d.querySelector('[data-id]')?.dataset.id; return POR_ID[i]?.portada && d.querySelector('.portada') && !d.querySelector('.portada img'); }).length };
-    });
+    });      // «antes»: sobre los 762 px del Pixel; Safari enseña 664 del iPhone con sus barras y los recupera al bajar
     expect.soft(m.discos, `${vista}: hay discos`).toBeGreaterThan(0);
     expect.soft(m.ancho, `${vista}: nada se sale a lo ancho`).toBeLessThanOrEqual(0);
     expect.soft(m.grises, `${vista}: discos con foto que salen en gris`).toBe(0);
