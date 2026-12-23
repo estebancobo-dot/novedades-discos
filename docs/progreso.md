@@ -25,6 +25,8 @@ Stereogum desde marzo de 2026. La lista principal de country perdía uno de cada
 **La versión nueva no se publica todavía:** el freno de «no perder datos» ve 2027 bajar de 288 a 242 (47 rumores con fecha inventada, fuera a propósito). No saltárselo: si tras la relectura sigue por debajo, decide el usuario («Publicar la web» con `aceptar_menos`).
 También el 23-dic: frases de reseña de Glide, Line of Best Fit, Louder Than War y Blues Blast (N9.588), críticas ajenas fuera (N9.594), discografía y biografía de los artistas más escuchados primero
 (N9.538; se ve tras otra carga de artistas) y reseñas con el nombre corto del artista (N9.81-F2-17). Al acabar la relectura: `modo=recalcular` con el código nuevo y mirar `docs/validacion.md`.
+Fuera del catálogo desde el 23-dic: EP que su propia reseña llama así (14) y recopilatorios, maquetas y bandas sonoras que MusicBrainz no conoce (37, `titulo_recopilatorio`); y 25 discos que salían dos veces, unidos (`consolidar._misma_salida`).
+Bajan un poco las cuentas de 2025 y 2026: tenerlo en cuenta al mirar el freno de publicación.
 Un «1 de enero» de MusicBrainz suele significar «este año» (N9.593): no fiarse de esa fecha.
 Trampa: la carga instala las librerías después de traer el código de `main`; antes usaba la lista vieja de `datos` y se caía con una librería nueva.
 Decidido y medido: los datos siguen en ficheros por pantalla (N9.507, `docs/arquitectura.md`). Las dos cuentas de peticiones cumplidas ya son una (N9.103-7.10).
