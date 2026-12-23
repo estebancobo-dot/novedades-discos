@@ -188,6 +188,15 @@ def test_ediciones_ampliadas_de_un_disco_anterior():
     assert list(r) == [1] and "Magnolia Sage" in r[1]
 
 
+def test_una_serie_de_discos_no_son_ediciones_ampliadas():
+    """23-dic: a Vince Gill se le quitaban nueve discos de su serie «50 Years From Home: …»; y «XI» y «XII» también son números de parte."""
+    from scraper.consolidar import ampliaciones
+    serie = [disco("0", "Vince Gill", "50 Years From Home…", "2025-10-23")] + [
+        disco(str(i), "Vince Gill", f"50 Years From Home: {t}", f"2026-0{i}-09") for i, t in enumerate(("Down at the Borderline", "End of the Night", "Eighteen Summers", "Marty and Me"), 1)]
+    assert ampliaciones(serie) == {} and list(ampliaciones(serie[:3])) == [1, 2]      # con dos sueltas sigue siendo una reedición
+    assert ampliaciones([disco("a", "L", "Chrysopoeian Waves", "2025-01-01"), disco("b", "L", "Chrysopoeian Waves XII", "2025-12-30")]) == {}
+
+
 def test_la_fuente_lo_etiqueta_como_reedicion_o_caja():
     assert "Box sets" in motivo_no_nuevo({"artista": "Rainbow", "titulo": "Live In Koln",
                                            "etiquetas_originales": ["ALBUM REVIEWS", "Box sets"]}, REGLAS)

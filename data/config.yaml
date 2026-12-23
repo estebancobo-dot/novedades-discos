@@ -262,6 +262,7 @@ consolidacion:
   etiquetas_no_nuevo: '(?i)^\s*(reissues?|box ?sets?|compilations?|remaster(s|ed)?|anthology)\s*$'   # etiqueta de la propia fuente
   descartar_ampliaciones: true      # "Título (In Full Bloom)" que sale meses después de "Título": no es disco nuevo
   dias_minimos_ampliacion: 30
+  titulos_de_una_serie: 4           # con 4 o más «Título: otro nombre» en fechas distintas es una serie de discos, no reediciones (Vince Gill, «50 Years From Home»)
   titulos_equivalentes:         # grafías especiales del mismo título (se comparan normalizadas)
     ei8ht: eight
   artista_recopilatorio: '(?i)^\s*(various artists|various|va|v\.a\.|tributes?|multiple artists|varios artistas)\s*$'

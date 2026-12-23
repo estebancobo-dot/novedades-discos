@@ -75,8 +75,8 @@ def canon(t: str | None, equivalentes: dict | None = None) -> str:
     return (equivalentes or {}).get(n, n)
 
 
-CIFRAS = {x: str(n) for v in ("i ii iii iv v vi vii viii ix x", "one two three four five six seven eight nine ten") for n, x in enumerate(v.split(), 1)}
-NUMERALES = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "vol", "volume", "part", "pt", "chapter"}
+CIFRAS = {x: str(n) for v in ("i ii iii iv v vi vii viii ix x xi xii xiii xiv xv", "one two three four five six seven eight nine ten") for n, x in enumerate(v.split(), 1)}
+NUMERALES = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv", "vol", "volume", "part", "pt", "chapter"}
 
 
 DISTINTIVAS = {"live", "demo", "demos", "acoustic", "remix", "remixes", "instrumental", "instrumentals", "unplugged", "sessions",
@@ -341,11 +341,15 @@ def ids_unicos(discos: list[dict]) -> list[dict]:
     return discos
 
 
-def ampliaciones(discos: list[dict], dias_minimos: int = 30, equivalentes: dict | None = None) -> dict[int, str]:
+def ampliaciones(discos: list[dict], dias_minimos: int = 30, equivalentes: dict | None = None, serie: int = 4) -> dict[int, str]:
     """Ediciones ampliadas de un disco anterior del mismo artista: el título empieza por el del
     disco anterior y añade algo ("Magnolia Sage (In Full Bloom)", "Musick: Encore"), y sale al menos
     'dias_minimos' después. No cuenta si cambia un número o parte ("Imaginos" / "Imaginos IV")
-    ni si es un directo o una maqueta (eso ya es otro disco). → {posición en la lista: motivo}."""
+    ni si es un directo o una maqueta (eso ya es otro disco), ni si es una serie: `serie` o más títulos en fechas distintas con el mismo comienzo y otro
+    nombre detrás de «:» (Vince Gill, «50 Years From Home: Brown's Diner Bar», «…: Marty and Me»). → {posición en la lista: motivo}."""
+    def entregas(idx, tj):
+        return {str(discos[k].get("fecha")) for k in idx if ":" in (discos[k].get("titulo") or "") and canon(discos[k]["titulo"].split(":")[0], equivalentes) == tj}
+
     por_artista = defaultdict(list)
     for i, d in enumerate(discos):
         por_artista[clave_nombre(d.get("artista"))].append(i)
@@ -357,7 +361,7 @@ def ampliaciones(discos: list[dict], dias_minimos: int = 30, equivalentes: dict 
                 tj, fj = canon(discos[j].get("titulo"), equivalentes), _fecha(discos[j].get("fecha"))
                 if i == j or not fi or not fj or len(tj) < 4 or not ti.startswith(tj + " "):
                     continue
-                if (fi - fj).days >= dias_minimos and not _solo_cambia_el_numero(ti, tj):
+                if (fi - fj).days >= dias_minimos and not _solo_cambia_el_numero(ti, tj) and len(entregas(idx, tj)) < serie:
                     out[i] = f"edición ampliada de «{discos[j]['titulo']}» ({discos[j]['fecha']})"
                     break
     return out
