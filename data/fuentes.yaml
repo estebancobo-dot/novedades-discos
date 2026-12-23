@@ -283,7 +283,7 @@ fuentes:
   texto: {enlaces: true}
   excluir: '(?i)reissue|remaster|anniversary|\b(?:box|vol(?:ume)?\.?)\s*\d|garcialive|dave.s picks|live at|in concert'
   patrones:
-    - '⟦(?P<url>https://glidemagazine\.com/\d+/[^⟧]+-album-review/)⟧(?P<mencion>[^\n⟦]+?)\s*\(ALBUM REVIEW\)\n(?P<fecha>(?:{{MES}} \d{1,2}, \d{4}|\d{1,2} {{MES}} \d{4}))$'
+    - '⟦(?P<url>https://glidemagazine\.com/\d+/[^⟧]+-album-review/)⟧(?P<mencion>[^\n⟦]+?)\s*\(ALBUM REVIEW\)\n(?P<fecha>(?:{{MES}} \d{1,2}, \d{4}|\d{1,2} {{MES}} \d{4}))$(?:\n(?P<extra>(?!⟦)[^\n]{40,}))?'      # N9.588: la frase viene en la misma lista
 
 - id: americanahighways
   nombre: Americana Highways
@@ -609,6 +609,7 @@ fuentes:
   urls: [https://www.bluesblastmagazine.com/feed/]
   paginacion: {plantilla: "https://www.bluesblastmagazine.com/feed/?paged={n}", desde: 2, hasta: 90}     # F2-02 (13-dic-2026): tope antes en N páginas; la lectura para por fecha (medido: la página siguiente al tope seguía en 200)
   filtro: '\|\s*Album Review'
+  frase_quitar: '^.{0,170}?\b\d+\s*(?:[Tt]racks?|[Ss]ongs?|[Cc]uts)\b(?:\s*[–-]?\s*time)?\s*(?:[–;:,/|-]\s*)?(?:\d+(?::\d+)?,?\s*(?:[Mm]in(?:ute)?s?\b\.?)?(?:\s*\d+ sec(?:ond)?s?)?)?\s*(?=[A-Z“‘"0-9])'      # N9.588: sello, formatos y «buy here» del principio
   patrones:
     - '^(?P<artista>.+?)\s+[–-]\s+(?P<titulo>.+?)\s*\|\s*Album Review\s*$'
 
@@ -678,6 +679,7 @@ fuentes:
       titulo: '^[“"](?P<titulo>[^\n]+)[”"]\nRelease date:'
       fecha: '^Release date:\s*(?P<fecha>[^\n]+)$'
       nota: '^(?P<nota>\d{1,2}(?:\.\d)?\s?/\s?10)$'
+      extra: '^\(Albums\)\n(?:\([^\n]*\)\n)*(?P<extra>[^(\n][^\n]{40,})$'      # N9.588: el primer párrafo, para la frase
 
 - id: quietus
   nombre: The Quietus
@@ -795,6 +797,8 @@ fuentes:
   urls: [https://louderthanwar.com/wp-json/wp/v2/posts]
   wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # N9.402: 2.828 entradas desde 2025 = 29 peticiones (por el feed eran 58 min, a 10 s cada una)
   excluir: '(?i)reissue|re-?release|box set|anniversary|live review|festival|single review|ep review|compilation|book'
+  no_resena_si_url: '-(announce|reveal|unveil)s?-(?!.*review)'      # N9.594: «… announce new album …» da el disco, pero no es su crítica (13 casos el 23-dic)
+  frase_quitar: '^(?:\([^)]{2,70}\)\s*|[^.|]{2,50}?\s(?=(?:\d?(?:x|X)?(?:LP|CDr?)|DL|D/L|ST|Vinyl|Cassette|Tape|MC|Digital|Download|Stream(?:ing)?|Box ?set|All [Ff]ormats)\s*[|/]|All [Ff]ormats))(?:(?:(?:\d?(?:x|X)?(?:LP|CDr?)|DL|D/L|ST|Vinyl|Cassette|Tape|MC|Digital|Download|Stream(?:ing)?|Box ?set|All [Ff]ormats)|[Aa]vailable|AVAILABLE|Bandcamp|O(?:ut|UT)|N(?:ow|OW)|now|Rel(?:eased?|EASED)?(?: [Dd]ate)?|B(?:uy|UY)|P(?:re|RE)-?[Oo](?:rder|RDER)|Order|H(?:ere|ERE)|here|and|on|at|from|via|Ltd|Limited|Edition|Physical|\[[^\]]*\]|[|/,:+&•.–-]|\d{1,2}(?:st|nd|rd|th)?|(?:Jan|Febr)uary|March|April|May|June|July|August|(?:Sept|Nov|Dec)ember|October|20\d\d|(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day|Fri)(?![a-z’])\s*)*(?=[A-Z“‘"])'      # N9.588: sello, formatos y «buy here» del principio
   patrones:
     # "Armitage Shanks: Charge Of The Shite Brigade – album review"
     - '(?i)^(?P<artista>[^:\n]{2,60}):\s*(?P<titulo>.+?)\s+[–-]\s+album review\b'

@@ -17,7 +17,7 @@ def biografias(config: dict, cache_artistas: dict, nav: Navegador, plazo: Plazo 
     """N9.40/N9.100: biografía corta de cada artista con ficha de Wikidata → data/cache/bio_artistas.json
     {Qxxx: {t: texto, u: url de Wikipedia, f: fecha}} (u/t ausentes = no hay artículo; se reintenta a `reintento_dias`).
     Solo la API oficial por lotes (Wikidata `wbgetentities`, 50 ids; Wikipedia `extracts`, 20 títulos), sin leer HTML.
-    Como mucho `maximo` artistas por ejecución (los de más discos primero). Devuelve el motivo si la web bloquea."""
+    Como mucho `maximo` artistas por ejecución (los más escuchados primero). Devuelve el motivo si la web bloquea."""
     cfg = (config.get("artistas") or {}).get("biografia") or {}
     if not cfg.get("activo", True):
         return None
@@ -27,8 +27,12 @@ def biografias(config: dict, cache_artistas: dict, nav: Navegador, plazo: Plazo 
     hoy = dt.date.today()
     refrescar, reintento = int(cfg.get("refrescar_dias", 180)), int(cfg.get("reintento_dias", 30))
     reparto = int(cfg.get("reparto_caducidad_dias", 30))
-    qs = sorted({v["origen"]["wikidata"] for v in cache_artistas.values()
-                 if (v.get("origen") or {}).get("wikidata", "").startswith("Q")})
+    lb = _leer_json(ruta(config["rutas"].get("fama_artistas", "data/fama_artistas.json")), {}).get("lb") or {}
+    fama: dict[str, int] = {}                           # N9.538: los más escuchados primero; por número de Wikidata, U2 y Madonna se quedaban siempre sin hacer
+    for m, v in cache_artistas.items():
+        if (q := (v.get("origen") or {}).get("wikidata") or "").startswith("Q"):
+            fama[q] = max(fama.get(q, 0), lb.get(m) or 0)
+    qs = sorted(fama, key=lambda q: (-fama[q], q))
     def toca(q):
         e = cache.get(q)
         return not e or caducado(e.get("f"), refrescar if e.get("t") else reintento, q, hoy, reparto)

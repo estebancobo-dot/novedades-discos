@@ -343,7 +343,7 @@ button.cal-dia { cursor: pointer; }
 .cal-dia.hoy { outline: 2px solid var(--acento); outline-offset: -2px; }
 .cal-dia.activo { box-shadow: 0 0 0 3px var(--acento); }
 /* etiquetas de estilo de las fuentes (descriptores) en la ficha */
-.etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.etiquetas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 8px; }
 .etiquetas span { font-size: 13px; border: 1px solid var(--linea); border-radius: 999px; padding: 2px 9px; color: var(--tinta-suave); }
 /* Reservar el sitio de las pestañas y del índice de meses antes de que lleguen los datos:
    si no, el contenido salta hacia abajo al cargar (CLS medido con Lighthouse: 0,87). */
@@ -823,7 +823,7 @@ label.con-resenas { display: flex; align-items: center; gap: 8px; min-height: 44
   font-size: 13px; font-weight: 700; color: #fff; background: hsl(var(--h) 45% 30%); }
 
 /* N9.29: canción más escuchada de Deezer */
-.canciones .c-popular { margin-left: 8px; font-size: 13px; padding: 1px 8px; border-radius: 999px; background: var(--acento); color: var(--acento-tinta); white-space: nowrap; align-self: center; }
+.canciones .c-popular { margin-left: 0; font-size: 13px; padding: 1px 8px; border-radius: 999px; background: var(--acento); color: var(--acento-tinta); white-space: nowrap; align-self: center; }
 
 /* N9.32 */
 .frase .solo-impresa { font-size: 13px; font-style: normal; padding: 1px 8px; border: 1px solid var(--linea); border-radius: 999px; color: var(--tinta-suave); white-space: nowrap; }
@@ -906,7 +906,7 @@ small { font-size: 13px; }
 .tabla-discos .abre-ficha { min-width: 24px; }
 
 /* N9.63–N9.69 (ficha, 13-dic): separación de secciones, selector de servicio con estilo, listas plegadas */
-#ficha .f-cuerpo .f-seccion { margin-top: 30px; }
+#ficha .f-cuerpo .f-seccion { margin-top: 30px; margin-bottom: 8px; }
 #ficha .f-cuerpo .descs, #ficha .f-cuerpo .chips + p { margin-bottom: 4px; }
 #ficha #fServicio { min-height: 40px; border: 1px solid var(--linea); border-radius: 10px; background: var(--superficie); color: var(--tinta); padding: 6px 12px; font: inherit; margin-left: 6px; }
 #ficha #verListas { margin-top: 8px; }

@@ -36,6 +36,35 @@ def test_un_titular_leido_como_artista_se_une_al_disco_de_verdad():
     assert all(len(d["fuentes"]) == 2 for d in r if d["artista"] in ("Luke Combs", "Garrett Boys"))
 
 
+def test_un_grupo_escrito_con_y_sin_acompanantes_es_el_mismo_disco():
+    r, n = unir_duplicados([disco("a", "Bob Corritore & Friends", "Early Blues Sessions", "2025-11-14"), disco("b", "Bob Corritore", "Early Blues Sessions", "2025-10-17")])
+    assert n == 1 and r[0]["artista"] == "Bob Corritore"
+    # el disco bueno puede venir él mismo repetido
+    r, n = unir_duplicados([disco("a", "Acclaimed Songwriter Emily Scott Robinson", "Appalachia", "2025-11-04"), disco("b", "Emily Scott Robinson", "Appalachia", "2026-01-30"),
+                            disco("c", "Emily Scott Robinson", "Appalachia", "2026-01-30")])
+    assert n == 2 and len(r) == 1
+
+
+def test_el_uno_de_enero_de_relleno_pasa_a_la_primera_resena():
+    """N9.593: visto en la web el 23-dic: 37 discos en enero reseñados meses después («Eliza Gilkyson – Dark Ages», agosto)."""
+    from scraper.consolidar import fecha_por_resenas
+    d = {"fecha": "2025-01-01", "fecha_exacta": False, "fecha_origen": "musicbrainz", "resenas": [{"fecha": "2025-08-22"}, {"fecha": "2025-08-20"}, {"fecha": None}]}
+    assert {k: v for k, v in fecha_por_resenas(d).items() if k != "resenas"} == {"fecha": "2025-08-20", "fecha_exacta": False, "fecha_origen": "reseña"}
+    assert fecha_por_resenas({**d, "fecha_exacta": True})["fecha"] == "2025-08-20"
+    for igual in ({**d, "fecha_exacta": True, "resenas": [{"fecha": "2025-01-19"}]}, {**d, "resenas": [{"fecha": "2026-02-01"}]}, {**d, "resenas": []},
+                  {**d, "fecha_origen": "fuente"}, {**d, "fecha": "2025-01-02"}):
+        assert fecha_por_resenas(igual) is igual
+
+
+def test_un_disco_fechado_por_una_lista_pasa_a_su_primera_resena():
+    """N9.594: «Zero Again» salía en diciembre por la lista de lo mejor del año, con una reseña de enero."""
+    from scraper.consolidar import fecha_por_resenas
+    d = {"fecha": "2025-12-04", "fecha_exacta": False, "fecha_origen": "reseña", "resenas": [{"fecha": "2025-03-02"}, {"fecha": "2025-01-30"}, {"fecha": "2025-01-01"}]}
+    assert fecha_por_resenas(d)["fecha"] == "2025-01-30" and not fecha_por_resenas(d)["fecha_exacta"]
+    for igual in ({**d, "resenas": [{"fecha": "2026-01-10"}]}, {**d, "resenas": [{"fecha": "2022-05-02"}]}, {**d, "fecha_origen": "fuente"}):
+        assert fecha_por_resenas(igual) is igual
+
+
 def test_no_se_une_por_contener_otro_nombre_a_medias_ni_con_dudas():
     bueno = disco("a", "Ernest", "Deep Blue", mbid="m1")
     for otro in (disco("b", "Ernestine Jones", "Deep Blue"), disco("b", "Ernest Officially", "Deep Red"), disco("b", "Ernest Officially", "Deep Blue", "2025-01-10"),
@@ -182,7 +211,7 @@ def test_listas_y_avisos_no_son_discos_sin_esperar_a_una_carga():
              ("The Gentle Good", "new album"), ("Dolly Parton", "In Memoriam"), ("White Noise Radiance & Rocket FX", "852 Hz - Achieve Serenity"),
              ("Chestnut Vibes on a Saturday Night", "A Boston Playlist")]
     dentro = [("Boris", "New Album"), ("Dead on a Sunday", "In Memoriam"), ("The Shops at Silver Moon", "CORPORATE PLAYLIST"),
-              ("Sandy Atkinson", "The Best Of Sandy Atkinson"), ("PowerSolo", "Rip It!"), ("Smith/Kotzen", "Black Light / White Noise")]
+              ("Christina Crofts", "The Best of Bottleneck"), ("PowerSolo", "Rip It!"), ("Smith/Kotzen", "Black Light / White Noise")]
     d = lambda xs: [{"artista": a, "titulo": t} for a, t in xs]
     si, no = publicables(d(fuera + dentro), cargar_config())
     assert no == d(fuera) and si == d(dentro)
@@ -247,3 +276,45 @@ def test_titulo_entero_en_otro_alfabeto_no_se_publica():
     fuera, dentro = ["ショートバースト送信", "Память", "2025年の桜の開花予想 ❀"], ["𝒞𝑅𝒯 𝒮𝓌𝑜𝓇𝒹 & 𝒮𝑜𝓇𝒸𝑒𝓇𝓎", "★", "Björk Orkestral", "夢 (Dream State)", "1984", "Ａｆｔｅｒ"]
     si, no = publicables([{"artista": "Nova Dive", "titulo": t} for t in fuera + dentro], cargar_config())
     assert [d["titulo"] for d in no] == fuera and [d["titulo"] for d in si] == dentro
+
+
+def test_el_mismo_volumen_con_y_sin_el_nombre_del_concierto_es_un_solo_disco():
+    """23-dic: «Dave's Picks Volume 61» y «Dave's Picks Vol. 61: Campus Stadium… 5/25/74» salían dos veces: los números de la fecha parecían otro volumen."""
+    from scraper.consolidar import _mismo_titulo
+    igual = lambda a, b, dias=0: _mismo_titulo({"titulo": a}, {"titulo": b}, 0.9, dias)
+    assert igual("Dave's Picks Volume 61", "Dave's Picks Vol. 61: Campus Stadium, UCSB, Santa Barbara CA, 5/25/74")
+    assert not igual("Dave's Picks Volume 61", "Dave's Picks Vol. 61: Campus Stadium, UCSB, 5/25/74", 30)
+    assert not igual("Opvs Noir Vol. 1", "OPVS NOIR Vol. 1 (Instrumental)") and not igual("Songs Vol. 1", "Songs Vol. 10") and not igual("Songs Vol. 1", "Songs Vol. 1 2")
+
+
+def test_un_ep_segun_su_resena_no_se_publica_salvo_que_musicbrainz_diga_que_es_un_album():
+    from scraper.config import cargar_config
+    from scraper.consolidar import publicables
+    d = lambda i, frase, **k: {"id": i, "artista": f"Artista {i}", "titulo": f"Título {i}", "fecha": "2026-05-01", "familias": ["blues"], "subgeneros": [], "etiquetas": [],
+                               "fuentes": [{"id": "americanahighways", "rol": "resena"}], "resenas": [{"fuente": "americanahighways", "url": f"https://x/{i}", "frase": frase}], **k}
+    si, no = publicables([d("a", "EP This is a 5-song extended play set by the Bay area-raised Ellie Rollins."), d("b", "There are no love songs on Jack Barksdale’s new five-song EP, Battleground."),
+                          d("c", "EP This is a 5-song set, says the magazine.", mbid="x"), d("d", "After their debut EP in 2012, Steak’s star has been slowly rising.")], cargar_config())
+    assert {x["id"] for x in no} >= {"a", "b"} and {x["id"] for x in si} == {"c", "d"}
+
+
+def test_un_recopilatorio_que_musicbrainz_no_conoce_no_se_publica():
+    """Mensaje 191: «sin EP, single ni recopilatorio»."""
+    from scraper.config import cargar_config
+    from scraper.consolidar import publicables
+    d = lambda t, **k: {"id": t, "artista": "Artista", "titulo": t, "fecha": "2026-05-01", "familias": ["blues"], "subgeneros": [], "etiquetas": [], "fuentes": [], "resenas": [], **k}
+    fuera = ["The Best Of", "Best of Babybird", "Decades Report - The Best of A.C.T", "Straw Donkey… The Complete Singles", "Anthology II", "Singles", "All The Hits Plus More", "Seaside the B-sides", "Sentido Pésame (Demo)"]
+    dentro = ["The Best of Bottleneck", "Smash Hits", "Best of Luck", "The Best of All Worlds Band : The Residency", "Essential Tremors", "Single Mothers", "SOS Deluxe: LANA"]
+    si, no = publicables([d(t) for t in fuera + dentro] + [d("The Best of Carlights", mbid="x")], cargar_config())
+    assert [x["id"] for x in no] == fuera and [x["id"] for x in si] == [*dentro, "The Best of Carlights"]
+
+
+def test_el_mismo_disco_escrito_de_otra_manera_en_otra_fuente_es_uno_solo():
+    """23-dic: 25 discos salían dos veces por el número en romanos o en letra, por el «(Live)» que solo pone una fuente o por el nombre del grupo delante."""
+    d = lambda t, mbid=None, fecha="2026-05-29", a="Artista Uno": {**disco(t + str(mbid), a, t, fecha), "mbid": mbid}
+    une = lambda *x: unir_duplicados(list(x))[1]
+    for a, b in (("Twin Flames Part I: The Evergreen", "Twin Flames Part 1: The Evergreen"), ("Susto Stringband (Volume 2)", "Susto Stringband (Volume Two)"), ("Month Of May I", "Month Of May 1"),
+                 ("Stage (Live)", "Stage"), ("Vaxis – Act III: The Father of Make Believe", "The Father of Make Believe"), ("At Montreux Jazz Festival", "Artista Uno at Montreux Jazz Festival")):
+        assert une(d(a, "m1"), d(b)) == 1, (a, b)
+    for a, b in (("Phrases Part 1", "Phrases Part 2"), ("Artifex", "Artifex (Instrumental)"), ("Whispers", "Whispers (Live Acoustic)"), ("Lateral", "Luminal"), ("Artista Uno", "LP4")):
+        assert une(d(a, "m1"), d(b)) == 0, (a, b)
+    assert une(d("Home", "m1"), d("Home (Live)", "m2")) == 0 and une(d("Home", "m1"), d("Home (Live)", fecha="2026-06-29")) == 0      # dos fichas de MusicBrainz, o un mes después: son dos

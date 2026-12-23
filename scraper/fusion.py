@@ -20,8 +20,15 @@ PROPIAS = {*FECHA, *IDENTIDAD, "id", "estado", "requiere_subgenero", "fuentes", 
            "familias", "etiquetas_originales", "etiquetas_musicbrainz_bandcamp"}             # con regla propia abajo; el resto: si hoy viene vacío, lo de antes
 
 
+def de_relleno(d: dict) -> bool:
+    """N9.593: MusicBrainz y Deezer ponen el 1 de enero cuando solo saben el año."""
+    return (d.get("fecha") or "")[5:] == "01-01" and d.get("fecha_origen") in ("musicbrainz", "deezer")
+
+
 def seguridad_fecha(d: dict) -> int:
-    """3: día exacto de MusicBrainz · 2: día exacto de una fuente o de Deezer · 1: aproximada (solo el año, o la fecha de una reseña)."""
+    """3: día exacto de MusicBrainz · 2: día exacto de una fuente o de Deezer · 1: aproximada (la fecha de una reseña) · 0: solo el año."""
+    if de_relleno(d):
+        return 1 if d.get("fecha_exacta") else 0
     return 1 if not d.get("fecha_exacta") else 3 if d.get("fecha_origen") == "musicbrainz" else 2
 
 

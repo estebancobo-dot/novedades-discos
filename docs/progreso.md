@@ -8,7 +8,7 @@
 **En la web:** publicado el 22-dic el arreglo del parpadeo al recargar y del salto de la portada de la ficha. **Las fotos no están arregladas en todas las pantallas**: es el bloque 1.
 Publicado y comprobado después, el 22-dic: carga de fotos del navegador, años por meses, enlaces directos sin el índice entero, prueba por pantalla, cuatro formas de ver (N9.555),
 fotos en Géneros, parecidos, buscador y listas de 2025 y 2026 (N9.556 y N9.557). Publicado también: la web preparada para las portadas por año, ficha al instante y Mi música desde el móvil (N9.526, N9.532, N9.115).
-Copia entera de portadas (N9.503): 2025 terminada (7.620); 2026 en marcha desde el 22-dic a las 17:18 UTC.
+Copia entera de portadas (N9.503): 2025 terminada (7.620); 2026 en su última tanda desde el 23-dic a las 07:41 UTC (quedaban 1.995).
 **No subir nada a `portadas-2026` mientras copia**: su guardado final fallaría. Al acabar las dos: lanzar `fases=portadas,web` para que la web las use (`data/portadas_anio.json`), medir en la web publicada, quitar `site/img/caa` y las copias
 sacadas de Deezer, y buscar portada para los que no la tienen en Cover Art Archive.
 Publicadas y comprobadas el 22-dic en la web real (7 tareas): N9.533, N9.118, N9.530, N9.508, N9.529, N9.100 y N9.534. Trampa: lo que llame la primera pintada no puede vivir en `09-novedades-artistas.js`, que a veces llega después de los datos (X309).
@@ -16,11 +16,17 @@ Publicadas y comprobadas el 22-dic: N9.473 (tema), N9.125 (notas con guion) y N9
 **Publicado el 22-dic a las 18:08 UTC y comprobado desde la sesión** (74 pruebas de pantalla en verde): el freno de discos perdidos (N9.106-B4), cargas que no se quedan a medias (N9.81-C-T-A7, N9.452), 13 grabaciones de radio (N9.540) y 127
 reediciones o titulares mal leídos fuera (N9.571), series que llenan un día (N9.498), artistas seguidos (N9.570), accesibilidad en cada subida (N9.521, N9.553, N9.545), semanas y meses sin bajar el año (N9.573) y sin `data/fichas` (N9.506).
 **En `main` desde la tarde del 22-dic, se ve tras la próxima carga**: revistas bien leídas y repetidos (N9.574), Deezer por el enlace exacto (N9.103-2.9), la API de WordPress (N9.402), una carga
-que falla no pierde lo leído (N9.403), foto de artista directa de Deezer (N9.531), y lo que se llama «metal», «blues» o «country» no acaba en otra familia (N9.422). La carga incremental (51190964212) corre desde las 22:53 UTC.
+que falla no pierde lo leído (N9.403), foto de artista directa de Deezer (N9.531), y lo que se llama «metal», «blues» o «country» no acaba en otra familia (N9.422).
 **Noche del 22-dic:** `artistas.py` partido en seis (N9.559); la web que se rehace sola ya no se guarda en `datos` (N9.81-D-D.3.2: hace falta `python -m scraper.web` tras `ramas superponer`); portadas de reseña para discos que ya
 tienen género (N9.576); fotos retiradas por Deezer (N9.577); combinaciones de filtros al azar contra los datos (N9.578). Las pruebas de pantalla aceptan `DIA=2027-01-01` (así salió N9.579); la ficha en tableta, N9.580. Discogs (descargas) y, desde las 23:03, la API de Deezer responden 403 a GitHub: no insistir ni buscar otra vía.
 **Madrugada del 23-dic:** comparar lo recogido por fuente y mes destapó fuentes a medias que ninguna alarma veía: Pause & Play sin cinco meses de cada año (N9.582), los calendarios de country de 2025 sin leer (N9.583) y
-Stereogum desde marzo de 2026. **Siguiente al acabar la carga 51190964212:** releer enteras solo las fuentes arregladas (N9.584: `semanal.yml`, `ref=main`, `modo=completa`, `motivo`, `solo=…`), porque la incremental solo mira desde el 1-dic.
+Stereogum desde marzo de 2026. La lista principal de country perdía uno de cada cuatro discos (N9.589) y 176 de sus 221 reseñas (N9.591); Wikipedia, Line of Best Fit y Loudwire, renglones (N9.592). Con alarmas.
+**Mañana del 23-dic:** la carga 51190964212 terminó y está publicada (17.820 discos). La puesta al día corta (`modo=recalcular`, 51250366509) reparó 3.077 discos (N9.586). **En marcha la relectura de 31 fuentes** (51252218187, N9.584).
+También el 23-dic: frases de reseña de Glide, Line of Best Fit, Louder Than War y Blues Blast (N9.588), críticas ajenas fuera (N9.594), discografía y biografía de los artistas más escuchados primero
+(N9.538; se ve tras otra carga de artistas) y reseñas con el nombre corto del artista (N9.81-F2-17). Al acabar la relectura: `modo=recalcular` con el código nuevo y mirar `docs/validacion.md`.
+Fuera del catálogo desde el 23-dic: EP que su propia reseña llama así (14) y recopilatorios, maquetas y bandas sonoras que MusicBrainz no conoce (37, `titulo_recopilatorio`); y 25 discos que salían dos veces, unidos (`consolidar._misma_salida`).
+**Publicada el 23-dic a las 07:36 UTC** con permiso del usuario (`aceptar_menos`, una vez). Desde el mensaje 505 un año futuro que baja solo avisa; los años ya llegados siguen parando la publicación.
+Un «1 de enero» de MusicBrainz suele significar «este año» (N9.593): no fiarse de esa fecha.
 Trampa: la carga instala las librerías después de traer el código de `main`; antes usaba la lista vieja de `datos` y se caía con una librería nueva.
 Decidido y medido: los datos siguen en ficheros por pantalla (N9.507, `docs/arquitectura.md`). Las dos cuentas de peticiones cumplidas ya son una (N9.103-7.10).
 Trampa: en GitHub, `playwright install --with-deps` se cuelga si el servidor de Ubuntu va lento; por eso existe `scripts/instalar_chromium.sh`.
@@ -31,7 +37,7 @@ falta que el usuario genere otra. No reescribir el historial sin permiso.
 **Solo los años del catálogo** (22-dic, mensaje 479): no trabajar en 2019 a 2024.
 Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida principal.
 
-**Datos:** la carga completa terminó el 22-dic a las 04:49 UTC y está publicada. La incremental del 22-dic por la noche está en marcha.
+**Datos:** publicada la carga del 22 al 23-dic; en marcha la relectura de 31 fuentes.
 
 **Al acabar un paso:** actualizar este fichero (corregir, no añadir debajo), cerrar la tarea con su prueba y subir.
 

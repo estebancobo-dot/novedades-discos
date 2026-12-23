@@ -89,10 +89,10 @@ def test_las_51_direcciones_revisadas_se_clasifican_bien():
     blancas = {f["web"].split("//")[-1].removeprefix("www."): (f.get("busqueda_inversa") or {}).get("es_resena_blanca", cfg["es_resena_blanca"])
                for f in cargar_yaml("data/fuentes.yaml")["fuentes"] if f.get("web") and f["id"] in cfg["fuentes"]}
     with open(f"{RAIZ}/data/revision_resenas.csv", encoding="utf-8", newline="") as f:
-        filas = list(csv.DictReader(f))
+        filas = [r for r in csv.DictReader(f) if r["veredicto"] != "otro disco"]
     mal = [(r["url"], r["veredicto"]) for r in filas if (r["veredicto"] == "reseña") != es_resena(
         r["titular"], r["url"], cfg["no_es_resena"], blancas.get(r["url"].split("/")[2].removeprefix("www."), cfg["es_resena_blanca"]), r["categorias"].split(), cfg["secciones"])]
-    assert len(filas) == 51 and not mal, mal
+    assert len(filas) == 53 and not mal, mal
     # y las que ya estaban guardadas ni se publican ni se vuelven a poner
     mala, buena = next(iter(no_son_resenas())), next(r["url"] for r in filas if r["veredicto"] == "reseña")
     d = {"resenas": [{"fuente": "x", "url": mala}, {"fuente": "y", "url": buena}]}

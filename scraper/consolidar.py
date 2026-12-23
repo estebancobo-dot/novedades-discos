@@ -16,6 +16,7 @@ import re
 from collections import defaultdict
 
 from .config import cargar_yaml, ruta
+from .fusion import de_relleno
 from .resenas import completar_resenas
 from .util import clave_nombre, fraccion_no_latina, normalizar, similitud
 
@@ -66,11 +67,15 @@ ABREVIATURAS = {"pt": "part", "pts": "parts", "vol": "volume", "vols": "volumes"
 
 def canon(t: str | None, equivalentes: dict | None = None) -> str:
     """Título normalizado y sin abreviaturas ("Pt. III" = "Part III", "Vol. 2" = "Volume 2").
-    'equivalentes' (config) iguala grafías especiales: "ei8ht" = "eight"."""
-    n = " ".join(ABREVIATURAS.get(x, x) for x in normalizar(t).split())
+    'equivalentes' (config) iguala grafías especiales: "ei8ht" = "eight". El número de una parte, volumen o acto, o el del final, en cifras:
+    "Part I" = "Part 1", "Volume Two" = "Volume 2", "Month of May I" = "Month of May 1"."""
+    p = [ABREVIATURAS.get(x, x) for x in normalizar(t).split()]
+    p = [CIFRAS[x] if x in CIFRAS and i and (p[i - 1] in ("volume", "part", "chapter", "act", "book") or i == len(p) - 1) else x for i, x in enumerate(p)]
+    n = " ".join(p)
     return (equivalentes or {}).get(n, n)
 
 
+CIFRAS = {x: str(n) for v in ("i ii iii iv v vi vii viii ix x", "one two three four five six seven eight nine ten") for n, x in enumerate(v.split(), 1)}
 NUMERALES = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "vol", "volume", "part", "pt", "chapter"}
 
 
@@ -87,9 +92,30 @@ def _solo_cambia_el_numero(t1: str, t2: str) -> bool:
     return any(x.isdigit() or x in NUMERALES or x in DISTINTIVAS for x in dif)
 
 
+def _misma_salida(d: dict, breve: str, largo: str, dias: int, equivalentes: dict | None) -> bool:
+    """El disco de MusicBrainz y el mismo leído en otra fuente, que lo escribe distinto (23-dic: unos 40 salían dos veces):
+    con el nombre del grupo delante («Hollywood Vampires at Montreux…»), solo uno dice que es en directo («Stage (Live)»), o solo uno
+    lleva el nombre de la serie («Vaxis – Act III: The Father of Make Believe»)."""
+    a = canon(d.get("artista"), equivalentes)
+    sin = [t[len(a) + 1:] if t.startswith(a + " ") and " " in t[len(a) + 1:] else t for t in (breve, largo)]
+    if sin[0] == sin[1]:
+        return True
+    if dias > 3 or not f" {largo} ".startswith(f" {breve} ") and not f" {largo} ".endswith(f" {breve} "):
+        return False
+    sobra = set(largo.replace(breve, " ", 1).split())
+    if "live" in sobra:
+        return not sobra & (DISTINTIVAS - {"live"})
+    return largo.endswith(breve) and len(breve.split()) >= 3 and not sobra & DISTINTIVAS
+
+
 def _mismo_titulo(d: dict, q: dict, umbral: float, dias_entre: int | None, equivalentes: dict | None = None) -> bool:
     t1, t2 = canon(d.get("titulo"), equivalentes), canon(q.get("titulo"), equivalentes)
     if t1 and t1.replace(" ", "") == t2.replace(" ", ""):      # «Hayward x Dälek» = «HAYWARDxDÄLEK» (la «x» no es un número)
+        return True
+    breve, largo = sorted((t1, t2), key=len)                    # «Dave's Picks Volume 61» = «Dave's Picks Vol. 61: Campus Stadium… 5/25/74» (mismo día)
+    if dias_entre is not None and dias_entre <= 3 and re.search(r" volume \d+$", breve) and re.match(re.escape(breve) + r" (?!\d)", largo):
+        return not DISTINTIVAS & set(largo[len(breve):].split())
+    if t1 and t2 and dias_entre is not None and dias_entre <= 7 and bool(d.get("mbid")) != bool(q.get("mbid")) and _misma_salida(d, breve, largo, dias_entre, equivalentes):
         return True
     if not t1 or not t2 or _solo_cambia_el_numero(t1, t2):
         return False
@@ -116,11 +142,11 @@ def _solo_resenas_posterior(d: dict, q: dict, fa, fb) -> bool:
 
 def _artista_dentro_del_titular(discos: list[dict], dias: int, equivalentes: dict | None = None) -> list[dict]:
     """Un titular leído como artista («Gary Louris Reflects on Love and Time in» – «Dark Country») es el disco de verdad si el catálogo ya
-    tiene, identificado en MusicBrainz, ese mismo título de un artista cuyo nombre entero está dentro del titular: pasa a ser de ese artista
-    y se une a su ficha, con su reseña."""
+    tiene ese mismo título de un artista cuyo nombre entero está dentro del titular: pasa a ser de ese artista y se une a su ficha, con su reseña.
+    También une «Bob Corritore & Friends» con «Bob Corritore» (N9.574)."""
     por_titulo = defaultdict(list)
     for d in discos:
-        if d.get("mbid") and canon(d.get("titulo"), equivalentes):
+        if canon(d.get("titulo"), equivalentes):
             por_titulo[canon(d["titulo"], equivalentes)].append(d)
     out = []
     for d in discos:
@@ -129,8 +155,24 @@ def _artista_dentro_del_titular(discos: list[dict], dias: int, equivalentes: dic
             q for q in por_titulo.get(canon(d.get("titulo"), equivalentes), [])
             if len(normalizar(q.get("artista"))) >= 4 and f" {normalizar(q['artista'])} " in a and normalizar(q["artista"]) != a.strip()
             and _cerca(d, q, dias)]
-        out.append({**d, "artista": buenos[0]["artista"]} if len(buenos) == 1 else d)
+        out.append({**d, "artista": buenos[0]["artista"]} if len({clave_nombre(q["artista"]) for q in buenos}) == 1 else d)
     return out
+
+
+def fecha_por_resenas(d: dict, dias: int = 30, max_dias: int = 400) -> dict:
+    """N9.594: un disco fechado por una reseña o por una lista de fin de año pasa a la primera de sus reseñas («Zero Again», en enero y no en diciembre).
+    N9.593: un 1 de enero que solo significa «este año» («Eliza Gilkyson – Dark Ages», reseñado en agosto) pasa a la fecha de su primera reseña
+    de ese año, como aproximada. Si MusicBrainz dice el día, solo cuando nadie lo reseñó en el primer mes: hay discos que sí salen el 1 de enero."""
+    propias = [r["fecha"] for r in d.get("resenas") or [] if r.get("fecha") and not r["fecha"].endswith("-01-01")]
+    if d.get("fecha_origen") == "reseña" and _fecha(d.get("fecha")):
+        primera = min((f for f in propias if 0 < (_fecha(d["fecha"]) - _fecha(f)).days <= max_dias), default=None)
+        return {**d, "fecha": primera} if primera else d
+    if not de_relleno(d):
+        return d
+    primera = min((f for f in propias if f[:4] == d["fecha"][:4]), default=None)
+    if not primera or (d.get("fecha_exacta") and (_fecha(primera) - _fecha(d["fecha"])).days < dias):
+        return d
+    return {**d, "fecha": primera, "fecha_exacta": False, "fecha_origen": "reseña"}
 
 
 def _cerca(d: dict, q: dict, dias: int) -> bool:
@@ -154,7 +196,7 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
         if m and clave_nombre(a) not in artistas - {clave_nombre(a)} and clave_nombre(m.group(1)) in artistas:
             d = {**d, "artista": m.group(1).strip(), "titulo": f"{m.group(2).strip()} {d.get('titulo') or ''}".strip()}
         reparados.append(d)
-    discos = _artista_dentro_del_titular(reparados, dias_identico, equivalentes)
+    discos = _artista_dentro_del_titular([fecha_por_resenas(d) for d in reparados], dias_identico, equivalentes)
     # 1) mismo MBID
     por_mbid, sin_mbid = {}, []
     for d in discos:
@@ -281,6 +323,11 @@ def quitar_artistas_especiales(discos: list[dict], config: dict) -> list[dict]:
     return discos
 
 
+def ep_segun_resena(d: dict, patrones: list[re.Pattern]) -> bool:
+    """23-dic: la propia revista dice que es un EP («EP This is a 5-song…») y MusicBrainz no dice lo contrario: fuera, como los demás EP."""
+    return not d.get("mbid") and any(rx.search(r.get("frase") or "") for r in d.get("resenas") or [] for rx in patrones)
+
+
 def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict]]:
     """N9.478: (los que se publican, los que no). «No es un disco» = lo que nadie confirma (`sin_confirmar`), lo que descarta `reglas.no_es_disco` o `consolidacion.titulo_no_nuevo`, o un descarte ya revisado a mano
     (data/revision_descartes.csv). `clasificar` aplica lo mismo, pero solo cuando se ejecuta: aquí se usa al generar la web y al validar, para que una regla
@@ -298,9 +345,12 @@ def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict
     fechas_mal = (config.get("reglas") or {}).get("fechas_a_confirmar") or {}
     from .clasificar import correcciones_etiquetas          # import tardío: clasificar importa este módulo
     corr, tope_titulo = correcciones_etiquetas(), float((config.get("reglas") or {}).get("max_no_latino_titulo", 1))
+    rx_ep = [re.compile(p) for k in ("ep_en_descripcion", "ep_en_resena") if (p := (config.get("reglas") or {}).get(k))]
+    recop = (config.get("consolidacion") or {}).get("titulo_recopilatorio")
+    rx_recop = re.compile(recop) if recop else None
     si, no = [], []
     for d in discos:
-        malo = (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados \
+        malo = ep_segun_resena(d, rx_ep) or (rx_recop and not d.get("mbid") and rx_recop.search(d["titulo"] or "")) or (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados \
             or (rx_viejo and rx_viejo.search(d["titulo"] or "")) or sin_confirmar(d, esperas, hoy, fechas_mal) \
             or solo_por_etiquetas_corregidas(d, corr) \
             or fraccion_no_latina(d["titulo"] or "") > tope_titulo

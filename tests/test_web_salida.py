@@ -91,6 +91,22 @@ def test_no_se_publica_una_web_que_ha_perdido_discos(tmp_path, monkeypatch, caps
     assert publica(1000, 6000, contesta=False) and not publica(0, 0, contesta=False)
 
 
+def test_un_ano_futuro_que_baja_avisa_y_no_impide_publicar(tmp_path, monkeypatch, capsys):
+    """Mensaje 505: 2027 bajó de 288 a 241 (rumores con fecha inventada) y paró la web entera. Al llegar ese año ya cuenta como los demás."""
+    import datetime as dt
+    import io
+    import urllib.request
+    discos = lambda n26, n27: [{"fecha": "2026-03-01"}] * n26 + [{"fecha": "2027-03-01"}] * n27
+    monkeypatch.setattr(urllib.request, "urlopen", lambda url, timeout=0: io.BytesIO(json.dumps({"cuentas": manifiesto.cuentas(discos(8500, 288))}).encode()))
+    (tmp_path / "data").mkdir()
+
+    def publica(n26, n27, hoy):
+        manifiesto.escribir_manifiesto(str(tmp_path), "2026-12-23", {}, discos(n26, n27))
+        return manifiesto.comparar_con_publicada(str(tmp_path), "https://x.test/", 10, hoy=hoy) == 0
+    assert publica(8450, 241, dt.date(2026, 12, 23)) and "::warning" in capsys.readouterr().out
+    assert not publica(8450, 241, dt.date(2027, 1, 1)) and not publica(5000, 288, dt.date(2026, 12, 23))
+
+
 def test_con_cero_discos_la_web_y_las_fotos_no_se_tocan(tmp_path, monkeypatch):
     from scraper import portadas
     from scraper.web import comun, principal

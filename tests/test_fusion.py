@@ -90,3 +90,11 @@ def test_reparar_desde_una_copia_guardada_en_git(tmp_path, monkeypatch, capsys):
     assert json.loads((tmp_path / "e.json").read_text()) == {"fuentes": {"klof": 1}, "reparado_desde": "HEAD"}
     guardado["candidato"] = []
     assert fusion.main() == 0 and guardado["candidato"] == [] and "ya se repararon" in capsys.readouterr().out      # una sola vez
+
+
+def test_un_uno_de_enero_de_relleno_no_pisa_una_fecha_buena():
+    """N9.593: «Metalite – Discovery» salió el 25 de septiembre y MusicBrainz decía 1 de enero."""
+    relleno, buena = disco(fecha="2026-01-01", fecha_exacta=True, fecha_origen="musicbrainz"), disco(fecha="2026-09-25", fecha_exacta=True, fecha_origen="fuente")
+    assert not fusion.conviene_fecha_nueva(relleno, buena, HOY) and fusion.conviene_fecha_nueva(buena, relleno, HOY)
+    solo_anio, resena = {**relleno, "fecha_exacta": False}, disco(fecha="2026-08-20", fecha_exacta=False, fecha_origen="reseña")
+    assert not fusion.conviene_fecha_nueva(solo_anio, resena, HOY) and fusion.conviene_fecha_nueva(resena, solo_anio, HOY)
