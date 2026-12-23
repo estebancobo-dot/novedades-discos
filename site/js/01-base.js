@@ -344,8 +344,8 @@ let SIN_VARIANTES = false;
 function srcsetPortada(url) {
   if (!url) return null;
   if (RX_COPIA_PROPIA.test(url)) return SIN_VARIANTES ? null : `${url.replace(/\.webp$/, `-${COPIA_PEQUENA}.webp`)} ${COPIA_PEQUENA}w, ${url} ${COPIA_BASE}w`;
-  // La de 400 px se anuncia como 500: en una tarjeta de 184 px con pantalla de 2,6 el navegador cogía la de 800 (43 KB frente a 16) y a la vista casi no cambia
-  if (RX_ANIO.test(url)) return `${url} 500w, ${url.replace("-400.avif", "-800.avif")} 800w`;
+  // Cada copia con su ancho de verdad (mensaje 506): la de 400 se anunciaba como 500 para ahorrar 27 KB y en un Pixel 9a (tarjeta de 483 px reales) se veía borrosa
+  if (RX_ANIO.test(url)) return `${url} 400w, ${url.replace("-400.avif", "-800.avif")} 800w`;
   if (url.includes("coverartarchive.org") && url.endsWith("front-250")) return `${url} 250w, ${url.slice(0, -3)}500 500w`;
   if (url.includes("dzcdn.net") && url.includes("/250x250-")) return [250, 350, 500].map(n => `${url.replace("/250x250-", `/${n}x${n}-`).replace(/\.jpg$/, ".webp")} ${n}w`).join(", ");   // N9.94 (F6): webp, −46 % de bytes
   if (url.includes("mzstatic.com") && url.includes("/250x250bb")) return [250, 350, 500].map(n => `${url.replace("/250x250bb", `/${n}x${n}bb`)} ${n}w`).join(", ");

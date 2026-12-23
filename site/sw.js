@@ -41,6 +41,8 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  // Mensaje 506: hoja vacía que tarda aposta: mientras falta, el navegador deja en pantalla lo de antes de recargar (guion de index.html, que la quita al estar listo)
+  if (url.pathname.endsWith("/espera.css")) { e.respondWith(new Promise(ok => setTimeout(() => ok(new Response("", { headers: { "content-type": "text/css" } })), 1200))); return; }
   if (/\/(img|portadas-\d+\/p)\/.+\.(avif|webp|jpe?g|png)$/.test(url.pathname) && e.request.destination === "image") { e.respondWith(portadaPropia(e)); return; }
   // N9.74/N9.94: el cascarón se sirve de lo guardado y se actualiza detrás. La página («./» o index.html) se busca sin la cadena de consulta (?lang=…, ?artista=…).
   const cascaron = /\/(i18n\/[a-z]+\.json|icono-\d+\.png|manifest\.webmanifest|js\/[\w-]+\.js|styles\.css)$/.test(url.pathname) || /\/(index\.html)?$/.test(url.pathname) && !/\/d\/|\/artista\//.test(url.pathname);

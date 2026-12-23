@@ -37,7 +37,7 @@ function conectarMas() {
   observadorMas?.disconnect();
   if (mas && "IntersectionObserver" in window) {
     observadorMas = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { observadorMas.disconnect(); mas.click(); } },
-      { rootMargin: "600px 0px" });
+      { rootMargin: `${MARGEN_FOTOS}px 0px` });
     observadorMas.observe(mas);
   }
   const masProx = $("#masProx");

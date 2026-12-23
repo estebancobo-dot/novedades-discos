@@ -678,27 +678,27 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const origenTxt = await p.locator('.artista-cab .a-origen').first().innerText().catch(() => '');
     const filas = await p.locator('.discografia li').count();
     comprobar(origenTxt.includes(artUno.artistas[0].ciudad), `página del artista: origen «${origenTxt}»`, 'D2');
-    const suyas = artUno.artistas[0].discografia.filter(x => claseD(x) === tipoAbre(artUno)).length;      // N9.529: se abre en «Álbumes»
-    comprobar(filas >= Math.min(12, suyas) && filas <= suyas, `página del artista: discografía de MusicBrainz (${filas} de ${suyas} del tipo «${tipoAbre(artUno)}»)`, 'D3');
+    const resto = artUno.artistas[0].discografia.filter(x => !x.id), abre = ['album', 'ep', 'directo', 'recopilatorio', 'otro'].find(k => resto.some(d => claseD(d) === k)), suyas = resto.filter(x => claseD(x) === abre).length;      // N9.529: se abre en «Álbumes»; los nuestros van arriba (mensaje 506)
+    comprobar(filas >= Math.min(12, suyas) && filas <= suyas, `página del artista: discografía de MusicBrainz (${filas} de ${suyas} del tipo «${abre}»)`, 'D3');
   } else { aceptacion(false, 'página del artista: origen (aún sin datos de artistas: fase artistas)', 'D2'); aceptacion(false, 'discografía (aún sin datos de artistas)', 'D3'); }
-  // X24: en la discografía, los discos reseñados (enlace) se distinguen por color y por una marca
-  const artNuestro = archivosArt.find(x => x.artistas.length === 1 && x.artistas[0].discografia?.some(d => d.id && claseD(d) === tipoAbre(x)));
+  // X24: los discos que tenemos se distinguen: van en su bloque, delante, y no se repiten en el resto de la discografía (mensaje 506; antes, mezclados con un punto)
+  const artNuestro = archivosArt.find(x => x.artistas.length === 1 && x.artistas[0].discos.length && x.artistas[0].discografia?.some(d => d.id) && x.artistas[0].discografia.filter(d => !d.id).length >= 3);
   if (artNuestro) {
     await p.goto(`${BASE}?artista=${encodeURIComponent(artNuestro.nombre)}`, { waitUntil: 'networkidle' });
-    await p.locator('.discografia li.nuestro').first().waitFor({ timeout: 8000 }).catch(() => {});
-    const r = await p.evaluate(() => { const a = document.querySelector('.discografia li.nuestro .enlace-filtro'), b = document.querySelector('.discografia li:not(.nuestro) .d-titulo');
-      return a ? { color: getComputedStyle(a).color, marca: getComputedStyle(a, '::before').content, otro: b ? getComputedStyle(b).color : null, resto: getComputedStyle(document.body).color } : null; });
-    comprobar(!!r && r.marca !== 'none' && r.marca !== 'normal' && r.color !== r.resto && (!r.otro || r.otro !== r.color), `discografía: el disco reseñado tiene color propio (${r && r.color}) y marca (${r && r.marca}), distinto del no reseñado (${r && r.otro})`, 'X24');
+    await p.locator('.discografia li').first().waitFor({ timeout: 8000 }).catch(() => {});
+    const r = await p.evaluate(() => { const c = [...document.querySelectorAll('.semana .tarjeta')], d = document.querySelector('.discografia');
+      return { n: c.length, delante: !!d && c.every(x => x.compareDocumentPosition(d) & 4), repetidos: c.filter(x => d?.querySelector(`[data-id="${CSS.escape(x.dataset.id)}"]`)).length }; });
+    comprobar(r.n > 0 && r.delante && r.repetidos === 0, `página del artista: los ${r.n} discos nuestros de ${artNuestro.nombre} van delante de su discografía (${r.delante}) y sin repetirse (${r.repetidos})`, 'X24');
   } else aceptacion(false, 'discografía con discos reseñados (aún sin datos de artistas)', 'X24');
   // X34: cada fila de la discografía lleva portada (o marcador), año; los discos nuestros, reseñas y nota; y a 360 px nada se sale
   if (artNuestro) {
     const vistaAntes = p.viewportSize();
     await p.setViewportSize({ width: 360, height: 780 });
     await p.goto(`${BASE}?artista=${encodeURIComponent(artNuestro.nombre)}`, { waitUntil: 'domcontentloaded' });
-    await p.locator('.discografia li.nuestro').first().waitFor({ timeout: 15000 }).catch(() => {});
-    const r = await p.evaluate(() => { const f = [...document.querySelectorAll('.discografia li')], n = f.filter(l => l.classList.contains('nuestro'));
-      return { filas: f.length, conPortada: f.filter(l => l.querySelector('.d-port')?.getBoundingClientRect().width >= 140).length, grises: n.filter(l => POR_ID[l.dataset.id]?.portada && !l.querySelector('.d-port img')).length, anioCortado: f.filter(l => { const e = l.querySelector('.d-anio'); return e && e.scrollWidth > e.clientWidth + 1; }).length, conAnio: f.filter(l => l.querySelector('.d-anio')?.textContent.trim()).length,
-        hayNota: n.some(l => l.querySelector('.d-nota .nota-caja')),
+    await p.locator('.discografia li').first().waitFor({ timeout: 15000 }).catch(() => {});
+    const r = await p.evaluate(() => { const f = [...document.querySelectorAll('.discografia li')], n = [...document.querySelectorAll('.semana .tarjeta')];
+      return { filas: f.length, conPortada: f.filter(l => l.querySelector('.d-port')?.getBoundingClientRect().width >= 140).length, grises: n.filter(l => POR_ID[l.dataset.id]?.portada && !l.querySelector('.portada img')).length, anioCortado: f.filter(l => { const e = l.querySelector('.d-anio'); return e && e.scrollWidth > e.clientWidth + 1; }).length, conAnio: f.filter(l => l.querySelector('.d-anio')?.textContent.trim()).length,
+        hayNota: n.some(l => l.querySelector('.nota-caja')),
         ancho: document.documentElement.scrollWidth, vista: innerWidth }; });
     comprobar(r.filas > 0 && r.conPortada === r.filas && r.grises === 0 && r.anioCortado === 0 && r.conAnio === r.filas && r.ancho <= r.vista + 1, `N9.117: discografía: ${r.filas} discos, todos con portada grande, ≥ 140 px (${r.conPortada}; nuestros sin su foto ${r.grises}; años cortados ${r.anioCortado}) y año (${r.conAnio}); a 360 px no se sale (${r.ancho} de ${r.vista})`, 'X34');
     await p.setViewportSize(vistaAntes);
@@ -3044,7 +3044,7 @@ if (corre('C') && art88) {
   const r = await p.evaluate(() => { const q = s => [...document.querySelectorAll(s)].filter(x => x.offsetParent).map(x => x.getBoundingClientRect());
     const peq = [...document.querySelectorAll('main button, main a, main select, main input, header button, header a')].filter(x => x.offsetParent && getComputedStyle(x).display !== 'inline')
       .map(x => [x, x.getBoundingClientRect()]).filter(([x, b]) => b.height < 23.5 || b.width < 23.5).map(([x, b]) => `${x.tagName}.${(x.className + '').split(' ')[0]}:${Math.round(b.width)}x${Math.round(b.height)}`);
-    const sel = q('main select').map(b => Math.round(b.height)), filas = q('.discografia li.nuestro').map(b => Math.round(b.height)), enl = q('.a-enlaces a').map(b => Math.round(b.height));
+    const sel = q('main select').map(b => Math.round(b.height)), filas = q('.semana .tarjeta').map(b => Math.round(b.height)), enl = q('.a-enlaces a').map(b => Math.round(b.height));
     const cab = document.querySelector('.artista-cab').getBoundingClientRect(), foto = document.querySelector('.artista-cab .a-foto')?.getBoundingClientRect();
     return { ancha: foto ? Math.round(foto.width) : 412, peq, sel, filas, enl, cab: Math.round(cab.height - (foto?.height || 0)), cabDet: [...document.querySelectorAll('.artista-cab .a-izq > *, .artista-cab .a-der > *, .artista-cab .a-ficha > *')].map(e => (e.dataset.seccion || e.className || e.tagName) + ':' + Math.round(e.getBoundingClientRect().height)).join(' '), desborda: document.documentElement.scrollWidth - innerWidth, firstCell: document.querySelector('.a-resumen dt')?.textContent, listasTxt: [...document.querySelectorAll('.a-resumen dt')].map(e => e.textContent.trim()) }; });
   comprobar(r.peq.length === 0 && r.sel.every(h => h >= 36) && r.filas.every(h => h >= 44) && r.enl.every(h => h >= 44) && r.desborda <= 0, `N9.88 (A5): sin controles < 24 px (${r.peq.join(', ') || 'ninguno'}); selectores ${r.sel.join('/')} px ≥ 36; filas nuestras ${r.filas.join('/')} px y enlaces ${r.enl.join('/')} px ≥ 44; desborde ${r.desborda}`, 'X126');

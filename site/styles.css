@@ -882,6 +882,7 @@ label.con-resenas { display: flex; align-items: center; gap: 8px; min-height: 44
 .artista-cab .aviso { font-size: 13px; }
 
 /* N9.46: al recargar una ficha o un artista no se ve primero el listado inicial: se enseña «Cargando…» */
+html.recarga :is(*, ::before, ::after, ::backdrop) { animation: none !important; transition: none !important; }      /* mensaje 506: al recargar nada vuelve a entrar con su animación */
 html.sin-previa .previa { display: none !important; }
 html.sin-previa #contenido:has(.previa) #estado { display: block; }
 
@@ -927,8 +928,7 @@ small { font-size: 13px; }
 
 /* N9.88 (A1–A16, docs/web.md «Detalle de artista»): página del artista revisada con medidas en móvil 412 y escritorio 1280 */
 .solo-lectores { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.a-nombre:focus { outline: none; }
-.a-nombre:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 4px; }
+#contenido :is(h1, h2)[tabindex="-1"]:focus { outline: none; }      /* mensaje 506: el foco lo pone la web para los lectores de pantalla; no es un control: sin recuadro */
 .vacio-caja .a-nombre { font-size: 24px; margin: 4px 0 8px; }
 /* A6: cabecera más corta en el móvil (resumen en dos columnas compactas) */
 .a-resumen { gap: 6px 14px; margin: 8px 0 4px; padding: 8px 0; }
@@ -1056,6 +1056,7 @@ button.f-ins { cursor: pointer; }
   dialog#ficha[open] { animation: ficha-entra .18s cubic-bezier(.2, .8, .2, 1); }
   dialog#ficha[open]::backdrop { animation: ficha-fondo .18s ease-out; }
 }
+dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estaba abierta antes de recargar */
 @keyframes ficha-entra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes ficha-fondo { from { opacity: 0; } to { opacity: 1; } }
 

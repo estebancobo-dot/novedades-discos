@@ -57,4 +57,4 @@ async function abrir(page, caso, datos) {
   if (toque) await page.locator(toque).first().click();
   await page.waitForFunction(() => document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
 }
-module.exports = { test, expect: base.expect, CASOS, preparar, abrir };
+module.exports = { test, expect: base.expect, PUNTO, CASOS, preparar, abrir };

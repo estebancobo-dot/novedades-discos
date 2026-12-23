@@ -1,0 +1,49 @@
+// Mensaje 506: lo que vio el usuario en su móvil y ninguna prueba miraba: la recarga (con el trabajador de la web y las fotos ya guardadas), la nitidez a la
+// densidad de su pantalla (2,6; las demás pruebas van a 1), el recuadro al venir del buscador y qué discos del artista son nuestros.
+const { test, expect, PUNTO } = require('./web.cjs');
+const buscaYabre = async (page, texto, cual) => { await page.goto('./'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'));
+  await page.locator('#q').click(); await page.locator('#q').pressSequentially(texto, { delay: 20 }); await page.locator(cual).first().click(); };
+
+for (const [nombre, ruta, y] of [['la portada', './', 0], ['la lista a media altura', './', 2500], ['un artista', './?artista=Metallica', 0], ['una ficha', 'ficha', 0]])
+  test(`recargar ${nombre}: lo primero que se pinta ya está en su sitio y con sus fotos`, async ({ browser, baseURL, datos }, info) => {
+    test.skip(!/movil-es|escritorio/.test(info.project.name), 'ni el idioma ni el ancho cambian la recarga');
+    const { viewport, isMobile, hasTouch, userAgent } = info.project.use, c = await browser.newContext({ baseURL, viewport, isMobile, hasTouch, userAgent, locale: 'es-ES', serviceWorkers: 'allow' });
+    await c.route(u => u.hostname !== new URL(baseURL).hostname, r => r.request().resourceType() === 'image' ? r.fulfill({ body: PUNTO, contentType: 'image/png', headers: { 'cache-control': 'max-age=600' } }) : r.abort());
+    const p = await c.newPage(), dir = ruta === 'ficha' ? `./#disco=${datos.inicio.discos.find(d => d.portada && d.n_resenas > 1).id}` : ruta;
+    await p.goto(dir); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.waitForLoadState('networkidle');
+    await p.evaluate(a => scrollTo(0, a), y); await p.waitForLoadState('networkidle'); await p.waitForTimeout(500);
+    // el primer requestAnimationFrame no llega hasta que el navegador puede pintar: es el primer fotograma que se ve
+    await p.addInitScript(() => requestAnimationFrame(() => { const f = document.querySelector('#ficha[open]'), v = [...(f || document).querySelectorAll('.portada img, .f-portada img, .a-foto img')].filter(i => { const r = i.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && r.width; });
+      window.PRIMERO = { y: Math.round(scrollY), fotos: v.length, sinCargar: v.filter(i => !i.complete).length, cargando: !!document.querySelector('#estado, .previa, .a-cargando') || document.querySelector('#contenido').children.length === 0, ficha: !!f }; }));
+    await p.reload(); await p.waitForFunction(() => window.PRIMERO);
+    const r = await p.evaluate(() => window.PRIMERO);
+    expect(Math.abs(r.y - await p.evaluate(() => scrollY)), JSON.stringify(r)).toBeLessThanOrEqual(40);
+    expect(r).toMatchObject({ sinCargar: 0, cargando: false, ficha: ruta === 'ficha' }); expect(r.fotos).toBeGreaterThan(0);
+    await c.close();
+  });
+
+test('las portadas se piden a la resolución de la pantalla', async ({ browser, baseURL }, info) => {
+  test.skip(info.project.name !== 'movil-es', 'es la pantalla de 2,6 la que lo necesita');
+  const c = await browser.newContext({ baseURL, viewport: { width: 412, height: 915 }, deviceScaleFactor: 2.625, isMobile: true, serviceWorkers: 'block' }), p = await c.newPage();
+  await p.goto('./?anio=2025&orden=mejor'); await p.waitForFunction(() => document.querySelectorAll('#contenido .portada img').length > 8 && !document.querySelector('.previa')); await p.waitForTimeout(800);
+  const r = await p.evaluate(() => [...document.querySelectorAll('#contenido .portada img')].filter(i => i.currentSrc && i.getBoundingClientRect().top < innerHeight * 2).map(i => {
+    const juego = i.srcset.split(', ').map(x => x.split(' ')), hace = i.getBoundingClientRect().width * devicePixelRatio, real = u => +(/-(\d+)\.avif$/.exec(u) || /\/(\d+)x\d+-/.exec(u) || [])[1] || 0;
+    return { u: i.currentSrc, da: real(i.currentSrc), mayor: Math.max(0, ...juego.map(x => real(x[0]))), hace: Math.round(hace) }; }).filter(x => x.da));
+  expect(r.length, 'portadas con medida conocida').toBeGreaterThan(2);
+  expect(r.filter(x => x.da < x.hace * 0.98 && x.mayor > x.da), 'estiradas teniendo una mayor').toEqual([]);
+  await c.close();
+});
+
+test('al abrir un artista o un disco desde el buscador no queda ningún recuadro', async ({ page, datos }) => {
+  const d = datos.inicio.discos.find(x => /^[a-z]{5,}( [a-z]+)*$/i.test(x.artista) && /^[a-z]{4,}( [a-z]+)*$/i.test(x.titulo) && x.portada);
+  const recuadro = () => page.evaluate(() => { const a = document.activeElement; return a === document.body ? 'none' : getComputedStyle(a).outlineStyle; });
+  await buscaYabre(page, d.artista, '#sugerencias [data-ir-artista], #sugerencias [role=option]:not([data-id])'); await expect(page.locator('.a-nombre')).toBeVisible(); expect(await recuadro()).toBe('none');
+  await buscaYabre(page, `${d.titulo} ${d.artista}`, '#sugerencias [data-id]'); await expect(page.locator('#ficha')).toBeVisible(); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy'); expect(await recuadro()).toBe('none');
+});
+
+test('en la página del artista, los discos que tenemos van primero, juntos y sin repetirse abajo', async ({ page }) => {
+  await page.goto('./?artista=Metallica'); await expect(page.locator('[data-seccion="discografia"]')).toBeVisible();
+  const r = await page.evaluate(() => { const s = document.querySelector('[data-seccion="artista-discos"]'), g = document.querySelector('[data-seccion="discografia"]'), ids = l => [...l].map(x => x.dataset.id).filter(Boolean);
+    return { titulo: s.querySelector('h2').textContent.trim(), n: s.querySelectorAll('.tarjeta').length, antes: s.getBoundingClientRect().top < g.getBoundingClientRect().top, repetidos: ids(g.querySelectorAll('li[data-id]')).filter(i => ids(s.querySelectorAll('.tarjeta')).includes(i)), abajo: g.querySelectorAll('li').length }; });
+  expect(r.titulo).toMatch(/^(En Cara A|On Side A)/); expect(r.n).toBeGreaterThan(1); expect(r).toMatchObject({ antes: true, repetidos: [] }); expect(r.abajo).toBeGreaterThan(5);
+});
