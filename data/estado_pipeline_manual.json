@@ -1,7 +1,7 @@
 {
  "modo": "completa",
  "inicio": "2026-12-23T04:51:37+00:00",
- "terminada": false,
+ "terminada": true,
  "fases": {
   "recoger": {
    "estado": "hecha",
@@ -133,5 +133,6 @@
    "codigo": "b5959806ee",
    "fecha": "2026-12-23T04:51:37+00:00"
   }
- ]
+ ],
+ "fin": "2026-12-23T04:54:02+00:00"
 }
