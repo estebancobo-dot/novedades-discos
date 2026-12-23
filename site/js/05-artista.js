@@ -246,7 +246,7 @@ function pintarArtista(lista, main) {
     ${falloFicha ? `<p class="aviso a-sin-mb" data-seccion="a-ficha-error" role="status">${t("artista.ficha_error")} <button class="chip chip-sm" data-reintentar-ficha>${t("estado.reintentar")}</button></p>` : ""}`;
   // Mensaje 506: los discos que tenemos, primero y juntos («En Cara A»); detrás, `disc`: el resto de su discografía, sin repetirlos. Antes iban mezclados y no se sabía cuáles eran
   const bloque = (titulo, lista2, clave, disc = "") => {
-    const prox = lista2.filter(d => d.fecha > HOY), publ = lista2.filter(d => d.fecha <= HOY), ver = (estado.discografiaEntera || "").includes("cara-a") ? publ.length : 12;
+    const prox = lista2.filter(d => d.fecha > HOY), publ = lista2.filter(d => d.fecha <= HOY);
     let h = "";
     if (prox.length) h += `<section class="semana" data-seccion="${clave}-proximos"><h2><span>${titulo ? esc(titulo) + " · " : ""}${t("inicio.proximos")}</span><span>${prox.length}</span></h2>
       <div class="rejilla">${prox.reverse().map(tarjeta).join("")}</div></section>`;
@@ -254,8 +254,7 @@ function pintarArtista(lista, main) {
     if (publ.length) h += `<section class="semana" data-seccion="${clave}-discos"><h2><span>${titulo ? esc(titulo) + " · " : ""}${t("artista.en_cara_a")}</span><span>${publ.length}</span></h2>
       ${publ.length >= 3 ? `<label class="d-orden a-orden">${t("dorden.cara_a")} <select data-artista-orden>${["fecha", "nota", "destacados"].map(k =>
         `<option value="${k}"${k === (estado.artistaOrden || "fecha") ? " selected" : ""}>${t("aorden." + k)}</option>`).join("")}</select></label>` : ""}
-      <div class="rejilla">${publ.slice(0, ver).map(tarjeta).join("")}</div>
-      ${publ.length > ver ? `<button class="mas" data-discografia="cara-a">${t("artista.cara_a_todos", { n: publ.length })}</button>` : ""}</section>`;
+      <div class="rejilla">${publ.map(tarjeta).join("")}</div></section>`;
     return h + disc;
   };
   if (homonimos.length > 1) {        // cada homónimo con su origen, su foto, sus discos y su discografía

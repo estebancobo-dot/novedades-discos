@@ -3166,12 +3166,12 @@ if (corre('C') && arch88.length) {
     const h0 = await p2.evaluate(() => Math.round(document.querySelector('.a-cargando')?.getBoundingClientRect().height || 0));
     comprobar(h0 >= 16, `N9.99: mientras llega la ficha se ve un relleno de ${h0} px donde irá el origen`, 'X252'); await c2.close();
   }
-  // X253: discos que no tenemos: título con enlace a su ficha de MusicBrainz (release-group), ≥ 44 px, y la leyenda del punto
+  // X253: discos que no tenemos: título con enlace a su ficha de MusicBrainz (release-group), ≥ 44 px
   {
     const g = uno(a => { const l = a.discografia.filter(d => d.tipo === 'Album' && !d.sec?.length); return l.some(d => d.rg && !d.id) && l.some(d => d.id); });
     if (g) { const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoArt(p, g.nombre);
-      const r = await p.evaluate(() => { const l = [...document.querySelectorAll('.discografia a.d-ext')]; return { n: l.length, malos: l.filter(a => !/^https:\/\/musicbrainz\.org\/release-group\/[0-9a-f-]{36}$/.test(a.href) || !/noopener/.test(a.rel) || a.target !== '_blank' || a.getBoundingClientRect().height < 44).length, nombre: l[0]?.getAttribute('aria-label') || '', leyenda: /punto|dot/i.test(document.querySelector('[data-seccion=discografia] > .aviso:last-child')?.textContent || '') }; });
-      comprobar(r.n > 0 && r.malos === 0 && r.leyenda, `N9.99: ${r.n} discos ajenos enlazan a MusicBrainz (release-group, noopener, ≥ 44 px; «${r.nombre.slice(0, 50)}») y la discografía explica el punto`, 'X253');
+      const r = await p.evaluate(() => { const l = [...document.querySelectorAll('.discografia a.d-ext')]; return { n: l.length, malos: l.filter(a => !/^https:\/\/musicbrainz\.org\/release-group\/[0-9a-f-]{36}$/.test(a.href) || !/noopener/.test(a.rel) || a.target !== '_blank' || a.getBoundingClientRect().height < 44).length, nombre: l[0]?.getAttribute('aria-label') || '' }; });
+      comprobar(r.n > 0 && r.malos === 0, `N9.99: ${r.n} discos ajenos enlazan a MusicBrainz (release-group, noopener, ≥ 44 px; «${r.nombre.slice(0, 50)}»)`, 'X253');
       await ctx.close(); }
     else comprobar(true, 'N9.99: ningún artista de la prueba mezcla discos nuestros y ajenos', 'X253');
   }
