@@ -19,6 +19,7 @@ import time
 import urllib.parse
 from collections import Counter
 
+from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo, clasificar_disco
 from . import datos_io
 from . import cache_almacen
@@ -245,7 +246,7 @@ class Extras:
         hoy = dt.date.today()
         return f - dt.timedelta(days=int(v.get("antes_dias", 7))) <= hoy <= f + dt.timedelta(days=int(v.get("despues_dias", 14)))
 
-    def deezer(self, artista: str, titulo: str, fecha: str | None = None) -> dict:
+    def deezer(self, artista: str, titulo: str, fecha: str | None = None, sin_portada: bool = False) -> dict:
         """Disco en Deezer (API pública, sin clave): enlace, tipo (album/ep/single),
         fecha, pistas y portada. Sirve también para el reproductor de 30 s."""
         k = f"dz:{normalizar(artista)}|{normalizar(titulo)}"
@@ -259,7 +260,8 @@ class Extras:
         # y si se buscó antes de que saliera el disco, se vuelve a buscar en cuanto sale (4-dic: 228 sin portada)
         hoy_iso = dt.date.today().isoformat()
         buscado_antes = bool(previo and fecha and previo.get("_no", "") < fecha <= hoy_iso)
-        if previo is not None and not adelanto and not buscado_antes and not self._toca_reintentar_deezer(previo, fecha, dias):
+        otra_vez = sin_portada and bool(previo) and int(previo.get("v") or 1) < VERSION_BUSCAR_DEEZER      # N9.596: una vez más con la comparación nueva, solo los que no tienen foto
+        if previo is not None and not adelanto and not buscado_antes and not otra_vez and not self._toca_reintentar_deezer(previo, fecha, dias):
             return {}
         mejor, puntos = None, 0.0
         # primero la búsqueda exacta (artista y disco); si no da nada, la libre (Deezer es estricto con los signos)
@@ -270,6 +272,8 @@ class Extras:
             for a in d.get("data", []):
                 st, sa = similitud(a.get("title"), titulo), similitud((a.get("artist") or {}).get("name"), artista)
                 p = st + sa + 0.001 * {"album": 2, "ep": 1}.get(a.get("record_type"), 0)      # con el mismo nombre, el álbum antes que su sencillo
+                if sa >= self.parecido and st < self.parecido and mismo_titulo_escrito(a.get("title"), titulo, artista):
+                    st, p = self.parecido, self.parecido + sa
                 if min(st, sa) >= self.parecido and p > puntos:
                     mejor, puntos = a, p
             if mejor:
@@ -282,7 +286,7 @@ class Extras:
                     st, sa = similitud(a.get("title"), tit2), similitud((a.get("artist") or {}).get("name"), art2)
                     if min(st, sa) >= self.parecido and st + sa > puntos:
                         mejor, puntos = a, st + sa
-        res = {"_no": dt.date.today().isoformat()}
+        res = {"_no": dt.date.today().isoformat(), "v": VERSION_BUSCAR_DEEZER}
         if mejor:
             res = self._ficha_deezer(mejor)
         elif adelanto:
@@ -434,7 +438,33 @@ def fusionar_etiquetas_extra(previas: list[dict] | None, nuevas: list[dict]) -> 
     return salida
 
 
+VERSION_BUSCAR_DEEZER = 2      # súbela al mejorar la comparación de títulos: los discos sin portada que «no estaban en Deezer» se buscan una vez más
+
+
+def mismo_titulo_escrito(a: str | None, b: str | None, artista: str | None = None) -> bool:
+    """El mismo título escrito de otra forma, sin contar espacios («A T M O S P H E R I C S»), el artículo inicial («The Statesboro Revue») ni el nombre del
+    artista delante («Sammy Hagar & The Best of All Worlds Band – The Residency»). No vale lo que cambia palabras o números («Vol. 1» y «Vol. 2»)."""
+    def pelado(t):
+        t = t or ""
+        t = normalizar(t.replace(" ", "") if re.fullmatch(r"(\S )+\S", t) else t)      # letras sueltas
+        if art := normalizar(artista):
+            t = re.sub(rf"^{re.escape(art)}s? (?=.)", "", t)
+        return re.sub(r"^(and |the )+", "", t).replace(" ", "")
+    x, y = pelado(a), pelado(b)
+    return len(x) >= 4 and x == y
+
+
 VERSION_PORTADA_PAGINA = 2     # súbela al mejorar lectores.portada_de_pagina: lo recordado como «sin portada» se vuelve a mirar (Empath, N9.576)
+
+
+def portada_de_bandcamp(d: dict, bc, candado) -> str | None:
+    """N9.596: sin foto en ningún otro sitio, la de su página de Bandcamp, si MusicBrainz enlaza esa página (63 de los 721 sin portada, 23-dic). De una en una:
+    el ritmo permitido es una página cada 4 s."""
+    url = (d.get("enlaces") or {}).get("bandcamp") or ""
+    if "/album/" not in url:
+        return None
+    with candado:
+        return (bc.disco(d.get("titulo"), url, None) or {}).get("portada")
 
 
 def portada_de_resena(d: dict, nav, roles: dict, vistas: dict | None = None, dias: int = 180) -> str | None:
@@ -550,6 +580,13 @@ def main():
     usar_canciones = usar_deezer and cfg.get("deezer", {}).get("canciones", True)
     roles = {f["id"]: f.get("rol") for f in (cargar_yaml(R["fuentes"]).get("fuentes") or []) if f.get("id")}
 
+    cfg_bc = config["enriquecimiento"].get("bandcamp") or {}
+    bc = Bandcamp(nav, ruta(R["cache_bandcamp"]), int(cfg_bc.get("max_paginas_por_ejecucion", 500)), reintento_error_dias=int(cfg_bc.get("reintento_error_dias", 30))) \
+        if cfg_bc.get("activo") else None
+    if bc:
+        registrar(bc.guardar)
+    candado_bc = threading.Lock()
+
     def procesar(d) -> tuple[int, int]:
         """→ (1 si estaba sin subgénero, 1 si las etiquetas extra se lo dieron)."""
         if not d.get("mbid_artistas") and por_nombre.get(normalizar(d.get("artista"))):
@@ -562,7 +599,7 @@ def main():
                 if lista:
                     fusionar_resenas(d, lista, ag["id"])
         if usar_deezer:                          # a todos: enlace, tipo, reproductor y portada
-            dz = ex.deezer_exacto((d.get("enlaces") or {}).get("deezer"), d["artista"], d["titulo"]) or ex.deezer(d["artista"], d["titulo"], d.get("fecha"))
+            dz = ex.deezer_exacto((d.get("enlaces") or {}).get("deezer"), d["artista"], d["titulo"]) or ex.deezer(d["artista"], d["titulo"], d.get("fecha"), not d.get("portada"))
             if dz:
                 poner_deezer(d, dz)
                 d.setdefault("enlaces", {}).setdefault("deezer", dz.get("url"))
@@ -577,6 +614,10 @@ def main():
             pr = portada_de_resena(d, nav, roles, ex.cache, int(cfg.get("portada_resena_dias", 180)))  # J1: la carátula de la página de su reseña; a todos, también a los que ya tienen género (N9.576)
             if pr:
                 d["portada"], d["portada_origen"] = pr, "resena"
+        if not d.get("portada") and not (d.get("deezer") or {}).get("portada") and bc:
+            pb = portada_de_bandcamp(d, bc, candado_bc)
+            if pb:
+                d["portada"], d["portada_origen"] = pb, "bandcamp"
         r = clasificar_disco(d, tax, mapeo, Counter(), {})
         utiles = [s for s in r["subgeneros"] if not tax.sub[s]["frontera"]]
         if utiles and not cfg.get("todos"):
@@ -638,6 +679,8 @@ def main():
                 ex.guardar()
                 datos_io.escribir(config, "candidato", candidatos)     # atómico; el almacén solo reescribe los meses que cambian
     ex.guardar()
+    if bc:
+        bc.guardar()
     datos_io.escribir(config, "candidato", candidatos)   # atómico (R2/E5); almacén: solo los meses que cambian
     datos_io.terminar(config, "enriquecer")
     estado_p = ruta(R["estado_fuentes"])

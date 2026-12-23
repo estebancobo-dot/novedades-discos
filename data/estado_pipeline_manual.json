@@ -1,76 +1,76 @@
 {
  "modo": "incremental",
- "inicio": "2026-12-23T12:46:05+00:00",
+ "inicio": "2026-12-23T14:04:03+00:00",
  "terminada": true,
  "fases": {
   "recoger": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T12:46:05+00:00"
+   "fin": "2026-12-23T14:04:03+00:00"
   },
   "enriquecer": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T12:46:05+00:00"
+   "fin": "2026-12-23T14:04:03+00:00"
   },
   "criticas": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T12:46:05+00:00"
+   "fin": "2026-12-23T14:04:03+00:00"
   },
   "busqueda_inversa": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T12:46:05+00:00"
+   "fin": "2026-12-23T14:04:03+00:00"
   },
   "clasificar": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T12:46:05+00:00"
+   "fin": "2026-12-23T14:04:03+00:00"
   },
   "mapear": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T12:46:05+00:00"
+   "fin": "2026-12-23T14:04:03+00:00"
   },
   "clasificar_2": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T12:46:05+00:00"
+   "fin": "2026-12-23T14:04:03+00:00"
   },
   "artistas": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T12:46:05+00:00"
+   "fin": "2026-12-23T14:04:03+00:00"
   },
   "informe": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T12:46:05+00:00"
+   "fin": "2026-12-23T14:04:03+00:00"
   },
   "referencias": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T12:46:05+00:00"
+   "fin": "2026-12-23T14:04:03+00:00"
   },
   "validar": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T12:46:05+00:00"
+   "fin": "2026-12-23T14:04:03+00:00"
   },
   "auditoria": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T12:46:05+00:00"
+   "fin": "2026-12-23T14:04:03+00:00"
   },
   "portadas": {
    "estado": "hecha",
-   "inicio": "2026-12-23T12:46:05+00:00",
-   "segundos": 227,
-   "estimado_seg": 17,
-   "fin": "2026-12-23T12:49:56+00:00",
+   "inicio": "2026-12-23T14:04:03+00:00",
+   "segundos": 309,
+   "estimado_seg": 227,
+   "fin": "2026-12-23T14:09:21+00:00",
    "pasadas": 1,
-   "desviacion_pct": 1235.3,
+   "desviacion_pct": 36.1,
    "servicios": {
     "estebancobo-dot.github.io": {
      "red": 4,
@@ -78,47 +78,75 @@
      "304": 0,
      "404_cache": 0,
      "errores": 0,
-     "ms": 8054,
+     "ms": 8092,
      "bytes": 1357815,
      "hallados": 4
     },
-    "f4.bcbits.com": {
-     "red": 93,
-     "cache": 0,
-     "304": 0,
-     "404_cache": 0,
-     "errores": 0
-    },
-    "americanahighways.org": {
-     "red": 20,
-     "cache": 0,
-     "304": 0,
-     "404_cache": 0,
-     "errores": 0
-    },
-    "distortedsoundmag.com": {
-     "red": 6,
+    "americana-uk.com": {
+     "red": 83,
      "cache": 0,
      "304": 0,
      "404_cache": 0,
      "errores": 0
     },
     "bluesblastmagazine.com": {
-     "red": 24,
-     "cache": 0,
-     "304": 0,
-     "404_cache": 0,
-     "errores": 0
-    },
-    "americana-uk.com": {
-     "red": 19,
+     "red": 92,
      "cache": 0,
      "304": 0,
      "404_cache": 0,
      "errores": 0
     },
     "getreadytorock.me.uk": {
+     "red": 28,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "klofmag.com": {
+     "red": 19,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "distortedsoundmag.com": {
+     "red": 7,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "angrymetalguy.com": {
+     "red": 14,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "storage.ghost.io": {
      "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "metalplanetmusic.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "bluesrockreview.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "folking.com": {
+     "red": 1,
      "cache": 0,
      "304": 0,
      "404_cache": 0,
@@ -130,34 +158,27 @@
      "304": 0,
      "404_cache": 0,
      "errores": 0
-    },
-    "angrymetalguy.com": {
-     "red": 1,
-     "cache": 0,
-     "304": 0,
-     "404_cache": 0,
-     "errores": 0
     }
    },
-   "peticiones": 171,
+   "peticiones": 255,
    "cache_nuevos": 0
   },
   "web": {
    "estado": "hecha",
-   "inicio": "2026-12-23T12:50:01+00:00",
-   "segundos": 49,
-   "estimado_seg": 31,
-   "fin": "2026-12-23T12:50:53+00:00",
+   "inicio": "2026-12-23T14:09:28+00:00",
+   "segundos": 45,
+   "estimado_seg": 49,
+   "fin": "2026-12-23T14:10:15+00:00",
    "pasadas": 1,
-   "desviacion_pct": 58.1,
+   "desviacion_pct": -8.2,
    "cache_nuevos": 0
   }
  },
  "ejecucion": {
-  "id": "51335248141-1",
+  "id": "51350648983-1",
   "rama": "main",
-  "sha": "d8e1b7b3e1",
-  "fecha": "2026-12-23T12:46:05+00:00",
+  "sha": "4b6fc5c908",
+  "fecha": "2026-12-23T14:04:03+00:00",
   "modo": "incremental"
  },
  "manual": true,
@@ -169,9 +190,9 @@
  },
  "pasadas": [
   {
-   "id": "51335248141-1",
-   "codigo": "d8e1b7b3e1",
-   "fecha": "2026-12-23T12:46:05+00:00"
+   "id": "51350648983-1",
+   "codigo": "4b6fc5c908",
+   "fecha": "2026-12-23T14:04:03+00:00"
   }
  ],
  "contadores": {
@@ -181,47 +202,75 @@
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 8054,
+   "ms": 8092,
    "bytes": 1357815,
    "hallados": 4
   },
-  "f4.bcbits.com": {
-   "red": 93,
-   "cache": 0,
-   "304": 0,
-   "404_cache": 0,
-   "errores": 0
-  },
-  "americanahighways.org": {
-   "red": 20,
-   "cache": 0,
-   "304": 0,
-   "404_cache": 0,
-   "errores": 0
-  },
-  "distortedsoundmag.com": {
-   "red": 6,
+  "americana-uk.com": {
+   "red": 83,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0
   },
   "bluesblastmagazine.com": {
-   "red": 24,
-   "cache": 0,
-   "304": 0,
-   "404_cache": 0,
-   "errores": 0
-  },
-  "americana-uk.com": {
-   "red": 19,
+   "red": 92,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0
   },
   "getreadytorock.me.uk": {
+   "red": 28,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "klofmag.com": {
+   "red": 19,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "distortedsoundmag.com": {
+   "red": 7,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "angrymetalguy.com": {
+   "red": 14,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "storage.ghost.io": {
    "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "metalplanetmusic.com": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "bluesrockreview.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "folking.com": {
+   "red": 1,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
@@ -233,14 +282,7 @@
    "304": 0,
    "404_cache": 0,
    "errores": 0
-  },
-  "angrymetalguy.com": {
-   "red": 1,
-   "cache": 0,
-   "304": 0,
-   "404_cache": 0,
-   "errores": 0
   }
  },
- "fin": "2026-12-23T12:50:57+00:00"
+ "fin": "2026-12-23T14:10:19+00:00"
 }

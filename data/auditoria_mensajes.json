@@ -1,12 +1,12 @@
 {
  "cuenta": {
-  "datos": 135,
-  "fallo": 9,
+  "datos": 132,
+  "fallo": 12,
   "navegador": 28,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 25,
-  "pendiente": 33
+  "pendiente": 34
  },
  "peticiones": [
   {
@@ -522,10 +522,10 @@
     "P9",
     "R37"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "R37 · ejecucion_sin_parar: ok (datos)"
+    "R37 · ejecucion_sin_parar: aviso"
    ]
   },
   {
@@ -636,9 +636,9 @@
     "R31",
     "M11"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: ok (datos)",
+    "R37 · ejecucion_sin_parar: aviso",
     "R31 · web_publicada: ok (datos)",
     "M11 · estudio_repetible: ok (datos)"
    ]
@@ -657,9 +657,9 @@
     "P5",
     "R36"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: ok (datos)",
+    "R37 · ejecucion_sin_parar: aviso",
     "R38 · modulos_con_prueba: ok (datos)",
     "R39 · rendimiento_movil: ok (datos)",
     "R12 · llm_sin_pago: ok (datos)",
@@ -712,10 +712,10 @@
     "P9",
     "R37"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "R37 · ejecucion_sin_parar: ok (datos)"
+    "R37 · ejecucion_sin_parar: aviso"
    ]
   },
   {
@@ -863,7 +863,7 @@
     "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)",
-    "R37 · ejecucion_sin_parar: ok (datos)",
+    "R37 · ejecucion_sin_parar: aviso",
     "K1 · capturas_al_dia: ok (datos)"
    ]
   },
@@ -1556,12 +1556,12 @@
     "N5",
     "N6"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "N1 · prueba:tests/test_separacion_codigo_datos.py: la ejecutan las Pruebas en cada subida",
     "N2 · prueba:tests/test_auditoria.py::test_cumplida_solo_si_se_hizo_lo_pedido: la ejecutan las Pruebas en cada subida",
     "N3 · rendimiento_movil: ok (datos)",
-    "N3 · portadas_de_casa: aviso",
+    "N3 · portadas_de_casa: ok (datos)",
     "N4 · web:X31: pasa en el navegador",
     "N4 · web:X32: pasa en el navegador",
     "N4 · web:X104: pasa en el navegador",
@@ -3456,7 +3456,7 @@
    "nivel": "pendiente",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "faltan N9.595, N9.111, N9.596"
+    "faltan N9.111, N9.596"
    ]
   },
   {
@@ -3525,7 +3525,21 @@
    "nivel": "pendiente",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.608, N9.582, N9.572"
+    "faltan N9.582, N9.572"
+   ]
+  },
+  {
+   "id": "Q238",
+   "mensaje": 515,
+   "tambien": [],
+   "pide": "Borrar de la rama de datos las fotos guardadas que la web ya no usa y seguir con las tareas de forma automática",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.548, N9.596"
    ]
   }
  ]

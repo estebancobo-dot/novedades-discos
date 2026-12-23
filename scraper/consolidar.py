@@ -183,8 +183,17 @@ def _con_el_titulo_simple(res: dict, a: dict, b: dict) -> dict:
     return res
 
 
+def _dos_fichas_del_mismo(a: dict, b: dict, entre: int | None, equivalentes: dict | None = None) -> bool:
+    """N9.574: MusicBrainz tiene a veces dos fichas del mismo disco, una por cada forma del nombre («Kai Hansen» y «Hansen – Born With a Hammer»). Lo son con el
+    título idéntico, un nombre entero dentro del otro, de 3 palabras o más, y con tres meses de diferencia como mucho («Love/Hate – Punk Rock Fiesta!»)."""
+    ta, tb = (canon(x.get("titulo"), equivalentes) for x in (a, b))
+    corto, largo = sorted((normalizar(a.get("artista")), normalizar(b.get("artista"))), key=len)
+    return ta == tb and len(ta.split()) >= 3 and entre is not None and entre <= 90 and len(corto) >= 5 and f" {corto} " in f" {largo} "
+
+
 def _unir_variantes(discos: list[dict], umbral: float, dias: int, dias_identico: int, dias_subtitulo: int, equivalentes: dict | None) -> tuple[list[dict], int]:
-    """N9.606: segunda vuelta, con los que quedan: el mismo artista escrito de otra manera, o el mismo título con otra forma. Nunca dos discos que MusicBrainz separa."""
+    """N9.606: segunda vuelta, con los que quedan: el mismo artista escrito de otra manera, o el mismo título con otra forma. Dos que MusicBrainz separa,
+    solo si son dos fichas del mismo (_dos_fichas_del_mismo)."""
     por_palabra, lista, uniones = defaultdict(list), list(discos), 0
     for i, d in enumerate(lista):
         for w in _nombres(d.get("artista")):
@@ -202,10 +211,13 @@ def _unir_variantes(discos: list[dict], umbral: float, dias: int, dias_identico:
                 continue
             for j in grupo[:n]:
                 a, b = lista[i], lista[j]
-                if a is None or b is None or a is b or dudoso[j] or a.get("mbid") and b.get("mbid") or canon(a.get("titulo")).startswith("untitled") or not _mismos_nombres(a.get("artista"), b.get("artista")):
+                if a is None or b is None or a is b or dudoso[j] or canon(a.get("titulo")).startswith("untitled"):
                     continue
                 fa, fb = _fecha(a.get("fecha")), _fecha(b.get("fecha"))
                 entre = abs((fa - fb).days) if fa and fb else None
+                dos_fichas = a.get("mbid") and b.get("mbid") and a["mbid"] != b["mbid"]
+                if not (_dos_fichas_del_mismo(a, b, entre, equivalentes) if dos_fichas else _mismos_nombres(a.get("artista"), b.get("artista"))):
+                    continue
                 ta, tb = (canon(x.get("titulo"), equivalentes).replace(" ", "") for x in (a, b))
                 igual = bool(ta) and ta == tb and (entre is None or entre <= dias_identico)
                 if igual or (entre is None or entre <= dias) and _mismo_titulo(a, b, umbral, entre, equivalentes) or _mismo_con_subtitulo(a, b, entre, dias_subtitulo, equivalentes):

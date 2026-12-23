@@ -56,10 +56,25 @@ def test_copia_y_miniatura_y_la_segunda_vez_no_pide_nada(carpeta):
     assert portadas.hacer_miniaturas(CFG) == 0                                          # N9.595: la miniatura se guarda antes que la portada, no al final de la fase
     base = carpeta / "site" / portadas.ruta_propia(portadas.fuente_pequena(bc, None))
     peq = str(base)[:-5] + "-200.webp"
-    assert max(Image.open(base).size) == 400 and max(Image.open(peq).size) == 200 and os.path.getsize(peq) <= 10_000
+    assert max(Image.open(base).size) == 600 and max(Image.open(peq).size) == 200 and os.path.getsize(peq) <= 10_000
     assert portadas.copiar([{"fecha": "2026-12-01", "portada": bc}], CFG, nav, HOY) == 0 and portadas.hacer_miniaturas(CFG) == 0 and len(nav.pedidas) == 1
     os.remove(peq)
     assert portadas.hacer_miniaturas(CFG) == 1 and os.path.exists(peq) and len(nav.pedidas) == 1          # las que un corte dejó sin ella se completan, sin red
+
+
+def test_una_copia_pequena_se_rehace_mas_grande_con_el_mismo_nombre(carpeta):
+    """N9.596: con 400 px se veía borrosa en el móvil. Sale del original de WordPress (sin «-250x250»); si ya no está, de la que enlaza la revista; y solo una vez."""
+    d = [{"fecha": "2026-12-01", "portada": "https://r.example/a-250x250.jpg"}, {"fecha": "2026-11-01", "portada": "https://r.example/b-300x300.jpg"},
+         {"fecha": "2026-10-01", "portada": "https://r.example/c.jpg"}]
+    rutas = [carpeta / "site" / portadas.ruta_propia(x["portada"]) for x in d]
+    os.makedirs(rutas[0].parent, exist_ok=True)
+    for r in rutas:
+        r.write_bytes(portadas.a_webp(foto(250), 250, 24_000))
+    nav = Nav(lambda u: EstadoHTTP("r.example", 404) if u in ("https://r.example/b.jpg", "https://r.example/c.jpg") else foto(300 if "300x300" in u else 900))
+    assert portadas.copiar(d, CFG, nav, HOY) == 2
+    assert nav.pedidas == ["https://r.example/a.jpg", "https://r.example/b.jpg", "https://r.example/b-300x300.jpg", "https://r.example/c.jpg"]
+    assert [max(Image.open(r).size) for r in rutas] == [600, 300, 250]                  # la que ya no está conserva la copia que tenía
+    assert portadas.copiar(d, CFG, nav, HOY) == 0 and len(nav.pedidas) == 4
 
 
 def test_solo_lo_que_se_puede_copiar_y_lo_mas_nuevo_primero():

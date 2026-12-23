@@ -92,3 +92,44 @@ def test_una_pagina_de_resena_sin_portada_no_se_vuelve_a_pedir():
     # N9.576: con una regla mejor para reconocer la portada, lo recordado con la anterior no cuenta
     portada_de_resena(d, Nav(), {"r": "resena"}, {k.replace("sinp2", "sinp"): v.replace("2020", "2099") for k, v in vistas.items()}, 180)
     assert len(pedidas) == 3
+
+
+def test_mismo_titulo_escrito_de_otra_forma():
+    """N9.596: 5 de 36 discos sin portada estaban en Deezer con el título escrito distinto. Lo que cambia palabras es otro disco."""
+    from scraper.enriquecer import mismo_titulo_escrito as m
+    assert m("ATMOSPHERICS", "A T M O S P H E R I C S", "Hands Like Houses")
+    assert m("Statesboro Revue", "The Statesboro Revue", "The Statesboro Revue")
+    assert m("Sammy Hagar & The Best Of All Worlds Band - The Residency", "The Best of All Worlds Band : The Residency", "Sammy Hagar")
+    assert m("Matt White's Dolly", "Dolly", "Matt White")
+    assert not m("Dead Blues Volume 1", "Dead Blues Volume 2", "Luther Dickinson")
+    assert not m("Paul Wyld", "Paul Wyld II", "Paul Wyld") and not m("IV", "IV", "X")
+
+
+def test_la_portada_sale_de_su_pagina_de_bandcamp():
+    import threading
+    from scraper.enriquecer import portada_de_bandcamp
+
+    class Bc:
+        pedidas = []
+
+        def disco(self, titulo, url, artista):
+            self.pedidas.append(url)
+            return {"portada": "https://f4.bcbits.com/img/a1_10.jpg"}
+    bc, candado = Bc(), threading.Lock()
+    assert portada_de_bandcamp({"titulo": "PSX Terror", "enlaces": {"bandcamp": "https://graymads.bandcamp.com/album/psx-terror"}}, bc, candado) == "https://f4.bcbits.com/img/a1_10.jpg"
+    assert portada_de_bandcamp({"titulo": "X", "enlaces": {"bandcamp": "https://graymads.bandcamp.com"}}, bc, candado) is None and len(bc.pedidas) == 1
+
+
+def test_un_disco_sin_portada_se_busca_otra_vez_en_deezer_con_la_comparacion_nueva(tmp_path):
+    from scraper.enriquecer import VERSION_BUSCAR_DEEZER, Extras
+    from scraper.util import normalizar
+    ex = Extras(None, {"deezer": {"reintentar_dias": 7, "ventana_reintento": {"antes_dias": 7, "despues_dias": 14}}}, str(tmp_path / "e.json"))
+    pedidas = []
+    ex._json = lambda s, u: pedidas.append(u) or {"data": [{"id": 7, "title": "ATMOSPHERICS", "artist": {"name": "Hands Like Houses"}, "record_type": "album", "cover_medium": "u"}]}
+    k = f"dz:{normalizar('Hands Like Houses')}|{normalizar('A T M O S P H E R I C S')}"
+    ex.cache[k] = {"_no": "2025-03-20"}
+    assert ex.deezer("Hands Like Houses", "A T M O S P H E R I C S", "2025-02-17") == {} and not pedidas          # con foto: como antes
+    assert ex.deezer("Hands Like Houses", "A T M O S P H E R I C S", "2025-02-17", True)["id"] == 7
+    ex.cache[k], ex._json = {"_no": "2025-03-20", "v": VERSION_BUSCAR_DEEZER}, lambda s, u: pedidas.append(u)
+    n = len(pedidas)
+    assert ex.deezer("Hands Like Houses", "A T M O S P H E R I C S", "2025-02-17", True) == {} and len(pedidas) == n      # ya se buscó con esta versión
