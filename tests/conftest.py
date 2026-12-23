@@ -41,6 +41,19 @@ class NavegadorFalso:
 
 
 @pytest.fixture
+def en_validar(monkeypatch):
+    """Cambia una función o un dato de scraper.validar en todos los temas que lo usan (el paquete son nueve ficheros; N9.599)."""
+    from scraper import validar
+
+    def poner(nombre, valor):
+        temas = [m for m in (validar, *(getattr(validar, x) for x in ("comun", "reglas", "clasificacion", "fuentes", "discos", "artistas", "web", "procesos", "motor"))) if hasattr(m, nombre)]
+        assert temas, nombre
+        for m in temas:
+            monkeypatch.setattr(m, nombre, valor)
+    return poner
+
+
+@pytest.fixture
 def hoy():
     return HOY
 

@@ -138,7 +138,17 @@ bloques:
     scraper/informe.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Datasette o Evidence para mirar los datos; el informe repite cuentas que ya hace validar", tareas: [N9.103-7.10, N9.493]}
     scraper/probar.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "herramienta manual para ajustar una fuente", tareas: [N9.523]}
     scraper/tareas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "GitHub Projects; se queda porque falla si una tarea no dice cómo se comprueba", tareas: [N9.522]}
-    scraper/validar.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Great Expectations, Soda, pandera; no cubren web ni requisitos: se parte en temas", tareas: [N9.599, N9.103-7.10, N9.493]}
+    scraper/validar/__init__.py: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Reúne los temas y reexporta lo que usan otros módulos. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
+    scraper/validar/__main__.py: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Arranque. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
+    scraper/validar/comun.py: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Registro, contexto y resultado. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
+    scraper/validar/reglas.py: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Alcance. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
+    scraper/validar/clasificacion.py: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Géneros y muestra ciega. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
+    scraper/validar/fuentes.py: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Estado y salud de las fuentes. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
+    scraper/validar/discos.py: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Datos por disco. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
+    scraper/validar/artistas.py: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Fichas de artista. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
+    scraper/validar/web.py: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Web publicada. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
+    scraper/validar/procesos.py: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Secretos, pruebas y peticiones. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
+    scraper/validar/motor.py: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Ejecuta, escribe el informe y decide la puerta. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
     scraper/vigilante.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Healthchecks.io (pide cuenta); lo propio basta", tareas: [N9.518]}
     scripts/borrar_copias_viejas.sh: {leido: 2026-12-22, veredicto: se_queda, alternativa: "GitHub borra solo al llenarse, y no deja elegir cuáles; `gh cache delete` no sabe conservar las dos últimas", tareas: [N9.466]}
     scripts/instalar_chromium.sh: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Una descarga colgada se corta y se repite. La imagen oficial de Playwright evitaría la descarga, pero obliga a cambiar los cuatro procesos y a instalar Python dentro", tareas: []}

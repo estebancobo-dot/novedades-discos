@@ -1,6 +1,6 @@
 # Todos los requisitos (131) con su capa y las comprobaciones automáticas que los verifican.
-# Lo lee scraper/validar.py en cada ejecución. comprobaciones:
-#   nombre        → función de scraper/validar.py (sobre los datos, la configuración o el repositorio)
+# Lo lee scraper/validar/ en cada ejecución. comprobaciones:
+#   nombre        → función de scraper/validar/ (sobre los datos, la configuración o el repositorio)
 #   web:NOMBRE    → comprobación de la prueba en navegador (tests/e2e/web.mjs) con ese nombre
 # `general: true`: mira cómo se trabaja, no lo que se pidió; por sí solo no da por cumplida una petición (N9.544)
 #   []            → todavía sin comprobación automática: sale como "sin comprobar", nunca como hecho
@@ -37,7 +37,7 @@ fases:
   W24: [X150, X151, X152, X153]      # listado y ficha frente a AllMusic, AOTY y RYM (N9.101–N9.103)
   W27: [X280, X281, X282, X283, X284, X285, X286, X287, X288, X289, X290, X291, X292, X293, X294, X295, X296, X297, X298, X299, X300, X301]      # accesibilidad rápida (N9.471)
   W18: [X120, X121, X122]      # cabecera en una fila, teclado y filtro «Reseñado por» (N9.12, N9.22, N9.62)
-# N9.103-7.4: severidad de cada requisito (la regla ejecutable es la función de scraper/validar.py que nombra en `comprobaciones`).
+# N9.103-7.4: severidad de cada requisito (la regla ejecutable es la función de scraper/validar/ que nombra en `comprobaciones`).
 #   bloquea → si no cumple, cierra la puerta que fusiona a main (python -m scraper.validar --puerta)
 #   vigila  → sale en docs/validacion.md y avisa, pero no cierra la puerta
 #   info    → sin comprobación automática (lleva `sin_comprobacion` con el motivo)

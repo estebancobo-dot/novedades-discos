@@ -288,6 +288,22 @@ def test_musicbrainz_importa_el_json_antiguo_una_vez(tmp_path):
     assert "rg:nuevo" in cache_almacen.musicbrainz(cfg)                   # radar y etiquetas extra leen del almacén
 
 
+def test_el_json_antiguo_se_quita_solo_si_el_almacen_lo_tiene_entero(tmp_path):
+    """N9.102-1h: 26 MB repetidos en la rama `datos`."""
+    p = tmp_path / "musicbrainz.json"
+    p.write_text(json.dumps({"art:1": {"nombre": "A"}}))
+    _mb(tmp_path)
+    assert p.exists()                                                      # la primera vez se importa y se conserva
+    almacen.cerrar_todos()
+    p.write_text(json.dumps({"art:1": {"nombre": "A"}, "art:2": {"nombre": "B"}}))
+    _mb(tmp_path)
+    assert p.exists()                                                      # le falta una entrada al almacén: no se toca
+    almacen.cerrar_todos()
+    p.write_text(json.dumps({"art:1": {"nombre": "A"}}))
+    m, _ = _mb(tmp_path)
+    assert not p.exists() and m.cache["art:1"] == {"nombre": "A"}
+
+
 def test_no_encontrado_frente_al_volcado_no_caduca_hasta_el_volcado_siguiente(tmp_path):
     class Vol:
         def __init__(self, v):

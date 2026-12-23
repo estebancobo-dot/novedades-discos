@@ -8,9 +8,7 @@
 **En la web:** publicado el 22-dic el arreglo del parpadeo al recargar y del salto de la portada de la ficha. **Las fotos no están arregladas en todas las pantallas**: es el bloque 1.
 Publicado y comprobado después, el 22-dic: carga de fotos del navegador, años por meses, enlaces directos sin el índice entero, prueba por pantalla, cuatro formas de ver (N9.555),
 fotos en Géneros, parecidos, buscador y listas de 2025 y 2026 (N9.556 y N9.557). Publicado también: la web preparada para las portadas por año, ficha al instante y Mi música desde el móvil (N9.526, N9.532, N9.115).
-Copia entera de portadas (N9.503): 2025 terminada (7.620); 2026 en su última tanda desde el 23-dic a las 07:41 UTC (quedaban 1.995).
-**No subir nada a `portadas-2026` mientras copia**: su guardado final fallaría. Al acabar las dos: lanzar `fases=portadas,web` para que la web las use (`data/portadas_anio.json`), medir en la web publicada, quitar `site/img/caa` y las copias
-sacadas de Deezer, y buscar portada para los que no la tienen en Cover Art Archive.
+**No subir nada a `portadas-2025` ni `portadas-2026` mientras copian**: su guardado final fallaría.
 Publicadas y comprobadas el 22-dic en la web real (7 tareas): N9.533, N9.118, N9.530, N9.508, N9.529, N9.100 y N9.534. Trampa: lo que llame la primera pintada no puede vivir en `09-novedades-artistas.js`, que a veces llega después de los datos (X309).
 Publicadas y comprobadas el 22-dic: N9.473 (tema), N9.125 (notas con guion) y N9.560 (medio repetido), N9.491 (buscador), N9.563 (buscar canciones) y N9.490 (índice de sellos). Publicada y comprobada la cabecera del móvil (N9.564). También N9.565, N9.567 (página de artista), N9.569 (ficha y Mi música), N9.516 y N9.501.
 **Publicado el 22-dic a las 18:08 UTC y comprobado desde la sesión** (74 pruebas de pantalla en verde): el freno de discos perdidos (N9.106-B4), cargas que no se quedan a medias (N9.81-C-T-A7, N9.452), 13 grabaciones de radio (N9.540) y 127
@@ -25,9 +23,10 @@ Stereogum desde marzo de 2026. La lista principal de country perdía uno de cada
 También el 23-dic: frases de reseña de Glide, Line of Best Fit, Louder Than War y Blues Blast (N9.588), críticas ajenas fuera (N9.594), discografía y biografía de los artistas más escuchados primero
 (N9.538; se ve tras otra carga de artistas) y reseñas con el nombre corto del artista (N9.81-F2-17). Al acabar la relectura: `modo=recalcular` con el código nuevo y mirar `docs/validacion.md`.
 Fuera del catálogo desde el 23-dic: EP que su propia reseña llama así (14) y recopilatorios, maquetas y bandas sonoras que MusicBrainz no conoce (37, `titulo_recopilatorio`); y 25 discos que salían dos veces, unidos (`consolidar._misma_salida`).
+**Tarde del 23-dic (mensaje 515: seguir solo; el usuario no mira el móvil):** borradas 15.362 fotos sin uso de `datos` y comprobado en vivo; acceso a idioma y tema desde Filtros (N9.605); comparación con lo que existe hoy, terminada (N9.600); `validar.py` partido en nueve temas (`scraper/validar/`, N9.599; en las pruebas se cambia una función con `en_validar`). Copias de revista a 600 px: 251 de 479; las demás, cuando Bandcamp y Americana Highways dejen (contestan 403: se para, no se insiste).
+**En marcha:** recogida normal 51340234976 (desde las 13:09 UTC). Al acabar: leer su registro entero, comprobar en la web las tareas «falta verlo en una carga» y lanzar otra, para lo que se subió después de empezar.
 **Mensaje 506 (23-dic)**: el usuario vio en su móvil recarga con parpadeo, portadas borrosas, huecos, un recuadro y discos del artista mezclados. Las pruebas no lo miraban: ahora sí (`recarga.spec.cjs`, N9.595; huecos N9.111; portadas que faltan o son pequeñas N9.596).
 **Publicada el 23-dic a las 10:24 UTC**: cabecera en dos filas (N9.597), disco y artista iguales con accesos directos (N9.598), recarga y fotos (N9.595), y los datos releídos: 18.394 discos y 16.809 reseñas (N9.584). Comprobada en la web real.
-**Lo siguiente:** `modo=recalcular` al acabar la carga en marcha (N9.593, N9.594, N9.574) y completar la comparación con lo que existe hoy (N9.600, mensaje 511: a medias).
 **Publicada el 23-dic a las 07:36 UTC** con permiso del usuario (`aceptar_menos`, una vez). Desde el mensaje 505 un año futuro que baja solo avisa; los años ya llegados siguen parando la publicación.
 Un «1 de enero» de MusicBrainz suele significar «este año» (N9.593): no fiarse de esa fecha.
 Trampa: la carga instala las librerías después de traer el código de `main`; antes usaba la lista vieja de `datos` y se caía con una librería nueva.

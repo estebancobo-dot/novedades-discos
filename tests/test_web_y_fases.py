@@ -525,7 +525,8 @@ def test_textos_de_la_web_completos_y_sin_sobrantes():
     """22-dic: un texto que ya no se usaba paró la publicación en la puerta con las pruebas en verde. Aquí se ve al subir."""
     import yaml
     from scraper import validar as V
-    with open(V.ruta("data/config.yaml"), encoding="utf-8") as f:
+    from scraper.config import ruta
+    with open(ruta("data/config.yaml"), encoding="utf-8") as f:
         c = type("C", (), {"config": yaml.safe_load(f), "web": {}})()
     r = V.idiomas_completos(c)
     assert r["estado"] == "ok", (r["detalle"], r["ejemplos"])

@@ -190,7 +190,7 @@ jobs:
         with:
           path: ${{ runner.temp }}/cache-datos/cache.tar.zst
           key: cache-datos-${{ github.run_id }}
-      # ---- Validación automática de todas las capas (scraper/validar.py + prueba en navegador) ----
+      # ---- Validación automática de todas las capas (scraper/validar/ + prueba en navegador) ----
       # N9.84/A17: la validación (6-8 min) solo corre si la carga terminó o paró a propósito; tras un fallo temprano no tiene nada que validar
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         if: always() && (steps.fases.outputs.resultado == 'ok' || steps.fases.outputs.resultado == 'parcial')

@@ -34,11 +34,11 @@ def test_clave_de_referencias_iguala_grafias():
     assert clave("Trentemøller") != ""
 
 
-def test_descubrimiento_cuenta_perdidos_frente_a_la_referencia(monkeypatch, tmp_path):
+def test_descubrimiento_cuenta_perdidos_frente_a_la_referencia(en_validar, tmp_path):
     ref = {"referencias": {"m": {"nombre": "M", "estado": "ok", "items":
            [{"artista": "a", "titulo": "t", "resultado": "en_web"}] * 9 + [{"artista": "b", "titulo": "u", "resultado": "perdido", "generos": ["folk"]}]}}}
     real = validar._leer
-    monkeypatch.setattr(validar, "_leer", lambda rel, d=None: ref if rel == "data/referencias.json" else real(rel, d))
+    en_validar("_leer", lambda rel, d=None: ref if rel == "data/referencias.json" else real(rel, d))
     c = validar.Contexto()
     r = validar.descubrimiento_referencias(c)
     assert r["estado"] == "ok" and "perdidos 1 (10.0 %)" in r["detalle"] and r["ejemplos"][0].startswith("perdido: b")
@@ -75,9 +75,9 @@ def test_unir_main_resuelve_solo_datos_generados():
     assert set(reales) == {"scraper/web.py", "site/app.js", "data/config.yaml", "data/requisitos.yaml"}   # configuración y código: a mano
 
 
-def test_sin_jerga_ignora_citas_del_usuario(tmp_path, monkeypatch):
+def test_sin_jerga_ignora_citas_del_usuario(tmp_path, en_validar):
     from scraper import validar
-    monkeypatch.setattr(validar, "ruta", lambda rel: str(tmp_path / rel))
+    en_validar("ruta", lambda rel: str(tmp_path / rel))
     (tmp_path / "data").mkdir()
     (tmp_path / "docs").mkdir()
     (tmp_path / "data/respuestas.yaml").write_text("sin_jerga: {docs: [docs/e.md], prohibidas: [commit]}\n")
@@ -239,17 +239,17 @@ def test_metricas_por_subgenero_con_intervalo():
     assert 0.49 <= lo < 0.5 and 0.94 < hi < 0.95 and validar.wilson(0, 0) is None
 
 
-def test_la_muestra_ciega_falla_si_un_subgenero_tiene_menos_de_6_filas(monkeypatch):
+def test_la_muestra_ciega_falla_si_un_subgenero_tiene_menos_de_6_filas(en_validar):
     c = validar.Contexto()
     subs = validar.subgeneros_de_taxonomia(c)
     filas = [{**FILA, "id": f"{s}-{i}", "subgeneros": s} for s in subs for i in range(6)]
     filas += [{**FILA, "id": f"zz-fuera-{i}", "prediccion": "fuera"} for i in range(40)]
-    monkeypatch.setattr(validar, "leer_muestra", lambda: filas)
+    en_validar("leer_muestra", lambda: filas)
     assert validar.muestra_ciega_cobertura(c)["estado"] == "ok"
-    monkeypatch.setattr(validar, "leer_muestra", lambda: [f for f in filas if f["id"] != f"{subs[0]}-5"])
+    en_validar("leer_muestra", lambda: [f for f in filas if f["id"] != f"{subs[0]}-5"])
     r = validar.muestra_ciega_cobertura(c)
     assert r["estado"] == "fallo" and subs[0] in r["ejemplos"][0]
-    monkeypatch.setattr(validar, "leer_muestra", lambda: [f for f in filas if not f["id"].startswith("zz-fuera")])
+    en_validar("leer_muestra", lambda: [f for f in filas if not f["id"].startswith("zz-fuera")])
     assert "«fuera»" in validar.muestra_ciega_cobertura(c)["ejemplos"][0]
 
 
@@ -266,33 +266,33 @@ def test_la_muestra_ciega_del_repositorio_cumple_su_cobertura():
     assert len({f["id"] for f in prueba}) == len(prueba)
 
 
-def test_muestra_de_referencia_manda_la_ciega_solo_con_filas_revisadas(monkeypatch):
+def test_muestra_de_referencia_manda_la_ciega_solo_con_filas_revisadas(en_validar):
     c = validar.Contexto()
     disco = {"id": "d", "artista": "A", "titulo": "T", "subgeneros": ["ebm"], "familias": ["synthdark"]}
     c.discos = [disco]
     c.umb = {**c.umb, "muestra_prueba_min_revisadas": 2}
     cal = {**FILA, "conjunto": "calibracion", "esperado": "ebm", "id": "d"}
-    monkeypatch.setattr(validar, "leer_muestra", lambda: [cal, {**FILA, "id": "d", "subgeneros": "ebm", "familias": "synthdark"}])
+    en_validar("leer_muestra", lambda: [cal, {**FILA, "id": "d", "subgeneros": "ebm", "familias": "synthdark"}])
     r = validar.muestra_de_referencia(c)
     assert r["valor"] == 100.0 and "calibración" in r["detalle"] and "1 por revisar" in r["detalle"]
     ciega = [{**FILA, "id": "d", "revision": "corregido", "esperado": "aor"}, {**FILA, "id": "d", "revision": "correcto", "subgeneros": "ebm"}]
-    monkeypatch.setattr(validar, "leer_muestra", lambda: [cal] + ciega)
+    en_validar("leer_muestra", lambda: [cal] + ciega)
     r = validar.muestra_de_referencia(c)
     assert r["valor"] == 50.0 and "prueba ciega" in r["detalle"]
 
 
-def test_alias_dudosos_avisa_con_menos_de_70_por_ciento(monkeypatch):
+def test_alias_dudosos_avisa_con_menos_de_70_por_ciento(en_validar):
     c = validar.Contexto()
     c.umb = {**c.umb, "alias_dudosos": [{"alias": "r&b", "subgenero": "soul-blues"}]}
     fila = lambda v: {"alias": "r&b", "subgenero": "soul-blues", "id": "i", "veredicto": v}
-    monkeypatch.setattr(validar, "leer_csv", lambda rel: [fila("")] * 10)
+    en_validar("leer_csv", lambda rel: [fila("")] * 10)
     assert validar.alias_dudosos(c)["estado"] == "sin_datos"
-    monkeypatch.setattr(validar, "leer_csv", lambda rel: [fila("acierta")] * 3 + [fila("falla")] * 4 + [fila("")] * 3)
+    en_validar("leer_csv", lambda rel: [fila("acierta")] * 3 + [fila("falla")] * 4 + [fila("")] * 3)
     r = validar.alias_dudosos(c)
     assert r["estado"] == "aviso" and "42.9" in r["ejemplos"][0]
-    monkeypatch.setattr(validar, "leer_csv", lambda rel: [fila("acierta")] * 8 + [fila("falla")] * 2)
+    en_validar("leer_csv", lambda rel: [fila("acierta")] * 8 + [fila("falla")] * 2)
     assert validar.alias_dudosos(c)["estado"] == "ok"
-    monkeypatch.setattr(validar, "leer_csv", lambda rel: [])
+    en_validar("leer_csv", lambda rel: [])
     assert validar.alias_dudosos(c)["estado"] == "fallo"
 
 
@@ -317,10 +317,10 @@ def test_varios_subgeneros_exige_una_parte_real_de_los_discos():
     assert f(mk(1, 100))["estado"] == "fallo" and f(mk(30, 100))["estado"] == "ok" and f(mk(0, 0))["estado"] == "sin_datos"
 
 
-def test_una_ejecucion_terminada_con_fases_fallidas_no_es_ok(monkeypatch, tmp_path):
+def test_una_ejecucion_terminada_con_fases_fallidas_no_es_ok(en_validar, tmp_path):
     from types import SimpleNamespace
     e = {"terminada": True, "inicio": "2026-12-01T00:00", "fases": {"web": {"estado": "fallida"}, "recoger": {"estado": "ok"}}}
-    monkeypatch.setattr(validar, "_leer", lambda rel, defecto=None: e)
+    en_validar("_leer", lambda rel, defecto=None: e)
     c = SimpleNamespace(rutas={})
     r = validar.COMPROBACIONES["ejecucion_sin_parar"](c)
     assert r["estado"] == "aviso" and r["ejemplos"] == ["web: fallida"]
@@ -328,7 +328,7 @@ def test_una_ejecucion_terminada_con_fases_fallidas_no_es_ok(monkeypatch, tmp_pa
     assert validar.COMPROBACIONES["ejecucion_sin_parar"](c)["estado"] == "ok"
 
 
-def test_pruebas_web_que_faltan_cuenta_las_que_no_estan_en_e2e(tmp_path, monkeypatch):
+def test_pruebas_web_que_faltan_cuenta_las_que_no_estan_en_e2e(tmp_path, en_validar):
     """N9.103-7.11: solo cuenta y nombra; un requisito `descartado` no cuenta; sin tests/e2e no inventa nada."""
     (tmp_path / "data").mkdir()
     (tmp_path / "tests/e2e").mkdir(parents=True)
@@ -337,7 +337,7 @@ def test_pruebas_web_que_faltan_cuenta_las_que_no_estan_en_e2e(tmp_path, monkeyp
             {"id": "B", "texto": "t", "capa": "web", "comprobaciones": ["web:esta_no"]},
             {"id": "C", "texto": "t", "capa": "web", "comprobaciones": ["web:otra_no"], "descartado": "motivo"}]
     (tmp_path / "data/requisitos.yaml").write_text(__import__("yaml").safe_dump({"requisitos": reqs}))
-    monkeypatch.setattr(validar, "ruta", lambda rel: str(tmp_path / rel))
+    en_validar("ruta", lambda rel: str(tmp_path / rel))
     r = validar.pruebas_web_que_faltan(None)
     assert r["estado"] == "aviso" and r["valor"] == 1 and r["ejemplos"] == ["esta_no (B)"]
     (tmp_path / "tests/e2e/web.mjs").write_text("'esta_si' 'esta_no'")
@@ -360,16 +360,16 @@ def test_sin_discos_ninguna_comprobacion_de_discos_da_ok():
         assert validar.COMPROBACIONES[n](c)["estado"] == "sin_datos", n
 
 
-def test_acierto_jerarquico_sin_muestra_es_sin_datos_y_con_muestra_mide(monkeypatch):
+def test_acierto_jerarquico_sin_muestra_es_sin_datos_y_con_muestra_mide(monkeypatch, en_validar):
     from types import SimpleNamespace
     tax = {"familias": {"country": {"grupos": {"clasico": ["honky_tonk", "outlaw"]}}, "rock": {"grupos": {"duro": ["aor"]}}}}
     c = SimpleNamespace(discos=[], tax_datos=tax)
-    monkeypatch.setattr(validar, "leer_muestra", lambda: [])
+    en_validar("leer_muestra", lambda: [])
     assert validar.COMPROBACIONES["acierto_jerarquico"](c)["estado"] == "sin_datos"
     import scraper.clasificacion_metricas as cm
     casos = [{"id": "a", "esperado": {"outlaw"}, "prediccion": ["outlaw"]}, {"id": "b", "esperado": {"aor"}, "prediccion": ["honky_tonk"]}]
     monkeypatch.setattr(cm, "casos_desde_filas", lambda filas, discos: casos)
-    monkeypatch.setattr(validar, "leer_muestra", lambda: [{"id": "a"}])
+    en_validar("leer_muestra", lambda: [{"id": "a"}])
     r = validar.COMPROBACIONES["acierto_jerarquico"](c)
     assert r["estado"] == "ok" and r["valor"] == 2 and c.metricas_acierto["principal"]["acierto"] == 0.5
     md = validar.escribir_md({"fecha": "2026-12-20T00:00:00", "capas": {}, "totales": {}, "comprobaciones": {}, "requisitos": {},
@@ -416,7 +416,7 @@ def test_la_puerta_ignora_vigila_e_info_aunque_fallen_y_cierra_con_bloquea():
 
 
 # ---------------------------------------------------------------- N9.319 (intervalo de Wilson, doble pasada con kappa, año)
-def test_muestra_informa_intervalo_y_kappa_y_reparte_por_anio(monkeypatch):
+def test_muestra_informa_intervalo_y_kappa_y_reparte_por_anio(monkeypatch, en_validar):
     from types import SimpleNamespace
     import scraper.clasificacion_metricas as cm
     # kappa: acuerdo total = 1; desacuerdo total = negativo; sin filas comunes = None
@@ -431,7 +431,7 @@ def test_muestra_informa_intervalo_y_kappa_y_reparte_por_anio(monkeypatch):
     filas = [{"id": "a", "conjunto": "prueba", "revision": "corregido", "esperado": "outlaw", "esperado_2": "outlaw"},
              {"id": "b", "conjunto": "prueba", "revision": "corregido", "esperado": "outlaw", "esperado_2": "honky_tonk"}]
     monkeypatch.setattr(cm, "casos_desde_filas", lambda f, d: casos)
-    monkeypatch.setattr(validar, "leer_muestra", lambda: filas)
+    en_validar("leer_muestra", lambda: filas)
     r = validar.COMPROBACIONES["acierto_jerarquico"](c)
     assert "intervalo 95 %" in r["detalle"] and "kappa" in r["detalle"]
     assert c.metricas_acierto["doble_pasada"]["filas"] == 2 and c.metricas_acierto["principal_ic95"][0] < 0.5 < c.metricas_acierto["principal_ic95"][1]
@@ -439,8 +439,8 @@ def test_muestra_informa_intervalo_y_kappa_y_reparte_por_anio(monkeypatch):
     discos = [{"id": f"d{a}{i}", "artista": f"A{a}{i}", "titulo": f"T{a}{i}", "fecha": f"{a}-01-01", "subgeneros": []} for a in (2024, 2025, 2026) for i in range(10)]
     c2 = SimpleNamespace(discos=discos, descartados=[], umb={"muestra_total": 6, "muestra_min_filas_subgenero": 0, "muestra_min_fuera": 0},
                          tax_datos=tax)
-    monkeypatch.setattr(validar, "leer_muestra", lambda: [])
-    monkeypatch.setattr(validar, "subgeneros_de_taxonomia", lambda c: [])
+    en_validar("leer_muestra", lambda: [])
+    en_validar("subgeneros_de_taxonomia", lambda c: [])
     nuevas = validar.construir_muestra_ciega(c2)
     assert {d["id"][1:5] for d in nuevas} == {"2024", "2025", "2026"}
 
@@ -464,9 +464,9 @@ def test_la_puerta_cierra_lo_que_empeora_y_no_lo_que_ya_fallaba():
 
 
 # ---------------------------------------------------------------- N9.523: vigilancias que no tenían ninguna prueba
-def test_un_mensaje_sin_apuntar_o_una_tarea_inventada_se_ve(monkeypatch):
+def test_un_mensaje_sin_apuntar_o_una_tarea_inventada_se_ve(monkeypatch, en_validar):
     pet = {"peticiones": [{"id": "Q1", "mensaje": 1, "tambien": [2], "requisitos": ["A"], "tarea": ["N1"]}], "mensajes_sin_peticion": [4]}
-    monkeypatch.setattr(validar, "_yaml", lambda rel, defecto=None: pet)
+    en_validar("_yaml", lambda rel, defecto=None: pet)
     monkeypatch.setattr("scraper.tareas.cargar", lambda: [{"id": "N1"}])
     malas = validar.peticiones_registradas(None)["ejemplos"]
     assert "mensaje 3 sin apuntar" in malas and any("requisito desconocido A" in m for m in malas) and not any("N1" in m for m in malas)
@@ -476,9 +476,9 @@ def test_un_mensaje_sin_apuntar_o_una_tarea_inventada_se_ve(monkeypatch):
     assert "Q1: la tarea N9.no no existe" in validar.peticiones_registradas(None)["ejemplos"]
 
 
-def test_el_historial_avisa_de_un_salto_y_de_una_fuente_que_se_queda_a_cero(tmp_path, monkeypatch):
+def test_el_historial_avisa_de_un_salto_y_de_una_fuente_que_se_queda_a_cero(tmp_path, en_validar):
     from types import SimpleNamespace as NS
-    monkeypatch.setattr(validar, "ruta", lambda rel: str(tmp_path / rel)); (tmp_path / "data").mkdir()
+    en_validar("ruta", lambda rel: str(tmp_path / rel)); (tmp_path / "data").mkdir()
 
     def pasa(dia, rock, items, lectura="completa"):
         c = NS(rutas={}, umb={"salto_max_pct": 30}, descartados=[], discos=[{"familias": ["rock"]}] * rock, estado_fuentes={"fuentes": {"x": {"items": items, "historial_items": [[lectura, items]]}}})

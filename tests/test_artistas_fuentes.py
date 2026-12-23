@@ -31,7 +31,7 @@ def test_aviso_aportacion_sin_consultas_sin_aciertos_tasa_baja_y_errores():
     assert "8 errores en 10" in f["listenbrainz"]["aviso_aportacion"]
 
 
-def test_estado_y_validar_muestran_las_fuentes(monkeypatch):
+def test_estado_y_validar_muestran_las_fuentes(en_validar):
     f = M.aportacion_fuentes(*_datos())
     t = texto_estado({}, None, [], [], "ahora", f)
     assert "## Fuentes de artistas" in t and "**TheAudioDB**: 1 de 2" in t and "66,7 %" in t
@@ -39,7 +39,7 @@ def test_estado_y_validar_muestran_las_fuentes(monkeypatch):
     cache, fama, bios, extra = _datos()
     datos = {"data/cache/artistas.json": cache, "data/fama_artistas.json": fama, "data/cache/bio_artistas.json": bios,
              "data/cache/etiquetas_extra.json": extra}
-    monkeypatch.setattr(V, "_leer", lambda rel, defecto=None: datos.get(rel, defecto))
+    en_validar("_leer", lambda rel, defecto=None: datos.get(rel, defecto))
 
     class C:
         rutas, umb = {}, {}

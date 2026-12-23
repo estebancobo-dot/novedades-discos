@@ -465,9 +465,9 @@ def test_el_user_agent_lleva_la_url_publica_como_contacto_y_nunca_un_correo():
 
 
 # ----------------------------------------------------------------------------------------------- tamaño de ficheros (A12) y comprobaciones nuevas
-def _contexto_en(tmp_path, monkeypatch):
-    monkeypatch.setattr(validar, "RAIZ", str(tmp_path))
-    monkeypatch.setattr(validar, "ruta", lambda r: os.path.join(str(tmp_path), r))
+def _contexto_en(tmp_path, en_validar):
+    en_validar("RAIZ", str(tmp_path))
+    en_validar("ruta", lambda r: os.path.join(str(tmp_path), r))
     c = type("C", (), {})()
     c.config = cargar_config()
     c.umb = {"tamano_ficheros": {"limite_mib": 1, "aviso_pct": 70, "fallo_pct": 95}}
@@ -481,8 +481,8 @@ def _fichero(tmp_path, rel, bytes_):
     p.write_bytes(b"x" * bytes_)
 
 
-def test_tamano_ficheros_avisa_al_70_y_falla_al_95(tmp_path, monkeypatch):
-    c = _contexto_en(tmp_path, monkeypatch)
+def test_tamano_ficheros_avisa_al_70_y_falla_al_95(tmp_path, en_validar):
+    c = _contexto_en(tmp_path, en_validar)
     _fichero(tmp_path, "data/pequeno.json", 1000)
     assert validar.tamano_ficheros(c)["estado"] == "ok"
     _fichero(tmp_path, "data/mediano.json", int(1024 * 1024 * 0.75))
@@ -493,17 +493,17 @@ def test_tamano_ficheros_avisa_al_70_y_falla_al_95(tmp_path, monkeypatch):
     assert r["estado"] == "fallo" and "data/candidatos.json" in r["ejemplos"][0]
 
 
-def test_tamano_ficheros_no_mira_las_caches(tmp_path, monkeypatch):
-    c = _contexto_en(tmp_path, monkeypatch)
+def test_tamano_ficheros_no_mira_las_caches(tmp_path, en_validar):
+    c = _contexto_en(tmp_path, en_validar)
     _fichero(tmp_path, "data/ok.json", 10)
     _fichero(tmp_path, "data/cache/http/enorme.json", 5 * 1024 * 1024)
     assert validar.tamano_ficheros(c)["estado"] == "ok"
 
 
-def test_cache_fuera_de_git_detecta_paginas_versionadas(tmp_path, monkeypatch):
-    c = _contexto_en(tmp_path, monkeypatch)
+def test_cache_fuera_de_git_detecta_paginas_versionadas(tmp_path, en_validar):
+    c = _contexto_en(tmp_path, en_validar)
     repo, _ = _repo(tmp_path, "r")
-    monkeypatch.setattr(validar, "RAIZ", str(repo))
+    en_validar("RAIZ", str(repo))
     _escribir(repo, "data/cache/http/a.json")
     assert validar.cache_fuera_de_git(c)["estado"] == "ok"
     _git(repo, "add", "-f", "data/cache/http/a.json")
@@ -511,8 +511,8 @@ def test_cache_fuera_de_git_detecta_paginas_versionadas(tmp_path, monkeypatch):
     assert r["estado"] == "fallo" and r["valor"] == 1
 
 
-def test_ejecucion_sin_parar_avisa_si_la_carga_quedo_parcial(tmp_path, monkeypatch):
-    c = _contexto_en(tmp_path, monkeypatch)
+def test_ejecucion_sin_parar_avisa_si_la_carga_quedo_parcial(tmp_path, en_validar):
+    c = _contexto_en(tmp_path, en_validar)
     c.rutas = dict(c.rutas, estado_pipeline="data/estado_pipeline.json")
     assert validar.ejecucion_sin_parar(c)["estado"] == "sin_datos"
     _escribir(tmp_path, "data/estado_pipeline.json", json.dumps({"modo": "completa", "inicio": "2026-12-12T00:00:00+00:00", "terminada": False,

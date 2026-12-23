@@ -223,7 +223,11 @@ Lo medido antes sigue en «Decisiones tomadas y lo que se probó» de cada parte
 | Vigilancia | `vigilante.yml` | [Healthchecks.io](https://healthchecks.io) (20 avisos gratis, pide cuenta), Uptime Kuma (pide servidor), Upptime (usa el mismo reloj de GitHub que falla) | Se queda |
 | Comprobar datos | `validar.py` | Soda Core (licencia restrictiva desde enero de 2026), Great Expectations, Pandera | Se queda; hay que partir `validar.py` (N9.599) |
 | Leer la nota de una reseña | 1 función con BeautifulSoup | [extruct](https://pypi.org/project/extruct/): última versión de noviembre de 2024 | Se queda |
-| Pruebas de imagen | capturas miradas a mano | [`toHaveScreenshot` de Playwright](https://playwright.dev/docs/test-snapshots) (gratis, ya instalado), Argos y Percy (5.000 capturas al mes, piden cuenta), Lost Pixel (cierra) | **Cambiar**: probar la de Playwright (N9.602) |
+| Recoger de revistas y tiendas | `navegador.py` y `lectores.py` | [Scrapy y Crawlee](https://dev.to/crawlee/scrapy-vs-crawlee-3omi) (gratis; su ventaja es rastrear a gran escala o con navegador). `feedparser`, medido el 23-dic con los 12 feeds activos: 251 de 251 entradas con el mismo título, enlace y fecha, y tarda más | Se queda: aquí se piden pocas páginas, despacio y con `robots.txt` |
+| Discos nuevos del mundo | MusicBrainz, ListenBrainz y Deezer | [«Fresh releases» de ListenBrainz](https://listenbrainz.readthedocs.io/en/latest/users/api/misc.html) (hasta 90 días por petición) | Ya es una de nuestras fuentes (`radar_listenbrainz`) |
+| Completar la ficha del disco | `enriquecer.py`: primero el identificador, luego el texto con rapidfuzz | [beets](https://pypi.org/p/beets) (ordena archivos de música propios: compara canción a canción, y no tenemos archivos), [MusicMetaLinker](https://awesome.ecosyste.ms/projects/github.com%2Fandreamust%2FMusicMetaLinker) (enlaza canciones, 5 estrellas) | Se queda; hay que partirlo (N9.599) |
+| Fichas de artista | volcado semanal de MusicBrainz, Wikidata y Wikipedia | [copia en directo de MusicBrainz](https://musicbrainz-docs-development.readthedocs.io/en/latest/products/live_data_feed.html) (cada hora, pide cuenta y un servidor PostgreSQL), [Last.fm](https://www.last.fm/api/tos) (pide clave, solo uso no comercial), TheAudioDB (2 de 40) | Se queda |
+| Pruebas de imagen | capturas miradas a mano | [`toHaveScreenshot` de Playwright](https://playwright.dev/docs/test-snapshots) (gratis, ya instalado), Argos y Percy (5.000 capturas al mes, piden cuenta), Lost Pixel (cierra) | **Cambiado** el 23-dic: la de Playwright (N9.602) |
 | Hacer las páginas | Python, 18.395 fichas en menos de un minuto | Hugo, Astro, Eleventy, Zola | Se queda: no ganaría tiempo que se note |
 | Aplicaciones parecidas | — | MusicHarbor, Opus, AlbumsRadar, MusicDrops (iPhone); albumz, Trackly, MusicReleaseTracker (GitHub) | Ninguna junta críticas por género. Avisan al móvil cuando sale un disco de tus artistas; nosotros solo al abrir la web |
 | Spotify como fuente | descartada | en 2026 [pide cuenta Premium y 5 usuarios como máximo](https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security) | Sigue descartada |
@@ -263,7 +267,7 @@ reseñas» se puso cuando el tope era de 500 y no se quitó al subirlo a 6.000.
 | Pieza | Qué hace | Cuándo corre |
 |---|---|---|
 | `tests/` (pytest) y `tests/e2e/web.mjs` (navegador) | que el código y la web funcionen, con datos reales guardados | cada envío con código (`pruebas.yml`) |
-| `scraper/validar.py` (97 comprobaciones) | que los **datos** y la web cumplan `data/requisitos.yaml` | al acabar una carga (`semanal.yml`) y antes de fusionar (`publicar-rama.yml`) |
+| `scraper/validar/` (97 comprobaciones) | que los **datos** y la web cumplan `data/requisitos.yaml` | al acabar una carga (`semanal.yml`) y antes de fusionar (`publicar-rama.yml`) |
 | `scraper/auditoria.py` | por cada petición del usuario, qué prueba la respalda | tras la validación de la carga |
 | `tests/e2e/vivo.mjs` y `publicada.cjs` | la web **publicada**, en móvil: saltos, peso, letra, buscar, género, artista, recarga | tras cada publicación (`publicar.yml:89-93`) |
 | `scraper/vigilante.py` | datos viejos, carga a medias, caché llena, rojos nuevos | cada día; comenta en la petición #30 |
