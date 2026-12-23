@@ -116,6 +116,8 @@ const ICO_GUARDADO = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><p
 const ICO_ENLACE = '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICO_ESCUCHADO = on => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.7 2.7L16 10" fill="none" stroke="${on ? "var(--acento)" : "currentColor"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICO_FAV = on => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const ICO_COMPARTIR = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M6 11H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICO_CALENDARIO = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICONO_ESTADO = { luego: on => on ? ICO_GUARDADO : ICO_GUARDAR, escuchado: ICO_ESCUCHADO, fav: ICO_FAV };
 function botonEstado(d, st, id) {
   const on = !!MI_LISTA[d.id]?.e?.[st];
@@ -327,6 +329,7 @@ async function abrirFicha(id) {
     ${fila("sello", d.sello ? `<button class="enlace-filtro" id="fichaSello" title="${t("ficha.ver_sello")}">${esc(d.sello)}</button>` : "")}
     ${fila("duracion", d.canciones?.length && totalSeg ? t("ficha.duracion", { n: d.canciones.length, min: Math.max(1, Math.round(totalSeg / 60)) }) : "")}
     ${fila("pais", d.pais ? esc(nombrePais(d.pais)) : "")}
+    ${fila("popular", d.interes ? puntosInteres(d) + d.interes + "/5" : "")}
     ${fila("oyentes", d.oyentes ? `<span class="oyentes" title="${t("ficha.oyentes_fuente")}">${t("ficha.oyentes_dd", { n: FMT.num.format(d.oyentes) })}</span>` : "")}
     <div class="f-puesto" hidden></div></dl>`;
   // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha
@@ -346,8 +349,8 @@ async function abrirFicha(id) {
         ${htmlNotaGrande(d)}
         <div class="f-acciones">
           ${botonEstado(d, "luego", "fGuardar")}${proximo && !MI_LISTA[d.id]?.e?.escuchado ? "" : botonEstado(d, "escuchado", "fEscuchado")}${botonEstado(d, "fav", "fFavorito")}
-          <button id="fCompartir">${t("ficha.compartir")}</button>
-          ${proximo && d.fecha_exacta !== false ? `<button id="fCal">${t("ficha.calendario")}</button>` : ""}
+          <button id="fCompartir">${ICO_COMPARTIR} ${t("ficha.compartir")}</button>
+          ${proximo && d.fecha_exacta !== false ? `<button id="fCal" aria-label="${esc(t("ficha.calendario"))}">${ICO_CALENDARIO} ${t("ficha.calendario_corto")}</button>` : ""}
         </div>
         <nav class="saltos" aria-label="${esc(t("salto.ir"))}"></nav>
         ${datos}

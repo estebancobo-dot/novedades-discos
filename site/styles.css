@@ -445,7 +445,8 @@ main#contenido { min-height: 100vh; }
   .f-id { padding: 22px 26px 8px; }
   .f-titulo { font-size: 36px; }
 }
-@media (max-width: 759px) { .f-cab .f-portada { max-height: 46vh; } }
+@media (max-width: 759px) { .f-cab .f-portada { max-height: none; } .f-cab .f-portada:not(.sin) { width: calc(100% - 40px); margin: 4px auto 0; border-radius: 12px; overflow: hidden; } }      /* N9.611: cuadrada y entera; con tope de alto se recortaba por arriba y por abajo */
+@media (max-width: 759px) and (orientation: landscape) { .f-cab .f-portada { max-height: 70vh; } .f-cab .f-portada img { object-fit: contain; } }
 /* ficha sin portada: un disco neutro pequeño, no un cuadro vacío enorme */
 .f-portada .vacia { background: radial-gradient(circle at 50% 50%, var(--superficie) 0 9%, var(--linea) 9.5% 11%,
   color-mix(in srgb, var(--tinta) 14%, var(--superficie)) 11.5% 47%, var(--superficie) 47.5%); color: transparent; padding: 0; }
@@ -1047,7 +1048,7 @@ button.f-ins { cursor: pointer; }
 .lista .tarjeta .t-titulo { min-height: 0; }
 
 /* N9.88 (A6): en móvil los enlaces de la cabecera del artista van en una sola fila deslizable: la cabecera ha de caber en 480 px */
-@media (max-width: 600px) { .a-enlaces { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .a-enlaces a { white-space: nowrap; flex: none; } .a-parecidos { margin: 0 0 14px; } }
+@media (max-width: 600px) { .a-parecidos { margin: 0 0 14px; } }
 
 /* N9.76/N9.77 (19-dic-2026, queja en el móvil: miniaturas pequeñas, cortes bruscos al abrir y cerrar la ficha).
    Vista de lista: la miniatura pasa de 56 a 88 px en móvil (72 en pantallas medias); a 2,6 de DPR son 230 px reales y la portada propia es de 250. */
@@ -1230,9 +1231,8 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
   .b-cuantos .nb { white-space: nowrap; }
   .semana h2.barra-lista { gap: 2px; }
   .semana h2.barra-lista > :first-child:not(.b-n) { line-height: 16px; }      /* título y hasta dos líneas: los 44 px de los botones */
-  .periodos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
-  .periodos > * { flex: none; }
-  .periodos .con-resenas { margin: 0; white-space: nowrap; }
+  .periodos { row-gap: 0; }
+  .periodos .con-resenas { display: none; }      /* está en Filtros */
 }
 @media (max-width: 759px) and (pointer: coarse) { .fechas-sel, .vista-sel { min-height: 44px; } }
 @media (max-width: 759px) and (prefers-reduced-motion: reduce) { .cab-fila { transition: none; } }
@@ -1279,18 +1279,17 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
   .a-izq > .a-mono { float: right; margin: 0 0 8px 12px; width: 72px; height: 72px; font-size: 30px; }
   .a-titulo .a-nombre { margin: 0 0 4px; }
   .a-titulo .a-origen { margin: 0 0 6px; }
-  /* una sola fila que se desliza: seguir, compartir y géneros; y orden y tipo de disco */
-  .a-fila, .d-tipos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
-  .a-fila > *, .d-tipos > *, .a-fila .chips, .d-tipos .chips { flex: none; flex-wrap: nowrap; }
   .d-tipos .d-orden > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .d-controles { margin: 0 0 10px; }
   .d-buscar { margin: 0; }
 }
 
-/* N9.569: en la ficha, los botones de guardar van detrás de la nota; en el móvil, una fila que se desliza */
-@media (max-width: 899px) {
-  #ficha .f-acciones { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
-  #ficha .f-acciones > * { flex: none; }
+/* N9.569: en la ficha, los botones de guardar van detrás de la nota. N9.611: en el móvil, todos a la vista y del mismo ancho, con el dibujo encima (antes la fila se
+   deslizaba: «Favorito» salía cortado y «Compartir» no se veía) */
+@media (max-width: 759px) {
+  #ficha .f-acciones { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  #ficha .f-acciones > button { flex-direction: column; justify-content: center; gap: 3px; padding: 5px 2px; border-radius: 12px; font-size: 13px; line-height: 1.15; min-height: 52px; }
+  #ficha .f-acciones > button .ico { margin: 0; width: 20px; height: 20px; }
 }
 
 /* N9.598 (mensaje 507): el disco y el artista, con la misma barra, la misma letra en el nombre, los mismos botones y los mismos accesos directos */

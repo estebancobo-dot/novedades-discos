@@ -109,3 +109,27 @@ test('al recargar, una foto que falla antes de que llegue el código no da error
   await expect.poll(() => page.locator('#contenido [data-seccion="semana"] img').evaluateAll(l => l.length > 0 && l.every(i => i.getAttribute('onerror')))).toBe(true);
   expect(Object.keys(pedidas).length, 'se pidió alguna foto antes del código').toBeGreaterThan(0);
 });
+
+// N9.611 (mensaje 517): «Favorito» y «Un disco por artista» salían cortados por el borde, el texto del buscador también, y la portada de la ficha recortada. Las
+// únicas filas que se deslizan a propósito son los géneros (se difuminan), los accesos directos y las fotos de artistas parecidos.
+const cortados = page => page.evaluate(() => {
+  const raiz = document.querySelector('dialog[open]') || document, malos = [];
+  for (const e of raiz.querySelectorAll('button, a, select, label, input')) {
+    const r = e.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2 || r.left >= innerWidth || r.right <= 0 || !e.checkVisibility() || e.closest('.familias, .saltos, .a-pares')) continue;
+    if (r.right > innerWidth + 1 || r.left < -1) malos.push(`${(e.textContent || e.id).trim().slice(0, 30)} (${Math.round(r.left)} a ${Math.round(r.right)} de ${innerWidth})`);
+  }
+  const c = document.createElement('canvas').getContext('2d'), noCabe = (e, texto, flecha = 0) => { const s = getComputedStyle(e); c.font = s.font; return c.measureText(texto).width + flecha > e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); };
+  const q = document.querySelector('#q');
+  if (q.checkVisibility() && noCabe(q, q.placeholder)) malos.push('el texto del buscador');
+  for (const e of raiz.querySelectorAll('select')) if (e.checkVisibility() && getComputedStyle(e).opacity !== '0' && noCabe(e, e.selectedOptions[0]?.textContent || '', 16)) malos.push('desplegable: ' + e.selectedOptions[0].textContent);
+  return malos;
+});
+test('ningún botón ni texto de ayuda sale cortado por el borde', async ({ page, datos }) => {
+  await preparar(page);
+  for (const caso of ['portada', 'familia', 'genero', 'mejor', 'calendario', 'mi_musica', 'artista']) await test.step(caso, async () => { await abrir(page, caso, datos); expect.soft(await cortados(page), caso).toEqual([]); });
+  await abrir(page, 'mejor', datos); await page.locator('[data-periodo="mes"]').click(); expect.soft(await cortados(page), 'lo mejor del mes').toEqual([]);
+  await page.locator('#contenido [data-id]').first().click(); const foto = page.locator('#ficha .f-portada'); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true');
+  expect.soft(await cortados(page), 'ficha').toEqual([]);
+  const { width, height } = await foto.boundingBox(); expect.soft(Math.abs(width - height), 'la portada de la ficha es cuadrada: se ve entera').toBeLessThanOrEqual(2);
+});

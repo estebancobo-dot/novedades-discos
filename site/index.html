@@ -40,7 +40,7 @@
     <h1 class="marca"><a href="./" id="irInicio" class="marca-enlace" aria-label="Cara A · inicio" data-i18n-attr="aria-label=nav.inicio"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1d1a17"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#3a3530" stroke-width=".8"/><circle cx="16" cy="16" r="9" fill="none" stroke="#3a3530" stroke-width=".8"/><circle cx="16" cy="16" r="6.5" fill="#a5561f"/><text x="16" y="19.6" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#fff">A</text></svg><span data-i18n="marca">Cara A</span></a></h1>
     <label class="buscar">
       <span class="sr" data-i18n="cab.buscar">Buscar</span>
-      <input id="q" type="search" placeholder="Artista, disco o sello…" data-i18n-attr="placeholder=cab.buscar_ph" autocomplete="off" enterkeyhint="search"
+      <input id="q" type="search" placeholder="Buscar" data-i18n-attr="placeholder=cab.buscar_ph" autocomplete="off" enterkeyhint="search"
         role="combobox" aria-autocomplete="list" aria-controls="sugerencias" aria-expanded="false">
     </label>
     <button class="btn-pill" id="abrirFiltros" aria-controls="panel" aria-expanded="false">
@@ -116,6 +116,7 @@
         <button class="chip" data-nmin="6">6+</button><button class="chip" data-nmin="7">7+</button><button class="chip" data-nmin="8">8+</button>
       </div>
       <label class="con-resenas"><input type="checkbox" id="conResenas"> <span data-i18n="panel.con_resenas">Solo con reseñas</span></label>
+      <label class="con-resenas" hidden><input type="checkbox" id="unoEnPanel"> <span data-i18n="mejores.uno_por_artista">Un disco por artista</span></label>
       <label class="con-resenas"><input type="checkbox" id="misArtistas" aria-describedby="misArtistasAyuda"> <span data-i18n="panel.mis_artistas">Solo de mis artistas</span></label>
       <p class="aviso" id="misArtistasAyuda" data-i18n="panel.mis_artistas_ayuda">Los artistas que sigues y los de los discos de Mi lista.</p>
     </section>

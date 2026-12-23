@@ -45,7 +45,7 @@ from .feeds import (  # noqa: F401
     escribir_sitemap, _rss, _ics, _ics_txt,
 )
 from .previa import (  # noqa: F401
-    regenerar_previa, _versionar_shell, _RX_LIGERA, _orden_semana, MIN_VISIBLES, _previa_portada, _precargar_portadas,
+    regenerar_previa, _versionar_shell, _RX_LIGERA, _orden_semana, MIN_ESTA_SEMANA, _previa_portada, _precargar_portadas,
 )
 from .entidades import (  # noqa: F401
     escribir_entidades,

@@ -302,6 +302,7 @@ function pintarPanel() {
   document.querySelectorAll("#notaMin button").forEach(b => b.setAttribute("aria-pressed", (+b.dataset.nmin || 0) === estado.notaMin));
   $("#conResenas").checked = estado.conResenas;
   $("#misArtistas").checked = estado.misArtistas;
+  $("#unoEnPanel").checked = estado.unoPorArtista; $("#unoEnPanel").closest("label").hidden = estado.orden !== "mejor";      // N9.611: en el móvil no cabía en la fila de «Lo mejor»
   pintarPaises(); pintarMedios();
   const nRes = DATOS.discos.filter(d => pasa(d)).length;
   $("#aplicar").innerHTML = esc(t("panel.ver", { n: nRes })).replace(FMT.num.format(nRes), m => `<span id="numResultados">${m}</span>`);

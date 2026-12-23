@@ -113,6 +113,7 @@ function eventos() {
   // U3: nota mínima y solo con reseñas
   $("#notaMin").onclick = e => { const b = e.target.closest("button[data-nmin]"); if (!b) return;
     estado.notaMin = +b.dataset.nmin || 0; estado.tandas = 1; actualizar(); };
+  $("#unoEnPanel").onchange = e => { estado.unoPorArtista = e.target.checked; actualizar(); };
   $("#conResenas").onchange = e => { estado.conResenas = e.target.checked; estado.tandas = 1; actualizar(); };
   $("#misArtistas").onchange = e => { estado.misArtistas = e.target.checked; estado.tandas = 1; actualizar(); };
   $("#fPais").onchange = e => { estado.pais = e.target.value; estado.tandas = 1; actualizar(); };

@@ -825,14 +825,14 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   // F6: "un disco por artista" en los rankings (como RYM)
   await p.goto(`${BASE}?orden=mejor`, { waitUntil: 'networkidle' });
   await p.locator('.ranking-lista').waitFor({ timeout: 8000 }).catch(() => {});
-  await p.locator('#unoPorArtista').check().catch(() => {}); await p.waitForTimeout(300);
+  await p.evaluate(() => document.querySelector(innerWidth < 760 ? '#unoEnPanel' : '#unoPorArtista').click()); await p.waitForTimeout(300);
   const uno = await p.evaluate(async () => { const x = await (await fetch('data/discos.json')).json(), por = {};
     for (const d of x.discos) por[d.id] = d.artista;
     const ids = [...document.querySelectorAll('.ranking-lista [data-id]')].map(e => e.dataset.id);
     const as = [...new Set(ids)].map(i => por[i].toLowerCase());
     return { n: as.length, unicos: new Set(as).size }; });
   comprobar(uno.n > 0 && uno.n === uno.unicos && p.url().includes('uno=1'), `"Lo mejor" con un disco por artista (${uno.n} discos, ${uno.unicos} artistas)`, 'F6');
-  await p.locator('#unoPorArtista').uncheck().catch(() => {});
+  await p.evaluate(() => document.querySelector(innerWidth < 760 ? '#unoEnPanel' : '#unoPorArtista').click());
   // ---- W9: navegación (docs/web.md). En el móvil: barra de secciones, cabecera compacta, páginas con «←»
   if (nombre === 'móvil') {
     await p.goto(BASE, { waitUntil: 'networkidle' });
