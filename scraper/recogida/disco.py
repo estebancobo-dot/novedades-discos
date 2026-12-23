@@ -38,8 +38,7 @@ def _fin_periodo(s: str | None) -> dt.date | None:
         if len(p) == 3:
             return dt.date(int(p[0]), int(p[1]), int(p[2]))
         if len(p) == 2:
-            y, mth = int(p[0]), int(p[1])
-            return (dt.date(y + (mth == 12), mth % 12 + 1, 1) - dt.timedelta(days=1))
+            return (dt.date(int(p[0]), int(p[1]), 28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)      # un mes 13 no existe: antes daba enero
         return dt.date(int(p[0]), 12, 31)
     except ValueError:
         return None

@@ -96,3 +96,76 @@ def test_cada_disco_de_la_referencia_sale_con_su_motivo(tmp_path, monkeypatch):
     cfg["validacion"]["max_consultas_mb"] = 1                                   # modo humo: el resto se queda «sin comprobar», no «perdido»
     referencias.main()
     assert [i["resultado"] for i in guardado["referencias"]["r"]["items"]][3:] == ["perdido", "sin_comprobar", "sin_comprobar"]
+
+
+# N9.626: roturas a propósito que ninguna prueba cazaba (23-dic) ------------------------------------------------------------------
+class _Paginas:
+    """Sirve una respuesta (texto, estado o excepción) por dirección y apunta lo pedido."""
+    def __init__(self, paginas):
+        self.paginas, self.pedidas = paginas, []
+
+    def get(self, url, **k):
+        self.pedidas.append((url, k))
+        v = self.paginas.get(url, 404)
+        if isinstance(v, Exception):
+            raise v
+        return type("R", (), {"estado": v if isinstance(v, int) else 200, "texto": "" if isinstance(v, int) else v})()
+
+
+def test_se_leen_todas_las_paginas_de_cada_ano_sin_repetir_discos():
+    import datetime as dt
+    ref = {**REF, "url": "http://x/{anio}/", "meses_anio_anterior": 1, "paginas": 2, "pagina": "?p={n}", "enlace": r"/m/(?P<titulo>[a-z-]+)/(?P<artista>[a-z-]+)/", "minimo_items": 3}
+    nav = _Paginas({"http://x/2027/": "/m/long-gone/ruby-hollow/ /m/long-gone/ruby-hollow/", "http://x/2027/?p=2": "/m/b/c/", "http://x/2026/": "/m/the-b/c/ /m/d/e/", "http://x/2026/?p=2": ""})
+    items, est = referencias.leer_referencia(nav, ref, dt.date(2027, 1, 31))
+    assert [u for u, _ in nav.pedidas] == ["http://x/2027/", "http://x/2027/?p=2", "http://x/2026/", "http://x/2026/?p=2"] and est == "ok"
+    assert items[0] == {"artista": "ruby hollow", "titulo": "long gone", "clave": ["rubyhollow", "longgone"], "url": "http://x/2027/"}
+    assert [(i["titulo"], i["url"]) for i in items[1:]] == [("b", "http://x/2027/?p=2"), ("d", "http://x/2026/")]
+    assert referencias.leer_referencia(nav, {**ref, "minimo_items": 4}, dt.date(2027, 1, 31))[1] == "aviso: solo 3 discos (mínimo 4); ¿cambió el formato de la página?"
+
+
+def test_si_una_pagina_falla_se_conserva_lo_leido_y_se_dice_por_que():
+    from scraper.http import Bloqueado, Prohibido
+    ref = {**REF, "paginas": 3, "pagina": "p{n}"}
+    for fallo, texto in ((requests.Timeout(), "error de red en la página 2: Timeout"), (Bloqueado("captcha"), "bloqueada: captcha"), (Prohibido("no"), "robots.txt no lo permite: no"),
+                         (503, "HTTP 503 en la página 2")):
+        nav = _Paginas({"http://x/": "/m/a/b/", "http://x/p2": fallo})
+        items, est = referencias.leer_referencia(nav, ref)
+        assert len(items) == 1 and est == texto and len(nav.pedidas) == 2          # no sigue pidiendo páginas a una web que falla o bloquea
+    assert referencias.leer_referencia(_Paginas({"http://x/": ""}), {"url": "http://x/", "enlace": "x"}) == ([], "ok")
+
+
+def test_listenbrainz_solo_albumes_con_etiqueta_una_vez_y_sin_recopilatorios():
+    import datetime as dt
+    import json
+    from scraper.http import Bloqueado, Prohibido
+    r = lambda a="A", t="T", tipo="Album", tags=("rock",): {"release_group_primary_type": tipo, "artist_credit_name": a, "release_name": t, "release_tags": list(tags)}
+    datos = [r(), r("the A", "t"), r("B", tipo=None), r("C", tags=()), r("Various Artists"), r("", "U"), r("D", None), r("E", "V", "album")]
+    hoy, ref = dt.date(2026, 12, 23), {"tipo": "listenbrainz", "dias": 7, "minimo_items": 2}
+    url = "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=7&past=true&future=false&sort=release_date"
+    nav = _Paginas({url: json.dumps({"payload": {"releases": datos}})})
+    items, est = referencias.leer_referencia(nav, ref, hoy)
+    assert nav.pedidas == [(url, {"acepta": "application/json"})] and est == "ok"
+    assert items == [{"artista": "A", "titulo": "T", "clave": ["a", "t"], "url": url}, {"artista": "E", "titulo": "V", "clave": ["e", "v"], "url": url}]
+    assert referencias.leer_listenbrainz(nav, {**ref, "minimo_items": 3}, hoy)[1] == "aviso: solo 2 discos (mínimo 3); ¿cambió el formato?"
+    for fallo, texto in ((requests.Timeout(), "error de red: Timeout"), (Bloqueado("429"), "bloqueada: 429"), (Prohibido("no"), "robots.txt no lo permite: no"), (500, "HTTP 500")):
+        assert referencias.leer_listenbrainz(_Paginas({url: fallo}), ref, hoy) == ([], texto)
+    assert referencias.leer_listenbrainz(_Paginas({url.replace("days=7", "days=28"): '{"payload": null}'}), {"tipo": "listenbrainz"}, hoy) == ([], "ok")
+
+
+def test_el_artista_se_busca_por_nombre_una_vez_y_solo_vale_si_se_parece():
+    class MB:
+        def __init__(self, d):
+            self.cache, self.d, self.pedidas = {}, d, []
+
+        def _json(self, u):
+            self.pedidas.append(u)
+            return self.d
+    mb = MB({"artists": [{"id": "x", "name": "Ruby Falls"}, {"id": "a1", "name": "The Ruby-Hollow"}, {"id": "a2", "name": "Ruby Hollow"}]})
+    assert referencias.buscar_artista(mb, "Ruby Hollow") == "a1" == referencias.buscar_artista(mb, "ruby hollow")
+    assert mb.pedidas == ["artist/?fmt=json&limit=5&query=artist%3A%22Ruby%20Hollow%22"] and mb.cache == {"artnom:rubyhollow": "a1"}
+    nadie = MB({})
+    assert referencias.buscar_artista(nadie, "Zz") is None is referencias.buscar_artista(nadie, "Zz") and len(nadie.pedidas) == 1 and nadie.cache == {"artnom:zz": ""}
+    caido = MB(None)
+    assert referencias.buscar_artista(caido, "Zz") is None and caido.cache == {}                    # sin respuesta no se apunta «no existe»
+    justo = MB({"artists": [{"id": "j", "name": "abcdefghiX"}]})                                     # 90 % de parecido
+    assert referencias.buscar_artista(justo, "abcdefghiJ") == "j" and referencias.buscar_artista(MB(justo.d), "abcdefghiJ", 0.95) is None

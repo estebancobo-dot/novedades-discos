@@ -30,6 +30,14 @@ def _nada_pendiente_de_otra_prueba():
     almacen.cerrar_todos()
 
 
+if os.environ.get("MUTANT_UNDER_TEST") is not None and os.path.exists(os.path.join(RAIZ, "sitecustomize.py")):      # solo en la copia de scripts/mutacion.py
+    from tests.mutado import leer_pasos  # noqa: E402
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_runtest_teardown():
+        leer_pasos()
+
+
 class NavegadorFalso:
     """Sustituye a scraper.http.Navegador: devuelve el contenido fijado para cada URL.
     Un valor puede ser texto (HTTP 200), (estado, texto) o una excepción que se lanza."""

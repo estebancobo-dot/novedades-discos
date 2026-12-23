@@ -38,5 +38,6 @@ site/.nuevo/
 *.tmp
 # scripts/mutacion.py
 /mutants/
+/sitecustomize.py
 /setup.cfg
 /mutacion.json

@@ -110,7 +110,7 @@ def main():
         for d in ds:
             for x in {x["id"] for x in d["fuentes"]}:
                 por_fuente[x][d["fecha"][:7]] += 1
-        top = sorted(por_fuente, key=lambda k: -sum(por_fuente[k].values()))[:4]
+        top = sorted(por_fuente, key=lambda k: (-sum(por_fuente[k].values()), k))[:4]          # a igualdad de discos, por nombre: si no, el orden cambiaba en cada ejecución
         w(f"**{fd['nombre']}**\n")
         w("| Mes | Web | " + " | ".join(fuentes.get(t, {}).get("nombre", t).split(" –")[0] for t in top) + " | Mejor fuente sola |")
         w("|---|---:|" + "---:|" * len(top) + "---:|")
@@ -298,7 +298,7 @@ def main():
         w("- Las pendientes no tienen todavía respuesta del LLM (la Action semanal no tiene clave de API); "
           "se resuelven una sola vez en una sesión de Claude Code. Las más frecuentes:")
         for r in sorted(pend, key=lambda r: -int(r.get("veces") or 0))[:15]:
-            w(f"  - «{r['etiqueta']}» ({r.get('veces')} veces; p. ej. {r.get('ejemplo')})")
+            w(f"  - «{r['etiqueta']}» ({r.get('veces') or 0} veces; p. ej. {r.get('ejemplo')})")
     props = [r for r in mapeo if (r.get("nota") or "").lower().startswith("propuesta")]
     if props:
         w("\n**Subgéneros nuevos propuestos** (no se han creado; decide tú si se añaden a la taxonomía):\n")

@@ -13,7 +13,8 @@ import time
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-COPIAR = ("data", "docs", "site", "scraper", "scripts", ".github", "CLAUDE.md", "README.md", "requirements.txt", "requirements-dev.txt", "pytest.ini", "ruff.toml")
+COPIAR = ("data", "docs", "site", "scraper", "scripts", ".github", "CLAUDE.md", "README.md", "requirements.txt", "requirements-dev.txt", "pytest.ini", "ruff.toml", "sitecustomize.py")
+PROCESOS = ["--max-children", os.environ["PROCESOS"]] if os.environ.get("PROCESOS") else []       # en una máquina compartida: PROCESOS=1
 
 
 def ficheros():
@@ -51,12 +52,13 @@ def medir(fichero, segundos):
         return {"fichero": fichero, "sin_pruebas": True}
     fin, fuera, fallo = time.time() + segundos, [], ""
     subprocess.run(["rm", "-rf", str(RAIZ / "mutants")], check=True)
+    (RAIZ / "sitecustomize.py").write_bytes((RAIZ / "tests/mutado.py").read_bytes())
     try:
         for intento in range(8):
             lista = lambda xs: "".join(f"\n    {x}" for x in xs)
             (RAIZ / "setup.cfg").write_text(f"[mutmut]\nsource_paths={fichero}\nalso_copy={lista(COPIAR)}\npytest_add_cli_args_test_selection={lista(pruebas)}\n"
                                             + (f"pytest_add_cli_args={lista(f'--deselect={x}' for x in fuera)}\n" if fuera else ""), encoding="utf-8")
-            r = subprocess.run(["mutmut", "run"], cwd=RAIZ, capture_output=True, text=True, timeout=max(1, fin - time.time()))
+            r = subprocess.run(["mutmut", "run", *PROCESOS], cwd=RAIZ, capture_output=True, text=True, timeout=max(1, fin - time.time()))
             fallo = "" if r.returncode == 0 else (r.stdout + r.stderr)[-1500:]
             if not fallo:
                 break
