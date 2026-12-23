@@ -77,6 +77,12 @@
    "pasadas": 1,
    "desviacion_pct": -95.2,
    "cache_nuevos": 0
+  },
+  "informe": {
+   "estado": "en_curso",
+   "inicio": "2026-12-23T12:21:13+00:00",
+   "segundos": 0,
+   "estimado_seg": 3
   }
  },
  "ejecucion": {
