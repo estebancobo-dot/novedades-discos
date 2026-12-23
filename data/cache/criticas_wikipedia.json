@@ -21643,6 +21643,78 @@
 ],
 "fecha": "2026-12-07"
 },
+"If Ever You Would Leave Us (We Play for Rollins)": {
+"agregadas": {
+"MC": "82/100"
+},
+"criticas": [
+{
+"autor": "Jack Kenny",
+"fecha": "2026-11-22",
+"medio": "All About Jazz(Jack Kenny)",
+"nota": "3/5",
+"titulo": "Joshua Redman:",
+"url": "https://www.allaboutjazz.com/joshua-redman-if-ever-you-would-leave-us-we-play-for-rollins-joshua-redman-blue-note-records"
+},
+{
+"autor": "Mike Jurkovic",
+"fecha": "2026-12-01",
+"medio": "All About Jazz(Mike Jurkovic)",
+"nota": "4/5",
+"titulo": "Joshua Redman:",
+"url": "https://www.allaboutjazz.com/if-ever-you-would-leave-us-we-play-for-rollins-joshua-redman-blue-note-records"
+},
+{
+"autor": "Matt Collar",
+"fecha": "2026",
+"medio": "AllMusic",
+"nota": "4.5/5",
+"titulo": "If Ever You Would Leave Us (We Play for Rollins) – Joshua Redman",
+"url": "https://www.allmusic.com/album/if-ever-you-would-leave-us-we-play-for-rollins-mw0004887424#review"
+},
+{
+"autor": "Tim Cumming",
+"fecha": "2026-11-27",
+"medio": "The Arts Desk",
+"nota": "4/5",
+"titulo": "Joshua Redman Hails Sonny Rollins on",
+"url": "https://theartsdesk.com/new-music/joshua-redman-hails-sonny-rollins-if-ever-you-would-leave-us"
+},
+{
+"autor": "Tom Hull",
+"medio": "Tom Hull",
+"nota": "A−",
+"titulo": "Grade List: Joshua Redman",
+"url": "https://tomhull.com/ocston/nm/get_gl.php?n=joshua+redman"
+},
+{
+"autor": "Mike Hobart",
+"fecha": "December 2026 – January 2027",
+"medio": "Jazzwise",
+"nota": "4.5/5",
+"titulo": "Joshua Redman:",
+"url": "https://www.jazzwise.com/reviews/joshua-redman-if-ever-you-would-leave-us-we-play-for-rollins"
+},
+{
+"autor": "Will Layman",
+"fecha": "2026-11-18",
+"medio": "PopMatters",
+"nota": "7/10",
+"titulo": "Saxophonist Joshua Redman Pays Tribute to Sonny Rollins",
+"url": "https://www.popmatters.com/joshua-redman-if-ever-you"
+},
+{
+"autor": "Chris Pearson",
+"fecha": "2026-12-01",
+"medio": "The Times",
+"nota": "4/5",
+"titulo": "The Best Jazz Albums to Listen to This Month",
+"url": "https://www.thetimes.com/culture/music/article/the-best-jazz-albums-to-listen-to-this-month-t7j6rf5zh"
+}
+],
+"fecha": "2026-12-23",
+"v": 2
+},
 "If Not Winter (album)": {
 "agregadas": {
 "ADM": "7.2/10",
@@ -21878,7 +21950,8 @@
 "url": "https://pitchfork.com/reviews/albums/daine/in-endless-awe-and-agony/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-23",
+"v": 2
 },
 "In Limerence": {
 "agregadas": {},
