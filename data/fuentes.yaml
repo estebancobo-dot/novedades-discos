@@ -584,6 +584,7 @@ fuentes:
   mixta: true
   lector: rss
   urls: [https://www.stereogum.com/category/reviews/album-of-the-week/feed/]
+  paginacion: {plantilla: "https://www.stereogum.com/category/reviews/album-of-the-week/feed/?paged={n}", desde: 2, hasta: 6}   # N9.584: 40 por página; con la primera solo se llegaba a marzo de 2026
   filtro: '^Album Of The Week'
   patrones:
     - '^Album Of The Week:\s*(?P<mencion>.+)$'
