@@ -1663,6 +1663,12 @@
    },
    "peticiones": 927,
    "cache_nuevos": 1
+  },
+  "informe": {
+   "estado": "en_curso",
+   "inicio": "2026-12-23T14:53:27+00:00",
+   "segundos": 0,
+   "estimado_seg": 3
   }
  },
  "ejecucion": {
