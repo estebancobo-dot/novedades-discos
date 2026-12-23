@@ -30,7 +30,7 @@ function rejillaFama(ds, minimo = MIN_VISIBLES, conHeroe = false, clase = "") {
   const lista = conHeroe ? `<div class="rejilla protagonista">${heroe(vis[0])}</div>${carril(vis.slice(1).map(d => tarjeta(d)), undefined, Math.max(EN_FILA, document.querySelectorAll(".previa .carril > .tarjeta").length))}` : clase ? carril(vis.map(d => tarjeta(d))) : `<div class="rejilla">${vis.map(d => tarjeta(d)).join("")}</div>`;
   return lista + (resto.length
     ? `<button class="mas menos-conocidos" aria-expanded="false">${t("inicio.menos_conocidos", { n: resto.length })}</button>
-       <div class="rejilla" hidden><template>${resto.map(d => tarjeta(d)).join("")}</template></div>` : "");
+       <div class="rejilla" hidden data-plegados="${esc(resto.map(d => d.id).join(" "))}"></div>` : "");
 }
 
 function conectarMas() {
@@ -54,20 +54,20 @@ const COLUMNAS = [["fecha", d => d.fecha], ["artista", d => norm(d.artista)], ["
 function pintarTabla(lista, main) {
   const { campo = "fecha", dir = "desc" } = estado.tabla || {};
   const clave = Object.fromEntries(COLUMNAS)[campo];
-  const orden = [...lista].sort((a, b) => { const x = clave(a), y = clave(b);
+  const ordenar = ds => ds.sort((a, b) => { const x = clave(a), y = clave(b);
     if (campo === "fecha" && dir === "desc" && (a.fecha > HOY) !== (b.fecha > HOY)) return a.fecha > HOY ? 1 : -1;      // N9.56: lo anunciado, después de lo publicado
     if (campo === "fecha" && dir === "desc" && a.fecha > HOY) return a.fecha < b.fecha ? -1 : 1;
-    return (x < y ? -1 : x > y ? 1 : 0) * (dir === "asc" ? 1 : -1) || b.fecha.localeCompare(a.fecha); });
+    return (x < y ? -1 : x > y ? 1 : 0) * (dir === "asc" ? 1 : -1) || b.fecha.localeCompare(a.fecha); }), orden = ordenar([...lista]);
   const vis = orden.slice(0, estado.tandas * 100);
   const cab = COLUMNAS.map(([c]) => `<th scope="col" aria-sort="${c === campo ? (dir === "asc" ? "ascending" : "descending") : "none"}">
       <button data-col="${c}">${t("tabla." + c)}${c === campo ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>`).join("");
   // N9.121: cada celda lleva su clase para que en móvil la fila sea de dos líneas (disco + artista) y sin celdas vacías
-  const filas = vis.map(d => `<tr><td class="t-fecha"><span class="portada t-mini" data-abrir="${esc(d.id)}">${portadaHTML(d, false, "48px")}</span><span>${d.fecha.startsWith(HOY.slice(0, 4)) || d.fecha_exacta === false ? fechaDisco(d) : fechaLarga(d.fecha)}</span></td><td class="c-artista" title="${esc(d.artista)}">${esc(d.artista)}</td>
+  const fila = d => `<tr><td class="t-fecha"><span class="portada t-mini" data-abrir="${esc(d.id)}">${portadaHTML(d, false, "48px")}</span><span>${d.fecha.startsWith(HOY.slice(0, 4)) || d.fecha_exacta === false ? fechaDisco(d) : fechaLarga(d.fecha)}</span></td><td class="c-artista" title="${esc(d.artista)}">${esc(d.artista)}</td>
       <td class="c-disco"><button class="abre-ficha enlace-filtro" data-id="${esc(d.id)}" title="${esc(d.titulo)}">${esc(d.titulo)}</button></td>
       <td class="c-sello" title="${esc(d.sello || "")}">${esc(d.sello || "")}</td><td class="c-genero">${esc(estiloDe(d, 1))}</td>
-      <td class="c-nota">${cajaNota(d)}</td><td class="t-num c-resenas">${d.n_resenas || ""}</td><td class="c-pais">${esc(d.pais ? nombrePais(d.pais) : "")}</td></tr>`).join("");
+      <td class="c-nota">${cajaNota(d)}</td><td class="t-num c-resenas">${d.n_resenas || ""}</td><td class="c-pais">${esc(d.pais ? nombrePais(d.pais) : "")}</td></tr>`;
   main.innerHTML = `<section class="semana" data-seccion="tabla"><h2 class="barra-lista"><span class="b-n">${t("discos.n", { n: totalPerezoso() ?? orden.length })}${RESTO_PENDIENTE ? "+" : ""}</span>${botonesVista()}</h2>
-    <div class="tabla-caja"><table class="tabla-discos"><thead><tr>${cab}</tr></thead><tbody>${filas}</tbody></table></div>
+    <div class="tabla-caja"><table class="tabla-discos"><thead><tr>${cab}</tr></thead><tbody>${vis.map(fila).join("")}</tbody></table></div>
     ${orden.length > vis.length ? `<button class="mas" id="mas">${t("comun.ver_mas")}</button>` : ""}</section>`;
   main.querySelector("thead").onclick = e => {
     const b = e.target.closest("button[data-col]"); if (!b) return;
@@ -76,6 +76,7 @@ function pintarTabla(lista, main) {
     estado.tandas = 1; pintar();
   };
   const mas = $("#mas"); if (mas) mas.onclick = pintarMas;
+  const cuerpo = main.querySelector("tbody"); crecer(100, orden, ordenar, ds => anadirHTML(cuerpo, ds.map(fila).join("")));
   pintarMeses();
 }
 

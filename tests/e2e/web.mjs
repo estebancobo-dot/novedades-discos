@@ -1131,8 +1131,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const fama = new Map(x.discos.map(d => [d.id, d.fama || 0])), nivel = id => 1 + cortes.filter(c => fama.get(id) >= c).length;
     const sec = document.querySelector('[data-seccion="semana"]');
     const vis = [...sec.querySelectorAll('.rejilla:not([hidden]) .tarjeta')].map(t => nivel(t.dataset.id));
-    const plegadas = [...sec.querySelectorAll('.rejilla[hidden] template')].map(t => t.content.querySelectorAll('.tarjeta')).flatMap(l => [...l]);      // N9.109: se pintan al abrir
-    const ocultas = plegadas.map(t => nivel(t.dataset.id));
+    const plegadas = [...sec.querySelectorAll('.rejilla[hidden][data-plegados]')].flatMap(r => r.dataset.plegados.split(' '));      // N9.635: se escriben al abrir
+    const ocultas = plegadas.map(nivel);
     const puntos = [...sec.querySelectorAll('.rejilla:not([hidden]) .tarjeta')].every(t => +(t.querySelector('.interes')?.style.getPropertyValue('--n') || 0) === nivel(t.dataset.id));
     return { vis, ocultas, puntos, cortes: cortes.length, boton: !!sec.querySelector('.menos-conocidos') };
   });
@@ -1140,7 +1140,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   if (r42.ocultas.length) {
     await p.click('[data-seccion="semana"] .menos-conocidos'); await p.waitForTimeout(150);
     despliega = await p.evaluate(() => { const b = document.querySelector('[data-seccion="semana"] .menos-conocidos');
-      return b.getAttribute('aria-expanded') === 'true' && !b.nextElementSibling.hidden; });
+      return b.getAttribute('aria-expanded') === 'true' && !b.nextElementSibling.hidden && b.nextElementSibling.querySelectorAll('.tarjeta').length; }) === r42.ocultas.length;
   }
   const ordenado = [...r42.vis, ...r42.ocultas].every((v, i, a) => i === 0 || a[i - 1] >= v);
   comprobar(r42.vis.length > 0 && r42.cortes === 4 && ordenado && r42.puntos && r42.ocultas.every(n => n <= 2) && despliega,

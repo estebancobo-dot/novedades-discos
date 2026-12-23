@@ -141,3 +141,20 @@ test('el número de discos de un título no toca el botón de al lado', async ({
       return v.slice(1).filter(([, r], i) => /^\d+$/.test(v[i][0]) && Math.abs(r.top - v[i][1].top) < 20 && r.left - v[i][1].right < 6).map(() => h.textContent.trim().slice(0, 20)); }));
     expect.soft(pegados, caso).toEqual([]); });
 });
+
+// N9.635 (mensaje 536): cada tanda volvía a escribir la lista entera para quedarse con lo nuevo; con la portada, 10 parones de 300 ms en una bajada
+for (const [nombre, ruta, vista] of [['la portada', './'], ['todas las fechas', './?desde=2025-01-01'], ['un género', './?familia=country'], ['por nota', './?orden=nota'], ['un mes por días', './?desde=2026-11-01&hasta=2026-11-30'], ['la tabla', './?desde=2026-01-01', 'tabla']])
+  test(`al bajar por ${nombre} solo se escribe lo que se añade`, async ({ page }, info) => {
+    test.skip(!/^(movil-es|escritorio)$/.test(info.project.name), 'ni el idioma ni el motor cambian lo que se escribe');
+    if (vista) await page.addInitScript(v => localStorage.setItem('nd:vista', JSON.stringify(v)), vista);
+    await page.goto(ruta); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#mas')); await page.waitForLoadState('networkidle');
+    const r = await page.evaluate(async () => {
+      const ids = () => { const l = [], ver = n => { for (const e of n.querySelectorAll('img, .vacia')) if (e.tagName === 'IMG' || !e.parentNode.querySelector('img')) l.push(e.closest('[data-id], tr')); for (const t of n.querySelectorAll('template')) ver(t.content); }; ver(document.querySelector('#contenido')); return l; };
+      observadorMas?.disconnect(); await cargarResto(true); const original = portadaHTML, pasos = [];
+      for (let i = 0; i < 5 && document.querySelector('#mas') && VISTAS.actual.lista; i++) { const antes = new Set(ids()); let escritas = 0; window.portadaHTML = (...a) => { escritas++; return original(...a); };
+        pintarMas(); observadorMas?.disconnect(); window.portadaHTML = original; const ahora = ids(), quedan = new Set(ahora); pasos.push({ escritas, nuevas: ahora.filter(e => !antes.has(e)).length, quitadas: [...antes].filter(e => !quedan.has(e)).length }); }
+      const todos = [...document.querySelectorAll('#contenido [data-seccion="resultados"] .tarjeta, #contenido [data-seccion="orden"] .tarjeta, #contenido [data-seccion="dia"] .tarjeta, #contenido tbody button[data-id]')].map(e => e.dataset.id);
+      return { pasos, repetidos: todos.length - new Set(todos).size }; });
+    expect(r.pasos.length).toBeGreaterThan(1); expect(r.repetidos).toBe(0);
+    for (const p of r.pasos) { expect(p.nuevas, JSON.stringify(r)).toBeGreaterThan(0); expect(p.escritas, JSON.stringify(r)).toBe(p.nuevas); expect(p.quitadas, JSON.stringify(r)).toBe(0); }
+  });

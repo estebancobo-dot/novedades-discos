@@ -66,7 +66,7 @@ test('con mala conexión, al recargar las fotos escritas en la página no se pid
 
 // N9.633: si la letra propia no llega a tiempo, un título pasaba a dos líneas y en la visita siguiente la lista se movía 27 px
 test('los títulos de la portada ocupan una línea, con la letra propia y con la del móvil', async ({ browser, baseURL }, info) => {
-  test.skip(!/movil-es|movil-en|escritorio/.test(info.project.name), 'en 320 px no caben');
+  test.skip(info.project.name === 'iphone', 'la letra no depende del motor');
   const { viewport, isMobile, hasTouch, locale } = info.project.use, altos = [];
   for (const sin of [false, true]) { const c = await browser.newContext({ baseURL, viewport, isMobile, hasTouch, locale, serviceWorkers: 'block' }); if (sin) await c.route('**/letras/*', r => r.abort());
     const p = await c.newPage(); await p.goto('./'); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'));

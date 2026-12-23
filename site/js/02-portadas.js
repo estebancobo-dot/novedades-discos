@@ -64,7 +64,7 @@ function restaurarVista(k) {
   guardarVista(main);      // (la que se ve ahora, si es de otra familia, también queda guardada)
   main.className = v.clases; main.replaceChildren(...v.nodos);
   estado.tandas = v.tandas;
-  VISTAS.actual = { k, f: v.f, ver: v.ver, ok: true, tandas: v.tandas, dep: v.dep, seq: v.seq };
+  VISTAS.actual = { k, f: v.f, ver: v.ver, ok: true, tandas: v.tandas, dep: v.dep, seq: v.seq, lista: v.lista };
   anunciar(v.aviso); pintarMeses(); conectarMas(); seguirPerezosa();
   VISTAS.volverY = v.scroll; scrollTo(0, v.scroll);      // (volverY: el «ir arriba» de irSeccion/irArtista, que va justo después, no lo deshace)
   return true;
@@ -92,8 +92,24 @@ function ponerHTML(main, html) {
   if (!guardarVista(main)) guardarImagenes(main);
   main.replaceChildren(plantilla(html));
 }
-// pinta la misma pantalla con una tanda más
-function pintarMas() { estado.tandas++; AMPLIANDO = true; try { pintar(); } finally { AMPLIANDO = false; } }
+// N9.635: al bajar, una lista solo AÑADE su trozo siguiente. Antes se volvía a escribir la pantalla entera en cada tanda para quedarse con lo nuevo: con la portada a medias
+// eran 10 parones de unos 300 ms en una sola bajada, y cada uno más largo que el anterior. Cada vista llama a `crecer` con su lista ya ordenada y cómo se escribe un trozo.
+// Si entre tanto han llegado datos (un mes, un año) se ordena otra vez: si lo que ya se ve queda igual, se sigue por donde iba; si no, `null` y se compara la pantalla entera (`ampliar`).
+const deTanda = (l, n, cuantos) => l.slice((n - 1) * cuantos, n * cuantos);      // lo que añade la tanda n (la primera es la 1)
+function crecer(porTanda, orden, ordenar, anadir) {
+  let cargados = DATOS.discos.length;
+  VISTAS.lista = n => {
+    const ya = (n - 1) * porTanda;
+    if (cargados !== DATOS.discos.length) { const otra = ordenar(DATOS.discos.filter(d => pasa(d))); cargados = DATOS.discos.length; if (orden.slice(0, ya).some((x, i) => x !== otra[i])) return null; orden = otra; }
+    const quedan = orden.length > n * porTanda; anadir(deTanda(orden, n, porTanda), { ultimo: orden[ya - 1], quedan }); return quedan;
+  };
+}
+function pintarMas() {
+  estado.tandas++;
+  const a = VISTAS.actual, quedan = a?.lista && a.ver === VISTAS.ver ? a.lista(estado.tandas) : null;
+  if (quedan !== null) { a.tandas = estado.tandas; if (quedan) conectarMas(); else { observadorMas?.disconnect(); $("#mas")?.remove(); } return; }
+  AMPLIANDO = true; try { pintar(); } finally { AMPLIANDO = false; }
+}
 // lo que se añade al final de una pantalla (el resto de la portada, tras las primeras tarjetas) reutiliza igual las imágenes
 function anadirHTML(main, html) { main.append(plantilla(html)); }
 {       // todas las pantallas escriben «main.innerHTML = …»: pasan por ponerHTML (sin tocar los ~15 sitios que lo hacen)

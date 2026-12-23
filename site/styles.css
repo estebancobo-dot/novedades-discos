@@ -1461,3 +1461,7 @@ main:not(.lista):not(.grande) .rejilla .t-meta { flex-wrap: nowrap; } main:not(.
 #contenido > :is(.semana:first-child, .previa) > h2.barra-lista { border-top: 0; padding: 5px 0 5px; line-height: 1; }
 /* el alto de una fila no depende de cuáles de sus discos estén puestos: sitio para dos líneas de título (N9.633) */
 @media (max-width: 899px) { main:not(.lista):not(.grande) .rejilla.carril .t-texto { min-height: 102px; } .sellos-carril .sello-ficha > b { min-height: 2lh; } }
+/* un título de la portada ocupa siempre una línea, también si la letra propia llega tarde: si no, la lista se movía al recargar (N9.633) */
+.semana > h2:not(.barra-lista) > span:first-child, .bloque > h2:not(.barra-lista) > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.semana > h2:not(.barra-lista) > :last-child:not(:first-child), .bloque > h2:not(.barra-lista) > :last-child:not(:first-child) { flex: none; white-space: nowrap; }
+@media (max-width: 359px) { .semana > h2, .bloque > h2 { font-size: 16.5px; } }
