@@ -363,7 +363,7 @@ Sin comprobar: es probable que el LCP no cuente las fotos de prueba, por ser de 
 
 ### Caminos enteros (N9.605, 23-dic)
 
-Cada uno tiene su prueba en `tests/e2e/pantallas/recorridos.spec.cjs` (2 idiomas, móvil, móvil estrecho y escritorio); si pide más toques, falla.
+Cada uno tiene su prueba en `tests/e2e/pantallas/recorridos.spec.cjs` (2 idiomas, móvil, móvil estrecho, escritorio e iPhone); si pide más toques, falla.
 
 | Camino | Toques | Qué se encontró y se corrigió |
 |---|---:|---|
@@ -376,7 +376,8 @@ Cada uno tiene su prueba en `tests/e2e/pantallas/recorridos.spec.cjs` (2 idiomas
 | Disco sin críticas | — | Ofrecía un acceso «Crítica» que llevaba a un hueco |
 | Hoja de Filtros | — | Casillas enormes, títulos de género de dos colores, idioma «ES» en vez de «Español» |
 
-Sin mirar aún: iPhone (WebKit) en estos caminos. Por decidir: idioma y tema están al final de una hoja de Filtros muy larga.
+En iPhone toda la web se podía arrastrar unos 25 píxeles hacia un lado (el desplegable invisible de «cambiar vista» sobresalía): corregido, y desde el 23-dic
+las pantallas y los caminos se prueban también con su motor en cada subida. Por decidir: idioma y tema están al final de una hoja de Filtros muy larga.
 
 ### Lo que ninguna prueba mira todavía
 
@@ -394,4 +395,4 @@ Sin mirar aún: iPhone (WebKit) en estos caminos. Por decidir: idioma y tema est
 | Segunda visita con la caché de la web (service worker) | `sw.cjs`, que está rota y no la lanza nadie. `publicada.cjs:94` la activa en la recarga, pero no mira la caché de fotos |
 | Fotos que fallan a medias o tardan 5 s | X163 prueba la foto rota; ninguna una foto lenta |
 | Aviso de datos viejos, novedades de tus artistas, importar artistas (`site/js/09-novedades-artistas.js`) | Solo `novedades_artistas.cjs`, que no lanza nadie |
-| iPhone (WebKit) de forma obligatoria | Solo informa, sin procesador ni red frenados (`fluidez.cjs:287`) |
+| iPhone (WebKit): rapidez | Solo informa, sin procesador ni red frenados (`fluidez.cjs:287`); el aspecto y los caminos sí se exigen |

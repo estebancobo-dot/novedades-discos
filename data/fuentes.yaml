@@ -484,7 +484,10 @@ fuentes:
     desde: "New Releases (CDs + Vinyl)"
     hasta: "Reissues (CDs + Vinyl)"
   patrones:
-    - '^(?P<artista>[^|\n*]+?)\s*\|\s*“(?P<titulo>[^”\n]+)”\s*(?:\((?P<extra>[^\n]*)\))?\s*\|\s*(?P<sello>[^|\n]+)$'
+    # N9.582: desde el 13-nov-2026 detrás de los paréntesis pone «Buy nowDiscography» (texto real de la carga 51333819471)
+    - '^(?P<artista>[^|\n*]+?)\s*\|\s*“(?P<titulo>[^”\n]+)”[^|\n(]*(?:\((?P<extra>[^|\n]*)\))?[^|\n]*\|\s*(?P<sello>[^|\n]+)$'
+    # y la página de la semana en curso va en casillas: artista, disco y sello, cada uno en su línea
+    - '^(?P<artista>[^|“”\n]{1,120})\n“(?P<titulo>[^”\n]+)”[^|\n(]*(?:\((?P<extra>[^|\n]*)\))?[^|\n]*\n(?P<sello>[^|“”\n]{1,120})$'
 
 - id: wikipedia
   nombre: Wikipedia – List of albums
@@ -572,6 +575,7 @@ fuentes:
   lector: texto
   fecha_es: publicacion
   urls: [https://daily.bandcamp.com/essential-releases]
+  frescura_dias: 75      # descansa en Navidad: en 2025 no publicó ninguna selección entre el 14-nov y el 16-ene (visto en nuestros datos, 23-dic-2026)
   paginacion: {plantilla: "https://daily.bandcamp.com/essential-releases?page={n}", desde: 2, hasta: 12}   # 30 semanas por página
   texto: {enlaces: true}
   patrones:
