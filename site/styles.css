@@ -1143,6 +1143,7 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
 .barra-lista + .mes-grupo { margin-top: 8px; }
 .barra-lista > .b-n { flex: none; white-space: nowrap; text-transform: none; letter-spacing: 0; margin-right: auto; }
 .barra-lista > .ver-todo { margin-right: 0; }
+.barra-lista > :first-child + span:not([class]) { margin-right: 8px; }      /* «41» no se pega al botón de la vista en el móvil */
 .barra-lista > .orden-vista { flex: 0 1 auto; min-width: 76px; margin: 0; }
 .barra-lista > .orden-vista select { min-width: 0; width: 100%; text-overflow: ellipsis; }
 .barra-lista > .vistas-lista { display: flex; }

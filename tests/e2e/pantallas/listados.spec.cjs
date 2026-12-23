@@ -133,3 +133,10 @@ test('ningún botón ni texto de ayuda sale cortado por el borde', async ({ page
   expect.soft(await cortados(page), 'ficha').toEqual([]);
   const { width, height } = await foto.boundingBox(); expect.soft(Math.abs(width - height), 'la portada de la ficha es cuadrada: se ve entera').toBeLessThanOrEqual(2);
 });
+test('el número de discos de un título no toca el botón de al lado', async ({ page, datos }) => {
+  await preparar(page);
+  for (const caso of ['familia', 'genero', 'calendario', 'artista']) await test.step(caso, async () => { await abrir(page, caso, datos);
+    const pegados = await page.evaluate(() => [...document.querySelectorAll('main h2.barra-lista')].flatMap(h => { const v = [...h.children].filter(x => x.checkVisibility()).map(x => [x.textContent.trim(), x.getBoundingClientRect()]);
+      return v.slice(1).filter(([, r], i) => /^\d+$/.test(v[i][0]) && Math.abs(r.top - v[i][1].top) < 20 && r.left - v[i][1].right < 6).map(() => h.textContent.trim().slice(0, 20)); }));
+    expect.soft(pegados, caso).toEqual([]); });
+});
