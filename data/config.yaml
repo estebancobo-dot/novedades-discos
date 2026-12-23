@@ -406,6 +406,7 @@ rutas:
   referencia_wikipedia: data/referencia_wikipedia.json   # discos conocidos (con artículo) de las listas de Wikipedia (R43)
   portadas_copiadas: site/img                # N9.536: imágenes copiadas; un corte a mitad no las pierde
   portadas_propias_sin: data/portadas_propias_sin.json
+  portadas_propias_lado: data/portadas_propias_lado.json
   portadas_anio: data/portadas_anio.json
   artistas: data/artistas.json               # lo que usa la web (por identificador de MusicBrainz)
   popularidad: data/popularidad.json         # oyentes de cada disco (ListenBrainz)
@@ -681,8 +682,8 @@ portadas:                  # copias en la propia web de las portadas de revistas
   max_por_ejecucion: 600   # unas 420 en total el 22-dic; al ritmo de `peticiones`, unos 20 minutos si faltaran todas
   no_copiar: [dzcdn.net]   # N9.503: las condiciones de Deezer prohíben guardar copia: sus fotos solo se enlazan
   reintento_dias: 60       # las que no tiene (404) no se vuelven a pedir hasta pasado este tiempo
-  propia_lado: 400         # site/img/p/<hash>.webp. 14-dic: 250 px se veía borroso en móviles (tarjeta de 184 px × densidad 2,6 = 478 px)
-  propia_max_bytes: 24000  # ninguna pesa más (baja la calidad y, si hace falta, el lado)
+  propia_lado: 600         # site/img/p/<hash>.webp. La tarjeta del móvil pide 478-483 px (184 × 2,6) y con 400 se veía borrosa (N9.596, 23-dic)
+  propia_max_bytes: 45000  # ninguna pesa más (baja la calidad y, si hace falta, el lado)
   propias_variantes: [200] # N9.119: miniaturas img/p/<hash>-200.webp (lista 56 px, Lo mejor 64 px, calendario 49 px); salen de la copia, sin red
   propias_variante_max_bytes: {200: 10000}
 

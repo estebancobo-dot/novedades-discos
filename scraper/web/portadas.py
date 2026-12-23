@@ -6,8 +6,7 @@ import json
 import os
 import re
 from ..config import cargar_yaml
-from ..portadas import fuente_pequena
-from ..portadas import ruta_propia, ruta_variante
+from ..portadas import fuente_pequena, ruta_propia, ruta_variante, se_puede_copiar
 from ..portadas_anio import LISTAS, RX_CAA as _RX_RG
 from . import comun
 
@@ -41,6 +40,12 @@ def url_anio(repo: str, rg: str, lado: int = 400) -> str:
     return f"{_LISTAS['base']}{repo}/p/{rg[:2]}/{rg}-{lado}.avif"
 
 
+def _no_copiar() -> list[str]:
+    if "no_copiar" not in _LISTAS:                  # una sola lectura de la configuración, como la base
+        _LISTAS["no_copiar"] = (cargar_yaml("data/config.yaml").get("portadas") or {}).get("no_copiar") or []
+    return _LISTAS["no_copiar"]
+
+
 def es_nuestra(url: str | None) -> bool:
     return bool(url) and (url.startswith("img/") or bool(_RX_ANIO.match(url)))
 
@@ -70,7 +75,8 @@ def _portadas(url: str | None, deezer: dict | None) -> tuple[str | None, str | N
     if (m := _RX_RG.search(url or "")) and (x := _anio_de(m[1])):
         return url_anio(x[0], m[1]), url_anio(x[0], m[1], 800)
     peq, gra = _portadas_remotas(url, deezer)
-    propia = ruta_propia(fuente_pequena(url, deezer))
+    fuente = fuente_pequena(url, deezer)
+    propia = ruta_propia(fuente) if se_puede_copiar(fuente, _no_copiar()) else None      # N9.503: las copias viejas de Deezer no se usan: su foto se enseña desde Deezer
     if propia and os.path.exists(comun.ruta("site/" + propia)):
         grande = ruta_variante(propia, LADO_GRANDE)             # N9.119: la variante grande propia (nítida en la ficha y de nuestro dominio) si ya está hecha
         return propia, grande if grande and os.path.exists(comun.ruta("site/" + grande)) else (gra or peq)

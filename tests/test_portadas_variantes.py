@@ -16,17 +16,17 @@ def _disco(i, fecha, **kw):
 
 def test_srcset_y_portada_grande_de_la_web_solo_si_las_variantes_existen(tmp_path, monkeypatch):
     monkeypatch.setattr(web.comun, "ruta", lambda r: str(tmp_path / r))
-    d = _disco(7, "2026-12-01")
-    base = portadas.ruta_propia(portadas.fuente_pequena(None, d["deezer"]))
+    foto = "https://americanahighways.org/wp-content/uploads/a.jpg"
+    base = portadas.ruta_propia(portadas.fuente_pequena(foto, None))
     os.makedirs(tmp_path / "site/img/p")
     (tmp_path / "site" / base).write_bytes(b"x")
-    assert web._portadas(None, d["deezer"])[0] == base
+    assert web._portadas(foto, None)[0] == base
     assert web.srcset_portada(base) is None                                   # aún sin variante pequeña: nada que pueda dar 404
-    assert web._portadas(None, d["deezer"])[1].startswith("https://cdn-images.dzcdn.net/")      # y la grande sigue siendo la remota
+    assert web._portadas(foto, None)[1] == foto      # y la grande sigue siendo la remota
     (tmp_path / "site" / portadas.ruta_variante(base, 200)).write_bytes(b"x")
     assert web.srcset_portada(base) == f"{portadas.ruta_variante(base, 200)} 200w, {base} 400w"
     (tmp_path / "site" / portadas.ruta_variante(base, 1000)).write_bytes(b"x")
-    assert web._portadas(None, d["deezer"]) == (base, portadas.ruta_variante(base, 1000))
+    assert web._portadas(foto, None) == (base, portadas.ruta_variante(base, 1000))
 
 
 def test_las_constantes_de_js_coinciden_con_python():
