@@ -1,4 +1,4 @@
-# Dónde estamos (22-dic-2026)
+# Dónde estamos (23-dic-2026)
 
 **Qué sigue:** `python -m scraper.tareas --siguiente`. Enseña la tarea, qué documento leer antes y cómo se comprueba. La lista entera, en orden, está en `docs/tareas.md`.
 
@@ -19,6 +19,8 @@ reediciones o titulares mal leídos fuera (N9.571), series que llenan un día (N
 que falla no pierde lo leído (N9.403), foto de artista directa de Deezer (N9.531), y lo que se llama «metal», «blues» o «country» no acaba en otra familia (N9.422). La carga incremental (51190964212) corre desde las 22:53 UTC.
 **Noche del 22-dic:** `artistas.py` partido en seis (N9.559); la web que se rehace sola ya no se guarda en `datos` (N9.81-D-D.3.2: hace falta `python -m scraper.web` tras `ramas superponer`); portadas de reseña para discos que ya
 tienen género (N9.576); fotos retiradas por Deezer (N9.577); combinaciones de filtros al azar contra los datos (N9.578). Las pruebas de pantalla aceptan `DIA=2027-01-01` (así salió N9.579); la ficha en tableta, N9.580. Discogs (descargas) y, desde las 23:03, la API de Deezer responden 403 a GitHub: no insistir ni buscar otra vía.
+**Madrugada del 23-dic:** comparar lo recogido por fuente y mes destapó fuentes a medias que ninguna alarma veía: Pause & Play sin cinco meses de cada año (N9.582), los calendarios de country de 2025 sin leer (N9.583) y
+Stereogum desde marzo de 2026. **Siguiente al acabar la carga 51190964212:** releer enteras solo las fuentes arregladas (N9.584: `semanal.yml`, `ref=main`, `modo=completa`, `motivo`, `solo=…`), porque la incremental solo mira desde el 1-dic.
 Trampa: la carga instala las librerías después de traer el código de `main`; antes usaba la lista vieja de `datos` y se caía con una librería nueva.
 Decidido y medido: los datos siguen en ficheros por pantalla (N9.507, `docs/arquitectura.md`). Las dos cuentas de peticiones cumplidas ya son una (N9.103-7.10).
 Trampa: en GitHub, `playwright install --with-deps` se cuelga si el servidor de Ubuntu va lento; por eso existe `scripts/instalar_chromium.sh`.
