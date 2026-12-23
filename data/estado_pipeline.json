@@ -5755,6 +5755,12 @@
    "desviacion_pct": -83.1,
    "peticiones": 26,
    "cache_nuevos": 4
+  },
+  "validar": {
+   "estado": "en_curso",
+   "inicio": "2026-12-23T04:11:37+00:00",
+   "segundos": 0,
+   "estimado_seg": 21
   }
  },
  "ejecucion": {
