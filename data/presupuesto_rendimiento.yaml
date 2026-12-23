@@ -47,7 +47,7 @@ fluidez_en_blanco_max: 0                        # fotogramas con la lista vacía
 # primeras tarjetas, sin comprimir las imágenes simuladas: se cuenta lo que pesan las de verdad según su ancho y formato). El objetivo es el de docs/web.md «N9.102-4» §4.
 # 22-dic-2026 (N9.109): un solo tope por medida, el que se exige. Medido en GitHub: 486 KB (310 de datos, código y estilos, más 176 de 12 portadas) y 1.349 elementos; el 14-dic eran
 # 1.025 KB y 4.195. El objetivo de 150 KB del 13-dic se retira: era para los datos (inicio.json, 143 KB, lo cumple) y con 12 portadas de unos 15 KB no cabe.
-fluidez_primera_pantalla_kb_max: 600      # 486 en GitHub y 524 en local; margen del 15 % por las portadas de cada semana
+fluidez_primera_pantalla_kb_max: 660      # 609 en local el 23-dic (antes 581 y tope 600): 28 KB más porque las portadas van a la resolución de la pantalla (mensaje 506, se veían borrosas)
 fluidez_nodos_3_scrolls_max: 1500         # elementos del documento tras 3 desplazamientos de una pantalla
 fluidez_imagen_kb_max: 120                # ninguna imagen del recorrido pesa más (las simuladas pesan según ancho/formato; las propias, su tamaño real)
 fluidez_hosts_imagen_max: 0               # peticiones de imagen a un host que no está en `imagen_hosts` (W2)

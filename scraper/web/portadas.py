@@ -180,7 +180,7 @@ def srcset_portada(url: str | None) -> str | None:
         peq = ruta_variante(url, LADO_PEQUENO)
         return f"{peq} {LADO_PEQUENO}w, {url} {LADO_BASE}w" if os.path.exists(comun.ruta("site/" + peq)) else None
     if _RX_ANIO.match(url):
-        return f"{url} 500w, {url.replace('-400.avif', '-800.avif')} 800w"
+        return f"{url} 400w, {url.replace('-400.avif', '-800.avif')} 800w"
     if "coverartarchive.org" in url and url.endswith("front-250"):
         return f"{url} 250w, {url[:-3]}500 500w"
     if "dzcdn.net" in url and "/250x250-" in url:

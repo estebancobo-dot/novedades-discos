@@ -350,8 +350,8 @@ function pintarActivos() {
   if (estado.pais) etiqueta("pais", nombrePais(estado.pais));
   if (estado.medio) etiqueta("medio", t("filtros.medio", { n: (DATOS.medios || []).find(m => m.id === estado.medio)?.n || estado.medio }));
   const rapido = rangosRapidos().find(([, d, h]) => estado.desde === d && estado.hasta === h);
-  if (estado.destacados && $("#rapidos").hidden) etiqueta("destacados", t("cab.destacados"));
-  if (rapido && rapido[0] !== "recientes" && ($("#rapidos").hidden || !RAPIDOS_ARRIBA.includes(rapido[0]))) etiqueta("fechas", t("rapido." + rapido[0]));
+  if (estado.destacados && ($("#rapidos").hidden || EN_MOVIL.matches)) etiqueta("destacados", t("cab.destacados"));
+  if (rapido && rapido[0] !== "recientes" && ($("#rapidos").hidden || (!EN_MOVIL.matches && !RAPIDOS_ARRIBA.includes(rapido[0])))) etiqueta("fechas", t("rapido." + rapido[0]));
   if (!rapido) etiqueta("fechas", `${estado.desde ? fechaLarga(estado.desde) : "…"} – ${estado.hasta ? fechaLarga(estado.hasta) : "…"}`);
   // X11: «Quitar filtros» en cuanto hay alguno, el primero (a la vista sin desplazar la fila)
   if (et.length) et.unshift(`<button class="chip chip-sm quitar-todo" data-quitar="todo">${t("filtros.quitar_todo")}</button>`);

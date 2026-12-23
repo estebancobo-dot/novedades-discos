@@ -120,6 +120,15 @@ function anadirHTML(main, html) { main.append(plantilla(html)); }
     }, 150);
   }).observe(main, { attributes: true, attributeFilter: ["aria-busy"] });
 }
+// N9.111 (mensaje 506): el navegador pide las fotos perezosas 1.250 px antes de verse, y al bajar deprisa se llegaba antes que ellas (un tercio de los huecos a la vista, vacíos).
+// Se piden MARGEN_FOTOS antes, unas tres pantallas; con 6.000 no mejora: compiten entre sí por la conexión.
+const MARGEN_FOTOS = 3000;
+if ("IntersectionObserver" in window) { const main = $("#contenido"), vistas = new WeakSet();
+  const cerca = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { cerca.unobserve(e.target); e.target.loading = "eager"; } }, { rootMargin: `${MARGEN_FOTOS}px 0px` });
+  const mirar = () => { for (const im of main.querySelectorAll("img[loading=lazy]")) if (!vistas.has(im)) { vistas.add(im); cerca.observe(im); } };
+  // desde que se empieza a bajar: al abrir solo compite por la conexión con lo que se ve (969 KB en lugar de 609)
+  addEventListener("scroll", () => { new MutationObserver(mirar).observe(main, { childList: true, subtree: true }); mirar(); }, { once: true, passive: true });
+}
 function toast(texto) {
   const t = $("#toast"); t.textContent = texto; t.hidden = false;
   clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2200);

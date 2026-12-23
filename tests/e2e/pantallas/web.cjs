@@ -54,7 +54,8 @@ async function preparar(page, { vista = 'rejilla', guardados = null } = {}) {
 async function abrir(page, caso, datos) {
   const [url, toque] = CASOS[caso]; await page.goto(url(datos) || './');
   await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('#esqueletoLista, .a-cargando, .previa') && document.querySelector('#contenido [data-id], #contenido .cal-dia, #contenido .vacio-caja'));
-  if (toque) await page.locator(toque).first().click();
+  const fecha = /data-rapido="(\w+)"/.exec(toque || '')?.[1], desplegable = page.locator('.fechas-sel');      // N9.597: en el móvil las fechas son un desplegable
+  if (fecha && await desplegable.isVisible()) await desplegable.selectOption(fecha); else if (toque) await page.locator(toque).first().click();
   await page.waitForFunction(() => document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
 }
-module.exports = { test, expect: base.expect, CASOS, preparar, abrir };
+module.exports = { test, expect: base.expect, PUNTO, CASOS, preparar, abrir };
