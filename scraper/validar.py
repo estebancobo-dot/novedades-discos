@@ -1139,6 +1139,22 @@ def _mediana(xs):
     return None if not n else (xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2)
 
 
+def fechas_amontonadas(discos: list, hoy: dt.date, minimo: int = 15, veces: float = 3) -> list[str]:
+    """N9.589: un día por venir en el que una sola fuente pone ella sola `minimo` discos y `veces` más que en su siguiente día: casi siempre es una lista
+    sin fecha (rumores, o los del año que viene) pegada al último día del calendario. El 23-dic: 47 el 28-may-2027 y 23 el 25-dic-2026."""
+    por: dict = defaultdict(Counter)
+    for d in discos:
+        fs = d.get("fuentes") or []
+        if len(fs) == 1 and not d.get("mbid") and (d.get("fecha") or "") > hoy.isoformat():
+            por[fs[0]["id"]][d["fecha"]] += 1
+    malas = []
+    for i, c in por.items():
+        (dia, n), *resto = c.most_common(2)
+        if n >= minimo and n > veces * (resto[0][1] if resto else 0):
+            malas.append(f"{i}: {n} discos que solo dice ella, todos el {dia}: mirar si es una lista sin fecha")
+    return malas
+
+
 def meses_perdidos(por_mes: dict, hoy: dt.date, minimo: float = 8, fraccion: float = 0.25) -> list[str]:
     """N9.582: meses ya pasados con menos de `fraccion` de la mediana de la fuente, entre su primer y su último mes con discos. Diciembre no
     cuenta (apenas salen discos: baja en todas). Pause & Play no daba marzo, abril, junio, julio ni septiembre porque su dirección no se escribe «mar»."""
@@ -1162,7 +1178,7 @@ def fuentes_sin_frescura(discos: list, fuentes: dict, hoy: dt.date, minimo_dias:
             f = x.get("fecha") or d.get("fecha")          # N9.582: un listado de lanzamientos no trae fecha propia: vale la del disco (Pause & Play llevaba 6 semanas parada sin aviso)
             if f and f <= hoy.isoformat():            # los calendarios de próximos traen fechas futuras: no son «frescura»
                 fechas[x["id"]].add(f)
-    avisos, fallos = [], []
+    avisos, fallos = fechas_amontonadas(discos, hoy), []
     for i, fe in fuentes.items():
         if fe.get("activa", True) is False or fe.get("rol") not in ("listado", "resena", "noticia", "sello") or fe.get("lector") == "sonda":
             continue
@@ -1577,12 +1593,19 @@ def resenas_cobertura(c):
 @comprobacion
 def reseñas_con_frase(c):
     total = con = 0
+    sin_cabeza = []
     for v in c.fichas.values():
         for r in v.get("resenas", []):
             total += 1
             con += bool(r.get("frase"))
+            if re.match(r"[a-z’',;)]", r.get("frase") or ""):          # N9.588: «’s debut album arrives…»: le falta el sujeto
+                sin_cabeza.append(f"{r.get('medio')}: {r['frase'][:60]}")
     pct = round(100 * con / total, 1) if total else None
-    return R("sin_datos") if pct is None else R("ok" if pct >= c.umb.get("frase_min_pct", 50) else "fallo", pct, f"{con} de {total} reseñas con frase")
+    if pct is None:
+        return R("sin_datos")
+    texto = f"{con} de {total} reseñas con frase; {len(sin_cabeza)} empiezan a medias"
+    muchas = len(sin_cabeza) > con * c.umb.get("frase_a_medias_max_pct", 2) / 100
+    return R("fallo" if pct < c.umb.get("frase_min_pct", 50) else "aviso" if muchas else "ok", pct, texto, sin_cabeza[:20])
 
 
 @comprobacion

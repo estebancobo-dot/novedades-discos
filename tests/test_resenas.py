@@ -68,6 +68,15 @@ def test_frase_sin_cabecera_de_ficha():
                          artista="Joe Rian & The A.M. Drinkers", titulo="Think Yer In Luv").startswith("There are artists")
 
 
+def test_la_frase_no_pierde_a_su_sujeto():
+    """N9.588: 685 frases publicadas empezaban a medias («’s debut album arrives…») porque se quitaba el artista aunque fuera el sujeto."""
+    from scraper.lectores import primera_frase as f
+    assert f("Sam Grassie’s debut album arrives after years of adversity and one injury.", artista="Sam Grassie").startswith("Sam Grassie’s debut")
+    assert f("Eliza Neals is busy these days, creating some wall-shaking thunder with her release.", artista="Eliza Neals").startswith("Eliza Neals is busy")
+    assert f("Brinsley Schwarz, the band and the man, are one of the legendary names for us.", artista="Brinsley Schwarz").startswith("Brinsley Schwarz, the")
+    assert f("Downstate by Prison In the ten years they’ve been making music, Prison have grown.", artista="Prison", titulo="Downstate").startswith("In the ten years")
+
+
 def test_cambiar_los_lectores_invalida_las_lecturas_guardadas(monkeypatch):
     import datetime as dt
     from scraper import lectores

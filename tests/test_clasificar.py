@@ -332,3 +332,14 @@ def test_acierto_de_la_pasada_contra_la_muestra_y_en_el_historial(monkeypatch):
     assert C.acierto_muestra(discos) is None
     h = C.historial_pasadas({"fecha": "1", "version_reglas": "v", "huella": "h", "acierto": {"prueba": 50.0}}, {"fecha": "2"})
     assert h[0]["acierto"] == {"prueba": 50.0}
+
+
+def test_un_grupo_que_se_llama_como_un_genero_no_borra_ese_genero():
+    """N9.585: «Outlaw Country» y «Dreamwave» son grupos; por ellos esas etiquetas dejaban de contar en 155 discos (Cody Jinks se quedaba fuera)."""
+    from scraper.clasificar import nombres_propios
+    tax = Taxonomia(TAX)
+    discos = [disco(artista="Outlaw Country", sello="Third Man"), disco(artista="Country", sello="Roots / Sub Pop"), disco(artista=None, sello=None)]
+    assert nombres_propios(discos, tax) == {"third man", "sub pop"}
+    tax.ignorar |= nombres_propios(discos, tax)
+    r = clasificar_disco(disco(artista="Cody Jinks", etiquetas_musicbrainz_bandcamp=["outlaw country"]), tax, {}, Counter(), {})
+    assert r["subgeneros"] == ["outlaw-country"]

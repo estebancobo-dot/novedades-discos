@@ -102,7 +102,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 4. `clasificar`, `mapear` y otra vez `clasificar` ponen familia y subgénero.
 5. `artistas`, `portadas`, `web`, `referencias` y `validar` completan y comprueban.
 
-**Discos que ya estaban:** se conservan y se les suman fuentes y reseñas nuevas, también en la carga completa (`--fusionar`). Lo consultado caduca y se vuelve a pedir según los plazos de arriba. Una incremental sin candidatos guardados falla con un aviso; ya no se convierte en completa a escondidas (`recoger.py:241-246`).
+**Discos que ya estaban:** se conservan y se les suma lo nuevo sin pisar lo que se sabía (`scraper/fusion.py`: una fecha solo cambia por otra más segura), también en la carga completa (`--fusionar`). Lo consultado caduca y se vuelve a pedir según los plazos de arriba. Una incremental sin candidatos guardados falla con un aviso; ya no se convierte en completa a escondidas (`recoger.py:241-246`).
 
 **Años pasados:** la ventana son 5 meses atrás, 6 adelante y los años enteros 2025 y 2026 (`ventana` en `config.yaml`). De 2019 a 2024 solo hay las listas de fin de año. Para otro año: añadirlo a `anios_completos` y lanzar una completa, o una carga con `fechas=`.
 

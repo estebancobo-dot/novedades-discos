@@ -250,3 +250,37 @@ def test_saving_country_music_lee_los_calendarios_de_todos_los_anios_de_la_venta
                                        '<p><b>July 11th</b></p><p>Tami Neilson – <em>Neon Cowgirl</em></p><p>THE RUMOR MILL</p></article>')
     r = leer_fuente(Nav(), {**cfg, "urls": [u for u in cfg["urls"] if "albums-for-2025" in u]}, dt.date(2026, 12, 23), dt.date(2025, 1, 1))
     assert [(i.artista, i.titulo, str(i.fecha)) for i in r.items] == [("Tami Neilson", "Neon Cowgirl", "2025-07-11")]
+
+
+def _leer_con(id_, html, fecha_hoy):
+    import datetime as dt
+    from scraper.config import cargar_yaml
+    from scraper.http import Respuesta
+    from scraper.lectores import MACROS, leer_fuente
+    datos = cargar_yaml("data/fuentes.yaml"); MACROS.update(datos.get("macros") or {})
+    cfg = next(f for f in datos["fuentes"] if f["id"] == id_)
+    if id_ == "scm_radar":
+        cfg = {**cfg, "urls": cfg["urls"][2:3]}
+
+    class Nav:
+        def get(self, url, **_):
+            return Respuesta(url, 200, html)
+    return {f"{i.artista} – {i.titulo}": str(i.fecha) for i in leer_fuente(Nav(), cfg, dt.date.fromisoformat(fecha_hoy), dt.date(2025, 1, 1)).items}
+
+
+def test_los_discos_del_anio_que_viene_llevan_su_fecha_y_no_la_del_ultimo_dia():
+    """N9.589: Saving Country Music pone los de 2027 en una lista seguida con la fecha al final, y salían todos el 25 de diciembre de 2026.
+    Una línea sin género entre paréntesis se comía la siguiente («Buck N Stuff»): se leían 1.279 discos de 1.795."""
+    r = _leer_con("scm_radar", '<meta property="article:published_time" content="2026-10-12T10:00:00"><article><p><b>ANTICIPATED/CONFIRMED RELEASES</b></p>'
+                  '<p><b>December 25th</b></p><p>(12/25) – Nick Gusman – <em>Plenty of Room</em><br>Buck N Stuff – <em>Buckle Up</em><br>Willie Nelson – <em>Country Music</em> (vinyl reissue)</p><p>2027:</p>'
+                  '<p>Hayes Carll – <em>Live From The Old Quarter</em> – 1/15/27<br>The Wood Brothers – <em>Rollin’ On</em> (Live album, Americana) – 1/29/27<br>'
+                  'Danny Malone – <em>Flowers Pt.1</em> (folk) – 2/19/26<br>Tyler Nance – <em>State I’m In</em> – 2/19</p><p>THE RUMOR MILL</p></article>', "2026-12-23")
+    assert r == {"Nick Gusman – Plenty of Room": "2026-12-25", "Buck N Stuff – Buckle Up": "2026-12-25", "Hayes Carll – Live From The Old Quarter": "2027-01-15",
+                 "The Wood Brothers – Rollin’ On": "2027-01-29", "Danny Malone – Flowers Pt.1": "2027-02-19", "Tyler Nance – State I’m In": "2027-02-19"}
+
+
+def test_los_rumores_sin_fecha_no_entran():
+    """N9.589: la lista «TBA / RUMORED» de Ultimate Classic Rock entraba con la fecha del último día («Bob Dylan – untitled», 28-may-2027)."""
+    r = _leer_con("ucr_lanzamientos", "<div><p>Who's Releasing New Rock Records</p><p>May 28</p><p>Cutting Crew, The Final Say?</p><p>TBA / RUMORED</p>"
+                  "<p>Bob Dylan, untitled (TBA)</p><p>Frankie Valli, Legendary Four Seasons Singer, Dead at 92</p></div>", "2026-12-23")
+    assert set(r) == {"Cutting Crew – The Final Say?"}

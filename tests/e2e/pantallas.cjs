@@ -20,11 +20,11 @@ function certificado() {
   const r = { key: fs.readFileSync(d + '/k.pem'), cert: fs.readFileSync(d + '/c.pem') };
   fs.rmSync(d, { recursive: true }); return r;
 }
-// un PNG de 8×8 con relleno detrás del final: el navegador lo pinta y por la red pesa lo que una portada de verdad
+// un PNG de 128×128 (con 8, la versión de 700 en una casilla de 64 px daba un ancho de 0 y parecía que la foto no llegaba) con relleno detrás del final: el navegador lo pinta y por la red pesa lo que una portada de verdad
 const PNG = (() => {
   const trozo = (t, d) => { const x = Buffer.concat([Buffer.from(t), d]), l = Buffer.alloc(4), c = Buffer.alloc(4); l.writeUInt32BE(d.length); c.writeUInt32BE(zlib.crc32(x) >>> 0); return Buffer.concat([l, x, c]); };
-  const h = Buffer.alloc(13); h.writeUInt32BE(8, 0); h.writeUInt32BE(8, 4); h[8] = 8;
-  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), trozo('IHDR', h), trozo('IDAT', zlib.deflateSync(Buffer.alloc(72, 90))), trozo('IEND', Buffer.alloc(0))]);
+  const h = Buffer.alloc(13); h.writeUInt32BE(128, 0); h.writeUInt32BE(128, 4); h[8] = 8;
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), trozo('IHDR', h), trozo('IDAT', zlib.deflateSync(Buffer.alloc(128 * 129, Buffer.concat([Buffer.alloc(1), Buffer.alloc(128, 90)])))), trozo('IEND', Buffer.alloc(0))]);
 })();
 const pesoFuera = u => { const w = +((u.match(/\/(\d+)x\d+/) || u.match(/front-(\d+)/) || [])[1]) || 500; return KB[Object.keys(KB).map(Number).find(k => k >= w) || 1200] * 1024; };
 function servir() {

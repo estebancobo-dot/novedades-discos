@@ -143,7 +143,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   // la portada cargada es lo que se ve: en el centro de cada imagen visible no hay nada encima
   const tapadas = await p.evaluate(() => [...document.querySelectorAll('.tarjeta .portada img')].filter(img => {
     const r = img.getBoundingClientRect(), cy = r.y + r.height / 2;
-    if (cy < 0 || cy > innerHeight || !img.complete || !img.naturalWidth) return false;     // solo las que tienen el centro a la vista
+    const suelo = document.querySelector('#secciones')?.getBoundingClientRect().top || 0;                     // en el móvil los destinos son una barra abajo
+    if (cy < 0 || cy > (suelo > innerHeight / 2 ? suelo : innerHeight) || !img.complete || !img.naturalWidth) return false;     // solo las que tienen el centro a la vista
     const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); if (e !== img) img.dataset.tapadaPor = e?.className || e?.tagName; return e !== img; }).length);
   const tapadoPor = await p.evaluate(() => [...new Set([...document.querySelectorAll('img[data-tapada-por]')].map(i => i.dataset.tapadaPor))].join(', '));
   comprobar(tapadas === 0, `las portadas cargadas se ven (tapadas: ${tapadas}${tapadas ? ' por ' + tapadoPor : ''})`, 'B1');
@@ -180,7 +181,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       tonos: [...tonos],
       identidad: /^(Cara A|Side A)$/.test(document.querySelector('.marca [data-i18n="marca"]')?.textContent.trim() || '') && !!document.querySelector('.marca svg.logo')
         && !!getComputedStyle(document.documentElement).getPropertyValue('--acento').trim(),
-      interes: tarjetas.length > 0 && tarjetas.every(t => t.querySelector('.interes[aria-label] i')),
+      interes: tarjetas.length > 0 && tarjetas.every(t => /^[1-5]$/.test(t.querySelector('.interes[aria-label]')?.style.getPropertyValue('--n'))),
       seguir: seguir.length, seguirCompletos: seguir.filter(li => li.querySelector('.portada') && li.querySelector('.frase')?.textContent.trim() && li.querySelector('.medio')?.textContent.trim()).length,
     };
   });
@@ -200,11 +201,13 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(imps.deberia ? imps.n > 0 && imps.bien === imps.n : imps.n === 0, `"Imprescindibles del mes" en la portada (${imps.bien}/${imps.n})`, 'F7');
   // U10: las primeras tarjetas ya vienen en la página (sin esperar a los datos) y son las mismas que pinta la web
   const htmlInicial = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
-  const previa = [...htmlInicial.matchAll(/<button class="tarjeta"[^>]*>.*?<div class="t-titulo">([^<]*)</g)].map(m => m[1]);
+  const diaHoy = (await p.evaluate(() => HOY)).slice(5).replace('-', '');       // N9.587: van escritas las de siete días; cuentan las de hoy
+  const escritas = [...htmlInicial.matchAll(/<button class="tarjeta"[^>]*data-dias="([^"]*)"[^>]*>.*?<div class="t-titulo">([^<]*)<.*?<\/button>/g)].filter(m => m[1].split(' ').includes(diaHoy));
+  const previa = escritas.map(m => m[2]);
   const pintadas = await p.evaluate(n => [...document.querySelectorAll('[data-seccion="semana"] .t-titulo')].slice(0, n).map(e => e.innerHTML), previa.length);
   // (a principio de semana puede haber menos de 4 discos: el 22-dic eran 3 y estas pruebas cerraban la publicación por el calendario)
   const deSemana = await p.evaluate(() => document.querySelectorAll('[data-seccion="semana"] .rejilla:not([hidden]) .tarjeta').length), minPrevia = Math.min(4, deSemana);
-  const fotosPrevia = Math.min(4, (htmlInicial.match(/data-previa="1"/g) || []).length);      // N9.501: un disco sin portada no trae imagen que reutilizar (el 22-dic, 2 de los 4 de la semana)
+  const fotosPrevia = Math.min(4, escritas.filter(m => m[0].includes('data-previa="1"')).length);      // N9.501: un disco sin portada no trae imagen que reutilizar (el 22-dic, 2 de los 4 de la semana)
   comprobar(minPrevia > 0 && previa.length >= minPrevia && previa.every((t, i) => t === pintadas[i]) && /<img [^>]*fetchpriority="high"/.test(htmlInicial),
     `las primeras ${previa.length} tarjetas ya vienen en la página y coinciden con "Esta semana"`, 'U10');
   // y la web reutiliza sus imágenes (no crea otras): la primera portada no espera a los datos
@@ -1116,7 +1119,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const vis = [...sec.querySelectorAll('.rejilla:not([hidden]) .tarjeta')].map(t => nivel(t.dataset.id));
     const plegadas = [...sec.querySelectorAll('.rejilla[hidden] template')].map(t => t.content.querySelectorAll('.tarjeta')).flatMap(l => [...l]);      // N9.109: se pintan al abrir
     const ocultas = plegadas.map(t => nivel(t.dataset.id));
-    const puntos = [...sec.querySelectorAll('.rejilla:not([hidden]) .tarjeta')].every(t => t.querySelectorAll('.interes i.si').length === nivel(t.dataset.id));
+    const puntos = [...sec.querySelectorAll('.rejilla:not([hidden]) .tarjeta')].every(t => +(t.querySelector('.interes')?.style.getPropertyValue('--n') || 0) === nivel(t.dataset.id));
     return { vis, ocultas, puntos, cortes: cortes.length, boton: !!sec.querySelector('.menos-conocidos') };
   });
   let despliega = true;
@@ -1610,7 +1613,8 @@ async function estable(p, medir) {
     let malos = 0, pares = 0;
     for (let i = 0; i < ds.length; i++) for (let j = i + 1; j < ds.length; j++) {
       const a = ds[i], b = ds[j];
-      if (a.n_resenas === 1 && b.n_resenas >= 3) { pares++; if (b.nota > a.nota) malos++; }
+      if (a.n_resenas === 1 && b.n_resenas >= 3 && (a.listas || []).length <= (b.listas || []).length) {      // con más listas del año sí puede ir delante
+        pares++; if (b.nota > a.nota) malos++; }
     }
     return { n: ds.length, pares, malos, unaResena: ds.filter(d => d.n_resenas === 1).length }; });
   comprobar(r.n >= 20 && r.malos === 0, `«Lo mejor» ponderado: ${r.n} discos (${r.unaResena} con 1 reseña), ${r.pares} pares de 1 reseña sobre ≥3 reseñas, ${r.malos} con peor nota arriba`, 'X49');
@@ -3124,7 +3128,7 @@ if (corre('C') && arch88.length) {
     if (sinDz) { await listoArt(p, sinDz.nombre); const r = await leer();
       comprobar(!r.foto && r.mono.length === 1 && !r.enl.some(e => e.k === 'deezer'), `N9.99: sin dato de Deezer, «${sinDz.nombre}» lleva monograma «${r.mono}» en lugar de un hueco, sin enlace a Deezer`, 'X250'); }
     // la foto que no carga se cambia por el monograma (se simula con la petición a Deezer rota)
-    if (grp) { await ctx.route(u => /api\.deezer\.com/.test(u.href), r => r.abort()); await listoArt(p, grp.nombre); await p.waitForTimeout(800); const r = await leer();
+    if (grp) { await ctx.route(u => /api\.deezer\.com|dzcdn\.net/.test(u.href), r => r.abort()); await listoArt(p, grp.nombre); await p.waitForTimeout(800); const r = await leer();
       comprobar(!r.foto && r.mono.length === 1, `N9.99: si la foto de Deezer no carga, el monograma «${r.mono}» ocupa su sitio`, 'X250'); }
     await ctx.close();
   }

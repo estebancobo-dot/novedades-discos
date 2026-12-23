@@ -56,6 +56,21 @@ def test_la_previa_solo_lleva_las_tarjetas_que_la_web_enseña(tmp_path):
     assert (tmp_path / "index.html").read_text(encoding="utf-8").count('class="tarjeta"') == 11
 
 
+def test_la_previa_lleva_las_tarjetas_de_cada_uno_de_los_proximos_dias(tmp_path):
+    """N9.587: un disco que sale al día siguiente (o una semana nueva) corría de puesto todas las portadas y el navegador las volvía a crear."""
+    from scraper.web import previa
+    d = lambda i, fecha, fama: {"id": i, "titulo": i, "artista": i, "fecha": fecha, "fama": fama, "portada": f"img/p/{i}.webp", "subgeneros": []}
+    discos = [d("lunes", "2026-12-21", 90), d("martes", "2026-12-22", 80), d("jueves", "2026-12-24", 99), d("otra-semana", "2026-12-28", 10)]
+    (tmp_path / "index.html").write_text("<!-- previa:inicio --><!-- previa:fin -->", encoding="utf-8")
+    previa._previa_portada(str(tmp_path), discos, "2026-12-22", n=2)
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    de = {i: dias.split() for i, dias in re.findall(r'data-id="([^"]+)" data-dias="([^"]+)"', html)}
+    ese_dia = lambda dia: {i for i, dias in de.items() if dia in dias}
+    assert ese_dia("1222") == ese_dia("1223") == {"lunes", "martes"}
+    assert ese_dia("1224") == {"jueves", "lunes"}                       # dos por día: el que sale el jueves quita el sitio al martes
+    assert ese_dia("1228") == {"otra-semana"} and not ese_dia("1229")     # siete días escritos
+
+
 def test_publicar_no_despliega_discos_json_y_el_tamano_esta_en_la_config():
     txt = open(os.path.join(RAIZ, ".github/workflows/publicar.yml"), encoding="utf-8").read()
     sin = "\n".join(l for l in txt.splitlines() if not l.strip().startswith("#"))

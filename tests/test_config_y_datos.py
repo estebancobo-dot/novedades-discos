@@ -137,10 +137,10 @@ def test_titulares_de_noticia_no_son_discos():
     rx = re.compile(cargar_config()["reglas"]["no_es_disco"])
     for t in ("Mine to Love – A Premiere from Ever More Nest", "RÓIS signs to Domino – MO LÉAN to be given a global release",
               "Ed Askew – Tough Guys” / “Boy with a Hat” Exhibition Announced", "Darlin’ Brando Song Premiere – How It Is",
-              "A Monday Morning Brew Special (#174) – Celebrating “Down Home Music", "Bonus Monday Video – David Garza"):
+              "A Monday Morning Brew Special (#174) – Celebrating “Down Home Music", "Bonus Monday Video – David Garza", "Will Wilde – Portsmouth Gig"):
         assert rx.search(t), t
     for t in ("Filth – Death Exhibition", "Mega Colossus – Watch Out!", "Varg – Live at Wolfszeit Festival 2024",
-              "Iommi – From the Dark", "U2 – Carnaval de Luz"):
+              "Iommi – From the Dark", "U2 – Carnaval de Luz", "Oasis – Unreleased Great Gig and Recording"):
         assert not rx.search(t), t
 
 
