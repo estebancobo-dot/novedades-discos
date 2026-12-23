@@ -54,3 +54,45 @@ def test_reglas_fijas_en_config():
     assert "super deluxe" not in open(referencias.__file__).read()          # la regla vive en data/config.yaml
     from scraper.config import cargar_config
     assert re.compile(cargar_config()["validacion"]["rx_extra"]).search("Super Deluxe")
+
+
+def test_cada_disco_de_la_referencia_sale_con_su_motivo(tmp_path, monkeypatch):
+    """N9.626: de cada disco que otra web tiene se dice si está, si se descartó y por qué, si no es de lo nuestro o si se nos ha escapado."""
+    import copy
+    import json
+    from scraper.config import cargar_config
+    cfg = copy.deepcopy(cargar_config())
+    for k, v in (("discos", [{"id": "d1", "artista": "Ella Langley", "titulo": "Dandelion"}]),
+                 ("descartados", [{"artista": "Otro", "titulo": "En Vivo", "motivo": "idioma"}])):
+        cfg["rutas"][k] = str(tmp_path / f"{k}.json")
+        (tmp_path / f"{k}.json").write_text(json.dumps(v))
+    cfg["rutas"]["cache_musicbrainz"] = str(tmp_path / "mb.json")
+    cfg["validacion"].update(referencias=[{"id": "r", "nombre": "Ref"}], max_consultas_mb=0, etiquetas_guardadas=2)
+    generos = {"a1": ["outlaw country", "rock", "pop"], "a2": ["reggaeton", "salsa"], "a3": []}
+    consultas = []
+
+    class MB:
+        def __init__(self, *a): pass
+        def buscar(self, artista, titulo, completar=True):
+            consultas.append(artista)
+            return {"artistas_id": [artista]} if artista in generos else None
+        def artista(self, a): return {"generos": generos.get(a, []), "etiquetas": []}
+        def guardar(self): consultas.append("guardado")
+    lista = [("ELLA LANGLEY", "Dandelion!"), ("Otro", "En vivo"), ("X", "Clasico (Super Deluxe Edition)"), ("a1", "Uno"), ("a2", "Dos"), ("a3", "Tres")]
+    monkeypatch.setattr(referencias, "cargar_config", lambda: cfg)
+    monkeypatch.setattr(referencias, "MusicBrainz", MB)
+    monkeypatch.setattr(referencias, "Navegador", lambda *a: None)
+    monkeypatch.setattr(referencias, "exigir_discos", lambda *a: None)
+    monkeypatch.setattr(referencias, "buscar_artista", lambda *a: None)
+    monkeypatch.setattr(referencias, "leer_referencia", lambda nav, ref: (
+        [{"artista": a, "titulo": t, "clave": [referencias.clave(a), referencias.clave(t)]} for a, t in lista], "ok"))
+    guardado = {}
+    monkeypatch.setattr(referencias, "guardar_json", lambda p, d, **k: guardado.update(d))
+    assert referencias.main() == 0
+    r = guardado["referencias"]["r"]
+    assert [i["resultado"] for i in r["items"]] == ["en_web", "descartado", "no_es_nuevo", "perdido", "fuera_de_genero", "sin_genero"]
+    assert r["items"][1]["motivo"] == "idioma" and r["items"][3]["generos"] == ["outlaw country", "rock"]
+    assert (r["nombre"], r["estado"]) == ("Ref", "ok") and r["resumen"]["perdido"] == 1 and consultas == ["a1", "a2", "a3", "guardado"]
+    cfg["validacion"]["max_consultas_mb"] = 1                                   # modo humo: el resto se queda «sin comprobar», no «perdido»
+    referencias.main()
+    assert [i["resultado"] for i in guardado["referencias"]["r"]["items"]][3:] == ["perdido", "sin_comprobar", "sin_comprobar"]
