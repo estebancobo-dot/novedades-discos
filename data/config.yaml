@@ -212,9 +212,9 @@ reglas:
   # 2026). Lo que solo dicen ellas no se publica hasta que lo confirme MusicBrainz, otra fuente o una reseña; si se confirma, sale solo en la siguiente publicación.
   # Días tras la fecha de salida que se espera la confirmación con el disco ya a la vista; «siempre» = nunca sin confirmar.
   fuentes_a_confirmar: {ucr_lanzamientos: 14, whiskeyriff: siempre, scm_noticias: siempre, newwest: siempre}
-  # N9.589: fechas mal leídas de un calendario (los rumores de Ultimate Classic Rock el último día de su lista; los de 2027 de Saving Country Music el 25-dic-2026).
+  # N9.589: fechas mal leídas de un calendario (los rumores de Ultimate Classic Rock el último día de su lista).
   # Lo que solo dice esa fuente con esa fecha no se publica hasta que otra lo confirme o se relea con su fecha buena.
-  fechas_a_confirmar: {ucr_lanzamientos: ['2027-05-28'], scm_radar: ['2026-12-25']}
+  fechas_a_confirmar: {ucr_lanzamientos: ['2027-05-28']}
   # Artista que no es un artista, sino un apartado de la fuente (Heavy Harmonies pone los recopilatorios de varios
   # bajo "Compilations"): se descarta como recopilatorio de varios artistas.
   # Familia que da una fuente especializada (p. ej. una revista de country): "si_no_hay_subgeneros_claros" (solo si el

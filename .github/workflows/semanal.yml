@@ -241,8 +241,7 @@ jobs:
       # Tope de 4 seguidas para que una fase que no avanza no encadene ejecuciones sin fin.
       # 21-dic (N9.302): antes el relanzado era siempre `modo=reanudar` y perdía `fases`, `solo` y `fechas`: una carga de un año (fechas=2025-01-01:2025-12-31) o
       # de unas fases se reanudaba como carga entera, o como «nada que reanudar». Ahora, si la ejecución llevaba alguno, se relanza con el MISMO modo y los
-      # MISMOS parámetros. Una ejecución «a la carta» crea su estado nuevo en cada pasada (scraper/pipeline.py: `nueva_ejecucion`), con `inicio` de hoy: así
-      # no caduca por `caducidad_ejecucion_dias` entre relanzados; lo ya leído sale de la caché de Actions (guardada antes de validar), no de la red.
+      # MISMOS parámetros, y scraper/pipeline.py sigue por la primera fase sin terminar (`a_medias_igual`, N9.601: antes empezaba de cero).
       - name: Relanzar para reanudar (parada parcial)
         if: always() && steps.fases.outputs.resultado == 'parcial'
         env:

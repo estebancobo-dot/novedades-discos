@@ -172,6 +172,20 @@ def ejecucion_vigente(estado: dict | None, modo: str, hoy: dt.datetime, dias: in
     return hoy - inicio < dt.timedelta(days=CADUCIDAD_DIAS if dias is None else dias)
 
 
+def a_medias_igual(estado: dict | None, modo: str, pedido: dict | None, hoy: dt.datetime, dias: int | None = None) -> bool:
+    """N9.601: una carga «a la carta» cortada por tiempo se continúa si se vuelve a pedir lo mismo. El 23-dic la relectura de 31 fuentes se paró
+    en la última fase y, al relanzarse sola, empezó otra vez por leer las revistas. Si terminó, falló o se pidió otra cosa, empieza de nuevo."""
+    return bool(estado and estado.get("parcial") and estado.get("pedido") == pedido and ejecucion_vigente(estado, modo, hoy, dias))
+
+
+def reanudar(estado: dict) -> None:
+    hechas = [n for n, v in estado["fases"].items() if v.get("estado") == "hecha"]
+    print(f"Se reanuda la ejecución del {estado['inicio']} (hechas: {', '.join(hechas) or 'ninguna'})", flush=True)
+    estado.pop("parcial", None)
+    estado.pop("motivo_parcial", None)
+    estado["renovada"] = ahora()                # N9.302: una carga de varias pasadas no caduca mientras se siga reanudando
+
+
 def sha_del_codigo() -> str | None:
     """N9.454: la versión del código con la que corre la carga. En la Action es la de `main` (se copia sobre `datos` con `ramas sincronizar`),
     no la de GITHUB_SHA ni la de HEAD, que es la de los datos."""
@@ -488,9 +502,15 @@ def _main(args: list[str]) -> int:
         solo_fases = ",".join(_pers(config).get("fases_recalculo") or [])
     # A4: una ejecución «a la carta» (--fases/--desde/--solo/--fechas) lleva su propio estado y no pisa el de la carga completa a medias
     manual = bool(solo_fases or desde or solo_fuentes or fechas)
+    pedido = {"fases": solo_fases, "desde": desde, "solo": solo_fuentes, "fechas": fechas} if manual else None
+    previa = None
     if manual:
         p_estado = ruta(rutas.get("estado_pipeline_manual", "data/estado_pipeline_manual.json"))
-    if solo_fases:
+        previa = cargar_estado(p_estado)
+    if manual and "--nueva" not in args and a_medias_igual(previa, modo, pedido, utc(), dias):
+        estado = previa
+        reanudar(estado)
+    elif solo_fases:
         # Caso de uso «solo estas fases» (p. ej. --fases=mapear,clasificar_2,web): las demás se dan por hechas
         pedidas = solo_fases.split(",")
         nombres = [f[0] for f in FASES]
@@ -519,13 +539,9 @@ def _main(args: list[str]) -> int:
             return 2
         estado = nueva_ejecucion(modo)
     else:
-        hechas = [n for n, v in estado["fases"].items() if v.get("estado") == "hecha"]
-        print(f"Se reanuda la ejecución del {estado['inicio']} (hechas: {', '.join(hechas) or 'ninguna'})", flush=True)
-        estado.pop("parcial", None)
-        estado.pop("motivo_parcial", None)
-        estado["renovada"] = ahora()                # N9.302: una carga de varias pasadas no caduca mientras se siga reanudando
+        reanudar(estado)
     if manual:
-        estado["manual"] = True
+        estado["manual"], estado["pedido"] = True, pedido
         print(f"Ejecución a la carta: su estado va a {os.path.basename(p_estado)} (el de {os.path.basename(p_principal)} no se toca).", flush=True)
     apuntar_pasada(estado)
     _guardar(p_estado, estado)

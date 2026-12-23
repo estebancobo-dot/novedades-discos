@@ -121,7 +121,10 @@ def copiar(discos: list[dict], cfg: dict, nav, hoy: dt.date) -> int:
                     datos = r.content
                 finally:
                     r.close()
-            guardar_atomico(os.path.join(carpeta, f"{n}.webp"), a_webp(datos, int(pc.get("propia_lado", 400)), int(pc.get("propia_max_bytes", 24_000))))
+            base = a_webp(datos, int(pc.get("propia_lado", 400)), int(pc.get("propia_max_bytes", 24_000)))
+            for lado in pc.get("propias_variantes") or []:          # N9.595: antes que la base, para que un corte no deje una portada sin su miniatura (la web la pedía y era un 404)
+                guardar_atomico(os.path.join(carpeta, f"{n}-{lado}.webp"), miniatura(base, int(lado), pc))
+            guardar_atomico(os.path.join(carpeta, f"{n}.webp"), base)
             hechas += 1
         except Prohibido:                                  # robots.txt lo veta
             sin[n] = hoy.isoformat()
@@ -142,16 +145,21 @@ def copiar(discos: list[dict], cfg: dict, nav, hoy: dt.date) -> int:
     return hechas
 
 
+def miniatura(base: bytes, lado: int, pc: dict) -> bytes:
+    topes = {int(k): int(v) for k, v in (pc.get("propias_variante_max_bytes") or {}).items()}
+    return a_webp(base, lado, topes.get(lado, 10_000))
+
+
 def hacer_miniaturas(cfg: dict) -> int:
-    """N9.119: la variante pequeña de cada copia, para no servir 400 px a una miniatura de 56. Sale de la propia copia, sin red."""
+    """N9.119: la variante pequeña de las copias que no la tengan, para no servir 400 px a una miniatura de 56. Sale de la propia copia, sin red.
+    También se llama al preparar la web (N9.595)."""
     pc, carpeta, hechas = cfg.get("portadas") or {}, ruta(CARPETA), 0
     ficheros = set(os.listdir(carpeta)) if os.path.isdir(carpeta) else set()
-    topes = {int(k): int(v) for k, v in (pc.get("propias_variante_max_bytes") or {}).items()}
     for lado in pc.get("propias_variantes") or []:
         for f in sorted(f for f in ficheros if f.endswith(".webp") and es_base(f[:-5]) and f"{f[:-5]}-{lado}.webp" not in ficheros):
             try:
                 with open(os.path.join(carpeta, f), "rb") as g:
-                    guardar_atomico(os.path.join(carpeta, f"{f[:-5]}-{lado}.webp"), a_webp(g.read(), int(lado), topes.get(int(lado), 10_000)))
+                    guardar_atomico(os.path.join(carpeta, f"{f[:-5]}-{lado}.webp"), miniatura(g.read(), int(lado), pc))
                 hechas += 1
             except ValueError as e:
                 print(f"  {f}: sin miniatura ({e})")

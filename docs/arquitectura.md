@@ -200,7 +200,9 @@ Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o un
 | Idea | Por qué no |
 |---|---|
 | wsrv.nl, Cloudflare Images | intermediario sin garantías; tope de 5.000 fotos al mes y pide cuenta |
-| Cloudflare Pages | 20.000 ficheros como máximo; la web tiene más de 75.000 |
+| Cloudflare Pages y Workers | mirado el 23-dic: 20.000 ficheros gratis y 100.000 de pago ([límites](https://developers.cloudflare.com/pages/platform/limits/)); la web tiene más de 75.000 y pide cuenta |
+| Netlify, Vercel | 100 GB al mes gratis, como GitHub Pages; no arreglan nada que falle y piden cuenta |
+| Blacksmith, Depot, Namespace, RunsOn (máquinas de CI) | de pago por minuto; las de GitHub son gratis y sin tope en un repositorio público ([precios](https://docs.github.com/billing/managing-billing-for-github-actions/about-billing-for-github-actions)) |
 | AVIF | Deezer no lo sirve (403) y nuestras copias ya pesan 16 KB |
 | Copia propia de 1.000 px | llevaba el sitio a 1,1-1,6 GB |
 | Astro, Svelte y similares; Workbox; virtualizar la lista | reescribir sin ganancia medida; el tiempo se iba en fotos y maquetado |
