@@ -20,13 +20,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 3 | 1 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 267 | 1 | 6 | 0 | 1 |
+| web | 273 | 1 | 0 | 0 | 1 |
 
-**Total: 372 requisitos** · cumplen 344 · aviso 13 · no cumplen 10 · sin datos 0 · sin comprobación 5
+**Total: 372 requisitos** · cumplen 350 · aviso 13 · no cumplen 4 · sin datos 0 · sin comprobación 5
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 3, 🟡 1) · vigila 225 (🔴 7, 🟡 12) · info 4 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 1, 🟡 1) · vigila 225 (🔴 3, 🟡 12) · info 4 (🔴 0, 🟡 0)
 
-Requisitos que bloquean y hoy no cumplen: C1 (fallo), J2 (fallo), J6 (aviso), X49 (fallo)
+Requisitos que bloquean y hoy no cumplen: J2 (fallo), J6 (aviso)
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -429,7 +429,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | Fase | Cumplen | Faltan |
 |---|---|---|
 | W1 | 🟢 20 de 20 | — |
-| W2 | 18 de 20 | C1, J2 |
+| W2 | 19 de 20 | J2 |
 | W3 | 🟢 3 de 3 | — |
 | W4 | 🟢 2 de 2 | — |
 | W5 | 🟢 5 de 5 | — |
@@ -439,7 +439,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
 | W11 | 🟢 5 de 5 | — |
-| W12 | 35 de 36 | X49 |
+| W12 | 🟢 36 de 36 | — |
 | W13 | 🟢 10 de 10 | — |
 | W14 | 🟢 19 de 19 | — |
 | W15 | 🟢 8 de 8 | — |
@@ -448,9 +448,9 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W19 | 🟢 8 de 8 | — |
 | W20 | 🟢 7 de 7 | — |
 | W21 | 🟢 2 de 2 | — |
-| W22 | 0 de 1 | X140 |
-| W23 | 2 de 3 | X142 |
-| W25 | 3 de 4 | X250 |
+| W22 | 🟢 1 de 1 | — |
+| W23 | 🟢 3 de 3 | — |
+| W25 | 🟢 4 de 4 | — |
 | W26 | 🟢 3 de 3 | — |
 | W24 | 🟢 4 de 4 | — |
 | W27 | 🟢 22 de 22 | — |
@@ -530,7 +530,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | B5 | Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT | web | bloquea | web | 🟢 cumple |
 | B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | web | bloquea | web | 🟢 cumple |
 | B7 | Guardar con un toque | web | vigila | web | 🟢 cumple |
-| C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | bloquea | web | 🔴 no cumple |
+| C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | bloquea | web | 🟢 cumple |
 | C2 | Migas: Artista / Disco | web | bloquea | web | 🟢 cumple |
 | C3 | Cabecera: portada + título grande + "de Artista" enlazado + tipo · fecha · sello | web | bloquea | web | 🟢 cumple |
 | C4 | Nota media grande + "según N reseñas" | web | bloquea | web | 🟢 cumple |
@@ -691,7 +691,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X46 | La portada agrupa los discos por semanas (cada semana abarca 7 días como mucho) con la más | web | bloquea | web | 🟢 cumple |
 | X47 | La ficha de un disco con notas lleva portada, artista, título, fecha, sello, subgéneros, n | web | bloquea | web | 🟢 cumple |
 | X48 | Los filtros empiezan en 5 meses y dos subgéneros a la vez suman sus discos, con la cuenta  | web | bloquea | web | 🟢 cumple |
-| X49 | «Lo mejor» del año está ponderado por número de reseñas: un disco con 1 reseña solo va por | web | bloquea | web | 🔴 no cumple |
+| X49 | «Lo mejor» del año está ponderado por número de reseñas: un disco con 1 reseña solo va por | web | bloquea | web | 🟢 cumple |
 | X50 | El porcentaje de discos con enlace directo (no solo búsqueda) en Tidal, Spotify y Apple Mu | datos | vigila | consolidar | 🟢 cumple |
 | X51 | Al tocar un disco no sale el destello azul del navegador y la ficha no muestra un aro azul | web | bloquea | web | 🟢 cumple |
 | X52 | La cabecera tiene aire entre sus filas (logo y buscador, familias, filtros de fecha y filt | web | bloquea | web | 🟢 cumple |
@@ -767,11 +767,11 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X137 | F7 y F8: el cambio de pantalla es un fundido (View Transitions) si el navegador lo soporta | web | vigila | web | 🟢 cumple |
 | X138 | N9.24: el borde de los campos de texto, fechas y selectores se distingue del fondo con al  | web | vigila | web | 🟢 cumple |
 | X139 | N9.88: abrir directamente la página de un artista en escritorio no mueve la maqueta (CLS ≤ | web | vigila | web | 🟢 cumple |
-| X140 | N9.95 (B1 y B2): abrir directamente ?artista= pide solo base.json y el fichero del artista | web | vigila | web | 🔴 no cumple |
+| X140 | N9.95 (B1 y B2): abrir directamente ?artista= pide solo base.json y el fichero del artista | web | vigila | web | 🟢 cumple |
 | X141 | N9.96: abrir ?artista= no baja las portadas de la previa de index.html (viven en un templa | web | vigila | web | 🟢 cumple |
-| X142 | N9.97: sitemap.xml lista todas las páginas estáticas a/<clave>.html de artista (y robots.t | web | vigila | web | 🔴 no cumple |
+| X142 | N9.97: sitemap.xml lista todas las páginas estáticas a/<clave>.html de artista (y robots.t | web | vigila | web | 🟢 cumple |
 | X143 | N9.98: con filtros activos el botón de filtros dice «Filtros · N» (N = filtros activos) y  | web | vigila | web | 🟢 cumple |
-| X250 | N9.99: la cabecera del artista dice el tipo de año (grupo: formado; persona: nacimiento),  | web | vigila | web | 🔴 no cumple |
+| X250 | N9.99: la cabecera del artista dice el tipo de año (grupo: formado; persona: nacimiento),  | web | vigila | web | 🟢 cumple |
 | X251 | N9.99: la discografía lleva una línea de tiempo de lanzamientos por año (una barra por año | web | vigila | web | 🟢 cumple |
 | X252 | N9.99: estados claros de la página del artista: sin origen ni año (lo dice), sin ficha en  | web | vigila | web | 🟢 cumple |
 | X253 | N9.99: los discos de la discografía que no tenemos enlazan a su ficha de MusicBrainz (rele | web | vigila | web | 🟢 cumple |
@@ -782,7 +782,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X151 | N9.101: la tabla tiene las columnas Reseñas y País (ordenables; reseñas de mayor a menor p | web | vigila | web | 🟢 cumple |
 | X152 | N9.102: «Ordenar» está a la vista sobre los resultados (≥ 24 px), sincronizado con el del  | web | vigila | web | 🟢 cumple |
 | X153 | N9.103: la ficha muestra la insignia «Destacado», el atajo a «N listas», la frase de la me | web | vigila | web | 🟢 cumple |
-| X160 | N9.102-4.9: la primera pantalla baja un inicio.json de ≤ 150 KB comprimidos (las últimas s | web | vigila | web | 🔴 no cumple |
+| X160 | N9.102-4.9: la primera pantalla baja un inicio.json de ≤ 150 KB comprimidos (las últimas s | web | vigila | web | 🟢 cumple |
 | X161 | N9.102-4.5: abrir una ficha pide un solo fichero data/d/<id>.json (≤ 6 KB comprimidos) con | web | vigila | web | 🟢 cumple |
 | X162 | N9.103-5.1: la página del artista enseña lo que ya recoge el código (final de la trayector | web | vigila | web | 🟢 cumple |
 | X163 | N9.103-6.5: el índice de discos no lleva portada_alt (el respaldo de la portada va en data | web | vigila | web | 🟢 cumple |

@@ -1,12 +1,12 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-23 04:54 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T04:53:49+00:00.
+Escrito solo el 2026-12-23 04:59 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T04:59:55+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 344 de 372 en verde (**92 %**) · 🟡 aviso 13 · 🔴 fallo 10 · ⚫ sin comprobar 5
+- **Requisitos**: 350 de 372 en verde (**94 %**) · 🟡 aviso 13 · 🔴 fallo 4 · ⚫ sin comprobar 5
 - **Tus peticiones del chat**: 157 de 229 cumplidas (**69 %**); 47 pendientes, 25 sin nada que las compruebe y 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 18/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 8/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 35/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 0/1 · W23 2/3 · W24 4/4 · W25 3/4 · W26 3/3 · W27 22/22
+- **Fases de la web**: W1 20/20 · W2 19/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 8/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 
 ## En marcha
 
@@ -29,16 +29,10 @@ Escrito solo el 2026-12-23 04:54 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N9.321 (lleva 6 validaciones seguidas en rojo)
-- 🔴 M5: Preguntas y explicaciones no técnicas — **sin tarea que lo arregle**
-- 🔴 C1: Página propia que se puede compartir (hoy es una ventana con #id) — **sin tarea que lo arregle** (lleva 3 validaciones seguidas en rojo)
-- 🔴 J2: Primera frase de cada reseña — **sin tarea que lo arregle** (lleva 4 validaciones seguidas en rojo)
-- 🔴 X49: «Lo mejor» del año está ponderado por número de reseñas: un disco con 1 reseña solo va por encima de uno con 3 o más si tiene mejor nota — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
-- 🔴 X140: N9.95 (B1 y B2): abrir directamente ?artista= pide solo base.json y el fichero del artista (que lleva sus discos), sin inicio.json ni los años de discos; al salir del artista se baja el inicio y se pinta el listado; cada artista tiene una página estática a/<clave>.html con título, og:title, descripción y la lista de sus discos — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
-- 🔴 X142: N9.97: sitemap.xml lista todas las páginas estáticas a/<clave>.html de artista (y robots.txt lo señala) y «Compartir» en la página de un artista comparte esa dirección estática — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
-- 🔴 X250: N9.99: la cabecera del artista dice el tipo de año (grupo: formado; persona: nacimiento), los años y el número de la discografía conocida, y enlaza a MusicBrainz, Deezer (solo con dato) y el lugar en el mapa (solo con ciudad), todos ≥ 44 px; sin foto de Deezer, o si no carga, sale un monograma y no un hueco — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
-- 🔴 X160: N9.102-4.9: la primera pantalla baja un inicio.json de ≤ 150 KB comprimidos (las últimas semanas y lo próximo); el resto de la ventana de inicio llega después, en silencio, de inicio_resto.json — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
-- 🔴 P15: Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía — lo arregla N9.572 (lleva 6 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N9.321 (lleva 7 validaciones seguidas en rojo)
+- 🔴 M5: Preguntas y explicaciones no técnicas — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
+- 🔴 J2: Primera frase de cada reseña — **sin tarea que lo arregle** (lleva 5 validaciones seguidas en rojo)
+- 🔴 P15: Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía — lo arregla N9.572 (lleva 7 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 

@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-23T04:53:49+00:00",
+ "fecha": "2026-12-23T04:59:55+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -48,8 +48,7 @@
    "ok": 5
   },
   "web": {
-   "ok": 267,
-   "fallo": 6,
+   "ok": 273,
    "sin_comprobar": 1,
    "aviso": 1
   }
@@ -333,7 +332,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N9.321",
-   "rojo_seguidas": 6
+   "rojo_seguidas": 7
   },
   "R27": {
    "estado": "ok",
@@ -525,7 +524,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion",
-   "rojo_seguidas": 1
+   "rojo_seguidas": 2
   },
   "M6": {
    "estado": "ok",
@@ -768,7 +767,7 @@
    "fase_duena": "web"
   },
   "C1": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Página propia que se puede compartir (hoy es una ventana con #id)",
    "comprobaciones": [
@@ -776,8 +775,7 @@
     "web:C1"
    ],
    "severidad": "bloquea",
-   "fase_duena": "web",
-   "rojo_seguidas": 3
+   "fase_duena": "web"
   },
   "C2": {
    "estado": "ok",
@@ -1320,7 +1318,7 @@
    ],
    "severidad": "bloquea",
    "fase_duena": "consolidar",
-   "rojo_seguidas": 4
+   "rojo_seguidas": 5
   },
   "J3": {
    "estado": "ok",
@@ -2400,15 +2398,14 @@
    "fase_duena": "web"
   },
   "X49": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "«Lo mejor» del año está ponderado por número de reseñas: un disco con 1 reseña solo va por encima de uno con 3 o más si tiene mejor nota",
    "comprobaciones": [
     "web:X49"
    ],
    "severidad": "bloquea",
-   "fase_duena": "web",
-   "rojo_seguidas": 2
+   "fase_duena": "web"
   },
   "X50": {
    "estado": "ok",
@@ -3161,15 +3158,14 @@
    "fase_duena": "web"
   },
   "X140": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.95 (B1 y B2): abrir directamente ?artista= pide solo base.json y el fichero del artista (que lleva sus discos), sin inicio.json ni los años de discos; al salir del artista se baja el inicio y se pinta el listado; cada artista tiene una página estática a/<clave>.html con título, og:title, descripción y la lista de sus discos",
    "comprobaciones": [
     "web:X140"
    ],
    "severidad": "vigila",
-   "fase_duena": "web",
-   "rojo_seguidas": 2
+   "fase_duena": "web"
   },
   "X141": {
    "estado": "ok",
@@ -3182,15 +3178,14 @@
    "fase_duena": "web"
   },
   "X142": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.97: sitemap.xml lista todas las páginas estáticas a/<clave>.html de artista (y robots.txt lo señala) y «Compartir» en la página de un artista comparte esa dirección estática",
    "comprobaciones": [
     "web:X142"
    ],
    "severidad": "vigila",
-   "fase_duena": "web",
-   "rojo_seguidas": 2
+   "fase_duena": "web"
   },
   "X143": {
    "estado": "ok",
@@ -3203,15 +3198,14 @@
    "fase_duena": "web"
   },
   "X250": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.99: la cabecera del artista dice el tipo de año (grupo: formado; persona: nacimiento), los años y el número de la discografía conocida, y enlaza a MusicBrainz, Deezer (solo con dato) y el lugar en el mapa (solo con ciudad), todos ≥ 44 px; sin foto de Deezer, o si no carga, sale un monograma y no un hueco",
    "comprobaciones": [
     "web:X250"
    ],
    "severidad": "vigila",
-   "fase_duena": "web",
-   "rojo_seguidas": 2
+   "fase_duena": "web"
   },
   "X251": {
    "estado": "ok",
@@ -3314,15 +3308,14 @@
    "fase_duena": "web"
   },
   "X160": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.102-4.9: la primera pantalla baja un inicio.json de ≤ 150 KB comprimidos (las últimas semanas y lo próximo); el resto de la ventana de inicio llega después, en silencio, de inicio_resto.json",
    "comprobaciones": [
     "web:X160"
    ],
    "severidad": "vigila",
-   "fase_duena": "web",
-   "rojo_seguidas": 2
+   "fase_duena": "web"
   },
   "X161": {
    "estado": "ok",
@@ -3373,7 +3366,7 @@
    "severidad": "vigila",
    "fase_duena": "recoger",
    "tarea": "N9.572",
-   "rojo_seguidas": 6
+   "rojo_seguidas": 7
   },
   "R49": {
    "estado": "aviso",
@@ -4656,15 +4649,15 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 100,
-   "detalle": "Lighthouse móvil 100 (mínimo 90) · 2026-12-23 · LCP 1.6 s · bloqueo 10 ms · 1536 elementos",
+   "valor": 99,
+   "detalle": "Lighthouse móvil 99 (mínimo 90) · 2026-12-23 · LCP 2.2 s · bloqueo 10 ms · 1536 elementos",
    "ejemplos": [
     "fecha: 2026-12-23",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 1.6 s",
+    "lcp: 2.2 s",
     "tbt: 10 ms",
     "cls: 0",
-    "fcp: 1.1 s",
+    "fcp: 1.2 s",
     "elementos: 1536",
     "peso: Total size was 722 KiB"
    ]
@@ -5222,9 +5215,8 @@
   },
   "W2": {
    "total": 20,
-   "ok": 18,
+   "ok": 19,
    "faltan": [
-    "C1",
     "J2"
    ],
    "lista": false
@@ -5287,11 +5279,9 @@
   },
   "W12": {
    "total": 36,
-   "ok": 35,
-   "faltan": [
-    "X49"
-   ],
-   "lista": false
+   "ok": 36,
+   "faltan": [],
+   "lista": true
   },
   "W13": {
    "total": 10,
@@ -5343,27 +5333,21 @@
   },
   "W22": {
    "total": 1,
-   "ok": 0,
-   "faltan": [
-    "X140"
-   ],
-   "lista": false
+   "ok": 1,
+   "faltan": [],
+   "lista": true
   },
   "W23": {
    "total": 3,
-   "ok": 2,
-   "faltan": [
-    "X142"
-   ],
-   "lista": false
+   "ok": 3,
+   "faltan": [],
+   "lista": true
   },
   "W25": {
    "total": 4,
-   "ok": 3,
-   "faltan": [
-    "X250"
-   ],
-   "lista": false
+   "ok": 4,
+   "faltan": [],
+   "lista": true
   },
   "W26": {
    "total": 3,
@@ -5391,21 +5375,21 @@
   }
  },
  "totales": {
-  "ok": 344,
+  "ok": 350,
   "aviso": 13,
-  "fallo": 10,
+  "fallo": 4,
   "sin_comprobar": 5
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 139,
-   "fallo": 3,
+   "ok": 141,
+   "fallo": 1,
    "aviso": 1
   },
   "vigila": {
-   "ok": 205,
+   "ok": 209,
    "aviso": 12,
-   "fallo": 7,
+   "fallo": 3,
    "sin_comprobar": 1
   },
   "info": {
