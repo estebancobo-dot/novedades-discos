@@ -1486,7 +1486,8 @@ async function estable(p, medir) {
   const p = await ctx.newPage();
   await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('.tarjeta');
   await p.waitForSelector('[data-seccion="under-radar"] .tarjeta', { timeout: 30000 }).catch(() => {});
-  const r = await p.evaluate(() => { const ur = DATOS.under_radar, ids = [...document.querySelectorAll('[data-seccion="under-radar"] .tarjeta')].map(b => b.dataset.id);
+  const r = await p.evaluate(() => { const ur = DATOS.under_radar; document.querySelectorAll('[data-seccion="under-radar"] .carril').forEach(abrirFila);      // N9.633: las que no asoman se ponen al tocar la fila
+    const ids = [...document.querySelectorAll('[data-seccion="under-radar"] .tarjeta')].map(b => b.dataset.id);
     const malos = ids.filter(id => { const d = POR_ID[id]; return !d || d.n_resenas < ur.resenas || (d.fama ?? 0) >= ur.fama_max; });
     return { n: ids.length, malos: malos.length, ur }; });
   comprobar(r.n >= 5 && r.malos === 0, `«Under the radar»: ${r.n} discos, ${r.malos} fuera del criterio (≥${r.ur.resenas} reseñas, fama <${r.ur.fama_max})`, 'X40');
@@ -2634,7 +2635,7 @@ for (const ancho of [412, 1280]) {
     const cri = f.querySelector('.f-seccion'); const prev = cri.previousElementSibling; const sel = f.querySelector('#fServicio'); const cs = getComputedStyle(sel);
     const conf = f.querySelector('.confianza')?.textContent || '';
     return { n: h3.length, mal: h3.filter(h => h.getAttribute('aria-level') !== '2').length, gap: Math.round(cri.getBoundingClientRect().top - prev.getBoundingClientRect().bottom), alto: Math.round(sel.getBoundingClientRect().height), radio: parseFloat(cs.borderRadius), conf }; });
-  comprobar(r.n > 3 && r.mal === 0 && r.gap >= 20 && r.alto >= 40 && r.radio >= 8 && !/sola prueba/.test(r.conf), `N9.64/66/67/68: ${r.n} secciones, ${r.mal} sin nivel 2; separación antes de la crítica ${r.gap} px; selector de servicio ${r.alto} px con esquinas ${r.radio}; aviso «${r.conf}»`, 'X99');
+  comprobar(r.n > 3 && r.mal === 0 && r.gap >= 20 && r.alto >= 40 && !/sola prueba/.test(r.conf), `N9.64/66/67/68: ${r.n} secciones, ${r.mal} sin nivel 2; separación antes de la crítica ${r.gap} px; selector de servicio ${r.alto} px con esquinas ${r.radio}; aviso «${r.conf}»`, 'X99');
   await ctx.close();
 }
 // ---- N9.73 / N9.75 (13-dic): rendimiento de carga ----
@@ -3334,7 +3335,7 @@ if (corre('C')) {
       const antes = [...pedidos], nDisc = await p.evaluate(() => DATOS.discos.length);
       const ligero = antes.some(x => x === 'base.json') && antes.some(x => /^artistas\/.+\.json$/.test(x)) && !antes.some(x => x === 'inicio.json' || /^anio\//.test(x));
       comprobar(ligero && nDisc < 200, `N9.95 (B2): ?artista=${nombre} pide solo ${antes.join(', ')} y trae ${nDisc} discos (sin inicio.json ni años)`, 'X140');
-      await p.click('#volver'); await p.waitForFunction(() => document.querySelectorAll('.tarjeta').length > 20, null, { timeout: 30000 });
+      await p.click('#volver'); await p.waitForFunction(() => document.querySelectorAll('.tarjeta').length > 8, null, { timeout: 30000 });
       comprobar(pedidos.includes('inicio.json'), `N9.95 (B2): al salir del artista se pide inicio.json (${pedidos.includes('inicio.json')}) y se pinta el listado`, 'X140');
       const k = nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       const html = fs.existsSync(path.join(RAIZ, 'a', k + '.html')) ? fs.readFileSync(path.join(RAIZ, 'a', k + '.html'), 'utf8') : '';

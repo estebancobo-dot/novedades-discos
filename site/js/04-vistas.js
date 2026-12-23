@@ -21,13 +21,13 @@ function ordenFama(ds) {
 // Rejilla de una semana o un día: los conocidos a la vista y los poco conocidos (1–2 puntos) plegados detrás de un
 // botón, para que no tapen a los importantes. Si casi todos son poco conocidos, se enseñan al menos MIN_VISIBLES.
 const MIN_VISIBLES = 8, MIN_ESTA_SEMANA = 4, MAX_POR_ARTISTA = 2;      // N9.611: en una semana floja (Navidad), «Esta semana» no llena la portada de discos sin nota: enseguida vienen los mejores del mes
-const MAX_CARRIL = 24;
+const MAX_CARRIL = 12;
 function rejillaFama(ds, minimo = MIN_VISIBLES, conHeroe = false, clase = "") {
   // N9.498: de un artista poco conocido, dos a la vista como mucho (Rumonoise, 249 discos en un año, llenaba los días flojos)
   const n = Math.max(minimo, ds.filter(d => (d.interes || 0) >= 3).length), vis = [], resto = [], de = {};
   for (const d of ds) ((d.interes || 0) >= 3 || (vis.length < n && (de[d.artista] = (de[d.artista] || 0) + 1) <= MAX_POR_ARTISTA) ? vis : resto).push(d);
   if (clase && vis.length > MAX_CARRIL) resto.unshift(...vis.splice(MAX_CARRIL));      // N9.633: una fila que se desliza no lleva 150 portadas; las demás, debajo o en «Ver todo»
-  const lista = conHeroe ? `<div class="rejilla protagonista">${heroe(vis[0])}</div><div class="rejilla carril">${vis.slice(1).map(d => tarjeta(d)).join("")}</div>` : `<div class="rejilla${clase}">${vis.map(d => tarjeta(d)).join("")}</div>`;
+  const lista = conHeroe ? `<div class="rejilla protagonista">${heroe(vis[0])}</div>${carril(vis.slice(1).map(d => tarjeta(d)), undefined, Math.max(EN_FILA, document.querySelectorAll(".previa .carril > .tarjeta").length))}` : clase ? carril(vis.map(d => tarjeta(d))) : `<div class="rejilla">${vis.map(d => tarjeta(d)).join("")}</div>`;
   return lista + (resto.length
     ? `<button class="mas menos-conocidos" aria-expanded="false">${t("inicio.menos_conocidos", { n: resto.length })}</button>
        <div class="rejilla" hidden><template>${resto.map(d => tarjeta(d)).join("")}</template></div>` : "");
@@ -117,7 +117,7 @@ function pintarCalendario(lista, main) {
   const delDia = estado.diaCal?.startsWith(mes) ? (porDia.get(estado.diaCal) || []) : [];
   // N9.629: lo más esperado, a la vista encima del calendario
   const esperados = ordenFama(lista.filter(d => d.fecha > HOY && d.portada)).slice(0, 12);
-  main.innerHTML = `${pestanas}${esperados.length >= 4 ? `<section class="bloque" data-seccion="esperados-fila"><h2><span>${t("prox.esperados_corto")}</span></h2><div class="rejilla carril">${esperados.map(d => tarjeta(d)).join("")}</div></section>` : ""}<section class="semana calendario"><h2>
+  main.innerHTML = `${pestanas}${esperados.length >= 4 ? `<section class="bloque" data-seccion="esperados-fila"><h2><span>${t("prox.esperados_corto")}</span></h2>${carril(esperados.map(d => tarjeta(d)))}</section>` : ""}<section class="semana calendario"><h2>
       <button class="cal-nav" id="calAnt" ${i <= 0 ? "disabled" : ""} aria-label="${t("cal.anterior")}">‹</button>
       <span>${FMT.mesAnio.format(comoFecha(mes + "-01"))}</span>
       <button class="cal-nav" id="calSig" ${i >= meses.length - 1 ? "disabled" : ""} aria-label="${t("cal.siguiente")}">›</button></h2>

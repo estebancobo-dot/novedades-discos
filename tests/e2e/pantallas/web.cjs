@@ -3,7 +3,7 @@ const base = require('playwright/test'), fs = require('fs'), path = require('pat
 const LETRAS = path.join(__dirname, '../letras');
 const ESTILO = [['Movil', 'roboto'], ['MovilSerif', 'noto-serif']].flatMap(([n, f]) => [400, 600, 700].map(w =>
   `@font-face{font-family:${n};font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(LETRAS, `${f}-latin-${w}-normal.woff2`)).toString('base64')})}`)).join('')
-  + 'html,body,button,input,select{font-family:Movil!important}';
+  + ':root{--letra:Movil!important}html,body,button,input,select{font-family:Movil!important}';
 const PUNTO = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
 
 // Contra la web publicada, cada fichero se pide una vez y se guarda, como haría un navegador: sin esto eran más de mil peticiones en 40 s y

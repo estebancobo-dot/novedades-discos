@@ -71,7 +71,7 @@ function INSTRUMENTO() {
     const vh = innerHeight; let vis = 0, pint = 0, rotas = 0, n = 0, top0 = null;
     for (const c of document.querySelectorAll('#contenido .tarjeta')) {
       n++; const r = c.getBoundingClientRect(); if (top0 === null) top0 = Math.round(r.top + scrollY);
-      if (r.bottom < 0 || r.top > vh || r.height < 20) continue;       // (las secciones fuera de pantalla con content-visibility no tienen caja)
+      if (r.bottom < 0 || r.top > vh || r.height < 20 || r.left >= innerWidth || r.right <= 0) continue;       // (las secciones fuera de pantalla con content-visibility no tienen caja)
       const im = c.querySelector('.portada img'); if (!im && !c.hasAttribute('data-portada')) continue;
       vis++; if (im && im.complete && im.naturalWidth > 0) pint++; else if (im && im.complete && im.getAttribute('src')) rotas++;
     }

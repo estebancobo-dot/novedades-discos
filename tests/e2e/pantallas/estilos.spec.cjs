@@ -10,7 +10,8 @@ test('N9.630 · cada estilo cambia colores, letra y forma, y al recargar ya est�
   for (const e of ESTILOS) { await page.locator(`[data-poner-estilo="${e}"]`).click(); await expect(page.locator('html')).toHaveAttribute('data-estilo', e); await expect(page.locator(`[data-poner-estilo="${e}"]`)).toHaveAttribute('aria-checked', 'true'); vistas.add(await cara(page)); }
   expect(vistas.size, [...vistas].join('\n')).toBe(4);
   await page.keyboard.press('ArrowLeft'); await expect(page.locator('html'), 'con las flechas del teclado').toHaveAttribute('data-estilo', 'escenario');
-  await page.addInitScript(() => requestAnimationFrame(() => { window.PRIMERO = [document.documentElement.dataset.estilo, getComputedStyle(document.body).backgroundColor].join(' '); }));
+  await page.addInitScript(() => requestAnimationFrame(function mirar() { if (!document.styleSheets.length || !document.body?.children.length) return requestAnimationFrame(mirar);      // el motor del iPhone da un turno antes de tener la hoja de estilos: aún no pinta nada
+    window.PRIMERO = [document.documentElement.dataset.estilo, getComputedStyle(document.body).backgroundColor].join(' '); }));
   await page.reload(); await listo(page); const primero = await page.evaluate(() => PRIMERO), ahora = await page.evaluate(() => [document.documentElement.dataset.estilo, getComputedStyle(document.body).backgroundColor].join(' '));
   expect(primero).toBe(ahora); expect(primero).toContain('escenario');
   expect(await page.evaluate(() => CLAVES_COPIA.includes('estilo')), 'la copia de seguridad lo lleva').toBe(true);

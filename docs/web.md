@@ -165,7 +165,7 @@ De AllMusic, AOTY y RYM solo hay capturas del usuario (`docs/referencias/`). Blo
 | Letra | 2 a 10 ficheros (mediana, 4). Títulos con carácter; texto sencillo | Títulos con remate del sistema | Una letra propia de títulos por estilo (solo se baja la elegida); texto, la del aparato |
 | Tamaños | Texto 12 a 16; títulos de sección 17 a 30; el mayor, 28 de mediana en móvil y 36 en ordenador | 13 a 20: todo parecido | Texto 13 a 17, sección 25 y 30, principal 35 y 48 a 64 |
 | Forma | Portada con esquina recta en 12 de 16; Deezer y Google Play, 8 px | 10 px en todo | Recta en Revista y Fanzine; redondeada en Escenario |
-| Filas que se deslizan | 12 de 18 en móvil (Apple Music, 19 en una página) | Ninguna en la portada | Una por sección, con un trozo de la siguiente a la vista; 24 discos como mucho |
+| Filas que se deslizan | 12 de 18 en móvil (Apple Music, 19 en una página) | Ninguna en la portada | Una por sección, con un trozo de la siguiente a la vista; 12 discos como mucho, y en el móvil las fotos que no asoman no se piden hasta tocarla o pararse en ella |
 | Cabecera | 40 a 64 px en la mayoría (IKEA, 181) | 44 + géneros | 52 + géneros; una fila de iconos |
 | Barra de abajo | Apple Music, Google Play y Tidal; NN/g: 4 o 5 destinos | 5 destinos | Igual |
 | Elegir aspecto | Wikipedia: panel a la vista (letra, ancho, color). Stereogum: botón de claro u oscuro. Oscuro automático en 7 | Tema, escondido en Mi música | Botón de paleta en la cabecera: estilo, tema e idioma, con vista previa |

@@ -121,4 +121,4 @@ casos_de_uso:
   C11: {quiero: Volver a donde estaba, pantallas: [todas], entidades: [], toques: 1, camino: 'atrás, con la flecha de la web o la del móvil', requisitos: [X6], prueba: la flecha de la web y la del móvil}
   C12: {quiero: Enseñar un disco a otra persona, pantallas: [disco], entidades: [disco], toques: 2, camino: 'disco → Compartir', requisitos: [R32], prueba: 'C12 · compartir un disco'}
   C14: {quiero: Seguir a un sello y ver lo nuevo suyo, pantallas: [disco, sello, mi musica], entidades: [biblioteca, sello, disco], toques: 4, camino: 'disco → sello → Seguir → Mi música', requisitos: [R32], prueba: 'C14 · seguir a un sello'}
-  C13: {quiero: 'Cambiar idioma o tema', pantallas: [mi musica], entidades: [], toques: 1, camino: 'Mi música → Ajustes', requisitos: [X310, L5], prueba: cambiar el idioma y el tema}
+  C13: {quiero: 'Cambiar idioma, estilo o tema', pantallas: [novedades], entidades: [], toques: 1, camino: 'Botón de la paleta, en la cabecera', requisitos: [X310, L5], prueba: 'cambiar el idioma, el estilo y claro u oscuro'}

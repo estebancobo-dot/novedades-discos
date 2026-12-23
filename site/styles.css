@@ -18,17 +18,13 @@
   --o-fondo: #14110f; --o-superficie: #1f1a17; --o-tinta: #f1ebe4; --o-tinta-suave: #a99d91; --o-linea: #352d27; --o-acento: #e08a45; --o-acento-tinta: #14110f; --o-country: #a9bf62; --o-hardrock: #e0675a; --o-borde-campo: #7b6e63; --o-sombra: 0 1px 2px rgb(0 0 0 / .4);
   --titulos: "Fraunces", "Palatino Linotype", Palatino, Georgia, serif; --peso: 650; --apretar: -.01em; --radio: 10px; --pildora: 999px; --borde: 1px;
 }
-[data-estilo="escenario"] {
-  --c-fondo: #f2eff3; --c-superficie: #ffffff; --c-tinta: #211f26; --c-tinta-suave: #65636d; --c-linea: #dbd8e0; --c-acento: #6550b9; --c-acento-tinta: #ffffff; --c-country: #4d6410; --c-hardrock: #b3261e; --c-borde-campo: #84828e; --c-sombra: none;
-  --o-fondo: #14121f; --o-superficie: #1f1a30; --o-tinta: #eeeef0; --o-tinta-suave: #b5b2bc; --o-linea: #3c2e69; --o-acento: #baa7ff; --o-acento-tinta: #14121f; --o-country: #a9bf62; --o-hardrock: #ff8a80; --o-borde-campo: #7d66d9; --o-sombra: none;
-  --titulos: "Outfit", system-ui, sans-serif; --peso: 700; --apretar: -.02em; --radio: 12px; --pildora: 999px; --borde: 1px;
-}
+[data-estilo="escenario"] { --c-fondo: #f2eff3; --c-superficie: #ffffff; --c-tinta: #211f26; --c-tinta-suave: #65636d; --c-linea: #dbd8e0; --c-acento: #6550b9; --c-acento-tinta: #ffffff; --c-country: #4d6410; --c-hardrock: #b3261e; --c-borde-campo: #84828e; --c-sombra: none; --o-fondo: #14121f; --o-superficie: #1f1a30; --o-tinta: #eeeef0; --o-tinta-suave: #b5b2bc; --o-linea: #3c2e69; --o-acento: #baa7ff; --o-acento-tinta: #14121f; --o-country: #a9bf62; --o-hardrock: #ff8a80; --o-borde-campo: #7d66d9; --o-sombra: none; --titulos: "Outfit", system-ui, sans-serif; --peso: 700; --apretar: -.02em; --radio: 12px; --pildora: 999px; --borde: 1px; --letra: "Outfit", system-ui, sans-serif; }
 [data-estilo="fanzine"] {
   --c-fondo: #ffffff; --c-superficie: #fffab8; --c-tinta: #111111; --c-tinta-suave: #473b1f; --c-linea: #111111; --c-acento: #111111; --c-acento-tinta: #ffe629; --c-country: #3f5208; --c-hardrock: #a01c14; --c-borde-campo: #111111; --c-sombra: none;
   --o-fondo: #111111; --o-superficie: #222222; --o-tinta: #ffffff; --o-tinta-suave: #b4b4b4; --o-linea: #ffe629; --o-acento: #ffe629; --o-acento-tinta: #111111; --o-country: #c5dc72; --o-hardrock: #ff9592; --o-borde-campo: #ffe629; --o-sombra: none;
   --titulos: "Anton", Impact, "Arial Narrow", sans-serif; --peso: 400; --apretar: .005em; --radio: 0px; --pildora: 0px; --borde: 2px;
 }
-:root { --gutter: 16px; --r: min(var(--radio), 8px); color-scheme: light; --fondo: var(--c-fondo); --superficie: var(--c-superficie); --tinta: var(--c-tinta); --tinta-suave: var(--c-tinta-suave); --linea: var(--c-linea); --acento: var(--c-acento); --acento-tinta: var(--c-acento-tinta); --country: var(--c-country); --hardrock: var(--c-hardrock); --borde-campo: var(--c-borde-campo); --sombra: var(--c-sombra); --fondo-cab: var(--fondo); }
+:root { --letra: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --gutter: 16px; --r: min(var(--radio), 8px); color-scheme: light; --fondo: var(--c-fondo); --superficie: var(--c-superficie); --tinta: var(--c-tinta); --tinta-suave: var(--c-tinta-suave); --linea: var(--c-linea); --acento: var(--c-acento); --acento-tinta: var(--c-acento-tinta); --country: var(--c-country); --hardrock: var(--c-hardrock); --borde-campo: var(--c-borde-campo); --sombra: var(--c-sombra); --fondo-cab: var(--fondo); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --fondo: var(--o-fondo); --superficie: var(--o-superficie); --tinta: var(--o-tinta); --tinta-suave: var(--o-tinta-suave); --linea: var(--o-linea); --acento: var(--o-acento); --acento-tinta: var(--o-acento-tinta); --country: var(--o-country); --hardrock: var(--o-hardrock); --borde-campo: var(--o-borde-campo); --sombra: var(--o-sombra); --fondo-cab: var(--fondo); } }
 :root[data-theme="dark"] { color-scheme: dark; --fondo: var(--o-fondo); --superficie: var(--o-superficie); --tinta: var(--o-tinta); --tinta-suave: var(--o-tinta-suave); --linea: var(--o-linea); --acento: var(--o-acento); --acento-tinta: var(--o-acento-tinta); --country: var(--o-country); --hardrock: var(--o-hardrock); --borde-campo: var(--o-borde-campo); --sombra: var(--o-sombra); --fondo-cab: var(--fondo); }
 
@@ -36,7 +32,7 @@
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 body {
   margin: 0; background: var(--fondo); color: var(--tinta);
-  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 15px/1.45 var(--letra);
 }
 a { color: var(--acento); }
 button, input { font: inherit; color: inherit; }
@@ -436,7 +432,7 @@ main#contenido { min-height: 100vh; }
 .idioma select:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 
 /* ---- W2 completa y W1: "ver todo", puntos de interés, discos a seguir, filtro de reseñas, géneros que filtran */
-.ver-todo { font-size: 13px; font-weight: 600; text-transform: none; color: var(--acento); text-decoration: none; padding: 15px 8px; margin: -15px -8px -15px 2px; display: inline-block; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 0; white-space: nowrap; }
+.ver-todo { font-size: 13px; font-weight: 600; text-transform: none; color: var(--acento); text-decoration: none; padding: 15px 8px; margin: -15px -8px -15px 2px; display: inline-block; font-family: var(--letra); letter-spacing: 0; white-space: nowrap; }
 .ver-todo:hover, .ver-todo:focus-visible { text-decoration: underline; }
 /* cinco puntos en un solo elemento (--n = cuántos van llenos; --d = su tamaño): con uno por punto eran 265 elementos en la portada */
 .interes { --d: 5px; --p: calc(var(--d) + 2px); display: inline-block; width: calc(5 * var(--p) - 2px); height: var(--d); margin-right: 6px; vertical-align: 1px;
@@ -531,7 +527,7 @@ img.entera { object-fit: contain !important; background: var(--linea); }
 #contenido:has(.previa) #estado { display: none; }
 
 /* ---- U2/U3: filtros activos a la vista y nota mínima */
-.activos { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px 0; }
+.activos { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 6px 0 2px; }
 .activos[hidden] { display: none; }
 .activos .activo { background: var(--tinta); color: var(--superficie); border-color: var(--tinta); }
 .activos .activo span { margin-left: 4px; font-weight: 700; }
@@ -1320,7 +1316,7 @@ body:has(#ajustes:not([hidden])) main#contenido { min-height: 0; }
 /* títulos: grandes y con la letra del estilo */
 .marca, .t-titulo, .r-titulo, .f-titulo, .a-nombre, .f-seccion, .pagina-titulo, .s-titulo, .semana > h2, .bloque > h2, .semana > h2.barra-lista, .bloque > h2.barra-lista, .mes-grupo, .fam-titulo, .leyenda-cab h2, .panel-cab h2 { font-family: var(--titulos); font-weight: var(--peso); letter-spacing: var(--apretar); }
 
-.semana > h2 > span:not(:first-child), .bloque > h2 > span:not(:first-child), .barra-lista > .b-n, .semana > h2 small, .mes-grupo > span + span { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 0; }
+.semana > h2 > span:not(:first-child), .bloque > h2 > span:not(:first-child), .barra-lista > .b-n, .semana > h2 small, .mes-grupo > span + span { font-family: var(--letra); letter-spacing: 0; }
 
 .t-titulo, .r-titulo { font-size: 17px; line-height: 1.12; }
 .logo circle:first-child { fill: var(--tinta); }
@@ -1383,7 +1379,6 @@ main:not(.lista):not(.grande) .mes-grupo + .rejilla > .tarjeta:first-child { gri
 main:not(.lista):not(.grande) .mes-grupo + .rejilla > .tarjeta:first-child .portada { border-radius: 0; box-shadow: none; }
 main:not(.lista):not(.grande) .mes-grupo + .rejilla > .tarjeta:first-child .t-texto { padding: 10px 10px 10px 0; }
 main:not(.lista):not(.grande) .mes-grupo + .rejilla > .tarjeta:first-child .t-titulo { font-size: clamp(20px, 5.4vw, 26px); line-height: 1.04; -webkit-line-clamp: 3; overflow-wrap: anywhere; }
-main:not(.lista):not(.grande) .mes-grupo + .rejilla > .tarjeta:first-child .t-estilo { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; min-height: 0; }      /* el texto nunca es más alto que la portada: la descolocaba */
 
 /* «Lo mejor»: el puesto, en grande, sobre la esquina de la foto */
 main:not(.lista):not(.grande) .ranking-lista > li:first-child { grid-column: 1 / -1; }
@@ -1407,13 +1402,14 @@ main:not(.lista):not(.grande) .ranking-lista > li:not(:first-child) .r-texto { p
   background: var(--fondo-foto); color: #fff; }
 /* el fondo teñido: la misma foto en 56 px (2 KB), desenfocada y oscurecida; sin ella queda el color medio. Con brillo .36 el blanco puro queda en gris #5c5c5c: el texto blanco se lee siempre */
 .con-ambiente { position: relative; isolation: isolate; overflow: clip; }
-.con-ambiente::before { content: ""; position: absolute; inset: -40px; z-index: -1; background: var(--amb) center / cover; filter: blur(28px) saturate(1.5) brightness(.36); }
+/* se difumina una copia diez veces menor y se agranda: se ve igual, y en un móvil lento la pantalla se mueve el doble de fluida (medido con el motor del iPhone: abrir una ficha, de 962 a 480 ms) */
+.con-ambiente::before { content: ""; position: absolute; left: -12%; top: -12%; width: 12.4%; height: 12.4%; transform: scale(10); transform-origin: 0 0; will-change: transform; z-index: -1; background: var(--amb) center / cover; filter: blur(3px) saturate(1.5) brightness(.36); }
 .f-titulo, .a-nombre { font-size: clamp(32px, 9vw, 48px); line-height: 1; }
 .f-cab .chip, .artista-cab .chip { background: rgb(255 255 255 / .14); border-color: transparent; color: #fff; }
 @media (max-width: 759px) {
   .f-cab .f-portada:not(.sin) { width: 100%; margin: 0; border-radius: 0; }
   .f-cab .f-id { padding: 8px var(--gutter) 14px; }      /* guardar, sin bajar, en un Pixel de 762 px */
-  #ficha .f-cab .f-id > :is(.f-titulo, .de-artista, .f-nota-bloque, .fPrincipal, .f-acciones) { margin-top: 7px; margin-bottom: 0; }
+  #ficha .f-cab .f-id > :is(.f-titulo, .de-artista, .f-nota-bloque, #fPrincipal, .f-acciones) { margin-top: 5px; margin-bottom: 0; }
   #ficha .f-cab .f-id > .f-titulo { margin: 0 0 -4px; }
 }
 @media (max-width: 899px) {
@@ -1449,7 +1445,8 @@ main:not(.lista):not(.grande) .ranking-lista > li:not(:first-child) .r-texto { p
 
 /* formas propias de cada estilo */
 [data-estilo="revista"] .semana > h2, [data-estilo="revista"] .bloque > h2 { border-top: 3px solid var(--tinta); padding-top: 8px; }
-[data-estilo="escenario"] body { font-family: "Outfit", system-ui, sans-serif; font-size: 16px; }
+
+[data-estilo="escenario"] body { font-size: 16px; }
 [data-estilo="fanzine"] :is(.t-img .portada, .mosaico, .g-cara, .protagonista .tarjeta, .ranking-disco .portada, .btn-pill, .chip, .est) { border: 2px solid var(--tinta); }
 [data-estilo="fanzine"] :is(.t-titulo, .r-titulo, .f-titulo, .a-nombre, .semana > h2 > span:first-child, .bloque > h2 > span:first-child, .marca-enlace > span, .mes-grupo > span:first-child, .sello-ficha b, .g-nombre) { text-transform: uppercase; }
 /* fondo oscuro teñido: los avisos de color, en blanco */
@@ -1461,4 +1458,6 @@ main:not(.lista):not(.grande) .ranking-lista > li:not(:first-child) .r-texto { p
 main:not(.lista):not(.grande) .rejilla .t-meta { flex-wrap: nowrap; } main:not(.lista):not(.grande) .rejilla .t-fecha-res { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .marca, h1, h2, h3, .t-titulo, .r-titulo, .sello-ficha b, .g-nombre, .n-titulo { font-synthesis: none; }
 /* la primera sección va pegada a las pestañas de género: sin otra raya, y con sitio para su fecha debajo del título */
-#contenido > .semana:first-child > h2.barra-lista { border-top: 0; padding: 5px 0 5px; line-height: 1; }
+#contenido > :is(.semana:first-child, .previa) > h2.barra-lista { border-top: 0; padding: 5px 0 5px; line-height: 1; }
+/* el alto de una fila no depende de cuáles de sus discos estén puestos: sitio para dos líneas de título (N9.633) */
+@media (max-width: 899px) { main:not(.lista):not(.grande) .rejilla.carril .t-texto { min-height: 102px; } }

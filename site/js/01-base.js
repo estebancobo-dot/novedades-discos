@@ -431,7 +431,7 @@ function fusionar(viejo, nuevo) {
   for (const a of [...viejo.attributes]) if (!nuevo.hasAttribute(a.name) && a.name !== "data-previa") viejo.removeAttribute(a.name);
   for (const a of nuevo.attributes) if (viejo.getAttribute(a.name) !== a.value) viejo.setAttribute(a.name, a.value);
   const utiles = x => [...x.childNodes].filter(c => c.nodeType === 1 || c.textContent.trim());
-  const v = utiles(viejo), n = utiles(nuevo);
+  const v = utiles(viejo), n = utiles(nuevo), guardadas = n.at(-1)?.tagName === "TEMPLATE" ? n.pop() : null;      // N9.633: las de una fila que aún no asoman van al final, aparte
   for (const c of [...viejo.childNodes]) if (!v.includes(c)) c.remove();
   if (n.length && n.every(c => c.dataset?.id)) {
     // N9.587: las tarjetas se reconocen por su disco, no por su puesto. Un disco que sale hoy se cuela entre las que ya estaban escritas (son del día
@@ -445,8 +445,10 @@ function fusionar(viejo, nuevo) {
       if (w === sitio) sitio = sitio.nextElementSibling; else viejo.insertBefore(w, sitio);
       fusionar(w, c);
     }
+    if (guardadas) viejo.append(guardadas);
     return;
   }
+  if (guardadas) n.push(guardadas);
   n.forEach((c, i) => {
     const w = v[i];
     if (!w) viejo.appendChild(c);
