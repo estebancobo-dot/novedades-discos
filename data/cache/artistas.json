@@ -56423,6 +56423,96 @@
 "rg_total": 4,
 "wd_visto": 2
 },
+"069ea0f5-03b2-4d4d-9e3e-bc2e493e6668": {
+"discografia": [
+{
+"a": "2021",
+"rg": "f4ae79fc-1966-42b2-9663-6ea5312ee0ac",
+"t": "Witst noch dat d’r neat wie",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "9124e28d-0960-42ec-aeda-b882a3943c7d",
+"t": "Summing",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "4ad87710-6481-4ff0-9f68-143d1c61c55a",
+"t": "Moarn gean ik dea",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "47e7d077-f7f8-4405-a2c4-07a7294684ad",
+"sec": [
+"Compilation"
+],
+"t": "The 7\" Cassette",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "fb15c407-d6d4-4001-8b9d-2b33ea7fc74c",
+"t": "Songs For A Dead Pilot",
+"tipo": "EP"
+},
+{
+"a": "2014",
+"rg": "72370286-b5ea-4487-8cea-622a14a058c1",
+"t": "The Swimming City",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "2310567d-a3d3-4b79-97d1-9d517f5d2f6a",
+"t": "The Beginner",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "35211292-3842-32e9-8dbd-11fb8f4c1c6c",
+"t": "Insert Parallel Universe",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "0b4c5e3f-24ca-3c69-939f-cc1290f23f97",
+"t": "Today I Forgot to Complain",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "8be60d89-2e99-4554-ae9e-778c1ea45d6e",
+"t": "Kowtow to an Idiot",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "25996912-ce71-4175-b1da-db430bbf2a73",
+"t": "Last Laugh Is Guffaw",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Zea",
+"origen": {
+"miembros": [
+{
+"m": "e7c1b782-3130-4d5d-8fd3-69d753b78d2d",
+"n": "Arnold de Boer"
+}
+],
+"pais": "NL",
+"tipo": "Group",
+"wikidata": "Q5299604"
+},
+"rg_leidos": 15,
+"rg_total": 15,
+"wd_visto": 2
+},
 "06a84f46-bb73-428a-94cd-28b58786bfdb": {
 "discografia": [
 {
@@ -67634,28 +67724,38 @@
 {
 "a": "2025",
 "rg": "7ce0d137-47b6-42d5-9e03-481102fcd1f9",
-"t": "i want the light to swallow me whole EP",
+"t": "i want the light to swallow me whole",
 "tipo": "EP"
 },
 {
 "a": "2023",
 "rg": "b778cf78-7fdd-4d21-96b2-2ee5c1ae3271",
 "t": "shapeless",
-"tipo": "Album"
+"tipo": "EP"
 },
 {
 "a": "2022",
 "rg": "35723417-d469-4953-aca4-3c6425276603",
 "t": "Quantum Jumping",
-"tipo": "Album"
+"tipo": "EP"
 }
 ],
-"fecha_discografia": "2026-11-29",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "daine",
 "origen": {
+"genero": [
+"synth-pop"
+],
 "pais": "AU",
-"tipo": "Person"
-}
+"tipo": "Person",
+"wikidata": "Q141305430"
+},
+"rg_leidos": 32,
+"rg_total": 32,
+"wd_visto": 2
 },
 "0712f52b-6fd2-43aa-9f35-d58b72ee27fa": {
 "discografia": [
@@ -75808,6 +75908,24 @@
 },
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"0824686c-e58c-493d-8da7-16757a9392ea": {
+"fecha_ficha": "2026-12-23",
+"nombre": "Vickie Vaughn",
+"origen": {
+"miembro_de": [
+{
+"m": "735ad3b0-94b3-4356-a3ef-bbdca368885f",
+"n": "High Fidelity"
+},
+{
+"m": "a9766d0f-de92-4c57-bf3b-6d041ab2ce8c",
+"n": "Vickie Vaughn Band"
+}
+],
+"tipo": "Person"
+},
 "wd_visto": 2
 },
 "082a306d-f054-457b-8176-519b9d24588b": {
@@ -91370,6 +91488,59 @@
 "rg_total": 35,
 "wd_visto": 2
 },
+"0b44b39d-a589-4f34-99d7-a608fc717099": {
+"discografia": [
+{
+"rg": "c6a53a8c-ae51-4a3f-8d87-4e14de63bfc5",
+"t": "Sunday Will Never Be The Same Live Radio Broadcast Wfmu quotthe Todd O Phonic Todd Showquot The Speedways [04 Dec 2020]",
+"tipo": "Album"
+},
+{
+"rg": "85fb0643-3fb7-421c-9a1f-71a23d19abad",
+"t": "Speedways acoustic Demos free The Speedways [07 Jan 2019]",
+"tipo": "EP"
+},
+{
+"rg": "bd1fa9f0-6a96-458b-9fb9-b197813b26cc",
+"t": "Borrowed amp Blue The Speedways [31 May 2021]",
+"tipo": "Album"
+},
+{
+"rg": "b9b6851a-17c8-4588-994f-0eae77d3766b",
+"t": "Borrowed & Blue The Speedways [31 May 2021]",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "afb6474a-ada4-425b-af1c-9889e611cfea",
+"t": "Talk of the Town",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "4ec591e6-21bf-4840-a035-c64162830065",
+"t": "Radio Sounds",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "0b567b78-fbd6-400f-82ce-b117d69ce1df",
+"t": "Just Another Regular Summer",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "The Speedways",
+"origen": {
+"ciudad": "London",
+"inicio": "2018",
+"tipo": "Group"
+},
+"rg_leidos": 7,
+"rg_total": 7,
+"wd_visto": 2
+},
 "0b44c419-de07-480c-9399-3be9b59a34ec": {
 "discografia": [],
 "fecha_discografia": "2026-12-22",
@@ -101644,6 +101815,17 @@
 },
 "rg_leidos": 5,
 "rg_total": 5,
+"wd_visto": 2
+},
+"0d16ac9c-c8d5-4431-9f36-5569a5fec190": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "The Steppers",
+"origen": {},
+"rg_leidos": 0,
+"rg_total": 0,
 "wd_visto": 2
 },
 "0d1e5908-4032-4b18-a791-c5e65c751abd": {
@@ -133900,6 +134082,102 @@
 "rg_total": 116,
 "wd_visto": 2
 },
+"109357f0-eb37-4672-9697-dca8c83a61b5": {
+"discografia": [
+{
+"a": "2025",
+"rg": "d269d8e5-b40d-4369-8f64-c441090a06aa",
+"t": "D R E A M S I C L E",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "5cfcfe30-45ae-4cc7-afde-bb284a8617a5",
+"t": "Intermission",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "375b4952-4d06-4582-9792-800b65bba39a",
+"t": "Humble Quest: In Rare Form",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "94c9361c-4dc8-45e8-9b2c-0aa0cfd720e4",
+"t": "Humble Quest",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "4dee90e4-8432-4ed4-bd96-b9a8c0277c9e",
+"sec": [
+"Live"
+],
+"t": "Maren Morris - Live From Chicago (Amazon Original)",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "76e82f8f-da9f-44a8-a24d-da61b989e31d",
+"t": "GIRL",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "bd47e83e-fa21-446d-95fd-37ac93b5f435",
+"t": "HERO",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "becd5d43-d5e1-4710-a960-90dec77cbcbf",
+"t": "Maren Morris",
+"tipo": "EP"
+},
+{
+"a": "2011",
+"rg": "c57410ff-36c8-49b5-a865-198aba02ecd5",
+"t": "Live Wire",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "8cb25e20-b3bc-4626-80b3-16b095f165b8",
+"t": "All That It Takes",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "fea4e038-71fb-4651-8332-e0b327c3d2fd",
+"t": "Walk On",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Maren Morris",
+"origen": {
+"ciudad": "Arlington",
+"genero": [
+"country-pop",
+"folk-rock"
+],
+"inicio": "1990",
+"miembro_de": [
+{
+"m": "1660fbb6-c55e-4ad3-8342-c424162c30a6",
+"n": "The Highwomen"
+}
+],
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q21622122"
+},
+"rg_leidos": 57,
+"rg_total": 57,
+"wd_visto": 2
+},
 "1094633f-2ccf-46c3-8ead-a5f1d5daac95": {
 "discografia": [
 {
@@ -141389,6 +141667,45 @@
 },
 "rg_leidos": 6,
 "rg_total": 6,
+"wd_visto": 2
+},
+"122893b1-b7c1-44f2-a1be-47c1f3563920": {
+"discografia": [
+{
+"a": "2026",
+"rg": "80fc99d2-62f4-4653-b532-06e980db6e89",
+"t": "Terminal Crew of Dudes",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "e04659c2-6da1-47e8-ad1f-3d7106094d6e",
+"t": "The Older I Get the Funnier I Was",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "8ef2d449-0b77-4f44-887b-8fc623e076c9",
+"t": "Can't Believe You're Happy Here",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "6bb97f59-c504-47ea-98e1-0af8ea40f19a",
+"t": "Songs From the Golden One",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Whitmer Thomas",
+"origen": {
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q104918111"
+},
+"rg_leidos": 8,
+"rg_total": 8,
 "wd_visto": 2
 },
 "122d42dd-ca48-4916-87c4-8359fd31dd40": {
@@ -321860,6 +322177,25 @@
 "rg_total": 29,
 "wd_visto": 2
 },
+"23e832bf-5738-482d-99b7-2f6da42c5071": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Brad Tursi",
+"origen": {
+"miembro_de": [
+{
+"m": "a320c615-206f-452f-9a9b-13ea15f8c0eb",
+"n": "Old Dominion"
+}
+],
+"pais": "US",
+"tipo": "Person"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
 "23e8aee5-5402-40e2-ab52-e94c4bef9102": {
 "discografia": [
 {
@@ -441731,6 +442067,33 @@
 },
 "rg_leidos": 5,
 "rg_total": 5,
+"wd_visto": 2
+},
+"3700fb58-557a-495e-8d5d-916b0dfccab2": {
+"discografia": [
+{
+"a": "2018",
+"rg": "6fa155fd-c90f-4aba-adb7-cb0380b2780a",
+"t": "Dear Hard Times",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Nick Gusman",
+"origen": {
+"ciudad": "St. Louis",
+"miembro_de": [
+{
+"m": "f810067f-0030-42a5-8b3b-87ea18b52a89",
+"n": "Nick Gusman and the Coyotes"
+}
+],
+"pais": "US",
+"tipo": "Person"
+},
+"rg_leidos": 1,
+"rg_total": 1,
 "wd_visto": 2
 },
 "37065238-d31e-432b-9936-390f180d0f06": {
@@ -733775,6 +734138,50 @@
 "rg_total": 12,
 "wd_visto": 2
 },
+"61aa2a99-554c-4d98-8e38-fd797b559bc6": {
+"discografia": [
+{
+"a": "2017",
+"rg": "824ab3f7-a57d-4ce9-a706-1a32284034d8",
+"t": "Therapy",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "6fe7b411-60d8-477e-aa29-e9018d1c9038",
+"t": "Peacock Swagger",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "b78388fe-aa24-4b5f-a82d-fb836b370112",
+"t": "Pictures From the Long Ago",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Plasticsoul",
+"origen": {
+"ciudad": "Los Angeles",
+"inicio": "2003",
+"miembros": [
+{
+"m": "6d57a6ce-4a61-407a-8cea-066d68b37fc7",
+"n": "Brandon Schott"
+},
+{
+"m": "a77f6084-7870-4536-9e07-7fde0698c6be",
+"n": "Steven Eric Wilson"
+}
+],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "61ae4e5b-56e2-4a38-8e03-54f9e19c7059": {
 "discografia": [
 {
@@ -799178,6 +799585,29 @@
 "rg_total": 1,
 "wd_visto": 2
 },
+"68ca9374-2a85-4a7a-9afe-ae250c8287f0": {
+"discografia": [
+{
+"a": "2024",
+"rg": "70d8bce7-1e17-4f83-a5d6-59d8c91495e0",
+"t": "Black And Bleu",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "edc87319-da20-466b-b34f-e061b70fdb9d",
+"t": "Venus Chariot",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Rohn Lederman",
+"origen": {},
+"rg_leidos": 2,
+"rg_total": 2,
+"wd_visto": 2
+},
 "68d311c0-525f-4f72-a044-84e54565d02d": {
 "discografia": [
 {
@@ -858649,6 +859079,30 @@
 },
 "rg_leidos": 183,
 "rg_total": 183,
+"wd_visto": 2
+},
+"6fe1f2c3-2a9d-4c2c-a642-2abfb952d5a9": {
+"discografia": [
+{
+"a": "2023",
+"rg": "4f7c19c7-2dc0-4104-a40e-d23c98a8725c",
+"t": "Miss Me Yet?",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Jastin Martin",
+"origen": {
+"genero": [
+"soul-blues"
+],
+"inicio": "2001",
+"pais": "US",
+"tipo": "Person"
+},
+"rg_leidos": 6,
+"rg_total": 6,
 "wd_visto": 2
 },
 "6fe25812-9155-43a1-b5af-8371f90a4f59": {
@@ -988904,6 +989358,26 @@
 "rg_total": 12,
 "wd_visto": 2
 },
+"808a76bd-068c-4c92-871a-4436f7bec2b9": {
+"discografia": [
+{
+"a": "2022",
+"rg": "a7582d99-e129-4d59-ba51-2d885b99639e",
+"t": "Everyday Heroes",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Love in Chains",
+"origen": {
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 1,
+"rg_total": 1,
+"wd_visto": 2
+},
 "808f410e-2e69-4f4b-83e3-b039086bacbe": {
 "discografia": [
 {
@@ -999649,6 +1000123,45 @@
 },
 "rg_leidos": 5,
 "rg_total": 5,
+"wd_visto": 2
+},
+"824bc9e3-8cc4-4683-89b1-c65ce6a574d5": {
+"discografia": [
+{
+"a": "2016",
+"rg": "11647567-cf17-4525-b593-40d162391c9c",
+"t": "Songs Our Dads Wrote",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "a6b36846-8e00-482c-985d-f099e0645e78",
+"t": "Country On",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Wilson Fairchild",
+"origen": {
+"genero": [
+"traditional-country"
+],
+"miembros": [
+{
+"m": "6df50e95-8b2a-45b5-849a-5b67d732838c",
+"n": "Langdon Reid"
+},
+{
+"m": "b9f44699-2c81-43c1-a8c0-e14ec6e05b91",
+"n": "Wil Reid"
+}
+],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "824f4d08-10eb-4550-942d-4560243fdbc0": {
@@ -1039228,6 +1039741,32 @@
 "rg_total": 1,
 "wd_visto": 2
 },
+"861c2f0c-c172-40d5-bcef-f2301c19dcf4": {
+"discografia": [
+{
+"a": "2006",
+"rg": "3c19c091-6812-46f4-8810-0a405e2f7399",
+"t": "Wishing Well Eyes",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "bd41686c-921a-3c9b-9355-b86502f1aac4",
+"t": "Beauty Tips",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "The Silent Boys",
+"origen": {
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
+"wd_visto": 2
+},
 "861db535-dd6a-4edc-9774-eff248f7a4af": {
 "discografia": [
 {
@@ -1047686,6 +1048225,15 @@
 "wd_visto": 2
 },
 "87b0f8e2-daa8-45c6-8d4b-192b86c476e4": {
+"discografia": [
+{
+"a": "2024",
+"rg": "9f7500c0-d32c-4253-a443-74a18d62b6ff",
+"t": "At Dawn",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-23",
 "fecha_ficha": "2026-12-23",
 "nombre": "Silveroller",
 "origen": {
@@ -1047697,6 +1048245,8 @@
 "pais": "GB",
 "tipo": "Group"
 },
+"rg_leidos": 1,
+"rg_total": 1,
 "wd_visto": 2
 },
 "87b12e99-75f4-4b53-8858-cab215f3ea4f": {
@@ -1052718,6 +1053268,482 @@
 },
 "rg_leidos": 6,
 "rg_total": 6,
+"wd_visto": 2
+},
+"88543892-2eef-4a6a-a84c-5b8502b80421": {
+"discografia": [
+{
+"rg": "886dc7a6-460e-39fe-8901-a2a55ae7176f",
+"sec": [
+"Compilation",
+"Interview",
+"Live",
+"DJ-mix",
+"Demo"
+],
+"t": "The Best of Rick Springfield",
+"tipo": "Album"
+},
+{
+"rg": "2dee2943-a95b-42af-8bdd-c9eef3ebbe26",
+"sec": [
+"Compilation"
+],
+"t": "Rock Songs",
+"tipo": "Album"
+},
+{
+"rg": "d7f912b1-fc24-43a3-9059-61aff6d055f7",
+"t": "Missing Shots [Unreleased]",
+"tipo": "Album"
+},
+{
+"rg": "feda0b46-bd7a-346f-b67e-cd613d1c3d3f",
+"sec": [
+"Compilation"
+],
+"t": "12 Inch Collection",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "96de2b5e-44b3-4985-9bbd-180c61e915b7",
+"sec": [
+"Compilation"
+],
+"t": "Big Hits: Rick Springfield's Greatest Hits, Vol. 2",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "1069da31-9e7e-4af6-9a12-f709b95dfe87",
+"t": "Springfield - The Lost Album",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "f2d7f187-d740-4cc8-a1c0-7df3d14ccdb1",
+"t": "Automatic",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "fb53641b-eaa0-4078-b73d-10b39c861a10",
+"sec": [
+"Live"
+],
+"t": "Working Class Dog: 40th Anniversary Special Live Edition",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "77f40a26-3141-485f-844e-4abe4eb1e8e3",
+"sec": [
+"Live"
+],
+"t": "Orchestrating My Life (Live)",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "8a84f85d-286a-42f3-bece-eb653c056015",
+"sec": [
+"Live"
+],
+"t": "The Song",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "c09420c3-f532-47b5-8eed-8a927c575212",
+"t": "Orchestrating My Life",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "d871323a-74c9-423b-bb45-62503c8e5cca",
+"t": "The Snake King",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "429bf366-0a3d-4959-8e86-ff48268df1a7",
+"sec": [
+"Compilation"
+],
+"t": "Jessie's Girl",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "f81685ff-64bb-4c48-961d-60389ba4e7ad",
+"t": "Rocket Science",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "86c3f471-79da-4904-ad67-da3db949cac4",
+"sec": [
+"Live"
+],
+"t": "Live and Kickin’",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "15fafe83-f3fd-4577-9dd6-42bf8db4dd12",
+"sec": [
+"Live"
+],
+"t": "Stripped Down",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "8e7a7efa-c137-4a4f-8b12-51ae83b631a4",
+"sec": [
+"Compilation"
+],
+"t": "Original Album Classics",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "647caad7-da0f-4314-8093-13d7a86dfa69",
+"sec": [
+"Compilation"
+],
+"t": "The 80s",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "e37e1ff4-cf14-465a-a3fa-f8ea3c065df3",
+"t": "Songs for the End of the World",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "079e81bc-6e21-4984-a815-8e785f0df391",
+"sec": [
+"Compilation"
+],
+"t": "Catch Me If You Can",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "c1459ba1-d7ed-4107-a57e-689cfac70300",
+"sec": [
+"Compilation"
+],
+"t": "From the Vault",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "cf4b4b42-ded0-4de4-bf02-4bdd4be0a36e",
+"t": "My Precious Little One",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "99a5b1af-2bd9-3e48-9803-edca5806077c",
+"t": "Venus in Overdrive",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "722bc86b-5d2d-4e0c-8664-458ab610610c",
+"sec": [
+"Compilation"
+],
+"t": "The Early Sound City Sessions",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "cd55e1a3-03af-3947-ba78-4f8b099e9be1",
+"t": "Christmas With You",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "df1b8084-6df3-32fd-af88-cfe23f49d4c5",
+"sec": [
+"Compilation"
+],
+"t": "We Are the 80's",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "3dd6684b-9422-303a-98a9-0f0e5e07aa78",
+"sec": [
+"Compilation"
+],
+"t": "Written in Rock: Anthology",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "adacde8e-2dce-3c71-9007-f62def01bc68",
+"t": "The Day After Yesterday",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "b4231a23-272c-3b8b-8c2b-33dc5c03dcaf",
+"t": "Shock/Denial/Anger/Acceptance",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "3a907b61-dd35-4a71-883a-171f0cc76942",
+"sec": [
+"Compilation"
+],
+"t": "The Best of Rick Springfield",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "2936ca1e-6d2c-3cd7-9b76-aabb75fbbabc",
+"sec": [
+"Compilation"
+],
+"t": "Rick Springfield: Platinum & Gold Collection",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "b08e10e3-927d-3dcc-a094-395cd3de56f8",
+"sec": [
+"Compilation"
+],
+"t": "Legendary Rick Springfield",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "412f6e07-f952-4e53-8e20-3ede359335fe",
+"sec": [
+"Compilation"
+],
+"t": "Calling All Girls - The Romantic Rick Springfield",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "de0a8d52-5bac-3f12-891e-327b863a7233",
+"sec": [
+"Compilation"
+],
+"t": "VH-1 Behind The Music: The Rick Springfield Collection",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "f008187f-6b5f-3c90-8918-b229cc9a356b",
+"sec": [
+"Live"
+],
+"t": "The Greatest Hits… Alive",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "e66aeb04-c090-3788-837d-440a3a6ea470",
+"sec": [
+"Compilation"
+],
+"t": "The Best of Rick Springfield",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "8ce6d239-35bf-435b-b902-7787f9035a12",
+"t": "Backtracks",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "2f91e2cc-befd-489d-8bd6-e4c216b0b300",
+"sec": [
+"Compilation"
+],
+"t": "Anthology",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "9d0f2c42-e88c-3da7-9b86-fab62b144cc2",
+"t": "Karma",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "19324e4f-4ed3-4bb3-9c19-0bb3d27e7b10",
+"sec": [
+"Compilation"
+],
+"t": "The Encore Collection",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "4b8991c3-6f30-39ff-9597-6941765fe98f",
+"sec": [
+"Compilation"
+],
+"t": "The Encore Collection",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "aac9fc9a-4e87-3661-a1fa-9c682a048c41",
+"sec": [
+"Compilation"
+],
+"t": "Best Of",
+"tipo": "Album"
+},
+{
+"a": "1989",
+"rg": "be843953-07ca-4552-8ff7-986feb31a011",
+"sec": [
+"Compilation"
+],
+"t": "Speak to the Sky",
+"tipo": "Album"
+},
+{
+"a": "1989",
+"rg": "d9dd5f8c-cb09-3b81-b9b1-5a5bd1c5b90d",
+"sec": [
+"Compilation"
+],
+"t": "Rick Springfield’s Greatest Hits",
+"tipo": "Album"
+},
+{
+"a": "1988",
+"rg": "c047fd23-7259-3e55-a563-89f1d195c4d2",
+"t": "Rock of Life",
+"tipo": "Album"
+},
+{
+"a": "1985",
+"rg": "1a18354f-ff79-3595-bb12-14a43f93f9e0",
+"t": "Tao",
+"tipo": "Album"
+},
+{
+"a": "1984",
+"rg": "0e5bc7dc-7b0d-3bb4-a928-b9c9706b6208",
+"sec": [
+"Soundtrack"
+],
+"t": "Hard to Hold",
+"tipo": "Album"
+},
+{
+"a": "1984",
+"rg": "5277bd2d-f94e-4d8a-88ab-4bf1620fe99a",
+"t": "Beautiful Feelings",
+"tipo": "Album"
+},
+{
+"a": "1983",
+"rg": "8ec9aef2-96b4-3bff-9575-0aba7ac7f560",
+"t": "Living in Oz",
+"tipo": "Album"
+},
+{
+"a": "1982",
+"rg": "cbea490b-62a1-3056-8995-0b59b6aec04b",
+"t": "Success Hasn't Spoiled Me Yet",
+"tipo": "Album"
+},
+{
+"a": "1980",
+"rg": "02f7b110-7d2f-316d-ad50-5bf72f07cada",
+"t": "Working Class Dog",
+"tipo": "Album"
+},
+{
+"a": "1976",
+"rg": "b1a91774-d2bc-4085-878c-bda65be4bcf7",
+"t": "Wait for Night",
+"tipo": "Album"
+},
+{
+"a": "1975",
+"rg": "b08bccc4-1899-47b7-90d4-b50e0ae0e2a5",
+"sec": [
+"Compilation"
+],
+"t": "The Best Of Rick Springfield",
+"tipo": "Album"
+},
+{
+"a": "1974",
+"rg": "06ad5edd-cf5f-4c39-9ca4-3be71418b947",
+"t": "Mission Magic",
+"tipo": "Album"
+},
+{
+"a": "1974",
+"rg": "f235f8a7-cde2-4bcd-84f5-9edbeaf172a6",
+"t": "Comic Book Heroes",
+"tipo": "Album"
+},
+{
+"a": "1972",
+"rg": "220e7017-a1a1-32e8-af57-8b5d75ab99d3",
+"t": "Beginnings",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Rick Springfield",
+"origen": {
+"ciudad": "South Wentworthville",
+"genero": [
+"pop-rock",
+"aor",
+"classic-hard-rock"
+],
+"inicio": "1949",
+"miembro_de": [
+{
+"m": "2635384c-d177-4886-9bc5-45f0deafeb07",
+"n": "Sahara Snow"
+},
+{
+"m": "b9a9487b-abf6-4a95-a8fd-238cc093e99b",
+"n": "Sound City Players"
+},
+{
+"m": "b564accc-7322-40de-b696-cf29b3b85e0f",
+"n": "The Morris Springfield Project"
+},
+{
+"m": "7b350b29-aa74-49fd-9330-bd960c001f4a",
+"n": "The Red Locusts"
+},
+{
+"m": "989f241a-ca3e-4fed-8d89-6af47a386e75",
+"n": "Zoot"
+}
+],
+"pais": "AU",
+"tipo": "Person",
+"wikidata": "Q707446"
+},
+"rg_leidos": 75,
+"rg_total": 75,
 "wd_visto": 2
 },
 "88565ca6-ba92-4c71-898e-ef8ed80266d9": {
@@ -1085914,6 +1086940,25 @@
 "rg_total": 8,
 "wd_visto": 2
 },
+"8df7642c-a4e6-4b53-bb59-75c9451d3309": {
+"discografia": [
+{
+"a": "2025",
+"rg": "95889c1b-a46e-4cba-9ca8-c2625cf0d511",
+"t": "Yell In The Shoats",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "The Wild Shoats",
+"origen": {
+"tipo": "Group"
+},
+"rg_leidos": 1,
+"rg_total": 1,
+"wd_visto": 2
+},
 "8df98314-5ff6-493b-951f-136b813ed12d": {
 "discografia": [
 {
@@ -1097157,9 +1098202,22 @@
 "8fda4769-dbeb-4f28-a4d2-c2e7b27a17c3": {
 "discografia": [],
 "fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
 "fuente_discografia": "volcado",
+"nombre": "Seth James",
+"origen": {
+"miembro_de": [
+{
+"m": "d86ff959-588c-4836-8795-18ce2c3e006e",
+"n": "The Departed"
+}
+],
+"pais": "US",
+"tipo": "Person"
+},
 "rg_leidos": 0,
-"rg_total": 0
+"rg_total": 0,
+"wd_visto": 2
 },
 "8fdad2c8-8b06-4fff-812b-cb66ab597921": {
 "discografia": [
@@ -1140084,14 +1141142,21 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-11-29",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Kat Edmonson",
 "origen": {
 "ciudad": "Houston",
 "inicio": "1983",
 "pais": "US",
-"tipo": "Person"
-}
+"tipo": "Person",
+"wikidata": "Q6374954"
+},
+"rg_leidos": 12,
+"rg_total": 12,
+"wd_visto": 2
 },
 "98c09f94-10b5-426c-b27a-44345bb54528": {
 "discografia": [
@@ -1343199,6 +1344264,38 @@
 "rg_total": 11,
 "wd_visto": 2
 },
+"b4fe8614-72dd-4555-86e7-8294ebeffab6": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Reckoners",
+"origen": {
+"genero": [
+"garage-rock"
+],
+"inicio": "2019",
+"miembros": [
+{
+"m": "b21afaa1-2050-457f-98c4-0206fa23f2c6",
+"n": "Johnny Trama"
+},
+{
+"m": "f21168ba-f5ec-40c3-bb33-c968cffcdf12",
+"n": "Tim Gearan"
+},
+{
+"m": "691e6788-7e77-4bda-9ba7-4103cc5502f9",
+"n": "Tom Arey"
+}
+],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
 "b501c516-2026-4683-b2a0-4d0f8b534bde": {
 "discografia": [],
 "fecha_discografia": "2026-12-23",
@@ -1461524,6 +1462621,28 @@
 "rg_total": 4,
 "wd_visto": 2
 },
+"bcc17168-f8d2-4354-8a65-0d41991a1f3f": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Wrath",
+"origen": {
+"ciudad": "Chicago",
+"genero": [
+"progressive-metal",
+"heavy-metal",
+"thrash"
+],
+"inicio": "1982",
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q2594410"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
 "bcc61546-99ae-4f56-8733-6e0d64aa3ab0": {
 "discografia": [
 {
@@ -1533173,6 +1534292,54 @@
 "origen": {
 "pais": "US",
 "tipo": "Person"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
+"c6267c55-abc6-47f7-a433-ac5dd049f2d6": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Warfare",
+"origen": {
+"fin": "1993",
+"inicio": "1982",
+"miembros": [
+{
+"d": "1986",
+"m": "36c7b735-6db9-4491-aa7c-e2829fb6139e",
+"n": "Zlaughter"
+},
+{
+"d": "1990",
+"m": "2310fc26-02b6-4e67-b17d-16c04f96927e",
+"n": "Jeffrey Dunn"
+},
+{
+"d": "1990",
+"m": "74a585d0-10df-4f96-9989-6e34e1ae7886",
+"n": "Lazer"
+},
+{
+"m": "714c6dab-57f3-4e02-a68b-7a854b3a102d",
+"n": "Paul Evo"
+},
+{
+"h": "1985",
+"m": "916acab2-5494-4971-b5fb-8f28811d29e4",
+"n": "Falken"
+},
+{
+"h": "1990",
+"m": "34165f2e-3fa9-4a80-b066-1f69193dbf23",
+"n": "Gunner"
+}
+],
+"pais": "GB",
+"tipo": "Group",
+"wikidata": "Q2549254"
 },
 "rg_leidos": 0,
 "rg_total": 0,
@@ -1814662,6 +1815829,66 @@
 },
 "rg_leidos": 5,
 "rg_total": 5,
+"wd_visto": 2
+},
+"f49cea96-c237-4c0d-8332-98859274cc52": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Zeke",
+"origen": {
+"ciudad": "Seattle",
+"genero": [
+"hardcore",
+"punk",
+"heavy-metal"
+],
+"inicio": "1993",
+"miembros": [
+{
+"m": "3fd7dab4-d5d9-495a-8031-74d6ae0dec64",
+"n": "Abe Zanuel Riggs III"
+},
+{
+"m": "66a54cb3-0a5e-4ec9-96dd-9870fd2fd81b",
+"n": "Blind Marky Felchtone"
+},
+{
+"m": "0e67df3d-9334-483e-9370-bbfd2caf8dc7",
+"n": "Chris Johnsen"
+},
+{
+"m": "b3276380-f7df-4d42-80bc-52145871bf82",
+"n": "Donald Hales"
+},
+{
+"m": "0352a634-742e-4aff-836b-13f37e66ee96",
+"n": "Jason Freeman"
+},
+{
+"m": "eeb9570d-7c47-47dd-96a6-6f5de5e6a0c9",
+"n": "Jeff Hiatt"
+},
+{
+"m": "ef8e9af0-db3a-40eb-841f-fef5ef5b4ee1",
+"n": "Jeff Matz"
+},
+{
+"m": "63585f5c-ab5c-42ff-9e21-fc2781143d81",
+"n": "Kurt Kilfelt"
+},
+{
+"m": "536d8241-96c9-44b0-ae76-ae79a2c7ba20",
+"n": "Mark Pierce"
+}
+],
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q187219"
+},
+"rg_leidos": 0,
+"rg_total": 0,
 "wd_visto": 2
 },
 "f4a31f0a-51dd-4fa7-986d-3095c40c5ed9": {
