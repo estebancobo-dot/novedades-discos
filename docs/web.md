@@ -31,21 +31,25 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 - También se publican `d/<id>.html` y `a/<clave>.html` (para compartir y buscadores), `sitemap.xml`, RSS y calendarios `.ics`.
 
 ### Pantallas
-- **Cabecera**: marca, buscador, Filtros, pestañas de familia (la última, Géneros), chips de fechas (Recientes = 5 meses, semana, 30 días, año, todo) y ★ Destacados. En móvil son dos filas (N9.597): buscador, que queda pegado y se esconde al bajar, y géneros con las fechas en un desplegable; la vista es un solo botón en la fila del título. No añadir filas: el primer disco empieza antes del 23 % (`listados.spec.cjs`). ★ Destacados, en Filtros.
-  Cuatro destinos: Novedades, Lo mejor, Próximos, Mi música. Barra inferior por debajo de 760 px; dentro de la cabecera desde 900.
+- Cada pantalla sirve a un caso de uso de `data/modelo.yaml` (tabla en `docs/requisitos.md`). Si no ayuda a ninguno, no se añade.
+- **Cabecera** (N9.613), en móvil una fila: nombre, lupa y Filtros. En un artista, un género, un sello o una búsqueda: «←», dónde estás, lupa y Filtros (`paginaActual()`); lo que dice el título no se repite como chip.
+  El campo de buscar se abre con la lupa y ocupa la fila. Debajo, como mucho, las familias; los filtros puestos salen como chips que se quitan. No añadir filas: el primer disco empieza antes del 23 % (`listados.spec.cjs`).
+  En el ordenador caben además el buscador y las fechas rápidas. Sin pasos detrás, «←» sube: de un género a Géneros, de un sello a Sellos.
+  Cinco destinos: Novedades, Lo mejor, Explorar (géneros y sellos), Próximos, Mi música. Barra inferior por debajo de 760 px; dentro de la cabecera desde ahí.
+- **«Atrás»** (N9.616): Filtros, la leyenda y una foto ampliada son un paso (`abrirCapa`/`dejarCapa`) y atrás los cierra; elegir un filtro u orden es otro (`pasoFiltro`). La flecha de la web y la del móvil hacen lo mismo.
 - **Novedades**, en este orden: tus artistas, esta semana, mejores notas del mes, imprescindibles, poco conocidos con buena nota, a seguir, destacados, próximos, semanas anteriores.
   Con filtros: por meses, o por días si el tramo es de 31 días o menos, en tandas de 30. Tres vistas: rejilla, lista y tabla (100 filas por tanda; en móvil, fila de dos líneas).
 - **Lo mejor**: año (100), mes (50) y semana (20), un disco por artista. Nota = (nota × n + 7 × 2) / (n + 2), para que una sola reseña no gane. La semana y el mes abren en el último periodo con reseñas.
   Debajo, las listas de cada medio y «tal día como hoy».
 - **Próximos**: calendario o los 30 más esperados. **Géneros**: lista con recuentos; abrir uno enseña todas las fechas sin bajar los años enteros.
 - **Mi música**: primero lo guardado (para escuchar, favoritos, escuchados) y detrás los artistas seguidos y sus otros discos; copia en fichero y pegar una lista de artistas.
-- **Ficha** (ventana `<dialog>`): portada ampliable, datos etiqueta → valor, nota con palabra, Escuchar y Comprar, guardar, críticas (6 visibles, con filtro si hay 3 notas), canciones con la más
+- **Ficha** (ventana `<dialog>`): un botón principal, «Escuchar en…» (tu servicio o el primero que tenga el disco; si ninguno, la búsqueda, con una lupa); portada ampliable, datos etiqueta → valor, nota con palabra, Escuchar y Comprar, guardar, críticas (6 visibles, con filtro si hay 3 notas), canciones con la más
   escuchada, más del artista, parecidos con su motivo, compartir, calendario y avisar de un error (abre un aviso en GitHub).
 - **Artista**: foto o monograma, origen, años, miembros, biografía de Wikipedia, discografía con nota y orden, próximos, parecidos y «buscar en otras webs». En móvil, los discos van antes que la biografía. Mismo esquema que la ficha del disco (N9.598): barra «←
   nombre», foto, nombre, botones y accesos directos (`ponerSaltos`); en el móvil el buscador se abre con la lupa. La gráfica por años y los enlaces, detrás de los discos: el primero empieza antes del 82 % de la pantalla (antes, al 107 %).
 - **Géneros y Sellos**: dos índices con un botón para cada uno (`?generos=1`, `?generos=sellos`). Los sellos salen de `data/nombres.json`; las formas de escribir el mismo se juntan al preparar la web con `data/sellos.yaml` (N9.490).
 - **Buscador** (N9.491): hasta 8 sugerencias en grupos (artistas, discos, canciones, sellos), lo más conocido primero; tolera erratas y busca en todos los años. Al tocarlo pide `data/nombres.json` (175 KB comprimido); `data/titulos.json` (157 KB) solo si nada casa. Lista fija de búsquedas: `tests/e2e/busquedas.json` (X312). Un sello se abre con su trozo de `data/buscar/`. Las canciones están en `data/canciones/<clave>.json`, las 400 más oídas por clave (N9.563); no toleran erratas.
-- **Filtros**: orden, vista, fechas, nota, con reseñas, de mis artistas, sello, país, medio, subgéneros, suscribirse, idioma. Los activos salen como chips que se quitan. Todo va en la dirección.
+- **Filtros** (N9.614): siete líneas plegadas (ordenar, género, fechas, nota y reseñas, sello, país, reseñado por), cada una con lo elegido al lado y una abierta cada vez; abajo, fijos, «Borrar todo» y «Ver N discos». Todo va en la dirección. Idioma, tema y suscribirse están en **Ajustes**, al final de Mi música; la vista, solo en la barra del listado.
 
 ### Cómo se cargan las portadas
 1. `portadaHTML` (01-base.js:267) pone la dirección y los tamaños: copia de Cover Art Archive 400/800, copia de revistas 200/600, Deezer 250/350/500 en WebP. Solo 4 servidores permitidos (`imagen_hosts` en
@@ -348,7 +352,7 @@ El índice de artistas (`site/data/artistas/indice.json`) lo genera la propia we
 
 | Fichero | Quién lo lanza | ¿Frena la publicación? |
 |---|---|---|
-| web.mjs (trozos A, B, C) | `pruebas.yml:111` en cada subida con código; `semanal.yml:246` entero tras una carga completa; `scripts/subir.sh:14` | Sí: si falla, Pruebas sale en rojo y `publicar-rama.yml` no arranca |
+| web.mjs (trozos A, B, C) | `pruebas.yml:111` en cada subida con código; `semanal.yml:246` entero tras una carga completa | Sí: si falla, Pruebas sale en rojo y `publicar-rama.yml` no arranca |
 | fluidez.cjs + fluidez_imagenes.cjs | `pruebas.yml:121`, 3 veces. Con el motor del iPhone (WebKit) en `:132`, solo informa | Sí con Chromium; no con WebKit (`continue-on-error`) |
 | vitales.cjs | `pruebas.yml:124` | Sí |
 | web_paralelo.sh | `publicar-rama.yml:95`, solo si no puede reutilizar lo de Pruebas | No por sí solo: `|| echo` y decide `validar --puerta` |
@@ -397,7 +401,7 @@ Cada uno tiene su prueba en `tests/e2e/pantallas/recorridos.spec.cjs` (2 idiomas
 | Camino | Toques | Qué se encontró y se corrigió |
 |---|---:|---|
 | Buscar un disco y abrirlo | 2 | Nada |
-| Filtrar por género y nota, abrir un disco y volver | 4 | Nada: vuelve a los mismos filtros y al mismo sitio |
+| Filtrar por género y nota, abrir un disco y volver | 5 | Nada: vuelve a los mismos filtros y al mismo sitio |
 | Guardar un disco y verlo en Mi música; quitarlo | 4 | Nada |
 | Seguir a un artista desde un disco y verlo en Mi música | 4 | Nada |
 | Disco → artista → otro disco → volver | 3 | «Atrás» desde el artista se saltaba el disco y la lista quedaba 50 píxeles o más fuera de su sitio: ahora vuelve paso a paso |
@@ -407,7 +411,7 @@ Cada uno tiene su prueba en `tests/e2e/pantallas/recorridos.spec.cjs` (2 idiomas
 
 En iPhone toda la web se podía arrastrar unos 25 píxeles hacia un lado (el desplegable invisible de «cambiar vista» sobresalía): corregido, y desde el 23-dic
 las pantallas y los caminos se prueban también con su motor en cada subida. Idioma y tema estaban al final de una
-hoja de Filtros de casi ocho pantallas: la cabecera de la hoja lleva un acceso directo. Un disco que aún no ha salido ya no ofrece «Escuchado» ni «Ver la nota en».
+hoja de Filtros de casi ocho pantallas: ahora están en Mi música. Un disco que aún no ha salido ya no ofrece «Escuchado» ni «Ver la nota en».
 
 ### Lo que ninguna prueba mira todavía
 

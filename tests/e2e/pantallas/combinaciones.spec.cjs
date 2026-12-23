@@ -1,6 +1,6 @@
 // Combinaciones de filtros al azar: lo que dice la web tiene que ser lo que sale de contar en los datos por separado (mensaje 497).
 // Cada fallo enseña su dirección, así que se puede repetir. SEMILLA=n cambia las combinaciones. Solo con la web hecha en local: la publicada no lleva discos.json.
-const { test, expect, preparar } = require('./web.cjs');
+const { test, expect, preparar, abreFiltros } = require('./web.cjs');
 const POR_TANDA = 15, TANDAS = 4, SEMILLA = +process.env.SEMILLA || 1;
 const azar = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 
@@ -25,6 +25,7 @@ const cumple = (d, f, medios) => (!f.familia || d.familias.includes(f.familia)) 
 
 for (let tanda = 0; tanda < TANDAS; tanda++) test(`combinaciones de filtros al azar, tanda ${tanda + 1}`, async ({ page, request }) => {
   const resp = await request.get('data/discos.json'); test.skip(!resp.ok(), 'la web publicada no lleva discos.json');
+  test.setTimeout(150_000);      // el motor del iPhone tarda más en cada paso
   const { discos, medios } = await resp.json(), r = azar(SEMILLA * 1000 + tanda + 1); let vacias = 0;
   await preparar(page);
   for (let i = 0; i < POR_TANDA; i++) {
@@ -32,7 +33,7 @@ for (let tanda = 0; tanda < TANDAS; tanda++) test(`combinaciones de filtros al a
     // una de cada tres se abre de cero; las otras, sin recargar (como al ir atrás y adelante), con lo que la web ya tenía cargado
     if (i % 3 === 0) await page.goto(url); else await page.evaluate(u => { history.pushState(null, '', u); dispatchEvent(new PopStateEvent('popstate')); }, url);
     await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS);
-    await page.locator('#abrirFiltros').click();
+    await abreFiltros(page);
     await expect.soft(page.locator('#aplicar'), url).toHaveText(new RegExp(`(^|\\D)${String(hay).replace(/\B(?=(\d{3})+$)/g, '[.,]?')}(\\D|$)`), { timeout: 8000 });
     await page.keyboard.press('Escape');
     if (hay) {

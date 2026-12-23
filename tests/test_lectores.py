@@ -114,10 +114,11 @@ def test_texto_paginado_para_si_la_pagina_se_repite(nav_falso, hoy):
            "urls": ["https://x.example/p1"], "fecha_es": "lanzamiento",
            "paginacion": {"plantilla": "https://x.example/p{n}", "desde": 2, "hasta": 50},
            "texto": {"marcas": {"em": "«»"}},
-           "patrones": [r"^{{ART}}\\s+–\\s+«(?P<titulo>[^»]+)»"]}
-    nav = nav_falso({"https://x.example/p1": PAGINA, "https://x.example/p2": PAGINA, "https://x.example/p3": PAGINA})
+           "patrones": [r"^{{ART}}\s+–\s+«(?P<titulo>[^»]+)»"]}
+    p1 = PAGINA.replace("Pieces", "Otro disco")
+    nav = nav_falso({"https://x.example/p1": p1, **{f"https://x.example/p{n}": PAGINA for n in range(2, 51)}})
     res = leer_fuente(nav, cfg, hoy)
-    assert res.paginas <= 3
+    assert {i.titulo for i in res.items} >= {"Pieces", "Otro disco"} and res.paginas == 3
 
 
 # ---------------------------------------------------------------------------------------- wp_rest (F1-10 / F2-03)
@@ -402,3 +403,47 @@ def test_un_calendario_que_pierde_renglones_avisa():
     cfg = {"patrones": [r"^(?P<artista>[^–«\n]+?) – «(?P<titulo>[^»]+)»$"]}
     p, n = renglones_perdidos("A – «Uno»\nB - «Dos»\nC | «Tres»\nTexto con «algo» suelto\n↑ Nota - «Revista»\n", cfg)
     assert p == ["B - «Dos»", "C | «Tres»"] and n == 3
+
+
+# ---- una fuente que sale vacía dice por qué (HTTP, bytes, entradas, entradas sin patrón)
+class _RespVacia:
+    def __init__(self, estado, texto):
+        self.estado, self.texto = estado, texto
+
+
+class _NavVacio:
+    def __init__(self, r): self.r = r
+    def get(self, url, **kw): return self.r
+
+
+RSS_SIN_PATRON = "<rss><channel><item><title>Noticia sin patrón</title><link>http://x/1</link><pubDate>Mon, 07 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>"
+
+
+def test_detalle_de_fuente_vacia():
+    cfg = {"id": "t", "lector": "rss", "urls": ["http://x/feed"], "patrones": [r"^(?P<artista>[^–]+) – (?P<titulo>.+)$"]}
+    res = lectores.leer_rss(_NavVacio(_RespVacia(200, RSS_SIN_PATRON)), cfg, dt.date(2026, 12, 8))
+    assert not res.items and "HTTP 200" in res.detalle and "1 entradas" in res.detalle and "1 sin patrón" in res.detalle
+
+
+def test_detalle_con_http_no_200():
+    cfg = {"id": "t", "lector": "rss", "urls": ["http://x/feed"], "patrones": [r"^(?P<artista>[^–]+) – (?P<titulo>.+)$"]}
+    res = lectores.leer_rss(_NavVacio(_RespVacia(403, "")), cfg, dt.date(2026, 12, 8))
+    assert "HTTP 403" in res.detalle
+
+
+def test_categorias_requeridas_filtra_las_secciones():
+    rss = ("<rss><channel>"
+           "<item><title>Keo Reimagine Alt Rock</title><link>http://x/1</link><category>Music Reviews</category><pubDate>Mon, 07 Dec 2026 10:00:00 GMT</pubDate></item>"
+           "<item><title>Dune Part Three</title><link>http://x/2</link><category>Film Review</category><pubDate>Mon, 07 Dec 2026 10:00:00 GMT</pubDate></item>"
+           "</channel></rss>")
+    cfg = {"id": "t", "lector": "rss", "urls": ["http://x/feed"], "patrones": [r"^(?P<mencion>.+)$"],
+           "categorias_requeridas": ["music reviews"]}
+    res = lectores.leer_rss(_NavVacio(_RespVacia(200, rss)), cfg, dt.date(2026, 12, 8))
+    assert [i.mencion for i in res.items] == ["Keo Reimagine Alt Rock"]
+
+
+def test_toda_fuente_wp_rest_lleva_direccion_de_la_api_y_tope_de_paginas():
+    from scraper.config import cargar_yaml
+    fs = [f for f in cargar_yaml("data/fuentes.yaml")["fuentes"] if f.get("lector") == "wp_rest"]
+    malas = [f["id"] for f in fs if "/wp-json/wp/v2/" not in f["urls"][0] or "paginacion" in f or not 1 <= f["wp_rest"].get("per_page", 100) <= 100 or not f["wp_rest"].get("max_paginas")]
+    assert len(fs) >= 9 and not malas, malas

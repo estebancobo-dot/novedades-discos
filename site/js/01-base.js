@@ -108,7 +108,7 @@ function irArtista(nombre) {
 // ------------------------------------------------------------ W9: secciones y páginas (docs/web.md)
 // Novedades · Lo mejor · Próximos · Mi música, en una barra siempre a la vista (X1); cada cambio de sección o de
 // página deja un paso en el historial, para que «Atrás» vuelva a donde se estaba (X6).
-const seccionActual = () => estado.milista ? "mia" : estado.orden === "mejor" ? "mejor" : estado.orden === "calendario" ? "proximos" : "novedades";
+const seccionActual = () => estado.generos ? "explorar" : estado.milista ? "mia" : estado.orden === "mejor" ? "mejor" : estado.orden === "calendario" ? "proximos" : "novedades";
 // Pasos propios en el historial: «←» vuelve a donde vuelve la flecha del móvil, y a Novedades solo si no hay a dónde volver. Van guardados en cada paso: antes
 // escribirURL los borraba, y tras volver una vez o recargar «←» llevaba a Novedades y la del móvil a la pantalla anterior (mensaje 520, N9.616)
 let PASOS = history.state?.app || 0;
@@ -118,35 +118,57 @@ let SUSTITUYE_PASO = false;
 function nuevoPaso() { clearTimeout(TEMP_Q); ESCRIBIENDO = false;
   if (SUSTITUYE_PASO) { SUSTITUYE_PASO = false; history.replaceState({ app: PASOS }, "", location.pathname + location.search); return; }
   history.pushState({ app: ++PASOS }, "", location.pathname + location.search); }
+// Una hoja abierta encima (Filtros, la leyenda, la foto ampliada) es una pantalla más: «atrás» la cierra y deja debajo lo que había (N9.616; antes se salía del listado)
+let CAPA = null;
+function abrirCapa(cerrar) { CAPA = { cerrar, url: location.href }; history.pushState({ ...history.state, app: PASOS, capa: true }, "", location.href); }
+// Se cierra con su botón: si dentro no cambió nada, su paso se deshace; si se eligió algún filtro, queda como una pantalla nueva y «atrás» vuelve a la de antes de elegirlo
+function dejarCapa() {
+  if (!CAPA) return;
+  const { url } = CAPA; CAPA = null;
+  if (!history.state?.capa) return;
+  if (location.href === url) { VOLVIENDO_CAPA = true; history.back(); } else history.replaceState({ app: ++PASOS }, "", location.href);
+}
+let VOLVIENDO_CAPA = false;
+const pasoFiltro = () => { if (!CAPA) nuevoPaso(); };      // cada filtro u orden elegido fuera de una hoja es una pantalla: «atrás» lo deshace
 function irSeccion(s) {
   if ($("#ficha").open) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); }
   nuevoPaso(); FOCO_SECCION = true;
   // N9.484: Mi música se abre entera (un filtro de otra pantalla la dejaba en «Aún no has guardado discos») y Próximos sin el rango de fechas («30 días» lo dejaba vacío)
   Object.assign(estado, s === "mia" ? sinFiltros() : { artista: "", q: "", generos: false, tandas: 1, destacados: false }, { milista: s === "mia" }, s === "proximos" || s === "mia" ? fechasRecientes() : {});      // N9.116
+  if (s === "explorar") Object.assign(estado, sinFiltros(), { generos: "1", orden: "fecha" });
   if (s === "mejor") { estado.orden = "mejor"; if (!estado.anio) estado.anio = anioPorDefecto(); }
   else if (s === "proximos") estado.orden = "calendario";
   else if (estado.orden === "mejor" || estado.orden === "calendario") estado.orden = "fecha";
   if (s === "novedades" && !estado.desde) estado.desde = restarMeses(HOY, 5);
   conTransicion(() => { VISTAS.yPrevio = scrollY; VISTAS.volverY = null; actualizar(); window.scrollTo({ top: VISTAS.volverY ?? 0 }); });   // N9.102-4.3: actualizar() puede pintar después (datos por años): la pantalla que se guarda recuerda el scroll de antes de subir
 }
-// Lo que se abre como una página: un artista, los índices de géneros y sellos, y un sello solo (con más filtros es un listado filtrado)
-const tituloPagina = () => estado.artista || (estado.generos ? t(estado.generos === "sellos" ? "sellos.titulo" : "generos.titulo")
-  : estado.sello && !estado.q && !estado.milista && estado.orden === "fecha" && estado.familia === "todas" && !estado.subs.size && !estado.pais && !estado.medio && !estado.notaMin ? estado.sello : "");
+// Lo que se abre como una página, con «←» y su nombre en la cabecera: un artista, un género, un sello y, en el móvil, una búsqueda (N9.613, N9.616)
+function paginaActual() {
+  if (estado.artista) return ["artista", estado.artista];
+  if (estado.generos || estado.milista || estado.orden === "mejor" || estado.orden === "calendario") return null;
+  if (estado.q) return EN_MOVIL.matches ? ["q", `«${estado.q}»`] : null;
+  if (estado.familia !== "todas") return null;
+  if (estado.sello) return ["sello", estado.sello];
+  if (estado.subs.size === 1) { const s = [...estado.subs][0]; return ["sub:" + s, s === SIN_SUB ? t("panel.sin_subgenero") : nombreSub(s)]; }
+  return null;
+}
+const tituloPagina = () => paginaActual()?.[1] || "";
 function pintarSecciones() {
   const s = seccionActual();
   document.querySelectorAll("#secciones [data-destino]").forEach(b => {
-    if (b.dataset.destino === s && !estado.artista && !estado.generos) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    if (b.dataset.destino === s && !estado.artista) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   // el artista es una página: barra con «←» y su nombre en lugar de familias, fechas y filtros aplicados (X4)
   const pagina = !!estado.artista, titulo = tituloPagina();      // N9.616: los índices y un sello también son páginas, y no tenían «←»
   $("#paginaBarra").hidden = !titulo;
-  $("#abrirFiltros").hidden = !!titulo;          // en la página del artista los filtros no hacen nada
-  $("#familias").hidden = $("#rapidos").hidden = !!titulo;
+  $("#abrirFiltros").hidden = !!titulo || !!estado.generos; $("#filtrosPagina").hidden = pagina;          // en la página del artista los filtros no hacen nada
+  $("#ajustes").hidden = s !== "mia" || !!titulo; if (!$("#ajustes").hidden) pintarSuscribir();
+  $("#familias").hidden = !!titulo || !!estado.generos || (s === "mia" && !Object.keys(MI_LISTA).length); if (titulo) $("#rapidos").hidden = true;
   if (titulo) $("#tituloPagina").textContent = titulo;
-  $(".cab").classList.remove("buscando");
+  if (document.activeElement !== $("#q")) $(".cab").classList.remove("buscando");      // mientras se escribe, el campo sigue abierto
   // N9.88 (A4): en la página del artista el nombre grande es el único h1; la marca deja de serlo
   const marca = $(".marca"); if (marca) { if (pagina) marca.setAttribute("role", "presentation"); else marca.removeAttribute("role"); }
   // título de la pestaña: la sección o la página (X8)
-  const nombre = titulo || { novedades: t("nav.novedades"), mejor: t("nav.mejor"), proximos: t("nav.proximos"), mia: t("nav.mia") }[s];
+  const nombre = titulo || { explorar: t("nav.explorar"), novedades: t("nav.novedades"), mejor: t("nav.mejor"), proximos: t("nav.proximos"), mia: t("nav.mia") }[s];
   document.title = `${nombre} · ${t("marca")}`;
 }
 
@@ -161,7 +183,7 @@ function pintarPaises() {
   const cuenta = {};
   for (const d of DATOS.discos) if (d.pais && pasa(d, "pais")) cuenta[d.pais] = (cuenta[d.pais] || 0) + 1;
   const paises = Object.keys(cuenta).map(c => [c, nombrePais(c)]).sort((a, b) => a[1].localeCompare(b[1], LANG));
-  $("#fPais").closest("section").hidden = !paises.length && !estado.pais;        // sin datos de país, sin filtro
+  $("#fPais").closest(".linea").hidden = !paises.length && !estado.pais;        // sin datos de país, sin filtro
   $("#fPais").innerHTML = `<option value="">${t("panel.pais_todos")}</option>` + paises.map(([c, n]) =>
     `<option value="${c}"${c === estado.pais ? " selected" : ""}>${esc(n)} (${FMT.num.format(cuenta[c])})</option>`).join("");
 }
@@ -170,7 +192,7 @@ function pintarMedios() {
   const cuenta = {};
   for (const d of DATOS.discos) if (d.medios && pasa(d, "medio")) for (const i of d.medios) cuenta[i] = (cuenta[i] || 0) + 1;
   const ms = (DATOS.medios || []).map((m, i) => [m, i]);
-  $("#fMedio").closest("section").hidden = !ms.length;
+  $("#fMedio").closest(".linea").hidden = !ms.length;
   $("#fMedio").innerHTML = `<option value="">${t("panel.medio_todos")}</option>` + ms.map(([m, i]) =>
     `<option value="${m.id}"${m.id === estado.medio ? " selected" : ""}>${esc(m.n)} (${FMT.num.format(cuenta[i] || 0)})</option>`).join("");
 }

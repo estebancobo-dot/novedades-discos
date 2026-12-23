@@ -1,0 +1,121 @@
+# Modelo de la aplicación (mensaje 524): qué cosas hay, qué campos tiene cada una, cómo se unen, para qué se usa la web y por qué camino.
+# Es la referencia: una pantalla o un dato nuevo se define aquí ANTES de programarlo. Lo comprueban solo:
+#   - entidades y relaciones: `modelo_de_datos` (scraper/validar/discos.py), con los datos de cada carga
+#   - casos de uso: tests/test_modelo.py (cada uno cita requisitos que existen y una prueba que existe)
+# `esquema` es JSON Schema (json-schema.org). Los campos de `required` son obligatorios; los demás, opcionales. `que` explica el campo.
+# Lo completan, sin repetirlo: data/campos.yaml (de qué fuente sale cada campo del disco y con qué licencia), data/contratos.yaml (qué lee y qué deja
+# cada fase de la carga) y data/entidades.yaml (molde para entidades nuevas en el almacén; hoy sin usar).
+entidades:
+  disco:
+    que: Un álbum de estudio o en directo, en inglés, de 2025 en adelante. Es la entidad central.
+    guardado: data/discos.json
+    clave: id
+    esquema:
+      type: object
+      required: [id, artista, titulo, fecha, fecha_exacta, fecha_origen, estado, familias, tipo, fuentes, detectado]
+      properties:
+        id: {type: string, pattern: '^\S+$', que: identificador propio; no cambia y va en la dirección}
+        artista: {type: string, minLength: 1, que: nombre tal como firma el disco}
+        titulo: {type: string, minLength: 1}
+        fecha: {type: string, pattern: '^\d{4}-\d{2}-\d{2}$', que: día de salida; si no se sabe el día, el último del mes}
+        fecha_exacta: {type: boolean, que: falso si solo se sabe el mes}
+        fecha_origen: {enum: [musicbrainz, fuente, deezer, reseña]}
+        estado: {enum: [publicado, proximamente]}
+        tipo: {enum: [álbum, álbum (directo)]}
+        familias: {type: array, minItems: 1, items: {type: string}, que: de 1 a varias familias de género}
+        subgeneros: {type: array, items: {type: string}, que: vacío si ninguna regla lo decide; nunca se inventa}
+        fuentes: {type: array, minItems: 1, que: dónde se ha visto el disco, items: {type: object, required: [id, nombre, rol, url], properties: {rol: {enum: [listado, resena, lista_anual, noticia, sello]}}}}
+        detectado: {type: string, pattern: '^\d{4}-\d{2}-\d{2}$', que: día en que entró}
+        sello: {type: [string, 'null'], que: nombre del sello}
+        portada: {type: [string, 'null'], que: dirección de la foto}
+        idioma: {enum: [eng, mul, zxx, null], que: inglés, varios idiomas o sin letra}
+        pistas: {type: [integer, 'null'], minimum: 1}
+        canciones: {type: [array, 'null'], que: 'título, duración en segundos y popularidad en Deezer'}
+        mbid: {type: [string, 'null'], pattern: '^[0-9a-f-]{36}$', que: identificador en MusicBrainz}
+        mbid_artistas: {type: [array, 'null'], items: {type: string, pattern: '^[0-9a-f-]{36}$'}, que: une el disco con sus artistas}
+        enlaces: {type: [object, 'null'], additionalProperties: {type: string}, que: Spotify, Bandcamp, Discogs…}
+        resenas: {type: [array, 'null'], que: ver la entidad reseña}
+        listas_anuales: {type: [array, 'null'], items: {type: string}, que: listas de lo mejor del año en las que está}
+        creditos: {type: [array, 'null'], que: productor, mezcla y músicos}
+        notas_agregadas: {type: [object, 'null'], que: nota de otras webs que la publican}
+    relaciones:
+      - {con: artista, por: mbid_artistas, cuantos: uno o varios, obligatoria: false}
+      - {con: genero, por: subgeneros, cuantos: ninguno o varios, obligatoria: false}
+      - {con: familia, por: familias, cuantos: uno o varias, obligatoria: true}
+      - {con: resena, por: resenas, cuantos: ninguna o varias, obligatoria: false}
+      - {con: sello, por: sello, cuantos: ninguno o uno, obligatoria: false}
+  resena:
+    que: La crítica de un disco en una revista o web.
+    guardado: dentro de cada disco (`resenas`)
+    clave: disco + medio
+    esquema:
+      type: object
+      required: [fuente, nombre]
+      properties:
+        fuente: {type: string, minLength: 1}
+        nombre: {type: string, minLength: 1, que: nombre de la revista}
+        url: {type: [string, 'null'], pattern: '^https?://'}
+        fecha: {type: [string, 'null']}
+        frase: {type: [string, 'null'], que: frase corta de la crítica}
+        nota: {type: [string, 'null'], que: nota tal como la da la revista}
+        nota_10: {type: [number, 'null'], minimum: 0, maximum: 10, que: la misma nota sobre 10}
+        medio_id: {type: [string, 'null'], que: une la reseña con su medio}
+        autor: {type: [string, 'null']}
+        via: {type: [string, 'null']}
+    relaciones:
+      - {con: medio, por: medio_id, cuantos: uno, obligatoria: false}
+  artista:
+    que: Persona o grupo con ficha propia.
+    guardado: data/artistas.json
+    clave: identificador de MusicBrainz
+    esquema:
+      type: object
+      required: [origen]        # un artista recién encontrado tiene ficha antes de que se lea su discografía; si se queda sin leer, lo vigila la cobertura de artistas
+      properties:
+        nombre: {type: [string, 'null']}
+        origen: {type: [object, 'null'], que: 'país, tipo, foto, biografía y enlaces'}
+        discografia: {type: [array, 'null'], que: sus álbumes, estén o no en la web}
+        fecha_discografia: {type: string}
+        fecha_ficha: {type: [string, 'null']}
+  medio:
+    que: Revista o web que publica críticas.
+    guardado: data/medios.yaml
+    clave: id
+  familia:
+    que: Cada una de las 9 pestañas de género (Country, Folk, Blues…).
+    guardado: data/taxonomia.yaml
+    clave: id
+  genero:
+    que: Subgénero de una familia. La lista es cerrada y solo la cambia el usuario.
+    guardado: data/taxonomia.yaml
+    clave: id
+    relaciones:
+      - {con: familia, por: grupo, cuantos: uno, obligatoria: true}
+  sello:
+    que: Discográfica. Hoy es solo el nombre escrito en el disco; no tiene ficha propia ni identificador.
+    guardado: dentro de cada disco (`sello`)
+    clave: nombre
+  biblioteca:
+    que: Lo que guarda cada persona (Mi música). Vive en su teléfono; la web no lo ve.
+    guardado: navegador (`milista`, `siguiendo`)
+    clave: id del disco o nombre del artista
+    relaciones:
+      - {con: disco, por: milista, cuantos: ninguno o varios, obligatoria: false}
+      - {con: artista, por: siguiendo, cuantos: ninguno o varios, obligatoria: false}
+
+# Para qué usa la web una persona, por qué camino y con qué entidades. `toques`: los que hacen falta como mucho desde la portada, sin contar escribir.
+# `prueba`: título de la prueba que hace ese camino como una persona (tests/e2e/pantallas). `falta`: lo que aún no se puede hacer.
+casos_de_uso:
+  C1: {quiero: Ver qué ha salido esta semana, pantallas: [novedades, disco], entidades: [disco], toques: 1, camino: 'Novedades → disco', requisitos: [A7], prueba: 'C1 · ver lo que ha salido esta semana'}
+  C2: {quiero: Encontrar un disco o un artista que ya conozco, pantallas: [buscar, disco], entidades: [disco, artista, sello], toques: 2, camino: 'lupa → escribir → sugerencia', requisitos: [X312], prueba: encontrar un disco por su nombre}
+  C3: {quiero: Descubrir música de un género, pantallas: [explorar, genero, disco], entidades: [familia, genero, disco], toques: 3, camino: 'Explorar → género → disco', requisitos: [X41], prueba: 'C3 · descubrir por género'}
+  C4: {quiero: Ver lo que publica un sello, pantallas: [explorar, sellos, sello, disco], entidades: [sello, disco], toques: 4, camino: 'Explorar → Sellos → sello → disco', requisitos: [X313], prueba: 'C4 · descubrir por sello', falta: seguir a un sello (N9.617)}
+  C5: {quiero: 'Acotar una lista por género, fecha, nota, país, sello o revista', pantallas: [novedades, filtros], entidades: [disco, genero, sello, medio], toques: 4, camino: 'Filtros → una línea → valor → Ver discos', requisitos: [U3, X5], prueba: filtrar por género y nota}
+  C6: {quiero: Decidir si un disco me interesa y escucharlo, pantallas: [disco], entidades: [disco, resena, medio], toques: 2, camino: 'disco → Escuchar', requisitos: [X29], prueba: 'C6 · decidir y escuchar'}
+  C7: {quiero: Guardar discos y llevar la cuenta de lo escuchado, pantallas: [disco, mi musica], entidades: [biblioteca, disco], toques: 4, camino: 'disco → Guardar → Mi música', requisitos: [R32], prueba: guardar un disco}
+  C8: {quiero: Seguir a un artista y ver lo nuevo suyo, pantallas: [disco, artista, mi musica], entidades: [biblioteca, artista, disco], toques: 4, camino: 'disco → artista → Seguir → Mi música', requisitos: [R32], prueba: seguir a un artista}
+  C9: {quiero: Saber qué va a salir y cuándo, pantallas: [proximos, disco], entidades: [disco], toques: 3, camino: 'Próximos → día → disco', requisitos: [X3], prueba: 'C9 · ver lo que va a salir'}
+  C10: {quiero: 'Ver lo mejor del año, del mes o de la semana', pantallas: [lo mejor, disco], entidades: [disco, resena], toques: 2, camino: 'Lo mejor → disco', requisitos: [X3, F5], prueba: 'C10 · ver lo mejor del año'}
+  C11: {quiero: Volver a donde estaba, pantallas: [todas], entidades: [], toques: 1, camino: 'atrás, con la flecha de la web o la del móvil', requisitos: [X6], prueba: la flecha de la web y la del móvil}
+  C12: {quiero: Enseñar un disco a otra persona, pantallas: [disco], entidades: [disco], toques: 2, camino: 'disco → Compartir', requisitos: [R32], prueba: 'C12 · compartir un disco'}
+  C13: {quiero: 'Cambiar idioma o tema', pantallas: [mi musica], entidades: [], toques: 1, camino: 'Mi música → Ajustes', requisitos: [X310, L5], prueba: cambiar el idioma y el tema}

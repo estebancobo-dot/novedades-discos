@@ -7,12 +7,10 @@ function pintarFamilias() {
   const nav = $("#familias");
   const opciones = [["todas", t("cab.todo")], ...Object.entries(DATOS.familias).map(([k, f]) => [k, tx(f, "corto") || tx(f, "nombre")])];
   nav.innerHTML = opciones.map(([k, n]) =>
-    `<button role="tab" data-f="${k}" aria-selected="${estado.familia === k && !estado.generos}">${esc(n)}</button>`).join("")
-    + `<button role="tab" class="f-generos" data-generos="1" aria-selected="${!!estado.generos}">${esc(t("generos.boton"))}</button>`;
+    `<button role="tab" data-f="${k}" aria-selected="${estado.familia === k}">${esc(n)}</button>`).join("");
   nav.onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.generos) { nuevoPaso(); Object.assign(estado, { generos: estado.generos ? false : "1", artista: "", q: "", milista: false, tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
-    estado.generos = false;
+    pasoFiltro(); estado.generos = false;
     estado.familia = b.dataset.f;
     if (estado.familia !== "todas") estado.subs = new Set([...estado.subs].filter(s => s === SIN_SUB || SUB[s]?.familias?.includes(estado.familia)));
     estado.tandas = 1; actualizar();
@@ -88,9 +86,15 @@ function verTodo(cambio) {
 // N9.555: cómo se ven los discos, a la vista encima del listado (como Rate Your Music) y no solo dentro de Filtros
 const tamanosVista = () => VISTA === "lista" ? TAMANOS_LISTA : VISTA === "grande" ? TAMANOS_GRANDE : VISTA === "tabla" ? "48px" : TAMANOS;
 const botonesVista = () => `<span class="vistas vistas-lista" role="group" aria-label="${esc(t("vista.etiqueta"))}">${["rejilla", "grande", "lista", "tabla"].map(v =>
-  `<button data-vista="${v}" aria-pressed="${VISTA === v}" title="${esc(t("vista." + v))}" aria-label="${esc(t("vista." + v))}">${$("#v" + v[0].toUpperCase() + v.slice(1)).innerHTML}</button>`).join("")}</span>${selectorVista()}`;
+  `<button data-vista="${v}" aria-pressed="${VISTA === v}" title="${esc(t("vista." + v))}" aria-label="${esc(t("vista." + v))}">${iconoVista(v)}</button>`).join("")}</span>${selectorVista()}`;
 // N9.597: en el móvil, un solo botón con la vista puesta; al tocarlo, la lista del propio teléfono (un <select> transparente encima del icono)
-const iconoVista = v => $("#v" + v[0].toUpperCase() + v.slice(1)).innerHTML;
+const ICONOS_VISTA = {
+  rejilla: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor"/></svg>`,
+  grande: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4z" fill="currentColor"/><path d="M4 19h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  lista: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  tabla: `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+};
+const iconoVista = v => ICONOS_VISTA[v];
 const selectorVista = () => `<label class="vista-sel">${iconoVista(VISTA)}<select data-vista-sel aria-label="${esc(t("vista.etiqueta"))}">${["rejilla", "grande", "lista", "tabla"].map(v =>
   `<option value="${v}"${VISTA === v ? " selected" : ""}>${esc(t("vista." + v))}</option>`).join("")}</select></label>`;
 // N9.557: los botones, en todas las pantallas con discos (órdenes, días, calendario, Mi música, artista…) sin escribirlos en cada una: en el primer título que tenga discos debajo
@@ -135,8 +139,8 @@ function pintarMeses() {
     const b = e.target.closest("button[data-desde]"); if (!b) return;
     Object.assign(estado, { desde: b.dataset.desde, hasta: b.dataset.hasta, tandas: 1 });
     if (estado.orden === "mejor") estado.orden = "fecha";          // en "lo mejor" manda el año, no las fechas
-    if (!$("#panel").hidden) $("#cerrarFiltros").click();
-    actualizar(); window.scrollTo({ top: 0 });
+    actualizar(); if (!$("#panel").hidden) $("#cerrarFiltros").click();
+    window.scrollTo({ top: 0 });
   };
 }
 
@@ -152,23 +156,16 @@ function rangosRapidos() {
 const RAPIDOS_ARRIBA = ["recientes", "semana", "30", "anio", "todo"];
 function pintarRapidos() {
   // W9: las fechas rápidas, solo en Novedades (en Lo mejor, Próximos, Mi música y el artista no hacen nada)
-  $("#rapidos").hidden = seccionActual() !== "novedades" || !!estado.artista || estado.generos || !!estado.q;      // N9.4: al buscar se mira en todos los años, los chips de fechas engañan
+  $("#rapidos").hidden = seccionActual() !== "novedades" || !!tituloPagina() || !!estado.q;      // N9.4: al buscar se mira en todos los años, los chips de fechas engañan
   // arriba, nombres cortos (X27: así caben enteros en una fila en el móvil); en Filtros, los largos
   const chip = corto => ([k, d, h]) => `<button class="chip chip-sm" data-rapido="${k}"
     aria-pressed="${estado.desde === d && estado.hasta === h}">${t(corto && ["semana", "anio", "todo"].includes(k) ? "rapidoc." + k : "rapido." + k)}</button>`;
   $("#rapidos").innerHTML = rangosRapidos().filter(r => RAPIDOS_ARRIBA.includes(r[0])).map(chip(true)).join("")
-    + `<button class="chip chip-sm" data-dest-barra aria-pressed="${estado.destacados}">★ ${t("cab.destacados")}</button>` + htmlFlechasSemana() + selectorFechas();
+    + `<button class="chip chip-sm" data-dest-barra aria-pressed="${estado.destacados}">★ ${t("cab.destacados")}</button>` + htmlFlechasSemana();
   $("#rapidosPanel").innerHTML = rangosRapidos().map(chip(true)).join("");      // N9.60: mismas etiquetas que arriba
 }
 
-// N9.597: en el móvil las fechas son un desplegable en la fila de los géneros (antes, otra fila de seis botones)
 const EN_MOVIL = matchMedia("(max-width: 759px)");
-function selectorFechas() {
-  const rangos = rangosRapidos().filter(r => r[0] !== "proximos"), puesto = rangos.find(([, d, h]) => estado.desde === d && estado.hasta === h)?.[0];
-  return `<select class="fechas-sel" data-rapido-sel aria-label="${esc(t("panel.fechas"))}">${puesto ? "" : `<option value="" selected>${esc(t("panel.fechas"))}</option>`}${rangos.map(([k]) =>
-    `<option value="${k}"${k === puesto ? " selected" : ""}>${esc(t("rapido." + k))}</option>`).join("")}</select>`;
-}
-
 // N4.10 (como AllMusic): con una semana entera elegida, flechas para ir a la anterior y a la siguiente
 function htmlFlechasSemana() {
   const { desde, hasta } = estado;
@@ -392,7 +389,7 @@ function pintarVista() {
     // 1. Esta semana (la última semana con discos publicados)
     if (claves.length) {
       const k0 = claves[0], ds = ordenSemana(semanas.get(k0));
-      html += `<section class="semana" data-seccion="semana" data-mes="${k0.slice(0, 7)}"><h2 class="barra-lista"><span>${tituloSemana(k0)}<small class="b-cuantos">${t("inicio.semana_del", { fecha: fechaCorta(k0) })} · <span class="nb">${t("discos.n", { n: ds.length })}</span></small></span><button class="abre-leyenda" aria-haspopup="dialog" aria-label="${esc(t("leyenda.abrir"))}" title="${esc(t("leyenda.abrir"))}"><i class="ico-i" aria-hidden="true">i</i></button>${verTodo({ desde: k0, hasta: finSemana(k0), orden: "fecha" })}${botonesVista()}</h2>
+      html += `<section class="semana" data-seccion="semana" data-mes="${k0.slice(0, 7)}"><h2 class="barra-lista"><span>${tituloSemana(k0)}<small class="b-cuantos">${t("inicio.semana_del", { fecha: fechaCorta(k0) })}<span class="nb"> · ${t("discos.n", { n: ds.length })}</span></small></span><button class="abre-leyenda" aria-haspopup="dialog" aria-label="${esc(t("leyenda.abrir"))}" title="${esc(t("leyenda.abrir"))}"><i class="ico-i" aria-hidden="true">i</i></button>${verTodo({ desde: k0, hasta: finSemana(k0), orden: "fecha" })}${botonesVista()}</h2>
         <p class="sub-semana">${t("inicio.semana_del", { fecha: fechaLarga(k0) })} · ${t("discos.n", { n: ds.length })}</p>
         ${rejillaFama(ds, MIN_ESTA_SEMANA)}</section>`;
     }

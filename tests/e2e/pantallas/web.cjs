@@ -58,8 +58,13 @@ async function preparar(page, { vista = 'rejilla', guardados = null } = {}) {
 async function abrir(page, caso, datos) {
   const [url, toque] = CASOS[caso]; await page.goto(url(datos) || './');
   await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('#esqueletoLista, .a-cargando, .previa') && document.querySelector('#contenido [data-id], #contenido .cal-dia, #contenido .vacio-caja'));
-  const fecha = /data-rapido="(\w+)"/.exec(toque || '')?.[1], desplegable = page.locator('.fechas-sel');      // N9.597: en el móvil las fechas son un desplegable
-  if (fecha && await desplegable.isVisible()) await desplegable.selectOption(fecha); else if (toque) await page.locator(toque).first().click();
+  const fecha = /data-rapido="(\w+)"/.exec(toque || '')?.[1];      // N9.613: en el móvil las fechas están en Filtros
+  if (fecha && !await page.locator('#rapidos').isVisible()) { await page.locator('#abrirFiltros').click(); await abreLinea(page, '#rapidosPanel'); await page.locator(`#rapidosPanel [data-rapido="${fecha}"]`).click(); await page.locator('#aplicar').click(); }
+  else if (toque) await page.locator(toque).first().click();
   await page.waitForFunction(() => document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
 }
-module.exports = { test, expect: base.expect, PUNTO, CASOS, preparar, abrir };
+const abreBuscar = async page => { if (!await page.locator('#q').isVisible()) await page.locator('#abrirBuscar:visible, #buscarPagina:visible').first().click(); };
+const abreLinea = async (page, sel) => { const l = page.locator('#panel .linea', { has: page.locator(sel) }); if (!await l.evaluate(e => e.open)) await l.locator('summary').first().click(); };
+// en una página con «←», el botón es el suyo; se vuelve a elegir si la cabecera cambia justo entonces
+const abreFiltros = page => base.expect(async () => { if (!await page.locator('#panel').isVisible()) await page.locator('#abrirFiltros:visible, #filtrosPagina:visible').first().click({ timeout: 6000 }); }).toPass({ timeout: 20000 });
+module.exports = { abreFiltros, abreBuscar, abreLinea, test, expect: base.expect, PUNTO, CASOS, preparar, abrir };

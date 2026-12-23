@@ -29,7 +29,7 @@ const listo = p => p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS
     // recarga con caché caliente
     ({ ctx, p, c } = await abre()); await p.goto(URL); await listo(p); await p.waitForTimeout(3000); await frena(c);
     await medir(p, c, 'recarga_en_caliente', async () => { await p.reload({ waitUntil: 'commit' }); await listo(p); });
-    await medir(p, c, 'cambiar_filtro', async () => { if (await p.locator('.fechas-sel').isVisible()) await p.selectOption('.fechas-sel', '30'); else await p.click('#rapidos [data-rapido="30"]'); await p.waitForTimeout(1500); });
+    await medir(p, c, 'cambiar_filtro', async () => { await p.evaluate(() => document.querySelector('#rapidosPanel [data-rapido="30"]').click()); await p.waitForTimeout(1500); });
     await ctx.close();
     // N9.88 (A14): abrir directamente la dirección de un artista (tercer argumento: nombre, por defecto Deerhoof); presupuesto en data/presupuesto_rendimiento.yaml
     ({ ctx, p, c } = await abre()); await frena(c);

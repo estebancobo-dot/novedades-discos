@@ -2,6 +2,14 @@
 
 **Qué sigue:** `python -m scraper.tareas --siguiente`. Enseña la tarea, qué documento leer antes y cómo se comprueba. La lista entera, en orden, está en `docs/tareas.md`.
 
+**Cierre de esta fase (mensaje 528).** Orden: (1) rediseño publicado y mirado en vivo: N9.611 a N9.614, N9.616 y N9.618; (2) web que falta: N9.615, N9.619 (sello con identificador) y después N9.617, N9.503 y N9.596;
+(3) datos, con **una sola carga al final y avisando antes**: N9.620, N9.603, N9.572, N0.27; (4) orden del código: N9.625, N9.623; (5) cierre: N9.621, N9.622, N9.626. Fuera de la fase: N9.101, N9.324 y N9.624 (base de datos y más años, «más adelante»),
+N9.562 (cuando el usuario dé la web por terminada) y las seis decisiones suyas. La fase siguiente revisa **todo** uno a uno, sin muestras al azar.
+
+**Mensaje 524 (23-dic):** no había modelo escrito. Ahora `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
+**Rediseño (mensajes 517 a 523), en una sola subida:** cabecera de una fila, «Explorar», Filtros en líneas plegadas, «Escuchar» como botón principal, «atrás» que cierra lo de encima. Falta: seguir sellos (N9.617) y el parpadeo (N9.615).
+Publicadas y comprobadas en vivo el 23-dic: fotos enteras y las dos flechas de volver iguales (N9.612, N9.616).
+
 **Hecho hoy:** repaso de todos los ficheros de código, configuración, procesos, documentos y pruebas (`data/revision_ficheros.yaml`); de 664 tareas abiertas a 45, cada una decidida con su motivo
 (`data/tareas_cerradas.yaml`); documentos rehechos.
 
@@ -19,12 +27,11 @@ que falla no pierde lo leído (N9.403), foto de artista directa de Deezer (N9.53
 tienen género (N9.576); fotos retiradas por Deezer (N9.577); combinaciones de filtros al azar contra los datos (N9.578). Las pruebas de pantalla aceptan `DIA=2027-01-01` (así salió N9.579); la ficha en tableta, N9.580. Discogs (descargas) y, desde las 23:03, la API de Deezer responden 403 a GitHub: no insistir ni buscar otra vía.
 **Madrugada del 23-dic:** comparar lo recogido por fuente y mes destapó fuentes a medias que ninguna alarma veía: Pause & Play sin cinco meses de cada año (N9.582), los calendarios de country de 2025 sin leer (N9.583) y
 Stereogum desde marzo de 2026. La lista principal de country perdía uno de cada cuatro discos (N9.589) y 176 de sus 221 reseñas (N9.591); Wikipedia, Line of Best Fit y Loudwire, renglones (N9.592). Con alarmas.
-**Mañana del 23-dic:** la carga 51190964212 terminó y está publicada (17.820 discos). La puesta al día corta (`modo=recalcular`, 51250366509) reparó 3.077 discos (N9.586). **En marcha la relectura de 31 fuentes** (51252218187, N9.584).
+**Mañana del 23-dic:** la carga 51190964212 terminó y está publicada (17.820 discos). La puesta al día corta (`modo=recalcular`, 51250366509) reparó 3.077 discos (N9.586).
 También el 23-dic: frases de reseña de Glide, Line of Best Fit, Louder Than War y Blues Blast (N9.588), críticas ajenas fuera (N9.594), discografía y biografía de los artistas más escuchados primero
 (N9.538; se ve tras otra carga de artistas) y reseñas con el nombre corto del artista (N9.81-F2-17). Al acabar la relectura: `modo=recalcular` con el código nuevo y mirar `docs/validacion.md`.
 Fuera del catálogo desde el 23-dic: EP que su propia reseña llama así (14) y recopilatorios, maquetas y bandas sonoras que MusicBrainz no conoce (37, `titulo_recopilatorio`); y 25 discos que salían dos veces, unidos (`consolidar._misma_salida`).
 **Tarde del 23-dic (mensaje 515: seguir solo; el usuario no mira el móvil):** borradas 15.362 fotos sin uso de `datos` y comprobado en vivo; acceso a idioma y tema desde Filtros (N9.605); comparación con lo que existe hoy, terminada (N9.600); `validar.py`, `enriquecer.py` y `recoger.py` partidos por temas (`scraper/validar/`, `servicios/` y `recogida/`, N9.599; en las pruebas de validar se cambia una función con `en_validar`). Copias de revista a 600 px: 251 de 479; las demás, cuando Bandcamp y Americana Highways dejen (contestan 403: se para, no se insiste). Discos de «Various Artists» con género prestado y «Suno AI», fuera en el próximo recálculo (N9.609).
-**En marcha:** recogida normal 51340234976 (desde las 13:09 UTC). Al acabar: leer su registro entero, comprobar en la web las tareas «falta verlo en una carga» y lanzar otra, para lo que se subió después de empezar.
 **Mensaje 506 (23-dic)**: el usuario vio en su móvil recarga con parpadeo, portadas borrosas, huecos, un recuadro y discos del artista mezclados. Las pruebas no lo miraban: ahora sí (`recarga.spec.cjs`, N9.595; huecos N9.111; portadas que faltan o son pequeñas N9.596).
 **Publicada el 23-dic a las 10:24 UTC**: cabecera en dos filas (N9.597), disco y artista iguales con accesos directos (N9.598), recarga y fotos (N9.595), y los datos releídos: 18.394 discos y 16.809 reseñas (N9.584). Comprobada en la web real.
 **Publicada el 23-dic a las 07:36 UTC** con permiso del usuario (`aceptar_menos`, una vez). Desde el mensaje 505 un año futuro que baja solo avisa; los años ya llegados siguen parando la publicación.

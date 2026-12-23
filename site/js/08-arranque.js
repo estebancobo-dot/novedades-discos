@@ -64,7 +64,7 @@ function eventos() {
   // movía la lista de fondo y el panel se descolocaba respecto al dedo)
   // N9.24 (WCAG 2.4.11 y APG): con el panel abierto lo de detrás no recibe el foco (inert) y al cerrar el foco vuelve al botón que lo abrió
   const detras = () => [...document.body.children].filter(n => n !== panel && !/^(SCRIPT|DIALOG)$/.test(n.tagName) && !n.contains(panel));
-  const abrir = () => { panel.hidden = false; document.documentElement.classList.add("con-panel");
+  const abrir = () => { if (!panel.hidden) return; abrirCapa(() => cerrar(true)); panel.hidden = false; document.documentElement.classList.add("con-panel");
     detras().forEach(n => n.inert = true);
     $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel();
     if (estado.orden === "mejor" && !anioCargado(String(estado.anio))) cargarAnios([String(estado.anio)]).then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.482: el ranking solo trae sus 100
@@ -72,14 +72,12 @@ function eventos() {
     if (INICIO_PENDIENTE || RESTO_PENDIENTE) cargarInicio().then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.95: las cuentas del panel necesitan el inicio
     $("#cerrarFiltros").focus({ preventScroll: true });
   };
-  const cerrar = () => { const abierto = !panel.hidden; panel.hidden = true; document.documentElement.classList.remove("con-panel");
+  const cerrar = deAtras => { const abierto = !panel.hidden; if (abierto && deAtras !== true) dejarCapa(); panel.hidden = true; document.documentElement.classList.remove("con-panel");
     detras().forEach(n => n.inert = false);
-    $("#abrirFiltros").setAttribute("aria-expanded", "false"); if (abierto && !$("#abrirFiltros").hidden) $("#abrirFiltros").focus({ preventScroll: true }); };
-  $("#abrirFiltros").onclick = abrir;
-  $("#cerrarFiltros").onclick = cerrar;
-  $("#aplicar").onclick = cerrar;
-  // N9.605: idioma y tema van al final de una hoja de casi ocho pantallas (los subgéneros): un toque lleva hasta ellos
-  $("#irAjustes").onclick = () => { const c = $(".panel-cuerpo"); c.scrollTop = c.scrollHeight; $("#idioma").focus({ preventScroll: true }); };
+    $("#abrirFiltros").setAttribute("aria-expanded", "false"); if (abierto) [$("#abrirFiltros"), $("#filtrosPagina")].find(b => b.offsetParent)?.focus({ preventScroll: true }); };
+  $("#abrirFiltros").onclick = $("#filtrosPagina").onclick = abrir;
+  $("#cerrarFiltros").onclick = () => cerrar();
+  $("#aplicar").onclick = () => cerrar();
   panel.addEventListener("click", e => { if (e.target === panel) cerrar(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) cerrar(); });
   // G4: seguir / dejar de seguir a un artista (en la ficha y en su página); se actualizan todos sus botones
@@ -111,7 +109,7 @@ function eventos() {
   $("#fHasta").onchange = e => { estado.hasta = e.target.value; actualizar(); };
   $("#fSello").onchange = e => { estado.sello = e.target.value.trim(); actualizar(); };
   // «Limpiar» deja la página como al entrar: también la búsqueda, el género de arriba y el artista (antes seguían puestos)
-  $("#limpiar").onclick = () => { clearTimeout(TEMP_Q); ESCRIBIENDO = false; Object.assign(estado, sinFiltros(), fechasRecientes(), { orden: "fecha" }); actualizar(); };
+  $("#limpiar").onclick = () => { clearTimeout(TEMP_Q); ESCRIBIENDO = false; pasoFiltro(); Object.assign(estado, sinFiltros(), fechasRecientes(), { orden: "fecha" }); actualizar(); };
   // U3: nota mínima y solo con reseñas
   $("#notaMin").onclick = e => { const b = e.target.closest("button[data-nmin]"); if (!b) return;
     estado.notaMin = +b.dataset.nmin || 0; estado.tandas = 1; actualizar(); };
@@ -122,10 +120,8 @@ function eventos() {
   $("#fMedio").onchange = e => { estado.medio = e.target.value; estado.tandas = 1; actualizar(); };
   // U2: quitar un filtro activo desde su etiqueta
   $("#activos").onclick = e => {
-    const m = e.target.closest("button[data-miga]");
-    if (m) { nuevoPaso(); Object.assign(estado, { generos: "1", subs: new Set(), tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
     const b = e.target.closest("button[data-quitar]"); if (!b) return;
-    const [tipo, valor] = b.dataset.quitar.split(":");
+    const [tipo, valor] = b.dataset.quitar.split(":"); pasoFiltro();
     if (tipo === "sub") estado.subs.delete(valor);
     else if (tipo === "fechas") { estado.desde = restarMeses(HOY, 5); estado.hasta = ""; }
     else if (tipo === "todo") clearTimeout(TEMP_Q), ESCRIBIENDO = false, Object.assign(estado, sinFiltros(), fechasRecientes());
@@ -136,7 +132,7 @@ function eventos() {
     estado.tandas = 1; actualizar();
   };
   $("#contenido").addEventListener("change", e => { const v = e.target.closest?.("[data-vista-sel]"); if (v) ponerVista(v.value); });
-  $("#contenido").addEventListener("change", e => { const o = e.target.closest?.("[data-orden-vista]"); if (!o) return; estado.orden = o.value; estado.tandas = 1; actualizar(); });
+  $("#contenido").addEventListener("change", e => { const o = e.target.closest?.("[data-orden-vista]"); if (!o) return; pasoFiltro(); estado.orden = o.value; estado.tandas = 1; actualizar(); });
   $("#orden").onchange = e => { estado.orden = e.target.value; estado.tandas = 1; actualizar(); };
   // el año de «Lo mejor» está en su propia cabecera (W9)
   $("#contenido").addEventListener("click", e => {          // X28: desplegar las listas de fin de año
@@ -144,7 +140,7 @@ function eventos() {
     const tp = e.target.closest("[data-anio-listas]"); if (tp) mostrarListasAnuales(tp.dataset.anioListas);
     const q = e.target.closest("[data-buscar]"); if (q) { nuevoPaso(); Object.assign(estado, sinFiltros(), { q: q.dataset.buscar, orden: "fecha", desde: "", hasta: "" }); actualizar(); window.scrollTo({ top: 0 }); }
   });
-  $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { estado.anio = e.target.value; actualizar(); } });
+  $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { pasoFiltro(); estado.anio = e.target.value; actualizar(); } });
   document.addEventListener("click", e => { if (e.target.closest("[data-reintentar-carga]")) reintentarCarga(); });      // N9.533: en el aviso fijo o dentro de una pantalla vacía
   $("#contenido").addEventListener("click", e => {       // N9.4: salida del estado vacío
     const b = e.target.closest("[data-vacio-salida]"); if (!b) return;
@@ -168,26 +164,24 @@ function eventos() {
   $("#secciones").onclick = e => { const b = e.target.closest("[data-destino]"); if (b) irSeccion(b.dataset.destino); };
   // Con el teclado, el género elegido se ve entero: el navegador no mueve la fila si ya asoma un trozo, y quedaba debajo del desplegable de fechas (N9.597)
   $("#familias").addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) e.target.scrollIntoView({ block: "nearest", inline: "nearest" }); });
-  $("#buscarPagina").onclick = () => { $(".cab").classList.add("buscando"); $("#q").focus(); };      // N9.598: en el móvil, la página del artista lleva la barra del disco; el buscador se abre aquí
-  $("#volver").onclick = () => { if (PASOS > 0) history.back(); else irSeccion("novedades"); };
+  $("#abrirBuscar").onclick = $("#buscarPagina").onclick = () => { $(".cab").classList.add("buscando"); $("#q").focus(); $("#q").select(); };
+  $("#cerrarBuscar").onclick = () => { $("#q").blur(); $(".cab").classList.remove("buscando"); };
+  $("#q").addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== $("#q")) $(".cab").classList.remove("buscando"); }, 200));      // N9.598: en el móvil, la página del artista lleva la barra del disco; el buscador se abre aquí
+  $("#volver").onclick = () => { if (PASOS > 0) return history.back();
+    const de = paginaActual()?.[0] || ""; if (!/^(sub:|sello)/.test(de)) return irSeccion("novedades");      // quien llega por un enlace no tiene pasos: un género sube a Géneros y un sello a Sellos
+    irSeccion("explorar"); if (de === "sello") { estado.generos = "sellos"; actualizar(); } };
   $("#btnDest").onclick = () => { estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); };
 
   iniciarCopia();
-  for (const v of ["Rejilla", "Grande", "Lista", "Tabla"]) $("#v" + v).onclick = () => ponerVista(v.toLowerCase());
   $("#rapidos").onclick = $("#rapidosPanel").onclick = e => {
     const f = e.target.closest("button[data-semana]");
     if (f && !f.disabled) { nuevoPaso(); Object.assign(estado, { desde: f.dataset.semana, hasta: finSemana(f.dataset.semana), tandas: 1 }); actualizar(); return; }
-    if (e.target.closest("button[data-dest-barra]")) { estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); return; }
+    if (e.target.closest("button[data-dest-barra]")) { pasoFiltro(); estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); return; }
     const b = e.target.closest("button[data-rapido]"); if (!b) return;
-    const [, desde, hasta] = rangosRapidos().find(r => r[0] === b.dataset.rapido);
+    const [, desde, hasta] = rangosRapidos().find(r => r[0] === b.dataset.rapido); pasoFiltro();
     Object.assign(estado, { desde, hasta, tandas: 1 });
     if (estado.orden === "mejor") estado.orden = "fecha";
     actualizar();
-  };
-  $("#rapidos").onchange = e => {      // N9.597: el desplegable de fechas del móvil
-    const r = rangosRapidos().find(x => x[0] === e.target.value); if (!r) return;
-    const tecla = e.target.matches(":focus-visible");      // con el dedo no se devuelve el foco: dejaba un recuadro
-    Object.assign(estado, { desde: r[1], hasta: r[2], tandas: 1 }); actualizar(); if (tecla) $("#rapidos select")?.focus({ preventScroll: true });
   };
   // X10: el logo vuelve al inicio (Novedades, sin filtros)
   $("#irInicio").onclick = e => {
@@ -196,7 +190,8 @@ function eventos() {
     irSeccion("novedades");
   };
   // X12: leyenda de las marcas
-  $("#contenido").addEventListener("click", e => { if (e.target.closest(".abre-leyenda")) $("#leyenda").showModal(); });
+  $("#contenido").addEventListener("click", e => { if (e.target.closest(".abre-leyenda")) { $("#leyenda").showModal(); abrirCapa(() => $("#leyenda").close()); } });
+  $("#leyenda").addEventListener("close", dejarCapa);
   $("#cerrarLeyenda").onclick = () => $("#leyenda").close();
   $("#leyenda").addEventListener("click", e => { if (e.target === $("#leyenda")) $("#leyenda").close(); });
   // N9.473: tema claro, oscuro o el del móvil; `ponerTema` está en index.html porque corre antes de pintar
@@ -269,6 +264,8 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       abrirFicha(decodeURIComponent(m[1]));
     }
     addEventListener("popstate", e => {
+      if (VOLVIENDO_CAPA) { VOLVIENDO_CAPA = false; PASOS = e.state?.app || 0; escribirURL(); return; }      // se cerró una hoja con su botón: debajo está todo igual
+      if (CAPA) { const { cerrar } = CAPA; CAPA = null; cerrar(); }      // y sigue: si en la hoja se eligió algo, se vuelve a lo de antes
       const vuelta = VOLVIENDO; VOLVIENDO = false;
       PASOS = e.state?.app || 0;
       if (vuelta && $("#ficha").open) {          // se abrió otra ficha mientras se volvía de la anterior: se queda, con su propio paso

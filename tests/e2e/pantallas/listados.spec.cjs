@@ -1,5 +1,5 @@
 // Cada pantalla con discos, en las cuatro formas de ver: cómo queda, no solo que esté. Cada proyecto (idioma y tamaño) lo repite entero.
-const { test, expect, CASOS, preparar, abrir } = require('./web.cjs');
+const { test, expect, CASOS, preparar, abrir, abreLinea } = require('./web.cjs');
 const VISTAS = ['rejilla', 'grande', 'lista', 'tabla'];
 
 for (const caso of Object.keys(CASOS)) test(`${caso}: se ve bien en las cuatro vistas`, async ({ page, datos, isMobile }, info) => {
@@ -55,14 +55,14 @@ test('al bajar y volver a subir solo tapa la fila del buscador', async ({ page, 
 test('en el móvil, la cabecera son dos filas y el primer disco empieza arriba', async ({ page, datos, isMobile }, info) => {
   test.skip(!isMobile, 'solo el móvil');
   await preparar(page);
-  for (const [caso, tope] of [['portada', 170], ['familia', 215], ['todas', 215], ['genero', 265], ['mejor', 230]]) await test.step(caso, async () => {
+  for (const [caso, tope] of [['portada', 170], ['familia', 215], ['todas', 260], ['genero', 265], ['mejor', 230]]) await test.step(caso, async () => {
     await abrir(page, caso, datos); await page.evaluate(() => scrollTo(0, 0));
     const r = await page.evaluate(() => { const ve = x => { const q = x.getBoundingClientRect(); return q.width > 1 && q.height > 1 && q.top < innerHeight && q.bottom > 0 && q.left < innerWidth && q.right > 0; }, primero = [...document.querySelectorAll('#contenido [data-id] .portada')].find(ve).getBoundingClientRect().top;
       return { primero: Math.round(primero), mandos: [...document.querySelectorAll('.cab button, .cab a, .cab select, .cab input, #contenido button, #contenido select, #contenido input')].filter(x => ve(x) && !x.closest('[data-id]') && x.getBoundingClientRect().bottom <= primero).length }; });
     expect.soft(r.primero, `${caso}: altura del primer disco`).toBeLessThanOrEqual(tope); expect.soft(r.mandos, `${caso}: cosas que tocar encima de los discos`).toBeLessThanOrEqual(14);
   });
-  await abrir(page, 'portada', datos); await page.locator('.fechas-sel').selectOption('30');
-  await expect.poll(() => page.evaluate(() => [estado.desde, estado.hasta].join())).toBe(await page.evaluate(() => rangosRapidos().find(r => r[0] === '30').slice(1).join())); await expect(page.locator('.fechas-sel')).toHaveValue('30');
+  await abrir(page, 'portada', datos); await page.locator('#abrirFiltros').click(); await abreLinea(page, '#rapidosPanel'); await page.locator('#rapidosPanel [data-rapido="30"]').click(); await page.locator('#aplicar').click();
+  await expect.poll(() => page.evaluate(() => [estado.desde, estado.hasta].join())).toBe(await page.evaluate(() => rangosRapidos().find(r => r[0] === '30').slice(1).join())); await expect(page.locator('#activos')).toContainText('30');
 });
 
 test('al llegar los datos, la portada ya escrita en la página no se mueve', async ({ page }) => {

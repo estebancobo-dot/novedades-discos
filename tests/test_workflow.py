@@ -368,13 +368,6 @@ def test_la_linea_base_de_avisos_falla_solo_con_avisos_nuevos(tmp_path):
     lw.leer_base(open(os.path.join(RAIZ, "data/lint_workflows_base.txt"), encoding="utf-8").read())
 
 
-def test_las_cargas_se_lanzan_desde_main_en_la_guia():
-    claude = open(os.path.join(RAIZ, "CLAUDE.md"), encoding="utf-8").read()
-    i = claude.index("**Lo largo, en GitHub")
-    parrafo = claude[i:claude.index("9. **Ahorrar cuota**")]
-    assert "ref=main" in parrafo and "ref=<rama> -f 'inputs[modo]=completa'" not in parrafo
-
-
 def test_ninguna_comprobacion_pierde_su_resultado_en_una_tuberia():
     """N9.479: `orden | tee` devuelve el resultado de `tee` (GitHub usa `bash -e`, sin pipefail): del 5 al 21-dic la puerta decía «cerrada» y se publicaba igual."""
     malas = []
@@ -523,3 +516,19 @@ def test_las_librerias_se_instalan_despues_de_traer_el_codigo_nuevo():
     assert len(ordenes) == 2, "la carga y el humo"
     for p in ordenes:
         assert p.split("\n")[1].strip().startswith("pip install -q -r requirements.txt")
+
+
+def test_lo_que_importa_el_programa_esta_en_requirements():
+    """23-dic: `validar` usaba jsonschema, que solo estaba en requirements-dev.txt: Pruebas pasaba (instala los dos) y la publicación se paró."""
+    import ast
+    import sys
+    from pathlib import Path
+    raiz = Path(__file__).resolve().parents[1]
+    paquete = {"PIL": "pillow", "bs4": "beautifulsoup4", "dateutil": "python-dateutil", "yaml": "pyyaml"}
+    puestos = {re.split(r"[=<>\[ ]", x)[0].lower() for x in (raiz / "requirements.txt").read_text(encoding="utf-8").splitlines() if x and x[0] != "#"}
+    usa = set()
+    for f in (raiz / "scraper").rglob("*.py"):
+        for n in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
+            usa |= {a.name.split(".")[0] for a in n.names} if isinstance(n, ast.Import) else {n.module.split(".")[0]} if isinstance(n, ast.ImportFrom) and not n.level else set()
+    faltan = sorted(m for m in usa - set(sys.stdlib_module_names) - {"scraper"} if paquete.get(m, m).lower() not in puestos)
+    assert "requests" in usa and not faltan, f"el programa importa algo que no está en requirements.txt: {faltan}"

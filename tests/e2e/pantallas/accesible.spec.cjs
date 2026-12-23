@@ -1,6 +1,6 @@
 // N9.521/N9.553: contraste, tamaño de lo que se toca, nombres y foco de cada pantalla con axe-core, en oscuro (móvil), en claro (móvil estrecho) y en
 // escritorio. Antes era una medida del 13-dic guardada en un fichero: un contraste roto hoy no la ponía en rojo.
-const { test, expect, CASOS, preparar, abrir } = require('./web.cjs');
+const { test, expect, CASOS, preparar, abrir, abreBuscar } = require('./web.cjs');
 const AXE = require.resolve('axe-core/axe.min.js'), NORMAS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 test.beforeEach(({}, info) => test.skip(info.project.name === 'movil-en' || !!process.env.URL, 'el idioma no cambia los colores, y la publicada es la misma web'));
 
@@ -16,8 +16,8 @@ for (const caso of Object.keys(CASOS)) test(`${caso}: se lee y se toca bien (axe
 test('la ficha, el buscador, los géneros y los filtros se leen y se tocan bien (axe)', async ({ page, datos }) => {
   await preparar(page);
   await page.goto('./#disco=' + datos.top[0].id); await page.locator('#ficha[open] .f-titulo').waitFor(); await sinFallos(page, 'ficha');
-  await abrir(page, 'portada', datos); await page.locator('#q').fill('love'); await page.locator('#sugerencias [role=option]').first().waitFor(); await sinFallos(page, 'buscador');
-  await abrir(page, 'portada', datos); await page.locator('[data-generos]').first().click(); await page.locator('.genero').first().waitFor(); await sinFallos(page, 'géneros');
+  await abrir(page, 'portada', datos); await abreBuscar(page); await page.locator('#q').fill('love'); await page.locator('#sugerencias [role=option]').first().waitFor(); await sinFallos(page, 'buscador');
+  await abrir(page, 'portada', datos); await page.locator('#secExplorar').click(); await page.locator('.genero').first().waitFor(); await sinFallos(page, 'géneros');
 });
 test('con el teclado siempre se ve dónde se está', async ({ page, datos }) => {
   await preparar(page); await abrir(page, 'portada', datos);
