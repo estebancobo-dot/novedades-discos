@@ -49,10 +49,24 @@
    "cache_nuevos": 0
   },
   "mapear": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-23T12:21:02+00:00",
    "segundos": 0,
-   "estimado_seg": 3
+   "estimado_seg": 3,
+   "fin": "2026-12-23T12:21:05+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -100.0,
+   "unidades": {
+    "hechas": 0,
+    "total": 0,
+    "muestras": [
+     [
+      0.4,
+      0
+     ]
+    ]
+   },
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
