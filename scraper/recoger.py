@@ -602,7 +602,8 @@ def fase_reglas(c):
                 and normalizar(grupo[0].titulo) == normalizar(grupo[0].artista):
             d["mb"], m, d["mb_artistas"] = None, {}, d.get("mb_artistas")
             fmb, exacta_mb, fmb_fin = None, False, None
-        if fmb and exacta_mb:
+        relleno = fmb and (fmb.month, fmb.day) == (1, 1) and d["fecha_fuente"] and d["fecha_fuente"].year == fmb.year      # N9.593: «1 de enero» es «este año»
+        if fmb and exacta_mb and not relleno:
             fecha, exacta, origen = fmb, True, "musicbrainz"
         elif d["fecha_fuente"]:
             fecha, exacta, origen = d["fecha_fuente"], True, "fuente"

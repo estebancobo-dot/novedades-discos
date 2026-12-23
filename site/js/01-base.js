@@ -239,8 +239,10 @@ let FECHA_DATOS = "";
 const fechaMovil = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const hoyWeb = datos => { const real = fechaMovil(), dias = (comoFecha(real) - comoFecha(datos)) / 864e5; return dias > 0 && dias <= 90 ? real : datos; };
 const comoFecha = iso => new Date(iso.slice(0, 10) + "T12:00:00Z");
+// N9.593: un 1 de enero sin día seguro es que solo se sabe el año: se enseña el año, no «ene»
+const fechaAprox = iso => iso.endsWith("-01-01") ? iso.slice(0, 4) : FMT.mes.format(comoFecha(iso));
 function fechaLarga(iso, exacta = true) {
-  return exacta ? FMT.larga.format(comoFecha(iso)) : t("fecha.aprox", { mes: FMT.mes.format(comoFecha(iso)) });
+  return exacta ? FMT.larga.format(comoFecha(iso)) : t("fecha.aprox", { mes: fechaAprox(iso) });
 }
 // N9.28: antigüedad relativa respecto a la fecha de los datos («hace 4 d»); la fecha completa se sigue mostrando
 function haceCuanto(iso) {

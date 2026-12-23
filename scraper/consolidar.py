@@ -16,6 +16,7 @@ import re
 from collections import defaultdict
 
 from .config import cargar_yaml, ruta
+from .fusion import de_relleno
 from .resenas import completar_resenas
 from .util import clave_nombre, fraccion_no_latina, normalizar, similitud
 
@@ -116,11 +117,11 @@ def _solo_resenas_posterior(d: dict, q: dict, fa, fb) -> bool:
 
 def _artista_dentro_del_titular(discos: list[dict], dias: int, equivalentes: dict | None = None) -> list[dict]:
     """Un titular leído como artista («Gary Louris Reflects on Love and Time in» – «Dark Country») es el disco de verdad si el catálogo ya
-    tiene, identificado en MusicBrainz, ese mismo título de un artista cuyo nombre entero está dentro del titular: pasa a ser de ese artista
-    y se une a su ficha, con su reseña."""
+    tiene ese mismo título de un artista cuyo nombre entero está dentro del titular: pasa a ser de ese artista y se une a su ficha, con su reseña.
+    También une «Bob Corritore & Friends» con «Bob Corritore» (N9.574)."""
     por_titulo = defaultdict(list)
     for d in discos:
-        if d.get("mbid") and canon(d.get("titulo"), equivalentes):
+        if canon(d.get("titulo"), equivalentes):
             por_titulo[canon(d["titulo"], equivalentes)].append(d)
     out = []
     for d in discos:
@@ -129,8 +130,19 @@ def _artista_dentro_del_titular(discos: list[dict], dias: int, equivalentes: dic
             q for q in por_titulo.get(canon(d.get("titulo"), equivalentes), [])
             if len(normalizar(q.get("artista"))) >= 4 and f" {normalizar(q['artista'])} " in a and normalizar(q["artista"]) != a.strip()
             and _cerca(d, q, dias)]
-        out.append({**d, "artista": buenos[0]["artista"]} if len(buenos) == 1 else d)
+        out.append({**d, "artista": buenos[0]["artista"]} if len({clave_nombre(q["artista"]) for q in buenos}) == 1 else d)
     return out
+
+
+def sin_fecha_de_relleno(d: dict, dias: int = 30) -> dict:
+    """N9.593: un 1 de enero que solo significa «este año» («Eliza Gilkyson – Dark Ages», reseñado en agosto) pasa a la fecha de su primera reseña
+    de ese año, como aproximada. Si MusicBrainz dice el día, solo cuando nadie lo reseñó en el primer mes: hay discos que sí salen el 1 de enero."""
+    if not de_relleno(d):
+        return d
+    primera = min((r["fecha"] for r in d.get("resenas") or [] if (r.get("fecha") or "")[:4] == d["fecha"][:4]), default=None)
+    if not primera or (d.get("fecha_exacta") and (_fecha(primera) - _fecha(d["fecha"])).days < dias):
+        return d
+    return {**d, "fecha": primera, "fecha_exacta": False, "fecha_origen": "reseña"}
 
 
 def _cerca(d: dict, q: dict, dias: int) -> bool:
@@ -154,7 +166,7 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
         if m and clave_nombre(a) not in artistas - {clave_nombre(a)} and clave_nombre(m.group(1)) in artistas:
             d = {**d, "artista": m.group(1).strip(), "titulo": f"{m.group(2).strip()} {d.get('titulo') or ''}".strip()}
         reparados.append(d)
-    discos = _artista_dentro_del_titular(reparados, dias_identico, equivalentes)
+    discos = _artista_dentro_del_titular([sin_fecha_de_relleno(d) for d in reparados], dias_identico, equivalentes)
     # 1) mismo MBID
     por_mbid, sin_mbid = {}, []
     for d in discos:

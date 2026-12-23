@@ -36,7 +36,7 @@ function cajaNota(d, extra = "") {
   return d.nota != null ? `<span class="nota-caja ${claseNota(d.nota)}${extra}" title="${esc(t("nota.media_de", { n: d.n_notas }))}">${nota1(d.nota)}</span>` : "";
 }
 function fechaCorta(iso) { return FMT.corta.format(comoFecha(iso)); }
-const fechaDisco = d => d.fecha_exacta === false ? FMT.mes.format(comoFecha(d.fecha)) : fechaCorta(d.fecha);      // N9.484: si solo se sabe el mes, no se enseña un día
+const fechaDisco = d => d.fecha_exacta === false ? fechaAprox(d.fecha) : fechaCorta(d.fecha);      // N9.484: si solo se sabe el mes, no se enseña un día
 
 // N9.119: en la vista de lista la portada mide 88 px (styles.css), no lo que mide una tarjeta de la rejilla: así el navegador elige la copia pequeña
 const TAMANOS_LISTA = "88px";
