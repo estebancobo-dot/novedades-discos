@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-23 16:54 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T15:05:37+00:00.
+Escrito solo el 2026-12-23 16:54 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T16:54:32+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 357 de 372 en verde (**96 %**) · 🟡 aviso 8 · 🔴 fallo 2 · ⚫ sin comprobar 5
-- **Tus peticiones del chat**: 164 de 237 cumplidas (**69 %**); 48 pendientes, 25 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Requisitos**: 359 de 372 en verde (**97 %**) · 🟡 aviso 7 · 🔴 fallo 1 · ⚫ sin comprobar 5
+- **Tus peticiones del chat**: 174 de 238 cumplidas (**73 %**); 39 pendientes, 25 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 
 ## En marcha
@@ -26,8 +26,7 @@ Escrito solo el 2026-12-23 16:54 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 16 validaciones seguidas en rojo)
-- 🔴 P15: Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía — lo arregla N9.572 (lleva 16 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 17 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
@@ -59,20 +58,13 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q115 (mensaje 205): Por qué las fases son así, qué hacen las apps profesionales, qué frameworks, proyectos de GitHub, persistencia, tolerancia a fallos y modelos se usan; cómo saber cuántos discos se publican en el mundo cada día, cuáles nos aplican y de ahí información normal, críticas e información especialista — falta N0.19
 - Q163 (mensaje 324): Persistencia en ficheros de texto guardados en git en 2026 es absurda; los cambios explicados son cosméticos, no profundos ni profesionales; exige análisis a fondo de la parte de datos nueva — falta N9.101
 - Q166 (mensaje 335): La web nueva: ¿está terminada y en main? Siguen tardando las imágenes en listados, ficha (álbumes similares), artistas, y al recargar sigue el parpadeo — falta N9.104
-- Q170 (mensaje 362): En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes similares salen tarde, lentos y pequeños; la foto redonda del artista y la discografía salen muy pequeñas; hay parpadeo y la navegación no es fluida — falta N9.111, N9.114, N9.120
+- Q170 (mensaje 362): En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes similares salen tarde, lentos y pequeños; la foto redonda del artista y la discografía salen muy pequeñas; hay parpadeo y la navegación no es fluida — falta N9.120
 - Q172 (mensaje 374): Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hecho ya está subido — falta N9.120
 - Q179 (mensaje 423): Que copiar a la web las portadas de fuera y crear las miniaturas sea automático, sin tener que pedírselo — falta N9.481
 - Q190 (mensaje 436): Que aguante años de artistas, álbumes e información y entidades nuevas, en velocidad, búsqueda y cargas — falta N9.324, N9.327
 - Q191 (mensaje 437): Con 20 años de discos: filtrar 2014 por género y ordenarlo, un listado de sellos y una búsqueda como la de Spotify o Tidal — falta N9.492
 - Q193 (mensaje 439): La portada parpadea y no carga al bajar; todas las imágenes van lentas; navegación mala y lenta — falta N9.481
-- Q196 (mensaje 442): Revisar al completo los registros de los workflows de datos — falta N9.499
-- Q197 (mensaje 444): Las fotos salen lentas al bajar rápido y al abrir fichas; al recargar sigue el parpadeo — falta N9.500
-- Q198 (mensaje 444): Revisar en detalle cada fichero del código subido y saber por qué se llenan los recursos de GitHub — falta N9.500
-- Q199 (mensaje 445): Cuántos ficheros hay, si están revisados uno a uno por bloques funcionales y unidos a tareas; las imágenes se han rehecho más de 20 veces — falta N9.500
-- Q203 (mensaje 451): Que las imágenes vayan bien en todas las pantallas, no solo en el listado — falta N9.500
-- Q204 (mensaje 452): El listado y el resto de pantallas tardan en cargar: auditoría de todas — falta N9.500
-- Q205 (mensaje 453): No arreglar a medias ni improvisar: auditoría completa con causas, opciones y mejoras antes de tocar — falta N9.500
-- Q208 (mensaje 460): Revisar los pantallazos y las webs accesibles y resolver el tema de las imágenes al completo, de una vez — falta N9.503, N9.531
+- Q208 (mensaje 460): Revisar los pantallazos y las webs accesibles y resolver el tema de las imágenes al completo, de una vez — falta N9.503
 - Q211 (mensaje 464): Revisar código, pantallas propias, webs accesibles y pantallazos, mezclarlo todo y cerrar la carga de imágenes. Su móvil: Google Pixel 9a, Chrome o Brave, 5G o WiFi — falta N9.503
 - Q215 (mensaje 469): Nada a medias: si GitHub no puede guardar todos los ficheros al crecer, buscar otra solución — falta N9.503, N9.492
 - Q216 (mensaje 470): Sí a los repositorios de portadas de 2025 y 2026; y saber si Deezer deja copiar sus portadas a una web sin ánimo de lucro — falta N9.503
@@ -83,9 +75,7 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q224 (mensaje 488): Saber si es cierto lo de las tareas descartadas y repetidas (487: cómo se llegó a esa conclusión) — falta N9.101
 - Q225 (mensaje 489): Dejar la base de datos para más adelante, seguir en paralelo con las tareas que toquen y saber el estado: workflows, logs por revisar, ramas y qué hay en la web — falta N9.101
 - Q231 (mensaje 505): Que un año futuro (2027) avise pero no impida publicar la web; los años ya llegados siguen parando. Y saber por qué no se cargan más portadas — falta N9.503
-- Q232 (mensaje 506): Portadas vacías en el listado que la ficha sí tiene; recuadro al abrir un artista o un disco desde el buscador; la recarga parpadea y tarda; fotos con poca definición; en la página del artista no se sabe qué discos son los nuestros. Y qué queda de la web y de la carga de datos — falta N9.111, N9.596
-- Q234 (mensaje 510): Seguir en paralelo y avisar al publicar; saber si la revisión de datos, fases, workflows y cada fichero está hecha y tenida en cuenta, y el análisis de rediseño del código — falta N9.599
-- Q235 (mensaje 511): Revisar cada fichero de código, configuración, infraestructura y CI contra el estado del arte de hoy (librerías, frameworks, proyectos de GitHub, gratis y de pago, aplicaciones) y decidir si se cambia, en la web, los datos, el CI y la infraestructura — falta N9.600, N9.599
-- Q236 (mensaje 512): Saber si la ficha del disco y la del artista son siempre iguales o cambian según la información; si el análisis de uso, UX y navegación de la web está completo; y si la auditoría y el reanálisis de cada fichero están completos — falta N9.605, N9.600, N9.599
+- Q232 (mensaje 506): Portadas vacías en el listado que la ficha sí tiene; recuadro al abrir un artista o un disco desde el buscador; la recarga parpadea y tarda; fotos con poca definición; en la página del artista no se sabe qué discos son los nuestros. Y qué queda de la web y de la carga de datos — falta N9.596
 - Q237 (mensaje 513): Saber si se han leído enteros los registros de las cargas de datos lanzadas desde ayer, si funcionan o no y si se ha corregido lo que fallaba — falta N9.582, N9.572
-- Q238 (mensaje 515): Borrar de la rama de datos las fotos guardadas que la web ya no usa y seguir con las tareas de forma automática — falta N9.548, N9.596
+- Q238 (mensaje 515): Borrar de la rama de datos las fotos guardadas que la web ya no usa y seguir con las tareas de forma automática — falta N9.596
+- Q239 (mensaje 516): Seguir con las tareas y avisar cuando esté publicado — falta N9.609, N9.582
