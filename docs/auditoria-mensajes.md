@@ -2,15 +2,15 @@
 
 Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/peticiones.yaml` con sus requisitos y con la evidencia real de la última validación (comprobaciones de datos y prueba en navegador). **Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); naranja = falta la prueba; rojo = falla.**
 
-**164 de 238 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
+**174 de 239 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
 
 | Evidencia | Peticiones |
 |---|---:|
 | 🟢 navegador | 28 |
-| 🟡 solo datos | 136 |
+| 🟡 solo datos | 146 |
 | ⚪ sin comprobar: solo cita un requisito general | 25 |
 | 🟠 sin prueba | 6 |
-| ⏳ pendiente de una tarea | 34 |
+| ⏳ pendiente de una tarea | 25 |
 | 🔴 falla | 8 |
 | ⛔ rechazada por una regla tuya | 1 |
 
@@ -245,16 +245,16 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q193 | 439 | La portada parpadea y no carga al bajar; todas las imágenes van lentas; navegación mala y lenta | ⏳ pendiente de una tarea | P10 |
 | Q194 | 439 | Qué documentos se usan de verdad y por qué hay tantos | 🟡 solo datos | P10 |
 | Q195 | 440 | Permiso para repetir la publicación del arreglo del parpadeo | 🟡 solo datos | P10 |
-| Q196 | 442 | Revisar al completo los registros de los workflows de datos | ⏳ pendiente de una tarea | P10 |
-| Q197 | 444 | Las fotos salen lentas al bajar rápido y al abrir fichas; al recargar sigue el parpadeo | ⏳ pendiente de una tarea | P10 |
-| Q198 | 444 | Revisar en detalle cada fichero del código subido y saber por qué se llenan los recursos de GitHub | ⏳ pendiente de una tarea | P10 |
-| Q199 | 445 | Cuántos ficheros hay, si están revisados uno a uno por bloques funcionales y unidos a tareas; las imágenes se  | ⏳ pendiente de una tarea | P10 |
+| Q196 | 442 | Revisar al completo los registros de los workflows de datos | 🟡 solo datos | P10 |
+| Q197 | 444 | Las fotos salen lentas al bajar rápido y al abrir fichas; al recargar sigue el parpadeo | 🟡 solo datos | P10 |
+| Q198 | 444 | Revisar en detalle cada fichero del código subido y saber por qué se llenan los recursos de GitHub | 🟡 solo datos | P10 |
+| Q199 | 445 | Cuántos ficheros hay, si están revisados uno a uno por bloques funcionales y unidos a tareas; las imágenes se  | 🟡 solo datos | P10 |
 | Q200 | 446 | Revisar también todos los documentos (si sobran, su estructura y si se usan) y decir de cada fichero si está h | 🟡 solo datos | P10 |
 | Q201 | 448 | Ver en el chat la lista de tareas y que el trabajo avance de verdad entre mensajes | 🟡 solo datos | P10 |
 | Q202 | 450 | Hacer lo mejor con los documentos: mover o borrar los que no valgan y dejar solo los que sirvan al implementar | 🟡 solo datos | P10 |
-| Q203 | 451 | Que las imágenes vayan bien en todas las pantallas, no solo en el listado | ⏳ pendiente de una tarea | P10 |
-| Q204 | 452 | El listado y el resto de pantallas tardan en cargar: auditoría de todas | ⏳ pendiente de una tarea | P10 |
-| Q205 | 453 | No arreglar a medias ni improvisar: auditoría completa con causas, opciones y mejoras antes de tocar | ⏳ pendiente de una tarea | P10 |
+| Q203 | 451 | Que las imágenes vayan bien en todas las pantallas, no solo en el listado | 🟡 solo datos | P10 |
+| Q204 | 452 | El listado y el resto de pantallas tardan en cargar: auditoría de todas | 🟡 solo datos | P10 |
+| Q205 | 453 | No arreglar a medias ni improvisar: auditoría completa con causas, opciones y mejoras antes de tocar | 🟡 solo datos | P10 |
 | Q206 | 456 | Lanzar ayudantes en paralelo, acabar el análisis de todos los ficheros y documentos y dejar una lista de tarea | 🟡 solo datos | P10 |
 | Q207 | 459 | Fotos con soluciones conocidas y no código propio, y portadas grandes en listados y fichas y fotos grandes de  | 🟡 solo datos | P10 |
 | Q208 | 460 | Revisar los pantallazos y las webs accesibles y resolver el tema de las imágenes al completo, de una vez | ⏳ pendiente de una tarea | P10 |
@@ -283,11 +283,12 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q231 | 505 | Que un año futuro (2027) avise pero no impida publicar la web; los años ya llegados siguen parando. Y saber po | ⏳ pendiente de una tarea | P10 |
 | Q232 | 506 | Portadas vacías en el listado que la ficha sí tiene; recuadro al abrir un artista o un disco desde el buscador | ⏳ pendiente de una tarea | P9 |
 | Q233 | 507 | Cabecera más pequeña y con menos cosas; accesos directos; que la ficha del disco y la del artista sean iguales | 🟡 solo datos | P9 |
-| Q234 | 510 | Seguir en paralelo y avisar al publicar; saber si la revisión de datos, fases, workflows y cada fichero está h | ⏳ pendiente de una tarea | P10 |
-| Q235 | 511 | Revisar cada fichero de código, configuración, infraestructura y CI contra el estado del arte de hoy (librería | ⏳ pendiente de una tarea | P10 |
-| Q236 | 512 | Saber si la ficha del disco y la del artista son siempre iguales o cambian según la información; si el análisi | ⏳ pendiente de una tarea | P10 |
+| Q234 | 510 | Seguir en paralelo y avisar al publicar; saber si la revisión de datos, fases, workflows y cada fichero está h | 🟡 solo datos | P10 |
+| Q235 | 511 | Revisar cada fichero de código, configuración, infraestructura y CI contra el estado del arte de hoy (librería | 🟡 solo datos | P10 |
+| Q236 | 512 | Saber si la ficha del disco y la del artista son siempre iguales o cambian según la información; si el análisi | 🟡 solo datos | P10 |
 | Q237 | 513 | Saber si se han leído enteros los registros de las cargas de datos lanzadas desde ayer, si funcionan o no y si | ⏳ pendiente de una tarea | P10 |
 | Q238 | 515 | Borrar de la rama de datos las fotos guardadas que la web ya no usa y seguir con las tareas de forma automátic | ⏳ pendiente de una tarea | P10 |
+| Q239 | 516 | Seguir con las tareas y avisar cuando esté publicado | ⏳ pendiente de una tarea | P10 |
 
 ## Mensajes que no piden nada (288)
 
