@@ -2,6 +2,10 @@
 
 **Qué sigue:** `python -m scraper.tareas --siguiente`. Enseña la tarea, qué documento leer antes y cómo se comprueba. La lista entera, en orden, está en `docs/tareas.md`.
 
+**Cierre de esta fase (mensaje 528).** Orden: (1) rediseño publicado y mirado en vivo: N9.611 a N9.614, N9.616 y N9.618; (2) web que falta: N9.615, N9.619 (sello con identificador) y después N9.617, N9.503 y N9.596;
+(3) datos, con **una sola carga al final y avisando antes**: N9.620, N9.603, N9.572, N0.27; (4) orden del código: N9.625, N9.623; (5) cierre: N9.621, N9.622, N9.626. Fuera de la fase: N9.101, N9.324 y N9.624 (base de datos y más años, «más adelante»),
+N9.562 (cuando el usuario dé la web por terminada) y las seis decisiones suyas. La fase siguiente revisa **todo** uno a uno, sin muestras al azar.
+
 **Mensaje 524 (23-dic):** no había modelo escrito. Ahora `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
 **Rediseño (mensajes 517 a 523), en una sola subida:** cabecera de una fila, «Explorar», Filtros en líneas plegadas, «Escuchar» como botón principal, «atrás» que cierra lo de encima. Falta: seguir sellos (N9.617) y el parpadeo (N9.615).
 Publicadas y comprobadas en vivo el 23-dic: fotos enteras y las dos flechas de volver iguales (N9.612, N9.616).
