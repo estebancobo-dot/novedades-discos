@@ -129,7 +129,7 @@ jobs:
         if: matrix.parte == 'iphone'
         run: |
           # la descarga de WebKit se cuelga a veces (22-dic): dos intentos con tope; si no llega, se avisa y no se para una subida por eso
-          for i in 1 2; do timeout 180 npx playwright install --with-deps webkit && listo=1 && break; done
+          for i in 1 2; do echo "intento $i"; timeout 180 npx playwright install --with-deps webkit && listo=1 && break; done
           if [ -z "${listo:-}" ]; then echo "::warning title=iPhone sin probar::no se pudo descargar WebKit"; exit 0; fi
           npx playwright test -c tests/e2e/pantallas --project=iphone
       - name: Informe con capturas de lo que falla

@@ -484,9 +484,10 @@ fuentes:
     desde: "New Releases (CDs + Vinyl)"
     hasta: "Reissues (CDs + Vinyl)"
   patrones:
-    - '^(?P<artista>[^|\n*]+?)\s*\|\s*“(?P<titulo>[^”\n]+)”\s*(?:\((?P<extra>[^\n]*)\))?\s*\|\s*(?P<sello>[^|\n]+)$'
-    # N9.582: desde el 13-nov-2026 es una rejilla (Artist · Title and release details · Label): artista, disco y sello, sin barras
-    - '^(?P<artista>[^|“”\n]{1,120}?)\s*\n?\s*“(?P<titulo>[^”\n]+)”[ ]*(?:\((?P<extra>[^\n]*)\))?\s*\n?\s*(?P<sello>[^|“”\n]{1,120})$'
+    # N9.582: desde el 13-nov-2026 detrás de los paréntesis pone «Buy nowDiscography» (texto real de la carga 51333819471)
+    - '^(?P<artista>[^|\n*]+?)\s*\|\s*“(?P<titulo>[^”\n]+)”[^|\n(]*(?:\((?P<extra>[^|\n]*)\))?[^|\n]*\|\s*(?P<sello>[^|\n]+)$'
+    # y la página de la semana en curso va en casillas: artista, disco y sello, cada uno en su línea
+    - '^(?P<artista>[^|“”\n]{1,120})\n“(?P<titulo>[^”\n]+)”[^|\n(]*(?:\((?P<extra>[^|\n]*)\))?[^|\n]*\n(?P<sello>[^|“”\n]{1,120})$'
 
 - id: wikipedia
   nombre: Wikipedia – List of albums
