@@ -1,7 +1,7 @@
 {
  "cuenta": {
-  "datos": 130,
-  "fallo": 10,
+  "datos": 134,
+  "fallo": 9,
   "navegador": 28,
   "sin_prueba": 6,
   "rechazada": 1,
@@ -657,10 +657,10 @@
     "P5",
     "R36"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "R37 · ejecucion_sin_parar: ok (datos)",
-    "R38 · modulos_con_prueba: aviso",
+    "R38 · modulos_con_prueba: ok (datos)",
     "R39 · rendimiento_movil: ok (datos)",
     "R12 · llm_sin_pago: ok (datos)",
     "R32 · web:mi_lista: pasa en el navegador",
@@ -2665,10 +2665,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.476"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -2679,10 +2678,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.476"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -2693,10 +2691,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.477"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3432,6 +3429,48 @@
    "nivel": "datos",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q231",
+   "mensaje": 505,
+   "tambien": [],
+   "pide": "Que un año futuro (2027) avise pero no impida publicar la web; los años ya llegados siguen parando. Y saber por qué no se cargan más portadas",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.503"
+   ]
+  },
+  {
+   "id": "Q232",
+   "mensaje": 506,
+   "tambien": [],
+   "pide": "Portadas vacías en el listado que la ficha sí tiene; recuadro al abrir un artista o un disco desde el buscador; la recarga parpadea y tarda; fotos con poca definición; en la página del artista no se sabe qué discos son los nuestros. Y qué queda de la web y de la carga de datos",
+   "requisitos": [
+    "P9"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P9 · peticiones_registradas: ok (datos)",
+    "faltan N9.595, N9.111, N9.596"
+   ]
+  },
+  {
+   "id": "Q233",
+   "mensaje": 507,
+   "tambien": [],
+   "pide": "Cabecera más pequeña y con menos cosas; accesos directos; que la ficha del disco y la del artista sean iguales, y saber por qué se hicieron distintas. Seguir con las tareas y avisar cuando esté publicado",
+   "requisitos": [
+    "P9"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P9 · peticiones_registradas: ok (datos)",
+    "faltan N9.597, N9.598"
    ]
   }
  ]
