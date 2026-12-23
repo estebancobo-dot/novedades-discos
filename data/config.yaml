@@ -258,6 +258,7 @@ consolidacion:
   similitud_titulo: 0.95        # mismo artista y título casi igual (erratas, espacios)
   dias_maximos: 45              # ...y fechas a menos de N días
   dias_maximos_titulo_identico: 200   # título idéntico (sin abreviaturas, espacios ni signos): una fuente da la fecha del anuncio
+  dias_maximos_subtitulo: 60    # N9.606: «Fire & Dust» y «Fire & Dust: A Woody Guthrie Story», o con el nombre del grupo delante
   etiquetas_no_nuevo: '(?i)^\s*(reissues?|box ?sets?|compilations?|remaster(s|ed)?|anthology)\s*$'   # etiqueta de la propia fuente
   descartar_ampliaciones: true      # "Título (In Full Bloom)" que sale meses después de "Título": no es disco nuevo
   dias_minimos_ampliacion: 30

@@ -53,3 +53,11 @@ test('discos al azar, buscados por su título y su artista, aparecen', async ({ 
     await expect.soft(page.locator(`#contenido [data-id="${d.id}"]`).first(), `buscar «${q}»`).toBeAttached({ timeout: 8000 });
   }
 });
+
+test('lo que se llama justo como lo que se busca sale primero', async ({ page }) => {      // N9.607: «TEN – TEN» salía detrás de 30 discos
+  await preparar(page);
+  for (const [q, id] of [['TEN TEN', 'ten-ten'], ['ten', 'ten-ten'], ['Weezer Weezer', 'weezer-weezer']]) {
+    await page.goto('./?q=' + encodeURIComponent(q)); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS);
+    await expect.poll(() => page.locator('#contenido [data-id]').evaluateAll(l => l.slice(0, 4).map(x => x.dataset.id)), q).toContain(id);
+  }
+});

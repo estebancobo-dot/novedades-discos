@@ -645,7 +645,7 @@ def main():
     cons = config.get("consolidacion") or {}
     equivalentes = {normalizar(k): normalizar(v) for k, v in (cons.get("titulos_equivalentes") or {}).items()}
     discos, uniones = unir_duplicados(discos, float(cons.get("similitud_titulo", 0.95)), int(cons.get("dias_maximos", 45)),
-                                      int(cons.get("dias_maximos_titulo_identico", 200)), equivalentes)
+                                      int(cons.get("dias_maximos_titulo_identico", 200)), equivalentes, int(cons.get("dias_maximos_subtitulo", 60)))
     ampliadas = ampliaciones(discos, int(cons.get("dias_minimos_ampliacion", 30)), equivalentes) \
         if cons.get("descartar_ampliaciones", True) else {}
     nuevos = []

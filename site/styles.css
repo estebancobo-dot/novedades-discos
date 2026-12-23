@@ -788,7 +788,7 @@ dialog#ficha .ampliada .amp-x { position: absolute; top: 8px; right: 8px; width:
 input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--acento); flex: none; }
 label.con-resenas { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
 .info { min-width: 34px; min-height: 34px; display: inline-grid; place-items: center; }      /* N9.7: la «i» de cada subgénero (era 17×19) */
-.ico-i { display: inline-grid; place-items: center; vertical-align: middle; width: 16px; height: 16px; border: 1.5px solid; border-radius: 50%; font: 700 11px/1 var(--serif); }      /* N9.604: dibujada; «ⓘ» no está en todas las letras y salía un cuadrado roto */
+.ico-i { display: inline-grid; place-items: center; vertical-align: middle; width: 18px; height: 18px; border: 1.5px solid; border-radius: 50%; font: 700 13px/1 var(--serif); }      /* N9.604: dibujada; «ⓘ» no está en todas las letras y salía un cuadrado roto */
 
 /* N9.3: degradado en el borde de las pestañas de familia cuando hay más fuera de la pantalla */
 .familias[data-mas~="der"] { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }

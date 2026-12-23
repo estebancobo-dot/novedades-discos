@@ -15,5 +15,7 @@ for (const [nombre, url] of Object.entries(PANTALLAS))
     if (nombre === 'ficha') await expect(page.locator('#ficha')).toBeVisible();
     // la letra de prueba puede llegar después de centrar el género elegido (en un teléfono ya está puesta): se vuelve a centrar
     await page.evaluate(async () => { await document.fonts.ready; const n = document.querySelector('#familias'), a = n.querySelector('[aria-selected="true"]'); n.scrollLeft = a ? a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2 : 0; });
+    // la estrella no está en la letra de prueba: cada máquina la saca de otra letra suya
+    await page.evaluate(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (w.nextNode()) if (w.currentNode.data.includes('★')) w.currentNode.data = w.currentNode.data.replace(/★ ?/g, ''); });
     await expect(page).toHaveScreenshot(`${nombre}.png`);
   });
