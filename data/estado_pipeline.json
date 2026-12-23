@@ -5709,6 +5709,12 @@
    "pasadas": 1,
    "desviacion_pct": 7.0,
    "cache_nuevos": 0
+  },
+  "referencias": {
+   "estado": "en_curso",
+   "inicio": "2026-12-23T04:03:28+00:00",
+   "segundos": 0,
+   "estimado_seg": 646
   }
  },
  "ejecucion": {
