@@ -103,6 +103,12 @@ jobs:
         env:
           PAGINA: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
         run: node tests/e2e/publicada.cjs "$PAGINA"
+      - name: Primera visita con un móvil lento y artista directo (N9.625)
+        if: "!cancelled() && (steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url)"
+        env:
+          PAGINA: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
+          PERFILES: movil_medio,movil_lento
+        run: node tests/e2e/rendimiento.cjs "$PAGINA"
       - name: Todas las pantallas de la web publicada, en español e inglés (N9.565)
         if: "!cancelled() && (steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url)"
         env:

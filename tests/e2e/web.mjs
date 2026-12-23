@@ -3098,9 +3098,6 @@ if (corre('C') && art88) {
   const r = await p.evaluate(() => { const m = document.querySelector('main').getBoundingClientRect(), i = document.querySelector('.a-izq').getBoundingClientRect(), d = document.querySelector('.a-der').getBoundingClientRect(), c = document.querySelector('.artista-cab').getBoundingClientRect();
     return { ancho: Math.round(m.width), dosCol: d.left >= i.right - 1 && Math.abs(d.top - i.top) < 40, cab: Math.round(c.height), desborda: document.documentElement.scrollWidth - innerWidth }; });
   comprobar(r.ancho <= 1040 + 1 && r.dosCol && r.desborda <= 0, `N9.88 (A13): a 1280 px el contenido mide ${r.ancho} px (≤ 1040), cabecera en dos columnas (${r.dosCol}) de ${r.cab} px, sin desborde`, 'X129');
-  const presup = fs.readFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../data/presupuesto_rendimiento.yaml'), 'utf8');
-  const rend = fs.readFileSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), 'rendimiento.cjs'), 'utf8');
-  comprobar(/artista_kb_max:\s*1229/.test(presup) && /artista_lcp_ms_max:\s*2500/.test(presup) && /artista_directo/.test(rend), 'N9.88 (A14): el presupuesto del artista (≤ 1,2 MB y LCP ≤ 2,5 s) está en data/presupuesto_rendimiento.yaml y rendimiento.cjs mide «artista_directo»', 'X129');
   await ctx.close();
 }
 // X130 (A15): contraste real (axe-core) en la página del artista, con «★ Destacado» y «Directo» a la vista, en móvil y escritorio

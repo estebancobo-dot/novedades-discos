@@ -106,9 +106,9 @@ falla al 90 %. Cloudflare Pages gratis no vale: 20.000 ficheros como máximo y h
 **Lección**: cada mejora medida en un solo caso (deslizar a tope) estropeó el normal. Medir siempre a ritmo normal, con red lenta y también con copias propias.
 
 ### Qué se mide solo
-En cada subida: `web.mjs` en tres partes, `fluidez.cjs` tres veces, `vitales.cjs` (tiempos + axe en portada, ficha y artista) y WebKit informativo. Tras publicar: `publicada.cjs` contra la web real.
+En cada subida: `web.mjs` en tres partes, `fluidez.cjs` tres veces, `vitales.cjs` (tiempos + axe en portada, ficha y artista) y WebKit informativo. Tras publicar: `publicada.cjs` y `rendimiento.cjs` (primera visita con móvil lento y artista directo) contra la web real.
 Con Playwright Test (`pantallas/`), en dos idiomas y tres tamaños: cada pantalla en sus cuatro vistas, contraste, tamaños y foco con axe-core (`accesible.spec.cjs`) y las funciones que nadie más usa (`funciones.spec.cjs`).
-A mano, a propósito: `rendimiento.cjs` (móvil lento). Cualquier otro sin lanzar pone `tests/test_workflow.py` en rojo.
+Un guion que no lance nadie pone `tests/test_workflow.py` en rojo.
 
 ### Decisiones: lo adoptado de otras webs
 Nota en caja con palabra y barra (Metacritic); datos etiqueta → valor (AllMusic); orden por fama y listas de medios por año (AOTY); reseñas a 6 y listas a 5 plegadas; Escuchar y Comprar antes de la crítica
@@ -423,7 +423,7 @@ hoja de Filtros de casi ocho pantallas: ahora están en Mi música. Un disco que
 | Calendario y próximos: tiempo y miniaturas | Que las fotos están pintadas (`listados`); el tiempo, no |
 | Año 2025 y listas de 2025: tiempo y fotos | N4.19 cambia de pestaña y mira nombres. En los datos de hoy, 5.460 de los 9.204 discos de 2025 (59 %) aún traen la foto de otra web, no copia propia |
 | Lo mejor, un género, resultados de búsqueda: fotos | Que las fotos están pintadas (`listados`); el tiempo, no |
-| Primera visita con móvil lento (1,6 Mbit/s) | Solo `rendimiento.cjs`, que no lanza nadie. X55 aplica esa red con la portada ya cargada |
+| Primera visita con móvil lento (1,6 Mbit/s) | `rendimiento.cjs` tras cada publicación (23-dic: 3,6 s; 302 KB nuestros) |
 | Recarga estando en un artista, una ficha, un filtro o Mi música | Que los datos siguen (C6, :2017), no el tiempo ni el salto |
 | Volver atrás con las fotos puestas | Nodos iguales, no fotos pintadas. fluidez mira destellos al volver, sin red frenada |
 | Segunda visita con la caché de la web (service worker) | `sw.cjs`, que está rota y no la lanza nadie. `publicada.cjs:94` la activa en la recarga, pero no mira la caché de fotos |
