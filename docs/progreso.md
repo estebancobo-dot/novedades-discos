@@ -7,7 +7,7 @@
 N9.562 (cuando el usuario dé la web por terminada) y las seis decisiones suyas. La fase siguiente revisa **todo** uno a uno, sin muestras al azar.
 
 **Mensaje 524 (23-dic):** no había modelo escrito. Ahora `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
-**Rediseño (mensajes 517 a 523), en una sola subida:** cabecera de una fila, «Explorar», Filtros en líneas plegadas, «Escuchar» como botón principal, «atrás» que cierra lo de encima. Falta: seguir sellos (N9.617) y el parpadeo (N9.615).
+**Rediseño (mensajes 517 a 523): publicado el 23-dic a las 17:49 UTC y recorrido en vivo**; falta que el usuario lo acepte. Detrás va la página del sello y seguir sellos (N9.617, N9.619). Falta el parpadeo (N9.615).
 Publicadas y comprobadas en vivo el 23-dic: fotos enteras y las dos flechas de volver iguales (N9.612, N9.616).
 
 **Hecho hoy:** repaso de todos los ficheros de código, configuración, procesos, documentos y pruebas (`data/revision_ficheros.yaml`); de 664 tareas abiertas a 45, cada una decidida con su motivo
