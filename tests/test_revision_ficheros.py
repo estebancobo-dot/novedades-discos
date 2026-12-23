@@ -37,3 +37,17 @@ def test_lo_que_hay_que_cambiar_tiene_una_tarea_abierta():
     vivas = {t["id"] for t in abiertas(cargar())}
     sin = [f for f, x in _apuntados() if x.get("veredicto") not in (None, "se_queda") and not vivas & set(x.get("tareas") or [])]
     assert not sin, f"marcados para cambiar y sin tarea abierta: {sin}"
+
+
+def test_lo_que_cambia_despues_de_leerse_se_ve():
+    """N9.621: decía «93 han cambiado» contado a mano y eran 226 de 340."""
+    from scraper import estado, repaso
+    h = repaso.huella(b"hola\n")
+    assert h == subprocess.run(["git", "hash-object", "--stdin"], input=b"hola\n", capture_output=True, check=True).stdout.decode()[:10]
+    lista = {"registros": ["r"], "bloques": {"b": {"a": {"leido": "x", "huella": h}, "c": {"leido": "x", "huella": h}, "r": {"leido": "x"}, "p": {"leido": None}}}}
+    assert repaso.releer(lista, lambda f: b"hola\n" if f == "a" else b"otra") == (["c"], 2)
+    linea = '    a.py: {leido: 2026-01-01, huella: "0000000000", veredicto: se_queda}'
+    assert repaso.apuntar(linea, "a.py", h, "2026-02-02") == f'    a.py: {{leido: 2026-02-02, huella: "{h}", veredicto: se_queda}}'
+    assert "1 de los 2 ficheros han cambiado" in estado.texto_estado({}, None, [], [], "hoy", repaso=(["c"], 2))
+    datos = yaml.safe_load((RAIZ / repaso.LISTA).read_text(encoding="utf-8"))
+    assert not [f for f, x in _apuntados() if x.get("leido") and not x.get("huella") and f not in datos["registros"]], "leídos sin huella: python -m scraper.repaso --leido FICHERO"

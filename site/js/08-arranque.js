@@ -3,7 +3,8 @@
 // Script clásico (no módulo): comparte el ámbito global con los demás de site/js/ (se cargan en este orden desde index.html); N9.110.
 
 // ------------------------------------------------------------ eventos
-function eventos() {
+// tocar un disco, un artista o un enlace de la pantalla
+function eventosContenido() {
   // N3.6: al apoyar el dedo (o pasar el ratón) sobre un disco ya se piden su detalle y su portada grande, antes de abrirlo
   const precargarFicha = e => { const b = e.target.closest?.("[data-id]"); const d = b && POR_ID[b.dataset.id]; if (!d || d._precargado) return; d._precargado = true;
     if (!d._detalle) cargarDetalle(d).catch(() => {}); const u = urlGrande(d.portada_grande); if (u) new Image().src = u; };
@@ -25,6 +26,9 @@ function eventos() {
     const ol = e.target.closest("[data-olvidar]"); if (ol) { delete MI_LISTA[ol.dataset.olvidar]; local.set("milista", MI_LISTA); MIS_ARTISTAS = null; actualizar(); return; }
     const x = e.target.closest(".tarjeta, .abre-ficha, [data-abrir]"); if (x) abrirFicha(x.dataset.id || x.dataset.abrir);
   });
+}
+// la caja de buscar y sus sugerencias
+function eventosBuscador() {
   $("#q").value = estado.q;
   $("#q").addEventListener("focus", cargarNombres);          // N9.491
   $("#q").addEventListener("input", e => {
@@ -59,6 +63,9 @@ function eventos() {
   $("#sugerencias").addEventListener("click", e => { const li = e.target.closest("[role=option]"); if (li) elegirSugerencia(li); });
   $("#q").addEventListener("blur", () => setTimeout(cerrarSugerencias, 150));
   $("#buscaSub").addEventListener("input", filtrarSubs);
+}
+// abrir y cerrar el panel de filtros
+function eventosPanel() {
   const panel = $("#panel");
   // con el panel abierto la página de detrás no se desplaza (en el móvil, deslizar dentro del panel
   // movía la lista de fondo y el panel se descolocaba respecto al dedo)
@@ -80,6 +87,9 @@ function eventos() {
   $("#aplicar").onclick = () => cerrar();
   panel.addEventListener("click", e => { if (e.target === panel) cerrar(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) cerrar(); });
+}
+// seguir artistas y sellos; flechas en la ficha
+function eventosSeguir() {
   // G4: seguir / dejar de seguir a un artista (en la ficha y en su página); se actualizan todos sus botones
   document.addEventListener("click", e => {
     const b = e.target.closest("button[data-seguir]"); if (!b) return;
@@ -101,6 +111,9 @@ function eventos() {
     const b = e.key === "ArrowLeft" ? $("#fAnterior", dlg) : e.key === "ArrowRight" ? $("#fSiguiente", dlg) : null;
     if (b && !b.disabled) { e.preventDefault(); b.click(); }
   });
+}
+// cada filtro del panel y quitar los activos
+function eventosFiltros() {
   $("#subgeneros").addEventListener("click", e => {
     const i = e.target.closest(".info");
     if (i) { const s = SUB[i.dataset.info]; const p = $("#subInfo"); p.hidden = false;
@@ -136,6 +149,9 @@ function eventos() {
     else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" || tipo === "pais" || tipo === "medio" ? "" : false;
     estado.tandas = 1; actualizar();
   };
+}
+// cómo y en qué orden se ven los discos; salidas de una pantalla vacía
+function eventosVista() {
   $("#contenido").addEventListener("change", e => { const v = e.target.closest?.("[data-vista-sel]"); if (v) ponerVista(v.value); });
   $("#contenido").addEventListener("change", e => { const o = e.target.closest?.("[data-orden-vista]"); if (!o) return; pasoFiltro(); estado.orden = o.value; estado.tandas = 1; actualizar(); });
   $("#orden").onchange = e => { estado.orden = e.target.value; estado.tandas = 1; actualizar(); };
@@ -151,6 +167,9 @@ function eventos() {
     const b = e.target.closest("[data-vacio-salida]"); if (!b) return;
     if (b.dataset.vacioSalida === "novedades") irSeccion("novedades"); else $("#limpiar").click();
   });
+}
+// secciones, pestañas con teclado, abrir el buscador y volver
+function eventosCabecera() {
   // N9.12: en escritorio (≥ 900 px) los 4 destinos van en la misma fila que la marca y el buscador (una sola barra); en móvil siguen abajo
   const mq900 = matchMedia("(min-width: 900px)"), navSec = $("#secciones");
   const colocarSecciones = () => { if (mq900.matches) { if (navSec.parentNode !== $(".cab-fila")) $(".marca").after(navSec); }
@@ -176,7 +195,9 @@ function eventos() {
     const de = paginaActual()?.[0] || ""; if (!/^(sub:|sello)/.test(de)) return irSeccion("novedades");      // quien llega por un enlace no tiene pasos: un género sube a Géneros y un sello a Sellos
     irSeccion("explorar"); if (de === "sello") { estado.generos = "sellos"; actualizar(); } };
   $("#btnDest").onclick = () => { estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); };
-
+}
+// fechas rápidas, logo, leyenda, tema e idioma
+function eventosAjustes() {
   iniciarCopia();
   $("#rapidos").onclick = $("#rapidosPanel").onclick = e => {
     const f = e.target.closest("button[data-semana]");
@@ -208,6 +229,10 @@ function eventos() {
     await cargarIdioma(l); aplicarTextos(); actualizar();
     if ($("#ficha").open && FICHA_ABIERTA) abrirFicha(FICHA_ABIERTA);
   };
+}
+// en este orden: el de siempre
+function eventos() {
+  eventosContenido(); eventosBuscador(); eventosPanel(); eventosSeguir(); eventosFiltros(); eventosVista(); eventosCabecera(); eventosAjustes();
 }
 
 // ------------------------------------------------------------ inicio

@@ -67,7 +67,9 @@ def test_hecha_no_es_aceptada():
          {"id": "D", "que": "contar compases", "estado": "descartada", "motivo": "No aporta"}, {"id": "E", "que": "e", "estado": "descartada", "motivo": "El usuario no la quiere (mensaje 479)"}]
     c = tareas.cuentas(t)
     assert (c["hechas"], c["con_prueba"], c["aceptadas"]) == (2, 1, 1) and [x["id"] for x in c["esperan"]] == ["C"] and [x["id"] for x in c["sin_preguntar"]] == ["D"]
+    assert (c["cerradas"], c["por_revisar"]) == (4, 4) and tareas.cuentas([{**t[1], "revisada": "2027-01-02"}])["por_revisar"] == 0
     assert tareas.problemas(t) == []
     assert tareas.problemas([{**t[0], "aceptada": 99999}]) == ["A: aceptada sin un mensaje del usuario que lo diga (99999)"]
     e = texto_estado({}, None, tareas.abiertas(t), [], "ahora", None, c)
+    assert "4 de las 4 tareas cerradas, por volver a comprobar" in e
     assert "**1 aceptadas por ti**" in e and "- C (en la web desde el 2026-12-23): cabecera nueva" in e and "- D: contar compases" in e and "- E:" not in e

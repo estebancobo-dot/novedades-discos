@@ -11,6 +11,8 @@ _e.loader.exec_module(m)
 def test_el_reparto_no_deja_fuera_ningun_fichero_con_pruebas():
     montones = [f for x in m.reparto(5) for f in x.split()]
     assert len(montones) == len(set(montones)) and set(montones) == {f for f in m.ficheros() if m.pruebas_de(f)}
+    assert m.reparto(5, ["scraper/web/sellos.py", "scraper/fusion.py"]) == ["scraper/fusion.py", "scraper/web/sellos.py"]
+    assert "tests/test_validar.py" in m.pruebas_de("scraper/validar/discos.py")
     assert "tests/test_sellos.py" in m.pruebas_de("scraper/web/sellos.py") and "tests/test_fusion.py" in m.pruebas_de("scraper/fusion.py")
 
 

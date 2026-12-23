@@ -595,8 +595,6 @@ dialog#ficha .f-barra .f-nav button { height: 44px; background: none; color: var
   dialog#ficha::backdrop { background: var(--superficie); }
 }
 /* Filtros: Ordenar y Ver como arriba; los meses, plegados */
-.fila-ordenar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.fila-ordenar select { min-height: 40px; border: 1px solid var(--linea); border-radius: 10px; background: var(--superficie); color: var(--tinta); padding: 6px 10px; font: inherit; }
 .meses-plegados summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13px; font-weight: 600; color: var(--acento); }
 .meses-plegados summary::-webkit-details-marker { display: none; }
 .meses-plegados summary h3 { margin: 0; }
@@ -956,7 +954,7 @@ small { font-size: 13px; }
 
 /* N9.24 (WCAG 1.4.11, 13-dic): el borde de los campos de texto, fechas y selectores se distingue del fondo con ≥ 3:1 (antes 1,2–1,6:1) */
 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]), select:not([hidden]), textarea,
-.busca-sub input, .fila-ordenar select, .d-orden select, #ficha #fServicio, .panel input[type="date"], .panel #fSello, #fPais, #idioma, #tema, .idioma select { border-color: var(--borde-campo); }
+.busca-sub input, .d-orden select, #ficha #fServicio, .panel input[type="date"], .panel #fSello, #fPais, #idioma, #tema, .idioma select { border-color: var(--borde-campo); }
 
 /* N9.53 (buscador, 13-dic): en escritorio la lista de sugerencias mide como un cuadro de búsqueda (520 px, pegada a la derecha) y no 1.250 px, donde el tipo y el nº de discos quedaban a 1.000 px de distancia */
 @media (min-width: 900px) { .sugerencias { left: auto; right: 0; width: min(520px, 100%); } }
@@ -1039,7 +1037,7 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
   .buscar input, #q { min-height: 44px; }
   .btn-pill, .cal-nav { min-height: 44px; }
   .cal-nav { width: 44px; height: 44px; }
-  .orden select, .orden-vista select, .fila-ordenar select, .d-orden select, .anio-mejor select, .panel-caja select, #idioma, #tema, #fPais { min-height: 44px; }
+  .orden select, .orden-vista select, .d-orden select, .anio-mejor select, .panel-caja select, #idioma, #tema, #fPais { min-height: 44px; }
   .b-seguir, .de-artista .b-seguir { min-height: 44px; }
   .a-resumen .enlace-filtro, .artista-cab .enlace-filtro, .a-enlaces a { min-height: 44px; }
   .a-origen a.a-lugar { padding-block: 12px; }
@@ -1145,6 +1143,7 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
 .barra-lista + .mes-grupo { margin-top: 8px; }
 .barra-lista > .b-n { flex: none; white-space: nowrap; text-transform: none; letter-spacing: 0; margin-right: auto; }
 .barra-lista > .ver-todo { margin-right: 0; }
+.barra-lista > :first-child + span:not([class]) { margin-right: 8px; }      /* «41» no se pega al botón de la vista en el móvil */
 .barra-lista > .orden-vista { flex: 0 1 auto; min-width: 76px; margin: 0; }
 .barra-lista > .orden-vista select { min-width: 0; width: 100%; text-overflow: ellipsis; }
 .barra-lista > .vistas-lista { display: flex; }

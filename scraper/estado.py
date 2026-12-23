@@ -92,7 +92,7 @@ def lineas_tareas(tareas: list[dict]) -> list[str]:
 
 
 def texto_estado(val: dict, pipeline: dict | None, tareas: list[dict], fases_orden: list[str], ahora: str, fuentes_artistas: dict | None = None,
-                 cuentas: dict | None = None) -> str:
+                 cuentas: dict | None = None, repaso: tuple[list[str], int] | None = None) -> str:
     t = val.get("totales") or {}
     total = sum(t.values()) or 1
     req = val.get("requisitos") or {}
@@ -116,6 +116,11 @@ def texto_estado(val: dict, pipeline: dict | None, tareas: list[dict], fases_ord
         c, corto = cuentas, lambda x, n: x if len(x) <= n else x[:n].rsplit(" ", 1)[0].rstrip("…,;:") + "…"
         L[-1:] = [f"- **Tareas cerradas**: {c['hechas']} hechas · {c['con_prueba']} citan una prueba (que esa prueba sea buena está por medir) · **{c['aceptadas']} aceptadas por ti**", "",
                   "## Publicado, a la espera de que digas si vale", "", *([f"- {x['id']} (en la web desde el {x['publicada']}): {corto(x['que'], 160)}" for x in c["esperan"]] or ["- Nada."]), ""]
+    if repaso or cuentas:
+        L += ["## Fase siguiente: revisarlo todo, uno a uno", ""]
+        L += [f"- {cuentas['por_revisar']} de las {cuentas['cerradas']} tareas cerradas, por volver a comprobar (`data/tareas_cerradas.yaml`)."] if cuentas else []
+        L += [f"- {len(repaso[0])} de los {repaso[1]} ficheros han cambiado desde que se leyeron enteros (la lista: `python -m scraper.repaso`)."] if repaso else []
+        L.append("")
     L += ["## En marcha", ""]
     if en_marcha:
         fases = pipeline.get("fases") or {}
@@ -154,6 +159,7 @@ def escribir() -> str:
     from .pipeline import FASES
     val = _json("data/validacion.json", {}) or {}
     pipeline = _json("data/estado_pipeline.json")
+    from .repaso import cambiados
     from .tareas import abiertas, cargar, cuentas
     todas = cargar()
     tareas = abiertas(todas)
@@ -166,7 +172,7 @@ def escribir() -> str:
         fuentes = cargar_aportacion(leer, rutas)
     except (OSError, ValueError, yaml.YAMLError):
         fuentes = None
-    texto = texto_estado(val, pipeline, tareas, [f[0] for f in FASES], ahora, fuentes, cuentas(todas))
+    texto = texto_estado(val, pipeline, tareas, [f[0] for f in FASES], ahora, fuentes, cuentas(todas), cambiados())
     with escribir_fichero(ruta("docs/estado.md")) as f:
         f.write(texto)
     return texto

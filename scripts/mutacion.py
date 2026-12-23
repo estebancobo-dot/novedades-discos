@@ -1,9 +1,9 @@
 """N9.626: ¿se dan cuenta las pruebas si el código se rompe? mutmut cambia el código a propósito, un cambio cada vez, y ejecuta las pruebas de ese fichero.
 
-`python scripts/mutacion.py --reparto 12` → los ficheros de scraper/ en 12 montones parecidos (lista JSON, para la matriz de GitHub).
+`python scripts/mutacion.py --reparto 12 [FICHERO…]` → los ficheros de scraper/ en 12 montones parecidos (lista JSON, para la matriz de GitHub).
 `python scripts/mutacion.py --minutos 90 scraper/fusion.py …` → `mutacion.json` con las roturas cazadas y escapadas de cada fichero.
 `python scripts/mutacion.py --tabla a.json b.json …` → el resumen de todos.
-Solo cuentan las pruebas que nombran el fichero (o, si ninguna lo nombra, su carpeta): otra podría cazar algo más, así que el porcentaje es un mínimo. Se ejecuta en una copia (`mutants/`)."""
+No toca las funciones con decorador (las comprobaciones de scraper/validar/). Solo cuentan las pruebas que nombran el fichero o su carpeta: otra podría cazar algo más, así que el porcentaje es un mínimo. Se ejecuta en una copia (`mutants/`)."""
 import json
 import os
 import re
@@ -27,16 +27,16 @@ def pruebas_de(fichero):
     rx = re.compile(rf"\b{re.escape(modulo)}\b|from {re.escape(paquete)} import [^\n]*\b{nombre}\b|from {re.escape(paquete)} import \([^)]*\b{nombre}\b")
     textos = {str(p.relative_to(RAIZ)): p.read_text(encoding="utf-8") for p in sorted((RAIZ / "tests").glob("test_*.py"))}
     suyas = [f for f, t in textos.items() if rx.search(t)]
-    if not suyas and paquete != "scraper":
+    if paquete != "scraper":          # lo de una carpeta también se prueba entrando por ella (`from scraper.validar import …`)
         carpeta = partes[-2]
-        suyas = [f for f, t in textos.items() if re.search(rf"\bscraper\.{carpeta}\b|from scraper import [^\n]*\b{carpeta}\b", t)]
-    return suyas
+        suyas += [f for f, t in textos.items() if re.search(rf"\bscraper\.{carpeta}\b|from scraper import [^\n]*\b{carpeta}\b", t)]
+    return sorted(set(suyas))
 
 
-def reparto(n):
+def reparto(n, solo=()):
     """Montones de tamaño parecido: el fichero más largo que queda va al montón más ligero."""
     montones = [[0, []] for _ in range(n)]
-    for f in sorted((f for f in ficheros() if pruebas_de(f)), key=lambda f: -(RAIZ / f).stat().st_size):
+    for f in sorted((f for f in ficheros() if pruebas_de(f) and (not solo or f in solo)), key=lambda f: -(RAIZ / f).stat().st_size):
         m = min(montones, key=lambda m: m[0])
         m[0] += (RAIZ / f).stat().st_size
         m[1].append(f)
@@ -50,20 +50,23 @@ def medir(fichero, segundos):
     fin, fuera, fallo = time.time() + segundos, [], ""
     subprocess.run(["rm", "-rf", str(RAIZ / "mutants")], check=True)
     try:
-        for intento in range(2):
+        for intento in range(8):
             lista = lambda xs: "".join(f"\n    {x}" for x in xs)
             (RAIZ / "setup.cfg").write_text(f"[mutmut]\nsource_paths={fichero}\nalso_copy={lista(COPIAR)}\npytest_add_cli_args_test_selection={lista(pruebas)}\n"
                                             + (f"pytest_add_cli_args={lista(f'--deselect={x}' for x in fuera)}\n" if fuera else ""), encoding="utf-8")
             r = subprocess.run(["mutmut", "run"], cwd=RAIZ, capture_output=True, text=True, timeout=max(1, fin - time.time()))
             fallo = "" if r.returncode == 0 else (r.stdout + r.stderr)[-1500:]
-            if not fallo or intento:
+            if not fallo:
                 break
-            # las que necesitan el repositorio de verdad (git, rutas) fallan en la copia sin romper nada: se apartan y se mide con las demás
-            r = subprocess.run([sys.executable, "-m", "pytest", "-q", "--tb=no", "-rfE", *pruebas], cwd=RAIZ / "mutants", capture_output=True, text=True,
-                               env={**os.environ, "MUTANT_UNDER_TEST": "", "PYTHONPATH": str(RAIZ / "mutants")}, timeout=max(1, fin - time.time()))
-            fuera = re.findall(r"^(?:FAILED|ERROR) (\S+)", r.stdout, re.M)
-            if not fuera:
+            # mutmut lanza las pruebas varias veces en el mismo proceso y para en la primera que falla: la que no aguanta repetirse también se aparta
+            otra = set(re.findall(r"^FAILED (\S+)", r.stdout + r.stderr, re.M))
+            if not intento:       # y las que necesitan el repositorio de verdad (git, rutas): fallan en la copia sin romper nada
+                r = subprocess.run([sys.executable, "-m", "pytest", "-q", "--tb=no", "-rfE", *pruebas], cwd=RAIZ / "mutants", capture_output=True, text=True,
+                                   env={**os.environ, "MUTANT_UNDER_TEST": "", "PYTHONPATH": str(RAIZ / "mutants")}, timeout=max(1, fin - time.time()))
+                otra |= set(re.findall(r"^(?:FAILED|ERROR) (\S+)", r.stdout, re.M))
+            if not otra - set(fuera):
                 break
+            fuera = sorted(otra | set(fuera))
     except subprocess.TimeoutExpired:
         fallo = "sin tiempo"
     subprocess.run(["mutmut", "export-cicd-stats"], cwd=RAIZ, capture_output=True, text=True)
@@ -82,7 +85,7 @@ def tabla(filas):
     filas = sorted(filas, key=lambda x: (x.get("cazadas", 0) / max(1, x.get("cazadas", 0) + x.get("escapadas", 0)), x["fichero"]))
     ca, es = sum(x.get("cazadas", 0) for x in filas), sum(x.get("escapadas", 0) for x in filas)
     L = [f"**{100 * ca / max(1, ca + es):.0f} % de las roturas las caza alguna prueba** ({ca} de {ca + es}; {sum(x.get('sin_probar', 0) for x in filas)} sin probar por tiempo o fallo).", "",
-         "| Fichero | Cazadas | Se escapan | % | Donde más se escapan |", "|---|---:|---:|---:|---|"]
+         "Sin medir: las funciones con decorador (casi todas las comprobaciones de scraper/validar/), que la herramienta no toca.", "", "| Fichero | Cazadas | Se escapan | % | Donde más se escapan |", "|---|---:|---:|---:|---|"]
     for x in filas:
         n = x.get("cazadas", 0) + x.get("escapadas", 0)
         L.append(f"| {x['fichero']} | {x.get('cazadas', 0)} | {x.get('escapadas', 0)} | {f'{100 * x["cazadas"] / n:.0f}' if n else '—'} | "
@@ -93,7 +96,7 @@ def tabla(filas):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "--reparto":
-        print(json.dumps(reparto(int(a[1]))))
+        print(json.dumps(reparto(int(a[1]), a[2:])))
     elif a[0] == "--tabla":
         print(tabla([x for p in a[1:] for x in json.loads(Path(p).read_text(encoding="utf-8"))]))
         print("\nSin ninguna prueba que los nombre: " + (", ".join(f for f in ficheros() if not pruebas_de(f)) or "ninguno"))
