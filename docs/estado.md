@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-23 10:38 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T10:14:45+00:00.
+Escrito solo el 2026-12-23 10:38 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T10:38:46+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 353 de 372 en verde (**95 %**) · 🟡 aviso 12 · 🔴 fallo 2 · ⚫ sin comprobar 5
-- **Tus peticiones del chat**: 158 de 229 cumplidas (**69 %**); 46 pendientes, 25 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Requisitos**: 354 de 372 en verde (**95 %**) · 🟡 aviso 11 · 🔴 fallo 2 · ⚫ sin comprobar 5
+- **Tus peticiones del chat**: 162 de 232 cumplidas (**70 %**); 45 pendientes, 25 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 
 ## En marcha
@@ -27,8 +27,8 @@ Escrito solo el 2026-12-23 10:38 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N9.321 (lleva 8 validaciones seguidas en rojo)
-- 🔴 P15: Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía — lo arregla N9.572 (lleva 8 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N9.584 (lleva 9 validaciones seguidas en rojo)
+- 🔴 P15: Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía — lo arregla N9.572 (lleva 9 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
@@ -47,7 +47,6 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q016 (mensaje 1): Plan corto antes de programar y un commit por fase — falta R34
 - Q027 (mensaje 13): Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14) — falta R46
 - Q038 (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) — falta P4
-- Q042 (mensaje 43): Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar — falta R38
 - Q043 (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? — falta P4
 - Q046 (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) — falta P4
 - Q051 (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden — falta R44
@@ -64,9 +63,6 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q166 (mensaje 335): La web nueva: ¿está terminada y en main? Siguen tardando las imágenes en listados, ficha (álbumes similares), artistas, y al recargar sigue el parpadeo — falta N9.104
 - Q170 (mensaje 362): En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes similares salen tarde, lentos y pequeños; la foto redonda del artista y la discografía salen muy pequeñas; hay parpadeo y la navegación no es fluida — falta N9.111, N9.114, N9.120
 - Q172 (mensaje 374): Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hecho ya está subido — falta N9.120
-- Q175 (mensaje 418): Parar la carga y relanzarla con el arreglo; saber por qué hay fallos tan grandes en producción desde hace 3 semanas y que dejen de pasar — falta N9.476
-- Q176 (mensaje 419): Pruebas de integración y validación de todo, como un producto profesional — falta N9.476
-- Q177 (mensaje 420): No depender de una carga larga cada vez que hay algo nuevo: poder trabajar de otra forma — falta N9.477
 - Q179 (mensaje 423): Que copiar a la web las portadas de fuera y crear las miniaturas sea automático, sin tener que pedírselo — falta N9.481
 - Q190 (mensaje 436): Que aguante años de artistas, álbumes e información y entidades nuevas, en velocidad, búsqueda y cargas — falta N9.324, N9.327
 - Q191 (mensaje 437): Con 20 años de discos: filtrar 2014 por género y ordenarlo, un listado de sellos y una búsqueda como la de Spotify o Tidal — falta N9.492
@@ -88,3 +84,6 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q222 (mensaje 484): Quitar la actualización diaria hasta que la aplicación esté completa y terminada — falta N9.562
 - Q224 (mensaje 488): Saber si es cierto lo de las tareas descartadas y repetidas (487: cómo se llegó a esa conclusión) — falta N9.101
 - Q225 (mensaje 489): Dejar la base de datos para más adelante, seguir en paralelo con las tareas que toquen y saber el estado: workflows, logs por revisar, ramas y qué hay en la web — falta N9.101
+- Q231 (mensaje 505): Que un año futuro (2027) avise pero no impida publicar la web; los años ya llegados siguen parando. Y saber por qué no se cargan más portadas — falta N9.503
+- Q232 (mensaje 506): Portadas vacías en el listado que la ficha sí tiene; recuadro al abrir un artista o un disco desde el buscador; la recarga parpadea y tarda; fotos con poca definición; en la página del artista no se sabe qué discos son los nuestros. Y qué queda de la web y de la carga de datos — falta N9.595, N9.111, N9.596
+- Q233 (mensaje 507): Cabecera más pequeña y con menos cosas; accesos directos; que la ficha del disco y la del artista sean iguales, y saber por qué se hicieron distintas. Seguir con las tareas y avisar cuando esté publicado — falta N9.597, N9.598

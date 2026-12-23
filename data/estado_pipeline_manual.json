@@ -116,10 +116,14 @@
    "cache_nuevos": 0
   },
   "validar": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-23T10:38:27+00:00",
-   "segundos": 0,
-   "estimado_seg": 23
+   "segundos": 18,
+   "estimado_seg": 23,
+   "fin": "2026-12-23T10:38:48+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -21.7,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
