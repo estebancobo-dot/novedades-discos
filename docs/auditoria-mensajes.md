@@ -2,15 +2,15 @@
 
 Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/peticiones.yaml` con sus requisitos y con la evidencia real de la última validación (comprobaciones de datos y prueba en navegador). **Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); naranja = falta la prueba; rojo = falla.**
 
-**162 de 233 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
+**163 de 237 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
 
 | Evidencia | Peticiones |
 |---|---:|
 | 🟢 navegador | 28 |
-| 🟡 solo datos | 134 |
+| 🟡 solo datos | 135 |
 | ⚪ sin comprobar: solo cita un requisito general | 25 |
 | 🟠 sin prueba | 6 |
-| ⏳ pendiente de una tarea | 30 |
+| ⏳ pendiente de una tarea | 33 |
 | 🔴 falla | 9 |
 | ⛔ rechazada por una regla tuya | 1 |
 
@@ -286,7 +286,11 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q230 | 502 | Seguir encadenando tareas solo hasta acabar lo máximo posible; sí a comparar un framework en la pantalla de li | 🟡 solo datos | P10 |
 | Q231 | 505 | Que un año futuro (2027) avise pero no impida publicar la web; los años ya llegados siguen parando. Y saber po | ⏳ pendiente de una tarea | P10 |
 | Q232 | 506 | Portadas vacías en el listado que la ficha sí tiene; recuadro al abrir un artista o un disco desde el buscador | ⏳ pendiente de una tarea | P9 |
-| Q233 | 507 | Cabecera más pequeña y con menos cosas; accesos directos; que la ficha del disco y la del artista sean iguales | ⏳ pendiente de una tarea | P9 |
+| Q233 | 507 | Cabecera más pequeña y con menos cosas; accesos directos; que la ficha del disco y la del artista sean iguales | 🟡 solo datos | P9 |
+| Q234 | 510 | Seguir en paralelo y avisar al publicar; saber si la revisión de datos, fases, workflows y cada fichero está h | ⏳ pendiente de una tarea | P10 |
+| Q235 | 511 | Revisar cada fichero de código, configuración, infraestructura y CI contra el estado del arte de hoy (librería | ⏳ pendiente de una tarea | P10 |
+| Q236 | 512 | Saber si la ficha del disco y la del artista son siempre iguales o cambian según la información; si el análisi | ⏳ pendiente de una tarea | P10 |
+| Q237 | 513 | Saber si se han leído enteros los registros de las cargas de datos lanzadas desde ayer, si funcionan o no y si | ⏳ pendiente de una tarea | P10 |
 
 ## Mensajes que no piden nada (287)
 
