@@ -203,7 +203,7 @@ function htmlCanciones(cs, d) {
     title="${esc(t("ficha.cancion_deezer", { titulo: c.t }))}">${esc(c.t)}</a>` : `<span class="c-titulo">${esc(c.t)}</span>`;
   // N9.29: la canción con más «rank» en Deezer se marca como «Más escuchada» (solo si hay ≥ 4 canciones con dato)
   const conRank = cs.filter(c => c.r > 0), top = conRank.length >= 4 ? conRank.reduce((m, c) => c.r > m.r ? c : m) : null;
-  return `<h3>${t("ficha.canciones")}</h3><ol class="canciones">${cs.map(c => `<li${c === top ? ' class="c-top"' : ""}>${titulo(c)}${c === top ? `<span class="c-popular" title="${esc(t("ficha.popular_tip"))}">${t("ficha.popular")}</span>` : ""}<span class="c-dur">${duracion(c.s)}</span></li>`).join("")}</ol>
+  return `<h3>${t("ficha.canciones")}</h3><ol class="canciones">${cs.map(c => `<li${c === top ? ' class="c-top"' : ""}>${titulo(c)}<span class="c-dur">${duracion(c.s)}</span>${c === top ? `<span class="c-popular" title="${esc(t("ficha.popular_tip"))}">${t("ficha.popular")}</span>` : ""}</li>`).join("")}</ol>
     <p class="aviso">${t("ficha.duracion", { n: cs.length, min: Math.round(total / 60) })}</p>`;
 }
 

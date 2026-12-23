@@ -291,9 +291,10 @@ def fase_leer(c):
     carpeta_lecturas = ruta(config["rutas"].get("cache_lecturas", "data/cache/lecturas"))
     horas_lectura = 0 if "--refrescar" in args else float(rec.get("horas_validez_lecturas", 30))
     con_nota: dict[str, set] = defaultdict(set)      # N9.81-F1-44: direcciones de reseñas con la nota ya guardada
+    da_frase = {f["id"] for f in fuentes if "extra" in ((f.get("detalle") or {}).get("campos") or {})}      # N9.588: su ficha da también la frase
     for d in datos_io.leer(config, "disco", []) or []:
         for r in d.get("resenas") or []:
-            if r.get("nota") and r.get("url"):
+            if r.get("nota") and r.get("url") and (r.get("frase") or r["fuente"] not in da_frase):
                 con_nota[r["fuente"]].add(r["url"])
     leidas_f: list[int] = []                # N9.317: fuentes ya leídas (append es atómico entre hilos)
     def leer_una(f):

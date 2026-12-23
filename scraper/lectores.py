@@ -143,7 +143,7 @@ def _items_de_texto(texto: str, cfg: dict, fuente: str, hoy: dt.date, fecha_defe
             if (m.start(), m.end()) in vistos:
                 continue
             g = _grupos(m)
-            if excluir and excluir.search(m.group(0)):
+            if excluir and excluir.search(m.group(0).replace(g.get("extra") or "\0", "") if g.get("mencion") else m.group(0)):      # el resumen no decide
                 continue
             artista, titulo = limpiar(g.get("artista")), limpiar(g.get("titulo"))
             mencion = limpiar(g.get("mencion"))
