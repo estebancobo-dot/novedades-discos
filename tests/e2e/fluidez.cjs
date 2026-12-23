@@ -210,7 +210,7 @@ function analizar(frames) {
     { const { ctx, p } = await abrir(false); await p.goto(BASE); await listo(p); await p.waitForTimeout(1200);
       const q = await p.evaluate(() => { const c = {}; for (const d of DATOS.discos) c[d.artista] = (c[d.artista] || 0) + 1; return Object.entries(c).filter(([a]) => a.length >= 5 && !/\d/.test(a)).sort((a, b) => b[1] - a[1])[0][0]; });
       const medir = async texto => p.evaluate(async v => {
-        const caja = document.querySelector('#q'), t0 = performance.now(); caja.focus(); caja.value = v; caja.dispatchEvent(new Event('input', { bubbles: true }));
+        const caja = document.querySelector('#q'), t0 = performance.now(); document.querySelector('.cab').classList.add('buscando'); caja.focus(); caja.value = v; caja.dispatchEvent(new Event('input', { bubbles: true }));
         let sug = null; while (performance.now() - t0 < 30000) { await new Promise(r => requestAnimationFrame(r)); if (document.querySelectorAll('#sugerencias li').length) { sug = performance.now() - t0; break; } }
         const t1 = performance.now(); caja.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
         let res = null; while (performance.now() - t1 < 30000) { await new Promise(r => requestAnimationFrame(r)); if (document.querySelectorAll('#contenido .tarjeta, #contenido .discografia li').length && document.querySelector('#contenido .a-nombre, #contenido [data-seccion=resultados]')) { res = performance.now() - t1; break; } }

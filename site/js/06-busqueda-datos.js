@@ -280,6 +280,27 @@ function irSello(nombre) {
   actualizar(); window.scrollTo({ top: 0 });
 }
 
+// N9.614: cada línea plegada de Filtros dice lo que hay elegido en ella (como las hojas de IKEA o Airbnb)
+function pintarLineas() {
+  const rapido = rangosRapidos().find(([, d, h]) => estado.desde === d && estado.hasta === h), op = id => { const s = $(id); return s.value ? s.selectedOptions[0]?.textContent.replace(/\s*\(\d+\)$/, "") : ""; };
+  const v = { orden: estado.orden === "mejor" || estado.orden === "calendario" ? "" : t("orden." + estado.orden),
+    genero: [...estado.subs].map(s => s === SIN_SUB ? t("panel.sin_subgenero") : nombreSub(s)).join(", "),
+    fechas: rapido ? t("rapido." + rapido[0]) : `${estado.desde ? fechaLarga(estado.desde) : "…"} – ${estado.hasta ? fechaLarga(estado.hasta) : "…"}`,
+    nota: [estado.notaMin && estado.notaMin + "+", estado.destacados && t("cab.destacados"), estado.conResenas && t("panel.con_resenas"), estado.misArtistas && t("panel.mis_artistas")].filter(Boolean).join(", "),
+    sello: estado.sello, pais: op("#fPais"), medio: op("#fMedio") };
+  document.querySelectorAll("#panel [data-valor]").forEach(e => { const x = v[e.dataset.valor]; e.textContent = x || t("panel.cualquiera"); e.classList.toggle("elegido", !!x && e.dataset.valor !== "orden" && !(e.dataset.valor === "fechas" && rapido?.[0] === "recientes")); });
+}
+// los avisos (RSS y calendario), en Ajustes de Mi música
+function pintarSuscribir() {
+  // suscripciones: la familia elegida (o todo) y, si hay un solo subgénero, el suyo
+  const fam = estado.familia === "todas" ? "todo" : estado.familia;
+  const nombreFam = fam === "todo" ? t("panel.todas_novedades") : tx(DATOS.familias[fam], "nombre");
+  const base_url = new URL(".", location.href).href;
+  let sus = `<a href="rss/${fam}.xml">RSS · ${esc(nombreFam)}</a>
+    <a href="${esc(base_url.replace(/^https?:/, "webcal:"))}cal/${fam}.ics">${esc(t("panel.proximos", { nombre: nombreFam }))}</a>`;
+  // El RSS por subgénero solo existe para los grandes (web.rss.subgeneros_min_discos): enlazar a uno pequeño daría 404.
+  $("#suscribir").innerHTML = sus;
+}
 function pintarPanel() {
   const sinDiscos = !COMPLETO && soloSubs() && cuentasGenero();      // N9.488: con solo subgéneros elegidos, las cuentas ya vienen hechas
   const base = sinDiscos ? [] : DATOS.discos.filter(d => pasa(d, "subs"));
@@ -304,17 +325,9 @@ function pintarPanel() {
   $("#conResenas").checked = estado.conResenas;
   $("#misArtistas").checked = estado.misArtistas;
   $("#unoEnPanel").checked = estado.unoPorArtista; $("#unoEnPanel").closest("label").hidden = estado.orden !== "mejor";      // N9.611: en el móvil no cabía en la fila de «Lo mejor»
-  pintarPaises(); pintarMedios();
+  pintarPaises(); pintarMedios(); pintarLineas();
   const nRes = DATOS.discos.filter(d => pasa(d)).length;
   $("#aplicar").innerHTML = esc(t("panel.ver", { n: nRes })).replace(FMT.num.format(nRes), m => `<span id="numResultados">${m}</span>`);
-  // suscripciones: la familia elegida (o todo) y, si hay un solo subgénero, el suyo
-  const fam = estado.familia === "todas" ? "todo" : estado.familia;
-  const nombreFam = fam === "todo" ? t("panel.todas_novedades") : tx(DATOS.familias[fam], "nombre");
-  const base_url = new URL(".", location.href).href;
-  let sus = `<a href="rss/${fam}.xml">RSS · ${esc(nombreFam)}</a>
-    <a href="${esc(base_url.replace(/^https?:/, "webcal:"))}cal/${fam}.ics">${esc(t("panel.proximos", { nombre: nombreFam }))}</a>`;
-  // El RSS por subgénero solo existe para los grandes (web.rss.subgeneros_min_discos): enlazar a uno pequeño daría 404.
-  $("#suscribir").innerHTML = sus;
 }
 
 // ¿Hay algo que acote lo que se ve (búsqueda, familia, subgénero, sello, nota, país…)? Entonces se enseña una lista plana
@@ -325,27 +338,26 @@ function hayBusqueda() {
 }
 
 function contarFiltros() {
+  const enTitulo = paginaActual()?.[0] || "";
   const n = estado.subs.size + (estado.sello ? 1 : 0) + (estado.hasta ? 1 : 0) + (estado.desde !== restarMeses(HOY, 5) ? 1 : 0)
-    + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0) + (estado.misArtistas ? 1 : 0) + (estado.pais ? 1 : 0) + (estado.medio ? 1 : 0);
-  const el = $("#numFiltros"); el.hidden = !n; el.textContent = n ? "· " + n : "";      // N9.98: «Filtros · 2»
+    + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0) + (estado.misArtistas ? 1 : 0) + (estado.pais ? 1 : 0) + (estado.medio ? 1 : 0)
+    - (/^(sub:|sello)/.test(enTitulo) ? 1 + (!estado.desde && !estado.hasta ? 1 : 0) : 0);      // el género o el sello de la página, y sus fechas abiertas, ya están en el título
+  for (const id of ["#numFiltros", "#numFiltrosPagina"]) { const el = $(id); el.hidden = !n; el.textContent = n || ""; }
   const nl = Object.keys(MI_LISTA).length; $("#numLista").textContent = nl || ""; $("#numLista").hidden = !nl;
   $("#btnDest").setAttribute("aria-pressed", estado.destacados);
   if (["fecha", "nota", "resenas", "fama", "artista"].includes(estado.orden)) $("#orden").value = estado.orden;
-  $("#vRejilla").setAttribute("aria-pressed", VISTA === "rejilla");
-  $("#vGrande").setAttribute("aria-pressed", VISTA === "grande");
-  $("#vLista").setAttribute("aria-pressed", VISTA === "lista");
-  $("#vTabla").setAttribute("aria-pressed", VISTA === "tabla");
 }
 
 // U2: los filtros activos a la vista, como etiquetas con × (y "Quitar todo")
 function pintarActivos() {
   const et = [];
   const etiqueta = (quitar, texto) => et.push(`<button class="chip chip-sm activo" data-quitar="${esc(quitar)}" aria-label="${esc(t("filtros.quitar", { nombre: texto }))}">${esc(texto)} <span aria-hidden="true">×</span></button>`);
-  if (tituloPagina()) { const caja = $("#activos"); caja.innerHTML = ""; caja.hidden = true; return; }
-  if (estado.q) etiqueta("q", `«${estado.q}»`);
+  if (estado.artista || estado.generos) { const caja = $("#activos"); caja.innerHTML = ""; caja.hidden = true; return; }
+  const enTitulo = paginaActual()?.[0];      // lo que ya dice la cabecera no se repite
+  if (estado.q && enTitulo !== "q") etiqueta("q", `«${estado.q}»`);
   // N9.564: lo que ya se ve marcado encima (la pestaña del género, el botón de fecha, ★ Destacados) no se repite como etiqueta: la cabecera llegaba a media pantalla
-  for (const s of estado.subs) etiqueta("sub:" + s, s === SIN_SUB ? t("panel.sin_subgenero") : nombreSub(s));
-  if (estado.sello) etiqueta("sello", estado.sello);
+  for (const s of estado.subs) if (enTitulo !== "sub:" + s) etiqueta("sub:" + s, s === SIN_SUB ? t("panel.sin_subgenero") : nombreSub(s));
+  if (estado.sello && enTitulo !== "sello") etiqueta("sello", estado.sello);
   if (estado.notaMin) etiqueta("notaMin", t("filtros.nota", { n: estado.notaMin }));
   if (estado.conResenas) etiqueta("conResenas", t("panel.con_resenas"));
   if (estado.misArtistas) etiqueta("misArtistas", t("panel.mis_artistas"));
@@ -353,12 +365,10 @@ function pintarActivos() {
   if (estado.medio) etiqueta("medio", t("filtros.medio", { n: (DATOS.medios || []).find(m => m.id === estado.medio)?.n || estado.medio }));
   const rapido = rangosRapidos().find(([, d, h]) => estado.desde === d && estado.hasta === h);
   if (estado.destacados && ($("#rapidos").hidden || EN_MOVIL.matches)) etiqueta("destacados", t("cab.destacados"));
-  if (rapido && rapido[0] !== "recientes" && ($("#rapidos").hidden || (!EN_MOVIL.matches && !RAPIDOS_ARRIBA.includes(rapido[0])))) etiqueta("fechas", t("rapido." + rapido[0]));
+  if (rapido && rapido[0] !== "recientes" && !(enTitulo && rapido[0] === "todo") && ($("#rapidos").hidden || EN_MOVIL.matches || !RAPIDOS_ARRIBA.includes(rapido[0]))) etiqueta("fechas", t("rapido." + rapido[0]));
   if (!rapido) etiqueta("fechas", `${estado.desde ? fechaLarga(estado.desde) : "…"} – ${estado.hasta ? fechaLarga(estado.hasta) : "…"}`);
   // X11: «Quitar filtros» en cuanto hay alguno, el primero (a la vista sin desplazar la fila)
   if (et.length) et.unshift(`<button class="chip chip-sm quitar-todo" data-quitar="todo">${t("filtros.quitar_todo")}</button>`);
-  // N5.2: migas: con un solo género elegido, «‹ Géneros» vuelve a la pantalla de géneros
-  if (estado.subs.size === 1 && et.length && !estado.generos) et.unshift(`<button class="chip chip-sm miga-generos" data-miga="generos">‹ ${esc(t("generos.boton"))}</button>`);
   const caja = $("#activos"); caja.innerHTML = et.join(""); caja.hidden = !et.length;
 }
 

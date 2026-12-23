@@ -33,7 +33,7 @@
   "busqueda.todos_los_anios": "Search covers every year, not only recent ones.",
   "estado.sin_resultados": "No albums match these filters. Try fewer filters or another period.",
   "panel.cerrar": "Close filters",
-  "panel.ajustes": "Language and theme",
+  "panel.ajustes": "Settings",
   "panel.fechas": "Dates",
   "panel.desde": "From",
   "panel.hasta": "To",
@@ -42,7 +42,7 @@
   "panel.subgeneros": "Subgenres",
   "panel.subgeneros_aviso": "Tap the “i” to see what each one is.",
   "panel.suscribirse": "Subscribe",
-  "panel.limpiar": "Clear",
+  "panel.limpiar": "Clear all",
   "panel.ver": {
     "one": "Show {n} album",
     "other": "Show {n} albums"
@@ -397,6 +397,10 @@
   "ficha.cancion_deezer": "Listen to “{titulo}” on Deezer",
   "busqueda.quisiste": "Did you mean…?",
   "nav.secciones": "Sections",
+  "nav.explorar": "Explore",
+  "cab.cerrar_buscar": "Close search",
+  "panel.nota_resenas": "Score and reviews",
+  "panel.cualquiera": "Any",
   "nav.novedades": "New",
   "nav.mejor": "Best",
   "nav.proximos": "Upcoming",

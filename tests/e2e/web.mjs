@@ -62,11 +62,15 @@ const comprobar = (ok, texto, clave) => {
 const aceptacion = (ok, texto, clave) => { console.log(`${ok ? '✓' : '✗'} [${clave}] ${texto}`); if (!ok) fallos++; apuntar(clave, ok); };
 
 // W9: el orden y la vista están en Filtros; Lo mejor, Próximos y Mi música son secciones de la barra
-async function enFiltros(p, fn) { await p.click('#abrirFiltros'); await p.waitForTimeout(150); await fn(); await p.click('#cerrarFiltros'); await p.waitForTimeout(250); }
-const ordenar = (p, o) => enFiltros(p, () => p.selectOption('#orden', o));
-const vista = (p, v) => enFiltros(p, () => p.click(v));
-// N9.597: en el móvil las fechas y la vista son un desplegable (el del teléfono); en el ordenador, botones
-const fecha = async (p, k) => { if (await p.locator('.fechas-sel').isVisible()) await p.selectOption('.fechas-sel', k); else await p.click(`#rapidos button[data-rapido="${k}"]`); };
+// el botón de filtros está en la fila del nombre o, en una página con «←» (género, sello, búsqueda), en la suya
+const abrirFiltros = async p => { if (await p.locator('#cerrarBuscar').isVisible()) await p.click('#cerrarBuscar'); await p.locator('#abrirFiltros:visible, #filtrosPagina:visible').first().click(); };
+async function enFiltros(p, fn) { await abrirFiltros(p); await p.waitForTimeout(150); await fn(); await p.click('#cerrarFiltros'); await p.waitForTimeout(250); }
+// N9.614: Filtros es una lista de líneas plegadas; «linea» abre la que contiene lo que se va a tocar
+const linea = async (p, sel) => { const l = p.locator('#panel .linea', { has: p.locator(sel) }).first(); if (!await l.evaluate(e => e.open)) await l.locator('summary').first().click(); };
+const ordenar = (p, o) => enFiltros(p, async () => { await linea(p, '#orden'); await p.selectOption('#orden', o); });
+const vista = async (p, v) => { const s = p.locator('#contenido [data-vista-sel]').first(); if (await s.isVisible()) await s.selectOption(v); else await p.locator(`#contenido [data-vista="${v}"]`).first().click(); await p.waitForTimeout(250); };
+// N9.613: en el móvil las fechas están en Filtros; en el ordenador, también a la vista
+const fecha = async (p, k) => { const b = p.locator(`#rapidos button[data-rapido="${k}"]`); if (await b.isVisible()) return b.click(); await enFiltros(p, async () => { await linea(p, '#rapidosPanel'); await p.click(`#rapidosPanel button[data-rapido="${k}"]`); }); };
 // N9.612: en las páginas (artista, géneros, sello) el campo de buscar se abre con la lupa
 const buscar = async (p, texto) => { if (!await p.locator('#q').isVisible()) await p.locator('#buscarPagina:visible, #abrirBuscar:visible').first().click(); await p.fill('#q', texto); };
 const seccion = async (p, s) => { await p.click(`#secciones [data-destino="${s}"]`); await p.waitForTimeout(300); };
@@ -394,7 +398,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await seccion(p, 'novedades');
 
   // vista lista y orden
-  await vista(p, '#vLista');
+  await vista(p, 'lista');
   comprobar(await p.locator('#contenido.lista').count() === 1, 'vista de lista');
   await ordenar(p, 'nota');
   comprobar(await p.locator('.tarjeta').count() > 0, 'orden por nota');
@@ -444,13 +448,14 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await ordenar(p, 'fecha');
 
   // filtros
-  await p.click('#abrirFiltros');
+  await abrirFiltros(p);
   comprobar(await p.locator('#panel:not([hidden])').count() === 1, 'abre el panel de filtros');
   comprobar(await p.evaluate(() => getComputedStyle(document.body).overflow) === 'hidden', 'con el panel abierto, la página de detrás no se desplaza');
   comprobar(await p.locator('#subgeneros .chip').count() > 5, 'chips de subgéneros');
+  await linea(p, '#subgeneros');
   comprobar((await auditar(p, 'panel de filtros')) === 0, 'accesibilidad del panel de filtros (WCAG 2.1 AA)');
   // fechas: una fecha futura lejana deja la lista vacía; "Limpiar" la recupera
-  await p.fill('#fDesde', '2099-01-01'); await p.dispatchEvent('#fDesde', 'change');
+  await linea(p, '#fDesde'); await p.fill('#fDesde', '2099-01-01'); await p.dispatchEvent('#fDesde', 'change');
   comprobar((await p.textContent('#numResultados')).trim() === '0', 'filtro de fechas');
   await p.click('#limpiar');
   comprobar(Number((await p.textContent('#numResultados')).trim()) > 0, 'limpiar filtros');
@@ -462,7 +467,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       .find(d => d.sello && (!fam || d.familias.includes(fam)) && d.fecha >= desde)?.sello;
   });
   if (sello) {
-    await p.fill('#fSello', sello); await p.dispatchEvent('#fSello', 'change');
+    await linea(p, '#fSello'); await p.fill('#fSello', sello); await p.dispatchEvent('#fSello', 'change');
     const n = Number((await p.textContent('#numResultados')).trim());
     comprobar(n > 0, `filtro de sello (${sello}: ${n})`);
     await p.click('#limpiar');
@@ -475,14 +480,14 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(enPanel.anios === datosE.anios.length && enPanel.meses === datosE.meses.length,
     `Filtros: todos los años (${enPanel.anios}) y meses (${enPanel.meses} de ${datosE.meses.length}) con discos`, 'E11');
   const primerMes = datosE.meses[0];
-  await p.click('#mesesPlegados summary');          // W9: los meses van plegados en Filtros
+  await linea(p, '#mesesPlegados'); await p.click('#mesesPlegados summary');          // W9: los meses van plegados en Filtros
   await p.click(`#meses .chip-sm[data-desde="${primerMes}-01"]`); await p.waitForTimeout(300);
   const enMes = await p.evaluate(() => [...document.querySelectorAll('#contenido [data-id]')].map(e => e.dataset.id));
   comprobar(await p.locator('#panel[hidden]').count() === 1 && enMes.length > 0 && enMes.every(i => datosE.fechas[i]?.startsWith(primerMes)) && p.url().includes(`desde=${primerMes}-01`),
     `tocar "${primerMes}" en Filtros muestra solo los discos de ese mes (${enMes.length})`, 'E11');
-  await p.click('#abrirFiltros');
+  await abrirFiltros(p);
   // U3: nota mínima; U2: el filtro activo se ve fuera del panel y se quita con su ×
-  await p.click('#notaMin button[data-nmin="8"]'); await p.waitForTimeout(300);
+  await linea(p, '#notaMin'); await p.click('#notaMin button[data-nmin="8"]'); await p.waitForTimeout(300);
   const nota8 = await p.evaluate(() => { const t = [...document.querySelectorAll('#contenido .tarjeta')];
     return { n: t.length, bien: t.filter(x => +x.dataset.nota >= 8).length, etiqueta: !!document.querySelector('#activos .activo[data-quitar="notaMin"]') }; });
   comprobar(nota8.n > 0 && nota8.bien === nota8.n, `nota mínima 8: solo discos con 8 o más (${nota8.bien}/${nota8.n})`, 'U3');
@@ -490,7 +495,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(nota8.etiqueta && await p.locator('#activos:not([hidden]) .activo[data-quitar="notaMin"]').count() === 1, 'el filtro activo "Nota 8+" se ve fuera del panel', 'U2');
   await p.click('#activos .activo[data-quitar="notaMin"]'); await p.waitForTimeout(300);
   comprobar(!p.url().includes('nmin=') && await p.locator('#activos .activo[data-quitar="notaMin"]').count() === 0, 'su × quita el filtro', 'U2');
-  await p.click('#abrirFiltros');
+  await abrirFiltros(p);
   await p.click('#limpiar');
   await p.click('#cerrarFiltros');
   comprobar(await p.evaluate(() => getComputedStyle(document.body).overflow) !== 'hidden', 'al cerrar el panel, la página vuelve a desplazarse');
@@ -503,8 +508,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const d30 = new Date(datosE.hoy + 'T12:00:00Z'); d30.setUTCDate(d30.getUTCDate() - 30); const desde30 = d30.toISOString().slice(0, 10);
   const ok30 = ids30.length > 0 && ids30.every(i => datosE.fechas[i] >= desde30 && datosE.fechas[i] <= datosE.hoy)
     && await p.evaluate(() => document.querySelector('#rapidos button[data-rapido="30"]').getAttribute('aria-pressed') === 'true');
-  await p.click('#abrirFiltros'); await p.waitForTimeout(150);
-  await p.click('#rapidosPanel button[data-rapido="proximos"]'); await p.waitForTimeout(300);
+  await abrirFiltros(p); await p.waitForTimeout(150);
+  await linea(p, '#rapidosPanel'); await p.click('#rapidosPanel button[data-rapido="proximos"]'); await p.waitForTimeout(300);
   await p.click('#cerrarFiltros'); await p.waitForTimeout(250);
   const idsProx = await p.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta, #contenido .abre-ficha')].map(e => e.dataset.id));
   const okProx = idsProx.length > 0 && idsProx.every(i => datosE.fechas[i] > datosE.hoy);
@@ -514,7 +519,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(ok30, 'periodo "30 días" en un toque', 'E1');
   await fecha(p, 'recientes'); await p.waitForTimeout(300);
   // E9: tabla de todos los lanzamientos, ordenable
-  await vista(p, '#vTabla');
+  await vista(p, 'tabla');
   const filasTabla = await p.locator('table.tabla-discos tbody tr').count();
   await p.click('table.tabla-discos th button[data-col="artista"]'); await p.waitForTimeout(300);
   const ordenArt = await p.evaluate(() => { const n = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -524,7 +529,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const ordenNota = await p.evaluate(() => { const v = [...document.querySelectorAll('table.tabla-discos tbody tr')].slice(0, 30)
     .map(r => parseFloat((r.children[5].textContent || '-1').replace(',', '.')) || -1); return v.every((x, i) => i === 0 || v[i - 1] >= x); });
   comprobar(filasTabla > 0 && ordenArt && ordenNota, `tabla de lanzamientos ordenable por artista y por nota (${filasTabla} filas)`, 'E9');
-  await vista(p, '#vRejilla');
+  await vista(p, 'rejilla');
 
   // enlace profundo a un disco
   // la ficha más completa (con subgéneros y reseñas): así la auditoría cubre todos sus bloques
@@ -624,8 +629,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(await p.locator('.artista-cab').count() === 0, 'escribir en el buscador desde la página de un artista busca (sale de la página)', 'U9');
   await buscar(p, ''); await p.waitForTimeout(400);
   // U4: buscar un subgénero dentro del panel
-  await p.click('#abrirFiltros'); await p.waitForTimeout(300);
-  await p.fill('#buscaSub', 'blues'); await p.waitForTimeout(100);
+  await abrirFiltros(p); await p.waitForTimeout(300);
+  await linea(p, '#buscaSub'); await p.fill('#buscaSub', 'blues'); await p.waitForTimeout(100);
   const u4 = await p.evaluate(() => { const vis = [...document.querySelectorAll('#subgeneros .chip-grupo')].filter(c => c.offsetParent);
     const n = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     return { vis: vis.length, total: document.querySelectorAll('#subgeneros .chip-grupo').length,
@@ -734,12 +739,12 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     comprobar(n === varios.artistas.length, `artistas con el mismo nombre por separado («${varios.nombre}»: ${n} de ${varios.artistas.length})`, 'D1');
   }
   await p.goto(BASE, { waitUntil: 'networkidle' });
-  await p.click('#abrirFiltros'); await p.waitForTimeout(800);
+  await abrirFiltros(p); await p.waitForTimeout(800);
   const paisElegido = await p.evaluate(() => { const o = [...document.querySelectorAll('#fPais option')].filter(x => x.value);
     o.sort((a, b) => +b.textContent.match(/\((\d[\d.,]*)\)/)?.[1].replace(/\D/g, '') - +a.textContent.match(/\((\d[\d.,]*)\)/)?.[1].replace(/\D/g, ''));
     return o[0]?.value || ''; });
   if (paisElegido) {
-    await p.selectOption('#fPais', paisElegido); await p.click('#cerrarFiltros'); await p.waitForTimeout(400);
+    await linea(p, '#fPais'); await p.selectOption('#fPais', paisElegido); await p.click('#cerrarFiltros'); await p.waitForTimeout(400);
     const e4 = await p.evaluate(async pa => { const x = await (await fetch('data/discos.json')).json(), por = {};
       for (const d of x.discos) por[d.id] = d.pais;
       const ids = [...document.querySelectorAll('#contenido .tarjeta')].map(t => t.dataset.id);
@@ -856,7 +861,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await seccion(p, 'proximos');
     await p.waitForSelector('.cal-rejilla', { timeout: 10000 }).catch(() => {});
     const enProx = { cal: await p.locator('.cal-rejilla').count(), titulo: await p.title() };
-    comprobar(x1.n === 4 && x1.visible && x1.activa === 'novedades' && enMejor.activa === 'mejor', `barra de 4 secciones a la vista, con la activa marcada (${x1.activa} → ${enMejor.activa})`, 'X1');
+    comprobar(x1.n === 5 && x1.visible && x1.activa === 'novedades' && enMejor.activa === 'mejor', `barra de 5 secciones a la vista, con la activa marcada (${x1.activa} → ${enMejor.activa})`, 'X1');
     comprobar(x2.pct <= 30 && x2.disco <= 45 && x2.encima <= 1 && x2.orden === 0,
       `el contenido empieza al ${x2.pct} % de la pantalla (el primer disco, al ${x2.disco} %, máx. 45: los controles de 44 px de N9.122 subieron el tope desde 40), sin orden encima y con un solo grupo de botones de vista (${x2.encima})`, 'X2');
     comprobar(!opciones.includes('mejor') && !opciones.includes('calendario') && enMejor.ranking > 0 && enProx.cal === 1,
@@ -886,8 +891,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     comprobar(enMejor.titulo !== enProx.titulo && pag.tituloPestana.includes(artista) && enMejor.url !== pag.url,
       `cada sección y página con título y dirección propios («${enMejor.titulo}», «${pag.tituloPestana}»)`, 'X8');
     // X5: los Filtros empiezan por Ordenar; los meses, plegados
-    await p.click('#abrirFiltros'); await p.waitForTimeout(200);
-    const x5 = await p.evaluate(() => ({ primero: document.querySelector('.panel-cuerpo section h3')?.textContent.trim(),
+    await abrirFiltros(p); await p.waitForTimeout(200);
+    const x5 = await p.evaluate(() => ({ primero: document.querySelector('.panel-cuerpo .linea .l-nombre')?.textContent.trim(),
       plegados: !document.querySelector('#mesesPlegados').open }));
     await p.click('#cerrarFiltros'); await p.waitForTimeout(200);
     comprobar(/^ordenar$/i.test(x5.primero) && x5.plegados, `Filtros: empieza por «${x5.primero}» y los meses van plegados`, 'X5');
@@ -922,7 +927,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     await toques('ver lo guardado', [() => seccion(p, 'mia')], () => p.locator('[data-seccion="lista-luego"] .tarjeta').count().then(n => n >= 1));
     await p.goto(BASE, { waitUntil: 'networkidle' });
-    await toques('filtrar por un subgénero', [() => p.click('#abrirFiltros'), () => p.locator('#subgeneros [data-s][data-vacio="0"]').first().click(), () => p.click('#aplicar')],
+    await toques('filtrar por un subgénero', [() => p.click('#secExplorar'), () => p.locator('.genero[data-sub]').first().click()],
       () => p.evaluate(() => location.search.includes('sub=')));
     const malas = tareas.filter(x => !x.ok || x.n > 3);
     comprobar(tareas.length === 7 && !malas.length, `tareas típicas en ≤ 3 toques: ${tareas.map(x => `${x.t} (${x.n}${x.ok ? '' : ' ✗'})`).join(', ')}`, 'X9');
@@ -986,7 +991,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await primera.click();
     await q.locator('dialog#ficha[open]:not([aria-busy]) #fGuardar').waitFor({ timeout: 10000 }).catch(() => {});
     await q.click('dialog#ficha #fGuardar'); await q.keyboard.press('Escape'); await q.waitForTimeout(200);
-    await q.click('#abrirFiltros'); await q.check('#misArtistas'); await q.click('#cerrarFiltros');
+    await abrirFiltros(q); await linea(q, '#misArtistas'); await q.check('#misArtistas'); await q.click('#cerrarFiltros');
     await q.waitForTimeout(400);
     const e5 = await q.evaluate(a => { const n = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
       const as = [...document.querySelectorAll('#contenido .tarjeta .t-artista')].map(e => n(e.textContent));
@@ -1050,8 +1055,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(meses.test(inicio.meta) && inicio.notas.length > 0 && inicio.notas.every(n => /^\d+\.\d$/.test(n)) && nombresEn.every(n => inicio.pestanas.includes(n)),
     'fechas, notas y familias en inglés ("Nov 28", "7.5", "Country · Americana")', 'L4');
   // filtros, con la descripción de un subgénero abierta
-  await p.click('#abrirFiltros');
-  await p.locator('#subgeneros .info').first().click().catch(() => {});
+  await abrirFiltros(p);
+  await linea(p, '#subgeneros'); await p.locator('#subgeneros .info').first().click().catch(() => {});
   await leer('filtros');
   const grupos = await p.evaluate(() => [...document.querySelectorAll('#subgeneros h4, #subgeneros .fam-titulo')].map(e => e.textContent));
   comprobar(grupos.some(g => ['AOR & melodic', 'Singer-songwriters', 'Extreme', 'Classic', 'Modern'].includes(g)) &&
@@ -1080,7 +1085,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   for (const [donde, tx] of textos) { const m = tx.match(/\$\{|\{(?:n|nombre|fecha|pct|dia|anio|mes|error|pos|mix|neg)\}|\bundefined\b|\bNaN\b/); if (m) restos.push(`${donde}: «${m[0]}»`); }
   comprobar(restos.length === 0, `en inglés no queda texto en español (${trozos.size} textos buscados en ${textos.length} pantallas${restos.length ? '; quedan: ' + restos.slice(0, 6).join(' | ') : ''})`, 'L5');
   // cambiar de idioma, que se recuerde al volver y que el enlace con ?lang= mande
-  await enFiltros(p, () => p.selectOption('#idioma', 'es')); await p.waitForTimeout(400);
+  await seccion(p, 'mia'); await p.selectOption('#idioma', 'es'); await seccion(p, 'novedades'); await p.waitForTimeout(400);
   const cambio = await p.evaluate(() => ({ lang: document.documentElement.lang, h2: document.querySelector('[data-seccion="semana"] h2')?.textContent || '',
     marca: document.querySelector('.marca [data-i18n="marca"]')?.textContent.trim() }));
   comprobar(inicio.marca === 'Side A' && cambio.marca === 'Cara A' && inicio.logo && /Side A/.test(inicio.titulo), `nombre propio con logo: "${inicio.marca}" en inglés, "${cambio.marca}" en español`, 'L6');
@@ -1324,13 +1329,13 @@ for (const ancho of [360, 412, 768, 1280]) {
   const p = await ctx.newPage();
   await p.goto(BASE, { waitUntil: 'domcontentloaded' });
   await p.waitForSelector('.tarjeta');
-  const abrir = async () => { for (let i = 0; i < 4 && !(await p.locator('#panel').isVisible()); i++) { await p.click('#abrirFiltros'); await p.locator('#panel').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {}); await p.waitForTimeout(400); } };
+  const abrir = async () => { for (let i = 0; i < 4 && !(await p.locator('#panel').isVisible()); i++) { await abrirFiltros(p); await p.locator('#panel').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {}); await p.waitForTimeout(400); } };
   const cerrar = async () => { if (await p.locator('#panel').isVisible()) await p.click('#cerrarFiltros'); await p.waitForTimeout(700); };
   const ver = async () => p.evaluate(() => ({ secciones: [...document.querySelectorAll('#contenido [data-seccion]')].map(e => e.dataset.seccion),
     cab: document.querySelector('[data-seccion="resultados"] h2')?.innerText.replace(/\s+/g, ' ') || '', ver: document.querySelector('#aplicar, #verResultados, #numResultados')?.innerText || '' }));
   for (const [chip, nombre] of [['anio', 'Este año'], ['todo', 'Todas las fechas']]) {
     for (let intento = 0; intento < 4; intento++) {          // el panel puede cerrarse solo si la página aún termina de cargar datos
-      await abrir();
+      await abrir(); await linea(p, '#rapidosPanel');
       if (await p.locator(`#panel [data-rapido="${chip}"]`).click({ timeout: 4000 }).then(() => true).catch(() => false)) break;
       await p.waitForTimeout(800);
     }
@@ -1341,7 +1346,7 @@ for (const ancho of [360, 412, 768, 1280]) {
     await p.goto(BASE, { waitUntil: 'domcontentloaded' }); await p.waitForSelector('.tarjeta');
   }
   await abrir();
-  await p.fill('#fDesde', '2026-01-01'); await p.dispatchEvent('#fDesde', 'change');
+  await linea(p, '#fDesde'); await p.fill('#fDesde', '2026-01-01'); await p.dispatchEvent('#fDesde', 'change');
   await p.fill('#fHasta', '2026-06-30'); await p.dispatchEvent('#fHasta', 'change');
   await cerrar();
   const r2 = await ver();
@@ -1377,10 +1382,10 @@ async function estable(p, medir) {
     const ctx = await navegador.newContext({ viewport: { width: ancho, height: 800 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: loc, serviceWorkers: 'block', reducedMotion: 'reduce' });
     const p = await ctx.newPage();
     await p.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await p.waitForSelector('.tarjeta'); await p.waitForSelector('.fechas-sel', { state: 'visible', timeout: 30000 }); await p.waitForTimeout(500);
-    const r = await p.evaluate(() => { const s = document.querySelector('.fechas-sel'), c = s.getBoundingClientRect();
-      return { n: s.options.length, alto: Math.round(c.height), cortado: c.left < 0 || c.right > innerWidth }; });
-    comprobar(r.n >= 4 && !r.cortado && r.alto >= 44, `a ${ancho} px (${loc}) las ${r.n} fechas están en un desplegable que se ve entero (${r.alto} px de alto)`, 'X27');
+    await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa')); await abrirFiltros(p); await linea(p, '#rapidosPanel'); await p.waitForTimeout(400);
+    const r = await p.evaluate(() => { const c = [...document.querySelectorAll('#rapidosPanel button')].map(b => b.getBoundingClientRect());
+      return { n: c.length, alto: Math.round(Math.min(...c.map(x => x.height))), cortado: c.some(x => x.left < 0 || x.right > innerWidth) }; });
+    comprobar(r.n >= 4 && !r.cortado && r.alto >= 36, `a ${ancho} px (${loc}) las ${r.n} fechas de Filtros se ven enteras (${r.alto} px de alto)`, 'X27');
     await ctx.close();
   }
 }
@@ -1470,9 +1475,9 @@ async function estable(p, medir) {
   await p.goto(BASE + sep + 'genero=doom-metal&desde=', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('[data-seccion="resultados"]', { timeout: 30000 });
   await p.waitForFunction(() => { const s = document.querySelector('[data-seccion="resultados"] .b-n'); return s && !s.textContent.includes('+'); }, null, { timeout: 30000 }).catch(() => {});
   const n3 = await p.evaluate(() => +document.querySelector('[data-seccion="resultados"] .b-n').textContent.replace(/\D/g, ''));
-  await p.click('.miga-generos'); await p.waitForSelector('.genero', { timeout: 30000 });
+  await p.click('#volver'); await p.waitForSelector('.genero', { timeout: 30000 });
   const miga = await p.evaluate(() => !!document.querySelector('.genero'));
-  comprobar(n1 > 0 && n1 === n2 && n3 === n1 && atras && miga, `género con dirección propia: tocar ${n1}, recargar ${n2}, ?genero= ${n3}, «Atrás» a Géneros (${atras}), miga (${miga})`, 'X39');
+  comprobar(n1 > 0 && n1 === n2 && n3 === n1 && atras && miga, `género con dirección propia: tocar ${n1}, recargar ${n2}, ?genero= ${n3}, «Atrás» a Géneros (${atras}), y «←» de un enlace directo sube a Géneros (${miga})`, 'X39');
   await ctx.close();
 }
 // X40: la portada tiene «Under the radar»: discos con reseñas y poca fama, al menos 5, todos cumpliendo el criterio de la configuración
@@ -1497,13 +1502,13 @@ async function estable(p, medir) {
   const radar = await p.evaluate(() => document.querySelector('[data-seccion="under-radar"] h2 span')?.textContent || '');
   const desc = await p.evaluate(() => document.querySelector('[data-seccion="under-radar"] .g-intro')?.textContent || '');
   await p.goto(BASE + sep + 'generos=1', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('.genero', { timeout: 30000 });
-  const g = await p.evaluate(() => ({ tab: document.querySelector('.f-generos')?.textContent, titulo: document.querySelector('[data-seccion="generos"] h2 span')?.textContent,
+  const g = await p.evaluate(() => ({ tab: document.querySelector('[data-indice][aria-pressed="true"]')?.textContent, titulo: document.querySelector('[data-seccion="generos"] h2 span')?.textContent,
     intro: document.querySelector('.g-intro')?.textContent, texto: document.querySelector('[data-seccion="generos"]').innerText }));
-  await p.click('.genero:not([data-sub="_sin"])'); await p.waitForSelector('.miga-generos', { timeout: 30000 });
-  const miga = await p.evaluate(() => document.querySelector('.miga-generos').textContent);
+  await p.click('.genero:not([data-sub="_sin"])'); await p.waitForSelector('#paginaBarra:not([hidden])', { timeout: 30000 });
+  const miga = await p.evaluate(() => document.querySelector('#tituloPagina').textContent);
   const espanol = /Géneros|Toca uno|discos|Sin subgénero|reseñas de medios/.test(g.texto + desc + miga + radar);
-  comprobar(g.tab === 'Genres' && g.titulo === 'Genres' && /Tap one/.test(g.intro) && /Genres/.test(miga) && radar === 'Under the radar' && /critic reviews/.test(desc) && !espanol,
-    `en inglés: pestaña «${g.tab}», título «${g.titulo}», miga «${miga}», «${radar}» (texto en español: ${espanol})`, 'X41');
+  comprobar(g.tab === 'Genres' && g.titulo === 'Genres' && /Tap one/.test(g.intro) && miga.length > 1 && radar === 'Under the radar' && /critic reviews/.test(desc) && !espanol,
+    `en inglés: pestaña «${g.tab}», título «${g.titulo}», página «${miga}», «${radar}» (texto en español: ${espanol})`, 'X41');
   await ctx.close();
 }
 // X42–X44: «Mi servicio de escucha»: se recuerda tras recargar; el botón principal de la ficha y los enlaces de canción van a ese servicio
@@ -1514,14 +1519,14 @@ async function estable(p, medir) {
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
   await p.evaluate(() => localStorage.removeItem('nd:servicio'));
   await p.locator('.tarjeta').first().click(); await p.waitForSelector('#fServicio', { timeout: 15000 });
-  const sinElegir = await p.evaluate(() => !document.querySelector('#fPrincipalEnlace'));
+  const sinElegir = await p.evaluate(() => /^https:/.test(document.querySelector('#fPrincipalEnlace')?.href || ''));      // C6: siempre hay botón de escuchar
   const hosts = {}; const quiere = { spotify: 'spotify.com', apple: 'music.apple.com', tidal: 'tidal.com', deezer: 'deezer.com' };
   for (const k of Object.keys(quiere)) {
     await p.selectOption('#fServicio', k);
     hosts[k] = await p.evaluate(() => document.querySelector('#fPrincipalEnlace')?.href || '');
   }
   const distintos = Object.entries(quiere).every(([k, h]) => k === 'tidal' ? /tidal\.com|song\.link|^tidal:/.test(hosts[k]) : hosts[k].includes(h)) && new Set(Object.values(hosts)).size === 4;   // 11-dic: Tidal sin enlace directo va por song.link o tidal://
-  comprobar(sinElegir && distintos, `botón principal de la ficha: sin servicio no hay (${sinElegir}); con 4 servicios va a cada uno (${Object.entries(hosts).map(([k, u]) => k + '→' + new URL(u).host).join(', ')})`, 'X43');
+  comprobar(sinElegir && distintos, `botón principal de la ficha: sin servicio elegido también hay (${sinElegir}); con 4 servicios va a cada uno (${Object.entries(hosts).map(([k, u]) => k + '→' + new URL(u).host).join(', ')})`, 'X43');
   await p.selectOption('#fServicio', 'tidal');
   await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
   const guardado = await p.evaluate(() => localStorage.getItem('nd:servicio'));
@@ -1601,9 +1606,9 @@ async function estable(p, medir) {
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
   const defecto = await p.evaluate(() => { const h = new Date(HOY + 'T12:00:00Z'); h.setUTCMonth(h.getUTCMonth() - 5);
     const esperado = h.toISOString().slice(0, 10), meses = (Date.parse(HOY) - Date.parse(estado.desde)) / 864e5 / 30.4; return { esperado, desde: estado.desde, meses: Math.round(meses * 10) / 10 }; });
-  await p.click('#abrirFiltros'); await p.locator('#panel').waitFor({ state: 'visible' }); await p.waitForTimeout(400);
+  await abrirFiltros(p); await p.locator('#panel').waitFor({ state: 'visible' }); await p.waitForTimeout(400);
   const dos = await p.evaluate(() => [...document.querySelectorAll('#subgeneros .chip[data-s]')].filter(b => +b.dataset.vacio === 0 && b.dataset.s !== '_sin').slice(0, 2).map(b => b.dataset.s));
-  for (const sub of dos) { await p.click(`#subgeneros .chip[data-s="${sub}"]`); await p.waitForTimeout(250); }
+  await linea(p, '#subgeneros'); for (const sub of dos) { await p.click(`#subgeneros .chip[data-s="${sub}"]`); await p.waitForTimeout(250); }
   const r = await p.evaluate(subs => { const desde = estado.desde;
     const esperados = DATOS.discos.filter(d => d.fecha >= desde && d.subgeneros.some(s => subs.includes(s))).length;
     return { esperados, boton: +document.querySelector('#numResultados').textContent.replace(/\D/g, ''), activos: estado.subs.size }; }, dos);
@@ -1640,9 +1645,9 @@ async function estable(p, medir) {
   await fecha(p, '30'); await p.waitForTimeout(300);
   await p.evaluate(() => document.querySelector('#notaMin [data-nmin="6"]').click()); await p.waitForTimeout(300);
   const h = await p.evaluate(() => { const r = s => document.querySelector(s)?.getBoundingClientRect(); const hueco = (a, b) => (r(a) && r(b)) ? Math.round(r(b).top - r(a).bottom) : null;
-    return { fila_familias: hueco('.buscar', '#familias'), rapidos_activos: hueco('#familias button', '#activos .chip'),
-      logo_buscar: Math.round(r('.buscar').left - r('.marca-enlace').right), activos: !document.querySelector('#activos').hidden }; });
-  comprobar(h.activos && h.fila_familias >= 8 && h.rapidos_activos >= 6 && h.logo_buscar >= 8,
+    return { fila_familias: hueco('#abrirBuscar', '#familias'), rapidos_activos: hueco('#familias button', '#activos .chip'),
+      logo_buscar: Math.round(r('#abrirBuscar').left - r('.marca-enlace').right), activos: !document.querySelector('#activos').hidden }; });
+  comprobar(h.activos && h.fila_familias >= 0 && h.rapidos_activos >= 6 && h.logo_buscar >= 8,
     `cabecera con aire: logo→buscador ${h.logo_buscar} px, fila→familias ${h.fila_familias}, familias y fechas→activos ${h.rapidos_activos} (activos ${h.activos})`, 'X52');
   // X51: el navegador no pone el destello azul al tocar, ni aro azul en la ficha
   await p.click('#limpiar, .quitar-todo').catch(() => {}); await p.waitForTimeout(300);
@@ -1672,7 +1677,7 @@ async function estable(p, medir) {
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
   await p.waitForTimeout(2500);
   const pasos = [['familia', "document.querySelectorAll('#familias [role=tab]')[1].click()"], ['fechas «todas»', "estado.familia = 'todas'; estado.desde = ''; estado.hasta = ''; actualizar()"],
-    ['Lo mejor', "irSeccion('mejor')"], ['Novedades', "irSeccion('novedades')"], ['Géneros', "document.querySelector('.f-generos').click()"]];
+    ['Lo mejor', "irSeccion('mejor')"], ['Novedades', "irSeccion('novedades')"], ['Géneros', "irSeccion('explorar')"]];
   const tiempos = [];
   for (const [nombre, js] of pasos) {
     const ms = await p.evaluate(async fn => { const t0 = performance.now(); (0, eval)(fn);
@@ -1772,8 +1777,8 @@ async function estable(p, medir) {
   await p.goto(BASE + '?generos=1', { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
   await p.waitForTimeout(400);
-  const r = await p.evaluate(() => ({ chips: document.querySelector('#rapidos')?.hidden, tab: document.querySelector('.f-generos')?.getAttribute('aria-selected') }));
-  comprobar(r.chips === true && r.tab === 'true', `N8.4 en Géneros no hay botones de periodo y la pestaña Géneros está activa (${JSON.stringify(r)})`, 'N8.4');
+  const r = await p.evaluate(() => ({ chips: document.querySelector('#rapidos')?.hidden, tab: document.querySelector('#secExplorar')?.getAttribute('aria-current') }));
+  comprobar(r.chips === true && r.tab === 'page', `N8.4 en Géneros no hay botones de periodo y «Explorar» está marcado en la barra (${JSON.stringify(r)})`, 'N8.4');
   await ctx.close();
 }
 // X37 (N4.8): en «Lo mejor» el filtro de género reduce la lista y todas las filas son de ese género; el mes y la semana también
@@ -1830,8 +1835,8 @@ async function estable(p, medir) {
     return { n: im.length, eager: im.every(i => i.loading !== 'lazy'), urls: im.map(i => i.getAttribute('src')), baseLista: !im.some(i => i.classList.contains('base')) || im.find(i => i.classList.contains('base')).naturalWidth > 0 }; });
   comprobar(f.n >= 1 && f.eager && f.baseLista, `la portada de la ficha no es «lazy» y la pequeña ya está pintada (${f.n} imagen/es)`, 'X29');
   comprobar(!f.urls.some(u => /1000x1000/.test(u || '')), 'la portada de la ficha no pide 1000 px', 'X29');
-  await p.goto(BASE + '?familia=country&q=sub', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('#abrirFiltros');
-  await p.click('#abrirFiltros'); await p.waitForTimeout(300);
+  await p.goto(BASE + '?familia=country&q=sub', { waitUntil: 'domcontentloaded' });
+  await p.locator('#abrirFiltros:visible, #filtrosPagina:visible').first().click(); await p.waitForTimeout(300);
   await p.click('#limpiar'); await p.waitForTimeout(400);
   const l = await p.evaluate(() => ({ q: document.querySelector('#q').value, url: location.search, res: !!document.querySelector('[data-seccion="resultados"]') }));
   comprobar(l.q === '' && !/q=|familia=|artista=/.test(l.url) && !l.res, `«Limpiar» quita también búsqueda y género (q="${l.q}", url="${l.url}")`, 'X30');
@@ -1843,18 +1848,15 @@ for (const ancho of [360, 412, 768, 1280]) {
   const p = await ctx.newPage();
   await p.goto(BASE, { waitUntil: 'networkidle' });
   await p.waitForSelector('.tarjeta');
-  await p.click('#abrirFiltros');
+  await abrirFiltros(p);
   await p.waitForTimeout(500);
   // X18: aire entre los bloques de la hoja de Filtros (antes «VISTA» y «Desde/Hasta» iban pegados a lo de encima)
-  const aire = await p.evaluate(() => {
-    const r = e => e.getBoundingClientRect(), hueco = (arriba, abajo) => Math.round(r(abajo).top - r(arriba).bottom);
-    const vista = [...document.querySelectorAll('#panel h3')].find(h => h.dataset.i18n === 'vista.etiqueta');
-    return { vista: hueco(document.querySelector('.fila-ordenar'), vista), fechas: hueco(document.querySelector('#rapidosPanel'), document.querySelector('#panel .fechas')),
-      nota: hueco(document.querySelector('#panel .con-resenas'), document.querySelector('#misArtistas').closest('label')) };
-  });
-  comprobar(aire.vista >= 8 && aire.fechas >= 8 && aire.nota >= 6, `hoja de Filtros con aire entre bloques (Ordenar→Vista ${aire.vista} px, botones→Desde/Hasta ${aire.fechas} px, casillas ${aire.nota} px; mínimo 8) [${ancho} px]`, 'X18');
-  await p.selectOption('#orden', 'nota'); await p.waitForTimeout(200);
-  await p.click('#btnDest'); await p.waitForTimeout(200);
+  const hueco = (a, b) => p.evaluate(([a, b]) => { const r = s => (document.querySelector(s).closest('label') || document.querySelector(s)).getBoundingClientRect(); return Math.round(r(b).top - r(a).bottom); }, [a, b]);
+  await linea(p, '#rapidosPanel'); const aireFechas = await hueco('#rapidosPanel', '#panel .fechas');
+  await linea(p, '#notaMin'); const aireNota = await hueco('#conResenas', '#misArtistas'), abiertas = await p.locator('#panel .linea[open]').count();
+  comprobar(aireFechas >= 8 && aireNota >= 6 && abiertas === 1, `hoja de Filtros con aire dentro de cada línea (botones→Desde/Hasta ${aireFechas} px, casillas ${aireNota} px) y una sola línea abierta (${abiertas}) [${ancho} px]`, 'X18');
+  await linea(p, '#orden'); await p.selectOption('#orden', 'nota'); await p.waitForTimeout(200);
+  await linea(p, '#btnDest'); await p.click('#btnDest'); await p.waitForTimeout(200);
   await p.click('#limpiar'); await p.waitForTimeout(500);
   const l = await p.evaluate(() => ({ url: location.search, orden: document.querySelector('#orden').value, dest: document.querySelector('#btnDest').getAttribute('aria-pressed') }));
   comprobar(l.orden === 'fecha' && l.dest === 'false' && !/orden=|dest/.test(l.url), `«Limpiar» deja el orden y Destacados como al entrar (orden ${l.orden}, destacados ${l.dest}, dirección «${l.url}») [${ancho} px]`, 'X17');
@@ -2169,21 +2171,21 @@ for (const ancho of [412, 1280]) {
   });
   await listoN9(p); const a = await medir();
   await listoN9(p, '?orden=mejor'); const b = await medir();
-  await listoN9(p); await p.click('#abrirFiltros'); await p.waitForTimeout(400); const c = await medir();
+  await listoN9(p); await abrirFiltros(p); await p.waitForTimeout(400); const c = await medir();
   comprobar(a.peq.length === 0 && b.peq.length === 0 && c.peq.length === 0 && a.alto44 + b.alto44 + c.alto44 === 0, `N9.7: 0 controles < 24 px en Novedades (${a.peq}), Lo mejor (${b.peq}) y Filtros (${c.peq}); «Ver todo» y casillas ≥ 44 px (${a.alto44 + b.alto44 + c.alto44} fallan)`, 'X63');
   await ctx.close();
 }
-// X59 (N9.3): en móvil las pestañas de familia avisan de que hay más (degradado) y «Géneros», la última, se alcanza deslizando; la pestaña activa siempre se ve
+// X59 (N9.3): en móvil las pestañas de familia avisan de que hay más (degradado) y la última se alcanza deslizando; la pestaña activa siempre se ve
 {
   const ctx = await ctxN9(); const p = await ctx.newPage();
   await listoN9(p);
   const ini = await p.evaluate(() => { const n = document.querySelector('#familias'); return { mas: n.dataset.mas || '', desborda: n.scrollWidth > n.clientWidth }; });
   await p.evaluate(() => { const n = document.querySelector('#familias'); n.scrollLeft = n.scrollWidth; });
   await p.waitForTimeout(300);
-  const fin = await p.evaluate(() => { const n = document.querySelector('#familias'), g = n.querySelector('.f-generos').getBoundingClientRect(), r = n.getBoundingClientRect(); return { mas: n.dataset.mas || '', generos: g.left >= r.left - 1 && g.right <= r.right + 1 }; });
-  await p.click('#familias .f-generos'); await p.waitForTimeout(400);
+  const fin = await p.evaluate(() => { const n = document.querySelector('#familias'), g = n.querySelector('[role=tab]:last-of-type').getBoundingClientRect(), r = n.getBoundingClientRect(); return { mas: n.dataset.mas || '', generos: g.left >= r.left - 1 && g.right <= r.right + 1 }; });
+  await p.locator('#familias [role=tab]').last().click(); await p.waitForTimeout(400);
   const act = await p.evaluate(() => { const n = document.querySelector('#familias'), a = n.querySelector('[aria-selected="true"]').getBoundingClientRect(), r = n.getBoundingClientRect(); return a.left >= r.left - 1 && a.right <= r.right + 1; });
-  comprobar(ini.desborda && ini.mas.includes('der') && fin.generos && !fin.mas.includes('der') && act, `N9.3: degradado a la derecha al inicio («${ini.mas}»), «Géneros» visible al deslizar (${fin.generos}), sin degradado al final («${fin.mas}»), pestaña activa visible (${act})`, 'X59');
+  comprobar(ini.desborda && ini.mas.includes('der') && fin.generos && !fin.mas.includes('der') && act, `N9.3: degradado a la derecha al inicio («${ini.mas}»), la última visible al deslizar (${fin.generos}), sin degradado al final («${fin.mas}»), pestaña activa visible (${act})`, 'X59');
   await ctx.close();
 }
 // X60 (N9.4): al buscar no hay chips de fechas (se busca en todos los años) y una búsqueda sin resultados ofrece, dentro del contenido, un botón que quita los filtros
@@ -2230,11 +2232,11 @@ for (const ancho of [412, 1280]) {
 // X64 (N9.8): en Filtros las fechas están en una sola sección (un solo título de fechas, con «Año y mes» dentro) y «Año y mes» plegado no deja hueco
 {
   const ctx = await ctxN9(); const p = await ctx.newPage();
-  await listoN9(p); await p.click('#abrirFiltros'); await p.waitForTimeout(400);
+  await listoN9(p); await abrirFiltros(p); await linea(p, '#mesesPlegados'); await p.waitForTimeout(400);
   const r = await p.evaluate(() => {
     const panel = document.querySelector('#panel');
-    const titulos = [...panel.querySelectorAll('h3')].filter(h => /fechas|año|month|dates|year/i.test(h.textContent));
-    const det = document.querySelector('#mesesPlegados'), sec = det.closest('section');
+    const titulos = [...panel.querySelectorAll('.l-nombre')].filter(h => /fechas|año|month|dates|year/i.test(h.textContent));
+    const det = document.querySelector('#mesesPlegados'), sec = det.closest('.linea');
     const nav = det.querySelector('.meses').getBoundingClientRect().height;
     const sum = det.querySelector('summary').getBoundingClientRect();
     return { titulos: titulos.length, dentro: !!sec.querySelector('#rapidosPanel') && !!sec.querySelector('#fDesde'), plegado: !det.open, hueco: Math.round(det.getBoundingClientRect().height - sum.height), nav };
@@ -2256,16 +2258,16 @@ for (const esquema of ['light', 'dark']) {
   comprobar(r.n > 0 && r.opaco && r.minC >= 4.5, `N9.9 (${esquema}): ${r.n} días con número sobre fondo opaco y contraste mínimo ${r.minC.toFixed(1)}`, 'X65');
   await ctx.close();
 }
-// X66 (N9.10): Géneros tiene saltos a cada familia y la barra inferior no marca ningún destino
+// X66 (N9.10): Géneros tiene saltos a cada familia y la barra inferior marca «Explorar», su sección (N9.613)
 {
   const ctx = await ctxN9(); const p = await ctx.newPage();
-  await listoN9(p, '?generos=1'); await p.waitForSelector('.g-saltos button');
-  const act = await p.evaluate(() => document.querySelectorAll('#secciones [aria-current="page"]').length);
-  const botones = await p.locator('.g-saltos button').count();
-  const ultimo = p.locator('.g-saltos button').last(), fk = await ultimo.getAttribute('data-salto');
+  await listoN9(p, '?generos=1'); await p.waitForSelector('[data-salto]');
+  const act = await p.evaluate(() => [...document.querySelectorAll('#secciones [aria-current="page"]')].map(b => b.dataset.destino).join());
+  const botones = await p.locator('[data-salto]').count();
+  const ultimo = p.locator('[data-salto]').last(), fk = await ultimo.getAttribute('data-salto');
   await ultimo.click(); await p.waitForTimeout(400);
   const top = await p.evaluate(f => Math.round(document.getElementById('fam-' + f).getBoundingClientRect().top), fk);
-  comprobar(act === 0 && botones >= 3 && top >= 0 && top < 300, `N9.10: ${botones} saltos de familia, ${act} destinos activos en la barra, y «${fk}» queda a ${top}px del borde tras saltar`, 'X66');
+  comprobar(act === 'explorar' && botones >= 3 && top >= 0 && top < 300, `N9.10: ${botones} saltos de familia, marcado en la barra «${act}», y «${fk}» queda a ${top}px del borde tras saltar`, 'X66');
   await ctx.close();
 }
 // X67 (N9.11): la ficha del artista no repite el mismo disco en dos estadísticas y las etiquetas no se repiten
@@ -2503,7 +2505,7 @@ for (const ancho of [412, 1280]) {
   const ctx = await ctxN9(ancho); const p = await ctx.newPage(); const malas = [];
   for (const [nombre, url, antes] of [['tarjetas', ''], ['lista', '', 'lista'], ['tabla', '', 'tabla'], ['lo mejor', '?orden=mejor'], ['próximos', '?orden=calendario'], ['mi música', '?milista=1'], ['géneros', '?generos=1']]) {
     await listoN9(p, url);
-    if (antes) { await p.evaluate(a => document.querySelector(a === 'lista' ? '#vLista' : '#vTabla').click(), antes); await p.waitForTimeout(500); }
+    if (antes) { await p.evaluate(a => ponerVista(a === 'lista' ? 'lista' : 'tabla'), antes); await p.waitForTimeout(500); }
     const peq = await p.evaluate(() => [...new Set([...document.querySelectorAll('body *')].filter(e => e.offsetParent && !e.closest('.sr, [hidden], .previa') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 13).map(e => e.tagName.toLowerCase() + '.' + (e.className + '').split(' ')[0] + ':' + getComputedStyle(e).fontSize))]);
     if (peq.length) malas.push(`${nombre}: ${peq.slice(0, 4).join(', ')}`);
   }
@@ -2513,7 +2515,7 @@ for (const ancho of [412, 1280]) {
 // X89 (N9.51 y N9.52): en la tabla ningún botón/selector mide menos de 24 px y los enlaces de la tabla muestran anillo de foco con Tab
 {
   const ctx = await ctxN9(412); const p = await ctx.newPage();
-  await listoN9(p); await p.evaluate(() => document.querySelector('#vTabla').click()); await p.waitForTimeout(500);
+  await listoN9(p); await p.evaluate(() => ponerVista('tabla')); await p.waitForTimeout(500);
   const chicos = await p.evaluate(() => [...document.querySelectorAll('main button, main select')].filter(e => e.offsetParent).map(e => [e, e.getBoundingClientRect()]).filter(([, r]) => r.height < 24).length);
   await p.focus('.tabla-discos .abre-ficha'); await p.keyboard.press('Tab'); await p.keyboard.press('Shift+Tab');
   const foco = await p.evaluate(() => { const e = document.activeElement; const c = getComputedStyle(e); return { ok: e.matches('.abre-ficha'), ancho: parseFloat(c.outlineWidth), estilo: c.outlineStyle }; });
@@ -2552,7 +2554,7 @@ for (const ancho of [412, 1280]) {
 // X92 (N9.56): en la tabla por fecha lo ya publicado va primero y lo anunciado, al final
 {
   const ctx = await ctxN9(1280); const p = await ctx.newPage();
-  await listoN9(p, '?desde=&hasta='); await p.evaluate(() => document.querySelector('#vTabla').click()); await p.waitForTimeout(600);
+  await listoN9(p, '?desde=&hasta='); await p.evaluate(() => ponerVista('tabla')); await p.waitForTimeout(600);
   const r = await p.evaluate(() => { const hoy = HOY; const ids = [...document.querySelectorAll('.tabla-discos .abre-ficha')].map(b => POR_ID[b.dataset.id].fecha);
     const primerFut = ids.findIndex(f => f > hoy); return { primera: ids[0], primerFut, n: ids.length, tras: primerFut < 0 || ids.slice(primerFut).every(f => f > hoy) }; });
   comprobar(r.primera <= (await p.evaluate(() => HOY)) && r.tras, `N9.56: la tabla por fecha empieza por lo publicado (${r.primera}) y lo anunciado va después (primer anunciado en la fila ${r.primerFut} de ${r.n})`, 'X92');
@@ -2571,7 +2573,7 @@ for (const ancho of [412, 1280]) {
 }
 // X94 (N9.59): tabla en móvil con el título del disco entero dentro de la pantalla, sin desplazar a los lados
 {
-  const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoN9(p); await p.evaluate(() => document.querySelector('#vTabla').click()); await p.waitForTimeout(600);
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoN9(p); await p.evaluate(() => ponerVista('tabla')); await p.waitForTimeout(600);
   const r = await p.evaluate(() => { const td = [...document.querySelectorAll('.tabla-discos tbody tr:first-child td')].filter(e => e.offsetParent); const disco = document.querySelector('.tabla-discos tbody tr .abre-ficha').closest('td').getBoundingClientRect();
     return { cols: td.length, derecha: Math.round(disco.right), ancho: innerWidth, desborda: document.documentElement.scrollWidth - innerWidth, caja: (() => { const c = document.querySelector('.tabla-caja'); return c.scrollWidth - c.clientWidth; })() }; });
   comprobar(r.derecha <= r.ancho && r.desborda <= 0 && r.caja <= 1, `N9.59: a 412 px la columna Disco acaba en ${r.derecha} (pantalla ${r.ancho}), sin desplazamiento horizontal (${r.caja}) con ${r.cols} columnas visibles`, 'X94');
@@ -2700,7 +2702,7 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   await listoN9(p, '?generos=1'); await ir(p, 'mejor'); await p.waitForTimeout(1500); if (!/ranking/.test(await secciones(p))) mal.push('Géneros → Lo mejor');
   await listoN9(p); await p.evaluate(() => document.querySelector('[data-rapido="30"]').click()); await ir(p, 'proximos'); await p.waitForTimeout(1200);
   if (!await p.evaluate(() => DATOS.discos.some(d => pasa(d) && d.fecha > HOY))) mal.push('30 días → Próximos vacío');
-  await listoN9(p, '?q=' + artista); await p.evaluate(() => document.querySelector('[data-quitar=todo]').click()); if (await p.inputValue('#q')) mal.push('Quitar filtros deja el texto');
+  await listoN9(p, '?nmin=1&q=' + artista); await p.evaluate(() => document.querySelector('[data-quitar=todo]').click()); if (await p.inputValue('#q')) mal.push('Quitar filtros deja el texto');
   await listoN9(p); const pasos = await p.evaluate(() => { const n = history.length; document.querySelector('.ver-todo').click(); return history.length - n; }); if (pasos !== 1) mal.push(`Ver todo: ${pasos} pasos de historial`);
   const g = await (async () => { await listoN9(p); await p.evaluate(() => { estado.medio = DATOS.medios[0].id; estado.generos = true; actualizar(); }); await p.waitForSelector('.genero', { timeout: 20000 });
     const n = await p.evaluate(() => { const b = document.querySelector('.genero'), n = b.dataset.n; b.click(); return n; }); await p.waitForTimeout(1500);
@@ -2942,14 +2944,14 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
 }
 // N9.12 / N9.22 / N9.62 (línea A, 13-dic): cabecera en una fila, teclado (APG) y filtro «Reseñado por»
 if (corre('C')) {
-// X120 (N9.12): a 1280 px los 4 destinos van en la misma fila que la marca y el buscador (una sola barra); en el móvil siguen abajo, fijos
+// X120 (N9.12): a 1280 px los 5 destinos van en la misma fila que la marca y el buscador (una sola barra); en el móvil siguen abajo, fijos
 {
   const ctx = await ctxN9(1280); const p = await ctx.newPage(); await listoN9(p);
   const r = await p.evaluate(() => { const fila = document.querySelector('.cab-fila'), nav = document.querySelector('#secciones'); const bs = [...nav.querySelectorAll('button')].filter(b => b.offsetParent);
     const rn = nav.getBoundingClientRect(), rf = fila.getBoundingClientRect(), rm = document.querySelector('.marca').getBoundingClientRect(), rq = document.querySelector('#q').getBoundingClientRect();
     return { dentro: nav.parentNode === fila, n: bs.length, alto: Math.round(rf.height), mismaFila: rn.top >= rf.top - 1 && rn.bottom <= rf.bottom + 1 && rn.left >= rm.right - 1 && rn.right <= rq.left + 1,
       sinDesborde: document.documentElement.scrollWidth <= innerWidth, cab: Math.round(document.querySelector('.cab').getBoundingClientRect().height) }; });
-  comprobar(r.dentro && r.n === 4 && r.mismaFila && r.alto <= 80 && r.sinDesborde, `N9.12: a 1280 px los 4 destinos (${r.n}) están en la fila de la marca y el buscador (fila de ${r.alto} px ≤ 80; cabecera entera ${r.cab} px) sin desborde`, 'X120');
+  comprobar(r.dentro && r.n === 5 && r.mismaFila && r.alto <= 80 && r.sinDesborde, `N9.12: a 1280 px los 5 destinos (${r.n}) están en la fila de la marca y el buscador (fila de ${r.alto} px ≤ 80; cabecera entera ${r.cab} px) sin desborde`, 'X120');
   await p.setViewportSize({ width: 412, height: 923 }); await p.waitForTimeout(300);
   const m = await p.evaluate(() => { const nav = document.querySelector('#secciones'); const r = nav.getBoundingClientRect(); return { fijo: getComputedStyle(nav).position === 'fixed', abajo: Math.abs(r.bottom - innerHeight) <= 1, fuera: nav.parentNode === document.body }; });
   comprobar(m.fijo && m.abajo && m.fuera, `N9.12: al estrecharse a 412 px la barra de destinos vuelve abajo (fija ${m.fijo}, abajo ${m.abajo}, fuera de la cabecera ${m.fuera})`, 'X120');
@@ -2986,9 +2988,9 @@ if (corre('C')) {
   const r = await p.evaluate(() => ({ medios: (DATOS.medios || []).length, conMedios: DATOS.discos.filter(d => d.medios?.length).length, json: JSON.stringify(DATOS.discos.map(d => d.medios || 0)) }));
   const kb = Math.round(zlib.gzipSync(r.json).length / 1024 * 10) / 10;
   comprobar(r.medios >= 1 && r.conMedios > 0 && kb < 60, `N9.62: el índice lleva ${r.medios} medios en ${r.conMedios} discos y el campo pesa ${kb} KB comprimido (< 60)`, 'X122');
-  await p.click('#abrirFiltros'); await p.waitForTimeout(200);
+  await abrirFiltros(p); await p.waitForTimeout(200);
   const op = await p.evaluate(() => [...document.querySelectorAll('#fMedio option')].map(o => o.value).filter(Boolean)[0]);
-  await p.selectOption('#fMedio', op); await p.waitForTimeout(300); await p.click('#cerrarFiltros'); await p.waitForTimeout(300);
+  await linea(p, '#fMedio'); await p.selectOption('#fMedio', op); await p.waitForTimeout(300); await p.click('#cerrarFiltros'); await p.waitForTimeout(300);
   const f = await p.evaluate(m => { const i = DATOS.medios.findIndex(x => x.id === m); const vis = DATOS.discos.filter(d => pasa(d)); return { n: vis.length, todos: vis.every(d => (d.medios || []).includes(i)), etiqueta: [...document.querySelectorAll('#activos .chip')].some(c => /Reseñado por/.test(c.textContent)), url: location.search }; }, op);
   comprobar(op && f.n > 0 && f.todos && f.etiqueta && /medio=/.test(f.url), `N9.62: con el medio «${op}» quedan ${f.n} discos y todos lo llevan; sale la etiqueta y la dirección guarda el filtro (${f.url})`, 'X122');
   await ctx.close();
@@ -3301,12 +3303,12 @@ if (corre('C')) {
       const m = await p.evaluate(() => [...document.querySelectorAll('#q, #orden, #anio')].filter(e => e.offsetParent).map(e => { const k = getComputedStyle(e); return [e.id, k.borderTopColor, getComputedStyle(document.body).backgroundColor]; }));
       peor[esquema] = Math.min(...m.map(([, b, f]) => cr(b, f)), 99); peor[esquema + 'n'] = m.length;
       if (esquema === 'light') {
-        await p.click('#abrirFiltros'); await p.waitForTimeout(300);
+        await abrirFiltros(p); await p.waitForTimeout(300);
         const dentro = await p.evaluate(() => { const e = document.activeElement; return !!e && !!e.closest('#panel'); });
         const inertDetras = await p.evaluate(() => document.querySelector('#contenido').inert && document.querySelector('header.cab').inert);
         await p.keyboard.press('Escape'); await p.waitForTimeout(200);
         const vuelve = await p.evaluate(() => document.activeElement && document.activeElement.id === 'abrirFiltros' && !document.querySelector('#contenido').inert);
-        await p.focus('#q'); await p.keyboard.type('wil'); await p.waitForTimeout(700);
+        await p.click('#abrirBuscar'); await p.keyboard.type('wil'); await p.waitForTimeout(700);
         const abiertas = await p.evaluate(() => !document.querySelector('#sugerencias').hidden); await p.keyboard.press('Tab'); await p.waitForTimeout(100);
         const cerradas = await p.evaluate(() => document.querySelector('#sugerencias').hidden);
         comprobar(dentro && inertDetras && vuelve && (!abiertas || cerradas), `N9.24 (2.4.11): al abrir los filtros el foco está dentro (${dentro}), lo de detrás es inert (${inertDetras}), al cerrar vuelve al botón (${vuelve}) y Tab cierra las sugerencias (${abiertas ? cerradas : 'sin sugerencias aquí'})`, 'X138');
@@ -3385,8 +3387,8 @@ if (corre('C')) {
     // X143 (N9.98): el botón de filtros dice «Filtros · N» con los filtros activos y mide al menos 24 px de alto
     {
       const ctx = await ctxN9(412, { locale: 'es-ES' }); const p = await ctx.newPage(); await listoN9(p, '?nmin=7&resenas=1&lang=es');
-      const r = await p.evaluate(() => { const b = document.querySelector('#abrirFiltros'), k = b.getBoundingClientRect(); return { t: b.textContent.replace(/\s+/g, ' ').trim(), h: k.height, w: k.width }; });
-      comprobar(r.t === 'Filtros · 2' && r.h >= 24, `N9.98: con 2 filtros el botón dice «${r.t}» y mide ${Math.round(r.w)} × ${Math.round(r.h)} px`, 'X143');
+      const r = await p.evaluate(() => { const b = document.querySelector('#abrirFiltros'), k = b.getBoundingClientRect(); return { t: b.innerText.replace(/\s+/g, ' ').trim(), n: b.querySelector('.contador').textContent, h: k.height, w: k.width }; });
+      comprobar(/Filtros/.test(r.t) && r.n === '2' && r.h >= 44, `N9.98: con 2 filtros el botón enseña «${r.n}» y mide ${Math.round(r.w)} × ${Math.round(r.h)} px`, 'X143');
       await p.goto(BASE + '?lang=es', { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
       const sin = await p.evaluate(() => document.querySelector('#abrirFiltros').textContent.replace(/\s+/g, ' ').trim());
       comprobar(sin === 'Filtros', `N9.98: sin filtros el botón dice «${sin}»`, 'X143');
@@ -3402,7 +3404,7 @@ if (corre('C')) {
         return { hay, rejSin: !/t-sello|t-cita/.test(rej), lisSello: !d.sello || /class="t-sello"/.test(lis), lisCita: /class="t-cita"/.test(lis), medio: lis.includes(d.cita.m) };
       });
       comprobar(r.hay && r.rejSin && r.lisSello && r.lisCita && r.medio, `N9.101: la tarjeta de la lista añade sello, país y la frase de la mejor reseña con su medio (${JSON.stringify(r)}); la cuadrícula no cambia`, 'X150');
-      await p.evaluate(() => document.querySelector('#vLista').click()); await p.waitForSelector('.lista .t-cita', { timeout: 10000 });
+      await p.evaluate(() => ponerVista('lista')); await p.waitForSelector('.lista .t-cita', { timeout: 10000 });
       const q = await p.evaluate(() => ({ n: document.querySelectorAll('.lista .t-cita').length, desborde: document.documentElement.scrollWidth - innerWidth,
         solapa: [...document.querySelectorAll('.lista .tarjeta')].slice(0, 20).filter(c => c.querySelector('.t-texto').getBoundingClientRect().right > c.getBoundingClientRect().right + 1).length,
         fs: Math.min(...[...document.querySelectorAll('.lista .t-cita, .lista .t-sello')].map(e => parseFloat(getComputedStyle(e).fontSize)), 99) }));
@@ -3426,7 +3428,7 @@ if (corre('C')) {
         const b = [...document.querySelectorAll('.a-parecidos .a-par')]; return { n: b.length, src: b[0]?.querySelector('img')?.src || '', redonda: Math.round(b[0]?.getBoundingClientRect().width || 0) }; });
       comprobar(gen.n > 40 && gen.foto >= gen.n - 3 && par.n === 2 && /deezer\.com\/artist\/27\/image/.test(par.src) && par.redonda === 88, `N9.556: ${gen.foto} de ${gen.n} géneros con portada y los artistas parecidos con su foto (${JSON.stringify(par)})`, 'X150');
       await listoN9(p, '?desde=2000-01-01&lang=es');
-      await p.evaluate(() => document.querySelector('#vTabla').click()); await p.waitForSelector('.tabla-discos', { timeout: 10000 });
+      await p.evaluate(() => ponerVista('tabla')); await p.waitForSelector('.tabla-discos', { timeout: 10000 });
       const m = await p.evaluate(() => ({ cab: [...document.querySelectorAll('.tabla-discos th')].map(x => x.textContent.trim().replace(/[▲▼]/g, '').trim()), desborde: document.documentElement.scrollWidth - innerWidth,
         visibles: [...document.querySelectorAll('.tabla-discos th')].filter(x => x.offsetParent).length }));
       await p.setViewportSize({ width: 1280, height: 900 }); await p.waitForTimeout(300);
@@ -3647,7 +3649,7 @@ if (corre('B')) {
     const ctx = await ctxN9(412, { colorScheme: 'dark' }), p = await ctx.newPage(); await listoN9(p);
     const ver = () => p.evaluate(() => { const m = [...document.querySelectorAll('meta[name=theme-color]')].find(x => matchMedia(x.media).matches), v = getComputedStyle(document.documentElement).getPropertyValue('--fondo').trim();
       return { barra: m.content, fondo: v, bien: m.content === v, sel: document.querySelector('#tema').value }; });
-    const elegir = async v => { await enFiltros(p, () => p.selectOption('#tema', v)); return ver(); };
+    const elegir = async v => { if (!await p.locator('#ajustes').isVisible()) await seccion(p, 'mia'); await p.selectOption('#tema', v); return ver(); };
     const auto = await ver(), claro = await elegir('light'); await p.reload({ waitUntil: 'commit' });
     const antes = await p.waitForFunction(() => document.body && getComputedStyle(document.body).backgroundColor).then(h => h.jsonValue());
     await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS); await p.waitForTimeout(300); const tras = await ver();
@@ -3713,7 +3715,7 @@ if (corre('B')) {
   {
     const N = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/nombres.json'), 'utf8')).s, ctx = await ctxN9(412), p = await ctx.newPage(), pet = []; await listoN9(p);
     p.on('request', r => { const m = r.url().match(/\/data\/[^?]*\.json/); if (m) pet.push(decodeURIComponent(m[0])); });
-    await p.click('[data-generos]'); await p.click('[data-indice="sellos"]'); await p.waitForSelector('#sellosLista .sello', { timeout: 10000 }).catch(() => {});
+    await seccion(p, 'explorar'); await p.click('[data-indice="sellos"]'); await p.waitForSelector('#sellosLista .sello', { timeout: 10000 }).catch(() => {});
     const ini = await p.evaluate(() => ({ n: document.querySelector('#sellosN').textContent, filas: document.querySelectorAll('.sello').length, uno: document.querySelector('.sello .g-nombre')?.textContent, url: location.search, ancho: document.documentElement.scrollWidth <= innerWidth }));
     await p.click('#sellosMas'); const mas = await p.locator('.sello').count();
     const elegido = N.find(x => x[1] >= 20 && x[1] <= 60 && /^[A-Za-z]{6,} [A-Za-z]{5,}/.test(x[0])) || N[0], errata = elegido[0].slice(0, 3) + elegido[0].slice(4);

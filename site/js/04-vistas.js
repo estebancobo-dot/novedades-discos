@@ -204,11 +204,11 @@ function pintarRanking(lista, main) {
   main.insertAdjacentHTML("beforeend", seccionTalDia());
   main.querySelector(".periodos").onclick = e => {
     const b = e.target.closest("button[data-periodo]"); if (!b) return;
-    estado.periodo = b.dataset.periodo; actualizar();
+    pasoFiltro(); estado.periodo = b.dataset.periodo; actualizar();
   };
   const sel = main.querySelector("#mesRanking");
-  if (sel) sel.onchange = () => { estado.mesRanking = sel.value; actualizar(); };
-  main.querySelector("#unoPorArtista").onchange = e => { estado.unoPorArtista = e.target.checked; actualizar(); };
+  if (sel) sel.onchange = () => { pasoFiltro(); estado.mesRanking = sel.value; actualizar(); };
+  main.querySelector("#unoPorArtista").onchange = e => { pasoFiltro(); estado.unoPorArtista = e.target.checked; actualizar(); };
 }
 
 // F8 «Tal día como hoy»: discos de años anteriores publicados el mismo día y mes que hoy (los mejor puntuados primero)

@@ -1,8 +1,8 @@
 // Mensaje 506: lo que vio el usuario en su móvil y ninguna prueba miraba: la recarga (con el trabajador de la web y las fotos ya guardadas), la nitidez a la
 // densidad de su pantalla (2,6; las demás pruebas van a 1), el recuadro al venir del buscador y qué discos del artista son nuestros.
-const { test, expect, PUNTO } = require('./web.cjs');
+const { test, expect, PUNTO, abreBuscar } = require('./web.cjs');
 const buscaYabre = async (page, texto, cual) => { await page.goto('./'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'));
-  await page.locator('#q').click(); await page.locator('#q').pressSequentially(texto, { delay: 20 }); await page.locator(cual).first().click(); };
+  await abreBuscar(page); await page.locator('#q').click(); await page.locator('#q').pressSequentially(texto, { delay: 20 }); await page.locator(cual).first().click(); };
 
 for (const [nombre, ruta, y] of [['la portada', './', 0], ['la lista a media altura', './', 2500], ['un artista', './?artista=Metallica', 0], ['una ficha', 'ficha', 0]])
   test(`recargar ${nombre}: lo primero que se pinta ya está en su sitio y con sus fotos`, async ({ browser, baseURL, datos }, info) => {

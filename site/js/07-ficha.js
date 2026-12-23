@@ -25,9 +25,10 @@ function urlServicio(d, k, extra = "") {
   return { url, directo: false };
 }
 function htmlPrincipal(d) {
-  if (!SERVICIO_ESC) return "";
-  const { url, directo } = urlServicio(d, SERVICIO_ESC);
-  return `<a class="b-escuchar principal" id="fPrincipalEnlace" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("ficha.escuchar_en", { servicio: SERVICIOS_ESC[SERVICIO_ESC] }))}${directo ? "" : " " + ICO_BUSCAR}</a>`;
+  // N9.614 (caso de uso C6): siempre hay un botón de escuchar a la vista. Sin servicio elegido, el primero que tenga el disco; si no lo tiene ninguno, la búsqueda (con su lupa)
+  const k = SERVICIO_ESC || Object.keys(SERVICIOS_ESC).find(x => d.enlaces?.[x]) || (d.fecha > HOY ? "" : "youtube"); if (!k) return "";
+  const { url, directo } = urlServicio(d, k);
+  return `<a class="b-escuchar principal" id="fPrincipalEnlace" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("ficha.escuchar_en", { servicio: SERVICIOS_ESC[k] }))}${directo ? "" : " " + ICO_BUSCAR}</a>`;
 }
 function elegirServicio(d, k) {
   SERVICIO_ESC = SERVICIOS_ESC[k] ? k : ""; local.set("servicio", SERVICIO_ESC);
@@ -347,6 +348,7 @@ async function abrirFicha(id) {
         <h1 id="fichaTitulo" class="f-titulo"${LE()}>${esc(d.titulo)}</h1>
         <p class="de-artista">${t("ficha.de")} <button class="enlace-filtro" id="fichaArtista" title="${t("ficha.ver_artista")}">${esc(d.artista)}</button> ${botonSeguir(d.artista, "fSeguir")}</p>
         ${htmlNotaGrande(d)}
+        <div id="fPrincipal">${htmlPrincipal(d)}</div>
         <div class="f-acciones">
           ${botonEstado(d, "luego", "fGuardar")}${proximo && !MI_LISTA[d.id]?.e?.escuchado ? "" : botonEstado(d, "escuchado", "fEscuchado")}${botonEstado(d, "fav", "fFavorito")}
           <button id="fCompartir">${ICO_COMPARTIR} ${t("ficha.compartir")}</button>
@@ -364,7 +366,6 @@ async function abrirFicha(id) {
       ${d.dicen?.length ? `<h3>${t("ficha.resumen")}</h3><ul class="dicen">${d.dicen.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
       <h3 id="fOir">${t("ficha.escuchar")}</h3>
       <div class="mi-servicio"><label>${t("ficha.mi_servicio")} <select id="fServicio"><option value="">${t("ficha.sin_servicio")}</option>${Object.entries(SERVICIOS_ESC).map(([k, n]) => `<option value="${k}"${k === SERVICIO_ESC ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label></div>
-      <div id="fPrincipal">${htmlPrincipal(d)}</div>
       ${d.deezer_id ? `<div class="reproductor"><button class="b-escuchar" id="fEscuchar">${t("ficha.escuchar_aqui")}</button></div>` : ""}
       <div class="enlaces" style="margin-top:8px">${escuchar}</div>
       <h3>${t("ficha.comprar")}</h3><div class="enlaces">${comprar}</div>
@@ -493,9 +494,9 @@ function ampliarPortada(dlg, d) {
   // Si la versión grande (externa) no llega, se enseña la portada que ya está en la ficha en vez de un hueco con el texto alternativo
   const ya = $(".f-portada img", dlg), respaldo = ya?.currentSrc || ya?.src || d.portada || "";
   const grande = $("img", v); if (grande && respaldo && respaldo !== url) grande.onerror = () => { grande.onerror = null; grande.src = respaldo; };
-  const cerrar = () => { v.remove(); document.removeEventListener("keydown", tecla, true); $(".f-portada", dlg)?.focus({ preventScroll: true }); };
+  const cerrar = () => { dejarCapa(); v.remove(); document.removeEventListener("keydown", tecla, true); $(".f-portada", dlg)?.focus({ preventScroll: true }); };
   const tecla = e => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cerrar(); } };
   document.addEventListener("keydown", tecla, true);
-  v.onclick = cerrar;
+  v.onclick = cerrar; abrirCapa(cerrar);
   dlg.appendChild(v); $(".amp-x", v).focus();
 }

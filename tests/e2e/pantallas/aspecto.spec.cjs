@@ -11,7 +11,7 @@ for (const [nombre, url] of Object.entries(PANTALLAS))
     await page.route(u => /\.(webp|avif|jpe?g|png)$/.test(u.pathname), r => r.fulfill({ body: GRIS, contentType: 'image/png' }));
     await page.goto(url);
     await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('#esqueletoLista, .a-cargando, .previa, #ficha[aria-busy]') && document.querySelector('#contenido').children.length);
-    if (nombre === 'filtros') { await page.locator('#abrirFiltros').click(); await page.locator('#fMedio').evaluate(e => e.scrollIntoView({ block: 'center' })); await page.mouse.move(0, 0); }
+    if (nombre === 'filtros') { await page.locator('#abrirFiltros').click(); await page.mouse.move(0, 0); }
     if (nombre === 'ficha') await expect(page.locator('#ficha')).toBeVisible();
     // la letra de prueba puede llegar después de centrar el género elegido (en un teléfono ya está puesta): se vuelve a centrar
     await page.evaluate(async () => { await document.fonts.ready; const n = document.querySelector('#familias'), a = n.querySelector('[aria-selected="true"]'); n.scrollLeft = a ? a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2 : 0; });

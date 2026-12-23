@@ -33,7 +33,7 @@
   "busqueda.todos_los_anios": "Se busca en todos los años, no solo en los recientes.",
   "estado.sin_resultados": "No hay discos con estos filtros. Prueba con menos filtros o con otro periodo.",
   "panel.cerrar": "Cerrar filtros",
-  "panel.ajustes": "Idioma y tema",
+  "panel.ajustes": "Ajustes",
   "panel.fechas": "Fechas",
   "panel.desde": "Desde",
   "panel.hasta": "Hasta",
@@ -42,7 +42,7 @@
   "panel.subgeneros": "Subgéneros",
   "panel.subgeneros_aviso": "Toca la «i» para saber qué es cada uno.",
   "panel.suscribirse": "Suscribirse",
-  "panel.limpiar": "Limpiar",
+  "panel.limpiar": "Borrar todo",
   "panel.ver": {
     "one": "Ver {n} disco",
     "other": "Ver {n} discos"
@@ -397,6 +397,10 @@
   "ficha.cancion_deezer": "Escuchar «{titulo}» en Deezer",
   "busqueda.quisiste": "¿Buscabas…?",
   "nav.secciones": "Secciones",
+  "nav.explorar": "Explorar",
+  "cab.cerrar_buscar": "Cerrar la búsqueda",
+  "panel.nota_resenas": "Nota y reseñas",
+  "panel.cualquiera": "Cualquiera",
   "nav.novedades": "Novedades",
   "nav.mejor": "Lo mejor",
   "nav.proximos": "Próximos",

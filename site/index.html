@@ -32,19 +32,22 @@
 <nav class="secciones" id="secciones" aria-label="Secciones" data-i18n-attr="aria-label=nav.secciones">
   <button data-destino="novedades" id="secNovedades"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v5H4zM13 14h7v5h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="nav.novedades">Novedades</span></button>
   <button data-destino="mejor" id="secMejor"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0zM12 12v4M8 20h8M10 16h4M16 5h3v2a3 3 0 0 1-3 3M8 5H5v2a3 3 0 0 0 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="nav.mejor">Lo mejor</span></button>
+  <button data-destino="explorar" id="secExplorar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="nav.explorar">Explorar</span></button>
   <button data-destino="proximos" id="secProximos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="nav.proximos">Próximos</span></button>
   <button data-destino="mia" id="btnLista"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="nav.mia">Mi música</span><span class="contador-nav" id="numLista"></span></button>
 </nav>
 <header class="cab">
   <div class="cab-fila">
     <h1 class="marca"><a href="./" id="irInicio" class="marca-enlace" aria-label="Cara A · inicio" data-i18n-attr="aria-label=nav.inicio"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1d1a17"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#3a3530" stroke-width=".8"/><circle cx="16" cy="16" r="9" fill="none" stroke="#3a3530" stroke-width=".8"/><circle cx="16" cy="16" r="6.5" fill="#a5561f"/><text x="16" y="19.6" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="700" fill="#fff">A</text></svg><span data-i18n="marca">Cara A</span></a></h1>
+    <button class="volver" id="cerrarBuscar" aria-label="Cerrar la búsqueda" data-i18n-attr="aria-label=cab.cerrar_buscar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <label class="buscar">
       <span class="sr" data-i18n="cab.buscar">Buscar</span>
       <input id="q" type="search" placeholder="Buscar" data-i18n-attr="placeholder=cab.buscar_ph" autocomplete="off" enterkeyhint="search"
         role="combobox" aria-autocomplete="list" aria-controls="sugerencias" aria-expanded="false">
     </label>
+    <button class="volver" id="abrirBuscar" aria-label="Buscar" data-i18n-attr="aria-label=cab.buscar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <button class="btn-pill" id="abrirFiltros" aria-controls="panel" aria-expanded="false">
-      <span data-i18n="cab.filtros">Filtros</span> <span class="contador" id="numFiltros" hidden></span>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="fil-txt" data-i18n="cab.filtros">Filtros</span> <span class="contador" id="numFiltros" hidden></span>
     </button>
     <ul id="sugerencias" class="sugerencias" role="listbox" aria-label="Sugerencias" data-i18n-attr="aria-label=sug.titulo" hidden></ul>
   </div>
@@ -53,6 +56,7 @@
     <button class="volver" id="volver" aria-label="Atrás" data-i18n-attr="aria-label=nav.atras"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <p class="pagina-titulo" id="tituloPagina" aria-hidden="true"></p>
     <button class="volver" id="buscarPagina" aria-label="Buscar" data-i18n-attr="aria-label=cab.buscar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button class="volver" id="filtrosPagina" aria-label="Filtros" data-i18n-attr="aria-label=cab.filtros" aria-controls="panel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="contador" id="numFiltrosPagina" hidden></span></button>
   </div>
   <div class="cab-generos">
   <nav class="familias" id="familias" role="tablist" aria-label="Familia de géneros" data-i18n-attr="aria-label=cab.familias"></nav>
@@ -68,38 +72,46 @@
   <p class="estado" id="estado" data-i18n="estado.cargando">Cargando discos…</p>
   <template><!-- previa:inicio --><section class="semana previa" aria-hidden="true"><h2><span>&nbsp;</span></h2><p class="sub-semana"><span class="fantasma">Semana del 30 de noviembre de 2026 · 158 discos</span> <button class="abre-leyenda fantasma" tabindex="-1"><i class="ico-i" aria-hidden="true">i</i></button></p><div class="rejilla"><button class="tarjeta" data-id="skagos-stricken" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div><img src="https://cdn-images.dzcdn.net/images/cover/a67c48d79b4ca144cee1045c616ee1dc/250x250-000000-80-0-0.jpg" srcset="https://cdn-images.dzcdn.net/images/cover/a67c48d79b4ca144cee1045c616ee1dc/250x250-000000-80-0-0.webp 250w, https://cdn-images.dzcdn.net/images/cover/a67c48d79b4ca144cee1045c616ee1dc/350x350-000000-80-0-0.webp 350w, https://cdn-images.dzcdn.net/images/cover/a67c48d79b4ca144cee1045c616ee1dc/500x500-000000-80-0-0.webp 500w" sizes="(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw" alt="" loading="eager" fetchpriority="high" decoding="async" data-previa="1"></div></div><div class="t-texto"><div class="t-titulo">Stricken</div><div class="t-artista">Skagos</div><div class="t-meta">&nbsp;</div><div class="t-estilo">&nbsp;</div></div></button><button class="tarjeta" data-id="snowraker-irrational-exuberance" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div><img src="https://cdn-images.dzcdn.net/images/cover/43d10e8d4ef66d5ad8e69fc686eedb75/250x250-000000-80-0-0.jpg" srcset="https://cdn-images.dzcdn.net/images/cover/43d10e8d4ef66d5ad8e69fc686eedb75/250x250-000000-80-0-0.webp 250w, https://cdn-images.dzcdn.net/images/cover/43d10e8d4ef66d5ad8e69fc686eedb75/350x350-000000-80-0-0.webp 350w, https://cdn-images.dzcdn.net/images/cover/43d10e8d4ef66d5ad8e69fc686eedb75/500x500-000000-80-0-0.webp 500w" sizes="(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw" alt="" loading="eager" decoding="async" data-previa="1"></div></div><div class="t-texto"><div class="t-titulo">Irrational Exuberance</div><div class="t-artista">Snowraker</div><div class="t-meta">&nbsp;</div><div class="t-estilo">&nbsp;</div></div></button><button class="tarjeta" data-id="empath-empath" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div></div><span class="nota-caja amarillo">7,0</span></div><div class="t-texto"><div class="t-titulo">Empath</div><div class="t-artista">Empath</div><div class="t-meta">&nbsp;</div><div class="t-estilo">&nbsp;</div></div></button><button class="tarjeta" data-id="image-of-blue-its-wilde" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div></div></div><div class="t-texto"><div class="t-titulo">It’s Wilde</div><div class="t-artista">The Image of Blue</div><div class="t-meta">&nbsp;</div><div class="t-estilo">&nbsp;</div></div></button></div></section><!-- previa:fin --></template><script>/* N9.96: el contenido del &lt;template&gt; anterior solo se pone en la página si no se abre un artista, un filtro o una ficha: un template no pide imágenes, así ?artista= no baja las portadas de la previa *//* N9.587: quedan solo las tarjetas de hoy (data-dias, MMDD): un disco que sale un día después de los datos no descoloca las fotos */(function(){var s=document.currentScript,t=s.previousElementSibling,c=t.content,p=c.querySelector("section.previa"),d=!/sin-previa/.test(document.documentElement.className);if(d&&p){var x=document.createElement("template");x.innerHTML=window.FOTO||"";var n=x.content.firstElementChild;if(n)p.replaceWith(n);else{var h=new Date,k=("0"+(h.getMonth()+1)).slice(-2)+("0"+h.getDate()).slice(-2),hay=0;p.querySelectorAll("[data-dias]").forEach(function(b){if(b.getAttribute("data-dias").split(" ").indexOf(k)<0)b.remove();else hay++});if(!hay)p.remove()}}if(/red-lenta/.test(document.documentElement.className))c.querySelectorAll("[srcset*='-800.avif'],[imagesrcset*='-800.avif']").forEach(function(i){i.removeAttribute("srcset");i.removeAttribute("imagesrcset")});d?s.replaceWith(c):s.remove();t.remove()})()</script>
 </main>
+<!-- N9.614: idioma, tema y suscribirse, en Mi música (antes iban dentro de Filtros) -->
+<section class="bloque ajustes" id="ajustes" aria-labelledby="ajustesTitulo" hidden>
+  <h2 id="ajustesTitulo" data-i18n="panel.ajustes">Ajustes</h2>
+  <div class="aj-fila"><label class="l-campo" for="idioma"><span data-i18n="idioma.etiqueta">Idioma</span></label><select id="idioma"></select></div>
+  <div class="aj-fila"><label class="l-campo" for="tema"><span data-i18n="tema.etiqueta">Tema</span></label><select id="tema">
+        <option value="auto" data-i18n="tema.auto">Como el móvil</option>
+        <option value="light" data-i18n="tema.claro">Claro</option>
+        <option value="dark" data-i18n="tema.oscuro">Oscuro</option>
+      </select></div>
+  <p class="l-campo" data-i18n="panel.suscribirse">Suscribirse</p><div class="enlaces" id="suscribir"></div>
+</section>
 
 <aside class="panel" id="panel" aria-label="Filtros" data-i18n-attr="aria-label=cab.filtros" hidden>
   <div class="panel-caja" role="dialog" aria-modal="true" aria-labelledby="tituloFiltros">
     <div class="panel-cab">
       <h2 id="tituloFiltros" data-i18n="cab.filtros">Filtros</h2>
-      <button class="ir-ajustes" id="irAjustes" data-i18n="panel.ajustes">Idioma y tema</button>
       <button class="cerrar" id="cerrarFiltros" aria-label="Cerrar filtros" data-i18n-attr="aria-label=panel.cerrar">×</button>
     </div>
     <div class="panel-cuerpo">
-    <section class="sec-ordenar">
-      <h3><label for="orden" data-i18n="orden.etiqueta">Ordenar</label></h3>
-      <div class="fila-ordenar">
-        <select id="orden">
+    <details class="linea" name="filtros" data-linea="orden">
+      <summary><span class="l-nombre" data-i18n="orden.etiqueta">Ordenar</span><span class="l-valor" data-valor="orden"></span></summary>
+      <div class="l-cuerpo"><label class="sr" for="orden" data-i18n="orden.etiqueta">Ordenar</label><select id="orden">
         <option value="fecha" data-i18n="orden.fecha">Más recientes</option>
         <option value="nota" data-i18n="orden.nota">Mejor valorados</option>
         <option value="resenas" data-i18n="orden.resenas">Más reseñados</option>
         <option value="fama" data-i18n="orden.fama">Más escuchados</option>
         <option value="artista" data-i18n="orden.artista">Artista (A–Z)</option>
-        </select>
-        <button class="chip" id="btnDest" aria-pressed="false" data-i18n="cab.destacados">Destacados</button>
-      </div>
-      <h3 data-i18n="vista.etiqueta">Ver como</h3>
-      <div class="vistas" role="group" aria-label="Vista" data-i18n-attr="aria-label=vista.etiqueta">
-      <button id="vRejilla" aria-pressed="true" title="Cuadrícula" aria-label="Cuadrícula" data-i18n-attr="title=vista.rejilla;aria-label=vista.rejilla"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor"/></svg></button>
-      <button id="vGrande" aria-pressed="false" title="Portadas grandes" aria-label="Portadas grandes" data-i18n-attr="title=vista.grande;aria-label=vista.grande"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v11H4z" fill="currentColor"/><path d="M4 19h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <button id="vLista" aria-pressed="false" title="Lista" aria-label="Lista" data-i18n-attr="title=vista.lista;aria-label=vista.lista"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <button id="vTabla" aria-pressed="false" title="Compacta" aria-label="Compacta" data-i18n-attr="title=vista.tabla;aria-label=vista.tabla"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M3 15h18M9 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
-    </div>
-    </section>
-    <section>
-      <h3 data-i18n="panel.fechas">Fechas</h3>
-      <div class="chips" id="rapidosPanel" role="group" aria-label="Periodo" data-i18n-attr="aria-label=panel.periodo"></div>
+        </select></div>
+    </details>
+    <details class="linea" name="filtros" data-linea="genero">
+      <summary><span class="l-nombre" data-i18n="tabla.genero">Género</span><span class="l-valor" data-valor="genero"></span></summary>
+      <div class="l-cuerpo"><p class="aviso" data-i18n="panel.subgeneros_aviso">Toca la «i» para saber qué es cada uno.</p>
+      <label class="busca-sub"><span class="sr" data-i18n="panel.buscar_sub">Buscar subgénero</span>
+        <input id="buscaSub" type="search" placeholder="Buscar subgénero" data-i18n-attr="placeholder=panel.buscar_sub" autocomplete="off"></label>
+      <p class="aviso" id="subNada" hidden data-i18n="panel.sub_nada">Ningún subgénero con ese nombre.</p>
+      <div id="subgeneros" class="grupos"></div></div>
+    </details>
+    <details class="linea" name="filtros" data-linea="fechas">
+      <summary><span class="l-nombre" data-i18n="panel.fechas">Fechas</span><span class="l-valor" data-valor="fechas"></span></summary>
+      <div class="l-cuerpo"><div class="chips" id="rapidosPanel" role="group" aria-label="Periodo" data-i18n-attr="aria-label=panel.periodo"></div>
       <details class="meses-plegados" id="mesesPlegados">
         <summary><span data-i18n="panel.anio_mes">Año y mes</span></summary>
         <nav class="meses" id="meses" aria-label="Año y mes" data-i18n-attr="aria-label=panel.anio_mes"></nav>
@@ -107,59 +119,36 @@
       <div class="fechas">
         <label><span data-i18n="panel.desde">Desde</span> <input type="date" id="fDesde"></label>
         <label><span data-i18n="panel.hasta">Hasta</span> <input type="date" id="fHasta"></label>
-      </div>
-    </section>
-    <section>
-      <h3 data-i18n="panel.nota">Nota</h3>
-      <div class="chips" id="notaMin" role="group" aria-label="Nota mínima" data-i18n-attr="aria-label=panel.nota_min">
+      </div></div>
+    </details>
+    <details class="linea" name="filtros" data-linea="nota">
+      <summary><span class="l-nombre" data-i18n="panel.nota_resenas">Nota y reseñas</span><span class="l-valor" data-valor="nota"></span></summary>
+      <div class="l-cuerpo"><div class="chips" id="notaMin" role="group" aria-label="Nota mínima" data-i18n-attr="aria-label=panel.nota_min">
         <button class="chip" data-nmin="" data-i18n="panel.nota_cualquiera">Cualquiera</button>
         <button class="chip" data-nmin="6">6+</button><button class="chip" data-nmin="7">7+</button><button class="chip" data-nmin="8">8+</button>
       </div>
+      <button class="chip" id="btnDest" aria-pressed="false" data-i18n="cab.destacados">Destacados</button>
       <label class="con-resenas"><input type="checkbox" id="conResenas"> <span data-i18n="panel.con_resenas">Solo con reseñas</span></label>
       <label class="con-resenas" hidden><input type="checkbox" id="unoEnPanel"> <span data-i18n="mejores.uno_por_artista">Un disco por artista</span></label>
       <label class="con-resenas"><input type="checkbox" id="misArtistas" aria-describedby="misArtistasAyuda"> <span data-i18n="panel.mis_artistas">Solo de mis artistas</span></label>
-      <p class="aviso" id="misArtistasAyuda" data-i18n="panel.mis_artistas_ayuda">Los artistas que sigues y los de los discos de Mi lista.</p>
-    </section>
-    <section>
-      <h3 data-i18n="panel.sello">Sello</h3>
-      <input id="fSello" list="sellos" placeholder="Cualquier sello" data-i18n-attr="placeholder=panel.sello_ph" autocomplete="off">
-      <datalist id="sellos"></datalist>
-    </section>
-    <section>
-      <h3><label for="fPais" data-i18n="panel.pais">País del artista</label></h3>
-      <select id="fPais"></select>
-    </section>
-    <section>
-      <h3><label for="fMedio" data-i18n="panel.medio">Reseñado por</label></h3>
-      <select id="fMedio"></select>
-    </section>
-    <section>
-      <h3 data-i18n="panel.subgeneros">Subgéneros</h3>
-      <p class="aviso" data-i18n="panel.subgeneros_aviso">Toca la «i» para saber qué es cada uno.</p>
-      <label class="busca-sub"><span class="sr" data-i18n="panel.buscar_sub">Buscar subgénero</span>
-        <input id="buscaSub" type="search" placeholder="Buscar subgénero" data-i18n-attr="placeholder=panel.buscar_sub" autocomplete="off"></label>
-      <p class="aviso" id="subNada" hidden data-i18n="panel.sub_nada">Ningún subgénero con ese nombre.</p>
-      <div id="subgeneros" class="grupos"></div>
-    </section>
-    <section>
-      <h3 data-i18n="panel.suscribirse">Suscribirse</h3>
-      <div class="enlaces" id="suscribir"></div>
-    </section>
-    <section>
-      <h3><label for="idioma" data-i18n="idioma.etiqueta">Idioma</label></h3>
-      <select id="idioma"></select>
-    </section>
-    <section>
-      <h3><label for="tema" data-i18n="tema.etiqueta">Tema</label></h3>
-      <select id="tema">
-        <option value="auto" data-i18n="tema.auto">Como el móvil</option>
-        <option value="light" data-i18n="tema.claro">Claro</option>
-        <option value="dark" data-i18n="tema.oscuro">Oscuro</option>
-      </select>
-    </section>
+      <p class="aviso" id="misArtistasAyuda" data-i18n="panel.mis_artistas_ayuda">Los artistas que sigues y los de los discos de Mi lista.</p></div>
+    </details>
+    <details class="linea" name="filtros" data-linea="sello">
+      <summary><span class="l-nombre" data-i18n="panel.sello">Sello</span><span class="l-valor" data-valor="sello"></span></summary>
+      <div class="l-cuerpo"><input id="fSello" aria-label="Sello" list="sellos" placeholder="Cualquier sello" data-i18n-attr="placeholder=panel.sello_ph;aria-label=panel.sello" autocomplete="off">
+      <datalist id="sellos"></datalist></div>
+    </details>
+    <details class="linea" name="filtros" data-linea="pais">
+      <summary><span class="l-nombre" data-i18n="panel.pais">País del artista</span><span class="l-valor" data-valor="pais"></span></summary>
+      <div class="l-cuerpo"><label class="sr" for="fPais" data-i18n="panel.pais">País del artista</label><select id="fPais"></select></div>
+    </details>
+    <details class="linea" name="filtros" data-linea="medio">
+      <summary><span class="l-nombre" data-i18n="panel.medio">Reseñado por</span><span class="l-valor" data-valor="medio"></span></summary>
+      <div class="l-cuerpo"><label class="sr" for="fMedio" data-i18n="panel.medio">Reseñado por</label><select id="fMedio"></select></div>
+    </details>
     </div>
     <div class="panel-pie">
-      <button class="sec" id="limpiar" data-i18n="panel.limpiar">Limpiar</button>
+      <button class="sec" id="limpiar" data-i18n="panel.limpiar">Borrar todo</button>
       <button class="pri" id="aplicar">Ver <span id="numResultados">0</span> discos</button>
     </div>
   </div>

@@ -123,6 +123,36 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 - **Tope de gasto cero**: solo máquinas `ubuntu-*`, sin caché de pago (`tests/test_tope_gasto.py`).
 - **Errores que no hay que repetir**: 127.000 páginas en git (rompían las acciones); caducidad por fecha del fichero; todo lo «no encontrado» caducando el mismo día; `orden | tee` sin `pipefail` (la puerta no frenó nada del 5 al 21-dic); lista a mano de ficheros que guardar (olvidó 11).
 
+## Modelo de datos (mensaje 524)
+La definición completa (tipo de cada campo, obligatorio u opcional, relaciones) está en `data/modelo.yaml`. **Una pantalla o un dato nuevo se define ahí antes de programarlo.**
+Lo comprueba solo `modelo_de_datos` en cada carga. Medido el 23-dic con 18.625 discos, 17.060 reseñas y 13.848 artistas: solo 4 fichas de artista no lo cumplen.
+
+```mermaid
+erDiagram
+  FAMILIA ||--o{ GENERO : agrupa
+  DISCO }o--|{ FAMILIA : "es de"
+  DISCO }o--o{ GENERO : "tiene"
+  DISCO }o--o{ ARTISTA : "firmado por"
+  DISCO }o--o| SELLO : "publicado por"
+  DISCO ||--o{ RESENA : recibe
+  RESENA }o--|| MEDIO : "publicada en"
+  BIBLIOTECA }o--o{ DISCO : guarda
+  BIBLIOTECA }o--o{ ARTISTA : sigue
+```
+
+| Entidad | Qué es | Dónde se guarda | Campos obligatorios |
+|---|---|---|---|
+| **disco** | Un álbum de estudio o en directo, en inglés, de 2025 en adelante. Es la entidad central. | data/discos.json | id, artista, titulo, fecha, fecha_exacta, fecha_origen, estado, familias, tipo, fuentes, detectado |
+| **resena** | La crítica de un disco en una revista o web. | dentro de cada disco (`resenas`) | fuente, nombre |
+| **artista** | Persona o grupo con ficha propia. | data/artistas.json | fecha_discografia |
+| **medio** | Revista o web que publica críticas. | data/medios.yaml | id |
+| **familia** | Cada una de las 9 pestañas de género (Country, Folk, Blues…). | data/taxonomia.yaml | id |
+| **genero** | Subgénero de una familia. La lista es cerrada y solo la cambia el usuario. | data/taxonomia.yaml | id |
+| **sello** | Discográfica. Hoy es solo el nombre escrito en el disco; no tiene ficha propia ni identificador. | dentro de cada disco (`sello`) | nombre |
+| **biblioteca** | Lo que guarda cada persona (Mi música). Vive en su teléfono; la web no lo ve. | navegador (`milista`, `siguiendo`) | id del disco o nombre del artista |
+
+Lo que el modelo dejó a la vista: 2.172 discos (12 %) sin unir a su artista (N9.620) y el sello, que es solo un texto: la web junta sus nombres (`data/sellos.yaml`), pero no tiene identificador (N9.619).
+
 ## Prueba de humo (`modo=humo`)
 
 `gh api repos/estebancobo-dot/novedades-discos/actions/workflows/semanal.yml/dispatches -f ref=<rama> -f 'inputs[modo]=humo'`. Es una carga normal con poco volumen, contra las webs reales y a su

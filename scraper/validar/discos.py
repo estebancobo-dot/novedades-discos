@@ -9,9 +9,32 @@ from collections import Counter, defaultdict
 
 from ..config import ruta
 from ..consolidar import canon
+from jsonschema import Draft202012Validator
+
 from ..util import clave_nombre, normalizar
 from .fuentes import CAMPOS
-from .comun import R, _clave_titulo, _leer, _publicados, comprobacion, sobre_discos
+from .comun import R, _clave_titulo, _leer, _publicados, _yaml, comprobacion, sobre_discos
+
+
+def fallos_de_modelo(esquema: dict, filas) -> list[str]:
+    """Qué filas (clave, dato) no cumplen el JSON Schema de su entidad en data/modelo.yaml."""
+    v = Draft202012Validator(esquema)
+    return [f"{k}: {'.'.join(map(str, e.path)) or 'campo que falta'}: {e.message[:120]}" for k, x in filas for e in v.iter_errors(x)]
+
+
+@comprobacion
+@sobre_discos
+def modelo_de_datos(c):
+    """N9.618 (mensaje 524): discos, reseñas y artistas cumplen data/modelo.yaml (tipos, obligatorios) y sus uniones apuntan a algo que existe."""
+    ent, artistas = _yaml("data/modelo.yaml")["entidades"], _leer("data/artistas.json", {}) or {}
+    malos = fallos_de_modelo(ent["disco"]["esquema"], ((d.get("id"), d) for d in c.discos))
+    malos += fallos_de_modelo(ent["resena"]["esquema"], ((d.get("id"), r) for d in c.discos for r in d.get("resenas") or []))
+    malos += fallos_de_modelo(ent["artista"]["esquema"], artistas.items())
+    sin = sum(1 for d in c.discos if not d.get("mbid_artistas"))
+    sueltos = [d["id"] for d in c.discos if d.get("mbid_artistas") and not set(d["mbid_artistas"]) & set(artistas)]
+    return R("fallo" if malos else "ok", len(malos),
+             f"datos que no cumplen data/modelo.yaml, de {len(c.discos)} discos y {len(artistas)} artistas; sin unir a su artista {sin}; "
+             f"unidos a un artista sin ficha todavía {len(sueltos)}", malos[:50] or sueltos[:20])
 
 
 @comprobacion

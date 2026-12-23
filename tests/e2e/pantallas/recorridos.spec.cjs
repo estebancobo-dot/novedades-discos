@@ -1,12 +1,12 @@
 // N9.605 (mensaje 512): los caminos enteros, tocando la pantalla como una persona. Cada uno dice cuántos toques pide; si sube, falla.
-const { test, expect, preparar } = require('./web.cjs');
+const { test, expect, preparar, abreBuscar, abreLinea } = require('./web.cjs');
 const listo = page => page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('#esqueletoLista, .a-cargando, .previa'));
 const abrir = async (page, url = './') => { await preparar(page); await page.goto(url); await listo(page); let n = 0; return { toca: async (l) => { n++; await l.click(); }, toques: () => n }; };
 const enPantalla = l => l.evaluate(e => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
 
 test('encontrar un disco por su nombre: 2 toques, y al volver sigue la búsqueda', async ({ page }) => {
   const { toca, toques } = await abrir(page);
-  await toca(page.locator('#q')); await page.keyboard.type('never enough turnstile', { delay: 30 });
+  if (await page.locator('#q').isVisible()) await toca(page.locator('#q')); else await toca(page.locator('#abrirBuscar')); await page.keyboard.type('never enough turnstile', { delay: 30 });
   await toca(page.locator('#sugerencias li').filter({ hasText: /never enough/i }).first());
   await expect(page.locator('#fichaTitulo')).toHaveText(/never enough/i); expect(toques()).toBe(2);
   await page.goBack(); await expect(page.locator('#ficha')).toBeHidden(); await expect(page.locator('#contenido [data-id]').first()).toBeVisible();
@@ -15,8 +15,8 @@ test('encontrar un disco por su nombre: 2 toques, y al volver sigue la búsqueda
 test('filtrar por género y nota, abrir un disco y volver: mismos filtros y mismo sitio', async ({ page }) => {
   const { toca, toques } = await abrir(page);
   await toca(page.locator('#familias button').filter({ hasText: /^Metal$/ })); await toca(page.locator('#abrirFiltros'));
-  await toca(page.locator('#panel button').filter({ hasText: /^8\+$/ })); await toca(page.locator('#aplicar')); await expect(page.locator('#panel')).toBeHidden();
-  const activos = page.locator('#activos'); await expect(activos).toContainText('8'); expect(toques()).toBe(4);
+  await toca(page.locator('#panel [data-linea=nota] > summary')); await toca(page.locator('#panel button').filter({ hasText: /^8\+$/ })); await toca(page.locator('#aplicar')); await expect(page.locator('#panel')).toBeHidden();
+  const activos = page.locator('#activos'); await expect(activos).toContainText('8'); expect(toques()).toBe(5);
   const t = page.locator('#contenido [data-id]').nth(5); await t.scrollIntoViewIfNeeded(); const id = await t.getAttribute('data-id'), alto = await page.evaluate(() => scrollY);
   await t.click(); await expect(page.locator('#fichaTitulo')).toBeVisible(); await page.goBack(); await expect(page.locator('#ficha')).toBeHidden();
   await expect(activos).toContainText('8'); await expect.poll(async () => Math.abs(await page.evaluate(() => scrollY) - alto)).toBeLessThan(4);
@@ -63,13 +63,13 @@ test('un disco sin críticas no ofrece el acceso «Crítica», y uno con crític
 test('con la letra del teléfono al doble, el menú de abajo y los botones siguen en la pantalla', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'solo el móvil agranda la letra por su cuenta'); await abrir(page);
   await page.addStyleTag({ content: 'body{-webkit-text-size-adjust:200%;text-size-adjust:200%}' });
-  expect(await page.evaluate(() => [...document.querySelectorAll('#secciones button, #abrirFiltros, #q, .barra-lista button, .barra-lista .vista-sel')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1); }).map(e => e.id || e.className))).toEqual([]);
-  expect((await page.locator('#q').boundingBox()).width, 'el buscador se queda sin sitio').toBeGreaterThan(110);
+  expect(await page.evaluate(() => [...document.querySelectorAll('#secciones button, #abrirFiltros, #abrirBuscar, .barra-lista button, .barra-lista .vista-sel')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1); }).map(e => e.id || e.className))).toEqual([]);
+  await page.locator('#abrirBuscar').click(); expect((await page.locator('#q').boundingBox()).width, 'el buscador se queda sin sitio').toBeGreaterThan(110);
 });
 
-test('cambiar el idioma y el tema desde Filtros: un toque lleva hasta ellos', async ({ page }) => {
+test('cambiar el idioma y el tema: en Mi música, a un toque', async ({ page }) => {
   const { toca, toques } = await abrir(page);
-  await toca(page.locator('#abrirFiltros')); await toca(page.locator('#irAjustes')); expect(toques()).toBe(2);
+  await toca(page.locator('#btnLista')); expect(toques()).toBe(1);
   for (const s of ['#idioma', '#tema']) await expect(page.locator(s)).toBeInViewport({ ratio: 0.95 });
   await page.locator('#tema').selectOption('dark'); await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   const otro = (await page.evaluate(() => document.documentElement.lang)) === 'es' ? 'en' : 'es';
@@ -96,7 +96,7 @@ test('la flecha de la web y la del móvil vuelven a los mismos sitios', async ({
   const idas = {
     'disco, artista, disco': async () => { await abrir(page, './?orden=mejor&anio=2025'); await abrirDisco(); await page.locator('#fichaArtista').click(); await expect(page.locator('#volver')).toBeVisible(); await abrirDisco(); },
     'género, disco, artista y recargar': async () => { await abrir(page, './?familia=country'); await abrirDisco(); await page.locator('#fichaArtista').click(); await expect(page.locator('#volver')).toBeVisible(); await page.reload(); await expect(page.locator('#volver')).toBeVisible(); },
-    'buscar, artista, disco': async () => { await abrir(page, './?familia=country'); await page.locator('#q').click(); await page.keyboard.type('gee', { delay: 60 }); await expect.poll(donde).toContain('q=gee'); await page.locator('#sugerencias [data-artista]').first().click(); await expect(page.locator('#volver')).toBeVisible(); await abrirDisco(); },
+    'buscar, artista, disco': async () => { await abrir(page, './?familia=country'); await abreBuscar(page); await page.locator('#q').click(); await page.keyboard.type('gee', { delay: 60 }); await expect.poll(donde).toContain('q=gee'); await page.locator('#sugerencias [data-artista]').first().click(); await expect(page.locator('#volver')).toBeVisible(); await abrirDisco(); },
     'disco, sello, disco': async () => { await abrir(page, './?orden=mejor&anio=2025'); await abrirDisco(); await page.locator('#fichaSello').click(); await expect(page.locator('#volver')).toBeVisible(); await abrirDisco(); },
   };
   for (const [nombre, ida] of Object.entries(idas)) await test.step(nombre, async () => {
@@ -111,4 +111,24 @@ test('la flecha de la web y la del móvil vuelven a los mismos sitios', async ({
     }
     expect(vueltas.movil.length).toBeGreaterThan(1); expect(vueltas.movil.join(' '), 'ninguna vuelta pasa por una pantalla que no se abrió').not.toContain('q=gee'); expect(vueltas.web, nombre).toEqual(vueltas.movil);
   });
+});
+
+// N9.616 (mensajes 520 y 523): una hoja o una foto ampliada es una pantalla más, y cada filtro elegido también. Antes «atrás» se salía del listado
+test('«atrás» cierra la hoja o la foto que está encima y deshace el último filtro', async ({ page, isMobile }) => {
+  await abrir(page, './?familia=country');
+  const donde = () => page.evaluate(() => decodeURIComponent(location.search + location.hash)), inicio = await donde(), panel = page.locator('#panel');
+  const atras = async espera => { await page.goBack(); await expect.poll(donde).toBe(espera); };
+  await test.step('Filtros, sin elegir nada', async () => { await page.locator('#abrirFiltros').click(); await expect(panel).toBeVisible(); await atras(inicio); await expect(panel).toBeHidden(); });
+  await test.step('Filtros, eligiendo y cerrando', async () => {
+    await page.locator('#abrirFiltros').click(); await abreLinea(page, '#conResenas'); await page.locator('#conResenas').check(); await page.locator('#aplicar').click(); await expect(panel).toBeHidden();
+    await expect.poll(donde).toContain('resenas=1'); await atras(inicio); await expect(page.locator('#activos [data-quitar="conResenas"]')).toHaveCount(0); });
+  await test.step('Filtros, abrir y cerrar no deja pasos de más', async () => {
+    const n = await page.evaluate(() => history.state?.app); await page.locator('#abrirFiltros').click(); await page.locator('#cerrarFiltros').click(); await expect(panel).toBeHidden();
+    await expect.poll(() => page.evaluate(() => [history.state?.app, !!history.state?.capa])).toEqual([n, false]); });
+  await test.step('el orden', async () => { await page.locator('[data-orden-vista]').first().selectOption('nota'); await expect.poll(donde).toContain('orden=nota'); await atras(inicio); });
+  await test.step('otro género', async () => { await page.locator('#familias [data-f="metal"]').click(); await expect.poll(donde).toContain('familia=metal'); await atras(inicio); });
+  await test.step('la foto ampliada', async () => {
+    await page.locator('#contenido .tarjeta[data-portada]').first().click(); await expect(page.locator('#ficha .f-portada img').first()).toBeVisible(); const disco = await donde();
+    await page.locator('#ficha .f-portada').click(); await expect(page.locator('.ampliada')).toBeVisible(); await atras(disco);
+    await expect(page.locator('.ampliada')).toHaveCount(0); await expect(page.locator('#ficha')).toBeVisible(); await atras(inicio); });
 });
