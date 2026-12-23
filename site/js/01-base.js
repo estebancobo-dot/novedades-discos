@@ -341,11 +341,13 @@ function expandirPortada(u) {
 // Si la variante aún no existe (404) portadaFallida vuelve a la de 400 px y, desde entonces, ya no se piden más variantes en esta visita.
 const COPIA_PEQUENA = 200, COPIA_BASE = 400, RX_COPIA_PROPIA = /^img\/p\/([0-9a-f]{16})\.webp$/, RX_VARIANTE_PROPIA = /\/img\/p\/([0-9a-f]{16})-\d+\.webp$/;
 let SIN_VARIANTES = false;
+// Mensaje 506: la foto nítida pesa el triple. Con mala conexión (lo dice el navegador) o con ahorro de datos, la de 400 px: medido a 1,6 Mb/s bajando deprisa, 1,9 s en lugar de 2,8
+const redLenta = () => { const c = navigator.connection; return !!c && (c.saveData || /[23]g/.test(c.effectiveType) || c.downlink < 2.5); };
 function srcsetPortada(url) {
   if (!url) return null;
   if (RX_COPIA_PROPIA.test(url)) return SIN_VARIANTES ? null : `${url.replace(/\.webp$/, `-${COPIA_PEQUENA}.webp`)} ${COPIA_PEQUENA}w, ${url} ${COPIA_BASE}w`;
   // Cada copia con su ancho de verdad (mensaje 506): la de 400 se anunciaba como 500 para ahorrar 27 KB y en un Pixel 9a (tarjeta de 483 px reales) se veía borrosa
-  if (RX_ANIO.test(url)) return `${url} 400w, ${url.replace("-400.avif", "-800.avif")} 800w`;
+  if (RX_ANIO.test(url)) return redLenta() ? null : `${url} 400w, ${url.replace("-400.avif", "-800.avif")} 800w`;
   if (url.includes("coverartarchive.org") && url.endsWith("front-250")) return `${url} 250w, ${url.slice(0, -3)}500 500w`;
   if (url.includes("dzcdn.net") && url.includes("/250x250-")) return [250, 350, 500].map(n => `${url.replace("/250x250-", `/${n}x${n}-`).replace(/\.jpg$/, ".webp")} ${n}w`).join(", ");   // N9.94 (F6): webp, −46 % de bytes
   if (url.includes("mzstatic.com") && url.includes("/250x250bb")) return [250, 350, 500].map(n => `${url.replace("/250x250bb", `/${n}x${n}bb`)} ${n}w`).join(", ");
