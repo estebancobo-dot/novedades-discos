@@ -101,7 +101,7 @@ function iniciarImportar() {
     <p><button type="button" id="importarBoton" data-i18n="importar.boton"></button> <span id="importarEstado" role="status"></span></p>`;
   d.querySelector("textarea").setAttribute("aria-label", t("importar.titulo"));
   copia.insertAdjacentElement("afterend", d);
-  aplicarTextos();
+  d.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = t(e.dataset.i18n); });      // (solo este trozo: aplicarTextos() pisaba el título de la pestaña)
   $("#importarBoton").onclick = () => {
     const r = importarArtistas($("#importarTexto").value);
     $("#importarEstado").textContent = r.leidos ? t("importar.hecho", { n: r.nuevos, total: r.total }) : t("importar.vacio");

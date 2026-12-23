@@ -6,11 +6,12 @@
 // tocar un disco, un artista o un enlace de la pantalla
 function eventosContenido() {
   // N3.6: al apoyar el dedo (o pasar el ratón) sobre un disco ya se piden su detalle y su portada grande, antes de abrirlo
-  const precargarFicha = e => { const b = e.target.closest?.("[data-id]"); const d = b && POR_ID[b.dataset.id]; if (!d || d._precargado) return; d._precargado = true;
-    if (!d._detalle) cargarDetalle(d).catch(() => {}); const u = urlGrande(d.portada_grande); if (u) prepararFoto({ src: u }); };
-  $("#contenido").addEventListener("pointerdown", precargarFicha, { passive: true });
-  $("#contenido").addEventListener("mouseover", precargarFicha, { passive: true });
-  $("#contenido").addEventListener("touchstart", precargarFicha, { passive: true });
+  // (80 ms después: quien apoya el dedo para bajar no la pide, el navegador avisa con `pointercancel`)
+  let esperaFicha = 0;
+  const precargarFicha = e => { const b = e.target.closest?.("[data-id]"), d = b && POR_ID[b.dataset.id]; clearTimeout(esperaFicha); if (!d || d._precargado) return;
+    esperaFicha = setTimeout(() => { d._precargado = true; adelantarFicha(d); }, 80); };
+  for (const ev of ["pointerdown", "mouseover"]) $("#contenido").addEventListener(ev, precargarFicha, { passive: true });
+  $("#contenido").addEventListener("pointercancel", () => clearTimeout(esperaFicha), { passive: true });
   // N9.77: lo mismo con el artista: al acercarse a su nombre (ficha, chips de «parecidos», sugerencias) ya se pide su fichero data/artistas/<clave>.json
   const precargarArtista = e => { const b = e.target.closest?.("[data-ir-artista],#fichaArtista,[data-migas-artista],[data-artista]"); if (!b) return;
     const n = b.dataset.irArtista || b.dataset.artista || (b.id === "fichaArtista" || b.hasAttribute("data-migas-artista") ? POR_ID[FICHA_ABIERTA]?.artista : ""); if (n) datosArtista(n); };
@@ -145,8 +146,6 @@ function eventosFiltros() {
     else if (tipo === "fechas") { estado.desde = restarMeses(HOY, 5); estado.hasta = ""; }
     else if (tipo === "todo") clearTimeout(TEMP_Q), ESCRIBIENDO = false, Object.assign(estado, sinFiltros(), fechasRecientes());
     else if (tipo === "q") { estado.q = ""; $("#q").value = ""; }
-    else if (tipo === "artista") { estado.artista = ""; estado.desde = restarMeses(HOY, 5); }
-    else if (tipo === "familia") estado.familia = "todas";
     else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" || tipo === "pais" || tipo === "medio" ? "" : false;
     estado.tandas = 1; actualizar();
   };
@@ -375,7 +374,7 @@ function guardarFoto() {
   try {
     if (!DATOS || location.search || location.hash || estado.generos || estado.artista || seccionActual() !== "novedades" || VISTA !== "rejilla") return;
     const orig = document.querySelector('#contenido > [data-seccion="semana"]'); if (!orig) return;
-    const sec = orig.cloneNode(true);
+    const sec = document.implementation.createHTMLDocument("").importNode(orig, true);      // en un documento aparte: una copia en este volvía a pedir cada foto, y la recarga esperaba detrás (N9.635)
     sec.classList.add("previa"); sec.setAttribute("aria-hidden", "true");
     [...sec.querySelectorAll(".tarjeta")].slice(FOTO_TARJETAS).forEach(c => c.remove());
     sec.querySelectorAll("button, a").forEach(b => { b.tabIndex = -1; });
@@ -387,10 +386,12 @@ function guardarFoto() {
     localStorage.setItem("nd:foto", JSON.stringify({ v: 2, dia: fechaMovil(), ancho: innerWidth >= 900, cab, sec: sec.outerHTML }));
   } catch (e) { /* modo privado o sin sitio: la próxima vez sale la previa de siempre */ }
 }
-addEventListener("pagehide", guardarFoto);
 addEventListener("pagehide", () => { try { sessionStorage.setItem("nd:y", Math.round(scrollY) + ($(".cab").classList.contains("oculta") ? "o" : "") + " " + location.href); } catch (e) { /* modo privado */ } });      // la usa el guion «recarga» de index.html
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") guardarFoto(); });
 
+// En la primera visita, sw.js empieza cuando la página ya está cargada: se le dice qué fotos y datos se han bajado para que los guarde (si no, la segunda vez se bajaban otra vez)
+if ("serviceWorker" in navigator && !navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () =>
+  navigator.serviceWorker.controller?.postMessage({ guardar: performance.getEntriesByType("resource").map(r => r.name).filter(u => u.startsWith(location.origin)) }), { once: true });
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
 // cabecera que se esconde al bajar y reaparece al subir (solo pantallas estrechas)

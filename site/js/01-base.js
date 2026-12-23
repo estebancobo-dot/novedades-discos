@@ -8,7 +8,7 @@
 const $ = (s, el = document) => el.querySelector(s);
 // Lo que se pinta de una vez (Lighthouse: menos elementos = el móvil responde antes). El resto, con "ver más".
 // U6: en la portada, una semana anterior de entrada; las siguientes se pintan solas al acercarse al final
-const SEMANAS_POR_TANDA = 1, DISCOS_POR_TANDA = 30, PROXIMOS_VISIBLES = 12;
+const SEMANAS_POR_TANDA = 1, DISCOS_POR_TANDA = 30;
 let observadorMas = null;
 let ALTAS = 0;            // N9.470 (D1): de las portadas eager de la pantalla solo las 2 primeras llevan fetchpriority="high" (la del LCP y su vecina); el resto, eager sin prioridad
 let PRIORITARIAS = 0;     // las primeras portadas de la pantalla se piden ya, sin esperar (mejor LCP)
@@ -121,7 +121,7 @@ function irArtista(nombre) {
   Object.assign(estado, sinFiltros(), { desde: "", hasta: "", milista: false, orden: "fecha", artista: nombre,
     discoTipo: "", discoOrden: "nuevo", discoQ: "", discografiaEntera: "" });
   FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
-  conTransicion(() => { VISTAS.yPrevio = scrollY; VISTAS.volverY = null; actualizar(); window.scrollTo({ top: VISTAS.volverY ?? 0 }); });   // N9.102-4.3: actualizar() puede pintar después (datos por años): la pantalla que se guarda recuerda el scroll de antes de subir
+  conTransicion(() => { VISTAS.volverY = null; actualizar(); window.scrollTo({ top: VISTAS.volverY ?? 0 }); });
 }
 // ------------------------------------------------------------ W9: secciones y páginas (docs/web.md)
 // Novedades · Lo mejor · Próximos · Mi música, en una barra siempre a la vista (X1); cada cambio de sección o de
@@ -133,7 +133,8 @@ let PASOS = history.state?.app || 0;
 // Lo que se va escribiendo en el buscador tiene su paso; al elegir una sugerencia, la página elegida ocupa ese mismo paso: «atrás» vuelve a donde se empezó a buscar,
 // no a una lista de resultados que nadie abrió (N9.616)
 let SUSTITUYE_PASO = false;
-function nuevoPaso() { clearTimeout(TEMP_Q); ESCRIBIENDO = false;
+function nuevoPaso() { VISTAS.yPrevio = scrollY;      // la pantalla que se deja recuerda por dónde iba (N9.102-4.3: a veces se pinta después, cuando ya se ha subido)
+  clearTimeout(TEMP_Q); ESCRIBIENDO = false;
   if (SUSTITUYE_PASO) { SUSTITUYE_PASO = false; history.replaceState({ app: PASOS }, "", location.pathname + location.search); return; }
   history.pushState({ app: ++PASOS }, "", location.pathname + location.search); }
 // Una hoja abierta encima (Filtros, la leyenda, la foto ampliada) es una pantalla más: «atrás» la cierra y deja debajo lo que había (N9.616; antes se salía del listado)
@@ -152,13 +153,13 @@ function irSeccion(s) {
   if ($("#ficha").open) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); }
   nuevoPaso(); FOCO_SECCION = true;
   // N9.484: Mi música se abre entera (un filtro de otra pantalla la dejaba en «Aún no has guardado discos») y Próximos sin el rango de fechas («30 días» lo dejaba vacío)
-  Object.assign(estado, s === "mia" ? sinFiltros() : { artista: "", q: "", generos: false, tandas: 1, destacados: false }, { milista: s === "mia" }, s === "proximos" || s === "mia" ? fechasRecientes() : {});      // N9.116
+  Object.assign(estado, s === "mia" ? sinFiltros() : { artista: "", q: "", generos: false, tandas: 1, destacados: false, vistaProx: "", mesCal: "", diaCal: "" }, { milista: s === "mia" }, s === "proximos" || s === "mia" ? fechasRecientes() : {});      // N9.116
   if (s === "explorar") Object.assign(estado, sinFiltros(), { generos: "1", orden: "fecha" });
   if (s === "mejor") { estado.orden = "mejor"; if (!estado.anio) estado.anio = anioPorDefecto(); }
   else if (s === "proximos") estado.orden = "calendario";
   else if (estado.orden === "mejor" || estado.orden === "calendario") estado.orden = "fecha";
   if (s === "novedades" && !estado.desde) estado.desde = restarMeses(HOY, 5);
-  conTransicion(() => { VISTAS.yPrevio = scrollY; VISTAS.volverY = null; actualizar(); window.scrollTo({ top: VISTAS.volverY ?? 0 }); });   // N9.102-4.3: actualizar() puede pintar después (datos por años): la pantalla que se guarda recuerda el scroll de antes de subir
+  conTransicion(() => { VISTAS.volverY = null; actualizar(); window.scrollTo({ top: VISTAS.volverY ?? 0 }); });
 }
 // Lo que se abre como una página, con «←» y su nombre en la cabecera: un artista, un género, un sello y, en el móvil, una búsqueda (N9.613, N9.616)
 function paginaActual() {
@@ -191,9 +192,10 @@ function pintarSecciones() {
 
 // E4 / D2: nombre del país en el idioma de la web (código ISO de MusicBrainz)
 const idxMedio = id => (DATOS.medios || []).findIndex(m => m.id === id);
+const PAISES = {};      // N9.635: crear uno por fila paraba la web 7 s al ordenar la tabla por país
 function nombrePais(c) {
   const k = "pais." + c; if (TEXTOS[k]) return TEXTOS[k];            // códigos que no son un país (XW = mundial, XE = Europa)
-  try { return new Intl.DisplayNames([LANG], { type: "region" }).of(c) || c; } catch (e) { return c; }
+  try { return (PAISES[LANG] ??= new Intl.DisplayNames([LANG], { type: "region" })).of(c) || c; } catch (e) { return c; }
 }
 // E4: filtro por país del artista (con su número de discos, de lo que se ve sin ese filtro)
 function pintarPaises() {
@@ -237,7 +239,7 @@ function idiomaInicial() {
   return IDIOMAS.includes(def) ? def : IDIOMAS[0];
 }
 async function cargarIdioma(l) {
-  if (!CACHE_TEXTOS[l]) CACHE_TEXTOS[l] = await fetch(`i18n/${l}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!CACHE_TEXTOS[l]) CACHE_TEXTOS[l] = await fetch(`i18n/${l}.json${document.documentElement.dataset.textos || ""}`).then(r => r.ok ? r.json() : null).catch(() => null);
   if (!CACHE_TEXTOS[l]) { delete CACHE_TEXTOS[l]; if (l !== IDIOMAS[0]) return cargarIdioma(IDIOMAS[0]); }
   LANG = l; TEXTOS = CACHE_TEXTOS[l] || {};
   const z = { timeZone: "UTC" };
@@ -320,11 +322,6 @@ function restarMeses(iso, n) {
   d.setUTCMonth(d.getUTCMonth() - n);
   if (d.getUTCDate() !== dia) d.setUTCDate(0);       // N9.484: el 31 de marzo menos un mes es el 28 de febrero, no el 3 de marzo
   return d.toISOString().slice(0, 10);
-}
-function color(texto) {
-  let h = 0;
-  for (const c of texto) h = (h * 31 + c.charCodeAt(0)) % 360;
-  return `linear-gradient(135deg, hsl(${h} 45% 38%), hsl(${(h + 40) % 360} 50% 26%))`;
 }
 // Anchos en pantalla de la portada de una tarjeta (rejilla de styles.css). Debe coincidir con scraper/web.py.
 // N9.555 (como las listas de éxitos de Rate Your Music): un disco por fila con la portada a todo el ancho. A ese tamaño, 500 px se ven borrosos en un móvil: Deezer da también 800
@@ -424,13 +421,8 @@ function srcsetPortada(url, lenta = redLenta()) {
 // Transforma "viejo" en "nuevo" conservando los nodos que coinciden (U10): la portada que ya venía escrita en la
 // página sigue siendo la misma imagen y no se vuelve a pintar ni a descargar.
 function fusionar(viejo, nuevo) {
-  // N9.94 (F6): una imagen de la previa que ya lleva su «src» y que la pantalla final deja para el cargador (data-src igual) se queda tal cual: no vuelve a gris
-  if (viejo.tagName === "IMG" && nuevo.dataset?.src && viejo.getAttribute("src") === nuevo.dataset.src) {
-    for (const a of ["onerror", "data-alt", "sizes"]) if (nuevo.hasAttribute(a) && !viejo.hasAttribute(a)) viejo.setAttribute(a, nuevo.getAttribute(a));
-    viejo.removeAttribute("loading"); return;
-  }
   // (data-previa se queda: marca las que venían en la página)
-  for (const a of [...viejo.attributes]) if (!nuevo.hasAttribute(a.name) && a.name !== "data-previa") viejo.removeAttribute(a.name);
+  for (const a of [...viejo.attributes]) if (!nuevo.hasAttribute(a.name) && a.name !== "data-previa" && !(a.name === "class" && viejo.tagName === "IMG")) viejo.removeAttribute(a.name);
   for (const a of nuevo.attributes) if (viejo.getAttribute(a.name) !== a.value) viejo.setAttribute(a.name, a.value);
   const utiles = x => [...x.childNodes].filter(c => c.nodeType === 1 || c.textContent.trim());
   const v = utiles(viejo), n = utiles(nuevo), guardadas = n.at(-1)?.tagName === "TEMPLATE" ? n.pop() : null;      // N9.633: las de una fila que aún no asoman van al final, aparte
@@ -476,7 +468,7 @@ function portadaFallida(img) {
   const alt = img.dataset.alt;
   if (alt && img.src !== alt) { img.removeAttribute("data-alt"); img.removeAttribute("srcset"); img.src = alt; return; }
   // N9.103-6.5: el índice ya no lleva la portada de respaldo; está en el fichero del disco (data/d/<id>.json) y se pide solo cuando la principal falla
-  const id = img.closest("[data-id]")?.dataset.id;
+  const de = img.closest("[data-id], [data-abrir]"), id = de?.dataset.id || de?.dataset.abrir;      // (en la tabla va en `data-abrir`)
   if (id && !img.dataset.respaldo && typeof datosDisco === "function") {
     img.dataset.respaldo = "1";
     datosDisco(id).then(x => { const r = imagenPermitida(expandirPortada(x?.f?.portada_alt)); if (r && r !== img.src && img.isConnected) { img.removeAttribute("srcset"); img.src = r; } else sinPortada(img); }, () => sinPortada(img));

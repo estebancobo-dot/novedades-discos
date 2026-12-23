@@ -2908,12 +2908,15 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
 // X102 (N9.78): presupuesto de la carga de la portada (data/presupuesto_rendimiento.yaml): peso y nº de peticiones hasta ver los datos
 {
   const pres = Object.fromEntries(fs.readFileSync(path.join(RAIZ, '../data/presupuesto_rendimiento.yaml'), 'utf8').split('\n').map(l => l.match(/^(\w+):\s*(\d+)/)).filter(Boolean).map(m => [m[1], +m[2]]));
-  const ctx = await ctxN9(412); const p = await ctx.newPage(); const c = await ctx.newCDPSession(p); let bytes = 0, n = 0;
-  await c.send('Network.enable'); const _tipos = []; const _rq = {}; c.on('Network.requestWillBeSent', e => { _rq[e.requestId] = e.request.url.replace(/^https?:\/\/[^/]+/, '').slice(0, 60); });
-  c.on('Network.loadingFinished', e => { bytes += e.encodedDataLength; n++; _tipos.push(_rq[e.requestId]); });
-  await listoN9(p); await p.waitForTimeout(800);
-  const kb = Math.round(bytes / 1024);
-  const _img = _tipos.filter(u => /^\/(img|images|portadas-\d+\/p)\//.test(u)).length;
+  const ctx = await ctxN9(412); const p = await ctx.newPage(); const c = await ctx.newCDPSession(p);
+  // N9.635: las fotos, solo las pedidas hasta ver la primera pantalla; las que se adelantan después, con el móvil parado, no hacen esperar a nadie
+  await p.addInitScript(() => { const mira = () => { const v = typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') ? [...document.querySelectorAll('#contenido img')].filter(i => { const r = i.getBoundingClientRect(); return r.width && r.top < innerHeight && r.left < innerWidth; }) : [];
+    if (v.length && v.every(i => i.complete)) window.VISTA_YA = Date.now() / 1000; else requestAnimationFrame(mira); }; requestAnimationFrame(mira); });
+  const pedidas = {}, bajadas = []; await c.send('Network.enable'); c.on('Network.requestWillBeSent', e => { pedidas[e.requestId] = { u: e.request.url.replace(/^https?:\/\/[^/]+/, '').slice(0, 60), t: e.wallTime }; });
+  c.on('Network.loadingFinished', e => { if (pedidas[e.requestId]) bajadas.push({ ...pedidas[e.requestId], b: e.encodedDataLength }); });
+  await listoN9(p); await p.waitForFunction(() => window.VISTA_YA); await p.waitForTimeout(800);
+  const ya = await p.evaluate(() => VISTA_YA), esFoto = x => /^\/(img|images|portadas-\d+\/p)\//.test(x.u), carga = bajadas.filter(x => !esFoto(x) || x.t < ya), _tipos = carga.map(x => x.u), n = carga.length;
+  const kb = Math.round(carga.reduce((s, x) => s + x.b, 0) / 1024), _img = carga.filter(esFoto).length;
   comprobar(kb <= pres.carga_kb_max && n - _img <= pres.carga_peticiones_max && _img <= pres.carga_portadas_max, `N9.78: la carga de la portada pesa ${kb} KB en ${n - _img} peticiones y ${_img} portadas (tope ${pres.carga_kb_max} KB, ${pres.carga_peticiones_max} peticiones y ${pres.carga_portadas_max} portadas)${n - _img > pres.carga_peticiones_max || _img > pres.carga_portadas_max ? ' · ' + _tipos.join(' | ') : ''}`, 'X102');
   await ctx.close();
 }
@@ -3262,17 +3265,16 @@ if (corre('C')) {
     comprobar(ok, `N9.94 (F5): ${txt}`, 'X135');
     await ctx.close();
   }
-  // X136 (F6, N9.504): las portadas de fuera de la primera pantalla llevan la carga perezosa del navegador (sin código propio); tras un scroll rápido, las que quedan a la vista se pintan; webp en las de Deezer
+  // X136 (F6, N9.504, N9.635): tras un scroll rápido, las que quedan a la vista se pintan; webp en las de Deezer (que nunca se vea un hueco lo miran `fluidez.cjs` y la reserva de fotos)
   {
     const { ctx, reqs } = await ctxF(); const p = await ctx.newPage(); await listoN9(p, ''); await p.waitForTimeout(1200);
-    const ini = await p.evaluate(() => ({ perezosas: document.querySelectorAll('#contenido .tarjeta img[loading="lazy"]').length, conFoto: document.querySelectorAll('#contenido .tarjeta img').length, tarjetas: document.querySelectorAll('#contenido .tarjeta').length }));
     reqs.length = 0; await p.evaluate(() => scrollTo(0, 0)); await p.mouse.move(200, 400);
     for (let i = 0; i < 8; i++) { await p.mouse.wheel(0, 1000); await p.waitForTimeout(110); }
     await p.waitForTimeout(3000);
     const fin = await p.evaluate(() => { let vis = 0, pint = 0; for (const c of document.querySelectorAll('#contenido .tarjeta[data-portada]')) { const r = c.getBoundingClientRect(); if (r.height < 20 || r.bottom < 0 || r.top > innerHeight || r.left >= innerWidth || r.right <= 0) continue; vis++; const i = c.querySelector('img'); if (i && i.complete && i.naturalWidth > 0) pint++; } return { vis, pint }; });
     const dz = reqs.filter(u => /dzcdn/.test(u));
-    comprobar(ini.conFoto - ini.perezosas <= 8 && ini.perezosas > 0 && fin.vis > 0 && fin.pint === fin.vis && (!dz.length || dz.every(u => /\.webp$/.test(u))) && !/data-src=/.test(appJs),
-      `N9.504: ${ini.perezosas} de ${ini.conFoto} portadas con la carga perezosa del navegador; tras un scroll rápido (${reqs.length} peticiones) ${fin.pint} de ${fin.vis} visibles pintadas a los 3 s, Deezer en webp (${dz.length})`, 'X136');
+    comprobar(fin.vis > 0 && fin.pint === fin.vis && (!dz.length || dz.every(u => /\.webp$/.test(u))) && !/data-src=/.test(appJs),
+      `N9.504: tras un scroll rápido (${reqs.length} peticiones) ${fin.pint} de ${fin.vis} visibles pintadas a los 3 s, Deezer en webp (${dz.length})`, 'X136');
     await ctx.close();
   }
   // X137 (F7 y F8): fundido entre pantallas si el navegador lo soporta (y sigue funcionando si no); service worker con «stale-while-revalidate» del cascarón y versión por contenido

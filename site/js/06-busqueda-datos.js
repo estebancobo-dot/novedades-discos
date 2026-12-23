@@ -29,6 +29,7 @@ function leerURL() {
   estado.periodo = ["mes", "semana"].includes(p.get("periodo")) ? p.get("periodo") : "anio";
   estado.mesRanking = p.get("mes") || "";
   estado.unoPorArtista = p.get("uno") === "1";
+  estado.vistaProx = p.get("prox") === "esperados" ? "esperados" : ""; estado.mesCal = p.get("cal") || ""; estado.diaCal = p.get("dia") || "";      // Próximos
   estado.lang = IDIOMAS.includes(p.get("lang")) ? p.get("lang") : "";
   estado.generos = ["1", "sellos"].includes(p.get("generos")) && p.get("generos");
 }
@@ -59,6 +60,7 @@ function urlEstado() {
   if (estado.orden === "mejor" && estado.periodo === "mes" && estado.mesRanking) p.set("mes", estado.mesRanking);
   if (estado.orden === "mejor" && estado.unoPorArtista) p.set("uno", "1");
   if (estado.generos) p.set("generos", estado.generos);
+  if (estado.orden === "calendario") for (const [k, v] of [["prox", estado.vistaProx], ["cal", estado.mesCal], ["dia", estado.diaCal]]) if (v) p.set(k, v);
   if (estado.lang) p.set("lang", LANG);           // el enlace con idioma lo conserva
   const qs = p.toString();
   return qs ? "?" + qs : location.pathname;
@@ -195,7 +197,7 @@ function conErratas(lista, q, maximo) {
     let dif = distancia(x.junto, junto, Math.min(mejor, tolerancia(junto.length))), sobran = 0;
     if (dif > tolerancia(junto.length) || dif > mejor) {
       dif = 0; sobran = Math.max(0, x.palabras.length - palabras.length);
-      for (const p of palabras) { let m = 9; for (const w of x.palabras) { m = Math.min(m, w.startsWith(p) ? 0 : distancia(w, p, tolerancia(p.length)) > tolerancia(p.length) ? 9 : distancia(w, p, tolerancia(p.length))); if (!m) break; }
+      for (const p of palabras) { let m = 9; for (const w of x.palabras) { const tol = tolerancia(p.length), y = w.startsWith(p) ? 0 : distancia(w, p, tol); m = Math.min(m, y > tol ? 9 : y); if (!m) break; }
         dif += m; if (dif > mejor) return; }
     }
     if (dif < mejor) { mejor = dif; res = []; }
@@ -339,7 +341,7 @@ function hayBusqueda() {
 
 function contarFiltros() {
   const enTitulo = paginaActual()?.[0] || "";
-  const n = estado.subs.size + (estado.sello ? 1 : 0) + (estado.hasta ? 1 : 0) + (estado.desde !== restarMeses(HOY, 5) ? 1 : 0)
+  const n = estado.subs.size + (estado.sello ? 1 : 0) + (estado.hasta || estado.desde !== restarMeses(HOY, 5) ? 1 : 0)
     + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0) + (estado.misArtistas ? 1 : 0) + (estado.pais ? 1 : 0) + (estado.medio ? 1 : 0)
     - (/^(sub:|sello)/.test(enTitulo) ? 1 + (!estado.desde && !estado.hasta ? 1 : 0) : 0);      // el género o el sello de la página, y sus fechas abiertas, ya están en el título
   for (const id of ["#numFiltros", "#numFiltrosPagina"]) { const el = $(id); el.hidden = !n; el.textContent = n || ""; }
@@ -554,8 +556,9 @@ let RESTO_PENDIENTE = false, RESTO_PROMESA = null;
 const enVentana = d => !DATOS.desde_primera || d.fecha >= DATOS.desde_primera;      // lo que la portada calcula (destacados, under the radar) no cambia cuando llega el resto
 // N9.633: el resto de la ventana (300 KB) se pedía a la vez que las fotos y con mala conexión les quitaba el sitio: en un género, la primera pantalla tardaba 4,2 s. Primero las fotos que se ven (como mucho 2,5 s)
 let SIN_ESPERAR = null;      // quien llega abajo del todo ya quiere el resto: no espera a las fotos
-const fotosVistas = () => { const v = pideResto() ? [] : [...document.querySelectorAll("#contenido img")].filter(i => !i.complete && i.getBoundingClientRect().top < innerHeight);
-  return v.length ? Promise.race([new Promise(r => { SIN_ESPERAR = r; }), Promise.all(v.map(i => new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); }))), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve(); };
+const fotosVistas = (cortar = true) => {      // `cortar`: quien espera al resto del índice puede dejar de esperar (SIN_ESPERAR); las filas no, y pisaban su aviso
+  const v = pideResto() ? [] : [...document.querySelectorAll("#contenido img")].filter(i => !i.complete && i.getBoundingClientRect().top < innerHeight);
+  return v.length ? Promise.race([new Promise(r => { if (cortar) SIN_ESPERAR = r; }), Promise.all(v.map(i => new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); }))), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve(); };
 function cargarResto(ya) {
   if (!RESTO_PENDIENTE) return Promise.resolve();
   if (ya === true) SIN_ESPERAR?.();
@@ -671,6 +674,7 @@ function completarParcial(carga) {
   carga.then(() => {
     listo = true;
     if (turno !== TURNO_PINTADO) return;                 // ya se ha pintado otra cosa
+    if (VISTAS.actual) Object.assign(VISTAS.actual, { ok: !VISTAS.espera, seq: VISTAS.nuevos.length });      // ya está entera: se guarda para volver a ella (N9.635: no se quitaba la marca y «atrás» la rehacía desde arriba)
     if (espera) { espera(); return; }
     totalCabecera(n0 + "+", FMT.num.format(DATOS.discos.filter(d => pasa(d)).length));
   });
@@ -708,8 +712,9 @@ function seguirPerezosa() {
   return true;
 }
 
-let RANGO_PREVIO = null, ESCRIBIENDO = false;
+let RANGO_PREVIO = null, ESCRIBIENDO = false, TURNO_CARGA = 0;
 function actualizar() {
+  const turno = ++TURNO_CARGA;
   if (!ESCRIBIENDO && $("#q").value.trim() !== estado.q) $("#q").value = estado.q;      // N9.484: el buscador siempre dice lo que se está buscando («Quitar filtros» y Géneros dejaban el texto)
   // N9.116: elegir otro rango de fechas (chips, semana, panel) apaga «Destacados» (que es un interruptor aparte y deja Próximos casi vacío)
   const rango = estado.desde + "|" + estado.hasta;
@@ -744,7 +749,7 @@ function actualizar() {
     }
     escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
     const main = $("#contenido"); main.setAttribute("aria-busy", "true");
-    carga.then(() => { main.removeAttribute("aria-busy"); if (estado.milista) renovarGuardados(); actualizar(); });
+    carga.then(() => { if (turno !== TURNO_CARGA) return; main.removeAttribute("aria-busy"); if (estado.milista) renovarGuardados(); actualizar(); });      // si ya se está en otra pantalla, esta carga no la toca
     return;
   }
   escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();

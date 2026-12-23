@@ -54,7 +54,7 @@ const COLUMNAS = [["fecha", d => d.fecha], ["artista", d => norm(d.artista)], ["
 function pintarTabla(lista, main) {
   const { campo = "fecha", dir = "desc" } = estado.tabla || {};
   const clave = Object.fromEntries(COLUMNAS)[campo];
-  const ordenar = ds => ds.sort((a, b) => { const x = clave(a), y = clave(b);
+  const ordenar = ds => porClave(ds, clave, (x, y, a, b) => {
     if (campo === "fecha" && dir === "desc" && (a.fecha > HOY) !== (b.fecha > HOY)) return a.fecha > HOY ? 1 : -1;      // N9.56: lo anunciado, después de lo publicado
     if (campo === "fecha" && dir === "desc" && a.fecha > HOY) return a.fecha < b.fecha ? -1 : 1;
     return (x < y ? -1 : x > y ? 1 : 0) * (dir === "asc" ? 1 : -1) || b.fecha.localeCompare(a.fecha); }), orden = ordenar([...lista]);
@@ -111,15 +111,14 @@ function pintarCalendario(lista, main) {
     const prox = ordenFama(lista.filter(d => d.fecha > HOY)).slice(0, 30);
     main.innerHTML = `${pestanas}<section class="semana" data-seccion="esperados"><h2><span>${t("prox.esperados")}</span><span>${prox.length}</span></h2>
       ${prox.length ? `<div class="rejilla protagonista">${heroe(prox[0])}</div><div class="rejilla">${prox.slice(1).map(d => tarjeta(d)).join("")}</div>` : `<p class="estado">${t("estado.sin_resultados")}</p>`}</section>`;
-    main.querySelectorAll("[data-vista-prox]").forEach(b => { b.onclick = () => { estado.vistaProx = b.dataset.vistaProx; pintar(); }; });
+    main.querySelectorAll("[data-vista-prox]").forEach(b => { b.onclick = () => { pasoFiltro(); estado.vistaProx = b.dataset.vistaProx === "esperados" ? "esperados" : ""; actualizar(); }; });
     return;
   }
   const porDia = new Map();
   const sinDia = lista.filter(d => d.fecha_exacta === false);       // N9.484: de estos solo se sabe el mes: van aparte, no en un día inventado
   for (const d of lista) if (d.fecha_exacta !== false) { if (!porDia.has(d.fecha)) porDia.set(d.fecha, []); porDia.get(d.fecha).push(d); }
   const meses = [...new Set(lista.map(d => d.fecha.slice(0, 7)))].sort();
-  if (!estado.mesCal || !meses.includes(estado.mesCal)) estado.mesCal = meses.includes(HOY.slice(0, 7)) ? HOY.slice(0, 7) : meses[meses.length - 1];
-  const mes = estado.mesCal, [y, m] = mes.split("-").map(Number);
+  const mes = meses.includes(estado.mesCal) ? estado.mesCal : meses.includes(HOY.slice(0, 7)) ? HOY.slice(0, 7) : meses[meses.length - 1], [y, m] = mes.split("-").map(Number);
   const primero = new Date(Date.UTC(y, m - 1, 1)), dias = new Date(Date.UTC(y, m, 0)).getUTCDate();
   const hueco = (primero.getUTCDay() + 6) % 7;                 // lunes = 0
   const i = meses.indexOf(mes);
@@ -145,10 +144,11 @@ function pintarCalendario(lista, main) {
     ${delDia.length ? `<section class="semana"><h2><span>${fechaLarga(estado.diaCal)}</span><span>${delDia.length}</span></h2>
       <div class="rejilla">${delDia.map(d => tarjeta(d)).join("")}</div></section>` : `<p class="aviso">${t("cal.toca_dia")}</p>`}${sinDiaMes.length ? `<section class="semana" data-seccion="cal-sin-dia"><h2><span>${t("dias.sin_dia")}</span><span>${sinDiaMes.length}</span></h2>
       <div class="rejilla">${sinDiaMes.map(d => tarjeta(d)).join("")}</div></section>` : ""}`;
-  main.querySelectorAll("[data-vista-prox]").forEach(b => { b.onclick = () => { estado.vistaProx = b.dataset.vistaProx; pintar(); }; });
-  $("#calAnt").onclick = () => { estado.mesCal = meses[i - 1]; pintar(); };
-  $("#calSig").onclick = () => { estado.mesCal = meses[i + 1]; pintar(); };
-  main.querySelectorAll("[data-dia]").forEach(b => { b.onclick = () => { estado.diaCal = b.dataset.dia; pintar(); }; });
+  main.querySelectorAll("[data-vista-prox]").forEach(b => { b.onclick = () => { pasoFiltro(); estado.vistaProx = b.dataset.vistaProx === "esperados" ? "esperados" : ""; actualizar(); }; });
+  const ver = cambio => { pasoFiltro(); Object.assign(estado, cambio); actualizar(); };      // cada mes, día o vista es un paso: «atrás» lo deshace (antes se salía de Próximos)
+  $("#calAnt").onclick = () => ver({ mesCal: meses[i - 1] });
+  $("#calSig").onclick = () => ver({ mesCal: meses[i + 1] });
+  main.querySelectorAll("[data-dia]").forEach(b => { b.onclick = () => ver({ diaCal: b.dataset.dia }); });
   pintarMeses();
 }
 

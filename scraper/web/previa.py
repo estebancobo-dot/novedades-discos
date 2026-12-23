@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import glob
 import json
 import hashlib
 import os
@@ -67,6 +68,9 @@ def _versionar_shell(base: str) -> None:
         return f'{m.group("ini")}{m.group("ruta")}?v={hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]}{m.group("fin")}'
     nuevo = re.sub(r'(?P<ini><script src=")(?P<ruta>js/[\w.-]+\.js)(?:\?v=[0-9a-f]+)?(?P<fin>")', con_hash, html)
     nuevo = re.sub(r'(?P<ini><link rel="stylesheet" href=")(?P<ruta>styles\.css)(?:\?v=[0-9a-f]+)?(?P<fin>")', con_hash, nuevo)
+    # los textos de los idiomas, con una sola versión para todos: sin ella, el idioma que no se usa se quedaba con los de antes tras publicar
+    if textos := b"".join(open(f, "rb").read() for f in sorted(glob.glob(os.path.join(base, "i18n", "*.json")))):
+        nuevo = re.sub(r'(<html\b[^>]*?)(?: data-textos="[^"]*")?>', rf'\g<1> data-textos="?v={hashlib.sha1(textos).hexdigest()[:8]}">', nuevo, count=1)
     if nuevo != html:
         with escribir(p) as f:
             f.write(nuevo)
@@ -178,15 +182,20 @@ def _precargar_portadas(base: str, discos: list[dict], hoy: str, n: int = 2) -> 
     p = os.path.join(base, "index.html")
     if not os.path.exists(p):
         return
-    primeras = [d["portada"] for d in _primeras_de(discos, hoy, len(discos)) if d.get("portada")][:n]
+    # N9.635: las de cada uno de los próximos días, como la previa (index.html deja solo las de hoy): con las del día de los datos, al día siguiente se bajaba una foto que ya no salía
+    dias: dict[tuple[str, bool], list[str]] = {}
+    for k in range(DIAS_ESCRITOS):
+        dia = dt.date.fromisoformat(hoy) + dt.timedelta(days=k)
+        for i, u in enumerate([d["portada"] for d in _primeras_de(discos, dia.isoformat(), len(discos)) if d.get("portada")][:n]):
+            dias.setdefault((u, i == 0), []).append(f"{dia:%m%d}")
 
-    def enlace(u: str, alta: bool = True) -> str:
+    def enlace(u: str, alta: bool, cuando: list[str]) -> str:
         juego = srcset_portada(u, alta)
         srcset = f' imagesrcset="{escape(juego)}" imagesizes="{TAMANOS_HEROE if alta else TAMANOS_TARJETA}"' if juego else ""
         prio = ' fetchpriority="high"' if alta else ""
-        return f'<link rel="preload" as="image" href="{escape(u)}"{srcset}{prio}>'
+        return f'<link rel="preload" as="image" href="{escape(u)}"{srcset}{prio} data-dias="{" ".join(cuando)}">'
     # N9.470 (D1): solo la primera precarga lleva fetchpriority="high" (con la <img> de la previa y el JSON de datos: 3 «high» en el DOM, no 7)
-    enlaces = "".join(enlace(u, i == 0) for i, u in enumerate(primeras))
+    enlaces = "".join(enlace(u, alta, cuando) for (u, alta), cuando in dias.items())
     with open(p, encoding="utf-8") as f:
         html = f.read()
     nuevo = re.sub(r"<!-- precarga:inicio -->.*?<!-- precarga:fin -->",

@@ -47,6 +47,8 @@ function heroe(d) {
   const c = d.cita, frase = c?.f ? c.f.replace(SOLO_IMPRESA, "").trim() : "";
   return tarjeta(d, VISTA === "rejilla" ? TAMANOS_HEROE : tamanosVista(), frase ? `<div class="t-cita h-cita"><q${LE()}>${esc(frase)}</q> <span class="t-cita-medio">${esc(c.m || "")}</span></div>` : "");
 }
+// ordena calculando la clave de cada disco una sola vez: calcularla en cada comparación paraba la web hasta 7 s con todo el catálogo (N9.635)
+function porClave(ds, clave, comparar) { const k = new Map(ds.map(d => [d, clave(d)])); return ds.sort((a, b) => comparar(k.get(a), k.get(b), a, b)); }
 const tarjetas = ds => ds.map(d => tarjeta(d)).join("");
 function tarjeta(d, tamanos = tamanosVista(), extra = "") {
   const estilo = estiloDe(d);
@@ -267,7 +269,7 @@ const abrirFila = e => { const f = e?.closest?.(".carril"), resto = f?.querySele
 for (const que of ["scroll", "pointerdown", "focusin"]) document.addEventListener(que, e => abrirFila(e.target), { capture: true, passive: true });
 FILAS.addEventListener("change", () => document.querySelectorAll(".carril").forEach(abrirFila));
 let turnoFilas = 0;
-const filasVistas = () => { clearTimeout(turnoFilas); turnoFilas = setTimeout(() => fotosVistas().then(() => { for (const f of document.querySelectorAll("#contenido .carril:has(> template)")) { const r = f.getBoundingClientRect(); if (r.height && r.top < innerHeight && r.bottom > 0) abrirFila(f); } }), 1200); };
+const filasVistas = () => { if (!DATOS) return; clearTimeout(turnoFilas); turnoFilas = setTimeout(() => fotosVistas(false).then(() => { for (const f of document.querySelectorAll("#contenido .carril:has(> template)")) { const r = f.getBoundingClientRect(); if (r.height && r.top < innerHeight && r.bottom > 0) abrirFila(f); } }), 1200); };
 addEventListener("scroll", filasVistas, { passive: true });
 new MutationObserver(filasVistas).observe($("#contenido"), { childList: true });
 
@@ -315,14 +317,16 @@ function seccionSiguiendo() {
       <div class="chips">${sellos.map(s => `<button class="chip" data-ir-sello="${esc(s)}">${esc(s)}</button>`).join("")}</div></section>`) + seccionDeSellos();
 }
 function pintar() {
+  $("#contenido").removeAttribute("aria-busy");
   const k = claveVista(), f = familiaVista();
   if (restaurarVista(k)) { TURNO_PINTADO++; avisarFallo(); if (FOCO_SECCION) focoEncabezado(); return; }
   VISTAS.pendiente = k; VISTAS.familia = f; VISTAS.espera = false; VISTAS.parcial = false; VISTAS.lista = null;
   pintarVista();
+  if (VISTAS.ponerY != null) { scrollTo(0, VISTAS.ponerY); VISTAS.ponerY = null; }
   if (paginaActual()?.[0] === "sello") { const c = $("#contenido"); c.insertAdjacentHTML("afterbegin", cabeceraSello(estado.sello)); const b = $("[data-compartir-sello]", c); if (b) b.onclick = () => compartir(estado.sello, estado.sello, location.href); }
   colocarBotonesVista($("#contenido")); VISTAS.yPrevio = null; if (FOCO_SECCION) focoEncabezado();      // N9.471 (D4)
   if (faltaPorFallo()) VISTAS.espera = true;      // a medias: no se guarda para volver a ella
-  VISTAS.actual = { k, f, ver: VISTAS.ver, ok: !VISTAS.espera && !VISTAS.parcial, tandas: estado.tandas, dep: depVista(), seq: VISTAS.seq, lista: VISTAS.lista };
+  VISTAS.actual = { k, f, ver: VISTAS.ver, ok: !VISTAS.espera && !VISTAS.parcial, tandas: estado.tandas, dep: depVista(), seq: VISTAS.seq, lista: VISTAS.lista, clases: $("#contenido").className };
   avisarFallo();
 }
 // N9.607: «TEN» enseñaba 30 discos («Everyone for Ten Minutes», «Tennis»…) antes que «TEN – TEN». Primero lo que se llama justo así, luego las palabras enteras
@@ -401,9 +405,8 @@ function pintarVista() {
   }
   if (estado.orden !== "fecha") {
     const clave = estado.orden === "nota" ? (d => d.nota == null ? -1 : ponderada(d) * 1000 + d.n_notas / 1000) : estado.orden === "fama" ? (d => d.fama || 0) : (d => d.n_resenas * 100 + (d.nota ?? 0));
-    const ordenar = ds => ds.sort(estado.orden === "artista"
-      ? ((a, b) => norm(a.artista).localeCompare(norm(b.artista)) || b.fecha.localeCompare(a.fecha))
-      : ((a, b) => clave(b) - clave(a) || b.fecha.localeCompare(a.fecha))), orden = ordenar([...lista]);
+    const { compare } = new Intl.Collator(), ordenar = ds => estado.orden === "artista" ? porClave(ds, d => norm(d.artista), (x, y, a, b) => compare(x, y) || b.fecha.localeCompare(a.fecha))
+      : porClave(ds, clave, (x, y, a, b) => y - x || b.fecha.localeCompare(a.fecha)), orden = ordenar([...lista]);
     const vis = orden.slice(0, estado.tandas * DISCOS_POR_TANDA);
     const titulo = t("orden." + (["nota", "fama", "artista"].includes(estado.orden) ? estado.orden : "resenas"));
     html += `<section class="semana" data-seccion="orden" aria-label="${titulo}"><h2 class="barra-lista"><span class="b-n">${t("discos.n", { n: orden.length })}</span>${selectorOrdenVista()}${botonesVista()}</h2>
@@ -530,7 +533,7 @@ function pintarVista() {
     const previa = main.querySelector("section.previa");
     const tpl = document.createElement("template"); tpl.innerHTML = html.slice(0, corte);
     const nueva = tpl.content.querySelector('[data-seccion="semana"]');
-    if (AMPLIANDO) { main.innerHTML = html; pintarMeses(); conectarMas(); return; }      // N9.494: una semana más se añade al final, sin rehacer la página
+    if (AMPLIANDO || VISTAS.ponerY != null || VISTAS.actual?.k === VISTAS.pendiente) { main.innerHTML = html; pintarMeses(); conectarMas(); return; }      // N9.494: una semana más se añade al final, sin rehacer la página
     if (previa && nueva?.parentNode === tpl.content) {
       const nodos = [...tpl.content.childNodes], i = nodos.indexOf(nueva);
       for (const c of [...main.childNodes]) if (c !== previa) c.remove();

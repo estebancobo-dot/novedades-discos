@@ -6,9 +6,9 @@
 // Cada pantalla se hace con «main.innerHTML = …»: antes quitaba las ~150 imágenes ya descargadas y creaba otras 150 (al volver de una ficha o de un artista).
 // Ahora las imágenes de las tarjetas que siguen (mismo disco y misma portada) se REUTILIZAN: se guardan al quitar la pantalla vieja y se colocan en la nueva.
 const PISCINA_IMG = new Map();      // «id|portada» → [<img> ya creadas] (las más recientes; tope para no crecer sin fin)
-const claveImg = im => { const c = im.closest("[data-id]"); const u = im.dataset.srcOriginal ?? im.getAttribute("src"); return c && u ? `${c.dataset.id}|${u}` : null; };
+const claveImg = im => im.dataset.srcOriginal || im.getAttribute("src") || null;
 function guardarImagenes(main) {
-  for (const im of main.querySelectorAll("[data-id] img")) {
+  for (const im of main.querySelectorAll("img")) {
     if (!im.dataset.srcOriginal) im.dataset.srcOriginal = im.getAttribute("src") ?? "";
     const k = claveImg(im); if (!k || (im.complete && im.getAttribute("src") && !im.naturalWidth)) continue;     // las rotas no se guardan
     const l = PISCINA_IMG.get(k) || []; l.push(im); PISCINA_IMG.delete(k); PISCINA_IMG.set(k, l);      // (un disco puede salir en varias secciones: una imagen por sitio)
@@ -17,14 +17,14 @@ function guardarImagenes(main) {
 }
 function plantilla(html) {       // el HTML ya hecho nodos, con las imágenes de la piscina en lugar de las nuevas
   const tpl = document.createElement("template"); tpl.innerHTML = html;
-  for (const nueva of tpl.content.querySelectorAll("[data-id] img")) {
+  for (const nueva of tpl.content.querySelectorAll("img")) {
     const origen = nueva.getAttribute("src") ?? "";
-    const c = nueva.closest("[data-id]"), k = `${c.dataset.id}|${origen}`, l = PISCINA_IMG.get(k), vieja = l?.shift();
+    const k = origen, l = PISCINA_IMG.get(k), vieja = l?.shift();
     if (!vieja) continue;
     if (!l.length) PISCINA_IMG.delete(k);
     vieja.dataset.srcOriginal = origen;
     for (const a of ["sizes", "alt", "onerror", "data-alt"]) if (nueva.hasAttribute(a)) vieja.setAttribute(a, nueva.getAttribute(a)); else vieja.removeAttribute(a);
-    nueva.replaceWith(vieja);
+    if (vieja.hasAttribute("srcset") && nueva.hasAttribute("srcset") && vieja.getAttribute("srcset") !== nueva.getAttribute("srcset")) vieja.setAttribute("srcset", nueva.getAttribute("srcset")); nueva.replaceWith(vieja);
   }
   return tpl.content;
 }
@@ -32,13 +32,12 @@ function plantilla(html) {       // el HTML ya hecho nodos, con las imágenes de
 // guardan sin tocar (imágenes, manejadores, estado) y «Atrás» o volver a la sección los pone de nuevo sin rehacer HTML (sin parpadeo y con el desplazamiento de antes).
 // Se guarda solo una pantalla completa (no «cargando» ni a medias) y se descarta si cambió algo guardado o los datos (VISTAS.ver). Dentro de una misma familia
 // (filtrar, ordenar, buscar) se sigue reutilizando la piscina de imágenes de arriba.
-const familiaVista = () => estado.generos ? null : estado.artista ? "artista" : seccionActual();
-const nodosVista = n => { let c = 0; for (const x of n) c += 1 + (x.querySelectorAll ? x.querySelectorAll("*").length : 0); return c; };
+const familiaVista = () => { if (estado.generos) return null; const p = paginaActual(); return p ? (p[0] === "q" ? "q" : p.join(" ")) : seccionActual() === "novedades" && estado.orden === "fecha" && !hayBusqueda() ? "portada" : seccionActual(); };
 function claveVista() {
   if (estado.generos) return null;
   // (cada campo con su valor por defecto igual al que deja leerURL(): al volver con «Atrás» la clave debe salir idéntica; «tandas» no entra, se guarda aparte)
   const camp = ["familia", "subs", "desde", "hasta", "sello", "q", "orden", "destacados", "milista", "notaMin", "conResenas", "misArtistas", "artista", "unoPorArtista", "pais", "medio", "anio",
-    "discoTipo", "discoOrden", "discoQ", "periodo", "mesRanking", "artistaOrden", "discografiaEntera", "verProximos"];
+    "vistaProx", "mesCal", "diaCal", "discoTipo", "discoOrden", "discoQ", "periodo", "mesRanking", "artistaOrden", "discografiaEntera", "verProximos"];
   const neutro = { familia: "todas", discoOrden: "nuevo", periodo: "anio", orden: "fecha", artistaOrden: "fecha" };
   return JSON.stringify([LANG, VISTA, camp.map(c => { const v = ["anio", "periodo", "mesRanking"].includes(c) && estado.orden !== "mejor" ? "" : estado[c]; return v instanceof Set ? [...v].sort().join(",") : (v === neutro[c] ? "" : v) || ""; })]);
 }
@@ -48,7 +47,7 @@ function guardarVista(main) {
   if (!a || !a.ok || !a.k || a.k === VISTAS.pendiente || a.f === VISTAS.familia || !main.childNodes.length) return false;
   const nodos = [...main.childNodes];
   VISTAS.guardadas.delete(a.k);
-  VISTAS.guardadas.set(a.k, { ...a, nodos, clases: main.className, scroll: Math.round(VISTAS.yPrevio ?? scrollY), aviso: ULTIMO_AVISO });
+  VISTAS.guardadas.set(a.k, { ...a, nodos, scroll: Math.round(VISTAS.yPrevio ?? scrollY), aviso: ULTIMO_AVISO });
   while (VISTAS.guardadas.size > VISTAS.MAX) VISTAS.guardadas.delete(VISTAS.guardadas.keys().next().value);
   VISTAS.yPrevio = null;
   main.replaceChildren();      // los nodos siguen vivos en la lista (no se destruyen)
@@ -58,13 +57,14 @@ function restaurarVista(k) {
   const v = k && VISTAS.guardadas.get(k); if (!v) return false;
   VISTAS.guardadas.delete(k);
   // vale si no cambió lo guardado, ni los datos del artista, ni llegó (desde que se guardó) algún disco que cumpla el filtro de la pantalla
-  if (v.ver !== VISTAS.ver || v.dep !== depVista() || VISTAS.nuevos.slice(v.seq).some(d => pasa(d))) return false;
+  // (si no vale, se rehace, pero por donde iba: guardar un disco o seguir a un artista y volver dejaba la lista en otro sitio)
+  if (v.ver !== VISTAS.ver || v.dep !== depVista() || VISTAS.nuevos.slice(v.seq).some(d => pasa(d))) { estado.tandas = v.tandas; VISTAS.volverY = VISTAS.ponerY = v.scroll; return false; }
   const main = $("#contenido");
   VISTAS.pendiente = k; VISTAS.familia = v.f;
   guardarVista(main);      // (la que se ve ahora, si es de otra familia, también queda guardada)
-  main.className = v.clases; main.replaceChildren(...v.nodos);
+  main.className = v.clases; main.replaceChildren(...v.nodos);      // (las clases, las de cuando se pintó: al guardarla ya son las de la pantalla siguiente, y volvía con la maquetación del artista)
   estado.tandas = v.tandas;
-  VISTAS.actual = { k, f: v.f, ver: v.ver, ok: true, tandas: v.tandas, dep: v.dep, seq: v.seq, lista: v.lista };
+  const { nodos, scroll, aviso, ...actual } = v; VISTAS.actual = actual;
   anunciar(v.aviso); pintarMeses(); conectarMas(); seguirPerezosa();
   VISTAS.volverY = v.scroll; scrollTo(0, v.scroll);      // (volverY: el «ir arriba» de irSeccion/irArtista, que va justo después, no lo deshace)
   return true;

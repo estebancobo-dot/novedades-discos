@@ -1,8 +1,8 @@
 # N9.78: límites de la carga de la portada; los comprueba tests/e2e/web.mjs (X102). Se miden sin comprimir contra el servidor de la prueba.
 # Subirlos exige una razón escrita aquí; bajarlos, cuando una mejora lo permita.
-carga_kb_max: 2600        # medido 22-dic: 2.016 KB sin comprimir (N9.109; antes 3.500); margen del 25 %
+carga_kb_max: 2900        # sin comprimir (medido 23-dic: 2.715 KB; 22-dic: 2.016). Suben los nombres del buscador y los sellos (498 KB, unos 130 comprimidos), que ahora se adelantan con el móvil ya parado para que Sellos y el buscador se abran con sus datos (mensaje 534)
 carga_peticiones_max: 18      # medido 22-dic: 14 peticiones (antes, tope 24); no cuenta las portadas
-carga_portadas_max: 40        # portadas pedidas en la carga: previa + banda del 400 % tras 1 s (N9.111); medido 19-dic: 27 con portadas propias de 400 px
+carga_portadas_max: 40        # portadas pedidas hasta ver la primera pantalla (N9.635); las que se adelantan después no cuentan
 # Abrir directamente ?artista= en la web publicada (tests/e2e/rendimiento.cjs, lo lanza publicar.yml): KB nuestros por la red (datos, código y estilos, comprimidos), sin las fotos.
 artista_directo_kb_max: 210          # medido 167 el 23-dic
 artista_inexistente_kb_max: 210      # medido 169 el 23-dic
