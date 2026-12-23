@@ -462,7 +462,9 @@ fuentes:
   fecha_es: lanzamiento
   urls: [https://www.pauseandplay.com/release-dates/on-the-cd-front/]
   paginacion:
-    fechas: {plantilla: "https://www.pauseandplay.com/new-releases-{fecha}/", formato: "%b-%-d-%Y", minusculas: true, dia_semana: 4, semanas: 105}      # F1-32: hasta el inicio de ventana (medido: new-releases-jan-3-2025 existe); para el incremental `desde` lo acorta
+    fechas: {plantilla: "https://www.pauseandplay.com/new-releases-{fecha}/", formato: "{mes}-%-d-%Y", dia_semana: 4, semanas: 106, excluir_actual: false,
+             # F1-32: hasta el inicio de ventana (medido: new-releases-jan-3-2025 existe); para el incremental `desde` lo acorta
+             meses: [jan, feb, march, april, may, june, july, aug, sept, oct, nov, dec]}      # N9.582: con «mar», «apr», «sep»… faltaban cinco meses de cada año
   fecha_pagina: '(?:New Music Friday|New Releases):\s*(?P<fecha>[A-Z][a-z]{2,8}\.? \d{1,2}, \d{4})'
   marcadores_tolerancia: 0.25      # F1-28: aviso si faltan «New Releases (CDs + Vinyl)»/«Reissues» en más de una de cada 4 semanas
   texto:

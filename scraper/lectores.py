@@ -286,6 +286,8 @@ def _urls(cfg: dict, hoy: dt.date | None = None, desde: dt.date | None = None) -
             if desde and d < desde - dt.timedelta(days=7):
                 break
             f = d.strftime(fx.get("formato", "%Y-%m-%d"))
+            if fx.get("meses"):      # N9.582: cada web abrevia los meses a su manera («march», «sept»): `formato` lleva {mes} y aquí están los doce
+                f = f.replace("{mes}", fx["meses"][d.month - 1])
             urls.append(fx["plantilla"].format(fecha=f.lower() if fx.get("minusculas") else f))
             d -= dt.timedelta(days=7)
     return urls
@@ -338,6 +340,7 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     leidas_con_marcador, sin_marcador, corte = 0, [], ""
     rx_pagina_anio = _rx_pagina_anio(cfg)
     fin_anio: dict[str, int] = {}                  # año → primera página que dio 404 (F3-03: las siguientes no se piden)
+    mudas = []                                     # N9.582: semanas que se leen y no dan ningún disco: la página cambió de forma
     cortas = []                                    # N9.81-F3-19: listas de «lo mejor del año» que traen menos discos de los que dice su título
     for url in [*_urls(cfg, hoy, desde), *_buscar_en_wordpress(nav, cfg, hoy, res)]:
         ma_ = rx_pagina_anio.fullmatch(url) if rx_pagina_anio else None
@@ -405,6 +408,8 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             break
         res.items.extend(nuevos)
         _anotar_fechas(res, [i.fecha for i in nuevos])
+        if por_fechas and not nuevos:
+            mudas.append(f"{url} «{' '.join(t.split())[:160]}»")
         por_anios = bool((cfg.get("paginacion") or {}).get("anios"))
         if cfg.get("paginacion") and not por_fechas and not por_anios and (not nuevos or _todo_antiguo([i.fecha for i in nuevos], desde)):
             res.fin = "sin_entradas" if not nuevos else "fecha"
@@ -413,6 +418,8 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         res.fin, res.aviso = "cortada", corte
     elif leidas_con_marcador and len(sin_marcador) / leidas_con_marcador > float(cfg.get("marcadores_tolerancia", 0)):
         res.aviso = f"falta el marcador de recorte en {len(sin_marcador)} de {leidas_con_marcador} páginas ({sin_marcador[0]})"
+    elif len(mudas) > 0.25 * max(1, res.leidas):
+        res.aviso = f"{len(mudas)} de {res.leidas} páginas sin ningún disco: {mudas[0]}"
     elif cortas:
         res.aviso = "lista a medias: " + "; ".join(cortas)
     _seguir_detalles(nav, cfg, res, hoy, desde)

@@ -142,3 +142,15 @@ def test_metricas_de_carga_fallan_si_falta_por_fuente():
     est, _, ej = validar.metricas_sin_por_fuente({"ejecuciones": [{"por_fuente": {"a": {}}}]}, fuentes)
     assert est == "aviso" and ej == ["b"]
     assert validar.metricas_sin_por_fuente({"ejecuciones": [{"por_fuente": {"a": {}, "b": {}}}]}, fuentes)[0] == "ok"
+
+
+def test_un_listado_sin_fecha_propia_tambien_se_vigila_y_dice_los_meses_perdidos():
+    """N9.582: Pause & Play llevaba seis semanas parada y cinco meses de cada año vacíos, y ninguna alarma lo veía."""
+    hoy = dt.date(2026, 12, 22)
+    d = lambda f: {"fecha": f, "fuentes": [{"id": "pp"}]}
+    discos = [d(f"2026-{m:02d}-{x:02d}") for m in (1, 2, 4, 5, 6, 8, 9, 10) for x in range(1, 11)] + [d("2026-07-03")]
+    avisos, fallos = validar.fuentes_sin_frescura(discos, {"pp": {"rol": "listado"}}, hoy)
+    assert not fallos and any("2026-03, 2026-07" in a for a in avisos) and any("último item 2026-10-10" in a for a in avisos)
+    # diciembre, el mes en curso y las fuentes pequeñas no cuentan
+    assert validar.meses_perdidos({"2025-11": 20, "2026-01": 20, "2026-12": 0}, hoy) == []
+    assert validar.meses_perdidos({"2026-01": 3, "2026-03": 3}, hoy) == []
