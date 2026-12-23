@@ -7,11 +7,11 @@
   "peticiones": 33
  },
  "fama_deezer": {
-  "hecho": "2026-12-22",
-  "huella": "664feff5c07049a0470824f3ba8012914edc7d9c",
-  "minutos": 1.17,
+  "hecho": "2026-12-23",
+  "huella": "23a8674906937a347e40a129bd11cc9dd04738dd",
+  "minutos": 50.43,
   "pendientes": 0,
-  "peticiones": 281
+  "peticiones": 11943
  },
  "fama_listenbrainz": {
   "hecho": "2026-12-23",
@@ -43,10 +43,10 @@
  },
  "resolver_nombres": {
   "cortado_por_plazo": true,
-  "hecho": "2026-12-22",
-  "huella": "555f48787324e0b332660d3ee039676c8aa225b0",
-  "minutos": 30.43,
-  "pendientes": 1622,
-  "peticiones": 277
+  "hecho": "2026-12-23",
+  "huella": "c6534618bf9bd51c143386f9d1dc4efdc316e869",
+  "minutos": 30.44,
+  "pendientes": 142,
+  "peticiones": 312
  }
 }
