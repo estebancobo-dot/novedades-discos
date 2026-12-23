@@ -1979,6 +1979,12 @@
    },
    "peticiones": 0,
    "cache_nuevos": 0
+  },
+  "validar": {
+   "estado": "en_curso",
+   "inicio": "2026-12-23T16:54:11+00:00",
+   "segundos": 0,
+   "estimado_seg": 18
   }
  },
  "ejecucion": {
