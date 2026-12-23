@@ -1720,6 +1720,12 @@
    "pasadas": 1,
    "desviacion_pct": -26.7,
    "cache_nuevos": 0
+  },
+  "referencias": {
+   "estado": "en_curso",
+   "inicio": "2026-12-23T14:59:10+00:00",
+   "segundos": 0,
+   "estimado_seg": 109
   }
  },
  "ejecucion": {
