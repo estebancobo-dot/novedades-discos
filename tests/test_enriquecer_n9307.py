@@ -62,7 +62,7 @@ def _main(tmp_path, monkeypatch, n_discos=5, cada=2, tocar=lambda ee, candidatos
 
 def test_main_vacia_en_sigterm_aparta_el_disco_roto_y_escribe_candidatos_por_bloques(tmp_path, monkeypatch):
     escrituras, vaciadores, estado = _main(tmp_path, monkeypatch)
-    assert len(vaciadores) == 1 and vaciadores[0].__name__ == "guardar"          # SIGTERM vacía la caché de etiquetas extra
+    assert [v.__self__.__class__.__name__ for v in vaciadores] == ["Extras", "Bandcamp"]      # SIGTERM vacía la caché de etiquetas extra y la de Bandcamp (N9.596)
     assert len(escrituras) == 3                                                   # 5 discos, bloques de 2: 2 puntos de control + la escritura final
     ee = estado["etiquetas_extra"]
     assert ee["discos_con_error"] == 1 and "ValueError" in ee["errores_disco"][0]["motivo"] and "A1" in ee["errores_disco"][0]["disco"]
