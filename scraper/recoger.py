@@ -650,7 +650,7 @@ def fase_menciones(c):
     """Fase 5: empareja los titulares (menciones) con los discos ya aceptados."""
     estado, menciones, por_id, salida = c.estado, c.menciones, c.por_id, c.salida
     # ------------------------------------------- 5. menciones (titulares)
-    indice = indexar_discos(salida)                      # textos normalizados UNA vez (R1: 15 min → < 1 s)
+    indice = indexar_discos(salida, c.reglas.get("artista_corto"))                      # textos normalizados UNA vez (R1: 15 min → < 1 s)
     sin_pareja = 0
     men_fuente: dict[str, dict[str, int]] = defaultdict(lambda: {"total": 0, "emparejadas": 0, "sin_pareja": 0})
     for it in menciones:
@@ -1008,15 +1008,38 @@ def huella_contrato(item: list[str], candidato: list[str]) -> str:
     return hashlib.sha256(json.dumps([list(item), list(candidato)]).encode()).hexdigest()[:16]
 
 
-def indexar_discos(discos: list[dict]) -> dict[str, list[tuple]]:
+def indexar_discos(discos: list[dict], corto: str | None = None) -> dict:
     """Índice por primera palabra del artista normalizado: {palabra: [(artista, título, disco, posición)]}.
-    Se normaliza cada disco una sola vez (antes, dos `normalizar` por disco y por mención: 1,3 millones de llamadas)."""
+    Se normaliza cada disco una sola vez (antes, dos `normalizar` por disco y por mención: 1,3 millones de llamadas).
+    Con `corto` (reglas.artista_corto) añade otro por la primera palabra del título, con el artista entero y sin lo que sobra: «Jesse Sykes», «Marcus King»."""
     indice: dict[str, list[tuple]] = defaultdict(list)
     for pos, d in enumerate(discos):
         na, nt = normalizar(d["artista"]), normalizar(d["titulo"])
         if len(na) >= 3 and len(nt) >= 3:
             indice[na.split(" ")[0]].append((na, nt, d, pos))
+            if corto:
+                nc = normalizar(re.sub(corto, "", d["artista"]))
+                indice["titulo", nt.split(" ")[0]].append((na, nc if " " in nc else na, nt, d))
     return indice
+
+
+_RX_COMILLAS = re.compile(r"[‘'“\"](.+?)(?:[,.]?[’'”\"](?=\W|$)|$)")
+
+
+def _por_titulo_entre_comillas(texto: str, ta: str, indice: dict, fecha: str | None) -> dict | None:
+    """N9.81-F2-17: el titular dice el título entre comillas y al artista por su nombre corto («Marcus King … ‘Darling Blue’», firmado The Marcus King Band),
+    o el artista entero y el título abreviado («Murry Hammond … ‘Trail Songs’»: Trail Songs of the Deep). Solo con la reseña cerca de la salida."""
+    for q in _RX_COMILLAS.findall(texto) if fecha else ():
+        nq = normalizar(q)
+        for na, nc, nt, d in indice.get(("titulo", nq.split(" ")[0]), ()):
+            if len(d.get("fecha") or "") != 10:
+                continue
+            dias = abs((dt.date.fromisoformat(fecha) - dt.date.fromisoformat(d["fecha"])).days)
+            breve, largo = sorted((nq, nt), key=len)
+            abreviado = " " in breve and largo.startswith(breve + " ") and not re.search(r"\d{4}", largo[len(breve):])      # con un año detrás es otro disco (un concierto)
+            if (nq == nt and dias <= 120 and f" {nc} " in ta) or (abreviado and dias <= 60 and f" {na} " in ta):
+                return d
+    return None
 
 
 def _nombra_al_homonimo(t: str, nombre: str, disco: dict, fecha: str | None, dias: int = 60) -> bool:
@@ -1041,7 +1064,7 @@ def emparejar_mencion(texto: str | None, indice: dict[str, list[tuple]], fecha: 
                 clave = (-(len(na) + len(nt)), pos)
                 if mejor is None or clave < mejor[0]:
                     mejor = (clave, d)
-    return mejor[1] if mejor else None
+    return mejor[1] if mejor else _por_titulo_entre_comillas(texto or "", ta, indice, fecha)
 
 
 def _escribir(p, datos):

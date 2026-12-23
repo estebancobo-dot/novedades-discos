@@ -208,6 +208,8 @@ function t(clave, v = {}) {
 // Nombre de la taxonomía (familia, grupo, subgénero) en el idioma elegido; si no está traducido, el principal.
 const tx = (o, campo) => o?.i18n?.[LANG]?.[campo] || o?.[campo] || "";
 const nombreSub = id => tx(SUB[id], "nombre") || id;
+// Hasta `n` subgéneros; si no se sabe ninguno, la familia (1.286 discos salían sin nada: «Blues», «Country · Americana»)
+const estiloDe = (d, n = 2) => (d.subgeneros.length ? d.subgeneros.slice(0, n).map(nombreSub) : (d.familias || []).slice(0, n).map(f => tx(DATOS.familias[f], "nombre"))).filter(Boolean).join(" · ");
 const nota1 = n => FMT.nota.format(Math.round(n * 10) / 10);
 function aplicarTextos() {
   document.documentElement.lang = LANG;

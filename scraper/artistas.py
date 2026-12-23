@@ -121,7 +121,10 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador, plazo:
     pagina = 100
     max_paginas = int(cfg.get("max_paginas_discografia", 5))        # T-A8
     wd_recargas = 0
-    orden = sorted(mbids, key=lambda x: (-mbids[x], x))          # N9.313: con el mismo nº de discos, por MBID: el orden no cambia entre ejecuciones
+    lb = _leer_json(ruta(R.get("fama_artistas", "data/fama_artistas.json")), {}).get("lb") or {}
+    # N9.538: antes que nada los de la copia de MusicBrainz (no piden nada) y luego los más escuchados: The Strokes se quedaban sin hacer por empezar su
+    # identificador por «f» y acabarse los minutos. A igualdad, por MBID: el orden no cambia entre ejecuciones (N9.313)
+    orden = sorted(mbids, key=lambda x: (not (vol and x in vol.fichas), -(lb.get(x) or 0), -mbids[x], x))
     for i, m in enumerate(orden):
         volcar_unidades(i, len(orden), "fichas_y_discografias")        # N9.317: progreso (se escribe como mucho cada 5 s)
         if bloqueo or caida or consultas >= maximo or agotado(plazo) or seguidos >= max_seguidos:

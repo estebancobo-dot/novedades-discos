@@ -192,6 +192,7 @@ reglas:
   ep: '(?i)(^|\W)(EP|E\.P\.)(\W|$)'          # en tipo, título o notas cortas
   # En descripciones largas solo cuenta si se dice que ESTE disco es un EP.
   ep_en_descripcion: '(?i)\b(\d+|one|two|three|four|five|six|seven)[- ](song|track)\s+EP\b|^(an?|new|debut)\s+EP\b|\b(releases?|shares?|drops?|unveils?|is)\s+(an?|her|his|their|the|new|debut)\s+(new\s+|debut\s+)?EP\b'
+  ep_en_resena: '^EP\s+(?=[A-Z])'      # Americana Highways: «EP This is a 5-song set…» (lo que queda del titular «… “Título” EP»); solo si el disco no está en MusicBrainz
   largo_nota_corta: 30
   # Similitud mínima (0-1) para aceptar que un disco de MusicBrainz es el mismo.
   similitud_minima: 0.86
@@ -223,6 +224,7 @@ reglas:
   # etiqueta de la propia fuente (de 2 palabras o más) es el principio del nombre leído y lo que sobra encaja aquí,
   # el artista es la etiqueta. Lo que sobra en un nombre de grupo ("& The Moon", "Band") no encaja (4-dic). También vale lo que sobra si son
   # cuatro palabras o más y no une a nadie («Proves He Is Here To Stay With Killer»; no «Zydeco & Black Magic»).
+  artista_corto: '(?i)^the\s+(?=.*\s(?:band|trio|quartet|quintet|sextet|four|five|six|seven)$)|\s+(?:&|and|y|with|featuring|feat\.?|ft\.?)\s+.*$|\s*,.*$|\s+(?:band|trio|quartet|quintet|sextet|four|five|six|seven|group|orchestra|project)$'      # N9.81-F2-17: lo que una revista no dice del nombre («Marcus King», «Neil Young»); solo con el título entre comillas
   artista_resto_titular: '^(?:[''’]s\s+\d{4}\b.*|\s+Surprise\b.*|.*\s[a-z]+|(?!.*(?:&|\b(?i:and|feat|featuring)\b))(?:[''’]s)?(?:\s+\S+){4,})$'
   artista_generico: '(?i)^\s*(compilations?|various( artists)?|varios( artistas)?|v\.?/?a\.?|soundtracks?|ost|unknown artist)\s*$'
   # Artistas que MusicBrainz usa para decir «no hay artista» (https://musicbrainz.org/doc/Style/Unknown_and_untitled/Special_purpose_artist; comprobados

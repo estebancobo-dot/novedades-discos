@@ -130,6 +130,28 @@ def test_artistas_no_consulta_musicbrainz_para_los_que_estan_en_el_indice(volcad
     assert Nav.llamadas == [] and all(e["wd_visto"] == artistas_ficha.VERSION_FICHA and "rg_total" in e and e["discografia"] for e in cache.values())
 
 
+def test_los_mas_escuchados_van_antes_que_los_demas(tmp_path, monkeypatch):
+    """N9.538: por orden de identificador, The Strokes y U2 se quedaban sin discografía ni biografía al acabarse los minutos."""
+    from scraper import artistas_textos
+    json.dump({"lb": {"f2": 900, "a1": 5}}, open(tmp_path / "fama.json", "w"))
+    vistos = []
+
+    class Nav:
+        def get(self, url, **k):
+            vistos.append(url)
+            raise ConnectionError("sin red en la prueba")
+    monkeypatch.setattr(artistas, "_taxonomia", lambda R: None)
+    R = {"cache_artistas": str(tmp_path / "artistas.json"), "fama_artistas": str(tmp_path / "fama.json"), "cache_bio_artistas": str(tmp_path / "bio.json")}
+    artistas._discografias({}, R, [{"mbid_artistas": [m]} for m in ("a1", "a1", "b7", "f2")], Nav())
+    orden = [m for u in vistos if "/artist/" in u for m in ("a1", "b7", "f2") if m in u]
+    assert orden == ["f2", "a1", "b7"]
+    lotes = []
+    monkeypatch.setattr(artistas_textos.W, "traer_lote", lambda nav, lote, url: lotes.append(list(lote)) or {})
+    artistas_textos.biografias({"rutas": R, "artistas": {"biografia": {"maximo": 2, "sparql": {"activo": True}}}},
+                               {m: {"origen": {"wikidata": q}} for m, q in (("a1", "Q100"), ("b7", "Q20"), ("f2", "Q9"))}, Nav())
+    assert lotes == [["Q9", "Q100"]]
+
+
 def test_descarga_en_streaming_de_los_dos_volcados_sin_red_real(volcados, tmp_path, monkeypatch):
     """El camino del workflow (`volcado_mb artistas`): flujos de red simulados con los dos tar.xz pequeños; nada se baja de verdad."""
     from scraper import volcado_mb

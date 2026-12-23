@@ -276,3 +276,22 @@ def test_titulo_entero_en_otro_alfabeto_no_se_publica():
     fuera, dentro = ["ショートバースト送信", "Память", "2025年の桜の開花予想 ❀"], ["𝒞𝑅𝒯 𝒮𝓌𝑜𝓇𝒹 & 𝒮𝑜𝓇𝒸𝑒𝓇𝓎", "★", "Björk Orkestral", "夢 (Dream State)", "1984", "Ａｆｔｅｒ"]
     si, no = publicables([{"artista": "Nova Dive", "titulo": t} for t in fuera + dentro], cargar_config())
     assert [d["titulo"] for d in no] == fuera and [d["titulo"] for d in si] == dentro
+
+
+def test_el_mismo_volumen_con_y_sin_el_nombre_del_concierto_es_un_solo_disco():
+    """23-dic: «Dave's Picks Volume 61» y «Dave's Picks Vol. 61: Campus Stadium… 5/25/74» salían dos veces: los números de la fecha parecían otro volumen."""
+    from scraper.consolidar import _mismo_titulo
+    igual = lambda a, b, dias=0: _mismo_titulo({"titulo": a}, {"titulo": b}, 0.9, dias)
+    assert igual("Dave's Picks Volume 61", "Dave's Picks Vol. 61: Campus Stadium, UCSB, Santa Barbara CA, 5/25/74")
+    assert not igual("Dave's Picks Volume 61", "Dave's Picks Vol. 61: Campus Stadium, UCSB, 5/25/74", 30)
+    assert not igual("Opvs Noir Vol. 1", "OPVS NOIR Vol. 1 (Instrumental)") and not igual("Songs Vol. 1", "Songs Vol. 10") and not igual("Songs Vol. 1", "Songs Vol. 1 2")
+
+
+def test_un_ep_segun_su_resena_no_se_publica_salvo_que_musicbrainz_diga_que_es_un_album():
+    from scraper.config import cargar_config
+    from scraper.consolidar import publicables
+    d = lambda i, frase, **k: {"id": i, "artista": f"Artista {i}", "titulo": f"Título {i}", "fecha": "2026-05-01", "familias": ["blues"], "subgeneros": [], "etiquetas": [],
+                               "fuentes": [{"id": "americanahighways", "rol": "resena"}], "resenas": [{"fuente": "americanahighways", "url": f"https://x/{i}", "frase": frase}], **k}
+    si, no = publicables([d("a", "EP This is a 5-song extended play set by the Bay area-raised Ellie Rollins."), d("b", "There are no love songs on Jack Barksdale’s new five-song EP, Battleground."),
+                          d("c", "EP This is a 5-song set, says the magazine.", mbid="x"), d("d", "After their debut EP in 2012, Steak’s star has been slowly rising.")], cargar_config())
+    assert {x["id"] for x in no} >= {"a", "b"} and {x["id"] for x in si} == {"c", "d"}

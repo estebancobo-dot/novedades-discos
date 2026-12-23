@@ -130,7 +130,7 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
             clase = "verde" if d["nota"] >= 8 else "amarillo" if d["nota"] >= 6 else "rojo"
             nota = f'<span class="nota-caja {clase}">{str(d["nota"]).replace(".", ",")}</span>'
         # N9.94 (F4): la tarjeta de la previa mide lo mismo que la final (con la línea de estilos si el disco los tiene): al llegar los datos nada se mueve
-        estilo = '<div class="t-estilo">&nbsp;</div>' if d.get("subgeneros") else ""
+        estilo = '<div class="t-estilo">&nbsp;</div>' if d.get("subgeneros") or d.get("familias") else ""
         tarjetas.append(f'<button class="tarjeta" data-id="{escape(d["id"])}" data-dias="{" ".join(dias[d["id"]])}" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div>{img}</div>'
                         f'{nota}</div><div class="t-texto"><div class="t-titulo">{escape(d["titulo"])}</div>'
                         f'<div class="t-artista">{escape(d["artista"])}</div><div class="t-meta">&nbsp;</div>{estilo}</div></button>')
