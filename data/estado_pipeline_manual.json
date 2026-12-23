@@ -1,7 +1,7 @@
 {
  "modo": "completa",
  "inicio": "2026-12-23T10:36:24+00:00",
- "terminada": false,
+ "terminada": true,
  "fases": {
   "recoger": {
    "estado": "hecha",
@@ -162,5 +162,6 @@
    "bytes": 673,
    "hallados": 2
   }
- }
+ },
+ "fin": "2026-12-23T10:38:57+00:00"
 }
