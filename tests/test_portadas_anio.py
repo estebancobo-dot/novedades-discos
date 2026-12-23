@@ -97,7 +97,7 @@ def test_la_web_usa_la_copia_del_anio_y_si_no_esta_sigue_como_antes(tmp_path, mo
     assert "dzcdn" in web._portadas(caa(B), dz)[0]
     corta = web.compactar_portada(f"{base}-400.avif")
     assert corta == f"pa:2025/{A}" and web.expandir_portada(corta) == f"{base}-400.avif"
-    assert web.srcset_portada(f"{base}-400.avif") == f"{base}-400.avif 500w, {base}-800.avif 800w"
+    assert web.srcset_portada(f"{base}-400.avif") == f"{base}-400.avif 400w, {base}-800.avif 800w"
     assert web.tono(corta) == web.tono(f"{base}-400.avif") == "aabbcc" and wp.es_nuestra(f"{base}-400.avif")
     assert web.portada_permitida(f"{base}-400.avif", web.hosts_imagen())
     assert comun._absoluta(f"{base}-800.avif") == f"https://coverartarchive.org/release-group/{A}/front-500"      # WhatsApp y RSS no abren AVIF

@@ -1,7 +1,7 @@
 {
   "name": "Cara A · Discos nuevos",
   "short_name": "Cara A",
-  "description": "Álbumes nuevos de country, americana y folk, y de hard rock y AOR.",
+  "description": "Discos nuevos con la nota de la crítica: country, americana, folk, rock, metal, punk, indie y blues.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,7 +9,62 @@
   "theme_color": "#14110f",
   "lang": "es",
   "icons": [
-    {"src": "icono-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {
+      "src": "icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Esta semana",
+      "url": "./",
+      "icons": [
+        {
+          "src": "icono-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Lo mejor del año",
+      "url": "./?orden=mejor",
+      "icons": [
+        {
+          "src": "icono-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Próximos",
+      "url": "./?orden=calendario",
+      "icons": [
+        {
+          "src": "icono-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Mi música",
+      "url": "./?milista=1",
+      "icons": [
+        {
+          "src": "icono-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

@@ -72,6 +72,13 @@ const sinFiltros = () => ({ familia: "todas", subs: new Set(), sello: "", q: "",
   generos: false, artista: "", tandas: 1 });
 const fechasRecientes = () => ({ desde: restarMeses(HOY, 5), hasta: "" });
 // D1: la página del artista (todos sus discos, sin límite de fechas)
+// N9.598 (mensaje 507): accesos directos, iguales en el disco y en el artista: un botón por cada parte que tiene la página; lleva a ella
+function ponerSaltos(raiz, partes) {
+  const nav = $(".saltos", raiz); if (!nav) return;
+  const hay = partes.map(([sel, texto]) => [$(sel, raiz), texto]).filter(([x]) => x && x.textContent.trim());
+  nav.replaceChildren(...hay.map(([x, texto]) => { const b = document.createElement("button"); b.className = "chip chip-sm"; b.textContent = texto;
+    b.onclick = () => { x.scrollIntoView({ block: "start" }); x.tabIndex = -1; x.focus({ preventScroll: true }); }; return b; }));
+}
 let FOCO_NOMBRE = false;
 // N9.471 (D7): los títulos, artistas y citas están en inglés; en la web en español se marcan para que el lector de pantalla los pronuncie bien
 const LE = () => LANG === "en" ? "" : ' lang="en"';
@@ -125,6 +132,7 @@ function pintarSecciones() {
   $("#abrirFiltros").hidden = pagina;          // en la página del artista los filtros no hacen nada
   $("#familias").hidden = pagina;
   if (pagina) $("#tituloPagina").textContent = estado.artista;
+  $(".cab").classList.remove("buscando");
   // N9.88 (A4): en la página del artista el nombre grande es el único h1; la marca deja de serlo
   const marca = $(".marca"); if (marca) { if (pagina) marca.setAttribute("role", "presentation"); else marca.removeAttribute("role"); }
   // título de la pestaña: la sección o la página (X8)
@@ -341,11 +349,13 @@ function expandirPortada(u) {
 // Si la variante aún no existe (404) portadaFallida vuelve a la de 400 px y, desde entonces, ya no se piden más variantes en esta visita.
 const COPIA_PEQUENA = 200, COPIA_BASE = 400, RX_COPIA_PROPIA = /^img\/p\/([0-9a-f]{16})\.webp$/, RX_VARIANTE_PROPIA = /\/img\/p\/([0-9a-f]{16})-\d+\.webp$/;
 let SIN_VARIANTES = false;
+// Mensaje 506: la foto nítida pesa el triple. Con mala conexión (lo dice el navegador) o con ahorro de datos, la de 400 px: medido a 1,6 Mb/s bajando deprisa, 1,9 s en lugar de 2,8
+const redLenta = () => document.documentElement.classList.contains("red-lenta");      // se decide en index.html, una vez
 function srcsetPortada(url) {
   if (!url) return null;
   if (RX_COPIA_PROPIA.test(url)) return SIN_VARIANTES ? null : `${url.replace(/\.webp$/, `-${COPIA_PEQUENA}.webp`)} ${COPIA_PEQUENA}w, ${url} ${COPIA_BASE}w`;
-  // La de 400 px se anuncia como 500: en una tarjeta de 184 px con pantalla de 2,6 el navegador cogía la de 800 (43 KB frente a 16) y a la vista casi no cambia
-  if (RX_ANIO.test(url)) return `${url} 500w, ${url.replace("-400.avif", "-800.avif")} 800w`;
+  // Cada copia con su ancho de verdad (mensaje 506): la de 400 se anunciaba como 500 para ahorrar 27 KB y en un Pixel 9a (tarjeta de 483 px reales) se veía borrosa
+  if (RX_ANIO.test(url)) return redLenta() ? null : `${url} 400w, ${url.replace("-400.avif", "-800.avif")} 800w`;
   if (url.includes("coverartarchive.org") && url.endsWith("front-250")) return `${url} 250w, ${url.slice(0, -3)}500 500w`;
   if (url.includes("dzcdn.net") && url.includes("/250x250-")) return [250, 350, 500].map(n => `${url.replace("/250x250-", `/${n}x${n}-`).replace(/\.jpg$/, ".webp")} ${n}w`).join(", ");   // N9.94 (F6): webp, −46 % de bytes
   if (url.includes("mzstatic.com") && url.includes("/250x250bb")) return [250, 350, 500].map(n => `${url.replace("/250x250bb", `/${n}x${n}bb`)} ${n}w`).join(", ");

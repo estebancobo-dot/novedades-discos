@@ -7,14 +7,15 @@ for (const caso of Object.keys(CASOS)) test(`${caso}: se ve bien en las cuatro v
   await preparar(page, { guardados }); await abrir(page, caso, datos);
   const contenido = page.locator('#contenido'), ancho = await contenido.evaluate(m => m.clientWidth - parseFloat(getComputedStyle(m).paddingLeft) * 2);
   for (const vista of VISTAS) await test.step(vista, async () => {
-    const boton = contenido.locator(`[data-vista="${vista}"]`).first();
+    const lista = contenido.locator('[data-vista-sel]').first(), movil = await page.evaluate(() => innerWidth < 760);      // N9.597: en el móvil, un botón con la lista del teléfono
+    const boton = movil ? contenido.locator('.vista-sel').first() : contenido.locator(`[data-vista="${vista}"]`).first();
     if (await contenido.locator('[data-id]').count() > 1) await expect.soft(boton, `${vista}: hay botones de vista`).toBeVisible();
     if (!await boton.isVisible()) return;
-    await boton.click(); await expect(boton).toHaveAttribute('aria-pressed', 'true');
+    if (movil) { await lista.selectOption(vista); await expect(lista).toHaveValue(vista); } else { await boton.click(); await expect(boton).toHaveAttribute('aria-pressed', 'true'); }
     await page.evaluate(() => scrollTo(0, 0));
     const m = await page.evaluate(() => {
       const c = document.querySelector('#contenido'), r = x => x.getBoundingClientRect(), ve = x => x.getClientRects().length;
-      const discos = [...c.querySelectorAll('.tarjeta, .ranking-disco, .tabla-discos tbody tr, .discografia li')].filter(ve), barra = c.querySelector('.barra-lista'), botones = c.querySelector('.vistas-lista');
+      const discos = [...c.querySelectorAll('.tarjeta, .ranking-disco, .tabla-discos tbody tr, .discografia li')].filter(ve), barra = c.querySelector('.barra-lista'), botones = [...c.querySelectorAll('.vista-sel, .vistas-lista')].find(ve);
       const n = c.querySelector('.barra-lista > .b-n'), reales = DATOS.discos.filter(d => pasa(d)).length;
       const primero = discos.find(d => d.closest('section') === botones.closest('section'));
       return { discos: discos.length, fotos: [...new Set(discos.map(d => Math.round(d.querySelector('.portada')?.getBoundingClientRect().width || 0)))], ancho: scrollX + document.documentElement.scrollWidth - innerWidth,
@@ -41,13 +42,27 @@ for (const caso of Object.keys(CASOS)) test(`${caso}: se ve bien en las cuatro v
 test('al bajar y volver a subir solo tapa la fila del buscador', async ({ page, datos, isMobile }) => {
   test.skip(!isMobile, 'en escritorio la cabecera se queda entera a propósito');
   await preparar(page);
-  for (const caso of ['portada', 'familia', 'mejor', 'artista']) await test.step(caso, async () => {
+  for (const caso of ['portada', 'familia', 'mejor']) await test.step(caso, async () => {
     await abrir(page, caso, datos); const fila = page.locator('.cab-fila');
     await page.evaluate(() => scrollTo(0, 900)); await expect(fila, `${caso}: al bajar se esconde`).not.toBeInViewport();
     await page.evaluate(() => scrollTo(0, 700)); await expect(fila, `${caso}: al subir vuelve`).toBeInViewport({ ratio: 1 });
     await expect(page.locator('#familias'), `${caso}: los géneros no se quedan pegados`).not.toBeInViewport();
     expect((await fila.boundingBox()).height).toBeLessThanOrEqual(64);
   });
+});
+
+// N9.597 (mensaje 507): la cabecera era un tercio de la pantalla y tenía 26 cosas que tocar
+test('en el móvil, la cabecera son dos filas y el primer disco empieza arriba', async ({ page, datos, isMobile }, info) => {
+  test.skip(!isMobile, 'solo el móvil');
+  await preparar(page);
+  for (const [caso, tope] of [['portada', 170], ['familia', 215], ['todas', 215], ['genero', 265], ['mejor', 230]]) await test.step(caso, async () => {
+    await abrir(page, caso, datos); await page.evaluate(() => scrollTo(0, 0));
+    const r = await page.evaluate(() => { const ve = x => { const q = x.getBoundingClientRect(); return q.width > 1 && q.height > 1 && q.top < innerHeight && q.bottom > 0 && q.left < innerWidth && q.right > 0; }, primero = [...document.querySelectorAll('#contenido [data-id] .portada')].find(ve).getBoundingClientRect().top;
+      return { primero: Math.round(primero), mandos: [...document.querySelectorAll('.cab button, .cab a, .cab select, .cab input, #contenido button, #contenido select, #contenido input')].filter(x => ve(x) && !x.closest('[data-id]') && x.getBoundingClientRect().bottom <= primero).length }; });
+    expect.soft(r.primero, `${caso}: altura del primer disco`).toBeLessThanOrEqual(tope); expect.soft(r.mandos, `${caso}: cosas que tocar encima de los discos`).toBeLessThanOrEqual(14);
+  });
+  await abrir(page, 'portada', datos); await page.locator('.fechas-sel').selectOption('30');
+  await expect.poll(() => page.evaluate(() => [estado.desde, estado.hasta].join())).toBe(await page.evaluate(() => rangosRapidos().find(r => r[0] === '30').slice(1).join())); await expect(page.locator('.fechas-sel')).toHaveValue('30');
 });
 
 test('al llegar los datos, la portada ya escrita en la página no se mueve', async ({ page }) => {

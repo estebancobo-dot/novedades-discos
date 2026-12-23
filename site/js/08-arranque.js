@@ -130,6 +130,7 @@ function eventos() {
     else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" || tipo === "pais" || tipo === "medio" ? "" : false;
     estado.tandas = 1; actualizar();
   };
+  $("#contenido").addEventListener("change", e => { const v = e.target.closest?.("[data-vista-sel]"); if (v) ponerVista(v.value); });
   $("#contenido").addEventListener("change", e => { const o = e.target.closest?.("[data-orden-vista]"); if (!o) return; estado.orden = o.value; estado.tandas = 1; actualizar(); });
   $("#orden").onchange = e => { estado.orden = e.target.value; estado.tandas = 1; actualizar(); };
   // el año de «Lo mejor» está en su propia cabecera (W9)
@@ -160,6 +161,9 @@ function eventos() {
       const t2 = [...l2.querySelectorAll('[role="tab"]')].filter(x => x.offsetParent)[j]; if (t2 && document.activeElement !== t2) t2.focus(); }, 0);
   });
   $("#secciones").onclick = e => { const b = e.target.closest("[data-destino]"); if (b) irSeccion(b.dataset.destino); };
+  // Con el teclado, el género elegido se ve entero: el navegador no mueve la fila si ya asoma un trozo, y quedaba debajo del desplegable de fechas (N9.597)
+  $("#familias").addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) e.target.scrollIntoView({ block: "nearest", inline: "nearest" }); });
+  $("#buscarPagina").onclick = () => { $(".cab").classList.add("buscando"); $("#q").focus(); };      // N9.598: en el móvil, la página del artista lleva la barra del disco; el buscador se abre aquí
   $("#volver").onclick = () => { if (PASOS > 0) history.back(); else irSeccion("novedades"); };
   $("#btnDest").onclick = () => { estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); };
 
@@ -174,6 +178,11 @@ function eventos() {
     Object.assign(estado, { desde, hasta, tandas: 1 });
     if (estado.orden === "mejor") estado.orden = "fecha";
     actualizar();
+  };
+  $("#rapidos").onchange = e => {      // N9.597: el desplegable de fechas del móvil
+    const r = rangosRapidos().find(x => x[0] === e.target.value); if (!r) return;
+    const tecla = e.target.matches(":focus-visible");      // con el dedo no se devuelve el foco: dejaba un recuadro
+    Object.assign(estado, { desde: r[1], hasta: r[2], tandas: 1 }); actualizar(); if (tecla) $("#rapidos select")?.focus({ preventScroll: true });
   };
   // X10: el logo vuelve al inicio (Novedades, sin filtros)
   $("#irInicio").onclick = e => {
@@ -300,6 +309,7 @@ function guardarFoto() {
   } catch (e) { /* modo privado o sin sitio: la próxima vez sale la previa de siempre */ }
 }
 addEventListener("pagehide", guardarFoto);
+addEventListener("pagehide", () => { try { sessionStorage.setItem("nd:y", Math.round(scrollY) + ($(".cab").classList.contains("oculta") ? "o" : "")); } catch (e) { /* modo privado */ } });      // la usa el guion «recarga» de index.html
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") guardarFoto(); });
 
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

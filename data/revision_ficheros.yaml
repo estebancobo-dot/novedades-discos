@@ -78,7 +78,8 @@ bloques:
     scraper/portadas_diarias.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Solo decide si hace falta lanzar la copia diaria; no hay producto que sustituya 40 líneas", tareas: [N9.481]}
     scraper/web/portadas.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Sin alternativa ya hecha: traduce direcciones a nuestras copias. Con un solo sistema de copia sobran las ramas de caa y ext y la dirección abreviada", tareas: [N9.503]}
     scraper/web/previa.py: {leido: 2026-12-22, veredicto: sustituir, alternativa: "Repite en Python la tarjeta y el orden que ya hace la web; un generador de páginas (Astro, Eleventy) los hace con una sola plantilla", tareas: [N9.504]}
-    site/js/02-portadas.js: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Ya usa la carga perezosa del navegador; la propia se quitó el 22-dic", tareas: [N9.504]}
+    site/js/02-portadas.js: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Usa la carga perezosa del navegador, adelantada a 3.000 px (N9.111)", tareas: [N9.504, N9.111]}
+    site/espera.css: {leido: 2026-12-23, veredicto: se_queda, alternativa: "View Transitions entre documentos no retiene la pantalla vieja en una recarga; blocking=render es del navegador", tareas: [N9.595]}
     site/sw.js: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Workbox trae hechas las tres estrategias que usa (caché primero, guardado y actualizar, tope de antigüedad); son 71 líneas y funcionan: solo se cambia si se toca", tareas: [N9.504]}
   "8. Almacén y cachés":
     data/campos.yaml: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Hecho a mano; solo lo lee una prueba y 13 campos siguen con la nota «revisar». Podría ser una columna del contrato (ODCS) de contratos.yaml", tareas: [N9.547]}
@@ -186,6 +187,7 @@ bloques:
     tests/e2e/pantallas/combinaciones.spec.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Playwright Test; la cuenta de los datos hace de juez. Existe fast-check para combinaciones al azar, pero aquí basta una semilla", tareas: [N9.578]}
     tests/e2e/pantallas/funciones.spec.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Playwright Test; recoge lo útil de dos guiones que no lanzaba nadie", tareas: [N9.545]}
     tests/e2e/pantallas/accesible.spec.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "axe-core en cada pantalla; sustituye a la medida fija del 13-dic", tareas: [N9.545]}
+    tests/e2e/pantallas/recarga.spec.cjs: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Playwright Test; recarga con el trabajador de la web, nitidez a densidad 2,6 y foco, que las demás no miraban (mensaje 506)", tareas: [N9.595]}
     tests/e2e/pantallas/fichas.spec.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Playwright Test; sustituye a matriz_vistas.cjs, que era un programa propio", tareas: [N9.565]}
     tests/e2e/fluidez_imagenes.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Módulo corto que compara el tamaño real de la foto con el que se ve; Lighthouse tiene algo parecido solo para la carga. Lo usa fluidez.cjs:206 y tiene su prueba en pytest. Sin tope en el presupuesto: solo informa", tareas: []}
     tests/e2e/publicada.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Lighthouse no hace acciones (filtrar, volver, compartir). Es la única que usa la web real en cada publicación; ampliar con fotos: hoy no cuenta las imágenes (línea 23), espera 2,5 s antes de mirar (línea 30), no frena la red y corre después de publicar, así que avisa pero no evita", tareas: []}

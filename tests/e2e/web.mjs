@@ -58,12 +58,15 @@ const comprobar = (ok, texto, clave) => {
 };
 // Criterios de aceptación del diseño nuevo (docs/requisitos.md): se apuntan pero no rompen la prueba
 // mientras la fase W correspondiente no esté hecha.
-const aceptacion = (ok, texto, clave) => { console.log(`${ok ? '✓' : '○'} [${clave}] ${texto}`); apuntar(clave, ok); };
+// Desde el 23-dic cuenta como fallo: todas las fases están hechas, y «Semana del…» (A7) solo lo paraba la puerta, al final
+const aceptacion = (ok, texto, clave) => { console.log(`${ok ? '✓' : '✗'} [${clave}] ${texto}`); if (!ok) fallos++; apuntar(clave, ok); };
 
 // W9: el orden y la vista están en Filtros; Lo mejor, Próximos y Mi música son secciones de la barra
 async function enFiltros(p, fn) { await p.click('#abrirFiltros'); await p.waitForTimeout(150); await fn(); await p.click('#cerrarFiltros'); await p.waitForTimeout(250); }
 const ordenar = (p, o) => enFiltros(p, () => p.selectOption('#orden', o));
 const vista = (p, v) => enFiltros(p, () => p.click(v));
+// N9.597: en el móvil las fechas y la vista son un desplegable (el del teléfono); en el ordenador, botones
+const fecha = async (p, k) => { if (await p.locator('.fechas-sel').isVisible()) await p.selectOption('.fechas-sel', k); else await p.click(`#rapidos button[data-rapido="${k}"]`); };
 const seccion = async (p, s) => { await p.click(`#secciones [data-destino="${s}"]`); await p.waitForTimeout(300); };
 const navegador = await chromium.launch();
 // 21-dic: ninguna prueba depende de la red de fuera. Las portadas remotas (Deezer, Cover Art Archive) que aún no tienen copia propia dejaban
@@ -493,7 +496,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   // y todos en Filtros → Fechas (4-dic: menos cosas arriba; «Próximos» ya es una sección de la barra)
   const rapidos = await p.evaluate(() => [...document.querySelectorAll('header #rapidos button[data-rapido]')].map(b => b.dataset.rapido));
   const rapidosPanel = await p.evaluate(() => [...document.querySelectorAll('#rapidosPanel button')].map(b => b.dataset.rapido));
-  await p.click('#rapidos button[data-rapido="30"]'); await p.waitForTimeout(300);
+  await fecha(p, '30'); await p.waitForTimeout(300);
   const ids30 = await p.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta, #contenido .abre-ficha')].map(e => e.dataset.id));
   const d30 = new Date(datosE.hoy + 'T12:00:00Z'); d30.setUTCDate(d30.getUTCDate() - 30); const desde30 = d30.toISOString().slice(0, 10);
   const ok30 = ids30.length > 0 && ids30.every(i => datosE.fechas[i] >= desde30 && datosE.fechas[i] <= datosE.hoy)
@@ -507,7 +510,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     && ['recientes', 'semana', '30', '90', 'mes', 'anio', 'proximos', 'todo'].every(k => rapidosPanel.includes(k)) && ok30 && okProx,
     `filtros rápidos de fecha: ${rapidos.length} a la vista y ${rapidosPanel.length} en Filtros; "30 días" (${ids30.length}) y "Próximos" (${idsProx.length}) filtran bien`, 'E12');
   comprobar(ok30, 'periodo "30 días" en un toque', 'E1');
-  await p.click('#rapidos button[data-rapido="recientes"]'); await p.waitForTimeout(300);
+  await fecha(p, 'recientes'); await p.waitForTimeout(300);
   // E9: tabla de todos los lanzamientos, ordenable
   await vista(p, '#vTabla');
   const filasTabla = await p.locator('table.tabla-discos tbody tr').count();
@@ -602,6 +605,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const trasArtista = { nombre: await p.locator('.artista-cab .a-nombre').innerText().catch(() => ''), cerrada: await p.locator('#sugerencias').isHidden(),
     tarjetas: await p.locator('#contenido .tarjeta, #contenido .discografia li[data-id]').count() };      // N9.501: un disco nuestro sale como tarjeta o como fila de la discografía
   // un disco por su título abre su ficha
+  if (await p.locator('#buscarPagina').isVisible()) await p.click('#buscarPagina');      // N9.598: en la página de un artista, en el móvil, el buscador se abre con la lupa
   await p.fill('#q', sug.disco.q);
   await p.locator(`#sugerencias:not([hidden]) [data-id="${sug.disco.id}"]`).first().waitFor({ timeout: 8000 }).catch(() => {});
   await p.locator(`#sugerencias [data-id="${sug.disco.id}"]`).first().click().catch(() => {});
@@ -678,27 +682,27 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const origenTxt = await p.locator('.artista-cab .a-origen').first().innerText().catch(() => '');
     const filas = await p.locator('.discografia li').count();
     comprobar(origenTxt.includes(artUno.artistas[0].ciudad), `página del artista: origen «${origenTxt}»`, 'D2');
-    const suyas = artUno.artistas[0].discografia.filter(x => claseD(x) === tipoAbre(artUno)).length;      // N9.529: se abre en «Álbumes»
-    comprobar(filas >= Math.min(12, suyas) && filas <= suyas, `página del artista: discografía de MusicBrainz (${filas} de ${suyas} del tipo «${tipoAbre(artUno)}»)`, 'D3');
+    const resto = artUno.artistas[0].discografia.filter(x => !x.id), abre = ['album', 'ep', 'directo', 'recopilatorio', 'otro'].find(k => resto.some(d => claseD(d) === k)), suyas = resto.filter(x => claseD(x) === abre).length;      // N9.529: se abre en «Álbumes»; los nuestros van arriba (mensaje 506)
+    comprobar(filas >= Math.min(12, suyas) && filas <= suyas, `página del artista: discografía de MusicBrainz (${filas} de ${suyas} del tipo «${abre}»)`, 'D3');
   } else { aceptacion(false, 'página del artista: origen (aún sin datos de artistas: fase artistas)', 'D2'); aceptacion(false, 'discografía (aún sin datos de artistas)', 'D3'); }
-  // X24: en la discografía, los discos reseñados (enlace) se distinguen por color y por una marca
-  const artNuestro = archivosArt.find(x => x.artistas.length === 1 && x.artistas[0].discografia?.some(d => d.id && claseD(d) === tipoAbre(x)));
+  // X24: los discos que tenemos se distinguen: van en su bloque, delante, y no se repiten en el resto de la discografía (mensaje 506; antes, mezclados con un punto)
+  const artNuestro = archivosArt.find(x => x.artistas.length === 1 && x.artistas[0].discos.length && x.artistas[0].discografia?.some(d => d.id) && x.artistas[0].discografia.filter(d => !d.id).length >= 3);
   if (artNuestro) {
     await p.goto(`${BASE}?artista=${encodeURIComponent(artNuestro.nombre)}`, { waitUntil: 'networkidle' });
-    await p.locator('.discografia li.nuestro').first().waitFor({ timeout: 8000 }).catch(() => {});
-    const r = await p.evaluate(() => { const a = document.querySelector('.discografia li.nuestro .enlace-filtro'), b = document.querySelector('.discografia li:not(.nuestro) .d-titulo');
-      return a ? { color: getComputedStyle(a).color, marca: getComputedStyle(a, '::before').content, otro: b ? getComputedStyle(b).color : null, resto: getComputedStyle(document.body).color } : null; });
-    comprobar(!!r && r.marca !== 'none' && r.marca !== 'normal' && r.color !== r.resto && (!r.otro || r.otro !== r.color), `discografía: el disco reseñado tiene color propio (${r && r.color}) y marca (${r && r.marca}), distinto del no reseñado (${r && r.otro})`, 'X24');
+    await p.locator('.discografia li').first().waitFor({ timeout: 8000 }).catch(() => {});
+    const r = await p.evaluate(() => { const c = [...document.querySelectorAll('.semana .tarjeta')], d = document.querySelector('.discografia');
+      return { n: c.length, delante: !!d && c.every(x => x.compareDocumentPosition(d) & 4), repetidos: c.filter(x => d?.querySelector(`[data-id="${CSS.escape(x.dataset.id)}"]`)).length }; });
+    comprobar(r.n > 0 && r.delante && r.repetidos === 0, `página del artista: los ${r.n} discos nuestros de ${artNuestro.nombre} van delante de su discografía (${r.delante}) y sin repetirse (${r.repetidos})`, 'X24');
   } else aceptacion(false, 'discografía con discos reseñados (aún sin datos de artistas)', 'X24');
   // X34: cada fila de la discografía lleva portada (o marcador), año; los discos nuestros, reseñas y nota; y a 360 px nada se sale
   if (artNuestro) {
     const vistaAntes = p.viewportSize();
     await p.setViewportSize({ width: 360, height: 780 });
     await p.goto(`${BASE}?artista=${encodeURIComponent(artNuestro.nombre)}`, { waitUntil: 'domcontentloaded' });
-    await p.locator('.discografia li.nuestro').first().waitFor({ timeout: 15000 }).catch(() => {});
-    const r = await p.evaluate(() => { const f = [...document.querySelectorAll('.discografia li')], n = f.filter(l => l.classList.contains('nuestro'));
-      return { filas: f.length, conPortada: f.filter(l => l.querySelector('.d-port')?.getBoundingClientRect().width >= 140).length, grises: n.filter(l => POR_ID[l.dataset.id]?.portada && !l.querySelector('.d-port img')).length, anioCortado: f.filter(l => { const e = l.querySelector('.d-anio'); return e && e.scrollWidth > e.clientWidth + 1; }).length, conAnio: f.filter(l => l.querySelector('.d-anio')?.textContent.trim()).length,
-        hayNota: n.some(l => l.querySelector('.d-nota .nota-caja')),
+    await p.locator('.discografia li').first().waitFor({ timeout: 15000 }).catch(() => {});
+    const r = await p.evaluate(() => { const f = [...document.querySelectorAll('.discografia li')], n = [...document.querySelectorAll('.semana .tarjeta')];
+      return { filas: f.length, conPortada: f.filter(l => l.querySelector('.d-port')?.getBoundingClientRect().width >= 140).length, grises: n.filter(l => POR_ID[l.dataset.id]?.portada && !l.querySelector('.portada img')).length, anioCortado: f.filter(l => { const e = l.querySelector('.d-anio'); return e && e.scrollWidth > e.clientWidth + 1; }).length, conAnio: f.filter(l => l.querySelector('.d-anio')?.textContent.trim()).length,
+        hayNota: n.some(l => l.querySelector('.nota-caja')),
         ancho: document.documentElement.scrollWidth, vista: innerWidth }; });
     comprobar(r.filas > 0 && r.conPortada === r.filas && r.grises === 0 && r.anioCortado === 0 && r.conAnio === r.filas && r.ancho <= r.vista + 1, `N9.117: discografía: ${r.filas} discos, todos con portada grande, ≥ 140 px (${r.conPortada}; nuestros sin su foto ${r.grises}; años cortados ${r.anioCortado}) y año (${r.conAnio}); a 360 px no se sale (${r.ancho} de ${r.vista})`, 'X34');
     await p.setViewportSize(vistaAntes);
@@ -1165,7 +1169,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const lunes = f => { const d = new Date(f + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); };
     const max = x.discos.filter(d => d.fecha <= HOY).reduce((m, d) => d.fecha > m ? d.fecha : m, '');
     const hoy = new Date().toISOString().slice(0, 10), pas = new Date(lunes(hoy) + 'T12:00:00Z'); pas.setUTCDate(pas.getUTCDate() - 7);
-    const k0 = lunes(max), h = document.querySelector('[data-seccion="semana"] h2 span')?.textContent.trim() || '';
+    const k0 = lunes(max), h = document.querySelector('[data-seccion="semana"] h2 span')?.firstChild.textContent.trim() || '';      // sin « · N discos» (N9.597)
     const esperado = k0 === lunes(hoy) ? /^esta semana$/i : k0 === pas.toISOString().slice(0, 10) ? /^la semana pasada$/i : /^semana del /i;
     return { h, ok: esperado.test(h) };
   });
@@ -1368,10 +1372,10 @@ async function estable(p, medir) {
     const ctx = await navegador.newContext({ viewport: { width: ancho, height: 800 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: loc, serviceWorkers: 'block', reducedMotion: 'reduce' });
     const p = await ctx.newPage();
     await p.goto(BASE, { waitUntil: 'domcontentloaded' });
-    await p.waitForSelector('.tarjeta'); await p.waitForSelector('.cab [data-rapido]', { state: 'visible', timeout: 30000 }); await p.waitForTimeout(500);
-    const r = await p.evaluate(() => { const c = [...document.querySelectorAll('.cab [data-rapido]')].filter(e => e.offsetParent); const pr = c[0].parentElement.getBoundingClientRect();
-      return { n: c.length, cortados: c.filter(e => e.getBoundingClientRect().right > pr.right + 1 || e.getBoundingClientRect().left < pr.left - 1).map(e => e.textContent.trim()) }; });
-    comprobar(r.n >= 4 && r.cortados.length === 0, `a ${ancho} px (${loc}) los ${r.n} filtros rápidos de fecha se ven enteros (cortados: ${r.cortados.join(', ') || 'ninguno'})`, 'X27');
+    await p.waitForSelector('.tarjeta'); await p.waitForSelector('.fechas-sel', { state: 'visible', timeout: 30000 }); await p.waitForTimeout(500);
+    const r = await p.evaluate(() => { const s = document.querySelector('.fechas-sel'), c = s.getBoundingClientRect();
+      return { n: s.options.length, alto: Math.round(c.height), cortado: c.left < 0 || c.right > innerWidth }; });
+    comprobar(r.n >= 4 && !r.cortado && r.alto >= 44, `a ${ancho} px (${loc}) las ${r.n} fechas están en un desplegable que se ve entero (${r.alto} px de alto)`, 'X27');
     await ctx.close();
   }
 }
@@ -1628,13 +1632,13 @@ async function estable(p, medir) {
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
   // X52: aire entre las filas de la cabecera (logo/buscador, familias, fechas, filtros activos), con filtros activos como en la captura del usuario
   await p.locator('#familias [role=tab]').nth(1).click(); await p.waitForTimeout(300);
-  await p.click('#rapidos [data-rapido="30"], #rapidos .chip:nth-child(3)').catch(() => {}); await p.waitForTimeout(300);
+  await fecha(p, '30'); await p.waitForTimeout(300);
   await p.evaluate(() => document.querySelector('#notaMin [data-nmin="6"]').click()); await p.waitForTimeout(300);
   const h = await p.evaluate(() => { const r = s => document.querySelector(s)?.getBoundingClientRect(); const hueco = (a, b) => (r(a) && r(b)) ? Math.round(r(b).top - r(a).bottom) : null;
-    return { fila_familias: hueco('.buscar', '#familias'), familias_rapidos: hueco('#familias button', '#rapidos .chip'), rapidos_activos: hueco('#rapidos .chip', '#activos .chip'),
+    return { fila_familias: hueco('.buscar', '#familias'), rapidos_activos: hueco('#familias button', '#activos .chip'),
       logo_buscar: Math.round(r('.buscar').left - r('.marca-enlace').right), activos: !document.querySelector('#activos').hidden }; });
-  comprobar(h.activos && h.fila_familias >= 8 && h.familias_rapidos >= 4 && h.rapidos_activos >= 6 && h.logo_buscar >= 8,
-    `cabecera con aire: logo→buscador ${h.logo_buscar} px, fila→familias ${h.fila_familias}, familias→fechas ${h.familias_rapidos}, fechas→activos ${h.rapidos_activos} (activos ${h.activos})`, 'X52');
+  comprobar(h.activos && h.fila_familias >= 8 && h.rapidos_activos >= 6 && h.logo_buscar >= 8,
+    `cabecera con aire: logo→buscador ${h.logo_buscar} px, fila→familias ${h.fila_familias}, familias y fechas→activos ${h.rapidos_activos} (activos ${h.activos})`, 'X52');
   // X51: el navegador no pone el destello azul al tocar, ni aro azul en la ficha
   await p.click('#limpiar, .quitar-todo').catch(() => {}); await p.waitForTimeout(300);
   await p.waitForSelector('.tarjeta');
@@ -1713,7 +1717,7 @@ async function estable(p, medir) {
   const p = await ctx.newPage();
   await p.goto(BASE, { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
-  await p.click('#rapidos [data-rapido="semana"]'); await p.waitForTimeout(400);
+  await fecha(p, 'semana'); await p.waitForTimeout(400);
   const t0 = await p.locator('.semana-txt').textContent();
   const sinSig = await p.locator('button[data-semana][aria-label="Semana siguiente"]').isDisabled();
   await p.click('button[data-semana][aria-label="Semana anterior"]'); await p.waitForTimeout(400);
@@ -2549,9 +2553,9 @@ for (const ancho of [412, 1280]) {
   comprobar(r.primera <= (await p.evaluate(() => HOY)) && r.tras, `N9.56: la tabla por fecha empieza por lo publicado (${r.primera}) y lo anunciado va después (primer anunciado en la fila ${r.primerFut} de ${r.n})`, 'X92');
   await ctx.close();
 }
-// X93 (N9.58 y N9.60): «Destacados» a la vista y etiquetas de periodo iguales en la barra y el panel
+// X93 (N9.58 y N9.60): «Destacados» a la vista en el ordenador (en el móvil está en Filtros, N9.597) y etiquetas de periodo iguales en la barra y el panel
 {
-  const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoN9(p);
+  const ctx = await ctxN9(1280); const p = await ctx.newPage(); await listoN9(p);
   const antes = await p.evaluate(() => document.querySelectorAll('.tarjeta').length);
   const vis = await p.evaluate(() => { const b = document.querySelector('#rapidos [data-dest-barra]'); return !!b && !!b.offsetParent && !b.closest('#panel'); });
   await p.click('#rapidos [data-dest-barra]'); await p.waitForTimeout(600);
@@ -3044,7 +3048,7 @@ if (corre('C') && art88) {
   const r = await p.evaluate(() => { const q = s => [...document.querySelectorAll(s)].filter(x => x.offsetParent).map(x => x.getBoundingClientRect());
     const peq = [...document.querySelectorAll('main button, main a, main select, main input, header button, header a')].filter(x => x.offsetParent && getComputedStyle(x).display !== 'inline')
       .map(x => [x, x.getBoundingClientRect()]).filter(([x, b]) => b.height < 23.5 || b.width < 23.5).map(([x, b]) => `${x.tagName}.${(x.className + '').split(' ')[0]}:${Math.round(b.width)}x${Math.round(b.height)}`);
-    const sel = q('main select').map(b => Math.round(b.height)), filas = q('.discografia li.nuestro').map(b => Math.round(b.height)), enl = q('.a-enlaces a').map(b => Math.round(b.height));
+    const sel = q('main select').map(b => Math.round(b.height)), filas = q('.semana .tarjeta').map(b => Math.round(b.height)), enl = q('.a-enlaces a').map(b => Math.round(b.height));
     const cab = document.querySelector('.artista-cab').getBoundingClientRect(), foto = document.querySelector('.artista-cab .a-foto')?.getBoundingClientRect();
     return { ancha: foto ? Math.round(foto.width) : 412, peq, sel, filas, enl, cab: Math.round(cab.height - (foto?.height || 0)), cabDet: [...document.querySelectorAll('.artista-cab .a-izq > *, .artista-cab .a-der > *, .artista-cab .a-ficha > *')].map(e => (e.dataset.seccion || e.className || e.tagName) + ':' + Math.round(e.getBoundingClientRect().height)).join(' '), desborda: document.documentElement.scrollWidth - innerWidth, firstCell: document.querySelector('.a-resumen dt')?.textContent, listasTxt: [...document.querySelectorAll('.a-resumen dt')].map(e => e.textContent.trim()) }; });
   comprobar(r.peq.length === 0 && r.sel.every(h => h >= 36) && r.filas.every(h => h >= 44) && r.enl.every(h => h >= 44) && r.desborda <= 0, `N9.88 (A5): sin controles < 24 px (${r.peq.join(', ') || 'ninguno'}); selectores ${r.sel.join('/')} px ≥ 36; filas nuestras ${r.filas.join('/')} px y enlaces ${r.enl.join('/')} px ≥ 44; desborde ${r.desborda}`, 'X126');
@@ -3166,12 +3170,12 @@ if (corre('C') && arch88.length) {
     const h0 = await p2.evaluate(() => Math.round(document.querySelector('.a-cargando')?.getBoundingClientRect().height || 0));
     comprobar(h0 >= 16, `N9.99: mientras llega la ficha se ve un relleno de ${h0} px donde irá el origen`, 'X252'); await c2.close();
   }
-  // X253: discos que no tenemos: título con enlace a su ficha de MusicBrainz (release-group), ≥ 44 px, y la leyenda del punto
+  // X253: discos que no tenemos: título con enlace a su ficha de MusicBrainz (release-group), ≥ 44 px
   {
     const g = uno(a => { const l = a.discografia.filter(d => d.tipo === 'Album' && !d.sec?.length); return l.some(d => d.rg && !d.id) && l.some(d => d.id); });
     if (g) { const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoArt(p, g.nombre);
-      const r = await p.evaluate(() => { const l = [...document.querySelectorAll('.discografia a.d-ext')]; return { n: l.length, malos: l.filter(a => !/^https:\/\/musicbrainz\.org\/release-group\/[0-9a-f-]{36}$/.test(a.href) || !/noopener/.test(a.rel) || a.target !== '_blank' || a.getBoundingClientRect().height < 44).length, nombre: l[0]?.getAttribute('aria-label') || '', leyenda: /punto|dot/i.test(document.querySelector('[data-seccion=discografia] > .aviso:last-child')?.textContent || '') }; });
-      comprobar(r.n > 0 && r.malos === 0 && r.leyenda, `N9.99: ${r.n} discos ajenos enlazan a MusicBrainz (release-group, noopener, ≥ 44 px; «${r.nombre.slice(0, 50)}») y la discografía explica el punto`, 'X253');
+      const r = await p.evaluate(() => { const l = [...document.querySelectorAll('.discografia a.d-ext')]; return { n: l.length, malos: l.filter(a => !/^https:\/\/musicbrainz\.org\/release-group\/[0-9a-f-]{36}$/.test(a.href) || !/noopener/.test(a.rel) || a.target !== '_blank' || a.getBoundingClientRect().height < 44).length, nombre: l[0]?.getAttribute('aria-label') || '' }; });
+      comprobar(r.n > 0 && r.malos === 0, `N9.99: ${r.n} discos ajenos enlazan a MusicBrainz (release-group, noopener, ≥ 44 px; «${r.nombre.slice(0, 50)}»)`, 'X253');
       await ctx.close(); }
     else comprobar(true, 'N9.99: ningún artista de la prueba mezcla discos nuestros y ajenos', 'X253');
   }
@@ -3399,16 +3403,16 @@ if (corre('C')) {
         fs: Math.min(...[...document.querySelectorAll('.lista .t-cita, .lista .t-sello')].map(e => parseFloat(getComputedStyle(e).fontSize)), 99) }));
       comprobar(q.n >= 1 && q.desborde <= 0 && q.solapa === 0 && q.fs >= 13, `N9.101: en la lista (412 px) hay ${q.n} frases de crítica, sin desborde (${q.desborde}), sin texto fuera de la tarjeta (${q.solapa}) y letra ≥ 13 px (${q.fs})`, 'X150');
       // N9.555 (Rate Your Music): cuatro formas de ver con botones encima del listado, también en Lo mejor, y se recuerda la elegida
-      const medir = () => p.evaluate(() => { const c = [...document.querySelectorAll('#contenido .portada')].map(e => e.getBoundingClientRect()).filter(r => r.width).slice(0, 4), b = document.querySelector('#contenido [data-vista]').getBoundingClientRect();
-        return { ancho: Math.round(c[0].width), fila: c.length > 1 && c[1].top >= c[0].bottom, desborde: document.documentElement.scrollWidth - innerWidth, pulsado: document.querySelector('#contenido [data-vista][aria-pressed="true"]')?.dataset.vista, toque: Math.round(Math.min(b.width, b.height)) }; });
+      const medir = () => p.evaluate(() => { const c = [...document.querySelectorAll('#contenido .portada')].map(e => e.getBoundingClientRect()).filter(r => r.width).slice(0, 4), b = document.querySelector('#contenido .vista-sel').getBoundingClientRect();
+        return { ancho: Math.round(c[0].width), fila: c.length > 1 && c[1].top >= c[0].bottom, desborde: document.documentElement.scrollWidth - innerWidth, pulsado: document.querySelector('#contenido [data-vista-sel]')?.value, toque: Math.round(Math.min(b.width, b.height)) }; });
       const RANGO = { rejilla: [180, 190, false], grande: [370, 390, true], lista: [86, 90, true], tabla: [40, 50, true] }, malas = [];
       for (const q of ['?desde=2000-01-01&lang=es', '?orden=mejor&lang=es']) for (const v of ['grande', 'lista', 'tabla', 'rejilla']) {
-        await listoN9(p, q); await p.waitForSelector('#contenido [data-vista]', { timeout: 20000 }); await p.click(`#contenido [data-vista="${v}"]`);
-        await listoN9(p, q); await p.waitForSelector(`#contenido [data-vista="${v}"][aria-pressed="true"]`, { timeout: 20000 }).catch(() => {});      // tras recargar sigue la elegida
+        await listoN9(p, q); await p.waitForSelector('#contenido .vista-sel', { timeout: 20000 }); await p.selectOption('#contenido [data-vista-sel]', v);
+        await listoN9(p, q); await p.waitForFunction(x => document.querySelector('#contenido [data-vista-sel]')?.value === x, v, { timeout: 20000 }).catch(() => {});      // tras recargar sigue la elegida
         const m = await medir(), [min, max, fila] = RANGO[v];
         if (m.ancho < min || m.ancho > max || m.fila !== fila || m.pulsado !== v || m.toque < 43 || m.desborde > 0) malas.push(`${q} ${v}: ${JSON.stringify(m)}`);
       }
-      comprobar(!malas.length, `N9.555: cuadros, portadas grandes, lista y compacta en el listado y en Lo mejor, con botones a la vista y recordadas al recargar (${malas.join(' · ') || 'las 8 bien'})`, 'X150');
+      comprobar(!malas.length, `N9.555: cuadros, portadas grandes, lista y compacta en el listado y en Lo mejor, con su botón a la vista y recordadas al recargar (${malas.join(' · ') || 'las 8 bien'})`, 'X150');
       // N9.556: fotos donde no las había: Géneros y artistas parecidos
       await listoN9(p, '?generos=1&lang=es'); await p.waitForSelector('.genero');
       const gen = await p.evaluate(() => { const g = [...document.querySelectorAll('.genero')]; return { n: g.length, foto: g.filter(x => x.querySelector('.g-cara img')).length }; });
