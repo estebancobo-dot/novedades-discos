@@ -1,8 +1,4 @@
 etiqueta,subgenero,origen,fecha,veces,ejemplo,nota,tipo,familia,confianza
-cockcore,pendiente,,2026-12-23,1,Various Retards – It's Shit-Dabi-Dozi!,,,,
-fuckcore,pendiente,,2026-12-23,1,Various Retards – It's Shit-Dabi-Dozi!,,,,
-vomitcore,pendiente,,2026-12-23,1,Various Retards – It's Shit-Dabi-Dozi!,,,,
-wall noise,pendiente,,2026-12-23,1,Various Milestone Wallers – Four Hundredth Walling,,,,
 0.5,ninguno,llm,2026-11-28,4,Rushadicus – Night of the Jick Beast,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 00s,ninguno,llm,2026-11-22,1,"Editors – Surface, Echo & Sound","revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 1.0,ninguno,llm,2026-11-28,2,Against I – Anti Life,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
@@ -1196,6 +1192,7 @@ Cnoc An Tursa,ninguno,llm,2026-11-28,2,Sgàile – Onwards to Embrace the Echo,"
 Co Pilot,ninguno,llm,2026-11-22,1,Grand – Guilty Pleasure,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Coast Recorders San Franciso,ninguno,wikidata,2026-12-23,1,John Lee Hooker – The Standard School Broadcast Recordings,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 cocaine rap,ninguno,wikidata,2026-12-08,1,Benny the Butcher – Excelsior,automático: género fuera de la taxonomía (Wikidata Q137541541: coke rap → gangsta rap → hardcore hip-hop → hip-hop → popular music),ajeno,,
+cockcore,ninguno,wikidata,2026-12-23,1,Various Retards – It's Shit-Dabi-Dozi!,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 code red,ninguno,wikidata,2026-12-05,1,The Boxer Rebellion – The Second I'm Asleep,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 Cody Braun,ninguno,llm,2026-11-22,1,Ray Wylie Hubbard – Reel 2 Reel 4 Real,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Coheed and Cambria,ninguno,llm,2026-11-28,2,Psyclops – Bound to Burn: Melody of the Martyr,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
@@ -2244,6 +2241,7 @@ Frontiers Records,ninguno,llm,2026-11-28,2,Iron Savior – Deathbringer,"revisad
 frontiers rock festival,ninguno,wikidata,2026-12-23,1,Frontiers Music Srl – Frontiers Rock Festival,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Frozen Soul,ninguno,llm,2026-11-28,3,Gravecrawler – Nidus,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 frutiger ambient,ninguno,wikidata,2026-12-08,1,Mom and Dad's Computer – Free HD Wallpaper,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+fuckcore,ninguno,wikidata,2026-12-23,1,Various Retards – It's Shit-Dabi-Dozi!,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Fulci,ninguno,llm,2026-11-28,2,Eaten by Sharks – The Undertow of Hate,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 full body 2,ninguno,wikidata,2026-12-06,1,They Are Gutting a Body of Water – Kool Faith / Loosies II,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 functional noise,experimental-rock,palabras,2026-12-20,1,"White Noise Radiance, White Noise Therapy & White Noise Rain Loopable – Natural White Noise",alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
@@ -5297,6 +5295,7 @@ vocal jazz,ninguno,wikidata,2026-12-05,1,ALA.NI & Adrian Younge – Proud of Me,
 vocalist,ninguno,llm,2026-11-28,2,Bruce Dickinson – Psycho God,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 vocoder electronics,ninguno,wikidata,2026-12-08,1,Kybernaut 783 – Robot Dance,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Voivod,ninguno,llm,2026-11-28,6,Inscribed – Upon the Twisted Throne,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
+vomitcore,ninguno,wikidata,2026-12-23,1,Various Retards – It's Shit-Dabi-Dozi!,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Voorhees Township,ninguno,llm,2026-11-22,1,Thomas Miller's Lazarus Effect – Thomas Miller's Lazarus Effect,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Vorga,ninguno,llm,2026-11-28,2,Endspace – First Contact,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 Vortex of the Dark Knowledge,ninguno,llm,2026-11-28,1,Cranial Osteotomy – Vortex of the Dark Knowledge,"revisada: persona, canción, sello, lugar o formato",ninguno,,0.72
@@ -5304,6 +5303,7 @@ Vredehammer,ninguno,llm,2026-11-28,2,Profane Elegy – Herezjarcha,"revisada: gr
 Vulvodynia,ninguno,llm,2026-11-28,2,Golgothan – Offering,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 vyrzukhisuc-artiest,ninguno,llm,2026-11-22,1,John Coffey – Not Alone,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Wags Metal Inc.,ninguno,llm,2026-11-28,1,Wreck-Defy – Dissecting the Leech,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
+wall noise,experimental-rock,palabras,2026-12-23,1,Various Milestone Wallers – Four Hundredth Walling,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 wall of sound,ninguno,llm,2026-11-22,1,Nicole Atkins – Drama,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Wall of Sound PR,ninguno,llm,2026-11-28,6,"Million Moons – You Be Good, I Love You","revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 Wall Street Shuffle,ninguno,llm,2026-11-22,1,10CC – The Stockport Shuffle,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
