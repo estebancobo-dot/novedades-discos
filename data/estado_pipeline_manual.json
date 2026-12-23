@@ -4,10 +4,132 @@
  "terminada": false,
  "fases": {
   "recoger": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-23T15:46:40+00:00",
-   "segundos": 0,
-   "estimado_seg": 2567
+   "segundos": 452,
+   "estimado_seg": 2567,
+   "fin": "2026-12-23T15:54:15+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -82.4,
+   "unidades": {
+    "hechas": 261,
+    "total": 261,
+    "muestras": [
+     [
+      11.0,
+      1
+     ],
+     [
+      35.5,
+      2
+     ],
+     [
+      54.4,
+      30
+     ],
+     [
+      105.1,
+      64
+     ],
+     [
+      122.0,
+      82
+     ],
+     [
+      136.4,
+      89
+     ],
+     [
+      143.0,
+      108
+     ],
+     [
+      160.6,
+      111
+     ],
+     [
+      168.4,
+      127
+     ],
+     [
+      196.9,
+      138
+     ],
+     [
+      216.2,
+      152
+     ],
+     [
+      236.3,
+      156
+     ],
+     [
+      261.3,
+      161
+     ],
+     [
+      405.2,
+      183
+     ],
+     [
+      415.0,
+      240
+     ],
+     [
+      425.5,
+      243
+     ],
+     [
+      433.6,
+      261
+     ]
+    ]
+   },
+   "servicios": {
+    "pauseandplay.com": {
+     "red": 0,
+     "cache": 10,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    },
+    "musicbrainz.org": {
+     "red": 232,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 3,
+     "ms": 2892453,
+     "bytes": 495432,
+     "hallados": 110,
+     "intentos_sin_respuesta": 7,
+     "intentos_503_global": 107,
+     "intentos_503_search": 8,
+     "5xx": 4
+    },
+    "michaelkiwanuka.bandcamp.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4189,
+     "bytes": 162611,
+     "hallados": 1
+    },
+    "standatlantic.bandcamp.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 3937,
+     "bytes": 169294,
+     "hallados": 1
+    }
+   },
+   "peticiones": 234,
+   "cache_nuevos": 2
   }
  },
  "ejecucion": {
@@ -30,5 +152,48 @@
    "codigo": "b13207c7ba",
    "fecha": "2026-12-23T15:46:40+00:00"
   }
- ]
+ ],
+ "contadores": {
+  "pauseandplay.com": {
+   "red": 0,
+   "cache": 10,
+   "304": 0,
+   "404_cache": 1,
+   "errores": 0
+  },
+  "musicbrainz.org": {
+   "red": 232,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 3,
+   "ms": 2892453,
+   "bytes": 495432,
+   "hallados": 110,
+   "intentos_sin_respuesta": 7,
+   "intentos_503_global": 107,
+   "intentos_503_search": 8,
+   "5xx": 4
+  },
+  "michaelkiwanuka.bandcamp.com": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 4189,
+   "bytes": 162611,
+   "hallados": 1
+  },
+  "standatlantic.bandcamp.com": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 3937,
+   "bytes": 169294,
+   "hallados": 1
+  }
+ }
 }
