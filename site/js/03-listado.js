@@ -47,6 +47,7 @@ function heroe(d) {
   const c = d.cita, frase = c?.f ? c.f.replace(SOLO_IMPRESA, "").trim() : "";
   return tarjeta(d, VISTA === "rejilla" ? TAMANOS_HEROE : tamanosVista(), frase ? `<div class="t-cita h-cita"><q${LE()}>${esc(frase)}</q> <span class="t-cita-medio">${esc(c.m || "")}</span></div>` : "");
 }
+const tarjetas = ds => ds.map(d => tarjeta(d)).join("");
 function tarjeta(d, tamanos = tamanosVista(), extra = "") {
   const estilo = estiloDe(d);
   const resenas = d.n_resenas ? ` · ${t("resenas.n", { n: d.n_resenas })}` : "";
@@ -211,7 +212,7 @@ function pintarSellos() {
     if (q) { const ps = q.split(" "); l = l.filter(x => rango(x.t, q, ps) < 9); if (!l.length) l = conErratas(NOMBRES.s, q, 6).map(x => x.x); }
     if (SELLOS.orden === "nombre") l = [...l].sort((a, b) => a.t.localeCompare(b.t));
     $("#sellosN").textContent = t("sellos.n", { n: l.length }); $("#sellosLista").setAttribute("aria-busy", "false");
-    $("#sellosLista").innerHTML = l.slice(0, SELLOS.ver).map(x => `<button class="genero sello" data-ir-sello="${esc(x.nombre)}">${mosaico((SELLOS.fotos?.[x.nombre] || []).map(portada => ({ portada: expandirPortada(portada) })))}<span class="g-nombre">${esc(x.nombre)}</span><span class="g-n">${FMT.num.format(x.n)}</span></button>`).join("")
+    $("#sellosLista").innerHTML = l.slice(0, SELLOS.ver).map(x => `<button class="genero sello" data-ir-sello="${esc(x.nombre)}">${mosaico(fotosSello(x.nombre))}<span class="g-nombre">${esc(x.nombre)}</span><span class="g-n">${FMT.num.format(x.n)}</span></button>`).join("")
       || `<p class="vacio-nota">${esc(t("estado.nada_para", { q: SELLOS.q }))}</p>`;
     $("#sellosMas").hidden = l.length <= SELLOS.ver;
   };
@@ -225,11 +226,13 @@ function pintarSellos() {
   if (falta) cargarNombres().then(() => { if (estado.generos !== "sellos" || !$("#sellosLista")) return;
     if (NOMBRES) filas(); else { main.innerHTML = htmlFallo("data-reintentar-sellos"); $("[data-reintentar-sellos]").onclick = pintarSellos; } });
 }
+const caraGenero = id => portadaHTML({ portada: expandirPortada(DATOS.caras?.[id]) }, false, "(min-width: 900px) 200px, 46vw");
+const fotosSello = nombre => (SELLOS.fotos?.[nombre] || []).map(portada => ({ portada: expandirPortada(portada) }));
 // N5.1: pantalla de géneros: cada subgénero de nuestra clasificación con su número real de discos; al tocarlo, esos discos
 function pintarGeneros() {
   const cuenta = cuentasGenero() || {}, total = DATOS.cuentas ? DATOS.total : DATOS.discos.length;      // N9.488: el recuento ya viene hecho; no hace falta bajar los discos
   if (!DATOS.cuentas) for (const d of DATOS.discos) { for (const s of d.subgeneros) cuenta[s] = (cuenta[s] || 0) + 1; if (!d.subgeneros.length) cuenta[SIN_SUB] = (cuenta[SIN_SUB] || 0) + 1; }
-  const fila = (id, nombre, desc) => `<button class="genero" data-sub="${id}" data-n="${cuenta[id] || 0}"><span class="portada g-cara">${portadaHTML({ portada: expandirPortada(DATOS.caras?.[id]) }, false, "(min-width: 900px) 200px, 46vw")}</span><span class="g-nombre">${esc(nombre)}</span>
+  const fila = (id, nombre, desc) => `<button class="genero" data-sub="${id}" data-n="${cuenta[id] || 0}"><span class="portada g-cara">${caraGenero(id)}</span><span class="g-nombre">${esc(nombre)}</span>
     <span class="g-n">${FMT.num.format(cuenta[id] || 0)}</span>${desc ? `<span class="g-desc">${esc(desc)}</span>` : ""}</button>`;
   let html = `<section class="semana" data-seccion="generos">${indiceHTML("1")}<h2><span>${esc(t("generos.titulo"))}</span><span>${t("discos.n", { n: total })}</span></h2><p class="g-intro">${esc(t("generos.intro"))}</p>
     <nav class="g-saltos" aria-label="${esc(t("generos.saltos"))}">${Object.entries(DATOS.familias).map(([fk, fam]) => `<button class="chip chip-sm" data-salto="${fk}">${esc(tx(fam, "corto") || tx(fam, "nombre"))}</button>`).join("")}</nav>`;      // N9.10: saltar a cada familia
@@ -408,7 +411,7 @@ function pintarVista() {
     if (orden.length > vis.length) html += `<button class="mas" id="mas">${t("comun.ver_mas")}</button>`;
     main.innerHTML = html + cola; pintarMeses();
     const caja = main.querySelector('[data-seccion="orden"] > .rejilla');
-    crecer(DISCOS_POR_TANDA, orden, ordenar, ds => anadirHTML(caja, ds.map(d => tarjeta(d)).join("")));
+    crecer(DISCOS_POR_TANDA, orden, ordenar, tarjetas, ds => anadirHTML(caja, tarjetas(ds)));
   } else if (hayBusqueda() && !porDias()) {
     // Con un filtro o una búsqueda: una sola lista de resultados, los más conocidos primero (no agrupada por semanas,
     // que enseñaba «La semana pasada · 2 discos» aunque el botón dijera «Ver 187»)
@@ -438,7 +441,7 @@ function pintarVista() {
     if (orden.length > vis.length) html += `<button class="mas" id="mas">${t("comun.ver_mas")}</button>`;
     main.innerHTML = html; pintarMeses();
     const seccion = main.querySelector('[data-seccion="resultados"]');
-    crecer(DISCOS_POR_TANDA, orden, ordenar, (ds, { ultimo }) => {
+    crecer(DISCOS_POR_TANDA, orden, ordenar, tarjetas, (ds, { ultimo }) => {
       const rejilla = [...seccion.querySelectorAll(":scope > .rejilla")].at(-1);
       // lo que falta del mes que se había quedado a medias va en su rejilla; los meses siguientes, con su cabecera
       const i = porMeses ? ds.findIndex(d => mesDe(d) !== mesDe(ultimo)) : -1, sigue = i < 0 ? ds : ds.slice(0, i);
@@ -516,8 +519,9 @@ function pintarVista() {
         return `<section class="semana" data-mes="${mes}"><h2><span>${t("inicio.semana_del", { fecha: fechaLarga(k) })}</span><span>${verTodo({ desde: k, hasta: finSemana(k), orden: "fecha" })}</span></h2>
           ${rejillaFama(ds, MIN_VISIBLES, false, " carril")}</section>`;
     };
-    if (anteriores.length) html += `<div data-seccion="recientes">${anteriores.map(semanaHTML).join("")}</div>`;
-    crecer(SEMANAS_POR_TANDA, claves.slice(1), ds => { agrupar(ds.filter(d => d.fecha <= HOY)); return claves.slice(1); }, ks => { const caja = main.querySelector('[data-seccion="recientes"]'); if (caja) anadirHTML(caja, ks.map(semanaHTML).join("")); });
+    const semanasHTML = ks => ks.map(semanaHTML).join("");
+    if (anteriores.length) html += `<div data-seccion="recientes">${semanasHTML(anteriores)}</div>`;
+    crecer(SEMANAS_POR_TANDA, claves.slice(1), ds => { agrupar(ds.filter(d => d.fecha <= HOY)); return claves.slice(1); }, semanasHTML, ks => { const caja = main.querySelector('[data-seccion="recientes"]'); if (caja) anadirHTML(caja, semanasHTML(ks)); });
     const visibles = [claves[0], ...anteriores];
     if (claves.length > visibles.length || RESTO_PENDIENTE) html += `<button class="mas" id="mas"${RESTO_PENDIENTE ? " data-resto" : ""}>${t("inicio.semanas_anteriores")}</button>`;
     const resto = html.slice(corte), turno = TURNO_PINTADO;
@@ -570,7 +574,7 @@ function pintarPorDias(lista, main) {
       <div class="rejilla">${orden(sinDia).map(d => tarjeta(d)).join("")}</div></section>`;
   html += visibles.length < claves.length ? `<button class="mas" id="mas">${t("comun.ver_mas")}</button>` : sinDiaHTML();
   main.innerHTML = html; pintarMeses(); conectarMas();
-  crecer(DIAS_POR_TANDA, claves, () => claves, (ks, { quedan }) => $("#mas").before(plantilla(ks.map(diaHTML).join("") + (quedan ? "" : sinDiaHTML()))));
+  crecer(DIAS_POR_TANDA, claves, () => claves, ks => ks.map(diaHTML).join(""), (ks, { quedan }) => $("#mas").before(plantilla(ks.map(diaHTML).join("") + (quedan ? "" : sinDiaHTML()))));
   $(".linea-tiempo", main).onclick = e => {
     const b = e.target.closest("button[data-dia]"); if (!b) return;
     const i = b.dataset.dia === "sin" ? claves.length : claves.indexOf(b.dataset.dia);

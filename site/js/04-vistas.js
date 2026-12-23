@@ -40,7 +40,7 @@ function conectarMas() {
   observadorMas?.disconnect();
   if (mas && "IntersectionObserver" in window) {
     observadorMas = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { observadorMas.disconnect(); mas.click(); } },
-      { rootMargin: `${MARGEN_FOTOS}px 0px` });
+      { rootMargin: `${MARGEN_LISTA}px 0px` });
     observadorMas.observe(mas);
   }
   const masProx = $("#masProx");
@@ -76,10 +76,30 @@ function pintarTabla(lista, main) {
     estado.tandas = 1; pintar();
   };
   const mas = $("#mas"); if (mas) mas.onclick = pintarMas;
-  const cuerpo = main.querySelector("tbody"); crecer(100, orden, ordenar, ds => anadirHTML(cuerpo, ds.map(fila).join("")));
+  const cuerpo = main.querySelector("tbody"); const filas = ds => ds.map(fila).join(""); crecer(100, orden, ordenar, filas, ds => anadirHTML(cuerpo, filas(ds)));
   pintarMeses();
 }
 
+const masEsperados = lista => ordenFama(lista.filter(d => d.fecha > HOY && d.portada)).slice(0, 12);
+function caraDia(ds) {      // N9.557: para la casilla, una foto que llegue pronto: Cover Art Archive tardó 4,3 s (22-dic); solo si el día no tiene otra
+  const portada = (ds.find(d => d.portada && !d.portada.includes("coverartarchive.org")) || ds.find(d => d.portada))?.portada, juego = srcsetPortada(portada);
+  return portada ? `<img src="${esc(portada)}"${juego ? ` srcset="${esc(juego)}" sizes="64px"` : ""} alt="" loading="lazy" onerror="portadaFallida(this)">` : "";
+}
+// N9.635: las fotos de la primera pantalla de las otras pestañas, para que al tocarlas ya estén (las pide `pedirFotos` cuando no hay nada más que bajar)
+async function fotosDeOtrasPestanas() {
+  const s = seccionActual(), l = [], lista = DATOS.discos.filter(d => d.portada);
+  if (s !== "proximos") {
+    const mes = HOY.slice(0, 7), dias = new Map(); for (const d of lista) if (d.fecha.startsWith(mes) && d.fecha_exacta !== false) { if (!dias.has(d.fecha)) dias.set(d.fecha, []); dias.get(d.fecha).push(d); }
+    l.push(...masEsperados(lista).slice(0, 4).map(d => portadaHTML(d)), ...[...dias.values()].map(caraDia));
+  }
+  if (s !== "mejor") l.push(...lista.filter(d => d.fecha.startsWith(String(anioPorDefecto())) && d.fecha <= HOY).sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha)).slice(0, 6).map(d => portadaHTML(d, false, TAMANOS_GRANDE)));
+  if (estado.generos !== "1") l.push(...Object.values(DATOS.familias)[0].grupos.flatMap(g => g.otras ? [] : g.subs).slice(0, 8).map(x => caraGenero(x.id)));
+  if (estado.generos !== "sellos") {
+    await Promise.all([SELLOS.fotos || pedirJSON("data/sellos.json").then(f => { SELLOS.fotos = f; }), cargarNombres()]).catch(() => { /* sin fotos la lista vale igual */ });
+    if (SELLOS.fotos && NOMBRES) l.push(...NOMBRES.s.slice(0, 8).map(x => mosaico(fotosSello(x.nombre))));
+  }
+  return fotosDe(l.join(""));
+}
 // Calendario de salidas: un mes por bloque (lunes a domingo); cada día con su número de discos y
 // una portada. Al tocar un día se muestran sus discos debajo. Por defecto, el mes en curso.
 function pintarCalendario(lista, main) {
@@ -107,17 +127,15 @@ function pintarCalendario(lista, main) {
   for (let k = 0; k < hueco; k++) celdas += `<div class="cal-dia vacio" aria-hidden="true"></div>`;
   for (let dia = 1; dia <= dias; dia++) {
     const f = `${mes}-${String(dia).padStart(2, "0")}`, ds = porDia.get(f) || [];
-    // N9.557: para la casilla, una foto que llegue pronto: Cover Art Archive tardó 4,3 s (22-dic); solo si el día no tiene otra
-    const portada = (ds.find(d => d.portada && !d.portada.includes("coverartarchive.org")) || ds.find(d => d.portada))?.portada;
     celdas += ds.length
       ? `<button class="cal-dia${f === HOY ? " hoy" : ""}${f === estado.diaCal ? " activo" : ""}" data-dia="${f}" aria-label="${esc(t("cal.dia", { dia, n: ds.length }))}">
-          ${portada ? `<img src="${esc(portada)}"${srcsetPortada(portada) ? ` srcset="${esc(srcsetPortada(portada))}" sizes="64px"` : ""} alt="" loading="lazy" onerror="portadaFallida(this)">` : ""}<span class="n">${dia}</span><b>${ds.length}</b></button>`
+          ${caraDia(ds)}<span class="n">${dia}</span><b>${ds.length}</b></button>`
       : `<div class="cal-dia${f === HOY ? " hoy" : ""}"><span class="n">${dia}</span></div>`;
   }
   const sinDiaMes = ordenFama(sinDia.filter(d => d.fecha.startsWith(mes)));
   const delDia = estado.diaCal?.startsWith(mes) ? (porDia.get(estado.diaCal) || []) : [];
   // N9.629: lo más esperado, a la vista encima del calendario
-  const esperados = ordenFama(lista.filter(d => d.fecha > HOY && d.portada)).slice(0, 12);
+  const esperados = masEsperados(lista);
   main.innerHTML = `${pestanas}${esperados.length >= 4 ? `<section class="bloque" data-seccion="esperados-fila"><h2><span>${t("prox.esperados_corto")}</span></h2>${carril(esperados.map(d => tarjeta(d)))}</section>` : ""}<section class="semana calendario"><h2>
       <button class="cal-nav" id="calAnt" ${i <= 0 ? "disabled" : ""} aria-label="${t("cal.anterior")}">‹</button>
       <span>${FMT.mesAnio.format(comoFecha(mes + "-01"))}</span>

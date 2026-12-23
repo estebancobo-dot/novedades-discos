@@ -381,7 +381,7 @@ function portadaLista(img) {
 window.portadaLista = portadaLista;
 // N9.612: una portada que no es cuadrada se ve entera, con el fondo a los lados, en vez de recortada (perdían hasta la mitad)
 const verEntera = i => { if (i.naturalWidth && Math.max(i.naturalWidth / i.naturalHeight, i.naturalHeight / i.naturalWidth) > 1.05) i.classList.add("entera"); };
-addEventListener("load", e => { if (e.target.tagName === "IMG") verEntera(e.target); }, true);
+document.addEventListener("load", e => { if (e.target.tagName === "IMG") verEntera(e.target); }, true);      // en `document`: el «load» de una foto no llega a `window`, y ninguna se enseñaba entera
 document.querySelectorAll("img").forEach(verEntera);
 // N9.102-4.2 (W2): solo se piden portadas de una lista cerrada de hosts (data/presupuesto_rendimiento.yaml → imagen_hosts; scraper/web.py la escribe en el índice como
 // `hosts_imagen`) o copias propias (img/…). Una portada de revista sin copia (americana-uk.com llegó a pesar 836 KB) no se pide: el disco sale con el marcador neutro.

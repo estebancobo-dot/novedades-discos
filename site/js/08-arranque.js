@@ -7,7 +7,7 @@
 function eventosContenido() {
   // N3.6: al apoyar el dedo (o pasar el ratón) sobre un disco ya se piden su detalle y su portada grande, antes de abrirlo
   const precargarFicha = e => { const b = e.target.closest?.("[data-id]"); const d = b && POR_ID[b.dataset.id]; if (!d || d._precargado) return; d._precargado = true;
-    if (!d._detalle) cargarDetalle(d).catch(() => {}); const u = urlGrande(d.portada_grande); if (u) new Image().src = u; };
+    if (!d._detalle) cargarDetalle(d).catch(() => {}); const u = urlGrande(d.portada_grande); if (u) prepararFoto({ src: u }); };
   $("#contenido").addEventListener("pointerdown", precargarFicha, { passive: true });
   $("#contenido").addEventListener("mouseover", precargarFicha, { passive: true });
   $("#contenido").addEventListener("touchstart", precargarFicha, { passive: true });
