@@ -63,7 +63,7 @@ function urlEstado() {
   const qs = p.toString();
   return qs ? "?" + qs : location.pathname;
 }
-function escribirURL() { history.replaceState(null, "", urlEstado() + location.hash); }
+function escribirURL() { history.replaceState({ ...history.state, app: PASOS }, "", urlEstado() + location.hash); }
 
 // ------------------------------------------------------------ filtrado
 // N9.102-4.1: el texto normalizado del disco y de lo buscado se calculan una vez (antes, norm() por disco y por consulta: 213 ms de Intro a resultado con 13.000 discos y CPU ×4)
@@ -268,6 +268,7 @@ function elegirSugerencia(li) {
   clearTimeout(TEMP_Q);        // elegir una sugerencia anula la búsqueda que estaba por lanzarse
   cerrarSugerencias();
   if (li.dataset.id) { abrirFicha(li.dataset.id); return; }
+  SUSTITUYE_PASO = !!history.state?.busca;
   if (li.dataset.sello) { irSello(li.dataset.sello); return; }
   // un artista: su página, con todos sus discos (D1)
   $("#q").value = ""; irArtista(li.dataset.artista);
@@ -302,6 +303,7 @@ function pintarPanel() {
   document.querySelectorAll("#notaMin button").forEach(b => b.setAttribute("aria-pressed", (+b.dataset.nmin || 0) === estado.notaMin));
   $("#conResenas").checked = estado.conResenas;
   $("#misArtistas").checked = estado.misArtistas;
+  $("#unoEnPanel").checked = estado.unoPorArtista; $("#unoEnPanel").closest("label").hidden = estado.orden !== "mejor";      // N9.611: en el móvil no cabía en la fila de «Lo mejor»
   pintarPaises(); pintarMedios();
   const nRes = DATOS.discos.filter(d => pasa(d)).length;
   $("#aplicar").innerHTML = esc(t("panel.ver", { n: nRes })).replace(FMT.num.format(nRes), m => `<span id="numResultados">${m}</span>`);
@@ -339,7 +341,7 @@ function contarFiltros() {
 function pintarActivos() {
   const et = [];
   const etiqueta = (quitar, texto) => et.push(`<button class="chip chip-sm activo" data-quitar="${esc(quitar)}" aria-label="${esc(t("filtros.quitar", { nombre: texto }))}">${esc(texto)} <span aria-hidden="true">×</span></button>`);
-  if (estado.artista) { const caja = $("#activos"); caja.innerHTML = ""; caja.hidden = true; return; }
+  if (tituloPagina()) { const caja = $("#activos"); caja.innerHTML = ""; caja.hidden = true; return; }
   if (estado.q) etiqueta("q", `«${estado.q}»`);
   // N9.564: lo que ya se ve marcado encima (la pestaña del género, el botón de fecha, ★ Destacados) no se repite como etiqueta: la cabecera llegaba a media pantalla
   for (const s of estado.subs) etiqueta("sub:" + s, s === SIN_SUB ? t("panel.sin_subgenero") : nombreSub(s));

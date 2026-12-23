@@ -116,6 +116,8 @@ const ICO_GUARDADO = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><p
 const ICO_ENLACE = '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICO_ESCUCHADO = on => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.7 2.7L16 10" fill="none" stroke="${on ? "var(--acento)" : "currentColor"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICO_FAV = on => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const ICO_COMPARTIR = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M6 11H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICO_CALENDARIO = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICONO_ESTADO = { luego: on => on ? ICO_GUARDADO : ICO_GUARDAR, escuchado: ICO_ESCUCHADO, fav: ICO_FAV };
 function botonEstado(d, st, id) {
   const on = !!MI_LISTA[d.id]?.e?.[st];
@@ -252,7 +254,7 @@ function alCerrarFicha() {
   if ($("#ficha").open) return;          // el aviso de cierre llega un poco después: si ya se abrió otra ficha, ese paso del historial es suyo (antes se cerraba sola)
   if (TITULO_FICHA) { document.title = TITULO_FICHA; TITULO_FICHA = ""; }
   if (FICHA_EN_HISTORIAL) { FICHA_EN_HISTORIAL = false; if (location.hash.includes("disco=")) { VOLVIENDO = true; history.back(); } }
-  else if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  else if (location.hash) history.replaceState({ app: PASOS }, "", location.pathname + location.search);
   // N9.94 (F4): si desde la ficha no cambió nada de lo que enseña la lista (ni Mi lista, ni a quién sigues, ni la dirección) no se repinta: «Atrás» deja la lista tal cual
   if (!(FIRMA_AL_ABRIR && FIRMA_AL_ABRIR === firmaLista() && $("#contenido .tarjeta, #contenido [data-id]"))) pintar();
   // N8.5: la lista vuelve al ÚLTIMO disco visto (el navegador devolvía el foco, y con él la pantalla, al primero que se abrió;
@@ -284,8 +286,8 @@ function abrirEsqueleto(dlg, id, d) {
   $(".f-cerrar", dlg).onclick = () => cerrarFicha();
   dlg.onclose = alCerrarFicha; dlg.onclick = e => { if (e.target === dlg) cerrarFicha(); };
   dlg.setAttribute("autofocus", ""); dlg.showModal(); dlg.scrollTop = 0;      // mensaje 506: el foco, a la ficha y no a su primer botón: al venir del buscador salía un recuadro en «Volver»
-  if (FICHA_EN_HISTORIAL) history.replaceState({ ficha: true }, "", location.pathname + location.search + "#disco=" + enc(id));
-  else { history.pushState({ ficha: true }, "", location.pathname + location.search + "#disco=" + enc(id)); FICHA_EN_HISTORIAL = true; }
+  if (FICHA_EN_HISTORIAL) history.replaceState({ ficha: true, app: PASOS }, "", location.pathname + location.search + "#disco=" + enc(id));
+  else { history.pushState({ ficha: true, app: PASOS }, "", location.pathname + location.search + "#disco=" + enc(id)); FICHA_EN_HISTORIAL = true; }
 }
 const unFotograma = () => new Promise(r => { const t = setTimeout(r, 120); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); r(); }, 0)); });
 async function abrirFicha(id) {
@@ -327,6 +329,7 @@ async function abrirFicha(id) {
     ${fila("sello", d.sello ? `<button class="enlace-filtro" id="fichaSello" title="${t("ficha.ver_sello")}">${esc(d.sello)}</button>` : "")}
     ${fila("duracion", d.canciones?.length && totalSeg ? t("ficha.duracion", { n: d.canciones.length, min: Math.max(1, Math.round(totalSeg / 60)) }) : "")}
     ${fila("pais", d.pais ? esc(nombrePais(d.pais)) : "")}
+    ${fila("popular", d.interes ? puntosInteres(d) + d.interes + "/5" : "")}
     ${fila("oyentes", d.oyentes ? `<span class="oyentes" title="${t("ficha.oyentes_fuente")}">${t("ficha.oyentes_dd", { n: FMT.num.format(d.oyentes) })}</span>` : "")}
     <div class="f-puesto" hidden></div></dl>`;
   // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha
@@ -346,8 +349,8 @@ async function abrirFicha(id) {
         ${htmlNotaGrande(d)}
         <div class="f-acciones">
           ${botonEstado(d, "luego", "fGuardar")}${proximo && !MI_LISTA[d.id]?.e?.escuchado ? "" : botonEstado(d, "escuchado", "fEscuchado")}${botonEstado(d, "fav", "fFavorito")}
-          <button id="fCompartir">${t("ficha.compartir")}</button>
-          ${proximo && d.fecha_exacta !== false ? `<button id="fCal">${t("ficha.calendario")}</button>` : ""}
+          <button id="fCompartir">${ICO_COMPARTIR} ${t("ficha.compartir")}</button>
+          ${proximo && d.fecha_exacta !== false ? `<button id="fCal" aria-label="${esc(t("ficha.calendario"))}">${ICO_CALENDARIO} ${t("ficha.calendario_corto")}</button>` : ""}
         </div>
         <nav class="saltos" aria-label="${esc(t("salto.ir"))}"></nav>
         ${datos}
@@ -472,8 +475,8 @@ async function abrirFicha(id) {
   if (!dlg.open) { dlg.setAttribute("autofocus", ""); dlg.showModal(); }
   dlg.scrollTop = 0; dlg.querySelectorAll(".f-cuerpo, .f-scroll").forEach(x => { x.scrollTop = 0; });   // N8.5: cada disco empieza arriba (antes heredaba el scroll del anterior)
   const conFicha = location.pathname + location.search + "#disco=" + enc(id);
-  if (FICHA_EN_HISTORIAL) history.replaceState({ ficha: true }, "", conFicha);      // de una ficha a otra: el mismo paso
-  else { history.pushState({ ficha: true }, "", conFicha); FICHA_EN_HISTORIAL = true; }
+  if (FICHA_EN_HISTORIAL) history.replaceState({ ficha: true, app: PASOS }, "", conFicha);      // de una ficha a otra: el mismo paso
+  else { history.pushState({ ficha: true, app: PASOS }, "", conFicha); FICHA_EN_HISTORIAL = true; }
   if (diferir) { await unFotograma(); if (FICHA_ABIERTA !== id || !dlg.open) return;          // N9.115: el cuerpo (críticas, canciones, enlaces…) un fotograma después de la cabecera
     $(".f-cuerpo", dlg).innerHTML = htmlCuerpo; enlazar(); }
   dlg.removeAttribute("aria-busy");

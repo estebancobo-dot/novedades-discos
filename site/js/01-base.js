@@ -109,8 +109,15 @@ function irArtista(nombre) {
 // Novedades · Lo mejor · Próximos · Mi música, en una barra siempre a la vista (X1); cada cambio de sección o de
 // página deja un paso en el historial, para que «Atrás» vuelva a donde se estaba (X6).
 const seccionActual = () => estado.milista ? "mia" : estado.orden === "mejor" ? "mejor" : estado.orden === "calendario" ? "proximos" : "novedades";
-let PASOS = 0;                  // pasos propios en el historial (para saber si «←» puede volver atrás)
-function nuevoPaso() { clearTimeout(TEMP_Q); ESCRIBIENDO = false; history.pushState({ app: ++PASOS }, "", location.pathname + location.search); }
+// Pasos propios en el historial: «←» vuelve a donde vuelve la flecha del móvil, y a Novedades solo si no hay a dónde volver. Van guardados en cada paso: antes
+// escribirURL los borraba, y tras volver una vez o recargar «←» llevaba a Novedades y la del móvil a la pantalla anterior (mensaje 520, N9.616)
+let PASOS = history.state?.app || 0;
+// Lo que se va escribiendo en el buscador tiene su paso; al elegir una sugerencia, la página elegida ocupa ese mismo paso: «atrás» vuelve a donde se empezó a buscar,
+// no a una lista de resultados que nadie abrió (N9.616)
+let SUSTITUYE_PASO = false;
+function nuevoPaso() { clearTimeout(TEMP_Q); ESCRIBIENDO = false;
+  if (SUSTITUYE_PASO) { SUSTITUYE_PASO = false; history.replaceState({ app: PASOS }, "", location.pathname + location.search); return; }
+  history.pushState({ app: ++PASOS }, "", location.pathname + location.search); }
 function irSeccion(s) {
   if ($("#ficha").open) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); }
   nuevoPaso(); FOCO_SECCION = true;
@@ -122,21 +129,24 @@ function irSeccion(s) {
   if (s === "novedades" && !estado.desde) estado.desde = restarMeses(HOY, 5);
   conTransicion(() => { VISTAS.yPrevio = scrollY; VISTAS.volverY = null; actualizar(); window.scrollTo({ top: VISTAS.volverY ?? 0 }); });   // N9.102-4.3: actualizar() puede pintar después (datos por años): la pantalla que se guarda recuerda el scroll de antes de subir
 }
+// Lo que se abre como una página: un artista, los índices de géneros y sellos, y un sello solo (con más filtros es un listado filtrado)
+const tituloPagina = () => estado.artista || (estado.generos ? t(estado.generos === "sellos" ? "sellos.titulo" : "generos.titulo")
+  : estado.sello && !estado.q && !estado.milista && estado.orden === "fecha" && estado.familia === "todas" && !estado.subs.size && !estado.pais && !estado.medio && !estado.notaMin ? estado.sello : "");
 function pintarSecciones() {
   const s = seccionActual();
   document.querySelectorAll("#secciones [data-destino]").forEach(b => {
     if (b.dataset.destino === s && !estado.artista && !estado.generos) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   // el artista es una página: barra con «←» y su nombre en lugar de familias, fechas y filtros aplicados (X4)
-  const pagina = !!estado.artista;
-  $("#paginaBarra").hidden = !pagina;
-  $("#abrirFiltros").hidden = pagina;          // en la página del artista los filtros no hacen nada
-  $("#familias").hidden = pagina;
-  if (pagina) $("#tituloPagina").textContent = estado.artista;
+  const pagina = !!estado.artista, titulo = tituloPagina();      // N9.616: los índices y un sello también son páginas, y no tenían «←»
+  $("#paginaBarra").hidden = !titulo;
+  $("#abrirFiltros").hidden = !!titulo;          // en la página del artista los filtros no hacen nada
+  $("#familias").hidden = $("#rapidos").hidden = !!titulo;
+  if (titulo) $("#tituloPagina").textContent = titulo;
   $(".cab").classList.remove("buscando");
   // N9.88 (A4): en la página del artista el nombre grande es el único h1; la marca deja de serlo
   const marca = $(".marca"); if (marca) { if (pagina) marca.setAttribute("role", "presentation"); else marca.removeAttribute("role"); }
   // título de la pestaña: la sección o la página (X8)
-  const nombre = pagina ? estado.artista : { novedades: t("nav.novedades"), mejor: t("nav.mejor"), proximos: t("nav.proximos"), mia: t("nav.mia") }[s];
+  const nombre = titulo || { novedades: t("nav.novedades"), mejor: t("nav.mejor"), proximos: t("nav.proximos"), mia: t("nav.mia") }[s];
   document.title = `${nombre} · ${t("marca")}`;
 }
 
@@ -324,6 +334,10 @@ function portadaLista(img) {
   Promise.all([esFoto, img.decode().catch(() => {})]).then(([si]) => si ? img.classList.add("lista") : img.remove());
 }
 window.portadaLista = portadaLista;
+// N9.612: una portada que no es cuadrada se ve entera, con el fondo a los lados, en vez de recortada (perdían hasta la mitad)
+const verEntera = i => { if (i.naturalWidth && Math.max(i.naturalWidth / i.naturalHeight, i.naturalHeight / i.naturalWidth) > 1.05) i.classList.add("entera"); };
+addEventListener("load", e => { if (e.target.tagName === "IMG") verEntera(e.target); }, true);
+document.querySelectorAll("img").forEach(verEntera);
 // N9.102-4.2 (W2): solo se piden portadas de una lista cerrada de hosts (data/presupuesto_rendimiento.yaml → imagen_hosts; scraper/web.py la escribe en el índice como
 // `hosts_imagen`) o copias propias (img/…). Una portada de revista sin copia (americana-uk.com llegó a pesar 836 KB) no se pide: el disco sale con el marcador neutro.
 // El respaldo es solo para un índice antiguo sin la lista; tests/test_hosts_imagen.py comprueba que coincide con el yaml.

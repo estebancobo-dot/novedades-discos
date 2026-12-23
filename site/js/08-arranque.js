@@ -36,7 +36,9 @@ function eventos() {
     TEMP_Q = setTimeout(() => {           // escribir una búsqueda sale de la página del artista (antes la ignoraba)
       // N9.484: y también de Géneros, Lo mejor y Próximos, que no enseñaban lo buscado («Nada para wilco» en Lo mejor 2026)
       const q = e.target.value.trim(); ESCRIBIENDO = false;
-      if (q && (estado.artista || estado.generos || ["mejor", "calendario"].includes(estado.orden))) { nuevoPaso(); Object.assign(estado, { artista: "", generos: false, orden: "fecha" }, fechasRecientes()); }
+      const fuera = estado.artista || estado.generos || ["mejor", "calendario"].includes(estado.orden);
+      if (q && (fuera || !estado.q)) { nuevoPaso(); history.replaceState({ app: PASOS, busca: true }, ""); }
+      if (q && fuera) { Object.assign(estado, { artista: "", generos: false, orden: "fecha" }, fechasRecientes()); }
       estado.q = q; estado.tandas = 1; actualizar(); }, corta && v.trim() ? 900 : COMPLETO || claveBuscar(v, false) ? ESPERA_BUSQUEDA_MS : 200);      // N9.102-4.1: con el índice entero ya cargado la búsqueda tarda ~40 ms: se espera menos (medido: 216 → ~140 ms hasta el resultado)
   });
   $("#q").addEventListener("keydown", e => {
@@ -113,6 +115,7 @@ function eventos() {
   // U3: nota mínima y solo con reseñas
   $("#notaMin").onclick = e => { const b = e.target.closest("button[data-nmin]"); if (!b) return;
     estado.notaMin = +b.dataset.nmin || 0; estado.tandas = 1; actualizar(); };
+  $("#unoEnPanel").onchange = e => { estado.unoPorArtista = e.target.checked; actualizar(); };
   $("#conResenas").onchange = e => { estado.conResenas = e.target.checked; estado.tandas = 1; actualizar(); };
   $("#misArtistas").onchange = e => { estado.misArtistas = e.target.checked; estado.tandas = 1; actualizar(); };
   $("#fPais").onchange = e => { estado.pais = e.target.value; estado.tandas = 1; actualizar(); };
@@ -262,17 +265,17 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     if (INICIO_PENDIENTE && conexionRapida()) setTimeout(() => { if (INICIO_PENDIENTE) cargarInicio(); }, 10000);      // N9.95: el inicio, ya a mano por si se sale del artista
     const m = location.hash.match(/disco=([^&]+)/);
     if (m) {            // enlace a un disco: debajo queda la portada, para que "atrás" cierre la ficha y no la web
-      history.replaceState(null, "", location.pathname + location.search);
+      history.replaceState({ app: PASOS }, "", location.pathname + location.search);
       abrirFicha(decodeURIComponent(m[1]));
     }
     addEventListener("popstate", e => {
       const vuelta = VOLVIENDO; VOLVIENDO = false;
+      PASOS = e.state?.app || 0;
       if (vuelta && $("#ficha").open) {          // se abrió otra ficha mientras se volvía de la anterior: se queda, con su propio paso
-        history[location.hash.includes("disco=") ? "replaceState" : "pushState"]({ ficha: true }, "", location.pathname + location.search + "#disco=" + enc(FICHA_ABIERTA)); FICHA_EN_HISTORIAL = true; return;
+        history[location.hash.includes("disco=") ? "replaceState" : "pushState"]({ ficha: true, app: PASOS }, "", location.pathname + location.search + "#disco=" + enc(FICHA_ABIERTA)); FICHA_EN_HISTORIAL = true; return;
       }
       if ($("#ficha").open && !location.hash.includes("disco=")) { FICHA_EN_HISTORIAL = false; cerrarFicha(); return; }
       // X6: «Atrás» vuelve a la sección o página anterior (y reabre la ficha si se venía de ella)
-      PASOS = Math.max(0, (e.state && e.state.app) || 0);
       // N9.113: «atrás» que solo cierra la ficha (la dirección de la lista no cambió) NO repinta: antes se tiraba la lista entera y se rehacía con la primera tanda
       // (99 → 30 tarjetas, scroll a 0 y otra vez abajo: un destello de ~400 ms al cerrar con el botón o el gesto de atrás)
       const antes = urlEstado(); leerURL(); RANGO_PREVIO = null;      // N9.578: al volver, la dirección manda: sin esto, otras fechas apagaban «Destacados»

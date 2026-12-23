@@ -71,12 +71,12 @@ def _orden_semana(d: dict) -> tuple:
             not _RX_LIGERA.search(d.get("portada") or ""), -len(d.get("resenas", [])), d["id"])
 
 
-MIN_VISIBLES, MAX_POR_ARTISTA = 8, 2        # deben coincidir con los de site/js/04-vistas.js (rejillaFama)
+MIN_ESTA_SEMANA, MAX_POR_ARTISTA = 4, 2        # deben coincidir con los de site/js/04-vistas.js (rejillaFama)
 
 
 def _a_la_vista(discos: list[dict]) -> list[dict]:
-    """Los que la web enseña sin desplegar (igual que rejillaFama): los conocidos y, hasta 8, los demás, con dos por artista como mucho (N9.498)."""
-    n, vis, de = max(MIN_VISIBLES, sum(1 for d in discos if (d.get("interes") or 0) >= 3)), [], {}
+    """Los que la web enseña sin desplegar (igual que rejillaFama): los conocidos y, hasta 4, los demás, con dos por artista como mucho (N9.498)."""
+    n, vis, de = max(MIN_ESTA_SEMANA, sum(1 for d in discos if (d.get("interes") or 0) >= 3)), [], {}
     for d in discos:
         if (d.get("interes") or 0) < 3:
             if len(vis) >= n:
