@@ -88,7 +88,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Encontrado: Mensaje 526. N9.102-1h se cerró sin esto.
 19. **N9.625** · en curso — Restos del repaso: 52 estilos definidos más de una vez en styles.css, 11 grupos de requisitos que miran exactamente lo mismo, comentarios de config.yaml que cuentan la historia y no el valor, rendimiento.cjs, que no lanza nadie y de la que web.mjs solo lee el texto, y test_web_y_fases.py, que junta 42 pruebas de seis temas
    - Se comprueba: Una prueba cuenta los estilos repetidos y los requisitos con las mismas comprobaciones, y no deja que suban; las capturas de pantalla no cambian
-   - Encontrado: Mensaje 526. 23-dic: 0 estilos repetidos (estilos calculados iguales en 14 pantallas a 390, 700 y 1280 px; al quitar una regla a propósito, la comparación lo ve); 11 grupos de requisitos en 11 requisitos con el texto de todos; las 42 pruebas repartidas en 8 ficheros; rendimiento.cjs corre en cada publicación (tenía dos pasos rotos que nadie había visto). Falta publicarlo.
+   - Encontrado: Mensaje 526. 23-dic: 0 estilos repetidos (estilos calculados iguales en 14 pantallas a 390, 700 y 1280 px; al quitar una regla a propósito, la comparación lo ve); 11 grupos de requisitos en 11 requisitos con el texto de todos; las 42 pruebas repartidas en 8 ficheros; rendimiento.cjs corre en cada publicación (tenía dos pasos rotos que nadie había visto). Falta publicarlo. También: eventos() (205 líneas) partida en ocho por temas y la única clase sin uso, fuera.
 
 ## 10. Esperan una decisión tuya (6)
 
@@ -127,6 +127,6 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 
 ## 99. Fase siguiente: revisarlo todo (1)
 
-29. **N9.627** — Revisar todo de nuevo a fondo, uno a uno y sin muestras: cada tarea cerrada (lo que decía, si está en la web o en el código, y qué prueba lo demuestra de verdad) y cada fichero que ha cambiado desde que se leyó
+29. **N9.627** — Revisar todo de nuevo a fondo, uno a uno y sin muestras: cada tarea cerrada (lo que decía, si está en la web o en el código, y qué prueba lo demuestra de verdad) y cada fichero que ha cambiado desde que se leyó; y cada requisito: si su comprobación mira de verdad lo que dice
    - Se comprueba: docs/estado.md: 0 ficheros por volver a leer y 0 tareas cerradas sin revisar; lo que no se sostenga vuelve a data/tareas.yaml
    - Encontrado: Mensaje 528: «Acaba las tareas qué tienes pendientes y cerramos esta fase completa. Y ya revisamos todo de nuevo a fondo en la siguiente». Se empieza cuando el usuario dé por cerrada esta fase. Al volver a comprobar una tarea se le pone `revisada: <fecha>` en data/tareas_cerradas.yaml; al leer un fichero, `python -m scraper.repaso --leido FICHERO`. 187 tareas cerradas tienen el texto cortado con «…»: el entero, con `git log -S`.

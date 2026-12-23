@@ -468,7 +468,7 @@ async function abrirFicha(id) {
   };
   delete dlg.dataset.puesto; enlazar();
   // U8: anterior / siguiente (botones y flechas del teclado)
-  // (el foco se queda en el botón pulsado aunque la ficha se vuelva a pintar; las flechas, en eventos())
+  // (el foco se queda en el botón pulsado aunque la ficha se vuelva a pintar; las flechas, en eventosSeguir())
   const ir = (paso, boton) => { const otro = NAV_FICHA[pos + paso];
     if (otro) abrirFicha(otro).then(() => { const b = $(boton, dlg); (b && !b.disabled ? b : $(".f-nav button:not(:disabled)", dlg))?.focus(); }); };
   // N3.8: los vecinos (anterior y siguiente) se preparan ya: su detalle y su portada grande, para que pasar de uno a otro sea inmediato
