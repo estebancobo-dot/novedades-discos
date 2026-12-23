@@ -109,6 +109,20 @@ def fecha_de_pagina(html: str) -> dt.date | None:
     return None
 
 
+_RX_RENGLON = re.compile(r"^(?!↑)[^«\n]{1,80}(?:\s[-–]\s*|\|\s*)«[^»\n]{2,}»[^\n]*$", re.M)
+
+
+def renglones_perdidos(texto: str, cfg: dict) -> tuple[list[str], int]:
+    """N9.592: renglones «Artista – «Título»» de un calendario que ningún patrón lee, y cuántos hay en total. Wikipedia perdía los que no traen género
+    ni sello (400 de 2.400) y The Line of Best Fit los de guion corto (64 de 144), sin que nada avisara."""
+    excluir, leido = _rx(cfg.get("excluir")), bytearray(len(texto) + 1)
+    for pat in _compilar(cfg.get("patrones")):
+        for m in pat.finditer(texto):
+            leido[m.start():m.end()] = b"x" * (m.end() - m.start())
+    todos = [m for m in _RX_RENGLON.finditer(texto) if not (excluir and excluir.search(m.group(0)))]
+    return [m.group(0).strip() for m in todos if not any(leido[m.start():m.end()])], len(todos)
+
+
 def _items_de_texto(texto: str, cfg: dict, fuente: str, hoy: dt.date, fecha_defecto=None,
                     indice: bool = False) -> list[Item]:
     patrones = _compilar(cfg.get("patrones"))
@@ -341,6 +355,7 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     rx_pagina_anio = _rx_pagina_anio(cfg)
     fin_anio: dict[str, int] = {}                  # año → primera página que dio 404 (F3-03: las siguientes no se piden)
     mudas = []                                     # N9.582: semanas que se leen y no dan ningún disco: la página cambió de forma
+    perdidos, renglones = [], 0
     cortas = []                                    # N9.81-F3-19: listas de «lo mejor del año» que traen menos discos de los que dice su título
     for url in [*_urls(cfg, hoy, desde), *_buscar_en_wordpress(nav, cfg, hoy, res)]:
         ma_ = rx_pagina_anio.fullmatch(url) if rx_pagina_anio else None
@@ -389,6 +404,9 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             fdef = parse_fecha(mf.groupdict().get("fecha") or mf.group(0), hoy) if mf else None
         nuevos = _items_de_texto(t, cfg, cfg["id"], ref, fecha_defecto=fdef,
                                  indice=bool((cfg.get("detalle") or {}).get("patrones")))
+        if cfg.get("rol") == "listado":
+            p_, n_ = renglones_perdidos(t, cfg)
+            perdidos, renglones = perdidos + p_, renglones + n_
         if cfg.get("rol") == "lista_anual" and cfg.get("anio_desde_url"):
             ma = re.search(cfg["anio_desde_url"], url)
             for it in nuevos:
@@ -424,6 +442,8 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         res.aviso = f"{len(mudas)} de {res.leidas} páginas sin ningún disco: {mudas[0]}"
     elif cortas:
         res.aviso = "lista a medias: " + "; ".join(cortas)
+    elif len(perdidos) >= 10 and len(perdidos) > 0.1 * renglones:
+        res.aviso = f"{len(perdidos)} de {renglones} renglones con un disco sin leer, p. ej. «{perdidos[0][:90]}»"
     _seguir_detalles(nav, cfg, res, hoy, desde)
     if cfg.get("dedup_variantes"):                 # F2-12: una ficha por formato del mismo disco
         res.items, res.duplicados = deduplicar_variantes(res.items)
@@ -479,7 +499,7 @@ def _pagina_o_corte(res: ResultadoFuente, nav, url: str, acepta: str):
 def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     res = ResultadoFuente(cfg["id"])
     comp = _comp(cfg)
-    diag = {"http": None, "bytes": 0, "entradas": 0, "sin_patron": 0}      # 11-dic: por qué una fuente sale vacía
+    diag = {"http": None, "bytes": 0, "entradas": 0, "sin_patron": 0, "resenas": 0, "resenas_perdidas": []}      # 11-dic: por qué una fuente sale vacía
     res.fin, saltadas = "tope", 0
     for url in _urls(cfg, hoy):
         r = _pagina_o_corte(res, nav, url, "application/rss+xml, application/xml, text/xml")
@@ -522,6 +542,7 @@ def leer_rss(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             res.fin = "fecha"
             break
     _seguir_detalles(nav, cfg, res, hoy, desde)
+    avisar_perdidas(res, diag)
     if not res.items:
         res.detalle = (res.detalle + " " + detalle_vacia(diag)).strip()
     return res
@@ -540,6 +561,18 @@ def _anotar_fechas(res: ResultadoFuente, fechas) -> None:
     if ok:
         m = min(ok)
         res.fecha_min = m if res.fecha_min is None else min(res.fecha_min, m)
+
+
+# Entradas que se llaman a sí mismas reseña de un disco (no de un concierto, un single, un libro…)
+_RX_RESENA = re.compile(r"(?i)^(?:(?:album|cd|lp|record)\s+)?review\s*[:–|-]|\b(?:album|cd|lp|record)\s+review\s*$")
+
+
+def avisar_perdidas(res: ResultadoFuente, diag: dict, minimo: int = 5, parte: float = 0.1) -> None:
+    """N9.591: reseñas publicadas que ningún patrón entiende. Saving Country Music perdía 176 de 221 («Album Review – Ashley Monroe’s “Dear Nashville”»)
+    y no avisaba nada, porque la fuente traía «algo»."""
+    n = len(diag["resenas_perdidas"])
+    if n >= minimo and n > parte * diag["resenas"]:
+        res.aviso = f"{n} de {diag['resenas']} reseñas con un titular que no se entiende, p. ej. «{diag['resenas_perdidas'][0]}»"
 
 
 def _entrada(cfg, comp, res, diag, hoy, titulo, enlace, fecha, cats, contenido, extracto, destacada=None) -> None:
@@ -562,6 +595,9 @@ def _entrada(cfg, comp, res, diag, hoy, titulo, enlace, fecha, cats, contenido, 
     patrones = [p for k, lista in comp["patrones_categoria"].items() if k in cats_min for p in lista] + list(comp["patrones"])
     if not any(pat.search(titulo) for pat in patrones):
         diag["sin_patron"] += 1
+        if _RX_RESENA.search(titulo):
+            diag["resenas_perdidas"].append(titulo)
+    diag["resenas"] += bool(_RX_RESENA.search(titulo))
     for pat in patrones:
         m = pat.search(titulo)
         if not m:
@@ -658,7 +694,7 @@ def leer_wp_rest(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     if inicio:
         params["after"] = f"{inicio.isoformat()}T00:00:00"
     comp = _comp(cfg)
-    diag = {"http": None, "bytes": 0, "entradas": 0, "sin_patron": 0}
+    diag = {"http": None, "bytes": 0, "entradas": 0, "sin_patron": 0, "resenas": 0, "resenas_perdidas": []}
     res.fin = "tope"
     for n in range(1, int(w.get("max_paginas", 60)) + 1):
         url = f"{base}{'&' if '?' in base else '?'}" + "&".join(f"{k}={quote(str(v), safe=',:')}" for k, v in {**params, "page": n}.items())
@@ -704,6 +740,7 @@ def leer_wp_rest(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             res.fin = "fecha"
             break
     _seguir_detalles(nav, cfg, res, hoy, desde)
+    avisar_perdidas(res, diag)
     if not res.items:
         res.detalle = (res.detalle + " " + detalle_vacia(diag)).strip()
     return res

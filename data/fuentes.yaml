@@ -49,7 +49,7 @@ patrones_noticias: &noticias
   # "X Announces ‘Y’ New Album"
   - '(?i)^{{ART}}\s+{{VERBO}}\s+{{T}}\s*(?:new\s+|debut\s+|studio\s+)*(?:album|LP|record)\b'
   # "X share video for … from upcoming album ‘Y’"
-  - '(?i)^{{ART}}\s+(?:share|unveil|drop|release|launch|unleash|premiere|debut|reveal|stream|issue|celebrate)s?\b.*?\bfrom\s+(?:the\s+|their\s+|his\s+|her\s+)?(?:upcoming|forthcoming|new|debut|latest|next)\s+(?:\w+\s+)?(?:album|record|LP)\s+{{T}}'
+  - '(?i)^{{ART}}\s+(?:share|unveil|drop|release|launch|unleash|premiere|debut|reveal|stream|issue|celebrate)s?\b.*?\b(?:from|ahead\s+of)\s+(?:the\s+|their\s+|his\s+|her\s+)?(?:upcoming|forthcoming|new|debut|latest|next)\s+(?:\w+\s+)?(?:album|record|LP)\s+{{T}}'
   # Notas de prensa en mayúsculas: "SAXON RETURN WITH 25TH STUDIO ALBUM GODS OF THUNDER ARRIVING JANUARY 22"
   - '(?i)^{{ART}}\s+(?:announce|return\s+with|release|reveal|unveil)s?\s+(?:their\s+|new\s+|\d+(?:st|nd|rd|th)\s+)*(?:studio\s+|live\s+|debut\s+)?album\s+[“"‘]?\s*(?P<titulo>[^”"’\n]+?)\s*[”"’]?\s+(?:arriving|out|due|available|coming|released?)\b'
 
@@ -96,11 +96,14 @@ fuentes:
   urls: [https://savingcountrymusic.com/wp-json/wp/v2/posts]
   # 12-dic: REST de WordPress en lugar de feed/?paged=N (comprobado en vivo: JSON 200, robots.txt lo permite, `after=2025-01-01` filtra la ventana)
   wp_rest: {per_page: 100, max_paginas: 60, categorias_nombre: [Reviews], despues: "2025-01-01"}      # F1-22 (categoría Reviews, medida: 2.816 entradas de 10.161); F1-11: 1.254 entradas desde 2025 ≈ 13 peticiones
-  filtro: '^Album Review'
+  filtro: '^(?:Album )?Review\b'
   patrones:
-    - '^Album Review\s*[–-]\s*(?P<artista>.+?)\s*[–-]\s*{{T}}'
+    - '^(?:Album )?Review\s*[–-]\s*(?P<artista>.+?)\s*[–-]\s*{{T}}'
+    # N9.591: casi todas van en posesivo, «Album Review – Ashley Monroe’s “Dear Nashville”»: se perdían 176 de 221
+    - '^(?:Album )?Review\s*[–-]\s*(?P<artista>[^“"\n]+?)(?:(?<=s)[’'']|[’'']s)?(?:\s+(?:\w+\s+)?Album)?\s+“(?P<titulo>[^”\n]+)”'
+    - '^(?:Album )?Review\s*[–-]\s*(?P<artista>[^“"\n]+?)\s*\((?P<titulo>Self-Titled)\)'
   detalle:                      # la nota (X/10) solo está en la página de la reseña
-    max: 80
+    max: 300
     texto: {selector: article}
     campos: {nota: *nota_10}
 
@@ -294,7 +297,8 @@ fuentes:
   wp_rest: {per_page: 100, max_paginas: 40, categorias_nombre: [Reviews], imagen_destacada: true}
   filtro: '^REVIEW:'
   patrones:
-    - '^REVIEW:\s*(?P<artista>[^“"‘\n]+?)\s+{{T}}\s*$'
+    - '^REVIEW:\s*(?P<artista>[^“"‘\n]+?)\s+{{T}}\s*(?:[–-]\s*Vol\.? ?\d+)?\s*$'
+    - '(?i)^REVIEW:\s*(?P<artista>[^“"‘\n]+?)\s*[–-]\s*(?P<titulo>self-titled)\s*$'
 
 # ============================================================ HARD ROCK / AOR
 - id: heavyharmonies
@@ -390,7 +394,9 @@ fuentes:
     marcas: {"em, i": "«»", "strong, b": ["**", "**"]}
   cabecera_fecha: '^\*\*\s*(?P<fecha>{{MES}}\s+\d{1,2},\s+\d{4})\s*\*\*'
   patrones:
-    - '^(?P<artista>[^«\n*]+?)\s+[-–]\s+«(?P<titulo>[^»]+)»\s*(?P<extra>[^(\n]*?)\s*(?:\((?P<sello>[^)\n]+)\))?\s*$'
+    - '^(?P<artista>[^«\n*]+?)\s+[-–]\s*«\s*(?P<titulo>[^»]+)»\s*(?P<extra>[^(\n]*?)\s*(?:\((?P<sello>[^)\n]+)\))?\s*$'
+    # N9.592: los que no llevan el título en cursiva (New Found Glory - Listen Up! (Pure Noise)); sin EP ni reediciones
+    - '^(?P<artista>[^«»\n*(]+?)\s+-\s+(?P<titulo>(?![^\n]*(?:Re-?Release|Re-?issue|\bEP\b))[^«»\n(]+?)\s+\((?P<sello>[^)\n]+)\)[^\S\n]*$'
 
 - id: sleazeroxx
   activa: false
@@ -507,7 +513,7 @@ fuentes:
   # Las fechas van en una celda que abarca varias filas: fija la fecha de las siguientes.
   cabecera_fecha: '^\s*(?P<fecha>{{MES}}\s+\d{1,2})\s*\|'
   patrones:
-    - '^(?:\s*{{MES}}\s+\d{1,2}\s*\|)?\s*(?P<artista>[^|«\n]+?)\s*\|\s*«(?P<titulo>[^»]+)»\s*\|\s*(?P<genero>[^|\n]*?)\s*\|\s*(?P<sello>[^|\n]*?)\s*(?:\||$)'
+    - '^(?:\s*{{MES}}\s+\d{1,2}\s*\|)?\s*(?P<artista>[^|«\n]+?)\s*\|\s*«(?P<titulo>[^»]+)»[^\S\n]*(?:\|[^\S\n]*(?P<genero>[^|\n]*?)[^\S\n]*)?(?:\|[^\S\n]*(?P<sello>[^|\n]*?)[^\S\n]*)?(?:\||$)'      # N9.592: género y sello pueden faltar («Kula Shaker | «Wormslayer»»)
 
 - id: pitchfork_proximos
   nombre: Pitchfork – guía de próximos discos
@@ -537,7 +543,7 @@ fuentes:
     marcas: {"em, i": "«»", "h2, h3, h4": ["##", ""]}
   cabecera_fecha: '^##\s*(?P<fecha>\d{1,2}\s+{{MES}}\s+\d{4})\s*$'
   patrones:
-    - '^(?P<artista>[^–«\n#]+?)\s*–\s*«\s*(?P<titulo>[^»]+?)\s*»\s*(?P<tipo>EP)?\s*$'
+    - '^(?P<artista>[^–«\n#]+?)(?:\s*–\s*|\s+-\s*)«\s*(?P<titulo>[^»\n]+?)\s*»[^\S\n]*(?P<tipo>EP)?[^\S\n]*$'      # N9.592: también con guion corto (Flower Face - «Kill the Muse»)
 
 - id: anydecentmusic
   nombre: Any Decent Music – agregador de crítica
@@ -775,7 +781,7 @@ fuentes:
     - '(?i)^{{ART}}\s+(?:To\s+Release|Will\s+Release|Sets?|Completes?|Finishes)\s+{{T}}\s*(?:\w+\s+)?Album\b'
     - '(?i)^{{ART}}\s+{{VERBO}}\b[^“"‘''\n]*?\b(?:album|LP|record|full-length)\b[,:]?\s*{{T}}'
     - '(?i)^{{ART}}\s+{{VERBO}}\s+{{T}}\s*(?:new\s+|debut\s+|studio\s+)*(?:album|LP|record)\b'
-    - '(?i)^{{ART}}\s+(?:share|unveil|drop|release|launch|unleash|premiere|debut|reveal|stream|issue)s?\b.*?\bfrom\s+(?:the\s+|their\s+|his\s+|her\s+)?(?:upcoming|forthcoming|new|debut|latest|next)\s+(?:\w+\s+)?(?:album|record|LP)\s+{{T}}'
+    - '(?i)^{{ART}}\s+(?:share|unveil|drop|release|launch|unleash|premiere|debut|reveal|stream|issue)s?\b.*?\b(?:from|ahead\s+of)\s+(?:the\s+|their\s+|his\s+|her\s+)?(?:upcoming|forthcoming|new|debut|latest|next)\s+(?:\w+\s+)?(?:album|record|LP)\s+{{T}}'
     # "... Music Video For 'Song' From 'Album' Album"
     - '(?i)^{{ART}}\s+(?:share|unveil|drop|release|launch|premiere|debut|reveal|stream)s?\b.*?\bFrom\s+(?:Upcoming\s+|Forthcoming\s+|New\s+)?{{T}}\s+(?:\w+\s+)?Album\b'
 
@@ -810,7 +816,7 @@ fuentes:
   patrones:
     - '(?i)^{{ART}}\s+{{VERBO}}\b[^“"‘\n]*?\b(?:album|LP|record|full-length)\b[,:]?\s*{{T}}'
     - '(?i)^{{ART}}\s+{{VERBO}}\s+{{T}}\s*(?:new\s+|debut\s+|studio\s+)*(?:album|LP|record)\b'
-    - '(?i)^{{ART}}\s+(?:share|unveil|drop|release|launch|unleash|premiere|debut|reveal|stream|issue)s?\b.*?\bfrom\s+(?:the\s+|their\s+|his\s+|her\s+)?(?:upcoming|forthcoming|new|debut|latest|next)\s+(?:\w+\s+)?(?:album|record|LP)\s+{{T}}'
+    - '(?i)^{{ART}}\s+(?:share|unveil|drop|release|launch|unleash|premiere|debut|reveal|stream|issue)s?\b.*?\b(?:from|ahead\s+of)\s+(?:the\s+|their\s+|his\s+|her\s+)?(?:upcoming|forthcoming|new|debut|latest|next)\s+(?:\w+\s+)?(?:album|record|LP)\s+{{T}}'
 
 - id: punkrocktheory
   nombre: Punk Rock Theory – noticias
@@ -826,7 +832,7 @@ fuentes:
   patrones:
     - '(?i)^{{ART}}\s+{{VERBO}}\b[^“"‘\n]*?\b(?:album|LP|record|full-length)\b[,:]?\s*{{T}}'
     - '(?i)^{{ART}}\s+{{VERBO}}\s+{{T}}\s*(?:new\s+|debut\s+|studio\s+)*(?:album|LP|record)\b'
-    - '(?i)^{{ART}}\s+(?:share|unveil|drop|release|launch|unleash|premiere|debut|reveal|stream|issue)s?\b.*?\bfrom\s+(?:the\s+|their\s+|his\s+|her\s+)?(?:upcoming|forthcoming|new|debut|latest|next)\s+(?:\w+\s+)?(?:album|record|LP)\s+{{T}}'
+    - '(?i)^{{ART}}\s+(?:share|unveil|drop|release|launch|unleash|premiere|debut|reveal|stream|issue)s?\b.*?\b(?:from|ahead\s+of)\s+(?:the\s+|their\s+|his\s+|her\s+)?(?:upcoming|forthcoming|new|debut|latest|next)\s+(?:\w+\s+)?(?:album|record|LP)\s+{{T}}'
 
 # ============================================================ RADAR DE ARTISTAS
 # Idea de Thrasher2020/home-assistant-upcoming-music-releases: todos los álbumes de
@@ -998,7 +1004,8 @@ fuentes:
     selector: article
     marcas: {"em, i": "«»", "strong, b": ["**", "**"]}
   patrones:
-    - '^\**(?:MOST ESSENTIAL –\**\s*\**)?(?P<artista>[^–«\n*]{2,60}?)\s*–\s*«\s*(?P<titulo>[^»]+?)\s*»\s*\**\s*$'
+    # N9.592: la segunda mitad de la lista lleva viñeta, negritas partidas y «(review)» detrás
+    - '^[*•\s]*(?:MOST ESSENTIAL\s*\**\s*–\**\s*\**)?(?P<artista>[^–«\n*•]{2,60}?)\s*\**\s*–\s*\**\s*«\**\s*(?P<titulo>[^»\n*]+?)\s*\**»[^\S\n]*\**[^\S\n]*(?:–[^\S\n]*)?(?:\((?:read )?review\))?[^\S\n]*\**$'
 
 - id: scm_nominados
   nombre: Saving Country Music – Album of the Year nominees
