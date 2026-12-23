@@ -20,3 +20,11 @@ def test_el_reparto_no_deja_fuera_ningun_fichero_con_pruebas():
 def test_la_tabla_dice_lo_que_no_se_probo():
     t = m.tabla([{"fichero": "a.py", "cazadas": 3, "escapadas": 1, "sin_probar": 0, "funciones": {"f": 1}}, {"fichero": "b.py", "cazadas": 0, "escapadas": 0, "sin_probar": 9, "fallo": "sin tiempo"}])
     assert t.startswith("**75 % de las roturas las caza alguna prueba** (3 de 4; 9 sin probar") and "| b.py | 0 | 0 | — | sin tiempo |" in t and "| a.py | 3 | 1 | 75 | f 1 |" in t
+
+
+def test_la_tabla_ensena_las_pruebas_apartadas_y_la_copia_lleva_lo_que_piden():
+    """23-dic: enriquecer.py salía al 1 % porque sus pruebas de punta a punta no podían funcionar en la copia, y no se decía."""
+    t = m.tabla([{"fichero": f, "cazadas": 1, "escapadas": 0, "apartadas": ["tests/test_x.py::test_a"]} for f in ("a.py", "b.py")])
+    assert t.endswith("- tests/test_x.py::test_a: 2") and "apartadas" not in m.tabla([{"fichero": "a.py", "cazadas": 1, "escapadas": 0, "apartadas": []}])
+    w = (RAIZ / ".github/workflows/mutacion.yml").read_text(encoding="utf-8")
+    assert w.index("data/mapeo_etiquetas.csv") < w.index("mkdir -p data/cache") < w.index("scripts/mutacion.py --minutos")

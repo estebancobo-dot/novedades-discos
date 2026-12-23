@@ -54,6 +54,11 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt -r requirements-dev.txt mutmut==3.10.0
+      - name: Lo que las pruebas de punta a punta piden y no está en main
+        run: |
+          git fetch -q --depth=1 origin datos
+          git show FETCH_HEAD:data/mapeo_etiquetas.csv > data/mapeo_etiquetas.csv
+          mkdir -p data/cache
       - name: Romper y probar
         env:
           FICHEROS: ${{ matrix.ficheros }}
