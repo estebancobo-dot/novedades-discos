@@ -371,3 +371,18 @@ def test_el_mismo_disco_con_el_artista_o_el_titulo_escrito_de_otra_manera():
     assert (r["titulo"], r["fecha"]) == ("Returning to Myself", "2025-10-24")
     (r,), _ = unir_duplicados([disco("a", "John Elefante", "Stories", "2026-10-25"), disco("b", "Elefante, John", "Stories", "2026-08-07", mbid="m1")])
     assert r["artista"] == "John Elefante"
+
+
+def test_una_errata_de_la_revista_no_hace_otro_disco():
+    """N9.610: 14 discos salían dos veces por una letra («Live from Balise Session»). Se queda el título de MusicBrainz."""
+    def par(t1, t2, f1="2025-05-23", f2="2025-08-17", m1="m1", m2=None):
+        r, n = unir_duplicados([{**disco("a", "Gary Moore", t1, f1), "mbid": m1}, {**disco("b", "Gary Moore", t2, f2), "mbid": m2}])
+        return n, r[0]["titulo"]
+    for bueno, malo in (("Live from Baloise Session", "Live from Balise Session"), ("Tanzneid", "Tanzeid"), ("Boots No. 3: The Hickory Show", "Boots 3: The Hickory Show"),
+                        ("The Dublin Sessions 2", "The Dublin Session 2"), ("Strange Things Happening", "Strange Things Happen"), ("I Used to Be Down", "I Use To Be Down")):
+        assert par(bueno, malo) == (1, bueno)
+    for uno, otro in (("The Red Box", "The Blue Box"), ("Panther Tracks, Vol. 1", "Panther Tracks Vol. 2"), ("Nightshift Tapes One", "Nightshift Tapes Two"),
+                      ("Songs You’ll Never Find", "Songs You’ll Never Hear"), ("Year of the Dog", "Year of the Dogs of War"), ("Live at Home", "Life at Home")):
+        assert par(uno, otro)[0] == 0
+    assert par("Encoder", "Decoder", m2="m2")[0] == 0                  # MusicBrainz conoce los dos: son dos discos
+    assert par("Live from Baloise Session", "Live from Balise Session", f2="2026-08-17")[0] == 0          # un año después: ante la duda, dos

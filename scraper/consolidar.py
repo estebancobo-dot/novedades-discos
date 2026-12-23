@@ -15,6 +15,8 @@ import os
 import re
 from collections import defaultdict
 
+from rapidfuzz.distance import Levenshtein
+
 from .config import cargar_yaml, ruta
 from .fusion import de_relleno
 from .resenas import completar_resenas
@@ -171,6 +173,26 @@ def _mismo_con_subtitulo(d: dict, q: dict, entre: int | None, dias: int, equival
     return bool(x) and x <= y and not any(w.isdigit() for w in y - x)
 
 
+def _con_errata(a: dict, b: dict, entre: int | None, dias: int) -> bool:
+    """N9.610: una revista escribió mal una palabra del título («Live from Balise Session», «The Teadrop Throbs», «Tanzeid»): las demás son iguales y esa
+    cambia en dos letras como mucho. Nunca si MusicBrainz conoce los dos («Encode» y «Decode») ni si lo que cambia es un número, «live», «acoustic»…"""
+    if entre is not None and entre > dias or a.get("mbid") and b.get("mbid") or normalizar(a.get("artista")) != normalizar(b.get("artista")):
+        return False
+    x, y = (re.sub(r"\bno (?=\d)", "", canon(d.get("titulo"))).split() for d in (a, b))          # «Boots No. 3» = «Boots 3»
+    if not x or len(x) != len(y):
+        return False
+    cambia = [(m, n) for m, n in zip(x, y) if m != n]
+    if len(cambia) != 1:
+        return not cambia
+    corta, larga = sorted(cambia[0], key=len)
+    if len(corta) >= 4 and larga in (corta + "s", corta + "ing"):          # «The Dublin Session(s) 2», «Strange Things Happen(ing)»
+        return True
+    if not (corta + larga).isalpha() or {corta, larga} & (NUMERALES | set(CIFRAS) | DISTINTIVAS):
+        return False
+    letras = Levenshtein.distance(corta, larga)
+    return len(larga) >= 6 and letras <= 2 or len(larga) >= 4 and letras == 1 and len(x) >= 4
+
+
 def _con_el_titulo_simple(res: dict, a: dict, b: dict) -> dict:
     """«Returning to Myself» y su «(Commentary Album)» son una ficha: se queda el nombre y la fecha del disco, no los de la edición."""
     corto, largo = sorted((a, b), key=lambda x: len(x.get("titulo") or ""))
@@ -191,7 +213,7 @@ def _dos_fichas_del_mismo(a: dict, b: dict, entre: int | None, equivalentes: dic
     return ta == tb and len(ta.split()) >= 3 and entre is not None and entre <= 90 and len(corto) >= 5 and f" {corto} " in f" {largo} "
 
 
-def _unir_variantes(discos: list[dict], umbral: float, dias: int, dias_identico: int, dias_subtitulo: int, equivalentes: dict | None) -> tuple[list[dict], int]:
+def _unir_variantes(discos: list[dict], umbral: float, dias: int, dias_identico: int, dias_subtitulo: int, equivalentes: dict | None, dias_errata: int = 240) -> tuple[list[dict], int]:
     """N9.606: segunda vuelta, con los que quedan: el mismo artista escrito de otra manera, o el mismo título con otra forma. Dos que MusicBrainz separa,
     solo si son dos fichas del mismo (_dos_fichas_del_mismo)."""
     por_palabra, lista, uniones = defaultdict(list), list(discos), 0
@@ -220,7 +242,7 @@ def _unir_variantes(discos: list[dict], umbral: float, dias: int, dias_identico:
                     continue
                 ta, tb = (canon(x.get("titulo"), equivalentes).replace(" ", "") for x in (a, b))
                 igual = bool(ta) and ta == tb and (entre is None or entre <= dias_identico)
-                if igual or (entre is None or entre <= dias) and _mismo_titulo(a, b, umbral, entre, equivalentes) or _mismo_con_subtitulo(a, b, entre, dias_subtitulo, equivalentes):
+                if igual or (entre is None or entre <= dias) and _mismo_titulo(a, b, umbral, entre, equivalentes) or _mismo_con_subtitulo(a, b, entre, dias_subtitulo, equivalentes) or _con_errata(a, b, entre, dias_errata):
                     lista[j], lista[i] = _con_el_titulo_simple(fusionar(b, a), a, b), None
                     uniones += 1
                     break
