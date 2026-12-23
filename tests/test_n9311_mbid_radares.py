@@ -142,7 +142,8 @@ def test_aviso_si_una_fase_tarda_mucho_mas_que_la_ultima_vez():
 
 
 def test_el_sencillo_que_se_llama_como_el_album_no_ocupa_su_sitio(tmp_path):
-    """N9.603: «Arion – Like The Phoenix I Will Rise» (febrero de 2025) se quitaba porque MusicBrainz solo tenía su sencillo de enero."""
+    """N9.603: MusicBrainz solo tiene el sencillo de adelanto y el disco del mismo nombre sale semanas después. (Con «Arion – Like The Phoenix I Will Rise» era mentira:
+    un calendario anunció el sencillo como disco; eso lo quita `consolidar.canciones_sueltas`.)"""
     import datetime as dt
 
     from scraper.musicbrainz import MusicBrainz

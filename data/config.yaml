@@ -201,6 +201,7 @@ reglas:
   # Si tantas fuentes distintas reseñan el disco, es un álbum aunque Deezer diga "single" o "EP" (suele haber
   # encontrado el sencillo de adelanto con el mismo título: Kris Barras Band, Dave Hill… 29-nov).
   resenas_que_confirman_album: 2
+  cancion_de_otro_disco: {dias: 120, canciones_min: 5}      # N9.603: medido el 23-dic: 6 discos en todo el catálogo, los 6 eran el sencillo
   dias_adelanto: 21           # N9.603: un «single» de MusicBrainz que salió 21 días o más antes que el disco del mismo nombre es su adelanto, no el disco
   # Titulares de noticia que no son discos (estreno de una canción, fichaje por un sello, anuncio…): se descartan
   # con su motivo. Buscado en artista y título (Twangville "X – a Premiere from Y", KLOF "… signs to Domino").
