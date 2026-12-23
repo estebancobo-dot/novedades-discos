@@ -264,7 +264,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       PASOS = Math.max(0, (e.state && e.state.app) || 0);
       // N9.113: «atrás» que solo cierra la ficha (la dirección de la lista no cambió) NO repinta: antes se tiraba la lista entera y se rehacía con la primera tanda
       // (99 → 30 tarjetas, scroll a 0 y otra vez abajo: un destello de ~400 ms al cerrar con el botón o el gesto de atrás)
-      const antes = urlEstado(); leerURL();
+      const antes = urlEstado(); leerURL(); RANGO_PREVIO = null;      // N9.578: al volver, la dirección manda: sin esto, otras fechas apagaban «Destacados»
       const igual = urlEstado() === antes && $("#contenido").childElementCount && !$("#contenido[aria-busy]") && VISTAS.actual?.ok;
       $("#q").value = estado.q; if (!igual) conTransicion(actualizar);
       const h = location.hash.match(/disco=([^&]+)/);

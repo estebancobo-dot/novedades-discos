@@ -88,7 +88,8 @@ function focoEncabezado() {
 function conTransicion(fn) {
   const ok = document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!ok) { fn(); return; }
-  try { document.startViewTransition(fn); } catch (e) { fn(); }
+  try { document.startViewTransition(fn).ready.catch(() => {}); }      // si otra la adelanta, el navegador la salta y avisa con un rechazo: no es un error
+  catch (e) { fn(); }
 }
 function irArtista(nombre) {
   nuevoPaso();

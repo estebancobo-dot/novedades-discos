@@ -585,6 +585,7 @@ main#contenido { min-height: 100vh; }
 .secciones .contador-nav { position: absolute; top: 4px; left: calc(50% + 8px); min-width: 18px; height: 18px; padding: 0 5px;
   border-radius: 9px; background: var(--acento); color: var(--acento-tinta); font-size: 13px; line-height: 18px; }
 @media (max-width: 759px) {
+  html { scroll-padding-bottom: calc(68px + env(safe-area-inset-bottom)); }      /* lo que se elige con el teclado no queda detrás de la barra (N9.578) */
   .secciones { position: fixed; left: 0; right: 0; bottom: 0; padding-bottom: env(safe-area-inset-bottom); }
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
