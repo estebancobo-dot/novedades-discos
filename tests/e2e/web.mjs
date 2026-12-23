@@ -3213,7 +3213,7 @@ if (corre('C')) {
   // X132 (F2): la medida de fluidez existe, mide lo prometido, tiene presupuesto escrito y corre en Pruebas
   {
     const fl = ARCH('../tests/e2e/fluidez.cjs'), pres = fs.readFileSync(path.join(raizRepo, 'data/presupuesto_rendimiento.yaml'), 'utf8'), wf = fs.readFileSync(path.join(raizRepo, '.github/workflows/pruebas.yml'), 'utf8');
-    const claves = ['rotas', 'destellos', 'recreadas_nav', 'recreadas_carga', 'previa_invalida', 'salto_px', 'cls_milli', 'lcp_ms', 'pasos_pintado', 'scroll_250_pct_min', 'scroll_1s_pct_min', 'scroll_3s_pct_min', 'scroll_kb', 'loaf_ms', 'ficha_portada_ms', 'evento_ms'];
+    const claves = ['rotas', 'destellos', 'recreadas_nav', 'recreadas_carga', 'previa_invalida', 'salto_px', 'cls_milli', 'lcp_ms', 'pasos_pintado', 'scroll_250_pct_min', 'scroll_1s_pct_min', 'scroll_3s_pct_min', 'scroll_fotos', 'loaf_ms', 'ficha_portada_ms', 'evento_ms'];
     const faltan = claves.filter(k => !new RegExp(`^fluidez_${k}\\w*:\\s*\\d+`, 'm').test(pres));
     comprobar(faltan.length === 0 && /long-animation-frame/.test(fl) && /MutationObserver/.test(fl) && /destellos/.test(fl) && /scroll_rapido/.test(fl) && /fluidez\.cjs/.test(wf),
       `N9.94 (F2): fluidez.cjs mide destellos, imágenes recreadas, saltos, cobertura tras el scroll rápido y LoAF; presupuesto escrito (faltan: ${faltan.join(', ') || 'ninguno'}) y corre en Pruebas`, 'X132');
