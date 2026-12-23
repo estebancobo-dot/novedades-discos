@@ -12,15 +12,18 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def test_la_web_usa_la_copia_propia_y_quita_el_respaldo(tmp_path, monkeypatch):
     monkeypatch.setattr(web.comun, "ruta", lambda r: str(tmp_path / r))
-    dz = "https://cdn-images.dzcdn.net/images/cover/" + "b" * 32 + "/250x250-000000-80-0-0.jpg"
-    sin_copia = web._portadas(None, {"portada": dz})
-    assert sin_copia[0] == dz
-    propia = portadas.ruta_propia(dz)
+    foto = "https://americanahighways.org/wp-content/uploads/a.jpg"
+    assert web._portadas(foto, None)[0] == foto
+    propia = portadas.ruta_propia(foto)
     os.makedirs(os.path.dirname(tmp_path / "site" / propia))
     (tmp_path / "site" / propia).write_bytes(b"x")
-    peq, gra = web._portadas(None, {"portada": dz})
+    peq, gra = web._portadas(foto, None)
     assert peq == propia and gra                                    # la grande sigue siendo la remota (la ficha la pide detrás)
     assert web.portada_permitida(peq, ["cdn-images.dzcdn.net"]) == propia      # una copia propia nunca la cierra la lista de hosts
+    # N9.503: las condiciones de Deezer prohíben guardar copia: aunque quede una vieja, su foto se enseña desde Deezer
+    dz = "https://cdn-images.dzcdn.net/images/cover/" + "b" * 32 + "/250x250-000000-80-0-0.jpg"
+    (tmp_path / "site" / portadas.ruta_propia(dz)).write_bytes(b"x")
+    assert web._portadas(None, {"portada": dz})[0] == dz and "500w" in web.srcset_portada(dz)
 
 
 def test_og_image_y_rss_con_direccion_completa(tmp_path, monkeypatch):
@@ -76,7 +79,7 @@ def test_publicar_no_despliega_discos_json_y_el_tamano_esta_en_la_config():
     sin = "\n".join(l for l in txt.splitlines() if not l.strip().startswith("#"))
     assert sin.index("python -m scraper.web") < sin.index("rm -f site/data/discos.json") < sin.index("upload-pages-artifact")
     cfg = yaml.safe_load(open(os.path.join(RAIZ, "data/config.yaml"), encoding="utf-8"))
-    assert cfg["portadas"]["propia_max_bytes"] <= 24_000 and cfg["web"]["previa_tarjetas"] >= 24
+    assert cfg["portadas"]["propia_lado"] >= 483 and cfg["portadas"]["propia_max_bytes"] <= 45_000 and cfg["web"]["previa_tarjetas"] >= 24
     from scraper.config import codigo_web
     app = codigo_web()
     assert not re.search(r"fetch\([^)]*discos\.json", app)                  # la web no lo pide nunca

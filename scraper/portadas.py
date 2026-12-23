@@ -21,6 +21,7 @@ from .punto_control import registrar_guardado
 CARPETA = "site/img/p"
 CARPETA_EXT = "site/img/ext"          # copias jpg de antes del 22-dic: si están, la nueva sale de ellas sin pedir nada
 SIN = "data/portadas_propias_sin.json"
+LADOS = "data/portadas_propias_lado.json"      # con qué lado se hizo cada copia: al subir propia_lado se rehacen solas (N9.596)
 
 
 def guardar_atomico(destino: str, datos: bytes) -> None:
@@ -58,9 +59,28 @@ def es_base(nombre: str) -> bool:
     return "-" not in nombre
 
 
+def se_puede_copiar(fuente: str | None, no_copiar) -> bool:
+    """N9.503: hay servicios cuyas condiciones prohíben guardar copia (Deezer): sus fotos se enseñan desde su sitio."""
+    host = urllib.parse.urlparse(fuente or "").netloc
+    return bool(fuente) and not any(host == h or host.endswith("." + h) for h in no_copiar or [])
+
+
 def url_de_descarga(fuente: str) -> str:
-    """De dónde bajar la imagen: Bandcamp tiene una mayor (_16 = 700 px); reducir desde ahí sale más nítido."""
-    return re.sub(r"^(https://f\d\.bcbits\.com/img/[a-z]?\d+)_\d+\.", r"\1_16.", fuente)
+    """De dónde bajar la imagen: Bandcamp tiene una mayor (_16 = 700 px) y WordPress guarda la original sin el «-250x250» del nombre (N9.596); reducir desde ahí sale más nítido."""
+    if "bcbits.com" in fuente:
+        return re.sub(r"^(https://f\d\.bcbits\.com/img/[a-z]?\d+)_\d+\.", r"\1_16.", fuente)
+    return re.sub(r"-\d{2,4}x\d{2,4}(\.\w{3,4})$", r"\1", fuente)
+
+
+def mejorables(discos: list[dict], existentes: set[str], hechas: dict[str, int], lado: int, no_copiar=()) -> list[tuple[str, str]]:
+    """N9.596: las copias en uso que se hicieron con un lado menor que el de ahora: se bajan otra vez y se reescriben con el mismo nombre (nunca se quedan sin foto)."""
+    cola: dict[str, str] = {}
+    for d in sorted(discos, key=lambda x: str(x.get("fecha") or ""), reverse=True):
+        f = fuente_pequena(d.get("portada"), d.get("deezer"))
+        n = nombre_propia(f or "")
+        if se_puede_copiar(f, no_copiar) and n in existentes and int(hechas.get(n) or 0) < lado:
+            cola.setdefault(n, f)
+    return [(f, n) for n, f in cola.items()]
 
 
 def a_webp(datos: bytes, lado: int, max_bytes: int, calidades=(78, 68, 58, 48, 40)) -> bytes:
@@ -88,8 +108,7 @@ def pendientes(discos: list[dict], existentes: set[str], sin: dict, hoy: dt.date
     cola: dict[str, str] = {}
     for d in sorted(discos, key=lambda x: str(x.get("fecha") or ""), reverse=True):
         f = fuente_pequena(d.get("portada"), d.get("deezer"))
-        host = urllib.parse.urlparse(f or "").netloc
-        if not f or any(host == h or host.endswith("." + h) for h in no_copiar):
+        if not se_puede_copiar(f, no_copiar):
             continue
         n = nombre_propia(f)
         if n not in existentes and not (sin.get(n) and (hoy - dt.date.fromisoformat(sin[n])).days < reintento_dias):
@@ -104,44 +123,60 @@ def copiar(discos: list[dict], cfg: dict, nav, hoy: dt.date) -> int:
     sin = json.load(open(ruta(SIN), encoding="utf-8")) if os.path.exists(ruta(SIN)) else {}
     registrar_guardado(ruta(SIN), sin, indent=0, sort_keys=True)      # N9.536: si se para la fase, lo apuntado no se pierde
     existentes = {f[:-5] for f in os.listdir(carpeta) if f.endswith(".webp") and es_base(f[:-5])}
+    lado, lados = int(pc.get("propia_lado", 400)), json.load(open(ruta(LADOS), encoding="utf-8")) if os.path.exists(ruta(LADOS)) else {}
+    registrar_guardado(ruta(LADOS), lados, indent=0, sort_keys=True)
     cola = pendientes(discos, existentes, sin, hoy, int(pc.get("reintento_dias", 60)), pc.get("no_copiar") or [])
-    print(f"Portadas de revistas y Bandcamp: {len(existentes)} copiadas, {len(cola)} por copiar", flush=True)
+    otra_vez = mejorables(discos, existentes, lados, lado, pc.get("no_copiar") or [])
+    print(f"Portadas de revistas y Bandcamp: {len(existentes)} copiadas, {len(cola)} por copiar, {len(otra_vez)} por hacer más grandes", flush=True)
+    cola += otra_vez
     hechas, parados = 0, set()
     for fuente, n in cola[: int(pc.get("max_por_ejecucion", 600))]:
         host, antigua = urllib.parse.urlparse(fuente).netloc, ruta(f"{CARPETA_EXT}/{hashlib.sha1(fuente.encode()).hexdigest()[:16]}.jpg")
         try:
-            if os.path.exists(antigua):
+            vieja = os.path.exists(antigua) and n not in existentes
+            if vieja:
                 with open(antigua, "rb") as f:
                     datos = f.read()
             elif host in parados:
                 continue
             else:
-                r = nav.flujo(url_de_descarga(fuente))
+                grande = url_de_descarga(fuente)
+                try:
+                    r = nav.flujo(grande)
+                except EstadoHTTP as e:
+                    if grande == fuente or e.estado not in (400, 404, 410):
+                        raise
+                    r = nav.flujo(fuente)                 # el original ya no está: la que enlaza la revista
                 try:
                     datos = r.content
                 finally:
                     r.close()
-            base = a_webp(datos, int(pc.get("propia_lado", 400)), int(pc.get("propia_max_bytes", 24_000)))
-            for lado in pc.get("propias_variantes") or []:          # N9.595: antes que la base, para que un corte no deje una portada sin su miniatura (la web la pedía y era un 404)
-                guardar_atomico(os.path.join(carpeta, f"{n}-{lado}.webp"), miniatura(base, int(lado), pc))
+            base = a_webp(datos, lado, int(pc.get("propia_max_bytes", 24_000)))
+            for v in pc.get("propias_variantes") or []:          # N9.595: antes que la base, para que un corte no deje una portada sin su miniatura (la web la pedía y era un 404)
+                guardar_atomico(os.path.join(carpeta, f"{n}-{v}.webp"), miniatura(base, int(v), pc))
             guardar_atomico(os.path.join(carpeta, f"{n}.webp"), base)
+            lados[n] = 0 if vieja else lado
             hechas += 1
         except Prohibido:                                  # robots.txt lo veta
             sin[n] = hoy.isoformat()
+            lados.update({n: lado} if n in existentes else {})
         except Bloqueado as e:
             print(f"{e}: se para con ese sitio (se sigue en la próxima ejecución)")
             parados.add(host)
         except EstadoHTTP as e:
             if e.estado in (400, 404, 410):
                 sin[n] = hoy.isoformat()
+                lados.update({n: lado} if n in existentes else {})      # la copia que hay se queda como está
             elif e.estado == 503:
                 parados.add(host)
         except ValueError:                                 # llegó, pero no es una imagen o no cabe
             sin[n] = hoy.isoformat()
+            lados.update({n: lado} if n in existentes else {})
         except OSError:                                    # fallo de red pasajero: en la próxima
             pass
-    with escribir(ruta(SIN)) as f:
-        json.dump(sin, f, indent=0, sort_keys=True)
+    for r, x in ((SIN, sin), (LADOS, lados)):
+        with escribir(ruta(r)) as f:
+            json.dump(x, f, indent=0, sort_keys=True)
     return hechas
 
 
