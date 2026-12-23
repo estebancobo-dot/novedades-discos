@@ -219,16 +219,26 @@ def test_las_reglas_apuntan_todos_los_discos_y_guardan_bandcamp_cada_tantos(monk
     assert c.salida[0]["detectado"] == "2026-01-01" and set(c.previos) == {"ruby-hollow-disco-0", "solo-c"}          # lo publicado manda sobre lo recogido
 
 
+def test_la_ficha_lleva_las_canciones_y_la_pagina_de_bandcamp_y_no_mas_descripciones_del_tope(monkeypatch):
+    bc = BandcampFalso()
+    bc.disco = lambda *a: {"url": "https://r.bandcamp.com/album/x", "portada": "bc.jpg"}
+    d = disco({"enlaces": {"bandcamp": "https://r.bandcamp.com/album/x"}}, pistas=9)
+    d["items"] += [it(extra=f"Texto largo número {i} de la reseña", fuente="rev") for i in range(7)]
+    s = reglas([d], None, monkeypatch, bc=bc).salida[0]
+    assert (s["pistas"], s["portada"], len(s["descripciones"])) == (9, "bc.jpg", 5)
+    assert len(reglas([d], None, monkeypatch, bc=bc, rec={"descripciones_max": 2}).salida[0]["descripciones"]) == 2
+
+
 # ------------------------------------------------------------------ menciones
 def test_una_mencion_suma_su_fuente_al_disco_y_se_cuenta_por_fuente():
     c = contexto(reglas={}, salida=[], estado={"fuentes": {"rev": {}, "lis": {}}})
     c.salida = [{"artista": "Ruby Hollow", "titulo": "Long Gone", "fecha": "2026-11-06", "fuentes": [], "resenas": [], "etiquetas_originales": []}]
     m = lambda t, f: Item(f, "", "", mencion=t, url="u", fecha_publicacion=D(2026, 11, 10))
-    c.menciones = [m("Ruby Hollow shares Long Gone", "rev"), m("Nada que ver", "rev"), m("Ruby Hollow: Long Gone", "mix")]
+    c.menciones = [m("Ruby Hollow shares Long Gone", "rev"), m("Nada que ver", "rev"), m("Ruby Hollow: Long Gone", "mix"), m("Ruby Hollow drops Long Gone", "mix"), m("Otra cosa", "rev")]
     recoger.fase_menciones(c)
     assert [f["id"] for f in c.salida[0]["fuentes"]] == ["rev", "mix"] and c.salida[0]["primera_mencion"] == "2026-11-10"
-    assert c.sin_pareja == 1 and dict(c.men_fuente) == {"rev": {"total": 2, "emparejadas": 1, "sin_pareja": 1}, "mix": {"total": 1, "emparejadas": 1, "sin_pareja": 0}}
-    assert c.estado == {"fuentes": {"rev": {"menciones": {"total": 2, "emparejadas": 1, "sin_pareja": 1}}, "lis": {}}}
+    assert c.sin_pareja == 2 and dict(c.men_fuente) == {"rev": {"total": 3, "emparejadas": 1, "sin_pareja": 2}, "mix": {"total": 2, "emparejadas": 2, "sin_pareja": 0}}
+    assert c.estado == {"fuentes": {"rev": {"menciones": {"total": 3, "emparejadas": 1, "sin_pareja": 2}}, "lis": {}}}
 
 
 # ------------------------------------------------------------------ leer
@@ -240,11 +250,12 @@ def leer(monkeypatch, tmp_path):
 
     def f(respuestas, previo=None, discos=(), args=(), rec=None, fuentes=None, nav=None, **k):
         leidas = []
-        monkeypatch.setattr(datos_io, "leer", lambda c, t, d=None: list(discos))
+        monkeypatch.setattr(datos_io, "leer", lambda c, t, d=None: list(discos) if "rutas" in c and t == "disco" else 1 / 0)
         if previo is not None:
             (tmp_path / "estado.json").write_text(json.dumps({"fuentes": previo}), encoding="utf-8")
 
-        def leer_fuente(nav, fu, hoy, desde):
+        def leer_fuente(nav_, fu, hoy, desde):
+            assert (nav_, hoy) == (nav, HOY)
             leidas.append((fu["id"], fu.get("con_nota"), desde))
             r = respuestas[fu["id"]].pop(0)
             if isinstance(r, Exception):
@@ -315,6 +326,23 @@ def test_aviso_de_caida_e_historial_que_no_cuenta_dos_veces(leer):
     assert tramo["historial_items"] == antes["historial_items"] and "aviso_caida" not in tramo      # un tramo no se compara con la lectura entera
     inc = leer({"a": [ok("a")]}, previo={"a": antes}, args=["--refrescar"], incremental=True)
     assert inc.estado["fuentes"]["a"]["historial_items"][-1] == ["incremental", 1] and inc.estado["ejecucion"] == {"modo": "incremental"}
+
+
+def test_cuantas_fuentes_a_la_vez_y_por_donde_va(leer, monkeypatch):
+    hilos, avance, real = [], [], recoger.ThreadPoolExecutor
+    monkeypatch.setattr(recoger, "ThreadPoolExecutor", lambda max_workers: hilos.append(max_workers) or real(1))
+    monkeypatch.setattr(recoger, "volcar_unidades", lambda *a, **k: avance.append((*a, k["forzar"])))
+    rutas = {"rutas": {"cache_lecturas": "l", "estado_fuentes": "estado.json"}}
+    leer({"a": [ok("a")], "b": [ok("b")]}, config={**rutas, "peticiones": {"hilos_fuentes": 6}})
+    assert hilos == [6] and avance == [(1, 2, "fuentes", False), (2, 2, "fuentes", True)]
+    leer({"a": [ok("a")]}, config={**rutas, "peticiones": {}}, huella_ventana=["x"])
+    assert hilos == [6, 1]
+
+
+def test_el_aviso_de_caida_usa_los_limites_de_la_configuracion(leer):
+    antes = {"a": {"historial_items": [["completa", 40]]}}
+    f = lambda n, h, **k: leer({"a": [ok("a", n)]}, previo=antes, huella_ventana=[h], rec={"caida_fuente": k}).estado["fuentes"]["a"]["aviso_caida"]
+    assert f(25, 1) is None and f(25, 2, fraccion_minima=0.9) and f(2, 3, minimo_media=41) is None
 
 
 def test_las_resenas_con_la_nota_ya_guardada_no_se_vuelven_a_abrir(leer):
@@ -541,6 +569,26 @@ def test_bandcamp_se_lee_por_adelantado_mientras_haya_tope(enriquecer, monkeypat
     assert len(pedidas()) == 1
     monkeypatch.setattr(BCFalso, "bloqueado", "429")
     assert pedidas() == []
+
+
+def test_cuantos_hilos_y_por_donde_va_el_emparejado(enriquecer, monkeypatch):
+    from scraper import punto_control
+    hilos, avance, real = [], [], recoger.ThreadPoolExecutor
+    monkeypatch.setattr(recoger, "ThreadPoolExecutor", lambda max_workers: hilos.append(max_workers) or real(1))
+    monkeypatch.setattr(punto_control, "volcar_unidades", lambda *a, **k: avance.append((*a, k["forzar"])))
+    enriquecer(cand("Uno"), cand("Dos"), enr={"bandcamp": {"activo": True}})
+    assert sorted(hilos) == [1, 1] and avance == [(1, 2, "discos_mb", False), (2, 2, "discos_mb", True)]
+
+
+def test_unos_pocos_discos_raros_no_paran_la_carga_pero_muchos_si(enriquecer, monkeypatch, capsys):
+    monkeypatch.setattr(MBFalso, "buscar", lambda self, artista, titulo, *a, **k: (_ for _ in ()).throw(KeyError(titulo)) if titulo.startswith("mal") else {"rg": titulo})
+    malos, buenos = [cand(f"mal{i}") for i in range(21)], [cand(f"b{i}") for i in range(79)]
+    c = enriquecer(*malos[:20], *buenos)
+    assert malos[0]["mb"] is None and malos[0]["mb_artistas"] == [] and buenos[-1]["mb"] == {"rg": "b78"} and c.mb.guardados == 1
+    assert "::warning title=Discos sin emparejar por un error::20 de 99: a|mal0: KeyError: 'mal0' · a|mal1: KeyError: 'mal1' · " in capsys.readouterr().out
+    with pytest.raises(KeyError):                                          # 21 de 100: es un error nuestro
+        enriquecer(*malos, *buenos)
+    enriquecer(*malos, *buenos, rec={"max_discos_con_fallo": 0.21})       # el 21 % aún vale si así se configura
 
 
 def test_intercambiable_y_limite_de_la_prueba_rapida(enriquecer):
