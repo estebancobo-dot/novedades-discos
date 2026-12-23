@@ -33,6 +33,7 @@ entidades:
         canciones: {type: [array, 'null'], que: 'título, duración en segundos y popularidad en Deezer'}
         mbid: {type: [string, 'null'], pattern: '^[0-9a-f-]{36}$', que: identificador en MusicBrainz}
         mbid_artistas: {type: [array, 'null'], items: {type: string, pattern: '^[0-9a-f-]{36}$'}, que: une el disco con sus artistas}
+        artista_por_nombre: {type: boolean, que: el artista se encontró por su nombre (no por el disco) y se rehace en cada carga}
         enlaces: {type: [object, 'null'], additionalProperties: {type: string}, que: Spotify, Bandcamp, Discogs…}
         resenas: {type: [array, 'null'], que: ver la entidad reseña}
         listas_anuales: {type: [array, 'null'], items: {type: string}, que: listas de lo mejor del año en las que está}

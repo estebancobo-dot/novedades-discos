@@ -174,6 +174,8 @@ bloques:
     .github/workflows/pruebas.yml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: pytest, Playwright, axe, actionlint y zizmor. Queda un paso provisional del 19-dic (reclasificar los datos antes de probar)", tareas: [N9.518]}
     .github/workflows/publicar-rama.yml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "GitHub Actions. Corregido: repetía siempre 5 min de pruebas de navegador ya pasadas. La cola de fusión de GitHub (merge queue) haría lo mismo, pero solo se ofrece a organizaciones", tareas: [N9.516]}
     .github/workflows/publicar.yml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "GitHub Pages con las acciones oficiales; comprueba la web publicada al final", tareas: []}
+    .github/workflows/mutacion.yml: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Lanza mutmut a mano en 14 montones y junta el resumen; no cambia ni publica nada", tareas: [N9.626]}
+    scripts/mutacion.py: {leido: 2026-12-23, veredicto: se_queda, alternativa: "mutmut 3.10 (librería mantenida) rompe el código; esto solo reparte los ficheros, elige sus pruebas y escribe la tabla. cosmic-ray pide un fichero de sesión por módulo", tareas: [N9.626]}
     .github/workflows/respaldo.yml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Rehecho con tar y gh release (sin código propio). git bundle guardaría también la historia, que pesa mucho más", tareas: [N9.326]}
     .github/workflows/semanal.yml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "GitHub Actions ya es el producto; quitado el 22-dic el paso de Claude. Lo repetido con el ensayo son dos pasos cortos"}
     .github/workflows/universo.yml: {leido: 2026-12-22, veredicto: se_queda, alternativa: "GitHub Actions; una vez al mes", tareas: []}
@@ -208,6 +210,7 @@ bloques:
     tests/e2e/pantallas/listados.spec.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Playwright Test; sustituye a matriz_vistas.cjs, que era un programa propio", tareas: [N9.565]}
     tests/e2e/pantallas/combinaciones.spec.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Playwright Test; la cuenta de los datos hace de juez. Existe fast-check para combinaciones al azar, pero aquí basta una semilla", tareas: [N9.578]}
     tests/e2e/pantallas/casos.spec.cjs: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Playwright Test: un camino por caso de uso de data/modelo.yaml", tareas: [N9.618]}
+    tests/test_mutacion.py: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Prueba del reparto y de la tabla de scripts/mutacion.py", tareas: [N9.626]}
     tests/test_modelo.py: {leido: 2026-12-23, veredicto: se_queda, alternativa: "JSON Schema (jsonschema) para el modelo; pytest para las citas", tareas: [N9.618]}
     data/modelo.yaml: {leido: 2026-12-23, veredicto: se_queda, alternativa: "JSON Schema, el estándar para describir datos en JSON", tareas: [N9.618]}
     tests/e2e/pantallas/recorridos.spec.cjs: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Playwright Test: los caminos enteros tocando la pantalla", tareas: [N9.605]}

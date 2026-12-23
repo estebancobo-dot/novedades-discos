@@ -408,3 +408,16 @@ def test_la_fecha_de_una_resena_posterior_no_crea_otro_disco():
 def test_dos_discos_distintos_a_mucha_distancia_siguen_separados():
     r, u = unir_duplicados([_d("Banda", "Asymmetry", "2025-11-12", "aa"), _d("Banda", "Asymmetry", "2026-08-30", "bb", "resena")])
     assert u == 0 and len(r) == 2
+
+
+def test_el_sencillo_que_un_calendario_anuncia_como_disco_no_entra():
+    from scraper.config import cargar_config
+    from scraper.consolidar import canciones_sueltas
+    cfg = cargar_config()["reglas"]["cancion_de_otro_disco"]
+    d = lambda i, t, f="2025-02-28", **k: {"id": i, "artista": "Arion", "titulo": t, "fecha": f, "fuentes": [{"id": "loudwire"}], **k}
+    album = d("album", "The Light That Burns the Sky", mbid="x", canciones=[{"t": t} for t in ("The Darkest Day", "Like The Phoenix I Will Rise", "Wildfire", "Blasphemous Paradise", "In The Name Of Love")])
+    suelto = d("suelto", "Like the Phoenix, I Will Rise")
+    assert canciones_sueltas([album, suelto], cfg) == {"suelto"}
+    # confirmado por alguien, de otra época o de otro artista: se queda
+    for cambio in ({"mbid": "y"}, {"resenas": [{"nota": 8}]}, {"pistas": 9}, {"fuentes": [{"id": "a"}, {"id": "b"}]}, {"fecha": "2026-02-28"}, {"artista": "Otro"}):
+        assert canciones_sueltas([album, {**suelto, **cambio}], cfg) == set(), cambio

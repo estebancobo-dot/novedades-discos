@@ -35,3 +35,7 @@ site/.nuevo/
 /test-results/
 /playwright-report/
 *.tmp
+# scripts/mutacion.py
+/mutants/
+/setup.cfg
+/mutacion.json

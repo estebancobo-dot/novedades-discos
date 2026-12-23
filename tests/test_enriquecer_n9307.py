@@ -29,7 +29,7 @@ class Nav:
 # ------------------------------------------------------------------ enriquecer.main de punta a punta (sin red)
 class Rota(dict):
     def get(self, k, *a):
-        if k == "mbid_artistas":
+        if k == "enlaces":
             raise ValueError("fecha rota")
         return super().get(k, *a)
 

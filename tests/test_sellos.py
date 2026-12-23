@@ -36,6 +36,7 @@ def test_sin_sello_y_un_sello_entre_corchetes():
     r = _de("[no label]", "Self-Released", "independent", "N/A", "[PIAS]", "[PIAS] Recordings", "One Little Independent")
     assert [r[x] for x in ("[no label]", "Self-Released", "independent", "N/A")] == [None] * 4
     assert r["[PIAS]"] == r["[PIAS] Recordings"] == "[PIAS]" and r["One Little Independent"] == "One Little Independent"
+    assert _de("Independent", "Independent", "Independent Co.")["Independent Co."] == "Independent Co."
 
 
 def test_los_parecidos_se_revisan_y_lo_decidido_no_se_contradice():

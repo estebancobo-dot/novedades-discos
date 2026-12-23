@@ -91,7 +91,8 @@ def lineas_tareas(tareas: list[dict]) -> list[str]:
     return L + [f"| {b} | {c['pendiente']} | {c['en_curso']} |" for b, c in por.items()]
 
 
-def texto_estado(val: dict, pipeline: dict | None, tareas: list[dict], fases_orden: list[str], ahora: str, fuentes_artistas: dict | None = None) -> str:
+def texto_estado(val: dict, pipeline: dict | None, tareas: list[dict], fases_orden: list[str], ahora: str, fuentes_artistas: dict | None = None,
+                 cuentas: dict | None = None) -> str:
     t = val.get("totales") or {}
     total = sum(t.values()) or 1
     req = val.get("requisitos") or {}
@@ -111,6 +112,10 @@ def texto_estado(val: dict, pipeline: dict | None, tareas: list[dict], fases_ord
           f"{pet.get('sin_comprobar', 0)} sin nada que las compruebe y {pet.get('rechazada', 0)} rechazada por una regla tuya",
           "- **Fases de la web**: " + " · ".join(f"{k} {v['ok']}/{v['total']}" for k, v in sorted(
               (val.get("fases") or {}).items(), key=lambda kv: int(kv[0][1:]))), ""]
+    if cuentas:
+        c, corto = cuentas, lambda x, n: x if len(x) <= n else x[:n].rsplit(" ", 1)[0].rstrip("…,;:") + "…"
+        L[-1:] = [f"- **Tareas cerradas**: {c['hechas']} hechas · {c['con_prueba']} citan una prueba (que esa prueba sea buena está por medir) · **{c['aceptadas']} aceptadas por ti**", "",
+                  "## Publicado, a la espera de que digas si vale", "", *([f"- {x['id']} (en la web desde el {x['publicada']}): {corto(x['que'], 160)}" for x in c["esperan"]] or ["- Nada."]), ""]
     L += ["## En marcha", ""]
     if en_marcha:
         fases = pipeline.get("fases") or {}
@@ -139,6 +144,9 @@ def texto_estado(val: dict, pipeline: dict | None, tareas: list[dict], fases_ord
     L += ["## Tus peticiones pendientes", ""]
     L += [f"- {x['id']} (mensaje {x.get('mensaje') or '—'}): {x['pide']} — falta {', '.join(x.get('faltan') or [])}" for x in pend] or ["- Ninguna."]
     L.append("")
+    if cuentas:
+        L += ["## Lo que Claude descartó sin preguntarte", "", f"{len(c['sin_preguntar'])} tareas. Si alguna te interesa, dilo y se reabre.", ""]
+        L += [f"- {x['id']}: {corto(x['que'], 120)} — *{corto(x['motivo'], 160)}*" for x in c["sin_preguntar"]] + [""]
     return "\n".join(L)
 
 
@@ -146,8 +154,9 @@ def escribir() -> str:
     from .pipeline import FASES
     val = _json("data/validacion.json", {}) or {}
     pipeline = _json("data/estado_pipeline.json")
-    from .tareas import abiertas, cargar
-    tareas = abiertas(cargar())
+    from .tareas import abiertas, cargar, cuentas
+    todas = cargar()
+    tareas = abiertas(todas)
     ahora = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     from .artistas_metricas import cargar_aportacion
     leer = lambda p, d=None: _json(p, d)
@@ -157,7 +166,7 @@ def escribir() -> str:
         fuentes = cargar_aportacion(leer, rutas)
     except (OSError, ValueError, yaml.YAMLError):
         fuentes = None
-    texto = texto_estado(val, pipeline, tareas, [f[0] for f in FASES], ahora, fuentes)
+    texto = texto_estado(val, pipeline, tareas, [f[0] for f in FASES], ahora, fuentes, cuentas(todas))
     with escribir_fichero(ruta("docs/estado.md")) as f:
         f.write(texto)
     return texto

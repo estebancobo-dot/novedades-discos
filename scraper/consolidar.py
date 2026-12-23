@@ -464,6 +464,21 @@ def ep_segun_resena(d: dict, patrones: list[re.Pattern]) -> bool:
     return not d.get("mbid") and any(rx.search(r.get("frase") or "") for r in d.get("resenas") or [] for rx in patrones)
 
 
+def canciones_sueltas(discos: list[dict], cfg: dict | None) -> set[str]:
+    """N9.603: un calendario anuncia el sencillo como si fuera el disco («Arion – Like The Phoenix I Will Rise»). Solo si nadie lo confirma (ni MusicBrainz, ni una
+    reseña, ni su lista de pistas, ni una segunda fuente) y es una canción de otro disco suyo de fechas cercanas."""
+    if not cfg:
+        return set()
+    suyos: dict[str, list[dict]] = {}
+    for d in discos:
+        suyos.setdefault(normalizar(d.get("artista")), []).append(d)
+    dias = lambda a, b: abs((dt.date.fromisoformat(a["fecha"]) - dt.date.fromisoformat(b["fecha"])).days)
+    return {d["id"] for g in suyos.values() if len(g) > 1 for d in g
+            if not (d.get("mbid") or d.get("resenas") or d.get("pistas") or d.get("canciones")) and len(d.get("fuentes") or []) < 2
+            and any(o is not d and len(o.get("canciones") or []) >= int(cfg["canciones_min"]) and dias(d, o) <= int(cfg["dias"])
+                    and normalizar(d["titulo"]) in {normalizar(c.get("t")) for c in o["canciones"]} for o in g)}
+
+
 def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict]]:
     """N9.478: (los que se publican, los que no). «No es un disco» = lo que nadie confirma (`sin_confirmar`), lo que descarta `reglas.no_es_disco` o `consolidacion.titulo_no_nuevo`, o un descarte ya revisado a mano
     (data/revision_descartes.csv). `clasificar` aplica lo mismo, pero solo cuando se ejecuta: aquí se usa al generar la web y al validar, para que una regla
@@ -485,8 +500,9 @@ def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict
     recop = (config.get("consolidacion") or {}).get("titulo_recopilatorio")
     rx_recop = re.compile(recop) if recop else None
     si, no = [], []
+    sueltas = canciones_sueltas(discos, (config.get("reglas") or {}).get("cancion_de_otro_disco"))
     for d in discos:
-        malo = ep_segun_resena(d, rx_ep) or (rx_recop and not d.get("mbid") and rx_recop.search(d["titulo"] or "")) or (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados \
+        malo = d.get("id") in sueltas or ep_segun_resena(d, rx_ep) or (rx_recop and not d.get("mbid") and rx_recop.search(d["titulo"] or "")) or (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados \
             or (rx_viejo and rx_viejo.search(d["titulo"] or "")) or sin_confirmar(d, esperas, hoy, fechas_mal) \
             or solo_por_etiquetas_corregidas(d, corr) \
             or fraccion_no_latina(d["titulo"] or "") > tope_titulo
