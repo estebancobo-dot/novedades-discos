@@ -31,7 +31,7 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 - También se publican `d/<id>.html` y `a/<clave>.html` (para compartir y buscadores), `sitemap.xml`, RSS y calendarios `.ics`.
 
 ### Pantallas
-- **Cabecera**: marca, buscador, Filtros, pestañas de familia (la última, Géneros), chips de fechas (Recientes = 5 meses, semana, 30 días, año, todo) y ★ Destacados. En móvil solo la fila del buscador queda pegada (se esconde al bajar); lo ya marcado arriba no se repite como etiqueta (N9.564).
+- **Cabecera**: marca, buscador, Filtros, pestañas de familia (la última, Géneros), chips de fechas (Recientes = 5 meses, semana, 30 días, año, todo) y ★ Destacados. En móvil son dos filas (N9.597): buscador, que queda pegado y se esconde al bajar, y géneros con las fechas en un desplegable; la vista es un solo botón en la fila del título. No añadir filas: el primer disco empieza antes del 23 % (`listados.spec.cjs`). ★ Destacados, en Filtros.
   Cuatro destinos: Novedades, Lo mejor, Próximos, Mi música. Barra inferior por debajo de 760 px; dentro de la cabecera desde 900.
 - **Novedades**, en este orden: tus artistas, esta semana, mejores notas del mes, imprescindibles, poco conocidos con buena nota, a seguir, destacados, próximos, semanas anteriores.
   Con filtros: por meses, o por días si el tramo es de 31 días o menos, en tandas de 30. Tres vistas: rejilla, lista y tabla (100 filas por tanda; en móvil, fila de dos líneas).
@@ -41,8 +41,8 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 - **Mi música**: primero lo guardado (para escuchar, favoritos, escuchados) y detrás los artistas seguidos y sus otros discos; copia en fichero y pegar una lista de artistas.
 - **Ficha** (ventana `<dialog>`): portada ampliable, datos etiqueta → valor, nota con palabra, Escuchar y Comprar, guardar, críticas (6 visibles, con filtro si hay 3 notas), canciones con la más
   escuchada, más del artista, parecidos con su motivo, compartir, calendario y avisar de un error (abre un aviso en GitHub).
-- **Artista**: foto o monograma, origen, años, miembros, biografía de Wikipedia, discografía con nota y orden, próximos, parecidos y «buscar en otras webs». En móvil, los discos van antes que la biografía. El nombre va sobre
-  la foto, y la gráfica por años y los enlaces, detrás de los discos: el primero empieza antes del 82 % de la pantalla (antes, al 107 %).
+- **Artista**: foto o monograma, origen, años, miembros, biografía de Wikipedia, discografía con nota y orden, próximos, parecidos y «buscar en otras webs». En móvil, los discos van antes que la biografía. Mismo esquema que la ficha del disco (N9.598): barra «←
+  nombre», foto, nombre, botones y accesos directos (`ponerSaltos`); en el móvil el buscador se abre con la lupa. La gráfica por años y los enlaces, detrás de los discos: el primero empieza antes del 82 % de la pantalla (antes, al 107 %).
 - **Géneros y Sellos**: dos índices con un botón para cada uno (`?generos=1`, `?generos=sellos`). Los sellos salen de `data/nombres.json`; las formas de escribir el mismo se juntan al preparar la web con `data/sellos.yaml` (N9.490).
 - **Buscador** (N9.491): hasta 8 sugerencias en grupos (artistas, discos, canciones, sellos), lo más conocido primero; tolera erratas y busca en todos los años. Al tocarlo pide `data/nombres.json` (175 KB comprimido); `data/titulos.json` (157 KB) solo si nada casa. Lista fija de búsquedas: `tests/e2e/busquedas.json` (X312). Un sello se abre con su trozo de `data/buscar/`. Las canciones están en `data/canciones/<clave>.json`, las 400 más oídas por clave (N9.563); no toleran erratas.
 - **Filtros**: orden, vista, fechas, nota, con reseñas, de mis artistas, sello, país, medio, subgéneros, suscribirse, idioma. Los activos salen como chips que se quitan. Todo va en la dirección.

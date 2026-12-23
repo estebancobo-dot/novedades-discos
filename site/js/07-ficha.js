@@ -202,7 +202,7 @@ function htmlCanciones(cs, d) {
     title="${esc(t("ficha.cancion_deezer", { titulo: c.t }))}">${esc(c.t)}</a>` : `<span class="c-titulo">${esc(c.t)}</span>`;
   // N9.29: la canción con más «rank» en Deezer se marca como «Más escuchada» (solo si hay ≥ 4 canciones con dato)
   const conRank = cs.filter(c => c.r > 0), top = conRank.length >= 4 ? conRank.reduce((m, c) => c.r > m.r ? c : m) : null;
-  return `<h3>${t("ficha.canciones")}</h3><ol class="canciones">${cs.map(c => `<li${c === top ? ' class="c-top"' : ""}>${titulo(c)}<span class="c-dur">${duracion(c.s)}</span>${c === top ? `<span class="c-popular" title="${esc(t("ficha.popular_tip"))}">${t("ficha.popular")}</span>` : ""}</li>`).join("")}</ol>
+  return `<h3 id="fCanciones">${t("ficha.canciones")}</h3><ol class="canciones">${cs.map(c => `<li${c === top ? ' class="c-top"' : ""}>${titulo(c)}<span class="c-dur">${duracion(c.s)}</span>${c === top ? `<span class="c-popular" title="${esc(t("ficha.popular_tip"))}">${t("ficha.popular")}</span>` : ""}</li>`).join("")}</ol>
     <p class="aviso">${t("ficha.duracion", { n: cs.length, min: Math.round(total / 60) })}</p>`;
 }
 
@@ -349,6 +349,7 @@ async function abrirFicha(id) {
           <button id="fCompartir">${t("ficha.compartir")}</button>
           ${proximo && d.fecha_exacta !== false ? `<button id="fCal">${t("ficha.calendario")}</button>` : ""}
         </div>
+        <nav class="saltos" aria-label="${esc(t("salto.ir"))}"></nav>
         ${datos}
         ${insigniasFicha(d)}
         ${citaFicha(d)}
@@ -358,7 +359,7 @@ async function abrirFicha(id) {
   const htmlCuerpo = `
       <div class="chips">${subs || `<span class="aviso">${esc([estiloDe(d), t("ficha.sin_subgenero")].filter(Boolean).join(" · "))}</span>`}</div>${htmlDescs}
       ${d.dicen?.length ? `<h3>${t("ficha.resumen")}</h3><ul class="dicen">${d.dicen.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
-      <h3>${t("ficha.escuchar")}</h3>
+      <h3 id="fOir">${t("ficha.escuchar")}</h3>
       <div class="mi-servicio"><label>${t("ficha.mi_servicio")} <select id="fServicio"><option value="">${t("ficha.sin_servicio")}</option>${Object.entries(SERVICIOS_ESC).map(([k, n]) => `<option value="${k}"${k === SERVICIO_ESC ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label></div>
       <div id="fPrincipal">${htmlPrincipal(d)}</div>
       ${d.deezer_id ? `<div class="reproductor"><button class="b-escuchar" id="fEscuchar">${t("ficha.escuchar_aqui")}</button></div>` : ""}
@@ -401,6 +402,7 @@ async function abrirFicha(id) {
     new URL(`d/${enc(d.id)}.html`, location.origin + location.pathname).href);
   dlg.querySelectorAll("[data-reintentar-disco]").forEach(b => { b.onclick = () => abrirFicha(d.id); });
   if ($("#fCal", dlg)) $("#fCal", dlg).onclick = () => icsDisco(d);
+  ponerSaltos(dlg, [["#fOir", t("ficha.escuchar")], ["#fCritica", t("salto.critica")], ["#fCanciones", t("ficha.canciones")], ["#fRelacionados", t("salto.parecidos")]]);
   // artista y sello: cierran la ficha y filtran todos sus discos (sin límite de fechas)
   const filtrarPor = (campo, valor) => {
     Object.assign(estado, sinFiltros(), { desde: "", hasta: "", milista: false, orden: "fecha" });

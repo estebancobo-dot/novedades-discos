@@ -17,6 +17,21 @@ test('ficha: portada a todo el ancho y fotos en los otros discos', async ({ page
   expect.soft(await sinDesborde(page), 'nada se sale a lo ancho').toBeLessThanOrEqual(0);
 });
 
+// N9.598 (mensaje 507): el disco y el artista eran dos diseños distintos
+test('el disco y el artista tienen el mismo esquema y accesos directos a cada parte', async ({ page, datos, isMobile }) => {
+  const mide = raiz => page.evaluate(s => { const q = document.querySelector(s), e = x => { const c = getComputedStyle(q.querySelector(x) || document.querySelector(x)); return [c.fontFamily, c.fontWeight, c.color].join('|'); }, y = x => (q.querySelector(x) || document.querySelector(x)).getBoundingClientRect().top;
+    const disco = s === '#ficha', partes = disco ? ['.f-barra', '.f-portada', '.f-titulo', '.f-acciones', '.saltos'] : ['.pagina-barra', '.a-foto', '.a-nombre', '.f-acciones', '.saltos'];
+    return { nombre: e(partes[2]), boton: e('.f-acciones button:not(.b-seguir)'), seguir: e('.b-seguir'), flecha: (disco ? q.querySelector('.f-cerrar') : document.querySelector('#volver')).innerHTML.replace(/\s+/g, ' ').trim(), fondo: getComputedStyle(disco ? q : document.body).backgroundColor, orden: partes.map(y).every((v, i, l) => !i || v > l[i - 1]) }; }, raiz);
+  const salta = async raiz => { const n = await page.locator(`${raiz} .saltos button`).count(); expect(n).toBeGreaterThan(1);
+    for (let i = 0; i < n; i++) { const b = page.locator(`${raiz} .saltos button`).nth(i); await b.click(); await expect.poll(() => page.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return r.top >= 40 && r.top < innerHeight * .9; }), `${raiz}: ${await b.innerText()}`).toBe(true); await page.evaluate(s => (s === '#ficha' ? document.querySelector('#ficha') : window).scrollTo(0, 0), raiz); } };
+  const d = datos.top.find(x => x.portada && x.n_resenas > 3);
+  await page.goto('./#disco=' + d.id); await page.locator('#ficha .f-cuerpo:not([aria-busy]) #fOir').waitFor(); const disco = await mide('#ficha'); await salta('#ficha');
+  await page.goto('about:blank'); await page.goto('./?artista=Metallica'); await page.locator('[data-seccion="discografia"]').waitFor(); const artista = await mide('#contenido'); await salta('#contenido');
+  expect(disco.orden || !isMobile).toBe(true); expect(artista.orden).toBe(true);
+  for (const k of ['nombre', 'boton', 'seguir', 'flecha', ...(isMobile ? ['fondo'] : [])]) expect.soft(artista[k], k).toBe(disco[k]);
+  if (isMobile) { await expect(page.locator('.cab-fila')).toBeHidden(); expect((await page.locator('.pagina-barra').boundingBox()).height).toBeLessThanOrEqual(56); await page.locator('#buscarPagina').click(); await expect(page.locator('#q')).toBeFocused(); }
+});
+
 test('una foto que Deezer ha retirado no tapa la portada de la ficha', async ({ page, datos }) => {
   // N9.577: Deezer no da error: redirige a un dibujo genérico. Se simula la dirección final, que es lo que mira la web
   await page.addInitScript(() => { const pedir = window.fetch; window.fetch = (u, o) => o?.method === 'HEAD' && String(u).includes('dzcdn.net/')

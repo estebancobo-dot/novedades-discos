@@ -725,7 +725,7 @@ dialog.leyenda .lista-badge { position: static; }
 /* N2.10: la cabecera respira: más aire entre la fila del logo, las familias, los filtros de fecha y los filtros activos */
 .cab-fila { gap: 12px; margin-bottom: 10px; }
 .rapidos { padding: 4px 0 6px; }
-.activos { padding: 4px 0 8px; }
+.activos { padding: 6px 0 8px; }
 .marca { gap: 10px; }
 .familias { margin-bottom: 6px; }
 #contenido > .semana:first-child, #contenido > .semana.previa { margin-top: 10px; margin-bottom: 10px; }      /* lo que se ve primero sube lo que la cabecera ganó en aire */
@@ -953,7 +953,6 @@ small { font-size: 13px; }
 .vacio-disco .chip { margin-left: 6px; min-height: 36px; }
 /* A8: los dos «Orden» tienen nombre propio y zona táctil de 36 px */
 .d-orden select { min-height: 36px; }
-.a-orden { margin: 0 0 8px; }
 /* A9: homónimos con su foto */
 .homonimo .a-foto img { width: 96px; height: 96px; }
 .homonimo .a-datos { margin: 0 0 6px; }
@@ -1206,9 +1205,30 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
   .cab { display: contents; }
   .cab-fila { position: sticky; top: 0; z-index: 10; background: var(--fondo); margin: 0; padding: max(8px, env(safe-area-inset-top)) var(--gutter) 8px; transition: transform .22s ease; }
   .cab.oculta .cab-fila { transform: translateY(-100%); }
-  .cab > .familias, .cab > .rapidos, .cab > .activos, .cab > .pagina-barra { margin-inline: 0; padding-inline: var(--gutter); }
-  .cab > .familias { margin-bottom: 4px; }
+  .cab > .activos, .cab > .pagina-barra { margin-inline: 0; padding-inline: var(--gutter); }
 }
+/* N9.597 (mensaje 507): en el móvil la cabecera era un tercio de la pantalla (252 px de 762). Dos filas: buscador, y géneros con las fechas en un desplegable; la vista, un solo botón */
+.fechas-sel, .vista-sel, .b-cuantos { display: none; }
+@media (max-width: 759px) {
+  .cab-generos { display: flex; align-items: center; padding-right: var(--gutter); }
+  .cab-generos > .familias { flex: 1 1 auto; min-width: 0; margin: 0; padding-inline: var(--gutter) 0; }
+  .cab-generos > .rapidos { flex: none; padding: 0 0 0 10px; gap: 4px; overflow: visible; }
+  .cab-generos > .rapidos:empty { width: 118px; min-height: 44px; }
+  .rapidos > .chip, .rapidos .semana-txt { display: none; }
+  .fechas-sel, .vista-sel { display: block; font: inherit; font-size: 13px; color: var(--tinta); background: var(--superficie); border: 1px solid var(--borde-campo, var(--tinta-suave)); border-radius: 8px; min-height: 36px; }
+  .fechas-sel { max-width: 118px; padding: 2px 6px; text-overflow: ellipsis; }
+  .vistas-lista { display: none !important; }
+  .vista-sel { position: relative; width: 44px; display: grid; place-items: center; }
+  .vista-sel select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
+  .vista-sel:has(:focus-visible) { outline: 2px solid var(--acento); outline-offset: 2px; }
+  .vista-sel .ico { width: 20px; height: 20px; }
+  .sub-semana { display: none; }
+  .b-cuantos { display: inline; text-transform: none; letter-spacing: 0; font-weight: 400; white-space: nowrap; }
+  .periodos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .periodos > * { flex: none; }
+  .periodos .con-resenas { margin: 0; white-space: nowrap; }
+}
+@media (max-width: 759px) and (pointer: coarse) { .fechas-sel, .vista-sel { min-height: 44px; } }
 @media (max-width: 759px) and (prefers-reduced-motion: reduce) { .cab-fila { transition: none; } }
 .grande .discografia { grid-template-columns: minmax(0, 1fr); gap: 28px 24px; }
 @media (min-width: 560px) { .grande .discografia { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1239,7 +1259,7 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
 .s-controles input, .s-controles select { min-height: 44px; font: inherit; font-size: 16px; color: inherit; background: var(--superficie); border: 1px solid var(--tinta-suave); border-radius: 10px; padding: 0 12px; }
 .s-mas { text-align: center; margin: 16px 0; }
 #sellosLista[aria-busy="true"] { min-height: 60vh; }
-/* N9.567: página de artista en el móvil. El nombre va sobre la foto (Spotify) y los discos empiezan en la primera pantalla; datos, gráfica y enlaces, detrás */
+/* N9.567 y N9.598: página de artista en el móvil, con el mismo esquema que la ficha del disco: barra «← nombre», foto, nombre, datos, botones y accesos directos */
 .a-fila, .d-tipos { display: flex; align-items: center; gap: 8px; }
 .a-fila { flex-wrap: wrap; }
 [data-seccion="discografia"] .a-activo { margin-top: 20px; }
@@ -1248,38 +1268,46 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
 .d-tipos { flex: 1 1 100%; flex-wrap: wrap; }
 @media (max-width: 899px) {
   .artista-cab { padding: 0 0 4px; border-bottom: 0; margin-bottom: 8px; }
-  .pagina-artista .artista-cab .a-izq { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .pagina-artista .a-izq > * { grid-column: 1; }
-  .pagina-artista .a-izq > .a-foto, .pagina-artista .a-izq > .a-titulo { grid-row: 1; }
-  .artista-cab .a-foto { position: relative; margin-bottom: 8px; }
-  .artista-cab .a-foto img, .artista-cab .a-foto-espera { aspect-ratio: 3 / 2; max-height: 46vh; }
-  .artista-cab a.a-foto::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / .82)); }
-  .a-izq > .a-foto + .a-titulo { align-self: end; position: relative; z-index: 1; padding-bottom: 14px; pointer-events: none; }
-  .a-izq > a.a-foto + .a-titulo { color: #fff; text-shadow: 0 1px 6px rgb(0 0 0 / .7); }
-  .a-foto + .a-titulo a { pointer-events: auto; }
-  .a-izq > a.a-foto + .a-titulo .a-origen { color: inherit; }
-  .a-titulo .a-nombre { margin: 0 0 2px; }
-  .a-titulo .a-origen { margin: 0; }
-  .a-izq > :not(.a-foto):not(.a-titulo) { min-width: 0; }
-  .a-izq:not(:has(> .a-foto)) { padding-top: 60px; }      /* sin foto, el sitio de «←» (8 + 44 px): con 46 pisaba el nombre */
-  .a-izq > .a-mono { grid-row: 1; justify-self: end; align-self: end; float: none; margin: 0 0 8px; width: 72px; height: 72px; font-size: 30px; }
-  .a-izq > .a-mono + .a-titulo { padding-right: 84px; align-self: end; margin-bottom: 8px; }
+  .artista-cab .a-foto { margin-bottom: 14px; }
+  .artista-cab .a-foto img, .artista-cab .a-foto-espera { aspect-ratio: 5 / 3; max-height: 46vh; }
+  .a-izq > .a-mono { float: right; margin: 0 0 8px 12px; width: 72px; height: 72px; font-size: 30px; }
+  .a-titulo .a-nombre { margin: 0 0 4px; }
+  .a-titulo .a-origen { margin: 0 0 6px; }
   /* una sola fila que se desliza: seguir, compartir y géneros; y orden y tipo de disco */
   .a-fila, .d-tipos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
   .a-fila > *, .d-tipos > *, .a-fila .chips, .d-tipos .chips { flex: none; flex-wrap: nowrap; }
   .d-tipos .d-orden > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .d-controles { margin: 0 0 10px; }
   .d-buscar { margin: 0; }
-  /* «←» sobre la foto; el nombre ya está en ella, no se repite */
-  .cab > .pagina-barra, html.carga-artista .cab > .pagina-barra[hidden] { position: relative; z-index: 2; height: 0; min-height: 0; padding-block: 0; align-items: flex-start; overflow: visible; }
-  .cab > .pagina-barra[hidden] { display: none; }
-  .pagina-barra .pagina-titulo { display: none; }
-  .pagina-barra .volver { margin-top: 8px; background: rgb(0 0 0 / .55); color: #fff; }
-  .pagina-barra .volver:hover { background: rgb(0 0 0 / .75); }
 }
 
 /* N9.569: en la ficha, los botones de guardar van detrás de la nota; en el móvil, una fila que se desliza */
 @media (max-width: 899px) {
   #ficha .f-acciones { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
   #ficha .f-acciones > * { flex: none; }
+}
+
+/* N9.598 (mensaje 507): el disco y el artista, con la misma barra, la misma letra en el nombre, los mismos botones y los mismos accesos directos */
+.a-nombre { font-family: var(--serif); font-size: 30px; line-height: 1.1; }
+.f-acciones .b-seguir { font-weight: 600; background: none; color: var(--acento); border-color: var(--acento); }
+.f-acciones .b-seguir[aria-pressed="true"] { background: var(--acento); color: var(--acento-tinta); }
+.saltos { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; min-height: 44px; margin: 0 calc(-1 * var(--gutter)) 12px; padding: 0 var(--gutter); }
+.a-fila { margin-bottom: 8px; }
+.saltos::-webkit-scrollbar { display: none; }
+.saltos .chip { flex: none; }
+#ficha .f-cuerpo [id], main .semana, main .bloque, main .reproductor, main [data-seccion] { scroll-margin-top: 64px; }
+[tabindex="-1"]:focus { outline: none; }
+#buscarPagina { display: none; }
+@media (max-width: 759px) {
+  .pagina-barra { gap: 6px; min-height: 52px; }
+  .cab > .pagina-barra:not([hidden]) { position: sticky; top: 0; z-index: 9; padding: 4px 8px; padding-top: max(4px, env(safe-area-inset-top)); background: color-mix(in srgb, var(--superficie) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
+  body:has(main.pagina-artista) { background: var(--superficie); }
+  .artista-cab { margin-bottom: 0; }
+  .a-izq:not(:has(> .a-foto)) { padding-top: 14px; }
+  .saltos { margin-bottom: 4px; }
+  .pagina-artista .f-acciones > * { min-height: 44px; font-size: 15px; }
+  .pagina-barra .pagina-titulo { flex: 1; min-width: 0; font-size: 16px; font-weight: 600; }
+  #buscarPagina { display: block; }
+  .cab:not(.buscando):has(> .pagina-barra:not([hidden])) > .cab-fila, html.carga-artista .cab-fila { display: none; }
+  .cab.buscando > .pagina-barra { display: none; }
 }

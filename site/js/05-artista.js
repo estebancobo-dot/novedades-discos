@@ -236,9 +236,10 @@ function pintarArtista(lista, main) {
     ${!cargada ? `<p class="a-origen a-cargando" aria-busy="true"><span class="sr">${t("artista.cargando_ficha")}</span></p>`
       : unico ? lineaOrigen(unico, true) : homonimos.length > 1 ? `<p class="a-origen">${t("artista.homonimos", { n: homonimos.length })}</p>` : ""}</div>
     <p class="a-datos">${!cargada || (falloFicha && !ds.length) ? "&nbsp;" : `${t("artista.n_cara_a", { n: ds.length })}${media != null ? ` · ${t("artista.nota_media", { n: nota1(media) })}` : ""}${sellos.length ? `<span class="a-sello"> · ${esc(sellos.join(", "))}</span>` : ""}${fansArtista(dzA)}${oyentesArtista(unico)}`}</p>
-    <div class="a-fila"><div class="a-acciones">${botonSeguir(nombre, "seguirArtista")}
-      <button class="b-seguir b-compartir" id="aCompartir">${t("ficha.compartir")}</button></div>
-    ${subs.length ? `<div class="chips">${subs.map(s => `<button class="chip chip-sm" data-filtro-sub="${esc(s)}">${esc(nombreSub(s))}</button>`).join("")}</div>` : ""}</div>
+    <div class="a-fila"><div class="a-acciones f-acciones">${botonSeguir(nombre, "seguirArtista")}
+      <button class="b-compartir" id="aCompartir">${t("ficha.compartir")}</button></div>
+    ${subs.length && !unaColumna ? `<div class="chips">${subs.map(s => `<button class="chip chip-sm" data-filtro-sub="${esc(s)}">${esc(nombreSub(s))}</button>`).join("")}</div>` : ""}</div>
+    <nav class="saltos" aria-label="${esc(t("salto.ir"))}"></nav>
     ${unaColumna ? "" : enlacesArtista(unico, avisar)}</div>
     ${unaColumna ? "" : detalles()}</section>${unaColumna ? "" : parecidos()}
     ${sinMbid ? `<p class="aviso a-sin-mb" data-seccion="a-sin-mb">${t("artista.sin_mbid")} <a href="https://musicbrainz.org/search?type=artist&query=${enc(nombre)}" target="_blank" rel="noopener">${t("artista.buscar_mb")}</a></p>` : ""}
@@ -251,9 +252,8 @@ function pintarArtista(lista, main) {
     if (prox.length) h += `<section class="semana" data-seccion="${clave}-proximos"><h2><span>${titulo ? esc(titulo) + " · " : ""}${t("inicio.proximos")}</span><span>${prox.length}</span></h2>
       <div class="rejilla">${prox.reverse().map(tarjeta).join("")}</div></section>`;
     if (publ.length) publ.sort(ordenDiscosArtista);
-    if (publ.length) h += `<section class="semana" data-seccion="${clave}-discos"><h2><span>${titulo ? esc(titulo) + " · " : ""}${t("artista.en_cara_a")}</span><span>${publ.length}</span></h2>
-      ${publ.length >= 3 ? `<label class="d-orden a-orden">${t("dorden.cara_a")} <select data-artista-orden>${["fecha", "nota", "destacados"].map(k =>
-        `<option value="${k}"${k === (estado.artistaOrden || "fecha") ? " selected" : ""}>${t("aorden." + k)}</option>`).join("")}</select></label>` : ""}
+    if (publ.length) h += `<section class="semana" data-seccion="${clave}-discos"><h2><span>${titulo ? esc(titulo) + " · " : ""}${t("artista.en_cara_a")}</span><span>${publ.length}</span>${publ.length >= 3 ? `<label class="orden-vista"><span>${t("dorden.cara_a")}</span><select data-artista-orden>${["fecha", "nota", "destacados"].map(k =>
+        `<option value="${k}"${k === (estado.artistaOrden || "fecha") ? " selected" : ""}>${t("aorden." + k)}</option>`).join("")}</select></label>` : ""}</h2>
       <div class="rejilla">${publ.map(tarjeta).join("")}</div></section>`;
     return h + disc;
   };
@@ -274,6 +274,8 @@ function pintarArtista(lista, main) {
   if (unaColumna) html += detalles() + parecidos();
   html += (unaColumna ? enlacesArtista(unico, avisar) : "") + otrasWebs(nombre, dzA);      // N9.99 y N9.567: al final de la página, como el «Submit corrections» de AllMusic (en la cabecera del móvil tapaban los discos)
   main.innerHTML = html; pintarMeses();
+  ponerSaltos(main, [["[data-seccion=discografia]", t("artista.discografia")], ["[data-seccion=a-bio]", t("salto.bio")], ["[data-seccion=a-miembros]", t("artista.miembros")],
+    ["main .reproductor", t("ficha.canciones")], ["[data-seccion=a-parecidos]", t("salto.parecidos")]]);
   if (cargada) anunciar(main.querySelector(".vacio-disco") ? main.querySelector(".vacio-disco").textContent.trim() : t("artista.n_cara_a", { n: ds.length }) + (estado.discoQ || estado.discoTipo ? " · " + [...main.querySelectorAll("[data-disco-n]")].map(e => e.textContent).join(" + ") : ""));
   if (FOCO_NOMBRE) { FOCO_NOMBRE = false; const h = $(".a-nombre", main); if (h) h.focus({ preventScroll: true }); }
   const aEsc = $("#aEscuchar", main);       // N9.36: reproductor de Deezer con las canciones más escuchadas del artista (se carga al pulsar)

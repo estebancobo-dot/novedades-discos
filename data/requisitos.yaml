@@ -1314,7 +1314,7 @@ requisitos:
   comprobaciones:
   - web:X26
 - id: X27
-  texto: 'Los filtros rápidos de fechas se ven enteros (ninguno cortado en el borde) o dejan claro que se desplazan'
+  texto: 'Las fechas rápidas se ven enteras: en el móvil, en un desplegable (mensaje 507, N9.597); en el ordenador, como botones'
   origen: data/peticiones.yaml (Q084)
   capa: web
   comprobaciones:
@@ -1738,7 +1738,7 @@ requisitos:
   comprobaciones:
   - web:X92
 - id: X93
-  texto: '«Destacados» es un botón a la vista junto a los periodos y las etiquetas de periodo son iguales en la barra y en el panel de filtros'
+  texto: 'En el ordenador, «Destacados» es un botón a la vista junto a los periodos (en el móvil está en Filtros desde N9.597, para que la cabecera sean dos filas), y las etiquetas de periodo son iguales en la barra y en el panel de filtros'
   origen: data/tareas.yaml (N9.58, N9.60), análisis del listado (mensajes 257 y 260)
   capa: web
   comprobaciones:
