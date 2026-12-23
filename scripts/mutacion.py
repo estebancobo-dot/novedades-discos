@@ -53,7 +53,7 @@ def medir(fichero, segundos):
         for intento in range(2):
             lista = lambda xs: "".join(f"\n    {x}" for x in xs)
             (RAIZ / "setup.cfg").write_text(f"[mutmut]\nsource_paths={fichero}\nalso_copy={lista(COPIAR)}\npytest_add_cli_args_test_selection={lista(pruebas)}\n"
-                                            f"pytest_add_cli_args={lista(f'--deselect={x}' for x in fuera)}\n", encoding="utf-8")
+                                            + (f"pytest_add_cli_args={lista(f'--deselect={x}' for x in fuera)}\n" if fuera else ""), encoding="utf-8")
             r = subprocess.run(["mutmut", "run"], cwd=RAIZ, capture_output=True, text=True, timeout=max(1, fin - time.time()))
             fallo = "" if r.returncode == 0 else (r.stdout + r.stderr)[-1500:]
             if not fallo or intento:
