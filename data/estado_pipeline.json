@@ -1675,10 +1675,41 @@
    "cache_nuevos": 0
   },
   "portadas": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-23T14:53:36+00:00",
-   "segundos": 0,
-   "estimado_seg": 309
+   "segundos": 287,
+   "estimado_seg": 309,
+   "fin": "2026-12-23T14:58:26+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -7.1,
+   "servicios": {
+    "estebancobo-dot.github.io": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 8125,
+     "bytes": 1376288,
+     "hallados": 4
+    },
+    "f4.bcbits.com": {
+     "red": 131,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "americanahighways.org": {
+     "red": 14,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    }
+   },
+   "peticiones": 149,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
@@ -1758,7 +1789,7 @@
    "errores": 0
   },
   "americanahighways.org": {
-   "red": 3,
+   "red": 17,
    "cache": 2,
    "304": 0,
    "404_cache": 0,
@@ -2439,6 +2470,23 @@
    "bytes": 839000,
    "hallados": 180,
    "intentos_sin_respuesta": 5
+  },
+  "estebancobo-dot.github.io": {
+   "red": 4,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 8125,
+   "bytes": 1376288,
+   "hallados": 4
+  },
+  "f4.bcbits.com": {
+   "red": 131,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
   }
  }
 }
