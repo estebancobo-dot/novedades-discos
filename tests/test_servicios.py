@@ -6,7 +6,7 @@ import json
 import pytest
 
 from scraper.bandcamp import Bandcamp
-from scraper.enriquecer import Extras
+from scraper.servicios import Extras
 from scraper.http import Bloqueado, Respuesta
 from scraper.musicbrainz import MusicBrainz
 from scraper.radar import TOPE, _paginas, _trozos_mensuales
@@ -219,7 +219,7 @@ def test_deezer_exacto_que_ya_no_existe_se_recuerda(tmp_path):
 
 
 def test_al_cambiar_de_ficha_de_deezer_se_van_sus_canciones_y_su_portada():
-    from scraper.enriquecer import poner_deezer
+    from scraper.servicios import poner_deezer
     viejo, nuevo = {"id": 1, "url": "u1", "portada": "p1"}, {"id": 2, "url": "u2", "portada": "p2"}
     d = {"deezer": viejo, "canciones": [{"t": "de otro disco"}], "portada": "p1", "enlaces": {"deezer": "u1"}}
     poner_deezer(d, nuevo)
@@ -243,7 +243,7 @@ def test_enriquecer_no_lleva_cifras_ni_claves_escritas():
     from scraper.config import cargar_config
     c = cargar_config()["enriquecimiento"]["etiquetas_extra"]
     assert c["similitud_minima"] and c["tidal"]["dias_vivo"] and c["tidal"]["dias_muerto"] and "{artista}" in c["theaudiodb"]["url"]
-    codigo = Path("scraper/enriquecer.py").read_text(encoding="utf-8")
+    codigo = "".join(p.read_text(encoding="utf-8") for p in [Path("scraper/enriquecer.py"), *Path("scraper/servicios").glob("*.py")])
     assert "theaudiodb.com" not in codigo and codigo.count("0.86") == 1
 
 
@@ -276,7 +276,7 @@ def test_captcha_de_siteground_es_un_bloqueo():
 
 def test_canciones_de_deezer_en_orden(tmp_path):
     import json
-    from scraper.enriquecer import Extras
+    from scraper.servicios import Extras
 
     class Resp:
         estado = 200
@@ -299,7 +299,7 @@ def test_canciones_de_deezer_en_orden(tmp_path):
 def test_deezer_no_encontrado_caduca_y_prueba_busqueda_libre(tmp_path):
     import datetime as dt
     import json
-    from scraper.enriquecer import Extras
+    from scraper.servicios import Extras
     pedidas = []
 
     class Resp:
@@ -324,7 +324,7 @@ def test_deezer_no_encontrado_caduca_y_prueba_busqueda_libre(tmp_path):
 
 def test_sello_y_fecha_de_deezer_solo_del_disco_completo():
     """R26: el sello y la fecha exacta de Deezer, solo si es el disco (no el sencillo) y la fecha cae cerca."""
-    from scraper.enriquecer import completar_con_deezer
+    from scraper.servicios import completar_con_deezer
 
     class Ex:
         def __init__(self, det): self.det = det

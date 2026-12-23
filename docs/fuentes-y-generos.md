@@ -149,7 +149,7 @@ Con reseña por familia: country 57,7 · blues 56,6 · folk 46,4 · metal 41,6 �
   El radar de MusicBrainz leyó del índice con **0 peticiones** (antes 65-82 min).
 - **Trampas:** `_json` no distingue «no existe» de «fallo de red»; las fichas de artista guardadas (`art:`) no caducan nunca.
 
-### Enriquecer (`scraper/enriquecer.py`)
+### Enriquecer (`scraper/enriquecer.py`; cada servicio, en `scraper/servicios/`)
 | Servicio | Para qué | Ritmo y tope | Peticiones 21-dic | Discos con género **solo** gracias a él |
 |---|---|---|---|---|
 | Deezer | portada, canciones, sello, fecha, géneros | «no está» se repite solo de 7 días antes a 14 después de salir | 2.745 (antes 18.854) | 1.144 |

@@ -2,7 +2,7 @@
 import datetime as dt
 import json
 
-from scraper.enriquecer import Extras
+from scraper.servicios import Extras
 
 
 class Resp:
@@ -73,7 +73,7 @@ def test_e2_entrada_antigua_en_lista_se_acepta_y_el_tope_no_la_pierde(tmp_path):
 
 def test_una_pagina_de_resena_sin_portada_no_se_vuelve_a_pedir():
     """N9.551: cada carga bajaba unas 350 páginas de reseñas buscando una portada que no estaba."""
-    from scraper.enriquecer import portada_de_resena
+    from scraper.portada_buscada import portada_de_resena
     pedidas = []
 
     class Nav:
@@ -96,7 +96,7 @@ def test_una_pagina_de_resena_sin_portada_no_se_vuelve_a_pedir():
 
 def test_mismo_titulo_escrito_de_otra_forma():
     """N9.596: 5 de 36 discos sin portada estaban en Deezer con el título escrito distinto. Lo que cambia palabras es otro disco."""
-    from scraper.enriquecer import mismo_titulo_escrito as m
+    from scraper.servicios import mismo_titulo_escrito as m
     assert m("ATMOSPHERICS", "A T M O S P H E R I C S", "Hands Like Houses")
     assert m("Statesboro Revue", "The Statesboro Revue", "The Statesboro Revue")
     assert m("Sammy Hagar & The Best Of All Worlds Band - The Residency", "The Best of All Worlds Band : The Residency", "Sammy Hagar")
@@ -107,7 +107,7 @@ def test_mismo_titulo_escrito_de_otra_forma():
 
 def test_la_portada_sale_de_su_pagina_de_bandcamp():
     import threading
-    from scraper.enriquecer import portada_de_bandcamp
+    from scraper.portada_buscada import portada_de_bandcamp
 
     class Bc:
         pedidas = []
@@ -121,7 +121,7 @@ def test_la_portada_sale_de_su_pagina_de_bandcamp():
 
 
 def test_un_disco_sin_portada_se_busca_otra_vez_en_deezer_con_la_comparacion_nueva(tmp_path):
-    from scraper.enriquecer import VERSION_BUSCAR_DEEZER, Extras
+    from scraper.servicios import VERSION_BUSCAR_DEEZER, Extras
     from scraper.util import normalizar
     ex = Extras(None, {"deezer": {"reintentar_dias": 7, "ventana_reintento": {"antes_dias": 7, "despues_dias": 14}}}, str(tmp_path / "e.json"))
     pedidas = []
