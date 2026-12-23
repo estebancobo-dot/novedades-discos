@@ -3550,10 +3550,10 @@
  "fecha_lectura_parcial": "2026-12-23",
  "busqueda_inversa": {
   "fecha": "2026-12-23",
-  "segundos": 233.0,
-  "peticiones": 44,
+  "segundos": 33.5,
+  "peticiones": 36,
   "errores": 0,
-  "resenas_nuevas": 4,
+  "resenas_nuevas": 5,
   "por_revista": {
    "americanahighways": {
     "peticiones": 1,
@@ -3568,7 +3568,7 @@
    "backseatmafia": {
     "peticiones": 0,
     "titulares": 4283,
-    "aciertos": 0
+    "aciertos": 1
    },
    "bluesblast": {
     "peticiones": 1,
@@ -3586,14 +3586,14 @@
     "aciertos": 0
    },
    "clash": {
-    "peticiones": 11,
-    "titulares": 9813,
+    "peticiones": 1,
+    "titulares": 9815,
     "aciertos": 0
    },
    "distortedsound": {
-    "peticiones": 2,
+    "peticiones": 1,
     "titulares": 5297,
-    "aciertos": 1
+    "aciertos": 0
    },
    "dyingscene": {
     "peticiones": 1,
@@ -3601,9 +3601,9 @@
     "aciertos": 0
    },
    "echoesanddust": {
-    "peticiones": 1,
+    "peticiones": 2,
     "titulares": 1237,
-    "aciertos": 0
+    "aciertos": 1
    },
    "electricityclub": {
     "peticiones": 1,
@@ -3641,9 +3641,9 @@
     "aciertos": 0
    },
    "makingascene": {
-    "peticiones": 1,
+    "peticiones": 2,
     "titulares": 2027,
-    "aciertos": 0
+    "aciertos": 2
    },
    "metalwani": {
     "peticiones": 1,
@@ -3651,9 +3651,9 @@
     "aciertos": 0
    },
    "musicomh": {
-    "peticiones": 1,
+    "peticiones": 2,
     "titulares": 928,
-    "aciertos": 0
+    "aciertos": 1
    },
    "narc": {
     "peticiones": 1,
@@ -3667,13 +3667,13 @@
    },
    "northerntransmissions": {
     "peticiones": 1,
-    "titulares": 4854,
+    "titulares": 4855,
     "aciertos": 0
    },
    "progreport": {
     "peticiones": 1,
     "titulares": 527,
-    "aciertos": 1
+    "aciertos": 0
    },
    "quietus": {
     "peticiones": 1,
@@ -3693,7 +3693,7 @@
    "scm_resenas": {
     "peticiones": 1,
     "titulares": 1280,
-    "aciertos": 1
+    "aciertos": 0
    },
    "sideline": {
     "peticiones": 0,
@@ -3723,7 +3723,7 @@
    "velvetthunder": {
     "peticiones": 1,
     "titulares": 618,
-    "aciertos": 1
+    "aciertos": 0
    },
    "xsnoize": {
     "peticiones": 1,
@@ -3733,10 +3733,10 @@
   },
   "motivo": "completa",
   "ejecucion": {
-   "id": "51340234976-1",
+   "id": "51372494649-1",
    "rama": "main",
-   "sha": "14d9258f10",
-   "fecha": "2026-12-23T14:01:51+00:00"
+   "sha": "b13207c7ba",
+   "fecha": "2026-12-23T16:16:50+00:00"
   }
  },
  "reparado_desde": "404421ea266ecdbe1b7eca6b38b8576555469ecd",
