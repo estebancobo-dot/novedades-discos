@@ -58,7 +58,8 @@ const comprobar = (ok, texto, clave) => {
 };
 // Criterios de aceptación del diseño nuevo (docs/requisitos.md): se apuntan pero no rompen la prueba
 // mientras la fase W correspondiente no esté hecha.
-const aceptacion = (ok, texto, clave) => { console.log(`${ok ? '✓' : '○'} [${clave}] ${texto}`); apuntar(clave, ok); };
+// Desde el 23-dic cuenta como fallo: todas las fases están hechas, y «Semana del…» (A7) solo lo paraba la puerta, al final
+const aceptacion = (ok, texto, clave) => { console.log(`${ok ? '✓' : '✗'} [${clave}] ${texto}`); if (!ok) fallos++; apuntar(clave, ok); };
 
 // W9: el orden y la vista están en Filtros; Lo mejor, Próximos y Mi música son secciones de la barra
 async function enFiltros(p, fn) { await p.click('#abrirFiltros'); await p.waitForTimeout(150); await fn(); await p.click('#cerrarFiltros'); await p.waitForTimeout(250); }
