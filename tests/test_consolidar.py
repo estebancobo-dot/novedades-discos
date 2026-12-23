@@ -211,7 +211,7 @@ def test_listas_y_avisos_no_son_discos_sin_esperar_a_una_carga():
              ("The Gentle Good", "new album"), ("Dolly Parton", "In Memoriam"), ("White Noise Radiance & Rocket FX", "852 Hz - Achieve Serenity"),
              ("Chestnut Vibes on a Saturday Night", "A Boston Playlist")]
     dentro = [("Boris", "New Album"), ("Dead on a Sunday", "In Memoriam"), ("The Shops at Silver Moon", "CORPORATE PLAYLIST"),
-              ("Sandy Atkinson", "The Best Of Sandy Atkinson"), ("PowerSolo", "Rip It!"), ("Smith/Kotzen", "Black Light / White Noise")]
+              ("Christina Crofts", "The Best of Bottleneck"), ("PowerSolo", "Rip It!"), ("Smith/Kotzen", "Black Light / White Noise")]
     d = lambda xs: [{"artista": a, "titulo": t} for a, t in xs]
     si, no = publicables(d(fuera + dentro), cargar_config())
     assert no == d(fuera) and si == d(dentro)
@@ -295,3 +295,26 @@ def test_un_ep_segun_su_resena_no_se_publica_salvo_que_musicbrainz_diga_que_es_u
     si, no = publicables([d("a", "EP This is a 5-song extended play set by the Bay area-raised Ellie Rollins."), d("b", "There are no love songs on Jack Barksdale’s new five-song EP, Battleground."),
                           d("c", "EP This is a 5-song set, says the magazine.", mbid="x"), d("d", "After their debut EP in 2012, Steak’s star has been slowly rising.")], cargar_config())
     assert {x["id"] for x in no} >= {"a", "b"} and {x["id"] for x in si} == {"c", "d"}
+
+
+def test_un_recopilatorio_que_musicbrainz_no_conoce_no_se_publica():
+    """Mensaje 191: «sin EP, single ni recopilatorio»."""
+    from scraper.config import cargar_config
+    from scraper.consolidar import publicables
+    d = lambda t, **k: {"id": t, "artista": "Artista", "titulo": t, "fecha": "2026-05-01", "familias": ["blues"], "subgeneros": [], "etiquetas": [], "fuentes": [], "resenas": [], **k}
+    fuera = ["The Best Of", "Best of Babybird", "Decades Report - The Best of A.C.T", "Straw Donkey… The Complete Singles", "Anthology II", "Singles", "All The Hits Plus More", "Seaside the B-sides", "Sentido Pésame (Demo)"]
+    dentro = ["The Best of Bottleneck", "Smash Hits", "Best of Luck", "The Best of All Worlds Band : The Residency", "Essential Tremors", "Single Mothers", "SOS Deluxe: LANA"]
+    si, no = publicables([d(t) for t in fuera + dentro] + [d("The Best of Carlights", mbid="x")], cargar_config())
+    assert [x["id"] for x in no] == fuera and [x["id"] for x in si] == [*dentro, "The Best of Carlights"]
+
+
+def test_el_mismo_disco_escrito_de_otra_manera_en_otra_fuente_es_uno_solo():
+    """23-dic: 25 discos salían dos veces por el número en romanos o en letra, por el «(Live)» que solo pone una fuente o por el nombre del grupo delante."""
+    d = lambda t, mbid=None, fecha="2026-05-29", a="Artista Uno": {**disco(t + str(mbid), a, t, fecha), "mbid": mbid}
+    une = lambda *x: unir_duplicados(list(x))[1]
+    for a, b in (("Twin Flames Part I: The Evergreen", "Twin Flames Part 1: The Evergreen"), ("Susto Stringband (Volume 2)", "Susto Stringband (Volume Two)"), ("Month Of May I", "Month Of May 1"),
+                 ("Stage (Live)", "Stage"), ("Vaxis – Act III: The Father of Make Believe", "The Father of Make Believe"), ("At Montreux Jazz Festival", "Artista Uno at Montreux Jazz Festival")):
+        assert une(d(a, "m1"), d(b)) == 1, (a, b)
+    for a, b in (("Phrases Part 1", "Phrases Part 2"), ("Artifex", "Artifex (Instrumental)"), ("Whispers", "Whispers (Live Acoustic)"), ("Lateral", "Luminal"), ("Artista Uno", "LP4")):
+        assert une(d(a, "m1"), d(b)) == 0, (a, b)
+    assert une(d("Home", "m1"), d("Home (Live)", "m2")) == 0 and une(d("Home", "m1"), d("Home (Live)", fecha="2026-06-29")) == 0      # dos fichas de MusicBrainz, o un mes después: son dos
