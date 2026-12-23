@@ -1187106,6 +1187106,30 @@
 "rg_total": 33,
 "wd_visto": 2
 },
+"9e216403-cf83-42f3-b733-c18f4d08e842": {
+"fecha_ficha": "2026-12-23",
+"nombre": "Ashes and Diamonds",
+"origen": {
+"inicio": "2020",
+"miembros": [
+{
+"m": "bb92f697-681a-409f-a5c2-1e5e52520e07",
+"n": "Bruce Smith"
+},
+{
+"m": "d4aa1162-78ac-437f-9900-97460e4e2f34",
+"n": "Daniel Ash"
+},
+{
+"m": "eb28cee9-090d-4f96-8490-5504180caa45",
+"n": "Paul S. Denman"
+}
+],
+"pais": "US",
+"tipo": "Group"
+},
+"wd_visto": 2
+},
 "9e2607f8-2f9b-42ea-9652-4b5d11f8ec8d": {
 "discografia": [
 {
@@ -1299018,12 +1299042,16 @@
 "wd_visto": 2
 },
 "af409907-8095-4e7c-a753-cad8dd6ffa11": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
 "fecha_ficha": "2026-12-23",
 "nombre": "Uncle Ben's Remedy",
 "origen": {
 "pais": "US",
 "tipo": "Group"
 },
+"rg_leidos": 0,
+"rg_total": 0,
 "wd_visto": 2
 },
 "af496741-00d5-42c5-9e2c-14e226a7cd9b": {
@@ -1673162,6 +1673190,61 @@
 "rg_total": 15,
 "wd_visto": 2
 },
+"dcc5d173-08ab-46ec-9c56-935bdab14d6c": {
+"discografia": [
+{
+"a": "1991",
+"rg": "006a2a80-63cf-33ad-8496-6029c6d98b3e",
+"t": "3-D",
+"tipo": "Album"
+},
+{
+"a": "1989",
+"rg": "dbfb998d-1ab4-35b4-ba1f-41f2b2b5ecc1",
+"t": "Climbin' the Walls",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Wrathchild America",
+"origen": {
+"fin": "1991",
+"inicio": "1978",
+"miembros": [
+{
+"d": "1978",
+"h": "1991",
+"m": "f4e19ac9-a1a8-47a3-a157-ba1f3c39089d",
+"n": "Brad Divens"
+},
+{
+"d": "1978",
+"h": "1991",
+"m": "75f71182-c22a-46f6-ae6f-a055cab8229e",
+"n": "Jay Abbene"
+},
+{
+"d": "1978",
+"h": "1991",
+"m": "736a6ab6-1b97-4b5f-a36e-dc7e295e8715",
+"n": "Shannon Larkin"
+},
+{
+"d": "1978",
+"h": "1991",
+"m": "cff6fd09-c7ee-42bc-be49-e4b978d46003",
+"n": "Terry Carter"
+}
+],
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q2516603"
+},
+"rg_leidos": 2,
+"rg_total": 2,
+"wd_visto": 2
+},
 "dccd44fd-976c-485d-a23a-f2296dc26baf": {
 "discografia": [
 {
@@ -1694614,6 +1694697,16 @@
 },
 "rg_leidos": 2,
 "rg_total": 2,
+"wd_visto": 2
+},
+"e1c0d5d7-8357-4fb7-91bc-d318612ea660": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "War Child",
+"origen": {},
+"rg_leidos": 0,
+"rg_total": 0,
 "wd_visto": 2
 },
 "e1c76a3a-5a0c-49cb-8ce0-7e1b90eb6182": {
@@ -1855303,6 +1855396,19 @@
 },
 "rg_leidos": 3,
 "rg_total": 3,
+"wd_visto": 2
+},
+"fb3953c5-3bab-4e5a-9b4d-6608f88b7587": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "The Soda Crackers",
+"origen": {
+"inicio": "2021",
+"pais": "US"
+},
+"rg_leidos": 0,
+"rg_total": 0,
 "wd_visto": 2
 },
 "fb4099a9-ec53-4efe-9242-13b37cff7743": {
