@@ -211,3 +211,23 @@ def test_un_feed_que_repite_la_misma_pagina_se_deja_de_pedir(nav_falso, hoy):
     nav = nav_falso({u.format(n): RSS for n in range(1, 6)})
     res = leer_fuente(nav, cfg_rss(urls=[u.format(1)], paginacion={"plantilla": u.replace("{}", "{n}"), "desde": 2, "hasta": 5}), hoy)
     assert res.fin == "repetida" and res.paginas == 2 and len(res.items) == len(leer_fuente(nav, cfg_rss(urls=[u.format(1)]), hoy).items)
+
+
+def test_pause_and_play_pide_cada_mes_con_su_nombre_y_avisa_si_una_semana_no_da_discos():
+    """N9.582: la web escribe «march», «april», «june», «july» y «sept» (así salen en su propio menú); con «mar», «apr»… daba 404 cinco meses de cada año."""
+    import datetime as dt
+    from scraper.config import cargar_yaml
+    from scraper.http import Respuesta
+    from scraper.lectores import _urls, leer_fuente
+    cfg = next(f for f in cargar_yaml("data/fuentes.yaml")["fuentes"] if f["id"] == "pauseandplay")
+    hoy = dt.date(2026, 12, 22)
+    urls = " ".join(_urls(cfg, hoy, dt.date(2025, 1, 1)))
+    for m in ("dec-18-2026", "march-6-2026", "april-3-2026", "june-5-2026", "july-3-2026", "sept-4-2026", "jan-3-2025"):
+        assert f"new-releases-{m}/" in urls
+    assert "{mes}" not in urls and "-mar-" not in urls
+
+    class Nav:
+        def get(self, url, **_):
+            return Respuesta(url, 200, "<p>New Releases (CDs + Vinyl)</p><p>Artista - Título - Sello</p><p>Reissues (CDs + Vinyl)</p>")
+    r = leer_fuente(Nav(), cfg, hoy, dt.date(2026, 12, 1))
+    assert r.estado == "sin_novedades" and "sin ningún disco" in r.aviso and "Artista - Título - Sello" in r.aviso
