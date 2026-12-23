@@ -1,28 +1,63 @@
 {
  "modo": "completa",
- "inicio": "2026-12-23T10:17:15+00:00",
+ "inicio": "2026-12-23T10:36:24+00:00",
  "terminada": false,
  "fases": {
   "recoger": {
+   "estado": "hecha",
+   "nota": "no pedida (--fases)",
+   "fin": "2026-12-23T10:36:24+00:00"
+  },
+  "enriquecer": {
+   "estado": "hecha",
+   "nota": "no pedida (--fases)",
+   "fin": "2026-12-23T10:36:24+00:00"
+  },
+  "criticas": {
+   "estado": "hecha",
+   "nota": "no pedida (--fases)",
+   "fin": "2026-12-23T10:36:24+00:00"
+  },
+  "busqueda_inversa": {
+   "estado": "hecha",
+   "nota": "no pedida (--fases)",
+   "fin": "2026-12-23T10:36:24+00:00"
+  },
+  "artistas": {
+   "estado": "hecha",
+   "nota": "no pedida (--fases)",
+   "fin": "2026-12-23T10:36:24+00:00"
+  },
+  "portadas": {
+   "estado": "hecha",
+   "nota": "no pedida (--fases)",
+   "fin": "2026-12-23T10:36:24+00:00"
+  },
+  "referencias": {
+   "estado": "hecha",
+   "nota": "no pedida (--fases)",
+   "fin": "2026-12-23T10:36:24+00:00"
+  },
+  "clasificar": {
    "estado": "en_curso",
-   "inicio": "2026-12-23T10:17:15+00:00",
+   "inicio": "2026-12-23T10:36:24+00:00",
    "segundos": 0,
-   "estimado_seg": 6027
+   "estimado_seg": 28
   }
  },
  "ejecucion": {
-  "id": "51306930276-1",
+  "id": "51310654137-1",
   "rama": "main",
-  "sha": "6d84b48051",
-  "fecha": "2026-12-23T10:17:15+00:00",
+  "sha": "efb229d992",
+  "fecha": "2026-12-23T10:36:24+00:00",
   "modo": "completa"
  },
  "manual": true,
  "pasadas": [
   {
-   "id": "51306930276-1",
-   "codigo": "6d84b48051",
-   "fecha": "2026-12-23T10:17:15+00:00"
+   "id": "51310654137-1",
+   "codigo": "efb229d992",
+   "fecha": "2026-12-23T10:36:24+00:00"
   }
  ]
 }
