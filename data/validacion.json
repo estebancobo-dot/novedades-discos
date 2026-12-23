@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-23T14:16:21+00:00",
+ "fecha": "2026-12-23T14:59:46+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -330,7 +330,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 14
+   "rojo_seguidas": 15
   },
   "R27": {
    "estado": "ok",
@@ -3362,7 +3362,7 @@
    "severidad": "vigila",
    "fase_duena": "recoger",
    "tarea": "N9.572",
-   "rojo_seguidas": 14
+   "rojo_seguidas": 15
   },
   "R49": {
    "estado": "aviso",
@@ -4098,34 +4098,27 @@
   },
   "presupuesto_web": {
    "estado": "aviso",
-   "valor": 81.4,
-   "detalle": "el que más se acerca a su tope es «anio», al 81 % (aviso 70 %, fallo 90 %)",
+   "valor": 81.5,
+   "detalle": "el que más se acerca a su tope es «anio», al 82 % (aviso 70 %, fallo 90 %)",
    "ejemplos": [
-    "anio: 3.26 MB de 4.00 (81 %)",
+    "anio: 3.26 MB de 4.00 (82 %)",
     "buscar: 2.25 MB de 3.00 (75 %)"
    ]
   },
   "tamano_sitio": {
    "estado": "ok",
-   "valor": 32.5,
-   "detalle": "site/ ocupa 349 MB, el 33 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "valor": 32.8,
+   "detalle": "site/ ocupa 352 MB, el 33 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "portadas_de_casa": {
    "estado": "ok",
-   "valor": 99.9,
-   "detalle": "99.9 % de 17696 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 2813, Cover Art Archive 14, otras webs 2; 733 discos sin portada; la foto grande de la ficha también es nuestra en el 81.3 %",
+   "valor": 100.0,
+   "detalle": "100.0 % de 17696 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 2625, Cover Art Archive 3; 733 discos sin portada; la foto grande de la ficha también es nuestra en el 82.4 %",
    "ejemplos": [
-    "Emily Robb – Live at Jerry's",
-    "Mick Harvey & Amanda Acevedo – Golden Mirrors - The Uncovered Sessions Vol. 1",
-    "Matt Tecu + Fernando Perdomo – Getting Warmer",
-    "Jordana – Jordanaland",
-    "Steve Postell – Walking Through These Blues",
-    "Caylee Hammack – Bed Of Roses",
-    "CDSM – Convertible Hearse",
-    "Mark Stewart – The Fateful Symmetry",
-    "Chase McDaniel – Lost Ones",
-    "Peter Phippen / Ivar Lunde, Jr. / Paulina Fae – The Phantom Moon"
+    "Hallan – What's a Heaven For?",
+    "tAKiDA – Numbers",
+    "Tom A. Smith – The Golden Gates"
    ]
   },
   "ids_unicos": {
@@ -4150,9 +4143,9 @@
    "estado": "aviso",
    "valor": {
     "discos_viejos": 0,
-    "cache_pct": 25.6
+    "cache_pct": 22.2
    },
-   "detalle": "solo el 25.6 % de las peticiones vino de la caché (mínimo 50 %)",
+   "detalle": "solo el 22.2 % de las peticiones vino de la caché (mínimo 50 %)",
    "ejemplos": []
   },
   "cache_fuera_de_git": {
@@ -4166,7 +4159,7 @@
    "valor": "a medias",
    "detalle": "la ejecución del 2026-12-23T13:11 sigue a medias (sin terminar); la diaria la continúa",
    "ejemplos": [
-    "artistas: en_curso"
+    "validar: en_curso"
    ]
   },
   "portadas_respetan_bloqueo": {
@@ -4736,13 +4729,13 @@
   },
   "origen_artistas": {
    "estado": "ok",
-   "valor": 87.9,
+   "valor": 88.0,
    "detalle": "% de discos (con artista en MusicBrainz) con el país del artista (mínimo 80 %)",
    "ejemplos": []
   },
   "discografia_artistas": {
    "estado": "ok",
-   "valor": 99.8,
+   "valor": 100.0,
    "detalle": "% de artistas con su discografía consultada en MusicBrainz (mínimo 80 %)",
    "ejemplos": []
   },
@@ -4987,7 +4980,7 @@
   "descubrimiento_referencias": {
    "estado": "ok",
    "valor": null,
-   "detalle": "Metacritic – All New Music by Release Date: ok, 147 discos · en la web 95 · perdidos 3 (3.1 %) · descartados con motivo 36 · no son novedad 9 · de otros géneros 1 · sin poder saber su género 3 | ListenBrainz – fresh releases: ok, 230 discos · en la web 89 · perdidos 2 (2.2 %) · descartados con motivo 54 · no son novedad 6 · de otros géneros 36 · sin poder saber su género 43 (máximo 10.0 % perdidos)",
+   "detalle": "Metacritic – All New Music by Release Date: ok, 147 discos · en la web 96 · perdidos 3 (3.0 %) · descartados con motivo 35 · no son novedad 9 · de otros géneros 1 · sin poder saber su género 3 | ListenBrainz – fresh releases: ok, 230 discos · en la web 89 · perdidos 1 (1.1 %) · descartados con motivo 55 · no son novedad 6 · de otros géneros 36 · sin poder saber su género 43 (máximo 10.0 % perdidos)",
    "ejemplos": [
     "perdido: tony iommi – from the dark (heavy metal, metal, rock)",
     "perdido: susanne sundfor – revelations of divine love (art pop, electropop, jazz)",
@@ -4996,9 +4989,9 @@
     "sin género: anna butterss john raymond ben lumsdaine – beginningless",
     "sin género: howlin rain – watermelon",
     "perdido: Aaron Kos – TAKA VEIKA ROCK (phonk, rock)",
-    "perdido: Ado – Adoの歌ってみたアルバムその2 (j-pop, alternative rock, pop)",
     "sin género: Vincenzo Malsano – Yule Die! Original Score",
-    "sin género: ANNA Z – Komiverse"
+    "sin género: ANNA Z – Komiverse",
+    "sin género: Christophe Héral, Grant Kirkhope and Billy Martin – Rayman Legends Retold (Original Game Soundtrack)"
    ]
   },
   "peticiones_registradas": {
@@ -5071,7 +5064,7 @@
   "fama_cobertura": {
    "estado": "ok",
    "valor": 95.2,
-   "detalle": "17237 de 18111 discos con alguna medida de fama (mínimo 95.0 %)",
+   "detalle": "17250 de 18111 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Adam Majdecki‐Janicki – Synthworks",
@@ -5127,30 +5120,30 @@
    "estado": "ok",
    "valor": {
     "ficha": {
-     "con_fecha": 14080,
-     "sin_fecha": 345,
+     "con_fecha": 14188,
+     "sin_fecha": 343,
      "caducados_pct": 0.0,
      "max_semana_pct": 7.1
     },
     "discografia": {
-     "con_fecha": 14428,
+     "con_fecha": 14531,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
      "max_semana_pct": 12.0
     },
     "biografia": {
-     "con_fecha": 4048,
+     "con_fecha": 4565,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
      "max_semana_pct": 12.3
     },
     "parecidos": {
-     "con_fecha": 13341,
+     "con_fecha": 13521,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
      "max_semana_pct": 12.3
     },
-    "discografias_sin_total": 409,
+    "discografias_sin_total": 406,
     "discos_sin_artista_pct": 11.6
    },
    "detalle": "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)",
@@ -5160,24 +5153,24 @@
    "estado": "ok",
    "valor": {
     "musicbrainz": {
-     "consultas": 14425,
-     "aciertos": 12400,
-     "tasa_pct": 86.0
+     "consultas": 14531,
+     "aciertos": 12487,
+     "tasa_pct": 85.9
     },
     "listenbrainz": {
-     "consultas": 13690,
-     "aciertos": 12533,
+     "consultas": 13852,
+     "aciertos": 12673,
      "tasa_pct": 91.5
     },
     "deezer": {
-     "consultas": 15930,
-     "aciertos": 12814,
-     "tasa_pct": 80.4
+     "consultas": 15953,
+     "aciertos": 12856,
+     "tasa_pct": 80.6
     },
     "wikidata": {
-     "consultas": 4566,
-     "aciertos": 4048,
-     "tasa_pct": 88.7
+     "consultas": 5119,
+     "aciertos": 4565,
+     "tasa_pct": 89.2
     },
     "theaudiodb": {
      "consultas": 7851,

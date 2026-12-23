@@ -73,12 +73,12 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - «experimental» → experimental-rock: 11.1 % de acierto en 9 discos revisados (mínimo 70.0 %)
     - «pop rock» → pop-rock: 60.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
     - «soft rock» → aor: 30.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
-- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 81 % (aviso 70 %, fallo 90 %) — 81.4
-    - anio: 3.26 MB de 4.00 (81 %)
+- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 82 % (aviso 70 %, fallo 90 %) — 81.5
+    - anio: 3.26 MB de 4.00 (82 %)
     - buscar: 2.25 MB de 3.00 (75 %)
-- 🟡 **reglas_y_cache_al_dia**: solo el 25.6 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 25.6
+- 🟡 **reglas_y_cache_al_dia**: solo el 22.2 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 22.2
 - 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-23T13:11 sigue a medias (sin terminar); la diaria la continúa — a medias
-    - artistas: en_curso
+    - validar: en_curso
 - 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-24) — scm_radar [188, 77], scm_resenas [22, 0], scm_noticias [2, 0], whiskeyriff [10, 0], americanauk [117, 39], twangville [9, 0], cst [14, 4], nodepression [22, 0]
     - scm_resenas: 22 discos, 0 únicos
     - scm_noticias: 2 discos, 0 únicos

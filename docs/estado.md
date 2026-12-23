@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-23 14:59 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T14:16:21+00:00.
+Escrito solo el 2026-12-23 14:59 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T14:59:46+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
@@ -12,7 +12,7 @@ Escrito solo el 2026-12-23 14:59 UTC (proceso y validación: `python -m scraper.
 
 ## En marcha
 
-- Proceso de datos (incremental), empezado el 2026-12-23 13:11 UTC: fase **validar** (13 de 14). Faltan: auditoria.
+- Proceso de datos (incremental), empezado el 2026-12-23 13:11 UTC: fase **—** (13 de 14). Faltan: auditoria.
 
 ## Qué falta para terminar
 
@@ -29,8 +29,8 @@ Escrito solo el 2026-12-23 14:59 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 14 validaciones seguidas en rojo)
-- 🔴 P15: Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía — lo arregla N9.572 (lleva 14 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 15 validaciones seguidas en rojo)
+- 🔴 P15: Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía — lo arregla N9.572 (lleva 15 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
