@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-23 04:05 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T04:05:01+00:00.
+Escrito solo el 2026-12-23 04:07 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T04:05:01+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
@@ -12,22 +12,21 @@ Escrito solo el 2026-12-23 04:05 UTC (proceso y validación: `python -m scraper.
 
 ## En marcha
 
-- Proceso de datos (incremental), empezado el 2026-12-22 22:53 UTC: fase **—** (11 de 14). Faltan: referencias, validar, auditoria.
+- Proceso de datos (incremental), empezado el 2026-12-22 22:53 UTC: fase **referencias** (12 de 14). Faltan: validar, auditoria.
 
 ## Qué falta para terminar
 
-**45 tareas abiertas** (la lista entera, por orden, en `docs/tareas.md`). «A medias» = hecha en parte, o hecha y a la espera de verla en una carga o en la web.
+**46 tareas abiertas** (la lista entera, por orden, en `docs/tareas.md`). «A medias» = hecha en parte, o hecha y a la espera de verla en una carga o en la web.
 
 | Bloque | Sin empezar | A medias |
 |---|---:|---:|
-| 1. Fotos y rapidez en todas las pantallas | 1 | 3 |
-| 2. Pantallas y uso frente a las mejores webs de música | 0 | 2 |
+| 1. Fotos y rapidez en todas las pantallas | 0 | 3 |
+| 2. Pantallas y uso frente a las mejores webs de música | 0 | 3 |
 | 4. Que una carga no pierda datos ni publique algo peor | 0 | 5 |
-| 5. Discos y géneros correctos y completos | 0 | 7 |
+| 5. Discos y géneros correctos y completos | 0 | 10 |
 | 6. Lo que pediste: sellos, búsqueda y ponerse al día sin cargas enormes | 0 | 1 |
-| 7. Que el estado y las pruebas digan la verdad | 0 | 1 |
-| 8. Calidad de los datos, después | 1 | 12 |
-| 9. Orden interno, lo último | 3 | 3 |
+| 8. Calidad de los datos, después | 0 | 13 |
+| 9. Orden interno, lo último | 3 | 2 |
 | 10. Esperan una decisión tuya | 6 | 0 |
 
 ## Qué está mal ahora mismo

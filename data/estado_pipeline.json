@@ -5711,13 +5711,9 @@
    "cache_nuevos": 0
   },
   "referencias": {
-   "estado": "parcial",
-   "inicio": "2026-12-23T04:03:28+00:00",
+   "estado": "en_curso",
+   "inicio": "2026-12-23T04:07:21+00:00",
    "segundos": 11,
-   "estimado_seg": 646,
-   "fin": "2026-12-23T04:03:42+00:00",
-   "pasadas": 1,
-   "desviacion_pct": -98.3,
    "servicios": {
     "metacritic.com": {
      "red": 3,
@@ -5737,8 +5733,7 @@
      "errores": 0
     }
    },
-   "peticiones": 4,
-   "cache_nuevos": 3
+   "estimado_seg": 646
   }
  },
  "ejecucion": {
@@ -5753,6 +5748,11 @@
    "id": "51190964212-1",
    "codigo": "b85e446514",
    "fecha": "2026-12-22T22:53:42+00:00"
+  },
+  {
+   "id": "51243612436-1",
+   "codigo": "83a6efec6a",
+   "fecha": "2026-12-23T04:07:21+00:00"
   }
  ],
  "contadores": {
@@ -10201,7 +10201,6 @@
  "avisos": [
   "artistas: falló (código 1); no es crítica y la ejecución siguió"
  ],
- "parcial": true,
- "motivo_parcial": "tiempo",
- "parada": "2026-12-23T04:03:42+00:00"
+ "parada": "2026-12-23T04:03:42+00:00",
+ "renovada": "2026-12-23T04:07:21+00:00"
 }
