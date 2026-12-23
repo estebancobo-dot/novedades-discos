@@ -853,6 +853,11 @@
 "Ambient",
 "Electronic"
 ],
+"dg:master:3807183": [
+"Dark Ambient",
+"Industrial",
+"Electronic"
+],
 "dg:master:3809157": [
 "AOR",
 "Hard Rock",
@@ -1498,6 +1503,11 @@
 "Hardcore Hip-Hop",
 "Abstract",
 "Hip Hop"
+],
+"dg:master:3922168": [
+"Alternative Rock",
+"Rock",
+"Folk, World, & Country"
 ],
 "dg:master:3923820": [
 "Indie Pop",
@@ -4787,6 +4797,13 @@
 "Punk",
 "Rock"
 ],
+"dg:master:4294179": [
+"Abstract",
+"Ambient",
+"Drone",
+"New Age",
+"Electronic"
+],
 "dg:master:4294728": [
 "Classic Rock",
 "Rock"
@@ -6591,6 +6608,10 @@
 ],
 "dg:master:908085": [
 "Rock"
+],
+"dg:release:10629052": [
+"Rock",
+"Pop"
 ],
 "dg:release:10919357": [
 "Hard Rock",
@@ -16604,6 +16625,7 @@
 "dga:10348369|espejismo": [
 "Hip Hop"
 ],
+"dga:10348597|broken hearts 3": [],
 "dga:10354873|live in north london": [
 "Indie Rock",
 "Rock"
@@ -18590,6 +18612,7 @@
 "New Age",
 "Electronic"
 ],
+"dga:1317775|vsq performs sza": [],
 "dga:1318036|dear nashville": [
 "Country",
 "Folk, World, & Country"
@@ -18824,6 +18847,7 @@
 "dga:1370804|process and reality": [
 "Rock"
 ],
+"dga:1371221|in full colour": [],
 "dga:1372401|dopamine hits": [],
 "dga:1372988|rill of savvy": [
 "Ambient",
@@ -22405,6 +22429,7 @@
 "dga:219986|live at tower theater philly 1975": [],
 "dga:219986|live from asbury park 2024": [],
 "dga:219986|nebraska 82": [],
+"dga:219986|somewhere north of nashville": [],
 "dga:219986|streets of philadelphia sessions": [],
 "dga:220244|albion files": [
 "Contemporary R&B",
@@ -22415,6 +22440,7 @@
 "dga:220244|perspective": [],
 "dga:220244|purpose": [],
 "dga:220244|whatchu bringing": [],
+"dga:2215851|best of tony rice": [],
 "dga:2216962|when the ships of my dreams return": [],
 "dga:2218742|4 4": [],
 "dga:2218742|southward": [
@@ -22601,6 +22627,7 @@
 ],
 "dga:234181|fort lauderdale gig": [],
 "dga:234181|live at cambridge junction": [],
+"dga:234181|live in the usa": [],
 "dga:234181|one moment in time live in the usa live": [
 "Blues Rock",
 "Rock",
@@ -23506,6 +23533,10 @@
 "Ambient",
 "Electronic"
 ],
+"dga:266951|anthology": [
+"Rock",
+"Pop"
+],
 "dga:267066|untitled": [],
 "dga:267249|its a good life if you dont weaken original cast recording": [
 "Alternative Rock",
@@ -24392,6 +24423,10 @@
 ],
 "dga:2977868|flowers for no reason": [],
 "dga:2977868|sing spring songs": [],
+"dga:297831|vol 3 ancestros futuros": [
+"Afro-Cuban Jazz",
+"Jazz"
+],
 "dga:297831|vol iii ancestros futuros": [
 "Afro-Cuban Jazz",
 "Jazz"
@@ -24706,6 +24741,7 @@
 "dga:3210013|niche syndrome": [],
 "dga:3210013|zeitakubyou": [],
 "dga:3211623|living proof": [],
+"dga:3211623|texas 42": [],
 "dga:321301|ghost nation ghost remixes": [
 "Ambient",
 "Electronic"
@@ -25233,6 +25269,7 @@
 "dga:3526666|lo fi madness ii": [],
 "dga:35301|wings": [],
 "dga:3533906|bordello sessions": [],
+"dga:3533906|bordello sessions live in key west": [],
 "dga:3533906|here i am": [
 "Country",
 "Folk, World, & Country"
@@ -25243,6 +25280,7 @@
 "Rhythmic Noise",
 "Electronic"
 ],
+"dga:3543811|lift me up": [],
 "dga:3543811|live plus five": [
 "Hard Rock",
 "Rock"
@@ -26591,6 +26629,7 @@
 ],
 "dga:440866|void xxviiivoid xxviii": [],
 "dga:4418239|little vengeance is more human than no vengeance at all": [],
+"dga:4418239|still paid": [],
 "dga:44391|unlearning vol 2": [
 "Conscious",
 "Hip Hop"
@@ -27898,6 +27937,12 @@
 "Melodic Death Metal",
 "Rock"
 ],
+"dga:523044|heart of the mountain": [],
+"dga:523044|in the heart of the mountain": [
+"Alternative Rock",
+"Rock",
+"Folk, World, & Country"
+],
 "dga:523044|lucero unplugged": [
 "Acoustic",
 "Rock"
@@ -28036,6 +28081,7 @@
 "dga:5359178|bellejazzclub vol 2": [
 "Jazz"
 ],
+"dga:5367599|supernova": [],
 "dga:537021|gods of angels trust": [
 "Hard Rock",
 "Heavy Metal",
@@ -30936,6 +30982,7 @@
 "Rock",
 "Folk, World, & Country"
 ],
+"dga:7467489|fraternal gotit edition": [],
 "dga:7467489|fraternal keed edition": [],
 "dga:7470320|one day this will all be lore": [],
 "dga:7471759|offshore": [],
@@ -31289,6 +31336,13 @@
 "Field Recording",
 "Electronic",
 "Non-Music"
+],
+"dga:7791856|driving through belgium": [
+"Abstract",
+"Ambient",
+"Drone",
+"New Age",
+"Electronic"
 ],
 "dga:7795118|electro mode": [],
 "dga:7795118|once that always was": [
@@ -31655,6 +31709,7 @@
 ],
 "dga:8155526|circadian promise instrumental": [],
 "dga:8156172|music for making friends": [],
+"dga:8159106|turrazo": [],
 "dga:816854|rsd 2025 release the band really like it": [],
 "dga:8173431|tell me of love": [],
 "dga:8173431|yours always": [],
@@ -32022,6 +32077,11 @@
 "Rock"
 ],
 "dga:8607933|hopeless and unending selected": [],
+"dga:8615190|demolition": [
+"Dark Ambient",
+"Industrial",
+"Electronic"
+],
 "dga:8617830|six string sorrow sessions": [],
 "dga:8628477|live at la salle philharmonique de liege": [],
 "dga:8638116|charmain": [],
@@ -54143,6 +54203,14 @@
 "dz:ben nichols|heart of the mountain": {
 "_no": "2026-12-07"
 },
+"dz:ben nichols|in the heart of the mountain": {
+"id": 752768751,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/5341d65b2575e52b4f3fe25286493f13/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/5341d65b2575e52b4f3fe25286493f13/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/752768751"
+},
 "dz:ben poole|post midnight behaviour": {
 "id": 1025109322,
 "pistas": 10,
@@ -62403,6 +62471,9 @@
 "dz:bruce springsteen|nebraska 82": {
 "_no": "2026-12-23"
 },
+"dz:bruce springsteen|somewhere north of nashville": {
+"_no": "2026-12-23"
+},
 "dz:bruce springsteen|streets of philadelphia sessions": {
 "_no": "2026-12-13"
 },
@@ -69763,6 +69834,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/879778892"
 },
+"dz:cj hooper|primero": {
+"id": 697490591,
+"pistas": 7,
+"portada": "https://cdn-images.dzcdn.net/images/cover/7b3128554b4921244ccb07912b313abc/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/7b3128554b4921244ccb07912b313abc/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/697490591"
+},
 "dz:cj land|storm chaser nashville": {
 "_no": "2026-12-12"
 },
@@ -70711,6 +70790,9 @@
 "dz:cocanha los sara fontan and tarta relena|4132314": {
 "_no": "2026-12-13"
 },
+"dz:cochemea|vol 3 ancestros futuros": {
+"_no": "2026-12-23"
+},
 "dz:cochemea|vol iii ancestros futuros": {
 "id": 779406011,
 "pistas": 9,
@@ -71577,6 +71659,14 @@
 "url": "https://www.deezer.com/album/923074991"
 },
 "dz:coleman jennings|lead you home": {
+"id": 973460201,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/f927b6036db16ffa8c47f012c8a8227e/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/f927b6036db16ffa8c47f012c8a8227e/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/973460201"
+},
+"dz:coleman jennings|leads you home": {
 "id": 973460201,
 "pistas": 10,
 "portada": "https://cdn-images.dzcdn.net/images/cover/f927b6036db16ffa8c47f012c8a8227e/250x250-000000-80-0-0.jpg",
@@ -74188,6 +74278,9 @@
 },
 "dz:cross canadian ragweed|live and loud": {
 "_no": "2026-12-12"
+},
+"dz:cross canadian ragweed|live and loud at boone pickens": {
+"_no": "2026-12-23"
 },
 "dz:cross wires|under the watchful eye of another mans god": {
 "id": 1058966392,
@@ -97945,6 +98038,14 @@
 "dz:french family band|from huron to hickory": {
 "_no": "2026-12-13"
 },
+"dz:french family band|huon to hickory": {
+"id": 967526011,
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/72f0d60f7e148b33c77f1d6fe804cbac/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/72f0d60f7e148b33c77f1d6fe804cbac/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/967526011"
+},
 "dz:french montana|best of coke boys 2026": {
 "id": 1159929141,
 "pistas": 18,
@@ -119395,6 +119496,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/730652491"
 },
+"dz:jessie reyez|still paid": {
+"id": 946447591,
+"pistas": 5,
+"portada": "https://cdn-images.dzcdn.net/images/cover/81d33d4c1a0a4522128633a3f53692c5/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/81d33d4c1a0a4522128633a3f53692c5/1000x1000-000000-80-0-0.jpg",
+"tipo": "ep",
+"url": "https://www.deezer.com/album/946447591"
+},
 "dz:jessie wagner|war within": {
 "id": 685731531,
 "pistas": 10,
@@ -127469,6 +127578,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/695359021"
 },
+"dz:kidz bop kids|kidz bop 51": {
+"id": 786283281,
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/502a5d7d67c9a57ebd882d4b6b8e32a4/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/502a5d7d67c9a57ebd882d4b6b8e32a4/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/786283281"
+},
 "dz:kiefer sutherland|grey": {
 "id": 933669831,
 "pistas": 10,
@@ -132982,6 +133099,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1011923961"
 },
+"dz:lee edwards|interpreting heart sounds": {
+"id": 657733631,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/6479a0966b1b6dd34013c4ed5b46e7d1/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/6479a0966b1b6dd34013c4ed5b46e7d1/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/657733631"
+},
 "dz:lee edwards|interpreting heart sounds vol 2": {
 "_no": "2026-12-13"
 },
@@ -136583,6 +136708,9 @@
 "dz:los thuthanaka chuquimamani condori and joshua chuquimia crampton|los thuthanaka": {
 "_no": "2026-12-07"
 },
+"dz:los thuthanaka chuquimamani condori and joshua chuquimia crampton|waqa": {
+"_no": "2026-12-23"
+},
 "dz:los tre|taha mu": {
 "id": 830392031,
 "pistas": 8,
@@ -138525,6 +138653,9 @@
 },
 "dz:lustmord|new york 2011": {
 "_no": "2026-12-14"
+},
+"dz:luther dickinson|dead blues vol": {
+"_no": "2026-12-23"
 },
 "dz:luther dickinson|dead blues vol 1": {
 "id": 777607811,
@@ -140611,6 +140742,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/5914aeac8787a0485b4f01c4c922a98f/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/880052692"
+},
+"dz:magus|music for mandrax": {
+"id": 949155611,
+"pistas": 8,
+"portada": "https://cdn-images.dzcdn.net/images/cover/c3a61170b24c8875235f6b2bf1dc58e6/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/c3a61170b24c8875235f6b2bf1dc58e6/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/949155611"
 },
 "dz:maha sohona|dark place": {
 "id": 828666921,
@@ -143980,6 +144119,14 @@
 "dz:max devereaux|hidden valley sound": {
 "_no": "2026-12-13"
 },
+"dz:max devereaux|new country classics": {
+"id": 728878651,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/045a773d0afd2267ee2c489e89425485/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/045a773d0afd2267ee2c489e89425485/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/728878651"
+},
 "dz:max eastley rie nakajima|max eastley and rie nakajima": {
 "_no": "2026-12-14"
 },
@@ -144770,6 +144917,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/5cb54936fa7fa6d6cfb3e8f1997442b9/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/781122291"
+},
+"dz:meir levine|long and lonely highway": {
+"id": 731371531,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/ab6e82aa56effa3162be045b857d7681/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/ab6e82aa56effa3162be045b857d7681/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/731371531"
 },
 "dz:meir levine|long and lonesome highway": {
 "_no": "2026-12-07"
@@ -158393,6 +158548,9 @@
 "dz:odae|shelf life terrarium": {
 "_no": "2026-12-23"
 },
+"dz:odc|i am a martyr of this time": {
+"_no": "2026-12-23"
+},
 "dz:odc|twisted love": {
 "id": 787967961,
 "pistas": 10,
@@ -161484,6 +161642,9 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/b11f1f4c187232823590b62700b7cf0c/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/1080742252"
+},
+"dz:paloma faith|in full colour": {
+"_no": "2026-12-23"
 },
 "dz:palooka 5|metrokino": {
 "id": 807690871,
@@ -169866,6 +170027,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/951492041"
 },
+"dz:qontinue|mothers touch": {
+"id": 698060211,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/e914b9949f2cbcdc0a7f791af1cd7b90/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/e914b9949f2cbcdc0a7f791af1cd7b90/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/698060211"
+},
 "dz:qrixkuor|womb of the world": {
 "id": 827608431,
 "pistas": 4,
@@ -170467,6 +170636,9 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/9b36cd18d7ad0977c2d4f0052ff70fba/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/777061611"
+},
+"dz:rachel baiman and viv and riley|kissing other people": {
+"_no": "2026-12-23"
 },
 "dz:rachel baiman and viv and riley|kissing otherppl": {
 "_no": "2026-12-07"
@@ -175400,6 +175572,9 @@
 "dz:robin trower|live at cambridge junction": {
 "_no": "2026-12-13"
 },
+"dz:robin trower|live in the usa": {
+"_no": "2026-12-23"
+},
 "dz:robin trower|one moment in time live in the usa": {
 "id": 837089132,
 "pistas": 14,
@@ -176315,6 +176490,9 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/43f41b5d26941742e9cf6e3c0cfe18a1/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/900632522"
+},
+"dz:rosedale junction|coffee and corn flakes": {
+"_no": "2026-12-23"
 },
 "dz:rosedale junction|cornflakes and coffee": {
 "_no": "2026-12-07"
@@ -195259,6 +195437,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/780787751"
 },
+"dz:switch|switch": {
+"id": 14859577,
+"pistas": 12,
+"portada": "https://cdn-images.dzcdn.net/images/cover/4caea40660130dafc6275e1c9a9e08e2/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/4caea40660130dafc6275e1c9a9e08e2/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/14859577"
+},
 "dz:switch|triple tap": {
 "id": 873661812,
 "pistas": 7,
@@ -210794,6 +210980,9 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/746140611"
 },
+"dz:ward davis|bordello sessions live in key west": {
+"_no": "2026-12-23"
+},
 "dz:ward davis|here i am": {
 "id": 845997962,
 "pistas": 11,
@@ -215495,6 +215684,9 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/277b470925163ca83ee90645afe0ed38/1000x1000-000000-80-0-0.jpg",
 "tipo": "single",
 "url": "https://www.deezer.com/album/598342782"
+},
+"dz:wynn williams|country therapy deluxe": {
+"_no": "2026-12-23"
 },
 "dz:wynona bleach|animal style": {
 "id": 898498882,
@@ -233750,6 +233942,14 @@
 "sello": "Handsmade",
 "tipo": "album"
 },
+"dza:1100239222": {
+"fecha": "2025-02-14",
+"generos": [
+"R&B"
+],
+"sello": "OVO Sound",
+"tipo": "album"
+},
 "dza:1100239682": {
 "fecha": "2025-02-14",
 "generos": [
@@ -243261,6 +243461,14 @@
 "sello": "Sony Music CG",
 "tipo": "album"
 },
+"dza:14859577": {
+"fecha": "2016-12-24",
+"generos": [
+"Alternative"
+],
+"sello": "Championship Music s.r.o.",
+"tipo": "album"
+},
 "dza:14952189": {
 "fecha": "2016-12-19",
 "generos": [
@@ -245287,6 +245495,12 @@
 "Singer & Songwriter"
 ],
 "sello": "Bruuder Records",
+"tipo": "album"
+},
+"dza:657733631": {
+"fecha": "2025-02-28",
+"generos": [],
+"sello": "Independent",
 "tipo": "album"
 },
 "dza:657738941": {
@@ -250024,6 +250238,14 @@
 "sello": "harmonia mundi",
 "tipo": "album"
 },
+"dza:697490591": {
+"fecha": "2025-02-01",
+"generos": [
+"Country"
+],
+"sello": "Cj Hooper",
+"tipo": "album"
+},
 "dza:697520851": {
 "fecha": "2025-01-14",
 "generos": [
@@ -250138,6 +250360,14 @@
 "Alternative"
 ],
 "sello": "Ninja Tune",
+"tipo": "album"
+},
+"dza:698060211": {
+"fecha": "2025-02-09",
+"generos": [
+"Rap/Hip Hop"
+],
+"sello": "Higher Self",
 "tipo": "album"
 },
 "dza:698065831": {
@@ -253235,6 +253465,15 @@
 "Hard Rock"
 ],
 "sello": "Wet Velvet",
+"tipo": "album"
+},
+"dza:711512451": {
+"fecha": "2025-05-30",
+"generos": [
+"Rock",
+"Hard Rock"
+],
+"sello": "Frontiers Records S.R.L.",
 "tipo": "album"
 },
 "dza:711527471": {
@@ -257453,6 +257692,14 @@
 "sello": "Frontiers Records S.R.L.",
 "tipo": "album"
 },
+"dza:728878651": {
+"fecha": "2025-04-25",
+"generos": [
+"Country"
+],
+"sello": "Gare Du Nord Records",
+"tipo": "album"
+},
 "dza:728923091": {
 "fecha": "2025-03-20",
 "generos": [
@@ -258141,6 +258388,16 @@
 "Country"
 ],
 "sello": "Average Joes Entertainment",
+"tipo": "album"
+},
+"dza:731371531": {
+"fecha": "2025-06-06",
+"generos": [
+"Pop",
+"Indie Pop/Folk",
+"Folk"
+],
+"sello": "FCA",
 "tipo": "album"
 },
 "dza:731376461": {
@@ -260473,6 +260730,14 @@
 "Indie Rock"
 ],
 "sello": "Test Card Recordings",
+"tipo": "album"
+},
+"dza:742210981": {
+"fecha": "2025-07-11",
+"generos": [
+"Metal"
+],
+"sello": "SHARPTONE",
 "tipo": "album"
 },
 "dza:742235471": {
@@ -263292,6 +263557,14 @@
 "sello": "Carl Hauck Music",
 "tipo": "album"
 },
+"dza:752768751": {
+"fecha": "2025-07-25",
+"generos": [
+"Rock"
+],
+"sello": "Liberty & Lament",
+"tipo": "album"
+},
 "dza:752838271": {
 "fecha": "2025-09-12",
 "generos": [
@@ -264436,6 +264709,14 @@
 "Rock"
 ],
 "sello": "Day Zero Collective",
+"tipo": "album"
+},
+"dza:757080131": {
+"fecha": "2025-05-23",
+"generos": [
+"Country"
+],
+"sello": "Prairie Rose Records",
 "tipo": "album"
 },
 "dza:757166501": {
@@ -265747,6 +266028,14 @@
 "R&B"
 ],
 "sello": "Sounds of Crenshaw / EMPIRE",
+"tipo": "album"
+},
+"dza:763502591": {
+"fecha": "2025-06-05",
+"generos": [
+"Country"
+],
+"sello": "Erudite Cowboy LLC",
 "tipo": "album"
 },
 "dza:763508021": {
@@ -271067,6 +271356,14 @@
 "Alternative"
 ],
 "sello": "Mercury Records/Lord Huron",
+"tipo": "album"
+},
+"dza:786283281": {
+"fecha": "2025-07-18",
+"generos": [
+"Kids"
+],
+"sello": "Kidz Bop",
 "tipo": "album"
 },
 "dza:786439731": {
@@ -276762,6 +277059,18 @@
 "sello": "OTR Records",
 "tipo": "album"
 },
+"dza:812343711": {
+"fecha": "2025-11-21",
+"generos": [
+"Alternative",
+"Indie Pop",
+"Indie Rock",
+"R&B",
+"Contemporary R&B"
+],
+"sello": "drink sum wtr",
+"tipo": "album"
+},
 "dza:812418331": {
 "fecha": "2025-09-26",
 "generos": [
@@ -278176,6 +278485,14 @@
 "Rap/Hip Hop"
 ],
 "sello": "1OF1",
+"tipo": "album"
+},
+"dza:819026201": {
+"fecha": "2026-01-13",
+"generos": [
+"Electro"
+],
+"sello": "Cryo Chamber",
 "tipo": "album"
 },
 "dza:819081191": {
@@ -286759,6 +287076,14 @@
 "sello": "Apapachoa Records",
 "tipo": "album"
 },
+"dza:858357842": {
+"fecha": "2025-11-26",
+"generos": [
+"Rap/Hip Hop"
+],
+"sello": "Lazer Dim",
+"tipo": "album"
+},
 "dza:858512242": {
 "fecha": "2025-11-21",
 "generos": [
@@ -292958,6 +293283,14 @@
 "Rock"
 ],
 "sello": "Rise Records",
+"tipo": "album"
+},
+"dza:895878102": {
+"fecha": "2026-01-23",
+"generos": [
+"Rap/Hip Hop"
+],
+"sello": "Lil Gotit under exclusive license to ONErpm",
 "tipo": "album"
 },
 "dza:895914282": {
@@ -301395,6 +301728,15 @@
 "sello": "Rumourtone Music LLC",
 "tipo": "album"
 },
+"dza:936147331": {
+"fecha": "2026-06-12",
+"generos": [
+"Alternative",
+"Pop"
+],
+"sello": "Vitamin Records",
+"tipo": "album"
+},
 "dza:936157041": {
 "fecha": "2025-04-04",
 "generos": [
@@ -303428,6 +303770,14 @@
 "sello": "Music From Memory",
 "tipo": "album"
 },
+"dza:946447591": {
+"fecha": "2026-03-27",
+"generos": [
+"R&B"
+],
+"sello": "FMLY / Island Records",
+"tipo": "ep"
+},
 "dza:946449701": {
 "fecha": "2025-02-07",
 "generos": [
@@ -304034,6 +304384,15 @@
 "Latin Music"
 ],
 "sello": "Mugshot Records",
+"tipo": "album"
+},
+"dza:949155611": {
+"fecha": "2026-04-17",
+"generos": [
+"Rock",
+"Indie Rock/Rock Pop"
+],
+"sello": "Language Of Stone",
 "tipo": "album"
 },
 "dza:949186401": {
@@ -306812,6 +307171,15 @@
 "sello": "Deathwish Inc.",
 "tipo": "album"
 },
+"dza:963853121": {
+"fecha": "2026-10-09",
+"generos": [
+"Alternative",
+"Indie Rock"
+],
+"sello": "FLG",
+"tipo": "album"
+},
 "dza:963904801": {
 "fecha": "2026-05-01",
 "generos": [
@@ -307495,6 +307863,14 @@
 "Classical"
 ],
 "sello": "Paraty",
+"tipo": "album"
+},
+"dza:967526011": {
+"fecha": "2026-06-12",
+"generos": [
+"Country"
+],
+"sello": "Swingin' Door Productions",
 "tipo": "album"
 },
 "dza:967569591": {
@@ -526046,6 +526422,134 @@
 "t": "Sunshine"
 }
 ],
+"dzc:1100239222": [
+{
+"i": 4295077532,
+"r": 326259,
+"s": 241,
+"t": "CN TOWER"
+},
+{
+"i": 4295077552,
+"r": 289738,
+"s": 212,
+"t": "MOTH BALLS"
+},
+{
+"i": 4295077582,
+"r": 293328,
+"s": 218,
+"t": "SOMETHING ABOUT YOU"
+},
+{
+"i": 4295077612,
+"r": 367877,
+"s": 199,
+"t": "CRYING IN CHANEL"
+},
+{
+"i": 4295077622,
+"r": 276351,
+"s": 203,
+"t": "SPIDER-MAN SUPERMAN"
+},
+{
+"i": 4295077632,
+"r": 263095,
+"s": 172,
+"t": "DEEPER"
+},
+{
+"i": 4295077642,
+"r": 283711,
+"s": 148,
+"t": "SMALL TOWN FAME"
+},
+{
+"i": 4295077652,
+"r": 302946,
+"s": 118,
+"t": "PIMMIE'S DILEMMA"
+},
+{
+"i": 4295077662,
+"r": 263265,
+"s": 111,
+"t": "BRIAN STEEL"
+},
+{
+"i": 4295077672,
+"r": 258231,
+"s": 193,
+"t": "GIMME A HUG"
+},
+{
+"i": 4295077682,
+"r": 236295,
+"s": 244,
+"t": "RAINING IN HOUSTON"
+},
+{
+"i": 4295077692,
+"r": 237829,
+"s": 198,
+"t": "LASERS"
+},
+{
+"i": 4295077712,
+"r": 251986,
+"s": 271,
+"t": "MEET YOUR PADRE"
+},
+{
+"i": 4295077722,
+"r": 377781,
+"s": 241,
+"t": "NOKIA"
+},
+{
+"i": 4295077732,
+"r": 338786,
+"s": 195,
+"t": "DIE TRYING"
+},
+{
+"i": 4295077742,
+"r": 324986,
+"s": 182,
+"t": "SOMEBODY LOVES ME"
+},
+{
+"i": 4295077762,
+"r": 245824,
+"s": 235,
+"t": "CELIBACY"
+},
+{
+"i": 4295077772,
+"r": 207196,
+"s": 233,
+"t": "OMW"
+},
+{
+"i": 4295077782,
+"r": 230289,
+"s": 205,
+"t": "GLORIOUS"
+},
+{
+"i": 4295077792,
+"r": 245742,
+"s": 209,
+"t": "WHEN HE'S GONE"
+},
+{
+"i": 4295077802,
+"r": 255297,
+"s": 386,
+"t": "GREEDY"
+}
+],
 "dzc:1100239682": [
 {
 "i": 4295078602,
@@ -641823,6 +642327,80 @@
 "t": "Quiet Life"
 }
 ],
+"dzc:14859577": [
+{
+"i": 138360535,
+"r": 15812,
+"s": 279,
+"t": "Pro Srdce Na Dlani"
+},
+{
+"i": 138360537,
+"r": 38214,
+"s": 242,
+"t": "Tvář"
+},
+{
+"i": 138360539,
+"r": 22432,
+"s": 198,
+"t": "Dávám"
+},
+{
+"i": 138360541,
+"r": 7864,
+"s": 258,
+"t": "Kam Vedou Naše Kroky"
+},
+{
+"i": 138360543,
+"r": 7869,
+"s": 227,
+"t": "Hejna Včel"
+},
+{
+"i": 138360545,
+"r": 18128,
+"s": 230,
+"t": "O Co Se Milovat"
+},
+{
+"i": 138360547,
+"r": 21971,
+"s": 202,
+"t": "V Tmách"
+},
+{
+"i": 138360549,
+"r": 24826,
+"s": 239,
+"t": "Slibům Co Nemaj Jména"
+},
+{
+"i": 138360551,
+"r": 9029,
+"s": 241,
+"t": "Spálená Je Tahle Zem"
+},
+{
+"i": 138360553,
+"r": 22436,
+"s": 270,
+"t": "Vulkán"
+},
+{
+"i": 138360555,
+"r": 15879,
+"s": 372,
+"t": "Další Práh"
+},
+{
+"i": 138360557,
+"r": 18150,
+"s": 230,
+"t": "Věř"
+}
+],
 "dzc:14952189": [
 {
 "i": 139122101,
@@ -669535,6 +670113,68 @@
 "r": 161276,
 "s": 495,
 "t": "Well Met (Fingers Through The Fence)"
+}
+],
+"dzc:657733631": [
+{
+"i": 3048449541,
+"r": 26311,
+"s": 247,
+"t": "Ride On"
+},
+{
+"i": 3048449551,
+"r": 24237,
+"s": 205,
+"t": "Move up to the Mountains"
+},
+{
+"i": 3048449561,
+"r": 11709,
+"s": 212,
+"t": "Carolina Blue"
+},
+{
+"i": 3048449571,
+"r": 1376,
+"s": 292,
+"t": "John on the Run"
+},
+{
+"i": 3048449581,
+"r": 20915,
+"s": 168,
+"t": "Goats on Ropes"
+},
+{
+"i": 3048449591,
+"r": 11785,
+"s": 215,
+"t": "Get out Get In"
+},
+{
+"i": 3048449601,
+"r": 5989,
+"s": 140,
+"t": "Mexico"
+},
+{
+"i": 3048449611,
+"r": 16759,
+"s": 201,
+"t": "Mostly"
+},
+{
+"i": 3048449621,
+"r": 17095,
+"s": 203,
+"t": "Shallow Ground"
+},
+{
+"i": 3048449631,
+"r": 13697,
+"s": 176,
+"t": "You Hurt My Pride"
 }
 ],
 "dzc:657738941": [
@@ -743379,6 +744019,50 @@
 "t": "Take Me to The River"
 }
 ],
+"dzc:697490591": [
+{
+"i": 3184602461,
+"r": 21039,
+"s": 165,
+"t": "Trip"
+},
+{
+"i": 3184602471,
+"r": 10469,
+"s": 192,
+"t": "Life"
+},
+{
+"i": 3184602481,
+"r": 6606,
+"s": 204,
+"t": "High"
+},
+{
+"i": 3184602491,
+"r": 42811,
+"s": 129,
+"t": "Taurid"
+},
+{
+"i": 3184602501,
+"r": 26516,
+"s": 196,
+"t": "Conversations"
+},
+{
+"i": 3184602511,
+"r": 18303,
+"s": 196,
+"t": "Refrain"
+},
+{
+"i": 3184602521,
+"r": 15399,
+"s": 223,
+"t": "Saunter"
+}
+],
 "dzc:697520851": [
 {
 "i": 3184716091,
@@ -744895,6 +745579,74 @@
 "r": 111237,
 "s": 227,
 "t": "Feels Good to Cry"
+}
+],
+"dzc:698060211": [
+{
+"i": 3186415141,
+"r": 16312,
+"s": 186,
+"t": "Our Palms"
+},
+{
+"i": 3186415151,
+"r": 10212,
+"s": 203,
+"t": "Unconditional"
+},
+{
+"i": 3186415161,
+"r": 10486,
+"s": 191,
+"t": "Love You Too"
+},
+{
+"i": 3186415171,
+"r": 6908,
+"s": 276,
+"t": "Shoulder2Shoulder (feat. Rootz Massiah)"
+},
+{
+"i": 3186415181,
+"r": 6909,
+"s": 183,
+"t": "Caged Birds"
+},
+{
+"i": 3186415191,
+"r": 12623,
+"s": 243,
+"t": "Sweet Dreams"
+},
+{
+"i": 3186415201,
+"r": 18876,
+"s": 76,
+"t": "A Mother's Intuition"
+},
+{
+"i": 3186415211,
+"r": 7772,
+"s": 242,
+"t": "Enclose"
+},
+{
+"i": 3186415221,
+"r": 11178,
+"s": 162,
+"t": "Tata"
+},
+{
+"i": 3186415231,
+"r": 26351,
+"s": 185,
+"t": "Preciously"
+},
+{
+"i": 3186415241,
+"r": 10043,
+"s": 400,
+"t": "All That's Left"
 }
 ],
 "dzc:698065831": [
@@ -793631,6 +794383,68 @@
 "r": 7772,
 "s": 424,
 "t": "Join the Legion (Live)"
+}
+],
+"dzc:711512451": [
+{
+"i": 3228937561,
+"r": 11485,
+"s": 198,
+"t": "You Make Every Lie Come True"
+},
+{
+"i": 3228937591,
+"r": 27346,
+"s": 294,
+"t": "It Ain't Easy"
+},
+{
+"i": 3228937611,
+"r": 29214,
+"s": 233,
+"t": "Taste of Heaven"
+},
+{
+"i": 3228937631,
+"r": 7018,
+"s": 212,
+"t": "Never Ready to Go"
+},
+{
+"i": 3228937651,
+"r": 21817,
+"s": 277,
+"t": "The Forgiveness Tree"
+},
+{
+"i": 3228937671,
+"r": 13584,
+"s": 255,
+"t": "When The Moon Cries Wolf"
+},
+{
+"i": 3228937691,
+"r": 25117,
+"s": 277,
+"t": "Trader's South"
+},
+{
+"i": 3228937711,
+"r": 4818,
+"s": 201,
+"t": "Leave Him"
+},
+{
+"i": 3228937731,
+"r": 2380,
+"s": 243,
+"t": "Sit With My Soul"
+},
+{
+"i": 3228937761,
+"r": 2658,
+"s": 169,
+"t": "I Wish You Peace"
 }
 ],
 "dzc:711527471": [
@@ -857841,6 +858655,74 @@
 "t": "Precio"
 }
 ],
+"dzc:728878651": [
+{
+"i": 3282730761,
+"r": 25179,
+"s": 144,
+"t": "Ain't Worth a Dollar"
+},
+{
+"i": 3282730771,
+"r": 15794,
+"s": 175,
+"t": "Faded Jeans, Faded Dreams"
+},
+{
+"i": 3282730781,
+"r": 3099,
+"s": 156,
+"t": "Left Behind"
+},
+{
+"i": 3282730791,
+"r": 28662,
+"s": 192,
+"t": "Faith in People"
+},
+{
+"i": 3282730801,
+"r": 13409,
+"s": 153,
+"t": "If It's Not Soon (It's Too Late)"
+},
+{
+"i": 3282730811,
+"r": 24820,
+"s": 143,
+"t": "Something You Can't Hold"
+},
+{
+"i": 3282730821,
+"r": 4467,
+"s": 178,
+"t": "Heaven to Me"
+},
+{
+"i": 3282730831,
+"r": 22316,
+"s": 219,
+"t": "Stay by Your Side"
+},
+{
+"i": 3282730841,
+"r": 13223,
+"s": 116,
+"t": "Don't Just Waste Life"
+},
+{
+"i": 3282730851,
+"r": 25180,
+"s": 192,
+"t": "Such a Long Way from Home"
+},
+{
+"i": 3282730861,
+"r": 27842,
+"s": 167,
+"t": "Takin' More Chances"
+}
+],
 "dzc:728923091": [
 {
 "i": 3282891821,
@@ -866873,6 +867755,68 @@
 "r": 77463,
 "s": 189,
 "t": "Easier Bein' me"
+}
+],
+"dzc:731371531": [
+{
+"i": 3290333131,
+"r": 21529,
+"s": 200,
+"t": "I Wish It Was Over"
+},
+{
+"i": 3290333141,
+"r": 21492,
+"s": 261,
+"t": "Something I Can Believe In"
+},
+{
+"i": 3290333151,
+"r": 170,
+"s": 278,
+"t": "Long & Lonely Highway"
+},
+{
+"i": 3290333161,
+"r": 11893,
+"s": 246,
+"t": "Sad Songs"
+},
+{
+"i": 3290333171,
+"r": 2220,
+"s": 260,
+"t": "Nothing Down Below"
+},
+{
+"i": 3290333181,
+"r": 4458,
+"s": 260,
+"t": "Do You Remember"
+},
+{
+"i": 3290333191,
+"r": 11484,
+"s": 257,
+"t": "Wherever I Run"
+},
+{
+"i": 3290333201,
+"r": 22483,
+"s": 271,
+"t": "Say It To My Face"
+},
+{
+"i": 3290333211,
+"r": 25775,
+"s": 265,
+"t": "All Your Worries"
+},
+{
+"i": 3290333221,
+"r": 471,
+"s": 238,
+"t": "Long Goodbye"
 }
 ],
 "dzc:731376461": [
@@ -903995,6 +904939,68 @@
 "r": 115061,
 "s": 104,
 "t": "To be brave"
+}
+],
+"dzc:742210981": [
+{
+"i": 3323914101,
+"r": 11473,
+"s": 187,
+"t": "BLUR"
+},
+{
+"i": 3323914111,
+"r": 103011,
+"s": 189,
+"t": "HOLE"
+},
+{
+"i": 3323914121,
+"r": 2764,
+"s": 222,
+"t": "BLOOD"
+},
+{
+"i": 3323914131,
+"r": 98379,
+"s": 190,
+"t": "NUCLEAR"
+},
+{
+"i": 3323914141,
+"r": 138,
+"s": 204,
+"t": "ENEMY"
+},
+{
+"i": 3323914151,
+"r": 53341,
+"s": 236,
+"t": "TEETH"
+},
+{
+"i": 3323914161,
+"r": 19638,
+"s": 199,
+"t": "PLEASE"
+},
+{
+"i": 3323914171,
+"r": 32039,
+"s": 176,
+"t": "TATTOO"
+},
+{
+"i": 3323914181,
+"r": 30987,
+"s": 170,
+"t": "FLOATING"
+},
+{
+"i": 3323914191,
+"r": 2004,
+"s": 246,
+"t": "DOPESICK"
 }
 ],
 "dzc:742212841": [
@@ -946699,6 +947705,74 @@
 "t": "Drug Holiday"
 }
 ],
+"dzc:752768751": [
+{
+"i": 3354792701,
+"r": 40004,
+"s": 235,
+"t": "In the Heart of the Mountain"
+},
+{
+"i": 3354792711,
+"r": 44171,
+"s": 241,
+"t": "The Darkness Sings"
+},
+{
+"i": 3354792721,
+"r": 65633,
+"s": 61,
+"t": "A Bleak Overture"
+},
+{
+"i": 3354792731,
+"r": 39038,
+"s": 226,
+"t": "From a Western or a War Movie"
+},
+{
+"i": 3354792741,
+"r": 39443,
+"s": 169,
+"t": "While the Stars Disappear"
+},
+{
+"i": 3354792751,
+"r": 33420,
+"s": 260,
+"t": "Fading Back Into the Night"
+},
+{
+"i": 3354792761,
+"r": 27328,
+"s": 202,
+"t": "I'm in Over My Head"
+},
+{
+"i": 3354792771,
+"r": 43576,
+"s": 263,
+"t": "She's Starlight in the River"
+},
+{
+"i": 3354792781,
+"r": 31199,
+"s": 209,
+"t": "The Prayer"
+},
+{
+"i": 3354792791,
+"r": 38236,
+"s": 192,
+"t": "The Swamper's Lament"
+},
+{
+"i": 3354792801,
+"r": 154913,
+"s": 274,
+"t": "The Devil Takes His Leave"
+}
+],
 "dzc:752793891": [
 {
 "i": 3354872941,
@@ -965079,6 +966153,56 @@
 "r": 238071,
 "s": 201,
 "t": "Nights of Weight"
+}
+],
+"dzc:757080131": [
+{
+"i": 3368027001,
+"r": 21248,
+"s": 184,
+"t": "Texas 42"
+},
+{
+"i": 3368027011,
+"r": 26450,
+"s": 202,
+"t": "Stay by My Side"
+},
+{
+"i": 3368027021,
+"r": 30065,
+"s": 203,
+"t": "New Madrid"
+},
+{
+"i": 3368027031,
+"r": 8933,
+"s": 209,
+"t": "Never Leaving Texas"
+},
+{
+"i": 3368027041,
+"r": 2766,
+"s": 206,
+"t": "Rainy Day"
+},
+{
+"i": 3368027051,
+"r": 26449,
+"s": 248,
+"t": "Thunder and Lightning"
+},
+{
+"i": 3368027061,
+"r": 21525,
+"s": 198,
+"t": "Wake Me Up"
+},
+{
+"i": 3368027071,
+"r": 26288,
+"s": 195,
+"t": "Smoke Em If You Got Em"
 }
 ],
 "dzc:757082161": [
@@ -984403,6 +985527,62 @@
 "r": 145376,
 "s": 305,
 "t": "Best Laid Plans"
+}
+],
+"dzc:763502591": [
+{
+"i": 3387413981,
+"r": 21082,
+"s": 244,
+"t": "Honeymoon"
+},
+{
+"i": 3387413991,
+"r": 25785,
+"s": 191,
+"t": "Tears"
+},
+{
+"i": 3387414001,
+"r": 21964,
+"s": 177,
+"t": "Riptide"
+},
+{
+"i": 3387414011,
+"r": 37145,
+"s": 245,
+"t": "Easy To Find"
+},
+{
+"i": 3387414021,
+"r": 7407,
+"s": 231,
+"t": "Two Apart"
+},
+{
+"i": 3387414031,
+"r": 22220,
+"s": 294,
+"t": "Los Angelisa"
+},
+{
+"i": 3387414041,
+"r": 13685,
+"s": 206,
+"t": "Santa Rita"
+},
+{
+"i": 3387414051,
+"r": 25539,
+"s": 398,
+"t": "Sonora + Riptide (Reprise)"
+},
+{
+"i": 3387414061,
+"r": 22373,
+"s": 210,
+"t": "Sands"
 }
 ],
 "dzc:763507031": [
@@ -1041611,6 +1042791,74 @@
 "t": "Schooldays"
 }
 ],
+"dzc:779342431": [
+{
+"i": 3434386151,
+"r": 281808,
+"s": 384,
+"t": "FREEDOM."
+},
+{
+"i": 3434386161,
+"r": 541795,
+"s": 150,
+"t": "JOYRIDE."
+},
+{
+"i": 3434386181,
+"r": 239237,
+"s": 157,
+"t": "YIPPEE-KI-YAY."
+},
+{
+"i": 3434386211,
+"r": 155241,
+"s": 214,
+"t": "DELUSIONAL."
+},
+{
+"i": 3434386231,
+"r": 414468,
+"s": 214,
+"t": "RED FLAG."
+},
+{
+"i": 3434386251,
+"r": 254934,
+"s": 224,
+"t": "LOVE FOREVER."
+},
+{
+"i": 3434386271,
+"r": 173414,
+"s": 204,
+"t": "THE ONE."
+},
+{
+"i": 3434386291,
+"r": 219568,
+"s": 148,
+"t": "BOY CRAZY."
+},
+{
+"i": 3434386311,
+"r": 247081,
+"s": 211,
+"t": "GLOW."
+},
+{
+"i": 3434386331,
+"r": 297242,
+"s": 161,
+"t": "TOO HARD."
+},
+{
+"i": 3434386351,
+"r": 225250,
+"s": 235,
+"t": "CATHEDRAL."
+}
+],
 "dzc:779343961": [
 {
 "i": 3434391661,
@@ -1065545,6 +1066793,86 @@
 "r": 349220,
 "s": 301,
 "t": "Life Is Strange"
+}
+],
+"dzc:786283281": [
+{
+"i": 3454567331,
+"r": 123179,
+"s": 162,
+"t": "APT."
+},
+{
+"i": 3454567341,
+"r": 74658,
+"s": 230,
+"t": "Pink Pony Club"
+},
+{
+"i": 3454567351,
+"r": 50684,
+"s": 245,
+"t": "Messy"
+},
+{
+"i": 3454567361,
+"r": 39261,
+"s": 195,
+"t": "Anxiety"
+},
+{
+"i": 3454567371,
+"r": 42178,
+"s": 208,
+"t": "Abracadabra"
+},
+{
+"i": 3454567381,
+"r": 50174,
+"s": 153,
+"t": "Criminals"
+},
+{
+"i": 3454567391,
+"r": 88499,
+"s": 158,
+"t": "Forever Young"
+},
+{
+"i": 3454567401,
+"r": 194004,
+"s": 165,
+"t": "That's So True"
+},
+{
+"i": 3454567411,
+"r": 31158,
+"s": 180,
+"t": "BMF"
+},
+{
+"i": 3454567421,
+"r": 38592,
+"s": 155,
+"t": "Sorry I'm Here For Someone Else"
+},
+{
+"i": 3454567431,
+"r": 59564,
+"s": 179,
+"t": "Bad Dreams"
+},
+{
+"i": 3454567441,
+"r": 65351,
+"s": 220,
+"t": "WILDFLOWER"
+},
+{
+"i": 3454567451,
+"r": 29826,
+"s": 167,
+"t": "DtMF"
 }
 ],
 "dzc:786439731": [
@@ -1159037,6 +1160365,80 @@
 "r": 9032,
 "s": 184,
 "t": "Of The Body"
+}
+],
+"dzc:812343711": [
+{
+"i": 3530590441,
+"r": 53778,
+"s": 186,
+"t": "Rogue Heart"
+},
+{
+"i": 3530590451,
+"r": 65724,
+"s": 133,
+"t": "Flotilla"
+},
+{
+"i": 3530590461,
+"r": 130763,
+"s": 212,
+"t": "Hyundai"
+},
+{
+"i": 3530590471,
+"r": 107354,
+"s": 198,
+"t": "Circles"
+},
+{
+"i": 3530590481,
+"r": 32195,
+"s": 245,
+"t": "Deny"
+},
+{
+"i": 3530590491,
+"r": 36840,
+"s": 189,
+"t": "Natural"
+},
+{
+"i": 3530590501,
+"r": 37260,
+"s": 186,
+"t": "Jenny's Lament"
+},
+{
+"i": 3530590511,
+"r": 32236,
+"s": 147,
+"t": "Deadwrong"
+},
+{
+"i": 3530590521,
+"r": 30492,
+"s": 242,
+"t": "Anjeli"
+},
+{
+"i": 3530590531,
+"r": 31002,
+"s": 227,
+"t": "What I'll Do"
+},
+{
+"i": 3530590541,
+"r": 18137,
+"s": 193,
+"t": "Chabot Hill"
+},
+{
+"i": 3530590551,
+"r": 39056,
+"s": 161,
+"t": "Stereo Blasting"
 }
 ],
 "dzc:812365161": [
@@ -1310127,6 +1311529,68 @@
 "t": "Las Lluvias"
 }
 ],
+"dzc:858357842": [
+{
+"i": 3661281392,
+"r": 54742,
+"s": 139,
+"t": "Yopps"
+},
+{
+"i": 3661281402,
+"r": 20441,
+"s": 136,
+"t": "Limitless"
+},
+{
+"i": 3661281412,
+"r": 21068,
+"s": 104,
+"t": "Remington"
+},
+{
+"i": 3661281422,
+"r": 16045,
+"s": 158,
+"t": "Dammit"
+},
+{
+"i": 3661281432,
+"r": 22326,
+"s": 141,
+"t": "WWE"
+},
+{
+"i": 3661281442,
+"r": 26294,
+"s": 156,
+"t": "Yuck"
+},
+{
+"i": 3661281452,
+"r": 6103,
+"s": 146,
+"t": "Allstar"
+},
+{
+"i": 3661281462,
+"r": 138225,
+"s": 88,
+"t": "Li bitty stick"
+},
+{
+"i": 3661281472,
+"r": 22386,
+"s": 119,
+"t": "Fear in"
+},
+{
+"i": 3661281482,
+"r": 9051,
+"s": 130,
+"t": "N/A"
+}
+],
 "dzc:858432952": [
 {
 "i": 3661494072,
@@ -1402848,6 +1404312,74 @@
 "r": 52018,
 "s": 199,
 "t": "Praise Feeder"
+}
+],
+"dzc:895878102": [
+{
+"i": 3769362002,
+"r": 63047,
+"s": 172,
+"t": "What's Up"
+},
+{
+"i": 3769362012,
+"r": 207127,
+"s": 189,
+"t": "Give Em Hell"
+},
+{
+"i": 3769362022,
+"r": 27932,
+"s": 192,
+"t": "I'm so Sorry"
+},
+{
+"i": 3769362032,
+"r": 103517,
+"s": 201,
+"t": "Bossman"
+},
+{
+"i": 3769362042,
+"r": 79037,
+"s": 180,
+"t": "Cat Got His Tongue"
+},
+{
+"i": 3769362052,
+"r": 60697,
+"s": 162,
+"t": "Minaj"
+},
+{
+"i": 3769362062,
+"r": 31406,
+"s": 164,
+"t": "Rappin Shit"
+},
+{
+"i": 3769362072,
+"r": 18271,
+"s": 236,
+"t": "Fierce"
+},
+{
+"i": 3769362082,
+"r": 38733,
+"s": 187,
+"t": "Disgust Me"
+},
+{
+"i": 3769362092,
+"r": 66548,
+"s": 209,
+"t": "Baby Boy"
+},
+{
+"i": 3769362102,
+"r": 39588,
+"s": 174,
+"t": "5Am"
 }
 ],
 "dzc:895879922": [
@@ -1499722,6 +1501254,68 @@
 "t": "We Become the Sky"
 }
 ],
+"dzc:922561841": [
+{
+"i": 3854268801,
+"r": 22213,
+"s": 321,
+"t": "Noble Heart"
+},
+{
+"i": 3854268831,
+"r": 18212,
+"s": 477,
+"t": "Turning Over Stones"
+},
+{
+"i": 3854268851,
+"r": 21780,
+"s": 138,
+"t": "Ribbons - Prologue"
+},
+{
+"i": 3854268871,
+"r": 22141,
+"s": 357,
+"t": "Ribbons"
+},
+{
+"i": 3854268891,
+"r": 3428,
+"s": 445,
+"t": "Gardener"
+},
+{
+"i": 3854268911,
+"r": 11343,
+"s": 61,
+"t": "Gardener - Epilogue"
+},
+{
+"i": 3854268931,
+"r": 7156,
+"s": 281,
+"t": "Little Light"
+},
+{
+"i": 3854268951,
+"r": 11131,
+"s": 345,
+"t": "Sophie’s Song"
+},
+{
+"i": 3854268981,
+"r": 3424,
+"s": 79,
+"t": "Night Traveller"
+},
+{
+"i": 3854268991,
+"r": 10710,
+"s": 217,
+"t": "Goodbye"
+}
+],
 "dzc:922568631": [
 {
 "i": 3854288941,
@@ -1537320,6 +1538914,86 @@
 "t": "Tributaries"
 }
 ],
+"dzc:936147331": [
+{
+"i": 3890678551,
+"r": 8344,
+"s": 188,
+"t": "Saturn"
+},
+{
+"i": 3890678561,
+"r": 62302,
+"s": 156,
+"t": "Kill Bill"
+},
+{
+"i": 3890678571,
+"r": 38159,
+"s": 191,
+"t": "Snooze"
+},
+{
+"i": 3890678581,
+"r": 37552,
+"s": 191,
+"t": "Broken Clocks"
+},
+{
+"i": 3890678591,
+"r": 44975,
+"s": 205,
+"t": "Open Arms"
+},
+{
+"i": 3890678601,
+"r": 26608,
+"s": 177,
+"t": "Drew Barrymore"
+},
+{
+"i": 3890678611,
+"r": 84038,
+"s": 226,
+"t": "Love Galore"
+},
+{
+"i": 3890678621,
+"r": 112740,
+"s": 181,
+"t": "Luther"
+},
+{
+"i": 3890678631,
+"r": 37938,
+"s": 192,
+"t": "The Weekend"
+},
+{
+"i": 3890678641,
+"r": 32162,
+"s": 197,
+"t": "Good Days"
+},
+{
+"i": 3890678651,
+"r": 36209,
+"s": 179,
+"t": "Nobody Gets Me"
+},
+{
+"i": 3890678661,
+"r": 55514,
+"s": 217,
+"t": "All The Stars"
+},
+{
+"i": 3890678671,
+"r": 54824,
+"s": 192,
+"t": "Kiss Me More"
+}
+],
 "dzc:936157041": [
 {
 "i": 3890701251,
@@ -1568182,6 +1569856,38 @@
 "t": "Angeldust"
 }
 ],
+"dzc:946447591": [
+{
+"i": 3918854991,
+"r": 279262,
+"s": 84,
+"t": "$TILL PAID (FREE$TYLE)"
+},
+{
+"i": 3918855001,
+"r": 310218,
+"s": 149,
+"t": "$TAY MOODY"
+},
+{
+"i": 3918855011,
+"r": 279631,
+"s": 124,
+"t": "HOT N $WEET"
+},
+{
+"i": 3918855021,
+"r": 266601,
+"s": 178,
+"t": "$OFA"
+},
+{
+"i": 3918855031,
+"r": 341531,
+"s": 170,
+"t": "PALO $ANTO"
+}
+],
 "dzc:946449701": [
 {
 "i": 3918860111,
@@ -1578572,6 +1580278,56 @@
 "r": 24415,
 "s": 216,
 "t": "God Complex"
+}
+],
+"dzc:949155611": [
+{
+"i": 3926292161,
+"r": 21404,
+"s": 306,
+"t": "Through Darkened Glass"
+},
+{
+"i": 3926292171,
+"r": 8838,
+"s": 217,
+"t": "Very Heavy Greening"
+},
+{
+"i": 3926292181,
+"r": 25166,
+"s": 377,
+"t": "Wet Skull"
+},
+{
+"i": 3926292191,
+"r": 24998,
+"s": 420,
+"t": "The Magus"
+},
+{
+"i": 3926292201,
+"r": 1182,
+"s": 257,
+"t": "Exodus"
+},
+{
+"i": 3926292211,
+"r": 22070,
+"s": 341,
+"t": "Music for Mandrax"
+},
+{
+"i": 3926292221,
+"r": 2425,
+"s": 246,
+"t": "Return to Earth"
+},
+{
+"i": 3926292231,
+"r": 8841,
+"s": 274,
+"t": "Middle Way"
 }
 ],
 "dzc:949186401": [
@@ -1617417,6 +1619173,80 @@
 "t": "Begeerte"
 }
 ],
+"dzc:963853121": [
+{
+"i": 3968379071,
+"r": 123307,
+"s": 210,
+"t": "Cold Sweat"
+},
+{
+"i": 3968379081,
+"r": 102346,
+"s": 236,
+"t": "Late Nights"
+},
+{
+"i": 3968379091,
+"r": 153994,
+"s": 216,
+"t": "Viper"
+},
+{
+"i": 3968379101,
+"r": 176918,
+"s": 186,
+"t": "L.A. Morning"
+},
+{
+"i": 3968379111,
+"r": 52406,
+"s": 203,
+"t": "Once In A Lifetime"
+},
+{
+"i": 3968379121,
+"r": 68053,
+"s": 173,
+"t": "Night Crawling"
+},
+{
+"i": 3968379131,
+"r": 158449,
+"s": 218,
+"t": "D.R.I.V.E"
+},
+{
+"i": 3968379141,
+"r": 108839,
+"s": 234,
+"t": "Heavy"
+},
+{
+"i": 3968379151,
+"r": 167138,
+"s": 177,
+"t": "You Can Be So Cruel"
+},
+{
+"i": 3968379161,
+"r": 64302,
+"s": 224,
+"t": "White Heat"
+},
+{
+"i": 3968379171,
+"r": 72543,
+"s": 207,
+"t": "Change My Name"
+},
+{
+"i": 3968379181,
+"r": 50658,
+"s": 187,
+"t": "Goodbye"
+}
+],
 "dzc:963853211": [
 {
 "i": 3968379471,
@@ -1628839,6 +1630669,86 @@
 "i": 3978755841,
 "s": 234,
 "t": "Jasmine's Sonnet"
+}
+],
+"dzc:967526011": [
+{
+"i": 3979015221,
+"r": 7803,
+"s": 197,
+"t": "Til the World Starts Spinning Again"
+},
+{
+"i": 3979015231,
+"r": 21293,
+"s": 195,
+"t": "Empty House"
+},
+{
+"i": 3979015241,
+"r": 25194,
+"s": 205,
+"t": "TX to TN"
+},
+{
+"i": 3979015261,
+"r": 9040,
+"s": 210,
+"t": "Dust of Bakersfield"
+},
+{
+"i": 3979015271,
+"r": 10205,
+"s": 202,
+"t": "I’ve Gone"
+},
+{
+"i": 3979015281,
+"r": 21519,
+"s": 258,
+"t": "When Guitars Come Out to Play"
+},
+{
+"i": 3979015291,
+"r": 21945,
+"s": 215,
+"t": "1945"
+},
+{
+"i": 3979015301,
+"r": 23248,
+"s": 282,
+"t": "Big Brother"
+},
+{
+"i": 3979015311,
+"r": 15945,
+"s": 212,
+"t": "Thinking of You"
+},
+{
+"i": 3979015321,
+"r": 13532,
+"s": 179,
+"t": "Here Comes the Sun Again"
+},
+{
+"i": 3979015341,
+"r": 32290,
+"s": 220,
+"t": "Enjoy the Ride"
+},
+{
+"i": 3979015361,
+"r": 1731,
+"s": 191,
+"t": "Just a Little Love"
+},
+{
+"i": 3979015401,
+"r": 4376,
+"s": 227,
+"t": "Huon to Hickory"
 }
 ],
 "dzc:967530841": [
@@ -1721067,6 +1722977,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1030705422"
 },
+"dzi:1031020662": {
+"id": 1031020662,
+"pistas": 15,
+"portada": "https://cdn-images.dzcdn.net/images/cover/5c6a115414b307f9c38ab9b45fdf7034/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/5c6a115414b307f9c38ab9b45fdf7034/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1031020662"
+},
 "dzi:1031798702": {
 "id": 1031842192,
 "pistas": 11,
@@ -1724193,6 +1726111,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/710860181"
 },
+"dzi:711512451": {
+"id": 711512451,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/cc3e5f28d327ee3e198afbee780804f0/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/cc3e5f28d327ee3e198afbee780804f0/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/711512451"
+},
 "dzi:711749061": {
 "id": 767609581,
 "pistas": 9,
@@ -1724291,6 +1726217,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/4329ac5d8423ed37e3e5974352dfc7b6/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/713252951"
+},
+"dzi:713399251": {
+"id": 1100239222,
+"pistas": 21,
+"portada": "https://cdn-images.dzcdn.net/images/cover/841e6606bef4b81e4f9a8848d3237c64/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/841e6606bef4b81e4f9a8848d3237c64/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1100239222"
 },
 "dzi:714565961": {
 "id": 714565961,
@@ -1725471,6 +1727405,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1054457542"
 },
+"dzi:742210981": {
+"id": 742210981,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/5f67595eeec69bbaa74db3c5accf7521/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/5f67595eeec69bbaa74db3c5accf7521/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/742210981"
+},
 "dzi:742464491": {
 "id": 742464491,
 "pistas": 11,
@@ -1726126,6 +1728068,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/902081452"
 },
+"dzi:757080131": {
+"id": 757080131,
+"pistas": 8,
+"portada": "https://cdn-images.dzcdn.net/images/cover/cd5b1ec788832346997792e152a6c3bb/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/cd5b1ec788832346997792e152a6c3bb/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/757080131"
+},
 "dzi:757328391": {
 "_no": "2026-12-23"
 },
@@ -1726275,6 +1728225,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/45a2e650a2524fcb43c29ad6dfad6f22/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/763485381"
+},
+"dzi:763502591": {
+"id": 763502591,
+"pistas": 9,
+"portada": "https://cdn-images.dzcdn.net/images/cover/b42ed727d67dc9f86d312d819d7f9825/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/b42ed727d67dc9f86d312d819d7f9825/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/763502591"
 },
 "dzi:763519481": {
 "id": 763519481,
@@ -1726936,6 +1728894,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/c70d9df4b3ef476e31150e80d9fe4612/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/779342081"
+},
+"dzi:779342431": {
+"id": 779342431,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/b4713a8ac6f1786709e6e94d56b23c6e/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/b4713a8ac6f1786709e6e94d56b23c6e/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/779342431"
 },
 "dzi:779357281": {
 "_no": "2026-12-23"
@@ -1728293,6 +1730259,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/89c7f9c7ac2ea21d4d0495f0d30365a9/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/812246801"
+},
+"dzi:812343711": {
+"id": 812343711,
+"pistas": 12,
+"portada": "https://cdn-images.dzcdn.net/images/cover/040ed072b4c364236ba3eab393b05095/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/040ed072b4c364236ba3eab393b05095/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/812343711"
 },
 "dzi:812419821": {
 "id": 822310251,
@@ -1729758,6 +1731732,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/856814462"
 },
+"dzi:858357842": {
+"id": 858357842,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/7e0d2cd2d6870a7ee808e6d624fc3b62/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/7e0d2cd2d6870a7ee808e6d624fc3b62/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/858357842"
+},
 "dzi:858992802": {
 "id": 858992802,
 "pistas": 15,
@@ -1730560,6 +1732542,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/898509272"
 },
+"dzi:895878102": {
+"id": 895878102,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/ef67d838183148e39bba1e9796e467fb/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/ef67d838183148e39bba1e9796e467fb/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/895878102"
+},
 "dzi:896069602": {
 "id": 896069602,
 "pistas": 11,
@@ -1731309,6 +1733299,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/922239761"
 },
+"dzi:922561841": {
+"id": 922561841,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/3951b1236f729db9d9ee7fef83515f65/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/3951b1236f729db9d9ee7fef83515f65/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/922561841"
+},
 "dzi:922866131": {
 "id": 922866131,
 "pistas": 11,
@@ -1731364,6 +1733362,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/696659eaaf6a7bc50ee7ebaf1ad200e9/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/924431211"
+},
+"dzi:924450111": {
+"id": 924450111,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/a4b37699613f259137f3c3de917737c1/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/a4b37699613f259137f3c3de917737c1/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/924450111"
 },
 "dzi:925465731": {
 "id": 920564191,
@@ -1731615,6 +1733621,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/708f9a5791ad133e65a3e5a42e8318aa/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/935842431"
+},
+"dzi:936147331": {
+"id": 936147331,
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/07b6a7679c7f1e0fbd9b0a0c7308145e/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/07b6a7679c7f1e0fbd9b0a0c7308145e/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/936147331"
 },
 "dzi:937011421": {
 "id": 937011421,
@@ -1732414,6 +1734428,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/a42c91d957404e722f9ce4152ac8b5c9/1000x1000-000000-80-0-0.jpg",
 "tipo": "single",
 "url": "https://www.deezer.com/album/957498341"
+},
+"dzi:963853121": {
+"id": 963853121,
+"pistas": 12,
+"portada": "https://cdn-images.dzcdn.net/images/cover/26eddc315d1f11f9027bb14d0802d252/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/26eddc315d1f11f9027bb14d0802d252/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/963853121"
 },
 "dzi:965296941": {
 "id": 965296941,
@@ -1736441,138 +1738463,397 @@
 "no404:dga:1825654|vulture": "2026-12-14",
 "no404:dga:194|catalyst files a collection of essential jazz from the catalyst record label 1976 1978": "2026-12-14",
 "no404:dga:3643687|baby dont say that im sensitive": "2026-12-14",
+"no404:dga:4076163|ultimim saeculum": "2026-12-23",
 "no404:dga:6602565|last ride": "2026-12-14",
 "no404:dga:8424414|dancin in the streets": "2026-12-14",
+"sinp2:1797|https://folking.com/the-cartwheel-pennies-1797-own-label/": "2026-12-23",
 "sinp2:1978 1982|https://getreadytorock.me.uk/blog/2025/02/album-review-gillan-1978-1982/": "2026-12-23",
+"sinp2:1998 live hits|https://getreadytorock.me.uk/blog/2025/12/album-review-jimi-jamison-1998-live-hits/": "2026-12-23",
 "sinp2:20 years of five finger death punch best of volume 1|https://getreadytorock.me.uk/blog/2025/07/album-review-five-finger-death-punch-20-years-of-five-finger-death-punch-best-of-volume-1/": "2026-12-23",
+"sinp2:2025 event is cancelled|https://folking.com/cambridge-folk-festival-2025-event-is-cancelled/": "2026-12-23",
+"sinp2:2nd august 2026 review day one|https://folking.com/wickham-music-festival-2026-30th-july-2nd-august-2026-review-day-one/": "2026-12-23",
 "sinp2:3rd august 2025 inc|https://folking.com/wickham-festival-weekend-thursday-31st-july-3rd-august-2025-inc/": "2026-12-23",
+"sinp2:4|https://louderthanwar.com/culpho-dog-gymkhana-4-album-review/": "2026-12-23",
 "sinp2:50 years from home|https://savingcountrymusic.com/album-review-vince-gills-50-years-from-home/": "2026-12-23",
+"sinp2:ad 140|https://louderthanwar.com/kilbourne-relaxer-cry-ad-140-album-review-interview/": "2026-12-23",
+"sinp2:addicted to violence|https://glidemagazine.com/315180/daron-malakian-and-scars-on-broadway-bring-fearless-lyrics-riffs-rhythms-on-addicted-to-violence-album-review/": "2026-12-23",
+"sinp2:afore ye go|https://folking.com/hamish-hepburn-jack-houston-afore-ye-go-gowan-street-records-reelsing01/": "2026-12-23",
+"sinp2:aint rocked in a while|https://glidemagazine.com/314943/brent-cobb-the-fixins-let-the-electric-do-the-talking-on-aint-rocked-in-a-while-album-review/": "2026-12-23",
 "sinp2:album collection 1970 1978|https://getreadytorock.me.uk/blog/2026/11/album-review-the-sensational-alex-harvey-band-the-album-collection-1970-1978/": "2026-12-23",
+"sinp2:allen familys pan generational debut|https://klofmag.com/2026/04/blood-sucking-maniacs-album-review/": "2026-12-23",
 "sinp2:american dream the mainman recordings 1976 77|https://getreadytorock.me.uk/blog/2026/03/album-review-johnny-cougar-mellencamp-american-dream-the-mainman-recordings-1976-77-2-cds/": "2026-12-23",
 "sinp2:american psychedelia and the paisley underground 1977 88|https://getreadytorock.me.uk/blog/2026/02/album-review-this-cant-be-today-american-psychedelia-and-the-paisley-underground-1977-88/": "2026-12-23",
+"sinp2:another maniac shouting against the relentless hurricane|https://folking.com/john-reed-another-maniac-shouting-against-the-relentless-hurricane-exclusive-subscriber-album-january-2026/": "2026-12-23",
+"sinp2:anthology|https://www.punktastic.com/radar/retrospective-alien-ant-farm-anthology/": "2026-12-23",
+"sinp2:april 2026|https://folking.com/official-folk-album-chart-april-2026/": "2026-12-23",
 "sinp2:as and bs 1979 1988|https://getreadytorock.me.uk/blog/2026/11/album-review-saxon-as-bs-1979-1988/": "2026-12-23",
+"sinp2:as the light draws in|https://folking.com/belinda-ohooley-jackie-oates-as-the-light-draws-in-needle-pin-records-np4/": "2026-12-23",
+"sinp2:ashes and diamonds are forever|https://louderthanwar.com/ashes-and-diamonds-are-forever-album-review/": "2026-12-23",
 "sinp2:at the bbc 1970 1988|https://getreadytorock.me.uk/blog/2025/03/album-review-wishbone-ash-at-the-bbc-1970-1988/": "2026-12-23",
 "sinp2:at the bbc|https://getreadytorock.me.uk/blog/2025/06/album-review-horslips-at-the-bbc/": "2026-12-23",
+"sinp2:autosmile|https://www.thelineofbestfit.com/albums/hard-to-google-duos-second-album-casts-an-enticing-spell": "2026-12-23",
 "sinp2:avvt pttn|https://mikepatton.bandcamp.com/album/avtt-pttn": "2026-12-23",
+"sinp2:b b kings blues summit 100|https://bluesrockreview.com/2026/02/joe-bonamassa-and-friends-b-b-kings-blues-summit-100-review.html": "2026-12-23",
 "sinp2:bad boys the mcauley schenker group story 1987 1992|https://metalplanetmusic.com/2026/01/album-review-mcauley-schenker-group-bad-boys-the-mcauley-schenker-group-story-1987-1992/": "2026-12-23",
 "sinp2:bad boys the msg story 1987 92|https://getreadytorock.me.uk/blog/2026/01/album-review-mcauley-schenker-group-the-msg-story-1987-92-4-cd-boxs/": "2026-12-23",
+"sinp2:bay window|https://folking.com/andy-lloyd-bay-window-dti-records/": "2026-12-23",
+"sinp2:beaumont bar|https://americanahighways.org/2026/10/27/review-pug-johnson-from-a-beaumont-bar/": "2026-12-23",
+"sinp2:beaumont bar|https://glidemagazine.com/331835/pug-johnson-doubles-down-on-tear-in-my-beer-country-music-with-from-a-beaumont-bar-album-review/": "2026-12-23",
+"sinp2:beaumont bar|https://twangville.com/2026/10/29/pug-johnson-from-a-beaumont-bar/": "2026-12-23",
+"sinp2:beautiful dream the recordings 1975 77|https://getreadytorock.me.uk/blog/2026/04/album-review-uriah-heep-beautiful-dream-the-recordings/": "2026-12-23",
+"sinp2:before the robots take over|https://louderthanwar.com/crapsons-before-the-robots-take-over/": "2026-12-23",
+"sinp2:beginningless|https://www.thelineofbestfit.com/albums/supple-improvisations-weave-a-hypnotic-spell-on-beginningless-from-anna-butterss-new-trio": "2026-12-23",
+"sinp2:behold|https://ojotaylor.bandcamp.com/album/b-e-h-o-l-d": "2026-12-23",
 "sinp2:belly to belly vol 1|https://getreadytorock.me.uk/blog/2026/03/album-review-warrant-belly-to-belly-vol-1/": "2026-12-23",
+"sinp2:best album of 2025|https://twangville.com/2026/01/01/jeffs-picks-best-album-of-2025/": "2026-12-23",
+"sinp2:best albums of 2025 boston dallas edition|https://twangville.com/2025/12/29/mayers-picks-best-albums-of-2025-boston-dallas-edition/": "2026-12-23",
+"sinp2:best of 2025 so far the albums|https://twangville.com/2025/07/02/mayers-picks-the-best-of-2025-so-far-the-albums/": "2026-12-23",
+"sinp2:best of 2025 so far the songs|https://twangville.com/2025/07/03/mayers-picks-the-best-of-2025-so-far-the-songs/": "2026-12-23",
+"sinp2:best of 2025 the albums|https://twangville.com/2025/12/29/mayers-picks-best-of-2025-the-albums/": "2026-12-23",
+"sinp2:best of 2026 so far the albums|https://twangville.com/2026/07/08/mayers-picks-the-best-of-2026-so-far-the-albums/": "2026-12-23",
+"sinp2:best of 2026 so far the songs|https://twangville.com/2026/07/09/mayers-picks-the-best-of-2026-so-far-the-songs/": "2026-12-23",
 "sinp2:best of all worlds band the residency|https://metalplanetmusic.com/2025/10/album-review-sammy-hagar-the-best-of-all-worlds-band-the-residency/": "2026-12-23",
+"sinp2:best songs of 2025 part 2|https://twangville.com/2025/12/30/mayers-picks-best-songs-of-2025-part-2/": "2026-12-23",
 "sinp2:beware the blade classic rare and unreleased 4 cd boxset|https://getreadytorock.me.uk/blog/2025/11/album-review-tokyo-blade-beware-the-blade-classic-rare-and-unreleased-4-cd-boxset/": "2026-12-23",
+"sinp2:bin juice plus win tickets for uk tour|https://louderthanwar.com/the-lovely-eggs-announce/": "2026-12-23",
 "sinp2:blackened priests|https://getreadytorock.me.uk/blog/2025/06/album-review-venom-blackened-priests-3-cd-boxset/": "2026-12-23",
+"sinp2:blithering|https://louderthanwar.com/the-high-span-blithering-album-review/": "2026-12-23",
+"sinp2:blue haze of deep time|https://klofmag.com/2025/04/jonathan-nangle-crash-ensemble-blue-haze-of-deep-time/": "2026-12-23",
+"sinp2:blue morpho|https://louderthanwar.com/radioheads-ed-obrien-announces-new-solo-album-blue-morpho/": "2026-12-23",
+"sinp2:bluegrass love songs volume 1|https://twangville.com/2025/11/19/trish-plays-bass-bluegrass-love-songs-volume-1/": "2026-12-23",
+"sinp2:bold reynold free|https://folking.com/david-carroll-and-friends-bold-reynold-free-talking-elephant-tec529/": "2026-12-23",
 "sinp2:bones and feathers|https://louderthanwar.com/peirc3-bonesfeathers-album-review/": "2026-12-23",
+"sinp2:bootleg vol 1|https://louderthanwar.com/pest-bootleg-vol-1-album-review/": "2026-12-23",
 "sinp2:born under the wrong sign|https://getreadytorock.me.uk/blog/2026/06/album-review-nazareth-born-under-the-wrong-sign-5-cd-boxset-1976-79/": "2026-12-23",
+"sinp2:boston playlist|https://twangville.com/2025/10/02/chestnut-vibes-on-a-saturday-night-a-boston-playlist/": "2026-12-23",
+"sinp2:broken fiddle|https://folking.com/jack-houston-the-broken-fiddle-own-label-jhc02dl/": "2026-12-23",
+"sinp2:bug and ghost dubs|https://louderthanwar.com/implosion-the-bug-ghost-dubs-album-review-interview/": "2026-12-23",
 "sinp2:caballero|https://www.angrymetalguy.com/caballero-caballero-review/": "2026-12-23",
+"sinp2:ceremonial county tapes vol xxii tyne and wear somerset|https://klofmag.com/2026/04/maryanne-royle-paddy-steer-ceremonial-county-tapes-vol-xxii-tyne-and-wear-somerset/": "2026-12-23",
+"sinp2:cero coma|https://louderthanwar.com/bomba-x-cero-coma-album-review/": "2026-12-23",
+"sinp2:children of the wicked|https://getreadytorock.me.uk/blog/2025/01/album-review-wrath-children-of-the-wicked-3-cd-set/": "2026-12-23",
+"sinp2:church of|https://klofmag.com/2026/01/church-car-church-of/": "2026-12-23",
+"sinp2:circle is red|https://louderthanwar.com/white-noise-sound-the-circle-is-red-album-review/": "2026-12-23",
 "sinp2:climbing the walls 3 d|https://getreadytorock.me.uk/blog/2025/10/album-review-5/": "2026-12-23",
+"sinp2:cocknocker|https://louderthanwar.com/rum-lad-cocknocker-review-album-of-the-week/": "2026-12-23",
+"sinp2:cold pressed|https://lomantypebeats.bandcamp.com/album/cold-pressed": "2026-12-23",
 "sinp2:comin up 3s|https://dyingscene.com/ds-album-review-my-druthers-comin-up-3s/": "2026-12-23",
+"sinp2:complete paramount recordings 1923 1928|https://twangville.com/2026/07/15/ma-rainey-the-complete-paramount-recordings-1923-1928/": "2026-12-23",
+"sinp2:compositions for guitar vol 1 and 2|https://klofmag.com/2025/04/will-graefe-compositions-for-guitar-vol-1-2/": "2026-12-23",
+"sinp2:crisis|https://www.punktastic.com/radar/retrospective-alexisonfire-crisis/": "2026-12-23",
 "sinp2:crock of hits|https://getreadytorock.me.uk/blog/2026/12/album-review-the-darkness-crock-of-hits/": "2026-12-23",
 "sinp2:crock of hits|https://metalplanetmusic.com/2026/11/album-review-the-darkness-crock-of-hits/": "2026-12-23",
 "sinp2:crock of hits|https://www.loudersound.com/music/albums/the-darkness-crock-of-hits": "2026-12-23",
+"sinp2:cropredy magic continues our very own paul johnson reviews cropredy festival 2025|https://folking.com/we-made-it-the-cropredy-magic-continues-our-very-own-paul-johnson-reviews-cropredy-festival-2025/": "2026-12-23",
 "sinp2:cross that bridge the anthology 1965 99|https://getreadytorock.me.uk/blog/2025/12/album-review-keith-west-cross-that-bridge-the-anthology-1965-99-2-cds/": "2026-12-23",
+"sinp2:daimon|https://louderthanwar.com/olivia-belli-daimon-album-review/": "2026-12-23",
+"sinp2:dance of death|https://louderthanwar.com/bite-back-dance-of-death/": "2026-12-23",
+"sinp2:day 3|https://folking.com/wickham-music-festival-day-3/": "2026-12-23",
+"sinp2:day four|https://folking.com/wickham-music-festival-day-four/": "2026-12-23",
 "sinp2:day in the life of the knepp estate|https://soundsofrewilding.bandcamp.com/album/a-day-in-the-life-of-the-knepp-estate": "2026-12-23",
+"sinp2:day two|https://folking.com/wickham-music-festival-2026-day-two/": "2026-12-23",
+"sinp2:december 2024|https://folking.com/the-official-folk-album-chart-december-2024/": "2026-12-23",
 "sinp2:deep grooves|https://getreadytorock.me.uk/blog/2025/09/album-review-carl-baldassarre-deep-grooves/": "2026-12-23",
 "sinp2:despite flower|https://welcomestrawberry.bandcamp.com/album/desperate-flower": "2026-12-23",
 "sinp2:dick and tammy show|https://savingcountrymusic.com/review-tyler-hatley-justin-clyde-williams-the-dick-and-tammy-show/": "2026-12-23",
+"sinp2:disappointment hateruma|https://www.thelineofbestfit.com/albums/ryuichi-sakamoto-and-toshiyuki-tsuchitori-review": "2026-12-23",
 "sinp2:dont look around the recordings 1969 74|https://getreadytorock.me.uk/blog/2026/02/album-review-mountain-dont-look-around-the-recordings-1969-74-7-cd-boxset/": "2026-12-23",
 "sinp2:dreams and songs a symphonic journey|https://bluesrockreview.com/2026/09/warren-haynes-dreams-songs-a-symphonic-journey-review.html": "2026-12-23",
 "sinp2:dreams and songs a symphonic journey|https://getreadytorock.me.uk/blog/2026/08/album-review-warren-haynes-dreams-songs-a-symphonic-journey/": "2026-12-23",
 "sinp2:dreams and songs a symphonic journey|https://glidemagazine.com/330200/warren-haynes-dreams-songs-a-symphonic-journey-transforms-familiar-govt-mule-dead-allman-brothers-classics-into-orchestral-epics-album-review/": "2026-12-23",
+"sinp2:drifter moon dogs|https://louderthanwar.com/dreamwave-drifter-moon-dogs-album-review/": "2026-12-23",
 "sinp2:early years vol 2 1970 72 5 cd boxset|https://getreadytorock.me.uk/blog/2026/06/album-review-status-quo-the-early-years-vol-2-1970-72-5-cd-boxset/": "2026-12-23",
 "sinp2:echoes of a fallen land|https://distortedsoundmag.com/album-review-echoes-of-a-fallen-land-mental-cruelty/": "2026-12-23",
+"sinp2:electric jukebox volume 1|https://louderthanwar.com/pete-holidai-electric-jukebox-volume-1-album-review/": "2026-12-23",
+"sinp2:elemental|https://getreadytorock.me.uk/blog/2025/07/album-review-first-light-elemental/": "2026-12-23",
+"sinp2:emerging volume v|https://www.punktastic.com/album-reviews/small-pond-emerging-volume-v/": "2026-12-23",
 "sinp2:end of the world|https://dyingscene.com/ds-album-review-phoenix-ashes-the-end-of-the-world/": "2026-12-23",
+"sinp2:enemies screams and rejections|https://louderthanwar.com/taurus-trakker-enemies-screams-and-rejections-album-review/": "2026-12-23",
+"sinp2:everest|https://metalplanetmusic.com/2025/08/album-review-album-review-halestorm-everest/": "2026-12-23",
 "sinp2:extra cherries|https://getreadytorock.me.uk/blog/2025/07/album-review-enuff-znuff-extra-cherries/": "2026-12-23",
+"sinp2:februarys best selling folk albums|https://folking.com/the-official-charts-company-februarys-best-selling-folk-albums/": "2026-12-23",
+"sinp2:fiochan|https://folking.com/toby-shaer-archie-moss-jack-warnock-fiochan-own-label/": "2026-12-23",
+"sinp2:fistful of dollarz the archives vol2 1993 2011|https://getreadytorock.me.uk/blog/2026/11/album-review-tigertailz-a-fistful-of-dollarz-the-archives-vol2-1993-2011/": "2026-12-23",
+"sinp2:fits and starts|https://klofmag.com/2025/03/rami-atassi-caleb-willitz-fits-and-starts/": "2026-12-23",
+"sinp2:flakes and flurries|https://folking.com/st-agnes-fountain-flakes-flurries-fat-cat-cfatcd060/": "2026-12-23",
+"sinp2:flower days|https://klofmag.com/2025/04/samantha-whates-m-g-boulter-flower-days/": "2026-12-23",
+"sinp2:flowing waters a podcast review by paul johnson|https://folking.com/rincon-co-flowing-waters-a-podcast-review-by-paul-johnson/": "2026-12-23",
+"sinp2:folklincs festival 2026|https://folking.com/keeping-it-live-the-folklincs-festival-2026/": "2026-12-23",
+"sinp2:folklore|https://folking.com/mike-kate-turnbull-folklore-own-label/": "2026-12-23",
+"sinp2:folli up|https://folking.com/cheery-odin-the-folli-up/": "2026-12-23",
+"sinp2:for a few dollarz more|https://getreadytorock.me.uk/blog/2025/01/album-review-tigertailz-for-a-few-dollarz-more/": "2026-12-23",
+"sinp2:for many a year|https://folking.com/the-hottest-and-best-cropredy-2026-festival-for-many-a-year/": "2026-12-23",
+"sinp2:fort lauderdale gig|https://bluesrockreview.com/2025/02/robin-trower-fort-lauderdale-gig-review.html": "2026-12-23",
 "sinp2:friday the 13th|https://getreadytorock.me.uk/blog/2026/08/album-review-atomic-rooster-friday-the-13th/": "2026-12-23",
+"sinp2:full line up|https://folking.com/cambridge-folk-festival-full-line-up/": "2026-12-23",
+"sinp2:future is medium 30 years on|https://louderthanwar.com/compulsion-the-future-is-medium-30-years-on-album-review/": "2026-12-23",
 "sinp2:future shock magic|https://getreadytorock.me.uk/blog/2025/04/album-review-gillan-future-shock-magic/": "2026-12-23",
+"sinp2:gargoyles at the memoir club|https://louderthanwar.com/stuart-turner-rob-grigg-gargoyles-at-the-memoir-club-album-review-tom-waits-style-gothic-folk-from-the-medway/": "2026-12-23",
 "sinp2:gathering strands debut gig 21st nov 2026|https://folking.com/the-untangled-knot-gathering-strands-debut-gig-21st-nov-2026/": "2026-12-23",
 "sinp2:gift of grease|https://nyeusiloe.bandcamp.com/album/gift-of-grease": "2026-12-23",
+"sinp2:go katz will survive|https://louderthanwar.com/the-go-katz-the-go-katz-will-survive-album-review/": "2026-12-23",
+"sinp2:god bless america|https://metalplanetmusic.com/2026/06/album-review-thirsty-quireboys-god-bless-america/": "2026-12-23",
+"sinp2:gods busy rn leave a message|https://soodokoo.bandcamp.com/album/gods-busy-rn-leave-a-message": "2026-12-23",
+"sinp2:golden age of car travel|https://louderthanwar.com/motorway-city-the-golden-age-of-car-travel-album-review/": "2026-12-23",
 "sinp2:golden ratio|https://getreadytorock.me.uk/blog/2026/10/album-review-shades-of-plato-the-golden-ratio/": "2026-12-23",
+"sinp2:good for the soul with new single|https://louderthanwar.com/gans-announce-debut-album-good-for-the-soul-with-new-single/": "2026-12-23",
+"sinp2:goth divas from the dark side|https://louderthanwar.com/dressed-in-black-goth-divas-from-the-dark-side-album-review/": "2026-12-23",
 "sinp2:greatest hits vol 1|https://metalplanetmusic.com/2025/07/album-review-five-finger-death-punch-greatest-hits-vol-1/": "2026-12-23",
 "sinp2:hallelujah 1973 1983|https://getreadytorock.me.uk/blog/2025/02/album-review-humble-pie-hallelujah-1973-1983-5-cd-boxset/": "2026-12-23",
+"sinp2:hard times|https://folking.com/banter-hard-times-mrs-casey-records-mcrcd6202/": "2026-12-23",
+"sinp2:heart wants what it wants|https://louderthanwar.com/late-transmissions-starring-eve-quartermain-the-heart-wants-what-it-wants-album-review/": "2026-12-23",
+"sinp2:heavy and release new single viper|https://louderthanwar.com/the-howlers-announce-their-second-album-heavy-and-release-new-single-viper/": "2026-12-23",
+"sinp2:helm winds|https://folking.com/michelle-laverick-helm-winds-own-label/": "2026-12-23",
+"sinp2:heritage|https://folking.com/john-duncan-reed-heritage/": "2026-12-23",
+"sinp2:hold three times and cancel|https://louderthanwar.com/rum-lad-hold-three-times-and-cancel-album-review/": "2026-12-23",
+"sinp2:homecoming|https://glidemagazine.com/324932/jesus-and-mary-chains-mark-crozer-crafts-shadowy-alt-rock-soundscapes-on-homecoming-album-review/": "2026-12-23",
 "sinp2:home|https://www.punktastic.com/radar/parkway-drive-home/": "2026-12-23",
+"sinp2:horizons|https://glidemagazine.com/316318/daniel-donatos-cosmic-country-takes-strategic-song-limits-to-make-horizons-a-formidable-15-song-listen-album-review/": "2026-12-23",
+"sinp2:horizons|https://savingcountrymusic.com/album-review-daniel-donatos-cosmic-country-horizons/": "2026-12-23",
+"sinp2:horizons|https://twangville.com/2025/08/21/daniel-donatos-cosmic-country-horizons/": "2026-12-23",
 "sinp2:houndstooth and the hum|https://louderthanwar.com/molly-vulpyne-band-houndstooth-and-the-hum-review-album-of-the-week/": "2026-12-23",
 "sinp2:house among the trees|https://getreadytorock.me.uk/blog/2026/05/album-review-claire-hamill-band-a-house-among-the-trees/": "2026-12-23",
 "sinp2:hundred hand hooks vol 2|https://hooksarthur.bandcamp.com/album/hundred-hand-hooks-vol-2": "2026-12-23",
+"sinp2:i challenged the master and won|https://brmovement.bandcamp.com/album/i-challenged-the-master-and-won": "2026-12-23",
 "sinp2:i know its only guacnroll but i hate it|https://louderthanwar.com/spam-javelin-i-know-its-only-guacnroll-but-i-hate-it-album-review/": "2026-12-23",
 "sinp2:i want to be ready cusp|https://klofmag.com/2026/02/the-early-i-want-to-be-ready-cusp/": "2026-12-23",
 "sinp2:if all else fails trust nuse|https://m25music.bandcamp.com/album/if-all-else-fails-trust-nuse": "2026-12-23",
 "sinp2:illusion of choice|https://getreadytorock.me.uk/blog/2026/01/album-review-retreat-from-moscow-the-illusion-of-choice/": "2026-12-23",
+"sinp2:im nice now|https://louderthanwar.com/album-of-the-week-upchuck-im-nice-now-album-review/": "2026-12-23",
+"sinp2:impossible frontiers|https://americanahighways.org/2025/10/07/review-rosie-flores-the-talismen-impossible-frontiers/": "2026-12-23",
+"sinp2:impossible frontiers|https://twangville.com/2025/10/08/rosie-flores-the-talismen-impossible-frontiers/": "2026-12-23",
 "sinp2:in concert 1976 live in nurnberg|https://getreadytorock.me.uk/blog/2026/08/album-review-rainbow-in-concert-1976-live-in-nurnberg/": "2026-12-23",
 "sinp2:in memoriam|https://twangville.com/2026/08/26/dolly-parton-in-memoriam/": "2026-12-23",
+"sinp2:inevitable machete|https://louderthanwar.com/rites-of-hadda-inevitable-machete-album-review/": "2026-12-23",
+"sinp2:into oblivion|https://metalplanetmusic.com/2026/03/album-review-album-review-lamb-of-god-into-oblivion/": "2026-12-23",
+"sinp2:january 2026|https://folking.com/official-folk-albums-chart-january-2026/": "2026-12-23",
+"sinp2:january 9 11th blackpool|https://folking.com/uk-west-coast-folk-festival-january-9-11th-blackpool/": "2026-12-23",
+"sinp2:joe troop and the truth machine|https://twangville.com/2026/03/28/joe-troop-the-truth-machine-joe-troop-the-truth-machine/": "2026-12-23",
+"sinp2:joy illimited|https://folking.com/winter-wonderband-joy-illimited-own-label-wwb001/": "2026-12-23",
+"sinp2:july 2026|https://folking.com/official-folk-album-chart-july-2026/": "2026-12-23",
+"sinp2:june 2026|https://folking.com/folk-album-chart-june-2026/": "2026-12-23",
+"sinp2:kansas city gig|https://bluesrockreview.com/2026/03/elwood-the-blues-masters-kansas-city-gig-review.html": "2026-12-23",
+"sinp2:kinetic and song of the day|https://klofmag.com/2025/02/black-flower-kinetic-song-of-the-day/": "2026-12-23",
+"sinp2:knight|https://folking.com/liz-wall-the-knight-own-label/": "2026-12-23",
 "sinp2:lapis lazuli|https://whobejazzz.bandcamp.com/album/lapis-lazuli": "2026-12-23",
+"sinp2:last call tour exeter folk club friday 11th april 2025|https://folking.com/steve-tilston-last-call-tour-exeter-folk-club-friday-11th-april-2025/": "2026-12-23",
+"sinp2:last dates available|https://folking.com/gaz-brookfield-almost-all-village-halls-tour-2025-last-dates-available/": "2026-12-23",
 "sinp2:last of the analogue superheroes|https://getreadytorock.me.uk/blog/2026/06/album-review-my-pet-rocket-last-of-the-analogue-superheroes/": "2026-12-23",
+"sinp2:latest news|https://folking.com/broadstairs-folk-week-latest-news/": "2026-12-23",
 "sinp2:let the sunshine in the soul city and bell albums|https://getreadytorock.me.uk/blog/2026/05/album-review-the-5th-dimension-let-the-sunshine-in-the-soul-city-and-bell-albums-6cd-boxset/": "2026-12-23",
 "sinp2:lets go eleki bushi|https://180g-soundfuji.bandcamp.com/album/lets-go-eleki-bushi": "2026-12-23",
+"sinp2:life is art art is life|https://klofmag.com/2026/06/silkess-demon-life-is-art-art-is-life/": "2026-12-23",
+"sinp2:lightspheres|https://americanahighways.org/2026/09/03/review-lily-seabird-lightspheres-on-their-way/": "2026-12-23",
 "sinp2:live and ready 1980 1984|https://getreadytorock.me.uk/blog/2026/04/album-review-michael-schenker-group-live-ready-1980-1984/": "2026-12-23",
+"sinp2:live at cambridge junction|https://bluesrockreview.com/2026/09/robin-trower-live-at-cambridge-junction-review.html": "2026-12-23",
 "sinp2:live at cecil sharp house london tides keep turning album launch|https://folking.com/sharon-lazibyrd-live-at-cecil-sharp-house-london-tides-keep-turning-album-launch/": "2026-12-23",
+"sinp2:live at norwich arts centre|https://folking.com/courtney-marie-andrews-and-lucy-grubb-live-at-norwich-arts-centre/": "2026-12-23",
+"sinp2:live at the barrel house totnes|https://folking.com/martha-tilston-live-at-the-barrel-house-totnes/": "2026-12-23",
+"sinp2:live at the bridge inn topsham 21st october 2026|https://folking.com/sarah-yeo-live-at-the-bridge-inn-topsham-21st-october-2026/": "2026-12-23",
+"sinp2:live at the bunker|https://twangville.com/2026/07/01/tony-kamel-live-at-the-bunker/": "2026-12-23",
+"sinp2:live at warwick arts centre gig|https://bluesrockreview.com/2025/02/beth-hart-live-at-warwick-arts-centre-gig-review.html": "2026-12-23",
+"sinp2:live in dusseldorf|https://getreadytorock.me.uk/blog/2026/06/album-review-ritchie-blackmores-rainbow-live-in-dusseldorf-3-lp-vinyl/": "2026-12-23",
 "sinp2:live in koln|https://getreadytorock.me.uk/blog/2026/04/album-review-ritchie-blackmores-rainbow-in-concert-1976-live-in-koln/": "2026-12-23",
 "sinp2:live in studio 3 abbey road|https://distortedsoundmag.com/album-review-live-in-studio-3-abbey-road-marisa-and-the-moths/": "2026-12-23",
+"sinp2:live in the usa|https://bluesrockreview.com/2026/01/robin-trower-one-moment-in-time-live-in-the-usa-review.html": "2026-12-23",
 "sinp2:live plus five|https://metalplanetmusic.com/2026/04/album-review-the-dead-daisies-live-plus-five/": "2026-12-23",
 "sinp2:live with the edmonton symphony orchestra and the da camera singers|https://getreadytorock.me.uk/blog/2026/12/album-review-procol-harum-live-with-the-edmonton-symphony-orchestra-and-the-da-camera-singers/": "2026-12-23",
+"sinp2:load|https://www.punktastic.com/radar/retrospective-metallica-load/": "2026-12-23",
 "sinp2:long hard road 1980 85|https://getreadytorock.me.uk/blog/2026/08/album-review-night-wing-long-hard-road-1980-85-5-cd-boxset/": "2026-12-23",
+"sinp2:look out vol 2|https://metalplanetmusic.com/2025/09/album-review-toby-jepson-look-out-vol-2/": "2026-12-23",
+"sinp2:lp|https://louderthanwar.com/spont-ar-stad-lp-album-review/": "2026-12-23",
+"sinp2:lunistice alignments|https://klofmag.com/2026/06/mmm-lunistice-alignments/": "2026-12-23",
+"sinp2:magpie sky|https://folking.com/jon-bickley-and-the-invisible-folk-club-band-magpie-sky-invisible-folk-231001/": "2026-12-23",
 "sinp2:malakaimello|https://themellos7.bandcamp.com/album/malakaimello": "2026-12-23",
+"sinp2:many moons vol 1|https://bluesrockreview.com/2025/04/matt-schofield-trio-many-moons-vol-1-review.html": "2026-12-23",
+"sinp2:many moons vol 1|https://metalplanetmusic.com/2025/07/album-review-matt-schofield-trio-many-moons-vol-1/": "2026-12-23",
+"sinp2:march 2025|https://folking.com/the-official-folk-album-chart-march-2025/": "2026-12-23",
+"sinp2:march 2026|https://folking.com/the-official-folk-albums-chart-march-2026/": "2026-12-23",
 "sinp2:marty and me|https://savingcountrymusic.com/album-review-vince-gill-and-marty-stuart-marty-and-me/": "2026-12-23",
+"sinp2:matter of life and death|https://www.punktastic.com/radar/retrospective-iron-maiden-a-matter-of-life-and-death/": "2026-12-23",
+"sinp2:may 2025|https://folking.com/the-official-folk-albums-chart-may-2025/": "2026-12-23",
 "sinp2:mellos present wst taylor tied in|https://themellos7.bandcamp.com/album/themellos-present-wst-taylor-tied-in": "2026-12-23",
 "sinp2:midsummer dreaming an anthology 1967 70|https://getreadytorock.me.uk/blog/2025/05/album-review-the-flowerpot-men-midsummer-dreaming-an-anthology-1967-70/": "2026-12-23",
+"sinp2:minimalize your reworks|https://louderthanwar.com/walter-verdin-and-various-artists-minimalize-your-reworks-album-review/": "2026-12-23",
 "sinp2:misdemeanour live at the oxford apollo 1985|https://getreadytorock.me.uk/blog/2025/08/album-review-ufo-misdemeanour-live-at-the-oxford-apollo-1985-cddvd/": "2026-12-23",
+"sinp2:misfits jamboree|https://folking.com/terence-blacker-misfits-jamboree-own-label-tb006/": "2026-12-23",
+"sinp2:mko|https://bluesrockreview.com/2025/10/davy-knowles-gerry-mcavoy-brendan-oneill-mko-review.html": "2026-12-23",
+"sinp2:mont real split|https://klofmag.com/2025/11/sam-shalabi-mike-gangloff-liam-grant-mont-real-split/": "2026-12-23",
 "sinp2:monteith park gig|https://bluesrockreview.com/2026/07/fabulous-thunderbirds-monteith-park-gig-review.html": "2026-12-23",
+"sinp2:mordros the sound of the surf|https://louderthanwar.com/delicious-patricia-mordros-the-sound-of-the-surf-album-review/": "2026-12-23",
+"sinp2:more pastoral psychedelia and funky folk 1968 75|https://getreadytorock.me.uk/blog/2025/01/album-review-the-magic-forest-more-pastoral-psychedelia-and-funky-folk-1968-75/": "2026-12-23",
 "sinp2:motorpoint arena nottingham gig|https://bluesrockreview.com/2025/04/joe-bonamassa-motorpoint-arena-nottingham-gig-review.html": "2026-12-23",
+"sinp2:murmurate oscillate via skep wax records|https://louderthanwar.com/british-birds-announce-new-album-murmurate-oscillate/": "2026-12-23",
 "sinp2:mutiny after midnight|https://savingcountrymusic.com/review-johnny-blue-skies-sturgill-simpson-mutiny-after-midnight/": "2026-12-23",
+"sinp2:na caismeachdan|https://folking.com/john-dew-na-caismeachdan-own-label/": "2026-12-23",
+"sinp2:natur|https://folking.com/eve-goodman-sera-natur-own-label/": "2026-12-23",
+"sinp2:nebraska 82|https://americanahighways.org/2025/10/21/review-bruce-springsteen-nebraska-82-expanded-edition/": "2026-12-23",
+"sinp2:nebraska 82|https://www.thelineofbestfit.com/albums/bruce-springsteen-nebraska-82-delivers-still-fresh-masterclass": "2026-12-23",
 "sinp2:new album and tour dates|https://folking.com/kate-rusby-new-album-and-tour-dates/": "2026-12-23",
+"sinp2:new album and tour|https://folking.com/joan-as-police-woman-new-album-and-tour/": "2026-12-23",
+"sinp2:new album and tour|https://folking.com/sheelanagig-mark-20th-anniversary-new-album-and-tour/": "2026-12-23",
 "sinp2:new album and tour|https://folking.com/suzanne-vega-new-album-and-tour/": "2026-12-23",
+"sinp2:new album and tour|https://folking.com/the-ocelots-new-album-and-tour/": "2026-12-23",
+"sinp2:new album from the slambovian circus of dreams|https://folking.com/13-live-new-album-from-the-slambovian-circus-of-dreams/": "2026-12-23",
 "sinp2:new album|https://folking.com/the-gentle-good-new-album/": "2026-12-23",
+"sinp2:new forest folk festival 2026 previewed by paul johnson|https://folking.com/unsung-folk-heroes-the-new-forest-folk-festival-2026-previewed-by-paul-johnson/": "2026-12-23",
+"sinp2:new tour|https://folking.com/stolen-from-god-new-tour/": "2026-12-23",
 "sinp2:night of raw heart and honest grit|https://folking.com/gaz-brookfield-silchester-village-hall-transformed-a-night-of-raw-heart-and-honest-grit/": "2026-12-23",
 "sinp2:no more mr nyce guy|https://mvcknyce.bandcamp.com/album/no-more-mr-nyce-guy": "2026-12-23",
+"sinp2:noise kandy 3 re press|https://fxckrxp.bandcamp.com/album/frr051rp-noise-kandy-3-repress": "2026-12-23",
 "sinp2:not a i|https://getreadytorock.me.uk/blog/2026/12/album-review-missing-toys-not-a-i/": "2026-12-23",
 "sinp2:nothing a drink couldnt fix|https://folking.com/christopher-coll-nothing-a-drink-couldnt-fix-own-label-digital-download/": "2026-12-23",
+"sinp2:november 2025|https://folking.com/official-folk-albums-chart-november-2025/": "2026-12-23",
+"sinp2:october 2025|https://folking.com/official-folk-album-chart-october-2025/": "2026-12-23",
 "sinp2:official bootleg boxset vol 1 live in japan|https://getreadytorock.me.uk/blog/2026/04/album-review-praying-mantis-the-official-bootleg-boxset-vol-1-live-in-japan/": "2026-12-23",
+"sinp2:oh calcutta|https://www.punktastic.com/radar/retrospective-the-lawrence-arms-oh-calcutta/": "2026-12-23",
+"sinp2:old pals act an audio album review podcast by paul johnson|https://folking.com/two-old-mates-on-tour-the-old-pals-act-an-audio-album-review-podcast-by-paul-johnson/": "2026-12-23",
+"sinp2:on sanitys shore|https://folking.com/sheila-k-cameron-on-sanitys-shore-glalell-skc1711cd/": "2026-12-23",
 "sinp2:opening time for the battered|https://getreadytorock.me.uk/blog/2025/09/album-review-david-palfreyman-opening-time-for-the-battered/": "2026-12-23",
+"sinp2:optimist hotel|https://folking.com/robb-johnson-the-optimist-hotel-irregular-records-irr132/": "2026-12-23",
+"sinp2:original album to be reissued|https://folking.com/the-chartists-original-album-to-be-reissued/": "2026-12-23",
+"sinp2:out of the fire 1981 85|https://getreadytorock.me.uk/blog/2026/10/album-review-satan-out-of-the-fire-1981-85-4-cd-boxset/": "2026-12-23",
 "sinp2:outlaw cherie lee|https://savingcountrymusic.com/album-review-shaboozeys-the-outlaw-cherie-lee/": "2026-12-23",
+"sinp2:passengers and pioneers|https://folking.com/sam-slatcher-the-railway-poets-passengers-pioneers-own-label-sscd12025/": "2026-12-23",
+"sinp2:paul johnson talks to simon nicol and dave pegg|https://folking.com/fairports-slimmer-cropredy-convention-2025-paul-johnson-talks-to-simon-nicol-and-dave-pegg/": "2026-12-23",
 "sinp2:peace makers in the summer time|https://beautymusic.bandcamp.com/album/peace-makers-in-the-summer-time": "2026-12-23",
+"sinp2:peel sessions 77 78|https://louderthanwar.com/alternative-tv-peel-sessions-77-78-album-review/": "2026-12-23",
+"sinp2:peripheral lament|https://klofmag.com/2026/12/arun-sood-hank-tree-peripheral-lament/": "2026-12-23",
+"sinp2:pheonix|https://metalplanetmusic.com/2026/04/album-review-xtasy-pheonix/": "2026-12-23",
+"sinp2:pinkerton|https://www.punktastic.com/radar/retrospective-weezer-pinkerton/": "2026-12-23",
 "sinp2:piouhgd and humpty dumpty l s d|https://louderthanwar.com/butthole-surfers-piouhgd-and-hunmpty-dumpty-l-s-d-album-review/": "2026-12-23",
 "sinp2:playing the fool the complete live experience|https://getreadytorock.me.uk/blog/2025/04/album-review-gentle-giant-playing-the-fool-the-complete-live-experience/": "2026-12-23",
+"sinp2:portland gig|https://bluesrockreview.com/2025/11/robert-jon-and-the-wreck-portland-gig-review.html": "2026-12-23",
+"sinp2:portland gig|https://bluesrockreview.com/2025/11/samantha-fish-portland-gig-review.html": "2026-12-23",
+"sinp2:portsmouth gig|https://bluesrockreview.com/2025/03/will-wilde-portsmouth-gig-review.html": "2026-12-23",
+"sinp2:possibility that love is not enough|https://www.punktastic.com/album-reviews/give-up-the-possibility-that-love-is-not-enough/": "2026-12-23",
 "sinp2:presented by alan oleary|https://folking.com/copperplate-podcast-322-presented-by-alan-oleary/": "2026-12-23",
+"sinp2:prism of the subconscious|https://m25music.bandcamp.com/album/nuse-volume-prism-of-the-subconscious": "2026-12-23",
+"sinp2:proliferation of pointlessness|https://folking.com/john-reed-a-proliferation-of-pointlessness-own-label/": "2026-12-23",
+"sinp2:promise of spring live|https://folking.com/george-boomsma-the-promise-of-spring-live-faber-alt/": "2026-12-23",
+"sinp2:rak years 1973 75|https://getreadytorock.me.uk/blog/2025/02/album-review-mud-the-rak-years-3-albums-on-2-cds/": "2026-12-23",
+"sinp2:rebirth rebrand|https://wulfyseason.bandcamp.com/album/rebirth-rebrand": "2026-12-23",
+"sinp2:recorded in a cave in geneva switzerland|https://klofmag.com/2025/03/violeta-garcia-releases-in-out-recorded-in-a-cave-in-geneva-switzerland/": "2026-12-23",
+"sinp2:recordings 2004 to 2006 judy dyble|https://folking.com/darkness-to-light-the-recordings-2004-to-2006-judy-dyble-cherry-red-records/": "2026-12-23",
+"sinp2:reglitter i|https://www.punktastic.com/album-reviews/knives-reglitter-i/": "2026-12-23",
 "sinp2:reissues|https://getreadytorock.me.uk/blog/2025/06/album-review-white-widdow-reissues/": "2026-12-23",
 "sinp2:reissues|https://getreadytorock.me.uk/blog/2026/03/album-review-gary-moore-reissues/": "2026-12-23",
 "sinp2:return to the windmill live 2026|https://louderthanwar.com/slow-faction-return-to-the-windmill-live-2026-album-review/": "2026-12-23",
+"sinp2:rockpools|https://louderthanwar.com/interesting-wallpaper-rockpools-album-review/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-110-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-111-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-112-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-113-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-114-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-115-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-116-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-117-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-118-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-119-a-round-up-of-recent-eps-and-singles-2/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-120-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-121-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-122-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-123-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-124-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-126-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-128-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-129-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-130-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
 "sinp2:round up of recent eps and singles|https://folking.com/singles-bar-131-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
+"sinp2:round up of recent eps and singles|https://folking.com/singles-bar-132-a-round-up-of-recent-eps-and-singles/": "2026-12-23",
 "sinp2:routine|https://klofmag.com/2026/10/jason-dungan-aka-blue-lake-johan-caroe-routine/": "2026-12-23",
 "sinp2:rsd 2025 release the band really like it|https://metalplanetmusic.com/2025/05/album-review-black-stone-cherry-rsd-2025-release-the-band-really-like-it/": "2026-12-23",
 "sinp2:running from my soul the mca years 1973 75|https://getreadytorock.me.uk/blog/2026/11/album-review-budgie-running-from-my-soul-3-cds-the-mca-years-1973-75/": "2026-12-23",
 "sinp2:running hard the albums 1974 76|https://getreadytorock.me.uk/blog/2025/05/album-review-renaissance-running-hard-the-albums-1974-76-4-cds/": "2026-12-23",
 "sinp2:running wild live in london 1984|https://getreadytorock.me.uk/blog/2025/07/album-review-girlschool-running-wild-live-in-london-1984-cddvd/": "2026-12-23",
 "sinp2:s t and struck down|https://getreadytorock.me.uk/blog/2025/07/album-review-yesterday-today-st-and-struck-down-remasters/": "2026-12-23",
+"sinp2:scorched earth volume 2 live in la london|https://bluesrockreview.com/2026/04/philip-sayce-scorched-earth-volume-2-live-in-la-london-review.html": "2026-12-23",
 "sinp2:scottish independent pop 1985 1999|https://getreadytorock.me.uk/blog/2026/04/album-review-something-for-the-longing-scottish-independent-pop-1985-1999-3-cds/": "2026-12-23",
+"sinp2:screamin down the house|https://getreadytorock.me.uk/blog/2025/04/album-review-raven-screamin-down-the-house-4-cd-set-2/": "2026-12-23",
 "sinp2:scrilla season|https://jefesgoods.bandcamp.com/album/scrilla-season": "2026-12-23",
 "sinp2:seaside the b sides|https://louderthanwar.com/david-devant-and-his-spirit-wife-seaside-the-b-sides-album-review/": "2026-12-23",
+"sinp2:september 2025|https://folking.com/official-folk-albums-chart-september-2025/": "2026-12-23",
 "sinp2:seven savage 1984 1992|https://getreadytorock.me.uk/blog/2026/05/album-review-w-a-s-p-the-seven-savage-1984-1992/": "2026-12-23",
+"sinp2:seven songs for summer|https://louderthanwar.com/chris-bridgett-seven-songs-for-summer-album-review/": "2026-12-23",
+"sinp2:shadow and the wind 1973 74|https://getreadytorock.me.uk/blog/2025/11/album-review-uriah-heep-the-shadow-and-the-wind-1973-74-5-cd-boxset/": "2026-12-23",
 "sinp2:shakespeares bones|https://nodepression.org/album-review-lacy-green-thomm-jutz-and-adam-wrights-shakespeares-bones-demonstrates-the-power-of-collaboration/": "2026-12-23",
+"sinp2:shawns favorites|https://twangville.com/2026/02/05/folk-alliance-intl-2025-shawns-favorites/": "2026-12-23",
 "sinp2:shock to the system|https://metalplanetmusic.com/2026/06/album-review-daughtry-shock-to-the-systemdeluxe/": "2026-12-23",
+"sinp2:six of one and half a dozen of the other|https://folking.com/robb-johnson-roger-watson-six-of-one-and-half-a-dozen-of-the-other-irregular-records-irr135/": "2026-12-23",
 "sinp2:skys the limit the skys the limit tour 2025|https://getreadytorock.me.uk/blog/2026/03/album-review-emerald-moon-the-skys-the-limit-the-skys-the-limit-tour-2025/": "2026-12-23",
 "sinp2:slaves to no one|https://louderthanwar.com/extinction-of-mankind-slaves-to-no-one-review-album-of-the-week/": "2026-12-23",
 "sinp2:slightly all the time the recordings 1970 1974|https://getreadytorock.me.uk/blog/2026/10/album-review-soft-machine-slightly-all-the-time-the-recordings-1970-1974/": "2026-12-23",
+"sinp2:sliocht|https://folking.com/frances-morton-sliocht-own-label-fm2024cd/": "2026-12-23",
+"sinp2:smokers children|https://louderthanwar.com/synthetic-villains-smokers-children-album-review/": "2026-12-23",
+"sinp2:so far|https://twangville.com/2025/08/13/best-of-2025-so-far/": "2026-12-23",
+"sinp2:somethings quite not right|https://louderthanwar.com/whinge-somethings-quite-not-right-album-review/": "2026-12-23",
+"sinp2:songs for the trees|https://klofmag.com/2025/06/kate-daisy-grant-nick-pynn-songs-for-the-trees/": "2026-12-23",
+"sinp2:songs like an old friend|https://folking.com/john-ward-songs-like-an-old-friend-own-label-ioncd13/": "2026-12-23",
+"sinp2:soul in the mirror ii|https://allhailyt.bandcamp.com/album/soul-in-the-mirror-ii": "2026-12-23",
+"sinp2:soundtrack for derek jarman|https://louderthanwar.com/psychic-tv-a-soundtrack-for-derek-jarman-album-review/": "2026-12-23",
 "sinp2:southern part ii|https://bluesrockreview.com/2025/12/the-cold-stares-the-southern-part-ii-review.html": "2026-12-23",
+"sinp2:spiritual wasteland|https://louderthanwar.com/iom-spiritual-wasteland-album-review-interview/": "2026-12-23",
+"sinp2:splendour and obedience|https://louderthanwar.com/decius-splendour-obedience-album-review-interview/": "2026-12-23",
 "sinp2:spring board the early and unreleased songs|https://louderthanwar.com/the-chills-spring-board-album-review/": "2026-12-23",
+"sinp2:stage 2 theatre royal norwich|https://folking.com/gecko-and-lucy-grubb-stage-2-theatre-royal-norwich/": "2026-12-23",
 "sinp2:standing our ground|https://getreadytorock.me.uk/blog/2026/02/album-review-wild-horses-standing-our-ground-6-cd-boxset/": "2026-12-23",
+"sinp2:static age|https://www.punktastic.com/radar/retrospective-misfits-static-age/": "2026-12-23",
+"sinp2:stephon barbury|https://magnetikmoments.bandcamp.com/album/stephon-barbury": "2026-12-23",
 "sinp2:stockport shuffle|https://getreadytorock.me.uk/blog/2026/11/album-review-10cc-the-stockport-shuffle-boxset-6cds-dvd/": "2026-12-23",
+"sinp2:stop frame animation|https://folking.com/simon-ogrady-and-tim-white-stop-frame-animation-own-label/": "2026-12-23",
 "sinp2:studio 1 in 12 sampler vol 1|https://louderthanwar.com/various-artists-cronyvirus-detector-a-studio-1-in-12-sampler-vol-1-album-review/": "2026-12-23",
 "sinp2:survival and other stories earth mother earth|https://getreadytorock.me.uk/blog/2026/03/album-review-jon-anderson-survival-and-other-tales-earth-mother-earth-2-cds-remasters/": "2026-12-23",
 "sinp2:t m o s p h e r i c s|https://www.punktastic.com/album-reviews/hands-like-houses-a-t-m-o-s-p-h-e-r-i-c-s/": "2026-12-23",
 "sinp2:take 2|https://getreadytorock.me.uk/blog/2026/04/album-review-generation-radio-take-2/": "2026-12-23",
 "sinp2:take a left|https://getreadytorock.me.uk/blog/2026/06/album-review-the-greig-taylor-band-take-a-left/": "2026-12-23",
+"sinp2:tapestrys final headline act|https://folking.com/penguin-cafe-tapestrys-final-headline-act/": "2026-12-23",
 "sinp2:telluria|https://www.angrymetalguy.com/nydvind-telluria-review/": "2026-12-23",
+"sinp2:temple of blues ii|https://bluesrockreview.com/2026/04/cactus-temple-of-blues-ii-review.html": "2026-12-23",
 "sinp2:temple of the king 1975 76|https://getreadytorock.me.uk/blog/2026/03/album-review-rainbow-temple-of-the-king-197576/": "2026-12-23",
 "sinp2:tha dark shogunn saga trilogy|https://thagodfahim.bandcamp.com/album/tha-dark-shogunn-saga-trilogy": "2026-12-23",
 "sinp2:through the open window the bootleg series vol 18 1956 1963|https://klofmag.com/2025/10/bob-dylan-through-the-open-window-the-bootleg-series-vol-18-1956-1963-review/": "2026-12-23",
 "sinp2:time is coming there it is|https://radiusetc.bandcamp.com/album/the-time-is-coming-there-it-is": "2026-12-23",
 "sinp2:tls4 the last specimen|https://lorettarecordsusa.bandcamp.com/album/tls-4-the-last-specimen": "2026-12-23",
+"sinp2:tom kitching and marit fait|https://folking.com/keeping-it-live-retford-book-festival-tom-kitching-and-marit-fait/": "2026-12-23",
+"sinp2:tour dates and album news|https://folking.com/sarah-mcquaid-tour-dates-and-album-news/": "2026-12-23",
+"sinp2:traditions and tales|https://folking.com/alan-catton-traditions-tales-own-label/": "2026-12-23",
+"sinp2:travellers cloak|https://folking.com/peter-jane-the-travellers-cloak-own-label/": "2026-12-23",
+"sinp2:tribute to bad company|https://bluesrockreview.com/2025/10/cant-get-enough-a-tribute-to-bad-company-review.html": "2026-12-23",
+"sinp2:tribute to bad company|https://metalplanetmusic.com/2025/10/album-review-cant-get-enough-a-tribute-to-bad-company/": "2026-12-23",
+"sinp2:tribute to matt long|https://bluesrockreview.com/2026/03/a-little-help-from-my-friends-a-tribute-to-matt-long-review.html": "2026-12-23",
+"sinp2:trip to stocksfield|https://folking.com/jonathan-pearson-and-alex-barrass-a-trip-to-stocksfield-own-label/": "2026-12-23",
+"sinp2:trust of justice|https://m25music.bandcamp.com/album/the-trust-of-justice": "2026-12-23",
+"sinp2:two weeks to go|https://folking.com/manchester-folk-festival-two-weeks-to-go/": "2026-12-23",
 "sinp2:uk as and bs 1972 1980|https://getreadytorock.me.uk/blog/2026/10/album-review-nazareth-the-uk-as-bs-1972-1980/": "2026-12-23",
+"sinp2:uk tour and live album|https://folking.com/annie-keating-uk-tour-and-live-album/": "2026-12-23",
+"sinp2:uk tour|https://folking.com/paul-jones-dave-kelly-uk-tour/": "2026-12-23",
+"sinp2:unfurling|https://klofmag.com/2026/01/pefkin-unfurling/": "2026-12-23",
+"sinp2:vault 50 years of music|https://getreadytorock.me.uk/blog/2025/05/album-review-don-felder-the-vault-50-years-of-music/": "2026-12-23",
 "sinp2:vaxis iii the father of make believe|https://distortedsoundmag.com/album-review-vaxis-iii-the-father-of-make-believe-coheed-and-cambria/": "2026-12-23",
+"sinp2:violation|https://louderthanwar.com/dogshite-violation-album-review/": "2026-12-23",
+"sinp2:voila here we are|https://folking.com/robb-johnson-the-irregulars-voila-here-we-are-irregular-records-irr131/": "2026-12-23",
 "sinp2:volume ii|https://louderthanwar.com/angine-de-poitrine-volume-ii-album-review/": "2026-12-23",
+"sinp2:wake the blue sleeper|https://folking.com/randall-stephen-hall-wake-the-blue-sleeper-own-label-rsh-008-cd2025/": "2026-12-23",
 "sinp2:war on women calling all good men|https://bluesrockreview.com/2026/09/hannah-wicklund-war-on-women-calling-all-good-men-review.html": "2026-12-23",
+"sinp2:way the light looks|https://eligh.bandcamp.com/album/the-way-the-light-looks": "2026-12-23",
 "sinp2:way we were volume 1|https://getreadytorock.me.uk/blog/2025/04/album-review-francis-rossi-the-way-we-were-volume-1/": "2026-12-23",
+"sinp2:we carve our path|https://folking.com/claire-vine-we-carve-our-path-cuculi-records/": "2026-12-23",
+"sinp2:we carve our path|https://getreadytorock.me.uk/blog/2026/02/album-review-claire-vine-we-carve-our-path/": "2026-12-23",
+"sinp2:we failed|https://louderthanwar.com/the-sturmey-archers-we-failed-album-review/": "2026-12-23",
 "sinp2:well go on to win|https://louderthanwar.com/poorly-trained-radicals-well-go-on-to-win-album-review/": "2026-12-23",
+"sinp2:were gonna need a milkman|https://louderthanwar.com/mc16-were-gonna-need-a-milkman-album-review/": "2026-12-23",
+"sinp2:west salem park gig|https://bluesrockreview.com/2026/08/ty-curtis-west-salem-park-gig-review.html": "2026-12-23",
 "sinp2:what a day for a daydream the complete recordings 1965 69|https://getreadytorock.me.uk/blog/2026/03/album-review-the-lovin-spoonful-what-a-day-for-a-daydream-the-complete-recordings-1965-69-7cd-boxset/": "2026-12-23",
+"sinp2:what a delightful weekend paul johnson reviews the festival and interviews the stars|https://folking.com/the-new-forest-folk-festival-paul-johnson-reviews-the-festival-and-interviews-the-stars/": "2026-12-23",
+"sinp2:what you may call it|https://whatyoumaycallit.bandcamp.com/album/da-qi": "2026-12-23",
+"sinp2:when adam was a boy|https://folking.com/joe-mcmahon-when-adam-was-a-boy-own-label-jmm2025cd/": "2026-12-23",
 "sinp2:when electricity came to arkansas vol 1|https://getreadytorock.me.uk/blog/2026/08/album-review-black-oak-arkansas-when-electricity-came-to-arkansas-vol-1-5-cds/": "2026-12-23",
+"sinp2:while italy dreamed|https://louderthanwar.com/speed-of-the-stars-while-italy-dreamed-album-review/": "2026-12-23",
+"sinp2:wild convenor|https://folking.com/m-g-boulter-jenny-sturgeon-wild-convenor-hudson/": "2026-12-23",
+"sinp2:windings of their wandering song|https://folking.com/innocent-hare-the-windings-of-their-wandering-song-leporidae-001/": "2026-12-23",
+"sinp2:witness|https://louderthanwar.com/kronos-quartet-mary-kouyoumdjian-witness-album-review/": "2026-12-23",
+"sinp2:xibipiio in and out of experience|https://cycliclaw.bandcamp.com/album/xibipiio-in-and-out-of-experience": "2026-12-23",
+"sinp2:|https://louderthanwar.com/private-function-%c2%af_%e3%83%84_-%c2%af-album-review/": "2026-12-23",
 "sinp:1797|https://folking.com/the-cartwheel-pennies-1797-own-label/": "2026-12-23",
 "sinp:2025 event is cancelled|https://folking.com/cambridge-folk-festival-2025-event-is-cancelled/": "2026-12-23",
 "sinp:2nd august 2026 review day one|https://folking.com/wickham-music-festival-2026-30th-july-2nd-august-2026-review-day-one/": "2026-12-23",
@@ -1736920,7 +1739201,10 @@
 "Urban/R&B"
 ]
 },
-"tadb:2 chainz and statik selektah": [],
+"tadb:2 chainz and statik selektah": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:2000 and codecloss": [],
 "tadb:2026 ultimate classic rock": {
 "f": "2026-12-22",
@@ -1737114,7 +1739398,10 @@
 "Heavy Metal"
 ],
 "tadb:abstract concrete": [],
-"tadb:abu nein": [],
+"tadb:abu nein": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:academic": {
 "f": "2026-12-23",
 "v": [
@@ -1737276,7 +1739563,10 @@
 "f": "2026-12-20",
 "v": []
 },
-"tadb:adler": [],
+"tadb:adler": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:adorned graves": {
 "f": "2026-12-22",
 "v": []
@@ -1738015,7 +1740305,10 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:ams": [],
+"tadb:ams": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:amxxr and pete rock": [],
 "tadb:amy duncan": {
 "f": "2026-12-20",
@@ -1738178,7 +1740471,10 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:andy burrows": [],
+"tadb:andy burrows": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:andy cohen eleanor ellis and william lee ellis": {
 "f": "2026-12-23",
 "v": []
@@ -1738284,7 +1740580,10 @@
 "Latin"
 ]
 },
-"tadb:anja ngozi": [],
+"tadb:anja ngozi": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:ankhlejohn": {
 "f": "2026-12-14",
 "v": []
@@ -1738297,7 +1740596,10 @@
 "f": "2026-12-20",
 "v": []
 },
-"tadb:anna domino": [],
+"tadb:anna domino": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:anna howie": {
 "f": "2026-12-23",
 "v": []
@@ -1738312,9 +1740614,12 @@
 "f": "2026-12-20",
 "v": []
 },
-"tadb:anna meredith": [
+"tadb:anna meredith": {
+"f": "2026-12-23",
+"v": [
 "Experimental"
-],
+]
+},
 "tadb:anna moon and the stars": {
 "f": "2026-12-20",
 "v": []
@@ -1738752,12 +1741057,18 @@
 "f": "2026-12-22",
 "v": []
 },
-"tadb:arun sood and hank tree": [],
+"tadb:arun sood and hank tree": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:arve henriksen eivind aarset and terje isungset": {
 "f": "2026-12-20",
 "v": []
 },
-"tadb:arxx": [],
+"tadb:arxx": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:arya": {
 "f": "2026-12-14",
 "v": []
@@ -1738837,7 +1741148,10 @@
 "Classic Rock",
 "Rock/Pop"
 ],
-"tadb:asia featuring john payne": [],
+"tadb:asia featuring john payne": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:asiahn": {
 "f": "2026-12-14",
 "v": [
@@ -1739340,7 +1741654,10 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:banter": [],
+"tadb:banter": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:bantock bbc scottish symphony orchestra rumon gamba": {
 "f": "2026-12-20",
 "v": []
@@ -1739407,7 +1741724,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:basma and temir alcy": [],
+"tadb:basma and temir alcy": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:basset": [],
 "tadb:bassvictim": [],
 "tadb:bat for lashes": [
@@ -1739812,11 +1742132,17 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:benjamin ingrosso": [
+"tadb:benjamin ingrosso": {
+"f": "2026-12-23",
+"v": [
 "Pop",
 "Electronic"
-],
-"tadb:benjamin russell": [],
+]
+},
+"tadb:benjamin russell": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:bennett valuks": {
 "f": "2026-12-14",
 "v": []
@@ -1740004,7 +1742330,10 @@
 "tadb:bill fay": [
 "Folk Rock"
 ],
-"tadb:bill mackay and michael zerang": [],
+"tadb:bill mackay and michael zerang": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:bill orcutt": {
 "f": "2026-12-20",
 "v": []
@@ -1740048,7 +1742377,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:billy raffoul": [],
+"tadb:billy raffoul": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:billy ray cyrus": [
 "Rock",
 "Country"
@@ -1740129,7 +1742461,10 @@
 },
 "tadb:black angel": [],
 "tadb:black brunswicker": [],
-"tadb:black coast": [],
+"tadb:black coast": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:black country communion": [
 "Hard Rock",
 "Rock/Pop"
@@ -1740393,7 +1742728,10 @@
 "f": "2026-12-20",
 "v": []
 },
-"tadb:bloom and ruin efrim manuel menuck and tashi dorji": [],
+"tadb:bloom and ruin efrim manuel menuck and tashi dorji": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:bloom and wh": {
 "f": "2026-12-20",
 "v": []
@@ -1740426,7 +1742764,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:blue mena": [],
+"tadb:blue mena": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:blue mountain swe": {
 "f": "2026-12-23",
 "v": []
@@ -1740691,7 +1743032,10 @@
 "tadb:bowser vs charizard": [
 "Vaporwave"
 ],
-"tadb:boxberger frank": [],
+"tadb:boxberger frank": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:boy and bear": [
 "Indie",
 "Folk"
@@ -1741187,7 +1743531,10 @@
 },
 "tadb:bugoy drilon": [],
 "tadb:bugs": [],
-"tadb:buhlmann roland": [],
+"tadb:buhlmann roland": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:build buildings x molly gochman": {
 "f": "2026-12-23",
 "v": []
@@ -1741421,7 +1743768,10 @@
 "f": "2026-12-20",
 "v": []
 },
-"tadb:camille delean": [],
+"tadb:camille delean": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:camille schmidt": {
 "f": "2026-12-14",
 "v": []
@@ -1742169,7 +1744519,10 @@
 "tadb:chris young": [
 "Country"
 ],
-"tadb:chrissie hynde pretenders": [],
+"tadb:chrissie hynde pretenders": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:christer bothen oren ambarchi johan berthling andreas werliin": {
 "f": "2026-12-23",
 "v": []
@@ -1742467,7 +1744820,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:cody jinks and the tonedeaf hippies": [],
+"tadb:cody jinks and the tonedeaf hippies": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:cody johnson officially": {
 "f": "2026-12-23",
 "v": []
@@ -1742762,7 +1745118,10 @@
 "f": "2026-12-22",
 "v": []
 },
-"tadb:craig wedren and anna waronker": [],
+"tadb:craig wedren and anna waronker": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:cranberries": [
 "Alternative Rock",
 "Rock/Pop"
@@ -1743119,7 +1745478,10 @@
 "Electronic"
 ]
 },
-"tadb:dan forshaw": [],
+"tadb:dan forshaw": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:dan haywood and harvey lord": {
 "f": "2026-12-23",
 "v": []
@@ -1743152,7 +1745514,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:dan smith and ralph pelleymounter": [],
+"tadb:dan smith and ralph pelleymounter": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:dan sultan": [
 "Alternative Rock"
 ],
@@ -1743295,7 +1745660,10 @@
 "f": "2026-12-22",
 "v": []
 },
-"tadb:dark the keeper": [],
+"tadb:dark the keeper": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:darkfish": {
 "f": "2026-12-14",
 "v": []
@@ -1743510,7 +1745878,10 @@
 "Alternative Rock",
 "Electronic"
 ],
-"tadb:david sylvian japan": [],
+"tadb:david sylvian japan": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:david torn": {
 "f": "2026-12-20",
 "v": [
@@ -1743543,7 +1745914,10 @@
 "Alternative Rock",
 "Rock/Pop"
 ],
-"tadb:daytona": [],
+"tadb:daytona": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:daz dillinger": {
 "f": "2026-12-14",
 "v": [
@@ -1743897,9 +1746271,12 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:diamante": [
+"tadb:diamante": {
+"f": "2026-12-23",
+"v": [
 "Rock"
-],
+]
+},
 "tadb:diamond rio": {
 "f": "2026-12-23",
 "v": []
@@ -1744149,9 +1746526,12 @@
 },
 "tadb:djmegan23": [],
 "tadb:djo": [],
-"tadb:djrum": [
+"tadb:djrum": {
+"f": "2026-12-23",
+"v": [
 "Ambient"
-],
+]
+},
 "tadb:dlala thukzin": {
 "f": "2026-12-22",
 "v": []
@@ -1744205,7 +1746585,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:dom flemons": [],
+"tadb:dom flemons": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:dom glynn and his sunday best": [],
 "tadb:dom salvador adrian younge and ali shaheed muhammad": {
 "f": "2026-12-14",
@@ -1744371,7 +1746754,10 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:dragged under": [],
+"tadb:dragged under": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:dragon welding": {
 "f": "2026-12-14",
 "v": []
@@ -1744817,7 +1747203,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:edward james the marias": [],
+"tadb:edward james the marias": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:edward ka spel": {
 "f": "2026-12-14",
 "v": [
@@ -1745253,7 +1747642,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:eric slick": [],
+"tadb:eric slick": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:eric stewart 10cc": {
 "f": "2026-12-23",
 "v": []
@@ -1745502,10 +1747894,13 @@
 "f": "2026-12-20",
 "v": []
 },
-"tadb:everything but the girl": [
+"tadb:everything but the girl": {
+"f": "2026-12-23",
+"v": [
 "House",
 "Electronic"
-],
+]
+},
 "tadb:everything is recorded": {
 "f": "2026-12-22",
 "v": []
@@ -1745762,7 +1748157,10 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:father dionysios tabakis": [],
+"tadb:father dionysios tabakis": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:father hell": {
 "f": "2026-12-23",
 "v": []
@@ -1745831,7 +1748229,10 @@
 "Alternative Rock",
 "Rock/Pop"
 ],
-"tadb:feet": [],
+"tadb:feet": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:felbm": {
 "f": "2026-12-14",
 "v": []
@@ -1746473,7 +1748874,10 @@
 ]
 },
 "tadb:frenzee": [],
-"tadb:friedberg": [],
+"tadb:friedberg": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:friends of jesse malin": {
 "f": "2026-12-23",
 "v": []
@@ -1746808,7 +1749212,10 @@
 "v": []
 },
 "tadb:gee tee": [],
-"tadb:geezer butler black sabbath": [],
+"tadb:geezer butler black sabbath": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:gena": [],
 "tadb:gene": [
 "Alternative Rock",
@@ -1747169,7 +1749576,10 @@
 "f": "2026-12-22",
 "v": []
 },
-"tadb:good wild gods": [],
+"tadb:good wild gods": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:goodbye wudaokou": {
 "f": "2026-12-14",
 "v": []
@@ -1747245,7 +1749655,10 @@
 "Hard Rock"
 ]
 },
-"tadb:graham bonnet band rainbow": [],
+"tadb:graham bonnet band rainbow": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:graham coxon": [
 "Alternative Rock"
 ],
@@ -1747269,7 +1749682,10 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:grand slam": [],
+"tadb:grand slam": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:grand undoing": {
 "f": "2026-12-23",
 "v": []
@@ -1747907,7 +1750323,10 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:hayde": [],
+"tadb:hayde": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:hayden baker": {
 "f": "2026-12-23",
 "v": []
@@ -1748690,7 +1751109,10 @@
 "tadb:injury reserve": [
 "Hip-Hop"
 ],
-"tadb:inkblot page": [],
+"tadb:inkblot page": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:innocent hare": {
 "f": "2026-12-14",
 "v": []
@@ -1749058,7 +1751480,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:jaguar jonze": [],
+"tadb:jaguar jonze": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:jake aaron": [],
 "tadb:jake brinfield": {
 "f": "2026-12-20",
@@ -1749068,7 +1751493,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:jake isaac": [],
+"tadb:jake isaac": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:jake karlik band": {
 "f": "2026-12-23",
 "v": []
@@ -1749188,7 +1751616,10 @@
 "tadb:james k": [
 "Electronic"
 ],
-"tadb:james marriott": [],
+"tadb:james marriott": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:james mcmurtry": [
 "Country Pop"
 ],
@@ -1749547,7 +1751978,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:jenny toomey": [],
+"tadb:jenny toomey": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:jens lekman": [
 "Indie",
 "Rock/Pop"
@@ -1749597,7 +1752031,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:jerry garcia band": [],
+"tadb:jerry garcia band": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:jerry heil": {
 "f": "2026-12-20",
 "v": []
@@ -1749659,7 +1752096,10 @@
 "f": "2026-12-20",
 "v": []
 },
-"tadb:jez williams": [],
+"tadb:jez williams": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:jfdr": {
 "f": "2026-12-23",
 "v": []
@@ -1749916,7 +1752356,10 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:joe lynn turner rainbow deep purple": [],
+"tadb:joe lynn turner rainbow deep purple": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:joe martin": {
 "f": "2026-12-23",
 "v": []
@@ -1750274,7 +1752717,10 @@
 "v": []
 },
 "tadb:john southworth": [],
-"tadb:john spillane": [],
+"tadb:john spillane": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:john storgards bbc philharmonic orchestra and cbso chorus": {
 "f": "2026-12-23",
 "v": []
@@ -1750398,7 +1752844,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:jonah yano": [],
+"tadb:jonah yano": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:jonas blue": [
 "House"
 ],
@@ -1751162,7 +1753611,10 @@
 "tadb:kerry king": [
 "Heavy Metal"
 ],
-"tadb:kerry king slayer": [],
+"tadb:kerry king slayer": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:kesha": {
 "f": "2026-12-14",
 "v": [
@@ -1751650,10 +1754102,13 @@
 "Urban/R&B"
 ]
 },
-"tadb:kruder and dorfmeister": [
+"tadb:kruder and dorfmeister": {
+"f": "2026-12-23",
+"v": [
 "Drum & Bass",
 "Electronic"
-],
+]
+},
 "tadb:kruse brothers": {
 "f": "2026-12-22",
 "v": []
@@ -1751916,7 +1754371,10 @@
 "Pop-Rock",
 "Rock/Pop"
 ],
-"tadb:last in line": [],
+"tadb:last in line": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:late transmissions starring eve quartermain": {
 "f": "2026-12-23",
 "v": []
@@ -1751973,7 +1754431,10 @@
 "Avant-Garde",
 "Rock/Pop"
 ],
-"tadb:laurie anderson and sexmob": [],
+"tadb:laurie anderson and sexmob": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:laurie anderson with sexmob": {
 "f": "2026-12-20",
 "v": []
@@ -1752401,7 +1754862,10 @@
 "v": []
 },
 "tadb:lindsay lou": [],
-"tadb:lindsey buckingham": [],
+"tadb:lindsey buckingham": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:lindstr m": [
 "Electronic"
 ],
@@ -1752453,7 +1754917,10 @@
 "Rock",
 "Country"
 ],
-"tadb:little grandad": [],
+"tadb:little grandad": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:little help from my friends": {
 "f": "2026-12-23",
 "v": []
@@ -1752606,7 +1755073,10 @@
 "v": []
 },
 "tadb:loopcinema": [],
-"tadb:loose leash": [],
+"tadb:loose leash": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:lora kelley": {
 "f": "2026-12-20",
 "v": []
@@ -1752687,7 +1755157,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:lovvbombing": [],
+"tadb:lovvbombing": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:low end activist": {
 "f": "2026-12-20",
 "v": []
@@ -1752928,7 +1755401,10 @@
 "f": "2026-12-20",
 "v": []
 },
-"tadb:luisa almaguer": [],
+"tadb:luisa almaguer": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:luka bloom": [
 "Folk"
 ],
@@ -1753327,7 +1755803,10 @@
 "Classic Rock",
 "Folk"
 ],
-"tadb:mamer": [],
+"tadb:mamer": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:mammals": {
 "f": "2026-12-22",
 "v": []
@@ -1753452,7 +1755931,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:maria portugal": [],
+"tadb:maria portugal": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:maria teresa pirrigheddu and vieri mura": {
 "f": "2026-12-23",
 "v": []
@@ -1754262,7 +1756744,10 @@
 "Rock/Pop"
 ]
 },
-"tadb:michael kratz": [],
+"tadb:michael kratz": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:michael league pedrito martinez and antonio sanchez": {
 "f": "2026-12-22",
 "v": []
@@ -1754306,7 +1756791,10 @@
 "Hard Rock",
 "Rock/Pop"
 ],
-"tadb:michael stipe r e m": [],
+"tadb:michael stipe r e m": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:michael sweet stryper": {
 "f": "2026-12-23",
 "v": []
@@ -1754671,9 +1757159,12 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:mo pitney": [
+"tadb:mo pitney": {
+"f": "2026-12-23",
+"v": [
 "Country"
-],
+]
+},
 "tadb:mobb deep": [
 "Rap",
 "Urban/R&B"
@@ -1754696,9 +1757187,12 @@
 "tadb:modern nature": [
 "Indie Pop"
 ],
-"tadb:modeselektor": [
+"tadb:modeselektor": {
+"f": "2026-12-23",
+"v": [
 "Electronic"
-],
+]
+},
 "tadb:modiste": {
 "f": "2026-12-22",
 "v": []
@@ -1754829,7 +1757323,10 @@
 "f": "2026-12-20",
 "v": []
 },
-"tadb:moot davis": [],
+"tadb:moot davis": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:moran tripp band": {
 "f": "2026-12-23",
 "v": []
@@ -1754975,7 +1757472,10 @@
 "f": "2026-12-22",
 "v": []
 },
-"tadb:mouth ulcers": [],
+"tadb:mouth ulcers": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:mouthful of grief": {
 "f": "2026-12-23",
 "v": []
@@ -1755779,7 +1758279,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:niki and the dove": [],
+"tadb:niki and the dove": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:niklas paschburg": [],
 "tadb:niknak": {
 "f": "2026-12-20",
@@ -1756250,8 +1758753,14 @@
 "v": []
 },
 "tadb:old mervs": [],
-"tadb:old pup": [],
-"tadb:old sea brigade": [],
+"tadb:old pup": {
+"f": "2026-12-23",
+"v": []
+},
+"tadb:old sea brigade": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:old town crier": {
 "f": "2026-12-14",
 "v": []
@@ -1756368,10 +1758877,13 @@
 "f": "2026-12-22",
 "v": []
 },
-"tadb:orbital": [
+"tadb:orbital": {
+"f": "2026-12-23",
+"v": [
 "Techno",
 "Electronic"
-],
+]
+},
 "tadb:orbrose": {
 "f": "2026-12-23",
 "v": []
@@ -1756597,10 +1759109,13 @@
 "f": "2026-12-20",
 "v": []
 },
-"tadb:paloma faith": [
+"tadb:paloma faith": {
+"f": "2026-12-23",
+"v": [
 "Soul",
 "Rock/Pop"
-],
+]
+},
 "tadb:palooka 5": {
 "f": "2026-12-14",
 "v": []
@@ -1756688,7 +1759203,10 @@
 "v": []
 },
 "tadb:particle dreams and florida rains": [],
-"tadb:particle kid and daniel lanois": [],
+"tadb:particle kid and daniel lanois": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:party wave": {
 "f": "2026-12-23",
 "v": []
@@ -1756782,7 +1759300,10 @@
 "v": []
 },
 "tadb:patristic": [],
-"tadb:patsy gamble and muddy manninen": [],
+"tadb:patsy gamble and muddy manninen": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:patti smith with soundwalk collective": {
 "f": "2026-12-23",
 "v": []
@@ -1756921,7 +1759442,10 @@
 "f": "2026-12-22",
 "v": []
 },
-"tadb:peirc3": [],
+"tadb:peirc3": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:peking duk": {
 "f": "2026-12-23",
 "v": []
@@ -1757170,9 +1759694,12 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:pierre kwenders": [
+"tadb:pierre kwenders": {
+"f": "2026-12-23",
+"v": [
 "World/Ethnic"
-],
+]
+},
 "tadb:piers faccini": [
 "Guitarist",
 "Folk"
@@ -1757506,7 +1760033,10 @@
 "v": []
 },
 "tadb:prieure arkaist la chambre ardente wyrms zmyrna morte france": [],
-"tadb:prima queen": [],
+"tadb:prima queen": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:primal era worship": {
 "f": "2026-12-22",
 "v": []
@@ -1757998,7 +1760528,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:ralphie choo": [],
+"tadb:ralphie choo": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:ram": [
 "Heavy Metal",
 "Metal"
@@ -1758041,9 +1760574,12 @@
 ]
 },
 "tadb:randy lee riviere": [],
-"tadb:randy rogers band": [
+"tadb:randy rogers band": {
+"f": "2026-12-23",
+"v": [
 "Country"
-],
+]
+},
 "tadb:ranga": {
 "f": "2026-12-14",
 "v": []
@@ -1758319,7 +1760855,10 @@
 "f": "2026-12-22",
 "v": []
 },
-"tadb:remember monday": [],
+"tadb:remember monday": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:remittere momentum": {
 "f": "2026-12-22",
 "v": [
@@ -1758419,7 +1760958,10 @@
 ],
 "tadb:revlin project": [],
 "tadb:revnoir": [],
-"tadb:revolution saints journey": [],
+"tadb:revolution saints journey": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:revvnant": {
 "f": "2026-12-20",
 "v": []
@@ -1758488,7 +1761030,10 @@
 "Rock/Pop"
 ]
 },
-"tadb:richie sambora bon jovi": [],
+"tadb:richie sambora bon jovi": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:rick astley": [
 "Pop",
 "Britpop"
@@ -1760200,7 +1762745,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:shenandoah": [],
+"tadb:shenandoah": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:sherri harding": {
 "f": "2026-12-23",
 "v": []
@@ -1760522,9 +1763070,12 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:siv jakobsen": [
+"tadb:siv jakobsen": {
+"f": "2026-12-23",
+"v": [
 "Indie"
-],
+]
+},
 "tadb:six going on seven": {
 "f": "2026-12-23",
 "v": []
@@ -1760694,7 +1763245,10 @@
 "Acoustic"
 ]
 },
-"tadb:slowly slowly": [],
+"tadb:slowly slowly": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:slowman": {
 "f": "2026-12-14",
 "v": []
@@ -1760755,7 +1763309,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:smush": [],
+"tadb:smush": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:snayx": [],
 "tadb:snoop dogg": {
 "f": "2026-12-22",
@@ -1760764,9 +1763321,12 @@
 "Urban/R&B"
 ]
 },
-"tadb:snotty nose rez kids": [
+"tadb:snotty nose rez kids": {
+"f": "2026-12-23",
+"v": [
 "Hip-Hop"
-],
+]
+},
 "tadb:snow on mt silver": {
 "f": "2026-12-20",
 "v": []
@@ -1761002,7 +1763562,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:soundwalk collective and patti smith": [],
+"tadb:soundwalk collective and patti smith": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:southall": [],
 "tadb:southpaw flhc": {
 "f": "2026-12-23",
@@ -1761270,7 +1763833,10 @@
 "f": "2026-12-20",
 "v": []
 },
-"tadb:stephen pearcy ratt": [],
+"tadb:stephen pearcy ratt": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:stephen wilson jr": [
 "Country"
 ],
@@ -1761613,10 +1764179,13 @@
 },
 "tadb:subverge": [],
 "tadb:sudoestemara": [],
-"tadb:sugababes": [
+"tadb:sugababes": {
+"f": "2026-12-23",
+"v": [
 "Pop",
 "Rock/Pop"
-],
+]
+},
 "tadb:sugar": {
 "f": "2026-12-23",
 "v": [
@@ -1762357,7 +1764926,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:thelma and james": [],
+"tadb:thelma and james": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:thelma plum": {
 "f": "2026-12-23",
 "v": []
@@ -1762432,7 +1765004,10 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:thom yorke radiohead": [],
+"tadb:thom yorke radiohead": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:thomas bangalter": {
 "f": "2026-12-23",
 "v": [
@@ -1762619,7 +1765194,10 @@
 "tadb:toby keith": [
 "Country"
 ],
-"tadb:toby shaer archie moss jack warnock": [],
+"tadb:toby shaer archie moss jack warnock": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:todd adelman": {
 "f": "2026-12-14",
 "v": []
@@ -1762742,9 +1765320,12 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:tommy castro": [
+"tadb:tommy castro": {
+"f": "2026-12-23",
+"v": [
 "Blues"
-],
+]
+},
 "tadb:tommy castro and the painkillers": {
 "f": "2026-12-14",
 "v": []
@@ -1762800,9 +1765381,12 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:tony macalpine": [
+"tadb:tony macalpine": {
+"f": "2026-12-23",
+"v": [
 "Instrumental"
-],
+]
+},
 "tadb:tony macalpine steve vai planet x": {
 "f": "2026-12-23",
 "v": []
@@ -1763065,7 +1765649,10 @@
 "tadb:tropical fuck storm": [
 "Psychedelic Rock"
 ],
-"tadb:troubadour blue": [],
+"tadb:troubadour blue": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:troum and raison detre": {
 "f": "2026-12-23",
 "v": []
@@ -1763091,10 +1765678,16 @@
 "v": []
 },
 "tadb:true north": [],
-"tadb:trueno": [
+"tadb:trueno": {
+"f": "2026-12-23",
+"v": [
 "Hip-Hop"
-],
-"tadb:truly smashing pumpkins screaming trees": [],
+]
+},
+"tadb:truly smashing pumpkins screaming trees": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:trytan": {
 "f": "2026-12-22",
 "v": []
@@ -1763247,7 +1765840,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:tyler nance": [],
+"tadb:tyler nance": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:tyler the creator": {
 "f": "2026-12-14",
 "v": [
@@ -1763273,7 +1765869,10 @@
 "f": "2026-12-20",
 "v": []
 },
-"tadb:u d o accept": [],
+"tadb:u d o accept": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:u s rip van winkle": {
 "f": "2026-12-20",
 "v": []
@@ -1763575,7 +1766174,10 @@
 "v": []
 },
 "tadb:vegyn": [],
-"tadb:vehicle": [],
+"tadb:vehicle": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:veil of maya": [
 "Metalcore",
 "Metal"
@@ -1763755,7 +1766357,10 @@
 "v": []
 },
 "tadb:vinnie camilleri": [],
-"tadb:vinnie vincent invasion kiss": [],
+"tadb:vinnie vincent invasion kiss": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:violence child": {
 "f": "2026-12-23",
 "v": []
@@ -1763812,7 +1766417,10 @@
 "f": "2026-12-20",
 "v": []
 },
-"tadb:vivii": [],
+"tadb:vivii": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:vlad in tears": {
 "f": "2026-12-22",
 "v": [
@@ -1763862,7 +1766470,10 @@
 ]
 },
 "tadb:vrsty": [],
-"tadb:vulvarine": [],
+"tadb:vulvarine": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:vundabar": {
 "f": "2026-12-14",
 "v": []
@@ -1763946,9 +1766557,12 @@
 "tadb:ward thomas": [
 "Country"
 ],
-"tadb:warhaus": [
+"tadb:warhaus": {
+"f": "2026-12-23",
+"v": [
 "Pop"
-],
+]
+},
 "tadb:warlung": {
 "f": "2026-12-14",
 "v": []
@@ -1764137,8 +1766751,14 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:whait": [],
-"tadb:whait wendy eisenberg and more eaze": [],
+"tadb:whait": {
+"f": "2026-12-23",
+"v": []
+},
+"tadb:whait wendy eisenberg and more eaze": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:wham": [
 "Pop",
 "Rock/Pop"
@@ -1764354,10 +1766974,13 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:william shatner": [
+"tadb:william shatner": {
+"f": "2026-12-23",
+"v": [
 "Lounge",
 "Jazz"
-],
+]
+},
 "tadb:willie j healey": {
 "f": "2026-12-23",
 "v": [
@@ -1765100,7 +1767723,10 @@
 "v": []
 },
 "tadb:zorrovian and trashiii": [],
-"tadb:zsela": [],
+"tadb:zsela": {
+"f": "2026-12-23",
+"v": []
+},
 "tadb:zz top": [
 "Rock",
 "Rock/Pop"
@@ -1766701,6 +1769327,10 @@
 "hasta": "2027-02-12",
 "vivo": true
 },
+"tidal:https://tidal.com/album/438539353": {
+"hasta": "2027-02-21",
+"vivo": true
+},
 "tidal:https://tidal.com/album/438556237": {
 "hasta": "2027-02-12",
 "vivo": true
@@ -1766818,7 +1769448,7 @@
 "vivo": true
 },
 "tidal:https://tidal.com/album/440976408": {
-"hasta": "2026-12-22",
+"hasta": "2027-01-06",
 "vivo": false
 },
 "tidal:https://tidal.com/album/441274861": {
@@ -1767140,6 +1769770,10 @@
 "tidal:https://tidal.com/album/446820608": {
 "hasta": "2026-12-28",
 "vivo": false
+},
+"tidal:https://tidal.com/album/446976254": {
+"hasta": "2027-02-21",
+"vivo": true
 },
 "tidal:https://tidal.com/album/446999720": {
 "hasta": "2027-02-12",
@@ -1768453,6 +1771087,10 @@
 "hasta": "2027-02-21",
 "vivo": true
 },
+"tidal:https://tidal.com/album/474689648": {
+"hasta": "2027-02-21",
+"vivo": true
+},
 "tidal:https://tidal.com/album/474898964": {
 "hasta": "2027-02-06",
 "vivo": true
@@ -1768867,6 +1771505,10 @@
 },
 "tidal:https://tidal.com/album/488506280": {
 "hasta": "2027-02-12",
+"vivo": true
+},
+"tidal:https://tidal.com/album/489075097": {
+"hasta": "2027-02-21",
 "vivo": true
 },
 "tidal:https://tidal.com/album/489199561": {
@@ -1769469,6 +1772111,10 @@
 "hasta": "2027-02-06",
 "vivo": true
 },
+"tidal:https://tidal.com/album/505646626": {
+"hasta": "2027-02-21",
+"vivo": true
+},
 "tidal:https://tidal.com/album/505652451": {
 "hasta": "2027-02-12",
 "vivo": true
@@ -1769947,6 +1772593,10 @@
 },
 "tidal:https://tidal.com/album/516664116": {
 "hasta": "2027-02-06",
+"vivo": true
+},
+"tidal:https://tidal.com/album/516835182": {
+"hasta": "2027-02-21",
 "vivo": true
 },
 "tidal:https://tidal.com/album/517219341": {
@@ -1772389,6 +1775039,14 @@
 "wd:Q113480662": [],
 "wd:Q113483345": [
 "pop music"
+],
+"wd:Q113510276": [
+"hip-hop",
+"trap music",
+"rage",
+"emo rap",
+"pop rock",
+"rap rock"
 ],
 "wd:Q113557287": [],
 "wd:Q1136388": [
@@ -1775008,6 +1777666,12 @@
 ],
 "wd:Q24008629": [],
 "wd:Q2402032": [],
+"wd:Q240324": [
+"pop music",
+"soul",
+"contemporary R&B",
+"jazz"
+],
 "wd:Q24039414": [
 "post-punk"
 ],
@@ -1777375,6 +1780039,9 @@
 "wd:Q57560947": [
 "dark ambient"
 ],
+"wd:Q57584251": [
+"dark ambient"
+],
 "wd:Q5762948": [
 "ambient music"
 ],
@@ -1777400,6 +1780067,9 @@
 "jazz fusion"
 ],
 "wd:Q58836679": [],
+"wd:Q588591": [
+"rock music"
+],
 "wd:Q59161718": [
 "hyperpop",
 "digicore",
@@ -1777458,6 +1780128,7 @@
 "contemporary R&B",
 "pop music"
 ],
+"wd:Q60387911": [],
 "wd:Q604940": [
 "electropop",
 "indie rock",
@@ -1778863,6 +1781534,12 @@
 "deathgrind",
 "industrial metal"
 ],
+"wd:Q98273264": [
+"urban contemporary",
+"Latin hip-hop",
+"freestyle rap",
+"pop rap"
+],
 "wd:Q98280682": [
 "contemporary R&B"
 ],
@@ -1779253,6 +1781930,7 @@
 "wdl:Q3827483": "Latin hip-hop",
 "wdl:Q383982": "psychedelic pop",
 "wdl:Q3840596": "dark wave",
+"wdl:Q384181": "freestyle rap",
 "wdl:Q38656": "jazz-funk",
 "wdl:Q387916": "twist",
 "wdl:Q388296": "Afrobeat",
@@ -1779786,6 +1782464,14 @@
 ],
 "wdp:Q113375223": [],
 "wdp:Q113456503": [],
+"wdp:Q113510276": [
+"Q11401",
+"Q2913982",
+"Q111133884",
+"Q12362064",
+"Q484641",
+"Q877693"
+],
 "wdp:Q113511441": [
 "Q181861",
 "Q720959"
@@ -1781608,6 +1784294,12 @@
 "wdp:Q2398400": [
 "Q49451"
 ],
+"wdp:Q240324": [
+"Q37073",
+"Q131272",
+"Q850412",
+"Q8341"
+],
 "wdp:Q240509": [
 "Q11366"
 ],
@@ -1783189,6 +1785881,9 @@
 "Q183504",
 "Q842324"
 ],
+"wdp:Q57584251": [
+"Q756956"
+],
 "wdp:Q57923": [
 "Q83270"
 ],
@@ -1783205,6 +1785900,9 @@
 ],
 "wdp:Q58807302": [],
 "wdp:Q58809420": [],
+"wdp:Q588591": [
+"Q11399"
+],
 "wdp:Q591105": [
 "Q475221"
 ],
@@ -1784140,6 +1786838,12 @@
 "Q850412"
 ],
 "wdp:Q98126969": [],
+"wdp:Q98273264": [
+"Q2529400",
+"Q3827483",
+"Q384181",
+"Q2572585"
+],
 "wdp:Q99162544": [],
 "wdp:Q99479445": [
 "Q213665"
