@@ -164,10 +164,14 @@
    "cache_nuevos": 0
   },
   "web": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-23T14:09:28+00:00",
-   "segundos": 0,
-   "estimado_seg": 49
+   "segundos": 45,
+   "estimado_seg": 49,
+   "fin": "2026-12-23T14:10:15+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -8.2,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
