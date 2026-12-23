@@ -73,13 +73,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 - 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 81 % (aviso 70 %, fallo 90 %) — 81.3
     - anio: 3.25 MB de 4.00 (81 %)
     - buscar: 2.23 MB de 3.00 (74 %)
-- 🟡 **tamano_sitio**: site/ ocupa 803 MB, el 75 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %) — 74.8
-- 🟡 **portadas_de_casa**: 85.8 % de 17587 portadas son copia nuestra; fuera: Deezer 2325, otras webs 93, Cover Art Archive 71; 795 discos sin portada; la foto grande de la ficha también es nuestra en el 72.7 % — 85.8
-    - Frànçois & the Atlas Mountains – Halage
+- 🟡 **tamano_sitio**: site/ ocupa 806 MB, el 75 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %) — 75.1
+- 🟡 **portadas_de_casa**: 94.3 % de 17661 portadas son copia nuestra; fuera: Deezer 1003, Cover Art Archive 11; 721 discos sin portada; la foto grande de la ficha también es nuestra en el 81.4 % — 94.3
     - Confess – Metalmorphosis
-    - Water Damage – Gnration 032926
-    - Sub Morphine – LightWave
     - Carlights – The Night Is Ours
+    - Carlights – City Planners
+    - Adam Majdecki‐Janicki – Anachronistic Futures
+    - Adam Majdecki‐Janicki – Ur
 - 🟡 **reglas_y_cache_al_dia**: solo el 4.3 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 4.3
 - 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-24) — scm_radar [186, 78], scm_resenas [21, 0], scm_noticias [2, 0], whiskeyriff [10, 0], americanauk [115, 37], twangville [9, 0], cst [14, 5], nodepression [22, 0]
     - scm_resenas: 21 discos, 0 únicos

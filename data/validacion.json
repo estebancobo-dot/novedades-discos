@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-23T12:28:00+00:00",
+ "fecha": "2026-12-23T12:57:06+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -331,7 +331,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 12
+   "rojo_seguidas": 13
   },
   "R27": {
    "estado": "ok",
@@ -3363,7 +3363,7 @@
    "severidad": "vigila",
    "fase_duena": "recoger",
    "tarea": "N9.572",
-   "rojo_seguidas": 12
+   "rojo_seguidas": 13
   },
   "R49": {
    "estado": "aviso",
@@ -4107,25 +4107,25 @@
   },
   "tamano_sitio": {
    "estado": "aviso",
-   "valor": 74.8,
-   "detalle": "site/ ocupa 803 MB, el 75 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "valor": 75.1,
+   "detalle": "site/ ocupa 806 MB, el 75 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "portadas_de_casa": {
    "estado": "aviso",
-   "valor": 85.8,
-   "detalle": "85.8 % de 17587 portadas son copia nuestra; fuera: Deezer 2325, otras webs 93, Cover Art Archive 71; 795 discos sin portada; la foto grande de la ficha también es nuestra en el 72.7 %",
+   "valor": 94.3,
+   "detalle": "94.3 % de 17661 portadas son copia nuestra; fuera: Deezer 1003, Cover Art Archive 11; 721 discos sin portada; la foto grande de la ficha también es nuestra en el 81.4 %",
    "ejemplos": [
-    "Frànçois & the Atlas Mountains – Halage",
     "Confess – Metalmorphosis",
-    "Water Damage – Gnration 032926",
-    "Sub Morphine – LightWave",
     "Carlights – The Night Is Ours",
     "Carlights – City Planners",
-    "bassvictim – ?",
     "Adam Majdecki‐Janicki – Anachronistic Futures",
-    "Adam Majdecki‐Janicki – Kurnik",
-    "Adam Majdecki‐Janicki – Wütende Sonne"
+    "Adam Majdecki‐Janicki – Ur",
+    "Adam Majdecki‐Janicki – Ural",
+    "THE RED MOON MACABRE – MORTICIA NEVER MOURNS",
+    "Camel Power Club – Can I Tell You a Secret",
+    "Teddy Swims – I've Tried Everything but Therapy (Part 2)",
+    "Sisters Doll – Scars"
    ]
   },
   "ids_unicos": {
@@ -4606,16 +4606,16 @@
    "valor": 69.3,
    "detalle": "11653 de 16809 reseñas con frase; 78 empiezan a medias",
    "ejemplos": [
-    "None: shame thrive when they can be versatile. They can write a cl",
-    "None: are one of the most politically outspoken punk bands today. ",
-    "None: no floor by more eaze & claire rousay Longtime collaborators",
+    "None: primarily known for his involvement with à;Grumh…-has been q",
+    "None: the band and the man – are one of the legendary names for my",
+    "None: claire rousay’s “on holding” pairs dusty piano with field re",
+    "None: he year was 2008. The place is Gelsenkirchen, Germany. Four ",
     "None: there can’t be many music fans out there who haven’t heard o",
-    "None: album review The Lovely Basement Lowlands Precious Recording",
-    "None: 'Tis the season. No, not the holidays. 'Tis the season for d",
+    "None: ’ Dreadful Wind & Rain – Shaving a Dead Man This vividly rei",
     "None: that’s Matthew Murphy, Tord Øverland Knudsen, and Dan Haggis",
-    "None: spill tab Exists in Extremes on ANGIE",
-    "None: first thoughts José González is a Swedish indie-folk singer ",
-    "None: a supergroup in every essence of the term. Mention them in t"
+    "None: have quite the catalogue since realigning themselves as a Eu",
+    "None: folk music’s errant prince — returns with Gallants, his eigh",
+    "None: have been on an upwards trajectory their entire career, with"
    ]
   },
   "canciones": {
@@ -4639,16 +4639,16 @@
   "rendimiento_movil": {
    "estado": "ok",
    "valor": 100,
-   "detalle": "Lighthouse móvil 100 (mínimo 90) · 2026-12-23 · LCP 1.3 s · bloqueo 0 ms · 1274 elementos",
+   "detalle": "Lighthouse móvil 100 (mínimo 90) · 2026-12-23 · LCP 1.5 s · bloqueo 10 ms · 1283 elementos",
    "ejemplos": [
     "fecha: 2026-12-23",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 1.3 s",
-    "tbt: 0 ms",
+    "lcp: 1.5 s",
+    "tbt: 10 ms",
     "cls: 0",
     "fcp: 1.2 s",
-    "elementos: 1274",
-    "peso: Total size was 680 KiB"
+    "elementos: 1283",
+    "peso: Total size was 657 KiB"
    ]
   },
   "web_publicada": {
