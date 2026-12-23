@@ -11,6 +11,7 @@ bloques:
     scraper/estado.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Informe propio; las cuentas de días salen de un plan viejo. Corregido: decía que la carga sale sola el sábado", tareas: [N9.493]}
     scraper/fases.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "graphlib; guarda una segunda copia de la lista de fases por si falta fases.yaml", tareas: [N9.518]}
     scraper/ficheros.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "La librería atomicwrites está archivada por su autor, que recomienda os.replace. Sustituye a siete copias de lo mismo", tareas: []}
+    scraper/fusion.py: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Qué dato manda cuando un disco se vuelve a leer: reglas propias del catálogo (seguridad de la fecha, identificador); no hay librería que las sepa", tareas: [N9.586]}
     scraper/humo.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Prueba rápida de toda la carga con límites pequeños; propia, no hay producto que la dé hecha", tareas: []}
     scraper/pipeline.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Orquestador propio que reanuda, guarda en git y mide; Prefect o Dagster necesitan un servidor encendido"}
     scraper/punto_control.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Guarda lo hecho cuando GitHub corta por tiempo; señales de Python, propio", tareas: []}
@@ -244,6 +245,7 @@ bloques:
     tests/test_fluidez_webkit_imagenes.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Cómo se clasifica una foto borrosa"}
     tests/test_fuente_vacia_detalle.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Comprueba que una fuente vacía dice qué contestó la web. Útil; cabe en test_lectores.py", tareas: [N9.499]}
     tests/test_fuentes_caida.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Ya ejecuta cada lector con una red caída"}
+    tests/test_fusion.py: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Casos reales de la carga del 22-dic y la reparación desde una copia en git", tareas: []}
     tests/test_fuentes_configuracion_f.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Congela a propósito cinco decisiones: años que dan 404 y una revista que nos bloqueó no se reactivan sin querer"}
     tests/test_fuentes_lote_f.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Tiendas Shopify, marcadores que faltan, fuente sin novedades, caché larga y robots.txt con respuestas falsas: mira comportamiento. Las respuestas son inventadas, así que no caza que una web cambie de diseño (N9.460). Protego podría sustituir la lectura de robots.txt si da las mismas decisiones (N9.512)", tareas: [N9.460, N9.512]}
     tests/test_fuentes_wikipedia.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Aviso barato: ya se perdieron años enteros por pedir una sola forma de la dirección"}

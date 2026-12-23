@@ -24,7 +24,7 @@ import time
 from collections import defaultdict
 from urllib.parse import urlparse
 
-from . import datos_io
+from . import datos_io, fusion
 from .punto_control import volcar_unidades          # N9.317: unidades hechas/totales para el estimador
 from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo
@@ -671,7 +671,7 @@ def fase_escribir(c):
     """Fase 6: fusiona con lo anterior, listas de fin de año, estado de la carga y escritura de candidatos y descartados."""
     bc, config, descartados, desde, estado, fusionar, hilos, lecturas, listas, mb, men_fuente, menciones, nav, p_estado_prev, previos, salida, seg_mb, sin_pareja, solo = c.bc, c.config, c.descartados, c.desde, c.estado, c.fusionar, c.hilos, c.lecturas, c.listas, c.mb, c.men_fuente, c.menciones, c.nav, c.p_estado_prev, c.previos, c.salida, c.seg_mb, c.sin_pareja, c.solo
     if fusionar:
-        salida = _fusionar(salida, previos, desde)
+        salida = _fusionar(salida, previos, desde, c.hoy, int((config.get("recogida") or {}).get("descripciones_max", 5)))
     # listas de fin de año: se guardan aparte y se marcan en los discos que las tienen
     p_listas = ruta(config["rutas"].get("listas_anuales", "data/listas_anuales.json"))
     previas = json.load(open(p_listas, encoding="utf-8")) if os.path.exists(p_listas) else {}
@@ -732,13 +732,14 @@ def fase_escribir(c):
         estado["fecha_lectura_parcial"], estado["fecha"] = estado["fecha"], previo_estado.get("fecha", estado["fecha"])
         # los bloqueos de las demás webs siguen apuntados (regla del usuario: avisar de cada bloqueo)
         estado["hosts_bloqueados"] = {**(previo_estado.get("hosts_bloqueados") or {}), **(estado.get("hosts_bloqueados") or {})}
-    if "busqueda_inversa" not in estado and os.path.exists(p_estado_prev):      # lo escribe otra fase: una recogida nueva no lo borra
+    if os.path.exists(p_estado_prev):      # lo escriben otras fases: una recogida nueva no lo borra
         try:
-            bi = json.load(open(p_estado_prev, encoding="utf-8")).get("busqueda_inversa")
+            de_otras = json.load(open(p_estado_prev, encoding="utf-8"))
         except (OSError, ValueError):
-            bi = None
-        if bi:
-            estado["busqueda_inversa"] = bi
+            de_otras = {}
+        for k in ("busqueda_inversa", "reparado_desde"):
+            if de_otras.get(k):
+                estado.setdefault(k, de_otras[k])
     _escribir(ruta(config["rutas"]["estado_fuentes"]), estado)
     log(f"Discos: {len(salida)} · descartados: {len(descartados)} · peticiones: {nav.peticiones}")
     caidas = sorted(f["id"] for f, r in lecturas if r.estado == "caida")
@@ -815,25 +816,14 @@ def caidas_para_parcial(n: int, config: dict) -> bool:
     return tope > 0 and n >= tope
 
 
-def _fusionar(nuevos: list[dict], previos: dict, limite: dt.date) -> list[dict]:
-    """Modo incremental: conserva lo recogido antes (si sigue en la ventana) y
-    suma sus fuentes y reseñas a las del disco recién leído."""
+def _fusionar(nuevos: list[dict], previos: dict, limite: dt.date, hoy: dt.date, max_descripciones: int = 5) -> list[dict]:
+    """Modo incremental: conserva lo recogido antes (si sigue en la ventana) y lo suma a lo recién leído de cada disco (fusion.sumar)."""
     por_id = {d["id"]: d for d in nuevos}
     for pid, p in previos.items():
-        if p.get("fecha", "") < limite.isoformat():
-            continue
-        if pid not in por_id:
+        if pid in por_id:
+            fusion.sumar(por_id[pid], p, hoy, max_descripciones)
+        elif p.get("fecha", "") >= limite.isoformat():
             por_id[pid] = p
-            continue
-        d = por_id[pid]
-        for campo, clave_id in (("fuentes", "id"), ("resenas", "fuente")):
-            vistos = {x[clave_id] for x in d[campo]}
-            d[campo].extend(x for x in p.get(campo, []) if x.get(clave_id) not in vistos)
-        for e in p.get("etiquetas_originales", []):
-            if e not in d["etiquetas_originales"]:
-                d["etiquetas_originales"].append(e)
-        if p.get("primera_mencion") and (not d.get("primera_mencion") or p["primera_mencion"] < d["primera_mencion"]):
-            d["primera_mencion"] = p["primera_mencion"]
     return list(por_id.values())
 
 
