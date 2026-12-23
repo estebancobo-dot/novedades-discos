@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-23 12:22 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T12:22:20+00:00.
+Escrito solo el 2026-12-23 12:28 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T12:28:00+00:00.
 
 ## Cuánto está hecho
 
@@ -27,8 +27,8 @@ Escrito solo el 2026-12-23 12:22 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 11 validaciones seguidas en rojo)
-- 🔴 P15: Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía — lo arregla N9.572 (lleva 11 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 12 validaciones seguidas en rojo)
+- 🔴 P15: Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía — lo arregla N9.572 (lleva 12 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
