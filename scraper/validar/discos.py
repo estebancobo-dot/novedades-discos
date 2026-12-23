@@ -39,6 +39,15 @@ def modelo_de_datos(c):
 
 @comprobacion
 @sobre_discos
+def sellos_revisados(c):
+    """N9.619: ningún par de sellos de nombre parecido se queda sin decidir si son el mismo (data/sellos.yaml). Avisa: no para la publicación."""
+    from ..web.sellos import parecidos_sin_revisar
+    g = parecidos_sin_revisar(c.discos, _yaml("data/sellos.yaml"))
+    return R("aviso" if g else "ok", len(g), "grupos de sellos con nombre parecido y sin revisar", [" | ".join(x) for x in g[:50]])
+
+
+@comprobacion
+@sobre_discos
 def ids_unicos(c):
     """N9.309: ningún identificador de disco se repite (cada uno es una página `d/<id>`); 18.091 discos tienen que dar 18.091 páginas."""
     cuenta = Counter(d.get("id") for d in c.discos)

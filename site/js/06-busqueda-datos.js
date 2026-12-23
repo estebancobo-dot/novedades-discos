@@ -93,7 +93,7 @@ function pasaSinFechas(d, ignorar = "", conFechas = false) {
   if (estado.milista && !MI_LISTA[d.id]) return false;
   if (estado.notaMin && (d.nota == null || d.nota < estado.notaMin)) return false;      // U3
   if (estado.conResenas && !d.n_resenas) return false;
-  if (estado.misArtistas && !misArtistas().has(normArtista(d))) return false;        // E5
+  if (estado.misArtistas && !esMio(d)) return false;        // E5
   if (estado.pais && ignorar !== "pais" && d.pais !== estado.pais) return false;        // E4
   if (estado.medio && ignorar !== "medio" && !(d.medios || []).includes(idxMedio(estado.medio))) return false;        // N9.62
   if (estado.familia !== "todas" && !d.familias.includes(estado.familia)) return false;
@@ -106,7 +106,7 @@ function pasaSinFechas(d, ignorar = "", conFechas = false) {
     if (estado.desde && d.fecha < estado.desde) return false;
     if (estado.hasta && d.fecha > estado.hasta) return false;
   }
-  if (estado.sello && norm(d.sello) !== norm(estado.sello)) return false;
+  if (estado.sello && (!d.sello || claveSello(d.sello) !== claveSello(estado.sello))) return false;
   if (estado.q) {               // todas las palabras, en cualquier orden ("price margo" → Margo Price)
     if (NORMA.q !== estado.q) { NORMA.q = estado.q; NORMA.palabras = norm(estado.q).split(/\s+/).filter(Boolean); }
     if (!casaPalabras(d, NORMA.palabras)) return false;
@@ -529,7 +529,7 @@ function cargarMes(m) {
 // ¿lo que se abre sale entero de su propio fichero, sin el índice de inicio? «Lo mejor», Mi música, un género, o fechas anteriores a la ventana de inicio
 const soloGeneros = () => { const ks = clavesGenero(); return ks.length > 0 && ks.every(k => k.startsWith("s-")); };
 const soloAntiguo = () => !!estado.hasta && estado.hasta < DATOS.desde_inicio && estado.orden === "fecha" && !estado.q && !estado.sello && !estado.milista && !estado.artista && !estado.generos;
-const sobraInicio = () => bastaTop() || bastaMias() || soloGeneros() || soloAntiguo();
+const sobraInicio = () => bastaTop() || (bastaMias() && !Object.keys(SELLOS_SEGUIDOS).length) || soloGeneros() || soloAntiguo();
 const cargarCompleto = () => COMPLETO ? Promise.resolve() : Promise.all([cargarInicio(), cargarAnios(todosLosAnios())]);
 // lo reciente: este año y los siguientes (próximos); lo que suele hacer falta al empezar a usar la página
 // N9.75: con conexión lenta (3G o menos) o ahorro de datos no se bajan años enteros (722 KB) «por si acaso»: se pide solo lo que lo visible necesita

@@ -24,7 +24,7 @@ def test_cada_disco_esta_en_el_fichero_de_cada_palabra_y_lo_corriente_va_en_sin(
 
 def test_nombres_por_fama_una_vez_cada_uno_y_titulos_alcanzables(tmp_path):
     (tmp_path / "data").mkdir()
-    ds = [d("a", "Poco Oído", "Songs", "[no label]"), d("b", "The Cure", "One", "Sub Pop"), d("c", "THE CURE", "Two", "SUB POP"), d("e", "The Cure", "The", None)]
+    ds = [d("a", "Poco Oído", "Songs", None), d("b", "The Cure", "One", "Sub Pop"), d("c", "THE CURE", "Two", "SUB POP"), d("e", "The Cure", "The", None)]
     ficheros_nombres(str(tmp_path), ds, {"a": {"fans": 3}, "b": {"fans": 900}}, {"a": 5, "b": 80, "c": 90, "e": 1})
     x = json.loads((tmp_path / "data/nombres.json").read_text(encoding="utf-8"))
     assert x == {"a": [["The Cure", 3], ["Poco Oído", 1]], "s": [["Sub Pop", 2]]}

@@ -2120,6 +2120,7 @@ requisitos:
   capa: procesos
   comprobaciones:
   - modelo_de_datos
+  - sellos_revisados
 - id: X280
   texto: 'D1: el primer elemento enfocable es «Saltar al contenido», solo se ve al enfocarlo y lleva al contenido principal'
   origen: data/tareas.yaml (N9.471)

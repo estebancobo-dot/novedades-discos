@@ -6,6 +6,8 @@ import json
 import sys
 from pathlib import Path
 
+import yaml
+
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 FICHERO = RAIZ / "tests" / "vectores_web.json"
@@ -15,6 +17,7 @@ NOMBRES = ["Sigur Rós", "Beyoncé", "The Black Keys", "AC/DC", "Mötley Crüe",
 ETIQUETAS = ["Country Rock", "Alt-Country", "R&B", "Rock & Roll", "The Band", "A Perfect Circle", "Folk + Americana", "Rock’n’Roll", "Black Metal",
              "Neo-Soul", "  Indie   Folk ", "Pop/Rock", "Post-Rock", "Ñu"]
 NORMA = ["Cro‐Mags", "Cro-Mags", "Bong‑Ra", "Macross 82–99", "Don’t Look Back", "Sigur Rós", "A—B"]      # N9.534: guiones y apóstrofos tipográficos
+SELLOS = ["Nuclear Blast Records", "New West Records, LLC", "Frontiers Music s.r.l.", "Records", "[PIAS] Recordings", "Oráculo Record", "Mom+Pop Music", "Arts & Crafts Productions Inc.", "ホテル", "!!!", "A_B Co."]
 FECHAS = ["2026-01-01", "2026-12-20", "2026-12-21", "2026-12-27", "2025-12-29", "2024-02-29", "2026-03-01", "2027-01-03", "2026-06-15"]
 PONDERADA = [([8.0], 7.0, 2), ([10.0], 7.0, 2), ([7.0, 8.0, 8.0], 7.0, 2), ([6.5, 7.5, 9.0, 8.0], 7.3, 2), ([9.0] * 12, 7.0, 2), ([5.0, 5.0], 7.2, 3)]
 NOTAS = [0.0, 0.1, 5.0, 7.1, 7.3, 7.4, 7.5, 8.7, 9.9, 10.0]      # las notas llegan a la web ya redondeadas a un decimal
@@ -29,6 +32,8 @@ def generar() -> dict:
     from scraper.util import normalizar
     from scraper.web.buscar import norma
     from scraper.web.comun import clave_archivo, clave_respaldo
+    from scraper.web.sellos import clave_sello, finales_de
+    finales = finales_de(yaml.safe_load((RAIZ / "data/sellos.yaml").read_text(encoding="utf-8")))
     ponder = []
     for notas, media, peso in PONDERADA:
         n = len(notas)
@@ -41,6 +46,7 @@ def generar() -> dict:
         "clave_respaldo": [{"entrada": s, "esperado": clave_respaldo(s)} for s in NOMBRES + ["x", "日本語 ", "😀"]],
         "clave_etiqueta": [{"entrada": s, "esperado": normalizar(s)} for s in ETIQUETAS],
         "norma": [{"entrada": s, "esperado": norma(s)} for s in NORMA],
+        "clave_sello": [{"entrada": s, "esperado": clave_sello(s, finales), "finales": finales} for s in SELLOS],
         "semana_lunes": [{"entrada": f, "esperado": _lunes(f)} for f in FECHAS],
         "ponderada": ponder,
         "nota_en_pantalla": [{"entrada": x, "esperado": x} for x in NOTAS],

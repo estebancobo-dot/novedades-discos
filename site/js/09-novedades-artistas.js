@@ -22,9 +22,8 @@ function visitaAnterior() {
 
 // Discos de tus artistas con fecha posterior a la visita anterior y no posterior a los datos de hoy.
 function novedadesDeMisArtistas(desde) {
-  if (!desde || desde >= HOY || !misArtistas().size) return [];
-  const mis = misArtistas();
-  return (DATOS.discos || []).filter(d => d.fecha > desde && d.fecha <= HOY && mis.has(normArtista(d)));
+  if (!desde || desde >= HOY || !sigoAlgo()) return [];
+  return (DATOS.discos || []).filter(d => d.fecha > desde && d.fecha <= HOY && esMio(d));
 }
 
 function capaAvisos() {
@@ -108,7 +107,7 @@ function iniciarImportar() {
   };
 }
 function novedadesYAvisos(recalcular) {
-  if (INICIO_PENDIENTE && AVISOS.desde && misArtistas().size) cargarInicio().then(() => novedadesYAvisos(false));      // N9.570: entrando por Mi música los discos nuevos aún no están
+  if (INICIO_PENDIENTE && AVISOS.desde && sigoAlgo()) cargarInicio().then(() => novedadesYAvisos(false));      // N9.570: entrando por Mi música los discos nuevos aún no están
   AVISOS.nuevos = novedadesDeMisArtistas(AVISOS.desde);
   if (recalcular) try { sessionStorage.removeItem("nd:aviso_nuevos"); } catch (e) { /* ok */ }
   pintarAvisos();

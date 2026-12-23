@@ -47,7 +47,7 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
   escuchada, más del artista, parecidos con su motivo, compartir, calendario y avisar de un error (abre un aviso en GitHub).
 - **Artista**: foto o monograma, origen, años, miembros, biografía de Wikipedia, discografía con nota y orden, próximos, parecidos y «buscar en otras webs». En móvil, los discos van antes que la biografía. Mismo esquema que la ficha del disco (N9.598): barra «←
   nombre», foto, nombre, botones y accesos directos (`ponerSaltos`); en el móvil el buscador se abre con la lupa. La gráfica por años y los enlaces, detrás de los discos: el primero empieza antes del 82 % de la pantalla (antes, al 107 %).
-- **Géneros y Sellos**: dos índices con un botón para cada uno (`?generos=1`, `?generos=sellos`). Los sellos salen de `data/nombres.json`; las formas de escribir el mismo se juntan al preparar la web con `data/sellos.yaml` (N9.490).
+- **Géneros y Sellos**: dos índices con un botón para cada uno (`?generos=1`, `?generos=sellos`). Los sellos salen de `data/nombres.json`; las formas de escribir el mismo se juntan con `data/sellos.yaml` (N9.490). **Página del sello** (N9.617): artistas, nota media, seguir y discos por año.
 - **Buscador** (N9.491): hasta 8 sugerencias en grupos (artistas, discos, canciones, sellos), lo más conocido primero; tolera erratas y busca en todos los años. Al tocarlo pide `data/nombres.json` (175 KB comprimido); `data/titulos.json` (157 KB) solo si nada casa. Lista fija de búsquedas: `tests/e2e/busquedas.json` (X312). Un sello se abre con su trozo de `data/buscar/`. Las canciones están en `data/canciones/<clave>.json`, las 400 más oídas por clave (N9.563); no toleran erratas.
 - **Filtros** (N9.614): siete líneas plegadas (ordenar, género, fechas, nota y reseñas, sello, país, reseñado por), cada una con lo elegido al lado y una abierta cada vez; abajo, fijos, «Borrar todo» y «Ver N discos». Todo va en la dirección. Idioma, tema y suscribirse están en **Ajustes**, al final de Mi música; la vista, solo en la barra del listado.
 
@@ -178,12 +178,12 @@ Music, Stereogum, Tracknack, muspy y Lidarr. De muspy solo lo que se ve sin cuen
 |---|---|---|---|
 | Cabecera | Una fila: nombre y menú o lupa (Pitchfork, Last.fm, Apple, Stereogum, Tracknack, AOTY); RYM, el buscador y cuatro pestañas | Nombre, buscador, filtros, y debajo géneros, fechas y etiquetas | Una fila: nombre, lupa y filtros |
 | Géneros | Entrada propia del menú o pantalla de categorías (RYM, AOTY, Apple, Tracknack) | Fila que se desliza; el índice, al final | «Explorar», en la barra de abajo |
-| Sellos | Tracknack: índice, página de cada sello (texto, artistas, discos, sellos parecidos) y seguirlo | Escondidos dentro de Géneros; un sello es una lista filtrada | En «Explorar»; página del sello y seguirlo (N9.617) |
+| Sellos | Tracknack: índice, página de cada sello (texto, artistas, discos, sellos parecidos) y seguirlo | En «Explorar», con página y seguir (N9.617) | — |
 | Disco en una lista | Portada entera, título, artista y uno o dos datos (nota o fecha) en AllMusic, AOTY, Pitchfork y Last.fm | Portada, etiquetas encima, puntos, fecha, reseñas y dos géneros | Portada, título, artista, y una línea: nota y fecha |
 | Ficha del disco | Portada entera, título y artista; nota; datos; escuchar; críticas; canciones; más del artista; parecidos (AOTY entera en ese orden; AllMusic y RYM, casi) | Lo mismo con más botones y avisos entre medias | Ese orden, sin intercalados |
 | Artista | Foto, nombre, seguir, datos, discografía por tipos, parecidos. Foto entera en RYM; Last.fm la usa de fondo, recortada; AOTY, redonda | Foto recortada a 5:3 | Foto entera (N9.612) |
 | Filtros | Uno o dos desplegables (AllMusic) o un botón «Filter» y el orden (AOTY) | Diez apartados abiertos a la vez | Lista corta; cada uno abre lo suyo (N9.614) |
-| Avisos | Seguir artistas y sellos, y aviso por correo o lista (Tracknack, muspy); calendario mensual (Lidarr) | Seguir artistas, calendario y RSS; sin correo, porque pide cuentas | Seguir sellos (N9.617) |
+| Avisos | Seguir artistas y sellos, y aviso por correo o lista (Tracknack, muspy); calendario mensual (Lidarr) | Seguir artistas y sellos, calendario y RSS; sin correo: pide cuentas | — |
 
 ### Webs de referencia de otros sectores y estudios de uso (23-dic, mensaje 523; N9.613, N9.614, N9.616)
 Vistas en el móvil: Airbnb (viajes), IKEA (compras), Google Play y App Store (aplicaciones), Apple Books y Goodreads (libros), Rotten Tomatoes (cine), Steam (juegos), The Guardian (prensa), Wikipedia. IMDb, JustWatch,
