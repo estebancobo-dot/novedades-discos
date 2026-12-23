@@ -61,3 +61,9 @@ test('al volver atrás, «Destacados» sigue puesto aunque cambien las fechas', 
   await expect.poll(ids).not.toBe(antes);
   await page.goBack(); await expect.poll(ids).toBe(antes); expect(new URL(page.url()).searchParams.get('dest')).toBe('1');
 });
+
+test('en enero, «Lo mejor» abre el año anterior hasta que el nuevo tiene discos', async ({ page }) => {
+  await page.goto('./'); await page.locator('#secMejor').click(); await expect(page.locator('#anio')).toHaveValue(/202[6-9]/); expect(await page.evaluate(() => Object.entries(DATOS.mejores).filter(([a, m]) => m.corto && a < '2027').length)).toBe(0);
+  await page.clock.setFixedTime(new Date('2027-01-01T10:00:00Z')); await page.goto('./'); await page.locator('#secMejor').click();
+  await expect(page.locator('#anio')).toHaveValue('2026'); await page.locator('#anio').selectOption('2027'); await expect(page.locator('#contenido [data-id]').first()).toBeVisible();
+});

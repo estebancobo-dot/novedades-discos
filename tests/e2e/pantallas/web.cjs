@@ -27,6 +27,7 @@ const test = base.test.extend({
     // las fotos de fuera se cambian por un punto: aquí se mira la página, no la red
     await page.route(u => u.hostname !== new URL(baseURL).hostname, r => r.request().resourceType() === 'image' ? r.fulfill({ body: PUNTO, contentType: 'image/png' }) : r.abort());
     await page.addInitScript(css => { const poner = () => { const s = document.createElement('style'); s.textContent = css; document.head.append(s); }; document.head ? poner() : addEventListener('DOMContentLoaded', poner); }, ESTILO);
+    if (process.env.DIA) await page.clock.setFixedTime(new Date(process.env.DIA + 'T10:00:00Z'));      // DIA=2027-01-01: cómo se verá ese día con los datos de hoy
     if (process.env.URL) await page.route(u => u.hostname === new URL(baseURL).hostname, servirGuardado);
     await usar(page);
     await page.unrouteAll({ behavior: 'ignoreErrors' });      // una petición aún en el aire al terminar no es un fallo (22-dic: puso en rojo una publicación buena)

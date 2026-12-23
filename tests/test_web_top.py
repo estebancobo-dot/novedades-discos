@@ -34,3 +34,11 @@ def test_los_discos_de_las_listas_del_anio_llevan_su_portada():
     ind = [{"id": "g", "artista": "Geese", "titulo": "Getting Killed", "portada": "dz:1"}, {"id": "s", "artista": "Sin", "titulo": "Foto", "portada": None}]
     r = listas_con_foto([{"n": "NME", "d": [["GEESE", "Getting killed!"], ["Sin", "Foto"], ["Otro", "Disco"]]}], ind)
     assert r[0]["d"] == [["GEESE", "Getting killed!", "g", "dz:1"], ["Sin", "Foto"], ["Otro", "Disco"]]
+
+
+def test_un_anio_recien_empezado_es_corto_hasta_llenar_su_lista():
+    """N9.579: solo cuentan los discos ya salidos y con reseña."""
+    from scraper.web.principal import anio_corto
+    d = lambda f, n: {"fecha": f, "resenas": [{}] * n}
+    ds = [d("2027-01-01", 1), d("2027-01-02", 0), d("2027-03-05", 1), d("2026-05-01", 1)]
+    assert anio_corto(ds, "2027", "2027-01-15", 2) and not anio_corto(ds, "2027", "2027-03-05", 2) and not anio_corto(ds, "2026", "2027-01-15", 1)

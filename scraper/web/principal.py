@@ -73,6 +73,11 @@ def ficheros_por_fecha(base: str, indice: list[dict]) -> tuple[dict, dict]:
     return por_anio, por_mes
 
 
+def anio_corto(discos: list[dict], anio: str, hoy: str, minimo: int) -> bool:
+    """N9.579: un año que aún no llena su lista de «Lo mejor» con discos ya salidos y con reseña. En enero la sección abre el anterior."""
+    return sum(d["fecha"][:4] == anio and d["fecha"] <= hoy and bool(d["resenas"]) for d in discos) < minimo
+
+
 def ficheros_top(base: str, indice: list[dict], familias, anios: list[str], maximo: int) -> int:
     """N9.482: «Lo mejor» de un año enseña `maximo` discos; `data/top/<año>-<familia>.json` lleva solo esos, ya ordenados (mismo orden que pintarRanking), para
     no bajar el año entero (722 KB). Con otros filtros, por mes o por semana la web sigue pidiendo el año. Devuelve cuántos escribió."""
@@ -214,13 +219,13 @@ def main():
     with escribir(comun.ruta("data/confianza_fuentes.json")) as fc:      # K5
         json.dump(exactitud_fuentes(discos), fc, ensure_ascii=False, indent=1)
     # "Lo mejor de cada año": con nuestros discos si el año tiene datos; si no, con las listas de fin de año
-    mejores = {}
+    mejores, cfg_ranking = {}, (config.get("web") or {}).get("ranking_max")
     anios_discos = {}
     for d in salida:
         anios_discos[d["fecha"][:4]] = anios_discos.get(d["fecha"][:4], 0) + 1
     for anio in sorted(set(anios_discos) | set(listas), reverse=True):
         if anios_discos.get(anio, 0) >= 20:
-            mejores[anio] = {"tipo": "discos"}
+            mejores[anio] = {"tipo": "discos", **({"corto": True} if anio_corto(salida, anio, actualizado, int((cfg_ranking or {}).get("anio") or 100)) else {})}
         elif listas.get(anio):
             entradas = sorted(listas[anio].values(), key=lambda e: (-len(e["listas"]), e["artista"].lower()))
             mejores[anio] = {"tipo": "listas", "lista": entradas[:150]}
