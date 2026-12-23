@@ -3767,13 +3767,13 @@
   "errores_disco": []
  },
  "clasificacion": {
-  "version_reglas": "b51686ee0b91",
-  "huella": "6049566656f6",
+  "version_reglas": "dc88446378c1",
+  "huella": "4595c577e40d",
   "candidatos": "f5e30e3114a4",
   "fecha": "2026-12-23",
-  "discos": 18641,
-  "cambian_subgenero_segunda_pasada": null,
-  "etiquetas_pendientes": 4,
+  "discos": 18642,
+  "cambian_subgenero_segunda_pasada": 0,
+  "etiquetas_pendientes": 0,
   "acierto": {
    "calibracion": 82.6,
    "prueba": 67.4
@@ -4005,7 +4005,7 @@
    "clasificación: no es un disco nuevo («1981-1984» en el título)": 1,
    "clasificación: no es un disco nuevo («1989-1993» en el título)": 1,
    "clasificación: no es un disco nuevo («1998–2003» en el título)": 1,
-   "clasificación: fuente mixta y ningún subgénero de la taxonomía": 3734,
+   "clasificación: fuente mixta y ningún subgénero de la taxonomía": 3733,
    "clasificación: sin datos aún (fuente mixta y ninguna etiqueta; se reintenta al llegar etiquetas)": 889,
    "clasificación: EP según Deezer": 105,
    "clasificación: revisado a mano, recopilatorio": 1,
@@ -4013,6 +4013,19 @@
    "clasificación: revisado a mano, lista de canciones": 1,
    "clasificación: revisado a mano, artículo de homenaje": 1
   },
-  "historial": []
+  "historial": [
+   {
+    "fecha": "2026-12-23",
+    "version_reglas": "b51686ee0b91",
+    "huella": "6049566656f6",
+    "discos": 18641,
+    "cambian_subgenero_segunda_pasada": null,
+    "etiquetas_pendientes": 4,
+    "acierto": {
+     "calibracion": 82.6,
+     "prueba": 67.4
+    }
+   }
+  ]
  }
 }
