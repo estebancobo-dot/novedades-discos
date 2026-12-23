@@ -3795,13 +3795,13 @@
   "errores_disco": []
  },
  "clasificacion": {
-  "version_reglas": "944ed5f850a3",
-  "huella": "a200dab6ff53",
+  "version_reglas": "0c8f2aa334c9",
+  "huella": "892708ee8589",
   "candidatos": "315c2c2cadbb",
   "fecha": "2026-12-23",
   "discos": 18675,
-  "cambian_subgenero_segunda_pasada": null,
-  "etiquetas_pendientes": 4,
+  "cambian_subgenero_segunda_pasada": 1,
+  "etiquetas_pendientes": 0,
   "acierto": {
    "calibracion": 82.6,
    "prueba": 67.0
@@ -4041,6 +4041,19 @@
    "clasificación: revisado a mano, lista de canciones": 1,
    "clasificación: revisado a mano, artículo de homenaje": 1
   },
-  "historial": []
+  "historial": [
+   {
+    "fecha": "2026-12-23",
+    "version_reglas": "944ed5f850a3",
+    "huella": "a200dab6ff53",
+    "discos": 18675,
+    "cambian_subgenero_segunda_pasada": null,
+    "etiquetas_pendientes": 4,
+    "acierto": {
+     "calibracion": 82.6,
+     "prueba": 67.0
+    }
+   }
+  ]
  }
 }
