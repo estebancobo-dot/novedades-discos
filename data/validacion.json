@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-23T04:12:04+00:00",
+ "fecha": "2026-12-23T04:18:38+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -32,9 +32,9 @@
    "ok": 3
   },
   "procesos": {
-   "ok": 18,
+   "ok": 20,
    "sin_comprobar": 2,
-   "aviso": 7
+   "aviso": 5
   },
   "publicacion": {
    "ok": 1
@@ -47,8 +47,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 272,
-   "fallo": 1,
+   "ok": 267,
+   "fallo": 6,
    "sin_comprobar": 1,
    "aviso": 1
   }
@@ -332,7 +332,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N9.321",
-   "rojo_seguidas": 4
+   "rojo_seguidas": 5
   },
   "R27": {
    "estado": "ok",
@@ -438,7 +438,7 @@
    "fase_duena": "orquestacion"
   },
   "R37": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Persistencia, tolerancia a fallos, reanudar",
    "comprobaciones": [
@@ -775,7 +775,7 @@
    ],
    "severidad": "bloquea",
    "fase_duena": "web",
-   "rojo_seguidas": 1
+   "rojo_seguidas": 2
   },
   "C2": {
    "estado": "ok",
@@ -1318,7 +1318,7 @@
    ],
    "severidad": "bloquea",
    "fase_duena": "consolidar",
-   "rojo_seguidas": 2
+   "rojo_seguidas": 3
   },
   "J3": {
    "estado": "ok",
@@ -1919,7 +1919,7 @@
    "fase_duena": "orquestacion"
   },
   "P14": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación",
    "comprobaciones": [
@@ -2398,14 +2398,15 @@
    "fase_duena": "web"
   },
   "X49": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "«Lo mejor» del año está ponderado por número de reseñas: un disco con 1 reseña solo va por encima de uno con 3 o más si tiene mejor nota",
    "comprobaciones": [
     "web:X49"
    ],
    "severidad": "bloquea",
-   "fase_duena": "web"
+   "fase_duena": "web",
+   "rojo_seguidas": 1
   },
   "X50": {
    "estado": "ok",
@@ -3158,14 +3159,15 @@
    "fase_duena": "web"
   },
   "X140": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "N9.95 (B1 y B2): abrir directamente ?artista= pide solo base.json y el fichero del artista (que lleva sus discos), sin inicio.json ni los años de discos; al salir del artista se baja el inicio y se pinta el listado; cada artista tiene una página estática a/<clave>.html con título, og:title, descripción y la lista de sus discos",
    "comprobaciones": [
     "web:X140"
    ],
    "severidad": "vigila",
-   "fase_duena": "web"
+   "fase_duena": "web",
+   "rojo_seguidas": 1
   },
   "X141": {
    "estado": "ok",
@@ -3178,14 +3180,15 @@
    "fase_duena": "web"
   },
   "X142": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "N9.97: sitemap.xml lista todas las páginas estáticas a/<clave>.html de artista (y robots.txt lo señala) y «Compartir» en la página de un artista comparte esa dirección estática",
    "comprobaciones": [
     "web:X142"
    ],
    "severidad": "vigila",
-   "fase_duena": "web"
+   "fase_duena": "web",
+   "rojo_seguidas": 1
   },
   "X143": {
    "estado": "ok",
@@ -3198,14 +3201,15 @@
    "fase_duena": "web"
   },
   "X250": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "N9.99: la cabecera del artista dice el tipo de año (grupo: formado; persona: nacimiento), los años y el número de la discografía conocida, y enlaza a MusicBrainz, Deezer (solo con dato) y el lugar en el mapa (solo con ciudad), todos ≥ 44 px; sin foto de Deezer, o si no carga, sale un monograma y no un hueco",
    "comprobaciones": [
     "web:X250"
    ],
    "severidad": "vigila",
-   "fase_duena": "web"
+   "fase_duena": "web",
+   "rojo_seguidas": 1
   },
   "X251": {
    "estado": "ok",
@@ -3308,14 +3312,15 @@
    "fase_duena": "web"
   },
   "X160": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "N9.102-4.9: la primera pantalla baja un inicio.json de ≤ 150 KB comprimidos (las últimas semanas y lo próximo); el resto de la ventana de inicio llega después, en silencio, de inicio_resto.json",
    "comprobaciones": [
     "web:X160"
    ],
    "severidad": "vigila",
-   "fase_duena": "web"
+   "fase_duena": "web",
+   "rojo_seguidas": 1
   },
   "X161": {
    "estado": "ok",
@@ -3366,7 +3371,7 @@
    "severidad": "vigila",
    "fase_duena": "recoger",
    "tarea": "N9.572",
-   "rojo_seguidas": 4
+   "rojo_seguidas": 5
   },
   "R49": {
    "estado": "aviso",
@@ -4168,12 +4173,10 @@
    "ejemplos": []
   },
   "ejecucion_sin_parar": {
-   "estado": "aviso",
-   "valor": "a medias",
-   "detalle": "la ejecución del 2026-12-22T22:53 sigue a medias (sin terminar); la diaria la continúa",
-   "ejemplos": [
-    "validar: en_curso"
-   ]
+   "estado": "ok",
+   "valor": "terminada",
+   "detalle": "la última ejecución terminó",
+   "ejemplos": []
   },
   "portadas_respetan_bloqueo": {
    "estado": "ok",
@@ -4448,7 +4451,7 @@
   "metricas_por_fuente_guardadas": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "72 fuentes medidas en la última ejecución",
+   "detalle": "68 fuentes medidas en la última ejecución",
    "ejemplos": []
   },
   "acierto_por_fuente": {
@@ -4642,16 +4645,16 @@
   "rendimiento_movil": {
    "estado": "ok",
    "valor": 100,
-   "detalle": "Lighthouse móvil 100 (mínimo 90) · 2026-12-23 · LCP 1.3 s · bloqueo 0 ms · 1354 elementos",
+   "detalle": "Lighthouse móvil 100 (mínimo 90) · 2026-12-23 · LCP 1.6 s · bloqueo 10 ms · 1536 elementos",
    "ejemplos": [
     "fecha: 2026-12-23",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 1.3 s",
-    "tbt: 0 ms",
+    "lcp: 1.6 s",
+    "tbt: 10 ms",
     "cls: 0",
-    "fcp: 1.2 s",
-    "elementos: 1354",
-    "peso: Total size was 638 KiB"
+    "fcp: 1.1 s",
+    "elementos: 1536",
+    "peso: Total size was 722 KiB"
    ]
   },
   "web_publicada": {
@@ -4677,7 +4680,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 1,
+   "valor": 0,
    "detalle": "días desde las capturas (máximo 8)",
    "ejemplos": []
   },
@@ -5281,9 +5284,11 @@
   },
   "W12": {
    "total": 36,
-   "ok": 36,
-   "faltan": [],
-   "lista": true
+   "ok": 35,
+   "faltan": [
+    "X49"
+   ],
+   "lista": false
   },
   "W13": {
    "total": 10,
@@ -5335,21 +5340,27 @@
   },
   "W22": {
    "total": 1,
-   "ok": 1,
-   "faltan": [],
-   "lista": true
+   "ok": 0,
+   "faltan": [
+    "X140"
+   ],
+   "lista": false
   },
   "W23": {
    "total": 3,
-   "ok": 3,
-   "faltan": [],
-   "lista": true
+   "ok": 2,
+   "faltan": [
+    "X142"
+   ],
+   "lista": false
   },
   "W25": {
    "total": 4,
-   "ok": 4,
-   "faltan": [],
-   "lista": true
+   "ok": 3,
+   "faltan": [
+    "X250"
+   ],
+   "lista": false
   },
   "W26": {
    "total": 3,
@@ -5377,21 +5388,21 @@
   }
  },
  "totales": {
-  "ok": 348,
-  "aviso": 15,
-  "fallo": 4,
+  "ok": 345,
+  "aviso": 13,
+  "fallo": 9,
   "sin_comprobar": 5
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 140,
-   "fallo": 2,
+   "ok": 139,
+   "fallo": 3,
    "aviso": 1
   },
   "vigila": {
-   "ok": 208,
-   "aviso": 14,
-   "fallo": 2,
+   "ok": 206,
+   "aviso": 12,
+   "fallo": 6,
    "sin_comprobar": 1
   },
   "info": {
@@ -5400,8 +5411,8 @@
  },
  "peticiones": {
   "total": 230,
-  "cumplida": 155,
-  "pendiente": 49,
+  "cumplida": 158,
+  "pendiente": 46,
   "rechazada": 1,
   "sin_comprobar": 25,
   "lista": [
@@ -5649,10 +5660,8 @@
     "id": "Q034",
     "mensaje": 25,
     "pide": "Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48)",
-    "estado": "pendiente",
-    "faltan": [
-     "R37"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q035",
@@ -5702,10 +5711,8 @@
     "id": "Q041",
     "mensaje": 42,
     "pide": "Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker?",
-    "estado": "pendiente",
-    "faltan": [
-     "R37"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q042",
@@ -5713,7 +5720,6 @@
     "pide": "Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar",
     "estado": "pendiente",
     "faltan": [
-     "R37",
      "R38"
     ]
    },
@@ -5737,10 +5743,8 @@
     "id": "Q045",
     "mensaje": 49,
     "pide": "Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible",
-    "estado": "pendiente",
-    "faltan": [
-     "R37"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q046",
@@ -5803,8 +5807,7 @@
     "pide": "Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada",
     "estado": "pendiente",
     "faltan": [
-     "P4",
-     "R37"
+     "P4"
     ]
    },
    {
