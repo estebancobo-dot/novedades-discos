@@ -97,6 +97,12 @@
    "pasadas": 1,
    "desviacion_pct": 3.3,
    "cache_nuevos": 0
+  },
+  "validar": {
+   "estado": "en_curso",
+   "inicio": "2026-12-23T12:22:00+00:00",
+   "segundos": 0,
+   "estimado_seg": 18
   }
  },
  "ejecucion": {
