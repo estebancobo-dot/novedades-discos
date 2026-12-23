@@ -1269,6 +1269,12 @@
    },
    "peticiones": 2,
    "cache_nuevos": 1
+  },
+  "busqueda_inversa": {
+   "estado": "en_curso",
+   "inicio": "2026-12-23T16:16:12+00:00",
+   "segundos": 0,
+   "estimado_seg": 235
   }
  },
  "ejecucion": {
