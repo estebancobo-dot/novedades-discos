@@ -3,7 +3,7 @@
 `python scripts/mutacion.py --reparto 12 [FICHERO…]` → los ficheros de scraper/ en 12 montones parecidos (lista JSON, para la matriz de GitHub).
 `python scripts/mutacion.py --minutos 90 scraper/fusion.py …` → `mutacion.json` con las roturas cazadas y escapadas de cada fichero.
 `python scripts/mutacion.py --tabla a.json b.json …` → el resumen de todos.
-Solo cuentan las pruebas que nombran el fichero (o, si ninguna lo nombra, su carpeta): otra podría cazar algo más, así que el porcentaje es un mínimo. Se ejecuta en una copia (`mutants/`)."""
+No toca las funciones con decorador (las comprobaciones de scraper/validar/). Solo cuentan las pruebas que nombran el fichero o su carpeta: otra podría cazar algo más, así que el porcentaje es un mínimo. Se ejecuta en una copia (`mutants/`)."""
 import json
 import os
 import re
@@ -27,10 +27,10 @@ def pruebas_de(fichero):
     rx = re.compile(rf"\b{re.escape(modulo)}\b|from {re.escape(paquete)} import [^\n]*\b{nombre}\b|from {re.escape(paquete)} import \([^)]*\b{nombre}\b")
     textos = {str(p.relative_to(RAIZ)): p.read_text(encoding="utf-8") for p in sorted((RAIZ / "tests").glob("test_*.py"))}
     suyas = [f for f, t in textos.items() if rx.search(t)]
-    if not suyas and paquete != "scraper":
+    if paquete != "scraper":          # lo de una carpeta también se prueba entrando por ella (`from scraper.validar import …`)
         carpeta = partes[-2]
-        suyas = [f for f, t in textos.items() if re.search(rf"\bscraper\.{carpeta}\b|from scraper import [^\n]*\b{carpeta}\b", t)]
-    return suyas
+        suyas += [f for f, t in textos.items() if re.search(rf"\bscraper\.{carpeta}\b|from scraper import [^\n]*\b{carpeta}\b", t)]
+    return sorted(set(suyas))
 
 
 def reparto(n, solo=()):
@@ -85,7 +85,7 @@ def tabla(filas):
     filas = sorted(filas, key=lambda x: (x.get("cazadas", 0) / max(1, x.get("cazadas", 0) + x.get("escapadas", 0)), x["fichero"]))
     ca, es = sum(x.get("cazadas", 0) for x in filas), sum(x.get("escapadas", 0) for x in filas)
     L = [f"**{100 * ca / max(1, ca + es):.0f} % de las roturas las caza alguna prueba** ({ca} de {ca + es}; {sum(x.get('sin_probar', 0) for x in filas)} sin probar por tiempo o fallo).", "",
-         "| Fichero | Cazadas | Se escapan | % | Donde más se escapan |", "|---|---:|---:|---:|---|"]
+         "Sin medir: las funciones con decorador (casi todas las comprobaciones de scraper/validar/), que la herramienta no toca.", "", "| Fichero | Cazadas | Se escapan | % | Donde más se escapan |", "|---|---:|---:|---:|---|"]
     for x in filas:
         n = x.get("cazadas", 0) + x.get("escapadas", 0)
         L.append(f"| {x['fichero']} | {x.get('cazadas', 0)} | {x.get('escapadas', 0)} | {f'{100 * x["cazadas"] / n:.0f}' if n else '—'} | "

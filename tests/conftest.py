@@ -20,6 +20,16 @@ from scraper.http import Bloqueado, Prohibido, Respuesta  # noqa: E402
 HOY = dt.date(2026, 11, 22)
 
 
+@pytest.fixture(autouse=True)
+def _nada_pendiente_de_otra_prueba():
+    """El aviso de «parar» (SIGTERM) y los almacenes abiertos viven en el módulo: con otro orden, una prueba se los dejaba a la siguiente (23-dic)."""
+    from scraper import almacen, pipeline
+    pipeline._PARANDO.clear()
+    pipeline._t_term = pipeline._hijo = None
+    yield
+    almacen.cerrar_todos()
+
+
 class NavegadorFalso:
     """Sustituye a scraper.http.Navegador: devuelve el contenido fijado para cada URL.
     Un valor puede ser texto (HTTP 200), (estado, texto) o una excepción que se lanza."""

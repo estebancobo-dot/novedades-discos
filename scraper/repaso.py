@@ -11,6 +11,7 @@ import sys
 import yaml
 
 from .config import ruta
+from .ficheros import escribir
 
 LISTA = "data/revision_ficheros.yaml"
 
@@ -48,7 +49,7 @@ def main(args: list[str]) -> int:
         texto = _leer(LISTA).decode("utf-8")
         for f in args[1:]:
             texto = apuntar(texto, f, huella(_leer(f)), dt.date.today().isoformat())
-        with open(ruta(LISTA), "w", encoding="utf-8") as h:
+        with escribir(ruta(LISTA)) as h:
             h.write(texto)
     lista, total = cambiados()
     print("\n".join(lista) + f"\n{len(lista)} de {total} ficheros han cambiado desde que se leyeron")
