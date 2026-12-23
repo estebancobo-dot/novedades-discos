@@ -2,13 +2,13 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**30 abiertas** en 5 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 644 hechas, 106 unidas a otra y 158 descartadas.
+**31 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 644 hechas, 106 unidas a otra y 158 descartadas.
 
 ## 1. Fotos y rapidez en todas las pantallas (13)
 
 1. **N9.621** · en curso — El repaso de los 337 ficheros dejó 60 marcados para simplificar o sustituir y 55 tienen su tarea cerrada: comprobar uno a uno en el código si lo que decía el repaso se hizo, abrir tarea de lo que no, y volver a leer lo que ha cambiado desde entonces (93 ficheros)
    - Se comprueba: tests/test_revision_ficheros.py: un fichero marcado para cambiar sin tarea abierta de verdad hace fallar la prueba; y uno que cambia después de leerse, también se ve
-   - Encontrado: Mensaje 526. Los 55, comprobados uno a uno en el código el 23-dic: 24 ya estaban hechos o decididos con medidas, 14 corregidos ese día, 4 a medias (N9.562, N9.622 y N9.625) y 13 sin hacer (N9.623, N9.624 y N9.625). La alarma contaba como abiertas las tareas cerradas y no podía fallar: corregida. Falta: volver a leer los 93 ficheros que han cambiado desde su lectura.
+   - Encontrado: Mensaje 526. Los 55, comprobados uno a uno en el código el 23-dic: 24 ya estaban hechos o decididos con medidas, 14 corregidos ese día, 4 a medias (N9.562, N9.622 y N9.625) y 13 sin hacer (N9.623, N9.624 y N9.625). La alarma contaba como abiertas las tareas cerradas y no podía fallar: corregida. Los cambiados después de leerse ya se ven en docs/estado.md (scraper/repaso.py, por huella): son 226 de 340, no 93. Volver a leerlos es la fase siguiente (N9.627), que lo revisa todo.
 2. **N9.626** · en curso — Que lo cerrado se pueda comprobar sin fiarse de la palabra de Claude: (a) una herramienta ya hecha que rompe el código a propósito y mira si las pruebas se dan cuenta (mutmut o cosmic-ray); (b) la lista de las tareas descartadas o unidas sin que lo pidiera el usuario; (c) preparar la fase siguiente: cada tarea cerrada y cada fichero, uno a uno y todos, con qué se pidió, qué se hizo, qué prueba falla si se quita y si el usuario lo acepta
    - Se comprueba: El porcentaje de roturas que cazan las pruebas sale de una ejecución de GitHub con su enlace; la lista de descartes está en docs/estado.md; la fase siguiente tiene sus 908 tareas y todos los ficheros en una tabla, sin ninguno fuera
    - Encontrado: Mensajes 527 y 528: el usuario rechaza la muestra al azar («un proyecto de código no es una tómbola»): se revisa todo. De los 55 ficheros con cambios pendientes y tarea cerrada, 31 no estaban terminados al cerrarla. 23-dic: (a) hecho con mutmut (scripts/mutacion.py y mutacion.yml); probado en local: sellos.py caza 148 de 151 roturas (98 %), fusion.py 356 de 457 (78 %: se escapa perder etiquetas, familias o la primera mención). Falta lanzarlo en GitHub para todo el código. (b) la lista de las 144 descartadas sale en docs/estado.md.
@@ -130,3 +130,9 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 30. **N9.620** · en curso — Unir con su artista los 2.172 discos (12 %) que no tienen identificador de artista: sin él, la página del artista y «seguir» dependen de que el nombre esté escrito igual.
    - Se comprueba: El número «sin unir a su artista» de la comprobación modelo_de_datos baja, sin uniones equivocadas en una muestra
    - Encontrado: 23-dic: 1.172 de los 2.184 ya tenían su artista encontrado y ese resultado no llegaba al disco. Ahora se une al enriquecer: con los datos de hoy quedan 1.044 sin unir. No se une si hay otro artista con ese nombre en el catálogo ni si murió o se separó antes del disco y no se conoce su género (32 discos). Contraste con el género en los 201 que lo permiten: coincide en el 76 % y las 49 diferencias, leídas una a una, son casi todas el mismo artista con mejor género que el nuestro. Los 1.044 restantes: 32 dudosos y el resto no está en MusicBrainz o hay varios con ese nombre. Falta la carga.
+
+## 99. Fase siguiente: revisarlo todo (1)
+
+31. **N9.627** — Revisar todo de nuevo a fondo, uno a uno y sin muestras: cada tarea cerrada (lo que decía, si está en la web o en el código, y qué prueba lo demuestra de verdad) y cada fichero que ha cambiado desde que se leyó
+   - Se comprueba: docs/estado.md: 0 ficheros por volver a leer y 0 tareas cerradas sin revisar; lo que no se sostenga vuelve a data/tareas.yaml
+   - Encontrado: Mensaje 528: «Acaba las tareas qué tienes pendientes y cerramos esta fase completa. Y ya revisamos todo de nuevo a fondo en la siguiente». Se empieza cuando el usuario dé por cerrada esta fase.
