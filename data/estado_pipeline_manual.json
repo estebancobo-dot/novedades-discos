@@ -39,10 +39,14 @@
    "fin": "2026-12-23T12:20:19+00:00"
   },
   "clasificar": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-23T12:20:19+00:00",
-   "segundos": 0,
-   "estimado_seg": 27
+   "segundos": 30,
+   "estimado_seg": 27,
+   "fin": "2026-12-23T12:20:52+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 11.1,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {

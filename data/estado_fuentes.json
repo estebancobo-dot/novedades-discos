@@ -3449,12 +3449,12 @@
   "errores_disco": []
  },
  "clasificacion": {
-  "version_reglas": "9c38085ec4a7",
-  "huella": "d2f1358742b3",
+  "version_reglas": "944ed5f850a3",
+  "huella": "1114b7de4847",
   "candidatos": "b2ecea5b1da9",
   "fecha": "2026-12-23",
-  "discos": 18593,
-  "cambian_subgenero_segunda_pasada": 0,
+  "discos": 18625,
+  "cambian_subgenero_segunda_pasada": 12,
   "etiquetas_pendientes": 0,
   "acierto": {
    "calibracion": 82.6,
@@ -3465,7 +3465,7 @@
    "clasificación: no es un disco nuevo («OST» en el título)": 8,
    "clasificación: no es un disco nuevo («1991-08» en el título)": 1,
    "clasificación: no es un disco nuevo («1990-03» en el título)": 1,
-   "clasificación: no es un disco nuevo («(Deluxe» en el título)": 52,
+   "clasificación: no es un disco nuevo («(Deluxe» en el título)": 51,
    "clasificación: no es un disco nuevo («'74 WNEW broadcast» en el título)": 1,
    "clasificación: no es un disco nuevo («2006–2008» en el título)": 1,
    "clasificación: no es un disco nuevo («2026-08» en el título)": 1,
@@ -3492,7 +3492,7 @@
    "clasificación: idioma jpn (por los títulos de sus canciones)": 2,
    "clasificación: edición ampliada de «Memory Eternal» (2025-01-03)": 2,
    "clasificación: no es un disco nuevo («1978–81» en el título)": 1,
-   "clasificación: idioma fra (por los títulos de sus canciones)": 48,
+   "clasificación: idioma fra (por los títulos de sus canciones)": 47,
    "clasificación: edición ampliada de «Wildfires» (2025-02-28)": 1,
    "clasificación: idioma nld (por los títulos de sus canciones)": 5,
    "clasificación: idioma srp (por los títulos de sus canciones)": 5,
@@ -3688,11 +3688,11 @@
    "clasificación: no es un disco nuevo («1981-1984» en el título)": 1,
    "clasificación: no es un disco nuevo («1989-1993» en el título)": 1,
    "clasificación: no es un disco nuevo («1998–2003» en el título)": 1,
-   "clasificación: fuente mixta y ningún subgénero de la taxonomía": 3696,
-   "clasificación: sin datos aún (fuente mixta y ninguna etiqueta; se reintenta al llegar etiquetas)": 907,
+   "clasificación: fuente mixta y ningún subgénero de la taxonomía": 3693,
+   "clasificación: sin datos aún (fuente mixta y ninguna etiqueta; se reintenta al llegar etiquetas)": 888,
    "clasificación: EP según Deezer": 103,
    "clasificación: revisado a mano, recopilatorio": 1,
-   "clasificación: SINGLE según Deezer": 89,
+   "clasificación: SINGLE según Deezer": 3,
    "clasificación: fuera de la ventana 2025-01-01 – 2027-06-23 (2024-11-13)": 1,
    "clasificación: fuera de la ventana 2025-01-01 – 2027-06-23 (2024-11-22)": 1,
    "clasificación: fuera de la ventana 2025-01-01 – 2027-06-23 (2024-11-16)": 1,
@@ -3736,6 +3736,18 @@
     "discos": 18593,
     "cambian_subgenero_segunda_pasada": 14,
     "etiquetas_pendientes": 2,
+    "acierto": {
+     "calibracion": 82.6,
+     "prueba": 68.3
+    }
+   },
+   {
+    "fecha": "2026-12-23",
+    "version_reglas": "9c38085ec4a7",
+    "huella": "d2f1358742b3",
+    "discos": 18593,
+    "cambian_subgenero_segunda_pasada": 0,
+    "etiquetas_pendientes": 0,
     "acierto": {
      "calibracion": 82.6,
      "prueba": 68.3
