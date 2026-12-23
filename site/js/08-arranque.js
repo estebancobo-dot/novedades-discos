@@ -316,7 +316,7 @@ function guardarFoto() {
   } catch (e) { /* modo privado o sin sitio: la próxima vez sale la previa de siempre */ }
 }
 addEventListener("pagehide", guardarFoto);
-addEventListener("pagehide", () => { try { sessionStorage.setItem("nd:y", Math.round(scrollY) + ($(".cab").classList.contains("oculta") ? "o" : "")); } catch (e) { /* modo privado */ } });      // la usa el guion «recarga» de index.html
+addEventListener("pagehide", () => { try { sessionStorage.setItem("nd:y", Math.round(scrollY) + ($(".cab").classList.contains("oculta") ? "o" : "") + " " + location.href); } catch (e) { /* modo privado */ } });      // la usa el guion «recarga» de index.html
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") guardarFoto(); });
 
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
