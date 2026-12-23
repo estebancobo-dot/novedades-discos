@@ -126,7 +126,7 @@ con sello, país y cita; calendario y RSS.
   | morphdom 2.7.8 | 0 de 2 | 0 de 1 | 6,7 ms | no medido |
 
 - **Rehacer la web con Svelte o Preact** (N9.566, 22-dic; la misma lista de discos hecha de las tres maneras dentro de la web real; móvil de 412 px con procesador 4 veces más lento, mediana de 9; el tiempo incluye
-  colocar la página). Se queda lo propio: Preact empata y Svelte sale algo más lento; ninguna de las tres deja fotos a la vista en blanco al ver más o filtrar. Rehacer 3.280 líneas no daría nada que se note.
+  colocar la página). Se queda lo propio: Preact empata y Svelte sale algo más lento; ninguna deja fotos en blanco. Repetido el 23-dic (N9.623) al filtrar: propio 107 ms, Preact 75, idiomorph 92; 0 fotos rehechas en las tres. No se nota.
 
   | | Abrir 120 discos | Ver 30 más | Filtrar por rock | Quitar el filtro | Ordenar por nota | Peso añadido |
   |---|---|---|---|---|---|---|
