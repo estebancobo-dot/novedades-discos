@@ -178,6 +178,22 @@ def _album(i, titulo, tipo="album"):
             "cover_medium": f"c{i}", "cover_xl": f"g{i}"}
 
 
+def test_deezer_prefiere_el_album_a_su_sencillo_y_lo_vuelve_a_buscar(tmp_path):
+    """N9.603: con el mismo nombre se cogía el primero, y si era el sencillo se guardaba para siempre."""
+    sencillo, resultados = {**_album(1, "Bandoneon", "single"), "nb_tracks": 1}, []
+    ex = Extras(Nav(lambda u: {"data": resultados}), {}, str(tmp_path / "x.json"))
+    resultados[:] = [sencillo, _album(2, "Bandoneon")]
+    assert ex.deezer("Occams Laser", "Bandoneon")["id"] == 2
+    ex.cache.clear()
+    resultados[:] = [sencillo]                                          # el álbum aún no está
+    assert ex.deezer("Occams Laser", "Bandoneon")["id"] == 1
+    n = len(ex.nav.pedidas)
+    assert ex.deezer("Occams Laser", "Bandoneon")["id"] == 1 and len(ex.nav.pedidas) == n      # no se pregunta dos veces la misma semana
+    next(iter(ex.cache.values()))["visto"] = "2026-01-01"
+    resultados[:] = [sencillo, _album(2, "Bandoneon")]
+    assert ex.deezer("Occams Laser", "Bandoneon")["id"] == 2
+
+
 def test_deezer_por_el_enlace_de_musicbrainz_y_no_por_el_nombre(tmp_path):
     """22-dic: «Odyssey of Noise Vol. IV» y «Vol. V» tenían en la web la misma ficha de Deezer, la de otro volumen."""
     ex = Extras(Nav(lambda u: _album(915, "Odyssey of Noise Vol. IV") if u.endswith("/album/915") else {"data": [_album(172, "Odyssey of Noise Vol. II")]}),
