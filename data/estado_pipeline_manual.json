@@ -64,10 +64,104 @@
    "fin": "2026-12-23T14:04:03+00:00"
   },
   "portadas": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-23T14:04:03+00:00",
-   "segundos": 0,
-   "estimado_seg": 227
+   "segundos": 309,
+   "estimado_seg": 227,
+   "fin": "2026-12-23T14:09:21+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 36.1,
+   "servicios": {
+    "estebancobo-dot.github.io": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 8092,
+     "bytes": 1357815,
+     "hallados": 4
+    },
+    "americana-uk.com": {
+     "red": 83,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "bluesblastmagazine.com": {
+     "red": 92,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "getreadytorock.me.uk": {
+     "red": 28,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "klofmag.com": {
+     "red": 19,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "distortedsoundmag.com": {
+     "red": 7,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "angrymetalguy.com": {
+     "red": 14,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "storage.ghost.io": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "metalplanetmusic.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "bluesrockreview.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "folking.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "dyingscene.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    }
+   },
+   "peticiones": 255,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
@@ -90,5 +184,94 @@
    "codigo": "4b6fc5c908",
    "fecha": "2026-12-23T14:04:03+00:00"
   }
- ]
+ ],
+ "contadores": {
+  "estebancobo-dot.github.io": {
+   "red": 4,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 8092,
+   "bytes": 1357815,
+   "hallados": 4
+  },
+  "americana-uk.com": {
+   "red": 83,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "bluesblastmagazine.com": {
+   "red": 92,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "getreadytorock.me.uk": {
+   "red": 28,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "klofmag.com": {
+   "red": 19,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "distortedsoundmag.com": {
+   "red": 7,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "angrymetalguy.com": {
+   "red": 14,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "storage.ghost.io": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "metalplanetmusic.com": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "bluesrockreview.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "folking.com": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "dyingscene.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  }
+ }
 }
