@@ -1,11 +1,11 @@
 """N0.19: los géneros de Deezer (39 de 40 discos sin etiquetas los tenían) rescatan discos que antes se descartaban."""
 from collections import Counter
-from scraper.clasificar import Taxonomia, cargar_mapeo, clasificar_disco
-from scraper.config import cargar_config, cargar_yaml, ruta
+from scraper.clasificar import Taxonomia, clasificar_disco
+from scraper.config import cargar_config, cargar_yaml
 
 CFG = cargar_config()
 TAX = Taxonomia(cargar_yaml(CFG["rutas"]["taxonomia"]))
-MAPEO = cargar_mapeo(ruta(CFG["rutas"]["mapeo_etiquetas"]))
+MAPEO = {}      # sin la tabla de equivalencias: solo la taxonomía, y así da lo mismo en GitHub que aquí
 
 
 def clasif(generos):

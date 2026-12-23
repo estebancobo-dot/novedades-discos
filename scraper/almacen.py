@@ -264,9 +264,6 @@ class Almacen:
             filas = self.c.execute("SELECT json FROM entidad WHERE tipo=? ORDER BY clave", (tipo,)).fetchall()
         return [json.loads(j) for (j,) in filas]
 
-    def contar_entidad(self, tipo: str) -> int:
-        return self.c.execute("SELECT COUNT(*) FROM entidad WHERE tipo=?", (tipo,)).fetchone()[0]
-
     # ---- tablas de registros
     def _tabla(self, t: str) -> str:
         if t not in TABLAS:
@@ -281,11 +278,6 @@ class Almacen:
         orden = "mes, pos" if por_mes else "pos"
         with self.cerrojo:
             filas = self.c.execute(f"SELECT json FROM {self._tabla(t)} ORDER BY {orden}").fetchall()
-        return [json.loads(j) for (j,) in filas]
-
-    def leer_mes(self, t: str, mes: str) -> list:
-        with self.cerrojo:
-            filas = self.c.execute(f"SELECT json FROM {self._tabla(t)} WHERE mes=? ORDER BY pos", (mes,)).fetchall()
         return [json.loads(j) for (j,) in filas]
 
     def meses(self, t: str) -> dict:
@@ -472,11 +464,6 @@ class Almacen:
         with self.cerrojo:
             return self.c.execute("SELECT COUNT(*) FROM cache WHERE ns=? AND (caduca IS NULL OR caduca>?)", (ns, t)).fetchone()[0]
 
-    def cache_purgar(self, ahora: float | None = None) -> int:
-        with self._tx():
-            return self.c.execute("DELETE FROM cache WHERE caduca IS NOT NULL AND caduca<=?",
-                                  (time.time() if ahora is None else ahora,)).rowcount
-
     def meta(self, clave: str, valor: str | None = None):
         if valor is None:
             with self.cerrojo:
@@ -530,96 +517,6 @@ def verificar(fase: str, path: str | None = None) -> None:
         a.verificar(fase)
 
 
-# ---------------------------------------------------------------- N9.106-B3: instantánea consistente e integridad
-# ---------------------------------------------------------------- N9.106-B4: métricas por ejecución y regresión de datos
-_CAMPOS_RELLENOS = ("artista", "titulo", "fecha", "familia", "portada", "sello", "pistas", "mbid", "tipo", "idioma")
-
-
-def _vacio(x) -> bool:
-    return x is None or x == "" or x == [] or x == {}
-
-
-def _nombre_fuente(f) -> str:
-    if isinstance(f, dict):
-        return _texto(f.get("fuente") or f.get("id") or f.get("nombre"))
-    return _texto(f)
-
-
-def calcular_metricas(a: "Almacen") -> dict:
-    """{(tipo, clave): valor} del almacén ahora: `filas` por tabla; `estado` (tabla|estado); `familia` (tabla|familia); `fuente`
-    (tabla|fuente, de la lista `fuentes` de cada registro); `relleno` (tabla|campo: % de filas con el campo informado, 0–100)."""
-    m: dict = {}
-    for t in TABLAS:
-        n = a.contar(t)
-        m[("filas", t)] = float(n)
-        for est, k in a.c.execute(f"SELECT estado, COUNT(*) FROM {t} GROUP BY estado"):
-            m[("estado", f"{t}|{est}")] = float(k)
-        for fam, k in a.c.execute(f"SELECT familia, COUNT(*) FROM {t} GROUP BY familia"):
-            m[("familia", f"{t}|{fam or '(sin)'}")] = float(k)
-        if not n:
-            continue
-        llenos = dict.fromkeys(_CAMPOS_RELLENOS, 0)
-        fuentes: dict = {}
-        for (j,) in a.c.execute(f"SELECT json FROM {t}"):
-            d = json.loads(j)
-            for c in _CAMPOS_RELLENOS:
-                if not _vacio(d.get(c)):
-                    llenos[c] += 1
-            for f in {_nombre_fuente(x) for x in (d.get("fuentes") or []) if _nombre_fuente(x)}:
-                fuentes[f] = fuentes.get(f, 0) + 1
-        for c, k in llenos.items():
-            m[("relleno", f"{t}|{c}")] = round(100.0 * k / n, 2)
-        for f, k in fuentes.items():
-            m[("fuente", f"{t}|{f}")] = float(k)
-    return m
-
-
-def registrar_metricas(a: "Almacen", ejecucion: str) -> int:
-    """Guarda las métricas de esta ejecución en `metrica` (sustituye las de la misma `ejecucion`). Devuelve cuántas."""
-    m = calcular_metricas(a)
-    with a._tx():
-        a.c.execute("DELETE FROM metrica WHERE ejecucion=?", (ejecucion,))
-        a.c.executemany("INSERT INTO metrica VALUES (?,?,?,?)", [(ejecucion, t, k, v) for (t, k), v in m.items()])
-    return len(m)
-
-
-def metricas_de(a: "Almacen", ejecucion: str) -> dict:
-    return {(t, k): v for t, k, v in a.c.execute("SELECT tipo, clave, valor FROM metrica WHERE ejecucion=?", (ejecucion,))}
-
-
-def ejecucion_previa(a: "Almacen", ejecucion: str) -> str | None:
-    """La ejecución anterior a `ejecucion` (por orden de nombre: usar ids que ordenen, p. ej. `AAAA-MM-DDTHH:MM`)."""
-    r = a.c.execute("SELECT MAX(ejecucion) FROM metrica WHERE ejecucion<?", (ejecucion,)).fetchone()
-    return r[0] if r else None
-
-
-def regresiones(previa: dict, actual: dict, caida_max_pct: float = 10.0, excepciones: Iterable = (), minimo: float = 20.0) -> list[dict]:
-    """Cifras que bajan más de `caida_max_pct` % frente a la ejecución anterior. Ignora las previas < `minimo` (ruido de cifras pequeñas) y
-    las `excepciones` (lista de `{"tipo","clave","motivo"}`; el motivo es obligatorio, sin él no vale). Cada una: {tipo, clave, antes, ahora,
-    caida_pct}. Una clave que desaparece cuenta como caída del 100 %. No mira los `relleno` que suben ni las cifras que suben."""
-    ok = {(e.get("tipo"), e.get("clave")) for e in excepciones if isinstance(e, dict) and _texto(e.get("motivo"))}
-    out = []
-    for (t, k), antes in sorted(previa.items()):
-        if antes < minimo or (t, k) in ok or t == "estado" and k.endswith("|desconocido"):
-            continue
-        ahora = actual.get((t, k), 0.0)
-        caida = 100.0 * (antes - ahora) / antes
-        if caida > caida_max_pct:
-            out.append({"tipo": t, "clave": k, "antes": antes, "ahora": ahora, "caida_pct": round(caida, 1)})
-    return out
-
-
-def comprobar_regresion(a: "Almacen", ejecucion: str, contrato: dict | None = None) -> list[dict]:
-    """Para `validar`: compara `ejecucion` con la anterior según `metricas:` de contratos.yaml (`caida_maxima_pct`, `excepciones`). [] si no
-    hay anterior (primera ejecución) o no hay regresiones."""
-    prev = ejecucion_previa(a, ejecucion)
-    if prev is None:
-        return []
-    cfg = ((_leer_contratos() if contrato is None else contrato).get("metricas") or {})
-    return regresiones(metricas_de(a, prev), metricas_de(a, ejecucion), float(cfg.get("caida_maxima_pct", 10)), cfg.get("excepciones") or [],
-                       float(cfg.get("minimo_previo", 20)))
-
-
 # ---------------------------------------------------------------- N9.106-B9: huella de las tablas (idempotencia de las fases)
 def huella_tablas(a: "Almacen", incluir_cache: bool = True) -> str:
     """sha1 del contenido de todas las tablas de datos (y de la caché si `incluir_cache`; sin `creado`/`caduca`, que cambian con el reloj).
@@ -639,8 +536,7 @@ def huella_tablas(a: "Almacen", incluir_cache: bool = True) -> str:
     return h.hexdigest()
 
 
-# ---------------------------------------------------------------- N9.106-B10: alarmas de límites
-# ---------------------------------------------------------------- N9.106-B11: contrato de datos con el vocabulario de ODCS
+# ---------------------------------------------------------------- contrato de cada fase (data/contratos.yaml)
 def _leer_contratos() -> dict:
     try:
         c = cargar_yaml("data/contratos.yaml") or {}

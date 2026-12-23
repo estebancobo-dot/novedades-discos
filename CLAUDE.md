@@ -28,7 +28,7 @@ corta (límite de tokens, de sesión o semanal).
 1. Lee `docs/progreso.md` y sigue con `python -m scraper.tareas --siguiente`.
 2. **Después de cada paso**: prueba rápida de lo cambiado (las completas corren en GitHub, regla 10), actualiza `docs/progreso.md` y sube (`git commit` + `git push`).
    Nada importante puede quedar solo en el chat.
-   Para subir usa `scripts/subir.sh "mensaje"`: ejecuta pytest (y la web si tocaste `site/`), y solo entonces hace commit, fusiona y sube.
+   Para subir usa `scripts/subir.sh "mensaje"`: pone al día los informes, comprueba lo que tarda segundos, hace commit, fusiona y sube.
 3. Lo que se valide debe quedar **automático** (una comprobación en `scraper/validar/`, una prueba o una
    regla), nunca "lo revisé a mano en el chat". Si hace falta una revisión humana, se guarda su resultado
    como dato de referencia (p. ej. `data/revision_clasificacion.csv`) y se comprueba solo cada semana.

@@ -132,8 +132,6 @@ def test_cache_con_caducidad(tmp_path):
         assert a.cache_leer("mb", "k1", ahora=2e12) is None     # caducada
         assert a.cache_todo("mb", ahora=2e12) == {"k2": [1, 2]}
         assert a.cache_leer("mb", "nada", "def") == "def"
-        assert a.cache_purgar(ahora=2e12) == 1
-        assert a.cache_contar("mb") == 1
         assert a.cache_poner_muchos("otro", {"a": 1, "b": 2}) == 2
 
 

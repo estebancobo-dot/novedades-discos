@@ -1,4 +1,4 @@
-# Todos los requisitos (131) con su capa y las comprobaciones automáticas que los verifican.
+# Todos los requisitos con su capa y las comprobaciones automáticas que los verifican.
 # Lo lee scraper/validar/ en cada ejecución. comprobaciones:
 #   nombre        → función de scraper/validar/ (sobre los datos, la configuración o el repositorio)
 #   web:NOMBRE    → comprobación de la prueba en navegador (tests/e2e/web.mjs) con ese nombre

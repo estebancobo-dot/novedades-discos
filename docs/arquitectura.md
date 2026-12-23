@@ -337,7 +337,6 @@ La lista de N9.489 (17 requisitos) está vieja: C1, J4, R30, R31, R42, X102, X13
 - El 1 de enero, `mejores_del_anio` (`validar.py:1508`) mira el año nuevo, casi vacío: puede dar un falso rojo (sin comprobar).
 - Con `| tee` se pierde el código de salida: del 5 al 21-dic la puerta no frenó nada por eso.
 - `git add` sin `-f` de algo ignorado hace fallar el paso; con `continue-on-error` queda en verde. Pasó del 8 al 11-dic.
-- `scripts/subir.sh` ejecuta en local la batería entera y el navegador: contradice la regla 10 de `CLAUDE.md`.
 
 **Decisiones tomadas**
 - Muestra revisada: mínimo 65 % (usuario, 21-dic: «lo más laxo y sencillo»; antes 85). Reseñas: mínimo 30 %.

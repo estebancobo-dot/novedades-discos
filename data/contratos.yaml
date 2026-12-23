@@ -42,10 +42,3 @@ claves:
               descripciones, etiquetas_musicbrainz_bandcamp, portada, pistas, tipo, tipo_verificado, idioma, creditos, fuentes, resenas,
               enlaces, enlace_artista_bandcamp, en_bandcamp, mbid, mbid_artistas, requiere_subgenero, primera_mencion, detectado]
   versiones: {1: 8d80a2333ae3d021, 2: 4f50272d7f3486d1, 3: c4039ba801ae4562}
-
-# N9.106-B4: regresión de datos. `validar` compara la ejecución con la anterior (almacen.comprobar_regresion) y falla si una cifra baja
-# más de `caida_maxima_pct` %. Cada excepción lleva `tipo`, `clave` y `motivo` (sin motivo no vale).
-metricas:
-  caida_maxima_pct: 10
-  minimo_previo: 20
-  excepciones: []

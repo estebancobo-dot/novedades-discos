@@ -352,7 +352,7 @@ El índice de artistas (`site/data/artistas/indice.json`) lo genera la propia we
 
 | Fichero | Quién lo lanza | ¿Frena la publicación? |
 |---|---|---|
-| web.mjs (trozos A, B, C) | `pruebas.yml:111` en cada subida con código; `semanal.yml:246` entero tras una carga completa; `scripts/subir.sh:14` | Sí: si falla, Pruebas sale en rojo y `publicar-rama.yml` no arranca |
+| web.mjs (trozos A, B, C) | `pruebas.yml:111` en cada subida con código; `semanal.yml:246` entero tras una carga completa | Sí: si falla, Pruebas sale en rojo y `publicar-rama.yml` no arranca |
 | fluidez.cjs + fluidez_imagenes.cjs | `pruebas.yml:121`, 3 veces. Con el motor del iPhone (WebKit) en `:132`, solo informa | Sí con Chromium; no con WebKit (`continue-on-error`) |
 | vitales.cjs | `pruebas.yml:124` | Sí |
 | web_paralelo.sh | `publicar-rama.yml:95`, solo si no puede reutilizar lo de Pruebas | No por sí solo: `|| echo` y decide `validar --puerta` |

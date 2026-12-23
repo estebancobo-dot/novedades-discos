@@ -9,3 +9,4 @@ rapidfuzz==3.14.7
 mwparserfromhell==0.7.3
 py3langid==0.4.0
 Protego==0.7.0
+jsonschema==4.26.0

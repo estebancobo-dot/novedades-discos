@@ -17,7 +17,7 @@ CASOS = [
 
 def test_arbol():
     assert ARB["blues-rock"] == ("blues/Blues", "blues")
-    assert ARB["alt-country"] == ("country/1", "country") or ARB["alt-country"][1] == "country"
+    assert ARB["alt-country"] == ("country/Americana", "country")
 
 
 def test_principal():
