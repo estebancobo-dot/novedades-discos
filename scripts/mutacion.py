@@ -75,7 +75,7 @@ def medir(fichero, segundos):
     p = RAIZ / "mutants/mutmut-cicd-stats.json"
     c = json.loads(p.read_text()) if p.exists() else {}
     cazadas, escapadas = c.get("killed", 0) + c.get("timeout", 0) + c.get("segfault", 0), c.get("survived", 0) + c.get("no_tests", 0) + c.get("suspicious", 0)
-    if not c.get("total"):
+    if not c.get("total") and fallo != "sin tiempo":
         fallo = "solo tiene funciones con decorador"
     if "Unable to force test failures" in fallo:         # con todo roto a la vez, las pruebas siguen pasando: no lo miran, o el error queda tapado
         escapadas, fallo = c.get("total", 0) - cazadas, "ninguna prueba pasa por sus funciones"
@@ -96,6 +96,12 @@ def tabla(filas):
         n = x.get("cazadas", 0) + x.get("escapadas", 0)
         L.append(f"| {x['fichero']} | {x.get('cazadas', 0)} | {x.get('escapadas', 0)} | {f'{100 * x["cazadas"] / n:.0f}' if n else '—'} | "
                  + (", ".join(f"{f} {k}" for f, k in list(x.get("funciones", {}).items())[:3]) or (x.get("fallo") or "sin pruebas propias").strip().splitlines()[-1][:120]) + " |")
+    fuera = {}
+    for x in filas:
+        for t in x.get("apartadas") or []:
+            fuera.setdefault(t, []).append(x["fichero"])
+    if fuera:      # sin ellas el porcentaje sale peor de lo que es: 23-dic, enriquecer.py «1 %» porque faltaban las de punta a punta
+        L += ["", "Pruebas apartadas por no funcionar en la copia (y a cuántos ficheros les faltan):", *(f"- {t}: {len(f)}" for t, f in sorted(fuera.items(), key=lambda x: -len(x[1])))]
     return "\n".join(L)
 
 
