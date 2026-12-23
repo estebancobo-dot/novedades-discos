@@ -913,7 +913,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await p.goto(BASE, { waitUntil: 'networkidle' });
     await toques('artista desde un disco y volver', [() => p.locator('[data-seccion="semana"] .tarjeta').first().click(),
       () => p.click('dialog#ficha #fichaArtista'), () => p.click('#volver')],
-      () => p.evaluate(() => !document.querySelector('#paginaBarra').offsetParent && !!document.querySelector('[data-seccion="semana"]')));
+      () => p.locator('dialog#ficha[open] #fichaTitulo').waitFor({ timeout: 6000 }).then(() => p.evaluate(() => !document.querySelector('#paginaBarra').offsetParent && !!document.querySelector('[data-seccion="semana"]'))).catch(() => false));      // N9.605: «←» vuelve al disco del que se venía, con la lista detrás
+    await p.keyboard.press('Escape'); await p.waitForTimeout(400);
     await toques('guardar un disco para escuchar luego', [() => p.locator('[data-seccion="semana"] .tarjeta').first().click(), () => p.click('dialog#ficha #fGuardar')],
       () => p.getAttribute('dialog#ficha #fGuardar', 'aria-pressed').then(v => v === 'true'));
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);

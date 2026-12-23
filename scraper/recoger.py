@@ -111,7 +111,7 @@ def guardar_lectura(carpeta: str, res: ResultadoFuente, huella: str) -> None:
                  {"leida": res.leida, "huella": huella,
                   "estado": res.estado, "detalle": res.detalle, "paginas": res.paginas, "items": items,
                   "fin": res.fin, "fecha_min": _iso(res.fecha_min), "leidas": res.leidas, "duplicados": res.duplicados,
-                  "anteriores": res.anteriores, "aviso": res.aviso},
+                  "anteriores": res.anteriores, "aviso": res.aviso, "muestra": res.muestra},
                  ensure_ascii=False)
 
 
@@ -135,7 +135,7 @@ def cargar_lectura(carpeta: str, id_: str, huella: str, horas: float) -> Resulta
         fmin = dt.date.fromisoformat(d["fecha_min"]) if d.get("fecha_min") else None
         return ResultadoFuente(id_, d["estado"], d.get("detalle", ""), d.get("paginas", 0), items, d.get("fin", ""), fmin,
                                duplicados=int(d.get("duplicados") or 0), aviso=d.get("aviso") or "", leidas=int(d.get("leidas") or 0),
-                               anteriores=int(d.get("anteriores") or 0), leida=d["leida"])
+                               anteriores=int(d.get("anteriores") or 0), leida=d["leida"], muestra=d.get("muestra") or "")
     except (ValueError, KeyError, TypeError, OSError):
         return None          # lectura guardada dañada o de otra versión: se vuelve a leer
 
@@ -357,10 +357,20 @@ def fase_leer(c):
         estado["fuentes"][f["id"]]["historial_items"] = hist
         estado["fuentes"][f["id"]]["historial_leida"] = res.leida or contada
         estado["fuentes"][f["id"]]["historial_aporta"] = (previo.get(f["id"]) or {}).get("historial_aporta") or []      # N9.103-1.6
-        log(f"  {res.estado} · {len(res.items)} items · {res.detalle.strip()[:120]}")
+        log(f"  {res.estado} · {len(res.items)} items · {' · '.join(x for x in (res.detalle.strip()[:120], res.aviso[:300], lo_mas_nuevo(f, res, hoy)) if x)}")
         items.extend(res.items)
     estado["bloqueadas_nuevas"] = bloqueadas_nuevas(estado["fuentes"], previo)      # N9.81-A16: lo dice el aviso de fin de carga
     c.estado, c.items, c.lecturas, c.p_estado_prev = estado, items, lecturas, p_estado_prev
+
+def lo_mas_nuevo(f: dict, res, hoy: dt.date) -> str:
+    """N9.608 (mensaje 513): «ok · 432 items» no decía que lo último era de hace un mes. Fecha de lo más nuevo ya salido y, si es viejo, cómo empieza la página."""
+    fechas = [x for i in res.items if (x := i.fecha_publicacion or i.fecha) and x <= hoy]
+    if f.get("rol") not in ("resena", "listado", "noticia") or not (fechas or res.muestra):
+        return ""
+    dias = (hoy - max(fechas)).days if fechas else None
+    texto = f"lo más nuevo: {max(fechas)}" if fechas else "nada con fecha"
+    return texto + (f" · ¿ha cambiado? {res.muestra}" if res.muestra and (dias is None or dias > int(f.get("frescura_dias") or 21)) else "")
+
 
 def fase_agrupar(c):
     """Fase 2: limpia los items, separa listas anuales y menciones, agrupa por disco y descarta lo que la fuente ya dice que no vale."""
