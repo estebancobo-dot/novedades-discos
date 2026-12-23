@@ -5326,10 +5326,14 @@
    "cache_nuevos": 1
   },
   "clasificar_2": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-23T01:59:23+00:00",
-   "segundos": 0,
-   "estimado_seg": 28
+   "segundos": 27,
+   "estimado_seg": 28,
+   "fin": "2026-12-23T01:59:52+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -3.6,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
