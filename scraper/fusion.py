@@ -16,7 +16,7 @@ from .http import guardar_json
 
 FECHA = ("fecha", "fecha_exacta", "fecha_origen")
 IDENTIDAD = ("mbid", "mbid_artistas", "artista", "titulo", "tipo", "tipo_verificado")      # van juntas: son de un mismo disco de MusicBrainz
-PROPIAS = {*FECHA, *IDENTIDAD, "id", "estado", "requiere_subgenero", "fuentes", "resenas", "descripciones", "primera_mencion", "enlaces",
+PROPIAS = {*FECHA, *IDENTIDAD, "id", "estado", "requiere_subgenero", "fuentes", "resenas", "descripciones", "primera_mencion", "enlaces", "artista_por_nombre",
            "familias", "etiquetas_originales", "etiquetas_musicbrainz_bandcamp"}             # con regla propia abajo; el resto: si hoy viene vacío, lo de antes
 
 
