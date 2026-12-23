@@ -1,6 +1,4 @@
 etiqueta,subgenero,origen,fecha,veces,ejemplo,nota,tipo,familia,confianza
-Coast Recorders San Franciso,pendiente,,2026-12-23,1,John Lee Hooker – The Standard School Broadcast Recordings,,,,
-San Francisco Blues,pendiente,,2026-12-23,1,John Lee Hooker – The Standard School Broadcast Recordings,,,,
 0.5,ninguno,llm,2026-11-28,4,Rushadicus – Night of the Jick Beast,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 00s,ninguno,llm,2026-11-22,1,"Editors – Surface, Echo & Sound","revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 1.0,ninguno,llm,2026-11-28,2,Against I – Anti Life,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
@@ -1192,6 +1190,7 @@ clusterfolk,ninguno,wikidata,2026-12-07,1,The Dreadnoughts – Polka Pit,automá
 Clutch,ninguno,llm,2026-11-28,3,Green Lung – Necropolitan,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 Cnoc An Tursa,ninguno,llm,2026-11-28,2,Sgàile – Onwards to Embrace the Echo,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 Co Pilot,ninguno,llm,2026-11-22,1,Grand – Guilty Pleasure,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
+Coast Recorders San Franciso,ninguno,wikidata,2026-12-23,1,John Lee Hooker – The Standard School Broadcast Recordings,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 cocaine rap,ninguno,wikidata,2026-12-08,1,Benny the Butcher – Excelsior,automático: género fuera de la taxonomía (Wikidata Q137541541: coke rap → gangsta rap → hardcore hip-hop → hip-hop → popular music),ajeno,,
 code red,ninguno,wikidata,2026-12-05,1,The Boxer Rebellion – The Second I'm Asleep,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 Cody Braun,ninguno,llm,2026-11-22,1,Ray Wylie Hubbard – Reel 2 Reel 4 Real,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
@@ -4528,6 +4527,7 @@ Samuel Beckett,ninguno,llm,2026-11-28,1,Rushadicus – Night of the Jick Beast,"
 samurai metal,ninguno,wikidata,2026-12-22,1,Ryoji Shinomoto – Children Of Bushido,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 San Francisco,ninguno,llm,2026-11-22,2,Sour Widows – Sigil,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 San Francisco Bay Area,ninguno,llm,2026-11-28,1,The Anthony Paule Soul Orchestra Featuring Willy Jordan – What Can We Do?,"revisada: persona, canción, sello, lugar o formato",ninguno,,0.72
+San Francisco Blues,ninguno,wikidata,2026-12-23,1,John Lee Hooker – The Standard School Broadcast Recordings,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 San Francisco Style Rock,psychedelic-rock,llm,2026-11-28,1,Michael Falzarano – Sunrise Over the Unknown,,subgenero,,0.72
 Sanctuary,ninguno,llm,2026-11-28,3,Forbidden – Forbidden,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 Sandy Pearlman,ninguno,llm,2026-11-22,1,Albert Bouchard – Imaginos IV - Rhyme of the Star Clock,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72

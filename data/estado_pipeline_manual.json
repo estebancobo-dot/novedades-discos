@@ -49,10 +49,41 @@
    "cache_nuevos": 0
   },
   "mapear": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-23T10:37:03+00:00",
-   "segundos": 0,
-   "estimado_seg": 1
+   "segundos": 3,
+   "estimado_seg": 1,
+   "fin": "2026-12-23T10:37:08+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 200.0,
+   "unidades": {
+    "hechas": 2,
+    "total": 2,
+    "muestras": [
+     [
+      0.4,
+      0
+     ],
+     [
+      2.5,
+      2
+     ]
+    ]
+   },
+   "servicios": {
+    "wikidata.org": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2150,
+     "bytes": 673,
+     "hallados": 2
+    }
+   },
+   "peticiones": 2,
+   "cache_nuevos": 1
   }
  },
  "ejecucion": {
@@ -69,5 +100,17 @@
    "codigo": "efb229d992",
    "fecha": "2026-12-23T10:36:24+00:00"
   }
- ]
+ ],
+ "contadores": {
+  "wikidata.org": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 2150,
+   "bytes": 673,
+   "hallados": 2
+  }
+ }
 }
