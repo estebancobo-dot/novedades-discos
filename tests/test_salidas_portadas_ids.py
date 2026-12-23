@@ -29,9 +29,9 @@ def test_config_portadas_no_critica_y_topes_altos():
 
 
 # ------------------------------------------------------------------ N9.308: alarma de tamaño de site/
-def _ctx(tmp_path, monkeypatch, umb):
-    monkeypatch.setattr(validar, "RAIZ", str(tmp_path))
-    monkeypatch.setattr(validar, "ruta", lambda r: str(tmp_path / r))
+def _ctx(tmp_path, en_validar, umb):
+    en_validar("RAIZ", str(tmp_path))
+    en_validar("ruta", lambda r: str(tmp_path / r))
     c = type("C", (), {})()
     c.config = cargar_config()
     c.umb = umb
@@ -39,8 +39,8 @@ def _ctx(tmp_path, monkeypatch, umb):
     return c
 
 
-def test_tamano_sitio_avisa_y_falla_segun_umbrales(tmp_path, monkeypatch):
-    c = _ctx(tmp_path, monkeypatch, {"tamano_sitio": {"limite_mib": 1, "aviso_pct": 85, "fallo_pct": 95}})
+def test_tamano_sitio_avisa_y_falla_segun_umbrales(tmp_path, en_validar):
+    c = _ctx(tmp_path, en_validar, {"tamano_sitio": {"limite_mib": 1, "aviso_pct": 85, "fallo_pct": 95}})
     (tmp_path / "site/img").mkdir(parents=True)
     f = tmp_path / "site/img/x.bin"
     f.write_bytes(b"0" * int(1024 * 1024 * 0.5))
@@ -69,17 +69,17 @@ def test_ids_unicos_no_pierde_discos_y_es_estable():
     assert r2 == {x["titulo"]: x["id"] for x in r}                               # el orden de entrada no cambia los ids
 
 
-def test_ids_unicos_validar_detecta_repetidos(tmp_path, monkeypatch):
-    c = _ctx(tmp_path, monkeypatch, {})
+def test_ids_unicos_validar_detecta_repetidos(tmp_path, en_validar):
+    c = _ctx(tmp_path, en_validar, {})
     c.discos = [{"id": "a"}, {"id": "a"}, {"id": "b"}]
     assert validar.ids_unicos(c)["estado"] == "fallo"
     c.discos = [{"id": "a"}, {"id": "b"}]
     assert validar.ids_unicos(c)["estado"] == "ok"
 
 
-def test_portadas_de_casa_cuenta_cada_origen(tmp_path, monkeypatch):
+def test_portadas_de_casa_cuenta_cada_origen(tmp_path, en_validar):
     """N9.527: una de cada origen; las de Cover Art Archive y revistas cuentan como ajenas; las de Deezer no, porque prohíbe copiarlas (N9.503)."""
-    c = _ctx(tmp_path, monkeypatch, {})
+    c = _ctx(tmp_path, en_validar, {})
     c.web = {"discos": [{"artista": p, "titulo": "x", "portada": p} for p in ("pa:2026/a", "img/p/b.webp", "caa:c", "dz:d", "https://revista.example/e.jpg", None)]}
     r = validar.portadas_de_casa(c)
     assert r["estado"] == "aviso" and r["valor"] == 60.0 and "1 discos sin portada" in r["detalle"] and "Deezer 1" in r["detalle"] and "nuestra en el 20.0 %" in r["detalle"]

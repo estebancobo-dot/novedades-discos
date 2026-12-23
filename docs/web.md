@@ -326,7 +326,7 @@ El índice de artistas (`site/data/artistas/indice.json`) lo genera la propia we
 | vivo.mjs, publicada.cjs | `publicar.yml:89` y `:93`, contra la web real | **No**: corren cuando ya está publicada; solo avisan en rojo |
 | **Los otros 13** | **Nadie** | No |
 
-- Cada comprobación lleva una clave (A1, X54…) que se guarda en `data/validacion_web.json`; la lee `scraper/validar.py` y la cruza con `web:CLAVE` de `data/requisitos.yaml`.
+- Cada comprobación lleva una clave (A1, X54…) que se guarda en `data/validacion_web.json`; la lee `scraper/validar/` y la cruza con `web:CLAVE` de `data/requisitos.yaml`.
   Hoy todas las claves pedidas tienen prueba, menos C20, que está descartada a propósito. (N9.103-7.11 habla de 82 sin prueba: es una cuenta vieja.)
 - Trampa: `aceptacion()` (:61, usada 27 veces) apunta el fallo pero no pone la prueba en rojo; lo ve la puerta, y la puerta no cierra por algo que ya fallaba antes (`validar.py`, `puerta`).
 - Trampa: si se cae un trozo por un error, no escribe su resultado (se guarda al final, :3514): se pierden todas sus comprobaciones, no una.
