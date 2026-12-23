@@ -20,13 +20,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 3 | 1 | 0 | 0 | 0 |
 | validacion | 5 | 0 | 0 | 0 | 0 |
-| web | 273 | 1 | 0 | 0 | 1 |
+| web | 272 | 1 | 1 | 0 | 1 |
 
-**Total: 372 requisitos** · cumplen 349 · aviso 15 · no cumplen 3 · sin datos 0 · sin comprobación 5
+**Total: 372 requisitos** · cumplen 348 · aviso 15 · no cumplen 4 · sin datos 0 · sin comprobación 5
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 1, 🟡 1) · vigila 225 (🔴 2, 🟡 14) · info 4 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 143 (🔴 2, 🟡 1) · vigila 225 (🔴 2, 🟡 14) · info 4 (🔴 0, 🟡 0)
 
-Requisitos que bloquean y hoy no cumplen: J2 (fallo), J6 (aviso)
+Requisitos que bloquean y hoy no cumplen: C1 (fallo), J2 (fallo), J6 (aviso)
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -77,14 +77,20 @@ Requisitos que bloquean y hoy no cumplen: J2 (fallo), J6 (aviso)
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **frescura_fuente**: fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días) — 7
+- 🔴 **frescura_fuente**: fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días) — 13
     - melodicrock: último item 2026-06-23 (183 días; su cadencia es de 14 días y el umbral 42)
+    - scm_radar: casi nada en 2025-03, 2025-04, 2025-05, 2025-06, 2025-07, 2025-08, 2025-09, 2025-10, 2025-11, y sí en los meses de alrededor
     - scm_noticias: último item 2026-10-06 (78 días; su cadencia es de 14 días y el umbral 42)
     - whiskeyriff: último item 2026-11-16 (37 días; su cadencia es de 5 días y el umbral 30)
-    - bandcampdaily: último item 2026-11-13 (40 días; su cadencia es de 7 días y el umbral 30)
-    - dyingscene: último item 2026-09-07 (107 días; su cadencia es de 16 días y el umbral 46)
+    - fireworks: último item 2026-10-23 (61 días; su cadencia es de 18 días y el umbral 52)
 - 🔴 **resenas_cobertura**: 6879 de 17503 discos publicados tienen reseña = 39.3 % (mínimo 30.0 %); tres o más: 9.5 %; por familia: blues 60.5 %; country 60.1 %; folk 50.8 %; hardrock 36.0 %; indiepop 32.6 %; metal 48.5 %; punkgarage 36.3 %; rock 33.3 %; synthdark 13.6 %; 8505 discos solo de radar = 48.6 % (máximo 40.0 %) — 39.3
 - 🔴 **reseñas_con_frase**: 7484 de 15998 reseñas con frase — 46.8
+- 🔴 **paginas_de_disco**: páginas de disco de 17820 (faltan 9207, sin vista previa 0, sobran 781) — 8613
+    - teph-co-heights
+    - xennon-neolopolis
+    - witches-exist-shelter-in-the-cocoon
+    - witches-exist-crashing
+    - weeknd-hurry-up-tomorrow
 - 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 68.9, '2025-02': 69.5, '2025-03': 64.6, '2025-04': 59.6, '2025-05': 56.2, '2025-06': 60.7, '2025-07': 47.9, '2025-08': 68.7, '2025-09': 54.2, '2025-10': 63.9, '2025-11': 54.2, '2025-12': 61.5, '2026-01': 70.0, '2026-02': 71.1, '2026-03': 65.7, '2026-04': 50.8, '2026-05': 61.7, '2026-06': 55.9, '2026-07': 53.8, '2026-08': 60.0, '2026-09': 66.7, '2026-10': 58.7}, country {'2025-01': 67.1, '2025-02': 76.9, '2025-03': 56.6, '2025-04': 63.5, '2025-05': 64.4, '2025-06': 67.0, '2025-07': 65.5, '2025-08': 67.0, '2025-09': 69.6, '2025-10': 66.9, '2025-11': 67.1, '2025-12': 42.9, '2026-01': 56.0, '2026-02': 49.0, '2026-03': 56.1, '2026-04': 58.2, '2026-05': 55.6, '2026-06': 53.7, '2026-07': 54.8, '2026-08': 48.4, '2026-09': 63.7, '2026-10': 61.2}, folk {'2025-01': 55.4, '2025-02': 62.5, '2025-03': 45.6, '2025-04': 59.1, '2025-05': 50.7, '2025-06': 51.6, '2025-07': 51.2, '2025-08': 59.0, '2025-09': 66.2, '2025-10': 50.6, '2025-11': 47.0, '2025-12': 40.0, '2026-01': 42.4, '2026-02': 41.3, '2026-03': 53.9, '2026-04': 36.6, '2026-05': 52.1, '2026-06': 48.3, '2026-07': 47.1, '2026-08': 53.2, '2026-09': 58.7, '2026-10': 49.1}, hardrock {'2025-01': 39.3, '2025-02': 41.5, '2025-03': 50.0, '2025-04': 36.8, '2025-05': 29.3, '2025-06': 33.3, '2025-07': 39.2, '2025-08': 34.6, '2025-09': 38.8, '2025-10': 30.0, '2025-11': 26.5, '2025-12': 10.5, '2026-01': 34.7, '2026-02': 30.4, '2026-03': 43.8, '2026-04': 39.7, '2026-05': 43.3, '2026-06': 64.3, '2026-07': 38.3, '2026-08': 29.2, '2026-09': 38.0, '2026-10': 34.4}, indiepop {'2025-01': 30.9, '2025-02': 35.5, '2025-03': 33.0, '2025-04': 42.0, '2025-05': 40.6, '2025-06': 28.8, '2025-07': 35.2, '2025-08': 31.7, '2025-09': 32.1, '2025-10': 30.9, '2025-11': 32.4, '2025-12': 21.4, '2026-01': 29.6, '2026-02': 29.0, '2026-03': 33.9, '2026-04': 28.0, '2026-05': 32.9, '2026-06': 35.6, '2026-07': 42.9, '2026-08': 35.3, '2026-09': 33.7, '2026-10': 26.4}, metal {'2025-01': 52.4, '2025-02': 48.9, '2025-03': 48.0, '2025-04': 45.9, '2025-05': 46.8, '2025-06': 49.3, '2025-07': 48.4, '2025-08': 53.6, '2025-09': 46.1, '2025-10': 46.3, '2025-11': 48.7, '2025-12': 22.9, '2026-01': 47.5, '2026-02': 47.7, '2026-03': 54.8, '2026-04': 47.8, '2026-05': 50.9, '2026-06': 50.0, '2026-07': 53.2, '2026-08': 54.4, '2026-09': 51.1, '2026-10': 49.7}, punkgarage {'2025-01': 47.1, '2025-02': 46.3, '2025-03': 34.5, '2025-04': 36.0, '2025-05': 38.7, '2025-06': 34.5, '2025-07': 26.2, '2025-08': 43.0, '2025-09': 33.6, '2025-10': 30.1, '2025-11': 32.0, '2025-12': 26.5, '2026-01': 30.2, '2026-02': 37.1, '2026-03': 39.8, '2026-04': 39.8, '2026-05': 37.9, '2026-06': 35.9, '2026-07': 51.9, '2026-08': 41.9, '2026-09': 37.2, '2026-10': 29.5}, rock {'2025-01': 28.2, '2025-02': 37.9, '2025-03': 34.3, '2025-04': 39.7, '2025-05': 34.0, '2025-06': 37.5, '2025-07': 26.9, '2025-08': 37.3, '2025-09': 34.7, '2025-10': 30.0, '2025-11': 26.5, '2025-12': 14.4, '2026-01': 31.5, '2026-02': 28.4, '2026-03': 31.4, '2026-04': 27.9, '2026-05': 34.3, '2026-06': 42.5, '2026-07': 41.7, '2026-08': 36.6, '2026-09': 46.6, '2026-10': 37.4}
     - hardrock 2025-12: 10.5 % (media de la familia 37 %)
     - metal 2025-12: 22.9 % (media de la familia 48 %)
@@ -112,7 +118,7 @@ Requisitos que bloquean y hoy no cumplen: J2 (fallo), J6 (aviso)
 - 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 78 % (aviso 70 %, fallo 90 %) — 78.1
     - anio: 3.12 MB de 4.00 (78 %)
     - buscar: 2.16 MB de 3.00 (72 %)
-- 🟡 **tamano_sitio**: site/ ocupa 793 MB, el 74 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %) — 73.8
+- 🟡 **tamano_sitio**: site/ ocupa 757 MB, el 70 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %) — 70.5
 - 🟡 **portadas_de_casa**: 88.0 % de 17145 portadas son copia nuestra; fuera: Deezer 1927, otras webs 88, Cover Art Archive 34; 675 discos sin portada; la foto grande de la ficha también es nuestra en el 74.6 % — 88.0
     - Frànçois & the Atlas Mountains – Halage
     - Confess – Metalmorphosis
@@ -120,18 +126,19 @@ Requisitos que bloquean y hoy no cumplen: J2 (fallo), J6 (aviso)
     - The Hellacopters – Cream Of The Crap! Collected Non-Album Works - Volume 3
     - Sub Morphine – LightWave
 - 🟡 **reglas_y_cache_al_dia**: solo el 4.3 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 4.3
-- 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-22T22:53 sigue a medias (tiempo); la diaria la continúa — parcial
-    - referencias: parcial
+- 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-22T22:53 sigue a medias (sin terminar); la diaria la continúa — a medias
+    - validar: en_curso
 - 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-24) — scm_radar [146, 63], scm_resenas [5, 1], scm_noticias [2, 0], whiskeyriff [8, 0], americanauk [114, 38], twangville [9, 0], cst [14, 5], nodepression [23, 0]
     - scm_noticias: 2 discos, 0 únicos
     - whiskeyriff: 8 discos, 0 únicos
     - twangville: 9 discos, 0 únicos
     - nodepression: 23 discos, 0 únicos
     - glide: 52 discos, 0 únicos
-- 🟡 **lectura_llega_al_inicio_de_ventana**: fuentes cuya lectura no llega a 2025-02-15 (o a su inicio de lectura) — 4
+- 🟡 **lectura_llega_al_inicio_de_ventana**: fuentes cuya lectura no llega a 2025-02-15 (o a su inicio de lectura) — 5
     - getreadytorock: su fecha más antigua es 2026-07-08, inicio de ventana 2025-01-01
     - louder: su fecha más antigua es 2026-11-20, inicio de ventana 2025-01-01
     - bandcampdaily: su fecha más antigua es 2026-03-13, inicio de ventana 2025-01-01
+    - stereogum_aotw: su fecha más antigua es 2026-03-10, inicio de ventana 2025-01-01
     - dyingscene: su fecha más antigua es 2025-04-17, inicio de ventana 2025-01-01
 - 🟡 **acierto_por_fuente**: fuentes con acierto casi nulo (items / entradas leídas) — 6
     - scm_noticias: 0 items de 31 entradas leídas (0%; mínimo 10%)
@@ -187,7 +194,7 @@ Requisitos que bloquean y hoy no cumplen: J2 (fallo), J6 (aviso)
 | Q163 | 324 | Persistencia en ficheros de texto guardados en git en 2026 es absurda; los cambios explicados son cosméticos,  | 🔴 pendiente | N9.101 |
 | Q166 | 335 | La web nueva: ¿está terminada y en main? Siguen tardando las imágenes en listados, ficha (álbumes similares),  | 🔴 pendiente | N9.104 |
 | Q170 | 362 | En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes sim | 🔴 pendiente | N9.111, N9.114, N9.120 |
-| Q172 | 374 | Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hech | 🔴 pendiente | N9.109, N9.120 |
+| Q172 | 374 | Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hech | 🔴 pendiente | N9.120 |
 | Q175 | 418 | Parar la carga y relanzarla con el arreglo; saber por qué hay fallos tan grandes en producción desde hace 3 se | 🔴 pendiente | N9.476 |
 | Q176 | 419 | Pruebas de integración y validación de todo, como un producto profesional | 🔴 pendiente | N9.476 |
 | Q177 | 420 | No depender de una carga larga cada vez que hay algo nuevo: poder trabajar de otra forma | 🔴 pendiente | N9.477 |
@@ -423,7 +430,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | Fase | Cumplen | Faltan |
 |---|---|---|
 | W1 | 🟢 20 de 20 | — |
-| W2 | 19 de 20 | J2 |
+| W2 | 18 de 20 | C1, J2 |
 | W3 | 🟢 3 de 3 | — |
 | W4 | 🟢 2 de 2 | — |
 | W5 | 🟢 5 de 5 | — |
@@ -524,7 +531,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | B5 | Indicador de interés (nº de reseñas/fuentes) en puntos, como la popularidad de NMT | web | bloquea | web | 🟢 cumple |
 | B6 | Marca de tipo cuando no es estudio (Directo, Recopilatorio) | web | bloquea | web | 🟢 cumple |
 | B7 | Guardar con un toque | web | vigila | web | 🟢 cumple |
-| C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | bloquea | web | 🟢 cumple |
+| C1 | Página propia que se puede compartir (hoy es una ventana con #id) | web | bloquea | web | 🔴 no cumple |
 | C2 | Migas: Artista / Disco | web | bloquea | web | 🟢 cumple |
 | C3 | Cabecera: portada + título grande + "de Artista" enlazado + tipo · fecha · sello | web | bloquea | web | 🟢 cumple |
 | C4 | Nota media grande + "según N reseñas" | web | bloquea | web | 🟢 cumple |

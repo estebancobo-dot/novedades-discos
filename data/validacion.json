@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-23T04:05:01+00:00",
+ "fecha": "2026-12-23T04:12:04+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -47,7 +47,8 @@
    "ok": 5
   },
   "web": {
-   "ok": 273,
+   "ok": 272,
+   "fallo": 1,
    "sin_comprobar": 1,
    "aviso": 1
   }
@@ -331,7 +332,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N9.321",
-   "rojo_seguidas": 3
+   "rojo_seguidas": 4
   },
   "R27": {
    "estado": "ok",
@@ -765,7 +766,7 @@
    "fase_duena": "web"
   },
   "C1": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Página propia que se puede compartir (hoy es una ventana con #id)",
    "comprobaciones": [
@@ -773,7 +774,8 @@
     "web:C1"
    ],
    "severidad": "bloquea",
-   "fase_duena": "web"
+   "fase_duena": "web",
+   "rojo_seguidas": 1
   },
   "C2": {
    "estado": "ok",
@@ -1316,7 +1318,7 @@
    ],
    "severidad": "bloquea",
    "fase_duena": "consolidar",
-   "rojo_seguidas": 1
+   "rojo_seguidas": 2
   },
   "J3": {
    "estado": "ok",
@@ -3364,7 +3366,7 @@
    "severidad": "vigila",
    "fase_duena": "recoger",
    "tarea": "N9.572",
-   "rojo_seguidas": 3
+   "rojo_seguidas": 4
   },
   "R49": {
    "estado": "aviso",
@@ -4111,8 +4113,8 @@
   },
   "tamano_sitio": {
    "estado": "aviso",
-   "valor": 73.8,
-   "detalle": "site/ ocupa 793 MB, el 74 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "valor": 70.5,
+   "detalle": "site/ ocupa 757 MB, el 70 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "portadas_de_casa": {
@@ -4167,10 +4169,10 @@
   },
   "ejecucion_sin_parar": {
    "estado": "aviso",
-   "valor": "parcial",
-   "detalle": "la ejecución del 2026-12-22T22:53 sigue a medias (tiempo); la diaria la continúa",
+   "valor": "a medias",
+   "detalle": "la ejecución del 2026-12-22T22:53 sigue a medias (sin terminar); la diaria la continúa",
    "ejemplos": [
-    "referencias: parcial"
+    "validar: en_curso"
    ]
   },
   "portadas_respetan_bloqueo": {
@@ -4404,27 +4406,31 @@
   },
   "lectura_llega_al_inicio_de_ventana": {
    "estado": "aviso",
-   "valor": 4,
+   "valor": 5,
    "detalle": "fuentes cuya lectura no llega a 2025-02-15 (o a su inicio de lectura)",
    "ejemplos": [
     "getreadytorock: su fecha más antigua es 2026-07-08, inicio de ventana 2025-01-01",
     "louder: su fecha más antigua es 2026-11-20, inicio de ventana 2025-01-01",
     "bandcampdaily: su fecha más antigua es 2026-03-13, inicio de ventana 2025-01-01",
+    "stereogum_aotw: su fecha más antigua es 2026-03-10, inicio de ventana 2025-01-01",
     "dyingscene: su fecha más antigua es 2025-04-17, inicio de ventana 2025-01-01"
    ]
   },
   "frescura_fuente": {
    "estado": "fallo",
-   "valor": 7,
+   "valor": 13,
    "detalle": "fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días)",
    "ejemplos": [
     "melodicrock: último item 2026-06-23 (183 días; su cadencia es de 14 días y el umbral 42)",
+    "scm_radar: casi nada en 2025-03, 2025-04, 2025-05, 2025-06, 2025-07, 2025-08, 2025-09, 2025-10, 2025-11, y sí en los meses de alrededor",
     "scm_noticias: último item 2026-10-06 (78 días; su cadencia es de 14 días y el umbral 42)",
     "whiskeyriff: último item 2026-11-16 (37 días; su cadencia es de 5 días y el umbral 30)",
+    "fireworks: último item 2026-10-23 (61 días; su cadencia es de 18 días y el umbral 52)",
+    "pauseandplay: casi nada en 2025-03, 2025-04, 2025-06, 2025-07, 2025-09, 2026-03, 2026-06, 2026-07, y sí en los meses de alrededor",
+    "pauseandplay: último item 2026-11-06 (47 días; su cadencia es de 6 días y el umbral 30)",
+    "anydecentmusic: último item 2026-11-12 (41 días; su cadencia es de 7 días y el umbral 30)",
     "bandcampdaily: último item 2026-11-13 (40 días; su cadencia es de 7 días y el umbral 30)",
-    "dyingscene: último item 2026-09-07 (107 días; su cadencia es de 16 días y el umbral 46)",
-    "psychedelicbaby: último item 2026-11-03 (50 días; su cadencia es de 8 días y el umbral 30)",
-    "newwest: último item 2026-09-09 (105 días; su cadencia es de 14 días y el umbral 42)"
+    "dyingscene: último item 2026-09-07 (107 días; su cadencia es de 16 días y el umbral 46)"
    ]
   },
   "caida_de_items": {
@@ -4442,7 +4448,7 @@
   "metricas_por_fuente_guardadas": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "68 fuentes medidas en la última ejecución",
+   "detalle": "72 fuentes medidas en la última ejecución",
    "ejemplos": []
   },
   "acierto_por_fuente": {
@@ -4715,10 +4721,21 @@
    "ejemplos": []
   },
   "paginas_de_disco": {
-   "estado": "ok",
-   "valor": 17820,
-   "detalle": "páginas de disco de 17820 (faltan 0, sin vista previa 0, sobran 0)",
-   "ejemplos": []
+   "estado": "fallo",
+   "valor": 8613,
+   "detalle": "páginas de disco de 17820 (faltan 9207, sin vista previa 0, sobran 781)",
+   "ejemplos": [
+    "teph-co-heights",
+    "xennon-neolopolis",
+    "witches-exist-shelter-in-the-cocoon",
+    "witches-exist-crashing",
+    "weeknd-hurry-up-tomorrow",
+    "waeve-city-lights-sessions-live",
+    "laughing-chimes-whispers-in-the-speech-machine",
+    "laughing-chimes-behind-your-blue-fields",
+    "sound-of-the-sirens-other-me",
+    "sister-wife-sex-strike-sister-wives-under-the-covers-vol-1"
+   ]
   },
   "resumen_corto": {
    "estado": "ok",
@@ -4986,16 +5003,16 @@
   "descubrimiento_referencias": {
    "estado": "ok",
    "valor": null,
-   "detalle": "Metacritic – All New Music by Release Date: ok, 148 discos · en la web 98 · perdidos 2 (2.0 %) · descartados con motivo 34 · no son novedad 9 · de otros géneros 1 · sin poder saber su género 4 | ListenBrainz – fresh releases: ok, 225 discos · en la web 85 · perdidos 2 (2.3 %) · descartados con motivo 51 · no son novedad 6 · de otros géneros 38 · sin poder saber su género 43 (máximo 10.0 % perdidos)",
+   "detalle": "Metacritic – All New Music by Release Date: ok, 147 discos · en la web 95 · perdidos 3 (3.1 %) · descartados con motivo 36 · no son novedad 9 · de otros géneros 1 · sin poder saber su género 3 | ListenBrainz – fresh releases: ok, 230 discos · en la web 89 · perdidos 2 (2.2 %) · descartados con motivo 54 · no son novedad 6 · de otros géneros 36 · sin poder saber su género 43 (máximo 10.0 % perdidos)",
    "ejemplos": [
+    "perdido: tony iommi – from the dark (heavy metal, metal, rock)",
     "perdido: susanne sundfor – revelations of divine love (art pop, electropop, jazz)",
     "perdido: faust – moi (krautrock, experimental rock, progressive rock)",
     "sin género: all – all",
     "sin género: anna butterss john raymond ben lumsdaine – beginningless",
     "sin género: howlin rain – watermelon",
-    "sin género:  at – autosmile",
     "perdido: Aaron Kos – TAKA VEIKA ROCK (phonk, rock)",
-    "perdido: Iggy and The Stooges – Head On: 1974 (proto-punk, punk rock, punk)",
+    "perdido: Ado – Adoの歌ってみたアルバムその2 (j-pop, alternative rock, pop)",
     "sin género: Vincenzo Malsano – Yule Die! Original Score",
     "sin género: ANNA Z – Komiverse"
    ]
@@ -5199,8 +5216,9 @@
   },
   "W2": {
    "total": 20,
-   "ok": 19,
+   "ok": 18,
    "faltan": [
+    "C1",
     "J2"
    ],
    "lista": false
@@ -5359,15 +5377,15 @@
   }
  },
  "totales": {
-  "ok": 349,
+  "ok": 348,
   "aviso": 15,
-  "fallo": 3,
+  "fallo": 4,
   "sin_comprobar": 5
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 141,
-   "fallo": 1,
+   "ok": 140,
+   "fallo": 2,
    "aviso": 1
   },
   "vigila": {
@@ -6643,7 +6661,6 @@
     "pide": "Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hecho ya está subido",
     "estado": "pendiente",
     "faltan": [
-     "N9.109",
      "N9.120"
     ]
    },

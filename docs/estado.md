@@ -1,18 +1,18 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-23 04:11 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T04:05:01+00:00.
+Escrito solo el 2026-12-23 04:12 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T04:12:04+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 349 de 372 en verde (**94 %**) · 🟡 aviso 15 · 🔴 fallo 3 · ⚫ sin comprobar 5
+- **Requisitos**: 348 de 372 en verde (**94 %**) · 🟡 aviso 15 · 🔴 fallo 4 · ⚫ sin comprobar 5
 - **Tus peticiones del chat**: 155 de 229 cumplidas (**68 %**); 49 pendientes, 25 sin nada que las compruebe y 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 19/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 8/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
+- **Fases de la web**: W1 20/20 · W2 18/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 8/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 
 ## En marcha
 
-- Proceso de datos (incremental), empezado el 2026-12-22 22:53 UTC: fase **validar** (13 de 14). Faltan: auditoria.
+- Proceso de datos (incremental), empezado el 2026-12-22 22:53 UTC: fase **—** (13 de 14). Faltan: auditoria.
 
 ## Qué falta para terminar
 
@@ -31,9 +31,10 @@ Escrito solo el 2026-12-23 04:11 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N9.321 (lleva 3 validaciones seguidas en rojo)
-- 🔴 J2: Primera frase de cada reseña — **sin tarea que lo arregle**
-- 🔴 P15: Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía — lo arregla N9.572 (lleva 3 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N9.321 (lleva 4 validaciones seguidas en rojo)
+- 🔴 C1: Página propia que se puede compartir (hoy es una ventana con #id) — **sin tarea que lo arregle**
+- 🔴 J2: Primera frase de cada reseña — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
+- 🔴 P15: Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía — lo arregla N9.572 (lleva 4 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
@@ -71,7 +72,7 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q163 (mensaje 324): Persistencia en ficheros de texto guardados en git en 2026 es absurda; los cambios explicados son cosméticos, no profundos ni profesionales; exige análisis a fondo de la parte de datos nueva — falta N9.101
 - Q166 (mensaje 335): La web nueva: ¿está terminada y en main? Siguen tardando las imágenes en listados, ficha (álbumes similares), artistas, y al recargar sigue el parpadeo — falta N9.104
 - Q170 (mensaje 362): En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes similares salen tarde, lentos y pequeños; la foto redonda del artista y la discografía salen muy pequeñas; hay parpadeo y la navegación no es fluida — falta N9.111, N9.114, N9.120
-- Q172 (mensaje 374): Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hecho ya está subido — falta N9.109, N9.120
+- Q172 (mensaje 374): Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hecho ya está subido — falta N9.120
 - Q175 (mensaje 418): Parar la carga y relanzarla con el arreglo; saber por qué hay fallos tan grandes en producción desde hace 3 semanas y que dejen de pasar — falta N9.476
 - Q176 (mensaje 419): Pruebas de integración y validación de todo, como un producto profesional — falta N9.476
 - Q177 (mensaje 420): No depender de una carga larga cada vez que hay algo nuevo: poder trabajar de otra forma — falta N9.477
