@@ -181,6 +181,20 @@ Music, Stereogum, Tracknack, muspy y Lidarr. De muspy solo lo que se ve sin cuen
 | Filtros | Uno o dos desplegables (AllMusic) o un botón «Filter» y el orden (AOTY) | Diez apartados abiertos a la vez | Lista corta; cada uno abre lo suyo (N9.614) |
 | Avisos | Seguir artistas y sellos, y aviso por correo o lista (Tracknack, muspy); calendario mensual (Lidarr) | Seguir artistas, calendario y RSS; sin correo, porque pide cuentas | Seguir sellos (N9.617) |
 
+### Webs de referencia de otros sectores y estudios de uso (23-dic, mensaje 523; N9.613, N9.614, N9.616)
+Vistas en el móvil: Airbnb (viajes), IKEA (compras), Google Play y App Store (aplicaciones), Apple Books y Goodreads (libros), Rotten Tomatoes (cine), Steam (juegos), The Guardian (prensa), Wikipedia. IMDb, JustWatch,
+TMDB y Letterboxd bloquean o piden verificación: no se han usado. Estudios: Baymard (vuelta atrás, filtros, información en listados) y Nielsen Norman Group (navegación en el móvil).
+
+| Pantalla | De quién se aprende | Qué se aplica |
+|---|---|---|
+| Inicio | Apple Books, Google Play: secciones con título que se toca para verla entera, y una fila de portadas en cada una | Secciones cortas (esta semana, lo mejor, próximos), cada una con «ver todo» |
+| Listado | Airbnb: una fila con «atrás», dónde estás y filtros; debajo, una fila de accesos | La misma cabecera; nunca más de dos filas |
+| Tarjeta | Baymard: faltar datos hace descartar lo que interesa; título destacado y el resto secundario. Rotten Tomatoes: portada, notas, título, fecha | Portada, título, artista, nota con número de reseñas y fecha; el género, solo donde se mezclan varios |
+| Filtros | IKEA: hoja con seis líneas plegadas, «Ver 197» y «Borrar todo» fijos abajo. Baymard: número de resultados en cada opción y elegir varias | Igual: líneas plegadas con lo elegido al lado, «Ver N discos» y «Borrar todo» |
+| Ficha | Google Play y Goodreads: portada, título, autor, nota, y un botón principal grande; lo demás, menor. Rotten Tomatoes: accesos a cada apartado que siguen a la vista | Un botón principal (Escuchar), dos secundarios (Guardar, Compartir), y los apartados después |
+| Barra de abajo | Airbnb («Explorar»), Google Play. NN/g: de 4 a 5 opciones, siempre a la vista; lo escondido se encuentra menos | Novedades, Lo mejor, Explorar, Próximos, Mi música |
+| Atrás | Baymard: se espera volver a lo último que se vio; una hoja o una foto ampliada cuentan como pantalla, y elegir un filtro también; la flecha de la web y la del aparato no pueden ir a sitios distintos | Medido el 23-dic en la web publicada: con Filtros abierto, o tras elegir filtro u orden, «atrás» sale del listado; con la foto ampliada cierra el disco. Las tres deben deshacer solo lo último |
+
 ### Ideas de los estudios que siguen sin decidir
 Interruptor de tema (N9.473); vista fuera de Filtros (N9.474); separar Ajustes (idioma, suscripción) de Filtros; aviso en Mi música de que solo está en este navegador; marcar reseñas de pago; probar
 al 200 % de tamaño, a 320 px de ancho y con colores forzados. Ninguna corrige un fallo conocido.
