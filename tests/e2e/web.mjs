@@ -2062,7 +2062,7 @@ for (const ancho of [360, 412, 768, 1280]) {
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 60000 });
   r.tras_recarga = await p.evaluate(i => ({ estados: Object.keys((JSON.parse(localStorage.getItem('nd:milista') || '{}')[i] || {}).e || {}).length, siguiendo: Object.keys(JSON.parse(localStorage.getItem('nd:siguiendo') || '{}')).length }), id);
   console.log(JSON.stringify(r));
-  comprobar(r.hay_luego && r.hay_escuchado && r.hay_fav && Object.keys(r.estados).length === 3 && r.hay_seguir && r.siguiendo === 1 && /\.ics$/.test(r.ics || '') && /^https?:/.test(r.copiado || '') && r.tras_recarga.estados === 3 && r.tras_recarga.siguiendo === 1, `acciones del usuario: estados del disco, seguir y compartir funcionan y sobreviven a recargar (${JSON.stringify(r)})`, 'C6');
+  comprobar(r.hay_luego && !r.hay_escuchado && r.hay_fav && Object.keys(r.estados).length === 2      /* N9.605: un disco que aún no ha salido no se puede haber escuchado */ && r.hay_seguir && r.siguiendo === 1 && /\.ics$/.test(r.ics || '') && /^https?:/.test(r.copiado || '') && r.tras_recarga.estados === 2 && r.tras_recarga.siguiendo === 1, `acciones del usuario: estados del disco, seguir y compartir funcionan y sobreviven a recargar (${JSON.stringify(r)})`, 'C6');
   await ctx.close();
 }
 // ficha de artista: selector de orden de sus discos (más recientes, mejor nota, destacados primero)
