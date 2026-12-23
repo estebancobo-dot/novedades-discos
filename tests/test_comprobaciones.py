@@ -401,3 +401,32 @@ def test_cada_resena_nombra_a_su_disco(vale):
     vale("resenas_enlazan_a_su_disco", {"discos": discos + [D(9, resenas=r(ajena))], "umb": {"resenas_de_su_disco_min_pct": 83}}, "ok", 83.33, "5 de 6 direcciones de reseña nombran a su disco (1 webs)",
          f"Artista 9 – Disco 9: {ajena}")
     vale("resenas_enlazan_a_su_disco", {"discos": discos[:4]}, "sin_datos", None, "")                                    # con cuatro direcciones no se sabe si esa web pone los nombres
+
+
+def test_una_resena_vale_si_nombra_al_artista_o_al_titulo_pero_no_por_una_palabra_vacia(vale):
+    """La dirección con guiones o «+» dentro del nombre también vale; que solo coincida «the», no. Las webs que casi nunca ponen el nombre no se miran."""
+    d = lambda i, titulo, u: D(i, artista="Qqq", titulo=titulo, resenas=[{"url": f"https://www.buena.com/{u}"}])
+    bien = [d(i, "Midnight Trains", f"midnight-trains-is-here{i}") for i in range(7)]
+    mal = [d(10 + i, "The Of And An In To For De La El", f"new-music-friday/the-of-and-an-in-to-for-de-la-el-{i}") for i in range(3)]
+    ejemplos = [f"Qqq – {x['titulo']}: {x['resenas'][0]['url']}" for x in mal]
+    vale("resenas_enlazan_a_su_disco", {"discos": bien + mal, "umb": {"resenas_de_su_disco_min_pct": 70}}, "ok", 70.0, "7 de 10 direcciones de reseña nombran a su disco (1 webs)", *ejemplos)          # justo el 70 %
+    vale("resenas_enlazan_a_su_disco", {"discos": bien + mal + [D(99, artista="Qqq", titulo="Zeta", resenas=[{"url": "https://buena.com/otra-cosa-nueva"}])]}, "sin_datos", None, "")          # 7 de 11: esa web no los pone
+    dos = [d(i, "Midnight Trains", f"midnighttrains/abc/def/{i}") for i in range(5)]
+    vale("resenas_enlazan_a_su_disco", {"discos": [D(50, resenas=[{"url": None}, {"url": "https://buena.com/corta"}, {"url": "https://buena.com/midnight-trains-xyz"}])] + dos}, "fallo", 83.33,
+         "5 de 6 direcciones de reseña nombran a su disco (1 webs)", "Artista 50 – Disco 50: https://buena.com/midnight-trains-xyz")          # las que no dicen nada se saltan, no cortan la cuenta
+
+
+def test_los_limites_de_cada_umbral(vale, pasar):
+    rad = {"fuentes": [{"id": "radar_x"}, {}]}                                  # una fuente sin identificar no convierte el disco en «solo de radar»
+    assert "0 discos solo de radar" in pasar("resenas_cobertura", {"discos": [D(1, **rad)]})["detalle"]
+    assert pasar("resenas_cobertura", {"discos": [D(1, resenas=RES), D(2, familias=["rock"])], "umb": {"resenas_min_pct": 50}})["estado"] == "ok"          # sin mínimo por familia, un 0 % en una no falla
+    assert pasar("canciones", {"fichas": {"a": {"canciones": [1]}}, "umb": {"canciones_min_pct": 101}})["estado"] == "fallo"
+    assert pasar("reseñas_con_frase", {"fichas": {"a": {"resenas": [{"frase": "Bien"}]}}, "umb": {"frase_min_pct": 101}})["estado"] == "fallo"
+    assert pasar("popularidad_discos", {"discos": varios(20), "data/popularidad.json": {"r1": 1}})["estado"] == "ok"                                       # justo el 5 %
+    assert pasar("cobertura_portadas", {"discos": [D(1, portada="p"), D(2), D(3)]})["valor"] == 33.3
+    vale("modelo_de_datos", {"data/modelo.yaml": real("data/modelo.yaml"), "discos": [D(7, mbid="a" * 36, mbid_artistas=[], resenas=[{"fuente": 5, "nombre": "F"}])]}, "fallo", 1,
+         "datos que no cumplen data/modelo.yaml, de 1 discos y 0 artistas; sin unir a su artista 1; unidos a un artista sin ficha todavía 0", "d7: fuente: 5 is not of type 'string'")
+    vale("duplicados", {"discos": [D(1, mbid="z"), D(2, mbid="z"), D(3, artista="A", titulo="Long Gone"), D(4, artista="A", titulo="LongGone")]}, "fallo", 2,
+         "mismo artista y título, o mismo disco de MusicBrainz", "A – LongGone (2026-03-10 y 2026-03-10)", "MusicBrainz z repetido 2 veces")
+    hoy = {"artista": "Dolly", "titulo": "Hoy", "nuestro": True, "fecha": HOY.isoformat()}
+    assert pasar("famosos_presentes", {"data/referencia_wikipedia.json": {"discos": [hoy]}, "discos": varios(1)})["ejemplos"] == ["Dolly – Hoy (s/g)"]

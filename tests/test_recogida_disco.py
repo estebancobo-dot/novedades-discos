@@ -77,6 +77,8 @@ def test_el_nombre_en_mayusculas_cede_ante_el_bien_escrito():
     assert (d["artista"], d["titulo"]) == ("Ruby Hollow", "Long Gone")
     d = ficha([gritado], {"artista": "RUBY HOLLOW", "titulo": "LONG GONE"})                # nadie lo escribe mejor: se queda
     assert (d["artista"], d["titulo"]) == ("RUBY HOLLOW", "LONG GONE")
+    d = ficha([bien], {"artista": "Ruby Hollow Band", "titulo": "Long Gone Again"})          # si MusicBrainz lo escribe bien, manda
+    assert (d["artista"], d["titulo"]) == ("Ruby Hollow Band", "Long Gone Again")
     d = ficha([Item("rev", "Ruby H.", "Long gone"), Item("lis", "Ruby Hollow", "Long Gone")])      # a igualdad manda el listado, no el titular de la reseña
     assert (d["artista"], d["titulo"]) == ("Ruby Hollow", "Long Gone")
 
@@ -124,6 +126,15 @@ def test_una_resena_apunta_fuente_critica_etiquetas_y_primera_mencion():
                  "resenas": [{"fuente": "rev", "nombre": "Revista – reseñas", "url": "https://rev.example/r", "nota": "8/10", "fecha": "2026-11-20",
                               "frase": "A slow and warm record that grows with every listen until the end."}],
                  "etiquetas_originales": ["Folk", "Rock"], "primera_mencion": "2026-11-20"}
+
+
+def test_la_frase_de_la_resena_quita_lo_que_diga_su_fuente():
+    d, texto = vacia(), "Album of the day: A slow and warm record that grows with every listen until the end. More."
+    D._anadir_fuente(d, Item("rev", "Ruby Hollow", "Long Gone", extra=texto), {"rev": {**FUENTES["rev"], "frase_quitar": "^Album of the day: "}})
+    assert d["resenas"][0]["frase"] == "A slow and warm record that grows with every listen until the end."
+    d = vacia()
+    D._anadir_fuente(d, Item("rev", "Ruby Hollow", "Long Gone", extra=texto, frase="La suya."), FUENTES)
+    assert d["resenas"][0]["frase"] == "La suya."
 
 
 def test_la_segunda_lectura_completa_la_resena_pero_no_cambia_lo_que_ya_dice():
@@ -187,7 +198,8 @@ def test_el_artista_se_recorta_del_titular_con_su_etiqueta():
     assert f("Jack Barksdale Finds His Place", "jack", None) == "Jack Barksdale Finds His Place"          # una palabra sola no basta
     assert f("Jack Barksdale Band", "jack barksdale") == "Jack Barksdale Band"                              # lo que sobra no es de un titular
     assert f("Jack Barksdale", "jack barksdale") == "Jack Barksdale" and f(None, "a b") == ""
-    assert f("The War On Drugs Finds Us", "the war", "the war on drugs") == "The War On Drugs"            # la etiqueta más larga primero
+    assert f("Jack White On Fire Finds Us", "jack white", "jack white on fire") == "Jack White On Fire"          # la etiqueta más larga primero
+    assert f("Zeta Jones On Fire Finds Us", "zeta jones", "zeta jones on fire", "aaa bbb") == "Zeta Jones On Fire"
     assert D.artista_desde_etiquetas("Muscadine Bloodline’s New Record", ["muscadine bloodline"], re.compile("[’']s")) == "Muscadine Bloodline"
 
 
@@ -221,6 +233,10 @@ def test_lo_que_se_pide_a_bandcamp_por_adelantado_es_lo_mismo_que_pide_la_ficha(
     d["mb"] = {"enlaces": {"bandcamp": "https://r.bandcamp.com"}}
     assert D._args_bandcamp(d, FUENTES) == ("Long Gone", None, "b1")
     assert D._args_bandcamp({"items": d["items"], "mb": None, "mb_artistas": None}, FUENTES) is None
+    otros = {"items": [Item("rev", "Ruby H.", "Long gone"), Item("lis", "Ruby Hollow", "Long Gone")], "mb_artistas": [{"enlaces": {"bandcamp": "b"}}]}
+    assert D._args_bandcamp(otros, FUENTES)[0] == "Long Gone" and D._args_bandcamp({**otros, "mb": {"titulo": "Long Gone (Deluxe)"}}, FUENTES)[0] == "Long Gone (Deluxe)"
+    medio = [Item("lis", "Ruby Hollow", "LONG GONE"), Item("rev", "Ruby H.", "Long gone")]                      # basta con que el título esté en mayúsculas para dejarlo el último
+    assert D._args_bandcamp({**otros, "items": medio}, FUENTES)[0] == "Long gone" == ficha(medio)["titulo"]
     assert D._args_bandcamp({"items": d["items"][:1], "mb_artistas": [{"enlaces": {"bandcamp": "b"}}]}, FUENTES) == ("LONG GONE", None, "b")
 
 
