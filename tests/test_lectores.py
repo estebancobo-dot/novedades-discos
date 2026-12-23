@@ -253,7 +253,29 @@ def test_las_ultimas_semanas_mudas_avisan_y_el_registro_dice_lo_mas_nuevo():
     dice = lo_mas_nuevo(cfg, r, hoy)
     assert dice.startswith("lo más nuevo: 2026-11-06") and "¿ha cambiado?" in dice
     assert lo_mas_nuevo(cfg, r, dt.date(2026, 11, 10)) == "lo más nuevo: 2026-11-06"
-    assert muestra_de("⟦https://a.com/1⟧Uno ⟦https://a.com/1⟧Uno ⟦https://a.com/2⟧Dos") == "https://a.com/1 https://a.com/2"
+    assert muestra_de("⟦https://a.com/menu⟧Menú\n⟦https://a.com/s/1⟧Uno ⟦https://a.com/s/1⟧Uno ⟦https://a.com/s/2⟧Dos", "https://a.com/s?page=2") == "https://a.com/s/1 https://a.com/s/2"
+    assert muestra_de("Uno\n\nDos") == "Uno ⏎ Dos"
+
+
+def test_pause_and_play_con_su_pagina_nueva():
+    """N9.582: desde el 13-nov-2026 lleva «Buy nowDiscography» detrás de cada disco, y la semana en curso va en casillas (texto real de las cargas 51330568714 y 51333819471)."""
+    import datetime as dt
+    from scraper.config import cargar_yaml
+    from scraper.http import Respuesta
+    from scraper.lectores import leer_fuente
+    cfg = next(f for f in cargar_yaml("data/fuentes.yaml")["fuentes"] if f["id"] == "pauseandplay")
+    filas = [("Artist", "Title and release details", "Label"),
+             ("Björk", "“Björk Orkestral with the Hamrahlíð Choir” (recorded at Reykjavík’s Harpa Concert Hall on Oct. 24, 2021; Vinyl; Apple Music) Buy nowDiscography", "One Little Independent"),
+             ("Dario Marianelli", "“Wildwood: Original Motion Picture Soundtrack (Deluxe Edition)” (with two extra tracks; Apple Music) Buy nowDiscography", "Domino"),
+             ("Otro Grupo", "“Sin paréntesis”", "Sub Pop")]
+    tabla = "<table>" + "".join("<tr>" + "".join(f"<td>{x}</td>" for x in f) + "</tr>" for f in filas) + "</table>"
+    for html in (tabla, "".join(f"<div>{x}</div>" for f in filas for x in f)):
+        class Nav:
+            def get(self, url, **_):
+                return Respuesta(url, 200, f"<p>New Releases: December 18, 2026</p><p>New Releases (CDs + Vinyl)</p>{html}<p>Reissues (CDs + Vinyl)</p>")
+        r = leer_fuente(Nav(), cfg, dt.date(2026, 12, 22), dt.date(2026, 12, 1))
+        assert {(i.artista, i.titulo, i.sello) for i in r.items} == {(a, x.split("”")[0][1:], s) for a, x, s in filas[1:]}, html[:40]
+        assert {i.fecha for i in r.items} == {dt.date(2026, 12, 18)}
 
 
 def test_saving_country_music_lee_los_calendarios_de_todos_los_anios_de_la_ventana():

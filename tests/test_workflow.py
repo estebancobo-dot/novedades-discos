@@ -250,7 +250,7 @@ def test_pruebas_web_corre_en_jobs_paralelos_y_publicar_rama_reutiliza_su_result
     """N9.109-CI / N9.103-7.8: los trozos A, B, C de web.mjs y la fluidez son jobs paralelos (nada se quita), y publicar-rama
     reutiliza el resultado del navegador solo si lo unido tiene el mismo contenido que ya probó Pruebas."""
     web = _wf("pruebas.yml")["jobs"]["web"]
-    assert set(web["strategy"]["matrix"]["parte"]) == {"A", "B", "C", "fluidez", "pantallas"}
+    assert set(web["strategy"]["matrix"]["parte"]) == {"A", "B", "C", "fluidez", "pantallas", "iphone"}
     assert web["strategy"]["fail-fast"] is False
     txt = open(os.path.join(RAIZ, ".github/workflows/pruebas.yml"), encoding="utf-8").read()
     assert "WEB_PARTE=${{ matrix.parte }} node tests/e2e/web.mjs" in txt and "fluidez.cjs" in txt

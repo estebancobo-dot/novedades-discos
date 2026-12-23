@@ -368,7 +368,7 @@ def lo_mas_nuevo(f: dict, res, hoy: dt.date) -> str:
     if f.get("rol") not in ("resena", "listado", "noticia") or not (fechas or res.muestra):
         return ""
     dias = (hoy - max(fechas)).days if fechas else None
-    texto = f"lo más nuevo: {max(fechas)}" if fechas else "nada con fecha"
+    texto = f"lo más nuevo: {max(fechas)}" if fechas else "nada ya salido"
     return texto + (f" · ¿ha cambiado? {res.muestra}" if res.muestra and (dias is None or dias > int(f.get("frescura_dias") or 21)) else "")
 
 
