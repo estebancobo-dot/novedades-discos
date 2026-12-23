@@ -6,21 +6,21 @@ Ventana: del **2025-01-01** (5 meses atrás, de data/config.yaml → ventana) al
 
 | | |
 |---|---|
-| Discos en la web | **17974** (17655 publicados · 319 próximamente) |
-| Country y americana | 2329 |
+| Discos en la web | **17969** (17649 publicados · 320 próximamente) |
+| Country y americana | 2352 |
 | Folk y cantautores | 2858 |
-| Blues | 1345 |
-| Hard rock y AOR | 1598 |
-| Metal | 3618 |
-| Rock | 3278 |
-| Punk y garage | 2404 |
-| Indie y pop-rock | 4231 |
-| Synthwave y dark wave | 3510 |
-| Con subgénero | 16688 (93 %) |
-| En Bandcamp | 11348 (63 %) |
-| Aparecen en una sola fuente | 3328 (19 %) |
-| Con al menos una reseña (de los publicados) | 6897 de 17655 (39.1 %) |
-| Descartados | 13668 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
+| Blues | 1334 |
+| Hard rock y AOR | 1595 |
+| Metal | 3616 |
+| Rock | 3272 |
+| Punk y garage | 2408 |
+| Indie y pop-rock | 4223 |
+| Synthwave y dark wave | 3522 |
+| Con subgénero | 16689 (93 %) |
+| En Bandcamp | 11388 (63 %) |
+| Aparecen en una sola fuente | 3310 (18 %) |
+| Con al menos una reseña (de los publicados) | 6897 de 17649 (39.1 %) |
+| Descartados | 13699 (EP, reediciones, otro idioma, fuera de fecha, otros géneros…) |
 
 > «En Bandcamp» = MusicBrainz enlaza el disco o el artista a Bandcamp, o se ha encontrado la página del disco. La búsqueda de Bandcamp está prohibida a robots y no se usa.
 
@@ -38,44 +38,44 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 
 | Mes | Web | Lanzamientos del mundo por semana (ListenBrainz) | Radar de artistas (MusicBrainz) | Americana Highways | Americana UK | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
-| julio 2026 | **93** | 55 | 34 | 23 | 18 | 55 (59 %) |
-| agosto 2026 | **127** | 67 | 55 | 20 | 23 | 67 (53 %) |
-| septiembre 2026 | **125** | 64 | 60 | 35 | 33 | 64 (51 %) |
-| octubre 2026 | **161** | 72 | 68 | 50 | 39 | 72 (45 %) |
-| noviembre 2026 | **83** | 38 | 33 | 18 | 10 | 38 (46 %) |
-| diciembre 2026 | **38** | 17 | 16 | 6 | 6 | 17 (45 %) |
+| julio 2026 | **94** | 56 | 35 | 23 | 18 | 56 (60 %) |
+| agosto 2026 | **128** | 67 | 55 | 20 | 24 | 67 (52 %) |
+| septiembre 2026 | **127** | 65 | 61 | 36 | 34 | 65 (51 %) |
+| octubre 2026 | **170** | 73 | 70 | 56 | 40 | 73 (43 %) |
+| noviembre 2026 | **84** | 39 | 33 | 18 | 10 | 39 (46 %) |
+| diciembre 2026 | **37** | 16 | 15 | 6 | 6 | 16 (43 %) |
 
 **Folk y cantautores**
 
 | Mes | Web | Lanzamientos del mundo por semana (ListenBrainz) | Radar de artistas (MusicBrainz) | Americana UK | Year End Lists | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
-| julio 2026 | **87** | 74 | 67 | 14 | 23 | 74 (85 %) |
+| julio 2026 | **88** | 75 | 68 | 14 | 23 | 75 (85 %) |
 | agosto 2026 | **109** | 96 | 88 | 21 | 23 | 96 (88 %) |
-| septiembre 2026 | **126** | 100 | 95 | 27 | 27 | 100 (79 %) |
-| octubre 2026 | **169** | 125 | 114 | 25 | 30 | 125 (74 %) |
-| noviembre 2026 | **111** | 73 | 69 | 20 | 12 | 73 (66 %) |
+| septiembre 2026 | **125** | 99 | 94 | 26 | 27 | 99 (79 %) |
+| octubre 2026 | **169** | 124 | 114 | 25 | 30 | 124 (73 %) |
+| noviembre 2026 | **110** | 74 | 69 | 19 | 11 | 74 (67 %) |
 | diciembre 2026 | **45** | 33 | 26 | 3 | 6 | 33 (73 %) |
 
 **Blues**
 
 | Mes | Web | Lanzamientos del mundo por semana (ListenBrainz) | Radar de artistas (MusicBrainz) | Blues Blast Magazine | Wikipedia | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
-| julio 2026 | **52** | 38 | 33 | 11 | 11 | 38 (73 %) |
+| julio 2026 | **51** | 38 | 33 | 11 | 11 | 38 (75 %) |
 | agosto 2026 | **50** | 32 | 27 | 14 | 6 | 32 (64 %) |
-| septiembre 2026 | **57** | 32 | 28 | 17 | 4 | 32 (56 %) |
+| septiembre 2026 | **58** | 32 | 28 | 19 | 4 | 32 (55 %) |
 | octubre 2026 | **77** | 50 | 45 | 19 | 8 | 50 (65 %) |
-| noviembre 2026 | **48** | 23 | 18 | 12 | 5 | 23 (48 %) |
-| diciembre 2026 | **30** | 17 | 13 | 7 | 0 | 17 (57 %) |
+| noviembre 2026 | **47** | 23 | 18 | 11 | 5 | 23 (49 %) |
+| diciembre 2026 | **27** | 17 | 13 | 4 | 0 | 17 (63 %) |
 
 **Hard rock y AOR**
 
 | Mes | Web | Lanzamientos del mundo por semana (ListenBrainz) | Radar de artistas (MusicBrainz) | Loudwire | Wikipedia | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
 | julio 2026 | **49** | 37 | 34 | 17 | 8 | 37 (76 %) |
-| agosto 2026 | **75** | 37 | 31 | 8 | 4 | 40 (53 %) |
-| septiembre 2026 | **100** | 68 | 64 | 21 | 14 | 68 (68 %) |
+| agosto 2026 | **77** | 37 | 31 | 8 | 5 | 41 (53 %) |
+| septiembre 2026 | **99** | 68 | 64 | 21 | 14 | 68 (69 %) |
 | octubre 2026 | **100** | 66 | 53 | 13 | 14 | 66 (66 %) |
-| noviembre 2026 | **82** | 53 | 47 | 10 | 13 | 53 (65 %) |
+| noviembre 2026 | **82** | 53 | 47 | 11 | 13 | 53 (65 %) |
 | diciembre 2026 | **51** | 27 | 17 | 8 | 2 | 27 (53 %) |
 
 **Metal**
@@ -84,7 +84,7 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 |---|---:|---:|---:|---:|---:|---:|
 | julio 2026 | **140** | 128 | 126 | 52 | 42 | 128 (91 %) |
 | agosto 2026 | **125** | 114 | 110 | 33 | 46 | 114 (91 %) |
-| septiembre 2026 | **137** | 130 | 122 | 48 | 43 | 130 (95 %) |
+| septiembre 2026 | **136** | 129 | 122 | 47 | 43 | 129 (95 %) |
 | octubre 2026 | **199** | 187 | 180 | 66 | 60 | 187 (94 %) |
 | noviembre 2026 | **134** | 123 | 117 | 45 | 39 | 123 (92 %) |
 | diciembre 2026 | **61** | 48 | 39 | 28 | 13 | 48 (79 %) |
@@ -94,11 +94,11 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 | Mes | Web | Lanzamientos del mundo por semana (ListenBrainz) | Radar de artistas (MusicBrainz) | Year End Lists | Wikipedia | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
 | julio 2026 | **116** | 107 | 99 | 32 | 22 | 107 (92 %) |
-| agosto 2026 | **124** | 119 | 106 | 23 | 27 | 119 (96 %) |
-| septiembre 2026 | **136** | 127 | 119 | 30 | 34 | 127 (93 %) |
-| octubre 2026 | **194** | 182 | 166 | 38 | 40 | 182 (94 %) |
-| noviembre 2026 | **124** | 111 | 94 | 14 | 21 | 111 (90 %) |
-| diciembre 2026 | **87** | 83 | 72 | 1 | 6 | 83 (95 %) |
+| agosto 2026 | **123** | 118 | 105 | 23 | 26 | 118 (96 %) |
+| septiembre 2026 | **135** | 126 | 118 | 30 | 34 | 126 (93 %) |
+| octubre 2026 | **193** | 181 | 165 | 37 | 39 | 181 (94 %) |
+| noviembre 2026 | **123** | 110 | 93 | 14 | 20 | 110 (89 %) |
+| diciembre 2026 | **86** | 82 | 72 | 1 | 6 | 82 (95 %) |
 
 **Punk y garage**
 
@@ -107,9 +107,9 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 | julio 2026 | **77** | 75 | 74 | 21 | 27 | 75 (97 %) |
 | agosto 2026 | **86** | 84 | 82 | 20 | 19 | 84 (98 %) |
 | septiembre 2026 | **114** | 105 | 100 | 22 | 19 | 105 (92 %) |
-| octubre 2026 | **125** | 117 | 110 | 25 | 23 | 117 (94 %) |
-| noviembre 2026 | **98** | 89 | 84 | 29 | 17 | 89 (91 %) |
-| diciembre 2026 | **26** | 24 | 19 | 1 | 0 | 24 (92 %) |
+| octubre 2026 | **126** | 118 | 111 | 24 | 25 | 118 (94 %) |
+| noviembre 2026 | **98** | 90 | 84 | 29 | 17 | 90 (92 %) |
+| diciembre 2026 | **25** | 23 | 18 | 1 | 0 | 23 (92 %) |
 
 **Indie y pop-rock**
 
@@ -117,45 +117,45 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 |---|---:|---:|---:|---:|---:|---:|
 | julio 2026 | **133** | 114 | 109 | 23 | 32 | 114 (86 %) |
 | agosto 2026 | **152** | 135 | 127 | 39 | 32 | 135 (89 %) |
-| septiembre 2026 | **181** | 157 | 151 | 54 | 32 | 157 (87 %) |
-| octubre 2026 | **244** | 208 | 202 | 57 | 55 | 208 (85 %) |
-| noviembre 2026 | **145** | 115 | 107 | 31 | 24 | 115 (79 %) |
-| diciembre 2026 | **62** | 37 | 26 | 4 | 7 | 37 (60 %) |
+| septiembre 2026 | **181** | 155 | 149 | 53 | 33 | 155 (86 %) |
+| octubre 2026 | **243** | 206 | 200 | 56 | 53 | 206 (85 %) |
+| noviembre 2026 | **142** | 114 | 106 | 30 | 21 | 114 (80 %) |
+| diciembre 2026 | **61** | 38 | 27 | 4 | 6 | 38 (62 %) |
 
 **Synthwave y dark wave**
 
 | Mes | Web | Lanzamientos del mundo por semana (ListenBrainz) | Radar de artistas (MusicBrainz) | Radar de artistas (Deezer) | Side-Line (dark electrónico, EBM, synth, goth) | Mejor fuente sola |
 |---|---:|---:|---:|---:|---:|---:|
 | julio 2026 | **107** | 106 | 106 | 10 | 12 | 106 (99 %) |
-| agosto 2026 | **121** | 119 | 114 | 10 | 8 | 119 (98 %) |
-| septiembre 2026 | **108** | 107 | 104 | 11 | 12 | 107 (99 %) |
+| agosto 2026 | **120** | 118 | 113 | 10 | 7 | 118 (98 %) |
+| septiembre 2026 | **109** | 108 | 105 | 11 | 12 | 108 (99 %) |
 | octubre 2026 | **157** | 155 | 151 | 15 | 24 | 155 (99 %) |
-| noviembre 2026 | **92** | 86 | 83 | 13 | 19 | 86 (93 %) |
-| diciembre 2026 | **58** | 56 | 49 | 5 | 5 | 56 (97 %) |
+| noviembre 2026 | **93** | 87 | 84 | 13 | 19 | 87 (94 %) |
+| diciembre 2026 | **56** | 54 | 47 | 5 | 5 | 54 (96 %) |
 
 ### ¿Los encuentra antes?
 
-- **319 discos anunciados** que todavía no han salido ya están en la web; 7 de ellos tienen ya alguna reseña.
-- De los 6904 discos reseñados por la prensa, **5387 (78 %)** también estaban en listados, anuncios o sellos, es decir, se encuentran sin esperar a la reseña.
-- 10758 discos publicados (61 %) no tienen ninguna reseña en las fuentes leídas: son los que un lector de prensa no vería.
-- Antelación: 17974 de 17974 discos guardan la fecha en que el robot los vio por primera vez (`detectado`); con ella se mide cuántos días antes de salir se anunciaron.
+- **320 discos anunciados** que todavía no han salido ya están en la web; 7 de ellos tienen ya alguna reseña.
+- De los 6904 discos reseñados por la prensa, **5395 (78 %)** también estaban en listados, anuncios o sellos, es decir, se encuentran sin esperar a la reseña.
+- 10752 discos publicados (61 %) no tienen ninguna reseña en las fuentes leídas: son los que un lector de prensa no vería.
+- Antelación: 17969 de 17969 discos guardan la fecha en que el robot los vio por primera vez (`detectado`); con ella se mide cuántos días antes de salir se anunciaron.
 
 ### ¿Asigna bien el subgénero?
 
-No hay una referencia independiente fiable (AOTY no es legible). Como control, en los 2656 discos en los que la prensa da un género reconocible, el subgénero asignado lo incluye en **99 %** de los casos. Discos sin subgénero: **1286** (7 %).
+No hay una referencia independiente fiable (AOTY no es legible). Como control, en los 2656 discos en los que la prensa da un género reconocible, el subgénero asignado lo incluye en **99 %** de los casos. Discos sin subgénero: **1280** (7 %).
 
 Ejemplos de desacuerdo para revisar:
 
 - The Devil Makes Three – *Spirits*: prensa «Americana, bluegrass, country, folk, folk rock, punk, rock» → asignado bluegrass, contemporary-folk, punk
 - The Horrors – *Night Life*: prensa «Post-punk, gothic rock, indie rock, rock, shoegaze» → asignado indie-rock, garage-rock, goth-rock, shoegaze
 - Neosir – *Dissolve*: prensa «experimental» → asignado synthwave
-- Willie Nelson – *Oh What a Beautiful World*: prensa «Country, Outlaw Country» → asignado singer-songwriter, americana, country-pop, traditional-country
 - Wednesday 13 – *Mid Death Crisis*: prensa «Album Reviews, Alternative, Heavy Metal» → asignado punk
 - NEOSIR • TIME FRAGMENT – *NEOFRAGMENT*: prensa «experimental» → asignado synthwave
 - Melvins – *Thunderball*: prensa «Sludge metal, alternative metal, doom metal, Album Reviews, Noise Rock» → asignado doom-metal
 - Flummox – *Southern Progress*: prensa «Reviews, 2025, 4.5» → asignado experimental-rock
 - Charlie Musselwhite – *Look Out Highway*: prensa «Contemporary Blues, Album Reviews, Al Kapone» → asignado electric-blues
 - Haim – *I quit*: prensa «Soft rock» → asignado indie-rock, alternative-rock, indie-pop
+- Wolf Alice – *The Clearing*: prensa «Soft rock, Reviews» → asignado alternative-rock, indie-pop, indie-rock, shoegaze
 
 ## Calidad de los datos
 
@@ -163,19 +163,19 @@ Ejemplos de desacuerdo para revisar:
 
 | Campo | Discos | % |
 |---|---:|---:|
-| Portada | 17214 | 96 % |
-| Sello | 16036 | 89 % |
-| Número de pistas | 17180 | 96 % |
-| Fecha exacta (día) | 17130 | 95 % |
-| Idioma verificado | 16435 | 91 % |
-| Identificado en MusicBrainz | 15525 | 86 % |
-| Enlace para escuchar (Deezer, Bandcamp, Apple…) | 16803 | 93 % |
-| Subgénero | 16688 | 93 % |
+| Portada | 17230 | 96 % |
+| Sello | 16048 | 89 % |
+| Número de pistas | 17192 | 96 % |
+| Fecha exacta (día) | 17153 | 95 % |
+| Idioma verificado | 16447 | 92 % |
+| Identificado en MusicBrainz | 15575 | 87 % |
+| Enlace para escuchar (Deezer, Bandcamp, Apple…) | 16813 | 94 % |
+| Subgénero | 16689 | 93 % |
 | Al menos una reseña (todos, publicados o no) | 6904 | 38 % |
 
 ### Coherencia de la clasificación con fuentes especializadas
 
-De los **3372** discos con subgénero que vienen de una fuente especializada en una familia, **62 %** tienen al menos un subgénero de esa familia. Los demás pueden ser discos fuera de su género habitual o errores de clasificación:
+De los **3380** discos con subgénero que vienen de una fuente especializada en una familia, **62 %** tienen al menos un subgénero de esa familia. Los demás pueden ser discos fuera de su género habitual o errores de clasificación:
 
 - Sunny Bleau and The Moons – *Passion & Regrets*: fuente de blues, subgéneros indie-pop
 - moe. – *Circle of Giants*: fuente de country, subgéneros prog-rock
@@ -192,7 +192,7 @@ De los **3372** discos con subgénero que vienen de una fuente especializada en 
 
 ### Posibles duplicados para revisar
 
-Parejas del mismo artista con títulos muy parecidos que **no** se han unido: **765** (sobre 17974 discos). Pueden ser el mismo disco escrito de dos formas o discos distintos (p. ej. un directo y el de estudio):
+Parejas del mismo artista con títulos muy parecidos que **no** se han unido: **761** (sobre 17969 discos). Pueden ser el mismo disco escrito de dos formas o discos distintos (p. ej. un directo y el de estudio):
 
 - undersaken: *cope for lack of meaning - beat tape VIII* (2026-06-28) · *cope for lack of meaning - beat tape VII* (2026-06-12) — similitud 0.99
 - undersaken: *cope for lack of meaning - beat tape VII* (2026-06-12) · *cope for lack of meaning - beat tape VI* (2026-06-10) — similitud 0.99
@@ -261,57 +261,57 @@ Errores y su causa:
 
 ## Discos por familia y subgénero
 
-### Country y americana · 2329 discos
+### Country y americana · 2352 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
-| Country | Country actual (pop, Nashville) | 148 |
-| Country | Country tradicional y honky-tonk | 52 |
-| Country | Outlaw y red dirt | 35 |
-| Country | Country-rock | 142 |
-| Americana | Americana y roots | 741 |
-| Americana | Alt-country | 234 |
+| Country | Country actual (pop, Nashville) | 146 |
+| Country | Country tradicional y honky-tonk | 49 |
+| Country | Outlaw y red dirt | 59 |
+| Country | Country-rock | 143 |
+| Americana | Americana y roots | 754 |
+| Americana | Alt-country | 230 |
 | Bluegrass | Bluegrass y old-time | 270 |
-| — | *sin subgénero* | 857 |
+| — | *sin subgénero* | 867 |
 
 ### Folk y cantautores · 2858 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
-| Folk | Folk | 1907 |
-| Folk | Indie folk y folk-pop | 577 |
-| Folk | Folk-rock | 351 |
-| Cantautores | Cantautores | 886 |
+| Folk | Folk | 1899 |
+| Folk | Indie folk y folk-pop | 578 |
+| Folk | Folk-rock | 350 |
+| Cantautores | Cantautores | 894 |
 | — | *sin subgénero* | 0 |
 
-### Blues · 1345 discos
+### Blues · 1334 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
-| Blues | Blues-rock | 310 |
+| Blues | Blues-rock | 308 |
 | Blues | Blues eléctrico | 115 |
 | Blues | Blues acústico y tradicional | 103 |
-| Blues | Soul-blues y R&B | 427 |
-| — | *sin subgénero* | 300 |
+| Blues | Soul-blues y R&B | 428 |
+| — | *sin subgénero* | 291 |
 
-### Hard rock y AOR · 1598 discos
+### Hard rock y AOR · 1595 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
-| AOR y melodic | AOR y melodic rock | 127 |
-| Hard rock | Hard rock clásico | 644 |
-| Hard rock | Hard rock actual | 46 |
+| AOR y melodic | AOR y melodic rock | 128 |
+| Hard rock | Hard rock clásico | 643 |
+| Hard rock | Hard rock actual | 47 |
 | Hard rock | Glam y sleaze | 106 |
-| Hard rock | Southern rock | 80 |
-| Hard rock | Stoner y desert rock | 199 |
-| Prog | Rock progresivo | 510 |
-| — | *sin subgénero* | 90 |
+| Hard rock | Southern rock | 79 |
+| Hard rock | Stoner y desert rock | 197 |
+| Prog | Rock progresivo | 507 |
+| — | *sin subgénero* | 91 |
 
-### Metal · 3618 discos
+### Metal · 3616 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
-| Clásico | Heavy y power metal | 696 |
+| Clásico | Heavy y power metal | 700 |
 | Clásico | Thrash y groove | 270 |
 | Clásico | Sinfónico, gótico y folk metal | 243 |
 | Extremo | Death metal | 857 |
@@ -320,53 +320,53 @@ Errores y su causa:
 | Extremo | Grindcore | 168 |
 | Moderno | Metal progresivo | 306 |
 | Moderno | Metalcore y deathcore | 436 |
-| Moderno | Metal alternativo y nu metal | 410 |
+| Moderno | Metal alternativo y nu metal | 411 |
 | Moderno | Post-metal | 121 |
-| — | *sin subgénero* | 96 |
+| — | *sin subgénero* | 93 |
 
-### Rock · 3278 discos
+### Rock · 3272 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
-| Rock | Rock alternativo y grunge | 1322 |
-| Rock | Rock clásico | 128 |
-| Rock | Psicodélico, space rock y krautrock | 867 |
+| Rock | Rock alternativo y grunge | 1319 |
+| Rock | Rock clásico | 127 |
+| Rock | Psicodélico, space rock y krautrock | 862 |
 | Rock | Post-rock y math rock | 334 |
-| Rock | Art rock, noise rock y experimental | 1206 |
+| Rock | Art rock, noise rock y experimental | 1205 |
 | — | *sin subgénero* | 0 |
 
-### Punk y garage · 2404 discos
+### Punk y garage · 2408 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
-| Punk | Punk | 850 |
-| Punk | Hardcore | 365 |
-| Punk | Post-hardcore y emo | 457 |
+| Punk | Punk | 846 |
+| Punk | Hardcore | 364 |
+| Punk | Post-hardcore y emo | 456 |
 | Punk | Pop-punk | 237 |
-| Punk | Post-punk | 604 |
-| Garage | Garage y rock and roll | 482 |
+| Punk | Post-punk | 601 |
+| Garage | Garage y rock and roll | 488 |
 | — | *sin subgénero* | 0 |
 
-### Indie y pop-rock · 4231 discos
+### Indie y pop-rock · 4223 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
-| Indie | Indie rock | 2276 |
-| Indie | Indie pop | 1629 |
-| Indie | Shoegaze y dream pop | 682 |
-| Indie | Pop-rock y power pop | 618 |
-| Indie | New wave | 202 |
+| Indie | Indie rock | 2282 |
+| Indie | Indie pop | 1631 |
+| Indie | Shoegaze y dream pop | 672 |
+| Indie | Pop-rock y power pop | 613 |
+| Indie | New wave | 201 |
 | — | *sin subgénero* | 0 |
 
-### Synthwave y dark wave · 3510 discos
+### Synthwave y dark wave · 3522 discos
 
 | Grupo | Subgénero | Discos |
 |---|---|---:|
-| Synth | Synth-pop y electropop | 566 |
-| Synth | Synthwave y retrowave | 2089 |
-| Synth | Darkwave y coldwave | 481 |
+| Synth | Synth-pop y electropop | 553 |
+| Synth | Synthwave y retrowave | 2096 |
+| Synth | Darkwave y coldwave | 496 |
 | Synth | EBM e industrial | 691 |
-| Synth | Rock gótico y deathrock | 232 |
+| Synth | Rock gótico y deathrock | 230 |
 | — | *sin subgénero* | 3 |
 
 ## Fuentes
@@ -376,43 +376,43 @@ Errores y su causa:
 | Saving Country Music – Release Radar | ✅ funciona | 3 | 722 | — | 479 | 146 |
 | Saving Country Music – reseñas | ✅ funciona | 11 | 2 | — | 42 | 8 |
 | Saving Country Music – noticias | ⚠️ leyó entradas y ninguna encaja | 31 | 0 | — | 35 | 3 |
-| Whiskey Riff | ✅ funciona | 95 | 1 | — | 105 | 21 |
-| Americana UK | ✅ funciona | 28 | 26 | — | 943 | 246 |
+| Whiskey Riff | ✅ funciona | 95 | 1 | — | 106 | 21 |
+| Americana UK | ✅ funciona | 28 | 26 | — | 944 | 246 |
 | Twangville | ✅ funciona | 3 | 1 | — | 92 | 11 |
 | Country Standard Time – CD releases | ✅ funciona | 1 | 17 | — | 14 | 5 |
 | No Depression | ✅ funciona | 3 | 18 | 8 / 5 | 227 | 5 |
-| KLOF Mag (antes Folk Radio UK) | ✅ funciona | 14 | 11 | — | 360 | 69 |
-| Glide Magazine | ✅ funciona | 2 | 87 | 48 / 39 | 406 | 0 |
-| Americana Highways | ✅ funciona | 15 | 10 | — | 957 | 352 |
+| KLOF Mag (antes Folk Radio UK) | ✅ funciona | 14 | 11 | — | 369 | 69 |
+| Glide Magazine | ✅ funciona | 2 | 87 | 48 / 39 | 407 | 0 |
+| Americana Highways | ✅ funciona | 15 | 10 | — | 958 | 352 |
 | Heavy Harmonies – New Additions | ✅ funciona | 1 | 300 | — | 204 | 92 |
 | MelodicRock.com | ✅ funciona | 10 | 6 | — | 6 | 1 |
 | Fireworks Magazine – reseñas del número actual | ✅ funciona | 1 | 9 | — | 8 | 1 |
 | Angelic Warlord – Release Dates | ✅ funciona | 1 | 184 | — | 28 | 8 |
-| Get Ready to ROCK! | ✅ funciona | 35 | 20 | — | 106 | 23 |
-| Loudwire – Hard Rock + Metal Release Calendar | ✅ funciona | 2 | 2097 | — | 1594 | 142 |
+| Get Ready to ROCK! | ✅ funciona | 35 | 20 | — | 107 | 23 |
+| Loudwire – Hard Rock + Metal Release Calendar | ✅ funciona | 2 | 2097 | — | 1593 | 142 |
 | Metal Planet Music | ✅ funciona | 67 | 2 | — | 199 | 9 |
 | Louder (Classic Rock / Prog) – reseñas | ✅ funciona | 2 | 17 | 4 / 13 | 22 | 0 |
-| Pause & Play – On the CD Front | ⚠️ leyó entradas y ninguna encaja | 4 | 0 | — | 1071 | 57 |
-| Wikipedia – List of albums | ✅ funciona | 5 | 3606 | — | 2332 | 98 |
+| Pause & Play – On the CD Front | ⚠️ leyó entradas y ninguna encaja | 4 | 0 | — | 1074 | 57 |
+| Wikipedia – List of albums | ✅ funciona | 5 | 3606 | — | 2339 | 98 |
 | Pitchfork – guía de próximos discos | ✅ funciona | 1 | 39 | — | 28 | 1 |
 | The Line of Best Fit – Album release schedule | ✅ funciona | 1 | 80 | — | 42 | 0 |
 | Any Decent Music – agregador de crítica | ✅ funciona | 3 | 48 | — | 14 | 0 |
 | Bandcamp Daily – Essential Releases | ⚠️ leyó entradas y ninguna encaja | 1 | 0 | — | 80 | 2 |
 | Stereogum – Album of the Week | ✅ funciona | 40 | 40 | 31 / 9 | 32 | 0 |
 | Blues Blast Magazine – reseñas | ✅ funciona | 30 | 25 | — | 451 | 243 |
-| Blues Rock Review | ✅ funciona | 50 | 10 | 0 / 2 | 185 | 38 |
+| Blues Rock Review | ✅ funciona | 50 | 10 | 0 / 2 | 176 | 29 |
 | Dying Scene (punk) | ✅ funciona | 30 | 1 | — | 23 | 7 |
 | Punktastic – reseñas (punk, emo, hardcore) | ✅ funciona | 20 | 6 | — | 143 | 5 |
-| The Line of Best Fit – reseñas (indie) | ✅ funciona | 20 | 775 | 142 / 7 | 364 | 15 |
-| The Quietus | ✅ funciona | 96 | 29 | — | 329 | 14 |
+| The Line of Best Fit – reseñas (indie) | ✅ funciona | 20 | 775 | 142 / 7 | 365 | 14 |
+| The Quietus | ✅ funciona | 96 | 29 | — | 332 | 14 |
 | Side-Line (dark electrónico, EBM, synth, goth) | ✅ funciona | 300 | 61 | — | 377 | 48 |
 | Angry Metal Guy – reseñas | ✅ funciona | 60 | 34 | — | 1107 | 45 |
 | Distorted Sound – reseñas | ✅ funciona | 30 | 20 | — | 706 | 16 |
 | Louder Than War (punk, post-punk, indie) | ✅ funciona | 62 | 6 | — | 404 | 72 |
 | Psychedelic Baby Magazine (psicodelia, garage, prog) | ✅ funciona | 38 | 2 | — | 57 | 16 |
-| Radar de artistas (MusicBrainz) | ✅ funciona | 0 | 518 | — | 14002 | 80 |
-| Lanzamientos del mundo por semana (ListenBrainz) | ✅ funciona | 0 | 594 | — | 14948 | 850 |
-| Radar de artistas (Deezer) | ✅ funciona | 0 | 105 | — | 1966 | 238 |
+| Radar de artistas (MusicBrainz) | ✅ funciona | 0 | 518 | — | 14009 | 78 |
+| Lanzamientos del mundo por semana (ListenBrainz) | ✅ funciona | 0 | 594 | — | 14957 | 851 |
+| Radar de artistas (Deezer) | ✅ funciona | 0 | 105 | — | 1963 | 234 |
 | New West Records – Recent Releases | ⚠️ sin discos | 0 | 0 | — | 30 | 6 |
 | Oh Boy Records – New Releases | ⚠️ sin discos | 0 | 0 | — | 7 | 1 |
 | Frontiers – New Releases | ✅ funciona | 0 | 8 | — | 9 | 4 |
@@ -427,8 +427,8 @@ Errores y su causa:
 | Rush On Rock – The best melodic rock albums | ✅ funciona | 2 | 20 | — | 20 | 0 |
 | Classic Rock (Louder) – 50 best rock albums | ✅ funciona | 1 | 50 | — | 49 | 2 |
 | Get Ready to ROCK! – Reviewer Selections | ✅ funciona | 2 | 10 | — | 9 | 0 |
-| Year End Lists – listas de discos del año (Mojo, Uncut, Decibel, AllMusic, Clash…) | ✅ funciona | 17 | 14679 | — | 1899 | 73 |
-| Shfl – selección de músicos y críticos | ✅ funciona | 2 | 40 | — | 28 | 0 |
+| Year End Lists – listas de discos del año (Mojo, Uncut, Decibel, AllMusic, Clash…) | ✅ funciona | 17 | 14679 | — | 1908 | 73 |
+| Shfl – selección de músicos y críticos | ✅ funciona | 2 | 40 | — | 29 | 0 |
 | Roots Music Report – Top Blues Album Chart del año | ✅ funciona | 1 | 50 | — | 37 | 0 |
 | Roots Music Report – Top Country Album Chart del año | ✅ funciona | 1 | 50 | — | 22 | 0 |
 | Roots Music Report – Top Folk Album Chart del año | ✅ funciona | 1 | 50 | — | 17 | 0 |
@@ -438,7 +438,7 @@ Errores y su causa:
 | Synthpop Fanatic – The 25 best synthpop albums | ✅ funciona | 2 | 50 | — | 46 | 2 |
 | Post-Punk.com – The best of the year | ✅ funciona | 1 | 35 | — | 24 | 0 |
 | Bandcamp (comprobar si sigue bloqueado) | ✅ responde | 0 | 0 | — | 0 | 0 |
-| Ultimate Classic Rock – New Music Releases (calendario anual) | ✅ funciona | 2 | 705 | — | 329 | 137 |
+| Ultimate Classic Rock – New Music Releases (calendario anual) | ✅ funciona | 2 | 705 | — | 326 | 134 |
 | Burning Minds / Art of Melody Music – lanzamientos (AOR, melodic rock, westcoast) | ✅ funciona | 1 | 4 | — | 4 | 3 |
 | Folking.com – reseñas (folk) | ✅ funciona | 13 | 10 | — | 222 | 91 |
 
@@ -452,7 +452,7 @@ Carga 51190964212-1 · rama main.
 
 | Motivo | Discos |
 |---|---:|
-| clasificación | 5158 |
+| clasificación | 5148 |
 | otro género | 2379 |
 | tipo excluido | 1620 |
 | no es un disco de un artista | 1211 |
@@ -466,9 +466,9 @@ Carga 51190964212-1 · rama main.
 | idioma spa | 150 |
 | alfabeto no latino | 129 |
 | idioma ita | 121 |
+| no es un disco | 116 |
 | idioma jpn | 94 |
 | fuera de la ventana | 75 |
-| no es un disco | 75 |
 | idioma por | 53 |
 | idioma pol | 52 |
 | idioma swe | 44 |
