@@ -191,7 +191,7 @@ function pintarRanking(lista, main) {
   const r = DATOS.imprescindible || { nota: 8, resenas: 3 };
   const boton = (p, txt) => `<button data-periodo="${p}" aria-pressed="${estado.periodo === p}">${txt}</button>`;
   const selAnio = selectorAnio();
-  main.innerHTML = `<section class="semana" data-seccion="ranking"><h2 class="barra-lista"><span>${esc(titulo)}</span><button class="abre-leyenda" aria-haspopup="dialog" aria-label="${esc(t("leyenda.abrir"))}" title="${esc(t("leyenda.abrir"))}">ⓘ</button>${botonesVista()}</h2>
+  main.innerHTML = `<section class="semana" data-seccion="ranking"><h2 class="barra-lista"><span>${esc(titulo)}</span><button class="abre-leyenda" aria-haspopup="dialog" aria-label="${esc(t("leyenda.abrir"))}" title="${esc(t("leyenda.abrir"))}"><i class="ico-i" aria-hidden="true">i</i></button>${botonesVista()}</h2>
     <div class="periodos" role="group" aria-label="${t("mejores.periodo")}">
       ${selAnio}${boton("anio", t("mejores.anio"))}${boton("mes", t("mejores.mes"))}${boton("semana", t("mejores.semana"))}
       ${estado.periodo === "mes" ? `<label class="orden"><span class="sr">${t("mejores.mes")}</span><select id="mesRanking">${meses.slice().reverse().map(m =>

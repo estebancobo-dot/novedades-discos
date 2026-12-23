@@ -263,6 +263,13 @@ function pintar() {
   VISTAS.actual = { k, f, ver: VISTAS.ver, ok: !VISTAS.espera && !VISTAS.parcial, tandas: estado.tandas, dep: depVista(), seq: VISTAS.seq };
   avisarFallo();
 }
+// N9.607: «TEN» enseñaba 30 discos («Everyone for Ten Minutes», «Tennis»…) antes que «TEN – TEN». Primero lo que se llama justo así, luego las palabras enteras
+function primeroLoExacto(ds, q) {
+  const limpio = x => norm(x).replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/^the /, ""), b = limpio(q); if (!b) return ds;
+  const palabras = b.split(" "), nivel = d => { const a = limpio(d.artista), x = limpio(d.titulo), todo = ` ${a} ${x} `;
+    return a + " " + x === b || x + " " + a === b ? 0 : a === b || x === b ? 1 : palabras.every(p => todo.includes(` ${p} `)) ? 2 : 3; };
+  const n = new Map(ds.map(d => [d, nivel(d)])); return ds.sort((x, y) => n.get(x) - n.get(y));
+}
 function pintarVista() {
   TURNO_PINTADO++;
   PRIORITARIAS = 4; ALTAS = 0;
@@ -352,7 +359,7 @@ function pintarVista() {
     // N9.494: dentro de cada mes el orden se decide con TODOS sus discos, no con los pintados: si no, cada tanda recolocaba las tarjetas que ya se estaban viendo
     const mesDe = d => (d.fecha > HOY ? "p" : "") + d.fecha.slice(0, 7), porMes = new Map();
     if (porMeses) for (const d of [...lista].sort((a, b) => ((a.fecha > HOY) - (b.fecha > HOY)) || (a.fecha > HOY ? a.fecha.localeCompare(b.fecha) : b.fecha.localeCompare(a.fecha)))) { const m = mesDe(d); if (!porMes.has(m)) porMes.set(m, []); porMes.get(m).push(d); }
-    const orden = porMeses ? [...porMes.values()].flatMap(ds => ordenFama(ds)) : ordenFama([...lista]);
+    const orden = porMeses ? [...porMes.values()].flatMap(ds => ordenFama(ds)) : primeroLoExacto(ordenFama([...lista]), estado.q);
     const vis = orden.slice(0, estado.tandas * DISCOS_POR_TANDA);
     let cuerpo;
     if (porMeses) {
@@ -385,7 +392,7 @@ function pintarVista() {
     // 1. Esta semana (la última semana con discos publicados)
     if (claves.length) {
       const k0 = claves[0], ds = ordenSemana(semanas.get(k0));
-      html += `<section class="semana" data-seccion="semana" data-mes="${k0.slice(0, 7)}"><h2 class="barra-lista"><span>${tituloSemana(k0)}<small class="b-cuantos">${t("inicio.semana_del", { fecha: fechaCorta(k0) })} · <span class="nb">${t("discos.n", { n: ds.length })}</span></small></span><button class="abre-leyenda" aria-haspopup="dialog" aria-label="${esc(t("leyenda.abrir"))}" title="${esc(t("leyenda.abrir"))}">ⓘ</button>${verTodo({ desde: k0, hasta: finSemana(k0), orden: "fecha" })}${botonesVista()}</h2>
+      html += `<section class="semana" data-seccion="semana" data-mes="${k0.slice(0, 7)}"><h2 class="barra-lista"><span>${tituloSemana(k0)}<small class="b-cuantos">${t("inicio.semana_del", { fecha: fechaCorta(k0) })} · <span class="nb">${t("discos.n", { n: ds.length })}</span></small></span><button class="abre-leyenda" aria-haspopup="dialog" aria-label="${esc(t("leyenda.abrir"))}" title="${esc(t("leyenda.abrir"))}"><i class="ico-i" aria-hidden="true">i</i></button>${verTodo({ desde: k0, hasta: finSemana(k0), orden: "fecha" })}${botonesVista()}</h2>
         <p class="sub-semana">${t("inicio.semana_del", { fecha: fechaLarga(k0) })} · ${t("discos.n", { n: ds.length })}</p>
         ${rejillaFama(ds)}</section>`;
     }

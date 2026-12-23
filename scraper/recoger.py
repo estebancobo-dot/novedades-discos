@@ -111,7 +111,7 @@ def guardar_lectura(carpeta: str, res: ResultadoFuente, huella: str) -> None:
                  {"leida": res.leida, "huella": huella,
                   "estado": res.estado, "detalle": res.detalle, "paginas": res.paginas, "items": items,
                   "fin": res.fin, "fecha_min": _iso(res.fecha_min), "leidas": res.leidas, "duplicados": res.duplicados,
-                  "anteriores": res.anteriores, "aviso": res.aviso},
+                  "anteriores": res.anteriores, "aviso": res.aviso, "muestra": res.muestra},
                  ensure_ascii=False)
 
 
@@ -135,7 +135,7 @@ def cargar_lectura(carpeta: str, id_: str, huella: str, horas: float) -> Resulta
         fmin = dt.date.fromisoformat(d["fecha_min"]) if d.get("fecha_min") else None
         return ResultadoFuente(id_, d["estado"], d.get("detalle", ""), d.get("paginas", 0), items, d.get("fin", ""), fmin,
                                duplicados=int(d.get("duplicados") or 0), aviso=d.get("aviso") or "", leidas=int(d.get("leidas") or 0),
-                               anteriores=int(d.get("anteriores") or 0), leida=d["leida"])
+                               anteriores=int(d.get("anteriores") or 0), leida=d["leida"], muestra=d.get("muestra") or "")
     except (ValueError, KeyError, TypeError, OSError):
         return None          # lectura guardada dañada o de otra versión: se vuelve a leer
 
@@ -357,10 +357,20 @@ def fase_leer(c):
         estado["fuentes"][f["id"]]["historial_items"] = hist
         estado["fuentes"][f["id"]]["historial_leida"] = res.leida or contada
         estado["fuentes"][f["id"]]["historial_aporta"] = (previo.get(f["id"]) or {}).get("historial_aporta") or []      # N9.103-1.6
-        log(f"  {res.estado} · {len(res.items)} items · {res.detalle.strip()[:120]}")
+        log(f"  {res.estado} · {len(res.items)} items · {' · '.join(x for x in (res.detalle.strip()[:120], res.aviso[:300], lo_mas_nuevo(f, res, hoy)) if x)}")
         items.extend(res.items)
     estado["bloqueadas_nuevas"] = bloqueadas_nuevas(estado["fuentes"], previo)      # N9.81-A16: lo dice el aviso de fin de carga
     c.estado, c.items, c.lecturas, c.p_estado_prev = estado, items, lecturas, p_estado_prev
+
+def lo_mas_nuevo(f: dict, res, hoy: dt.date) -> str:
+    """N9.608 (mensaje 513): «ok · 432 items» no decía que lo último era de hace un mes. Fecha de lo más nuevo ya salido y, si es viejo, cómo empieza la página."""
+    fechas = [x for i in res.items if (x := i.fecha_publicacion or i.fecha) and x <= hoy]
+    if f.get("rol") not in ("resena", "listado", "noticia") or not (fechas or res.muestra):
+        return ""
+    dias = (hoy - max(fechas)).days if fechas else None
+    texto = f"lo más nuevo: {max(fechas)}" if fechas else "nada con fecha"
+    return texto + (f" · ¿ha cambiado? {res.muestra}" if res.muestra and (dias is None or dias > int(f.get("frescura_dias") or 21)) else "")
+
 
 def fase_agrupar(c):
     """Fase 2: limpia los items, separa listas anuales y menciones, agrupa por disco y descarta lo que la fuente ya dice que no vale."""
@@ -579,6 +589,13 @@ def fase_enriquecer(c):
         mb.guardar()
     c.bc, c.hilos, c.mb, c.seg_mb = bc, hilos, mb, seg_mb
 
+def sencillo_previo(m: dict, fecha_fuente: dt.date | None, dias: int) -> bool:
+    """N9.603: MusicBrainz solo tiene el sencillo que se llama como el álbum: salió semanas antes que el disco que anuncia la fuente («Arion – Like The
+    Phoenix I Will Rise», 17-ene y 28-feb). Si las fechas casi coinciden, es de verdad un sencillo."""
+    f, exacta = _fecha_mb(m.get("primera_fecha"))
+    return (m.get("tipo") or "").lower() == "single" and bool(f and exacta and fecha_fuente) and (fecha_fuente - f).days >= dias
+
+
 def fase_reglas(c):
     """Fase 4: fecha definitiva y reglas (ventana, tipo, idioma, alfabeto) que dejan el disco o lo descartan."""
     bc, config, descartados, desde, discos, hasta, hoy, margen, por_id, rec, reglas = c.bc, c.config, c.descartados, c.desde, c.discos, c.hasta, c.hoy, c.margen, c.por_id, c.rec, c.reglas
@@ -601,6 +618,9 @@ def fase_reglas(c):
         # casi seguro es otro disco con el mismo título (p. ej. un debut homónimo).
         if fmb_fin and fmb_fin < desde - margen and d["fecha_fuente"] and d["fecha_fuente"] >= desde - margen \
                 and normalizar(grupo[0].titulo) == normalizar(grupo[0].artista):
+            d["mb"], m, d["mb_artistas"] = None, {}, d.get("mb_artistas")
+            fmb, exacta_mb, fmb_fin = None, False, None
+        if sencillo_previo(m, d["fecha_fuente"], int(reglas.get("dias_adelanto", 21))):
             d["mb"], m, d["mb_artistas"] = None, {}, d.get("mb_artistas")
             fmb, exacta_mb, fmb_fin = None, False, None
         relleno = fmb and (fmb.month, fmb.day) == (1, 1) and d["fecha_fuente"] and d["fecha_fuente"].year == fmb.year      # N9.593: «1 de enero» es «este año»

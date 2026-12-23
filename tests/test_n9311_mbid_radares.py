@@ -139,3 +139,21 @@ def test_aviso_si_una_fase_tarda_mucho_mas_que_la_ultima_vez():
     from scraper.pipeline import aviso_lentitud
     assert aviso_lentitud("recoger", 5 * 3600, 2955) == "recoger lleva 300 min y la última vez tardó 49"
     assert aviso_lentitud("recoger", 3000, 2955) is None and aviso_lentitud("web", 90, 30) is None and aviso_lentitud("x", 9999, None) is None
+
+
+def test_el_sencillo_que_se_llama_como_el_album_no_ocupa_su_sitio(tmp_path):
+    """N9.603: «Arion – Like The Phoenix I Will Rise» (febrero de 2025) se quitaba porque MusicBrainz solo tenía su sencillo de enero."""
+    import datetime as dt
+
+    from scraper.musicbrainz import MusicBrainz
+    from scraper.recoger import sencillo_previo
+    from scraper.volcado_mb import Indice, indexar
+    m = {"tipo": "Single", "primera_fecha": "2025-01-17"}
+    assert sencillo_previo(m, dt.date(2025, 2, 28), 21)
+    assert not sencillo_previo(m, dt.date(2025, 1, 24), 21) and not sencillo_previo(m, None, 21)           # casi el mismo día, o sin fecha: es un sencillo
+    assert not sencillo_previo({**m, "tipo": "Album"}, dt.date(2025, 2, 28), 21) and not sencillo_previo({**m, "primera_fecha": "2025"}, dt.date(2025, 2, 28), 21)
+    rg = lambda i, tipo: {"id": i, "title": "Bandoneon", "primary-type": tipo, "first-release-date": "2025-01-17", "artist-credit": [{"name": "Azar", "artist": {"id": "a1", "name": "Azar"}}]}
+    mb = MusicBrainz(None, str(tmp_path / "mb.json"), local=Indice(indexar([rg("s", "Single")])))
+    assert mb.buscar("Azar", "Bandoneon", completar=False)["rg"] == "s"
+    mb.local = Indice(indexar([rg("s", "Single"), rg("d", "Album")]))                                      # el volcado siguiente ya trae el álbum
+    assert mb.buscar("Azar", "Bandoneon", completar=False)["rg"] == "d"

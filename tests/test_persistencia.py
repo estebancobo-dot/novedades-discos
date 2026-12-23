@@ -208,6 +208,27 @@ def test_una_ejecucion_manual_no_pisa_la_carga_completa_a_medias(entorno, monkey
     assert llamadas[0] == "scraper.enriquecer" and "scraper.recoger" not in llamadas
 
 
+def test_una_carga_de_fuentes_sueltas_cortada_por_tiempo_sigue_donde_iba(entorno, monkeypatch):
+    """N9.601: la relectura de 31 fuentes se paró en `portadas` y, al relanzarse sola, volvió a empezar por leer las revistas."""
+    _, manual = entorno
+    llamadas, pide = [], ["--solo=louder,tlobf", "--fechas=2025-01-01:2026-12-31"]
+    monkeypatch.setattr(pipeline, "punto_de_control", lambda msg, p, cfg=None: True)
+    correr = lambda corta: lambda argv, espera=90: llamadas.append(argv[4]) or (75 if corta and argv[4] == "scraper.portadas" else 0)
+    monkeypatch.setattr(pipeline, "_correr", correr(True))
+    assert pipeline.main(pide) == 75 and llamadas[0] == "scraper.recoger" and llamadas[-1] == "scraper.portadas"
+    for otro in (["--solo=louder"], [*pide, "--nueva"]):                    # otra petición, o pedir empezar de nuevo: desde el principio
+        antes = manual.read_text()
+        llamadas.clear()
+        pipeline.main(otro)
+        assert llamadas[0] == "scraper.recoger", otro
+        manual.write_text(antes)
+    monkeypatch.setattr(pipeline, "_correr", correr(False))
+    llamadas.clear()
+    assert pipeline.main(pide) == 0 and llamadas[0] == "scraper.portadas" and "scraper.recoger" not in llamadas
+    llamadas.clear()
+    assert pipeline.main(pide) == 0 and llamadas[0] == "scraper.recoger", "si ya terminó, volver a pedirlo es una carga nueva"
+
+
 def test_parada_por_tiempo_deja_estado_parcial_codigo_75_y_la_diaria_continua(entorno, monkeypatch):
     estado, _ = entorno
     puntos = []

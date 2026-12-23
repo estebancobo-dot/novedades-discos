@@ -28,6 +28,7 @@ from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
 from .portadas import _portadas, compactar, compactar_portada, es_nuestra, hosts_imagen, portada_permitida, tono
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, regenerar_previa
+from ..portadas import hacer_miniaturas
 from ..resenas import cargar_medios, deduplicar_medios
 from .resenas import cita, es_destacado, etiquetas_visibles, listas_con_foto, listas_por_medio, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
 
@@ -106,6 +107,7 @@ def main():
     if "--previa" in sys.argv:
         return regenerar_previa()
     config = cargar_config()
+    hacer_miniaturas(config)                    # N9.595: ninguna portada se publica sin su miniatura
     tax = cargar_yaml(config["rutas"]["taxonomia"])
     with open(comun.ruta(config["rutas"]["discos"]), encoding="utf-8") as f:
         discos = json.load(f)

@@ -402,13 +402,15 @@ async function abrirFicha(id) {
     new URL(`d/${enc(d.id)}.html`, location.origin + location.pathname).href);
   dlg.querySelectorAll("[data-reintentar-disco]").forEach(b => { b.onclick = () => abrirFicha(d.id); });
   if ($("#fCal", dlg)) $("#fCal", dlg).onclick = () => icsDisco(d);
-  ponerSaltos(dlg, [["#fOir", t("ficha.escuchar")], ["#fCritica", t("salto.critica")], ["#fCanciones", t("ficha.canciones")], ["#fRelacionados", t("salto.parecidos")]]);
+  ponerSaltos(dlg, [["#fOir", t("ficha.escuchar")], ["#fCritica:not(.vacia)", t("salto.critica")], ["#fCanciones", t("ficha.canciones")], ["#fRelacionados", t("salto.parecidos")]]);
   // artista y sello: cierran la ficha y filtran todos sus discos (sin límite de fechas)
   const filtrarPor = (campo, valor) => {
+    if (campo === "artista" && estado.artista && claveArtista(estado.artista) === claveArtista(valor)) { cerrarFicha(); return; }      // ya se está en su página
+    const y = scrollY; if (location.hash) nuevoPaso();      // N9.605: el disco conserva su paso: «atrás» vuelve a él y no directamente a la lista
     Object.assign(estado, sinFiltros(), { desde: "", hasta: "", milista: false, orden: "fecha" });
     if (campo === "sub") estado.subs = new Set([valor]); else estado[campo] = valor;
     $("#q").value = estado.q;
-    FICHA_EN_HISTORIAL = false;          // el paso de la ficha pasa a ser el del listado filtrado (sin volver atrás)
+    FICHA_EN_HISTORIAL = false; VISTAS.yPrevio = y;
     dlg.close(); actualizar(); window.scrollTo({ top: 0 });
     if (campo !== "artista") toast(t(campo === "q" ? "ficha.discos_de" : campo === "sub" ? "ficha.discos_sub" : "ficha.discos_sello",
       { nombre: campo === "sub" ? nombreSub(valor) : valor }));

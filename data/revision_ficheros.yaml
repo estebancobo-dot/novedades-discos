@@ -35,11 +35,11 @@ bloques:
     scraper/idioma.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Usa py3langid (4,5 MB, sin red); probado también lingua (292 MB): mismos aciertos y siete veces más lento", tareas: []}
     scraper/lectores.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "API de WordPress y products.json de Shopify oficiales; los RSS se leen a mano con BeautifulSoup y existe feedparser", tareas: [N9.512]}
     scraper/radar.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "API oficiales. Los tres radares calculan por separado los mismos artistas de interés y releen discos.json entero cada vez; corregido el guardado de Deezer", tareas: [N9.511, N9.513]}
-    scraper/recoger.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Reglas propias del proyecto en 6 fases; las fases se pasan unas 30 variables sueltas. No hay producto que lo haga", tareas: [N9.513]}
+    scraper/recoger.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Reglas propias del proyecto en 6 fases; las fases se pasan unas 30 variables sueltas. No hay producto que lo haga", tareas: [N9.599, N9.513]}
   "3. Enriquecer e identificar":
     data/config.yaml: {leido: 2026-12-22, veredicto: simplificar, alternativa: "723 líneas; muchos comentarios cuentan la historia en vez de explicar el valor. Las caducidades están repartidas entre varias secciones", tareas: [N9.413]}
     scraper/config.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "PyYAML; 47 líneas", tareas: []}
-    scraper/enriquecer.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "API oficiales. Un solo fichero lleva siete servicios y repite la misma caché en cada uno; existen clientes hechos (python3-discogs-client, pylast), pero no llevan nuestro ritmo ni la caché. iTunes está apagado por bloqueo", tareas: [N9.413]}
+    scraper/enriquecer.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "API oficiales. Un solo fichero lleva siete servicios y repite la misma caché en cada uno; existen clientes hechos (python3-discogs-client, pylast), pero no llevan nuestro ritmo ni la caché. iTunes está apagado por bloqueo", tareas: [N9.599, N9.413]}
     scraper/musicbrainz.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "API oficial con caché e índice propio; existe musicbrainzngs, pero no usa el volcado. Corregido: la fecha de un disco encontrado no se actualizaba nunca", tareas: [N9.514]}
     scraper/popularidad.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "API de ListenBrainz; reglas propias de caducidad, 49 líneas", tareas: []}
     scraper/referencia_wikipedia.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "56 líneas; saca la lista de discos conocidos de lo ya leído", tareas: []}
@@ -138,7 +138,7 @@ bloques:
     scraper/informe.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Datasette o Evidence para mirar los datos; el informe repite cuentas que ya hace validar", tareas: [N9.103-7.10, N9.493]}
     scraper/probar.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "herramienta manual para ajustar una fuente", tareas: [N9.523]}
     scraper/tareas.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "GitHub Projects; se queda porque falla si una tarea no dice cómo se comprueba", tareas: [N9.522]}
-    scraper/validar.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Great Expectations, Soda, pandera; no cubren web ni requisitos: se parte en temas", tareas: [N9.103-7.10, N9.493]}
+    scraper/validar.py: {leido: 2026-12-22, veredicto: simplificar, alternativa: "Great Expectations, Soda, pandera; no cubren web ni requisitos: se parte en temas", tareas: [N9.599, N9.103-7.10, N9.493]}
     scraper/vigilante.py: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Healthchecks.io (pide cuenta); lo propio basta", tareas: [N9.518]}
     scripts/borrar_copias_viejas.sh: {leido: 2026-12-22, veredicto: se_queda, alternativa: "GitHub borra solo al llenarse, y no deja elegir cuáles; `gh cache delete` no sabe conservar las dos últimas", tareas: [N9.466]}
     scripts/instalar_chromium.sh: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Una descarga colgada se corta y se repite. La imagen oficial de Playwright evitaría la descarga, pero obliga a cambiar los cuatro procesos y a instalar Python dentro", tareas: []}
@@ -185,9 +185,12 @@ bloques:
     tests/e2e/pantallas/web.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Playwright Test; aquí solo los casos de esta web y la letra del móvil", tareas: [N9.565]}
     tests/e2e/pantallas/listados.spec.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Playwright Test; sustituye a matriz_vistas.cjs, que era un programa propio", tareas: [N9.565]}
     tests/e2e/pantallas/combinaciones.spec.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Playwright Test; la cuenta de los datos hace de juez. Existe fast-check para combinaciones al azar, pero aquí basta una semilla", tareas: [N9.578]}
+    tests/e2e/pantallas/recorridos.spec.cjs: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Playwright Test: los caminos enteros tocando la pantalla", tareas: [N9.605]}
     tests/e2e/pantallas/funciones.spec.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Playwright Test; recoge lo útil de dos guiones que no lanzaba nadie", tareas: [N9.545]}
     tests/e2e/pantallas/accesible.spec.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "axe-core en cada pantalla; sustituye a la medida fija del 13-dic", tareas: [N9.545]}
     tests/e2e/pantallas/recarga.spec.cjs: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Playwright Test; recarga con el trabajador de la web, nitidez a densidad 2,6 y foco, que las demás no miraban (mensaje 506)", tareas: [N9.595]}
+    tests/e2e/pantallas/aspecto.spec.cjs: {leido: 2026-12-23, veredicto: se_queda, alternativa: "toHaveScreenshot de Playwright; Argos y Percy hacen lo mismo con cuenta; Lost Pixel cierra", tareas: [N9.602]}
+    tests/e2e/pantallas/fijos.cjs: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Datos quietos para las capturas; routeFromHAR de Playwright guardaría 1,7 MB por pantalla", tareas: [N9.602]}
     tests/e2e/pantallas/fichas.spec.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Playwright Test; sustituye a matriz_vistas.cjs, que era un programa propio", tareas: [N9.565]}
     tests/e2e/fluidez_imagenes.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Módulo corto que compara el tamaño real de la foto con el que se ve; Lighthouse tiene algo parecido solo para la carga. Lo usa fluidez.cjs:206 y tiene su prueba en pytest. Sin tope en el presupuesto: solo informa", tareas: []}
     tests/e2e/publicada.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Lighthouse no hace acciones (filtrar, volver, compartir). Es la única que usa la web real en cada publicación; ampliar con fotos: hoy no cuenta las imágenes (línea 23), espera 2,5 s antes de mirar (línea 30), no frena la red y corre después de publicar, así que avisa pero no evita", tareas: []}

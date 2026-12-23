@@ -318,3 +318,24 @@ def test_el_mismo_disco_escrito_de_otra_manera_en_otra_fuente_es_uno_solo():
     for a, b in (("Phrases Part 1", "Phrases Part 2"), ("Artifex", "Artifex (Instrumental)"), ("Whispers", "Whispers (Live Acoustic)"), ("Lateral", "Luminal"), ("Artista Uno", "LP4")):
         assert une(d(a, "m1"), d(b)) == 0, (a, b)
     assert une(d("Home", "m1"), d("Home (Live)", "m2")) == 0 and une(d("Home", "m1"), d("Home (Live)", fecha="2026-06-29")) == 0      # dos fichas de MusicBrainz, o un mes después: son dos
+
+
+def test_el_mismo_disco_con_el_artista_o_el_titulo_escrito_de_otra_manera():
+    """N9.606 (23-dic): unas 50 parejas salían dos veces en la web."""
+    une = lambda *x: unir_duplicados([disco(str(i), *y) for i, y in enumerate(x)])[1]
+    assert une(("Taj Mahal & Keb’ Mo", "Room on the Porch", "2025-05-23"), ("Keb’ Mo’ and Taj Mahal (TajMo)", "Room on the Porch", "2025-05-23"))
+    assert une(("Hackett & Rothery", "The Roaring Waves", "2026-08-28"), ("Steve Hackett and Steve Rothery", "The Roaring Waves", "2026-08-28"))
+    assert une(("Horslips", "Horslips at the BBC", "2025-07-04"), ("HORSLIPS", "At The BBC", "2025-06-12"))
+    assert une(("Reg Meuross", "Fire & Dust", "2025-03-06"), ("Reg Meuross", "Fire & Dust: A Woody Guthrie Story", "2025-03-23"))
+    assert une(("Coheed and Cambria", "Vaxis – Act III: The Father of Make Believe", "2025-03-14"), ("Coheed And Cambria", "Vaxis III: The Father of Make Believe", "2025-03-01"))
+    # discos distintos: otro volumen, instrumental, sin separador, otro artista, o demasiado lejos
+    assert not une(("AWITW", "Lifetime OS: One", "2026-10-16"), ("AWITW", "Lifetime OS: Two", "2026-11-18"))
+    assert not une(("Idle Heirs", "Life is Violence", "2025-04-11"), ("Idle Heirs", "Life is Violence - The Instrumentals", "2025-05-10"))
+    assert not une(("Lily Seabird", "Lightspheres on Their Way", "2026-09-04"), ("Lily Seabird", "Lightspheres", "2026-10-02"))
+    assert not une(("Bill Evans", "Live at Home", "2026-09-04"), ("Gil Evans Trio", "Live at Home", "2026-09-04"))
+    assert not une(("Vince Gill", "50 Years From Home", "2025-10-23"), ("Vince Gill", "50 Years From Home: Lonely’s What I Do", "2026-03-13"))
+    assert not une(("Waldo", "Songs II: The Long Way Home", "2025-11-07"), ("Waldo", "Songs III: The Long Way Home", "2025-12-07"))
+    (r,), _ = unir_duplicados([disco("a", "Brandi Carlile", "Returning to Myself", "2025-10-24"), {**disco("b", "Brandi Carlile", "Returning To Myself (Commentary Album)", "2025-10-28"), "fuentes": [{"id": "x"}, {"id": "y"}, {"id": "z"}]}])
+    assert (r["titulo"], r["fecha"]) == ("Returning to Myself", "2025-10-24")
+    (r,), _ = unir_duplicados([disco("a", "John Elefante", "Stories", "2026-10-25"), disco("b", "Elefante, John", "Stories", "2026-08-07", mbid="m1")])
+    assert r["artista"] == "John Elefante"
