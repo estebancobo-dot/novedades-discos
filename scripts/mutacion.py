@@ -30,6 +30,8 @@ def pruebas_de(fichero):
     if paquete != "scraper":          # lo de una carpeta también se prueba entrando por ella (`from scraper.validar import …`)
         carpeta = partes[-2]
         suyas += [f for f, t in textos.items() if re.search(rf"\bscraper\.{carpeta}\b|from scraper import [^\n]*\b{carpeta}\b", t)]
+        fachadas = [p.stem for p in (RAIZ / "scraper").glob("*.py") if f"from .{carpeta}.{nombre} import" in p.read_text(encoding="utf-8")]      # recoger → recogida/disco
+        suyas += [f for f, t in textos.items() if any(re.search(rf"\bscraper\.{x}\b|from scraper import [^\n]*\b{x}\b", t) for x in fachadas)]
     return sorted(set(suyas))
 
 
@@ -73,6 +75,10 @@ def medir(fichero, segundos):
     p = RAIZ / "mutants/mutmut-cicd-stats.json"
     c = json.loads(p.read_text()) if p.exists() else {}
     cazadas, escapadas = c.get("killed", 0) + c.get("timeout", 0) + c.get("segfault", 0), c.get("survived", 0) + c.get("no_tests", 0) + c.get("suspicious", 0)
+    if not c.get("total"):
+        fallo = "solo tiene funciones con decorador"
+    if "Unable to force test failures" in fallo:         # con todo roto a la vez, las pruebas siguen pasando: no lo miran, o el error queda tapado
+        escapadas, fallo = c.get("total", 0) - cazadas, "ninguna prueba pasa por sus funciones"
     res = subprocess.run(["mutmut", "results"], cwd=RAIZ, capture_output=True, text=True).stdout
     por_funcion = {}
     for f in re.findall(r"\.x_?(\S+?)__mutmut_\d+: (?:survived|no tests)", res):
