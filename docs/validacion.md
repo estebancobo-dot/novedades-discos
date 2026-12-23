@@ -28,23 +28,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Cambios bruscos frente a la ejecución anterior
 
-- fuente «scm_radar»: 721 → 1769
-- fuente «scm_resenas»: 46 → 223
-- fuente «nodepression»: 341 → 18
-- fuente «glide»: 742 → 87
-- fuente «louder»: 90 → 59
-- fuente «pauseandplay»: 1676 → 2991
-- fuente «lineofbestfit»: 80 → 144
-- fuente «bandcampdaily»: 179 → 432
-- fuente «stereogum_aotw»: 40 → 160
-- fuente «dyingscene»: 29 → 1
-- fuente «radar_musicbrainz»: 4177 → 518
-- fuente «radar_listenbrainz»: 21138 → 594
-- fuente «radar_deezer»: 3361 → 105
-- fuente «newwest»: 75 → 0
-- fuente «scm_esenciales»: 170 → 566
-- fuente «louder_mejores»: 34 → 50
-- fuente «synthpopfanatic_mejores»: 25 → 50
 - motivo «fuera de la ventana»: 217 → 93
 - motivo «idioma ita»: 77 → 120
 - motivo «idioma jpn»: 59 → 95
@@ -60,11 +43,11 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 - 🔴 **frescura_fuente**: fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días) — 12
     - melodicrock: último item 2026-06-23 (183 días; su cadencia es de 14 días y el umbral 42)
     - scm_noticias: último item 2026-10-06 (78 días; su cadencia es de 14 días y el umbral 44)
-    - whiskeyriff: último item 2026-11-16 (37 días; su cadencia es de 6 días y el umbral 30)
+    - whiskeyriff: último item 2026-11-16 (37 días; su cadencia es de 5 días y el umbral 30)
     - fireworks: último item 2026-10-23 (61 días; su cadencia es de 18 días y el umbral 52)
     - pauseandplay: casi nada en 2026-11, y sí en los meses de alrededor
-- 🔴 **resenas_cobertura**: 7238 de 18053 discos publicados tienen reseña = 40.1 % (mínimo 30.0 %); tres o más: 9.8 %; por familia: blues 62.0 %; country 58.5 %; folk 50.5 %; hardrock 41.8 %; indiepop 33.5 %; metal 49.4 %; punkgarage 37.0 %; rock 34.2 %; synthdark 13.9 %; 8247 discos solo de radar = 45.7 % (máximo 40.0 %) — 40.1
-- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 65.4, '2025-02': 71.9, '2025-03': 62.7, '2025-04': 66.7, '2025-05': 58.9, '2025-06': 61.8, '2025-07': 52.9, '2025-08': 67.2, '2025-09': 56.2, '2025-10': 68.6, '2025-11': 57.6, '2025-12': 64.0, '2026-01': 71.7, '2026-02': 72.5, '2026-03': 62.9, '2026-04': 49.2, '2026-05': 66.2, '2026-06': 60.3, '2026-07': 56.1, '2026-08': 66.0, '2026-09': 65.5, '2026-10': 58.3}, country {'2025-01': 65.4, '2025-02': 66.7, '2025-03': 57.1, '2025-04': 57.6, '2025-05': 58.2, '2025-06': 61.3, '2025-07': 60.9, '2025-08': 63.0, '2025-09': 63.0, '2025-10': 63.5, '2025-11': 65.6, '2025-12': 35.0, '2026-01': 53.4, '2026-02': 50.0, '2026-03': 57.5, '2026-04': 54.1, '2026-05': 55.7, '2026-06': 55.1, '2026-07': 56.0, '2026-08': 49.6, '2026-09': 66.9, '2026-10': 61.6}, folk {'2025-01': 52.3, '2025-02': 61.7, '2025-03': 46.0, '2025-04': 57.1, '2025-05': 48.7, '2025-06': 51.5, '2025-07': 48.8, '2025-08': 57.1, '2025-09': 63.6, '2025-10': 50.0, '2025-11': 45.5, '2025-12': 44.2, '2026-01': 38.5, '2026-02': 42.9, '2026-03': 54.5, '2026-04': 39.2, '2026-05': 53.2, '2026-06': 48.6, '2026-07': 47.9, '2026-08': 55.4, '2026-09': 59.8, '2026-10': 49.4}, hardrock {'2025-01': 41.3, '2025-02': 48.2, '2025-03': 55.8, '2025-04': 42.9, '2025-05': 37.0, '2025-06': 40.3, '2025-07': 48.2, '2025-08': 39.2, '2025-09': 47.9, '2025-10': 35.7, '2025-11': 38.9, '2025-12': 23.8, '2026-01': 45.3, '2026-02': 37.3, '2026-03': 57.1, '2026-04': 44.6, '2026-05': 53.0, '2026-06': 66.0, '2026-07': 44.9, '2026-08': 29.3, '2026-09': 37.3, '2026-10': 34.0}, indiepop {'2025-01': 31.9, '2025-02': 38.6, '2025-03': 35.0, '2025-04': 42.9, '2025-05': 42.5, '2025-06': 32.1, '2025-07': 36.4, '2025-08': 35.0, '2025-09': 33.0, '2025-10': 31.3, '2025-11': 32.0, '2025-12': 16.8, '2026-01': 29.3, '2026-02': 31.9, '2026-03': 33.5, '2026-04': 27.8, '2026-05': 32.7, '2026-06': 36.4, '2026-07': 41.2, '2026-08': 35.3, '2026-09': 36.5, '2026-10': 27.9}, metal {'2025-01': 54.8, '2025-02': 52.1, '2025-03': 48.9, '2025-04': 48.0, '2025-05': 47.7, '2025-06': 50.7, '2025-07': 50.0, '2025-08': 54.7, '2025-09': 47.0, '2025-10': 49.1, '2025-11': 49.7, '2025-12': 22.9, '2026-01': 48.2, '2026-02': 47.1, '2026-03': 56.4, '2026-04': 47.2, '2026-05': 52.1, '2026-06': 50.3, '2026-07': 53.6, '2026-08': 54.4, '2026-09': 50.0, '2026-10': 49.2}, punkgarage {'2025-01': 46.2, '2025-02': 48.4, '2025-03': 35.2, '2025-04': 36.8, '2025-05': 38.2, '2025-06': 34.5, '2025-07': 27.1, '2025-08': 41.9, '2025-09': 35.4, '2025-10': 30.6, '2025-11': 32.5, '2025-12': 22.7, '2026-01': 33.7, '2026-02': 40.0, '2026-03': 40.6, '2026-04': 39.0, '2026-05': 39.2, '2026-06': 37.5, '2026-07': 50.6, '2026-08': 44.2, '2026-09': 38.4, '2026-10': 30.4}, rock {'2025-01': 28.4, '2025-02': 38.3, '2025-03': 36.8, '2025-04': 40.9, '2025-05': 34.0, '2025-06': 39.2, '2025-07': 32.0, '2025-08': 41.4, '2025-09': 35.3, '2025-10': 32.3, '2025-11': 28.5, '2025-12': 15.6, '2026-01': 33.6, '2026-02': 31.7, '2026-03': 31.2, '2026-04': 27.5, '2026-05': 34.7, '2026-06': 43.5, '2026-07': 40.8, '2026-08': 36.1, '2026-09': 45.8, '2026-10': 37.0}
+- 🔴 **resenas_cobertura**: 7254 de 18076 discos publicados tienen reseña = 40.1 % (mínimo 30.0 %); tres o más: 9.8 %; por familia: blues 62.1 %; country 58.4 %; folk 50.7 %; hardrock 41.5 %; indiepop 33.6 %; metal 49.4 %; punkgarage 37.0 %; rock 34.4 %; synthdark 13.9 %; 8230 discos solo de radar = 45.5 % (máximo 40.0 %) — 40.1
+- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 65.4, '2025-02': 73.2, '2025-03': 62.7, '2025-04': 66.1, '2025-05': 59.5, '2025-06': 61.8, '2025-07': 52.9, '2025-08': 67.2, '2025-09': 56.2, '2025-10': 68.6, '2025-11': 57.6, '2025-12': 64.0, '2026-01': 71.7, '2026-02': 73.1, '2026-03': 62.3, '2026-04': 49.2, '2026-05': 66.2, '2026-06': 60.3, '2026-07': 56.1, '2026-08': 66.7, '2026-09': 65.5, '2026-10': 58.3}, country {'2025-01': 66.2, '2025-02': 65.9, '2025-03': 58.6, '2025-04': 57.6, '2025-05': 60.3, '2025-06': 61.8, '2025-07': 62.3, '2025-08': 62.4, '2025-09': 62.2, '2025-10': 63.1, '2025-11': 65.6, '2025-12': 34.1, '2026-01': 53.4, '2026-02': 50.0, '2026-03': 57.9, '2026-04': 53.6, '2026-05': 56.1, '2026-06': 53.8, '2026-07': 55.0, '2026-08': 49.6, '2026-09': 66.4, '2026-10': 60.1}, folk {'2025-01': 52.8, '2025-02': 62.0, '2025-03': 45.7, '2025-04': 57.1, '2025-05': 49.3, '2025-06': 51.9, '2025-07': 50.0, '2025-08': 58.6, '2025-09': 63.1, '2025-10': 50.0, '2025-11': 45.5, '2025-12': 44.2, '2026-01': 38.1, '2026-02': 42.9, '2026-03': 54.5, '2026-04': 39.6, '2026-05': 53.5, '2026-06': 48.0, '2026-07': 47.9, '2026-08': 55.4, '2026-09': 60.0, '2026-10': 50.0}, hardrock {'2025-01': 41.3, '2025-02': 48.2, '2025-03': 55.3, '2025-04': 42.9, '2025-05': 37.0, '2025-06': 39.5, '2025-07': 48.2, '2025-08': 39.2, '2025-09': 47.9, '2025-10': 35.7, '2025-11': 38.9, '2025-12': 23.8, '2026-01': 45.3, '2026-02': 37.3, '2026-03': 57.1, '2026-04': 44.6, '2026-05': 53.0, '2026-06': 66.0, '2026-07': 44.9, '2026-08': 29.3, '2026-09': 35.9, '2026-10': 34.0}, indiepop {'2025-01': 32.4, '2025-02': 39.0, '2025-03': 34.7, '2025-04': 42.9, '2025-05': 42.7, '2025-06': 32.3, '2025-07': 36.2, '2025-08': 35.0, '2025-09': 33.0, '2025-10': 31.6, '2025-11': 32.4, '2025-12': 16.8, '2026-01': 29.3, '2026-02': 31.9, '2026-03': 34.1, '2026-04': 27.5, '2026-05': 33.0, '2026-06': 36.5, '2026-07': 41.3, '2026-08': 35.3, '2026-09': 36.3, '2026-10': 28.0}, metal {'2025-01': 54.8, '2025-02': 52.1, '2025-03': 48.3, '2025-04': 48.3, '2025-05': 47.7, '2025-06': 50.7, '2025-07': 50.0, '2025-08': 54.7, '2025-09': 47.0, '2025-10': 49.1, '2025-11': 49.7, '2025-12': 22.9, '2026-01': 48.2, '2026-02': 47.4, '2026-03': 56.1, '2026-04': 47.2, '2026-05': 52.1, '2026-06': 50.3, '2026-07': 53.2, '2026-08': 55.2, '2026-09': 49.6, '2026-10': 49.2}, punkgarage {'2025-01': 46.2, '2025-02': 48.4, '2025-03': 35.2, '2025-04': 36.8, '2025-05': 38.7, '2025-06': 34.5, '2025-07': 27.1, '2025-08': 41.9, '2025-09': 34.9, '2025-10': 30.6, '2025-11': 33.1, '2025-12': 22.7, '2026-01': 33.7, '2026-02': 40.0, '2026-03': 40.6, '2026-04': 39.0, '2026-05': 39.2, '2026-06': 37.5, '2026-07': 50.0, '2026-08': 44.2, '2026-09': 38.4, '2026-10': 30.4}, rock {'2025-01': 28.4, '2025-02': 39.1, '2025-03': 36.8, '2025-04': 40.9, '2025-05': 34.0, '2025-06': 39.4, '2025-07': 32.3, '2025-08': 41.4, '2025-09': 35.3, '2025-10': 32.3, '2025-11': 28.5, '2025-12': 15.6, '2026-01': 33.6, '2026-02': 31.7, '2026-03': 31.4, '2026-04': 28.1, '2026-05': 35.0, '2026-06': 43.5, '2026-07': 40.8, '2026-08': 37.2, '2026-09': 45.8, '2026-10': 37.0}
     - metal 2025-12: 22.9 % (media de la familia 49 %)
     - rock 2025-12: 15.6 % (media de la familia 35 %)
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 4 ya revisados — 24
@@ -90,20 +73,20 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 - 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 81 % (aviso 70 %, fallo 90 %) — 81.3
     - anio: 3.25 MB de 4.00 (81 %)
     - buscar: 2.23 MB de 3.00 (74 %)
-- 🟡 **tamano_sitio**: site/ ocupa 803 MB, el 75 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %) — 74.7
-- 🟡 **portadas_de_casa**: 85.8 % de 17643 portadas son copia nuestra; fuera: Deezer 2352, otras webs 90, Cover Art Archive 59; 707 discos sin portada; la foto grande de la ficha también es nuestra en el 72.5 % — 85.8
+- 🟡 **tamano_sitio**: site/ ocupa 803 MB, el 75 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %) — 74.8
+- 🟡 **portadas_de_casa**: 85.8 % de 17587 portadas son copia nuestra; fuera: Deezer 2325, otras webs 93, Cover Art Archive 71; 795 discos sin portada; la foto grande de la ficha también es nuestra en el 72.7 % — 85.8
     - Frànçois & the Atlas Mountains – Halage
     - Confess – Metalmorphosis
     - Water Damage – Gnration 032926
     - Sub Morphine – LightWave
     - Carlights – The Night Is Ours
 - 🟡 **reglas_y_cache_al_dia**: solo el 4.3 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 4.3
-- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-24) — scm_radar [176, 72], scm_resenas [22, 1], scm_noticias [2, 0], whiskeyriff [10, 0], americanauk [114, 35], twangville [9, 0], cst [14, 5], nodepression [22, 0]
+- 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-24) — scm_radar [186, 78], scm_resenas [21, 0], scm_noticias [2, 0], whiskeyriff [10, 0], americanauk [115, 37], twangville [9, 0], cst [14, 5], nodepression [22, 0]
+    - scm_resenas: 21 discos, 0 únicos
     - scm_noticias: 2 discos, 0 únicos
     - whiskeyriff: 10 discos, 0 únicos
     - twangville: 9 discos, 0 únicos
     - nodepression: 22 discos, 0 únicos
-    - glide: 53 discos, 0 únicos
 - 🟡 **lectura_llega_al_inicio_de_ventana**: fuentes cuya lectura no llega a 2025-02-15 (o a su inicio de lectura) — 3
     - angrymetalguy: la lectura paró por «tope» con fecha más antigua 2024-12-21; debía llegar a 2024-12-18
     - louder: su fecha más antigua es 2026-08-28, inicio de ventana 2025-01-01
@@ -117,7 +100,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - metalplanet: aviso AVISO: 28 de 268 reseñas con un titular que no se entiende, p. ej. «Album Review : The Pow
 - 🟡 **perdidos_reportados**: 2 de 3 en la web; 1 con causa apuntada — 2
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
-- 🟡 **duplicados_parecidos**: 40 pares sospechosos (aviso a partir de 30) — 40
+- 🟡 **duplicados_parecidos**: 39 pares sospechosos (aviso a partir de 30) — 39
     - haircuts for men: «DELUXE ’70, V6» ~ «DELUXE ’70, V7» (92)
     - NEEDTOBREATHE: «Best of the Insiders: 4th Edition» ~ «Best of the Insiders: 5th Edition» (97)
     - LiSA: «LiVE is Smile Always～COCKTAiL PARTY～ [SOUR] at 国立代々木競技場第一体育館» ~ «LiVE is Smile Always～COCKTAiL PARTY～ [SWEET] at 国立代々木競技場第一体育館» (92)
@@ -126,7 +109,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**233 peticiones** sacadas del chat · cumplidas 162 · pendientes 45 · sin comprobar 25 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
+**237 peticiones** sacadas del chat · cumplidas 163 · pendientes 48 · sin comprobar 25 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
 
 | Petición | Mensaje | Qué pediste | Estado | Qué falta |
 |---|---:|---|---|---|
@@ -174,7 +157,10 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q225 | 489 | Dejar la base de datos para más adelante, seguir en paralelo con las tareas que toquen y saber el estado: work | 🔴 pendiente | N9.101 |
 | Q231 | 505 | Que un año futuro (2027) avise pero no impida publicar la web; los años ya llegados siguen parando. Y saber po | 🔴 pendiente | N9.503 |
 | Q232 | 506 | Portadas vacías en el listado que la ficha sí tiene; recuadro al abrir un artista o un disco desde el buscador | 🔴 pendiente | N9.595, N9.111, N9.596 |
-| Q233 | 507 | Cabecera más pequeña y con menos cosas; accesos directos; que la ficha del disco y la del artista sean iguales | 🔴 pendiente | N9.597, N9.598 |
+| Q234 | 510 | Seguir en paralelo y avisar al publicar; saber si la revisión de datos, fases, workflows y cada fichero está h | 🔴 pendiente | N9.599 |
+| Q235 | 511 | Revisar cada fichero de código, configuración, infraestructura y CI contra el estado del arte de hoy (librería | 🔴 pendiente | N9.600, N9.599 |
+| Q236 | 512 | Saber si la ficha del disco y la del artista son siempre iguales o cambian según la información; si el análisi | 🔴 pendiente | N9.605, N9.600, N9.599 |
+| Q237 | 513 | Saber si se han leído enteros los registros de las cargas de datos lanzadas desde ayer, si funcionan o no y si | 🔴 pendiente | N9.608, N9.582, N9.572 |
 | Q044 | 48 | Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado | ⚪ sin comprobar | — |
 | Q074 | 90 | Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens | ⚪ sin comprobar | — |
 | Q081 | 107 | Seguir todo de forma automática sin consultarle, salvo lo que se salga de lo planeado | ⚪ sin comprobar | — |
@@ -363,6 +349,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q228 | 496 | Lista de tareas pendientes de uso, navegación, funciones y comparación con otras webs; no subir cambios sin va | 🟢 cumplida | — |
 | Q229 | 498 | Usar herramientas de alto nivel ya existentes para analizar la web, no programas hechos a mano; no reinventar | 🟢 cumplida | — |
 | Q230 | 502 | Seguir encadenando tareas solo hasta acabar lo máximo posible; sí a comparar un framework en la pantalla de li | 🟢 cumplida | — |
+| Q233 | 507 | Cabecera más pequeña y con menos cosas; accesos directos; que la ficha del disco y la del artista sean iguales | 🟢 cumplida | — |
 
 ## Acierto de la clasificación (muestra ciega revisada)
 

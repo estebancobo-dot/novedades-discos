@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-23 12:22 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T10:44:22+00:00.
+Escrito solo el 2026-12-23 12:22 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T12:22:20+00:00.
 
 ## Cuánto está hecho
 
 - **Requisitos**: 354 de 372 en verde (**95 %**) · 🟡 aviso 11 · 🔴 fallo 2 · ⚫ sin comprobar 5
-- **Tus peticiones del chat**: 162 de 232 cumplidas (**70 %**); 45 pendientes, 25 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Tus peticiones del chat**: 163 de 236 cumplidas (**69 %**); 48 pendientes, 25 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 
 ## En marcha
@@ -27,8 +27,8 @@ Escrito solo el 2026-12-23 12:22 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N9.584 (lleva 10 validaciones seguidas en rojo)
-- 🔴 P15: Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía — lo arregla N9.572 (lleva 10 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 11 validaciones seguidas en rojo)
+- 🔴 P15: Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega al inicio de la ventana; si no, se avisa para decidir si se apaga o se amplía — lo arregla N9.572 (lleva 11 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
@@ -86,4 +86,7 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q225 (mensaje 489): Dejar la base de datos para más adelante, seguir en paralelo con las tareas que toquen y saber el estado: workflows, logs por revisar, ramas y qué hay en la web — falta N9.101
 - Q231 (mensaje 505): Que un año futuro (2027) avise pero no impida publicar la web; los años ya llegados siguen parando. Y saber por qué no se cargan más portadas — falta N9.503
 - Q232 (mensaje 506): Portadas vacías en el listado que la ficha sí tiene; recuadro al abrir un artista o un disco desde el buscador; la recarga parpadea y tarda; fotos con poca definición; en la página del artista no se sabe qué discos son los nuestros. Y qué queda de la web y de la carga de datos — falta N9.595, N9.111, N9.596
-- Q233 (mensaje 507): Cabecera más pequeña y con menos cosas; accesos directos; que la ficha del disco y la del artista sean iguales, y saber por qué se hicieron distintas. Seguir con las tareas y avisar cuando esté publicado — falta N9.597, N9.598
+- Q234 (mensaje 510): Seguir en paralelo y avisar al publicar; saber si la revisión de datos, fases, workflows y cada fichero está hecha y tenida en cuenta, y el análisis de rediseño del código — falta N9.599
+- Q235 (mensaje 511): Revisar cada fichero de código, configuración, infraestructura y CI contra el estado del arte de hoy (librerías, frameworks, proyectos de GitHub, gratis y de pago, aplicaciones) y decidir si se cambia, en la web, los datos, el CI y la infraestructura — falta N9.600, N9.599
+- Q236 (mensaje 512): Saber si la ficha del disco y la del artista son siempre iguales o cambian según la información; si el análisis de uso, UX y navegación de la web está completo; y si la auditoría y el reanálisis de cada fichero están completos — falta N9.605, N9.600, N9.599
+- Q237 (mensaje 513): Saber si se han leído enteros los registros de las cargas de datos lanzadas desde ayer, si funcionan o no y si se ha corregido lo que fallaba — falta N9.608, N9.582, N9.572
