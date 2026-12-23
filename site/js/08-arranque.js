@@ -379,8 +379,11 @@ function guardarFoto() {
     [...sec.querySelectorAll(".tarjeta")].slice(FOTO_TARJETAS).forEach(c => c.remove());
     sec.querySelectorAll("button, a").forEach(b => { b.tabIndex = -1; });
     sec.querySelectorAll("img").forEach(im => { ["style", "onerror", "onload"].forEach(x => im.removeAttribute(x)); im.dataset.previa = "1"; });      // sin `onerror`: puede fallar antes de que exista portadaFallida; al pintar de verdad se vuelve a poner
+    // Se guarda con todos los tamaños: index.html quita uno si al recargar la conexión es mala. Guardada ya sin él, quitaba otro y la foto se bajaba dos veces
+    sec.querySelectorAll(".tarjeta[data-id] img").forEach(im => { const c = im.closest(".tarjeta"), d = POR_ID[c.dataset.id], tam = c.classList.contains("con-ambiente") ? TAMANOS_HEROE : TAMANOS;
+      const juego = d && im.getAttribute("src") === d.portada && juegoPortada(d.portada, tam, false); if (juego) { im.setAttribute("srcset", juego); im.setAttribute("sizes", tam); } });
     const cab = Object.fromEntries(FOTO_CAB.map(k => [k, document.getElementById(k).innerHTML]));
-    localStorage.setItem("nd:foto", JSON.stringify({ v: 1, dia: fechaMovil(), ancho: innerWidth >= 900, cab, sec: sec.outerHTML }));
+    localStorage.setItem("nd:foto", JSON.stringify({ v: 2, dia: fechaMovil(), ancho: innerWidth >= 900, cab, sec: sec.outerHTML }));
   } catch (e) { /* modo privado o sin sitio: la próxima vez sale la previa de siempre */ }
 }
 addEventListener("pagehide", guardarFoto);

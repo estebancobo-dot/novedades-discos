@@ -52,3 +52,24 @@ test('en la página del artista, los discos que tenemos van primero, juntos y si
     return { titulo: s.querySelector('h2').textContent.trim(), n: s.querySelectorAll('.tarjeta').length, antes: s.getBoundingClientRect().top < g.getBoundingClientRect().top, repetidos: ids(g.querySelectorAll('li[data-id]')).filter(i => ids(s.querySelectorAll('.tarjeta')).includes(i)), abajo: g.querySelectorAll('li').length }; });
   expect(r.titulo).toMatch(/^(En Cara A|On Side A)/); expect(r.n).toBeGreaterThan(1); expect(r).toMatchObject({ antes: true, repetidos: [] }); expect(r.abajo).toBeGreaterThan(5);
 });
+
+// N9.633: con mala conexión la portada guardada para la recarga perdía un tamaño de más y la foto grande se bajaba otra vez
+test('con mala conexión, al recargar las fotos escritas en la página no se piden otra vez', async ({ page }, info) => {
+  test.skip(info.project.name !== 'movil-es', 'no depende del idioma ni del ancho');
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'connection', { value: { saveData: true, addEventListener() {} } });
+    addEventListener('DOMContentLoaded', () => { window.ESCRITAS = [...document.querySelectorAll('.previa .tarjeta img')].map(i => [i, i.srcset]); }); });
+  const pintada = () => page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'));
+  await page.goto('./'); await pintada(); expect(await page.evaluate(() => ESCRITAS.length)).toBeGreaterThan(0);
+  for (const vez of ['primera visita', 'recarga', 'segunda recarga']) { if (vez !== 'primera visita') { await page.reload(); await pintada(); }
+    expect(await page.evaluate(() => ESCRITAS.filter(([i, s]) => !i.isConnected || i.srcset !== s).map(([i, s]) => [s, i.srcset])), vez).toEqual([]); }
+});
+
+// N9.633: si la letra propia no llega a tiempo, un título pasaba a dos líneas y en la visita siguiente la lista se movía 27 px
+test('los títulos de la portada ocupan una línea, con la letra propia y con la del móvil', async ({ browser, baseURL }, info) => {
+  test.skip(!/movil-es|movil-en|escritorio/.test(info.project.name), 'en 320 px no caben');
+  const { viewport, isMobile, hasTouch, locale } = info.project.use, altos = [];
+  for (const sin of [false, true]) { const c = await browser.newContext({ baseURL, viewport, isMobile, hasTouch, locale, serviceWorkers: 'block' }); if (sin) await c.route('**/letras/*', r => r.abort());
+    const p = await c.newPage(); await p.goto('./'); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'));
+    altos.push(...await p.evaluate(() => [...document.querySelectorAll('#contenido > section > h2:not(.barra-lista)')].map(h => [h.innerText, Math.round(h.getBoundingClientRect().height)]))); await c.close(); }
+  expect(altos.length).toBeGreaterThan(8); const una = Math.min(...altos.map(a => a[1])); expect(altos.filter(a => a[1] > una + 4)).toEqual([]);
+});

@@ -201,7 +201,7 @@
   "mejores.imprescindible": "Must-hear",
   "mejores.imprescindible_def": "Must-hear: average score of {nota} or more from at least {n} reviews.",
   "mejores.sin_discos": "No reviewed albums in this period.",
-  "inicio.imprescindibles": "Must-hear albums of {mes}",
+  "inicio.imprescindibles": "Best of {mes}",
   "mejores.en_listas": {
     "one": "on {n} list",
     "other": "on {n} lists"

@@ -201,7 +201,7 @@
   "mejores.imprescindible": "Imprescindible",
   "mejores.imprescindible_def": "Imprescindible: nota media de {nota} o más con al menos {n} reseñas.",
   "mejores.sin_discos": "No hay discos con reseñas en este periodo.",
-  "inicio.imprescindibles": "Imprescindibles de {mes}",
+  "inicio.imprescindibles": "Lo mejor de {mes}",
   "mejores.en_listas": {
     "one": "en {n} lista",
     "other": "en {n} listas"

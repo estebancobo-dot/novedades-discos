@@ -142,8 +142,8 @@ function analizar(frames) {
     if (CDP && red4g) await c.send('Network.emulateNetworkConditions', { offline: false, downloadThroughput: BW, uploadThroughput: BW / 3, latency: 170 });
     return { ctx, p, c, cov };
   }
-  // (la pantalla está entera: ya sale «Ver más». Pedir 60 tarjetas fallaba a principio de semana: el 22-dic la portada tenía 35)
-  const listo = (p, n = 20) => p.waitForFunction(m => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#mas') && document.querySelectorAll('#contenido .tarjeta').length >= m, n, { timeout: 90000 });
+  // (la pantalla está entera: ya sale «Ver más». Cuántas tarjetas hay depende del día de la semana y de que cada fila lleva tres: con pocas, la prueba se quedaba esperando)
+  const listo = (p, n = 6) => p.waitForFunction(m => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#mas') && document.querySelectorAll('#contenido .tarjeta').length >= m, n, { timeout: 90000 });
   const recoger = async p => { const f = await p.evaluate(() => ({ frames: __f.frames.slice(), rec: __f.rec, recK: __f.recK, loafMax: __f.loafMax, cls: __f.cls, shifts: __f.shifts || [], altos: __f.altos || [], lcp: __f.lcp, fcp: __f.fcp, ev: __f.evMax, ficha: __f.ficha })); return { ...f, ...analizar(f.frames) }; };
 
   const corridas = { carga_fria: [], recarga: [], navegacion: [], scroll_rapido: [], scroll_normal: [], nodos: [], buscador: [] };

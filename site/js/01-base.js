@@ -334,16 +334,18 @@ const TAMANOS = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 
 // 19-dic: en pantallas de alta densidad (móviles: 412 px × 2,6 = 1.070 px) 600 px se ve borroso; allí se pide la de 1.000 px (también webp)
 const urlGrande = u => { const lado = (window.devicePixelRatio || 1) >= 2 ? "1000" : "600";
   return (u || "").replace("/1000x1000-", `/${lado}x${lado}-`).replace(new RegExp(`(dzcdn\\.net/.*/${lado}x${lado}-[^/]*)\\.jpg$`), "$1.webp"); };
+// Los tamaños que puede pedir el navegador. Con mala conexión, uno menos de cada foto (index.html hace lo mismo con las tarjetas ya escritas)
+function juegoPortada(url, tamanos, lenta = redLenta()) {
+  const juego = srcsetPortada(url, lenta), enGrande = tamanos === TAMANOS_GRANDE || tamanos === TAMANOS_HEROE;
+  if (!juego || !url.includes("dzcdn.net") || (enGrande && lenta)) return juego;
+  return enGrande ? juego + `, ${url.replace("/250x250-", "/800x800-").replace(/\.jpg$/, ".webp")} 800w` : lenta ? juego.replace(/, \S+ 500w$/, "") : juego;
+}
 function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   const url = grande ? (imagenPermitida(d.portada_grande) || d.portada) : d.portada;
   // sin portada: marcador neutro, sin texto. N9.500: con portada, el color medio de la foto (`tono`, scraper/web/portadas.py) mientras llega, en vez de un hueco gris
   const vacia = url && /^[0-9a-f]{6}$/.test(d.tono || "") ? `<div class="vacia tono" style="background:#${d.tono}" aria-hidden="true"></div>` : `<div class="vacia" aria-hidden="true"></div>`;
   const alt = d.portada_alt ? ` data-alt="${esc(d.portada_alt)}"` : "";
-  let juego = grande ? null : srcsetPortada(url);
-  // con mala conexión, un tamaño menos de cada una (index.html hace lo mismo con las tarjetas ya escritas)
-  const enGrande = tamanos === TAMANOS_GRANDE || tamanos === TAMANOS_HEROE;
-  if (juego && !enGrande && redLenta() && url.includes("dzcdn.net")) juego = juego.replace(/, \S+ 500w$/, "");
-  if (juego && enGrande && !redLenta() && url.includes("dzcdn.net")) juego += `, ${url.replace("/250x250-", "/800x800-").replace(/\.jpg$/, ".webp")} 800w`;
+  const juego = grande ? null : juegoPortada(url, tamanos);
   const srcset = juego ? ` srcset="${esc(juego)}" sizes="${tamanos}"` : "";
   const prioritaria = grande || PRIORITARIAS > 0;
   if (!grande && PRIORITARIAS > 0) PRIORITARIAS--;
@@ -408,11 +410,11 @@ const COPIA_PEQUENA = 200, COPIA_BASE = 400, RX_COPIA_PROPIA = /^img\/p\/([0-9a-
 let SIN_VARIANTES = false;
 // Mensaje 506: la foto nítida pesa el triple. Con mala conexión (lo dice el navegador) o con ahorro de datos, la de 400 px: medido a 1,6 Mb/s bajando deprisa, 1,9 s en lugar de 2,8
 const redLenta = () => document.documentElement.classList.contains("red-lenta");      // se decide en index.html, una vez
-function srcsetPortada(url) {
+function srcsetPortada(url, lenta = redLenta()) {
   if (!url) return null;
   if (RX_COPIA_PROPIA.test(url)) return SIN_VARIANTES ? null : `${url.replace(/\.webp$/, `-${COPIA_PEQUENA}.webp`)} ${COPIA_PEQUENA}w, ${url} ${COPIA_BASE}w`;
   // Cada copia con su ancho de verdad (mensaje 506): la de 400 se anunciaba como 500 para ahorrar 27 KB y en un Pixel 9a (tarjeta de 483 px reales) se veía borrosa
-  if (RX_ANIO.test(url)) return redLenta() ? null : `${url} 400w, ${url.replace("-400.avif", "-800.avif")} 800w`;
+  if (RX_ANIO.test(url)) return lenta ? null : `${url} 400w, ${url.replace("-400.avif", "-800.avif")} 800w`;
   if (url.includes("coverartarchive.org") && url.endsWith("front-250")) return `${url} 250w, ${url.slice(0, -3)}500 500w`;
   if (url.includes("dzcdn.net") && url.includes("/250x250-")) return [250, 350, 500].map(n => `${url.replace("/250x250-", `/${n}x${n}-`).replace(/\.jpg$/, ".webp")} ${n}w`).join(", ");   // N9.94 (F6): webp, −46 % de bytes
   if (url.includes("mzstatic.com") && url.includes("/250x250bb")) return [250, 350, 500].map(n => `${url.replace("/250x250bb", `/${n}x${n}bb`)} ${n}w`).join(", ");

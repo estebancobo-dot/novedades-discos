@@ -24,7 +24,7 @@ fluidez_pasos_pintado_max: 3         # cambios del nº de tarjetas hasta el list
 fluidez_scroll_250_pct_min: 15       # % de portadas visibles pintadas a 250 ms de un scroll rápido (8 × 1.000 px en 0,9 s); medido 67 (antes 33)
 fluidez_scroll_1s_pct_min: 90        # … a 1 s
 fluidez_scroll_3s_pct_min: 100       # … a 3 s
-fluidez_scroll_fotos_max: 50          # portadas pedidas durante ese scroll (medido 43-44). El 23-dic sustituye al tope de 1.500 KB: una misma pantalla pesaba 1.476 o 1.513 según de dónde
+fluidez_scroll_fotos_max: 95   # portadas pedidas durante ese scroll (medido 85 el 23-dic). Con la portada vieja eran 44: la nueva lleva los sellos con cuatro fotos cada uno (N9.631), «Mejores notas» con miniaturas y filas que se deslizan. Antes, tope de 1.500 KB: una misma pantalla pesaba 1.476 o 1.513 según de dónde
                                       # viniera cada foto (14 KB de Deezer pequeña, 43 de la copia nítida), y saltaba con cada carga sin tocar el código. Ver más abajo
 fluidez_loaf_ms_max: 300             # Long Animation Frame máximo por acción (cerrar ficha, abrir artista, volver; medido 70–130)
 fluidez_ficha_portada_ms_max: 500    # tras tocar una tarjeta, la portada de la ficha está pintada (medido 140–422 según las descargas de la lista en curso; antes 276)
@@ -39,9 +39,9 @@ fluidez_en_blanco_max: 0                        # fotogramas con la lista vacía
 # primeras tarjetas, sin comprimir las imágenes simuladas: se cuenta lo que pesan las de verdad según su ancho y formato). El objetivo es el de docs/web.md «N9.102-4» §4.
 # 22-dic-2026 (N9.109): un solo tope por medida, el que se exige. Medido en GitHub: 486 KB (310 de datos, código y estilos, más 176 de 12 portadas) y 1.349 elementos; el 14-dic eran
 # 1.025 KB y 4.195. El objetivo de 150 KB del 13-dic se retira: era para los datos (inicio.json, 143 KB, lo cumple) y con 12 portadas de unos 15 KB no cabe.
-fluidez_primera_pantalla_propio_kb_max: 330   # datos, código y estilos hasta ver las primeras tarjetas (medido 296-306 el 23-dic): lo que depende de nosotros. Antes, 660 KB con las fotos dentro:
+fluidez_primera_pantalla_propio_kb_max: 375   # datos, código y estilos hasta ver las primeras tarjetas (medido 362 el 23-dic): lo que depende de nosotros. Era 306: suben los 41 KB de la letra de los títulos y 8 de estilos y código del rediseño. Antes, 660 KB con las fotos dentro:
                                            # 630 y, tras una carga con más fotos nítidas (mensaje 506), 663
-fluidez_primera_pantalla_fotos_max: 14     # portadas pedidas hasta ese momento (medido 13 desde N9.611: «Esta semana» es más corta en Navidad y asoma la sección siguiente, de miniaturas); lo que pesa cada una lo limita `fluidez_imagen_kb_max`
+fluidez_primera_pantalla_fotos_max: 28   # portadas pedidas hasta ese momento (medido 25 el 23-dic; 13 con la portada vieja). Las que no se ven no retrasan a las que sí: con 4G lenta simulada, cuatro medidas de cada, las cuatro primeras están en 3,15-3,28 s con todas y en 3,14-3,18 s sin las de más abajo; ese tiempo lo limita `pantalla_portada_fotos_ms_max`; lo que pesa cada una, `fluidez_imagen_kb_max`
 fluidez_nodos_3_scrolls_max: 1500         # elementos del documento tras 3 desplazamientos de una pantalla
 fluidez_imagen_kb_max: 120                # ninguna imagen del recorrido pesa más (las simuladas pesan según ancho/formato; las propias, su tamaño real)
 fluidez_hosts_imagen_max: 0               # peticiones de imagen a un host que no está en `imagen_hosts` (W2)

@@ -337,7 +337,7 @@ function pintarVista() {
   const main = $("#contenido");
   main.classList.toggle("lista", VISTA === "lista"); main.classList.toggle("grande", VISTA === "grande");
   main.classList.toggle("tabla", VISTA === "tabla");
-  main.classList.toggle("pagina-artista", !!estado.artista); document.documentElement.classList.remove("carga-artista");   // N9.88: desde aquí lo mantiene la clase de main
+  main.classList.toggle("pagina-artista", !!estado.artista); document.documentElement.classList.remove("carga-artista", "carga-pagina");   // N9.88: desde aquí lo mantiene la clase de main
   const cuantos = totalPerezoso() ?? lista.length;      // N9.488: con la lista a medias se dice el total de verdad, no lo cargado
   if ($("#sugerencias").hidden) anunciar(t("discos.n", { n: cuantos }));      // N9.471 (D5): con las sugerencias abiertas se anuncian ellas, no el recuento de la lista de detrás
   const info = estado.orden === "mejor" ? DATOS.mejores?.[estado.anio] : null;

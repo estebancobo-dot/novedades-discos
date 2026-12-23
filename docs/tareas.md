@@ -2,12 +2,14 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**34 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 648 hechas, 106 unidas a otra y 158 descartadas.
+**35 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 648 hechas, 106 unidas a otra y 158 descartadas.
 
-## 1. Fotos y rapidez en todas las pantallas (18)
+## 1. Fotos y rapidez en todas las pantallas (19)
 
 1. **N9.634** · en curso — Comparativa completa antes de publicar el rediseño (mensaje 531): cada pantalla con cada aspecto (uso, navegación, información, funciones, colores, letra, tamaños, espacios, fotos, movimiento, velocidad), medida con un programa en webs parecidas y famosas, y además librerías de diseño ya hechas y modelos de IA. Hasta ahora solo se comparó la información y su orden; los estilos los eligió Claude sin referencia
    - Se comprueba: docs/web.md: tabla pantalla × aspecto con el dato medido de cada web, el nuestro y la decisión; ninguna casilla vacía sin decir por qué
+1. **N9.635** — Navegar y bajar sin huecos ni esperas (mensaje 534). Medido el 23-dic en la web publicada, con buena conexión: los datos de una pantalla están en 5-96 ms, pero sus fotos en 68-820 ms (Próximos, 26 fotos, la peor), y bajando deprisa 20 de cada 88 fotos salen vacías. Volver a medir, juntas, tres cosas que se descartaron por separado: miniatura borrosa dentro de los datos (ThumbHash) que se funde con la foto, fotos de las otras pantallas pedidas con el móvil en reposo, y lista que solo mantiene lo que se ve (TanStack Virtual)
+   - Se comprueba: En la web publicada, bajando despacio y deprisa y al cambiar de pantalla: ningún hueco sin al menos la miniatura, ninguna foto que se vacíe y fotos de la primera vista en 100 ms al cambiar de pestaña. Con la prueba automática de tests/e2e/fluidez.cjs y aceptado por el usuario
 2. **N9.629** — Rediseño de verdad (mensaje 530): el usuario no acepta el del 23-dic y tiene razón. Comparadas las pantallas de las 16:00 y las de las 20:20, cambian la cabecera, una pestaña y los Filtros; colores, letra, tarjetas, rejilla y orden de la información son los mismos. Hay que rehacer la distribución de cada pantalla (portada, listado, ficha, artista, sello, Lo mejor, Próximos) con jerarquía distinta, no solo mover botones
    - Se comprueba: Lámina antes/después de las diez pantallas, en móvil y ordenador, con diferencias que se ven sin explicarlas; pruebas de pantallas en verde; y el usuario dice que lo acepta (número de mensaje)
 3. **N9.630** — Elegir estilo (mensaje 530): hoy solo hay claro, oscuro o como el móvil, escondido en Mi música. Varios estilos completos (color, letra, forma de las tarjetas y densidad), cada uno en claro y oscuro, elegibles desde un sitio a la vista y con muestra

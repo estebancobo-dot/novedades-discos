@@ -8,7 +8,7 @@ const h = () => new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimi
 const ctx = {
   document: { documentElement: { dataset: {} }, querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, getElementById: () => null, createElement: () => h(), body: h() },
   localStorage: { getItem: () => null, setItem() {} }, location: { pathname: '/', search: '', origin: 'http://x' }, history: {}, navigator: { language: 'es' },
-  addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }), IntersectionObserver: function () { return { observe() {}, disconnect() {} }; },
+  addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }), IntersectionObserver: function () { return { observe() {}, disconnect() {} }; }, MutationObserver: function () { return { observe() {}, disconnect() {} }; },
   fetch: () => Promise.reject(1), requestAnimationFrame() {}, setTimeout() { return 0; }, console, Intl, URL, devicePixelRatio: 1,
 };
 ctx.window = ctx; vm.createContext(ctx);
