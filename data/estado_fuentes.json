@@ -3299,22 +3299,22 @@
   "errores_disco": []
  },
  "clasificacion": {
-  "version_reglas": "d711fb1c05a9",
-  "huella": "e379acb98cbb",
-  "candidatos": "5370d74582d4",
+  "version_reglas": "4c4983e7c16d",
+  "huella": "c85fbbc2492f",
+  "candidatos": "bfefed782775",
   "fecha": "2026-12-23",
-  "discos": 17974,
-  "cambian_subgenero_segunda_pasada": 5,
+  "discos": 17969,
+  "cambian_subgenero_segunda_pasada": null,
   "etiquetas_pendientes": 0,
   "acierto": {
    "calibracion": 82.6,
-   "prueba": 69.8
+   "prueba": 69.7
   },
   "descartes_por_motivo": {
    "clasificación: no es un disco nuevo («OST» en el título)": 8,
    "clasificación: no es un disco nuevo («1991-08» en el título)": 1,
    "clasificación: no es un disco nuevo («1990-03» en el título)": 1,
-   "clasificación: no es un disco nuevo («(Deluxe» en el título)": 54,
+   "clasificación: no es un disco nuevo («(Deluxe» en el título)": 53,
    "clasificación: no es un disco nuevo («'74 WNEW broadcast» en el título)": 1,
    "clasificación: no es un disco nuevo («2006–2008» en el título)": 1,
    "clasificación: no es un disco nuevo («2026-08» en el título)": 1,
@@ -3333,7 +3333,7 @@
    "clasificación: no es un disco nuevo («2008 - 2023» en el título)": 1,
    "clasificación: idioma por (por los títulos de sus canciones)": 14,
    "clasificación: no es un disco nuevo («2018-2021» en el título)": 1,
-   "clasificación: no es un disco nuevo («Deluxe Edition» en el título)": 5,
+   "clasificación: no es un disco nuevo («Deluxe Edition» en el título)": 12,
    "clasificación: idioma isl (por los títulos de sus canciones)": 1,
    "clasificación: no es un disco nuevo («(deluxe» en el título)": 4,
    "clasificación: no es un disco nuevo («Broadcast Concert (City Hall Plaza, San Francisco, USA, 8th June 1979» en el título)": 1,
@@ -3434,7 +3434,6 @@
    "clasificación: edición ampliada de «Speed Kills» (2026-02-19)": 1,
    "clasificación: no es un disco nuevo («Broadcast, 2004» en el título)": 1,
    "clasificación: edición ampliada de «VICECORE» (2026-02-06)": 1,
-   "clasificación: edición ampliada de «Work of Heart» (2026-03-27)": 1,
    "clasificación: recopilatorio de varios artistas u homenaje": 9,
    "clasificación: no es un disco nuevo («2026-04» en el título)": 2,
    "clasificación: edición ampliada de «The Great Divide» (2026-04-24)": 1,
@@ -3511,7 +3510,7 @@
    "clasificación: no es un disco nuevo («1989-1993» en el título)": 1,
    "clasificación: no es un disco nuevo («1998–2003» en el título)": 1,
    "clasificación: no es un disco nuevo («1972-74» en el título)": 1,
-   "clasificación: fuente mixta y ningún subgénero de la taxonomía": 3619,
+   "clasificación: fuente mixta y ningún subgénero de la taxonomía": 3604,
    "clasificación: sin datos aún (fuente mixta y ninguna etiqueta; se reintenta al llegar etiquetas)": 871,
    "clasificación: revisado a mano, recopilatorio": 1,
    "clasificación: SINGLE según Deezer": 72,
@@ -3531,7 +3530,20 @@
      "calibracion": 82.6,
      "prueba": 69.8
     }
+   },
+   {
+    "fecha": "2026-12-23",
+    "version_reglas": "d711fb1c05a9",
+    "huella": "e379acb98cbb",
+    "discos": 17974,
+    "cambian_subgenero_segunda_pasada": 5,
+    "etiquetas_pendientes": 0,
+    "acierto": {
+     "calibracion": 82.6,
+     "prueba": 69.8
+    }
    }
   ]
- }
+ },
+ "reparado_desde": "404421ea266ecdbe1b7eca6b38b8576555469ecd"
 }
