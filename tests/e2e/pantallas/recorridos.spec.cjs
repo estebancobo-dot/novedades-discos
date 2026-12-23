@@ -54,7 +54,6 @@ test('de un disco a su artista, a otro disco suyo, y volver paso a paso hasta la
 });
 
 test('un disco sin críticas no ofrece el acceso «Crítica», y uno con críticas sí', async ({ page, datos }) => {
-  await preparar(page);
   for (const [d, hay] of [[datos.inicio.discos.find(x => !x.n_resenas), 0], [datos.top.find(x => x.n_resenas > 2), 1]]) {
     await page.goto('./?q=' + encodeURIComponent(d.titulo) + '#disco=' + d.id); await expect(page.locator('#ficha .f-cuerpo #fCritica')).toBeAttached();
     await expect(page.locator('#ficha .saltos button').filter({ hasText: /^(Crítica|Reviews)$/ })).toHaveCount(hay); await page.waitForLoadState('networkidle');
@@ -86,4 +85,30 @@ test('un disco que aún no ha salido no se puede marcar como escuchado ni busca 
     await page.goto('./#disco=' + id); await expect(page.locator('#fichaTitulo')).toBeVisible(); await expect(page.locator('#fGuardar')).toBeVisible();
     await expect(page.locator('#fEscuchado')).toHaveCount(sale ? 1 : 0);
   }
+});
+
+// N9.616 (mensaje 520): la flecha de la web y la del móvil llevaban a sitios distintos (tras volver una vez o recargar, la de la web iba a Novedades), y en un sello no había flecha
+test('la flecha de la web y la del móvil vuelven a los mismos sitios', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'en el ordenador la vuelta es la del navegador');
+  const disco = () => page.locator('#contenido .tarjeta[data-id], #contenido .ranking-disco').filter({ visible: true }).first(), ficha = page.locator('#ficha');
+  const abrirDisco = async () => { await disco().click(); await expect(ficha).toBeVisible(); await expect(ficha).not.toHaveAttribute('aria-busy', 'true'); };
+  const donde = () => page.evaluate(() => decodeURIComponent(location.search + location.hash));
+  const idas = {
+    'disco, artista, disco': async () => { await abrir(page, './?orden=mejor&anio=2025'); await abrirDisco(); await page.locator('#fichaArtista').click(); await expect(page.locator('#volver')).toBeVisible(); await abrirDisco(); },
+    'género, disco, artista y recargar': async () => { await abrir(page, './?familia=country'); await abrirDisco(); await page.locator('#fichaArtista').click(); await expect(page.locator('#volver')).toBeVisible(); await page.reload(); await expect(page.locator('#volver')).toBeVisible(); },
+    'buscar, artista, disco': async () => { await abrir(page, './?familia=country'); await page.locator('#q').click(); await page.keyboard.type('gee', { delay: 60 }); await expect.poll(donde).toContain('q=gee'); await page.locator('#sugerencias [data-artista]').first().click(); await expect(page.locator('#volver')).toBeVisible(); await abrirDisco(); },
+    'disco, sello, disco': async () => { await abrir(page, './?orden=mejor&anio=2025'); await abrirDisco(); await page.locator('#fichaSello').click(); await expect(page.locator('#volver')).toBeVisible(); await abrirDisco(); },
+  };
+  for (const [nombre, ida] of Object.entries(idas)) await test.step(nombre, async () => {
+    const vueltas = { web: [], movil: [] };
+    for (const con of ['movil', 'web']) {
+      await ida(); const paradas = con === 'movil' ? 3 : vueltas.movil.length;
+      for (let i = 0; i < paradas; i++) {
+        const antes = await donde(); if (con === 'movil' && /^\?(orden=mejor|familia)[^#]*$/.test(antes)) break;
+        if (con === 'movil') await page.goBack(); else await ((await ficha.isVisible()) ? page.locator('#ficha .f-cerrar') : page.locator('#volver')).click();
+        await expect.poll(donde).not.toBe(antes); await page.waitForTimeout(400); vueltas[con].push(await donde());
+      }
+    }
+    expect(vueltas.movil.length).toBeGreaterThan(1); expect(vueltas.movil.join(' '), 'ninguna vuelta pasa por una pantalla que no se abrió').not.toContain('q=gee'); expect(vueltas.web, nombre).toEqual(vueltas.movil);
+  });
 });

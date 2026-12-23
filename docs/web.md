@@ -166,6 +166,21 @@ Mirando capturas propias del 22-dic y las del usuario (AllMusic 17, AOTY 34, RYM
 | Géneros y sellos | AOTY: lista de géneros | con foto y definición; sellos con buscador | — |
 | Mi música | AOTY y AllMusic: listas y colección | lo guardado salía detrás de hasta 24 discos ajenos | hecho: lo guardado, primero |
 
+### Lo que se repite en diez webs, y qué organización sale (23-dic, mensajes 519, 521 y 522; N9.613)
+Capturas del usuario: AllMusic, Album of the Year (AOTY) y Rate Your Music (RYM), que bloquean a los programas y no se han abierto. Vistas en línea ese día, en móvil y ordenador: Pitchfork, Last.fm, Apple
+Music, Stereogum, Tracknack, muspy y Lidarr. De muspy solo lo que se ve sin cuenta; Lidarr es un programa que se instala, y solo se ha visto su presentación. No es copiar una: es lo que coincide.
+
+| Parte | Lo que hacen | Cara A el 23-dic | Lo que se hace |
+|---|---|---|---|
+| Cabecera | Una fila: nombre y menú o lupa (Pitchfork, Last.fm, Apple, Stereogum, Tracknack, AOTY); RYM, el buscador y cuatro pestañas | Nombre, buscador, filtros, y debajo géneros, fechas y etiquetas | Una fila: nombre, lupa y filtros |
+| Géneros | Entrada propia del menú o pantalla de categorías (RYM, AOTY, Apple, Tracknack) | Fila que se desliza; el índice, al final | «Explorar», en la barra de abajo |
+| Sellos | Tracknack: índice, página de cada sello (texto, artistas, discos, sellos parecidos) y seguirlo | Escondidos dentro de Géneros; un sello es una lista filtrada | En «Explorar»; página del sello y seguirlo (N9.617) |
+| Disco en una lista | Portada entera, título, artista y uno o dos datos (nota o fecha) en AllMusic, AOTY, Pitchfork y Last.fm | Portada, etiquetas encima, puntos, fecha, reseñas y dos géneros | Portada, título, artista, y una línea: nota y fecha |
+| Ficha del disco | Portada entera, título y artista; nota; datos; escuchar; críticas; canciones; más del artista; parecidos (AOTY entera en ese orden; AllMusic y RYM, casi) | Lo mismo con más botones y avisos entre medias | Ese orden, sin intercalados |
+| Artista | Foto, nombre, seguir, datos, discografía por tipos, parecidos. Foto entera en RYM; Last.fm la usa de fondo, recortada; AOTY, redonda | Foto recortada a 5:3 | Foto entera (N9.612) |
+| Filtros | Uno o dos desplegables (AllMusic) o un botón «Filter» y el orden (AOTY) | Diez apartados abiertos a la vez | Lista corta; cada uno abre lo suyo (N9.614) |
+| Avisos | Seguir artistas y sellos, y aviso por correo o lista (Tracknack, muspy); calendario mensual (Lidarr) | Seguir artistas, calendario y RSS; sin correo, porque pide cuentas | Seguir sellos (N9.617) |
+
 ### Ideas de los estudios que siguen sin decidir
 Interruptor de tema (N9.473); vista fuera de Filtros (N9.474); separar Ajustes (idioma, suscripción) de Filtros; aviso en Mi música de que solo está en este navegador; marcar reseñas de pago; probar
 al 200 % de tamaño, a 320 px de ancho y con colores forzados. Ninguna corrige un fallo conocido.

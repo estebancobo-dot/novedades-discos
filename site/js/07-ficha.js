@@ -254,7 +254,7 @@ function alCerrarFicha() {
   if ($("#ficha").open) return;          // el aviso de cierre llega un poco después: si ya se abrió otra ficha, ese paso del historial es suyo (antes se cerraba sola)
   if (TITULO_FICHA) { document.title = TITULO_FICHA; TITULO_FICHA = ""; }
   if (FICHA_EN_HISTORIAL) { FICHA_EN_HISTORIAL = false; if (location.hash.includes("disco=")) { VOLVIENDO = true; history.back(); } }
-  else if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  else if (location.hash) history.replaceState({ app: PASOS }, "", location.pathname + location.search);
   // N9.94 (F4): si desde la ficha no cambió nada de lo que enseña la lista (ni Mi lista, ni a quién sigues, ni la dirección) no se repinta: «Atrás» deja la lista tal cual
   if (!(FIRMA_AL_ABRIR && FIRMA_AL_ABRIR === firmaLista() && $("#contenido .tarjeta, #contenido [data-id]"))) pintar();
   // N8.5: la lista vuelve al ÚLTIMO disco visto (el navegador devolvía el foco, y con él la pantalla, al primero que se abrió;
@@ -286,8 +286,8 @@ function abrirEsqueleto(dlg, id, d) {
   $(".f-cerrar", dlg).onclick = () => cerrarFicha();
   dlg.onclose = alCerrarFicha; dlg.onclick = e => { if (e.target === dlg) cerrarFicha(); };
   dlg.setAttribute("autofocus", ""); dlg.showModal(); dlg.scrollTop = 0;      // mensaje 506: el foco, a la ficha y no a su primer botón: al venir del buscador salía un recuadro en «Volver»
-  if (FICHA_EN_HISTORIAL) history.replaceState({ ficha: true }, "", location.pathname + location.search + "#disco=" + enc(id));
-  else { history.pushState({ ficha: true }, "", location.pathname + location.search + "#disco=" + enc(id)); FICHA_EN_HISTORIAL = true; }
+  if (FICHA_EN_HISTORIAL) history.replaceState({ ficha: true, app: PASOS }, "", location.pathname + location.search + "#disco=" + enc(id));
+  else { history.pushState({ ficha: true, app: PASOS }, "", location.pathname + location.search + "#disco=" + enc(id)); FICHA_EN_HISTORIAL = true; }
 }
 const unFotograma = () => new Promise(r => { const t = setTimeout(r, 120); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); r(); }, 0)); });
 async function abrirFicha(id) {
@@ -475,8 +475,8 @@ async function abrirFicha(id) {
   if (!dlg.open) { dlg.setAttribute("autofocus", ""); dlg.showModal(); }
   dlg.scrollTop = 0; dlg.querySelectorAll(".f-cuerpo, .f-scroll").forEach(x => { x.scrollTop = 0; });   // N8.5: cada disco empieza arriba (antes heredaba el scroll del anterior)
   const conFicha = location.pathname + location.search + "#disco=" + enc(id);
-  if (FICHA_EN_HISTORIAL) history.replaceState({ ficha: true }, "", conFicha);      // de una ficha a otra: el mismo paso
-  else { history.pushState({ ficha: true }, "", conFicha); FICHA_EN_HISTORIAL = true; }
+  if (FICHA_EN_HISTORIAL) history.replaceState({ ficha: true, app: PASOS }, "", conFicha);      // de una ficha a otra: el mismo paso
+  else { history.pushState({ ficha: true, app: PASOS }, "", conFicha); FICHA_EN_HISTORIAL = true; }
   if (diferir) { await unFotograma(); if (FICHA_ABIERTA !== id || !dlg.open) return;          // N9.115: el cuerpo (críticas, canciones, enlaces…) un fotograma después de la cabecera
     $(".f-cuerpo", dlg).innerHTML = htmlCuerpo; enlazar(); }
   dlg.removeAttribute("aria-busy");

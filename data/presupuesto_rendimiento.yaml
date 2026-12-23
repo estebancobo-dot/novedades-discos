@@ -50,7 +50,7 @@ fluidez_en_blanco_max: 0                        # fotogramas con la lista vacía
 # 1.025 KB y 4.195. El objetivo de 150 KB del 13-dic se retira: era para los datos (inicio.json, 143 KB, lo cumple) y con 12 portadas de unos 15 KB no cabe.
 fluidez_primera_pantalla_propio_kb_max: 330   # datos, código y estilos hasta ver las primeras tarjetas (medido 296-306 el 23-dic): lo que depende de nosotros. Antes, 660 KB con las fotos dentro:
                                            # 630 y, tras una carga con más fotos nítidas (mensaje 506), 663
-fluidez_primera_pantalla_fotos_max: 12     # portadas pedidas hasta ese momento (medido 12); lo que pesa cada una lo limita `fluidez_imagen_kb_max`
+fluidez_primera_pantalla_fotos_max: 14     # portadas pedidas hasta ese momento (medido 13 desde N9.611: «Esta semana» es más corta en Navidad y asoma la sección siguiente, de miniaturas); lo que pesa cada una lo limita `fluidez_imagen_kb_max`
 fluidez_nodos_3_scrolls_max: 1500         # elementos del documento tras 3 desplazamientos de una pantalla
 fluidez_imagen_kb_max: 120                # ninguna imagen del recorrido pesa más (las simuladas pesan según ancho/formato; las propias, su tamaño real)
 fluidez_hosts_imagen_max: 0               # peticiones de imagen a un host que no está en `imagen_hosts` (W2)
