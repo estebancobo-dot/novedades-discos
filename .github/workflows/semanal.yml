@@ -192,7 +192,7 @@ jobs:
           key: cache-datos-${{ github.run_id }}
       # ---- Validación automática de todas las capas (scraper/validar/ + prueba en navegador) ----
       # N9.84/A17: la validación (6-8 min) solo corre si la carga terminó o paró a propósito; tras un fallo temprano no tiene nada que validar
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         if: always() && (steps.fases.outputs.resultado == 'ok' || steps.fases.outputs.resultado == 'parcial')
         with: {node-version: 22}
       - name: Validación automática (prueba en navegador + comprobaciones de cada capa)
