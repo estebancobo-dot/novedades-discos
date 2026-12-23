@@ -1912,6 +1912,12 @@
    "pasadas": 1,
    "desviacion_pct": 0.0,
    "cache_nuevos": 0
+  },
+  "portadas": {
+   "estado": "en_curso",
+   "inicio": "2026-12-23T16:49:31+00:00",
+   "segundos": 0,
+   "estimado_seg": 287
   }
  },
  "ejecucion": {
