@@ -67,3 +67,23 @@ test('con la letra del teléfono al doble, el menú de abajo y los botones sigue
   expect(await page.evaluate(() => [...document.querySelectorAll('#secciones button, #abrirFiltros, #q, .barra-lista button, .barra-lista .vista-sel')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1); }).map(e => e.id || e.className))).toEqual([]);
   expect((await page.locator('#q').boundingBox()).width, 'el buscador se queda sin sitio').toBeGreaterThan(110);
 });
+
+test('cambiar el idioma y el tema desde Filtros: un toque lleva hasta ellos', async ({ page }) => {
+  const { toca, toques } = await abrir(page);
+  await toca(page.locator('#abrirFiltros')); await toca(page.locator('#irAjustes')); expect(toques()).toBe(2);
+  for (const s of ['#idioma', '#tema']) await expect(page.locator(s)).toBeInViewport({ ratio: 0.95 });
+  await page.locator('#tema').selectOption('dark'); await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  const otro = (await page.evaluate(() => document.documentElement.lang)) === 'es' ? 'en' : 'es';
+  await page.locator('#idioma').selectOption(otro); await expect(page.locator('html')).toHaveAttribute('lang', otro);
+});
+
+test('un disco que aún no ha salido no se puede marcar como escuchado ni busca su nota; uno ya salido sí', async ({ page, datos }) => {
+  await abrir(page);
+  const ids = await page.evaluate(async () => { const m = Object.keys((await (await fetch('data/inicio.json')).json()).meses).sort(), l = [];
+    for (const k of m.slice(-3)) l.push(...(await (await fetch(`data/mes/${k}.json`)).json()).discos); return { no: l.find(d => d?.fecha > HOY && !d.n_resenas)?.id, si: DATOS.discos.find(d => d.fecha < HOY)?.id }; });
+  expect(ids.no && ids.si).toBeTruthy();
+  for (const [id, sale] of [[ids.si, true], [ids.no, false]]) {
+    await page.goto('./#disco=' + id); await expect(page.locator('#fichaTitulo')).toBeVisible(); await expect(page.locator('#fGuardar')).toBeVisible();
+    await expect(page.locator('#fEscuchado')).toHaveCount(sale ? 1 : 0);
+  }
+});

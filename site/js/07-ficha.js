@@ -345,7 +345,7 @@ async function abrirFicha(id) {
         <p class="de-artista">${t("ficha.de")} <button class="enlace-filtro" id="fichaArtista" title="${t("ficha.ver_artista")}">${esc(d.artista)}</button> ${botonSeguir(d.artista, "fSeguir")}</p>
         ${htmlNotaGrande(d)}
         <div class="f-acciones">
-          ${botonEstado(d, "luego", "fGuardar")}${botonEstado(d, "escuchado", "fEscuchado")}${botonEstado(d, "fav", "fFavorito")}
+          ${botonEstado(d, "luego", "fGuardar")}${proximo && !MI_LISTA[d.id]?.e?.escuchado ? "" : botonEstado(d, "escuchado", "fEscuchado")}${botonEstado(d, "fav", "fFavorito")}
           <button id="fCompartir">${t("ficha.compartir")}</button>
           ${proximo && d.fecha_exacta !== false ? `<button id="fCal">${t("ficha.calendario")}</button>` : ""}
         </div>
@@ -374,7 +374,7 @@ async function abrirFicha(id) {
       ${d.etiquetas?.length ? `<h3>${t("ficha.etiquetas")}</h3><p class="etiquetas">${d.etiquetas.map(e => { const sb = ALIAS_SUB[claveEtiqueta(e)];
         return sb ? `<button class="etiqueta-enlace" data-filtro-sub="${esc(sb)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(sb) }))}">${esc(e)}</button>` : `<span>${esc(e)}</span>`; }).join("")}</p>` : ""}
       <div id="fRelacionados">${htmlRelacionados(d)}</div>
-      <h3>${t("ficha.ver_nota_en")}</h3><div class="enlaces">${otras}</div>
+      ${proximo && !d.resenas.length ? "" : `<h3>${t("ficha.ver_nota_en")}</h3><div class="enlaces">${otras}</div>`}
       <h3>${t("ficha.aparece_en")}</h3><ul class="f-lista">${fuentes}</ul>
       ${d.confianza ? `<p class="aviso confianza" data-confianza="${esc(d.confianza)}">${t("ficha.confianza." + d.confianza, { n: d.confianza_n })}</p>` : ""}
       ${d.enlaces?.musicbrainz ? `<p class="aviso"><a href="${esc(d.enlaces.musicbrainz)}" target="_blank" rel="noopener">${t("ficha.musicbrainz")}</a></p>` : ""}

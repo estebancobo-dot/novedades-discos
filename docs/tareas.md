@@ -58,7 +58,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Encontrado: 22-dic: hecho en código. Probado con las páginas reales: 33 de 45 discos de esas revistas recuperan su portada, y miradas una a una son portadas. Falta verlo en una carga
 9. **N9.605** · en curso — Completar el análisis de uso y navegación (mensaje 512): el del 22-dic fue pantalla por pantalla y no miró la hoja de Filtros y Ajustes ni los caminos de principio a fin (encontrar un disco, filtrar y volver, guardar y recuperar, seguir a un artista); faltan iPhone, letra al 200 % y 320 px de ancho, y mirar las fichas con poca información (sin críticas, sin foto, sin biografía, artistas con el mismo nombre)
    - Se comprueba: Tabla en docs/web.md con cada camino, los toques que pide y lo que se corrige; cada camino con su prueba en tests/e2e/pantallas y mirado en la web publicada
-   - Encontrado: 23-dic: la comparación de capturas encontró en Filtros tres desplegables sin estilo que el análisis no había visto (N9.604) 23-dic: caminos enteros con prueba y tabla en docs/web.md; falta iPhone y verlo publicado. 23-dic: iPhone añadido a Pruebas; encontró que la página se arrastraba de lado. Falta verlo publicado.
+   - Encontrado: 23-dic: la comparación de capturas encontró en Filtros tres desplegables sin estilo que el análisis no había visto (N9.604) 23-dic: caminos enteros con prueba y tabla en docs/web.md; falta iPhone y verlo publicado. 23-dic: iPhone añadido a Pruebas; encontró que la página se arrastraba de lado. Falta verlo publicado. 23-dic: iPhone publicado y comprobado en vivo. Resueltos los dos puntos por decidir (acceso a idioma y tema; discos sin salir): falta verlos publicados.
 
 ## 5. Discos y géneros correctos y completos (6)
 

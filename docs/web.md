@@ -377,7 +377,8 @@ Cada uno tiene su prueba en `tests/e2e/pantallas/recorridos.spec.cjs` (2 idiomas
 | Hoja de Filtros | — | Casillas enormes, títulos de género de dos colores, idioma «ES» en vez de «Español» |
 
 En iPhone toda la web se podía arrastrar unos 25 píxeles hacia un lado (el desplegable invisible de «cambiar vista» sobresalía): corregido, y desde el 23-dic
-las pantallas y los caminos se prueban también con su motor en cada subida. Por decidir: idioma y tema están al final de una hoja de Filtros muy larga.
+las pantallas y los caminos se prueban también con su motor en cada subida. Idioma y tema estaban al final de una
+hoja de Filtros de casi ocho pantallas: la cabecera de la hoja lleva un acceso directo. Un disco que aún no ha salido ya no ofrece «Escuchado» ni «Ver la nota en».
 
 ### Lo que ninguna prueba mira todavía
 
