@@ -51,7 +51,9 @@ def fusionar(base: dict, otro: dict) -> dict:
         if res.get(k) in (None, "", [], {}) and v not in (None, "", [], {}):
             res[k] = v
     if not base.get("fecha_exacta") and otro.get("fecha_exacta"):
-        res["fecha"], res["fecha_exacta"] = otro["fecha"], True
+        res["fecha"], res["fecha_exacta"], res["fecha_origen"] = otro["fecha"], True, otro.get("fecha_origen")
+    if "requiere_subgenero" in base and "requiere_subgenero" in otro:         # N9.586: basta con que una de las dos venga de una fuente de género
+        res["requiere_subgenero"] = bool(base["requiere_subgenero"] and otro["requiere_subgenero"])
     pm = [x for x in (base.get("primera_mencion"), otro.get("primera_mencion")) if x]
     if pm:
         res["primera_mencion"] = min(pm)

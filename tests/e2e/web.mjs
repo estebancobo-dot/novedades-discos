@@ -143,7 +143,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   // la portada cargada es lo que se ve: en el centro de cada imagen visible no hay nada encima
   const tapadas = await p.evaluate(() => [...document.querySelectorAll('.tarjeta .portada img')].filter(img => {
     const r = img.getBoundingClientRect(), cy = r.y + r.height / 2;
-    if (cy < 0 || cy > innerHeight || !img.complete || !img.naturalWidth) return false;     // solo las que tienen el centro a la vista
+    const suelo = document.querySelector('#secciones')?.getBoundingClientRect().top || 0;                     // en el móvil los destinos son una barra abajo
+    if (cy < 0 || cy > (suelo > innerHeight / 2 ? suelo : innerHeight) || !img.complete || !img.naturalWidth) return false;     // solo las que tienen el centro a la vista
     const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); if (e !== img) img.dataset.tapadaPor = e?.className || e?.tagName; return e !== img; }).length);
   const tapadoPor = await p.evaluate(() => [...new Set([...document.querySelectorAll('img[data-tapada-por]')].map(i => i.dataset.tapadaPor))].join(', '));
   comprobar(tapadas === 0, `las portadas cargadas se ven (tapadas: ${tapadas}${tapadas ? ' por ' + tapadoPor : ''})`, 'B1');
@@ -1116,7 +1117,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const vis = [...sec.querySelectorAll('.rejilla:not([hidden]) .tarjeta')].map(t => nivel(t.dataset.id));
     const plegadas = [...sec.querySelectorAll('.rejilla[hidden] template')].map(t => t.content.querySelectorAll('.tarjeta')).flatMap(l => [...l]);      // N9.109: se pintan al abrir
     const ocultas = plegadas.map(t => nivel(t.dataset.id));
-    const puntos = [...sec.querySelectorAll('.rejilla:not([hidden]) .tarjeta')].every(t => t.querySelectorAll('.interes i.si').length === nivel(t.dataset.id));
+    const puntos = [...sec.querySelectorAll('.rejilla:not([hidden]) .tarjeta')].every(t => +(t.querySelector('.interes')?.style.getPropertyValue('--n') || 0) === nivel(t.dataset.id));
     return { vis, ocultas, puntos, cortes: cortes.length, boton: !!sec.querySelector('.menos-conocidos') };
   });
   let despliega = true;
@@ -1610,7 +1611,8 @@ async function estable(p, medir) {
     let malos = 0, pares = 0;
     for (let i = 0; i < ds.length; i++) for (let j = i + 1; j < ds.length; j++) {
       const a = ds[i], b = ds[j];
-      if (a.n_resenas === 1 && b.n_resenas >= 3) { pares++; if (b.nota > a.nota) malos++; }
+      if (a.n_resenas === 1 && b.n_resenas >= 3 && (a.listas || []).length <= (b.listas || []).length) {      // con más listas del año sí puede ir delante
+        pares++; if (b.nota > a.nota) malos++; }
     }
     return { n: ds.length, pares, malos, unaResena: ds.filter(d => d.n_resenas === 1).length }; });
   comprobar(r.n >= 20 && r.malos === 0, `«Lo mejor» ponderado: ${r.n} discos (${r.unaResena} con 1 reseña), ${r.pares} pares de 1 reseña sobre ≥3 reseñas, ${r.malos} con peor nota arriba`, 'X49');
@@ -3124,7 +3126,7 @@ if (corre('C') && arch88.length) {
     if (sinDz) { await listoArt(p, sinDz.nombre); const r = await leer();
       comprobar(!r.foto && r.mono.length === 1 && !r.enl.some(e => e.k === 'deezer'), `N9.99: sin dato de Deezer, «${sinDz.nombre}» lleva monograma «${r.mono}» en lugar de un hueco, sin enlace a Deezer`, 'X250'); }
     // la foto que no carga se cambia por el monograma (se simula con la petición a Deezer rota)
-    if (grp) { await ctx.route(u => /api\.deezer\.com/.test(u.href), r => r.abort()); await listoArt(p, grp.nombre); await p.waitForTimeout(800); const r = await leer();
+    if (grp) { await ctx.route(u => /api\.deezer\.com|dzcdn\.net/.test(u.href), r => r.abort()); await listoArt(p, grp.nombre); await p.waitForTimeout(800); const r = await leer();
       comprobar(!r.foto && r.mono.length === 1, `N9.99: si la foto de Deezer no carga, el monograma «${r.mono}» ocupa su sitio`, 'X250'); }
     await ctx.close();
   }

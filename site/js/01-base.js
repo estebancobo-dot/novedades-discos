@@ -362,13 +362,24 @@ function fusionar(viejo, nuevo) {
   const utiles = x => [...x.childNodes].filter(c => c.nodeType === 1 || c.textContent.trim());
   const v = utiles(viejo), n = utiles(nuevo);
   for (const c of [...viejo.childNodes]) if (!v.includes(c)) c.remove();
+  if (n.length && n.every(c => c.dataset?.id)) {
+    // N9.587: las tarjetas se reconocen por su disco, no por su puesto. Un disco que sale hoy se cuela entre las que ya estaban escritas (son del día
+    // de los datos) y antes corría todas un sitio: se rehacían todas las portadas. Una tarjeta nunca se aprovecha para OTRO disco.
+    const quedan = new Set(n.map(c => c.dataset.id)), deId = new Map(v.map(w => [w.dataset?.id, w]));
+    for (const w of v) if (!quedan.has(w.dataset?.id)) w.remove();
+    let sitio = viejo.firstElementChild;
+    for (const c of n) {
+      const w = deId.get(c.dataset.id);
+      if (!w) { viejo.insertBefore(c, sitio); continue; }
+      if (w === sitio) sitio = sitio.nextElementSibling; else viejo.insertBefore(w, sitio);
+      fusionar(w, c);
+    }
+    return;
+  }
   n.forEach((c, i) => {
     const w = v[i];
     if (!w) viejo.appendChild(c);
-    else if (c.nodeType === 1 && w.nodeType === 1 && c.tagName === w.tagName) {
-      // una tarjeta de OTRO disco no se aprovecha: la portada vieja se vería con el título nuevo hasta cargar la nueva
-      if (c.dataset?.id && w.dataset?.id && c.dataset.id !== w.dataset.id) w.replaceWith(c); else fusionar(w, c);
-    }
+    else if (c.nodeType === 1 && w.nodeType === 1 && c.tagName === w.tagName) fusionar(w, c);
     else if (c.nodeType === 3 && w.nodeType === 3) { if (w.data !== c.data) w.data = c.data; }
     else w.replaceWith(c);
   });

@@ -93,6 +93,15 @@ def test_union_conserva_lo_mejor_de_cada_uno():
     assert r["primera_mencion"] == "2026-07-15" and r["enlaces"] == {"deezer": "dz"}
 
 
+def test_union_guarda_de_donde_sale_la_fecha_y_que_una_fuente_es_de_genero():
+    """N9.586."""
+    from scraper.consolidar import fusionar
+    a = {"id": "a", "mbid": "rg1", "fecha": "2026-01-01", "fecha_exacta": False, "fecha_origen": "musicbrainz", "requiere_subgenero": True}
+    b = {"id": "b", "fecha": "2026-05-08", "fecha_exacta": True, "fecha_origen": "fuente", "requiere_subgenero": False}
+    r = fusionar(a, b)
+    assert (r["id"], r["fecha"], r["fecha_origen"], r["requiere_subgenero"]) == ("a", "2026-05-08", "fuente", False)
+
+
 def test_no_es_disco_nuevo():
     casos = {("Various Artists", "Felice County Fair"): True, ("Tributes", "Buffalo Rock City"): True,
              ("John Cafferty", "Eddie and the Cruisers (Original Motion Picture Soundtrack)"): True,
