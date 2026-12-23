@@ -284,3 +284,42 @@ def test_los_rumores_sin_fecha_no_entran():
     r = _leer_con("ucr_lanzamientos", "<div><p>Who's Releasing New Rock Records</p><p>May 28</p><p>Cutting Crew, The Final Say?</p><p>TBA / RUMORED</p>"
                   "<p>Bob Dylan, untitled (TBA)</p><p>Frankie Valli, Legendary Four Seasons Singer, Dead at 92</p></div>", "2026-12-23")
     assert set(r) == {"Cutting Crew – The Final Say?"}
+
+
+def _titulares(id_, titulares):
+    """Lo que saca una fuente WordPress de esos titulares, y su aviso si lo hay."""
+    import datetime as dt
+    import json as js
+    from scraper.config import cargar_yaml
+    from scraper.http import Respuesta
+    from scraper.lectores import MACROS, leer_fuente
+    datos = cargar_yaml("data/fuentes.yaml"); MACROS.update(datos.get("macros") or {})
+    cfg = {k: v for k, v in next(f for f in datos["fuentes"] if f["id"] == id_).items() if k != "detalle"}
+    cfg["wp_rest"] = {"per_page": 100}
+    posts = [{"id": n, "date": "2026-12-01T10:00:00", "title": {"rendered": x}, "link": f"https://x.example/{n}", "excerpt": {"rendered": ""}} for n, x in enumerate(titulares)]
+
+    class Nav:
+        def get(self, url, **_):
+            return Respuesta(url, 200, js.dumps(posts))
+    r = leer_fuente(Nav(), cfg, dt.date(2026, 12, 23), dt.date(2025, 1, 1))
+    return [(i.artista, i.titulo) for i in r.items], r.aviso
+
+
+def test_las_resenas_en_posesivo_de_saving_country_music_se_leen():
+    """N9.591: «Album Review – Ashley Monroe’s “Dear Nashville”» es su titular habitual y el patrón pedía un guion: se perdían 176 de 221 reseñas."""
+    leidas, aviso = _titulares("scm_resenas", [
+        "Album Review – Waylon Jennings – “Diamonds”", "Album Review – Ashley Monroe’s “Dear Nashville”", "Album Review- Jason Eady’s “Tulsa Turnaround”",
+        "Album Review – Charley Crockett’s Surprise Album “Clovis”", "Album Review – Turnpike Troubadours’ “The Price”", "Album Review – Don Williams “Epilogue: The Cellar Tapes”",
+        "Album Review – Megan Moroney’s “Cloud 9” (+ Song Reviews)", "Album Review – Parker McCollum (Self-Titled)", "Review – Johnny Blue Skies (Sturgill Simpson) “Mutiny After Midnight”",
+        "Song Review – Kenny Whitmire’s “I Gave Her The Moon”", "The Best New Country Songs of 2026 So Far"])
+    assert leidas == [("Waylon Jennings", "Diamonds"), ("Ashley Monroe", "Dear Nashville"), ("Jason Eady", "Tulsa Turnaround"), ("Charley Crockett", "Clovis"),
+                      ("Turnpike Troubadours", "The Price"), ("Don Williams", "Epilogue: The Cellar Tapes"), ("Megan Moroney", "Cloud 9"),
+                      ("Parker McCollum", "Self-Titled"), ("Johnny Blue Skies (Sturgill Simpson)", "Mutiny After Midnight")] and not aviso
+
+
+def test_una_revista_cuyas_resenas_no_se_entienden_avisa():
+    """N9.591: la fuente traía «algo» y nadie decía que perdía cuatro de cada cinco."""
+    raros = [f"Album Review of the record number {n}" for n in range(3)] + [f"REVIEW: {n}" for n in range(6)]
+    _, aviso = _titulares("americanahighways", raros + ["REVIEW: Hammaville – self-titled"])
+    assert aviso.startswith("6 de 7 reseñas") and "REVIEW: 0" in aviso
+    assert not _titulares("americanahighways", ["REVIEW: Hammaville – self-titled"] * 3 + ["REVIEW: raro"])[1]
