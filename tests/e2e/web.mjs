@@ -875,10 +875,12 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       && !pag.familias && !pag.fechas && !pag.activos && !pag.filtros,
       `disco y artista son páginas: «←» y título, a pantalla completa, sin controles de lista (${artista})`, 'X4');
     await p.goBack(); await p.waitForTimeout(600);
+    const alDisco = await p.locator('dialog#ficha[open] #fichaTitulo').count();      // N9.605: del artista se vuelve al disco del que se venía
+    await p.goBack(); await p.waitForTimeout(600);
     const atras1 = await p.getAttribute('#secciones [aria-current="page"]', 'data-destino');
     await p.goBack(); await p.waitForTimeout(600);
     const atras2 = await p.getAttribute('#secciones [aria-current="page"]', 'data-destino');
-    comprobar(atras1 === 'mejor' && atras2 === 'novedades', `«Atrás» vuelve paso a paso: artista → ${atras1} → ${atras2}`, 'X6');
+    comprobar(alDisco && atras1 === 'mejor' && atras2 === 'novedades', `«Atrás» vuelve paso a paso: artista → disco → ${atras1} → ${atras2}`, 'X6');
     comprobar(enMejor.titulo !== enProx.titulo && pag.tituloPestana.includes(artista) && enMejor.url !== pag.url,
       `cada sección y página con título y dirección propios («${enMejor.titulo}», «${pag.tituloPestana}»)`, 'X8');
     // X5: los Filtros empiezan por Ordenar; los meses, plegados

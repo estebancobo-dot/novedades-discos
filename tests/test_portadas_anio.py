@@ -115,3 +115,10 @@ def test_la_direccion_de_muchas_portadas_lee_la_configuracion_una_vez(monkeypatc
     monkeypatch.setattr(portadas, "_LISTAS", {})
     urls = {portadas.expandir_portada(f"pa:2026/{A[:-3]}{n:03d}") for n in range(50)}
     assert len(urls) == 50 and all(u.startswith("https://") for u in urls) and len(veces) == 1
+
+
+def test_cada_fallo_dice_de_que_es(tmp_path, capsys):
+    nav = Nav(lambda u: EstadoHTTP("caa", 500) if B in u else b"esto no es una foto")
+    r = copiar(str(tmp_path), DISCOS, ["2025"], {**PC, "a_la_vez": 1}, nav, HOY)
+    assert r["fallos"] == 2 and r["motivos"] == {"HTTP 500": 1, "UnidentifiedImageError": 1}
+    assert f"{B}: HTTP 500" in capsys.readouterr().out

@@ -185,6 +185,7 @@ bloques:
     tests/e2e/pantallas/web.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Playwright Test; aquí solo los casos de esta web y la letra del móvil", tareas: [N9.565]}
     tests/e2e/pantallas/listados.spec.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Playwright Test; sustituye a matriz_vistas.cjs, que era un programa propio", tareas: [N9.565]}
     tests/e2e/pantallas/combinaciones.spec.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Playwright Test; la cuenta de los datos hace de juez. Existe fast-check para combinaciones al azar, pero aquí basta una semilla", tareas: [N9.578]}
+    tests/e2e/pantallas/recorridos.spec.cjs: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Playwright Test: los caminos enteros tocando la pantalla", tareas: [N9.605]}
     tests/e2e/pantallas/funciones.spec.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "Playwright Test; recoge lo útil de dos guiones que no lanzaba nadie", tareas: [N9.545]}
     tests/e2e/pantallas/accesible.spec.cjs: {leido: 2026-12-22, veredicto: se_queda, alternativa: "axe-core en cada pantalla; sustituye a la medida fija del 13-dic", tareas: [N9.545]}
     tests/e2e/pantallas/recarga.spec.cjs: {leido: 2026-12-23, veredicto: se_queda, alternativa: "Playwright Test; recarga con el trabajador de la web, nitidez a densidad 2,6 y foco, que las demás no miraban (mensaje 506)", tareas: [N9.595]}

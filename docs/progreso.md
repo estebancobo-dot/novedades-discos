@@ -69,6 +69,7 @@ Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida 
 - No se usan: Spotify (su API útil pide cuenta de pago), los filtros de New Music Tracker (robots.txt), ReccoBeats (catálogo hasta 2024) y Wikimedia Commons.
 
 ## Trampas de los datos
+- Una carga «en verde» no dice que cada revista haya traído algo: mirar en su registro la línea de cada fuente y `frescura_fuente` (23-dic: Pause & Play y Bandcamp Daily, «ok» y sin nada desde noviembre).
 - MusicBrainz tiene a veces disco y sencillo con el mismo nombre: a igualdad, gana el disco.
 - «Box set» en la descripción de un disco nuevo no lo convierte en reedición.
 - «Folk, World, & Country» de Discogs no es un género: se ignora. «Experimental» a secas no basta para entrar en metal.

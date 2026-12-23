@@ -2416,16 +2416,19 @@ def historial(salida: dict, c: Contexto) -> list[str]:
     foto = {"fecha": salida["fecha"][:10], "modo": modo, "discos": len(c.discos), "descartados": len(c.descartados),
             "por_familia": dict(Counter(f for d in c.discos for f in d.get("familias", []))),
             "por_fuente": {k: v.get("items", 0) for k, v in (c.estado_fuentes.get("fuentes") or {}).items()},
-            "por_motivo": dict(Counter(motivo(x["motivo"]) for x in c.descartados))}
+            "por_motivo": dict(Counter(motivo(x["motivo"]) for x in c.descartados)),
+            # mensaje 513: cada fuente guarda SU última lectura, y dentro de la misma carga una puede ser completa y otra solo de lo nuevo
+            "lectura": {k: h[-1][0] for k, v in (c.estado_fuentes.get("fuentes") or {}).items() if (h := v.get("historial_items"))}}
     avisos = []
     # se compara con la última ejecución del mismo tipo: una incremental lee solo las últimas semanas
     ant = next((h for h in reversed(hist) if h.get("modo", "completa") == modo and h["fecha"] != foto["fecha"]), None)
     if ant:
         tope = float(c.umb.get("salto_max_pct", 30)) / 100
+        otra = lambda clave, k: clave == "por_fuente" and foto["lectura"].get(k) != (ant.get("lectura") or {}).get(k)      # completa frente a «solo lo nuevo»: no se comparan
         for clave in ("por_familia", "por_fuente", "por_motivo"):
             for k, v in foto[clave].items():
                 a = ant.get(clave, {}).get(k)
-                if a and a >= 20 and abs(v - a) / a > tope:
+                if a and a >= 20 and abs(v - a) / a > tope and not otra(clave, k):
                     avisos.append(f"{clave.replace('por_', '')} «{k}»: {a} → {v}")
         for k in ant.get("por_fuente", {}):
             if ant["por_fuente"][k] and not foto["por_fuente"].get(k):
