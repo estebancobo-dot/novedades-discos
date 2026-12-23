@@ -134,12 +134,17 @@ def _artista_dentro_del_titular(discos: list[dict], dias: int, equivalentes: dic
     return out
 
 
-def sin_fecha_de_relleno(d: dict, dias: int = 30) -> dict:
-    """N9.593: un 1 de enero que solo significa «este año» («Eliza Gilkyson – Dark Ages», reseñado en agosto) pasa a la fecha de su primera reseña
+def fecha_por_resenas(d: dict, dias: int = 30, max_dias: int = 400) -> dict:
+    """N9.594: un disco fechado por una reseña o por una lista de fin de año pasa a la primera de sus reseñas («Zero Again», en enero y no en diciembre).
+    N9.593: un 1 de enero que solo significa «este año» («Eliza Gilkyson – Dark Ages», reseñado en agosto) pasa a la fecha de su primera reseña
     de ese año, como aproximada. Si MusicBrainz dice el día, solo cuando nadie lo reseñó en el primer mes: hay discos que sí salen el 1 de enero."""
+    propias = [r["fecha"] for r in d.get("resenas") or [] if r.get("fecha") and not r["fecha"].endswith("-01-01")]
+    if d.get("fecha_origen") == "reseña" and _fecha(d.get("fecha")):
+        primera = min((f for f in propias if 0 < (_fecha(d["fecha"]) - _fecha(f)).days <= max_dias), default=None)
+        return {**d, "fecha": primera} if primera else d
     if not de_relleno(d):
         return d
-    primera = min((r["fecha"] for r in d.get("resenas") or [] if (r.get("fecha") or "")[:4] == d["fecha"][:4]), default=None)
+    primera = min((f for f in propias if f[:4] == d["fecha"][:4]), default=None)
     if not primera or (d.get("fecha_exacta") and (_fecha(primera) - _fecha(d["fecha"])).days < dias):
         return d
     return {**d, "fecha": primera, "fecha_exacta": False, "fecha_origen": "reseña"}
@@ -166,7 +171,7 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
         if m and clave_nombre(a) not in artistas - {clave_nombre(a)} and clave_nombre(m.group(1)) in artistas:
             d = {**d, "artista": m.group(1).strip(), "titulo": f"{m.group(2).strip()} {d.get('titulo') or ''}".strip()}
         reparados.append(d)
-    discos = _artista_dentro_del_titular([sin_fecha_de_relleno(d) for d in reparados], dias_identico, equivalentes)
+    discos = _artista_dentro_del_titular([fecha_por_resenas(d) for d in reparados], dias_identico, equivalentes)
     # 1) mismo MBID
     por_mbid, sin_mbid = {}, []
     for d in discos:

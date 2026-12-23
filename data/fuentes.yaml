@@ -795,6 +795,7 @@ fuentes:
   urls: [https://louderthanwar.com/wp-json/wp/v2/posts]
   wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # N9.402: 2.828 entradas desde 2025 = 29 peticiones (por el feed eran 58 min, a 10 s cada una)
   excluir: '(?i)reissue|re-?release|box set|anniversary|live review|festival|single review|ep review|compilation|book'
+  no_resena_si_url: '-(announce|reveal|unveil)s?-(?!.*review)'      # N9.594: «… announce new album …» da el disco, pero no es su crítica (13 casos el 23-dic)
   patrones:
     # "Armitage Shanks: Charge Of The Shite Brigade – album review"
     - '(?i)^(?P<artista>[^:\n]{2,60}):\s*(?P<titulo>.+?)\s+[–-]\s+album review\b'

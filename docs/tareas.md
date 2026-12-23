@@ -2,7 +2,7 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**51 abiertas** en 7 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 590 hechas, 106 unidas a otra y 158 descartadas.
+**52 abiertas** en 7 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 590 hechas, 106 unidas a otra y 158 descartadas.
 
 ## 1. Fotos y rapidez en todas las pantallas (4)
 
@@ -121,7 +121,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: resenas_cobertura sube y solo_radar_max_pct baja; cada fuente nueva lee 20 o más entradas con patrón de título
    - Encontrado: 22-dic: probadas 40 revistas más; se añaden 23 (22 nuevas y Dying Scene). Discos con crítica: del 31 % al 37 % en la medición. Se ve en la próxima carga.
 
-## 8. Calidad de los datos, después (13)
+## 8. Calidad de los datos, después (14)
 
 28. **N9.103-5.10** · en curso — Resolver los 2.920 nombres sin MBID con búsqueda por nombre, umbral y revisión de muestra.
    - Se comprueba: Precisión ≥ 95 % en 100 casos; sube el 73,7 % de discos con artista identificado.
@@ -166,6 +166,9 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Encontrado: 22-dic: hecho y repasados los 56 uno a uno con los datos del 21-dic. Falta verlo en una carga
 51. **N9.593** · en curso — 37 discos con reseña salían en enero (hasta diez meses antes de cuando salieron) porque el «1 de enero» de MusicBrainz solo significa «este año». Usar el calendario o la primera reseña de ese año y, si no hay, enseñar solo el año.
    - Se comprueba: tests/test_consolidar.py y tests/test_fusion.py; en la web publicada, «Eliza Gilkyson – Dark Ages» en agosto de 2025 y ningún disco con reseña el 1 de enero sin día exacto
+   - Encontrado: 23-dic: hecho y medido con los datos de hoy. Falta verlo en la web publicada
+52. **N9.594** · en curso — Críticas que no son del disco: 12 en discos que se llaman como su grupo («TEN», «The Rose»), 13 anuncios de Louder Than War, 2 de conciertos y fechas de crítica imposibles (2022 en un disco de 2026). Y discos fechados por la lista de fin de año teniendo una reseña anterior.
+   - Se comprueba: tests/test_menciones_rapidas.py, tests/test_resenas_recuperadas.py y tests/test_consolidar.py; en la web publicada, «TEN – TEN» sin críticas ajenas
    - Encontrado: 23-dic: hecho y medido con los datos de hoy. Falta verlo en la web publicada
 
 ## 9. Orden interno, lo último (5)

@@ -4,6 +4,7 @@ data/config.yaml → enriquecimiento.resenas_agregadores (selectores), no en el 
 from __future__ import annotations
 
 import csv
+import datetime as dt
 import os
 import re
 from functools import lru_cache
@@ -119,14 +120,30 @@ def es_resena_por_url(fuente: dict, url: str | None) -> bool:
     return bool(rx and url and re.search(rx, url))
 
 
+def es_anuncio_por_url(fuente: dict, url: str | None) -> bool:
+    """N9.594: una revista de reseñas puede publicar también anuncios de discos (`no_resena_si_url`): dan el disco, pero no son su crítica."""
+    rx = fuente.get("no_resena_si_url")
+    return bool(rx and url and re.search(rx, url))
+
+
+def quitar_fecha_imposible(d: dict, dias: int = 120) -> None:
+    """N9.594: las fechas de las críticas que se leen de Wikipedia las escribe un editor: «2022» por «2026», o solo el año (1 de enero). Una crítica
+    sin fecha es mejor que una de cuatro años antes del disco."""
+    for r in d.get("resenas") or []:
+        f = r.get("fecha") or ""
+        if ":" in (r.get("fuente") or "") and f and (f.endswith("-01-01") or (d.get("fecha_exacta") and d.get("fecha")
+                                                     and (dt.date.fromisoformat(d["fecha"]) - dt.date.fromisoformat(f)).days > dias)):
+            r["fecha"] = None
+
+
 @lru_cache(maxsize=1)
 def no_son_resenas() -> frozenset[str]:
-    """N9.550: direcciones revisadas a mano que no son una reseña (data/revision_resenas.csv): noticias, vídeos, conciertos, entrevistas."""
+    """N9.550: direcciones revisadas a mano que no son una reseña (data/revision_resenas.csv): noticias, vídeos, conciertos, entrevistas o la de otro disco."""
     p = ruta("data/revision_resenas.csv")
     if not os.path.exists(p):
         return frozenset()
     with open(p, encoding="utf-8", newline="") as f:
-        return frozenset(r["url"] for r in csv.DictReader(f) if r["veredicto"] == "no es reseña")
+        return frozenset(r["url"] for r in csv.DictReader(f) if r["veredicto"] in ("no es reseña", "otro disco"))
 
 
 def completar_resenas(d: dict, fuentes: dict[str, dict]) -> None:
@@ -134,7 +151,8 @@ def completar_resenas(d: dict, fuentes: dict[str, dict]) -> None:
     (`resena_si_url`) y la nota que la revista pone como etiqueta de la entrada (`nota_etiqueta`: Angry Metal Guy, «3.5» sobre 5).
     Si el disco lleva dos etiquetas de nota distintas no se sabe cuál es la suya y no se pone ninguna."""
     if d.get("resenas"):
-        d["resenas"] = [r for r in d["resenas"] if r.get("url") not in no_son_resenas()]
+        d["resenas"] = [r for r in d["resenas"] if r.get("url") not in no_son_resenas() and not es_anuncio_por_url(fuentes.get(r["fuente"]) or {}, r.get("url"))]
+        quitar_fecha_imposible(d)
     for f in d.get("fuentes") or []:
         cfg = fuentes.get(f["id"]) or {}
         if es_resena_por_url(cfg, f.get("url")) and not any(r.get("url") == f["url"] or r["fuente"] == f["id"] for r in d.get("resenas") or []):

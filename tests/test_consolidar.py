@@ -47,13 +47,22 @@ def test_un_grupo_escrito_con_y_sin_acompanantes_es_el_mismo_disco():
 
 def test_el_uno_de_enero_de_relleno_pasa_a_la_primera_resena():
     """N9.593: visto en la web el 23-dic: 37 discos en enero reseñados meses después («Eliza Gilkyson – Dark Ages», agosto)."""
-    from scraper.consolidar import sin_fecha_de_relleno
+    from scraper.consolidar import fecha_por_resenas
     d = {"fecha": "2025-01-01", "fecha_exacta": False, "fecha_origen": "musicbrainz", "resenas": [{"fecha": "2025-08-22"}, {"fecha": "2025-08-20"}, {"fecha": None}]}
-    assert {k: v for k, v in sin_fecha_de_relleno(d).items() if k != "resenas"} == {"fecha": "2025-08-20", "fecha_exacta": False, "fecha_origen": "reseña"}
-    assert sin_fecha_de_relleno({**d, "fecha_exacta": True})["fecha"] == "2025-08-20"
+    assert {k: v for k, v in fecha_por_resenas(d).items() if k != "resenas"} == {"fecha": "2025-08-20", "fecha_exacta": False, "fecha_origen": "reseña"}
+    assert fecha_por_resenas({**d, "fecha_exacta": True})["fecha"] == "2025-08-20"
     for igual in ({**d, "fecha_exacta": True, "resenas": [{"fecha": "2025-01-19"}]}, {**d, "resenas": [{"fecha": "2026-02-01"}]}, {**d, "resenas": []},
                   {**d, "fecha_origen": "fuente"}, {**d, "fecha": "2025-01-02"}):
-        assert sin_fecha_de_relleno(igual) is igual
+        assert fecha_por_resenas(igual) is igual
+
+
+def test_un_disco_fechado_por_una_lista_pasa_a_su_primera_resena():
+    """N9.594: «Zero Again» salía en diciembre por la lista de lo mejor del año, con una reseña de enero."""
+    from scraper.consolidar import fecha_por_resenas
+    d = {"fecha": "2025-12-04", "fecha_exacta": False, "fecha_origen": "reseña", "resenas": [{"fecha": "2025-03-02"}, {"fecha": "2025-01-30"}, {"fecha": "2025-01-01"}]}
+    assert fecha_por_resenas(d)["fecha"] == "2025-01-30" and not fecha_por_resenas(d)["fecha_exacta"]
+    for igual in ({**d, "resenas": [{"fecha": "2026-01-10"}]}, {**d, "resenas": [{"fecha": "2022-05-02"}]}, {**d, "fecha_origen": "fuente"}):
+        assert fecha_por_resenas(igual) is igual
 
 
 def test_no_se_une_por_contener_otro_nombre_a_medias_ni_con_dudas():
