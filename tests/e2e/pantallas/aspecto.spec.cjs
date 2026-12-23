@@ -2,7 +2,7 @@
 // y enseña la diferencia. Si el cambio es a propósito: --update-snapshots, y mirar las capturas nuevas antes de subirlas.
 const { test, expect } = require('./web.cjs'), FIJOS = require('./fijos.json');
 const GRIS = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNoaGgAAAMEAYFL09IQAAAAAElFTkSuQmCC', 'base64');
-const PANTALLAS = { portada: './', mejor: './?orden=mejor&anio=2025', proximos: './?orden=calendario', filtrada: './?familia=rock', artista: './?artista=Turnstile', ficha: './?orden=mejor&anio=2025#disco=turnstile-never-enough', mi_musica: './?milista=1' };
+const PANTALLAS = { portada: './', mejor: './?orden=mejor&anio=2025', proximos: './?orden=calendario', filtrada: './?familia=rock', filtros: './', artista: './?artista=Turnstile', ficha: './?orden=mejor&anio=2025#disco=turnstile-never-enough', mi_musica: './?milista=1' };
 test.skip(() => !!process.env.URL, 'con los datos quietos: solo con la web servida aquí');
 for (const [nombre, url] of Object.entries(PANTALLAS))
   test(`aspecto de ${nombre}`, async ({ page }) => {
@@ -11,6 +11,7 @@ for (const [nombre, url] of Object.entries(PANTALLAS))
     await page.route(u => /\.(webp|avif|jpe?g|png)$/.test(u.pathname), r => r.fulfill({ body: GRIS, contentType: 'image/png' }));
     await page.goto(url);
     await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('#esqueletoLista, .a-cargando, .previa, #ficha[aria-busy]') && document.querySelector('#contenido').children.length);
+    if (nombre === 'filtros') { await page.locator('#abrirFiltros').click(); await page.locator('#fMedio').evaluate(e => e.scrollIntoView({ block: 'center' })); await page.mouse.move(0, 0); }
     if (nombre === 'ficha') await expect(page.locator('#ficha')).toBeVisible();
     // la letra de prueba puede llegar después de centrar el género elegido (en un teléfono ya está puesta): se vuelve a centrar
     await page.evaluate(async () => { await document.fonts.ready; const n = document.querySelector('#familias'), a = n.querySelector('[aria-selected="true"]'); n.scrollLeft = a ? a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2 : 0; });

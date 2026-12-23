@@ -449,8 +449,8 @@ _RX_DOS_CARAS = re.compile(r"\w[\"”’']?\s*/\s*[\"“‘']?\w")      # «Noth
 
 
 def sencillo_de_adelanto(d: dict) -> bool:
-    """N9.603: Deezer solo tiene el sencillo que se llama como el álbum. De los 155 que MusicBrainz confirma, los 155 eran álbumes, y se
-    descartaban 87 más («California Cowgirl», «Moon Over Larrabee»…). Solo se cree a Deezer si el disco lo trae él mismo o su título son dos canciones."""
+    """N9.603: Deezer solo tiene el sencillo que se llama como el álbum. MusicBrainz confirma como álbum 155 de esos y de verdad solo llama sencillo a unas
+    decenas en todo el catálogo; se descartaban 87 más («California Cowgirl»…). Solo se cree a Deezer si el disco lo trae él mismo o su título son dos canciones."""
     dz = d.get("deezer") or {}
     if dz.get("tipo") != "single" or (dz.get("pistas") == 2 and _RX_DOS_CARAS.search(d.get("titulo") or "")):
         return False

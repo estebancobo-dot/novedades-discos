@@ -579,6 +579,13 @@ def fase_enriquecer(c):
         mb.guardar()
     c.bc, c.hilos, c.mb, c.seg_mb = bc, hilos, mb, seg_mb
 
+def sencillo_previo(m: dict, fecha_fuente: dt.date | None, dias: int) -> bool:
+    """N9.603: MusicBrainz solo tiene el sencillo que se llama como el álbum: salió semanas antes que el disco que anuncia la fuente («Arion – Like The
+    Phoenix I Will Rise», 17-ene y 28-feb). Si las fechas casi coinciden, es de verdad un sencillo."""
+    f, exacta = _fecha_mb(m.get("primera_fecha"))
+    return (m.get("tipo") or "").lower() == "single" and bool(f and exacta and fecha_fuente) and (fecha_fuente - f).days >= dias
+
+
 def fase_reglas(c):
     """Fase 4: fecha definitiva y reglas (ventana, tipo, idioma, alfabeto) que dejan el disco o lo descartan."""
     bc, config, descartados, desde, discos, hasta, hoy, margen, por_id, rec, reglas = c.bc, c.config, c.descartados, c.desde, c.discos, c.hasta, c.hoy, c.margen, c.por_id, c.rec, c.reglas
@@ -601,6 +608,9 @@ def fase_reglas(c):
         # casi seguro es otro disco con el mismo título (p. ej. un debut homónimo).
         if fmb_fin and fmb_fin < desde - margen and d["fecha_fuente"] and d["fecha_fuente"] >= desde - margen \
                 and normalizar(grupo[0].titulo) == normalizar(grupo[0].artista):
+            d["mb"], m, d["mb_artistas"] = None, {}, d.get("mb_artistas")
+            fmb, exacta_mb, fmb_fin = None, False, None
+        if sencillo_previo(m, d["fecha_fuente"], int(reglas.get("dias_adelanto", 21))):
             d["mb"], m, d["mb_artistas"] = None, {}, d.get("mb_artistas")
             fmb, exacta_mb, fmb_fin = None, False, None
         relleno = fmb and (fmb.month, fmb.day) == (1, 1) and d["fecha_fuente"] and d["fecha_fuente"].year == fmb.year      # N9.593: «1 de enero» es «este año»
