@@ -353,6 +353,10 @@
 "fecha_resena": "2025-04-18",
 "url": "https://www.clashmusic.com/reviews/addison-rae-headphones-on/"
 },
+"adela-prima|clash": {
+"fecha_resena": "2026-09-04",
+"url": "https://www.clashmusic.com/reviews/adela-prima/"
+},
 "admiral-sir-cloudesley-shovell-trouble-with-the-shovell|echoesanddust": {
 "fecha_resena": "2026-03-26",
 "url": "https://echoesanddust.com/2026/03/admiral-sir-cloudesley-shovell-the-trouble-with-the-shovell/"
@@ -1913,10 +1917,6 @@
 "fecha_resena": "2026-01-27",
 "url": "https://americana-uk.com/emily-scott-robinson-appalachia"
 },
-"ar-lewi-two-minds|americanauk": {
-"fecha_resena": "2025-01-28",
-"url": "https://americana-uk.com/ar-lewi-two-minds"
-},
 "arab-strap-half-told-tales|musicomh": {
 "fecha_resena": "2026-09-04",
 "url": "https://www.musicomh.com/reviews/albums/arab-strap-half-told-tales"
@@ -2660,10 +2660,6 @@
 "azure-emote-cryptic-aura|toiletovhell": {
 "fecha_resena": "2025-07-24",
 "url": "https://toiletovhell.com/review-azure-emote-cryptic-aura/"
-},
-"b-b-king-b-b-king-in-france-live-at-the-1977-nancy-jazz-pulsations-festival|bluesblast": {
-"fecha_resena": "2025-01-24",
-"url": "https://www.bluesblastmagazine.com/b-b-king-b-b-king-in-france-live-at-the-1977-nancy-jazz-pulsations-festival-album-review/"
 },
 "b-b-kings-blues-summit-100-celebrating-the-king-of-the-blues-with-joe-bonamassa|bluesblast": {
 "fecha_resena": "2026-03-08",
@@ -11309,6 +11305,14 @@
 "fecha_resena": "2025-11-27",
 "url": "https://americana-uk.com/dude-cervantes-the-ride-or-die-of-dude-cervantes-and-the-panchos"
 },
+"dude-cervantes-ride-or-die-of-dude-cervantes-and-the-panchos|americanahighways": {
+"fecha_resena": "2025-11-25",
+"url": "https://americanahighways.org/2025/11/25/review-the-ride-or-die-of-dude-cervantes-the-panchos/"
+},
+"dude-cervantes-ride-or-die-of-dude-cervantes-and-the-panchos|americanauk": {
+"fecha_resena": "2025-11-27",
+"url": "https://americana-uk.com/dude-cervantes-the-ride-or-die-of-dude-cervantes-and-the-panchos"
+},
 "dudley-taft-fire-horse|americanahighways": {
 "fecha_resena": "2026-11-09",
 "url": "https://americanahighways.org/2026/11/09/review-dudley-taft-fire-horse/"
@@ -12673,10 +12677,6 @@
 "fecha_resena": "2026-02-16",
 "url": "https://americana-uk.com/evan-honer-everything-i-wanted-more"
 },
-"evan-rotella-last-train-home|americanauk": {
-"fecha_resena": "2025-01-24",
-"url": "https://americana-uk.com/evan-rotella-last-train-home"
-},
 "evan-williams-view-from-halfway-down|louderthanwar": {
 "fecha_resena": "2025-04-24",
 "url": "https://louderthanwar.com/evan-williams-the-view-from-halfway-down-album-review/"
@@ -12884,10 +12884,6 @@
 "f-ampism-vertical-luminous|quietus": {
 "fecha_resena": "2025-12-09",
 "url": "https://thequietus.com/quietus-reviews/f-ampism-the-vertical-luminous-review/"
-},
-"f-emasculata-bright-lights-drilled-teeth|louderthanwar": {
-"fecha_resena": "2025-02-04",
-"url": "https://louderthanwar.com/f-emasculata-bright-lights-drilled-teeth-album-review/"
 },
 "fabienne-delsol-indigo-red|louderthanwar": {
 "fecha_resena": "2026-07-18",
@@ -13324,10 +13320,6 @@
 "fiona-boyes-and-the-fortune-tellers-live-at-bluesfest-2004|backseatmafia": {
 "fecha_resena": "2025-10-09",
 "url": "https://www.backseatmafia.com/album-review-fiona-boyes-the-fortune-tellers-live-at-bluesfest-2004-featuring-hubert-sumlin-and-chris-wilson/"
-},
-"fiona-boyes-and-the-fortune-tellers-live-at-bluesfest-2004|bluesblast": {
-"fecha_resena": "2026-06-19",
-"url": "https://www.bluesblastmagazine.com/fiona-boyes-the-fortune-tellers-live-at-bluesfest-2004-album-review/"
 },
 "fire-toolz-lavender-networks|clash": {
 "fecha_resena": "2026-05-06",
@@ -13972,10 +13964,6 @@
 "freestone-do-the-thing|louderthanwar": {
 "fecha_resena": "2026-09-25",
 "url": "https://louderthanwar.com/freestone-do-the-thing-album-review/"
-},
-"freeworld-more-love|bluesblast": {
-"fecha_resena": "2025-01-08",
-"url": "https://www.bluesblastmagazine.com/freeworld-more-love-album-review/"
 },
 "fremonts-failure-cabaret|americanahighways": {
 "fecha_resena": "2025-07-20",
@@ -20189,6 +20177,14 @@
 "fecha_resena": "2025-06-06",
 "url": "https://echoesanddust.com/2025/06/jon-anderson-the-band-geeks-live-perpetual-change/"
 },
+"jon-anderson-and-the-band-geeks-live|progreport": {
+"fecha_resena": "2025-03-19",
+"url": "https://progreport.com/jon-anderson-and-the-band-geeks-live-perpetual-change-album-review/"
+},
+"jon-anderson-and-the-band-geeks-live|velvetthunder": {
+"fecha_resena": "2025-04-09",
+"url": "https://www.velvetthunder.co.uk/jon-anderson-and-the-band-geeks-live-perpetual-change-frontiers/"
+},
 "jon-bickley-and-the-invisible-folk-club-band-magpie-sky|folking": {
 "fecha_resena": "2026-09-07",
 "url": "https://folking.com/jon-bickley-and-the-invisible-folk-club-band-magpie-sky-invisible-folk-231001/"
@@ -21820,10 +21816,6 @@
 "kogumaza-you-found-yourself-where-you-found-yourself|quietus": {
 "fecha_resena": "2026-11-25",
 "url": "https://thequietus.com/quietus-reviews/kogumaza-you-found-yourself-where-you-found-yourself-review/"
-},
-"kommando-wage-of-wrath|sideline": {
-"fecha_resena": "2025-01-11",
-"url": "https://www.side-line.com/kommando-wage-of-wrath-digital-vinyl-album-ant-zen/"
 },
 "kommission-z80-sic-semper-tyrannis|sideline": {
 "fecha_resena": "2026-09-20",
@@ -24976,10 +24968,6 @@
 "martin-carthy-transform-me-then-into-a-fish|folking": {
 "fecha_resena": "2025-05-21",
 "url": "https://folking.com/martin-carthy-transform-me-then-into-a-fish-hemhem-records/"
-},
-"martin-devaney-blueprint-for-a-ghost|americanauk": {
-"fecha_resena": "2025-01-07",
-"url": "https://americana-uk.com/martin-devaney-blueprint-for-a-ghost-2"
 },
 "martin-gilmore-thea-is-a-light-blue|americanahighways": {
 "fecha_resena": "2025-04-23",
@@ -28317,6 +28305,10 @@
 "fecha_resena": "2025-03-27",
 "url": "https://www.side-line.com/noemi-aurora-kintsugi-digital-cd-vinyl-album-spleen/"
 },
+"noemi-aurora-of-helalyn-flowers-kintsugi|sideline": {
+"fecha_resena": "2025-03-27",
+"url": "https://www.side-line.com/noemi-aurora-kintsugi-digital-cd-vinyl-album-spleen/"
+},
 "noisepicker-earth-will-swallow-the-sun|distortedsound": {
 "fecha_resena": "2025-03-26",
 "url": "https://distortedsoundmag.com/album-review-the-earth-will-swallow-the-sun-noisepicker/"
@@ -30429,10 +30421,6 @@
 "fecha_resena": "2026-09-09",
 "url": "https://folkalley.com/album-review-pokey-lafarge-rent-money/"
 },
-"polarlicht-unforgotten-dreams|sideline": {
-"fecha_resena": "2025-02-08",
-"url": "https://www.side-line.com/polarlicht-unforgotten-dreams-digital-album-danse-macabre/"
-},
 "polica-dreams-go|echoesanddust": {
 "fecha_resena": "2025-09-02",
 "url": "https://echoesanddust.com/2025/09/polica-dreams-go/"
@@ -32002,10 +31990,6 @@
 "fecha_resena": "2025-02-13",
 "url": "https://thequietus.com/quietus-reviews/album-of-the-week/richard-dawson-end-of-the-middle-review/"
 },
-"richard-lee-proudfoot-broken-hearts-and-promises|bluesblast": {
-"fecha_resena": "2025-01-28",
-"url": "https://www.bluesblastmagazine.com/richard-lee-proudfoot-broken-hearts-promises-album-review/"
-},
 "richard-skelton-and-lawrence-english-noon|quietus": {
 "fecha_resena": "2026-11-19",
 "url": "https://thequietus.com/quietus-reviews/album-of-the-week/noon-richard-skelton-lawrence-english-review/"
@@ -33294,10 +33278,6 @@
 "fecha_resena": "2025-02-21",
 "url": "https://northerntransmissions.com/sam-fender-people-watching/"
 },
-"sam-graber-band-love-and-fury|americanahighways": {
-"fecha_resena": "2025-01-07",
-"url": "https://americanahighways.org/2025/01/07/review-sam-graber-band-love-fury/"
-},
 "sam-grassie-where-two-hawks-fly|clash": {
 "fecha_resena": "2026-04-14",
 "url": "https://www.clashmusic.com/reviews/sam-grassie-where-two-hawks-fly/"
@@ -33613,6 +33593,10 @@
 "scarlet-goodbye-el-camino-adios|americanahighways": {
 "fecha_resena": "2025-03-10",
 "url": "https://americanahighways.org/2025/03/10/review-the-scarlet-goodbye-el-camino-adios/"
+},
+"scene-queen-metalicious|distortedsound": {
+"fecha_resena": "2026-09-25",
+"url": "https://distortedsoundmag.com/ep-review-metalicious-scene-queen/"
 },
 "scenius-13-billion-dark-years|louderthanwar": {
 "fecha_resena": "2025-10-20",
@@ -36117,6 +36101,14 @@
 "steven-wilson-requiem-for-a-village|progreport": {
 "fecha_resena": "2026-11-02",
 "url": "https://progreport.com/steven-wilson-requiem-for-a-village-album-review/"
+},
+"stick-men-lets-thrak-again-reel-one|echoesanddust": {
+"fecha_resena": "2026-09-10",
+"url": "https://echoesanddust.com/2026/09/stick-men-lets-thrak-again/"
+},
+"stick-men-lets-thrak-again-reel-one|progreport": {
+"fecha_resena": "2026-10-08",
+"url": "https://progreport.com/stick-men-lets-thrak-again-tu-ner-rendezvous-rodeo-album-reviews/"
 },
 "stick-men-lets-thrak-again|echoesanddust": {
 "fecha_resena": "2026-09-10",
@@ -39838,10 +39830,6 @@
 "fecha_resena": "2025-02-10",
 "url": "https://americanahighways.org/2025/02/10/review-the-war-and-treaty-plus-one-a-jubilant-celebration-of-love-and-hope/"
 },
-"war-childs-various-artists-help-2|americanahighways": {
-"fecha_resena": "2026-03-04",
-"url": "https://americanahighways.org/2026/03/04/review-war-childs-various-artists-help-2/"
-},
 "warbringer-wrath-and-ruin|distortedsound": {
 "fecha_resena": "2025-03-11",
 "url": "https://distortedsoundmag.com/album-review-wrath-and-ruin-warbringer/"
@@ -40477,6 +40465,10 @@
 "whitey-morgan-and-the-78s-live-from-bandit-town-usa|scm_resenas": {
 "fecha_resena": "2025-07-28",
 "url": "https://savingcountrymusic.com/album-review-whitey-morgan-and-the-78s-live-from-bandit-town-usa/"
+},
+"whitey-morgan-hell-on-the-highway|scm_resenas": {
+"fecha_resena": "2026-12-05",
+"url": "https://savingcountrymusic.com/album-review-whitey-morgan-and-the-78s-hell-on-the-highway/"
 },
 "whitney-fenimore-state-of-being|americanahighways": {
 "fecha_resena": "2025-10-14",
