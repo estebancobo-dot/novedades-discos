@@ -2,22 +2,20 @@
 
 Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/peticiones.yaml` con sus requisitos y con la evidencia real de la última validación (comprobaciones de datos y prueba en navegador). **Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); naranja = falta la prueba; rojo = falla.**
 
+**155 de 230 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
+
 | Evidencia | Peticiones |
 |---|---:|
-| 🟢 navegador | 26 |
-| 🟡 solo datos | 123 |
+| 🟢 navegador | 28 |
+| 🟡 solo datos | 127 |
 | ⚪ sin comprobar: solo cita un requisito general | 25 |
 | 🟠 sin prueba | 6 |
-| ⏳ pendiente de una tarea | 35 |
-| 🔴 falla | 14 |
+| ⏳ pendiente de una tarea | 30 |
+| 🔴 falla | 13 |
 | ⛔ rechazada por una regla tuya | 1 |
 
 ## Peticiones por revisar (naranja y rojo)
 
-- **Q006** (mensaje 1): Fuentes de prensa, listados y sellos concretos, verificadas una a una; descartar las de captcha
-  - R18 · bloqueos_respetados: aviso
-- **Q007** (mensaje 1): Enriquecer con Bandcamp y MusicBrainz a 1 petición/4 s y 1/s; ante captcha o bloqueo, parar y avisar
-  - R18 · bloqueos_respetados: aviso
 - **Q009** (mensaje 1): Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, reseñas, enlaces); los EP se descartan
   - R26 · resenas_cobertura: fallo
   - R26 · resenas_por_mes: fallo
@@ -25,18 +23,21 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
   - M1 · sin ninguna comprobación
 - **Q016** (mensaje 1): Plan corto antes de programar y un commit por fase
   - R34 · sin ninguna comprobación
-- **Q018** (mensaje 2): Preguntas y explicaciones sin tecnicismos
-  - M5 · sin_jerga: fallo
 - **Q027** (mensaje 13): Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14)
   - R46 · sin ninguna comprobación
-- **Q031** (mensaje 16): Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57)
-  - P6 · bloqueos_respetados: aviso
+- **Q034** (mensaje 25): Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48)
+  - R37 · ejecucion_sin_parar: aviso
 - **Q038** (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33)
   - P4 · descartes_con_resenas: aviso
+- **Q041** (mensaje 42): Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker?
+  - R37 · ejecucion_sin_parar: aviso
 - **Q042** (mensaje 43): Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar
+  - R37 · ejecucion_sin_parar: aviso
   - R38 · modulos_con_prueba: aviso
 - **Q043** (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa?
   - P4 · descartes_con_resenas: aviso
+- **Q045** (mensaje 49): Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible
+  - R37 · ejecucion_sin_parar: aviso
 - **Q046** (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53)
   - P4 · descartes_con_resenas: aviso
 - **Q051** (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden
@@ -45,6 +46,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
   - P4 · descartes_con_resenas: aviso
 - **Q053** (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada
   - P4 · descartes_con_resenas: aviso
+  - R37 · ejecucion_sin_parar: aviso
 - **Q061** (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82)
   - R44 · perdidos_reportados: aviso
 - **Q068** (mensaje 85): Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados
@@ -67,8 +69,8 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q003 | 1 | Taxonomía cerrada con alias, varios subgéneros por disco y subgéneros frontera | 🟡 solo datos | R8, M2, M3 |
 | Q004 | 1 | Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv | 🟡 solo datos | R10 |
 | Q005 | 1 | Nunca crear subgéneros automáticamente: proponerlos en el informe | 🟡 solo datos | R11 |
-| Q006 | 1 | Fuentes de prensa, listados y sellos concretos, verificadas una a una; descartar las de captcha | 🔴 falla | R14, M4, R18 |
-| Q007 | 1 | Enriquecer con Bandcamp y MusicBrainz a 1 petición/4 s y 1/s; ante captcha o bloqueo, parar y avisar | 🔴 falla | R17, R18, R19 |
+| Q006 | 1 | Fuentes de prensa, listados y sellos concretos, verificadas una a una; descartar las de captcha | 🟡 solo datos | R14, M4, R18 |
+| Q007 | 1 | Enriquecer con Bandcamp y MusicBrainz a 1 petición/4 s y 1/s; ante captcha o bloqueo, parar y avisar | 🟡 solo datos | R17, R18, R19 |
 | Q008 | 1 | Buscar 5 fuentes más por familia y proponerlas | 🟡 solo datos | R15 |
 | Q009 | 1 | Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, res | 🔴 falla | R26, R4 |
 | Q010 | 1 | Portada: cuadrícula de portadas por semana, la más reciente arriba | 🟢 navegador | R27 |
@@ -79,7 +81,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q015 | 1 | Informe: discos por familia y subgénero, % con subgénero, % en Bandcamp, solo en una fuente, comparación con A | 🟠 sin prueba | M1 |
 | Q016 | 1 | Plan corto antes de programar y un commit por fase | 🟠 sin prueba | R34 |
 | Q017 | 1 | No inventar datos ni fuentes; si algo no funciona, decirlo y seguir | 🟡 solo datos | R20 |
-| Q018 | 2 | Preguntas y explicaciones sin tecnicismos | 🔴 falla | M5 |
+| Q018 | 2 | Preguntas y explicaciones sin tecnicismos | 🟡 solo datos | M5 |
 | Q019 | 3 (+44,45,46,51) | LLM solo con el plan Pro, sin clave ni gasto (repetido en los mensajes 44, 45, 46 y 51) | 🟡 solo datos | R12 |
 | Q020 | 4 | Extensible sin código escrito a mano: todo configurable | 🟡 solo datos | R21 |
 | Q021 | 4 (+6) | Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMusic, AOTY (también e | 🟡 solo datos | M6 |
@@ -92,21 +94,21 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q028 | 13 | Sacar los discos de todo 2026 | 🟡 solo datos | R6 |
 | Q029 | 13 | Vistas reducidas con los mejores discos de cada año | 🟢 navegador | R7, F1, F4 |
 | Q030 | 15 | UX moderna, usable y flexible tras un estudio del estado del arte a fondo de todas las webs parecidas | 🟡 solo datos | R32, P5, X1, X2, X3, X4 |
-| Q031 | 16 (+17,26,30,57) | Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57) | 🔴 falla | R33, P6 |
+| Q031 | 16 (+17,26,30,57) | Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57) | 🟡 solo datos | R33, P6 |
 | Q032 | 22 (+23) | Repositorios de GitHub sobre novedades de discos y sus capturas (también el 23) | 🟡 solo datos | R23, P5 |
 | Q033 | 24 | ¿Tidal tiene API gratis? | 🟡 solo datos | M10, R25 |
-| Q034 | 25 (+47,48) | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🟡 solo datos | P9, R37 |
+| Q034 | 25 (+47,48) | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🔴 falla | P9, R37 |
 | Q035 | 27 | Claves LASTFM_KEY y DISCOGS_TOKEN como secretos, sin que salgan en claro | 🟡 solo datos | R40 |
 | Q036 | 29 | Ser automático y autónomo | 🟡 solo datos | R36 |
 | Q037 | 31 | Lo mejor del año: cómo se hace y qué géneros incluye | 🟡 solo datos | R7, F1, F2, F5 |
 | Q038 | 32 (+33) | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🔴 falla | R16, R36, P4 |
 | Q039 | 34 | Listas de fin de año de yearendlists.com (AllMusic y todas las de discos) | 🟡 solo datos | R24, F4 |
 | Q040 | 36 | ¿Aportan Musicboard, MusicTaste y The Shfl? | 🟡 solo datos | R24 |
-| Q041 | 42 | Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? | 🟡 solo datos | R37, R31, M11 |
+| Q041 | 42 | Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? | 🔴 falla | R37, R31, M11 |
 | Q042 | 43 | Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad,  | 🔴 falla | R37, R38, R39, R12, R32, P5, R36 |
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 falla | P9, P4, P5 |
 | Q044 | 48 | Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado | ⚪ sin comprobar: solo cita un requisito general | P9 |
-| Q045 | 49 | Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar | 🟡 solo datos | P9, R37 |
+| Q045 | 49 | Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar | 🔴 falla | P9, R37 |
 | Q046 | 52 (+53) | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 falla | R36, P4 |
 | Q047 | 54 | Aprobar las peticiones de cambio de forma automática | 🟡 solo datos | K1 |
 | Q048 | 55 | Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros | 🟡 solo datos | B1, J1, B4, C4, C5, D1, I3 |
@@ -160,7 +162,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q096 | 144 (+145,146) | Que el relevo entre sesiones funcione (no quiere cambiar de sesión) y que haya un plan detallado a bajo nivel  | ⚪ sin comprobar: solo cita un requisito general | N7 |
 | Q098 | 154 | En el móvil: la cabecera está muy junta y sin espacio; al pulsar un disco sale un color azul raro; y al ir al  | 🟢 navegador | X51, X52, X53 |
 | Q097 | 147 (+148) | Hacer ya lo que dije que se podía hacer en paralelo sin chocar con la carga: N4.5 (filas de discografía con po | 🟢 navegador | X31, X32, X34, X35 |
-| Q099 | 156 | Cuánto queda de 2025 (gestión asíncrona sola, sin que él vigile); comparar una por una las capturas de AllMusi | 🟡 solo datos | N4, N7 |
+| Q099 | 156 | Cuánto queda de 2025 (gestión asíncrona sola, sin que él vigile); comparar una por una las capturas de AllMusi | 🟢 navegador | N4, N7 |
 | Q100 | 159 | Que el listado de tareas esté en orden y completo (una sola lista ordenada de lo que falta) | ⚪ sin comprobar: solo cita un requisito general | N7 |
 | Q101 | 160 | Queja grave: cerca de 3 semanas sin producto cerrado ni horizonte; duda de que el plan tenga todo y de cómo se | ⚪ sin comprobar: solo cita un requisito general | N7 |
 | Q102 | 161 | Que una subida por mejora de la web no lance todo entero ni espere a la carga de datos (decenas de tareas de l | 🟡 solo datos | R31, N7 |
@@ -250,10 +252,10 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q186 | 431 | Saber si todos los workflows se pasan al servidor nuevo o qué cambia exactamente | ⚪ sin comprobar: solo cita un requisito general | P10 |
 | Q187 | 432 | Que el servidor no sea solo para buscar: también filtrar por género, navegar, abrir un disco o un artista | ⚪ sin comprobar: solo cita un requisito general | P10 |
 | Q188 | 433 | Revisar los registros de las cargas y los ficheros que desbordan GitHub; no tener que crear una cuenta sin sab | 🟡 solo datos | P10 |
-| Q189 | 434 | Que las tareas tengan orden, fases y bloques claros en vez de cientos sueltas | ⏳ pendiente de una tarea | P10 |
+| Q189 | 434 | Que las tareas tengan orden, fases y bloques claros en vez de cientos sueltas | 🟡 solo datos | P10 |
 | Q190 | 436 | Que aguante años de artistas, álbumes e información y entidades nuevas, en velocidad, búsqueda y cargas | ⏳ pendiente de una tarea | P10 |
 | Q191 | 437 | Con 20 años de discos: filtrar 2014 por género y ordenarlo, un listado de sellos y una búsqueda como la de Spo | ⏳ pendiente de una tarea | P10 |
-| Q192 | 438 | Revisar todos los documentos para saber de verdad las tareas, su estado, su validación y su orden | ⏳ pendiente de una tarea | P10 |
+| Q192 | 438 | Revisar todos los documentos para saber de verdad las tareas, su estado, su validación y su orden | 🟡 solo datos | P10 |
 | Q193 | 439 | La portada parpadea y no carga al bajar; todas las imágenes van lentas; navegación mala y lenta | ⏳ pendiente de una tarea | P10 |
 | Q194 | 439 | Qué documentos se usan de verdad y por qué hay tantos | 🟡 solo datos | P10 |
 | Q195 | 440 | Permiso para repetir la publicación del arreglo del parpadeo | 🟡 solo datos | P10 |
@@ -275,7 +277,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q211 | 464 | Revisar código, pantallas propias, webs accesibles y pantallazos, mezclarlo todo y cerrar la carga de imágenes | ⏳ pendiente de una tarea | P10, X150 |
 | Q212 | 465 | Mirar todas las pantallas y no solo la principal, que además cambia según los filtros | 🟢 navegador | X150 |
 | Q213 | 466 | Que carguen bien las imágenes en la ficha del álbum, el artista, las listas del año, el calendario y los favor | 🟢 navegador | X150 |
-| Q214 | 467 | Saber si están todas las tareas, su orden y cómo hacerlas, y si se ha repasado también la auditoría anterior d | ⏳ pendiente de una tarea | P9 |
+| Q214 | 467 | Saber si están todas las tareas, su orden y cómo hacerlas, y si se ha repasado también la auditoría anterior d | 🟡 solo datos | P9 |
 | Q215 | 469 | Nada a medias: si GitHub no puede guardar todos los ficheros al crecer, buscar otra solución | ⏳ pendiente de una tarea | P10 |
 | Q216 | 470 | Sí a los repositorios de portadas de 2025 y 2026; y saber si Deezer deja copiar sus portadas a una web sin áni | ⏳ pendiente de una tarea | P10 |
 | Q217 | 476 | Sí a la copia completa; qué queda para cerrar las imágenes, si se usa lo más moderno o algo hecho a mano, si s | ⏳ pendiente de una tarea | P10 |
@@ -287,11 +289,11 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q223 | 486 | Hacer los cuatro arreglos en una sola subida (vista a mano, tema, notas con guion, medio repetido) y explicar  | 🟡 solo datos | P10 |
 | Q224 | 488 | Saber si es cierto lo de las tareas descartadas y repetidas (487: cómo se llegó a esa conclusión) | ⏳ pendiente de una tarea | P10 |
 | Q225 | 489 | Dejar la base de datos para más adelante, seguir en paralelo con las tareas que toquen y saber el estado: work | ⏳ pendiente de una tarea | P10 |
-| Q226 | 492 (+493,495) | Borrar las 11 copias viejas; la portada publicada está mal, la cabecera ocupa media pantalla con filtro y un t | 🟡 solo datos | P10, X11, X52 |
+| Q226 | 492 (+493,495) | Borrar las 11 copias viejas; la portada publicada está mal, la cabecera ocupa media pantalla con filtro y un t | 🟢 navegador | P10, X11, X52 |
 | Q227 | 494 (+499) | Que se conteste a todas las preguntas en cuanto llegan | ⚪ sin comprobar: solo cita un requisito general | P10 |
 | Q228 | 496 (+497) | Lista de tareas pendientes de uso, navegación, funciones y comparación con otras webs; no subir cambios sin va | 🟡 solo datos | P10 |
-| Q229 | 498 (+500,501) | Usar herramientas de alto nivel ya existentes para analizar la web, no programas hechos a mano; no reinventar | ⏳ pendiente de una tarea | P10 |
-| Q230 | 502 | Seguir encadenando tareas solo hasta acabar lo máximo posible; sí a comparar un framework en la pantalla de li | ⏳ pendiente de una tarea | P10 |
+| Q229 | 498 (+500,501) | Usar herramientas de alto nivel ya existentes para analizar la web, no programas hechos a mano; no reinventar | 🟡 solo datos | P10 |
+| Q230 | 502 | Seguir encadenando tareas solo hasta acabar lo máximo posible; sí a comparar un framework en la pantalla de li | 🟡 solo datos | P10 |
 
 ## Mensajes que no piden nada (283)
 

@@ -1,12 +1,12 @@
 {
  "cuenta": {
-  "datos": 123,
-  "fallo": 14,
-  "navegador": 26,
+  "datos": 127,
+  "fallo": 13,
+  "navegador": 28,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 25,
-  "pendiente": 35
+  "pendiente": 30
  },
  "peticiones": [
   {
@@ -90,11 +90,11 @@
     "M4",
     "R18"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "R14 · fuentes_estado: ok (datos)",
     "M4 · fuentes_estado: ok (datos)",
-    "R18 · bloqueos_respetados: aviso",
+    "R18 · bloqueos_respetados: ok (datos)",
     "R18 · portadas_respetan_bloqueo: ok (datos)"
    ]
   },
@@ -108,11 +108,11 @@
     "R18",
     "R19"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "R17 · ritmo_peticiones: ok (datos)",
     "R17 · intervalo_y_crawl_delay: ok (datos)",
-    "R18 · bloqueos_respetados: aviso",
+    "R18 · bloqueos_respetados: ok (datos)",
     "R18 · portadas_respetan_bloqueo: ok (datos)",
     "R19 · robots_por_fuente: ok (datos)"
    ]
@@ -268,9 +268,9 @@
    "requisitos": [
     "M5"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "M5 · sin_jerga: fallo"
+    "M5 · sin_jerga: ok (datos)"
    ]
   },
   {
@@ -368,7 +368,7 @@
    ],
    "nivel": "rechazada",
    "detalle": [
-    "M9 · bloqueos_respetados: aviso"
+    "M9 · bloqueos_respetados: ok (datos)"
    ]
   },
   {
@@ -472,10 +472,10 @@
     "R33",
     "P6"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "R33 · estudio_repetible: ok (datos)",
-    "P6 · bloqueos_respetados: aviso"
+    "P6 · bloqueos_respetados: ok (datos)"
    ]
   },
   {
@@ -522,10 +522,10 @@
     "P9",
     "R37"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "R37 · ejecucion_sin_parar: ok (datos)"
+    "R37 · ejecucion_sin_parar: aviso"
    ]
   },
   {
@@ -636,9 +636,9 @@
     "R31",
     "M11"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: ok (datos)",
+    "R37 · ejecucion_sin_parar: aviso",
     "R31 · web_publicada: ok (datos)",
     "M11 · estudio_repetible: ok (datos)"
    ]
@@ -659,7 +659,7 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: ok (datos)",
+    "R37 · ejecucion_sin_parar: aviso",
     "R38 · modulos_con_prueba: aviso",
     "R39 · rendimiento_movil: ok (datos)",
     "R12 · llm_sin_pago: ok (datos)",
@@ -712,10 +712,10 @@
     "P9",
     "R37"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "R37 · ejecucion_sin_parar: ok (datos)"
+    "R37 · ejecucion_sin_parar: aviso"
    ]
   },
   {
@@ -863,7 +863,7 @@
     "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)",
-    "R37 · ejecucion_sin_parar: ok (datos)",
+    "R37 · ejecucion_sin_parar: aviso",
     "K1 · capturas_al_dia: ok (datos)"
    ]
   },
@@ -1027,7 +1027,8 @@
    ],
    "nivel": "datos",
    "detalle": [
-    "R45 · resenas_discos_conocidos: ok (datos)"
+    "R45 · resenas_discos_conocidos: ok (datos)",
+    "R45 · resenas_enlazan_a_su_disco: ok (datos)"
    ]
   },
   {
@@ -1637,7 +1638,7 @@
     "N4",
     "N7"
    ],
-   "nivel": "datos",
+   "nivel": "navegador",
    "detalle": [
     "N4 · web:X31: pasa en el navegador",
     "N4 · web:X32: pasa en el navegador",
@@ -2858,10 +2859,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.489"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -2900,10 +2900,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.489, N9.493"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3199,10 +3198,9 @@
    "requisitos": [
     "P9"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P9 · peticiones_registradas: ok (datos)",
-    "faltan N9.559"
+    "P9 · peticiones_registradas: ok (datos)"
    ]
   },
   {
@@ -3369,7 +3367,7 @@
     "X11",
     "X52"
    ],
-   "nivel": "datos",
+   "nivel": "navegador",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
     "X11 · web:X11: pasa en el navegador",
@@ -3418,10 +3416,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.507"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3432,10 +3429,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.507"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   }
  ]
