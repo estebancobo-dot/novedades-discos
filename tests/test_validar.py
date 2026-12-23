@@ -480,9 +480,11 @@ def test_el_historial_avisa_de_un_salto_y_de_una_fuente_que_se_queda_a_cero(tmp_
     from types import SimpleNamespace as NS
     monkeypatch.setattr(validar, "ruta", lambda rel: str(tmp_path / rel)); (tmp_path / "data").mkdir()
 
-    def pasa(dia, rock, items):
-        c = NS(rutas={}, umb={"salto_max_pct": 30}, descartados=[], discos=[{"familias": ["rock"]}] * rock, estado_fuentes={"fuentes": {"x": {"items": items}}})
+    def pasa(dia, rock, items, lectura="completa"):
+        c = NS(rutas={}, umb={"salto_max_pct": 30}, descartados=[], discos=[{"familias": ["rock"]}] * rock, estado_fuentes={"fuentes": {"x": {"items": items, "historial_items": [[lectura, items]]}}})
         return validar.historial({"fecha": f"2026-12-{dia}T00:00:00"}, c)
     assert pasa(20, 100, 50) == [] and pasa(21, 90, 45) == []
     avisos = pasa(22, 40, 0)
     assert any("familia «rock»: 90 → 40" in a for a in avisos) and any("«x» ha dejado de dar discos (45 → 0)" in a for a in avisos)
+    assert pasa(23, 40, 340) == [] and pasa(24, 40, 30, "incremental") == [], "leer todo o solo lo nuevo no se compara (No Depression 341 → 18, sin perder ni una reseña)"
+    assert any("«x»: 30 → 90" in a for a in pasa(25, 40, 90, "incremental"))

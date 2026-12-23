@@ -68,6 +68,7 @@ class ResultadoFuente:
     leida: str = ""               # N9.535: momento de la lectura; si se reutiliza en otra ejecución es el mismo, y así cuenta una sola vez en el historial
     leidas: int = 0               # F1-37: entradas (o páginas) que la web devolvió bien; con 0 items distingue «vacía» (nada que leer) de «sin_novedades»
     anteriores: int = 0           # F2-13: items descartados en origen por ser anteriores al inicio de la lectura
+    muestra: str = ""             # N9.608: cómo empieza su primera página (o sus primeros enlaces); el registro la enseña si la fuente lleva semanas sin nada nuevo
 
 
 MACROS: dict[str, str] = {}
@@ -355,6 +356,7 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     rx_pagina_anio = _rx_pagina_anio(cfg)
     fin_anio: dict[str, int] = {}                  # año → primera página que dio 404 (F3-03: las siguientes no se piden)
     mudas = []                                     # N9.582: semanas que se leen y no dan ningún disco: la página cambió de forma
+    recientes, hasta_ahora = 0, True
     perdidos, renglones = [], 0
     cortas = []                                    # N9.81-F3-19: listas de «lo mejor del año» que traen menos discos de los que dice su título
     for url in [*_urls(cfg, hoy, desde), *_buscar_en_wordpress(nav, cfg, hoy, res)]:
@@ -385,6 +387,7 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             continue
         completo = html_a_texto(r.texto, r.url, **tcfg)
         res.leidas += 1 if completo.strip() else 0
+        res.muestra = res.muestra or muestra_de(completo)
         if desde_txt or hasta_txt:               # F1-28: sin su marcador `recortar` no corta y el patrón se aplicaría a todo el artículo
             leidas_con_marcador += 1
             faltan = [m for m in (desde_txt, hasta_txt) if m and m not in completo]
@@ -430,6 +433,9 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         _anotar_fechas(res, [i.fecha for i in nuevos])
         if por_fechas and not nuevos:
             mudas.append(f"{url} «{' '.join(t.split())[:160]}»")
+            recientes += hasta_ahora      # se lee de la semana más nueva a la más vieja: aún no ha salido ningún disco
+        elif por_fechas and url not in (cfg.get("urls") or []):
+            hasta_ahora = False
         por_anios = bool((cfg.get("paginacion") or {}).get("anios"))
         if cfg.get("paginacion") and not por_fechas and not por_anios and (not nuevos or _todo_antiguo([i.fecha for i in nuevos], desde)):
             res.fin = "sin_entradas" if not nuevos else "fecha"
@@ -438,6 +444,8 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         res.fin, res.aviso = "cortada", corte
     elif leidas_con_marcador and len(sin_marcador) / leidas_con_marcador > float(cfg.get("marcadores_tolerancia", 0)):
         res.aviso = f"falta el marcador de recorte en {len(sin_marcador)} de {leidas_con_marcador} páginas ({sin_marcador[0]})"
+    elif recientes >= 3:                           # N9.582: 6 semanas mudas de 101 no llegaban al 25 %, y eran justo las 6 últimas
+        res.aviso = f"las {recientes} semanas más recientes no dan ningún disco: {mudas[0]}"
     elif len(mudas) > 0.25 * max(1, res.leidas):
         res.aviso = f"{len(mudas)} de {res.leidas} páginas sin ningún disco: {mudas[0]}"
     elif cortas:
@@ -554,6 +562,12 @@ def _comp(cfg: dict) -> dict:
     cat_pat = {str(k).lower(): _compilar(v) for k, v in (cfg.get("patrones_categoria") or {}).items()}
     return {"patrones": _compilar(cfg.get("patrones")), "patrones_categoria": cat_pat, "filtro": _rx(cfg.get("filtro")), "excluir": _rx(cfg.get("excluir")),
             "nota": _rx(cfg.get("nota")), "vistos": set()}
+
+
+def muestra_de(texto: str, enlaces: int = 25, letras: int = 600) -> str:
+    """Lo que hace falta para saber desde el registro si una página ha cambiado: sus primeros enlaces distintos o, si no los trae, sus primeras líneas."""
+    urls = list(dict.fromkeys(re.findall(r"⟦(https?://[^⟧\s]+)", texto)))
+    return " ".join(urls[:enlaces]) if urls else " ".join(texto.split())[:letras]
 
 
 def _anotar_fechas(res: ResultadoFuente, fechas) -> None:

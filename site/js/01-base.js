@@ -229,7 +229,7 @@ function aplicarTextos() {
     const [a, k] = par.split("="); e.setAttribute(a, t(k));
   }));
   const sel = $("#idioma");
-  if (sel) { sel.innerHTML = IDIOMAS.map(l => `<option value="${l}" lang="${l}">${l.toUpperCase()}</option>`).join(""); sel.value = LANG; }
+  if (sel) { sel.innerHTML = IDIOMAS.map(l => `<option value="${l}" lang="${l}">${esc(new Intl.DisplayNames([l], { type: "language" }).of(l).replace(/^./, x => x.toUpperCase()))}</option>`).join(""); sel.value = LANG; }
   if (DATOS) {
     $("#actualizado").textContent = t("pie.actualizado", { n: DATOS.total ?? DATOS.discos.length, fecha: fechaLarga(DATOS.actualizado) });
     // N4.21: las cifras de la base (fuentes y listas anuales), solo si el índice las trae

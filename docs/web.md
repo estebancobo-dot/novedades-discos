@@ -361,16 +361,33 @@ Por orden de importancia:
 
 Sin comprobar: es probable que el LCP no cuente las fotos de prueba, por ser de 1×1 u 8×8 píxeles, y que por eso salga tan bajo (284-624 ms en el yaml, `:67`).
 
+### Caminos enteros (N9.605, 23-dic)
+
+Cada uno tiene su prueba en `tests/e2e/pantallas/recorridos.spec.cjs` (2 idiomas, móvil, móvil estrecho y escritorio); si pide más toques, falla.
+
+| Camino | Toques | Qué se encontró y se corrigió |
+|---|---:|---|
+| Buscar un disco y abrirlo | 2 | Nada |
+| Filtrar por género y nota, abrir un disco y volver | 4 | Nada: vuelve a los mismos filtros y al mismo sitio |
+| Guardar un disco y verlo en Mi música; quitarlo | 4 | Nada |
+| Seguir a un artista desde un disco y verlo en Mi música | 4 | Nada |
+| Disco → artista → otro disco → volver | 3 | «Atrás» desde el artista se saltaba el disco y la lista quedaba 50 píxeles o más fuera de su sitio: ahora vuelve paso a paso |
+| Letra del teléfono al doble | — | El menú de abajo se cortaba y el buscador quedaba en dos letras |
+| Disco sin críticas | — | Ofrecía un acceso «Crítica» que llevaba a un hueco |
+| Hoja de Filtros | — | Casillas enormes, títulos de género de dos colores, idioma «ES» en vez de «Español» |
+
+Sin mirar aún: iPhone (WebKit) en estos caminos. Por decidir: idioma y tema están al final de una hoja de Filtros muy larga.
+
 ### Lo que ninguna prueba mira todavía
 
 | Situación | Qué hay hoy |
 |---|---|
 | Tiempo hasta que están **todas** las fotos a la vista, en cualquier pantalla | Nada con tope |
 | Página de artista: foto y portadas de la discografía | Que existan (:695; `publicada.cjs:123-127` tras 3,5 s) |
-| Mi música con discos guardados: tiempo y fotos | Nada |
-| Calendario y próximos: tiempo y miniaturas | Nada |
+| Mi música con discos guardados: tiempo y fotos | Que las fotos están pintadas (`listados`); el tiempo, no |
+| Calendario y próximos: tiempo y miniaturas | Que las fotos están pintadas (`listados`); el tiempo, no |
 | Año 2025 y listas de 2025: tiempo y fotos | N4.19 cambia de pestaña y mira nombres. En los datos de hoy, 5.460 de los 9.204 discos de 2025 (59 %) aún traen la foto de otra web, no copia propia |
-| Lo mejor, un género, resultados de búsqueda: fotos | Nada |
+| Lo mejor, un género, resultados de búsqueda: fotos | Que las fotos están pintadas (`listados`); el tiempo, no |
 | Primera visita con móvil lento (1,6 Mbit/s) | Solo `rendimiento.cjs`, que no lanza nadie. X55 aplica esa red con la portada ya cargada |
 | Recarga estando en un artista, una ficha, un filtro o Mi música | Que los datos siguen (C6, :2017), no el tiempo ni el salto |
 | Volver atrás con las fotos puestas | Nodos iguales, no fotos pintadas. fluidez mira destellos al volver, sin red frenada |

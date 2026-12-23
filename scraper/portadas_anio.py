@@ -7,6 +7,7 @@ copias en AVIF, `p/<2 letras>/<id>-400.avif` y `-800.avif`. `indice.json` dice c
 La web lee las tres listas de `data/portadas_anio.json` (la escribe la fase `portadas`, con `bajar_listas`). Reanudable: lo hecho no se repite. Un 403, 429 o 503 para la ejecución (no se insiste): sigue en la próxima."""
 from __future__ import annotations
 
+import collections
 import concurrent.futures
 import datetime as dt
 import io
@@ -86,6 +87,7 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, ho
     indice, sin = leer("indice.json"), leer("sin.json")
     cola = cola_del_anio(discos, anios, indice, sin, hoy, int(pc.get("reintento_dias", 60)))
     r = {"hechas": 0, "sin": 0, "fallos": 0, "parado": None}
+    motivos: collections.Counter = collections.Counter()      # mensaje 513: el registro decía «88 fallos» sin decir de qué
     lados, calidad = tuple(pc["lados"]), int(pc["calidad"])
     inicio, seguidos = reloj(), 0
 
@@ -99,6 +101,14 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, ho
             return copias(resp.content, lados, calidad)
         finally:
             resp.close()
+
+    def fallo(rg, motivo):
+        nonlocal seguidos
+        r["fallos"] += 1
+        seguidos += 1
+        motivos[motivo] += 1
+        if motivos[motivo] <= 5:
+            print(f"  no se pudo copiar {rg}: {motivo}", flush=True)
 
     def recoger(rg, futuro):
         nonlocal seguidos
@@ -121,11 +131,9 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, ho
                 sin[rg] = hoy.isoformat()
                 r["sin"] += 1
             else:
-                r["fallos"] += 1
-                seguidos += 1
-        except (OSError, ValueError, SyntaxError):      # red cortada o imagen que no se abre: en la próxima
-            r["fallos"] += 1
-            seguidos += 1
+                fallo(rg, f"HTTP {e.estado}")
+        except (OSError, ValueError, SyntaxError) as e:      # red cortada o imagen que no se abre: en la próxima
+            fallo(rg, f"{type(e).__name__}: {str(e)[:120]}" if isinstance(e, ValueError) else type(e).__name__)
 
     # Varias sin contestar porque cada una tarda 6-7 s desde GitHub; el ritmo no cambia: lo marca `nav`
     en_vuelo: list = []
@@ -148,6 +156,7 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, ho
             tonos[rg] = color_medio(f)
     guardar_atomico(os.path.join(carpeta, "tonos.json"), json.dumps(tonos, sort_keys=True, separators=(",", ":")).encode())
     r["quedan"] = len(cola) - r["hechas"] - r["sin"]
+    r["motivos"] = dict(motivos.most_common(8))
     return r
 
 

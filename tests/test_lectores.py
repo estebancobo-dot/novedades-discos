@@ -230,7 +230,30 @@ def test_pause_and_play_pide_cada_mes_con_su_nombre_y_avisa_si_una_semana_no_da_
         def get(self, url, **_):
             return Respuesta(url, 200, "<p>New Releases (CDs + Vinyl)</p><p>Artista - Título - Sello</p><p>Reissues (CDs + Vinyl)</p>")
     r = leer_fuente(Nav(), cfg, hoy, dt.date(2026, 12, 1))
-    assert r.estado == "sin_novedades" and "sin ningún disco" in r.aviso and "Artista - Título - Sello" in r.aviso
+    assert r.estado == "sin_novedades" and "no dan ningún disco" in r.aviso and "Artista - Título - Sello" in r.aviso
+
+
+def test_las_ultimas_semanas_mudas_avisan_y_el_registro_dice_lo_mas_nuevo():
+    """N9.582/N9.608: Pause & Play llevaba 6 semanas muda de 101 (menos del 25 %) y salía «ok · 2991 items»."""
+    import datetime as dt
+    from scraper.config import cargar_yaml
+    from scraper.http import Respuesta
+    from scraper.lectores import leer_fuente, muestra_de
+    from scraper.recoger import lo_mas_nuevo
+    cfg = next(f for f in cargar_yaml("data/fuentes.yaml")["fuentes"] if f["id"] == "pauseandplay")
+
+    class Nav:
+        def get(self, url, **_):
+            muda = "nov-13" in url or "nov-2" in url or "dec-" in url and "2026" in url
+            cuerpo = "Otra cosa" if muda else "Artista | “Título de %s” | Sello" % url[-15:-1]
+            return Respuesta(url, 200, f"<p>New Releases: November 6, 2026</p><p>New Releases (CDs + Vinyl)</p><p>{cuerpo}</p><p>Reissues (CDs + Vinyl)</p>")
+    hoy = dt.date(2026, 12, 22)
+    r = leer_fuente(Nav(), cfg, hoy, dt.date(2025, 1, 1))
+    assert r.items and r.aviso.startswith("las 6 semanas más recientes") and r.estado == "aviso"
+    dice = lo_mas_nuevo(cfg, r, hoy)
+    assert dice.startswith("lo más nuevo: 2026-11-06") and "¿ha cambiado?" in dice
+    assert lo_mas_nuevo(cfg, r, dt.date(2026, 11, 10)) == "lo más nuevo: 2026-11-06"
+    assert muestra_de("⟦https://a.com/1⟧Uno ⟦https://a.com/1⟧Uno ⟦https://a.com/2⟧Dos") == "https://a.com/1 https://a.com/2"
 
 
 def test_saving_country_music_lee_los_calendarios_de_todos_los_anios_de_la_ventana():
