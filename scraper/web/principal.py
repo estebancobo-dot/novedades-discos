@@ -15,7 +15,7 @@ from ..consolidar import publicables
 from . import comun
 from .artistas import _paginas_artista
 from .buscar import ficheros_buscar, ficheros_canciones, ficheros_nombres
-from .sellos import nombres_de_sello
+from .sellos import finales_de, nombres_de_sello
 from .generos import ficheros_genero
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
@@ -173,7 +173,8 @@ def main():
         print(f"  sin foto ni seguidores de Deezer (se llaman como un famoso y nadie los escucha): {', '.join(homonimos)}")
     p_par = comun.ruta(config["rutas"].get("parecidos_artistas", "data/parecidos_artistas.json"))
     parecidos = json.load(open(p_par, encoding="utf-8")) if os.path.exists(p_par) else {}     # N9.31
-    sellos = nombres_de_sello(discos, cargar_yaml("data/sellos.yaml"))          # N9.490
+    cfg_sellos = cargar_yaml("data/sellos.yaml")
+    sellos = nombres_de_sello(discos, cfg_sellos)          # N9.490
     senales = {}            # señales de fama de cada disco (se convierten en la fama 0–100 al final)
     principal = lambda d: (d.get("mbid_artistas") or [None])[0]
     salida = []
@@ -325,7 +326,7 @@ def main():
     ur = completo.get("under_radar") or {}
     radar = sorted((x for x in completo["discos"] if desde_inicio <= x["fecha"] <= actualizado and x.get("n_resenas", 0) >= ur.get("resenas", 2)
                     and (x.get("fama") or 0) < ur.get("fama_max", 31)), key=lambda x: -x.get("puntos", 0))[:int(ur.get("max", 8))]
-    inicio = {**completo, "desde_inicio": desde_inicio, "aviso_datos_dias": int(cfg_web.get("aviso_datos_dias", 0)), "desde_primera": desde_primera, "total": len(completo["discos"]),
+    inicio = {**completo, "desde_inicio": desde_inicio, "aviso_datos_dias": int(cfg_web.get("aviso_datos_dias", 0)), "sellos_finales": finales_de(cfg_sellos), "desde_primera": desde_primera, "total": len(completo["discos"]),
               "anios": {a: len(xs) for a, xs in sorted(por_anio.items())}, "meses": {m: len(xs) for m, xs in sorted(por_mes.items())}, "por_meses": True,
               "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera], "radar_discos": [x for x in radar if x["fecha"] < desde_primera]}
     # N9.500: color medio de cada portada, solo en lo que enseña la primera pantalla (unos 8 KB comprimidos): el hueco no se ve gris mientras llega la foto

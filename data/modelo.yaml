@@ -92,16 +92,17 @@ entidades:
     relaciones:
       - {con: familia, por: grupo, cuantos: uno, obligatoria: true}
   sello:
-    que: Discográfica. Hoy es solo el nombre escrito en el disco; no tiene ficha propia ni identificador.
+    que: Discográfica. Los datos guardan el nombre tal como lo escribe cada fuente; la web junta las formas del mismo (data/sellos.yaml).
     guardado: dentro de cada disco (`sello`)
-    clave: nombre
+    clave: nombre sin signos ni finales como «Records» (`clave_sello`)
   biblioteca:
     que: Lo que guarda cada persona (Mi música). Vive en su teléfono; la web no lo ve.
-    guardado: navegador (`milista`, `siguiendo`)
-    clave: id del disco o nombre del artista
+    guardado: navegador (`milista`, `siguiendo`, `sellos`)
+    clave: id del disco, nombre del artista o clave del sello
     relaciones:
       - {con: disco, por: milista, cuantos: ninguno o varios, obligatoria: false}
       - {con: artista, por: siguiendo, cuantos: ninguno o varios, obligatoria: false}
+      - {con: sello, por: sellos, cuantos: ninguno o varios, obligatoria: false}
 
 # Para qué usa la web una persona, por qué camino y con qué entidades. `toques`: los que hacen falta como mucho desde la portada, sin contar escribir.
 # `prueba`: título de la prueba que hace ese camino como una persona (tests/e2e/pantallas). `falta`: lo que aún no se puede hacer.
@@ -109,7 +110,7 @@ casos_de_uso:
   C1: {quiero: Ver qué ha salido esta semana, pantallas: [novedades, disco], entidades: [disco], toques: 1, camino: 'Novedades → disco', requisitos: [A7], prueba: 'C1 · ver lo que ha salido esta semana'}
   C2: {quiero: Encontrar un disco o un artista que ya conozco, pantallas: [buscar, disco], entidades: [disco, artista, sello], toques: 2, camino: 'lupa → escribir → sugerencia', requisitos: [X312], prueba: encontrar un disco por su nombre}
   C3: {quiero: Descubrir música de un género, pantallas: [explorar, genero, disco], entidades: [familia, genero, disco], toques: 3, camino: 'Explorar → género → disco', requisitos: [X41], prueba: 'C3 · descubrir por género'}
-  C4: {quiero: Ver lo que publica un sello, pantallas: [explorar, sellos, sello, disco], entidades: [sello, disco], toques: 4, camino: 'Explorar → Sellos → sello → disco', requisitos: [X313], prueba: 'C4 · descubrir por sello', falta: seguir a un sello (N9.617)}
+  C4: {quiero: Ver lo que publica un sello, pantallas: [explorar, sellos, sello, disco], entidades: [sello, disco], toques: 4, camino: 'Explorar → Sellos → sello → disco', requisitos: [X313], prueba: 'C4 · descubrir por sello'}
   C5: {quiero: 'Acotar una lista por género, fecha, nota, país, sello o revista', pantallas: [novedades, filtros], entidades: [disco, genero, sello, medio], toques: 4, camino: 'Filtros → una línea → valor → Ver discos', requisitos: [U3, X5], prueba: filtrar por género y nota}
   C6: {quiero: Decidir si un disco me interesa y escucharlo, pantallas: [disco], entidades: [disco, resena, medio], toques: 2, camino: 'disco → Escuchar', requisitos: [X29], prueba: 'C6 · decidir y escuchar'}
   C7: {quiero: Guardar discos y llevar la cuenta de lo escuchado, pantallas: [disco, mi musica], entidades: [biblioteca, disco], toques: 4, camino: 'disco → Guardar → Mi música', requisitos: [R32], prueba: guardar un disco}
@@ -118,4 +119,5 @@ casos_de_uso:
   C10: {quiero: 'Ver lo mejor del año, del mes o de la semana', pantallas: [lo mejor, disco], entidades: [disco, resena], toques: 2, camino: 'Lo mejor → disco', requisitos: [X3, F5], prueba: 'C10 · ver lo mejor del año'}
   C11: {quiero: Volver a donde estaba, pantallas: [todas], entidades: [], toques: 1, camino: 'atrás, con la flecha de la web o la del móvil', requisitos: [X6], prueba: la flecha de la web y la del móvil}
   C12: {quiero: Enseñar un disco a otra persona, pantallas: [disco], entidades: [disco], toques: 2, camino: 'disco → Compartir', requisitos: [R32], prueba: 'C12 · compartir un disco'}
+  C14: {quiero: Seguir a un sello y ver lo nuevo suyo, pantallas: [disco, sello, mi musica], entidades: [biblioteca, sello, disco], toques: 4, camino: 'disco → sello → Seguir → Mi música', requisitos: [R32], prueba: 'C14 · seguir a un sello'}
   C13: {quiero: 'Cambiar idioma o tema', pantallas: [mi musica], entidades: [], toques: 1, camino: 'Mi música → Ajustes', requisitos: [X310, L5], prueba: cambiar el idioma y el tema}

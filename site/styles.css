@@ -1366,3 +1366,8 @@ body:has(#ajustes:not([hidden])) main#contenido { min-height: 0; }
 #fPrincipal { margin: 12px 0; }
 #ficha #fPrincipalEnlace { box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 10px 14px; background: var(--acento); border-color: var(--acento); color: var(--acento-tinta); font-weight: 700; text-decoration: none; }
 @media (max-width: 759px) { #ficha .migas { display: none; } #ficha .f-acciones button:not([aria-pressed="true"]) { border-color: transparent; background: none; } }
+/* N9.617: la página de un sello, con las piezas de la del artista; sus artistas, en una fila que se desliza */
+.sello-cab { margin: 8px 0 12px; }
+.sello-cab .s-artistas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 12px calc(-1 * var(--gutter)) 0; padding: 2px var(--gutter); }
+.sello-cab .s-artistas .chip { flex: none; }
+.s-veces { color: var(--tinta-suave); }

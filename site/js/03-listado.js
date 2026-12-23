@@ -245,17 +245,40 @@ function pintarGeneros() {
   };
 }
 
+// N9.617: la página de un sello empieza por él (su nombre ya está en la cabecera, junto a «←»): cuántos artistas, su nota media, sus géneros, seguirlo y sus artistas (los que más discos tienen, primero)
+function cabeceraSello(nombre) {
+  const ds = DATOS.discos.filter(d => d.sello && claveSello(d.sello) === claveSello(nombre)); if (!ds.length) return "";
+  nombre = ds[0].sello; $("#tituloPagina").textContent = nombre;      // un enlace antiguo puede traerlo escrito de otra forma
+  const cuenta = new Map(), subs = new Map(), notas = ds.filter(d => d.nota != null);
+  for (const d of ds) { cuenta.set(d.artista, (cuenta.get(d.artista) || 0) + 1); for (const s of d.subgeneros) subs.set(s, (subs.get(s) || 0) + 1); }
+  const fama = new Map(); for (const d of ds) fama.set(d.artista, Math.max(fama.get(d.artista) || 0, d.fama || 0));
+  const arts = [...cuenta].sort((a, b) => b[1] - a[1] || fama.get(b[0]) - fama.get(a[0]) || a[0].localeCompare(b[0]));
+  const generos = [...subs].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([s]) => nombreSub(s)).join(", ");
+  return `<section class="sello-cab" data-seccion="sello" aria-label="${esc(nombre)}">
+    <p class="a-datos">${[t("sello.artistas", { n: arts.length }), notas.length >= 3 && t("artista.nota_media", { n: nota1(notas.reduce((x, d) => x + d.nota, 0) / notas.length) }), esc(generos)].filter(Boolean).join(" · ")}</p>
+    <div class="a-acciones f-acciones">${botonSello(nombre)}<button class="b-compartir" data-compartir-sello>${t("ficha.compartir")}</button></div>
+    ${arts.length > 1 ? `<div class="chips s-artistas" role="group" aria-label="${esc(t("sello.sus_artistas"))}">${arts.slice(0, 20).map(([a, n]) => `<button class="chip chip-sm" data-ir-artista="${esc(a)}"${LE()}>${esc(a)}${n > 1 ? ` <span class="s-veces">${n}</span>` : ""}</button>`).join("")}</div>` : ""}</section>`;
+}
+// N9.617: lo nuevo y lo próximo de los sellos que sigues
+function seccionDeSellos() {
+  const desde = restarMeses(HOY, 2), ds = Object.keys(SELLOS_SEGUIDOS).length ? DATOS.discos.filter(d => d.fecha >= desde && sigueSello(d.sello)).sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 24) : [];
+  return !ds.length ? "" : `<section class="semana" data-seccion="de-tus-sellos"><h2><span>${t("sello.de_los_que_sigues")}</span><span>${ds.length}</span></h2><div class="rejilla">${ds.map(tarjeta).join("")}</div></section>`;
+}
 // G4: los artistas que sigues, para ir a su página; también cuando aún no has guardado ningún disco (N9.570: antes no salían)
 function seccionSiguiendo() {
-  const n = Object.keys(SIGUIENDO).length;
-  return !n ? "" : `<section class="bloque" data-seccion="siguiendo"><h2><span>${t("artista.que_sigues")}</span><span>${n}</span></h2>
-      <div class="chips">${Object.values(SIGUIENDO).sort((a, b) => a.localeCompare(b)).map(a => `<button class="chip" data-ir-artista="${esc(a)}">${esc(a)}</button>`).join("")}</div></section>`;
+  const n = Object.keys(SIGUIENDO).length, sellos = Object.values(SELLOS_SEGUIDOS).sort((a, b) => a.localeCompare(b));
+  return (!n ? "" : `<section class="bloque" data-seccion="siguiendo"><h2><span>${t("artista.que_sigues")}</span><span>${n}</span></h2>
+      <div class="chips">${Object.values(SIGUIENDO).sort((a, b) => a.localeCompare(b)).map(a => `<button class="chip" data-ir-artista="${esc(a)}">${esc(a)}</button>`).join("")}</div></section>`)
+    + (!sellos.length ? "" : `<section class="bloque" data-seccion="sellos-seguidos"><h2><span>${t("sello.que_sigues")}</span><span>${sellos.length}</span></h2>
+      <div class="chips">${sellos.map(s => `<button class="chip" data-ir-sello="${esc(s)}">${esc(s)}</button>`).join("")}</div></section>`) + seccionDeSellos();
 }
 function pintar() {
   const k = claveVista(), f = familiaVista();
   if (restaurarVista(k)) { TURNO_PINTADO++; avisarFallo(); if (FOCO_SECCION) focoEncabezado(); return; }
   VISTAS.pendiente = k; VISTAS.familia = f; VISTAS.espera = false; VISTAS.parcial = false;
-  pintarVista(); colocarBotonesVista($("#contenido")); VISTAS.yPrevio = null; if (FOCO_SECCION) focoEncabezado();      // N9.471 (D4)
+  pintarVista();
+  if (paginaActual()?.[0] === "sello") { const c = $("#contenido"); c.insertAdjacentHTML("afterbegin", cabeceraSello(estado.sello)); const b = $("[data-compartir-sello]", c); if (b) b.onclick = () => compartir(estado.sello, estado.sello, location.href); }
+  colocarBotonesVista($("#contenido")); VISTAS.yPrevio = null; if (FOCO_SECCION) focoEncabezado();      // N9.471 (D4)
   if (faltaPorFallo()) VISTAS.espera = true;      // a medias: no se guarda para volver a ella
   VISTAS.actual = { k, f, ver: VISTAS.ver, ok: !VISTAS.espera && !VISTAS.parcial, tandas: estado.tandas, dep: depVista(), seq: VISTAS.seq };
   avisarFallo();
@@ -352,17 +375,17 @@ function pintarVista() {
     // más reciente a más antiguo (lo que aún no ha salido, al final), cada uno con su cabecera, y dentro de cada mes los más conocidos primero. Con texto
     // de búsqueda manda lo que más se parece (los más conocidos primero), como antes.
     // (ya salidos: del más reciente al más antiguo; los próximos, al final y por orden de salida)
-    const porMeses = !estado.q && estado.orden === "fecha";
+    const porMeses = !estado.q && estado.orden === "fecha", deSello = paginaActual()?.[0] === "sello";      // N9.617: un sello saca uno o dos discos al mes: van por años y por fecha
     // N9.494: dentro de cada mes el orden se decide con TODOS sus discos, no con los pintados: si no, cada tanda recolocaba las tarjetas que ya se estaban viendo
-    const mesDe = d => (d.fecha > HOY ? "p" : "") + d.fecha.slice(0, 7), porMes = new Map();
+    const mesDe = d => (d.fecha > HOY ? "p" : "") + d.fecha.slice(0, deSello ? 4 : 7), porMes = new Map();
     if (porMeses) for (const d of [...lista].sort((a, b) => ((a.fecha > HOY) - (b.fecha > HOY)) || (a.fecha > HOY ? a.fecha.localeCompare(b.fecha) : b.fecha.localeCompare(a.fecha)))) { const m = mesDe(d); if (!porMes.has(m)) porMes.set(m, []); porMes.get(m).push(d); }
-    const orden = porMeses ? [...porMes.values()].flatMap(ds => ordenFama(ds)) : primeroLoExacto(ordenFama([...lista]), estado.q);
+    const orden = porMeses ? [...porMes.values()].flatMap(ds => deSello ? ds : ordenFama(ds)) : primeroLoExacto(ordenFama([...lista]), estado.q);
     const vis = orden.slice(0, estado.tandas * DISCOS_POR_TANDA);
     let cuerpo;
     if (porMeses) {
       const grupos = new Map();
       for (const d of vis) { const m = mesDe(d); if (!grupos.has(m)) grupos.set(m, []); grupos.get(m).push(d); }
-      cuerpo = [...grupos].map(([m, ds]) => `<h3 class="mes-grupo" data-mes="${m.slice(-7)}"><span>${esc(FMT.mesAnio.format(comoFecha(m.slice(-7) + "-01")))}${m[0] === "p" ? ` · ${t("ficha.proximamente")}` : ""}</span><span>${t("discos.n", { n: porMes.get(m).length })}</span></h3>
+      cuerpo = [...grupos].map(([m, ds]) => `<h3 class="mes-grupo"${deSello ? "" : ` data-mes="${m.slice(-7)}"`}><span>${deSello ? m.slice(-4) : esc(FMT.mesAnio.format(comoFecha(m.slice(-7) + "-01")))}${m[0] === "p" ? ` · ${t("ficha.proximamente")}` : ""}</span><span>${t("discos.n", { n: porMes.get(m).length })}</span></h3>
         <div class="rejilla">${ds.map(tarjeta).join("")}</div>`).join("");
     } else cuerpo = `<div class="rejilla">${vis.map(tarjeta).join("")}</div>`;
     html += `<section class="semana" data-seccion="resultados"><h2 class="barra-lista"><span class="b-n">${t("discos.n", { n: cuantos })}</span>${selectorOrdenVista()}${botonesVista()}</h2>
@@ -380,9 +403,9 @@ function pintarVista() {
     // grandes de las revistas: la primera imagen llega antes (U10). Debe coincidir con scraper/web.py (_orden_semana).
     const ordenSemana = ordenFama;
     // 0. D4: novedades de los artistas que sigues, arriba (los dos últimos meses y lo próximo)
-    if (Object.keys(SIGUIENDO).length) {
+    if (Object.keys(SIGUIENDO).length || Object.keys(SELLOS_SEGUIDOS).length) {
       const desdeSeg = restarMeses(HOY, 2);
-      const deSeguidos = lista.filter(d => sigue(d.artista) && d.fecha >= desdeSeg).sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 12);
+      const deSeguidos = lista.filter(d => (sigue(d.artista) || sigueSello(d.sello)) && d.fecha >= desdeSeg).sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 12);
       if (deSeguidos.length) html += `<section class="semana" data-seccion="tus-artistas"><h2><span>${t("inicio.de_tus_artistas")}</span><span>${deSeguidos.length}</span></h2>
         <div class="rejilla">${deSeguidos.map(tarjeta).join("")}</div></section>`;
     }

@@ -74,7 +74,7 @@ def ficheros_nombres(base: str, discos: list[dict], senales: dict, famas: dict, 
     arts = _agrupar((d["id"], d["artista"]) for d in discos if norma(d["artista"]) and not d["artista"].startswith("["))
     medida = {campo: _puestos({k: max((senales.get(i) or {}).get(campo) or 0 for i in g["ids"]) for k, g in arts.items()}) for campo in ("fans", "oyentes_artista")}
     orden = sorted(arts, key=lambda k: (-max(m[k] for m in medida.values()), -len(arts[k]["ids"]), k))
-    sellos = _agrupar((d["id"], d["sello"]) for d in discos if norma(d.get("sello")) and not d["sello"].startswith("["))          # «[no label]»: así escribe MusicBrainz que no hay sello
+    sellos = _agrupar((d["id"], d["sello"]) for d in discos if norma(d.get("sello")))
     datos = {"a": [[_forma(arts[k]), len(arts[k]["ids"])] for k in orden],
              "s": [[_forma(g), len(g["ids"])] for k, g in sorted(sellos.items(), key=lambda x: (-len(x[1]["ids"]), x[0]))]}
     titulos: dict[str, int] = {}

@@ -89,6 +89,11 @@ function eventos() {
     toast(t(sigue(a) ? "artista.aviso_seguir" : "artista.aviso_dejar", { nombre: a }));
     if (!$("#ficha").open) pintar();
   });
+  document.addEventListener("click", e => {      // N9.617
+    const b = e.target.closest("button[data-seguir-sello]"); if (!b) return;
+    const s = b.dataset.seguirSello; alternarSello(s);
+    toast(t(sigueSello(s) ? "artista.aviso_seguir" : "artista.aviso_dejar", { nombre: s })); pintar();
+  });
   // U8: con la ficha abierta, las flechas del teclado pasan al disco anterior o siguiente
   document.addEventListener("keydown", e => {
     const dlg = $("#ficha");

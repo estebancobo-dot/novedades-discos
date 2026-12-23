@@ -22,6 +22,17 @@ test('C4 · descubrir por sello', async ({ page }) => {
   const sello = page.locator('.sello').first(), nombre = await sello.locator('.g-nombre').textContent(); await toca(sello);
   await expect(page.locator('#tituloPagina')).toHaveText(nombre); await toca(disco(page)); await enDisco(page); await expect(page.locator('#ficha')).toContainText(nombre); expect(toques()).toBeLessThanOrEqual(TOPE('C4'));
 });
+test('C14 · seguir a un sello', async ({ page, datos }) => {
+  const d = datos.inicio.discos.find(x => x.sello && x.fecha <= datos.inicio.actualizado); await preparar(page); await page.goto('./#disco=' + d.id); await enDisco(page);
+  await page.locator('#fichaSello').click(); await expect(page.locator('#tituloPagina')).toHaveText(d.sello);
+  await expect(page.locator('.sello-cab')).toContainText(/\d+ (artista|artist)/); await expect(page.locator('#secciones [data-destino="explorar"]')).toHaveAttribute('aria-current', 'page');
+  const seguir = page.locator('[data-seguir-sello]'); await seguir.click(); await expect(seguir).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#secciones [data-destino="mia"]').click(); await expect(page.locator('[data-seccion="sellos-seguidos"] .chip')).toHaveText([d.sello]);
+  await expect(page.locator(`[data-seccion="de-tus-sellos"] [data-id="${d.id}"]`), 'sus novedades salen en Mi música').toHaveCount(1);
+  await page.reload(); await expect(page.locator(`[data-seccion="de-tus-sellos"] [data-id="${d.id}"]`), 'y al volver a entrar por Mi música').toHaveCount(1);
+  expect(await page.evaluate(() => CLAVES_COPIA.includes('sellos')), 'la copia de seguridad los lleva').toBe(true);
+  await page.locator('[data-seccion="sellos-seguidos"] .chip').click(); await page.locator('[data-seguir-sello]').click(); await expect(page.locator('[data-seguir-sello]')).toHaveAttribute('aria-pressed', 'false');
+});
 test('C6 · decidir y escuchar', async ({ page, datos }) => {
   const d = datos.top.find(x => x.n_resenas > 2); await preparar(page); await page.goto('./#disco=' + d.id); await enDisco(page);
   await expect(page.locator('#fPrincipalEnlace')).toBeInViewport(); await expect(page.locator('#fPrincipalEnlace')).toHaveAttribute('href', /^https:/);

@@ -33,7 +33,7 @@ let MIS_ARTISTAS = null;
 // (también los que sigues, G4)
 const misArtistas = () => MIS_ARTISTAS ??= new Set([...Object.values(MI_LISTA).map(x => norm(x.a)), ...Object.keys(local.get("siguiendo", {}))]);
 // N4.26: copia de seguridad de Mi música (lo que vive solo en este navegador): se guarda en un archivo y se recupera desde él
-const CLAVES_COPIA = ["milista", "siguiendo", "servicio", "idioma", "vista", "tema"];
+const CLAVES_COPIA = ["milista", "siguiendo", "sellos", "servicio", "idioma", "vista", "tema"];
 function copiaGuardar() {
   const datos = {};
   for (const k of CLAVES_COPIA) { const v = local.get(k, null); if (v !== null) datos[k] = v; }
@@ -67,6 +67,24 @@ function alternarSeguir(a) {
   local.set("siguiendo", SIGUIENDO); MIS_ARTISTAS = null;
 }
 const botonSeguir = (a, id = "") => `<button class="b-seguir"${id ? ` id="${id}"` : ""} data-seguir="${esc(a)}" aria-pressed="${sigue(a)}">${t(sigue(a) ? "artista.siguiendo" : "artista.seguir")}</button>`;
+// N9.617: los sellos que se siguen. Un sello se reconoce por su nombre sin signos ni finales («Records», «Ltd.»), la misma cuenta que `clave_sello` de
+// scraper/web/sellos.py (vectores en tests/vectores_web.json): si mañana se enseña «Nuclear Blast Records», quien sigue a «Nuclear Blast» no lo pierde
+let SELLOS_SEGUIDOS = local.get("sellos", {});
+const CLAVES_SELLO = new Map();
+function claveSello(nombre, finales = DATOS?.sellos_finales || []) {
+  let k = CLAVES_SELLO.get(nombre); if (k !== undefined) return k;
+  const entera = norm(nombre); k = (entera.match(/[\p{L}\p{N}]+/gu) || []).join(" ");
+  for (let f; (f = finales.find(x => k.endsWith(" " + x)));) k = k.slice(0, -f.length - 1);
+  k = k.replaceAll(" ", "") || entera; if (DATOS) CLAVES_SELLO.set(nombre, k); return k;
+}
+const sigueSello = s => !!s && !!SELLOS_SEGUIDOS[claveSello(s)];
+function alternarSello(s) {
+  const k = claveSello(s); if (SELLOS_SEGUIDOS[k]) delete SELLOS_SEGUIDOS[k]; else SELLOS_SEGUIDOS[k] = s;
+  local.set("sellos", SELLOS_SEGUIDOS);
+}
+const botonSello = s => `<button class="b-seguir" data-seguir-sello="${esc(s)}" aria-pressed="${sigueSello(s)}">${t(sigueSello(s) ? "artista.siguiendo" : "artista.seguir")}</button>`;
+const sigoAlgo = () => misArtistas().size > 0 || Object.keys(SELLOS_SEGUIDOS).length > 0;
+const esMio = d => misArtistas().has(normArtista(d)) || sigueSello(d.sello);
 // N9.484: todos los filtros a cero, en un solo sitio. Antes cada botón borraba su propia lista a mano y a cada uno se le olvidaba alguno (Géneros, país, medio…)
 const sinFiltros = () => ({ familia: "todas", subs: new Set(), sello: "", q: "", destacados: false, notaMin: 0, conResenas: false, misArtistas: false, pais: "", medio: "",
   generos: false, artista: "", tandas: 1 });
@@ -154,9 +172,9 @@ function paginaActual() {
 }
 const tituloPagina = () => paginaActual()?.[1] || "";
 function pintarSecciones() {
-  const s = seccionActual();
+  const s = seccionActual(), marcada = /^(sello|sub:)/.test(paginaActual()?.[0] || "") ? "explorar" : s;      // un género y un sello cuelgan de Explorar
   document.querySelectorAll("#secciones [data-destino]").forEach(b => {
-    if (b.dataset.destino === s && !estado.artista) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    if (b.dataset.destino === marcada && !estado.artista) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   // el artista es una página: barra con «←» y su nombre en lugar de familias, fechas y filtros aplicados (X4)
   const pagina = !!estado.artista, titulo = tituloPagina();      // N9.616: los índices y un sello también son páginas, y no tenían «←»
   $("#paginaBarra").hidden = !titulo;
