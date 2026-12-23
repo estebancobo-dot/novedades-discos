@@ -5358,10 +5358,48 @@
    "cache_nuevos": 0
   },
   "portadas": {
-   "estado": "en_curso",
+   "estado": "parcial",
    "inicio": "2026-12-23T10:12:43+00:00",
-   "segundos": 0,
-   "estimado_seg": 17
+   "segundos": 23,
+   "estimado_seg": 17,
+   "fin": "2026-12-23T10:13:09+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 35.3,
+   "servicios": {
+    "estebancobo-dot.github.io": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 8073,
+     "bytes": 1164713,
+     "hallados": 4
+    },
+    "f4.bcbits.com": {
+     "red": 5,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "bluesblastmagazine.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "distortedsoundmag.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    }
+   },
+   "peticiones": 12,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
@@ -5529,7 +5567,7 @@
    "hallados": 3
   },
   "bluesblastmagazine.com": {
-   "red": 88,
+   "red": 90,
    "cache": 19,
    "304": 66,
    "404_cache": 0,
@@ -5593,7 +5631,7 @@
    "hallados": 136
   },
   "distortedsoundmag.com": {
-   "red": 126,
+   "red": 127,
    "cache": 3,
    "304": 0,
    "404_cache": 0,
@@ -9428,6 +9466,26 @@
    "304": 0,
    "404_cache": 0,
    "errores": 0
+  },
+  "estebancobo-dot.github.io": {
+   "red": 4,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 8073,
+   "bytes": 1164713,
+   "hallados": 4
+  },
+  "f4.bcbits.com": {
+   "red": 5,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
   }
- }
+ },
+ "parcial": true,
+ "motivo_parcial": "tiempo",
+ "parada": "2026-12-23T10:13:09+00:00"
 }
