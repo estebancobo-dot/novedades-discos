@@ -386,12 +386,11 @@ def test_toda_prueba_de_navegador_la_lanza_alguien():
     """N9.545: siete guiones no los lanzaba nadie; uno de ellos habría visto que Mi música no enseñaba los artistas que sigues."""
     from pathlib import Path
     raiz = Path(__file__).resolve().parents[1]
-    a_mano = {"rendimiento.cjs"}                     # manuales a propósito (docs/web.md, «Qué se mide solo»)
     lanza = "".join(p.read_text(encoding="utf-8") for p in [*raiz.glob(".github/workflows/*.yml"), *raiz.glob("tests/e2e/*.sh")])
     guiones = {p.name for p in raiz.glob("tests/e2e/*.*js")}
     usados = {g for g in guiones if g in lanza}
     usados |= {g for g in guiones for u in usados if g in (raiz / "tests/e2e" / u).read_text(encoding="utf-8")}
-    assert guiones - usados - a_mano == set()
+    assert guiones - usados == set()
 
 
 def test_todos_los_trabajos_tienen_tope_de_tiempo():

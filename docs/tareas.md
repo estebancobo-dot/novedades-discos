@@ -92,9 +92,9 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 20. **N9.624** · espera a N9.101 — Los datos se escriben dos veces, en la base de datos local y en ficheros JSON, y 18 ficheros de código siguen leyendo el JSON. Va con la decisión de la base de datos (N9.101)
    - Se comprueba: Una carga entera con una sola escritura da los mismos discos; ningún módulo lee data/discos.json salvo el que prepara la web
    - Encontrado: Mensaje 526. N9.102-1h se cerró sin esto.
-21. **N9.625** — Restos del repaso: 52 estilos definidos más de una vez en styles.css, 11 grupos de requisitos que miran exactamente lo mismo, comentarios de config.yaml que cuentan la historia y no el valor, rendimiento.cjs, que no lanza nadie y de la que web.mjs solo lee el texto, y test_web_y_fases.py, que junta 42 pruebas de seis temas
+21. **N9.625** · en curso — Restos del repaso: 52 estilos definidos más de una vez en styles.css, 11 grupos de requisitos que miran exactamente lo mismo, comentarios de config.yaml que cuentan la historia y no el valor, rendimiento.cjs, que no lanza nadie y de la que web.mjs solo lee el texto, y test_web_y_fases.py, que junta 42 pruebas de seis temas
    - Se comprueba: Una prueba cuenta los estilos repetidos y los requisitos con las mismas comprobaciones, y no deja que suban; las capturas de pantalla no cambian
-   - Encontrado: Mensaje 526.
+   - Encontrado: Mensaje 526. 23-dic: 0 estilos repetidos (estilos calculados iguales en 14 pantallas a 390, 700 y 1280 px; al quitar una regla a propósito, la comparación lo ve); 11 grupos de requisitos en 11 requisitos con el texto de todos; las 42 pruebas repartidas en 8 ficheros; rendimiento.cjs corre en cada publicación (tenía dos pasos rotos que nadie había visto). Falta publicarlo.
 
 ## 10. Esperan una decisión tuya (6)
 
