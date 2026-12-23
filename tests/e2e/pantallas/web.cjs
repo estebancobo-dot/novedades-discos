@@ -66,5 +66,5 @@ async function abrir(page, caso, datos) {
 const abreBuscar = async page => { if (!await page.locator('#q').isVisible()) await page.locator('#abrirBuscar:visible, #buscarPagina:visible').first().click(); };
 const abreLinea = async (page, sel) => { const l = page.locator('#panel .linea', { has: page.locator(sel) }); if (!await l.evaluate(e => e.open)) await l.locator('summary').first().click(); };
 // en una página con «←», el botón es el suyo; se vuelve a elegir si la cabecera cambia justo entonces
-const abreFiltros = page => base.expect(() => page.locator('#abrirFiltros:visible, #filtrosPagina:visible').first().click({ timeout: 1500 })).toPass({ timeout: 15000 });
+const abreFiltros = page => base.expect(async () => { if (!await page.locator('#panel').isVisible()) await page.locator('#abrirFiltros:visible, #filtrosPagina:visible').first().click({ timeout: 6000 }); }).toPass({ timeout: 20000 });
 module.exports = { abreFiltros, abreBuscar, abreLinea, test, expect: base.expect, PUNTO, CASOS, preparar, abrir };

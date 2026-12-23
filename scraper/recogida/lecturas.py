@@ -80,9 +80,10 @@ def cargar_lectura(carpeta: str, id_: str, huella: str, horas: float) -> Resulta
         return None          # lectura guardada dañada o de otra versión: se vuelve a leer
 
 
-def cuenta_en_historial(res: ResultadoFuente, contada: str | None) -> bool:
-    """N9.535: una lectura hecha antes de un corte y reutilizada al reanudar cuenta igual, una sola vez (se conoce por su momento)."""
-    if res.estado == "caida":
+def cuenta_en_historial(res: ResultadoFuente, contada: str | None, tramo: bool = False) -> bool:
+    """N9.535: una lectura hecha antes de un corte y reutilizada al reanudar cuenta igual, una sola vez (se conoce por su momento).
+    Con `--fechas` (`tramo`) se lee un trozo a propósito: ni se compara con una lectura entera ni entra en su media (23-dic: 335 frente a 2.991)."""
+    if res.estado == "caida" or tramo:
         return False
     return res.leida != contada if res.leida else "(lectura guardada)" not in res.detalle
 

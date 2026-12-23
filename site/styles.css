@@ -1225,6 +1225,7 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
   .sub-semana { display: none; }
   .b-cuantos { display: block; font-size: 13px; line-height: 14px; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--tinta-suave); }
   .b-cuantos .nb { white-space: nowrap; }
+  @media (max-width: 399px) { .b-cuantos .nb { display: none; } .semana h2.barra-lista { flex-wrap: wrap; } .semana h2.barra-lista > :first-child:not(.b-n) { min-width: min-content; } }      /* en dos líneas empujaba las portadas 12 px al llegar los datos */
   .semana h2.barra-lista { gap: 2px; }
   .semana h2.barra-lista > :first-child:not(.b-n) { line-height: 16px; }      /* título y hasta dos líneas: los 44 px de los botones */
   .periodos { row-gap: 0; }

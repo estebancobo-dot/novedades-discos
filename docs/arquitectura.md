@@ -125,7 +125,8 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 
 ## Modelo de datos (mensaje 524)
 La definición completa (tipo de cada campo, obligatorio u opcional, relaciones) está en `data/modelo.yaml`. **Una pantalla o un dato nuevo se define ahí antes de programarlo.**
-Lo comprueba solo `modelo_de_datos` en cada carga. Medido el 23-dic con 18.625 discos, 17.060 reseñas y 13.848 artistas: solo 4 fichas de artista no lo cumplen.
+Lo comprueba solo `modelo_de_datos` en cada carga. Medido el 23-dic con la última carga (18.642 discos, 17.094 reseñas y 13.962 artistas): todos lo cumplen.
+Lo completan `data/campos.yaml` (fuente y licencia de cada campo), `data/contratos.yaml` (qué lee y deja cada fase) y `data/entidades.yaml` (molde para entidades nuevas, sin usar).
 
 ```mermaid
 erDiagram

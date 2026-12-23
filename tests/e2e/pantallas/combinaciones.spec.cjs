@@ -25,6 +25,7 @@ const cumple = (d, f, medios) => (!f.familia || d.familias.includes(f.familia)) 
 
 for (let tanda = 0; tanda < TANDAS; tanda++) test(`combinaciones de filtros al azar, tanda ${tanda + 1}`, async ({ page, request }) => {
   const resp = await request.get('data/discos.json'); test.skip(!resp.ok(), 'la web publicada no lleva discos.json');
+  test.setTimeout(150_000);      // el motor del iPhone tarda más en cada paso
   const { discos, medios } = await resp.json(), r = azar(SEMILLA * 1000 + tanda + 1); let vacias = 0;
   await preparar(page);
   for (let i = 0; i < POR_TANDA; i++) {

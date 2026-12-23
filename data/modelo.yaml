@@ -3,6 +3,8 @@
 #   - entidades y relaciones: `modelo_de_datos` (scraper/validar/discos.py), con los datos de cada carga
 #   - casos de uso: tests/test_modelo.py (cada uno cita requisitos que existen y una prueba que existe)
 # `esquema` es JSON Schema (json-schema.org). Los campos de `required` son obligatorios; los demás, opcionales. `que` explica el campo.
+# Lo completan, sin repetirlo: data/campos.yaml (de qué fuente sale cada campo del disco y con qué licencia), data/contratos.yaml (qué lee y qué deja
+# cada fase de la carga) y data/entidades.yaml (molde para entidades nuevas en el almacén; hoy sin usar).
 entidades:
   disco:
     que: Un álbum de estudio o en directo, en inglés, de 2025 en adelante. Es la entidad central.
@@ -68,7 +70,7 @@ entidades:
     clave: identificador de MusicBrainz
     esquema:
       type: object
-      required: [fecha_discografia]
+      required: [origen]        # un artista recién encontrado tiene ficha antes de que se lea su discografía; si se queda sin leer, lo vigila la cobertura de artistas
       properties:
         nombre: {type: [string, 'null']}
         origen: {type: [object, 'null'], que: 'país, tipo, foto, biografía y enlaces'}

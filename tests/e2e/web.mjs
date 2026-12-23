@@ -3299,9 +3299,9 @@ if (corre('C')) {
     const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
     const peor = {};
     for (const esquema of ['light', 'dark']) {
-      const ctx = await ctxN9(412, { colorScheme: esquema }); const p = await ctx.newPage(); await listoN9(p);
+      const ctx = await ctxN9(412, { colorScheme: esquema }); const p = await ctx.newPage(); await listoN9(p); await p.click('#abrirBuscar');      // en el móvil el campo se abre con la lupa (N9.613)
       const m = await p.evaluate(() => [...document.querySelectorAll('#q, #orden, #anio')].filter(e => e.offsetParent).map(e => { const k = getComputedStyle(e); return [e.id, k.borderTopColor, getComputedStyle(document.body).backgroundColor]; }));
-      peor[esquema] = Math.min(...m.map(([, b, f]) => cr(b, f)), 99); peor[esquema + 'n'] = m.length;
+      peor[esquema] = Math.min(...m.map(([, b, f]) => cr(b, f)), 99); peor[esquema + 'n'] = m.length; await p.click('#cerrarBuscar');
       if (esquema === 'light') {
         await abrirFiltros(p); await p.waitForTimeout(300);
         const dentro = await p.evaluate(() => { const e = document.activeElement; return !!e && !!e.closest('#panel'); });

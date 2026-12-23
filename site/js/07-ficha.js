@@ -151,16 +151,21 @@ function htmlNotaGrande(d) {
   const notas = d.resenas.map(r => r.n).filter(n => n != null);
   if (d.nota == null || !notas.length) return d.resenas.length
     ? `<p class="f-sin-nota">${t("nota.sin_numero", { n: d.resenas.length })}</p>` : "";
-  const pos = notas.filter(n => n >= 7).length, mix = notas.filter(n => n >= 5 && n < 7).length, neg = notas.length - pos - mix;
-  const pct = x => Math.round(100 * x / notas.length);
   return `<div class="f-nota-bloque">
       <span class="nota-grande nota-caja ${claseNota(d.nota)}">${nota1(d.nota)}</span>
       <div><b class="f-palabra">${palabraNota(d.nota)}</b><span class="f-segun">${t("nota.segun", { n: notas.length })}</span></div>
-    </div>
-    ${notas.length >= 3 ? `<div class="barra-resenas" role="img" aria-label="${t("nota.barra", { pos, mix, neg })}">
+    </div>`;
+}
+// el reparto va con las críticas: arriba, junto a la nota, tapaba «Guardar» en la primera pantalla del móvil (N9.569)
+function htmlReparto(d) {
+  const notas = d.resenas.map(r => r.n).filter(n => n != null);
+  if (d.nota == null || notas.length < 3) return "";
+  const pos = notas.filter(n => n >= 7).length, mix = notas.filter(n => n >= 5 && n < 7).length, neg = notas.length - pos - mix;
+  const pct = x => Math.round(100 * x / notas.length);
+  return `<div class="barra-resenas" role="img" aria-label="${t("nota.barra", { pos, mix, neg })}">
       <span class="verde" style="flex:${pos}"></span><span class="amarillo" style="flex:${mix}"></span><span class="rojo" style="flex:${neg}"></span>
     </div>
-    <p class="leyenda-barra"><span>${t("nota.positivas", { pct: pct(pos), n: pos })}</span><span>${t("nota.mixtas", { pct: pct(mix), n: mix })}</span><span>${t("nota.negativas", { pct: pct(neg), n: neg })}</span></p>` : ""}`;
+    <p class="leyenda-barra"><span>${t("nota.positivas", { pct: pct(pos), n: pos })}</span><span>${t("nota.mixtas", { pct: pct(mix), n: mix })}</span><span>${t("nota.negativas", { pct: pct(neg), n: neg })}</span></p>`;
 }
 
 // N9.103: insignias bajo el título («Destacado» como el Editors' Choice de AllMusic; nº de listas de fin de año como AOTY «Lists») y la frase de la mejor reseña junto a la nota
@@ -371,7 +376,7 @@ async function abrirFicha(id) {
       <h3>${t("ficha.comprar")}</h3><div class="enlaces">${comprar}</div>
       ${(escuchar + comprar).includes('class="busqueda"') ? `<p class="aviso nota-busqueda">${t("ficha.nota_busqueda")}</p>` : ""}
       <h2 id="fCritica" class="f-seccion${d.resenas.length ? "" : " vacia"}">${t("ficha.critica")}</h2>
-      ${htmlCritica(d)}
+      ${htmlReparto(d)}${htmlCritica(d)}
       ${d.listas?.length ? `<h3 id="fListas">${t("ficha.listas")}</h3><ul class="f-lista listas-anio">${d.listas.map((l, i) => `<li${i >= 5 && d.listas.length > 6 ? " data-plegada-lista hidden" : ""}>${esc(l)}</li>`).join("")}</ul>${d.listas.length > 6 ? `<button class="mas" id="verListas">${t("ficha.ver_todas_listas", { n: d.listas.length })}</button>` : ""}` : ""}
       ${d.canciones?.length ? htmlCanciones(d.canciones, d) : ""}
       ${htmlCreditos(d.creditos)}
