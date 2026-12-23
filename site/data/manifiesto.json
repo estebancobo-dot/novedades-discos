@@ -1,86 +1,86 @@
 {
- "actualizado": "2026-12-21",
+ "actualizado": "2026-12-22",
  "cuentas": {
-  "discos": 17711,
-  "discos 2025": 8996,
-  "discos 2026": 8482,
-  "discos 2027": 233,
-  "resenas": 11678,
-  "resenas 2025": 6222,
-  "resenas 2026": 5453,
-  "resenas 2027": 3
+  "discos": 17820,
+  "discos 2025": 8998,
+  "discos 2026": 8534,
+  "discos 2027": 288,
+  "resenas": 15998,
+  "resenas 2025": 8471,
+  "resenas 2026": 7521,
+  "resenas 2027": 6
  },
  "esquema": 1,
  "tipos": {
   "anio": {
-   "bytes": 6061656,
+   "bytes": 6181226,
    "ficheros": 3,
-   "mayor": 3107489,
+   "mayor": 3122775,
    "presupuesto": 4000000
   },
   "artistas": {
-   "bytes": 35506477,
-   "ficheros": 13934,
-   "mayor": 668093,
+   "bytes": 39192056,
+   "ficheros": 13968,
+   "mayor": 668607,
    "presupuesto": 1000000
   },
   "base": {
-   "bytes": 33819,
+   "bytes": 34307,
    "ficheros": 1,
-   "mayor": 33819,
+   "mayor": 34307,
    "presupuesto": 100000
   },
   "buscar": {
-   "bytes": 41624506,
-   "ficheros": 4225,
-   "mayor": 2111624,
+   "bytes": 42373542,
+   "ficheros": 4228,
+   "mayor": 2156780,
    "presupuesto": 3000000
   },
   "cal": {
-   "bytes": 199667,
+   "bytes": 238442,
    "ficheros": 12,
-   "mayor": 74764,
+   "mayor": 88608,
    "presupuesto": 400000
   },
   "canciones": {
-   "bytes": 16852142,
-   "ficheros": 4955,
-   "mayor": 37556,
+   "bytes": 17548773,
+   "ficheros": 5011,
+   "mayor": 37381,
    "presupuesto": 120000
   },
   "discos": {
-   "bytes": 6094848,
+   "bytes": 6214893,
    "ficheros": 1,
-   "mayor": 6094848
+   "mayor": 6214893
   },
   "fichas": {
-   "bytes": 77732578,
-   "ficheros": 17711,
-   "mayor": 18022,
+   "bytes": 79952155,
+   "ficheros": 17820,
+   "mayor": 18500,
    "presupuesto": 60000
   },
   "genero": {
-   "bytes": 19566884,
-   "ficheros": 184,
-   "mayor": 799997,
+   "bytes": 19942566,
+   "ficheros": 186,
+   "mayor": 808312,
    "presupuesto": 1200000
   },
   "inicio": {
-   "bytes": 539591,
+   "bytes": 594306,
    "ficheros": 1,
-   "mayor": 539591,
+   "mayor": 594306,
    "presupuesto": 1500000
   },
   "inicio_resto": {
-   "bytes": 1034329,
+   "bytes": 1067204,
    "ficheros": 1,
-   "mayor": 1034329,
+   "mayor": 1067204,
    "presupuesto": 3000000
   },
   "listas": {
-   "bytes": 1837199,
+   "bytes": 1880606,
    "ficheros": 8,
-   "mayor": 502278,
+   "mayor": 510295,
    "presupuesto": 1500000
   },
   "mejores": {
@@ -90,45 +90,45 @@
    "presupuesto": 400000
   },
   "mes": {
-   "bytes": 6062280,
-   "ficheros": 29,
-   "mayor": 353400,
+   "bytes": 6181874,
+   "ficheros": 30,
+   "mayor": 363607,
    "presupuesto": 600000
   },
   "nombres": {
-   "bytes": 430541,
+   "bytes": 431473,
    "ficheros": 1,
-   "mayor": 430541,
+   "mayor": 431473,
    "presupuesto": 700000
   },
   "paginas_artista": {
-   "bytes": 18750314,
-   "ficheros": 13933,
-   "mayor": 8049,
+   "bytes": 18811570,
+   "ficheros": 13967,
+   "mayor": 8059,
    "presupuesto": 400000
   },
   "paginas_disco": {
-   "bytes": 23556723,
-   "ficheros": 17711,
+   "bytes": 23586219,
+   "ficheros": 17820,
    "mayor": 3773,
    "presupuesto": 60000
   },
   "rss": {
-   "bytes": 1955379,
+   "bytes": 1949740,
    "ficheros": 40,
-   "mayor": 52493,
+   "mayor": 53139,
    "presupuesto": 120000
   },
   "titulos": {
-   "bytes": 357182,
+   "bytes": 359310,
    "ficheros": 1,
-   "mayor": 357182,
+   "mayor": 359310,
    "presupuesto": 700000
   },
   "top": {
-   "bytes": 1413275,
+   "bytes": 1490288,
    "ficheros": 30,
-   "mayor": 117963,
+   "mayor": 120762,
    "presupuesto": 200000
   }
  }
