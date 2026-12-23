@@ -64,10 +64,83 @@
    "fin": "2026-12-23T12:46:05+00:00"
   },
   "portadas": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-23T12:46:05+00:00",
-   "segundos": 0,
-   "estimado_seg": 17
+   "segundos": 227,
+   "estimado_seg": 17,
+   "fin": "2026-12-23T12:49:56+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 1235.3,
+   "servicios": {
+    "estebancobo-dot.github.io": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 8054,
+     "bytes": 1357815,
+     "hallados": 4
+    },
+    "f4.bcbits.com": {
+     "red": 93,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "americanahighways.org": {
+     "red": 20,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "distortedsoundmag.com": {
+     "red": 6,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "bluesblastmagazine.com": {
+     "red": 24,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "americana-uk.com": {
+     "red": 19,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "getreadytorock.me.uk": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "dyingscene.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "angrymetalguy.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    }
+   },
+   "peticiones": 171,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
@@ -90,5 +163,73 @@
    "codigo": "d8e1b7b3e1",
    "fecha": "2026-12-23T12:46:05+00:00"
   }
- ]
+ ],
+ "contadores": {
+  "estebancobo-dot.github.io": {
+   "red": 4,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 8054,
+   "bytes": 1357815,
+   "hallados": 4
+  },
+  "f4.bcbits.com": {
+   "red": 93,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "americanahighways.org": {
+   "red": 20,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "distortedsoundmag.com": {
+   "red": 6,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "bluesblastmagazine.com": {
+   "red": 24,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "americana-uk.com": {
+   "red": 19,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "getreadytorock.me.uk": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "dyingscene.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "angrymetalguy.com": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  }
+ }
 }
