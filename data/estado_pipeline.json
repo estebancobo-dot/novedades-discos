@@ -4882,6 +4882,12 @@
    },
    "peticiones": 13,
    "cache_nuevos": 1
+  },
+  "busqueda_inversa": {
+   "estado": "en_curso",
+   "inicio": "2026-12-23T01:30:32+00:00",
+   "segundos": 0,
+   "estimado_seg": 387
   }
  },
  "ejecucion": {
