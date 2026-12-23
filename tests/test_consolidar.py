@@ -188,6 +188,19 @@ def test_ediciones_ampliadas_de_un_disco_anterior():
     assert list(r) == [1] and "Magnolia Sage" in r[1]
 
 
+def test_dos_fichas_de_musicbrainz_del_mismo_disco():
+    """N9.574: una ficha por cada forma del nombre del artista. Título distinto, otro artista o lejos en el tiempo: no se tocan."""
+    def d(i, artista, titulo, fecha):
+        return {**disco(str(i), artista, titulo, fecha), "mbid": f"mb-{i}"}
+    def quedan(*l):
+        return len(unir_duplicados([d(i, *x) for i, x in enumerate(l)])[0])
+    assert quedan(("Kai Hansen", "Born With a Hammer", "2026-09-18"), ("Hansen", "Born with a Hammer", "2026-09-18")) == 1
+    assert quedan(("Jizzy Pearl's Love/Hate", "Punk Rock Fiesta!", "2025-03-01"), ("Love/Hate", "Punk Rock Fiesta!", "2025-05-02")) == 1
+    assert quedan(("Kai Hansen", "Hammer", "2026-09-18"), ("Hansen", "Hammer", "2026-11-18")) == 2
+    assert quedan(("Kai Hansen", "Born With a Hammer", "2026-09-18"), ("Beck Hansen", "Born With a Hammer", "2026-09-18")) == 2
+    assert quedan(("Kai Hansen", "Born With a Hammer", "2026-09-18"), ("Hansen", "Born With a Song", "2026-09-18")) == 2
+
+
 def test_una_serie_de_discos_no_son_ediciones_ampliadas():
     """23-dic: a Vince Gill se le quitaban nueve discos de su serie «50 Years From Home: …»; y «XI» y «XII» también son números de parte."""
     from scraper.consolidar import ampliaciones
