@@ -86,6 +86,16 @@ def test_portada_de_rss_solo_cuadrada():
     assert portada_de_rss('<img src="https://x.org/a.jpg">', True) == "https://x.org/a.jpg"
 
 
+def test_la_portada_de_blues_blast_se_reconoce_por_acabar_en_album():
+    """N9.576: «imageofbluealbum.jpg» es la carátula de «It’s Wilde»; la foto del grupo no lo lleva en el nombre."""
+    from scraper.lectores import portada_de_pagina
+    base = "https://www.bluesblastmagazine.com/wp-content/uploads/2026/12/"
+    og = '<meta property="og:image" content="%s" />'
+    assert portada_de_pagina(og % (base + "imageofbluealbum.jpg"), "It’s Wilde") == base + "imageofbluealbum.jpg"
+    assert portada_de_pagina(og % (base + "imageofblue-live.jpg"), "It’s Wilde") is None
+    assert portada_de_pagina(og % (base + "album-release-party.jpg"), "It’s Wilde") is None
+
+
 def test_portada_de_rss_por_titulo():
     from scraper.lectores import portada_de_rss
     html = '<img src="https://americanahighways.org/wp-content/uploads/2026/11/Chris-Murphy-7-305x207.jpg?crop=1">'

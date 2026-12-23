@@ -275,8 +275,9 @@ def _construir_secuencial(nav, cfg, ultimo, ids, nombres, destino) -> int:
         for f in flujos.values():
             f.cerrar()
     try:                                                   # N9.412: un añadido: sin él, el índice sirve igual
-        from .discogs_artistas import completar
-        meta["perfiles"] = completar(nav, cfg["discogs"], destino)
+        if (cfg.get("discogs") or {}).get("activo"):
+            from .discogs_artistas import completar
+            meta["perfiles"] = completar(nav, cfg["discogs"], destino)
     except (Bloqueado, EstadoHTTP, Prohibido, ConnectionError, OSError) as e:
         print(f"!! Discogs: {e}. El índice queda sin sus textos.", flush=True)
     print(f"Índice de artistas listo: {meta} ({os.path.getsize(destino) / 1e6:.1f} MB)", flush=True)

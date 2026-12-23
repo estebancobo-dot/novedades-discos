@@ -67,14 +67,19 @@ fuentes:
   fecha_es: lanzamiento
   anio_desde_publicacion: true      # las fechas no traen año: se toma el de la página
   anio_escrito: "el nombre de cada artículo cambia cada año y cada semestre: para otro año se añade su dirección aquí"
+  anio_desde_url: 'albums-for-(20\d\d)/'      # la página del año entero lo dice; las de medio año usan el de su publicación
   urls:
     - https://savingcountrymusic.com/release-radar-most-anticipated-new-country-albums-for-2026/
     - https://savingcountrymusic.com/release-radar-most-anticipated-new-albums-for-2nd-half-of-2026/
     - https://savingcountrymusic.com/release-radar-most-anticipated-new-albums-for-final-portion-of-2026/
+    # N9.583: los tres calendarios de 2025 no se leían (462 discos de country y americana)
+    - https://savingcountrymusic.com/release-radar-most-anticipated-country-albums-for-2025/
+    - https://savingcountrymusic.com/release-radar-most-anticipated-albums-for-2nd-half-of-2025/
+    - https://savingcountrymusic.com/release-radar-most-anticipated-albums-for-final-portion-of-2025/
   texto:
     selector: article
     marcas: {"em, i": "«»", "strong, b": ["**", "**"]}
-    desde: "OTHER ANTICIPATED/CONFIRMED RELEASES"
+    desde: "ANTICIPATED/CONFIRMED RELEASES"      # en unas páginas lleva «OTHER» delante y en otras no
     hasta: "THE RUMOR MILL"
   cabecera_fecha: '^\*\*\s*(?P<fecha>{{MES}}\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?)\s*\*\*'
   patrones:
@@ -462,7 +467,9 @@ fuentes:
   fecha_es: lanzamiento
   urls: [https://www.pauseandplay.com/release-dates/on-the-cd-front/]
   paginacion:
-    fechas: {plantilla: "https://www.pauseandplay.com/new-releases-{fecha}/", formato: "%b-%-d-%Y", minusculas: true, dia_semana: 4, semanas: 105}      # F1-32: hasta el inicio de ventana (medido: new-releases-jan-3-2025 existe); para el incremental `desde` lo acorta
+    fechas: {plantilla: "https://www.pauseandplay.com/new-releases-{fecha}/", formato: "{mes}-%-d-%Y", dia_semana: 4, semanas: 106, excluir_actual: false,
+             # F1-32: hasta el inicio de ventana (medido: new-releases-jan-3-2025 existe); para el incremental `desde` lo acorta
+             meses: [jan, feb, march, april, may, june, july, aug, sept, oct, nov, dec]}      # N9.582: con «mar», «apr», «sep»… faltaban cinco meses de cada año
   fecha_pagina: '(?:New Music Friday|New Releases):\s*(?P<fecha>[A-Z][a-z]{2,8}\.? \d{1,2}, \d{4})'
   marcadores_tolerancia: 0.25      # F1-28: aviso si faltan «New Releases (CDs + Vinyl)»/«Reissues» en más de una de cada 4 semanas
   texto:
@@ -577,6 +584,7 @@ fuentes:
   mixta: true
   lector: rss
   urls: [https://www.stereogum.com/category/reviews/album-of-the-week/feed/]
+  paginacion: {plantilla: "https://www.stereogum.com/category/reviews/album-of-the-week/feed/?paged={n}", desde: 2, hasta: 6}   # N9.584: 40 por página; con la primera solo se llegaba a marzo de 2026
   filtro: '^Album Of The Week'
   patrones:
     - '^Album Of The Week:\s*(?P<mencion>.+)$'

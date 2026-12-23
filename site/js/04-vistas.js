@@ -128,9 +128,10 @@ function pintarCalendario(lista, main) {
   pintarMeses();
 }
 
-// Año de "Lo mejor" por defecto: el año en curso (no el que viene, que aún no tiene reseñas).
+// Año de "Lo mejor" por defecto: el año en curso; en enero, mientras no llena su lista con discos ya salidos y con reseña (`corto`, scraper.web), el anterior (N9.579).
 function anioPorDefecto() {
-  return DATOS.mejores?.[HOY.slice(0, 4)] ? HOY.slice(0, 4) : Object.keys(DATOS.mejores || {}).sort().reverse()[0] || HOY.slice(0, 4);
+  const m = DATOS.mejores || {}, este = HOY.slice(0, 4), previo = String(este - 1);
+  return m[este] && !(m[este].corto && m[previo]) ? este : m[previo] ? previo : Object.keys(m).sort().reverse()[0] || este;
 }
 
 // "Imprescindible" (F7, como los must-hear de AOTY): nota media alta con un mínimo de reseñas (data/config.yaml).

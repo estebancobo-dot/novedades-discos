@@ -1139,15 +1139,27 @@ def _mediana(xs):
     return None if not n else (xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2)
 
 
+def meses_perdidos(por_mes: dict, hoy: dt.date, minimo: float = 8, fraccion: float = 0.25) -> list[str]:
+    """N9.582: meses ya pasados con menos de `fraccion` de la mediana de la fuente, entre su primer y su último mes con discos. Diciembre no
+    cuenta (apenas salen discos: baja en todas). Pause & Play no daba marzo, abril, junio, julio ni septiembre porque su dirección no se escribe «mar»."""
+    con = sorted(m for m, n in por_mes.items() if n and "" < m < hoy.isoformat()[:7])
+    if not con:
+        return []
+    todos = [f"{a}-{m:02d}" for a in range(int(con[0][:4]), int(con[-1][:4]) + 1) for m in range(1, 12) if con[0] <= f"{a}-{m:02d}" <= con[-1]]
+    mediana = _mediana([por_mes.get(m, 0) for m in todos]) or 0
+    return [m for m in todos if mediana >= minimo and por_mes.get(m, 0) < fraccion * mediana]
+
+
 def fuentes_sin_frescura(discos: list, fuentes: dict, hoy: dt.date, minimo_dias: int = 30, factor: float = 3.0,
                          fallo_dias: int = 180) -> tuple[list[str], list[str]]:
     """F1-36 / F2-30: por fuente activa, la fecha de su último item frente a su cadencia (mediana de los huecos entre fechas
     distintas). Aviso si lleva más de `max(minimo_dias, factor × mediana)` sin nada (o `frescura_dias` de la propia fuente);
     fallo si lleva además más de `fallo_dias`: una fuente parada tanto tiempo está obsoleta (holler: 13 meses) y se apaga."""
-    fechas = defaultdict(set)
+    fechas, meses = defaultdict(set), defaultdict(lambda: defaultdict(int))
     for d in discos:
         for x in d.get("fuentes", []):
-            f = x.get("fecha")
+            meses[x["id"]][(d.get("fecha") or "")[:7]] += 1
+            f = x.get("fecha") or d.get("fecha")          # N9.582: un listado de lanzamientos no trae fecha propia: vale la del disco (Pause & Play llevaba 6 semanas parada sin aviso)
             if f and f <= hoy.isoformat():            # los calendarios de próximos traen fechas futuras: no son «frescura»
                 fechas[x["id"]].add(f)
     avisos, fallos = [], []
@@ -1157,6 +1169,9 @@ def fuentes_sin_frescura(discos: list, fuentes: dict, hoy: dt.date, minimo_dias:
         fs = sorted(dt.date.fromisoformat(f) for f in fechas.get(i, ()))
         if len(fs) < 4:
             continue
+        vacios = meses_perdidos(meses[i], hoy)
+        if vacios:
+            avisos.append(f"{i}: casi nada en {', '.join(vacios)}, y sí en los meses de alrededor")
         mediana = _mediana([(b - a).days for a, b in zip(fs, fs[1:])]) or 1
         umbral = float(fe.get("frescura_dias") or max(minimo_dias, factor * mediana))
         parada = (hoy - fs[-1]).days

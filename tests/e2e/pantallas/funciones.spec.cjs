@@ -53,3 +53,17 @@ test('los meses se leen «Diciembre de 2026» y las fotos no son sellos', async 
   const parecido = page.locator('#fRelacionados .f-lista img').first(); await expect(parecido).toBeAttached();
   expect(await parecido.evaluate(i => i.getBoundingClientRect().width), 'portada de un parecido').toBeGreaterThanOrEqual(88);
 });
+
+test('al volver atrás, «Destacados» sigue puesto aunque cambien las fechas', async ({ page }) => {
+  await page.goto('./?dest=1&desde=2025-03-01&hasta=2025-03-28'); await expect(page.locator('#contenido [data-id]').first()).toBeVisible();
+  const ids = () => page.locator('#contenido [data-id]').evaluateAll(l => l.map(x => x.dataset.id).slice(0, 12).join()), antes = await ids();
+  await page.evaluate(() => { Object.assign(estado, sinFiltros(), { desde: '2025-06-01', hasta: '2025-06-28' }); nuevoPaso(); actualizar(); });
+  await expect.poll(ids).not.toBe(antes);
+  await page.goBack(); await expect.poll(ids).toBe(antes); expect(new URL(page.url()).searchParams.get('dest')).toBe('1');
+});
+
+test('en enero, «Lo mejor» abre el año anterior hasta que el nuevo tiene discos', async ({ page }) => {
+  await page.goto('./'); await page.locator('#secMejor').click(); await expect(page.locator('#anio')).toHaveValue(/202[6-9]/); expect(await page.evaluate(() => Object.entries(DATOS.mejores).filter(([a, m]) => m.corto && a < '2027').length)).toBe(0);
+  await page.clock.setFixedTime(new Date('2027-01-01T10:00:00Z')); await page.goto('./'); await page.locator('#secMejor').click();
+  await expect(page.locator('#anio')).toHaveValue('2026'); await page.locator('#anio').selectOption('2027'); await expect(page.locator('#contenido [data-id]').first()).toBeVisible();
+});

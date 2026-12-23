@@ -63,3 +63,15 @@ def test_el_texto_llega_a_la_ficha_solo_si_no_hay_wikipedia(tmp_path, monkeypatc
         (tmp_path / "cache_bio_artistas").write_text(json.dumps(wikipedia))
         a = A.componer_salida({"rutas": R}, [{"artista": "Uno", "mbid_artistas": [M]}], {})[M]
         assert (a["origen"]["bio"], a["origen"]["bio_url"]) == sale and "perfil" not in a
+
+
+def test_con_discogs_apagado_no_se_llama_a_su_web():
+    """22-dic: data.discogs.com respondió 403 (bloqueo): la descarga queda apagada en data/volcados.yaml y el código la respeta."""
+    import inspect
+
+    from scraper import volcado_mb
+    from scraper.config import cargar_yaml
+    assert cargar_yaml("data/volcados.yaml")["discogs"]["activo"] is False
+    fuente = inspect.getsource(volcado_mb)
+    assert fuente.index('(cfg.get("discogs") or {}).get("activo")') < fuente.index("completar(nav")
+

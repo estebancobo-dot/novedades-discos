@@ -19,8 +19,8 @@ corta (límite de tokens, de sesión o semanal).
 | Cargas, datos, publicación y validación · la web · fuentes, reseñas y géneros | `docs/arquitectura.md` · `docs/web.md` · `docs/fuentes-y-generos.md` |
 
 > **Dos carriles (7-dic-2026, `docs/arquitectura.md`, «Visión general»):** el código vive en `main` y los datos que escribe la máquina en la rama `datos`.
-> Los ficheros de `docs/estado.md`, `docs/validacion.md`, `docs/informe.md` y `docs/auditoria-mensajes.md`, `data/*.json` y `site/data` **no están
-> en `main`**: están en `datos`. Para tenerlos en local: `git fetch origin datos && python -m scraper.ramas superponer`. Nunca subir datos a
+> Los ficheros de `docs/estado.md`, `docs/validacion.md`, `docs/informe.md` y `docs/auditoria-mensajes.md`, `data/*.json` **no están
+> en `main`**: están en `datos`. Para tenerlos en local: `git fetch origin datos && python -m scraper.ramas superponer && python -m scraper.web` (la web, `site/data`, `site/d`… no se guarda: se rehace en un minuto). Nunca subir datos a
 > `main` ni a la rama de trabajo (lo comprueba `tests/test_separacion_codigo_datos.py`); las cargas largas suben solo a `datos`.
 
 ## Cómo se trabaja

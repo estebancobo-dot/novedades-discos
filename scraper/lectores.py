@@ -286,6 +286,8 @@ def _urls(cfg: dict, hoy: dt.date | None = None, desde: dt.date | None = None) -
             if desde and d < desde - dt.timedelta(days=7):
                 break
             f = d.strftime(fx.get("formato", "%Y-%m-%d"))
+            if fx.get("meses"):      # N9.582: cada web abrevia los meses a su manera («march», «sept»): `formato` lleva {mes} y aquí están los doce
+                f = f.replace("{mes}", fx["meses"][d.month - 1])
             urls.append(fx["plantilla"].format(fecha=f.lower() if fx.get("minusculas") else f))
             d -= dt.timedelta(days=7)
     return urls
@@ -338,6 +340,7 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     leidas_con_marcador, sin_marcador, corte = 0, [], ""
     rx_pagina_anio = _rx_pagina_anio(cfg)
     fin_anio: dict[str, int] = {}                  # año → primera página que dio 404 (F3-03: las siguientes no se piden)
+    mudas = []                                     # N9.582: semanas que se leen y no dan ningún disco: la página cambió de forma
     cortas = []                                    # N9.81-F3-19: listas de «lo mejor del año» que traen menos discos de los que dice su título
     for url in [*_urls(cfg, hoy, desde), *_buscar_en_wordpress(nav, cfg, hoy, res)]:
         ma_ = rx_pagina_anio.fullmatch(url) if rx_pagina_anio else None
@@ -405,6 +408,8 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             break
         res.items.extend(nuevos)
         _anotar_fechas(res, [i.fecha for i in nuevos])
+        if por_fechas and not nuevos:
+            mudas.append(f"{url} «{' '.join(t.split())[:160]}»")
         por_anios = bool((cfg.get("paginacion") or {}).get("anios"))
         if cfg.get("paginacion") and not por_fechas and not por_anios and (not nuevos or _todo_antiguo([i.fecha for i in nuevos], desde)):
             res.fin = "sin_entradas" if not nuevos else "fecha"
@@ -413,6 +418,8 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         res.fin, res.aviso = "cortada", corte
     elif leidas_con_marcador and len(sin_marcador) / leidas_con_marcador > float(cfg.get("marcadores_tolerancia", 0)):
         res.aviso = f"falta el marcador de recorte en {len(sin_marcador)} de {leidas_con_marcador} páginas ({sin_marcador[0]})"
+    elif len(mudas) > 0.25 * max(1, res.leidas):
+        res.aviso = f"{len(mudas)} de {res.leidas} páginas sin ningún disco: {mudas[0]}"
     elif cortas:
         res.aviso = "lista a medias: " + "; ".join(cortas)
     _seguir_detalles(nav, cfg, res, hoy, desde)
@@ -761,11 +768,14 @@ def _slug(texto: str) -> str:
     return re.sub(r"[^a-z0-9]", "", normalizar(texto or ""))
 
 
+_RX_ALBUM = re.compile(r"album(?:-\d+x\d+)?\.(?:jpe?g|png|webp)$", re.I)       # N9.576: imageofbluealbum.jpg
+
+
 def portada_de_rss(html_entrada: str, regla, titulo: str | None = None) -> str | None:
     """Primera imagen de la entrada del RSS como portada, solo en las fuentes donde se ha comprobado que es la
     carátula (portada_rss en data/fuentes.yaml):
       "cuadrada": solo si el archivo es cuadrado (300x300…): las fotos del grupo no suelen serlo;
-      "titulo":   solo si el nombre del archivo lleva el título del disco o "cover" (en estas webs la imagen
+      "titulo":   solo si el nombre del archivo lleva el título del disco o "cover", o acaba en "album" como en Blues Blast (en estas webs la imagen
                   destacada suele ser una foto del grupo); se usa la imagen original, no la miniatura."""
     for url in _RX_IMG.findall(html_entrada or ""):
         if regla == "cuadrada" and not _RX_CUADRADA.search(url):
@@ -773,7 +783,7 @@ def portada_de_rss(html_entrada: str, regla, titulo: str | None = None) -> str |
         if regla == "titulo":
             archivo = _slug(url.rsplit("/", 1)[-1].split("?")[0])
             t = _slug(titulo)
-            if not ((len(t) >= 4 and t in archivo) or "cover" in archivo):
+            if not ((len(t) >= 4 and t in archivo) or "cover" in archivo or _RX_ALBUM.search(url.split("?")[0])):
                 continue
             url = _RX_TAMANO_WP.sub("", url.split("?")[0])
         return re.sub(r"^http://", "https://", html.unescape(url))

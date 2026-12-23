@@ -264,7 +264,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       PASOS = Math.max(0, (e.state && e.state.app) || 0);
       // N9.113: «atrás» que solo cierra la ficha (la dirección de la lista no cambió) NO repinta: antes se tiraba la lista entera y se rehacía con la primera tanda
       // (99 → 30 tarjetas, scroll a 0 y otra vez abajo: un destello de ~400 ms al cerrar con el botón o el gesto de atrás)
-      const antes = urlEstado(); leerURL();
+      const antes = urlEstado(); leerURL(); RANGO_PREVIO = null;      // N9.578: al volver, la dirección manda: sin esto, otras fechas apagaban «Destacados»
       const igual = urlEstado() === antes && $("#contenido").childElementCount && !$("#contenido[aria-busy]") && VISTAS.actual?.ok;
       $("#q").value = estado.q; if (!igual) conTransicion(actualizar);
       const h = location.hash.match(/disco=([^&]+)/);
@@ -294,7 +294,7 @@ function guardarFoto() {
     sec.classList.add("previa"); sec.setAttribute("aria-hidden", "true");
     [...sec.querySelectorAll(".tarjeta")].slice(FOTO_TARJETAS).forEach(c => c.remove());
     sec.querySelectorAll("button, a").forEach(b => { b.tabIndex = -1; });
-    sec.querySelectorAll("img").forEach(im => { im.removeAttribute("style"); im.dataset.previa = "1"; });
+    sec.querySelectorAll("img").forEach(im => { ["style", "onerror", "onload"].forEach(x => im.removeAttribute(x)); im.dataset.previa = "1"; });      // sin `onerror`: puede fallar antes de que exista portadaFallida; al pintar de verdad se vuelve a poner
     const cab = Object.fromEntries(FOTO_CAB.map(k => [k, document.getElementById(k).innerHTML]));
     localStorage.setItem("nd:foto", JSON.stringify({ v: 1, ancho: innerWidth >= 900, cab, sec: sec.outerHTML }));
   } catch (e) { /* modo privado o sin sitio: la próxima vez sale la previa de siempre */ }

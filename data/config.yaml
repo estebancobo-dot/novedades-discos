@@ -478,7 +478,8 @@ persistencia:
   # Claves de `rutas` que NO se guardan en git (son cachés y viajan en la caché de Actions como un solo fichero comprimido).
   # git_guardar las excluye al añadir y, si ya estaban versionadas, las saca con `git rm --cached` en el siguiente guardado.
   fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb, indice_volcado_artistas, almacen_datos]
-  git_rutas: [data, docs, site/data, site/rss, site/cal, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
+  git_rutas: [data, docs, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
+  se_rehace: [site/data, site/rss, site/cal, site/d, site/a]   # N9.81-D-D.3.2: 50.801 ficheros de los que `scraper.web` rehace todos en 45 s; Pruebas, la puerta y la publicación ya lo hacían. No van a `datos` y, si están, el siguiente guardado los saca
   git_max_mb: 95                 # N9.487: un fichero más grande no se sube (GitHub rechaza la subida entera a partir de 100)
   limite_carga_min: 310          # N9.450: minutos tras los que una carga se para sola y sigue en otra ejecución (GitHub corta a los 360; el trabajo, a los 355)
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
@@ -707,7 +708,7 @@ humo:
   minimo_fuentes_ok: 5             # de las anteriores, al menos estas deben quedar «ok» (una web caída un día no debe tumbar la prueba de arquitectura)
   minimos: {candidatos: 5, discos: 1}   # lo que deben haber producido recoger y clasificar
   limpiar: [candidatos, discos, descartados, almacen_datos, estado_fuentes, estado_pipeline, estado_pipeline_manual]   # claves de `rutas`: salidas anteriores que se quitan para empezar de cero
-  git_rutas: [data, docs, site/data]    # lo que se guarda en la rama (las cachés de páginas y lecturas nunca)
+  git_rutas: [data, docs]    # lo que se guarda en la rama (las cachés de páginas y lecturas nunca)
   config:
     ventana: {meses_atras: 1, meses_adelante: 1, anios_completos: []}
     recogida: {max_discos_musicbrainz: 150, max_llamadas_musicbrainz: 600}
