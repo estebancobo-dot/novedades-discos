@@ -146,6 +146,15 @@ def no_son_resenas() -> frozenset[str]:
         return frozenset(r["url"] for r in csv.DictReader(f) if r["veredicto"] in ("no es reseña", "otro disco"))
 
 
+def frase_limpia(frase: str, quitar: str | None = None) -> str | None:
+    """N9.588: la frase sin los datos de ficha del principio (`frase_quitar` de la revista) ni una comilla que se abre y no se cierra.
+    Si no quedaba más que la ficha («Alligator Records http://… 12 Tracks»), None: la próxima lectura trae la frase."""
+    f = re.sub(quitar, "", frase, count=1).strip() if quitar else frase
+    if f[:1] == '"' and f.count('"') % 2 == 1 or f[:1] == "“" and f.count("“") > f.count("”"):
+        f = f[1:].lstrip()
+    return f if len(f) >= 30 or f == frase else None
+
+
 def completar_resenas(d: dict, fuentes: dict[str, dict]) -> None:
     """Lo que ya se leyó y no llegaba a la ficha (idempotente; se aplica al publicar, sin esperar a otra carga): la reseña de una revista de noticias
     (`resena_si_url`) y la nota que la revista pone como etiqueta de la entrada (`nota_etiqueta`: Angry Metal Guy, «3.5» sobre 5).
@@ -158,6 +167,9 @@ def completar_resenas(d: dict, fuentes: dict[str, dict]) -> None:
         if es_resena_por_url(cfg, f.get("url")) and not any(r.get("url") == f["url"] or r["fuente"] == f["id"] for r in d.get("resenas") or []):
             d.setdefault("resenas", []).append({"fuente": f["id"], "nombre": f["nombre"], "url": f["url"], "nota": None, "fecha": f.get("fecha")})
     for r in d.get("resenas") or []:
+        if r.get("frase"):
+            frase = frase_limpia(r.pop("frase"), (fuentes.get(r["fuente"]) or {}).get("frase_quitar"))
+            r.update({"frase": frase} if frase else {})
         regla = (fuentes.get(r["fuente"]) or {}).get("nota_etiqueta")
         if regla and not r.get("nota"):
             notas = {e.strip() for e in d.get("etiquetas_originales") or [] if re.fullmatch(regla["patron"], e.strip())}
