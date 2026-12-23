@@ -213,6 +213,11 @@ def test_lo_que_solo_dice_una_fuente_que_se_equivoca_espera_confirmacion():
     assert not sin_confirmar(d("ucr_lanzamientos", "loudwire"), esperas, hoy)
     assert not sin_confirmar(d("ucr_lanzamientos", mbid="x"), esperas, hoy) and not sin_confirmar(d("whiskeyriff", resenas=[{}]), esperas, hoy)
     assert not sin_confirmar(d("loudwire"), esperas, hoy) and not sin_confirmar(d(), esperas, hoy)
+    # N9.589: una fecha que esa fuente dio mal (rumores pegados al último día) espera a que otra la confirme
+    mal = {"ucr_lanzamientos": ["2027-05-28"]}
+    assert sin_confirmar(d("ucr_lanzamientos", fecha="2027-05-28"), esperas, hoy, mal)
+    assert not sin_confirmar(d("ucr_lanzamientos", "wikipedia", fecha="2027-05-28"), esperas, hoy, mal)
+    assert not sin_confirmar(d("ucr_lanzamientos", fecha="2027-05-21"), esperas, hoy, mal)
 
 
 def test_un_disco_que_solo_se_sostiene_por_etiquetas_corregidas_no_se_publica(tmp_path):

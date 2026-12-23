@@ -251,12 +251,18 @@ def motivo_no_nuevo(d: dict, reglas: dict) -> str | None:
     return None
 
 
-def sin_confirmar(d: dict, esperas: dict, hoy: dt.date) -> bool:
-    """N9.571: solo lo dice una fuente de las que se equivocan a menudo (reglas.fuentes_a_confirmar) y nadie más lo confirma."""
+def sin_confirmar(d: dict, esperas: dict, hoy: dt.date, fechas: dict | None = None) -> bool:
+    """N9.571: solo lo dice una fuente de las que se equivocan a menudo (reglas.fuentes_a_confirmar) y nadie más lo confirma,
+    o la fecha es una de las que esa fuente dio mal (reglas.fechas_a_confirmar, N9.589)."""
     fuentes = {f.get("id") for f in d.get("fuentes") or []}
-    if not fuentes or d.get("mbid") or d.get("resenas") or len(fuentes) > 1 or not fuentes <= set(esperas):
+    if not fuentes or d.get("mbid") or d.get("resenas") or len(fuentes) > 1:
         return False
-    espera = esperas[next(iter(fuentes))]
+    unica = next(iter(fuentes))
+    if d["fecha"] in ((fechas or {}).get(unica) or []):
+        return True
+    if unica not in esperas:
+        return False
+    espera = esperas[unica]
     return espera == "siempre" or d["fecha"] < (hoy - dt.timedelta(days=int(espera))).isoformat()
 
 
@@ -289,12 +295,13 @@ def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict
             revisados = {(normalizar(r["artista"]), normalizar(r["titulo"])) for r in csv.DictReader(f) if r.get("veredicto") == "descarte correcto"}
     quitar_artistas_especiales(discos, config)
     esperas, hoy = (config.get("reglas") or {}).get("fuentes_a_confirmar") or {}, dt.date.today()
+    fechas_mal = (config.get("reglas") or {}).get("fechas_a_confirmar") or {}
     from .clasificar import correcciones_etiquetas          # import tardío: clasificar importa este módulo
     corr, tope_titulo = correcciones_etiquetas(), float((config.get("reglas") or {}).get("max_no_latino_titulo", 1))
     si, no = [], []
     for d in discos:
         malo = (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados \
-            or (rx_viejo and rx_viejo.search(d["titulo"] or "")) or sin_confirmar(d, esperas, hoy) \
+            or (rx_viejo and rx_viejo.search(d["titulo"] or "")) or sin_confirmar(d, esperas, hoy, fechas_mal) \
             or solo_por_etiquetas_corregidas(d, corr) \
             or fraccion_no_latina(d["titulo"] or "") > tope_titulo
         (no if malo else si).append(d)

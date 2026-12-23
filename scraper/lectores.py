@@ -376,6 +376,8 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             if faltan:
                 sin_marcador.append(f"{url} sin «{faltan[0][:40]}»")
         t = recortar(completo, desde_txt, hasta_txt)
+        if cfg.get("parar"):                     # N9.589: de aquí al final no hay fechas de salida (rumores); no todas las páginas lo traen
+            t = re.split(cfg["parar"], t, maxsplit=1, flags=re.M)[0]
         ref = (fecha_de_pagina(r.texto) if cfg.get("anio_desde_publicacion") else None) or hoy
         if cfg.get("anio_desde_url"):
             ma = re.search(cfg["anio_desde_url"], url)

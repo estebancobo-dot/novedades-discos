@@ -154,3 +154,14 @@ def test_un_listado_sin_fecha_propia_tambien_se_vigila_y_dice_los_meses_perdidos
     # diciembre, el mes en curso y las fuentes pequeñas no cuentan
     assert validar.meses_perdidos({"2025-11": 20, "2026-01": 20, "2026-12": 0}, hoy) == []
     assert validar.meses_perdidos({"2026-01": 3, "2026-03": 3}, hoy) == []
+
+
+def test_muchos_discos_de_una_sola_fuente_el_mismo_dia_por_venir_avisa():
+    """N9.589: 47 rumores («Bob Dylan – untitled») el 28-may-2027 y 23 discos de 2027 el 25-dic-2026, sin que nada avisara."""
+    hoy = dt.date(2026, 12, 23)
+    d = lambda fecha, *f, **k: {"fecha": fecha, "fuentes": [{"id": x} for x in f], **k}
+    normal = [d("2027-01-15", "cal")] * 5 + [d("2027-01-22", "cal")] * 4
+    assert validar.fechas_amontonadas(normal, hoy) == []
+    malos = validar.fechas_amontonadas(normal + [d("2027-05-28", "cal")] * 20, hoy)
+    assert len(malos) == 1 and malos[0].startswith("cal: 20 discos") and "2027-05-28" in malos[0]
+    assert validar.fechas_amontonadas(normal + [d("2027-05-28", "cal", "otra")] * 20 + [d("2027-05-28", "cal", mbid="x")] * 20 + [d("2026-04-18", "cal")] * 40, hoy) == []

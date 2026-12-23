@@ -81,9 +81,11 @@ fuentes:
     marcas: {"em, i": "«»", "strong, b": ["**", "**"]}
     desde: "ANTICIPATED/CONFIRMED RELEASES"      # en unas páginas lleva «OTHER» delante y en otras no
     hasta: "THE RUMOR MILL"
+  excluir: '(?i)\([^)\n]*\b(reissue|re-?release|anniversary|archiv(e|al) release|remaster(ed)?)\b[^)\n]*\)'      # reediciones: «Willie Nelson – Country Music (vinyl reissue)»
   cabecera_fecha: '^\*\*\s*(?P<fecha>{{MES}}\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?)\s*\*\*'
   patrones:
-    - '^(?:\((?P<fecha>\d{1,2}-\d{1,2})\)\s*)?(?P<artista>[^«\n*]+?)\s*[–-]\s*«(?P<titulo>[^»]+)»\s*(?P<tipo>EP\b)?\s*(?:\((?P<fecha_2>\d{1,2}-\d{1,2})\)|\((?P<genero>[^)\n]+)\))?[^\n]*$'
+    # la fecha propia va delante, «(12-25)» o «(12/25) –», o al final: los de 2027 son una lista seguida, «Hayes Carll – Live From The Old Quarter – 1/15/27» (23-dic: salían el 25-dic-2026). El año se deduce por cercanía: la revista escribe «2/19/26» en discos de 2027
+    - '^(?:\((?P<fecha>\d{1,2}[-/]\d{1,2})\)\s*(?:[–-]\s*)?)?(?P<artista>[^«\n*]+?)\s*[–-]\s*«(?P<titulo>[^»]+)»[^\S\n]*(?P<tipo>EP\b)?[^\S\n]*(?:\((?P<fecha_2>\d{1,2}[-/]\d{1,2})\)|\((?P<genero>[^)\n]+)\))?(?:[^\n]*[–-][^\S\n]*(?P<fecha_3>\d{1,2}/\d{1,2})(?:/\d{2,4})?[^\S\n]*(?=\n|$))?[^\n]*$'
 
 - id: scm_resenas
   nombre: Saving Country Music – reseñas
@@ -1320,7 +1322,8 @@ fuentes:
   urls: []
   paginacion: {anios: {plantilla: "https://ultimateclassicrock.com/{anio}-new-music-releases/", desde: 2026, hasta: siguiente}}
   anio_desde_url: '(\d{4})-new-music-releases'
-  texto: {desde: "Who's Releasing New Rock Records"}
+  texto: {desde: "Who's Releasing New Rock Records"}      # al final hay una lista de rumores sin fecha («TBA / RUMORED»): `parar` deja de leer ahí
+  parar: '^TBA\b'
   cabecera_fecha: '^(?P<fecha>(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2})$'   # "Nov. 6", "Sept. 18"
   excluir: '(?i)\((?:[^)]*\b(book|dvd|blu-ray|box|reissue|remaster|deluxe|anniversary|vinyl reissue)\b[^)]*)\)|\(book\)'
   patrones:
