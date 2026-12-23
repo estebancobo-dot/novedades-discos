@@ -7,6 +7,9 @@ on:
       minutos:
         description: Minutos para cada uno de los 14 montones de ficheros
         default: "100"
+      ficheros:
+        description: Solo estos ficheros, separados por espacios (vacío = todos)
+        default: ""
 
 permissions:
   contents: read
@@ -27,7 +30,11 @@ jobs:
         with:
           persist-credentials: false
       - id: r
-        run: echo "montones=$(python3 scripts/mutacion.py --reparto 14)" >> "$GITHUB_OUTPUT"
+        env:
+          SOLO: ${{ inputs.ficheros }}
+        run: |
+          # shellcheck disable=SC2086  # varios ficheros separados por espacios
+          echo "montones=$(python3 scripts/mutacion.py --reparto 14 $SOLO)" >> "$GITHUB_OUTPUT"
 
   romper:
     needs: repartir
