@@ -82,6 +82,16 @@ def test_los_artistas_especiales_de_musicbrainz_no_son_artistas():
     assert [d.get("mbid_artistas") for d in r] == [[], ["oram"], ["x"], None]
 
 
+def test_las_etiquetas_de_various_artists_no_dan_genero():
+    """N9.609: Disney, ruido y techno salían como «alternative rock» por la ficha genérica de MusicBrainz."""
+    from scraper.config import cargar_config
+    from scraper.consolidar import quitar_etiquetas_sin_artista
+    k = "etiquetas_musicbrainz_bandcamp"
+    ficha = ["alternative rock", "electropop", "pop rock", "special purpose artist", "special purpose", "compilation", "anthems: electronic 80s", "soundtrack"]
+    r = quitar_etiquetas_sin_artista([{k: ficha + ["techno"]}, {k: ["alternative rock", "pop rock"]}, {}], cargar_config())
+    assert [d.get(k) for d in r] == [["techno"], ["alternative rock", "pop rock"], None]
+
+
 def test_mismo_dia_titulo_contenido_o_muy_parecido():
     r, n = unir_duplicados([disco("a", "Pug Johnson", "A Beaumont Bar", "2026-10-23"), disco("b", "Pug Johnson", "From a Beaumont Bar", "2026-10-23"),
                             disco("c", "Kaz Murphy", "Songs of Rebellion & Redemption", "2026-09-17"),
@@ -229,7 +239,7 @@ def test_listas_y_avisos_no_son_discos_sin_esperar_a_una_carga():
     """N9.478: lo que la regla o una revisión a mano dan por «no es un disco» sale al generar la web; los títulos parecidos de verdad se quedan."""
     from scraper.config import cargar_config
     from scraper.consolidar import publicables
-    fuera = [("Mayer’s Picks", "Best of 2025, the Albums"), ("Jeff's Picks", "Best Album of 2025"), ("Kate Rusby", "new album and tour dates"),
+    fuera = [("Suno AI (Uzbek Music)", "Dilmix"), ("Folk Alliance Int’l 2026", "Shawn’s Favorites"), ("Mayer’s Picks", "Best of 2025, the Albums"), ("Jeff's Picks", "Best Album of 2025"), ("Kate Rusby", "new album and tour dates"),
              ("The Gentle Good", "new album"), ("Dolly Parton", "In Memoriam"), ("White Noise Radiance & Rocket FX", "852 Hz - Achieve Serenity"),
              ("Chestnut Vibes on a Saturday Night", "A Boston Playlist")]
     dentro = [("Boris", "New Album"), ("Dead on a Sunday", "In Memoriam"), ("The Shops at Silver Moon", "CORPORATE PLAYLIST"),
@@ -361,3 +371,18 @@ def test_el_mismo_disco_con_el_artista_o_el_titulo_escrito_de_otra_manera():
     assert (r["titulo"], r["fecha"]) == ("Returning to Myself", "2025-10-24")
     (r,), _ = unir_duplicados([disco("a", "John Elefante", "Stories", "2026-10-25"), disco("b", "Elefante, John", "Stories", "2026-08-07", mbid="m1")])
     assert r["artista"] == "John Elefante"
+
+
+def test_una_errata_de_la_revista_no_hace_otro_disco():
+    """N9.610: 14 discos salían dos veces por una letra («Live from Balise Session»). Se queda el título de MusicBrainz."""
+    def par(t1, t2, f1="2025-05-23", f2="2025-08-17", m1="m1", m2=None):
+        r, n = unir_duplicados([{**disco("a", "Gary Moore", t1, f1), "mbid": m1}, {**disco("b", "Gary Moore", t2, f2), "mbid": m2}])
+        return n, r[0]["titulo"]
+    for bueno, malo in (("Live from Baloise Session", "Live from Balise Session"), ("Tanzneid", "Tanzeid"), ("Boots No. 3: The Hickory Show", "Boots 3: The Hickory Show"),
+                        ("The Dublin Sessions 2", "The Dublin Session 2"), ("Strange Things Happening", "Strange Things Happen"), ("I Used to Be Down", "I Use To Be Down")):
+        assert par(bueno, malo) == (1, bueno)
+    for uno, otro in (("The Red Box", "The Blue Box"), ("Panther Tracks, Vol. 1", "Panther Tracks Vol. 2"), ("Nightshift Tapes One", "Nightshift Tapes Two"),
+                      ("Songs You’ll Never Find", "Songs You’ll Never Hear"), ("Year of the Dog", "Year of the Dogs of War"), ("Live at Home", "Life at Home")):
+        assert par(uno, otro)[0] == 0
+    assert par("Encoder", "Decoder", m2="m2")[0] == 0                  # MusicBrainz conoce los dos: son dos discos
+    assert par("Live from Baloise Session", "Live from Balise Session", f2="2026-08-17")[0] == 0          # un año después: ante la duda, dos

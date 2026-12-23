@@ -327,6 +327,7 @@ fuentes:
   rol: resena
   lector: rss
   urls: [https://www.melodicrock.com/rss.xml]
+  frescura_revisada: {fecha: 2026-12-23, dice: "sigue viva (noticia del 9-dic) pero no publica críticas desde el 23-jun"}      # N9.572
   patrones:
     - '^(?P<artista>.+?)\s+-\s+(?P<titulo>.+?)\s+\(Album Review\)$'
 

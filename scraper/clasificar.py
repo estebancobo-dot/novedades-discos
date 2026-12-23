@@ -22,7 +22,7 @@ from .ficheros import escribir
 from . import datos_io
 from .config import cargar_config, cargar_yaml, ruta
 from .http import guardar_json
-from .consolidar import ampliaciones, ids_unicos, motivo_no_nuevo, unir_duplicados
+from .consolidar import ampliaciones, ids_unicos, motivo_no_nuevo, quitar_etiquetas_sin_artista, unir_duplicados
 from .idioma import motivo_idioma
 from .util import fraccion_no_latina, normalizar
 
@@ -633,7 +633,7 @@ def main():
         print(f"Clasificación sin cambios (reglas {version}): no se repite. (--forzar para repetirla)")
         return                                    # no se escribe nada: no hay nada que verificar
     discos_prev = datos_io.leer(config, "disco", []) if prev_c.get("candidatos") == _sha(datos_io.huella(config, "candidato")) else None
-    discos = datos_io.leer(config, "candidato")
+    discos = quitar_etiquetas_sin_artista(datos_io.leer(config, "candidato"), config)
     descartados = [x for x in datos_io.leer(config, "descartado") if not x["motivo"].startswith("clasificación:")]
     # N9.81-C-T-C1: un candidato sin artista, título o fecha (o con fuentes rotas) no puede parar la fase en la consolidación:
     # se aparta ya con su motivo y el resto sigue.

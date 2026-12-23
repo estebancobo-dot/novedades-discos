@@ -23,7 +23,7 @@ Stereogum desde marzo de 2026. La lista principal de country perdía uno de cada
 También el 23-dic: frases de reseña de Glide, Line of Best Fit, Louder Than War y Blues Blast (N9.588), críticas ajenas fuera (N9.594), discografía y biografía de los artistas más escuchados primero
 (N9.538; se ve tras otra carga de artistas) y reseñas con el nombre corto del artista (N9.81-F2-17). Al acabar la relectura: `modo=recalcular` con el código nuevo y mirar `docs/validacion.md`.
 Fuera del catálogo desde el 23-dic: EP que su propia reseña llama así (14) y recopilatorios, maquetas y bandas sonoras que MusicBrainz no conoce (37, `titulo_recopilatorio`); y 25 discos que salían dos veces, unidos (`consolidar._misma_salida`).
-**Tarde del 23-dic (mensaje 515: seguir solo; el usuario no mira el móvil):** borradas 15.362 fotos sin uso de `datos` y comprobado en vivo; acceso a idioma y tema desde Filtros (N9.605); comparación con lo que existe hoy, terminada (N9.600); `validar.py`, `enriquecer.py` y `recoger.py` partidos por temas (`scraper/validar/`, `servicios/` y `recogida/`, N9.599; en las pruebas de validar se cambia una función con `en_validar`). Copias de revista a 600 px: 251 de 479; las demás, cuando Bandcamp y Americana Highways dejen (contestan 403: se para, no se insiste).
+**Tarde del 23-dic (mensaje 515: seguir solo; el usuario no mira el móvil):** borradas 15.362 fotos sin uso de `datos` y comprobado en vivo; acceso a idioma y tema desde Filtros (N9.605); comparación con lo que existe hoy, terminada (N9.600); `validar.py`, `enriquecer.py` y `recoger.py` partidos por temas (`scraper/validar/`, `servicios/` y `recogida/`, N9.599; en las pruebas de validar se cambia una función con `en_validar`). Copias de revista a 600 px: 251 de 479; las demás, cuando Bandcamp y Americana Highways dejen (contestan 403: se para, no se insiste). Discos de «Various Artists» con género prestado y «Suno AI», fuera en el próximo recálculo (N9.609).
 **En marcha:** recogida normal 51340234976 (desde las 13:09 UTC). Al acabar: leer su registro entero, comprobar en la web las tareas «falta verlo en una carga» y lanzar otra, para lo que se subió después de empezar.
 **Mensaje 506 (23-dic)**: el usuario vio en su móvil recarga con parpadeo, portadas borrosas, huecos, un recuadro y discos del artista mezclados. Las pruebas no lo miraban: ahora sí (`recarga.spec.cjs`, N9.595; huecos N9.111; portadas que faltan o son pequeñas N9.596).
 **Publicada el 23-dic a las 10:24 UTC**: cabecera en dos filas (N9.597), disco y artista iguales con accesos directos (N9.598), recarga y fotos (N9.595), y los datos releídos: 18.394 discos y 16.809 reseñas (N9.584). Comprobada en la web real.
@@ -39,7 +39,7 @@ falta que el usuario genere otra. No reescribir el historial sin permiso.
 **Solo los años del catálogo** (22-dic, mensaje 479): no trabajar en 2019 a 2024.
 Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida principal.
 
-**Datos:** publicada la carga del 22 al 23-dic; en marcha la relectura de 31 fuentes.
+**Datos:** publicada la carga 51340234976 (23-dic, 15:06 UTC): 40 % de los discos con reseña (antes 37 %), 15.124 portadas nítidas. Falta otra: `modo=completa solo=pauseandplay fechas=2026-11-06:…` recupera noviembre de Pause & Play y pasa las reglas nuevas (N9.609, Vince Gill, dos fichas del mismo disco). `fechas` borraba lo anterior al tramo: arreglado, no usarla con código de antes del 23-dic.
 
 **Al acabar un paso:** actualizar este fichero (corregir, no añadir debajo), cerrar la tarea con su prueba y subir.
 

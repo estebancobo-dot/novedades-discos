@@ -208,7 +208,8 @@ reglas:
   # «New Album» puede ser un título de verdad. La web también la aplica al generarse (scraper/consolidar.py: publicables): no hace falta una carga.
   # También el ruido blanco y las «frecuencias curativas» en serie (White Noise Radiance: 24 «discos» de rock experimental el 21-dic).
   # «… Gig»: crónicas de conciertos de Blues Rock Review («Will Wilde – Portsmouth Gig»), 23-dic.
-  no_es_disco: '(?i)(\b(song |video )?premiere\b|\bsigns? (to|with)\b|\bannounced?\b|\bvideo pr(emiere)?\b|\bbonus \w+ video\b|\bspecial \(#\d+\)|\bto be given a (global )?release\b|\bWhite Noise (Radiance|Therapy)\b|\b\d{3} Hz - |\bloopable white noise\b|\bGraphic (Album|Novel)$|:\s.{0,20}\bToy$|\s-\sSingle$|\bRSD \d{4} release\b|& New Single\b|^[^–]+ (?-i:releases) [^–]+ –|^Re-?release Review:|–\s.{3,50}\sGig$|[’'']s Picks –|–\s+Best (songs|albums?) of (19|20)\d\d\b|–\s+(?-i:new (album|single|EP))( and tour( dates)?)?\s*$)'
+  # «Suno AI (Uzbek Music)»: la herramienta que genera las canciones, no un artista; «Folk Alliance Int’l 2026 – Shawn’s Favorites»: un artículo (N9.609).
+  no_es_disco: '(?i)(\b(song |video )?premiere\b|\bsigns? (to|with)\b|\bannounced?\b|\bvideo pr(emiere)?\b|\bbonus \w+ video\b|\bspecial \(#\d+\)|\bto be given a (global )?release\b|\bWhite Noise (Radiance|Therapy)\b|\b\d{3} Hz - |\bloopable white noise\b|\bGraphic (Album|Novel)$|:\s.{0,20}\bToy$|\s-\sSingle$|\bRSD \d{4} release\b|& New Single\b|^[^–]+ (?-i:releases) [^–]+ –|^Re-?release Review:|–\s.{3,50}\sGig$|[’'']s Picks –|–\s+Best (songs|albums?) of (19|20)\d\d\b|–\s+(?-i:new (album|single|EP))( and tour( dates)?)?\s*$|^Suno AI\b|–\s\w+[’'']s Favou?rites$)'
   # N9.571: fuentes que sacan discos de titulares («Luke Combs Is Giving Fans A Early – The Way I Am») o de calendarios llenos de reediciones («Television – Marquee Moon; Adventure»,
   # 2026). Lo que solo dicen ellas no se publica hasta que lo confirme MusicBrainz, otra fuente o una reseña; si se confirma, sale solo en la siguiente publicación.
   # Días tras la fecha de salida que se espera la confirmación con el disco ya a la vista; «siempre» = nunca sin confirmar.
@@ -230,6 +231,11 @@ reglas:
   artista_generico: '(?i)^\s*(compilations?|various( artists)?|varios( artistas)?|v\.?/?a\.?|soundtracks?|ost|unknown artist)\s*$'
   # Artistas que MusicBrainz usa para decir «no hay artista» (https://musicbrainz.org/doc/Style/Unknown_and_untitled/Special_purpose_artist; comprobados
   # el 22-dic): el disco se queda, pero no se le da ni la foto, ni la biografía, ni los 2.444 discos de «[unknown]» como si fueran suyos.
+  # Las etiquetas de la ficha «Various Artists» de MusicBrainz no hablan de ningún disco: 23 discos (Disney, ruido, techno) salían como «alternative rock»
+  # por ellas (23-dic, N9.609). La recogida ya no la pregunta; esto limpia lo guardado, solo en los discos que llevan la marca.
+  etiquetas_sin_artista:
+    marca: special purpose artist
+    quitar: [alternative rock, electropop, pop rock, special purpose artist, special purpose, compilation, "anthems: electronic 80s", soundtrack]
   mbid_sin_artista:
     - 89ad4ac3-39f7-470e-963a-56509c546377   # Various Artists
     - 125ec42a-7229-4250-afc5-e057484327fe   # [unknown]

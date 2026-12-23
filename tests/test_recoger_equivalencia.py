@@ -91,3 +91,16 @@ def test_n9103_13_main_es_corto_y_esta_partido_en_fases():
     assert fs["main"] < 60
     assert all(f"fase_{x}" in fs for x in ("preparar", "leer", "agrupar", "enriquecer", "reglas", "menciones", "escribir"))
     assert not hasattr(recoger, "_codigo_parcial")
+
+
+def test_releer_un_tramo_de_fechas_conserva_lo_anterior(tmp_path):
+    """23-dic: `solo=pauseandplay fechas=2026-11-06:…` habría borrado del almacén todos los discos anteriores al 6 de noviembre."""
+    tmp, hoy = str(tmp_path), dt.date.today()
+    _montar_15(tmp)
+    _ejecutar(tmp, "scraper.recoger", "--sin-mb", "--sin-bandcamp")
+    ids = lambda: {d["id"] for d in candidatos_io.leer(os.path.join(tmp, "data/candidatos.json"))}
+    antes, tramo = ids(), f"--fechas={hoy - dt.timedelta(days=6)}:{hoy}"
+    _ejecutar(tmp, "scraper.recoger", "--sin-mb", "--sin-bandcamp", "--refrescar", "--fusionar", "--solo=lista0", tramo)
+    assert antes and ids() >= antes
+    est = json.load(open(os.path.join(tmp, "data/estado_fuentes.json"), encoding="utf-8"))
+    assert est["ventana"][0] < tramo[9:19]          # `clasificar` descarta lo que cae fuera de esta ventana
