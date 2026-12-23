@@ -3,7 +3,7 @@
 El flujo normal lee el feed de cada fuente y saca de ahí los discos. Aquí es al revés: se baja la lista de titulares de cada revista (interfaz pública
 de WordPress, 100 por petición, y después solo lo nuevo) y se busca en ella cada disco que ya tenemos. Solo vale un titular que nombra artista y disco
 enteros. Respeta robots.txt y el ritmo de `scraper.http.Navegador`: si una web lo prohíbe o pide verificación, se deja `vetada_dias` y no se insiste.
-Todo configurable en data/config.yaml → busqueda_inversa. La reseña es el enlace y el titular tal cual; la nota no se rellena.
+Todo configurable en data/config.yaml → busqueda_inversa. La reseña es el enlace, el titular tal cual y la primera frase del resumen que publica la revista; la nota no se rellena.
 
 Hasta el 22-dic se preguntaba disco a disco al buscador de cada revista: 300 preguntas por carga y entre 13 y 53 reseñas. Con los titulares, unas 310
 peticiones dieron 830 y a partir de ahí es una o dos por revista."""
@@ -22,6 +22,7 @@ from concurrent.futures import ThreadPoolExecutor
 from . import datos_io
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
+from .lectores import primera_frase
 from .util import normalizar
 
 
@@ -103,6 +104,31 @@ def actualizar_indice(nav, host: str, indice: dict, hoy: dt.date, desde_dias: in
     return peticiones
 
 
+_RX_CODIGO = re.compile(r"\[/?(?:vc_|[a-z_]+\s+[a-z_-]+=)[^\]]*(?:\]|$)")          # restos de maquetación de WordPress: «[vc_row type="…"]»
+
+
+def pedir_frases(nav, host: str, posts: list[dict], por_peticion: int = 50, discos: dict[str, dict] | None = None, quitar: str | None = None) -> int:
+    """N9.588 (J2): la frase de las reseñas halladas que aún no la tienen, del resumen que da la misma interfaz, muchas por petición. Queda en
+    cada post (`frase`, vacía si la revista no publica resumen) y no se vuelve a pedir. `discos` ({url: disco}) sirve para no repetir su artista y su
+    título al principio. Devuelve las peticiones hechas."""
+    nombre = lambda u: urllib.parse.unquote(urllib.parse.urlsplit(u).path.rstrip("/").rsplit("/", 1)[-1])
+    faltan = [p for p in posts if "frase" not in p and nombre(p["url"])]
+    peticiones = 0
+    for i in range(0, len(faltan), por_peticion):
+        lote = faltan[i:i + por_peticion]
+        r = nav.get(f"{host}/wp-json/wp/v2/posts?per_page=100&_fields=link,excerpt&slug={urllib.parse.quote(','.join(nombre(p['url']) for p in lote))}")
+        peticiones += 1
+        if r.estado != 200 or not r.texto.lstrip().startswith("["):
+            raise ConnectionError(f"frases: http {r.estado}")
+        resumen = {x["link"]: (x.get("excerpt") or {}).get("rendered") or "" for x in json.loads(r.texto)}
+        for p in lote:
+            d = (discos or {}).get(p["url"]) or {}
+            texto = _RX_CODIGO.sub(" ", html.unescape(re.sub(r"<[^>]+>", " ", resumen.get(p["url"], ""))))
+            frase = primera_frase(texto, quitar=quitar, artista=d.get("artista"), titulo=d.get("titulo")) or ""
+            p["frase"] = "" if normalizar(frase) in normalizar(p.get("titular")) else frase
+    return peticiones
+
+
 def casar_indice(posts: list[dict], discos: list[dict], excluir: list[str] | None, blanca: list[str] | None, titulo_min: int,
                  tolerancia: int | None, secciones: dict | None = None) -> dict[str, dict]:
     """{id del disco: post} con el primer post que es reseña de ese disco. Sin red: un índice de palabras (la menos frecuente del
@@ -126,12 +152,15 @@ def casar_indice(posts: list[dict], discos: list[dict], excluir: list[str] | Non
     return out
 
 
-def _poner(d: dict, f: dict, url: str, fecha: str | None) -> int:
+def _poner(d: dict, f: dict, url: str, fecha: str | None, frase: str | None = None) -> int:
     from .resenas import medio_id, no_son_resenas
+    for r in d.get("resenas") or []:
+        if frase and r.get("url") == url and not r.get("frase"):
+            r["frase"] = frase
     if url in no_son_resenas() or any(r.get("url") == url or medio_id(r.get("nombre")) == medio_id(f["nombre"]) for r in d.get("resenas") or []):
         return 0                                        # N9.103-3.4: un medio, una reseña por disco
     d.setdefault("resenas", []).append({"fuente": f["id"], "nombre": f["nombre"], "url": url, "nota": None,
-                                        "fecha": fecha, "via": "busqueda_inversa"})
+                                        "fecha": fecha, "via": "busqueda_inversa", **({"frase": frase} if frase else {})})
     return 1
 
 
@@ -198,11 +227,12 @@ def main() -> int:
         pr = por_revista[f["id"]] = {"peticiones": 0, "titulares": 0, "aciertos": 0}
         p_ind = os.path.join(ruta(cfg["carpeta"]), f"{f['id']}.json")
         indice, vetada = _leer_json(p_ind), cache.get(f"_vetada|{f['id']}")
+        host, leida = re.match(r"https?://[^/]+", f["web"]).group(0), False
         if not vetada or (hoy - dt.date.fromisoformat(vetada["fecha"])).days >= int(cfg["vetada_dias"]):
             cache.pop(f"_vetada|{f['id']}", None)
             try:
-                pr["peticiones"] = actualizar_indice(nav, re.match(r"https?://[^/]+", f["web"]).group(0), indice, hoy, int(cfg["desde_dias"]),
-                                                     int(cfg["por_pagina"]), int(cfg["max_paginas"]))
+                pr["peticiones"] = actualizar_indice(nav, host, indice, hoy, int(cfg["desde_dias"]), int(cfg["por_pagina"]), int(cfg["max_paginas"]))
+                leida = True
             except (Prohibido, Bloqueado, SinTitulares) as e:
                 cache[f"_vetada|{f['id']}"] = {"fecha": hoy.isoformat()}
                 pr["motivo"] = f"{type(e).__name__}: {e}"[:150]
@@ -214,7 +244,17 @@ def main() -> int:
         posts = indice.get("posts") or []
         halladas = casar_indice(posts, discos, cfg.get("no_es_resena"), f.get("es_resena_blanca", cfg.get("es_resena_blanca")), titulo_min, tolerancia,
                                 {**(cfg.get("secciones") or {}), **(f.get("secciones") or {})})
-        leidas = {p["url"] for p in posts}
+        if leida:
+            try:
+                pr["peticiones"] += pedir_frases(nav, host, list({x["url"]: x for x in halladas.values()}.values()), int(cfg["frases_por_peticion"]),
+                                                 {x["url"]: por_id[i] for i, x in halladas.items()}, f.get("frase_quitar"))
+            except (Prohibido, Bloqueado) as e:
+                cache[f"_vetada|{f['id']}"] = {"fecha": hoy.isoformat()}
+                pr["motivo"] = f"frases: {type(e).__name__}: {e}"[:150]
+            except Exception as e:  # noqa: BLE001 — la reseña vale sin frase; las que falten se piden en la próxima carga
+                pr["error"] = f"{type(e).__name__}: {e}"[:150]
+            guardar_json(p_ind, indice, ensure_ascii=False, indent=0)
+        leidas, frases = {p["url"] for p in posts}, {p["url"]: p.get("frase") for p in posts}
         with candado:
             pr["titulares"] = len(posts)
             for k in [k for k, v in cache.items() if k.endswith(f"|{f['id']}") and v.get("url") in leidas]:
@@ -224,7 +264,7 @@ def main() -> int:
             for k, v in cache.items():
                 i, _, fid = k.rpartition("|")
                 if fid == f["id"] and v.get("url") and i in por_id:
-                    pr["aciertos"] += _poner(por_id[i], f, v["url"], v.get("fecha_resena"))
+                    pr["aciertos"] += _poner(por_id[i], f, v["url"], v.get("fecha_resena"), frases.get(v["url"]))
 
     with ThreadPoolExecutor(max(1, len(lista))) as ex:
         list(ex.map(revista, lista))

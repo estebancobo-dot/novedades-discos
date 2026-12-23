@@ -32,6 +32,15 @@ from ..resenas import cargar_medios, deduplicar_medios
 from .resenas import cita, es_destacado, etiquetas_visibles, listas_con_foto, listas_por_medio, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
 
 
+def primera_pantalla_desde(hoy: dt.date, dias: int) -> str:
+    """Desde qué lunes lleva discos `inicio.json` (las semanas salen enteras): los últimos `dias` y, como poco, el mes anterior («Imprescindibles» cae a él).
+    Si ese mes empieza en sábado o domingo, desde el lunes siguiente: esos días no sale nada y traían una semana de más (23-dic: 155 KB, tope 150)."""
+    lunes = lambda d: d - dt.timedelta(days=d.weekday())
+    mes = (hoy.replace(day=1) - dt.timedelta(days=1)).replace(day=1)
+    return min(lunes(hoy - dt.timedelta(days=dias)), lunes(mes + dt.timedelta(days=2) if mes.weekday() >= 5 else mes)).isoformat()
+
+
+
 def ventana_desde(hoy: dt.date, meses: int) -> str:
     """Fecha desde la que el índice de inicio lleva discos: un poco antes de los últimos `meses` meses."""
     m = hoy.month - meses - 1
@@ -306,9 +315,7 @@ def main():
     # N9.102-4.9: la primera pantalla baja solo lo de las últimas semanas y lo próximo (`inicio.json`, ≤ 150 KB comprimidos); el resto de la
     # ventana de inicio va en `inicio_resto.json`, que la web pide ya con la portada pintada (o antes, si lo que se abre lo necesita)
     hoy_i = dt.date.fromisoformat(actualizado)
-    h0 = min(hoy_i - dt.timedelta(days=int(cfg_web.get("inicio_primera_dias", 45))),
-             (hoy_i.replace(day=1) - dt.timedelta(days=1)).replace(day=1))          # y, como poco, desde el principio del mes anterior («Imprescindibles» cae a él)
-    desde_primera = max(desde_inicio, (h0 - dt.timedelta(days=h0.weekday())).isoformat())          # lunes: las semanas salen enteras
+    desde_primera = max(desde_inicio, primera_pantalla_desde(hoy_i, int(cfg_web.get("inicio_primera_dias", 45))))
     with escribir(os.path.join(base, "data/inicio_resto.json")) as f:
         json.dump(con_esquema({"discos": [x for x in completo["discos"] if desde_inicio <= x["fecha"] < desde_primera]}), f, ensure_ascii=False, separators=(",", ":"))
     # «Under the radar» se calcula sobre toda la ventana de inicio, no solo sobre `inicio.json`: sus discos (el criterio de `under_radar`) van aparte en

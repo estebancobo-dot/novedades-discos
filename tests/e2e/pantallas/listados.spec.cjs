@@ -61,6 +61,29 @@ test('al llegar los datos, la portada ya escrita en la página no se mueve', asy
   expect(Math.abs(luego.y - antes.y), `de ${antes.y} a ${luego.y}`).toBeLessThanOrEqual(4); expect(luego.ancho).toBeCloseTo(antes.ancho, 0);
 });
 
+// N9.587: la página se escribe el día de los datos y se abre cualquier otro. Al día siguiente sale un disco, se cuela en la semana y antes se rehacían todas las fotos
+test('abierta días después de los datos, la portada escrita ya es la de ese día y ninguna foto se vuelve a crear', async ({ page }) => {
+  const hoy = (await (await page.request.get('data/inicio.json')).json()).actualizado;
+  for (const mas of [0, 1, 2, 3, 6]) await test.step(`${mas} días después`, async () => {
+    const dia = new Date(`${hoy}T12:00:00`); dia.setDate(dia.getDate() + mas); await page.clock.setFixedTime(dia);
+    let soltar; const espera = new Promise(r => { soltar = r; });
+    await page.unrouteAll({ behavior: 'ignoreErrors' }); await page.route('**/data/inicio.json*', async r => { await espera; await r.fallback(); });
+    await page.goto('./'); await page.evaluate(() => localStorage.clear()); await page.goto('about:blank'); await page.goto('./');
+    const ids = await page.evaluate(() => [...document.querySelectorAll('.previa .tarjeta')].map(t => { const i = t.querySelector('img'); if (i) i.deAntes = true; return t.dataset.id; }));
+    const sinFoto = await page.evaluate(() => [...document.querySelectorAll('.previa .tarjeta')].filter(t => !t.querySelector('img')).map(t => t.dataset.id));
+    expect(ids.length).toBeGreaterThan(0); soltar();
+    await page.waitForFunction(() => !document.querySelector('.previa') && document.querySelector('#contenido .tarjeta'));
+    const luego = await page.evaluate(n => [...document.querySelectorAll('#contenido [data-seccion="semana"] .tarjeta')].slice(0, n).map(t => ({ id: t.dataset.id, misma: t.querySelector('img')?.deAntes ?? null })), ids.length);
+    expect(luego.map(x => x.id)).toEqual(ids); expect(luego.filter(x => !x.misma).map(x => x.id), 'fotos creadas otra vez').toEqual(sinFoto);
+  });
+});
+
+test('la leyenda enseña cada marca junto a su explicación', async ({ page }) => {
+  await preparar(page); await page.goto('./'); await page.locator('.abre-leyenda').first().click();
+  const fuera = await page.locator('#leyenda dt').evaluateAll(l => l.flatMap(dt => { const c = dt.getBoundingClientRect(); return [...dt.children].filter(e => { const r = e.getBoundingClientRect(); return r.width < 8 || r.height < 6 || r.top < c.top - 1 || r.bottom > c.bottom + 1 || r.left < c.left - 1 || r.right > c.right + 1; }).map(e => e.className); }));
+  expect(fuera).toEqual([]);
+});
+
 test('al recargar, una foto que falla antes de que llegue el código no da error y se vuelve a pedir', async ({ page }) => {
   await page.goto('./'); await expect(page.locator('#contenido [data-seccion="semana"] img').first()).toBeAttached();
   await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa')); await page.evaluate(() => guardarFoto());

@@ -66,8 +66,7 @@ function marcaTipo(d) {
 // Interés de 1 a 5 en puntos (B5, como la popularidad de New Music Tracker): fuentes, reseñas y listas.
 function puntosInteres(d) {
   if (!d.interes) return "";
-  return `<span class="interes" role="img" aria-label="${t("tarjeta.interes", { n: d.interes })}" title="${t("tarjeta.interes", { n: d.interes })}">${
-    [1, 2, 3, 4, 5].map(i => `<i${i <= d.interes ? ' class="si"' : ""}></i>`).join("")}</span>`;
+  return `<span class="interes" style="--n:${d.interes}" role="img" aria-label="${t("tarjeta.interes", { n: d.interes })}" title="${t("tarjeta.interes", { n: d.interes })}"></span>`;
 }
 // "Discos a seguir" (A10, como AnyDecentMusic): portada y la frase de su mejor reseña, con nota y medio.
 function filaCita(d) {

@@ -465,9 +465,11 @@ main#contenido { min-height: 100vh; }
 .ver-todo { font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--acento);
   text-decoration: none; margin-left: 10px; white-space: nowrap; }
 .ver-todo:hover, .ver-todo:focus-visible { text-decoration: underline; }
-.interes { display: inline-flex; gap: 2px; margin-right: 6px; vertical-align: 1px; }
-.interes i { width: 5px; height: 5px; border-radius: 50%; background: var(--linea); }
-.interes i.si { background: var(--acento); }
+/* cinco puntos en un solo elemento (--n = cuántos van llenos; --d = su tamaño): con uno por punto eran 265 elementos en la portada */
+.interes { --d: 5px; --p: calc(var(--d) + 2px); display: inline-block; width: calc(5 * var(--p) - 2px); height: var(--d); margin-right: 6px; vertical-align: 1px;
+  background: linear-gradient(90deg, var(--acento) calc(var(--n) * var(--p) - 1px), var(--linea) 0);
+  -webkit-mask: radial-gradient(circle at calc(var(--d) / 2) 50%, #000 calc(var(--d) / 2 - .4px), transparent calc(var(--d) / 2)) 0 0 / var(--p) 100% repeat-x;
+  mask: radial-gradient(circle at calc(var(--d) / 2) 50%, #000 calc(var(--d) / 2 - .4px), transparent calc(var(--d) / 2)) 0 0 / var(--p) 100% repeat-x; }
 .a-seguir { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 @media (min-width: 760px) { .a-seguir { grid-template-columns: 1fr 1fr; } }
 .seguir { display: grid; grid-template-columns: 88px 1fr; gap: 12px; width: 100%; text-align: left; background: var(--superficie);
@@ -646,7 +648,9 @@ dialog.leyenda::backdrop { background: rgb(0 0 0 / .55); }
 dialog.leyenda dl { margin: 4px 0 0; }
 dialog.leyenda dt { display: flex; align-items: center; gap: 6px; margin-top: 14px; min-height: 24px; }
 dialog.leyenda dd { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--tinta-suave); }
-dialog.leyenda .interes i { width: 8px; height: 8px; }
+dialog.leyenda .interes { --d: 8px; }
+dialog.leyenda .chip { display: inline-flex; align-items: center; min-height: 28px; }
+dialog.leyenda .lista-badge { position: static; }
 .t-tipo-leyenda { position: static; display: inline-block; }
 .lista-badge-leyenda { display: inline-block; width: 12px; height: 16px; background: var(--acento);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }

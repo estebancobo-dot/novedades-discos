@@ -93,6 +93,15 @@ def test_union_conserva_lo_mejor_de_cada_uno():
     assert r["primera_mencion"] == "2026-07-15" and r["enlaces"] == {"deezer": "dz"}
 
 
+def test_union_guarda_de_donde_sale_la_fecha_y_que_una_fuente_es_de_genero():
+    """N9.586."""
+    from scraper.consolidar import fusionar
+    a = {"id": "a", "mbid": "rg1", "fecha": "2026-01-01", "fecha_exacta": False, "fecha_origen": "musicbrainz", "requiere_subgenero": True}
+    b = {"id": "b", "fecha": "2026-05-08", "fecha_exacta": True, "fecha_origen": "fuente", "requiere_subgenero": False}
+    r = fusionar(a, b)
+    assert (r["id"], r["fecha"], r["fecha_origen"], r["requiere_subgenero"]) == ("a", "2026-05-08", "fuente", False)
+
+
 def test_no_es_disco_nuevo():
     casos = {("Various Artists", "Felice County Fair"): True, ("Tributes", "Buffalo Rock City"): True,
              ("John Cafferty", "Eddie and the Cruisers (Original Motion Picture Soundtrack)"): True,
@@ -204,6 +213,11 @@ def test_lo_que_solo_dice_una_fuente_que_se_equivoca_espera_confirmacion():
     assert not sin_confirmar(d("ucr_lanzamientos", "loudwire"), esperas, hoy)
     assert not sin_confirmar(d("ucr_lanzamientos", mbid="x"), esperas, hoy) and not sin_confirmar(d("whiskeyriff", resenas=[{}]), esperas, hoy)
     assert not sin_confirmar(d("loudwire"), esperas, hoy) and not sin_confirmar(d(), esperas, hoy)
+    # N9.589: una fecha que esa fuente dio mal (rumores pegados al último día) espera a que otra la confirme
+    mal = {"ucr_lanzamientos": ["2027-05-28"]}
+    assert sin_confirmar(d("ucr_lanzamientos", fecha="2027-05-28"), esperas, hoy, mal)
+    assert not sin_confirmar(d("ucr_lanzamientos", "wikipedia", fecha="2027-05-28"), esperas, hoy, mal)
+    assert not sin_confirmar(d("ucr_lanzamientos", fecha="2027-05-21"), esperas, hoy, mal)
 
 
 def test_un_disco_que_solo_se_sostiene_por_etiquetas_corregidas_no_se_publica(tmp_path):

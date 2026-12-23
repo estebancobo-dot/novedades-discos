@@ -208,6 +208,13 @@ def guardar_mapeo(p: str, mapeo: dict[str, dict]):
             w.writerow({c: mapeo[k].get(c, "") for c in CAMPOS_CSV})
 
 
+def nombres_propios(discos: list[dict], tax: Taxonomia) -> set[str]:
+    """Nombres de artistas y sellos del conjunto: como etiqueta no dicen nada del género. Menos los que son un género de la taxonomía (N9.585):
+    hay un grupo «Outlaw Country» y otro «Dreamwave», y por ellos esas etiquetas dejaban de contar para todos los discos."""
+    nombres = {normalizar(n) for d in discos for n in [d.get("artista"), *re.split(r"\s*[/,]\s*", d.get("sello") or "")]}
+    return nombres - {""} - set(tax.alias) - set(tax.genericas)
+
+
 def etiquetas_de(d: dict, tax: Taxonomia) -> list[tuple[str, str]]:
     """(etiqueta, origen) de un disco."""
     out = []
@@ -633,12 +640,7 @@ def main():
 
     # Corte exacto de la ventana (por si la recogida se hizo con otra configuración).
     # nombres de artistas y sellos del propio conjunto: como etiqueta no dicen nada del género
-    for d in discos:
-        tax.ignorar.add(normalizar(d.get("artista")))
-        if d.get("sello"):
-            for sello in re.split(r"\s*[/,]\s*", d["sello"]):
-                tax.ignorar.add(normalizar(sello))
-    tax.ignorar.discard("")
+    tax.ignorar |= nombres_propios(discos, tax)
     desconocidas, ejemplo = Counter(), {}
     quedan = []
     rx_no_disco = re.compile(config["reglas"]["no_es_disco"]) if config["reglas"].get("no_es_disco") else None

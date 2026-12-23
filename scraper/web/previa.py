@@ -88,6 +88,17 @@ def _a_la_vista(discos: list[dict]) -> list[dict]:
     return vis
 
 
+DIAS_ESCRITOS = 7
+
+
+def _primeras_de(discos: list[dict], dia: str, n: int) -> list[dict]:
+    """Las `n` primeras tarjetas de «Esta semana» para quien abra la web ese día."""
+    lunes = lambda f: (dt.date.fromisoformat(f) - dt.timedelta(days=dt.date.fromisoformat(f).weekday())).isoformat()
+    publ = [d for d in discos if d["fecha"] <= dia]
+    semana = max((lunes(d["fecha"]) for d in publ), default=None)
+    return _a_la_vista(sorted((d for d in publ if lunes(d["fecha"]) == semana), key=_orden_semana))[:n]
+
+
 def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None:
     """U10: las primeras tarjetas de "Esta semana" ya escritas en index.html, para que la primera portada se vea
     sin esperar a descargar y leer los datos. Misma estructura que tarjeta() y mismo orden que site/app.js: la web
@@ -95,12 +106,18 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
     p = os.path.join(base, "index.html")
     if not os.path.exists(p):
         return
-    lunes = lambda f: (dt.date.fromisoformat(f) - dt.timedelta(days=dt.date.fromisoformat(f).weekday())).isoformat()
-    publ = [d for d in discos if d["fecha"] <= hoy]
-    semana = max((lunes(d["fecha"]) for d in publ), default=None)
-    esta = sorted((d for d in publ if lunes(d["fecha"]) == semana), key=_orden_semana)
+    # N9.587: las de cada uno de los próximos días, y el guion de index.html deja solo las de hoy. Con las del día de los datos bastaba que al día
+    # siguiente saliera un disco para que todas las portadas corrieran un puesto y se volvieran a crear
+    dias: dict[str, list[str]] = {}
+    puesto: dict[str, int] = {}
+    for k in range(DIAS_ESCRITOS):
+        dia = dt.date.fromisoformat(hoy) + dt.timedelta(days=k)
+        for i, d in enumerate(_primeras_de(discos, dia.isoformat(), n)):
+            dias.setdefault(d["id"], []).append(f"{dia:%m%d}")
+            puesto[d["id"]] = min(i, puesto.get(d["id"], i))
     tarjetas = []
-    for i, d in enumerate(_a_la_vista(esta)[:n]):      # la web pliega el resto tras «menos conocidos» (rejillaFama): la previa solo lleva lo que se ve
+    for d in sorted((d for d in discos if d["id"] in dias), key=_orden_semana):
+        i = puesto[d["id"]]
         img = ""
         if d.get("portada"):
             juego = srcset_portada(d["portada"])
@@ -114,7 +131,7 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
             nota = f'<span class="nota-caja {clase}">{str(d["nota"]).replace(".", ",")}</span>'
         # N9.94 (F4): la tarjeta de la previa mide lo mismo que la final (con la línea de estilos si el disco los tiene): al llegar los datos nada se mueve
         estilo = '<div class="t-estilo">&nbsp;</div>' if d.get("subgeneros") else ""
-        tarjetas.append(f'<button class="tarjeta" data-id="{escape(d["id"])}" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div>{img}</div>'
+        tarjetas.append(f'<button class="tarjeta" data-id="{escape(d["id"])}" data-dias="{" ".join(dias[d["id"]])}" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div>{img}</div>'
                         f'{nota}</div><div class="t-texto"><div class="t-titulo">{escape(d["titulo"])}</div>'
                         f'<div class="t-artista">{escape(d["artista"])}</div><div class="t-meta">&nbsp;</div>{estilo}</div></button>')
     previa = (f'<section class="semana previa" aria-hidden="true"><h2 class="barra-lista"><span>&nbsp;</span><span class="vistas vistas-lista fantasma"><button tabindex="-1">&nbsp;</button></span></h2><p class="sub-semana"><span class="fantasma">Semana del 30 nov 2026 · 158 discos</span> '
@@ -136,12 +153,7 @@ def _precargar_portadas(base: str, discos: list[dict], hoy: str, n: int = 2) -> 
     p = os.path.join(base, "index.html")
     if not os.path.exists(p):
         return
-    lunes = lambda f: (dt.date.fromisoformat(f) - dt.timedelta(days=dt.date.fromisoformat(f).weekday())).isoformat()
-    publ = [d for d in discos if d["fecha"] <= hoy]
-    semana = max((lunes(d["fecha"]) for d in publ), default=None)
-    esta = [d for d in publ if lunes(d["fecha"]) == semana]
-    esta = _a_la_vista(sorted(esta, key=_orden_semana))
-    primeras = [d["portada"] for d in esta if d.get("portada")][:n]
+    primeras = [d["portada"] for d in _primeras_de(discos, hoy, len(discos)) if d.get("portada")][:n]
 
     def enlace(u: str, alta: bool = True) -> str:
         juego = srcset_portada(u)

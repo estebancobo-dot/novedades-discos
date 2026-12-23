@@ -4,7 +4,7 @@ import datetime as dt
 import json
 from types import SimpleNamespace
 
-from scraper.busqueda_inversa import actualizar_indice, casar_indice, es_resena
+from scraper.busqueda_inversa import actualizar_indice, casar_indice, es_resena, pedir_frases
 
 HOY = dt.date(2026, 12, 21)
 NO = [r"\binterview\b", r"\bnews\b"]
@@ -73,3 +73,27 @@ def test_una_pagina_de_verificacion_cuenta_como_bloqueo():
     from scraper.config import RAIZ, cargar_config
     from scraper.http import Navegador
     assert "one moment" in Navegador(cargar_config(), RAIZ).es_bloqueo(200, "<!DOCTYPE html><html><head><title>One moment, please...</title>", {})
+
+
+def test_las_frases_se_piden_juntas_y_una_sola_vez():
+    """N9.588: el resumen de las reseñas halladas, muchas por petición; sin códigos de maquetación ni el titular repetido, y sin volver a pedir las vacías."""
+    pedidas = []
+
+    class Web:
+        def get(self, url):
+            pedidas.append(url)
+            nombres = url.split("slug=")[1].split("%2C")
+            textos = {"uno": "<p>Artista Uno return with a shimmering collection of songs that balances sweetness and noise.</p>",
+                      "dos": "[vc_row type=&#8221;in_container&#8221; column_margin=&#8221;default", "tres": "Artista Tres &#8211; Disco Tres: Album Review [&hellip;]"}
+            return SimpleNamespace(estado=200, texto=json.dumps([{"link": f"https://rev/{n}/", "excerpt": {"rendered": textos[n]}} for n in nombres if n in textos]))
+
+    posts = [{"url": f"https://rev/{n}/", "titular": f"Artista {n} – Disco {n}: Album Review"} for n in ("uno", "dos", "tres", "borrada")]
+    assert pedir_frases(Web(), "https://rev", posts, 3, {"https://rev/uno/": {"artista": "Artista Uno", "titulo": "Otro"}}) == 2 == len(pedidas)
+    assert posts[0]["frase"].startswith("Artista Uno return with") and [p["frase"] for p in posts[1:]] == ["", "", ""]
+    assert pedir_frases(Web(), "https://rev", posts, 3) == 0
+
+
+def test_poner_anade_la_frase_a_una_reseña_que_ya_estaba():
+    from scraper.busqueda_inversa import _poner
+    d, f = {"resenas": [{"fuente": "x", "nombre": "Revista", "url": "https://rev/uno/"}]}, {"id": "x", "nombre": "Revista"}
+    assert _poner(d, f, "https://rev/uno/", None, "Una frase.") == 0 and d["resenas"][0]["frase"] == "Una frase." and len(d["resenas"]) == 1

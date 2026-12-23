@@ -250,3 +250,110 @@ def test_saving_country_music_lee_los_calendarios_de_todos_los_anios_de_la_venta
                                        '<p><b>July 11th</b></p><p>Tami Neilson – <em>Neon Cowgirl</em></p><p>THE RUMOR MILL</p></article>')
     r = leer_fuente(Nav(), {**cfg, "urls": [u for u in cfg["urls"] if "albums-for-2025" in u]}, dt.date(2026, 12, 23), dt.date(2025, 1, 1))
     assert [(i.artista, i.titulo, str(i.fecha)) for i in r.items] == [("Tami Neilson", "Neon Cowgirl", "2025-07-11")]
+
+
+def _leer_con(id_, html, fecha_hoy):
+    import datetime as dt
+    from scraper.config import cargar_yaml
+    from scraper.http import Respuesta
+    from scraper.lectores import MACROS, leer_fuente
+    datos = cargar_yaml("data/fuentes.yaml"); MACROS.update(datos.get("macros") or {})
+    cfg = next(f for f in datos["fuentes"] if f["id"] == id_)
+    if id_ == "scm_radar":
+        cfg = {**cfg, "urls": cfg["urls"][2:3]}
+
+    class Nav:
+        def get(self, url, **_):
+            return Respuesta(url, 200, html)
+    return {f"{i.artista} – {i.titulo}": str(i.fecha) for i in leer_fuente(Nav(), cfg, dt.date.fromisoformat(fecha_hoy), dt.date(2025, 1, 1)).items}
+
+
+def test_los_discos_del_anio_que_viene_llevan_su_fecha_y_no_la_del_ultimo_dia():
+    """N9.589: Saving Country Music pone los de 2027 en una lista seguida con la fecha al final, y salían todos el 25 de diciembre de 2026.
+    Una línea sin género entre paréntesis se comía la siguiente («Buck N Stuff»): se leían 1.279 discos de 1.795."""
+    r = _leer_con("scm_radar", '<meta property="article:published_time" content="2026-10-12T10:00:00"><article><p><b>ANTICIPATED/CONFIRMED RELEASES</b></p>'
+                  '<p><b>December 25th</b></p><p>(12/25) – Nick Gusman – <em>Plenty of Room</em><br>Buck N Stuff – <em>Buckle Up</em><br>Willie Nelson – <em>Country Music</em> (vinyl reissue)</p><p>2027:</p>'
+                  '<p>Hayes Carll – <em>Live From The Old Quarter</em> – 1/15/27<br>The Wood Brothers – <em>Rollin’ On</em> (Live album, Americana) – 1/29/27<br>'
+                  'Danny Malone – <em>Flowers Pt.1</em> (folk) – 2/19/26<br>Tyler Nance – <em>State I’m In</em> – 2/19</p><p>THE RUMOR MILL</p></article>', "2026-12-23")
+    assert r == {"Nick Gusman – Plenty of Room": "2026-12-25", "Buck N Stuff – Buckle Up": "2026-12-25", "Hayes Carll – Live From The Old Quarter": "2027-01-15",
+                 "The Wood Brothers – Rollin’ On": "2027-01-29", "Danny Malone – Flowers Pt.1": "2027-02-19", "Tyler Nance – State I’m In": "2027-02-19"}
+
+
+def test_los_rumores_sin_fecha_no_entran():
+    """N9.589: la lista «TBA / RUMORED» de Ultimate Classic Rock entraba con la fecha del último día («Bob Dylan – untitled», 28-may-2027)."""
+    r = _leer_con("ucr_lanzamientos", "<div><p>Who's Releasing New Rock Records</p><p>May 28</p><p>Cutting Crew, The Final Say?</p><p>TBA / RUMORED</p>"
+                  "<p>Bob Dylan, untitled (TBA)</p><p>Frankie Valli, Legendary Four Seasons Singer, Dead at 92</p></div>", "2026-12-23")
+    assert set(r) == {"Cutting Crew – The Final Say?"}
+
+
+def _titulares(id_, titulares):
+    """Lo que saca una fuente WordPress de esos titulares, y su aviso si lo hay."""
+    import datetime as dt
+    import json as js
+    from scraper.config import cargar_yaml
+    from scraper.http import Respuesta
+    from scraper.lectores import MACROS, leer_fuente
+    datos = cargar_yaml("data/fuentes.yaml"); MACROS.update(datos.get("macros") or {})
+    cfg = {k: v for k, v in next(f for f in datos["fuentes"] if f["id"] == id_).items() if k != "detalle"}
+    cfg["wp_rest"] = {"per_page": 100}
+    posts = [{"id": n, "date": "2026-12-01T10:00:00", "title": {"rendered": x}, "link": f"https://x.example/{n}", "excerpt": {"rendered": ""}} for n, x in enumerate(titulares)]
+
+    class Nav:
+        def get(self, url, **_):
+            return Respuesta(url, 200, js.dumps(posts))
+    r = leer_fuente(Nav(), cfg, dt.date(2026, 12, 23), dt.date(2025, 1, 1))
+    return [(i.artista, i.titulo) for i in r.items], r.aviso
+
+
+def test_las_resenas_en_posesivo_de_saving_country_music_se_leen():
+    """N9.591: «Album Review – Ashley Monroe’s “Dear Nashville”» es su titular habitual y el patrón pedía un guion: se perdían 176 de 221 reseñas."""
+    leidas, aviso = _titulares("scm_resenas", [
+        "Album Review – Waylon Jennings – “Diamonds”", "Album Review – Ashley Monroe’s “Dear Nashville”", "Album Review- Jason Eady’s “Tulsa Turnaround”",
+        "Album Review – Charley Crockett’s Surprise Album “Clovis”", "Album Review – Turnpike Troubadours’ “The Price”", "Album Review – Don Williams “Epilogue: The Cellar Tapes”",
+        "Album Review – Megan Moroney’s “Cloud 9” (+ Song Reviews)", "Album Review – Parker McCollum (Self-Titled)", "Review – Johnny Blue Skies (Sturgill Simpson) “Mutiny After Midnight”",
+        "Song Review – Kenny Whitmire’s “I Gave Her The Moon”", "The Best New Country Songs of 2026 So Far"])
+    assert leidas == [("Waylon Jennings", "Diamonds"), ("Ashley Monroe", "Dear Nashville"), ("Jason Eady", "Tulsa Turnaround"), ("Charley Crockett", "Clovis"),
+                      ("Turnpike Troubadours", "The Price"), ("Don Williams", "Epilogue: The Cellar Tapes"), ("Megan Moroney", "Cloud 9"),
+                      ("Parker McCollum", "Self-Titled"), ("Johnny Blue Skies (Sturgill Simpson)", "Mutiny After Midnight")] and not aviso
+
+
+def test_una_revista_cuyas_resenas_no_se_entienden_avisa():
+    """N9.591: la fuente traía «algo» y nadie decía que perdía cuatro de cada cinco."""
+    raros = [f"Album Review of the record number {n}" for n in range(3)] + [f"REVIEW: {n}" for n in range(6)]
+    _, aviso = _titulares("americanahighways", raros + ["REVIEW: Hammaville – self-titled"])
+    assert aviso.startswith("6 de 7 reseñas") and "REVIEW: 0" in aviso
+    assert not _titulares("americanahighways", ["REVIEW: Hammaville – self-titled"] * 3 + ["REVIEW: raro"])[1]
+
+
+def test_wikipedia_lee_las_filas_sin_genero_ni_sello():
+    """N9.592: se perdían 400 de 2.400 filas («Kula Shaker | «Wormslayer»»), con discos que no daba ninguna otra fuente."""
+    fila = lambda *c: "<tr>" + "".join(f"<td>{x}</td>" for x in c) + "</tr>"
+    r = _leer_con("wikipedia", "<div class='mw-parser-output'><table>" + fila("January<br>30", "Kula Shaker", "<i>Wormslayer</i>") + fila("Joseph", "<i>Closer to Happy</i>", "Folk pop")
+                  + fila("Alter Bridge", "<i>Alter Bridge</i>", "", "Napalm") + "</table></div>", "2026-12-23")
+    assert list(r) == ["Kula Shaker – Wormslayer", "Joseph – Closer to Happy", "Alter Bridge – Alter Bridge"] and {f[5:] for f in r.values()} == {"01-30"}
+
+
+def test_los_calendarios_leen_tambien_guion_corto_y_titulos_sin_cursiva():
+    """N9.592: The Line of Best Fit perdía 64 de 144 y Loudwire los que no llevan cursiva."""
+    r = _leer_con("lineofbestfit", "<h3>16 January 2026</h3><p>Lambrini Girls – <em>No Refunds</em></p><p>Flower Face - <em>Kill the Muse</em></p>"
+                  "<p>Film Noir -<em> La Fugue</em></p><p>Asobi Seksu – <em>Citrus</em> [20th anniversary reissue]</p>", "2026-12-23")
+    assert list(r) == ["Lambrini Girls – No Refunds", "Flower Face – Kill the Muse", "Film Noir – La Fugue"]
+    r = _leer_con("loudwire", "<p><strong>February 13, 2026</strong></p><p>Kreator - <em>Krushers of the World</em> (Nuclear Blast)</p><p>New Found Glory - Listen Up! (Pure Noise)</p>"
+                  "<p>Six Feet Under - Unburied Re-Release (Brutal Planet)</p>", "2026-12-23")
+    assert r == {"Kreator – Krushers of the World": "2026-02-13", "New Found Glory – Listen Up!": "2026-02-13"}
+
+
+def test_la_lista_de_esenciales_lee_tambien_los_que_llevan_su_resena_detras():
+    """N9.592: de 2025 se leían 20 de 102; la segunda mitad de la lista lleva «(review)» detrás."""
+    r = _leer_con("scm_esenciales", "<article><p><strong>MOST ESSENTIAL –</strong> <strong>Jake Worthington – <em>When I Write The Song</em></strong></p>"
+                  "<p><strong>Sister Sadie – <em>All Will Be Well</em></strong> (review)</p><p>• <strong>Conrad Fisher</strong> – <em>Homemade</em> – (read review)</p>"
+                  "<p>With <em>Dollar A Day</em>, the promises are fulfilled.</p></article>", "2026-12-23")
+    assert list(r) == ["Jake Worthington – When I Write The Song", "Sister Sadie – All Will Be Well", "Conrad Fisher – Homemade"]
+
+
+def test_un_calendario_que_pierde_renglones_avisa():
+    """N9.592: la fuente traía «algo» y nadie decía que le faltaba uno de cada seis."""
+    from scraper.lectores import renglones_perdidos
+    cfg = {"patrones": [r"^(?P<artista>[^–«\n]+?) – «(?P<titulo>[^»]+)»$"]}
+    p, n = renglones_perdidos("A – «Uno»\nB - «Dos»\nC | «Tres»\nTexto con «algo» suelto\n↑ Nota - «Revista»\n", cfg)
+    assert p == ["B - «Dos»", "C | «Tres»"] and n == 3
