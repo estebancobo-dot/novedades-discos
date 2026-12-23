@@ -250,26 +250,28 @@ class Extras:
         fecha, pistas y portada. Sirve también para el reproductor de 30 s."""
         k = f"dz:{normalizar(artista)}|{normalizar(titulo)}"
         previo = self.cache.get(k)
-        if previo and not previo.get("_no"):
+        dias = int((self.cfg.get("deezer") or {}).get("reintentar_dias", 7))
+        adelanto = es_adelanto(previo)              # N9.603: el sencillo de adelanto con el nombre del álbum no vale para siempre: el álbum aparece cuando sale
+        if previo and not previo.get("_no") and not (adelanto and self._toca_reintentar_deezer({"_no": previo.get("visto") or "2000-01-01"}, fecha, dias)):
             return previo
         # "no está en Deezer" caduca: un disco anunciado aparece en Deezer el día que sale (antes se guardaba
         # para siempre y 438 discos ya publicados se quedaban sin portada; 29-nov-2026)
-        dias = int((self.cfg.get("deezer") or {}).get("reintentar_dias", 7))
         # y si se buscó antes de que saliera el disco, se vuelve a buscar en cuanto sale (4-dic: 228 sin portada)
         hoy_iso = dt.date.today().isoformat()
         buscado_antes = bool(previo and fecha and previo.get("_no", "") < fecha <= hoy_iso)
-        if previo is not None and not buscado_antes and not self._toca_reintentar_deezer(previo, fecha, dias):
+        if previo is not None and not adelanto and not buscado_antes and not self._toca_reintentar_deezer(previo, fecha, dias):
             return {}
         mejor, puntos = None, 0.0
         # primero la búsqueda exacta (artista y disco); si no da nada, la libre (Deezer es estricto con los signos)
         for q in (f'artist:"{artista}" album:"{titulo}"', f"{artista} {titulo}"):
             d = self._json("deezer", f"https://api.deezer.com/search/album?limit=10&q={urllib.parse.quote(q)}")
             if d is None:
-                return {}
+                return previo if adelanto else {}
             for a in d.get("data", []):
                 st, sa = similitud(a.get("title"), titulo), similitud((a.get("artist") or {}).get("name"), artista)
-                if min(st, sa) >= self.parecido and st + sa > puntos:
-                    mejor, puntos = a, st + sa
+                p = st + sa + 0.001 * {"album": 2, "ep": 1}.get(a.get("record_type"), 0)      # con el mismo nombre, el álbum antes que su sencillo
+                if min(st, sa) >= self.parecido and p > puntos:
+                    mejor, puntos = a, p
             if mejor:
                 break
         if not mejor:                      # N0.19: colaboraciones y «(Deluxe Edition)»: 15 de 60 de los que fallaban se rescatan
@@ -283,6 +285,10 @@ class Extras:
         res = {"_no": dt.date.today().isoformat()}
         if mejor:
             res = self._ficha_deezer(mejor)
+        elif adelanto:
+            res = dict(previo)
+        if es_adelanto(res):
+            res["visto"] = dt.date.today().isoformat()
         self.cache[k] = res
         return {} if res.get("_no") else res
 
@@ -456,6 +462,11 @@ def portada_de_resena(d: dict, nav, roles: dict, vistas: dict | None = None, dia
         if pag.estado in (200, 404, 410):
             vistas[k] = dt.date.today().isoformat()
     return None
+
+
+def es_adelanto(dz: dict | None) -> bool:
+    """¿La ficha de Deezer es la de un sencillo? Con el mismo nombre que un álbum, es su adelanto (N9.603)."""
+    return bool(dz) and dz.get("tipo") == "single" and int(dz.get("pistas") or 1) <= 3
 
 
 def poner_deezer(d: dict, dz: dict) -> None:

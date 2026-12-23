@@ -135,11 +135,27 @@ def test_pesos_por_origen_configurables():
 
 def test_resenas_como_album_pesan_mas_que_el_tipo_de_deezer():
     from scraper.clasificar import descarta_tipo_deezer
-    d = {"deezer": {"tipo": "single"}, "resenas": [{"fuente": "getreadytorock"}]}
+    d = {"deezer": {"tipo": "ep"}, "resenas": [{"fuente": "getreadytorock"}]}
     assert descarta_tipo_deezer(d)
     d["resenas"].append({"fuente": "louder"})
     assert not descarta_tipo_deezer(d)                 # dos revistas lo reseñan como álbum
     assert not descarta_tipo_deezer({"deezer": {"tipo": "album"}, "resenas": []})
+
+
+def test_el_sencillo_que_se_llama_como_el_album_no_lo_descarta():
+    """N9.603: 87 álbumes («California Cowgirl», de Annie Bosko) se quitaban porque Deezer solo tenía su sencillo; y 146 publicados enseñaban una sola canción."""
+    from scraper.clasificar import descarta_tipo_deezer, quitar_adelanto, sencillo_de_adelanto
+    dz = {"id": 1, "tipo": "single", "pistas": 1, "portada": "https://x/s.jpg", "url": "https://www.deezer.com/album/1"}
+    d = {"titulo": "California Cowgirl", "fuentes": [{"id": "scm_radar"}], "deezer": dz, "pistas": 1, "canciones": [{"t": "California Cowgirl"}],
+         "portada": "https://x/s.jpg", "enlaces": {"deezer": dz["url"], "web": "https://y"}}
+    assert sencillo_de_adelanto(d) and not descarta_tipo_deezer(d)
+    quitar_adelanto(d)
+    assert (d["pistas"], d["canciones"], d["portada"], d["enlaces"], d["deezer"]) == (None, [], None, {"web": "https://y"}, {})
+    e = {**d, "deezer": dz, "tipo_verificado": True, "pistas": 12, "canciones": [{"t": str(i)} for i in range(12)], "portada": "https://coverartarchive.org/x"}
+    quitar_adelanto(e)
+    assert e["pistas"] == 12 and len(e["canciones"]) == 12 and e["portada"]             # lo que no venía del sencillo se queda
+    assert descarta_tipo_deezer({"titulo": "Solo", "fuentes": [{"id": "radar_deezer"}], "deezer": dz})          # lo trae el propio Deezer: es un sencillo
+    assert descarta_tipo_deezer({"titulo": "Nothing But a Child / On The Road to Bethlehem", "fuentes": [{"id": "newwest"}], "deezer": {**dz, "pistas": 2}})
 
 
 def test_no_quedan_solo_subgeneros_frontera_si_hay_otro():

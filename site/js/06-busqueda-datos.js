@@ -285,7 +285,7 @@ function pintarPanel() {
   const cuenta = sinDiscos || {};
   for (const d of base) { for (const s of d.subgeneros) cuenta[s] = (cuenta[s] || 0) + 1; if (!d.subgeneros.length) cuenta[SIN_SUB] = (cuenta[SIN_SUB] || 0) + 1; }
   const chip = (id, nombre, desc) => `<span class="chip-grupo"><button class="chip" data-s="${id}" data-vacio="${cuenta[id] ? 0 : 1}" aria-pressed="${estado.subs.has(id)}">
-      ${esc(nombre)}<small>${cuenta[id] || 0}</small></button>${desc ? `<button class="info" data-info="${id}" aria-label="${esc(t("panel.que_es", { nombre }))}">ⓘ</button>` : ""}</span>`;
+      ${esc(nombre)}<small>${cuenta[id] || 0}</small></button>${desc ? `<button class="info" data-info="${id}" aria-label="${esc(t("panel.que_es", { nombre }))}"><i class="ico-i" aria-hidden="true">i</i></button>` : ""}</span>`;
   let html = `<p class="sub-desc nota-info" id="subInfo" hidden></p>`;
   for (const [fk, fam] of Object.entries(DATOS.familias)) {
     if (estado.familia !== "todas" && estado.familia !== fk) continue;

@@ -445,9 +445,35 @@ def aplicar(d: dict, r: dict, fuentes: dict, tax: Taxonomia, familia_fuente: str
     return familias, motivo
 
 
+_RX_DOS_CARAS = re.compile(r"\w[\"”’']?\s*/\s*[\"“‘']?\w")      # «Nothing But a Child / On The Road to Bethlehem»: un disco pequeño de dos canciones
+
+
+def sencillo_de_adelanto(d: dict) -> bool:
+    """N9.603: Deezer solo tiene el sencillo que se llama como el álbum. MusicBrainz confirma como álbum 155 de esos y de verdad solo llama sencillo a unas
+    decenas en todo el catálogo; se descartaban 87 más («California Cowgirl»…). Solo se cree a Deezer si el disco lo trae él mismo o su título son dos canciones."""
+    dz = d.get("deezer") or {}
+    if dz.get("tipo") != "single" or (dz.get("pistas") == 2 and _RX_DOS_CARAS.search(d.get("titulo") or "")):
+        return False
+    return bool({x["id"] for x in d.get("fuentes") or []} - {"radar_deezer"})
+
+
+def quitar_adelanto(d: dict) -> None:
+    """Lo que era del sencillo (canciones, número de pistas, portada, enlace) no es del álbum."""
+    dz = d["deezer"]
+    if d.get("pistas") == dz.get("pistas") and not d.get("tipo_verificado"):
+        d["pistas"] = None
+    d["canciones"] = [c for c in d.get("canciones") or [] if len(d["canciones"]) > int(dz.get("pistas") or 1)]
+    if d.get("portada") and d["portada"] in (dz.get("portada"), dz.get("portada_grande")):
+        d["portada"] = None
+    if (d.get("enlaces") or {}).get("deezer") == dz.get("url"):
+        d["enlaces"] = {k: v for k, v in d["enlaces"].items() if k != "deezer"}
+    d["deezer"] = {}
+
+
 def descarta_tipo_deezer(d: dict, min_resenas_album: int = 2) -> bool:
-    """Deezer dice "single" o "EP" y nada lo contradice. Si varias fuentes reseñan el disco como álbum, Deezer
-    suele haber encontrado el sencillo de adelanto con el mismo título: no se descarta."""
+    """Deezer dice "single" o "EP" y nada lo contradice (ni varias reseñas ni `sencillo_de_adelanto`)."""
+    if sencillo_de_adelanto(d):
+        return False
     tipo = (d.get("deezer") or {}).get("tipo")
     n_resenas = len({r["fuente"].split(":")[0] for r in d.get("resenas", [])})
     return tipo in ("ep", "single") and not d.get("tipo_verificado") and n_resenas < min_resenas_album
@@ -619,7 +645,7 @@ def main():
     cons = config.get("consolidacion") or {}
     equivalentes = {normalizar(k): normalizar(v) for k, v in (cons.get("titulos_equivalentes") or {}).items()}
     discos, uniones = unir_duplicados(discos, float(cons.get("similitud_titulo", 0.95)), int(cons.get("dias_maximos", 45)),
-                                      int(cons.get("dias_maximos_titulo_identico", 200)), equivalentes)
+                                      int(cons.get("dias_maximos_titulo_identico", 200)), equivalentes, int(cons.get("dias_maximos_subtitulo", 60)))
     ampliadas = ampliaciones(discos, int(cons.get("dias_minimos_ampliacion", 30)), equivalentes) \
         if cons.get("descartar_ampliaciones", True) else {}
     nuevos = []
@@ -681,6 +707,8 @@ def main():
                                 "fuentes": [x["id"] for x in d["fuentes"]], "fecha": d["fecha"],
                                 "etiquetas": (d.get("etiquetas_originales", []) + d.get("etiquetas_musicbrainz_bandcamp", []))[:10]})
             return
+        if sencillo_de_adelanto(d):
+            quitar_adelanto(d)
         d["subgeneros"] = subs
         d["evidencia"] = r["evidencia"]
         d["motivo_sin_subgenero"] = None if subs else r["motivo_sin_subgenero"]

@@ -201,6 +201,7 @@ reglas:
   # Si tantas fuentes distintas reseñan el disco, es un álbum aunque Deezer diga "single" o "EP" (suele haber
   # encontrado el sencillo de adelanto con el mismo título: Kris Barras Band, Dave Hill… 29-nov).
   resenas_que_confirman_album: 2
+  dias_adelanto: 21           # N9.603: un «single» de MusicBrainz que salió 21 días o más antes que el disco del mismo nombre es su adelanto, no el disco
   # Titulares de noticia que no son discos (estreno de una canción, fichaje por un sello, anuncio…): se descartan
   # con su motivo. Buscado en artista y título (Twangville "X – a Premiere from Y", KLOF "… signs to Domino").
   # 21-dic (N9.478): listas de favoritos («Mayer’s Picks – Best of 2025, the Albums») y avisos («Kate Rusby – new album and tour dates»). «new album» solo en minúsculas:
@@ -257,6 +258,7 @@ consolidacion:
   similitud_titulo: 0.95        # mismo artista y título casi igual (erratas, espacios)
   dias_maximos: 45              # ...y fechas a menos de N días
   dias_maximos_titulo_identico: 200   # título idéntico (sin abreviaturas, espacios ni signos): una fuente da la fecha del anuncio
+  dias_maximos_subtitulo: 60    # N9.606: «Fire & Dust» y «Fire & Dust: A Woody Guthrie Story», o con el nombre del grupo delante
   etiquetas_no_nuevo: '(?i)^\s*(reissues?|box ?sets?|compilations?|remaster(s|ed)?|anthology)\s*$'   # etiqueta de la propia fuente
   descartar_ampliaciones: true      # "Título (In Full Bloom)" que sale meses después de "Título": no es disco nuevo
   dias_minimos_ampliacion: 30

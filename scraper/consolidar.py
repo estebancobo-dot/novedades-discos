@@ -128,6 +128,93 @@ def _mismo_titulo(d: dict, q: dict, umbral: float, dias_entre: int | None, equiv
     return False
 
 
+CIFRAS_ROMANAS = {k: v for k, v in CIFRAS.items() if k != "i"}
+SOBRAN_EN_EL_NOMBRE = {"and", "the", "feat", "featuring", "with", "band", "friends", "his", "her", "aka", "presents", "x", "vs", "s"}
+
+
+def _nombres(artista: str | None) -> set[str]:
+    return set(normalizar(re.sub(r"[’'`]s?(?!\w)", " ", artista or "")).split()) - SOBRAN_EN_EL_NOMBRE
+
+
+def _mismos_nombres(a: str | None, b: str | None) -> bool:
+    """«Keb’ Mo’ and Taj Mahal (TajMo)» = «Taj Mahal & Keb’ Mo», «Hackett & Rothery» = «Steve Hackett and Steve Rothery»: los nombres de uno están todos en el otro."""
+    x, y = sorted((_nombres(a), _nombres(b)), key=len)
+    return bool(x) and x <= y and max(map(len, x)) >= 4
+
+
+def _mismo_con_subtitulo(d: dict, q: dict, entre: int | None, dias: int, equivalentes: dict | None = None) -> bool:
+    """N9.606: el mismo disco escrito con el nombre del grupo delante («The Members at the Coach House»), con subtítulo o con el nombre de la serie
+    («Fire & Dust: A Woody Guthrie Story»). El subtítulo va detrás de dos puntos, guion o paréntesis: «Lightspheres on Their Way» no se toca."""
+    if entre is not None and entre > dias:
+        return False
+    sueltos = []
+    for x in (d, q):
+        c = canon(x.get("titulo"), equivalentes)
+        for n in (canon(d.get("artista")), canon(q.get("artista"))):
+            for prefijo in (f"{n} and friends ", f"{n} "):
+                if n and c.startswith(prefijo) and len(c[len(prefijo):].split()) >= 2:
+                    c = c[len(prefijo):]
+        sueltos.append(c)
+    if sueltos[0] and sueltos[0] == sueltos[1]:
+        return True
+    breve, largo = sorted((d, q), key=lambda x: len(canon(x.get("titulo"), equivalentes)))
+    b, partes = canon(breve.get("titulo"), equivalentes), [canon(x, equivalentes) for x in re.split(r"\s*[:–—(\[]\s*|\s+-\s+", largo.get("titulo") or "")]
+    partes = [x for x in partes if x]
+    if len(partes) > 1 and len(b.split()) >= 2 and len(b) >= 8 and not _solo_cambia_el_numero(breve.get("titulo") or "", largo.get("titulo") or "") \
+            and b in (partes[0], partes[-1], " ".join(partes[:-1]), " ".join(partes[1:])):
+        return True
+    cabezas = [re.split(r"\s*[:–—]\s*", x.get("titulo") or "") for x in (d, q)]                 # «Vaxis – Act III: The Father…» = «Vaxis III: The Father…»
+    colas = {canon(x[-1], equivalentes) for x in cabezas}
+    if min(map(len, cabezas)) < 2 or len(colas) != 1 or len(next(iter(colas)).split()) < 3:
+        return False
+    x, y = sorted(({CIFRAS_ROMANAS.get(w, w) for w in normalizar(" ".join(c[:-1])).split()} for c in cabezas), key=len)
+    return bool(x) and x <= y and not any(w.isdigit() for w in y - x)
+
+
+def _con_el_titulo_simple(res: dict, a: dict, b: dict) -> dict:
+    """«Returning to Myself» y su «(Commentary Album)» son una ficha: se queda el nombre y la fecha del disco, no los de la edición."""
+    corto, largo = sorted((a, b), key=lambda x: len(x.get("titulo") or ""))
+    resto = re.fullmatch(r"(.+?)\s*[(\[].+[)\]]", largo.get("titulo") or "")
+    if resto and canon(resto.group(1)) == canon(corto.get("titulo")) and corto.get("fecha"):
+        res.update({k: corto.get(k) for k in ("titulo", "fecha", "fecha_exacta", "fecha_origen")})
+    for x, y in ((a, b), (b, a)):                       # «Elefante, John» es «John Elefante» escrito como en un fichero
+        if ", ".join(reversed((x.get("artista") or "").rsplit(" ", 1))) == y.get("artista"):
+            res["artista"] = x["artista"]
+    return res
+
+
+def _unir_variantes(discos: list[dict], umbral: float, dias: int, dias_identico: int, dias_subtitulo: int, equivalentes: dict | None) -> tuple[list[dict], int]:
+    """N9.606: segunda vuelta, con los que quedan: el mismo artista escrito de otra manera, o el mismo título con otra forma. Nunca dos discos que MusicBrainz separa."""
+    por_palabra, lista, uniones = defaultdict(list), list(discos), 0
+    for i, d in enumerate(lista):
+        for w in _nombres(d.get("artista")):
+            if len(w) >= 4:
+                por_palabra[w].append(i)
+    por_titulo = defaultdict(list)
+    for d in discos:
+        if d.get("mbid"):
+            por_titulo[canon(d.get("titulo"), equivalentes)].append(d)
+    # «Ernest Meets Tubb – Deep Blue» cuando «Ernest» y «Tubb» tienen cada uno su «Deep Blue»: no se sabe de cuál es, no se toca
+    dudoso = [not d.get("mbid") and len({q["mbid"] for q in por_titulo.get(canon(d.get("titulo"), equivalentes), []) if _mismos_nombres(d.get("artista"), q.get("artista"))}) > 1 for d in discos]
+    for grupo in por_palabra.values():
+        for n, i in enumerate(grupo):
+            if dudoso[i]:
+                continue
+            for j in grupo[:n]:
+                a, b = lista[i], lista[j]
+                if a is None or b is None or a is b or dudoso[j] or a.get("mbid") and b.get("mbid") or canon(a.get("titulo")).startswith("untitled") or not _mismos_nombres(a.get("artista"), b.get("artista")):
+                    continue
+                fa, fb = _fecha(a.get("fecha")), _fecha(b.get("fecha"))
+                entre = abs((fa - fb).days) if fa and fb else None
+                ta, tb = (canon(x.get("titulo"), equivalentes).replace(" ", "") for x in (a, b))
+                igual = bool(ta) and ta == tb and (entre is None or entre <= dias_identico)
+                if igual or (entre is None or entre <= dias) and _mismo_titulo(a, b, umbral, entre, equivalentes) or _mismo_con_subtitulo(a, b, entre, dias_subtitulo, equivalentes):
+                    lista[j], lista[i] = _con_el_titulo_simple(fusionar(b, a), a, b), None
+                    uniones += 1
+                    break
+    return [d for d in lista if d is not None], uniones
+
+
 def _solo_resenas_posterior(d: dict, q: dict, fa, fb) -> bool:
     """Uno de los dos solo viene de reseñas (sin MusicBrainz ni listados) y es posterior al otro: su fecha es la de la
     reseña, no la de salida («Wheel of Time – Asymmetry»: salió el 12-nov-2025 y una reseña de ago-2026 lo cuenta)."""
@@ -181,7 +268,7 @@ def _cerca(d: dict, q: dict, dias: int) -> bool:
 
 
 def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
-                    dias_identico: int = 200, equivalentes: dict | None = None) -> tuple[list[dict], int]:
+                    dias_identico: int = 200, equivalentes: dict | None = None, dias_subtitulo: int = 60) -> tuple[list[dict], int]:
     """→ (discos sin duplicados, nº de uniones). Con el título idéntico (tras quitar abreviaturas,
     espacios y signos) se admite más distancia entre fechas: una fuente da la fecha del anuncio y
     otra la de salida ("Imaginos IV: Rhyme of the Starclock" / "... Star Clock", 50 días)."""
@@ -233,7 +320,8 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
             else:
                 quedan.append(d)
         salida.extend(quedan)
-    return salida, uniones
+    salida, mas = _unir_variantes(salida, umbral, dias, dias_identico, dias_subtitulo, equivalentes)
+    return salida, uniones + mas
 
 
 def ids_unicos(discos: list[dict]) -> list[dict]:

@@ -193,6 +193,10 @@ class MusicBrainz:
         if "no_encontrado" in res:
             res = {}
         self._al_dia(res)
+        if (res.get("tipo") or "").lower() == "single":          # N9.603: ¿está ya el álbum que se llama igual? Solo en el índice local, sin peticiones
+            otro = self._buscar_local(artista, titulo)
+            if otro and (otro.get("tipo") or "").lower() == "album":
+                res = self.cache[k] = {**otro, **({"volcado": self.volcado_id} if self.volcado_id else {})}
         if not res and intercambiable:
             return self.buscar(titulo, artista, False, completar)
         if res and completar:

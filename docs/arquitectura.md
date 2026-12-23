@@ -210,6 +210,24 @@ Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o un
 | SQLite leída a trozos para buscar | 1,8 MB por búsqueda; para listas ordenadas sí sirve (200-470 KB, 50-120 lecturas) |
 | D1, Turso, Supabase, Neon | piden cuenta; el usuario no quiere abrirla sin garantías |
 
+### Comparado con lo que hay hoy (23-dic-2026, N9.600, mensaje 511)
+Lo medido antes sigue en «Decisiones tomadas y lo que se probó» de cada parte; en `docs/web.md` (Svelte, Preact, MiniSearch, Pagefind) y en `docs/fuentes-y-generos.md` (Scrapy, Splink, embeddings).
+| Pieza | Lo nuestro | Mirado (gratis, de pago y de GitHub) | Decisión |
+|---|---|---|---|
+| Alojamiento | GitHub Pages, 1 GB | Cloudflare, Netlify, Vercel (tabla de arriba) | Se queda. Vigilar el tamaño: 75 % |
+| Máquinas y procesos | GitHub Actions | Blacksmith, Depot, Namespace, RunsOn: de pago. BuildJet y Cirrus CI han cerrado | Se queda: gratis y sin tope en público |
+| Fusión a `main` | `publicar-rama.yml` | [cola de fusión de GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) | Se queda: la cola es solo para organizaciones, no para una cuenta personal |
+| Orquestación | `pipeline.py` | Kestra, Dagster (comprada por Prefect en julio de 2026, según varias webs), Luigi, Metaflow | Se queda: piden un servidor encendido o guardar el estado aparte |
+| Datos de la máquina | rama `datos`, SQLite y Releases | [Hugging Face](https://huggingface.co/docs/hub/storage-limits): público gratis, menos de 100.000 ficheros | Se queda: pide cuenta. Es la mejor salida si GitHub se queda corto |
+| Fotos | un repositorio por año | Cloudflare R2 (10 GB gratis), ImageKit (20 GB al mes), Bunny y Cloudinary (de pago al crecer) | Se queda: piden cuenta |
+| Vigilancia | `vigilante.yml` | [Healthchecks.io](https://healthchecks.io) (20 avisos gratis, pide cuenta), Uptime Kuma (pide servidor), Upptime (usa el mismo reloj de GitHub que falla) | Se queda |
+| Comprobar datos | `validar.py` | Soda Core (licencia restrictiva desde enero de 2026), Great Expectations, Pandera | Se queda; hay que partir `validar.py` (N9.599) |
+| Leer la nota de una reseña | 1 función con BeautifulSoup | [extruct](https://pypi.org/project/extruct/): última versión de noviembre de 2024 | Se queda |
+| Pruebas de imagen | capturas miradas a mano | [`toHaveScreenshot` de Playwright](https://playwright.dev/docs/test-snapshots) (gratis, ya instalado), Argos y Percy (5.000 capturas al mes, piden cuenta), Lost Pixel (cierra) | **Cambiar**: probar la de Playwright (N9.602) |
+| Hacer las páginas | Python, 18.395 fichas en menos de un minuto | Hugo, Astro, Eleventy, Zola | Se queda: no ganaría tiempo que se note |
+| Aplicaciones parecidas | — | MusicHarbor, Opus, AlbumsRadar, MusicDrops (iPhone); albumz, Trackly, MusicReleaseTracker (GitHub) | Ninguna junta críticas por género. Avisan al móvil cuando sale un disco de tus artistas; nosotros solo al abrir la web |
+| Spotify como fuente | descartada | en 2026 [pide cuenta Premium y 5 usuarios como máximo](https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security) | Sigue descartada |
+
 ### Historia de los arreglos de las portadas
 | Fecha y commit | Qué se probó | Qué pasó |
 |---|---|---|
