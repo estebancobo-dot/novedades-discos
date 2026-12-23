@@ -755,7 +755,7 @@ _RX_METADATO = re.compile(r"(?i)^(rating|score|label|release[ds]?(?: date)?|out 
 
 # Cambia este número cuando cambie lo que los lectores sacan de cada entrada: las lecturas guardadas
 # (data/cache/lecturas/) dejan de valer y se vuelven a leer (2: frase de las reseñas).
-VERSION_LECTURA = 6          # 6: nombres de las etiquetas de WordPress y enlace único; 3: portada del RSS (portada_rss); 4: regla "titulo"; 5: mbid de los radares (N9.311)
+VERSION_LECTURA = 7          # 7: frases que empiezan por el artista (N9.588); 6: nombres de las etiquetas de WordPress y enlace único; 3: portada del RSS (portada_rss); 4: regla "titulo"; 5: mbid de los radares (N9.311)
 
 _RX_IMG = re.compile(r"""<img[^>]+src=["']([^"']+)["']""", re.I)
 _RX_CUADRADA = re.compile(r"-(\d{3,4})x\1\.(?:jpe?g|png|webp)(?:\?|$)", re.I)
@@ -804,6 +804,11 @@ def portada_de_pagina(html_pagina: str, titulo: str | None) -> str | None:
     return None
 
 
+# N9.588: lo que sigue a un nombre que es solo un rótulo repetido («Artista – Título It's not every day…», «Título by Artista In the ten years…»). Si sigue
+# en minúscula, con «’s» o con una coma, el nombre es el sujeto de la frase: quitarlo dejaba 685 frases sin cabeza («’s debut album arrives…»)
+_RX_ROTULO = re.compile(r"^(?:\s*[–—|:-]+\s*(?!’)|\s+(?:by\s+)?(?=[A-Z0-9À-Þ“‘\"(\[]))")
+
+
 def primera_frase(texto: str | None, minimo: int = 60, maximo: int = 280, quitar: str | None = None,
                   artista: str | None = None, titulo: str | None = None) -> str | None:
     """Primeras frases del extracto de una reseña (lo que el propio medio publica en su RSS), sin datos de
@@ -818,8 +823,8 @@ def primera_frase(texto: str | None, minimo: int = 60, maximo: int = 280, quitar
     for _ in range(3):                       # "Pine Tree Junction Backyard Tales It's not every day…"
         antes = t
         for x in (artista, titulo):
-            if x and len(x) > 1 and t[:len(x)].lower() == x.lower():
-                t = t[len(x):].lstrip(" –—-:|,.")
+            if x and len(x) > 1 and t[:len(x)].lower() == x.lower() and _RX_ROTULO.match(t[len(x):]):
+                t = _RX_ROTULO.sub("", t[len(x):], count=1)
         if t == antes:
             break
     frases = [f.strip() for f in re.split(r"(?<=[.!?…])\s+(?=[\"“‘'(A-Z0-9])", t) if f.strip()]

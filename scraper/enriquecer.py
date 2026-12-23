@@ -428,6 +428,9 @@ def fusionar_etiquetas_extra(previas: list[dict] | None, nuevas: list[dict]) -> 
     return salida
 
 
+VERSION_PORTADA_PAGINA = 2     # súbela al mejorar lectores.portada_de_pagina: lo recordado como «sin portada» se vuelve a mirar (Empath, N9.576)
+
+
 def portada_de_resena(d: dict, nav, roles: dict, vistas: dict | None = None, dias: int = 180) -> str | None:
     """J1 (4-dic): sin portada en Deezer ni Cover Art Archive, la imagen principal de la página de su reseña
     (solo si el archivo lleva el título del disco o "cover"; lectores.portada_de_pagina).
@@ -439,7 +442,7 @@ def portada_de_resena(d: dict, nav, roles: dict, vistas: dict | None = None, dia
         url, fid = r.get("url"), (r.get("fuente") or r.get("id") or "")
         if not url or roles.get(fid.split(":")[0]) != "resena":
             continue
-        k = f"sinp:{normalizar(d.get('titulo'))}|{url}"
+        k = f"sinp{VERSION_PORTADA_PAGINA}:{normalizar(d.get('titulo'))}|{url}"
         if (vistas.get(k) or "") > caduca:
             continue
         try:

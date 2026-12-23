@@ -1577,12 +1577,19 @@ def resenas_cobertura(c):
 @comprobacion
 def reseñas_con_frase(c):
     total = con = 0
+    sin_cabeza = []
     for v in c.fichas.values():
         for r in v.get("resenas", []):
             total += 1
             con += bool(r.get("frase"))
+            if re.match(r"[a-z’',;)]", r.get("frase") or ""):          # N9.588: «’s debut album arrives…»: le falta el sujeto
+                sin_cabeza.append(f"{r.get('medio')}: {r['frase'][:60]}")
     pct = round(100 * con / total, 1) if total else None
-    return R("sin_datos") if pct is None else R("ok" if pct >= c.umb.get("frase_min_pct", 50) else "fallo", pct, f"{con} de {total} reseñas con frase")
+    if pct is None:
+        return R("sin_datos")
+    texto = f"{con} de {total} reseñas con frase; {len(sin_cabeza)} empiezan a medias"
+    muchas = len(sin_cabeza) > con * c.umb.get("frase_a_medias_max_pct", 2) / 100
+    return R("fallo" if pct < c.umb.get("frase_min_pct", 50) else "aviso" if muchas else "ok", pct, texto, sin_cabeza[:20])
 
 
 @comprobacion
