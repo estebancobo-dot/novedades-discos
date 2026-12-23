@@ -31,8 +31,9 @@ def nombres_de_sello(discos: list[dict], cfg: dict | None) -> dict[str, str | No
     fijos = {clave_sello(n, finales): grupo[0] for grupo in cfg.get("iguales") or [] for n in grupo}
     mejor: dict[str, str] = {}
     for nombre, _ in sorted(cuenta.items(), key=lambda x: (-x[1], x[0])):
-        mejor.setdefault(clave_sello(nombre, finales), nombre)
-    return {n: None if norma(n) in ninguno else fijos.get(clave_sello(n, finales)) or mejor[clave_sello(n, finales)] for n in cuenta}
+        if norma(nombre) not in ninguno:      # «Independent Co.» es un sello: no toma el nombre de los «Independent» que no lo son
+            mejor.setdefault(clave_sello(nombre, finales), nombre)
+    return {n: None if norma(n) in ninguno else fijos.get(clave_sello(n, finales)) or mejor.get(clave_sello(n, finales)) for n in cuenta}
 
 
 def parecidos_sin_revisar(discos: list[dict], cfg: dict | None) -> list[list[str]]:
