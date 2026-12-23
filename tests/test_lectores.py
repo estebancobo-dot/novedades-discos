@@ -231,3 +231,22 @@ def test_pause_and_play_pide_cada_mes_con_su_nombre_y_avisa_si_una_semana_no_da_
             return Respuesta(url, 200, "<p>New Releases (CDs + Vinyl)</p><p>Artista - Título - Sello</p><p>Reissues (CDs + Vinyl)</p>")
     r = leer_fuente(Nav(), cfg, hoy, dt.date(2026, 12, 1))
     assert r.estado == "sin_novedades" and "sin ningún disco" in r.aviso and "Artista - Título - Sello" in r.aviso
+
+
+def test_saving_country_music_lee_los_calendarios_de_todos_los_anios_de_la_ventana():
+    """N9.583: los tres de 2025 no estaban (462 discos). La página del año entero pone el suyo aunque el mes caiga lejos de su publicación."""
+    import datetime as dt
+    from scraper.config import cargar_config, cargar_yaml
+    from scraper.http import Respuesta
+    from scraper.lectores import MACROS, leer_fuente
+    datos = cargar_yaml("data/fuentes.yaml"); MACROS.update(datos.get("macros") or {})
+    cfg = next(f for f in datos["fuentes"] if f["id"] == "scm_radar")
+    for a in cargar_config()["ventana"]["anios_completos"]:
+        assert any(str(a) in u for u in cfg["urls"]), a
+
+    class Nav:
+        def get(self, url, **_):
+            return Respuesta(url, 200, '<meta property="article:published_time" content="2025-01-01T10:00:00"><article><p><b>ANTICIPATED/CONFIRMED RELEASES</b></p>'
+                                       '<p><b>July 11th</b></p><p>Tami Neilson – <em>Neon Cowgirl</em></p><p>THE RUMOR MILL</p></article>')
+    r = leer_fuente(Nav(), {**cfg, "urls": [u for u in cfg["urls"] if "albums-for-2025" in u]}, dt.date(2026, 12, 23), dt.date(2025, 1, 1))
+    assert [(i.artista, i.titulo, str(i.fecha)) for i in r.items] == [("Tami Neilson", "Neon Cowgirl", "2025-07-11")]
