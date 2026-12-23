@@ -5334,6 +5334,12 @@
    "pasadas": 1,
    "desviacion_pct": -3.6,
    "cache_nuevos": 0
+  },
+  "artistas": {
+   "estado": "en_curso",
+   "inicio": "2026-12-23T02:00:01+00:00",
+   "segundos": 0,
+   "estimado_seg": 2283
   }
  },
  "ejecucion": {
