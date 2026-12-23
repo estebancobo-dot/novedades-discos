@@ -394,7 +394,9 @@ fuentes:
     marcas: {"em, i": "«»", "strong, b": ["**", "**"]}
   cabecera_fecha: '^\*\*\s*(?P<fecha>{{MES}}\s+\d{1,2},\s+\d{4})\s*\*\*'
   patrones:
-    - '^(?P<artista>[^«\n*]+?)\s+[-–]\s+«(?P<titulo>[^»]+)»\s*(?P<extra>[^(\n]*?)\s*(?:\((?P<sello>[^)\n]+)\))?\s*$'
+    - '^(?P<artista>[^«\n*]+?)\s+[-–]\s*«\s*(?P<titulo>[^»]+)»\s*(?P<extra>[^(\n]*?)\s*(?:\((?P<sello>[^)\n]+)\))?\s*$'
+    # N9.592: los que no llevan el título en cursiva (New Found Glory - Listen Up! (Pure Noise)); sin EP ni reediciones
+    - '^(?P<artista>[^«»\n*(]+?)\s+-\s+(?P<titulo>(?![^\n]*(?:Re-?Release|Re-?issue|\bEP\b))[^«»\n(]+?)\s+\((?P<sello>[^)\n]+)\)[^\S\n]*$'
 
 - id: sleazeroxx
   activa: false
@@ -511,7 +513,7 @@ fuentes:
   # Las fechas van en una celda que abarca varias filas: fija la fecha de las siguientes.
   cabecera_fecha: '^\s*(?P<fecha>{{MES}}\s+\d{1,2})\s*\|'
   patrones:
-    - '^(?:\s*{{MES}}\s+\d{1,2}\s*\|)?\s*(?P<artista>[^|«\n]+?)\s*\|\s*«(?P<titulo>[^»]+)»\s*\|\s*(?P<genero>[^|\n]*?)\s*\|\s*(?P<sello>[^|\n]*?)\s*(?:\||$)'
+    - '^(?:\s*{{MES}}\s+\d{1,2}\s*\|)?\s*(?P<artista>[^|«\n]+?)\s*\|\s*«(?P<titulo>[^»]+)»[^\S\n]*(?:\|[^\S\n]*(?P<genero>[^|\n]*?)[^\S\n]*)?(?:\|[^\S\n]*(?P<sello>[^|\n]*?)[^\S\n]*)?(?:\||$)'      # N9.592: género y sello pueden faltar («Kula Shaker | «Wormslayer»»)
 
 - id: pitchfork_proximos
   nombre: Pitchfork – guía de próximos discos
@@ -541,7 +543,7 @@ fuentes:
     marcas: {"em, i": "«»", "h2, h3, h4": ["##", ""]}
   cabecera_fecha: '^##\s*(?P<fecha>\d{1,2}\s+{{MES}}\s+\d{4})\s*$'
   patrones:
-    - '^(?P<artista>[^–«\n#]+?)\s*–\s*«\s*(?P<titulo>[^»]+?)\s*»\s*(?P<tipo>EP)?\s*$'
+    - '^(?P<artista>[^–«\n#]+?)(?:\s*–\s*|\s+-\s*)«\s*(?P<titulo>[^»\n]+?)\s*»[^\S\n]*(?P<tipo>EP)?[^\S\n]*$'      # N9.592: también con guion corto (Flower Face - «Kill the Muse»)
 
 - id: anydecentmusic
   nombre: Any Decent Music – agregador de crítica
@@ -1002,7 +1004,8 @@ fuentes:
     selector: article
     marcas: {"em, i": "«»", "strong, b": ["**", "**"]}
   patrones:
-    - '^\**(?:MOST ESSENTIAL –\**\s*\**)?(?P<artista>[^–«\n*]{2,60}?)\s*–\s*«\s*(?P<titulo>[^»]+?)\s*»\s*\**\s*$'
+    # N9.592: la segunda mitad de la lista lleva viñeta, negritas partidas y «(review)» detrás
+    - '^[*•\s]*(?:MOST ESSENTIAL\s*\**\s*–\**\s*\**)?(?P<artista>[^–«\n*•]{2,60}?)\s*\**\s*–\s*\**\s*«\**\s*(?P<titulo>[^»\n*]+?)\s*\**»[^\S\n]*\**[^\S\n]*(?:–[^\S\n]*)?(?:\((?:read )?review\))?[^\S\n]*\**$'
 
 - id: scm_nominados
   nombre: Saving Country Music – Album of the Year nominees

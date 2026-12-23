@@ -323,3 +323,37 @@ def test_una_revista_cuyas_resenas_no_se_entienden_avisa():
     _, aviso = _titulares("americanahighways", raros + ["REVIEW: Hammaville – self-titled"])
     assert aviso.startswith("6 de 7 reseñas") and "REVIEW: 0" in aviso
     assert not _titulares("americanahighways", ["REVIEW: Hammaville – self-titled"] * 3 + ["REVIEW: raro"])[1]
+
+
+def test_wikipedia_lee_las_filas_sin_genero_ni_sello():
+    """N9.592: se perdían 400 de 2.400 filas («Kula Shaker | «Wormslayer»»), con discos que no daba ninguna otra fuente."""
+    fila = lambda *c: "<tr>" + "".join(f"<td>{x}</td>" for x in c) + "</tr>"
+    r = _leer_con("wikipedia", "<div class='mw-parser-output'><table>" + fila("January<br>30", "Kula Shaker", "<i>Wormslayer</i>") + fila("Joseph", "<i>Closer to Happy</i>", "Folk pop")
+                  + fila("Alter Bridge", "<i>Alter Bridge</i>", "", "Napalm") + "</table></div>", "2026-12-23")
+    assert list(r) == ["Kula Shaker – Wormslayer", "Joseph – Closer to Happy", "Alter Bridge – Alter Bridge"] and {f[5:] for f in r.values()} == {"01-30"}
+
+
+def test_los_calendarios_leen_tambien_guion_corto_y_titulos_sin_cursiva():
+    """N9.592: The Line of Best Fit perdía 64 de 144 y Loudwire los que no llevan cursiva."""
+    r = _leer_con("lineofbestfit", "<h3>16 January 2026</h3><p>Lambrini Girls – <em>No Refunds</em></p><p>Flower Face - <em>Kill the Muse</em></p>"
+                  "<p>Film Noir -<em> La Fugue</em></p><p>Asobi Seksu – <em>Citrus</em> [20th anniversary reissue]</p>", "2026-12-23")
+    assert list(r) == ["Lambrini Girls – No Refunds", "Flower Face – Kill the Muse", "Film Noir – La Fugue"]
+    r = _leer_con("loudwire", "<p><strong>February 13, 2026</strong></p><p>Kreator - <em>Krushers of the World</em> (Nuclear Blast)</p><p>New Found Glory - Listen Up! (Pure Noise)</p>"
+                  "<p>Six Feet Under - Unburied Re-Release (Brutal Planet)</p>", "2026-12-23")
+    assert r == {"Kreator – Krushers of the World": "2026-02-13", "New Found Glory – Listen Up!": "2026-02-13"}
+
+
+def test_la_lista_de_esenciales_lee_tambien_los_que_llevan_su_resena_detras():
+    """N9.592: de 2025 se leían 20 de 102; la segunda mitad de la lista lleva «(review)» detrás."""
+    r = _leer_con("scm_esenciales", "<article><p><strong>MOST ESSENTIAL –</strong> <strong>Jake Worthington – <em>When I Write The Song</em></strong></p>"
+                  "<p><strong>Sister Sadie – <em>All Will Be Well</em></strong> (review)</p><p>• <strong>Conrad Fisher</strong> – <em>Homemade</em> – (read review)</p>"
+                  "<p>With <em>Dollar A Day</em>, the promises are fulfilled.</p></article>", "2026-12-23")
+    assert list(r) == ["Jake Worthington – When I Write The Song", "Sister Sadie – All Will Be Well", "Conrad Fisher – Homemade"]
+
+
+def test_un_calendario_que_pierde_renglones_avisa():
+    """N9.592: la fuente traía «algo» y nadie decía que le faltaba uno de cada seis."""
+    from scraper.lectores import renglones_perdidos
+    cfg = {"patrones": [r"^(?P<artista>[^–«\n]+?) – «(?P<titulo>[^»]+)»$"]}
+    p, n = renglones_perdidos("A – «Uno»\nB - «Dos»\nC | «Tres»\nTexto con «algo» suelto\n↑ Nota - «Revista»\n", cfg)
+    assert p == ["B - «Dos»", "C | «Tres»"] and n == 3

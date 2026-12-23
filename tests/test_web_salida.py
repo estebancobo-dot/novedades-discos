@@ -148,3 +148,14 @@ def test_ventana_del_inicio():
     import datetime as dt
     from scraper.web.principal import ventana_desde
     assert ventana_desde(dt.date(2026, 12, 13), 5) == "2026-06-24" and ventana_desde(dt.date(2026, 3, 1), 5) == "2025-09-24"
+
+
+def test_la_primera_pantalla_no_arrastra_una_semana_de_mas():
+    """El 1 de noviembre de 2026 es domingo: con su semana entera, inicio.json llevaba 197 discos de octubre y pasaba de 150 KB."""
+    import datetime as dt
+    from scraper.web.principal import primera_pantalla_desde as desde
+    assert desde(dt.date(2026, 12, 22), 45) == "2026-11-02" and desde(dt.date(2026, 12, 1), 45) == "2026-10-12"
+    for n in range(366):
+        hoy = dt.date(2026, 1, 1) + dt.timedelta(days=n)
+        d, mes = dt.date.fromisoformat(desde(hoy, 45)), (hoy.replace(day=1) - dt.timedelta(days=1)).replace(day=1)
+        assert d.weekday() == 0 and d <= hoy - dt.timedelta(days=45) and (d <= mes or mes.weekday() >= 5 and (d - mes).days <= 2)

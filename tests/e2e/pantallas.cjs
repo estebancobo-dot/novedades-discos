@@ -26,7 +26,8 @@ const PNG = (() => {
   const h = Buffer.alloc(13); h.writeUInt32BE(128, 0); h.writeUInt32BE(128, 4); h[8] = 8;
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), trozo('IHDR', h), trozo('IDAT', zlib.deflateSync(Buffer.alloc(128 * 129, Buffer.concat([Buffer.alloc(1), Buffer.alloc(128, 90)])))), trozo('IEND', Buffer.alloc(0))]);
 })();
-const pesoFuera = u => { const w = +((u.match(/\/(\d+)x\d+/) || u.match(/front-(\d+)/) || [])[1]) || 500; return KB[Object.keys(KB).map(Number).find(k => k >= w) || 1200] * 1024; };
+const AVIF = { 400: 16, 800: 43 };      // las de «portadas-AAAA»: media de las 7.620 de 2025 (la misma tabla que fluidez.cjs)
+const pesoFuera = u => { const v = u.match(/-(\d+)\.avif$/); if (v) return AVIF[v[1]] * 1024; const w = +((u.match(/\/(\d+)x\d+/) || u.match(/front-(\d+)/) || [])[1]) || 500; return KB[Object.keys(KB).map(Number).find(k => k >= w) || 1200] * 1024; };
 function servir() {
   const gz = new Map(), cuenta = { fuera: 0 };
   const s = http2.createSecureServer({ ...certificado(), allowHTTP1: true }, async (q, r) => {

@@ -109,6 +109,20 @@ def fecha_de_pagina(html: str) -> dt.date | None:
     return None
 
 
+_RX_RENGLON = re.compile(r"^(?!↑)[^«\n]{1,80}(?:\s[-–]\s*|\|\s*)«[^»\n]{2,}»[^\n]*$", re.M)
+
+
+def renglones_perdidos(texto: str, cfg: dict) -> tuple[list[str], int]:
+    """N9.592: renglones «Artista – «Título»» de un calendario que ningún patrón lee, y cuántos hay en total. Wikipedia perdía los que no traen género
+    ni sello (400 de 2.400) y The Line of Best Fit los de guion corto (64 de 144), sin que nada avisara."""
+    excluir, leido = _rx(cfg.get("excluir")), bytearray(len(texto) + 1)
+    for pat in _compilar(cfg.get("patrones")):
+        for m in pat.finditer(texto):
+            leido[m.start():m.end()] = b"x" * (m.end() - m.start())
+    todos = [m for m in _RX_RENGLON.finditer(texto) if not (excluir and excluir.search(m.group(0)))]
+    return [m.group(0).strip() for m in todos if not any(leido[m.start():m.end()])], len(todos)
+
+
 def _items_de_texto(texto: str, cfg: dict, fuente: str, hoy: dt.date, fecha_defecto=None,
                     indice: bool = False) -> list[Item]:
     patrones = _compilar(cfg.get("patrones"))
@@ -341,6 +355,7 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
     rx_pagina_anio = _rx_pagina_anio(cfg)
     fin_anio: dict[str, int] = {}                  # año → primera página que dio 404 (F3-03: las siguientes no se piden)
     mudas = []                                     # N9.582: semanas que se leen y no dan ningún disco: la página cambió de forma
+    perdidos, renglones = [], 0
     cortas = []                                    # N9.81-F3-19: listas de «lo mejor del año» que traen menos discos de los que dice su título
     for url in [*_urls(cfg, hoy, desde), *_buscar_en_wordpress(nav, cfg, hoy, res)]:
         ma_ = rx_pagina_anio.fullmatch(url) if rx_pagina_anio else None
@@ -389,6 +404,9 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
             fdef = parse_fecha(mf.groupdict().get("fecha") or mf.group(0), hoy) if mf else None
         nuevos = _items_de_texto(t, cfg, cfg["id"], ref, fecha_defecto=fdef,
                                  indice=bool((cfg.get("detalle") or {}).get("patrones")))
+        if cfg.get("rol") == "listado":
+            p_, n_ = renglones_perdidos(t, cfg)
+            perdidos, renglones = perdidos + p_, renglones + n_
         if cfg.get("rol") == "lista_anual" and cfg.get("anio_desde_url"):
             ma = re.search(cfg["anio_desde_url"], url)
             for it in nuevos:
@@ -424,6 +442,8 @@ def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
         res.aviso = f"{len(mudas)} de {res.leidas} páginas sin ningún disco: {mudas[0]}"
     elif cortas:
         res.aviso = "lista a medias: " + "; ".join(cortas)
+    elif len(perdidos) >= 10 and len(perdidos) > 0.1 * renglones:
+        res.aviso = f"{len(perdidos)} de {renglones} renglones con un disco sin leer, p. ej. «{perdidos[0][:90]}»"
     _seguir_detalles(nav, cfg, res, hoy, desde)
     if cfg.get("dedup_variantes"):                 # F2-12: una ficha por formato del mismo disco
         res.items, res.duplicados = deduplicar_variantes(res.items)
