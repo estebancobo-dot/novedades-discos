@@ -782,10 +782,218 @@
    "cache_nuevos": 69
   },
   "enriquecer": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-23T13:54:53+00:00",
-   "segundos": 0,
-   "estimado_seg": 3311
+   "segundos": 147,
+   "estimado_seg": 3311,
+   "fin": "2026-12-23T13:57:22+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -95.6,
+   "unidades": {
+    "hechas": 24891,
+    "total": 24891,
+    "muestras": [
+     [
+      4.2,
+      1
+     ],
+     [
+      10.0,
+      2001
+     ],
+     [
+      17.3,
+      4001
+     ],
+     [
+      26.5,
+      6001
+     ],
+     [
+      32.4,
+      8001
+     ],
+     [
+      38.9,
+      10001
+     ],
+     [
+      46.5,
+      12001
+     ],
+     [
+      52.7,
+      13230
+     ],
+     [
+      61.6,
+      13235
+     ],
+     [
+      68.2,
+      13343
+     ],
+     [
+      74.8,
+      13415
+     ],
+     [
+      82.6,
+      14200
+     ],
+     [
+      89.3,
+      16001
+     ],
+     [
+      100.4,
+      16060
+     ],
+     [
+      107.0,
+      16129
+     ],
+     [
+      116.8,
+      18001
+     ],
+     [
+      125.0,
+      20001
+     ],
+     [
+      131.4,
+      22001
+     ],
+     [
+      140.2,
+      24001
+     ],
+     [
+      142.2,
+      24891
+     ]
+    ]
+   },
+   "servicios": {
+    "wikidata.org": {
+     "red": 5,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2515,
+     "bytes": 598766,
+     "hallados": 5
+    },
+    "api.deezer.com": {
+     "red": 178,
+     "cache": 427,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 133134,
+     "bytes": 1634090,
+     "hallados": 178
+    },
+    "theaudiodb.com": {
+     "red": 26,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 140917,
+     "bytes": 93763,
+     "hallados": 26
+    },
+    "twangville.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1793,
+     "bytes": 72122,
+     "hallados": 1
+    },
+    "americana-uk.com": {
+     "red": 1,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2009,
+     "bytes": 161105,
+     "hallados": 1
+    },
+    "folking.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2165,
+     "bytes": 105138,
+     "hallados": 1
+    },
+    "americanahighways.org": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2035,
+     "bytes": 194743,
+     "hallados": 1,
+     "4xx": 1
+    },
+    "api.discogs.com": {
+     "red": 13,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 6244,
+     "bytes": 147696,
+     "hallados": 13
+    },
+    "tidal.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 606,
+     "bytes": 19356,
+     "hallados": 2
+    },
+    "anydecentmusic.com": {
+     "red": 0,
+     "cache": 15,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "bluesrockreview.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 3970,
+     "bytes": 86420,
+     "hallados": 1
+    },
+    "getreadytorock.me.uk": {
+     "red": 0,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    }
+   },
+   "peticiones": 230,
+   "cache_nuevos": 1
   }
  },
  "ejecucion": {
@@ -814,24 +1022,24 @@
    "hallados": 2
   },
   "americana-uk.com": {
-   "red": 3,
-   "cache": 3,
+   "red": 4,
+   "cache": 5,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 5953,
-   "bytes": 722199,
-   "hallados": 3
+   "ms": 7962,
+   "bytes": 883304,
+   "hallados": 4
   },
   "twangville.com": {
-   "red": 1,
+   "red": 2,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 1825,
-   "bytes": 2822,
-   "hallados": 1
+   "ms": 3618,
+   "bytes": 74944,
+   "hallados": 2
   },
   "countrystandardtime.com": {
    "red": 0,
@@ -865,14 +1073,15 @@
    "errores": 0
   },
   "americanahighways.org": {
-   "red": 1,
+   "red": 3,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 4761,
-   "bytes": 250133,
-   "hallados": 1
+   "ms": 6796,
+   "bytes": 444876,
+   "hallados": 2,
+   "4xx": 1
   },
   "heavyharmonies.com": {
    "red": 0,
@@ -904,7 +1113,7 @@
   },
   "getreadytorock.me.uk": {
    "red": 0,
-   "cache": 10,
+   "cache": 12,
    "304": 0,
    "404_cache": 0,
    "errores": 0
@@ -963,7 +1172,7 @@
   },
   "anydecentmusic.com": {
    "red": 0,
-   "cache": 3,
+   "cache": 18,
    "304": 0,
    "404_cache": 0,
    "errores": 0
@@ -990,11 +1199,14 @@
    "errores": 0
   },
   "bluesrockreview.com": {
-   "red": 0,
+   "red": 1,
    "cache": 5,
    "304": 0,
    "404_cache": 0,
-   "errores": 0
+   "errores": 0,
+   "ms": 3970,
+   "bytes": 86420,
+   "hallados": 1
   },
   "dyingscene.com": {
    "red": 0,
@@ -1191,14 +1403,14 @@
    "errores": 0
   },
   "folking.com": {
-   "red": 1,
+   "red": 2,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 2291,
-   "bytes": 14961,
-   "hallados": 1
+   "ms": 4456,
+   "bytes": 120099,
+   "hallados": 2
   },
   "api.listenbrainz.org": {
    "red": 2,
@@ -1211,14 +1423,14 @@
    "hallados": 2
   },
   "api.deezer.com": {
-   "red": 4003,
-   "cache": 5,
+   "red": 4181,
+   "cache": 432,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 3991239,
-   "bytes": 53361325,
-   "hallados": 4003
+   "ms": 4124373,
+   "bytes": 54995415,
+   "hallados": 4181
   },
   "musicbrainz.org": {
    "red": 843,
@@ -1321,6 +1533,46 @@
    "ms": 4092,
    "bytes": 49340,
    "no_hallados": 1
+  },
+  "wikidata.org": {
+   "red": 5,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 2515,
+   "bytes": 598766,
+   "hallados": 5
+  },
+  "theaudiodb.com": {
+   "red": 26,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 140917,
+   "bytes": 93763,
+   "hallados": 26
+  },
+  "api.discogs.com": {
+   "red": 13,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 6244,
+   "bytes": 147696,
+   "hallados": 13
+  },
+  "tidal.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 606,
+   "bytes": 19356,
+   "hallados": 2
   }
  }
 }
