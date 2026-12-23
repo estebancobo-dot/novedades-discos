@@ -1,7 +1,7 @@
 {
  "cuenta": {
-  "datos": 132,
-  "fallo": 12,
+  "datos": 136,
+  "fallo": 8,
   "navegador": 28,
   "sin_prueba": 6,
   "rechazada": 1,
@@ -522,10 +522,10 @@
     "P9",
     "R37"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "R37 · ejecucion_sin_parar: aviso"
+    "R37 · ejecucion_sin_parar: ok (datos)"
    ]
   },
   {
@@ -636,9 +636,9 @@
     "R31",
     "M11"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "R37 · ejecucion_sin_parar: aviso",
+    "R37 · ejecucion_sin_parar: ok (datos)",
     "R31 · web_publicada: ok (datos)",
     "M11 · estudio_repetible: ok (datos)"
    ]
@@ -657,9 +657,9 @@
     "P5",
     "R36"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "R37 · ejecucion_sin_parar: aviso",
+    "R37 · ejecucion_sin_parar: ok (datos)",
     "R38 · modulos_con_prueba: ok (datos)",
     "R39 · rendimiento_movil: ok (datos)",
     "R12 · llm_sin_pago: ok (datos)",
@@ -712,10 +712,10 @@
     "P9",
     "R37"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "R37 · ejecucion_sin_parar: aviso"
+    "R37 · ejecucion_sin_parar: ok (datos)"
    ]
   },
   {
@@ -863,7 +863,7 @@
     "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)",
-    "R37 · ejecucion_sin_parar: aviso",
+    "R37 · ejecucion_sin_parar: ok (datos)",
     "K1 · capturas_al_dia: ok (datos)"
    ]
   },
