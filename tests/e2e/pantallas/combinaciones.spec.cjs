@@ -15,6 +15,7 @@ function combinacion(r, D, medios) {
   if (si(.2) && d.n_resenas) f.resenas = '1';
   if (si(.15) && d.destacado) f.dest = '1';
   if (si(.5)) { f.desde = d.fecha.slice(0, 7) + '-01'; if (si(.6)) f.hasta = d.fecha.slice(0, 7) + '-28'; } else f.desde = '2025-01-01';
+  if (Object.keys(f).join() === 'desde') f.hasta = f.desde.slice(0, 4) + '-12-31';      // solo «desde» puede ser justo la portada, que lleva además secciones de otras fechas
   if (si(.3)) f.orden = ['nota', 'resenas', 'fama', 'artista'][Math.floor(r() * 4)];
   return f;
 }
