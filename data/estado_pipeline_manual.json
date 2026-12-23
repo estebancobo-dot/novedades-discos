@@ -1,167 +1,69 @@
 {
  "modo": "completa",
- "inicio": "2026-12-23T10:36:24+00:00",
- "terminada": true,
+ "inicio": "2026-12-23T12:20:19+00:00",
+ "terminada": false,
  "fases": {
   "recoger": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T10:36:24+00:00"
+   "fin": "2026-12-23T12:20:19+00:00"
   },
   "enriquecer": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T10:36:24+00:00"
+   "fin": "2026-12-23T12:20:19+00:00"
   },
   "criticas": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T10:36:24+00:00"
+   "fin": "2026-12-23T12:20:19+00:00"
   },
   "busqueda_inversa": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T10:36:24+00:00"
+   "fin": "2026-12-23T12:20:19+00:00"
   },
   "artistas": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T10:36:24+00:00"
+   "fin": "2026-12-23T12:20:19+00:00"
   },
   "portadas": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T10:36:24+00:00"
+   "fin": "2026-12-23T12:20:19+00:00"
   },
   "referencias": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-23T10:36:24+00:00"
+   "fin": "2026-12-23T12:20:19+00:00"
   },
   "clasificar": {
-   "estado": "hecha",
-   "inicio": "2026-12-23T10:36:24+00:00",
-   "segundos": 27,
-   "estimado_seg": 28,
-   "fin": "2026-12-23T10:36:54+00:00",
-   "pasadas": 1,
-   "desviacion_pct": -3.6,
-   "cache_nuevos": 0
-  },
-  "mapear": {
-   "estado": "hecha",
-   "inicio": "2026-12-23T10:37:03+00:00",
-   "segundos": 3,
-   "estimado_seg": 1,
-   "fin": "2026-12-23T10:37:08+00:00",
-   "pasadas": 1,
-   "desviacion_pct": 200.0,
-   "unidades": {
-    "hechas": 2,
-    "total": 2,
-    "muestras": [
-     [
-      0.4,
-      0
-     ],
-     [
-      2.5,
-      2
-     ]
-    ]
-   },
-   "servicios": {
-    "wikidata.org": {
-     "red": 2,
-     "cache": 0,
-     "304": 0,
-     "404_cache": 0,
-     "errores": 0,
-     "ms": 2150,
-     "bytes": 673,
-     "hallados": 2
-    }
-   },
-   "peticiones": 2,
-   "cache_nuevos": 1
-  },
-  "clasificar_2": {
-   "estado": "hecha",
-   "inicio": "2026-12-23T10:37:11+00:00",
-   "segundos": 21,
-   "estimado_seg": 1,
-   "fin": "2026-12-23T10:37:35+00:00",
-   "pasadas": 1,
-   "desviacion_pct": 2000.0,
-   "cache_nuevos": 0
-  },
-  "informe": {
-   "estado": "hecha",
-   "inicio": "2026-12-23T10:37:43+00:00",
-   "segundos": 3,
-   "estimado_seg": 4,
-   "fin": "2026-12-23T10:37:49+00:00",
-   "pasadas": 1,
-   "desviacion_pct": -25.0,
-   "cache_nuevos": 0
-  },
-  "web": {
-   "estado": "hecha",
-   "inicio": "2026-12-23T10:37:52+00:00",
-   "segundos": 30,
-   "estimado_seg": 37,
-   "fin": "2026-12-23T10:38:24+00:00",
-   "pasadas": 1,
-   "desviacion_pct": -18.9,
-   "cache_nuevos": 0
-  },
-  "validar": {
-   "estado": "hecha",
-   "inicio": "2026-12-23T10:38:27+00:00",
-   "segundos": 18,
-   "estimado_seg": 23,
-   "fin": "2026-12-23T10:38:48+00:00",
-   "pasadas": 1,
-   "desviacion_pct": -21.7,
-   "cache_nuevos": 0
-  },
-  "auditoria": {
-   "estado": "hecha",
-   "inicio": "2026-12-23T10:38:51+00:00",
-   "segundos": 1,
-   "estimado_seg": 1,
-   "fin": "2026-12-23T10:38:54+00:00",
-   "pasadas": 1,
-   "desviacion_pct": 0.0,
-   "cache_nuevos": 0
+   "estado": "en_curso",
+   "inicio": "2026-12-23T12:20:19+00:00",
+   "segundos": 0,
+   "estimado_seg": 27
   }
  },
  "ejecucion": {
-  "id": "51310654137-1",
+  "id": "51330312497-1",
   "rama": "main",
-  "sha": "efb229d992",
-  "fecha": "2026-12-23T10:36:24+00:00",
+  "sha": "d0b3e3d37d",
+  "fecha": "2026-12-23T12:20:19+00:00",
   "modo": "completa"
  },
  "manual": true,
+ "pedido": {
+  "fases": "clasificar,mapear,clasificar_2,informe,web,validar,auditoria",
+  "desde": null,
+  "solo": null,
+  "fechas": null
+ },
  "pasadas": [
   {
-   "id": "51310654137-1",
-   "codigo": "efb229d992",
-   "fecha": "2026-12-23T10:36:24+00:00"
+   "id": "51330312497-1",
+   "codigo": "d0b3e3d37d",
+   "fecha": "2026-12-23T12:20:19+00:00"
   }
- ],
- "contadores": {
-  "wikidata.org": {
-   "red": 2,
-   "cache": 0,
-   "304": 0,
-   "404_cache": 0,
-   "errores": 0,
-   "ms": 2150,
-   "bytes": 673,
-   "hallados": 2
-  }
- },
- "fin": "2026-12-23T10:38:57+00:00"
+ ]
 }
