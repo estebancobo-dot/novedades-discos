@@ -996,10 +996,34 @@
    "cache_nuevos": 1
   },
   "criticas": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-23T13:57:31+00:00",
-   "segundos": 0,
-   "estimado_seg": 38
+   "segundos": 15,
+   "estimado_seg": 38,
+   "fin": "2026-12-23T13:57:48+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -60.5,
+   "servicios": {
+    "en.wikipedia.org": {
+     "red": 1,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 210,
+     "bytes": 166604,
+     "hallados": 1
+    },
+    "query.wikidata.org": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    }
+   },
+   "peticiones": 2,
+   "cache_nuevos": 1
   }
  },
  "ejecucion": {
@@ -1146,11 +1170,14 @@
    "errores": 0
   },
   "en.wikipedia.org": {
-   "red": 0,
-   "cache": 5,
+   "red": 1,
+   "cache": 6,
    "304": 0,
    "404_cache": 4,
-   "errores": 0
+   "errores": 0,
+   "ms": 210,
+   "bytes": 166604,
+   "hallados": 1
   },
   "metalplanetmusic.com": {
    "red": 1,
@@ -1579,6 +1606,13 @@
    "ms": 606,
    "bytes": 19356,
    "hallados": 2
+  },
+  "query.wikidata.org": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
   }
  }
 }

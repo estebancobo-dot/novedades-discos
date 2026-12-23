@@ -4566,6 +4566,12 @@
 "fecha": "2026-12-23",
 "v": 2
 },
+"Beautiful Madness (album)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2026-12-23",
+"v": 2
+},
 "Before I Crash Out": {
 "agregadas": {},
 "criticas": [],
@@ -34437,7 +34443,7 @@
 "fecha": "4 September 2026",
 "medio": "The Guardian",
 "nota": "3/5",
-"titulo": "Adéla: Prima review – Slovakian star smashes the fourth wall to bask in pop’s cynicism and seduction",
+"titulo": "Adéla: Prima review – Slovakian star smashes the fourth wall to bask in pop's cynicism and seduction",
 "url": "https://www.theguardian.com/music/2026/sep/03/adela-prima-review-polydor"
 },
 {
@@ -34452,15 +34458,23 @@
 "fecha": "2026-09-04",
 "medio": "NME",
 "nota": "3.5/5",
-"titulo": "ADÉLA – ‘Prima’ review: pop star’s enthralling bid for a seat at the table",
+"titulo": "ADÉLA – 'Prima' review: pop star's enthralling bid for a seat at the table",
 "url": "https://www.nme.com/reviews/album/adela-prima-review-3966971"
+},
+{
+"autor": "Walden Green",
+"fecha": "September 9, 2026",
+"medio": "Pitchfork",
+"nota": "5.7/10",
+"titulo": "PRIMA - ADÉLA '",
+"url": "https://pitchfork.com/reviews/albums/adela-prima/"
 },
 {
 "autor": "Larisha Paul",
 "fecha": "4 September 2026",
 "medio": "Rolling Stone",
 "nota": "3.5/5",
-"titulo": "Adéla’s Risk-Taking Pays Off on ‘Prima’",
+"titulo": "Adéla's Risk-Taking Pays Off on 'Prima'",
 "url": "https://www.rollingstone.com/music/music-album-reviews/adela-prima-album-review-1235620983/"
 },
 {
@@ -34468,7 +34482,7 @@
 "fecha": "3 September 2026",
 "medio": "Slant Magazine",
 "nota": "3.5/5",
-"titulo": "Adéla ‘Prima’ Review: A New Main Pop Girl Has Entered the Chat",
+"titulo": "Adéla 'Prima' Review: A New Main Pop Girl Has Entered the Chat",
 "url": "https://www.slantmagazine.com/music/adela-prima-album-review/"
 },
 {
@@ -34478,17 +34492,10 @@
 "nota": "5/5",
 "titulo": "Missing out on Katseye was the best thing to happen to this rising pop star",
 "url": "https://www.smh.com.au/culture/music/missing-out-on-katseye-was-the-best-thing-to-happen-to-this-rising-pop-star-20260827-p60s6z.html"
-},
-{
-"autor": "Walden Green",
-"fecha": "September 9, 2026",
-"medio": "Pitchfork",
-"nota": "5.7/10",
-"titulo": "PRIMA - ADÉLA '",
-"url": "https://pitchfork.com/reviews/albums/adela-prima/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-23",
+"v": 2
 },
 "Primeval: Obsession // Detachment": {
 "agregadas": {},
@@ -50010,6 +50017,12 @@
 }
 ],
 "fecha": "2026-12-04"
+},
+"Werwulf (soundtrack)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2026-12-23",
+"v": 2
 },
 "West End Girl": {
 "agregadas": {
