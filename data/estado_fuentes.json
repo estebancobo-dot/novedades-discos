@@ -3079,105 +3079,194 @@
   }
  },
  "busqueda_inversa": {
-  "fecha": "2026-12-22",
-  "segundos": 385.2,
-  "discos": 250,
-  "consultas": 300,
+  "fecha": "2026-12-23",
+  "segundos": 1607.2,
+  "peticiones": 708,
   "errores": 0,
-  "resenas_nuevas": 53,
+  "resenas_nuevas": 5045,
   "por_revista": {
-   "scm_resenas": {
-    "consultas": 2,
-    "aciertos": 0,
-    "errores": 0
+   "americanahighways": {
+    "peticiones": 23,
+    "titulares": 2297,
+    "aciertos": 74
    },
    "americanauk": {
-    "consultas": 2,
-    "aciertos": 0,
-    "errores": 0
+    "peticiones": 41,
+    "titulares": 4052,
+    "aciertos": 35
    },
-   "twangville": {
-    "consultas": 2,
-    "aciertos": 0,
-    "errores": 0
-   },
-   "klof": {
-    "consultas": 2,
-    "aciertos": 0,
-    "errores": 0
-   },
-   "americanahighways": {
-    "consultas": 2,
-    "aciertos": 0,
-    "errores": 0
-   },
-   "metalplanet": {
-    "consultas": 0,
-    "aciertos": 0,
-    "errores": 0
+   "backseatmafia": {
+    "peticiones": 43,
+    "titulares": 4283,
+    "aciertos": 85
    },
    "bluesblast": {
-    "consultas": 102,
-    "aciertos": 0,
-    "errores": 0
+    "peticiones": 7,
+    "titulares": 672,
+    "aciertos": 22
    },
    "bluesrockreview": {
-    "consultas": 0,
-    "aciertos": 0,
-    "errores": 0
+    "peticiones": 12,
+    "titulares": 1123,
+    "aciertos": 9
    },
-   "punktastic": {
-    "consultas": 0,
-    "aciertos": 0,
-    "errores": 0
+   "boolintunes": {
+    "peticiones": 11,
+    "titulares": 1012,
+    "aciertos": 277
    },
-   "quietus": {
-    "consultas": 105,
-    "aciertos": 6,
-    "errores": 0
-   },
-   "sideline": {
-    "consultas": 7,
-    "aciertos": 5,
-    "errores": 0
-   },
-   "regen": {
-    "consultas": 20,
-    "aciertos": 1,
-    "errores": 0
+   "clash": {
+    "peticiones": 80,
+    "titulares": 8000,
+    "aciertos": 216
    },
    "distortedsound": {
-    "consultas": 0,
-    "aciertos": 0,
-    "errores": 0
+    "peticiones": 53,
+    "titulares": 5297,
+    "aciertos": 18
    },
-   "louderthanwar": {
-    "consultas": 37,
-    "aciertos": 1,
-    "errores": 0
+   "dyingscene": {
+    "peticiones": 6,
+    "titulares": 590,
+    "aciertos": 15
    },
-   "psychedelicbaby": {
-    "consultas": 19,
-    "aciertos": 0,
-    "errores": 0
+   "echoesanddust": {
+    "peticiones": 13,
+    "titulares": 1237,
+    "aciertos": 415
    },
-   "beatsperminute": {
-    "consultas": 0,
-    "aciertos": 0,
-    "errores": 0
+   "electricityclub": {
+    "peticiones": 2,
+    "titulares": 184,
+    "aciertos": 34
+   },
+   "everythingisnoise": {
+    "peticiones": 9,
+    "titulares": 896,
+    "aciertos": 364
+   },
+   "firenote": {
+    "peticiones": 8,
+    "titulares": 794,
+    "aciertos": 279
+   },
+   "folkalley": {
+    "peticiones": 4,
+    "titulares": 373,
+    "aciertos": 45
    },
    "folking": {
-    "consultas": 0,
-    "aciertos": 0,
-    "errores": 0
+    "peticiones": 6,
+    "titulares": 531,
+    "aciertos": 4
+   },
+   "klof": {
+    "peticiones": 17,
+    "titulares": 1675,
+    "aciertos": 29
+   },
+   "louderthanwar": {
+    "peticiones": 29,
+    "titulares": 2849,
+    "aciertos": 69
+   },
+   "makingascene": {
+    "peticiones": 21,
+    "titulares": 2027,
+    "aciertos": 323
+   },
+   "metalwani": {
+    "peticiones": 15,
+    "titulares": 1402,
+    "aciertos": 45
+   },
+   "musicomh": {
+    "peticiones": 10,
+    "titulares": 928,
+    "aciertos": 203
+   },
+   "narc": {
+    "peticiones": 15,
+    "titulares": 1493,
+    "aciertos": 208
+   },
+   "nocleansinging": {
+    "peticiones": 18,
+    "titulares": 1777,
+    "aciertos": 199
+   },
+   "northerntransmissions": {
+    "peticiones": 49,
+    "titulares": 4852,
+    "aciertos": 313
+   },
+   "progreport": {
+    "peticiones": 6,
+    "titulares": 527,
+    "aciertos": 89
+   },
+   "quietus": {
+    "peticiones": 26,
+    "titulares": 2528,
+    "aciertos": 481
+   },
+   "rockatnight": {
+    "peticiones": 5,
+    "titulares": 492,
+    "aciertos": 12
+   },
+   "rocksins": {
+    "peticiones": 3,
+    "titulares": 298,
+    "aciertos": 39
+   },
+   "scm_resenas": {
+    "peticiones": 13,
+    "titulares": 1278,
+    "aciertos": 3
+   },
+   "sideline": {
+    "peticiones": 50,
+    "titulares": 4910,
+    "aciertos": 415
+   },
+   "sleepingshaman": {
+    "peticiones": 7,
+    "titulares": 657,
+    "aciertos": 268
+   },
+   "toiletovhell": {
+    "peticiones": 9,
+    "titulares": 863,
+    "aciertos": 133
+   },
+   "twangville": {
+    "peticiones": 6,
+    "titulares": 551,
+    "aciertos": 41
+   },
+   "v13": {
+    "peticiones": 69,
+    "titulares": 6860,
+    "aciertos": 56
+   },
+   "velvetthunder": {
+    "peticiones": 7,
+    "titulares": 618,
+    "aciertos": 156
+   },
+   "xsnoize": {
+    "peticiones": 15,
+    "titulares": 1457,
+    "aciertos": 71
    }
   },
-  "motivo": "tope de consultas",
+  "motivo": "completa",
   "ejecucion": {
-   "id": "50904414854-1",
+   "id": "51190964212-1",
    "rama": "main",
-   "sha": "b2069cbb6e",
-   "fecha": "2026-12-22T01:06:04+00:00"
+   "sha": "b85e446514",
+   "fecha": "2026-12-23T01:57:23+00:00"
   }
  },
  "etiquetas_extra": {
