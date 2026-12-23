@@ -76,6 +76,8 @@ function eventos() {
   $("#abrirFiltros").onclick = abrir;
   $("#cerrarFiltros").onclick = cerrar;
   $("#aplicar").onclick = cerrar;
+  // N9.605: idioma y tema van al final de una hoja de casi ocho pantallas (los subgéneros): un toque lleva hasta ellos
+  $("#irAjustes").onclick = () => { const c = $(".panel-cuerpo"); c.scrollTop = c.scrollHeight; $("#idioma").focus({ preventScroll: true }); };
   panel.addEventListener("click", e => { if (e.target === panel) cerrar(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) cerrar(); });
   // G4: seguir / dejar de seguir a un artista (en la ficha y en su página); se actualizan todos sus botones

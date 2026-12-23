@@ -33,6 +33,7 @@
   "busqueda.todos_los_anios": "Search covers every year, not only recent ones.",
   "estado.sin_resultados": "No albums match these filters. Try fewer filters or another period.",
   "panel.cerrar": "Close filters",
+  "panel.ajustes": "Language and theme",
   "panel.fechas": "Dates",
   "panel.desde": "From",
   "panel.hasta": "To",
