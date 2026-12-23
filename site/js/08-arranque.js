@@ -294,7 +294,7 @@ function guardarFoto() {
     sec.classList.add("previa"); sec.setAttribute("aria-hidden", "true");
     [...sec.querySelectorAll(".tarjeta")].slice(FOTO_TARJETAS).forEach(c => c.remove());
     sec.querySelectorAll("button, a").forEach(b => { b.tabIndex = -1; });
-    sec.querySelectorAll("img").forEach(im => { im.removeAttribute("style"); im.dataset.previa = "1"; });
+    sec.querySelectorAll("img").forEach(im => { ["style", "onerror", "onload"].forEach(x => im.removeAttribute(x)); im.dataset.previa = "1"; });      // sin `onerror`: puede fallar antes de que exista portadaFallida; al pintar de verdad se vuelve a poner
     const cab = Object.fromEntries(FOTO_CAB.map(k => [k, document.getElementById(k).innerHTML]));
     localStorage.setItem("nd:foto", JSON.stringify({ v: 1, ancho: innerWidth >= 900, cab, sec: sec.outerHTML }));
   } catch (e) { /* modo privado o sin sitio: la próxima vez sale la previa de siempre */ }

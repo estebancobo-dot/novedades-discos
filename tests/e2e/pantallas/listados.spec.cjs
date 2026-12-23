@@ -60,3 +60,14 @@ test('al llegar los datos, la portada ya escrita en la página no se mueve', asy
   const luego = await primera('#contenido .tarjeta');
   expect(Math.abs(luego.y - antes.y), `de ${antes.y} a ${luego.y}`).toBeLessThanOrEqual(4); expect(luego.ancho).toBeCloseTo(antes.ancho, 0);
 });
+
+test('al recargar, una foto que falla antes de que llegue el código no da error y se vuelve a pedir', async ({ page }) => {
+  await page.goto('./'); await expect(page.locator('#contenido [data-seccion="semana"] img').first()).toBeAttached();
+  await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa')); await page.evaluate(() => guardarFoto());
+  let sueltos = false; const pedidas = {};
+  await page.route(/\.(webp|jpg|avif)(\?|$)/, r => { const u = r.request().url(); pedidas[u] = (pedidas[u] || 0) + 1; return sueltos ? r.fallback() : r.abort(); });
+  await page.route(/js\/01-base\.js/, async r => { await new Promise(s => setTimeout(s, 700)); sueltos = true; await r.fallback(); });
+  await page.reload(); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'));
+  await expect.poll(() => page.locator('#contenido [data-seccion="semana"] img').evaluateAll(l => l.length > 0 && l.every(i => i.getAttribute('onerror')))).toBe(true);
+  expect(Object.keys(pedidas).length, 'se pidió alguna foto antes del código').toBeGreaterThan(0);
+});
