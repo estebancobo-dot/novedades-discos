@@ -1724920,12 +1724920,17 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-05",
-"fecha_ficha": "2026-08-15",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "i26connector",
 "origen": {
 "pais": "US"
-}
+},
+"rg_leidos": 1,
+"rg_total": 1,
+"wd_visto": 2
 },
 "eba4c290-2ce6-42c9-affd-5b1ffab84a8f": {
 "discografia": [
@@ -1725304,14 +1725309,29 @@
 "tipo": "EP"
 }
 ],
-"fecha_discografia": "2026-11-30",
-"fecha_ficha": "2026-06-29",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "The Brook & The Bluff",
 "origen": {
+"genero": [
+"indie-pop",
+"indie-rock"
+],
 "inicio": "2016",
+"miembros": [
+{
+"m": "cabc0a16-cac4-4d49-aed7-b191883c31aa",
+"n": "John Canada"
+}
+],
 "pais": "US",
 "tipo": "Group"
-}
+},
+"rg_leidos": 25,
+"rg_total": 25,
+"wd_visto": 2
 },
 "ebafff3d-0105-4e5d-a7a4-98972c48a57f": {
 "discografia": [
@@ -1725352,15 +1725372,57 @@
 "tipo": "EP"
 }
 ],
-"fecha_discografia": "2026-12-07",
-"fecha_ficha": "2026-08-02",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Dead Rabbitts",
 "origen": {
 "ciudad": "Phoenix",
+"genero": [
+"metalcore"
+],
 "inicio": "2011",
-"pais": "US",
-"tipo": "Group"
+"miembros": [
+{
+"d": "2011",
+"m": "4ca3ba1c-f3dc-4b11-acab-801d67b4194c",
+"n": "Craig Mabbitt"
+},
+{
+"m": "d636f2d3-fc19-4722-9e5d-96b7cbb27e4b",
+"n": "Augustus Cryns"
+},
+{
+"m": "4019fd50-232f-4f04-bbf1-19f381fe3563",
+"n": "Chris Julian"
+},
+{
+"m": "0b3f4378-9e58-455c-9a7a-68f8065df5a7",
+"n": "Kevin Gruft"
+},
+{
+"m": "2dc772bd-7673-4ad3-aa0c-a02b3d23a815",
+"n": "TJ Bell"
+},
+{
+"m": "040a3edd-1154-4204-945a-3cad78123619",
+"n": "Tony Aguilera"
+},
+{
+"d": "2012",
+"h": "2015",
+"m": "f6ca7106-a404-414e-be7a-e7bb6611afb0",
+"n": "Alex Torres"
 }
+],
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q7729314"
+},
+"rg_leidos": 21,
+"rg_total": 21,
+"wd_visto": 2
 },
 "ebb15840-19c5-4c4b-98b1-4cddeb4d7684": {
 "discografia": [
@@ -1725634,13 +1725696,23 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-06",
-"fecha_ficha": "2026-07-26",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Nephila",
 "origen": {
+"genero": [
+"blues-rock",
+"psychedelic-rock",
+"stoner-rock"
+],
 "pais": "SE",
 "tipo": "Group"
-}
+},
+"rg_leidos": 9,
+"rg_total": 9,
+"wd_visto": 2
 },
 "ebde0870-c1a3-4b10-a528-66b4841a6096": {
 "discografia": [
@@ -1725663,13 +1725735,18 @@
 "tipo": "EP"
 }
 ],
-"fecha_discografia": "2026-12-08",
-"fecha_ficha": "2026-10-16",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Humour",
 "origen": {
 "ciudad": "Glasgow",
 "tipo": "Group"
-}
+},
+"rg_leidos": 11,
+"rg_total": 11,
+"wd_visto": 2
 },
 "ebe18ea1-9fcf-426e-9c54-10eecc207a66": {
 "discografia": [
@@ -1726288,15 +1726365,35 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-07",
-"fecha_ficha": "2026-07-16",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Bonaparte",
 "origen": {
 "ciudad": "Berlin",
+"genero": [
+"indie-rock",
+"punk"
+],
 "inicio": "2006",
-"pais": "DE",
-"tipo": "Group"
+"miembros": [
+{
+"m": "3d068a43-d815-45b4-b401-dc8195e63412",
+"n": "Tobias Jundt"
+},
+{
+"m": "727c887a-01c2-4f4e-8fed-fdd556fb1a57",
+"n": "Zachov"
 }
+],
+"pais": "DE",
+"tipo": "Group",
+"wikidata": "Q892094"
+},
+"rg_leidos": 30,
+"rg_total": 30,
+"wd_visto": 2
 },
 "ebee61b4-bbdd-4087-9bcb-d5aa099088ec": {
 "discografia": [
@@ -1726513,12 +1726610,6 @@
 },
 {
 "a": "2006",
-"rg": "69182160-ebf8-336c-ae13-5d6f88b0c113",
-"t": "Monkey On My Shoulder EP (From The Original Demo Collection)",
-"tipo": "EP"
-},
-{
-"a": "2006",
 "rg": "e73de1f6-ccec-4213-9661-682c6e1681aa",
 "sec": [
 "Compilation"
@@ -1726575,6 +1726666,15 @@
 "tipo": "Album"
 },
 {
+"a": "2005",
+"rg": "dbeeb758-6592-4040-9cb6-984299788211",
+"sec": [
+"Live"
+],
+"t": "Baden-Baden 2005",
+"tipo": "Album"
+},
+{
 "a": "2004",
 "rg": "8f31718f-8504-33a1-ad80-bfe9f6d2f17e",
 "sec": [
@@ -1726590,15 +1726690,36 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-11-29",
-"fecha_ficha": "2026-09-29",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "James Blunt",
 "origen": {
 "ciudad": "Tidworth",
+"colaboraciones": [
+{
+"m": "9d8ee93a-7cca-40ed-a3f3-3b3e859a2b09",
+"n": "Artists for Grenfell"
+},
+{
+"m": "7e6fc38e-3671-4650-a8bb-3484c5eac375",
+"n": "Helping Haiti"
+}
+],
+"genero": [
+"pop-rock",
+"singer-songwriter",
+"aor"
+],
 "inicio": "1974",
 "pais": "GB",
-"tipo": "Person"
-}
+"tipo": "Person",
+"wikidata": "Q130799"
+},
+"rg_leidos": 91,
+"rg_total": 91,
+"wd_visto": 2
 },
 "ebf2f8fb-bec6-46f8-9da0-c964a5f45205": {
 "discografia": [
@@ -1726826,14 +1726947,22 @@
 "tipo": "EP"
 }
 ],
-"fecha_discografia": "2026-11-29",
-"fecha_ficha": "2026-12-02",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Old Moon",
 "origen": {
+"genero": [
+"black-metal"
+],
 "inicio": "2024",
 "pais": "US",
 "tipo": "Group"
-}
+},
+"rg_leidos": 2,
+"rg_total": 2,
+"wd_visto": 2
 },
 "ec1ac9e9-628c-4d74-be0e-be03894ea56d": {
 "discografia": [
@@ -1726912,15 +1727041,25 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-07",
-"fecha_ficha": "2026-09-19",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Will Varley",
 "origen": {
 "ciudad": "London",
+"genero": [
+"contemporary-folk",
+"singer-songwriter"
+],
 "inicio": "1987",
 "pais": "GB",
-"tipo": "Person"
-}
+"tipo": "Person",
+"wikidata": "Q17022786"
+},
+"rg_leidos": 11,
+"rg_total": 11,
+"wd_visto": 2
 },
 "ec21cced-2d22-4883-9ee3-f642e6e52f58": {
 "discografia": [
@@ -1727026,15 +1727165,6 @@
 "Compilation"
 ],
 "t": "The Lost Sessions",
-"tipo": "Album"
-},
-{
-"a": "2011",
-"rg": "97ff153d-27b2-4cd6-a911-8ab05679de79",
-"sec": [
-"Compilation"
-],
-"t": "Everything I Do Gonh Be Funky: The Hit Songs & Productions 1957-1978",
 "tipo": "Album"
 },
 {
@@ -1727197,21 +1727327,58 @@
 "tipo": "Album"
 },
 {
+"a": "1965",
+"rg": "97ff153d-27b2-4cd6-a911-8ab05679de79",
+"sec": [
+"Compilation"
+],
+"t": "Everything I Do Gonh Be Funky: The Hit Songs & Productions 1957-1978",
+"tipo": "Album"
+},
+{
 "a": "1958",
 "rg": "dd47a026-43b9-3083-a005-bf9375d7cec0",
 "t": "The Wild Sound of New Orleans",
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-05",
-"fecha_ficha": "2026-09-03",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Allen Toussaint",
 "origen": {
 "ciudad": "New Orleans",
+"fin": "2015",
+"genero": [
+"soul-blues"
+],
 "inicio": "1938",
-"pais": "US",
-"tipo": "Person"
+"miembro_de": [
+{
+"m": "9e25fccd-97c4-4599-b444-c49b3c509d4e",
+"n": "\"Dear Jerry\" Ensemble"
+},
+{
+"m": "63b26f0d-b69e-4914-b728-93a84edf343e",
+"n": "Allen Toussaint Jazzity Project"
+},
+{
+"m": "d48c266e-61c4-4b5d-a226-9c323c99aa5c",
+"n": "The Rubaiyats"
+},
+{
+"m": "1c2767c9-dfcd-4137-a685-3b61c011cece",
+"n": "The Stokes"
 }
+],
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q963044"
+},
+"rg_leidos": 37,
+"rg_total": 37,
+"wd_visto": 2
 },
 "ec271222-b956-44d8-a30f-ad863c42c647": {
 "discografia": [
@@ -1727318,14 +1727485,22 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-07",
-"fecha_ficha": "2026-10-11",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Lamp of Murmuur",
 "origen": {
 "ciudad": "Argentina",
+"genero": [
+"black-metal"
+],
 "inicio": "2019",
 "pais": "DE"
-}
+},
+"rg_leidos": 17,
+"rg_total": 17,
+"wd_visto": 2
 },
 "ec28495f-e425-4333-86e6-d1e032b757df": {
 "discografia": [
@@ -1727531,13 +1727706,61 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-05",
-"fecha_ficha": "2026-12-12",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Patrick Shiroishi",
 "origen": {
-"pais": "US",
-"tipo": "Person"
+"miembro_de": [
+{
+"m": "74079078-f3c2-4c38-aa4c-b37e8a79b93f",
+"n": "Bon Odori"
+},
+{
+"m": "e1b45e6f-8638-417d-aa42-cf410427a253",
+"n": "Brian Ellis Group"
+},
+{
+"m": "4b096a90-7b7f-4db3-8174-ccfa91059a01",
+"n": "Corima"
+},
+{
+"m": "b69b452a-c507-4a78-82d9-9ca9490d72f8",
+"n": "Fuubutsushi"
+},
+{
+"m": "f6016dc5-d6e2-4cb9-894e-7b0c3a8d4baf",
+"n": "Kogarashi"
+},
+{
+"m": "992f1f0e-a136-41bd-a6bf-f22229cfbbf9",
+"n": "Nakata"
+},
+{
+"m": "8cb86053-b023-4d56-b712-c3dc1c1290bc",
+"n": "SSWAN"
+},
+{
+"m": "01d8d4be-4c8c-4366-ab8e-8ac88c34d661",
+"n": "Upsilon Acrux"
+},
+{
+"m": "f395b8e6-feee-4924-9835-3379419f2d62",
+"n": "We Bow to No Masters"
+},
+{
+"m": "f6096619-12a7-4b54-bd0d-7afb0d790d87",
+"n": "𝔜𝔒𝔈"
 }
+],
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q122697127"
+},
+"rg_leidos": 36,
+"rg_total": 36,
+"wd_visto": 2
 },
 "ec2c0d56-29b2-4d85-a4fd-8b461679570c": {
 "discografia": [
@@ -1727548,13 +1727771,24 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-05",
-"fecha_ficha": "2026-11-25",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Nixon Boyd",
 "origen": {
+"miembro_de": [
+{
+"m": "d2aad428-18a2-4264-835e-c0b2ba726020",
+"n": "Hollerado"
+}
+],
 "pais": "CA",
 "tipo": "Person"
-}
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
 },
 "ec310197-19bf-4167-8340-85710d91bc41": {
 "discografia": [
@@ -1727595,15 +1727829,30 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-06",
-"fecha_ficha": "2026-10-08",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Johnny Mafia",
 "origen": {
 "ciudad": "Sens",
+"genero": [
+"garage-rock",
+"post-punk"
+],
 "inicio": "2010",
+"miembros": [
+{
+"m": "a672010b-9cbc-44c1-b9c4-a1a5306f3221",
+"n": "Enzo Boulanger"
+}
+],
 "pais": "FR",
 "tipo": "Group"
-}
+},
+"rg_leidos": 9,
+"rg_total": 9,
+"wd_visto": 2
 },
 "ec33416f-2a8e-4f49-900f-15edf867b70b": {
 "discografia": [
@@ -1727614,14 +1727863,24 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-11-29",
-"fecha_ficha": "2026-10-13",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "On Borrowed Time",
 "origen": {
+"genero": [
+"hardcore",
+"post-hardcore",
+"punk"
+],
 "inicio": "2018",
 "pais": "GB",
 "tipo": "Group"
-}
+},
+"rg_leidos": 1,
+"rg_total": 1,
+"wd_visto": 2
 },
 "ec37ecfe-65b4-49a4-83c7-ee1ccaeec2e3": {
 "discografia": [
@@ -1728115,13 +1728374,18 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-11-29",
-"fecha_ficha": "2026-11-27",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Arun Sood",
 "origen": {
 "pais": "GB",
 "tipo": "Person"
-}
+},
+"rg_leidos": 1,
+"rg_total": 1,
+"wd_visto": 2
 },
 "ec411580-3789-4f20-bd13-8b3e84cf9242": {
 "discografia": [
@@ -1728132,13 +1728396,37 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-07",
-"fecha_ficha": "2026-07-17",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Bria Salmena",
 "origen": {
+"genero": [
+"shoegaze",
+"indie-pop",
+"indie-rock"
+],
+"miembro_de": [
+{
+"m": "554e9bbe-8198-497e-9a36-a7f767ca6a52",
+"n": "Bria"
+},
+{
+"m": "95106c9a-2245-4322-b87d-f171bd333a9c",
+"n": "Dear Sister"
+},
+{
+"m": "35d5ac07-bc39-4a8c-b3a0-7969d78020e8",
+"n": "FRIGS"
+}
+],
 "pais": "CA",
 "tipo": "Person"
-}
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
 },
 "ec44206a-c3cc-419d-9ef9-08971c1297dd": {
 "discografia": [
@@ -1728502,8 +1728790,9 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-14",
+"fecha_discografia": "2026-12-23",
 "fecha_ficha": "2026-12-09",
+"fuente_discografia": "volcado",
 "nombre": "The Boojums",
 "origen": {
 "genero": [
@@ -1728532,6 +1728821,8 @@
 "pais": "CA",
 "tipo": "Group"
 },
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "ec470a32-daa1-469b-a406-6b31788fbf3b": {
@@ -1728570,8 +1728861,9 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-14",
+"fecha_discografia": "2026-12-23",
 "fecha_ficha": "2026-12-15",
+"fuente_discografia": "volcado",
 "nombre": "Serpentes",
 "origen": {
 "genero": [
@@ -1728580,6 +1728872,8 @@
 "pais": "PT",
 "tipo": "Group"
 },
+"rg_leidos": 1,
+"rg_total": 1,
 "wd_visto": 2
 },
 "ec5436c4-c44a-47f5-a640-da8d376a3871": {
@@ -1728747,15 +1729041,50 @@
 "tipo": "EP"
 }
 ],
-"fecha_discografia": "2026-12-07",
-"fecha_ficha": "2026-07-09",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Larkin Poe",
 "origen": {
 "ciudad": "Calhoun",
+"genero": [
+"blues-rock",
+"folk-rock",
+"indie-rock"
+],
 "inicio": "2009",
-"pais": "US",
-"tipo": "Group"
+"miembros": [
+{
+"d": "2010",
+"m": "2e43a42c-3d6a-4e19-b36e-f7aa8385bbae",
+"n": "Megan Lovell"
+},
+{
+"d": "2010",
+"m": "27b626d9-e376-4c6a-96c6-8542a2de1cc1",
+"n": "Rebecca Lovell"
+},
+{
+"m": "f7889943-6a4f-4dfb-9a05-a8b00af1114c",
+"n": "Kelly McCarty"
+},
+{
+"m": "80f15291-5fc2-4d6e-8523-6e58e19534ed",
+"n": "Kevin McGowan"
+},
+{
+"m": "3ce6d819-4b72-4a8a-a9d3-6cc5e97bae51",
+"n": "Tarka Layman"
 }
+],
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q3217956"
+},
+"rg_leidos": 37,
+"rg_total": 37,
+"wd_visto": 2
 },
 "ec57ec4c-2787-4b77-b5c9-8b00a0e59f0a": {
 "discografia": [
@@ -1728799,15 +1729128,42 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-08",
-"fecha_ficha": "2026-10-07",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Hunx and His Punx",
 "origen": {
 "ciudad": "San Francisco",
+"genero": [
+"punk"
+],
 "inicio": "2008",
-"pais": "US",
-"tipo": "Group"
+"miembros": [
+{
+"m": "219b7157-50df-4afc-8bf6-0b2166ae97a0",
+"n": "Erin Emslie"
+},
+{
+"m": "242e577f-6143-4a34-ac07-4384abf6e290",
+"n": "Seth Bogart"
+},
+{
+"m": "f3f28f7e-bd43-4b91-8a37-6befd92ae8b1",
+"n": "Shannon Shaw"
+},
+{
+"m": "6c47ec60-8372-47fe-85a3-eed0027addaf",
+"n": "Will Ivy"
 }
+],
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q5945971"
+},
+"rg_leidos": 13,
+"rg_total": 13,
+"wd_visto": 2
 },
 "ec65a337-87fe-4f7d-9a66-af7c37f572cf": {
 "discografia": [
@@ -1728848,14 +1729204,23 @@
 "tipo": "EP"
 }
 ],
-"fecha_discografia": "2026-11-29",
-"fecha_ficha": "2026-10-28",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Steak",
 "origen": {
+"genero": [
+"stoner-rock",
+"garage-rock"
+],
 "inicio": "2010",
 "pais": "GB",
 "tipo": "Group"
-}
+},
+"rg_leidos": 9,
+"rg_total": 9,
+"wd_visto": 2
 },
 "ec676b1e-9586-479d-926b-25face38e87f": {
 "discografia": [
@@ -1728930,14 +1729295,108 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-07",
-"fecha_ficha": "2026-07-10",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "G3",
 "origen": {
 "inicio": "1996",
-"pais": "US",
-"tipo": "Group"
+"miembros": [
+{
+"d": "1996",
+"m": "b53868c8-3654-41d3-91db-3c5a1237f0c3",
+"n": "Eric Johnson"
+},
+{
+"d": "1996",
+"m": "29762c82-bb92-4acd-b1fb-09cc4da250d2",
+"n": "Joe Satriani"
+},
+{
+"d": "1996",
+"m": "5e7ccd92-6277-451a-aab9-1efd587c50f3",
+"n": "Steve Vai"
+},
+{
+"d": "1998",
+"m": "cc533920-6a69-4b14-96ff-27a4cac89365",
+"n": "Uli Jon Roth"
+},
+{
+"d": "1997",
+"h": "1997",
+"m": "75784f42-3789-4ce4-9275-1065c5b10273",
+"n": "Adrian Legg"
+},
+{
+"d": "1997",
+"h": "1997",
+"m": "c5f42b91-82b9-466c-891c-a9cc391b50bc",
+"n": "Kenny Wayne Shepherd"
+},
+{
+"d": "1997",
+"h": "2004",
+"m": "898b645e-eed2-490a-8ce2-0e7a4d2d5bc8",
+"n": "Robert Fripp"
+},
+{
+"d": "1998",
+"h": "1998",
+"m": "2bc078c7-bf5c-4d01-b255-6588f82f2ccf",
+"n": "Michael Schenker"
+},
+{
+"d": "2001",
+"h": "2018",
+"m": "556e6577-24b9-49df-944b-242c9c32bf08",
+"n": "John Petrucci"
+},
+{
+"d": "2003",
+"h": "2003",
+"m": "8fa5d80d-37e8-4133-9d5c-6bad446c63f0",
+"n": "Yngwie Malmsteen"
+},
+{
+"d": "2007",
+"h": "2007",
+"m": "453321a7-3a77-47b0-8125-7bd385f3a730",
+"n": "Paul Gilbert"
+},
+{
+"d": "2012",
+"h": "2012",
+"m": "bd268536-b428-4e8f-b358-77b0622b62ff",
+"n": "Steve Lukather"
+},
+{
+"d": "2012",
+"h": "2012",
+"m": "6f0d1ab4-a0b8-4d59-acda-5fe3b63058f0",
+"n": "Steve Morse"
+},
+{
+"d": "2016",
+"h": "2016",
+"m": "30692a69-4bea-4c1a-a346-92dcdaa20ff2",
+"n": "Guthrie Govan"
+},
+{
+"d": "2018",
+"h": "2018",
+"m": "1999f41e-058f-4221-8c4b-d7379b00cceb",
+"n": "Phil Collen"
 }
+],
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q634732"
+},
+"rg_leidos": 11,
+"rg_total": 11,
+"wd_visto": 2
 },
 "ec68e3c4-95a1-42a8-97c9-b9593b0a78e1": {
 "discografia": [
@@ -1729033,14 +1729492,34 @@
 "tipo": "EP"
 }
 ],
-"fecha_discografia": "2026-12-07",
-"fecha_ficha": "2026-11-05",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Tómarúm",
 "origen": {
+"genero": [
+"black-metal",
+"progressive-metal",
+"death-metal"
+],
 "inicio": "2017",
+"miembros": [
+{
+"m": "24421db0-3157-401f-968b-f3cec7bc7f81",
+"n": "Brandon J. Iacovella"
+},
+{
+"m": "92b7ed2b-8de1-47c7-9ca5-516270668d5d",
+"n": "Kyle Walburn"
+}
+],
 "pais": "US",
 "tipo": "Group"
-}
+},
+"rg_leidos": 5,
+"rg_total": 5,
+"wd_visto": 2
 },
 "ec7cd19d-c555-4710-9437-4f2a48e67872": {
 "discografia": [
@@ -1729083,13 +1729562,13 @@
 "discografia": [
 {
 "a": "2025",
-"rg": "7b105832-217f-45d7-a340-a3ef40444eaa",
+"rg": "8afc030e-358e-49a7-ab92-53428b222d57",
 "t": "Journey To The Sun",
 "tipo": "Album"
 },
 {
 "a": "2025",
-"rg": "8afc030e-358e-49a7-ab92-53428b222d57",
+"rg": "7b105832-217f-45d7-a340-a3ef40444eaa",
 "t": "Journey To The Sun",
 "tipo": "Album"
 },
@@ -1729118,14 +1729597,35 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-07",
-"fecha_ficha": "2026-07-27",
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Kilmara",
 "origen": {
+"genero": [
+"heavy-metal"
+],
 "inicio": "2003",
 "pais": "ES",
 "tipo": "Group"
-}
+},
+"rg_leidos": 8,
+"rg_total": 8,
+"wd_visto": 2
+},
+"ec84388c-e0d4-4256-bfbb-a3de5cc9fbfb": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Zoe Cure",
+"origen": {
+"tipo": "Person"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
 },
 "ec894b00-d500-4d38-be13-ef1083ce3fec": {
 "discografia": [
