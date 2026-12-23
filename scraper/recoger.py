@@ -83,9 +83,12 @@ def fase_preparar(c):
         desde = min(desde, dt.date(min(anios), 1, 1))
     hasta = restar_meses(hoy, -config["ventana"]["meses_adelante"])
     fechas = next((a.split("=", 1)[1] for a in args if a.startswith("--fechas=")), None)
+    c.ventana_desde = desde
     if fechas:                      # un caso concreto: «2025-12-01:2025-12-31» (un mes), «2026-01-01:2026-12-31» (un año)…
         desde, hasta_pedida = (dt.date.fromisoformat(x) for x in fechas.split(":"))
         hasta = max(hasta_pedida, hasta)     # 8-dic: con «…:2026-12-08» se perdieron los 198 discos próximos; el tramo es lo que se LEE, no lo que se descarta
+    # 23-dic: desde dónde se CONSERVA lo de cargas anteriores. `--fechas` solo cambia lo que se lee: con la misma fecha para todo, releer noviembre borraba lo de antes
+    c.ventana_desde = min(c.ventana_desde, desde)
     margen = dt.timedelta(days=int(reglas.get("margen_dias", 14)))
     hay_candidatos = datos_io.existe(config, "candidato")
     pide_incremental = "--incremental" in args
@@ -120,9 +123,9 @@ def fase_preparar(c):
 
 def fase_leer(c):
     """Fase 1: lee cada fuente (con su lectura guardada o de la red), reintenta las que vuelven vacías y apunta su estado."""
-    args, config, desde, fuentes, hasta, hoy, incremental, lectura_desde, nav, rec = c.args, c.config, c.desde, c.fuentes, c.hasta, c.hoy, c.incremental, c.lectura_desde, c.nav, c.rec
+    args, config, fuentes, hasta, hoy, incremental, lectura_desde, nav, rec = c.args, c.config, c.fuentes, c.hasta, c.hoy, c.incremental, c.lectura_desde, c.nav, c.rec
     # ------------------------------------------------------------ 1. leer
-    estado = {"fecha": hoy.isoformat(), "ventana": [desde.isoformat(), hasta.isoformat()], "fuentes": {},
+    estado = {"fecha": hoy.isoformat(), "ventana": [c.ventana_desde.isoformat(), hasta.isoformat()], "fuentes": {},
               "ejecucion": identidad_ejecucion("incremental" if incremental else "completa")}      # N9.102-1d: para comparar cargas
     items: list[Item] = []
     carpeta_lecturas = ruta(config["rutas"].get("cache_lecturas", "data/cache/lecturas"))
@@ -519,9 +522,9 @@ def fase_menciones(c):
 
 def fase_escribir(c):
     """Fase 6: fusiona con lo anterior, listas de fin de año, estado de la carga y escritura de candidatos y descartados."""
-    bc, config, descartados, desde, estado, fusionar, hilos, lecturas, listas, mb, men_fuente, menciones, nav, p_estado_prev, previos, salida, seg_mb, sin_pareja, solo = c.bc, c.config, c.descartados, c.desde, c.estado, c.fusionar, c.hilos, c.lecturas, c.listas, c.mb, c.men_fuente, c.menciones, c.nav, c.p_estado_prev, c.previos, c.salida, c.seg_mb, c.sin_pareja, c.solo
+    bc, config, descartados, estado, fusionar, hilos, lecturas, listas, mb, men_fuente, menciones, nav, p_estado_prev, previos, salida, seg_mb, sin_pareja, solo = c.bc, c.config, c.descartados, c.estado, c.fusionar, c.hilos, c.lecturas, c.listas, c.mb, c.men_fuente, c.menciones, c.nav, c.p_estado_prev, c.previos, c.salida, c.seg_mb, c.sin_pareja, c.solo
     if fusionar:
-        salida = _fusionar(salida, previos, desde, c.hoy, int((config.get("recogida") or {}).get("descripciones_max", 5)))
+        salida = _fusionar(salida, previos, c.ventana_desde, c.hoy, int((config.get("recogida") or {}).get("descripciones_max", 5)))
     # listas de fin de año: se guardan aparte y se marcan en los discos que las tienen
     p_listas = ruta(config["rutas"].get("listas_anuales", "data/listas_anuales.json"))
     previas = json.load(open(p_listas, encoding="utf-8")) if os.path.exists(p_listas) else {}
@@ -570,7 +573,7 @@ def fase_escribir(c):
     datos_io.escribir(config, "candidato", salida, default=_iso)     # N9.102-P4: almacén (solo los meses que cambian) + JSON si hay doble escritura
     if fusionar and datos_io.existe(config, "descartado"):
         descartados = fusionar_descartados(datos_io.leer(config, "descartado"), descartados, salida, set(solo) if solo else None,
-                                           desde.isoformat())
+                                           c.ventana_desde.isoformat())
     datos_io.escribir(config, "descartado", sorted(descartados, key=lambda x: x["motivo"]), default=_iso)
     if solo and os.path.exists(ruta(config["rutas"]["estado_fuentes"])):
         with open(ruta(config["rutas"]["estado_fuentes"]), encoding="utf-8") as fe:

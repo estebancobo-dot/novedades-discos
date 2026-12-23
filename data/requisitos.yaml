@@ -841,7 +841,6 @@ requisitos:
   - calidad_artistas
   - aportacion_fuentes_artistas
   - discografia_artistas
-  tarea: N9.538
 - id: K1
   texto: 'Capturas de cada pantalla en móvil y escritorio en cada ejecución; cada fase se publica solo si cumple todos sus requisitos (lo valora la validación, no el usuario)'
   origen: lista de requisitos del 28-nov-2026

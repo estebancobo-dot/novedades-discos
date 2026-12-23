@@ -39,7 +39,7 @@ falta que el usuario genere otra. No reescribir el historial sin permiso.
 **Solo los años del catálogo** (22-dic, mensaje 479): no trabajar en 2019 a 2024.
 Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida principal.
 
-**Datos:** en marcha la carga normal 51340234976 (23-dic, 13:09 UTC). Al acabar: leer su registro entero y lanzar otra (`modo=incremental`), que trae lo subido después: Deezer, portadas de Bandcamp, series (Vince Gill), dos fichas del mismo disco, N9.609 y las portadas nuevas de 2025 y 2026.
+**Datos:** publicada la carga 51340234976 (23-dic, 15:06 UTC): 40 % de los discos con reseña (antes 37 %), 15.124 portadas nítidas. Falta otra: `modo=completa solo=pauseandplay fechas=2026-11-06:…` recupera noviembre de Pause & Play y pasa las reglas nuevas (N9.609, Vince Gill, dos fichas del mismo disco). `fechas` borraba lo anterior al tramo: arreglado, no usarla con código de antes del 23-dic.
 
 **Al acabar un paso:** actualizar este fichero (corregir, no añadir debajo), cerrar la tarea con su prueba y subir.
 

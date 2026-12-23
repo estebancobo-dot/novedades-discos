@@ -282,7 +282,10 @@ def fuentes_sin_frescura(discos: list, fuentes: dict, hoy: dt.date, minimo_dias:
         parada = (hoy - fs[-1]).days
         if parada > umbral:
             msg = f"{i}: último item {fs[-1]} ({parada} días; su cadencia es de {mediana:.0f} días y el umbral {umbral:.0f})"
-            (fallos if parada > max(umbral, fallo_dias) else avisos).append(msg)
+            # mirada a mano hace poco y está viva (`frescura_revisada: {fecha, dice}`): solo aviso. Vale los mismos días que el fallo; después vuelve a rojo
+            rev = fe.get("frescura_revisada") or {}
+            vale = bool(rev) and (hoy - dt.date.fromisoformat(str(rev["fecha"]))).days <= fallo_dias
+            (fallos if parada > max(umbral, fallo_dias) and not vale else avisos).append(msg + (f"; mirada el {rev['fecha']}: {rev['dice']}" if vale else ""))
     return avisos, fallos
 
 

@@ -25,7 +25,7 @@ def test_the_quietus_y_angry_metal_guy_llegan_a_la_ficha():
     assert not noticia["resenas"]
     for mala in ("live-reviews/x/", "book-reviews/x/", "film-reviews/x/"):
         assert not es_resena_por_url(FUENTES["quietus"], "https://thequietus.com/quietus-reviews/" + mala)
-    dos = {"resenas": [{"fuente": "angrymetalguy", "nota": None}], "etiquetas_originales": ["3.5", "2.0"]}
+    dos = {"resenas": [{"fuente": "angrymetalguy", "url": "https://x/b-review/", "nota": None}], "etiquetas_originales": ["3.5", "2.0"]}
     completar_resenas(dos, FUENTES)
     assert dos["resenas"][0]["nota"] is None        # dos notas: no se sabe cuál es la de este disco
 
@@ -146,3 +146,10 @@ def test_la_frase_sale_sin_la_ficha_del_disco_ni_comillas_sueltas():
     assert frase_limpia("Alligator Records http://www.dkblues.com 12 Tracks – 48 minutes In 2024, D.K.", q["bluesblast"]) is None
     for igual in ("Six albums in and Blossoms are now at the level where they’re filling arenas.", "\"Bleeds\" is the best record that Wednesday have made so far.", "Very short."):
         assert frase_limpia(igual, q["louderthanwar"]) == igual
+
+
+def test_una_resena_sin_enlace_ni_nota_ni_texto_no_cuenta():
+    """23-dic: seis «reseñas» de Louder (Bleed, Setting…) no llevaban a ninguna parte."""
+    d = {"resenas": [{"fuente": "louder", "url": None, "nota": None, "fecha": None}, {"fuente": "wikipedia:uncut", "url": None, "nota": "8/10"}]}
+    completar_resenas(d, {})
+    assert [r["fuente"] for r in d["resenas"]] == ["wikipedia:uncut"]
