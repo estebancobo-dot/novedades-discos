@@ -2,7 +2,7 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**25 abiertas** en 5 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 631 hechas, 106 unidas a otra y 158 descartadas.
+**26 abiertas** en 5 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 631 hechas, 106 unidas a otra y 158 descartadas.
 
 ## 1. Fotos y rapidez en todas las pantallas (2)
 
@@ -54,7 +54,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: resenas_cobertura sube y solo_radar_max_pct baja; cada fuente nueva lee 20 o más entradas con patrón de título
    - Encontrado: 22-dic: probadas 40 revistas más; se añaden 23 (22 nuevas y Dying Scene). Discos con crítica: del 31 % al 37 % en la medición. Se ve en la próxima carga.
 
-## 8. Calidad de los datos, después (8)
+## 8. Calidad de los datos, después (9)
 
 8. **N9.81-F1-02** · en curso — F1-02: Louder: leer la fecha de publicación de cada reseña
    - Se comprueba: prueba con la muestra guardada: fechas ≥ 27-jul-2026 y 0 sin fecha
@@ -77,45 +77,48 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 14. **N9.606** · en curso — Unas 40 parejas de discos salían dos veces porque el artista o el título estaban escritos de otra manera («Taj Mahal & Keb’ Mo» y «Keb’ Mo’ and Taj Mahal», «At the BBC» y «Horslips at the BBC», «Fire & Dust» con y sin subtítulo, «Vaxis III»)
    - Se comprueba: tests/test_consolidar.py; en la web publicada, un solo «Luminal», un solo «Room on the Porch» y un solo «Vaxis – Act III»
    - Encontrado: 23-dic: medido con los datos de hoy: 41 repetidos unidos y revisados uno a uno, ninguna crítica perdida 23-dic, publicado: 38 repetidos unidos y sus reseñas conservadas. Leyendo lo que salía se vio que a Vince Gill se le quitaban nueve discos de la serie «50 Years From Home» como reediciones: regla de series nueva; falta un recálculo.
-25. **N9.603** · en curso — Álbumes que se perdían o salían con una sola canción porque Deezer tenía antes su sencillo de adelanto con el mismo nombre: 89 descartados por eso (la mayoría álbumes; puede quedar algún sencillo de verdad), otros 46 que MusicBrainz llama sencillo y donde también hay álbumes («Morgan Wade – The Party Is Over») y 140 publicados con la lista de canciones del sencillo
+15. **N9.609** · en curso — 23 discos (Disney, bandas sonoras, ruido, techno) salían como «rock alternativo, pop rock y synth-pop» solo porque MusicBrainz los firma como «Various Artists» y se les pegaban las etiquetas de esa ficha genérica
+   - Se comprueba: tests/test_consolidar.py; en la web publicada, ninguno de los 23 con género por esa ficha
+   - Encontrado: 23-dic: encontrado buscando entradas raras (Suno AI). Falta que pase la próxima carga.
+26. **N9.603** · en curso — Álbumes que se perdían o salían con una sola canción porque Deezer tenía antes su sencillo de adelanto con el mismo nombre: 89 descartados por eso (la mayoría álbumes; puede quedar algún sencillo de verdad), otros 46 que MusicBrainz llama sencillo y donde también hay álbumes («Morgan Wade – The Party Is Over») y 140 publicados con la lista de canciones del sencillo
    - Se comprueba: tests/test_clasificar.py y tests/test_servicios.py; en la web publicada están «Annie Bosko – California Cowgirl» y «Diane Hubka – Moon Over Larrabee», y «Needtobreathe – The Long Surrender» ya no enseña una sola canción; tras una recogida, está «Arion – Like The Phoenix I Will Rise»
    - Encontrado: 23-dic: medido con los datos de hoy: entran 70 discos y no sale ninguno; las fichas con una sola canción bajan de 154 a 14. Salen sin portada hasta que Deezer vuelva a contestar a GitHub (da 403 desde el 22-dic) 23-dic, publicado: vuelven 74 discos y ya están los tres ejemplos. Efecto malo: al quitar la ficha del sencillo, 39 discos se quedaron sin foto; 19 tienen la de su reseña (la copia la carga de portadas) y 20 esperan a que la próxima recogida encuentre el álbum en Deezer (NOFX, Clutch, Harem Scarem…).
 
 ## 9. Orden interno, lo último (4)
 
-15. **N9.102-1h** · en curso — Sacar candidatos_io.py y cache/* de git y mover las 7 fuentes inactivas a fuentes_candidatas.yaml.
+16. **N9.102-1h** · en curso — Sacar candidatos_io.py y cache/* de git y mover las 7 fuentes inactivas a fuentes_candidatas.yaml.
    - Se comprueba: datos no crece tras una carga; el JSON de la web sale igual.
    - Encontrado: 23-dic: comprobado que las 38.291 entradas del fichero antiguo están en el almacén; la próxima carga lo quita sola (scraper/cache_almacen.py). candidatos_io.py ya no guarda en git nada que crezca sin tope: 30 ficheros por mes. Mover las fuentes apagadas a otro fichero no hace falta.
-16. **N9.324** · en curso — Escala a 5-10 años: particiones por año (estado y huella por partición; añadir 2024 ejecuta solo 2024), discos/descartados/candidatos por mes, ningún fichero versionado crece con los años (discos.json pasaría de 69 MB a unos 345 MB a 10 años), ventana de años y partición (mes, trimestre, año) en configuración.
+17. **N9.324** · en curso — Escala a 5-10 años: particiones por año (estado y huella por partición; añadir 2024 ejecuta solo 2024), discos/descartados/candidatos por mes, ningún fichero versionado crece con los años (discos.json pasaría de 69 MB a unos 345 MB a 10 años), ventana de años y partición (mes, trimestre, año) en configuración.
    - Se comprueba: Prueba: carga sintética de 100.000 discos sin superar 20 MB por fichero versionado
    - Encontrado: 22-dic: Hará falta si se añaden muchos años; hoy el fichero mayor (discos.json, 59 MB) va por el 56 % del límite.
    - 21-dic (N9.329): cubre estas propuestas de los informes de carga-2026-12-21: ea-02 N9.205 trocear discos y descartados por mes; ea-02 N9.211 almacen.particion configurable; ea-01 §7 N9.211 estado y huella por partición; ea-08 N9.209 universo.anios y volcados.yaml como fuente única del rango; ea-06 §7.3 discos por año.
    - 21-dic: HECHO: scraper/particiones.py (clave mes/trimestre/anio, trozos .jsonl.gz por partición atómicos, huella y estado por partición: añadir un año ejecuta solo ese año), config.yaml → particiones, prueba tests/test_particiones.py (100.000 discos sintéticos, ningún fichero > 20 MB). FALTA: engancharlo a discos/descartados (almacen.py, datos_io.py) y a las fases con `particiones:` de data/fases.yaml; candidatos_io ya parte por mes; ventana de años única (ventana.anios_completos/volcados.yaml).
-17. **N9.562** — Al terminar la web: reponer la actualización automática de datos (recogida semanal, reanudación y portadas del día), quitada el 19 y el 22-dic a petición del usuario. Antes, que una ejecución sin nada pendiente acabe sin probar ni publicar: la del 22-dic a las 12:06 probó una copia incompleta y dio rojo.
+18. **N9.562** — Al terminar la web: reponer la actualización automática de datos (recogida semanal, reanudación y portadas del día), quitada el 19 y el 22-dic a petición del usuario. Antes, que una ejecución sin nada pendiente acabe sin probar ni publicar: la del 22-dic a las 12:06 probó una copia incompleta y dio rojo.
    - Se comprueba: El usuario da la web por terminada; una ejecución sin nada pendiente acaba en verde sin validar ni publicar
-18. **N9.101** — ¿Pasar los datos de trabajo a una base de datos y dejar de guardarlos como ficheros en git? Lo pediste el 13-dic (mensaje 324).
+19. **N9.101** — ¿Pasar los datos de trabajo a una base de datos y dejar de guardarlos como ficheros en git? Lo pediste el 13-dic (mensaje 324).
    - Se comprueba: Una carga entera sin subir ficheros de trabajo a git, con la web igual que antes
    - Encontrado: El usuario decidió el 22-dic (mensaje 489): más adelante. No proponerlo de nuevo antes de terminar la web. Recomendación: no ahora. Son semanas de trabajo que no se notan en la web; hoy el fichero mayor va por el 56 % del límite. Sí, si se amplían los años (N9.492).
 
 ## 10. Esperan una decisión tuya (6)
 
-19. **N9.425** · Decisión del usuario — ¿Quitar vaporwave (681 discos entran solo por esa etiqueta) y R&B (373)? Son géneros ajenos a los que pediste.
+20. **N9.425** · Decisión del usuario — ¿Quitar vaporwave (681 discos entran solo por esa etiqueta) y R&B (373)? Son géneros ajenos a los que pediste.
    - Se comprueba: Decisión del usuario registrada en data/peticiones.yaml y alias aplicados con prueba, o rechazados con motivo
    - Encontrado: Recomendación: quitar los dos. Medido el 22-dic: 421 discos están en «soul-blues y R&B» y en 287 es su único género, casi siempre por la etiqueta «R&B» sola (Ariana Grande, SZA, Brent Faiyaz).
-20. **N9.406** · Decisión del usuario — ¿Apagar Loudwire (sus condiciones prohíben leerla con programas; aporta 20 discos únicos en 90 días)? ¿Dejar Heavy Harmonies, que también tiene condiciones propias? Deezer seguiría solo por su API.
+21. **N9.406** · Decisión del usuario — ¿Apagar Loudwire (sus condiciones prohíben leerla con programas; aporta 20 discos únicos en 90 días)? ¿Dejar Heavy Harmonies, que también tiene condiciones propias? Deezer seguiría solo por su API.
    - Se comprueba: Prueba: cada fuente vetada tiene `motivo` y `terminos.revisado` con fecha; ninguna se lee sin decisión
    - Encontrado: Recomendación: apagar Loudwire y dejar Heavy Harmonies mientras su web lo permita.
-21. **N9.492** · Decisión del usuario — ¿Quieres 20 años de discos? Género, año, orden y sellos caben sin servidor si se recorta el detalle de los años viejos; buscar y combinar filtros sobre 20 años, no. Hoy hay 2025, 2026 y lo anunciado de 2027.
+22. **N9.492** · Decisión del usuario — ¿Quieres 20 años de discos? Género, año, orden y sellos caben sin servidor si se recorta el detalle de los años viejos; buscar y combinar filtros sobre 20 años, no. Hoy hay 2025, 2026 y lo anunciado de 2027.
    - Se comprueba: Medida con 180.000 discos simulados: género y año, género en 20 años por nota, sello y búsqueda con erratas
    - Encontrado: Recomendación: primero dejar bien 2025-2027.
    - 21-dic, medido con 180.000 discos simulados y SQLite leída a trozos (GitHub Pages admite pedir trozos: 206): base de 129 MB; género de 2014 por nota 280 KB en 70 lecturas; género en 20 años por nota 472 KB en 118; un sello 196 KB; lista de sellos 16 KB; buscar «radio» 1.824 KB; género, país y nota a la vez 980 KB. Conclusión: sirve para listas con el orden preparado; para buscar y combinar filtros, no: eso pide un servidor.
    - 22-dic: sin fotos, el sitio pesa 447 MB con dos años: hacia el cuarto llegaría al tope de 1 GB. Repartir también los ficheros de cada año en su propio repositorio, igual que las portadas (N9.503)
-22. **N9.103-3.13** · Decisión del usuario — ¿Enseñar una nota media propia en los discos con 3 medios o más? Está hecha y probada, pero no se enseña.
+23. **N9.103-3.13** · Decisión del usuario — ¿Enseñar una nota media propia en los discos con 3 medios o más? Está hecha y probada, pero no se enseña.
    - Se comprueba: Prueba de umbral.
    - Encontrado: Recomendación: sí, con el número de medios al lado.
-23. **N9.575** — El usuario cambia la clave de Discogs: en discogs.com, Ajustes → Desarrolladores → generar clave nueva, y la guarda en GitHub como DISCOGS_TOKEN (Ajustes del repositorio → Secrets → Actions).
+24. **N9.575** — El usuario cambia la clave de Discogs: en discogs.com, Ajustes → Desarrolladores → generar clave nueva, y la guarda en GitHub como DISCOGS_TOKEN (Ajustes del repositorio → Secrets → Actions).
    - Se comprueba: Con la clave vieja, api.discogs.com/oauth/identity responde 401, y la siguiente carga lee Discogs con la nueva
    - Encontrado: 22-dic: la clave iba en la dirección de cada petición, la dirección se guardaba con la página y esas páginas estuvieron en la rama `datos` hasta el 13-dic: se puede leer en el historial público. Arreglado para adelante (va en la cabecera). Cambiarla solo puede hacerlo el usuario.
-24. **N9.407** · Decisión del usuario — ¿Quitar los discos que solo salen en bases de datos (MusicBrainz, ListenBrainz, Deezer) y que nadie más menciona, o dejarlos?
+25. **N9.407** · Decisión del usuario — ¿Quitar los discos que solo salen en bases de datos (MusicBrainz, ListenBrainz, Deezer) y que nadie más menciona, o dejarlos?
    - Se comprueba: Decisión del usuario; si pide quitarlos, prueba en tests/ de la regla y número de discos que salen
    - Encontrado: Recomendación: dejarlos. Medido el 22-dic: son 9.075 de 18.362. Con las 35 revistas nuevas, 317 ganan crítica. Exigir una segunda señal (dos etiquetas de género, 1.000 seguidores del artista o una crítica) quitaría 2.232; casi todos son discos reales de grupos pequeños.

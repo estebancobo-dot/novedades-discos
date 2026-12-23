@@ -82,6 +82,16 @@ def test_los_artistas_especiales_de_musicbrainz_no_son_artistas():
     assert [d.get("mbid_artistas") for d in r] == [[], ["oram"], ["x"], None]
 
 
+def test_las_etiquetas_de_various_artists_no_dan_genero():
+    """N9.609: Disney, ruido y techno salían como «alternative rock» por la ficha genérica de MusicBrainz."""
+    from scraper.config import cargar_config
+    from scraper.consolidar import quitar_etiquetas_sin_artista
+    k = "etiquetas_musicbrainz_bandcamp"
+    ficha = ["alternative rock", "electropop", "pop rock", "special purpose artist", "special purpose", "compilation", "anthems: electronic 80s", "soundtrack"]
+    r = quitar_etiquetas_sin_artista([{k: ficha + ["techno"]}, {k: ["alternative rock", "pop rock"]}, {}], cargar_config())
+    assert [d.get(k) for d in r] == [["techno"], ["alternative rock", "pop rock"], None]
+
+
 def test_mismo_dia_titulo_contenido_o_muy_parecido():
     r, n = unir_duplicados([disco("a", "Pug Johnson", "A Beaumont Bar", "2026-10-23"), disco("b", "Pug Johnson", "From a Beaumont Bar", "2026-10-23"),
                             disco("c", "Kaz Murphy", "Songs of Rebellion & Redemption", "2026-09-17"),
@@ -229,7 +239,7 @@ def test_listas_y_avisos_no_son_discos_sin_esperar_a_una_carga():
     """N9.478: lo que la regla o una revisión a mano dan por «no es un disco» sale al generar la web; los títulos parecidos de verdad se quedan."""
     from scraper.config import cargar_config
     from scraper.consolidar import publicables
-    fuera = [("Mayer’s Picks", "Best of 2025, the Albums"), ("Jeff's Picks", "Best Album of 2025"), ("Kate Rusby", "new album and tour dates"),
+    fuera = [("Suno AI (Uzbek Music)", "Dilmix"), ("Folk Alliance Int’l 2026", "Shawn’s Favorites"), ("Mayer’s Picks", "Best of 2025, the Albums"), ("Jeff's Picks", "Best Album of 2025"), ("Kate Rusby", "new album and tour dates"),
              ("The Gentle Good", "new album"), ("Dolly Parton", "In Memoriam"), ("White Noise Radiance & Rocket FX", "852 Hz - Achieve Serenity"),
              ("Chestnut Vibes on a Saturday Night", "A Boston Playlist")]
     dentro = [("Boris", "New Album"), ("Dead on a Sunday", "In Memoriam"), ("The Shops at Silver Moon", "CORPORATE PLAYLIST"),

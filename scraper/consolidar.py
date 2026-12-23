@@ -427,6 +427,16 @@ def quitar_artistas_especiales(discos: list[dict], config: dict) -> list[dict]:
     return discos
 
 
+def quitar_etiquetas_sin_artista(discos: list[dict], config: dict) -> list[dict]:
+    """N9.609: fuera las etiquetas de la ficha «Various Artists» de MusicBrainz (reglas.etiquetas_sin_artista) en los discos que las llevan pegadas."""
+    r = (config.get("reglas") or {}).get("etiquetas_sin_artista") or {}
+    k, quitar = "etiquetas_musicbrainz_bandcamp", set(r.get("quitar") or [])
+    for d in discos:
+        if r.get("marca") in (d.get(k) or []):
+            d[k] = [e for e in d[k] if e not in quitar]
+    return discos
+
+
 def ep_segun_resena(d: dict, patrones: list[re.Pattern]) -> bool:
     """23-dic: la propia revista dice que es un EP («EP This is a 5-song…») y MusicBrainz no dice lo contrario: fuera, como los demás EP."""
     return not d.get("mbid") and any(rx.search(r.get("frase") or "") for r in d.get("resenas") or [] for rx in patrones)

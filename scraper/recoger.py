@@ -332,6 +332,8 @@ def fase_enriquecer(c):
                 return True
         return False
 
+    sin_artista = set(config["reglas"].get("mbid_sin_artista") or [])
+
     def enriquecer_mb(d: dict) -> None:
         it0 = d["items"][0]
         inter = any(por_id[i.fuente].get("intercambiable") for i in d["items"])
@@ -349,7 +351,8 @@ def fase_enriquecer(c):
         d["mb"] = (mb.por_gid(gid, completar=not solo_mixta) if gid else None) if mb else None
         if mb and not d["mb"]:
             d["mb"] = mb.buscar(it0.artista, it0.titulo, inter, completar=not solo_mixta)
-        d["mb_artistas"] = [mb.artista(a) for a in (d["mb"] or {}).get("artistas_id", [])[:int(rec.get("artistas_mb_por_disco", 2))]] if mb and d["mb"] else []
+        ids = [a for a in (d["mb"] or {}).get("artistas_id", []) if a not in sin_artista]          # N9.609: «Various Artists» no dice nada del disco
+        d["mb_artistas"] = [mb.artista(a) for a in ids[:int(rec.get("artistas_mb_por_disco", 2))]] if mb else []
         if solo_mixta and d["mb"]:
             etiquetas = [e for a in d["mb_artistas"] for e in (a.get("generos") or []) + (a.get("etiquetas") or [])
                          if normalizar(e) not in no_genero]
