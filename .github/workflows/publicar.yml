@@ -57,6 +57,7 @@ jobs:
           python -m scraper.web
           # N9.103-6.6: la web nunca pide data/discos.json (5 MB; es el índice completo del que salen inicio.json, base.json y anio/): se usa al generar y no se publica
           rm -f site/data/discos.json
+          python -m scraper.web --publicada         # N9.632: la hora de publicación, que se enseña en la web y sirve para avisar de que hay otra versión
       # N9.106-B4: una carga que pierde discos, reseñas o un año entero no llega a la web: se queda la que hay
       - name: Comprobar que no se han perdido datos frente a la web publicada
         if: ${{ !inputs.aceptar_menos }}

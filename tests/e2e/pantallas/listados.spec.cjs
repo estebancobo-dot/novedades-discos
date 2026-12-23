@@ -18,7 +18,7 @@ for (const caso of Object.keys(CASOS)) test(`${caso}: se ve bien en las cuatro v
       const discos = [...c.querySelectorAll('.tarjeta, .ranking-disco, .tabla-discos tbody tr, .discografia li')].filter(ve), barra = c.querySelector('.barra-lista'), botones = [...c.querySelectorAll('.vista-sel, .vistas-lista')].find(ve);
       const n = c.querySelector('.barra-lista > .b-n'), reales = DATOS.discos.filter(d => pasa(d)).length;
       const primero = discos.find(d => d.closest('section') === botones.closest('section'));
-      return { discos: discos.length, fotos: [...new Set(discos.map(d => Math.round(d.querySelector('.portada')?.getBoundingClientRect().width || 0)))], ancho: scrollX + document.documentElement.scrollWidth - innerWidth,
+      return { discos: discos.length, fotos: [...new Set(discos.filter(d => !d.closest('.carril, .protagonista') && !d.matches('.ranking-lista > li:first-child *, .mes-grupo + .rejilla > :first-child')).map(d => Math.round(d.querySelector('.portada')?.getBoundingClientRect().width || 0)))], ancho: scrollX + document.documentElement.scrollWidth - innerWidth,
         barra: barra ? Math.round(r(barra).height) : 0, cortado: barra ? [...barra.children].filter(x => !x.matches('.orden-vista, .vista-sel') && x.scrollWidth > x.clientWidth + 1 && getComputedStyle(x).display !== 'inline').length : 0,
         invade: primero ? Math.max(0, Math.round(r(botones).bottom - r(primero).top)) : 0, antes: primero ? Math.round(r(primero).top / Math.max(innerHeight, innerWidth < 760 && /iPhone/.test(navigator.userAgent) ? 762 : 0) * 100) : 0,
         dice: n && !n.textContent.includes('+') ? +n.textContent.replace(/\D/g, '') : null, reales,
@@ -31,6 +31,7 @@ for (const caso of Object.keys(CASOS)) test(`${caso}: se ve bien en las cuatro v
     expect.soft(m.cortado, `${vista}: textos cortados en la fila de los botones`).toBe(0);
     if (m.dice !== null) expect.soft(m.dice, `${vista}: el número de discos que dice`).toBeGreaterThanOrEqual(m.reales);
     if (isMobile) {
+      // N9.629: los destacados (a todo el ancho, el del mes) y los de las filas que se deslizan tienen su propio tamaño: estilos.spec.cjs
       const toca = { rejilla: (ancho - 12) / 2, grande: ancho, lista: 88, tabla: 44 }[vista];
       for (const w of m.fotos) expect.soft(Math.abs(w - toca), `${vista}: la foto mide ${w} px y toca ${Math.round(toca)}`).toBeLessThanOrEqual(3);
       expect.soft(m.barra, `${vista}: alto de la fila de los botones`).toBeLessThanOrEqual(56);
@@ -111,12 +112,12 @@ test('al recargar, una foto que falla antes de que llegue el código no da error
 });
 
 // N9.611 (mensaje 517): «Favorito» y «Un disco por artista» salían cortados por el borde, el texto del buscador también, y la portada de la ficha recortada. Las
-// únicas filas que se deslizan a propósito son los géneros (se difuminan), los accesos directos y las fotos de artistas parecidos.
+// únicas filas que se deslizan a propósito son los géneros (se difuminan), los accesos directos, las fotos de artistas parecidos y, desde N9.629, las filas de la portada (enseñan un trozo de la siguiente para que se vea que siguen).
 const cortados = page => page.evaluate(() => {
   const raiz = document.querySelector('dialog[open]') || document, malos = [];
   for (const e of raiz.querySelectorAll('button, a, select, label, input')) {
     const r = e.getBoundingClientRect();
-    if (r.width < 2 || r.height < 2 || r.left >= innerWidth || r.right <= 0 || !e.checkVisibility() || e.closest('.familias, .saltos, .a-pares')) continue;
+    if (r.width < 2 || r.height < 2 || r.left >= innerWidth || r.right <= 0 || !e.checkVisibility() || e.closest('.familias, .saltos, .a-pares, .carril, .lista-notas')) continue;
     if (r.right > innerWidth + 1 || r.left < -1) malos.push(`${(e.textContent || e.id).trim().slice(0, 30)} (${Math.round(r.left)} a ${Math.round(r.right)} de ${innerWidth})`);
   }
   const c = document.createElement('canvas').getContext('2d'), noCabe = (e, texto, flecha = 0) => { const s = getComputedStyle(e); c.font = s.font; return c.measureText(texto).width + flecha > e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); };

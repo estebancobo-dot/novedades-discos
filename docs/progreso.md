@@ -2,12 +2,12 @@
 
 **Qué sigue:** `python -m scraper.tareas --siguiente`. Enseña la tarea, qué documento leer antes y cómo se comprueba. La lista entera, en orden, está en `docs/tareas.md`.
 
-**Cierre de esta fase (mensaje 528).** Orden: (1) rediseño publicado y mirado en vivo: N9.611 a N9.614, N9.616 y N9.618; (2) web que falta: N9.615, N9.619 (sello con identificador) y después N9.617, N9.503 y N9.596;
+**Cierre de esta fase (mensaje 528).** Orden: (1) rediseño aceptado por el usuario: N9.629 a N9.634 (y N9.611 a N9.618); (2) web que falta: N9.615, N9.619 (sello con identificador) y después N9.617, N9.503 y N9.596;
 (3) datos, con **una sola carga al final y avisando antes**: N9.620, N9.603, N9.572, N0.27; (4) orden del código: N9.625, N9.623; (5) cierre: N9.621, N9.622, N9.626. Fuera de la fase: N9.101, N9.324 y N9.624 (base de datos y más años, «más adelante»),
 N9.562 (cuando el usuario dé la web por terminada) y las seis decisiones suyas. La fase siguiente revisa **todo** uno a uno, sin muestras al azar.
 
 **Mensaje 524 (23-dic):** no había modelo escrito. Ahora `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
-**Rediseño (mensajes 517 a 523): publicado el 23-dic a las 17:49 UTC y recorrido en vivo**; falta que el usuario lo acepte. También publicados la página del sello y seguir sellos (N9.617, N9.619) y el parpadeo (N9.615). `mutacion.yml` se lanza cuando esté en `main`.
+**Rediseño (mensajes 517 a 531):** el primero (23-dic, 17:49 UTC) **no lo aceptó el usuario** (mensaje 530: «casi igual que antes»; 531: faltaba comparar cada pantalla). El segundo sale de una comparativa medida (N9.634, `docs/web.md`): disco grande y filas que se deslizan, cuatro estilos a la vista (N9.630), sellos con portadas (N9.631), fecha y aviso de versión (N9.632) y fotos antes que datos (N9.633). **N9.629 a N9.634 siguen abiertas hasta que el usuario diga que lo acepta**, y la carga de datos, parada.
 Publicadas y comprobadas en vivo el 23-dic: fotos enteras y las dos flechas de volver iguales (N9.612, N9.616).
 
 **Hecho hoy:** repaso de todos los ficheros de código, configuración, procesos, documentos y pruebas (`data/revision_ficheros.yaml`); de 664 tareas abiertas a 45, cada una decidida con su motivo

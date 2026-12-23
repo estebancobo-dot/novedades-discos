@@ -134,7 +134,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       artistaUnaVez: t0 ? t0.querySelectorAll('.t-artista').length === 1 && !(t0.querySelector('.portada')?.textContent || '').trim() : false,
       meta: !!t0?.querySelector('.t-meta'),
       conNota: tarjetas.filter(t => t.dataset.nota).length, cajasNota: tarjetas.filter(t => t.querySelector('.nota-caja.verde, .nota-caja.amarillo, .nota-caja.rojo')).length,
-      serif: t0?.querySelector('.t-titulo') ? /serif/.test(getComputedStyle(t0.querySelector('.t-titulo')).fontFamily) && !/sans-serif\s*$/.test(getComputedStyle(t0.querySelector('.t-titulo')).fontFamily) : false,
+      serif: t0?.querySelector('.t-titulo') ? getComputedStyle(t0.querySelector('.t-titulo')).fontFamily.split(',')[0] !== getComputedStyle(document.body).fontFamily.split(',')[0] : false,
       semanaTexto: /Semana del \d+/.test(document.body.innerText), mesesFuera: !document.querySelector('#meses button') || !!document.querySelector('#meses')?.closest('#panel'),
       emojis: textosUI.filter(t => emoji.test(t)).length,
       proximosCompactos: !!document.querySelector('[data-seccion=proximos] .lista-compacta'),
@@ -160,7 +160,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   aceptacion(portada.titulo && portada.artista && portada.artistaUnaVez, 'tarjeta: título y artista, sin repetir el nombre', 'B2');
   aceptacion(portada.meta, 'tarjeta: fecha · estilo en una línea', 'B3');
   aceptacion(portada.conNota > 0 && portada.cajasNota === portada.conNota, `nota en cuadro de color en las tarjetas con nota (${portada.cajasNota} de ${portada.conNota})`, 'B4');
-  aceptacion(portada.serif, 'títulos con letra con remate', 'I1');
+  aceptacion(portada.serif, 'títulos con la letra propia del estilo elegido (N9.630)', 'I1');
   aceptacion(portada.emojis === 0, `sin emojis en la interfaz (${portada.emojis})`, 'I4');
   // y en el código de la web: ningún emoji en los textos que pinta (ficha, lo mejor, panel…)
   const emojisCodigo = (CODIGO_JS + fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8')
@@ -186,7 +186,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       verTodo: secciones.length > 0 && secciones.every(s => s.querySelector('h2 .ver-todo[href]')), nSecciones: secciones.length,
       unH2: secciones.every(s => s.querySelectorAll(':scope > h2').length === 1),
       separadas: secciones.every(s => parseFloat(getComputedStyle(s).marginTop) + parseFloat(getComputedStyle(s).marginBottom) >= 20),
-      jerarquia: fs('.t-titulo') > fs('.t-artista') && fs('.t-artista') >= fs('.t-meta') && fs('.marca') > fs('.t-titulo'),
+      jerarquia: fs('.carril .t-titulo') > fs('.carril .t-artista') && fs('.carril .t-artista') >= fs('.carril .t-meta') && fs('#irInicio') > fs('.carril .t-titulo') && fs('.protagonista .t-titulo') > fs('#irInicio'),
       tonos: [...tonos],
       identidad: /^(Cara A|Side A)$/.test(document.querySelector('.marca [data-i18n="marca"]')?.textContent.trim() || '') && !!document.querySelector('.marca svg.logo')
         && !!getComputedStyle(document.documentElement).getPropertyValue('--acento').trim(),
@@ -195,7 +195,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     };
   });
   comprobar(w1.verTodo && w1.nSecciones >= 3, `cada sección de la portada con "Ver todo ›" (${w1.nSecciones} secciones)`, 'A3');
-  comprobar(w1.identidad && portada.serif, 'identidad propia: nombre, logo, letra con remate y color de acento', 'A8');
+  comprobar(w1.identidad && portada.serif, 'identidad propia: nombre, logo, letra propia en los títulos y color de acento', 'A8');
   comprobar(w1.seguir > 0 && w1.seguirCompletos === w1.seguir, `"Discos a seguir": portada, frase de reseña y medio (${w1.seguirCompletos}/${w1.seguir})`, 'A10');
   comprobar(w1.interes, 'interés en puntos (1 a 5) en cada tarjeta', 'B5');
   comprobar(w1.tonos.length <= 1, `paleta sobria: un solo color de acento en la interfaz (tonos: ${w1.tonos.join(', ') || 'ninguno'})`, 'I2');
@@ -211,7 +211,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   // U10: las primeras tarjetas ya vienen en la página (sin esperar a los datos) y son las mismas que pinta la web
   const htmlInicial = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
   const diaHoy = (await p.evaluate(() => HOY)).slice(5).replace('-', '');       // N9.587: van escritas las de siete días; cuentan las de hoy
-  const escritas = [...htmlInicial.matchAll(/<button class="tarjeta"[^>]*data-dias="([^"]*)"[^>]*>.*?<div class="t-titulo">([^<]*)<.*?<\/button>/g)].filter(m => m[1].split(' ').includes(diaHoy));
+  const escritas = [...htmlInicial.matchAll(/<button class="tarjeta[^"]*"[^>]*data-dias="([^"]*)"[^>]*>.*?<div class="t-titulo">([^<]*)<.*?<\/button>/g)].filter(m => m[1].split(' ').includes(diaHoy));
   const previa = escritas.map(m => m[2]);
   const pintadas = await p.evaluate(n => [...document.querySelectorAll('[data-seccion="semana"] .t-titulo')].slice(0, n).map(e => e.innerHTML), previa.length);
   // (a principio de semana puede haber menos de 4 discos: el 22-dic eran 3 y estas pruebas cerraban la publicación por el calendario)
@@ -967,7 +967,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     `un mes se agrupa por día (${e10.botones} días, ${e10.secciones} pintados) y la línea de tiempo salta a la fecha`, 'E10');
   if (nombre === 'escritorio') {
     await p.goto(BASE, { waitUntil: 'networkidle' });
-    const cols = await p.evaluate(() => getComputedStyle(document.querySelector('.rejilla')).gridTemplateColumns.split(' ').length);
+    const cols = await p.evaluate(() => getComputedStyle(document.querySelector('.rejilla.carril')).gridTemplateColumns.split(' ').length);
     await p.locator('.tarjeta:has(img[src])').first().click();      // con portada: sin ella la ficha es a propósito de una columna (disco pequeño)
     await p.locator('dialog#ficha[open]:not([aria-busy]) h3').first().waitFor({ timeout: 10000 }).catch(() => {});
     const colsFicha = await p.evaluate(() => getComputedStyle(document.querySelector('dialog#ficha .f-cab')).gridTemplateColumns.split(' ').length);
@@ -1085,7 +1085,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   for (const [donde, tx] of textos) { const m = tx.match(/\$\{|\{(?:n|nombre|fecha|pct|dia|anio|mes|error|pos|mix|neg)\}|\bundefined\b|\bNaN\b/); if (m) restos.push(`${donde}: «${m[0]}»`); }
   comprobar(restos.length === 0, `en inglés no queda texto en español (${trozos.size} textos buscados en ${textos.length} pantallas${restos.length ? '; quedan: ' + restos.slice(0, 6).join(' | ') : ''})`, 'L5');
   // cambiar de idioma, que se recuerde al volver y que el enlace con ?lang= mande
-  await seccion(p, 'mia'); await p.selectOption('#idioma', 'es'); await seccion(p, 'novedades'); await p.waitForTimeout(400);
+  await seccion(p, 'novedades'); await p.click('#abrirAspecto'); await p.selectOption('#idioma', 'es'); await p.click('#cerrarAspecto'); await p.waitForTimeout(400);
   const cambio = await p.evaluate(() => ({ lang: document.documentElement.lang, h2: document.querySelector('[data-seccion="semana"] h2')?.textContent || '',
     marca: document.querySelector('.marca [data-i18n="marca"]')?.textContent.trim() }));
   comprobar(inicio.marca === 'Side A' && cambio.marca === 'Cara A' && inicio.logo && /Side A/.test(inicio.titulo), `nombre propio con logo: "${inicio.marca}" en inglés, "${cambio.marca}" en español`, 'L6');
@@ -3268,7 +3268,7 @@ if (corre('C')) {
     reqs.length = 0; await p.evaluate(() => scrollTo(0, 0)); await p.mouse.move(200, 400);
     for (let i = 0; i < 8; i++) { await p.mouse.wheel(0, 1000); await p.waitForTimeout(110); }
     await p.waitForTimeout(3000);
-    const fin = await p.evaluate(() => { let vis = 0, pint = 0; for (const c of document.querySelectorAll('#contenido .tarjeta[data-portada]')) { const r = c.getBoundingClientRect(); if (r.height < 20 || r.bottom < 0 || r.top > innerHeight) continue; vis++; const i = c.querySelector('img'); if (i && i.complete && i.naturalWidth > 0) pint++; } return { vis, pint }; });
+    const fin = await p.evaluate(() => { let vis = 0, pint = 0; for (const c of document.querySelectorAll('#contenido .tarjeta[data-portada]')) { const r = c.getBoundingClientRect(); if (r.height < 20 || r.bottom < 0 || r.top > innerHeight || r.left >= innerWidth || r.right <= 0) continue; vis++; const i = c.querySelector('img'); if (i && i.complete && i.naturalWidth > 0) pint++; } return { vis, pint }; });
     const dz = reqs.filter(u => /dzcdn/.test(u));
     comprobar(ini.conFoto - ini.perezosas <= 8 && ini.perezosas > 0 && fin.vis > 0 && fin.pint === fin.vis && (!dz.length || dz.every(u => /\.webp$/.test(u))) && !/data-src=/.test(appJs),
       `N9.504: ${ini.perezosas} de ${ini.conFoto} portadas con la carga perezosa del navegador; tras un scroll rápido (${reqs.length} peticiones) ${fin.pint} de ${fin.vis} visibles pintadas a los 3 s, Deezer en webp (${dz.length})`, 'X136');
@@ -3287,7 +3287,7 @@ if (corre('C')) {
     await listoN9(p2); await p2.click('#secMejor'); await p2.waitForTimeout(500);
     const b = await p2.evaluate(() => estado.orden); await c2.close();
     comprobar(a.orden === 'mejor' && (!a.sop || a.n >= 1) && b === 'mejor', `N9.94 (F7): al cambiar de sección con View Transitions (${a.sop ? 'soportadas' : 'no soportadas aquí'}) se usó ${a.n} vez/veces y sin ellas la sección cambia igual (${b})`, 'X137');
-    comprobar(/const VERSION = "v(1[3-9]|[2-9]\d)"/.test(swJs) && /js\\\/\[\\w-\]\+\\\.js\|styles\\\.css/.test(swJs) && /stale-while-revalidate/.test(swJs) && /<script src="js\/01-base\.js\?v=[0-9a-f]{8}"/.test(indexHtml) && /href="styles\.css\?v=[0-9a-f]{8}"/.test(indexHtml),
+    comprobar(/const VERSION = "v(1[3-9]|[2-9]\d)"/.test(swJs) && /js\\\/\[\\w-\]\+\\\.js\|letras\\\/\[\\w-\]\+\\\.woff2\|styles\\\.css/.test(swJs) && /stale-while-revalidate/.test(swJs) && /<script src="js\/01-base\.js\?v=[0-9a-f]{8}"/.test(indexHtml) && /href="styles\.css\?v=[0-9a-f]{8}"/.test(indexHtml),
       'N9.94 (F8): sw.js (v13 o más) sirve el cascarón de lo guardado y actualiza detrás, e index.html pide js/<tema>.js?v=<hash> y styles.css?v=<hash>', 'X137');
   }
   // X138 (N9.24): borde de campos ≥ 3:1 (WCAG 1.4.11), claro y oscuro; panel de filtros: lo de detrás no recibe el foco y al cerrar vuelve al botón; Tab cierra las sugerencias
@@ -3407,7 +3407,7 @@ if (corre('C')) {
         fs: Math.min(...[...document.querySelectorAll('.lista .t-cita, .lista .t-sello')].map(e => parseFloat(getComputedStyle(e).fontSize)), 99) }));
       comprobar(q.n >= 1 && q.desborde <= 0 && q.solapa === 0 && q.fs >= 13, `N9.101: en la lista (412 px) hay ${q.n} frases de crítica, sin desborde (${q.desborde}), sin texto fuera de la tarjeta (${q.solapa}) y letra ≥ 13 px (${q.fs})`, 'X150');
       // N9.555 (Rate Your Music): cuatro formas de ver con botones encima del listado, también en Lo mejor, y se recuerda la elegida
-      const medir = () => p.evaluate(() => { const c = [...document.querySelectorAll('#contenido .portada')].map(e => e.getBoundingClientRect()).filter(r => r.width).slice(0, 4), b = document.querySelector('#contenido .vista-sel').getBoundingClientRect();
+      const medir = () => p.evaluate(() => { const c = [...document.querySelectorAll('#contenido .portada')].filter(e => !e.closest('.ranking-lista > li:first-child, .mes-grupo + .rejilla > :first-child')).map(e => e.getBoundingClientRect()).filter(r => r.width).slice(0, 4), b = document.querySelector('#contenido .vista-sel').getBoundingClientRect();
         return { ancho: Math.round(c[0].width), fila: c.length > 1 && c[1].top >= c[0].bottom, desborde: document.documentElement.scrollWidth - innerWidth, pulsado: document.querySelector('#contenido [data-vista-sel]')?.value, toque: Math.round(Math.min(b.width, b.height)) }; });
       const RANGO = { rejilla: [180, 190, false], grande: [370, 390, true], lista: [86, 90, true], tabla: [40, 50, true] }, malas = [];
       for (const q of ['?desde=2000-01-01&lang=es', '?orden=mejor&lang=es']) for (const v of ['grande', 'lista', 'tabla', 'rejilla']) {
@@ -3646,12 +3646,12 @@ if (corre('B')) {
     const ctx = await ctxN9(412, { colorScheme: 'dark' }), p = await ctx.newPage(); await listoN9(p);
     const ver = () => p.evaluate(() => { const m = [...document.querySelectorAll('meta[name=theme-color]')].find(x => matchMedia(x.media).matches), v = getComputedStyle(document.documentElement).getPropertyValue('--fondo').trim();
       return { barra: m.content, fondo: v, bien: m.content === v, sel: document.querySelector('#tema').value }; });
-    const elegir = async v => { if (!await p.locator('#ajustes').isVisible()) await seccion(p, 'mia'); await p.selectOption('#tema', v); return ver(); };
+    const elegir = async v => { if (!await p.locator('#aspecto').isVisible()) await p.click('#abrirAspecto'); await p.selectOption('#tema', v); return ver(); };
     const auto = await ver(), claro = await elegir('light'); await p.reload({ waitUntil: 'commit' });
     const antes = await p.waitForFunction(() => document.body && getComputedStyle(document.body).backgroundColor).then(h => h.jsonValue());
     await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS); await p.waitForTimeout(300); const tras = await ver();
     await p.emulateMedia({ colorScheme: 'light' }); const oscuro = await elegir('dark'), vuelta = await elegir('auto');
-    comprobar(auto.fondo === '#14110f' && auto.bien && claro.fondo === '#f6f1ea' && claro.bien && antes === 'rgb(246, 241, 234)' && tras.fondo === '#f6f1ea' && tras.sel === 'light' && oscuro.fondo === '#14110f' && oscuro.bien && vuelta.fondo === '#f6f1ea' && vuelta.bien,
+    comprobar(auto.fondo === '#111111' && auto.bien && claro.fondo === '#ffffff' && claro.bien && antes === 'rgb(255, 255, 255)' && tras.fondo === '#ffffff' && tras.sel === 'light' && oscuro.fondo === '#111111' && oscuro.bien && vuelta.fondo === '#ffffff' && vuelta.bien,
       `N9.473: tema del móvil ${auto.fondo}, «Claro» ${claro.fondo} (barra ${claro.barra}), al recargar ${antes}, «Oscuro» ${oscuro.fondo} (barra ${oscuro.barra}) y vuelta al del móvil ${vuelta.fondo}`, 'X310');
     await ctx.close();
   }

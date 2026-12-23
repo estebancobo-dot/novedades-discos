@@ -33,7 +33,7 @@ let MIS_ARTISTAS = null;
 // (también los que sigues, G4)
 const misArtistas = () => MIS_ARTISTAS ??= new Set([...Object.values(MI_LISTA).map(x => norm(x.a)), ...Object.keys(local.get("siguiendo", {}))]);
 // N4.26: copia de seguridad de Mi música (lo que vive solo en este navegador): se guarda en un archivo y se recupera desde él
-const CLAVES_COPIA = ["milista", "siguiendo", "sellos", "servicio", "idioma", "vista", "tema"];
+const CLAVES_COPIA = ["milista", "siguiendo", "sellos", "servicio", "idioma", "vista", "tema", "estilo"];
 function copiaGuardar() {
   const datos = {};
   for (const k of CLAVES_COPIA) { const v = local.get(k, null); if (v !== null) datos[k] = v; }
@@ -179,7 +179,6 @@ function pintarSecciones() {
   const pagina = !!estado.artista, titulo = tituloPagina();      // N9.616: los índices y un sello también son páginas, y no tenían «←»
   $("#paginaBarra").hidden = !titulo;
   $("#abrirFiltros").hidden = !!titulo || !!estado.generos; $("#filtrosPagina").hidden = pagina;          // en la página del artista los filtros no hacen nada
-  $("#ajustes").hidden = s !== "mia" || !!titulo; if (!$("#ajustes").hidden) pintarSuscribir();
   $("#familias").hidden = !!titulo || !!estado.generos || (s === "mia" && !Object.keys(MI_LISTA).length); if (titulo) $("#rapidos").hidden = true;
   if (titulo) $("#tituloPagina").textContent = titulo;
   if (document.activeElement !== $("#q")) $(".cab").classList.remove("buscando");      // mientras se escribe, el campo sigue abierto
@@ -283,6 +282,7 @@ function aplicarTextos() {
   if (DATOS) {
     $("#actualizado").textContent = t("pie.actualizado", { n: DATOS.total ?? DATOS.discos.length, fecha: fechaLarga(DATOS.actualizado) });
     // N4.21: las cifras de la base (fuentes y listas anuales), solo si el índice las trae
+    pintarPublicada();
     if (DATOS.cifras) $("#actualizado").textContent += " · " + t("pie.cifras", { fuentes: FMT.num.format(DATOS.cifras.fuentes), listas: FMT.num.format(DATOS.cifras.listas) });
   }
 }
@@ -340,7 +340,10 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   const vacia = url && /^[0-9a-f]{6}$/.test(d.tono || "") ? `<div class="vacia tono" style="background:#${d.tono}" aria-hidden="true"></div>` : `<div class="vacia" aria-hidden="true"></div>`;
   const alt = d.portada_alt ? ` data-alt="${esc(d.portada_alt)}"` : "";
   let juego = grande ? null : srcsetPortada(url);
-  if (juego && tamanos === TAMANOS_GRANDE && url.includes("dzcdn.net")) juego += `, ${url.replace("/250x250-", "/800x800-").replace(/\.jpg$/, ".webp")} 800w`;
+  // con mala conexión, un tamaño menos de cada una (index.html hace lo mismo con las tarjetas ya escritas)
+  const enGrande = tamanos === TAMANOS_GRANDE || tamanos === TAMANOS_HEROE;
+  if (juego && !enGrande && redLenta() && url.includes("dzcdn.net")) juego = juego.replace(/, \S+ 500w$/, "");
+  if (juego && enGrande && !redLenta() && url.includes("dzcdn.net")) juego += `, ${url.replace("/250x250-", "/800x800-").replace(/\.jpg$/, ".webp")} 800w`;
   const srcset = juego ? ` srcset="${esc(juego)}" sizes="${tamanos}"` : "";
   const prioritaria = grande || PRIORITARIAS > 0;
   if (!grande && PRIORITARIAS > 0) PRIORITARIAS--;

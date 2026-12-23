@@ -67,10 +67,10 @@ test('con la letra del teléfono al doble, el menú de abajo y los botones sigue
   await page.locator('#abrirBuscar').click(); expect((await page.locator('#q').boundingBox()).width, 'el buscador se queda sin sitio').toBeGreaterThan(110);
 });
 
-test('cambiar el idioma y el tema: en Mi música, a un toque', async ({ page }) => {
+test('cambiar el idioma, el estilo y claro u oscuro: a un toque desde la cabecera', async ({ page }) => {
   const { toca, toques } = await abrir(page);
-  await toca(page.locator('#btnLista')); expect(toques()).toBe(1);
-  for (const s of ['#idioma', '#tema']) await expect(page.locator(s)).toBeInViewport({ ratio: 0.95 });
+  await toca(page.locator('#abrirAspecto')); expect(toques()).toBe(1);
+  for (const s of ['[data-poner-estilo="fanzine"]', '#idioma', '#tema']) await expect(page.locator(s)).toBeInViewport({ ratio: 0.95 });
   await page.locator('#tema').selectOption('dark'); await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   const otro = (await page.evaluate(() => document.documentElement.lang)) === 'es' ? 'en' : 'es';
   await page.locator('#idioma').selectOption(otro); await expect(page.locator('html')).toHaveAttribute('lang', otro);

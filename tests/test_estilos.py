@@ -1,0 +1,75 @@
+"""Mensaje 530: los cuatro estilos (contraste y colores de la barra), la hora de publicación y los sellos con portadas."""
+import json
+import re
+
+import pytest
+
+from scraper.web import buscar, comun, portadas, previa
+
+CSS = open(comun.ruta("site/styles.css"), encoding="utf-8").read()
+HTML = open(comun.ruta("site/index.html"), encoding="utf-8").read()
+ESTILOS = dict(re.findall(r'(\w+):\[("#\w+","#\w+","\w+")\]', HTML))
+
+
+def colores(estilo: str, modo: str) -> dict[str, str]:
+    i = CSS.index(f'[data-estilo="{estilo}"] {{')
+    return dict(re.findall(rf"--{modo}-([\w-]+): (#\w{{6}})", CSS[i:CSS.index("}", i)]))
+
+
+def contraste(a: str, b: str) -> float:
+    def luz(c: str) -> float:
+        v = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        v = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in v]
+        return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
+    x, y = sorted((luz(a), luz(b)), reverse=True)
+    return (x + .05) / (y + .05)
+
+
+@pytest.mark.parametrize("modo", "co")
+@pytest.mark.parametrize("estilo", ["revista", "vinilo", "escenario", "fanzine"])
+def test_cada_estilo_se_lee(estilo, modo):
+    """WCAG AA: 4,5 en los textos y 3 en el borde de los campos, sobre los dos fondos."""
+    c = colores(estilo, modo)
+    for texto, minimo in (("tinta", 4.5), ("tinta-suave", 4.5), ("acento", 4.5), ("country", 4.5), ("hardrock", 4.5), ("borde-campo", 3)):
+        for fondo in ("fondo", "superficie"):
+            assert contraste(c[texto], c[fondo]) >= minimo, (texto, fondo)
+    assert contraste(c["acento-tinta"], c["acento"]) >= 4.5
+
+
+def test_la_barra_del_navegador_lleva_el_color_de_su_estilo():
+    assert set(ESTILOS) == {"revista", "vinilo", "escenario", "fanzine"}
+    for e, v in ESTILOS.items():
+        claro, oscuro, letra = json.loads(f"[{v}]")
+        assert (claro, oscuro) == (colores(e, "c")["fondo"], colores(e, "o")["fondo"])
+        assert f"letras/{letra}.woff2" in CSS and open(comun.ruta(f"site/letras/{letra}.woff2"), "rb").read(4) == b"wOF2"
+
+
+def test_la_hora_de_publicacion_va_en_la_pagina_y_en_version_json(tmp_path):
+    (tmp_path / "index.html").write_text('<meta name="publicada" content=""><p>x</p>', encoding="utf-8")
+    previa.marcar_publicada(str(tmp_path), "2026-12-24T09:30:00Z")
+    previa.marcar_publicada(str(tmp_path), "2026-12-25T09:30:00Z")
+    assert (tmp_path / "index.html").read_text(encoding="utf-8") == '<meta name="publicada" content="2026-12-25T09:30:00Z"><p>x</p>'
+    assert json.loads((tmp_path / "version.json").read_text()) == {"publicada": "2026-12-25T09:30:00Z"}
+    assert '<meta name="publicada" content="">' in HTML                # en el código va vacía: la pone la publicación
+    pasos = open(comun.ruta(".github/workflows/publicar.yml"), encoding="utf-8").read()
+    assert pasos.index("python -m scraper.web --publicada") < pasos.index("upload-pages-artifact")
+
+
+def test_sellos_con_sus_portadas_mas_conocidas(tmp_path):
+    (tmp_path / "data").mkdir()
+    ds = [{"id": f"a{i}", "sello": "Grande Records", "portada": f"dz:{i}", "fama": i} for i in range(6)]
+    ds += [{"id": "lenta", "sello": "Grande Records", "portada": "caa:1", "fama": 98}, {"id": "b", "sello": "GRANDE RECORDS", "portada": None, "fama": 99}, {"id": "c", "sello": "Chico", "portada": None}, {"id": "d", "sello": None, "portada": "dz:9"}]
+    buscar.fichero_sellos(str(tmp_path), ds)
+    assert json.loads((tmp_path / "data/sellos.json").read_text()) == {"Grande Records": ["dz:5", "dz:4", "dz:3", "dz:2"]}
+
+
+def test_el_protagonista_de_la_previa_es_el_primero_de_cada_dia(tmp_path):
+    (tmp_path / "index.html").write_text("<!-- previa:inicio --><!-- previa:fin -->", encoding="utf-8")
+    ds = [{"id": f"d{i}", "titulo": f"T{i}", "artista": f"A{i}", "fecha": "2026-12-21", "fama": 90 - i, "portada": f"https://cdn-images.dzcdn.net/images/cover/{i:032x}/250x250-000000-80-0-0.jpg",
+           "tono": "102030", "subgeneros": [], "familias": []} for i in range(5)]
+    previa._previa_portada(str(tmp_path), ds, "2026-12-22", 5)
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    grande, fila = html.split('<div class="rejilla carril">')
+    assert re.findall(r'data-id="(\w+)"', grande) == ["d0"] and "con-ambiente" in grande and "/56x56-" in grande and "800w" in grande and portadas.TAMANOS_HEROE in grande
+    assert re.findall(r'data-id="(\w+)"', fila) == ["d1", "d2", "d3"] and "con-ambiente" not in fila and html.count('fetchpriority="high"') == 1
+    assert portadas.TAMANOS_HEROE in open(comun.ruta("site/js/03-listado.js"), encoding="utf-8").read()

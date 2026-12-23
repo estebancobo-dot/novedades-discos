@@ -285,7 +285,7 @@ const ICO_VOLVER = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><pat
 function abrirEsqueleto(dlg, id, d) {
   const linea = (w, h = 14) => `<div style="height:${h}px;width:${w}%;border-radius:7px;background:var(--linea);margin:14px 0"></div>`;
   dlg.innerHTML = `<div class="f-barra"><button class="f-cerrar volver" aria-label="${t("nav.atras")}">${ICO_VOLVER}</button><span class="f-barra-titulo">${d ? esc(d.titulo) : ""}</span></div>
-    <div class="f-cab"><div class="f-portada${d?.portada ? "" : " sin"}">${d ? portadaHTML(d, true) : `<div class="vacia" aria-hidden="true"></div>`}</div>
+    <div class="f-cab con-ambiente"${tonoDe(d, true)}><div class="f-portada${d?.portada ? "" : " sin"}">${d ? portadaHTML(d, true) : `<div class="vacia" aria-hidden="true"></div>`}</div>
       <div class="f-id">${d ? `<h1 id="fichaTitulo" class="f-titulo"${LE()}>${esc(d.titulo)}</h1><p class="de-artista">${t("ficha.de")} ${esc(d.artista)}</p>` : ""}</div></div>
     <div class="f-cuerpo" aria-busy="true">${linea(40, 18)}${linea(90)}${linea(75)}${linea(85)}${linea(60)}</div>`;
   dlg.dataset.id = id; dlg.dataset.esqueleto = "1";
@@ -346,7 +346,7 @@ async function abrirFicha(id) {
       <span class="f-barra-titulo">${esc(d.titulo)}</span>
       ${pos >= 0 ? `<div class="f-nav"><button id="fAnterior" aria-label="${t("ficha.anterior")}" title="${t("ficha.anterior")}"${pos > 0 ? "" : " disabled"}>‹</button><button id="fSiguiente" aria-label="${t("ficha.siguiente")}" title="${t("ficha.siguiente")}"${pos < NAV_FICHA.length - 1 ? "" : " disabled"}>›</button></div>` : ""}
     </div>
-    <div class="f-cab">
+    <div class="f-cab con-ambiente"${tonoDe(d, true)}>
       <div class="f-portada${d.portada ? "" : " sin"}">${portadaHTML(d, true)}</div>
       <div class="f-id">
         <nav class="migas" aria-label="${t("ficha.migas")}"><button class="enlace-filtro" data-migas-artista>${esc(d.artista)}</button><span aria-hidden="true">/</span><span>${esc(d.titulo)}</span></nav>

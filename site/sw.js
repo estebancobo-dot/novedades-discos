@@ -2,7 +2,7 @@
 // N9.94 (F8): el «cascarón» (página, código, estilos, textos, iconos) se sirve al instante de lo guardado y se actualiza detrás (stale-while-revalidate):
 // pasados los 10 min de caché de GitHub Pages la recarga ya no espera una ida y vuelta por archivo. index.html lleva js/<tema>.js?v=<hash> y styles.css?v=<hash>
 // (scraper/web.py), así que una página guardada pide siempre los archivos con los que se publicó: nunca se mezclan versiones.
-const VERSION = "v20";
+const VERSION = "v21";
 // N9.106-C6 y N9.503: portadas propias (img/… y las AVIF de portadas-<año>, en el mismo dominio) «caché primero» en su propia caché, con tope de 1.200 (se descartan las más antiguas); sobreviven a las versiones del cascarón.
 const PORTADAS = "portadas-v1", TOPE_PORTADAS = 1200;
 let GUARDADAS = 0;
@@ -40,12 +40,12 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.endsWith("/version.json")) return;      // N9.632: la versión publicada se pregunta siempre a la red
   // Mensaje 506: hoja vacía que tarda aposta: mientras falta, el navegador deja en pantalla lo de antes de recargar (guion de index.html, que la quita al estar listo)
   if (url.pathname.endsWith("/espera.css")) { e.respondWith(new Promise(ok => setTimeout(() => ok(new Response("", { headers: { "content-type": "text/css", "cache-control": "no-store" } })), 1200))); return; }
   if (/\/(img|portadas-\d+\/p)\/.+\.(avif|webp|jpe?g|png)$/.test(url.pathname) && e.request.destination === "image") { e.respondWith(portadaPropia(e)); return; }
   // N9.74/N9.94: el cascarón se sirve de lo guardado y se actualiza detrás. La página («./» o index.html) se busca sin la cadena de consulta (?lang=…, ?artista=…).
-  const cascaron = /\/(i18n\/[a-z]+\.json|icono-\d+\.png|manifest\.webmanifest|js\/[\w-]+\.js|styles\.css)$/.test(url.pathname) || /\/(index\.html)?$/.test(url.pathname) && !/\/d\/|\/artista\//.test(url.pathname);
+  const cascaron = /\/(i18n\/[a-z]+\.json|icono-\d+\.png|manifest\.webmanifest|js\/[\w-]+\.js|letras\/[\w-]+\.woff2|styles\.css)$/.test(url.pathname) || /\/(index\.html)?$/.test(url.pathname) && !/\/d\/|\/artista\//.test(url.pathname);
   if (cascaron) {
     const clave = /\/(index\.html)?$/.test(url.pathname) ? new Request(url.origin + url.pathname) : e.request;
     e.respondWith(caches.open(VERSION).then(c => c.match(clave).then(guardado => {

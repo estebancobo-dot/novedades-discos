@@ -14,7 +14,7 @@ from ..config import cargar_yaml
 from ..consolidar import publicables
 from . import comun
 from .artistas import _paginas_artista
-from .buscar import ficheros_buscar, ficheros_canciones, ficheros_nombres
+from .buscar import fichero_sellos, ficheros_buscar, ficheros_canciones, ficheros_nombres
 from .sellos import finales_de, nombres_de_sello
 from .generos import ficheros_genero
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo
@@ -27,7 +27,7 @@ from .niveles import ids_con, normalizar
 from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
 from .portadas import _portadas, compactar, compactar_portada, es_nuestra, hosts_imagen, portada_permitida, tono
-from .previa import _precargar_portadas, _previa_portada, _versionar_shell, regenerar_previa
+from .previa import _precargar_portadas, _previa_portada, _versionar_shell, marcar_publicada, regenerar_previa
 from ..portadas import hacer_miniaturas
 from ..resenas import cargar_medios, deduplicar_medios
 from .resenas import cita, es_destacado, etiquetas_visibles, listas_con_foto, listas_por_medio, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
@@ -104,6 +104,8 @@ def ficheros_top(base: str, indice: list[dict], familias, anios: list[str], maxi
 
 
 def main():
+    if "--publicada" in sys.argv:
+        return print("web publicada:", marcar_publicada())
     if "--previa" in sys.argv:
         return regenerar_previa()
     config = cargar_config()
@@ -275,6 +277,7 @@ def main():
                       int((cfg_web.get("ficha_relacionados") or {}).get("mismo_artista", 20)), ids_con(salida, hoy_n, niv, "ficha_json"))
     buscador = ficheros_buscar(base, indice, cfg_web.get("buscar"))
     ficheros_nombres(base, salida, senales, famas, buscador["letras"])          # N9.491
+    fichero_sellos(base, indice, int(cfg_web.get("sellos_con_fotos", 300)))
     buscador["canciones"] = ficheros_canciones(base, salida, buscador["letras"], int((cfg_web.get("buscar") or {}).get("canciones_max", 400)))          # N9.563
     cuentas = ficheros_genero(base, indice)
     ficheros_top(base, indice, familias, [a for a, i in mejores.items() if i["tipo"] == "discos"], int((cfg_web.get("ranking_max") or {}).get("anio") or 100))

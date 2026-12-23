@@ -196,7 +196,27 @@ function eventosCabecera() {
     irSeccion("explorar"); if (de === "sello") { estado.generos = "sellos"; actualizar(); } };
   $("#btnDest").onclick = () => { estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); };
 }
-// fechas rápidas, logo, leyenda, tema e idioma
+// N9.632: cuándo se publicó la web y si ya hay otra. La página y los datos salen de lo guardado en el móvil (sw.js): lo recién publicado no se veía hasta la siguiente visita, sin decirlo
+const PUBLICADA = () => document.querySelector('meta[name="publicada"]').content;
+const VERSION_WEB = { mirada: 0, hay: false };
+function pintarPublicada() {
+  const p = PUBLICADA(), texto = p ? t("version.publicada", { fecha: new Date(p).toLocaleString(LANG, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) }) : "";
+  $("#publicada").textContent = $("#publicadaPie").textContent = texto; $("#publicada").hidden = $("#publicadaPie").hidden = !texto;
+}
+async function hayVersionNueva() {
+  VERSION_WEB.mirada = Date.now();
+  try { const r = await fetch("version.json?" + Date.now(), { cache: "no-store" }); return r.ok && (await r.json()).publicada > PUBLICADA(); } catch (e) { return false; }      // sin red: ya se mirará
+}
+async function ponerVersionNueva() {      // fuera lo guardado, menos las fotos, y a cargar de nuevo
+  try { for (const k of await caches.keys()) if (!k.startsWith("portadas-")) await caches.delete(k); } catch (e) { /* modo privado: no hay nada guardado */ }
+  location.reload();
+}
+function vigilarVersion() {
+  if (!PUBLICADA()) return;      // en local y en las pruebas la página no lleva fecha
+  const mirar = async () => { if (!VERSION_WEB.hay && Date.now() - VERSION_WEB.mirada > 3e5 && document.visibilityState === "visible" && await hayVersionNueva()) { VERSION_WEB.hay = true; pintarAvisos(); } };
+  setTimeout(mirar, 1500); setInterval(mirar, 9e5); document.addEventListener("visibilitychange", mirar);
+}
+// fechas rápidas, logo, leyenda, aspecto e idioma
 function eventosAjustes() {
   iniciarCopia();
   $("#rapidos").onclick = $("#rapidosPanel").onclick = e => {
@@ -222,6 +242,28 @@ function eventosAjustes() {
   $("#leyenda").addEventListener("click", e => { if (e.target === $("#leyenda")) $("#leyenda").close(); });
   // N9.473: tema claro, oscuro o el del móvil; `ponerTema` está en index.html porque corre antes de pintar
   $("#tema").value = local.get("tema", "auto"); $("#tema").onchange = e => { local.set("tema", e.target.value); ponerTema(e.target.value); };
+  // N9.630: el estilo. La letra se baja antes de cambiar: con `font-display: optional`, si no está lista al pintar no entra hasta la siguiente visita
+  const hoja = $("#aspecto"), estilos = [...hoja.querySelectorAll("[data-poner-estilo]")];
+  const marcarEstilo = () => estilos.forEach(b => { const si = b.dataset.ponerEstilo === document.documentElement.dataset.estilo; b.setAttribute("aria-checked", si); b.tabIndex = si ? 0 : -1; });
+  const elegirEstilo = async b => {
+    const e = b.dataset.ponerEstilo; local.set("estilo", e); b.focus();
+    try { await Promise.race([document.fonts.load(`700 20px ${getComputedStyle(b).getPropertyValue("--titulos").split(",")[0]}`), new Promise(r => setTimeout(r, 1500))]); } catch (x) { /* sin letra propia: la del aparato */ }
+    if (local.get("estilo", "") === e) { ponerEstilo(e); marcarEstilo(); }
+  };
+  hoja.querySelector(".estilos").onclick = e => { const b = e.target.closest("[data-poner-estilo]"); if (b) elegirEstilo(b); };
+  hoja.querySelector(".estilos").onkeydown = e => {      // un grupo de opciones: se cambia con las flechas
+    const paso = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!paso) return;
+    e.preventDefault(); elegirEstilo(estilos[(estilos.indexOf(document.activeElement) + paso + estilos.length) % estilos.length]);
+  };
+  marcarEstilo();
+  $("#abrirAspecto").onclick = async () => {      // cada muestra, con su letra de verdad: se bajan al abrir la hoja (unos 130 KB), no antes
+    await Promise.race([Promise.all(estilos.map(b => document.fonts.load(`700 20px ${getComputedStyle(b).getPropertyValue("--titulos").split(",")[0]}`))).catch(() => {}), new Promise(r => setTimeout(r, 400))]);
+    pintarSuscribir(); hoja.showModal(); abrirCapa(() => hoja.close());
+  };
+  hoja.addEventListener("close", dejarCapa);
+  $("#cerrarAspecto").onclick = () => hoja.close();
+  hoja.addEventListener("click", e => { if (e.target === hoja) hoja.close(); });
+  $("#buscarVersion").onclick = async () => { if (await hayVersionNueva()) ponerVersionNueva(); else toast(t("version.al_dia")); };
   // idioma: se guarda la elección; con el panel o una ficha abiertos, se repintan en el idioma nuevo
   $("#idioma").onchange = async e => {
     const l = e.target.value; local.set("idioma", l);
@@ -283,6 +325,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     if (estado.orden === "mejor" && !DATOS.mejores?.[estado.anio]) estado.anio = anioPorDefecto();   // enlace sin año (o con uno sin datos)
 
     eventos(); actualizar();
+    vigilarVersion();
     if (typeof iniciarNovedadesArtistas === "function") iniciarNovedadesArtistas();      // N9.118 / N9.106-C11 (09-novedades-artistas.js)
     // N9.482: el año entero (722 KB) ya no se baja «por si acaso» al bajar por la lista: competía con las portadas justo al hacer scroll, y en iPhone siempre
     // (Safari no dice la velocidad de la conexión). Se pide solo cuando hace falta (aniosNecesarios).

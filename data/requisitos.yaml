@@ -409,7 +409,7 @@ requisitos:
   comprobaciones:
   - web:B1
 - id: B2
-  texto: Título del disco (letra con remate) y artista debajo, sin repetir el nombre
+  texto: Título del disco (con la letra del estilo elegido) y artista debajo, sin repetir el nombre
   origen: lista de requisitos del 28-nov-2026
   capa: web
   comprobaciones:
@@ -710,7 +710,7 @@ requisitos:
   comprobaciones:
   - rss_y_calendarios
 - id: I1
-  texto: Títulos con letra con remate; datos con letra sin remate
+  texto: "Títulos con la letra propia del estilo elegido (con remate en Vinilo; mensaje 530: elegir entre estilos); datos con letra sin remate"
   origen: lista de requisitos del 28-nov-2026
   capa: web
   comprobaciones:

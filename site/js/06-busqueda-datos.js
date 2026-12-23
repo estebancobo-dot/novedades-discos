@@ -552,9 +552,14 @@ let INICIO_PENDIENTE = false, INICIO_PROMESA = null;
 // N9.102-4.9: `inicio.json` lleva solo las últimas semanas y lo próximo (primera pantalla ≤ 150 KB); el resto de la ventana de inicio está en `inicio_resto.json`
 let RESTO_PENDIENTE = false, RESTO_PROMESA = null;
 const enVentana = d => !DATOS.desde_primera || d.fecha >= DATOS.desde_primera;      // lo que la portada calcula (destacados, under the radar) no cambia cuando llega el resto
-function cargarResto() {
+// N9.633: el resto de la ventana (300 KB) se pedía a la vez que las fotos y con mala conexión les quitaba el sitio: en un género, la primera pantalla tardaba 4,2 s. Primero las fotos que se ven (como mucho 2,5 s)
+let SIN_ESPERAR = null;      // quien llega abajo del todo ya quiere el resto: no espera a las fotos
+const fotosVistas = () => { const v = pideResto() ? [] : [...document.querySelectorAll("#contenido img")].filter(i => !i.complete && i.getBoundingClientRect().top < innerHeight);
+  return v.length ? Promise.race([new Promise(r => { SIN_ESPERAR = r; }), Promise.all(v.map(i => new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); }))), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve(); };
+function cargarResto(ya) {
   if (!RESTO_PENDIENTE) return Promise.resolve();
-  RESTO_PROMESA ??= fetch("data/inicio_resto.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  if (ya === true) SIN_ESPERAR?.();
+  RESTO_PROMESA ??= (ya === true ? Promise.resolve() : fotosVistas()).then(() => fetch("data/inicio_resto.json")).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(x => { mezclarDiscos(x.discos, true); RESTO_PENDIENTE = false; totalTabla(); })
     .catch(() => { RESTO_PENDIENTE = false; anotarFallo("resto"); });         // sin él, se sigue con lo que hay
   return RESTO_PROMESA;

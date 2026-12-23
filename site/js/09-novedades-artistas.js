@@ -54,6 +54,8 @@ function pintarAvisos() {
     p.querySelector(".aviso-cerrar").onclick = () => cerrar(k);
     c.appendChild(p); return p;
   };
+  if (VERSION_WEB.hay && !hecho("version"))
+    fila("version", `<span>${esc(t("version.hay"))}</span>`, ` <button type="button" data-version-nueva>${esc(t("version.actualizar"))}</button>`).querySelector("[data-version-nueva]").onclick = ponerVersionNueva;
   if (AVISO_FALLO.hay && AVISO_FALLO.cerrado !== FALLOS.size) {      // N9.533
     const p = fila("fallo", `<span>${esc(t("aviso.fallo"))}</span>`, ` <button type="button" data-reintentar-carga>${esc(t("estado.reintentar"))}</button>`);
     p.querySelector(".aviso-cerrar").onclick = () => { AVISO_FALLO.cerrado = FALLOS.size; pintarAvisos(); };
