@@ -4563,7 +4563,14 @@
 "Bear's Sonic Journals: You're Doin' Fine": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-14"
+"fecha": "2026-12-23",
+"v": 2
+},
+"Before I Crash Out": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2026-12-23",
+"v": 2
 },
 "Before I Forget (The Kid Laroi album)": {
 "agregadas": {
@@ -8692,6 +8699,54 @@
 "fecha": "2026-12-23",
 "v": 2
 },
+"Cruel World (album)": {
+"agregadas": {
+"ADM": "7.8/10",
+"MC": "80/100"
+},
+"criticas": [
+{
+"autor": "Ben Tipple",
+"fecha": "10 April 2026",
+"medio": "DIY",
+"nota": "4/5",
+"titulo": "Album Review: Holly Humberstone - Cruel World",
+"url": "https://diymag.com/review/album/holly-humberstone-cruel-world"
+},
+{
+"autor": "Rachel Aroesti",
+"fecha": "8 April 2026",
+"medio": "The Guardian",
+"nota": "4/5",
+"titulo": "Holly Humberstone: Cruel World review – Taylor Swift fave trades gothic melancholy for pop glow-up",
+"url": "https://www.theguardian.com/music/2026/apr/10/holly-humberstone-cruel-world-review"
+},
+{
+"autor": "Will Richards",
+"medio": "Rolling Stone UK",
+"nota": "5/5",
+"titulo": "Holly Humberstone 'Cruel World' review: simply sublime songwriting",
+"url": "https://www.rollingstone.co.uk/music/holly-humberstone-cruel-world-album-review-60230/"
+},
+{
+"autor": "Andy Von Pip",
+"fecha": "10 April 2026",
+"medio": "Under the Radar",
+"nota": "8.5/10",
+"titulo": "Holly Humberstone - Cruel World",
+"url": "https://www.undertheradarmag.com/reviews/cruel_world"
+},
+{
+"autor": "Matt Young",
+"medio": "The Line of Best Fit",
+"nota": "6/10",
+"titulo": "Holly Humberstone somewhat entrances on Cruel World",
+"url": "https://www.thelineofbestfit.com/albums/holly-humberstone-cruel-world-partially-entrances"
+}
+],
+"fecha": "2026-12-23",
+"v": 2
+},
 "Cruel World of Dreams and Fears": {
 "agregadas": {},
 "criticas": [],
@@ -11873,7 +11928,8 @@
 "Dua Lipa - Live from Mexico": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-04"
+"fecha": "2026-12-23",
+"v": 2
 },
 "Dumb (album)": {
 "agregadas": {},
@@ -19452,6 +19508,12 @@
 ],
 "fecha": "2026-12-07"
 },
+"Hotel Rock Bottom": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2026-12-23",
+"v": 2
+},
 "Hotel Usona": {
 "agregadas": {},
 "criticas": [],
@@ -23827,6 +23889,12 @@
 ],
 "fecha": "2026-12-07"
 },
+"Kleinkunst (album)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2026-12-23",
+"v": 2
+},
 "Konnakol (album)": {
 "agregadas": {},
 "criticas": [],
@@ -25329,6 +25397,12 @@
 "fecha": "2026-12-23",
 "v": 2
 },
+"Locked In (mixtape)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2026-12-23",
+"v": 2
+},
 "Locket (album)": {
 "agregadas": {
 "ADM": "6.7/10",
@@ -25748,6 +25822,12 @@
 "v": 2
 },
 "Longing (Pete Murray album)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2026-12-23",
+"v": 2
+},
+"Look Outside Your Window": {
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-23",
@@ -26533,6 +26613,12 @@
 "fecha": "2026-12-04"
 },
 "Love Is the New Gangsta": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2026-12-23",
+"v": 2
+},
+"Love Songs (Don Walker album)": {
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-23",
@@ -37075,7 +37161,8 @@
 "SKZ-Replay 2026 Pt.2": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-13"
+"fecha": "2026-12-23",
+"v": 2
 },
 "Sable, Fable": {
 "agregadas": {
@@ -37307,6 +37394,12 @@
 }
 ],
 "fecha": "2026-12-07"
+},
+"Same Difference (Swae Lee album)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2026-12-23",
+"v": 2
 },
 "Same Sun / Same Sky": {
 "agregadas": {},
@@ -40658,6 +40751,12 @@
 }
 ],
 "fecha": "2026-12-04"
+},
+"Stockholm Syndrome (Fishbone album)": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2026-12-23",
+"v": 2
 },
 "Stoned Cowboys": {
 "agregadas": {},
@@ -49404,6 +49503,12 @@
 }
 ],
 "fecha": "2026-12-07"
+},
+"Waiting for the Day: Artist Sessions": {
+"agregadas": {},
+"criticas": [],
+"fecha": "2026-12-23",
+"v": 2
 },
 "Wakas at Simula": {
 "agregadas": {},
