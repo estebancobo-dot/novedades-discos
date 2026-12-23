@@ -221,6 +221,13 @@
 "n": "Al Basile",
 "score": 100
 },
+"alan jackson": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "7291957b-c463-4275-a41c-a104c9e2337f",
+"n": "Alan Jackson",
+"score": 100
+},
 "alex henley": {
 "confianza": 1.0,
 "f": "2026-12-22",
@@ -326,6 +333,20 @@
 "m": null,
 "n": "Allison August"
 },
+"allison preisinger": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "be3d1573-f9a9-49ea-a5ed-fd61d7e16cc6",
+"n": "Allison Preisinger",
+"score": 100
+},
+"alyssa and wayne brewer": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "87067fb4-49de-4c40-89ab-1daa16caf870",
+"n": "Alyssa and Wayne Brewer",
+"score": 100
+},
 "alyssa hankey": {
 "confianza": 1.0,
 "f": "2026-12-22",
@@ -430,6 +451,13 @@
 "m": null,
 "n": "AMY LEACH AND ALASDAIR PAUL"
 },
+"amy martin": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "9eaec52c-9bb9-486b-b3b8-2a897bb833ba",
+"n": "Amy Martin",
+"score": 100
+},
 "amy ryan band": {
 "f": "2026-12-22",
 "m": null,
@@ -469,6 +497,13 @@
 "f": "2026-12-22",
 "m": "d8e389ed-853f-4855-a613-cd6484c27c01",
 "n": "Andres Roots",
+"score": 100
+},
+"andrew combs": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "cbaccae7-a7cb-47b6-bc5f-d50379611139",
+"n": "Andrew Combs",
 "score": 100
 },
 "andrew duncanson featuring michael peloquin": {
@@ -563,6 +598,13 @@
 "f": "2026-12-22",
 "m": "636dc191-a299-4a6e-b5c1-5d4893c624ce",
 "n": "Anne Richmond Boston",
+"score": 100
+},
+"annie bosko": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "9b903513-9eb7-43a0-be31-7f27de7ded0f",
+"n": "Annie Bosko",
 "score": 100
 },
 "antennas": {
@@ -661,6 +703,11 @@
 "m": "0bd492d0-55a8-4305-aad0-f217ca3d1543",
 "n": "Aspen Creek",
 "score": 100
+},
+"at": {
+"f": "2026-12-23",
+"m": null,
+"n": "@ (AT)"
 },
 "ataraxia": {
 "confianza": 1.0,
@@ -771,6 +818,13 @@
 "f": "2026-12-22",
 "m": "1d05c8ae-c446-4705-b6db-76a2fd1c1097",
 "n": "Backline",
+"score": 100
+},
+"backyard tire fire": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "9b4e77ff-8b84-4f05-91c0-b0cc06b5ac77",
+"n": "Backyard Tire Fire",
 "score": 100
 },
 "bad influence": {
@@ -1006,6 +1060,11 @@
 "f": "2026-12-23",
 "m": "9c7e3ae6-5511-4d2a-9069-126a6bb93013",
 "n": "Ben Poole"
+},
+"ben rice and the pdx hustle": {
+"f": "2026-12-23",
+"m": null,
+"n": "Ben Rice & The PDX Hustle"
 },
 "ben sollee": {
 "confianza": 0.95,
@@ -1435,6 +1494,13 @@
 "m": "874b3a85-db6e-49f2-b8bf-747ca5c10d27",
 "n": "Book of Love"
 },
+"book spirit": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "4799ef17-8c5a-409c-8553-716430d471b7",
+"n": "Book/Spirit",
+"score": 100
+},
 "bootstrap boys": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -1472,6 +1538,13 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Brad Wolfe & the Moon"
+},
+"bradley gaskin": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "80f73e04-0558-46b9-8170-6ca41118e115",
+"n": "Bradley Gaskin",
+"score": 100
 },
 "brandon jane": {
 "confianza": 0.95,
@@ -1983,6 +2056,11 @@
 "n": "Charlotte Morris",
 "score": 100
 },
+"charlotte smith and david clifton": {
+"f": "2026-12-23",
+"m": null,
+"n": "CHARLOTTE SMITH & DAVID CLIFTON"
+},
 "chasen wayne": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -2280,6 +2358,11 @@
 "f": "2026-12-23",
 "m": null,
 "n": "CocoLarosa"
+},
+"cody bolden": {
+"f": "2026-12-23",
+"m": null,
+"n": "Cody Bolden"
 },
 "cody dickinson": {
 "confianza": 0.95,
@@ -2969,6 +3052,11 @@
 "n": "Deborah Holland",
 "score": 100
 },
+"debt rag": {
+"f": "2026-12-23",
+"m": null,
+"n": "Debt Rag"
+},
 "deceased": {
 "confianza": 1.0,
 "f": "2026-12-23",
@@ -3090,6 +3178,18 @@
 "f": "2026-12-23",
 "m": null,
 "n": "DEZ EZE"
+},
+"diamond rio": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "d1da3f8d-3b16-468f-a1b2-9a8d9b138bc6",
+"n": "Diamond Rio",
+"score": 100
+},
+"diane hubka and the sun canyon band": {
+"f": "2026-12-23",
+"m": null,
+"n": "Diane Hubka & The Sun Canyon Band"
 },
 "diane hubka and the sun canyon band with albert lee": {
 "f": "2026-12-23",
@@ -3286,6 +3386,11 @@
 "n": "Dream State",
 "score": 100
 },
+"drew pulliam": {
+"f": "2026-12-23",
+"m": null,
+"n": "Drew Pulliam"
+},
 "drew ryder smith": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -3341,6 +3446,11 @@
 "f": "2026-12-23",
 "m": "ecf7de40-cc12-4ba0-95e8-f366ec55113e",
 "n": "Dusty Wright"
+},
+"dwight and nicole": {
+"f": "2026-12-23",
+"m": null,
+"n": "Dwight + Nicole"
 },
 "dwight twilley band": {
 "confianza": 0.95,
@@ -3660,6 +3770,13 @@
 "m": null,
 "n": "Eugenie Jones"
 },
+"eva hillered": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "fe28822a-9d9b-412c-89be-b98394a152d3",
+"n": "Eva Hillered",
+"score": 100
+},
 "evan westfall caamp": {
 "f": "2026-12-23",
 "m": null,
@@ -3812,6 +3929,13 @@
 "f": "2026-12-23",
 "m": "f96002f5-08b0-49b5-abda-579a6ce83392",
 "n": "Feral Foster"
+},
+"fernando viciconte": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "ad48064d-c287-43a1-8286-4a9a98a0b974",
+"n": "Fernando Viciconte",
+"score": 100
 },
 "filkins drift": {
 "confianza": 0.95,
@@ -3978,6 +4102,11 @@
 "m": null,
 "n": "Friends Of Jesse Malin"
 },
+"friends with salad": {
+"f": "2026-12-23",
+"m": null,
+"n": "Friends With Salad"
+},
 "frontiers music srl": {
 "f": "2026-12-23",
 "m": null,
@@ -4063,6 +4192,11 @@
 "f": "2026-12-23",
 "m": "05524c29-d2e1-44bd-b4ce-ec8833f3775c",
 "n": "Garron Frith"
+},
+"gary hector": {
+"f": "2026-12-23",
+"m": null,
+"n": "Gary Hector"
 },
 "gastem": {
 "f": "2026-12-23",
@@ -4646,6 +4780,11 @@
 "n": "Hei’An",
 "score": 100
 },
+"heists": {
+"f": "2026-12-23",
+"m": null,
+"n": "The Heists"
+},
 "hell in the club": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -5056,6 +5195,11 @@
 "m": "c7021537-8905-407f-8855-8a2e138e65f0",
 "n": "Jad Tariq"
 },
+"jade": {
+"f": "2026-12-23",
+"m": null,
+"n": "Jade"
+},
 "jade turner": {
 "f": "2026-12-23",
 "m": null,
@@ -5089,6 +5233,11 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Jake Karlik Band"
+},
+"jake kohn": {
+"f": "2026-12-23",
+"m": null,
+"n": "Jake Kohn"
 },
 "jake winstrom": {
 "f": "2026-12-23",
@@ -5196,6 +5345,11 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Jarrett Gilgore & Anthony Pirog"
+},
+"jason dungan": {
+"f": "2026-12-23",
+"m": null,
+"n": "Jason Dungan"
 },
 "jason dungan aka blue lake johan car e": {
 "f": "2026-12-23",
@@ -5370,6 +5524,13 @@
 "f": "2026-12-23",
 "m": "7d7483c9-002b-4037-9fb7-b4bf0001e54a",
 "n": "Jess and the Bandits"
+},
+"jesse ruben": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "ee2d55e7-5ece-4db4-84e0-ee845b8d9968",
+"n": "Jesse Ruben",
+"score": 100
 },
 "jet black roses": {
 "confianza": 1.0,
@@ -5763,6 +5924,11 @@
 "m": "3b14b1a7-2235-4fcf-a718-383beb79e856",
 "n": "Johnny Thunders"
 },
+"johnny wigwag and the truthseekers": {
+"f": "2026-12-23",
+"m": null,
+"n": "Johnny WigWag & the Truthseekers"
+},
 "johnson and finnemore": {
 "f": "2026-12-23",
 "m": null,
@@ -5836,6 +6002,11 @@
 "m": null,
 "n": "Jonathan Nangle, Crash Ensemble"
 },
+"jonathan paull gertler": {
+"f": "2026-12-23",
+"m": null,
+"n": "Jonathan Paull Gertler"
+},
 "jonathan peyton": {
 "confianza": 1.0,
 "f": "2026-12-23",
@@ -5865,6 +6036,11 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Jordan Allen"
+},
+"jordan renzi": {
+"f": "2026-12-23",
+"m": null,
+"n": "Jordan Renzi"
 },
 "jordan robert kirk": {
 "confianza": 0.95,
@@ -6113,6 +6289,13 @@
 "m": null,
 "n": "Kate Prascher"
 },
+"kathryn legendre": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "3321687e-25b1-4d51-8a56-984a1a165ce1",
+"n": "Kathryn Legendre",
+"score": 100
+},
 "kathryn ryan": {
 "f": "2026-12-23",
 "m": null,
@@ -6130,6 +6313,13 @@
 "f": "2026-12-23",
 "m": "f204764e-7430-469c-bcc4-850d7efac1a7",
 "n": "KATIE KNIPP"
+},
+"katie noonan": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "28136ee7-462c-4c95-81fc-aede7fbdd049",
+"n": "Katie Noonan",
+"score": 100
 },
 "katrina cain": {
 "confianza": 0.95,
@@ -6234,6 +6424,13 @@
 "m": "acbdac8a-c21c-4a08-8e30-fd047c0841f8",
 "n": "Kenton Hall & The Necessary Measures"
 },
+"kenyon lockry": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "a850df6c-7749-4483-b3ad-987def96395c",
+"n": "Kenyon Lockry",
+"score": 100
+},
 "kesha": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -6244,6 +6441,11 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Kevin Ball & The Busters"
+},
+"kevin stonerock": {
+"f": "2026-12-23",
+"m": null,
+"n": "Kevin Stonerock"
 },
 "kicked in the teeth": {
 "confianza": 0.95,
@@ -6270,6 +6472,11 @@
 "f": "2026-12-23",
 "m": "aa56208d-bd25-444c-8ff6-4e2abe6a66d2",
 "n": "Killing Daisies"
+},
+"kim moberg": {
+"f": "2026-12-23",
+"m": null,
+"n": "Kim Moberg"
 },
 "kimball superstars": {
 "f": "2026-12-23",
@@ -6484,6 +6691,13 @@
 "m": null,
 "n": "Larry Kurtz & The Law Breakers"
 },
+"lars bygden": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "5e0d0dc7-b3e1-4598-afd1-b991617a027f",
+"n": "Lars Bygdén",
+"score": 100
+},
 "last decade": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -6691,6 +6905,11 @@
 "m": "189dd2a6-2525-45f2-a917-1d39e1329e5b",
 "n": "Life In Sodom"
 },
+"lightning threads": {
+"f": "2026-12-23",
+"m": null,
+"n": "LIGHTNING THREADS"
+},
 "lil andy": {
 "confianza": 1.0,
 "f": "2026-12-23",
@@ -6720,6 +6939,13 @@
 "f": "2026-12-23",
 "m": "f82a79de-6233-4623-a1c7-c30499a3582a",
 "n": "Lily Talmers",
+"score": 100
+},
+"lindsay everly": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "b9734099-57d9-44b5-830a-dfd001013d35",
+"n": "Lindsay Everly",
 "score": 100
 },
 "link": {
@@ -6807,6 +7033,11 @@
 "f": "2026-12-23",
 "m": "796fbcd0-6a7e-4c26-aba1-810947aa50a0",
 "n": "Lonesome Ace Stringband"
+},
+"lonesome jones": {
+"f": "2026-12-23",
+"m": null,
+"n": "Lonesome Jones"
 },
 "long tall deb and colin john": {
 "confianza": 0.95,
@@ -7270,6 +7501,13 @@
 "m": null,
 "n": "Matt Jones and the Bobs"
 },
+"matt moran": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "2e08bddd-599c-46d8-817b-9554e491fdce",
+"n": "Matt Moran",
+"score": 100
+},
 "matt patershuk": {
 "confianza": 1.0,
 "f": "2026-12-23",
@@ -7318,6 +7556,13 @@
 "f": "2026-12-22",
 "m": "3e1950f1-2bd2-4cc4-bb45-17198dab2472",
 "n": "Matt White",
+"score": 100
+},
+"matthew alexander": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "64be4def-cd0e-4310-b80d-c271a95655b7",
+"n": "Matthew Alexander",
 "score": 100
 },
 "matthew ryan": {
@@ -7751,6 +7996,11 @@
 "m": "d85e95a3-07c7-4c04-a411-234290615113",
 "n": "The Mission",
 "score": 100
+},
+"mistaken for wayne": {
+"f": "2026-12-23",
+"m": null,
+"n": "Mistaken for Wayne"
 },
 "mitch laddie": {
 "confianza": 0.95,
@@ -8419,11 +8669,21 @@
 "m": "6bd4b752-2725-4839-9343-2e26e1824b8b",
 "n": "Origami Ghosts"
 },
+"other brother darryl": {
+"f": "2026-12-23",
+"m": null,
+"n": "Other Brother Darryl"
+},
 "other ed": {
 "confianza": 0.95,
 "f": "2026-12-23",
 "m": "70ee36a1-e0de-4770-8d9d-be054bd128d3",
 "n": "Other-ed"
+},
+"otoboke beaver": {
+"f": "2026-12-23",
+"m": null,
+"n": "Otoboke Beaver"
 },
 "outlaw country": {
 "f": "2026-12-23",
@@ -8474,6 +8734,11 @@
 "m": "4cf64c15-015e-45a2-854e-19f8d2f30f06",
 "n": "PARADE",
 "score": 99
+},
+"paris rogues": {
+"f": "2026-12-23",
+"m": null,
+"n": "The Paris Rogues"
 },
 "parker macdonel": {
 "f": "2026-12-23",
@@ -8762,6 +9027,13 @@
 "f": "2026-12-23",
 "m": "d241b824-a7b5-49e1-8e08-cd6fd7c83c77",
 "n": "Phil Odgers & John Kettle"
+},
+"phil thornalley": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "7bab9275-c661-4b9b-b1fe-4ed9fd8cffe6",
+"n": "PHIL THORNALLEY",
+"score": 100
 },
 "philip rambow": {
 "confianza": 0.95,
@@ -9096,10 +9368,29 @@
 "m": null,
 "n": "Rah Rah Rabbit"
 },
+"railroad": {
+"f": "2026-12-23",
+"m": null,
+"n": "Railroad"
+},
 "rami atassi and caleb willitz": {
 "f": "2026-12-23",
 "m": null,
 "n": "Rami Atassi & Caleb Willitz"
+},
+"randall king": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "91ae4a57-9b9f-4763-ab4d-26ab1988d04b",
+"n": "Randall King",
+"score": 100
+},
+"random earth project": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "aa5bad4c-728d-47b7-9246-f0ad2fd0ba39",
+"n": "RANDOM EARTH PROJECT",
+"score": 100
 },
 "randy rogers band": {
 "confianza": 0.95,
@@ -9112,6 +9403,11 @@
 "f": "2026-12-23",
 "m": "ede34108-6f6c-458f-827d-64517686cd34",
 "n": "Raphael Callaghan"
+},
+"rare form": {
+"f": "2026-12-23",
+"m": null,
+"n": "Rare Form"
 },
 "rashad the blues kid": {
 "confianza": 0.95,
@@ -9136,6 +9432,13 @@
 "m": "401c4de4-3651-461d-b5ce-6726a5f8415a",
 "n": "Ravaged by the Yeti"
 },
+"ray stevens": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "140220f3-95fe-417a-8b66-4102d2deacb9",
+"n": "Ray Stevens",
+"score": 100
+},
 "re mattei": {
 "f": "2026-12-23",
 "m": null,
@@ -9150,6 +9453,11 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Reaper on Red"
+},
+"rearview and co": {
+"f": "2026-12-23",
+"m": null,
+"n": "Rearview & Co"
 },
 "rebekah gilbert": {
 "f": "2026-12-23",
@@ -9172,6 +9480,13 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Red McAdam"
+},
+"red shahan": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "ba2a779e-fedf-4371-9290-481bac574804",
+"n": "Red Shahan",
+"score": 100
 },
 "red sky july": {
 "confianza": 0.95,
@@ -9222,10 +9537,29 @@
 "m": null,
 "n": "Remedy Tree"
 },
+"remi goode": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "620ac815-d187-48d9-b52f-76f8550ffd91",
+"n": "Remi Goode",
+"score": 100
+},
 "remy sher": {
 "f": "2026-12-23",
 "m": null,
 "n": "Remy Sher"
+},
+"ren geisick": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "34fe8f3e-80a6-48ed-bb20-c7f11e659d52",
+"n": "Ren Geisick",
+"score": 100
+},
+"rene lopez": {
+"f": "2026-12-23",
+"m": null,
+"n": "Rene Lopez"
 },
 "renovation blues blast": {
 "f": "2026-12-23",
@@ -9285,17 +9619,36 @@
 "m": null,
 "n": "Richard Peter Morris"
 },
+"richie kotzen": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "59f92889-a06b-4fdc-831d-2dcdfd3bb21e",
+"n": "Richie Kotzen",
+"score": 100
+},
 "richie lawrence": {
 "confianza": 0.95,
 "f": "2026-12-23",
 "m": "a1015638-bb10-44a5-b82e-899765e67a52",
 "n": "Richie Lawrence"
 },
+"richie owens": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "6c08822d-6b57-41df-876e-a05915b67bcc",
+"n": "Richie Owens",
+"score": 100
+},
 "rick faris": {
 "confianza": 0.95,
 "f": "2026-12-23",
 "m": "98547f7a-8983-441b-844e-fea2b780c085",
 "n": "Rick Faris"
+},
+"rick st clair": {
+"f": "2026-12-23",
+"m": null,
+"n": "Rick St. Clair"
 },
 "rigor sardonicous": {
 "confianza": 0.95,
@@ -9314,22 +9667,56 @@
 "m": "6ed6ac89-0ff6-431d-bc35-6423b2536398",
 "n": "River Westin"
 },
+"rix": {
+"f": "2026-12-23",
+"m": null,
+"n": "Rix"
+},
 "rj chesney": {
 "confianza": 0.95,
 "f": "2026-12-23",
 "m": "de02af03-13ca-448a-85fb-e4a57bbd7522",
 "n": "RJ Chesney"
 },
+"rob hill": {
+"f": "2026-12-23",
+"m": null,
+"n": "Rob Hill"
+},
 "rob moore the wild boar": {
 "f": "2026-12-23",
 "m": null,
 "n": "Rob Moore “The Wild Boar"
+},
+"rob tognoni": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "966d2a2a-e964-4f30-8520-1b44d85ff115",
+"n": "ROB TOGNONI",
+"score": 100
+},
+"rob wheeler": {
+"f": "2026-12-23",
+"m": null,
+"n": "Rob Wheeler"
+},
+"rob williford": {
+"f": "2026-12-23",
+"m": null,
+"n": "Rob Williford"
 },
 "robbin kapsalis": {
 "confianza": 0.95,
 "f": "2026-12-23",
 "m": "80ee87ac-d8b7-427e-866a-53f1fbdb46f3",
 "n": "Robbin Kapsalis"
+},
+"robert cray": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "7112c4bc-5b15-4180-bfd5-2ca76745e87c",
+"n": "Robert Cray",
+"score": 100
 },
 "robert deitch": {
 "confianza": 0.95,
@@ -9367,6 +9754,18 @@
 "f": "2026-12-23",
 "m": null,
 "n": "ROBERTA SMITH"
+},
+"robin adams": {
+"f": "2026-12-23",
+"m": null,
+"n": "Robin Adams"
+},
+"robin young": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "7044f4c9-70fd-45d0-aa4d-f350776f624b",
+"n": "Robin Young",
+"score": 100
 },
 "rodeo mouth": {
 "f": "2026-12-23",
@@ -9406,6 +9805,11 @@
 "m": null,
 "n": "Roman Norfleet and Be Present Art Group"
 },
+"romans": {
+"f": "2026-12-23",
+"m": null,
+"n": "The Romans"
+},
 "rome 56": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -9435,10 +9839,20 @@
 "m": "9750816a-a7d9-4559-8db6-f0895e0416dc",
 "n": "Rose’s Pawn Shop"
 },
+"rosie flores and the talisman": {
+"f": "2026-12-23",
+"m": null,
+"n": "Rosie Flores and the Talisman"
+},
 "ross flora": {
 "f": "2026-12-23",
 "m": null,
 "n": "Ross Flora"
+},
+"ross harding": {
+"f": "2026-12-23",
+"m": null,
+"n": "ROSS HARDING"
 },
 "ross neilsen": {
 "confianza": 0.95,
@@ -9456,11 +9870,23 @@
 "m": null,
 "n": "Rotundo"
 },
+"roxferry": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "ba958ffa-79cd-48a2-afb4-37d5e7e3b2a2",
+"n": "Roxferry",
+"score": 100
+},
 "rred heart": {
 "confianza": 0.95,
 "f": "2026-12-23",
 "m": "d7bc8b22-307d-496a-b2a0-a8d90590456b",
 "n": "Rred Heart"
+},
+"ruby james": {
+"f": "2026-12-23",
+"m": null,
+"n": "Ruby James"
 },
 "rudi biber": {
 "f": "2026-12-23",
@@ -9471,6 +9897,18 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Rumble Strip"
+},
+"runaway june": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "6edbfdce-57ec-4181-bdbd-ace81b52b694",
+"n": "Runaway June",
+"score": 100
+},
+"running on credit": {
+"f": "2026-12-23",
+"m": null,
+"n": "Running On Credit"
 },
 "rupert wates": {
 "confianza": 0.95,
@@ -9492,6 +9930,11 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Ruth Eliza"
+},
+"ruth lynne": {
+"f": "2026-12-23",
+"m": null,
+"n": "RUTH LYNNE"
 },
 "rw hampton": {
 "f": "2026-12-23",
@@ -9519,6 +9962,11 @@
 "m": null,
 "n": "Ryan Hartt"
 },
+"ryan holweger": {
+"f": "2026-12-23",
+"m": null,
+"n": "Ryan Holweger"
+},
 "ryan john clary": {
 "f": "2026-12-23",
 "m": null,
@@ -9530,10 +9978,22 @@
 "m": "c6c5ecb3-041f-4bff-b583-577ed72011e0",
 "n": "Ryan McGarvey"
 },
+"ryan oreilly": {
+"f": "2026-12-23",
+"m": null,
+"n": "Ryan O’Reilly"
+},
 "ryan wayne": {
 "f": "2026-12-23",
 "m": null,
 "n": "Ryan Wayne"
+},
+"sacrosanct": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "9ef78aba-bf36-481d-a25c-291b408717b0",
+"n": "Sacrosanct",
+"score": 100
 },
 "saddle": {
 "confianza": 0.95,
@@ -9585,6 +10045,13 @@
 "m": null,
 "n": "Sammi Accola"
 },
+"sammy arriaga": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "618f2f17-5bf2-451f-aad8-e250c04fe274",
+"n": "Sammy Arriaga",
+"score": 100
+},
 "sammy volkov": {
 "f": "2026-12-23",
 "m": null,
@@ -9610,6 +10077,13 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Sandy Atkinson"
+},
+"sara bug": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "bd66b9ad-f9f2-452f-99ac-c33d056a8c39",
+"n": "Sara Bug",
+"score": 100
 },
 "sara storer": {
 "confianza": 0.95,
@@ -9651,6 +10125,13 @@
 "m": "948a6d1d-33e6-443b-84ac-4fb8b4254639",
 "n": "Satellite Inn"
 },
+"satin": {
+"confianza": 0.99,
+"f": "2026-12-23",
+"m": "7c8ac007-59e9-41cd-9cbb-e51db6ea2dc9",
+"n": "Satin",
+"score": 99
+},
 "sauce boss": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -9674,6 +10155,18 @@
 "m": "66f0dcaa-1680-4ef3-9b63-8b2ac24d0b58",
 "n": "Scars On Broadway"
 },
+"scene queen": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "d32676c8-22cf-4229-b9fc-86c164ded1d2",
+"n": "Scene Queen",
+"score": 100
+},
+"schmoon": {
+"f": "2026-12-23",
+"m": null,
+"n": "Schmoon"
+},
 "scotch funeral": {
 "f": "2026-12-23",
 "m": null,
@@ -9683,6 +10176,18 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Scott Allen & The List"
+},
+"scott archibald": {
+"f": "2026-12-23",
+"m": null,
+"n": "SCOTT ARCHIBALD"
+},
+"scott marc becker": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "6e816b71-4570-48bd-b431-75d8c2386a71",
+"n": "Scott Marc Becker",
+"score": 100
 },
 "scott sean white": {
 "confianza": 0.95,
@@ -9711,6 +10216,13 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Sean Burns & Lost Country"
+},
+"sean chambers": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "10c64bc9-c341-4c7a-9063-f8a8128ac80a",
+"n": "Sean Chambers",
+"score": 100
 },
 "sean coleman project": {
 "f": "2026-12-23",
@@ -9746,6 +10258,20 @@
 "m": "7fa51682-817f-47b3-b703-e6bd382ef5fc",
 "n": "Sean Magwire"
 },
+"sean pratt": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "a7c50194-7bf5-4c63-9266-c317e7d63dc6",
+"n": "Sean Pratt",
+"score": 100
+},
+"sean taylor": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "29861fb2-c64d-44fc-b149-85c84f58cbd6",
+"n": "Sean Taylor",
+"score": 100
+},
 "seawind of battery": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -9780,6 +10306,13 @@
 "m": "f23d00be-5619-43aa-a9b0-b32b73e5ba4f",
 "n": "Septicflesh"
 },
+"serenity": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "a084c1b9-cab4-473b-baa8-63aba8cb2e52",
+"n": "Serenity",
+"score": 100
+},
 "serious child": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -9803,6 +10336,13 @@
 "f": "2026-12-23",
 "m": "9533be61-1e50-4602-95bc-f57f0ffc0eb4",
 "n": "Seth Beck"
+},
+"seth james": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "8fda4769-dbeb-4f28-a4d2-c2e7b27a17c3",
+"n": "Seth James",
+"score": 100
 },
 "seven crows": {
 "f": "2026-12-23",
@@ -9854,6 +10394,18 @@
 "m": null,
 "n": "Shakespeare’s Bones"
 },
+"shamash": {
+"f": "2026-12-23",
+"m": null,
+"n": "Shamash"
+},
+"shane alexander": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "26ebf9ab-aa33-428b-a377-1f7df1016ed0",
+"n": "Shane Alexander",
+"score": 100
+},
 "shannon clark": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -9871,6 +10423,20 @@
 "m": "b9df91ef-1dfa-49cf-8aea-8789406fbe12",
 "n": "SHARON LAZIBYRD"
 },
+"sharon shannon": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "107bbb89-98a3-406d-bf03-ba7d09c6a6f0",
+"n": "Sharon Shannon",
+"score": 100
+},
+"shaun murphy": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "26764053-7e0d-4947-b01d-ac304e0e0223",
+"n": "Shaun Murphy",
+"score": 100
+},
 "shaws trailer park": {
 "f": "2026-12-23",
 "m": null,
@@ -9880,6 +10446,13 @@
 "f": "2026-12-23",
 "m": null,
 "n": "She Brought Me Gasoline"
+},
+"she wants revenge": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "f434ae2b-b203-490d-a8ac-aa9cd51c0e73",
+"n": "She Wants Revenge",
+"score": 100
 },
 "shea rafferty": {
 "confianza": 0.95,
@@ -9896,6 +10469,13 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Shelby Lee Lowe"
+},
+"shenandoah": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "13592688-9bbe-448c-8035-2746e8897a6e",
+"n": "Shenandoah",
+"score": 100
 },
 "sherri harding": {
 "f": "2026-12-23",
@@ -9924,6 +10504,11 @@
 "m": "e7cc23d7-e551-466f-b693-cba966b5776e",
 "n": "A Shoreline Dream"
 },
+"shrike": {
+"f": "2026-12-23",
+"m": null,
+"n": "Shrike"
+},
 "sian and rob colquhoun": {
 "f": "2026-12-23",
 "m": null,
@@ -9935,16 +10520,35 @@
 "m": "1247bc89-ea80-40c9-84ec-03c535084951",
 "n": "Sidewalk Diamonds"
 },
+"sileni": {
+"f": "2026-12-23",
+"m": null,
+"n": "SÍLENÍ"
+},
 "silkess demon": {
 "f": "2026-12-23",
 "m": null,
 "n": "Silkess Demon"
+},
+"silver linings": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "6547fad6-eecb-4e11-80d7-bc0ac044a6d9",
+"n": "Silver Linings",
+"score": 100
 },
 "silver summer": {
 "confianza": 0.95,
 "f": "2026-12-23",
 "m": "c52fc023-ab90-4c29-8d4b-4fea50392d9a",
 "n": "Silver Summer"
+},
+"silveroller": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "87b0f8e2-daa8-45c6-8d4b-192b86c476e4",
+"n": "Silveroller",
+"score": 100
 },
 "silverteens": {
 "confianza": 0.95,
@@ -9956,6 +10560,13 @@
 "f": "2026-12-23",
 "m": null,
 "n": "SiN69"
+},
+"sinead harnett": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "61da3e0b-9f96-4f46-b8b6-50aed52f6845",
+"n": "Sinéad Harnett",
+"score": 100
 },
 "sis and the lower wisdom": {
 "f": "2026-12-23",
@@ -9980,6 +10591,16 @@
 "m": "e47917a4-c0e0-4bc0-99f9-27a8f636927d",
 "n": "Six Gun Sally"
 },
+"skin and bonz": {
+"f": "2026-12-23",
+"m": null,
+"n": "Skin And Bonz"
+},
+"skulld": {
+"f": "2026-12-23",
+"m": null,
+"n": "Skulld"
+},
 "sky smeed": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -9991,6 +10612,11 @@
 "f": "2026-12-23",
 "m": "58acc849-4ee0-4995-be73-5b02832da984",
 "n": "SkyTigers"
+},
+"slamdinistas": {
+"f": "2026-12-23",
+"m": null,
+"n": "Slamdinistas"
 },
 "slow accordion": {
 "f": "2026-12-23",
@@ -10007,11 +10633,30 @@
 "m": null,
 "n": "The Slow Harvest"
 },
+"slowman": {
+"f": "2026-12-23",
+"m": null,
+"n": "Slowman"
+},
 "smokin aces": {
 "confianza": 0.95,
 "f": "2026-12-23",
 "m": "f2635aeb-870e-47f0-a4e4-074a6d80d362",
 "n": "Smokin Aces"
+},
+"snow tha product": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "dbd21564-de36-4c13-8b59-a2aa094cc582",
+"n": "Snow Tha Product",
+"score": 100
+},
+"social cinema": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "56a7df8f-2c37-4035-ac9f-d4efcb293e72",
+"n": "Social Cinema",
+"score": 100
 },
 "soft play": {
 "confianza": 0.95,
@@ -10047,6 +10692,13 @@
 "m": "b8be0f83-624d-4341-ad17-c81f5306a52a",
 "n": "The Soul of John Black"
 },
+"soundgarden": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "153c9281-268f-4cf3-8938-f5a4593e5df4",
+"n": "Soundgarden",
+"score": 100
+},
 "sounding arrow": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -10058,6 +10710,18 @@
 "f": "2026-12-23",
 "m": "e2efbde1-453b-43ba-8e87-ecfa272a2422",
 "n": "Spark Of Life"
+},
+"sparkle carcass": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "1a1109a8-a463-48a2-a020-49c4b32dd57f",
+"n": "Sparkle Carcass",
+"score": 100
+},
+"special concensus": {
+"f": "2026-12-23",
+"m": null,
+"n": "Special Concensus"
 },
 "spencer cullum": {
 "confianza": 0.95,
@@ -10081,10 +10745,22 @@
 "m": "eaf360c2-61e3-47f1-8f8c-bcfb6b0f1676",
 "n": "Stabbed By Prongs"
 },
+"starpainter": {
+"f": "2026-12-23",
+"m": null,
+"n": "Starpainter"
+},
 "stars of cascadia": {
 "f": "2026-12-23",
 "m": null,
 "n": "Stars of Cascadia"
+},
+"statesboro revue": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "f0bba50f-0ded-47b8-9e6e-51f82078485c",
+"n": "The Statesboro Revue",
+"score": 100
 },
 "stay the course": {
 "f": "2026-12-23",
@@ -10142,6 +10818,11 @@
 "m": null,
 "n": "Steve Baskin & the Fourteens"
 },
+"steve bowling red idle rejects": {
+"f": "2026-12-23",
+"m": null,
+"n": "Steve Bowling/Red Idle Rejects"
+},
 "steve boyd and the loners": {
 "f": "2026-12-23",
 "m": null,
@@ -10168,6 +10849,11 @@
 "m": null,
 "n": "Steve Hackett and Steve Rothery"
 },
+"steve hewitt": {
+"f": "2026-12-23",
+"m": null,
+"n": "Steve Hewitt"
+},
 "steve howell and fats kaplin": {
 "f": "2026-12-23",
 "m": null,
@@ -10187,6 +10873,11 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Steve Robinson and Ed Woltil"
+},
+"steve summers band": {
+"f": "2026-12-23",
+"m": null,
+"n": "THE STEVE SUMMERS BAND"
 },
 "steve tilston": {
 "confianza": 0.95,
@@ -10221,10 +10912,22 @@
 "m": "36f4c5eb-5b0a-4295-8e2b-5ce03cd54b17",
 "n": "Storm Force"
 },
+"stout": {
+"f": "2026-12-23",
+"m": null,
+"n": "STOUT"
+},
 "straf vocal strings": {
 "f": "2026-12-23",
 "m": null,
 "n": "Straf Vocal Strings"
+},
+"strale": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "e15ca977-3f26-4d6d-9fb6-e2a03caf8ade",
+"n": "Stråle",
+"score": 100
 },
 "strange men": {
 "f": "2026-12-23",
@@ -10235,6 +10938,13 @@
 "f": "2026-12-23",
 "m": null,
 "n": "StratCat Willie & the Strays"
+},
+"stray cats": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "0e763b87-f3cd-4a63-986f-bebc4189f1f0",
+"n": "Stray Cats",
+"score": 100
 },
 "stray dawg and the wolves": {
 "f": "2026-12-23",
@@ -10281,6 +10991,13 @@
 "m": "4c064049-7abe-4760-b685-a813b7c9448a",
 "n": "Sue Harding"
 },
+"sugar": {
+"confianza": 0.99,
+"f": "2026-12-23",
+"m": "e3347fbd-2595-480e-926d-278566debf9d",
+"n": "Sugar",
+"score": 99
+},
 "sumwot": {
 "f": "2026-12-23",
 "m": null,
@@ -10298,10 +11015,29 @@
 "m": "25854cde-8c11-477b-8242-a86de1a4a003",
 "n": "Sunnyland Slim"
 },
+"suplecs": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "5372a91c-a034-4fc6-8ca8-fcd4e65bb9fe",
+"n": "Suplecs",
+"score": 100
+},
+"surge": {
+"f": "2026-12-23",
+"m": null,
+"n": "The Surge"
+},
 "susan anders": {
 "f": "2026-12-23",
 "m": null,
 "n": "Susan Anders"
+},
+"susannah clegg": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "e4069990-9813-46db-b818-0bf3296c300e",
+"n": "Susannah Clegg",
+"score": 100
 },
 "susto": {
 "confianza": 1.0,
@@ -10327,11 +11063,23 @@
 "m": "0f6df3f2-01f5-4d9a-a047-a76c907d7b66",
 "n": "Swallow The Sun"
 },
+"swaps": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "8be6b308-09d8-497e-9746-9bc863b0c3fb",
+"n": "THE SWAPS",
+"score": 100
+},
 "swearing at motorists": {
 "confianza": 0.95,
 "f": "2026-12-23",
 "m": "98287e48-59e5-47dd-82fa-2149bae5f9bc",
 "n": "Swearing At Motorists"
+},
+"sweet meg": {
+"f": "2026-12-23",
+"m": null,
+"n": "Sweet Meg"
 },
 "sweet william society": {
 "f": "2026-12-23",
@@ -10367,6 +11115,13 @@
 "m": "cdeb5d20-3e2d-4d24-835d-042d59a25053",
 "n": "T. Gold"
 },
+"t i": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "f7ba7fbe-c6bd-4ac0-bee9-c25c558d7d62",
+"n": "T.I.",
+"score": 100
+},
 "tal rasha": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -10378,21 +11133,52 @@
 "m": null,
 "n": "The Talbot Trail Boys"
 },
+"talbott brothers": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "39687f3f-ceca-438e-8641-980cbed8ad54",
+"n": "The Talbott Brothers",
+"score": 100
+},
+"tamarack": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "1b466f93-b023-4c04-9f7f-2db010b05c04",
+"n": "Tamarack",
+"score": 100
+},
 "taproots": {
 "f": "2026-12-23",
 "m": null,
 "n": "The Taproots"
+},
+"tarmat": {
+"f": "2026-12-23",
+"m": null,
+"n": "TARMAT"
 },
 "tart vandelay": {
 "f": "2026-12-23",
 "m": null,
 "n": "Tart Vandelay"
 },
+"tawny ellis": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "e3e75fd8-005c-498f-80f7-13d5cbecbe7b",
+"n": "Tawny Ellis",
+"score": 100
+},
 "tayla lynn": {
 "confianza": 0.95,
 "f": "2026-12-23",
 "m": "b7087159-19fd-406f-9cb0-1d2539d48aed",
 "n": "Tayla Lynn"
+},
+"taylor campbell band": {
+"f": "2026-12-23",
+"m": null,
+"n": "Taylor Campbell Band"
 },
 "taylor dallas vidic": {
 "f": "2026-12-23",
@@ -10461,6 +11247,13 @@
 "m": null,
 "n": "Tenkiller"
 },
+"tennessee jet": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "81d4179d-626a-4584-9f28-34140842641e",
+"n": "Tennessee Jet",
+"score": 100
+},
 "teresa james and the rhythm tramps": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -10484,12 +11277,24 @@
 "m": null,
 "n": "Teskey"
 },
+"tesseract": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "f1ec4765-e5da-4591-8b50-a8ff9627dda8",
+"n": "Tesseract",
+"score": 100
+},
 "texas hippie coalition": {
 "confianza": 1.0,
 "f": "2026-12-22",
 "m": "74390d37-22d9-469f-8909-9704345319dd",
 "n": "Texas Hippie Coalition",
 "score": 100
+},
+"texas night crawlers": {
+"f": "2026-12-23",
+"m": null,
+"n": "The Texas Night Crawlers"
 },
 "thaetas": {
 "f": "2026-12-23",
@@ -10500,6 +11305,13 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Thee Holy Brothers"
+},
+"thelma and james": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "f21c357e-d46f-485d-a25d-becd53100b1a",
+"n": "Thelma & James",
+"score": 100
 },
 "thin lear": {
 "confianza": 0.95,
@@ -10518,11 +11330,21 @@
 "m": null,
 "n": "THOSE MADE BROKEN"
 },
+"thyra and magnolia road": {
+"f": "2026-12-23",
+"m": null,
+"n": "Thyra & Magnolia Road"
+},
 "tim gartland": {
 "confianza": 0.95,
 "f": "2026-12-23",
 "m": "7d5e2b5c-13a5-4aa6-a89d-d995bdfe95bd",
 "n": "Tim Gartland"
+},
+"tim obrien and jan fabricus": {
+"f": "2026-12-23",
+"m": null,
+"n": "Tim O’Brien and Jan Fabricus"
 },
 "tip jar": {
 "confianza": 0.95,
@@ -10541,6 +11363,11 @@
 "m": "22a4098a-46c4-4966-a692-689b23a1d3a6",
 "n": "TJ Mayes"
 },
+"tj rosenthal": {
+"f": "2026-12-23",
+"m": null,
+"n": "TJ Rosenthal"
+},
 "tobias bernstrup": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -10552,6 +11379,13 @@
 "f": "2026-12-23",
 "m": "9e4ec472-048f-412b-b39f-5f245ce9b17a",
 "n": "Toby Jepson"
+},
+"toby shaer": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "30fd0bb1-b1a4-434b-8a72-da294ebf7318",
+"n": "TOBY SHAER",
+"score": 100
 },
 "todd adelman": {
 "confianza": 0.95,
@@ -10576,6 +11410,11 @@
 "m": "a26f7ca4-d14c-408b-9f9c-c8d847286bd0",
 "n": "Tokyo Shoegazer"
 },
+"tom bright": {
+"f": "2026-12-23",
+"m": null,
+"n": "Tom Bright"
+},
 "tom busby": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -10599,6 +11438,13 @@
 "m": "59a03c57-6283-4968-add9-9ee719a63aa8",
 "n": "Tom Hickox"
 },
+"tom jenkins": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "670ecbb7-e206-486f-a460-54907ef61f74",
+"n": "Tom Jenkins",
+"score": 100
+},
 "tom letson and the letdown": {
 "f": "2026-12-23",
 "m": null,
@@ -10609,11 +11455,25 @@
 "m": null,
 "n": "Tom Paxton and John McCutcheon"
 },
+"tom speight": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "a89237a6-c968-420b-b191-16382c022f3c",
+"n": "Tom Speight",
+"score": 100
+},
 "tomas rodriguez": {
 "confianza": 0.95,
 "f": "2026-12-23",
 "m": "959c8eec-219c-4bd8-81fc-b83ad1ba0aa0",
 "n": "Tomas Rodriguez"
+},
+"tomislav goluban": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "71b0fbb4-cba2-4640-a490-474f0e218a42",
+"n": "Tomislav Goluban",
+"score": 100
 },
 "tomislav goluban with crooked eye tommy": {
 "f": "2026-12-23",
@@ -10637,6 +11497,13 @@
 "m": "eb7e0c94-8568-4046-8422-e339b3e9d3ec",
 "n": "Tommy Goodroad"
 },
+"tony holiday": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "228331e8-21fa-458b-9964-bb425fe9a6b8",
+"n": "Tony Holiday",
+"score": 100
+},
 "tony logue": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -10647,6 +11514,11 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Tony O Blues"
+},
+"tony poole": {
+"f": "2026-12-23",
+"m": null,
+"n": "Tony Poole"
 },
 "too bad jims": {
 "f": "2026-12-23",
@@ -10769,6 +11641,23 @@
 "m": "e0916579-74cd-4bf4-9ae7-3f2b24f8ca55",
 "n": "True Strength"
 },
+"tt": {
+"f": "2026-12-23",
+"m": null,
+"n": "TT"
+},
+"turkish delight": {
+"f": "2026-12-23",
+"m": null,
+"n": "Turkish Delight"
+},
+"turn": {
+"confianza": 0.97,
+"f": "2026-12-23",
+"m": "563285f1-a9cc-4bec-8507-4817309ab127",
+"n": "Turn",
+"score": 97
+},
 "ty curtis": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -10786,6 +11675,11 @@
 "f": "2026-12-23",
 "m": "5eff8eeb-a366-4f0c-8c3b-f15584827cfd",
 "n": "Tyler Grant"
+},
+"tyler hatley justin clyde williams": {
+"f": "2026-12-23",
+"m": null,
+"n": "Tyler Hatley, Justin Clyde Williams"
 },
 "tylor and the train robbers": {
 "confianza": 0.95,
@@ -10810,10 +11704,34 @@
 "m": "aeb3d464-05a2-42eb-a3ba-3dd8b0b18376",
 "n": "Umbra et Imago"
 },
+"uncivilized": {
+"f": "2026-12-23",
+"m": null,
+"n": "Uncivilized"
+},
+"uncle bens remedy": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "af409907-8095-4e7c-a753-cad8dd6ffa11",
+"n": "Uncle Ben’s Remedy",
+"score": 100
+},
+"unity": {
+"f": "2026-12-23",
+"m": null,
+"n": "Unity"
+},
 "unna with helge tallqvist band": {
 "f": "2026-12-23",
 "m": null,
 "n": "Unna with Helge Tallqvist Band"
+},
+"unto others": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "9bd237d8-5a7f-4206-b26d-d4a15c9e5651",
+"n": "Unto Others",
+"score": 100
 },
 "up around the sun": {
 "confianza": 0.95,
@@ -10827,11 +11745,33 @@
 "m": "3d758100-3b17-445e-9ea4-71d0e153e40d",
 "n": "The Upsides"
 },
+"v owlripper a": {
+"f": "2026-12-23",
+"m": null,
+"n": "V/Owlripper/A"
+},
+"v torres": {
+"f": "2026-12-23",
+"m": null,
+"n": "V Torres"
+},
+"vagina artists": {
+"f": "2026-12-23",
+"m": null,
+"n": "Vagina Artists"
+},
 "valerie smith": {
 "confianza": 0.95,
 "f": "2026-12-23",
 "m": "18b109cb-c7d3-4f5e-9c1d-d0671f29f66f",
 "n": "Valerie Smith"
+},
+"valery trails": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "975f0644-5db9-4355-99e2-90866d8493dc",
+"n": "The Valery Trails",
+"score": 100
 },
 "valley boy": {
 "confianza": 0.95,
@@ -10845,10 +11785,44 @@
 "m": "89d23e6a-d07f-43e9-8a22-be8f76e6fd51",
 "n": "Vanja Sky"
 },
+"various friends": {
+"f": "2026-12-23",
+"m": null,
+"n": "Various Friends :)"
+},
+"various gorge bootists": {
+"f": "2026-12-23",
+"m": null,
+"n": "Various Gorge Bootists"
+},
+"various milestone wallers": {
+"f": "2026-12-23",
+"m": null,
+"n": "Various Milestone Wallers"
+},
+"various stints": {
+"f": "2026-12-23",
+"m": null,
+"n": "Various Stints"
+},
+"veil of the serpent": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "1e68467d-f01a-49d0-b120-f446cebdfefb",
+"n": "Veil Of The Serpent",
+"score": 100
+},
 "velcro dog": {
 "f": "2026-12-23",
 "m": null,
 "n": "Velcro Dog"
+},
+"velvet rush": {
+"confianza": 1.0,
+"f": "2026-12-23",
+"m": "50301701-0b06-4151-966c-521567b1ce19",
+"n": "Velvet Rush",
+"score": 100
 },
 "verdin brothers": {
 "confianza": 0.95,

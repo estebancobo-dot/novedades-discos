@@ -1,10 +1,10 @@
 {
  "biografias": {
   "hecho": "2026-12-23",
-  "huella": "fea191cef19b84834c393c9e6ba07f845104d1aa",
-  "minutos": 3.67,
-  "pendientes": 506,
-  "peticiones": 99
+  "huella": "f1d69909e5121b2a55de21aa481890bdb6e3225d",
+  "minutos": 0.96,
+  "pendientes": 0,
+  "peticiones": 28
  },
  "fama_deezer": {
   "hecho": "2026-12-23",
@@ -22,10 +22,10 @@
  },
  "fichas_y_discografias": {
   "hecho": "2026-12-23",
-  "huella": "77192aefe1a03a522edea3176b8dd36a79a9faf2",
-  "minutos": 56.41,
-  "pendientes": 10,
-  "peticiones": 1223
+  "huella": "f9410c92ca528f34b3b0902b2448af6b76103803",
+  "minutos": 18.14,
+  "pendientes": 3,
+  "peticiones": 292
  },
  "parecidos": {
   "hecho": "2026-12-23",
@@ -42,10 +42,11 @@
   "peticiones": 2
  },
  "resolver_nombres": {
+  "cortado_por_plazo": true,
   "hecho": "2026-12-23",
-  "huella": "d04eedf16cceb2960b8727bacd76d575e2c7f851",
-  "minutos": 29.85,
-  "pendientes": 141,
-  "peticiones": 476
+  "huella": "4368a818065e3a2cf4627a26b9839a2549e81825",
+  "minutos": 30.39,
+  "pendientes": 33,
+  "peticiones": 371
  }
 }

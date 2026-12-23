@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-23 14:16 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T14:16:21+00:00.
+Escrito solo el 2026-12-23 14:53 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T14:16:21+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
@@ -12,7 +12,7 @@ Escrito solo el 2026-12-23 14:16 UTC (proceso y validación: `python -m scraper.
 
 ## En marcha
 
-- Proceso de datos (incremental), empezado el 2026-12-23 13:11 UTC: fase **artistas** (8 de 14). Faltan: informe, portadas, web, referencias, validar, auditoria.
+- Proceso de datos (incremental), empezado el 2026-12-23 13:11 UTC: fase **—** (8 de 14). Faltan: informe, portadas, web, referencias, validar, auditoria.
 
 ## Qué falta para terminar
 
@@ -36,10 +36,10 @@ Escrito solo el 2026-12-23 14:16 UTC (proceso y validación: `python -m scraper.
 
 Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o casi nunca acierta).
 
-- 🟢 **MusicBrainz**: 12400 de 14425 fichas con país de origen (86,0 %) · última carga: 1699 peticiones, 13 errores
-- 🟢 **ListenBrainz**: 12533 de 13690 artistas con oyentes (91,5 %) · última carga: 1190 peticiones, 17 errores
-- 🟢 **Deezer**: 12814 de 15930 artistas con seguidores (80,4 %) · última carga: 550 peticiones, 0 errores
-- 🟢 **Wikidata**: 4048 de 4566 biografías con texto (88,7 %) · última carga: 92 peticiones, 0 errores
+- 🟢 **MusicBrainz**: 12487 de 14531 fichas con país de origen (85,9 %) · última carga: 663 peticiones, 11 errores
+- 🟢 **ListenBrainz**: 12673 de 13852 artistas con oyentes (91,5 %) · última carga: 191 peticiones, 0 errores
+- 🟢 **Deezer**: 12856 de 15953 artistas con seguidores (80,6 %) · última carga: 47 peticiones, 0 errores
+- 🟢 **Wikidata**: 4565 de 5119 biografías con texto (89,2 %) · última carga: 26 peticiones, 0 errores
 - 🟢 **TheAudioDB**: 1669 de 7851 artistas con género o estilo (21,3 %)
 
 ## Tus peticiones pendientes
