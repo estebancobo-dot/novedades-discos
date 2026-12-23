@@ -1,8 +1,4 @@
 etiqueta,subgenero,origen,fecha,veces,ejemplo,nota,tipo,familia,confianza
-dark dungeon doom,pendiente,,2026-12-23,1,Gilgareth – Mono Throne,,,,
-dungeon doom,pendiente,,2026-12-23,1,Gilgareth – Mono Throne,,,,
-Ethno-pop,pendiente,,2026-12-23,1,Jonny Greenwood – Jarak Qaribak: Jalsa,,,,
-euro-disco,pendiente,,2026-12-23,1,Agnes – Beautiful Madness,,,,
 0.5,ninguno,llm,2026-11-28,4,Rushadicus – Night of the Jick Beast,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 00s,ninguno,llm,2026-11-22,1,"Editors – Surface, Echo & Sound","revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 1.0,ninguno,llm,2026-11-28,2,Against I – Anti Life,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
@@ -1426,6 +1422,7 @@ dark death metal,ninguno,wikidata,2026-11-29,1,Abyssal Rift – Relics of Great 
 Dark Descent Records,ninguno,llm,2026-11-28,7,Golgothan Remains – Born From Darkness Absolute,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 dark disco,ninguno,wikidata,2026-12-07,3,Metal Disco – Power Hunter,automático: género fuera de la taxonomía (Wikidata Q109873537: dark disco → electronic dance music → club/dance music → electronic music → dance music),ajeno,,
 dark drone,ninguno,wikidata,2026-12-08,1,Brooddark – Elusive Power,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+dark dungeon doom,doom-metal,palabras,2026-12-23,1,Gilgareth – Mono Throne,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 dark dungeon music,synthwave,wikidata,2026-12-06,1,Örnatorpet – Aedes Aquilae,automático (Wikidata Q48971892): dungeon synth → dungeon synth,subgenero,,
 dark electronic,ninguno,wikidata,2026-11-29,1,Incirrina – Trace,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 dark electronic pop,ninguno,wikidata,2026-12-07,1,X Marks the Pedwalk – Insomnia,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
@@ -1786,6 +1783,7 @@ dungeon,ninguno,wikidata,2026-12-14,1,experience solitude – ✦ 𝓣𝓱𝓮 �
 dungeon ambient,ninguno,wikidata,2026-12-08,1,Witch of Creation – In Candlelight,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 dungeon beats,ninguno,wikidata,2026-12-08,1,POLUNDRA – 𝕲𝖔𝖇𝖑𝖎𝖓 𝕭𝖆𝖟𝖆𝖆𝖗,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Dungeon Descent,ninguno,llm,2026-11-28,1,Torpor – Ɖungeon Ɖescent,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
+dungeon doom,doom-metal,palabras,2026-12-23,1,Gilgareth – Mono Throne,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 dungeon drone,ninguno,wikidata,2026-12-20,1,Skeleton Mage – Ruinscapes I,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 dungeon folk,contemporary-folk,palabras,2026-12-20,2,Skeleton Mage – Ruinscapes I,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 Dungeon Rap,ninguno,wikidata,2026-12-20,1,Break Down Communication & ケケケッ – SPLIT,automático: género fuera de la taxonomía (Wikidata Q119889473: dungeon rap → Memphis rap → American hip-hop → music of Tennessee → US bass music),ajeno,,
@@ -1995,9 +1993,11 @@ ethereal pop,ninguno,wikidata,2026-12-07,2,Grace Power – Act I: Smoke and Mirr
 ethio-jazz,ninguno,wikidata,2026-12-08,1,The Ex – If Your Mirror Breaks,automático: género fuera de la taxonomía (Wikidata Q3591962: Ethio-jazz → jazz → Ethiopic music → popular music → music of Northeast Africa),ajeno,,
 ethiojazz,ninguno,llm,2026-11-28,1,"Witch Prophet – Words Are Spells, Thoughts Are Magic","nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 ethnic metal,ninguno,wikidata,2026-12-08,1,Trivax – The Great Satan,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+Ethno-pop,ninguno,wikidata,2026-12-23,1,Jonny Greenwood – Jarak Qaribak: Jalsa,automático: género fuera de la taxonomía (Wikidata Q64055364: ethnic pop → pop music → world music → popular music → music),ajeno,,
 Etta James,ninguno,llm,2026-11-22,1,Tesla – Homage,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Eureka,ninguno,llm,2026-11-22,1,The Western Front – Eureka,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Euro Dance,ninguno,wikidata,2026-12-08,1,Nina Badrić – Moji ljudi,automático: género fuera de la taxonomía (Wikidata Q216961: Eurodance → electronic dance music → music of Europe → club/dance music → electronic music),ajeno,,
+euro-disco,soul-blues,wikidata,2026-12-23,1,Agnes – Beautiful Madness,automático (Wikidata Q1374731): Eurodisco → rhythm and blues,subgenero,,
 euro-pop,ninguno,wikidata,2026-12-22,1,Paris & Berlin – Extremity,automático: género fuera de la taxonomía (Wikidata Q517415: Europop → pop music → popular music → music → sound),ajeno,,
 european,ninguno,llm,2026-11-22,1,Europe – Come This Madness,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 european folk,contemporary-folk,palabras,2026-12-23,1,Topette!! – Tazon,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88

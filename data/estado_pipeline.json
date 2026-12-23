@@ -1295,10 +1295,45 @@
    "cache_nuevos": 0
   },
   "mapear": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-23T14:02:34+00:00",
-   "segundos": 0,
-   "estimado_seg": 3
+   "segundos": 17,
+   "estimado_seg": 3,
+   "fin": "2026-12-23T14:02:54+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 466.7,
+   "unidades": {
+    "hechas": 2,
+    "total": 2,
+    "muestras": [
+     [
+      0.4,
+      0
+     ],
+     [
+      10.5,
+      1
+     ],
+     [
+      16.5,
+      2
+     ]
+    ]
+   },
+   "servicios": {
+    "wikidata.org": {
+     "red": 9,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 16073,
+     "bytes": 634734,
+     "hallados": 9
+    }
+   },
+   "peticiones": 9,
+   "cache_nuevos": 1
   }
  },
  "ejecucion": {
@@ -1846,14 +1881,14 @@
    "no_hallados": 1
   },
   "wikidata.org": {
-   "red": 5,
-   "cache": 0,
+   "red": 14,
+   "cache": 1,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 2515,
-   "bytes": 598766,
-   "hallados": 5
+   "ms": 18588,
+   "bytes": 1233500,
+   "hallados": 14
   },
   "theaudiodb.com": {
    "red": 26,
