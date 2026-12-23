@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-22T04:31:37+00:00",
+ "fecha": "2026-12-23T04:07:29+00:00",
  "referencias": {
   "metacritic": {
    "nombre": "Metacritic – All New Music by Release Date",
@@ -578,11 +578,22 @@
      "resultado": "en_web"
     },
     {
-     "artista": "sam burton",
-     "titulo": "fairweather friend",
+     "artista": "sampa the great",
+     "titulo": "nu zamrock",
      "clave": [
-      "samburton",
-      "fairweatherfriend"
+      "sampagreat",
+      "nuzamrock"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "resultado": "descartado",
+     "motivo": "otro género (según MusicBrainz: hip hop, r&b, soul)"
+    },
+    {
+     "artista": "the big moon",
+     "titulo": "forever",
+     "clave": [
+      "bigmoon",
+      "forever"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
      "resultado": "en_web"
@@ -608,48 +619,6 @@
      "resultado": "en_web"
     },
     {
-     "artista": "moses boyd",
-     "titulo": "songs for sinners",
-     "clave": [
-      "mosesboyd",
-      "songsforsinners"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: electronic, grime, hip hop)"
-    },
-    {
-     "artista": "editors",
-     "titulo": "surface echo sound",
-     "clave": [
-      "editors",
-      "surfaceechosound"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "andy stott",
-     "titulo": "late loop",
-     "clave": [
-      "andystott",
-      "lateloop"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: electronic, techno, electronic)"
-    },
-    {
-     "artista": "nickelback",
-     "titulo": "everything under the sun",
-     "clave": [
-      "nickelback",
-      "everythingundersun"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
-    },
-    {
      "artista": "clinic",
      "titulo": "wild in the streets",
      "clave": [
@@ -660,15 +629,14 @@
      "resultado": "en_web"
     },
     {
-     "artista": "miguel atwood ferguson",
-     "titulo": "ananta spirit of coltrane",
+     "artista": "chuck roth",
+     "titulo": "texture songs",
      "clave": [
-      "miguelatwoodferguson",
-      "anantaspiritofcoltrane"
+      "chuckroth",
+      "texturesongs"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: ambient, classical, contemporary jazz)"
+     "resultado": "en_web"
     },
     {
      "artista": "2nd grade",
@@ -691,16 +659,6 @@
      "resultado": "en_web"
     },
     {
-     "artista": "chuck roth",
-     "titulo": "texture songs",
-     "clave": [
-      "chuckroth",
-      "texturesongs"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
-    },
-    {
      "artista": "exre",
      "titulo": "save as",
      "clave": [
@@ -711,22 +669,64 @@
      "resultado": "en_web"
     },
     {
-     "artista": "sampa the great",
-     "titulo": "nu zamrock",
+     "artista": "andy stott",
+     "titulo": "late loop",
      "clave": [
-      "sampagreat",
-      "nuzamrock"
+      "andystott",
+      "lateloop"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
      "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: hip hop, r&b, soul)"
+     "motivo": "otro género (según MusicBrainz: electronic, techno, electronic)"
     },
     {
-     "artista": "the big moon",
-     "titulo": "forever",
+     "artista": "miguel atwood ferguson",
+     "titulo": "ananta spirit of coltrane",
      "clave": [
-      "bigmoon",
-      "forever"
+      "miguelatwoodferguson",
+      "anantaspiritofcoltrane"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "resultado": "descartado",
+     "motivo": "otro género (según MusicBrainz: ambient, classical, contemporary jazz)"
+    },
+    {
+     "artista": "sam burton",
+     "titulo": "fairweather friend",
+     "clave": [
+      "samburton",
+      "fairweatherfriend"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "moses boyd",
+     "titulo": "songs for sinners",
+     "clave": [
+      "mosesboyd",
+      "songsforsinners"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "resultado": "descartado",
+     "motivo": "otro género (según MusicBrainz: electronic, grime, hip hop)"
+    },
+    {
+     "artista": "nickelback",
+     "titulo": "everything under the sun",
+     "clave": [
+      "nickelback",
+      "everythingundersun"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "editors",
+     "titulo": "surface echo sound",
+     "clave": [
+      "editors",
+      "surfaceechosound"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
      "resultado": "en_web"
@@ -759,7 +759,8 @@
       "burningsong"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
     },
     {
      "artista": "amy winehouse",
@@ -772,14 +773,15 @@
      "resultado": "no_es_nuevo"
     },
     {
-     "artista": "jeffrey silverstein",
-     "titulo": "doggone",
+     "artista": "james brandon lewis",
+     "titulo": "calling antonin",
      "clave": [
-      "jeffreysilverstein",
-      "doggone"
+      "jamesbrandonlewis",
+      "callingantonin"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "otro género (según MusicBrainz: avant-garde jazz, contemporary jazz, jazz)"
     },
     {
      "artista": "fenne lily",
@@ -787,26 +789,6 @@
      "clave": [
       "fennelily",
       "winwin"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "manic street preachers",
-     "titulo": "the holy bible live",
-     "clave": [
-      "manicstreetpreachers",
-      "holybiblelive"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "caroline rose",
-     "titulo": "gentling the horse at the walt whitman mall",
-     "clave": [
-      "carolinerose",
-      "gentlinghorseatwaltwhitmanmall"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
      "resultado": "en_web"
@@ -822,35 +804,14 @@
      "resultado": "en_web"
     },
     {
-     "artista": "michael kiwanuka",
-     "titulo": "fudge",
+     "artista": "caroline rose",
+     "titulo": "gentling the horse at the walt whitman mall",
      "clave": [
-      "michaelkiwanuka",
-      "fudge"
+      "carolinerose",
+      "gentlinghorseatwaltwhitmanmall"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
      "resultado": "en_web"
-    },
-    {
-     "artista": "dis fig",
-     "titulo": "what to make of these mortal hands",
-     "clave": [
-      "disfig",
-      "whattomakeofthesemortalhands"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "shabazz palaces",
-     "titulo": "its a style sport",
-     "clave": [
-      "shabazzpalaces",
-      "itsastylesport"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "descartado",
-     "motivo": "otro género (según la descripción de la fuente)"
     },
     {
      "artista": "orchestra baobab",
@@ -864,15 +825,55 @@
      "motivo": "otro género (según MusicBrainz: afro-cuban, world)"
     },
     {
-     "artista": "james brandon lewis",
-     "titulo": "calling antonin",
+     "artista": "jeffrey silverstein",
+     "titulo": "doggone",
      "clave": [
-      "jamesbrandonlewis",
-      "callingantonin"
+      "jeffreysilverstein",
+      "doggone"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "shabazz palaces",
+     "titulo": "its a style sport",
+     "clave": [
+      "shabazzpalaces",
+      "itsastylesport"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
      "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: avant-garde jazz, contemporary jazz, jazz)"
+     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+    },
+    {
+     "artista": "dis fig",
+     "titulo": "what to make of these mortal hands",
+     "clave": [
+      "disfig",
+      "whattomakeofthesemortalhands"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "michael kiwanuka",
+     "titulo": "fudge",
+     "clave": [
+      "michaelkiwanuka",
+      "fudge"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "manic street preachers",
+     "titulo": "the holy bible live",
+     "clave": [
+      "manicstreetpreachers",
+      "holybiblelive"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "resultado": "en_web"
     },
     {
      "artista": "the olivia tremor control",
@@ -893,7 +894,7 @@
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
      "resultado": "descartado",
-     "motivo": "otro género (según la descripción de la fuente)"
+     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
     },
     {
      "artista": "tony iommi",
@@ -901,6 +902,21 @@
      "clave": [
       "tonyiommi",
       "fromdark"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "generos": [
+      "heavy metal",
+      "metal",
+      "rock"
+     ],
+     "resultado": "perdido"
+    },
+    {
+     "artista": "june mcdoom",
+     "titulo": "follow the light",
+     "clave": [
+      "junemcdoom",
+      "followlight"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
      "resultado": "en_web"
@@ -911,6 +927,16 @@
      "clave": [
       "florahibberd",
       "mammoth"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "charlie parr",
+     "titulo": "rooming house",
+     "clave": [
+      "charlieparr",
+      "roominghouse"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
      "resultado": "en_web"
@@ -947,26 +973,6 @@
      "resultado": "en_web"
     },
     {
-     "artista": "charlie parr",
-     "titulo": "rooming house",
-     "clave": [
-      "charlieparr",
-      "roominghouse"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "june mcdoom",
-     "titulo": "follow the light",
-     "clave": [
-      "junemcdoom",
-      "followlight"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
-    },
-    {
      "artista": " at",
      "titulo": "autosmile",
      "clave": [
@@ -974,8 +980,8 @@
       "autosmile"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "descartado",
+     "motivo": "clasificación: sin datos aún (fuente mixta y ninguna etiqueta; se reintenta al llegar etiquetas)"
     },
     {
      "artista": "dummy",
@@ -988,26 +994,34 @@
      "resultado": "en_web"
     },
     {
-     "artista": "dawn richard",
-     "titulo": "creole culture",
+     "artista": "sheryl crow",
+     "titulo": "pick you up",
      "clave": [
-      "dawnrichard",
-      "creoleculture"
+      "sherylcrow",
+      "pickyouup"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: pop, soul, pop)"
+     "resultado": "en_web"
     },
     {
-     "artista": "haai",
-     "titulo": "digitise",
+     "artista": "teenage fanclub",
+     "titulo": "do not dare to dream",
      "clave": [
-      "haai",
-      "digitise"
+      "teenagefanclub",
+      "donotdaretodream"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "descartado",
-     "motivo": "otro género (según la descripción de la fuente)"
+     "resultado": "en_web"
+    },
+    {
+     "artista": "more eaze",
+     "titulo": "valley and structure",
+     "clave": [
+      "moreeaze",
+      "valleystructure"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "resultado": "en_web"
     },
     {
      "artista": "jamie t",
@@ -1020,21 +1034,11 @@
      "resultado": "en_web"
     },
     {
-     "artista": "the tallest man on earth",
-     "titulo": "just beyond endless mountain",
+     "artista": "jess williamson",
+     "titulo": "a mile south of heaven",
      "clave": [
-      "tallestmanonearth",
-      "justbeyondendlessmountain"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "bodega",
-     "titulo": "all inside aquarium",
-     "clave": [
-      "bodega",
-      "allinsideaquarium"
+      "jesswilliamson",
+      "milesouthofheaven"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
      "resultado": "en_web"
@@ -1061,44 +1065,26 @@
      "motivo": "otro género (según la descripción de la fuente)"
     },
     {
-     "artista": "jess williamson",
-     "titulo": "a mile south of heaven",
+     "artista": "haai",
+     "titulo": "digitise",
      "clave": [
-      "jesswilliamson",
-      "milesouthofheaven"
+      "haai",
+      "digitise"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
     },
     {
-     "artista": "more eaze",
-     "titulo": "valley and structure",
+     "artista": "dawn richard",
+     "titulo": "creole culture",
      "clave": [
-      "moreeaze",
-      "valleystructure"
+      "dawnrichard",
+      "creoleculture"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "teenage fanclub",
-     "titulo": "do not dare to dream",
-     "clave": [
-      "teenagefanclub",
-      "donotdaretodream"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "cameron winter",
-     "titulo": "live at carnegie hall",
-     "clave": [
-      "cameronwinter",
-      "liveatcarnegiehall"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "otro género (según MusicBrainz: pop, soul, pop)"
     },
     {
      "artista": "remi wolf",
@@ -1116,6 +1102,16 @@
      "clave": [
       "troyesivan",
       "shesbest"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "cameron winter",
+     "titulo": "live at carnegie hall",
+     "clave": [
+      "cameronwinter",
+      "liveatcarnegiehall"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
      "resultado": "en_web"
@@ -1169,8 +1165,7 @@
       "ruinitsnotjustmusic"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "descartado",
-     "motivo": "otro género (según la descripción de la fuente)"
+     "resultado": "en_web"
     },
     {
      "artista": "miranda lambert",
@@ -1534,7 +1529,8 @@
       "basspersuades"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
     },
     {
      "artista": "beabadoobee",
@@ -1548,12 +1544,12 @@
     }
    ],
    "resumen": {
-    "sin_genero": 4,
-    "descartado": 34,
-    "en_web": 98,
+    "sin_genero": 3,
+    "descartado": 36,
+    "en_web": 95,
     "no_es_nuevo": 9,
     "fuera_de_genero": 1,
-    "perdido": 2
+    "perdido": 3
    }
   },
   "listenbrainz": {
@@ -1561,57 +1557,13 @@
    "estado": "ok",
    "items": [
     {
-     "artista": "Black Birch",
-     "titulo": "Grief",
-     "clave": [
-      "blackbirch",
-      "grief"
-     ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "Cloaked何Wanderer",
-     "titulo": "🏙🏙🏙VORACITY🏙🏙🏙",
-     "clave": [
-      "cloakedwanderer",
-      "voracity"
-     ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "Deliquesce",
-     "titulo": "(dis)harmony",
-     "clave": [
-      "deliquesce",
-      "disharmony"
-     ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "Radical Redemption",
-     "titulo": "No Retaliation, Part Three: The Orchestra of Eternity",
-     "clave": [
-      "radicalredemption",
-      "noretaliationpartthreeorchestraofeternity"
-     ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "hardstyle",
-      "hardcore techno"
-     ],
-     "resultado": "fuera_de_genero"
-    },
-    {
      "artista": "Alexander King & Bubba Sparxxx",
      "titulo": "Between Hallelujah & Hellfire: R.O.S.A.P Chapter 02",
      "clave": [
       "alexanderkingbubbasparxxx",
       "betweenhallelujahhellfirerosapchapter02"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "country rap"
      ],
@@ -1624,7 +1576,7 @@
       "berezy",
       "memoirsvol2"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "idioma tur"
     },
@@ -1635,7 +1587,7 @@
       "chaosdata",
       "artblock"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -1645,7 +1597,7 @@
       "ninajirachi",
       "ilovemycomputerallmyfriendsareinsideit"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según la descripción de la fuente)"
     },
@@ -1656,7 +1608,7 @@
       "pontrouge",
       "auboutdumonde"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -1666,7 +1618,7 @@
       "prithvi",
       "tobuildahome"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -1676,7 +1628,7 @@
       "vincenzomalsano",
       "yuledieoriginalscore"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -1687,7 +1639,7 @@
       "acidgvrl",
       "a"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según MusicBrainz: hip hop, breakbeat, dance)"
     },
@@ -1698,7 +1650,7 @@
       "andreafarri",
       "lanottedellefragoleoriginalmotionpicturesoundtrack"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "no_es_nuevo"
     },
     {
@@ -1708,7 +1660,7 @@
       "malgeistugurgkuliktavikt",
       "malgeistugurgkuliktavikt"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "idioma fra"
     },
@@ -1719,7 +1671,7 @@
       "redvox",
       "pigeonhole"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -1729,7 +1681,7 @@
       "slimsolo",
       "grindfevervol5stillcookin"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "rap"
      ],
@@ -1742,7 +1694,7 @@
       "aaronkos",
       "takaveikarock"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "phonk",
       "rock"
@@ -1756,7 +1708,7 @@
       "annaz",
       "komiverse"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -1767,7 +1719,7 @@
       "bahnhofbuffetchancental",
       "sodunkelischessuschnurimimzimmer"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "idioma deu"
     },
@@ -1778,7 +1730,7 @@
       "bakelit",
       "wakeupterrified"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -1788,7 +1740,7 @@
       "christopheheralgrantkirkhopebillymartin",
       "raymanlegendsretoldoriginalgamesoundtrack"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -1799,7 +1751,7 @@
       "croixhealing",
       "wheredayunfastens"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -1810,7 +1762,7 @@
       "deafcult",
       "collapsingempires"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -1820,7 +1772,7 @@
       "exterminationday",
       "fortymilesofbadroad"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -1830,7 +1782,7 @@
       "freesystemprojekt",
       "omeganebula"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -1840,7 +1792,7 @@
       "humanisalive",
       "stillwood"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "ambient",
       "new age"
@@ -1854,7 +1806,7 @@
       "ibelieveinangels",
       "tyrant"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "jungle",
       "ambient",
@@ -1871,7 +1823,7 @@
       "imposters",
       "whenyourmindgoes"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -1881,7 +1833,7 @@
       "jazminemary",
       "countrymilk"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -1891,7 +1843,7 @@
       "jodiejodierogerryanroth",
       "aminimaost"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "no_es_nuevo"
     },
     {
@@ -1901,7 +1853,7 @@
       "karljenkins",
       "christmaswithkarljenkins"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "classical",
       "contemporary classical",
@@ -1918,7 +1870,7 @@
       "krokofant",
       "7"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -1928,7 +1880,7 @@
       "lizharris",
       "musicfortwofilmsaboutwater"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "tipo excluido: Compilation, Soundtrack"
     },
@@ -1939,7 +1891,7 @@
       "lpee",
       "mercipourlesepines"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "hip hop"
      ],
@@ -1952,7 +1904,7 @@
       "madamemayhem",
       "headcase"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -1962,7 +1914,7 @@
       "mysticprophecy",
       "inmetal"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -1972,7 +1924,7 @@
       "ophis",
       "encasedindeathlikelayers"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -1982,7 +1934,7 @@
       "pearljam",
       "tenlive"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -1992,7 +1944,7 @@
       "petergabriel",
       "oi"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2002,7 +1954,7 @@
       "rainerbohmsextet",
       "liveatbirdseye"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2013,7 +1965,7 @@
       "rosetta",
       "temporallapse"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2023,7 +1975,7 @@
       "skepsis",
       "identity"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2034,7 +1986,7 @@
       "sotareko",
       "requiem"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2045,7 +1997,7 @@
       "spouse",
       "wishingonnumbers"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2055,7 +2007,7 @@
       "thief",
       "sermonsfrompit"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2065,7 +2017,7 @@
       "velvetsunset",
       "velvetsunset"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2075,7 +2027,7 @@
       "wolfgangamadeusmozartgliangeligenevestephanmacleod",
       "completewindconcertos"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según la descripción de la fuente)"
     },
@@ -2086,7 +2038,7 @@
       "youfez",
       "crackyourears"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2097,7 +2049,7 @@
       "benprunty",
       "subnautica2tartrekoriginalgamesoundtrack"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "chiptune"
      ],
@@ -2110,7 +2062,7 @@
       "nocmar",
       "somnium"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2120,7 +2072,7 @@
       "sirpathetik",
       "entrelesuccesdeuxhiverspisunecaissedebiere"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "hip hop"
      ],
@@ -2133,7 +2085,7 @@
       "mood",
       "mood"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2143,7 +2095,7 @@
       "timetheft",
       "quietvacation"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2153,7 +2105,7 @@
       "wolfgangamadeusmozartlilikrauswaltergiesekingvladoperlemuterwilhelmbackhaus",
       "sonatespourpianonos811allaturca1214et16"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según la descripción de la fuente)"
     },
@@ -2164,7 +2116,7 @@
       "silphskyline",
       "borrius1"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2174,7 +2126,7 @@
       "framewerk",
       "framewerkultimatevocalselection"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "breaks",
       "deep house",
@@ -2189,7 +2141,7 @@
       "horizonresonances",
       "softsignalvalley"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2200,7 +2152,7 @@
       "jameskennedyunderdogs",
       "rebel"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2210,7 +2162,7 @@
       "tarng",
       "outpost"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2220,7 +2172,7 @@
       "officiallaz",
       "2015"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "tipo excluido: Soundtrack"
     },
@@ -2231,7 +2183,7 @@
       "atriumcarceri",
       "somnarch"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2241,7 +2193,7 @@
       "bordersdown",
       "futurelessiswritten"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2251,7 +2203,7 @@
       "buddydml",
       "homeless"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "tipo excluido: Soundtrack"
     },
@@ -2262,7 +2214,7 @@
       "buddydml",
       "uponhill"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "tipo excluido: Soundtrack"
     },
@@ -2273,7 +2225,7 @@
       "deciduousforest",
       "hymnsoftime"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2283,7 +2235,7 @@
       "djdwonh",
       "laur1beattape34"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "hip hop",
       "instrumental hip hop",
@@ -2298,7 +2250,7 @@
       "henrikojafridajohansson",
       "helaofmicemagicoriginalgamesoundtrack"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2309,7 +2261,7 @@
       "jogginghouse",
       "inward"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según la descripción de la fuente)"
     },
@@ -2320,8 +2272,9 @@
       "justashrimp",
       "shrimpyworld"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
+     "resultado": "descartado",
+     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
     },
     {
      "artista": "Lux Klein",
@@ -2330,7 +2283,7 @@
       "luxklein",
       "popcrush"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "electronic",
       "pop"
@@ -2344,7 +2297,7 @@
       "olasperdidas",
       "almaoeste"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2355,7 +2308,7 @@
       "oldnick",
       "oneplusonedoesnotequaltwo"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según la descripción de la fuente)"
     },
@@ -2366,7 +2319,7 @@
       "saisho",
       "souffle"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2377,7 +2330,7 @@
       "saken",
       "reveriesvolumev"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "tipo excluido: Compilation"
     },
@@ -2388,7 +2341,7 @@
       "starbreaker",
       "starbreaker"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "reedición o formato especial (según la fuente)"
     },
@@ -2399,7 +2352,7 @@
       "superpiano64",
       "pokesleep3"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según la descripción de la fuente)"
     },
@@ -2410,7 +2363,7 @@
       "witchofcreation",
       "incandlelight"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2420,7 +2373,7 @@
       "cloakedwanderer",
       "epiphany"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2430,7 +2383,7 @@
       "kodeseven",
       "hyperk"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2440,7 +2393,7 @@
       "rum8",
       "dundrandedeliriumvol3"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2450,7 +2403,7 @@
       "saltdivination",
       "deadconstellationsreflectinginblackoceans"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2460,7 +2413,7 @@
       "wuso",
       "hundreddays"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2470,7 +2423,7 @@
       "atfirstlight",
       "subalternobsequy"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2480,7 +2433,7 @@
       "carrodelsole",
       "sonnambulismosolare"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "idioma ita"
     },
@@ -2491,7 +2444,7 @@
       "codekunst",
       "prankstar"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "pop rap"
      ],
@@ -2504,7 +2457,7 @@
       "codename",
       "necromancer"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2514,7 +2467,7 @@
       "eljaf",
       "un12citopalacarne"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "banda sinaloense",
       "regional mexicano"
@@ -2528,7 +2481,7 @@
       "giovanniscorpio",
       "christmasforcretins"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2538,7 +2491,7 @@
       "parisishesh",
       "naughtep"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "EP (según la fuente)"
     },
@@ -2549,7 +2502,7 @@
       "passatempo",
       "inpausa"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "ambient",
       "drone"
@@ -2563,7 +2516,7 @@
       "pradziad",
       "muzykapradziada"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2574,7 +2527,7 @@
       "rafaelantonirisarri",
       "presenceinashes"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
     },
@@ -2585,7 +2538,7 @@
       "adammajdeckijanicki",
       "schematymusicfortapessynthesizer"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2595,7 +2548,7 @@
       "aliciacordisco",
       "systemwontsaveyoufromsystem"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2605,7 +2558,7 @@
       "andrewcyrillebillyhartbillstewartnasheetwaits",
       "drumstories"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "jazz",
       "avant-garde jazz",
@@ -2620,7 +2573,7 @@
       "auralayer",
       "intoauralair"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2630,7 +2583,7 @@
       "blazedogs",
       "blazedogs"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "idioma pol"
     },
@@ -2641,7 +2594,7 @@
       "braxtonknight",
       "vividknightmares"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2652,7 +2605,7 @@
       "calebrkwilliams",
       "newdarkestdays"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2663,7 +2616,7 @@
       "desmondcheese",
       "sensations"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2673,7 +2626,7 @@
       "drknss",
       "blindobedience"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2683,7 +2636,7 @@
       "fleaudicaprio",
       "epicure"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "hip hop"
      ],
@@ -2696,7 +2649,7 @@
       "french79",
       "closetogiants"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según la descripción de la fuente)"
     },
@@ -2707,7 +2660,7 @@
       "gaslabkristoffereikrem",
       "quietconversations"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según la descripción de la fuente)"
     },
@@ -2718,7 +2671,7 @@
       "goblinband",
       "threebushelbagfulslivefromgrandjunction"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2728,7 +2681,7 @@
       "hollyfrost",
       "chansonsdelacote"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2739,7 +2692,7 @@
       "humanfobia",
       "kairo"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "idioma jpn"
     },
@@ -2750,7 +2703,7 @@
       "jayface",
       "beyondlightalbum"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "dance",
       "edm",
@@ -2768,7 +2721,7 @@
       "kitakouhei",
       "tinysketchbookx"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2779,7 +2732,7 @@
       "larumeurchillygonzales",
       "vousallezadorer"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "hip hop",
       "conscious hip hop",
@@ -2795,7 +2748,7 @@
       "lotd",
       "hrdwrejungle"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2806,7 +2759,7 @@
       "lsz",
       "barycentricdrift"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según la descripción de la fuente)"
     },
@@ -2817,7 +2770,7 @@
       "lsz",
       "berryessaspillway"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según la descripción de la fuente)"
     },
@@ -2828,9 +2781,8 @@
       "lsz",
       "hyperbarriers"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
-     "resultado": "descartado",
-     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
+     "resultado": "en_web"
     },
     {
      "artista": "Macroblank",
@@ -2839,7 +2791,7 @@
       "macroblank",
       ""
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2849,7 +2801,7 @@
       "mael",
       "alteredheads"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2859,7 +2811,7 @@
       "marklee",
       "windmill"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "k-pop",
       "hip hop",
@@ -2874,7 +2826,7 @@
       "melchiorsultana",
       "loyaltyoverrelevance"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2885,7 +2837,7 @@
       "milieu",
       "collectedplanx"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "ambient",
       "downtempo"
@@ -2899,7 +2851,7 @@
       "morphine",
       "cocoon"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2909,8 +2861,19 @@
       "mrhare",
       "simplestoryofagreatepicofgrandpa"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
+    },
+    {
+     "artista": "Nadja",
+     "titulo": "δρόνια",
+     "clave": [
+      "nadja",
+      ""
+     ],
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
+     "resultado": "descartado",
+     "motivo": "alfabeto no latino (no es un disco en inglés)"
     },
     {
      "artista": "NYX × Isobel Anderson",
@@ -2919,7 +2882,7 @@
       "nyxisobelanderson",
       "firstbreath"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2930,7 +2893,7 @@
       "oscob",
       "regionalweatherarchive"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según MusicBrainz: _add named after)"
     },
@@ -2941,7 +2904,7 @@
       "patrikandrenjohansoderqvist",
       "frozentrailarcraidersoriginalvideogamesoundtrack"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2952,7 +2915,7 @@
       "pty",
       "singtocold"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2963,7 +2926,7 @@
       "ringgo",
       "alterna"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -2974,7 +2937,7 @@
       "sadmoses",
       "solongsuckersdying"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "ambient",
       "dark ambient"
@@ -2988,7 +2951,7 @@
       "secretmeadow",
       "deathinpink"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -2998,7 +2961,7 @@
       "silk",
       "hummingbirdheart"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3008,7 +2971,7 @@
       "slavazima",
       "smiarotny"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3018,9 +2981,9 @@
       "sonologyst",
       "deepsea"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
+     "resultado": "descartado",
+     "motivo": "otro género (según la descripción de la fuente)"
     },
     {
      "artista": "twinsmatic",
@@ -3029,7 +2992,7 @@
       "twinsmatic",
       "atlas2"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "instrumental hip hop"
      ],
@@ -3042,7 +3005,7 @@
       "uschristmas",
       "darknarrow"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3052,7 +3015,7 @@
       "vonnzandus",
       "origen"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3062,7 +3025,7 @@
       "wbbl",
       "wbblshotbitsvol8"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según la descripción de la fuente)"
     },
@@ -3073,7 +3036,7 @@
       "whiteymorgan78s",
       "hellonhighway"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3083,9 +3046,9 @@
       "",
       ""
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "no es nuevo: MusicBrainz lo fecha el 2024-12-22"
+     "motivo": "alfabeto no latino (no es un disco en inglés)"
     },
     {
      "artista": "Karelio",
@@ -3094,7 +3057,7 @@
       "karelio",
       ""
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3104,7 +3067,7 @@
       "alikaamara",
       "nextchapter"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3114,7 +3077,7 @@
       "maudie",
       ""
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "idioma zho"
     },
@@ -3125,7 +3088,7 @@
       "noufuture",
       "weird"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3135,7 +3098,7 @@
       "",
       "walkofmylive"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -3146,7 +3109,7 @@
       "ar8",
       "ar8bleedinglandscape"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "darkstep",
       "drumfunk",
@@ -3163,7 +3126,7 @@
       "bryanadams",
       "greatbigholidayjam26"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3173,18 +3136,8 @@
       "hokthaehan",
       "fadingsoul"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "boom bap",
-      "chillwave",
-      "downtempo",
-      "hip hop",
-      "instrumental",
-      "instrumental hip hop",
-      "lo-fi",
-      "lo-fi hip hop"
-     ],
-     "resultado": "fuera_de_genero"
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
+     "resultado": "en_web"
     },
     {
      "artista": "Male Alchemy",
@@ -3193,7 +3146,7 @@
       "malealchemy",
       "apresski"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según MusicBrainz: barber beats, barber beats)"
     },
@@ -3204,7 +3157,7 @@
       "nilsfrahm",
       "roomforelephant"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según la descripción de la fuente)"
     },
@@ -3215,7 +3168,7 @@
       "nilsfrahm",
       "xmasmix2026vol9"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según la descripción de la fuente)"
     },
@@ -3226,7 +3179,7 @@
       "saken",
       "reveriesvolumevi"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "tipo excluido: Compilation"
     },
@@ -3237,7 +3190,7 @@
       "takumi",
       "probablecause"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -3248,7 +3201,7 @@
       "machine",
       ""
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "alfabeto no latino (no es un disco en inglés)"
     },
@@ -3259,7 +3212,7 @@
       "delkun",
       "echolumen"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -3270,7 +3223,7 @@
       "dreadvelvet",
       "parasite"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3280,7 +3233,7 @@
       "maudie",
       "mantisitnam"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3290,7 +3243,7 @@
       "polygonia",
       "fragmentsdarkmatter"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "electronic",
       "ambient",
@@ -3308,7 +3261,7 @@
       "ee7a",
       "cascadecode"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -3319,7 +3272,7 @@
       "eridkel",
       "veredicto"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3329,7 +3282,7 @@
       "giovanniscorpio",
       "whateveriamondisplay"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3339,7 +3292,7 @@
       "kanaliziranaporuka",
       "kantagovana"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "idioma hrv"
     },
@@ -3350,7 +3303,7 @@
       "knownartiste76",
       ""
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3360,7 +3313,7 @@
       "meem",
       "lemiroirdelame"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3370,7 +3323,7 @@
       "timmgransier",
       "dankbarkeit"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "idioma deu"
     },
@@ -3381,7 +3334,7 @@
       "wadelen",
       "nuance"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "tipo excluido: Compilation"
     },
@@ -3392,7 +3345,7 @@
       "wingsofdesire",
       "standstilllikehummingbird"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3402,7 +3355,7 @@
       "alphawann",
       "dupainetdesjeux"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "hip hop",
       "conscious hip hop",
@@ -3417,7 +3370,7 @@
       "patrickmartin",
       "gonestillwithme"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3427,7 +3380,7 @@
       "remmyvalenzuela",
       "xvanostour"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "corrido",
       "narcocorrido",
@@ -3442,7 +3395,7 @@
       "saken",
       ""
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "alfabeto no latino (no es un disco en inglés)"
     },
@@ -3453,7 +3406,7 @@
       "sanspression",
       "pointedefleche"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "hip hop"
      ],
@@ -3466,7 +3419,7 @@
       "alansilvestri",
       "avengersdoomsdayoriginalmotionpicturesoundtrack"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "no_es_nuevo"
     },
     {
@@ -3476,7 +3429,7 @@
       "balanceofterror",
       "addictedtoanykindofrot"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3486,7 +3439,7 @@
       "bookofwyrms",
       "megacelestial"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3496,7 +3449,7 @@
       "codeeternal",
       "unframed"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3506,7 +3459,7 @@
       "cognitiondelay",
       "identityquestion"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
     },
@@ -3517,7 +3470,7 @@
       "cowboytroy",
       "enjoyloiter"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "country rap",
       "hip hop"
@@ -3531,7 +3484,7 @@
       "deepgnome",
       "svirfneblin"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3541,7 +3494,7 @@
       "dreamer",
       "autogenesis"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3551,7 +3504,7 @@
       "eduardogudinmonicasalmasorobertaoliveira",
       "sacodeapoeira100anosdepaulovanzolini"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "choro",
       "mpb",
@@ -3566,7 +3519,7 @@
       "egdonheath",
       "springpastalive"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3576,7 +3529,7 @@
       "gazzara",
       "taleoftrick"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según MusicBrainz: acid jazz, acid jazz)"
     },
@@ -3587,7 +3540,7 @@
       "helve",
       "withinearth"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3597,7 +3550,7 @@
       "leavers",
       "cherries"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3607,7 +3560,7 @@
       "louf",
       "lifelong"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -3618,7 +3571,7 @@
       "miyagi",
       "suspense"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -3629,7 +3582,7 @@
       "pinkfloyd",
       "livefrommemorialcoliseumportlandormay121977"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3639,7 +3592,7 @@
       "redboilingsprings",
       "stenosis"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3649,7 +3602,7 @@
       "tomaszbednarczyk",
       "ambient2"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -3660,7 +3613,7 @@
       "voidsectorzero",
       "deadspaceenigma"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3670,7 +3623,7 @@
       "",
       "plushvomit"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "alfabeto no latino (no es un disco en inglés)"
     },
@@ -3681,7 +3634,7 @@
       "arcangellegrandbrotherswagg",
       "freeinstrumentalbeatsseriess4"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "idioma hat"
     },
@@ -3692,7 +3645,7 @@
       "desislava",
       ""
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -3703,10 +3656,24 @@
       "romance",
       "alliwantforchristmasisyou"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "ambient",
       "modern classical"
+     ],
+     "resultado": "fuera_de_genero"
+    },
+    {
+     "artista": "Superdou",
+     "titulo": "One More Lawn Christmas Radio",
+     "clave": [
+      "superdou",
+      "onemorelawnchristmasradio"
+     ],
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
+     "generos": [
+      "ai",
+      "artificial inteligence"
      ],
      "resultado": "fuera_de_genero"
     },
@@ -3717,15 +3684,8 @@
       "backwhen",
       "exitpaths"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "phonk",
-      "hip hop",
-      "instrumental hip hop",
-      "lo-fi",
-      "lo-fi hip hop"
-     ],
-     "resultado": "fuera_de_genero"
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
+     "resultado": "en_web"
     },
     {
      "artista": "Kinyesi",
@@ -3734,7 +3694,7 @@
       "kinyesi",
       "lasvegasgrimreaper"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "tipo excluido: Mixtape/Street"
     },
@@ -3745,7 +3705,7 @@
       "ozelturkbasorkestras",
       "allaturca1975turkishstyle"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "idioma tur"
     },
@@ -3756,9 +3716,9 @@
       "vanhouse",
       ""
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "idioma jpn"
+     "motivo": "alfabeto no latino (no es un disco en inglés)"
     },
     {
      "artista": "Gena & Imera",
@@ -3767,7 +3727,7 @@
       "genaimera",
       ""
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -3778,7 +3738,7 @@
       "kristofbathory",
       "neonruins"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -3789,7 +3749,7 @@
       "lilchainzakashicruz",
       "debiloide2"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -3800,7 +3760,7 @@
       "matoy",
       "breakdoors"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "disco",
       "funk",
@@ -3815,7 +3775,7 @@
       "matthewchalmers",
       "warframetauofficialsoundtrack"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "canada",
       "soundtrack",
@@ -3832,7 +3792,7 @@
       "sventinisbankuchenas",
       "paprastaszmogausgyvenimas"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -3843,7 +3803,7 @@
       "theadelaidean",
       "reverberance"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según MusicBrainz: ambient, space ambient, ambient)"
     },
@@ -3854,7 +3814,7 @@
       "djmaxentertainment",
       "vstageoriginalsoundtrack"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "no_es_nuevo"
     },
     {
@@ -3864,7 +3824,7 @@
       "fatbard",
       "punchuponatimeofficialgamesoundtrack"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "_tidy",
       "vgm",
@@ -3879,7 +3839,7 @@
       "opalvessel",
       "disappearwithyou"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3889,7 +3849,7 @@
       "phoebebridgers",
       "lostdemos"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "tipo excluido: Demo"
     },
@@ -3900,7 +3860,7 @@
       "360noscoper",
       "360noscoper"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -3911,7 +3871,7 @@
       "ayyuka",
       "anasonradyo"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "idioma tur"
     },
@@ -3922,7 +3882,7 @@
       "cafedelmar",
       "cafedelmaribizachilloutmixix"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "chillout"
      ],
@@ -3935,7 +3895,7 @@
       "contemplation",
       "inembraceofpain"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -3945,7 +3905,7 @@
       "doylewdonehoo",
       "warhammer40000dawnofwarivoriginalsoundtrack"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "no_es_nuevo"
     },
     {
@@ -3955,7 +3915,7 @@
       "funkoolorchestra",
       "wizardofdancefloor"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -3966,17 +3926,8 @@
       "iggystooges",
       "headon1974"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "proto-punk",
-      "punk rock",
-      "punk",
-      "classic rock",
-      "garage rock",
-      "hard rock",
-      "rock"
-     ],
-     "resultado": "perdido"
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
+     "resultado": "en_web"
     },
     {
      "artista": "James Shinra",
@@ -3985,7 +3936,7 @@
       "jamesshinra",
       "boroughghoul"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [
       "acid house",
       "acid techno",
@@ -4003,7 +3954,7 @@
       "olgaannamarkowskamajamiro",
       "lesnuitssanssommeil"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -4014,7 +3965,7 @@
       "schonwald",
       "absolute"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -4024,7 +3975,7 @@
       "velvetqueen",
       "velvetysongs"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "tipo excluido: Compilation"
     },
@@ -4035,7 +3986,7 @@
       "",
       "letitbeso"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
      "motivo": "otro género (según MusicBrainz: пост-панк)"
     },
@@ -4046,9 +3997,29 @@
       "katecarr",
       "protocolsforrecordingotherwisetofromlondoneye"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
+    },
+    {
+     "artista": "Brickmason",
+     "titulo": "Cloud Dancer",
+     "clave": [
+      "brickmason",
+      "clouddancer"
+     ],
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "Ched Hélias",
+     "titulo": "Words That Outlived Us",
+     "clave": [
+      "chedhelias",
+      "wordsthatoutlivedus"
+     ],
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
+     "resultado": "en_web"
     },
     {
      "artista": "Thea Maloney",
@@ -4057,7 +4028,39 @@
       "theamaloney",
       "dr"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
+     "generos": [],
+     "resultado": "sin_genero"
+    },
+    {
+     "artista": "Aindulmedir",
+     "titulo": "The Hermit",
+     "clave": [
+      "aindulmedir",
+      "hermit"
+     ],
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
+     "resultado": "en_web"
+    },
+    {
+     "artista": "Fermat",
+     "titulo": "Instances",
+     "clave": [
+      "fermat",
+      "instances"
+     ],
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
+     "generos": [],
+     "resultado": "sin_genero"
+    },
+    {
+     "artista": "Jeff Pearce",
+     "titulo": "Infinite Ambient: Slowly Falling",
+     "clave": [
+      "jeffpearce",
+      "infiniteambientslowlyfalling"
+     ],
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -4068,7 +4071,7 @@
       "kaiwhiston",
       "lesfleursdunlifer"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "generos": [],
      "resultado": "sin_genero"
     },
@@ -4079,8 +4082,18 @@
       "mixmstrstel",
       "winterwonderland20252026anrmashupscompilation"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "no_es_nuevo"
+    },
+    {
+     "artista": "Skagos",
+     "titulo": "Stricken",
+     "clave": [
+      "skagos",
+      "stricken"
+     ],
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
+     "resultado": "en_web"
     },
     {
      "artista": "Snowraker",
@@ -4089,7 +4102,7 @@
       "snowraker",
       "irrationalexuberance"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
      "resultado": "en_web"
     },
     {
@@ -4099,15 +4112,33 @@
       "heartwoodinstitute",
       "eleventhahalfannualreport"
      ],
-     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-22&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
+     "resultado": "descartado",
+     "motivo": "otro género (según la descripción de la fuente)"
+    },
+    {
+     "artista": "Ado",
+     "titulo": "Adoの歌ってみたアルバムその2",
+     "clave": [
+      "ado",
+      "ado2"
+     ],
+     "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-23&days=28&past=true&future=false&sort=release_date",
+     "generos": [
+      "j-pop",
+      "alternative rock",
+      "pop",
+      "indie rock",
+      "edm",
+      "j-rock"
+     ],
+     "resultado": "perdido"
     }
    ],
    "resumen": {
-    "en_web": 85,
-    "fuera_de_genero": 38,
-    "descartado": 51,
+    "fuera_de_genero": 36,
+    "descartado": 54,
+    "en_web": 89,
     "sin_genero": 43,
     "no_es_nuevo": 6,
     "perdido": 2

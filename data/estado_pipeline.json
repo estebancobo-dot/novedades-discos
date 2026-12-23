@@ -5711,13 +5711,13 @@
    "cache_nuevos": 0
   },
   "referencias": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-23T04:07:21+00:00",
-   "segundos": 11,
+   "segundos": 109,
    "servicios": {
     "metacritic.com": {
      "red": 3,
-     "cache": 0,
+     "cache": 3,
      "304": 0,
      "404_cache": 0,
      "errores": 0,
@@ -5726,14 +5726,35 @@
      "hallados": 3
     },
     "musicbrainz.org": {
+     "red": 22,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "intentos_503_search": 3,
+     "ms": 88486,
+     "bytes": 27257,
+     "hallados": 8,
+     "intentos_503_global": 10,
+     "5xx": 1
+    },
+    "api.listenbrainz.org": {
      "red": 1,
      "cache": 0,
      "304": 0,
      "404_cache": 0,
-     "errores": 0
+     "errores": 0,
+     "ms": 3576,
+     "bytes": 3469858,
+     "hallados": 1
     }
    },
-   "estimado_seg": 646
+   "estimado_seg": 646,
+   "fin": "2026-12-23T04:09:03+00:00",
+   "pasadas": 2,
+   "desviacion_pct": -83.1,
+   "peticiones": 26,
+   "cache_nuevos": 4
   }
  },
  "ejecucion": {
@@ -6124,14 +6145,14 @@
    "hallados": 1
   },
   "api.listenbrainz.org": {
-   "red": 6,
+   "red": 7,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 4202,
-   "bytes": 3202458,
-   "hallados": 2
+   "ms": 7778,
+   "bytes": 6672316,
+   "hallados": 3
   },
   "frontiers-us.shop": {
    "red": 8,
@@ -6305,18 +6326,18 @@
    "hallados": 122
   },
   "musicbrainz.org": {
-   "red": 4352,
+   "red": 4373,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 2,
-   "intentos_503_global": 1908,
-   "ms": 45066283,
-   "bytes": 7194565,
-   "hallados": 1900,
+   "intentos_503_global": 1918,
+   "ms": 45154769,
+   "bytes": 7221822,
+   "hallados": 1908,
    "no_hallados": 1,
-   "intentos_503_search": 476,
-   "5xx": 122,
+   "intentos_503_search": 479,
+   "5xx": 123,
    "intentos_500": 53,
    "intentos_sin_respuesta": 13
   },
@@ -10189,7 +10210,7 @@
   },
   "metacritic.com": {
    "red": 3,
-   "cache": 0,
+   "cache": 3,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
