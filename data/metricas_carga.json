@@ -39186,6 +39186,2624 @@
      "errores": 0
     }
    }
+  },
+  {
+   "inicio": "2026-12-23T13:11:50+00:00",
+   "fin": "2026-12-23T14:59:57+00:00",
+   "modo": "incremental",
+   "terminada": true,
+   "ejecucion": {
+    "id": "51340234976-1",
+    "rama": "main",
+    "sha": "14d9258f10",
+    "fecha": "2026-12-23T13:11:50+00:00",
+    "modo": "incremental"
+   },
+   "segundos": 6357,
+   "llamadas_nuevas": 107,
+   "llamadas_red": 6204,
+   "llamadas_cache": 1782,
+   "servicios": {
+    "savingcountrymusic.com": {
+     "red": 3,
+     "cache": 15,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0,
+     "ms": 10762,
+     "bytes": 37490,
+     "hallados": 3
+    },
+    "americana-uk.com": {
+     "red": 4,
+     "cache": 6,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 7962,
+     "bytes": 883304,
+     "hallados": 4
+    },
+    "twangville.com": {
+     "red": 2,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 3618,
+     "bytes": 74944,
+     "hallados": 2
+    },
+    "countrystandardtime.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "nodepression.org": {
+     "red": 0,
+     "cache": 3,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "klofmag.com": {
+     "red": 1,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2334,
+     "bytes": 11179,
+     "hallados": 1
+    },
+    "glidemagazine.com": {
+     "red": 0,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "americanahighways.org": {
+     "red": 17,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 6796,
+     "bytes": 444876,
+     "hallados": 2,
+     "4xx": 1
+    },
+    "heavyharmonies.com": {
+     "red": 0,
+     "cache": 30,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    },
+    "melodicrock.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "fireworks-magazine.com": {
+     "red": 0,
+     "cache": 10,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "angelicwarlord.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "getreadytorock.me.uk": {
+     "red": 0,
+     "cache": 12,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "loudwire.com": {
+     "red": 0,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    },
+    "loudersound.com": {
+     "red": 0,
+     "cache": 7,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    },
+    "pauseandplay.com": {
+     "red": 0,
+     "cache": 4,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    },
+    "en.wikipedia.org": {
+     "red": 27,
+     "cache": 6,
+     "304": 0,
+     "404_cache": 4,
+     "errores": 0,
+     "ms": 50263,
+     "bytes": 554730,
+     "hallados": 27
+    },
+    "metalplanetmusic.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2108,
+     "bytes": 45874,
+     "hallados": 1
+    },
+    "pitchfork.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "thelineofbestfit.com": {
+     "red": 0,
+     "cache": 697,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "anydecentmusic.com": {
+     "red": 0,
+     "cache": 18,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "daily.bandcamp.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "stereogum.com": {
+     "red": 0,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "bluesblastmagazine.com": {
+     "red": 0,
+     "cache": 4,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "bluesrockreview.com": {
+     "red": 1,
+     "cache": 6,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 3970,
+     "bytes": 86420,
+     "hallados": 1
+    },
+    "dyingscene.com": {
+     "red": 0,
+     "cache": 4,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "punktastic.com": {
+     "red": 0,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "thequietus.com": {
+     "red": 0,
+     "cache": 4,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "side-line.com": {
+     "red": 0,
+     "cache": 6,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "angrymetalguy.com": {
+     "red": 0,
+     "cache": 5,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "distortedsoundmag.com": {
+     "red": 1,
+     "cache": 4,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1638,
+     "bytes": 260,
+     "hallados": 1
+    },
+    "whiskeyriff.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 10945,
+     "bytes": 105204,
+     "hallados": 1
+    },
+    "louderthanwar.com": {
+     "red": 1,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 11453,
+     "bytes": 46759,
+     "hallados": 1
+    },
+    "newwestrecords.com": {
+     "red": 0,
+     "cache": 5,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "ohboy.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "frontiers-us.shop": {
+     "red": 0,
+     "cache": 8,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "reigningphoenixmusic.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "silverliningmusic.co.uk": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "escape-music.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "psychedelicbabymag.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 22508,
+     "bytes": 32478,
+     "hallados": 1
+    },
+    "holler.country": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    },
+    "countryuniverse.net": {
+     "red": 0,
+     "cache": 3,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "rushonrock.com": {
+     "red": 0,
+     "cache": 5,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "yearendlists.com": {
+     "red": 0,
+     "cache": 405,
+     "304": 0,
+     "404_cache": 3,
+     "errores": 0
+    },
+    "theshfl.com": {
+     "red": 0,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "rootsmusicreport.com": {
+     "red": 0,
+     "cache": 5,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "synthpopfanatic.com": {
+     "red": 0,
+     "cache": 3,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "post-punk.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    },
+    "newwestrecords.bandcamp.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4393,
+     "bytes": 326884,
+     "hallados": 1
+    },
+    "ultimateclassicrock.com": {
+     "red": 0,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "burningmindsgroup.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "folking.com": {
+     "red": 2,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4456,
+     "bytes": 120099,
+     "hallados": 2
+    },
+    "api.listenbrainz.org": {
+     "red": 5,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4949,
+     "bytes": 3177203,
+     "hallados": 2
+    },
+    "api.deezer.com": {
+     "red": 4228,
+     "cache": 434,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4137454,
+     "bytes": 55037923,
+     "hallados": 4228
+    },
+    "musicbrainz.org": {
+     "red": 1507,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 16,
+     "intentos_503_global": 568,
+     "ms": 12713636,
+     "bytes": 3398286,
+     "hallados": 780,
+     "intentos_503_search": 118,
+     "intentos_sin_respuesta": 36,
+     "5xx": 28,
+     "intentos_500": 4,
+     "intentos_504": 1
+    },
+    "tommousesmith.bandcamp.com": {
+     "red": 0,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    },
+    "hallan.bandcamp.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4826,
+     "bytes": 432622,
+     "hallados": 1
+    },
+    "gilgareth.bandcamp.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4304,
+     "bytes": 357743,
+     "hallados": 1
+    },
+    "t-hs.bandcamp.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4303,
+     "bytes": 205005,
+     "hallados": 1
+    },
+    "takidarock.bandcamp.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4166,
+     "bytes": 242369,
+     "hallados": 1
+    },
+    "2emedanger.bandcamp.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4128,
+     "bytes": 164337,
+     "hallados": 1
+    },
+    "mykkiblanco.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 8152,
+     "bytes": 485120,
+     "hallados": 2
+    },
+    "fanahues.bandcamp.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4609,
+     "bytes": 167481,
+     "hallados": 1
+    },
+    "testwolfalice.bandcamp.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4092,
+     "bytes": 49340,
+     "no_hallados": 1
+    },
+    "wikidata.org": {
+     "red": 14,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 18588,
+     "bytes": 1233500,
+     "hallados": 14
+    },
+    "theaudiodb.com": {
+     "red": 26,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 140917,
+     "bytes": 93763,
+     "hallados": 26
+    },
+    "api.discogs.com": {
+     "red": 13,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 6244,
+     "bytes": 147696,
+     "hallados": 13
+    },
+    "tidal.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 606,
+     "bytes": 19356,
+     "hallados": 2
+    },
+    "query.wikidata.org": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "echoesanddust.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "makingascene.org": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "boolintunes.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "musicomh.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "thesleepingshaman.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "thefirenote.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "narcmagazine.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "everythingisnoise.net": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "nocleansinging.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "northerntransmissions.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 315,
+     "bytes": 466,
+     "hallados": 1
+    },
+    "velvetthunder.co.uk": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "toiletovhell.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "progreport.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "v13.net": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "metalwani.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "xsnoize.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "folkalley.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "rocksins.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "rockatnight.com": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "electricityclub.co.uk": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 465,
+     "bytes": 2,
+     "hallados": 1
+    },
+    "clashmusic.com": {
+     "red": 11,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 217886,
+     "bytes": 237193,
+     "hallados": 11
+    },
+    "labs.api.listenbrainz.org": {
+     "red": 185,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 214909,
+     "bytes": 839000,
+     "hallados": 180,
+     "intentos_sin_respuesta": 5
+    },
+    "estebancobo-dot.github.io": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 8125,
+     "bytes": 1376288,
+     "hallados": 4
+    },
+    "f4.bcbits.com": {
+     "red": 131,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "metacritic.com": {
+     "red": 0,
+     "cache": 3,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    }
+   },
+   "fases": {
+    "recoger": {
+     "segundos": 2567,
+     "llamadas_nuevas": 69,
+     "estado": "hecha",
+     "servicios": {
+      "savingcountrymusic.com": {
+       "red": 2,
+       "cache": 15,
+       "304": 0,
+       "404_cache": 1,
+       "errores": 0,
+       "ms": 8407,
+       "bytes": 37488,
+       "hallados": 2
+      },
+      "americana-uk.com": {
+       "red": 3,
+       "cache": 3,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 5953,
+       "bytes": 722199,
+       "hallados": 3
+      },
+      "twangville.com": {
+       "red": 1,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 1825,
+       "bytes": 2822,
+       "hallados": 1
+      },
+      "countrystandardtime.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "nodepression.org": {
+       "red": 0,
+       "cache": 3,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "klofmag.com": {
+       "red": 1,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 2334,
+       "bytes": 11179,
+       "hallados": 1
+      },
+      "glidemagazine.com": {
+       "red": 0,
+       "cache": 2,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "americanahighways.org": {
+       "red": 1,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 4761,
+       "bytes": 250133,
+       "hallados": 1
+      },
+      "heavyharmonies.com": {
+       "red": 0,
+       "cache": 30,
+       "304": 0,
+       "404_cache": 1,
+       "errores": 0
+      },
+      "melodicrock.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "fireworks-magazine.com": {
+       "red": 0,
+       "cache": 10,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "angelicwarlord.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "getreadytorock.me.uk": {
+       "red": 0,
+       "cache": 10,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "loudwire.com": {
+       "red": 0,
+       "cache": 2,
+       "304": 0,
+       "404_cache": 1,
+       "errores": 0
+      },
+      "loudersound.com": {
+       "red": 0,
+       "cache": 7,
+       "304": 0,
+       "404_cache": 1,
+       "errores": 0
+      },
+      "pauseandplay.com": {
+       "red": 0,
+       "cache": 4,
+       "304": 0,
+       "404_cache": 1,
+       "errores": 0
+      },
+      "en.wikipedia.org": {
+       "red": 0,
+       "cache": 5,
+       "304": 0,
+       "404_cache": 4,
+       "errores": 0
+      },
+      "metalplanetmusic.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 2108,
+       "bytes": 45874,
+       "hallados": 1
+      },
+      "pitchfork.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "thelineofbestfit.com": {
+       "red": 0,
+       "cache": 697,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "anydecentmusic.com": {
+       "red": 0,
+       "cache": 3,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "daily.bandcamp.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "stereogum.com": {
+       "red": 0,
+       "cache": 2,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "bluesblastmagazine.com": {
+       "red": 0,
+       "cache": 3,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "bluesrockreview.com": {
+       "red": 0,
+       "cache": 5,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "dyingscene.com": {
+       "red": 0,
+       "cache": 3,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "punktastic.com": {
+       "red": 0,
+       "cache": 2,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "thequietus.com": {
+       "red": 0,
+       "cache": 3,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "side-line.com": {
+       "red": 0,
+       "cache": 6,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "angrymetalguy.com": {
+       "red": 0,
+       "cache": 5,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "distortedsoundmag.com": {
+       "red": 0,
+       "cache": 3,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "whiskeyriff.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 10945,
+       "bytes": 105204,
+       "hallados": 1
+      },
+      "louderthanwar.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 11453,
+       "bytes": 46759,
+       "hallados": 1
+      },
+      "newwestrecords.com": {
+       "red": 0,
+       "cache": 5,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "ohboy.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "frontiers-us.shop": {
+       "red": 0,
+       "cache": 8,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "reigningphoenixmusic.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "silverliningmusic.co.uk": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "escape-music.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "psychedelicbabymag.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 22508,
+       "bytes": 32478,
+       "hallados": 1
+      },
+      "holler.country": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 1,
+       "errores": 0
+      },
+      "countryuniverse.net": {
+       "red": 0,
+       "cache": 3,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "rushonrock.com": {
+       "red": 0,
+       "cache": 5,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "yearendlists.com": {
+       "red": 0,
+       "cache": 405,
+       "304": 0,
+       "404_cache": 3,
+       "errores": 0
+      },
+      "theshfl.com": {
+       "red": 0,
+       "cache": 2,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "rootsmusicreport.com": {
+       "red": 0,
+       "cache": 5,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "synthpopfanatic.com": {
+       "red": 0,
+       "cache": 3,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "post-punk.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 1,
+       "errores": 0
+      },
+      "newwestrecords.bandcamp.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 4393,
+       "bytes": 326884,
+       "hallados": 1
+      },
+      "ultimateclassicrock.com": {
+       "red": 0,
+       "cache": 2,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "burningmindsgroup.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "folking.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 2291,
+       "bytes": 14961,
+       "hallados": 1
+      },
+      "api.listenbrainz.org": {
+       "red": 2,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 4949,
+       "bytes": 3177203,
+       "hallados": 2
+      },
+      "api.deezer.com": {
+       "red": 4003,
+       "cache": 5,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 3991239,
+       "bytes": 53361325,
+       "hallados": 4003
+      },
+      "musicbrainz.org": {
+       "red": 843,
+       "cache": 2,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 5,
+       "intentos_503_global": 340,
+       "ms": 10224149,
+       "bytes": 2257005,
+       "hallados": 420,
+       "intentos_503_search": 64,
+       "intentos_sin_respuesta": 15,
+       "5xx": 16,
+       "intentos_500": 4
+      },
+      "tommousesmith.bandcamp.com": {
+       "red": 0,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 1,
+       "errores": 0
+      },
+      "hallan.bandcamp.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 4826,
+       "bytes": 432622,
+       "hallados": 1
+      },
+      "gilgareth.bandcamp.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 4304,
+       "bytes": 357743,
+       "hallados": 1
+      },
+      "t-hs.bandcamp.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 4303,
+       "bytes": 205005,
+       "hallados": 1
+      },
+      "takidarock.bandcamp.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 4166,
+       "bytes": 242369,
+       "hallados": 1
+      },
+      "2emedanger.bandcamp.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 4128,
+       "bytes": 164337,
+       "hallados": 1
+      },
+      "mykkiblanco.bandcamp.com": {
+       "red": 2,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 8152,
+       "bytes": 485120,
+       "hallados": 2
+      },
+      "fanahues.bandcamp.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 4609,
+       "bytes": 167481,
+       "hallados": 1
+      },
+      "testwolfalice.bandcamp.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 4092,
+       "bytes": 49340,
+       "no_hallados": 1
+      }
+     }
+    },
+    "enriquecer": {
+     "segundos": 147,
+     "llamadas_nuevas": 1,
+     "estado": "hecha",
+     "servicios": {
+      "wikidata.org": {
+       "red": 5,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 2515,
+       "bytes": 598766,
+       "hallados": 5
+      },
+      "api.deezer.com": {
+       "red": 178,
+       "cache": 427,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 133134,
+       "bytes": 1634090,
+       "hallados": 178
+      },
+      "theaudiodb.com": {
+       "red": 26,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 140917,
+       "bytes": 93763,
+       "hallados": 26
+      },
+      "twangville.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 1793,
+       "bytes": 72122,
+       "hallados": 1
+      },
+      "americana-uk.com": {
+       "red": 1,
+       "cache": 2,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 2009,
+       "bytes": 161105,
+       "hallados": 1
+      },
+      "folking.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 2165,
+       "bytes": 105138,
+       "hallados": 1
+      },
+      "americanahighways.org": {
+       "red": 2,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 2035,
+       "bytes": 194743,
+       "hallados": 1,
+       "4xx": 1
+      },
+      "api.discogs.com": {
+       "red": 13,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 6244,
+       "bytes": 147696,
+       "hallados": 13
+      },
+      "tidal.com": {
+       "red": 2,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 606,
+       "bytes": 19356,
+       "hallados": 2
+      },
+      "anydecentmusic.com": {
+       "red": 0,
+       "cache": 15,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "bluesrockreview.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 3970,
+       "bytes": 86420,
+       "hallados": 1
+      },
+      "getreadytorock.me.uk": {
+       "red": 0,
+       "cache": 2,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      }
+     }
+    },
+    "criticas": {
+     "segundos": 15,
+     "llamadas_nuevas": 1,
+     "estado": "hecha",
+     "servicios": {
+      "en.wikipedia.org": {
+       "red": 1,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 210,
+       "bytes": 166604,
+       "hallados": 1
+      },
+      "query.wikidata.org": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      }
+     }
+    },
+    "busqueda_inversa": {
+     "segundos": 235,
+     "llamadas_nuevas": 34,
+     "estado": "hecha",
+     "servicios": {
+      "twangville.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "americana-uk.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "klofmag.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "americanahighways.org": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "bluesblastmagazine.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "dyingscene.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "bluesrockreview.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "thequietus.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "distortedsoundmag.com": {
+       "red": 1,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 1638,
+       "bytes": 260,
+       "hallados": 1
+      },
+      "louderthanwar.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "folking.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "echoesanddust.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "makingascene.org": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "savingcountrymusic.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 2355,
+       "bytes": 2,
+       "hallados": 1
+      },
+      "boolintunes.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "musicomh.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "thesleepingshaman.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "thefirenote.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "narcmagazine.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "everythingisnoise.net": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "nocleansinging.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "northerntransmissions.com": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 315,
+       "bytes": 466,
+       "hallados": 1
+      },
+      "velvetthunder.co.uk": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "toiletovhell.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "progreport.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "v13.net": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "metalwani.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "xsnoize.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "folkalley.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "rocksins.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "rockatnight.com": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "electricityclub.co.uk": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 465,
+       "bytes": 2,
+       "hallados": 1
+      },
+      "clashmusic.com": {
+       "red": 11,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 217886,
+       "bytes": 237193,
+       "hallados": 11
+      }
+     }
+    },
+    "clasificar": {
+     "segundos": 25,
+     "llamadas_nuevas": 0,
+     "estado": "hecha"
+    },
+    "mapear": {
+     "segundos": 17,
+     "llamadas_nuevas": 1,
+     "estado": "hecha",
+     "servicios": {
+      "wikidata.org": {
+       "red": 9,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 16073,
+       "bytes": 634734,
+       "hallados": 9
+      }
+     }
+    },
+    "clasificar_2": {
+     "segundos": 28,
+     "llamadas_nuevas": 0,
+     "estado": "hecha"
+    },
+    "artistas": {
+     "segundos": 2975,
+     "llamadas_nuevas": 1,
+     "estado": "hecha",
+     "servicios": {
+      "query.wikidata.org": {
+       "red": 3,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "api.listenbrainz.org": {
+       "red": 3,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "labs.api.listenbrainz.org": {
+       "red": 185,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 214909,
+       "bytes": 839000,
+       "hallados": 180,
+       "intentos_sin_respuesta": 5
+      },
+      "api.deezer.com": {
+       "red": 47,
+       "cache": 2,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 13081,
+       "bytes": 42508,
+       "hallados": 47
+      },
+      "musicbrainz.org": {
+       "red": 663,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 11,
+       "intentos_503_search": 54,
+       "ms": 2489013,
+       "bytes": 1140243,
+       "hallados": 359,
+       "intentos_503_global": 228,
+       "5xx": 12,
+       "intentos_sin_respuesta": 21,
+       "intentos_504": 1
+      },
+      "en.wikipedia.org": {
+       "red": 26,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 50053,
+       "bytes": 388126,
+       "hallados": 26
+      }
+     }
+    },
+    "informe": {
+     "segundos": 4,
+     "llamadas_nuevas": 0,
+     "estado": "hecha"
+    },
+    "portadas": {
+     "segundos": 287,
+     "llamadas_nuevas": 0,
+     "estado": "hecha",
+     "servicios": {
+      "estebancobo-dot.github.io": {
+       "red": 4,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 8125,
+       "bytes": 1376288,
+       "hallados": 4
+      },
+      "f4.bcbits.com": {
+       "red": 131,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "americanahighways.org": {
+       "red": 14,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      }
+     }
+    },
+    "web": {
+     "segundos": 33,
+     "llamadas_nuevas": 0,
+     "estado": "hecha"
+    },
+    "referencias": {
+     "segundos": 5,
+     "llamadas_nuevas": 0,
+     "estado": "hecha",
+     "servicios": {
+      "metacritic.com": {
+       "red": 0,
+       "cache": 3,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "api.listenbrainz.org": {
+       "red": 0,
+       "cache": 1,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0
+      },
+      "musicbrainz.org": {
+       "red": 1,
+       "cache": 0,
+       "304": 0,
+       "404_cache": 0,
+       "errores": 0,
+       "ms": 474,
+       "bytes": 1038,
+       "hallados": 1
+      }
+     }
+    },
+    "validar": {
+     "segundos": 18,
+     "llamadas_nuevas": 0,
+     "estado": "hecha"
+    },
+    "auditoria": {
+     "segundos": 1,
+     "llamadas_nuevas": 0,
+     "estado": "hecha"
+    }
+   },
+   "por_fuente": {
+    "scm_radar": {
+     "web": "savingcountrymusic.com",
+     "items": 1769,
+     "paginas": 6,
+     "red": 3,
+     "cache": 15,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0,
+     "ms": 10762,
+     "bytes": 37490,
+     "hallados": 3
+    },
+    "scm_resenas": {
+     "web": "savingcountrymusic.com",
+     "items": 5,
+     "paginas": 2,
+     "red": 3,
+     "cache": 15,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0,
+     "ms": 10762,
+     "bytes": 37490,
+     "hallados": 3
+    },
+    "scm_noticias": {
+     "web": "savingcountrymusic.com",
+     "items": 0,
+     "paginas": 1,
+     "red": 3,
+     "cache": 15,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0,
+     "ms": 10762,
+     "bytes": 37490,
+     "hallados": 3
+    },
+    "whiskeyriff": {
+     "web": "whiskeyriff.com",
+     "items": 1,
+     "paginas": 1,
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 10945,
+     "bytes": 105204,
+     "hallados": 1
+    },
+    "americanauk": {
+     "web": "americana-uk.com",
+     "items": 27,
+     "paginas": 2,
+     "red": 4,
+     "cache": 6,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 7962,
+     "bytes": 883304,
+     "hallados": 4
+    },
+    "twangville": {
+     "web": "twangville.com",
+     "items": 1,
+     "paginas": 2,
+     "red": 2,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 3618,
+     "bytes": 74944,
+     "hallados": 2
+    },
+    "cst": {
+     "web": "countrystandardtime.com",
+     "items": 17,
+     "paginas": 1,
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "nodepression": {
+     "web": "nodepression.org",
+     "items": 18,
+     "paginas": 3,
+     "red": 0,
+     "cache": 3,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "klof": {
+     "web": "klofmag.com",
+     "items": 10,
+     "paginas": 2,
+     "red": 1,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2334,
+     "bytes": 11179,
+     "hallados": 1
+    },
+    "glide": {
+     "web": "glidemagazine.com",
+     "items": 87,
+     "paginas": 2,
+     "red": 0,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "americanahighways": {
+     "web": "americanahighways.org",
+     "items": 9,
+     "paginas": 2,
+     "red": 17,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 6796,
+     "bytes": 444876,
+     "hallados": 2,
+     "4xx": 1
+    },
+    "heavyharmonies": {
+     "web": "heavyharmonies.com",
+     "items": 300,
+     "paginas": 1,
+     "red": 0,
+     "cache": 30,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    },
+    "melodicrock": {
+     "web": "melodicrock.com",
+     "items": 6,
+     "paginas": 1,
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "fireworks": {
+     "web": "fireworks-magazine.com",
+     "items": 9,
+     "paginas": 1,
+     "red": 0,
+     "cache": 10,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "angelicwarlord": {
+     "web": "angelicwarlord.com",
+     "items": 184,
+     "paginas": 1,
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "getreadytorock": {
+     "web": "getreadytorock.me.uk",
+     "items": 17,
+     "paginas": 6,
+     "red": 0,
+     "cache": 12,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "loudwire": {
+     "web": "loudwire.com",
+     "items": 2122,
+     "paginas": 3,
+     "red": 0,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    },
+    "metalplanet": {
+     "web": "metalplanetmusic.com",
+     "items": 2,
+     "paginas": 1,
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2108,
+     "bytes": 45874,
+     "hallados": 1
+    },
+    "louder": {
+     "web": "loudersound.com",
+     "items": 17,
+     "paginas": 2,
+     "red": 0,
+     "cache": 7,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    },
+    "pauseandplay": {
+     "web": "pauseandplay.com",
+     "items": 53,
+     "paginas": 5,
+     "red": 0,
+     "cache": 4,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    },
+    "wikipedia": {
+     "web": "en.wikipedia.org",
+     "items": 4148,
+     "paginas": 9,
+     "red": 27,
+     "cache": 6,
+     "304": 0,
+     "404_cache": 4,
+     "errores": 0,
+     "ms": 50263,
+     "bytes": 554730,
+     "hallados": 27
+    },
+    "pitchfork_proximos": {
+     "web": "pitchfork.com",
+     "items": 39,
+     "paginas": 1,
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "lineofbestfit": {
+     "web": "thelineofbestfit.com",
+     "items": 144,
+     "paginas": 1,
+     "red": 0,
+     "cache": 697,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "anydecentmusic": {
+     "web": "anydecentmusic.com",
+     "items": 48,
+     "paginas": 3,
+     "red": 0,
+     "cache": 18,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "bandcampdaily": {
+     "web": "daily.bandcamp.com",
+     "items": 0,
+     "paginas": 1,
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "stereogum_aotw": {
+     "web": "stereogum.com",
+     "items": 80,
+     "paginas": 2,
+     "red": 0,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "bluesblast": {
+     "web": "bluesblastmagazine.com",
+     "items": 25,
+     "paginas": 3,
+     "red": 0,
+     "cache": 4,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "bluesrockreview": {
+     "web": "bluesrockreview.com",
+     "items": 10,
+     "paginas": 5,
+     "red": 1,
+     "cache": 6,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 3970,
+     "bytes": 86420,
+     "hallados": 1
+    },
+    "dyingscene": {
+     "web": "dyingscene.com",
+     "items": 1,
+     "paginas": 3,
+     "red": 0,
+     "cache": 4,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "punktastic": {
+     "web": "punktastic.com",
+     "items": 6,
+     "paginas": 2,
+     "red": 0,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "tlobf": {
+     "web": "thelineofbestfit.com",
+     "items": 775,
+     "paginas": 20,
+     "red": 0,
+     "cache": 697,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "quietus": {
+     "web": "thequietus.com",
+     "items": 29,
+     "paginas": 3,
+     "red": 0,
+     "cache": 4,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "sideline": {
+     "web": "side-line.com",
+     "items": 61,
+     "paginas": 6,
+     "red": 0,
+     "cache": 6,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "angrymetalguy": {
+     "web": "angrymetalguy.com",
+     "items": 26,
+     "paginas": 5,
+     "red": 0,
+     "cache": 5,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "distortedsound": {
+     "web": "distortedsoundmag.com",
+     "items": 20,
+     "paginas": 3,
+     "red": 1,
+     "cache": 4,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1638,
+     "bytes": 260,
+     "hallados": 1
+    },
+    "louderthanwar": {
+     "web": "louderthanwar.com",
+     "items": 7,
+     "paginas": 1,
+     "red": 1,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 11453,
+     "bytes": 46759,
+     "hallados": 1
+    },
+    "psychedelicbaby": {
+     "web": "psychedelicbabymag.com",
+     "items": 4,
+     "paginas": 1,
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 22508,
+     "bytes": 32478,
+     "hallados": 1
+    },
+    "radar_musicbrainz": {
+     "web": "musicbrainz.org",
+     "items": 528,
+     "paginas": 0,
+     "red": 1507,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 16,
+     "intentos_503_global": 568,
+     "ms": 12713636,
+     "bytes": 3398286,
+     "hallados": 780,
+     "intentos_503_search": 118,
+     "intentos_sin_respuesta": 36,
+     "5xx": 28,
+     "intentos_500": 4,
+     "intentos_504": 1
+    },
+    "radar_listenbrainz": {
+     "web": "listenbrainz.org",
+     "items": 601,
+     "paginas": 2
+    },
+    "radar_deezer": {
+     "web": "deezer.com",
+     "items": 78,
+     "paginas": 4003
+    },
+    "newwest": {
+     "web": "newwestrecords.com",
+     "items": 0,
+     "paginas": 5,
+     "red": 0,
+     "cache": 5,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "ohboy": {
+     "web": "ohboy.com",
+     "items": 0,
+     "paginas": 1,
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "frontiers": {
+     "web": "frontiers-us.shop",
+     "items": 7,
+     "paginas": 8,
+     "red": 0,
+     "cache": 8,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "roar": {
+     "web": "reigningphoenixmusic.com",
+     "items": 64,
+     "paginas": 1,
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "silverlining": {
+     "web": "silverliningmusic.co.uk",
+     "items": 7,
+     "paginas": 1,
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "escape": {
+     "web": "escape-music.com",
+     "items": 2,
+     "paginas": 1,
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "hh_mejores": {
+     "web": "heavyharmonies.com",
+     "items": 866,
+     "paginas": 8,
+     "red": 0,
+     "cache": 30,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    },
+    "scm_esenciales": {
+     "web": "savingcountrymusic.com",
+     "items": 566,
+     "paginas": 7,
+     "red": 3,
+     "cache": 15,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0,
+     "ms": 10762,
+     "bytes": 37490,
+     "hallados": 3
+    },
+    "scm_nominados": {
+     "web": "savingcountrymusic.com",
+     "items": 36,
+     "paginas": 2,
+     "red": 3,
+     "cache": 15,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0,
+     "ms": 10762,
+     "bytes": 37490,
+     "hallados": 3
+    },
+    "holler_mejores": {
+     "web": "holler.country",
+     "items": 25,
+     "paginas": 2,
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    },
+    "countryuniverse_mejores": {
+     "web": "countryuniverse.net",
+     "items": 79,
+     "paginas": 2,
+     "red": 0,
+     "cache": 3,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "rushonrock_mejores": {
+     "web": "rushonrock.com",
+     "items": 20,
+     "paginas": 2,
+     "red": 0,
+     "cache": 5,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "louder_mejores": {
+     "web": "loudersound.com",
+     "items": 50,
+     "paginas": 2,
+     "red": 0,
+     "cache": 7,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    },
+    "grtr_mejores": {
+     "web": "getreadytorock.me.uk",
+     "items": 10,
+     "paginas": 2,
+     "red": 0,
+     "cache": 12,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "yearendlists": {
+     "web": "yearendlists.com",
+     "items": 14679,
+     "paginas": 20,
+     "red": 0,
+     "cache": 405,
+     "304": 0,
+     "404_cache": 3,
+     "errores": 0
+    },
+    "shfl": {
+     "web": "theshfl.com",
+     "items": 40,
+     "paginas": 2,
+     "red": 0,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "rmr_blues": {
+     "web": "rootsmusicreport.com",
+     "items": 50,
+     "paginas": 1,
+     "red": 0,
+     "cache": 5,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "rmr_country": {
+     "web": "rootsmusicreport.com",
+     "items": 50,
+     "paginas": 1,
+     "red": 0,
+     "cache": 5,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "rmr_folk": {
+     "web": "rootsmusicreport.com",
+     "items": 50,
+     "paginas": 1,
+     "red": 0,
+     "cache": 5,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "rmr_bluegrass": {
+     "web": "rootsmusicreport.com",
+     "items": 50,
+     "paginas": 1,
+     "red": 0,
+     "cache": 5,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "rmr_bluesrock": {
+     "web": "rootsmusicreport.com",
+     "items": 50,
+     "paginas": 1,
+     "red": 0,
+     "cache": 5,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "rushonrock_blues": {
+     "web": "rushonrock.com",
+     "items": 10,
+     "paginas": 1,
+     "red": 0,
+     "cache": 5,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "synthpopfanatic_mejores": {
+     "web": "synthpopfanatic.com",
+     "items": 50,
+     "paginas": 2,
+     "red": 0,
+     "cache": 3,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "postpunk_mejores": {
+     "web": "post-punk.com",
+     "items": 35,
+     "paginas": 2,
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 1,
+     "errores": 0
+    },
+    "bandcamp": {
+     "web": "bandcamp.com",
+     "items": 0,
+     "paginas": 1
+    },
+    "ucr_lanzamientos": {
+     "web": "ultimateclassicrock.com",
+     "items": 631,
+     "paginas": 2,
+     "red": 0,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "burningminds_aor": {
+     "web": "burningmindsgroup.com",
+     "items": 4,
+     "paginas": 1,
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "folking": {
+     "web": "folking.com",
+     "items": 9,
+     "paginas": 1,
+     "red": 2,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4456,
+     "bytes": 120099,
+     "hallados": 2
+    }
+   }
   }
  ]
 }
