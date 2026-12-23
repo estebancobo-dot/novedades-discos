@@ -158,9 +158,11 @@ def test_bandcamp_error_pasajero_caduca_y_el_404_es_definitivo(tmp_path):
 
 def test_las_respuestas_guardadas_no_se_reescriben_cada_cien_discos(tmp_path, monkeypatch):
     """N9.103-2.15: 25 MB a disco cada 100 discos; ahora una vez por minuto, y `guardar` (al parar o terminar) escribe siempre."""
+    import time
+
     from scraper import enriquecer
     reloj = [1000.0]
-    monkeypatch.setattr(enriquecer.time, "monotonic", lambda: reloj[0])
+    monkeypatch.setattr(time, "monotonic", lambda: reloj[0])
     ex = enriquecer.Extras(None, {"guardar_cada_seg": 60}, str(tmp_path / "e.json"))
     ex.cache["dz:a"] = 1
     escritas = []

@@ -70,7 +70,7 @@ def test_mb_cuenta_llamadas_reales_y_de_cache(tmp_path):
 
 
 def test_e1_enriquecer_cuenta_reales_y_cache_por_servicio(tmp_path):
-    from scraper.enriquecer import Extras
+    from scraper.servicios import Extras
     ex = Extras(_Nav(), {}, str(tmp_path / "ex.json"))
     ex._json("deezer", "https://api.deezer.com/a")
     ex._json("deezer", "https://api.deezer.com/a")
