@@ -1168,7 +1168,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const lunes = f => { const d = new Date(f + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); };
     const max = x.discos.filter(d => d.fecha <= HOY).reduce((m, d) => d.fecha > m ? d.fecha : m, '');
     const hoy = new Date().toISOString().slice(0, 10), pas = new Date(lunes(hoy) + 'T12:00:00Z'); pas.setUTCDate(pas.getUTCDate() - 7);
-    const k0 = lunes(max), h = document.querySelector('[data-seccion="semana"] h2 span')?.textContent.trim() || '';
+    const k0 = lunes(max), h = document.querySelector('[data-seccion="semana"] h2 span')?.firstChild.textContent.trim() || '';      // sin « · N discos» (N9.597)
     const esperado = k0 === lunes(hoy) ? /^esta semana$/i : k0 === pas.toISOString().slice(0, 10) ? /^la semana pasada$/i : /^semana del /i;
     return { h, ok: esperado.test(h) };
   });

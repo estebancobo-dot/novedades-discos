@@ -161,6 +161,8 @@ function eventos() {
       const t2 = [...l2.querySelectorAll('[role="tab"]')].filter(x => x.offsetParent)[j]; if (t2 && document.activeElement !== t2) t2.focus(); }, 0);
   });
   $("#secciones").onclick = e => { const b = e.target.closest("[data-destino]"); if (b) irSeccion(b.dataset.destino); };
+  // Con el teclado, el género elegido se ve entero: el navegador no mueve la fila si ya asoma un trozo, y quedaba debajo del desplegable de fechas (N9.597)
+  $("#familias").addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) e.target.scrollIntoView({ block: "nearest", inline: "nearest" }); });
   $("#buscarPagina").onclick = () => { $(".cab").classList.add("buscando"); $("#q").focus(); };      // N9.598: en el móvil, la página del artista lleva la barra del disco; el buscador se abre aquí
   $("#volver").onclick = () => { if (PASOS > 0) history.back(); else irSeccion("novedades"); };
   $("#btnDest").onclick = () => { estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); };
