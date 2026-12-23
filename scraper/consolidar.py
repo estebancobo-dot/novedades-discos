@@ -92,6 +92,9 @@ def _mismo_titulo(d: dict, q: dict, umbral: float, dias_entre: int | None, equiv
     t1, t2 = canon(d.get("titulo"), equivalentes), canon(q.get("titulo"), equivalentes)
     if t1 and t1.replace(" ", "") == t2.replace(" ", ""):      # «Hayward x Dälek» = «HAYWARDxDÄLEK» (la «x» no es un número)
         return True
+    breve, largo = sorted((t1, t2), key=len)                    # «Dave's Picks Volume 61» = «Dave's Picks Vol. 61: Campus Stadium… 5/25/74» (mismo día)
+    if dias_entre is not None and dias_entre <= 3 and re.search(r" volume \d+$", breve) and re.match(re.escape(breve) + r" (?!\d)", largo):
+        return not DISTINTIVAS & set(largo[len(breve):].split())
     if not t1 or not t2 or _solo_cambia_el_numero(t1, t2):
         return False
     if similitud(t1, t2) >= umbral or t1.replace(" ", "") == t2.replace(" ", ""):
@@ -298,6 +301,11 @@ def quitar_artistas_especiales(discos: list[dict], config: dict) -> list[dict]:
     return discos
 
 
+def ep_segun_resena(d: dict, patrones: list[re.Pattern]) -> bool:
+    """23-dic: la propia revista dice que es un EP («EP This is a 5-song…») y MusicBrainz no dice lo contrario: fuera, como los demás EP."""
+    return not d.get("mbid") and any(rx.search(r.get("frase") or "") for r in d.get("resenas") or [] for rx in patrones)
+
+
 def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict]]:
     """N9.478: (los que se publican, los que no). «No es un disco» = lo que nadie confirma (`sin_confirmar`), lo que descarta `reglas.no_es_disco` o `consolidacion.titulo_no_nuevo`, o un descarte ya revisado a mano
     (data/revision_descartes.csv). `clasificar` aplica lo mismo, pero solo cuando se ejecuta: aquí se usa al generar la web y al validar, para que una regla
@@ -315,9 +323,10 @@ def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict
     fechas_mal = (config.get("reglas") or {}).get("fechas_a_confirmar") or {}
     from .clasificar import correcciones_etiquetas          # import tardío: clasificar importa este módulo
     corr, tope_titulo = correcciones_etiquetas(), float((config.get("reglas") or {}).get("max_no_latino_titulo", 1))
+    rx_ep = [re.compile(p) for k in ("ep_en_descripcion", "ep_en_resena") if (p := (config.get("reglas") or {}).get(k))]
     si, no = [], []
     for d in discos:
-        malo = (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados \
+        malo = ep_segun_resena(d, rx_ep) or (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados \
             or (rx_viejo and rx_viejo.search(d["titulo"] or "")) or sin_confirmar(d, esperas, hoy, fechas_mal) \
             or solo_por_etiquetas_corregidas(d, corr) \
             or fraccion_no_latina(d["titulo"] or "") > tope_titulo

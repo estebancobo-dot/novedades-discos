@@ -192,6 +192,7 @@ reglas:
   ep: '(?i)(^|\W)(EP|E\.P\.)(\W|$)'          # en tipo, título o notas cortas
   # En descripciones largas solo cuenta si se dice que ESTE disco es un EP.
   ep_en_descripcion: '(?i)\b(\d+|one|two|three|four|five|six|seven)[- ](song|track)\s+EP\b|^(an?|new|debut)\s+EP\b|\b(releases?|shares?|drops?|unveils?|is)\s+(an?|her|his|their|the|new|debut)\s+(new\s+|debut\s+)?EP\b'
+  ep_en_resena: '^EP\s+(?=[A-Z])'      # Americana Highways: «EP This is a 5-song set…» (lo que queda del titular «… “Título” EP»); solo si el disco no está en MusicBrainz
   largo_nota_corta: 30
   # Similitud mínima (0-1) para aceptar que un disco de MusicBrainz es el mismo.
   similitud_minima: 0.86

@@ -82,3 +82,12 @@ test('nada se corta por la derecha, del móvil estrecho a la tableta y el ordena
     for (const u of V) { await page.goto('about:blank'); await page.goto(u); await page.locator(u.includes('#') ? '#ficha[open] .f-titulo' : '#contenido:not([aria-busy]) *').first().waitFor(); await page.waitForTimeout(300); expect.soft(await cortados(), `${u} a ${w} px`).toEqual([]); }
   }
 });
+
+test('ficha entera: ningún título pegado a lo de debajo y ninguna explicación repetida', async ({ page, datos }) => {      // 23-dic: la nota de la lupa salía dos veces y «Qué dice la crítica» tocaba la reseña
+  for (const d of [datos.top[0], ...datos.inicio.discos.slice(0, 2)]) {
+    await page.goto('about:blank'); await page.goto('./#disco=' + d.id); await page.locator('#ficha[open] .f-titulo').waitFor(); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true');
+    const mal = await page.locator('#ficha').evaluate(f => { const pegados = [...f.querySelectorAll('.f-cuerpo h2, .f-cuerpo h3')].filter(h => { const n = h.nextElementSibling; return n?.getBoundingClientRect().height && h.offsetHeight && n.getBoundingClientRect().top - h.getBoundingClientRect().bottom < 3; }).map(h => h.textContent);
+      const frases = [...f.querySelectorAll('p.aviso')].map(p => p.textContent.trim()).filter(x => x.length > 40); return { pegados, repetidas: frases.filter((x, i) => frases.indexOf(x) !== i) }; });
+    expect.soft(mal, d.id).toEqual({ pegados: [], repetidas: [] });
+  }
+});

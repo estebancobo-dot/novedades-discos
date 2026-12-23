@@ -41,7 +41,7 @@ const fechaDisco = d => d.fecha_exacta === false ? fechaAprox(d.fecha) : fechaCo
 // N9.119: en la vista de lista la portada mide 88 px (styles.css), no lo que mide una tarjeta de la rejilla: así el navegador elige la copia pequeña
 const TAMANOS_LISTA = "88px";
 function tarjeta(d) {
-  const estilo = d.subgeneros.slice(0, 2).map(nombreSub).join(" · ");
+  const estilo = estiloDe(d);
   const resenas = d.n_resenas ? ` · ${t("resenas.n", { n: d.n_resenas })}` : "";
   return `<button class="tarjeta" data-id="${esc(d.id)}"${d.nota != null ? ` data-nota="${d.nota}"` : ""}${d.portada ? " data-portada" : ""}>
     <div class="t-img"><div class="portada">${portadaHTML(d, false, tamanosVista())}</div>${cajaNota(d)}${marcaTipo(d)}${d.destacado ? `<span class="t-dest" role="img" aria-label="${esc(t("tarjeta.destacado"))}" title="${esc(t("tarjeta.destacado"))}">★<span class="txt"> ${t("tarjeta.destacado")}</span></span>` : ""}
