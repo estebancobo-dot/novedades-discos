@@ -1,8 +1,10 @@
 """N9.103-6.10: `esquema` en los JSON de datos, `site/data/manifiesto.json` (qué ficheros hay, cuántos y cuánto pesan por tipo) y presupuesto de bytes por tipo."""
 from __future__ import annotations
 
+import datetime as dt
 import json
 import os
+import re
 from ..ficheros import escribir
 
 ESQUEMA = 1          # sube cuando cambia la forma de un JSON de datos (la web puede rechazar o adaptar un esquema que no conoce)
@@ -66,7 +68,7 @@ def perdidas(viva: dict, nueva: dict, caida_max_pct: float, minimo: int = 200) -
             if a >= minimo and 100 * (a - nueva.get(k, 0)) / a > caida_max_pct]
 
 
-def comparar_con_publicada(base: str, url: str, caida_max_pct: float, presupuesto: dict | None = None) -> int:
+def comparar_con_publicada(base: str, url: str, caida_max_pct: float, presupuesto: dict | None = None, hoy: dt.date | None = None) -> int:
     """La usa publicar.yml justo antes de subir la web: 1 = se ha perdido demasiado, no publicar. Si la publicada no contesta, se sigue."""
     import urllib.request
     with open(os.path.join(base, "data/manifiesto.json"), encoding="utf-8") as f:
@@ -78,6 +80,11 @@ def comparar_con_publicada(base: str, url: str, caida_max_pct: float, presupuest
         print(f"::warning::no se ha podido leer la web publicada ({e}); se publica sin comparar")
         viva = {}
     mal = perdidas(viva, nueva, caida_max_pct)
+    # Mensaje 505: en un año que aún no ha llegado las fechas se mueven y los rumores caen: se avisa, pero no para. El total y los demás años, sí
+    futuros = [m for m in mal if (a := re.search(r" (\d{4}):", m)) and int(a.group(1)) > (hoy or dt.date.today()).year]
+    mal = [m for m in mal if m not in futuros]
+    if futuros:
+        print("::warning title=Bajan discos de un año futuro (no impide publicar)::" + " · ".join(futuros))
     print(f"Publicada: {viva or 'sin cuentas'}\nNueva: {nueva}")
     if not nueva.get("discos"):
         mal.append("la web nueva no tiene discos")
