@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-23 04:18 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T04:18:38+00:00.
+Escrito solo el 2026-12-23 04:51 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T04:18:38+00:00.
 
 ## Cuánto está hecho
 
@@ -14,14 +14,14 @@ Escrito solo el 2026-12-23 04:18 UTC (proceso y validación: `python -m scraper.
 
 ## Qué falta para terminar
 
-**46 tareas abiertas** (la lista entera, por orden, en `docs/tareas.md`). «A medias» = hecha en parte, o hecha y a la espera de verla en una carga o en la web.
+**54 tareas abiertas** (la lista entera, por orden, en `docs/tareas.md`). «A medias» = hecha en parte, o hecha y a la espera de verla en una carga o en la web.
 
 | Bloque | Sin empezar | A medias |
 |---|---:|---:|
-| 1. Fotos y rapidez en todas las pantallas | 0 | 3 |
+| 1. Fotos y rapidez en todas las pantallas | 0 | 4 |
 | 2. Pantallas y uso frente a las mejores webs de música | 0 | 3 |
 | 4. Que una carga no pierda datos ni publique algo peor | 0 | 5 |
-| 5. Discos y géneros correctos y completos | 0 | 10 |
+| 5. Discos y géneros correctos y completos | 0 | 17 |
 | 6. Lo que pediste: sellos, búsqueda y ponerse al día sin cargas enormes | 0 | 1 |
 | 8. Calidad de los datos, después | 0 | 13 |
 | 9. Orden interno, lo último | 3 | 2 |
