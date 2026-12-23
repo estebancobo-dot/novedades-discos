@@ -1,7 +1,7 @@
 {
  "cuenta": {
-  "datos": 130,
-  "fallo": 10,
+  "datos": 129,
+  "fallo": 11,
   "navegador": 28,
   "sin_prueba": 6,
   "rechazada": 1,
@@ -268,9 +268,9 @@
    "requisitos": [
     "M5"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "M5 · sin_jerga: ok (datos)"
+    "M5 · sin_jerga: fallo"
    ]
   },
   {
