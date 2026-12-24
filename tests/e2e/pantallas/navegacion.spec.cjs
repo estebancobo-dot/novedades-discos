@@ -96,3 +96,11 @@ test('dos «atrás» seguidos, sin esperar a que se cierre la ficha: ninguno se 
   await expect.poll(() => page.url()).toBe(disco); await page.waitForTimeout(700); expect(page.url()).toBe(disco); await expect(page.locator('#ficha')).toBeVisible();
   await page.goBack(); await expect(page.locator('#ficha')).toBeHidden(); expect(page.url()).not.toContain('#disco');
 });
+
+test('un disco que no llegó por la red se vuelve a pedir al tocarlo otra vez', async ({ page }) => {
+  await preparar(page); await page.goto('./?familia=country'); await lista(page); let corte = true, pedidos = 0;
+  const id = await page.evaluate(() => DATOS.discos.find(d => d.n_resenas > 3).id);
+  await page.route(`**/data/d/${id}.json`, r => { pedidos++; return corte ? r.abort() : r.continue(); });
+  const pide = () => page.evaluate(i => datosDisco(i).then(x => !!x), id);
+  expect(await pide()).toBe(false); corte = false; expect(await pide()).toBe(true); expect(await pide()).toBe(true); expect(pedidos).toBe(2);
+});

@@ -169,7 +169,8 @@ bloques:
     scripts/instalar_chromium.sh: {leido: 2026-12-22, huella: "b28fd80ecd", veredicto: se_queda, alternativa: "Una descarga colgada se corta y se repite. La imagen oficial de Playwright evitaría la descarga, pero obliga a cambiar los cuatro procesos y a instalar Python dentro", tareas: []}
     scripts/muestras_lectores.py: {leido: 2026-12-22, huella: "672f2dc115", veredicto: se_queda, alternativa: "syrupy guarda lo esperado, pero no recorta la página real; con JSON basta y no añade otra librería", tareas: []}
     scripts/lint_workflows.py: {leido: 2026-12-22, huella: "2a8b0b65f1", veredicto: se_queda, alternativa: "actionlint y zizmor; corregido: mover una línea contaba como aviso nuevo", tareas: [N9.516]}
-    scripts/subir.sh: {leido: 2026-12-22, huella: "7a1edc5b20", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: corregido ese día. Decía: ejecuta las pruebas en local, contra la regla 10 de CLAUDE.md", tareas: [N9.518]}
+    scripts/subir.sh: {leido: 2026-12-24, huella: "63b781557d", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: corregido ese día. Decía: ejecuta las pruebas en local, contra la regla 10 de CLAUDE.md", tareas: [N9.518]}
+    scripts/comprimir_codigo.sh: {leido: 2026-12-24, huella: "14ccdfe723", veredicto: se_queda, alternativa: "Es la herramienta: esbuild 0.28.2, sin configurar nada; Terser haría lo mismo pero no comprime el CSS", tareas: [N9.625]}
   "12. Workflows":
     .github/dependabot.yml: {leido: 2026-12-22, huella: "dab2cf9dba", veredicto: se_queda, alternativa: "Dependabot de GitHub", tareas: []}
     .github/workflows/aviso.yml: {leido: 2026-12-22, huella: "87d7d525a7", veredicto: se_queda, alternativa: "GitHub Actions; avisa a la sesión al terminar", tareas: []}

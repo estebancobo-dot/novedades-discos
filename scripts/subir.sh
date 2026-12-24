@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 python -m scraper.tareas >/dev/null
 python -m scraper.auditoria >/dev/null
 for f in site/js/*.js site/sw.js; do [ ! -e "$f" ] || node --check "$f"; done
-python -m pytest -q tests/test_tareas.py tests/test_auditoria.py tests/test_docs.py tests/test_revision_ficheros.py
+python -m pytest -q tests/test_tareas.py tests/test_auditoria.py tests/test_docs.py tests/test_revision_ficheros.py tests/test_modelo.py tests/test_workflow.py tests/test_orden_interno.py tests/test_subir.py
 if [ -n "${1:-}" ]; then git add -A && git commit -q -m "$1" || true; fi
 git fetch -q origin "$RAMA"
 git merge --no-edit FETCH_HEAD >/dev/null
