@@ -2,7 +2,7 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**41 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 653 hechas, 106 unidas a otra y 158 descartadas.
+**40 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 653 hechas, 106 unidas a otra y 159 descartadas.
 
 ## 1. Fotos y rapidez en todas las pantallas (24)
 
@@ -117,7 +117,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: Una carga entera con una sola escritura da los mismos discos; ningún módulo lee data/discos.json salvo el que prepara la web
    - Encontrado: Mensaje 526. N9.102-1h se cerró sin esto.
 
-## 10. Esperan una decisión tuya (7)
+## 10. Esperan una decisión tuya (6)
 
 31. **N9.425** · Decisión del usuario — ¿Quitar vaporwave (681 discos entran solo por esa etiqueta) y R&B (373)? Son géneros ajenos a los que pediste.
    - Se comprueba: Decisión del usuario registrada en data/peticiones.yaml y alias aplicados con prueba, o rechazados con motivo
@@ -139,24 +139,21 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 36. **N9.407** · Decisión del usuario — ¿Quitar los discos que solo salen en bases de datos (MusicBrainz, ListenBrainz, Deezer) y que nadie más menciona, o dejarlos?
    - Se comprueba: Decisión del usuario; si pide quitarlos, prueba en tests/ de la regla y número de discos que salen
    - Encontrado: Recomendación: dejarlos. Medido el 22-dic: son 9.075 de 18.362. Con las 35 revistas nuevas, 317 ganan crítica. Exigir una segunda señal (dos etiquetas de género, 1.000 seguidores del artista o una crítica) quitaría 2.232; casi todos son discos reales de grupos pequeños.
-37. **N9.646** — ¿Usar las portadas de Deezer en los discos del artista que no tenemos? Hoy vienen de Cover Art Archive, que tardó 4-10 s y falló en 3 de 9 (24-dic).
-   - Se comprueba: Medida en la web publicada: la primera fila de la discografía de 10 artistas, con sus portadas antes de 1 s
-   - Encontrado: Sus condiciones prohíben hacerse una base de datos con su contenido, y nuestra regla (data/terminos.yaml) es enlazar su portada solo donde Cover Art Archive no la tiene; esto guardaría el número de la portada de los discos de unos 9.400 artistas. Probado el 24-dic con 40 artistas, sin guardar nada: es una consulta por artista y encuentra casi todos los discos de estudio; faltan los conciertos piratas. Regla segura: mismo artista, tipo y título, y el año si el título se repite.
 
 ## 8. Calidad de los datos, después (3)
 
-38. **N9.603** · en curso — Álbumes que se perdían o salían con una sola canción porque Deezer tenía antes su sencillo de adelanto con el mismo nombre: 89 descartados por eso (la mayoría álbumes; puede quedar algún sencillo de verdad), otros 46 que MusicBrainz llama sencillo y donde también hay álbumes («Morgan Wade – The Party Is Over») y 140 publicados con la lista de canciones del sencillo
+37. **N9.603** · en curso — Álbumes que se perdían o salían con una sola canción porque Deezer tenía antes su sencillo de adelanto con el mismo nombre: 89 descartados por eso (la mayoría álbumes; puede quedar algún sencillo de verdad), otros 46 que MusicBrainz llama sencillo y donde también hay álbumes («Morgan Wade – The Party Is Over») y 140 publicados con la lista de canciones del sencillo
    - Se comprueba: tests/test_clasificar.py y tests/test_servicios.py; en la web publicada están «Annie Bosko – California Cowgirl» y «Diane Hubka – Moon Over Larrabee», y «Needtobreathe – The Long Surrender» ya no enseña una sola canción; no está «Arion – Like The Phoenix I Will Rise» (es un sencillo)
    - Encontrado: 23-dic: «Arion – Like The Phoenix I Will Rise» es el cuarto sencillo de «The Light That Burns the Sky», no un álbum: la petición de que entrara estaba mal. Regla nueva (reglas.cancion_de_otro_disco): quita 6 en todo el catálogo, los 6 sencillos. Discos con una sola canción: 14. 23-dic: medido con los datos de hoy: entran 70 discos y no sale ninguno; las fichas con una sola canción bajan de 154 a 14. Salen sin portada hasta que Deezer vuelva a contestar a GitHub (da 403 desde el 22-dic) 23-dic, publicado: vuelven 74 discos y ya están los tres ejemplos. Efecto malo: al quitar la ficha del sencillo, 39 discos se quedaron sin foto; 19 tienen la de su reseña (la copia la carga de portadas) y 20 esperan a que la próxima recogida encuentre el álbum en Deezer (NOFX, Clutch, Harem Scarem…).
-39. **N9.619** · en curso — El sello como entidad: en los datos es un texto. La web ya junta sus formas de escribirlo (data/sellos.yaml, N9.490), pero quedan 59 grupos de nombres parecidos sin revisar («Frontiers Music Srl» y «Frontiers Records S.R.L.»; algunos serán sellos distintos), contados el 23-dic. Un identificador por sello, que hace falta para poder seguirlo (N9.617).
+38. **N9.619** · en curso — El sello como entidad: en los datos es un texto. La web ya junta sus formas de escribirlo (data/sellos.yaml, N9.490), pero quedan 59 grupos de nombres parecidos sin revisar («Frontiers Music Srl» y «Frontiers Records S.R.L.»; algunos serán sellos distintos), contados el 23-dic. Un identificador por sello, que hace falta para poder seguirlo (N9.617).
    - Se comprueba: Prueba con los grupos encontrados, y que dos sellos distintos de nombre parecido no se junten
    - Encontrado: 23-dic: 99 grupos en data/sellos.yaml: 69 son el mismo sello (5 ya estaban) y 30 no se juntan; `sellos_revisados` avisa si aparece otro. «[PIAS]» no salía como sello y «Independent» o «Self-released» salían como si lo fueran. 23-dic 18:02 UTC: publicado: 6.752 sellos en vez de 6.830. «Independent» aún sale por «Independent Co.»: arreglado, va en la siguiente publicación.
-40. **N9.620** · en curso — Unir con su artista los 2.172 discos (12 %) que no tienen identificador de artista: sin él, la página del artista y «seguir» dependen de que el nombre esté escrito igual.
+39. **N9.620** · en curso — Unir con su artista los 2.172 discos (12 %) que no tienen identificador de artista: sin él, la página del artista y «seguir» dependen de que el nombre esté escrito igual.
    - Se comprueba: El número «sin unir a su artista» de la comprobación modelo_de_datos baja, sin uniones equivocadas en una muestra
    - Encontrado: 23-dic: 1.172 de los 2.184 ya tenían su artista encontrado y ese resultado no llegaba al disco. Ahora se une al enriquecer: con los datos de hoy quedan 1.044 sin unir. No se une si hay otro artista con ese nombre en el catálogo ni si murió o se separó antes del disco y no se conoce su género (32 discos). Contraste con el género en los 201 que lo permiten: coincide en el 76 % y las 49 diferencias, leídas una a una, son casi todas el mismo artista con mejor género que el nuestro. Los 1.044 restantes: 32 dudosos y el resto no está en MusicBrainz o hay varios con ese nombre. Falta la carga.
 
 ## 99. Fase siguiente: revisarlo todo (1)
 
-41. **N9.627** — Revisar todo de nuevo a fondo, uno a uno y sin muestras: cada tarea cerrada (lo que decía, si está en la web o en el código, y qué prueba lo demuestra de verdad) y cada fichero que ha cambiado desde que se leyó; y cada requisito: si su comprobación mira de verdad lo que dice
+40. **N9.627** — Revisar todo de nuevo a fondo, uno a uno y sin muestras: cada tarea cerrada (lo que decía, si está en la web o en el código, y qué prueba lo demuestra de verdad) y cada fichero que ha cambiado desde que se leyó; y cada requisito: si su comprobación mira de verdad lo que dice
    - Se comprueba: docs/estado.md: 0 ficheros por volver a leer y 0 tareas cerradas sin revisar; lo que no se sostenga vuelve a data/tareas.yaml
    - Encontrado: Mensaje 528: «Acaba las tareas qué tienes pendientes y cerramos esta fase completa. Y ya revisamos todo de nuevo a fondo en la siguiente». Se empieza cuando el usuario dé por cerrada esta fase. Al volver a comprobar una tarea se le pone `revisada: <fecha>` en data/tareas_cerradas.yaml; al leer un fichero, `python -m scraper.repaso --leido FICHERO`. 187 tareas cerradas tienen el texto cortado con «…»: el entero, con `git log -S`.
