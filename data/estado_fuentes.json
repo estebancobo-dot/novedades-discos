@@ -3502,10 +3502,10 @@
  },
  "busqueda_inversa": {
   "fecha": "2026-12-24",
-  "segundos": 36.1,
-  "peticiones": 35,
+  "segundos": 41.0,
+  "peticiones": 33,
   "errores": 0,
-  "resenas_nuevas": 1,
+  "resenas_nuevas": 0,
   "por_revista": {
    "americanahighways": {
     "peticiones": 1,
@@ -3513,7 +3513,7 @@
     "aciertos": 0
    },
    "americanauk": {
-    "peticiones": 2,
+    "peticiones": 1,
     "titulares": 4063,
     "aciertos": 0
    },
@@ -3564,7 +3564,7 @@
    },
    "everythingisnoise": {
     "peticiones": 1,
-    "titulares": 897,
+    "titulares": 898,
     "aciertos": 0
    },
    "firenote": {
@@ -3594,7 +3594,7 @@
    },
    "makingascene": {
     "peticiones": 1,
-    "titulares": 2031,
+    "titulares": 2034,
     "aciertos": 0
    },
    "metalwani": {
@@ -3619,7 +3619,7 @@
    },
    "northerntransmissions": {
     "peticiones": 1,
-    "titulares": 4856,
+    "titulares": 4859,
     "aciertos": 0
    },
    "progreport": {
@@ -3644,7 +3644,7 @@
    },
    "scm_resenas": {
     "peticiones": 1,
-    "titulares": 1280,
+    "titulares": 1282,
     "aciertos": 0
    },
    "sideline": {
@@ -3653,9 +3653,9 @@
     "aciertos": 0
    },
    "sleepingshaman": {
-    "peticiones": 2,
-    "titulares": 658,
-    "aciertos": 1
+    "peticiones": 1,
+    "titulares": 659,
+    "aciertos": 0
    },
    "toiletovhell": {
     "peticiones": 1,
@@ -3685,10 +3685,10 @@
   },
   "motivo": "completa",
   "ejecucion": {
-   "id": "51514912101-1",
+   "id": "51606240916-1",
    "rama": "main",
-   "sha": "c02fcd8a55",
-   "fecha": "2026-12-24T05:41:59+00:00"
+   "sha": "744e6af816",
+   "fecha": "2026-12-24T14:53:47+00:00"
   }
  },
  "reparado_desde": "404421ea266ecdbe1b7eca6b38b8576555469ecd",

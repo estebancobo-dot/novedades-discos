@@ -1,10 +1,10 @@
 {
  "ultima": {
   "fecha": "2026-12-24",
-  "segundos": 36.1,
-  "peticiones": 35,
+  "segundos": 41.0,
+  "peticiones": 33,
   "errores": 0,
-  "resenas_nuevas": 1,
+  "resenas_nuevas": 0,
   "por_revista": {
    "americanahighways": {
     "peticiones": 1,
@@ -12,7 +12,7 @@
     "aciertos": 0
    },
    "americanauk": {
-    "peticiones": 2,
+    "peticiones": 1,
     "titulares": 4063,
     "aciertos": 0
    },
@@ -63,7 +63,7 @@
    },
    "everythingisnoise": {
     "peticiones": 1,
-    "titulares": 897,
+    "titulares": 898,
     "aciertos": 0
    },
    "firenote": {
@@ -93,7 +93,7 @@
    },
    "makingascene": {
     "peticiones": 1,
-    "titulares": 2031,
+    "titulares": 2034,
     "aciertos": 0
    },
    "metalwani": {
@@ -118,7 +118,7 @@
    },
    "northerntransmissions": {
     "peticiones": 1,
-    "titulares": 4856,
+    "titulares": 4859,
     "aciertos": 0
    },
    "progreport": {
@@ -143,7 +143,7 @@
    },
    "scm_resenas": {
     "peticiones": 1,
-    "titulares": 1280,
+    "titulares": 1282,
     "aciertos": 0
    },
    "sideline": {
@@ -152,9 +152,9 @@
     "aciertos": 0
    },
    "sleepingshaman": {
-    "peticiones": 2,
-    "titulares": 658,
-    "aciertos": 1
+    "peticiones": 1,
+    "titulares": 659,
+    "aciertos": 0
    },
    "toiletovhell": {
     "peticiones": 1,
@@ -184,10 +184,10 @@
   },
   "motivo": "completa",
   "ejecucion": {
-   "id": "51514912101-1",
+   "id": "51606240916-1",
    "rama": "main",
-   "sha": "c02fcd8a55",
-   "fecha": "2026-12-24T05:41:59+00:00"
+   "sha": "744e6af816",
+   "fecha": "2026-12-24T14:53:47+00:00"
   }
  },
  "ejecuciones": [
@@ -1453,6 +1453,197 @@
     "rama": "main",
     "sha": "c02fcd8a55",
     "fecha": "2026-12-24T05:41:59+00:00"
+   }
+  },
+  {
+   "fecha": "2026-12-24",
+   "segundos": 41.0,
+   "peticiones": 33,
+   "errores": 0,
+   "resenas_nuevas": 0,
+   "por_revista": {
+    "americanahighways": {
+     "peticiones": 1,
+     "titulares": 2298,
+     "aciertos": 0
+    },
+    "americanauk": {
+     "peticiones": 1,
+     "titulares": 4063,
+     "aciertos": 0
+    },
+    "backseatmafia": {
+     "peticiones": 0,
+     "titulares": 4283,
+     "aciertos": 0
+    },
+    "bluesblast": {
+     "peticiones": 1,
+     "titulares": 672,
+     "aciertos": 0
+    },
+    "bluesrockreview": {
+     "peticiones": 1,
+     "titulares": 1124,
+     "aciertos": 0
+    },
+    "boolintunes": {
+     "peticiones": 1,
+     "titulares": 1013,
+     "aciertos": 0
+    },
+    "clash": {
+     "peticiones": 1,
+     "titulares": 9815,
+     "aciertos": 0
+    },
+    "distortedsound": {
+     "peticiones": 1,
+     "titulares": 5298,
+     "aciertos": 0
+    },
+    "dyingscene": {
+     "peticiones": 1,
+     "titulares": 590,
+     "aciertos": 0
+    },
+    "echoesanddust": {
+     "peticiones": 1,
+     "titulares": 1237,
+     "aciertos": 0
+    },
+    "electricityclub": {
+     "peticiones": 1,
+     "titulares": 185,
+     "aciertos": 0
+    },
+    "everythingisnoise": {
+     "peticiones": 1,
+     "titulares": 898,
+     "aciertos": 0
+    },
+    "firenote": {
+     "peticiones": 1,
+     "titulares": 794,
+     "aciertos": 0
+    },
+    "folkalley": {
+     "peticiones": 1,
+     "titulares": 373,
+     "aciertos": 0
+    },
+    "folking": {
+     "peticiones": 1,
+     "titulares": 531,
+     "aciertos": 0
+    },
+    "klof": {
+     "peticiones": 1,
+     "titulares": 1675,
+     "aciertos": 0
+    },
+    "louderthanwar": {
+     "peticiones": 1,
+     "titulares": 2850,
+     "aciertos": 0
+    },
+    "makingascene": {
+     "peticiones": 1,
+     "titulares": 2034,
+     "aciertos": 0
+    },
+    "metalwani": {
+     "peticiones": 1,
+     "titulares": 1407,
+     "aciertos": 0
+    },
+    "musicomh": {
+     "peticiones": 1,
+     "titulares": 928,
+     "aciertos": 0
+    },
+    "narc": {
+     "peticiones": 1,
+     "titulares": 1493,
+     "aciertos": 0
+    },
+    "nocleansinging": {
+     "peticiones": 1,
+     "titulares": 1780,
+     "aciertos": 0
+    },
+    "northerntransmissions": {
+     "peticiones": 1,
+     "titulares": 4859,
+     "aciertos": 0
+    },
+    "progreport": {
+     "peticiones": 1,
+     "titulares": 527,
+     "aciertos": 0
+    },
+    "quietus": {
+     "peticiones": 1,
+     "titulares": 2529,
+     "aciertos": 0
+    },
+    "rockatnight": {
+     "peticiones": 1,
+     "titulares": 492,
+     "aciertos": 0
+    },
+    "rocksins": {
+     "peticiones": 1,
+     "titulares": 298,
+     "aciertos": 0
+    },
+    "scm_resenas": {
+     "peticiones": 1,
+     "titulares": 1282,
+     "aciertos": 0
+    },
+    "sideline": {
+     "peticiones": 0,
+     "titulares": 4913,
+     "aciertos": 0
+    },
+    "sleepingshaman": {
+     "peticiones": 1,
+     "titulares": 659,
+     "aciertos": 0
+    },
+    "toiletovhell": {
+     "peticiones": 1,
+     "titulares": 865,
+     "aciertos": 0
+    },
+    "twangville": {
+     "peticiones": 1,
+     "titulares": 553,
+     "aciertos": 0
+    },
+    "v13": {
+     "peticiones": 1,
+     "titulares": 6862,
+     "aciertos": 0
+    },
+    "velvetthunder": {
+     "peticiones": 1,
+     "titulares": 618,
+     "aciertos": 0
+    },
+    "xsnoize": {
+     "peticiones": 1,
+     "titulares": 1457,
+     "aciertos": 0
+    }
+   },
+   "motivo": "completa",
+   "ejecucion": {
+    "id": "51606240916-1",
+    "rama": "main",
+    "sha": "744e6af816",
+    "fecha": "2026-12-24T14:53:47+00:00"
    }
   }
  ]

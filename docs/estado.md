@@ -31,7 +31,7 @@ Escrito solo el 2026-12-24 14:53 UTC (proceso y validación: `python -m scraper.
 
 ## En marcha
 
-- Proceso de datos (incremental), empezado el 2026-12-24 14:39 UTC: fase **busqueda_inversa** (4 de 15). Faltan: clasificar, mapear, clasificar_2, artistas, sellos, informe, portadas, web, referencias, validar, auditoria.
+- Proceso de datos (incremental), empezado el 2026-12-24 14:39 UTC: fase **—** (4 de 15). Faltan: clasificar, mapear, clasificar_2, artistas, sellos, informe, portadas, web, referencias, validar, auditoria.
 
 ## Qué falta para terminar
 
