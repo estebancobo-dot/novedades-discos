@@ -169,3 +169,54 @@ def test_el_artista_se_busca_por_nombre_una_vez_y_solo_vale_si_se_parece():
     assert referencias.buscar_artista(caido, "Zz") is None and caido.cache == {}                    # sin respuesta no se apunta «no existe»
     justo = MB({"artists": [{"id": "j", "name": "abcdefghiX"}]})                                     # 90 % de parecido
     assert referencias.buscar_artista(justo, "abcdefghiJ") == "j" and referencias.buscar_artista(MB(justo.d), "abcdefghiJ", 0.95) is None
+
+
+def test_que_se_considera_nuestro_y_a_quien_se_pregunta(tmp_path, monkeypatch, capsys):
+    """Con una taxonomía y un mapeo pequeños: manda el género más votado o la mitad de los cuatro primeros; un género frontera, «pendiente» o «ninguno» no cuenta."""
+    import json
+    import pytest
+    (tmp_path / "mapeo.csv").write_text("etiqueta,subgenero\nraro,honky\npend,pendiente\nnada,ninguno\nvacia,\n", encoding="utf-8")
+    dichas = {"alias": ["Honky Tonk"], "generica": ["country"], "mapeada": ["raro"], "frontera": ["borde"], "pendiente": ["pend"], "ninguno": ["nada"], "vacia": ["vacia"], "mitad": ["x1", "raro", "x2", "country"],
+              "tercio": ["x1", "raro", "x2"], "repetidas": ["x1", "x1", "raro"], "tarde": ["x1", "x2", "x3", "country", "raro", "raro", "honky tonk"], "solo etiquetas": None}
+    llamadas = []
+
+    class MB:
+        def __init__(self, nav, cache): llamadas.append((nav, cache))
+        def buscar(self, artista, titulo, completar=True):
+            llamadas.append((artista, titulo, completar))
+            return {"artistas_id": [artista, "honky tonk de otro"]} if artista != "por nombre" else {}
+        def artista(self, a): return {"generos": dichas[a]} if dichas.get(a) else {"etiquetas": ["country"]} if a in ("solo etiquetas", "id") else {}
+        def guardar(self): llamadas.append("guardado")
+    discos = tmp_path / "discos.json"
+    cfg = {"rutas": {"taxonomia": "t", "mapeo_etiquetas": "mapeo.csv", "cache_musicbrainz": "mb.json", "discos": "discos.json", "descartados": "desc.json"}, "reglas": {"reedicion": "Reissue"},
+           "consolidacion": {"artista_recopilatorio": "^Tribute", "titulo_no_nuevo": "Hits"}, "validacion": {"referencias": [{"id": "r", "nombre": "Ref"}, {"id": "s", "nombre": "Otra"}]}}
+    lista = [*((a, "T") for a in [*dichas, "por nombre", "nadie"]), ("A", "T Reissue"), ("Tribute Band", "T"), ("A", "Hits"), ("A", "Deluxe")]
+    monkeypatch.setattr(referencias, "ruta", lambda r: str(tmp_path / r))
+    monkeypatch.setattr(referencias, "cargar_config", lambda: cfg)
+    monkeypatch.setattr(referencias, "cargar_yaml", lambda r: {"familias": {"c": {"nombre": "C", "genericas": ["country"], "grupos": {"g": {
+        "honky": {"nombre": "Honky", "alias": ["honky tonk"]}, "borde": {"nombre": "Borde", "alias": ["borde"], "frontera": True}}}}}})
+    monkeypatch.setattr(referencias, "MusicBrainz", MB)
+    monkeypatch.setattr(referencias, "Navegador", lambda c, raiz: ("nav", c is cfg, raiz))
+    monkeypatch.setattr(referencias, "buscar_artista", lambda mb, a, u: llamadas.append(("nombre", type(mb).__name__, a, u)) or ("id" if a == "por nombre" else None))
+    monkeypatch.setattr(referencias, "leer_referencia", lambda nav, ref: ([{"artista": a, "titulo": t, "clave": [a, t]} for a, t in (lista if ref["id"] == "r" else [])], nav[0]))
+    discos.write_text("[]")
+    (tmp_path / "desc.json").write_text("[]")
+    (tmp_path / "data").mkdir()
+    with pytest.raises(SystemExit, match="^referencias: "):
+        referencias.main()
+    discos.write_text(json.dumps([{"id": "1", "artista": "Q", "titulo": "Ñ"}]), encoding="utf-8")
+    llamadas.clear()
+    assert referencias.main() == 0
+    d = json.loads((tmp_path / "data/referencias.json").read_text(encoding="utf-8"))
+    r = {i["artista"] + ("" if i["titulo"] == "T" else i["titulo"]): i["resultado"] for i in d["referencias"]["r"]["items"]}
+    assert r == {**{x: "perdido" for x in ("alias", "generica", "mapeada", "mitad", "repetidas", "solo etiquetas", "por nombre")}, "ADeluxe": "sin_genero", "nadie": "sin_genero",
+                 **{x: "fuera_de_genero" for x in ("frontera", "pendiente", "ninguno", "vacia", "tercio", "tarde")}, "AT Reissue": "no_es_nuevo", "Tribute Band": "no_es_nuevo", "AHits": "no_es_nuevo"}
+    assert llamadas[0] == (("nav", True, referencias.RAIZ), str(tmp_path / "mb.json")) and llamadas[1] == ("alias", "T", False) and ("nombre", "MB", "por nombre", 0.9) in llamadas
+    assert len([x for x in llamadas if x[0] == "nombre"]) == 1 and llamadas.count("guardado") == 2                  # por nombre, solo si el disco no aparece
+    assert d["referencias"]["s"] == {"nombre": "Otra", "estado": "nav", "items": [], "resumen": {}} and d["fecha"].endswith("+00:00")
+    assert capsys.readouterr().out.endswith("Otra: nav · 0 discos · {}\n")
+    assert next(i for i in d["referencias"]["r"]["items"] if i["artista"] == "tarde")["generos"] == ["x1", "x2", "x3", "country", "raro", "raro", "honky tonk"]
+    cfg["validacion"].update(rx_extra="Deluxe", generos_considerados=3, umbral_artista=0.7, max_consultas_mb=2)
+    referencias.main()
+    d = json.loads((tmp_path / "data/referencias.json").read_text(encoding="utf-8"))["referencias"]["r"]
+    assert d["items"][-1]["resultado"] == "no_es_nuevo" and d["resumen"] == {"perdido": 2, "sin_comprobar": 12, "no_es_nuevo": 4}
