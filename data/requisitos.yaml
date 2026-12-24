@@ -1656,7 +1656,7 @@ requisitos:
   comprobaciones:
   - web:X95
 - id: X96
-  texto: 'En la ficha «Escuchar» y «Comprar» van antes de «Qué dice la crítica» y a menos de dos pantallas de la cabecera'
+  texto: 'En la ficha, el botón de escuchar está en la primera pantalla, antes de «Qué dice la crítica»; todos los servicios y las tiendas van juntos y a un toque desde los accesos de arriba'
   origen: data/tareas.yaml (N9.63), análisis de la ficha (mensaje 262)
   capa: web
   comprobaciones:

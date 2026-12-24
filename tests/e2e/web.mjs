@@ -64,6 +64,8 @@ const aceptacion = (ok, texto, clave) => { console.log(`${ok ? '✓' : '✗'} [$
 // W9: el orden y la vista están en Filtros; Lo mejor, Próximos y Mi música son secciones de la barra
 // el botón de filtros está en la fila del nombre o, en una página con «←» (género, sello, búsqueda), en la suya
 const abrirFiltros = async p => { if (await p.locator('#cerrarBuscar').isVisible()) await p.click('#cerrarBuscar'); await p.locator('#abrirFiltros:visible, #filtrosPagina:visible').first().click(); };
+// un listado enseña 30 y añade más al bajar: esto lo despliega entero, para comprobar todos sus discos y no solo los primeros
+async function verEntera(p) { for (let i = 0; i < 60 && await p.$('#mas'); i++) { await p.evaluate(() => document.querySelector('#mas')?.click()); await p.waitForTimeout(80); } }
 async function enFiltros(p, fn) { await abrirFiltros(p); await p.waitForTimeout(150); await fn(); await p.click('#cerrarFiltros'); await p.waitForTimeout(250); }
 // N9.614: Filtros es una lista de líneas plegadas; «linea» abre la que contiene lo que se va a tocar
 const linea = async (p, sel) => { const l = p.locator('#panel .linea', { has: p.locator(sel) }).first(); if (!await l.evaluate(e => e.open)) await l.locator('summary').first().click(); };
@@ -284,6 +286,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(ordenNotas, '"Mejores notas recientes" ordenadas con la nota ponderada por el número de reseñas', 'A9');
   // F5: en «Lo mejor» (sin contar las listas de fin de año, que suman aparte) un disco con una sola reseña no queda por encima de uno con 6 o más de nota parecida (±0,5)
   await p.evaluate(() => { irSeccion('mejor'); estado.periodo = 'mes'; estado.mesRanking = '2026-11'; estado.unoPorArtista = false; actualizar(); }); await p.waitForSelector('.ranking-disco', { timeout: 15000 }); await p.waitForTimeout(600);   // por mes: ahí entran discos con solo reseñas
+  await verEntera(p);
   const f5 = await p.evaluate(async () => {
     const datos = await (await fetch('data/discos.json')).json(); const por = Object.fromEntries(datos.discos.map(d => [d.id, d]));
     const orden = [...document.querySelectorAll('.ranking-disco')].map(b => por[b.dataset.id]).filter(d => d && d.nota != null && !(d.listas || []).length);
@@ -832,7 +835,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   // F6: "un disco por artista" en los rankings (como RYM)
   await p.goto(`${BASE}?orden=mejor`, { waitUntil: 'networkidle' });
   await p.locator('.ranking-lista').waitFor({ timeout: 8000 }).catch(() => {});
-  await p.evaluate(() => document.querySelector(innerWidth < 760 ? '#unoEnPanel' : '#unoPorArtista').click()); await p.waitForTimeout(300);
+  await p.evaluate(() => document.querySelector(innerWidth < 760 ? '#unoEnPanel' : '#unoPorArtista').click()); await p.waitForTimeout(300); await verEntera(p);
   const uno = await p.evaluate(async () => { const x = await (await fetch('data/discos.json')).json(), por = {};
     for (const d of x.discos) por[d.id] = d.artista;
     const ids = [...document.querySelectorAll('.ranking-lista [data-id]')].map(e => e.dataset.id);
@@ -1623,7 +1626,7 @@ async function estable(p, medir) {
   const p = await ctx.newPage();
   await p.goto(BASE, { waitUntil: 'domcontentloaded' });
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && DATOS.mejores, null, { timeout: 30000 });
-  await p.click('#secMejor'); await p.waitForSelector('.ranking-disco', { timeout: 20000 });
+  await p.click('#secMejor'); await p.waitForSelector('.ranking-disco', { timeout: 20000 }); await verEntera(p);
   const r = await p.evaluate(() => { const ds = [...document.querySelectorAll('.ranking-disco')].map(b => POR_ID[b.dataset.id]).filter(d => d && d.nota != null);
     let malos = 0, pares = 0;
     for (let i = 0; i < ds.length; i++) for (let j = i + 1; j < ds.length; j++) {
@@ -2429,7 +2432,7 @@ for (const esquema of ['light', 'dark']) {
     const disc = Array.from({ length: 14 }, (_, i) => ({ a: String(2000 + i), t: i === 5 ? 'Zeta Especial' : 'Disco ' + i, tipo: 'Album' }));
     ARTISTAS.set(claveArtista(nombre), { nombre, artistas: [{ mbid: 'm', discos: [], dz: { id: 27, fans: 1234567 }, discografia: disc }] });
     irArtista(nombre); await new Promise(r => setTimeout(r, 900));
-    const fans = document.querySelector('.a-fans')?.textContent || '';
+    const fans = document.querySelector('.a-fans')?.closest('div').textContent || '';
     document.querySelector('#aEscuchar')?.click();
     const marco = document.querySelector('main .reproductor iframe')?.src || '';
     const inp = document.querySelector('[data-disco-q]'); inp.value = 'zeta'; inp.dispatchEvent(new Event('input', { bubbles: true }));
@@ -2594,15 +2597,17 @@ for (const ancho of [412, 1280]) {
   await ctx.close();
 }
 // ---- N9.63–N9.69 (13-dic): ficha del álbum completa en una sola subida ----
-// X96 (N9.63): «Escuchar» y «Comprar» van antes de «Qué dice la crítica» (como AllMusic y AOTY), a menos de dos pantallas de la cabecera en móvil
+// X96 (N9.63 y N9.629): el botón de escuchar está en la cabecera, antes de la crítica; todos los servicios y las tiendas, juntos y a un toque desde los accesos de arriba
 for (const ancho of [412, 1280]) {
   const ctx = await ctxN9(ancho); const p = await ctx.newPage(); await listoN9(p);
   const id = await p.evaluate(() => DATOS.discos.filter(d => d.fecha <= HOY && d.nota != null).sort((a, b) => b.n_resenas - a.n_resenas)[0].id);
   await p.goto(BASE + '#disco=' + id); await p.waitForSelector('#ficha[open]:not([aria-busy]) .f-cuerpo'); await p.waitForTimeout(1500);
   const r = await p.evaluate(() => { const f = document.querySelector('#ficha'); const y = e => e ? e.getBoundingClientRect().top - f.getBoundingClientRect().top + f.scrollTop : 1e9;
-    const esc = [...f.querySelectorAll('.f-cuerpo > h3')].find(h => /escuchar/i.test(h.textContent)), com = [...f.querySelectorAll('.f-cuerpo > h3')].find(h => /comprar/i.test(h.textContent)), cri = f.querySelector('.f-seccion');
-    return { esc: Math.round(y(esc)), com: Math.round(y(com)), cri: Math.round(y(cri)), vh: innerHeight }; });
-  comprobar(r.esc < r.cri && r.com < r.cri && r.esc < r.vh * 2.2, `N9.63: a ${ancho} px «Escuchar» (${r.esc} px) y «Comprar» (${r.com}) van antes de la crítica (${r.cri}) y «Escuchar» está a menos de 2,2 pantallas (${r.vh * 2.2 | 0})`, 'X96');
+    const esc = f.querySelector('#fPrincipalEnlace'), oir = f.querySelector('#fOir'), com = [...f.querySelectorAll('.f-cuerpo > h3')].find(h => /comprar/i.test(h.textContent)), cri = f.querySelector('.f-seccion');
+    const antes = { esc: Math.round(y(esc)), cri: Math.round(y(cri)), junto: Math.round(y(com) - y(oir)), vh: innerHeight };
+    const salto = [...f.querySelectorAll('.saltos button')].find(b => /escuchar/i.test(b.textContent)); salto?.click(); return { ...antes, salto: !!salto }; });
+  await p.waitForTimeout(900); const alto = await p.evaluate(() => document.querySelector('#fOir').getBoundingClientRect().top);
+  comprobar(r.esc < r.cri && r.esc < r.vh && r.junto > 0 && r.junto < r.vh && r.salto && alto >= 0 && alto < r.vh / 2, `N9.63: a ${ancho} px el botón de escuchar (${r.esc} px) sale en la primera pantalla y antes de la crítica (${r.cri}); el acceso «Escuchar» (${r.salto}) lleva a los servicios (a ${Math.round(alto)} px de arriba) y las tiendas van seguidas (${r.junto} px)`, 'X96');
   await ctx.close();
 }
 // X97 (N9.69): «hace 1 mes», «hace 2 meses», «hace 1 año» (no «hace 1 meses»)
@@ -2742,7 +2747,7 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
   comprobar(g.n === real.length && g.total === todos.length && !pet.length, `N9.488: Géneros cuenta bien (${sub} ${g.n} de ${real.length}; total ${g.total} de ${todos.length}) sin bajar discos (${pet.join()})`, 'X294');
   await p.click(`.genero[data-sub="${sub}"]`); await p.waitForSelector('[data-seccion="resultados"]'); const n1 = await cab();
   for (let i = 0; i < 60 && await p.$('#mas'); i++) { await p.evaluate(() => document.querySelector('#mas')?.click()); await p.waitForTimeout(80); }
-  const v = await p.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta')].map(x => x.dataset.id)), n2 = await cab();
+  const v = await p.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta')].filter(x => !x.closest('.carril')).map(x => x.dataset.id)), n2 = await cab();
   comprobar(n1 === real.length && n2 === real.length && v.length === real.length && new Set(v).size === v.length && real.every(d => v.includes(d.id)) && !anios(),
     `N9.488: ${sub} en todas las fechas dice ${n1} y al final enseña ${v.length} de ${real.length}, sin repetir y sin los años enteros (${anios()})`, 'X295');
   // un año, ordenado por nota: lo mismo que con todos los discos

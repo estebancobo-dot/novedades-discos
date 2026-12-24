@@ -115,4 +115,6 @@ def raiz_temporal(tmp_path, monkeypatch):
     """Opcional: carpeta raíz vacía para pruebas que escriben (scraper.config.ruta apunta a ella)."""
     from scraper import config
     monkeypatch.setattr(config, "RAIZ", str(tmp_path))
+    from scraper.web import comun
+    monkeypatch.setattr(comun, "_ATOMICO", comun._ATOMICO)      # generar la web lo activa: sin devolverlo, la prueba siguiente del mismo proceso no encontraba sus ficheros
     return tmp_path

@@ -182,7 +182,7 @@ const EN_MOVIL = matchMedia("(max-width: 759px)");
 function tituloPeriodo(n) {
   const { desde, hasta } = estado, semana = lunes(desde) === desde && finSemana(desde) === hasta, mes = desde.endsWith("-01") && finMes(desde.slice(0, 7)) === hasta;
   const mover = k => { const x = comoFecha(desde); if (semana) x.setUTCDate(x.getUTCDate() + 7 * k); else x.setUTCMonth(x.getUTCMonth() + k); const d = x.toISOString().slice(0, 10); return [d, semana ? finSemana(d) : finMes(d.slice(0, 7))]; };
-  const flecha = (k, signo, vale) => { const [d, h] = mover(k); return `<button class="cal-nav" data-semana="${d}" data-hasta="${h}"${vale ? "" : " disabled"} aria-label="${esc(t((semana ? "semana." : "cal.") + (k < 0 ? "anterior" : "siguiente")))}">${signo}</button>`; };
+  const flecha = (k, signo, vale) => { const [d, h] = mover(k); return `<button class="cal-nav" data-semana="${d}" data-hasta="${h}"${vale ? "" : " disabled"} aria-label="${esc(k < 0 ? t(semana ? "semana.anterior" : "cal.anterior") : t(semana ? "semana.siguiente" : "cal.siguiente"))}">${signo}</button>`; };
   const rapido = rangosRapidos().find(([, d, h]) => d === desde && h === hasta)?.[0];
   const nombre = semana ? t("semana.de", { fecha: fechaCorta(desde) }) : mes ? FMT.mesAnio.format(comoFecha(desde)) : rapido ? t("rapido." + rapido) : `${fechaCorta(desde)} – ${fechaCorta(hasta)}`;
   return `<h2 class="periodo barra-lista"${semana || mes ? ` role="group" aria-label="${esc(t(semana ? "semana.nav" : "cal.nav"))}"` : ""}>${semana || mes ? flecha(-1, "‹", DATOS.meses ? desde.slice(0, 7) > Object.keys(DATOS.meses).sort()[0] : DATOS.discos.some(d => d.fecha < desde)) : ""}
@@ -295,7 +295,8 @@ const caraArtista = (nombre, d) => `<button class="a-par" data-inicial="${esc(in
 const filaArtistas = (titulo, clave, caras) => `<section class="bloque" data-seccion="${clave}"><h2><span>${esc(titulo)}</span></h2><div class="a-pares cuadradas">${caras.join("")}</div></section>`;
 const mediaDe = ds => { const n = ds.filter(d => d.nota != null); return n.length >= 3 ? nota1(n.reduce((x, d) => x + d.nota, 0) / n.length) : ""; };
 // los mejor valorados de una página, en una fila: con pocos discos o pocas notas no se pone (sería repetir la lista)
-const filaMejores = (titulo, ds) => { const l = ds.filter(d => d.nota != null && d.portada && d.fecha <= HOY && ponderada(d) >= 7).sort((a, b) => ponderada(b) - ponderada(a) || b.n_notas - a.n_notas).slice(0, 8);
+// (y solo con lo que cumple los filtros puestos: N9.629)
+const filaMejores = (titulo, ds) => { ds = ds.filter(d => pasa(d)); const l = ds.filter(d => d.nota != null && d.portada && d.fecha <= HOY && ponderada(d) >= 7).sort((a, b) => ponderada(b) - ponderada(a) || b.n_notas - a.n_notas).slice(0, 8);
   return VISTA !== "rejilla" || ds.length < 12 || l.length < 4 ? "" : `<section class="semana" data-seccion="lo-mejor-de"><h2><span>${esc(titulo)}</span></h2>${carril(l.map(d => tarjeta(d)))}</section>`; };
 // lo que abre la página de un género o de un sello; se escribe a la vez que su lista (ponerHTML)
 let CABECERA = "";

@@ -150,9 +150,10 @@ function ordenDiscosArtista(a, b) {
   if (o === "destacados") return (!!b.destacado - !!a.destacado) || f;
   return f;
 }
-function resumenArtista(ds) {
+function resumenArtista(ds, a) {
   const publ = ds.filter(d => d.fecha <= HOY), ultimo = [...publ].sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
   const conNota = ds.filter(d => d.nota != null), mejor = [...conNota].sort((a, b) => b.nota - a.nota || (b.n_notas || 0) - (a.n_notas || 0))[0];
+  const sellos = [...new Set(ds.map(d => d.sello).filter(Boolean))].slice(0, 3);
   const resenas = ds.reduce((x, d) => x + (d.n_resenas || 0), 0), enListas = ds.filter(d => d.listas?.length).length;
   const casilla = (k, v) => `<div><dt>${t("artista.res." + k)}</dt><dd>${v}</dd></div>`;
   const proximo = ds.filter(d => d.fecha > HOY).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];      // N9.99: lo anunciado, a la vista arriba
@@ -162,7 +163,9 @@ function resumenArtista(ds) {
     : ultimo && casilla("ultimo", `${abre(ultimo)}<small>${fechaLarga(ultimo.fecha, ultimo.fecha_exacta)}</small>`),
     !mismo && mejor && casilla("mejor", `${abre(mejor)}<small>${t("artista.res.nota", { n: nota1(mejor.nota), r: mejor.n_notas || 0 })}</small>`),
     proximo && casilla("proximo", `${abre(proximo)}<small>${fechaLarga(proximo.fecha, proximo.fecha_exacta)}</small>`),
-    resenas && casilla("resenas", FMT.num.format(resenas)), enListas && casilla("listas", FMT.num.format(enListas))].filter(Boolean);      // N9.88 (A6): sin «Primer disco conocido» (la lista ordenada ya lo enseña)
+    resenas && casilla("resenas", FMT.num.format(resenas)), enListas && casilla("listas", FMT.num.format(enListas)),
+    a?.lb > 0 && casilla("oyentes", `<span class="a-oyentes" title="${esc(t("artista.oyentes_tip"))}">${FMT.num.format(a.lb)}</span>`),
+    sellos.length && casilla("sellos", sellos.map(x => `<button class="enlace-filtro" data-ir-sello="${esc(x)}">${esc(x)}</button>`).join(" "))].filter(Boolean);      // N9.88 (A6): sin «Primer disco conocido» (la lista ordenada ya lo enseña)
   return c.length ? `<dl class="a-resumen">${c.join("")}</dl>` : "";
 }
 // N9.88 (A16): un solo aviso para lectores de pantalla (antes <main> entero era aria-live y anunciaba la página al repintar)
@@ -223,7 +226,7 @@ function pintarArtista(lista, main) {
   const sinMbid = sinDisc && !homonimos.length;       // N9.478: «no está identificado» solo si de verdad no lo está
   const avisar = `<a class="avisar-error" href="${esc(urlAvisoArtista(nombre))}" target="_blank" rel="noopener">${t("artista.avisar_error")}</a>`;
   // N9.629: una sola distribución: quién es arriba (la foto al lado en el ordenador), luego sus discos, y la biografía, los miembros y lo demás detrás (en el ordenador tapaban el primer disco)
-  const detalles = () => `<div class="a-der">${resumenArtista(ds)}
+  const detalles = () => `<div class="a-der">${resumenArtista(ds, unico)}
     ${dzA ? `<div class="reproductor"><button class="b-escuchar" id="aEscuchar">${t("artista.escuchar_aqui")}</button></div>` : ""}</div>`;
   const parecidos = () => cargada && info && info.parecidos?.length ? `<div class="a-parecidos" data-seccion="a-parecidos"><h2 class="f-seccion">${t("artista.parecidos")}</h2>
       <div class="a-pares">${info.parecidos.map(x => `<button class="a-par" data-inicial="${esc(inicialArtista(x.n))}" data-ir-artista="${esc(x.n)}">${x.dz && x.foto !== "" ? `<img ${fotosDz(x.dz, x.foto, [120, 264])} sizes="88px" alt="" width="88" height="88" loading="lazy" decoding="async" onerror="this.remove()">` : ""}<span class="a-par-nombre"${LE()}>${esc(x.n)}</span></button>`).join("")}</div>
@@ -232,7 +235,7 @@ function pintarArtista(lista, main) {
     <div class="a-titulo"><h1 class="a-nombre" tabindex="-1"${LE()}>${esc(nombre)}</h1>
     ${!cargada ? `<p class="a-origen a-cargando" aria-busy="true"><span class="sr">${t("artista.cargando_ficha")}</span></p>`
       : unico ? lineaOrigen(unico, true) : homonimos.length > 1 ? `<p class="a-origen">${t("artista.homonimos", { n: homonimos.length })}</p>` : ""}</div>
-    ${falloFicha && !ds.length ? "" : datosPagina([dato("cara_a", FMT.num.format(ds.length)), dato("nota", media != null && nota1(media)), dzA?.fans > 0 ? dato("fans", FMT.num.format(dzA.fans)) : unico?.lb > 0 ? dato("oyentes", FMT.num.format(unico.lb)) : dato("sello", esc(sellos[0] || ""))])}
+    ${falloFicha && !ds.length ? "" : datosPagina([dato("cara_a", FMT.num.format(ds.length)), dato("nota", media != null && nota1(media)), dzA?.fans > 0 ? dato("fans", `<span class="a-fans" title="${esc(t("artista.fans_tip"))}">${FMT.num.format(dzA.fans)}</span>`) : unico?.lb > 0 ? dato("oyentes", FMT.num.format(unico.lb)) : dato("sello", esc(sellos[0] || ""))])}
     <div class="a-acciones f-acciones">${botonSeguir(nombre, "seguirArtista")}
       <button class="b-compartir" id="aCompartir">${t("ficha.compartir")}</button></div>
     <nav class="saltos" aria-label="${esc(t("salto.ir"))}"></nav></div></section>

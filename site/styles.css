@@ -121,7 +121,7 @@ button, input { font: inherit; color: inherit; }
 .familias button[aria-selected="true"] { color: var(--tinta); border-bottom-color: var(--acento); font-weight: 700; }
 
 /* ---------- semanas y cuadrícula ---------- */
-main { padding: 0 var(--gutter) 40px; max-width: 1280px; margin: 0 auto; }
+main { min-height: 100vh; padding: 0 var(--gutter) 40px; max-width: 1280px; margin: 0 auto; display: flow-root; }
 .estado { color: var(--tinta-suave); text-align: center; padding: 40px 0; margin: 0; }   /* margin 0: el margen de 15 px de <p> se colapsaba hacia fuera de main y desplazaba todo al llegar los datos (CLS) */
 .semana { margin-top: 22px; }
 .semana h2 {
@@ -324,7 +324,6 @@ button.cal-dia { cursor: pointer; }
 .familias:empty { min-height: 41px; }   /* N9.73: igual que con los botones (40,75), para que al llegar los datos nada se mueva */
 .meses:empty { display: flex; visibility: hidden; min-height: 33px; }
 /* mientras cargan los datos, el contenido ocupa la pantalla: el pie no aparece arriba para luego saltar */
-main#contenido { min-height: 100vh; }
 
 /* ===================== W1: portada y tarjeta (estilo New Music Tracker / Metacritic) ===================== */
 .ico { width: 18px; height: 18px; display: inline-block; vertical-align: -3px; }
@@ -666,7 +665,6 @@ dialog.leyenda .lista-badge { position: static; }
 .f-datos > div { min-width: 0; }
 .f-datos dt { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-suave); margin: 0 0 1px; }
 .f-datos dd { margin: 0; font-size: 14.5px; overflow-wrap: anywhere; }
-.f-datos .f-puesto[hidden] { display: none; }
 @media (min-width: 700px) and (max-width: 759px), (min-width: 900px) { .f-datos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* N5.1: pantalla de géneros */
@@ -923,7 +921,7 @@ small { font-size: 13px; }
 .a-barras i { flex: 1 1 0; min-width: 2px; background: var(--tinta-suave); opacity: .45; border-radius: 2px 2px 0 0; }
 .a-barras i.nuestro { background: var(--acento); opacity: 1; }
 .a-barras i.vacio { background: none; }
-.discografia a.d-ext { min-height: 44px; display: inline-flex; align-items: center; color: var(--tinta-suave); text-decoration: none; }
+.discografia a.d-ext { min-height: 44px; display: inline-flex; align-items: center; color: var(--tinta); font-family: var(--titulos); font-weight: var(--peso); letter-spacing: var(--apretar); font-size: 15.5px; line-height: 1.2; text-decoration: none; }
 .discografia a.d-ext::after { content: "\2197"; margin-left: 4px; font-size: 12px; opacity: .8; }
 .discografia a.d-ext:hover { color: var(--acento); }
 /* A15 (axe real): el contador del chip activo con opacidad .7 no llegaba a 4,5:1 sobre el color de acento */
@@ -946,7 +944,7 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type=
 
 /* N9.24/N9.88 (CLS de ?artista= directo, 13-dic): la página del artista no lleva pestañas de familia ni atajos de fecha; se ocultan desde el primer pintado (clase puesta en index.html) para que la cabecera no encoja 52 px al llegar los datos (CLS 0,106 en escritorio) */
 html:is(.carga-artista, .carga-pagina) :is(#familias, #rapidos), html.carga-artista #abrirFiltros { display: none; }
-main { display: flow-root; }      /* el margen de la primera cabecera no mueve la página entera */
+      /* el margen de la primera cabecera no mueve la página entera */
 html:is(.carga-artista, .carga-pagina) .pagina-barra[hidden] { display: flex !important; visibility: hidden; min-height: 54px; }       /* su sitio, reservado hasta que llega el artista */
 
 /* N9.24 (WCAG 2.4.7): las fechas Desde/Hasta del panel de filtros muestran el contorno al tabular (su regla de caja pisaba el contorno general) */
@@ -1466,7 +1464,7 @@ button.ver-todo { background: none; border: 0; cursor: pointer; }
   .a-bio, .a-der { max-width: 80ch; } :is([data-seccion="lo-mejor-de"], [data-seccion="esperados-fila"]) .tarjeta:nth-child(n + 7) { display: none; }
 }
 /* una semana o un mes: su nombre en grande, entre las flechas */
-.periodo { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: clamp(20px, 6vw, 34px); line-height: 1.05; font-family: var(--titulos); font-weight: var(--peso); letter-spacing: var(--apretar); }
+.periodo { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: clamp(18px, 5vw, 34px); line-height: 1.05; font-family: var(--titulos); font-weight: var(--peso); letter-spacing: var(--apretar); }
 .periodo > .semana-txt { flex: 1 1 auto; min-width: 0; } .periodo > .cal-nav { flex: none; } .periodo .semana-txt::first-letter { text-transform: uppercase; }
 .periodo small { display: block; margin-top: 3px; font: 400 14px/1.2 var(--letra); letter-spacing: 0; color: var(--tinta-suave); }
 @media (min-width: 900px) { .periodo > .semana-txt { flex: 0 1 auto; } .periodo > .vistas { margin-left: auto; } }

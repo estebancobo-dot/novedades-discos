@@ -210,6 +210,7 @@ function pintarRanking(lista, main) {
     const vistos = new Set(); orden = orden.filter(d => { const k = norm(d.artista); if (vistos.has(k)) return false; vistos.add(k); return true; });
   }
   orden = orden.slice(0, max[estado.periodo] || 50);
+  const hasta = estado.tandas * DISCOS_POR_TANDA;      // como los demás listados: los 100 de golpe tardaban en salir el doble que cualquier otra pestaña
   const r = DATOS.imprescindible || { nota: 8, resenas: 3 };
   const boton = (p, txt) => `<button data-periodo="${p}" aria-pressed="${estado.periodo === p}">${txt}</button>`;
   const selAnio = selectorAnio();
@@ -220,10 +221,12 @@ function pintarRanking(lista, main) {
         `<option value="${m}"${m === estado.mesRanking ? " selected" : ""}>${esc(FMT.mesAnio.format(comoFecha(m + "-01")))}</option>`).join("")}</select></label>` : ""}
       <label class="con-resenas"><input type="checkbox" id="unoPorArtista"${estado.unoPorArtista ? " checked" : ""}> <span>${t("mejores.uno_por_artista")}</span></label>
     </div>
-    ${orden.length ? `<ol class="ranking-lista">${orden.map(filaRanking).join("")}</ol>` : `<p class="estado">${t("mejores.sin_discos")}</p>`}
+    ${orden.length ? `<ol class="ranking-lista">${orden.slice(0, hasta).map(filaRanking).join("")}</ol>${orden.length > hasta ? `<button class="mas" id="mas">${t("comun.ver_mas")}</button>` : ""}` : `<p class="estado">${t("mejores.sin_discos")}</p>`}
     <p class="aviso">${t("mejores.top", { n: orden.length })} · ${t("mejores.orden")} ${t("mejores.imprescindible_def", { nota: nota1(r.nota), n: r.resenas })}</p></section>`;
   main.insertAdjacentHTML("beforeend", seccionListasAnuales());
   main.insertAdjacentHTML("beforeend", seccionTalDia());
+  const puesto = new Map(orden.map((d, i) => [d, i])), filas = ds => ds.map(d => filaRanking(d, puesto.get(d))).join(""), fila = main.querySelector(".ranking-lista");
+  crecer(DISCOS_POR_TANDA, orden, () => orden, filas, ds => anadirHTML(fila, filas(ds))); conectarMas();
   main.querySelector(".periodos").onclick = e => {
     const b = e.target.closest("button[data-periodo]"); if (!b) return;
     pasoFiltro(); estado.periodo = b.dataset.periodo; actualizar();

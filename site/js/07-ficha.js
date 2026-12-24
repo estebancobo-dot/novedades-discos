@@ -330,16 +330,17 @@ async function abrirFicha(id) {
     <a class="busqueda" href="https://rateyourmusic.com/search?searchterm=${q}&searchtype=l" target="_blank" rel="noopener">${monoServicio("Rate Your Music")}Rate Your Music</a>`;
   const proximo = d.fecha > HOY;
   const tipo = !d.tipo || d.tipo === "álbum" ? t("ficha.album") : TEXTOS["ficha.tipo." + d.tipo] ? t("ficha.tipo." + d.tipo) : esc(d.tipo);
-  // N9.25: datos etiqueta → valor (como AllMusic, RYM y New Music Tracker); el puesto del año se rellena al llegar (ponerPuesto)
+  // N9.25: datos etiqueta → valor (como AllMusic, RYM y New Music Tracker)
   const fila = (k, v) => v ? `<div><dt>${t("ficha.dato." + k)}</dt><dd>${v}</dd></div>` : "";
   const totalSeg = (d.canciones || []).reduce((a, c) => a + (c.s || 0), 0);
   const principales = `<dl class="f-datos">${fila("tipo", tipo)}${fila("fecha", fechaLarga(d.fecha, d.fecha_exacta) + (proximo ? ` · ${t("ficha.proximamente")}` : ""))}
     ${fila("sello", d.sello ? `<button class="enlace-filtro" id="fichaSello" title="${t("ficha.ver_sello")}">${esc(d.sello)}</button>` : "")}</dl>`;
+  const puesto = puestoAnio(d);
   const mas = `<dl class="f-datos">${fila("duracion", d.canciones?.length && totalSeg ? t("ficha.duracion", { n: d.canciones.length, min: Math.max(1, Math.round(totalSeg / 60)) }) : "")}
     ${fila("pais", d.pais ? esc(nombrePais(d.pais)) : "")}
     ${fila("popular", d.interes ? puntosInteres(d) + d.interes + "/5" : "")}
     ${fila("oyentes", d.oyentes ? `<span class="oyentes" title="${t("ficha.oyentes_fuente")}">${t("ficha.oyentes_dd", { n: FMT.num.format(d.oyentes) })}</span>` : "")}
-    <div class="f-puesto" hidden></div></dl>`;
+    ${puesto ? `<div class="f-puesto"><dt>${t("ficha.dato.puesto")}</dt><dd><button class="enlace-filtro" data-puesto-anio="${d.fecha.slice(0, 4)}">${t("ficha.puesto_dd", { n: puesto, anio: d.fecha.slice(0, 4) })}</button></dd></div>` : ""}</dl>`;
   // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha
   const pos = NAV_FICHA.indexOf(d.id);
   // W9 (X4): el disco es una página: barra superior con «←», el título y anterior / siguiente
@@ -438,11 +439,7 @@ async function abrirFicha(id) {
   dlg.querySelectorAll("[data-ir]").forEach(b => { b.onclick = () => { const x = $("#" + b.dataset.ir, dlg); if (x) { dlg.querySelectorAll("[data-plegada-lista]").forEach(li => { li.hidden = false; li.removeAttribute("data-plegada-lista"); }); $("#verListas", dlg)?.remove(); x.scrollIntoView({ block: "start" }); } }; });
   $("#fichaArtista", dlg).onclick = () => filtrarPor("artista", d.artista);           // D1: su página
   $("[data-migas-artista]", dlg).onclick = () => filtrarPor("artista", d.artista);
-  // el puesto del año se añade en cuanto está cargado el año (sin hacer esperar a la ficha)
-  const ponerPuesto = () => { const n = puestoAnio(d), p = $(".f-puesto", dlg); if (!n || !p || FICHA_ABIERTA !== d.id) return; const a = d.fecha.slice(0, 4);
-    p.innerHTML = `<dt>${t("ficha.dato.puesto")}</dt><dd><button class="enlace-filtro" data-puesto-anio="${esc(a)}">${t("ficha.puesto_dd", { n, anio: a })}</button></dd>`; p.hidden = false;
-    p.querySelector("button").onclick = () => { estado.anio = a; irSeccion("mejor"); }; };
-  if (!dlg.dataset.puesto) { dlg.dataset.puesto = "1"; ponerPuesto(); }
+  dlg.querySelectorAll("[data-puesto-anio]").forEach(b => { b.onclick = () => { estado.anio = b.dataset.puestoAnio; irSeccion("mejor"); }; });
   if (d.sello) $("#fichaSello", dlg).onclick = () => filtrarPor("sello", d.sello);
   dlg.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir); });
   dlg.querySelectorAll(".f-cuerpo > h3").forEach(h => h.setAttribute("aria-level", "2"));      // N9.64: «Escuchar», «Canciones»… son secciones del mismo nivel que «Qué dice la crítica»
@@ -468,7 +465,7 @@ async function abrirFicha(id) {
     $(".reproductor iframe", dlg)?.focus();
   };
   };
-  delete dlg.dataset.puesto; enlazar();
+  enlazar();
   // U8: anterior / siguiente (botones y flechas del teclado)
   // (el foco se queda en el botón pulsado aunque la ficha se vuelva a pintar; las flechas, en eventosSeguir())
   const ir = (paso, boton) => { const otro = NAV_FICHA[pos + paso];
