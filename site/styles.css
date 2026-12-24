@@ -406,6 +406,8 @@ button.cal-dia { cursor: pointer; }
 /* ---- W2 completa y W1: "ver todo", puntos de interés, discos a seguir, filtro de reseñas, géneros que filtran */
 .ver-todo { font-size: 13px; font-weight: 600; text-transform: none; color: var(--acento); text-decoration: none; padding: 15px 8px; margin: -15px -8px -15px 2px; display: inline-block; font-family: var(--letra); letter-spacing: 0; white-space: nowrap; }
 .ver-todo:focus-visible { text-decoration: underline; }
+.toda-discografia { margin: 24px 0 0; }
+.toda-discografia .ver-todo { display: block; margin: 0; padding: 13px 20px; border: 1px solid var(--linea); border-radius: var(--pildora); background: var(--superficie); text-align: center; white-space: normal; }
 @media (hover: hover) { .ver-todo:hover { text-decoration: underline; } }
 /* cinco puntos en un solo elemento (--n = cuántos van llenos; --d = su tamaño): con uno por punto eran 265 elementos en la portada */
 .interes { --d: 5px; --p: calc(var(--d) + 2px); display: inline-block; width: calc(5 * var(--p) - 2px); height: var(--d); margin-right: 6px; vertical-align: 1px;

@@ -126,17 +126,12 @@ function discoDe(x) {
       ${d && d.n_resenas && VISTA !== "rejilla" ? `<small class="d-resenas">${t("resenas.n", { n: d.n_resenas })}</small>` : ""}
       ${d && d.listas?.length && VISTA !== "rejilla" ? `<small class="d-listas">${t("d.en_listas", { n: d.listas.length })}</small>` : ""}</span></li>`;
 }
-// N9.642 (mensaje 547): en la página del artista, el resto de su discografía va en filas, una por tipo, con «Ver todo». Antes era otra lista larga, con su buscador, en medio de la página
-function filasDiscografia(a, ocultar = new Set()) {
-  const todos = (a.discografia || []).filter(x => !x.id || !ocultar.has(x.id));      // los que ya salen como tarjeta no se repiten
-  const orden = a.fin || a.disuelto ? "antiguo" : "nuevo";      // de quien ya no está en activo, desde el principio: lo último suele ser discos piratas y reediciones
-  return TIPOS_DISCO.filter(k => k !== "todos").map(k => {
-    const ds = ordenarDiscografia(todos.filter(x => claseDisco(x) === k && (orden === "nuevo" || x.a)), orden), total = (a.discografia || []).filter(x => claseDisco(x) === k).length;
-    return !ds.length ? "" : `<section class="bloque" data-seccion="disco-${k}"><h2><span>${t("dtipo." + k)}</span>${verTodo({ discoTipo: k }, t("artista.ver_tipo", { n: FMT.num.format(total) }))}</h2>
-      ${carril(ds.slice(0, VISTA === "rejilla" ? 12 : 4).map(discoDe), "discografia carril", EN_FILA, "ol")}</section>`;
-  }).join("");
+// Mensaje 552: en la página del artista solo están los discos que tenemos. Los demás (casi todos antiguos) no salen ni piden sus portadas: hay que pulsar este botón
+function botonDiscografia(a) {
+  const todos = a.discografia || [];
+  return todos.every(x => x.id) ? "" : `<p class="toda-discografia" data-seccion="toda-discografia">${verTodo({ discoTipo: tipoDefecto(todos) }, t("artista.toda", { n: FMT.num.format(todos.length) }))}</p>`;
 }
-// «Ver todo»: la discografía entera en su propia pantalla, por tipos, con orden y, si es larga, buscador (N9.37). Lleva también los discos de Cara A
+// Al pulsarlo: la discografía entera en su propia pantalla, por tipos, con orden y, si es larga, buscador (N9.37). Lleva también los discos de Cara A
 const DISCOS_TANDA = 60;
 function htmlDiscografia(a, id) {
   const todos = a.discografia || [];
@@ -250,7 +245,7 @@ function pintarArtista(lista, main) {
   const canciones = () => !dzA ? "" : parte("a-canciones", t("artista.canciones"), `<div class="reproductor"><button class="b-escuchar" id="aEscuchar">${t("artista.escuchar_aqui")}</button></div>`);
   const parecidos = () => !(cargada && info && info.parecidos?.length) ? "" : parte("a-parecidos", t("artista.parecidos"), `<div class="a-pares">${info.parecidos.map(x =>
       `<button class="a-par" data-inicial="${esc(inicialArtista(x.n))}" data-ir-artista="${esc(x.n)}">${x.dz && x.foto !== "" ? `<img ${fotosDz(x.dz, x.foto, [120, 264])} sizes="88px" alt="" width="88" height="88" loading="lazy" decoding="async" onerror="this.remove()">` : ""}<span class="a-par-nombre"${LE()}>${esc(x.n)}</span></button>`).join("")}</div>`);
-  const entera = !estado.discoTipo ? "" : unico ? htmlDiscografia(unico, unico.mbid) : cargada ? "" : esperaDiscos();      // mientras llega, el hueco es ya el de esta pantalla y no el de la página del artista
+  const entera = !estado.discoTipo ? "" : homonimos.length ? homonimos.map(a => (unico ? "" : lineaOrigen(a, true)) + htmlDiscografia(a, a.mbid)).join("") : cargada ? "" : esperaDiscos();      // mientras llega, el hueco es ya el de esta pantalla y no el de la página del artista
   if (entera) { pintarEntera(entera, nombre, main); return; }
   let html = `<section class="artista-cab con-ambiente" data-seccion="artista"${tonoDe({ portada: dzA?.foto ? urlFotoDz(dzA.id, dzA.foto, 56) : ordenFama(lista.filter(d => d.portada))[0]?.portada }, true)}><div class="a-izq">${!cargada ? esperaFoto() : homonimos.length > 1 ? "" : fotoArtista(dzA, nombre)}
     <div class="a-titulo"><h1 class="a-nombre" tabindex="-1"${LE()}>${esc(nombre)}</h1>
@@ -263,25 +258,25 @@ function pintarArtista(lista, main) {
     ${sinMbid ? `<p class="aviso a-sin-mb" data-seccion="a-sin-mb">${t("artista.sin_mbid")} <a href="https://musicbrainz.org/search?type=artist&query=${enc(nombre)}" target="_blank" rel="noopener">${t("artista.buscar_mb")}</a></p>` : ""}
     ${sinDisc && !sinMbid ? `<p class="aviso" data-seccion="a-sin-disc">${t("artista.sin_discografia")}</p>` : ""}
     ${falloFicha ? `<p class="aviso a-sin-mb" data-seccion="a-ficha-error" role="status">${t("artista.ficha_error")} <button class="chip chip-sm" data-reintentar-ficha>${t("estado.reintentar")}</button></p>` : ""}`;
-  // Mensajes 506 y 547: los discos que tenemos, primero y en un solo bloque (también los que aún no han salido, que son los más recientes); detrás, `disc`: el resto, por tipos
+  // Mensajes 506 y 547: los discos que tenemos, primero y en un solo bloque (también los que aún no han salido, que son los más recientes); detrás, `disc`: el botón de su discografía entera
   const bloque = (lista2, clave, disc = "") => {
     const l = [...lista2].sort(ordenDiscosArtista);
     return (l.length ? `<section class="semana" data-seccion="${clave}-discos"><h2 class="barra-lista"><span>${t("artista.en_cara_a")} <small>${l.length}</small></span>${l.length >= 6 ? `<label class="orden-vista"><span>${t("dorden.cara_a")}</span><select data-artista-orden>${["fecha", "nota", "destacados"].map(k =>
         `<option value="${k}"${k === (estado.artistaOrden || "fecha") ? " selected" : ""}>${t("aorden." + k)}</option>`).join("")}</select></label>` : ""}</h2>
-      <div class="rejilla">${l.map(d => tarjeta(d)).join("")}</div></section>` : "") + disc;
+      <div class="rejilla">${l.map(d => tarjeta(d)).join("")}</div>${disc}</section>` : disc);
   };
   if (homonimos.length > 1) {        // cada homónimo con su origen, su foto, sus discos y su discografía
     const usados = new Set();
     homonimos.forEach((a, i) => {
       const suyos = ds.filter(d => a.discos.includes(d.id)); suyos.forEach(d => usados.add(d.id));
       html += `<div class="homonimo" data-seccion="homonimo">${fotoArtista(a.dz, nombre)}<h2 class="h-nombre">${esc(nombre)}</h2>
-        ${lineaOrigen(a, true)}${a.dz && a.dz.fans > 0 || a.lb > 0 ? `<p class="a-datos">${(fansArtista(a.dz) + oyentesArtista(a)).replace(/^ · /, "")}</p>` : ""}${bloque(suyos, "artista", filasDiscografia(a, new Set(suyos.map(d => d.id))))}${fichaArtista(a)}${enlacesArtista(a)}</div>`;
+        ${lineaOrigen(a, true)}${a.dz && a.dz.fans > 0 || a.lb > 0 ? `<p class="a-datos">${(fansArtista(a.dz) + oyentesArtista(a)).replace(/^ · /, "")}</p>` : ""}${bloque(suyos, "artista", botonDiscografia(a))}${fichaArtista(a)}${enlacesArtista(a)}</div>`;
     });
     const otros = ds.filter(d => !usados.has(d.id));
     if (otros.length) html += `<div class="homonimo"><h2 class="h-nombre">${t("artista.otros_mismo_nombre")}</h2>${bloque(otros, "artista")}</div>`;
   } else if (!cargada) html += esperaDiscos();
   else {
-    html += bloque(ds, "artista", unico ? filasDiscografia(unico, new Set(ds.map(d => d.id))) : "") + canciones();
+    html += bloque(ds, "artista", unico ? botonDiscografia(unico) : "") + canciones();
     if (unico) html += fichaArtista(unico);
   }
   html += parecidos() + (cargada ? parte("a-datos", t("artista.en_datos"), resumenArtista(ds, unico)) : "")
@@ -289,7 +284,7 @@ function pintarArtista(lista, main) {
   // N9.641: la foto del artista llena la primera pantalla; las portadas de más abajo se piden cuando ya está (o al mover la página). Juntas, con mala conexión, la retrasaban casi un segundo
   if (suFoto) main.dataset.esperaFoto = "";
   main.innerHTML = html; pintarMeses(); if (suFoto) trasLaFoto(main);
-  ponerSaltos(main, homonimos.length > 1 ? [] : [["[data-seccion=artista-discos]", t("artista.en_cara_a")], ["[data-seccion^=disco-]", t("artista.discografia")], ["[data-seccion=a-canciones]", t("ficha.canciones")], ["[data-seccion=a-bio]", t(unico?.bio ? "salto.bio" : "artista.sobre")],
+  ponerSaltos(main, homonimos.length > 1 ? [] : [["[data-seccion=artista-discos]", t("artista.en_cara_a")], ["[data-seccion=a-canciones]", t("ficha.canciones")], ["[data-seccion=a-bio]", t(unico?.bio ? "salto.bio" : "artista.sobre")],
     ["[data-seccion=a-miembros]", t("artista.miembros")], ["[data-seccion=a-parecidos]", t("salto.parecidos")]]);
   if (cargada) anunciar(main.querySelector(".vacio-disco") ? main.querySelector(".vacio-disco").textContent.trim() : t("artista.n_cara_a", { n: ds.length }) + (estado.discoQ || estado.discoTipo ? " · " + [...main.querySelectorAll("[data-disco-n]")].map(e => e.textContent).join(" + ") : ""));
   if (FOCO_NOMBRE) { FOCO_NOMBRE = false; const h = $(".a-nombre", main); if (h) h.focus({ preventScroll: true }); }

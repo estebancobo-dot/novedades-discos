@@ -690,26 +690,26 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     await p.goto(`${BASE}?artista=${encodeURIComponent(artUno.nombre)}`, { waitUntil: 'networkidle' });
     await p.locator('.a-origen').first().waitFor({ timeout: 8000 }).catch(() => {});
     const origenTxt = await p.locator('.artista-cab .a-origen').first().innerText().catch(() => '');
-    const filas = await p.locator('.discografia li').count();
     comprobar(origenTxt.includes(artUno.artistas[0].ciudad), `página del artista: origen «${origenTxt}»`, 'D2');
-    const resto = artUno.artistas[0].discografia.filter(x => !x.id), abre = ['album', 'ep', 'directo', 'recopilatorio', 'otro'].find(k => resto.some(d => claseD(d) === k)), suyas = resto.filter(x => claseD(x) === abre).length;      // N9.529: se abre en «Álbumes»; los nuestros van arriba (mensaje 506)
-    const enFilas = await p.evaluate(k => { const f = document.querySelector(`[data-seccion="disco-${k}"]`); return { filas: f?.querySelectorAll('.discografia li').length || 0, total: +(f?.querySelector('.ver-todo')?.textContent.match(/\d[\d.,]*/)?.[0].replace(/\D/g, '') || 0) }; }, abre), total = artUno.artistas[0].discografia.filter(x => claseD(x) === abre).length;
-    comprobar(enFilas.filas >= Math.min(3, suyas) && enFilas.total === total, `página del artista: discografía de MusicBrainz en filas por tipo («${abre}»: ${enFilas.filas} a la vista y «Ver todo» dice ${enFilas.total} de ${total}; ${filas} en total)`, 'D3');
+    // mensaje 552: la discografía entera, detrás de un botón que dice cuántos son; se abre en «Álbumes» o en el primer tipo que haya (N9.529)
+    const total = artUno.artistas[0].discografia.length, tipo1 = tipoAbre(artUno), suyas = artUno.artistas[0].discografia.filter(x => claseD(x) === tipo1).length, hayResto = artUno.artistas[0].discografia.some(x => !x.id);
+    const dice = +(await p.locator('.toda-discografia').innerText().catch(() => '')).replace(/\D/g, ''), antes = await p.locator('.discografia li').count(); if (hayResto) await p.locator('.toda-discografia a').click(); await p.waitForTimeout(500);
+    const abre = await p.evaluate(() => ({ filas: document.querySelectorAll('.discografia li').length, tipo: document.querySelector('[data-disco-tipo][aria-pressed=true]')?.dataset.discoTipo }));
+    comprobar(!antes && (!hayResto || dice === total && abre.filas === Math.min(60, suyas) && (total === 1 || abre.tipo === tipo1)), `página del artista: su discografía no sale hasta pulsar (${antes}); el botón dice ${dice} de ${total} y abre «${abre.tipo}» con ${abre.filas} de ${suyas}`, 'D3');
   } else { aceptacion(false, 'página del artista: origen (aún sin datos de artistas: fase artistas)', 'D2'); aceptacion(false, 'discografía (aún sin datos de artistas)', 'D3'); }
   // X24: los discos que tenemos se distinguen: van en su bloque, delante, y no se repiten en el resto de la discografía (mensaje 506; antes, mezclados con un punto)
   const artNuestro = archivosArt.find(x => x.artistas.length === 1 && x.artistas[0].discos.length && x.artistas[0].discografia?.some(d => d.id) && x.artistas[0].discografia.filter(d => !d.id).length >= 3);
   if (artNuestro) {
     await p.goto(`${BASE}?artista=${encodeURIComponent(artNuestro.nombre)}`, { waitUntil: 'networkidle' });
-    await p.locator('.discografia li').first().waitFor({ timeout: 8000 }).catch(() => {});
-    const r = await p.evaluate(() => { const c = [...document.querySelectorAll('.semana .tarjeta')], d = document.querySelector('.discografia');
-      return { n: c.length, delante: !!d && c.every(x => x.compareDocumentPosition(d) & 4), repetidos: c.filter(x => document.querySelector(`.discografia [data-id="${CSS.escape(x.dataset.id)}"]`)).length }; });
-    comprobar(r.n > 0 && r.delante && r.repetidos === 0, `página del artista: los ${r.n} discos nuestros de ${artNuestro.nombre} van delante de su discografía (${r.delante}) y sin repetirse (${r.repetidos})`, 'X24');
+    await p.locator('.toda-discografia').first().waitFor({ timeout: 8000 }).catch(() => {});
+    const r = await p.evaluate(() => { const c = [...document.querySelectorAll('.semana .tarjeta')].map(x => x.dataset.id), d = document.querySelector('.toda-discografia'); return { n: c.length, distintos: new Set(c).size, boton: !!d, ajenos: document.querySelectorAll('.discografia li').length }; });
+    comprobar(r.n > 0 && r.distintos === r.n && r.boton && r.ajenos === 0, `página del artista: solo los ${r.n} discos nuestros de ${artNuestro.nombre}, sin repetirse (${r.distintos}), y ninguno ajeno (${r.ajenos})`, 'X24');
   } else aceptacion(false, 'discografía con discos reseñados (aún sin datos de artistas)', 'X24');
   // X34: cada fila de la discografía lleva portada (o marcador), año; los discos nuestros, reseñas y nota; y a 360 px nada se sale
   if (artNuestro) {
     const vistaAntes = p.viewportSize();
     await p.setViewportSize({ width: 360, height: 780 });
-    await p.goto(`${BASE}?artista=${encodeURIComponent(artNuestro.nombre)}`, { waitUntil: 'domcontentloaded' });
+    await p.goto(`${BASE}?artista=${encodeURIComponent(artNuestro.nombre)}&dtipo=todos`, { waitUntil: 'domcontentloaded' });
     await p.locator('.discografia li').first().waitFor({ timeout: 15000 }).catch(() => {});
     const r = await p.evaluate(() => { const f = [...document.querySelectorAll('.discografia li')], n = [...document.querySelectorAll('.semana .tarjeta')];
       return { filas: f.length, conPortada: f.filter(l => l.querySelector('.d-port')?.getBoundingClientRect().width >= 140).length, grises: n.filter(l => POR_ID[l.dataset.id]?.portada && !l.querySelector('.portada img')).length, anioCortado: f.filter(l => { const e = l.querySelector('.d-anio'); return e && e.scrollWidth > e.clientWidth + 1; }).length, conAnio: f.filter(l => l.querySelector('.d-anio')?.textContent.trim()).length,
@@ -2426,7 +2426,7 @@ for (const esquema of ['light', 'dark']) {
     const fans = document.querySelector('.a-fans')?.closest('div').textContent || '';
     document.querySelector('#aEscuchar')?.click();
     const marco = document.querySelector('main .reproductor iframe')?.src || '';
-    const enMedio = !!document.querySelector('[data-disco-q]'); document.querySelector('[data-seccion="disco-album"] .ver-todo').click(); await new Promise(r => setTimeout(r, 400));      // N9.642: el buscador solo está en la discografía entera
+    const enMedio = !!document.querySelector('[data-disco-q]'); document.querySelector('.toda-discografia a').click(); await new Promise(r => setTimeout(r, 400));      // N9.642: el buscador solo está en la discografía entera
     const inp = document.querySelector('[data-disco-q]'); inp.value = 'zeta'; inp.dispatchEvent(new Event('input', { bubbles: true }));
     await new Promise(r => setTimeout(r, 400));
     return { enMedio, fans, marco, filas: document.querySelectorAll('.discografia li').length, foco: document.activeElement?.hasAttribute('data-disco-q'), n: document.querySelector('[data-disco-n]')?.textContent };
@@ -3180,7 +3180,7 @@ if (corre('C') && arch88.length) {
   // X253: discos que no tenemos: título con enlace a su ficha de MusicBrainz (release-group), ≥ 44 px
   {
     const g = uno(a => { const l = a.discografia.filter(d => d.tipo === 'Album' && !d.sec?.length); return l.some(d => d.rg && !d.id) && l.some(d => d.id); });
-    if (g) { const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoArt(p, g.nombre);
+    if (g) { const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoArt(p, g.nombre, '&dtipo=todos');
       const r = await p.evaluate(() => { const l = [...document.querySelectorAll('.discografia a.d-ext')]; return { n: l.length, malos: l.filter(a => !/^https:\/\/musicbrainz\.org\/release-group\/[0-9a-f-]{36}$/.test(a.href) || !/noopener/.test(a.rel) || a.target !== '_blank' || a.closest('li').getBoundingClientRect().height < 44).length, nombre: l[0]?.getAttribute('aria-label') || '' }; });
       comprobar(r.n > 0 && r.malos === 0, `N9.99: ${r.n} discos ajenos enlazan a MusicBrainz (release-group, noopener, ≥ 44 px; «${r.nombre.slice(0, 50)}»)`, 'X253');
       await ctx.close(); }
@@ -3591,15 +3591,14 @@ if (corre('B')) {
     const r = await p.evaluate(async () => {
       const d0 = DATOS.discos.find(d => d.fecha <= HOY && DATOS.discos.filter(x => norm(x.artista) === norm(d.artista)).length === 1), nombre = d0.artista, k = claveArtista(nombre), o = {};
       const pon = async disc => { irSeccion('novedades'); ARTISTAS.set(k, { nombre, d: [], artistas: [{ mbid: 'm', discos: [d0.id], discografia: disc }] }); ARTISTA_PROBADO.add(k); ARTISTA_LISTO.add(k); irArtista(nombre); await new Promise(x => setTimeout(x, 500));
-        const f = [...document.querySelectorAll('[data-seccion^=disco-]')], n = k => f.find(s => s.dataset.seccion === 'disco-' + k)?.querySelector('.ver-todo').textContent.match(/\d[\d.,]*/)[0].replace(/\D/g, '');
-        return { filas: document.querySelectorAll('.discografia li').length, tipos: f.map(s => s.dataset.seccion.slice(6)).join(), n: n('album'), otros: n('otro'),
-          cien: /100 primeros/.test(document.querySelector('#contenido').textContent), nuestro: document.querySelectorAll(`#contenido .tarjeta[data-id="${CSS.escape(d0.id)}"], #contenido .discografia li[data-id="${CSS.escape(d0.id)}"]`).length }; };
+        const boton = document.querySelector('.toda-discografia a'), n = boton?.textContent.replace(/\D/g, ''), filas = document.querySelectorAll('.discografia li').length, nuestro = document.querySelectorAll(`#contenido .tarjeta[data-id="${CSS.escape(d0.id)}"]`).length;
+        boton?.click(); await new Promise(x => setTimeout(x, 400)); const tipo = k => document.querySelector(`[data-disco-tipo="${k}"] .d-cuenta`)?.textContent;
+        return { n, filas, nuestro, abre: document.querySelector('[data-disco-tipo][aria-pressed=true]')?.dataset.discoTipo, dentro: document.querySelectorAll('.discografia li').length, album: tipo('album'), otros: tipo('otro'), cien: /100 primeros/.test(document.querySelector('#contenido').textContent) }; };
       const varios = (n, x) => Array.from({ length: n }, (_, i) => ({ a: String(1990 + i % 30), t: `${x.sec || x.tipo} ${i}`, ...x }));
       o.metal = await pon([...varios(17, { tipo: 'Album' }), ...varios(905, { tipo: 'Album', sec: ['Live'] }), { a: '2026', t: d0.titulo, tipo: 'Album', sec: ['Live'], id: d0.id }, ...varios(5, { tipo: 'Album', sec: ['Soundtrack'] })]);
-      document.querySelector('[data-seccion=disco-otro] .ver-todo')?.click(); await new Promise(x => setTimeout(x, 400)); o.tras = [...document.querySelectorAll('.discografia li')].map(l => l.dataset.clase).join();
       o.ep = await pon(varios(3, { tipo: 'EP' })); return o; });
-    comprobar(r.metal.tipos === 'album,directo,otro' && r.metal.n === '17' && r.metal.otros === '5' && !r.metal.cien && r.metal.nuestro === 1 && r.tras === 'otro,otro,otro,otro,otro', `N9.529: con 17 álbumes y 906 directos salen filas de ${r.metal.tipos}, los álbumes con ${r.metal.n}, «Otros» ${r.metal.otros}, sin el aviso de los 100 y con nuestro directo a la vista (${r.metal.nuestro})`, 'X304');
-    comprobar(r.ep.tipos === 'ep' && r.ep.filas === 3, `N9.529: un artista que solo tiene EP enseña la fila «${r.ep.tipos}» con sus ${r.ep.filas} discos`, 'X304');
+    comprobar(r.metal.n === '928' && !r.metal.filas && r.metal.nuestro === 1 && r.metal.abre === 'album' && r.metal.dentro === 17 && r.metal.album === '17' && r.metal.otros === '5' && !r.metal.cien, `N9.529 y mensaje 552: con 928 discos (casi todos directos) solo sale el nuestro y un botón que dice ${r.metal.n}; dentro se abre en «${r.metal.abre}» con ${r.metal.dentro}, «Otros» ${r.metal.otros}, sin el aviso de los 100`, 'X304');
+    comprobar(r.ep.n === '3' && r.ep.abre === 'ep' && r.ep.dentro === 3, `N9.529: la discografía de quien solo tiene EP se abre en «${r.ep.abre}» con sus ${r.ep.dentro} discos`, 'X304');
     await ctx.close();
   }
   // X305 (N9.533): si falla una descarga se dice, se puede reintentar y lo demás se sigue pidiendo

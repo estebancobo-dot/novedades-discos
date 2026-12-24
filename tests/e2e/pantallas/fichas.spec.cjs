@@ -26,7 +26,7 @@ test('el disco y el artista tienen el mismo esquema y accesos directos a cada pa
     for (let i = 0; i < n; i++) { const b = page.locator(`${raiz} .saltos button`).nth(i); await b.click(); await expect.poll(() => page.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return r.top >= 40 && r.top < innerHeight * .9; }), `${raiz}: ${await b.innerText()}`).toBe(true); await page.evaluate(s => (s === '#ficha' ? document.querySelector('#ficha') : window).scrollTo(0, 0), raiz); } };
   const d = datos.top.find(x => x.portada && x.n_resenas > 3);
   await page.goto('./#disco=' + d.id); await page.locator('#ficha .f-cuerpo:not([aria-busy]) #fOir').waitFor(); const disco = await mide('#ficha'); await salta('#ficha');
-  await page.goto('about:blank'); await page.goto('./?artista=Metallica'); await page.locator('.discografia.carril').first().waitFor(); const artista = await mide('#contenido'); await salta('#contenido');
+  await page.goto('about:blank'); await page.goto('./?artista=Metallica'); await page.locator('.toda-discografia').waitFor(); const artista = await mide('#contenido'); await salta('#contenido');
   expect(disco.orden || !isMobile).toBe(true); expect(artista.orden).toBe(true);
   for (const k of ['nombre', 'boton', 'seguir', 'flecha', ...(isMobile ? ['fondo'] : [])]) expect.soft(artista[k], k).toBe(disco[k]);
   if (isMobile) { await expect(page.locator('.cab-fila')).toBeHidden(); expect((await page.locator('.pagina-barra').boundingBox()).height).toBeLessThanOrEqual(56); await page.locator('#buscarPagina').click(); await expect(page.locator('#q')).toBeFocused(); }
@@ -106,20 +106,20 @@ test('ficha entera: ningún título pegado a lo de debajo y ninguna explicación
 
 // N9.641 y N9.642 (mensaje 547): secciones distintas en cada página, un buscador en medio y partes sin nada
 test('disco y artista: las mismas partes, el mismo aire, ninguna vacía y sin buscador en medio', async ({ page, datos }) => {
-  const mide = () => page.evaluate(() => { const l = [...document.querySelectorAll('.parte, [data-seccion=artista-discos], [data-seccion^=disco-]')].filter(x => x.offsetParent), c = l.map(x => x.getBoundingClientRect());
+  const mide = () => page.evaluate(() => { const l = [...document.querySelectorAll('.parte, [data-seccion=artista-discos]')].filter(x => x.offsetParent), c = l.map(x => x.getBoundingClientRect());
     return { n: l.length, sinTitulo: l.filter(x => x.firstElementChild.tagName !== 'H2').length, vacias: l.filter(x => x.children.length < 2 || x.offsetHeight - x.children[0].offsetHeight < 30).map(x => x.dataset.seccion),
       aires: [...new Set(c.slice(1).map((r, i) => Math.round(r.top - c[i].bottom)))], letra: [...new Set(l.map(x => { const e = getComputedStyle(x.querySelector('h2')); return e.fontFamily + e.fontSize; }))], buscador: !!document.querySelector('#contenido [data-disco-q]') }; });
   await page.goto('./#disco=' + datos.top.find(x => x.portada && x.n_resenas > 3).id); await page.locator('#ficha .f-cuerpo:not([aria-busy]) #fOir').waitFor(); await page.waitForLoadState('networkidle'); const disco = await mide();
-  await page.goto('about:blank'); await page.goto('./?artista=Metallica'); await page.locator('.discografia.carril').first().waitFor(); await page.waitForLoadState('networkidle'); const artista = await mide();
+  await page.goto('about:blank'); await page.goto('./?artista=Metallica'); await page.locator('.toda-discografia').waitFor(); await page.waitForLoadState('networkidle'); const artista = await mide();
   expect(disco.n).toBeGreaterThan(4); expect(artista.n).toBeGreaterThan(4);
   for (const m of [disco, artista]) expect.soft(m).toMatchObject({ sinTitulo: 0, vacias: [], buscador: false, aires: [40] });
   expect(artista.letra).toEqual(disco.letra); expect(disco.letra).toHaveLength(1);
 });
 
 test('la discografía entera es otra pantalla y «atrás» vuelve al mismo sitio del artista', async ({ page }) => {
-  await page.goto('./?artista=Metallica'); const ver = page.locator('[data-seccion="disco-directo"] .ver-todo'); await ver.scrollIntoViewIfNeeded(); await page.waitForLoadState('networkidle');
-  const alto = await page.evaluate(() => scrollY); await ver.click(); await expect(page.locator('[data-disco-q]')).toBeVisible(); await expect(page.locator('.artista-cab')).toHaveCount(0); await expect(page).toHaveURL(/dtipo=directo/);
-  expect(await page.evaluate(() => scrollY)).toBe(0); await expect(page.locator('.discografia li')).toHaveCount(60);
+  await page.goto('./?artista=Metallica'); const ver = page.locator('.toda-discografia a'); await ver.scrollIntoViewIfNeeded(); await page.waitForLoadState('networkidle');
+  const alto = await page.evaluate(() => scrollY); await ver.click(); await expect(page.locator('[data-disco-q]')).toBeVisible(); await expect(page.locator('.artista-cab')).toHaveCount(0); await expect(page).toHaveURL(/dtipo=album/);
+  expect(await page.evaluate(() => scrollY)).toBe(0); await page.locator('[data-disco-tipo="directo"]').click(); await expect(page.locator('.discografia li')).toHaveCount(60);
   await page.reload(); await expect(page.locator('[data-disco-tipo="directo"]')).toHaveAttribute('aria-pressed', 'true');
   await page.goBack(); await expect(page.locator('.artista-cab')).toBeVisible(); await expect.poll(async () => Math.abs(await page.evaluate(() => scrollY) - alto)).toBeLessThan(4);
 });
@@ -129,4 +129,12 @@ test('un disco que aún no ha salido no ofrece buscarlo en los servicios ni comp
   const id = await page.evaluate(() => DATOS.discos.find(d => d.fecha > HOY && !d.n_resenas)?.id); test.skip(!id, 'hoy no hay ninguno en la portada');
   await page.goto('./#disco=' + id); await page.locator('#ficha[open]:not([aria-busy]) .f-cuerpo').waitFor(); await page.waitForLoadState('networkidle');
   await expect(page.locator('#ficha .enlaces a.busqueda')).toHaveCount(0); await expect(page.locator('#fCritica')).toHaveCount(0); await expect(page.locator('#ficha .f-sin-nota')).toHaveCount(0);
+});
+
+test('mensaje 552 · en la página del artista solo están los discos que tenemos; el resto no sale ni pide sus portadas hasta pulsar el botón', async ({ page }) => {
+  const pedidas = []; page.on('request', r => { if (/coverartarchive\.org/.test(r.url())) pedidas.push(r.url()); });
+  await page.goto('./?artista=Metallica'); const boton = page.locator('.toda-discografia a'); await boton.scrollIntoViewIfNeeded(); await page.waitForLoadState('networkidle');
+  await expect(page.locator('.discografia li')).toHaveCount(0); expect(pedidas).toEqual([]);
+  expect(await page.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta')].every(x => POR_ID[x.dataset.id]))).toBe(true); expect((await boton.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await boton.click(); await expect(page.locator('.discografia li').first()).toBeVisible(); await expect.poll(() => pedidas.length).toBeGreaterThan(0);
 });

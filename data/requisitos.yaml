@@ -1196,7 +1196,7 @@ requisitos:
   comprobaciones:
   - web:X23
 - id: X24
-  texto: 'En la página de un artista, los discos que tenemos van juntos y primero, sin repetirse abajo; en su discografía entera llevan una marca de color'
+  texto: 'En la página de un artista, los discos que tenemos van juntos, sin repetirse y sin mezclarse con los que no tenemos; en su discografía entera llevan una marca de color'
   origen: data/peticiones.yaml (Q084)
   capa: web
   comprobaciones:
@@ -2168,7 +2168,7 @@ requisitos:
   comprobaciones:
   - web:X303
 - id: X304
-  texto: "La discografía sale en una fila por tipo (álbumes, EP, directos, recopilatorios y otros), cada una con su total real; nadie sale vacío"
+  texto: "En la página del artista solo salen los discos que tenemos; su discografía entera está detrás de un botón que dice cuántos son, y se abre en el primer tipo que tenga: nadie sale vacío (mensaje 552)"
   origen: data/tareas.yaml (N9.529)
   capa: web
   comprobaciones:
