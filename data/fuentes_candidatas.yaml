@@ -1,6 +1,6 @@
 # Fuentes especializadas propuestas y probadas (K6, 6-dic-2026; petición Q008: «5 fuentes más por familia»).
 # Cada una se probó con el lector: robots.txt, si responde y si sus titulares traen artista y título.
-# resultado: activada (ya está en data/fuentes.yaml, campo `id`) | descartada (con el motivo comprobado).
+# resultado: activada (campo `id`: está en data/fuentes.yaml o, si solo da reseñas, en busqueda_inversa de data/config.yaml) | descartada (con el motivo comprobado).
 # La comprobación fuentes_por_familia suma, por familia, las fuentes activas y las descartadas con motivo.
 candidatas:
   # --- folk

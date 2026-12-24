@@ -94,6 +94,7 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, ho
     indice, sin = leer("indice.json"), leer("sin.json")
     rehacer = pesadas(carpeta, indice, int(pc["lados"][0]), int(pc["pequena_max_bytes"]))
     cola = cola_del_anio(discos, anios, {k: v for k, v in indice.items() if k not in rehacer}, sin, hoy, int(pc.get("reintento_dias", 60)))
+    cola += sorted(rehacer - set(cola) - set(sin))             # las de discos que ya no están en la lista: la ficha del artista las sigue enseñando
     r = {"hechas": 0, "sin": 0, "fallos": 0, "parado": None}
     motivos: collections.Counter = collections.Counter()      # mensaje 513: el registro decía «88 fallos» sin decir de qué
     lados, calidad = tuple(pc["lados"]), int(pc["calidad"])

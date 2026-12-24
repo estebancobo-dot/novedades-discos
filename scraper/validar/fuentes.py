@@ -27,7 +27,7 @@ def fuentes_estado(c):
 def fuentes_por_familia(c):
     """R15 (K6): 5 fuentes especializadas por familia. Cuentan las activas y las candidatas ya probadas y descartadas con
     su motivo (data/fuentes_candidatas.yaml: robots.txt, 403, 404, sin artista y título…): buscar y proponer es el encargo
-    (Q008). Fallo si una candidata «activada» no está en fuentes.yaml, o una «descartada» no trae su motivo."""
+    (Q008). Fallo si una candidata «activada» no se usa en ningún sitio, o una «descartada» no trae su motivo."""
     minimo = int(c.umb.get("fuentes_min_por_familia", 5))
     cuenta, probadas = Counter(), Counter()
     for f in c.fuentes.values():
@@ -36,11 +36,12 @@ def fuentes_por_familia(c):
         for fam in ([f.get("familia")] + [f.get("familia_sin_subgenero")]):
             if fam in c.tax_datos["familias"]:
                 cuenta[fam] += 1
-    mal = []
+    mal, bi = [], c.config.get("busqueda_inversa") or {}
+    usadas = set(c.fuentes) | {f["id"] for k in ("solo_titulares", "por_mapa") for f in bi.get(k) or []}      # estas dan reseñas, no discos: no cuentan como fuente de su familia
     for x in ((_leer_yaml("data/fuentes_candidatas.yaml") or {}).get("candidatas") or []):
         if x["resultado"] == "activada":
-            if x.get("id") not in c.fuentes:
-                mal.append(f"{x['nombre']}: dice activada pero «{x.get('id')}» no está en fuentes.yaml")
+            if x.get("id") not in usadas:
+                mal.append(f"{x['nombre']}: dice activada pero «{x.get('id')}» no está en fuentes.yaml ni en busqueda_inversa (config.yaml)")
         elif x["resultado"] == "descartada":
             if not x.get("motivo"):
                 mal.append(f"{x['nombre']}: descartada sin motivo")

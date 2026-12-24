@@ -69,6 +69,8 @@ def test_el_perfil_de_color_se_aplica_y_no_viaja_y_las_ya_copiadas_con_el_se_reh
     mala.write_bytes(mala.read_bytes() + b"0" * 500_000)
     r = copiar(str(tmp_path), DISCOS, ["2025"], PC, nav, HOY)
     assert r["hechas"] == 1 and A in nav.pedidas[-1] and mala.stat().st_size < PC["pequena_max_bytes"]
+    mala.write_bytes(mala.read_bytes() + b"0" * 500_000)          # 24-dic: quedó una en portadas-2026 porque su disco ya no está en la lista
+    assert copiar(str(tmp_path), [], ["2025"], PC, nav, HOY)["hechas"] == 1 and mala.stat().st_size < PC["pequena_max_bytes"]
 
 
 def test_un_bloqueo_para_y_un_404_se_apunta(tmp_path):
