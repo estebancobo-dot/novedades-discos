@@ -1,15 +1,50 @@
 """N9.643: las listas de fin de año, cada una con su medio, su título, su género y su fichero. Reglas en data/listas_fin_de_anio.yaml."""
 from __future__ import annotations
 
+import difflib
 import json
 import os
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 
 from ..ficheros import escribir
+from ..util import clave_nombre, normalizar
 from .comun import clave_archivo
 from .portadas import con_tono
 from .resenas import _clave_disco, listas_por_medio
+
+
+class DeLaWeb:
+    """El disco nuestro que es cada entrada de una lista, aunque la lista lo escriba de otra manera (N9.665): el mismo título con parte del artista («Robert Plant with
+    Suzi Dian» y «Robert Plant») o el mismo artista con el título casi igual («Eight» y «Ei8ht»), nunca si cambia un número."""
+
+    def __init__(self, discos: list[dict], parecido: float = 0.8):
+        self.parecido, self.exacto, self.titulo, self.artista = parecido, {}, defaultdict(list), defaultdict(list)
+        for d in discos:
+            a, t = _clave_disco(d.get("artista"), d.get("titulo"))
+            self.exacto[a, t] = d
+            self.titulo[t].append((self._nombres(d.get("artista")), d))
+            self.artista[clave_nombre(d.get("artista"))].append((clave_nombre(d.get("titulo")), d))
+
+    @staticmethod
+    def _nombres(artista) -> set:
+        return {*re.sub(r"\W", " ", normalizar(artista or "")).split()} - {"the", "and", "with", "feat", "x"}
+
+    def __call__(self, artista: str, titulo: str, anio: str = "") -> dict | None:
+        a, t = _clave_disco(artista, titulo)
+        if d := self.exacto.get((a, t)):
+            return d
+        vale = lambda d: not anio or abs(int((d.get("fecha") or anio)[:4]) - int(anio)) <= 1
+        nombres = self._nombres(artista)
+        if len(t) > 1 and nombres:
+            for suyos, d in self.titulo.get(t, ()):
+                if suyos and (suyos <= nombres or nombres <= suyos) and vale(d):
+                    return d
+        n, numeros = clave_nombre(titulo), re.compile(r"\d+")
+        for otro, d in self.artista.get(clave_nombre(artista), ()):
+            if min(len(n), len(otro)) >= 4 and vale(d) and difflib.SequenceMatcher(None, n, otro).ratio() >= self.parecido and (numeros.findall(n) == numeros.findall(otro) or not (numeros.search(n) and numeros.search(otro))):
+                return d
+        return None
 
 
 def partes(nombre: str, cfg: dict) -> dict:
@@ -98,6 +133,18 @@ def quitar_repetidas(listas: dict, discos: list[dict], cfg: dict) -> int:
     return sum(map(len, todas.values()))
 
 
+def apuntar_en_discos(listas: dict, discos: list[dict]) -> int:
+    """N9.665: cada disco lleva todas las listas en las que sale, también las que lo escriben de otra manera. Devuelve cuántos discos ganan alguna."""
+    nuestros, ganan = DeLaWeb(discos), set()
+    for anio, entradas in listas.items():
+        for e in entradas.values():
+            d = nuestros(e["artista"], e["titulo"], anio)
+            if d and (faltan := [n for n in e.get("listas") or [] if n not in (d.get("listas_anuales") or [])]) and abs(int((d.get("fecha") or anio)[:4]) - int(anio)) <= 1:
+                d["listas_anuales"] = [*(d.get("listas_anuales") or []), *faltan]
+                ganan.add(d["id"])
+    return len(ganan)
+
+
 def _escribir_lista(dir_listas: str, nombre: str, ficha: dict, discos: list, suyos: list) -> None:
     """`d`: sus discos ([artista, título, id si está en la web, en cuántas listas (solo en la suma)]); `x`: los que están, como en el índice, para pintar sus tarjetas sin pedir nada más."""
     d = [[a, t, x["id"] if x else "", *resto] if x or resto else [a, t] for (a, t, *resto), x in zip(discos, suyos)]
@@ -105,11 +152,11 @@ def _escribir_lista(dir_listas: str, nombre: str, ficha: dict, discos: list, suy
         json.dump({**ficha, "n": len(d), "h": sum(map(bool, suyos)), "d": d, "x": con_tono([x for x in suyos if x])}, f, ensure_ascii=False, separators=(",", ":"))
 
 
-def _sumas(dir_listas: str, anio: str, entradas: dict, nuestros: dict, cfg: dict) -> list[str]:
+def _sumas(dir_listas: str, anio: str, entradas: dict, nuestros: DeLaWeb, cfg: dict) -> list[str]:
     """Los discos que salen en más listas: de todas (<año>-suma.json) y de cada familia, de los que se sabe (<año>-suma-<familia>.json). Devuelve las familias que tienen."""
     tope, minimo, de = int(cfg.get("suma", 100)), int(cfg.get("suma_minimo", 8)), {"todas": []}
     for e in sorted((e for e in entradas.values() if len(e.get("listas") or []) > 1), key=lambda e: (-len(e["listas"]), e["artista"].lower(), e["titulo"].lower())):
-        x = nuestros.get(_clave_disco(e["artista"], e["titulo"]))
+        x = nuestros(e["artista"], e["titulo"], anio)
         for f in dict.fromkeys(["todas", *((x or e).get("familias") or [])]):
             de.setdefault(f, []).append(((e["artista"], e["titulo"], len(e["listas"])), x))
     hay = [f for f, l in de.items() if l and (f == "todas" or len(l) >= minimo)]
@@ -121,13 +168,13 @@ def _sumas(dir_listas: str, anio: str, entradas: dict, nuestros: dict, cfg: dict
 
 def ficheros_listas(dir_listas: str, listas: dict, indice: list[dict], cfg: dict) -> dict[str, int]:
     """data/listas/<año>.json (el índice: cada lista con cuatro portadas) y data/listas/<año>-<lista>.json (sus discos). Devuelve {año: nº de listas}."""
-    nuestros = {_clave_disco(x["artista"], x["titulo"]): x for x in indice}
+    nuestros = DeLaWeb(indice)
     cuantas = {}
     for anio, entradas in listas.items():
         ls, vistos, usadas = [], set(), Counter()
         for li in listas_por_medio(entradas):
             p = partes(li["n"], cfg)
-            suyos = [nuestros.get(_clave_disco(*d[:2])) for d in li["d"]]
+            suyos = [nuestros(*d[:2], anio) for d in li["d"]]
             hay = [x for x in suyos if x]
             fam = genero(p, Counter(f for x in hay for f in x.get("familias") or []), len(hay), cfg)
             k = base = clave_archivo(li["n"])[:80]      # la misma cuenta hace la web para ir de un disco a la lista (claveLista)

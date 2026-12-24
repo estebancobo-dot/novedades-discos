@@ -37,6 +37,7 @@ recogida:
   # N9.586: `reparar_desde: <commit de la rama datos>` recupera una sola vez lo que una puesta al día haya pisado (python -m scraper.fusion).
   incremental_exige_candidatos: true   # N9.300: --incremental sin candidatos previos falla con aviso (false = pasa a completa)
   descubrir_en_listas_anuales: true   # las listas de fin de año del año en curso también aportan discos
+  listas_de_cualquier_genero: true    # N9.665 (mensaje 597): y entran aunque no sean de nuestros géneros (sin familia); siguen fuera EP, reediciones, recopilatorios y otros idiomas
   # MusicBrainz: si un disco no aparece, se vuelve a buscar pasados N días.
   dias_reintento_musicbrainz: *mb_dias        # P3: sale de `caducidad.musicbrainz` (arriba)
   creditos_por_ejecucion: 300         # N9.100: discos ya completados a los que se piden los créditos (productor, músicos) una vez; tope por carga
@@ -622,6 +623,11 @@ validacion:
   resenas_conocidos_min: 3          # discos con nota de Metacritic (Wikipedia): al menos 3 reseñas…
   resenas_conocidos_min_pct: 90     # …en el 90 % de ellos (4-dic)
   datos_max_dias: 8                 # P8: la última recogida no puede tener más de 8 días
+  # N9.665 (mensaje 597): los discos de las listas de lo mejor desde ese año están en la web, salvo los apartados por una regla del usuario; se admite max_pct de los que nadie fecha
+  discos_de_las_listas:
+    desde: 2025
+    max_pct: 5
+    motivos_validos: '(?i)\bEP\b|SINGLE|reedición|reissue|Compilation|recopilatorio|idioma|alfabeto|Live\b|directo|Mixtape|Remix|Soundtrack|banda sonora|Demo\b|no es nuevo|no es un disco|fuera de la ventana|demasiado lejos|tipo excluido|descartado a mano'
   famosos_min_pct: 95               # R43: discos conocidos de nuestros géneros (listas de Wikipedia) presentes
   # R43: un disco conocido apartado por una regla del usuario no cuenta como perdido (sí se lista aparte)
   famosos_motivos_validos: '(?i)\bEP\b|SINGLE|reedición|Compilation|recopilatorio|idioma [a-z]{3}|Live\b|directo|fuera de la ventana'

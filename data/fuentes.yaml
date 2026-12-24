@@ -1115,7 +1115,7 @@ fuentes:
   texto:
     marcas: {"b, strong": ["**", "**"]}
   patrones:
-    - '^\s*(?:\d+\.\s*)?\*\*(?P<artista>[^–*\n]{2,60}?)\s+–\s+(?P<titulo>[^*\n]{1,100}?)\.?\*\*'
+    - '^\s*(?:\d+\.\s*)?\*\*(?P<artista>[^–*\n]{2,60}?)\s+–\s+(?P<titulo>[^*\n]{1,100}?)(?:\s+\([^)*\n]*\))?\.?\*\*'      # detrás del título, el sello entre paréntesis
 
 - id: scm_esenciales
   nombre: Saving Country Music – Essential Albums
@@ -1317,6 +1317,7 @@ fuentes:
   web: https://www.rootsmusicreport.com
   familia: blues
   rol: lista_anual
+  anio_dudoso: true             # lo más radiado del año: lleva también discos del anterior (N9.665)
   lector: texto
   con_puesto: numerado          # el chart numera cada fila (N4.22)
   discos_por_lista: 50
@@ -1334,6 +1335,7 @@ fuentes:
   web: https://www.rootsmusicreport.com
   familia: country
   rol: lista_anual
+  anio_dudoso: true             # lo más radiado del año: lleva también discos del anterior (N9.665)
   lector: texto
   con_puesto: numerado          # el chart numera cada fila (N4.22)
   discos_por_lista: 50
@@ -1349,6 +1351,7 @@ fuentes:
   web: https://www.rootsmusicreport.com
   familia: folk
   rol: lista_anual
+  anio_dudoso: true             # lo más radiado del año: lleva también discos del anterior (N9.665)
   lector: texto
   con_puesto: numerado          # el chart numera cada fila (N4.22)
   discos_por_lista: 50
@@ -1364,6 +1367,7 @@ fuentes:
   web: https://www.rootsmusicreport.com
   familia: country
   rol: lista_anual
+  anio_dudoso: true             # lo más radiado del año: lleva también discos del anterior (N9.665)
   lector: texto
   con_puesto: numerado          # el chart numera cada fila (N4.22)
   discos_por_lista: 50
@@ -1379,6 +1383,7 @@ fuentes:
   web: https://www.rootsmusicreport.com
   familia: blues
   rol: lista_anual
+  anio_dudoso: true             # lo más radiado del año: lleva también discos del anterior (N9.665)
   lector: texto
   con_puesto: numerado          # el chart numera cada fila (N4.22)
   discos_por_lista: 50

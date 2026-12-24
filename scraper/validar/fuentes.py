@@ -506,6 +506,33 @@ def listas_anuales(c):
 
 
 @comprobacion
+def discos_de_las_listas(c):
+    """N9.665 (mensaje 597): cada disco de una lista de lo mejor del año, desde el primer año de la web, está en ella o apartado por una regla (EP, reedición, otro idioma…)."""
+    from ..web.listas import DeLaWeb
+    u = c.umb.get("discos_de_las_listas") or {}
+    listas = _leer(c.rutas.get("listas_anuales", "data/listas_anuales.json"), None)
+    if not listas or not c.discos or not u:
+        return R("sin_datos")
+    en_web, apartados, valido = DeLaWeb(c.discos), DeLaWeb(c.descartados), re.compile(u["motivos_validos"])
+    total, con_regla, faltan = 0, Counter(), []
+    for anio in sorted(a for a in listas if int(a) >= int(u["desde"])):
+        for e in listas[anio].values():
+            total += 1
+            if en_web(e["artista"], e["titulo"], anio):
+                continue
+            motivo = (apartados(e["artista"], e["titulo"], anio) or {}).get("motivo") or "sin rastro"
+            if m := valido.search(motivo):
+                con_regla[m.group(0).lower()] += 1
+            else:
+                faltan.append(f"{anio} · {e['artista']} – {e['titulo']}: {motivo}")
+    if not total:
+        return R("sin_datos")
+    pct = round(100 * len(faltan) / total, 1)
+    return R("fallo" if pct > float(u["max_pct"]) else "ok", len(faltan), f"de {total} discos de las listas, {total - len(faltan) - sum(con_regla.values())} están en la web, {sum(con_regla.values())} "
+             f"apartados por una regla ({', '.join(f'{k}: {n}' for k, n in con_regla.most_common(6))}) y {len(faltan)} faltan ({pct} %, tope {u['max_pct']} %)", faltan)
+
+
+@comprobacion
 def anios_por_plantilla(c):
     """Cargar otro año debe ser cambiar un número: ninguna fuente con un año escrito a mano en sus direcciones."""
     con_anio = [(f, u) for f in c.fuentes.values() if f.get("activa", True) for u in f.get("urls", [])

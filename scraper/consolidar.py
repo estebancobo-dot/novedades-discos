@@ -32,6 +32,11 @@ def _fecha(s: str | None) -> dt.date | None:
         return None
 
 
+def _dia(d: dict) -> dt.date | None:
+    """La fecha con la que se compara con otro disco: ninguna si solo se sabe el año por una lista de fin de año (N9.665)."""
+    return None if d.get("fecha_origen") == "lista" else _fecha(d.get("fecha"))
+
+
 def _unir_lista(a: list, b: list) -> list:
     vistos, out = set(), []
     for x in a + b:
@@ -53,8 +58,8 @@ def fusionar(base: dict, otro: dict) -> dict:
     for k, v in otro.items():
         if res.get(k) in (None, "", [], {}) and v not in (None, "", [], {}):
             res[k] = v
-    if not base.get("fecha_exacta") and otro.get("fecha_exacta"):
-        res["fecha"], res["fecha_exacta"], res["fecha_origen"] = otro["fecha"], True, otro.get("fecha_origen")
+    if not base.get("fecha_exacta") and (otro.get("fecha_exacta") or base.get("fecha_origen") == "lista" and otro.get("fecha")):
+        res["fecha"], res["fecha_exacta"], res["fecha_origen"] = otro["fecha"], bool(otro.get("fecha_exacta")), otro.get("fecha_origen")
     if "requiere_subgenero" in base and "requiere_subgenero" in otro:         # N9.586: basta con que una de las dos venga de una fuente de género
         res["requiere_subgenero"] = bool(base["requiere_subgenero"] and otro["requiere_subgenero"])
     pm = [x for x in (base.get("primera_mencion"), otro.get("primera_mencion")) if x]
@@ -235,7 +240,7 @@ def _unir_variantes(discos: list[dict], umbral: float, dias: int, dias_identico:
                 a, b = lista[i], lista[j]
                 if a is None or b is None or a is b or dudoso[j] or canon(a.get("titulo")).startswith("untitled"):
                     continue
-                fa, fb = _fecha(a.get("fecha")), _fecha(b.get("fecha"))
+                fa, fb = _dia(a), _dia(b)
                 entre = abs((fa - fb).days) if fa and fb else None
                 dos_fichas = a.get("mbid") and b.get("mbid") and a["mbid"] != b["mbid"]
                 if not (_dos_fichas_del_mismo(a, b, entre, equivalentes) if dos_fichas else _mismos_nombres(a.get("artista"), b.get("artista"))):
@@ -322,7 +327,7 @@ def fecha_por_resenas(d: dict, dias: int = 30, max_dias: int = 400) -> dict:
 
 
 def _cerca(d: dict, q: dict, dias: int) -> bool:
-    fa, fb = _fecha(d.get("fecha")), _fecha(q.get("fecha"))
+    fa, fb = _dia(d), _dia(q)
     return not (fa and fb) or abs((fa - fb).days) <= dias
 
 
@@ -364,7 +369,7 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
         quedan = []
         for d in grupo:
             for i, q in enumerate(quedan):
-                fa, fb = _fecha(d.get("fecha")), _fecha(q.get("fecha"))
+                fa, fb = _dia(d), _dia(q)
                 entre = abs((fa - fb).days) if fa and fb else None
                 identico = canon(d.get("titulo"), equivalentes).replace(" ", "") == canon(q.get("titulo"), equivalentes).replace(" ", "")
                 cerca = entre is None or entre <= (dias_identico if identico else dias)

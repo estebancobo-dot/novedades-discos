@@ -22,7 +22,12 @@ PROPIAS = {*FECHA, *IDENTIDAD, "id", "estado", "requiere_subgenero", "fuentes", 
 
 def de_relleno(d: dict) -> bool:
     """N9.593: MusicBrainz y Deezer ponen el 1 de enero cuando solo saben el año."""
-    return (d.get("fecha") or "")[5:] == "01-01" and d.get("fecha_origen") in ("musicbrainz", "deezer")
+    return (d.get("fecha") or "")[5:] == "01-01" and d.get("fecha_origen") in ("musicbrainz", "deezer", "lista")
+
+
+def dia_de_la_lista(d: dict) -> bool:
+    """N9.665: un disco que solo sale en listas de fin de año llevaba como fecha el día en que se publicó la lista (diciembre): no dice cuándo salió."""
+    return d.get("fecha_origen") == "reseña" and not d.get("resenas") and bool(d.get("fuentes")) and all(x.get("rol") == "lista_anual" for x in d["fuentes"])
 
 
 def seguridad_fecha(d: dict) -> int:
@@ -33,6 +38,8 @@ def seguridad_fecha(d: dict) -> int:
 
 
 def conviene_fecha_nueva(nuevo: dict, viejo: dict, hoy: dt.date) -> bool:
+    if dia_de_la_lista(viejo):
+        return bool(nuevo.get("fecha"))
     n, v = seguridad_fecha(nuevo), seguridad_fecha(viejo)
     if n != v:
         return n > v
