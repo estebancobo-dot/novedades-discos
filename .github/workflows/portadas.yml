@@ -1,9 +1,11 @@
 name: Portadas del día
 
-# N9.481: solo a mano desde el 22-dic (mensaje 484): nada arranca solo hasta que la web esté terminada; el horario se repone en N9.562. Si quedan portadas que la web pide a sitios ajenos (lentos), lanza «semanal.yml» solo con las fases portadas y web. No recoge discos ni
+# N9.481: cada noche (horario repuesto el 24-dic, N9.562), si quedan portadas que la web pide a sitios ajenos (lentos), lanza «semanal.yml» solo con las fases portadas y web. No recoge discos ni
 # lee fuentes, tiene cola propia (no para ni espera a una carga grande) y publica al terminar. Si no hay nada que copiar, no hace nada.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "19 2 * * *"
 
 permissions:
   contents: read

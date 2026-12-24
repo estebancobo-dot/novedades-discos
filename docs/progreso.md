@@ -3,10 +3,11 @@
 **Qué sigue:** `python -m scraper.tareas --siguiente`. Enseña la tarea, qué documento leer antes y cómo se comprueba. La lista entera, en orden, está en `docs/tareas.md`.
 
 **Mensaje 558 (24-dic): el usuario da la web por buena; lo que venga son mejoras futuras.** Aceptado y cerrado: N9.611 a N9.618, N9.629 a N9.632 y N9.634. N9.633 y N9.635 siguen abiertas: no llegan a sus cifras. Queda: los dueños de los sellos (N9.644), el tag
-`fase1-candidata` en `main` y `fase1-candidata-datos` en `datos` (N9.649), y la última carga completa, que se lanza después; con ella, el tag `fase1`. Mejoras: N9.633, N9.635, N9.503, N9.572, N9.626, más reseñas (N0.27) y portadas que faltan (N9.596). Más adelante: N9.101, N9.324, N9.624 y N9.562. Seis decisiones son del usuario.
+`fase1-candidata` en `main` y `fase1-candidata-datos` en `datos` (N9.649), y la última carga completa, que se lanza después; con ella, el tag `fase1`. Mejoras: N9.633, N9.635, N9.503, N9.572, N9.626, más reseñas (N0.27) y portadas que faltan (N9.596). Más adelante: N9.101, N9.324 y N9.624. Seis decisiones son del usuario.
+
+**Mensaje 562 (24-dic):** análisis de la recogida hecho y contestado; fallos en N9.652 a N9.656. **No tocar otras fases ni este código hasta que el usuario lo vea.**
 
 **Mensaje 524 (23-dic):** no había modelo escrito. Ahora `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
-Publicadas y comprobadas en vivo el 23-dic: fotos enteras y las dos flechas de volver iguales (N9.612, N9.616).
 **Noche del 23 al 24-dic (mensaje 542: seguir solo hasta la mañana):** revisión línea a línea de la web (N9.635), una sola reserva de fotos para todas las pantallas (`02-portadas.js`), y el rediseño por página: género, sello, artista y ficha con la misma cabecera
 (foto, nombre y datos), semana y mes con flechas, buscador con artistas y sellos. Prueba `tests/e2e/huecos.cjs`: baja por las 18 pantallas a tres velocidades.
 **Mensaje 553 (24-dic):** colores y letra de los 4 estilos (N9.648; `docs/web.md`, «Aspecto»). Publicado a las 12:40 UTC y mirado en vivo. **Mensaje 556:** acabar lo que está a medias (sellos) y poner el tag `fase1-candidata` (N9.649).
@@ -49,7 +50,7 @@ Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida 
 - Estados de ánimo, fuera: solo el 1,4 % de los discos los traía (29-nov).
 - La web la valora Claude contra los requisitos; las capturas son informativas.
 - Sin servidor por ahora: no quiere crear una cuenta sin garantía de coste (21-dic). No volver a pedirla.
-- Ninguna actualización de datos arranca sola hasta que la web esté terminada (mensaje 484): fuera la semanal (19-dic), la reanudación diaria y las portadas del día (22-dic). Se reponen en N9.562. No lanzar cargas largas sin avisar.
+- Los datos se actualizan solos desde el 24-dic (mensaje 561): discos nuevos los sábados, reanudación y portadas cada día. No lanzar cargas largas sin avisar.
 - Documentos: quedarse solo con los que valen y se usan; mover o borrar el resto (22-dic).
 - El robot se identifica con la dirección del repositorio, nunca con un correo. La biografía, por la API de Wikipedia.
 - R&B y vaporwave se quedan como están hasta que decida (N9.425).

@@ -15,24 +15,25 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 
 ### Fases, en orden (`data/fases.yaml`, orden calculado por `scraper/fases.py`)
 
-| Fase | Qué hace | Segundos (carga del 21-dic, solo última pasada) |
-|---|---|---:|
-| recoger | lee las fuentes, une repetidos, busca en MusicBrainz y Bandcamp | 8.763 |
-| enriquecer | Deezer, Wikidata, Discogs, TheAudioDB | 3.429 |
-| criticas | tabla de críticas de Wikipedia | 17 |
-| busqueda_inversa | busca cada disco en los titulares de las revistas | 120-300 (estimado; falta la primera carga) |
-| clasificar | subgéneros | 25 |
-| mapear | etiquetas nuevas con Wikidata | 393 |
-| clasificar_2 | repite con las etiquetas nuevas | 28 |
-| artistas | origen, discografía, fama, parecidos, biografía | 2.283 |
-| informe | `docs/informe.md` | 4 |
-| portadas | copia imágenes a la web | 3.134 |
-| web | genera `site/` | 35 |
-| referencias | compara con otras webs | 646 |
-| validar | comprobaciones | 21 |
-| auditoria | cruza mensajes y requisitos | 1 |
+| Fase | Qué hace | Segundos, larga del 21-dic (última pasada) | Segundos, corta del 24-dic |
+|---|---|---:|---:|
+| recoger | lee las fuentes, une repetidos, busca en MusicBrainz y Bandcamp | 8.763 | 678 |
+| enriquecer | Deezer, Wikidata, Discogs, TheAudioDB | 3.429 | 97 |
+| criticas | tabla de críticas de Wikipedia | 17 | 15 |
+| busqueda_inversa | busca cada disco en los titulares de las revistas | 120-300 (estimado; falta la primera carga) | 43 |
+| clasificar | subgéneros | 25 | 47 |
+| mapear | etiquetas nuevas con Wikidata | 393 | 1 |
+| clasificar_2 | repite con las etiquetas nuevas | 28 | 1 |
+| artistas | origen, discografía, fama, parecidos, biografía | 2.283 | 247 |
+| sellos | ficha de cada sello (país, años, dueño, logotipo) | — | 3 |
+| informe | `docs/informe.md` | 4 | 5 |
+| portadas | copia imágenes a la web | 3.134 | 117 |
+| web | genera `site/` | 35 | 56 |
+| referencias | compara con otras webs | 646 | 31 |
+| validar | comprobaciones | 21 | 41 |
+| auditoria | cruza mensajes y requisitos | 1 | 1 |
 
-- `informe`, `portadas`, `referencias` y `auditoria` no son críticas: si fallan se apunta un aviso, la carga sigue y **no se reintentan** al reanudar.
+- `artistas`, `sellos`, `informe`, `portadas`, `referencias` y `auditoria` no son críticas: si fallan se apunta un aviso, la carga sigue y **no se reintentan** al reanudar.
 - Añadir una fase = un módulo con `main()` + una entrada en `data/fases.yaml` + su contrato en `data/contratos.yaml`.
 - Añadir una entidad (por ejemplo, sellos) = una entrada en `data/entidades.yaml`; usa la tabla genérica `entidad` del almacén. Hoy no hay ninguna.
 
@@ -43,6 +44,8 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 - Una carga a medias se puede reanudar durante 7 días desde la última reanudación.
 - «Hecha» significa solo que el estado lo dice. No hay huella: si cambia el código entre pasadas, lo ya hecho no se repite (pendiente en N9.477).
 
+- **Saltarse una fase** (analizado el 24-dic, N9.651): se nombran las que sí se quieren con `fases=` (las demás se dan por hechas y se usa lo guardado); en la línea de órdenes, `--desde=` sigue desde una. `modo=recalcular` son las 7 fases que no salen a internet a leer revistas. No hay «todas menos una» (N9.655).
+
 ### Cortes y reanudación (`scraper/punto_control.py`)
 1. GitHub corta un trabajo a las 6 h; el nuestro tiene 355 min y la carga se para sola a los 310 (`persistencia.limite_carga_min`).
 2. El orquestador recibe TERM y lo pasa a la fase. La fase vacía lo que haya **registrado** (`registrar`, `registrar_guardado`; tope 20 s) y sale con 75. Si en 90 s no sale, se la mata.
@@ -51,7 +54,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 5. El mismo punto de control se sube cada 30 min y al empezar cada fase. Al cerrar una fase se sube todo.
 6. El workflow se relanza solo, hasta 4 veces, con los mismos parámetros. En la carga real tardó 3-4 minutos en volver a empezar.
 - **Regla al tocar una fase**: fichero nuevo que cueste rehacer → `registrar_guardado` en el código **y** `fichero:<clave>` en `contratos.yaml`.
-- Prueba de referencia: `tests/test_corte_reanudacion.py` (TERM y KILL en las 14 fases, con fases de juguete y el orquestador real).
+- Prueba de referencia: `tests/test_corte_reanudacion.py` (TERM y KILL en todas las fases, con fases de juguete y el orquestador real).
 
 ### Dónde se guarda cada cosa de verdad
 
@@ -65,7 +68,6 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | Tablas de discos, candidatos y descartados | `data/almacen_datos.db` | **no**: se rehace desde los JSON en cada máquina |
 | Web generada | `site/` en `datos`; se vuelve a generar al publicar | sí |
 
-- `config.yaml:363` dice que `almacen_datos.db` viaja en la caché de Actions. **Es falso**: el tar solo lleva `cache/http` y `cache/lecturas`.
 - Doble escritura (`almacen.doble_escritura: true`): manda el JSON. Usan el almacén recoger, enriquecer, criticas, busqueda_inversa y clasificar; las demás leen JSON.
 - Migraciones numeradas en `almacen.py` (versión 5). Una migración publicada no se edita: se añade otra.
 - Los `.db-wal`, `.nuevo` y `.viejo` nunca van a git. Un fichero de más de 95 MB se aparta y se sube el resto.
@@ -76,8 +78,8 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 
 | Workflow | Cuándo | Qué |
 |---|---|---|
-| `semanal.yml` | solo a mano hasta que la web esté terminada (N9.562) | `incremental` (lo normal), `recalcular` (reglas nuevas sobre lo ya leído, sin ir a las revistas), `reanudar`, `humo` y `completa` (pide `motivo` si ya hay discos), con `fases`, `solo`, `fechas` |
-| `portadas.yml` | solo a mano (N9.562) | si faltan portadas propias, lanza `semanal` con `fases=portadas,web` |
+| `semanal.yml` | sábados 05:23 (recogida); cada día 04:47 (reanudar) | `incremental` (lo normal), `recalcular` (reglas nuevas sobre lo ya leído, sin ir a las revistas), `reanudar`, `humo` y `completa` (pide `motivo` si ya hay discos), con `fases`, `solo`, `fechas` |
+| `portadas.yml` | cada día 02:19 | si faltan portadas propias, lanza `semanal` con `fases=portadas,web` |
 | `vigilante.yml` | cada día 07:23 | datos viejos (8 días), carga a medias (36 h), volcado viejo (14 días), caché llena (70 %), fallos nuevos; comenta en la petición #30 |
 | `volcados.yml` | domingo 06:41 | construye los índices del volcado de MusicBrainz |
 | `universo.yml` | día 8, 03:17 | cuenta cuántos discos existen de nuestros géneros |
@@ -87,13 +89,13 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | `aviso.yml` | cuando termina un workflow | comentario en la petición #30 |
 | `respaldo.yml` | al acabar una carga y a mano | copia de `data/` y `docs/` de `datos` en una Release; quedan las 3 últimas |
 
-- **No hay recogida automática.** La semanal se quitó el 19-dic por decisión del usuario; los datos nuevos llegan cuando alguien lanza una carga. El vigilante avisa a los 8 días.
+- La recogida es sola, los sábados (repuesta el 24-dic, mensaje 561). El vigilante avisa a los 8 días.
 - Colas: `datos` (una carga detrás de otra, hasta 100 esperando), `portadas`, `humo`, `publicar`.
 - Lanzar siempre con `ref=main`: la caché de Actions solo se ve desde la misma rama o la principal.
 - `modo=humo` prueba todas las fases con pocos datos en menos de 25 min y guarda en `datos-humo`.
 
 ### Cómo se completan los datos
-**Quién lo hace.** El workflow `semanal.yml` de GitHub, sin sesión de Claude. La carga con discos nuevos **se lanza a mano**; cada día se reanuda sola la que quede a medias y cada noche se copian las portadas que falten.
+**Quién lo hace.** El workflow `semanal.yml` de GitHub, sin sesión de Claude. La carga con discos nuevos sale sola cada sábado; cada día se reanuda sola la que quede a medias y cada noche se copian las portadas que falten.
 
 **Discos nuevos:**
 1. `recoger` lee las fuentes. En modo incremental solo relee las últimas 3 semanas (`dias_relectura_incremental: 21`); en la completa, toda la ventana. Une repetidos, busca el disco en MusicBrainz y Bandcamp y aplica las reglas. Lo apartado queda en `data/descartados.json` con su motivo.
@@ -108,9 +110,6 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 
 ### Cifras reales de la última carga completa
 - Del 21-dic 15:23 al 22-dic 04:43: **13 h 20 min**, con tres reanudaciones. 30.207 unidades en recoger; 12.065 llamadas de red y 1.040 de caché **en las últimas pasadas**; 41 respuestas 304.
-- La anterior (13 y 14-dic): 28.034 s y 41.111 llamadas de red.
-- El 20-dic, el 63 % de los intentos a MusicBrainz no tuvo buena respuesta y el índice local resolvió el 27,9 % de las búsquedas.
-- Fuentes que marcan la duración de la lectura: radar_deezer, louderthanwar, psychedelicbaby y radar_musicbrainz.
 
 ### Decisiones tomadas y lo que se probó y no sirvió
 - **Orquestador propio.** Descartados Airflow, Dagster, Prefect, Kestra, Luigi, Snakemake, dlt, DVC, Hamilton y Dagger: piden servidor o estado propio, y el límite es el ritmo de las webs, no el orquestador.
@@ -193,7 +192,7 @@ Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o un
 
 ### Cuándo corre
 - En cada carga grande, tras `informe` y antes de `web`. No es crítica: si falla, la web sigue.
-- `portadas.yml`, ahora solo a mano (el horario se quitó hasta que la web esté terminada, N9.562): si en la portada de inicio publicada quedan 5 o más fotos de fuera, lanza `semanal.yml` con
+- `portadas.yml`, cada noche: si en la portada de inicio publicada quedan 5 o más fotos de fuera, lanza `semanal.yml` con
   `fases=portadas,web`, que tiene cola propia. No lo hace si una carga grande ya pasó de `clasificar_2` (reescribirían los mismos ficheros).
 - El 22-dic: 4.908 s en la ejecución suelta y 3.134 s dentro de la carga.
 
@@ -314,20 +313,8 @@ reseñas» se puso cuando el tope era de 500 y no se quitó al subirlo a 6.000.
 - **Peticiones** (`validar.py:2262`): salen «cumplida» si todos sus requisitos están en verde. No mira sus tareas.
 - Comparación con la carga anterior del mismo tipo: avisa si algo cambia más del 30 % (`validar.py:2274`).
 
-**Resultado de hoy**: 317 bien, 11 avisos, 8 fallos y 13 sin comprobar. Los 8 fallos:
+El resultado de la última carga está en `docs/validacion.md` (se escribe solo).
 
-| Requisito | Causa | Qué hacer |
-|---|---|---|
-| R5 reediciones | 3 grabaciones antiguas con «(Remastered, Live On Broadcasting)» en el título (Tom Petty 2, Judas Priest 1) | tarea nueva 2 |
-| R19 robots.txt | ReGen Magazine prohíbe leerla desde el 21-dic y sigue encendida | N9.499 |
-| R26 reseñas | 31,3 % de discos con reseña (mínimo 30, bien), pero 49,8 % solo salen de avisos automáticos (máximo 40) y diciembre de 2025 va bajo en 5 familias | N0.27; el máximo del 40 lo decide el usuario |
-| J6 discografías | 3 artistas con 100 filas justas sin decir que están cortadas; la caducidad se junta (74 % de los parecidos en una semana) | tareas de `artistas.md` |
-| D4 artistas que sigues | la prueba en navegador falló con los datos de la carga | sin comprobar; mirar en la siguiente ejecución |
-| U10 velocidad | Lighthouse da 95 (bien); falla la parte del navegador (`web.mjs:205-245`, primera pantalla ya pintada o índice de inicio). La prueba se cambió el 22-dic a las 05:47 y 06:00, después de esta validación | mirar en la siguiente ejecución |
-| P9 mensajes | faltan por apuntar 303, 353 y 354 | N9.521 f |
-| P15 términos | busca `data/revision_terminos.csv`, que nunca existió; los términos sí están en `data/terminos.yaml` (72 fuentes, 0 problemas) | N9.521 b |
-
-La lista de N9.489 (17 requisitos) está vieja: C1, J4, R30, R31, R42, X102, X132, X133 y X135 ya están en verde, igual que P41; R44 está en aviso.
 
 **Trampas conocidas**
 - Un aviso no es un verde: una petición con un requisito en aviso sale «pendiente».

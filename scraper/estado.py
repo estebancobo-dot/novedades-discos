@@ -149,7 +149,7 @@ def texto_estado(val: dict, pipeline: dict | None, tareas: list[dict], fases_ord
     else:
         fin = (pipeline or {}).get("fin", "")
         L.append(f"- Nada. Último proceso de datos terminado el {fin[:16].replace('T', ' ') or '—'} UTC. "
-                 "El siguiente se lanza a mano (cada día se retoma solo lo que quede a medias).")
+                 "El siguiente, solo, el sábado (cada día se retoma lo que quede a medias).")
     L += ["", "## Qué falta para terminar", ""] + lineas_tareas(tareas) + [""]
     rojos = [(i, r) for i, r in req.items() if r.get("estado") == "fallo"]
     L += ["## Qué está mal ahora mismo", ""]

@@ -81,7 +81,7 @@ Escrito solo el hoy (proceso y validación: `python -m scraper.estado`). Última
 - **Fases de la web**: \n
 ## En marcha
 
-- Nada. Último proceso de datos terminado el — UTC. El siguiente se lanza a mano (cada día se retoma solo lo que quede a medias).
+- Nada. Último proceso de datos terminado el — UTC. El siguiente, solo, el sábado (cada día se retoma lo que quede a medias).
 
 ## Qué falta para terminar
 
