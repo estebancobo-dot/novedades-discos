@@ -3640,14 +3640,14 @@ if (corre('B')) {
   // X310 (N9.473): tema claro u oscuro elegido a mano, con la barra del navegador del mismo color, guardado y puesto antes de pintar
   {
     const ctx = await ctxN9(412, { colorScheme: 'dark' }), p = await ctx.newPage(); await listoN9(p);
-    const ver = () => p.evaluate(() => { const m = [...document.querySelectorAll('meta[name=theme-color]')].find(x => matchMedia(x.media).matches), v = getComputedStyle(document.documentElement).getPropertyValue('--fondo').trim();
-      return { barra: m.content, fondo: v, bien: m.content === v, sel: document.querySelector('#tema').value }; });
+    const ver = () => p.evaluate(() => { const m = [...document.querySelectorAll('meta[name=theme-color]')].find(x => matchMedia(x.media).matches), r = getComputedStyle(document.documentElement), de = n => r.getPropertyValue(n).trim();
+      return { barra: m.content, fondo: de('--fondo'), claro: de('--c-fondo'), oscuro: de('--o-fondo'), pagina: getComputedStyle(document.body).backgroundColor, bien: m.content === de('--cab'), sel: document.querySelector('#tema').value }; });
     const elegir = async v => { if (!await p.locator('#aspecto').isVisible()) await p.click('#abrirAspecto'); await p.selectOption('#tema', v); return ver(); };
     const auto = await ver(), claro = await elegir('light'); await p.reload({ waitUntil: 'commit' });
     const antes = await p.waitForFunction(() => document.body && getComputedStyle(document.body).backgroundColor).then(h => h.jsonValue());
     await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS); await p.waitForTimeout(300); const tras = await ver();
     await p.emulateMedia({ colorScheme: 'light' }); const oscuro = await elegir('dark'), vuelta = await elegir('auto');
-    comprobar(auto.fondo === '#111111' && auto.bien && claro.fondo === '#ffffff' && claro.bien && antes === 'rgb(255, 255, 255)' && tras.fondo === '#ffffff' && tras.sel === 'light' && oscuro.fondo === '#111111' && oscuro.bien && vuelta.fondo === '#ffffff' && vuelta.bien,
+    comprobar(auto.claro !== auto.oscuro && auto.fondo === auto.oscuro && auto.bien && claro.fondo === auto.claro && claro.bien && antes === claro.pagina && antes !== auto.pagina && tras.fondo === auto.claro && tras.sel === 'light' && oscuro.fondo === auto.oscuro && oscuro.bien && vuelta.fondo === auto.claro && vuelta.bien,
       `N9.473: tema del móvil ${auto.fondo}, «Claro» ${claro.fondo} (barra ${claro.barra}), al recargar ${antes}, «Oscuro» ${oscuro.fondo} (barra ${oscuro.barra}) y vuelta al del móvil ${vuelta.fondo}`, 'X310');
     await ctx.close();
   }

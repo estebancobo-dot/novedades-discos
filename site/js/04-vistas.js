@@ -184,7 +184,7 @@ function filaRanking(d, i) {
     <span class="t-img"><span class="puesto">${i + 1}</span><span class="portada">${portadaHTML(d, false, i || VISTA !== "rejilla" ? tamanosVista() : TAMANOS_HEROE)}</span></span>
     <span class="r-texto"><b class="r-titulo"${LE()}>${esc(d.titulo)}</b><span class="r-artista"${LE()}>${esc(d.artista)}</span>
       <span class="r-nota">${cajaNota(d)}<small>${t("resenas.n", { n: d.n_notas || d.n_resenas })}</small>${d.listas?.length ? ` <small>${t("mejores.en_listas", { n: d.listas.length })}</small>` : ""}</span>
-      <span class="r-meta">${fechaDisco(d)}${estilo ? " · " + esc(estilo) : ""}</span>
+      <span class="r-meta">${fechaDisco(d)}${estilo ? ` · <span class="r-genero">${esc(estilo)}</span>` : ""}</span>
       ${imprescindible(d) ? ETIQUETA_IMPRESCINDIBLE() : ""}${VISTA !== "rejilla" ? extraLista(d) : ""}</span>
   </button></li>`;
 }
