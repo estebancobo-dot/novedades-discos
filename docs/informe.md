@@ -442,11 +442,11 @@ Errores y su causa:
 | Burning Minds / Art of Melody Music – lanzamientos (AOR, melodic rock, westcoast) | ✅ funciona | 1 | 4 | — | 4 | 3 |
 | Folking.com – reseñas (folk) | ✅ funciona | 12 | 9 | — | 231 | 90 |
 
-MusicBrainz: 496 consultas. Bandcamp: 5 páginas. Peticiones totales: 952.
+MusicBrainz: 317 consultas. Bandcamp: 0 páginas. Peticiones totales: 441.
 
 Menciones (titulares sin artista/título claros): 300 leídas, 213 con pareja y 87 sin pareja (29 % descartadas). Solo informa: no cambia qué se decide.
 
-Carga 51514912101-1 · rama main.
+Carga 51606240916-1 · rama main.
 
 ## Descartes
 
