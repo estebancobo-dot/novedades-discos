@@ -50,12 +50,13 @@ function heroe(d) {
 // ordena calculando la clave de cada disco una sola vez: calcularla en cada comparación paraba la web hasta 7 s con todo el catálogo (N9.635)
 function porClave(ds, clave, comparar) { const k = new Map(ds.map(d => [d, clave(d)])); return ds.sort((a, b) => comparar(k.get(a), k.get(b), a, b)); }
 const tarjetas = ds => ds.map(d => tarjeta(d)).join("");
+const marcaLista = id => MI_LISTA[id] ? `<span class="lista-badge" role="img" title="${t("lista.en_mi_lista")}" aria-label="${t("lista.en_mi_lista")}"></span>` : "";
 function tarjeta(d, tamanos = tamanosVista(), extra = "") {
   const estilo = estiloDe(d);
   const resenas = d.n_resenas ? ` · ${t("resenas.n", { n: d.n_resenas })}` : "";
   return `<button class="tarjeta${tamanos === TAMANOS_HEROE ? " con-ambiente" : ""}" data-id="${esc(d.id)}"${d.nota != null ? ` data-nota="${d.nota}"` : ""}${d.portada ? " data-portada" : ""}${tonoDe(d, tamanos === TAMANOS_HEROE)}>
     <div class="t-img"><div class="portada">${portadaHTML(d, false, tamanos)}</div>${marcaTipo(d)}${d.destacado ? `<span class="t-dest" role="img" aria-label="${esc(t("tarjeta.destacado"))}" title="${esc(t("tarjeta.destacado"))}">★<span class="txt"> ${t("tarjeta.destacado")}</span></span>` : ""}
-      ${MI_LISTA[d.id] ? `<span class="lista-badge" role="img" title="${t("lista.en_mi_lista")}" aria-label="${t("lista.en_mi_lista")}"></span>` : ""}</div>
+      ${marcaLista(d.id)}</div>
     <div class="t-texto"><div class="t-titulo"${LE()}>${esc(d.titulo)}</div>
     <div class="t-artista"${LE()}>${esc(d.artista)}</div>
     <div class="t-meta">${cajaNota(d)}${puntosInteres(d)}<span class="t-fecha-res">${fechaDisco(d)}${resenas}</span></div>${estilo ? `<div class="t-estilo">${esc(estilo)}</div>` : ""}${VISTA === "lista" || VISTA === "grande" ? extraLista(d) : ""}${extra}</div>

@@ -17,7 +17,8 @@ test('filtrar por género y nota, abrir un disco y volver: mismos filtros y mism
   await toca(page.locator('#familias button').filter({ hasText: /^Metal$/ })); await toca(page.locator('#abrirFiltros'));
   await toca(page.locator('#panel [data-linea=nota] > summary')); await toca(page.locator('#panel button').filter({ hasText: /^8\+$/ })); await toca(page.locator('#aplicar')); await expect(page.locator('#panel')).toBeHidden();
   const activos = page.locator('#activos'); await expect(activos).toContainText('8'); expect(toques()).toBe(5);
-  const t = page.locator('#contenido [data-id]').nth(5); await t.scrollIntoViewIfNeeded(); const id = await t.getAttribute('data-id'), alto = await page.evaluate(() => scrollY);
+  const t = page.locator('#contenido [data-id]').nth(5); await t.evaluate(e => e.scrollIntoView({ block: 'center' })); await expect.poll(() => enPantalla(t)).toBe(true);      // (en WebKit, scrollIntoViewIfNeeded no se mueve hacia un trozo sin dibujar; el navegador sí)
+  const id = await t.getAttribute('data-id'), alto = await page.evaluate(() => scrollY);
   await t.click(); await expect(page.locator('#fichaTitulo')).toBeVisible(); await page.goBack(); await expect(page.locator('#ficha')).toBeHidden();
   await expect(activos).toContainText('8'); await expect.poll(async () => Math.abs(await page.evaluate(() => scrollY) - alto)).toBeLessThan(4);
   await expect.poll(() => enPantalla(page.locator(`#contenido [data-id="${id}"]`).first())).toBe(true);

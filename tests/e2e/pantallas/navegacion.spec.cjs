@@ -77,3 +77,22 @@ test('al salir de la portada no se vuelve a pedir ninguna foto', async ({ page }
   await preparar(page); await page.goto('./'); await lista(page); await quieto(page); const pedidas = []; page.on('request', r => { if (r.resourceType() === 'image') pedidas.push(r.url()); });
   await page.evaluate(() => guardarFoto()); await page.waitForTimeout(500); expect(pedidas).toEqual([]); expect(await page.evaluate(() => localStorage.getItem('nd:foto')?.length)).toBeGreaterThan(1000);
 });
+
+test('guardar un disco desde una lista larga solo pone su marca: ni una tarjeta se rehace, y al quitarlo desaparece', async ({ page }) => {
+  await preparar(page); await page.goto('./?familia=country'); await lista(page); await bajar(page, 4000); const antes = await sitio(page);
+  await page.evaluate(() => { window.VIEJAS = [...document.querySelectorAll('#contenido .tarjeta')]; }); const marcas = page.locator('#contenido .lista-badge');
+  for (const cuantas of [1, 0]) {
+    await abrirDisco(page); await page.locator('#fGuardar').click(); await page.locator('#ficha .f-cerrar').click(); await expect(page.locator('#ficha')).toBeHidden(); await expect(marcas).toHaveCount(cuantas);
+    expect(await page.evaluate(() => VIEJAS.every(x => x.isConnected))).toBe(true); expect((await sitio(page)).id).toBe(antes.id);
+  }
+  await page.evaluate(() => document.querySelector('#mas').click()); await expect.poll(() => page.evaluate(() => document.querySelectorAll('#contenido .tarjeta').length > VIEJAS.length)).toBe(true); expect(await page.evaluate(() => VIEJAS.every(x => x.isConnected))).toBe(true);
+});
+
+test('dos «atrás» seguidos, sin esperar a que se cierre la ficha: ninguno se pierde', async ({ page }) => {
+  await preparar(page); await page.goto('./?orden=mejor&anio=2025'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido .ranking-disco, #contenido .tarjeta'));
+  const abre = async () => { await page.locator('#contenido .tarjeta[data-id], #contenido .ranking-disco').filter({ visible: true }).first().click(); await expect(page.locator('#ficha')).toBeVisible(); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); };
+  await abre(); const disco = page.url(); await page.locator('#fichaArtista').click(); await expect(page.locator('.a-nombre')).toBeVisible(); await expect(page.locator('.a-cargando')).toHaveCount(0); await abre();
+  await page.evaluate(() => { addEventListener('popstate', () => history.back(), { once: true }); history.back(); });
+  await expect.poll(() => page.url()).toBe(disco); await page.waitForTimeout(700); expect(page.url()).toBe(disco); await expect(page.locator('#ficha')).toBeVisible();
+  await page.goBack(); await expect(page.locator('#ficha')).toBeHidden(); expect(page.url()).not.toContain('#disco');
+});

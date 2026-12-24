@@ -110,11 +110,17 @@ function focoEncabezado() {
 }
 // N9.94 (F7): el cambio de pantalla (sección, artista, «atrás») es un fundido de 140 ms en lugar de un corte; sin navegador compatible, con «menos movimiento» o
 // se hace al instante.
+// El navegador hace el cambio cuando ha preparado el fundido, y en un móvil lento tarda: si antes llega otro paso, el que esperaba se termina primero (N9.616:
+// con dos «atrás» seguidos el segundo encontraba abierta la ficha que se estaba cerrando y se perdía)
+let CAMBIO_PENDIENTE = null;
+const terminarCambio = () => CAMBIO_PENDIENTE?.();
 function conTransicion(fn) {
+  terminarCambio();
   const ok = document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!ok) { fn(); return; }
-  try { document.startViewTransition(fn).ready.catch(() => {}); }      // si otra la adelanta, el navegador la salta y avisa con un rechazo: no es un error
-  catch (e) { fn(); }
+  const cambio = CAMBIO_PENDIENTE = () => { if (CAMBIO_PENDIENTE === cambio) { CAMBIO_PENDIENTE = null; fn(); } };
+  try { document.startViewTransition(cambio).ready.catch(() => {}); }      // si otra la adelanta, el navegador la salta y avisa con un rechazo: no es un error
+  catch (e) { cambio(); }
 }
 function irArtista(nombre) {
   nuevoPaso();

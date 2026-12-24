@@ -338,6 +338,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       abrirFicha(decodeURIComponent(m[1]));
     }
     addEventListener("popstate", e => {
+      terminarCambio();
       if (VOLVIENDO_CAPA) { VOLVIENDO_CAPA = false; PASOS = e.state?.app || 0; escribirURL(); return; }      // se cerró una hoja con su botón: debajo está todo igual
       if (CAPA) { const { cerrar } = CAPA; CAPA = null; cerrar(); }      // y sigue: si en la hoja se eligió algo, se vuelve a lo de antes
       const vuelta = VOLVIENDO; VOLVIENDO = false;

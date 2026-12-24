@@ -250,7 +250,18 @@ function htmlRelacionadosDe(parecidos, mismos, d) {
 
 let FOCO_ORIGEN = false;
 let FIRMA_AL_ABRIR = "";
-const firmaLista = () => [urlEstado(), JSON.stringify(Object.entries(MI_LISTA).map(([i, x]) => [i, x.e])), Object.keys(SIGUIENDO).join(), LANG, VISTA].join("|");
+const firmaLista = () => [urlEstado(), estado.milista && JSON.stringify(Object.entries(MI_LISTA).map(([i, x]) => [i, x.e])), Object.keys(SIGUIENDO).join(), LANG, VISTA].join("|");
+let GUARDADOS_AL_ABRIR = "";
+const guardadosAhora = () => Object.keys(MI_LISTA).join();
+// N9.635: guardar o quitar un disco solo cambia su marca en la tarjeta; fuera de Mi música la lista no se rehace (con cientos de discos a la vista eran cientos de tarjetas por una marca)
+function ponerMarcas() {
+  if (GUARDADOS_AL_ABRIR === guardadosAhora()) return;
+  for (const c of document.querySelectorAll("#contenido .tarjeta[data-id]")) {
+    const b = c.querySelector(".lista-badge"); if (!!b === !!MI_LISTA[c.dataset.id]) continue;
+    if (b) b.remove(); else c.querySelector(".t-img")?.insertAdjacentHTML("beforeend", marcaLista(c.dataset.id));
+  }
+  if (VISTAS.actual) VISTAS.actual.ver = VISTAS.ver;      // sigue al día: «ver más» y volver no la rehacen
+}
 // N9.77/N9.102-4.11: cerrar la ficha es un fundido corto (View Transitions, con respaldo y sin animación si hay «menos movimiento»; ver conTransicion)
 // el detalle de un disco y su portada grande, antes de abrirlo (la dirección de la grande viene en el detalle: hay que esperarlo)
 const adelantarFicha = d => Promise.resolve(d._detalle || cargarDetalle(d)).then(() => { const u = urlGrande(d.portada_grande); if (u) prepararFoto({ src: u }); }).catch(() => {});
@@ -263,7 +274,7 @@ function alCerrarFicha() {
   if (FICHA_EN_HISTORIAL) { FICHA_EN_HISTORIAL = false; if (location.hash.includes("disco=")) { VOLVIENDO = true; history.back(); } }
   else if (location.hash) history.replaceState({ app: PASOS }, "", location.pathname + location.search);
   // N9.94 (F4): si desde la ficha no cambió nada de lo que enseña la lista (ni Mi lista, ni a quién sigues, ni la dirección) no se repinta: «Atrás» deja la lista tal cual
-  if (!fuera && !(FIRMA_AL_ABRIR && FIRMA_AL_ABRIR === firmaLista() && $("#contenido .tarjeta, #contenido [data-id]"))) pintar();
+  if (!fuera && !(FIRMA_AL_ABRIR && FIRMA_AL_ABRIR === firmaLista() && $("#contenido .tarjeta, #contenido [data-id]"))) pintar(); else if (!fuera) ponerMarcas();
   // N8.5: la lista vuelve al ÚLTIMO disco visto (el navegador devolvía el foco, y con él la pantalla, al primero que se abrió;
   // y «atrás» restaura el scroll de antes de abrir): se recoloca ya y otra vez cuando el navegador ha terminado
   const vistoId = FICHA_ABIERTA;
@@ -298,10 +309,11 @@ function abrirEsqueleto(dlg, id, d) {
 }
 const unFotograma = () => new Promise(r => { const t = setTimeout(r, 120); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); r(); }, 0)); });
 async function abrirFicha(id) {
+  terminarCambio();
   const dlg = $("#ficha");
   if (!dlg.open) {
     FOCO_ORIGEN = !!document.activeElement?.closest?.("[data-id]");          // N9.22: si la ficha se abrió desde una tarjeta o fila, al cerrarla el foco vuelve a ella
-    LISTA_AL_ABRIR = urlEstado(); FIRMA_AL_ABRIR = firmaLista();            // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha
+    LISTA_AL_ABRIR = urlEstado(); FIRMA_AL_ABRIR = firmaLista(); GUARDADOS_AL_ABRIR = guardadosAhora();            // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha
     NAV_FICHA = [...new Set([...document.querySelectorAll("#contenido [data-id]")].map(x => x.dataset.id))];
   }
   let d = POR_ID[id];
