@@ -17,10 +17,11 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 
 | Fase | Qué hace | Segundos, larga del 21-dic (última pasada) | Segundos, corta del 24-dic |
 |---|---|---:|---:|
+| titulares | baja los titulares nuevos de las revistas (de ellos salen discos) | — | — |
 | recoger | lee las fuentes, une repetidos, busca en MusicBrainz y Bandcamp | 8.763 | 678 |
 | enriquecer | Deezer, Wikidata, Discogs, TheAudioDB | 3.429 | 97 |
 | criticas | tabla de críticas de Wikipedia | 17 | 15 |
-| busqueda_inversa | busca cada disco en los titulares de las revistas | 120-300 (estimado; falta la primera carga) | 43 |
+| busqueda_inversa | busca cada disco en esos titulares | — | 43 |
 | clasificar | subgéneros | 25 | 47 |
 | mapear | etiquetas nuevas con Wikidata | 393 | 1 |
 | clasificar_2 | repite con las etiquetas nuevas | 28 | 1 |
@@ -33,7 +34,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | validar | comprobaciones | 21 | 41 |
 | auditoria | cruza mensajes y requisitos | 1 | 1 |
 
-- `artistas`, `sellos`, `informe`, `portadas`, `referencias` y `auditoria` no son críticas: si fallan se apunta un aviso, la carga sigue y **no se reintentan** al reanudar.
+- `titulares`, `artistas`, `sellos`, `informe`, `portadas`, `referencias` y `auditoria` no son críticas: si fallan se apunta un aviso, la carga sigue y **no se reintentan** al reanudar.
 - Añadir una fase = un módulo con `main()` + una entrada en `data/fases.yaml` + su contrato en `data/contratos.yaml`.
 - Añadir una entidad (por ejemplo, sellos) = una entrada en `data/entidades.yaml`; usa la tabla genérica `entidad` del almacén. Hoy no hay ninguna.
 
@@ -354,5 +355,4 @@ El resultado de la última carga está en `docs/validacion.md` (se escribe solo)
   | búsqueda | menos de 1 KB por trozo, 537 KB si entra una palabra corriente | 1.824 KB |
 
   Pesan 178 MB los datos y 34 MB las páginas para compartir; las fotos copiadas, 277 MB: lo que hay que quitar son las copias viejas (N9.548).
-  Recortar los «parecidos» que se repiten en cada ficha ahorraría unos 10 MB: no compensa.
 - **Conclusión:** género, año, orden y sellos caben sin servidor. Una búsqueda como la de Spotify y cualquier combinación de filtros sobre 20 años piden un servidor con base de datos. Se decide antes de cargar años viejos (N9.492).

@@ -216,9 +216,13 @@ document.addEventListener("load", e => { if (e.target.tagName === "IMG") revisar
 for (const d of [$("#contenido"), $("#ficha")]) new MutationObserver(revisarFotos).observe(d, { childList: true, subtree: true });
 function toast(texto) {
   const t = $("#toast"); t.textContent = texto; t.hidden = false;
-  clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2200);
+  if (t.showPopover) { t.popover = "manual"; if (t.matches(":popover-open")) t.hidePopover(); t.showPopover(); }      // encima de la ficha: es un `dialog` abierto y lo tapaba
+  clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; if (t.showPopover) t.hidePopover(); }, 2200);
 }
 async function compartir(titulo, texto, url) {
   try { if (navigator.share) { await navigator.share({ title: titulo, text: texto, url }); return; } } catch (e) { return; }
-  try { await navigator.clipboard.writeText(url); toast(t("comun.enlace_copiado")); } catch (e) { prompt(t("comun.copia_enlace"), url); }
+  copiar(url, "comun.enlace_copiado", "comun.copia_enlace");
+}
+async function copiar(texto, aviso, aMano) {      // si el navegador no deja copiar, se enseña el texto para copiarlo a mano
+  try { await navigator.clipboard.writeText(texto); toast(t(aviso, { texto })); return true; } catch (e) { prompt(t(aMano), texto); return false; }
 }

@@ -24,7 +24,7 @@ def cargar(rel):
 CONFIG = cargar("data/config.yaml")
 FUENTES = cargar("data/fuentes.yaml")
 TAX = cargar("data/taxonomia.yaml")
-LECTORES = {"texto", "rss", "wp_rest", "shopify", "sonda", "radar_musicbrainz", "radar_deezer", "radar_listenbrainz"}
+LECTORES = {"texto", "rss", "wp_rest", "shopify", "sonda", "radar_musicbrainz", "radar_deezer", "radar_listenbrainz", "titulares"}
 ROLES = {"listado", "resena", "noticia", "sello", "lista_anual", "sonda"}
 
 

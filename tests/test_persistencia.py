@@ -184,7 +184,7 @@ def test_la_fase_figura_en_curso_en_el_estado_antes_de_empezar_y_en_git(entorno,
     monkeypatch.setattr(pipeline, "_correr", correr)
     assert pipeline.main(["--git"]) == 0
     assert all(est == "en_curso" for _, est, _ in vistos)
-    assert commits[0].endswith("empieza la fase recoger"), "el primer commit es el de «empieza»"
+    assert commits[0].endswith("empieza la fase titulares"), "el primer commit es el de «empieza»"
     assert vistos[0][2] == 1, "al lanzar la primera fase ya había subido su `en_curso`"
     assert json.loads(estado.read_text())["terminada"] is True
 
@@ -193,7 +193,7 @@ def test_una_ejecucion_manual_no_pisa_la_carga_completa_a_medias(entorno, monkey
     """A4: #93 (`--fases=web`) sobrescribió el estado de una completa a medias y escribió `terminada: true`. Ahora lleva su propio fichero."""
     estado, manual = entorno
     previo = {"modo": "completa", "inicio": pipeline.ahora(), "terminada": False,
-              "fases": {"recoger": {"estado": "hecha"}, "enriquecer": {"estado": "en_curso"}}}
+              "fases": {"titulares": {"estado": "hecha"}, "recoger": {"estado": "hecha"}, "enriquecer": {"estado": "en_curso"}}}
     estado.write_text(json.dumps(previo))
     monkeypatch.setattr(pipeline, "_correr", lambda argv, espera=90: 0)
     for banderas in (["--fases=web"], ["--desde=web"], ["--solo=bpm_mejores"], ["--fechas=2026-01-01:2026-01-31"]):
@@ -214,18 +214,18 @@ def test_una_carga_de_fuentes_sueltas_cortada_por_tiempo_sigue_donde_iba(entorno
     monkeypatch.setattr(pipeline, "punto_de_control", lambda msg, p, cfg=None: True)
     correr = lambda corta: lambda argv, espera=90: llamadas.append(argv[4]) or (75 if corta and argv[4] == "scraper.portadas" else 0)
     monkeypatch.setattr(pipeline, "_correr", correr(True))
-    assert pipeline.main(pide) == 75 and llamadas[0] == "scraper.recoger" and llamadas[-1] == "scraper.portadas"
+    assert pipeline.main(pide) == 75 and llamadas[1] == "scraper.recoger" and llamadas[-1] == "scraper.portadas"
     for otro in (["--solo=louder"], [*pide, "--nueva"]):                    # otra petición, o pedir empezar de nuevo: desde el principio
         antes = manual.read_text()
         llamadas.clear()
         pipeline.main(otro)
-        assert llamadas[0] == "scraper.recoger", otro
+        assert llamadas[1] == "scraper.recoger", otro
         manual.write_text(antes)
     monkeypatch.setattr(pipeline, "_correr", correr(False))
     llamadas.clear()
     assert pipeline.main(pide) == 0 and llamadas[0] == "scraper.portadas" and "scraper.recoger" not in llamadas
     llamadas.clear()
-    assert pipeline.main(pide) == 0 and llamadas[0] == "scraper.recoger", "si ya terminó, volver a pedirlo es una carga nueva"
+    assert pipeline.main(pide) == 0 and llamadas[1] == "scraper.recoger", "si ya terminó, volver a pedirlo es una carga nueva"
 
 
 def test_parada_por_tiempo_deja_estado_parcial_codigo_75_y_la_diaria_continua(entorno, monkeypatch):
@@ -268,14 +268,14 @@ def test_term_entre_fases_tambien_es_parcial_y_no_arranca_otra_fase(entorno, mon
 
     monkeypatch.setattr(pipeline, "_correr", correr)
     assert pipeline.main([]) == 75
-    assert llamadas == ["scraper.recoger"]
+    assert llamadas == ["scraper.busqueda_inversa"]
     e = json.loads(estado.read_text())
-    assert e["fases"]["recoger"]["estado"] == "hecha" and e["parcial"] is True and not e["terminada"]
+    assert e["fases"]["titulares"]["estado"] == "hecha" and e["parcial"] is True and not e["terminada"]
 
 
 def test_un_fallo_de_fase_sigue_siendo_codigo_1(entorno, monkeypatch):
     estado, _ = entorno
-    monkeypatch.setattr(pipeline, "_correr", lambda argv, espera=90: 3)
+    monkeypatch.setattr(pipeline, "_correr", lambda argv, espera=90: 3 if argv[4] == "scraper.recoger" else 0)
     assert pipeline.main([]) == 1
     assert json.loads(estado.read_text())["fases"]["recoger"]["estado"] == "fallida"
 

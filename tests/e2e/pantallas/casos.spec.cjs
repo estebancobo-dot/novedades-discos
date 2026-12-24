@@ -48,6 +48,13 @@ test('C10 · ver lo mejor del año', async ({ page }) => {
   const { toca, toques } = await desdePortada(page); await toca(page.locator('#secciones [data-destino="mejor"]')); await expect(page.locator('.ranking-disco').first()).toBeVisible();
   await toca(page.locator('.ranking-disco').first()); await enDisco(page); expect(toques()).toBeLessThanOrEqual(TOPE('C10'));
 });
+test('la ficha copia «Artista – Álbum» de un toque y el aviso se ve encima', async ({ page }) => {
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async x => { window.copiado = x; } } }); });      // WebKit no deja leer el portapapeles en una prueba
+  const { toca } = await desdePortada(page); await toca(disco(page)); await enDisco(page); await toca(page.locator('#fCopiar'));
+  const esperado = await page.evaluate(() => { const d = POR_ID[document.querySelector('#ficha').dataset.id]; return `${d.artista} – ${d.titulo}`; });
+  await expect(page.locator('#toast')).toContainText(esperado); expect(await page.evaluate(() => window.copiado)).toBe(esperado);
+  expect(await page.evaluate(() => { const t = document.querySelector('#toast'), r = t.getBoundingClientRect(); return t.matches(':popover-open') && r.x >= 0 && r.y >= 0 && r.bottom <= innerHeight && r.right <= innerWidth; }), 'el aviso no lo tapa la ficha').toBe(true);
+});
 test('C12 · compartir un disco', async ({ page }) => {
   await page.addInitScript(() => { navigator.share = async x => { window.compartido = x; }; });
   const { toca, toques } = await desdePortada(page); await toca(disco(page)); await enDisco(page); await toca(page.locator('#fCompartir'));

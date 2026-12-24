@@ -144,7 +144,7 @@ def fase_leer(c):
     leidas_f: list[int] = []                # N9.317: fuentes ya leídas (append es atómico entre hilos)
     def leer_una(f):
         huella = _huella(f, c.huella_ventana)
-        res = cargar_lectura(carpeta_lecturas, f["id"], huella, horas_lectura, float(rec.get("horas_validez_avisos", 6)))
+        res = cargar_lectura(carpeta_lecturas, f["id"], huella, 0 if f.get("releer_siempre") else horas_lectura, float(rec.get("horas_validez_avisos", 6)))
         if res is not None:
             res.detalle = (res.detalle + " (lectura guardada)").strip()
         else:

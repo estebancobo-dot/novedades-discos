@@ -1,5 +1,6 @@
 """Reseñas por revista (N0.30): solo vale un titular que nombra artista y disco enteros."""
 import datetime as dt
+import json
 
 from scraper.busqueda_inversa import _poner, coincide, es_resena
 
@@ -35,7 +36,6 @@ def test_i5_titulo_corto_y_fecha_lejana_no_valen():
 
 def test_resumen_deja_rastro_propio_con_la_identidad_de_la_carga(tmp_path, monkeypatch):
     """N9.102-1a: el resumen queda en su fichero (rama datos) y en estado_fuentes; dos ejecuciones se acumulan."""
-    import json
     from scraper import busqueda_inversa as bi
     monkeypatch.setenv("GITHUB_RUN_ID", "1")
     cfg = {"rutas": {"estado_fuentes": str(tmp_path / "ef.json"), "busqueda_inversa_resumen": str(tmp_path / "bi.json")}}
@@ -57,7 +57,6 @@ def test_el_resumen_y_la_cache_van_a_la_rama_datos():
 
 def test_n9103_31_desactivada_deja_resumen(monkeypatch, tmp_path):
     """N9.103-3.1: aunque no busque nada, data/busqueda_inversa.json existe con el motivo (antes no había rastro)."""
-    import json
     from scraper import busqueda_inversa as bi, pipeline
     cfg = {"busqueda_inversa": {"activo": False}, "rutas": {"busqueda_inversa_resumen": str(tmp_path / "bi.json"),
                                                             "estado_fuentes": str(tmp_path / "ef.json")}}
@@ -102,7 +101,6 @@ def test_las_51_direcciones_revisadas_se_clasifican_bien():
 
 def test_carga_completa_con_una_revista_que_corta_y_otra_que_falla(tmp_path, monkeypatch):
     """Una da titulares, otra pide verificación (se recuerda y no se vuelve a pedir) y otra falla por red. Lo hallado se conserva aunque la web cierre."""
-    import json
     from scraper import busqueda_inversa as B, candidatos_io
     hoy = dt.date.today().isoformat()
     cfg = B.cargar_config()
@@ -144,3 +142,51 @@ def test_carga_completa_con_una_revista_que_corta_y_otra_que_falla(tmp_path, mon
     assert not any("quieta" in u for u in pedidas)          # `sin_pedir`: ni una petición
     assert sum("corta" in u for u in pedidas) == 1 and sum("falla" in u for u in pedidas) == 2 and not any("//a.example" in u for u in pedidas)
     assert set(json.loads((tmp_path / "cache.json").read_text(encoding="utf-8"))) == {"_vetada|corta", "d0|r1", "d1|corta"}
+
+
+def test_la_fase_titulares_lee_antes_de_recoger_y_no_se_pide_dos_veces(tmp_path, monkeypatch):
+    """N9.657e: `--leer` baja los titulares sin tocar los discos; `busqueda_inversa` los aprovecha en la misma carga y solo repite la revista que falló."""
+    from scraper import busqueda_inversa as B, pipeline
+    assert [f[0] for f in pipeline.FASES][:2] == ["titulares", "recoger"] and "titulares" in pipeline.fases_no_criticas(B.cargar_config())
+    hoy = dt.date.today().isoformat()
+    cfg = B.cargar_config()
+    cfg["rutas"] = dict(cfg["rutas"], candidatos=str(tmp_path / "c.json"), estado_fuentes=str(tmp_path / "e.json"), busqueda_inversa_resumen=str(tmp_path / "bi.json"))
+    revista = lambda i: {"id": i, "nombre": i, "web": f"https://{i}.example"}
+    cfg["busqueda_inversa"] = dict(cfg["busqueda_inversa"], fuentes=[], por_mapa=[], solo_titulares=[revista("bien"), revista("falla"), revista("corta")], cache=str(tmp_path / "cache.json"),
+                                   carpeta=str(tmp_path / "ind"))
+    pedidas, caida = [], [True]
+
+    class Nav:
+        def get(self, url):
+            pedidas.append(url)
+            if "corta" in url:
+                raise B.Bloqueado("corta.example: página de verificación")
+            if "falla" in url and caida[0]:
+                raise ConnectionError("sin red")
+            posts = [{"link": url.split("/wp-json")[0] + "/review/p", "date": hoy + "T10:00:00", "title": {"rendered": "Neon Macaw &#8211; Letters to Nora"}, "excerpt": {"rendered": "Bien."}}]
+            return type("R", (), {"estado": 200, "texto": json.dumps(posts)})()
+
+    monkeypatch.setattr(B, "cargar_config", lambda: cfg)
+    monkeypatch.setattr(B, "ruta", lambda r: r)
+    monkeypatch.setattr(B, "Navegador", lambda c, r: Nav())
+    listas = lambda i: sum(f"//{i}.example" in u and "excerpt" not in u for u in pedidas)
+    assert B.main(["--leer"]) == 0 and [listas(i) for i in ("bien", "falla", "corta")] == [1, 1, 1]           # sin discos guardados todavía: lee igual
+    assert not (tmp_path / "c.json").exists() and not (tmp_path / "bi.json").exists()
+    assert [p["titular"] for p in json.loads((tmp_path / "ind" / "bien.json").read_text())["posts"]] == ["Neon Macaw – Letters to Nora"]
+    (tmp_path / "c.json").write_text(json.dumps([{"id": "d", "artista": "Neon Macaw", "titulo": "Letters to Nora", "fecha": hoy, "familias": ["metal"], "fuentes": [{"id": "x"}]}]))
+    caida[0] = False
+    assert B.main([]) == 0 and [listas(i) for i in ("bien", "falla", "corta")] == [1, 2, 1]
+    r = json.loads((tmp_path / "bi.json").read_text())["ultima"]
+    assert r["resenas_nuevas"] == 2 and r["errores"] == 0 and r["por_revista"]["bien"]["peticiones"] == 2 and "verificación" in r["por_revista"]["corta"]["motivo"]
+    cfg["busqueda_inversa"]["horas_validez"] = 0                    # otra carga, días después: se lee de nuevo
+    assert B.main(["--leer"]) == 0 and listas("bien") == 2
+
+
+def test_una_revista_que_descansa_y_la_carga_de_prueba():
+    """24-dic: seis cargas cortas en un día a las 63 revistas y cuatro pidieron verificación."""
+    from scraper import busqueda_inversa as B, humo
+    f = {"sin_pedir_hasta": dt.date(2027, 1, 23)}
+    assert B._sin_pedir(f, dt.date(2027, 1, 22)) and not B._sin_pedir(f, dt.date(2027, 1, 23)) and B._sin_pedir({"sin_pedir": True}, dt.date.today()) and not B._sin_pedir({}, dt.date.today())
+    c = B.cargar_config()
+    todas, prueba = B.revistas(c["busqueda_inversa"]), B.revistas(humo.mezclar(c, c["humo"]["config"])["busqueda_inversa"])
+    assert len(prueba) == len(c["humo"]["config"]["busqueda_inversa"]["solo"]) < 6 < len(todas) and any(x.get("mapa") for x in prueba) and any(x.get("lista") for x in prueba)

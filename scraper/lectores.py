@@ -1009,10 +1009,11 @@ LECTORES = {"texto": leer_texto, "rss": leer_rss, "wp_rest": leer_wp_rest, "sond
 
 def leer_fuente(nav: Navegador, cfg: dict, hoy: dt.date, desde: dt.date | None = None) -> ResultadoFuente:
     try:
-        if cfg["lector"] in ("radar_musicbrainz", "radar_deezer", "radar_listenbrainz"):
+        if cfg["lector"] in ("radar_musicbrainz", "radar_deezer", "radar_listenbrainz", "titulares"):
             from .config import cargar_config
             from .radar import leer_radar, leer_radar_deezer, leer_radar_listenbrainz
-            fn = {"radar_musicbrainz": leer_radar, "radar_deezer": leer_radar_deezer, "radar_listenbrainz": leer_radar_listenbrainz}[cfg["lector"]]
+            from .titulares import leer_titulares
+            fn = {"titulares": leer_titulares, "radar_musicbrainz": leer_radar, "radar_deezer": leer_radar_deezer, "radar_listenbrainz": leer_radar_listenbrainz}[cfg["lector"]]
             res = fn(nav, cfg, hoy, desde, cargar_config())
         else:
             res = LECTORES[cfg["lector"]](nav, cfg, hoy, desde)

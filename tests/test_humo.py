@@ -38,7 +38,7 @@ def test_la_configuracion_real_de_humo_es_coherente():
     h = cfg["humo"]
     pedidas = humo.validar_fuentes(fuentes, h)
     lectores = {f["lector"] for f in fuentes["fuentes"] if f["id"] in pedidas}
-    assert {"rss", "texto", "wp_rest", "radar_deezer", "radar_listenbrainz", "radar_musicbrainz", "sonda"} <= lectores
+    assert {"rss", "texto", "wp_rest", "radar_deezer", "radar_listenbrainz", "radar_musicbrainz", "sonda", "titulares"} <= lectores
     humo.aplicar_a_fuentes(fuentes, h)                                              # los ajustes apuntan a fuentes reales
     assert h["rama"].startswith("datos-humo") and h["rama"] not in humo.RAMAS_PROHIBIDAS
     assert cfg["recogida"].get("max_discos_musicbrainz", 0) == 0, "el límite de MusicBrainz es solo de humo"

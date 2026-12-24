@@ -16,7 +16,7 @@ on:
       modo:
         description: "incremental (últimas semanas); recalcular = reglas nuevas sobre lo ya leído; completa (toda la ventana, pide motivo); humo = prueba rápida de todas las fases (14 días, pocas fuentes, <25 min; datos solo en la rama datos-humo, no publica)"
         type: choice
-        options: [incremental, recalcular, completa, publicar, reanudar, humo]   # «publicar»: ya no hace nada (la publicación vive en publicar.yml); se conserva para no romper versiones antiguas de publicar-rama.yml
+        options: [incremental, recalcular, completa, reanudar, humo]
         default: incremental
       motivo:
         description: "Solo para modo=completa cuando ya hay discos leídos: por qué hace falta releerlo todo"
@@ -55,7 +55,7 @@ concurrency:
 
 jobs:
   datos:
-    if: inputs.modo != 'publicar' && inputs.modo != 'humo'
+    if: inputs.modo != 'humo'
     runs-on: ubuntu-latest
     timeout-minutes: 355          # el máximo de GitHub son 360. La carga se para sola antes (persistencia.limite_carga_min) y quedan 45 min para guardar y validar
     steps:

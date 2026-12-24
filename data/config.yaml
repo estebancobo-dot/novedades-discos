@@ -315,14 +315,14 @@ busqueda_inversa:
   # Site, Blues Matters y Angry Metal Guy (esta se lee por su feed). Fuera por robots.txt o bloqueo: Exclaim, Slant, Ghost Cult, Treble y New Noise.
   # Fuera porque casi todo son noticias: MetalSucks, Post-Punk.com, American Songwriter, Whiskey Riff y The Vinyl District.
   solo_titulares:
-    - {id: echoesanddust, nombre: "Echoes and Dust", web: "https://www.echoesanddust.com"}
+    - {id: echoesanddust, nombre: "Echoes and Dust", web: "https://www.echoesanddust.com", sin_pedir_hasta: 2027-01-23}      # las cuatro con esta fecha pidieron verificación o dieron 403 el 24-dic, tras seis cargas cortas en un día: descansan 30 días
     - {id: northerntransmissions, nombre: "Northern Transmissions", web: "https://www.northerntransmissions.com"}
     - {id: makingascene, nombre: "Making a Scene", web: "https://www.makingascene.org"}
     - {id: boolintunes, nombre: "Boolin Tunes", web: "https://boolintunes.com"}
     - {id: musicomh, nombre: "musicOMH", web: "https://www.musicomh.com"}
     - {id: firenote, nombre: "The Fire Note", web: "https://thefirenote.com", frase_quitar: '^.{0,160}?\[\d{4}\]\s*'}
-    - {id: sleepingshaman, nombre: "The Sleeping Shaman", web: "https://www.thesleepingshaman.com"}
-    - {id: narc, nombre: "NARC", web: "https://www.narcmagazine.com"}
+    - {id: sleepingshaman, nombre: "The Sleeping Shaman", web: "https://www.thesleepingshaman.com", sin_pedir_hasta: 2027-01-23}
+    - {id: narc, nombre: "NARC", web: "https://www.narcmagazine.com", sin_pedir_hasta: 2027-01-23}
     - {id: nocleansinging, nombre: "No Clean Singing", web: "https://www.nocleansinging.com"}
     - {id: everythingisnoise, nombre: "Everything Is Noise", web: "https://everythingisnoise.net"}
     - {id: velvetthunder, nombre: "Velvet Thunder", web: "https://www.velvetthunder.co.uk"}
@@ -342,7 +342,7 @@ busqueda_inversa:
     - {id: progressivesubway, nombre: "The Progressive Subway", web: "https://theprogressivesubway.com"}
     - {id: thesoundboard, nombre: "The Soundboard", web: "https://thesoundboardreviews.com"}
     - {id: joyzine, nombre: "Joyzine", web: "https://joyzine.org", secciones: {aceptan: ['^album-reviews$']}}      # aparte lleva sencillos y conciertos
-    - {id: metaltalk, nombre: "MetalTalk", web: "https://www.metaltalk.net"}
+    - {id: metaltalk, nombre: "MetalTalk", web: "https://www.metaltalk.net", sin_pedir_hasta: 2027-01-23}
     - {id: noizze, nombre: "Noizze", web: "https://noizze.co.uk"}
     - {id: igloo, nombre: "Igloo", web: "https://igloomag.com"}
     - {id: femmetal, nombre: "Femmetal", web: "https://femmetal.rocks"}
@@ -383,6 +383,7 @@ busqueda_inversa:
   por_pagina: 100
   frases_por_peticion: 50  # el resumen de las reseñas halladas (para su frase) se pide así, sin abrir cada página
   max_paginas: 80          # por revista y carga; si queda más, la siguiente carga sigue desde ahí
+  horas_validez: 12        # los titulares leídos en la fase `titulares` valen para `busqueda_inversa` de la misma carga, aunque se reanude
   vetada_dias: 30          # una web que prohíbe, bloquea o no tiene lista se deja este tiempo sin preguntar
   coincide_titulo_min_letras: 3        # un título más corto («Up», «Go») no basta para fiarse del titular
   coincide_fecha_tolerancia_dias: 200  # la reseña debe caer a ± estos días de la fecha del disco (un año si del disco solo se sabe el año)
@@ -543,7 +544,7 @@ persistencia:
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 7    # una ejecución a medias más antigua no se reanuda; cada reanudación renueva el plazo (N9.302)
   semanal_automatica: true      # N9.517: true = si la última recogida tiene más de `validacion.datos_max_dias` − 1 días, la revisión diaria lanza la semanal
-  fases_no_criticas: [artistas, sellos, informe, portadas, referencias, auditoria]   # `artistas` (N9.81-C-T-A7): si Wikidata, Deezer o ListenBrainz cortan, se para y se avisa, pero la web sale con lo que había. D.1.1/D.6.2/N9.308: si fallan se apunta el aviso y la ejecución sigue (una portada rota no para web ni validar)
+  fases_no_criticas: [titulares, artistas, sellos, informe, portadas, referencias, auditoria]   # `artistas` (N9.81-C-T-A7): si Wikidata, Deezer o ListenBrainz cortan, se para y se avisa, pero la web sale con lo que había. D.1.1/D.6.2/N9.308: si fallan se apunta el aviso y la ejecución sigue (una portada rota no para web ni validar)
   fases_recalculo: [clasificar, mapear, clasificar_2, informe, web, validar, auditoria]   # N9.477: modo=recalcular: reglas nuevas sobre lo ya leído, sin ir a las revistas (el 22-dic estas fases sumaron unos 9 min; la carga completa, más de 7 h)
   codigo_parcial: 75             # código de salida del pipeline cuando se para por tiempo (EX_TEMPFAIL): no es éxito ni fallo
   punto_control:
@@ -771,7 +772,7 @@ humo:
   ventana_dias: 14                 # recoger lee solo los últimos N días (más un mes por delante)
   max_minutos: 25                  # si la ejecución entera pasa de aquí, falla
   max_segundos_fase: {recoger: 600, enriquecer: 420, artistas: 300, portadas: 180, referencias: 240, default: 240}   # una fase que pasa de aquí se para (TERM) y cuenta como fallo
-  fuentes: [melodicrock, glide, klof, wikipedia, radar_deezer, radar_listenbrainz, radar_musicbrainz, bandcamp, pauseandplay, bandcampdaily]   # una de cada lector: rss, texto (2: revista y lista), wp_rest, radar_*, sonda
+  fuentes: [melodicrock, glide, klof, wikipedia, radar_deezer, radar_listenbrainz, radar_musicbrainz, titulares_revistas, bandcamp, pauseandplay, bandcampdaily]   # una de cada lector: rss, texto (2: revista y lista), wp_rest, radar_*, sonda
   minimo_fuentes_ok: 5             # de las anteriores, al menos estas deben quedar «ok» (una web caída un día no debe tumbar la prueba de arquitectura)
   minimos: {candidatos: 5, discos: 1}   # lo que deben haber producido recoger y clasificar
   limpiar: [candidatos, discos, descartados, almacen_datos, estado_fuentes, estado_pipeline, estado_pipeline_manual]   # claves de `rutas`: salidas anteriores que se quitan para empezar de cero
@@ -788,12 +789,13 @@ humo:
     mapear: {reintento_ninguno_maximo: 20}
     portadas: {max_por_ejecucion: 30}
     criticas_wikipedia: {max_articulos: 40}
-    busqueda_inversa: {max_paginas: 1}
+    busqueda_inversa: {max_paginas: 1, solo: [klof, joyzine, punknews, diymag]}      # una de cada clase: el 24-dic, seis pruebas seguidas a las 63 hicieron que cuatro pidieran verificación
     validacion: {max_consultas_mb: 30}                 # referencias: solo 30 consultas a MusicBrainz (cada una ~3,6 s)
   fuentes_ajustes:
     klof: {wp_rest: {max_paginas: 1}}
     radar_deezer: {max_artistas: 40, vecinos: {activo: false}}
     radar_musicbrainz: {dias_adelante: 14}
+    titulares_revistas: {dias_atras: 28, dias_adelante: 14}
     radar_listenbrainz: {dias_atras: 14, dias_adelante: 14}
 
 # Vigilante diario (scraper/vigilante.py, .github/workflows/vigilante.yml, N9.103-7.1): mira la rama `datos` y las ejecuciones sin depender
