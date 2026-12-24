@@ -715,6 +715,7 @@ portadas_anio:
   repositorios: ["2025", "2026"]
   lados: [400, 800]        # tarjeta y vista grande (Pixel 9a: 184 y 380 px × 2,6)
   calidad: 50              # AVIF: 14,7 y 46,5 KB de media en 39 portadas (22-dic)
+  pequena_max_bytes: 60000 # una de 400 px que pesa más está mal hecha y se copia otra vez (24-dic: de 15.199, las bien hechas no pasan de 48 KB; 64 llevaban dentro el perfil de la imprenta)
   intervalo: 5             # segundos entre peticiones: Cover Art Archive respondió 429 a 1,2 s tras 124 y, el 22-dic, a 3 s tras 9.322 en el mismo día
   a_la_vez: 4              # descargas sin contestar como mucho: el sitio tarda 6-7 s desde GitHub; el ritmo lo sigue marcando `intervalo`
   max_seg: 18000           # 5 h (3.600 portadas) por ejecución, una al día (N9.503); la siguiente sigue donde quedó

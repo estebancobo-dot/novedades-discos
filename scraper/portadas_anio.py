@@ -20,7 +20,7 @@ import time
 from . import candidatos_io
 from .config import RAIZ, cargar_config, ruta
 from .http import Bloqueado, EstadoHTTP, Navegador, Prohibido
-from .portadas import guardar_atomico
+from .portadas import abrir_srgb, guardar_atomico
 
 LISTAS = "data/portadas_anio.json"
 RX_CAA = re.compile(r"coverartarchive\.org/release-group/([0-9a-f-]{36})/")
@@ -43,7 +43,7 @@ def cola_del_anio(discos: list[dict], anios: list[str], hechas: dict, sin: dict,
 def copias(datos: bytes, lados: tuple[int, int], calidad: int) -> tuple[bytes, bytes, int]:
     """(pequeña, grande, lado de la grande) en AVIF, cuadradas y sin agrandar nunca la original."""
     from PIL import Image, ImageOps
-    im = Image.open(io.BytesIO(datos)).convert("RGB")
+    im = abrir_srgb(datos)
     if min(im.size) < 50:
         raise ValueError("imagen vacía")
     salida = []
@@ -53,6 +53,12 @@ def copias(datos: bytes, lados: tuple[int, int], calidad: int) -> tuple[bytes, b
         ImageOps.fit(im, (n, n), Image.LANCZOS).save(b, "avif", quality=calidad, speed=6)
         salida.append((b.getvalue(), n))
     return salida[0][0], salida[1][0], salida[1][1]
+
+
+def pesadas(carpeta: str, hechas: dict, lado: int, max_bytes: int) -> set[str]:
+    """Las ya copiadas cuya foto pequeña pesa más de lo que puede pesar una bien hecha: se vuelven a copiar encima (mientras, la web sigue con la que hay)."""
+    pesa = lambda rg: os.path.getsize(f) if os.path.exists(f := os.path.join(carpeta, "p", rg[:2], f"{rg}-{lado}.avif")) else 0
+    return {rg for rg in hechas if pesa(rg) > max_bytes}
 
 
 def color_medio(fichero: str) -> str:
@@ -86,7 +92,8 @@ def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, ho
     El ritmo y robots.txt los cumple `nav` (scraper/http.py): entre dos peticiones pasa siempre el intervalo, con cualquier número de hilos."""
     leer = lambda n: json.load(open(p, encoding="utf-8")) if os.path.exists(p := os.path.join(carpeta, n)) else {}
     indice, sin = leer("indice.json"), leer("sin.json")
-    cola = cola_del_anio(discos, anios, indice, sin, hoy, int(pc.get("reintento_dias", 60)))
+    rehacer = pesadas(carpeta, indice, int(pc["lados"][0]), int(pc["pequena_max_bytes"]))
+    cola = cola_del_anio(discos, anios, {k: v for k, v in indice.items() if k not in rehacer}, sin, hoy, int(pc.get("reintento_dias", 60)))
     r = {"hechas": 0, "sin": 0, "fallos": 0, "parado": None}
     motivos: collections.Counter = collections.Counter()      # mensaje 513: el registro decía «88 fallos» sin decir de qué
     lados, calidad = tuple(pc["lados"]), int(pc["calidad"])
