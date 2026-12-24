@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-24T15:11:37+00:00",
+ "fecha": "2026-12-24T15:23:38+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -31,9 +31,8 @@
    "ok": 3
   },
   "procesos": {
-   "ok": 17,
+   "ok": 18,
    "sin_comprobar": 2,
-   "fallo": 1,
    "aviso": 3
   },
   "publicacion": {
@@ -310,7 +309,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 25
+   "rojo_seguidas": 26
   },
   "R27": {
    "estado": "ok",
@@ -474,15 +473,14 @@
    "fase_duena": "clasificar"
   },
   "M5": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Preguntas y explicaciones no técnicas",
    "comprobaciones": [
     "sin_jerga"
    ],
    "severidad": "vigila",
-   "fase_duena": "orquestacion",
-   "rojo_seguidas": 7
+   "fase_duena": "orquestacion"
   },
   "M7": {
    "estado": "ok",
@@ -5002,8 +5000,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 264,
-   "detalle": "264 peticiones de 556 mensajes; todas con requisito",
+   "valor": 266,
+   "detalle": "266 peticiones de 559 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -5037,17 +5035,10 @@
    "ejemplos": []
   },
   "sin_jerga": {
-   "estado": "fallo",
-   "valor": 6,
+   "estado": "ok",
+   "valor": 0,
    "detalle": "textos para el usuario sin jerga técnica",
-   "ejemplos": [
-    "docs/estado.md: «workflow»",
-    "docs/estado.md: «json»",
-    "docs/estado.md: «yaml»",
-    "docs/estado.md: «pipeline»",
-    "docs/estado.md: «token»",
-    "docs/estado.md: «cron»"
-   ]
+   "ejemplos": []
   },
   "trabajo_largo_en_github": {
    "estado": "ok",
@@ -5221,9 +5212,9 @@
   }
  },
  "totales": {
-  "ok": 342,
+  "ok": 343,
   "aviso": 7,
-  "fallo": 2,
+  "fallo": 1,
   "sin_comprobar": 5
  },
  "por_severidad": {
@@ -5231,9 +5222,9 @@
    "ok": 141
   },
   "vigila": {
-   "ok": 201,
+   "ok": 202,
    "aviso": 7,
-   "fallo": 2,
+   "fallo": 1,
    "sin_comprobar": 1
   },
   "info": {
@@ -5241,9 +5232,9 @@
   }
  },
  "peticiones": {
-  "total": 264,
-  "cumplida": 176,
-  "pendiente": 61,
+  "total": 266,
+  "cumplida": 185,
+  "pendiente": 54,
   "rechazada": 1,
   "sin_comprobar": 26,
   "lista": [
@@ -5376,10 +5367,8 @@
     "id": "Q018",
     "mensaje": 2,
     "pide": "Preguntas y explicaciones sin tecnicismos",
-    "estado": "pendiente",
-    "faltan": [
-     "M5"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q019",
@@ -7007,7 +6996,6 @@
     "pide": "Saber si faltan cientos de cosas por subir y miles de portadas, y cuál es el estado; todo le sigue pareciendo horrible",
     "estado": "pendiente",
     "faltan": [
-     "N9.611",
      "N9.596"
     ]
    },
@@ -7015,66 +7003,43 @@
     "id": "Q241",
     "mensaje": 518,
     "pide": "Fotos sin cortar y rápidas; que no parpadee al recargar; navegación y accesos claros; dónde están los sellos; cabecera y filtros como en las webs que se usan; la misma organización en todas las pantallas. Y saber por qué se eligieron esos estilos, qué se prueba, qué se mira a la vista y cómo se dio por validado; y en qué se basa la organización y el estilo de cada pantalla, que no se parece a ninguna web conocida",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.612",
-     "N9.613",
-     "N9.614",
-     "N9.615",
-     "N9.611"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q242",
     "mensaje": 520,
     "pide": "Saber por qué se recortaron las fotos y por qué cambian de aspecto según la pantalla; que volver atrás lleve siempre al mismo sitio, con la flecha de la web y con la del móvil",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.612",
-     "N9.616"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q243",
     "mensaje": 521,
     "pide": "No copiar una sola web: analizar varias enteras, en línea y con las capturas enviadas, y juntar lo que tienen en común; además tracknack.com, lidarr.audio y muspy.com",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.613",
-     "N9.614",
-     "N9.617"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q244",
     "mensaje": 523,
     "pide": "Mirar también webs de referencia de otros negocios, no solo de música, para saber cómo resolver de forma óptima cada pantalla",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.613",
-     "N9.614",
-     "N9.616"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q245",
     "mensaje": 524,
     "pide": "Que haya un modelo definido antes de diseñar y programar: entidades, tipos, campos obligatorios y opcionales, relaciones, casos de uso, requisitos y flujos de usuario",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.618",
-     "N9.619",
-     "N9.620"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q246",
     "mensaje": 526,
     "pide": "Que la revisión de cada línea de código, pruebas y sus variantes, configuración, infraestructura, CI y workflows esté hecha de verdad y con sus tareas; y que nada se dé por terminado sin estar validado y aceptado",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.622"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q247",
@@ -7082,8 +7047,7 @@
     "pide": "Cómo saber que en las 600 tareas y los 300 ficheros no hay nada inventado: ni la solución, ni la validación, ni la aceptación, ni el descarte",
     "estado": "pendiente",
     "faltan": [
-     "N9.626",
-     "N9.622"
+     "N9.626"
     ]
    },
    {
@@ -7092,8 +7056,7 @@
     "pide": "Acabar las tareas pendientes y cerrar esta fase completa, con pruebas unitarias, de integración, de aceptación y de navegador automáticas; nada de muestras al azar; en la fase siguiente se revisa todo de nuevo a fondo",
     "estado": "pendiente",
     "faltan": [
-     "N9.626",
-     "N9.622"
+     "N9.626"
     ]
    },
    {
@@ -7102,10 +7065,6 @@
     "pide": "No acepta el rediseño: se ve casi igual que antes (estilos, distribución, pestañas y cabecera). Pide elegir entre estilos, otra distribución de la información, listados y fotos rápidos, navegación por sellos a la vista, y saber cuándo se publicó la web y que avise para cargar lo nuevo",
     "estado": "pendiente",
     "faltan": [
-     "N9.629",
-     "N9.630",
-     "N9.631",
-     "N9.632",
      "N9.633"
     ]
    },
@@ -7113,12 +7072,8 @@
     "id": "Q250",
     "mensaje": 531,
     "pide": "Que el rediseño salga de una comparativa completa de cada pantalla: uso, temas, colores, letras, funciones, navegación, carga y velocidad, frente a webs y aplicaciones parecidas y famosas con capturas, y también frameworks, librerías, dependencias y modelos de IA",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.634",
-     "N9.629",
-     "N9.630"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q251",
@@ -7173,10 +7128,6 @@
     "estado": "pendiente",
     "faltan": [
      "N9.635",
-     "N9.629",
-     "N9.630",
-     "N9.631",
-     "N9.632",
      "N9.633"
     ]
    },
@@ -7193,10 +7144,8 @@
     "id": "Q258",
     "mensaje": 545,
     "pide": "El rediseño aún tiene muchos fallos: Tidal como servicio principal, desplegables raros que se quedan marcados, memoria de los filtros al navegar, «atrás» que no vuelve al sitio, parpadeos y transiciones raras, menú de abajo al pulsarlo muchas veces, controles pegados, cómo cambian estilos, letra y colores y en qué se basan claro y oscuro, datos opcionales, pestañas en disco y artista; y lanzar la carga",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.629"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q259",
@@ -7245,6 +7194,27 @@
     "faltan": [
      "N9.644",
      "N9.649"
+    ]
+   },
+   {
+    "id": "Q265",
+    "mensaje": 558,
+    "pide": "Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se pueda",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.644",
+     "N9.649",
+     "N0.27",
+     "N9.596"
+    ]
+   },
+   {
+    "id": "Q266",
+    "mensaje": 559,
+    "pide": "Que al recargar la página quede igual: en la de un disco se pierden las flechas",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.650"
     ]
    }
   ]

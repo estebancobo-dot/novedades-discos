@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-24 15:23 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-24T15:11:37+00:00.
+Escrito solo el 2026-12-24 15:23 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-24T15:23:38+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 342 de 356 en verde (**96 %**) · 🟡 aviso 7 · 🔴 fallo 2 · ⚫ sin comprobar 5
-- **Tus peticiones del chat**: 176 de 263 cumplidas (**67 %**); 61 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Requisitos**: 343 de 356 en verde (**96 %**) · 🟡 aviso 7 · 🔴 fallo 1 · ⚫ sin comprobar 5
+- **Tus peticiones del chat**: 185 de 265 cumplidas (**70 %**); 54 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 - **Tareas cerradas**: 675 hechas · 635 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
 
@@ -36,8 +36,7 @@ Escrito solo el 2026-12-24 15:23 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 25 validaciones seguidas en rojo)
-- 🔴 M5: Preguntas y explicaciones no técnicas — **sin tarea que lo arregle** (lleva 7 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 26 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
@@ -54,7 +53,6 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q009 (mensaje 1): Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, reseñas, enlaces); los EP se descartan — falta R26
 - Q015 (mensaje 1): Informe: discos por familia y subgénero, % con subgénero, % en Bandcamp, solo en una fuente, comparación con AOTY — falta M1
 - Q016 (mensaje 1): Plan corto antes de programar y un commit por fase — falta R34
-- Q018 (mensaje 2): Preguntas y explicaciones sin tecnicismos — falta M5
 - Q027 (mensaje 13): Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14) — falta R46
 - Q038 (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) — falta P4
 - Q043 (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? — falta P4
@@ -90,28 +88,22 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q232 (mensaje 506): Portadas vacías en el listado que la ficha sí tiene; recuadro al abrir un artista o un disco desde el buscador; la recarga parpadea y tarda; fotos con poca definición; en la página del artista no se sabe qué discos son los nuestros. Y qué queda de la web y de la carga de datos — falta N9.596
 - Q237 (mensaje 513): Saber si se han leído enteros los registros de las cargas de datos lanzadas desde ayer, si funcionan o no y si se ha corregido lo que fallaba — falta N9.572
 - Q238 (mensaje 515): Borrar de la rama de datos las fotos guardadas que la web ya no usa y seguir con las tareas de forma automática — falta N9.596
-- Q240 (mensaje 517): Saber si faltan cientos de cosas por subir y miles de portadas, y cuál es el estado; todo le sigue pareciendo horrible — falta N9.611, N9.596
-- Q241 (mensaje 518): Fotos sin cortar y rápidas; que no parpadee al recargar; navegación y accesos claros; dónde están los sellos; cabecera y filtros como en las webs que se usan; la misma organización en todas las pantallas. Y saber por qué se eligieron esos estilos, qué se prueba, qué se mira a la vista y cómo se dio por validado; y en qué se basa la organización y el estilo de cada pantalla, que no se parece a ninguna web conocida — falta N9.612, N9.613, N9.614, N9.615, N9.611
-- Q242 (mensaje 520): Saber por qué se recortaron las fotos y por qué cambian de aspecto según la pantalla; que volver atrás lleve siempre al mismo sitio, con la flecha de la web y con la del móvil — falta N9.612, N9.616
-- Q243 (mensaje 521): No copiar una sola web: analizar varias enteras, en línea y con las capturas enviadas, y juntar lo que tienen en común; además tracknack.com, lidarr.audio y muspy.com — falta N9.613, N9.614, N9.617
-- Q244 (mensaje 523): Mirar también webs de referencia de otros negocios, no solo de música, para saber cómo resolver de forma óptima cada pantalla — falta N9.613, N9.614, N9.616
-- Q245 (mensaje 524): Que haya un modelo definido antes de diseñar y programar: entidades, tipos, campos obligatorios y opcionales, relaciones, casos de uso, requisitos y flujos de usuario — falta N9.618, N9.619, N9.620
-- Q246 (mensaje 526): Que la revisión de cada línea de código, pruebas y sus variantes, configuración, infraestructura, CI y workflows esté hecha de verdad y con sus tareas; y que nada se dé por terminado sin estar validado y aceptado — falta N9.622
-- Q247 (mensaje 527): Cómo saber que en las 600 tareas y los 300 ficheros no hay nada inventado: ni la solución, ni la validación, ni la aceptación, ni el descarte — falta N9.626, N9.622
-- Q248 (mensaje 528): Acabar las tareas pendientes y cerrar esta fase completa, con pruebas unitarias, de integración, de aceptación y de navegador automáticas; nada de muestras al azar; en la fase siguiente se revisa todo de nuevo a fondo — falta N9.626, N9.622
-- Q249 (mensaje 530): No acepta el rediseño: se ve casi igual que antes (estilos, distribución, pestañas y cabecera). Pide elegir entre estilos, otra distribución de la información, listados y fotos rápidos, navegación por sellos a la vista, y saber cuándo se publicó la web y que avise para cargar lo nuevo — falta N9.629, N9.630, N9.631, N9.632, N9.633
-- Q250 (mensaje 531): Que el rediseño salga de una comparativa completa de cada pantalla: uso, temas, colores, letras, funciones, navegación, carga y velocidad, frente a webs y aplicaciones parecidas y famosas con capturas, y también frameworks, librerías, dependencias y modelos de IA — falta N9.634, N9.629, N9.630
+- Q240 (mensaje 517): Saber si faltan cientos de cosas por subir y miles de portadas, y cuál es el estado; todo le sigue pareciendo horrible — falta N9.596
+- Q247 (mensaje 527): Cómo saber que en las 600 tareas y los 300 ficheros no hay nada inventado: ni la solución, ni la validación, ni la aceptación, ni el descarte — falta N9.626
+- Q248 (mensaje 528): Acabar las tareas pendientes y cerrar esta fase completa, con pruebas unitarias, de integración, de aceptación y de navegador automáticas; nada de muestras al azar; en la fase siguiente se revisa todo de nuevo a fondo — falta N9.626
+- Q249 (mensaje 530): No acepta el rediseño: se ve casi igual que antes (estilos, distribución, pestañas y cabecera). Pide elegir entre estilos, otra distribución de la información, listados y fotos rápidos, navegación por sellos a la vista, y saber cuándo se publicó la web y que avise para cargar lo nuevo — falta N9.633
 - Q251 (mensaje 534): Que la web vaya rápida y suave como las conocidas: datos ya listos al navegar, bajar despacio o deprisa sin huecos, fotos que aparecen suaves y sin parpadeo, aunque haya cientos o miles por pantalla. Pregunta qué se usa y qué alternativas modernas hay — falta N9.635
 - Q252 (mensaje 535): Nada de fotos borrosas mientras llega la buena: no lo ha visto en webs de este estilo y no es una opción — falta N9.635
 - Q253 (mensaje 536): Arreglar el problema de fondo de la velocidad, sin añadir parches — falta N9.635
 - Q254 (mensaje 537): Que las imágenes funcionen de una vez y se guarden a la máxima resolución, sin perder calidad (pregunta cómo se hace) — falta N9.635, N9.596
 - Q255 (mensaje 540): Que el análisis de las imágenes esté hecho en todas las pantallas, no en unas cuantas — falta N9.635
-- Q256 (mensaje 542): Terminar sin parar, con agentes en paralelo, para mañana por la mañana: el rediseño, las imágenes al instante en todas las pantallas (listas y fichas con cientos o miles) sin huecos, parpadeo ni bajar la calidad de ahora, y las tareas a corto plazo; revisar cada línea y si hay frameworks que mejoren la velocidad. La calidad HD y el resto, mañana — falta N9.635, N9.629, N9.630, N9.631, N9.632, N9.633
+- Q256 (mensaje 542): Terminar sin parar, con agentes en paralelo, para mañana por la mañana: el rediseño, las imágenes al instante en todas las pantallas (listas y fichas con cientos o miles) sin huecos, parpadeo ni bajar la calidad de ahora, y las tareas a corto plazo; revisar cada línea y si hay frameworks que mejoren la velocidad. La calidad HD y el resto, mañana — falta N9.635, N9.633
 - Q257 (mensaje 544): Usar frameworks que ya existen en lugar de código propio, y hacerlo todo de cero si hace falta; y que se le conteste cuando escribe — falta N9.635
-- Q258 (mensaje 545): El rediseño aún tiene muchos fallos: Tidal como servicio principal, desplegables raros que se quedan marcados, memoria de los filtros al navegar, «atrás» que no vuelve al sitio, parpadeos y transiciones raras, menú de abajo al pulsarlo muchas veces, controles pegados, cómo cambian estilos, letra y colores y en qué se basan claro y oscuro, datos opcionales, pestañas en disco y artista; y lanzar la carga — falta N9.629
 - Q260 (mensaje 547): Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos opcionales y pestañas; qué enseña cada vista; listas de fin de año por género y crítico; y sellos con logotipo y más datos — falta N9.644
 - Q262 (mensaje 552): En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin cargar por defecto; hacerlo bien en otra fase — falta N9.647
 - Q264 (mensaje 556): Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web — falta N9.644, N9.649
+- Q265 (mensaje 558): Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se pueda — falta N9.644, N9.649, N0.27, N9.596
+- Q266 (mensaje 559): Que al recargar la página quede igual: en la de un disco se pierden las flechas — falta N9.650
 
 ## Lo que Claude descartó sin preguntarte
 
