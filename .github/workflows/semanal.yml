@@ -1,12 +1,16 @@
 name: Actualización de datos y web
 
 # Todo el proceso corre en GitHub, sin depender de ninguna sesión ni gastar tokens:
-#   - nada arranca solo hasta que la web esté terminada (22-dic, mensaje 484): ni la recogida semanal (quitada el 19-dic) ni la reanudación diaria. Se reponen en N9.562;
-#   - si una carga se para por tiempo, ella misma pide la siguiente (tope de 4 seguidas); después, a mano con modo=reanudar;
+#   - sábados: recogida semanal (incremental) y publicación. Quitada del 19 al 24-dic a petición del usuario (mensaje 484) y repuesta al dar la web por buena (mensaje 561, N9.562);
+#   - cada día: si una carga quedó a medias, se reanuda; si no hay nada pendiente, acaba sin validar ni publicar;
+#   - si una carga se para por tiempo, ella misma pide la siguiente (tope de 4 seguidas); después la sigue la diaria;
 #   - a mano (pestaña Actions → Run workflow): incremental o completa.
 # Tras cada fase se guardan los datos en el repositorio, así que nada de lo hecho se pierde.
 
 on:
+  schedule:
+    - cron: "23 5 * * 6"        # sábados 05:23 UTC: recogida semanal
+    - cron: "47 4 * * *"        # cada día 04:47 UTC: reanudar si quedó algo a medias (este texto se compara más abajo)
   workflow_dispatch:
     inputs:
       modo:
@@ -256,7 +260,7 @@ jobs:
           n=${INTENTO:-0}
           case "$n" in ''|*[!0-9]*) n=0;; esac
           if [ "$n" -ge 4 ]; then
-            echo "::warning title=Sin más relanzados::Ya van 4 reanudaciones seguidas: hay que seguir a mano con modo=reanudar."
+            echo "::warning title=Sin más relanzados::Ya van 4 reanudaciones seguidas: lo sigue la ejecución diaria."
             exit 0
           fi
           for v in "$FASES" "$SOLO" "$FECHAS"; do
@@ -265,10 +269,10 @@ jobs:
           if [ -n "$FASES$SOLO$FECHAS" ] && [ "$MODO" != "reanudar" ]; then
             # carga «a la carta»: mismo modo y mismos parámetros (el modo `reanudar` ignora fases/solo/fechas)
             gh workflow run semanal.yml --repo "$REPO" --ref main -f modo="$MODO" -f fases="$FASES" -f solo="$SOLO" -f fechas="$FECHAS" -f intento=$((n + 1)) \
-              || echo "::warning title=No se pudo relanzar::Hay que seguir a mano con modo=reanudar."
+              || echo "::warning title=No se pudo relanzar::La ejecución diaria reanudará."
           else
             gh workflow run semanal.yml --repo "$REPO" --ref main -f modo=reanudar -f intento=$((n + 1)) \
-              || echo "::warning title=No se pudo relanzar::Hay que seguir a mano con modo=reanudar."
+              || echo "::warning title=No se pudo relanzar::La ejecución diaria reanudará."
           fi
       - name: Resumen (fases y estado de cada fuente)
         if: always()

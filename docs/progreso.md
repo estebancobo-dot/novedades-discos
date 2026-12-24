@@ -49,7 +49,7 @@ Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida 
 - Estados de ánimo, fuera: solo el 1,4 % de los discos los traía (29-nov).
 - La web la valora Claude contra los requisitos; las capturas son informativas.
 - Sin servidor por ahora: no quiere crear una cuenta sin garantía de coste (21-dic). No volver a pedirla.
-- Ninguna actualización de datos arranca sola hasta que la web esté terminada (mensaje 484): fuera la semanal (19-dic), la reanudación diaria y las portadas del día (22-dic). Se reponen en N9.562. No lanzar cargas largas sin avisar.
+- Los datos se actualizan solos desde el 24-dic (mensaje 561): discos nuevos los sábados, reanudación y portadas cada día. No lanzar cargas largas sin avisar.
 - Documentos: quedarse solo con los que valen y se usan; mover o borrar el resto (22-dic).
 - El robot se identifica con la dirección del repositorio, nunca con un correo. La biografía, por la API de Wikipedia.
 - R&B y vaporwave se quedan como están hasta que decida (N9.425).

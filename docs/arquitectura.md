@@ -76,8 +76,8 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 
 | Workflow | Cuándo | Qué |
 |---|---|---|
-| `semanal.yml` | solo a mano hasta que la web esté terminada (N9.562) | `incremental` (lo normal), `recalcular` (reglas nuevas sobre lo ya leído, sin ir a las revistas), `reanudar`, `humo` y `completa` (pide `motivo` si ya hay discos), con `fases`, `solo`, `fechas` |
-| `portadas.yml` | solo a mano (N9.562) | si faltan portadas propias, lanza `semanal` con `fases=portadas,web` |
+| `semanal.yml` | sábados 05:23 (recogida); cada día 04:47 (reanudar) | `incremental` (lo normal), `recalcular` (reglas nuevas sobre lo ya leído, sin ir a las revistas), `reanudar`, `humo` y `completa` (pide `motivo` si ya hay discos), con `fases`, `solo`, `fechas` |
+| `portadas.yml` | cada día 02:19 | si faltan portadas propias, lanza `semanal` con `fases=portadas,web` |
 | `vigilante.yml` | cada día 07:23 | datos viejos (8 días), carga a medias (36 h), volcado viejo (14 días), caché llena (70 %), fallos nuevos; comenta en la petición #30 |
 | `volcados.yml` | domingo 06:41 | construye los índices del volcado de MusicBrainz |
 | `universo.yml` | día 8, 03:17 | cuenta cuántos discos existen de nuestros géneros |
@@ -87,13 +87,13 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | `aviso.yml` | cuando termina un workflow | comentario en la petición #30 |
 | `respaldo.yml` | al acabar una carga y a mano | copia de `data/` y `docs/` de `datos` en una Release; quedan las 3 últimas |
 
-- **No hay recogida automática.** La semanal se quitó el 19-dic por decisión del usuario; los datos nuevos llegan cuando alguien lanza una carga. El vigilante avisa a los 8 días.
+- La recogida es sola, los sábados (repuesta el 24-dic, mensaje 561). El vigilante avisa a los 8 días.
 - Colas: `datos` (una carga detrás de otra, hasta 100 esperando), `portadas`, `humo`, `publicar`.
 - Lanzar siempre con `ref=main`: la caché de Actions solo se ve desde la misma rama o la principal.
 - `modo=humo` prueba todas las fases con pocos datos en menos de 25 min y guarda en `datos-humo`.
 
 ### Cómo se completan los datos
-**Quién lo hace.** El workflow `semanal.yml` de GitHub, sin sesión de Claude. La carga con discos nuevos **se lanza a mano**; cada día se reanuda sola la que quede a medias y cada noche se copian las portadas que falten.
+**Quién lo hace.** El workflow `semanal.yml` de GitHub, sin sesión de Claude. La carga con discos nuevos sale sola cada sábado; cada día se reanuda sola la que quede a medias y cada noche se copian las portadas que falten.
 
 **Discos nuevos:**
 1. `recoger` lee las fuentes. En modo incremental solo relee las últimas 3 semanas (`dias_relectura_incremental: 21`); en la completa, toda la ventana. Une repetidos, busca el disco en MusicBrainz y Bandcamp y aplica las reglas. Lo apartado queda en `data/descartados.json` con su motivo.
@@ -193,7 +193,7 @@ Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o un
 
 ### Cuándo corre
 - En cada carga grande, tras `informe` y antes de `web`. No es crítica: si falla, la web sigue.
-- `portadas.yml`, ahora solo a mano (el horario se quitó hasta que la web esté terminada, N9.562): si en la portada de inicio publicada quedan 5 o más fotos de fuera, lanza `semanal.yml` con
+- `portadas.yml`, cada noche: si en la portada de inicio publicada quedan 5 o más fotos de fuera, lanza `semanal.yml` con
   `fases=portadas,web`, que tiene cola propia. No lo hace si una carga grande ya pasó de `clasificar_2` (reescribirían los mismos ficheros).
 - El 22-dic: 4.908 s en la ejecución suelta y 3.134 s dentro de la carga.
 
