@@ -1523,14 +1523,14 @@ async function estable(p, medir) {
   await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
   await p.evaluate(() => localStorage.removeItem('nd:servicio'));
   await p.locator('.tarjeta').first().click(); await p.waitForSelector('#fServicio', { timeout: 15000 });
-  const sinElegir = await p.evaluate(() => /^https:/.test(document.querySelector('#fPrincipalEnlace')?.href || ''));      // C6: siempre hay botón de escuchar
+  const sinElegir = await p.evaluate(() => /Tidal/.test(document.querySelector('#fPrincipalEnlace')?.textContent || ''));      // C6: siempre hay botón de escuchar, y es Tidal mientras no se elija otro (mensaje 545)
   const hosts = {}; const quiere = { spotify: 'spotify.com', apple: 'music.apple.com', tidal: 'tidal.com', deezer: 'deezer.com' };
   for (const k of Object.keys(quiere)) {
     await p.selectOption('#fServicio', k);
     hosts[k] = await p.evaluate(() => document.querySelector('#fPrincipalEnlace')?.href || '');
   }
   const distintos = Object.entries(quiere).every(([k, h]) => k === 'tidal' ? /tidal\.com|song\.link|^tidal:/.test(hosts[k]) : hosts[k].includes(h)) && new Set(Object.values(hosts)).size === 4;   // 11-dic: Tidal sin enlace directo va por song.link o tidal://
-  comprobar(sinElegir && distintos, `botón principal de la ficha: sin servicio elegido también hay (${sinElegir}); con 4 servicios va a cada uno (${Object.entries(hosts).map(([k, u]) => k + '→' + new URL(u).host).join(', ')})`, 'X43');
+  comprobar(sinElegir && distintos, `botón principal de la ficha: sin elegir nada es Tidal (${sinElegir}); con 4 servicios va a cada uno (${Object.entries(hosts).map(([k, u]) => k + '→' + new URL(u).host).join(', ')})`, 'X43');
   await p.selectOption('#fServicio', 'tidal');
   await p.reload({ waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 });
   const guardado = await p.evaluate(() => localStorage.getItem('nd:servicio'));
@@ -3051,7 +3051,7 @@ if (corre('C') && art88) {
   const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoArt(p, art88.nombre);
   const r = await p.evaluate(() => { const h1 = [...document.querySelectorAll('body > header h1, main h1')].filter(h => getComputedStyle(h).display !== 'none' && h.getAttribute('role') !== 'presentation' && h.closest('[role=presentation]') === null);
     const ids = [...document.querySelectorAll('main .tarjeta[data-id], main .discografia li[data-id]')].map(x => x.dataset.id);
-    const ordenes = [...document.querySelectorAll('main .d-orden')].map(l => l.firstChild.textContent.trim());
+    const ordenes = [...document.querySelectorAll('main select:is([data-disco-orden], [data-orden-vista])')].map(x => x.getAttribute('aria-label') || x.labels[0]?.textContent.trim());
     return { h1: h1.map(h => h.textContent.trim()), barra: document.querySelector('#tituloPagina')?.getAttribute('aria-hidden'), repetidos: ids.length - new Set(ids).size, ordenes }; });
   comprobar(r.h1.length === 1 && r.h1[0] === art88.nombre && r.barra === 'true', `N9.88 (A4): un solo h1 con el nombre (${r.h1.join(' | ')}); el nombre de la barra va oculto a lectores (${r.barra})`, 'X125');
   comprobar(r.repetidos === 0, `N9.88 (A7): ningún disco aparece dos veces entre tarjetas y discografía (repetidos ${r.repetidos})`, 'X125');
@@ -3282,19 +3282,13 @@ if (corre('C')) {
       `N9.504: tras un scroll rápido (${reqs.length} peticiones) ${fin.pint} de ${fin.vis} visibles pintadas a los 3 s, Deezer en webp (${dz.length})`, 'X136');
     await ctx.close();
   }
-  // X137 (F7 y F8): fundido entre pantallas si el navegador lo soporta (y sigue funcionando si no); service worker con «stale-while-revalidate» del cascarón y versión por contenido
+  // X137 (F7 y F8; mensaje 545): el cambio de pantalla es de una vez, sin fundido (el fundido se veía como un parpadeo); service worker con «stale-while-revalidate» del cascarón y versión por contenido
   {
     const { ctx } = await ctxF({ reducedMotion: 'no-preference' }); const p = await ctx.newPage();
-    await p.addInitScript(() => { window.__nVT = 0; if (document.startViewTransition) { const o = document.startViewTransition.bind(document); document.startViewTransition = cb => { window.__nVT++; return o(cb); }; } });
-    await listoN9(p); await p.click('#secMejor'); await p.waitForFunction(() => /orden=mejor|anio=/.test(location.search) || document.querySelector('#contenido [data-seccion="ranking"], #contenido .ranking, #contenido [data-seccion]:not([data-seccion="semana"])'), null, { timeout: 15000 }).catch(() => {});
-    await p.waitForTimeout(600);
-    const a = await p.evaluate(() => ({ n: window.__nVT, sop: !!document.startViewTransition, orden: estado.orden }));
-    await ctx.close();
-    const { ctx: c2 } = await ctxF({ reducedMotion: 'no-preference' }); const p2 = await c2.newPage();
-    await p2.addInitScript(() => { Object.defineProperty(document, 'startViewTransition', { value: undefined, configurable: true }); });
-    await listoN9(p2); await p2.click('#secMejor'); await p2.waitForTimeout(500);
-    const b = await p2.evaluate(() => estado.orden); await c2.close();
-    comprobar(a.orden === 'mejor' && (!a.sop || a.n >= 1) && b === 'mejor', `N9.94 (F7): al cambiar de sección con View Transitions (${a.sop ? 'soportadas' : 'no soportadas aquí'}) se usó ${a.n} vez/veces y sin ellas la sección cambia igual (${b})`, 'X137');
+    await p.addInitScript(() => { window.__nVT = 0; const o = document.startViewTransition?.bind(document); if (o) document.startViewTransition = cb => { window.__nVT++; return o(cb); }; });
+    await listoN9(p); await p.click('#secMejor'); await p.waitForFunction(() => estado.orden === 'mejor' && document.querySelector('#contenido [data-seccion]'), null, { timeout: 15000 });
+    const a = await p.evaluate(() => ({ n: window.__nVT, anim: document.getAnimations().filter(x => x.effect?.target?.closest?.('#contenido, #ficha')).length })); await ctx.close();
+    comprobar(a.n === 0 && a.anim === 0, `N9.636: al cambiar de sección no hay fundido (${a.n}) ni nada animado en la lista (${a.anim})`, 'X137');
     comprobar(/const VERSION = "v(1[3-9]|[2-9]\d)"/.test(swJs) && /js\\\/\[\\w-\]\+\\\.js\|letras\\\/\[\\w-\]\+\\\.woff2\|styles\\\.css/.test(swJs) && /stale-while-revalidate/.test(swJs) && /<script src="js\/01-base\.js\?v=[0-9a-f]{8}"/.test(indexHtml) && /href="styles\.css\?v=[0-9a-f]{8}"/.test(indexHtml),
       'N9.94 (F8): sw.js (v13 o más) sirve el cascarón de lo guardado y actualiza detrás, e index.html pide js/<tema>.js?v=<hash> y styles.css?v=<hash>', 'X137');
   }

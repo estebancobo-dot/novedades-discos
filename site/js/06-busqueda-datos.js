@@ -3,8 +3,8 @@
 // Script clásico (no módulo): comparte el ámbito global con los demás de site/js/ (se cargan en este orden desde index.html); N9.110.
 
 // ------------------------------------------------------------ estado <-> URL
-function leerURL() {
-  const p = new URLSearchParams(location.search);
+function leerURL(de = location.search) {      // `de`: la dirección de una lista guardada (irSeccion)
+  const p = new URLSearchParams(de.startsWith("?") ? de : "");
   estado.familia = p.get("familia") || "todas";
   estado.subs = new Set((p.get("sub") || p.get("genero") || "").split(",").filter(Boolean));       // N5.2: «?genero=» es un alias de «?sub=»
   estado.desde = p.get("desde") ?? restarMeses(HOY, 5);
@@ -65,7 +65,6 @@ function urlEstado() {
   const qs = p.toString();
   return qs ? "?" + qs : location.pathname;
 }
-function escribirURL() { history.replaceState({ ...history.state, app: PASOS }, "", urlEstado() + location.hash); }
 
 // ------------------------------------------------------------ filtrado
 // N9.102-4.1: el texto normalizado del disco y de lo buscado se calculan una vez (antes, norm() por disco y por consulta: 213 ms de Intro a resultado con 13.000 discos y CPU ×4)
@@ -279,7 +278,7 @@ function elegirSugerencia(li) {
 function irSello(nombre) {
   nuevoPaso(); $("#q").value = "";
   Object.assign(estado, sinFiltros(), { desde: "", hasta: "", milista: false, orden: "fecha", sello: nombre });
-  actualizar(); window.scrollTo({ top: 0 });
+  mostrar();
 }
 
 // N9.614: cada línea plegada de Filtros dice lo que hay elegido en ella (como las hojas de IKEA o Airbnb)
@@ -345,7 +344,7 @@ function contarFiltros() {
     + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0) + (estado.misArtistas ? 1 : 0) + (estado.pais ? 1 : 0) + (estado.medio ? 1 : 0)
     - (/^(sub:|sello)/.test(enTitulo) ? 1 + (!estado.desde && !estado.hasta ? 1 : 0) : 0);      // el género o el sello de la página, y sus fechas abiertas, ya están en el título
   for (const id of ["#numFiltros", "#numFiltrosPagina"]) { const el = $(id); el.hidden = !n; el.textContent = n || ""; }
-  const nl = Object.keys(MI_LISTA).length; $("#numLista").textContent = nl || ""; $("#numLista").hidden = !nl;
+  const nl = Object.keys(MI_LISTA).length; for (const n of document.querySelectorAll(".contador-nav")) { n.textContent = nl || ""; n.hidden = !nl; }
   $("#btnDest").setAttribute("aria-pressed", estado.destacados);
   if (["fecha", "nota", "resenas", "fama", "artista"].includes(estado.orden)) $("#orden").value = estado.orden;
 }
@@ -723,11 +722,11 @@ function actualizar() {
   if (estado.artista && !COMPLETO && !ARTISTA_PROBADO.has(claveArtista(estado.artista))) {          // N9.95 (B2): solo el fichero del artista
     escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos();
     // N9.494: la página del artista se abre AL TOCAR, con su nombre y los discos que ya se conocen; antes la pantalla vieja se quedaba quieta hasta que llegaba el fichero
-    const nombre = estado.artista, paso = PASOS;
+    const nombre = estado.artista, paso = NAV.paso;
     datosArtista(nombre).then(() => { if (estado.artista === nombre) TURNO_PINTADO++; });      // (se repinta una vez, abajo, ya con sus discos)
     const carga = cargarDiscosArtista(nombre);
     pintar(); contarFiltros();
-    carga.then(() => { if (estado.artista === nombre && paso === PASOS) conFoco(actualizar); });
+    carga.then(() => { if (estado.artista === nombre && paso === NAV.paso) conFoco(actualizar); });
     return;
   }
   if (necesitaCompleto()) {          // lo pedido está fuera del índice de inicio: se pinta cuando llega el completo (U10)
@@ -744,7 +743,7 @@ function actualizar() {
     }
     if (estado.milista && ponerGuardados()) {      // N9.115: Mi música sale ya con lo guardado en el móvil, también sin conexión
       escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
-      const paso = PASOS; carga.then(() => { renovarGuardados(); if (estado.milista && paso === PASOS && !necesitaCompleto()) conFoco(actualizar); });
+      const paso = NAV.paso; carga.then(() => { renovarGuardados(); if (estado.milista && paso === NAV.paso && !necesitaCompleto()) conFoco(actualizar); });
       return;
     }
     escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();

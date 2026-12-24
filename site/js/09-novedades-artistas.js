@@ -66,9 +66,7 @@ function pintarAvisos() {
     const p = fila("nuevos", `<span>${esc(t("aviso.nuevos_artistas", { n: AVISOS.nuevos.length, fecha: fechaAvisoLarga(AVISOS.desde) }))}</span>`,
       ` <button type="button" class="aviso-ver">${esc(t("aviso.ver"))}</button>`);
     p.querySelector(".aviso-ver").onclick = () => {
-      nuevoPaso();
-      Object.assign(estado, { misArtistas: true, desde: AVISOS.desde, hasta: "", orden: "fecha", tandas: 1, destacados: false, q: "", artista: "" });
-      cerrar("nuevos"); irSeccion("novedades");
+      cerrar("nuevos"); irSeccion("novedades", { misArtistas: true, desde: AVISOS.desde });
     };
   }
   c.hidden = !c.childElementCount;

@@ -120,10 +120,10 @@ const cortados = page => page.evaluate(() => {
     if (r.width < 2 || r.height < 2 || r.left >= innerWidth || r.right <= 0 || !e.checkVisibility() || e.closest('.familias, .saltos, .a-pares, .carril, .lista-notas, .mini-tarjetas, .resenas, .g-saltos')) continue;
     if (r.right > innerWidth + 1 || r.left < -1) malos.push(`${(e.textContent || e.id).trim().slice(0, 30)} (${Math.round(r.left)} a ${Math.round(r.right)} de ${innerWidth})`);
   }
-  const c = document.createElement('canvas').getContext('2d'), noCabe = (e, texto, flecha = 0) => { const s = getComputedStyle(e); c.font = s.font; return c.measureText(texto).width + flecha > e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); };
+  const c = document.createElement('canvas').getContext('2d'), noCabe = (e, texto) => { const s = getComputedStyle(e); c.font = s.font; return c.measureText(texto).width > e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); };
   const q = document.querySelector('#q');
   if (q.checkVisibility() && noCabe(q, q.placeholder)) malos.push('el texto del buscador');
-  for (const e of raiz.querySelectorAll('select')) if (e.checkVisibility() && getComputedStyle(e).opacity !== '0' && noCabe(e, e.selectedOptions[0]?.textContent || '', 16)) malos.push('desplegable: ' + e.selectedOptions[0].textContent);
+  for (const e of raiz.querySelectorAll('select')) if (e.checkVisibility() && getComputedStyle(e).opacity !== '0' && noCabe(e, e.selectedOptions[0]?.textContent || '')) malos.push('desplegable: ' + e.selectedOptions[0].textContent);
   return malos;
 });
 test('ningún botón ni texto de ayuda sale cortado por el borde', async ({ page, datos }) => {

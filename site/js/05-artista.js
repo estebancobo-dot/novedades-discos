@@ -119,11 +119,11 @@ function htmlDiscografia(a, id, ocultar = new Set()) {
   const ds = ordenarDiscografia((tipo === "todos" ? todos : todos.filter(x => claseDisco(x) === tipo)).filter(x => !q || norm(x.t).includes(q)), orden);
   const n = (estado.discografiaEntera || "").includes(id) ? ds.length : 12;
   const filas = ds.filter((x, k) => k < n || x.id);          // los discos de Cara A siempre se ven, aunque pasen del 12
-  const orden2 = `<label class="d-orden"><span>${t("dorden.discografia")}</span> <select data-disco-orden aria-label="${esc(t("dorden.discografia"))}">${["nuevo", "antiguo", "nota", "popular"].map(k =>
+  const orden2 = `<label><select data-disco-orden aria-label="${esc(t("dorden.discografia"))}">${["nuevo", "antiguo", "nota", "popular"].map(k =>
       `<option value="${k}"${k === orden ? " selected" : ""}>${t("dorden." + k)}</option>`).join("")}</select></label>`;
-  const controles = hay.size > 1 || todos.length > 1 ? `<div class="d-controles"><div class="d-tipos">${orden2}<div class="chips" role="group" aria-label="${esc(t("artista.tipo_disco"))}">${TIPOS_DISCO.filter(k => k === "todos" || hay.has(k)).map(k =>
-      `<button class="chip chip-sm${k === tipo ? " activo" : ""}" data-disco-tipo="${k}" aria-pressed="${k === tipo}">${t("dtipo." + k)} <span class="d-cuenta">${k === "todos" ? todos.length : todos.filter(x => claseDisco(x) === k).length}</span></button>`).join("")}</div></div>
-    ${todos.length > 12 ? `<input type="search" class="d-buscar" data-disco-q placeholder="${esc(t("artista.buscar_disco"))}" aria-label="${esc(t("artista.buscar_disco"))}" value="${esc(estado.discoQ || "")}">` : ""}</div>` : "";
+  const controles = hay.size > 1 || todos.length > 1 ? `<div class="d-controles"><div class="chips" role="group" aria-label="${esc(t("artista.tipo_disco"))}">${TIPOS_DISCO.filter(k => k === "todos" || hay.has(k)).map(k =>
+      `<button class="chip chip-sm${k === tipo ? " activo" : ""}" data-disco-tipo="${k}" aria-pressed="${k === tipo}">${t("dtipo." + k)} <span class="d-cuenta">${k === "todos" ? todos.length : todos.filter(x => claseDisco(x) === k).length}</span></button>`).join("")}</div>
+    <div class="fila-buscar">${todos.length > 12 ? `<input type="search" class="d-buscar" data-disco-q placeholder="${esc(t("artista.buscar_disco"))}" aria-label="${esc(t("artista.buscar_disco"))}" value="${esc(estado.discoQ || "")}">` : ""}${orden2}</div></div>` : "";
   const vacio = !ds.length ? `<p class="vacio-disco" role="status">${t("artista.disco_nada", { q: estado.discoQ || t("dtipo." + tipo) })} <button class="chip chip-sm" data-disco-limpiar>${t("filtros.quitar_todo")}</button></p>` : "";
   return `<section class="bloque" data-seccion="discografia"><h2><span>${t(ocultar.size ? "artista.resto_disc" : "artista.discografia")}</span><span data-disco-n>${ds.length}</span></h2>
     ${controles}${vacio}
@@ -237,8 +237,8 @@ function pintarArtista(lista, main) {
       : unico ? lineaOrigen(unico, true) : homonimos.length > 1 ? `<p class="a-origen">${t("artista.homonimos", { n: homonimos.length })}</p>` : ""}</div>
     ${falloFicha && !ds.length ? "" : datosPagina([dato("cara_a", FMT.num.format(ds.length)), dato("nota", media != null && nota1(media)), dzA?.fans > 0 ? dato("fans", `<span class="a-fans" title="${esc(t("artista.fans_tip"))}">${FMT.num.format(dzA.fans)}</span>`) : unico?.lb > 0 ? dato("oyentes", FMT.num.format(unico.lb)) : dato("sello", esc(sellos[0] || ""))])}
     <div class="a-acciones f-acciones">${botonSeguir(nombre, "seguirArtista")}
-      <button class="b-compartir" id="aCompartir">${t("ficha.compartir")}</button></div>
-    <nav class="saltos" aria-label="${esc(t("salto.ir"))}"></nav></div></section>
+      <button class="b-compartir" id="aCompartir">${t("ficha.compartir")}</button></div></div></section>
+    <nav class="saltos" aria-label="${esc(t("salto.ir"))}"></nav>
     ${sinMbid ? `<p class="aviso a-sin-mb" data-seccion="a-sin-mb">${t("artista.sin_mbid")} <a href="https://musicbrainz.org/search?type=artist&query=${enc(nombre)}" target="_blank" rel="noopener">${t("artista.buscar_mb")}</a></p>` : ""}
     ${sinDisc && !sinMbid ? `<p class="aviso" data-seccion="a-sin-disc">${t("artista.sin_discografia")}</p>` : ""}
     ${falloFicha ? `<p class="aviso a-sin-mb" data-seccion="a-ficha-error" role="status">${t("artista.ficha_error")} <button class="chip chip-sm" data-reintentar-ficha>${t("estado.reintentar")}</button></p>` : ""}`;
@@ -280,7 +280,7 @@ function pintarArtista(lista, main) {
   main.querySelectorAll("[data-reintentar-ficha]").forEach(b => { b.onclick = () => { const k = claveArtista(nombre); ARTISTAS.delete(k); ARTISTA_PROBADO.delete(k); conFoco(actualizar); }; });
   main.querySelectorAll("[data-artista-orden]").forEach(x => { x.onchange = () => { estado.artistaOrden = x.value; conFoco(pintar); }; });
   main.querySelectorAll("[data-filtro-sub]").forEach(b => { b.onclick = () => {
-    nuevoPaso(); Object.assign(estado, sinFiltros(), { subs: new Set([b.dataset.filtroSub]), desde: "", hasta: "" }); actualizar(); window.scrollTo({ top: 0 }); }; });
+    nuevoPaso(); Object.assign(estado, sinFiltros(), { subs: new Set([b.dataset.filtroSub]), desde: "", hasta: "" }); mostrar(); }; });
   const repintar = () => { escribirURL(); conFoco(pintar); };      // N9.88 (A1/A11): el foco vuelve al control y la dirección guarda el filtro
   main.querySelectorAll("[data-disco-tipo]").forEach(b => { b.onclick = () => { estado.discoTipo = b.dataset.discoTipo; repintar(); }; });
   main.querySelectorAll("[data-disco-q]").forEach(i => { i.oninput = () => { estado.discoQ = i.value; escribirURL(); pintar();

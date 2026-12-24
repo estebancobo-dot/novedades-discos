@@ -20,11 +20,11 @@ function eventosContenido() {
     const mc = e.target.closest(".menos-conocidos");
     if (mc) { const r = mc.nextElementSibling; if (r.dataset.plegados) { r.innerHTML = r.dataset.plegados.split(" ").map(i => tarjeta(POR_ID[i])).join(""); r.removeAttribute("data-plegados"); }      // N9.635: se escriben al desplegarlos; antes, unas cien tarjetas por semana que nadie veía
       r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
-    const f = e.target.closest("button[data-semana]"); if (f) { nuevoPaso(); Object.assign(estado, { desde: f.dataset.semana, hasta: f.dataset.hasta, tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    const f = e.target.closest("button[data-semana]"); if (f) { nuevoPaso(); Object.assign(estado, { desde: f.dataset.semana, hasta: f.dataset.hasta, }); mostrar(); return; }
     if (e.target.closest("[data-compartir-sello]")) { compartir(estado.sello, estado.sello, location.href); return; }
-    const sg = e.target.closest("[data-sub-pagina]"); if (sg) { nuevoPaso(); Object.assign(estado, sinFiltros(), { subs: new Set([sg.dataset.subPagina]), desde: "", hasta: "" }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    const sg = e.target.closest("[data-sub-pagina]"); if (sg) { nuevoPaso(); Object.assign(estado, sinFiltros(), { subs: new Set([sg.dataset.subPagina]), desde: "", hasta: "" }); mostrar(); return; }
     const v = e.target.closest(".ver-todo[data-ver]");
-    if (v) { e.preventDefault(); nuevoPaso(); Object.assign(estado, JSON.parse(v.dataset.ver), { tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    if (v) { e.preventDefault(); nuevoPaso(); Object.assign(estado, JSON.parse(v.dataset.ver), { }); mostrar(); return; }
     const vb = e.target.closest("[data-vista]"); if (vb) { ponerVista(vb.dataset.vista); return; }
     const is = e.target.closest("[data-ir-sello]"); if (is) { irSello(is.dataset.irSello); return; }
     const ir = e.target.closest("[data-ir-artista]"); if (ir) { irArtista(ir.dataset.irArtista); return; }
@@ -46,9 +46,9 @@ function eventosBuscador() {
       // N9.484: y también de Géneros, Lo mejor y Próximos, que no enseñaban lo buscado («Nada para wilco» en Lo mejor 2026)
       const q = e.target.value.trim(); ESCRIBIENDO = false;
       const fuera = estado.artista || estado.generos || ["mejor", "calendario"].includes(estado.orden);
-      if (q && (fuera || !estado.q)) { nuevoPaso(); history.replaceState({ app: PASOS, busca: true }, ""); }
+      if (q && (fuera || !estado.q)) { nuevoPaso(); NAV.busca = true; }
       if (q && fuera) { Object.assign(estado, { artista: "", generos: false, orden: "fecha" }, fechasRecientes()); }
-      estado.q = q; estado.tandas = 1; actualizar(); }, corta && v.trim() ? 900 : COMPLETO || claveBuscar(v, false) ? ESPERA_BUSQUEDA_MS : 200);      // N9.102-4.1: con el índice entero ya cargado la búsqueda tarda ~40 ms: se espera menos (medido: 216 → ~140 ms hasta el resultado)
+      estado.q = q; mostrar(); }, corta && v.trim() ? 900 : COMPLETO || claveBuscar(v, false) ? ESPERA_BUSQUEDA_MS : 200);      // N9.102-4.1: con el índice entero ya cargado la búsqueda tarda ~40 ms: se espera menos (medido: 216 → ~140 ms hasta el resultado)
   });
   $("#q").addEventListener("keydown", e => {
     const ul = $("#sugerencias"), ops = [...ul.querySelectorAll("[role=option]")];
@@ -126,21 +126,21 @@ function eventosFiltros() {
     const c = e.target.closest(".chip"); if (!c) return;
     const s = c.dataset.s;
     estado.subs.has(s) ? estado.subs.delete(s) : estado.subs.add(s);
-    estado.tandas = 1; actualizar();
+    mostrar();
   });
-  $("#fDesde").onchange = e => { estado.desde = e.target.value; actualizar(); };
-  $("#fHasta").onchange = e => { estado.hasta = e.target.value; actualizar(); };
-  $("#fSello").onchange = e => { estado.sello = e.target.value.trim(); actualizar(); };
+  $("#fDesde").onchange = e => { estado.desde = e.target.value; mostrar(); };
+  $("#fHasta").onchange = e => { estado.hasta = e.target.value; mostrar(); };
+  $("#fSello").onchange = e => { estado.sello = e.target.value.trim(); mostrar(); };
   // «Limpiar» deja la página como al entrar: también la búsqueda, el género de arriba y el artista (antes seguían puestos)
-  $("#limpiar").onclick = () => { clearTimeout(TEMP_Q); ESCRIBIENDO = false; pasoFiltro(); Object.assign(estado, sinFiltros(), fechasRecientes(), { orden: "fecha" }); actualizar(); };
+  $("#limpiar").onclick = () => { clearTimeout(TEMP_Q); ESCRIBIENDO = false; pasoFiltro(); Object.assign(estado, sinFiltros(), fechasRecientes(), { orden: "fecha" }); mostrar(); };
   // U3: nota mínima y solo con reseñas
   $("#notaMin").onclick = e => { const b = e.target.closest("button[data-nmin]"); if (!b) return;
-    estado.notaMin = +b.dataset.nmin || 0; estado.tandas = 1; actualizar(); };
-  $("#unoEnPanel").onchange = e => { estado.unoPorArtista = e.target.checked; actualizar(); };
-  $("#conResenas").onchange = e => { estado.conResenas = e.target.checked; estado.tandas = 1; actualizar(); };
-  $("#misArtistas").onchange = e => { estado.misArtistas = e.target.checked; estado.tandas = 1; actualizar(); };
-  $("#fPais").onchange = e => { estado.pais = e.target.value; estado.tandas = 1; actualizar(); };
-  $("#fMedio").onchange = e => { estado.medio = e.target.value; estado.tandas = 1; actualizar(); };
+    estado.notaMin = +b.dataset.nmin || 0; mostrar(); };
+  $("#unoEnPanel").onchange = e => { estado.unoPorArtista = e.target.checked; mostrar(); };
+  $("#conResenas").onchange = e => { estado.conResenas = e.target.checked; mostrar(); };
+  $("#misArtistas").onchange = e => { estado.misArtistas = e.target.checked; mostrar(); };
+  $("#fPais").onchange = e => { estado.pais = e.target.value; mostrar(); };
+  $("#fMedio").onchange = e => { estado.medio = e.target.value; mostrar(); };
   // U2: quitar un filtro activo desde su etiqueta
   $("#activos").onclick = e => {
     const b = e.target.closest("button[data-quitar]"); if (!b) return;
@@ -150,25 +150,25 @@ function eventosFiltros() {
     else if (tipo === "todo") clearTimeout(TEMP_Q), ESCRIBIENDO = false, Object.assign(estado, sinFiltros(), fechasRecientes());
     else if (tipo === "q") { estado.q = ""; $("#q").value = ""; }
     else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" || tipo === "pais" || tipo === "medio" ? "" : false;
-    estado.tandas = 1; actualizar();
+    mostrar();
   };
 }
 // cómo y en qué orden se ven los discos; salidas de una pantalla vacía
 function eventosVista() {
   $("#contenido").addEventListener("change", e => { const v = e.target.closest?.("[data-vista-sel]"); if (v) ponerVista(v.value); });
-  $("#contenido").addEventListener("change", e => { const o = e.target.closest?.("[data-orden-vista]"); if (!o) return; pasoFiltro(); estado.orden = o.value; estado.tandas = 1; actualizar(); });
-  $("#orden").onchange = e => { estado.orden = e.target.value; estado.tandas = 1; actualizar(); };
+  $("#contenido").addEventListener("change", e => { const o = e.target.closest?.("[data-orden-vista]"); if (!o) return; pasoFiltro(); estado.orden = o.value; mostrar(); });
+  $("#orden").onchange = e => { estado.orden = e.target.value; mostrar(); };
   // el año de «Lo mejor» está en su propia cabecera (W9)
   $("#contenido").addEventListener("click", e => {          // X28: desplegar las listas de fin de año
     const b = e.target.closest("#verListas"); if (b) mostrarListasAnuales(b.dataset.anio);
     const tp = e.target.closest("[data-anio-listas]"); if (tp) mostrarListasAnuales(tp.dataset.anioListas);
-    const q = e.target.closest("[data-buscar]"); if (q) { nuevoPaso(); Object.assign(estado, sinFiltros(), { q: q.dataset.buscar, orden: "fecha", desde: "", hasta: "" }); actualizar(); window.scrollTo({ top: 0 }); }
+    const q = e.target.closest("[data-buscar]"); if (q) { nuevoPaso(); Object.assign(estado, sinFiltros(), { q: q.dataset.buscar, orden: "fecha", desde: "", hasta: "" }); mostrar(); }
   });
-  $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { pasoFiltro(); estado.anio = e.target.value; actualizar(); } });
+  $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { pasoFiltro(); estado.anio = e.target.value; mostrar(); } });
   document.addEventListener("click", e => { if (e.target.closest("[data-reintentar-carga]")) reintentarCarga(); });      // N9.533: en el aviso fijo o dentro de una pantalla vacía
   $("#contenido").addEventListener("click", e => {       // N9.4: salida del estado vacío
     const b = e.target.closest("[data-vacio-salida]"); if (!b) return;
-    if (b.dataset.vacioSalida === "novedades") irSeccion("novedades"); else $("#limpiar").click();
+    if (b.dataset.vacioSalida === "novedades") irSeccion("novedades", {}); else $("#limpiar").click();
   });
 }
 // secciones, pestañas con teclado, abrir el buscador y volver
@@ -189,15 +189,16 @@ function eventosCabecera() {
       const t2 = [...l2.querySelectorAll('[role="tab"]')].filter(x => x.offsetParent)[j]; if (t2 && document.activeElement !== t2) t2.focus(); }, 0);
   });
   $("#secciones").onclick = e => { const b = e.target.closest("[data-destino]"); if (b) irSeccion(b.dataset.destino); };
+  $("#ficha").addEventListener("click", e => { const b = e.target.closest("[data-destino]"); if (b) irSeccion(b.dataset.destino); });
   // Con el teclado, el género elegido se ve entero: el navegador no mueve la fila si ya asoma un trozo, y quedaba debajo del desplegable de fechas (N9.597)
   $("#familias").addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) e.target.scrollIntoView({ block: "nearest", inline: "nearest" }); });
   $("#abrirBuscar").onclick = $("#buscarPagina").onclick = () => { $(".cab").classList.add("buscando"); $("#q").focus(); $("#q").select(); };
   $("#cerrarBuscar").onclick = () => { $("#q").blur(); $(".cab").classList.remove("buscando"); };
   $("#q").addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== $("#q")) $(".cab").classList.remove("buscando"); }, 200));      // N9.598: en el móvil, la página del artista lleva la barra del disco; el buscador se abre aquí
-  $("#volver").onclick = () => { if (PASOS > 0) return history.back();
-    const de = paginaActual()?.[0] || ""; if (!/^(sub:|sello)/.test(de)) return irSeccion("novedades");      // quien llega por un enlace no tiene pasos: un género sube a Géneros y un sello a Sellos
-    irSeccion("explorar"); if (de === "sello") { estado.generos = "sellos"; actualizar(); } };
-  $("#btnDest").onclick = () => { estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); };
+  $("#volver").onclick = () => { if (PASOS > 0) return atras();
+    const de = paginaActual()?.[0] || ""; if (!/^(sub:|sello)/.test(de)) return irSeccion(NAV.sec || "novedades");      // quien llega por un enlace no tiene pasos: un género sube a Géneros y un sello a Sellos
+    irSeccion("explorar", { generos: de === "sello" ? "sellos" : "1" }); };
+  $("#btnDest").onclick = () => { estado.destacados = !estado.destacados; mostrar(); };
 }
 // N9.632: cuándo se publicó la web y si ya hay otra. La página y los datos salen de lo guardado en el móvil (sw.js): lo recién publicado no se veía hasta la siguiente visita, sin decirlo
 const PUBLICADA = () => document.querySelector('meta[name="publicada"]').content;
@@ -223,18 +224,16 @@ function vigilarVersion() {
 function eventosAjustes() {
   iniciarCopia();
   $("#rapidos").onclick = $("#rapidosPanel").onclick = e => {
-    if (e.target.closest("button[data-dest-barra]")) { pasoFiltro(); estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); return; }
+    if (e.target.closest("button[data-dest-barra]")) { pasoFiltro(); estado.destacados = !estado.destacados; mostrar(); return; }
     const b = e.target.closest("button[data-rapido]"); if (!b) return;
     const [, desde, hasta] = rangosRapidos().find(r => r[0] === b.dataset.rapido); pasoFiltro();
-    Object.assign(estado, { desde, hasta, tandas: 1 });
+    Object.assign(estado, { desde, hasta });
     if (estado.orden === "mejor") estado.orden = "fecha";
-    actualizar();
+    mostrar();
   };
   // X10: el logo vuelve al inicio (Novedades, sin filtros)
   $("#irInicio").onclick = e => {
-    e.preventDefault();
-    Object.assign(estado, sinFiltros(), fechasRecientes(), { orden: "fecha" });
-    irSeccion("novedades");
+    e.preventDefault(); irSeccion("novedades", {});
   };
   // X12: leyenda de las marcas
   $("#contenido").addEventListener("click", e => { if (e.target.closest(".abre-leyenda")) { $("#leyenda").showModal(); abrirCapa(() => $("#leyenda").close()); } });
@@ -275,6 +274,8 @@ function eventosAjustes() {
 }
 // en este orden: el de siempre
 function eventos() {
+  const raiz = document.documentElement.classList;      // ¿teclado o dedo? (styles.css, .con-teclado)
+  addEventListener("keydown", () => raiz.add("con-teclado"), { capture: true, passive: true }); addEventListener("pointerdown", () => raiz.remove("con-teclado"), { capture: true, passive: true });
   eventosContenido(); eventosBuscador(); eventosPanel(); eventosSeguir(); eventosFiltros(); eventosVista(); eventosCabecera(); eventosAjustes();
 }
 
@@ -325,7 +326,8 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     leerURL();
     if (estado.orden === "mejor" && !DATOS.mejores?.[estado.anio]) estado.anio = anioPorDefecto();   // enlace sin año (o con uno sin datos)
 
-    eventos(); actualizar();
+    eventos(); NAV.sitio = NAV.sitios[NAV.paso] || null; if (NAV.sitio) estado.tandas = NAV.sitio.tandas || 1;      // al recargar, por donde iba
+    const alto = NAV.sitio?.ficha || 0; actualizar();
     vigilarVersion();
     if (typeof iniciarNovedadesArtistas === "function") iniciarNovedadesArtistas();      // N9.118 / N9.106-C11 (09-novedades-artistas.js)
     // N9.482: el año entero (722 KB) ya no se baja «por si acaso» al bajar por la lista: competía con las portadas justo al hacer scroll, y en iPhone siempre
@@ -333,28 +335,26 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     if (RESTO_PENDIENTE && !INICIO_PENDIENTE && conexionRapida()) setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 0)))(cargarResto, { timeout: 3000 }), 800);      // N9.102-4.9: la portada ya está pintada; el resto de la ventana, a mano sin que nadie espere
     if (INICIO_PENDIENTE && conexionRapida()) setTimeout(() => { if (INICIO_PENDIENTE) cargarInicio(); }, 10000);      // N9.95: el inicio, ya a mano por si se sale del artista
     const m = location.hash.match(/disco=([^&]+)/);
-    if (m) {            // enlace a un disco: debajo queda la portada, para que "atrás" cierre la ficha y no la web
-      history.replaceState({ app: PASOS }, "", location.pathname + location.search);
-      abrirFicha(decodeURIComponent(m[1]));
+    if (m) {
+      if (history.state?.ficha) FICHA_EN_HISTORIAL = true;      // se recarga con el disco abierto: su paso ya existe
+      else history.replaceState(estadoPaso(), "", location.pathname + location.search);      // enlace a un disco: debajo queda la portada, para que «atrás» cierre la ficha y no la web
+      abrirFicha(decodeURIComponent(m[1]), { alto });
     }
     addEventListener("popstate", e => {
-      terminarCambio();
-      if (VOLVIENDO_CAPA) { VOLVIENDO_CAPA = false; PASOS = e.state?.app || 0; escribirURL(); return; }      // se cerró una hoja con su botón: debajo está todo igual
+      const deHoja = VOLVIENDO_CAPA, vuelta = VOLVIENDO; VOLVIENDO_CAPA = VOLVIENDO = false; NAV.volviendo = 0;
+      if (!deHoja) apuntarSitio();
+      const p = e.state || {}; PASOS = p.app || 0; NAV.paso = p.paso || ++NAV.ultimo; NAV.sec = p.sec || "";
+      if (deHoja) { escribirURL(); return; }      // se cerró una hoja con su botón: debajo está todo igual
       if (CAPA) { const { cerrar } = CAPA; CAPA = null; cerrar(); }      // y sigue: si en la hoja se eligió algo, se vuelve a lo de antes
-      const vuelta = VOLVIENDO; VOLVIENDO = false;
-      PASOS = e.state?.app || 0;
-      if (vuelta && $("#ficha").open) {          // se abrió otra ficha mientras se volvía de la anterior: se queda, con su propio paso
-        history[location.hash.includes("disco=") ? "replaceState" : "pushState"]({ ficha: true, app: PASOS }, "", location.pathname + location.search + "#disco=" + enc(FICHA_ABIERTA)); FICHA_EN_HISTORIAL = true; return;
-      }
-      if ($("#ficha").open && !location.hash.includes("disco=")) { FICHA_EN_HISTORIAL = false; cerrarFicha(); return; }
-      // X6: «Atrás» vuelve a la sección o página anterior (y reabre la ficha si se venía de ella)
-      // N9.113: «atrás» que solo cierra la ficha (la dirección de la lista no cambió) NO repinta: antes se tiraba la lista entera y se rehacía con la primera tanda
-      // (99 → 30 tarjetas, scroll a 0 y otra vez abajo: un destello de ~400 ms al cerrar con el botón o el gesto de atrás)
+      const dlg = $("#ficha"), disco = decodeURIComponent(location.hash.match(/disco=([^&]+)/)?.[1] || "");
+      if (vuelta && dlg.open) { FICHA_EN_HISTORIAL = !!disco; pasoFicha(FICHA_ABIERTA); return; }      // se abrió otro disco mientras se volvía del anterior: se queda, con su propio paso
+      if (vuelta && NAV.nuevo) { escribirURL(); return; }      // o se fue a otra pantalla
+      if (dlg.open && !disco) { FICHA_EN_HISTORIAL = false; dlg.close(); }
+      // Si debajo está la misma lista no se toca (N9.113); si es otra, vuelve entera y a su sitio
       const antes = urlEstado(); leerURL(); RANGO_PREVIO = null;      // N9.578: al volver, la dirección manda: sin esto, otras fechas apagaban «Destacados»
-      const igual = urlEstado() === antes && $("#contenido").childElementCount && !$("#contenido[aria-busy]") && VISTAS.actual?.ok;
-      $("#q").value = estado.q; if (!igual) conTransicion(actualizar);
-      const h = location.hash.match(/disco=([^&]+)/);
-      if (h && !$("#ficha").open) { FICHA_EN_HISTORIAL = true; abrirFicha(decodeURIComponent(h[1])); }
+      const igual = urlEstado() === antes && $("#contenido").childElementCount && !$("#contenido[aria-busy]") && VISTAS.actual?.ok, sitio = NAV.sitios[NAV.paso];
+      $("#q").value = estado.q; if (igual) pintarSecciones(); else mostrar(sitio);
+      if (disco && !(dlg.open && FICHA_ABIERTA === disco)) { FICHA_EN_HISTORIAL = true; abrirFicha(disco, { alto: sitio?.ficha || 0 }); }
     });
     // un enlace a otro disco abierto con la web ya cargada (misma pestaña) también abre su ficha
     addEventListener("hashchange", () => {
@@ -390,8 +390,8 @@ function guardarFoto() {
 }
 // se guarda la altura en la que la persona se quedó parada: al marcharse, el navegador puede recolocar la página unos píxeles (y se volvía 19 más allá)
 let Y_PARADA = 0, TEMP_Y; addEventListener("scroll", () => { clearTimeout(TEMP_Y); TEMP_Y = setTimeout(() => { Y_PARADA = scrollY; }, 120); }, { passive: true });
-addEventListener("pagehide", () => { try { sessionStorage.setItem("nd:y", Math.round(Math.abs(scrollY - Y_PARADA) < 40 ? Y_PARADA : scrollY) + ($(".cab").classList.contains("oculta") ? "o" : "") + " " + location.href); } catch (e) { /* modo privado */ } });      // la usa el guion «recarga» de index.html
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") guardarFoto(); });
+addEventListener("pagehide", () => { guardarNav(); try { sessionStorage.setItem("nd:y", Math.round(Math.abs(scrollY - Y_PARADA) < 40 ? Y_PARADA : scrollY) + ($(".cab").classList.contains("oculta") ? "o" : "") + " " + location.href); } catch (e) { /* modo privado */ } });      // la usa el guion «recarga» de index.html
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") { guardarNav(); guardarFoto(); } });
 
 // En la primera visita, sw.js empieza cuando la página ya está cargada: se le dice qué fotos y datos se han bajado para que los guarde (si no, la segunda vez se bajaban otra vez)
 if ("serviceWorker" in navigator && !navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () =>

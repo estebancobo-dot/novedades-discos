@@ -13,7 +13,7 @@ function pintarFamilias() {
     pasoFiltro(); estado.generos = false;
     estado.familia = b.dataset.f;
     if (estado.familia !== "todas") estado.subs = new Set([...estado.subs].filter(s => s === SIN_SUB || SUB[s]?.familias?.includes(estado.familia)));
-    estado.tandas = 1; actualizar();
+    mostrar();
   };
   // N9.3: la pestaña activa siempre se ve y un degradado avisa de que hay más a los lados (Géneros es la última)
   const avisar = () => {
@@ -152,8 +152,7 @@ function pintarMeses() {
     const b = e.target.closest("button[data-desde]"); if (!b) return;
     Object.assign(estado, { desde: b.dataset.desde, hasta: b.dataset.hasta, tandas: 1 });
     if (estado.orden === "mejor") estado.orden = "fecha";          // en "lo mejor" manda el año, no las fechas
-    actualizar(); if (!$("#panel").hidden) $("#cerrarFiltros").click();
-    window.scrollTo({ top: 0 });
+    mostrar(); if (!$("#panel").hidden) $("#cerrarFiltros").click();
   };
 }
 
@@ -197,15 +196,15 @@ const ponderada = d => { const { media = 7, peso = 2 } = DATOS.ponderacion || {}
 const guardadosPerdidos = () => COMPLETO ? Object.entries(MI_LISTA).filter(([id]) => !POR_ID[id]) : [];
 // N9.490: Géneros y Sellos son dos índices de lo mismo: un botón para cada uno (estado.generos vale "1" o "sellos")
 const indiceHTML = cual => `<nav class="g-saltos g-indices" aria-label="${esc(t("sellos.indices"))}">${[["1", "generos.boton"], ["sellos", "sellos.titulo"]].map(([k, n]) => `<button class="chip chip-sm" data-indice="${k}" aria-pressed="${k === cual}">${esc(t(n))}</button>`).join("")}</nav>`;
-function irIndice(k) { if (estado.generos === k) return; nuevoPaso(); estado.generos = k; actualizar(); window.scrollTo({ top: 0 }); }
+function irIndice(k) { if (estado.generos === k) return; nuevoPaso(); estado.generos = k; mostrar(); }
 // todos los sellos con su número de discos (data/nombres.json, el mismo fichero del buscador); al tocar uno, sus discos (su trozo de data/buscar)
 const SELLOS = { q: "", orden: "discos", ver: 60 };
 function pintarSellos() {
   const main = $("#contenido"); main.classList.remove("lista", "tabla", "grande");
   const falta = !NOMBRES;
   main.innerHTML = `<section class="semana" data-seccion="sellos">${indiceHTML("sellos")}<h2><span>${esc(t("sellos.titulo"))}</span><span id="sellosN"></span></h2><p class="g-intro">${esc(t("sellos.intro"))}</p>
-    <div class="s-controles"><input id="sellosQ" type="search" autocomplete="off" placeholder="${esc(t("sellos.buscar"))}" aria-label="${esc(t("sellos.buscar"))}" value="${esc(SELLOS.q)}">
-    <label>${esc(t("sellos.orden"))} <select id="sellosOrden"><option value="discos">${esc(t("sellos.orden_discos"))}</option><option value="nombre">${esc(t("sellos.orden_nombre"))}</option></select></label></div>
+    <div class="s-controles fila-buscar"><input id="sellosQ" type="search" autocomplete="off" placeholder="${esc(t("sellos.buscar"))}" aria-label="${esc(t("sellos.buscar"))}" value="${esc(SELLOS.q)}">
+    <label><select id="sellosOrden" aria-label="${esc(t("sellos.orden"))}"><option value="discos">${esc(t("sellos.orden_discos"))}</option><option value="nombre">${esc(t("sellos.orden_nombre"))}</option></select></label></div>
     <div class="generos" id="sellosLista" aria-busy="${falta}"></div><p class="s-mas"><button class="chip" id="sellosMas" hidden>${esc(t("sellos.mas"))}</button></p></section>`;
   const filas = () => {
     if (!NOMBRES) return;
@@ -252,7 +251,7 @@ function pintarGeneros() {
     const b = e.target.closest(".genero"); if (!b) return;
     nuevoPaso();
     Object.assign(estado, sinFiltros(), { subs: new Set([b.dataset.sub]), desde: "", hasta: "", milista: false, orden: "fecha" });
-    actualizar(); window.scrollTo({ top: 0 });
+    mostrar();
   };
 }
 
@@ -347,14 +346,13 @@ function seccionSiguiendo() {
 function pintar() {
   $("#contenido").removeAttribute("aria-busy");
   const k = claveVista(), f = familiaVista();
-  if (restaurarVista(k)) { TURNO_PINTADO++; avisarFallo(); if (FOCO_SECCION) focoEncabezado(); return; }
+  if (restaurarVista(k)) { TURNO_PINTADO++; avisarFallo(); ponerSitio(); if (FOCO_SECCION) focoEncabezado(); return; }
   VISTAS.pendiente = k; VISTAS.familia = f; VISTAS.espera = false; VISTAS.parcial = false; VISTAS.lista = null;
   pintarVista();
-  if (VISTAS.ponerY != null) { scrollTo(0, VISTAS.ponerY); VISTAS.ponerY = null; }
-  colocarBotonesVista($("#contenido")); VISTAS.yPrevio = null; if (FOCO_SECCION) focoEncabezado();      // N9.471 (D4)
+  colocarBotonesVista($("#contenido")); if (FOCO_SECCION) focoEncabezado();      // N9.471 (D4)
   if (faltaPorFallo()) VISTAS.espera = true;      // a medias: no se guarda para volver a ella
   VISTAS.actual = { k, f, ver: VISTAS.ver, ok: !VISTAS.espera && !VISTAS.parcial, tandas: estado.tandas, dep: depVista(), seq: VISTAS.seq, lista: VISTAS.lista, clases: $("#contenido").className };
-  avisarFallo();
+  ponerSitio(); avisarFallo();
 }
 // N9.607: «TEN» enseñaba 30 discos («Everyone for Ten Minutes», «Tennis»…) antes que «TEN – TEN». Primero lo que se llama justo así, luego las palabras enteras
 function primeroLoExacto(ds, q) {
@@ -560,7 +558,7 @@ function pintarVista() {
     const previa = main.querySelector("section.previa");
     const tpl = document.createElement("template"); tpl.innerHTML = html.slice(0, corte);
     const nueva = tpl.content.querySelector('[data-seccion="semana"]');
-    if (AMPLIANDO || VISTAS.ponerY != null || VISTAS.actual?.k === VISTAS.pendiente) { main.innerHTML = html; pintarMeses(); conectarMas(); return; }      // N9.494: una semana más se añade al final, sin rehacer la página
+    if (AMPLIANDO || NAV.sitio?.y || VISTAS.actual?.k === VISTAS.pendiente) { main.innerHTML = html; pintarMeses(); conectarMas(); return; }      // N9.494: una semana más se añade al final, sin rehacer la página
     if (previa && nueva?.parentNode === tpl.content) {
       const nodos = [...tpl.content.childNodes], i = nodos.indexOf(nueva);
       for (const c of [...main.childNodes]) if (c !== previa) c.remove();

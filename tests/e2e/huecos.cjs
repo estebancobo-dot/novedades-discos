@@ -1,6 +1,6 @@
 // N9.635 (mensajes 534 y 542): en TODAS las pantallas, al abrir y al bajar despacio, normal y muy deprisa (1.000, 3.000 y 9.000 px/s), qué parte de las fotos nuestras que están a la vista
 // falta por pintar. Móvil de 412 px, procesador 3 veces más lento, 20 Mbit/s. Las fotos son las de verdad (portadas-AAAA, en GitHub Pages), con la red de verdad.
-// Uso:  node tests/e2e/huecos.cjs [carpeta=site | https://…] [--solo portada,sellos]      Topes: data/presupuesto_rendimiento.yaml, claves huecos_*. La pantalla que se pasa se repite una vez.
+// Uso:  node tests/e2e/huecos.cjs [carpeta=site | https://…] [--solo portada,sellos,seguido]      Topes: data/presupuesto_rendimiento.yaml, claves huecos_*. La pantalla que se pasa se repite una vez.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 const args = process.argv.slice(2), donde = args[0] && !args[0].startsWith('--') ? args[0] : path.join(__dirname, '../../site'), i = args.indexOf('--solo'), SOLO = i < 0 ? [] : args[i + 1].split(',');
@@ -71,6 +71,19 @@ function INSTRUMENTO() {
     const una = async () => { try { return await larga(vista, ancho); } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) }; } }, mal = r => r.error || r.fps < tope('lista_larga_fps_min') || r.volver > tope('lista_larga_volver_ms_max') || r.salto > 4;
     let r = await una(); if (mal(r)) r = await una(); const k = `1.500 discos, ${vista} a ${ancho} px`;
     console.log(k, r.error || `${r.fps} fotogramas/s al bajar · volver a la lista ${r.volver} ms · se mueve ${r.salto} px`); if (mal(r)) fallos.push(k);
+  }
+  // N9.637 (mensaje 546): bajar 20 s seguidos con el dedo por una familia entera, contando TODAS las portadas, también las que están en Deezer. Los tramos cortos de arriba no lo veían: a partir de los 8 s faltaban 4–7 de cada 10
+  if (!SOLO.length || SOLO.includes('seguido')) {
+    const seguido = async () => { const ctx = await b.newContext({ viewport: { width: 412, height: 830 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true, locale: 'es-ES', ignoreHTTPSErrors: true });
+      try { await ctx.addInitScript(INSTRUMENTO); const p = await ctx.newPage(), c = await ctx.newCDPSession(p); await c.send('Network.enable'); await c.send('Network.emulateNetworkConditions', { offline: false, latency: 60, downloadThroughput: 5e6, uploadThroughput: 5e5 }); await c.send('Emulation.setCPUThrottlingRate', { rate: 3 });
+        await p.goto(URL_BASE + '?familia=country&desde=', { waitUntil: 'commit' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido .tarjeta'), null, { timeout: 30000 }); await p.waitForTimeout(1500);
+        return await p.evaluate(() => new Promise(ok => { const t0 = performance.now(), tramos = []; let v = 0, ult = t0, sig = 0, ts = t0, vistas = 0, faltan = 0;
+          const paso = now => { const dt = Math.min(100, now - ult); ult = now; if (now > sig) { v = Math.min(v + 7000, 11000); sig = now + 700; } v *= Math.exp(-dt / 900); scrollTo({ top: scrollY + v * dt / 1000, behavior: 'instant' });      // un empujón del dedo cada 0,7 s, que se va frenando
+            const f = [...document.querySelectorAll('#contenido img')].slice(-900).filter(i => { const r = i.getBoundingClientRect(); return r.width > 20 && r.top < innerHeight && r.bottom > 0; }); vistas += f.length; faltan += f.filter(i => !__hecha(i)).length;
+            if (now - ts > 4000) { tramos.push(Math.round(100 * faltan / (vistas || 1))); vistas = faltan = 0; ts = now; } if (now - t0 < 20100) requestAnimationFrame(paso); else ok({ tramos, discos: document.querySelectorAll('#contenido .tarjeta').length }); }; requestAnimationFrame(paso); }));
+      } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) }; } finally { await ctx.close(); } };
+    const mal = r => r.error || r.discos < 500 || r.tramos.some(x => x > tope('huecos_seguido_pct_max')); let r = await seguido(); if (mal(r)) r = await seguido();
+    console.log('20 s seguidos    ', r.error || `Country, todas las fechas (${r.discos} discos): sin pintar cada 4 s ${r.tramos.join(' · ')} %`); if (mal(r)) fallos.push('20 s seguidos');
   }
   await b.close(); console.log(fallos.length ? `NO CUMPLE: ${fallos.join(', ')} (topes en data/presupuesto_rendimiento.yaml)` : 'Ninguna pantalla enseña huecos'); process.exit(fallos.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

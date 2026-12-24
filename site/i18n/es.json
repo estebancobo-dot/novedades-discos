@@ -452,7 +452,6 @@
   "inicio.under_radar": "Poco conocidos",
   "inicio.under_radar_desc": "Discos con al menos {n} reseñas de medios y poco conocidos.",
   "ficha.mi_servicio": "Mi servicio de escucha",
-  "ficha.sin_servicio": "Sin elegir",
   "ficha.escuchar_en": "Escuchar en {servicio}",
   "ficha.cancion_en": "Buscar «{titulo}» en {servicio}",
   "semana.anterior": "Semana anterior",

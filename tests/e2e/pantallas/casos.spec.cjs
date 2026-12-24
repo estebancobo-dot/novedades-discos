@@ -25,7 +25,7 @@ test('C4 · descubrir por sello', async ({ page }) => {
 test('C14 · seguir a un sello', async ({ page, datos }) => {
   const d = datos.inicio.discos.find(x => x.sello && x.fecha <= datos.inicio.actualizado); await preparar(page); await page.goto('./#disco=' + d.id); await enDisco(page);
   await page.locator('#fichaSello').click(); await expect(page.locator('#tituloPagina')).toHaveText(d.sello);
-  await expect(page.locator('.pag-cab')).toContainText(/(Artistas|Artists)\s*\d+/); await expect(page.locator('#secciones [data-destino="explorar"]')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.pag-cab')).toContainText(/(Artistas|Artists)\s*\d+/); await expect(page.locator('#secciones [data-destino="novedades"]'), 'se ha llegado desde un disco: sigue colgando de esa sección (N9.636)').toHaveAttribute('aria-current', 'page');
   const seguir = page.locator('[data-seguir-sello]'); await seguir.click(); await expect(seguir).toHaveAttribute('aria-pressed', 'true');
   await page.locator('#secciones [data-destino="mia"]').click(); await expect(page.locator('[data-seccion="sellos-seguidos"] .chip')).toHaveText([d.sello]);
   await expect(page.locator(`[data-seccion="de-tus-sellos"] [data-id="${d.id}"]`), 'sus novedades salen en Mi música').toHaveCount(1);

@@ -7,18 +7,14 @@
 N9.562 (cuando el usuario dé la web por terminada) y las seis decisiones suyas. La fase siguiente revisa **todo** uno a uno, sin muestras al azar.
 
 **Mensaje 524 (23-dic):** no había modelo escrito. Ahora `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
-**Rediseño (mensajes 517 a 531):** el primero (23-dic, 17:49 UTC) **no lo aceptó el usuario** (mensaje 530: «casi igual que antes»; 531: faltaba comparar cada pantalla). El segundo sale de una comparativa medida (N9.634, `docs/web.md`): disco grande y filas que se deslizan, cuatro estilos a la vista (N9.630), sellos con portadas (N9.631), fecha y aviso de versión (N9.632) y fotos antes que datos (N9.633). **N9.629 a N9.634 siguen abiertas hasta que el usuario diga que lo acepta**, y la carga de datos, parada.
+**Rediseño (mensajes 517 a 545):** el usuario no ha aceptado ninguno de los dos. N9.629 a N9.634 siguen abiertas hasta que lo diga.
 Publicadas y comprobadas en vivo el 23-dic: fotos enteras y las dos flechas de volver iguales (N9.612, N9.616).
 **Noche del 23 al 24-dic (mensaje 542: seguir solo hasta la mañana):** revisión línea a línea de la web (N9.635), una sola reserva de fotos para todas las pantallas (`02-portadas.js`), y el rediseño por página: género, sello, artista y ficha con la misma cabecera
 (foto, nombre y datos), lo mejor de cada uno primero, semana y mes con flechas, buscador con artistas y sellos, y cada estilo coloca los discos a su manera. Prueba nueva `tests/e2e/huecos.cjs`: baja por las 18 pantallas a tres velocidades, en cada subida y en la web publicada.
-Listas largas (24-dic): `enTrozos`/`medirTrozos` en `02-portadas.js` las escriben en trozos que el navegador no dibuja si están lejos; `huecos.cjs --solo larga` lo mide con 1.500 discos. Comparación con Preact, Svelte y TanStack en `docs/web.md`: no compensa cambiar.
 Trampa: las capturas de `aspecto` se renuevan sin nada más corriendo en la máquina; una renovada con carga salió con un punto de diferencia y habría fallado en GitHub.
-**Publicado el 24-dic a las 03:57 UTC y comprobado en vivo**: rediseño, fotos (0 % vacías en las 18 pantallas) y listas largas. N9.629 a N9.635 esperan solo a que el usuario lo acepte; no hacer más carga de datos hasta entonces.
+**Mensajes 545 y 546 (24-dic): el rediseño NO está aceptado** («hay muchos fallos todavía»). Rehecho: navegación (N9.636), fotos al bajar mucho rato (N9.637), controles (N9.638), pestañas de disco y artista (N9.639) y Tidal (N9.640); explicado en `docs/web.md`, «Pantallas». Mi fallo: las pruebas medían
+tramos cortos; ahora `paseo.spec.cjs` pasea largo y `huecos.cjs` baja 20 s seguidos. Carga `incremental` 51514912101 lanzada con su permiso. Medida de las pruebas de Python (N9.626): ejecución 51510266307, terminada.
 
-**Hecho hoy:** repaso de todos los ficheros de código, configuración, procesos, documentos y pruebas (`data/revision_ficheros.yaml`); de 664 tareas abiertas a 45, cada una decidida con su motivo
-(`data/tareas_cerradas.yaml`); documentos rehechos.
-
-**En la web:** publicado el 22-dic el arreglo del parpadeo al recargar y del salto de la portada de la ficha. **Las fotos no están arregladas en todas las pantallas**: es el bloque 1.
 **No subir nada a `portadas-2025` ni `portadas-2026` mientras copian**: su guardado final fallaría.
 Trampa: lo que llame la primera pintada no puede vivir en `09-novedades-artistas.js`, que a veces llega después de los datos (X309).
 **En `main` desde la tarde del 22-dic, se ve tras la próxima carga**: revistas bien leídas y repetidos (N9.574), Deezer por el enlace exacto (N9.103-2.9), la API de WordPress (N9.402), una carga
