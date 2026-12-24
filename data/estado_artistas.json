@@ -1,51 +1,51 @@
 {
  "biografias": {
-  "hecho": "2026-12-23",
-  "huella": "1523800beaa6f0f0a712c549e96595355ff52f61",
+  "hecho": "2026-12-24",
+  "huella": "05238e2b21c11a9624ebea91a33d1973794fc38e",
   "minutos": 0.02,
   "pendientes": 0,
   "peticiones": 2
  },
  "fama_deezer": {
-  "hecho": "2026-12-23",
-  "huella": "eace7b8bf928cc521218d842a5e2ccd3eb59c499",
-  "minutos": 0.15,
+  "hecho": "2026-12-24",
+  "huella": "0cd161cca26b839f82c39418941f34c207f7d16b",
+  "minutos": 0.03,
   "pendientes": 0,
-  "peticiones": 25
+  "peticiones": 3
  },
  "fama_listenbrainz": {
-  "hecho": "2026-12-23",
-  "huella": "1ce70af762b0443bdc1190ba93e88fd1b4625ec8",
+  "hecho": "2026-12-24",
+  "huella": "c4131258aa8cf80ac8a6533cd781f19efa8c1d90",
   "minutos": 0.01,
   "pendientes": 0,
   "peticiones": 1
  },
  "fichas_y_discografias": {
-  "hecho": "2026-12-23",
-  "huella": "6295983cfdd2c9813ad03b28e32052754525715f",
-  "minutos": 10.83,
-  "pendientes": 2,
-  "peticiones": 102
+  "hecho": "2026-12-24",
+  "huella": "5af9347eb0be864c1aed4f8adb2c168436db7c07",
+  "minutos": 7.15,
+  "pendientes": 0,
+  "peticiones": 50
  },
  "parecidos": {
-  "hecho": "2026-12-23",
-  "huella": "b22df3c053ad439c0d1860c00d060a0a7ffd005f",
-  "minutos": 1.4,
+  "hecho": "2026-12-24",
+  "huella": "7e5efda615adbc7487d5d4efd3ffc129f58db65f",
+  "minutos": 0.4,
   "pendientes": 0,
-  "peticiones": 83
+  "peticiones": 23
  },
  "popularidad": {
-  "hecho": "2026-12-23",
-  "huella": "327d496d00b40cd0c4597d2b13b570bbeb571efe",
-  "minutos": 0.02,
+  "hecho": "2026-12-24",
+  "huella": "9007ff17805f6801484644c15755de7b6243a575",
+  "minutos": 0.03,
   "pendientes": 0,
-  "peticiones": 2
+  "peticiones": 3
  },
  "resolver_nombres": {
-  "hecho": "2026-12-23",
-  "huella": "c3586aaf26ff37358d9d17001268cfbf500c1862",
-  "minutos": 19.18,
+  "hecho": "2026-12-24",
+  "huella": "9b291e338f432af95ca8e6bab806c54aa4705ebe",
+  "minutos": 1.75,
   "pendientes": 0,
-  "peticiones": 167
+  "peticiones": 27
  }
 }

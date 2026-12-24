@@ -75911,6 +75911,8 @@
 "wd_visto": 2
 },
 "0824686c-e58c-493d-8da7-16757a9392ea": {
+"discografia": [],
+"fecha_discografia": "2026-12-24",
 "fecha_ficha": "2026-12-23",
 "nombre": "Vickie Vaughn",
 "origen": {
@@ -75926,6 +75928,8 @@
 ],
 "tipo": "Person"
 },
+"rg_leidos": 0,
+"rg_total": 0,
 "wd_visto": 2
 },
 "082a306d-f054-457b-8176-519b9d24588b": {
@@ -96531,6 +96535,29 @@
 },
 "rg_leidos": 3,
 "rg_total": 3,
+"wd_visto": 2
+},
+"0c1dd936-8cd4-4520-89db-b62a452c5bc4": {
+"discografia": [
+{
+"a": "2023",
+"rg": "7ecdec10-dbeb-40e5-9b1a-58646c04dcf3",
+"t": "Race of Time",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "edc75d49-45d7-46d9-9d8f-b447e23e7955",
+"t": "Eat Your Heart Out",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-24",
+"fecha_ficha": "2026-12-24",
+"nombre": "Vypera",
+"origen": {},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "0c28e2cf-63a0-47c3-82d1-a483d5851767": {
@@ -167486,6 +167513,56 @@
 },
 "rg_leidos": 10,
 "rg_total": 10,
+"wd_visto": 2
+},
+"13cee6ce-e90c-4b3c-8e80-2264734a6e80": {
+"discografia": [
+{
+"rg": "b7fcd55b-09a9-3b52-b345-ee84c71da2b9",
+"t": "The Weary Boys",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "3523dbfc-ae7d-36bd-b964-4e4de5de6109",
+"t": "Jumpin' Jolie",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "14bcfda4-9538-31b8-a35c-e3ed8cc80844",
+"t": "Holy Ghost Power",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "1e3dffaf-41a1-334f-a820-4f6a5cbcd8cb",
+"t": "Good Times",
+"tipo": "Album"
+},
+{
+"a": "2002",
+"rg": "95703993-7452-37f8-a6ae-4729479052ad",
+"t": "Weary Blues",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-24",
+"fecha_ficha": "2026-12-24",
+"nombre": "The Weary Boys",
+"origen": {
+"ciudad": "Austin",
+"miembros": [
+{
+"m": "14af3813-d482-4f4c-ac25-a60b18c4168c",
+"n": "Mario Matteoli"
+}
+],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "13db9d69-68ad-4459-996b-59652e2271b3": {
@@ -340382,6 +340459,20 @@
 },
 "rg_leidos": 13,
 "rg_total": 13,
+"wd_visto": 2
+},
+"283cd3cd-5741-4715-9933-49b8e74b7f97": {
+"discografia": [],
+"fecha_discografia": "2026-12-24",
+"fecha_ficha": "2026-12-24",
+"nombre": "YOSHIZAWA",
+"origen": {
+"inicio": "2023",
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 0,
+"rg_total": 0,
 "wd_visto": 2
 },
 "2841d983-f8c3-432a-af02-7407a84580a8": {
@@ -643177,6 +643268,28 @@
 "rg_total": 4,
 "wd_visto": 2
 },
+"536d67d0-517e-4fbf-8ddd-7116ca8a9804": {
+"discografia": [],
+"fecha_discografia": "2026-12-24",
+"fecha_ficha": "2026-12-24",
+"fuente_discografia": "volcado",
+"nombre": "The Val",
+"origen": {
+"ciudad": "Madrid",
+"inicio": "2010",
+"miembros": [
+{
+"m": "9104b19f-b628-42a4-9941-12b9f845c97c",
+"n": "Gabrielle De Val"
+}
+],
+"pais": "ES",
+"tipo": "Group"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
 "5372a91c-a034-4fc6-8ca8-fcd4e65bb9fe": {
 "discografia": [
 {
@@ -676075,6 +676188,137 @@
 },
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"585e51a7-3146-4e20-b7f4-e6259f660cc7": {
+"discografia": [
+{
+"a": "2026",
+"rg": "fbe0ea7b-9edc-4c60-a5d6-3aef5ec78b7d",
+"t": "Thunderous Sound",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "bb6d99a5-8f3a-439e-a455-6c94325044e8",
+"t": "The Ghosts of Arena",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "5d1b6ded-9483-4729-84b5-9e5937347883",
+"t": "Prosthetic Reality",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "fb9de342-9d9a-4c80-8362-ec3b6d0ef177",
+"t": "On/Off",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "6a01ea57-9af9-408d-8e41-32f0d9eecca5",
+"t": "Dream Lituries",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "61586327-a446-43ba-9e89-330fa5f3a3fe",
+"t": "Chronostatic",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "c966e3ee-8593-49a8-a528-a3bb3dcc08b6",
+"t": "Anchoretic Paralogue",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "96836ad3-e04f-4e90-8ad3-381c1669ee49",
+"t": "Parallelogram",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "3406a76c-4430-464d-9d66-f31c3c254308",
+"t": "Anquan / The Haters / Incapacitants / Theo Nugraha",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "1bb008ee-29c5-454a-907f-9fff795bab11",
+"t": "4-Way Split Noise",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "0e890545-c309-4fdf-aa82-825127bf7588",
+"t": "Theo Nugraha X Sarisarin",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "45cd833e-21cb-4a6a-be25-02199728b50a",
+"t": "split",
+"tipo": "EP"
+},
+{
+"a": "2017",
+"rg": "4e904b1e-70cc-4e4f-bf10-8568be3766f2",
+"t": "Aroma Kahayan",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "2e464222-02dc-4a61-9338-666ddec325dc",
+"t": "3 Way Split",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "2abbcb3b-800e-4e4e-a5ff-1114ae38bb2e",
+"t": "Split",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "9e9ed9cc-765e-4ffd-b538-734d496eff7c",
+"t": "Sabtu Siang",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "b1e69b5d-1427-4201-9c12-4cb4fac1731a",
+"t": "Musim Dingin",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "fd7762c1-dbac-44a2-8162-5020bfaa76b4",
+"t": "Its Time 4 Noise Part 13",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "b27cd28a-a12b-4feb-bcec-d4267f7b963b",
+"t": "Individual Distortion / Theo Nugraha",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-24",
+"fecha_ficha": "2026-12-24",
+"nombre": "Theo Nugraha",
+"origen": {
+"genero": [
+"experimental-rock"
+],
+"pais": "ID",
+"tipo": "Person"
+},
+"rg_leidos": 20,
+"rg_total": 20,
 "wd_visto": 2
 },
 "585e7607-efcd-4c78-b1db-11aa39c863fd": {
@@ -1187107,6 +1187351,15 @@
 "wd_visto": 2
 },
 "9e216403-cf83-42f3-b733-c18f4d08e842": {
+"discografia": [
+{
+"a": "2025",
+"rg": "90b23341-1aa0-4b22-98ad-3723a25a4989",
+"t": "Are Forever",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-24",
 "fecha_ficha": "2026-12-23",
 "nombre": "Ashes and Diamonds",
 "origen": {
@@ -1187128,6 +1187381,8 @@
 "pais": "US",
 "tipo": "Group"
 },
+"rg_leidos": 1,
+"rg_total": 1,
 "wd_visto": 2
 },
 "9e2607f8-2f9b-42ea-9652-4b5d11f8ec8d": {
@@ -1469794,6 +1470049,21 @@
 "rg_total": 11,
 "wd_visto": 2
 },
+"bd3a2311-c767-4a42-a5e9-2dcbbc95afe4": {
+"discografia": [],
+"fecha_discografia": "2026-12-24",
+"fecha_ficha": "2026-12-24",
+"fuente_discografia": "volcado",
+"nombre": "Visitant",
+"origen": {
+"inicio": "1996",
+"pais": "MY",
+"tipo": "Group"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
 "bd3cf64b-f959-49bc-9ae4-63e43e3b533e": {
 "discografia": [
 {
@@ -1572317,8 +1572587,9 @@
 }
 ],
 "fecha_discografia": "2026-12-23",
-"fecha_ficha": "2026-06-26",
+"fecha_ficha": "2026-12-24",
 "fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Aaron's Book Club",
 "origen": {
 "pais": "US",
@@ -1598937,6 +1599208,1328 @@
 },
 "rg_leidos": 9,
 "rg_total": 9,
+"wd_visto": 2
+},
+"d0649f4d-e1df-466d-ae5c-8f8c06b6163d": {
+"discografia": [
+{
+"a": "2026",
+"rg": "0dba0854-af47-4de5-a646-9ff0d07fa3c3",
+"t": "Untitled (2025)",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "5e091c3e-c9bb-452e-a8f6-b89752ed67dc",
+"t": "TOKOLOSHE ___________________________________ environmental sound matter from Southern Africa (Namibia, South Africa, Botswana, Lesotho, Eswatini)",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "1113561a-af9e-45d6-9f17-cf4d674fb409",
+"t": "Self-Analyzed Bio-Chromatics",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "d03e630e-8dc1-4ce0-9964-8e986a908f69",
+"t": "Pourable Acaridians",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "3fe7fb2d-74d7-466f-bf90-99c32f5d5bf0",
+"t": "Peaceful Narcosis",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "f58a378f-432b-4c9c-88ee-d3b1c175b641",
+"t": "Induction / Mutation",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "c966e3ee-8593-49a8-a528-a3bb3dcc08b6",
+"t": "Anchoretic Paralogue",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "04689612-7e98-4bf5-b1cf-7526aa433112",
+"t": "1981–1983",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "ad7cf394-9144-497f-a9e7-6ccacdd2b7cb",
+"t": "s/∞ 03",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "747164bd-fee3-4f75-9f34-e5530452ee04",
+"t": "[ ... ] (vol 1)",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "fa2d6059-8fbd-4bb1-b678-ad4eae2b8aa3",
+"t": "Untitled (2023–2024)",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "150b0db4-73e4-44d1-9f5b-fbb9e5b6d71a",
+"t": "Untitled (2006)",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "4fc37b3a-d61a-4dfd-aef5-add89d298032",
+"t": "Untitled #440 (In Four Cryptic Chapters)",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "3b1ab645-f953-4b48-b18e-20de72d1ced0",
+"t": "Sonic Dark Goya",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "cf97a797-2805-4cfe-bedb-161f33a40918",
+"t": "Kulu",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "f81331c7-22f8-4a73-9f63-4cd6530771c1",
+"t": "Absolute Noise Ensemble – Vol 2: Untitled Sonic Microorganisms",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "efdb4492-0b93-4eba-a3ee-a8373422568f",
+"t": "Absolute Noise Ensemble – Vol 1: Untitled Sonic Metaorganisms",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "d069b9c4-1cfa-4903-b030-4a6554356160",
+"t": "Untitled (2008)",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "1bfc90ef-7921-44da-bf6b-a7d64d37ac10",
+"t": "Untitled (2007)",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "4dd42c4e-e9ae-456b-8f35-f4d8a23481b1",
+"t": "Untitled #359",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "0c1d504a-5460-4cdc-ab60-a600e8b1e83a",
+"sec": [
+"Field recording"
+],
+"t": "Silent Trains [Korea]",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "89a10aea-7049-4d53-9582-0df75136ca17",
+"t": "Pelagic Macronuclei",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "4aa047e2-4264-4dfd-a6b2-202f7d474d90",
+"t": "HIMAVANTA ______________________________________ Environmental Sound Matter From Thailand’s Rainforests",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "69525c8c-3edf-4248-9795-623e0df841c2",
+"t": "Fabrikas [Riga]",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "ba7126df-a018-4f27-a463-557e74353168",
+"sec": [
+"Field recording"
+],
+"t": "Abducted Recorders [Cambodia & Sardinia]",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "f59d1660-1922-4ecb-9a50-f1894d3ef289",
+"t": "Untitled (2021–2022)",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "2c73f023-37c9-4294-b282-3d9e80540245",
+"t": "Untitled #408",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "3e30aa7d-fc43-4103-be28-96d4d124c8c7",
+"t": "Untitled #405",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "151ec020-f4ba-427e-88e6-2fa5ab25d2f9",
+"t": "Untitled #404",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "18675bf9-5914-4a87-97ff-8c262d3e620e",
+"t": "Untitled #229",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "0fd8babb-b4cb-4b42-af42-274cbcbb963f",
+"sec": [
+"Live"
+],
+"t": "Live in ’s-Gravenhage",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "930a4c97-db3f-489a-8fd1-4d0fa51d3dfc",
+"sec": [
+"Live"
+],
+"t": "Live in Slovakia",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "5da3e903-2d11-425f-9393-2edfe081f232",
+"sec": [
+"Live"
+],
+"t": "Live in New York & Sydney",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "87d46ebc-4720-4f73-9720-660f351f4317",
+"sec": [
+"Live"
+],
+"t": "Live in Morelia & Palermo",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "d4330147-190c-470b-be7d-1d5bc6ab4c43",
+"sec": [
+"Live"
+],
+"t": "Live in Madrid",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "92919558-a438-4d1b-b265-ec7cebb67540",
+"sec": [
+"Live"
+],
+"t": "Live in Lima",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "d5c91a0d-fde3-418d-9a03-567c449ce195",
+"t": "If Only We Had Known",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "571cd197-f058-45c6-bab6-e0b54bb01bd0",
+"sec": [
+"Field recording"
+],
+"t": "Conveyor Belts [USA]",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "308421b2-43a8-4ea6-9808-a141abc76611",
+"t": "1989",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "6c3372ce-5d58-4dbf-a008-83be1c7b2ee5",
+"t": "1988",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "f0727c3a-888e-4c12-9b4d-dc232566fb04",
+"t": "1987",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "3ba96205-f71b-40c9-955d-3d09966bb42e",
+"t": "1986",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "d9a0294b-1e4d-4a10-8689-d576bd81dc18",
+"t": "Untitled #400",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "33d61588-405c-4377-9682-fe3f8fcf1c4e",
+"t": "Untitled #313",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "3656e04f-87b9-4932-b1d0-1885d4c3fa3b",
+"sec": [
+"Live"
+],
+"t": "Live in Jerusalem & Johannesburg",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "b0b84804-c65d-40c5-8913-82655191a7e2",
+"sec": [
+"Soundtrack"
+],
+"t": "Dynamo [original soundtrack]",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "f5de866b-a139-4603-8d9a-85ee5f1047ad",
+"t": "Calakmul: Environmental Sound Matter From the Mexican Rainforest",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "dc136a3d-6e97-4064-b163-867254c4b884",
+"t": "Untitled (2020)",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "3490099e-a076-4366-8f54-d832f21f05d8",
+"t": "Sacrificed Phloem (Zannec Line)",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "6e2c0ed8-f8d9-4209-8e13-e24594962e09",
+"t": "Proteoclastic Ionizer",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "e8276a92-de9f-4e54-adcf-4c1eceb12523",
+"sec": [
+"Live"
+],
+"t": "Live in Medellín",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "86365af3-bdb8-4f08-961f-6862ea1f1700",
+"t": "Interpleural Nociceptors",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "787c426f-9073-44ef-b27a-c0f6ebf7c1e5",
+"t": "Hidden Island Music (Untitled #398)",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "eb9abd63-a18a-4fda-9a9a-2efd38165347",
+"t": "DSB",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "ff627c6c-2134-4dd1-9563-211df37a73e5",
+"t": "Animast",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "e87d9357-0834-4067-b9b2-0f1d7f413a8b",
+"t": "Wilderness Studio 2005–2019",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "4e03c5ea-6ccc-4b3b-abbe-c0c48b5b74ec",
+"t": "Untitled (2019)",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "0a4e321a-800d-4893-a082-4fa70baf3993",
+"t": "Untitled #381",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "14bf3b3e-f5ac-4e3c-99d9-8437de3e2a0a",
+"t": "Untitled #366",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "b84cdeae-140d-4cdd-bee0-cd91fa21874e",
+"t": "Untitled #346",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "2fbee752-a527-468e-8218-22228f5663ee",
+"t": "Scleractinian LH-Loop Freeze",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "f23ac59d-0009-45ac-a186-d48de8de74ec",
+"t": "Neocortical F-Bars",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "5246b3a1-7c03-4310-9988-7fca96182088",
+"t": "Dropzone Cryonics",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "8e8839fd-bcfc-426e-a5a9-a7a8450c92f9",
+"t": "Conscious Polarize",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "e2e29312-0755-4ea9-bb0f-01ba1eac3b36",
+"t": "Circadian Polymers",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "463f8476-67ae-4212-9cbc-fba0621cc329",
+"sec": [
+"Compilation"
+],
+"t": "A Bunch of Stuff (1980–2020): 40 Years of Sonogenic Composition",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "b5b346bb-0e5f-4a53-85a8-0462608e26c4",
+"t": "1985",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "1d46df9b-719f-4dee-9f89-bface0e6dd1b",
+"t": "1984",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "13565ff5-3d4b-433d-b334-86ad26d40d21",
+"t": "1983",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "41314b3d-e2a8-4981-859b-2eb22afc87e7",
+"sec": [
+"Compilation"
+],
+"t": "VirtuAural Electro-Mechanics (Machinic Pieces 1995–2018)",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "6309b3a0-6a4f-4162-9bf5-ca90e67c0979",
+"t": "Untitled (2018)",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "e441865d-8570-4178-98a9-34108027745b",
+"t": "Untitled (2017)",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "47f1211d-4ee2-450f-855a-2a4bc70ee372",
+"t": "Untitled #370",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "8eacb95e-6ac6-485a-8a14-47ec2a13c51f",
+"t": "Ekkert Nafn",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "fc791f03-b7f1-41c6-9ebe-2c2554273c6b",
+"t": "Untitled #360",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "7a05c955-c035-4fb3-aee3-298d49b7636d",
+"t": "Sonic Fields Vlieland",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "f2dc4f84-8736-4d90-a726-fe79d61df32e",
+"sec": [
+"Soundtrack"
+],
+"t": "No",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "6361809a-64ad-43f2-b99e-8cadcf7efcbe",
+"t": "Untitled (2015–2016)",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "a5c7e84b-07e1-4264-b6b9-c1d6f70d6d2a",
+"t": "Untitled (2012–2014)",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "a5ee7d50-d952-486c-ae1c-6fc5971bf34d",
+"t": "Untitled #352",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "a94e9501-f29c-4e16-88e7-402c25111718",
+"t": "Sonic Seeds",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "76cfe2ba-3ae4-4a2a-9a51-f9822837e522",
+"t": "Khandroma",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "fc2be05f-4ebb-43cb-b160-c4cc22f12d52",
+"t": "Elusions",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "d4a72956-5164-4521-bc2e-2f0192dd4517",
+"t": "DPM",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "784a705b-287c-4109-a9d9-0e5edca7de5f",
+"t": "Untitled #347",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "62a638f5-0c93-467e-9ee6-b917a7a3c7a0",
+"t": "Untitled #337",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "3a8559dc-f2ca-4e4c-9738-8d70afd15872",
+"t": "Untitled #320",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "ca97fcd6-76fe-48d1-9186-c05b4a37ad42",
+"t": "Sonopolis",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "0c662d82-e1b3-4bba-98f3-4209790d11bb",
+"t": "HMSN",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "d93c3b56-de60-440e-a189-e2d7b3c61cd9",
+"t": "Anima Ardens",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "74bae6a3-bd6c-4d3f-9a04-d0d2006854cf",
+"t": "Untitled #300",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "c616c7a4-5ef2-4622-b7a1-2a39c22eb4e5",
+"t": "Untitled #274",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "4e591b1b-d610-42af-bc4d-c171a855d88c",
+"t": "Tāwhirimātea",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "a14ee929-359b-460a-acce-3909eaa525d6",
+"t": "Belu",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "fcb6b1e7-642d-436e-8bfa-652928c8e55b",
+"t": "1980–82",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "d68912ba-de7f-4c0d-873f-49f17244ae8a",
+"t": "udhv Gibel",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "0322fe70-13ce-4b56-b33a-e0e8ccf01ecd",
+"t": "Yanayacu",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "7c6fa485-5895-4850-b7cb-5e7fe19653a5",
+"t": "Untitled (2011)",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "4448d8bf-e2fd-4907-9041-84cc1ce5482d",
+"t": "Untitled #295",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "63dcf7d0-49a5-4af6-a5e6-ac10eb02886f",
+"t": "Untitled #290",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "87320981-e1ec-40ab-895a-907390e381c2",
+"t": "Untitled #281",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "74ffb5b9-e503-4b5e-b5da-de39fe948c3c",
+"sec": [
+"Compilation"
+],
+"t": "Presque tout: Quiet Pieces 1993–2013",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "248d15ef-c9b4-4c06-94ea-23fa66bccf85",
+"t": "Obatalá-Ibofanga",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "6c4adc28-32f2-4ff6-b8b0-135a970be22a",
+"t": "JAALJTH",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "a38e5185-8b1d-4572-8b2a-b3c077ae654a",
+"t": "Hyper-Rainforest",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "d4e5baa1-6826-4e64-8216-1ec4ceb61fc2",
+"t": "With/In",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "a9e4f0f3-779d-43c9-96a4-01cd5f86f124",
+"t": "Untitled #309",
+"tipo": "EP"
+},
+{
+"a": "2013",
+"rg": "30425ae0-0a0c-45e6-ac9c-1da88a55465f",
+"t": "Untitled #308",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "6fe88f8b-3ea7-41f6-b26f-6c24ac1eeb7e",
+"t": "Untitled #305 (Seven Nights)",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "813aafbe-1c8f-439a-bc34-98297b7bc78f",
+"t": "Lith",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "3f37418d-c880-4922-9eb3-7dda91a6fa1d",
+"t": "Heitsi-Eibib-Rec",
+"tipo": "EP"
+},
+{
+"a": "2013",
+"rg": "0a279957-a48e-4fc9-86ae-4504e6fb1572",
+"t": "Erm",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "2272733f-075a-4406-b57a-b13fbcf1f972",
+"t": "Untitled (2010)",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "d12a267f-299e-48b1-ba8d-30276ad7758a",
+"t": "Untitled #284",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "cae17140-0edd-451e-802b-6935d8941a40",
+"sec": [
+"Live"
+],
+"t": "Untitled #275",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "539508f7-8be8-4447-8964-418329eef50b",
+"t": "1980/2010",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "52b3ca26-ff02-4853-8872-6a80170ce679",
+"t": "Untitled (2009)",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "09dec69c-726e-46fd-b0e8-edaa030fb7a4",
+"t": "Untitled #282 / 9 Minute Glitch",
+"tipo": "EP"
+},
+{
+"a": "2011",
+"rg": "3994f196-eebf-4d61-9cb9-b13d57e7252c",
+"t": "Untitled #272 (Antarctica Variations)",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "7563fa1b-d3b5-4b71-bd7f-2dfd8bafcd57",
+"t": "Untitled #229 / Eozoön",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "e97f092c-9231-49bb-9481-69ee7fc749a3",
+"t": "Untitled #205",
+"tipo": "EP"
+},
+{
+"a": "2011",
+"rg": "69238549-09ee-4995-ba4c-7ccd75b24aed",
+"t": "Titans",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "83614f64-20d0-42bb-b11e-7220de2de63b",
+"t": "Quartet for the End of Space",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "e42abd6d-5f11-41f3-abe9-2f26b30f89be",
+"t": "KRMN",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "e5c505bb-4e05-4e22-a26e-23bb58234130",
+"t": "Hypogeion",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "921f0751-7396-4a98-98d2-b41dc6426586",
+"t": "Fango de Euriptéridos",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "43154a5b-532a-4414-a86f-950bfb872324",
+"t": "Elektra Bidasoa",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "b3834ac0-8e8c-4372-8997-af179faa13c6",
+"t": "Concert For 300 Magnetic Tapes",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "14120688-e168-4ac6-a1c8-12eb6c85c8f0",
+"t": "Untitled #271",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "87bdb24e-23d1-497c-b167-71acb04eadd0",
+"t": "Untitled #244",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "46c8b446-c490-466f-b00c-a5f5fa85a049",
+"t": "Machines",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "f24b89a9-1d15-47fb-a7f6-b8bcdb057062",
+"sec": [
+"Live"
+],
+"t": "Live in Frankfurt",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "b755abbf-c323-4481-9a4b-00f21b16ae06",
+"t": "Köllt / Kulu",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "a7e5abc2-0371-4dee-90f9-afa8a175a784",
+"t": "IC",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "00d4eb6c-ca0c-463c-b0f4-4386f335d0b6",
+"t": "Amarok",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "9513c152-b3a0-4c13-910c-0878c6134e71",
+"t": "Untitled #228",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "65dde361-6190-4406-8140-db867becdb89",
+"sec": [
+"Compilation"
+],
+"t": "Through the Looking-Glass",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "b2c831c0-a020-4f0c-af1d-53e130c27621",
+"t": "In De Blaauwe Hand",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "55b289c0-d5bc-3a2b-93fb-92b5e13b6ee2",
+"t": "HB",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "7ace3f64-35d7-450f-b5bd-59815c746120",
+"t": "Untitled (2006–2007)",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "44c1968a-28a2-4039-9409-52fa9d670d0f",
+"t": "Untitled #213",
+"tipo": "EP"
+},
+{
+"a": "2008",
+"rg": "7fe2a152-847b-46f3-9051-ae5e0f46bb7b",
+"t": "Untitled #188",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "8fde0be7-b294-4f19-8ae6-760a5f0a81a7",
+"sec": [
+"Soundtrack"
+],
+"t": "TechnoCalyps",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "86fc5ce7-4bf0-4bc6-b615-e27a82129bec",
+"t": "TDDM",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "5e2cec69-145a-4d53-9a73-9e520647e369",
+"sec": [
+"Compilation"
+],
+"t": "Nowhere: Short Pieces 1983 to 2003",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "7ed7fe78-a017-4d71-993c-18e3a29efdfa",
+"sec": [
+"Live"
+],
+"t": "Live in Auckland",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "1347c9c8-e02d-489c-8802-bf12a227d760",
+"t": "Conops",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "b7d1eec0-39e4-4e03-be6d-c2cfceb39d4a",
+"t": "Wind [Patagonia]",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "3c20c65e-c45f-4311-bdb9-388e32beb0ef",
+"t": "Lopez Island",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "eba051dd-1c47-4639-aa70-6940046faa96",
+"t": "Untitled (2005)",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "13db2c28-a03e-4fbf-90a1-fb95c93415f8",
+"t": "Untitled (2004)",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "32efefaa-32ba-4758-a8ca-6e620fc1a12d",
+"t": "Untitled #180",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "0e3f213c-cf33-4945-b9d9-84031247dda0",
+"t": "Untitled #164",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "6329f142-52cd-4695-a448-7aa9f82b1c17",
+"t": "Untitled #157 / Megalithium One",
+"tipo": "EP"
+},
+{
+"a": "2006",
+"rg": "50783640-e3d4-49cf-8017-e617ecf475c1",
+"t": "Hysechasterion",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "c6b1094c-0bc0-4559-8e3b-7e1262145208",
+"t": "El día anterior a la emergencia de los adultos de magicicada",
+"tipo": "EP"
+},
+{
+"a": "2006",
+"rg": "a4640b59-2632-4787-aba7-4c6f704e9d91",
+"t": "Drowning / Untitled #185",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "a268c359-3f6b-3a8a-9b3e-4a2954c06363",
+"t": "Buzzin’ Fly / Dormant Spores",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "95549e3c-29c2-4857-ad4b-65f1a4961aad",
+"t": "Absolute Noise Ensemble",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "756a9b30-775f-4100-ad8f-30ac5b58a29f",
+"t": "A Sudden Pest of Droning Pseudoinsects",
+"tipo": "EP"
+},
+{
+"a": "2005",
+"rg": "9d2e8da3-f8db-38fc-9bdc-5b7ded7a50e5",
+"t": "Solid State Flesh / Solid State Sex",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "57e95d55-b4c0-3387-96a0-5c0740f1ccab",
+"t": "Mavje",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "ee9612a7-cbc8-44c3-b72e-56ed2f15ee86",
+"sec": [
+"Live"
+],
+"t": "Live in San Francisco",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "592cd8c7-dc27-4374-9255-9392e8723ede",
+"t": "Untitled #150",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "29e441af-7d96-4a88-b306-b087daaeb932",
+"sec": [
+"Live"
+],
+"t": "Live in Montréal",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "d3e8c425-6966-4287-97d9-582c9566e048",
+"t": "A szellem álma",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "32234a77-8b33-4615-ae15-52d96bfe2f93",
+"t": "Wasps",
+"tipo": "EP"
+},
+{
+"a": "2003",
+"rg": "5e4543cf-83d7-4452-81bc-8b1fb5d88b01",
+"sec": [
+"Live"
+],
+"t": "Live in ’s-Hertogenbosch",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "c865e73f-c5e9-3bcc-822c-f23a44dd7fdd",
+"t": "Addy en el País de las Frutas y los Chunches",
+"tipo": "Album"
+},
+{
+"a": "2002",
+"rg": "f1dc4e6e-00b9-4cc7-8d44-1576ed069476",
+"t": "Untitled #123",
+"tipo": "Album"
+},
+{
+"a": "2002",
+"rg": "161c366d-d1df-4bbb-9720-6e96ad60d1ba",
+"t": "Le Chemin du paradis",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "58ae2bb2-af8a-4f37-b3c0-784fed655c2d",
+"t": "Untitled (2000)",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "f43d4a82-eb18-43f8-ab8d-0f2d7206109b",
+"t": "Untitled (1999)",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "82ce8638-b8fd-3a75-aad6-a0dfbbd9cef8",
+"t": "Knowing When to Not Know",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "6ee1bae4-87ef-434c-8f43-404de738ea24",
+"t": "Klr",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "4dc1295e-ff6c-4340-9564-e73d01e5161e",
+"t": "Buildings [New York]",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "4a9d1a19-90eb-4e4d-8bdd-100e4bdf4a4f",
+"t": "Whint",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "90eac612-db88-4272-8e43-5bd9b687a9bd",
+"t": "Untitled #92",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "434643f0-71ab-3066-a930-6c448011082b",
+"t": "Untitled #89",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "6ccc7da1-5a0d-44e9-8ad5-5c6570882f4c",
+"t": "Untitled #104",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "f1e0a920-27a6-431d-be73-8edf3d7b7fe7",
+"t": "NAV",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "5e58a937-f2fb-4dc1-b529-8aa74bfa7f47",
+"t": "Belle Confusion 0247",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "c0299ff6-d6d2-4752-baf4-36accca88f27",
+"t": "Belle Confusion 00",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "088cc3c4-70e4-3e0c-a534-6deb35bbead8",
+"t": "Untitled: 1981–1983",
+"tipo": "EP"
+},
+{
+"a": "1999",
+"rg": "74df25cf-93ba-489c-a86f-5614b2c38199",
+"t": "Untitled (1998)",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "3520461f-bd7b-3e49-8cae-32732e0ba537",
+"sec": [
+"Live"
+],
+"t": "Untitled (1993)",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "9c1948b0-08c5-3f6c-af26-1f0064bb187b",
+"t": "Untitled #91",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "d7ee8bb6-ad5a-32bb-b263-7ff6d4e56b20",
+"t": "Untitled #90",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "69b74d33-bbdb-3eef-b849-817f89e397a1",
+"t": "Untitled 74",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "d604982c-f807-401c-908c-85e7b554eb63",
+"t": "Temizlemek",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "6d651d81-827e-3157-8072-77332447ae6b",
+"t": "La Selva",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "262eaa7e-0fa4-4272-b8e3-3c7ab0bc8e45",
+"t": "Belle Confusion 969",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "e555621b-61f1-42b6-a409-d768e82534a5",
+"t": "Untitled Music for Geography",
+"tipo": "Album"
+},
+{
+"a": "1997",
+"rg": "76f29db6-a4a8-421c-905b-42a5498136bb",
+"t": "Paris Hiss",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "fde7962f-d514-4633-8c07-0f0ff297e862",
+"t": "Belle Confusion 966",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "b572b0eb-724a-44db-a2a1-cae24387e79d",
+"t": "Warszawa Restaurant",
+"tipo": "Album"
+},
+{
+"a": "1995",
+"rg": "94afd300-0074-40fc-b9d6-14fa35824108",
+"t": "Qal’at Abd’Al-Salam / O parladoiro desamortuxado",
+"tipo": "Album"
+},
+{
+"a": "1994",
+"rg": "7edacc9f-af28-40a0-86b0-578da113c6cf",
+"t": "Tonhaus",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "50a5722c-2326-49ef-94e0-0c1520b4527c",
+"t": "Fragment 5",
+"tipo": "EP"
+},
+{
+"a": "1993",
+"rg": "23c60370-aa8f-30d6-ab47-4ace9a789c73",
+"t": "Azoic Zone",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "7eed79d6-1854-42ca-9390-043ef1b92fb5",
+"t": "UAISCM4:Tlaloc",
+"tipo": "Album"
+},
+{
+"a": "1986",
+"rg": "db82d28d-2bef-4568-821b-97164b066941",
+"t": "Lysiosquilla Gaussia",
+"tipo": "Album"
+},
+{
+"a": "1986",
+"rg": "1ba67768-d2d1-4144-8651-2a86c58a7463",
+"t": "Arañas",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-24",
+"fecha_ficha": "2026-12-24",
+"nombre": "Francisco López",
+"origen": {
+"ciudad": "Madrid",
+"genero": [
+"death-metal"
+],
+"inicio": "1964",
+"miembro_de": [
+{
+"m": "0ac23f62-2027-43ad-b132-8e37cd28db2b",
+"n": "BioMechanica"
+}
+],
+"pais": "ES",
+"tipo": "Person",
+"wikidata": "Q5483618"
+},
+"rg_leidos": 220,
+"rg_total": 220,
 "wd_visto": 2
 },
 "d065eef7-3541-4d76-b54b-6ba15cba1554": {
@@ -1688485,6 +1690078,44 @@
 "origen": {},
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"e0ba358c-962b-4ef3-a2b2-1c16c212989b": {
+"discografia": [
+{
+"a": "2009",
+"rg": "49e4b93e-b499-4958-b26e-7959bc6e0a00",
+"t": "Celebration",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "8411a7dc-0f47-42e2-a82c-35c6059577cf",
+"t": "Step Up",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "3564e3bd-ca21-488c-b5a5-75eed2730371",
+"t": "Devil or Dove",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "a12b2c75-6339-3331-b576-79b2372d4f2f",
+"t": "Dancing for Miles",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-24",
+"fecha_ficha": "2026-12-24",
+"nombre": "Zoe Schwarz",
+"origen": {
+"pais": "GB",
+"tipo": "Person"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "e0bafb6c-5abb-4ea2-a6c9-8ba276360cb3": {
@@ -1830112,6 +1831743,29 @@
 },
 "rg_leidos": 43,
 "rg_total": 43,
+"wd_visto": 2
+},
+"f74475df-59ff-47b1-866e-87466ab794b1": {
+"discografia": [
+{
+"rg": "d163cea7-cf31-4c7c-a78d-8407b1106741",
+"t": "Tryin' to Get By",
+"tipo": "Album"
+},
+{
+"rg": "07576e83-4881-4fb9-a4a9-ef6c307f89d8",
+"t": "Trouble for Me",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-24",
+"fecha_ficha": "2026-12-24",
+"nombre": "Weldon Henson",
+"origen": {
+"tipo": "Person"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "f7470944-6740-446a-8190-2d8fe6dad6cc": {

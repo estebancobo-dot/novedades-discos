@@ -1461,6 +1461,11 @@
 "m": null,
 "n": "BobKat – Bob Davoli & Kathleen Parks"
 },
+"bodinrocker": {
+"f": "2026-12-24",
+"m": null,
+"n": "Bodinrocker"
+},
 "body talk": {
 "confianza": 1.0,
 "f": "2026-12-23",
@@ -5094,6 +5099,11 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Isaac Jacob Band"
+},
+"isaiah collier william hooker william parker": {
+"f": "2026-12-24",
+"m": null,
+"n": "Isaiah Collier, William Hooker, William Parker"
 },
 "isbel pless": {
 "f": "2026-12-23",
@@ -11892,6 +11902,13 @@
 "m": null,
 "n": "Vagina Artists"
 },
+"val": {
+"confianza": 1.0,
+"f": "2026-12-24",
+"m": "536d67d0-517e-4fbf-8ddd-7116ca8a9804",
+"n": "The Val",
+"score": 100
+},
 "valerie smith": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -12051,6 +12068,13 @@
 "m": "85258653-fb5b-46b9-b507-ccf0886c9d16",
 "n": "Visions Unseen"
 },
+"visitant": {
+"confianza": 1.0,
+"f": "2026-12-24",
+"m": "bd3a2311-c767-4a42-a5e9-2dcbbc95afe4",
+"n": "Visitant",
+"score": 100
+},
 "vokodlok": {
 "confianza": 0.95,
 "f": "2026-12-23",
@@ -12080,6 +12104,13 @@
 "f": "2026-12-23",
 "m": "455bea59-6620-4d0d-8d06-f99729fa68c1",
 "n": "Voyna"
+},
+"vypera": {
+"confianza": 1.0,
+"f": "2026-12-24",
+"m": "0c1dd936-8cd4-4520-89db-b62a452c5bc4",
+"n": "Vypera",
+"score": 100
 },
 "wailin walker": {
 "confianza": 0.95,
@@ -12143,10 +12174,22 @@
 "m": "2161ba8b-c936-45c5-8863-d70398e6396d",
 "n": "Wayne Faler"
 },
+"wayne scott": {
+"f": "2026-12-24",
+"m": null,
+"n": "Wayne Scott"
+},
 "wc beck": {
 "f": "2026-12-23",
 "m": null,
 "n": "WC Beck"
+},
+"weary boys": {
+"confianza": 1.0,
+"f": "2026-12-24",
+"m": "13cee6ce-e90c-4b3c-8e80-2264734a6e80",
+"n": "The Weary Boys",
+"score": 100
 },
 "weedipus": {
 "f": "2026-12-23",
@@ -12158,6 +12201,13 @@
 "f": "2026-12-23",
 "m": "73aa923d-ac29-47b1-94e9-e4d68012a709",
 "n": "Weird Herald"
+},
+"weldon henson": {
+"confianza": 1.0,
+"f": "2026-12-24",
+"m": "f74475df-59ff-47b1-866e-87466ab794b1",
+"n": "Weldon Henson",
+"score": 100
 },
 "wendy newcomer": {
 "confianza": 0.95,
@@ -12245,6 +12295,11 @@
 "m": null,
 "n": "Will Carter Band"
 },
+"will clark": {
+"f": "2026-12-24",
+"m": null,
+"n": "Will Clark"
+},
 "will finn and rosie calvert": {
 "f": "2026-12-23",
 "m": null,
@@ -12316,6 +12371,11 @@
 "f": "2026-12-23",
 "m": "cd4e317c-b2f5-4932-b791-dc8788a6f6b1",
 "n": "Windsong"
+},
+"windswept": {
+"f": "2026-12-24",
+"m": null,
+"n": "Windswept"
 },
 "windwalker": {
 "f": "2026-12-23",
@@ -12416,6 +12476,13 @@
 "m": null,
 "n": "Yon Mon"
 },
+"yoshizawa": {
+"confianza": 1.0,
+"f": "2026-12-24",
+"m": "283cd3cd-5741-4715-9933-49b8e74b7f97",
+"n": "Yoshizawa",
+"score": 100
+},
 "your friend juniper": {
 "f": "2026-12-23",
 "m": null,
@@ -12485,5 +12552,12 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Zoe FitzGerald Carter"
+},
+"zoe schwarz": {
+"confianza": 1.0,
+"f": "2026-12-24",
+"m": "e0ba358c-962b-4ef3-a2b2-1c16c212989b",
+"n": "ZOE SCHWARZ",
+"score": 100
 }
 }
