@@ -17,10 +17,10 @@ for (const caso of Object.keys(CASOS)) test(`${caso}: se ve bien en las cuatro v
       const c = document.querySelector('#contenido'), r = x => x.getBoundingClientRect(), ve = x => x.getClientRects().length;
       const discos = [...c.querySelectorAll('.tarjeta, .ranking-disco, .tabla-discos tbody tr, .discografia li')].filter(ve), barra = c.querySelector('.barra-lista'), botones = [...c.querySelectorAll('.vista-sel, .vistas-lista')].find(ve);
       const n = c.querySelector('.barra-lista > .b-n'), reales = DATOS.discos.filter(d => pasa(d)).length;
-      const primero = discos.find(d => d.closest('section') === botones.closest('section'));
-      return { discos: discos.length, fotos: [...new Set(discos.map(d => Math.round(d.querySelector('.portada')?.getBoundingClientRect().width || 0)))], ancho: scrollX + document.documentElement.scrollWidth - innerWidth,
+      const primero = discos.find(d => d.closest('section') === botones.closest('section')), arriba = discos[0];      // N9.629: lo primero que se ve de un género o un sello son sus mejores discos; la lista entera va debajo
+      return { discos: discos.length, fotos: [...new Set(discos.filter(d => !d.closest('.carril, .protagonista') && !d.matches('.ranking-lista > li:first-child *, .con-grande + .rejilla > :first-child')).map(d => Math.round(d.querySelector('.portada')?.getBoundingClientRect().width || 0)))], ancho: scrollX + document.documentElement.scrollWidth - innerWidth,
         barra: barra ? Math.round(r(barra).height) : 0, cortado: barra ? [...barra.children].filter(x => !x.matches('.orden-vista, .vista-sel') && x.scrollWidth > x.clientWidth + 1 && getComputedStyle(x).display !== 'inline').length : 0,
-        invade: primero ? Math.max(0, Math.round(r(botones).bottom - r(primero).top)) : 0, antes: primero ? Math.round(r(primero).top / Math.max(innerHeight, innerWidth < 760 && /iPhone/.test(navigator.userAgent) ? 762 : 0) * 100) : 0,
+        invade: primero ? Math.max(0, Math.round(r(botones).bottom - r(primero).top)) : 0, antes: arriba ? Math.round(r(arriba).top / Math.max(innerHeight, innerWidth < 760 && /iPhone/.test(navigator.userAgent) ? 762 : 0) * 100) : 0,
         dice: n && !n.textContent.includes('+') ? +n.textContent.replace(/\D/g, '') : null, reales,
         grises: discos.filter(d => { const i = d.dataset.id || d.querySelector('[data-id]')?.dataset.id; return POR_ID[i]?.portada && d.querySelector('.portada') && !d.querySelector('.portada img'); }).length };
     });      // «antes»: sobre los 762 px del Pixel; Safari enseña 664 del iPhone con sus barras y los recupera al bajar
@@ -31,6 +31,7 @@ for (const caso of Object.keys(CASOS)) test(`${caso}: se ve bien en las cuatro v
     expect.soft(m.cortado, `${vista}: textos cortados en la fila de los botones`).toBe(0);
     if (m.dice !== null) expect.soft(m.dice, `${vista}: el número de discos que dice`).toBeGreaterThanOrEqual(m.reales);
     if (isMobile) {
+      // N9.629: los destacados (a todo el ancho, el del mes) y los de las filas que se deslizan tienen su propio tamaño: estilos.spec.cjs
       const toca = { rejilla: (ancho - 12) / 2, grande: ancho, lista: 88, tabla: 44 }[vista];
       for (const w of m.fotos) expect.soft(Math.abs(w - toca), `${vista}: la foto mide ${w} px y toca ${Math.round(toca)}`).toBeLessThanOrEqual(3);
       expect.soft(m.barra, `${vista}: alto de la fila de los botones`).toBeLessThanOrEqual(56);
@@ -55,14 +56,14 @@ test('al bajar y volver a subir solo tapa la fila del buscador', async ({ page, 
 test('en el móvil, la cabecera son dos filas y el primer disco empieza arriba', async ({ page, datos, isMobile }, info) => {
   test.skip(!isMobile, 'solo el móvil');
   await preparar(page);
-  for (const [caso, tope] of [['portada', 170], ['familia', 215], ['todas', 260], ['genero', 265], ['mejor', 230]]) await test.step(caso, async () => {
+  for (const [caso, tope] of [['portada', 170], ['familia', 215], ['todas', 260], ['genero', 330], ['mejor', 230]]) await test.step(caso, async () => {
     await abrir(page, caso, datos); await page.evaluate(() => scrollTo(0, 0));
     const r = await page.evaluate(() => { const ve = x => { const q = x.getBoundingClientRect(); return q.width > 1 && q.height > 1 && q.top < innerHeight && q.bottom > 0 && q.left < innerWidth && q.right > 0; }, primero = [...document.querySelectorAll('#contenido [data-id] .portada')].find(ve).getBoundingClientRect().top;
       return { primero: Math.round(primero), mandos: [...document.querySelectorAll('.cab button, .cab a, .cab select, .cab input, #contenido button, #contenido select, #contenido input')].filter(x => ve(x) && !x.closest('[data-id]') && x.getBoundingClientRect().bottom <= primero).length }; });
     expect.soft(r.primero, `${caso}: altura del primer disco`).toBeLessThanOrEqual(tope); expect.soft(r.mandos, `${caso}: cosas que tocar encima de los discos`).toBeLessThanOrEqual(14);
   });
   await abrir(page, 'portada', datos); await page.locator('#abrirFiltros').click(); await abreLinea(page, '#rapidosPanel'); await page.locator('#rapidosPanel [data-rapido="30"]').click(); await page.locator('#aplicar').click();
-  await expect.poll(() => page.evaluate(() => [estado.desde, estado.hasta].join())).toBe(await page.evaluate(() => rangosRapidos().find(r => r[0] === '30').slice(1).join())); await expect(page.locator('#activos')).toContainText('30');
+  await expect.poll(() => page.evaluate(() => [estado.desde, estado.hasta].join())).toBe(await page.evaluate(() => rangosRapidos().find(r => r[0] === '30').slice(1).join())); await expect(page.locator('.periodo .semana-txt')).toContainText('30');
 });
 
 test('al llegar los datos, la portada ya escrita en la página no se mueve', async ({ page }) => {
@@ -111,12 +112,12 @@ test('al recargar, una foto que falla antes de que llegue el código no da error
 });
 
 // N9.611 (mensaje 517): «Favorito» y «Un disco por artista» salían cortados por el borde, el texto del buscador también, y la portada de la ficha recortada. Las
-// únicas filas que se deslizan a propósito son los géneros (se difuminan), los accesos directos y las fotos de artistas parecidos.
+// únicas filas que se deslizan a propósito son los géneros (se difuminan), los accesos directos, las fotos de artistas parecidos y, desde N9.629, las filas de la portada (enseñan un trozo de la siguiente para que se vea que siguen).
 const cortados = page => page.evaluate(() => {
   const raiz = document.querySelector('dialog[open]') || document, malos = [];
   for (const e of raiz.querySelectorAll('button, a, select, label, input')) {
     const r = e.getBoundingClientRect();
-    if (r.width < 2 || r.height < 2 || r.left >= innerWidth || r.right <= 0 || !e.checkVisibility() || e.closest('.familias, .saltos, .a-pares')) continue;
+    if (r.width < 2 || r.height < 2 || r.left >= innerWidth || r.right <= 0 || !e.checkVisibility() || e.closest('.familias, .saltos, .a-pares, .carril, .lista-notas, .mini-tarjetas, .resenas, .g-saltos')) continue;
     if (r.right > innerWidth + 1 || r.left < -1) malos.push(`${(e.textContent || e.id).trim().slice(0, 30)} (${Math.round(r.left)} a ${Math.round(r.right)} de ${innerWidth})`);
   }
   const c = document.createElement('canvas').getContext('2d'), noCabe = (e, texto, flecha = 0) => { const s = getComputedStyle(e); c.font = s.font; return c.measureText(texto).width + flecha > e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); };
@@ -140,3 +141,20 @@ test('el número de discos de un título no toca el botón de al lado', async ({
       return v.slice(1).filter(([, r], i) => /^\d+$/.test(v[i][0]) && Math.abs(r.top - v[i][1].top) < 20 && r.left - v[i][1].right < 6).map(() => h.textContent.trim().slice(0, 20)); }));
     expect.soft(pegados, caso).toEqual([]); });
 });
+
+// N9.635 (mensaje 536): cada tanda volvía a escribir la lista entera para quedarse con lo nuevo; con la portada, 10 parones de 300 ms en una bajada
+for (const [nombre, ruta, vista] of [['la portada', './'], ['todas las fechas', './?desde=2025-01-01'], ['un género', './?familia=country'], ['por nota', './?orden=nota'], ['un mes por días', './?desde=2026-11-01&hasta=2026-11-30'], ['la tabla', './?desde=2026-01-01', 'tabla']])
+  test(`al bajar por ${nombre} solo se escribe lo que se añade`, async ({ page }, info) => {
+    test.skip(!/^(movil-es|escritorio)$/.test(info.project.name), 'ni el idioma ni el motor cambian lo que se escribe');
+    if (vista) await page.addInitScript(v => localStorage.setItem('nd:vista', JSON.stringify(v)), vista);
+    await page.goto(ruta); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#mas')); await page.waitForLoadState('networkidle');
+    const r = await page.evaluate(async () => {
+      const ids = () => { const l = [], ver = n => { for (const e of n.querySelectorAll('img, .vacia')) if (e.tagName === 'IMG' || !e.parentNode.querySelector('img')) l.push(e.closest('[data-id], tr')); for (const t of n.querySelectorAll('template')) ver(t.content); }; ver(document.querySelector('#contenido')); return l; };
+      observadorMas?.disconnect(); await cargarResto(true); const original = portadaHTML, pasos = [];
+      for (let i = 0; i < 5 && document.querySelector('#mas') && VISTAS.actual.lista; i++) { const antes = new Set(ids()); let escritas = 0; window.portadaHTML = (...a) => { escritas++; return original(...a); };
+        pintarMas(); observadorMas?.disconnect(); window.portadaHTML = original; const ahora = ids(), quedan = new Set(ahora); pasos.push({ escritas, nuevas: ahora.filter(e => !antes.has(e)).length, quitadas: [...antes].filter(e => !quedan.has(e)).length }); }
+      const todos = [...document.querySelectorAll('#contenido [data-seccion="resultados"] .tarjeta, #contenido [data-seccion="orden"] .tarjeta, #contenido [data-seccion="dia"] .tarjeta, #contenido tbody button[data-id]')].map(e => e.dataset.id);
+      return { pasos, repetidos: todos.length - new Set(todos).size }; });
+    expect(r.pasos.length).toBeGreaterThan(1); expect(r.repetidos).toBe(0);
+    for (const p of r.pasos) { expect(p.nuevas, JSON.stringify(r)).toBeGreaterThan(0); expect(p.escritas, JSON.stringify(r)).toBe(p.nuevas); expect(p.quitadas, JSON.stringify(r)).toBe(0); }
+  });

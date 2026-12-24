@@ -176,7 +176,10 @@ def tono(url: str | None) -> str | None:
 TAMANOS_TARJETA = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw"
 
 
-def srcset_portada(url: str | None) -> str | None:
+TAMANOS_HEROE = "(min-width: 900px) 440px, (min-width: 760px) 45vw, 100vw"      # N9.629: el disco protagonista de la portada; igual que en 03-listado.js
+
+
+def srcset_portada(url: str | None, grande: bool = False) -> str | None:
     """Las versiones de la portada con su ancho, para que el navegador elija la que necesita la pantalla (en móvil,
     una más ligera que la doble). Debe coincidir con srcsetPortada() de site/app.js."""
     if not url:
@@ -191,7 +194,7 @@ def srcset_portada(url: str | None) -> str | None:
         return f"{url} 250w, {url[:-3]}500 500w"
     if "dzcdn.net" in url and "/250x250-" in url:
         # N9.94 (F6): en webp (el mismo servidor la sirve cambiando la extensión): −41 a −46 % de bytes con la misma imagen
-        return ", ".join(f"{url.replace('/250x250-', f'/{n}x{n}-').removesuffix('.jpg')}.webp {n}w" for n in (250, 350, 500))
+        return ", ".join(f"{url.replace('/250x250-', f'/{n}x{n}-').removesuffix('.jpg')}.webp {n}w" for n in (250, 350, 500, *((800,) if grande else ())))
     if "mzstatic.com" in url and "/250x250bb" in url:
         return ", ".join(f"{url.replace('/250x250bb', f'/{n}x{n}bb')} {n}w" for n in (250, 350, 500))
     m = re.search(r"(bcbits\.com/img/.*)_2\.(jpg|png)$", url)

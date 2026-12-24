@@ -132,6 +132,31 @@ def test_titulos_casi_iguales_no_une_volumenes():
     assert len(p) == 1 and p[0][0]["artista"] == "B"
 
 
+def test_titulos_casi_iguales_da_los_dos_discos_y_su_parecido():
+    """N9.626: con otro mínimo, con cifras romanas y con más de dos discos del mismo artista."""
+    from scraper.validar import titulos_casi_iguales
+    d = [{"artista": a, "titulo": t} for a, t in (("The Band", "Midnight Trains"), ("band", "Otra cosa"), ("Band", "Midnight Train"), ("Band", "MIDNIGHT TRAIN"), ("Band", "Part II"), ("Band", "Part III"))]
+    assert titulos_casi_iguales(d) == [(d[0], d[2], 97), (d[0], d[3], 97)]                # el mismo título (con otras mayúsculas) no es «casi igual»
+    assert titulos_casi_iguales(d, 98) == [] and len(titulos_casi_iguales(d, 97)) == 0 and len(titulos_casi_iguales(d, 96)) == 2      # 96,55 de parecido
+
+
+def test_fallos_del_modelo_dicen_disco_campo_y_motivo():
+    from scraper.validar.discos import fallos_de_modelo
+    esquema = {"type": "object", "required": ["a"], "properties": {"a": {"type": "string"}, "l": {"type": "array", "items": {"type": "object", "properties": {"n": {"type": "integer"}}}}}}
+    assert fallos_de_modelo(esquema, [("d1", {"a": "x"}), ("d2", {}), ("d3", {"a": "x" * 5, "l": [{"n": 1}, {"n": "y" * 200}]})]) == [
+        "d2: campo que falta: 'a' is a required property", "d3: l.1.n: '" + "y" * 119]
+
+
+def test_cobertura_del_universo_sin_etiquetas_o_con_generos_ajenos():
+    from types import SimpleNamespace
+    from scraper.validar import cobertura_universo_pct
+    tax = SimpleNamespace(alias={"honky tonk": 1, "trap": 1}, ajenos={"trap"})
+    x = lambda *e: {"artista": "A", "titulo": "T", "etiquetas": list(e)}
+    k = {("a", "t")}
+    assert cobertura_universo_pct([x("Honky Tonk", "z"), x("z", "honky-tonk"), x("honky tonk"), x("trap", "z"), {"artista": "A"}], tax, k, k) == (2, 2, 0)
+    assert cobertura_universo_pct([x("Honky Tonk", "z")], tax, set(), k) == (1, 0, 1) and cobertura_universo_pct([x("honky tonk", "z")], tax, set(), set()) == (1, 0, 0)
+
+
 # ---------------------------------------------------------------- N9.103-7.3 / 7.4: reglas con id, severidad y puerta
 def test_cada_regla_tiene_su_requisito_y_cada_requisito_su_regla():
     """Id sin regla (nombre que no existe) y regla sin id (función que ningún requisito usa) fallan aquí, no como un ⚫ silencioso."""

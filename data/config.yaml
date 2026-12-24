@@ -659,6 +659,8 @@ web:
   buscar: {letras: 3, trozo_max: 1000, canciones_max: 400}
   # N9.488: Mi música pide solo los ficheros de los artistas guardados (unos 3 KB cada uno); con más artistas que estos se bajan los años enteros
   mi_musica_artistas: 60
+  # N9.631: sellos que salen con sus portadas en Explorar › Sellos (los que más discos tienen); los demás, solo con el nombre
+  sellos_con_fotos: 300
   # N9.62: filtro «Reseñado por»: solo los medios que reseñaron al menos este número de discos
   filtro_medios: {minimo_discos: 200}
   # Ficha: reseñas que se ven antes de «Ver las N reseñas» (U5)

@@ -18,7 +18,7 @@ servidor: lo personal se guarda en el propio navegador (`localStorage`, prefijo 
 | `06-busqueda-datos.js` | Dirección ↔ filtros, buscador, panel de filtros, descarga de datos por trozos |
 | `08-arranque.js` | Todos los botones, arranque, «atrás», foto de la pantalla para recargar |
 | `09-novedades-artistas.js` | Avisos (datos antiguos, discos nuevos de tus artistas), pegar una lista de artistas |
-| `site/sw.js` | Caché en el móvil (versión 18) |
+| `site/sw.js` | Caché en el móvil (versión 21) |
 
 Los 9 ficheros son scripts normales con `defer` y comparten variables globales: el orden importa (no son módulos). JS 78 KB y CSS 21 KB comprimidos.
 
@@ -37,7 +37,7 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
   En el ordenador caben además el buscador y las fechas rápidas. Sin pasos detrás, «←» sube: de un género a Géneros, de un sello a Sellos.
   Cinco destinos: Novedades, Lo mejor, Explorar (géneros y sellos), Próximos, Mi música. Barra inferior por debajo de 760 px; dentro de la cabecera desde ahí.
 - **«Atrás»** (N9.616): Filtros, la leyenda y una foto ampliada son un paso (`abrirCapa`/`dejarCapa`) y atrás los cierra; elegir un filtro u orden es otro (`pasoFiltro`). La flecha de la web y la del móvil hacen lo mismo.
-- **Novedades**, en este orden: tus artistas, esta semana, mejores notas del mes, imprescindibles, poco conocidos con buena nota, a seguir, destacados, próximos, semanas anteriores.
+- **Novedades**: el disco de la semana a todo el ancho y, en filas que se deslizan, tus artistas, esta semana, mejores notas del mes, imprescindibles, poco conocidos, a seguir, sellos, próximos y semanas anteriores.
   Con filtros: por meses, o por días si el tramo es de 31 días o menos, en tandas de 30. Tres vistas: rejilla, lista y tabla (100 filas por tanda; en móvil, fila de dos líneas).
 - **Lo mejor**: año (100), mes (50) y semana (20), un disco por artista. Nota = (nota × n + 7 × 2) / (n + 2), para que una sola reseña no gane. La semana y el mes abren en el último periodo con reseñas.
   Debajo, las listas de cada medio y «tal día como hoy».
@@ -49,15 +49,17 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
   nombre», foto, nombre, botones y accesos directos (`ponerSaltos`); en el móvil el buscador se abre con la lupa. La gráfica por años y los enlaces, detrás de los discos: el primero empieza antes del 82 % de la pantalla (antes, al 107 %).
 - **Géneros y Sellos**: dos índices con un botón para cada uno (`?generos=1`, `?generos=sellos`). Los sellos salen de `data/nombres.json`; las formas de escribir el mismo se juntan con `data/sellos.yaml` (N9.490). **Página del sello** (N9.617): artistas, nota media, seguir y discos por año.
 - **Buscador** (N9.491): hasta 8 sugerencias en grupos (artistas, discos, canciones, sellos), lo más conocido primero; tolera erratas y busca en todos los años. Al tocarlo pide `data/nombres.json` (175 KB comprimido); `data/titulos.json` (157 KB) solo si nada casa. Lista fija de búsquedas: `tests/e2e/busquedas.json` (X312). Un sello se abre con su trozo de `data/buscar/`. Las canciones están en `data/canciones/<clave>.json`, las 400 más oídas por clave (N9.563); no toleran erratas.
-- **Filtros** (N9.614): siete líneas plegadas (ordenar, género, fechas, nota y reseñas, sello, país, reseñado por), cada una con lo elegido al lado y una abierta cada vez; abajo, fijos, «Borrar todo» y «Ver N discos». Todo va en la dirección. Idioma, tema y suscribirse están en **Ajustes**, al final de Mi música; la vista, solo en la barra del listado.
+- **Filtros** (N9.614): siete líneas plegadas (ordenar, género, fechas, nota y reseñas, sello, país, reseñado por), cada una con lo elegido al lado y una abierta cada vez; abajo, fijos, «Borrar todo» y «Ver N discos». Todo va en la dirección. La vista, solo en la barra del listado.
+- **Aspecto** (N9.630; botón de la paleta): estilo (`data-estilo`: Revista, Vinilo, Escenario, Fanzine), tema, idioma, suscribirse y fecha de publicación. Cada estilo es una lista de colores, letra y forma al principio de `styles.css`; añadir otro es añadir una lista.
+- **Versión** (N9.632): `site/version.json` lo escribe `scraper.web --publicada` al publicar; la web lo mira al abrir y al volver, y si hay otra ofrece «Actualizar».
 
 ### Cómo se cargan las portadas
 1. `portadaHTML` (01-base.js:267) pone la dirección y los tamaños: copia de Cover Art Archive 400/800, copia de revistas 200/600, Deezer 250/350/500 en WebP. Solo 4 servidores permitidos (`imagen_hosts` en
    `data/presupuesto_rendimiento.yaml`); una portada de revista sin copia propia no se pide.
-2. Las 4 primeras se piden ya (2 con prioridad alta); el resto lleva la carga perezosa del navegador (`loading="lazy"`), adelantada a 3.000 px (`MARGEN_FOTOS`, mensaje 506: con los 1.250 px del navegador, un tercio de los huecos a la vista estaba vacío al bajar deprisa). Es lo que recomienda web.dev y lo que usan New Music Tracker y
-   Apple Music; medido el 22-dic, igual que el cargador propio que había (portada 2,03 s frente a 2,04; bajar rápido 3,5 frente a 3,3). No volver a escribir uno.
+2. Una sola reserva para todas las pantallas (`pedirFotos`, `02-portadas.js`, N9.635): 20 a la vez; primero las que se ven, luego las que vienen al bajar (60 al abrir, 120 desde que se baja), después lo que se dejó atrás y, con el móvil parado, el principio de las otras pestañas. Siempre la foto que se va a enseñar, nunca otra más pequeña (mensaje 535). Con mala conexión o ahorro de datos, solo al bajar.
+   Lo vigila `tests/e2e/huecos.cjs`: 18 pantallas a 1.000, 3.000 y 9.000 px/s, en cada subida y en la web publicada. Sin la reserva, 75 % de huecos en un mes a 9.000 px/s; con ella, 0.
 3. Las tarjetas no se quitan al bajar. Hasta 400 imágenes se reutilizan entre pantallas.
-4. Mientras llega se ve el color medio (`tono`), solo si hay copia propia. En la segunda visita, las propias salen de la caché del móvil (`sw.js`, tope 1.200).
+4. Mientras llega se ve el color medio (`tono`), solo si hay copia propia. En la segunda visita, las propias salen de la caché del móvil (`sw.js`, tope 3.000).
 5. Al recargar o volver desde otra web sigue en pantalla lo de antes hasta que la página nueva está en su sitio y con sus fotos (0,9 s como mucho): hoja `espera.css` con `blocking="render"`, que `sw.js` tarda en dar y el guion de `index.html` quita. Ocultar la página no sirve: deja un fotograma en blanco. Sin trabajador de la web sale la última pantalla guardada (`nd:foto`).
 
 ### Reglas de diseño que se siguen
@@ -66,7 +68,7 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 - El primer disco empieza antes del 45 % de la pantalla (X2). Título a 2 líneas con altura reservada. Portadas: lista 88 px, parecidos 112, más del artista 160, discografía 64, foto de artista 144.
 - «Ver N discos» en el botón de Filtros. Una pantalla vacía dice por qué y ofrece salida. «Atrás» deshace un paso cada vez y devuelve la posición.
 - Lo que cambia sin recargar se anuncia a los lectores de pantalla (`#vivo`); el foco vuelve a la tarjeta al cerrar la ficha; se respeta «menos movimiento»; títulos en inglés con `lang="en"`.
-- Tema: el del móvil, o claro u oscuro elegido en Filtros («Tema», guardado en `nd:tema`). `ponerTema` está en `index.html` para que no haya destello, y cambia también la barra del navegador (N9.473).
+- Tema: el del móvil, o claro u oscuro elegido en Aspecto (`nd:tema`; el estilo, `nd:estilo`). `ponerTema` y `ponerEstilo` están en `index.html` para que no haya destello.
 
 ### Límites del alojamiento
 GitHub Pages: 1 GB de sitio y 100 GB al mes orientativos, caché fija de 10 minutos, sin cabeceras propias. **El 22-dic la validación midió 779 MB, el 73 %** (el documento anterior anotaba 422 MB el 21-dic; no se ha mirado por qué sube tanto); la validación avisa al 70 % y
@@ -125,16 +127,19 @@ con sello, país y cita; calendario y RSS.
   | idiomorph 0.8.0 | 2 de 2 | 0 de 1 | 9,2 ms | 10,6 KB |
   | morphdom 2.7.8 | 0 de 2 | 0 de 1 | 6,7 ms | no medido |
 
-- **Rehacer la web con Svelte o Preact** (N9.566, 22-dic; la misma lista de discos hecha de las tres maneras dentro de la web real; móvil de 412 px con procesador 4 veces más lento, mediana de 9; el tiempo incluye
-  colocar la página). Se queda lo propio: Preact empata y Svelte sale algo más lento; ninguna deja fotos en blanco. Repetido el 23-dic (N9.623) al filtrar: propio 107 ms, Preact 75, idiomorph 92; 0 fotos rehechas en las tres. No se nota.
+- **Rehacer la web con un framework** (N9.566 y N9.635). Repetido la noche del 24-dic con la portada y «Todas las fechas» de la web real, hechas también con Preact, Svelte 5 y TanStack Virtual (la que usan muchas listas largas:
+  solo deja en la página lo que se ve). Móvil con procesador 3 veces más lento, 20 Mbit/s, mediana de 3. Diferencias de menos del 20 % son ruido.
 
-  | | Abrir 120 discos | Ver 30 más | Filtrar por rock | Quitar el filtro | Ordenar por nota | Peso añadido |
-  |---|---|---|---|---|---|---|
-  | Lo propio | 100 ms | 56 ms | 125 ms | 113 ms | 147 ms | 0 |
-  | Preact 11.3.0 | 161 ms | 43 ms | 122 ms | 125 ms | 176 ms | 7 KB |
-  | Svelte 5.63.0 | 180 ms | 74 ms | 190 ms | 228 ms | 381 ms | 18 KB |
+  | | Abrir con sus fotos | Con 3.000 discos recorridos: fotogramas/s al bajar | Volver a la lista | Peso del código |
+  |---|---|---|---|---|
+  | Lo propio, antes | 831 ms | 14 | 1.598 ms | 111 KB |
+  | Preact | 852 ms | 13 | 1.814 ms | 116 KB |
+  | Svelte 5 | 884 ms | 12 | 1.674 ms | 142 KB |
+  | TanStack Virtual | 1.060 ms | 58 | 97 ms | 123 KB |
+  | **Lo propio, en trozos** | 801 ms | 58 | 196 ms | 112 KB |
 
-  Repetido dos veces: los tiempos bailan hasta un 40 %, así que diferencias menores no cuentan. Lo que sí ahorraría un framework son unas 60 líneas propias que conservan las fotos (`02-portadas.js`).
+  Lo que frenaba era dibujar miles de tarjetas, y Preact y Svelte las dejan igual. TanStack lo arregla quitándolas, pero «buscar en la página» deja de encontrarlas. `content-visibility` del navegador (`enTrozos`, `medirTrozos` en
+  `02-portadas.js`) da lo mismo sin quitarlas. Vale para rejilla, lista, grande y tabla, en móvil y ordenador; lo vigila el final de `huecos.cjs`.
 - **Pagefind o MiniSearch en lugar del buscador propio** (N9.507, 22-dic; mismos discos, artistas y sellos). Se queda lo propio. «Azar»: 300 nombres sacados al azar, 139 con una errata puesta por un programa.
 
   | | Lo esperado entre los 3 primeros, lista fija | Azar | De ellos, con errata | Se baja una vez | Por búsqueda |
@@ -147,63 +152,48 @@ con sello, país y cita; calendario y RSS.
 - **Servidor**: avisos push, cuentas, comentarios, reseñas o notas de usuarios, boletín.
 - **Derechos**: reseña completa y logotipos de medios (se usan iniciales).
 - **Diseño**: pestañas o acordeones en la ficha, guardar desde la tarjeta, texto o sello en la rejilla, etiqueta EP/LP, rejilla de solo portadas, iconos de escucha en la tarjeta, filas a rayas, panel lateral
-  en móvil, menú hamburguesa, selector de fecha propio, ficha como página aparte, historial de búsqueda, tutorial, nube de etiquetas, mapa de géneros, precios, contadores sociales.
+  en móvil, menú hamburguesa, selector de fecha propio, ficha como página aparte, décadas, créditos de otros discos (solo los traen 879 de 18.362), «moods», historial de búsqueda, tutorial, nube de etiquetas, mapa de géneros, precios, contadores sociales.
 - **Propuesto descartar en este repaso, sin beneficio medible**: JSON-LD, partir el CSS por pantalla, resaltar la coincidencia del buscador, disco al azar, recuento en cada filtro (hoy solo en subgéneros).
 
-### Pantalla por pantalla frente a las otras webs (N9.561, 22-dic)
-Mirando capturas propias del 22-dic y las del usuario (AllMusic 17, AOTY 34, RYM 1). «—» en la decisión: ya la tenemos.
+### Comparativa por pantalla y aspecto (N9.634, mensajes 519 a 523 y 531)
+Medido el 23-dic con `node estudio/medir.cjs estudio/medir.json CARPETA`, en móvil (390 px) y ordenador (1.280), sin frenar la red: 18 webs. Música: Pitchfork, Stereogum, Apple Music, Deezer, Tidal, Tracknack, Last.fm
+(artista), Bleep, Boomkat, Rough Trade y NTS. De otros sectores: Google Play, App Store, IKEA, Goodreads, Rotten Tomatoes, Steam y Wikipedia. Miradas antes, sin medir: muspy, Lidarr, Airbnb y los estudios de Baymard y Nielsen Norman.
+De AllMusic, AOTY y RYM solo hay capturas del usuario (`docs/referencias/`). Bloquean, y no se insiste: esas tres, Metacritic, Discogs, IMDb, JustWatch, TMDB, Letterboxd, Musicboard, NPR y Qobuz.
 
-| Pantalla | Qué tienen ellas | Aquí | Decisión |
+**Aspectos comunes a toda la web**
+
+| Aspecto | Qué hacen ellas | Antes | Decisión |
 |---|---|---|---|
-| Listado | AllMusic y AOTY: portada grande a dos columnas, nota, semana a elegir, «Editors' Choice»; AllMusic, una frase de la reseña | igual; la frase, en la vista de lista | — |
-| | AOTY: noticias, reseñas de usuarios | no | descartado: sin fuente propia y sin cuentas |
-| Ficha | AllMusic: guardar, justo detrás del título; datos; servicio de escucha; canciones; parecidos; avisar de un error | todo; guardar estaba detrás de los datos (a 910 px, fuera de la primera pantalla) | hecho: a 664 px |
-| | Ninguna define los géneros en la ficha | cuatro párrafos antes de Escuchar | hecho: plegados; Escuchar pasa de 1.440 a 1.241 px y la crítica de 1.722 a 1.523 |
-| | AllMusic: reseña entera, «Moods and Themes», otras ediciones | no | descartado: derechos; sin fuente gratuita; un disco, una entrada |
-| | AOTY: notas y comentarios de usuarios, nota por canción | no | descartado: pide cuentas |
-| Artista | AllMusic y AOTY: foto, nombre y seguir arriba; discos con filtro por tipo y orden; parecidos | igual desde N9.567 | hecho |
-| | AllMusic: discos en los que participa (créditos) | solo en la ficha del disco | descartado: solo 879 de 18.362 discos traen créditos; habría algo que enseñar en 44 artistas |
-| Lo mejor | AOTY: por año, mes y semana, listas de cada medio, los más citados | igual | — |
-| | AOTY: por década | no | descartado: el catálogo es de 2025 en adelante |
-| Buscador | AOTY lo esconde en el menú; AllMusic, bajo el logotipo | siempre a la vista, con sugerencias y erratas | — |
-| Próximos | AOTY: más esperados | calendario y más esperados; el título ocupaba tres líneas | hecho: una línea |
-| Géneros y sellos | AOTY: lista de géneros | con foto y definición; sellos con buscador | — |
-| Mi música | AOTY y AllMusic: listas y colección | lo guardado salía detrás de hasta 24 discos ajenos | hecho: lo guardado, primero |
+| Colores | Prensa: blanco, negro y un rojo (Pitchfork, Stereogum). Escucha: casi negro teñido con la portada (Deezer, Tidal). Goodreads: cálido. NTS: blanco y negro | Crema y teja, una sola paleta | Cuatro estilos con una familia cada uno, claro y oscuro; valores de Radix Colors, con contraste probado |
+| Letra | 2 a 10 ficheros (mediana, 4). Títulos con carácter; texto sencillo | Títulos con remate del sistema | Una letra propia de títulos por estilo (solo se baja la elegida); texto, la del aparato |
+| Tamaños | Texto 12 a 16; títulos de sección 17 a 30; el mayor, 28 de mediana en móvil y 36 en ordenador | 13 a 20: todo parecido | Texto 13 a 17, sección 25 y 30, principal 35 y 48 a 64 |
+| Forma | Portada con esquina recta en 12 de 16; Deezer y Google Play, 8 px | 10 px en todo | Recta en Revista y Fanzine; redondeada en Escenario |
+| Filas que se deslizan | 12 de 18 en móvil (Apple Music, 19 en una página) | Ninguna en la portada | Una por sección, con un trozo de la siguiente a la vista; 12 discos como mucho, y en el móvil las fotos que no asoman no se piden hasta tocarla o pararse en ella |
+| Cabecera | 40 a 64 px en la mayoría (IKEA, 181) | 44 + géneros | 52 + géneros; una fila de iconos |
+| Barra de abajo | Apple Music, Google Play y Tidal; NN/g: 4 o 5 destinos | 5 destinos | Igual |
+| Elegir aspecto | Wikipedia: panel a la vista (letra, ancho, color). Stereogum: botón de claro u oscuro. Oscuro automático en 7 | Tema, escondido en Mi música | Botón de paleta en la cabecera: estilo, tema e idioma, con vista previa |
+| Movimiento | Transiciones cortas | Fundido entre pantallas | Igual; se respeta «menos movimiento» |
+| Velocidad, móvil | Primer contenido 464 a 3.096 ms (mediana 1.284); el mayor, 652 a 9.072 (3.160); 181 a 3.281 KB | 380 a 700; 504 a 1.856; 147 a 941 KB (9 pantallas) | No perder lo ganado: topes en `data/presupuesto_rendimiento.yaml` |
+| Librerías | — | Ninguna | Colores de Radix. Miradas por versión, licencia y uso, no montadas: Open Props, Pico, Shoelace, Web Awesome, daisyUI, Material Web, Beer CSS (traen su propio aspecto o piden compilar), Swiper, Embla, Keen, PhotoSwipe (el navegador ya desliza filas y abre ventanas) |
+| Modelos de IA | — | — | No se ha probado ninguno para diseñar: los de imagen o de interfaz son de pago. Las pantallas las mira Claude, del plan que ya hay |
 
-### Lo que se repite en diez webs, y qué organización sale (23-dic, mensajes 519, 521 y 522; N9.613)
-Capturas del usuario: AllMusic, Album of the Year (AOTY) y Rate Your Music (RYM), que bloquean a los programas y no se han abierto. Vistas en línea ese día, en móvil y ordenador: Pitchfork, Last.fm, Apple
-Music, Stereogum, Tracknack, muspy y Lidarr. De muspy solo lo que se ve sin cuenta; Lidarr es un programa que se instala, y solo se ha visto su presentación. No es copiar una: es lo que coincide.
+**Pantalla por pantalla** (velocidad: contenido mayor en móvil, ms; lo de Cara A es la web de antes)
 
-| Parte | Lo que hacen | Cara A el 23-dic | Lo que se hace |
-|---|---|---|---|
-| Cabecera | Una fila: nombre y menú o lupa (Pitchfork, Last.fm, Apple, Stereogum, Tracknack, AOTY); RYM, el buscador y cuatro pestañas | Nombre, buscador, filtros, y debajo géneros, fechas y etiquetas | Una fila: nombre, lupa y filtros |
-| Géneros | Entrada propia del menú o pantalla de categorías (RYM, AOTY, Apple, Tracknack) | Fila que se desliza; el índice, al final | «Explorar», en la barra de abajo |
-| Sellos | Tracknack: índice, página de cada sello (texto, artistas, discos, sellos parecidos) y seguirlo | En «Explorar», con página y seguir (N9.617) | — |
-| Disco en una lista | Portada entera, título, artista y uno o dos datos (nota o fecha) en AllMusic, AOTY, Pitchfork y Last.fm | Portada, etiquetas encima, puntos, fecha, reseñas y dos géneros | Portada, título, artista, y una línea: nota y fecha |
-| Ficha del disco | Portada entera, título y artista; nota; datos; escuchar; críticas; canciones; más del artista; parecidos (AOTY entera en ese orden; AllMusic y RYM, casi) | Lo mismo con más botones y avisos entre medias | Ese orden, sin intercalados |
-| Artista | Foto, nombre, seguir, datos, discografía por tipos, parecidos. Foto entera en RYM; Last.fm la usa de fondo, recortada; AOTY, redonda | Foto recortada a 5:3 | Foto entera (N9.612) |
-| Filtros | Uno o dos desplegables (AllMusic) o un botón «Filter» y el orden (AOTY) | Diez apartados abiertos a la vez | Lista corta; cada uno abre lo suyo (N9.614) |
-| Avisos | Seguir artistas y sellos, y aviso por correo o lista (Tracknack, muspy); calendario mensual (Lidarr) | Seguir artistas y sellos, calendario y RSS; sin correo: pide cuentas | — |
+| Pantalla y para qué | Qué hacen ellas | Información y orden aquí | Fotos | Navegación y funciones | Velocidad: ellas / Cara A |
+|---|---|---|---|---|---|
+| **Portada**: qué hay nuevo | Una noticia grande y filas (Pitchfork, Rough Trade, Apple) | Disco de la semana, esta semana, mejores, sellos, próximos | Una a todo el ancho; filas de 164 (ellas, 144 a 178) | «Ver todo» en cada título | 724 a 7.300 / 504 |
+| **Listado**: ver uno a uno | Rejilla de 2 (Pitchfork, 163 px); una frase en AllMusic | Por meses; portada, título, artista, nota y fecha | 173; el primero de cada mes, con el texto al lado | Orden y cuatro vistas en la barra; filtros quitables | 800 a 9.072 / 1.772 |
+| **Lo mejor**: qué merece la pena | AOTY: año, mes, semana y listas de medios. Boomkat: número grande y portada. Pitchfork: rejilla de 2 | Número grande, nota y reseñas; listas de cada medio | El primero, a todo el ancho; 173 | Año, mes, semana | 672 a 4.360 / 1.288 |
+| **Próximos**: qué sale | Steam: fila de los más deseados. Lidarr: calendario | Fila de muy esperados y calendario | 164; 46 en el calendario | Calendario del móvil (.ics) | 1.008 a 3.544 / 1.856 |
+| **Géneros** | Azulejos de 2 con foto y el nombre encima (Apple Music, NTS) | Nombre, número y qué es | 172, con el nombre encima | De cada género a sus discos y sellos | 460 a 5.576 / 1.376 |
+| **Sellos** | Boomkat: letras y buscador, sin fotos. Tracknack: página y seguir. Bleep: página con sus discos | Cuatro portadas, nombre y número | Mosaico de 85 | Desde portada, ficha, buscador y Explorar; seguir | 356 (Boomkat, solo letras) y 3.768 (Bleep) / 1.184 |
+| **Ficha**: ¿me interesa?, escuchar | Portada, título, autor, nota y un botón grande (Google Play, Goodreads) | Ese orden; críticas, canciones, más del artista, parecidos | A todo el ancho, entera, sobre su propio color (Deezer) | Escuchar; guardar; accesos a cada parte | 652 a 7.012 / 1.296 |
+| **Artista** | Foto, nombre, seguir, discos por tipo, parecidos | Igual | Entera, a todo el ancho | Seguir y ordenar discos | 748 a 5.984 / 940 |
+| **Mi música**: lo mío | Listas guardadas; hace falta cuenta | Lo guardado primero; vacía, por dónde empezar | 164 | Copia en fichero, pegar artistas | piden cuenta / 840 |
+| **Buscador** | Lupa o campo arriba | Artistas, discos, canciones, sellos | 40 | Tolera erratas | no se mide: es escribir, no cargar |
+| **Filtros** | IKEA: líneas plegadas y «Ver 197» fijo | Siete líneas con lo elegido al lado | — (no lleva) | «Ver N discos», «Borrar todo» | no se mide: ya está cargado |
 
-### Webs de referencia de otros sectores y estudios de uso (23-dic, mensaje 523; N9.613, N9.614, N9.616)
-Vistas en el móvil: Airbnb (viajes), IKEA (compras), Google Play y App Store (aplicaciones), Apple Books y Goodreads (libros), Rotten Tomatoes (cine), Steam (juegos), The Guardian (prensa), Wikipedia. IMDb, JustWatch,
-TMDB y Letterboxd bloquean o piden verificación: no se han usado. Estudios: Baymard (vuelta atrás, filtros, información en listados) y Nielsen Norman Group (navegación en el móvil).
-
-| Pantalla | De quién se aprende | Qué se aplica |
-|---|---|---|
-| Inicio | Apple Books, Google Play: secciones con título que se toca para verla entera, y una fila de portadas en cada una | Secciones cortas (esta semana, lo mejor, próximos), cada una con «ver todo» |
-| Listado | Airbnb: una fila con «atrás», dónde estás y filtros; debajo, una fila de accesos | La misma cabecera; nunca más de dos filas |
-| Tarjeta | Baymard: faltar datos hace descartar lo que interesa; título destacado y el resto secundario. Rotten Tomatoes: portada, notas, título, fecha | Portada, título, artista, nota con número de reseñas y fecha; el género, solo donde se mezclan varios |
-| Filtros | IKEA: hoja con seis líneas plegadas, «Ver 197» y «Borrar todo» fijos abajo. Baymard: número de resultados en cada opción y elegir varias | Igual: líneas plegadas con lo elegido al lado, «Ver N discos» y «Borrar todo» |
-| Ficha | Google Play y Goodreads: portada, título, autor, nota, y un botón principal grande; lo demás, menor. Rotten Tomatoes: accesos a cada apartado que siguen a la vista | Un botón principal (Escuchar), dos secundarios (Guardar, Compartir), y los apartados después |
-| Barra de abajo | Airbnb («Explorar»), Google Play. NN/g: de 4 a 5 opciones, siempre a la vista; lo escondido se encuentra menos | Novedades, Lo mejor, Explorar, Próximos, Mi música |
-| Atrás | Baymard: se espera volver a lo último que se vio; una hoja o una foto ampliada cuentan como pantalla, y elegir un filtro también; la flecha de la web y la del aparato no pueden ir a sitios distintos | Medido el 23-dic en la web publicada: con Filtros abierto, o tras elegir filtro u orden, «atrás» sale del listado; con la foto ampliada cierra el disco. Las tres deben deshacer solo lo último |
-
-### Ideas de los estudios que siguen sin decidir
-Interruptor de tema (N9.473); vista fuera de Filtros (N9.474); separar Ajustes (idioma, suscripción) de Filtros; aviso en Mi música de que solo está en este navegador; marcar reseñas de pago; probar
-al 200 % de tamaño, a 320 px de ancho y con colores forzados. Ninguna corrige un fallo conocido.
-
-**No se pudo leer** por bloqueo de la web, sin intentar saltarlo: Metacritic, Musicboard, AOTY, RYM y AllMusic en vivo (hay 105 capturas del usuario en `docs/referencias/`), Discogs, NME, Last.fm, guías de Apple y Google.
+De Baymard: faltar un dato en la tarjeta hace descartar lo que interesa; una hoja, una foto ampliada o un filtro cuentan como un paso para «atrás». Avisos por correo (Tracknack, muspy): piden cuentas.
 
 ## Carga y fotos: medida del 22-dic y qué se decidió
 

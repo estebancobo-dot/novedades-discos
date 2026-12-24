@@ -6,9 +6,9 @@
 // Cada pantalla se hace con «main.innerHTML = …»: antes quitaba las ~150 imágenes ya descargadas y creaba otras 150 (al volver de una ficha o de un artista).
 // Ahora las imágenes de las tarjetas que siguen (mismo disco y misma portada) se REUTILIZAN: se guardan al quitar la pantalla vieja y se colocan en la nueva.
 const PISCINA_IMG = new Map();      // «id|portada» → [<img> ya creadas] (las más recientes; tope para no crecer sin fin)
-const claveImg = im => { const c = im.closest("[data-id]"); const u = im.dataset.srcOriginal ?? im.getAttribute("src"); return c && u ? `${c.dataset.id}|${u}` : null; };
+const claveImg = im => im.dataset.srcOriginal || im.getAttribute("src") || null;
 function guardarImagenes(main) {
-  for (const im of main.querySelectorAll("[data-id] img")) {
+  for (const im of main.querySelectorAll("img")) {
     if (!im.dataset.srcOriginal) im.dataset.srcOriginal = im.getAttribute("src") ?? "";
     const k = claveImg(im); if (!k || (im.complete && im.getAttribute("src") && !im.naturalWidth)) continue;     // las rotas no se guardan
     const l = PISCINA_IMG.get(k) || []; l.push(im); PISCINA_IMG.delete(k); PISCINA_IMG.set(k, l);      // (un disco puede salir en varias secciones: una imagen por sitio)
@@ -17,14 +17,14 @@ function guardarImagenes(main) {
 }
 function plantilla(html) {       // el HTML ya hecho nodos, con las imágenes de la piscina en lugar de las nuevas
   const tpl = document.createElement("template"); tpl.innerHTML = html;
-  for (const nueva of tpl.content.querySelectorAll("[data-id] img")) {
+  for (const nueva of tpl.content.querySelectorAll("img")) {
     const origen = nueva.getAttribute("src") ?? "";
-    const c = nueva.closest("[data-id]"), k = `${c.dataset.id}|${origen}`, l = PISCINA_IMG.get(k), vieja = l?.shift();
+    const k = origen, l = PISCINA_IMG.get(k), vieja = l?.shift();
     if (!vieja) continue;
     if (!l.length) PISCINA_IMG.delete(k);
     vieja.dataset.srcOriginal = origen;
     for (const a of ["sizes", "alt", "onerror", "data-alt"]) if (nueva.hasAttribute(a)) vieja.setAttribute(a, nueva.getAttribute(a)); else vieja.removeAttribute(a);
-    nueva.replaceWith(vieja);
+    if (vieja.hasAttribute("srcset") && nueva.hasAttribute("srcset") && vieja.getAttribute("srcset") !== nueva.getAttribute("srcset")) vieja.setAttribute("srcset", nueva.getAttribute("srcset")); nueva.replaceWith(vieja);
   }
   return tpl.content;
 }
@@ -32,13 +32,12 @@ function plantilla(html) {       // el HTML ya hecho nodos, con las imágenes de
 // guardan sin tocar (imágenes, manejadores, estado) y «Atrás» o volver a la sección los pone de nuevo sin rehacer HTML (sin parpadeo y con el desplazamiento de antes).
 // Se guarda solo una pantalla completa (no «cargando» ni a medias) y se descarta si cambió algo guardado o los datos (VISTAS.ver). Dentro de una misma familia
 // (filtrar, ordenar, buscar) se sigue reutilizando la piscina de imágenes de arriba.
-const familiaVista = () => estado.generos ? null : estado.artista ? "artista" : seccionActual();
-const nodosVista = n => { let c = 0; for (const x of n) c += 1 + (x.querySelectorAll ? x.querySelectorAll("*").length : 0); return c; };
+const familiaVista = () => { if (estado.generos) return null; const p = paginaActual(); return p ? (p[0] === "q" ? "q" : p.join(" ")) : seccionActual() === "novedades" && estado.orden === "fecha" && !hayBusqueda() ? "portada" : seccionActual(); };
 function claveVista() {
   if (estado.generos) return null;
   // (cada campo con su valor por defecto igual al que deja leerURL(): al volver con «Atrás» la clave debe salir idéntica; «tandas» no entra, se guarda aparte)
   const camp = ["familia", "subs", "desde", "hasta", "sello", "q", "orden", "destacados", "milista", "notaMin", "conResenas", "misArtistas", "artista", "unoPorArtista", "pais", "medio", "anio",
-    "discoTipo", "discoOrden", "discoQ", "periodo", "mesRanking", "artistaOrden", "discografiaEntera", "verProximos"];
+    "vistaProx", "mesCal", "diaCal", "discoTipo", "discoOrden", "discoQ", "periodo", "mesRanking", "artistaOrden", "discografiaEntera", "verProximos"];
   const neutro = { familia: "todas", discoOrden: "nuevo", periodo: "anio", orden: "fecha", artistaOrden: "fecha" };
   return JSON.stringify([LANG, VISTA, camp.map(c => { const v = ["anio", "periodo", "mesRanking"].includes(c) && estado.orden !== "mejor" ? "" : estado[c]; return v instanceof Set ? [...v].sort().join(",") : (v === neutro[c] ? "" : v) || ""; })]);
 }
@@ -48,7 +47,7 @@ function guardarVista(main) {
   if (!a || !a.ok || !a.k || a.k === VISTAS.pendiente || a.f === VISTAS.familia || !main.childNodes.length) return false;
   const nodos = [...main.childNodes];
   VISTAS.guardadas.delete(a.k);
-  VISTAS.guardadas.set(a.k, { ...a, nodos, clases: main.className, scroll: Math.round(VISTAS.yPrevio ?? scrollY), aviso: ULTIMO_AVISO });
+  VISTAS.guardadas.set(a.k, { ...a, nodos, scroll: Math.round(VISTAS.yPrevio ?? scrollY), aviso: ULTIMO_AVISO });
   while (VISTAS.guardadas.size > VISTAS.MAX) VISTAS.guardadas.delete(VISTAS.guardadas.keys().next().value);
   VISTAS.yPrevio = null;
   main.replaceChildren();      // los nodos siguen vivos en la lista (no se destruyen)
@@ -58,13 +57,14 @@ function restaurarVista(k) {
   const v = k && VISTAS.guardadas.get(k); if (!v) return false;
   VISTAS.guardadas.delete(k);
   // vale si no cambió lo guardado, ni los datos del artista, ni llegó (desde que se guardó) algún disco que cumpla el filtro de la pantalla
-  if (v.ver !== VISTAS.ver || v.dep !== depVista() || VISTAS.nuevos.slice(v.seq).some(d => pasa(d))) return false;
+  // (si no vale, se rehace, pero por donde iba: guardar un disco o seguir a un artista y volver dejaba la lista en otro sitio)
+  if (v.ver !== VISTAS.ver || v.dep !== depVista() || VISTAS.nuevos.slice(v.seq).some(d => pasa(d))) { estado.tandas = v.tandas; VISTAS.volverY = VISTAS.ponerY = v.scroll; return false; }
   const main = $("#contenido");
   VISTAS.pendiente = k; VISTAS.familia = v.f;
   guardarVista(main);      // (la que se ve ahora, si es de otra familia, también queda guardada)
-  main.className = v.clases; main.replaceChildren(...v.nodos);
+  main.className = v.clases; main.replaceChildren(...v.nodos);      // (las clases, las de cuando se pintó: al guardarla ya son las de la pantalla siguiente, y volvía con la maquetación del artista)
   estado.tandas = v.tandas;
-  VISTAS.actual = { k, f: v.f, ver: v.ver, ok: true, tandas: v.tandas, dep: v.dep, seq: v.seq };
+  const { nodos, scroll, aviso, ...actual } = v; VISTAS.actual = actual;
   anunciar(v.aviso); pintarMeses(); conectarMas(); seguirPerezosa();
   VISTAS.volverY = v.scroll; scrollTo(0, v.scroll);      // (volverY: el «ir arriba» de irSeccion/irArtista, que va justo después, no lo deshace)
   return true;
@@ -88,12 +88,56 @@ function ampliar(viejo, nuevo) {
   for (const l of cola.values()) for (const c of l) c.remove();
 }
 function ponerHTML(main, html) {
+  html = CABECERA + html; CABECERA = "";
   if (AMPLIANDO && main.childNodes.length) { const tpl = document.createElement("template"); tpl.innerHTML = html; ampliar(main, tpl.content); return; }
   if (!guardarVista(main)) guardarImagenes(main);
   main.replaceChildren(plantilla(html));
 }
-// pinta la misma pantalla con una tanda más
-function pintarMas() { estado.tandas++; AMPLIANDO = true; try { pintar(); } finally { AMPLIANDO = false; } }
+// N9.635: al bajar, una lista solo AÑADE su trozo siguiente. Antes se volvía a escribir la pantalla entera en cada tanda para quedarse con lo nuevo: con la portada a medias
+// eran 10 parones de unos 300 ms en una sola bajada, y cada uno más largo que el anterior. Cada vista llama a `crecer` con su lista ya ordenada, cómo se escribe un trozo (`html`) y dónde va (`anadir`).
+// Si entre tanto han llegado datos (un mes, un año) se ordena otra vez: si lo que ya se ve queda igual, se sigue por donde iba; si no, `null` y se compara la pantalla entera (`ampliar`).
+const deTanda = (l, n, cuantos) => l.slice((n - 1) * cuantos, n * cuantos);      // lo que añade la tanda n (la primera es la 1)
+function crecer(porTanda, orden, ordenar, html, anadir) {
+  let cargados = DATOS.discos.length;
+  VISTAS.lista = n => {
+    const ya = (n - 1) * porTanda;
+    if (cargados !== DATOS.discos.length) { const otra = ordenar(DATOS.discos.filter(d => pasa(d))); cargados = DATOS.discos.length; if (orden.slice(0, ya).some((x, i) => x !== otra[i])) return null; orden = otra; }
+    const quedan = orden.length > n * porTanda; anadir(deTanda(orden, n, porTanda), { ultimo: orden[ya - 1], quedan }); return quedan;
+  };
+  VISTAS.lista.siguientes = (n, cuantas) => { const l = []; for (; l.length < cuantas && n * porTanda < orden.length; n++) l.push(...fotosDe(html(deTanda(orden, n + 1, porTanda)))); return l; };      // las fotos de los trozos que vienen
+}
+// N9.635: una lista larga va en trozos de filas enteras. En cuanto un trozo se ha colocado una vez se apunta su alto y el navegador deja de colocarlo y pintarlo mientras está lejos
+// (content-visibility, styles.css; sigue en la página: «buscar en la página» lo encuentra). Con 3.000 discos recorridos bajaba a 14 fotogramas por segundo y volver a la pestaña tardaba 1,6 s.
+const ANCHA = matchMedia("(min-width: 900px)"), ESTRECHA = matchMedia("(max-width: 559px)");
+const htmlTrozo = (ds, caben) => `<div class="rejilla trozo" data-caben="${caben}">${ds.map(d => tarjeta(d)).join("")}</div>`;
+function enTrozos(ds, grande = false) {      // 12 y 60 dan filas enteras con cualquier número de columnas; el disco grande ocupa dos sitios o, si va a todo el ancho, su propio trozo
+  const max = ANCHA.matches ? 60 : 12, solo = grande && VISTA === "rejilla" && (ESTRECHA.matches || document.documentElement.dataset.estilo === "escenario");
+  let h = ""; for (let i = 0, n = solo ? 1 : grande && VISTA === "rejilla" ? max - 1 : max; i < ds.length; i += n, n = max) h += htmlTrozo(ds.slice(i, i + n), n);
+  return h;
+}
+function seguirTrozos(ultimo, ds) {      // completa el último trozo y sigue con otros
+  const caben = ultimo.dataset.caben - ultimo.children.length, ya = ds.slice(0, caben), resto = ds.slice(caben);
+  if (resto.length) ultimo.after(plantilla(enTrozos(resto)));
+  if (ya.length) anadirHTML(ultimo, ya.map(d => tarjeta(d)).join(""));
+}
+function medirTrozos() {
+  const l = [...document.querySelectorAll("#contenido .trozo:not(.medido)")], fin = l.at(-1);
+  if (fin && $("#mas") && fin.children.length < fin.dataset.caben) l.pop();      // al último aún le faltan discos
+  l.map(x => [x, x.offsetHeight]).forEach(([x, alto]) => { if (alto) { x.style.containIntrinsicHeight = `auto ${alto}px`; x.classList.add("medido"); } });
+}
+let ANCHO_TROZOS = innerWidth;
+addEventListener("resize", () => {      // girar el móvil cambia el alto de todos, también en las pantallas guardadas
+  if (innerWidth === ANCHO_TROZOS) return; ANCHO_TROZOS = innerWidth;
+  for (const n of [$("#contenido"), ...[...VISTAS.guardadas.values()].flatMap(v => v.nodos)]) n.querySelectorAll?.(".trozo.medido").forEach(x => { x.classList.remove("medido"); x.style.containIntrinsicHeight = ""; });
+  alVagar(medirTrozos);
+});
+for (const m of [ANCHA, ESTRECHA]) m.addEventListener("change", () => { if (DATOS && $("#contenido .trozo")) pintar(); });      // otras columnas: otros trozos
+function pintarMas() {
+  estado.tandas++;
+  const a = VISTAS.actual, quedan = a?.lista && a.ver === VISTAS.ver ? a.lista(estado.tandas) : null;
+  if (quedan !== null) { a.tandas = estado.tandas; if (quedan) conectarMas(); else { observadorMas?.disconnect(); $("#mas")?.remove(); alVagar(medirTrozos); } return; }
+  AMPLIANDO = true; try { pintar(); } finally { AMPLIANDO = false; }
+}
 // lo que se añade al final de una pantalla (el resto de la portada, tras las primeras tarjetas) reutiliza igual las imágenes
 function anadirHTML(main, html) { main.append(plantilla(html)); }
 {       // todas las pantallas escriben «main.innerHTML = …»: pasan por ponerHTML (sin tocar los ~15 sitios que lo hacen)
@@ -120,15 +164,51 @@ function anadirHTML(main, html) { main.append(plantilla(html)); }
     }, 150);
   }).observe(main, { attributes: true, attributeFilter: ["aria-busy"] });
 }
-// N9.111 (mensaje 506): el navegador pide las fotos perezosas 1.250 px antes de verse, y al bajar deprisa se llegaba antes que ellas (un tercio de los huecos a la vista, vacíos).
-// Se piden MARGEN_FOTOS antes, unas tres pantallas; con 6.000 no mejora: compiten entre sí por la conexión.
-const MARGEN_FOTOS = 3000;
-if ("IntersectionObserver" in window) { const main = $("#contenido"), vistas = new WeakSet();
-  const cerca = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting) { cerca.unobserve(e.target); e.target.loading = "eager"; } }, { rootMargin: `${MARGEN_FOTOS}px 0px` });
-  const mirar = () => { for (const im of main.querySelectorAll("img[loading=lazy]")) if (!vistas.has(im)) { vistas.add(im); cerca.observe(im); } };
-  // desde que se empieza a bajar: al abrir solo compite por la conexión con lo que se ve (969 KB en lugar de 609)
-  addEventListener("scroll", () => { new MutationObserver(mirar).observe(main, { childList: true, subtree: true }); mirar(); }, { once: true, passive: true });
+// N9.635 (mensajes 534 y 542): UNA reserva de fotos para toda la web. La foto se baja antes de llegar a ella: primero las que se ven, luego las que vienen al bajar (las que ya están
+// escritas y las del trozo siguiente de la lista), después las que se han dejado atrás y, con el móvil parado, las primeras de las otras pestañas. Siempre la misma foto que se
+// va a enseñar (mismo `srcset` y `sizes`, no otra más pequeña). Sustituye al vigilante de «3.000 px antes», que al bajar deprisa se quedaba corto, y a los `new Image()` sueltos.
+const FOTOS_A_LA_VEZ = 20, MARGEN_LISTA = 3000;      // MARGEN_LISTA: cuánto antes del final se añade el trozo siguiente
+const RESERVA = { quieto: 60, bajando: 120, lenta: 12 };      // cuántas fotos por delante: al abrir, desde que se empieza a bajar y con mala conexión (solo al bajar)
+const FOTOS = { listas: new Map(), enCurso: new Set(), cola: [], de: "", tic: 0, movida: false, otras: false };
+const alVagar = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 150 }) : f => setTimeout(f, 30);
+const revisarFotos = () => { FOTOS.tic ||= alVagar(() => { FOTOS.tic = 0; pedirFotos(); }); };
+function enCurso(img) {
+  if (img.complete) return;
+  const fin = () => { clearTimeout(plazo); FOTOS.enCurso.delete(img); revisarFotos(); }, plazo = setTimeout(fin, 8000);      // una que no contesta no ocupa el sitio para siempre
+  FOTOS.enCurso.add(img); img.addEventListener("load", fin, { once: true }); img.addEventListener("error", fin, { once: true });
 }
+function prepararFoto({ src, srcset = "", sizes = "" }) {
+  const k = srcset || src; if (!src || FOTOS.listas.has(k)) return;
+  const im = new Image(); if (srcset) { im.sizes = sizes; im.srcset = srcset; } im.src = src;
+  FOTOS.listas.set(k, im); if (FOTOS.listas.size > 400) FOTOS.listas.delete(FOTOS.listas.keys().next().value);
+  enCurso(im);
+}
+const fotosDe = html => { const x = document.createElement("template"); x.innerHTML = html; return [...x.content.querySelectorAll("img")].map(i => ({ src: i.getAttribute("src"), srcset: i.getAttribute("srcset") || "", sizes: i.sizes })); };
+function pedirFotos() {
+  if (document.hidden || typeof DATOS === "undefined" || !DATOS) return;
+  const ficha = $("#ficha"), caja = ficha?.open ? ficha : $("#contenido"), imgs = [...caja.querySelectorAll("img")], lenta = redLenta();
+  let a = 0, b = imgs.length;      // la primera que se ve (van en orden de arriba abajo)
+  while (a < b) { const m = (a + b) >> 1; if (imgs[m].getBoundingClientRect().bottom > 0) b = m; else a = m + 1; }
+  if (!FOTOS.movida) for (let i = a; i < imgs.length; i++) { const r = imgs[i].getBoundingClientRect(); if (r.top > innerHeight) break; if (!imgs[i].complete && r.left < innerWidth && r.right > 0) return; }      // al abrir no se compite con lo que se ve
+  const tope = lenta ? (FOTOS.movida ? RESERVA.lenta : 0) : FOTOS.movida ? RESERVA.bajando : RESERVA.quieto, libre = () => FOTOS.enCurso.size < FOTOS_A_LA_VEZ;
+  const pedir = im => { if (im.loading === "lazy") { im.loading = "eager"; enCurso(im); } };
+  let faltan = tope;
+  for (let i = a; i < imgs.length && faltan > 0; i++) { if (!libre()) return; pedir(imgs[i]); faltan -= imgs[i].clientWidth < 120 ? .25 : 1; }      // las pequeñas (cuatro por sello) pesan la cuarta parte
+  const v = VISTAS.actual;
+  if (!ficha?.open && faltan > 0 && v?.lista) {
+    const de = [v.k, estado.tandas, DATOS.discos.length].join("|");
+    if (FOTOS.de !== de) { FOTOS.de = de; FOTOS.cola = v.lista.siguientes(estado.tandas, faltan); }
+    while (FOTOS.cola.length) { if (!libre()) return; prepararFoto(FOTOS.cola.shift()); }
+  }
+  if (lenta) return;
+  for (let i = a - 1; i >= 0; i--) { if (!libre()) return; pedir(imgs[i]); }
+  if (!FOTOS.otras) { FOTOS.otras = true; fotosDeOtrasPestanas().then(l => { FOTOS.otras = l; revisarFotos(); }); }
+  else while (FOTOS.otras.length) { if (!libre()) return; prepararFoto(FOTOS.otras.shift()); }
+}
+addEventListener("scroll", () => { FOTOS.movida = true; revisarFotos(); }, { passive: true, capture: true });
+document.addEventListener("visibilitychange", revisarFotos);
+document.addEventListener("load", e => { if (e.target.tagName === "IMG") revisarFotos(); }, true);      // (en `document`: el «load» de una foto no llega a `window`)
+for (const d of [$("#contenido"), $("#ficha")]) new MutationObserver(revisarFotos).observe(d, { childList: true, subtree: true });
 function toast(texto) {
   const t = $("#toast"); t.textContent = texto; t.hidden = false;
   clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2200);

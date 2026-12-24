@@ -231,7 +231,7 @@ Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o un
 | Blacksmith, Depot, Namespace, RunsOn (máquinas de CI) | de pago por minuto; las de GitHub son gratis y sin tope en un repositorio público ([precios](https://docs.github.com/billing/managing-billing-for-github-actions/about-billing-for-github-actions)) |
 | AVIF | Deezer no lo sirve (403) y nuestras copias ya pesan 16 KB |
 | Copia propia de 1.000 px | llevaba el sitio a 1,1-1,6 GB |
-| Astro, Svelte y similares; Workbox; virtualizar la lista | reescribir sin ganancia medida; el tiempo se iba en fotos y maquetado |
+| Astro, Svelte y similares; Workbox | reescribir sin ganancia medida; el tiempo se iba en fotos y maquetado (`docs/web.md`, comparación del 24-dic) |
 | TheAudioDB, fanart.tv para las que faltan | 2 de 40 |
 | SQLite leída a trozos para buscar | 1,8 MB por búsqueda; para listas ordenadas sí sirve (200-470 KB, 50-120 lecturas) |
 | D1, Turso, Supabase, Neon | piden cuenta; el usuario no quiere abrirla sin garantías |

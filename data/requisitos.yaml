@@ -409,7 +409,7 @@ requisitos:
   comprobaciones:
   - web:B1
 - id: B2
-  texto: Título del disco (letra con remate) y artista debajo, sin repetir el nombre
+  texto: Título del disco (con la letra del estilo elegido) y artista debajo, sin repetir el nombre
   origen: lista de requisitos del 28-nov-2026
   capa: web
   comprobaciones:
@@ -710,7 +710,7 @@ requisitos:
   comprobaciones:
   - rss_y_calendarios
 - id: I1
-  texto: Títulos con letra con remate; datos con letra sin remate
+  texto: "Títulos con la letra propia del estilo elegido (con remate en Vinilo; mensaje 530: elegir entre estilos); datos con letra sin remate"
   origen: lista de requisitos del 28-nov-2026
   capa: web
   comprobaciones:
@@ -1656,7 +1656,7 @@ requisitos:
   comprobaciones:
   - web:X95
 - id: X96
-  texto: 'En la ficha «Escuchar» y «Comprar» van antes de «Qué dice la crítica» y a menos de dos pantallas de la cabecera'
+  texto: 'En la ficha, el botón de escuchar está en la primera pantalla, antes de «Qué dice la crítica»; todos los servicios y las tiendas van juntos y a un toque desde los accesos de arriba'
   origen: data/tareas.yaml (N9.63), análisis de la ficha (mensaje 262)
   capa: web
   comprobaciones:
@@ -1764,7 +1764,7 @@ requisitos:
   comprobaciones:
   - web:X128
 - id: X129
-  texto: 'A13 y A14: en escritorio el contenido del artista mide 1040 px como mucho con la cabecera en dos columnas; abrir ?artista= en la publicada baja como mucho 210 KB nuestros (rendimiento.cjs, en cada publicación)'
+  texto: 'A13 y A14: en escritorio la página del artista tiene la cabecera en dos columnas (la foto y, a su lado, el nombre y los datos; desde N9.629 ocupa lo mismo que las demás); abrir ?artista= en la publicada baja como mucho 210 KB nuestros (rendimiento.cjs, en cada publicación)'
   origen: data/tareas.yaml (N9.88)
   capa: web
   comprobaciones:
@@ -1824,7 +1824,7 @@ requisitos:
   comprobaciones:
   - web:X138
 - id: X139
-  texto: 'N9.88: abrir directamente la página de un artista en escritorio no mueve la maqueta (CLS ≤ 0,02; antes 0,106): sin pestañas de familia, con la barra de página y el ancho de 1040 px reservados desde el primer pintado'
+  texto: 'N9.88: abrir directamente la página de un artista en escritorio no mueve la maqueta (CLS ≤ 0,02; antes 0,106): sin pestañas de familia, con la barra de página y su ancho reservados desde el primer pintado'
   origen: data/tareas.yaml (N9.88)
   capa: web
   comprobaciones:

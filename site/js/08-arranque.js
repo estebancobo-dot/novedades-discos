@@ -6,19 +6,24 @@
 // tocar un disco, un artista o un enlace de la pantalla
 function eventosContenido() {
   // N3.6: al apoyar el dedo (o pasar el ratón) sobre un disco ya se piden su detalle y su portada grande, antes de abrirlo
-  const precargarFicha = e => { const b = e.target.closest?.("[data-id]"); const d = b && POR_ID[b.dataset.id]; if (!d || d._precargado) return; d._precargado = true;
-    if (!d._detalle) cargarDetalle(d).catch(() => {}); const u = urlGrande(d.portada_grande); if (u) new Image().src = u; };
-  $("#contenido").addEventListener("pointerdown", precargarFicha, { passive: true });
-  $("#contenido").addEventListener("mouseover", precargarFicha, { passive: true });
-  $("#contenido").addEventListener("touchstart", precargarFicha, { passive: true });
+  // (80 ms después: quien apoya el dedo para bajar no la pide, el navegador avisa con `pointercancel`)
+  let esperaFicha = 0;
+  const precargarFicha = e => { const b = e.target.closest?.("[data-id]"), d = b && POR_ID[b.dataset.id]; clearTimeout(esperaFicha); if (!d || d._precargado) return;
+    esperaFicha = setTimeout(() => { d._precargado = true; adelantarFicha(d); }, 80); };
+  for (const ev of ["pointerdown", "mouseover"]) $("#contenido").addEventListener(ev, precargarFicha, { passive: true });
+  $("#contenido").addEventListener("pointercancel", () => clearTimeout(esperaFicha), { passive: true });
   // N9.77: lo mismo con el artista: al acercarse a su nombre (ficha, chips de «parecidos», sugerencias) ya se pide su fichero data/artistas/<clave>.json
   const precargarArtista = e => { const b = e.target.closest?.("[data-ir-artista],#fichaArtista,[data-migas-artista],[data-artista]"); if (!b) return;
     const n = b.dataset.irArtista || b.dataset.artista || (b.id === "fichaArtista" || b.hasAttribute("data-migas-artista") ? POR_ID[FICHA_ABIERTA]?.artista : ""); if (n) datosArtista(n); };
   for (const ev of ["pointerdown", "mouseover", "touchstart"]) { $("#contenido").addEventListener(ev, precargarArtista, { passive: true }); $("#ficha")?.addEventListener(ev, precargarArtista, { passive: true }); }
   $("#contenido").addEventListener("click", e => {
     const mc = e.target.closest(".menos-conocidos");
-    if (mc) { const r = mc.nextElementSibling; const tp = r.querySelector(":scope > template"); if (tp) { r.innerHTML = tp.innerHTML; } r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
-    const v = e.target.closest(".ver-todo");
+    if (mc) { const r = mc.nextElementSibling; if (r.dataset.plegados) { r.innerHTML = r.dataset.plegados.split(" ").map(i => tarjeta(POR_ID[i])).join(""); r.removeAttribute("data-plegados"); }      // N9.635: se escriben al desplegarlos; antes, unas cien tarjetas por semana que nadie veía
+      r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
+    const f = e.target.closest("button[data-semana]"); if (f) { nuevoPaso(); Object.assign(estado, { desde: f.dataset.semana, hasta: f.dataset.hasta, tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    if (e.target.closest("[data-compartir-sello]")) { compartir(estado.sello, estado.sello, location.href); return; }
+    const sg = e.target.closest("[data-sub-pagina]"); if (sg) { nuevoPaso(); Object.assign(estado, sinFiltros(), { subs: new Set([sg.dataset.subPagina]), desde: "", hasta: "" }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    const v = e.target.closest(".ver-todo[data-ver]");
     if (v) { e.preventDefault(); nuevoPaso(); Object.assign(estado, JSON.parse(v.dataset.ver), { tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
     const vb = e.target.closest("[data-vista]"); if (vb) { ponerVista(vb.dataset.vista); return; }
     const is = e.target.closest("[data-ir-sello]"); if (is) { irSello(is.dataset.irSello); return; }
@@ -144,8 +149,6 @@ function eventosFiltros() {
     else if (tipo === "fechas") { estado.desde = restarMeses(HOY, 5); estado.hasta = ""; }
     else if (tipo === "todo") clearTimeout(TEMP_Q), ESCRIBIENDO = false, Object.assign(estado, sinFiltros(), fechasRecientes());
     else if (tipo === "q") { estado.q = ""; $("#q").value = ""; }
-    else if (tipo === "artista") { estado.artista = ""; estado.desde = restarMeses(HOY, 5); }
-    else if (tipo === "familia") estado.familia = "todas";
     else estado[tipo] = tipo === "notaMin" ? 0 : tipo === "sello" || tipo === "pais" || tipo === "medio" ? "" : false;
     estado.tandas = 1; actualizar();
   };
@@ -196,12 +199,30 @@ function eventosCabecera() {
     irSeccion("explorar"); if (de === "sello") { estado.generos = "sellos"; actualizar(); } };
   $("#btnDest").onclick = () => { estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); };
 }
-// fechas rápidas, logo, leyenda, tema e idioma
+// N9.632: cuándo se publicó la web y si ya hay otra. La página y los datos salen de lo guardado en el móvil (sw.js): lo recién publicado no se veía hasta la siguiente visita, sin decirlo
+const PUBLICADA = () => document.querySelector('meta[name="publicada"]').content;
+const VERSION_WEB = { mirada: 0, hay: false };
+function pintarPublicada() {
+  const p = PUBLICADA(), texto = p ? t("version.publicada", { fecha: new Date(p).toLocaleString(LANG, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) }) : "";
+  $("#publicada").textContent = $("#publicadaPie").textContent = texto; $("#publicada").hidden = $("#publicadaPie").hidden = !texto;
+}
+async function hayVersionNueva() {
+  VERSION_WEB.mirada = Date.now();
+  try { const r = await fetch("version.json?" + Date.now(), { cache: "no-store" }); return r.ok && (await r.json()).publicada > PUBLICADA(); } catch (e) { return false; }      // sin red: ya se mirará
+}
+async function ponerVersionNueva() {      // fuera lo guardado, menos las fotos, y a cargar de nuevo
+  try { for (const k of await caches.keys()) if (!k.startsWith("portadas-")) await caches.delete(k); } catch (e) { /* modo privado: no hay nada guardado */ }
+  location.reload();
+}
+function vigilarVersion() {
+  if (!PUBLICADA()) return;      // en local y en las pruebas la página no lleva fecha
+  const mirar = async () => { if (!VERSION_WEB.hay && Date.now() - VERSION_WEB.mirada > 3e5 && document.visibilityState === "visible" && await hayVersionNueva()) { VERSION_WEB.hay = true; pintarAvisos(); } };
+  setTimeout(mirar, 1500); setInterval(mirar, 9e5); document.addEventListener("visibilitychange", mirar);
+}
+// fechas rápidas, logo, leyenda, aspecto e idioma
 function eventosAjustes() {
   iniciarCopia();
   $("#rapidos").onclick = $("#rapidosPanel").onclick = e => {
-    const f = e.target.closest("button[data-semana]");
-    if (f && !f.disabled) { nuevoPaso(); Object.assign(estado, { desde: f.dataset.semana, hasta: finSemana(f.dataset.semana), tandas: 1 }); actualizar(); return; }
     if (e.target.closest("button[data-dest-barra]")) { pasoFiltro(); estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); return; }
     const b = e.target.closest("button[data-rapido]"); if (!b) return;
     const [, desde, hasta] = rangosRapidos().find(r => r[0] === b.dataset.rapido); pasoFiltro();
@@ -222,6 +243,28 @@ function eventosAjustes() {
   $("#leyenda").addEventListener("click", e => { if (e.target === $("#leyenda")) $("#leyenda").close(); });
   // N9.473: tema claro, oscuro o el del móvil; `ponerTema` está en index.html porque corre antes de pintar
   $("#tema").value = local.get("tema", "auto"); $("#tema").onchange = e => { local.set("tema", e.target.value); ponerTema(e.target.value); };
+  // N9.630: el estilo. La letra se baja antes de cambiar: con `font-display: optional`, si no está lista al pintar no entra hasta la siguiente visita
+  const hoja = $("#aspecto"), estilos = [...hoja.querySelectorAll("[data-poner-estilo]")];
+  const marcarEstilo = () => estilos.forEach(b => { const si = b.dataset.ponerEstilo === document.documentElement.dataset.estilo; b.setAttribute("aria-checked", si); b.tabIndex = si ? 0 : -1; });
+  const elegirEstilo = async b => {
+    const e = b.dataset.ponerEstilo; local.set("estilo", e); b.focus();
+    try { await Promise.race([document.fonts.load(`700 20px ${getComputedStyle(b).getPropertyValue("--titulos").split(",")[0]}`), new Promise(r => setTimeout(r, 1500))]); } catch (x) { /* sin letra propia: la del aparato */ }
+    if (local.get("estilo", "") === e) { ponerEstilo(e); marcarEstilo(); }
+  };
+  hoja.querySelector(".estilos").onclick = e => { const b = e.target.closest("[data-poner-estilo]"); if (b) elegirEstilo(b); };
+  hoja.querySelector(".estilos").onkeydown = e => {      // un grupo de opciones: se cambia con las flechas
+    const paso = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!paso) return;
+    e.preventDefault(); elegirEstilo(estilos[(estilos.indexOf(document.activeElement) + paso + estilos.length) % estilos.length]);
+  };
+  marcarEstilo();
+  $("#abrirAspecto").onclick = async () => {      // cada muestra, con su letra de verdad: se bajan al abrir la hoja (unos 130 KB), no antes
+    await Promise.race([Promise.all(estilos.map(b => document.fonts.load(`700 20px ${getComputedStyle(b).getPropertyValue("--titulos").split(",")[0]}`))).catch(() => {}), new Promise(r => setTimeout(r, 400))]);
+    pintarSuscribir(); hoja.showModal(); abrirCapa(() => hoja.close());
+  };
+  hoja.addEventListener("close", dejarCapa);
+  $("#cerrarAspecto").onclick = () => hoja.close();
+  hoja.addEventListener("click", e => { if (e.target === hoja) hoja.close(); });
+  $("#buscarVersion").onclick = async () => { if (await hayVersionNueva()) ponerVersionNueva(); else toast(t("version.al_dia")); };
   // idioma: se guarda la elección; con el panel o una ficha abiertos, se repintan en el idioma nuevo
   $("#idioma").onchange = async e => {
     const l = e.target.value; local.set("idioma", l);
@@ -283,6 +326,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     if (estado.orden === "mejor" && !DATOS.mejores?.[estado.anio]) estado.anio = anioPorDefecto();   // enlace sin año (o con uno sin datos)
 
     eventos(); actualizar();
+    vigilarVersion();
     if (typeof iniciarNovedadesArtistas === "function") iniciarNovedadesArtistas();      // N9.118 / N9.106-C11 (09-novedades-artistas.js)
     // N9.482: el año entero (722 KB) ya no se baja «por si acaso» al bajar por la lista: competía con las portadas justo al hacer scroll, y en iPhone siempre
     // (Safari no dice la velocidad de la conexión). Se pide solo cuando hace falta (aniosNecesarios).
@@ -294,6 +338,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       abrirFicha(decodeURIComponent(m[1]));
     }
     addEventListener("popstate", e => {
+      terminarCambio();
       if (VOLVIENDO_CAPA) { VOLVIENDO_CAPA = false; PASOS = e.state?.app || 0; escribirURL(); return; }      // se cerró una hoja con su botón: debajo está todo igual
       if (CAPA) { const { cerrar } = CAPA; CAPA = null; cerrar(); }      // y sigue: si en la hoja se eligió algo, se vuelve a lo de antes
       const vuelta = VOLVIENDO; VOLVIENDO = false;
@@ -331,19 +376,26 @@ function guardarFoto() {
   try {
     if (!DATOS || location.search || location.hash || estado.generos || estado.artista || seccionActual() !== "novedades" || VISTA !== "rejilla") return;
     const orig = document.querySelector('#contenido > [data-seccion="semana"]'); if (!orig) return;
-    const sec = orig.cloneNode(true);
+    const sec = document.implementation.createHTMLDocument("").importNode(orig, true);      // en un documento aparte: una copia en este volvía a pedir cada foto, y la recarga esperaba detrás (N9.635)
     sec.classList.add("previa"); sec.setAttribute("aria-hidden", "true");
     [...sec.querySelectorAll(".tarjeta")].slice(FOTO_TARJETAS).forEach(c => c.remove());
     sec.querySelectorAll("button, a").forEach(b => { b.tabIndex = -1; });
     sec.querySelectorAll("img").forEach(im => { ["style", "onerror", "onload"].forEach(x => im.removeAttribute(x)); im.dataset.previa = "1"; });      // sin `onerror`: puede fallar antes de que exista portadaFallida; al pintar de verdad se vuelve a poner
+    // Se guarda con todos los tamaños: index.html quita uno si al recargar la conexión es mala. Guardada ya sin él, quitaba otro y la foto se bajaba dos veces
+    sec.querySelectorAll(".tarjeta[data-id] img").forEach(im => { const c = im.closest(".tarjeta"), d = POR_ID[c.dataset.id], tam = c.classList.contains("con-ambiente") ? TAMANOS_HEROE : TAMANOS;
+      const juego = d && im.getAttribute("src") === d.portada && juegoPortada(d.portada, tam, false); if (juego) { im.setAttribute("srcset", juego); im.setAttribute("sizes", tam); } });
     const cab = Object.fromEntries(FOTO_CAB.map(k => [k, document.getElementById(k).innerHTML]));
-    localStorage.setItem("nd:foto", JSON.stringify({ v: 1, dia: fechaMovil(), ancho: innerWidth >= 900, cab, sec: sec.outerHTML }));
+    localStorage.setItem("nd:foto", JSON.stringify({ v: 2, dia: fechaMovil(), ancho: innerWidth >= 900, cab, sec: sec.outerHTML }));
   } catch (e) { /* modo privado o sin sitio: la próxima vez sale la previa de siempre */ }
 }
-addEventListener("pagehide", guardarFoto);
-addEventListener("pagehide", () => { try { sessionStorage.setItem("nd:y", Math.round(scrollY) + ($(".cab").classList.contains("oculta") ? "o" : "") + " " + location.href); } catch (e) { /* modo privado */ } });      // la usa el guion «recarga» de index.html
+// se guarda la altura en la que la persona se quedó parada: al marcharse, el navegador puede recolocar la página unos píxeles (y se volvía 19 más allá)
+let Y_PARADA = 0, TEMP_Y; addEventListener("scroll", () => { clearTimeout(TEMP_Y); TEMP_Y = setTimeout(() => { Y_PARADA = scrollY; }, 120); }, { passive: true });
+addEventListener("pagehide", () => { try { sessionStorage.setItem("nd:y", Math.round(Math.abs(scrollY - Y_PARADA) < 40 ? Y_PARADA : scrollY) + ($(".cab").classList.contains("oculta") ? "o" : "") + " " + location.href); } catch (e) { /* modo privado */ } });      // la usa el guion «recarga» de index.html
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") guardarFoto(); });
 
+// En la primera visita, sw.js empieza cuando la página ya está cargada: se le dice qué fotos y datos se han bajado para que los guarde (si no, la segunda vez se bajaban otra vez)
+if ("serviceWorker" in navigator && !navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () =>
+  navigator.serviceWorker.controller?.postMessage({ guardar: performance.getEntriesByType("resource").map(r => r.name).filter(u => u.startsWith(location.origin)) }), { once: true });
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
 // cabecera que se esconde al bajar y reaparece al subir (solo pantallas estrechas)

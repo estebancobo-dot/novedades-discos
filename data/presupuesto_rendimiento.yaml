@@ -1,8 +1,8 @@
 # N9.78: límites de la carga de la portada; los comprueba tests/e2e/web.mjs (X102). Se miden sin comprimir contra el servidor de la prueba.
 # Subirlos exige una razón escrita aquí; bajarlos, cuando una mejora lo permita.
-carga_kb_max: 2600        # medido 22-dic: 2.016 KB sin comprimir (N9.109; antes 3.500); margen del 25 %
+carga_kb_max: 2900        # sin comprimir (medido 23-dic: 2.715 KB; 22-dic: 2.016). Suben los nombres del buscador y los sellos (498 KB, unos 130 comprimidos), que ahora se adelantan con el móvil ya parado para que Sellos y el buscador se abran con sus datos (mensaje 534)
 carga_peticiones_max: 18      # medido 22-dic: 14 peticiones (antes, tope 24); no cuenta las portadas
-carga_portadas_max: 40        # portadas pedidas en la carga: previa + banda del 400 % tras 1 s (N9.111); medido 19-dic: 27 con portadas propias de 400 px
+carga_portadas_max: 40        # portadas pedidas hasta ver la primera pantalla (N9.635); las que se adelantan después no cuentan
 # Abrir directamente ?artista= en la web publicada (tests/e2e/rendimiento.cjs, lo lanza publicar.yml): KB nuestros por la red (datos, código y estilos, comprimidos), sin las fotos.
 artista_directo_kb_max: 210          # medido 167 el 23-dic
 artista_inexistente_kb_max: 210      # medido 169 el 23-dic
@@ -24,7 +24,7 @@ fluidez_pasos_pintado_max: 3         # cambios del nº de tarjetas hasta el list
 fluidez_scroll_250_pct_min: 15       # % de portadas visibles pintadas a 250 ms de un scroll rápido (8 × 1.000 px en 0,9 s); medido 67 (antes 33)
 fluidez_scroll_1s_pct_min: 90        # … a 1 s
 fluidez_scroll_3s_pct_min: 100       # … a 3 s
-fluidez_scroll_fotos_max: 50          # portadas pedidas durante ese scroll (medido 43-44). El 23-dic sustituye al tope de 1.500 KB: una misma pantalla pesaba 1.476 o 1.513 según de dónde
+fluidez_scroll_fotos_max: 95   # portadas pedidas durante ese scroll (medido 85 el 23-dic). Con la portada vieja eran 44: la nueva lleva los sellos con cuatro fotos cada uno (N9.631), «Mejores notas» con miniaturas y filas que se deslizan. Antes, tope de 1.500 KB: una misma pantalla pesaba 1.476 o 1.513 según de dónde
                                       # viniera cada foto (14 KB de Deezer pequeña, 43 de la copia nítida), y saltaba con cada carga sin tocar el código. Ver más abajo
 fluidez_loaf_ms_max: 300             # Long Animation Frame máximo por acción (cerrar ficha, abrir artista, volver; medido 70–130)
 fluidez_ficha_portada_ms_max: 500    # tras tocar una tarjeta, la portada de la ficha está pintada (medido 140–422 según las descargas de la lista en curso; antes 276)
@@ -39,9 +39,9 @@ fluidez_en_blanco_max: 0                        # fotogramas con la lista vacía
 # primeras tarjetas, sin comprimir las imágenes simuladas: se cuenta lo que pesan las de verdad según su ancho y formato). El objetivo es el de docs/web.md «N9.102-4» §4.
 # 22-dic-2026 (N9.109): un solo tope por medida, el que se exige. Medido en GitHub: 486 KB (310 de datos, código y estilos, más 176 de 12 portadas) y 1.349 elementos; el 14-dic eran
 # 1.025 KB y 4.195. El objetivo de 150 KB del 13-dic se retira: era para los datos (inicio.json, 143 KB, lo cumple) y con 12 portadas de unos 15 KB no cabe.
-fluidez_primera_pantalla_propio_kb_max: 330   # datos, código y estilos hasta ver las primeras tarjetas (medido 296-306 el 23-dic): lo que depende de nosotros. Antes, 660 KB con las fotos dentro:
+fluidez_primera_pantalla_propio_kb_max: 375   # datos, código y estilos hasta ver las primeras tarjetas (medido 362 el 23-dic): lo que depende de nosotros. Era 306: suben los 41 KB de la letra de los títulos y 8 de estilos y código del rediseño. Antes, 660 KB con las fotos dentro:
                                            # 630 y, tras una carga con más fotos nítidas (mensaje 506), 663
-fluidez_primera_pantalla_fotos_max: 14     # portadas pedidas hasta ese momento (medido 13 desde N9.611: «Esta semana» es más corta en Navidad y asoma la sección siguiente, de miniaturas); lo que pesa cada una lo limita `fluidez_imagen_kb_max`
+fluidez_primera_pantalla_fotos_max: 28   # portadas pedidas hasta ese momento (medido 25 el 23-dic; 13 con la portada vieja). Las que no se ven no retrasan a las que sí: con 4G lenta simulada, cuatro medidas de cada, las cuatro primeras están en 3,15-3,28 s con todas y en 3,14-3,18 s sin las de más abajo; ese tiempo lo limita `pantalla_portada_fotos_ms_max`; lo que pesa cada una, `fluidez_imagen_kb_max`
 fluidez_nodos_3_scrolls_max: 1500         # elementos del documento tras 3 desplazamientos de una pantalla
 fluidez_imagen_kb_max: 120                # ninguna imagen del recorrido pesa más (las simuladas pesan según ancho/formato; las propias, su tamaño real)
 fluidez_hosts_imagen_max: 0               # peticiones de imagen a un host que no está en `imagen_hosts` (W2)
@@ -63,6 +63,15 @@ vitales_portadas_high_max: 2      # portadas distintas con fetchpriority="high" 
 # «contenido» = primer disco a la vista; «fotos» = todas las de la pantalla pintadas. Medido antes de N9.115 y N9.554: año 7.655/>9.000, Lo mejor 3.785/4.325, Mi música 3.533/3.983.
 # Los topes llevan un margen de la mitad sobre lo medido con el arreglo. Bajarlos cuando las portadas salgan de copias propias (N9.503).
 pantalla_portada_contenido_ms_max: 1300
+# N9.635 (mensajes 534 y 542): fotos nuestras a la vista y sin pintar, en las 18 pantallas (tests/e2e/huecos.cjs, en cada subida y en la web publicada). Medido el 23-dic: 0 en casi todas
+# (antes: 53 % en un mes y en un género, 94 % en Sellos). El margen es para la red de la máquina que mide.
+huecos_despacio_pct_max: 2        # bajando a 1.000 px/s
+huecos_normal_pct_max: 3          # a 3.000 px/s
+huecos_deprisa_pct_max: 5         # a 9.000 px/s (diez pantallas por segundo)
+# con 1.500 discos ya recorridos (24-dic, procesador 3 veces más lento): 55-60 fotogramas/s y 40-150 ms al volver; antes de los trozos, 4-13 y 1.200-1.600
+lista_larga_fps_min: 30
+lista_larga_volver_ms_max: 700
+huecos_fotos_al_abrir_ms_max: 2500      # desde que se ve la lista hasta que están todas sus fotos, sin nada guardado
 pantalla_portada_fotos_ms_max: 3200
 pantalla_recarga_contenido_ms_max: 800
 pantalla_recarga_fotos_ms_max: 3600

@@ -71,7 +71,7 @@ function INSTRUMENTO() {
     const vh = innerHeight; let vis = 0, pint = 0, rotas = 0, n = 0, top0 = null;
     for (const c of document.querySelectorAll('#contenido .tarjeta')) {
       n++; const r = c.getBoundingClientRect(); if (top0 === null) top0 = Math.round(r.top + scrollY);
-      if (r.bottom < 0 || r.top > vh || r.height < 20) continue;       // (las secciones fuera de pantalla con content-visibility no tienen caja)
+      if (r.bottom < 0 || r.top > vh || r.height < 20 || r.left >= innerWidth || r.right <= 0) continue;       // (las secciones fuera de pantalla con content-visibility no tienen caja)
       const im = c.querySelector('.portada img'); if (!im && !c.hasAttribute('data-portada')) continue;
       vis++; if (im && im.complete && im.naturalWidth > 0) pint++; else if (im && im.complete && im.getAttribute('src')) rotas++;
     }
@@ -142,8 +142,8 @@ function analizar(frames) {
     if (CDP && red4g) await c.send('Network.emulateNetworkConditions', { offline: false, downloadThroughput: BW, uploadThroughput: BW / 3, latency: 170 });
     return { ctx, p, c, cov };
   }
-  // (la pantalla está entera: ya sale «Ver más». Pedir 60 tarjetas fallaba a principio de semana: el 22-dic la portada tenía 35)
-  const listo = (p, n = 20) => p.waitForFunction(m => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#mas') && document.querySelectorAll('#contenido .tarjeta').length >= m, n, { timeout: 90000 });
+  // (la pantalla está entera: ya sale «Ver más». Cuántas tarjetas hay depende del día de la semana y de que cada fila lleva tres: con pocas, la prueba se quedaba esperando)
+  const listo = (p, n = 6) => p.waitForFunction(m => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#mas') && document.querySelectorAll('#contenido .tarjeta').length >= m, n, { timeout: 90000 });
   const recoger = async p => { const f = await p.evaluate(() => ({ frames: __f.frames.slice(), rec: __f.rec, recK: __f.recK, loafMax: __f.loafMax, cls: __f.cls, shifts: __f.shifts || [], altos: __f.altos || [], lcp: __f.lcp, fcp: __f.fcp, ev: __f.evMax, ficha: __f.ficha })); return { ...f, ...analizar(f.frames) }; };
 
   const corridas = { carga_fria: [], recarga: [], navegacion: [], scroll_rapido: [], scroll_normal: [], nodos: [], buscador: [] };
@@ -153,7 +153,7 @@ function analizar(frames) {
       await p.goto(BASE, { waitUntil: 'commit' }); await listo(p); const ms = Date.now() - t0;
       // N9.102-4.1: KB que han bajado hasta ver las primeras tarjetas (documento + recursos de la web; las portadas simuladas, por su peso medido según ancho y formato)
       const redKb = await p.evaluate(() => { let b = performance.getEntriesByType('navigation')[0]?.transferSize || 0; for (const e of performance.getEntriesByType('resource')) if (e.initiatorType !== 'img') b += e.transferSize || 0; return Math.round(b / 1024); });
-      const primera = { red_kb: redKb, portadas_kb: cov.kb, total_kb: redKb + cov.kb };
+      const primera = { red_kb: redKb, portadas_kb: cov.kb, total_kb: redKb + cov.kb, fotos: cov.n };      // (las que se piden después, para que estén al bajar o al cambiar de pestaña, no cuentan: N9.635)
       await p.waitForTimeout(900);
       const r = await recoger(p); corridas.carga_fria.push({ ...r, listo_ms: ms, portadas: cov.n, portadas_kb: cov.kb, primera, hostsMalos: [...cov.hostsMalos], imgMaxKb: cov.imgMaxKb, imgMax: cov.imgMax });
       cov.n = 0; cov.kb = 0; const t1 = Date.now();
@@ -235,7 +235,7 @@ function analizar(frames) {
   E.scroll_rapido = { pintadas_250ms_pct: N(sc, 'pintadas_250ms_pct'), pintadas_1s_pct: N(sc, 'pintadas_1s_pct'), pintadas_3s_pct: N(sc, 'pintadas_3s_pct'), visibles: M(sc, 'visibles'),
     portadas_pedidas: M(sc, 'portadas'), portadas_kb: M(sc, 'portadas_kb'), loaf_ms: M(sc, 'loaf_ms') };
   E.scroll_normal = { sin_pintar_pct: X(corridas.scroll_normal, 'sin_pintar_pct'), espera_max_ms: X(corridas.scroll_normal, 'espera_max_ms'), en_blanco: X(corridas.scroll_normal, 'en_blanco') };
-  E.primera_pantalla = { kb: M(cf.map(x => x.primera), 'total_kb'), red_kb: M(cf.map(x => x.primera), 'red_kb'), portadas_kb: M(cf.map(x => x.primera), 'portadas_kb') };
+  E.primera_pantalla = { kb: M(cf.map(x => x.primera), 'total_kb'), red_kb: M(cf.map(x => x.primera), 'red_kb'), portadas_kb: M(cf.map(x => x.primera), 'portadas_kb'), fotos: M(cf.map(x => x.primera), 'fotos') };
   E.dom = { nodos_documento_inicial: M(corridas.nodos, 'ini'), nodos_documento_tras_3_scrolls: X(corridas.nodos, 'doc'), nodos_contenido_tras_3_scrolls: X(corridas.nodos, 'contenido'), tarjetas_tras_3_scrolls: X(corridas.nodos, 'tarjetas') };
   const malos = [...new Set([...cf, ...corridas.nodos].flatMap(x => x.hostsMalos))];
   const pes = [...cf, ...corridas.nodos].sort((a, b) => b.imgMaxKb - a.imgMaxKb)[0];
@@ -270,7 +270,7 @@ function analizar(frames) {
     ['fluidez_ficha_portada_ms_max', E.navegacion.ficha_portada_pintada_ms, 'max', 'ficha: portada pintada tras el toque (ms)'],
     ['fluidez_evento_ms_max', E.navegacion.evento_max_ms, 'max', 'clic más lento (Event Timing, ms)'],
     ['fluidez_primera_pantalla_propio_kb_max', E.primera_pantalla.red_kb, 'max', 'KB de datos, código y estilos hasta la primera pantalla'],
-    ['fluidez_primera_pantalla_fotos_max', E.carga_fria.portadas_pedidas, 'max', 'portadas pedidas hasta la primera pantalla'],
+    ['fluidez_primera_pantalla_fotos_max', E.primera_pantalla.fotos, 'max', 'portadas pedidas hasta la primera pantalla'],
     ['fluidez_nodos_3_scrolls_max', E.dom.nodos_documento_tras_3_scrolls, 'max', 'elementos del documento tras 3 desplazamientos'],
     ['fluidez_imagen_kb_max', E.imagenes.mayor_kb, 'max', 'la imagen más pesada del recorrido (KB)'],
     ['fluidez_hosts_imagen_max', E.imagenes.hosts_no_permitidos.length, 'max', 'hosts de imagen fuera de la lista cerrada (imagen_hosts)'],

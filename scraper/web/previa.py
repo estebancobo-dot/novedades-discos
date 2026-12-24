@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import glob
 import json
 import hashlib
 import os
@@ -12,7 +13,7 @@ from ..config import cargar_config
 from . import comun
 from .comun import marcar_modo
 from .fama import interes
-from .portadas import TAMANOS_TARJETA, expandir_portada, srcset_portada
+from .portadas import TAMANOS_HEROE, TAMANOS_TARJETA, expandir_portada, srcset_portada
 
 
 def regenerar_previa():
@@ -38,6 +39,19 @@ def regenerar_previa():
     print("previa de index.html regenerada con", len(discos), "discos")
 
 
+def marcar_publicada(base: str | None = None, ahora: str | None = None) -> str:
+    """N9.632: la hora de publicación, en index.html (la página que se ve) y en version.json (la última publicada). La web las compara y avisa si hay otra (python -m scraper.web --publicada)."""
+    base, ahora = base or comun.ruta("site"), ahora or f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%M:%SZ}"
+    p = os.path.join(base, "index.html")
+    with open(p, encoding="utf-8") as f:
+        html = f.read()
+    with escribir(p) as f:
+        f.write(re.sub(r'(<meta name="publicada" content=")[^"]*', rf"\g<1>{ahora}", html))
+    with escribir(os.path.join(base, "version.json")) as f:
+        json.dump({"publicada": ahora}, f)
+    return ahora
+
+
 def _versionar_shell(base: str) -> None:
     """N9.94 (F8): los scripts site/js/*.js (N9.110) y styles.css llevan en index.html su versión por contenido (?v=<hash>). GitHub Pages no deja cambiar cabeceras;
     así el service worker puede servir index.html «de lo guardado y actualizar detrás» sin que una página vieja pida un app.js nuevo:
@@ -54,6 +68,9 @@ def _versionar_shell(base: str) -> None:
         return f'{m.group("ini")}{m.group("ruta")}?v={hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]}{m.group("fin")}'
     nuevo = re.sub(r'(?P<ini><script src=")(?P<ruta>js/[\w.-]+\.js)(?:\?v=[0-9a-f]+)?(?P<fin>")', con_hash, html)
     nuevo = re.sub(r'(?P<ini><link rel="stylesheet" href=")(?P<ruta>styles\.css)(?:\?v=[0-9a-f]+)?(?P<fin>")', con_hash, nuevo)
+    # los textos de los idiomas, con una sola versión para todos: sin ella, el idioma que no se usa se quedaba con los de antes tras publicar
+    if textos := b"".join(open(f, "rb").read() for f in sorted(glob.glob(os.path.join(base, "i18n", "*.json")))):
+        nuevo = re.sub(r'(<html\b[^>]*?)(?: data-textos="[^"]*")?>', rf'\g<1> data-textos="?v={hashlib.sha1(textos).hexdigest()[:8]}">', nuevo, count=1)
     if nuevo != html:
         with escribir(p) as f:
             f.write(nuevo)
@@ -110,32 +127,45 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
     # siguiente saliera un disco para que todas las portadas corrieran un puesto y se volvieran a crear
     dias: dict[str, list[str]] = {}
     puesto: dict[str, int] = {}
+    primeros: dict[str, str] = {}
     for k in range(DIAS_ESCRITOS):
         dia = dt.date.fromisoformat(hoy) + dt.timedelta(days=k)
         for i, d in enumerate(_primeras_de(discos, dia.isoformat(), n)):
             dias.setdefault(d["id"], []).append(f"{dia:%m%d}")
             puesto[d["id"]] = min(i, puesto.get(d["id"], i))
-    tarjetas = []
-    for d in sorted((d for d in discos if d["id"] in dias), key=_orden_semana):
-        i = puesto[d["id"]]
+            primeros.setdefault(f"{dia:%m%d}", d["id"])
+    # N9.629: el primero de cada día va aparte, a todo el ancho (heroe() en 03-listado.js); un disco puede ser el primero un día y uno más de la fila al siguiente
+    def tarjeta(d: dict, i: int, cuando: list[str], es_heroe: bool) -> str:
         img = ""
         if d.get("portada"):
-            juego = srcset_portada(d["portada"])
-            srcset = f' srcset="{escape(juego)}" sizes="{TAMANOS_TARJETA}"' if juego else ""
+            juego = srcset_portada(d["portada"], es_heroe)
+            srcset = f' srcset="{escape(juego)}" sizes="{TAMANOS_HEROE if es_heroe else TAMANOS_TARJETA}"' if juego else ""
             # N9.470 (D1): solo la primera portada lleva prioridad alta (la del LCP); las otras tres de la primera fila, «eager» sin prioridad
-            carga = (' loading="eager" fetchpriority="high"' if i == 0 else ' loading="eager"') if i < 4 else ' loading="lazy"'
+            carga = (' loading="eager" fetchpriority="high"' if es_heroe else ' loading="eager"') if i < 4 else ' loading="lazy"'
             img = f'<img src="{escape(d["portada"])}"{srcset} alt=""{carga} decoding="async" data-previa="1">'
         nota = ""
         if d.get("nota") is not None:
             clase = "verde" if d["nota"] >= 8 else "amarillo" if d["nota"] >= 6 else "rojo"
             nota = f'<span class="nota-caja {clase}">{str(d["nota"]).replace(".", ",")}</span>'
+        tono = f"--tono:#{d['tono']};" if re.fullmatch(r"[0-9a-f]{6}", d.get("tono") or "") else ""
+        if es_heroe and d.get("portada"):
+            tono += f"--amb:url('{re.sub(r'/250x250-', '/56x56-', d['portada'])}');"
+        tono = f' style="{escape(tono)}"' if tono else ""
         # N9.94 (F4): la tarjeta de la previa mide lo mismo que la final (con la línea de estilos si el disco los tiene): al llegar los datos nada se mueve
         estilo = '<div class="t-estilo">&nbsp;</div>' if d.get("subgeneros") or d.get("familias") else ""
-        tarjetas.append(f'<button class="tarjeta" data-id="{escape(d["id"])}" data-dias="{" ".join(dias[d["id"]])}" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div>{img}</div>'
-                        f'{nota}</div><div class="t-texto"><div class="t-titulo">{escape(d["titulo"])}</div>'
-                        f'<div class="t-artista">{escape(d["artista"])}</div><div class="t-meta">&nbsp;</div>{estilo}</div></button>')
+        cita = '<div class="t-cita h-cita">&nbsp;</div>' if es_heroe and (d.get("cita") or {}).get("f") else ""
+        return (f'<button class="tarjeta{" con-ambiente" if es_heroe else ""}" data-id="{escape(d["id"])}"{tono} data-dias="{" ".join(cuando)}" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div>{img}</div>'
+                f'</div><div class="t-texto"><div class="t-titulo">{escape(d["titulo"])}</div>'
+                f'<div class="t-artista">{escape(d["artista"])}</div><div class="t-meta">{nota}<span>&nbsp;</span></div>{estilo}{cita}</div></button>')
+    heroes, fila = [], []
+    for d in sorted((d for d in discos if d["id"] in dias), key=_orden_semana):
+        de_primero = [x for x in dias[d["id"]] if primeros[x] == d["id"]]
+        if de_primero:
+            heroes.append(tarjeta(d, 0, de_primero, True))
+        if otros := [x for x in dias[d["id"]] if x not in de_primero]:
+            fila.append(tarjeta(d, max(1, puesto[d["id"]]), otros, False))
     previa = (f'<section class="semana previa" aria-hidden="true"><h2 class="barra-lista"><span>&nbsp;</span><span class="vistas vistas-lista fantasma"><button tabindex="-1">&nbsp;</button></span><span class="vista-sel fantasma"></span></h2><p class="sub-semana"><span class="fantasma">Semana del 30 nov 2026 · 158 discos</span></p>'
-              f'<div class="rejilla">{"".join(tarjetas)}</div></section>') if tarjetas else ""
+              f'<div class="rejilla protagonista">{"".join(heroes)}</div><div class="rejilla carril">{"".join(fila)}</div></section>') if heroes else ""
     with open(p, encoding="utf-8") as f:
         html = f.read()
     nuevo = re.sub(r"<!-- previa:inicio -->.*?<!-- previa:fin -->",
@@ -152,15 +182,20 @@ def _precargar_portadas(base: str, discos: list[dict], hoy: str, n: int = 2) -> 
     p = os.path.join(base, "index.html")
     if not os.path.exists(p):
         return
-    primeras = [d["portada"] for d in _primeras_de(discos, hoy, len(discos)) if d.get("portada")][:n]
+    # N9.635: las de cada uno de los próximos días, como la previa (index.html deja solo las de hoy): con las del día de los datos, al día siguiente se bajaba una foto que ya no salía
+    dias: dict[tuple[str, bool], list[str]] = {}
+    for k in range(DIAS_ESCRITOS):
+        dia = dt.date.fromisoformat(hoy) + dt.timedelta(days=k)
+        for i, u in enumerate([d["portada"] for d in _primeras_de(discos, dia.isoformat(), len(discos)) if d.get("portada")][:n]):
+            dias.setdefault((u, i == 0), []).append(f"{dia:%m%d}")
 
-    def enlace(u: str, alta: bool = True) -> str:
-        juego = srcset_portada(u)
-        srcset = f' imagesrcset="{escape(juego)}" imagesizes="{TAMANOS_TARJETA}"' if juego else ""
+    def enlace(u: str, alta: bool, cuando: list[str]) -> str:
+        juego = srcset_portada(u, alta)
+        srcset = f' imagesrcset="{escape(juego)}" imagesizes="{TAMANOS_HEROE if alta else TAMANOS_TARJETA}"' if juego else ""
         prio = ' fetchpriority="high"' if alta else ""
-        return f'<link rel="preload" as="image" href="{escape(u)}"{srcset}{prio}>'
+        return f'<link rel="preload" as="image" href="{escape(u)}"{srcset}{prio} data-dias="{" ".join(cuando)}">'
     # N9.470 (D1): solo la primera precarga lleva fetchpriority="high" (con la <img> de la previa y el JSON de datos: 3 «high» en el DOM, no 7)
-    enlaces = "".join(enlace(u, i == 0) for i, u in enumerate(primeras))
+    enlaces = "".join(enlace(u, alta, cuando) for (u, alta), cuando in dias.items())
     with open(p, encoding="utf-8") as f:
         html = f.read()
     nuevo = re.sub(r"<!-- precarga:inicio -->.*?<!-- precarga:fin -->",

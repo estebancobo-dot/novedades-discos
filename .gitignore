@@ -20,6 +20,7 @@ data/respuestas_llm.json
 /data/mapeo_etiquetas.csv
 /site/data/
 /site/sitemap.xml
+/site/version.json
 /site/d/
 /site/a/
 /site/img/
@@ -37,5 +38,6 @@ site/.nuevo/
 *.tmp
 # scripts/mutacion.py
 /mutants/
+/sitecustomize.py
 /setup.cfg
 /mutacion.json
