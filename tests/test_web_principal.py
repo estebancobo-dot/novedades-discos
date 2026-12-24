@@ -42,8 +42,10 @@ def web(raiz_temporal, monkeypatch, capsys):
         for nombre, x in (("config", c), ("taxonomia", TAX), ("fuentes", {"fuentes": [{"id": "rev", "nombre": "Revista – listado"}]}), ("presupuesto_rendimiento", HOSTS)):
             (raiz_temporal / f"data/{nombre}.yaml").write_text(yaml.safe_dump(x, allow_unicode=True, sort_keys=False), encoding="utf-8")
         for nombre, x in {"discos": discos, "estado": estado, "art": {}, "pop": {}, "fama": {}, **datos}.items():
+            fichero = raiz_temporal / f"data/{nombre}.json"
+            fichero.unlink(missing_ok=True)          # None: ese fichero no existe (y no vale el de la llamada anterior)
             if x is not None:
-                (raiz_temporal / f"data/{nombre}.json").write_text(json.dumps(x), encoding="utf-8")
+                fichero.write_text(json.dumps(x), encoding="utf-8")
         principal.main()
         leer = lambda r: json.loads((raiz_temporal / "site/data" / f"{r}.json").read_text(encoding="utf-8"))
         leer.salida, leer.raiz, leer.ids = capsys.readouterr().out, raiz_temporal, lambda r: [x["id"] for x in leer(r)["discos"]]
