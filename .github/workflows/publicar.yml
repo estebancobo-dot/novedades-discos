@@ -67,7 +67,7 @@ jobs:
       - name: Comprimir el código de la web (N9.625)
         run: scripts/comprimir_codigo.sh
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b  # v5
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
         with:
           path: site
       # GitHub a veces tarda en listar el paquete recién subido y la publicación falla con "No artifacts
