@@ -25,7 +25,7 @@ concurrency:
 jobs:
   volcado:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150      # el 24-dic la copia completa tardó 40 min y los artistas, unos 35
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
@@ -112,6 +112,8 @@ jobs:
           path: data/cache/volcado_artistas.jsonl.gz
           key: volcado-artistas-${{ steps.ultimo.outputs.nombre }}
           lookup-only: true
+      - name: ¿Contesta la web de descargas de Discogs?
+        run: python -m scraper.discogs_artistas        # N9.660: qué responde cada semana, aunque no toque hacer el índice
       - name: Descargar los volcados de artistas y construir su índice (streaming)
         id: indice_art
         if: steps.ya_art.outputs.cache-hit != 'true' || inputs.forzar

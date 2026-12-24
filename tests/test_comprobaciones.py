@@ -244,6 +244,7 @@ APARTE = {     # las que ya se ven fallar en otro fichero (23-dic: comprobado ap
     "tamano_ficheros": "test_tamano_ficheros_avisa_al_70_y_falla_al_95", "portadas_de_casa": "test_portadas_de_casa_cuenta_cada_origen",
     "cache_fuera_de_git": "test_cache_fuera_de_git_detecta_paginas_versionadas", "ejecucion_sin_parar": "test_ejecucion_sin_parar_avisa_si_la_carga_quedo_parcial",
     "pruebas_web_que_faltan": "test_pruebas_web_que_faltan_cuenta_las_que_no_estan_en_e2e", "peticiones_registradas": "test_un_mensaje_sin_apuntar_o_una_tarea_inventada_se_ve",
+    "apagados_revisados": "test_lo_apagado_sin_apuntar_o_sin_revisar_a_tiempo_falla",
     "acierto_jerarquico": "test_el_acierto_jerarquico_solo_vigila"}                                  # solo informa: no falla nunca, a propósito
 
 
@@ -432,3 +433,19 @@ def test_los_limites_de_cada_umbral(vale, pasar):
          "mismo artista y título, o mismo disco de MusicBrainz", "A – LongGone (2026-03-10 y 2026-03-10)", "MusicBrainz z repetido 2 veces")
     hoy = {"artista": "Dolly", "titulo": "Hoy", "nuestro": True, "fecha": HOY.isoformat()}
     assert pasar("famosos_presentes", {"data/referencia_wikipedia.json": {"discos": [hoy]}, "discos": varios(1)})["ejemplos"] == ["Dolly – Hoy (s/g)"]
+
+
+def test_lo_apagado_sin_apuntar_o_sin_revisar_a_tiempo_falla(monkeypatch):
+    """N9.660: Discogs se apagó con un solo 403 y nadie volvió a mirarlo hasta que lo preguntó el usuario."""
+    import datetime as dt
+    from scraper.validar import procesos
+    hoy, a = dt.date.today(), {"fuente": "x", "fecha": dt.date(2026, 12, 1), "respuesta": "HTTP 403", "causa": "sin saber"}
+    datos = {"data/fuentes.yaml": {"fuentes": [{"id": "x", "activa": False}, {"id": "y"}]}, "data/apagado.yaml": {"apagado": [{**a, "revisar": hoy}]}}
+    monkeypatch.setattr(procesos, "_yaml", lambda r: datos[r])
+    assert procesos.apagados_revisados(None)["estado"] == "ok"
+    datos["data/apagado.yaml"]["apagado"] = [{**a, "revisar": hoy - dt.timedelta(days=1)}]
+    assert "HTTP 403" in procesos.apagados_revisados(None)["ejemplos"][0]                  # se pasó la fecha
+    datos["data/apagado.yaml"]["apagado"] = [{k: v for k, v in a.items() if k != "causa"} | {"revisar": hoy}]
+    assert procesos.apagados_revisados(None)["estado"] == "fallo"                           # sin causa
+    datos["data/apagado.yaml"]["apagado"] = []
+    assert procesos.apagados_revisados(None)["valor"] == 1                                  # sin apuntar

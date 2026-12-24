@@ -1092,6 +1092,13 @@ requisitos:
   capa: procesos
   comprobaciones:
   - cache_fuera_de_git
+- id: P44
+  general: true
+  texto: 'Lo que falla se investiga: nada se apaga y se olvida; cada cosa apagada dice qué contestó, por qué y cuándo se vuelve a mirar'
+  origen: data/peticiones.yaml (Q276, mensaje 587)
+  capa: procesos
+  comprobaciones:
+  - apagados_revisados
 - id: P9
   general: true
   texto: 'Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo'
