@@ -957,10 +957,14 @@
    "cache_nuevos": 34
   },
   "clasificar": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-24T05:42:02+00:00",
-   "segundos": 0,
-   "estimado_seg": 36
+   "segundos": 36,
+   "estimado_seg": 36,
+   "fin": "2026-12-24T05:42:41+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 0.0,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
