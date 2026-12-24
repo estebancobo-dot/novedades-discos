@@ -1,112 +1,90 @@
 {
  "modo": "incremental",
- "inicio": "2026-12-24T11:46:49+00:00",
- "terminada": true,
+ "inicio": "2026-12-24T12:51:38+00:00",
+ "terminada": false,
  "fases": {
   "recoger": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-24T11:46:49+00:00"
+   "fin": "2026-12-24T12:51:38+00:00"
   },
   "enriquecer": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-24T11:46:49+00:00"
+   "fin": "2026-12-24T12:51:38+00:00"
   },
   "criticas": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-24T11:46:49+00:00"
+   "fin": "2026-12-24T12:51:38+00:00"
   },
   "busqueda_inversa": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-24T11:46:49+00:00"
+   "fin": "2026-12-24T12:51:38+00:00"
   },
   "clasificar": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-24T11:46:49+00:00"
+   "fin": "2026-12-24T12:51:38+00:00"
   },
   "mapear": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-24T11:46:49+00:00"
+   "fin": "2026-12-24T12:51:38+00:00"
   },
   "clasificar_2": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-24T11:46:49+00:00"
+   "fin": "2026-12-24T12:51:38+00:00"
   },
   "artistas": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-24T11:46:49+00:00"
+   "fin": "2026-12-24T12:51:38+00:00"
   },
   "informe": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-24T11:46:49+00:00"
+   "fin": "2026-12-24T12:51:38+00:00"
   },
   "portadas": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-24T11:46:49+00:00"
+   "fin": "2026-12-24T12:51:38+00:00"
   },
   "web": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-24T11:46:49+00:00"
+   "fin": "2026-12-24T12:51:38+00:00"
   },
   "referencias": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-24T11:46:49+00:00"
+   "fin": "2026-12-24T12:51:38+00:00"
   },
   "validar": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-24T11:46:49+00:00"
+   "fin": "2026-12-24T12:51:38+00:00"
   },
   "auditoria": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-24T11:46:49+00:00"
+   "fin": "2026-12-24T12:51:38+00:00"
   },
   "sellos": {
-   "estado": "hecha",
-   "inicio": "2026-12-24T11:46:50+00:00",
-   "segundos": 305,
-   "fin": "2026-12-24T11:51:58+00:00",
-   "pasadas": 1,
-   "desviacion_pct": null,
-   "servicios": {
-    "musicbrainz.org": {
-     "red": 64,
-     "cache": 0,
-     "304": 0,
-     "404_cache": 0,
-     "errores": 1,
-     "intentos_503_search": 18,
-     "ms": 248410,
-     "bytes": 1099905,
-     "hallados": 32,
-     "intentos_503_global": 13,
-     "5xx": 1,
-     "intentos_sin_respuesta": 1
-    }
-   },
-   "peticiones": 64,
-   "cache_nuevos": 1,
-   "aviso": "fase no crítica: falló (código 1)",
-   "codigo": 1
+   "estado": "en_curso",
+   "inicio": "2026-12-24T12:51:38+00:00",
+   "segundos": 0,
+   "estimado_seg": 305
   }
  },
  "ejecucion": {
-  "id": "51578096642-1",
+  "id": "51588514763-1",
   "rama": "main",
-  "sha": "c6ef80f361",
-  "fecha": "2026-12-24T11:46:49+00:00",
+  "sha": "ff92631642",
+  "fecha": "2026-12-24T12:51:38+00:00",
   "modo": "incremental"
  },
  "manual": true,
@@ -118,29 +96,9 @@
  },
  "pasadas": [
   {
-   "id": "51578096642-1",
-   "codigo": "c6ef80f361",
-   "fecha": "2026-12-24T11:46:49+00:00"
+   "id": "51588514763-1",
+   "codigo": "ff92631642",
+   "fecha": "2026-12-24T12:51:38+00:00"
   }
- ],
- "contadores": {
-  "musicbrainz.org": {
-   "red": 64,
-   "cache": 0,
-   "304": 0,
-   "404_cache": 0,
-   "errores": 1,
-   "intentos_503_search": 18,
-   "ms": 248410,
-   "bytes": 1099905,
-   "hallados": 32,
-   "intentos_503_global": 13,
-   "5xx": 1,
-   "intentos_sin_respuesta": 1
-  }
- },
- "avisos": [
-  "sellos: falló (código 1); no es crítica y la ejecución siguió"
- ],
- "fin": "2026-12-24T11:52:02+00:00"
+ ]
 }

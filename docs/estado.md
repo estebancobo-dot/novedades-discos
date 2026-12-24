@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-24 12:00 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-24T12:00:10+00:00.
+Escrito solo el 2026-12-24 12:51 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-24T12:00:10+00:00.
 
 ## Cuánto está hecho
 
@@ -25,7 +25,7 @@ Escrito solo el 2026-12-24 12:00 UTC (proceso y validación: `python -m scraper.
 ## Fase siguiente: revisarlo todo, uno a uno
 
 - 918 de las 918 tareas cerradas, por volver a comprobar (`data/tareas_cerradas.yaml`).
-- 228 de los 346 ficheros han cambiado desde que se leyeron enteros (la lista: `python -m scraper.repaso`).
+- 229 de los 346 ficheros han cambiado desde que se leyeron enteros (la lista: `python -m scraper.repaso`).
 
 ## En marcha
 
@@ -33,7 +33,7 @@ Escrito solo el 2026-12-24 12:00 UTC (proceso y validación: `python -m scraper.
 
 ## Qué falta para terminar
 
-**41 tareas abiertas** (la lista entera, por orden, en `docs/tareas.md`). «A medias» = hecha en parte, o hecha y a la espera de verla en una carga o en la web.
+**42 tareas abiertas** (la lista entera, por orden, en `docs/tareas.md`). «A medias» = hecha en parte, o hecha y a la espera de verla en una carga o en la web.
 
 | Bloque | Sin empezar | A medias |
 |---|---:|---:|
@@ -42,7 +42,7 @@ Escrito solo el 2026-12-24 12:00 UTC (proceso y validación: `python -m scraper.
 | 9. Orden interno, lo último | 3 | 1 |
 | 10. Esperan una decisión tuya | 6 | 0 |
 | 8. Calidad de los datos, después | 0 | 3 |
-| 99. Fase siguiente: revisarlo todo | 2 | 0 |
+| 99. Fase siguiente: revisarlo todo | 2 | 1 |
 
 ## Qué está mal ahora mismo
 
