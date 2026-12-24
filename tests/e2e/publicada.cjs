@@ -129,6 +129,7 @@ const PARTES = {
     di('N9.33', m.error, `${ficha.nombre}: botón de avisar de un error`);
     if (!m.foto && corteDz) console.log(`– N9.35: foto sin comprobar, Deezer no atiende a este ordenador (HTTP ${corteDz})`);
     di('N9.35/36/37/39', (m.foto > 0 || corteDz > 0) && m.fans && m.escuchar && m.buscar && m.discos > 0, `${ficha.nombre}: ${JSON.stringify(m)}`);
+    const aparte = p.datos.filter(r => /\/data\/(nombres|sellos)\.json/.test(r.u)); p.datos.splice(0, p.datos.length, ...p.datos.filter(r => !aparte.includes(r)));      // se piden con el artista ya puesto, para las otras pestañas (`fotosDeOtrasPestanas`)
     di('N9.82-B1', kb(p) <= MAX.artistaKB, `abrir un artista pide ${kb(p)} KB de datos y código`);
     const letra = await letraPequena(p, 'main', MAX.letra);
     di('N9.42', !letra.length && m.desborde <= 0, `en el artista no hay letra menor de ${MAX.letra} px ni desborde ${letra.join(', ')}`);

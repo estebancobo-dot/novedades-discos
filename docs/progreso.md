@@ -13,17 +13,14 @@ Publicadas y comprobadas en vivo el 23-dic: fotos enteras y las dos flechas de v
 (foto, nombre y datos), lo mejor de cada uno primero, semana y mes con flechas, buscador con artistas y sellos, y cada estilo coloca los discos a su manera. Prueba nueva `tests/e2e/huecos.cjs`: baja por las 18 pantallas a tres velocidades, en cada subida y en la web publicada.
 Listas largas (24-dic): `enTrozos`/`medirTrozos` en `02-portadas.js` las escriben en trozos que el navegador no dibuja si están lejos; `huecos.cjs --solo larga` lo mide con 1.500 discos. Comparación con Preact, Svelte y TanStack en `docs/web.md`: no compensa cambiar.
 Trampa: las capturas de `aspecto` se renuevan sin nada más corriendo en la máquina; una renovada con carga salió con un punto de diferencia y habría fallado en GitHub.
+**Publicado el 24-dic a las 03:57 UTC y comprobado en vivo**: rediseño, fotos (0 % vacías en las 18 pantallas) y listas largas. N9.629 a N9.635 esperan solo a que el usuario lo acepte; no hacer más carga de datos hasta entonces.
 
 **Hecho hoy:** repaso de todos los ficheros de código, configuración, procesos, documentos y pruebas (`data/revision_ficheros.yaml`); de 664 tareas abiertas a 45, cada una decidida con su motivo
 (`data/tareas_cerradas.yaml`); documentos rehechos.
 
 **En la web:** publicado el 22-dic el arreglo del parpadeo al recargar y del salto de la portada de la ficha. **Las fotos no están arregladas en todas las pantallas**: es el bloque 1.
-Publicado y comprobado después, el 22-dic: carga de fotos del navegador, años por meses, enlaces directos sin el índice entero, prueba por pantalla, cuatro formas de ver (N9.555),
-fotos en Géneros, parecidos, buscador y listas de 2025 y 2026 (N9.556 y N9.557). Publicado también: la web preparada para las portadas por año, ficha al instante y Mi música desde el móvil (N9.526, N9.532, N9.115).
 **No subir nada a `portadas-2025` ni `portadas-2026` mientras copian**: su guardado final fallaría.
-Publicadas y comprobadas el 22-dic en la web real (7 tareas): N9.533, N9.118, N9.530, N9.508, N9.529, N9.100 y N9.534. Trampa: lo que llame la primera pintada no puede vivir en `09-novedades-artistas.js`, que a veces llega después de los datos (X309).
-**Publicado el 22-dic a las 18:08 UTC y comprobado desde la sesión** (74 pruebas de pantalla en verde): el freno de discos perdidos (N9.106-B4), cargas que no se quedan a medias (N9.81-C-T-A7, N9.452), 13 grabaciones de radio (N9.540) y 127
-reediciones o titulares mal leídos fuera (N9.571), series que llenan un día (N9.498), artistas seguidos (N9.570), accesibilidad en cada subida (N9.521, N9.553, N9.545), semanas y meses sin bajar el año (N9.573) y sin `data/fichas` (N9.506).
+Trampa: lo que llame la primera pintada no puede vivir en `09-novedades-artistas.js`, que a veces llega después de los datos (X309).
 **En `main` desde la tarde del 22-dic, se ve tras la próxima carga**: revistas bien leídas y repetidos (N9.574), Deezer por el enlace exacto (N9.103-2.9), la API de WordPress (N9.402), una carga
 que falla no pierde lo leído (N9.403), foto de artista directa de Deezer (N9.531), y lo que se llama «metal», «blues» o «country» no acaba en otra familia (N9.422).
 **Noche del 22-dic:** `artistas.py` partido en seis (N9.559); la web que se rehace sola ya no se guarda en `datos` (N9.81-D-D.3.2: hace falta `python -m scraper.web` tras `ramas superponer`); portadas de reseña para discos que ya
