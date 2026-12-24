@@ -1027,10 +1027,42 @@
    "cache_nuevos": 0
   },
   "referencias": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-24T15:02:54+00:00",
-   "segundos": 0,
-   "estimado_seg": 119
+   "segundos": 31,
+   "estimado_seg": 119,
+   "fin": "2026-12-24T15:03:28+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -73.9,
+   "servicios": {
+    "metacritic.com": {
+     "red": 0,
+     "cache": 3,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "api.listenbrainz.org": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "musicbrainz.org": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "intentos_503_global": 2,
+     "ms": 25111,
+     "bytes": 1039,
+     "hallados": 1
+    }
+   },
+   "peticiones": 3,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
@@ -1080,16 +1112,16 @@
    "errores": 0
   },
   "musicbrainz.org": {
-   "red": 441,
+   "red": 444,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
    "intentos_503_search": 10,
-   "intentos_503_global": 115,
-   "ms": 4134081,
-   "bytes": 2844154,
-   "hallados": 314,
+   "intentos_503_global": 117,
+   "ms": 4159192,
+   "bytes": 2845193,
+   "hallados": 315,
    "intentos_sin_respuesta": 2,
    "5xx": 3
   },
@@ -1404,7 +1436,7 @@
   },
   "api.listenbrainz.org": {
    "red": 1,
-   "cache": 0,
+   "cache": 1,
    "304": 0,
    "404_cache": 0,
    "errores": 0
@@ -1432,6 +1464,13 @@
   "f4.bcbits.com": {
    "red": 53,
    "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "metacritic.com": {
+   "red": 0,
+   "cache": 3,
    "304": 0,
    "404_cache": 0,
    "errores": 0
