@@ -2,7 +2,7 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**41 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 653 hechas, 106 unidas a otra y 159 descartadas.
+**42 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 653 hechas, 106 unidas a otra y 159 descartadas.
 
 ## 1. Fotos y rapidez en todas las pantallas (24)
 
@@ -152,10 +152,12 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: El número «sin unir a su artista» de la comprobación modelo_de_datos baja, sin uniones equivocadas en una muestra
    - Encontrado: 23-dic: 1.172 de los 2.184 ya tenían su artista encontrado y ese resultado no llegaba al disco. Ahora se une al enriquecer: con los datos de hoy quedan 1.044 sin unir. No se une si hay otro artista con ese nombre en el catálogo ni si murió o se separó antes del disco y no se conoce su género (32 discos). Contraste con el género en los 201 que lo permiten: coincide en el 76 % y las 49 diferencias, leídas una a una, son casi todas el mismo artista con mejor género que el nuestro. Los 1.044 restantes: 32 dudosos y el resto no está en MusicBrainz o hay varios con ese nombre. Falta la carga.
 
-## 99. Fase siguiente: revisarlo todo (2)
+## 99. Fase siguiente: revisarlo todo (3)
 
 40. **N9.627** — Revisar todo de nuevo a fondo, uno a uno y sin muestras: cada tarea cerrada (lo que decía, si está en la web o en el código, y qué prueba lo demuestra de verdad) y cada fichero que ha cambiado desde que se leyó; y cada requisito: si su comprobación mira de verdad lo que dice
    - Se comprueba: docs/estado.md: 0 ficheros por volver a leer y 0 tareas cerradas sin revisar; lo que no se sostenga vuelve a data/tareas.yaml
    - Encontrado: Mensaje 528: «Acaba las tareas qué tienes pendientes y cerramos esta fase completa. Y ya revisamos todo de nuevo a fondo en la siguiente». Se empieza cuando el usuario dé por cerrada esta fase. Al volver a comprobar una tarea se le pone `revisada: <fecha>` en data/tareas_cerradas.yaml; al leer un fichero, `python -m scraper.repaso --leido FICHERO`. 187 tareas cerradas tienen el texto cortado con «…»: el entero, con `git log -S`.
 41. **N9.647** — La discografía entera del artista (mensaje 552): hoy está detrás de un botón y sin fotos hasta pulsarlo, pero su lista de títulos aún viaja con la página del artista. Decidir con el usuario si se queda, si se quita o cómo se enseña, y separarla en su propio fichero
    - Se comprueba: Prueba: abrir un artista no baja la lista de los discos que no tenemos
+42. **N9.648** · en curso — Colores y letra de los 4 estilos (mensaje 553): cuatro fondos con color en claro y oscuro, cabecera de disco y artista distinta en cada modo, un segundo color para los géneros y una letra y un tamaño fijos para cada dato
+   - Se comprueba: tests/test_estilos.py y estilos.spec.cjs en verde, y las pantallas miradas en la web publicada en los 4 estilos, claro y oscuro

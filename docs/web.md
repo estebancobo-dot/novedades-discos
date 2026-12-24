@@ -53,7 +53,7 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 - **Géneros y Sellos**: dos índices con un botón para cada uno (`?generos=1`, `?generos=sellos`). Los sellos salen de `data/nombres.json`; las formas de escribir el mismo se juntan con `data/sellos.yaml` (N9.490). **Página del sello** (N9.617, N9.644), con el esquema del artista: logotipo (o cuatro portadas), país, año, web; pestañas: lo mejor, próximos, artistas, datos (texto, fundadores, dueño, sus sellos, redes) y discos. Lo que no se sabe no sale. La ficha es `data/sello/<n>.json` (fase `sellos`). Ventas, no: no hay fuente gratuita.
 - **Buscador** (N9.491): hasta 8 sugerencias en grupos (artistas, discos, canciones, sellos), lo más conocido primero; tolera erratas y busca en todos los años. Al tocarlo pide `data/nombres.json` (175 KB comprimido); `data/titulos.json` (157 KB) solo si nada casa. Lista fija de búsquedas: `tests/e2e/busquedas.json` (X312). Un sello se abre con su trozo de `data/buscar/`. Las canciones están en `data/canciones/<clave>.json`, las 400 más oídas por clave (N9.563); no toleran erratas.
 - **Filtros** (N9.614): siete líneas plegadas (ordenar, género, fechas, nota y reseñas, sello, país, reseñado por), cada una con lo elegido al lado y una abierta cada vez; abajo, fijos, «Borrar todo» y «Ver N discos». Todo va en la dirección. La vista, solo en la barra del listado.
-- **Aspecto** (N9.630; botón de la paleta): estilo (`data-estilo`: Revista, Vinilo, Escenario, Fanzine), tema, idioma, suscribirse y fecha de publicación. Cada estilo es una lista de colores, letra y forma al principio de `styles.css`; añadir otro es añadir una lista. Colores de Radix en pares claro y oscuro. **Controles** (N9.638): un solo aspecto para todos los desplegables, lo elegido siempre en tinta, 8 px entre controles y 16 hasta el contenido; el recuadro del foco solo con teclado (`.con-teclado`) y `:hover` solo con ratón.
+- **Aspecto** (N9.630; botón de la paleta): estilo (`data-estilo`: Revista, Vinilo, Escenario, Fanzine), tema, idioma, suscribirse y fecha de publicación. Cada estilo es una lista de colores (`--c-` claro, `--o-` oscuro), letra y forma al principio de `styles.css`. **Letra y color de cada dato** (mensaje 553), igual en toda la web: título, letra del estilo y `--tinta`; artista, `--tinta-media`; género, `--segundo`; fecha, reseñas y sello, `--tinta-suave`; frase de una reseña, `--cita` en cursiva; enlaces y botones, `--acento`. Cuatro fondos: `--cab`, `--fondo`, `--superficie`, `--hoja` (lo que se abre encima); ninguno blanco ni negro planos. Cabecera de disco, artista y protagonista: su foto desenfocada sobre `--cab`. Contrastes y 14 tamaños de letra: `tests/test_estilos.py`. **Controles** (N9.638): un solo aspecto para todos los desplegables, lo elegido siempre en tinta, 8 px entre controles y 16 hasta el contenido; el recuadro del foco solo con teclado (`.con-teclado`) y `:hover` solo con ratón.
 - **Versión** (N9.632): `site/version.json` lo escribe `scraper.web --publicada` al publicar; la web lo mira al abrir y al volver, y si hay otra ofrece «Actualizar».
 
 ### Cómo se cargan las portadas
@@ -160,24 +160,24 @@ con sello, país y cita; calendario y RSS.
 
 ### Comparativa por pantalla y aspecto (N9.634, mensajes 519 a 523 y 531)
 Medido el 23-dic con `node estudio/medir.cjs estudio/medir.json CARPETA`, en móvil (390 px) y ordenador (1.280), sin frenar la red: 18 webs. Música: Pitchfork, Stereogum, Apple Music, Deezer, Tidal, Tracknack, Last.fm
-(artista), Bleep, Boomkat, Rough Trade y NTS. De otros sectores: Google Play, App Store, IKEA, Goodreads, Rotten Tomatoes, Steam y Wikipedia. Miradas antes, sin medir: muspy, Lidarr, Airbnb y los estudios de Baymard y Nielsen Norman.
+(artista), Bleep, Boomkat, Rough Trade y NTS. De otros sectores: Google Play, App Store, IKEA, Goodreads, Rotten Tomatoes, Steam y Wikipedia.
 De AllMusic, AOTY y RYM solo hay capturas del usuario (`docs/referencias/`). Bloquean, y no se insiste: esas tres, Metacritic, Discogs, IMDb, JustWatch, TMDB, Letterboxd, Musicboard, NPR y Qobuz.
 
 **Aspectos comunes a toda la web**
 
 | Aspecto | Qué hacen ellas | Antes | Decisión |
 |---|---|---|---|
-| Colores | Prensa: blanco, negro y un rojo (Pitchfork, Stereogum). Escucha: casi negro teñido con la portada (Deezer, Tidal). Goodreads: cálido. NTS: blanco y negro | Crema y teja, una sola paleta | Cuatro estilos con una familia cada uno, claro y oscuro; valores de Radix Colors, con contraste probado |
+| Colores | Prensa: blanco, negro y un rojo. Escucha: casi negro teñido con la portada (Deezer, Tidal) | Crema y teja, una sola paleta | Cuatro estilos, claro y oscuro: azul noche, madera, morado y amarillo con verde botella; de Radix o entre dos de sus pasos |
 | Letra | 2 a 10 ficheros (mediana, 4). Títulos con carácter; texto sencillo | Títulos con remate del sistema | Una letra propia de títulos por estilo (solo se baja la elegida); texto, la del aparato |
 | Tamaños | Texto 12 a 16; títulos de sección 17 a 30; el mayor, 28 de mediana en móvil y 36 en ordenador | 13 a 20: todo parecido | Texto 13 a 17, sección 25 y 30, principal 35 y 48 a 64 |
 | Forma | Portada con esquina recta en 12 de 16; Deezer y Google Play, 8 px | 10 px en todo | Recta en Revista y Fanzine; redondeada en Escenario |
-| Filas que se deslizan | 12 de 18 en móvil (Apple Music, 19 en una página) | Ninguna en la portada | Una por sección, con un trozo de la siguiente a la vista; 12 discos como mucho, y en el móvil las fotos que no asoman no se piden hasta tocarla o pararse en ella |
+| Filas que se deslizan | 12 de 18 en móvil | Ninguna en la portada | Una por sección, con la siguiente asomando; 12 discos como mucho; en el móvil, las fotos que no asoman se piden al tocarla |
 | Cabecera | 40 a 64 px en la mayoría (IKEA, 181) | 44 + géneros | 52 + géneros; una fila de iconos |
 | Barra de abajo | Apple Music, Google Play y Tidal; NN/g: 4 o 5 destinos | 5 destinos | Igual |
-| Elegir aspecto | Wikipedia: panel a la vista (letra, ancho, color). Stereogum: botón de claro u oscuro. Oscuro automático en 7 | Tema, escondido en Mi música | Botón de paleta en la cabecera: estilo, tema e idioma, con vista previa |
+| Elegir aspecto | Wikipedia: panel a la vista (letra, ancho, color). Oscuro automático en 7 | Tema, escondido en Mi música | Botón de paleta en la cabecera: estilo, tema e idioma, con vista previa |
 | Movimiento | Transiciones cortas | Fundido entre pantallas | Igual; se respeta «menos movimiento» |
-| Velocidad, móvil | Primer contenido 464 a 3.096 ms (mediana 1.284); el mayor, 652 a 9.072 (3.160); 181 a 3.281 KB | 380 a 700; 504 a 1.856; 147 a 941 KB (9 pantallas) | No perder lo ganado: topes en `data/presupuesto_rendimiento.yaml` |
-| Librerías | — | Ninguna | Colores de Radix. Miradas por versión, licencia y uso, no montadas: Open Props, Pico, Shoelace, Web Awesome, daisyUI, Material Web, Beer CSS (traen su propio aspecto o piden compilar), Swiper, Embla, Keen, PhotoSwipe (el navegador ya desliza filas y abre ventanas) |
+| Velocidad, móvil | Primer contenido, mediana 1.284 ms; el mayor, 3.160; 181 a 3.281 KB | 380 a 700; 504 a 1.856; 147 a 941 KB (9 pantallas) | No perder lo ganado: topes en `data/presupuesto_rendimiento.yaml` |
+| Librerías | — | Ninguna | Colores de Radix. Miradas y no montadas: Open Props, Pico, Shoelace, daisyUI, Material Web (traen su aspecto o piden compilar), Swiper, Embla, PhotoSwipe (ya lo hace el navegador) |
 | Modelos de IA | — | — | No se ha probado ninguno para diseñar: los de imagen o de interfaz son de pago. Las pantallas las mira Claude, del plan que ya hay |
 
 **Pantalla por pantalla** (velocidad: contenido mayor en móvil, ms; lo de Cara A es la web de antes)

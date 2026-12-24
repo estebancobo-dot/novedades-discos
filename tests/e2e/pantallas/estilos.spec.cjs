@@ -81,3 +81,8 @@ test('el disco destacado de cada mes: el texto no es más alto que la portada, e
     await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('#contenido .con-grande + .rejilla > .tarjeta:first-child')].map(t => Math.round(t.querySelector('.portada').getBoundingClientRect().top - t.getBoundingClientRect().top)).filter(d => d > 2)), { message: e }).toEqual([]);
   }
 });
+test('mensaje 553 · con la vista Tabla, «Muy esperados» sale en lista, con el título entero a la vista y no aplastado en columnas de 170 px', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'en el ordenador no se deslizan'); await page.addInitScript(() => localStorage.setItem('nd:vista', '"tabla"')); await preparar(page);
+  await page.goto('./?orden=calendario'); await listo(page); const una = page.locator('main .rejilla.carril .tarjeta').first(); await una.waitFor();
+  expect((await una.boundingBox()).width).toBeGreaterThan(page.viewportSize().width - 60);
+});

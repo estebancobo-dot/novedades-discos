@@ -28,19 +28,48 @@ def contraste(a: str, b: str) -> float:
 @pytest.mark.parametrize("modo", "co")
 @pytest.mark.parametrize("estilo", ["revista", "vinilo", "escenario", "fanzine"])
 def test_cada_estilo_se_lee(estilo, modo):
-    """WCAG AA: 4,5 en los textos y 3 en el borde de los campos, sobre los dos fondos."""
+    """WCAG AA: 4,5 en los textos y 3 en el borde de los campos, sobre los cuatro fondos (cabecera, página, tarjeta y lo que se abre encima)."""
     c = colores(estilo, modo)
-    for texto, minimo in (("tinta", 4.5), ("tinta-suave", 4.5), ("acento", 4.5), ("country", 4.5), ("hardrock", 4.5), ("borde-campo", 3)):
-        for fondo in ("fondo", "superficie"):
+    for texto, minimo in (("tinta", 7), ("tinta-media", 6), ("tinta-suave", 4.5), ("acento", 4.5), ("segundo", 4.5), ("country", 4.5), ("hardrock", 4.5), ("borde-campo", 3)):
+        for fondo in ("cab", "fondo", "superficie", "hoja"):
             assert contraste(c[texto], c[fondo]) >= minimo, (texto, fondo)
     assert contraste(c["acento-tinta"], c["acento"]) >= 4.5
+
+
+@pytest.mark.parametrize("modo", "co")
+@pytest.mark.parametrize("estilo", ["revista", "vinilo", "escenario", "fanzine"])
+def test_ningun_fondo_es_blanco_ni_negro_plano(estilo, modo):
+    """Mensaje 553: la página nunca es blanco o negro puros ni un gris sin color, y sus cuatro fondos se distinguen."""
+    c = colores(estilo, modo)
+    assert len({c[x] for x in ("cab", "fondo", "superficie", "hoja")}) == 4
+    canales = [int(c["fondo"][i:i + 2], 16) for i in (1, 3, 5)]
+    assert max(canales) - min(canales) >= 3 and c["fondo"] not in ("#ffffff", "#000000")
+    assert len({c[x] for x in ("tinta", "tinta-media", "tinta-suave")}) == 3
+
+
+@pytest.mark.parametrize("modo,foto", [("c", 0), ("o", 255)])
+@pytest.mark.parametrize("estilo", ["revista", "vinilo", "escenario", "fanzine"])
+def test_la_cabecera_tenida_se_lee_con_la_peor_foto(estilo, modo, foto):
+    """La foto desenfocada va sobre el color del estilo: con una toda negra (claro) o toda blanca (oscuro), el texto sigue por encima de 4,5."""
+    linea = next(x for x in CSS.splitlines() if x.startswith(":root { --letra" if modo == "c" else ':root[data-theme="dark"] { color-scheme'))
+    pct, op = float(re.search(r"--tono-pct: (\d+)%", linea)[1]) / 100, float(re.search(r"--amb-op: ([\d.]+)", linea)[1])
+    con, bri = (float((re.search(rf"{n}\(([\d.]+)\)", linea) or [0, 1])[1]) for n in ("contrast", "brightness"))
+    pintada = min(255, ((foto - 127.5) * con + 127.5) * bri)
+    c = colores(estilo, modo)
+    fondo = "#" + "".join(f"{round((int(c['cab'][i:i + 2], 16) * (1 - pct) + foto * pct) * (1 - op) + pintada * op):02x}" for i in (1, 3, 5))
+    assert contraste(c["tinta"], fondo) >= 4.5, fondo
+
+
+def test_los_tamanos_de_letra_son_los_de_la_escala():
+    """Mensaje 553: había 37 tamaños de letra. Uno nuevo se cambia por el de la escala que toque (docs/web.md, «Letra y color de cada dato»)."""
+    assert set(re.findall(r"font-size:\s*([\d.]+(?:px|rem))", CSS)) <= {f"{x}px" for x in (9, 12, 13, 14, 15, 16, 17, 20, 24, 30, 36, 40, 68, 120)}
 
 
 def test_la_barra_del_navegador_lleva_el_color_de_su_estilo():
     assert set(ESTILOS) == {"revista", "vinilo", "escenario", "fanzine"}
     for e, v in ESTILOS.items():
         claro, oscuro, letra = json.loads(f"[{v}]")
-        assert (claro, oscuro) == (colores(e, "c")["fondo"], colores(e, "o")["fondo"])
+        assert (claro, oscuro) == (colores(e, "c")["cab"], colores(e, "o")["cab"])
         assert f"letras/{letra}.woff2" in CSS and open(comun.ruta(f"site/letras/{letra}.woff2"), "rb").read(4) == b"wOF2"
 
 
