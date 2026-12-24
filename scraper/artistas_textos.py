@@ -13,6 +13,30 @@ from .punto_control import registrar_guardado     # N9.301: si paran la fase a m
 from .artistas_ficha import _leer_json, _recortar, caducado
 
 
+def textos_wikipedia(nav: Navegador, titulos: list[str], cfg: dict, plazo: Plazo | None = None) -> dict[str, dict]:
+    """{título: {t: principio del artículo, u: su dirección}} de la Wikipedia en inglés, por la API oficial (`extracts`, 20 títulos por llamada). Un artículo que no
+    está o sin texto → {}. Los que no dio tiempo a pedir no salen."""
+    api, lote_wp, maximo, res = cfg.get("api_wikipedia", "https://en.wikipedia.org/w/api.php"), min(20, int(cfg.get("lote_wikipedia", 20))), int(cfg.get("caracteres", 600)), {}
+    for j in range(0, len(titulos), lote_wp):
+        if agotado(plazo):
+            break
+        lote = titulos[j:j + lote_wp]
+        url = (f"{api}?action=query&prop=extracts&exintro=1&explaintext=1&exlimit=max&redirects=1&format=json&formatversion=2"
+               f"&maxlag=5&titles={'|'.join(urllib.parse.quote(t) for t in lote)}")
+        pag = nav.get(url, usar_cache=True, acepta="application/json")
+        consulta = (json.loads(pag.texto) if pag.estado == 200 else {}).get("query") or {}
+        redir = {x["from"]: x["to"] for x in (consulta.get("normalized") or []) + (consulta.get("redirects") or []) if x.get("from")}
+        paginas = {x.get("title"): x for x in consulta.get("pages") or []}
+        for t in lote:
+            destino = t
+            for _ in range(3):
+                destino = redir.get(destino, destino)
+            pg = paginas.get(destino) or {}
+            texto = _recortar(pg.get("extract") or "", maximo) if not pg.get("missing") else ""
+            res[t] = {"t": texto, "u": "https://en.wikipedia.org/wiki/" + urllib.parse.quote((pg.get("title") or t).replace(" ", "_"))} if texto else {}
+    return res
+
+
 def biografias(config: dict, cache_artistas: dict, nav: Navegador, plazo: Plazo | None = None) -> str | None:
     """N9.40/N9.100: biografía corta de cada artista con ficha de Wikidata → data/cache/bio_artistas.json
     {Qxxx: {t: texto, u: url de Wikipedia, f: fecha}} (u/t ausentes = no hay artículo; se reintenta a `reintento_dias`).
@@ -47,9 +71,7 @@ def biografias(config: dict, cache_artistas: dict, nav: Navegador, plazo: Plazo 
             os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
             guardar_json(p, cache, ensure_ascii=False, indent=0, sort_keys=True)
         return None
-    api_wd, api_wp = cfg.get("api_wikidata", "https://www.wikidata.org/w/api.php"), cfg.get("api_wikipedia", "https://en.wikipedia.org/w/api.php")
-    lote_wd, lote_wp = min(50, int(cfg.get("lote_wikidata", 50))), min(20, int(cfg.get("lote_wikipedia", 20)))
-    maximo_car, bloqueo = int(cfg.get("caracteres", 600)), None
+    api_wd, lote_wd, bloqueo = cfg.get("api_wikidata", "https://www.wikidata.org/w/api.php"), min(50, int(cfg.get("lote_wikidata", 50))), None
     titulos: dict[str, str] = {}
     sp = cfg.get("sparql") or {}                        # N9.314: títulos de Wikipedia por SPARQL en lotes (cientos de Q por consulta)
     lote_sp = max(int(sp.get("lote", 300)), 1) if sp.get("activo", False) else 0
@@ -91,25 +113,10 @@ def biografias(config: dict, cache_artistas: dict, nav: Navegador, plazo: Plazo 
         for q, t in titulos.items():
             por_titulo.setdefault(t, []).append(q)
         nombres = sorted(por_titulo)
-        for j in range(0, len(nombres), lote_wp):
-            if agotado(plazo):
-                break
-            lote = nombres[j:j + lote_wp]
-            url = (f"{api_wp}?action=query&prop=extracts&exintro=1&explaintext=1&exlimit=max&redirects=1&format=json&formatversion=2"
-                   f"&maxlag=5&titles={'|'.join(urllib.parse.quote(t) for t in lote)}")
-            pag = nav.get(url, usar_cache=True, acepta="application/json")
-            consulta = (json.loads(pag.texto) if pag.estado == 200 else {}).get("query") or {}
-            redir = {x["from"]: x["to"] for x in (consulta.get("normalized") or []) + (consulta.get("redirects") or []) if x.get("from")}
-            paginas = {x.get("title"): x for x in consulta.get("pages") or []}
-            for t in lote:
-                destino = t
-                for _ in range(3):
-                    destino = redir.get(destino, destino)
-                pg = paginas.get(destino) or {}
-                texto = _recortar(pg.get("extract") or "", maximo_car) if not pg.get("missing") else ""
+        for j in range(0, len(nombres), 20):                       # por tandas: si se corta a mitad, lo ya leído queda guardado
+            for t, x in textos_wikipedia(nav, nombres[j:j + 20], cfg, plazo).items():
                 for q in por_titulo[t]:
-                    cache[q] = ({"t": texto, "u": "https://en.wikipedia.org/wiki/" + urllib.parse.quote((pg.get("title") or t).replace(" ", "_")),
-                                 "f": hoy.isoformat()} if texto else {"f": hoy.isoformat()})
+                    cache[q] = {**x, "f": hoy.isoformat()}
     except (Bloqueado, Prohibido) as e:      # parar y avisar
         print(f"  ⚠ Wikidata/Wikipedia bloquea: {e}. Se para y se avisa.")
         bloqueo = str(e)

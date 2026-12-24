@@ -66,7 +66,7 @@ Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida 
 - Apagadas porque no daban discos: Holler (parada), Country Universe, Bluegrass Today, Blabbermouth, Punk Rock Theory y Folk and Tumble (dominio suspendido).
 - Fallan en cada carga: PopMatters (406) y Beats Per Minute (0 discos); su lista anual da 404.
 - iTunes respondió 403 (quitado el 22-dic) y Wikidata 429 al ir deprisa. Tidal bloquea que se compruebe su búsqueda.
-- No se usan: Spotify (su API útil pide cuenta de pago), los filtros de New Music Tracker (robots.txt), ReccoBeats (catálogo hasta 2024) y Wikimedia Commons.
+- No se usan: Spotify (su API útil pide cuenta de pago), los filtros de New Music Tracker (robots.txt), y ReccoBeats (catálogo hasta 2024). De Wikimedia Commons, solo logotipos de sellos (N9.644).
 
 ## Trampas de los datos
 - Una carga «en verde» no dice que cada revista haya traído algo: mirar en su registro la línea de cada fuente y `frescura_fuente` (23-dic: Pause & Play cambió de página el 13-nov y salía «ok»; Bandcamp Daily solo descansa en Navidad).

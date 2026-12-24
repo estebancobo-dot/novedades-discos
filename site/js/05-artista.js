@@ -241,7 +241,7 @@ function pintarArtista(lista, main) {
   const sellos = [...new Set(ds.map(d => d.sello).filter(Boolean))].slice(0, 3);
   const dzA = homonimos.length === 1 ? homonimos[0].dz : null;       // N9.35: artista de Deezer (seguidores y reproductor)
   const unico = homonimos.length === 1 ? homonimos[0] : null;
-  const suFoto = dzA && dzA.foto !== ""; if (suFoto) PRIORITARIAS = 0;
+  const suFoto = dzA && dzA.foto !== "" && !document.documentElement.classList.contains("recarga"); if (suFoto) PRIORITARIAS = 0;
   const falloFicha = cargada && info === null;       // N9.99: el fichero no llegó (sin red): no es «sin MusicBrainz»
   const sinDisc = cargada && !falloFicha && !homonimos.some(a => (a.discografia || []).length);      // N9.88 (A3): sin discografía que enseñar
   const sinMbid = sinDisc && !homonimos.length;       // N9.478: «no está identificado» solo si de verdad no lo está

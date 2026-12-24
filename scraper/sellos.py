@@ -1,0 +1,275 @@
+"""La ficha de cada discográfica (N9.644): país, años, de quién es, fundadores, web, logotipo y texto → data/sellos_info.json
+
+  1. quién es      MusicBrainz dice qué sello publicó cada uno de nuestros discos (muchos discos por consulta): nunca se busca por el nombre, así que no se
+                   cuela otro que se llame igual.
+  2. sus datos     el volcado libre de sellos de MusicBrainz (180 MB, se lee al vuelo).
+  3. logo y texto  Wikidata por el número de MusicBrainz, el logotipo en Wikimedia Commons (solo material libre) y la entrada de Wikipedia en inglés.
+  4. foto          sin logotipo en Commons, la que el sello puso en su propia página de Bandcamp (se enlaza, no se copia): casi siempre es su logotipo.
+
+Lo que no se sabe no se escribe. No hay fuente gratuita de ventas. Ajustes: data/sellos.yaml → `fichas`."""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import sys
+import urllib.parse
+from collections import Counter, defaultdict
+
+from .artistas_ficha import _leer_json, caducado
+from .artistas_textos import textos_wikipedia
+from .config import RAIZ, cargar_config, cargar_yaml, ruta
+from .http import Bloqueado, Navegador, Prohibido, guardar_json
+from .musicbrainz import API
+from .punto_control import registrar_guardado
+from .volcado_mb import BASE, lineas_flujo, ultimo_volcado
+from .web.sellos import clave_sello, finales_de, nombres_de_sello
+from .wikidata_artistas import URL_SPARQL
+
+# redes y tiendas que se enseñan: tipo de enlace de MusicBrainz o servidor → nombre corto
+_WEB = ("official site",)
+_REDES = {"bandcamp.com": "bandcamp", "youtube.com": "youtube", "instagram.com": "instagram", "facebook.com": "facebook", "discogs.com": "discogs", "soundcloud.com": "soundcloud"}
+
+
+def claves_de(discos: list[dict], cfg: dict) -> tuple[dict[str, list[dict]], dict[str, set[str]]]:
+    """({sello que se enseña: sus discos con número de MusicBrainz, los más nuevos primero}, {sello que se enseña: todas las claves con las que se escribe})."""
+    nombres, fin = nombres_de_sello(discos, cfg), finales_de(cfg)
+    suyos: dict[str, list[dict]] = defaultdict(list)
+    formas: dict[str, set[str]] = defaultdict(set)
+    for d in sorted(discos, key=lambda d: d.get("fecha") or "", reverse=True):
+        n = nombres.get(d.get("sello"))
+        if n:
+            formas[n] |= {clave_sello(n, fin), clave_sello(d["sello"], fin)}
+            if d.get("mbid"):
+                suyos[n].append(d)
+    return dict(suyos), dict(formas)
+
+
+def _json(nav: Navegador, url: str) -> dict | None:
+    r = nav.get(url, usar_cache=False, acepta="application/json")
+    return json.loads(r.texto) if r.estado == 200 else None
+
+
+def quien_es(nav: Navegador, pendientes: list[str], suyos: dict, formas: dict, cfg: dict, fin: list[str]) -> dict[str, str | None]:
+    """{sello: su número en MusicBrainz, o None si ninguno de sus discos lo dice}. Un disco de cada sello en la primera vuelta; los que no contesten, el siguiente disco."""
+    res: dict[str, str | None] = {}
+    lote, tope, vueltas = int(cfg.get("discos_por_consulta", 20)), int(cfg.get("max_consultas", 400)), int(cfg.get("discos_por_sello", 3))
+    hechas = 0
+    for v in range(vueltas):
+        turno = [n for n in pendientes if n not in res and len(suyos[n]) > v]
+        for i in range(0, len(turno), lote):
+            if hechas >= tope:
+                print(f"  sellos: tope de {tope} consultas; el resto, en la próxima carga")
+                return res
+            de = {suyos[n][v]["mbid"]: n for n in turno[i:i + lote]}
+            q = urllib.parse.urlencode({"query": "rgid:(" + " OR ".join(de) + ")", "limit": 100, "fmt": "json"})
+            j = _json(nav, f"{API}release?{q}")
+            hechas += 1
+            votos: dict[str, Counter] = defaultdict(Counter)
+            for r in (j or {}).get("releases") or []:
+                n = de.get((r.get("release-group") or {}).get("id"))
+                for li in r.get("label-info") or [] if n else []:
+                    s = li.get("label") or {}
+                    if s.get("id") and clave_sello(s.get("name") or "", fin) in formas[n]:
+                        votos[n][s["id"]] += 1
+            res.update({n: min(c, key=lambda m: (-c[m], m)) for n, c in votos.items()})
+    res.update({n: None for n in pendientes if n not in res})
+    return res
+
+
+def _pais(f: dict) -> str | None:
+    zona = f.get("area") or {}
+    codigos = [f.get("country"), *(zona.get("iso-3166-1-codes") or []), *(zona.get("iso-3166-2-codes") or [])]
+    p = next((c[:2] for c in codigos if c), None)
+    return p if p and p not in ("XW", "XE") else None      # «todo el mundo» y «Europa» no son un país
+
+
+def _de(f: dict, tipo: str, sentido: str, que: str = "label") -> list[dict]:
+    return [r[que] for r in f.get("relations") or [] if r.get("type") == tipo and r.get("direction") == sentido and not r.get("ended") and r.get(que)]
+
+
+def _ficha(f: dict) -> dict:
+    """Lo que se guarda de la fila del volcado."""
+    enlaces = [(r["type"], r["url"]["resource"]) for r in f.get("relations") or [] if r.get("target-type") == "url" and not r.get("ended") and r.get("url")]
+    redes: dict[str, str] = {}
+    for _, u in enlaces:
+        host = (urllib.parse.urlparse(u).hostname or "").removeprefix("www.")
+        red = next((k for h, k in _REDES.items() if host == h or host.endswith("." + h)), None)
+        if red and u.startswith("https://"):
+            redes.setdefault(red, u)
+    vida = f.get("life-span") or {}
+    res = {"nombre": f.get("name"), "pais": _pais(f), "desde": (vida.get("begin") or "")[:4], "hasta": (vida.get("end") or "")[:4],
+           "duenos": [{"id": s["id"], "n": s["name"]} for s in _de(f, "label ownership", "backward") + _de(f, "imprint", "backward")],
+           "suyos": sorted({s["name"] for s in _de(f, "label ownership", "forward")}),
+           "fundadores": list(dict.fromkeys(r["artist"]["name"] for r in f.get("relations") or [] if r.get("type") == "label founder" and r.get("artist"))),
+           "web": next((u for t, u in enlaces if t in _WEB and u.startswith("http")), None), "redes": redes}
+    return {k: v for k, v in res.items() if v}
+
+
+def del_volcado(filas, ids: set[str], antes_a_mano: dict[str, str] | None = None) -> dict[str, dict]:
+    """Las fichas de `ids`. Al dueño que es la misma empresa con otro nombre («Atlantic Recording Corporation») se le pregunta a su vez de quién es."""
+    antes_a_mano = {n: v for n, v in (antes_a_mano or {}).items() if n in ids}
+    pedidos, ids = ids, ids | set(antes_a_mano.values())
+    fichas, duenos, desde, antes = {}, {}, {}, {}
+    for f in filas:
+        previos = [r["label"]["id"] for r in f.get("relations") or [] if r.get("type") == "label rename" and r.get("label") and r.get("direction") == "backward"]
+        if previos or any(r.get("type") == "label rename" for r in f.get("relations") or []):
+            antes[f["id"]], desde[f["id"]] = previos, ((f.get("life-span") or {}).get("begin") or "")[:4]
+        if f.get("id") in ids:
+            fichas[f["id"]] = _ficha(f)
+        d = _de(f, "label ownership", "backward")
+        if d:
+            duenos[f["id"]] = [{"id": s["id"], "n": s["name"]} for s in d]
+    for n, v in antes_a_mano.items():                  # lo que MusicBrainz solo cuenta en una nota: lo que falta en la ficha nueva está en la de antes
+        if n in fichas and v in fichas:
+            viejo = fichas[v]
+            fichas[n] = {**viejo, **fichas[n], "desde": min(filter(None, (viejo.get("desde"), fichas[n].get("desde"))), default=None), "redes": {**(viejo.get("redes") or {}), **(fichas[n].get("redes") or {})}}
+    fichas = {m: x for m, x in fichas.items() if m in pedidos}
+    for m, x in fichas.items():
+        vistos, cola = {m}, list(antes.get(m) or [])
+        while cola:                                    # cambió de nombre: su año es el del primero («Nuclear Blast», 1987; «Nuclear Blast Records», 2022)
+            a = cola.pop()
+            if a not in vistos:
+                vistos.add(a)
+                cola += antes.get(a) or []
+                x["desde"] = min(filter(None, (x.get("desde"), desde.get(a))), default=None)
+        x["_arriba"] = {s["id"]: duenos[s["id"]] for s in x.get("duenos") or [] if s["id"] in duenos}
+    return fichas
+
+
+def fotos_bandcamp(nav: Navegador, info: dict[str, dict], orden: list[str], cfg: dict, hoy: dt.date) -> None:
+    """La foto del perfil de cada sello en su Bandcamp, a los que no tienen logotipo; los que más discos tienen, primero, y como mucho `max_fotos` por carga (una petición cada 4 s)."""
+    pedidas = 0
+    for k in orden:
+        x = info.get(k) or {}
+        u = (x.get("redes") or {}).get("bandcamp")
+        if not u or x.get("logo") or not caducado(x.get("foto_vista"), int(cfg.get("refrescar_foto_dias", 180)), k, hoy, 0):
+            continue
+        if pedidas >= int(cfg.get("max_fotos", 300)):
+            break
+        pedidas += 1
+        try:
+            r = nav.get(u, usar_cache=False)
+        except Prohibido:
+            r = None
+        x["foto_vista"] = hoy.isoformat()
+        m = re.search(r'<img src="https://f4\.bcbits\.com/img/(\d+)_\d+\.jpg" class="band-photo"', r.texto) if r and r.estado == 200 else None
+        if m:
+            x["logo"] = {"u": f"https://f4.bcbits.com/img/{m[1]}_16.jpg", "p": f"https://f4.bcbits.com/img/{m[1]}_23.jpg"}
+
+
+def volcado(nav: Navegador):
+    """Las filas del último volcado de sellos, leídas al vuelo."""
+    r = nav.flujo(f"{BASE}{ultimo_volcado(nav)}/label.tar.xz")
+    try:
+        yield from lineas_flujo(r.raw, exigir_fin=True)
+    finally:
+        r.close()
+
+
+def dueno(f: dict, fin: list[str]) -> str | None:
+    """De quién es: el primer dueño que no sea el mismo sello con otro nombre. Las sociedades de MusicBrainz («Relapse Records, Inc.») no cuentan."""
+    propio, vistos = clave_sello(f.get("nombre") or "", fin), list(f.get("duenos") or [])
+    for s in vistos + [x for s in vistos for x in (f.get("_arriba") or {}).get(s["id"], [])]:
+        k = clave_sello(s["n"], fin)
+        if not k.startswith(propio) and not propio.startswith(k):
+            return s["n"]
+    return None
+
+
+def de_wikidata(nav: Navegador, ids: list[str], url: str = URL_SPARQL) -> dict[str, dict] | None:
+    """{número de MusicBrainz: {logo, pais, desde, titulo}} de los sellos que están en Wikidata. None si la consulta falla."""
+    consulta = """SELECT ?m (SAMPLE(?lo) AS ?logo) (SAMPLE(?p) AS ?pais) (MIN(?f) AS ?desde) (SAMPLE(?t) AS ?titulo) WHERE { VALUES ?m { %s } ?q wdt:P966 ?m .
+      OPTIONAL { ?q wdt:P154 ?lo } OPTIONAL { ?q wdt:P17/wdt:P297 ?p } OPTIONAL { ?q wdt:P571 ?f }
+      OPTIONAL { ?a schema:about ?q ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?t } } GROUP BY ?m""" % " ".join(f'"{m}"' for m in ids)
+    r = nav.post_json(url, ("query=" + urllib.parse.quote(consulta, safe="")).encode(), acepta="application/sparql-results+json", tipo="application/x-www-form-urlencoded")
+    if r.estado != 200:
+        return None
+    return {f["m"]["value"]: {k: v["value"] for k, v in f.items() if k != "m" and v.get("value")} for f in json.loads(r.texto)["results"]["bindings"]}
+
+
+def logos(nav: Navegador, ficheros: list[str], cfg: dict) -> dict[str, dict]:
+    """{fichero de Commons: {u: dirección de la copia pequeña, w, h}}: Commons dice la dirección exacta (una inventada puede no existir)."""
+    api, ancho, res = cfg.get("api_commons", "https://commons.wikimedia.org/w/api.php"), int(cfg.get("logo_ancho", 330)), {}
+    for i in range(0, len(ficheros), 50):
+        titulos = "|".join("File:" + f for f in ficheros[i:i + 50])
+        q = urllib.parse.urlencode({"action": "query", "prop": "imageinfo", "iiprop": "url|size", "iiurlwidth": ancho, "titles": titulos, "format": "json", "formatversion": 2, "maxlag": 5})
+        j = (_json(nav, f"{api}?{q}") or {}).get("query") or {}
+        antes = {x["to"]: x["from"] for x in j.get("normalized") or []}
+        for p in j.get("pages") or []:
+            ii = (p.get("imageinfo") or [{}])[0]
+            if ii.get("thumburl"):
+                res[antes.get(p["title"], p["title"]).removeprefix("File:")] = {"u": ii["thumburl"].split("?")[0], "w": ii["thumbwidth"], "h": ii["thumbheight"]}
+    return res
+
+
+def fichas(config: dict, discos: list[dict], nav: Navegador, filas=None) -> int:
+    """Pone al día data/sellos_info.json: {clave del sello: ficha}. `filas`: el volcado ya abierto (pruebas)."""
+    cfg_s = cargar_yaml("data/sellos.yaml")
+    cfg, fin, hoy = cfg_s.get("fichas") or {}, finales_de(cfg_s), dt.date.today()
+    if not cfg.get("activo", True):
+        return 0
+    p = ruta(config["rutas"].get("sellos_info", "data/sellos_info.json"))
+    info: dict[str, dict] = _leer_json(p, {})
+    registrar_guardado(p, info)
+    suyos, formas = claves_de(discos, cfg_s)
+    dias, sin = int(cfg.get("refrescar_dias", 90)), int(cfg.get("reintento_dias", 45))
+    k = {n: clave_sello(n, fin) for n in suyos}
+    def toca(n):
+        x = info.get(k[n]) or {}
+        return not x or caducado(x.get("f"), int(cfg.get("reintento_corte_dias", 7)) if x.get("a_medias") else dias if x.get("id") else sin, k[n], hoy, 0 if x.get("a_medias") else 30)
+    por_hacer = sorted((n for n in suyos if toca(n)), key=lambda n: (-len(suyos[n]), n))
+    if len(por_hacer) < int(cfg.get("minimo_nuevos", 20)):
+        print(f"sellos: {len(info)} con ficha; {len(por_hacer)} nuevos, aún no compensa leer el volcado")
+        por_hacer = []
+    avisos: list[str] = []
+
+    def paso(que: str, hacer, defecto):
+        """Si una web se niega, se para con ella y se avisa; lo de las demás se guarda igual."""
+        try:
+            return hacer()
+        except (Bloqueado, Prohibido, ConnectionError, ValueError) as e:      # EstadoHTTP es un ConnectionError
+            avisos.append(f"{que}: {e}")
+            return defecto
+
+    ids = {} if not por_hacer else paso("MusicBrainz", lambda: quien_es(nav, por_hacer, suyos, formas, cfg, fin), {})
+    con = {m for m in ids.values() if m}
+    datos = paso("volcado de sellos", lambda: del_volcado(filas if filas is not None else volcado(nav), con, cfg.get("antes")), {}) if con else {}
+    if con and not datos:
+        print("sellos: FASE CON AVISO: " + " · ".join(avisos or ["el volcado no trae ninguno"]) + ". Se queda lo que había")
+        return 1
+    lista, wd = sorted(con), {}
+    for i in range(0, len(lista), 300):
+        wd.update(paso("Wikidata", lambda i=i: de_wikidata(nav, lista[i:i + 300]), None) or {})
+    nombre_logo = {m: urllib.parse.unquote(x["logo"].rsplit("/", 1)[-1]).replace("_", " ") for m, x in wd.items() if x.get("logo")}
+    fotos = paso("Wikimedia Commons", lambda: logos(nav, sorted(set(nombre_logo.values())), cfg), {})
+    textos = paso("Wikipedia", lambda: textos_wikipedia(nav, sorted({x["titulo"] for x in wd.values() if x.get("titulo")}), cfg), {})
+    for n, m in ids.items():
+        f, w = datos.get(m) or {}, wd.get(m) or {}
+        t = textos.get(w.get("titulo") or "") or {}
+        previo = info.get(k[n]) or {}
+        suya = {c: previo.get(c) for c in ("logo", "foto_vista")} if previo.get("foto_vista") and previo.get("id") == m else {}
+        if fotos.get(nombre_logo.get(m, "")):
+            suya["logo"] = fotos[nombre_logo[m]]
+        info[k[n]] = {c: v for c, v in {
+            "f": hoy.isoformat(), "a_medias": bool(avisos and m), "id": m, "pais": f.get("pais") or w.get("pais"), "desde": f.get("desde") or (w.get("desde") or "")[:4], "hasta": f.get("hasta"),
+            "dueno": dueno(f, fin), "suyos": f.get("suyos"), "fundadores": f.get("fundadores"), "web": f.get("web"), "redes": f.get("redes"),
+            **suya, "texto": t.get("t"), "texto_url": t.get("u")}.items() if v}
+    paso("Bandcamp", lambda: fotos_bandcamp(nav, info, [k[n] for n in sorted(suyos, key=lambda n: (-len(suyos[n]), n))], cfg, hoy), None)
+    guardar_json(p, info, ensure_ascii=False, indent=0, sort_keys=True)
+    y = [x for x in info.values() if x.get("id")]
+    print(f"sellos: {len(info)} mirados, {len(y)} identificados · " + ", ".join(f"{c} {sum(1 for x in y if x.get(c))}" for c in ("pais", "desde", "dueno", "web", "logo", "texto")))
+    if avisos:
+        print("sellos: FASE CON AVISO: " + " · ".join(avisos) + ". No se insiste; lo que falta, en otra carga")
+        return 1
+    return 0
+
+
+def main(_argv: list[str] | None = None) -> int:
+    config = cargar_config()
+    discos = _leer_json(ruta(config["rutas"]["discos"]), [])
+    return fichas(config, discos["discos"] if isinstance(discos, dict) else discos, Navegador(config, RAIZ))
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

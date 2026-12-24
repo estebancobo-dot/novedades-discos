@@ -341,7 +341,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const compra = await p.evaluate(() => { const h = [...document.querySelectorAll('dialog#ficha h3')].find(x => /^comprar$/i.test(x.textContent.trim()));
     const caja = h?.nextElementSibling; return caja ? [...caja.querySelectorAll('a')].map(a => new URL(a.href).hostname) : []; });
   comprobar(compra.some(h => h.endsWith('bandcamp.com')) && compra.some(h => h.endsWith('qobuz.com')), `ficha: «Comprar» con Bandcamp y Qobuz (${compra.join(', ')})`, 'C9');
-  comprobar(await p.locator('dialog#ficha h2', { hasText: 'Aparece en' }).count() === 1, 'la ficha carga sus detalles (fuentes)');
+  comprobar(await p.locator('dialog#ficha [data-seccion="f-fuentes"] a[href]').count() > 0, 'la ficha carga sus detalles (fuentes)');
   await capturar('ficha');
   // ---- aceptación de la página del disco nueva (W2, estilo Metacritic / AnyDecentMusic)
   const ficha = await p.evaluate(() => {

@@ -95,6 +95,7 @@ entidades:
   sello:
     que: Discográfica. Los datos guardan el nombre tal como lo escribe cada fuente; la web junta las formas del mismo (data/sellos.yaml).
     guardado: dentro de cada disco (`sello`)
+    guardado_ficha: data/sellos_info.json (país, años, dueño, fundadores, web, logotipo y texto; scraper/sellos.py, N9.644)
     clave: nombre sin signos ni finales como «Records» (`clave_sello`)
   biblioteca:
     que: Lo que guarda cada persona (Mi música). Vive en su teléfono; la web no lo ve.
