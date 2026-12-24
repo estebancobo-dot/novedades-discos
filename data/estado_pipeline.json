@@ -379,10 +379,215 @@
    "cache_nuevos": 7
   },
   "enriquecer": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-24T05:37:11+00:00",
-   "segundos": 0,
-   "estimado_seg": 1270
+   "segundos": 209,
+   "estimado_seg": 1270,
+   "fin": "2026-12-24T05:40:43+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -83.5,
+   "unidades": {
+    "hechas": 24906,
+    "total": 24906,
+    "muestras": [
+     [
+      7.6,
+      1
+     ],
+     [
+      12.6,
+      710
+     ],
+     [
+      17.9,
+      1294
+     ],
+     [
+      23.1,
+      1793
+     ],
+     [
+      30.8,
+      2001
+     ],
+     [
+      36.0,
+      2664
+     ],
+     [
+      41.4,
+      3417
+     ],
+     [
+      49.8,
+      4001
+     ],
+     [
+      54.9,
+      4760
+     ],
+     [
+      60.1,
+      5217
+     ],
+     [
+      69.4,
+      6001
+     ],
+     [
+      74.7,
+      6719
+     ],
+     [
+      80.0,
+      7786
+     ],
+     [
+      85.2,
+      8001
+     ],
+     [
+      90.2,
+      8878
+     ],
+     [
+      99.3,
+      10001
+     ],
+     [
+      104.4,
+      11474
+     ],
+     [
+      111.3,
+      12001
+     ],
+     [
+      117.9,
+      12540
+     ],
+     [
+      123.8,
+      12741
+     ],
+     [
+      133.3,
+      14001
+     ],
+     [
+      138.6,
+      14709
+     ],
+     [
+      143.6,
+      15711
+     ],
+     [
+      149.8,
+      15994
+     ],
+     [
+      155.2,
+      16001
+     ],
+     [
+      160.3,
+      17458
+     ],
+     [
+      166.2,
+      18001
+     ],
+     [
+      174.4,
+      20001
+     ],
+     [
+      179.7,
+      21068
+     ],
+     [
+      186.4,
+      22001
+     ],
+     [
+      195.8,
+      23290
+     ],
+     [
+      202.1,
+      24001
+     ],
+     [
+      203.4,
+      24906
+     ]
+    ]
+   },
+   "servicios": {
+    "wikidata.org": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2135,
+     "bytes": 65762,
+     "hallados": 2
+    },
+    "api.deezer.com": {
+     "red": 442,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 567543,
+     "bytes": 8415508,
+     "hallados": 442
+    },
+    "anydecentmusic.com": {
+     "red": 15,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 78493,
+     "bytes": 733328,
+     "hallados": 15
+    },
+    "api.discogs.com": {
+     "red": 15,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 14348,
+     "bytes": 179354,
+     "hallados": 15
+    },
+    "tidal.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 722,
+     "bytes": 9474,
+     "hallados": 1
+    },
+    "americanahighways.org": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 3745,
+     "bytes": 192636,
+     "hallados": 1
+    }
+   },
+   "peticiones": 476,
+   "cache_nuevos": 1
   }
  },
  "ejecucion": {
@@ -514,6 +719,66 @@
    "errores": 0,
    "ms": 4495,
    "bytes": 378504,
+   "hallados": 1
+  },
+  "wikidata.org": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 2135,
+   "bytes": 65762,
+   "hallados": 2
+  },
+  "api.deezer.com": {
+   "red": 442,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 567543,
+   "bytes": 8415508,
+   "hallados": 442
+  },
+  "anydecentmusic.com": {
+   "red": 15,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 78493,
+   "bytes": 733328,
+   "hallados": 15
+  },
+  "api.discogs.com": {
+   "red": 15,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 14348,
+   "bytes": 179354,
+   "hallados": 15
+  },
+  "tidal.com": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 722,
+   "bytes": 9474,
+   "hallados": 1
+  },
+  "americanahighways.org": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 3745,
+   "bytes": 192636,
    "hallados": 1
   }
  }

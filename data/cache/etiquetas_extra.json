@@ -1134,7 +1134,18 @@
 "Post Rock",
 "Rock"
 ],
+"dg:master:3867070": [
+"Reggae",
+"Punk",
+"Heavy Metal",
+"Rock"
+],
 "dg:master:3867370": [
+"Folk, World, & Country"
+],
+"dg:master:3867475": [
+"Flamenco",
+"Hip Hop",
 "Folk, World, & Country"
 ],
 "dg:master:3867499": [
@@ -3140,6 +3151,11 @@
 "Melodic Death Metal",
 "Rock"
 ],
+"dg:master:4127385": [
+"Black Metal",
+"Death Metal",
+"Rock"
+],
 "dg:master:4128472": [
 "Symphonic Metal",
 "Rock"
@@ -3362,6 +3378,10 @@
 "Classic Rock",
 "Heavy Metal",
 "Rock"
+],
+"dg:master:4160569": [
+"Rock",
+"Folk, World, & Country"
 ],
 "dg:master:4160716": [
 "Folk, World, & Country"
@@ -14826,6 +14846,10 @@
 "Harmonica Blues",
 "Blues"
 ],
+"dg:release:38500380": [
+"Country",
+"Folk, World, & Country"
+],
 "dg:release:38502882": [
 "Jazz"
 ],
@@ -22299,6 +22323,7 @@
 "Musique Concrète",
 "Electronic"
 ],
+"dga:2114791|human condition": [],
 "dga:211501|concrete waves": [
 "Experimental",
 "Ambient",
@@ -23060,6 +23085,12 @@
 "Rock"
 ],
 "dga:252693|slumber gods lullaby renditions of third eye blind songs": [],
+"dga:252717|new and improved": [
+"Reggae",
+"Punk",
+"Heavy Metal",
+"Rock"
+],
 "dga:252843|live from louisville 1992": [
 "Blues"
 ],
@@ -24859,6 +24890,8 @@
 "Jazz",
 "Classical"
 ],
+"dga:327836|la historia no contada": [],
+"dga:327836|through the looking glass": [],
 "dga:3279343|april": [],
 "dga:3279343|windmills on the moon": [],
 "dga:3281532|agnes and amir original score": [],
@@ -25047,7 +25080,13 @@
 ],
 "dga:3381043|sulfur surfer 3dlux": [],
 "dga:338296|foundations": [],
+"dga:3388603|mutiny after midnight": [
+"Rock",
+"Folk, World, & Country"
+],
 "dga:339132|adios farewell goodbye good luck so long": [],
+"dga:339132|at the mint buck owens live in vegas": [],
+"dga:339132|at the mint las vegas 1968": [],
 "dga:3392729|eulogy to blashphemy": [
 "Death Metal",
 "Rock"
@@ -25596,6 +25635,11 @@
 "dga:3756183|in waves official soundtrack": [],
 "dga:37565|space bomb": [],
 "dga:37606|on the road to findout greatest hits": [],
+"dga:3763052|meritoriousness of equanimity": [
+"Black Metal",
+"Death Metal",
+"Rock"
+],
 "dga:3764218|backerei 2000": [
 "Krautrock",
 "Electronic",
@@ -29045,6 +29089,10 @@
 "dga:611563|roadrunner": [
 "Rock"
 ],
+"dga:6115772|hard land": [
+"Country",
+"Folk, World, & Country"
+],
 "dga:6115904|discovery": [
 "Symphonic Metal",
 "Power Metal",
@@ -29547,6 +29595,7 @@
 ],
 "dga:6438501|maybe i got it wrong": [],
 "dga:6439448|intriguer tenderness": [],
+"dga:6440327|before the robots take over": [],
 "dga:6441571|echoes of dead": [],
 "dga:6441571|misztikus": [],
 "dga:6441571|shadow arc suite": [
@@ -32379,6 +32428,11 @@
 "Blues Rock",
 "Rock",
 "Blues"
+],
+"dga:9017542|9 30 pm": [
+"Flamenco",
+"Hip Hop",
+"Folk, World, & Country"
 ],
 "dga:90225|haywardxdalek": [
 "Experimental",
@@ -49700,7 +49754,8 @@
 "url": "https://www.deezer.com/album/957195721"
 },
 "dz:august 28 dan seals and friends|last duet": {
-"_no": "2026-12-23"
+"_no": "2026-12-24",
+"v": 2
 },
 "dz:august 7th silverada|living proof": {
 "_no": "2026-12-23",
@@ -88830,7 +88885,8 @@
 "_no": "2026-12-13"
 },
 "dz:elefante john|stories the john elefante collection": {
-"_no": "2026-12-13"
+"_no": "2026-12-24",
+"v": 2
 },
 "dz:elegant weapons|evolution": {
 "id": 925363761,
@@ -103884,7 +103940,8 @@
 "url": "https://www.deezer.com/album/1149249281"
 },
 "dz:golgothan|offering": {
-"_no": "2026-12-13"
+"_no": "2026-12-24",
+"v": 2
 },
 "dz:golomb|beat goes on": {
 "id": 745609171,
@@ -160103,7 +160160,8 @@
 "url": "https://www.deezer.com/album/808778391"
 },
 "dz:october 9th levi foster|appalachian funk": {
-"_no": "2026-12-13"
+"_no": "2026-12-24",
+"v": 2
 },
 "dz:octoberman|chutes": {
 "id": 790533191,
@@ -207374,7 +207432,8 @@
 "url": "https://www.deezer.com/album/853570832"
 },
 "dz:ulver|neverland ii": {
-"_no": "2026-12-13"
+"_no": "2026-12-24",
+"v": 2
 },
 "dz:um jennifer|um comma jennifer question mark": {
 "id": 701781231,
@@ -593455,6 +593514,62 @@
 {
 "i": 4372903991,
 "r": 100000,
+"s": 203,
+"t": "Darling"
+}
+],
+"dzc:1131337801": [
+{
+"i": 4372905001,
+"r": 51525,
+"s": 181,
+"t": "Better As Friends"
+},
+{
+"i": 4372905021,
+"r": 18283,
+"s": 201,
+"t": "Ghost"
+},
+{
+"i": 4372905041,
+"r": 146593,
+"s": 172,
+"t": "Gravity"
+},
+{
+"i": 4372905061,
+"r": 100000,
+"s": 135,
+"t": "Back & Forth"
+},
+{
+"i": 4372905071,
+"r": 18228,
+"s": 150,
+"t": "Red Light Special (feat. Kaliii)"
+},
+{
+"i": 4372905081,
+"r": 100000,
+"s": 154,
+"t": "Five Star"
+},
+{
+"i": 4372905091,
+"r": 100865,
+"s": 133,
+"t": "Soul On Fire"
+},
+{
+"i": 4372905101,
+"r": 49794,
+"s": 178,
+"t": "Risk It All (feat. Honey Bxby)"
+},
+{
+"i": 4372905111,
+"r": 26025,
 "s": 203,
 "t": "Darling"
 }
@@ -1032514,6 +1032629,26 @@
 "t": "Jacob's Ladder"
 }
 ],
+"dzc:774652401": [
+{
+"i": 3420852371,
+"r": 64955,
+"s": 180,
+"t": "place of my own"
+},
+{
+"i": 3420852381,
+"r": 20943,
+"s": 181,
+"t": "many lives"
+},
+{
+"i": 3420852391,
+"r": 18025,
+"s": 103,
+"t": "part ii"
+}
+],
 "dzc:774669431": [
 {
 "i": 3420903361,
@@ -1190076,6 +1190211,110 @@
 "t": "Into Decay"
 }
 ],
+"dzc:819379401": [
+{
+"i": 3550497401,
+"r": 161286,
+"s": 199,
+"t": "Sorry I'm Late, I Didn't Want To Come"
+},
+{
+"i": 3550497411,
+"r": 159320,
+"s": 192,
+"t": "Can't Say No"
+},
+{
+"i": 3550497421,
+"r": 156027,
+"s": 186,
+"t": "Blood On The Hospital Floor"
+},
+{
+"i": 3550497431,
+"r": 182604,
+"s": 213,
+"t": "Kate Moss"
+},
+{
+"i": 3550497441,
+"r": 165048,
+"s": 208,
+"t": "Gut-Punch"
+},
+{
+"i": 3550497451,
+"r": 138071,
+"s": 236,
+"t": "My Head Is Not My Friend"
+},
+{
+"i": 3550497461,
+"r": 138790,
+"s": 219,
+"t": "I Love America And She Hates Me"
+},
+{
+"i": 3550497471,
+"r": 162110,
+"s": 187,
+"t": "The World's Not Out To Get Me, I Am"
+},
+{
+"i": 3550497481,
+"r": 155591,
+"s": 184,
+"t": "Grim Reaper"
+},
+{
+"i": 3550497491,
+"r": 164749,
+"s": 197,
+"t": "Reality Is A Wild Ride"
+},
+{
+"i": 3550497501,
+"r": 159318,
+"s": 222,
+"t": "Swerve (101)"
+},
+{
+"i": 3550497511,
+"r": 159581,
+"s": 287,
+"t": "Lobster"
+},
+{
+"i": 3550497521,
+"r": 144035,
+"s": 197,
+"t": "Holy Sugar"
+},
+{
+"i": 3550497531,
+"r": 244417,
+"s": 181,
+"t": "Love You Like a Rainbow"
+},
+{
+"i": 3550497541,
+"r": 192622,
+"s": 176,
+"t": "X-Rated"
+},
+{
+"i": 3550497551,
+"r": 165453,
+"s": 197,
+"t": "Different Next Time"
+},
+{
+"i": 3550497561,
+"r": 133154,
+"s": 287,
+"t": "Sorry I'm Late, I Didn't Want To Come"
+}
+],
 "dzc:819403701": [
 {
 "i": 3550574271,
@@ -1193832,6 +1194071,68 @@
 "r": 225337,
 "s": 199,
 "t": "you"
+}
+],
+"dzc:820198861": [
+{
+"i": 3552847411,
+"r": 476561,
+"s": 270,
+"t": "Synthetic Soul"
+},
+{
+"i": 3552847421,
+"r": 425041,
+"s": 161,
+"t": "NWO"
+},
+{
+"i": 3552847431,
+"r": 448543,
+"s": 192,
+"t": "Pray"
+},
+{
+"i": 3552847441,
+"r": 323120,
+"s": 202,
+"t": "Annihilate Me"
+},
+{
+"i": 3552847451,
+"r": 383272,
+"s": 131,
+"t": "Violent Nature"
+},
+{
+"i": 3552847461,
+"r": 351061,
+"s": 204,
+"t": "Rain"
+},
+{
+"i": 3552847471,
+"r": 290813,
+"s": 192,
+"t": "Into Hell"
+},
+{
+"i": 3552847481,
+"r": 350199,
+"s": 227,
+"t": "Crimson & Clover"
+},
+{
+"i": 3552847491,
+"r": 439685,
+"s": 157,
+"t": "God"
+},
+{
+"i": 3552847501,
+"r": 355465,
+"s": 191,
+"t": "Stay Away"
 }
 ],
 "dzc:820199181": [
@@ -1736159,12 +1736460,12 @@
 "url": "https://www.deezer.com/album/765216251"
 },
 "dzi:765219431": {
-"id": 954094981,
+"id": 796709241,
 "pistas": 11,
-"portada": "https://cdn-images.dzcdn.net/images/cover/5a45ac62b68a418a9208d37dd3ad66c4/250x250-000000-80-0-0.jpg",
-"portada_grande": "https://cdn-images.dzcdn.net/images/cover/5a45ac62b68a418a9208d37dd3ad66c4/1000x1000-000000-80-0-0.jpg",
+"portada": "https://cdn-images.dzcdn.net/images/cover/3d77bebb56ac4e72da3c9c8ce1cefa05/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/3d77bebb56ac4e72da3c9c8ce1cefa05/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
-"url": "https://www.deezer.com/album/954094981"
+"url": "https://www.deezer.com/album/796709241"
 },
 "dzi:765241521": {
 "id": 765241521,
@@ -1736579,12 +1736880,12 @@
 "url": "https://www.deezer.com/album/776268671"
 },
 "dzi:776749271": {
-"id": 1131337581,
+"id": 1131337801,
 "pistas": 9,
 "portada": "https://cdn-images.dzcdn.net/images/cover/59d5919601848d465066203a9cbb63aa/250x250-000000-80-0-0.jpg",
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/59d5919601848d465066203a9cbb63aa/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
-"url": "https://www.deezer.com/album/1131337581"
+"url": "https://www.deezer.com/album/1131337801"
 },
 "dzi:776762961": {
 "id": 776762961,
@@ -1738384,6 +1738685,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/819213311"
 },
+"dzi:819379401": {
+"id": 819379401,
+"pistas": 17,
+"portada": "https://cdn-images.dzcdn.net/images/cover/2f368eac69680fc99d8d218725e4665a/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/2f368eac69680fc99d8d218725e4665a/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/819379401"
+},
 "dzi:819705301": {
 "id": 819705301,
 "pistas": 29,
@@ -1738439,6 +1738748,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/2c68bd98c7084cb5b550d386becffd0f/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/820198811"
+},
+"dzi:820198861": {
+"id": 820198861,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/010e0d43b7a152ddbb7d5f17e9df4973/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/010e0d43b7a152ddbb7d5f17e9df4973/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/820198861"
 },
 "dzi:820335471": {
 "_no": "2026-12-23"
@@ -1739262,6 +1739579,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/842543602"
 },
+"dzi:842953092": {
+"id": 842953092,
+"pistas": 12,
+"portada": "https://cdn-images.dzcdn.net/images/cover/72b9137f917901de9c886982a68bc866/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/72b9137f917901de9c886982a68bc866/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/842953092"
+},
 "dzi:843871942": {
 "_no": "2026-12-23"
 },
@@ -1739376,15 +1739701,23 @@
 "_no": "2026-12-23"
 },
 "dzi:849743822": {
-"id": 794053141,
-"pistas": 4,
+"id": 774652401,
+"pistas": 3,
 "portada": "https://cdn-images.dzcdn.net/images/cover/5e7c3f612de34edc55c6cbd71b1bc8c7/250x250-000000-80-0-0.jpg",
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/5e7c3f612de34edc55c6cbd71b1bc8c7/1000x1000-000000-80-0-0.jpg",
 "tipo": "single",
-"url": "https://www.deezer.com/album/794053141"
+"url": "https://www.deezer.com/album/774652401"
 },
 "dzi:849969532": {
 "_no": "2026-12-23"
+},
+"dzi:850263232": {
+"id": 850263232,
+"pistas": 8,
+"portada": "https://cdn-images.dzcdn.net/images/cover/3f3390ed6fa51d1faf66a810991a65cf/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/3f3390ed6fa51d1faf66a810991a65cf/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/850263232"
 },
 "dzi:850330902": {
 "id": 850330902,
@@ -1746434,6 +1746767,7 @@
 "sinp2:another maniac shouting against the relentless hurricane|https://folking.com/john-reed-another-maniac-shouting-against-the-relentless-hurricane-exclusive-subscriber-album-january-2026/": "2026-12-23",
 "sinp2:anthology|https://www.punktastic.com/radar/retrospective-alien-ant-farm-anthology/": "2026-12-23",
 "sinp2:appalachian funk|https://americana-uk.com/levi-foster-appalachian-funk-tree": "2026-12-23",
+"sinp2:appalachian funk|https://americanahighways.org/2026/10/13/review-levi-foster-appalachian-funk-tree/": "2026-12-24",
 "sinp2:april 2026|https://folking.com/official-folk-album-chart-april-2026/": "2026-12-23",
 "sinp2:as and bs 1979 1988|https://getreadytorock.me.uk/blog/2026/11/album-review-saxon-as-bs-1979-1988/": "2026-12-23",
 "sinp2:as the light draws in|https://folking.com/belinda-ohooley-jackie-oates-as-the-light-draws-in-needle-pin-records-np4/": "2026-12-23",
@@ -1781031,6 +1781365,10 @@
 "hasta": "2027-02-06",
 "vivo": true
 },
+"tidal:https://tidal.com/album/526220308": {
+"hasta": "2027-02-22",
+"vivo": true
+},
 "tidal:https://tidal.com/album/526246908": {
 "hasta": "2027-02-18",
 "vivo": true
@@ -1782819,6 +1783157,7 @@
 "funk"
 ],
 "wd:Q104854889": [],
+"wd:Q104855034": [],
 "wd:Q104855275": [],
 "wd:Q104857477": [],
 "wd:Q104865154": [],
@@ -1784358,6 +1784697,12 @@
 "wd:Q15853397": [
 "hardcore punk"
 ],
+"wd:Q158599": [
+"nu metal",
+"rapcore",
+"rap metal",
+"rap rock"
+],
 "wd:Q15862": [
 "progressive rock",
 "glam rock",
@@ -1784583,6 +1784928,9 @@
 "wd:Q16733818": [],
 "wd:Q16735108": [
 "folk rock"
+],
+"wd:Q16736403": [
+"country music"
 ],
 "wd:Q16739477": [],
 "wd:Q1675588": [
@@ -1788544,6 +1788892,11 @@
 ],
 "wd:Q65074486": [],
 "wd:Q65169465": [],
+"wd:Q65173882": [
+"death metal",
+"brutal death metal",
+"technical death metal"
+],
 "wd:Q65214814": [
 "pop music"
 ],
@@ -1789738,6 +1790091,7 @@
 "wdl:Q107486984": "electro-folk",
 "wdl:Q107515261": "digicore",
 "wdl:Q107572242": "progressive rap",
+"wdl:Q1076092": "technical death metal",
 "wdl:Q1078010": "martial industrial",
 "wdl:Q108123046": "slacker rock",
 "wdl:Q108908": "Fluxus",
@@ -1789956,6 +1790310,7 @@
 "wdl:Q221772": "acid jazz",
 "wdl:Q2238236": "Christian hip-hop",
 "wdl:Q2256407": "hip-hop soul",
+"wdl:Q2265866": "brutal death metal",
 "wdl:Q2266376": "boogie rock",
 "wdl:Q2280497": "country pop",
 "wdl:Q2281409": "dance-rock",
@@ -1790354,6 +1790709,7 @@
 "Q598929",
 "Q592060"
 ],
+"wdp:Q104855034": [],
 "wdp:Q104859587": [],
 "wdp:Q104862108": [
 "Q28746819",
@@ -1793948,6 +1794304,9 @@
 "wdp:Q5483198": [
 "Q235858"
 ],
+"wdp:Q5483618": [
+"Q1640319"
+],
 "wdp:Q5485310": [
 "Q9759"
 ],
@@ -1794290,6 +1794649,11 @@
 ],
 "wdp:Q6504031": [],
 "wdp:Q65133613": [],
+"wdp:Q65173882": [
+"Q483251",
+"Q2265866",
+"Q1076092"
+],
 "wdp:Q65214814": [
 "Q37073"
 ],
