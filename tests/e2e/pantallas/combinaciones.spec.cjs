@@ -35,7 +35,7 @@ for (let tanda = 0; tanda < TANDAS; tanda++) test(`combinaciones de filtros al a
     await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS);
     await abreFiltros(page);
     await expect.soft(page.locator('#aplicar'), url).toHaveText(new RegExp(`(^|\\D)${String(hay).replace(/\B(?=(\d{3})+$)/g, '[.,]?')}(\\D|$)`), { timeout: 8000 });
-    await page.keyboard.press('Escape');
+    await page.keyboard.press('Escape'); await page.waitForFunction(() => !VOLVIENDO_CAPA);      // cerrar Filtros deshace un paso del historial: el cambio de dirección de aquí abajo, hecho antes, se confundía con ese
     if (hay) {
       await expect.soft(page.locator('#contenido [data-id]').first(), url).toBeVisible();
       const vistos = await page.locator('#contenido [data-id]').evaluateAll(l => l.map(x => x.dataset.id)); expect.soft(vistos.filter(x => !buenos.has(x)), url + ': discos que no cumplen el filtro').toEqual([]);

@@ -1196,7 +1196,7 @@ requisitos:
   comprobaciones:
   - web:X23
 - id: X24
-  texto: 'En la discografía de un artista, los discos que tenemos reseñados se distinguen a simple vista (color propio del enlace y una marca), no solo por la negrita'
+  texto: 'En la página de un artista, los discos que tenemos van juntos, sin repetirse y sin mezclarse con los que no tenemos; en su discografía entera llevan una marca de color'
   origen: data/peticiones.yaml (Q084)
   capa: web
   comprobaciones:
@@ -1220,7 +1220,7 @@ requisitos:
   comprobaciones:
   - web:X27
 - id: X28
-  texto: 'Los listados anuales completos de la web de listados (cada lista con su medio y sus discos, de 2019 a hoy) se pueden consultar en «Lo mejor»'
+  texto: 'Los listados anuales completos de la web de listados (cada lista con su medio y sus discos, de 2019 a hoy) se pueden consultar en «Lo mejor», en su pestaña «Listas»: la suma de todas y cada una en su clase (de un género, revistas, críticos, premios), abierta como una página con todos sus discos (mensaje 547)'
   origen: data/peticiones.yaml (Q084)
   capa: web
   comprobaciones:
@@ -1464,7 +1464,7 @@ requisitos:
   comprobaciones:
   - web:X61
 - id: X62
-  texto: 'La ficha de un disco sin reseñas muestra la sección compacta (no un título grande), deja 16 px tras la descripción del subgénero y los botones anterior/siguiente no tienen borde doble'
+  texto: 'La ficha de un disco sin reseñas lo dice en una línea de la cabecera y no tiene parte de crítica; ninguna parte sale vacía, hay el mismo aire entre todas y los botones anterior/siguiente no tienen borde doble'
   origen: data/tareas.yaml (N9.6)
   capa: web
   comprobaciones:
@@ -1578,7 +1578,7 @@ requisitos:
   comprobaciones:
   - web:X81
 - id: X82
-  texto: 'Si el artista tiene más de 12 discos, la discografía tiene un buscador por título que filtra y conserva el foco'
+  texto: 'Si el artista tiene más de 12 discos, su discografía entera (no la página del artista) tiene un buscador por título que filtra y conserva el foco'
   origen: data/tareas.yaml (N9.37)
   capa: web
   comprobaciones:
@@ -2168,7 +2168,7 @@ requisitos:
   comprobaciones:
   - web:X303
 - id: X304
-  texto: "La discografía se abre en «Álbumes», con «Otros» y sin avisos falsos; nadie sale vacío"
+  texto: "En la página del artista solo salen los discos que tenemos; su discografía entera está detrás de un botón que dice cuántos son, y se abre en el primer tipo que tenga: nadie sale vacío (mensaje 552)"
   origen: data/tareas.yaml (N9.529)
   capa: web
   comprobaciones:
@@ -2227,3 +2227,9 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X313
+- id: X314
+  texto: La página de un sello cuenta quién es (país, años, web, dueño, texto o logotipo) en al menos 8 de cada 10 de los 300 con más discos, y ningún logotipo apuntado falta
+  origen: data/peticiones.yaml (mensaje 547)
+  capa: web
+  comprobaciones:
+  - fichas_sellos

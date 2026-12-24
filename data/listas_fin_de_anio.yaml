@@ -1,0 +1,54 @@
+# Cómo se reparten las listas de fin de año en la web (N9.643; scraper/web/listas.py). Una lista se llama «Medio: título», «Medio – título» o «Persona: Medio: título».
+# Orden en que se decide el género: el medio, las palabras del título y, si no, que casi todos sus discos sean de una familia.
+
+# medios que solo hacen listas de un género → familia de data/taxonomia.yaml
+medios_de_genero:
+  Saving Country Music: country
+  Country Universe: country
+  Holler: country
+  Texas Music: country
+  American Songwriter: country
+  Folk Alley: folk
+  No Depression: country
+  Decibel: metal
+  Loudwire: metal
+  Kerrang!: metal
+  Revolver: metal
+  Heavy Harmonies: hardrock
+  Get Ready to ROCK!: hardrock
+  Ultimate Classic Rock: rock
+  Classic Rock (Louder): hardrock
+  Post-Punk.com: synthdark
+  Synthpop Fanatic: synthdark
+
+# palabras del título (enteras, sin mayúsculas); gana la primera que aparezca en este orden
+palabras_de_genero:
+  - [bluegrass, country]
+  - [blues, blues]
+  - [country, country]
+  - [americana, country]
+  - [folk, folk]
+  - [melodic rock, hardrock]
+  - [metal, metal]
+  - [emo, punkgarage]
+  - [punk, punkgarage]
+  - [synthpop, synthdark]
+
+reparto:              # sin medio ni palabra: tantos discos en la web y tanta parte de una misma familia
+  minimo_discos: 8
+  parte: 0.85
+  sin: [indiepop]     # casi todas las listas de música en general son en su mayoría de indie: no dice nada
+
+# Personas que firman con su nombre y sin medio detrás. Las que llevan medio («Carl Wilson: Slate: …») se reconocen solas
+criticos: [A.A. Dowd, Adrian Spinelli, Bob Boilen, Brad Luen, Clémence Polès Farhang, Dennis Cooper, Emilie Hanskamp, Grace Robins-Somerville, Hanif Abdurraqib, Hazel Cills,
+  Jarek Paul Ervin, Jeremy D. Larson, Joe Donnelly, Jordan Cronk, Josh Terry, Kasey Gelsomino, Laura Snapes, Max Freedman, Oliver Kemp, Patrick Hicks, Robert Christgau, Sasha Frere-Jones,
+  Stephen Thomas Erlewine, Steve Erickson, Tim Riley, Tyler Andere, Tynan DeLong, Wilco, Will Koart, Zara Wiley]
+no_son_criticos: [Vice, Billboard]        # medios con dos puntos en el título
+premios: [Polaris Music Prize, The Mercury Prize]
+quitar_del_titulo: [" del año"]
+
+# «Self-Titled» no es un título: el disco se llama como el artista
+se_llama_como_el_artista: [self-titled, self titled, s/t, st]
+repetida: 0.6         # dos listas del mismo medio y año que comparten esta parte de la más corta son la misma, leída por dos sitios
+suma_minimo: 8      # una familia con menos discos no tiene suma
+suma: 100             # discos de la suma de todas las listas de un año, y de cada género

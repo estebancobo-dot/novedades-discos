@@ -19,7 +19,7 @@ test('C3 · descubrir por género', async ({ page }) => {
 });
 test('C4 · descubrir por sello', async ({ page }) => {
   const { toca, toques } = await desdePortada(page); await toca(page.locator('#secExplorar')); await toca(page.locator('[data-indice="sellos"]'));
-  const sello = page.locator('.sello').first(), nombre = await sello.locator('.g-nombre').textContent(); await toca(sello);
+  const sello = page.locator('#sellosLista .sello-ficha').first(), nombre = await sello.getAttribute('data-ir-sello'); await toca(sello);
   await expect(page.locator('#tituloPagina')).toHaveText(nombre); await toca(disco(page)); await enDisco(page); await expect(page.locator('#ficha')).toContainText(nombre); expect(toques()).toBeLessThanOrEqual(TOPE('C4'));
 });
 test('C14 · seguir a un sello', async ({ page, datos }) => {

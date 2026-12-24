@@ -22,6 +22,7 @@ fases:
                                                                         fichero:popularidad, fichero:popularidad_estado, fichero:cache_artistas_busqueda,
                                                                         fichero:cache_bio_artistas, fichero:metricas_artistas, fichero:estado_artistas,
                                                                         fichero:artistas, fichero:indice_artistas, fichero:artistas_discos]}
+  sellos:           {lee: [tabla:disco],                       escribe: [fichero:sellos_info, fichero:portadas_copiadas]}
   informe:          {lee: [tabla:disco],                       escribe: []}
   portadas:         {lee: [tabla:disco],                       escribe: [fichero:portadas_copiadas,
                                                                         fichero:portadas_propias_sin, fichero:portadas_propias_lado, fichero:portadas_anio]}      # N9.536

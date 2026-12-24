@@ -37,9 +37,9 @@ function claveVista() {
   if (estado.generos) return null;
   // (cada campo con su valor por defecto igual al que deja leerURL(): al volver con «Atrás» la clave debe salir idéntica; «tandas» no entra, se guarda aparte)
   const camp = ["familia", "subs", "desde", "hasta", "sello", "q", "orden", "destacados", "milista", "notaMin", "conResenas", "misArtistas", "artista", "unoPorArtista", "pais", "medio", "anio",
-    "vistaProx", "mesCal", "diaCal", "discoTipo", "discoOrden", "discoQ", "periodo", "mesRanking", "artistaOrden", "discografiaEntera", "verProximos"];
+    "vistaProx", "mesCal", "diaCal", "discoTipo", "discoOrden", "discoQ", "periodo", "mesRanking", "artistaOrden", "discografiaEntera", "verProximos", "lista", "listaClase"];
   const neutro = { familia: "todas", discoOrden: "nuevo", periodo: "anio", orden: "fecha", artistaOrden: "fecha" };
-  return JSON.stringify([LANG, VISTA, camp.map(c => { const v = ["anio", "periodo", "mesRanking"].includes(c) && estado.orden !== "mejor" ? "" : estado[c]; return v instanceof Set ? [...v].sort().join(",") : (v === neutro[c] ? "" : v) || ""; })]);
+  return JSON.stringify([LANG, VISTA, camp.map(c => { const v = ["anio", "periodo", "mesRanking", "lista", "listaClase"].includes(c) && estado.orden !== "mejor" ? "" : estado[c]; return v instanceof Set ? [...v].sort().join(",") : (v === neutro[c] ? "" : v) || ""; })]);
 }
 const depVista = () => estado.artista ? ARTISTAS.get(claveArtista(estado.artista)) : null;
 function guardarVista(main) {
@@ -64,6 +64,7 @@ function restaurarVista(k) {
   estado.tandas = v.tandas;
   const { nodos, aviso, ...actual } = v; VISTAS.actual = actual;
   anunciar(v.aviso); pintarMeses(); conectarMas(); seguirPerezosa();
+  for (const n of main.querySelectorAll(".saltos")) if (n.marcar) PESTANAS.add(n);
   return true;
 }
 // N9.494: «Ver más» (y la carga continua al bajar) solo AÑADE. Antes se borraba y rehacía la pantalla entera en cada tanda: las portadas parpadeaban y la página saltaba.
@@ -85,10 +86,10 @@ function ampliar(viejo, nuevo) {
   for (const l of cola.values()) for (const c of l) c.remove();
 }
 function ponerHTML(main, html) {
-  html = CABECERA + html; CABECERA = "";
+  html = CABECERA + html; CABECERA = ""; const saltos = () => estado.sello && saltosSello(main);
   if (AMPLIANDO && main.childNodes.length) { const tpl = document.createElement("template"); tpl.innerHTML = html; ampliar(main, tpl.content); return; }
   if (!guardarVista(main)) guardarImagenes(main);
-  main.replaceChildren(plantilla(html));
+  main.replaceChildren(plantilla(html)); saltos();
 }
 // N9.635: al bajar, una lista solo AÑADE su trozo siguiente. Antes se volvía a escribir la pantalla entera en cada tanda para quedarse con lo nuevo: con la portada a medias
 // eran 10 parones de unos 300 ms en una sola bajada, y cada uno más largo que el anterior. Cada vista llama a `crecer` con su lista ya ordenada, cómo se escribe un trozo (`html`) y dónde va (`anadir`).

@@ -25,7 +25,7 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 ### Datos que pide (22-dic: 18.362 discos)
 - `data/inicio.json`: 1.497 discos, 133 KB comprimido (tope 150, X160). `inicio_resto.json`: el resto de los primeros meses.
 - `data/anio/<año>.json`, en un proceso aparte (Worker) y por trozos de 250 para no parar la pantalla. Solo se pide al llegar bajando o con un filtro que lo necesita.
-- `data/top/<año>-<familia>.json` (Lo mejor), `data/buscar/<trozo>.json`, `data/genero/<género>-<año>.json`, `data/mejores/<año>.json`, `data/listas/<año>.json`.
+- `data/top/<año>-<familia>.json` (Lo mejor), `data/buscar/<trozo>.json`, `data/genero/<género>-<año>.json`, `data/listas/<año>.json` (índice), `data/listas/<año>-<lista>.json` y `<año>-suma[-<familia>].json`.
 - `data/d/<id>.json`, unos 2 KB: la ficha entera con «Parecidos».
 - `data/artistas/<clave>.json` + `data/base.json`: abrir un artista directo no pide el índice (antes 1.956 KB, ahora unos 145).
 - También se publican `d/<id>.html` y `a/<clave>.html` (para compartir y buscadores), `sitemap.xml`, RSS y calendarios `.ics`.
@@ -40,16 +40,17 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
   uno, con sus filtros, el mismo disco a la misma altura y lo leído de la ficha. *Hacia los lados*: el menú, visible también en un disco y en un artista, con la sección de la que cuelgan marcada. **Cada sección guarda su lista, sus filtros y su sitio y no se los pasa a las demás**; tocar la que ya está abierta cierra lo de dentro y, si no hay nada, sube arriba. Un filtro nuevo es un paso y empieza arriba.
   Filtros, leyenda y foto ampliada son capas (`abrirCapa`): atrás las cierra. Todo sobrevive a recargar (`sessionStorage`, `nd:nav`). Sin fundidos: el cambio es en un fotograma. Lo prueba `paseo.spec.cjs`: paseos largos al azar, siempre los mismos; antes fallaban 18 de 71 vueltas.
 - **Novedades**: el disco de la semana a todo el ancho y, en filas que se deslizan, tus artistas, esta semana, mejores notas del mes, imprescindibles, poco conocidos, a seguir, sellos, próximos y semanas anteriores.
-  Con filtros: por meses, o por días si el tramo es de 31 días o menos, en tandas de 30. Tres vistas: rejilla, lista y tabla (100 filas por tanda; en móvil, fila de dos líneas).
-- **Lo mejor**: año (100), mes (50) y semana (20), un disco por artista. Nota = (nota × n + 7 × 2) / (n + 2), para que una sola reseña no gane. La semana y el mes abren en el último periodo con reseñas.
+  Con filtros: por meses, o por días si el tramo es de 31 días o menos, en tandas de 30. Cuatro vistas, iguales en todas las pantallas (N9.645):
+  **Rejilla**, para hojear: título, artista, nota, fecha y nº de reseñas si cabe. **Grande** y **Lista**, para decidir: además género, sello, país y la frase de la mejor reseña. **Tabla**, para comparar: columnas que se ordenan (con el puesto en «Lo mejor»); en móvil, dos líneas. Es el reparto habitual: [tarjetas, listas y tablas](https://smart-interface-design-patterns.com/articles/cards-vs-lists-vs-tables-vs-data-grids/), [Discogs](https://support.discogs.com/hc/en-us/articles/360003622014-How-To-Browse-Search-In-The-Database).
+- **Lo mejor**: año (100), mes (50) y semana (20), un disco por artista. Nota = (nota × n + 7 × 2) / (n + 2), para que una sola reseña no gane. La semana y el mes abren en el último periodo con reseñas. **Listas** (N9.643): la suma de todas las del año y, debajo, cada una por su clase (`data/listas_fin_de_anio.yaml`); con un género arriba, su suma y sus listas. Cada lista es una página: los discos nuestros con portada y los demás en filas. AllMusic está cerrada a programas: de ella solo llega su lista general, por la recopilación.
   Debajo, las listas de cada medio y «tal día como hoy».
 - **Próximos**: calendario o los 30 más esperados. **Géneros**: lista con recuentos; abrir uno enseña todas las fechas sin bajar los años enteros.
 - **Mi música**: primero lo guardado (para escuchar, favoritos, escuchados) y detrás los artistas seguidos y sus otros discos; copia en fichero y pegar una lista de artistas.
 - **Ficha** (ventana `<dialog>`): un botón principal, «Escuchar en Tidal» (mensaje 545) o en el servicio que se elija; si no se conoce la dirección del disco, su búsqueda, con una lupa; portada ampliable, datos etiqueta → valor, nota con palabra, Escuchar y Comprar, guardar, críticas (6 visibles, con filtro si hay 3 notas), canciones con la más
   escuchada, más del artista, parecidos con su motivo, compartir, calendario y avisar de un error (abre un aviso en GitHub).
-- **Artista**: foto o monograma, origen, años, miembros, biografía de Wikipedia, discografía con nota y orden, próximos, parecidos y «buscar en otras webs». En móvil, los discos van antes que la biografía. Mismo esquema que la ficha del disco (N9.598): barra «←
-  nombre», foto, nombre, botones y pestañas (`ponerSaltos`, N9.639) que se quedan arriba, marcan la parte que se lee y bajan a ella: no esconden nada, y la de una parte sin datos no sale; en el móvil el buscador se abre con la lupa. La gráfica por años y los enlaces, detrás de los discos: el primero empieza antes del 82 % de la pantalla (antes, al 107 %).
-- **Géneros y Sellos**: dos índices con un botón para cada uno (`?generos=1`, `?generos=sellos`). Los sellos salen de `data/nombres.json`; las formas de escribir el mismo se juntan con `data/sellos.yaml` (N9.490). **Página del sello** (N9.617): artistas, nota media, seguir y discos por año.
+- **Artista** (N9.642): solo lo que tenemos (mensaje 552); el resto no sale ni pide fotos: un botón abre otra pantalla (`?dtipo=`) con buscador, tipos y orden; canciones, biografía, miembros, parecidos, datos y fuentes. En disco y artista cada parte sale de `parte()`: título, 40 px entre partes y nada si no hay datos (N9.641).
+  Mismo esquema (N9.598): barra «← nombre», foto, nombre, botones y pestañas (`ponerSaltos`, N9.639) que se quedan arriba, marcan la parte que se lee y bajan a ella: no esconden nada, y la de una parte sin datos no sale; en el móvil el buscador se abre con la lupa.
+- **Géneros y Sellos**: dos índices con un botón para cada uno (`?generos=1`, `?generos=sellos`). Los sellos salen de `data/nombres.json`; las formas de escribir el mismo se juntan con `data/sellos.yaml` (N9.490). **Página del sello** (N9.617, N9.644), con el esquema del artista: logotipo (o cuatro portadas), país, año, web; pestañas: lo mejor, próximos, artistas, datos (texto, fundadores, dueño, sus sellos, redes) y discos. Lo que no se sabe no sale. La ficha es `data/sello/<n>.json` (fase `sellos`). Ventas, no: no hay fuente gratuita.
 - **Buscador** (N9.491): hasta 8 sugerencias en grupos (artistas, discos, canciones, sellos), lo más conocido primero; tolera erratas y busca en todos los años. Al tocarlo pide `data/nombres.json` (175 KB comprimido); `data/titulos.json` (157 KB) solo si nada casa. Lista fija de búsquedas: `tests/e2e/busquedas.json` (X312). Un sello se abre con su trozo de `data/buscar/`. Las canciones están en `data/canciones/<clave>.json`, las 400 más oídas por clave (N9.563); no toleran erratas.
 - **Filtros** (N9.614): siete líneas plegadas (ordenar, género, fechas, nota y reseñas, sello, país, reseñado por), cada una con lo elegido al lado y una abierta cada vez; abajo, fijos, «Borrar todo» y «Ver N discos». Todo va en la dirección. La vista, solo en la barra del listado.
 - **Aspecto** (N9.630; botón de la paleta): estilo (`data-estilo`: Revista, Vinilo, Escenario, Fanzine), tema, idioma, suscribirse y fecha de publicación. Cada estilo es una lista de colores, letra y forma al principio de `styles.css`; añadir otro es añadir una lista. Colores de Radix en pares claro y oscuro. **Controles** (N9.638): un solo aspecto para todos los desplegables, lo elegido siempre en tinta, 8 px entre controles y 16 hasta el contenido; el recuadro del foco solo con teclado (`.con-teclado`) y `:hover` solo con ratón.
@@ -188,7 +189,7 @@ De AllMusic, AOTY y RYM solo hay capturas del usuario (`docs/referencias/`). Blo
 | **Lo mejor**: qué merece la pena | AOTY: año, mes, semana y listas de medios. Boomkat: número grande y portada. Pitchfork: rejilla de 2 | Número grande, nota y reseñas; listas de cada medio | El primero, a todo el ancho; 173 | Año, mes, semana | 672 a 4.360 / 1.288 |
 | **Próximos**: qué sale | Steam: fila de los más deseados. Lidarr: calendario | Fila de muy esperados y calendario | 164; 46 en el calendario | Calendario del móvil (.ics) | 1.008 a 3.544 / 1.856 |
 | **Géneros** | Azulejos de 2 con foto y el nombre encima (Apple Music, NTS) | Nombre, número y qué es | 172, con el nombre encima | De cada género a sus discos y sellos | 460 a 5.576 / 1.376 |
-| **Sellos** | Boomkat: letras y buscador, sin fotos. Tracknack: página y seguir. Bleep: página con sus discos | Cuatro portadas, nombre y número | Mosaico de 85 | Desde portada, ficha, buscador y Explorar; seguir | 356 (Boomkat, solo letras) y 3.768 (Bleep) / 1.184 |
+| **Sellos** | Boomkat: letras y buscador, sin fotos. Tracknack: página y seguir. Bleep: página con sus discos | Logotipo o cuatro portadas; debajo, nombre y número | 184 | Desde portada, ficha, buscador y Explorar; seguir | 356 (Boomkat, solo letras) y 3.768 (Bleep) / 1.184 |
 | **Ficha**: ¿me interesa?, escuchar | Portada, título, autor, nota y un botón grande (Google Play, Goodreads) | Ese orden; críticas, canciones, más del artista, parecidos | A todo el ancho, entera, sobre su propio color (Deezer) | Escuchar; guardar; accesos a cada parte | 652 a 7.012 / 1.296 |
 | **Artista** | Foto, nombre, seguir, discos por tipo, parecidos | Igual | Entera, a todo el ancho | Seguir y ordenar discos | 748 a 5.984 / 940 |
 | **Mi música**: lo mío | Listas guardadas; hace falta cuenta | Lo guardado primero; vacía, por dónde empezar | 164 | Copia en fichero, pegar artistas | piden cuenta / 840 |
@@ -237,8 +238,6 @@ todo. Foto de artista: todo el ancho en AllMusic y RYM, círculo de 170-208 en l
 **Sin foto:** «Lo mejor» y las listas de 2019 a 2024 se quedan con texto (22-dic: el usuario no quiere más años); en las de 2025 y 2026, los discos que no están en la web. Cover Art Archive tardó 4,3 s por foto (N9.503).
 **Publicado el 22-dic, antes → después** (Pixel 9a emulado, una medida; ms hasta ver todas las fotos de la pantalla): portada 2.312 → 804, género 2.738 → 1.357, familia 2.620 → 1.205, año 1.504 → 1.029, Lo mejor 1.132 → 929,
 calendario 1.774 → 1.260, buscar 1.336 → 822, artista 1.244 → 980, Mi música 774 → 587, sello 1.601 → 1.136, ficha 1.368 → 298. Géneros no tenía fotos: 1.020. Quedan lentas la portada de los discos que no son nuestros (más de 5 s) y el final de la ficha (2,2 s).
-**Segunda publicación del 22-dic** (tres medidas, la del medio): portada 493, género 1.268, año 893, Lo mejor 941, calendario 1.554, buscar 1.384, Mi música 816, sello 1.812, ficha 301, final de la ficha 2.158. Una medida suelta varía
-hasta 600 ms por la red: buscar, calendario y sello parecían peores y, con los mismos datos en local, el código de antes y el de ahora tardan igual.
 **Móvil del usuario, medida principal:** Pixel 9a (412 × 923 px, densidad 2,625), Chrome o Brave, 5G o WiFi. La red de 1,6 Mbit/s queda como caso peor.
 **No accesibles con navegador automático (22-dic), no insistir:** Bandcamp, Discogs y Tidal; Qobuz lo prohíbe en `robots.txt`.
 
@@ -409,16 +408,10 @@ hoja de Filtros de casi ocho pantallas: ahora están en Mi música. Un disco que
 
 | Situación | Qué hay hoy |
 |---|---|
-| Tiempo hasta que están **todas** las fotos a la vista, en cualquier pantalla | Nada con tope |
 | Página de artista: foto y portadas de la discografía | Que existan (:695; `publicada.cjs:123-127` tras 3,5 s) |
-| Mi música con discos guardados: tiempo y fotos | Que las fotos están pintadas (`listados`); el tiempo, no |
-| Calendario y próximos: tiempo y miniaturas | Que las fotos están pintadas (`listados`); el tiempo, no |
-| Año 2025 y listas de 2025: tiempo y fotos | N4.19 cambia de pestaña y mira nombres. En los datos de hoy, 5.460 de los 9.204 discos de 2025 (59 %) aún traen la foto de otra web, no copia propia |
-| Lo mejor, un género, resultados de búsqueda: fotos | Que las fotos están pintadas (`listados`); el tiempo, no |
 | Primera visita con móvil lento (1,6 Mbit/s) | `rendimiento.cjs` tras cada publicación (23-dic: 3,6 s; 302 KB nuestros) |
 | Recarga estando en un artista, una ficha, un filtro o Mi música | Que los datos siguen (C6, :2017), no el tiempo ni el salto |
 | Volver atrás con las fotos puestas | Nodos iguales, no fotos pintadas. fluidez mira destellos al volver, sin red frenada |
-| Segunda visita con la caché de la web (service worker) | `sw.cjs`, que está rota y no la lanza nadie. `publicada.cjs:94` la activa en la recarga, pero no mira la caché de fotos |
 | Fotos que fallan a medias o tardan 5 s | X163 prueba la foto rota; ninguna una foto lenta |
 | Aviso de datos viejos, novedades de tus artistas, importar artistas (`site/js/09-novedades-artistas.js`) | Solo `novedades_artistas.cjs`, que no lanza nadie |
 | iPhone (WebKit): rapidez | Solo informa, sin procesador ni red frenados (`fluidez.cjs:287`); el aspecto y los caminos sí se exigen |

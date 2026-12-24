@@ -2,20 +2,20 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**40 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 648 hechas, 106 unidas a otra y 158 descartadas.
+**41 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 653 hechas, 106 unidas a otra y 159 descartadas.
 
 ## 1. Fotos y rapidez en todas las pantallas (24)
 
-1. **N9.636** · en curso — Navegación en dos direcciones (mensajes 545 y 546): hacia dentro (lista, disco, otro disco, artista) y hacia los lados (menú de abajo, también dentro de un disco y de un artista), con memoria por sección. Antes había cinco sitios que guardaban la posición por su cuenta: 18 de 71 vueltas salían mal en paseos al azar
-   - Se comprueba: tests/e2e/pantallas/paseo.spec.cjs en verde y el mismo paseo en la web publicada sin fallos
-2. **N9.637** · en curso — Portadas al bajar mucho rato seguido (mensaje 546). En la web publicada, 20 s por Country entero: faltaban 13-17 %, y 41-69 % a partir de los 8 s. La reserva pedía 20 a la vez y 120 por delante; ahora 24 y 360 (con 48 a la vez no había menos huecos y una lista de 1.500 discos bajaba a 12-26 fotogramas por segundo en GitHub)
-   - Se comprueba: huecos.cjs --solo seguido por debajo de huecos_seguido_pct_max en local y en la web publicada
-3. **N9.638** · en curso — Desplegables y botones con un solo aspecto y aire entre ellos en los cuatro estilos, claro y oscuro; tras tocarlos no se quedan marcados (mensaje 545)
-   - Se comprueba: paseo.spec.cjs (recuadro) y estilos.spec.cjs en verde; mirados en la web publicada
-4. **N9.639** · en curso — Las partes de un disco y de un artista, como pestañas que se quedan arriba al bajar y marcan dónde se está (mensaje 545)
-   - Se comprueba: paseo.spec.cjs (las partes de un disco) en verde y mirado en la web publicada
-5. **N9.640** · en curso — Tidal como servicio principal de escucha mientras no se elija otro (mensaje 545)
-   - Se comprueba: paseo.spec.cjs (Tidal) y X43 en verde y mirado en la web publicada
+1. **N9.641** · en curso — Disco y artista rehechos con las mismas piezas (mensaje 547): cada parte con su título, el mismo aire entre todas, y la que no tiene datos no sale. Un disco sin publicar ya no ofrece buscarlo en Tidal ni comprarlo; lo de las fuentes va al final
+   - Se comprueba: tests/e2e/pantallas/fichas.spec.cjs: mismas distancias en las dos páginas, ninguna parte vacía, en es y en; mirado en los cuatro estilos y en la web publicada
+2. **N9.642** · en curso — Página del artista en un solo orden (mensaje 547): lo que tenemos, junto y primero; lo demás de su discografía, una fila por tipo con «Ver todo», que abre su propia pantalla con el buscador y los filtros; y el nombre bien escrito («Pink Floyd», no «(Pink Floyd)»)
+   - Se comprueba: tests/e2e/pantallas/fichas.spec.cjs (Metallica) y tests/test_web_artista.py; mirado Grateful Dead en la web publicada
+3. **N9.643** · en curso — Las listas de fin de año, en su propia pantalla (mensaje 547): por año, separadas en general, por género, revistas y críticos; cada lista con sus portadas y abierta como una pantalla más, y arriba la suma de todas. Hoy hay 158 de 2025 y 117 de 2026, escondidas al final de «Lo mejor»
+   - Se comprueba: Prueba de navegador: de «Lo mejor» a una lista en dos toques, volver al mismo sitio, y todas las listas en algún grupo; mirado en la web publicada
+4. **N9.644** · en curso — Página de un sello como en las webs de música (mensaje 547): logotipo o foto, país, año, de quién depende, web, descripción, discos mejor valorados, artistas, géneros y próximos. No hay fuente gratuita de ventas: se dice y se ponen reseñas, listas del año y nota media. 2.013 de 18.643 discos no tienen sello en los datos y 1.763 son autoeditados
+   - Se comprueba: tests/e2e/pantallas/estilos.spec.cjs (N9.644) y tests/test_sellos_ficha.py; después de la fase `sellos` en GitHub, mirarla en la web publicada. Prueba de navegador con un sello con ficha y otro sin ella (sin huecos); nunca un logotipo de otro sello con el mismo nombre
+5. **N9.645** · en curso — Qué enseña cada vista de un listado (mensaje 547): rejilla lo mínimo, lista y portada grande con sello y frase, tabla todo en columnas ordenables; compararlo con otras webs, dejarlo escrito y que todas las pantallas lo cumplan
+   - Se comprueba: tests/e2e/pantallas/listados.spec.cjs: los campos de cada vista son los escritos en docs/web.md, en todas las pantallas con listado
 6. **N9.634** · en curso — Comparativa completa antes de publicar el rediseño (mensaje 531): cada pantalla con cada aspecto (uso, navegación, información, funciones, colores, letra, tamaños, espacios, fotos, movimiento, velocidad), medida con un programa en webs parecidas y famosas, y además librerías de diseño ya hechas y modelos de IA. Hasta ahora solo se comparó la información y su orden; los estilos los eligió Claude sin referencia
    - Se comprueba: docs/web.md: tabla pantalla × aspecto con el dato medido de cada web, el nuestro y la decisión; ninguna casilla vacía sin decir por qué
 7. **N9.635** · en curso — Navegar y bajar sin huecos ni esperas (mensaje 534). Medido el 23-dic en la web publicada, con buena conexión: los datos de una pantalla están en 5-96 ms, pero sus fotos en 68-820 ms (Próximos, 26 fotos, la peor), y bajando deprisa 20 de cada 88 fotos salen vacías. La foto tiene que estar ya bajada al llegar a ella: pedir por adelantado, con el móvil en reposo, las siguientes de la lista y las primeras de cada pestaña; y probar una lista que solo mantiene lo que se ve (TanStack Virtual). Sin miniatura borrosa: el usuario la rechaza (mensaje 535). Primero la causa medida, y un solo mecanismo que sustituya a los que hay, no otro parche encima (mensaje 536). Causa hallada: cada tanda reescribía la pantalla entera (portada: 17 fotogramas en una bajada, 132 al añadir solo lo nuevo). Medidas 18 pantallas en local, móvil con procesador ×3: al bajar a 1.000 px/s 0 % de fotos vacías en todas; a 3.000, 2 % en un mes y 7 % en artista; a 9.000 faltan un mes 53 %, género 18-53 %, por nota 35 %, búsqueda y todas las fechas 24 %, y parones de hasta 252 ms. Queda eso, abrir Próximos (433 ms) y Sellos (705 ms), y repetir la comparación con Preact en la portada real (mensaje 538)
@@ -152,8 +152,10 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: El número «sin unir a su artista» de la comprobación modelo_de_datos baja, sin uniones equivocadas en una muestra
    - Encontrado: 23-dic: 1.172 de los 2.184 ya tenían su artista encontrado y ese resultado no llegaba al disco. Ahora se une al enriquecer: con los datos de hoy quedan 1.044 sin unir. No se une si hay otro artista con ese nombre en el catálogo ni si murió o se separó antes del disco y no se conoce su género (32 discos). Contraste con el género en los 201 que lo permiten: coincide en el 76 % y las 49 diferencias, leídas una a una, son casi todas el mismo artista con mejor género que el nuestro. Los 1.044 restantes: 32 dudosos y el resto no está en MusicBrainz o hay varios con ese nombre. Falta la carga.
 
-## 99. Fase siguiente: revisarlo todo (1)
+## 99. Fase siguiente: revisarlo todo (2)
 
 40. **N9.627** — Revisar todo de nuevo a fondo, uno a uno y sin muestras: cada tarea cerrada (lo que decía, si está en la web o en el código, y qué prueba lo demuestra de verdad) y cada fichero que ha cambiado desde que se leyó; y cada requisito: si su comprobación mira de verdad lo que dice
    - Se comprueba: docs/estado.md: 0 ficheros por volver a leer y 0 tareas cerradas sin revisar; lo que no se sostenga vuelve a data/tareas.yaml
    - Encontrado: Mensaje 528: «Acaba las tareas qué tienes pendientes y cerramos esta fase completa. Y ya revisamos todo de nuevo a fondo en la siguiente». Se empieza cuando el usuario dé por cerrada esta fase. Al volver a comprobar una tarea se le pone `revisada: <fecha>` en data/tareas_cerradas.yaml; al leer un fichero, `python -m scraper.repaso --leido FICHERO`. 187 tareas cerradas tienen el texto cortado con «…»: el entero, con `git log -S`.
+41. **N9.647** — La discografía entera del artista (mensaje 552): hoy está detrás de un botón y sin fotos hasta pulsarlo, pero su lista de títulos aún viaja con la página del artista. Decidir con el usuario si se queda, si se quita o cómo se enseña, y separarla en su propio fichero
+   - Se comprueba: Prueba: abrir un artista no baja la lista de los discos que no tenemos

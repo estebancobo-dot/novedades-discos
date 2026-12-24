@@ -61,6 +61,11 @@ dominios:
     url: "https://www.wikidata.org/wiki/Wikidata:Licensing"
     revisado: "2026-12-22"
     decision: "Se leen los géneros en lotes de 50 y a ritmo bajo"
+  commons.wikimedia.org:
+    uso: "Solo material libre: deja descargarlo y usarlo diciendo de quién es cuando la licencia lo pide; enseñar sus ficheros desde sus máquinas no lo recomienda"
+    url: "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia"
+    revisado: "2026-12-24"
+    decision: "Se guarda una copia pequeña del logotipo de cada sello, una petición cada 5 s, con enlace a su página en Commons (autor y licencia)"
   tidal.com:
     uso: "Su robots.txt deja leer las páginas públicas a cualquiera menos a los rastreadores para entrenar IA y se reserva los derechos sobre minería de datos"
     url: "https://tidal.com/robots.txt"

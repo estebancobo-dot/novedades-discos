@@ -78,6 +78,8 @@ peticiones:
   crawl_delay_maximo: 30        # tope en segundos al Crawl-delay que pide robots.txt (se respeta siempre hasta este tope)
   intervalos:                    # excepciones por web
     musicbrainz.org: 1.1
+    thumb.wikimedia.org: 5       # N9.644: con las 18 primeras seguidas contestó 429 (24-dic)
+    upload.wikimedia.org: 5
     bandcamp.com: 4.0
     api.discogs.com: 2.5          # sin clave: máximo 25 peticiones/minuto
     query.wikidata.org: 6.0       # N9.314: SPARQL por lotes (límite publicado: 60 s de proceso por minuto y 30 errores por minuto)
@@ -103,6 +105,7 @@ peticiones:
     - https://www.theaudiodb.com/api/v1/json/   # https://www.theaudiodb.com/api_guide.php (clave de prueba 123)
     - https://api.deezer.com/           # https://developers.deezer.com/api
     - https://en.wikipedia.org/w/api.php   # https://www.mediawiki.org/wiki/API:Etiquette (lectura en serie, maxlag, User-Agent con contacto)
+    - https://commons.wikimedia.org/w/api.php   # N9.644: logotipos de los sellos (mismas condiciones que Wikipedia)
     - https://api.listenbrainz.org/1/popularity/   # https://listenbrainz.readthedocs.io/en/latest/users/api/popularity.html (POST en lotes, sin clave)
     - https://labs.api.listenbrainz.org/similar-artists/   # artistas parecidos (ListenBrainz Labs)
     - https://data.metabrainz.org/pub/musicbrainz/data/fullexport/   # volcados oficiales de MusicBrainz (universo.py)
@@ -421,6 +424,7 @@ rutas:
   metricas_artistas: data/metricas_artistas.json   # N9.103-5.12: segundos, peticiones, caché y errores de cada trabajo de la fase artistas
   indice_artistas: data/artistas_indice.json         # A–Z ligero de artistas (la web lo copia a site/data/artistas/indice.json)
   estado_artistas: data/estado_artistas.json   # N9.313: qué subpasos de la fase artistas terminaron hoy (huella, peticiones, pendientes)
+  sellos_info: data/sellos_info.json         # N9.644: país, años, dueño, fundadores, web, logotipo y texto de cada sello (scraper/sellos.py)
   fama_artistas: data/fama_artistas.json     # oyentes (ListenBrainz) y seguidores (Deezer) de cada artista
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
   indice_volcado_mb: data/cache/volcado_mb.jsonl.gz  # A6: índice local de release-groups (volcados.yml); viaja en la caché de Actions, no en git
@@ -502,7 +506,7 @@ persistencia:
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 7    # una ejecución a medias más antigua no se reanuda; cada reanudación renueva el plazo (N9.302)
   semanal_automatica: false      # N9.517: true = si la última recogida tiene más de `validacion.datos_max_dias` − 1 días, la revisión diaria lanza la semanal
-  fases_no_criticas: [artistas, informe, portadas, referencias, auditoria]   # `artistas` (N9.81-C-T-A7): si Wikidata, Deezer o ListenBrainz cortan, se para y se avisa, pero la web sale con lo que había. D.1.1/D.6.2/N9.308: si fallan se apunta el aviso y la ejecución sigue (una portada rota no para web ni validar)
+  fases_no_criticas: [artistas, sellos, informe, portadas, referencias, auditoria]   # `artistas` (N9.81-C-T-A7): si Wikidata, Deezer o ListenBrainz cortan, se para y se avisa, pero la web sale con lo que había. D.1.1/D.6.2/N9.308: si fallan se apunta el aviso y la ejecución sigue (una portada rota no para web ni validar)
   fases_recalculo: [clasificar, mapear, clasificar_2, informe, web, validar, auditoria]   # N9.477: modo=recalcular: reglas nuevas sobre lo ya leído, sin ir a las revistas (el 22-dic estas fases sumaron unos 9 min; la carga completa, más de 7 h)
   codigo_parcial: 75             # código de salida del pipeline cuando se para por tiempo (EX_TEMPFAIL): no es éxito ni fallo
   punto_control:
@@ -584,6 +588,8 @@ validacion:
   # R43: un disco conocido apartado por una regla del usuario no cuenta como perdido (sí se lista aparte)
   famosos_motivos_validos: '(?i)\bEP\b|SINGLE|reedición|Compilation|recopilatorio|idioma [a-z]{3}|Live\b|directo|fuera de la ventana'
   fama_min_pct: 95                  # R42: discos publicados con medida de fama
+  sellos_grandes: 300               # N9.644: a los sellos con más discos se les exige ficha
+  sellos_ficha_min_pct: 80          # …y la tienen al menos estos
   taxonomia_min_discos_subgenero: 10   # R48: un subgénero con menos discos no ayuda a filtrar
   taxonomia_max_pct_familia: 30        # R48: ninguna familia con más de este % de los discos
   cobertura_min_pct: {portada: 95, fecha_exacta: 85, sello: 70, pistas: 80, enlace_escucha: 80, subgenero: 75}
