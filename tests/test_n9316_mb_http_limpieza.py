@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from scraper.config import cargar_config
-from scraper.http import Navegador
+from scraper.http import Caida, Navegador
 from scraper.musicbrainz import MusicBrainz
 
 
@@ -75,4 +75,5 @@ def test_robots_grupo_por_nombre_de_producto_y_5xx(nav):
     assert nav._permitido("https://ejemplo.org/privado/x") is False       # antes: True (el parser veía «mozilla»)
     assert nav.crawl_delay["ejemplo.org"] == 5
     nav.sesion = SimpleNamespace(get=lambda *a, **k: _resp(503))
-    assert nav._permitido("https://caida.org/a") is False                  # antes: permitido
+    with pytest.raises(Caida):                                            # no se lee, pero tampoco se dice que lo prohíba
+        nav._permitido("https://caida.org/a")

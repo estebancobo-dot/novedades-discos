@@ -1,0 +1,237 @@
+"""Detalles de cada disco sacados de la copia completa de MusicBrainz (N9.653): sello, país, idioma, canciones, enlaces, créditos y si tiene portada.
+
+La API los da disco a disco, a una petición por segundo; la copia (`mbdump.tar.bz2`, unos 8 GB, dos por semana, https://musicbrainz.org/doc/MusicBrainz_Database/Download)
+los trae todos. Se sacan solo las tablas que hacen falta y se deja un fichero SQLite que `MusicBrainz` mira antes de preguntar a la API.
+
+    python -m scraper.detalles_mb                  # baja la última copia y construye el índice (en GitHub, volcados.yml)
+    python -m scraper.detalles_mb ultimo           # solo dice cuál es la última copia
+    python -m scraper.detalles_mb --carpeta=RUTA   # con las tablas ya sacadas en una carpeta (pruebas)"""
+from __future__ import annotations
+
+import gzip
+import json
+import os
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import time
+import zlib
+from collections import Counter, defaultdict
+
+from .config import RAIZ, cargar_config, ruta
+from .musicbrainz import ROLES_CREDITOS, creditos_de, servicio_de
+
+FORMATO = 1
+TABLAS = ("release_group", "release", "release_label", "label", "medium", "release_country", "release_unknown_country", "l_release_url", "url",
+          "l_artist_release", "link", "link_type", "link_attribute", "link_attribute_type", "artist", "language", "iso_3166_1", "release_status")
+TABLAS_PORTADA = ("cover_art_archive.cover_art", "cover_art_archive.cover_art_type")
+
+
+def filas(carpeta: str, tabla: str):
+    """Las filas de una tabla de la copia (texto de PostgreSQL: columnas con tabulador, `\\N` = sin dato)."""
+    with open(os.path.join(carpeta, tabla), encoding="utf-8", errors="replace") as f:
+        for linea in f:
+            yield linea.rstrip("\n").split("\t")
+
+
+def _texto(s: str) -> str:
+    return s.replace("\\t", "\t").replace("\\n", "\n").replace("\\\\", "\\")
+
+
+def _fecha(a: str, m: str, d: str) -> str | None:
+    """«2026», «2026-03» o «2026-03-01», como la da la API."""
+    if a == "\\N":
+        return None
+    return a.zfill(4) + (f"-{int(m):02d}" + (f"-{int(d):02d}" if d != "\\N" else "") if m != "\\N" else "")
+
+
+def _orden(e: dict, sellos: list[str], cuantas: Counter, numero: int) -> tuple:
+    """La más antigua; con la misma fecha (una de cada siete), la API daba una cualquiera: aquí, la que dice su sello («[no label]» no es uno),
+    tiene las canciones más repetidas (no la caja especial de 76) y dice su país."""
+    fecha = e["fecha"] or "9999"
+    return (fecha + "-99" * (2 - fecha.count("-")), not any(not s.startswith("[") for s in sellos), not e["pistas"], -cuantas[e["pistas"]], e["pistas"],
+            e["pais"] is None, numero)
+
+
+def leer(carpeta: str, gids: set[str]):
+    """Va dando (id del disco, detalles) de los release-groups pedidos, con la misma forma que `MusicBrainz._releases`."""
+    grupos = {c[0]: c[1] for c in filas(carpeta, "release_group") if c[1] in gids}
+    idiomas = {c[0]: c[6] for c in filas(carpeta, "language") if c[6] != "\\N"}
+    estados = {c[0]: c[1] for c in filas(carpeta, "release_status")}
+    ediciones = {c[0]: {"id": c[1], "rg": c[4], "estado": estados.get(c[5]), "idioma": idiomas.get(c[7]), "fecha": None, "pais": None, "pistas": 0}
+                 for c in filas(carpeta, "release") if c[4] in grupos}
+    paises = {c[0]: c[1] for c in filas(carpeta, "iso_3166_1")}
+    for tabla in ("release_country", "release_unknown_country"):
+        for c in filas(carpeta, tabla):
+            if c[0] in ediciones:
+                e, con_pais = ediciones[c[0]], tabla == "release_country"
+                f, pais = _fecha(*c[2:5] if con_pais else c[1:4]), paises.get(c[1]) if con_pais else None
+                if (e["fecha"] is None and e["pais"] is None) or (f or "9999", pais or "ZZ") < (e["fecha"] or "9999", e["pais"] or "ZZ"):
+                    e["fecha"], e["pais"] = f, pais
+    for c in filas(carpeta, "medium"):
+        if c[1] in ediciones:
+            ediciones[c[1]]["pistas"] += int(c[7]) if c[7].isdigit() else 0
+    # de cada disco cuenta la edición oficial más antigua, como en la API
+    por_grupo = defaultdict(list)
+    for r, e in ediciones.items():
+        por_grupo[e["rg"]].append(r)
+    suyos = defaultdict(list)
+    for c in filas(carpeta, "release_label"):
+        if c[1] in ediciones and c[2] != "\\N":
+            suyos[c[1]].append((int(c[0]), c[2]))
+    usados = {s for v in suyos.values() for _, s in v}
+    sellos = {c[0]: _texto(c[2]) for c in filas(carpeta, "label") if c[0] in usados}
+    elegida = {}
+    for g, rs in por_grupo.items():
+        oficiales = [r for r in rs if ediciones[r]["estado"] in (None, "Official")] or rs
+        cuantas = Counter(ediciones[r]["pistas"] for r in oficiales if ediciones[r]["pistas"])
+        elegida[min(oficiales, key=lambda r: _orden(ediciones[r], [sellos.get(x, "[") for _, x in suyos.get(r, [])], cuantas, int(r)))] = g
+
+    enlaces = defaultdict(list)
+    for c in filas(carpeta, "l_release_url"):
+        if c[2] in ediciones:
+            enlaces[ediciones[c[2]]["rg"]].append((int(c[2]), int(c[0]), c[3]))
+    usados = {u for v in enlaces.values() for _, _, u in v}
+    urls = {c[0]: _texto(c[2]) for c in filas(carpeta, "url") if c[0] in usados}
+
+    tipos = {c[0]: c[6] for c in filas(carpeta, "link_type") if c[4] == "artist" and c[5] == "release" and c[6] in ROLES_CREDITOS}
+    rel = defaultdict(list)
+    for c in filas(carpeta, "l_artist_release"):
+        if c[3] in elegida:
+            rel[c[3]].append((int(c[0]), c[1], c[2]))
+    usados = {x[1] for v in rel.values() for x in v}
+    clase = {c[0]: tipos[c[1]] for c in filas(carpeta, "link") if c[0] in usados and c[1] in tipos}
+    nombres_attr = {c[0]: _texto(c[5]) for c in filas(carpeta, "link_attribute_type")}
+    attrs = defaultdict(list)
+    for c in filas(carpeta, "link_attribute"):
+        if c[0] in clase:
+            attrs[c[0]].append(nombres_attr.get(c[1]))
+    usados = {x[2] for v in rel.values() for x in v if x[1] in clase}
+    artistas = {c[0]: (c[1], _texto(c[2])) for c in filas(carpeta, "artist") if c[0] in usados}
+
+    delante = {c[0] for c in filas(carpeta, TABLAS_PORTADA[1]) if c[1] == "1"}      # 1 = portada (Front)
+    con_portada = {ediciones[c[1]]["rg"] for c in filas(carpeta, TABLAS_PORTADA[0]) if c[1] in ediciones and c[0] in delante}
+
+    for r, g in elegida.items():
+        e, gid = ediciones[r], grupos[g]
+        idioma = Counter(ediciones[x]["idioma"] for x in sorted(por_grupo[g], key=int) if ediciones[x]["idioma"]).most_common(1)
+        enl: dict[str, str] = {}
+        for _, _, u in sorted(enlaces.get(g, [])):
+            if u in urls:
+                enl.setdefault(servicio_de(urls[u]), urls[u])
+        relaciones = [{"type": clase[lk], "artist": dict(zip(("id", "name"), artistas[a])), "attributes": sorted(x for x in attrs.get(lk, []) if x)}
+                      for _, lk, a in sorted(rel.get(r, [])) if lk in clase and a in artistas]
+        yield gid, {"release": e["id"], "fecha_release": e["fecha"], "pais": e["pais"], "idioma": idioma[0][0] if idioma else None,
+                    "sellos": [sellos[s] for _, s in sorted(suyos.get(r, [])) if s in sellos], "pistas": e["pistas"] or None, "enlaces": enl,
+                    "creditos": creditos_de(relaciones), "portada": f"https://coverartarchive.org/release-group/{gid}/front-250" if g in con_portada else None}
+
+
+def escribir(detalles, destino: str, volcado: str, minimo: int = 1) -> int:
+    """El índice (SQLite: se consulta en disco, sin cargarlo en memoria). Se escribe aparte y solo sustituye al anterior si salió entero."""
+    tmp = destino + ".nuevo"
+    if os.path.exists(tmp):
+        os.remove(tmp)
+    os.makedirs(os.path.dirname(destino) or ".", exist_ok=True)
+    db = sqlite3.connect(tmp)
+    with db:
+        db.execute("PRAGMA journal_mode=OFF")
+        db.execute("CREATE TABLE detalle (rg BLOB PRIMARY KEY, v BLOB) WITHOUT ROWID")
+        db.execute("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)")
+        db.executemany("INSERT INTO detalle VALUES (?, ?)", ((bytes.fromhex(g.replace("-", "")), zlib.compress(json.dumps(
+            {k: v for k, v in d.items() if v}, ensure_ascii=False, separators=(",", ":")).encode(), 9)) for g, d in detalles))
+        n = db.execute("SELECT count(*) FROM detalle").fetchone()[0]
+        db.executemany("INSERT INTO meta VALUES (?, ?)", (("volcado", volcado), ("formato", str(FORMATO)), ("discos", str(n))))
+    db.close()
+    if n < minimo:
+        os.remove(tmp)
+        raise ValueError(f"detalles: solo {n} discos (mínimo {minimo}): no se sustituye el índice anterior")
+    os.replace(tmp, destino)
+    return n
+
+
+class Detalles:
+    """El índice, para consultar. `de(rg)` da lo mismo que preguntaría la API, o None si ese disco no está en la copia."""
+
+    VACIO = {"release": None, "fecha_release": None, "pais": None, "idioma": None, "sellos": [], "pistas": None, "enlaces": {}, "creditos": [], "portada": None}
+
+    def __init__(self, camino: str):
+        import threading
+        self._db = sqlite3.connect(f"file:{camino}?mode=ro", uri=True, check_same_thread=False)
+        self._candado = threading.Lock()
+        meta = dict(self._db.execute("SELECT k, v FROM meta"))
+        if int(meta.get("formato", 0)) != FORMATO:
+            raise ValueError(f"índice de detalles de otro formato ({meta.get('formato')})")
+        self.volcado, self.discos = meta["volcado"], int(meta["discos"])
+
+    @classmethod
+    def abrir(cls, camino: str | None) -> "Detalles | None":
+        if not camino or not os.path.exists(camino):
+            return None
+        try:
+            return cls(camino)
+        except (sqlite3.Error, ValueError, KeyError) as e:
+            print(f"  (índice de detalles no usable: {type(e).__name__}: {e})", flush=True)
+            return None
+
+    def de(self, rg: str) -> dict | None:
+        try:
+            clave = bytes.fromhex(rg.replace("-", ""))
+        except ValueError:
+            return None
+        with self._candado:
+            f = self._db.execute("SELECT v FROM detalle WHERE rg = ?", (clave,)).fetchone()
+        return {**{k: type(v)() if isinstance(v, (list, dict)) else v for k, v in self.VACIO.items()}, **json.loads(zlib.decompress(f[0]))} if f else None
+
+
+def bajar(nav, url: str, tablas, carpeta: str) -> None:
+    """Descomprime al vuelo y guarda solo esas tablas. `lbzip2` usa todos los núcleos (7 min para 8 GB; con `bzip2`, uno solo, unas cuatro veces más)."""
+    r = nav.flujo(url)
+    descomprimir = subprocess.Popen([shutil.which("lbzip2") or "bzip2", "-dc"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    sacar = subprocess.Popen(["tar", "x", "-C", carpeta, "--strip-components=1", *(f"mbdump/{t}" for t in tablas)], stdin=descomprimir.stdout)
+    descomprimir.stdout.close()
+    try:
+        shutil.copyfileobj(r.raw, descomprimir.stdin, 1 << 20)
+    finally:
+        r.close()
+        descomprimir.stdin.close()
+        fin = (sacar.wait(), descomprimir.wait())
+    if any(fin):
+        raise OSError(f"{url}: descarga o descompresión incompleta (tar {fin[0]}, bzip2 {fin[1]})")
+
+
+def gids_del_indice(camino: str) -> set[str]:
+    """Los discos del índice semanal (`volcado_mb`): álbumes y EP desde `volcados.desde_anio`."""
+    with gzip.open(camino, "rt", encoding="utf-8") as f:
+        return {json.loads(ln)["id"] for ln in f if ln.strip()}
+
+
+def main(args: list[str]) -> int:
+    config = cargar_config()
+    c = config["volcados"]["detalles"]
+    ultima = lambda nav: nav.get(c["base"] + "LATEST", usar_cache=False).texto.strip()
+    if args[:1] == ["ultimo"]:
+        from .http import Navegador
+        print(ultima(Navegador(config, RAIZ)))
+        return 0
+    destino, t = ruta(config["rutas"]["indice_detalles_mb"]), time.time()
+    gids = gids_del_indice(ruta(config["enriquecimiento"]["musicbrainz_indice"]))
+    carpeta = next((a.split("=", 1)[1] for a in args if a.startswith("--carpeta=")), None)
+    if carpeta:
+        n = escribir(leer(carpeta, gids), destino, "local", int(c.get("minimo", 1)))
+    else:
+        from .http import Navegador
+        nav = Navegador(config, RAIZ)
+        ultimo = ultima(nav)
+        with tempfile.TemporaryDirectory(dir=os.environ.get("RUNNER_TEMP")) as tmp:
+            bajar(nav, f"{c['base']}{ultimo}/mbdump-cover-art-archive.tar.bz2", TABLAS_PORTADA, tmp)
+            bajar(nav, f"{c['base']}{ultimo}/mbdump.tar.bz2", TABLAS, tmp)
+            print(f"tablas sacadas en {time.time() - t:.0f} s", flush=True)
+            n = escribir(leer(tmp, gids), destino, ultimo, int(c.get("minimo", 1)))
+    print(f"Detalles listos: {n} de {len(gids)} discos, {os.path.getsize(destino) / 1e6:.0f} MB, {time.time() - t:.0f} s", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

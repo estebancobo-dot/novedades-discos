@@ -249,6 +249,31 @@ def _unir_variantes(discos: list[dict], umbral: float, dias: int, dias_identico:
     return [d for d in lista if d is not None], uniones
 
 
+def _unir_artista_con_errata(discos: list[dict], dias: int = 7, parecido: float = 0.83) -> tuple[list[dict], int]:
+    """N9.656: una fuente escribió mal el artista («Hoverii», «Victorious», «Angel Du$t», «THORBJORN RISAGER»): el mismo título, la misma semana y el nombre
+    casi igual, o el corto es el principio del largo («Eximperitus»). Medido el 24-dic: 20 parejas en el catálogo, miradas una a una, y las 20 eran el mismo disco."""
+    lista, por_titulo, uniones = list(discos), defaultdict(list), 0
+    for i, d in enumerate(lista):
+        t = canon(d.get("titulo")).replace(" ", "")
+        if len(t) >= 4 and not t.startswith("untitled"):
+            por_titulo[t].append(i)
+    for grupo in por_titulo.values():
+        for n, i in enumerate(grupo):
+            for j in grupo[:n]:
+                a, b = lista[i], lista[j]
+                if a is None or b is None or a.get("mbid") and b.get("mbid"):
+                    continue
+                fa, fb = _fecha(a.get("fecha")), _fecha(b.get("fecha"))
+                x, y = sorted((normalizar(d.get("artista")).replace(" ", "") for d in (a, b)), key=len)
+                if not fa or not fb or abs((fa - fb).days) > dias or len(x) < 4:
+                    continue
+                if similitud(x, y) >= parecido or len(x) >= 8 and y.startswith(x):
+                    lista[j], lista[i] = fusionar(b, a), None
+                    uniones += 1
+                    break
+    return [d for d in lista if d is not None], uniones
+
+
 def _solo_resenas_posterior(d: dict, q: dict, fa, fb) -> bool:
     """Uno de los dos solo viene de reseñas (sin MusicBrainz ni listados) y es posterior al otro: su fecha es la de la
     reseña, no la de salida («Wheel of Time – Asymmetry»: salió el 12-nov-2025 y una reseña de ago-2026 lo cuenta)."""
@@ -355,7 +380,8 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
                 quedan.append(d)
         salida.extend(quedan)
     salida, mas = _unir_variantes(salida, umbral, dias, dias_identico, dias_subtitulo, equivalentes)
-    return salida, uniones + mas
+    salida, erratas = _unir_artista_con_errata(salida)
+    return salida, uniones + mas + erratas
 
 
 def ids_unicos(discos: list[dict]) -> list[dict]:

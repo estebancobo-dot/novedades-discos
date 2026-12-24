@@ -40,7 +40,8 @@ macros:
   # Título entre comillas (curvas, rectas, simples o dobles); admite apóstrofos dentro.
   T: '(?:“(?P<titulo>[^”\n]+)”|‘(?P<titulo_2>(?:[^’\n]|’(?=[a-zA-Z]))+)’|"(?P<titulo_3>[^"\n]+)"|''(?P<titulo_4>(?:[^''\n]|''(?=[a-zA-Z]))+)'')'
   ART: '(?P<artista>[^:“"‘\n]+?)'
-  VERBO: '(?:announces?|unveils?|reveals?|readies|confirms?|details?|shares?|releases?|drops?|launch(?:es)?|unleash(?:es)?|premieres?|debuts?|returns?\s+with|previews?|streams?|sets?|plots?|teases?)'
+  # N9.656: «X to release…» y «X surprise release…» sin colar esas palabras en el nombre; y «X’s debut album…» no es una frase con verbo
+  VERBO: '(?:(?:to|will|surprise)\s+)?(?<![''’]s )(?:announces?|unveils?|reveals?|readies|confirms?|details?|shares?|releases?|drops?|launch(?:es)?|unleash(?:es)?|premieres?|debuts?|returns?\s+with|previews?|streams?|sets?|plots?|teases?)'
 
 # ---- Patrones compartidos (se reutilizan con *nombre) ----
 patrones_noticias: &noticias
@@ -412,6 +413,8 @@ fuentes:
   patrones: *noticias
 
 - id: metalplanet
+  activa: false
+  nota: "pidió verificación el 22-dic a la sexta página y el 24-dic respondió 403: no se insiste (regla del usuario). Lo ya leído se conserva"
   nombre: Metal Planet Music
   web: https://metalplanetmusic.com
   familia: hardrock
@@ -420,11 +423,10 @@ fuentes:
   lector: wp_rest
   urls: [https://metalplanetmusic.com/wp-json/wp/v2/posts]
   # 12-dic: REST de WordPress en lugar de feed/?paged=N (comprobado en vivo: JSON 200, robots.txt lo permite, `after=2025-01-01` filtra la ventana)
-  wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # F1-17: 2.276 entradas desde 2025 ≈ 23 peticiones
+  wp_rest: {per_page: 100, max_paginas: 60, categorias_nombre: [Albums, EPs], despues: "2025-01-01"}
   filtro: '(?i)^(album|ep) review'
   patrones:
     - '(?i)^(?P<tipo>Album|EP) Review\s*:\s*(?P<artista>.+?)\s+[–:-]\s+(?:{{T}}|(?P<titulo_5>[^(\n]+?))\s*(?:\((?P<extra>[^)]*)\))?\s*$'
-  nota: *nota_10
 
 - id: rockandbluesmuse
   activa: false
@@ -713,7 +715,7 @@ fuentes:
   lector: rss
   urls: [https://www.side-line.com/feed/]
   paginacion: {plantilla: "https://www.side-line.com/feed/?paged={n}", desde: 2, hasta: 120}      # se para sola al llegar a la ventana (la 77 en dic-2026)
-  excluir: '(?i)reissue|re-?release|remaster|anniversary|for the first time|remix|\bsingle\b|\bEP\b|interview|birthday|tour|festival|lineup'
+  excluir: '(?i)reissue|re-?release|remaster|anniversary|for the first time|remix|\brepress\b|\b(?:single|EP)\b(?!.*\balbum\b)|interview|birthday|tour|festival|lineup'
   patrones:
     # "Maciek Szymczuk – Gandobendy (Digital/CD Album – Zoharum)"
     - '^(?P<artista>[^–\n]+?)\s+–\s+(?P<titulo>.+?)\s+\((?P<tipo>[^()]*\bAlbum\b[^()]*?)\s+–\s+(?P<sello>[^()]+)\)\s*$'
@@ -821,7 +823,7 @@ fuentes:
   lector: wp_rest
   urls: [https://www.psychedelicbabymag.com/wp-json/wp/v2/posts]
   wp_rest: {per_page: 100, max_paginas: 60, despues: "2025-01-01"}      # N9.402: 1.483 entradas desde 2025 = 15 peticiones (por el feed eran 50 min, a 20 s cada una)
-  excluir: '(?i)reissue|re-?release|anniversary|interview|episode|\bEP\b|single|compilation'
+  excluir: '(?i)reissue|re-?release|anniversary|interview|episode|\b(?:EP|single)\b(?!.*\balbum\b)|compilation'
   patrones:
     - '(?i)^{{ART}}\s+{{VERBO}}\b[^“"‘\n]*?\b(?:album|LP|record|full-length)\b[,:]?\s*{{T}}'
     - '(?i)^{{ART}}\s+{{VERBO}}\s+{{T}}\s*(?:new\s+|debut\s+|studio\s+)*(?:album|LP|record)\b'
@@ -842,6 +844,70 @@ fuentes:
     - '(?i)^{{ART}}\s+{{VERBO}}\b[^“"‘\n]*?\b(?:album|LP|record|full-length)\b[,:]?\s*{{T}}'
     - '(?i)^{{ART}}\s+{{VERBO}}\s+{{T}}\s*(?:new\s+|debut\s+|studio\s+)*(?:album|LP|record)\b'
     - '(?i)^{{ART}}\s+(?:share|unveil|drop|release|launch|unleash|premiere|debut|reveal|stream|issue)s?\b.*?\b(?:from|ahead\s+of)\s+(?:the\s+|their\s+|his\s+|her\s+)?(?:upcoming|forthcoming|new|debut|latest|next)\s+(?:\w+\s+)?(?:album|record|LP)\s+{{T}}'
+
+# ============================================================ REVISTAS NUEVAS (24-dic-2026, mensaje 565)
+# Probadas 50 webs que no leíamos: 19 no dejan entrar a programas y otras no tienen lista de entradas. Estas cuatro sí (la primera, apagada: había pedido verificación el 22-dic), y sus reseñas de 2026 tocan
+# discos nuestros que no tenían ninguna (106, 92, 33 y 15 contando desde enero de 2025). Motivo de cada descartada: data/fuentes_candidatas.yaml.
+- id: maximumvolume
+  activa: false
+  nota: "pidió verificación el 22-dic; el 24-dic respondió bien (902 reseñas desde 2025), pero no se insiste sin el permiso del usuario"
+  nombre: Maximum Volume Music
+  web: https://maximumvolumemusic.com
+  titulares_en_mayusculas: true      # «THE HEART WANTS…» se enseña «The Heart Wants…» si ninguna otra fuente lo escribe de otra forma
+  familia: hardrock
+  rol: resena
+  mixta: true
+  lector: wp_rest
+  urls: [https://maximumvolumemusic.com/wp-json/wp/v2/posts]
+  wp_rest: {per_page: 100, max_paginas: 30, categorias_nombre: [Reviews], despues: "2025-01-01", imagen_destacada: false}
+  filtro: '^(?:REVIEW|ONES WE MISSED)\b'
+  excluir: '(?i)anniversary|deluxe|re-?issue|remaster|box ?set|\bEP\b'
+  patrones:
+    # "REVIEW: LION’S SHARE – INFERNO (2026)" y "ONES WE MISSED 2026: ACID REIGN – DAZE OF THE WEEK"; el año entre paréntesis es el del disco
+    - '^(?:REVIEW|ONES WE MISSED(?: 20\d\d)?)\s*:\s*(?P<artista>[^–\n]+?)\s+[–-]\s+(?P<titulo>[^\n(]+?)\s*(?:\(20(?:2[5-9]|[3-9]\d)\))?\s*$'
+
+- id: razorsedge
+  nombre: The Razor’s Edge (metal)
+  web: https://therazorsedge.rocks
+  familia: metal
+  rol: resena
+  lector: wp_rest
+  urls: [https://therazorsedge.rocks/wp-json/wp/v2/posts]
+  wp_rest: {per_page: 100, max_paginas: 30, categorias_nombre: [Album Reviews], despues: "2025-01-01", imagen_destacada: false}
+  filtro: '^Album Review'
+  excluir: '(?i)anniversary|deluxe|re-?issue|remaster|box ?set'
+  # firma: siempre nombre y apellido (con tres palabras se comía el principio de la frase); la letra inicial decorada no viene en el texto («’ll freely admit…»)
+  frase_quitar: '^Album Review:.{3,120}?Reviewed by \S+ \S+ (?:[’''][a-z][^.!?]*[.!?] )?'
+  patrones:
+    - '^Album Review:\s*(?P<artista>[^–\n]+?)\s+[–-]\s+(?P<titulo>[^\n]+?)\s*$'
+
+- id: atthebarrier
+  nombre: At The Barrier
+  web: https://atthebarrier.com
+  familia: todas
+  rol: resena
+  mixta: true
+  lector: wp_rest
+  urls: [https://atthebarrier.com/wp-json/wp/v2/posts]
+  wp_rest: {per_page: 100, max_paginas: 30, categorias_nombre: [Album Review], despues: "2025-01-01", imagen_destacada: false}
+  filtro: 'Album Review\s*$'
+  excluir: '(?i)anniversary|deluxe|re-?issue|remaster|box ?set|greatest hits|^quick takes|live album'
+  patrones:
+    - '^(?P<artista>[^–\n]+?)\s+[–-]\s+(?P<titulo>[^\n]+?)\s*:\s*(?:Mini )?Album Review\s*$'
+
+- id: rocknload
+  nombre: RocknLoad Magazine
+  web: https://rocknloadmag.com
+  familia: hardrock
+  rol: resena
+  mixta: true
+  lector: wp_rest
+  urls: [https://rocknloadmag.com/wp-json/wp/v2/posts]
+  wp_rest: {per_page: 100, max_paginas: 10, categorias_nombre: [Album Review], despues: "2025-01-01", imagen_destacada: false}
+  excluir: '(?i)anniversary|deluxe|re-?issue|remaster|box ?set'
+  frase_quitar: '^\d{1,2}\s*(?=[A-Z“‘"])'      # el texto empieza por la nota suelta
+  patrones:
+    - '(?i)^(?P<artista>[^/\n]+?)\s*//\s*(?P<titulo>[^/\n]+?)\s*//\s*album review\s*$'
 
 # ============================================================ RADAR DE ARTISTAS
 # Idea de Thrasher2020/home-assistant-upcoming-music-releases: todos los álbumes de
@@ -889,14 +955,22 @@ fuentes:
   lector: radar_deezer
   fecha_es: lanzamiento
   dias_adelante: 180
-  max_artistas: 6000            # todos los conocidos (antes 1000 por orden alfabético: de la mitad en adelante no se miraban)
+  # N9.652 (24-dic): se cortaba la lista por orden alfabético antes de ordenar por lo más antiguo: de 13.278 artistas solo se miraban 6.000, hasta la K.
+  # Muestra de 173 artistas: 62 álbumes que no teníamos; 42 eran de aficionados que solo están en Deezer y 20 de artistas que nombra alguna revista,
+  # calendario o lista. Se pregunta solo por estos (unos 9.800): la vuelta entera cabe en 2 o 3 cargas.
+  max_artistas: 20000
+  solo_con_apoyo: true
+  ventana_entera: true          # acepta los discos de todos los años del catálogo: entre dos visitas a un artista pasan semanas
+  dias_entre_consultas: 5
+  sin_ficha_dias: 90            # quien no está en Deezer se vuelve a buscar pasado este tiempo
+  homonimos_max: 3              # con varios del mismo nombre, cuántos se miran para dar con el que tiene un disco nuestro
   # 30-nov: también los "artistas relacionados" de Deezer que salen relacionados con al menos 2 de los nuestros
   # (Caitlyn Smith – Peace in My Mind no lo nombraba ninguna fuente; Deezer la relaciona con Kacey Musgraves y otros)
-  vecinos: {activo: true, min_coincidencias: 2, max: 6000, refrescar_dias: 30}   # 6-dic: con 3000 se cortaba entre los de 3 coincidencias (Caitlyn Smith)
+  vecinos: {activo: true, min_coincidencias: 3, max: 6000, refrescar_dias: 30}   # 24-dic: 3 de todos los guardados (antes 2 de los mirados ese día) · 6-dic: con 3000 se cortaba entre los de 3 coincidencias (Caitlyn Smith)
   # N9.103-1.5 (13-dic): ~11.262 peticiones por carga → tope. Los artistas sin álbum en la ventana se recuerdan `sin_novedades_dias` (no se
   # vuelven a preguntar); con el tope agotado se sigue en la carga siguiente por los artistas consultados hace más.
   hilos: 4                      # N9.401: a la vez; el ritmo (4 por segundo como mucho) no cambia
-  presupuesto_peticiones: 4000
+  presupuesto_peticiones: 8000  # unos 33 min a 4 por segundo, a la vez que las demás fuentes
   presupuesto_fraccion_artistas: 0.75   # el resto del presupuesto es para los discos de los vecinos
   sin_novedades_dias: 14
 

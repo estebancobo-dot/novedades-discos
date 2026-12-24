@@ -27,7 +27,7 @@ on:
         type: string
         default: "0"
       fases:
-        description: "Opcional: solo estas fases, separadas por comas (p. ej. mapear,clasificar_2,web). Vacío = todas"
+        description: "Opcional: solo estas fases, separadas por comas (p. ej. mapear,clasificar_2,web); con un menos delante, todas menos esas (-recoger). Vacío = todas"
         type: string
         default: ""
       solo:
@@ -110,6 +110,13 @@ jobs:
           path: data/cache/volcado_mb.jsonl.gz
           key: volcado-mb-no-existe
           restore-keys: volcado-mb-
+      # N9.653: detalles de cada disco sacados de la copia completa de MusicBrainz (volcados.yml); si no existe, se preguntan a la API.
+      - name: Recuperar los detalles de la copia de MusicBrainz (si existen)
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        with:
+          path: data/cache/volcado_detalles.db
+          key: volcado-detalles-no-existe
+          restore-keys: volcado-detalles-
       # N9.312: índice de artistas del volcado (fichas y discografías de nuestros artistas); si no existe, `artistas` usa la API.
       - name: Recuperar el índice de artistas del volcado (si existe)
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
@@ -397,6 +404,13 @@ jobs:
           path: data/cache/volcado_mb.jsonl.gz
           key: volcado-mb-no-existe
           restore-keys: volcado-mb-
+      # N9.653: detalles de cada disco sacados de la copia completa de MusicBrainz (volcados.yml); si no existe, se preguntan a la API.
+      - name: Recuperar los detalles de la copia de MusicBrainz (si existen)
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        with:
+          path: data/cache/volcado_detalles.db
+          key: volcado-detalles-no-existe
+          restore-keys: volcado-detalles-
       - name: Prueba de humo (todas las fases)
         env:
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}

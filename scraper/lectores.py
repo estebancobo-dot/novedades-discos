@@ -1018,7 +1018,7 @@ def leer_fuente(nav: Navegador, cfg: dict, hoy: dt.date, desde: dt.date | None =
             res = LECTORES[cfg["lector"]](nav, cfg, hoy, desde)
         if not res.items and cfg["lector"] != "sonda":
             # F1-37: «vacía» = la web no dio nada que leer; «sin_novedades» = dio entradas y ninguna encajó con los patrones
-            res.estado = "sin_novedades" if res.leidas else "vacia"
+            res.estado = "sin_novedades" if res.leidas or res.anteriores else "vacia"      # un sello que no saca nada estas semanas no está vacío
         elif res.aviso and res.estado == "ok":      # F1-28: lee, pero algo cambió en la página
             res.estado = "aviso"
             res.detalle = (res.detalle + " AVISO: " + res.aviso).strip()

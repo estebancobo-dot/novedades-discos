@@ -44,7 +44,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 - Una carga a medias se puede reanudar durante 7 días desde la última reanudación.
 - «Hecha» significa solo que el estado lo dice. No hay huella: si cambia el código entre pasadas, lo ya hecho no se repite (pendiente en N9.477).
 
-- **Saltarse una fase** (analizado el 24-dic, N9.651): se nombran las que sí se quieren con `fases=` (las demás se dan por hechas y se usa lo guardado); en la línea de órdenes, `--desde=` sigue desde una. `modo=recalcular` son las 7 fases que no salen a internet a leer revistas. No hay «todas menos una» (N9.655).
+- **Saltarse una fase** (analizado el 24-dic, N9.651): se nombran las que sí se quieren con `fases=` (las demás se dan por hechas y se usa lo guardado); en la línea de órdenes, `--desde=` sigue desde una. `modo=recalcular` son las 7 fases que no salen a internet a leer revistas. Todas menos una: `fases=-portadas` (N9.655).
 
 ### Cortes y reanudación (`scraper/punto_control.py`)
 1. GitHub corta un trabajo a las 6 h; el nuestro tiene 355 min y la carga se para sola a los 310 (`persistencia.limite_carga_min`).
@@ -64,7 +64,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | Candidatos | `data/candidatos/AAAA-MM.jsonl.gz` en `datos` (32 ficheros) | sí |
 | Lo consultado a MusicBrainz | `data/novedades.db` (SQLite, valores comprimidos) en `datos` | sí |
 | Páginas y lecturas de fuentes | `data/cache/http/almacen.db` y `data/cache/lecturas`, un solo tar.zst en la caché de Actions | sí, 7 días sin uso y tope de 10 GB |
-| Índices del volcado de MusicBrainz | caché de Actions (`volcado-mb-f2-*`, `volcado-artistas-*`) | sí, igual |
+| Índices de MusicBrainz | caché de Actions (`volcado-mb-f2-*`, `volcado-artistas-*`, `volcado-detalles-*`) | sí, igual |
 | Tablas de discos, candidatos y descartados | `data/almacen_datos.db` | **no**: se rehace desde los JSON en cada máquina |
 | Web generada | `site/` en `datos`; se vuelve a generar al publicar | sí |
 
