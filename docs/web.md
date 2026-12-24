@@ -20,7 +20,7 @@ servidor: lo personal se guarda en el propio navegador (`localStorage`, prefijo 
 | `09-novedades-artistas.js` | Avisos (datos antiguos, discos nuevos de tus artistas), pegar una lista de artistas |
 | `site/sw.js` | Caché en el móvil (versión 21) |
 
-Los 9 ficheros son scripts normales con `defer` y comparten variables globales: el orden importa (no son módulos). JS 78 KB y CSS 21 KB comprimidos.
+Los 9 ficheros son scripts normales con `defer` y comparten variables globales: el orden importa (no son módulos). Al publicar, `scripts/comprimir_codigo.sh` (esbuild) les quita comentarios: 146 → 93 KB.
 
 ### Datos que pide (22-dic: 18.362 discos)
 - `data/inicio.json`: 1.497 discos, 133 KB comprimido (tope 150, X160). `inicio_resto.json`: el resto de los primeros meses.
