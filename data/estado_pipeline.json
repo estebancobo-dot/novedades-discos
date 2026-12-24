@@ -967,10 +967,14 @@
    "cache_nuevos": 1
   },
   "sellos": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-24T14:59:27+00:00",
-   "segundos": 0,
-   "estimado_seg": 394
+   "segundos": 3,
+   "estimado_seg": 394,
+   "fin": "2026-12-24T14:59:32+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -99.2,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
