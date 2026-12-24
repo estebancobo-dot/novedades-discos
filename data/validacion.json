@@ -1,11 +1,11 @@
 {
- "fecha": "2026-12-23T17:00:26+00:00",
+ "fecha": "2026-12-24T05:56:11+00:00",
  "capas": {
   "alcance": {
    "ok": 1
   },
   "clasificacion": {
-   "ok": 10,
+   "ok": 8,
    "aviso": 1
   },
   "datos": {
@@ -18,10 +18,10 @@
    "aviso": 1
   },
   "estudio": {
-   "ok": 2
+   "ok": 1
   },
   "fuentes": {
-   "ok": 20,
+   "ok": 16,
    "aviso": 1
   },
   "informe": {
@@ -31,9 +31,10 @@
    "ok": 3
   },
   "procesos": {
-   "ok": 22,
+   "ok": 16,
    "sin_comprobar": 2,
-   "aviso": 3
+   "aviso": 4,
+   "fallo": 1
   },
   "publicacion": {
    "ok": 1
@@ -43,10 +44,10 @@
    "aviso": 1
   },
   "validacion": {
-   "ok": 5
+   "ok": 3
   },
   "web": {
-   "ok": 274,
+   "ok": 270,
    "sin_comprobar": 1
   }
  },
@@ -74,7 +75,7 @@
   "R3": {
    "estado": "ok",
    "capa": "descubrimiento",
-   "texto": "\"Mejor que el mercado\" frente a AOTY (más discos, antes, subgénero correcto) y decirlo si no se logra",
+   "texto": "«Mejor que el mercado» frente a AOTY (más discos, antes, subgénero correcto), auditoría de «¿perdemos discos?» en cada carga, y decirlo si no se logra",
    "comprobaciones": [
     "descubrimiento_referencias"
    ],
@@ -135,7 +136,7 @@
   "R8": {
    "estado": "ok",
    "capa": "clasificacion",
-   "texto": "Taxonomía cerrada del usuario con alias",
+   "texto": "Taxonomía cerrada del usuario con alias: nunca crear subgéneros, solo proponerlos en el informe. Subgéneros \"frontera\" (country-blues, southern-gospel, heartland-rock; melodic-metal, power-metal, soft-rock): se etiquetan pero no son el foco. Desde el 5-dic-2026 (géneros pensados para discos, R48) todas las familias son foco y esos estilos están dentro de Blues acústico, Americana, Heavy y power metal y AOR; la regla sigue en el código por si vuelve a haber frontera",
    "comprobaciones": [
     "taxonomia_valida"
    ],
@@ -159,16 +160,6 @@
    "texto": "Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv",
    "comprobaciones": [
     "mapeo_sin_pendientes"
-   ],
-   "severidad": "vigila",
-   "fase_duena": "clasificar"
-  },
-  "R11": {
-   "estado": "ok",
-   "capa": "clasificacion",
-   "texto": "Nunca crear subgéneros; proponerlos en el informe",
-   "comprobaciones": [
-    "taxonomia_valida"
    ],
    "severidad": "vigila",
    "fase_duena": "clasificar"
@@ -198,7 +189,7 @@
   "R14": {
    "estado": "ok",
    "capa": "fuentes",
-   "texto": "Verificar cada fuente propuesta",
+   "texto": "Usar todas las fuentes posibles y verificar cada una: prensa, listados y sellos concretos, y las de r/Music (Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMusic, AOTY)",
    "comprobaciones": [
     "fuentes_estado"
    ],
@@ -211,16 +202,6 @@
    "texto": "5 fuentes extra por familia",
    "comprobaciones": [
     "fuentes_por_familia"
-   ],
-   "severidad": "vigila",
-   "fase_duena": "recoger"
-  },
-  "R16": {
-   "estado": "ok",
-   "capa": "fuentes",
-   "texto": "Usar todas las fuentes posibles",
-   "comprobaciones": [
-    "fuentes_estado"
    ],
    "severidad": "vigila",
    "fase_duena": "recoger"
@@ -329,7 +310,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 18
+   "rojo_seguidas": 19
   },
   "R27": {
    "estado": "ok",
@@ -398,7 +379,7 @@
   "R33": {
    "estado": "ok",
    "capa": "estudio",
-   "texto": "Estudio de las funciones de AOTY, RYM, Metacritic, AllMusic",
+   "texto": "Estudio repetible del estado del arte: funciones de AOTY, RYM, Metacritic y AllMusic, y comparación lado a lado con New Music Tracker en las mismas pantallas",
    "comprobaciones": [
     "estudio_repetible"
    ],
@@ -416,7 +397,7 @@
   "R35": {
    "estado": "ok",
    "capa": "procesos",
-   "texto": "Action semanal",
+   "texto": "Recogida automática: los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días)",
    "comprobaciones": [
     "datos_al_dia"
    ],
@@ -435,9 +416,9 @@
    "fase_duena": "orquestacion"
   },
   "R37": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "procesos",
-   "texto": "Persistencia, tolerancia a fallos, reanudar",
+   "texto": "Persistencia, tolerancia a fallos y reanudar. El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación",
    "comprobaciones": [
     "ejecucion_sin_parar"
    ],
@@ -457,7 +438,7 @@
   "R39": {
    "estado": "ok",
    "capa": "web",
-   "texto": "Rendimiento",
+   "texto": "Rendimiento móvil ≥ 90",
    "comprobaciones": [
     "rendimiento_movil"
    ],
@@ -482,16 +463,6 @@
    "severidad": "info",
    "fase_duena": "informe"
   },
-  "M2": {
-   "estado": "ok",
-   "capa": "clasificacion",
-   "texto": "Subgéneros \"frontera\" (country-blues, southern-gospel, heartland-rock; melodic-metal, power-metal, soft-rock): se etiquetan pero no son el foco. Desde el 5-dic-2026 (géneros pensados para discos, R48) todas las familias son foco y esos estilos están dentro de Blues acústico, Americana, Heavy y power metal y AOR; la regla sigue en el código por si vuelve a haber frontera",
-   "comprobaciones": [
-    "taxonomia_valida"
-   ],
-   "severidad": "vigila",
-   "fase_duena": "clasificar"
-  },
   "M3": {
    "estado": "ok",
    "capa": "clasificacion",
@@ -502,35 +473,16 @@
    "severidad": "vigila",
    "fase_duena": "clasificar"
   },
-  "M4": {
-   "estado": "ok",
-   "capa": "fuentes",
-   "texto": "Fuentes concretas de prensa, listados y sellos",
-   "comprobaciones": [
-    "fuentes_estado"
-   ],
-   "severidad": "vigila",
-   "fase_duena": "recoger"
-  },
   "M5": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "procesos",
    "texto": "Preguntas y explicaciones no técnicas",
    "comprobaciones": [
     "sin_jerga"
    ],
    "severidad": "vigila",
-   "fase_duena": "orquestacion"
-  },
-  "M6": {
-   "estado": "ok",
-   "capa": "fuentes",
-   "texto": "Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMusic, AOTY",
-   "comprobaciones": [
-    "fuentes_estado"
-   ],
-   "severidad": "vigila",
-   "fase_duena": "recoger"
+   "fase_duena": "orquestacion",
+   "rojo_seguidas": 1
   },
   "M7": {
    "estado": "ok",
@@ -552,16 +504,6 @@
    "severidad": "vigila",
    "fase_duena": "recoger"
   },
-  "M9": {
-   "estado": "ok",
-   "capa": "fuentes",
-   "texto": "Pruebas de concepto saltándose Cloudflare",
-   "comprobaciones": [
-    "bloqueos_respetados"
-   ],
-   "severidad": "vigila",
-   "fase_duena": "recoger"
-  },
   "M10": {
    "estado": "ok",
    "capa": "fuentes",
@@ -571,16 +513,6 @@
    ],
    "severidad": "vigila",
    "fase_duena": "recoger"
-  },
-  "M11": {
-   "estado": "ok",
-   "capa": "estudio",
-   "texto": "New Music Tracker",
-   "comprobaciones": [
-    "estudio_repetible"
-   ],
-   "severidad": "vigila",
-   "fase_duena": "estado_del_arte"
   },
   "A1": {
    "estado": "ok",
@@ -705,7 +637,7 @@
   "B2": {
    "estado": "ok",
    "capa": "web",
-   "texto": "Título del disco (letra con remate) y artista debajo, sin repetir el nombre",
+   "texto": "Título del disco (con la letra del estilo elegido) y artista debajo, sin repetir el nombre",
    "comprobaciones": [
     "web:B2"
    ],
@@ -755,7 +687,7 @@
   "B7": {
    "estado": "ok",
    "capa": "web",
-   "texto": "Guardar con un toque",
+   "texto": "Guardar con un toque para escuchar luego",
    "comprobaciones": [
     "web:mi_lista"
    ],
@@ -816,7 +748,7 @@
   "C6": {
    "estado": "ok",
    "capa": "web",
-   "texto": "Acciones: Escuchar luego · Escuchado · Favorito",
+   "texto": "Acciones y sus listas: Escuchar luego · Escuchado · Favorito",
    "comprobaciones": [
     "web:C6"
    ],
@@ -1017,7 +949,7 @@
   "E2": {
    "estado": "ok",
    "capa": "web",
-   "texto": "Familia (chips) y subgénero dentro",
+   "texto": "Familia (chips) y subgénero dentro, contador de resultados y «cargar más»",
    "comprobaciones": [
     "web:filtros"
    ],
@@ -1052,16 +984,6 @@
     "web:E5"
    ],
    "severidad": "bloquea",
-   "fase_duena": "web"
-  },
-  "E6": {
-   "estado": "ok",
-   "capa": "web",
-   "texto": "Contador de resultados y \"cargar más\"",
-   "comprobaciones": [
-    "web:filtros"
-   ],
-   "severidad": "vigila",
    "fase_duena": "web"
   },
   "E7": {
@@ -1185,36 +1107,6 @@
    "severidad": "bloquea",
    "fase_duena": "web"
   },
-  "G1": {
-   "estado": "ok",
-   "capa": "web",
-   "texto": "Escuchar luego",
-   "comprobaciones": [
-    "web:mi_lista"
-   ],
-   "severidad": "vigila",
-   "fase_duena": "web"
-  },
-  "G2": {
-   "estado": "ok",
-   "capa": "web",
-   "texto": "Escuchados",
-   "comprobaciones": [
-    "web:C6"
-   ],
-   "severidad": "bloquea",
-   "fase_duena": "web"
-  },
-  "G3": {
-   "estado": "ok",
-   "capa": "web",
-   "texto": "Favoritos",
-   "comprobaciones": [
-    "web:C6"
-   ],
-   "severidad": "bloquea",
-   "fase_duena": "web"
-  },
   "G4": {
    "estado": "ok",
    "capa": "web",
@@ -1238,7 +1130,7 @@
   "I1": {
    "estado": "ok",
    "capa": "web",
-   "texto": "Títulos con letra con remate; datos con letra sin remate",
+   "texto": "Títulos con la letra propia del estilo elegido (con remate en Vinilo; mensaje 530: elegir entre estilos); datos con letra sin remate",
    "comprobaciones": [
     "web:I1"
    ],
@@ -1377,32 +1269,12 @@
    "severidad": "vigila",
    "fase_duena": "validar"
   },
-  "K3": {
-   "estado": "ok",
-   "capa": "validacion",
-   "texto": "Comparación lado a lado con NMT en las mismas pantallas",
-   "comprobaciones": [
-    "estudio_repetible"
-   ],
-   "severidad": "vigila",
-   "fase_duena": "validar"
-  },
   "K4": {
    "estado": "ok",
    "capa": "validacion",
    "texto": "Accesibilidad WCAG 2.1 AA",
    "comprobaciones": [
     "web:accesibilidad"
-   ],
-   "severidad": "vigila",
-   "fase_duena": "validar"
-  },
-  "K5": {
-   "estado": "ok",
-   "capa": "validacion",
-   "texto": "Rendimiento móvil ≥ 90",
-   "comprobaciones": [
-    "rendimiento_movil"
    ],
    "severidad": "vigila",
    "fase_duena": "validar"
@@ -1417,26 +1289,6 @@
    "severidad": "bloquea",
    "fase_duena": "orquestacion"
   },
-  "P2": {
-   "estado": "ok",
-   "capa": "procesos",
-   "texto": "Recogida semanal automática",
-   "comprobaciones": [
-    "datos_al_dia"
-   ],
-   "severidad": "vigila",
-   "fase_duena": "orquestacion"
-  },
-  "P3": {
-   "estado": "ok",
-   "capa": "procesos",
-   "texto": "Auditoría \"¿perdemos discos?\" cada semana",
-   "comprobaciones": [
-    "descubrimiento_referencias"
-   ],
-   "severidad": "vigila",
-   "fase_duena": "orquestacion"
-  },
   "P4": {
    "estado": "aviso",
    "capa": "procesos",
@@ -1445,16 +1297,6 @@
     "descartes_con_resenas",
     "descartes_revisados_sin_publicar",
     "registros_danados"
-   ],
-   "severidad": "vigila",
-   "fase_duena": "orquestacion"
-  },
-  "P5": {
-   "estado": "ok",
-   "capa": "procesos",
-   "texto": "Estudio del estado del arte repetible",
-   "comprobaciones": [
-    "estudio_repetible"
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion"
@@ -1472,7 +1314,7 @@
   "P6": {
    "estado": "ok",
    "capa": "procesos",
-   "texto": "Webs que bloquean (AOTY, RYM, AllMusic)",
+   "texto": "Webs que bloquean (AOTY, RYM, AllMusic): no se salta el bloqueo; las pruebas saltándose Cloudflare se rechazaron",
    "comprobaciones": [
     "bloqueos_respetados"
    ],
@@ -1827,7 +1669,7 @@
    "capa": "procesos",
    "texto": "Saber en todo momento, sin preguntar a la sesión, qué % está hecho, qué está en marcha, qué falta y cuántos días (docs/estado.md, escrito solo por el proceso y la validación)",
    "comprobaciones": [
-    "prueba:tests/test_web_y_fases.py::test_estado_del_proyecto_suma_lo_que_falta"
+    "prueba:tests/test_estado.py::test_estado_del_proyecto_suma_lo_que_falta"
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion"
@@ -1908,26 +1750,6 @@
    "texto": "Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de Actions como un solo fichero comprimido",
    "comprobaciones": [
     "cache_fuera_de_git"
-   ],
-   "severidad": "vigila",
-   "fase_duena": "orquestacion"
-  },
-  "P14": {
-   "estado": "ok",
-   "capa": "procesos",
-   "texto": "El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación",
-   "comprobaciones": [
-    "ejecucion_sin_parar"
-   ],
-   "severidad": "vigila",
-   "fase_duena": "orquestacion"
-  },
-  "P8": {
-   "estado": "ok",
-   "capa": "procesos",
-   "texto": "Los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días)",
-   "comprobaciones": [
-    "datos_al_dia"
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion"
@@ -2864,7 +2686,7 @@
   "X96": {
    "estado": "ok",
    "capa": "web",
-   "texto": "En la ficha «Escuchar» y «Comprar» van antes de «Qué dice la crítica» y a menos de dos pantallas de la cabecera",
+   "texto": "En la ficha, el botón de escuchar está en la primera pantalla, antes de «Qué dice la crítica»; todos los servicios y las tiendas van juntos y a un toque desde los accesos de arriba",
    "comprobaciones": [
     "web:X96"
    ],
@@ -3044,7 +2866,7 @@
   "X129": {
    "estado": "ok",
    "capa": "web",
-   "texto": "A13 y A14: en escritorio el contenido del artista mide 1040 px como mucho con la cabecera en dos columnas; el presupuesto del artista (1,2 MB y LCP 2,5 s en la publicada) está escrito y rendimiento.cjs lo mide",
+   "texto": "A13 y A14: en escritorio la página del artista tiene la cabecera en dos columnas (la foto y, a su lado, el nombre y los datos; desde N9.629 ocupa lo mismo que las demás); abrir ?artista= en la publicada baja como mucho 210 KB nuestros (rendimiento.cjs, en cada publicación)",
    "comprobaciones": [
     "web:X129"
    ],
@@ -3144,7 +2966,7 @@
   "X139": {
    "estado": "ok",
    "capa": "web",
-   "texto": "N9.88: abrir directamente la página de un artista en escritorio no mueve la maqueta (CLS ≤ 0,02; antes 0,106): sin pestañas de familia, con la barra de página y el ancho de 1040 px reservados desde el primer pintado",
+   "texto": "N9.88: abrir directamente la página de un artista en escritorio no mueve la maqueta (CLS ≤ 0,02; antes 0,106): sin pestañas de familia, con la barra de página y su ancho reservados desde el primer pintado",
    "comprobaciones": [
     "web:X139"
    ],
@@ -3471,6 +3293,17 @@
    ],
    "severidad": "vigila",
    "fase_duena": "recoger"
+  },
+  "P18": {
+   "estado": "ok",
+   "capa": "procesos",
+   "texto": "Hay un modelo escrito de la aplicación (data/modelo.yaml): entidades, campos obligatorios y opcionales, relaciones y casos de uso; los datos de cada carga lo cumplen y cada caso de uso tiene su prueba",
+   "comprobaciones": [
+    "modelo_de_datos",
+    "sellos_revisados"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
   },
   "X280": {
    "estado": "ok",
@@ -3818,14 +3651,14 @@
    "estado": "ok",
    "valor": {
     "synthdark": 3466,
-    "metal": 3625,
+    "metal": 3623,
     "rock": 3282,
-    "indiepop": 4294,
-    "punkgarage": 2436,
-    "country": 2613,
+    "indiepop": 4293,
+    "punkgarage": 2437,
+    "country": 2610,
     "blues": 1336,
     "folk": 2996,
-    "hardrock": 1653
+    "hardrock": 1652
    },
    "detalle": "mínimo 20 por familia",
    "ejemplos": []
@@ -3833,7 +3666,7 @@
   "solo_ingles": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "1504 discos sin idioma verificado",
+   "detalle": "1498 discos sin idioma verificado",
    "ejemplos": []
   },
   "sin_ep": {
@@ -3873,7 +3706,7 @@
   },
   "titulos_de_noticia": {
    "estado": "aviso",
-   "valor": 246,
+   "valor": 252,
    "detalle": "no son discos o repiten identificador: siguen en los datos y la web ya los deja fuera (los quitará la próxima clasificación)",
    "ejemplos": [
     "Grateful Dead – Dicks Picks Vol. 62, Vol. 63 and Vol. 64",
@@ -3898,7 +3731,7 @@
    "estado": "ok",
    "valor": {
     "2025-01": 659,
-    "2025-02": 731,
+    "2025-02": 730,
     "2025-03": 857,
     "2025-04": 827,
     "2025-05": 911,
@@ -3906,28 +3739,28 @@
     "2025-07": 617,
     "2025-08": 819,
     "2025-09": 866,
-    "2025-10": 1064,
+    "2025-10": 1063,
     "2025-11": 789,
     "2025-12": 433,
-    "2026-01": 649,
+    "2026-01": 648,
     "2026-02": 712,
     "2026-03": 782,
     "2026-04": 805,
     "2026-05": 860,
-    "2026-06": 762,
-    "2026-07": 644,
-    "2026-08": 707,
+    "2026-06": 761,
+    "2026-07": 642,
+    "2026-08": 708,
     "2026-09": 777,
-    "2026-10": 1026,
+    "2026-10": 1025,
     "2026-11": 653,
-    "2026-12": 344,
+    "2026-12": 345,
     "2027-01": 111,
     "2027-02": 119,
     "2027-03": 49,
     "2027-04": 25,
     "2027-06": 7
    },
-   "detalle": "ventana ['2025-01-01', '2027-06-23']; mínimo 30 por mes",
+   "detalle": "ventana ['2025-01-01', '2027-06-24']; mínimo 30 por mes",
    "ejemplos": []
   },
   "taxonomia_valida": {
@@ -3938,7 +3771,7 @@
   },
   "varios_subgeneros": {
    "estado": "ok",
-   "valor": 8195,
+   "valor": 8192,
    "detalle": "discos con dos o más subgéneros: 44.5 % (mínimo 10.0 %)",
    "ejemplos": []
   },
@@ -3955,7 +3788,7 @@
   "coherencia_fuentes": {
    "estado": "ok",
    "valor": 96.1,
-   "detalle": "3829 de 3984; mínimo 90.0 %",
+   "detalle": "3828 de 3983; mínimo 90.0 %",
    "ejemplos": [
     "Sunny Bleau and The Moons – Passion & Regrets: fuente de blues, subgéneros ['indie-pop']",
     "moe. – Circle of Giants: fuente de country, subgéneros ['prog-rock']",
@@ -4060,7 +3893,7 @@
    "valor": 94.1,
    "detalle": "64 de 68 fuentes leídas bien",
    "ejemplos": [
-    "Saving Country Music – noticias: sin_novedades vacía: HTTP 200, 28329 bytes, 30 entradas, 25 sin patrón",
+    "Saving Country Music – noticias: sin_novedades vacía: HTTP 200, 28480 bytes, 30 entradas, 25 sin patrón",
     "Bandcamp Daily – Essential Releases: sin_novedades ",
     "New West Records – Recent Releases: vacia ",
     "Oh Boy Records – New Releases: vacia "
@@ -4131,8 +3964,8 @@
    "estado": "aviso",
    "valor": {
     "scm_radar": [
-     188,
-     73
+     186,
+     71
     ],
     "scm_resenas": [
      22,
@@ -4167,16 +4000,16 @@
      11
     ],
     "glide": [
-     53,
+     52,
      0
     ],
     "americanahighways": [
-     131,
-     55
+     129,
+     53
     ],
     "heavyharmonies": [
-     103,
-     43
+     102,
+     42
     ],
     "fireworks": [
      2,
@@ -4191,8 +4024,8 @@
      16
     ],
     "loudwire": [
-     220,
-     20
+     219,
+     19
     ],
     "metalplanet": [
      24,
@@ -4203,8 +4036,8 @@
      0
     ],
     "pauseandplay": [
-     271,
-     15
+     269,
+     14
     ],
     "wikipedia": [
      560,
@@ -4271,11 +4104,11 @@
      4
     ],
     "radar_musicbrainz": [
-     1777,
+     1770,
      6
     ],
     "radar_listenbrainz": [
-     1882,
+     1875,
      81
     ],
     "radar_deezer": [
@@ -4319,14 +4152,14 @@
      12
     ]
    },
-   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-24)",
+   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-25)",
    "ejemplos": [
     "scm_resenas: 22 discos, 0 únicos",
     "scm_noticias: 2 discos, 0 únicos",
     "whiskeyriff: 10 discos, 0 únicos",
     "twangville: 9 discos, 0 únicos",
     "nodepression: 22 discos, 0 únicos",
-    "glide: 53 discos, 0 únicos",
+    "glide: 52 discos, 0 únicos",
     "fireworks: 2 discos, 0 únicos",
     "metalplanet: 24 discos, 0 únicos",
     "louder: 16 discos, 0 únicos",
@@ -4355,24 +4188,22 @@
    "valor": 9,
    "detalle": "fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días)",
    "ejemplos": [
-    "scm_noticias: último item 2026-10-06 (78 días; su cadencia es de 14 días y el umbral 44)",
-    "whiskeyriff: último item 2026-11-16 (37 días; su cadencia es de 5 días y el umbral 30)",
-    "melodicrock: último item 2026-06-23 (183 días; su cadencia es de 14 días y el umbral 42); mirada el 2026-12-23: sigue viva (noticia del 9-dic) pero no publica críticas desde el 23-jun",
-    "fireworks: último item 2026-10-23 (61 días; su cadencia es de 18 días y el umbral 52)",
-    "anydecentmusic: último item 2026-11-12 (41 días; su cadencia es de 7 días y el umbral 30)",
+    "scm_noticias: último item 2026-10-06 (79 días; su cadencia es de 14 días y el umbral 44)",
+    "whiskeyriff: último item 2026-11-16 (38 días; su cadencia es de 5 días y el umbral 30)",
+    "melodicrock: último item 2026-06-23 (184 días; su cadencia es de 14 días y el umbral 42); mirada el 2026-12-23: sigue viva (noticia del 9-dic) pero no publica críticas desde el 23-jun",
+    "fireworks: último item 2026-10-23 (62 días; su cadencia es de 18 días y el umbral 52)",
+    "anydecentmusic: último item 2026-11-12 (42 días; su cadencia es de 7 días y el umbral 30)",
     "bandcampdaily: casi nada en 2026-11, y sí en los meses de alrededor",
-    "dyingscene: último item 2026-09-07 (107 días; su cadencia es de 16 días y el umbral 46)",
-    "newwest: último item 2026-09-09 (105 días; su cadencia es de 14 días y el umbral 42)",
+    "dyingscene: último item 2026-09-07 (108 días; su cadencia es de 16 días y el umbral 46)",
+    "newwest: último item 2026-09-09 (106 días; su cadencia es de 14 días y el umbral 42)",
     "ucr_lanzamientos: casi nada en 2025-08, 2025-09, 2025-10, 2025-11, y sí en los meses de alrededor"
    ]
   },
   "caida_de_items": {
-   "estado": "aviso",
-   "valor": 1,
+   "estado": "ok",
+   "valor": 0,
    "detalle": "fuentes que dan menos de la mitad de su media de items",
-   "ejemplos": [
-    "pauseandplay: 335 items frente a una media de 2991 en las últimas 1 lecturas: ¿caída o cambio de formato?"
-   ]
+   "ejemplos": []
   },
   "fuente_sin_aportacion": {
    "estado": "ok",
@@ -4402,7 +4233,7 @@
    "valor": 2,
    "detalle": "fuentes en estado «aviso» o «sin_novedades»",
    "ejemplos": [
-    "scm_noticias: sin_novedades vacía: HTTP 200, 28329 bytes, 30 entradas, 25 sin patrón",
+    "scm_noticias: sin_novedades vacía: HTTP 200, 28480 bytes, 30 entradas, 25 sin patrón",
     "bandcampdaily: sin_novedades "
    ]
   },
@@ -4433,7 +4264,7 @@
   "fuente_wikipedia": {
    "estado": "ok",
    "valor": 4148,
-   "detalle": "https://en.wikipedia.org/wiki/List_of_2025_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2025_albums_(July%E2%80%93December) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(July%E2%80%93December) → HTTP 404;",
+   "detalle": "https://en.wikipedia.org/wiki/List_of_2025_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2025_albums_(July%E2%80%93December) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(July%E2%80%93December) → HTTP 404; (lectura guardada)",
    "ejemplos": []
   },
   "radares_activos": {
@@ -4472,7 +4303,7 @@
   "descubrimiento_referencias": {
    "estado": "ok",
    "valor": null,
-   "detalle": "Metacritic – All New Music by Release Date: ok, 147 discos · en la web 97 · perdidos 2 (2.0 %) · descartados con motivo 35 · no son novedad 9 · de otros géneros 1 · sin poder saber su género 3 | ListenBrainz – fresh releases: ok, 230 discos · en la web 89 · perdidos 1 (1.1 %) · descartados con motivo 55 · no son novedad 6 · de otros géneros 36 · sin poder saber su género 43 (máximo 10.0 % perdidos)",
+   "detalle": "Metacritic – All New Music by Release Date: ok, 147 discos · en la web 99 · perdidos 2 (2.0 %) · descartados con motivo 33 · no son novedad 9 · de otros géneros 1 · sin poder saber su género 3 | ListenBrainz – fresh releases: ok, 228 discos · en la web 87 · perdidos 3 (3.3 %) · descartados con motivo 53 · no son novedad 6 · de otros géneros 37 · sin poder saber su género 42 (máximo 10.0 % perdidos)",
    "ejemplos": [
     "perdido: susanne sundfor – revelations of divine love (art pop, electropop, jazz)",
     "perdido: faust – moi (krautrock, experimental rock, progressive rock)",
@@ -4480,11 +4311,28 @@
     "sin género: anna butterss john raymond ben lumsdaine – beginningless",
     "sin género: howlin rain – watermelon",
     "perdido: Aaron Kos – TAKA VEIKA ROCK (phonk, rock)",
-    "sin género: Vincenzo Malsano – Yule Die! Original Score",
+    "perdido: Sanny PS – Resonansi (indie pop)",
+    "perdido: Jon Pinkbaux – A Jon Pinkbaux Christmas Album! (comedy, experimental, math rock)",
     "sin género: ANNA Z – Komiverse",
-    "sin género: Christophe Héral, Grant Kirkhope and Billy Martin – Rayman Legends Retold (Original Game Soundtrack)",
-    "sin género: CROIX HEALING – Where the Day Unfastens"
+    "sin género: Christophe Héral, Grant Kirkhope and Billy Martin – Rayman Legends Retold (Original Game Soundtrack)"
    ]
+  },
+  "modelo_de_datos": {
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "datos que no cumplen data/modelo.yaml, de 18391 discos y 13942 artistas; sin unir a su artista 1024; unidos a un artista sin ficha todavía 4",
+   "ejemplos": [
+    "black-swan-ruins-and-roses",
+    "black-swan-fairytales-and-feathered-dreams",
+    "jonathan-and-abigail-peyton-how-weve-come-so-far",
+    "joe-rian-think-yer-in-luv"
+   ]
+  },
+  "sellos_revisados": {
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "grupos de sellos con nombre parecido y sin revisar",
+   "ejemplos": []
   },
   "ids_unicos": {
    "estado": "ok",
@@ -4502,7 +4350,7 @@
     "subgenero": 92.2,
     "enlace_escucha": 92.8
    },
-   "detalle": "18080 discos ya publicados",
+   "detalle": "18075 discos ya publicados",
    "ejemplos": []
   },
   "cobertura_portadas": {
@@ -4513,7 +4361,7 @@
   },
   "enlace_directo": {
    "estado": "ok",
-   "valor": "tidal 35.4 % · spotify 39.5 % · apple 46.5 %",
+   "valor": "tidal 35.4 % · spotify 39.5 % · apple 46.6 %",
    "detalle": "enlace directo por servicio",
    "ejemplos": []
   },
@@ -4526,10 +4374,10 @@
   "pruebas_por_fuente": {
    "estado": "ok",
    "valor": {
-    "media": 15652,
-    "baja": 2744
+    "media": 15654,
+    "baja": 2737
    },
-   "detalle": "18396 de 18396 discos con fuente; confianza en la fecha: 0 alta, 15652 media, 2744 baja; 1 fuentes medidas",
+   "detalle": "18391 de 18391 discos con fuente; confianza en la fecha: 0 alta, 15654 media, 2737 baja; 1 fuentes medidas",
    "ejemplos": []
   },
   "duplicados": {
@@ -4541,7 +4389,7 @@
   "resenas_discos_conocidos": {
    "estado": "ok",
    "valor": 99.5,
-   "detalle": "388 de 390 discos con nota de Metacritic tienen ≥ 3 reseñas (mínimo 90.0 %)",
+   "detalle": "389 de 391 discos con nota de Metacritic tienen ≥ 3 reseñas (mínimo 90.0 %)",
    "ejemplos": [
     "Willie Nelson – Workin’ Man: Willie Sings Merle: 2 reseñas",
     "Patrick Watson – Uh Oh: 2 reseñas"
@@ -4550,7 +4398,7 @@
   "resenas_enlazan_a_su_disco": {
    "estado": "ok",
    "valor": 99.9,
-   "detalle": "15477 de 15492 direcciones de reseña nombran a su disco (116 webs)",
+   "detalle": "15482 de 15497 direcciones de reseña nombran a su disco (116 webs)",
    "ejemplos": [
     "Tate McRae – So Close to What: https://www.telegraph.co.uk/music/news/sam-fender-people-watching-album-of-the-week/",
     "Dream Theater – Parasomnia: https://www.allmusic.com/album/view-from-the-top-of-the-world-mw0004399106",
@@ -4567,13 +4415,13 @@
   "resenas_cobertura": {
    "estado": "fallo",
    "valor": 40.2,
-   "detalle": "7260 de 18080 discos publicados tienen reseña = 40.2 % (mínimo 30.0 %); tres o más: 9.9 %; por familia: blues 62.0 %; country 58.2 %; folk 50.9 %; hardrock 41.4 %; indiepop 33.9 %; metal 49.3 %; punkgarage 37.0 %; rock 34.6 %; synthdark 13.9 %; 8204 discos solo de radar = 45.4 % (máximo 40.0 %)",
+   "detalle": "7261 de 18075 discos publicados tienen reseña = 40.2 % (mínimo 30.0 %); tres o más: 9.9 %; por familia: blues 62.0 %; country 58.2 %; folk 50.9 %; hardrock 41.5 %; indiepop 33.9 %; metal 49.3 %; punkgarage 36.9 %; rock 34.6 %; synthdark 13.9 %; 8205 discos solo de radar = 45.4 % (máximo 40.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
    "estado": "ok",
    "valor": 73.7,
-   "detalle": "12413 de 16832 reseñas con frase; 80 empiezan a medias",
+   "detalle": "12414 de 16841 reseñas con frase; 80 empiezan a medias",
    "ejemplos": [
     "None: primarily known for his involvement with à;Grumh…-has been q",
     "None: the band and the man – are one of the legendary names for my",
@@ -4590,7 +4438,7 @@
   "canciones": {
    "estado": "ok",
    "valor": 76.1,
-   "detalle": "13995 de 18396 fichas con lista de canciones",
+   "detalle": "13994 de 18391 fichas con lista de canciones",
    "ejemplos": []
   },
   "popularidad_discos": {
@@ -4636,17 +4484,17 @@
      "2025-07": 61.8,
      "2025-08": 63.0,
      "2025-09": 62.2,
-     "2025-10": 62.8,
+     "2025-10": 63.2,
      "2025-11": 65.9,
      "2025-12": 34.1,
-     "2026-01": 52.8,
+     "2026-01": 53.4,
      "2026-02": 49.0,
      "2026-03": 57.5,
      "2026-04": 53.2,
      "2026-05": 55.7,
-     "2026-06": 53.4,
-     "2026-07": 55.0,
-     "2026-08": 49.3,
+     "2026-06": 53.8,
+     "2026-07": 54.5,
+     "2026-08": 49.6,
      "2026-09": 65.9,
      "2026-10": 60.3
     },
@@ -4687,7 +4535,7 @@
      "2025-10": 35.7,
      "2025-11": 38.9,
      "2025-12": 23.8,
-     "2026-01": 45.3,
+     "2026-01": 46.2,
      "2026-02": 37.3,
      "2026-03": 57.1,
      "2026-04": 44.6,
@@ -4724,7 +4572,7 @@
     },
     "metal": {
      "2025-01": 54.8,
-     "2025-02": 51.8,
+     "2025-02": 52.1,
      "2025-03": 48.3,
      "2025-04": 48.3,
      "2025-05": 47.4,
@@ -4741,17 +4589,17 @@
      "2026-04": 47.2,
      "2026-05": 52.1,
      "2026-06": 50.3,
-     "2026-07": 53.6,
+     "2026-07": 54.0,
      "2026-08": 55.6,
      "2026-09": 49.6,
-     "2026-10": 49.0
+     "2026-10": 49.2
     },
     "punkgarage": {
      "2025-01": 45.5,
      "2025-02": 48.4,
      "2025-03": 34.2,
      "2025-04": 36.8,
-     "2025-05": 38.7,
+     "2025-05": 38.4,
      "2025-06": 34.5,
      "2025-07": 27.1,
      "2025-08": 41.9,
@@ -4875,7 +4723,7 @@
   },
   "origen_artistas": {
    "estado": "ok",
-   "valor": 88.0,
+   "valor": 86.8,
    "detalle": "% de discos (con artista en MusicBrainz) con el país del artista (mínimo 80 %)",
    "ejemplos": []
   },
@@ -4887,8 +4735,8 @@
   },
   "fama_cobertura": {
    "estado": "ok",
-   "valor": 95.3,
-   "detalle": "17232 de 18080 discos con alguna medida de fama (mínimo 95.0 %)",
+   "valor": 95.7,
+   "detalle": "17299 de 18075 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Adam Majdecki‐Janicki – Synthworks",
@@ -4906,31 +4754,31 @@
    "estado": "ok",
    "valor": {
     "ficha": {
-     "con_fecha": 14215,
+     "con_fecha": 14224,
      "sin_fecha": 341,
      "caducados_pct": 0.0,
      "max_semana_pct": 7.1
     },
     "discografia": {
-     "con_fecha": 14555,
+     "con_fecha": 14566,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
      "max_semana_pct": 12.0
     },
     "biografia": {
-     "con_fecha": 4574,
+     "con_fecha": 4575,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
      "max_semana_pct": 12.3
     },
     "parecidos": {
-     "con_fecha": 13604,
+     "con_fecha": 13627,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
      "max_semana_pct": 12.3
     },
     "discografias_sin_total": 404,
-    "discos_sin_artista_pct": 11.5
+    "discos_sin_artista_pct": 5.6
    },
    "detalle": "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)",
    "ejemplos": []
@@ -4939,23 +4787,23 @@
    "estado": "ok",
    "valor": {
     "musicbrainz": {
-     "consultas": 14556,
-     "aciertos": 12506,
+     "consultas": 14565,
+     "aciertos": 12513,
      "tasa_pct": 85.9
     },
     "listenbrainz": {
-     "consultas": 13932,
-     "aciertos": 12739,
+     "consultas": 13955,
+     "aciertos": 12759,
      "tasa_pct": 91.4
     },
     "deezer": {
-     "consultas": 15965,
-     "aciertos": 12874,
+     "consultas": 15968,
+     "aciertos": 12876,
      "tasa_pct": 80.6
     },
     "wikidata": {
-     "consultas": 5129,
-     "aciertos": 4574,
+     "consultas": 5130,
+     "aciertos": 4575,
      "tasa_pct": 89.2
     },
     "theaudiodb": {
@@ -4969,7 +4817,7 @@
   },
   "tamano_ficheros": {
    "estado": "ok",
-   "valor": 60.5,
+   "valor": 60.6,
    "detalle": "el fichero más grande ocupa el 61 % de 100 MiB (aviso 85 %, fallo 95 %)",
    "ejemplos": []
   },
@@ -4978,20 +4826,20 @@
    "valor": 81.4,
    "detalle": "el que más se acerca a su tope es «anio», al 81 % (aviso 70 %, fallo 90 %)",
    "ejemplos": [
-    "anio: 3.25 MB de 4.00 (81 %)",
-    "buscar: 2.24 MB de 3.00 (75 %)"
+    "anio: 3.26 MB de 4.00 (81 %)",
+    "buscar: 2.25 MB de 3.00 (75 %)"
    ]
   },
   "tamano_sitio": {
    "estado": "ok",
-   "valor": 32.9,
-   "detalle": "site/ ocupa 353 MB, el 33 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "valor": 33.0,
+   "detalle": "site/ ocupa 354 MB, el 33 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "portadas_de_casa": {
    "estado": "ok",
    "valor": 99.7,
-   "detalle": "99.7 % de 17738 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 2635, otras webs 52, Cover Art Archive 3; 658 discos sin portada; la foto grande de la ficha también es nuestra en el 82.1 %",
+   "detalle": "99.7 % de 17740 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 2621, otras webs 53, Cover Art Archive 1; 651 discos sin portada; la foto grande de la ficha también es nuestra en el 82.2 %",
    "ejemplos": [
     "Water Damage – Hotel Vegas 071725",
     "Water Damage – Flying Island Fest 102525",
@@ -5034,8 +4882,8 @@
   },
   "web_publicada": {
    "estado": "ok",
-   "valor": 18396,
-   "detalle": "la web tiene 18396 discos y los datos 18396",
+   "valor": 18391,
+   "detalle": "la web tiene 18391 discos y los datos 18391",
    "ejemplos": []
   },
   "rss_y_calendarios": {
@@ -5055,26 +4903,26 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0,
+   "valor": 1,
    "detalle": "días desde las capturas (máximo 8)",
    "ejemplos": []
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 473,
+   "valor": 516,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
   "paginas_de_disco": {
    "estado": "ok",
-   "valor": 18396,
-   "detalle": "páginas de disco de 18396 (faltan 0, sin vista previa 0, sobran 0)",
+   "valor": 18391,
+   "detalle": "páginas de disco de 18391 (faltan 0, sin vista previa 0, sobran 0)",
    "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
    "valor": 12.1,
-   "detalle": "% de fichas con resumen (2217 de 18396); todas con 1–2 frases",
+   "detalle": "% de fichas con resumen (2217 de 18391); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -5087,9 +4935,9 @@
    "estado": "aviso",
    "valor": {
     "discos_viejos": 0,
-    "cache_pct": 22.2
+    "cache_pct": 0.4
    },
-   "detalle": "solo el 22.2 % de las peticiones vino de la caché (mínimo 50 %)",
+   "detalle": "solo el 0.4 % de las peticiones vino de la caché (mínimo 50 %)",
    "ejemplos": []
   },
   "cache_fuera_de_git": {
@@ -5099,10 +4947,12 @@
    "ejemplos": []
   },
   "ejecucion_sin_parar": {
-   "estado": "ok",
-   "valor": "terminada",
-   "detalle": "la última ejecución terminó",
-   "ejemplos": []
+   "estado": "aviso",
+   "valor": "a medias",
+   "detalle": "la ejecución del 2026-12-24T05:10 sigue a medias (sin terminar); la diaria la continúa",
+   "ejemplos": [
+    "validar: en_curso"
+   ]
   },
   "llm_sin_pago": {
    "estado": "ok",
@@ -5136,14 +4986,14 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 239,
-   "detalle": "239 peticiones de 516 mensajes; todas con requisito",
+   "valor": 257,
+   "detalle": "257 peticiones de 544 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "última recogida de todas las fuentes el 2026-12-23 (hace 0 días; máximo 8)",
+   "detalle": "última recogida de todas las fuentes el 2026-12-24 (hace 0 días; máximo 8)",
    "ejemplos": []
   },
   "respuesta_r25": {
@@ -5171,10 +5021,17 @@
    "ejemplos": []
   },
   "sin_jerga": {
-   "estado": "ok",
-   "valor": 0,
+   "estado": "fallo",
+   "valor": 6,
    "detalle": "textos para el usuario sin jerga técnica",
-   "ejemplos": []
+   "ejemplos": [
+    "docs/estado.md: «workflow»",
+    "docs/estado.md: «json»",
+    "docs/estado.md: «yaml»",
+    "docs/estado.md: «pipeline»",
+    "docs/estado.md: «token»",
+    "docs/estado.md: «cron»"
+   ]
   },
   "trabajo_largo_en_github": {
    "estado": "ok",
@@ -5209,8 +5066,8 @@
    "lista": true
   },
   "W5": {
-   "total": 5,
-   "ok": 5,
+   "total": 3,
+   "ok": 3,
    "faltan": [],
    "lista": true
   },
@@ -5348,19 +5205,19 @@
   }
  },
  "totales": {
-  "ok": 359,
-  "aviso": 7,
-  "fallo": 1,
+  "ok": 340,
+  "aviso": 8,
+  "fallo": 2,
   "sin_comprobar": 5
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 143
+   "ok": 141
   },
   "vigila": {
-   "ok": 216,
-   "aviso": 7,
-   "fallo": 1,
+   "ok": 199,
+   "aviso": 8,
+   "fallo": 2,
    "sin_comprobar": 1
   },
   "info": {
@@ -5368,9 +5225,9 @@
   }
  },
  "peticiones": {
-  "total": 239,
-  "cumplida": 174,
-  "pendiente": 39,
+  "total": 257,
+  "cumplida": 170,
+  "pendiente": 61,
   "rechazada": 1,
   "sin_comprobar": 25,
   "lista": [
@@ -5503,8 +5360,10 @@
     "id": "Q018",
     "mensaje": 2,
     "pide": "Preguntas y explicaciones sin tecnicismos",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "M5"
+    ]
    },
    {
     "id": "Q019",
@@ -5618,8 +5477,10 @@
     "id": "Q034",
     "mensaje": 25,
     "pide": "Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48)",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R37"
+    ]
    },
    {
     "id": "Q035",
@@ -5669,15 +5530,19 @@
     "id": "Q041",
     "mensaje": 42,
     "pide": "Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker?",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R37"
+    ]
    },
    {
     "id": "Q042",
     "mensaje": 43,
     "pide": "Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R37"
+    ]
    },
    {
     "id": "Q043",
@@ -5699,8 +5564,10 @@
     "id": "Q045",
     "mensaje": 49,
     "pide": "Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R37"
+    ]
    },
    {
     "id": "Q046",
@@ -5763,7 +5630,8 @@
     "pide": "Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada",
     "estado": "pendiente",
     "faltan": [
-     "P4"
+     "P4",
+     "R37"
     ]
    },
    {
@@ -7107,7 +6975,6 @@
     "pide": "Saber si se han leído enteros los registros de las cargas de datos lanzadas desde ayer, si funcionan o no y si se ha corregido lo que fallaba",
     "estado": "pendiente",
     "faltan": [
-     "N9.582",
      "N9.572"
     ]
    },
@@ -7124,10 +6991,195 @@
     "id": "Q239",
     "mensaje": 516,
     "pide": "Seguir con las tareas y avisar cuando esté publicado",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q240",
+    "mensaje": 517,
+    "pide": "Saber si faltan cientos de cosas por subir y miles de portadas, y cuál es el estado; todo le sigue pareciendo horrible",
     "estado": "pendiente",
     "faltan": [
-     "N9.609",
-     "N9.582"
+     "N9.611",
+     "N9.596"
+    ]
+   },
+   {
+    "id": "Q241",
+    "mensaje": 518,
+    "pide": "Fotos sin cortar y rápidas; que no parpadee al recargar; navegación y accesos claros; dónde están los sellos; cabecera y filtros como en las webs que se usan; la misma organización en todas las pantallas. Y saber por qué se eligieron esos estilos, qué se prueba, qué se mira a la vista y cómo se dio por validado; y en qué se basa la organización y el estilo de cada pantalla, que no se parece a ninguna web conocida",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.612",
+     "N9.613",
+     "N9.614",
+     "N9.615",
+     "N9.611"
+    ]
+   },
+   {
+    "id": "Q242",
+    "mensaje": 520,
+    "pide": "Saber por qué se recortaron las fotos y por qué cambian de aspecto según la pantalla; que volver atrás lleve siempre al mismo sitio, con la flecha de la web y con la del móvil",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.612",
+     "N9.616"
+    ]
+   },
+   {
+    "id": "Q243",
+    "mensaje": 521,
+    "pide": "No copiar una sola web: analizar varias enteras, en línea y con las capturas enviadas, y juntar lo que tienen en común; además tracknack.com, lidarr.audio y muspy.com",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.613",
+     "N9.614",
+     "N9.617"
+    ]
+   },
+   {
+    "id": "Q244",
+    "mensaje": 523,
+    "pide": "Mirar también webs de referencia de otros negocios, no solo de música, para saber cómo resolver de forma óptima cada pantalla",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.613",
+     "N9.614",
+     "N9.616"
+    ]
+   },
+   {
+    "id": "Q245",
+    "mensaje": 524,
+    "pide": "Que haya un modelo definido antes de diseñar y programar: entidades, tipos, campos obligatorios y opcionales, relaciones, casos de uso, requisitos y flujos de usuario",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.618",
+     "N9.619",
+     "N9.620"
+    ]
+   },
+   {
+    "id": "Q246",
+    "mensaje": 526,
+    "pide": "Que la revisión de cada línea de código, pruebas y sus variantes, configuración, infraestructura, CI y workflows esté hecha de verdad y con sus tareas; y que nada se dé por terminado sin estar validado y aceptado",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.622"
+    ]
+   },
+   {
+    "id": "Q247",
+    "mensaje": 527,
+    "pide": "Cómo saber que en las 600 tareas y los 300 ficheros no hay nada inventado: ni la solución, ni la validación, ni la aceptación, ni el descarte",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.626",
+     "N9.622"
+    ]
+   },
+   {
+    "id": "Q248",
+    "mensaje": 528,
+    "pide": "Acabar las tareas pendientes y cerrar esta fase completa, con pruebas unitarias, de integración, de aceptación y de navegador automáticas; nada de muestras al azar; en la fase siguiente se revisa todo de nuevo a fondo",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.626",
+     "N9.622"
+    ]
+   },
+   {
+    "id": "Q249",
+    "mensaje": 530,
+    "pide": "No acepta el rediseño: se ve casi igual que antes (estilos, distribución, pestañas y cabecera). Pide elegir entre estilos, otra distribución de la información, listados y fotos rápidos, navegación por sellos a la vista, y saber cuándo se publicó la web y que avise para cargar lo nuevo",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.629",
+     "N9.630",
+     "N9.631",
+     "N9.632",
+     "N9.633"
+    ]
+   },
+   {
+    "id": "Q250",
+    "mensaje": 531,
+    "pide": "Que el rediseño salga de una comparativa completa de cada pantalla: uso, temas, colores, letras, funciones, navegación, carga y velocidad, frente a webs y aplicaciones parecidas y famosas con capturas, y también frameworks, librerías, dependencias y modelos de IA",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.634",
+     "N9.629",
+     "N9.630"
+    ]
+   },
+   {
+    "id": "Q251",
+    "mensaje": 534,
+    "pide": "Que la web vaya rápida y suave como las conocidas: datos ya listos al navegar, bajar despacio o deprisa sin huecos, fotos que aparecen suaves y sin parpadeo, aunque haya cientos o miles por pantalla. Pregunta qué se usa y qué alternativas modernas hay",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.635"
+    ]
+   },
+   {
+    "id": "Q252",
+    "mensaje": 535,
+    "pide": "Nada de fotos borrosas mientras llega la buena: no lo ha visto en webs de este estilo y no es una opción",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.635"
+    ]
+   },
+   {
+    "id": "Q253",
+    "mensaje": 536,
+    "pide": "Arreglar el problema de fondo de la velocidad, sin añadir parches",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.635"
+    ]
+   },
+   {
+    "id": "Q254",
+    "mensaje": 537,
+    "pide": "Que las imágenes funcionen de una vez y se guarden a la máxima resolución, sin perder calidad (pregunta cómo se hace)",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.635",
+     "N9.596"
+    ]
+   },
+   {
+    "id": "Q255",
+    "mensaje": 540,
+    "pide": "Que el análisis de las imágenes esté hecho en todas las pantallas, no en unas cuantas",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.635"
+    ]
+   },
+   {
+    "id": "Q256",
+    "mensaje": 542,
+    "pide": "Terminar sin parar, con agentes en paralelo, para mañana por la mañana: el rediseño, las imágenes al instante en todas las pantallas (listas y fichas con cientos o miles) sin huecos, parpadeo ni bajar la calidad de ahora, y las tareas a corto plazo; revisar cada línea y si hay frameworks que mejoren la velocidad. La calidad HD y el resto, mañana",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.635",
+     "N9.629",
+     "N9.630",
+     "N9.631",
+     "N9.632",
+     "N9.633"
+    ]
+   },
+   {
+    "id": "Q257",
+    "mensaje": 544,
+    "pide": "Usar frameworks que ya existen en lugar de código propio, y hacerlo todo de cero si hace falta; y que se le conteste cuando escribe",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.635"
     ]
    }
   ]
@@ -8272,16 +8324,7 @@
   }
  },
  "avisos_historial": [
-  "motivo «fuera de la ventana»: 217 → 51",
-  "motivo «idioma ita»: 77 → 120",
-  "motivo «idioma jpn»: 59 → 95",
-  "motivo «no es un disco de un artista»: 336 → 1207",
-  "fuente «scm_noticias» ha dejado de dar discos (38 → 0)",
-  "fuente «bandcampdaily» ha dejado de dar discos (179 → 0)",
-  "fuente «regen» ha dejado de dar discos (633 → 0)",
-  "fuente «newwest» ha dejado de dar discos (75 → 0)",
-  "fuente «ohboy» ha dejado de dar discos (10 → 0)",
-  "fuente «bpm_mejores» ha dejado de dar discos (50 → 0)",
-  "fuente «beatsperminute» ha dejado de dar discos (355 → 0)"
+  "motivo «fuera de la ventana»: 51 → 82",
+  "motivo «no es un disco»: 117 → 67"
  ]
 }
