@@ -40,6 +40,35 @@ for (const caso of Object.keys(CASOS)) test(`${caso}: se ve bien en las cuatro v
   });
 });
 
+// N9.645 (mensaje 547): qué enseña cada vista (docs/web.md), en todas las pantallas con listado; y que se lea: el n.º 1 de «Lo mejor» era oscuro sobre oscuro en Grande y Lista
+for (const caso of ['portada', 'familia', 'mejor', 'buscar', 'artista']) test(`N9.645 · ${caso}: cada vista enseña lo suyo y se lee`, async ({ page, datos }) => {
+  await preparar(page); await abrir(page, caso, datos);
+  for (const vista of VISTAS) await test.step(vista, async () => {
+    await page.evaluate(v => ponerVista(v), vista); await expect.poll(() => page.evaluate(() => VISTA)).toBe(vista); await page.evaluate(() => scrollTo(0, 0));
+    const r = await page.evaluate(v => { const ve = (x, s) => [...x.querySelectorAll(s)].some(e => e.getClientRects().length && e.textContent.trim()), mal = [], di = (d, x) => mal.push(`${d.artista} – ${d.titulo}: ${x}`); let n = 0;
+      for (const x of document.querySelectorAll('#contenido .tarjeta, #contenido .ranking-disco, #contenido .tabla-discos tbody tr')) { const d = POR_ID[x.dataset.id || x.querySelector('[data-id]')?.dataset.id]; if (!d || !x.getClientRects().length) continue; n++;
+        if (!ve(x, '.t-titulo, .r-titulo, .c-disco') || !estado.artista && !ve(x, '.t-artista, .r-artista, .c-artista')) di(d, 'sin título o artista');
+        if (d.nota != null && !ve(x, '.nota-caja')) di(d, 'sin su nota');
+        if (x.matches('tr')) { if (innerWidth > 1000) { if (d.sello && !ve(x, '.c-sello')) di(d, 'sin sello'); if (d.pais && !ve(x, '.c-pais')) di(d, 'sin país'); if (d.n_resenas && !ve(x, '.c-resenas')) di(d, 'sin reseñas'); } continue; }
+        if (v === 'tabla') continue;
+        const mas = ve(x, '.t-sello, .t-estilo, .t-cita:not(.h-cita)');
+        if (v === 'rejilla') { if (mas) di(d, 'enseña de más'); continue; }
+        if ((d.sello || d.pais) && !ve(x, '.t-sello')) di(d, 'sin sello ni país'); if (d.cita?.f && !ve(x, '.t-cita')) di(d, 'sin la frase');
+        const l = [...x.querySelectorAll('.t-texto > *, .r-texto > *')].map(e => e.getBoundingClientRect()).filter(q => q.height); for (let i = 1; i < l.length; i++) if (l[i].top - l[i - 1].bottom > 12) di(d, `hueco de ${Math.round(l[i].top - l[i - 1].bottom)} px`); }
+      return { n, mal: mal.slice(0, 6), sobra: document.documentElement.scrollWidth - innerWidth }; }, vista);
+    expect.soft(r.n, `${vista}: hay discos`).toBeGreaterThan(0); expect.soft(r.mal, vista).toEqual([]); expect.soft(r.sobra, `${vista}: nada se sale`).toBeLessThanOrEqual(0);
+    if (!await page.evaluate(() => !!window.axe)) await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+    expect.soft(await page.evaluate(async () => (await axe.run('#contenido', { runOnly: ['color-contrast'], resultTypes: ['violations'] })).violations.flatMap(v => v.nodes.slice(0, 4).map(n => n.target.join(' ')))), `${vista}: se lee`).toEqual([]);
+  });
+});
+test('N9.645 · la tabla de «Lo mejor» se ordena por cualquier columna y vuelve a su orden', async ({ page, datos }) => {
+  await preparar(page); await abrir(page, 'mejor', datos); await page.evaluate(() => ponerVista('tabla'));
+  const puestos = () => page.locator('.c-puesto:is(td)').allTextContents().then(l => l.slice(0, 20).map(Number)), uno = Array.from({ length: 20 }, (_, i) => i + 1);
+  await expect.poll(puestos).toEqual(uno); await page.locator('th [data-col="nota"]').click(); await expect(page.locator('th.c-nota')).toHaveAttribute('aria-sort', 'descending');
+  const notas = (await page.locator('td.c-nota').allTextContents()).slice(0, 20).map(x => parseFloat(x.replace(',', '.'))); expect(notas).toEqual([...notas].sort((a, b) => b - a));
+  await page.locator('th [data-col="puesto"]').click(); await expect.poll(puestos).toEqual(uno);
+});
+
 test('al bajar y volver a subir solo tapa la fila del buscador', async ({ page, datos, isMobile }) => {
   test.skip(!isMobile, 'en escritorio la cabecera se queda entera a propósito');
   await preparar(page);

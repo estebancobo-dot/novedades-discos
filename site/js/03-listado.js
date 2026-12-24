@@ -46,7 +46,7 @@ const fotoMini = u => !u ? "" : u.includes("dzcdn.net") ? u.replace(/\/\d+x\d+-/
 const tonoDe = (d, ambiente = false) => { const s = (/^[0-9a-f]{6}$/.test(d?.tono || "") ? `--tono:#${d.tono};` : "") + (ambiente && d?.portada ? `--amb:url("${encodeURI(fotoMini(d.portada))}");` : ""); return s ? ` style="${esc(s)}"` : ""; };
 function heroe(d) {
   const c = d.cita, frase = c?.f ? c.f.replace(SOLO_IMPRESA, "").trim() : "";
-  return tarjeta(d, VISTA === "rejilla" ? TAMANOS_HEROE : tamanosVista(), frase ? `<div class="t-cita h-cita"><q${LE()}>${esc(frase)}</q> <span class="t-cita-medio">${esc(c.m || "")}</span></div>` : "");
+  return tarjeta(d, VISTA === "rejilla" ? TAMANOS_HEROE : tamanosVista(), frase && VISTA === "rejilla" ? `<div class="t-cita h-cita"><q${LE()}>${esc(frase)}</q> <span class="t-cita-medio">${esc(c.m || "")}</span></div>` : "");
 }
 // ordena calculando la clave de cada disco una sola vez: calcularla en cada comparación paraba la web hasta 7 s con todo el catálogo (N9.635)
 function porClave(ds, clave, comparar) { const k = new Map(ds.map(d => [d, clave(d)])); return ds.sort((a, b) => comparar(k.get(a), k.get(b), a, b)); }
@@ -64,7 +64,7 @@ function tarjeta(d, tamanos = tamanosVista(), extra = "") {
   </button>`;
 }
 
-// N9.101: la vista de lista tiene sitio de sobra: sello y país (AllMusic) y la frase de la mejor reseña con su medio (AllMusic, AOTY)
+// N9.645: qué enseña cada vista, igual en todas las pantallas (docs/web.md): Rejilla, lo mínimo; Grande y Lista añaden género, sello, país y la frase de la mejor reseña; Tabla, columnas
 function extraLista(d) {
   const donde = [d.sello, d.pais && nombrePais(d.pais)].filter(Boolean).join(" · "), c = d.cita, frase = c?.f ? c.f.replace(SOLO_IMPRESA, "").trim() : "";
   return (donde ? `<div class="t-sello">${esc(donde)}</div>` : "") + (frase ? `<div class="t-cita"><q${LE()}>${esc(frase)}</q> <span class="t-cita-medio">${esc(c.m || "")}${c.n != null ? ` · ${nota1(c.n)}` : ""}</span></div>` : "");

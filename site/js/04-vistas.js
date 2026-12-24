@@ -52,35 +52,34 @@ function conectarMas() {
 const COLUMNAS = [["fecha", d => d.fecha], ["artista", d => norm(d.artista)], ["disco", d => norm(d.titulo)],
   ["sello", d => norm(d.sello || "")], ["genero", d => norm(estiloDe(d, 1))], ["nota", d => d.nota ?? -1],
   ["resenas", d => d.n_resenas || 0], ["pais", d => norm(d.pais ? nombrePais(d.pais) : "")]];
-function pintarTabla(lista, main) {
-  const { campo = "fecha", dir = "desc" } = estado.tabla || {};
-  const clave = Object.fromEntries(COLUMNAS)[campo];
+// N9.645: la misma tabla en todas las pantallas; en «Lo mejor», con el puesto delante. `orden`: { campo, dir }, lo que se ha pulsado
+function tablaDiscos(ds, orden, puestos) {
+  const col = puestos ? [["puesto", d => puestos.get(d)], ...COLUMNAS] : COLUMNAS, { campo, dir } = orden, clave = Object.fromEntries(col)[campo];
   const ordenar = ds => porClave(ds, clave, (x, y, a, b) => {
     if (campo === "fecha" && dir === "desc" && (a.fecha > HOY) !== (b.fecha > HOY)) return a.fecha > HOY ? 1 : -1;      // N9.56: lo anunciado, después de lo publicado
     if (campo === "fecha" && dir === "desc" && a.fecha > HOY) return a.fecha < b.fecha ? -1 : 1;
-    return (x < y ? -1 : x > y ? 1 : 0) * (dir === "asc" ? 1 : -1) || b.fecha.localeCompare(a.fecha); }), orden = ordenar([...lista]);
-  const vis = orden.slice(0, estado.tandas * 100);
-  const cab = COLUMNAS.map(([c]) => `<th scope="col" aria-sort="${c === campo ? (dir === "asc" ? "ascending" : "descending") : "none"}">
+    return (x < y ? -1 : x > y ? 1 : 0) * (dir === "asc" ? 1 : -1) || b.fecha.localeCompare(a.fecha); });
+  const cab = col.map(([c]) => `<th scope="col" class="c-${c}" aria-sort="${c === campo ? (dir === "asc" ? "ascending" : "descending") : "none"}">
       <button data-col="${c}">${t("tabla." + c)}${c === campo ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>`).join("");
   // N9.121: cada celda lleva su clase para que en móvil la fila sea de dos líneas (disco + artista) y sin celdas vacías
-  const fila = d => `<tr><td class="t-fecha"><span class="portada t-mini" data-abrir="${esc(d.id)}">${portadaHTML(d, false, "48px")}</span><span>${d.fecha.startsWith(HOY.slice(0, 4)) || d.fecha_exacta === false ? fechaDisco(d) : fechaLarga(d.fecha)}</span></td><td class="c-artista" title="${esc(d.artista)}">${esc(d.artista)}</td>
+  const fila = d => `<tr>${puestos ? `<td class="c-puesto">${puestos.get(d)}</td>` : ""}<td class="t-fecha c-fecha"><span class="portada t-mini" data-abrir="${esc(d.id)}">${portadaHTML(d, false, "48px")}</span><span>${d.fecha.startsWith(HOY.slice(0, 4)) || d.fecha_exacta === false ? fechaDisco(d) : fechaLarga(d.fecha)}</span></td><td class="c-artista" title="${esc(d.artista)}">${esc(d.artista)}</td>
       <td class="c-disco"><button class="abre-ficha enlace-filtro" data-id="${esc(d.id)}" title="${esc(d.titulo)}">${esc(d.titulo)}</button></td>
       <td class="c-sello" title="${esc(d.sello || "")}">${esc(d.sello || "")}</td><td class="c-genero">${esc(estiloDe(d, 1))}</td>
       <td class="c-nota">${cajaNota(d)}</td><td class="t-num c-resenas">${d.n_resenas || ""}</td><td class="c-pais">${esc(d.pais ? nombrePais(d.pais) : "")}</td></tr>`;
   const filas = ds => { let h = ""; for (let i = 0; i < ds.length; i += 100) h += `<tbody class="trozo" data-caben="100">${ds.slice(i, i + 100).map(fila).join("")}</tbody>`; return h; };
-  main.innerHTML = `<section class="semana" data-seccion="tabla"><h2 class="barra-lista"><span class="b-n">${t("discos.n", { n: totalPerezoso() ?? orden.length })}${RESTO_PENDIENTE ? "+" : ""}</span>${botonesVista()}</h2>
-    <div class="tabla-caja"><table class="tabla-discos"><thead><tr>${cab}</tr></thead>${filas(vis)}</table></div>
-    ${orden.length > vis.length ? `<button class="mas" id="mas">${t("comun.ver_mas")}</button>` : ""}</section>`;
-  main.querySelector("thead").onclick = e => {
-    const b = e.target.closest("button[data-col]"); if (!b) return;
-    const c = b.dataset.col;
-    estado.tabla = { campo: c, dir: c === campo ? (dir === "asc" ? "desc" : "asc") : (["fecha", "nota", "resenas"].includes(c) ? "desc" : "asc") };
-    estado.tandas = 1; pintar();
-  };
+  return { orden: ordenar([...ds]), ordenar, filas, html: vis => `<div class="tabla-caja"><table class="tabla-discos${puestos ? " con-puesto" : ""}"><thead><tr>${cab}</tr></thead>${filas(vis)}</table></div>`,
+    conectar: (main, poner) => { main.querySelector("thead").onclick = e => { const c = e.target.closest("button[data-col]")?.dataset.col; if (!c) return;
+      poner({ campo: c, dir: c === campo ? (dir === "asc" ? "desc" : "asc") : (["fecha", "nota", "resenas"].includes(c) ? "desc" : "asc") }); estado.tandas = 1; pintar(); }; } };
+}
+function pintarTabla(lista, main) {
+  const T = tablaDiscos(lista, estado.tabla || { campo: "fecha", dir: "desc" }), vis = T.orden.slice(0, estado.tandas * 100);
+  main.innerHTML = `<section class="semana" data-seccion="tabla"><h2 class="barra-lista"><span class="b-n">${t("discos.n", { n: totalPerezoso() ?? T.orden.length })}${RESTO_PENDIENTE ? "+" : ""}</span>${botonesVista()}</h2>
+    ${T.html(vis)}
+    ${T.orden.length > vis.length ? `<button class="mas" id="mas">${t("comun.ver_mas")}</button>` : ""}</section>`;
+  T.conectar(main, x => { estado.tabla = x; });
   const mas = $("#mas"); if (mas) mas.onclick = pintarMas;
-  const tabla = main.querySelector("table"); crecer(100, orden, ordenar, filas, ds => anadirHTML(tabla, filas(ds)));
+  const tabla = main.querySelector("table"); crecer(100, T.orden, T.ordenar, T.filas, ds => anadirHTML(tabla, T.filas(ds)));
   alVagar(medirTrozos);
-  pintarMeses();
 }
 
 const masEsperados = lista => ordenFama(lista.filter(d => d.fecha > HOY && d.portada)).slice(0, 12);
@@ -179,14 +178,14 @@ function puestoAnio(d) {
 
 // Fila del ranking (F1, estilo AOTY): puesto, portada, título y artista, fecha y estilo, nota y nº de reseñas.
 function filaRanking(d, i) {
-  const estilo = d.subgeneros.slice(0, 2).map(nombreSub).join(" · ");
+  const estilo = (VISTA !== "rejilla" || !i) && d.subgeneros.slice(0, 2).map(nombreSub).join(" · ");
   // N9.554: portada grande, como el resto de listados (antes 64 px): el puesto y la nota van sobre ella
-  return `<li><button class="abre-ficha ranking-disco${i ? "" : " con-ambiente"}" data-id="${esc(d.id)}"${i ? "" : tonoDe(d, true)}>
+  return `<li><button class="abre-ficha ranking-disco${i || VISTA !== "rejilla" ? "" : " con-ambiente"}" data-id="${esc(d.id)}"${i || VISTA !== "rejilla" ? "" : tonoDe(d, true)}>
     <span class="t-img"><span class="puesto">${i + 1}</span><span class="portada">${portadaHTML(d, false, i || VISTA !== "rejilla" ? tamanosVista() : TAMANOS_HEROE)}</span></span>
     <span class="r-texto"><b class="r-titulo"${LE()}>${esc(d.titulo)}</b><span class="r-artista"${LE()}>${esc(d.artista)}</span>
       <span class="r-nota">${cajaNota(d)}<small>${t("resenas.n", { n: d.n_notas || d.n_resenas })}</small>${d.listas?.length ? ` <small>${t("mejores.en_listas", { n: d.listas.length })}</small>` : ""}</span>
       <span class="r-meta">${fechaDisco(d)}${estilo ? " · " + esc(estilo) : ""}</span>
-      ${imprescindible(d) ? ETIQUETA_IMPRESCINDIBLE() : ""}${VISTA === "grande" ? extraLista(d) : ""}</span>
+      ${imprescindible(d) ? ETIQUETA_IMPRESCINDIBLE() : ""}${VISTA !== "rejilla" ? extraLista(d) : ""}</span>
   </button></li>`;
 }
 
@@ -228,16 +227,19 @@ function pintarRanking(lista, main) {
     const vistos = new Set(); orden = orden.filter(d => { const k = norm(d.artista); if (vistos.has(k)) return false; vistos.add(k); return true; });
   }
   orden = orden.slice(0, max[estado.periodo] || 50);
+  const puesto = new Map(orden.map((d, i) => [d, i + 1])), T = VISTA === "tabla" && orden.length ? tablaDiscos(orden, estado.tablaMejor || { campo: "puesto", dir: "asc" }, puesto) : null;
+  if (T) orden = T.orden;
   const hasta = estado.tandas * DISCOS_POR_TANDA;      // como los demás listados: los 100 de golpe tardaban en salir el doble que cualquier otra pestaña
   const r = DATOS.imprescindible || { nota: 8, resenas: 3 };
   main.innerHTML = `<section class="semana" data-seccion="ranking"><h2 class="barra-lista"><span>${esc(titulo)}</span><button class="abre-leyenda" aria-haspopup="dialog" aria-label="${esc(t("leyenda.abrir"))}" title="${esc(t("leyenda.abrir"))}"><i class="ico-i" aria-hidden="true">i</i></button>${botonesVista()}</h2>
     ${barraPeriodos(`${estado.periodo === "mes" ? `<label class="orden"><span class="sr">${t("mejores.mes")}</span><select id="mesRanking">${meses.slice().reverse().map(m =>
         `<option value="${m}"${m === estado.mesRanking ? " selected" : ""}>${esc(FMT.mesAnio.format(comoFecha(m + "-01")))}</option>`).join("")}</select></label>` : ""}
       <label class="con-resenas"><input type="checkbox" id="unoPorArtista"${estado.unoPorArtista ? " checked" : ""}> <span>${t("mejores.uno_por_artista")}</span></label>`)}
-    ${orden.length ? `<ol class="ranking-lista">${orden.slice(0, hasta).map(filaRanking).join("")}</ol>${orden.length > hasta ? `<button class="mas" id="mas">${t("comun.ver_mas")}</button>` : ""}` : `<p class="estado">${t("mejores.sin_discos")}</p>`}
+    ${orden.length ? `${T ? T.html(orden.slice(0, hasta)) : `<ol class="ranking-lista">${orden.slice(0, hasta).map((d, i) => filaRanking(d, i)).join("")}</ol>`}${orden.length > hasta ? `<button class="mas" id="mas">${t("comun.ver_mas")}</button>` : ""}` : `<p class="estado">${t("mejores.sin_discos")}</p>`}
     <p class="aviso">${t("mejores.top", { n: orden.length })} · ${t("mejores.orden")} ${t("mejores.imprescindible_def", { nota: nota1(r.nota), n: r.resenas })}</p></section>`;
   main.insertAdjacentHTML("beforeend", seccionTalDia());
-  const puesto = new Map(orden.map((d, i) => [d, i])), filas = ds => ds.map(d => filaRanking(d, puesto.get(d))).join(""), fila = main.querySelector(".ranking-lista");
+  const filas = T ? T.filas : ds => ds.map(d => filaRanking(d, puesto.get(d) - 1)).join(""), fila = main.querySelector(".ranking-lista, .tabla-discos");
+  T?.conectar(main, x => { estado.tablaMejor = x; });
   crecer(DISCOS_POR_TANDA, orden, () => orden, filas, ds => anadirHTML(fila, filas(ds))); conectarMas();
   conectarPeriodos(main);
   const sel = main.querySelector("#mesRanking");

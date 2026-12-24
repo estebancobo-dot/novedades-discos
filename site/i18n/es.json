@@ -10,7 +10,7 @@
   "tema.oscuro": "Oscuro",
   "cab.filtros": "Filtros",
   "cab.buscar": "Buscar",
-  "pais.XW": "Mundial",
+  "pais.XW": "Internacional",
   "pais.XE": "Europa",
   "cab.buscar_ph": "Buscar",
   "cab.familias": "Familia de géneros",
@@ -221,6 +221,7 @@
     "other": "en {n} listas"
   },
   "vista.tabla": "Compacta",
+  "tabla.puesto": "N.º",
   "tabla.fecha": "Fecha",
   "tabla.artista": "Artista",
   "tabla.disco": "Disco",

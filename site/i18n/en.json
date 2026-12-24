@@ -10,7 +10,7 @@
   "tema.oscuro": "Dark",
   "cab.filtros": "Filters",
   "cab.buscar": "Search",
-  "pais.XW": "Worldwide",
+  "pais.XW": "International",
   "pais.XE": "Europe",
   "cab.buscar_ph": "Search",
   "cab.familias": "Genre family",
@@ -221,6 +221,7 @@
     "other": "on {n} lists"
   },
   "vista.tabla": "Compact",
+  "tabla.puesto": "No.",
   "tabla.fecha": "Date",
   "tabla.artista": "Artist",
   "tabla.disco": "Album",
