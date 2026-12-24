@@ -1,5 +1,7 @@
 # Versiones fijas (probadas). Dependabot propone las actualizaciones y las pruebas las validan.
 requests==2.34.2
+requests-cache==1.4.0       # páginas guardadas, caducidad y ETag (N9.659)
+pyrate-limiter==4.6.0       # ritmo por web (N9.659)
 beautifulsoup4==4.15.0
 lxml==6.1.3
 PyYAML==6.0.3

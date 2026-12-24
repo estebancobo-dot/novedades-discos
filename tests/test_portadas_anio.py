@@ -62,7 +62,7 @@ def test_un_bloqueo_para_y_un_404_se_apunta(tmp_path):
 
 def test_ritmo_y_429_los_cumple_el_modulo_comun():
     nav = navegador(cargar_config())
-    assert nav._intervalo("coverartarchive.org") >= 3 and nav.reintentos_429 == 0 and nav.robots
+    assert nav._intervalo("coverartarchive.org") >= 3 and nav.p["reintentos_429"] == 0 and nav.robots
 
 
 def test_guarda_el_color_medio_de_cada_portada(tmp_path):

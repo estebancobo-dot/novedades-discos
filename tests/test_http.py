@@ -9,32 +9,13 @@ import pytest
 
 from scraper.config import cargar_config
 from scraper.http import Bloqueado, Navegador, guardar_json
-
-
-class RespuestaFalsa:
-    def __init__(self, estado, texto="", cabeceras=None, url="https://web.example/x"):
-        self.status_code, self.text, self.headers, self.url = estado, texto, cabeceras or {}, url
-        self.encoding, self.apparent_encoding = "utf-8", "utf-8"
-
-
-class SesionFalsa:
-    def __init__(self, respuestas):
-        self.respuestas = list(respuestas)
-        self.llamadas = 0
-
-    def get(self, url, headers=None, timeout=None, stream=False):
-        self.llamadas += 1
-        return self.respuestas.pop(0)
+from tests.red_falsa import Red, envejecer, navegador
 
 
 @pytest.fixture
 def nav(tmp_path, monkeypatch):
-    cfg = cargar_config()
-    cfg["rutas"] = dict(cfg["rutas"], cache_http=str(tmp_path / "http"))
-    cfg["peticiones"] = dict(cfg["peticiones"], intervalo_por_defecto=0.0, intervalos={}, respetar_robots_txt=False)
-    n = Navegador(cfg, str(tmp_path))
     monkeypatch.setattr(time, "sleep", lambda s: None)          # las esperas no hacen falta en la prueba
-    return n
+    return navegador(tmp_path)
 
 
 def test_detecta_verificacion_anti_bots(nav):
@@ -45,53 +26,53 @@ def test_detecta_verificacion_anti_bots(nav):
 
 
 def test_bloqueo_marca_la_web_y_no_vuelve_a_pedir(nav):
-    nav.sesion = SesionFalsa([RespuestaFalsa(200, "<title>Just a moment...</title>")])
+    red = Red(nav, [(200, "<title>Just a moment...</title>")])
     with pytest.raises(Bloqueado):
         nav.get("https://web.example/a")
     with pytest.raises(Bloqueado):
         nav.get("https://web.example/b")                    # ya no se pide: se deja la web
-    assert nav.sesion.llamadas == 1
+    assert red.llamadas == 1
 
 
 def test_429_espera_y_reintenta_antes_de_bloquear(nav):
-    nav.sesion = SesionFalsa([RespuestaFalsa(429, cabeceras={"Retry-After": "3"}), RespuestaFalsa(200, "bien")])
+    red = Red(nav, [(429, "", {"Retry-After": "3"}), (200, "bien")])
     r = nav.get("https://web.example/api")
-    assert r.estado == 200 and r.texto == "bien" and nav.sesion.llamadas == 2
+    assert r.estado == 200 and r.texto == "bien" and red.llamadas == 2
 
 
 def test_429_persistente_acaba_en_bloqueo(nav):
-    nav.sesion = SesionFalsa([RespuestaFalsa(429)] * 3)
+    red = Red(nav, [(429,)] * 3)
     with pytest.raises(Bloqueado):
         nav.get("https://web.example/api")
-    assert nav.sesion.llamadas == 3                         # 1 + 2 reintentos
+    assert red.llamadas == 3                         # 1 + 2 reintentos
 
 
 def test_503_de_musicbrainz_se_reintenta(nav):
-    nav.sesion = SesionFalsa([RespuestaFalsa(503), RespuestaFalsa(503), RespuestaFalsa(200, "{}")])
+    Red(nav, [(503,), (503,), (200, "{}")])
     assert nav.get("https://musicbrainz.org/ws/2/x").estado == 200
 
 
 def test_cache_evita_repetir_peticion(nav):
-    nav.sesion = SesionFalsa([RespuestaFalsa(200, "uno")])
+    red = Red(nav, [(200, "uno")])
     assert nav.get("https://web.example/c").texto == "uno"
     assert nav.get("https://web.example/c").desde_cache
-    assert nav.sesion.llamadas == 1
+    assert red.llamadas == 1
 
 
 def test_404_no_se_guarda_ni_bloquea(nav):
-    nav.cache_404_seg = 0                                   # con la caché de 404 apagada, el siguiente intento vuelve a preguntar
-    nav.sesion = SesionFalsa([RespuestaFalsa(404, "no"), RespuestaFalsa(200, "ya")])
+    nav.caducidad = {**nav.caducidad, "horas_404": 0}                                   # con la caché de 404 apagada, el siguiente intento vuelve a preguntar
+    Red(nav, [(404, "no"), (200, "ya")])
     assert nav.get("https://web.example/d").estado == 404
     assert nav.get("https://web.example/d").estado == 200
 
 
 def test_404_se_recuerda_el_tiempo_configurado(nav):
     """F3-12/F3-44: una página que da 404 (año sin publicar) no se vuelve a pedir dentro de `cache_404_horas`."""
-    assert nav.cache_404_seg > 0
-    nav.sesion = SesionFalsa([RespuestaFalsa(404, "no")])
+    assert nav.caducidad["horas_404"] > 0
+    red = Red(nav, [(404, "no")])
     assert nav.get("https://web.example/futuro").estado == 404
     r = nav.get("https://web.example/futuro")
-    assert r.estado == 404 and r.desde_cache and nav.sesion.llamadas == 1
+    assert r.estado == 404 and r.desde_cache and red.llamadas == 1
     assert nav.contadores["web.example"]["404_cache"] == 1
 
 
@@ -100,81 +81,60 @@ def test_406_es_bloqueo(nav):
     assert nav.es_bloqueo(406, "Not Acceptable", {})
 
 
-class SesionConCabeceras(SesionFalsa):
-    def __init__(self, respuestas):
-        super().__init__(respuestas)
-        self.enviadas = []
-
-    def get(self, url, headers=None, timeout=None):
-        self.enviadas.append(dict(headers or {}))
-        return super().get(url, headers, timeout)
-
-
-def _caducar(nav, url, horas=48):
-    import datetime as dt
-    d = nav.registro_guardado(url)                # N9.102-P3: del almacén (o del fichero si está apagado)
-    d["fecha"] = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=horas)).isoformat()
-    nav._guardar_registro(url, d)
-
-
 def test_peticion_condicional_etag_y_304(nav):
     """E1/F1-25/F2-04/F3-11: con la copia caducada se reenvía ETag y Last-Modified; un 304 renueva la copia sin descargar."""
     url = "https://web.example/feed"
-    nav.sesion = SesionConCabeceras([RespuestaFalsa(200, "<rss/>", {"ETag": '"abc"', "Last-Modified": "Sat, 01 Jan 2026 00:00:00 GMT"})])
+    red = Red(nav, [(200, "<rss/>", {"ETag": '"abc"', "Last-Modified": "Sat, 01 Jan 2026 00:00:00 GMT"})])
     assert nav.get(url).texto == "<rss/>"
-    _caducar(nav, url)
-    nav.sesion.respuestas = [RespuestaFalsa(304, "")]
+    envejecer(nav, url, 48)
+    red.guion = [(304, "")]
     r = nav.get(url)
     assert r.estado == 200 and r.texto == "<rss/>" and r.desde_cache and r.revalidada
-    enviada = nav.sesion.enviadas[-1]
+    enviada = red.enviadas[-1].headers
     assert enviada["If-None-Match"] == '"abc"' and enviada["If-Modified-Since"].startswith("Sat, 01 Jan 2026")
     assert nav.contadores["web.example"]["304"] == 1
-    assert nav.get(url).desde_cache and nav.sesion.llamadas == 2        # la fecha interna se renovó: ya es vigente
+    assert nav.get(url).desde_cache and red.llamadas == 2        # la fecha interna se renovó: ya es vigente
 
 
 def test_sin_validadores_no_hay_peticion_condicional_y_200_reemplaza(nav):
     url = "https://web.example/sinetag"
-    nav.sesion = SesionConCabeceras([RespuestaFalsa(200, "uno")])
+    red = Red(nav, [(200, "uno")])
     nav.get(url)
-    _caducar(nav, url)
-    nav.sesion.respuestas = [RespuestaFalsa(200, "dos", {"ETag": "x"})]
+    envejecer(nav, url, 48)
+    red.guion = [(200, "dos", {"ETag": "x"})]
     assert nav.get(url).texto == "dos"
-    assert "If-None-Match" not in nav.sesion.enviadas[-1]
-    assert nav.registro_guardado(url)["etag"] == "x"
+    assert "If-None-Match" not in red.enviadas[-1].headers
+    assert nav._previa(url).headers["ETag"] == "x" and nav.registro_guardado(url)["texto"] == "dos"
 
 
 def test_5xx_de_cualquier_web_se_reintenta_con_retroceso_exponencial_y_aleatorio(nav, monkeypatch):
     esperas = []
     monkeypatch.setattr(time, "sleep", lambda s: esperas.append(s))
-    nav.sesion = SesionFalsa([RespuestaFalsa(502), RespuestaFalsa(500), RespuestaFalsa(200, "ok")])
+    Red(nav, [(502,), (500,), (200, "ok")])
     assert nav.get("https://web.example/x5").texto == "ok"
-    base = nav.espera_503
+    base = nav.p["espera_503_seg"]
     assert len(esperas) == 2
     assert base <= esperas[0] <= base * 1.25 + 1e-9 and 2 * base <= esperas[1] <= 2 * base * 1.25 + 1e-9
 
 
 def test_5xx_persistente_se_devuelve_tras_los_reintentos(nav):
-    nav.sesion = SesionFalsa([RespuestaFalsa(500)] * 5)
+    red = Red(nav, [(500,)] * 5)
     assert nav.get("https://web.example/x6").estado == 500
-    assert nav.sesion.llamadas == 1 + nav.reintentos_5xx
-
-
-class RespuestaConHistorial(RespuestaFalsa):
-    history = [object()]
+    assert red.llamadas == 1 + nav.p["reintentos_5xx"]
 
 
 def test_dominio_suspendido_o_redirigido_es_una_caida(nav):
     """F3-02: una redirección a una página de suspensión o a otro dominio es un error, no datos; y no se guarda."""
     from scraper.http import Caida
-    nav.sesion = SesionFalsa([RespuestaConHistorial(200, "suspendida", url="https://web.example/cgi-sys/suspendedpage.cgi")])
+    destinos = {"/lista": "https://web.example/cgi-sys/suspendedpage.cgi", "/lista2": "https://otro-dominio.com/", "/lista3": "https://www.web.example/buena"}
+    Red(nav, lambda p: (302, "", {"Location": destinos[p.path_url]}) if p.path_url in destinos else "ok")
     with pytest.raises(Caida):
         nav.get("https://web.example/lista")
-    nav.sesion = SesionFalsa([RespuestaConHistorial(200, "otra web", url="https://otro-dominio.com/")])
     with pytest.raises(ConnectionError):                    # Caida es un ConnectionError: leer_fuente la deja en «error»
         nav.get("https://web.example/lista2")
-    assert not os.path.exists(nav._ruta_cache("https://web.example/lista"))
-    nav.sesion = SesionFalsa([RespuestaConHistorial(200, "ok", url="https://www.web.example/lista3")])     # www y http→https no son caída
-    assert nav.get("https://web.example/lista3").texto == "ok"
+    assert nav.registro_guardado("https://web.example/lista") is None and nav.registro_guardado("https://web.example/lista2") is None
+    r = nav.get("https://web.example/lista3")               # www y http→https no son caída
+    assert r.texto == "ok" and r.url == "https://www.web.example/buena" and nav.get("https://web.example/lista3").desde_cache
 
 
 def test_dos_webs_con_ritmos_distintos_no_se_esperan_entre_si(tmp_path):
@@ -230,55 +190,47 @@ def test_guardar_json_es_atomico(tmp_path):
 
 
 def test_pagina_de_verificacion_en_cache_no_se_reutiliza(nav):
-    import json as _j
+    """Se guardó antes de conocer la señal: se quita y se pide otra vez; no cuenta como bloqueo de hoy."""
     url = "https://web.example/lista"
-    ruta = nav._ruta_cache(url)
-    os.makedirs(os.path.dirname(ruta), exist_ok=True)
-    with open(ruta, "w") as f:
-        _j.dump({"url": url, "estado": 200, "texto": "<p>Please wait while your request is being verified...</p>"}, f)
-    nav.sesion = SesionFalsa([RespuestaFalsa(200, "contenido bueno")])
-    assert nav.get(url).texto == "contenido bueno" and nav.sesion.llamadas == 1
+    red = Red(nav, ["<p>Please wait while your request is being verified...</p>", "contenido bueno"])
+    textos, nav.bloqueo = nav.bloqueo, {**nav.bloqueo, "textos": []}
+    nav.get(url)
+    nav.bloqueo = textos
+    assert nav.get(url).texto == "contenido bueno" and red.llamadas == 2 and not nav.hosts_bloqueados
 
 
 # ---- N9.81-A8 / E5: una sola capa HTTP -------------------------------------------------------------------------
 
-class SesionMixta(SesionFalsa):
-    def post(self, url, data=None, headers=None, timeout=None):
-        self.llamadas += 1
-        self.ultimo_post = (url, data, headers)
-        return self.respuestas.pop(0)
-
-
 def test_5xx_de_cualquier_web_se_reintenta_con_retroceso(nav):
     esperas = []
     time.sleep = lambda s: esperas.append(s)
-    nav.sesion = SesionFalsa([RespuestaFalsa(500), RespuestaFalsa(502), RespuestaFalsa(200, "ok")])
+    Red(nav, [(500,), (502,), (200, "ok")])
     assert nav.get("https://web.example/x").texto == "ok"
     assert len(esperas) == 2 and esperas[0] < esperas[1]       # exponencial (con algo de azar, nunca baja)
 
 
 def test_5xx_persistente_devuelve_el_estado_y_no_se_guarda(nav):
-    nav.sesion = SesionFalsa([RespuestaFalsa(503)] * 3)
-    assert nav.get("https://web.example/x").estado == 503 and nav.sesion.llamadas == 3     # 1 + 2 reintentos
-    assert not os.listdir(nav.dir_cache)
+    red = Red(nav, [(503,)] * 3)
+    assert nav.get("https://web.example/x").estado == 503 and red.llamadas == 3     # 1 + 2 reintentos
+    assert nav.registro_guardado("https://web.example/x") is None
 
 
 def test_post_json_usa_ritmo_bloqueo_y_agente_de_musicbrainz(nav):
-    nav.sesion = SesionMixta([RespuestaFalsa(200, "[1]"), RespuestaFalsa(403, "no")])
+    red = Red(nav, [(200, "[1]"), (403, "no")])
     r = nav.post_json("https://api.listenbrainz.org/1/popularity/artist", {"artist_mbids": ["a"]})
-    assert r.estado == 200 and json.loads(nav.sesion.ultimo_post[1]) == {"artist_mbids": ["a"]}
-    assert nav.sesion.ultimo_post[2]["User-Agent"] == nav.ua_mb and nav.sesion.ultimo_post[2]["Content-Type"] == "application/json"
+    assert r.estado == 200 and json.loads(red.enviadas[0].body) == {"artist_mbids": ["a"]}
+    assert red.enviadas[0].headers["User-Agent"] == nav.identificacion["user_agent_musicbrainz"] and red.enviadas[0].headers["Content-Type"] == "application/json"
     with pytest.raises(Bloqueado):
         nav.post_json("https://api.listenbrainz.org/1/popularity/artist", {})
     with pytest.raises(Bloqueado):
         nav.post_json("https://api.listenbrainz.org/1/popularity/artist", {})
-    assert nav.sesion.llamadas == 2
+    assert red.llamadas == 2
 
 
 def test_cupo_agotado_espera_lo_que_diga_la_cabecera(nav):
     esperas = []
     time.sleep = lambda s: esperas.append(s)
-    nav.sesion = SesionFalsa([RespuestaFalsa(200, "{}", {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset-In": "7"})])
+    Red(nav, [(200, "{}", {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset-In": "7"})])
     nav.get("https://web.example/c")
     assert 7.0 in esperas
 
@@ -289,11 +241,8 @@ def test_intervalo_gana_la_clave_mas_especifica(nav):
 
 
 def test_flujo_para_ante_bloqueo_y_error(nav):
-    class R(RespuestaFalsa):
-        raw = object()
-        def close(self): pass
-    nav.sesion = SesionFalsa([R(200), R(404), R(403)])
-    assert nav.flujo("https://data.example/f.tar").raw is R.raw
+    Red(nav, ["trozos", (404,), (403,)])
+    assert nav.flujo("https://data.example/f.tar").raw.read() == b"trozos"
     with pytest.raises(ConnectionError):
         nav.flujo("https://data.example/g.tar")
     with pytest.raises(Bloqueado):
@@ -309,8 +258,8 @@ def test_ningun_modulo_usa_urllib_directo():
 
 def test_n9103_contadores_miden_ms_bytes_y_hallados(nav):
     """N9.103-1.1/2.1: por web, peticiones reales con su tiempo, bytes y qué contestaron (200 hallado, 404 no hallado)."""
-    nav.cache_404_seg = 0
-    nav.sesion = SesionFalsa([RespuestaFalsa(200, "hola"), RespuestaFalsa(404, "no")])
+    nav.caducidad = {**nav.caducidad, "horas_404": 0}
+    Red(nav, [(200, "hola"), (404, "no")])
     nav.get("https://web.example/a")
     nav.get("https://web.example/b")
     c = nav.contadores["web.example"]
@@ -347,14 +296,8 @@ def test_sin_saber_que_permite_robots_no_se_lee(nav, respuestas, lee):
 
     from scraper.http import Caida
 
-    class Sesion(SesionFalsa):
-        def get(self, url, **k):
-            r = super().get(url)
-            if r == "red":
-                raise requests.ConnectionError("corte")
-            return RespuestaFalsa(*r, url=url)
-
-    nav.robots, nav.sesion = True, Sesion(respuestas)
+    nav.robots = True
+    Red(nav, [requests.ConnectionError("corte") if r == "red" else r for r in respuestas] + [(503,)] * 2)
     if lee:
         assert nav._permitido("https://web.example/a")
     else:
@@ -366,15 +309,29 @@ def test_las_respuestas_de_musicbrainz_no_se_guardan_dos_veces(nav, tmp_path):
     """N9.81-B-R11: lo que sirve de cada respuesta ya va a la caché de MusicBrainz; la página entera se guardaba otra vez."""
     from scraper.musicbrainz import MusicBrainz
 
-    class R:
-        status_code, url, encoding, headers = 200, "https://musicbrainz.org/ws/2/x", "utf-8", {}
-        text = '{"release-groups": []}'
-        content = text.encode()
-
-    nav.sesion = SesionFalsa([R(), R()])
-    guardadas = []
-    nav._guardar_registro = lambda url, reg: guardadas.append(url)
+    Red(nav, lambda p: '{"release-groups": []}')
     mb = MusicBrainz(nav, str(tmp_path / "mb.json"))
-    assert mb._json("release-group?query=x") == {"release-groups": []} and guardadas == []
+    assert mb._json("release-group?query=x") == {"release-groups": []} and len(nav.guardada.cache.responses) == 0
     nav.get("https://revista.example/x")
-    assert guardadas == ["https://revista.example/x"]
+    assert len(nav.guardada.cache.responses) == 1
+
+
+def test_cada_404_caduca_con_su_regla_y_una_lista_cerrada_dura_mas(tmp_path):
+    """F3-05/F3-12: 20 h para una página normal, 1 h para un 404 y un año para la lista de un año cerrado."""
+    n = navegador(tmp_path)
+    n.caducidad = {"horas": 20, "horas_404": 1}
+    red = Red(n, lambda p: (404, "no") if "nada" in p.url else "ok")
+    for u, horas, h in (("nada", 2, None), ("normal", 21, None), ("cerrada", 24 * 30, 8760)):
+        url = f"https://web.example/{u}"
+        n.get(url, cache_horas=h)
+        antes = red.llamadas
+        assert n.get(url, cache_horas=h).desde_cache
+        envejecer(n, url, horas)
+        assert n.get(url, cache_horas=h).desde_cache is (u == "cerrada")
+        assert red.llamadas == antes + (u != "cerrada")
+
+
+def test_la_misma_pagina_pedida_con_otras_cabeceras_es_la_misma_copia(nav):
+    red = Red(nav, lambda p: (200, "x", {"Vary": "Accept, User-Agent, Cookie"}))
+    nav.get("https://web.example/v", acepta="application/json")
+    assert nav.get("https://web.example/v").desde_cache and red.llamadas == 1

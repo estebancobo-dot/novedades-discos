@@ -112,8 +112,6 @@ jobs:
           path: data/cache/volcado_artistas.jsonl.gz
           key: volcado-artistas-${{ steps.ultimo.outputs.nombre }}
           lookup-only: true
-      - name: ¿Contesta la web de descargas de Discogs?
-        run: python -m scraper.discogs_artistas        # N9.660: qué responde cada semana, aunque no toque hacer el índice
       - name: Descargar los volcados de artistas y construir su índice (streaming)
         id: indice_art
         if: steps.ya_art.outputs.cache-hit != 'true' || inputs.forzar

@@ -14,7 +14,6 @@ import pytest
 
 from scraper import pipeline, validar
 from scraper.config import cargar_config
-from scraper.http import Navegador, guardar_json
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -351,100 +350,42 @@ def test_los_puntos_de_control_suben_solo_el_estado_y_las_caches_pequenas():
 
 
 # ----------------------------------------------------------------------------------------------- caché HTTP con fecha interna (A2)
-class _R:
-    def __init__(self, estado, texto):
-        self.status_code, self.text, self.headers, self.url = estado, texto, {}, "https://web.example/x"
-        self.encoding = self.apparent_encoding = "utf-8"
-
-
-class _Sesion:
-    def __init__(self, textos):
-        self.textos, self.llamadas = list(textos), 0
-
-    def get(self, url, headers=None, timeout=None):
-        self.llamadas += 1
-        return _R(200, self.textos.pop(0))
-
-
-@pytest.fixture
-def nav(tmp_path, monkeypatch):
-    cfg = cargar_config()
-    cfg["rutas"] = dict(cfg["rutas"], cache_http=str(tmp_path / "http"))
-    cfg["peticiones"] = dict(cfg["peticiones"], intervalo_por_defecto=0.0, intervalos={}, respetar_robots_txt=False)
-    monkeypatch.setattr(time, "sleep", lambda s: None)
-    return Navegador(cfg, str(tmp_path))
-
-
-def _guardar_pagina(nav, url, fecha, texto="viejo"):
-    p = nav._ruta_cache(url)
-    os.makedirs(os.path.dirname(p), exist_ok=True)
-    d = {"url": url, "estado": 200, "texto": texto}
-    if fecha is not None:
-        d["fecha"] = fecha.isoformat()
-    guardar_json(p, d)
-    return p
-
-
-def test_la_cache_http_caduca_por_su_fecha_interna_no_por_el_mtime(nav):
-    """A2: `git checkout`/restaurar la caché ponen «ahora» a todos los ficheros; una página de hace 5 días no puede parecer de hoy."""
-    url = "https://web.example/vieja"
-    p = _guardar_pagina(nav, url, dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=5))
-    os.utime(p, None)                                  # mtime = ahora
-    nav.sesion = _Sesion(["nuevo"])
-    r = nav.get(url)
-    assert r.texto == "nuevo" and not r.desde_cache and nav.sesion.llamadas == 1
-    assert nav.registro_guardado(url)["fecha"] > (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=1)).isoformat(), "la copia nueva lleva fecha"
-
-
-def test_una_pagina_reciente_se_sirve_aunque_el_fichero_parezca_antiguo(nav):
-    url = "https://web.example/reciente"
-    p = _guardar_pagina(nav, url, dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1), "guardado")
-    viejo = time.time() - 30 * 86400
-    os.utime(p, (viejo, viejo))                        # mtime de hace un mes
-    nav.sesion = _Sesion([])
-    r = nav.get(url)
-    assert r.desde_cache and r.texto == "guardado" and nav.sesion.llamadas == 0
-
-
-def test_una_pagina_sin_fecha_interna_se_considera_caducada_pero_sigue_ahi_para_quien_la_lee_sin_mirar_su_edad(nav):
-    url = "https://web.example/sin-fecha"
-    p = _guardar_pagina(nav, url, None, "antigua")
-    assert not nav._vigente(json.load(open(p)))          # sin fichero que mirar: caducada
-    # N9.81-H: con el fichero delante se usa SU fecha (una caché anterior a N9.84 no se tira entera): reciente vale, vieja caduca
-    assert nav._vigente(json.load(open(p)), p)
-    viejo = time.time() - 3 * 86400
-    os.utime(p, (viejo, viejo))
-    nav.sesion = _Sesion(["nueva"])
-    assert nav.get(url).texto == "nueva"
+def test_la_pagina_guardada_caduca_por_su_fecha_interna_no_por_la_del_fichero(tmp_path):
+    """A2: `git checkout` o restaurar la caché ponen «ahora» o una fecha vieja al fichero; lo que cuenta es la fecha guardada con cada página."""
+    from tests.red_falsa import Red, envejecer, navegador
+    nav = navegador(tmp_path)
+    red = Red(nav, ["viejo", "guardado", "nuevo"])
+    nav.get("https://web.example/vieja")
+    nav.get("https://web.example/reciente")
+    envejecer(nav, "https://web.example/vieja", 5 * 24)
+    for f, hace in (("paginas.sqlite", 30 * 86400),):
+        t = time.time() - hace
+        os.utime(tmp_path / "http" / f, (t, t))
+    otra = navegador(tmp_path)                                  # otra ejecución
+    red = Red(otra, ["nuevo"])
+    r = otra.get("https://web.example/reciente")
+    assert r.desde_cache and r.texto == "guardado" and red.llamadas == 0
+    assert otra.registro_guardado("https://web.example/vieja")["texto"] == "viejo"      # quien no mira la edad la sigue viendo
+    r = otra.get("https://web.example/vieja")
+    assert r.texto == "nuevo" and not r.desde_cache and red.llamadas == 1
+    assert otra.registro_guardado("https://web.example/vieja")["fecha"] > (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=1)).isoformat()
 
 
 def test_las_esperas_y_reintentos_de_red_salen_de_la_configuracion(tmp_path, monkeypatch):
     """A21: reintentos y esperas de http.py ya no están escritos en el código."""
     import requests
-    cfg = cargar_config()
-    cfg["rutas"] = dict(cfg["rutas"], cache_http=str(tmp_path / "http"))
-    cfg["peticiones"] = dict(cfg["peticiones"], intervalo_por_defecto=0.0, intervalos={}, respetar_robots_txt=False,
-                             reintentos_red=1, espera_red_seg=7)
-    n = Navegador(cfg, str(tmp_path))
-    esperas = []
+    from tests.red_falsa import Red, navegador
+    n, esperas = navegador(tmp_path, reintentos_red=1, espera_red_seg=7), []
     monkeypatch.setattr(time, "sleep", lambda s: esperas.append(s))
-
-    class Caida:
-        llamadas = 0
-
-        def get(self, *a, **k):
-            Caida.llamadas += 1
-            raise requests.ConnectionError("sin red")
-
-    n.sesion = Caida()
+    red = Red(n, [requests.ConnectionError("sin red")] * 2)
     with pytest.raises(ConnectionError):
         n.get("https://web.example/caida")
-    assert Caida.llamadas == 2 and len(esperas) == 1 and 7.0 <= esperas[0] <= 7.0 * 1.25 + 1e-9   # E5: con aleatoriedad
+    assert red.llamadas == 2 and len(esperas) == 1 and 7.0 <= esperas[0] <= 7.0 * 1.25 + 1e-9   # E5: con aleatoriedad
 
 
 def test_la_configuracion_trae_todas_las_constantes_de_http_y_pipeline():
     c = cargar_config()
-    for k in ("reintentos_red", "espera_red_seg", "espera_503_seg", "espera_429_seg", "retry_after_max_seg"):
+    for k in ("reintentos_red", "reintentos_429", "espera_red_seg", "espera_503_seg", "espera_429_seg", "retry_after_max_seg"):
         assert k in c["peticiones"], k
     for k in ("fuera_de_git", "se_rehace", "git_rutas", "git_reintentos", "caducidad_ejecucion_dias", "codigo_parcial", "punto_control"):
         assert k in c["persistencia"], k

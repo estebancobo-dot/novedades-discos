@@ -19,10 +19,10 @@ caducidad:
     factor_max: &mb_factor 4            # …y cada «no encontrado» seguido de otro duplica la espera hasta ×N (1 = sin duplicar)
     # Si se buscó con el índice del volcado cargado, «no encontrado» no caduca por días: vale hasta el volcado siguiente (musicbrainz.py)
 
-# Cachés en el almacén SQLite (scraper/almacen.py, scraper/cache_almacen.py). `activo: false` = en ficheros.
+# Datos y caché de MusicBrainz en el almacén SQLite (scraper/almacen.py). `activo: false` = en ficheros. Las páginas web las guarda requests-cache (http.py).
 almacen:
   activo: true
-  caches: [http, musicbrainz]
+  caches: [musicbrainz]
   # N9.102-P4: candidatos, discos y descartados también viven en el almacén (scraper/datos_io.py; fichero `rutas.almacen_datos`, fuera de git).
   tablas: [candidato, disco, descartado]
   por_mes: [disco]         # N9.658: además de los candidatos, se guardan en un fichero por mes (data/discos/AAAA-MM.jsonl.gz): caben más años
@@ -112,13 +112,13 @@ peticiones:
     - https://labs.api.listenbrainz.org/similar-artists/   # artistas parecidos (ListenBrainz Labs)
     - https://data.metabrainz.org/pub/musicbrainz/data/fullexport/   # volcados oficiales de MusicBrainz (universo.py)
     - https://api.listenbrainz.org/1/explore/   # https://listenbrainz.readthedocs.io/en/latest/users/api/explore.html (fresh-releases)
+  reintentos_429: 2              # «vas demasiado rápido»: tras estos reintentos se trata como bloqueo
   reintentos_503: 5              # MusicBrainz responde 503 cuando está saturado
   # Reintentos y esperas de scraper/http.py
   reintentos_red: 2              # fallos de conexión por URL antes de rendirse
   espera_red_seg: 5              # espera tras un fallo de conexión (se multiplica por el nº de intento)
   espera_503_seg: 3              # idem tras un 503 de MusicBrainz
   espera_429_seg: 20             # idem tras un 429 sin Retry-After
-  enfriamiento_global: true      # N9.316: tras un 503/429 la web descansa para todos los hilos, no solo para el que lo recibió
   robots_estados_no_leer: [500, 502, 503, 504]   # N9.316: robots.txt caído = no se lee esa web (RFC 9309); [] = permitido
   retry_after_max_seg: 120       # tope de la espera que pida una web con Retry-After
   # N9.81-E5: retroceso exponencial (espera × 2^(intento-1)) con un añadido aleatorio, para 5xx y fallos de red
@@ -407,12 +407,11 @@ rutas:
   estado_fuentes: data/estado_fuentes.json
   busqueda_inversa_resumen: data/busqueda_inversa.json   # N9.102-1a: resumen y últimas ejecuciones de la búsqueda inversa (rama datos)
   cache_busqueda_inversa: data/cache/busqueda_inversa.json
-  cache_http: data/cache/http
+  cache_http: data/cache/http              # páginas leídas (paginas.sqlite, GB): fuera de git, viaja con la caché de Actions
   cache_lecturas: data/cache/lecturas  # lo leído de cada fuente (para reanudar)
   cache_musicbrainz: data/cache/musicbrainz.json   # caché ANTIGUA: con almacen.activo solo se lee una vez para importarla
   almacen_datos: data/almacen_datos.db   # N9.102-P4: candidatos, discos y descartados (~100 MB, fuera de git). No se guarda entre cargas: se vuelve a llenar con los ficheros de la rama `datos`
   almacen: data/novedades.db           # N9.102-P3: almacén SQLite (WAL); MusicBrainz y, luego, el resto de datos
-  almacen_http: data/cache/http/almacen.db   # N9.102-P3: páginas HTTP aparte (GB; fuera de git, viaja con la caché de Actions)
   cache_bandcamp: data/cache/bandcamp.json
   cache_etiquetas_extra: data/cache/etiquetas_extra.json
   listas_anuales: data/listas_anuales.json   # listas de fin de año (lo mejor de cada año)

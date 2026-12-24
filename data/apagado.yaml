@@ -18,4 +18,5 @@ apagado:
 - {fuente: beatsperminute, fecha: 2026-12-22, revisar: 2027-06-22, respuesta: la dirección es otra web, causa: cambió de dueño}
 - {fuente: folkandtumble, fecha: 2026-12-12, revisar: 2027-03-12, respuesta: 302 a «cuenta suspendida», causa: el dominio no está pagado}
 - {id: bandcamp_fotos, fecha: 2026-12-24, revisar: 2027-01-24, respuesta: página de verificación tras 127 fotos, causa: demasiadas seguidas, donde: data/sellos.yaml (max_fotos)}
+- {id: discogs_copia, fecha: 2026-12-24, revisar: 2027-01-24, respuesta: HTTP 403 en robots.txt desde GitHub el 22 y el 24-dic, causa: bloquea a las máquinas de GitHub; desde otra contesta bien, donde: data/volcados.yaml (discogs)}
 - {id: itunes, fecha: 2026-12-22, revisar: 2027-01-22, respuesta: HTTP 403 dos veces, causa: sin saber, donde: quitado del código}

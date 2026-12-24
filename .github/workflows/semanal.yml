@@ -162,6 +162,7 @@ jobs:
           [ -n "$FASES" ] && ORDEN="$ORDEN --fases=$FASES"
           [ -n "$SOLO" ] && ORDEN="$ORDEN --solo=$SOLO"
           [ -n "$FECHAS" ] && ORDEN="$ORDEN --fechas=$FECHAS"
+          python -m scraper.paginas_antiguas          # N9.659: una sola vez, lo guardado hasta el 24-dic pasa al formato nuevo
           python -m scraper.fusion          # N9.586: recupera, una sola vez, los datos que pisó la puesta al día del 22-dic (recogida.reparar_desde)
           set +e
           $LIMITE $ORDEN

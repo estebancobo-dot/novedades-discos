@@ -85,7 +85,7 @@ def completar(nav, cfg: dict, indice: str) -> int:
 
 
 def main() -> int:
-    """¿Contesta hoy la web de descargas de Discogs? Dice cuál es el último fichero o qué ha respondido (N9.660)."""
+    """¿Contesta hoy la web de descargas de Discogs? Dice cuál es el último fichero o qué ha respondido (N9.660; para la revisión de data/apagado.yaml)."""
     from .config import RAIZ, cargar_config, cargar_yaml
     from .http import Bloqueado, Navegador, Prohibido
     try:
