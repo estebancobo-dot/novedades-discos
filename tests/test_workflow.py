@@ -525,7 +525,7 @@ def test_lo_que_importa_el_programa_esta_en_requirements():
     import sys
     from pathlib import Path
     raiz = Path(__file__).resolve().parents[1]
-    paquete = {"PIL": "pillow", "bs4": "beautifulsoup4", "dateutil": "python-dateutil", "yaml": "pyyaml"}
+    paquete = {"PIL": "pillow", "bs4": "beautifulsoup4", "dateutil": "python-dateutil", "usp": "ultimate-sitemap-parser", "yaml": "pyyaml"}
     puestos = {re.split(r"[=<>\[ ]", x)[0].lower() for x in (raiz / "requirements.txt").read_text(encoding="utf-8").splitlines() if x and x[0] != "#"}
     usa = set()
     for f in (raiz / "scraper").rglob("*.py"):

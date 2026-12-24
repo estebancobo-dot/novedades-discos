@@ -300,11 +300,12 @@ class Navegador:
             return f"robots.txt responde HTTP {r.status_code} (no se puede saber qué permite)"
         if r.status_code in (self.p.get("robots_estados_bloqueo") or (403, 406)):      # F1-07: PopMatters responde 406 a los programas
             self.hosts_bloqueados[host] = f"{host}: robots.txt responde HTTP {r.status_code} a nuestro cliente (bloqueo)"
-        if r.status_code != 200 or "<html" in r.text[:500].lower():
+        texto = r.content.decode("utf-8-sig", "replace")            # siempre UTF-8 (RFC 9309); con la marca invisible del principio, su primera regla no se entendía
+        if r.status_code != 200 or "<html" in texto[:500].lower():
             return True
-        info["hash"] = hashlib.sha1(r.text.encode("utf-8", "replace")).hexdigest()[:12]
-        info["grupos_comodin"], info["contradiccion"] = grupos_comodin(r.text)
-        reglas = Protego.parse(r.text)
+        info["hash"] = hashlib.sha1(texto.encode("utf-8", "replace")).hexdigest()[:12]
+        info["grupos_comodin"], info["contradiccion"] = grupos_comodin(texto)
+        reglas = Protego.parse(texto)
         pide = reglas.crawl_delay(self.identificacion["token_robots"])
         if pide:
             info["crawl_delay"] = float(pide)
@@ -351,6 +352,8 @@ class Navegador:
             return None
         cuerpo = r.content.lstrip()
         if not cuerpo:
+            if peticion.url.endswith("/robots.txt"):              # vacío es una respuesta: se permite todo (RFC 9309; Echoes and Dust y The Sleeping Shaman)
+                return None
             return "contesta 200 sin contenido"
         if "json" not in str(peticion.headers.get("Accept")) or cuerpo[:1] in b"{[" or self.es_bloqueo(200, _texto(r), r.headers):
             return None

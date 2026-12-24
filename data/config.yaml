@@ -347,6 +347,25 @@ busqueda_inversa:
     - {id: igloo, nombre: "Igloo", web: "https://igloomag.com"}
     - {id: femmetal, nombre: "Femmetal", web: "https://femmetal.rocks"}
   solo_titulares_reglas: {es_resena_blanca: ['\breviews?\b'], secciones: {aceptan: ['review', '^albums$']}}       # en estas solo vale lo que dice «review»
+  # N9.661 (24-dic): revistas sin la lista de WordPress, por su mapa web (scraper/mapas_web.py). `resena` = qué direcciones son reseñas de discos. `sin_frase` = su resumen es
+  # una ficha de datos o no dan: no se pide la página. Se habían descartado sin mirar esto. Medidas ese día: 1.600 discos nuestros con reseña en alguna, unos 240 que no tenían ninguna. Ninguna bloquea, y ni su robots.txt ni sus condiciones lo prohíben.
+  por_mapa:
+    - {id: outofrage, nombre: "Out of Rage", mapa: ["https://www.outofrage.net/blog-posts-sitemap.xml"], resena: '/post/review-'}
+    - {id: wonderboxmetal, nombre: "Wonderbox Metal", mapa: ["https://wonderboxmetal.com/sitemap.xml"], resena: '-review/$'}
+    - {id: diymag, nombre: "DIY", mapa: ["https://diymag.com/reviewssitemap.xml"], resena: '/review/album/'}
+    - {id: bpm_revista, nombre: "Beats Per Minute", mapa: ["https://beatsperminute.com/sitemap.xml"], resena: '/reviews/album-review'}
+    - {id: hhvmag, nombre: "HHV Mag", mapa: ["https://www.hhv-mag.com/wp-sitemap.xml"], solo_mapas: 'posts-review', resena: '/review/', sin_frase: true}
+    - {id: wallofsound, nombre: "Wall of Sound", mapa: ["https://www.wallofsoundau.com/sitemap.xml"], resena: '/reviews/'}
+    - {id: heavyblog, nombre: "Heavy Blog Is Heavy", mapa: ["https://www.heavyblogisheavy.com/sitemap-posts.xml"], resena: '/20\d\d/'}
+    - {id: relix, nombre: "Relix", mapa: ["https://relix.com/sitemap-index-1.xml"], resena: '/reviews/detail/'}
+    - {id: lambgoat, nombre: "Lambgoat", mapa: ["https://lambgoat.com/sitemap.xml"], resena: '/albums/\d+/', sin_frase: true}
+    - {id: eliteextremophile, nombre: "The Elite Extremophile", mapa: ["https://theeliteextremophile.com/sitemap.xml"], resena: '/album-review-', sin_frase: true}
+    - {id: hollermag, nombre: "Holler", mapa: ["https://holler.country/sitemap-reviews.xml"], resena: '/reviews/album-review/', sin_frase: true}
+    - {id: rockingmagpie, nombre: "The Rocking Magpie", mapa: ["https://rockingmagpie.wordpress.com/sitemap.xml"], resena: '/20\d\d/', sin_frase: true}
+    - {id: auralaggravation, nombre: "Aural Aggravation", mapa: ["https://auralaggravation.com/sitemap.xml"], resena: '/20\d\d/\d\d/\d\d/(?!listen|watch)', frase_quitar: '^.{0,80}?\d{4} Christopher Nosnibor\s*'}
+    - {id: chicagobluesguide, nombre: "Chicago Blues Guide", mapa: ["https://www.chicagobluesguide.com/blog-posts-sitemap.xml"], resena: '/post/', sin_frase: true}
+  palabras_de_resena: [album, review, reviews, first, listen, the, a, an, and, by, of, s, lp, ep, cd, new, deluxe, edition]      # lo único que puede sobrar al quitar artista y disco
+  frases_por_carga: 60     # las revistas `por_mapa` dan la frase página a página: las que falten, en la siguiente carga
   no_es_resena: ['\binterview\b', '\bpremiere[sd]?\b', '\bnews\b', '\btour dates?\b', '\bannounces?\b', '\bplaylist\b', '\bbest of (20\d\d|the (year|month|week|decade))\b', '\bunveils?\b', '\[(photos|video|song review)\]', '\bshares?\b.*\b(from|single|video|track)\b', '\b(gig|single|live) review\b', '\breleases?\b.*\bsingle\b', '\bpodcast\b', '\breveals?\b.*\btrack ?list\b', '/(news|interviews?|features?|lists?)/']
   # el titular o la dirección deben encajar con alguna de estas (vacía = todo vale)
   es_resena_blanca: ['\breviews?\b', 'reseña', 'rezension', 'critique', 'album', '\blp\b', '\bep\b']

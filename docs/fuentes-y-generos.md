@@ -192,6 +192,9 @@ Con reseña por familia: country 57,7 · blues 56,6 · folk 46,4 · metal 41,6 �
 - **Dos listas en `config.yaml`:** `fuentes` (las que ya leemos) y `solo_titulares` (solo para esto; en ellas solo vale lo que dice «review»).
   Las descartadas y su motivo están en el comentario de la propia lista: no volver a probarlas si piden verificación.
 - Una web que prohíbe, pide verificación o no tiene lista se deja 30 días.
+- **`por_mapa` (24-dic, N9.661):** 14 revistas que no dan la lista de WordPress se leen por su mapa web (`sitemap.xml`) con la librería `ultimate-sitemap-parser` (`scraper/mapas_web.py`).
+  El titular es el nombre de la página, así que solo vale si es artista y disco y nada más («run-the-jewels-run-the-jewels-3» no es «Rún» de Rún). Medido con los datos del 24-dic:
+  unos 1.600 discos nuestros, 226 sin ninguna reseña antes. Falta verlo en una carga real. Antes de descartar una web por no tener RSS, mirar su mapa.
 
 ### Notas y medios (`scraper/resenas.py`, `data/medios.yaml`)
 - `nota_10` entiende /5, /10, /100, %, letras y notas dobles (se hace la media). «Positive» y similares quedan sin nota: no se inventa.
@@ -341,7 +344,9 @@ sus condiciones: identificarse y 1 petición/s. Está declarada como excepción 
 | IDIOTEQ | Hardcore | ❌ No se usa | Titulares narrativos, casi siempre de canciones |
 | Invisible Oranges | Metal | ❌ | Su `robots.txt` no permite el feed |
 | Ghost Cult, Cvlt Nation | Metal / dark | ❌ | Verificación de Cloudflare |
-| New Noise, Northern Transmissions, The Big Takeover, Kerrang! | — | ❌ | Sin RSS (o 404) |
+| New Noise | — | ❌ | Su `robots.txt` lo prohíbe |
+| Northern Transmissions | Indie | ❌ | A veces pide verificación |
+| The Big Takeover, Kerrang! | Indie, rock | ⚠️ Por probar | Sin RSS ni mapa web útil; sus páginas de reseñas se abren (N9.661) |
 
 ### Punk, indie y cantautores
 

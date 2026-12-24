@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 
 from scraper.config import cargar_config
-from scraper.http import Bloqueado, Navegador, guardar_json
+from scraper.http import Bloqueado, Navegador, Prohibido, guardar_json
 from tests.red_falsa import Red, envejecer, navegador
 
 
@@ -350,6 +350,37 @@ def test_la_misma_pagina_pedida_con_otras_cabeceras_es_la_misma_copia(nav):
     red = Red(nav, lambda p: (200, "{}", {"Vary": "Accept, User-Agent, Cookie"}))
     nav.get("https://web.example/v", acepta="application/json")
     assert nav.get("https://web.example/v").desde_cache and red.llamadas == 1
+
+
+@pytest.mark.parametrize("robots, permite", [(b"", True), (b"\xef\xbb\xbfUser-agent: *\nDisallow: /x", False), (b"# cami\xf3n\nUser-agent: *\nDisallow: /x", False)])
+def test_robots_vacio_permite_todo_y_con_marca_invisible_se_respeta(tmp_path, monkeypatch, robots, permite):
+    """24-dic, prueba de humo: dos revistas con robots.txt de 0 bytes dejaron de leerse, porque un «200» en blanco se tomaba siempre por un fallo."""
+    pedidas = []
+
+    class Sitio(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            pedidas.append(self.path)
+            cuerpo = robots if self.path == "/robots.txt" else b"bien"
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(cuerpo)))
+            self.end_headers()
+            self.wfile.write(cuerpo)
+
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1")
+    monkeypatch.setenv("no_proxy", "127.0.0.1")
+    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Sitio) as s:
+        threading.Thread(target=s.serve_forever, daemon=True).start()
+        nav = navegador(tmp_path, espera_red_seg=0.01, respetar_robots_txt=True)
+        if permite:
+            assert nav.get("http" + f"://127.0.0.1:{s.server_port}/x").texto == "bien" and pedidas == ["/robots.txt", "/x"]
+        else:
+            with pytest.raises(Prohibido):
+                nav.get("http" + f"://127.0.0.1:{s.server_port}/x")
+            assert pedidas == ["/robots.txt"]
+        s.shutdown()
 
 
 @pytest.mark.parametrize("guardar", [True, False])
