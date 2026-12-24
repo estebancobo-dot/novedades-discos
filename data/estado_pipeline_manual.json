@@ -1,7 +1,7 @@
 {
  "modo": "incremental",
  "inicio": "2026-12-24T11:46:49+00:00",
- "terminada": false,
+ "terminada": true,
  "fases": {
   "recoger": {
    "estado": "hecha",
@@ -141,5 +141,6 @@
  },
  "avisos": [
   "sellos: falló (código 1); no es crítica y la ejecución siguió"
- ]
+ ],
+ "fin": "2026-12-24T11:52:02+00:00"
 }
