@@ -17,6 +17,8 @@ import sys
 import urllib.parse
 from collections import Counter, defaultdict
 
+from PIL import Image
+
 from .artistas_ficha import _leer_json, caducado
 from .artistas_textos import textos_wikipedia
 from .ficheros import escribir
@@ -115,7 +117,8 @@ def _ficha(f: dict) -> dict:
             redes.setdefault(red, u)
     vida = f.get("life-span") or {}
     res = {"nombre": f.get("name"), "pais": _pais(f), "desde": (vida.get("begin") or "")[:4], "hasta": (vida.get("end") or "")[:4],
-           "duenos": [{"id": s["id"], "n": s["name"]} for s in _de(f, "label ownership", "backward") + _de(f, "imprint", "backward")],
+           "duenos": [{"id": s["id"], "n": s["name"]} for s in _de(f, "label ownership", "backward")],
+           "sociedades": [{"id": s["id"], "n": s["name"]} for s in _de(f, "imprint", "backward")],
            "suyos": sorted({s["name"] for s in _de(f, "label ownership", "forward")}),
            "fundadores": list(dict.fromkeys(r["artist"]["name"] for r in f.get("relations") or [] if r.get("type") == "label founder" and r.get("artist"))),
            "web": next((u for t, u in enlaces if t in _WEB and u.startswith("http")), None), "redes": redes}
@@ -136,6 +139,7 @@ def del_volcado(filas, ids: set[str], antes_a_mano: dict[str, str] | None = None
         d = _de(f, "label ownership", "backward")
         if d:
             duenos[f["id"]] = [{"id": s["id"], "n": s["name"]} for s in d]
+    cuantos = Counter(s["id"] for l in duenos.values() for s in l)
     for n, v in antes_a_mano.items():                  # lo que MusicBrainz solo cuenta en una nota: lo que falta en la ficha nueva está en la de antes
         if n in fichas and v in fichas:
             viejo = fichas[v]
@@ -149,7 +153,8 @@ def del_volcado(filas, ids: set[str], antes_a_mano: dict[str, str] | None = None
                 vistos.add(a)
                 cola += antes.get(a) or []
                 x["desde"] = min(filter(None, (x.get("desde"), desde.get(a))), default=None)
-        x["_arriba"] = {s["id"]: duenos[s["id"]] for s in x.get("duenos") or [] if s["id"] in duenos}
+        x["_arriba"] = {s["id"]: duenos[s["id"]] for s in (x.get("duenos") or []) + (x.get("sociedades") or []) if s["id"] in duenos}
+        x["_cuantos"] = {s["id"]: cuantos[s["id"]] for s in [*(x.get("duenos") or []), *(x.get("sociedades") or []), *(d for l in x["_arriba"].values() for d in l)]}
     return fichas
 
 
@@ -183,14 +188,41 @@ def volcado(nav: Navegador):
         r.close()
 
 
-def dueno(f: dict, fin: list[str]) -> str | None:
-    """De quién es: el primer dueño que no sea el mismo sello con otro nombre. Las sociedades de MusicBrainz («Relapse Records, Inc.») no cuentan."""
-    propio, vistos = clave_sello(f.get("nombre") or "", fin), list(f.get("duenos") or [])
-    for s in vistos + [x for s in vistos for x in (f.get("_arriba") or {}).get(s["id"], [])]:
-        k = clave_sello(s["n"], fin)
-        if not k.startswith(propio) and not propio.startswith(k):
-            return s["n"]
+def dueno(f: dict, fin: list[str], oficiales=(), texto: str = "", minimo: int = 2) -> str | None:
+    """De quién es, o None si no está claro. Manda Wikidata (`oficiales`); si da varios, el que nombra el texto o el que también dice MusicBrainz.
+    Sin Wikidata, el de MusicBrainz (o, si no dice dueño, la casa que lo usa como marca) solo si es uno y tiene `minimo` sellos o lo nombra el texto: allí hay anotaciones
+    sueltas (24-dic: Warner Records salía como de «Recordcore»)."""
+    propio, texto = clave_sello(f.get("nombre") or "", fin), texto.casefold()
+
+    def ajeno(n: str) -> bool:      # no es el mismo sello ni su sociedad («Relapse Records, Inc.»)
+        k = clave_sello(n, fin)
+        return bool(k) and not k.startswith(propio) and not propio.startswith(k)
+    directos, casas, arriba = list(f.get("duenos") or []), list(f.get("sociedades") or []), f.get("_arriba") or {}
+    suben = [x for s in directos + casas if not ajeno(s["n"]) for x in arriba.get(s["id"], [])]
+    mb = {clave_sello(s["n"], fin): s for s in directos + suben if ajeno(s["n"])} or {clave_sello(s["n"], fin): s for s in casas if ajeno(s["n"])}
+    wd = {clave_sello(n, fin): n for n in oficiales if clave_sello(n, fin) not in ("", propio)}      # aquí «Warner Music Group» no es «Warner Records» con otro nombre
+    if not wd:
+        wd = {k: s["n"] for k, s in mb.items() if (f.get("_cuantos") or {}).get(s["id"], 0) >= minimo or s["n"].casefold() in texto}
+        wd = {k: n for k, n in wd.items() if not any(k != o and k.startswith(o) for o in wd)}      # «Concord» y «Concord Music Group»: la misma casa
+    for criba in (lambda k: True, lambda k: wd[k].casefold() in texto, lambda k: k in mb):
+        quedan = [k for k in wd if criba(k)]
+        if len(quedan) == 1:
+            return wd[quedan[0]]
     return None
+
+
+def duenos_wikidata(nav: Navegador, ids: list[str], url: str = URL_SPARQL) -> dict[str, list[str]] | None:
+    """{número de MusicBrainz: sus dueños de hoy} (empresa matriz y «propiedad de», sin las que ya terminaron)."""
+    consulta = """SELECT DISTINCT ?m ?n WHERE { VALUES ?m { %s } ?q wdt:P966 ?m . VALUES (?p ?v) { (p:P749 ps:P749) (p:P127 ps:P127) } ?q ?p ?s . ?s ?v ?d ; a wikibase:BestRank .
+      FILTER NOT EXISTS { ?s pq:P582 ?fin } FILTER NOT EXISTS { ?d wdt:P576 ?cerrada } ?d rdfs:label ?n FILTER(lang(?n) = "en") }""" % " ".join(f'"{m}"' for m in ids)
+    r = nav.post_json(url, ("query=" + urllib.parse.quote(consulta, safe="")).encode(), acepta="application/sparql-results+json", tipo="application/x-www-form-urlencoded")
+    if r.estado != 200:
+        return None
+    res: dict[str, list[str]] = {}
+    for f in json.loads(r.texto)["results"]["bindings"]:
+        if "m" in f and "n" in f:
+            res.setdefault(f["m"]["value"], []).append(f["n"]["value"])
+    return res
 
 
 def de_wikidata(nav: Navegador, ids: list[str], url: str = URL_SPARQL) -> dict[str, dict] | None:
@@ -219,6 +251,20 @@ def logos(nav: Navegador, ficheros: list[str], cfg: dict) -> dict[str, str]:
     return res
 
 
+def _se_ve(fichero: str) -> bool:
+    """False si el dibujo es casi blanco sobre transparente: la web lo pone sobre blanco (el de Rimas no se veía)."""
+    try:
+        with Image.open(fichero) as im:
+            m = im.convert("RGBA")
+    except OSError:
+        return True
+    m.thumbnail((80, 80))
+    b = m.tobytes()
+    puntos = [b[i:i + 4] for i in range(0, len(b), 4)]
+    tinta = [sum(p[:3]) / 3 for p in puntos if p[3] > 128]
+    return not tinta or len(tinta) == len(puntos) or sum(x < 225 for x in tinta) / len(tinta) > 0.06
+
+
 def copiar_logos(nav: Navegador, de: dict[str, str], carpeta: str, res: dict[str, str]) -> None:
     """Apunta en `res` {número del sello: su copia en site/img/sellos}, según llegan: si cortan a mitad, lo copiado vale. Son de licencia libre y Commons no quiere que otra web enseñe los suyos (429, 24-dic): se guarda una copia."""
     os.makedirs(carpeta, exist_ok=True)
@@ -235,7 +281,8 @@ def copiar_logos(nav: Navegador, de: dict[str, str], carpeta: str, res: dict[str
                 continue
             with escribir(destino, "wb") as f:
                 f.write(datos)
-        res[m] = f"img/sellos/{nombre}"
+        if _se_ve(destino):
+            res[m] = f"img/sellos/{nombre}"
 
 
 def fichas(config: dict, discos: list[dict], nav: Navegador, filas=None) -> int:
@@ -249,10 +296,10 @@ def fichas(config: dict, discos: list[dict], nav: Navegador, filas=None) -> int:
     registrar_guardado(p, info)
     suyos, formas = claves_de(discos, cfg_s)
     dias, sin = int(cfg.get("refrescar_dias", 90)), int(cfg.get("reintento_dias", 45))
-    k = {n: clave_sello(n, fin) for n in suyos}
+    k, regla = {n: clave_sello(n, fin) for n in suyos}, int(cfg.get("regla", 1))
     def toca(n):
         x = info.get(k[n]) or {}
-        return not x or caducado(x.get("f"), int(cfg.get("reintento_corte_dias", 7)) if x.get("a_medias") else dias if x.get("id") else sin, k[n], hoy, 0 if x.get("a_medias") else 30)
+        return not x or (x.get("id") and x.get("v") != regla) or caducado(x.get("f"), int(cfg.get("reintento_corte_dias", 7)) if x.get("a_medias") else dias if x.get("id") else sin, k[n], hoy, 0 if x.get("a_medias") else 30)
     por_hacer = sorted((n for n in suyos if toca(n)), key=lambda n: (-len(suyos[n]), n))
     if len(por_hacer) < int(cfg.get("minimo_nuevos", 20)):
         print(f"sellos: {len(info)} con ficha; {len(por_hacer)} nuevos, aún no compensa leer el volcado")
@@ -268,15 +315,21 @@ def fichas(config: dict, discos: list[dict], nav: Navegador, filas=None) -> int:
             avisos.append(f"{que}: {e}")
             return defecto
 
-    ids = {} if not por_hacer else paso("MusicBrainz", lambda: quien_es(nav, por_hacer, suyos, formas, cfg, fin, sin_quien), {})
+    # si solo cambió la regla (`regla` en data/sellos.yaml), ya se sabe quién es: no se vuelve a preguntar disco a disco
+    ids = {n: x["id"] for n in por_hacer if (x := info.get(k[n]) or {}).get("id") and x.get("v") != regla}
+    nuevos = [n for n in por_hacer if n not in ids]
+    ids |= {} if not nuevos else paso("MusicBrainz", lambda: quien_es(nav, nuevos, suyos, formas, cfg, fin, sin_quien), {})
     con = {m for m in ids.values() if m}
     datos = paso("volcado de sellos", lambda: del_volcado(filas if filas is not None else volcado(nav), con, cfg.get("antes")), {}) if con else {}
     if con and not datos:
         print("sellos: FASE CON AVISO: " + " · ".join(sin_quien + avisos or ["el volcado no trae ninguno"]) + ". Se queda lo que había")
         return 1
-    lista, wd = sorted(con), {}
+    lista, wd, casas, sin_casa = sorted(con), {}, {}, set()
     for i in range(0, len(lista), 300):
         wd.update(paso("Wikidata", lambda i=i: de_wikidata(nav, lista[i:i + 300]), None) or {})
+        de = paso("dueños de Wikidata", lambda i=i: duenos_wikidata(nav, lista[i:i + 300]), None)
+        casas.update(de or {})
+        sin_casa |= set(lista[i:i + 300]) if de is None else set()      # sin Wikidata no se decide de quién es: se queda lo que se sabía con esta misma regla
     nombre_logo = {m: urllib.parse.unquote(x["logo"].rsplit("/", 1)[-1]).replace("_", " ") for m, x in wd.items() if x.get("logo")}
     fotos = paso("Wikimedia Commons", lambda: logos(nav, sorted(set(nombre_logo.values())), cfg), {})
     copias: dict[str, str] = {}
@@ -288,10 +341,14 @@ def fichas(config: dict, discos: list[dict], nav: Navegador, filas=None) -> int:
         previo = info.get(k[n]) or {}
         mismo = previo if m and previo.get("id") == m else {}
         suya = {"logo": {"u": copias[m], "c": nombre_logo[m]}} if m in copias else {c: mismo[c] for c in ("logo", "foto_vista") if c in mismo and (mismo.get("foto_vista") or avisos)}
-        info[k[n]] = (mismo if avisos else {}) | {c: v for c, v in {      # en una pasada cortada, lo que ya se sabía se queda
-            "f": hoy.isoformat(), "a_medias": bool(avisos and m), "id": m, "pais": f.get("pais") or w.get("pais"), "desde": f.get("desde") or (w.get("desde") or "")[:4], "hasta": f.get("hasta"),
-            "dueno": dueno(f, fin), "suyos": f.get("suyos"), "fundadores": f.get("fundadores"), "web": f.get("web"), "redes": f.get("redes"),
+        casa = (mismo.get("dueno") if mismo.get("v") == regla else None) if m in sin_casa else dueno(f, fin, casas.get(m, ()), t.get("t") or mismo.get("texto") or "", int(cfg.get("dueno_min_sellos", 2)))
+        info[k[n]] = ({c: v for c, v in mismo.items() if c != "dueno"} if avisos else {}) | {c: v for c, v in {      # en una pasada cortada, lo que ya se sabía se queda
+            "f": hoy.isoformat(), "a_medias": bool(avisos and m), "id": m, "v": m and m not in sin_casa and regla, "pais": f.get("pais") or w.get("pais"), "desde": f.get("desde") or (w.get("desde") or "")[:4], "hasta": f.get("hasta"),
+            "dueno": casa, "suyos": f.get("suyos"), "fundadores": f.get("fundadores"), "web": f.get("web"), "redes": f.get("redes"),
             **suya, "texto": t.get("t"), "texto_url": t.get("u")}.items() if v}
+    for x in info.values():      # «Recordcore» no enseña a Warner Records como suyo si Warner no dice que es de Recordcore
+        if x.get("suyos"):
+            x["suyos"] = [s for s in x["suyos"] if not (y := info.get(clave_sello(s, fin)) or {}).get("id") or info.get(clave_sello(y.get("dueno") or "", fin)) is x]
     paso("Bandcamp", lambda: fotos_bandcamp(nav, info, [k[n] for n in sorted(suyos, key=lambda n: (-len(suyos[n]), n))], cfg, hoy), None)
     avisos = sin_quien + avisos
     guardar_json(p, info, ensure_ascii=False, indent=0, sort_keys=True)

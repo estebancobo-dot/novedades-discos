@@ -53,8 +53,40 @@ def test_dueno_es_otra_empresa_y_no_su_propia_sociedad():
     filas = [_fila(A, "Atlas Records", [_rel("imprint", "backward", B, "Atlas Records, Inc."), _rel("label ownership", "backward", C, "Vieja casa", ended=True)]),
              _fila(B, "Atlas Records, Inc.", [_rel("label ownership", "backward", C, "Grupo Mundo")])]
     f = S.del_volcado(filas, {A})[A]
-    assert S.dueno(f, FIN) == "Grupo Mundo"
-    assert S.dueno(S.del_volcado(filas[:1], {A})[A], FIN) is None
+    assert S.dueno(f, FIN, minimo=1) == "Grupo Mundo"
+    assert S.dueno(S.del_volcado(filas[:1], {A})[A], FIN, minimo=1) is None
+
+
+def test_el_dueno_se_contrasta_y_si_hay_duda_no_sale():
+    """24-dic-2026: Warner Records salía como de «Recordcore», Interscope como de «LISTEN TO THE KIDS» y Columbia como de «CBS Records Canada»."""
+    uno = {"nombre": "Warner Records", "duenos": [{"id": B, "n": "Recordcore"}], "_cuantos": {B: 1}}
+    assert S.dueno(uno, FIN) is None and S.dueno(uno, FIN, ["Warner Music Group"]) == "Warner Music Group"
+    varios = {"nombre": "Interscope", "duenos": [{"id": B, "n": "Los niños"}, {"id": C, "n": "Universal"}], "_cuantos": {B: 1, C: 90}}
+    assert S.dueno(varios, FIN) == "Universal" and S.dueno(varios, FIN, ["Universal", "Interscope Films", "Otra"]) == "Universal"
+    assert S.dueno({**varios, "_cuantos": {B: 9, C: 90}}, FIN) is None and S.dueno({**varios, "_cuantos": {B: 9, C: 90}}, FIN, texto="A label owned by Universal.") == "Universal"
+    marca = {"nombre": "4AD", "sociedades": [{"id": C, "n": "Beggars Group"}], "_cuantos": {C: 12}}
+    assert S.dueno(marca, FIN) == "Beggars Group" and S.dueno({**marca, "duenos": [{"id": B, "n": "Concord"}, {"id": A, "n": "Concord Music Group"}], "_cuantos": {A: 38, B: 11}}, FIN) == "Concord"
+
+
+def test_al_cambiar_la_regla_se_rehace_sin_volver_a_preguntar_quien_es(tmp_path, monkeypatch):
+    p = tmp_path / "sellos_info.json"
+    p.write_text(json.dumps({"atlas": {"f": S.dt.date.today().isoformat(), "id": A, "dueno": "Mal", "texto": "x"}, "mal": {"f": S.dt.date.today().isoformat(), "id": B, "suyos": ["Atlas", "Otro"]}}))
+    monkeypatch.setattr(S, "cargar_yaml", lambda _: {"finales": FIN, "fichas": {"minimo_nuevos": 1, "regla": 2}})
+    monkeypatch.setattr(S, "de_wikidata", lambda *a: {})
+    monkeypatch.setattr(S, "duenos_wikidata", lambda *a: {A: ["Grupo Mundo"]})
+    nav, disco = Nav({}), [{"id": 1, "sello": "Atlas", "mbid": "rg1", "fecha": "2026-01-01"}]
+    assert S.fichas({"rutas": {"sellos_info": str(p)}}, disco, nav, [_fila(A, "Atlas", country="US")]) == 0
+    j = json.loads(p.read_text())
+    assert j["atlas"]["dueno"] == "Grupo Mundo" and j["atlas"]["v"] == 2 and j["mal"]["suyos"] == ["Otro"] and not [u for u in nav.pedidas if "musicbrainz" in u]
+
+
+def test_un_logotipo_blanco_no_se_usa(tmp_path):
+    from PIL import Image, ImageDraw
+    for color, se_ve in (("white", False), ("black", True)):
+        im = Image.new("RGBA", (100, 40), (0, 0, 0, 0))
+        ImageDraw.Draw(im).rectangle((10, 10, 90, 30), fill=color)
+        im.save(tmp_path / "l.png")
+        assert S._se_ve(str(tmp_path / "l.png")) is se_ve
 
 
 def test_pais_de_la_region_y_nunca_europa_ni_el_mundo():
