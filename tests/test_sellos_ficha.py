@@ -45,7 +45,7 @@ def test_el_sello_lo_dice_el_disco_y_no_el_nombre():
     suyos = {"Atlas Records": [{"mbid": "rg1"}, {"mbid": "rg2"}], "Otro": [{"mbid": "rg3"}]}
     formas = {"Atlas Records": {"atlas"}, "Otro": {"otro"}}
     nav = Nav({"rg1": [(C, "Distribuidora")], "rg2": [(A, "Atlas"), (C, "Distribuidora")], "rg3": [(B, "Otro nombre")]})
-    assert S.quien_es(nav, ["Atlas Records", "Otro"], suyos, formas, {}, FIN) == {"Atlas Records": A, "Otro": None}      # rg1 no lo dice: se pregunta por el siguiente disco
+    assert S.quien_es(nav, ["Atlas Records", "Otro"], suyos, formas, {}, FIN, []) == {"Atlas Records": A, "Otro": None}      # rg1 no lo dice: se pregunta por el siguiente disco
     assert len(nav.pedidas) == 2
 
 
@@ -93,6 +93,39 @@ def test_si_una_web_se_niega_se_guarda_lo_de_las_demas(tmp_path, monkeypatch):
     assert S.fichas({"rutas": {"sellos_info": str(p)}}, [{"id": 1, "sello": "Atlas", "mbid": "rg1", "fecha": "2026-01-01"}], Nav({"rg1": [(A, "Atlas")]}), [_fila(A, "Atlas", country="US")]) == 1
     x = json.loads(p.read_text())["atlas"]
     assert x["pais"] == "US" and x["a_medias"] and "texto" not in x
+
+
+def test_una_consulta_sin_respuesta_no_tira_lo_averiguado(tmp_path, monkeypatch):
+    """24-dic-2026: MusicBrainz no contestó a una consulta y la carga acabó con 0 sellos."""
+    p = tmp_path / "sellos_info.json"
+    monkeypatch.setattr(S, "cargar_yaml", lambda _: {"finales": FIN, "fichas": {"minimo_nuevos": 1, "discos_por_consulta": 1}})
+    monkeypatch.setattr(S, "de_wikidata", lambda *a: {})
+    nav, caen = Nav({"rg1": [(A, "Atlas")], "rg2": [(B, "Beta")]}), {"rg2"}
+    bien = nav.get
+
+    def get(url, **k):
+        if any(x in url for x in caen):
+            raise ConnectionError("musicbrainz.org: ReadTimeout")
+        return bien(url, **k)
+    nav.get = get
+    discos = [{"id": i, "sello": s, "mbid": f"rg{i}", "fecha": "2026-01-01"} for i, s in ((1, "Atlas"), (2, "Beta"))]
+    cfg, filas = {"rutas": {"sellos_info": str(p)}}, [_fila(A, "Atlas", country="US"), _fila(B, "Beta", country="GB")]
+    assert S.fichas(cfg, discos, nav, filas) == 1                      # se avisa…
+    j = json.loads(p.read_text())
+    assert [x["pais"] for x in j.values()] == ["US"] and "a_medias" not in j[clave_sello("Atlas", FIN)]      # …se guarda el que contestó y el otro no se da por mirado
+    caen.clear()
+    assert S.fichas(cfg, discos, nav, filas) == 0 and {x["pais"] for x in json.loads(p.read_text()).values()} == {"US", "GB"}
+
+
+def test_a_la_tercera_consulta_seguida_sin_respuesta_se_para():
+    class Mudo:
+        n = 0
+
+        def get(self, *a, **k):
+            self.n += 1
+            raise ConnectionError("musicbrainz.org: ReadTimeout")
+    nav, avisos, n = Mudo(), [], [f"S{i}" for i in range(9)]
+    assert S.quien_es(nav, n, {x: [{"mbid": x}] for x in n}, {x: {x} for x in n}, {"discos_por_consulta": 1}, FIN, avisos) == {} and nav.n == 3 and len(avisos) == 1
 
 
 def test_el_ano_es_el_de_su_primer_nombre():
