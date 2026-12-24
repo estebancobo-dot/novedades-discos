@@ -1,11 +1,11 @@
 # N9.490 y N9.619: el mismo sello escrito de varias formas es uno solo en la web («Nuclear Blast» y «Nuclear Blast Records»). Se enseña la forma con más discos.
 # Los datos guardados no cambian: se junta al preparar la web (scraper/web/sellos.py). El identificador de un sello es su nombre sin signos ni finales (`clave_sello`).
 # N9.644: la ficha de cada sello (scraper/sellos.py). Un disco de cada sello dice quién lo publicó; con menos de `minimo_nuevos` sellos por mirar no se baja el volcado (180 MB)
-fichas: {activo: true, discos_por_consulta: 40, discos_por_sello: 3, max_consultas: 600, fallos_seguidos: 3, minimo_nuevos: 20, refrescar_dias: 90, reintento_dias: 45, reintento_corte_dias: 7, logo_ancho: 330, max_fotos: 0, regla: 2, dueno_min_sellos: 2, refrescar_foto_dias: 180, caracteres: 700,
+fichas: {activo: true, discos_por_consulta: 40, discos_por_sello: 3, max_consultas: 600, fallos_seguidos: 3, minimo_nuevos: 20, refrescar_dias: 90, reintento_dias: 45, reintento_corte_dias: 7, logo_ancho: 330, max_fotos: 0, regla: 3, dueno_min_sellos: 2, refrescar_foto_dias: 180, caracteres: 700,
   # el sello de antes de cambiar de nombre, cuando MusicBrainz solo lo cuenta en una nota: {número de ahora: número de antes}. Nuclear Blast Records (2022) es Nuclear Blast (1987)
   antes: {f95e2b76-da5c-4b45-9368-2bf9f9ffae7c: 3bc70925-d654-4906-b7c0-5135d993495e}}
   # `max_fotos` a 0 el 24-dic-2026: Bandcamp contestó con una página de verificación tras 127 fotos; no se insiste (estaba en 300).
-  # `regla`: al subirla, la próxima carga rehace las fichas con el sello ya identificado, sin volver a preguntar a MusicBrainz. 2 = el dueño, contrastado (scraper/sellos.py, `dueno`)
+  # `regla`: al subirla, la próxima carga rehace las fichas con el sello ya identificado, sin volver a preguntar a MusicBrainz. 2 = el dueño, contrastado; 3 = y sin contradecir a un texto que lo llama independiente (scraper/sellos.py, `dueno`)
 # Finales que no distinguen a un sello de otro (sin mayúsculas ni signos). «Music» y «Group» no están: «Warner Records» y «Warner Music Group» no son lo mismo.
 finales: [records, recordings, recording co, record label, records label, record, record company, llc, ltd, limited, inc, srl, s r l, l l c, gmbh, co]
 # Lo que se escribe cuando no hay discográfica: el disco sale sin sello

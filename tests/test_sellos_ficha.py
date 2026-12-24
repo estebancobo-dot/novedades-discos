@@ -64,6 +64,11 @@ def test_el_dueno_se_contrasta_y_si_hay_duda_no_sale():
     varios = {"nombre": "Interscope", "duenos": [{"id": B, "n": "Los niños"}, {"id": C, "n": "Universal"}], "_cuantos": {B: 1, C: 90}}
     assert S.dueno(varios, FIN) == "Universal" and S.dueno(varios, FIN, ["Universal", "Interscope Films", "Otra"]) == "Universal"
     assert S.dueno({**varios, "_cuantos": {B: 9, C: 90}}, FIN) is None and S.dueno({**varios, "_cuantos": {B: 9, C: 90}}, FIN, texto="A label owned by Universal.") == "Universal"
+    libre = {"nombre": "Fat Possum", "duenos": [{"id": B, "n": "Epitaph"}], "_cuantos": {B: 9}}
+    assert S.dueno(libre, FIN) == "Epitaph" and S.dueno(libre, FIN, texto="An American independent record label.") is None
+    assert S.dueno(libre, FIN, texto="An independent record label owned by Epitaph.") == "Epitaph" and S.dueno(libre, FIN, ["Secretly Group"], "An independent label.") == "Secretly Group"
+    planeta = {"nombre": "Planet Mu"}
+    assert S.dueno(planeta, FIN, ["Virgin Records"], "A subsidiary of Virgin Records; later he set up the label independent of Virgin.") is None
     marca = {"nombre": "4AD", "sociedades": [{"id": C, "n": "Beggars Group"}], "_cuantos": {C: 12}}
     assert S.dueno(marca, FIN) == "Beggars Group" and S.dueno({**marca, "duenos": [{"id": B, "n": "Concord"}, {"id": A, "n": "Concord Music Group"}], "_cuantos": {A: 38, B: 11}}, FIN) == "Concord"
 

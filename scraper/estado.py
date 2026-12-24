@@ -10,6 +10,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import re
 import sys
 
 import yaml
@@ -89,6 +90,19 @@ def lineas_tareas(tareas: list[dict]) -> list[str]:
     L = [f"**{n} tareas abiertas** (la lista entera, por orden, en `docs/tareas.md`). «A medias» = hecha en parte, o hecha y a la espera de verla en una carga o en la web.", "",
          "| Bloque | Sin empezar | A medias |", "|---|---:|---:|"]
     return L + [f"| {b} | {c['pendiente']} | {c['en_curso']} |" for b, c in por.items()]
+
+
+def en_claro(texto: str, palabras: dict[str, str]) -> str:
+    """Las palabras técnicas de los títulos de tareas que cita docs/estado.md, dichas en claro (data/respuestas.yaml). Lo que pidió el usuario («- Q0xx») se deja con sus palabras."""
+    lineas = texto.split("\n")
+    for i, x in enumerate(lineas):
+        if x.startswith("- Q"):
+            continue
+        x = re.sub(r"(?<=\w)\.(json|yaml)\b", "", x)
+        for w, claro in palabras.items():
+            x = re.sub(r"(?<![\w-])" + re.escape(w) + r"(?![\w-])", claro, x, flags=re.I)
+        lineas[i] = x
+    return "\n".join(lineas)
 
 
 def texto_estado(val: dict, pipeline: dict | None, tareas: list[dict], fases_orden: list[str], ahora: str, fuentes_artistas: dict | None = None,
@@ -173,6 +187,8 @@ def escribir() -> str:
     except (OSError, ValueError, yaml.YAMLError):
         fuentes = None
     texto = texto_estado(val, pipeline, tareas, [f[0] for f in FASES], ahora, fuentes, cuentas(todas), cambiados())
+    with open(ruta("data/respuestas.yaml"), encoding="utf-8") as f:
+        texto = en_claro(texto, ((yaml.safe_load(f) or {}).get("sin_jerga") or {}).get("en_claro") or {})
     with escribir_fichero(ruta("docs/estado.md")) as f:
         f.write(texto)
     return texto

@@ -2,19 +2,17 @@
 
 **Qué sigue:** `python -m scraper.tareas --siguiente`. Enseña la tarea, qué documento leer antes y cómo se comprueba. La lista entera, en orden, está en `docs/tareas.md`.
 
-**Cierre de esta fase (mensaje 528).** Orden: (1) rediseño aceptado por el usuario: N9.629 a N9.634 (y N9.611 a N9.618); (2) web que falta: N9.615, N9.619 (sello con identificador) y después N9.617, N9.503 y N9.596;
-(3) datos, con **una sola carga al final y avisando antes**: N9.620, N9.603, N9.572, N0.27; (4) orden del código: N9.625, N9.623; (5) cierre: N9.621, N9.622, N9.626. Fuera de la fase: N9.101, N9.324 y N9.624 (base de datos y más años, «más adelante»),
-N9.562 (cuando el usuario dé la web por terminada) y las seis decisiones suyas. La fase siguiente revisa **todo** uno a uno, sin muestras al azar.
+**Mensaje 558 (24-dic): el usuario da la web por buena; lo que venga son mejoras futuras.** Aceptado y cerrado: N9.611 a N9.618, N9.629 a N9.632 y N9.634. N9.633 y N9.635 siguen abiertas: no llegan a sus cifras. Queda: los dueños de los sellos (N9.644), el tag
+`fase1-candidata` en `main` y `fase1-candidata-datos` en `datos` (N9.649), y la última carga completa, que se lanza después; con ella, el tag `fase1`. Mejoras: N9.633, N9.635, N9.503, N9.572, N9.626, más reseñas (N0.27) y portadas que faltan (N9.596). Más adelante: N9.101, N9.324, N9.624 y N9.562. Seis decisiones son del usuario.
 
 **Mensaje 524 (23-dic):** no había modelo escrito. Ahora `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
-**Rediseño (mensajes 517 a 545):** el usuario no ha aceptado ninguno de los dos. N9.629 a N9.634 siguen abiertas hasta que lo diga.
 Publicadas y comprobadas en vivo el 23-dic: fotos enteras y las dos flechas de volver iguales (N9.612, N9.616).
 **Noche del 23 al 24-dic (mensaje 542: seguir solo hasta la mañana):** revisión línea a línea de la web (N9.635), una sola reserva de fotos para todas las pantallas (`02-portadas.js`), y el rediseño por página: género, sello, artista y ficha con la misma cabecera
 (foto, nombre y datos), semana y mes con flechas, buscador con artistas y sellos. Prueba `tests/e2e/huecos.cjs`: baja por las 18 pantallas a tres velocidades.
 **Mensaje 553 (24-dic):** colores y letra de los 4 estilos (N9.648; `docs/web.md`, «Aspecto»). Publicado a las 12:40 UTC y mirado en vivo. **Mensaje 556:** acabar lo que está a medias (sellos) y poner el tag `fase1-candidata` (N9.649).
 Trampa: las capturas de `aspecto` se renuevan sin nada más corriendo en la máquina.
-**Mensajes 545 y 546 (24-dic): el rediseño NO está aceptado** («hay muchos fallos todavía»). Rehecho: navegación (N9.636), fotos al bajar mucho rato (N9.637), controles (N9.638), pestañas de disco y artista (N9.639) y Tidal (N9.640); explicado en `docs/web.md`, «Pantallas». Mi fallo: las pruebas medían
-tramos cortos; ahora `paseo.spec.cjs` pasea largo y `huecos.cjs` baja 20 s seguidos. **Publicado a las 06:39 UTC y comprobado en vivo**; el rediseño (N9.629 a N9.634) espera a que el usuario lo acepte. Carga `incremental` 51514912101 terminada: 18.643 discos (+253). Medida de las pruebas de Python (N9.626): 65 %.
+**Mensajes 545 y 546 (24-dic):** rehecho: navegación (N9.636), fotos al bajar mucho rato (N9.637), controles (N9.638), pestañas de disco y artista (N9.639) y Tidal (N9.640); explicado en `docs/web.md`, «Pantallas». Mi fallo: las pruebas medían
+tramos cortos; ahora `paseo.spec.cjs` pasea largo y `huecos.cjs` baja 20 s seguidos. **Publicado a las 06:39 UTC y comprobado en vivo**. Carga `incremental` 51514912101 terminada: 18.643 discos (+253). Medida de las pruebas de Python (N9.626): 65 %.
 **Mensaje 547 (24-dic):** disco y artista rehechos con las mismas piezas (N9.641, N9.642); siguen, en este orden: listas de fin de año (N9.643, hecho), sellos (N9.644: página hecha; faltan sus datos: al publicar se lanza la fase `sellos` en GitHub con `inputs[fases]=sellos` y `ref=main`), qué enseña cada vista (N9.645, hecho). Mensajes 550 y 552: solo los años configurados; lo antiguo del artista, detrás de un botón (N9.647, para otra fase).
 
 **No subir nada a `portadas-2025` ni `portadas-2026` mientras copian**: su guardado final fallaría.
