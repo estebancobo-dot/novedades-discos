@@ -16,15 +16,15 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | fuentes | 16 | 1 | 0 | 0 | 0 |
 | informe | 0 | 0 | 0 | 0 | 1 |
 | proceso | 3 | 0 | 0 | 0 | 0 |
-| procesos | 16 | 4 | 1 | 0 | 2 |
+| procesos | 17 | 3 | 1 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 3 | 1 | 0 | 0 | 0 |
 | validacion | 3 | 0 | 0 | 0 | 0 |
 | web | 270 | 0 | 0 | 0 | 1 |
 
-**Total: 355 requisitos** · cumplen 340 · aviso 8 · no cumplen 2 · sin datos 0 · sin comprobación 5
+**Total: 355 requisitos** · cumplen 341 · aviso 7 · no cumplen 2 · sin datos 0 · sin comprobación 5
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 0, 🟡 0) · vigila 210 (🔴 2, 🟡 8) · info 4 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 0, 🟡 0) · vigila 210 (🔴 2, 🟡 7) · info 4 (🔴 0, 🟡 0)
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -90,12 +90,10 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - anio: 3.26 MB de 4.00 (81 %)
     - buscar: 2.25 MB de 3.00 (75 %)
 - 🟡 **reglas_y_cache_al_dia**: solo el 0.4 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 0.4
-- 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-24T05:10 sigue a medias (sin terminar); la diaria la continúa — a medias
-    - validar: en_curso
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**257 peticiones** sacadas del chat · cumplidas 170 · pendientes 61 · sin comprobar 25 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
+**257 peticiones** sacadas del chat · cumplidas 174 · pendientes 57 · sin comprobar 25 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
 
 | Petición | Mensaje | Qué pediste | Estado | Qué falta |
 |---|---:|---|---|---|
@@ -104,16 +102,12 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q016 | 1 | Plan corto antes de programar y un commit por fase | 🔴 pendiente | R34 |
 | Q018 | 2 | Preguntas y explicaciones sin tecnicismos | 🔴 pendiente | M5 |
 | Q027 | 13 | Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14) | 🔴 pendiente | R46 |
-| Q034 | 25 | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🔴 pendiente | R37 |
 | Q038 | 32 | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🔴 pendiente | P4 |
-| Q041 | 42 | Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? | 🔴 pendiente | R37 |
-| Q042 | 43 | Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad,  | 🔴 pendiente | R37 |
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 pendiente | P4 |
-| Q045 | 49 | Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar | 🔴 pendiente | R37 |
 | Q046 | 52 | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 pendiente | P4 |
 | Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 pendiente | R44 |
 | Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4 |
-| Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🔴 pendiente | P4, R37 |
+| Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🔴 pendiente | P4 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
 | Q068 | 85 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados | 🔴 pendiente | R47 |
 | Q070 | 85 | Cómo se decidieron los géneros y subgéneros | 🔴 pendiente | R46 |
@@ -213,11 +207,15 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q031 | 16 | Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57) | 🟢 cumplida | — |
 | Q032 | 22 | Repositorios de GitHub sobre novedades de discos y sus capturas (también el 23) | 🟢 cumplida | — |
 | Q033 | 24 | ¿Tidal tiene API gratis? | 🟢 cumplida | — |
+| Q034 | 25 | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🟢 cumplida | — |
 | Q035 | 27 | Claves LASTFM_KEY y DISCOGS_TOKEN como secretos, sin que salgan en claro | 🟢 cumplida | — |
 | Q036 | 29 | Ser automático y autónomo | 🟢 cumplida | — |
 | Q037 | 31 | Lo mejor del año: cómo se hace y qué géneros incluye | 🟢 cumplida | — |
 | Q039 | 34 | Listas de fin de año de yearendlists.com (AllMusic y todas las de discos) | 🟢 cumplida | — |
 | Q040 | 36 | ¿Aportan Musicboard, MusicTaste y The Shfl? | 🟢 cumplida | — |
+| Q041 | 42 | Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? | 🟢 cumplida | — |
+| Q042 | 43 | Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad,  | 🟢 cumplida | — |
+| Q045 | 49 | Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar | 🟢 cumplida | — |
 | Q047 | 54 | Aprobar las peticiones de cambio de forma automática | 🟢 cumplida | — |
 | Q048 | 55 | Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros | 🟢 cumplida | — |
 | Q049 | 56 | Revisar a fondo New Music Tracker | 🟢 cumplida | — |
@@ -452,7 +450,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R34 | Plan corto y OK antes de programar; un commit por fase | procesos | info | orquestacion | ⚫ sin comprobación automática |
 | R35 | Recogida automática: los discos de cada semana entran solos y a tiempo (la última recogida | procesos | vigila | orquestacion | 🟢 cumple |
 | R36 | Todo automático, sin sesión ni gasto | procesos | vigila | orquestacion | 🟢 cumple |
-| R37 | Persistencia, tolerancia a fallos y reanudar. El estado de la carga es verdadero: una para | procesos | vigila | orquestacion | 🟡 aviso |
+| R37 | Persistencia, tolerancia a fallos y reanudar. El estado de la carga es verdadero: una para | procesos | vigila | orquestacion | 🟢 cumple |
 | R38 | Escenarios nominales, de borde, esquina y error | procesos | vigila | orquestacion | 🟢 cumple |
 | R39 | Rendimiento móvil ≥ 90 | web | bloquea | web | 🟢 cumple |
 | R40 | Secretos fuera del chat y del código | procesos | bloquea | orquestacion | 🟢 cumple |
