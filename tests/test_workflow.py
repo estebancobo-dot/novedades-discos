@@ -59,7 +59,7 @@ def test_la_cache_de_actions_es_un_solo_fichero_y_se_comprueba_que_se_guardo():
     for p in pasos:
         if str(p.get("uses", "")).startswith(("actions/cache/save", "actions/cache/restore")):
             ruta = str(p["with"]["path"])
-            assert ruta.strip().endswith((".tar.zst", ".jsonl.gz")) and "\n" not in ruta.strip(), "una sola ruta: un fichero comprimido, no carpetas con miles de ficheros"
+            assert ruta.strip().endswith((".tar.zst", ".jsonl.gz", ".db")) and "\n" not in ruta.strip(), "una sola ruta: un solo fichero (el .db ya guarda cada disco comprimido), no carpetas con miles de ficheros"
     texto = open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read()
     assert "tar -I 'zstd -T0 -3' -cf" in texto and "tar -I zstd -xf" in texto
     ultimo = pasos[-1]

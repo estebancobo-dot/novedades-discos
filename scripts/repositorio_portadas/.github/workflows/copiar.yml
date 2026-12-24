@@ -55,14 +55,15 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q -r codigo/requirements.txt
-      - name: Lista de discos
-        run: curl -sfL --retry 3 "https://raw.githubusercontent.com/${{ github.repository_owner }}/novedades-discos/datos/data/discos.json" -o discos.json
+      - name: Lista de discos (un fichero por mes en la rama datos)
+        uses: actions/checkout@v4
+        with: {repository: "${{ github.repository_owner }}/novedades-discos", ref: datos, path: lista, persist-credentials: false, sparse-checkout: "data/discos*", sparse-checkout-cone-mode: false}
       - name: Copiar
         id: copiar
         working-directory: codigo
         env:
           LIMITE: ${{ inputs.limite }}
-        run: python -m scraper.portadas_anio --carpeta=../fotos --discos=../discos.json --limite="$LIMITE"
+        run: python -m scraper.portadas_anio --carpeta=../fotos --discos=../lista/data/discos.json --limite="$LIMITE"
       - name: Guardar
         working-directory: fotos
         run: |

@@ -44,7 +44,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 - Una carga a medias se puede reanudar durante 7 días desde la última reanudación.
 - «Hecha» significa solo que el estado lo dice. No hay huella: si cambia el código entre pasadas, lo ya hecho no se repite (pendiente en N9.477).
 
-- **Saltarse una fase** (analizado el 24-dic, N9.651): se nombran las que sí se quieren con `fases=` (las demás se dan por hechas y se usa lo guardado); en la línea de órdenes, `--desde=` sigue desde una. `modo=recalcular` son las 7 fases que no salen a internet a leer revistas. No hay «todas menos una» (N9.655).
+- **Saltarse una fase** (analizado el 24-dic, N9.651): se nombran las que sí se quieren con `fases=` (las demás se dan por hechas y se usa lo guardado); en la línea de órdenes, `--desde=` sigue desde una. `modo=recalcular` son las 7 fases que no salen a internet a leer revistas. Todas menos una: `fases=-portadas` (N9.655).
 
 ### Cortes y reanudación (`scraper/punto_control.py`)
 1. GitHub corta un trabajo a las 6 h; el nuestro tiene 355 min y la carga se para sola a los 310 (`persistencia.limite_carga_min`).
@@ -64,7 +64,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | Candidatos | `data/candidatos/AAAA-MM.jsonl.gz` en `datos` (32 ficheros) | sí |
 | Lo consultado a MusicBrainz | `data/novedades.db` (SQLite, valores comprimidos) en `datos` | sí |
 | Páginas y lecturas de fuentes | `data/cache/http/almacen.db` y `data/cache/lecturas`, un solo tar.zst en la caché de Actions | sí, 7 días sin uso y tope de 10 GB |
-| Índices del volcado de MusicBrainz | caché de Actions (`volcado-mb-f2-*`, `volcado-artistas-*`) | sí, igual |
+| Índices de MusicBrainz | caché de Actions (`volcado-mb-f2-*`, `volcado-artistas-*`, `volcado-detalles-*`) | sí, igual |
 | Tablas de discos, candidatos y descartados | `data/almacen_datos.db` | **no**: se rehace desde los JSON en cada máquina |
 | Web generada | `site/` en `datos`; se vuelve a generar al publicar | sí |
 
@@ -104,9 +104,9 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 4. `clasificar`, `mapear` y otra vez `clasificar` ponen familia y subgénero.
 5. `artistas`, `portadas`, `web`, `referencias` y `validar` completan y comprueban.
 
-**Discos que ya estaban:** se conservan y se les suma lo nuevo sin pisar lo que se sabía (`scraper/fusion.py`: una fecha solo cambia por otra más segura), también en la carga completa (`--fusionar`). Lo consultado caduca y se vuelve a pedir según los plazos de arriba. Una incremental sin candidatos guardados falla con un aviso; ya no se convierte en completa a escondidas (`recoger.py:241-246`).
+**Discos que ya estaban:** se conservan y se les suma lo nuevo sin pisar lo que se sabía (`scraper/fusion.py`: una fecha solo cambia por otra más segura), también en la carga completa (`--fusionar`). Lo consultado caduca y se vuelve a pedir según los plazos de arriba. Una incremental sin candidatos guardados falla con un aviso.
 
-**Años pasados:** la ventana son 5 meses atrás, 6 adelante y los años enteros 2025 y 2026 (`ventana` en `config.yaml`). De 2019 a 2024 solo hay las listas de fin de año. Para otro año: añadirlo a `anios_completos` y lanzar una completa, o una carga con `fechas=`.
+**Años pasados:** la ventana son 5 meses atrás, 6 adelante y los años enteros 2025 y 2026 (`ventana` en `config.yaml`). De 2019 a 2024 solo hay las listas de fin de año. Otro año (N9.658): añadirlo a `anios_completos`, crear `portadas-AAAA` y lanzar `fechas=`.
 
 ### Cifras reales de la última carga completa
 - Del 21-dic 15:23 al 22-dic 04:43: **13 h 20 min**, con tres reanudaciones. 30.207 unidades en recoger; 12.065 llamadas de red y 1.040 de caché **en las últimas pasadas**; 41 respuestas 304.
@@ -142,7 +142,7 @@ erDiagram
 
 | Entidad | Qué es | Dónde se guarda | Campos obligatorios |
 |---|---|---|---|
-| **disco** | Un álbum de estudio o en directo, en inglés, de 2025 en adelante. Es la entidad central. | data/discos.json | id, artista, titulo, fecha, fecha_exacta, fecha_origen, estado, familias, tipo, fuentes, detectado |
+| **disco** | Un álbum de estudio o en directo, en inglés, de 2025 en adelante. Es la entidad central. | data/discos/AAAA-MM.jsonl.gz | id, artista, titulo, fecha, fecha_exacta, fecha_origen, estado, familias, tipo, fuentes, detectado |
 | **resena** | La crítica de un disco en una revista o web. | dentro de cada disco (`resenas`) | fuente, nombre |
 | **artista** | Persona o grupo con ficha propia. | data/artistas.json | fecha_discografia |
 | **medio** | Revista o web que publica críticas. | data/medios.yaml | id |

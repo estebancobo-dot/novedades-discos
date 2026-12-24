@@ -1,8 +1,8 @@
 """N9.102-P4: candidatos, discos y descartados se leen y se escriben en el almacén SQLite (scraper/almacen.py); los JSON de siempre
 siguen saliendo (DOBLE ESCRITURA) mientras `almacen.doble_escritura` sea true, para poder comparar las dos vías.
 
-Sustituye a `candidatos_io` en las fases (recoger, enriquecer, criticas, busqueda_inversa, clasificar). `candidatos_io` queda solo como
-el escritor del formato de trozos por mes (`data/candidatos/AAAA-MM.jsonl.gz`) que usa la doble escritura, `git_guardar` y la prueba de humo.
+Sustituye a `candidatos_io` en las fases (recoger, enriquecer, criticas, busqueda_inversa, clasificar). `candidatos_io` es
+el formato de trozos por mes (`data/candidatos/`, `data/discos/`): lo usan la doble escritura, `git_guardar`, la prueba de humo y las fases que solo leen los discos.
 
 Contrato de las tres tablas (`candidato`, `disco`, `descartado`):
 - Fichero del almacén: `rutas.almacen_datos` (por defecto `data/almacen_datos.db`), APARTE del de las cachés (`rutas.almacen`, que va a
@@ -11,8 +11,8 @@ Contrato de las tres tablas (`candidato`, `disco`, `descartado`):
   lo borra) la próxima lectura lo detecta (huella guardada en `meta`) y se vuelve a importar, así que el almacén nunca manda sobre un
   JSON más nuevo. Sin doble escritura (`false`) manda el almacén y los JSON dejan de escribirse (solo cuando todas las fases lo usen).
 - Escritura: primero el JSON (atómico), luego el almacén en UNA transacción junto con la huella del JSON. Un corte entre las dos deja
-  el JSON nuevo y el almacén antiguo: la siguiente lectura los reconcilia. Candidatos: solo se reescriben los meses que cambian;
-  discos y descartados: solo las filas que cambian.
+  el JSON nuevo y el almacén antiguo: la siguiente lectura los reconcilia. Candidatos y discos: solo se reescriben los meses que cambian;
+  descartados: solo las filas que cambian.
 - Contratos: `preparar(config, fase)` al empezar (`almacen.exigir`) y `terminar(config, fase)` al acabar (`almacen.verificar`), según
   `data/contratos.yaml`.
 - Sin sección `almacen` en la configuración (o `activo: false`) todo funciona con los JSON como antes.
@@ -48,6 +48,11 @@ def doble(config) -> bool:
     return bool(_sec(config).get("doble_escritura", True))
 
 
+def por_meses(config, t: str) -> bool:
+    """¿Se guarda en trozos por mes? Los candidatos, siempre; las demás, las de `almacen.por_mes` (N9.658)."""
+    return t == CANDIDATO or t in (_sec(config).get("por_mes") or [])
+
+
 def ruta_db(config) -> str:
     return ruta((config.get("rutas") or {}).get("almacen_datos") or "data/almacen_datos.db")
 
@@ -63,12 +68,12 @@ def _p(config, t: str) -> str:
 # ---------------------------------------------------------------- el JSON (la vía de siempre)
 def _json_existe(config, t: str) -> bool:
     p = _p(config, t)
-    return candidatos_io.existe(p) if t == CANDIDATO else os.path.exists(p)
+    return candidatos_io.existe(p) if por_meses(config, t) else os.path.exists(p)
 
 
 def _json_leer(config, t: str) -> list:
     p = _p(config, t)
-    if t == CANDIDATO:
+    if por_meses(config, t):
         return candidatos_io.leer(p)
     with open(p, encoding="utf-8") as f:
         d = json.load(f)
@@ -77,7 +82,7 @@ def _json_leer(config, t: str) -> list:
 
 def _json_huella(config, t: str) -> str:
     p = _p(config, t)
-    if t == CANDIDATO:
+    if por_meses(config, t):
         return candidatos_io.huella(p).hex()
     try:
         h = hashlib.sha1()
@@ -91,7 +96,7 @@ def _json_huella(config, t: str) -> str:
 
 def _json_escribir(config, t: str, filas: list, default) -> None:
     p = _p(config, t)
-    if t == CANDIDATO:
+    if por_meses(config, t):
         candidatos_io.escribir(p, filas, default=default)
         return
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -107,11 +112,11 @@ def _sincronizada(config, t: str) -> almacen.Almacen:
         h = _json_huella(config, t)
         if h != (a.meta(clave) or ""):
             if _json_existe(config, t):
-                a.sincronizar(t, _json_leer(config, t), por_mes=(t == CANDIDATO), meta={clave: h})
+                a.sincronizar(t, _json_leer(config, t), por_mes=por_meses(config, t), meta={clave: h})
             else:
                 a.vaciar(t, meta={clave: h})
     elif a.contar(t) == 0 and _json_existe(config, t):      # primera vez sin doble escritura: se parte de lo que haya
-        a.sincronizar(t, _json_leer(config, t), por_mes=(t == CANDIDATO))
+        a.sincronizar(t, _json_leer(config, t), por_mes=por_meses(config, t))
     return a
 
 
@@ -144,20 +149,20 @@ def leer(config, t: str, defecto=_FALTA) -> list:
         if defecto is not _FALTA:
             return defecto
         raise FileNotFoundError(f"no hay «{t}» en el almacén ni en {_p(config, t)}")
-    return a.leer(t, por_mes=(t == CANDIDATO))
+    return a.leer(t, por_mes=por_meses(config, t))
 
 
 def huella(config, t: str) -> bytes:
     """Resumen del contenido para saber si cambió; b'' si no hay nada."""
     if not usa(config, t):
-        return candidatos_io.huella(_p(config, t)) if t == CANDIDATO else _json_huella(config, t).encode()
-    return _sincronizada(config, t).huella(t, por_mes=(t == CANDIDATO)).encode()
+        return candidatos_io.huella(_p(config, t)) if por_meses(config, t) else _json_huella(config, t).encode()
+    return _sincronizada(config, t).huella(t, por_mes=por_meses(config, t)).encode()
 
 
 def escribir(config, t: str, filas, default=None) -> dict:
     """Guarda la lista entera: el JSON (si hay doble escritura) y el almacén, tocando en éste solo lo que cambió."""
     filas = list(filas)
-    por_mes = t == CANDIDATO
+    por_mes = por_meses(config, t)
     if not usa(config, t):
         _json_escribir(config, t, filas, default)
         return {"filas": len(filas), "cambiadas": len(filas)}

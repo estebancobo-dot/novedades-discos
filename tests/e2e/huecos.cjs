@@ -15,10 +15,10 @@ const PANTALLAS = { portada: '', semana: d => `?desde=${d.semana}&hasta=${d.fin}
   artista: '?artista=Metallica', búsqueda: '?q=love', 'por nota': '?orden=nota', 'mi música': '?milista=1', tabla: '?desde=2026-01-01', ficha: '' };
 // dentro de la página: en cada fotograma, cuántas fotos nuestras se ven y cuántas de ellas aún no están (las portadas antiguas de coverartarchive.org dependen de esa web)
 function INSTRUMENTO() {
-  window.__m = { on: false, vistas: 0, faltan: 0 };
+  window.__m = { on: false, vistas: 0, faltan: 0, tarde: {} }; performance.setResourceTimingBufferSize(3000);
   window.__fotos = () => [...document.querySelectorAll('#ficha[open] img, #contenido img')].filter(i => { const r = i.getBoundingClientRect(); return r.width > 20 && r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0 && (i.currentSrc || i.src).includes('/portadas-'); });
   window.__hecha = i => i.complete && i.naturalWidth > 0;
-  const paso = () => { if (__m.on) { const v = __fotos(); __m.vistas += v.length; __m.faltan += v.filter(x => !__hecha(x)).length; } requestAnimationFrame(paso); }; requestAnimationFrame(paso);
+  const paso = () => { if (__m.on) { const v = __fotos(); __m.vistas += v.length; for (const x of v) if (!__hecha(x)) { __m.faltan++; const u = x.currentSrc || x.src; __m.tarde[u] = (__m.tarde[u] || 0) + 1; } } requestAnimationFrame(paso); }; requestAnimationFrame(paso);
 }
 (async () => {
   const URL_BASE = /^https?:/.test(donde) ? donde.replace(/\/?$/, '/') : await servir(path.resolve(donde)), b = await chromium.launch();
@@ -37,8 +37,11 @@ function INSTRUMENTO() {
       await p.waitForTimeout(1500); const pct = [];
       for (const v of VELOCIDADES) pct.push(await p.evaluate(v => new Promise(ok => { Object.assign(__m, { on: true, vistas: 0, faltan: 0 }); const c = document.querySelector('#ficha[open]') || document.scrollingElement, y0 = c.scrollTop, t0 = performance.now(), tramo = Math.min(v * 1.6, 5000 + v);
         const f = () => { const t = performance.now() - t0, y = Math.min(tramo, t / 1000 * v); c.scrollTop = y0 + y; if (y < tramo && !(t > 400 && c.scrollTop + c.clientHeight >= c.scrollHeight - 2)) requestAnimationFrame(f); else { __m.on = false; ok([__m.vistas, __m.faltan]); } }; f(); }), v));
+      // cuáles llegan tarde y qué pasó con cada una: pedida, contestada y terminada (ms desde que se abrió la página), para no tener que adivinarlo
+      const tarde = await p.evaluate(() => { const t = Object.fromEntries(performance.getEntriesByType('resource').map(e => [e.name, e]));
+        return Object.entries(__m.tarde).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([u, n]) => { const e = t[u], g = e && (x => Math.round(e[x])); return `${u.split('/portadas-')[1]} ${n} fotogramas: ${e ? `pedida ${g('startTime')}, enviada ${g('requestStart')}, contesta ${g('responseStart')}, llega ${g('responseEnd')}` : 'sin terminar de llegar'}`; }); });
       if (!pct.some(x => x[0])) return { error: 'no se ve ninguna foto: no se ha podido medir' };
-      return { abrir, pct: pct.map(([vistas, faltan]) => vistas ? Math.round(100 * faltan / vistas) : 0) };
+      return { abrir, tarde, pct: pct.map(([vistas, faltan]) => vistas ? Math.round(100 * faltan / vistas) : 0) };
     } finally { await ctx.close(); }
   }
   // la misma lista con 1.500 discos ya recorridos: bajar por ella, irse a otra pestaña y volver donde se estaba (una lista de 120 discos no enseñaba que con miles iba a 10 fotogramas por segundo)
@@ -66,7 +69,7 @@ function INSTRUMENTO() {
   await Promise.all([trabajar(), trabajar()]);      // dos a la vez: con más, el procesador falsea la medida
   const fallos = [];
   for (const k of Object.keys(PANTALLAS)) { let r = res[k]; if (!r) continue; if (mal(r)) r = await una(k);      // un pico de la máquina no se repite; un fallo de verdad, sí
-    console.log(k.padEnd(17), r.error || `fotos al abrir ${String(r.abrir).padStart(4)} ms · sin pintar al bajar: ${r.pct.map((x, i) => `${x} % a ${VELOCIDADES[i]} px/s`).join(' · ')}`); if (mal(r)) fallos.push(k); }
+    console.log(k.padEnd(17), r.error || `fotos al abrir ${String(r.abrir).padStart(4)} ms · sin pintar al bajar: ${r.pct.map((x, i) => `${x} % a ${VELOCIDADES[i]} px/s`).join(' · ')}`); if (mal(r)) { fallos.push(k); (r.tarde || []).forEach(x => console.log('    tarde:', x)); } }
   if (!SOLO.length || SOLO.includes('larga')) for (const [vista, ancho] of [['rejilla', 412], ['tabla', 412], ['rejilla', 1280], ['tabla', 1280]]) {
     const una = async () => { try { return await larga(vista, ancho); } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) }; } }, mal = r => r.error || r.fps < tope('lista_larga_fps_min') || r.volver > tope('lista_larga_volver_ms_max') || r.salto > 4;
     let r = await una(); if (mal(r)) r = await una(); const k = `1.500 discos, ${vista} a ${ancho} px`;

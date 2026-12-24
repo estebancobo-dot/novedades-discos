@@ -81,7 +81,7 @@ def test_cadena_completa(tmp_path):
     _ejecutar(tmp, "scraper.informe")
     _ejecutar(tmp, "scraper.web", "--permitir-ausentes")
 
-    discos = json.load(open(os.path.join(tmp, "data/discos.json"), encoding="utf-8"))
+    discos = candidatos_io.leer(os.path.join(tmp, "data/discos.json"))
     descartados = json.load(open(os.path.join(tmp, "data/descartados.json"), encoding="utf-8"))
     por_titulo = {d["titulo"]: d for d in discos}
     motivos = {d["titulo"]: d["motivo"] for d in descartados}

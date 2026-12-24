@@ -25,7 +25,8 @@ almacen:
   caches: [http, musicbrainz]
   # N9.102-P4: candidatos, discos y descartados también viven en el almacén (scraper/datos_io.py; fichero `rutas.almacen_datos`, fuera de git).
   tablas: [candidato, disco, descartado]
-  # true = además se escriben los JSON (data/candidatos/*, discos.json, descartados.json) y mandan si cambian por fuera:
+  por_mes: [disco]         # N9.658: además de los candidatos, se guardan en un fichero por mes (data/discos/AAAA-MM.jsonl.gz): caben más años
+  # true = además se escriben los JSON (data/candidatos/*, data/discos/*, descartados.json) y mandan si cambian por fuera:
   # sirve para comparar las dos vías. Solo se puede poner false cuando TODAS las fases lean del almacén (hoy mapear, artistas, web… leen el JSON).
   doble_escritura: true
 
@@ -62,6 +63,7 @@ recogida:
   # Lo leído de cada fuente se guarda al momento; si la recogida se corta y se relanza
   # antes de N horas, esas fuentes no se vuelven a leer (0 = no reutilizar nunca).
   horas_validez_lecturas: 30
+  horas_validez_avisos: 6         # N9.655: una fuente leída con un aviso (alguna página sin respuesta) no se vuelve a leer entera al reanudar
 
 identificacion:
   # Cómo se presenta el robot a las webs. Sin datos personales: el contacto es la dirección pública del
@@ -89,7 +91,7 @@ peticiones:
     data.metabrainz.org: 2.0         # volcados (descarga única en streaming)
     tidal.com: 1.0                # solo comprobar que el disco existe (200/404)
     theaudiodb.com: 2.2           # clave pública gratuita: 30 peticiones/minuto
-    api.deezer.com: 0.25          # límite publicado: 50 peticiones cada 5 s (aquí, 4 por segundo)
+    api.deezer.com: 0.125         # límite publicado: 50 peticiones cada 5 s, 10 por segundo (aquí, 8; hasta el 24-dic, 4)
     coverartarchive.org: 1.0
   timeout: 30
   respetar_robots_txt: true
@@ -309,7 +311,7 @@ busqueda_inversa:
   # 22-dic: fuera Metal Planet (pide verificación a la sexta petición), Punktastic (no da titulares), Psychedelic Baby (solo noticias) y ReGen (robots.txt)
   fuentes: [scm_resenas, americanauk, twangville, klof, americanahighways, bluesblast, bluesrockreview, quietus, sideline, distortedsound, louderthanwar,
             folking, dyingscene]
-  # N0.27: revistas que solo se usan para esto. Medidas el 22-dic. Fuera por pedir verificación: Spill, Spectrum Culture, God Is in the TV, Maximum Volume, The Punk
+  # N0.27: revistas que solo se usan para esto. Medidas el 22-dic. Fuera por pedir verificación: Spill, Spectrum Culture, God Is in the TV, The Punk
   # Site, Blues Matters y Angry Metal Guy (esta se lee por su feed). Fuera por robots.txt o bloqueo: Exclaim, Slant, Ghost Cult, Treble y New Noise.
   # Fuera porque casi todo son noticias: MetalSucks, Post-Punk.com, American Songwriter, Whiskey Riff y The Vinyl District.
   solo_titulares:
@@ -333,8 +335,17 @@ busqueda_inversa:
     - {id: folkalley, nombre: "Folk Alley", web: "https://folkalley.com"}
     - {id: rocksins, nombre: "Rock Sins", web: "https://rocksins.com"}
     - {id: electricityclub, nombre: "The Electricity Club", web: "https://www.electricityclub.co.uk"}
-    - {id: clash, nombre: "Clash", web: "https://www.clashmusic.com"}
+    - {id: clash, nombre: "Clash", web: "https://www.clashmusic.com", sin_pedir: true}      # bloqueó el 20-dic (403): no se le pide nada; lo ya hallado se conserva
     - {id: rockatnight, nombre: "Rock At Night", web: "https://www.rockatnight.com"}
+    # 24-dic (N9.657), buscadas por subgénero. Primera reseña en la prueba: 53, 71, 37 · 34, 31, 17, 14 y 11 discos. Synthwave: SynthpopWorld lo cubre, pero son anuncios, no reseñas
+    - {id: idieyoudie, nombre: "I Die: You Die", web: "https://www.idieyoudie.com"}
+    - {id: progressivesubway, nombre: "The Progressive Subway", web: "https://theprogressivesubway.com"}
+    - {id: thesoundboard, nombre: "The Soundboard", web: "https://thesoundboardreviews.com"}
+    - {id: joyzine, nombre: "Joyzine", web: "https://joyzine.org", secciones: {aceptan: ['^album-reviews$']}}      # aparte lleva sencillos y conciertos
+    - {id: metaltalk, nombre: "MetalTalk", web: "https://www.metaltalk.net"}
+    - {id: noizze, nombre: "Noizze", web: "https://noizze.co.uk"}
+    - {id: igloo, nombre: "Igloo", web: "https://igloomag.com"}
+    - {id: femmetal, nombre: "Femmetal", web: "https://femmetal.rocks"}
   solo_titulares_reglas: {es_resena_blanca: ['\breviews?\b'], secciones: {aceptan: ['review', '^albums$']}}       # en estas solo vale lo que dice «review»
   no_es_resena: ['\binterview\b', '\bpremiere[sd]?\b', '\bnews\b', '\btour dates?\b', '\bannounces?\b', '\bplaylist\b', '\bbest of (20\d\d|the (year|month|week|decade))\b', '\bunveils?\b', '\[(photos|video|song review)\]', '\bshares?\b.*\b(from|single|video|track)\b', '\b(gig|single|live) review\b', '\breleases?\b.*\bsingle\b', '\bpodcast\b', '\breveals?\b.*\btrack ?list\b', '/(news|interviews?|features?|lists?)/']
   # el titular o la dirección deben encajar con alguna de estas (vacía = todo vale)
@@ -342,7 +353,7 @@ busqueda_inversa:
   # N9.550: la sección en la que la revista lo publica manda sobre lo anterior, por este orden (folking pone «video» también a sus críticas)
   secciones: {vetan: ['live', 'show', 'concert', 'gig', 'film', 'book', 'interview', 'pick'], aceptan: ['review'], descartan: ['news', 'feature', 'tour', 'video']}
   carpeta: data/cache/lecturas/revistas   # los titulares ya bajados; viaja con las lecturas entre cargas
-  desde_dias: 730          # la primera vez, hasta aquí; después solo lo nuevo
+  desde_dias: 730          # la primera vez, hasta aquí, o hasta el disco más antiguo si lo es más; después solo lo nuevo
   por_pagina: 100
   frases_por_peticion: 50  # el resumen de las reseñas halladas (para su frase) se pide así, sin abrir cada página
   max_paginas: 80          # por revista y carga; si queda más, la siguiente carga sigue desde ahí
@@ -391,7 +402,7 @@ rutas:
   taxonomia: data/taxonomia.yaml
   mapeo_etiquetas: data/mapeo_etiquetas.csv
   candidatos: data/candidatos.json     # salida de la recogida, antes de clasificar; se guarda partido por mes en data/candidatos/AAAA-MM.json (scraper/candidatos_io.py; el fichero único antiguo aún se lee)
-  discos: data/discos.json             # lo que publica la web
+  discos: data/discos.json             # lo que publica la web; en trozos por mes, en data/discos/ (`almacen.por_mes`)
   descartados: data/descartados.json
   estado_fuentes: data/estado_fuentes.json
   busqueda_inversa_resumen: data/busqueda_inversa.json   # N9.102-1a: resumen y últimas ejecuciones de la búsqueda inversa (rama datos)
@@ -428,6 +439,7 @@ rutas:
   fama_artistas: data/fama_artistas.json     # oyentes (ListenBrainz) y seguidores (Deezer) de cada artista
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
   indice_volcado_mb: data/cache/volcado_mb.jsonl.gz  # A6: índice local de release-groups (volcados.yml); viaja en la caché de Actions, no en git
+  indice_detalles_mb: data/cache/volcado_detalles.db  # N9.653: sello, canciones, idioma, enlaces y créditos de cada disco (volcados.yml); caché de Actions
   indice_volcado_artistas: data/cache/volcado_artistas.jsonl.gz  # N9.312: fichas y discografías de nuestros artistas del volcado (volcados.yml); caché de Actions
   estado_pipeline_humo: data/estado_pipeline_humo.json   # modo humo (N9.81-H): su estado no pisa el de la carga real
   resumen_humo: data/resumen_humo.json                    # modo humo: resultado por fase (tiempo, peticiones, % caché, errores)
@@ -498,7 +510,7 @@ mapear: {reintento_ninguno_wikidata_dias: 180, reintento_ninguno_maximo: 200}
 persistencia:
   # Claves de `rutas` que NO se guardan en git (son cachés y viajan en la caché de Actions como un solo fichero comprimido).
   # git_guardar las excluye al añadir y, si ya estaban versionadas, las saca con `git rm --cached` en el siguiente guardado.
-  fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb, indice_volcado_artistas, almacen_datos]
+  fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb, indice_volcado_artistas, indice_detalles_mb, almacen_datos]
   git_rutas: [data, docs, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
   se_rehace: [site/data, site/rss, site/cal, site/d, site/a]   # N9.81-D-D.3.2: 50.801 ficheros de los que `scraper.web` rehace todos en 45 s; Pruebas, la puerta y la publicación ya lo hacían. No van a `datos` y, si están, el siguiente guardado los saca
   git_max_mb: 95                 # N9.487: un fichero más grande no se sube (GitHub rechaza la subida entera a partir de 100)
@@ -683,7 +695,7 @@ web:
 # workflow publicar-rama.yml). Se fusiona solo si todas estas fases cumplen todos sus requisitos, salvo los aceptados.
 publicacion:
   fases: [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12]
-  datos_de_la_rama: ["data/*.json", "data/novedades.db", "data/*/*.json", "data/candidatos/*", "data/cache/busqueda_inversa.json", "data/busqueda_inversa.json", "data/mapeo_etiquetas.csv", "site/data/*", "site/data/*/*", "site/rss/*", "site/cal/*", "site/d/*", "site/a/*", "docs/estado.md",
+  datos_de_la_rama: ["data/*.json", "data/novedades.db", "data/*/*.json", "data/candidatos/*", "data/discos/*", "data/cache/busqueda_inversa.json", "data/busqueda_inversa.json", "data/mapeo_etiquetas.csv", "site/data/*", "site/data/*/*", "site/rss/*", "site/cal/*", "site/d/*", "site/a/*", "docs/estado.md",
     "docs/validacion.md", "docs/informe.md", "docs/auditoria-mensajes.md", "docs/capturas/*", "docs/capturas/*/*",
     "site/img/*", "site/img/*/*"]     # al unir main, estos conflictos los gana la rama
   aceptados: []
@@ -721,6 +733,9 @@ volcados:
   desde_anio: 2023                # solo álbumes/EP con primera fecha de este año en adelante, o sin fecha (anunciados)
   tipos: [Album, EP]
   minimo_guardados: 100000        # menos filas que esto = descarga mala: no se sustituye el índice anterior
+  # N9.653: sello, canciones, idioma, enlaces y créditos de cada disco de ese índice, sacados de la copia completa (scraper/detalles_mb.py) en vez de
+  # preguntarlos de uno en uno. Un disco que no esté en ella se pregunta a la API, como siempre.
+  detalles: {base: "https://data.metabrainz.org/pub/musicbrainz/data/fullexport/", minimo: 100000}
 
 # N9.81-H: modo humo (`python -m scraper.pipeline --humo`, workflow semanal.yml modo=humo). Recorre TODAS las fases con muy poco
 # volumen para validar la arquitectura en minutos. Sus datos van solo a la rama `rama` y no se publica nada. `config` y `fuentes_ajustes`

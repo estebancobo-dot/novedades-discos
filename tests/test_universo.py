@@ -1,6 +1,9 @@
 """N0.20: lector del volcado de MusicBrainz con un paquete diminuto inventado (mismo formato de columnas)."""
 import io
 import tarfile
+
+import pytest
+
 from scraper import universo
 
 
@@ -28,3 +31,19 @@ def test_resumen_cuenta_albumes_y_etiquetas_nuestras():
     r = universo.resumen(*universo.leer([t], 2025), lambda e: e == "country")
     assert r["meses"]["2026-11"] == {"albumes": 1, "con_etiquetas_nuestras": 1}      # B tiene tipo secundario, C es single, D es de 2020
     assert r["discos"][0]["mbid"] == "gid-a" and r["discos"][0]["artista"] == "Artista Uno" and r["discos"][0]["etiquetas"] == ["country"]
+
+
+def test_una_descarga_cortada_se_vuelve_a_intentar(monkeypatch):
+    """El 8-dic se cortó («unexpected end of data») y el recuento del mes se quedó sin hacer hasta relanzarlo a mano."""
+    veces = []
+
+    def leer(tar, desde):
+        veces.append(1)
+        if len(veces) < 3:
+            raise tarfile.ReadError("unexpected end of data")
+        return "leído"
+    monkeypatch.setattr(universo, "leer", leer)
+    assert universo._leer_con_reintento([lambda: None], 2025) == "leído" and len(veces) == 3
+    veces.clear()
+    with pytest.raises(tarfile.ReadError):
+        universo._leer_con_reintento([lambda: None], 2025, veces=2)

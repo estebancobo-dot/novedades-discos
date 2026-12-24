@@ -345,7 +345,7 @@ def test_sin_saber_que_permite_robots_no_se_lee(nav, respuestas, lee):
     """N9.81-B-R9: un corte de red al bajar robots.txt ya no cuenta como permiso; antes se reintenta."""
     import requests
 
-    from scraper.http import Prohibido
+    from scraper.http import Caida
 
     class Sesion(SesionFalsa):
         def get(self, url, **k):
@@ -358,7 +358,7 @@ def test_sin_saber_que_permite_robots_no_se_lee(nav, respuestas, lee):
     if lee:
         assert nav._permitido("https://web.example/a")
     else:
-        with pytest.raises((Bloqueado, Prohibido)):
+        with pytest.raises(Bloqueado if respuestas[0] == (403, "") else Caida):      # N9.655: sin respuesta es una web caída, no una prohibida
             nav.get("https://web.example/a")
 
 

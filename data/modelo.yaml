@@ -8,7 +8,7 @@
 entidades:
   disco:
     que: Un álbum de estudio o en directo, en inglés, de 2025 en adelante. Es la entidad central.
-    guardado: data/discos.json
+    guardado: data/discos/AAAA-MM.jsonl.gz
     clave: id
     esquema:
       type: object

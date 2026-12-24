@@ -12,6 +12,7 @@ from functools import cached_property
 
 import yaml
 
+from .. import candidatos_io
 from ..clasificar import Taxonomia, cargar_mapeo
 from ..config import cargar_config, cargar_yaml, ruta
 from ..consolidar import publicables
@@ -81,7 +82,7 @@ class Contexto:
         self.tax = Taxonomia(self.tax_datos)
         self.fuentes = {f["id"]: f for f in cargar_yaml(self.rutas["fuentes"])["fuentes"]}
         # N9.478: se valida lo que enseña la web; lo que la regla ya deja fuera al generarla se cuenta aparte (hasta que `clasificar` lo descarte)
-        self.discos, self.no_discos = publicables(_leer(self.rutas["discos"], []) or [], self.config)
+        self.discos, self.no_discos = publicables(candidatos_io.leer(ruta(self.rutas["discos"]), []), self.config)
         self.descartados = _leer(self.rutas["descartados"], []) or []
         self.estado_fuentes = _leer(self.rutas["estado_fuentes"], {}) or {}
         self.mapeo = cargar_mapeo(ruta(self.rutas["mapeo_etiquetas"]))

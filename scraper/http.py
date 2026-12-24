@@ -147,6 +147,7 @@ class Navegador:
         self.crawl_delay: dict[str, float] = {}   # segundos que pide robots.txt (F2-01)
         self.robots_info: dict[str, dict] = {}    # F1-47: por web, lo que dijo su robots.txt (estado, hash, grupos, contradicción, crawl-delay)
         self.robots_vetados: dict[str, str] = {}  # F1-04: webs cuyo robots.txt se contradice (no se leen)
+        self.robots_sin_saber: dict[str, str] = {}  # N9.655: webs cuyo robots.txt no respondió hoy: no se leen, pero están caídas, no prohibidas
         self.robots_bloqueo = set(p.get("robots_estados_bloqueo") or [403, 406])   # F1-07
         # N9.316: un robots.txt que responde 5xx = «no se lee» (RFC 9309); lista vacía = como antes (permitido)
         self.robots_no_leer = set(p.get("robots_estados_no_leer") if p.get("robots_estados_no_leer") is not None else [500, 502, 503, 504])
@@ -381,7 +382,7 @@ class Navegador:
                         self.robots_vetados[base] = "robots.txt contradictorio (el mismo camino con Allow y Disallow)"
                 elif r.status_code in self.robots_no_leer:      # N9.316: robots.txt caído = no se lee esa web esta ejecución
                     self._robots[base] = None
-                    self.robots_vetados[base] = f"robots.txt responde HTTP {r.status_code} (no se puede saber qué permite)"
+                    self.robots_sin_saber[base] = f"robots.txt responde HTTP {r.status_code} (no se puede saber qué permite)"
                 elif r.status_code in self.robots_bloqueo:   # F1-07: PopMatters (ModSecurity) responde 406 a los clientes automáticos
                     self._robots[base] = None
                     self.hosts_bloqueados[host] = f"{host}: robots.txt responde HTTP {r.status_code} a nuestro cliente (bloqueo)"
@@ -389,10 +390,12 @@ class Navegador:
                     self._robots[base] = None
             except requests.RequestException as e:      # sin saber qué permite no se lee (N9.81-B-R9); se prueba otra vez en la próxima carga
                 self._robots[base] = None
-                self.robots_vetados[base] = f"robots.txt no se pudo bajar ({type(e).__name__}): no se puede saber qué permite"
+                self.robots_sin_saber[base] = f"robots.txt no se pudo bajar ({type(e).__name__}): no se puede saber qué permite"
             self.robots_info[host] = info          # F1-47: el hash y el grupo aplicado, para ver cambios entre cargas
         if host in self.hosts_bloqueados:
             raise Bloqueado(self.hosts_bloqueados[host])
+        if base in self.robots_sin_saber:
+            raise Caida(f"{host}: {self.robots_sin_saber[base]}")
         if base in self.robots_vetados:
             return False
         rp = self._robots[base]

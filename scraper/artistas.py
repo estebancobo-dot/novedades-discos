@@ -25,6 +25,7 @@ import threading
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
+from . import candidatos_io
 from .config import RAIZ, cargar_config, ruta
 from .consolidar import quitar_artistas_especiales
 from .artistas_estado import Estado, Plazo, agotado, huella
@@ -289,8 +290,7 @@ def main(argv: list[str] | None = None) -> int:
         print("artistas: desactivado en data/config.yaml")
         return 0
     R = config["rutas"]
-    discos = _leer_json(ruta(R["discos"]), [])
-    discos = quitar_artistas_especiales(discos["discos"] if isinstance(discos, dict) else discos, config)
+    discos = quitar_artistas_especiales(candidatos_io.leer(ruta(R["discos"]), []), config)
     nav = Navegador(config, RAIZ)
     resueltos, fichas = nombres_resueltos(config)
     aplicar_resueltos(discos, resueltos, fichas)     # N9.103-5.10: lo ya resuelto en cargas anteriores (sin peticiones)

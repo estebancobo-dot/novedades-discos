@@ -26,7 +26,7 @@ API = "https://musicbrainz.org/ws/2/"
 INC_FICHA = "genres+tags+url-rels+artist-rels"
 
 
-CAMPOS_DETALLE = ("release", "fecha_release", "pais", "idioma", "sellos", "pistas", "enlaces", "creditos", "portada")   # lo que añade `_releases`
+CAMPOS_DETALLE = ("release", "fecha_release", "pais", "idioma", "sellos", "pistas", "enlaces", "creditos", "portada", "copia")   # lo que añade `_releases`
 
 
 def url_ficha(mbid: str) -> str:
@@ -59,10 +59,18 @@ def alarma_repetidas(mb, minimo: int = 100, pct: float = 10) -> str | None:
     return f"{rep} de {n} peticiones a MusicBrainz son de discos que ya estaban guardados completos: la memoria no se está usando; conviene parar la carga"
 
 
+def _generos(ficha: dict) -> dict[str, list[str]]:
+    return {"generos": [g["name"] for g in sorted(ficha.get("genres") or [], key=lambda g: -g.get("count", 0))],
+            "etiquetas": [t["name"] for t in sorted(ficha.get("tags") or [], key=lambda t: -t.get("count", 0)) if t.get("count", 0) > 0][:15]}
+
+
 class MusicBrainz:
     def __init__(self, nav: Navegador, ruta_cache: str, umbral: float = 0.86, dias_reintento: int = 10,
                  dispersion_dias: int = 0, factor_reintento_max: int = 1, local=None, max_llamadas: int = 0,
-                 escalonar_volcado: bool = True):
+                 escalonar_volcado: bool = True, detalles=None, fichas=None):
+        self.fichas = fichas                # N9.655: índice semanal de artistas (volcado_mb.IndiceArtistas) o None: para refrescar géneros y etiquetas
+        self.detalles = detalles            # N9.653: los detalles de la copia completa (detalles_mb.Detalles) o None: se miran ANTES de la API
+        self.desde_detalles = 0
         self.escalonar_volcado = escalonar_volcado      # N9.316: False = un volcado nuevo invalida todos los «no encontrado» a la vez (como antes)
         self.dias_reintento = dias_reintento
         # N9.81-H: cada «no encontrado» seguido de otro duplica la espera (10-20 días, 20-40, 40-80…) hasta ×factor_reintento_max;
@@ -269,6 +277,9 @@ class MusicBrainz:
                 res.update(extra)
                 if hasattr(self, "_por_rg"):
                     self._por_rg[res["rg"]] = res
+        elif res.get("rg") and getattr(self, "detalles", None) and res.get("copia") != self.detalles.volcado and (nuevo := self._de_la_copia(res["rg"])):
+            res.update({k: v for k, v in nuevo.items() if v or k not in res})      # N9.655: lo guardado se ponía una vez y no se refrescaba nunca
+            res.pop("creditos_fallo", None)
         elif res.get("rg") and res.get("release") and "creditos" not in res \
                 and res.get("creditos_fallo", "") <= (dt.date.today() - dt.timedelta(days=self.dias_reintento)).isoformat():
             with self._candado:
@@ -345,7 +356,20 @@ class MusicBrainz:
             return {}
         return self._resultado(mejor, puntos)
 
+    def _de_la_copia(self, rg: str) -> dict | None:
+        """N9.653: sello, canciones, idioma, enlaces y créditos sin preguntar; `copia` dice de qué volcado son."""
+        copia = getattr(self, "detalles", None)
+        d = copia.de(rg) if copia else None
+        if d is None:
+            return None
+        with self._candado:
+            self.desde_detalles += 1
+        return {**d, "copia": copia.volcado}
+
     def _releases(self, rg: str) -> dict | None:
+        local = self._de_la_copia(rg)
+        if local is not None:
+            return local
         d = self._json(f"release?release-group={rg}&inc=labels+media+url-rels+artist-rels&fmt=json&limit=50")
         if d is None:
             return None
@@ -362,7 +386,7 @@ class MusicBrainz:
             for u in r.get("relations", []):
                 url = (u.get("url") or {}).get("resource")
                 if url:
-                    enlaces.setdefault(_servicio(url), url)
+                    enlaces.setdefault(servicio_de(url), url)
         creditos = creditos_de(elegido.get("relations") or [])
         portada = any((r.get("cover-art-archive") or {}).get("front") for r in rels)
         return {
@@ -381,21 +405,24 @@ class MusicBrainz:
     def artista(self, mbid: str) -> dict:
         k = f"art:{mbid}"
         if k in self.cache:
-            return self.cache[k]
+            res, fichas = self.cache[k], getattr(self, "fichas", None)
+            # N9.655: se guardaba para siempre: un artista sin etiquetas el primer día se quedaba sin ellas aunque MusicBrainz ya las tuviera
+            if fichas and res.get("volcado") != fichas.volcado and (f := fichas.ficha(mbid)):
+                res.update({**{c: v for c, v in _generos(f).items() if v}, "volcado": fichas.volcado})
+            return res
         d = self._json(url_ficha(mbid)[len(API):])
         if d is None:
             return {}
         res = {
             "nombre": d.get("name"),
             "pais": d.get("country"),
-            "generos": [g["name"] for g in sorted(d.get("genres", []), key=lambda g: -g.get("count", 0))],
-            "etiquetas": [t["name"] for t in sorted(d.get("tags", []), key=lambda t: -t.get("count", 0)) if t.get("count", 0) > 0][:15],
+            **_generos(d),
             "enlaces": {},
         }
         for u in d.get("relations", []):
             url = (u.get("url") or {}).get("resource")
             if url:
-                res["enlaces"].setdefault(_servicio(url), url)
+                res["enlaces"].setdefault(servicio_de(url), url)
         self.cache[k] = res
         return res
 
@@ -426,7 +453,7 @@ def creditos_de(relaciones: list[dict], maximo: int = 40) -> list[dict]:
     return res[:maximo]
 
 
-def _servicio(url: str) -> str:
+def servicio_de(url: str) -> str:
     h = urllib.parse.urlparse(url).hostname or ""
     for nombre in ("bandcamp", "spotify", "apple", "deezer", "tidal", "qobuz", "youtube", "discogs",
                    "allmusic", "wikidata", "wikipedia", "soundcloud", "amazon", "facebook", "instagram"):

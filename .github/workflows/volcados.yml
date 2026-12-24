@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
-          ref: main
+          ref: ${{ github.ref_name || 'main' }}      # a mano se puede probar una rama antes de publicarla (su caché no la ven las cargas de main)
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with:
           python-version: "3.12"
@@ -60,6 +60,39 @@ jobs:
         with:
           path: data/cache/volcado_mb.jsonl.gz
           key: volcado-mb-f2-${{ steps.ultimo.outputs.nombre }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}
+      # N9.653: los detalles de cada disco del índice (sello, canciones, idioma, enlaces, créditos), de la copia completa (~8 GB, al vuelo: se guardan solo
+      # las tablas que hacen falta, 7,3 GB, y se borran al acabar). Necesita el índice de arriba: si no se acaba de construir, se trae de la caché.
+      - name: ¿Cuál es la última copia completa?
+        id: copia
+        run: echo "nombre=$(python -m scraper.detalles_mb ultimo)" >> "$GITHUB_OUTPUT"
+      - name: ¿Ya tenemos sus detalles en la caché?
+        id: ya_det
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        with:
+          path: data/cache/volcado_detalles.db
+          key: volcado-detalles-${{ steps.copia.outputs.nombre }}
+          lookup-only: true
+      - name: Traer el índice de discos de la caché
+        if: (steps.ya_det.outputs.cache-hit != 'true' || inputs.forzar) && steps.indice.outputs.construido != 'si'
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        with:
+          path: data/cache/volcado_mb.jsonl.gz
+          key: volcado-mb-f2-${{ steps.ultimo.outputs.nombre }}
+          restore-keys: volcado-mb-
+      - name: Bajar la copia completa y construir el índice de detalles
+        id: detalles
+        if: steps.ya_det.outputs.cache-hit != 'true' || inputs.forzar
+        run: |
+          sudo apt-get install -y --no-install-recommends lbzip2 > /dev/null || echo "sin lbzip2: se usa bzip2 (más lento)"
+          df -h "$RUNNER_TEMP" | tail -1
+          python -m scraper.detalles_mb
+          echo "construido=si" >> "$GITHUB_OUTPUT"
+      - name: Guardar los detalles en la caché de Actions
+        if: steps.detalles.outputs.construido == 'si'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        with:
+          path: data/cache/volcado_detalles.db
+          key: volcado-detalles-${{ steps.copia.outputs.nombre }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}
       # N9.312: segundo índice, de los artistas nuestros (fichas y discografías) sacado de artist.tar.xz (~1,78 GB) y release-group.tar.xz
       # (~1 GB), con el extractor genérico de data/volcados.yaml. Necesita la lista de artistas, que vive en la rama `datos`.
       # Los MB/s de cada descarga salen en el registro (es la medida que falta del runner). Si falla, no sustituye el índice anterior.
@@ -68,6 +101,7 @@ jobs:
         run: |
           git fetch --depth=1 origin datos
           mkdir -p data/cache
+          git restore --source=origin/datos --worktree data/discos 2>/dev/null || echo "sin data/discos en datos"
           for f in data/discos.json data/cache/artistas_busqueda.json data/cache/artistas.json; do
             git show "origin/datos:$f" > "$f" 2>/dev/null || { rm -f "$f"; echo "sin $f en datos"; }
           done

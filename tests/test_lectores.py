@@ -2,6 +2,7 @@
 import datetime as dt
 
 from scraper import lectores
+from scraper.config import cargar_yaml
 from scraper.lectores import _urls, leer_fuente
 
 RSS = """<?xml version="1.0"?><rss><channel>
@@ -105,6 +106,18 @@ def test_urls_por_anios_hasta_actual_y_anterior(hoy):
     assert _urls(base, hoy) == ["https://x.example/2024", "https://x.example/2025"]
     base["paginacion"]["anios"].update({"hasta": 2024, "paginas": 2, "plantilla_pagina": "https://x.example/{anio}/p{n}"})
     assert _urls(base, hoy) == ["https://x.example/2024", "https://x.example/2024/p2"]
+
+
+def test_numeros_de_revista_con_ceros_delante_paran_en_el_ultimo(nav_falso, hoy):
+    """DPRP: /reviews/2026/001, /002…; cada número trae sus reseñas con la fecha escrita arriba, y tras el último (404) no se piden los demás."""
+    f = next(f for f in cargar_yaml("data/fuentes.yaml")["fuentes"] if f["id"] == "dprp")
+    pag = ('<p>Published Thursday 24 September 2026</p><p><a href="/reviews/2026/00N#king">King Buffalo – Doomsayer N</a></p><p><a href="/reviews/2026/00N#hats">Hats Off – Up – Duo Review</a></p>'
+           '<p><a href="/reviews/2026/00N#libro">Nick Holmes – On Track... Porcupine Tree</a></p><h2>King Buffalo — Doomsayer N</h2><div>country:</div><div>USA</div>')
+    nav = nav_falso({f"https://www.dprp.net/reviews/2026/{n:03d}": pag.replace("N<", f"{n}<").replace("00N", f"{n:03d}") for n in (1, 2)})
+    res, dia = leer_fuente(nav, {**f, "_anio_ventana": 2026}, hoy), dt.date(2026, 9, 24)
+    assert [(i.artista, i.titulo, i.fecha_publicacion, i.url[-8:]) for i in res.items] == [
+        ("King Buffalo", "Doomsayer 1", dia, "001#king"), ("Hats Off", "Up", dia, "001#hats"), ("King Buffalo", "Doomsayer 2", dia, "002#king"), ("Hats Off", "Up", dia, "002#hats")]
+    assert len(nav.pedidas) == 3
 
 
 def test_texto_paginado_para_si_la_pagina_se_repite(nav_falso, hoy):

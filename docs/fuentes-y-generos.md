@@ -40,7 +40,7 @@ cada web, en `data/terminos.yaml`. Los análisis anteriores están en el histori
 | `sonda` | solo comprueba que se puede leer | Bandcamp |
 | `radar_musicbrainz` | todos los discos del índice | 19.658 entradas y 0 peticiones |
 | `radar_listenbrainz` | lanzamientos de 90 días por petición | 22.208 entradas con 10 peticiones; unos 34 MB cada una, no se guardan |
-| `radar_deezer` | novedades de artistas conocidos | 4.000 peticiones por carga. **Fallo** (N9.652): solo mira los 6.000 primeros por orden alfabético, hasta la K, de 13.432 |
+| `radar_deezer` | novedades de artistas conocidos | primero los que hace más que no se miran, con tope de 8.000 peticiones; en cada uno, desde su última visita (N9.652) |
 
 **Servicios y límites** (`data/config.yaml`, `peticiones`)
 | Servicio | Ritmo | Notas |
@@ -68,8 +68,8 @@ cada web, en `data/terminos.yaml`. Los análisis anteriores están en el histori
 **Repaso del 24-dic (N9.651): qué no se vuelve a pedir y qué falla**
 - Carga corta del 24-dic: 11 min de recogida. Las 68 lecturas estaban guardadas (1 s) y casi todo el tiempo fue pedir los créditos de 300 discos viejos a MusicBrainz, de los que solo tiene uno de cada doce. Carga del 22-dic: 5 h 9 min y 27.289 peticiones, 4.003 de Deezer.
 - No se repite: la lectura de una fuente (30 h), una página (20 h; después, solo si ha cambiado), un 404 (20 h), un disco ya encontrado en MusicBrainz (nunca), uno no encontrado (de 10 a 20 días, hasta ×4) ni un artista sin novedades en Deezer (14 días).
-- Volcados: el de discos de MusicBrainz (1 GB, cada semana) da nombre, fecha, tipo y etiquetas de 528.233 álbumes sin preguntar. Sello, canciones, idioma y créditos se piden aún de uno en uno; están en el volcado entero (7 GB), que `universo.py` ya lee en 15-23 min sin guardarlo (N9.653).
-- La carga corta decide con lo que lee ese día, no con lo que ya sabe: 106 discos publicados salen a la vez como rechazados (98 tienen más fuentes guardadas que las leídas ese día). Se conservan, y casi siempre es lo correcto (Jeff Tweedy, Willie Nile), pero también se queda algún EP o recopilatorio (N9.654).
+- Copias de MusicBrainz: la semanal de discos (1 GB) da nombre, fecha, tipo y etiquetas de 528.233 álbumes; la completa (7,9 GB, `scraper/detalles_mb.py`, cada domingo en `volcados.yml`), sello, canciones, idioma, enlaces y créditos. Probada con 15.626 discos: 64 s frente a unas 5 h preguntando; misma cantidad de canciones en el 97 %, mismo idioma en casi todos. A igual fecha elige la edición con sello y las canciones más habituales. El catálogo gana poco (361 con créditos): lo que se ahorra es tiempo.
+- La carga corta decide con lo que lee ese día; un disco publicado que hoy se rechaza se conserva y ya no sale en los dos sitios, salvo que sea EP, recopilatorio o reedición claros (`sale_del_catalogo`, N9.654).
 - El 1-ene no hay que tocar nada para seguir recogiendo: la ventana empieza en el primer año de `anios_completos`. Añadir 2027 ahí hace que también se compruebe mes a mes.
 
 **Trampas conocidas**
@@ -93,9 +93,9 @@ cada web, en `data/terminos.yaml`. Los análisis anteriores están en el histori
 | Opción | Por qué no |
 |---|---|
 | Copia propia de MusicBrainz (musicbrainz-docker, mbslave) | no cabe en la máquina gratuita; el índice propio pesa 40 MB y basta |
-| Volcado de ediciones de MusicBrainz | 22 GB |
-| Splink o dedupe para duplicados | pocas parejas dudosas; las reglas se entienden mejor |
-| Scrapy, crawlee, httpx, requests-cache, hishel | obligan a rehacer el ritmo por web y la parada ante bloqueos |
+| Splink para duplicados (probado el 24-dic) | 457 parejas, 392 de discos distintos; confunde Vol. 1 y Vol. 2. Sirvió para ver 20 repetidos por erratas (`_unir_artista_con_errata`) |
+| Scrapy (probado el 24-dic con 6 webs de mentira) | 7,4 s frente a 8,4 s, pero sigue pidiendo tras un captcha o un 403 (11 peticiones; el nuestro, 4) |
+| crawlee, httpx, requests-cache, hishel | obligan a rehacer el ritmo por web y la parada ante bloqueos |
 | selectolax, DuckDB | sin mejora que se note con este tamaño |
 | Leer YearEndLists por RSS | solo trae 50 listas; la página da 14.468 entradas |
 | Novedades editoriales de Deezer | vienen vacías |
@@ -246,9 +246,7 @@ identidad, varias webs cambian:
 |---|---|---|---|
 | Bandcamp | ❌ | ✅ | Sirve las páginas al robot identificado. La búsqueda está prohibida por `robots.txt`. |
 | Rounder | ❌ | ❌ | La web ya responde, pero no tiene página de novedades y `robots.txt` prohíbe ordenar el catálogo por fecha. |
-| Americana Highways | ❌ | ✅ | El RSS responde. Está en `fuentes.yaml` desactivada, a la espera de tu OK. |
 | Sleaze Roxx | ✅ | ❌ | Su `robots.txt` prohíbe todo a cualquier robot salvo Google y similares. Se respeta. |
-| Rock & Blues Muse | ✅ | ❌ | Su `robots.txt` no permite leer el feed. Se respeta. |
 | Album of the Year, The Rockpit, Prog Archives, My Global Mind | ❌ | ❌ | Siguen con la verificación de Cloudflare. |
 
 **MusicBrainz:** su `robots.txt` cierra `/ws` a los rastreadores. Pero `/ws/2` es su
@@ -270,10 +268,12 @@ sus condiciones: identificarse y 1 petición/s. Está declarada como excepción 
 
 | Qué | Para qué serviría | Decisión |
 |---|---|---|
-| Volcado entero de MusicBrainz, dos veces por semana | casi todas las preguntas a su API | **Sí, por medir** (N9.653). [mbdata](https://pypi.org/project/mbdata/) y mbslave lo cargan en PostgreSQL; para 6 tablas basta leerlo al vuelo |
-| [GLiNER2](https://arxiv.org/html/2507.18546v1): modelo pequeño y gratis, sin tarjeta gráfica | sacar artista y título de titulares que no encajan en un patrón | Probar con titulares reales antes de decidir (N9.656) |
+| Copia completa de MusicBrainz | casi todas las preguntas a su API | **Sí** (N9.653). [mbdata](https://pypi.org/project/mbdata/) y mbslave piden PostgreSQL; basta leer las tablas |
+| [GLiNER2](https://arxiv.org/html/2507.18546v1): modelo pequeño y gratis, sin tarjeta gráfica | sacar artista y título de titulares que no encajan en un patrón | No: 18 de 37 discos y 79 errores con 250 titulares; los patrones, 27 y 1 (N9.656) |
 | [Crawl4AI](https://scrapfly.io/blog/posts/best-open-source-web-scrapers), Crawlee, Scrapy | rastrear miles de páginas o webs con mucho JavaScript | No: 68 webs, despacio y sin navegador |
-| Firecrawl, Soundcharts, SonoVault | leer webs o listas de novedades ya hechas | No: de pago |
+| Firecrawl, Soundcharts, SonoVault | leer webs o listas ya hechas | No: de pago |
+| Wikidata como fuente de discos | más discos | No: 1.520 álbumes de 2026; 552 ya están, 215 rechazados, y de los otros 753 casi todos son de otros idiomas o géneros |
+| Webs por subgénero (N9.657) | discos sin reseña: synthwave 97 %, grindcore 78 %, new wave 77 % | Buscados los 54: 71 probadas, 10 dentro; con Maximum Volume, primera reseña para 442 discos. Synthwave sigue sin críticas de verdad |
 | [MusicReleaseTracker](https://blck-b.github.io/MusicReleaseTracker) | avisa de discos de tus artistas | No: programa de ordenador, sin géneros ni críticas |
 
 ### Repositorios de GitHub sobre novedades (búsqueda del 22-nov)
@@ -285,8 +285,6 @@ sus condiciones: identificarse y 1 petición/s. Está declarada como excepción 
 | InstaZDLL/waveflow-plugin-release-radar | Radar de novedades de tu biblioteca con MusicBrainz y Cover Art Archive | ✅ Escaneo incremental que se para limpiamente ante un 503/429; lo hace igual nuestro navegador |
 | benderham/riff-radar | Agente que busca discos de metal nuevos, los verifica con MusicBrainz y los ordena según tus gustos | 💡 Idea para más adelante: ordenar según "Mi lista" |
 | danworkman1/album-tracker-cli | Próximos discos desde Wikipedia | ✅ Ya usamos Wikipedia |
-| PaulMcInnis/Better-Release-Radar, robbyrussell/spotify-new-albums-radar, jessmartin/spotify-new-releases, MusicReleases/musicreleases.github.io, emlopezr/trackwatch, elenaecheva/album-drop-calendar | Radares con la API de Spotify | ❌ Necesitan una app de Spotify, que exige cuenta Premium |
-| GurnB/Upcoming_Album_Release_Schedule, vir-malhotra/metacritic-scraper, joelzehring/new-music-scraper | Leen Metacritic o AllMusic | ❌ Esas webs devuelven el desafío anti-bots de Cloudflare (no es un veto de `robots.txt`) |
 | hmlON/mun, ChrisSmith/AlbumTracker | Avisos de discos nuevos de tus artistas | 💡 Idea para "Mi lista": avisar cuando un artista guardado anuncie disco |
 
 ### Repositorios de la búsqueda del usuario (capturas, 22-nov)

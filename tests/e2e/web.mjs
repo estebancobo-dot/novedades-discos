@@ -255,8 +255,11 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     if (viejo) {
       const mes = viejo.fecha.slice(0, 7);
       await q.goto(`${BASE}?desde=${mes}-01&hasta=${viejo.fecha}`, { waitUntil: 'networkidle' });
-      await q.waitForSelector(`.tarjeta[data-id="${viejo.id}"]`, { timeout: 8000 }).catch(() => {});
-      antiguo = await q.evaluate(id => !!document.querySelector(`.tarjeta[data-id="${id}"]`) || [...document.querySelectorAll('template')].some(t => t.content.querySelector(`.tarjeta[data-id="${id}"]`)), viejo.id);      // puede estar entre los plegados (N9.109)
+      await q.waitForSelector('.tarjeta', { timeout: 8000 }).catch(() => {});
+      // la lista crece al bajar: se comprueba que el tramo cuenta todos sus discos y que lo pintado es suyo, no que un disco concreto salga arriba
+      const delTramo = new Set(completoJ.discos.filter(d => d.fecha >= `${mes}-01` && d.fecha <= viejo.fecha).map(d => d.id));
+      antiguo = await q.evaluate(([ids, n]) => { const t = [...document.querySelectorAll('.tarjeta')];
+        return t.length > 0 && t.every(e => ids.includes(e.dataset.id)) && document.querySelector('h2').textContent.includes(`${n} disco`); }, [[...delTramo], delTramo.size]);
     }
     // P1 y N9.573: un tramo corto solo pide el fichero de su mes; ningún año entero
     const soloSuMes = !viejo || (anios.length === 0 && meses.length >= 1 && meses.every(m => m === viejo.fecha.slice(0, 7)));
@@ -1084,7 +1087,10 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   await ordenar(p, 'fecha');
   await buscar(p, 'zzzz-no-existe-zzzz'); await p.waitForTimeout(400); await leer('sin resultados'); await buscar(p, ''); await p.waitForTimeout(300);
   const restos = [];
-  for (const [donde, tx] of textos) for (const x of trozos) if (palabra(x).test(tx)) restos.push(`${donde}: «${x}»`);
+  // los nombres de artistas y discos no se traducen («Orden Ogan» en la portada no es texto en español)
+  const nombres = datos.discos.flatMap(d => [d.artista, d.titulo]).filter(Boolean);
+  const sinNombres = (tx, x) => nombres.filter(n => palabra(x).test(n)).reduce((a, n) => a.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'giu'), ' '), tx);
+  for (const [donde, tx] of textos) for (const x of trozos) if (palabra(x).test(tx) && palabra(x).test(sinNombres(tx, x))) restos.push(`${donde}: «${x}»`);
   // restos de plantilla: ${…}, huecos {n} sin rellenar, "undefined", "NaN"
   for (const [donde, tx] of textos) { const m = tx.match(/\$\{|\{(?:n|nombre|fecha|pct|dia|anio|mes|error|pos|mix|neg)\}|\bundefined\b|\bNaN\b/); if (m) restos.push(`${donde}: «${m[0]}»`); }
   comprobar(restos.length === 0, `en inglés no queda texto en español (${trozos.size} textos buscados en ${textos.length} pantallas${restos.length ? '; quedan: ' + restos.slice(0, 6).join(' | ') : ''})`, 'L5');

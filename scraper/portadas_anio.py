@@ -17,6 +17,7 @@ import re
 import sys
 import time
 
+from . import candidatos_io
 from .config import RAIZ, cargar_config, ruta
 from .http import Bloqueado, EstadoHTTP, Navegador, Prohibido
 from .portadas import guardar_atomico
@@ -170,7 +171,7 @@ def main() -> int:
     op = dict(a.lstrip("-").split("=", 1) for a in sys.argv[1:] if "=" in a)
     cfg = cargar_config()
     anios = json.load(open(os.path.join(op["carpeta"], "config.json"), encoding="utf-8"))["anios"]
-    discos = json.load(open(op["discos"], encoding="utf-8"))
+    discos = candidatos_io.leer(op["discos"])
     r = copiar(op["carpeta"], discos, [str(a) for a in anios], cfg["portadas_anio"], navegador(cfg), dt.date.today(), int(op["limite"]) if op.get("limite") else None)
     print(f"Portadas de {', '.join(map(str, anios))}: {r}")
     if os.environ.get("GITHUB_OUTPUT"):

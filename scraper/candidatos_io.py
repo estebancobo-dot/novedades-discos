@@ -1,4 +1,5 @@
-"""N9.81-A12/A13: capa única de lectura y escritura de los candidatos.
+"""N9.81-A12/A13: capa única de lectura y escritura de los candidatos y, desde N9.658, de los discos (`data/discos/AAAA-MM.jsonl.gz`): discos.json
+pesaba 64 MB con dos años y GitHub no admite ficheros de más de 100; por meses, otro año son doce ficheros más y los demás no cambian.
 
 `data/candidatos.json` llegó al 99,85 % del aviso de 50 MiB de GitHub. Ahora los candidatos se guardan partidos por mes de
 publicación en la carpeta `data/candidatos/` (un fichero `AAAA-MM.json` por mes, `sin-fecha.json` para los que no tienen fecha).
@@ -80,14 +81,19 @@ def existe(p: str) -> bool:
     return bool(_trozos(p)) or os.path.exists(p)
 
 
-def leer(p: str) -> list:
-    """Lista de candidatos (trozos o fichero antiguo; el antiguo con forma {"discos": [...]} también se admite)."""
+_FALTA = object()
+
+
+def leer(p: str, defecto=_FALTA) -> list:
+    """La lista entera (trozos o fichero antiguo; el antiguo con forma {"discos": [...]} también se admite). Si no hay nada: `defecto`, o FileNotFoundError."""
     trozos = _trozos(p)
     if trozos:
         out = []
         for t in trozos:
             out.extend(_leer_trozo(t))
         return out
+    if defecto is not _FALTA and not os.path.exists(p):
+        return defecto
     with open(p, encoding="utf-8") as f:
         datos = json.load(f)
     return datos["discos"] if isinstance(datos, dict) else datos
@@ -111,7 +117,7 @@ def _mes(d) -> str:
 
 
 def escribir(p: str, discos, **kw) -> None:
-    """Escribe todos los candidatos partidos por mes (`AAAA-MM.jsonl.gz`), de forma atómica. `kw` va a json.dumps (default…;
+    """Escribe la lista entera partida por mes (`AAAA-MM.jsonl.gz`), de forma atómica. `kw` va a json.dumps (default…;
     `indent` se ignora: una línea por candidato)."""
     kw.setdefault("ensure_ascii", False)
     kw.pop("indent", None)

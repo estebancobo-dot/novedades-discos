@@ -9,6 +9,7 @@ de red), al relanzar este mismo comando se sigue por la primera fase que no term
   --nueva        empieza de cero aunque haya una ejecución a medias
   --git          tras cada fase, guarda los cambios en git y los sube (para la Action)
   --solo-reanudar  si no hay una ejecución a medias, no hace nada (para un aviso diario)
+  --fases=A,B    solo esas fases; con un menos delante (--fases=-recoger,-portadas), todas menos esas. Las demás se dan por hechas
   --desde=FASE   empieza una ejecución nueva por esa fase (las anteriores se dan por hechas)
   --humo         prueba de humo (N9.81-H): todas las fases con ventanas y límites pequeños; su estado, aparte (scraper/humo.py).
                  Con --subir-humo guarda los datos en la rama `datos-humo` (nunca en `datos` ni `main`) y no publica nada.
@@ -45,7 +46,7 @@ CADUCIDAD_DIAS = 7          # una ejecución a medias más antigua no se reanuda
 GIT_RUTAS = ["data", "docs", "site/img", "site/index.html"]   # index.html: la previa de la portada depende de los datos
 CODIGO_PARCIAL = 75
 FUERA_DE_GIT = {"cache_http": "data/cache/http", "cache_lecturas": "data/cache/lecturas", "indice_volcado_mb": "data/cache/volcado_mb.jsonl.gz",
-                "indice_volcado_artistas": "data/cache/volcado_artistas.jsonl.gz",
+                "indice_volcado_artistas": "data/cache/volcado_artistas.jsonl.gz", "indice_detalles_mb": "data/cache/volcado_detalles.db",
                 "almacen_datos": "data/almacen_datos.db"}
 
 _CANDADO_GIT = threading.Lock()      # el hilo de subida periódica y el hilo principal no usan git a la vez
@@ -514,6 +515,9 @@ def _main(args: list[str]) -> int:
         # Caso de uso «solo estas fases» (p. ej. --fases=mapear,clasificar_2,web): las demás se dan por hechas
         pedidas = solo_fases.split(",")
         nombres = [f[0] for f in FASES]
+        if all(x.startswith("-") for x in pedidas):      # N9.655: «--fases=-recoger,-portadas» = todas menos esas
+            fuera = [x[1:] for x in pedidas]
+            pedidas = [n for n in nombres if n not in fuera] + [x for x in fuera if x not in nombres]
         malas = [x for x in pedidas if x not in nombres]
         if malas:
             print(f"Fases desconocidas: {', '.join(malas)}. Fases: {', '.join(nombres)}", flush=True)

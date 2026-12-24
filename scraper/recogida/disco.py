@@ -49,6 +49,21 @@ def _mayusculas(s: str) -> bool:
     return len(letras) > 3 and sum(c.isupper() for c in letras) / len(letras) > 0.8
 
 
+_RX_PALABRA = re.compile(r"[^\W\d_]+(?:[’'][^\W\d_]+)*")
+_SIEMPRE_ASI = re.compile(r"(?:[IVX]+|DJ|UK|USA|TV|LP)$")
+_ENLACES_DEL_TITULO = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with"}
+
+
+def sin_mayusculas(s: str) -> str:
+    """«THE HEART WANTS WHAT IT WANTS» → «The Heart Wants What It Wants»: solo para revistas que titulan entero en mayúsculas (`titulares_en_mayusculas`)."""
+    def palabra(m):
+        p = m[0]
+        if m.start() and p.lower() in _ENLACES_DEL_TITULO and s[m.start() - 1] == " ":
+            return p.lower()
+        return p if _SIEMPRE_ASI.match(p) or "/" in s[max(0, m.start() - 1):m.end() + 1] else p[0] + p[1:].lower()
+    return _RX_PALABRA.sub(palabra, s) if _mayusculas(s) else s
+
+
 def artista_desde_etiquetas(artista: str, etiquetas: list[str], rx_resto: re.Pattern) -> str:
     """Si el titular se leyó entero como artista ("Jack Barksdale Finds His Place on"), el artista es la etiqueta
     de la fuente que lo empieza ("Jack Barksdale"), siempre que lo que sobra encaje en `rx_resto` (regla
@@ -97,10 +112,58 @@ def _bc_seguro(bc, titulo, url_disco, url_artista) -> None:
         pass
 
 
-def _fusionar(nuevos: list[dict], previos: dict, limite: dt.date, hoy: dt.date, max_descripciones: int = 5) -> list[dict]:
-    """Modo incremental: conserva lo recogido antes (si sigue en la ventana) y lo suma a lo recién leído de cada disco (fusion.sumar)."""
+def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str]) -> dict[str, int]:
+    """N9.653: rellena lo que falta (nunca pisa lo que hay) con los detalles de la copia completa de MusicBrainz, también en los discos que hoy no se
+    han leído. Un idioma que no es de los nuestros solo se cuenta: quitar un disco no se decide aquí."""
+    n = {"sellos": 0, "canciones": 0, "idiomas": 0, "créditos": 0, "en otro idioma": 0}
+    for d in discos:
+        x = copia.de(d["mbid"]) if d.get("mbid") else None
+        if not x:
+            continue
+        for campo, valor, nombre in (("sello", next(iter(x["sellos"]), None), "sellos"), ("pistas", x["pistas"], "canciones"), ("creditos", x["creditos"], "créditos")):
+            if valor and not d.get(campo):
+                d[campo] = valor
+                n[nombre] += 1
+        if x["idioma"] and not d.get("idioma"):
+            nuestro = x["idioma"] in idiomas | {"zxx", "mul"}
+            n["idiomas" if nuestro else "en otro idioma"] += 1
+            if nuestro:
+                d["idioma"] = x["idioma"]
+        d["enlaces"] = {**x["enlaces"], **{k: v for k, v in (d.get("enlaces") or {}).items() if v}}
+    return n
+
+
+def sale_del_catalogo(motivo: str, previo: dict, pistas_max_ep: int = 6, resenas_album: int = 2) -> bool:
+    """N9.654: un disco que ya está y que hoy la recogida rechazaría, ¿sale? Solo si lo dice algo del propio disco y nada de lo guardado lo desmiente;
+    lo que hoy no se ha leído no cuenta en contra (el 24-dic, 106 publicados salían a la vez como rechazados y en 98 faltaban por leer fuentes)."""
+    resenas = len(previo.get("resenas") or [])
+    if motivo.startswith("tipo excluido"):      # MusicBrainz lo llama recopilatorio: se le cree si no lo nombra ninguna revista ni calendario
+        return not resenas and all(str(f.get("id")).startswith("radar_") for f in previo.get("fuentes") or [])
+    if motivo.startswith(("EP ", "SINGLE ", "probable EP")):
+        album = "según MusicBrainz" not in motivo and previo.get("tipo_verificado")
+        return not album and resenas < resenas_album and int(previo.get("pistas") or 0) <= pistas_max_ep
+    return False
+
+
+def separar_conocidos(descartados: list[dict], previos: dict, pistas_max_ep: int = 6, resenas_album: int = 2) -> tuple[list[dict], set[str]]:
+    """(descartados de verdad, ids que salen del catálogo): un disco que se queda no puede salir a la vez como rechazado."""
+    quedan, fuera = [], set()
+    for x in descartados:
+        ident = _slug(clave(x.get("artista"), x.get("titulo")))
+        if ident not in previos:
+            quedan.append(x)
+        elif sale_del_catalogo(x["motivo"], previos[ident], pistas_max_ep, resenas_album):
+            quedan.append(x)
+            fuera.add(ident)
+    return quedan, fuera
+
+
+def _fusionar(nuevos: list[dict], previos: dict, limite: dt.date, hoy: dt.date, max_descripciones: int = 5, fuera: set | None = None) -> list[dict]:
+    """Modo incremental: conserva lo recogido antes (si sigue en la ventana y no está en `fuera`) y lo suma a lo recién leído de cada disco (fusion.sumar)."""
     por_id = {d["id"]: d for d in nuevos}
     for pid, p in previos.items():
+        if pid in (fuera or ()):
+            continue
         if pid in por_id:
             fusion.sumar(por_id[pid], p, hoy, max_descripciones)
         elif p.get("fecha", "") >= limite.isoformat():
@@ -181,6 +244,8 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
         artista = cand[0].artista
     if _mayusculas(titulo) and not _mayusculas(cand[0].titulo):
         titulo = cand[0].titulo
+    if not m.get("artista") and por_id[cand[0].fuente].get("titulares_en_mayusculas"):      # nadie más lo escribe de otra manera
+        artista, titulo = sin_mayusculas(artista), sin_mayusculas(titulo)
     sello = (m.get("sellos") or [None])[0] or next((i.sello for i in cand if i.sello), None) \
         or next((por_id[i.fuente].get("sello") for i in grupo if por_id[i.fuente].get("sello")), None)
     enlaces = dict(m.get("enlaces") or {})

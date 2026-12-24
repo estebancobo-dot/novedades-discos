@@ -69,10 +69,9 @@ def test_cadena_real_discos_identicos_por_las_dos_vias(tmp_path):
     assert os.path.exists(db)
     with almacen.abrir(db) as a:
         assert a.contar("disco") >= 1 and a.contar("candidato") >= 1
-        a.exportar_json("disco", os.path.join(tmp, "e_discos.json"))
         a.exportar_json("descartado", os.path.join(tmp, "e_desc.json"))
-        assert a.leer("candidato", por_mes=True) == candidatos_io.leer(os.path.join(tmp, "data/candidatos.json"))
-    assert _sha(os.path.join(tmp, "e_discos.json")) == _sha(os.path.join(tmp, "data/discos.json"))
+        for tabla, fichero in (("candidato", "candidatos"), ("disco", "discos")):
+            assert a.leer(tabla, por_mes=True) == candidatos_io.leer(os.path.join(tmp, f"data/{fichero}.json"))
     assert _sha(os.path.join(tmp, "e_desc.json")) == _sha(os.path.join(tmp, "data/descartados.json"))
 
 

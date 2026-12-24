@@ -19,6 +19,7 @@ from collections import Counter, defaultdict
 
 from PIL import Image
 
+from . import candidatos_io
 from .artistas_ficha import _leer_json, caducado
 from .artistas_textos import textos_wikipedia
 from .ficheros import escribir
@@ -365,8 +366,7 @@ def fichas(config: dict, discos: list[dict], nav: Navegador, filas=None) -> int:
 
 def main(_argv: list[str] | None = None) -> int:
     config = cargar_config()
-    discos = _leer_json(ruta(config["rutas"]["discos"]), [])
-    return fichas(config, discos["discos"] if isinstance(discos, dict) else discos, Navegador(config, RAIZ))
+    return fichas(config, candidatos_io.leer(ruta(config["rutas"]["discos"]), []), Navegador(config, RAIZ))
 
 
 if __name__ == "__main__":

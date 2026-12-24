@@ -16,6 +16,7 @@ data/respuestas_llm.json
 /data/novedades.db*
 /data/almacen_datos.db*
 /data/candidatos/
+/data/discos/
 /data/cache/
 /data/mapeo_etiquetas.csv
 /site/data/

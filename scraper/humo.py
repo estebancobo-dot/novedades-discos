@@ -140,7 +140,7 @@ def limpiar_salidas(config: dict, claves: list[str]) -> list[str]:
                         os.remove(p + sufijo)
                 quitadas.append(os.path.relpath(p, RAIZ))
             continue
-        if k == "candidatos":
+        if k in ("candidatos", "discos"):          # guardados en trozos por mes
             d = candidatos_io.carpeta(p)
             if os.path.isdir(d):
                 shutil.rmtree(d)

@@ -108,7 +108,8 @@ def test_carga_completa_con_una_revista_que_corta_y_otra_que_falla(tmp_path, mon
     cfg = B.cargar_config()
     cfg["rutas"] = dict(cfg["rutas"], candidatos=str(tmp_path / "c.json"), estado_fuentes=str(tmp_path / "e.json"), busqueda_inversa_resumen=str(tmp_path / "bi.json"))
     cfg["busqueda_inversa"] = dict(cfg["busqueda_inversa"], fuentes=["r1", "apagada"], cache=str(tmp_path / "cache.json"), carpeta=str(tmp_path / "ind"),
-                                solo_titulares=[{"id": "corta", "nombre": "Corta", "web": "https://corta.example"}, {"id": "falla", "nombre": "Falla", "web": "https://falla.example"}])
+                                solo_titulares=[{"id": "corta", "nombre": "Corta", "web": "https://corta.example"}, {"id": "falla", "nombre": "Falla", "web": "https://falla.example"},
+                                                {"id": "quieta", "nombre": "Quieta", "web": "https://quieta.example", "sin_pedir": True}])
     fuentes = [{"id": "r1", "nombre": "R1", "web": "https://r1.example/criticas", "busqueda_inversa": {"secciones": {"aceptan": ["^albums$"]}}},
                {"id": "apagada", "nombre": "A", "web": "https://a.example", "activa": False}]
     discos = [{"id": f"d{n}", "artista": f"Neon Macaw {n}", "titulo": f"Letters to Nora {n}", "fecha": hoy, "familias": ["metal"], "fuentes": [{"id": "x"}]} for n in range(3)]
@@ -140,5 +141,6 @@ def test_carga_completa_con_una_revista_que_corta_y_otra_que_falla(tmp_path, mon
         assert c == {"d0": ["https://r1.example/p"], "d1": ["https://corta.example/d1"], "d2": []}
         e = json.loads((tmp_path / "e.json").read_text(encoding="utf-8"))
         assert e["ventana"] == [] and e["busqueda_inversa"]["errores"] == 1 and (vez > 1 or e["busqueda_inversa"]["resenas_nuevas"] == 2)
+    assert not any("quieta" in u for u in pedidas)          # `sin_pedir`: ni una petición
     assert sum("corta" in u for u in pedidas) == 1 and sum("falla" in u for u in pedidas) == 2 and not any("//a.example" in u for u in pedidas)
     assert set(json.loads((tmp_path / "cache.json").read_text(encoding="utf-8"))) == {"_vetada|corta", "d0|r1", "d1|corta"}
