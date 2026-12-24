@@ -124,11 +124,11 @@ const PARTES = {
     // 22-dic: Deezer respondió 403 a los ordenadores de GitHub y esta medida dio en rojo una web que se veía bien: si es Deezer quien no contesta, se dice y no cuenta
     let corteDz = 0; p.on('response', r => { if (/(deezer|dzcdn)\./.test(new URL(r.url()).hostname) && [403, 429].includes(r.status())) corteDz = r.status(); });
     p.datos.length = 0; await p.goto(`${U}?artista=${encodeURIComponent(ficha.nombre)}`); await p.waitForSelector('#aCompartir', { timeout: 25000 }); await p.waitForTimeout(3500);
-    const m = await p.evaluate(() => { const q = s => document.querySelector(s); return { foto: q('.a-foto img')?.naturalWidth || 0, error: !!q('.avisar-error'), fans: !!q('.a-fans'), escuchar: !!q('#aEscuchar'), buscar: !!q('[data-disco-q]'),
-      discos: document.querySelectorAll('.discografia li').length, desborde: document.documentElement.scrollWidth - innerWidth }; });
+    const m = await p.evaluate(() => { const q = s => document.querySelector(s); return { foto: q('.a-foto img')?.naturalWidth || 0, error: !!q('.avisar-error'), fans: !!q('.a-fans'), escuchar: !!q('#aEscuchar'), boton: !!q('.toda-discografia a') && !q('.discografia li'),
+      discos: document.querySelectorAll('#contenido .tarjeta').length, desborde: document.documentElement.scrollWidth - innerWidth }; });
     di('N9.33', m.error, `${ficha.nombre}: botón de avisar de un error`);
     if (!m.foto && corteDz) console.log(`– N9.35: foto sin comprobar, Deezer no atiende a este ordenador (HTTP ${corteDz})`);
-    di('N9.35/36/37/39', (m.foto > 0 || corteDz > 0) && m.fans && m.escuchar && m.buscar && m.discos > 0, `${ficha.nombre}: ${JSON.stringify(m)}`);
+    di('N9.35/36/37/39', (m.foto > 0 || corteDz > 0) && m.fans && m.escuchar && m.boton && m.discos > 0, `${ficha.nombre}: ${JSON.stringify(m)}`);
     const aparte = p.datos.filter(r => /\/data\/(nombres|sellos)\.json/.test(r.u)); p.datos.splice(0, p.datos.length, ...p.datos.filter(r => !aparte.includes(r)));      // se piden con el artista ya puesto, para las otras pestañas (`fotosDeOtrasPestanas`)
     di('N9.82-B1', kb(p) <= MAX.artistaKB, `abrir un artista pide ${kb(p)} KB de datos y código`);
     const letra = await letraPequena(p, 'main', MAX.letra);

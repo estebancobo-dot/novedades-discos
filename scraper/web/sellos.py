@@ -1,10 +1,17 @@
-"""N9.490: un sello, un nombre. Junta las formas de escribir el mismo sello según `data/sellos.yaml`; no toca los datos guardados."""
+"""N9.490 y N9.644: un sello, un nombre, y la ficha de cada uno para su página. Junta las formas de escribir el mismo sello según `data/sellos.yaml`; no toca los datos guardados."""
 from __future__ import annotations
 
+import json
+import os
 import re
 from collections import Counter
 
-from .buscar import norma
+from ..ficheros import escribir
+from .buscar import ESPACIOS, norma
+from .comun import _carpeta_nueva
+from .portadas import portada_permitida
+
+TROZOS = 199      # en cuántos ficheros se reparten las fichas (la misma cuenta que `trozoSello` de site/js/03-listado.js; vectores en tests/vectores_web.json)
 
 
 def clave_sello(nombre: str, finales: list[str]) -> str:
@@ -47,3 +54,38 @@ def parecidos_sin_revisar(discos: list[dict], cfg: dict | None) -> list[list[str
         if fuertes:
             grupos.setdefault(" ".join(fuertes), set()).add(n)
     return sorted(sorted(g) for g in grupos.values() if len(g) > 1 and not any({clave_sello(n, finales) for n in g} <= v for v in vistos))
+
+
+def trozo_sello(clave: str, trozos: int = TROZOS) -> int:
+    n = 0
+    for c in clave:
+        n = (n * 31 + ord(c)) % trozos
+    return n
+
+
+def ficheros_sellos(base: str, info: dict[str, dict], nombres: dict[str, str | None], finales: list[str]) -> dict[str, str]:
+    """`data/sello/<trozo>.json`: {clave: ficha} de los sellos que enseña la web (data/sellos_info.json, scraper/sellos.py). Solo lo que se sabe. El dueño y los sellos suyos
+    van en `D` y `S` si tienen página aquí, y en `d` y `s` si no. Devuelve {sello: su logotipo pequeño}, para el índice."""
+    propio = {clave_sello(n, finales): n for n in {x for x in nombres.values() if x}}
+    propio |= {k: n for forma, n in nombres.items() if n and (k := clave_sello(forma, finales))}
+    trozos: dict[int, dict] = {}
+    pequenos: dict[str, str] = {}
+    for k, n in propio.items():
+        x = info.get(k) or {}
+        if not x.get("id"):
+            continue
+        logo = x.get("logo") or {}
+        grande, peq = portada_permitida(logo.get("u")), portada_permitida(logo.get("p") or logo.get("u"))
+        suyos = [(s, propio.get(clave_sello(s, finales))) for s in x.get("suyos") or []]
+        dueno = propio.get(clave_sello(x["dueno"], finales)) if x.get("dueno") else None
+        f = {"p": x.get("pais"), "a": x.get("desde"), "z": x.get("hasta"), "D": dueno if dueno != n else None, "d": x.get("dueno") if not dueno else None,
+             "S": sorted({m for _, m in suyos if m and m != n}), "s": [s for s, m in suyos if not m][:12], "f": x.get("fundadores"), "w": x.get("web"), "r": x.get("redes"),
+             "l": grande, "c": logo.get("c"), "lp": peq if peq != grande else None, "t": x.get("texto"), "u": x.get("texto_url"), "id": x["id"]}
+        trozos.setdefault(trozo_sello(k), {})[k] = {c: v for c, v in f.items() if v}
+        if peq:
+            pequenos[n] = peq
+    carpeta = _carpeta_nueva(base, "data/sello")
+    for i in range(TROZOS):                      # todos, también los vacíos: «no hay ficha» no es un fallo de red
+        with escribir(os.path.join(carpeta, f"{i}.json")) as f:
+            json.dump(trozos.get(i, {}), f, ensure_ascii=False, separators=ESPACIOS)
+    return pequenos

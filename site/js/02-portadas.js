@@ -37,9 +37,9 @@ function claveVista() {
   if (estado.generos) return null;
   // (cada campo con su valor por defecto igual al que deja leerURL(): al volver con «Atrás» la clave debe salir idéntica; «tandas» no entra, se guarda aparte)
   const camp = ["familia", "subs", "desde", "hasta", "sello", "q", "orden", "destacados", "milista", "notaMin", "conResenas", "misArtistas", "artista", "unoPorArtista", "pais", "medio", "anio",
-    "vistaProx", "mesCal", "diaCal", "discoTipo", "discoOrden", "discoQ", "periodo", "mesRanking", "artistaOrden", "discografiaEntera", "verProximos"];
+    "vistaProx", "mesCal", "diaCal", "discoTipo", "discoOrden", "discoQ", "periodo", "mesRanking", "artistaOrden", "discografiaEntera", "verProximos", "lista", "listaClase"];
   const neutro = { familia: "todas", discoOrden: "nuevo", periodo: "anio", orden: "fecha", artistaOrden: "fecha" };
-  return JSON.stringify([LANG, VISTA, camp.map(c => { const v = ["anio", "periodo", "mesRanking"].includes(c) && estado.orden !== "mejor" ? "" : estado[c]; return v instanceof Set ? [...v].sort().join(",") : (v === neutro[c] ? "" : v) || ""; })]);
+  return JSON.stringify([LANG, VISTA, camp.map(c => { const v = ["anio", "periodo", "mesRanking", "lista", "listaClase"].includes(c) && estado.orden !== "mejor" ? "" : estado[c]; return v instanceof Set ? [...v].sort().join(",") : (v === neutro[c] ? "" : v) || ""; })]);
 }
 const depVista = () => estado.artista ? ARTISTAS.get(claveArtista(estado.artista)) : null;
 function guardarVista(main) {
@@ -47,9 +47,8 @@ function guardarVista(main) {
   if (!a || !a.ok || !a.k || a.k === VISTAS.pendiente || a.f === VISTAS.familia || !main.childNodes.length) return false;
   const nodos = [...main.childNodes];
   VISTAS.guardadas.delete(a.k);
-  VISTAS.guardadas.set(a.k, { ...a, nodos, scroll: Math.round(VISTAS.yPrevio ?? scrollY), aviso: ULTIMO_AVISO });
+  VISTAS.guardadas.set(a.k, { ...a, nodos, aviso: ULTIMO_AVISO });
   while (VISTAS.guardadas.size > VISTAS.MAX) VISTAS.guardadas.delete(VISTAS.guardadas.keys().next().value);
-  VISTAS.yPrevio = null;
   main.replaceChildren();      // los nodos siguen vivos en la lista (no se destruyen)
   return true;
 }
@@ -57,16 +56,15 @@ function restaurarVista(k) {
   const v = k && VISTAS.guardadas.get(k); if (!v) return false;
   VISTAS.guardadas.delete(k);
   // vale si no cambió lo guardado, ni los datos del artista, ni llegó (desde que se guardó) algún disco que cumpla el filtro de la pantalla
-  // (si no vale, se rehace, pero por donde iba: guardar un disco o seguir a un artista y volver dejaba la lista en otro sitio)
-  if (v.ver !== VISTAS.ver || v.dep !== depVista() || VISTAS.nuevos.slice(v.seq).some(d => pasa(d))) { estado.tandas = v.tandas; VISTAS.volverY = VISTAS.ponerY = v.scroll; return false; }
+  if (v.ver !== VISTAS.ver || v.dep !== depVista() || VISTAS.nuevos.slice(v.seq).some(d => pasa(d))) return false;
   const main = $("#contenido");
   VISTAS.pendiente = k; VISTAS.familia = v.f;
   guardarVista(main);      // (la que se ve ahora, si es de otra familia, también queda guardada)
   main.className = v.clases; main.replaceChildren(...v.nodos);      // (las clases, las de cuando se pintó: al guardarla ya son las de la pantalla siguiente, y volvía con la maquetación del artista)
   estado.tandas = v.tandas;
-  const { nodos, scroll, aviso, ...actual } = v; VISTAS.actual = actual;
+  const { nodos, aviso, ...actual } = v; VISTAS.actual = actual;
   anunciar(v.aviso); pintarMeses(); conectarMas(); seguirPerezosa();
-  VISTAS.volverY = v.scroll; scrollTo(0, v.scroll);      // (volverY: el «ir arriba» de irSeccion/irArtista, que va justo después, no lo deshace)
+  for (const n of main.querySelectorAll(".saltos")) if (n.marcar) PESTANAS.add(n);
   return true;
 }
 // N9.494: «Ver más» (y la carga continua al bajar) solo AÑADE. Antes se borraba y rehacía la pantalla entera en cada tanda: las portadas parpadeaban y la página saltaba.
@@ -88,10 +86,10 @@ function ampliar(viejo, nuevo) {
   for (const l of cola.values()) for (const c of l) c.remove();
 }
 function ponerHTML(main, html) {
-  html = CABECERA + html; CABECERA = "";
+  html = CABECERA + html; CABECERA = ""; const saltos = () => estado.sello && saltosSello(main);
   if (AMPLIANDO && main.childNodes.length) { const tpl = document.createElement("template"); tpl.innerHTML = html; ampliar(main, tpl.content); return; }
   if (!guardarVista(main)) guardarImagenes(main);
-  main.replaceChildren(plantilla(html));
+  main.replaceChildren(plantilla(html)); saltos();
 }
 // N9.635: al bajar, una lista solo AÑADE su trozo siguiente. Antes se volvía a escribir la pantalla entera en cada tanda para quedarse con lo nuevo: con la portada a medias
 // eran 10 parones de unos 300 ms en una sola bajada, y cada uno más largo que el anterior. Cada vista llama a `crecer` con su lista ya ordenada, cómo se escribe un trozo (`html`) y dónde va (`anadir`).
@@ -104,7 +102,7 @@ function crecer(porTanda, orden, ordenar, html, anadir) {
     if (cargados !== DATOS.discos.length) { const otra = ordenar(DATOS.discos.filter(d => pasa(d))); cargados = DATOS.discos.length; if (orden.slice(0, ya).some((x, i) => x !== otra[i])) return null; orden = otra; }
     const quedan = orden.length > n * porTanda; anadir(deTanda(orden, n, porTanda), { ultimo: orden[ya - 1], quedan }); return quedan;
   };
-  VISTAS.lista.siguientes = (n, cuantas) => { const l = []; for (; l.length < cuantas && n * porTanda < orden.length; n++) l.push(...fotosDe(html(deTanda(orden, n + 1, porTanda)))); return l; };      // las fotos de los trozos que vienen
+  VISTAS.lista.fotos = n => (n - 1) * porTanda < orden.length ? fotosDe(html(deTanda(orden, n, porTanda))) : null;      // las fotos de la tanda n, sin escribirla
 }
 // N9.635: una lista larga va en trozos de filas enteras. En cuanto un trozo se ha colocado una vez se apunta su alto y el navegador deja de colocarlo y pintarlo mientras está lejos
 // (content-visibility, styles.css; sigue en la página: «buscar en la página» lo encuentra). Con 3.000 discos recorridos bajaba a 14 fotogramas por segundo y volver a la pestaña tardaba 1,6 s.
@@ -167,9 +165,11 @@ function anadirHTML(main, html) { main.append(plantilla(html)); }
 // N9.635 (mensajes 534 y 542): UNA reserva de fotos para toda la web. La foto se baja antes de llegar a ella: primero las que se ven, luego las que vienen al bajar (las que ya están
 // escritas y las del trozo siguiente de la lista), después las que se han dejado atrás y, con el móvil parado, las primeras de las otras pestañas. Siempre la misma foto que se
 // va a enseñar (mismo `srcset` y `sizes`, no otra más pequeña). Sustituye al vigilante de «3.000 px antes», que al bajar deprisa se quedaba corto, y a los `new Image()` sueltos.
-const FOTOS_A_LA_VEZ = 20, MARGEN_LISTA = 3000;      // MARGEN_LISTA: cuánto antes del final se añade el trozo siguiente
-const RESERVA = { quieto: 60, bajando: 120, lenta: 12 };      // cuántas fotos por delante: al abrir, desde que se empieza a bajar y con mala conexión (solo al bajar)
-const FOTOS = { listas: new Map(), enCurso: new Set(), cola: [], de: "", tic: 0, movida: false, otras: false };
+const FOTOS_A_LA_VEZ = 24, MARGEN_LISTA = 3000;      // MARGEN_LISTA: cuánto antes del final se añade el trozo siguiente
+// Cuántas fotos por delante: al abrir, desde que se empieza a bajar y con mala conexión (solo al bajar). Con el dedo sin parar pasan de 50 a 75 por segundo: con 120 por delante y 20
+// a la vez, a los 8 segundos faltaba la mitad (N9.637, mensaje 546: Country, todos los años)
+const RESERVA = { quieto: 90, bajando: 360, lenta: 12 };
+const FOTOS = { listas: new Map(), enCurso: new Set(), cola: [], de: "", tanda: 0, tic: 0, movida: false, otras: false };
 const alVagar = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 150 }) : f => setTimeout(f, 30);
 const revisarFotos = () => { FOTOS.tic ||= alVagar(() => { FOTOS.tic = 0; pedirFotos(); }); };
 function enCurso(img) {
@@ -180,25 +180,30 @@ function enCurso(img) {
 function prepararFoto({ src, srcset = "", sizes = "" }) {
   const k = srcset || src; if (!src || FOTOS.listas.has(k)) return;
   const im = new Image(); if (srcset) { im.sizes = sizes; im.srcset = srcset; } im.src = src;
-  FOTOS.listas.set(k, im); if (FOTOS.listas.size > 400) FOTOS.listas.delete(FOTOS.listas.keys().next().value);
+  FOTOS.listas.set(k, im); if (FOTOS.listas.size > 800) FOTOS.listas.delete(FOTOS.listas.keys().next().value);
   enCurso(im);
 }
 const fotosDe = html => { const x = document.createElement("template"); x.innerHTML = html; return [...x.content.querySelectorAll("img")].map(i => ({ src: i.getAttribute("src"), srcset: i.getAttribute("srcset") || "", sizes: i.sizes })); };
 function pedirFotos() {
   if (document.hidden || typeof DATOS === "undefined" || !DATOS) return;
-  const ficha = $("#ficha"), caja = ficha?.open ? ficha : $("#contenido"), imgs = [...caja.querySelectorAll("img")], lenta = redLenta();
+  const ficha = $("#ficha"), caja = ficha?.open ? ficha : $("#contenido"), imgs = caja.getElementsByTagName("img"), lenta = redLenta();
   let a = 0, b = imgs.length;      // la primera que se ve (van en orden de arriba abajo)
   while (a < b) { const m = (a + b) >> 1; if (imgs[m].getBoundingClientRect().bottom > 0) b = m; else a = m + 1; }
   if (!FOTOS.movida) for (let i = a; i < imgs.length; i++) { const r = imgs[i].getBoundingClientRect(); if (r.top > innerHeight) break; if (!imgs[i].complete && r.left < innerWidth && r.right > 0) return; }      // al abrir no se compite con lo que se ve
   const tope = lenta ? (FOTOS.movida ? RESERVA.lenta : 0) : FOTOS.movida ? RESERVA.bajando : RESERVA.quieto, libre = () => FOTOS.enCurso.size < FOTOS_A_LA_VEZ;
+  const hueco = im => im.hueco ||= im.clientWidth ? (im.clientWidth < 120 ? .25 : 1) : 0;      // se mide una sola vez: esta función corre con cada foto que llega. Las pequeñas (cuatro por sello) pesan la cuarta parte
   const pedir = im => { if (im.loading === "lazy") { im.loading = "eager"; enCurso(im); } };
   let faltan = tope;
-  for (let i = a; i < imgs.length && faltan > 0; i++) { if (!libre()) return; pedir(imgs[i]); faltan -= imgs[i].clientWidth < 120 ? .25 : 1; }      // las pequeñas (cuatro por sello) pesan la cuarta parte
+  for (let i = a; i < imgs.length && faltan > 0; i++) { if (!libre()) return; pedir(imgs[i]); faltan -= hueco(imgs[i]) || .25; }
   const v = VISTAS.actual;
-  if (!ficha?.open && faltan > 0 && v?.lista) {
-    const de = [v.k, estado.tandas, DATOS.discos.length].join("|");
-    if (FOTOS.de !== de) { FOTOS.de = de; FOTOS.cola = v.lista.siguientes(estado.tandas, faltan); }
-    while (FOTOS.cola.length) { if (!libre()) return; prepararFoto(FOTOS.cola.shift()); }
+  if (!ficha?.open && faltan > 0 && v?.lista) {      // las tandas que aún no están escritas, de una en una: cada una se mira una sola vez
+    const de = [v.k, DATOS.discos.length].join("|"); if (FOTOS.de !== de) Object.assign(FOTOS, { de, cola: [], tanda: 0 });
+    FOTOS.tanda = Math.max(FOTOS.tanda, estado.tandas + 1);
+    for (;;) {
+      while (FOTOS.cola.length) { if (!libre()) return; prepararFoto(FOTOS.cola.shift()); }
+      const l = (FOTOS.tanda - estado.tandas - 1) * DISCOS_POR_TANDA < faltan ? v.lista.fotos(FOTOS.tanda) : null; if (!l) break;
+      FOTOS.tanda++; FOTOS.cola = l;
+    }
   }
   if (lenta) return;
   for (let i = a - 1; i >= 0; i--) { if (!libre()) return; pedir(imgs[i]); }

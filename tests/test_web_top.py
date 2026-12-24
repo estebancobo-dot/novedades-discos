@@ -28,13 +28,6 @@ def test_cada_genero_tiene_una_portada_distinta():
     assert caras_genero([d("a", 9, ["punk"], None), d("b", 8, ["punk", "metal"], "dz:1"), d("c", 5, ["metal"], "dz:2")]) == {"punk": "dz:1", "metal": "dz:2"}
 
 
-def test_los_discos_de_las_listas_del_anio_llevan_su_portada():
-    """N9.557: el que está en la web lleva id y foto (sin contar mayúsculas ni signos); el que no, se queda en artista y título."""
-    from scraper.web.resenas import listas_con_foto
-    ind = [{"id": "g", "artista": "Geese", "titulo": "Getting Killed", "portada": "dz:1"}, {"id": "s", "artista": "Sin", "titulo": "Foto", "portada": None}]
-    r = listas_con_foto([{"n": "NME", "d": [["GEESE", "Getting killed!"], ["Sin", "Foto"], ["Otro", "Disco"]]}], ind)
-    assert r[0]["d"] == [["GEESE", "Getting killed!", "g", "dz:1"], ["Sin", "Foto"], ["Otro", "Disco"]]
-
 
 def test_un_anio_recien_empezado_es_corto_hasta_llenar_su_lista():
     """N9.579: solo cuentan los discos ya salidos y con reseña."""

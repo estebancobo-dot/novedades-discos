@@ -74,8 +74,12 @@ test('sin conexión: tras una sola visita, y después de haber abierto un filtro
   await c.setOffline(true); await p.goto('./'); await lista(p); expect(await p.locator('#contenido .tarjeta').count()).toBeGreaterThan(5); await c.close();
 });
 test('al salir de la portada no se vuelve a pedir ninguna foto', async ({ page }) => {
-  await preparar(page); await page.goto('./'); await lista(page); await quieto(page); const pedidas = []; page.on('request', r => { if (r.resourceType() === 'image') pedidas.push(r.url()); });
-  await page.evaluate(() => guardarFoto()); await page.waitForTimeout(500); expect(pedidas).toEqual([]); expect(await page.evaluate(() => localStorage.getItem('nd:foto')?.length)).toBeGreaterThan(1000);
+  let pedidas = [], ultima = Date.now(); page.on('request', r => { if (r.resourceType() === 'image') { pedidas.push(r.url()); ultima = Date.now(); } });
+  await preparar(page); await page.goto('./'); await lista(page); await quieto(page); await expect.poll(() => Date.now() - ultima, { timeout: 30000 }).toBeGreaterThan(1500);      // las de la página, ya bajadas: en una máquina lenta aún llegaban
+  expect(pedidas.length).toBeGreaterThan(5); pedidas = [];
+  // las fotos de mentira de la prueba se quedan en memoria y copiarlas no pide nada: se mira también que la copia no se haga en este documento, que es lo que las pedía
+  expect(await page.evaluate(() => { let n = 0; const c = Node.prototype.cloneNode; Node.prototype.cloneNode = function (...a) { const x = c.apply(this, a); if (x.ownerDocument === document && x.querySelector?.('img')) n++; return x; }; guardarFoto(); Node.prototype.cloneNode = c; return n; })).toBe(0); await page.waitForTimeout(500);
+  expect(pedidas).toEqual([]); expect(await page.evaluate(() => localStorage.getItem('nd:foto')?.length)).toBeGreaterThan(1000);
 });
 
 test('una lista larga no se rehace al guardar un disco: solo sale su marca: ni una tarjeta se rehace, y al quitarlo desaparece', async ({ page }) => {

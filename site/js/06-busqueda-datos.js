@@ -3,8 +3,8 @@
 // Script clásico (no módulo): comparte el ámbito global con los demás de site/js/ (se cargan en este orden desde index.html); N9.110.
 
 // ------------------------------------------------------------ estado <-> URL
-function leerURL() {
-  const p = new URLSearchParams(location.search);
+function leerURL(de = location.search) {      // `de`: la dirección de una lista guardada (irSeccion)
+  const p = new URLSearchParams(de.startsWith("?") ? de : "");
   estado.familia = p.get("familia") || "todas";
   estado.subs = new Set((p.get("sub") || p.get("genero") || "").split(",").filter(Boolean));       // N5.2: «?genero=» es un alias de «?sub=»
   estado.desde = p.get("desde") ?? restarMeses(HOY, 5);
@@ -26,7 +26,8 @@ function leerURL() {
   estado.discoTipo = TIPOS_DISCO.includes(p.get("dtipo")) ? p.get("dtipo") : "";
   estado.discoOrden = ["antiguo", "nota", "popular"].includes(p.get("dorden")) ? p.get("dorden") : "nuevo";
   estado.discoQ = p.get("dq") || "";
-  estado.periodo = ["mes", "semana"].includes(p.get("periodo")) ? p.get("periodo") : "anio";
+  estado.periodo = ["mes", "semana", "listas"].includes(p.get("periodo")) ? p.get("periodo") : "anio";
+  estado.lista = estado.periodo === "listas" && /^[\p{L}\p{N}_-]{1,90}$/u.test(p.get("lista") || "") ? p.get("lista") : ""; estado.listaClase = CLASES_LISTA.includes(p.get("clase")) ? p.get("clase") : "";
   estado.mesRanking = p.get("mes") || "";
   estado.unoPorArtista = p.get("uno") === "1";
   estado.vistaProx = p.get("prox") === "esperados" ? "esperados" : ""; estado.mesCal = p.get("cal") || ""; estado.diaCal = p.get("dia") || "";      // Próximos
@@ -57,6 +58,7 @@ function urlEstado() {
   if (estado.medio) p.set("medio", estado.medio);
   if (estado.orden === "mejor" && estado.anio) p.set("anio", estado.anio);
   if (estado.orden === "mejor" && estado.periodo !== "anio") p.set("periodo", estado.periodo);
+  if (estado.orden === "mejor" && estado.lista) p.set("lista", estado.lista); else if (estado.orden === "mejor" && estado.periodo !== "mes" && estado.listaClase) p.set("clase", estado.listaClase);
   if (estado.orden === "mejor" && estado.periodo === "mes" && estado.mesRanking) p.set("mes", estado.mesRanking);
   if (estado.orden === "mejor" && estado.unoPorArtista) p.set("uno", "1");
   if (estado.generos) p.set("generos", estado.generos);
@@ -65,7 +67,6 @@ function urlEstado() {
   const qs = p.toString();
   return qs ? "?" + qs : location.pathname;
 }
-function escribirURL() { history.replaceState({ ...history.state, app: PASOS }, "", urlEstado() + location.hash); }
 
 // ------------------------------------------------------------ filtrado
 // N9.102-4.1: el texto normalizado del disco y de lo buscado se calculan una vez (antes, norm() por disco y por consulta: 213 ms de Intro a resultado con 13.000 discos y CPU ×4)
@@ -279,7 +280,7 @@ function elegirSugerencia(li) {
 function irSello(nombre) {
   nuevoPaso(); $("#q").value = "";
   Object.assign(estado, sinFiltros(), { desde: "", hasta: "", milista: false, orden: "fecha", sello: nombre });
-  actualizar(); window.scrollTo({ top: 0 });
+  mostrar();
 }
 
 // N9.614: cada línea plegada de Filtros dice lo que hay elegido en ella (como las hojas de IKEA o Airbnb)
@@ -345,7 +346,7 @@ function contarFiltros() {
     + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0) + (estado.misArtistas ? 1 : 0) + (estado.pais ? 1 : 0) + (estado.medio ? 1 : 0)
     - (/^(sub:|sello)/.test(enTitulo) ? 1 + (!estado.desde && !estado.hasta ? 1 : 0) : 0);      // el género o el sello de la página, y sus fechas abiertas, ya están en el título
   for (const id of ["#numFiltros", "#numFiltrosPagina"]) { const el = $(id); el.hidden = !n; el.textContent = n || ""; }
-  const nl = Object.keys(MI_LISTA).length; $("#numLista").textContent = nl || ""; $("#numLista").hidden = !nl;
+  const nl = Object.keys(MI_LISTA).length; for (const n of document.querySelectorAll(".contador-nav")) { n.textContent = nl || ""; n.hidden = !nl; }
   $("#btnDest").setAttribute("aria-pressed", estado.destacados);
   if (["fecha", "nota", "resenas", "fama", "artista"].includes(estado.orden)) $("#orden").value = estado.orden;
 }
@@ -386,7 +387,7 @@ function anotarFallo(k) { FALLOS.add(k); if (VISTAS.actual) VISTAS.actual.ok = f
 const htmlFallo = (dato = "data-reintentar-carga") => `<div class="estado vacio-caja" data-seccion="fallo-carga"><p>${t("aviso.fallo")}</p><button class="chip" ${dato}>${t("estado.reintentar")}</button></div>`;
 function faltaPorFallo() {
   if (!FALLOS.size || estado.artista || (estado.generos && DATOS.cuentas)) return false;      // (el artista tiene su propio aviso)
-  if (estado.orden === "mejor" && FALLOS.has("mejores-" + estado.anio)) return true;
+  if (enListas()) return ["", estado.lista && "-" + estado.lista].some(x => FALLOS.has(`listas-${estado.anio}${x}`));
   if (COMPLETO) return false;
   if (!sobraInicio() && (FALLOS.has("inicio") || (FALLOS.has("resto") && pideResto()))) return true;
   if (bastaBuscar() || bastaTop() || bastaMias()) return false;
@@ -482,7 +483,7 @@ const textoPedido = () => estado.q || estado.sello;
 const bastaBuscar = () => !!textoPedido() && !COMPLETO && !FALLOS.has("buscar") && !estado.artista && !estado.generos && !estado.milista && !!claveBuscar(textoPedido());
 const busquedaLista = () => BUSCAR.get(claveBuscar(textoPedido())) === true
   && (!estado.q || largoBuscado(estado.q) < DATOS.buscar.letras || hayCoincidencia(estado.q) || PARECIDOS.has(limpiaBusqueda(estado.q)));
-const cargarBusqueda = () => { const q = estado.q; return cargarBuscar(textoPedido()).then(() => q && !COMPLETO && !hayCoincidencia(q) ? cargarParecidos(q) : undefined); };
+const cargarBusqueda = () => { const q = estado.q; return Promise.all([cargarBuscar(textoPedido()), !q && estado.sello && cargarFichaSello(estado.sello)]).then(() => q && !COMPLETO && !hayCoincidencia(q) ? cargarParecidos(q) : undefined); };
 // N9.488: un género (subgéneros elegidos o familia) pide sus propios ficheros por año (data/genero/<clave>-<año>.json; scraper/web/generos.py), no los años enteros
 const GENERO = new Map(); let GENERO_FALLA = false;                    // «clave-año» → promesa de su fichero (o true si ya está)
 const cuentasGenero = () => DATOS.cuentas ? Object.fromEntries(Object.entries(DATOS.cuentas).filter(([k]) => k.startsWith("s-")).map(([k, x]) => [k.slice(2), Object.values(x).reduce((s, n) => s + n, 0)])) : null;
@@ -531,7 +532,7 @@ function cargarMes(m) {
 // ¿lo que se abre sale entero de su propio fichero, sin el índice de inicio? «Lo mejor», Mi música, un género, o fechas anteriores a la ventana de inicio
 const soloGeneros = () => { const ks = clavesGenero(); return ks.length > 0 && ks.every(k => k.startsWith("s-")); };
 const soloAntiguo = () => !!estado.hasta && estado.hasta < DATOS.desde_inicio && estado.orden === "fecha" && !estado.q && !estado.sello && !estado.milista && !estado.artista && !estado.generos;
-const sobraInicio = () => bastaTop() || (bastaMias() && !Object.keys(SELLOS_SEGUIDOS).length) || soloGeneros() || soloAntiguo();
+const sobraInicio = () => enListas() || bastaTop() || (bastaMias() && !Object.keys(SELLOS_SEGUIDOS).length) || soloGeneros() || soloAntiguo();
 const cargarCompleto = () => COMPLETO ? Promise.resolve() : Promise.all([cargarInicio(), cargarAnios(todosLosAnios())]);
 // lo reciente: este año y los siguientes (próximos); lo que suele hacer falta al empezar a usar la página
 // N9.75: con conexión lenta (3G o menos) o ahorro de datos no se bajan años enteros (722 KB) «por si acaso»: se pide solo lo que lo visible necesita
@@ -617,7 +618,7 @@ function cargarDiscosArtista(nombre) {
   return datosArtista(nombre).then(info => { ARTISTA_PROBADO.add(k); if (info && info.d) { mezclarDiscos(info.d); ARTISTA_LISTO.add(k); } });
 }
 function necesitaCompleto() {
-  if (artistaLocal() || (estado.generos && DATOS.cuentas)) return false;      // N9.488: la pantalla de géneros solo necesita el recuento
+  if (artistaLocal() || enListas() || (estado.generos && DATOS.cuentas)) return false;      // N9.488: la pantalla de géneros solo necesita el recuento
   if (INICIO_PENDIENTE && !sobraInicio()) return true;
   if (bastaBuscar()) return !busquedaLista();
   if (bastaTop()) return !anioCargado(String(estado.anio)) && !TOP_LISTO.has(claveTop());
@@ -723,11 +724,11 @@ function actualizar() {
   if (estado.artista && !COMPLETO && !ARTISTA_PROBADO.has(claveArtista(estado.artista))) {          // N9.95 (B2): solo el fichero del artista
     escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos();
     // N9.494: la página del artista se abre AL TOCAR, con su nombre y los discos que ya se conocen; antes la pantalla vieja se quedaba quieta hasta que llegaba el fichero
-    const nombre = estado.artista, paso = PASOS;
+    const nombre = estado.artista, paso = NAV.paso;
     datosArtista(nombre).then(() => { if (estado.artista === nombre) TURNO_PINTADO++; });      // (se repinta una vez, abajo, ya con sus discos)
     const carga = cargarDiscosArtista(nombre);
     pintar(); contarFiltros();
-    carga.then(() => { if (estado.artista === nombre && paso === PASOS) conFoco(actualizar); });
+    carga.then(() => { if (estado.artista === nombre && paso === NAV.paso) conFoco(actualizar); });
     return;
   }
   if (necesitaCompleto()) {          // lo pedido está fuera del índice de inicio: se pinta cuando llega el completo (U10)
@@ -744,7 +745,7 @@ function actualizar() {
     }
     if (estado.milista && ponerGuardados()) {      // N9.115: Mi música sale ya con lo guardado en el móvil, también sin conexión
       escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();
-      const paso = PASOS; carga.then(() => { renovarGuardados(); if (estado.milista && paso === PASOS && !necesitaCompleto()) conFoco(actualizar); });
+      const paso = NAV.paso; carga.then(() => { renovarGuardados(); if (estado.milista && paso === NAV.paso && !necesitaCompleto()) conFoco(actualizar); });
       return;
     }
     escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();

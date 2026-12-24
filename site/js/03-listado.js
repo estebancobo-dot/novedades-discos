@@ -13,7 +13,7 @@ function pintarFamilias() {
     pasoFiltro(); estado.generos = false;
     estado.familia = b.dataset.f;
     if (estado.familia !== "todas") estado.subs = new Set([...estado.subs].filter(s => s === SIN_SUB || SUB[s]?.familias?.includes(estado.familia)));
-    estado.tandas = 1; actualizar();
+    mostrar();
   };
   // N9.3: la pestaña activa siempre se ve y un degradado avisa de que hay más a los lados (Géneros es la última)
   const avisar = () => {
@@ -34,7 +34,8 @@ function cajaNota(d, extra = "") {
   return d.nota != null ? `<span class="nota-caja ${claseNota(d.nota)}${extra}" title="${esc(t("nota.media_de", { n: d.n_notas }))}">${nota1(d.nota)}</span>` : "";
 }
 function fechaCorta(iso) { return FMT.corta.format(comoFecha(iso)); }
-const fechaDisco = d => d.fecha_exacta === false ? fechaAprox(d.fecha) : fechaCorta(d.fecha);      // N9.484: si solo se sabe el mes, no se enseña un día
+const conAnio = () => !!(estado.artista || estado.sello || estado.q);      // N9.641: donde se mezclan años, la fecha lleva el suyo
+const fechaDisco = d => d.fecha_exacta === false ? fechaAprox(d.fecha) : conAnio() ? fechaLarga(d.fecha) : fechaCorta(d.fecha);      // N9.484: si solo se sabe el mes, no se enseña un día
 
 // N9.119: en la vista de lista la portada mide 88 px (styles.css), no lo que mide una tarjeta de la rejilla: así el navegador elige la copia pequeña
 const TAMANOS_LISTA = "88px";
@@ -45,7 +46,7 @@ const fotoMini = u => !u ? "" : u.includes("dzcdn.net") ? u.replace(/\/\d+x\d+-/
 const tonoDe = (d, ambiente = false) => { const s = (/^[0-9a-f]{6}$/.test(d?.tono || "") ? `--tono:#${d.tono};` : "") + (ambiente && d?.portada ? `--amb:url("${encodeURI(fotoMini(d.portada))}");` : ""); return s ? ` style="${esc(s)}"` : ""; };
 function heroe(d) {
   const c = d.cita, frase = c?.f ? c.f.replace(SOLO_IMPRESA, "").trim() : "";
-  return tarjeta(d, VISTA === "rejilla" ? TAMANOS_HEROE : tamanosVista(), frase ? `<div class="t-cita h-cita"><q${LE()}>${esc(frase)}</q> <span class="t-cita-medio">${esc(c.m || "")}</span></div>` : "");
+  return tarjeta(d, VISTA === "rejilla" ? TAMANOS_HEROE : tamanosVista(), frase && VISTA === "rejilla" ? `<div class="t-cita h-cita"><q${LE()}>${esc(frase)}</q> <span class="t-cita-medio">${esc(c.m || "")}</span></div>` : "");
 }
 // ordena calculando la clave de cada disco una sola vez: calcularla en cada comparación paraba la web hasta 7 s con todo el catálogo (N9.635)
 function porClave(ds, clave, comparar) { const k = new Map(ds.map(d => [d, clave(d)])); return ds.sort((a, b) => comparar(k.get(a), k.get(b), a, b)); }
@@ -53,7 +54,7 @@ const tarjetas = ds => ds.map(d => tarjeta(d)).join("");
 const marcaLista = id => MI_LISTA[id] ? `<span class="lista-badge" role="img" title="${t("lista.en_mi_lista")}" aria-label="${t("lista.en_mi_lista")}"></span>` : "";
 function tarjeta(d, tamanos = tamanosVista(), extra = "") {
   const estilo = estiloDe(d);
-  const resenas = d.n_resenas ? ` · ${t("resenas.n", { n: d.n_resenas })}` : "";
+  const resenas = d.n_resenas && !(conAnio() && VISTA === "rejilla") ? ` · ${t("resenas.n", { n: d.n_resenas })}` : "";
   return `<button class="tarjeta${tamanos === TAMANOS_HEROE ? " con-ambiente" : ""}" data-id="${esc(d.id)}"${d.nota != null ? ` data-nota="${d.nota}"` : ""}${d.portada ? " data-portada" : ""}${tonoDe(d, tamanos === TAMANOS_HEROE)}>
     <div class="t-img"><div class="portada">${portadaHTML(d, false, tamanos)}</div>${marcaTipo(d)}${d.destacado ? `<span class="t-dest" role="img" aria-label="${esc(t("tarjeta.destacado"))}" title="${esc(t("tarjeta.destacado"))}">★<span class="txt"> ${t("tarjeta.destacado")}</span></span>` : ""}
       ${marcaLista(d.id)}</div>
@@ -63,7 +64,7 @@ function tarjeta(d, tamanos = tamanosVista(), extra = "") {
   </button>`;
 }
 
-// N9.101: la vista de lista tiene sitio de sobra: sello y país (AllMusic) y la frase de la mejor reseña con su medio (AllMusic, AOTY)
+// N9.645: qué enseña cada vista, igual en todas las pantallas (docs/web.md): Rejilla, lo mínimo; Grande y Lista añaden género, sello, país y la frase de la mejor reseña; Tabla, columnas
 function extraLista(d) {
   const donde = [d.sello, d.pais && nombrePais(d.pais)].filter(Boolean).join(" · "), c = d.cita, frase = c?.f ? c.f.replace(SOLO_IMPRESA, "").trim() : "";
   return (donde ? `<div class="t-sello">${esc(donde)}</div>` : "") + (frase ? `<div class="t-cita"><q${LE()}>${esc(frase)}</q> <span class="t-cita-medio">${esc(c.m || "")}${c.n != null ? ` · ${nota1(c.n)}` : ""}</span></div>` : "");
@@ -152,8 +153,7 @@ function pintarMeses() {
     const b = e.target.closest("button[data-desde]"); if (!b) return;
     Object.assign(estado, { desde: b.dataset.desde, hasta: b.dataset.hasta, tandas: 1 });
     if (estado.orden === "mejor") estado.orden = "fecha";          // en "lo mejor" manda el año, no las fechas
-    actualizar(); if (!$("#panel").hidden) $("#cerrarFiltros").click();
-    window.scrollTo({ top: 0 });
+    mostrar(); if (!$("#panel").hidden) $("#cerrarFiltros").click();
   };
 }
 
@@ -197,15 +197,15 @@ const ponderada = d => { const { media = 7, peso = 2 } = DATOS.ponderacion || {}
 const guardadosPerdidos = () => COMPLETO ? Object.entries(MI_LISTA).filter(([id]) => !POR_ID[id]) : [];
 // N9.490: Géneros y Sellos son dos índices de lo mismo: un botón para cada uno (estado.generos vale "1" o "sellos")
 const indiceHTML = cual => `<nav class="g-saltos g-indices" aria-label="${esc(t("sellos.indices"))}">${[["1", "generos.boton"], ["sellos", "sellos.titulo"]].map(([k, n]) => `<button class="chip chip-sm" data-indice="${k}" aria-pressed="${k === cual}">${esc(t(n))}</button>`).join("")}</nav>`;
-function irIndice(k) { if (estado.generos === k) return; nuevoPaso(); estado.generos = k; actualizar(); window.scrollTo({ top: 0 }); }
+function irIndice(k) { if (estado.generos === k) return; nuevoPaso(); estado.generos = k; mostrar(); }
 // todos los sellos con su número de discos (data/nombres.json, el mismo fichero del buscador); al tocar uno, sus discos (su trozo de data/buscar)
 const SELLOS = { q: "", orden: "discos", ver: 60 };
 function pintarSellos() {
   const main = $("#contenido"); main.classList.remove("lista", "tabla", "grande");
   const falta = !NOMBRES;
   main.innerHTML = `<section class="semana" data-seccion="sellos">${indiceHTML("sellos")}<h2><span>${esc(t("sellos.titulo"))}</span><span id="sellosN"></span></h2><p class="g-intro">${esc(t("sellos.intro"))}</p>
-    <div class="s-controles"><input id="sellosQ" type="search" autocomplete="off" placeholder="${esc(t("sellos.buscar"))}" aria-label="${esc(t("sellos.buscar"))}" value="${esc(SELLOS.q)}">
-    <label>${esc(t("sellos.orden"))} <select id="sellosOrden"><option value="discos">${esc(t("sellos.orden_discos"))}</option><option value="nombre">${esc(t("sellos.orden_nombre"))}</option></select></label></div>
+    <div class="s-controles fila-buscar"><input id="sellosQ" type="search" autocomplete="off" placeholder="${esc(t("sellos.buscar"))}" aria-label="${esc(t("sellos.buscar"))}" value="${esc(SELLOS.q)}">
+    <label><select id="sellosOrden" aria-label="${esc(t("sellos.orden"))}"><option value="discos">${esc(t("sellos.orden_discos"))}</option><option value="nombre">${esc(t("sellos.orden_nombre"))}</option></select></label></div>
     <div class="generos" id="sellosLista" aria-busy="${falta}"></div><p class="s-mas"><button class="chip" id="sellosMas" hidden>${esc(t("sellos.mas"))}</button></p></section>`;
   const filas = () => {
     if (!NOMBRES) return;
@@ -213,7 +213,7 @@ function pintarSellos() {
     if (q) { const ps = q.split(" "); l = l.filter(x => rango(x.t, q, ps) < 9); if (!l.length) l = conErratas(NOMBRES.s, q, 6).map(x => x.x); }
     if (SELLOS.orden === "nombre") l = [...l].sort((a, b) => a.t.localeCompare(b.t));
     $("#sellosN").textContent = t("sellos.n", { n: l.length }); $("#sellosLista").setAttribute("aria-busy", "false");
-    $("#sellosLista").innerHTML = l.slice(0, SELLOS.ver).map(x => `<button class="genero sello" data-ir-sello="${esc(x.nombre)}">${mosaico(fotosSello(x.nombre))}<span class="g-nombre">${esc(x.nombre)}</span><span class="g-n">${FMT.num.format(x.n)}</span></button>`).join("")
+    $("#sellosLista").innerHTML = l.slice(0, SELLOS.ver).map(x => `<button class="sello-ficha" data-ir-sello="${esc(x.nombre)}">${caraSello(x.nombre)}<b>${esc(x.nombre)}</b><small>${t("discos.n", { n: x.n })}</small></button>`).join("")
       || `<p class="vacio-nota">${esc(t("estado.nada_para", { q: SELLOS.q }))}</p>`;
     $("#sellosMas").hidden = l.length <= SELLOS.ver;
   };
@@ -228,7 +228,8 @@ function pintarSellos() {
     if (NOMBRES) filas(); else { main.innerHTML = htmlFallo("data-reintentar-sellos"); $("[data-reintentar-sellos]").onclick = pintarSellos; } });
 }
 const caraGenero = id => portadaHTML({ portada: expandirPortada(DATOS.caras?.[id]) }, false, "(min-width: 900px) 200px, 46vw");
-const fotosSello = nombre => (SELLOS.fotos?.[nombre] || []).map(portada => ({ portada: expandirPortada(portada) }));
+const fotosSello = nombre => (SELLOS.fotos?.f?.[nombre] || []).map(portada => ({ portada: expandirPortada(portada) }));
+const caraSello = nombre => SELLOS.fotos?.l?.[nombre] ? logoSello(SELLOS.fotos.l[nombre], ' loading="lazy"', mosaico(fotosSello(nombre))) : mosaico(fotosSello(nombre));
 // N5.1: pantalla de géneros: cada subgénero de nuestra clasificación con su número real de discos; al tocarlo, esos discos
 function pintarGeneros() {
   const cuenta = cuentasGenero() || {}, total = DATOS.cuentas ? DATOS.total : DATOS.discos.length;      // N9.488: el recuento ya viene hecho; no hace falta bajar los discos
@@ -252,15 +253,15 @@ function pintarGeneros() {
     const b = e.target.closest(".genero"); if (!b) return;
     nuevoPaso();
     Object.assign(estado, sinFiltros(), { subs: new Set([b.dataset.sub]), desde: "", hasta: "", milista: false, orden: "fecha" });
-    actualizar(); window.scrollTo({ top: 0 });
+    mostrar();
   };
 }
 
 // N9.633: una fila que se desliza lleva en el móvil las tres primeras (las que asoman); las demás se ponen al tocarla o al quedarse a la vista. Con todas puestas,
 // abrir la portada pedía 38 fotos, casi todas fuera de la pantalla, y competían con las que se ven
 const EN_FILA = 3, FILAS = matchMedia("(max-width: 899px)");
-const carril = (cartas, clase = "rejilla carril", minimo = EN_FILA) => { const n = FILAS.matches && (VISTA === "rejilla" || !clase.startsWith("rejilla")) ? minimo : cartas.length;
-  return `<div class="${clase}">${cartas.slice(0, n).join("")}${cartas.length > n ? `<template>${cartas.slice(n).join("")}</template>` : ""}</div>`; };
+const carril = (cartas, clase = "rejilla carril", minimo = EN_FILA, tipo = "div") => { const n = FILAS.matches && (VISTA === "rejilla" || !clase.startsWith("rejilla")) ? minimo : cartas.length;
+  return `<${tipo} class="${clase}">${cartas.slice(0, n).join("")}${cartas.length > n ? `<template>${cartas.slice(n).join("")}</template>` : ""}</${tipo}>`; };
 const abrirFila = e => { const f = e?.closest?.(".carril"), resto = f?.querySelector(":scope > template"); if (resto) resto.replaceWith(resto.content); };
 for (const que of ["scroll", "pointerdown", "focusin"]) document.addEventListener(que, e => abrirFila(e.target), { capture: true, passive: true });
 FILAS.addEventListener("change", () => document.querySelectorAll(".carril").forEach(abrirFila));
@@ -288,8 +289,8 @@ function seccionSellosInicio(publ) {
 // N9.629: UNA cabecera para todo lo que es una página (artista, sello, género): su foto, qué es, su nombre en grande, sus datos en rejilla (los mismos huecos que la ficha del disco) y sus botones, sobre el color de la foto
 const dato = (k, v) => v ? `<div><dt>${esc(t("dato." + k))}</dt><dd>${v}</dd></div>` : "";
 const datosPagina = ds => { const l = ds.filter(Boolean); return l.length ? `<dl class="f-datos a-datos">${l.join("")}</dl>` : ""; };
-const cabeceraPagina = ({ seccion, tipo, nombre, foto, de, texto, datos, acciones }) => `<section class="artista-cab pag-cab con-ambiente" data-seccion="${seccion}" aria-label="${esc(nombre)}"${tonoDe(de, true)}>
-    <div class="p-foto">${foto}</div><div class="p-quien"><p class="p-tipo">${esc(tipo)}</p><h2 class="a-nombre"${LE()}>${esc(nombre)}</h2>${datosPagina(datos)}</div>
+const cabeceraPagina = ({ seccion, tipo, nombre, origen, foto, de, texto, datos, acciones }) => `<section class="artista-cab pag-cab con-ambiente" data-seccion="${seccion}" aria-label="${esc(nombre)}"${tonoDe(de, true)}>
+    <div class="p-foto">${foto}</div><div class="p-quien"><p class="p-tipo">${esc(tipo)}</p><h2 class="a-nombre"${LE()}>${esc(nombre)}</h2>${origen ? `<p class="a-origen">${esc(origen)}</p>` : ""}${datosPagina(datos)}</div>
     <div class="p-mas">${texto ? `<p class="p-texto">${texto}</p>` : ""}${acciones ? `<div class="a-acciones f-acciones">${acciones}</div>` : ""}</div></section>`;
 // un artista con la portada de su disco más conocido (la foto del artista solo viene en su propio fichero)
 const caraArtista = (nombre, d) => `<button class="a-par" data-inicial="${esc(inicialArtista(nombre))}" data-ir-artista="${esc(nombre)}">${d?.portada ? `<span class="portada">${portadaHTML(d, false, "88px")}</span>` : ""}<span class="a-par-nombre"${LE()}>${esc(nombre)}</span></button>`;
@@ -310,16 +311,44 @@ function cabeceraActual() {
     datos: n && [dato("discos", FMT.num.format(Object.values(n).reduce((x, y) => x + y, 0))), por(a) && `<div><dt>${a}</dt><dd>${por(a)}</dd></div>`, por(a - 1) && `<div><dt>${a - 1}</dt><dd>${por(a - 1)}</dd></div>`] || [] })
     + (limpia ? filaMejores(t("pagina.mejor_reciente"), DATOS.discos.filter(d => d.fecha >= desde && d.subgeneros.includes(id))) : "");
 }
+// N9.644 (mensaje 547): la ficha de cada sello (data/sello/<trozo>.json; scraper/web/sellos.py). Baja a la vez que sus discos; si no está o falla, la página sale sin esos datos
+const FICHAS_SELLO = new Map();      // trozo → sus fichas, o la promesa de tenerlas
+const trozoSello = k => [...k].reduce((n, c) => (n * 31 + c.codePointAt(0)) % 199, 0);
+function cargarFichaSello(nombre) {
+  const n = trozoSello(claveSello(nombre)); if (!FICHAS_SELLO.has(n)) FICHAS_SELLO.set(n, pedirJSON(`data/sello/${n}.json`).catch(() => ({})).then(x => { FICHAS_SELLO.set(n, x); }));
+  return Promise.resolve(FICHAS_SELLO.get(n));
+}
+const enlaceSello = n => `<button class="enlace-filtro" data-ir-sello="${esc(n)}">${esc(n)}</button>`;
+// si el logotipo no llega, en su sitio salen las portadas del sello
+const logoSello = (l, de, respaldo) => `<span class="logo-sello${/^img\//.test(l) ? " calado" : ""}"><img src="${esc(l)}" alt="" decoding="async"${de} onerror="const c = this.parentNode; c.replaceWith(c.nextElementSibling.content)"></span><template>${respaldo}</template>`;
+const REDES_SELLO = { bandcamp: "Bandcamp", instagram: "Instagram", youtube: "YouTube", facebook: "Facebook", soundcloud: "SoundCloud", discogs: "Discogs" };
+// lo que no se sabe no sale: ni la fila, ni la parte entera
+function sobreSello(f, ds) {
+  const fila = (k, v) => v ? `<div><dt>${esc(t(k))}</dt><dd>${v}</dd></div>` : "", comas = l => l?.length ? `<span class="lista-comas">${l.join("")}</span>` : "";
+  const conNota = ds.filter(d => d.nota != null && d.n_notas >= 2).sort((a, b) => ponderada(b) - ponderada(a)), resenas = ds.reduce((x, d) => x + (d.n_resenas || 0), 0), listas = ds.filter(d => d.listas?.length).length;
+  const filas = fila("sello.fundadores", comas(f.f?.map(x => `<span>${esc(x)}</span>`))) + fila("sello.dueno", f.D ? enlaceSello(f.D) : f.d && esc(f.d)) + fila("sello.suyos", comas([...(f.S || []).map(enlaceSello), ...(f.s || []).map(x => `<span>${esc(x)}</span>`)]))
+    + fila("artista.res.mejor", conNota.length > 1 && `<button class="enlace-filtro abre-ficha" data-id="${esc(conNota[0].id)}">${esc(conNota[0].titulo)}</button><small>${esc(conNota[0].artista)} · ${t("artista.res.nota", { n: nota1(conNota[0].nota), r: conNota[0].n_notas })}</small>`)
+    + fila("artista.res.resenas", resenas && FMT.num.format(resenas)) + fila("artista.res.listas", listas && FMT.num.format(listas));
+  const redes = Object.entries(REDES_SELLO).filter(([k]) => /^https:/.test(f.r?.[k] || "")).map(([k, n]) => `<a class="a-enl" data-enlace="${k}" href="${esc(f.r[k])}" target="_blank" rel="noopener">${n}</a>`).join("");
+  return parte("sello-sobre", t("sello.sobre"), (f.t ? `<p class="a-texto" lang="en">${esc(f.t)}</p>` : "") + (filas ? `<dl class="a-resumen">${filas}</dl>` : "") + (redes ? `<p class="a-enlaces">${redes}</p>` : "")
+    + (f.id ? `<p class="aviso">${t("sello.fuente")} <a href="https://musicbrainz.org/label/${enc(f.id)}" target="_blank" rel="noopener">MusicBrainz</a>${f.u ? ` · <a href="${esc(f.u)}" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0)` : ""}${f.c ? ` · ${t("sello.logo_de")} <a href="https://commons.wikimedia.org/wiki/File:${enc(f.c)}" target="_blank" rel="noopener">Wikimedia Commons</a>` : ""}</p>` : ""));
+}
+const saltosSello = main => ponerSaltos(main, [["[data-seccion=lo-mejor-de]", t("sello.salto_mejor")], ["[data-seccion=sello-proximos]", t("salto.proximos")], ["[data-seccion=sello-artistas]", t("dato.artistas")], ["[data-seccion=sello-sobre]", t("artista.en_datos")], ["[data-seccion=resultados]", t("dato.discos")]]);
 function cabeceraSello(nombre, limpia) {
   const ds = DATOS.discos.filter(d => d.sello && claveSello(d.sello) === claveSello(nombre)); if (!ds.length) return "";
+  const esta = FICHAS_SELLO.get(trozoSello(claveSello(nombre))), f = esta && !esta.then && esta[claveSello(nombre)] || {};
+  if (!esta || esta.then) cargarFichaSello(nombre).then(() => { if (estado.sello && FICHAS_SELLO.get(trozoSello(claveSello(nombre)))?.[claveSello(nombre)]) conFoco(pintar); });      // llega con sus discos (cargarBusqueda); aquí, si ya estaban todos
   nombre = ds[0].sello; $("#tituloPagina").textContent = nombre;      // un enlace antiguo puede traerlo escrito de otra forma
-  const suyos = new Map(), subs = new Map(), conFoto = ordenFama(ds.filter(d => d.portada));
+  const suyos = new Map(), subs = new Map(), conFoto = ordenFama(ds.filter(d => d.portada)), proximos = ds.filter(d => d.fecha > HOY && pasa(d)).sort((a, b) => a.fecha.localeCompare(b.fecha));
   for (const d of ordenFama([...ds])) { if (!suyos.has(d.artista)) suyos.set(d.artista, []); suyos.get(d.artista).push(d); for (const s of d.subgeneros) subs.set(s, (subs.get(s) || 0) + 1); }
   const arts = [...suyos].sort((a, b) => b[1].length - a[1].length), generos = [...subs].sort((a, b) => b[1] - a[1]).slice(0, 3);
-  return cabeceraPagina({ seccion: "sello", tipo: t("ficha.dato.sello"), nombre, foto: mosaico(conFoto, "(min-width: 900px) 120px, 60px"), de: conFoto[0], texto: generos.map(([s]) => `<button class="enlace-filtro" data-sub-pagina="${esc(s)}">${esc(nombreSub(s))}</button>`).join(" · "),
+  const caras = mosaico(conFoto, "(min-width: 900px) 120px, 60px"), origen = [f.p && nombrePais(f.p), f.a && (f.z ? `${f.a}–${f.z}` : t("sello.desde", { a: f.a }))].filter(Boolean).join(" · ");
+  return cabeceraPagina({ seccion: "sello", tipo: t("ficha.dato.sello"), nombre, origen, foto: f.l ? logoSello(f.l, ' width="240" height="240" fetchpriority="high"', caras) : caras, de: conFoto[0], texto: generos.map(([s]) => `<button class="enlace-filtro" data-sub-pagina="${esc(s)}">${esc(nombreSub(s))}</button>`).join(" · "),
     datos: [dato("discos", FMT.num.format(ds.length)), dato("artistas", FMT.num.format(arts.length)), dato("nota", mediaDe(ds))],
-    acciones: `${botonSello(nombre)}<button class="b-compartir" data-compartir-sello>${t("ficha.compartir")}</button>` })
-    + (limpia ? filaMejores(t("sello.lo_mejor"), ds) + (VISTA === "rejilla" && arts.length > 1 ? filaArtistas(t("sello.sus_artistas"), "sello-artistas", arts.slice(0, 16).map(([a, l]) => caraArtista(a, l.find(d => d.portada)))) : "") : "");
+    acciones: `${botonSello(nombre)}${/^https?:/.test(f.w || "") ? `<a class="b-compartir" href="${esc(f.w)}" target="_blank" rel="noopener">${t("sello.web")}</a>` : ""}<button class="b-compartir" data-compartir-sello>${t("ficha.compartir")}</button>` })
+    + (!limpia ? "" : `<nav class="saltos" aria-label="${esc(t("salto.ir"))}"></nav>` + filaMejores(t("sello.lo_mejor"), ds)
+      + (proximos.length ? `<section class="semana" data-seccion="sello-proximos"><h2><span>${t("sello.proximos")}</span></h2>${carril(proximos.slice(0, 12).map(d => tarjeta(d)))}</section>` : "")
+      + (VISTA === "rejilla" && arts.length > 1 ? filaArtistas(t("sello.sus_artistas"), "sello-artistas", arts.slice(0, 16).map(([a, l]) => caraArtista(a, l.find(d => d.portada)))) : "") + sobreSello(f, ds));
 }
 // al buscar, primero los artistas y los sellos que se llaman así (si los hay) y luego los discos
 function gruposBusqueda(lista) {
@@ -347,14 +376,13 @@ function seccionSiguiendo() {
 function pintar() {
   $("#contenido").removeAttribute("aria-busy");
   const k = claveVista(), f = familiaVista();
-  if (restaurarVista(k)) { TURNO_PINTADO++; avisarFallo(); if (FOCO_SECCION) focoEncabezado(); return; }
+  if (restaurarVista(k)) { TURNO_PINTADO++; avisarFallo(); ponerSitio(); if (FOCO_SECCION) focoEncabezado(); return; }
   VISTAS.pendiente = k; VISTAS.familia = f; VISTAS.espera = false; VISTAS.parcial = false; VISTAS.lista = null;
   pintarVista();
-  if (VISTAS.ponerY != null) { scrollTo(0, VISTAS.ponerY); VISTAS.ponerY = null; }
-  colocarBotonesVista($("#contenido")); VISTAS.yPrevio = null; if (FOCO_SECCION) focoEncabezado();      // N9.471 (D4)
+  colocarBotonesVista($("#contenido")); if (FOCO_SECCION) focoEncabezado();      // N9.471 (D4)
   if (faltaPorFallo()) VISTAS.espera = true;      // a medias: no se guarda para volver a ella
   VISTAS.actual = { k, f, ver: VISTAS.ver, ok: !VISTAS.espera && !VISTAS.parcial, tandas: estado.tandas, dep: depVista(), seq: VISTAS.seq, lista: VISTAS.lista, clases: $("#contenido").className };
-  avisarFallo();
+  ponerSitio(); avisarFallo();
 }
 // N9.607: «TEN» enseñaba 30 discos («Everyone for Ten Minutes», «Tennis»…) antes que «TEN – TEN». Primero lo que se llama justo así, luego las palabras enteras
 function primeroLoExacto(ds, q) {
@@ -372,9 +400,9 @@ function pintarVista() {
   main.classList.toggle("lista", VISTA === "lista"); main.classList.toggle("grande", VISTA === "grande");
   main.classList.toggle("tabla", VISTA === "tabla");
   main.classList.toggle("pagina-artista", !!estado.artista); document.documentElement.classList.remove("carga-artista", "carga-pagina");   // N9.88: desde aquí lo mantiene la clase de main
+  if (enListas()) return pintarListas(main);
   const cuantos = totalPerezoso() ?? lista.length;      // N9.488: con la lista a medias se dice el total de verdad, no lo cargado
   if ($("#sugerencias").hidden) anunciar(t("discos.n", { n: cuantos }));      // N9.471 (D5): con las sugerencias abiertas se anuncian ellas, no el recuento de la lista de detrás
-  const info = estado.orden === "mejor" ? DATOS.mejores?.[estado.anio] : null;
   const claveA = estado.artista && claveArtista(estado.artista);
   if (!lista.length && claveA && ((!COMPLETO && !ARTISTA_PROBADO.has(claveA)) || ARTISTAS.get(claveA) === null)) {      // N9.494: aún no hay ningún disco suyo: su nombre y el sitio de lo demás; si su fichero falló, el aviso con «Reintentar»
     pintarArtista(lista, main); return;
@@ -387,7 +415,7 @@ function pintarVista() {
     return;
   }
   const perdidos = estado.milista ? guardadosPerdidos() : [];
-  if (!lista.length && !perdidos.length && !(info && info.tipo === "listas")) {
+  if (!lista.length && !perdidos.length) {
     // una búsqueda sin resultados (p. ej. con una errata: «Intesifier»): los artistas y discos de nombre más parecido
     const parecidos = estado.q && !estado.milista ? parecidosA(estado.q) : [];
     // N9.4: el vacío ofrece una salida dentro del propio contenido (nada de texto seco): ver novedades o quitar filtros
@@ -406,7 +434,7 @@ function pintarVista() {
   }
   let html = "";
   if (estado.artista) { pintarArtista(lista, main); return; }
-  if (estado.orden === "mejor") { pintarMejores(lista, main); return; }
+  if (estado.orden === "mejor") { pintarMeses(); pintarRanking(lista, main); return; }
   if (estado.orden === "calendario") { pintarCalendario(lista, main); return; }
   if (VISTA === "tabla" && !estado.milista) { pintarTabla(lista, main); return; }
   if (estado.orden === "fecha" && !estado.milista && porDias()) { pintarPorDias(lista, main); return; }
@@ -560,7 +588,7 @@ function pintarVista() {
     const previa = main.querySelector("section.previa");
     const tpl = document.createElement("template"); tpl.innerHTML = html.slice(0, corte);
     const nueva = tpl.content.querySelector('[data-seccion="semana"]');
-    if (AMPLIANDO || VISTAS.ponerY != null || VISTAS.actual?.k === VISTAS.pendiente) { main.innerHTML = html; pintarMeses(); conectarMas(); return; }      // N9.494: una semana más se añade al final, sin rehacer la página
+    if (AMPLIANDO || NAV.sitio?.y || VISTAS.actual?.k === VISTAS.pendiente) { main.innerHTML = html; pintarMeses(); conectarMas(); return; }      // N9.494: una semana más se añade al final, sin rehacer la página
     if (previa && nueva?.parentNode === tpl.content) {
       const nodos = [...tpl.content.childNodes], i = nodos.indexOf(nueva);
       for (const c of [...main.childNodes]) if (c !== previa) c.remove();

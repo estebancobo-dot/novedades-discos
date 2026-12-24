@@ -12,12 +12,12 @@ ESQUEMA = 1          # sube cuando cambia la forma de un JSON de datos (la web p
 # tipo → (carpeta o fichero relativo a site/, extensión); un tipo con carpeta suma todos sus ficheros, uno con fichero es uno solo
 TIPOS = {
     "discos": ("data/discos.json", None), "inicio": ("data/inicio.json", None), "inicio_resto": ("data/inicio_resto.json", None), "base": ("data/base.json", None),
-    "anio": ("data/anio", ".json"), "mes": ("data/mes", ".json"), "fichas": ("data/d", ".json"), "mejores": ("data/mejores", ".json"), "listas": ("data/listas", ".json"), "top": ("data/top", ".json"), "buscar": ("data/buscar", ".json"), "canciones": ("data/canciones", ".json"), "nombres": ("data/nombres.json", None), "titulos": ("data/titulos.json", None), "genero": ("data/genero", ".json"),
+    "anio": ("data/anio", ".json"), "mes": ("data/mes", ".json"), "fichas": ("data/d", ".json"), "listas": ("data/listas", ".json"), "top": ("data/top", ".json"), "buscar": ("data/buscar", ".json"), "canciones": ("data/canciones", ".json"), "nombres": ("data/nombres.json", None), "titulos": ("data/titulos.json", None), "genero": ("data/genero", ".json"),
     "artistas": ("data/artistas", ".json"), "paginas_disco": ("d", ".html"), "paginas_artista": ("a", ".html"), "rss": ("rss", ".xml"), "cal": ("cal", ".ics"),
 }
 
 # Si config.yaml no dice otra cosa (web.presupuesto_bytes: tipo → bytes del fichero MÁS GRANDE de ese tipo). Holgados a propósito: cazan una explosión, no un 10 %.
-PRESUPUESTO_DEFECTO = {"inicio": 1_500_000, "inicio_resto": 3_000_000, "base": 100_000, "anio": 2_500_000, "mes": 600_000, "fichas": 400_000, "mejores": 400_000, "top": 200_000, "buscar": 3_000_000, "canciones": 120_000, "nombres": 700_000, "titulos": 700_000, "genero": 1_200_000,
+PRESUPUESTO_DEFECTO = {"inicio": 1_500_000, "inicio_resto": 3_000_000, "base": 100_000, "anio": 2_500_000, "mes": 600_000, "fichas": 400_000, "top": 200_000, "buscar": 3_000_000, "canciones": 120_000, "nombres": 700_000, "titulos": 700_000, "genero": 1_200_000,
                        "listas": 1_500_000, "artistas": 400_000, "paginas_disco": 60_000, "paginas_artista": 400_000, "rss": 120_000, "cal": 400_000}
 
 

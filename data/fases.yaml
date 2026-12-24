@@ -12,7 +12,8 @@ fases:
   mapear:           {modulo: scraper.mapear,             depende: [clasificar]}         # resuelve etiquetas nuevas sin LLM
   clasificar_2:     {modulo: scraper.clasificar,         depende: [mapear]}             # se vuelve a clasificar para aprovecharlas
   artistas:         {modulo: scraper.artistas,           depende: [clasificar_2]}       # origen y discografía (MusicBrainz) y popularidad (ListenBrainz)
-  informe:          {modulo: scraper.informe,            depende: [artistas]}
+  sellos:           {modulo: scraper.sellos,             depende: [artistas]}           # N9.644: ficha de cada discográfica (MusicBrainz, Wikidata, Wikipedia)
+  informe:          {modulo: scraper.informe,            depende: [sellos]}
   portadas:         {modulo: scraper.portadas,           depende: [informe]}            # copia a la web las portadas lentas de Cover Art Archive
   web:              {modulo: scraper.web,                depende: [portadas]}
   referencias:      {modulo: scraper.referencias,        depende: [web]}                # ¿perdemos discos? frente a referencias independientes

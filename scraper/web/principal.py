@@ -15,7 +15,7 @@ from ..consolidar import publicables
 from . import comun
 from .artistas import _paginas_artista
 from .buscar import fichero_sellos, ficheros_buscar, ficheros_canciones, ficheros_nombres
-from .sellos import finales_de, nombres_de_sello
+from .sellos import ficheros_sellos, finales_de, nombres_de_sello
 from .generos import ficheros_genero
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
@@ -30,7 +30,8 @@ from .portadas import _portadas, compactar, compactar_portada, es_nuestra, hosts
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, marcar_publicada, regenerar_previa
 from ..portadas import hacer_miniaturas
 from ..resenas import cargar_medios, deduplicar_medios
-from .resenas import cita, es_destacado, etiquetas_visibles, listas_con_foto, listas_por_medio, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
+from .listas import ficheros_listas, quitar_repetidas, titulos_propios
+from .resenas import cita, es_destacado, etiquetas_visibles, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
 
 
 def primera_pantalla_desde(hoy: dt.date, dias: int) -> str:
@@ -149,6 +150,11 @@ def main():
             familias[fk]["grupos"].append({"nombre": "De otras familias", "otras": True, "subs": subs})
     p_listas = comun.ruta(config["rutas"].get("listas_anuales", "data/listas_anuales.json"))
     listas = json.load(open(p_listas, encoding="utf-8")) if os.path.exists(p_listas) else {}
+    cfg_listas = cargar_yaml("data/listas_fin_de_anio.yaml")
+    titulos_propios(listas, discos, cfg_listas)
+    sobran = quitar_repetidas(listas, discos, cfg_listas)          # N9.643
+    if sobran:
+        print(f"  listas de fin de año leídas por dos sitios, unidas: {sobran}")
     nombres_listas = ({n for por_clave in listas.values() if isinstance(por_clave, dict) for e in por_clave.values() if isinstance(e, dict) for n in e.get("listas") or []}
                       | {n for d in discos for n in d.get("listas_anuales") or []})
     reglas = (tax.get("reglas") or {})
@@ -241,8 +247,7 @@ def main():
         if anios_discos.get(anio, 0) >= 20:
             mejores[anio] = {"tipo": "discos", **({"corto": True} if anio_corto(salida, anio, actualizado, int((cfg_ranking or {}).get("anio") or 100)) else {})}
         elif listas.get(anio):
-            entradas = sorted(listas[anio].values(), key=lambda e: (-len(e["listas"]), e["artista"].lower()))
-            mejores[anio] = {"tipo": "listas", "lista": entradas[:150]}
+            mejores[anio] = {"tipo": "listas"}
     # La web carga primero un índice ligero (lo que necesitan la cuadrícula, los filtros y el orden)
     # y el detalle de la ficha (enlaces, fuentes, reseñas…) en un fichero por disco, solo al abrirlo.
     indice, fichas = [], {}
@@ -277,28 +282,19 @@ def main():
                       int((cfg_web.get("ficha_relacionados") or {}).get("mismo_artista", 20)), ids_con(salida, hoy_n, niv, "ficha_json"))
     buscador = ficheros_buscar(base, indice, cfg_web.get("buscar"))
     ficheros_nombres(base, salida, senales, famas, buscador["letras"])          # N9.491
-    fichero_sellos(base, indice, int(cfg_web.get("sellos_con_fotos", 300)))
+    p_si = comun.ruta(config["rutas"].get("sellos_info", "data/sellos_info.json"))
+    logos = ficheros_sellos(base, json.load(open(p_si, encoding="utf-8")) if os.path.exists(p_si) else {}, sellos, finales_de(cfg_sellos))      # N9.644
+    fichero_sellos(base, indice, int(cfg_web.get("sellos_con_fotos", 300)), logos)
     buscador["canciones"] = ficheros_canciones(base, salida, buscador["letras"], int((cfg_web.get("buscar") or {}).get("canciones_max", 400)))          # N9.563
     cuentas = ficheros_genero(base, indice)
     ficheros_top(base, indice, familias, [a for a, i in mejores.items() if i["tipo"] == "discos"], int((cfg_web.get("ranking_max") or {}).get("anio") or 100))
-    # "Lo mejor" de años solo con listas de fin de año: en su propio archivo, que la web pide al abrirlo (U6)
-    dir_mejores = _carpeta_nueva(base, "data/mejores")
-    for anio, info in mejores.items():
-        if info.get("lista") is not None:
-            with escribir(os.path.join(dir_mejores, f"{anio}.json")) as f:
-                json.dump(info["lista"], f, ensure_ascii=False, separators=(",", ":"))
-    # X28: las listas de fin de año completas, una por medio, con sus discos (se piden al desplegarlas)
+    # X28: las listas de fin de año completas, cada una en su fichero, y la suma de todas (N9.643)
     dir_listas = _carpeta_nueva(base, "data/listas")
-    for anio, entradas in listas.items():
-        por_lista = listas_con_foto(listas_por_medio(entradas), indice)
-        if por_lista:
-            with escribir(os.path.join(dir_listas, f"{anio}.json")) as f:
-                json.dump(por_lista, f, ensure_ascii=False, separators=(",", ":"))
-            mejores.setdefault(anio, {"tipo": "discos"})["n_listas"] = len(por_lista)
-    mejores_ligero = {a: {k: v for k, v in i.items() if k != "lista"} for a, i in mejores.items()}
+    for anio, n in ficheros_listas(dir_listas, listas, indice, cfg_listas).items():
+        mejores.setdefault(anio, {"tipo": "discos"})["n_listas"] = n
     with escribir(os.path.join(base, "data/discos.json")) as f:
-        json.dump({"esquema": ESQUEMA, "actualizado": actualizado, "familias": familias, "mejores": mejores_ligero,
-                   "cifras": {"fuentes": len(ids_fuentes), "listas": sum(i.get("n_listas", 0) for i in mejores_ligero.values())},
+        json.dump({"esquema": ESQUEMA, "actualizado": actualizado, "familias": familias, "mejores": mejores,
+                   "cifras": {"fuentes": len(ids_fuentes), "listas": sum(i.get("n_listas", 0) for i in mejores.values())},
                    "ponderacion": {"media": round(media_global, 2), "peso": peso_prior},
                    "imprescindible": cfg_web.get("imprescindible") or {"nota": 8.0, "resenas": 3},
                    "under_radar": cfg_web.get("under_radar") or {"resenas": 2, "fama_max": 31, "max": 8},

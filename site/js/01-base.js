@@ -22,7 +22,7 @@ const estado = { familia: "todas", subs: new Set(), desde: "", hasta: "", sello:
 
 // ------------------------------------------------------------ almacenamiento local (sin cuentas)
 // N9.102-4.3 (W3): vistas que se conservan al cambiar de sección o de artista (ver «ponerHTML»); «ver» sube cada vez que cambia algo que ellas pintan (lo guardado, los datos)
-const VISTAS = { ver: 0, nuevos: [], actual: null, pendiente: null, espera: false, parcial: false, guardadas: new Map(), MAX: 4, yPrevio: null, volverY: null };
+const VISTAS = { ver: 0, nuevos: [], actual: null, pendiente: null, espera: false, parcial: false, guardadas: new Map(), MAX: 6 };
 const local = {
   get(k, d) { try { const v = localStorage.getItem("nd:" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { VISTAS.ver++; try { localStorage.setItem("nd:" + k, JSON.stringify(v)); } catch (e) { /* modo privado */ } },
@@ -87,16 +87,26 @@ const sigoAlgo = () => misArtistas().size > 0 || Object.keys(SELLOS_SEGUIDOS).le
 const esMio = d => misArtistas().has(normArtista(d)) || sigueSello(d.sello);
 // N9.484: todos los filtros a cero, en un solo sitio. Antes cada botón borraba su propia lista a mano y a cada uno se le olvidaba alguno (Géneros, país, medio…)
 const sinFiltros = () => ({ familia: "todas", subs: new Set(), sello: "", q: "", destacados: false, notaMin: 0, conResenas: false, misArtistas: false, pais: "", medio: "",
-  generos: false, artista: "", tandas: 1 });
+  generos: false, artista: "", lista: "", listaClase: "", tandas: 1 });
 const fechasRecientes = () => ({ desde: restarMeses(HOY, 5), hasta: "" });
 // D1: la página del artista (todos sus discos, sin límite de fechas)
-// N9.598 (mensaje 507): accesos directos, iguales en el disco y en el artista: un botón por cada parte que tiene la página; lleva a ella
+// Las partes de un disco o de un artista (N9.598; N9.639, mensaje 545): pestañas que se quedan arriba al bajar, marcan en cuál se está y llevan a ella. No esconden nada: todo sigue
+// en la misma página, que se lee de seguido y donde «buscar en la página» lo encuentra
 function ponerSaltos(raiz, partes) {
   const nav = $(".saltos", raiz); if (!nav) return;
-  const hay = partes.map(([sel, texto]) => [$(sel, raiz), texto]).filter(([x]) => x && x.textContent.trim());
-  nav.replaceChildren(...hay.map(([x, texto]) => { const b = document.createElement("button"); b.className = "chip chip-sm"; b.textContent = texto;
-    b.onclick = () => { x.scrollIntoView({ block: "start" }); x.tabIndex = -1; x.focus({ preventScroll: true }); }; return b; }));
+  const barra = raiz.id === "ficha" ? $(".f-barra", raiz) : EN_MOVIL.matches ? $("#paginaBarra") : $(".cab");
+  raiz.style.setProperty("--tope", `${barra?.offsetHeight || 0}px`);
+  const hay = partes.filter(([sel]) => $(sel, raiz)?.textContent.trim());      // se busca cada vez: «Parecidos» se vuelve a escribir cuando llega el año entero, y la pestaña se quedaba apuntando a lo de antes
+  nav.replaceChildren(...hay.map(([sel, texto]) => { const b = document.createElement("button"); b.textContent = texto;
+    b.onclick = () => { const x = $(sel, raiz); if (!x) return; x.scrollIntoView({ block: "start" }); x.tabIndex = -1; x.focus({ preventScroll: true }); }; return b; }));
+  nav.marcar = () => {      // la última que ha pasado del tercio de arriba de la pantalla
+    let mejor = -1, alto = -Infinity; hay.forEach(([sel], k) => { const y = $(sel, raiz)?.getBoundingClientRect().top ?? Infinity; if (y < innerHeight * .34 && y > alto) { alto = y; mejor = k; } });
+    [...nav.children].forEach((b, k) => { const si = k === mejor; if (si === b.hasAttribute("aria-current")) return;
+      if (si) { b.setAttribute("aria-current", "true"); nav.scrollTo({ left: b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2 }); } else { b.removeAttribute("aria-current"); if (mejor < 0) nav.scrollTo({ left: 0 }); } }); };      // de vuelta arriba del todo, otra vez desde la primera
+  nav.marcar(); PESTANAS.add(nav);
 }
+const PESTANAS = new Set();      // las que hay puestas (disco y artista): buscarlas por la página en cada fotograma frenaba la bajada de una lista larga
+{ let tic = 0; addEventListener("scroll", () => { if (PESTANAS.size) tic ||= requestAnimationFrame(() => { tic = 0; for (const n of PESTANAS) if (n.isConnected) n.marcar(); else PESTANAS.delete(n); }); }, { passive: true, capture: true }); }
 let FOCO_NOMBRE = false;
 // N9.471 (D7): los títulos, artistas y citas están en inglés; en la web en español se marcan para que el lector de pantalla los pronuncie bien
 const LE = () => LANG === "en" ? "" : ' lang="en"';
@@ -108,68 +118,110 @@ function focoEncabezado() {
   if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
   h.focus({ preventScroll: true });
 }
-// N9.94 (F7): el cambio de pantalla (sección, artista, «atrás») es un fundido de 140 ms en lugar de un corte; sin navegador compatible, con «menos movimiento» o
-// se hace al instante.
-// El navegador hace el cambio cuando ha preparado el fundido, y en un móvil lento tarda: si antes llega otro paso, el que esperaba se termina primero (N9.616:
-// con dos «atrás» seguidos el segundo encontraba abierta la ficha que se estaba cerrando y se perdía)
-let CAMBIO_PENDIENTE = null;
-const terminarCambio = () => CAMBIO_PENDIENTE?.();
-function conTransicion(fn) {
-  terminarCambio();
-  const ok = document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!ok) { fn(); return; }
-  const cambio = CAMBIO_PENDIENTE = () => { if (CAMBIO_PENDIENTE === cambio) { CAMBIO_PENDIENTE = null; fn(); } };
-  try { document.startViewTransition(cambio).ready.catch(() => {}); }      // si otra la adelanta, el navegador la salta y avisa con un rechazo: no es un error
-  catch (e) { cambio(); }
+// ------------------------------------------------------------ navegación (N9.636, mensajes 545 y 546; docs/web.md)
+// Una pantalla es el `estado` (qué se ve) y su sitio (por dónde iba). Todo cambio pasa por aquí: `nuevoPaso()`, se cambia `estado` y `mostrar()`.
+//  - Hacia dentro (lista → disco → otro disco → artista…): cada nivel es un paso del historial con su número (`history.state.paso`) y su sitio. «←» y la flecha del móvil
+//    deshacen uno y dejan la pantalla donde estaba. Antes el sitio iba con el tipo de pantalla, no con el paso: unas pantallas se lo pisaban a otras.
+//  - Hacia los lados (el menú): cada sección guarda su lista, con sus filtros y su sitio, y no pasa filtros a las demás. Tocar la sección en la que ya se está vuelve a
+//    su lista y, si ya se está en ella, sube arriba; no deja pasos repetidos.
+// El cambio es un corte, sin fundido: mientras dura un fundido el navegador no atiende las pulsaciones, y el menú «no funcionaba» al tocarlo seguido.
+history.scrollRestoration = "manual";
+const NAV = { paso: history.state?.paso || 0, sec: history.state?.sec || "", ultimo: history.state?.paso || 0, sitios: {}, listas: {}, nuevo: false, busca: false, sitio: null, bajo: null, volviendo: 0 };
+try { const g = JSON.parse(sessionStorage.getItem("nd:nav")); if (g) Object.assign(NAV, { sitios: g.sitios, listas: g.listas, ultimo: Math.max(NAV.ultimo, g.ultimo) }); } catch (e) { /* modo privado: no recuerda al recargar */ }
+NAV.paso ||= ++NAV.ultimo;      // se numeran desde el 1
+const guardarNav = () => { apuntarSitio(); try { sessionStorage.setItem("nd:nav", JSON.stringify({ sitios: NAV.sitios, listas: NAV.listas, ultimo: NAV.ultimo })); } catch (e) { /* modo privado */ } };
+let PASOS = history.state?.app || 0;      // pasos propios por detrás: si no hay ninguno, «←» lleva a la sección en lugar de salir de la web
+const estadoPaso = extra => ({ app: PASOS, paso: NAV.paso, sec: NAV.sec, ...extra });
+
+// Por dónde va la pantalla: su altura y el disco que asoma, por si al volver algo de encima mide distinto
+function sitioActual() {
+  if (NAV.sitio) return NAV.sitio;      // aún se está colocando
+  if ($("#ficha").open) return { ...NAV.bajo, ficha: Math.round($("#ficha").scrollTop) };
+  const s = { y: Math.round(scrollY), tandas: estado.tandas }; if (!s.y) return s;
+  for (let y = 70; y < innerHeight - 80; y += 45) for (const x of [.25, .6]) {
+    const c = document.elementFromPoint(innerWidth * x, y)?.closest("#contenido [data-id]");
+    if (c) return { ...s, id: c.dataset.id, top: Math.round(c.getBoundingClientRect().top) };
+  }
+  return s;
 }
-function irArtista(nombre) {
-  nuevoPaso();
-  Object.assign(estado, sinFiltros(), { desde: "", hasta: "", milista: false, orden: "fecha", artista: nombre,
-    discoTipo: "", discoOrden: "nuevo", discoQ: "", discografiaEntera: "" });
-  FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
-  conTransicion(() => { VISTAS.volverY = null; actualizar(); window.scrollTo({ top: VISTAS.volverY ?? 0 }); });
+function apuntarSitio() {
+  if (NAV.nuevo || !DATOS) return;      // ya se apuntó al salir, o aún no hay nada que apuntar
+  const s = NAV.sitios[NAV.paso] = sitioActual(); delete NAV.sitios[NAV.paso - 100];
+  if (!paginaActual()) NAV.listas[seccionActual()] = { url: urlEstado(), sitio: { ...s, ficha: 0 } };
 }
-// ------------------------------------------------------------ W9: secciones y páginas (docs/web.md)
-// Novedades · Lo mejor · Próximos · Mi música, en una barra siempre a la vista (X1); cada cambio de sección o de
-// página deja un paso en el historial, para que «Atrás» vuelva a donde se estaba (X6).
-const seccionActual = () => estado.generos ? "explorar" : estado.milista ? "mia" : estado.orden === "mejor" ? "mejor" : estado.orden === "calendario" ? "proximos" : "novedades";
-// Pasos propios en el historial: «←» vuelve a donde vuelve la flecha del móvil, y a Novedades solo si no hay a dónde volver. Van guardados en cada paso: antes
-// escribirURL los borraba, y tras volver una vez o recargar «←» llevaba a Novedades y la del móvil a la pantalla anterior (mensaje 520, N9.616)
-let PASOS = history.state?.app || 0;
+// Coloca la pantalla recién pintada. Si le faltan datos se queda pendiente y se coloca al llegar, salvo que la persona ya la haya movido
+function ponerSitio() {
+  const s = NAV.sitio; if (!s) return;
+  if (!s.y) { NAV.sitio = null; scrollTo(0, 0); return; }
+  if (Math.abs(scrollY - s.y) > 1) scrollTo(0, s.y);
+  const cs = s.id ? [...document.querySelectorAll(`#contenido [data-id="${CSS.escape(s.id)}"]`)].map(c => c.getBoundingClientRect().top - s.top) : [];
+  const dif = cs.sort((a, b) => Math.abs(a) - Math.abs(b))[0] || 0; if (Math.abs(dif) > 1) scrollBy(0, dif);
+  if (cs.length || VISTAS.actual?.ok) NAV.sitio = null;
+}
+for (const ev of ["wheel", "touchmove", "keydown"]) addEventListener(ev, () => { if (DATOS) NAV.sitio = null; }, { passive: true, capture: true });
+// La única puerta para cambiar de pantalla: arriba del todo si es nueva, en su sitio si se vuelve
+function mostrar(sitio) { NAV.sitio = sitio?.y ? sitio : { y: 0 }; estado.tandas = sitio?.tandas || 1; actualizar(); }
+
 // Lo que se va escribiendo en el buscador tiene su paso; al elegir una sugerencia, la página elegida ocupa ese mismo paso: «atrás» vuelve a donde se empezó a buscar,
 // no a una lista de resultados que nadie abrió (N9.616)
 let SUSTITUYE_PASO = false;
-function nuevoPaso() { VISTAS.yPrevio = scrollY;      // la pantalla que se deja recuerda por dónde iba (N9.102-4.3: a veces se pinta después, cuando ya se ha subido)
-  clearTimeout(TEMP_Q); ESCRIBIENDO = false;
-  if (SUSTITUYE_PASO) { SUSTITUYE_PASO = false; history.replaceState({ app: PASOS }, "", location.pathname + location.search); return; }
-  history.pushState({ app: ++PASOS }, "", location.pathname + location.search); }
+function nuevoPaso() { apuntarSitio(); clearTimeout(TEMP_Q); ESCRIBIENDO = false; NAV.sitio = null; NAV.nuevo = true; }      // el paso se escribe con su dirección, en escribirURL()
+function escribirURL() {
+  if (!paginaActual()) NAV.sec = seccionActual(); else NAV.sec ||= estado.lista ? "mejor" : estado.artista || estado.q ? "novedades" : "explorar";      // de qué sección cuelga lo que se ve
+  if (VOLVIENDO_CAPA || VOLVIENDO) return;      // se está volviendo: se escribe al llegar (popstate)
+  const url = urlEstado(), extra = NAV.busca ? { busca: true } : {}; NAV.busca = false;
+  if (!NAV.nuevo) { history.replaceState({ ...history.state, ...estadoPaso(extra) }, "", url + location.hash); return; }
+  NAV.nuevo = false;
+  const igual = !location.hash && new URL(url, location.href).search === location.search;      // se ha elegido lo que ya había: no es otra pantalla
+  if (SUSTITUYE_PASO || igual) { SUSTITUYE_PASO = false; history.replaceState(estadoPaso(extra), "", url); return; }
+  PASOS++; NAV.paso = ++NAV.ultimo; history.pushState(estadoPaso(extra), "", url);
+}
+// «←»: un nivel hacia atrás, y uno solo aunque se toque dos veces seguidas
+function atras() {
+  if (Date.now() - NAV.volviendo < 400) return;
+  NAV.volviendo = Date.now(); history.back();
+}
 // Una hoja abierta encima (Filtros, la leyenda, la foto ampliada) es una pantalla más: «atrás» la cierra y deja debajo lo que había (N9.616; antes se salía del listado)
 let CAPA = null;
-function abrirCapa(cerrar) { CAPA = { cerrar, url: location.href }; history.pushState({ ...history.state, app: PASOS, capa: true }, "", location.href); }
+function abrirCapa(cerrar) { apuntarSitio(); CAPA = { cerrar, url: location.href }; const { ficha } = history.state || {}; NAV.paso = ++NAV.ultimo; history.pushState(estadoPaso({ ficha, capa: true }), "", location.href); }
 // Se cierra con su botón: si dentro no cambió nada, su paso se deshace; si se eligió algún filtro, queda como una pantalla nueva y «atrás» vuelve a la de antes de elegirlo
 function dejarCapa() {
   if (!CAPA) return;
   const { url } = CAPA; CAPA = null;
   if (!history.state?.capa) return;
-  if (location.href === url) { VOLVIENDO_CAPA = true; history.back(); } else history.replaceState({ app: ++PASOS }, "", location.href);
+  if (location.href === url) { VOLVIENDO_CAPA = true; history.back(); } else { PASOS++; history.replaceState(estadoPaso(), "", location.href); }
 }
 let VOLVIENDO_CAPA = false;
 const pasoFiltro = () => { if (!CAPA) nuevoPaso(); };      // cada filtro u orden elegido fuera de una hoja es una pantalla: «atrás» lo deshace
-function irSeccion(s) {
-  if ($("#ficha").open) { FICHA_EN_HISTORIAL = false; $("#ficha").close(); }
-  nuevoPaso(); FOCO_SECCION = true;
-  // N9.484: Mi música se abre entera (un filtro de otra pantalla la dejaba en «Aún no has guardado discos») y Próximos sin el rango de fechas («30 días» lo dejaba vacío)
-  Object.assign(estado, s === "mia" ? sinFiltros() : { artista: "", q: "", generos: false, tandas: 1, destacados: false, vistaProx: "", mesCal: "", diaCal: "" }, { milista: s === "mia" }, s === "proximos" || s === "mia" ? fechasRecientes() : {});      // N9.116
-  if (s === "explorar") Object.assign(estado, sinFiltros(), { generos: "1", orden: "fecha" });
-  if (s === "mejor") { estado.orden = "mejor"; if (!estado.anio) estado.anio = anioPorDefecto(); }
-  else if (s === "proximos") estado.orden = "calendario";
-  else if (estado.orden === "mejor" || estado.orden === "calendario") estado.orden = "fecha";
-  if (s === "novedades" && !estado.desde) estado.desde = restarMeses(HOY, 5);
-  conTransicion(() => { VISTAS.volverY = null; actualizar(); window.scrollTo({ top: VISTAS.volverY ?? 0 }); });
+
+function irArtista(nombre) {
+  nuevoPaso();
+  Object.assign(estado, sinFiltros(), { desde: "", hasta: "", milista: false, orden: "fecha", artista: nombre,
+    discoTipo: "", discoOrden: "nuevo", discoQ: "", discografiaEntera: "" });
+  FOCO_NOMBRE = true;           // N9.88 (A1): al entrar, el foco va al nombre del artista
+  mostrar();
 }
+const seccionActual = () => estado.generos ? "explorar" : estado.milista ? "mia" : estado.orden === "mejor" ? "mejor" : estado.orden === "calendario" ? "proximos" : "novedades";
+const PROPIO = { novedades: {}, mejor: { orden: "mejor" }, proximos: { orden: "calendario" }, mia: { milista: true }, explorar: { generos: "1" } };
+// Una sección del menú, como se dejó; con `cambios`, desde cero y con eso puesto
+function irSeccion(s, cambios) {
+  const dlg = $("#ficha"), enSuLista = !cambios && seccionActual() === s && !paginaActual();
+  if (enSuLista && dlg.open) return cerrarFicha();
+  if (enSuLista) { NAV.sitio = null; scrollTo(0, 0); return; }
+  nuevoPaso(); FOCO_SECCION = true;
+  if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }
+  const lista = !cambios && NAV.listas[s], lang = estado.lang;
+  leerURL(lista ? lista.url : ""); estado.lang = lang; RANGO_PREVIO = null;
+  if (!lista) Object.assign(estado, PROPIO[s], cambios);
+  if (s === "mejor" && !DATOS.mejores?.[estado.anio]) estado.anio = anioPorDefecto();
+  mostrar(lista?.sitio);
+}
+// N9.643: las listas de fin de año, dentro de «Lo mejor»: la elegida, o las de un año del que solo hay listas
+const enListas = () => seccionActual() === "mejor" && !estado.artista && (estado.periodo === "listas" || DATOS.mejores?.[estado.anio]?.tipo === "listas");
 // Lo que se abre como una página, con «←» y su nombre en la cabecera: un artista, un género, un sello y, en el móvil, una búsqueda (N9.613, N9.616)
 function paginaActual() {
   if (estado.artista) return ["artista", estado.artista];
+  if (estado.lista && enListas()) return ["lista", tituloLista()];
   if (estado.generos || estado.milista || estado.orden === "mejor" || estado.orden === "calendario") return null;
   if (estado.q) return EN_MOVIL.matches ? ["q", `«${estado.q}»`] : null;
   if (estado.familia !== "todas") return null;
@@ -179,13 +231,12 @@ function paginaActual() {
 }
 const tituloPagina = () => paginaActual()?.[1] || "";
 function pintarSecciones() {
-  const s = seccionActual(), marcada = /^(sello|sub:)/.test(paginaActual()?.[0] || "") ? "explorar" : s;      // un género y un sello cuelgan de Explorar
-  document.querySelectorAll("#secciones [data-destino]").forEach(b => {
-    if (b.dataset.destino === marcada && !estado.artista) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  const s = seccionActual();
+  document.querySelectorAll(".secciones [data-destino]").forEach(b => { if (b.dataset.destino === NAV.sec) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });      // también en un disco o un artista: la sección de la que cuelgan
   // el artista es una página: barra con «←» y su nombre en lugar de familias, fechas y filtros aplicados (X4)
   const pagina = !!estado.artista, titulo = tituloPagina();      // N9.616: los índices y un sello también son páginas, y no tenían «←»
   $("#paginaBarra").hidden = !titulo;
-  $("#abrirFiltros").hidden = !!titulo || !!estado.generos; $("#filtrosPagina").hidden = pagina;          // en la página del artista los filtros no hacen nada
+  $("#abrirFiltros").hidden = !!titulo || !!estado.generos || enListas(); $("#filtrosPagina").hidden = pagina || enListas();          // en la página del artista los filtros no hacen nada
   $("#familias").hidden = !!titulo || !!estado.generos || (s === "mia" && !Object.keys(MI_LISTA).length); if (titulo) $("#rapidos").hidden = true;
   if (titulo) $("#tituloPagina").textContent = titulo;
   if (document.activeElement !== $("#q")) $(".cab").classList.remove("buscando");      // mientras se escribe, el campo sigue abierto

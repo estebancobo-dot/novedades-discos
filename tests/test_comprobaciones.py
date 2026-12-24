@@ -75,6 +75,8 @@ CASOS = {     # comprobación: (datos buenos, datos malos, estado que debe dar c
     "origen_artistas": ({"data/artistas.json": {"m1": ARTISTA}}, {"discos": varios(2), "data/artistas.json": {"m1": ARTISTA}}, "fallo"),
     "discografia_artistas": ({"data/artistas.json": {"m1": ARTISTA}}, {"discos": varios(2), "data/artistas.json": {"m1": ARTISTA}}, "fallo"),
     "fama_cobertura": ({"data/fama_artistas.json": {"lb": {"m1": 5}}}, {"data/fama_artistas.json": {"lb": {"m7": 5}}}, "fallo"),
+    "fichas_sellos": ({"discos": [D(1, sello="Sub Pop", mbid="r1")], "data/sellos.yaml": "finales: [Records]", "data/sellos_info.json": {"subpop": {"pais": "US"}}},
+                      {"discos": [D(1, sello="Sub Pop", mbid="r1")], "data/sellos.yaml": "finales: [Records]", "data/sellos_info.json": {"subpop": {"pais": "US", "logo": {"u": "img/sellos/no-esta.svg"}}}}, "fallo"),
     # --- reglas
     "familias_presentes": ({"discos": [D(1), D(2, familias=["rock"])], "umb": {"discos_min_por_familia": 1}}, {"umb": {"discos_min_por_familia": 1}}, "fallo"),
     "descartes_con_resenas": ({"descartados": [{"artista": "A", "titulo": "T", "motivo": "idioma", "fuentes": ["f1", "f2"]}]},
@@ -168,7 +170,7 @@ CASOS = {     # comprobación: (datos buenos, datos malos, estado que debe dar c
 }
 SIN_DATOS = ["cobertura_campos", "cobertura_portadas", "enlace_directo", "pruebas_por_fuente", "resenas_discos_conocidos", "resenas_por_mes", "modelo_de_datos", "sellos_revisados",
              "taxonomia_util", "coherencia_fuentes", "generos_apoyados", "famosos_presentes", "reseñas_con_frase", "resumen_corto", "nombres_de_medios", "fuentes_estado", "acierto_por_fuente",
-             "datos_al_dia", "origen_artistas", "discografia_artistas", "fama_cobertura", "popularidad_discos", "acuerdo_wikipedia", "rendimiento_movil", "metricas_por_fuente_guardadas"]
+             "datos_al_dia", "origen_artistas", "discografia_artistas", "fama_cobertura", "fichas_sellos", "popularidad_discos", "acuerdo_wikipedia", "rendimiento_movil", "metricas_por_fuente_guardadas"]
 
 
 @pytest.fixture

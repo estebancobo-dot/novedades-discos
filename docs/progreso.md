@@ -7,18 +7,15 @@
 N9.562 (cuando el usuario dé la web por terminada) y las seis decisiones suyas. La fase siguiente revisa **todo** uno a uno, sin muestras al azar.
 
 **Mensaje 524 (23-dic):** no había modelo escrito. Ahora `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
-**Rediseño (mensajes 517 a 531):** el primero (23-dic, 17:49 UTC) **no lo aceptó el usuario** (mensaje 530: «casi igual que antes»; 531: faltaba comparar cada pantalla). El segundo sale de una comparativa medida (N9.634, `docs/web.md`): disco grande y filas que se deslizan, cuatro estilos a la vista (N9.630), sellos con portadas (N9.631), fecha y aviso de versión (N9.632) y fotos antes que datos (N9.633). **N9.629 a N9.634 siguen abiertas hasta que el usuario diga que lo acepta**, y la carga de datos, parada.
+**Rediseño (mensajes 517 a 545):** el usuario no ha aceptado ninguno de los dos. N9.629 a N9.634 siguen abiertas hasta que lo diga.
 Publicadas y comprobadas en vivo el 23-dic: fotos enteras y las dos flechas de volver iguales (N9.612, N9.616).
 **Noche del 23 al 24-dic (mensaje 542: seguir solo hasta la mañana):** revisión línea a línea de la web (N9.635), una sola reserva de fotos para todas las pantallas (`02-portadas.js`), y el rediseño por página: género, sello, artista y ficha con la misma cabecera
 (foto, nombre y datos), lo mejor de cada uno primero, semana y mes con flechas, buscador con artistas y sellos, y cada estilo coloca los discos a su manera. Prueba nueva `tests/e2e/huecos.cjs`: baja por las 18 pantallas a tres velocidades, en cada subida y en la web publicada.
-Listas largas (24-dic): `enTrozos`/`medirTrozos` en `02-portadas.js` las escriben en trozos que el navegador no dibuja si están lejos; `huecos.cjs --solo larga` lo mide con 1.500 discos. Comparación con Preact, Svelte y TanStack en `docs/web.md`: no compensa cambiar.
 Trampa: las capturas de `aspecto` se renuevan sin nada más corriendo en la máquina; una renovada con carga salió con un punto de diferencia y habría fallado en GitHub.
-**Publicado el 24-dic a las 03:57 UTC y comprobado en vivo**: rediseño, fotos (0 % vacías en las 18 pantallas) y listas largas. N9.629 a N9.635 esperan solo a que el usuario lo acepte; no hacer más carga de datos hasta entonces.
+**Mensajes 545 y 546 (24-dic): el rediseño NO está aceptado** («hay muchos fallos todavía»). Rehecho: navegación (N9.636), fotos al bajar mucho rato (N9.637), controles (N9.638), pestañas de disco y artista (N9.639) y Tidal (N9.640); explicado en `docs/web.md`, «Pantallas». Mi fallo: las pruebas medían
+tramos cortos; ahora `paseo.spec.cjs` pasea largo y `huecos.cjs` baja 20 s seguidos. **Publicado a las 06:39 UTC y comprobado en vivo**; el rediseño (N9.629 a N9.634) espera a que el usuario lo acepte. Carga `incremental` 51514912101 terminada: 18.643 discos (+253). Medida de las pruebas de Python (N9.626): 65 %.
+**Mensaje 547 (24-dic):** disco y artista rehechos con las mismas piezas (N9.641, N9.642); siguen, en este orden: listas de fin de año (N9.643, hecho), sellos (N9.644: página hecha; faltan sus datos: al publicar se lanza la fase `sellos` en GitHub con `inputs[fases]=sellos` y `ref=main`), qué enseña cada vista (N9.645, hecho). Mensajes 550 y 552: solo los años configurados; lo antiguo del artista, detrás de un botón (N9.647, para otra fase).
 
-**Hecho hoy:** repaso de todos los ficheros de código, configuración, procesos, documentos y pruebas (`data/revision_ficheros.yaml`); de 664 tareas abiertas a 45, cada una decidida con su motivo
-(`data/tareas_cerradas.yaml`); documentos rehechos.
-
-**En la web:** publicado el 22-dic el arreglo del parpadeo al recargar y del salto de la portada de la ficha. **Las fotos no están arregladas en todas las pantallas**: es el bloque 1.
 **No subir nada a `portadas-2025` ni `portadas-2026` mientras copian**: su guardado final fallaría.
 Trampa: lo que llame la primera pintada no puede vivir en `09-novedades-artistas.js`, que a veces llega después de los datos (X309).
 **En `main` desde la tarde del 22-dic, se ve tras la próxima carga**: revistas bien leídas y repetidos (N9.574), Deezer por el enlace exacto (N9.103-2.9), la API de WordPress (N9.402), una carga
@@ -31,7 +28,6 @@ También el 23-dic: frases de reseña de Glide, Line of Best Fit, Louder Than Wa
 Fuera del catálogo desde el 23-dic: EP que su propia reseña llama así (14) y recopilatorios, maquetas y bandas sonoras que MusicBrainz no conoce (37, `titulo_recopilatorio`); y 25 discos que salían dos veces, unidos (`consolidar._misma_salida`).
 **Tarde del 23-dic (mensaje 515: seguir solo; el usuario no mira el móvil):** borradas 15.362 fotos sin uso de `datos` y comprobado en vivo; acceso a idioma y tema desde Filtros (N9.605); comparación con lo que existe hoy, terminada (N9.600); `validar.py`, `enriquecer.py` y `recoger.py` partidos por temas (`scraper/validar/`, `servicios/` y `recogida/`, N9.599; en las pruebas de validar se cambia una función con `en_validar`). Copias de revista a 600 px: 251 de 479; las demás, cuando Bandcamp y Americana Highways dejen (contestan 403: se para, no se insiste). Discos de «Various Artists» con género prestado y «Suno AI», fuera en el próximo recálculo (N9.609).
 **Mensaje 506 (23-dic)**: el usuario vio en su móvil recarga con parpadeo, portadas borrosas, huecos, un recuadro y discos del artista mezclados. Las pruebas no lo miraban: ahora sí (`recarga.spec.cjs`, N9.595; huecos N9.111; portadas que faltan o son pequeñas N9.596).
-**Publicada el 23-dic a las 10:24 UTC**: cabecera en dos filas (N9.597), disco y artista iguales con accesos directos (N9.598), recarga y fotos (N9.595), y los datos releídos: 18.394 discos y 16.809 reseñas (N9.584). Comprobada en la web real.
 **Publicada el 23-dic a las 07:36 UTC** con permiso del usuario (`aceptar_menos`, una vez). Desde el mensaje 505 un año futuro que baja solo avisa; los años ya llegados siguen parando la publicación.
 Un «1 de enero» de MusicBrainz suele significar «este año» (N9.593): no fiarse de esa fecha.
 Trampa: la carga instala las librerías después de traer el código de `main`; antes usaba la lista vieja de `datos` y se caía con una librería nueva.
@@ -70,7 +66,7 @@ Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida 
 - Apagadas porque no daban discos: Holler (parada), Country Universe, Bluegrass Today, Blabbermouth, Punk Rock Theory y Folk and Tumble (dominio suspendido).
 - Fallan en cada carga: PopMatters (406) y Beats Per Minute (0 discos); su lista anual da 404.
 - iTunes respondió 403 (quitado el 22-dic) y Wikidata 429 al ir deprisa. Tidal bloquea que se compruebe su búsqueda.
-- No se usan: Spotify (su API útil pide cuenta de pago), los filtros de New Music Tracker (robots.txt), ReccoBeats (catálogo hasta 2024) y Wikimedia Commons.
+- No se usan: Spotify (su API útil pide cuenta de pago), los filtros de New Music Tracker (robots.txt), y ReccoBeats (catálogo hasta 2024). De Wikimedia Commons, solo logotipos de sellos (N9.644).
 
 ## Trampas de los datos
 - Una carga «en verde» no dice que cada revista haya traído algo: mirar en su registro la línea de cada fuente y `frescura_fuente` (23-dic: Pause & Play cambió de página el 13-nov y salía «ok»; Bandcamp Daily solo descansa en Navidad).
