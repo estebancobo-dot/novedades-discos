@@ -78,7 +78,7 @@ test('al salir de la portada no se vuelve a pedir ninguna foto', async ({ page }
   await page.evaluate(() => guardarFoto()); await page.waitForTimeout(500); expect(pedidas).toEqual([]); expect(await page.evaluate(() => localStorage.getItem('nd:foto')?.length)).toBeGreaterThan(1000);
 });
 
-test('guardar un disco desde una lista larga solo pone su marca: ni una tarjeta se rehace, y al quitarlo desaparece', async ({ page }) => {
+test('una lista larga no se rehace al guardar un disco: solo sale su marca: ni una tarjeta se rehace, y al quitarlo desaparece', async ({ page }) => {
   await preparar(page); await page.goto('./?familia=country'); await lista(page); await bajar(page, 4000); const antes = await sitio(page);
   await page.evaluate(() => { window.VIEJAS = [...document.querySelectorAll('#contenido .tarjeta')]; }); const marcas = page.locator('#contenido .lista-badge');
   for (const cuantas of [1, 0]) {
