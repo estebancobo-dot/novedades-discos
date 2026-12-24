@@ -987,10 +987,34 @@
    "cache_nuevos": 0
   },
   "portadas": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-24T14:59:47+00:00",
-   "segundos": 0,
-   "estimado_seg": 10
+   "segundos": 117,
+   "estimado_seg": 10,
+   "fin": "2026-12-24T15:01:47+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 1070.0,
+   "servicios": {
+    "estebancobo-dot.github.io": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 8104,
+     "bytes": 1377471,
+     "hallados": 4
+    },
+    "f4.bcbits.com": {
+     "red": 53,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    }
+   },
+   "peticiones": 57,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
@@ -1378,6 +1402,23 @@
    "ms": 20104,
    "bytes": 1289,
    "hallados": 9
+  },
+  "estebancobo-dot.github.io": {
+   "red": 4,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 8104,
+   "bytes": 1377471,
+   "hallados": 4
+  },
+  "f4.bcbits.com": {
+   "red": 53,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
   }
  }
 }
