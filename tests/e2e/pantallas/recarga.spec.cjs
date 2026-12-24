@@ -73,3 +73,17 @@ test('los títulos de la portada ocupan una línea, con la letra propia y con la
     altos.push(...await p.evaluate(() => [...document.querySelectorAll('#contenido > section > h2:not(.barra-lista)')].map(h => [h.innerText, Math.round(h.getBoundingClientRect().height)]))); await c.close(); }
   expect(altos.length).toBeGreaterThan(8); const una = Math.min(...altos.map(a => a[1])); expect(altos.filter(a => a[1] > una + 4)).toEqual([]);
 });
+
+// Mensaje 559: en la página del disco, al recargar, desaparecían las flechas si se había abierto desde un artista o una búsqueda (su lista se pinta después que la ficha)
+for (const [desde, ruta] of [['un género', './?familia=country'], ['un artista', './?artista=Metallica'], ['una búsqueda', './?q=love'], ['la portada', './']])
+  test(`la página de un disco abierto desde ${desde} es la misma al recargar, al volver de otra pantalla y con «atrás» tras recargar`, async ({ page }) => {
+    const tarjetas = page.locator('#contenido .tarjeta[data-id]'), abierta = async id => { await expect(page.locator('#ficha[open]:not([aria-busy])')).toBeVisible(); if (id) await expect.poll(disco).toBe(id); };
+    const disco = () => page.evaluate(() => FICHA_ABIERTA), flechas = () => page.evaluate(() => [...document.querySelectorAll('#fAnterior, #fSiguiente')].map(b => !b.disabled));
+    await page.goto(ruta); await expect(tarjetas.nth(1)).toBeVisible(); await expect(page.locator('.previa')).toHaveCount(0); await page.waitForLoadState('networkidle');
+    await tarjetas.nth(0).click(); await abierta(); const uno = await disco(), enUno = await flechas(); expect(enUno).toHaveLength(2); expect(enUno[1]).toBe(true);
+    await page.reload(); await abierta(uno); expect(await flechas()).toEqual(enUno);
+    await page.locator('#fSiguiente').click(); await expect.poll(disco).not.toBe(uno); await abierta(); const dos = await disco(), enDos = await flechas();
+    await page.locator('#fichaArtista').click(); await expect(page.locator('#ficha')).toBeHidden(); await expect(page.locator('.a-nombre')).toBeVisible();
+    await page.reload(); await expect(page.locator('.a-nombre')).toBeVisible(); await page[/artista=/.test(ruta) ? 'goForward' : 'goBack'](); await abierta(dos); expect(await flechas()).toEqual(enDos);      // desde su propio artista, tocar el nombre cierra el disco
+    await page.locator('#fAnterior').click(); await abierta(uno);
+  });

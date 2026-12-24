@@ -326,7 +326,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     if (estado.orden === "mejor" && !DATOS.mejores?.[estado.anio]) estado.anio = anioPorDefecto();   // enlace sin año (o con uno sin datos)
 
     eventos(); NAV.sitio = NAV.sitios[NAV.paso] || null; if (NAV.sitio) estado.tandas = NAV.sitio.tandas || 1;      // al recargar, por donde iba
-    const alto = NAV.sitio?.ficha || 0; actualizar();
+    const { sitio } = NAV; actualizar();
     vigilarVersion();
     if (typeof iniciarNovedadesArtistas === "function") iniciarNovedadesArtistas();      // N9.118 / N9.106-C11 (09-novedades-artistas.js)
     // N9.482: el año entero (722 KB) ya no se baja «por si acaso» al bajar por la lista: competía con las portadas justo al hacer scroll, y en iPhone siempre
@@ -337,7 +337,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     if (m) {
       if (history.state?.ficha) FICHA_EN_HISTORIAL = true;      // se recarga con el disco abierto: su paso ya existe
       else history.replaceState(estadoPaso(), "", location.pathname + location.search);      // enlace a un disco: debajo queda la portada, para que «atrás» cierre la ficha y no la web
-      abrirFicha(decodeURIComponent(m[1]), { alto });
+      abrirFicha(decodeURIComponent(m[1]), { sitio });
     }
     addEventListener("popstate", e => {
       const deHoja = VOLVIENDO_CAPA, vuelta = VOLVIENDO; VOLVIENDO_CAPA = VOLVIENDO = false; NAV.volviendo = 0;
@@ -353,7 +353,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       const antes = urlEstado(); leerURL(); RANGO_PREVIO = null;      // N9.578: al volver, la dirección manda: sin esto, otras fechas apagaban «Destacados»
       const igual = urlEstado() === antes && $("#contenido").childElementCount && !$("#contenido[aria-busy]") && VISTAS.actual?.ok, sitio = NAV.sitios[NAV.paso];
       $("#q").value = estado.q; if (igual) pintarSecciones(); else mostrar(sitio);
-      if (disco && !(dlg.open && FICHA_ABIERTA === disco)) { FICHA_EN_HISTORIAL = true; abrirFicha(disco, { alto: sitio?.ficha || 0 }); }
+      if (disco && !(dlg.open && FICHA_ABIERTA === disco)) { FICHA_EN_HISTORIAL = true; abrirFicha(disco, { sitio }); }
     });
     // un enlace a otro disco abierto con la web ya cargada (misma pestaña) también abre su ficha
     addEventListener("hashchange", () => {

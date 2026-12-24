@@ -312,9 +312,11 @@ function abrirEsqueleto(dlg, id, d) {
   pasoFicha(id);
 }
 const unFotograma = () => new Promise(r => { const t = setTimeout(r, 120); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); r(); }, 0)); });
-// `nivel`: se abre desde otro disco y «atrás» vuelve a él; `alto`: por dónde se iba leyendo, al volver
-async function abrirFicha(id, { nivel = false, alto = 0 } = {}) {
-  const dlg = $("#ficha"); nivel &&= dlg.open && FICHA_EN_HISTORIAL;
+// Los discos por los que pasan las flechas, para guardarlos con el sitio (cien a cada lado: hasta cien pasos se guardan al recargar)
+function vecinosFicha() { const i = NAV_FICHA.indexOf(FICHA_ABIERTA); return i < 0 ? undefined : NAV_FICHA.slice(Math.max(0, i - 100), i + 101); }
+// `nivel`: se abre desde otro disco y «atrás» vuelve a él; `sitio`: al recargar o volver, por dónde se iba leyendo y los discos de las flechas
+async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
+  const dlg = $("#ficha"), alto = sitio?.ficha || 0; nivel &&= dlg.open && FICHA_EN_HISTORIAL;
   if (nivel) { apuntarSitio(); pasoFicha(id, true); }
   if (!dlg.open) {
     FOCO_ORIGEN = !!document.activeElement?.closest?.("[data-id]");          // N9.22: si la ficha se abrió desde una tarjeta o fila, al cerrarla el foco vuelve a ella
@@ -322,6 +324,8 @@ async function abrirFicha(id, { nivel = false, alto = 0 } = {}) {
     LISTA_AL_ABRIR = urlEstado(); FIRMA_AL_ABRIR = firmaLista(); GUARDADOS_AL_ABRIR = guardadosAhora();            // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha
     NAV_FICHA = [...new Set([...document.querySelectorAll("#contenido [data-id]")].map(x => x.dataset.id))];
   }
+  // Mensaje 559: al recargar, la lista de debajo (un artista, una búsqueda) aún no está pintada y las flechas se perdían: valen las que había
+  const antes = sitio?.lista; if (antes?.includes(id) && !(NAV_FICHA.includes(id) && NAV_FICHA.length >= antes.length)) NAV_FICHA = antes;
   let d = POR_ID[id];
   FICHA_ABIERTA = id;
   dlg.setAttribute("aria-busy", "true");          // N9.526: hasta que está entera (cabecera y cuerpo); las pruebas esperan a que se quite, igual que un lector de pantalla

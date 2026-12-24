@@ -136,7 +136,7 @@ const estadoPaso = extra => ({ app: PASOS, paso: NAV.paso, sec: NAV.sec, ...extr
 // Por dónde va la pantalla: su altura y el disco que asoma, por si al volver algo de encima mide distinto
 function sitioActual() {
   if (NAV.sitio) return NAV.sitio;      // aún se está colocando
-  if ($("#ficha").open) return { ...NAV.bajo, ficha: Math.round($("#ficha").scrollTop) };
+  if ($("#ficha").open) return { ...NAV.bajo, ficha: Math.round($("#ficha").scrollTop), lista: vecinosFicha() };
   const s = { y: Math.round(scrollY), tandas: estado.tandas }; if (!s.y) return s;
   for (let y = 70; y < innerHeight - 80; y += 45) for (const x of [.25, .6]) {
     const c = document.elementFromPoint(innerWidth * x, y)?.closest("#contenido [data-id]");
@@ -147,7 +147,7 @@ function sitioActual() {
 function apuntarSitio() {
   if (NAV.nuevo || !DATOS) return;      // ya se apuntó al salir, o aún no hay nada que apuntar
   const s = NAV.sitios[NAV.paso] = sitioActual(); delete NAV.sitios[NAV.paso - 100];
-  if (!paginaActual()) NAV.listas[seccionActual()] = { url: urlEstado(), sitio: { ...s, ficha: 0 } };
+  if (!paginaActual()) NAV.listas[seccionActual()] = { url: urlEstado(), sitio: { ...s, ficha: 0, lista: undefined } };
 }
 // Coloca la pantalla recién pintada. Si le faltan datos se queda pendiente y se coloca al llegar, salvo que la persona ya la haya movido
 function ponerSitio() {
