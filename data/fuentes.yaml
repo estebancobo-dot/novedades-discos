@@ -846,11 +846,9 @@ fuentes:
     - '(?i)^{{ART}}\s+(?:share|unveil|drop|release|launch|unleash|premiere|debut|reveal|stream|issue)s?\b.*?\b(?:from|ahead\s+of)\s+(?:the\s+|their\s+|his\s+|her\s+)?(?:upcoming|forthcoming|new|debut|latest|next)\s+(?:\w+\s+)?(?:album|record|LP)\s+{{T}}'
 
 # ============================================================ REVISTAS NUEVAS (24-dic-2026, mensaje 565)
-# Probadas 50 webs que no leíamos: 19 no dejan entrar a programas y otras no tienen lista de entradas. Estas cuatro sí (la primera, apagada: había pedido verificación el 22-dic), y sus reseñas de 2026 tocan
+# Probadas 50 webs que no leíamos: 19 no dejan entrar a programas y otras no tienen lista de entradas. Estas cuatro sí, y sus reseñas de 2026 tocan
 # discos nuestros que no tenían ninguna (106, 92, 33 y 15 contando desde enero de 2025). Motivo de cada descartada: data/fuentes_candidatas.yaml.
-- id: maximumvolume
-  activa: false
-  nota: "pidió verificación el 22-dic; el 24-dic respondió bien (902 reseñas desde 2025), pero no se insiste sin el permiso del usuario"
+- id: maximumvolume      # el usuario dio permiso el 24-dic (mensaje 573); si vuelve a pedir verificación se para sola y no se insiste
   nombre: Maximum Volume Music
   web: https://maximumvolumemusic.com
   titulares_en_mayusculas: true      # «THE HEART WANTS…» se enseña «The Heart Wants…» si ninguna otra fuente lo escribe de otra forma
@@ -908,6 +906,37 @@ fuentes:
   frase_quitar: '^\d{1,2}\s*(?=[A-Z“‘"])'      # el texto empieza por la nota suelta
   patrones:
     - '(?i)^(?P<artista>[^/\n]+?)\s*//\s*(?P<titulo>[^/\n]+?)\s*//\s*album review\s*$'
+
+# 24-dic (mensajes 572 y 573): buscadas subgénero a subgénero
+- id: headbangingmoose
+  nombre: The Headbanging Moose (metal)
+  web: https://theheadbangingmoose.com
+  familia: metal
+  rol: resena
+  lector: rss
+  urls: [https://theheadbangingmoose.com/category/album-reviews/feed/]
+  paginacion: {plantilla: "https://theheadbangingmoose.com/category/album-reviews/feed/?paged={n}", desde: 2, hasta: 120}      # 10 por página; se para sola al llegar a la ventana
+  filtro: '^Album Review\b'
+  excluir: '(?i)anniversary|deluxe|re-?issue|remaster|box ?set|\bEP\b'
+  patrones:
+    # "Album Review – Seid / Dystopolis (2026)"
+    - '^Album Review\s*[–-]\s*(?P<artista>[^/\n]+?)\s+/\s+(?P<titulo>[^\n]+?)\s*\(20(?:2[5-9]|[3-9]\d)\)\s*$'
+
+- id: dprp
+  nombre: DPRP (rock progresivo)
+  web: https://www.dprp.net
+  familia: rock
+  rol: resena
+  lector: texto
+  fecha_es: publicacion
+  texto: {enlaces: true}
+  cache_cerrada_horas: 8760      # los números de un año pasado no cambian
+  paginacion: {anios: {plantilla: "https://www.dprp.net/reviews/{anio}/001", desde: ventana, hasta: actual, paginas: 130, plantilla_pagina: "https://www.dprp.net/reviews/{anio}/{n:03d}"}}      # un número cada dos o tres días, con unas seis reseñas; tras el último, 404
+  fecha_pagina: 'Published \w+ (?P<fecha>\d{1,2} \w+ 20\d\d)'
+  excluir: '(?i)anniversary|deluxe|re-?issue|remaster|box ?set|\bEPs?\b|⟧[^⟧]*– On Track'      # «On Track…» son libros
+  patrones:
+    # la lista de arriba de cada número: el enlace lleva a su reseña dentro de la página. Las que firman dos llevan «– Duo Review» detrás
+    - '(?m)^⟦(?P<url>https://www\.dprp\.net/reviews/20\d\d/\d+#[^⟧]+)⟧(?P<artista>[^–\n]+?) – (?P<titulo>[^\n]+?)(?: – (?:Duo|Trio) Review)?$'
 
 # ============================================================ RADAR DE ARTISTAS
 # Idea de Thrasher2020/home-assistant-upcoming-music-releases: todos los álbumes de

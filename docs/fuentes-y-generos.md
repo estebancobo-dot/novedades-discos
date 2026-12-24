@@ -273,7 +273,7 @@ sus condiciones: identificarse y 1 petición/s. Está declarada como excepción 
 | [Crawl4AI](https://scrapfly.io/blog/posts/best-open-source-web-scrapers), Crawlee, Scrapy | rastrear miles de páginas o webs con mucho JavaScript | No: 68 webs, despacio y sin navegador |
 | Firecrawl, Soundcharts, SonoVault | leer webs o listas ya hechas | No: de pago |
 | Wikidata como fuente de discos | más discos | No: 1.520 álbumes de 2026; 552 ya están, 215 rechazados, y de los otros 753 casi todos son de otros idiomas o géneros |
-| Webs por subgénero (N9.657) | discos sin reseña: synthwave 96 %, grindcore 78 %, new wave 76 %, synth-pop 72 %, EBM y darkwave 71 % | 26 probadas, 3 dentro (I Die: You Die, The Progressive Subway, The Soundboard): 161 discos. Synthwave sigue sin ninguna |
+| Webs por subgénero (N9.657) | discos sin reseña: synthwave 97 %, grindcore 78 %, new wave 77 % | Buscados los 54: 71 probadas, 10 dentro; con Maximum Volume, primera reseña para 442 discos. Synthwave sigue sin críticas de verdad |
 | [MusicReleaseTracker](https://blck-b.github.io/MusicReleaseTracker) | avisa de discos de tus artistas | No: programa de ordenador, sin géneros ni críticas |
 
 ### Repositorios de GitHub sobre novedades (búsqueda del 22-nov)

@@ -310,7 +310,7 @@ busqueda_inversa:
   # 22-dic: fuera Metal Planet (pide verificación a la sexta petición), Punktastic (no da titulares), Psychedelic Baby (solo noticias) y ReGen (robots.txt)
   fuentes: [scm_resenas, americanauk, twangville, klof, americanahighways, bluesblast, bluesrockreview, quietus, sideline, distortedsound, louderthanwar,
             folking, dyingscene]
-  # N0.27: revistas que solo se usan para esto. Medidas el 22-dic. Fuera por pedir verificación: Spill, Spectrum Culture, God Is in the TV, Maximum Volume, The Punk
+  # N0.27: revistas que solo se usan para esto. Medidas el 22-dic. Fuera por pedir verificación: Spill, Spectrum Culture, God Is in the TV, The Punk
   # Site, Blues Matters y Angry Metal Guy (esta se lee por su feed). Fuera por robots.txt o bloqueo: Exclaim, Slant, Ghost Cult, Treble y New Noise.
   # Fuera porque casi todo son noticias: MetalSucks, Post-Punk.com, American Songwriter, Whiskey Riff y The Vinyl District.
   solo_titulares:
@@ -336,10 +336,15 @@ busqueda_inversa:
     - {id: electricityclub, nombre: "The Electricity Club", web: "https://www.electricityclub.co.uk"}
     - {id: clash, nombre: "Clash", web: "https://www.clashmusic.com", sin_pedir: true}      # bloqueó el 20-dic (403): no se le pide nada; lo ya hallado se conserva
     - {id: rockatnight, nombre: "Rock At Night", web: "https://www.rockatnight.com"}
-    # 24-dic (N9.657), buscadas por subgénero; primera reseña para 53, 71 y 37 discos en la prueba. Synthwave: ninguna web lo cubre (Vehlinggo, 2 discos)
+    # 24-dic (N9.657), buscadas por subgénero. Primera reseña en la prueba: 53, 71, 37 · 34, 31, 17, 14 y 11 discos. Synthwave: SynthpopWorld lo cubre, pero son anuncios, no reseñas
     - {id: idieyoudie, nombre: "I Die: You Die", web: "https://www.idieyoudie.com"}
     - {id: progressivesubway, nombre: "The Progressive Subway", web: "https://theprogressivesubway.com"}
     - {id: thesoundboard, nombre: "The Soundboard", web: "https://thesoundboardreviews.com"}
+    - {id: joyzine, nombre: "Joyzine", web: "https://joyzine.org", secciones: {aceptan: ['^album-reviews$']}}      # aparte lleva sencillos y conciertos
+    - {id: metaltalk, nombre: "MetalTalk", web: "https://www.metaltalk.net"}
+    - {id: noizze, nombre: "Noizze", web: "https://noizze.co.uk"}
+    - {id: igloo, nombre: "Igloo", web: "https://igloomag.com"}
+    - {id: femmetal, nombre: "Femmetal", web: "https://femmetal.rocks"}
   solo_titulares_reglas: {es_resena_blanca: ['\breviews?\b'], secciones: {aceptan: ['review', '^albums$']}}       # en estas solo vale lo que dice «review»
   no_es_resena: ['\binterview\b', '\bpremiere[sd]?\b', '\bnews\b', '\btour dates?\b', '\bannounces?\b', '\bplaylist\b', '\bbest of (20\d\d|the (year|month|week|decade))\b', '\bunveils?\b', '\[(photos|video|song review)\]', '\bshares?\b.*\b(from|single|video|track)\b', '\b(gig|single|live) review\b', '\breleases?\b.*\bsingle\b', '\bpodcast\b', '\breveals?\b.*\btrack ?list\b', '/(news|interviews?|features?|lists?)/']
   # el titular o la dirección deben encajar con alguna de estas (vacía = todo vale)

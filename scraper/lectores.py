@@ -340,8 +340,8 @@ def _rx_pagina_anio(cfg: dict):
     an = (cfg.get("paginacion") or {}).get("anios") or {}
     if not an.get("plantilla_pagina"):
         return None
-    return re.compile(re.escape(an["plantilla_pagina"]).replace(re.escape("{anio}"), r"(?P<anio>\d{4})")
-                      .replace(re.escape("{n}"), r"(?P<n>\d+)"))
+    rx = re.escape(re.sub(r"\{n:0\d+d\}", "{n}", an["plantilla_pagina"]))      # «{n:03d}» = con ceros delante
+    return re.compile(rx.replace(re.escape("{anio}"), r"(?P<anio>\d{4})").replace(re.escape("{n}"), r"(?P<n>\d+)"))
 
 
 def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:

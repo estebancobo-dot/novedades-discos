@@ -1,10 +1,10 @@
 // N9.635 (mensaje 542): cambiar de pantalla y volver, revisado línea a línea el 23-dic. Cada prueba es un fallo que tenía la web publicada.
-const { test, expect, PUNTO, preparar } = require('./web.cjs');
+const { test, expect, PUNTO, preparar, siguio } = require('./web.cjs');
 const lista = page => page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido [data-id]') && document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
 const quieto = page => page.waitForLoadState('networkidle');
 // el primer disco que asoma y a qué altura
 const sitio = page => page.evaluate(() => { const c = [...document.querySelectorAll('#contenido [data-id]')].find(e => e.getBoundingClientRect().top > 120); return { id: c?.dataset.id, top: Math.round(c?.getBoundingClientRect().top), n: document.querySelectorAll('#contenido [data-id]').length }; });
-const bajar = async (page, y) => { for (let i = 0; i < 12 && await page.evaluate(() => scrollY) < y - 5; i++) { await page.evaluate(a => scrollTo(0, a), y); await page.waitForTimeout(150); } await quieto(page); };
+const bajar = async (page, y) => { for (let i = 0; i < 12 && await page.evaluate(() => scrollY) < y - 5; i++) { await page.evaluate(a => scrollTo(0, a), y); await siguio(page); await page.waitForTimeout(150); } await quieto(page); };
 const abrirDisco = async page => { await page.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta[data-id]')].find(e => { const r = e.getBoundingClientRect(); return r.top > 130 && r.bottom < innerHeight; } )?.click() ?? [...document.querySelectorAll('#contenido .tarjeta[data-id]')].find(e => e.getBoundingClientRect().top > 130).click());
   await expect(page.locator('#ficha')).toBeVisible(); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); };
 const volver = async page => { const antes = page.url(); await page.goBack(); await expect.poll(() => page.url()).not.toBe(antes); };
