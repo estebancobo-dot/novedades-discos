@@ -195,6 +195,8 @@ Con reseña por familia: country 57,7 · blues 56,6 · folk 46,4 · metal 41,6 �
 - **`por_mapa` (24-dic, N9.661):** 20 revistas que no dan la lista de WordPress: 14 se leen por su mapa web (`sitemap.xml`) con la librería `ultimate-sitemap-parser` y 6 por su lista de reseñas página a página (`scraper/mapas_web.py`).
   El titular es el nombre de la página, así que solo vale si es artista y disco y nada más («run-the-jewels-run-the-jewels-3» no es «Rún» de Rún). Medido con los datos del 24-dic:
   1.810 discos nuestros, 297 sin ninguna reseña antes. Falta verlo en una carga real. Antes de descartar una web por no tener RSS, mirar su mapa.
+- **Discos nuevos de esos titulares** (`scraper/titulares.py`, fuente `titulares_revistas`, N9.657d): los álbumes que una revista reseña y nadie nos traía, confirmados en el índice de MusicBrainz, sin
+  peticiones. El 24-dic, con 20 de las 63 revistas: 909, de los que 645 no nos habían llegado nunca. En una muestra leída de 40, las 40 bien. El género y el idioma los filtran las reglas de siempre.
 
 ### Notas y medios (`scraper/resenas.py`, `data/medios.yaml`)
 - `nota_10` entiende /5, /10, /100, %, letras y notas dobles (se hace la media). «Positive» y similares quedan sin nota: no se inventa.

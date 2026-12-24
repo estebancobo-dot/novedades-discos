@@ -6,7 +6,7 @@
 #                         punkgarage, indiepop, synthdark) | todas | ninguna
 #   rol                   listado (anuncia lanzamientos) | resena | noticia | sello |
 #                         lista_anual (lista de fin de año, para "Lo mejor del año")
-#   lector                texto | rss | sonda | radar_musicbrainz | radar_deezer
+#   lector                texto | rss | sonda | radar_musicbrainz | radar_deezer | titulares
 #   activa                false para dejarla apagada (con un comentario del porqué)
 #   urls                  páginas a leer
 #   paginacion            {plantilla: "...{n}...", desde: 2, hasta: 5}
@@ -959,6 +959,20 @@ fuentes:
   tipos_indice: [Album]
   # discos que MusicBrainz etiqueta (en el propio disco) con estos géneros entran aunque su artista no tenga etiquetas (N0.16)
   etiquetas_disco: [synthwave, retrowave, outrun, darksynth, dreamwave, "new retro wave", chillwave, vaporwave]
+
+# N9.657d (24-dic): discos que reseñan las revistas de `busqueda_inversa` y no traía ninguna fuente. Medido con 20 de las 63: 688 álbumes de 2025 en adelante, casi todos los
+# de metal, punk y rock de nuestros géneros. Sin peticiones (scraper/titulares.py). No se llama «radar»: detrás de cada disco hay una reseña.
+- id: titulares_revistas
+  nombre: Titulares de las revistas (con MusicBrainz)
+  nombre_web: MusicBrainz
+  web: https://musicbrainz.org
+  familia: todas
+  rol: listado
+  mixta: true
+  lector: titulares
+  releer_siempre: true      # no cuesta peticiones, y lo que da cambia con cada lectura de las revistas
+  fecha_es: lanzamiento
+  dias_adelante: 180
 
 - id: radar_listenbrainz
   nombre: Lanzamientos del mundo por semana (ListenBrainz)
