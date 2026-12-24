@@ -1,7 +1,7 @@
 {
  "modo": "incremental",
  "inicio": "2026-12-24T05:10:03+00:00",
- "terminada": false,
+ "terminada": true,
  "fases": {
   "recoger": {
    "estado": "hecha",
@@ -1960,5 +1960,6 @@
    "bytes": 1523405,
    "hallados": 3
   }
- }
+ },
+ "fin": "2026-12-24T05:56:23+00:00"
 }
