@@ -44,14 +44,15 @@ const e = encodeURIComponent, masDe = (discos, f) => Object.entries(discos.flatM
 const CASOS = {
   portada: [() => ''], semana: [() => '', '[data-rapido="semana"]'], dias30: [() => '', '[data-rapido="30"]'], todas: [() => '?desde='],
   anio_anterior: [() => '?desde=2025-01-01&hasta=2025-12-31'], destacados: [() => '?dest=1'], familia: [() => '?familia=country'],
-  genero: [d => '?sub=' + masDe(d.inicio.discos, x => x.subgeneros)], dos_generos: [d => '?sub=' + Object.keys(d.base.caras || {}).slice(0, 2).join(',')],
-  genero_por_nota: [d => `?sub=${masDe(d.inicio.discos, x => x.subgeneros)}&orden=nota`], orden_nota: [() => '?orden=nota'], orden_fama: [() => '?orden=fama'], orden_artista: [() => '?orden=artista'], orden_resenas: [() => '?orden=resenas'],
-  nota_minima: [() => '?nmin=8'], con_resenas: [() => '?resenas=1'], pais: [d => '?pais=' + masDe(d.inicio.discos, x => x.pais)], medio: [d => '?medio=' + e(d.base.medios?.[0]?.id || '')], sello: [d => '?sello=' + e(masDe(d.inicio.discos, x => x.sello))],
+  genero: [d => '?sub=' + masDe(d.inicio.discos, x => x.subgeneros), null, 53], dos_generos: [d => '?sub=' + Object.keys(d.base.caras || {}).slice(0, 2).join(',')],
+  genero_por_nota: [d => `?sub=${masDe(d.inicio.discos, x => x.subgeneros)}&orden=nota`, null, 53], orden_nota: [() => '?orden=nota'], orden_fama: [() => '?orden=fama'], orden_artista: [() => '?orden=artista'], orden_resenas: [() => '?orden=resenas'],
+  nota_minima: [() => '?nmin=8'], con_resenas: [() => '?resenas=1'], pais: [d => '?pais=' + masDe(d.inicio.discos, x => x.pais)], medio: [d => '?medio=' + e(d.base.medios?.[0]?.id || '')], sello: [d => '?sello=' + e(masDe(d.inicio.discos, x => x.sello)), null, 60],
   familia_nota_pais: [d => `?familia=rock&nmin=7&pais=${masDe(d.inicio.discos, x => x.pais)}`], buscar: [() => '?q=love'], mejor: [() => '?orden=mejor&anio=2025'], mejor_familia: [() => '?orden=mejor&anio=2025&familia=metal'],
   esperados: [() => '?orden=calendario', '[data-vista-prox="esperados"]', false], calendario: [() => '?orden=calendario', null, false], calendario_dia: [() => '?orden=calendario', '#contenido .cal-dia:not([disabled])', false],
   mi_musica: [() => '?milista=1', null, false], artista: [d => '?artista=' + e(d.top[0].artista), null, 105],      // N9.612: con la foto entera (cuadrada), los discos empiezan al borde de la primera pantalla
  
 };
+// N9.629: un género y un sello abren con su foto, su nombre y sus datos: sus discos empiezan a media pantalla (53 %; el sello, con sus botones de seguir y compartir, 60 %), no al 48 % de un listado
 async function preparar(page, { vista = 'rejilla', guardados = null } = {}) {
   await page.addInitScript(([v, g]) => { if (!localStorage.getItem('nd:vista')) localStorage.setItem('nd:vista', JSON.stringify(v)); if (g) localStorage.setItem('nd:milista', JSON.stringify(g)); }, [vista, guardados]);
 }

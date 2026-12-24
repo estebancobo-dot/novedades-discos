@@ -139,6 +139,9 @@ jobs:
           name: informe-${{ matrix.parte }}
           path: playwright-report
           if-no-files-found: ignore
+      - name: Ningún hueco al bajar, en las 18 pantallas (N9.635; topes en data/presupuesto_rendimiento.yaml)
+        if: matrix.parte == 'fluidez' && !cancelled()
+        run: node tests/e2e/huecos.cjs site
       - name: Segunda visita y sin conexión (N9.532)
         if: matrix.parte == 'fluidez' && !cancelled()
         run: node tests/e2e/sw.cjs site

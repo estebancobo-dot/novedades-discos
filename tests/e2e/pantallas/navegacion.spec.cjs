@@ -34,7 +34,7 @@ test('ir a otra pantalla mientras una lista espera sus datos: la nueva no queda 
   await page.waitForTimeout(3200); await expect(page.locator('#esqueletoLista')).toHaveCount(0); expect(await page.evaluate(() => VIEJA.isConnected)).toBe(true);
 });
 
-test('seguir a un artista no rehace sus fotos, y un día del calendario tampoco', async ({ page, datos, baseURL }) => {
+test('pulsar «Seguir» no rehace las fotos del artista, y un día del calendario tampoco', async ({ page, datos, baseURL }) => {
   // (de tamaño real: la de un píxel cuenta como rota, y las rotas no se reutilizan)
   await page.route(u => u.hostname !== new URL(baseURL).hostname, r => r.request().resourceType() === 'image' ? r.fulfill({ body: '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500"/>', contentType: 'image/svg+xml' }) : r.abort());
   const nuevas = async hacer => { await page.evaluate(() => { window.DE_ANTES = new Set(document.querySelectorAll('#contenido img')); }); await hacer(); await page.waitForTimeout(400); return page.evaluate(() => [...document.querySelectorAll('#contenido img')].filter(i => !DE_ANTES.has(i) && i.getBoundingClientRect().top < innerHeight && !i.closest('.semana:not(.calendario)')).length); };

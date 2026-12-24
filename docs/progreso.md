@@ -9,6 +9,8 @@ N9.562 (cuando el usuario dé la web por terminada) y las seis decisiones suyas.
 **Mensaje 524 (23-dic):** no había modelo escrito. Ahora `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
 **Rediseño (mensajes 517 a 531):** el primero (23-dic, 17:49 UTC) **no lo aceptó el usuario** (mensaje 530: «casi igual que antes»; 531: faltaba comparar cada pantalla). El segundo sale de una comparativa medida (N9.634, `docs/web.md`): disco grande y filas que se deslizan, cuatro estilos a la vista (N9.630), sellos con portadas (N9.631), fecha y aviso de versión (N9.632) y fotos antes que datos (N9.633). **N9.629 a N9.634 siguen abiertas hasta que el usuario diga que lo acepta**, y la carga de datos, parada.
 Publicadas y comprobadas en vivo el 23-dic: fotos enteras y las dos flechas de volver iguales (N9.612, N9.616).
+**Noche del 23 al 24-dic (mensaje 542: seguir solo hasta la mañana):** revisión línea a línea de la web (N9.635), una sola reserva de fotos para todas las pantallas (`02-portadas.js`), y el rediseño por página: género, sello, artista y ficha con la misma cabecera
+(foto, nombre y datos), lo mejor de cada uno primero, semana y mes con flechas, buscador con artistas y sellos, y cada estilo coloca los discos a su manera. Prueba nueva `tests/e2e/huecos.cjs`: baja por las 18 pantallas a tres velocidades, en cada subida y en la web publicada.
 
 **Hecho hoy:** repaso de todos los ficheros de código, configuración, procesos, documentos y pruebas (`data/revision_ficheros.yaml`); de 664 tareas abiertas a 45, cada una decidida con su motivo
 (`data/tareas_cerradas.yaml`); documentos rehechos.
@@ -25,8 +27,6 @@ reediciones o titulares mal leídos fuera (N9.571), series que llenan un día (N
 que falla no pierde lo leído (N9.403), foto de artista directa de Deezer (N9.531), y lo que se llama «metal», «blues» o «country» no acaba en otra familia (N9.422).
 **Noche del 22-dic:** `artistas.py` partido en seis (N9.559); la web que se rehace sola ya no se guarda en `datos` (N9.81-D-D.3.2: hace falta `python -m scraper.web` tras `ramas superponer`); portadas de reseña para discos que ya
 tienen género (N9.576); fotos retiradas por Deezer (N9.577); combinaciones de filtros al azar contra los datos (N9.578). Las pruebas de pantalla aceptan `DIA=2027-01-01` (así salió N9.579); la ficha en tableta, N9.580. Discogs (descargas) y, desde las 23:03, la API de Deezer responden 403 a GitHub: no insistir ni buscar otra vía.
-**Madrugada del 23-dic:** comparar lo recogido por fuente y mes destapó fuentes a medias que ninguna alarma veía: Pause & Play sin cinco meses de cada año (N9.582), los calendarios de country de 2025 sin leer (N9.583) y
-Stereogum desde marzo de 2026. La lista principal de country perdía uno de cada cuatro discos (N9.589) y 176 de sus 221 reseñas (N9.591); Wikipedia, Line of Best Fit y Loudwire, renglones (N9.592). Con alarmas.
 **Mañana del 23-dic:** la carga 51190964212 terminó y está publicada (17.820 discos). La puesta al día corta (`modo=recalcular`, 51250366509) reparó 3.077 discos (N9.586).
 También el 23-dic: frases de reseña de Glide, Line of Best Fit, Louder Than War y Blues Blast (N9.588), críticas ajenas fuera (N9.594), discografía y biografía de los artistas más escuchados primero
 (N9.538; se ve tras otra carga de artistas) y reseñas con el nombre corto del artista (N9.81-F2-17). Al acabar la relectura: `modo=recalcular` con el código nuevo y mirar `docs/validacion.md`.

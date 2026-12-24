@@ -88,6 +88,7 @@ function ampliar(viejo, nuevo) {
   for (const l of cola.values()) for (const c of l) c.remove();
 }
 function ponerHTML(main, html) {
+  html = CABECERA + html; CABECERA = "";
   if (AMPLIANDO && main.childNodes.length) { const tpl = document.createElement("template"); tpl.innerHTML = html; ampliar(main, tpl.content); return; }
   if (!guardarVista(main)) guardarImagenes(main);
   main.replaceChildren(plantilla(html));
@@ -140,8 +141,8 @@ function anadirHTML(main, html) { main.append(plantilla(html)); }
 // N9.635 (mensajes 534 y 542): UNA reserva de fotos para toda la web. La foto se baja antes de llegar a ella: primero las que se ven, luego las que vienen al bajar (las que ya están
 // escritas y las del trozo siguiente de la lista), después las que se han dejado atrás y, con el móvil parado, las primeras de las otras pestañas. Siempre la misma foto que se
 // va a enseñar (mismo `srcset` y `sizes`, no otra más pequeña). Sustituye al vigilante de «3.000 px antes», que al bajar deprisa se quedaba corto, y a los `new Image()` sueltos.
-const FOTOS_A_LA_VEZ = 10, MARGEN_LISTA = 3000;      // MARGEN_LISTA: cuánto antes del final se añade el trozo siguiente
-const RESERVA = { quieto: 40, bajando: 120, lenta: 12 };      // cuántas fotos por delante: al abrir, desde que se empieza a bajar y con mala conexión (solo al bajar)
+const FOTOS_A_LA_VEZ = 20, MARGEN_LISTA = 3000;      // MARGEN_LISTA: cuánto antes del final se añade el trozo siguiente
+const RESERVA = { quieto: 60, bajando: 120, lenta: 12 };      // cuántas fotos por delante: al abrir, desde que se empieza a bajar y con mala conexión (solo al bajar)
 const FOTOS = { listas: new Map(), enCurso: new Set(), cola: [], de: "", tic: 0, movida: false, otras: false };
 const alVagar = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 150 }) : f => setTimeout(f, 30);
 const revisarFotos = () => { FOTOS.tic ||= alVagar(() => { FOTOS.tic = 0; pedirFotos(); }); };
@@ -162,7 +163,7 @@ function pedirFotos() {
   const ficha = $("#ficha"), caja = ficha?.open ? ficha : $("#contenido"), imgs = [...caja.querySelectorAll("img")], lenta = redLenta();
   let a = 0, b = imgs.length;      // la primera que se ve (van en orden de arriba abajo)
   while (a < b) { const m = (a + b) >> 1; if (imgs[m].getBoundingClientRect().bottom > 0) b = m; else a = m + 1; }
-  if (!FOTOS.movida) for (let i = a; i < imgs.length; i++) { if (imgs[i].getBoundingClientRect().top > innerHeight) break; if (!imgs[i].complete) return; }      // al abrir no se compite con lo que se ve
+  if (!FOTOS.movida) for (let i = a; i < imgs.length; i++) { const r = imgs[i].getBoundingClientRect(); if (r.top > innerHeight) break; if (!imgs[i].complete && r.left < innerWidth && r.right > 0) return; }      // al abrir no se compite con lo que se ve
   const tope = lenta ? (FOTOS.movida ? RESERVA.lenta : 0) : FOTOS.movida ? RESERVA.bajando : RESERVA.quieto, libre = () => FOTOS.enCurso.size < FOTOS_A_LA_VEZ;
   const pedir = im => { if (im.loading === "lazy") { im.loading = "eager"; enCurso(im); } };
   let faltan = tope;

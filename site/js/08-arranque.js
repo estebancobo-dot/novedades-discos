@@ -20,7 +20,10 @@ function eventosContenido() {
     const mc = e.target.closest(".menos-conocidos");
     if (mc) { const r = mc.nextElementSibling; if (r.dataset.plegados) { r.innerHTML = r.dataset.plegados.split(" ").map(i => tarjeta(POR_ID[i])).join(""); r.removeAttribute("data-plegados"); }      // N9.635: se escriben al desplegarlos; antes, unas cien tarjetas por semana que nadie veía
       r.hidden = !r.hidden; mc.setAttribute("aria-expanded", String(!r.hidden)); return; }
-    const v = e.target.closest(".ver-todo");
+    const f = e.target.closest("button[data-semana]"); if (f) { nuevoPaso(); Object.assign(estado, { desde: f.dataset.semana, hasta: f.dataset.hasta, tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    if (e.target.closest("[data-compartir-sello]")) { compartir(estado.sello, estado.sello, location.href); return; }
+    const sg = e.target.closest("[data-sub-pagina]"); if (sg) { nuevoPaso(); Object.assign(estado, sinFiltros(), { subs: new Set([sg.dataset.subPagina]), desde: "", hasta: "" }); actualizar(); window.scrollTo({ top: 0 }); return; }
+    const v = e.target.closest(".ver-todo[data-ver]");
     if (v) { e.preventDefault(); nuevoPaso(); Object.assign(estado, JSON.parse(v.dataset.ver), { tandas: 1 }); actualizar(); window.scrollTo({ top: 0 }); return; }
     const vb = e.target.closest("[data-vista]"); if (vb) { ponerVista(vb.dataset.vista); return; }
     const is = e.target.closest("[data-ir-sello]"); if (is) { irSello(is.dataset.irSello); return; }
@@ -220,8 +223,6 @@ function vigilarVersion() {
 function eventosAjustes() {
   iniciarCopia();
   $("#rapidos").onclick = $("#rapidosPanel").onclick = e => {
-    const f = e.target.closest("button[data-semana]");
-    if (f && !f.disabled) { nuevoPaso(); Object.assign(estado, { desde: f.dataset.semana, hasta: finSemana(f.dataset.semana), tandas: 1 }); actualizar(); return; }
     if (e.target.closest("button[data-dest-barra]")) { pasoFiltro(); estado.destacados = !estado.destacados; estado.tandas = 1; actualizar(); return; }
     const b = e.target.closest("button[data-rapido]"); if (!b) return;
     const [, desde, hasta] = rangosRapidos().find(r => r[0] === b.dataset.rapido); pasoFiltro();

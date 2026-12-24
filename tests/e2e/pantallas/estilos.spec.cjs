@@ -61,6 +61,6 @@ test('el disco destacado de cada mes: el texto no es más alto que la portada, e
   await preparar(page); await page.goto('./?sello=Nuclear%20Blast'); await listo(page);
   for (const e of ['revista', 'vinilo', 'escenario', 'fanzine']) {
     await page.evaluate(x => ponerEstilo(x), e);
-    await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('#contenido .mes-grupo + .rejilla > .tarjeta:first-child')].map(t => Math.round(t.querySelector('.portada').getBoundingClientRect().top - t.getBoundingClientRect().top)).filter(d => d > 2)), { message: e }).toEqual([]);
+    await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('#contenido .con-grande + .rejilla > .tarjeta:first-child')].map(t => Math.round(t.querySelector('.portada').getBoundingClientRect().top - t.getBoundingClientRect().top)).filter(d => d > 2)), { message: e }).toEqual([]);
   }
 });

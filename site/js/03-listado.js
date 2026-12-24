@@ -121,7 +121,7 @@ function ponerVista(v) {
   actualizar(); if (dentro) $(dentro.matches("select") ? "#contenido [data-vista-sel]" : `#contenido [data-vista="${v}"]`)?.focus({ preventScroll: true });
 }
 function selectorOrdenVista() {
-  return `<label class="orden-vista"><span>${t("orden.etiqueta")}</span><select data-orden-vista>${$("#orden").innerHTML.replace(` value="${estado.orden}"`, ` value="${estado.orden}" selected`)}</select></label>`;
+  return `<label class="orden-vista"><span>${t("orden.etiqueta")}</span><select data-orden-vista>${$("#orden").innerHTML.replace(` value="${estado.orden}"`, ` value="${estado.orden}" selected`).replace(`>${t("orden.fecha")}<`, `>${t(estado.q ? "orden.parecido" : hayBusqueda() && paginaActual()?.[0] !== "sello" ? "orden.meses" : "orden.fecha")}<`)}</select></label>`;      // lo que de verdad hace en cada lista: al buscar, lo que más se parece; en un género, por meses y dentro lo más conocido
 }
 const finSemana = k => { const x = comoFecha(k); x.setUTCDate(x.getUTCDate() + 6); return x.toISOString().slice(0, 10); };
 
@@ -173,22 +173,20 @@ function pintarRapidos() {
   const chip = corto => ([k, d, h]) => `<button class="chip chip-sm" data-rapido="${k}"
     aria-pressed="${estado.desde === d && estado.hasta === h}">${t(corto && ["semana", "anio", "todo"].includes(k) ? "rapidoc." + k : "rapido." + k)}</button>`;
   $("#rapidos").innerHTML = rangosRapidos().filter(r => RAPIDOS_ARRIBA.includes(r[0])).map(chip(true)).join("")
-    + `<button class="chip chip-sm" data-dest-barra aria-pressed="${estado.destacados}">★ ${t("cab.destacados")}</button>` + htmlFlechasSemana();
+    + `<button class="chip chip-sm" data-dest-barra aria-pressed="${estado.destacados}">★ ${t("cab.destacados")}</button>`;
   $("#rapidosPanel").innerHTML = rangosRapidos().map(chip(true)).join("");      // N9.60: mismas etiquetas que arriba
 }
 
 const EN_MOVIL = matchMedia("(max-width: 759px)");
-// N4.10 (como AllMusic): con una semana entera elegida, flechas para ir a la anterior y a la siguiente
-function htmlFlechasSemana() {
-  const { desde, hasta } = estado;
-  if (!desde || !hasta || lunes(desde) !== desde || finSemana(desde) !== hasta) return "";
-  const suma = n => { const x = comoFecha(desde); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
-  const ant = suma(-7), sig = suma(7);
-  const hayAnt = DATOS.discos.some(d => d.fecha < desde), haySig = sig <= HOY;
-  return `<span class="flechas-semana" role="group" aria-label="${esc(t("semana.nav"))}">
-    <button class="chip chip-sm" data-semana="${ant}" ${hayAnt ? "" : "disabled"} aria-label="${esc(t("semana.anterior"))}">‹</button>
-    <b class="semana-txt">${esc(t("semana.de", { fecha: fechaLarga(desde) }))}</b>
-    <button class="chip chip-sm" data-semana="${sig}" ${haySig ? "" : "disabled"} aria-label="${esc(t("semana.siguiente"))}">›</button></span>`;
+// N4.10 (como AllMusic) y N9.629: una semana o un mes enteros son la pantalla: su nombre en grande, con flechas al anterior y al siguiente. Un rango cualquiera, solo su nombre
+function tituloPeriodo(n) {
+  const { desde, hasta } = estado, semana = lunes(desde) === desde && finSemana(desde) === hasta, mes = desde.endsWith("-01") && finMes(desde.slice(0, 7)) === hasta;
+  const mover = k => { const x = comoFecha(desde); if (semana) x.setUTCDate(x.getUTCDate() + 7 * k); else x.setUTCMonth(x.getUTCMonth() + k); const d = x.toISOString().slice(0, 10); return [d, semana ? finSemana(d) : finMes(d.slice(0, 7))]; };
+  const flecha = (k, signo, vale) => { const [d, h] = mover(k); return `<button class="cal-nav" data-semana="${d}" data-hasta="${h}"${vale ? "" : " disabled"} aria-label="${esc(t((semana ? "semana." : "cal.") + (k < 0 ? "anterior" : "siguiente")))}">${signo}</button>`; };
+  const rapido = rangosRapidos().find(([, d, h]) => d === desde && h === hasta)?.[0];
+  const nombre = semana ? t("semana.de", { fecha: fechaCorta(desde) }) : mes ? FMT.mesAnio.format(comoFecha(desde)) : rapido ? t("rapido." + rapido) : `${fechaCorta(desde)} – ${fechaCorta(hasta)}`;
+  return `<h2 class="periodo barra-lista"${semana || mes ? ` role="group" aria-label="${esc(t(semana ? "semana.nav" : "cal.nav"))}"` : ""}>${semana || mes ? flecha(-1, "‹", DATOS.meses ? desde.slice(0, 7) > Object.keys(DATOS.meses).sort()[0] : DATOS.discos.some(d => d.fecha < desde)) : ""}
+    <span class="semana-txt">${esc(nombre)}<small>${t("discos.n", { n })}</small></span>${semana || mes ? flecha(1, "›", mover(1)[0] <= HOY) : ""}${botonesVista()}</h2>`;
 }
 
 let TURNO_PINTADO = 0;
@@ -234,18 +232,15 @@ const fotosSello = nombre => (SELLOS.fotos?.[nombre] || []).map(portada => ({ po
 function pintarGeneros() {
   const cuenta = cuentasGenero() || {}, total = DATOS.cuentas ? DATOS.total : DATOS.discos.length;      // N9.488: el recuento ya viene hecho; no hace falta bajar los discos
   if (!DATOS.cuentas) for (const d of DATOS.discos) { for (const s of d.subgeneros) cuenta[s] = (cuenta[s] || 0) + 1; if (!d.subgeneros.length) cuenta[SIN_SUB] = (cuenta[SIN_SUB] || 0) + 1; }
-  const fila = (id, nombre, desc) => `<button class="genero" data-sub="${id}" data-n="${cuenta[id] || 0}"><span class="portada g-cara">${caraGenero(id)}</span><span class="g-nombre">${esc(nombre)}</span>
-    <span class="g-n">${FMT.num.format(cuenta[id] || 0)}</span>${desc ? `<span class="g-desc">${esc(desc)}</span>` : ""}</button>`;
+  const fila = (id, nombre, desc) => `<button class="genero" data-sub="${id}" data-n="${cuenta[id] || 0}"><span class="g-foto"><span class="portada g-cara">${caraGenero(id)}</span><span class="g-nombre">${esc(nombre)}</span>
+    <span class="g-n">${FMT.num.format(cuenta[id] || 0)}</span></span>${desc ? `<span class="g-desc">${esc(desc)}</span>` : ""}</button>`;
   let html = `<section class="semana" data-seccion="generos">${indiceHTML("1")}<h2><span>${esc(t("generos.titulo"))}</span><span>${t("discos.n", { n: total })}</span></h2><p class="g-intro">${esc(t("generos.intro"))}</p>
     <nav class="g-saltos" aria-label="${esc(t("generos.saltos"))}">${Object.entries(DATOS.familias).map(([fk, fam]) => `<button class="chip chip-sm" data-salto="${fk}">${esc(tx(fam, "corto") || tx(fam, "nombre"))}</button>`).join("")}</nav>`;      // N9.10: saltar a cada familia
   for (const [fk, fam] of Object.entries(DATOS.familias)) {
     html += `<h3 class="fam-titulo fam-${fk}" id="fam-${fk}">${esc(tx(fam, "nombre"))}</h3>`;
-    for (const g of fam.grupos) {
-      if (g.otras) continue;
-      html += `<div class="grupo"><h4>${esc(tx(g, "nombre"))}</h4><div class="generos">${g.subs.map(s => fila(s.id, tx(s, "nombre"), tx(s, "descripcion"))).join("")}</div></div>`;
-    }
+    html += `<div class="grupo generos">${fam.grupos.filter(g => !g.otras).flatMap(g => g.subs).map(s => fila(s.id, tx(s, "nombre"), tx(s, "descripcion"))).join("")}</div>`;      // seguidos: con un título por grupo quedaban filas de una sola foto
   }
-  html += `<div class="grupo"><h4>${esc(t("panel.otros"))}</h4><div class="generos">${fila(SIN_SUB, t("panel.sin_subgenero"), "")}</div></div></section>`;
+  html += `<h3 class="fam-titulo">${esc(t("panel.otros"))}</h3><div class="grupo generos">${fila(SIN_SUB, t("panel.sin_subgenero"), "")}</div></section>`;
   const main = $("#contenido");
   main.classList.remove("lista", "tabla", "grande");
   main.innerHTML = html;
@@ -289,19 +284,50 @@ function seccionSellosInicio(publ) {
   return l.length < 3 ? "" : `<section class="bloque" data-seccion="sellos-inicio"><h2><span>${esc(t("inicio.sellos"))}</span>${verTodo({ generos: "sellos" }, t("inicio.ver_sellos"))}</h2>
     ${carril(l.map(ds => `<button class="sello-ficha" data-ir-sello="${esc(ds[0].sello)}">${mosaico(ds)}<b${LE()}>${esc(ds[0].sello)}</b><small>${t("discos.n", { n: ds.length })}</small></button>`), "carril sellos-carril")}</section>`;
 }
-// N9.617: la página de un sello empieza por él (su nombre ya está en la cabecera, junto a «←»): cuántos artistas, su nota media, sus géneros, seguirlo y sus artistas (los que más discos tienen, primero)
-function cabeceraSello(nombre) {
+// N9.629: UNA cabecera para todo lo que es una página (artista, sello, género): su foto, qué es, su nombre en grande, sus datos en rejilla (los mismos huecos que la ficha del disco) y sus botones, sobre el color de la foto
+const dato = (k, v) => v ? `<div><dt>${esc(t("dato." + k))}</dt><dd>${v}</dd></div>` : "";
+const datosPagina = ds => { const l = ds.filter(Boolean); return l.length ? `<dl class="f-datos a-datos">${l.join("")}</dl>` : ""; };
+const cabeceraPagina = ({ seccion, tipo, nombre, foto, de, texto, datos, acciones }) => `<section class="artista-cab pag-cab con-ambiente" data-seccion="${seccion}" aria-label="${esc(nombre)}"${tonoDe(de, true)}>
+    <div class="p-foto">${foto}</div><div class="p-quien"><p class="p-tipo">${esc(tipo)}</p><h2 class="a-nombre"${LE()}>${esc(nombre)}</h2>${datosPagina(datos)}</div>
+    <div class="p-mas">${texto ? `<p class="p-texto">${texto}</p>` : ""}${acciones ? `<div class="a-acciones f-acciones">${acciones}</div>` : ""}</div></section>`;
+// un artista con la portada de su disco más conocido (la foto del artista solo viene en su propio fichero)
+const caraArtista = (nombre, d) => `<button class="a-par" data-inicial="${esc(inicialArtista(nombre))}" data-ir-artista="${esc(nombre)}">${d?.portada ? `<span class="portada">${portadaHTML(d, false, "88px")}</span>` : ""}<span class="a-par-nombre"${LE()}>${esc(nombre)}</span></button>`;
+const filaArtistas = (titulo, clave, caras) => `<section class="bloque" data-seccion="${clave}"><h2><span>${esc(titulo)}</span></h2><div class="a-pares cuadradas">${caras.join("")}</div></section>`;
+const mediaDe = ds => { const n = ds.filter(d => d.nota != null); return n.length >= 3 ? nota1(n.reduce((x, d) => x + d.nota, 0) / n.length) : ""; };
+// los mejor valorados de una página, en una fila: con pocos discos o pocas notas no se pone (sería repetir la lista)
+const filaMejores = (titulo, ds) => { const l = ds.filter(d => d.nota != null && d.portada && d.fecha <= HOY && ponderada(d) >= 7).sort((a, b) => ponderada(b) - ponderada(a) || b.n_notas - a.n_notas).slice(0, 8);
+  return VISTA !== "rejilla" || ds.length < 12 || l.length < 4 ? "" : `<section class="semana" data-seccion="lo-mejor-de"><h2><span>${esc(titulo)}</span></h2>${carril(l.map(d => tarjeta(d)))}</section>`; };
+// lo que abre la página de un género o de un sello; se escribe a la vez que su lista (ponerHTML)
+let CABECERA = "";
+function cabeceraActual() {
+  const p = paginaActual()?.[0] || "", limpia = estado.orden === "fecha";
+  if (p === "sello") return cabeceraSello(estado.sello, limpia);
+  if (!p.startsWith("sub:")) return "";
+  const id = p.slice(4), cara = expandirPortada(DATOS.caras?.[id]), desde = restarMeses(HOY, 5), n = DATOS.cuentas?.["s-" + id], a = +HOY.slice(0, 4), por = k => n?.[k] ? FMT.num.format(n[k]) : "";
+  return cabeceraPagina({ seccion: "genero", tipo: t("dato.genero"), nombre: tituloPagina(), foto: `<span class="portada">${portadaHTML({ portada: cara }, false, "(min-width: 900px) 240px, 120px")}</span>`, de: { portada: cara }, texto: esc(tx(SUB[id] || {}, "descripcion") || ""),
+    datos: n && [dato("discos", FMT.num.format(Object.values(n).reduce((x, y) => x + y, 0))), por(a) && `<div><dt>${a}</dt><dd>${por(a)}</dd></div>`, por(a - 1) && `<div><dt>${a - 1}</dt><dd>${por(a - 1)}</dd></div>`] || [] })
+    + (limpia ? filaMejores(t("pagina.mejor_reciente"), DATOS.discos.filter(d => d.fecha >= desde && d.subgeneros.includes(id))) : "");
+}
+function cabeceraSello(nombre, limpia) {
   const ds = DATOS.discos.filter(d => d.sello && claveSello(d.sello) === claveSello(nombre)); if (!ds.length) return "";
   nombre = ds[0].sello; $("#tituloPagina").textContent = nombre;      // un enlace antiguo puede traerlo escrito de otra forma
-  const cuenta = new Map(), subs = new Map(), notas = ds.filter(d => d.nota != null);
-  for (const d of ds) { cuenta.set(d.artista, (cuenta.get(d.artista) || 0) + 1); for (const s of d.subgeneros) subs.set(s, (subs.get(s) || 0) + 1); }
-  const fama = new Map(); for (const d of ds) fama.set(d.artista, Math.max(fama.get(d.artista) || 0, d.fama || 0));
-  const arts = [...cuenta].sort((a, b) => b[1] - a[1] || fama.get(b[0]) - fama.get(a[0]) || a[0].localeCompare(b[0]));
-  const generos = [...subs].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([s]) => nombreSub(s)).join(", ");
-  return `<section class="sello-cab" data-seccion="sello" aria-label="${esc(nombre)}">
-    <p class="a-datos">${[t("sello.artistas", { n: arts.length }), notas.length >= 3 && t("artista.nota_media", { n: nota1(notas.reduce((x, d) => x + d.nota, 0) / notas.length) }), esc(generos)].filter(Boolean).join(" · ")}</p>
-    <div class="a-acciones f-acciones">${botonSello(nombre)}<button class="b-compartir" data-compartir-sello>${t("ficha.compartir")}</button></div>
-    ${arts.length > 1 ? `<div class="chips s-artistas" role="group" aria-label="${esc(t("sello.sus_artistas"))}">${arts.slice(0, 20).map(([a, n]) => `<button class="chip chip-sm" data-ir-artista="${esc(a)}"${LE()}>${esc(a)}${n > 1 ? ` <span class="s-veces">${n}</span>` : ""}</button>`).join("")}</div>` : ""}</section>`;
+  const suyos = new Map(), subs = new Map(), conFoto = ordenFama(ds.filter(d => d.portada));
+  for (const d of ordenFama([...ds])) { if (!suyos.has(d.artista)) suyos.set(d.artista, []); suyos.get(d.artista).push(d); for (const s of d.subgeneros) subs.set(s, (subs.get(s) || 0) + 1); }
+  const arts = [...suyos].sort((a, b) => b[1].length - a[1].length), generos = [...subs].sort((a, b) => b[1] - a[1]).slice(0, 3);
+  return cabeceraPagina({ seccion: "sello", tipo: t("ficha.dato.sello"), nombre, foto: mosaico(conFoto, "(min-width: 900px) 120px, 60px"), de: conFoto[0], texto: generos.map(([s]) => `<button class="enlace-filtro" data-sub-pagina="${esc(s)}">${esc(nombreSub(s))}</button>`).join(" · "),
+    datos: [dato("discos", FMT.num.format(ds.length)), dato("artistas", FMT.num.format(arts.length)), dato("nota", mediaDe(ds))],
+    acciones: `${botonSello(nombre)}<button class="b-compartir" data-compartir-sello>${t("ficha.compartir")}</button>` })
+    + (limpia ? filaMejores(t("sello.lo_mejor"), ds) + (VISTA === "rejilla" && arts.length > 1 ? filaArtistas(t("sello.sus_artistas"), "sello-artistas", arts.slice(0, 16).map(([a, l]) => caraArtista(a, l.find(d => d.portada)))) : "") : "");
+}
+// al buscar, primero los artistas y los sellos que se llaman así (si los hay) y luego los discos
+function gruposBusqueda(lista) {
+  const q = limpiaBusqueda(estado.q); if (!q) return "";
+  const arts = new Map(), sellos = new Map(), casa = x => ` ${limpiaBusqueda(x)}`.includes(" " + q);
+  for (const d of ordenFama([...lista])) { if (casa(d.artista) && !arts.has(d.artista)) arts.set(d.artista, d); if (d.sello && casa(d.sello) && d.portada) { const k = claveSello(d.sello); if (!sellos.has(k)) sellos.set(k, [d.sello]); if (sellos.get(k).length < 5) sellos.get(k).push(d); } }
+  // en una sola fila, para que los discos encontrados no queden fuera de la pantalla: tres artistas y un sello, tres y uno…
+  const caras = [...arts].slice(0, 12).map(([a, d]) => caraArtista(a, d));
+  [...sellos.values()].slice(0, 6).forEach(([s, ...ds], i) => caras.splice(Math.min(caras.length, i * 4 + 3), 0, `<button class="a-par" data-ir-sello="${esc(s)}">${mosaico(ds, "44px")}<span class="a-par-nombre"${LE()}>${esc(s)}<small>${esc(t("ficha.dato.sello"))}</small></span></button>`));
+  return caras.length ? filaArtistas(t(sellos.size ? arts.size ? "buscar.artistas_y_sellos" : "sellos.titulo" : "buscar.artistas"), "q-grupos", caras) : "";
 }
 // N9.617: lo nuevo y lo próximo de los sellos que sigues
 function seccionDeSellos() {
@@ -323,7 +349,6 @@ function pintar() {
   VISTAS.pendiente = k; VISTAS.familia = f; VISTAS.espera = false; VISTAS.parcial = false; VISTAS.lista = null;
   pintarVista();
   if (VISTAS.ponerY != null) { scrollTo(0, VISTAS.ponerY); VISTAS.ponerY = null; }
-  if (paginaActual()?.[0] === "sello") { const c = $("#contenido"); c.insertAdjacentHTML("afterbegin", cabeceraSello(estado.sello)); const b = $("[data-compartir-sello]", c); if (b) b.onclick = () => compartir(estado.sello, estado.sello, location.href); }
   colocarBotonesVista($("#contenido")); VISTAS.yPrevio = null; if (FOCO_SECCION) focoEncabezado();      // N9.471 (D4)
   if (faltaPorFallo()) VISTAS.espera = true;      // a medias: no se guarda para volver a ella
   VISTAS.actual = { k, f, ver: VISTAS.ver, ok: !VISTAS.espera && !VISTAS.parcial, tandas: estado.tandas, dep: depVista(), seq: VISTAS.seq, lista: VISTAS.lista, clases: $("#contenido").className };
@@ -341,7 +366,7 @@ function pintarVista() {
   PRIORITARIAS = 4; ALTAS = 0;
   if (estado.generos) return estado.generos === "sellos" ? pintarSellos() : pintarGeneros();
   const lista = DATOS.discos.filter(d => pasa(d)); VISTAS.seq = VISTAS.nuevos.length;
-  const main = $("#contenido");
+  const main = $("#contenido"); CABECERA = cabeceraActual();
   main.classList.toggle("lista", VISTA === "lista"); main.classList.toggle("grande", VISTA === "grande");
   main.classList.toggle("tabla", VISTA === "tabla");
   main.classList.toggle("pagina-artista", !!estado.artista); document.documentElement.classList.remove("carga-artista", "carga-pagina");   // N9.88: desde aquí lo mantiene la clase de main
@@ -435,14 +460,14 @@ function pintarVista() {
     const porGrupos = vis => {
       const grupos = new Map();
       for (const d of vis) { const m = mesDe(d); if (!grupos.has(m)) grupos.set(m, []); grupos.get(m).push(d); }
-      return [...grupos].map(([m, ds]) => `<h3 class="mes-grupo"${deSello ? "" : ` data-mes="${m.slice(-7)}"`}><span>${deSello ? m.slice(-4) : esc(FMT.mesAnio.format(comoFecha(m.slice(-7) + "-01")))}${m[0] === "p" ? ` · ${t("ficha.proximamente")}` : ""}</span><span>${t("discos.n", { n: porMes.get(m).length })}</span></h3>
+      return [...grupos].map(([m, ds]) => `<h3 class="mes-grupo${ds[0].nota >= 7 && ds[0].portada && ds.length > 2 ? " con-grande" : ""}"${deSello ? "" : ` data-mes="${m.slice(-7)}"`}><span>${deSello ? m.slice(-4) : esc(FMT.mesAnio.format(comoFecha(m.slice(-7) + "-01")))}${m[0] === "p" ? ` · ${t("ficha.proximamente")}` : ""}</span><span>${t("discos.n", { n: porMes.get(m).length })}</span></h3>
         <div class="rejilla">${ds.map(d => tarjeta(d)).join("")}</div>`).join("");
     };
     if (porMeses) cuerpo = porGrupos(vis); else cuerpo = `<div class="rejilla">${vis.map(d => tarjeta(d)).join("")}</div>`;
     html += `<section class="semana" data-seccion="resultados"><h2 class="barra-lista"><span class="b-n">${t("discos.n", { n: cuantos })}</span>${selectorOrdenVista()}${botonesVista()}</h2>
       ${cuerpo}</section>`;
     if (orden.length > vis.length) html += `<button class="mas" id="mas">${t("comun.ver_mas")}</button>`;
-    main.innerHTML = html; pintarMeses();
+    main.innerHTML = gruposBusqueda(lista) + html; pintarMeses();
     const seccion = main.querySelector('[data-seccion="resultados"]');
     crecer(DISCOS_POR_TANDA, orden, ordenar, tarjetas, (ds, { ultimo }) => {
       const rejilla = [...seccion.querySelectorAll(":scope > .rejilla")].at(-1);
@@ -477,13 +502,13 @@ function pintarVista() {
         <p class="sub-semana">${t("inicio.semana_del", { fecha: fechaLarga(k0) })} · ${t("discos.n", { n: ds.length })}</p>
         ${rejillaFama(ds, MIN_ESTA_SEMANA, true)}</section>`;
     }
+    html += seccionSellosInicio(publ);      // N9.631: los sellos, justo después de lo nuevo (estaban a 1.500 px)
     // 2. Mejores notas recientes (último mes), como AnyDecentMusic
     const haceUnMes = restarMeses(HOY, 1);
     // ordenadas con la nota ponderada por el número de reseñas (como AOTY y "Lo mejor"): una sola reseña de 10 no gana
     const conNota = publ.filter(d => d.nota != null && d.fecha >= haceUnMes).sort((a, b) => ponderada(b) - ponderada(a) || b.n_notas - a.n_notas).slice(0, 8);
     if (conNota.length) html += `<section class="bloque" data-seccion="mejores-notas"><h2><span>${t("inicio.mejores_notas")}</span>${verTodo({ orden: "nota" })}</h2>
       <ol class="lista-notas">${conNota.map(d => filaCompacta(d, true)).join("")}</ol></section>`;
-    html += seccionSellosInicio(publ);
     const corte = html.length;        // U10: "Esta semana" se pinta primero; el resto, en la tarea siguiente
     // 1 bis. Imprescindibles del mes (F7): nota alta con un mínimo de reseñas; si este mes aún no hay, los del anterior
     const mesActual = HOY.slice(0, 7), mesAnterior = restarMeses(HOY, 1).slice(0, 7);
@@ -564,7 +589,8 @@ function pintarPorDias(lista, main) {
   const claves = [...dias.keys()].sort().reverse();
   const visibles = claves.slice(0, estado.tandas * DIAS_POR_TANDA);
   const orden = ordenFama;
-  let html = `<nav class="linea-tiempo" aria-label="${t("dias.saltar")}">${claves.map(k =>
+  const mejor = VISTA === "rejilla" && orden(exactos.filter(d => d.portada && d.nota >= 7 && d.fecha <= HOY))[0];      // el más conocido con buena nota abre la semana o el mes
+  let html = `${tituloPeriodo(lista.length)}<nav class="linea-tiempo" aria-label="${t("dias.saltar")}">${claves.map(k =>
     `<button class="chip chip-sm" data-dia="${k}"${k === HOY ? ' aria-current="date"' : ""}>${esc(FMT.diaCorto.format(comoFecha(k)))}<small>${FMT.num.format(dias.get(k).length)}</small></button>`).join("")}
     ${sinDia.length ? `<button class="chip chip-sm" data-dia="sin">${t("dias.sin_dia")}<small>${FMT.num.format(sinDia.length)}</small></button>` : ""}</nav>`;
   const diaHTML = k => {
@@ -572,6 +598,7 @@ function pintarPorDias(lista, main) {
     return `<section class="semana dia" id="dia-${k}" data-seccion="dia"><h2><span>${esc(FMT.diaLargo.format(comoFecha(k)))}</span><span>${t("discos.n", { n: ds.length })}</span></h2>
       ${rejillaFama(ds)}</section>`;
   };
+  if (mejor && lista.length >= 12) html += `<div class="rejilla protagonista" data-seccion="periodo-mejor">${heroe(mejor)}</div>`;
   html += visibles.map(diaHTML).join("");
   const sinDiaHTML = () => !sinDia.length ? "" : `<section class="semana dia" id="dia-sin" data-seccion="dia"><h2><span>${t("dias.sin_dia")}</span><span>${t("discos.n", { n: sinDia.length })}</span></h2>
       <div class="rejilla">${orden(sinDia).map(d => tarjeta(d)).join("")}</div></section>`;

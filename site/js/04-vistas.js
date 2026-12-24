@@ -105,11 +105,9 @@ async function fotosDeOtrasPestanas() {
 function pintarCalendario(lista, main) {
   // N4.23: pestañas «Calendario» y «Muy esperados» (los próximos lanzamientos más conocidos, de más a menos fama)
   const vista = estado.vistaProx === "esperados" ? "esperados" : "calendario";
-  const pestanas = `<div class="pestanas-listas pestanas-prox" role="tablist" aria-label="${t("prox.vistas")}">${["calendario", "esperados"].map(k =>
-    `<button role="tab" data-vista-prox="${k}" aria-selected="${k === vista}">${t(k === "esperados" ? "prox.esperados_corto" : "prox.calendario")}</button>`).join("")}</div>`;
   if (vista === "esperados") {
     const prox = ordenFama(lista.filter(d => d.fecha > HOY)).slice(0, 30);
-    main.innerHTML = `${pestanas}<section class="semana" data-seccion="esperados"><h2><span>${t("prox.esperados")}</span><span>${prox.length}</span></h2>
+    main.innerHTML = `<button class="chip" data-vista-prox="calendario">‹ ${t("prox.calendario")}</button><section class="semana" data-seccion="esperados"><h2><span>${t("prox.esperados")}</span><span>${prox.length}</span></h2>
       ${prox.length ? `<div class="rejilla protagonista">${heroe(prox[0])}</div><div class="rejilla">${prox.slice(1).map(d => tarjeta(d)).join("")}</div>` : `<p class="estado">${t("estado.sin_resultados")}</p>`}</section>`;
     main.querySelectorAll("[data-vista-prox]").forEach(b => { b.onclick = () => { pasoFiltro(); estado.vistaProx = b.dataset.vistaProx === "esperados" ? "esperados" : ""; actualizar(); }; });
     return;
@@ -127,7 +125,7 @@ function pintarCalendario(lista, main) {
   for (let dia = 1; dia <= dias; dia++) {
     const f = `${mes}-${String(dia).padStart(2, "0")}`, ds = porDia.get(f) || [];
     celdas += ds.length
-      ? `<button class="cal-dia${f === HOY ? " hoy" : ""}${f === estado.diaCal ? " activo" : ""}" data-dia="${f}" aria-label="${esc(t("cal.dia", { dia, n: ds.length }))}">
+      ? `<button class="cal-dia${f === HOY ? " hoy" : f < HOY ? " pasado" : ""}${f === estado.diaCal ? " activo" : ""}" data-dia="${f}" aria-label="${esc(t("cal.dia", { dia, n: ds.length }))}">
           ${caraDia(ds)}<span class="n">${dia}</span><b>${ds.length}</b></button>`
       : `<div class="cal-dia${f === HOY ? " hoy" : ""}"><span class="n">${dia}</span></div>`;
   }
@@ -135,7 +133,7 @@ function pintarCalendario(lista, main) {
   const delDia = estado.diaCal?.startsWith(mes) ? (porDia.get(estado.diaCal) || []) : [];
   // N9.629: lo más esperado, a la vista encima del calendario
   const esperados = masEsperados(lista);
-  main.innerHTML = `${pestanas}${esperados.length >= 4 ? `<section class="bloque" data-seccion="esperados-fila"><h2><span>${t("prox.esperados_corto")}</span></h2>${carril(esperados.map(d => tarjeta(d)))}</section>` : ""}<section class="semana calendario"><h2>
+  main.innerHTML = `${esperados.length >= 4 ? `<section class="bloque" data-seccion="esperados-fila"><h2><span>${t("prox.esperados_corto")}</span><button class="ver-todo" data-vista-prox="esperados">${t("prox.ver_30")} ›</button></h2>${carril(esperados.map(d => tarjeta(d)))}</section>` : ""}<section class="semana calendario"><h2>
       <button class="cal-nav" id="calAnt" ${i <= 0 ? "disabled" : ""} aria-label="${t("cal.anterior")}">‹</button>
       <span>${FMT.mesAnio.format(comoFecha(mes + "-01"))}</span>
       <button class="cal-nav" id="calSig" ${i >= meses.length - 1 ? "disabled" : ""} aria-label="${t("cal.siguiente")}">›</button></h2>

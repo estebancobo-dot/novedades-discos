@@ -2,7 +2,7 @@
 // N9.94 (F8): el «cascarón» (página, código, estilos, textos, iconos) se sirve al instante de lo guardado y se actualiza detrás (stale-while-revalidate):
 // pasados los 10 min de caché de GitHub Pages la recarga ya no espera una ida y vuelta por archivo. index.html lleva js/<tema>.js?v=<hash> y styles.css?v=<hash>
 // (scraper/web.py), así que una página guardada pide siempre los archivos con los que se publicó: nunca se mezclan versiones.
-const VERSION = "v22";
+const VERSION = "v23";
 // N9.106-C6 y N9.503: portadas propias (img/… y las AVIF de portadas-<año>, en el mismo dominio) «caché primero» en su propia caché, con tope (se descartan las más antiguas); sobreviven a las versiones del cascarón.
 const PORTADAS = "portadas-v1", TOPE_PORTADAS = 3000, ES_FOTO = /\/(img|portadas-\d+\/p)\/.+\.(avif|webp|jpe?g|png)$/, ES_DATO = /\/data\/.+\.json$/;
 let GUARDADAS = 0;
@@ -77,7 +77,7 @@ self.addEventListener("fetch", e => {
   // (ETag → 304, casi sin bytes); la lectura siguiente ya ve lo nuevo. Sin nada guardado (primera visita) se espera a la red como siempre. Solo se guarda un 200 completo (nunca 206 ni 404).
   if (ES_DATO.test(url.pathname)) {
     e.respondWith(caches.open(VERSION).then(c => c.match(e.request).then(guardado => {
-      const red = fetch(e.request, { cache: "no-cache" }).then(r => { if (r.status === 200) c.put(e.request, r.clone()); return r; });
+      const red = fetch(e.request, { cache: "no-cache" }).then(r => { if (r.status === 200) { const copia = r.clone(); e.waitUntil(c.put(e.request, copia).then(() => olvidarViejas(c, url)).catch(() => {})); } return r; });
       if (guardado) { e.waitUntil(red.catch(() => {})); return guardado; }
       return red;
     })));

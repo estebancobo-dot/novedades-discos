@@ -61,7 +61,7 @@ button, input { font: inherit; color: inherit; }
 .artista-cab { padding: 6px 0 14px; border-bottom: 1px solid var(--linea); margin-bottom: 14px; position: relative; }
 .artista-cab .aviso { margin: 0; text-transform: uppercase; letter-spacing: .05em; font-size: 13px; }
 .a-nombre { margin: 2px 0 6px; font-family: var(--titulos); font-size: 30px; line-height: 1.1; }
-.a-datos { color: var(--tinta-suave); margin: 0 0 6px; }
+.a-datos { color: inherit; margin: 0 0 10px; }
 .b-seguir { border: 1px solid var(--acento); color: var(--acento); background: transparent; border-radius: var(--pildora); padding: 6px 14px;
   font: inherit; font-weight: 600; cursor: pointer; min-height: 36px; }
 .b-seguir[aria-pressed="true"] { background: var(--acento); color: var(--acento-tinta); }
@@ -128,8 +128,7 @@ main { padding: 0 var(--gutter) 40px; max-width: 1280px; margin: 0 auto; }
   font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-suave);
   margin: 0 0 10px; display: flex; justify-content: space-between; gap: 8px;
 }
-.semana.prox h2 { color: var(--acento); }
-.rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; row-gap: 26px; }
+.rejilla { display: grid; grid-template-columns: repeat(var(--columnas, 2), minmax(0, 1fr)); gap: 14px 12px; row-gap: 26px; }
 @media (min-width: 560px) { .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 820px) { .rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .rejilla { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
@@ -200,7 +199,7 @@ dialog#ficha::backdrop { background: rgb(0 0 0 / .55); }
 }
 .f-cuerpo { padding: 16px var(--gutter) calc(20px + env(safe-area-inset-bottom)); }
 .f-cuerpo h2 { margin: 0; font-size: 22px; line-height: 1.2; }
-.f-datos { font-size: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 4px 0 14px; padding: 10px 0; border-block: 1px solid var(--linea, rgba(0,0,0,.12)); }
+.f-datos { font-size: 14px; display: grid; gap: 8px 16px; margin: 4px 0 14px; padding: 10px 0; border-block: 1px solid var(--linea, rgba(0,0,0,.12)); grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .f-cuerpo h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-suave); margin: 16px 0 6px; }
 .f-lista { list-style: none; padding: 0; margin: 0; }
 .f-lista li { padding: 7px 0; border-bottom: 1px solid var(--linea); display: flex; justify-content: space-between; gap: 10px; }
@@ -394,7 +393,7 @@ main#contenido { min-height: 100vh; }
 .f-seccion { font-family: var(--titulos); font-size: 22px; margin: 22px 0 10px; }
 .resenas { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
 .resena-tarjeta { display: flex; gap: 12px; align-items: flex-start; background: var(--fondo); border: 1px solid var(--linea); border-radius: var(--r); padding: 12px; min-width: 0; box-sizing: border-box; overflow-wrap: anywhere; }
-.resena-tarjeta .nota-caja { flex: none; }
+.resena-tarjeta .nota-caja { flex: none; min-width: 44px; height: 44px; font-size: 18px; }
 .nota-caja.sin { background: var(--linea); color: var(--tinta-suave); }
 .r-cuerpo { min-width: 0; flex: 1; }
 .r-cab { margin: 0; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
@@ -501,7 +500,7 @@ img.entera { object-fit: contain !important; background: var(--linea); }
 .mini { display: flex; flex-direction: column; width: 160px; gap: 4px; background: none; border: 0; padding: 0; text-align: left;
   font: inherit; color: inherit; cursor: pointer; }
 .mini .portada { width: 160px; }
-.m-titulo { font-family: var(--titulos); font-size: 14px; line-height: 1.25; }
+.m-titulo { font-family: var(--titulos); line-height: 1.25; font-size: 15.5px; font-weight: var(--peso); letter-spacing: var(--apretar); }
 .m-fecha { font-size: 13px; color: var(--tinta-suave); }
 .tabla-caja { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .tabla-discos { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
@@ -673,7 +672,7 @@ dialog.leyenda .lista-badge { position: static; }
 /* N5.1: pantalla de géneros */
 .g-intro { margin: 4px 0 8px; font-size: 14px; opacity: .75; }
 .generos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 22px 14px; }
-.genero { color: inherit; cursor: pointer; font: inherit; align-items: start; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-content: start; padding: 0; border: 0; background: none; text-align: left; border-radius: 0; }
+.genero { color: inherit; cursor: pointer; font: inherit; align-items: start; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-content: start; padding: 0; border: 0; background: none; text-align: left; border-radius: 0; display: block; }
 .genero:hover { border-color: currentColor; }
 .g-nombre { font-weight: 600; }
 .g-n { font-variant-numeric: tabular-nums; opacity: .7; }
@@ -688,7 +687,6 @@ dialog#ficha:focus, dialog#ficha:focus:not(:focus-visible), dialog#ficha :focus:
 .tarjeta:active { opacity: .85; }
 
 .lista-anual ul.sin-numero{list-style:none;padding-left:0}
-.flechas-semana{display:inline-flex;align-items:center;gap:6px;margin-left:8px}.flechas-semana .semana-txt{font-size:.8rem;white-space:nowrap}.flechas-semana button:disabled{opacity:.4}
 
 /* N8.1: cabecera de cada mes dentro de una lista larga de resultados */
 .mes-grupo { display: flex; justify-content: space-between; align-items: baseline; font-size: 24px; border: 0; padding: 0; margin: 26px 0 12px; line-height: 1.15; }
@@ -900,13 +898,7 @@ small { font-size: 13px; }
 /* A9: homónimos con su foto */
 
 .homonimo .a-datos { margin: 0 0 6px; }
-/* A13: escritorio: contenido del artista a un ancho de lectura y cabecera en dos columnas */
-@media (min-width: 900px) {
-  main.pagina-artista, html.carga-artista main { max-width: 1040px; }
-  .artista-cab { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
-  .artista-cab .a-der .a-resumen { margin-top: 4px; }
-  .artista-cab .a-der { min-width: 0; }
-}
+
 @media (max-width: 559px) {
   .a-sello { display: none; }      /* A6: el sello no cabe en la cabecera del móvil (sale en cada ficha de disco) */
   .artista-cab .b-escuchar { padding-block: 8px; min-height: 44px; }
@@ -953,7 +945,8 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type=
 @media (min-width: 900px) { .sugerencias { left: auto; right: 0; width: min(520px, 100%); } }
 
 /* N9.24/N9.88 (CLS de ?artista= directo, 13-dic): la página del artista no lleva pestañas de familia ni atajos de fecha; se ocultan desde el primer pintado (clase puesta en index.html) para que la cabecera no encoja 52 px al llegar los datos (CLS 0,106 en escritorio) */
-html:is(.carga-artista, .carga-pagina) :is(#familias, #rapidos) { display: none; }
+html:is(.carga-artista, .carga-pagina) :is(#familias, #rapidos), html.carga-artista #abrirFiltros { display: none; }
+main { display: flow-root; }      /* el margen de la primera cabecera no mueve la página entera */
 html:is(.carga-artista, .carga-pagina) .pagina-barra[hidden] { display: flex !important; visibility: hidden; min-height: 54px; }       /* su sitio, reservado hasta que llega el artista */
 
 /* N9.24 (WCAG 2.4.7): las fechas Desde/Hasta del panel de filtros muestran el contorno al tabular (su regla de caja pisaba el contorno general) */
@@ -1115,10 +1108,9 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
 @media (max-width: 700px) { .tabla-discos td.t-fecha > span:last-child { display: inline-block; max-width: 58px; vertical-align: middle; line-height: 1.2; } .t-mini { margin-right: 8px; } }
 /* fotos en Géneros (Rate Your Music), en artistas parecidos (AOTY) y en las sugerencias del buscador */
 
-.genero .g-cara { grid-row: 1 / span 2; width: 64px; border-radius: var(--r); display: block; }
-.genero .g-desc { grid-column: 1 / -1; font-size: 13px; }
 .a-pares { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 10px; }
 .a-par { flex: none; width: 88px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 13.5px; line-height: 1.25; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.a-par .portada { width: 88px; }
 .a-par img, .a-par:not(:has(img))::before { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; background: var(--linea); display: block; }
 .a-par:not(:has(img))::before { content: attr(data-inicial); display: flex; align-items: center; justify-content: center; color: var(--tinta-suave); font-size: 34px; font-weight: 700; }      /* sin foto, su inicial */
 .a-par-nombre { overflow-wrap: anywhere; }
@@ -1155,8 +1147,7 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
 @media (max-width: 759px) {
   .cab-generos { display: flex; align-items: center; padding-right: var(--gutter); }
   .cab-generos > .familias { flex: 1 1 auto; min-width: 0; margin: 0; padding-inline: var(--gutter) 0; }
-  .cab-generos > .rapidos { flex: none; padding: 0 0 0 10px; gap: 4px; overflow: visible; }
-  .rapidos > .chip, .rapidos .semana-txt, .rapidos:not(:has(.flechas-semana)) { display: none; }
+  .cab-generos > .rapidos { display: none; }
   .vista-sel { display: block; font: inherit; font-size: 13px; color: var(--tinta); background: var(--superficie); border: 1px solid var(--borde-campo, var(--tinta-suave)); border-radius: var(--r); min-height: 36px; }
   .vistas-lista { display: none !important; }
   .vista-sel { position: relative; width: 44px; display: grid; place-items: center; overflow: hidden; }      /* en iPhone el desplegable invisible sobresalía y la página se podía arrastrar de lado */
@@ -1195,21 +1186,16 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
 .lista-anual.con-fotos li > .l-mini[data-abrir] { cursor: pointer; }
 .lista-anual.con-fotos li > .l-mini + span { display: inline-block; vertical-align: middle; max-width: calc(100% - 58px); }
 .lista-anual.con-fotos li { padding: 5px 0; }
-/* N9.490: índice de sellos (sin portada: dos columnas de texto) */
-.genero.sello { grid-template-columns: minmax(0, 1fr) auto; min-height: 44px; align-items: center; }
-.genero.sello .g-nombre { overflow-wrap: anywhere; }
 .s-controles { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 4px 0 12px; }
 .s-controles input { flex: 1 1 200px; }
 .s-controles input, .s-controles select { min-height: 44px; font: inherit; font-size: 16px; color: inherit; background: var(--superficie); border: 1px solid var(--tinta-suave); border-radius: var(--r); padding: 0 12px; }
 .s-mas { text-align: center; margin: 16px 0; }
 #sellosLista[aria-busy="true"] { min-height: 60vh; }
 /* N9.567 y N9.598: página de artista en el móvil, con el mismo esquema que la ficha del disco: barra «← nombre», foto, nombre, datos, botones y accesos directos */
-.a-fila, .d-tipos { display: flex; align-items: center; gap: 8px; }
-.a-fila { flex-wrap: wrap; margin-bottom: 8px; }
+.d-tipos { display: flex; align-items: center; gap: 8px; flex: 1 1 100%; flex-wrap: wrap; }
 [data-seccion="discografia"] .a-activo { margin-top: 20px; }
-.a-fila .a-acciones { margin: 0; }
-.a-fila .chips, .d-tipos .chips { margin: 0; }
-.d-tipos { flex: 1 1 100%; flex-wrap: wrap; }
+.d-tipos .chips { margin: 0; }
+
 @media (max-width: 899px) {
   .artista-cab { padding: 0 0 4px; border-bottom: 0; margin-bottom: 8px; }
   .artista-cab .a-foto { margin: 4px 0 14px; width: 100%; }
@@ -1217,7 +1203,7 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
   .artista-cab .a-foto img, .artista-cab .a-foto-espera { max-height: none; }
   .a-izq > .a-mono { float: right; margin: 0 0 8px 12px; width: 72px; height: 72px; font-size: 30px; }
   .a-titulo .a-nombre { margin: 0 0 4px; }
-  .a-titulo .a-origen { margin: 0 0 6px; }
+  .a-titulo .a-origen { margin: 0 0 2px; line-height: 1.3; }
   .d-tipos .d-orden > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .d-controles { margin: 0 0 10px; }
   .d-buscar { margin: 0; }
@@ -1267,7 +1253,7 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
   .a-izq:not(:has(> .a-foto)) { padding-top: 14px; }
   .saltos { margin-bottom: 4px; }
   .pagina-artista .f-acciones > * { min-height: 44px; font-size: 15px; }
-  .pagina-barra .pagina-titulo { flex: 1; min-width: 0; font-size: 16px; font-weight: 600; }
+  .pagina-barra .pagina-titulo { flex: 1; min-width: 0; font-size: 16px; }
   #buscarPagina { display: block; }
   .cab:not(.buscando):has(> .pagina-barra:not([hidden])) > .cab-fila, html:is(.carga-artista, .carga-pagina) .cab-fila { display: none; }
   .cab.buscando > .pagina-barra { display: none; }
@@ -1306,11 +1292,6 @@ body:has(#ajustes:not([hidden])) main#contenido { min-height: 0; }
 #fPrincipal { margin: 12px 0; }
 #ficha #fPrincipalEnlace { box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 10px 14px; background: var(--acento); border-color: var(--acento); color: var(--acento-tinta); font-weight: 700; text-decoration: none; }
 @media (max-width: 759px) { #ficha .migas { display: none; } #ficha .f-acciones button:not([aria-pressed="true"]) { border-color: transparent; background: none; } }
-/* N9.617: la página de un sello, con las piezas de la del artista; sus artistas, en una fila que se desliza */
-.sello-cab { margin: 8px 0 12px; }
-.sello-cab .s-artistas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 12px calc(-1 * var(--gutter)) 0; padding: 2px var(--gutter); }
-.sello-cab .s-artistas .chip { flex: none; }
-.s-veces { color: var(--tinta-suave); }
 
 /* ===================================================================== N9.629: rediseño del 23-dic (mensaje 530) */
 /* títulos: grandes y con la letra del estilo */
@@ -1336,7 +1317,7 @@ main:not(.lista):not(.grande) :is(.protagonista .tarjeta, .ranking-lista > li:fi
   display: block; width: 100%; padding: 0; background: color-mix(in srgb, var(--tono, #555) 40%, #0e0e10); color: #fff; border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); }
 main:not(.lista):not(.grande) .protagonista .portada, main:not(.lista):not(.grande) .ranking-lista > li:first-child .portada { border-radius: 0; box-shadow: none; }
 main:not(.lista):not(.grande) .protagonista .t-texto, main:not(.lista):not(.grande) .ranking-lista > li:first-child .r-texto { padding: 16px 18px 20px; }
-main:not(.lista):not(.grande) :is(.protagonista .t-titulo, .ranking-lista > li:first-child .r-titulo) { font-size: clamp(30px, 9vw, 44px); line-height: 1; white-space: normal; -webkit-line-clamp: 3; }
+main:not(.lista):not(.grande) :is(.protagonista .t-titulo, .ranking-lista > li:first-child .r-titulo) { font-size: clamp(30px, 9vw, 44px); line-height: 1.08; padding-bottom: .1em; text-wrap: balance; white-space: normal; -webkit-line-clamp: 3; }
 main:not(.lista):not(.grande) :is(.protagonista .t-artista, .ranking-lista > li:first-child .r-artista) { font-size: 19px; margin-top: 6px; }
 .protagonista .h-cita { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; height: 4.05em; margin-top: 12px; font-size: 16px; line-height: 1.35; color: #fff; }
 .protagonista + .carril { margin-top: 20px; }
@@ -1375,10 +1356,10 @@ main:not(.lista):not(.grande) :is(.protagonista .t-artista, .ranking-lista > li:
 .sello-ficha:focus-visible, .genero:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
 
 /* el más conocido de cada mes, con el doble de sitio: la foto a un lado y el texto al otro */
-main:not(.lista):not(.grande) .mes-grupo + .rejilla > .tarjeta:first-child { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; --tinta-suave: var(--tinta); background: color-mix(in srgb, var(--tono, #888) 16%, var(--fondo)); border-radius: var(--radio); overflow: hidden; padding: 0; }
-main:not(.lista):not(.grande) .mes-grupo + .rejilla > .tarjeta:first-child .portada { border-radius: 0; box-shadow: none; }
-main:not(.lista):not(.grande) .mes-grupo + .rejilla > .tarjeta:first-child .t-texto { padding: 10px 10px 10px 0; }
-main:not(.lista):not(.grande) .mes-grupo + .rejilla > .tarjeta:first-child .t-titulo { font-size: clamp(20px, 5.4vw, 26px); line-height: 1.04; -webkit-line-clamp: 3; overflow-wrap: anywhere; }
+main:not(.lista):not(.grande) .con-grande + .rejilla > .tarjeta:first-child { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; --tinta-suave: var(--tinta); background: color-mix(in srgb, var(--tono, #888) 16%, var(--fondo)); border-radius: var(--radio); overflow: hidden; padding: 0; }
+main:not(.lista):not(.grande) .con-grande + .rejilla > .tarjeta:first-child .portada { border-radius: 0; box-shadow: none; }
+main:not(.lista):not(.grande) .con-grande + .rejilla > .tarjeta:first-child .t-texto { padding: 10px 10px 10px 0; }
+main:not(.lista):not(.grande) .con-grande + .rejilla > .tarjeta:first-child .t-titulo { font-size: clamp(20px, 5.4vw, 26px); line-height: 1.04; -webkit-line-clamp: 3; overflow-wrap: anywhere; }
 
 /* «Lo mejor»: el puesto, en grande, sobre la esquina de la foto */
 main:not(.lista):not(.grande) .ranking-lista > li:first-child { grid-column: 1 / -1; }
@@ -1391,10 +1372,6 @@ main:not(.lista):not(.grande) .ranking-lista > li:not(:first-child) .r-texto { p
 
 @media (min-width: 640px) { .generos { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important; } }
 
-.genero > :is(.g-cara, .mosaico) { grid-column: 1 / -1; grid-row: auto; width: 100%; height: auto; aspect-ratio: 1; margin: 0 0 8px; border-radius: var(--radio); }
-.genero .g-nombre { grid-column: 1; font-family: var(--titulos); font-weight: var(--peso); letter-spacing: var(--apretar); font-size: 18px; line-height: 1.1; }
-.genero .g-n { grid-column: 2; font-size: 13px; line-height: 20px; }
-
 .genero.sello .mosaico.m0 { aspect-ratio: 1; }
 
 /* ficha del disco y página del artista: la foto de borde a borde y la cabecera, del color de su foto */
@@ -1404,7 +1381,7 @@ main:not(.lista):not(.grande) .ranking-lista > li:not(:first-child) .r-texto { p
 .con-ambiente { position: relative; isolation: isolate; overflow: clip; }
 /* se difumina una copia diez veces menor y se agranda: se ve igual, y en un móvil lento la pantalla se mueve el doble de fluida (medido con el motor del iPhone: abrir una ficha, de 962 a 480 ms) */
 .con-ambiente::before { content: ""; position: absolute; left: -12%; top: -12%; width: 12.4%; height: 12.4%; transform: scale(10); transform-origin: 0 0; will-change: transform; z-index: -1; background: var(--amb) center / cover; filter: blur(3px) saturate(1.5) brightness(.36); }
-.f-titulo, .a-nombre { font-size: clamp(32px, 9vw, 48px); line-height: 1; }
+.f-titulo, .a-nombre { font-size: clamp(32px, 9vw, 48px); line-height: 1.05; text-wrap: balance; }
 .f-cab .chip, .artista-cab .chip { background: rgb(255 255 255 / .14); border-color: transparent; color: #fff; }
 @media (max-width: 759px) {
   .f-cab .f-portada:not(.sin) { width: 100%; margin: 0; border-radius: 0; }
@@ -1456,7 +1433,7 @@ main:not(.lista):not(.grande) .ranking-lista > li:not(:first-child) .r-texto { p
 [data-seccion="semana"] > .sub-semana, .previa > .sub-semana { margin: 2px 0 12px; font-size: 14px; }
 .carril > * { align-self: start; }
 main:not(.lista):not(.grande) .rejilla .t-meta { flex-wrap: nowrap; } main:not(.lista):not(.grande) .rejilla .t-fecha-res { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.marca, h1, h2, h3, .t-titulo, .r-titulo, .sello-ficha b, .g-nombre, .n-titulo { font-synthesis: none; }
+.marca, h1, h2, h3, .pagina-titulo, .t-titulo, .r-titulo, .sello-ficha b, .g-nombre, .n-titulo { font-synthesis: none; }
 /* la primera sección va pegada a las pestañas de género: sin otra raya, y con sitio para su fecha debajo del título */
 #contenido > :is(.semana:first-child, .previa) > h2.barra-lista { border-top: 0; padding: 5px 0 5px; line-height: 1; }
 /* el alto de una fila no depende de cuáles de sus discos estén puestos: sitio para dos líneas de título (N9.633) */
@@ -1465,3 +1442,63 @@ main:not(.lista):not(.grande) .rejilla .t-meta { flex-wrap: nowrap; } main:not(.
 .semana > h2:not(.barra-lista) > span:first-child, .bloque > h2:not(.barra-lista) > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .semana > h2:not(.barra-lista) > :last-child:not(:first-child), .bloque > h2:not(.barra-lista) > :last-child:not(:first-child) { flex: none; white-space: nowrap; }
 @media (max-width: 359px) { .semana > h2, .bloque > h2 { font-size: 16.5px; } }
+
+/* N9.629: la cabecera de una página (sello, género) y la del artista: la foto y, a su lado o debajo, qué es, su nombre, sus datos y sus botones */
+.pag-cab { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px 16px; align-items: end; }
+.pag-cab .p-foto :is(.portada, .mosaico) { width: 100%; border-radius: var(--radio); }
+.p-tipo { margin: 0 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-suave); }
+.pag-cab .a-nombre { margin: 0; font-size: clamp(26px, 7.4vw, 60px); overflow-wrap: anywhere; }
+.p-mas { grid-column: 1 / -1; }
+.p-texto .enlace-filtro { min-height: 0; padding-block: 11px; margin-block: -11px; }
+button.ver-todo { background: none; border: 0; cursor: pointer; }
+
+.cal-dia.pasado img { opacity: .5; }
+.p-texto { margin: 0 0 8px; line-height: 1.4; max-width: 70ch; }
+
+.a-datos dd { font-size: 20px; font-family: var(--titulos); font-weight: var(--peso); letter-spacing: var(--apretar); }
+.a-pares.cuadradas { align-items: start; } .a-pares.cuadradas .a-par { align-items: start; text-align: left; } .a-pares.cuadradas .a-par small { display: block; color: var(--tinta-suave); } .a-par .mosaico { width: 88px; } .a-par .mosaico img { width: 100%; height: 100%; border-radius: 0; } .a-pares.cuadradas .a-par :is(.portada > img, .portada), .a-pares.cuadradas .a-par:not(:has(img))::before { border-radius: var(--radio); }
+@media (max-width: 899px) { .pag-cab { padding: 24px var(--gutter) 12px; align-items: center; } .pag-cab .f-datos { border: 0; padding: 0; margin: 8px 0 0; gap: 0 10px; grid-template-columns: repeat(3, auto); justify-content: start; } .pag-cab .f-datos dt { text-transform: none; letter-spacing: 0; } .pag-cab .f-datos dd { font-size: 18px; } .pag-cab .p-texto { margin-bottom: 4px; }
+  .artista-cab:not(.pag-cab) .f-datos { padding: 6px 0; margin-bottom: 6px; } }
+@media (min-width: 900px) {
+  .pag-cab { grid-template-columns: 240px minmax(0, 1fr); gap: 0 32px; margin: 8px 0 24px; } .pag-cab .p-foto { grid-row: 1 / span 2; align-self: center; } .pag-cab .p-mas { grid-column: 2; align-self: start; } .pag-cab .f-datos { max-width: 520px; }
+  .pagina-artista .artista-cab { margin: 8px 0 24px; } .a-izq:has(> :is(.a-foto, .a-mono, .a-foto-espera)) { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 0 36px; align-content: center; }
+  .a-izq > * { grid-column: 2; } .a-izq > :is(.a-foto, .a-mono, .a-foto-espera) { grid-column: 1; grid-row: 1 / span 12; margin: 0; align-self: center; } .a-izq .f-datos { max-width: 520px; } .artista-cab .saltos { margin: 4px 0 0; padding: 0; }
+  .a-bio, .a-der { max-width: 80ch; } :is([data-seccion="lo-mejor-de"], [data-seccion="esperados-fila"]) .tarjeta:nth-child(n + 7) { display: none; }
+}
+/* una semana o un mes: su nombre en grande, entre las flechas */
+.periodo { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: clamp(20px, 6vw, 34px); line-height: 1.05; font-family: var(--titulos); font-weight: var(--peso); letter-spacing: var(--apretar); }
+.periodo > .semana-txt { flex: 1 1 auto; min-width: 0; } .periodo > .cal-nav { flex: none; } .periodo .semana-txt::first-letter { text-transform: uppercase; }
+.periodo small { display: block; margin-top: 3px; font: 400 14px/1.2 var(--letra); letter-spacing: 0; color: var(--tinta-suave); }
+@media (min-width: 900px) { .periodo > .semana-txt { flex: 0 1 auto; } .periodo > .vistas { margin-left: auto; } }
+[data-seccion="periodo-mejor"] { margin-bottom: 26px; }
+/* géneros y sellos: el nombre y el número, sobre su foto */
+
+.genero.sello, .g-foto { position: relative; display: block; border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); aspect-ratio: 1; }
+.genero.sello { width: 100%; } .genero :is(.g-cara, .mosaico) { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+.genero.sello::after, .g-foto::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / .86) 72%); }
+.genero :is(.g-nombre, .g-n) { position: absolute; z-index: 1; left: 12px; right: 12px; color: #fff; } .genero .g-nombre { bottom: 30px; font-family: var(--titulos); font-weight: var(--peso); letter-spacing: var(--apretar); font-size: 20px; line-height: 1.08; overflow-wrap: anywhere; }
+.genero .g-n { bottom: 10px; font-size: 13px; line-height: 18px; }
+.genero .g-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 8px; font-size: 13px; line-height: 1.35; opacity: 1; color: var(--tinta-suave); }
+@media (max-width: 899px) { [data-seccion="generos"] .g-saltos:not(.g-indices) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); } .g-saltos .chip { flex: none; } }
+/* la ficha: secciones con título de verdad, la crítica primero y en fila, y lo relacionado con su foto */
+#ficha .f-cuerpo > h3, #ficha #fRelacionados > h3, .a-parecidos > .f-seccion, .a-bio > .f-seccion { margin: 30px 0 10px; font-family: var(--titulos); font-weight: var(--peso); letter-spacing: var(--apretar); font-size: 22px; line-height: 1.15; text-transform: none; color: var(--tinta); }
+#ficha .f-cuerpo .f-datos { border: 0; padding: 0; margin: 0; }
+ .m-artista { font-size: 14px; }
+
+@media (max-width: 899px) {
+  #ficha .resenas { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: min(84vw, 340px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-left: var(--gutter); margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter) 8px; scrollbar-width: none; }
+  #ficha .resena-tarjeta { scroll-snap-align: start; } #ficha .mini-tarjetas { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
+}
+/* tocar con el dedo: nada por debajo de 44 px */
+@media (max-width: 899px), (pointer: coarse) { .filtro-resenas button, .f-ins, .b-compartir, .sello-ficha, .mi-copia button, .periodos button, .a-pie button { min-height: 44px; } }
+select, button, input { font-family: var(--letra); }
+
+/* cada estilo coloca los discos a su manera: revista, dos grandes; vinilo, cada disco en su funda; escenario, uno por fila sobre el color de su portada; fanzine, tres pequeños y juntos */
+@media (max-width: 559px) { [data-estilo="fanzine"] { --columnas: 3; } [data-estilo="fanzine"] .rejilla:not(.protagonista, .carril) { gap: 14px 8px; } [data-estilo="fanzine"] main:not(.lista, .grande) .rejilla:not(.protagonista, .carril) > .tarjeta:not(.con-grande + .rejilla > :first-child) .t-titulo { font-size: 14.5px; } }
+[data-estilo="vinilo"] main:not(.lista, .grande, .tabla) .rejilla:not(.protagonista) > .tarjeta { background: var(--superficie); border: 1px solid var(--linea); border-radius: calc(var(--radio) + 4px); padding: 8px 8px 10px; box-shadow: var(--sombra); }
+[data-estilo="vinilo"] .rejilla .tarjeta:not(.con-ambiente) .portada { box-shadow: none; }
+[data-estilo="escenario"] main:not(.lista, .grande, .tabla) .rejilla:not(.protagonista, .carril) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; }
+[data-estilo="escenario"] main:not(.lista, .grande, .tabla) .rejilla:not(.protagonista, .carril) > .tarjeta { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; align-items: center; padding: 0 12px 0 0; border-radius: var(--radio); overflow: hidden; background: color-mix(in srgb, var(--tono, #888) 26%, var(--superficie)); --tinta-suave: var(--tinta); }
+[data-estilo="escenario"] main:not(.lista, .grande, .tabla) .rejilla:not(.protagonista, .carril) .portada { border-radius: 0; box-shadow: none; }
+@media (max-width: 559px) { main:not(.lista):not(.grande) .con-grande + .rejilla > .tarjeta:first-child { grid-column: 1 / -1; } }
+[data-estilo="escenario"] main:not(.lista, .grande, .tabla) .con-grande + .rejilla:not(.protagonista, .carril) > .tarjeta:first-child { grid-column: 1 / -1; grid-template-columns: minmax(0, min(50%, 240px)) minmax(0, 1fr); }

@@ -104,6 +104,11 @@ jobs:
         env:
           PAGINA: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
         run: node tests/e2e/publicada.cjs "$PAGINA"
+      - name: Ningún hueco al bajar, en las 18 pantallas publicadas (N9.635)
+        if: "!cancelled() && (steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url)"
+        env:
+          PAGINA: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
+        run: node tests/e2e/huecos.cjs "$PAGINA"
       - name: Primera visita con un móvil lento y artista directo (N9.625)
         if: "!cancelled() && (steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url)"
         env:

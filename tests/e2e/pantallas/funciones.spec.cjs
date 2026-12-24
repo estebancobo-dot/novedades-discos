@@ -28,7 +28,7 @@ test('importar artistas escritos a mano, sin repetir, y ver sus discos nuevos', 
 
 test('cada disco parecido dice por qué se parece', async ({ page, datos }) => {
   await preparar(page); await abrir(page, 'mejor', datos); await page.locator('#contenido [data-id]').first().click();
-  const filas = page.locator('#fRelacionados .f-lista li'); await expect(filas.first()).toBeAttached();
+  const filas = page.locator('#fRelacionados .mini-tarjetas li:has(.m-artista)'); await expect(filas.first()).toBeAttached();
   expect(await filas.evaluateAll(f => f.filter(x => !x.querySelector('.motivo')?.textContent.trim()).length), 'parecidos sin motivo').toBe(0);
 });
 
@@ -50,7 +50,7 @@ test('los meses se leen «Diciembre de 2026» y las fotos no son sellos', async 
   await expect(mes, '«Diciembre De 2026» (N8.3)').toHaveCSS('text-transform', 'none'); await expect(mes).not.toContainText(/ De /);
   // N9.112: el usuario las vio «demasiado pequeñas»; medidas mínimas de lo que se ve hoy
   await preparar(page); await abrir(page, 'mejor', datos); await page.locator('#contenido [data-id]').first().click();
-  const parecido = page.locator('#fRelacionados .f-lista img').first(); await expect(parecido).toBeAttached();
+  const parecido = page.locator('#fRelacionados .mini-tarjetas img').first(); await expect(parecido).toBeAttached();
   expect(await parecido.evaluate(i => i.getBoundingClientRect().width), 'portada de un parecido').toBeGreaterThanOrEqual(88);
 });
 

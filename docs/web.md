@@ -56,10 +56,10 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 ### Cómo se cargan las portadas
 1. `portadaHTML` (01-base.js:267) pone la dirección y los tamaños: copia de Cover Art Archive 400/800, copia de revistas 200/600, Deezer 250/350/500 en WebP. Solo 4 servidores permitidos (`imagen_hosts` en
    `data/presupuesto_rendimiento.yaml`); una portada de revista sin copia propia no se pide.
-2. Las 4 primeras se piden ya (2 con prioridad alta); el resto lleva la carga perezosa del navegador (`loading="lazy"`), adelantada a 3.000 px (`MARGEN_FOTOS`, mensaje 506: con los 1.250 px del navegador, un tercio de los huecos a la vista estaba vacío al bajar deprisa). Es lo que recomienda web.dev y lo que usan New Music Tracker y
-   Apple Music; medido el 22-dic, igual que el cargador propio que había (portada 2,03 s frente a 2,04; bajar rápido 3,5 frente a 3,3). No volver a escribir uno.
+2. Una sola reserva para todas las pantallas (`pedirFotos`, `02-portadas.js`, N9.635): 20 a la vez; primero las que se ven, luego las que vienen al bajar (60 al abrir, 120 desde que se baja), después lo que se dejó atrás y, con el móvil parado, el principio de las otras pestañas. Siempre la foto que se va a enseñar, nunca otra más pequeña (mensaje 535). Con mala conexión o ahorro de datos, solo al bajar.
+   Lo vigila `tests/e2e/huecos.cjs`: 18 pantallas a 1.000, 3.000 y 9.000 px/s, en cada subida y en la web publicada. Sin la reserva, 75 % de huecos en un mes a 9.000 px/s; con ella, 0.
 3. Las tarjetas no se quitan al bajar. Hasta 400 imágenes se reutilizan entre pantallas.
-4. Mientras llega se ve el color medio (`tono`), solo si hay copia propia. En la segunda visita, las propias salen de la caché del móvil (`sw.js`, tope 1.200).
+4. Mientras llega se ve el color medio (`tono`), solo si hay copia propia. En la segunda visita, las propias salen de la caché del móvil (`sw.js`, tope 3.000).
 5. Al recargar o volver desde otra web sigue en pantalla lo de antes hasta que la página nueva está en su sitio y con sus fotos (0,9 s como mucho): hoja `espera.css` con `blocking="render"`, que `sw.js` tarda en dar y el guion de `index.html` quita. Ocultar la página no sirve: deja un fotograma en blanco. Sin trabajador de la web sale la última pantalla guardada (`nd:foto`).
 
 ### Reglas de diseño que se siguen

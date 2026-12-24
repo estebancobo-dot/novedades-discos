@@ -63,6 +63,12 @@ vitales_portadas_high_max: 2      # portadas distintas con fetchpriority="high" 
 # «contenido» = primer disco a la vista; «fotos» = todas las de la pantalla pintadas. Medido antes de N9.115 y N9.554: año 7.655/>9.000, Lo mejor 3.785/4.325, Mi música 3.533/3.983.
 # Los topes llevan un margen de la mitad sobre lo medido con el arreglo. Bajarlos cuando las portadas salgan de copias propias (N9.503).
 pantalla_portada_contenido_ms_max: 1300
+# N9.635 (mensajes 534 y 542): fotos nuestras a la vista y sin pintar, en las 18 pantallas (tests/e2e/huecos.cjs, en cada subida y en la web publicada). Medido el 23-dic: 0 en casi todas
+# (antes: 53 % en un mes y en un género, 94 % en Sellos). El margen es para la red de la máquina que mide.
+huecos_despacio_pct_max: 2        # bajando a 1.000 px/s
+huecos_normal_pct_max: 3          # a 3.000 px/s
+huecos_deprisa_pct_max: 5         # a 9.000 px/s (diez pantallas por segundo)
+huecos_fotos_al_abrir_ms_max: 2500      # desde que se ve la lista hasta que están todas sus fotos, sin nada guardado
 pantalla_portada_fotos_ms_max: 3200
 pantalla_recarga_contenido_ms_max: 800
 pantalla_recarga_fotos_ms_max: 3600
