@@ -254,7 +254,7 @@ dialog#ficha::backdrop { background: rgb(0 0 0 / .55); }
 .info { border: 0; background: none; cursor: pointer; color: var(--tinta-suave); padding: 0 2px; font-size: 13px; min-width: 34px; min-height: 34px; display: inline-grid; place-items: center; }
 .chip-grupo { display: inline-flex; align-items: center; }
 .toast {
-  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50;
+  position: fixed; inset: auto auto calc(20px + env(safe-area-inset-bottom)) 50%; margin: 0; border: 0; width: max-content; max-width: calc(100vw - 32px); transform: translateX(-50%); z-index: 50;
   background: var(--tinta); color: var(--fondo); padding: 10px 16px; border-radius: var(--r); font-size: 14px; box-shadow: var(--sombra);
 }
 
@@ -363,6 +363,9 @@ button.cal-dia { cursor: pointer; }
 .migas { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--tinta-suave); margin-bottom: 6px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .migas span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.f-tit { display: flex; align-items: flex-start; gap: 4px; }
+.f-tit .f-titulo { min-width: 0; overflow-wrap: anywhere; }
+.f-copiar { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--acento); border-radius: var(--pildora); }
 .f-titulo { font-family: var(--titulos); font-size: 30px; line-height: 1.1; margin: 2px 0 4px; font-weight: 700; }
 .de-artista { margin: 0 0 14px; font-size: 17px; }
 .de-artista .enlace-filtro { font-weight: 600; }
@@ -1290,8 +1293,9 @@ main:not(.lista):not(.grande):not(.tabla) .ranking-lista > li:not(:first-child) 
 @media (max-width: 759px) {
   .f-cab .f-portada:not(.sin) { width: 100%; margin: 0; border-radius: 0; }
   .f-cab .f-id { padding: 8px var(--gutter) 14px; }      /* guardar, sin bajar, en un Pixel de 762 px */
-  #ficha .f-cab .f-id > :is(.f-titulo, .de-artista, .f-nota-bloque, #fPrincipal, .f-acciones) { margin-top: 5px; margin-bottom: 0; }
-  #ficha .f-cab .f-id > .f-titulo { margin: 0 0 -4px; }
+  #ficha .f-cab .f-id > :is(.f-tit, .de-artista, .f-nota-bloque, #fPrincipal, .f-acciones) { margin-top: 5px; margin-bottom: 0; }
+  #ficha .f-cab .f-id > .f-tit { margin: 0 0 -4px; }
+  #ficha .f-tit .f-titulo { margin: 0; }
   #ficha .f-cab .f-id > :is(.f-nota-bloque, #fPrincipal, .f-acciones) { margin-top: 12px; }
 }
 @media (max-width: 899px) {

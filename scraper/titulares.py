@@ -1,5 +1,5 @@
 """Discos nuevos sacados de los titulares de las revistas (N9.657d): los que reseñan y nadie nos había traído. Sin una sola petición: los titulares ya los guarda
-scraper/busqueda_inversa.py en la carga anterior y se buscan en el índice semanal de MusicBrainz (scraper/volcado_mb.py), que dice si es un álbum, de quién y de cuándo.
+scraper/busqueda_inversa.py en la fase `titulares`, justo antes, y se buscan en el índice semanal de MusicBrainz (scraper/volcado_mb.py), que dice si es un álbum, de quién y de cuándo.
 Solo vale el titular que es artista y disco enteros y nada más (`palabras_de_resena`), en una sección de críticas y de un único disco. Lo que sale pasa por las mismas
 reglas de idioma, género y tipo que cualquier otra fuente."""
 from __future__ import annotations
@@ -33,7 +33,7 @@ def leer_titulares(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente:
                 por_revista[f["id"]] = (f, [x for x in json.load(h).get("posts") or [] if x.get("titular")])
     res.leidas = sum(len(posts) for _, posts in por_revista.values())
     if not res.leidas:
-        res.detalle = "sin titulares guardados todavía: los baja la fase busqueda_inversa"
+        res.detalle = "sin titulares guardados todavía: los baja la fase titulares"
         return res
     ind, _ = _indice_para_radar({"desde_indice": True}, config, lo)
     if ind is None:

@@ -4,7 +4,8 @@
 #   depende:     fases que deben ir antes. El orden de ejecución es el topológico; a igualdad, el de este fichero.
 #   lee/escribe: opcionales; si se ponen, completan data/contratos.yaml (que manda si la fase está en los dos)
 fases:
-  recoger:          {modulo: scraper.recoger,            depende: []}
+  titulares:        {modulo: scraper.busqueda_inversa,   depende: [], args: [--leer]}   # N9.657e: los titulares de las revistas, antes de recoger: de ellos salen discos nuevos
+  recoger:          {modulo: scraper.recoger,            depende: [titulares]}
   enriquecer:       {modulo: scraper.enriquecer,         depende: [recoger]}
   criticas:         {modulo: scraper.criticas_wikipedia, depende: [enriquecer]}        # tabla de críticas de Wikipedia de los discos conocidos
   busqueda_inversa: {modulo: scraper.busqueda_inversa,   depende: [criticas]}          # N0.30: pregunta a las revistas de su género por los discos sin reseña

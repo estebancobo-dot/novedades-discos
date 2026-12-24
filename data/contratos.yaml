@@ -10,6 +10,7 @@
 # Contrato REAL de las conectadas: `descartado` no se exige ni se verifica (una carga pequeña puede no descartar nada y no es un fallo);
 # criticas y busqueda_inversa escriben `candidato` (reseñas nuevas), no una caché del almacén.
 fases:
+  titulares:        {lee: [],                                  escribe: []}
   recoger:          {lee: [],                                  escribe: [tabla:candidato]}
   enriquecer:       {lee: [tabla:candidato],                   escribe: [tabla:candidato]}
   criticas:         {lee: [tabla:candidato],                   escribe: [tabla:candidato, fichero:cache_criticas_wikipedia, fichero:referencia_wikipedia]}

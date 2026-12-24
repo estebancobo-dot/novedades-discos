@@ -14,6 +14,7 @@ import html
 import json
 import os
 import re
+import sys
 import threading
 import time
 import urllib.parse
@@ -234,22 +235,63 @@ def revistas(cfg: dict) -> list[dict]:
     """Las fuentes de data/fuentes.yaml que además se miran así y las que solo se usan para esto (`solo_titulares`)."""
     ids = set(cfg.get("fuentes") or [])
     propias = [f for f in cargar_yaml("data/fuentes.yaml")["fuentes"] if f["id"] in ids and f.get("activa", True) is not False]
-    return [{**f, **(f.get("busqueda_inversa") or {})} for f in propias] \
+    todas = [{**f, **(f.get("busqueda_inversa") or {})} for f in propias] \
         + [{**(cfg.get("solo_titulares_reglas") or {}), **f} for f in cfg.get("solo_titulares") or []] \
         + [{"es_resena_blanca": [], "web": f.get("lista") or f["mapa"][0], **f} for f in cfg.get("por_mapa") or []]          # `resena` ya dice qué direcciones son reseñas
+    return [f for f in todas if f["id"] in cfg["solo"]] if cfg.get("solo") else todas          # `solo`: la carga de prueba no molesta a las 63
 
 
-def main() -> int:
+def _sin_pedir(f: dict, hoy: dt.date) -> bool:
+    """A esta revista no se le pide nada (`sin_pedir`), o no todavía (`sin_pedir_hasta: fecha`); lo ya leído de ella sigue valiendo."""
+    return bool(f.get("sin_pedir")) or (bool(f.get("sin_pedir_hasta")) and hoy < f["sin_pedir_hasta"])
+
+
+def leer_revista(nav, f: dict, indice: dict, cache: dict, cfg: dict, hoy: dt.date, mas_antiguo: dt.date, pr: dict) -> bool:
+    """Pone al día los titulares de una revista (`indice`). Devuelve si se puede seguir pidiéndole cosas (las frases). Lo leído hace menos de `horas_validez`
+    no se pide otra vez: la fase `titulares` ya lo ha hecho antes de `recoger`; si allí falló, aquí se reintenta."""
+    veto, ahora = f"_vetada|{f['id']}", dt.datetime.now(dt.timezone.utc)
+    vetada, leida = cache.get(veto), indice.get("leida") or {}
+    if vetada and vetada["fecha"] == hoy.isoformat() and vetada.get("motivo"):
+        pr["motivo"] = vetada["motivo"]
+    if _sin_pedir(f, hoy) or (vetada and (hoy - dt.date.fromisoformat(vetada["fecha"])).days < int(cfg["vetada_dias"])):
+        return False
+    if leida and ahora - dt.datetime.fromisoformat(leida["hora"]) < dt.timedelta(hours=float(cfg["horas_validez"])):
+        pr["peticiones"] = leida["peticiones"]
+        return True
+    cache.pop(veto, None)
+    try:
+        pr["peticiones"] = mapas_web.leer_lista(nav, f, indice) if f.get("lista") \
+            else mapas_web.actualizar(nav, f, indice, min(mas_antiguo, hoy - dt.timedelta(days=int(cfg["desde_dias"]))).isoformat()) if f.get("mapa") \
+            else actualizar_indice(nav, re.match(r"https?://[^/]+", f["web"]).group(0), indice, hoy, int(cfg["desde_dias"]), int(cfg["por_pagina"]), int(cfg["max_paginas"]), mas_antiguo)
+        indice["leida"] = {"hora": ahora.isoformat(timespec="seconds"), "peticiones": pr["peticiones"]}
+        return True
+    except (Prohibido, Bloqueado, SinTitulares) as e:
+        pr["motivo"] = f"{type(e).__name__}: {e}"[:150]
+        cache[veto] = {"fecha": hoy.isoformat(), "motivo": pr["motivo"]}
+        print(f"  {f['id']}: {pr['motivo']}; se deja {cfg['vetada_dias']} días", flush=True)
+    except Exception as e:  # noqa: BLE001 — red o 5xx: se reintenta más tarde, desde donde se quedó
+        pr["error"] = f"{type(e).__name__}: {e}"[:150]
+    return False
+
+
+def main(args: list[str] | None = None) -> int:
+    """`--leer` (fase `titulares`, antes de `recoger`): solo baja los titulares, para que los discos nuevos que reseñan entren en esta misma carga."""
+    solo_leer = "--leer" in (sys.argv[1:] if args is None else args)
     config = cargar_config()
     cfg = config.get("busqueda_inversa") or {}
     hoy = dt.date.today()
+    if solo_leer and not cfg.get("activo", True):
+        return 0
     if not cfg.get("activo", True):        # N9.103-3.1: aunque no busque, deja rastro
         _resumen(config, {"fecha": hoy.isoformat(), "segundos": 0, "peticiones": 0, "errores": 0, "resenas_nuevas": 0, "por_revista": {},
                           "motivo": "desactivada en config.busqueda_inversa.activo"})
         print("reseñas por revista: desactivada")
         return 0
-    datos_io.preparar(config, "busqueda_inversa")  # N9.102-P4: contrato (lee candidatos del almacén)
-    discos = datos_io.leer(config, "candidato")
+    if solo_leer:
+        discos = datos_io.leer(config, "candidato") if datos_io.existe(config, "candidato") else []      # los de la carga anterior: solo para saber desde qué fecha leer
+    else:
+        datos_io.preparar(config, "busqueda_inversa")  # N9.102-P4: contrato (lee candidatos del almacén)
+        discos = datos_io.leer(config, "candidato")
     por_id = {d["id"]: d for d in discos}
     p_cache = ruta(cfg["cache"])
     # de cargas anteriores solo cuentan las reseñas halladas y las webs vetadas (hasta el 22-dic guardaba también cada pregunta sin respuesta)
@@ -264,24 +306,15 @@ def main() -> int:
         """Una revista = un hilo (cada web lleva su propio ritmo en `Navegador`)."""
         pr = por_revista[f["id"]] = {"peticiones": 0, "titulares": 0, "aciertos": 0}
         p_ind = os.path.join(ruta(cfg["carpeta"]), f"{f['id']}.json")
-        indice, vetada = _leer_json(p_ind), cache.get(f"_vetada|{f['id']}")
+        indice, host = _leer_json(p_ind), re.match(r"https?://[^/]+", f["web"]).group(0)
         por_direccion = bool(f.get("mapa") or f.get("lista"))          # el titular es el nombre de la página: reglas más estrictas
-        host, leida = re.match(r"https?://[^/]+", f["web"]).group(0), False
-        if not f.get("sin_pedir") and (not vetada or (hoy - dt.date.fromisoformat(vetada["fecha"])).days >= int(cfg["vetada_dias"])):
-            cache.pop(f"_vetada|{f['id']}", None)
-            try:
-                pr["peticiones"] = mapas_web.leer_lista(nav, f, indice) if f.get("lista") \
-                    else mapas_web.actualizar(nav, f, indice, min(mas_antiguo, hoy - dt.timedelta(days=int(cfg["desde_dias"]))).isoformat()) if f.get("mapa") \
-                    else actualizar_indice(nav, host, indice, hoy, int(cfg["desde_dias"]), int(cfg["por_pagina"]), int(cfg["max_paginas"]), mas_antiguo)
-                leida = True
-            except (Prohibido, Bloqueado, SinTitulares) as e:
-                cache[f"_vetada|{f['id']}"] = {"fecha": hoy.isoformat()}
-                pr["motivo"] = f"{type(e).__name__}: {e}"[:150]
-                print(f"  {f['id']}: {pr['motivo']}; se deja {cfg['vetada_dias']} días", flush=True)
-            except Exception as e:  # noqa: BLE001 — red o 5xx: se reintenta en la próxima carga, desde donde se quedó
-                pr["error"] = f"{type(e).__name__}: {e}"[:150]
+        leida = leer_revista(nav, f, indice, cache, cfg, hoy, mas_antiguo, pr)
+        if not _sin_pedir(f, hoy):
             os.makedirs(os.path.dirname(p_ind), exist_ok=True)
             guardar_json(p_ind, indice, ensure_ascii=False, indent=0)          # lo leído hasta un corte también vale
+        if solo_leer:
+            pr["titulares"] = len(indice.get("posts") or [])
+            return
         posts = indice.get("posts") or []
         halladas = casar_indice(posts, discos, cfg.get("no_es_resena"), f.get("es_resena_blanca", cfg.get("es_resena_blanca")), titulo_min, tolerancia,
                                 {**(cfg.get("secciones") or {}), **(f.get("secciones") or {})}, set(cfg["palabras_de_resena"]) if por_direccion else None)
@@ -311,6 +344,10 @@ def main() -> int:
     with ThreadPoolExecutor(max(1, len(lista))) as ex:
         list(ex.map(revista, lista))
     guardar_json(p_cache, cache, ensure_ascii=False, indent=0, sort_keys=True)
+    if solo_leer:
+        print(f"titulares: {len(lista)} revistas, {sum(p['titulares'] for p in por_revista.values())} titulares, {sum(p['peticiones'] for p in por_revista.values())} peticiones, "
+              f"{sum('error' in p for p in por_revista.values())} con error (se reintentan en busqueda_inversa)")
+        return 0
     datos_io.escribir(config, "candidato", discos)
     datos_io.terminar(config, "busqueda_inversa")
     puestas, errores = sum(p["aciertos"] for p in por_revista.values()), sum("error" in p for p in por_revista.values())
