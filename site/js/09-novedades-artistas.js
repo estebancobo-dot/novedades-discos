@@ -22,9 +22,8 @@ function visitaAnterior() {
 
 // Discos de tus artistas con fecha posterior a la visita anterior y no posterior a los datos de hoy.
 function novedadesDeMisArtistas(desde) {
-  if (!desde || desde >= HOY || !misArtistas().size) return [];
-  const mis = misArtistas();
-  return (DATOS.discos || []).filter(d => d.fecha > desde && d.fecha <= HOY && mis.has(normArtista(d)));
+  if (!desde || desde >= HOY || !sigoAlgo()) return [];
+  return (DATOS.discos || []).filter(d => d.fecha > desde && d.fecha <= HOY && esMio(d));
 }
 
 function capaAvisos() {
@@ -55,6 +54,8 @@ function pintarAvisos() {
     p.querySelector(".aviso-cerrar").onclick = () => cerrar(k);
     c.appendChild(p); return p;
   };
+  if (VERSION_WEB.hay && !hecho("version"))
+    fila("version", `<span>${esc(t("version.hay"))}</span>`, ` <button type="button" data-version-nueva>${esc(t("version.actualizar"))}</button>`).querySelector("[data-version-nueva]").onclick = ponerVersionNueva;
   if (AVISO_FALLO.hay && AVISO_FALLO.cerrado !== FALLOS.size) {      // N9.533
     const p = fila("fallo", `<span>${esc(t("aviso.fallo"))}</span>`, ` <button type="button" data-reintentar-carga>${esc(t("estado.reintentar"))}</button>`);
     p.querySelector(".aviso-cerrar").onclick = () => { AVISO_FALLO.cerrado = FALLOS.size; pintarAvisos(); };
@@ -100,7 +101,7 @@ function iniciarImportar() {
     <p><button type="button" id="importarBoton" data-i18n="importar.boton"></button> <span id="importarEstado" role="status"></span></p>`;
   d.querySelector("textarea").setAttribute("aria-label", t("importar.titulo"));
   copia.insertAdjacentElement("afterend", d);
-  aplicarTextos();
+  d.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = t(e.dataset.i18n); });      // (solo este trozo: aplicarTextos() pisaba el título de la pestaña)
   $("#importarBoton").onclick = () => {
     const r = importarArtistas($("#importarTexto").value);
     $("#importarEstado").textContent = r.leidos ? t("importar.hecho", { n: r.nuevos, total: r.total }) : t("importar.vacio");
@@ -108,7 +109,7 @@ function iniciarImportar() {
   };
 }
 function novedadesYAvisos(recalcular) {
-  if (INICIO_PENDIENTE && AVISOS.desde && misArtistas().size) cargarInicio().then(() => novedadesYAvisos(false));      // N9.570: entrando por Mi música los discos nuevos aún no están
+  if (INICIO_PENDIENTE && AVISOS.desde && sigoAlgo()) cargarInicio().then(() => novedadesYAvisos(false));      // N9.570: entrando por Mi música los discos nuevos aún no están
   AVISOS.nuevos = novedadesDeMisArtistas(AVISOS.desde);
   if (recalcular) try { sessionStorage.removeItem("nd:aviso_nuevos"); } catch (e) { /* ok */ }
   pintarAvisos();

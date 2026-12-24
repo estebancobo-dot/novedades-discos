@@ -25,9 +25,10 @@ function urlServicio(d, k, extra = "") {
   return { url, directo: false };
 }
 function htmlPrincipal(d) {
-  if (!SERVICIO_ESC) return "";
-  const { url, directo } = urlServicio(d, SERVICIO_ESC);
-  return `<a class="b-escuchar principal" id="fPrincipalEnlace" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("ficha.escuchar_en", { servicio: SERVICIOS_ESC[SERVICIO_ESC] }))}${directo ? "" : " " + ICO_BUSCAR}</a>`;
+  // N9.614 (caso de uso C6): siempre hay un botón de escuchar a la vista. Sin servicio elegido, el primero que tenga el disco; si no lo tiene ninguno, la búsqueda (con su lupa)
+  const k = SERVICIO_ESC || Object.keys(SERVICIOS_ESC).find(x => d.enlaces?.[x]) || (d.fecha > HOY ? "" : "youtube"); if (!k) return "";
+  const { url, directo } = urlServicio(d, k);
+  return `<a class="b-escuchar principal" id="fPrincipalEnlace" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("ficha.escuchar_en", { servicio: SERVICIOS_ESC[k] }))}${directo ? "" : " " + ICO_BUSCAR}</a>`;
 }
 function elegirServicio(d, k) {
   SERVICIO_ESC = SERVICIOS_ESC[k] ? k : ""; local.set("servicio", SERVICIO_ESC);
@@ -94,13 +95,13 @@ function alternarEstado(d, st) {
 // ya elegidos y con portada. null = sin red o sin fichero: la ficha lo dice y deja reintentar.
 const DISCOS_D = new Map();
 function datosDisco(id) {
-  if (!DISCOS_D.has(id)) DISCOS_D.set(id, fetch(`data/d/${enc(id)}.json`).then(r => r.ok ? r.json() : null).catch(() => null));
+  if (!DISCOS_D.has(id)) DISCOS_D.set(id, fetch(`data/d/${enc(id)}.json`).then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(x => { if (!x) DISCOS_D.delete(id); return x; }));      // sin red: la próxima vez se vuelve a pedir, también desde un enlace o al fallar una foto
   return DISCOS_D.get(id);
 }
 const relacionado = r => POR_ID[r.id] || (normalizar([r]), r);
 function cargarDetalle(d) {
   return datosDisco(d.id).then(x => {
-    if (x === null) DISCOS_D.delete(d.id);            // sin red: se volverá a intentar
     Object.assign(d, { resenas: [], fuentes: [], enlaces: {}, dicen: [] }, x?.f || {}, { _detalle: !!x });
     if (d.portada_alt) d.portada_alt = imagenPermitida(expandirPortada(d.portada_alt));
     if (x) d._rel = { p: (x.p || []).map(relacionado), m: (x.m || []).map(relacionado) };
@@ -116,6 +117,8 @@ const ICO_GUARDADO = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><p
 const ICO_ENLACE = '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICO_ESCUCHADO = on => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.7 2.7L16 10" fill="none" stroke="${on ? "var(--acento)" : "currentColor"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICO_FAV = on => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const ICO_COMPARTIR = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M6 11H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICO_CALENDARIO = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICONO_ESTADO = { luego: on => on ? ICO_GUARDADO : ICO_GUARDAR, escuchado: ICO_ESCUCHADO, fav: ICO_FAV };
 function botonEstado(d, st, id) {
   const on = !!MI_LISTA[d.id]?.e?.[st];
@@ -148,16 +151,21 @@ function htmlNotaGrande(d) {
   const notas = d.resenas.map(r => r.n).filter(n => n != null);
   if (d.nota == null || !notas.length) return d.resenas.length
     ? `<p class="f-sin-nota">${t("nota.sin_numero", { n: d.resenas.length })}</p>` : "";
-  const pos = notas.filter(n => n >= 7).length, mix = notas.filter(n => n >= 5 && n < 7).length, neg = notas.length - pos - mix;
-  const pct = x => Math.round(100 * x / notas.length);
   return `<div class="f-nota-bloque">
       <span class="nota-grande nota-caja ${claseNota(d.nota)}">${nota1(d.nota)}</span>
       <div><b class="f-palabra">${palabraNota(d.nota)}</b><span class="f-segun">${t("nota.segun", { n: notas.length })}</span></div>
-    </div>
-    ${notas.length >= 3 ? `<div class="barra-resenas" role="img" aria-label="${t("nota.barra", { pos, mix, neg })}">
+    </div>`;
+}
+// el reparto va con las críticas: arriba, junto a la nota, tapaba «Guardar» en la primera pantalla del móvil (N9.569)
+function htmlReparto(d) {
+  const notas = d.resenas.map(r => r.n).filter(n => n != null);
+  if (d.nota == null || notas.length < 3) return "";
+  const pos = notas.filter(n => n >= 7).length, mix = notas.filter(n => n >= 5 && n < 7).length, neg = notas.length - pos - mix;
+  const pct = x => Math.round(100 * x / notas.length);
+  return `<div class="barra-resenas" role="img" aria-label="${t("nota.barra", { pos, mix, neg })}">
       <span class="verde" style="flex:${pos}"></span><span class="amarillo" style="flex:${mix}"></span><span class="rojo" style="flex:${neg}"></span>
     </div>
-    <p class="leyenda-barra"><span>${t("nota.positivas", { pct: pct(pos), n: pos })}</span><span>${t("nota.mixtas", { pct: pct(mix), n: mix })}</span><span>${t("nota.negativas", { pct: pct(neg), n: neg })}</span></p>` : ""}`;
+    <p class="leyenda-barra"><span>${t("nota.positivas", { pct: pct(pos), n: pos })}</span><span>${t("nota.mixtas", { pct: pct(mix), n: mix })}</span><span>${t("nota.negativas", { pct: pct(neg), n: neg })}</span></p>`;
 }
 
 // N9.103: insignias bajo el título («Destacado» como el Editors' Choice de AllMusic; nº de listas de fin de año como AOTY «Lists») y la frase de la mejor reseña junto a la nota
@@ -230,36 +238,48 @@ function htmlRelacionados(d) {
 function htmlRelacionadosDe(parecidos, mismos, d) {
   // N9.112: las primeras filas de «Parecidos» y «Más de este artista» van con «src» (no esperan al cargador: dentro del diálogo llegaban tarde); el resto, perezosas
   const previas = PRIORITARIAS; ALTAS = 0; let n = 0; const prio = () => { PRIORITARIAS = n++ < 4 ? 1 : 0; };
-  const pa = parecidos.map(x => { prio(); return portadaHTML(x, false, "112px"); });
-  n = 0; const mi = mismos.map(x => { prio(); return portadaHTML(x, false, "160px"); });
+  const mini = (x, i, extra) => `<li><button class="mini" data-abrir="${esc(x.id)}"><div class="portada">${fotos[i]}</div><span class="m-titulo">${esc(x.titulo)}</span>${extra}</button></li>`;
+  let fotos = parecidos.map(x => { prio(); return portadaHTML(x, false, "160px"); });
+  const pa = parecidos.map((x, i) => mini(x, i, `<span class="m-artista">${esc(x.artista)}</span>${d && motivoParecido(d, x) ? `<span class="m-fecha motivo">${esc(motivoParecido(d, x))}</span>` : ""}`)).join("");
+  n = 0; fotos = mismos.map(x => { prio(); return portadaHTML(x, false, "160px"); });
+  const mi = mismos.map((x, i) => mini(x, i, `<span class="m-fecha">${fechaLarga(x.fecha, x.fecha_exacta)}</span>`)).join("");
   PRIORITARIAS = previas;
-  return `
-      ${parecidos.length ? `<h3>${t("ficha.parecidos")}</h3><ul class="f-lista">${parecidos.map((x, i) => `<li class="con-miniatura"><div class="portada">${pa[i]}</div><button class="enlace-filtro" data-abrir="${esc(x.id)}">${esc(x.artista)} – ${esc(x.titulo)}</button>
-        <span class="aviso">${fechaLarga(x.fecha, x.fecha_exacta)}</span>${d && motivoParecido(d, x) ? `<span class="aviso motivo">${esc(motivoParecido(d, x))}</span>` : ""}</li>`).join("")}</ul>` : ""}
-      ${mismos.length ? `<h3>${t("ficha.mismo_artista")}</h3><ul class="mini-tarjetas">${mismos.map((x, i) => `<li><button class="mini" data-abrir="${esc(x.id)}">
-        <div class="portada">${mi[i]}</div><span class="m-titulo">${esc(x.titulo)}</span><span class="m-fecha">${fechaLarga(x.fecha, x.fecha_exacta)}</span></button></li>`).join("")}</ul>` : ""}
-`;
+  return `${mismos.length ? `<h3>${t("ficha.mismo_artista")}</h3><ul class="mini-tarjetas">${mi}</ul>` : ""}
+      ${parecidos.length ? `<h3>${t("ficha.parecidos")}</h3><ul class="mini-tarjetas">${pa}</ul>` : ""}`;
 }
 
 let FOCO_ORIGEN = false;
 let FIRMA_AL_ABRIR = "";
-const firmaLista = () => [urlEstado(), Object.keys(MI_LISTA).join(), Object.keys(SIGUIENDO).join(), DATOS?.discos.length, LANG, VISTA].join("|");
+const firmaLista = () => [urlEstado(), estado.milista && JSON.stringify(Object.entries(MI_LISTA).map(([i, x]) => [i, x.e])), Object.keys(SIGUIENDO).join(), LANG, VISTA].join("|");
+let GUARDADOS_AL_ABRIR = "";
+const guardadosAhora = () => Object.keys(MI_LISTA).join();
+// N9.635: guardar o quitar un disco solo cambia su marca en la tarjeta; fuera de Mi música la lista no se rehace (con cientos de discos a la vista eran cientos de tarjetas por una marca)
+function ponerMarcas() {
+  if (GUARDADOS_AL_ABRIR === guardadosAhora()) return;
+  for (const c of document.querySelectorAll("#contenido .tarjeta[data-id]")) {
+    const b = c.querySelector(".lista-badge"); if (!!b === !!MI_LISTA[c.dataset.id]) continue;
+    if (b) b.remove(); else c.querySelector(".t-img")?.insertAdjacentHTML("beforeend", marcaLista(c.dataset.id));
+  }
+  if (VISTAS.actual) VISTAS.actual.ver = VISTAS.ver;      // sigue al día: «ver más» y volver no la rehacen
+}
 // N9.77/N9.102-4.11: cerrar la ficha es un fundido corto (View Transitions, con respaldo y sin animación si hay «menos movimiento»; ver conTransicion)
+// el detalle de un disco y su portada grande, antes de abrirlo (la dirección de la grande viene en el detalle: hay que esperarlo)
+const adelantarFicha = d => Promise.resolve(d._detalle || cargarDetalle(d)).then(() => { const u = urlGrande(d.portada_grande); if (u) prepararFoto({ src: u }); }).catch(() => {});
 function cerrarFicha() { const d = $("#ficha"); if (d.open) conTransicion(() => { if (d.open) d.close(); }); }
 // U1: al cerrar la ficha (antes un cierre dentro de abrirFicha; ahora a nivel global para que valga también para el esqueleto)
 let TITULO_FICHA = "";      // N9.471 (D4): el título de la pestaña con la ficha abierta es «Disco · Artista · Cara A»; al cerrar vuelve el de la sección
 function alCerrarFicha() {
   if ($("#ficha").open) return;          // el aviso de cierre llega un poco después: si ya se abrió otra ficha, ese paso del historial es suyo (antes se cerraba sola)
-  if (TITULO_FICHA) { document.title = TITULO_FICHA; TITULO_FICHA = ""; }
+  const fuera = urlEstado() !== LISTA_AL_ABRIR; if (TITULO_FICHA) { if (!fuera) document.title = TITULO_FICHA; TITULO_FICHA = ""; }
   if (FICHA_EN_HISTORIAL) { FICHA_EN_HISTORIAL = false; if (location.hash.includes("disco=")) { VOLVIENDO = true; history.back(); } }
-  else if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  else if (location.hash) history.replaceState({ app: PASOS }, "", location.pathname + location.search);
   // N9.94 (F4): si desde la ficha no cambió nada de lo que enseña la lista (ni Mi lista, ni a quién sigues, ni la dirección) no se repinta: «Atrás» deja la lista tal cual
-  if (!(FIRMA_AL_ABRIR && FIRMA_AL_ABRIR === firmaLista() && $("#contenido .tarjeta, #contenido [data-id]"))) pintar();
+  if (!fuera && !(FIRMA_AL_ABRIR && FIRMA_AL_ABRIR === firmaLista() && $("#contenido .tarjeta, #contenido [data-id]"))) pintar(); else if (!fuera) ponerMarcas();
   // N8.5: la lista vuelve al ÚLTIMO disco visto (el navegador devolvía el foco, y con él la pantalla, al primero que se abrió;
   // y «atrás» restaura el scroll de antes de abrir): se recoloca ya y otra vez cuando el navegador ha terminado
   const vistoId = FICHA_ABIERTA;
-  let tocado = false; const marca = () => { tocado = true; };
-  for (const ev of ["pointerdown", "keydown", "wheel", "touchstart"]) addEventListener(ev, marca, { once: true, passive: true, capture: true });
+  let tocado = false; const quitar = new AbortController(), marca = () => { tocado = true; quitar.abort(); };
+  for (const ev of ["pointerdown", "keydown", "wheel", "touchstart"]) addEventListener(ev, marca, { passive: true, capture: true, signal: quitar.signal });
   // (si se cerró para ir a otra lista o a un artista, esa pantalla empieza arriba)
   const alUltimo = () => { if (tocado || $("#ficha").open || urlEstado() !== LISTA_AL_ABRIR) return;
     const c = [...document.querySelectorAll("#contenido [data-id]")].find(x => x.dataset.id === vistoId);
@@ -277,22 +297,23 @@ const ICO_VOLVER = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><pat
 function abrirEsqueleto(dlg, id, d) {
   const linea = (w, h = 14) => `<div style="height:${h}px;width:${w}%;border-radius:7px;background:var(--linea);margin:14px 0"></div>`;
   dlg.innerHTML = `<div class="f-barra"><button class="f-cerrar volver" aria-label="${t("nav.atras")}">${ICO_VOLVER}</button><span class="f-barra-titulo">${d ? esc(d.titulo) : ""}</span></div>
-    <div class="f-cab"><div class="f-portada${d?.portada ? "" : " sin"}">${d ? portadaHTML(d, true) : `<div class="vacia" aria-hidden="true"></div>`}</div>
+    <div class="f-cab con-ambiente"${tonoDe(d, true)}><div class="f-portada${d?.portada ? "" : " sin"}">${d ? portadaHTML(d, true) : `<div class="vacia" aria-hidden="true"></div>`}</div>
       <div class="f-id">${d ? `<h1 id="fichaTitulo" class="f-titulo"${LE()}>${esc(d.titulo)}</h1><p class="de-artista">${t("ficha.de")} ${esc(d.artista)}</p>` : ""}</div></div>
     <div class="f-cuerpo" aria-busy="true">${linea(40, 18)}${linea(90)}${linea(75)}${linea(85)}${linea(60)}</div>`;
   dlg.dataset.id = id; dlg.dataset.esqueleto = "1";
   $(".f-cerrar", dlg).onclick = () => cerrarFicha();
   dlg.onclose = alCerrarFicha; dlg.onclick = e => { if (e.target === dlg) cerrarFicha(); };
   dlg.setAttribute("autofocus", ""); dlg.showModal(); dlg.scrollTop = 0;      // mensaje 506: el foco, a la ficha y no a su primer botón: al venir del buscador salía un recuadro en «Volver»
-  if (FICHA_EN_HISTORIAL) history.replaceState({ ficha: true }, "", location.pathname + location.search + "#disco=" + enc(id));
-  else { history.pushState({ ficha: true }, "", location.pathname + location.search + "#disco=" + enc(id)); FICHA_EN_HISTORIAL = true; }
+  if (FICHA_EN_HISTORIAL) history.replaceState({ ficha: true, app: PASOS }, "", location.pathname + location.search + "#disco=" + enc(id));
+  else { history.pushState({ ficha: true, app: PASOS }, "", location.pathname + location.search + "#disco=" + enc(id)); FICHA_EN_HISTORIAL = true; }
 }
 const unFotograma = () => new Promise(r => { const t = setTimeout(r, 120); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); r(); }, 0)); });
 async function abrirFicha(id) {
+  terminarCambio();
   const dlg = $("#ficha");
   if (!dlg.open) {
     FOCO_ORIGEN = !!document.activeElement?.closest?.("[data-id]");          // N9.22: si la ficha se abrió desde una tarjeta o fila, al cerrarla el foco vuelve a ella
-    LISTA_AL_ABRIR = urlEstado(); FIRMA_AL_ABRIR = firmaLista();            // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha
+    LISTA_AL_ABRIR = urlEstado(); FIRMA_AL_ABRIR = firmaLista(); GUARDADOS_AL_ABRIR = guardadosAhora();            // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha
     NAV_FICHA = [...new Set([...document.querySelectorAll("#contenido [data-id]")].map(x => x.dataset.id))];
   }
   let d = POR_ID[id];
@@ -302,6 +323,7 @@ async function abrirFicha(id) {
   if (!d) {          // N9.102-4.5: un enlace a un disco se abre con su fichero (2 KB), sin bajar los años enteros; solo si la publicación no lo tiene se baja lo de siempre
     const x = await datosDisco(id);
     if (x?.r) mezclarDiscos([x.r]); else await cargarCompleto();
+    if (FICHA_ABIERTA !== id) return;      // mientras tanto se ha abierto otra
     d = POR_ID[id];
     if (!d) { if (dlg.dataset.esqueleto && dlg.open) dlg.close(); toast(t("ficha.no_abre")); return; }      // N9.484: antes no pasaba nada
   }
@@ -320,37 +342,40 @@ async function abrirFicha(id) {
     <a class="busqueda" href="https://rateyourmusic.com/search?searchterm=${q}&searchtype=l" target="_blank" rel="noopener">${monoServicio("Rate Your Music")}Rate Your Music</a>`;
   const proximo = d.fecha > HOY;
   const tipo = !d.tipo || d.tipo === "álbum" ? t("ficha.album") : TEXTOS["ficha.tipo." + d.tipo] ? t("ficha.tipo." + d.tipo) : esc(d.tipo);
-  // N9.25: datos etiqueta → valor (como AllMusic, RYM y New Music Tracker); el puesto del año se rellena al llegar (ponerPuesto)
+  // N9.25: datos etiqueta → valor (como AllMusic, RYM y New Music Tracker)
   const fila = (k, v) => v ? `<div><dt>${t("ficha.dato." + k)}</dt><dd>${v}</dd></div>` : "";
   const totalSeg = (d.canciones || []).reduce((a, c) => a + (c.s || 0), 0);
-  const datos = `<dl class="f-datos">${fila("tipo", tipo)}${fila("fecha", fechaLarga(d.fecha, d.fecha_exacta) + (proximo ? ` · ${t("ficha.proximamente")}` : ""))}
-    ${fila("sello", d.sello ? `<button class="enlace-filtro" id="fichaSello" title="${t("ficha.ver_sello")}">${esc(d.sello)}</button>` : "")}
-    ${fila("duracion", d.canciones?.length && totalSeg ? t("ficha.duracion", { n: d.canciones.length, min: Math.max(1, Math.round(totalSeg / 60)) }) : "")}
+  const principales = `<dl class="f-datos">${fila("tipo", tipo)}${fila("fecha", fechaLarga(d.fecha, d.fecha_exacta) + (proximo ? ` · ${t("ficha.proximamente")}` : ""))}
+    ${fila("sello", d.sello ? `<button class="enlace-filtro" id="fichaSello" title="${t("ficha.ver_sello")}">${esc(d.sello)}</button>` : "")}</dl>`;
+  const puesto = puestoAnio(d);
+  const mas = `<dl class="f-datos">${fila("duracion", d.canciones?.length && totalSeg ? t("ficha.duracion", { n: d.canciones.length, min: Math.max(1, Math.round(totalSeg / 60)) }) : "")}
     ${fila("pais", d.pais ? esc(nombrePais(d.pais)) : "")}
+    ${fila("popular", d.interes ? puntosInteres(d) + d.interes + "/5" : "")}
     ${fila("oyentes", d.oyentes ? `<span class="oyentes" title="${t("ficha.oyentes_fuente")}">${t("ficha.oyentes_dd", { n: FMT.num.format(d.oyentes) })}</span>` : "")}
-    <div class="f-puesto" hidden></div></dl>`;
+    ${puesto ? `<div class="f-puesto"><dt>${t("ficha.dato.puesto")}</dt><dd><button class="enlace-filtro" data-puesto-anio="${d.fecha.slice(0, 4)}">${t("ficha.puesto_dd", { n: puesto, anio: d.fecha.slice(0, 4) })}</button></dd></div>` : ""}</dl>`;
   // U8: al abrir desde un listado, se puede pasar al disco anterior o siguiente de lo que se ve, sin cerrar la ficha
   const pos = NAV_FICHA.indexOf(d.id);
   // W9 (X4): el disco es una página: barra superior con «←», el título y anterior / siguiente
   const htmlCab = `<div class="f-barra">
-      <button class="f-cerrar volver" aria-label="${t("nav.atras")}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="f-cerrar volver" aria-label="${t("nav.atras")}">${ICO_VOLVER}</button>
       <span class="f-barra-titulo">${esc(d.titulo)}</span>
       ${pos >= 0 ? `<div class="f-nav"><button id="fAnterior" aria-label="${t("ficha.anterior")}" title="${t("ficha.anterior")}"${pos > 0 ? "" : " disabled"}>‹</button><button id="fSiguiente" aria-label="${t("ficha.siguiente")}" title="${t("ficha.siguiente")}"${pos < NAV_FICHA.length - 1 ? "" : " disabled"}>›</button></div>` : ""}
     </div>
-    <div class="f-cab">
+    <div class="f-cab con-ambiente"${tonoDe(d, true)}>
       <div class="f-portada${d.portada ? "" : " sin"}">${portadaHTML(d, true)}</div>
       <div class="f-id">
         <nav class="migas" aria-label="${t("ficha.migas")}"><button class="enlace-filtro" data-migas-artista>${esc(d.artista)}</button><span aria-hidden="true">/</span><span>${esc(d.titulo)}</span></nav>
         <h1 id="fichaTitulo" class="f-titulo"${LE()}>${esc(d.titulo)}</h1>
         <p class="de-artista">${t("ficha.de")} <button class="enlace-filtro" id="fichaArtista" title="${t("ficha.ver_artista")}">${esc(d.artista)}</button> ${botonSeguir(d.artista, "fSeguir")}</p>
         ${htmlNotaGrande(d)}
+        <div id="fPrincipal">${htmlPrincipal(d)}</div>
         <div class="f-acciones">
           ${botonEstado(d, "luego", "fGuardar")}${proximo && !MI_LISTA[d.id]?.e?.escuchado ? "" : botonEstado(d, "escuchado", "fEscuchado")}${botonEstado(d, "fav", "fFavorito")}
-          <button id="fCompartir">${t("ficha.compartir")}</button>
-          ${proximo && d.fecha_exacta !== false ? `<button id="fCal">${t("ficha.calendario")}</button>` : ""}
+          <button id="fCompartir">${ICO_COMPARTIR} ${t("ficha.compartir")}</button>
+          ${proximo && d.fecha_exacta !== false ? `<button id="fCal" aria-label="${esc(t("ficha.calendario"))}">${ICO_CALENDARIO} ${t("ficha.calendario_corto")}</button>` : ""}
         </div>
         <nav class="saltos" aria-label="${esc(t("salto.ir"))}"></nav>
-        ${datos}
+        ${principales}
         ${insigniasFicha(d)}
         ${citaFicha(d)}
       </div>
@@ -359,17 +384,17 @@ async function abrirFicha(id) {
   const htmlCuerpo = `
       <div class="chips">${subs || `<span class="aviso">${esc([estiloDe(d), t("ficha.sin_subgenero")].filter(Boolean).join(" · "))}</span>`}</div>${htmlDescs}
       ${d.dicen?.length ? `<h3>${t("ficha.resumen")}</h3><ul class="dicen">${d.dicen.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+      <h2 id="fCritica" class="f-seccion${d.resenas.length ? "" : " vacia"}">${t("ficha.critica")}</h2>
+      ${htmlReparto(d)}${htmlCritica(d)}
+      ${d.listas?.length ? `<h3 id="fListas">${t("ficha.listas")}</h3><ul class="f-lista listas-anio">${d.listas.map((l, i) => `<li${i >= 5 && d.listas.length > 6 ? " data-plegada-lista hidden" : ""}>${esc(l)}</li>`).join("")}</ul>${d.listas.length > 6 ? `<button class="mas" id="verListas">${t("ficha.ver_todas_listas", { n: d.listas.length })}</button>` : ""}` : ""}
+      ${d.canciones?.length ? htmlCanciones(d.canciones, d) : ""}
       <h3 id="fOir">${t("ficha.escuchar")}</h3>
       <div class="mi-servicio"><label>${t("ficha.mi_servicio")} <select id="fServicio"><option value="">${t("ficha.sin_servicio")}</option>${Object.entries(SERVICIOS_ESC).map(([k, n]) => `<option value="${k}"${k === SERVICIO_ESC ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label></div>
-      <div id="fPrincipal">${htmlPrincipal(d)}</div>
       ${d.deezer_id ? `<div class="reproductor"><button class="b-escuchar" id="fEscuchar">${t("ficha.escuchar_aqui")}</button></div>` : ""}
       <div class="enlaces" style="margin-top:8px">${escuchar}</div>
       <h3>${t("ficha.comprar")}</h3><div class="enlaces">${comprar}</div>
       ${(escuchar + comprar).includes('class="busqueda"') ? `<p class="aviso nota-busqueda">${t("ficha.nota_busqueda")}</p>` : ""}
-      <h2 id="fCritica" class="f-seccion${d.resenas.length ? "" : " vacia"}">${t("ficha.critica")}</h2>
-      ${htmlCritica(d)}
-      ${d.listas?.length ? `<h3 id="fListas">${t("ficha.listas")}</h3><ul class="f-lista listas-anio">${d.listas.map((l, i) => `<li${i >= 5 && d.listas.length > 6 ? " data-plegada-lista hidden" : ""}>${esc(l)}</li>`).join("")}</ul>${d.listas.length > 6 ? `<button class="mas" id="verListas">${t("ficha.ver_todas_listas", { n: d.listas.length })}</button>` : ""}` : ""}
-      ${d.canciones?.length ? htmlCanciones(d.canciones, d) : ""}
+      <h3>${t("ficha.mas_datos")}</h3>${mas}
       ${htmlCreditos(d.creditos)}
       ${d.etiquetas?.length ? `<h3>${t("ficha.etiquetas")}</h3><p class="etiquetas">${d.etiquetas.map(e => { const sb = ALIAS_SUB[claveEtiqueta(e)];
         return sb ? `<button class="etiqueta-enlace" data-filtro-sub="${esc(sb)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(sb) }))}">${esc(e)}</button>` : `<span>${esc(e)}</span>`; }).join("")}</p>` : ""}
@@ -402,7 +427,7 @@ async function abrirFicha(id) {
     new URL(`d/${enc(d.id)}.html`, location.origin + location.pathname).href);
   dlg.querySelectorAll("[data-reintentar-disco]").forEach(b => { b.onclick = () => abrirFicha(d.id); });
   if ($("#fCal", dlg)) $("#fCal", dlg).onclick = () => icsDisco(d);
-  ponerSaltos(dlg, [["#fOir", t("ficha.escuchar")], ["#fCritica:not(.vacia)", t("salto.critica")], ["#fCanciones", t("ficha.canciones")], ["#fRelacionados", t("salto.parecidos")]]);
+  ponerSaltos(dlg, [["#fCritica:not(.vacia)", t("salto.critica")], ["#fCanciones", t("ficha.canciones")], ["#fOir", t("ficha.escuchar")], ["#fRelacionados", t("salto.parecidos")]]);
   // artista y sello: cierran la ficha y filtran todos sus discos (sin límite de fechas)
   const filtrarPor = (campo, valor) => {
     if (campo === "artista" && estado.artista && claveArtista(estado.artista) === claveArtista(valor)) { cerrarFicha(); return; }      // ya se está en su página
@@ -426,11 +451,7 @@ async function abrirFicha(id) {
   dlg.querySelectorAll("[data-ir]").forEach(b => { b.onclick = () => { const x = $("#" + b.dataset.ir, dlg); if (x) { dlg.querySelectorAll("[data-plegada-lista]").forEach(li => { li.hidden = false; li.removeAttribute("data-plegada-lista"); }); $("#verListas", dlg)?.remove(); x.scrollIntoView({ block: "start" }); } }; });
   $("#fichaArtista", dlg).onclick = () => filtrarPor("artista", d.artista);           // D1: su página
   $("[data-migas-artista]", dlg).onclick = () => filtrarPor("artista", d.artista);
-  // el puesto del año se añade en cuanto está cargado el año (sin hacer esperar a la ficha)
-  const ponerPuesto = () => { const n = puestoAnio(d), p = $(".f-puesto", dlg); if (!n || !p || FICHA_ABIERTA !== d.id) return; const a = d.fecha.slice(0, 4);
-    p.innerHTML = `<dt>${t("ficha.dato.puesto")}</dt><dd><button class="enlace-filtro" data-puesto-anio="${esc(a)}">${t("ficha.puesto_dd", { n, anio: a })}</button></dd>`; p.hidden = false;
-    p.querySelector("button").onclick = () => { estado.anio = a; irSeccion("mejor"); }; };
-  if (!dlg.dataset.puesto) { dlg.dataset.puesto = "1"; ponerPuesto(); if (!puestoAnio(d) && !DATOS.puesto_en_detalle && conexionRapida()) cargarAnios([d.fecha.slice(0, 4)]).then(ponerPuesto); }
+  dlg.querySelectorAll("[data-puesto-anio]").forEach(b => { b.onclick = () => { estado.anio = b.dataset.puestoAnio; irSeccion("mejor"); }; });
   if (d.sello) $("#fichaSello", dlg).onclick = () => filtrarPor("sello", d.sello);
   dlg.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir); });
   dlg.querySelectorAll(".f-cuerpo > h3").forEach(h => h.setAttribute("aria-level", "2"));      // N9.64: «Escuchar», «Canciones»… son secciones del mismo nivel que «Qué dice la crítica»
@@ -442,7 +463,6 @@ async function abrirFicha(id) {
   // N9.75: «Parecidos» y «Más del artista» salen al momento con lo que ya hay cargado; el año entero (722 KB) solo se baja cuando esa zona está a punto de verse
   const pintarRelacionados = () => { const caja = $("#fRelacionados", dlg); if (!caja || FICHA_ABIERTA !== d.id) return;
     caja.innerHTML = htmlRelacionados(d); caja.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir); }); };
-  pintarRelacionados();
   const cajaRel = $("#fRelacionados", dlg);
   if (cajaRel && !d._rel && !COMPLETO && conexionRapida()) new IntersectionObserver((es, ob) => { if (!es.some(e => e.isIntersecting)) return; ob.disconnect(); cargarRecientes().then(pintarRelacionados).catch(() => {}); }, { rootMargin: "400px" }).observe(cajaRel);
   // N4.15: tocar la portada la amplía a pantalla completa (se cierra con la X, tocando o con Esc)
@@ -457,23 +477,22 @@ async function abrirFicha(id) {
     $(".reproductor iframe", dlg)?.focus();
   };
   };
-  delete dlg.dataset.puesto; enlazar();
+  enlazar();
   // U8: anterior / siguiente (botones y flechas del teclado)
-  // (el foco se queda en el botón pulsado aunque la ficha se vuelva a pintar; las flechas, en eventos())
+  // (el foco se queda en el botón pulsado aunque la ficha se vuelva a pintar; las flechas, en eventosSeguir())
   const ir = (paso, boton) => { const otro = NAV_FICHA[pos + paso];
     if (otro) abrirFicha(otro).then(() => { const b = $(boton, dlg); (b && !b.disabled ? b : $(".f-nav button:not(:disabled)", dlg))?.focus(); }); };
   // N3.8: los vecinos (anterior y siguiente) se preparan ya: su detalle y su portada grande, para que pasar de uno a otro sea inmediato
-  if (pos >= 0) setTimeout(() => { for (const i of [pos + 1, pos - 1, pos + 2]) { const v = POR_ID[NAV_FICHA[i]]; if (!v) continue;
-    (v._detalle || cargarDetalle(v)).catch?.(() => {}); const u = urlGrande(v.portada_grande); if (u) new Image().src = u; } }, 250);
+  if (pos >= 0) setTimeout(() => { for (const i of [pos + 1, pos - 1, pos + 2]) { const v = POR_ID[NAV_FICHA[i]]; if (v) adelantarFicha(v); } }, 250);
   if (pos >= 0) { $("#fAnterior", dlg).onclick = () => ir(-1, "#fAnterior"); $("#fSiguiente", dlg).onclick = () => ir(1, "#fSiguiente"); }
   // U1: la ficha deja un paso en el historial: "atrás" (el botón del móvil) la cierra sin salir de la web
   dlg.onclose = alCerrarFicha;
   dlg.onclick = e => { if (e.target === dlg) cerrarFicha(); };
   if (!dlg.open) { dlg.setAttribute("autofocus", ""); dlg.showModal(); }
-  dlg.scrollTop = 0; dlg.querySelectorAll(".f-cuerpo, .f-scroll").forEach(x => { x.scrollTop = 0; });   // N8.5: cada disco empieza arriba (antes heredaba el scroll del anterior)
+  dlg.scrollTop = 0; dlg.querySelectorAll(".f-cuerpo").forEach(x => { x.scrollTop = 0; });   // N8.5: cada disco empieza arriba (antes heredaba el scroll del anterior)
   const conFicha = location.pathname + location.search + "#disco=" + enc(id);
-  if (FICHA_EN_HISTORIAL) history.replaceState({ ficha: true }, "", conFicha);      // de una ficha a otra: el mismo paso
-  else { history.pushState({ ficha: true }, "", conFicha); FICHA_EN_HISTORIAL = true; }
+  if (FICHA_EN_HISTORIAL) history.replaceState({ ficha: true, app: PASOS }, "", conFicha);      // de una ficha a otra: el mismo paso
+  else { history.pushState({ ficha: true, app: PASOS }, "", conFicha); FICHA_EN_HISTORIAL = true; }
   if (diferir) { await unFotograma(); if (FICHA_ABIERTA !== id || !dlg.open) return;          // N9.115: el cuerpo (críticas, canciones, enlaces…) un fotograma después de la cabecera
     $(".f-cuerpo", dlg).innerHTML = htmlCuerpo; enlazar(); }
   dlg.removeAttribute("aria-busy");
@@ -490,9 +509,9 @@ function ampliarPortada(dlg, d) {
   // Si la versión grande (externa) no llega, se enseña la portada que ya está en la ficha en vez de un hueco con el texto alternativo
   const ya = $(".f-portada img", dlg), respaldo = ya?.currentSrc || ya?.src || d.portada || "";
   const grande = $("img", v); if (grande && respaldo && respaldo !== url) grande.onerror = () => { grande.onerror = null; grande.src = respaldo; };
-  const cerrar = () => { v.remove(); document.removeEventListener("keydown", tecla, true); $(".f-portada", dlg)?.focus({ preventScroll: true }); };
+  const cerrar = () => { dejarCapa(); v.remove(); document.removeEventListener("keydown", tecla, true); $(".f-portada", dlg)?.focus({ preventScroll: true }); };
   const tecla = e => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cerrar(); } };
   document.addEventListener("keydown", tecla, true);
-  v.onclick = cerrar;
+  v.onclick = cerrar; abrirCapa(cerrar);
   dlg.appendChild(v); $(".amp-x", v).focus();
 }

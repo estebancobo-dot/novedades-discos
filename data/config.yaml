@@ -7,9 +7,8 @@ ventana:
   meses_adelante: 6       # ...y anunciados hasta dentro de N meses ("próximamente")
   anios_completos: [2025, 2026] # años enteros que se recogen además de los últimos N meses
 
-# N9.102-P3: UNA regla de caducidad por servicio (antes cinco relojes sueltos: peticiones.cache_horas, cache_404_horas,
-# recogida.dias/dispersion/factor_reintento_musicbrainz). Es la única fuente: lo demás (recogida.*) apunta aquí con anclas YAML.
-# Pendientes de pasar aquí (siguen en su sitio): Deezer 7 días, discografía de artistas 60, biografías 180 (ver arquitectura N9.102-3).
+# Caducidad de lo guardado de cada servicio. Es la única fuente: recogida.* apunta aquí con anclas YAML.
+# En su propio sitio: Deezer (7 días), discografía de artistas (60) y biografías (180).
 caducidad:
   http:
     horas: 20                       # una página 200 vale este tiempo; pasado, se revalida (ETag/Last-Modified) o se vuelve a pedir
@@ -17,16 +16,16 @@ caducidad:
   musicbrainz:
     no_encontrado_dias: &mb_dias 10     # «no encontrado»: se vuelve a buscar pasados N días…
     dispersion_dias: &mb_disp 10        # …+ 0..N fijos por disco (A10/R3: que no caduquen todos a la vez)
-    factor_max: &mb_factor 4            # …y cada «no encontrado» seguido de otro duplica la espera hasta ×N (1 = como antes)
+    factor_max: &mb_factor 4            # …y cada «no encontrado» seguido de otro duplica la espera hasta ×N (1 = sin duplicar)
     # Si se buscó con el índice del volcado cargado, «no encontrado» no caduca por días: vale hasta el volcado siguiente (musicbrainz.py)
 
-# N9.102-P3: cachés conectadas al almacén SQLite (scraper/almacen.py, scraper/cache_almacen.py). `activo: false` = ficheros como antes.
+# Cachés en el almacén SQLite (scraper/almacen.py, scraper/cache_almacen.py). `activo: false` = en ficheros.
 almacen:
   activo: true
-  caches: [http, musicbrainz]       # solo estas dos de momento
+  caches: [http, musicbrainz]
   # N9.102-P4: candidatos, discos y descartados también viven en el almacén (scraper/datos_io.py; fichero `rutas.almacen_datos`, fuera de git).
   tablas: [candidato, disco, descartado]
-  # true = además se siguen escribiendo los JSON de siempre (data/candidatos/*, discos.json, descartados.json) y mandan si cambian por fuera:
+  # true = además se escriben los JSON (data/candidatos/*, discos.json, descartados.json) y mandan si cambian por fuera:
   # sirve para comparar las dos vías. Solo se puede poner false cuando TODAS las fases lean del almacén (hoy mapear, artistas, web… leen el JSON).
   doble_escritura: true
 
@@ -34,8 +33,8 @@ recogida:
   # En la ejecución semanal (--incremental) solo se releen las páginas de los
   # últimos N días; lo recogido antes se conserva mientras siga en la ventana.
   dias_relectura_incremental: 21
-  # N9.586: `reparar_desde: <commit de la rama datos>` recupera una sola vez lo que una puesta al día haya pisado (python -m scraper.fusion). Usado el 23-dic; hoy, sin usar.
-  incremental_exige_candidatos: true   # N9.300: --incremental sin candidatos previos falla con aviso (false = degrada a completa, como antes)
+  # N9.586: `reparar_desde: <commit de la rama datos>` recupera una sola vez lo que una puesta al día haya pisado (python -m scraper.fusion).
+  incremental_exige_candidatos: true   # N9.300: --incremental sin candidatos previos falla con aviso (false = pasa a completa)
   descubrir_en_listas_anuales: true   # las listas de fin de año del año en curso también aportan discos
   # MusicBrainz: si un disco no aparece, se vuelve a buscar pasados N días.
   dias_reintento_musicbrainz: *mb_dias        # P3: sale de `caducidad.musicbrainz` (arriba)
@@ -43,7 +42,7 @@ recogida:
   # Dispersión fija por disco (A10/R3): cada «no encontrado» caduca a los 10 + (0..N) días según su clave, para que los de un mismo
   # día no vuelvan todos a la vez (≈ 7.000 búsquedas = 2-4 h de espera). 0 = sin dispersión.
   dispersion_reintento_musicbrainz: *mb_disp
-  # N9.81-H: un «no encontrado» que vuelve a no encontrarse espera el doble (10-20 días, 20-40, 40-80…) hasta ×4. 1 = como antes.
+  # N9.81-H: un «no encontrado» que vuelve a no encontrarse espera el doble (10-20 días, 20-40, 40-80…) hasta ×4. 1 = sin duplicar.
   factor_reintento_musicbrainz_max: *mb_factor
   escalonar_no_encontrado_tras_volcado: true   # N9.316: un volcado nuevo no invalida todos los «no encontrado» a la vez: caducan escalonados por días
   # A22: una fuente que da menos de esta fracción de la media de sus últimas lecturas se avisa como posible caída/cambio de formato.
@@ -53,7 +52,6 @@ recogida:
   fuentes_caidas_para_parcial: 3
   # N9.103-1.6: aviso si una fuente leída con éxito no aporta ni discos, ni reseñas, ni menciones en tantas cargas seguidas.
   aportacion: {cargas_con_cero: 3}
-  # N9.103-1.10: números que estaban fijos en scraper/recoger.py (los valores son los de siempre: cambiarlos cambia el resultado).
   dias_mencion_antes_ventana: 60    # una reseña sin fecha de salida anterior a la ventana en más de estos días no cuenta como novedad
   artistas_mb_por_disco: 2          # artistas de MusicBrainz que se consultan por disco (los primeros del crédito)
   descripciones_max: 5              # descripciones de la fuente que se guardan por disco
@@ -109,21 +107,19 @@ peticiones:
     - https://labs.api.listenbrainz.org/similar-artists/   # artistas parecidos (ListenBrainz Labs)
     - https://data.metabrainz.org/pub/musicbrainz/data/fullexport/   # volcados oficiales de MusicBrainz (universo.py)
     - https://api.listenbrainz.org/1/explore/   # https://listenbrainz.readthedocs.io/en/latest/users/api/explore.html (fresh-releases)
-  # cache_horas y cache_404_horas pasaron a `caducidad.http` (P3)
   reintentos_503: 5              # MusicBrainz responde 503 cuando está saturado
-  # N9.84/A21: reintentos y esperas de scraper/http.py (antes escritos en el código)
+  # Reintentos y esperas de scraper/http.py
   reintentos_red: 2              # fallos de conexión por URL antes de rendirse
   espera_red_seg: 5              # espera tras un fallo de conexión (se multiplica por el nº de intento)
   espera_503_seg: 3              # idem tras un 503 de MusicBrainz
   espera_429_seg: 20             # idem tras un 429 sin Retry-After
   enfriamiento_global: true      # N9.316: tras un 503/429 la web descansa para todos los hilos, no solo para el que lo recibió
-  robots_estados_no_leer: [500, 502, 503, 504]   # N9.316: robots.txt caído = no se lee esa web (RFC 9309); [] = permitido, como antes
+  robots_estados_no_leer: [500, 502, 503, 504]   # N9.316: robots.txt caído = no se lee esa web (RFC 9309); [] = permitido
   retry_after_max_seg: 120       # tope de la espera que pida una web con Retry-After
   # N9.81-E5: retroceso exponencial (espera × 2^(intento-1)) con un añadido aleatorio, para 5xx y fallos de red
   reintentos_5xx: 2              # 500/502/503/504 de cualquier web (MusicBrainz usa reintentos_503)
   espera_max_seg: 120            # tope de una espera con retroceso
-  # N9.81-H: tope del retroceso TOTAL de una petición (antes 5 reintentos con 3·2^n ≈ 111 s por URL de un servidor caído) y
-  # cortacircuitos (A18): tras N fallos seguidos de un servidor se salta el resto de sus URLs en esta ejecución (0 = no).
+  # Tope del retroceso TOTAL de una petición y cortacircuitos: tras N fallos seguidos de un servidor se salta el resto de sus URLs en esta ejecución (0 = no).
   espera_total_max_seg: 60
   cortacircuitos_fallos: 5
   cortacircuitos_por_host: {musicbrainz.org: 30}   # MusicBrainz da 503 por rachas y es la fuente crítica: más margen
@@ -201,6 +197,7 @@ reglas:
   # Si tantas fuentes distintas reseñan el disco, es un álbum aunque Deezer diga "single" o "EP" (suele haber
   # encontrado el sencillo de adelanto con el mismo título: Kris Barras Band, Dave Hill… 29-nov).
   resenas_que_confirman_album: 2
+  cancion_de_otro_disco: {dias: 120, canciones_min: 5}      # N9.603: medido el 23-dic: 6 discos en todo el catálogo, los 6 eran el sencillo
   dias_adelanto: 21           # N9.603: un «single» de MusicBrainz que salió 21 días o más antes que el disco del mismo nombre es su adelanto, no el disco
   # Titulares de noticia que no son discos (estreno de una canción, fichaje por un sello, anuncio…): se descartan
   # con su motivo. Buscado en artista y título (Twangville "X – a Premiere from Y", KLOF "… signs to Domino").
@@ -220,7 +217,7 @@ reglas:
   # Artista que no es un artista, sino un apartado de la fuente (Heavy Harmonies pone los recopilatorios de varios
   # bajo "Compilations"): se descarta como recopilatorio de varios artistas.
   # Familia que da una fuente especializada (p. ej. una revista de country): "si_no_hay_subgeneros_claros" (solo si el
-  # disco no tiene subgéneros claros de otra familia; decidido por el usuario el 29-nov) o "siempre" (como antes).
+  # disco no tiene subgéneros claros de otra familia; decidido por el usuario el 29-nov) o "siempre".
   familia_de_la_fuente: si_no_hay_subgeneros_claros
   # Titular leído como nombre de artista ("Jack Barksdale Finds His Place on", "Michael Hurley’s 1964"): si una
   # etiqueta de la propia fuente (de 2 palabras o más) es el principio del nombre leído y lo que sobra encaja aquí,
@@ -279,7 +276,7 @@ consolidacion:
 # Críticas de los medios desde Wikipedia (scraper/criticas_wikipedia.py, fase "criticas", 4-dic-2026): la tabla
 # «Album ratings» del artículo de cada disco conocido (medio, nota y la cita: enlace, titular, autor, fecha) y la nota
 # de Metacritic. El artículo de cada disco sale de las listas «List of AAAA albums» (sin búsquedas a ciegas). Listas y
-# artículos se leen SOLO por lotes con la API de MediaWiki (`api`; N9.103-3.6: ya no hay lectura «uno a uno»). Caché: se vuelve a leer a los
+# artículos se leen SOLO por lotes con la API de MediaWiki (`api`). Caché: se vuelve a leer a los
 # `refrescar_dias` solo si el disco tiene menos de `refrescar_si_menos_de_dias` (las críticas se añaden al principio).
 criticas_wikipedia:
   activo: true
@@ -290,8 +287,8 @@ criticas_wikipedia:
   dispersion_dias: 7                  # C1: cada artículo se refresca a los 14 + (0..7) días según su título (no todos el mismo día)
   refrescar_si_menos_de_dias: 240
   max_articulos: 1500
-  # N9.103-3.14: discos de más de `refrescar_si_menos_de_dias` días. Antes no se volvían a leer nunca (las críticas que Wikipedia añade
-  # tarde, p. ej. tras una reedición, se perdían). Ahora cada `refrescar_antiguos_dias` (0 = nunca, como antes); si la última lectura no tenía
+  # N9.103-3.14: discos de más de `refrescar_si_menos_de_dias` días. Wikipedia añade
+  # críticas tarde (p. ej. tras una reedición): se releen cada `refrescar_antiguos_dias` (0 = nunca); si la última lectura no tenía
   # tabla de críticas, solo cada `refrescar_antiguos_sin_tabla_dias`; y como mucho `max_antiguos` por ejecución (los de lectura más vieja primero).
   refrescar_antiguos_dias: 120
   refrescar_antiguos_sin_tabla_dias: 365
@@ -565,7 +562,7 @@ validacion:
   fuentes_min_por_familia: 5
   fuentes_ok_min_pct: 90
   coherencia_fuentes_min_pct: 90
-  muestra_acierto_min_pct: 65     # 21-dic: decisión del usuario, «lo más laxo y sencillo» (antes 85; se mide el acierto exacto, hoy ~70 %)
+  muestra_acierto_min_pct: 65     # 21-dic: decisión del usuario, «lo más laxo y sencillo» (se mide el acierto exacto)
   acuerdo_wikipedia_min_pct: 85
   resenas_min_pct: 30             # N9.103-3.11: la cifra única: % de los discos PUBLICADOS con al menos una reseña
   resenas_familia_min_pct: 0      # N9.103-3.11: mínimo por familia (0 = solo informa; el plan es 40 cuando suban las reseñas)
@@ -591,7 +588,7 @@ validacion:
   taxonomia_max_pct_familia: 30        # R48: ninguna familia con más de este % de los discos
   cobertura_min_pct: {portada: 95, fecha_exacta: 85, sello: 70, pistas: 80, enlace_escucha: 80, subgenero: 75}
   # N2.6: % mínimo de discos publicados con enlace directo (no solo búsqueda) en cada servicio de escucha; no debe bajar
-  enlace_directo_min_pct: {tidal: 30, spotify: 35, apple: 42}   # 11-dic: tidal 35 → 30: se quitaron ~1.600 enlaces muertos (404) y la cifra honesta en discos con fuente editorial es 33,9 %; apple 45 → 42 (11-dic): tras quitar discos de pop y R&B la cifra en discos editoriales es 44,7 %
+  enlace_directo_min_pct: {tidal: 30, spotify: 35, apple: 42}   # 11-dic: medido en discos con fuente editorial: tidal 33,9 % (sin enlaces muertos) y apple 44,7 %
   salto_max_pct: 30                 # cambio semana a semana que se marca como aviso
   listas_anuales_desde: 2019
   listas_anuales_min: 20
@@ -662,6 +659,8 @@ web:
   buscar: {letras: 3, trozo_max: 1000, canciones_max: 400}
   # N9.488: Mi música pide solo los ficheros de los artistas guardados (unos 3 KB cada uno); con más artistas que estos se bajan los años enteros
   mi_musica_artistas: 60
+  # N9.631: sellos que salen con sus portadas en Explorar › Sellos (los que más discos tienen); los demás, solo con el nombre
+  sellos_con_fotos: 300
   # N9.62: filtro «Reseñado por»: solo los medios que reseñaron al menos este número de discos
   filtro_medios: {minimo_discos: 200}
   # Ficha: reseñas que se ven antes de «Ver las N reseñas» (U5)

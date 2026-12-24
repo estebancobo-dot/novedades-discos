@@ -386,3 +386,38 @@ def test_una_errata_de_la_revista_no_hace_otro_disco():
         assert par(uno, otro)[0] == 0
     assert par("Encoder", "Decoder", m2="m2")[0] == 0                  # MusicBrainz conoce los dos: son dos discos
     assert par("Live from Baloise Session", "Live from Balise Session", f2="2026-08-17")[0] == 0          # un año después: ante la duda, dos
+
+
+# ---- N0.11: duplicados que se escapaban tras cargar 2025
+def _d(a, t, f, mbid=None, rol="listado"):
+    return {"artista": a, "titulo": t, "fecha": f, "mbid": mbid, "fuentes": [{"rol": rol}]}
+
+
+def test_la_x_del_titulo_no_es_un_numero():
+    r, u = unir_duplicados([_d("Hayward x Dälek", "Hayward x Dälek", "2025-12-05"),
+                            _d("HAYWARDxDÄLEK", "HAYWARDxDÄLEK", "2025-12-05", "0ebd")])
+    assert u == 1 and len(r) == 1
+
+
+def test_la_fecha_de_una_resena_posterior_no_crea_otro_disco():
+    r, u = unir_duplicados([_d("Wheel of Time", "Asymmetry", "2025-11-12", "cc71"),
+                            _d("WheelOfTime", "Asymmetry", "2026-08-30", None, "resena")])
+    assert u == 1 and len(r) == 1
+
+
+def test_dos_discos_distintos_a_mucha_distancia_siguen_separados():
+    r, u = unir_duplicados([_d("Banda", "Asymmetry", "2025-11-12", "aa"), _d("Banda", "Asymmetry", "2026-08-30", "bb", "resena")])
+    assert u == 0 and len(r) == 2
+
+
+def test_el_sencillo_que_un_calendario_anuncia_como_disco_no_entra():
+    from scraper.config import cargar_config
+    from scraper.consolidar import canciones_sueltas
+    cfg = cargar_config()["reglas"]["cancion_de_otro_disco"]
+    d = lambda i, t, f="2025-02-28", **k: {"id": i, "artista": "Arion", "titulo": t, "fecha": f, "fuentes": [{"id": "loudwire"}], **k}
+    album = d("album", "The Light That Burns the Sky", mbid="x", canciones=[{"t": t} for t in ("The Darkest Day", "Like The Phoenix I Will Rise", "Wildfire", "Blasphemous Paradise", "In The Name Of Love")])
+    suelto = d("suelto", "Like the Phoenix, I Will Rise")
+    assert canciones_sueltas([album, suelto], cfg) == {"suelto"}
+    # confirmado por alguien, de otra época o de otro artista: se queda
+    for cambio in ({"mbid": "y"}, {"resenas": [{"nota": 8}]}, {"pistas": 9}, {"fuentes": [{"id": "a"}, {"id": "b"}]}, {"fecha": "2026-02-28"}, {"artista": "Otro"}):
+        assert canciones_sueltas([album, {**suelto, **cambio}], cfg) == set(), cambio

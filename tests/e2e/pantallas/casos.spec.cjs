@@ -1,0 +1,55 @@
+// Casos de uso de data/modelo.yaml que no tenían camino propio (mensaje 524): cada uno se hace como una persona, desde la portada y sin pasar de sus toques.
+const { test, expect, preparar } = require('./web.cjs'), fs = require('fs'), path = require('path');
+const MODELO = fs.readFileSync(path.join(__dirname, '../../../data/modelo.yaml'), 'utf8');
+const TOPE = id => +new RegExp(`^  ${id}: .*?toques: (\\d+)`, 'm').exec(MODELO)[1];
+const desdePortada = async page => { await preparar(page); await page.goto('./'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa')); let n = 0; return { toca: async l => { n++; await l.click(); }, toques: () => n }; };
+const enDisco = async page => { await expect(page.locator('#ficha')).toBeVisible(); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); await expect(page.locator('#fichaTitulo')).not.toBeEmpty(); };
+const disco = page => page.locator('#contenido [data-id]').filter({ visible: true }).first();
+
+test('C1 · ver lo que ha salido esta semana', async ({ page }) => {
+  const { toca, toques } = await desdePortada(page), semana = page.locator('[data-seccion="semana"]');
+  await expect(semana.locator('h2')).toBeInViewport(); await toca(semana.locator('[data-id]').first()); await enDisco(page); expect(toques()).toBeLessThanOrEqual(TOPE('C1'));
+});
+test('C3 · descubrir por género', async ({ page }) => {
+  const { toca, toques } = await desdePortada(page); await toca(page.locator('#secExplorar'));
+  const genero = page.locator('.genero[data-sub]').first(), sub = await genero.getAttribute('data-sub'); await toca(genero);
+  await expect(page.locator('#paginaBarra')).toBeVisible(); await expect(page.locator('#tituloPagina')).not.toBeEmpty(); await expect(disco(page)).toBeVisible();
+  expect(await page.evaluate(s => [...document.querySelectorAll('#contenido [data-id]')].every(e => POR_ID[e.dataset.id].subgeneros.includes(s)), sub)).toBe(true);
+  await toca(disco(page)); await enDisco(page); expect(toques()).toBeLessThanOrEqual(TOPE('C3'));
+});
+test('C4 · descubrir por sello', async ({ page }) => {
+  const { toca, toques } = await desdePortada(page); await toca(page.locator('#secExplorar')); await toca(page.locator('[data-indice="sellos"]'));
+  const sello = page.locator('.sello').first(), nombre = await sello.locator('.g-nombre').textContent(); await toca(sello);
+  await expect(page.locator('#tituloPagina')).toHaveText(nombre); await toca(disco(page)); await enDisco(page); await expect(page.locator('#ficha')).toContainText(nombre); expect(toques()).toBeLessThanOrEqual(TOPE('C4'));
+});
+test('C14 · seguir a un sello', async ({ page, datos }) => {
+  const d = datos.inicio.discos.find(x => x.sello && x.fecha <= datos.inicio.actualizado); await preparar(page); await page.goto('./#disco=' + d.id); await enDisco(page);
+  await page.locator('#fichaSello').click(); await expect(page.locator('#tituloPagina')).toHaveText(d.sello);
+  await expect(page.locator('.pag-cab')).toContainText(/(Artistas|Artists)\s*\d+/); await expect(page.locator('#secciones [data-destino="explorar"]')).toHaveAttribute('aria-current', 'page');
+  const seguir = page.locator('[data-seguir-sello]'); await seguir.click(); await expect(seguir).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#secciones [data-destino="mia"]').click(); await expect(page.locator('[data-seccion="sellos-seguidos"] .chip')).toHaveText([d.sello]);
+  await expect(page.locator(`[data-seccion="de-tus-sellos"] [data-id="${d.id}"]`), 'sus novedades salen en Mi música').toHaveCount(1);
+  await page.reload(); await expect(page.locator(`[data-seccion="de-tus-sellos"] [data-id="${d.id}"]`), 'y al volver a entrar por Mi música').toHaveCount(1);
+  expect(await page.evaluate(() => CLAVES_COPIA.includes('sellos')), 'la copia de seguridad los lleva').toBe(true);
+  await page.locator('[data-seccion="sellos-seguidos"] .chip').click(); await page.locator('[data-seguir-sello]').click(); await expect(page.locator('[data-seguir-sello]')).toHaveAttribute('aria-pressed', 'false');
+});
+test('C6 · decidir y escuchar', async ({ page, datos }) => {
+  const d = datos.top.find(x => x.n_resenas > 2); await preparar(page); await page.goto('./#disco=' + d.id); await enDisco(page);
+  await expect(page.locator('#fPrincipalEnlace')).toBeInViewport(); await expect(page.locator('#fPrincipalEnlace')).toHaveAttribute('href', /^https:/);
+  await expect(page.locator('#fCritica')).toBeAttached();
+});
+test('C9 · ver lo que va a salir', async ({ page }) => {
+  const { toca, toques } = await desdePortada(page); await toca(page.locator('#secciones [data-destino="proximos"]'));
+  const dia = await page.evaluate(() => DATOS.discos.filter(d => d.fecha > HOY && d.fecha_exacta !== false && d.fecha.slice(0, 7) === HOY.slice(0, 7)).map(d => +d.fecha.slice(8))[0]);
+  if (dia) await toca(page.locator('#contenido button.cal-dia').filter({ has: page.locator('.n', { hasText: new RegExp(`^${dia}$`) }) }));
+  await toca(disco(page)); await enDisco(page); expect(toques()).toBeLessThanOrEqual(TOPE('C9'));
+});
+test('C10 · ver lo mejor del año', async ({ page }) => {
+  const { toca, toques } = await desdePortada(page); await toca(page.locator('#secciones [data-destino="mejor"]')); await expect(page.locator('.ranking-disco').first()).toBeVisible();
+  await toca(page.locator('.ranking-disco').first()); await enDisco(page); expect(toques()).toBeLessThanOrEqual(TOPE('C10'));
+});
+test('C12 · compartir un disco', async ({ page }) => {
+  await page.addInitScript(() => { navigator.share = async x => { window.compartido = x; }; });
+  const { toca, toques } = await desdePortada(page); await toca(disco(page)); await enDisco(page); await toca(page.locator('#fCompartir'));
+  await expect.poll(() => page.evaluate(() => window.compartido?.url || '')).toMatch(/^http/); expect(toques()).toBeLessThanOrEqual(TOPE('C12'));
+});

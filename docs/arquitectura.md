@@ -123,6 +123,37 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 - **Tope de gasto cero**: solo máquinas `ubuntu-*`, sin caché de pago (`tests/test_tope_gasto.py`).
 - **Errores que no hay que repetir**: 127.000 páginas en git (rompían las acciones); caducidad por fecha del fichero; todo lo «no encontrado» caducando el mismo día; `orden | tee` sin `pipefail` (la puerta no frenó nada del 5 al 21-dic); lista a mano de ficheros que guardar (olvidó 11).
 
+## Modelo de datos (mensaje 524)
+La definición completa (tipo de cada campo, obligatorio u opcional, relaciones) está en `data/modelo.yaml`. **Una pantalla o un dato nuevo se define ahí antes de programarlo.**
+Lo comprueba solo `modelo_de_datos` en cada carga. Medido el 23-dic con la última carga (18.642 discos, 17.094 reseñas y 13.962 artistas): todos lo cumplen.
+Lo completan `data/campos.yaml` (fuente y licencia de cada campo), `data/contratos.yaml` (qué lee y deja cada fase) y `data/entidades.yaml` (molde para entidades nuevas, sin usar).
+
+```mermaid
+erDiagram
+  FAMILIA ||--o{ GENERO : agrupa
+  DISCO }o--|{ FAMILIA : "es de"
+  DISCO }o--o{ GENERO : "tiene"
+  DISCO }o--o{ ARTISTA : "firmado por"
+  DISCO }o--o| SELLO : "publicado por"
+  DISCO ||--o{ RESENA : recibe
+  RESENA }o--|| MEDIO : "publicada en"
+  BIBLIOTECA }o--o{ DISCO : guarda
+  BIBLIOTECA }o--o{ ARTISTA : sigue
+```
+
+| Entidad | Qué es | Dónde se guarda | Campos obligatorios |
+|---|---|---|---|
+| **disco** | Un álbum de estudio o en directo, en inglés, de 2025 en adelante. Es la entidad central. | data/discos.json | id, artista, titulo, fecha, fecha_exacta, fecha_origen, estado, familias, tipo, fuentes, detectado |
+| **resena** | La crítica de un disco en una revista o web. | dentro de cada disco (`resenas`) | fuente, nombre |
+| **artista** | Persona o grupo con ficha propia. | data/artistas.json | fecha_discografia |
+| **medio** | Revista o web que publica críticas. | data/medios.yaml | id |
+| **familia** | Cada una de las 9 pestañas de género (Country, Folk, Blues…). | data/taxonomia.yaml | id |
+| **genero** | Subgénero de una familia. La lista es cerrada y solo la cambia el usuario. | data/taxonomia.yaml | id |
+| **sello** | Discográfica. Hoy es solo el nombre escrito en el disco; no tiene ficha propia ni identificador. | dentro de cada disco (`sello`) | nombre |
+| **biblioteca** | Lo que guarda cada persona (Mi música). Vive en su teléfono; la web no lo ve. | navegador (`milista`, `siguiendo`) | id del disco o nombre del artista |
+
+Lo que el modelo dejó a la vista: 2.172 discos (12 %) sin unir a su artista (N9.620) y el sello, que es solo un texto: la web junta sus nombres (`data/sellos.yaml`), pero no tiene identificador (N9.619).
+
 ## Prueba de humo (`modo=humo`)
 
 `gh api repos/estebancobo-dot/novedades-discos/actions/workflows/semanal.yml/dispatches -f ref=<rama> -f 'inputs[modo]=humo'`. Es una carga normal con poco volumen, contra las webs reales y a su
@@ -200,7 +231,7 @@ Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o un
 | Blacksmith, Depot, Namespace, RunsOn (máquinas de CI) | de pago por minuto; las de GitHub son gratis y sin tope en un repositorio público ([precios](https://docs.github.com/billing/managing-billing-for-github-actions/about-billing-for-github-actions)) |
 | AVIF | Deezer no lo sirve (403) y nuestras copias ya pesan 16 KB |
 | Copia propia de 1.000 px | llevaba el sitio a 1,1-1,6 GB |
-| Astro, Svelte y similares; Workbox; virtualizar la lista | reescribir sin ganancia medida; el tiempo se iba en fotos y maquetado |
+| Astro, Svelte y similares; Workbox | reescribir sin ganancia medida; el tiempo se iba en fotos y maquetado (`docs/web.md`, comparación del 24-dic) |
 | TheAudioDB, fanart.tv para las que faltan | 2 de 40 |
 | SQLite leída a trozos para buscar | 1,8 MB por búsqueda; para listas ordenadas sí sirve (200-470 KB, 50-120 lecturas) |
 | D1, Turso, Supabase, Neon | piden cuenta; el usuario no quiere abrirla sin garantías |
@@ -223,7 +254,7 @@ Lo medido antes sigue en «Decisiones tomadas y lo que se probó» de cada parte
 | Completar la ficha del disco | `enriquecer.py`: primero el identificador, luego el texto con rapidfuzz | [beets](https://pypi.org/p/beets) (ordena archivos de música propios: compara canción a canción, y no tenemos archivos), [MusicMetaLinker](https://awesome.ecosyste.ms/projects/github.com%2Fandreamust%2FMusicMetaLinker) (enlaza canciones, 5 estrellas) | Se queda; hay que partirlo (N9.599) |
 | Fichas de artista | volcado semanal de MusicBrainz, Wikidata y Wikipedia | [copia en directo de MusicBrainz](https://musicbrainz-docs-development.readthedocs.io/en/latest/products/live_data_feed.html) (cada hora, pide cuenta y un servidor PostgreSQL), [Last.fm](https://www.last.fm/api/tos) (pide clave, solo uso no comercial), TheAudioDB (2 de 40) | Se queda |
 | Pruebas de imagen | capturas miradas a mano | [`toHaveScreenshot` de Playwright](https://playwright.dev/docs/test-snapshots) (gratis, ya instalado), Argos y Percy (5.000 capturas al mes, piden cuenta), Lost Pixel (cierra) | **Cambiado** el 23-dic: la de Playwright (N9.602) |
-| Hacer las páginas | Python, 18.395 fichas en menos de un minuto | Hugo, Astro, Eleventy, Zola | Se queda: no ganaría tiempo que se note |
+| Hacer las páginas | Python: 18.377 páginas de disco en 0,7 s | Eleventy: 1,6 s las mismas | Se queda (N9.623) |
 | Aplicaciones parecidas | — | MusicHarbor, Opus, AlbumsRadar, MusicDrops (iPhone); albumz, Trackly, MusicReleaseTracker (GitHub) | Ninguna junta críticas por género. Avisan al móvil cuando sale un disco de tus artistas; nosotros solo al abrir la web |
 | Spotify como fuente | descartada | en 2026 [pide cuenta Premium y 5 usuarios como máximo](https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security) | Sigue descartada |
 
@@ -306,7 +337,6 @@ La lista de N9.489 (17 requisitos) está vieja: C1, J4, R30, R31, R42, X102, X13
 - El 1 de enero, `mejores_del_anio` (`validar.py:1508`) mira el año nuevo, casi vacío: puede dar un falso rojo (sin comprobar).
 - Con `| tee` se pierde el código de salida: del 5 al 21-dic la puerta no frenó nada por eso.
 - `git add` sin `-f` de algo ignorado hace fallar el paso; con `continue-on-error` queda en verde. Pasó del 8 al 11-dic.
-- `scripts/subir.sh` ejecuta en local la batería entera y el navegador: contradice la regla 10 de `CLAUDE.md`.
 
 **Decisiones tomadas**
 - Muestra revisada: mínimo 65 % (usuario, 21-dic: «lo más laxo y sencillo»; antes 85). Reseñas: mínimo 30 %.

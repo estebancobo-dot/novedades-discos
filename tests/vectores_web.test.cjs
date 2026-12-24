@@ -8,7 +8,7 @@ const h = () => new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimi
 const ctx = {
   document: { documentElement: { dataset: {} }, querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, getElementById: () => null, createElement: () => h(), body: h() },
   localStorage: { getItem: () => null, setItem() {} }, location: { pathname: '/', search: '', origin: 'http://x' }, history: {}, navigator: { language: 'es' },
-  addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }), IntersectionObserver: function () { return { observe() {}, disconnect() {} }; },
+  addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }), IntersectionObserver: function () { return { observe() {}, disconnect() {} }; }, MutationObserver: function () { return { observe() {}, disconnect() {} }; },
   fetch: () => Promise.reject(1), requestAnimationFrame() {}, setTimeout() { return 0; }, console, Intl, URL, devicePixelRatio: 1,
 };
 ctx.window = ctx; vm.createContext(ctx);
@@ -32,6 +32,7 @@ for (const v of V.clave_archivo) caso('clave_archivo', v.entrada, js('claveArtis
 for (const v of V.clave_respaldo) caso('clave_respaldo', v.entrada, js('claveRespaldo', v.entrada), v);
 for (const v of V.clave_etiqueta) caso('clave_etiqueta', v.entrada, js('claveEtiqueta', v.entrada), v);
 for (const v of V.norma) caso('norma', v.entrada, js('norm', v.entrada), v);
+for (const v of V.clave_sello) caso('clave_sello', v.entrada, js('claveSello', v.entrada, v.finales), v);
 for (const v of V.semana_lunes) caso('semana_lunes', v.entrada, js('lunes', v.entrada), v);
 for (const v of V.nota_en_pantalla) caso('nota_en_pantalla', v.entrada, Number(js('nota1', v.entrada)), v);
 for (const v of V.ponderada) {

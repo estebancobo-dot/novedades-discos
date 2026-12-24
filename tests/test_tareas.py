@@ -57,3 +57,19 @@ def test_escribir_ensena_lo_abierto_en_orden(tmp_path, monkeypatch):
     assert tareas.escribir() == 2
     doc = (tmp_path / "docs/tareas.md").read_text(encoding="utf-8")
     assert doc.index("**ZZ.1**") < doc.index("**ZZ.2** · espera a ZZ.1") and "1 hechas" in doc and "vieja" not in doc
+
+
+def test_hecha_no_es_aceptada():
+    """N9.622 (mensaje 526): solo el usuario acepta, y consta en qué mensaje. Lo descartado sin preguntarle se le enseña."""
+    from scraper.estado import texto_estado
+    t = [{"id": "A", "que": "a", "estado": "hecha", "prueba": "tests/test_tareas.py", "aceptada": 1}, {"id": "B", "que": "b", "estado": "hecha", "sin_prueba": "se ve"},
+         {"id": "C", "que": "cabecera nueva", "estado": "en_curso", "orden": 1, "bloque": "1", "valida": "x", "cambios": ["site/"], "publicada": "2026-12-23"},
+         {"id": "D", "que": "contar compases", "estado": "descartada", "motivo": "No aporta"}, {"id": "E", "que": "e", "estado": "descartada", "motivo": "El usuario no la quiere (mensaje 479)"}]
+    c = tareas.cuentas(t)
+    assert (c["hechas"], c["con_prueba"], c["aceptadas"]) == (2, 1, 1) and [x["id"] for x in c["esperan"]] == ["C"] and [x["id"] for x in c["sin_preguntar"]] == ["D"]
+    assert (c["cerradas"], c["por_revisar"]) == (4, 4) and tareas.cuentas([{**t[1], "revisada": "2027-01-02"}])["por_revisar"] == 0
+    assert tareas.problemas(t) == []
+    assert tareas.problemas([{**t[0], "aceptada": 99999}]) == ["A: aceptada sin un mensaje del usuario que lo diga (99999)"]
+    e = texto_estado({}, None, tareas.abiertas(t), [], "ahora", None, c)
+    assert "4 de las 4 tareas cerradas, por volver a comprobar" in e
+    assert "**1 aceptadas por ti**" in e and "- C (en la web desde el 2026-12-23): cabecera nueva" in e and "- D: contar compases" in e and "- E:" not in e

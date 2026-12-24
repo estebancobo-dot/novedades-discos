@@ -32,7 +32,7 @@ from .http import Bloqueado, Caida, Navegador, guardar_json
 from .musicbrainz import url_ficha
 from .artistas_fama import _fama_dz, _fama_lb, _guardar_fama, _popularidad, fama_artistas
 from .artistas_ficha import VERSION_FICHA, _cache_http, _clave_nombre, _leer_json, _taxonomia, caducado, discografia, discos_por_artista, fecha_repartida, necesita_repaginar, origen, principal, todos
-from .artistas_nombres import aplicar_resueltos, conciliar_nombres, nombres_sin_mbid, resolver_nombres
+from .artistas_nombres import aplicar_resueltos, conciliar_nombres, nombres_resueltos, nombres_sin_mbid, resolver_nombres
 from .artistas_parecidos import parecidos_artistas
 from .artistas_textos import biografias
 from .punto_control import registrar, registrar_guardado, volcar_unidades     # N9.301: si paran la fase a mitad (SIGTERM), se guarda lo que hay en memoria
@@ -292,8 +292,8 @@ def main(argv: list[str] | None = None) -> int:
     discos = _leer_json(ruta(R["discos"]), [])
     discos = quitar_artistas_especiales(discos["discos"] if isinstance(discos, dict) else discos, config)
     nav = Navegador(config, RAIZ)
-    resueltos = {k: v for k, v in _leer_json(ruta(R.get("cache_artistas_busqueda", "data/cache/artistas_busqueda.json")), {}).items() if v.get("m")}
-    aplicar_resueltos(discos, resueltos)             # N9.103-5.10: lo ya resuelto en cargas anteriores (sin peticiones)
+    resueltos, fichas = nombres_resueltos(config)
+    aplicar_resueltos(discos, resueltos, fichas)     # N9.103-5.10: lo ya resuelto en cargas anteriores (sin peticiones)
     if "--solo-fama" in argv:
         fama_artistas(config, discos, nav)
         parecidos_artistas(config, discos, nav)          # T-A2: N9.31, antes nunca se llamaba desde la fase
@@ -363,7 +363,7 @@ def main(argv: list[str] | None = None) -> int:
             res, b_ = resolver_nombres(config, discos, nav, pl, _indice_volcado(cfg, R, dt.date.today()))
             return b_
         b_res = subpaso("resolver_nombres", nombres, W_MB, nombres_fn)
-        aplicar_resueltos(discos, res)
+        aplicar_resueltos(discos, res, fichas)
         b = subpaso("fichas_y_discografias", lambda: list(Counter(m for d in discos for m in todos(d, maxart))), W_MB,
                     lambda pl: _discografias(cfg, R, discos, nav, pl)) or b_res
         # N9.40: biografías (Wikidata y Wikipedia, otros servidores): después de las fichas, con los Q ya conocidos

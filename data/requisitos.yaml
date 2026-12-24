@@ -1,4 +1,4 @@
-# Todos los requisitos (131) con su capa y las comprobaciones automáticas que los verifican.
+# Todos los requisitos con su capa y las comprobaciones automáticas que los verifican.
 # Lo lee scraper/validar/ en cada ejecución. comprobaciones:
 #   nombre        → función de scraper/validar/ (sobre los datos, la configuración o el repositorio)
 #   web:NOMBRE    → comprobación de la prueba en navegador (tests/e2e/web.mjs) con ese nombre
@@ -13,7 +13,7 @@ fases:
   W2: [C1, C2, C3, C4, C5, C6, C7, C13, C15, C16, C17, C18, C19, J2, L1, L2, L3, L4, L5, L6]
   W3: [F1, F3, F7]
   W4: [J1, P1]
-  W5: [D1, D4, G2, G3, G4]
+  W5: [D1, D4, G4]
   W6: [C10, C11, E1, E9, J3]
   W7: [D2, D3, E4, C9, F6, F8, J4, J5, J6]          # C20 fuera (usuario, 29-nov): sin datos gratuitos fiables
   # usabilidad y velocidad (revisión del 29-nov) y requisitos que no tenían fase
@@ -65,7 +65,8 @@ requisitos:
   comprobaciones:
   - solo_ingles
 - id: R3
-  texto: '"Mejor que el mercado" frente a AOTY (más discos, antes, subgénero correcto) y decirlo si no se logra'
+  texto: '«Mejor que el mercado» frente a AOTY (más discos, antes, subgénero correcto), auditoría de «¿perdemos discos?» en cada carga, y decirlo si no se logra'
+  tambien: [P3]
   origen: lista de requisitos del 28-nov-2026
   capa: descubrimiento
   comprobaciones:
@@ -102,7 +103,8 @@ requisitos:
   - mejores_del_anio
   - web:mejores
 - id: R8
-  texto: Taxonomía cerrada del usuario con alias
+  texto: 'Taxonomía cerrada del usuario con alias: nunca crear subgéneros, solo proponerlos en el informe. Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, power-metal, soft-rock): se etiquetan pero no son el foco. Desde el 5-dic-2026 (géneros pensados para discos, R48) todas las familias son foco y esos estilos están dentro de Blues acústico, Americana, Heavy y power metal y AOR; la regla sigue en el código por si vuelve a haber frontera'
+  tambien: [R11, M2]
   origen: lista de requisitos del 28-nov-2026
   capa: clasificacion
   comprobaciones:
@@ -122,12 +124,6 @@ requisitos:
   capa: clasificacion
   comprobaciones:
   - mapeo_sin_pendientes
-- id: R11
-  texto: Nunca crear subgéneros; proponerlos en el informe
-  origen: lista de requisitos del 28-nov-2026
-  capa: clasificacion
-  comprobaciones:
-  - taxonomia_valida
 - id: R12
   texto: LLM solo con el plan Pro, sin pagar API
   origen: lista de requisitos del 28-nov-2026
@@ -143,7 +139,8 @@ requisitos:
   - muestra_de_referencia
   - acuerdo_wikipedia
 - id: R14
-  texto: Verificar cada fuente propuesta
+  texto: 'Usar todas las fuentes posibles y verificar cada una: prensa, listados y sellos concretos, y las de r/Music (Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMusic, AOTY)'
+  tambien: [R16, M4, M6]
   origen: lista de requisitos del 28-nov-2026
   capa: fuentes
   comprobaciones:
@@ -154,12 +151,6 @@ requisitos:
   capa: fuentes
   comprobaciones:
   - fuentes_por_familia
-- id: R16
-  texto: Usar todas las fuentes posibles
-  origen: lista de requisitos del 28-nov-2026
-  capa: fuentes
-  comprobaciones:
-  - fuentes_estado
 - id: R17
   texto: Bandcamp ≤ 1 petición / 4 s; MusicBrainz ≤ 1 / s
   origen: lista de requisitos del 28-nov-2026
@@ -265,7 +256,8 @@ requisitos:
   - web:mi_lista
   - web:calendario
 - id: R33
-  texto: Estudio de las funciones de AOTY, RYM, Metacritic, AllMusic
+  texto: 'Estudio repetible del estado del arte: funciones de AOTY, RYM, Metacritic y AllMusic, y comparación lado a lado con New Music Tracker en las mismas pantallas'
+  tambien: [M11, K3, P5]
   origen: lista de requisitos del 28-nov-2026
   capa: estudio
   comprobaciones:
@@ -277,7 +269,8 @@ requisitos:
   comprobaciones: []
   sin_comprobacion: 'Proceso humano o de redacción: sin medida honesta en validar (buscar una frase en un texto no demuestra nada). Lo vigila la historia de git y data/tareas.yaml (un commit por tema, CLAUDE.md).'
 - id: R35
-  texto: Action semanal
+  texto: 'Recogida automática: los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días)'
+  tambien: [P2, P8]
   origen: lista de requisitos del 28-nov-2026
   capa: procesos
   comprobaciones: [datos_al_dia]
@@ -287,7 +280,8 @@ requisitos:
   capa: procesos
   comprobaciones: [datos_al_dia, llm_sin_pago]
 - id: R37
-  texto: Persistencia, tolerancia a fallos, reanudar
+  texto: 'Persistencia, tolerancia a fallos y reanudar. El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación'
+  tambien: [P14]
   origen: lista de requisitos del 28-nov-2026
   capa: procesos
   comprobaciones: [ejecucion_sin_parar]
@@ -297,7 +291,8 @@ requisitos:
   capa: procesos
   comprobaciones: [modulos_con_prueba]
 - id: R39
-  texto: Rendimiento
+  texto: 'Rendimiento móvil ≥ 90'
+  tambien: [K5]
   origen: lista de requisitos del 28-nov-2026
   capa: web
   comprobaciones:
@@ -315,37 +310,17 @@ requisitos:
   capa: informe
   comprobaciones: []
   sin_comprobacion: 'Proceso humano o de redacción: sin medida honesta en validar (buscar una frase en un texto no demuestra nada). Lo vigila tests/test_docs.py (y el informe se genera en cada carga).'
-- id: M2
-  texto: 'Subgéneros "frontera" (country-blues, southern-gospel, heartland-rock; melodic-metal, power-metal, soft-rock): se etiquetan pero no
-    son el foco. Desde el 5-dic-2026 (géneros pensados para discos, R48) todas las familias son foco y esos estilos están dentro de
-    Blues acústico, Americana, Heavy y power metal y AOR; la regla sigue en el código por si vuelve a haber frontera'
-  origen: lista de requisitos del 28-nov-2026
-  capa: clasificacion
-  comprobaciones:
-  - taxonomia_valida
 - id: M3
   texto: Un disco puede tener varios subgéneros
   origen: lista de requisitos del 28-nov-2026
   capa: clasificacion
   comprobaciones:
   - varios_subgeneros
-- id: M4
-  texto: Fuentes concretas de prensa, listados y sellos
-  origen: lista de requisitos del 28-nov-2026
-  capa: fuentes
-  comprobaciones:
-  - fuentes_estado
 - id: M5
   texto: Preguntas y explicaciones no técnicas
   origen: lista de requisitos del 28-nov-2026
   capa: procesos
   comprobaciones: [sin_jerga]
-- id: M6
-  texto: 'Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMusic, AOTY'
-  origen: lista de requisitos del 28-nov-2026
-  capa: fuentes
-  comprobaciones:
-  - fuentes_estado
 - id: M7
   texto: 'Repos: albumoftheyearapi, album-of-the-year-analysis, topic "allmusic", radares de Spotify (robbyrussell, PaulMcInnis, dttncl, MusicReleases)'
   origen: lista de requisitos del 28-nov-2026
@@ -356,23 +331,11 @@ requisitos:
   origen: lista de requisitos del 28-nov-2026
   capa: fuentes
   comprobaciones: [respuesta_m8]
-- id: M9
-  texto: Pruebas de concepto saltándose Cloudflare
-  origen: lista de requisitos del 28-nov-2026
-  capa: fuentes
-  comprobaciones:
-  - bloqueos_respetados
 - id: M10
   texto: ¿Tidal tiene API gratis?
   origen: lista de requisitos del 28-nov-2026
   capa: fuentes
   comprobaciones: [respuesta_m10]
-- id: M11
-  texto: New Music Tracker
-  origen: lista de requisitos del 28-nov-2026
-  capa: estudio
-  comprobaciones:
-  - estudio_repetible
 - id: A1
   texto: Abrir en "Esta semana" (de viernes a jueves) con discos ya publicados
   origen: lista de requisitos del 28-nov-2026
@@ -446,7 +409,7 @@ requisitos:
   comprobaciones:
   - web:B1
 - id: B2
-  texto: Título del disco (letra con remate) y artista debajo, sin repetir el nombre
+  texto: Título del disco (con la letra del estilo elegido) y artista debajo, sin repetir el nombre
   origen: lista de requisitos del 28-nov-2026
   capa: web
   comprobaciones:
@@ -476,7 +439,8 @@ requisitos:
   comprobaciones:
   - web:B6
 - id: B7
-  texto: Guardar con un toque
+  texto: 'Guardar con un toque para escuchar luego'
+  tambien: [G1]
   origen: lista de requisitos del 28-nov-2026
   capa: web
   comprobaciones:
@@ -513,7 +477,8 @@ requisitos:
   comprobaciones:
   - web:C5
 - id: C6
-  texto: 'Acciones: Escuchar luego · Escuchado · Favorito'
+  texto: 'Acciones y sus listas: Escuchar luego · Escuchado · Favorito'
+  tambien: [G2, G3]
   origen: lista de requisitos del 28-nov-2026
   capa: web
   comprobaciones:
@@ -635,7 +600,8 @@ requisitos:
   comprobaciones:
   - web:E1
 - id: E2
-  texto: Familia (chips) y subgénero dentro
+  texto: 'Familia (chips) y subgénero dentro, contador de resultados y «cargar más»'
+  tambien: [E6]
   origen: lista de requisitos del 28-nov-2026
   capa: web
   comprobaciones:
@@ -658,12 +624,6 @@ requisitos:
   capa: web
   comprobaciones:
   - web:E5
-- id: E6
-  texto: Contador de resultados y "cargar más"
-  origen: lista de requisitos del 28-nov-2026
-  capa: web
-  comprobaciones:
-  - web:filtros
 - id: E7
   texto: Búsqueda por artista, disco o sello
   origen: lista de requisitos del 28-nov-2026
@@ -737,24 +697,6 @@ requisitos:
   capa: web
   comprobaciones:
   - web:F8
-- id: G1
-  texto: Escuchar luego
-  origen: lista de requisitos del 28-nov-2026
-  capa: web
-  comprobaciones:
-  - web:mi_lista
-- id: G2
-  texto: Escuchados
-  origen: lista de requisitos del 28-nov-2026
-  capa: web
-  comprobaciones:
-  - web:C6
-- id: G3
-  texto: Favoritos
-  origen: lista de requisitos del 28-nov-2026
-  capa: web
-  comprobaciones:
-  - web:C6
 - id: G4
   texto: Seguir artistas
   origen: lista de requisitos del 28-nov-2026
@@ -768,7 +710,7 @@ requisitos:
   comprobaciones:
   - rss_y_calendarios
 - id: I1
-  texto: Títulos con letra con remate; datos con letra sin remate
+  texto: "Títulos con la letra propia del estilo elegido (con remate en Vinilo; mensaje 530: elegir entre estilos); datos con letra sin remate"
   origen: lista de requisitos del 28-nov-2026
   capa: web
   comprobaciones:
@@ -853,52 +795,23 @@ requisitos:
   capa: validacion
   comprobaciones:
   - web:contenido
-- id: K3
-  texto: Comparación lado a lado con NMT en las mismas pantallas
-  origen: lista de requisitos del 28-nov-2026
-  capa: validacion
-  comprobaciones:
-  - estudio_repetible
 - id: K4
   texto: Accesibilidad WCAG 2.1 AA
   origen: lista de requisitos del 28-nov-2026
   capa: validacion
   comprobaciones:
   - web:accesibilidad
-- id: K5
-  texto: Rendimiento móvil ≥ 90
-  origen: lista de requisitos del 28-nov-2026
-  capa: validacion
-  comprobaciones:
-  - rendimiento_movil
 - id: P1
   texto: Cargar un año entero (p. ej. 2025) cambiando solo la configuración
   origen: lista de requisitos del 28-nov-2026
   capa: procesos
   comprobaciones:
   - anios_por_plantilla
-- id: P2
-  texto: Recogida semanal automática
-  origen: lista de requisitos del 28-nov-2026
-  capa: procesos
-  comprobaciones: [datos_al_dia]
-- id: P3
-  texto: Auditoría "¿perdemos discos?" cada semana
-  origen: lista de requisitos del 28-nov-2026
-  capa: procesos
-  comprobaciones:
-  - descubrimiento_referencias
 - id: P4
   texto: Validación automática del procesamiento
   origen: lista de requisitos del 28-nov-2026
   capa: procesos
   comprobaciones: [descartes_con_resenas, descartes_revisados_sin_publicar, registros_danados]
-- id: P5
-  texto: Estudio del estado del arte repetible
-  origen: lista de requisitos del 28-nov-2026
-  capa: procesos
-  comprobaciones:
-  - estudio_repetible
 - id: P7
   texto: Cada disco con sus pruebas por fuente (quién lo anunció, cuándo, con qué fecha) y una confianza
   origen: lista de requisitos del 28-nov-2026
@@ -906,7 +819,8 @@ requisitos:
   comprobaciones:
   - pruebas_por_fuente
 - id: P6
-  texto: Webs que bloquean (AOTY, RYM, AllMusic)
+  texto: 'Webs que bloquean (AOTY, RYM, AllMusic): no se salta el bloqueo; las pruebas saltándose Cloudflare se rechazaron'
+  tambien: [M9]
   origen: lista de requisitos del 28-nov-2026
   capa: procesos
   comprobaciones:
@@ -1129,7 +1043,7 @@ requisitos:
   origen: data/peticiones.yaml (Q075)
   capa: procesos
   comprobaciones:
-  - prueba:tests/test_web_y_fases.py::test_estado_del_proyecto_suma_lo_que_falta
+  - prueba:tests/test_estado.py::test_estado_del_proyecto_suma_lo_que_falta
 - id: R48
   texto: 'Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgénero con ≥ 10 discos y ninguna familia con más del 30 % (la lista la decide el usuario)'
   origen: data/peticiones.yaml (Q072)
@@ -1178,18 +1092,6 @@ requisitos:
   capa: procesos
   comprobaciones:
   - cache_fuera_de_git
-- id: P14
-  texto: 'El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación'
-  origen: data/tareas.yaml (N9.84, A4)
-  capa: procesos
-  comprobaciones:
-  - ejecucion_sin_parar
-- id: P8
-  texto: 'Los discos de cada semana entran solos y a tiempo (la última recogida tiene ≤ 8 días)'
-  origen: data/peticiones.yaml (Q067, Q014)
-  capa: procesos
-  comprobaciones:
-  - datos_al_dia
 - id: P9
   general: true
   texto: 'Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo'
@@ -1754,7 +1656,7 @@ requisitos:
   comprobaciones:
   - web:X95
 - id: X96
-  texto: 'En la ficha «Escuchar» y «Comprar» van antes de «Qué dice la crítica» y a menos de dos pantallas de la cabecera'
+  texto: 'En la ficha, el botón de escuchar está en la primera pantalla, antes de «Qué dice la crítica»; todos los servicios y las tiendas van juntos y a un toque desde los accesos de arriba'
   origen: data/tareas.yaml (N9.63), análisis de la ficha (mensaje 262)
   capa: web
   comprobaciones:
@@ -1862,7 +1764,7 @@ requisitos:
   comprobaciones:
   - web:X128
 - id: X129
-  texto: 'A13 y A14: en escritorio el contenido del artista mide 1040 px como mucho con la cabecera en dos columnas; el presupuesto del artista (1,2 MB y LCP 2,5 s en la publicada) está escrito y rendimiento.cjs lo mide'
+  texto: 'A13 y A14: en escritorio la página del artista tiene la cabecera en dos columnas (la foto y, a su lado, el nombre y los datos; desde N9.629 ocupa lo mismo que las demás); abrir ?artista= en la publicada baja como mucho 210 KB nuestros (rendimiento.cjs, en cada publicación)'
   origen: data/tareas.yaml (N9.88)
   capa: web
   comprobaciones:
@@ -1922,7 +1824,7 @@ requisitos:
   comprobaciones:
   - web:X138
 - id: X139
-  texto: 'N9.88: abrir directamente la página de un artista en escritorio no mueve la maqueta (CLS ≤ 0,02; antes 0,106): sin pestañas de familia, con la barra de página y el ancho de 1040 px reservados desde el primer pintado'
+  texto: 'N9.88: abrir directamente la página de un artista en escritorio no mueve la maqueta (CLS ≤ 0,02; antes 0,106): sin pestañas de familia, con la barra de página y su ancho reservados desde el primer pintado'
   origen: data/tareas.yaml (N9.88)
   capa: web
   comprobaciones:
@@ -2114,6 +2016,13 @@ requisitos:
   capa: fuentes
   comprobaciones:
   - terminos_fuentes
+- id: P18
+  texto: 'Hay un modelo escrito de la aplicación (data/modelo.yaml): entidades, campos obligatorios y opcionales, relaciones y casos de uso; los datos de cada carga lo cumplen y cada caso de uso tiene su prueba'
+  origen: mensaje 524 (Q245)
+  capa: procesos
+  comprobaciones:
+  - modelo_de_datos
+  - sellos_revisados
 - id: X280
   texto: 'D1: el primer elemento enfocable es «Saltar al contenido», solo se ve al enfocarlo y lleva al contenido principal'
   origen: data/tareas.yaml (N9.471)

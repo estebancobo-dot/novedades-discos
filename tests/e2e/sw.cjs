@@ -4,7 +4,7 @@ const http = require('http'), fs = require('fs'), path = require('path'), os = r
 const { chromium } = require('playwright');
 const root = path.resolve(process.argv[2] || 'site');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sw-')); for (const x of fs.readdirSync(root)) if (!['data', 'img', 'd', 'a'].includes(x)) fs.cpSync(path.join(root, x), path.join(tmp, x), { recursive: true });   // copia: el test cambia los datos
-const VERSION = /const VERSION = "(v\d+)"/.exec(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'))[1];
+const VERSION = /const VERSION\s*=\s*"(v\d+)"/.exec(fs.readFileSync(path.join(root, 'sw.js'), 'utf8'))[1];
 // N9.503: una portada propia y una de «portadas-<año>» (otro repositorio, mismo dominio)
 const RG = '01234567-89ab-cdef-0123-456789abcdef', FOTOS = ['/img/p/0123456789abcdef.webp', `/portadas-2025/p/01/${RG}-400.avif`];
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');

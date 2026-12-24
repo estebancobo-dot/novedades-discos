@@ -3,7 +3,7 @@ const base = require('playwright/test'), fs = require('fs'), path = require('pat
 const LETRAS = path.join(__dirname, '../letras');
 const ESTILO = [['Movil', 'roboto'], ['MovilSerif', 'noto-serif']].flatMap(([n, f]) => [400, 600, 700].map(w =>
   `@font-face{font-family:${n};font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(LETRAS, `${f}-latin-${w}-normal.woff2`)).toString('base64')})}`)).join('')
-  + 'html,body,button,input,select{font-family:Movil!important}:root{--serif:MovilSerif!important}';
+  + ':root{--letra:Movil!important}html,body,button,input,select{font-family:Movil!important}';
 const PUNTO = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
 
 // Contra la web publicada, cada fichero se pide una vez y se guarda, como haría un navegador: sin esto eran más de mil peticiones en 40 s y
@@ -44,21 +44,28 @@ const e = encodeURIComponent, masDe = (discos, f) => Object.entries(discos.flatM
 const CASOS = {
   portada: [() => ''], semana: [() => '', '[data-rapido="semana"]'], dias30: [() => '', '[data-rapido="30"]'], todas: [() => '?desde='],
   anio_anterior: [() => '?desde=2025-01-01&hasta=2025-12-31'], destacados: [() => '?dest=1'], familia: [() => '?familia=country'],
-  genero: [d => '?sub=' + masDe(d.inicio.discos, x => x.subgeneros)], dos_generos: [d => '?sub=' + Object.keys(d.base.caras || {}).slice(0, 2).join(',')],
-  genero_por_nota: [d => `?sub=${masDe(d.inicio.discos, x => x.subgeneros)}&orden=nota`], orden_nota: [() => '?orden=nota'], orden_fama: [() => '?orden=fama'], orden_artista: [() => '?orden=artista'], orden_resenas: [() => '?orden=resenas'],
-  nota_minima: [() => '?nmin=8'], con_resenas: [() => '?resenas=1'], pais: [d => '?pais=' + masDe(d.inicio.discos, x => x.pais)], medio: [d => '?medio=' + e(d.base.medios?.[0]?.id || '')], sello: [d => '?sello=' + e(masDe(d.inicio.discos, x => x.sello))],
+  genero: [d => '?sub=' + masDe(d.inicio.discos, x => x.subgeneros), null, 53], dos_generos: [d => '?sub=' + Object.keys(d.base.caras || {}).slice(0, 2).join(',')],
+  genero_por_nota: [d => `?sub=${masDe(d.inicio.discos, x => x.subgeneros)}&orden=nota`, null, 53], orden_nota: [() => '?orden=nota'], orden_fama: [() => '?orden=fama'], orden_artista: [() => '?orden=artista'], orden_resenas: [() => '?orden=resenas'],
+  nota_minima: [() => '?nmin=8'], con_resenas: [() => '?resenas=1'], pais: [d => '?pais=' + masDe(d.inicio.discos, x => x.pais)], medio: [d => '?medio=' + e(d.base.medios?.[0]?.id || '')], sello: [d => '?sello=' + e(masDe(d.inicio.discos, x => x.sello)), null, 60],
   familia_nota_pais: [d => `?familia=rock&nmin=7&pais=${masDe(d.inicio.discos, x => x.pais)}`], buscar: [() => '?q=love'], mejor: [() => '?orden=mejor&anio=2025'], mejor_familia: [() => '?orden=mejor&anio=2025&familia=metal'],
   esperados: [() => '?orden=calendario', '[data-vista-prox="esperados"]', false], calendario: [() => '?orden=calendario', null, false], calendario_dia: [() => '?orden=calendario', '#contenido .cal-dia:not([disabled])', false],
-  mi_musica: [() => '?milista=1', null, false], artista: [d => '?artista=' + e(d.top[0].artista), null, 82],
+  mi_musica: [() => '?milista=1', null, false], artista: [d => '?artista=' + e(d.top[0].artista), null, 105],      // N9.612: con la foto entera (cuadrada), los discos empiezan al borde de la primera pantalla
+ 
 };
+// N9.629: un género y un sello abren con su foto, su nombre y sus datos: sus discos empiezan a media pantalla (53 %; el sello, con sus botones de seguir y compartir, 60 %), no al 48 % de un listado
 async function preparar(page, { vista = 'rejilla', guardados = null } = {}) {
   await page.addInitScript(([v, g]) => { if (!localStorage.getItem('nd:vista')) localStorage.setItem('nd:vista', JSON.stringify(v)); if (g) localStorage.setItem('nd:milista', JSON.stringify(g)); }, [vista, guardados]);
 }
 async function abrir(page, caso, datos) {
   const [url, toque] = CASOS[caso]; await page.goto(url(datos) || './');
   await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('#esqueletoLista, .a-cargando, .previa') && document.querySelector('#contenido [data-id], #contenido .cal-dia, #contenido .vacio-caja'));
-  const fecha = /data-rapido="(\w+)"/.exec(toque || '')?.[1], desplegable = page.locator('.fechas-sel');      // N9.597: en el móvil las fechas son un desplegable
-  if (fecha && await desplegable.isVisible()) await desplegable.selectOption(fecha); else if (toque) await page.locator(toque).first().click();
+  const fecha = /data-rapido="(\w+)"/.exec(toque || '')?.[1];      // N9.613: en el móvil las fechas están en Filtros
+  if (fecha && !await page.locator('#rapidos').isVisible()) { await page.locator('#abrirFiltros').click(); await abreLinea(page, '#rapidosPanel'); await page.locator(`#rapidosPanel [data-rapido="${fecha}"]`).click(); await page.locator('#aplicar').click(); }
+  else if (toque) await page.locator(toque).first().click();
   await page.waitForFunction(() => document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
 }
-module.exports = { test, expect: base.expect, PUNTO, CASOS, preparar, abrir };
+const abreBuscar = async page => { if (!await page.locator('#q').isVisible()) await page.locator('#abrirBuscar:visible, #buscarPagina:visible').first().click(); };
+const abreLinea = async (page, sel) => { const l = page.locator('#panel .linea', { has: page.locator(sel) }); if (!await l.evaluate(e => e.open)) await l.locator('summary').first().click(); };
+// en una página con «←», el botón es el suyo; se vuelve a elegir si la cabecera cambia justo entonces
+const abreFiltros = page => base.expect(async () => { if (!await page.locator('#panel').isVisible()) await page.locator('#abrirFiltros:visible, #filtrosPagina:visible').first().click({ timeout: 6000 }); }).toPass({ timeout: 20000 });
+module.exports = { abreFiltros, abreBuscar, abreLinea, test, expect: base.expect, PUNTO, CASOS, preparar, abrir };

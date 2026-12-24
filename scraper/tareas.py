@@ -57,6 +57,23 @@ def pruebas_rotas(tareas):
     return rotas
 
 
+def mensajes():
+    """Números de los mensajes del usuario que constan en data/peticiones.yaml."""
+    p = _leer("data/peticiones.yaml")
+    return {m for x in p["peticiones"] for m in [x.get("mensaje"), *(x.get("tambien") or [])] if m} | set(p["mensajes_sin_peticion"])
+
+
+def cuentas(t):
+    """N9.622 (mensaje 526): «hecha» no es «comprobada» ni «aceptada». Aceptada, solo con el número del mensaje en que el usuario lo dice (`aceptada: 530`);
+    `publicada` (fecha) en una tarea abierta: está en la web y espera su visto bueno. `sin_preguntar`: descartadas cuyo motivo no nombra al usuario.
+    `revisada` (fecha) en una cerrada: vuelta a comprobar una a una en la fase siguiente (N9.627)."""
+    hechas = [x for x in t if x["estado"] == "hecha"]
+    return {"hechas": len(hechas), "con_prueba": sum(bool(prueba_de(x)) for x in hechas), "aceptadas": sum(bool(x.get("aceptada")) for x in t),
+            "cerradas": sum(x["estado"] in ESTADOS_CERRADOS for x in t), "por_revisar": sum(x["estado"] in ESTADOS_CERRADOS and not x.get("revisada") for x in t),
+            "esperan": [x for x in t if x.get("publicada") and not x.get("aceptada")],
+            "sin_preguntar": [x for x in t if x["estado"] == "descartada" and not re.search(r"usuario|mensaje \d", x["motivo"], re.I)]}
+
+
 def problemas(tareas, max_sin_prueba=None):
     p, ids = [], [x["id"] for x in tareas]
     estado = {x["id"]: x["estado"] for x in tareas}
@@ -76,6 +93,8 @@ def problemas(tareas, max_sin_prueba=None):
         if x["estado"] == "descartada" and not x.get("motivo"): p.append(f"{x['id']}: descartada sin motivo")
         if x["estado"] == "hecha" and not prueba_de(x) and not x.get("sin_prueba"): p.append(f"{x['id']}: hecha sin `prueba:`")
     if max_sin_prueba is not None and len(sin_prueba(tareas)) > max_sin_prueba: p.append(f"{len(sin_prueba(tareas))} hechas sin prueba; el máximo es {max_sin_prueba}")
+    consta = mensajes() if any("aceptada" in x for x in tareas) else set()
+    p += [f"{x['id']}: aceptada sin un mensaje del usuario que lo diga ({x['aceptada']})" for x in tareas if "aceptada" in x and x["aceptada"] not in consta]
     return p + [f"prueba que no existe: {r}" for r in pruebas_rotas(tareas)]
 
 

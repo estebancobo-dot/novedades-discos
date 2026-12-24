@@ -58,7 +58,7 @@ def test_mismos_subgeneros_que_antes_sobre_una_muestra():
 def test_evidencia_guarda_fuente_etiqueta_peso_y_subgenero():
     d = disco(etiquetas_originales=["Americana"], etiquetas_extra=[{"etiqueta": "outlaw country", "origen": "deezer"}])
     r = clasificar_disco(d, tax(), {}, Counter(), {})
-    assert r["subgeneros"] == ["americana", "outlaw-country"][:len(r["subgeneros"])] or set(r["subgeneros"]) == {"americana", "outlaw-country"}
+    assert set(r["subgeneros"]) == {"americana", "outlaw-country"}
     por_sub = {e["subgenero"]: e for e in r["evidencia"]}
     assert por_sub["americana"] == {"fuente": "fuente", "etiqueta": "Americana", "peso": POL["reglas"]["pesos_origen"]["fuente"],
                                     "subgenero": "americana", "via": "alias", "usada": True}

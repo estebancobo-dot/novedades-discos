@@ -20,6 +20,24 @@ from scraper.http import Bloqueado, Prohibido, Respuesta  # noqa: E402
 HOY = dt.date(2026, 11, 22)
 
 
+@pytest.fixture(autouse=True)
+def _nada_pendiente_de_otra_prueba():
+    """El aviso de «parar» (SIGTERM) y los almacenes abiertos viven en el módulo: con otro orden, una prueba se los dejaba a la siguiente (23-dic)."""
+    from scraper import almacen, pipeline
+    pipeline._PARANDO.clear()
+    pipeline._t_term = pipeline._hijo = None
+    yield
+    almacen.cerrar_todos()
+
+
+if os.environ.get("MUTANT_UNDER_TEST") is not None and os.path.exists(os.path.join(RAIZ, "sitecustomize.py")):      # solo en la copia de scripts/mutacion.py
+    from tests.mutado import leer_pasos  # noqa: E402
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_runtest_teardown():
+        leer_pasos()
+
+
 class NavegadorFalso:
     """Sustituye a scraper.http.Navegador: devuelve el contenido fijado para cada URL.
     Un valor puede ser texto (HTTP 200), (estado, texto) o una excepción que se lanza."""
@@ -97,4 +115,6 @@ def raiz_temporal(tmp_path, monkeypatch):
     """Opcional: carpeta raíz vacía para pruebas que escriben (scraper.config.ruta apunta a ella)."""
     from scraper import config
     monkeypatch.setattr(config, "RAIZ", str(tmp_path))
+    from scraper.web import comun
+    monkeypatch.setattr(comun, "_ATOMICO", comun._ATOMICO)      # generar la web lo activa: sin devolverlo, la prueba siguiente del mismo proceso no encontraba sus ficheros
     return tmp_path

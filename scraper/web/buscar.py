@@ -74,7 +74,7 @@ def ficheros_nombres(base: str, discos: list[dict], senales: dict, famas: dict, 
     arts = _agrupar((d["id"], d["artista"]) for d in discos if norma(d["artista"]) and not d["artista"].startswith("["))
     medida = {campo: _puestos({k: max((senales.get(i) or {}).get(campo) or 0 for i in g["ids"]) for k, g in arts.items()}) for campo in ("fans", "oyentes_artista")}
     orden = sorted(arts, key=lambda k: (-max(m[k] for m in medida.values()), -len(arts[k]["ids"]), k))
-    sellos = _agrupar((d["id"], d["sello"]) for d in discos if norma(d.get("sello")) and not d["sello"].startswith("["))          # «[no label]»: así escribe MusicBrainz que no hay sello
+    sellos = _agrupar((d["id"], d["sello"]) for d in discos if norma(d.get("sello")))
     datos = {"a": [[_forma(arts[k]), len(arts[k]["ids"])] for k in orden],
              "s": [[_forma(g), len(g["ids"])] for k, g in sorted(sellos.items(), key=lambda x: (-len(x[1]["ids"]), x[0]))]}
     titulos: dict[str, int] = {}
@@ -85,6 +85,17 @@ def ficheros_nombres(base: str, discos: list[dict], senales: dict, famas: dict, 
     for nombre, x in (("nombres", datos), ("titulos", sorted(titulos, key=lambda t: (-titulos[t], t)))):
         with escribir(os.path.join(base, f"data/{nombre}.json")) as f:
             json.dump(x, f, ensure_ascii=False, separators=ESPACIOS)
+
+
+def fichero_sellos(base: str, indice: list[dict], maximo: int = 300) -> None:
+    """N9.631: `data/sellos.json`, las cuatro portadas más conocidas de cada uno de los `maximo` sellos con más discos, para el índice de Sellos. Solo lo pide esa pantalla.
+    Cover Art Archive tarda segundos en cada foto: solo si no hay otra. El nombre es el mismo que en `nombres.json`; los demás sellos salen sin foto."""
+    por_id = {d["id"]: d for d in indice}
+    sellos = _agrupar((d["id"], d["sello"]) for d in indice if norma(d.get("sello")))
+    con_mas = sorted(sellos.items(), key=lambda x: (-len(x[1]["ids"]), x[0]))[:maximo]
+    fotos = {_forma(g): [d["portada"] for d in sorted((por_id[i] for i in g["ids"] if por_id[i].get("portada")), key=lambda d: (d["portada"].startswith("caa:"), -(d.get("fama") or 0), d["id"]))[:4]] for _, g in con_mas}
+    with escribir(os.path.join(base, "data/sellos.json")) as f:
+        json.dump({k: v for k, v in fotos.items() if v}, f, ensure_ascii=False, separators=ESPACIOS)
 
 
 def ficheros_canciones(base: str, discos: list[dict], letras: int = 3, maximo: int = 400) -> int:

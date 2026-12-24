@@ -264,6 +264,250 @@
    "esperado": "a-b"
   }
  ],
+ "clave_sello": [
+  {
+   "entrada": "Nuclear Blast Records",
+   "esperado": "nuclearblast",
+   "finales": [
+    "record company",
+    "records label",
+    "recording co",
+    "record label",
+    "recordings",
+    "records",
+    "limited",
+    "record",
+    "s r l",
+    "l l c",
+    "gmbh",
+    "llc",
+    "ltd",
+    "inc",
+    "srl",
+    "co"
+   ]
+  },
+  {
+   "entrada": "New West Records, LLC",
+   "esperado": "newwest",
+   "finales": [
+    "record company",
+    "records label",
+    "recording co",
+    "record label",
+    "recordings",
+    "records",
+    "limited",
+    "record",
+    "s r l",
+    "l l c",
+    "gmbh",
+    "llc",
+    "ltd",
+    "inc",
+    "srl",
+    "co"
+   ]
+  },
+  {
+   "entrada": "Frontiers Music s.r.l.",
+   "esperado": "frontiersmusic",
+   "finales": [
+    "record company",
+    "records label",
+    "recording co",
+    "record label",
+    "recordings",
+    "records",
+    "limited",
+    "record",
+    "s r l",
+    "l l c",
+    "gmbh",
+    "llc",
+    "ltd",
+    "inc",
+    "srl",
+    "co"
+   ]
+  },
+  {
+   "entrada": "Records",
+   "esperado": "records",
+   "finales": [
+    "record company",
+    "records label",
+    "recording co",
+    "record label",
+    "recordings",
+    "records",
+    "limited",
+    "record",
+    "s r l",
+    "l l c",
+    "gmbh",
+    "llc",
+    "ltd",
+    "inc",
+    "srl",
+    "co"
+   ]
+  },
+  {
+   "entrada": "[PIAS] Recordings",
+   "esperado": "pias",
+   "finales": [
+    "record company",
+    "records label",
+    "recording co",
+    "record label",
+    "recordings",
+    "records",
+    "limited",
+    "record",
+    "s r l",
+    "l l c",
+    "gmbh",
+    "llc",
+    "ltd",
+    "inc",
+    "srl",
+    "co"
+   ]
+  },
+  {
+   "entrada": "Oráculo Record",
+   "esperado": "oraculo",
+   "finales": [
+    "record company",
+    "records label",
+    "recording co",
+    "record label",
+    "recordings",
+    "records",
+    "limited",
+    "record",
+    "s r l",
+    "l l c",
+    "gmbh",
+    "llc",
+    "ltd",
+    "inc",
+    "srl",
+    "co"
+   ]
+  },
+  {
+   "entrada": "Mom+Pop Music",
+   "esperado": "mompopmusic",
+   "finales": [
+    "record company",
+    "records label",
+    "recording co",
+    "record label",
+    "recordings",
+    "records",
+    "limited",
+    "record",
+    "s r l",
+    "l l c",
+    "gmbh",
+    "llc",
+    "ltd",
+    "inc",
+    "srl",
+    "co"
+   ]
+  },
+  {
+   "entrada": "Arts & Crafts Productions Inc.",
+   "esperado": "artscraftsproductions",
+   "finales": [
+    "record company",
+    "records label",
+    "recording co",
+    "record label",
+    "recordings",
+    "records",
+    "limited",
+    "record",
+    "s r l",
+    "l l c",
+    "gmbh",
+    "llc",
+    "ltd",
+    "inc",
+    "srl",
+    "co"
+   ]
+  },
+  {
+   "entrada": "ホテル",
+   "esperado": "ホテル",
+   "finales": [
+    "record company",
+    "records label",
+    "recording co",
+    "record label",
+    "recordings",
+    "records",
+    "limited",
+    "record",
+    "s r l",
+    "l l c",
+    "gmbh",
+    "llc",
+    "ltd",
+    "inc",
+    "srl",
+    "co"
+   ]
+  },
+  {
+   "entrada": "!!!",
+   "esperado": "!!!",
+   "finales": [
+    "record company",
+    "records label",
+    "recording co",
+    "record label",
+    "recordings",
+    "records",
+    "limited",
+    "record",
+    "s r l",
+    "l l c",
+    "gmbh",
+    "llc",
+    "ltd",
+    "inc",
+    "srl",
+    "co"
+   ]
+  },
+  {
+   "entrada": "A_B Co.",
+   "esperado": "ab",
+   "finales": [
+    "record company",
+    "records label",
+    "recording co",
+    "record label",
+    "recordings",
+    "records",
+    "limited",
+    "record",
+    "s r l",
+    "l l c",
+    "gmbh",
+    "llc",
+    "ltd",
+    "inc",
+    "srl",
+    "co"
+   ]
+  }
+ ],
  "semana_lunes": [
   {
    "entrada": "2026-01-01",

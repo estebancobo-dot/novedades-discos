@@ -44,17 +44,34 @@ def nombres_sin_mbid(discos: list[dict]) -> Counter:
     return Counter(d["artista"] for d in discos if d.get("artista") and not (d.get("mbid_artistas") or []))
 
 
-def aplicar_resueltos(discos: list[dict], busqueda: dict) -> int:
-    """Pone `mbid_artistas` en los discos sin él cuyo nombre se resolvió por búsqueda (en memoria; no toca discos.json). → nº de discos."""
-    n = 0
+def aplicar_resueltos(discos: list[dict], busqueda: dict, artistas: dict | None = None) -> int:
+    """Une con su artista los discos sin identificar cuyo nombre se resolvió por búsqueda, y lo marca (`artista_por_nombre`) para poder rehacerlo. → nº de discos.
+    N9.620: no se adivina si otro disco del catálogo es de otro artista con ese mismo nombre (hay dos «Black Swan»), ni si el encontrado murió o se separó antes del
+    disco y no se sabe qué hacía («John Jenkins» no es el compositor muerto en 1678). `artistas`: identificador → ficha con su `origen`."""
+    n, otros = 0, {}
+    for d in discos:
+        if d.pop("artista_por_nombre", None) and not d.get("mbid"):      # con `mbid`, MusicBrainz ya encontró el disco: su artista es ese
+            d["mbid_artistas"] = []
+        if d.get("mbid_artistas") and d.get("artista"):
+            otros.setdefault(_clave_nombre(d["artista"]), set()).update(d["mbid_artistas"])
     for d in discos:
         if d.get("mbid_artistas") or not d.get("artista"):
             continue
-        r = busqueda.get(_clave_nombre(d["artista"]))
-        if r and r.get("m"):
-            d["mbid_artistas"] = [r["m"]]
-            n += 1
+        k = _clave_nombre(d["artista"])
+        m = (busqueda.get(k) or {}).get("m")
+        o = ((artistas or {}).get(m) or {}).get("origen") or {}
+        if not m or (k in otros and m not in otros[k]) or (o.get("fin") and str(o["fin"])[:4] < str(d.get("fecha") or "9999")[:4] and not o.get("genero")):
+            continue
+        d["mbid_artistas"], d["artista_por_nombre"] = [m], True
+        n += 1
     return n
+
+
+def nombres_resueltos(config: dict) -> tuple[dict, dict]:
+    """(lo resuelto en cargas anteriores, las fichas de los artistas): lo que pide `aplicar_resueltos`, sin peticiones."""
+    R = config["rutas"]
+    busq = _leer_json(ruta(R.get("cache_artistas_busqueda", "data/cache/artistas_busqueda.json")), {})
+    return {k: v for k, v in busq.items() if v.get("m")}, _leer_json(ruta(R.get("artistas", "data/artistas.json")), {})
 
 
 def resolver_nombres(config: dict, discos: list[dict], nav: Navegador, plazo: Plazo | None = None, ind=None) -> tuple[dict, str | None]:

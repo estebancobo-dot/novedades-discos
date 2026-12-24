@@ -14,8 +14,8 @@ from ..config import cargar_yaml
 from ..consolidar import publicables
 from . import comun
 from .artistas import _paginas_artista
-from .buscar import ficheros_buscar, ficheros_canciones, ficheros_nombres
-from .sellos import nombres_de_sello
+from .buscar import fichero_sellos, ficheros_buscar, ficheros_canciones, ficheros_nombres
+from .sellos import finales_de, nombres_de_sello
 from .generos import ficheros_genero
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
@@ -27,7 +27,7 @@ from .niveles import ids_con, normalizar
 from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
 from .portadas import _portadas, compactar, compactar_portada, es_nuestra, hosts_imagen, portada_permitida, tono
-from .previa import _precargar_portadas, _previa_portada, _versionar_shell, regenerar_previa
+from .previa import _precargar_portadas, _previa_portada, _versionar_shell, marcar_publicada, regenerar_previa
 from ..portadas import hacer_miniaturas
 from ..resenas import cargar_medios, deduplicar_medios
 from .resenas import cita, es_destacado, etiquetas_visibles, listas_con_foto, listas_por_medio, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
@@ -104,6 +104,8 @@ def ficheros_top(base: str, indice: list[dict], familias, anios: list[str], maxi
 
 
 def main():
+    if "--publicada" in sys.argv:
+        return print("web publicada:", marcar_publicada())
     if "--previa" in sys.argv:
         return regenerar_previa()
     config = cargar_config()
@@ -173,7 +175,8 @@ def main():
         print(f"  sin foto ni seguidores de Deezer (se llaman como un famoso y nadie los escucha): {', '.join(homonimos)}")
     p_par = comun.ruta(config["rutas"].get("parecidos_artistas", "data/parecidos_artistas.json"))
     parecidos = json.load(open(p_par, encoding="utf-8")) if os.path.exists(p_par) else {}     # N9.31
-    sellos = nombres_de_sello(discos, cargar_yaml("data/sellos.yaml"))          # N9.490
+    cfg_sellos = cargar_yaml("data/sellos.yaml")
+    sellos = nombres_de_sello(discos, cfg_sellos)          # N9.490
     senales = {}            # señales de fama de cada disco (se convierten en la fama 0–100 al final)
     principal = lambda d: (d.get("mbid_artistas") or [None])[0]
     salida = []
@@ -274,6 +277,7 @@ def main():
                       int((cfg_web.get("ficha_relacionados") or {}).get("mismo_artista", 20)), ids_con(salida, hoy_n, niv, "ficha_json"))
     buscador = ficheros_buscar(base, indice, cfg_web.get("buscar"))
     ficheros_nombres(base, salida, senales, famas, buscador["letras"])          # N9.491
+    fichero_sellos(base, indice, int(cfg_web.get("sellos_con_fotos", 300)))
     buscador["canciones"] = ficheros_canciones(base, salida, buscador["letras"], int((cfg_web.get("buscar") or {}).get("canciones_max", 400)))          # N9.563
     cuentas = ficheros_genero(base, indice)
     ficheros_top(base, indice, familias, [a for a, i in mejores.items() if i["tipo"] == "discos"], int((cfg_web.get("ranking_max") or {}).get("anio") or 100))
@@ -325,7 +329,7 @@ def main():
     ur = completo.get("under_radar") or {}
     radar = sorted((x for x in completo["discos"] if desde_inicio <= x["fecha"] <= actualizado and x.get("n_resenas", 0) >= ur.get("resenas", 2)
                     and (x.get("fama") or 0) < ur.get("fama_max", 31)), key=lambda x: -x.get("puntos", 0))[:int(ur.get("max", 8))]
-    inicio = {**completo, "desde_inicio": desde_inicio, "aviso_datos_dias": int(cfg_web.get("aviso_datos_dias", 0)), "desde_primera": desde_primera, "total": len(completo["discos"]),
+    inicio = {**completo, "desde_inicio": desde_inicio, "aviso_datos_dias": int(cfg_web.get("aviso_datos_dias", 0)), "sellos_finales": finales_de(cfg_sellos), "desde_primera": desde_primera, "total": len(completo["discos"]),
               "anios": {a: len(xs) for a, xs in sorted(por_anio.items())}, "meses": {m: len(xs) for m, xs in sorted(por_mes.items())}, "por_meses": True,
               "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera], "radar_discos": [x for x in radar if x["fecha"] < desde_primera]}
     # N9.500: color medio de cada portada, solo en lo que enseña la primera pantalla (unos 8 KB comprimidos): el hueco no se ve gris mientras llega la foto

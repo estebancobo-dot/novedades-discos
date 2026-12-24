@@ -27,6 +27,7 @@ campos:
   artista:   {fuentes: [revistas, bandcamp, musicbrainz_nombres], licencia: por comprobar, caducidad: sin caducidad, publicar: si, nota: "un nombre propio no es creación; la licencia de la web de origen no consta"}
   titulo:    {fuentes: [revistas, bandcamp, musicbrainz_nombres], licencia: por comprobar, caducidad: sin caducidad, publicar: si}
   mbid:      {fuentes: [musicbrainz_nombres], licencia: CC0, caducidad: "caducidad.musicbrainz.no_encontrado_dias", publicar: si}
+  artista_por_nombre: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "N9.620: el artista se encontró por su nombre, no por el disco"}
   mbid_artistas: {fuentes: [musicbrainz_nombres], licencia: CC0, caducidad: "caducidad.musicbrainz.no_encontrado_dias", publicar: si}
   unidos:    {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si}
   # ---- fechas (consolidar.fusionar: la fecha exacta de la base gana; si no, la del otro)
@@ -73,15 +74,15 @@ campos:
   fuente:    {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si, nota: "id de la fuente que devolvió el Item (solo en lectores)"}
   fuentes:   {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si}
   extra:     {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "campo libre del lector; contenido variable"}
-  canciones: {fuentes: [deezer], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "añadido al comprobar contra los discos reales; revisar"}
-  deezer: {fuentes: [deezer], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "añadido al comprobar contra los discos reales; revisar"}
-  etiquetas_extra: {fuentes: [musicbrainz_etiquetas], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "añadido al comprobar contra los discos reales; revisar"}
-  evidencia: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "añadido al comprobar contra los discos reales; revisar"}
-  listas_anuales: {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: si, nota: "añadido al comprobar contra los discos reales; revisar"}
-  motivo_sin_subgenero: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "añadido al comprobar contra los discos reales; revisar"}
-  notas_agregadas: {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: si, nota: "añadido al comprobar contra los discos reales; revisar"}
-  portada_origen: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "añadido al comprobar contra los discos reales; revisar"}
-  sello_origen: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "añadido al comprobar contra los discos reales; revisar"}
-  subgeneros_frontera: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si, nota: "añadido al comprobar contra los discos reales; revisar"}
-  version_reglas: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "añadido al comprobar contra los discos reales; revisar"}
-  wikipedia: {fuentes: [wikipedia], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "añadido al comprobar contra los discos reales; revisar"}
+  canciones: {fuentes: [deezer], licencia: por comprobar, caducidad: sin caducidad, publicar: si, nota: "mirado el 23-dic en scraper/web: sale en la web"}
+  deezer: {fuentes: [deezer], licencia: por comprobar, caducidad: sin caducidad, publicar: si, nota: "mirado el 23-dic en scraper/web: sale en la web"}
+  etiquetas_extra: {fuentes: [musicbrainz_etiquetas], licencia: por comprobar, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
+  evidencia: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
+  listas_anuales: {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: si, nota: "mirado el 23-dic en scraper/web: sale en la web"}
+  motivo_sin_subgenero: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
+  notas_agregadas: {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
+  portada_origen: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
+  sello_origen: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
+  subgeneros_frontera: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
+  version_reglas: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
+  wikipedia: {fuentes: [wikipedia], licencia: por comprobar, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}

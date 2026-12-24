@@ -80,6 +80,22 @@ def test_resolver_nombres_y_aplicar(tmp_path, monkeypatch):  # 5.10
     assert len(urls) == 1                                                                # segunda pasada: sin peticiones
 
 
+def test_unir_por_nombre_no_adivina_y_se_rehace():
+    """N9.620: 1.172 discos tenían su artista encontrado y no se usaba. Ni homónimos del catálogo ni muertos antes del disco de los que no se sabe nada."""
+    busq = {k: {"m": m} for k, m in {"black swan": "OTRO", "john jenkins": "JJ", "jimmy reed": "JR", "parkway drive": "PD", "nuevo": "N2"}.items()}
+    fichas = {"JJ": {"origen": {"fin": "1678"}}, "JR": {"origen": {"fin": "1976-08-29", "genero": ["electric-blues"]}}, "PD": {"origen": {}}}
+    D = lambda a, **k: {"artista": a, "fecha": "2025-07-04", **k}
+    ds = [D("Black Swan", mbid="r1", mbid_artistas=["BS"]), D("Black Swan"), D("John Jenkins"), D("Jimmy Reed"), D("Parkway Drive"),
+          D("Nuevo", mbid="r2", mbid_artistas=["N1"], artista_por_nombre=True)]
+    assert artistas_nombres.aplicar_resueltos(ds, busq, fichas) == 2
+    assert [d.get("mbid_artistas") for d in ds] == [["BS"], None, None, ["JR"], ["PD"], ["N1"]]
+    assert [d.get("artista_por_nombre") for d in ds] == [None, None, None, True, True, None]
+    busq["parkway drive"]["m"] = "PD2"                                                   # MusicBrainz cambia: se rehace, no se queda lo de antes
+    assert artistas_nombres.aplicar_resueltos(ds, busq, fichas) == 2 and ds[4]["mbid_artistas"] == ["PD2"]
+    del busq["parkway drive"]
+    assert artistas_nombres.aplicar_resueltos(ds, busq, fichas) == 1 and ds[4]["mbid_artistas"] == [] and "artista_por_nombre" not in ds[4]
+
+
 def test_los_nombres_se_resuelven_con_el_indice_sin_preguntar(tmp_path, monkeypatch):
     """N9.103-5.10: un solo artista con ese nombre en todo MusicBrainz → ese; ninguno → no está; homónimos o nombre no buscado → se pregunta."""
     from scraper.volcado_mb import IndiceArtistas

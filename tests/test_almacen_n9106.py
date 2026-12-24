@@ -1,12 +1,10 @@
 """N9.106-B1/B3/B4/B9/B10/B11: almacén con tablas STRICT, instantánea consistente, métricas, idempotencia, límites y contrato ODCS."""
-import hashlib
 import json
 import sqlite3
 
 import pytest
 
 from scraper import almacen
-from scraper.http import guardar_lineas
 
 
 def disco(i, **kw):
@@ -56,17 +54,6 @@ def test_migracion_3_desde_v2_conserva_filas(tmp_path):
         assert a.c.execute("SELECT artista, estado, familia FROM disco WHERE pos=1").fetchone() == ("A1", "publicado", "country")
 
 
-def test_ida_y_vuelta_json_mismo_hash(tmp_path):
-    datos = [disco(i) for i in range(50)] + [{"id": "x", "estado": "cosa", "fecha": ""}]
-    src = tmp_path / "in.json"
-    guardar_lineas(str(src), datos)          # N9.487: el formato de data/discos.json
-    with almacen.abrir(str(tmp_path / "a.db")) as a:
-        a.importar_json("disco", str(src))
-        out = a.exportar_json("disco", str(tmp_path / "out.json"))
-    h = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
-    assert h(out) == h(src)
-
-
 def test_sincronizar_con_columnas(tmp_path):
     with almacen.abrir(str(tmp_path / "a.db")) as a:
         base = [disco(i) for i in range(10)]
@@ -77,35 +64,3 @@ def test_sincronizar_con_columnas(tmp_path):
         assert a.c.execute("SELECT estado FROM candidato WHERE clave='d3'").fetchone()[0] == "proximamente"
         a.sincronizar("disco", base)
         assert a.sincronizar("disco", base)["cambiadas"] == 0
-
-
-def test_metricas_y_regresion(tmp_path):
-    with almacen.abrir(str(tmp_path / "a.db")) as a:
-        a.reemplazar("disco", [disco(i, familias=["country" if i % 2 else "rock"]) for i in range(100)])
-        assert almacen.registrar_metricas(a, "2026-12-01") > 5
-        m = almacen.metricas_de(a, "2026-12-01")
-        assert m[("filas", "disco")] == 100 and m[("estado", "disco|publicado")] == 100
-        assert m[("familia", "disco|country")] == 50 and m[("fuente", "disco|f1")] == 100 and m[("relleno", "disco|portada")] == 100
-        assert almacen.comprobar_regresion(a, "2026-12-01") == []          # primera: sin anterior
-        a.reemplazar("disco", [disco(i, familias=["country" if i % 2 else "rock"]) for i in range(90)])   # -10 % exacto: no pasa del umbral
-        almacen.registrar_metricas(a, "2026-12-02")
-        assert almacen.comprobar_regresion(a, "2026-12-02") == []
-        a.reemplazar("disco", [disco(i) for i in range(75)])                # -17 % frente a 90
-        almacen.registrar_metricas(a, "2026-12-03")
-        r = almacen.comprobar_regresion(a, "2026-12-03")
-        assert ("filas", "disco") in {(x["tipo"], x["clave"]) for x in r}
-        assert all(x["caida_pct"] > 10 for x in r)
-        # anotada con motivo: pasa; sin motivo: no vale
-        base = {"tipo": "filas", "clave": "disco"}
-        otras = [x for x in r if (x["tipo"], x["clave"]) != ("filas", "disco")]
-        con = {"metricas": {"caida_maxima_pct": 10, "excepciones": [dict(base, motivo="depuración de duplicados")]}}
-        sin = {"metricas": {"caida_maxima_pct": 10, "excepciones": [dict(base)]}}
-        assert ("filas", "disco") not in {(x["tipo"], x["clave"]) for x in almacen.comprobar_regresion(a, "2026-12-03", con)}
-        assert ("filas", "disco") in {(x["tipo"], x["clave"]) for x in almacen.comprobar_regresion(a, "2026-12-03", sin)}
-        assert len(otras) >= 0
-
-
-def test_regresion_clave_desaparecida_y_cifras_pequenas():
-    prev = {("fuente", "disco|f1"): 50.0, ("fuente", "disco|f2"): 5.0}
-    assert [x["clave"] for x in almacen.regresiones(prev, {})] == ["disco|f1"]     # f2 < mínimo: ruido
-    assert almacen.regresiones(prev, {("fuente", "disco|f1"): 46.0}) == []

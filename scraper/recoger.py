@@ -189,7 +189,7 @@ def fase_leer(c):
         # A22: historial de items por modo y aviso si la fuente da muchos menos de lo habitual (una lectura guardada no cuenta dos veces)
         hist = (previo.get(f["id"]) or {}).get("historial_items") or []
         contada = (previo.get(f["id"]) or {}).get("historial_leida")
-        if cuenta_en_historial(res, contada):
+        if cuenta_en_historial(res, contada, tramo=any(a.startswith("--fechas=") for a in c.args)):
             hist, aviso = evaluar_caida(hist, modo_lectura, len(res.items), cfg_caida)
             if aviso:
                 log(f"  !! {f['id']}: {aviso}")

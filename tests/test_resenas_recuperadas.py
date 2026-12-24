@@ -153,3 +153,11 @@ def test_una_resena_sin_enlace_ni_nota_ni_texto_no_cuenta():
     d = {"resenas": [{"fuente": "louder", "url": None, "nota": None, "fecha": None}, {"fuente": "wikipedia:uncut", "url": None, "nota": "8/10"}]}
     completar_resenas(d, {})
     assert [r["fuente"] for r in d["resenas"]] == ["wikipedia:uncut"]
+
+
+def test_una_lectura_de_un_tramo_de_fechas_no_cuenta_como_caida():
+    from types import SimpleNamespace as NS
+
+    from scraper.recogida.lecturas import cuenta_en_historial
+    r = NS(estado="ok", leida="2026-12-23T15:46", detalle="")
+    assert cuenta_en_historial(r, None) and not cuenta_en_historial(r, None, tramo=True)

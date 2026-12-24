@@ -98,3 +98,30 @@ def test_un_uno_de_enero_de_relleno_no_pisa_una_fecha_buena():
     assert not fusion.conviene_fecha_nueva(relleno, buena, HOY) and fusion.conviene_fecha_nueva(buena, relleno, HOY)
     solo_anio, resena = {**relleno, "fecha_exacta": False}, disco(fecha="2026-08-20", fecha_exacta=False, fecha_origen="reseña")
     assert not fusion.conviene_fecha_nueva(solo_anio, resena, HOY) and fusion.conviene_fecha_nueva(resena, solo_anio, HOY)
+
+
+def test_cuando_los_dos_traen_datos_se_suman_los_dos():
+    """N9.626: rompiendo el código a propósito, nadie se enteraba si se perdían las etiquetas, las familias o la primera mención de una de las dos partes."""
+    hoy = disco(mbid="rg1", etiquetas_originales=["Reviews", "folk"], etiquetas_musicbrainz_bandcamp=["alt-country"], familias=["metal"], descripciones=["hoy"], enlaces={"spotify": "s2", "tidal": "t"},
+                fuentes=[{"id": "klof", "nombre": "KLOF", "rol": "resena"}, {"id": "loudwire", "nombre": "hoy", "rol": "listado"}], primera_mencion="2025-03-01", listas_anuales=["Mojo"], sello="Hoy", portada="",
+                resenas=[{"fuente": "nueva", "nota": 70}, {"fuente": "klof", "nota": 90, "frase": None}])
+    ayer = completo(etiquetas_originales=["folk", "Feb25"], descripciones=["Mojo", "ayer"], enlaces={"spotify": "s1", "bandcamp": "b"}, resenas=[{"fuente": "klof", "nota": 80, "frase": "bien"}, {"fuente": "otra", "nota": 60}])
+    d = fusion.sumar(hoy, ayer, HOY)
+    assert d["etiquetas_originales"] == ["Reviews", "folk", "Feb25"] and d["etiquetas_musicbrainz_bandcamp"] == ["alt-country", "indie rock"]
+    assert d["familias"] == ["hardrock", "metal"] and d["enlaces"] == {"spotify": "s2", "tidal": "t", "bandcamp": "b"}
+    assert [(x["id"], x["nombre"]) for x in d["fuentes"]] == [("klof", "KLOF"), ("loudwire", "hoy")]
+    assert d["resenas"] == [{"fuente": "nueva", "nota": 70}, {"fuente": "klof", "nota": 90, "frase": "bien"}, {"fuente": "otra", "nota": 60}]
+    assert d["descripciones"] == ["ayer", "hoy", "Mojo"]                                   # el nombre de una lista del año, al final
+    assert d["primera_mencion"] == "2025-01-02" and (d["sello"], d["portada"]) == ("Hoy", "p.jpg")
+    assert fusion.sumar(disco(primera_mencion="2024-12-01"), completo(), HOY)["primera_mencion"] == "2024-12-01"
+    assert len(fusion.sumar(disco(descripciones=list("abcd")), completo(descripciones=list("efgh")), HOY)["descripciones"]) == 5
+    assert fusion.sumar(disco(requiere_subgenero=True), disco(requiere_subgenero=True), HOY)["requiere_subgenero"] is True
+    assert fusion.sumar(disco(requiere_subgenero=False), disco(requiere_subgenero=True), HOY)["requiere_subgenero"] is False
+
+
+@pytest.mark.parametrize("d, seguridad", [
+    (dict(fecha="2025-02-06", fecha_exacta=True, fecha_origen="musicbrainz"), 3), (dict(fecha="2025-02-06", fecha_exacta=True, fecha_origen="deezer"), 2),
+    (dict(fecha="2025-02-06", fecha_exacta=False, fecha_origen="musicbrainz"), 1), (dict(fecha="2025-01-01", fecha_exacta=True, fecha_origen="deezer"), 1),
+    (dict(fecha="2025-01-01", fecha_exacta=False, fecha_origen="musicbrainz"), 0), (dict(fecha="2025-01-01", fecha_exacta=True, fecha_origen="fuente"), 2), (dict(fecha=None), 1)])
+def test_cuanto_se_fia_de_cada_fecha(d, seguridad):
+    assert fusion.seguridad_fecha(d) == seguridad

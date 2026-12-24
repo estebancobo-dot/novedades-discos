@@ -3,7 +3,7 @@ import json
 
 import yaml
 
-from scraper.web.sellos import nombres_de_sello
+from scraper.web.sellos import clave_sello, finales_de, nombres_de_sello, parecidos_sin_revisar
 
 
 def _cfg():
@@ -30,3 +30,20 @@ def test_no_junta_sellos_distintos_ni_inventa_uno_donde_no_hay():
 def test_los_nombres_fijos_no_se_repiten_entre_grupos():
     todos = [n for g in _cfg()["iguales"] for n in g]
     assert len(todos) == len(set(todos)), json.dumps(todos)
+
+
+def test_sin_sello_y_un_sello_entre_corchetes():
+    r = _de("[no label]", "Self-Released", "independent", "N/A", "[PIAS]", "[PIAS] Recordings", "One Little Independent")
+    assert [r[x] for x in ("[no label]", "Self-Released", "independent", "N/A")] == [None] * 4
+    assert r["[PIAS]"] == r["[PIAS] Recordings"] == "[PIAS]" and r["One Little Independent"] == "One Little Independent"
+    assert _de("Independent", "Independent", "Independent Co.")["Independent Co."] == "Independent Co."
+
+
+def test_los_parecidos_se_revisan_y_lo_decidido_no_se_contradice():
+    """N9.619: si aparecen dos nombres que solo se diferencian en «Music» o «UK», salen a revisar hasta que alguien decida."""
+    s = lambda *n: [{"sello": x} for x in n]
+    assert parecidos_sin_revisar(s("Nuevo Sello Music", "Nuevo Sello Productions", "Otro"), _cfg()) == [["Nuevo Sello Music", "Nuevo Sello Productions"]]
+    assert parecidos_sin_revisar(s("Warner Records", "Warner Music Group", "Osmose", "Osmose Productions"), _cfg()) == []
+    fin = finales_de(_cfg())
+    juntos = [{clave_sello(n, fin) for n in g} for g in _cfg()["iguales"]]
+    assert not [g for g in _cfg()["distintos"] if any({clave_sello(n, fin) for n in g} <= j for j in juntos)]

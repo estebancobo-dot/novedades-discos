@@ -49,14 +49,14 @@ def test_la_previa_solo_lleva_las_tarjetas_que_la_web_enseña(tmp_path):
     ds = [{"id": f"d{i:02d}", "titulo": f"T{i}", "artista": f"A{i}", "fecha": "2026-12-08", "fama": 90 - i, "interes": 5 if i < 11 else 1, "portada": "img/p/x.webp"}
           for i in range(30)]
     web._previa_portada(str(tmp_path), ds, "2026-12-13", 24)
-    assert (tmp_path / "index.html").read_text(encoding="utf-8").count('class="tarjeta"') == 11        # los de 3+ puntos (11) > MIN_VISIBLES: el resto va plegado
+    assert (tmp_path / "index.html").read_text(encoding="utf-8").count('class="tarjeta') == 11        # los de 3+ puntos (11) > MIN_ESTA_SEMANA: el resto va plegado
     web._previa_portada(str(tmp_path), ds[11:], "2026-12-13", 24)
-    assert (tmp_path / "index.html").read_text(encoding="utf-8").count('class="tarjeta"') == web.MIN_VISIBLES
+    assert (tmp_path / "index.html").read_text(encoding="utf-8").count('class="tarjeta') == web.MIN_ESTA_SEMANA
     # N9.498: de un artista poco conocido, dos como mucho; de uno conocido, todos
     web._previa_portada(str(tmp_path), [{**d, "artista": "Uno"} for d in ds[11:]], "2026-12-13", 24)
-    assert (tmp_path / "index.html").read_text(encoding="utf-8").count('class="tarjeta"') == 2
+    assert (tmp_path / "index.html").read_text(encoding="utf-8").count('class="tarjeta') == 2
     web._previa_portada(str(tmp_path), [{**d, "artista": "Uno"} for d in ds[:11]], "2026-12-13", 24)
-    assert (tmp_path / "index.html").read_text(encoding="utf-8").count('class="tarjeta"') == 11
+    assert (tmp_path / "index.html").read_text(encoding="utf-8").count('class="tarjeta') == 11
 
 
 def test_la_previa_lleva_las_tarjetas_de_cada_uno_de_los_proximos_dias(tmp_path):
@@ -67,8 +67,8 @@ def test_la_previa_lleva_las_tarjetas_de_cada_uno_de_los_proximos_dias(tmp_path)
     (tmp_path / "index.html").write_text("<!-- previa:inicio --><!-- previa:fin -->", encoding="utf-8")
     previa._previa_portada(str(tmp_path), discos, "2026-12-22", n=2)
     html = (tmp_path / "index.html").read_text(encoding="utf-8")
-    de = {i: dias.split() for i, dias in re.findall(r'data-id="([^"]+)" data-dias="([^"]+)"', html)}
-    ese_dia = lambda dia: {i for i, dias in de.items() if dia in dias}
+    de = [(i, dias.split()) for i, dias in re.findall(r'data-id="([^"]+)"[^>]*? data-dias="([^"]+)"', html)]      # un disco sale dos veces si unos días es el protagonista y otros no (N9.629)
+    ese_dia = lambda dia: {i for i, dias in de if dia in dias}
     assert ese_dia("1222") == ese_dia("1223") == {"lunes", "martes"}
     assert ese_dia("1224") == {"jueves", "lunes"}                       # dos por día: el que sale el jueves quita el sitio al martes
     assert ese_dia("1228") == {"otra-semana"} and not ese_dia("1229")     # siete días escritos

@@ -17,6 +17,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from . import cache_almacen, datos_io
+from .artistas_nombres import aplicar_resueltos, nombres_resueltos
 from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo, clasificar_disco
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
@@ -220,6 +221,7 @@ def main():
     en = Enriquecedor(config)
     datos_io.preparar(config, "enriquecer")       # N9.102-P4: contrato (lee candidatos del almacén)
     candidatos = datos_io.leer(config, "candidato")
+    print(f"artistas unidos por su nombre: {aplicar_resueltos(candidatos, *nombres_resueltos(config))}")      # N9.620: antes de enriquecer: su género y sus enlaces ya cuentan
     en.precargar_wikidata(candidatos)
     pendientes, resueltos, errores_disco = recorrer(en, candidatos, config)
     en.guardar()

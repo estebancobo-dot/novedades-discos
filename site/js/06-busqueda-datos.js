@@ -29,6 +29,7 @@ function leerURL() {
   estado.periodo = ["mes", "semana"].includes(p.get("periodo")) ? p.get("periodo") : "anio";
   estado.mesRanking = p.get("mes") || "";
   estado.unoPorArtista = p.get("uno") === "1";
+  estado.vistaProx = p.get("prox") === "esperados" ? "esperados" : ""; estado.mesCal = p.get("cal") || ""; estado.diaCal = p.get("dia") || "";      // Próximos
   estado.lang = IDIOMAS.includes(p.get("lang")) ? p.get("lang") : "";
   estado.generos = ["1", "sellos"].includes(p.get("generos")) && p.get("generos");
 }
@@ -59,11 +60,12 @@ function urlEstado() {
   if (estado.orden === "mejor" && estado.periodo === "mes" && estado.mesRanking) p.set("mes", estado.mesRanking);
   if (estado.orden === "mejor" && estado.unoPorArtista) p.set("uno", "1");
   if (estado.generos) p.set("generos", estado.generos);
+  if (estado.orden === "calendario") for (const [k, v] of [["prox", estado.vistaProx], ["cal", estado.mesCal], ["dia", estado.diaCal]]) if (v) p.set(k, v);
   if (estado.lang) p.set("lang", LANG);           // el enlace con idioma lo conserva
   const qs = p.toString();
   return qs ? "?" + qs : location.pathname;
 }
-function escribirURL() { history.replaceState(null, "", urlEstado() + location.hash); }
+function escribirURL() { history.replaceState({ ...history.state, app: PASOS }, "", urlEstado() + location.hash); }
 
 // ------------------------------------------------------------ filtrado
 // N9.102-4.1: el texto normalizado del disco y de lo buscado se calculan una vez (antes, norm() por disco y por consulta: 213 ms de Intro a resultado con 13.000 discos y CPU ×4)
@@ -93,7 +95,7 @@ function pasaSinFechas(d, ignorar = "", conFechas = false) {
   if (estado.milista && !MI_LISTA[d.id]) return false;
   if (estado.notaMin && (d.nota == null || d.nota < estado.notaMin)) return false;      // U3
   if (estado.conResenas && !d.n_resenas) return false;
-  if (estado.misArtistas && !misArtistas().has(normArtista(d))) return false;        // E5
+  if (estado.misArtistas && !esMio(d)) return false;        // E5
   if (estado.pais && ignorar !== "pais" && d.pais !== estado.pais) return false;        // E4
   if (estado.medio && ignorar !== "medio" && !(d.medios || []).includes(idxMedio(estado.medio))) return false;        // N9.62
   if (estado.familia !== "todas" && !d.familias.includes(estado.familia)) return false;
@@ -106,7 +108,7 @@ function pasaSinFechas(d, ignorar = "", conFechas = false) {
     if (estado.desde && d.fecha < estado.desde) return false;
     if (estado.hasta && d.fecha > estado.hasta) return false;
   }
-  if (estado.sello && norm(d.sello) !== norm(estado.sello)) return false;
+  if (estado.sello && (!d.sello || claveSello(d.sello) !== claveSello(estado.sello))) return false;
   if (estado.q) {               // todas las palabras, en cualquier orden ("price margo" → Margo Price)
     if (NORMA.q !== estado.q) { NORMA.q = estado.q; NORMA.palabras = norm(estado.q).split(/\s+/).filter(Boolean); }
     if (!casaPalabras(d, NORMA.palabras)) return false;
@@ -195,7 +197,7 @@ function conErratas(lista, q, maximo) {
     let dif = distancia(x.junto, junto, Math.min(mejor, tolerancia(junto.length))), sobran = 0;
     if (dif > tolerancia(junto.length) || dif > mejor) {
       dif = 0; sobran = Math.max(0, x.palabras.length - palabras.length);
-      for (const p of palabras) { let m = 9; for (const w of x.palabras) { m = Math.min(m, w.startsWith(p) ? 0 : distancia(w, p, tolerancia(p.length)) > tolerancia(p.length) ? 9 : distancia(w, p, tolerancia(p.length))); if (!m) break; }
+      for (const p of palabras) { let m = 9; for (const w of x.palabras) { const tol = tolerancia(p.length), y = w.startsWith(p) ? 0 : distancia(w, p, tol); m = Math.min(m, y > tol ? 9 : y); if (!m) break; }
         dif += m; if (dif > mejor) return; }
     }
     if (dif < mejor) { mejor = dif; res = []; }
@@ -268,6 +270,7 @@ function elegirSugerencia(li) {
   clearTimeout(TEMP_Q);        // elegir una sugerencia anula la búsqueda que estaba por lanzarse
   cerrarSugerencias();
   if (li.dataset.id) { abrirFicha(li.dataset.id); return; }
+  SUSTITUYE_PASO = !!history.state?.busca;
   if (li.dataset.sello) { irSello(li.dataset.sello); return; }
   // un artista: su página, con todos sus discos (D1)
   $("#q").value = ""; irArtista(li.dataset.artista);
@@ -279,6 +282,27 @@ function irSello(nombre) {
   actualizar(); window.scrollTo({ top: 0 });
 }
 
+// N9.614: cada línea plegada de Filtros dice lo que hay elegido en ella (como las hojas de IKEA o Airbnb)
+function pintarLineas() {
+  const rapido = rangosRapidos().find(([, d, h]) => estado.desde === d && estado.hasta === h), op = id => { const s = $(id); return s.value ? s.selectedOptions[0]?.textContent.replace(/\s*\(\d+\)$/, "") : ""; };
+  const v = { orden: estado.orden === "mejor" || estado.orden === "calendario" ? "" : t("orden." + estado.orden),
+    genero: [...estado.subs].map(s => s === SIN_SUB ? t("panel.sin_subgenero") : nombreSub(s)).join(", "),
+    fechas: rapido ? t("rapido." + rapido[0]) : `${estado.desde ? fechaLarga(estado.desde) : "…"} – ${estado.hasta ? fechaLarga(estado.hasta) : "…"}`,
+    nota: [estado.notaMin && estado.notaMin + "+", estado.destacados && t("cab.destacados"), estado.conResenas && t("panel.con_resenas"), estado.misArtistas && t("panel.mis_artistas")].filter(Boolean).join(", "),
+    sello: estado.sello, pais: op("#fPais"), medio: op("#fMedio") };
+  document.querySelectorAll("#panel [data-valor]").forEach(e => { const x = v[e.dataset.valor]; e.textContent = x || t("panel.cualquiera"); e.classList.toggle("elegido", !!x && e.dataset.valor !== "orden" && !(e.dataset.valor === "fechas" && rapido?.[0] === "recientes")); });
+}
+// los avisos (RSS y calendario), en Ajustes de Mi música
+function pintarSuscribir() {
+  // suscripciones: la familia elegida (o todo) y, si hay un solo subgénero, el suyo
+  const fam = estado.familia === "todas" ? "todo" : estado.familia;
+  const nombreFam = fam === "todo" ? t("panel.todas_novedades") : tx(DATOS.familias[fam], "nombre");
+  const base_url = new URL(".", location.href).href;
+  let sus = `<a href="rss/${fam}.xml">RSS · ${esc(nombreFam)}</a>
+    <a href="${esc(base_url.replace(/^https?:/, "webcal:"))}cal/${fam}.ics">${esc(t("panel.proximos", { nombre: nombreFam }))}</a>`;
+  // El RSS por subgénero solo existe para los grandes (web.rss.subgeneros_min_discos): enlazar a uno pequeño daría 404.
+  $("#suscribir").innerHTML = sus;
+}
 function pintarPanel() {
   const sinDiscos = !COMPLETO && soloSubs() && cuentasGenero();      // N9.488: con solo subgéneros elegidos, las cuentas ya vienen hechas
   const base = sinDiscos ? [] : DATOS.discos.filter(d => pasa(d, "subs"));
@@ -302,17 +326,10 @@ function pintarPanel() {
   document.querySelectorAll("#notaMin button").forEach(b => b.setAttribute("aria-pressed", (+b.dataset.nmin || 0) === estado.notaMin));
   $("#conResenas").checked = estado.conResenas;
   $("#misArtistas").checked = estado.misArtistas;
-  pintarPaises(); pintarMedios();
+  $("#unoEnPanel").checked = estado.unoPorArtista; $("#unoEnPanel").closest("label").hidden = estado.orden !== "mejor";      // N9.611: en el móvil no cabía en la fila de «Lo mejor»
+  pintarPaises(); pintarMedios(); pintarLineas();
   const nRes = DATOS.discos.filter(d => pasa(d)).length;
   $("#aplicar").innerHTML = esc(t("panel.ver", { n: nRes })).replace(FMT.num.format(nRes), m => `<span id="numResultados">${m}</span>`);
-  // suscripciones: la familia elegida (o todo) y, si hay un solo subgénero, el suyo
-  const fam = estado.familia === "todas" ? "todo" : estado.familia;
-  const nombreFam = fam === "todo" ? t("panel.todas_novedades") : tx(DATOS.familias[fam], "nombre");
-  const base_url = new URL(".", location.href).href;
-  let sus = `<a href="rss/${fam}.xml">RSS · ${esc(nombreFam)}</a>
-    <a href="${esc(base_url.replace(/^https?:/, "webcal:"))}cal/${fam}.ics">${esc(t("panel.proximos", { nombre: nombreFam }))}</a>`;
-  // El RSS por subgénero solo existe para los grandes (web.rss.subgeneros_min_discos): enlazar a uno pequeño daría 404.
-  $("#suscribir").innerHTML = sus;
 }
 
 // ¿Hay algo que acote lo que se ve (búsqueda, familia, subgénero, sello, nota, país…)? Entonces se enseña una lista plana
@@ -323,27 +340,26 @@ function hayBusqueda() {
 }
 
 function contarFiltros() {
-  const n = estado.subs.size + (estado.sello ? 1 : 0) + (estado.hasta ? 1 : 0) + (estado.desde !== restarMeses(HOY, 5) ? 1 : 0)
-    + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0) + (estado.misArtistas ? 1 : 0) + (estado.pais ? 1 : 0) + (estado.medio ? 1 : 0);
-  const el = $("#numFiltros"); el.hidden = !n; el.textContent = n ? "· " + n : "";      // N9.98: «Filtros · 2»
+  const enTitulo = paginaActual()?.[0] || "";
+  const n = estado.subs.size + (estado.sello ? 1 : 0) + (estado.hasta || estado.desde !== restarMeses(HOY, 5) ? 1 : 0)
+    + (estado.notaMin ? 1 : 0) + (estado.conResenas ? 1 : 0) + (estado.misArtistas ? 1 : 0) + (estado.pais ? 1 : 0) + (estado.medio ? 1 : 0)
+    - (/^(sub:|sello)/.test(enTitulo) ? 1 + (!estado.desde && !estado.hasta ? 1 : 0) : 0);      // el género o el sello de la página, y sus fechas abiertas, ya están en el título
+  for (const id of ["#numFiltros", "#numFiltrosPagina"]) { const el = $(id); el.hidden = !n; el.textContent = n || ""; }
   const nl = Object.keys(MI_LISTA).length; $("#numLista").textContent = nl || ""; $("#numLista").hidden = !nl;
   $("#btnDest").setAttribute("aria-pressed", estado.destacados);
   if (["fecha", "nota", "resenas", "fama", "artista"].includes(estado.orden)) $("#orden").value = estado.orden;
-  $("#vRejilla").setAttribute("aria-pressed", VISTA === "rejilla");
-  $("#vGrande").setAttribute("aria-pressed", VISTA === "grande");
-  $("#vLista").setAttribute("aria-pressed", VISTA === "lista");
-  $("#vTabla").setAttribute("aria-pressed", VISTA === "tabla");
 }
 
 // U2: los filtros activos a la vista, como etiquetas con × (y "Quitar todo")
 function pintarActivos() {
   const et = [];
   const etiqueta = (quitar, texto) => et.push(`<button class="chip chip-sm activo" data-quitar="${esc(quitar)}" aria-label="${esc(t("filtros.quitar", { nombre: texto }))}">${esc(texto)} <span aria-hidden="true">×</span></button>`);
-  if (estado.artista) { const caja = $("#activos"); caja.innerHTML = ""; caja.hidden = true; return; }
-  if (estado.q) etiqueta("q", `«${estado.q}»`);
+  if (estado.artista || estado.generos) { const caja = $("#activos"); caja.innerHTML = ""; caja.hidden = true; return; }
+  const enTitulo = paginaActual()?.[0];      // lo que ya dice la cabecera no se repite
+  if (estado.q && enTitulo !== "q") etiqueta("q", `«${estado.q}»`);
   // N9.564: lo que ya se ve marcado encima (la pestaña del género, el botón de fecha, ★ Destacados) no se repite como etiqueta: la cabecera llegaba a media pantalla
-  for (const s of estado.subs) etiqueta("sub:" + s, s === SIN_SUB ? t("panel.sin_subgenero") : nombreSub(s));
-  if (estado.sello) etiqueta("sello", estado.sello);
+  for (const s of estado.subs) if (enTitulo !== "sub:" + s) etiqueta("sub:" + s, s === SIN_SUB ? t("panel.sin_subgenero") : nombreSub(s));
+  if (estado.sello && enTitulo !== "sello") etiqueta("sello", estado.sello);
   if (estado.notaMin) etiqueta("notaMin", t("filtros.nota", { n: estado.notaMin }));
   if (estado.conResenas) etiqueta("conResenas", t("panel.con_resenas"));
   if (estado.misArtistas) etiqueta("misArtistas", t("panel.mis_artistas"));
@@ -351,12 +367,10 @@ function pintarActivos() {
   if (estado.medio) etiqueta("medio", t("filtros.medio", { n: (DATOS.medios || []).find(m => m.id === estado.medio)?.n || estado.medio }));
   const rapido = rangosRapidos().find(([, d, h]) => estado.desde === d && estado.hasta === h);
   if (estado.destacados && ($("#rapidos").hidden || EN_MOVIL.matches)) etiqueta("destacados", t("cab.destacados"));
-  if (rapido && rapido[0] !== "recientes" && ($("#rapidos").hidden || (!EN_MOVIL.matches && !RAPIDOS_ARRIBA.includes(rapido[0])))) etiqueta("fechas", t("rapido." + rapido[0]));
-  if (!rapido) etiqueta("fechas", `${estado.desde ? fechaLarga(estado.desde) : "…"} – ${estado.hasta ? fechaLarga(estado.hasta) : "…"}`);
+  if (rapido && rapido[0] !== "recientes" && !porDias() && !(enTitulo && rapido[0] === "todo") && ($("#rapidos").hidden || EN_MOVIL.matches || !RAPIDOS_ARRIBA.includes(rapido[0]))) etiqueta("fechas", t("rapido." + rapido[0]));
+  if (!rapido && !porDias()) etiqueta("fechas", `${estado.desde ? fechaLarga(estado.desde) : "…"} – ${estado.hasta ? fechaLarga(estado.hasta) : "…"}`);
   // X11: «Quitar filtros» en cuanto hay alguno, el primero (a la vista sin desplazar la fila)
   if (et.length) et.unshift(`<button class="chip chip-sm quitar-todo" data-quitar="todo">${t("filtros.quitar_todo")}</button>`);
-  // N5.2: migas: con un solo género elegido, «‹ Géneros» vuelve a la pantalla de géneros
-  if (estado.subs.size === 1 && et.length && !estado.generos) et.unshift(`<button class="chip chip-sm miga-generos" data-miga="generos">‹ ${esc(t("generos.boton"))}</button>`);
   const caja = $("#activos"); caja.innerHTML = et.join(""); caja.hidden = !et.length;
 }
 
@@ -517,7 +531,7 @@ function cargarMes(m) {
 // ¿lo que se abre sale entero de su propio fichero, sin el índice de inicio? «Lo mejor», Mi música, un género, o fechas anteriores a la ventana de inicio
 const soloGeneros = () => { const ks = clavesGenero(); return ks.length > 0 && ks.every(k => k.startsWith("s-")); };
 const soloAntiguo = () => !!estado.hasta && estado.hasta < DATOS.desde_inicio && estado.orden === "fecha" && !estado.q && !estado.sello && !estado.milista && !estado.artista && !estado.generos;
-const sobraInicio = () => bastaTop() || bastaMias() || soloGeneros() || soloAntiguo();
+const sobraInicio = () => bastaTop() || (bastaMias() && !Object.keys(SELLOS_SEGUIDOS).length) || soloGeneros() || soloAntiguo();
 const cargarCompleto = () => COMPLETO ? Promise.resolve() : Promise.all([cargarInicio(), cargarAnios(todosLosAnios())]);
 // lo reciente: este año y los siguientes (próximos); lo que suele hacer falta al empezar a usar la página
 // N9.75: con conexión lenta (3G o menos) o ahorro de datos no se bajan años enteros (722 KB) «por si acaso»: se pide solo lo que lo visible necesita
@@ -540,9 +554,15 @@ let INICIO_PENDIENTE = false, INICIO_PROMESA = null;
 // N9.102-4.9: `inicio.json` lleva solo las últimas semanas y lo próximo (primera pantalla ≤ 150 KB); el resto de la ventana de inicio está en `inicio_resto.json`
 let RESTO_PENDIENTE = false, RESTO_PROMESA = null;
 const enVentana = d => !DATOS.desde_primera || d.fecha >= DATOS.desde_primera;      // lo que la portada calcula (destacados, under the radar) no cambia cuando llega el resto
-function cargarResto() {
+// N9.633: el resto de la ventana (300 KB) se pedía a la vez que las fotos y con mala conexión les quitaba el sitio: en un género, la primera pantalla tardaba 4,2 s. Primero las fotos que se ven (como mucho 2,5 s)
+let SIN_ESPERAR = null;      // quien llega abajo del todo ya quiere el resto: no espera a las fotos
+const fotosVistas = (cortar = true) => {      // `cortar`: quien espera al resto del índice puede dejar de esperar (SIN_ESPERAR); las filas no, y pisaban su aviso
+  const v = pideResto() ? [] : [...document.querySelectorAll("#contenido img")].filter(i => !i.complete && i.getBoundingClientRect().top < innerHeight);
+  return v.length ? Promise.race([new Promise(r => { if (cortar) SIN_ESPERAR = r; }), Promise.all(v.map(i => new Promise(r => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); }))), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve(); };
+function cargarResto(ya) {
   if (!RESTO_PENDIENTE) return Promise.resolve();
-  RESTO_PROMESA ??= fetch("data/inicio_resto.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  if (ya === true) SIN_ESPERAR?.();
+  RESTO_PROMESA ??= (ya === true ? Promise.resolve() : fotosVistas()).then(() => fetch("data/inicio_resto.json")).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(x => { mezclarDiscos(x.discos, true); RESTO_PENDIENTE = false; totalTabla(); })
     .catch(() => { RESTO_PENDIENTE = false; anotarFallo("resto"); });         // sin él, se sigue con lo que hay
   return RESTO_PROMESA;
@@ -654,6 +674,7 @@ function completarParcial(carga) {
   carga.then(() => {
     listo = true;
     if (turno !== TURNO_PINTADO) return;                 // ya se ha pintado otra cosa
+    if (VISTAS.actual) Object.assign(VISTAS.actual, { ok: !VISTAS.espera, seq: VISTAS.nuevos.length });      // ya está entera: se guarda para volver a ella (N9.635: no se quitaba la marca y «atrás» la rehacía desde arriba)
     if (espera) { espera(); return; }
     totalCabecera(n0 + "+", FMT.num.format(DATOS.discos.filter(d => pasa(d)).length));
   });
@@ -691,8 +712,9 @@ function seguirPerezosa() {
   return true;
 }
 
-let RANGO_PREVIO = null, ESCRIBIENDO = false;
+let RANGO_PREVIO = null, ESCRIBIENDO = false, TURNO_CARGA = 0;
 function actualizar() {
+  const turno = ++TURNO_CARGA;
   if (!ESCRIBIENDO && $("#q").value.trim() !== estado.q) $("#q").value = estado.q;      // N9.484: el buscador siempre dice lo que se está buscando («Quitar filtros» y Géneros dejaban el texto)
   // N9.116: elegir otro rango de fechas (chips, semana, panel) apaga «Destacados» (que es un interruptor aparte y deja Próximos casi vacío)
   const rango = estado.desde + "|" + estado.hasta;
@@ -727,7 +749,7 @@ function actualizar() {
     }
     escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
     const main = $("#contenido"); main.setAttribute("aria-busy", "true");
-    carga.then(() => { main.removeAttribute("aria-busy"); if (estado.milista) renovarGuardados(); actualizar(); });
+    carga.then(() => { if (turno !== TURNO_CARGA) return; main.removeAttribute("aria-busy"); if (estado.milista) renovarGuardados(); actualizar(); });      // si ya se está en otra pantalla, esta carga no la toca
     return;
   }
   escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();

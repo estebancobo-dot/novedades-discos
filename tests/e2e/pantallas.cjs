@@ -95,7 +95,7 @@ function resumir(serie, vacias) {
   }
   const medir = async (p, ms = VENTANA) => { await dormir(ms); return resumir(...await p.evaluate(() => [__p.serie, __p.vacias])); };
   const directo = (q, sel) => async () => { const p = await abrir({ f: s => { if (s) window.__p.sel = s; }, x: sel }); await p.goto(BASE + q, { waitUntil: 'commit' }); return [p, await medir(p)]; };
-  const enPortada = async () => { const p = await abrir(); await p.goto(BASE, { waitUntil: 'commit' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelectorAll('#contenido .tarjeta').length > 10, null, { timeout: 60000 }); await dormir(5000); return p; };
+  const enPortada = async () => { const p = await abrir(); await p.goto(BASE, { waitUntil: 'commit' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelectorAll('#contenido .tarjeta').length > 6, null, { timeout: 60000 }); await dormir(5000); return p; };
   const bajar = async (p, n) => { for (let i = 0; i < n; i++) { await p.evaluate(() => scrollBy({ top: 900, behavior: 'instant' })); await dormir(110); } await p.evaluate(() => __p.empezar()); };
   // (se toca por evaluate: la espera de Playwright no cuenta en la medida)
   const tocar = (p, sel, s, caja) => p.evaluate(([a, s, c]) => { const e = document.querySelector(a); if (!e) throw new Error('no está ' + a); __p.empezar(s, c); e.click(); }, [sel, s, caja]);

@@ -1,0 +1,92 @@
+{
+ "Pitchfork": {
+  "listado": "https://pitchfork.com/reviews/albums/",
+  "inicio": "https://pitchfork.com/",
+  "mejor": "https://pitchfork.com/reviews/best/albums/"
+ },
+ "Stereogum": {
+  "inicio": "https://www.stereogum.com/"
+ },
+ "Apple Music": {
+  "inicio": "https://music.apple.com/us/new",
+  "ficha": "https://music.apple.com/us/album/random-access-memories/617154241",
+  "artista": "https://music.apple.com/us/artist/daft-punk/5468295",
+  "mejor": "https://music.apple.com/us/charts",
+  "generos": "https://music.apple.com/us/search"
+ },
+ "Deezer": {
+  "ficha": "https://www.deezer.com/en/album/6575789",
+  "artista": "https://www.deezer.com/en/artist/27",
+  "mejor": "https://www.deezer.com/en/channels/charts"
+ },
+ "Tidal": {
+  "ficha": "https://tidal.com/album/20115556"
+ },
+ "Tracknack": {
+  "inicio": "https://tracknack.com/"
+ },
+ "Last.fm": {
+  "artista": "https://www.last.fm/music/Daft+Punk"
+ },
+ "Bleep": {
+  "inicio": "https://bleep.com/",
+  "sello": "https://bleep.com/label/1-warp-records"
+ },
+ "Boomkat": {
+  "inicio": "https://boomkat.com/",
+  "mejor": "https://boomkat.com/bestsellers",
+  "sellos": "https://boomkat.com/labels"
+ },
+ "Rough Trade": {
+  "inicio": "https://www.roughtrade.com/en-us"
+ },
+ "NTS": {
+  "inicio": "https://www.nts.live/",
+  "generos": "https://www.nts.live/explore"
+ },
+ "Airbnb": {
+  "inicio": "https://www.airbnb.com/"
+ },
+ "IKEA": {
+  "listado": "https://www.ikea.com/es/es/cat/sofas-fu003/"
+ },
+ "Google Play": {
+  "inicio": "https://play.google.com/store/apps",
+  "ficha": "https://play.google.com/store/apps/details?id=org.wikipedia",
+  "generos": "https://play.google.com/store/games"
+ },
+ "App Store": {
+  "ficha": "https://apps.apple.com/us/app/wikipedia/id324715238"
+ },
+ "Goodreads": {
+  "ficha": "https://www.goodreads.com/book/show/44767458-dune",
+  "generos": "https://www.goodreads.com/genres"
+ },
+ "Rotten Tomatoes": {
+  "inicio": "https://www.rottentomatoes.com/",
+  "listado": "https://www.rottentomatoes.com/browse/movies_in_theaters/",
+  "ficha": "https://www.rottentomatoes.com/m/dune_2021",
+  "mejor": "https://www.rottentomatoes.com/browse/movies_at_home/sort:popular",
+  "proximos": "https://www.rottentomatoes.com/browse/movies_coming_soon/"
+ },
+ "Steam": {
+  "inicio": "https://store.steampowered.com/",
+  "ficha": "https://store.steampowered.com/app/620/Portal_2/",
+  "proximos": "https://store.steampowered.com/explore/upcoming/",
+  "generos": "https://store.steampowered.com/tag/browse/"
+ },
+ "Wikipedia": {
+  "ficha": "https://en.m.wikipedia.org/wiki/Random_Access_Memories"
+ },
+ "Cara A": {
+  "inicio": "https://estebancobo-dot.github.io/novedades-discos/",
+  "listado": "https://estebancobo-dot.github.io/novedades-discos/?familia=rock",
+  "mejor": "https://estebancobo-dot.github.io/novedades-discos/?orden=mejor&anio=2026",
+  "proximos": "https://estebancobo-dot.github.io/novedades-discos/?orden=calendario",
+  "generos": "https://estebancobo-dot.github.io/novedades-discos/?generos=1",
+  "sellos": "https://estebancobo-dot.github.io/novedades-discos/?generos=sellos",
+  "ficha": "https://estebancobo-dot.github.io/novedades-discos/#disco=turnstile-never-enough",
+  "artista": "https://estebancobo-dot.github.io/novedades-discos/?artista=Turnstile",
+  "mia": "https://estebancobo-dot.github.io/novedades-discos/?milista=1"
+ }
+}

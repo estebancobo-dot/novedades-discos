@@ -12,6 +12,7 @@ import subprocess
 import sys
 import textwrap
 import time
+from types import SimpleNamespace
 
 import pytest
 import yaml
@@ -204,3 +205,182 @@ def test_toda_fase_que_registra_un_fichero_lo_declara_en_su_contrato():
         assert "registrar" in t
         for fichero in set(re.findall(r'ruta\("(data/portadas[a-z_]*\.json)"\)', t)):
             assert fichero in declaradas, fichero
+
+
+# N9.626: roturas a propósito que ninguna prueba cazaba (23-dic) ------------------------------------------------------------------
+class Candado:
+    def __init__(self, libre=True):
+        self.libre, self.pasos = libre, []
+
+    def acquire(self, timeout):
+        self.pasos.append(timeout)
+        return self.libre
+
+    def release(self):
+        self.pasos.append("suelto")
+
+
+@pytest.fixture
+def sin_almacen(monkeypatch):
+    from scraper import almacen
+    hechos = []
+    monkeypatch.setattr(almacen, "checkpoint_todos", lambda: hechos.append("checkpoint"))
+    return hechos
+
+
+def test_vaciar_todo_sigue_aunque_uno_falle_y_cuenta_solo_los_hechos(tmp_path, sin_almacen, capsys):
+    punto_control.registrar_guardado(str(tmp_path / "bien.json"), {"b": 1, "a": "ñ"})
+    punto_control.registrar_guardado(str(tmp_path / "mal.json"), lambda: 1 / 0)
+    punto_control.registrar_guardado(str(tmp_path / "f.json"), lambda: [1, 2], indent=None)
+    punto_control.registrar(lambda: sin_almacen.append("f1"))
+    punto_control.registrar(lambda: int("x"))
+    assert punto_control.vaciar_todo(10) == 3 and sin_almacen == ["f1", "checkpoint"]
+    assert (tmp_path / "bien.json").read_text(encoding="utf-8") == '{\n"a": "ñ",\n"b": 1\n}' and (tmp_path / "f.json").read_text() == "[1, 2]" and not (tmp_path / "mal.json").exists()
+    salida = capsys.readouterr().out
+    assert f"(punto de control: no se pudo guardar {tmp_path}/mal.json: ZeroDivisionError: division by zero)" in salida and "(punto de control: un vaciado falló: ValueError:" in salida
+
+
+def test_un_almacen_que_falla_no_impide_contar_lo_vaciado(monkeypatch, capsys):
+    from scraper import almacen
+    monkeypatch.setattr(almacen, "checkpoint_todos", lambda: 1 / 0)
+    punto_control.registrar(lambda: None)
+    assert punto_control.vaciar_todo(10) == 1 and "checkpoint del almacén falló: ZeroDivisionError" in capsys.readouterr().out
+
+
+def test_un_vaciado_que_se_cuelga_no_pasa_del_tope(sin_almacen):
+    punto_control.registrar(lambda: None)
+    punto_control.registrar(lambda: time.sleep(5))
+    t = time.monotonic()
+    assert punto_control.vaciar_todo(0.1) == 1 and time.monotonic() - t < 2
+
+
+def test_lo_registrado_se_guarda_con_su_candado_y_se_repite_si_cambia_mientras_se_copia(tmp_path):
+    p, libre, cogido = str(tmp_path / "x.json"), Candado(), Candado(False)
+    punto_control._guardar_registrado(p, {"a": 1}, libre, {})
+    punto_control._guardar_registrado(p, {"a": 2}, cogido, {})                    # otro lo tiene: a los 5 s se guarda igual y no se suelta lo que no se cogió
+    assert libre.pasos == [5, "suelto"] and cogido.pasos == [5] and json.loads((tmp_path / "x.json").read_text()) == {"a": 2}
+
+    def cambia(veces):
+        intentos = []
+
+        def datos():
+            intentos.append(1)
+            if len(intentos) <= veces:
+                raise RuntimeError("dictionary changed size during iteration")
+            return {"n": len(intentos)}
+        return datos, intentos
+    punto_control._guardar_registrado(p, cambia(4)[0], None, {})
+    assert json.loads((tmp_path / "x.json").read_text()) == {"n": 5}
+    datos, intentos = cambia(99)
+    with pytest.raises(RuntimeError):
+        punto_control._guardar_registrado(p, datos, libre, {})
+    assert len(intentos) == 5 and libre.pasos == [5, "suelto"] * 2                # aunque falle, el candado se suelta
+
+
+def test_codigo_y_tope_de_la_parada_salen_de_la_configuracion(monkeypatch):
+    from scraper import config
+    f = lambda c: (monkeypatch.setattr(config, "cargar_config", c), punto_control._config_parada())[1]
+    assert f(lambda: {"persistencia": {"codigo_parcial": "9", "punto_control": {"vaciado_seg": 3}}}) == (9, 3.0)
+    assert f(lambda: {}) == f(lambda: {"persistencia": {"punto_control": None}}) == f(lambda: 1 / 0) == (75, 20.0)
+
+
+def test_al_recibir_term_vacia_y_sale_con_el_codigo_parcial(monkeypatch, sin_almacen, capsys):
+    puestos, salidas = {}, []
+    monkeypatch.setattr(punto_control.signal, "signal", puestos.__setitem__)
+    monkeypatch.setattr(punto_control.os, "_exit", salidas.append)
+    monkeypatch.setattr(punto_control, "_config_parada", lambda: (9, 10.0))
+    punto_control.instalar_manejador()
+    punto_control.registrar(lambda: sin_almacen.append("cache"))
+    punto_control.registrar(lambda: 1 / 0)
+    punto_control.registrar_guardado("/no/existe/x.json", lambda: 1 / 0)
+    assert list(puestos) == [signal.SIGTERM] and salidas == []
+    puestos[signal.SIGTERM](signal.SIGTERM, None)
+    salida = capsys.readouterr().out
+    assert salidas == [9] and sin_almacen == ["cache", "checkpoint"] and "vacío las cachés de la fase y paro (código 9)" in salida and "== 1 de 3 vaciados hechos" in salida
+
+
+def test_preparar_copia_pasa_el_almacen_de_la_configuracion(monkeypatch):
+    from scraper import almacen, config
+    vistos = []
+    monkeypatch.setattr(almacen, "checkpoint_fichero", lambda p: vistos.append(p) or True)
+    monkeypatch.setattr(config, "ruta", lambda r: "/raiz/" + r)
+    monkeypatch.setattr(config, "cargar_config", lambda: {"rutas": {"almacen": "de_config.db"}})
+    assert punto_control.preparar_copia({"rutas": {"almacen": "x.db"}}) is True and punto_control.preparar_copia({}) and punto_control.preparar_copia()
+    assert vistos == ["/raiz/x.db", "/raiz/data/novedades.db", "/raiz/de_config.db"]
+
+
+@pytest.fixture
+def unidades(tmp_path, monkeypatch):
+    p, reloj = tmp_path / "m.json", [100.0]
+    monkeypatch.setenv("NOVEDADES_METRICAS_FASE", str(p))
+    monkeypatch.setattr(punto_control, "_UNIDADES", {})
+    monkeypatch.setattr(punto_control, "_MUESTRAS", [])
+    monkeypatch.setattr(punto_control, "_UNID_ULTIMA", [0.0])
+    monkeypatch.setattr(punto_control, "_INICIO", 90.04)
+    monkeypatch.setattr(punto_control.time, "time", lambda: reloj[0])
+    return SimpleNamespace(ruta=p, reloj=reloj, lee=lambda: json.loads(p.read_text()))
+
+
+def test_las_unidades_hechas_se_suman_por_clave_y_se_escriben_cada_cinco_segundos(unidades, monkeypatch):
+    v = punto_control.volcar_unidades
+    unidades.ruta.write_text('{"otra": 1}')
+    v(1, 10)
+    assert unidades.lee() == {"otra": 1, "unidades": {"hechas": 1, "total": 10, "muestras": [[10.0, 1]]}}
+    unidades.reloj[0] = 104.9
+    v(2, 10)
+    assert unidades.lee()["unidades"]["hechas"] == 1                                # aún no han pasado 5 segundos
+    v(3, 5, "fuentes", forzar=True)
+    assert unidades.lee()["unidades"] == {"hechas": 5, "total": 15, "muestras": [[10.0, 1], [14.9, 5]]}
+    unidades.reloj[0] = 109.9
+    v(4, 10)
+    assert unidades.lee()["unidades"]["muestras"][-1] == [19.9, 7]
+    for i in range(70):
+        v(i, 100, forzar=True)
+    m = unidades.lee()["unidades"]["muestras"]
+    assert len(m) == 60 and m[-1][1] == 72 and m[0][1] == 13                        # solo las 60 últimas
+    monkeypatch.delenv("NOVEDADES_METRICAS_FASE")
+    v(1000, 1000, forzar=True)
+    assert unidades.lee()["unidades"]["muestras"] == m
+
+
+def test_unas_metricas_danadas_no_paran_la_fase(unidades):
+    unidades.ruta.write_text("{roto")
+    punto_control._escribir_metricas(str(unidades.ruta), {"a": 1})
+    assert unidades.ruta.read_text() == "{roto"
+    punto_control._escribir_metricas(str(unidades.ruta.parent / "no" / "existe.json"), {"a": 1})
+
+
+def test_las_metricas_de_red_suman_todas_las_webs_de_todos_los_navegadores(tmp_path, monkeypatch):
+    from scraper import http
+
+    class Nav:
+        def __init__(self, contadores, peticiones, extra=None):
+            self.contadores, self.peticiones, self.extra = contadores, peticiones, extra
+    al_salir, p = [], tmp_path / "m.json"
+    monkeypatch.setattr(http, "Navegador", Nav)
+    monkeypatch.setattr(punto_control.atexit, "register", al_salir.append)
+    punto_control.instalar_metricas(str(p))
+    p.write_text('{"unidades": {"hechas": 1}}')
+    assert http.Navegador({"a": {"red": 1, "cache": 2}}, 3, extra="e").extra == "e"
+    http.Navegador({"a": {"red": 4}, "b": {"304": 1}}, 5)
+    assert al_salir == punto_control._vaciadores and len(al_salir) == 1              # al acabar la fase y al pararla
+    al_salir[0]()
+    assert json.loads(p.read_text()) == {"unidades": {"hechas": 1}, "hosts": {"a": {"red": 5, "cache": 2}, "b": {"304": 1}}, "peticiones": 8}
+
+
+def test_ejecutar_prepara_la_parada_antes_de_arrancar_la_fase(monkeypatch):
+    from scraper import almacen
+    pasos = []
+    monkeypatch.setattr(sys, "argv", ["punto_control"])
+    monkeypatch.setattr(punto_control, "instalar_manejador", lambda: pasos.append("manejador"))
+    monkeypatch.setattr(punto_control, "instalar_metricas", lambda p: pasos.append(p))
+    monkeypatch.setattr(almacen, "registrar_atexit", lambda: pasos.append("atexit"))
+    monkeypatch.setattr(punto_control.runpy, "run_module", lambda m, **k: pasos.append((m, k, list(sys.argv))))
+    monkeypatch.delenv("NOVEDADES_METRICAS_FASE", raising=False)
+    punto_control.ejecutar("scraper.recoger", ["--solo=a"])
+    corre = ("scraper.recoger", {"run_name": "__main__", "alter_sys": True}, ["scraper/recoger.py", "--solo=a"])
+    assert pasos == ["manejador", "atexit", corre]
+    monkeypatch.setenv("NOVEDADES_METRICAS_FASE", "m.json")
+    pasos.clear()
+    punto_control.ejecutar("scraper.recoger", ["--solo=a"])
+    assert pasos == ["manejador", "atexit", "m.json", corre]
