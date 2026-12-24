@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-24T12:00:10+00:00",
+ "fecha": "2026-12-24T13:50:47+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -47,9 +47,8 @@
    "ok": 3
   },
   "web": {
-   "ok": 270,
-   "sin_comprobar": 1,
-   "sin_datos": 1
+   "ok": 271,
+   "sin_comprobar": 1
   }
  },
  "requisitos": {
@@ -311,7 +310,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 21
+   "rojo_seguidas": 22
   },
   "R27": {
    "estado": "ok",
@@ -483,7 +482,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion",
-   "rojo_seguidas": 3
+   "rojo_seguidas": 4
   },
   "M7": {
    "estado": "ok",
@@ -1141,7 +1140,7 @@
   "I2": {
    "estado": "ok",
    "capa": "web",
-   "texto": "Paleta sobria con un color de acento",
+   "texto": "Paleta sobria con un color de acento para enlaces y botones; el segundo color del estilo es solo para los géneros (mensaje 553)",
    "comprobaciones": [
     "web:I2"
    ],
@@ -3609,7 +3608,7 @@
   "X310": {
    "estado": "ok",
    "capa": "web",
-   "texto": "Se puede elegir tema claro, oscuro o el del móvil; se recuerda, no hay destello al recargar y la barra del navegador lleva el mismo color",
+   "texto": "Se puede elegir tema claro, oscuro o el del móvil; se recuerda, no hay destello al recargar y la barra del navegador lleva el color de la cabecera",
    "comprobaciones": [
     "web:X310"
    ],
@@ -3647,7 +3646,7 @@
    "fase_duena": "web"
   },
   "X314": {
-   "estado": "sin_datos",
+   "estado": "ok",
    "capa": "web",
    "texto": "La página de un sello cuenta quién es (país, años, web, dueño, texto o logotipo) en al menos 8 de cada 10 de los 300 con más discos, y ningún logotipo apuntado falta",
    "comprobaciones": [
@@ -4827,10 +4826,21 @@
    "ejemplos": []
   },
   "fichas_sellos": {
-   "estado": "sin_datos",
-   "valor": null,
-   "detalle": "aún no hay data/sellos_info.json (fase sellos)",
-   "ejemplos": []
+   "estado": "ok",
+   "valor": 94.7,
+   "detalle": "284 de los 300 sellos con más discos con datos propios (mínimo 80 %); 0 logotipos apuntados sin su copia",
+   "ejemplos": [
+    "Psychedelic Source Records",
+    "Brawl Records",
+    "10853947 Records DK",
+    "AWITW Music",
+    "Gar Hole Records",
+    "UNIDARK",
+    "Re:Mission Entertainment",
+    "Wolf Tree",
+    "LANDOLSI",
+    "Maraqopa Records"
+   ]
   },
   "tamano_ficheros": {
    "estado": "ok",
@@ -4849,8 +4859,8 @@
   },
   "tamano_sitio": {
    "estado": "ok",
-   "valor": 33.7,
-   "detalle": "site/ ocupa 362 MB, el 34 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "valor": 33.9,
+   "detalle": "site/ ocupa 364 MB, el 34 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "portadas_de_casa": {
@@ -4885,16 +4895,16 @@
   "rendimiento_movil": {
    "estado": "ok",
    "valor": 91,
-   "detalle": "Lighthouse móvil 91 (mínimo 90) · 2026-12-24 · LCP 3.5 s · bloqueo 80 ms · 1021 elementos",
+   "detalle": "Lighthouse móvil 91 (mínimo 90) · 2026-12-24 · LCP 3.5 s · bloqueo 40 ms · 1021 elementos",
    "ejemplos": [
     "fecha: 2026-12-24",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
     "lcp: 3.5 s",
-    "tbt: 80 ms",
+    "tbt: 40 ms",
     "cls: 0",
-    "fcp: 0.9 s",
+    "fcp: 1.0 s",
     "elementos: 1021",
-    "peso: Total size was 833 KiB"
+    "peso: Total size was 834 KiB"
    ]
   },
   "web_publicada": {
@@ -5001,8 +5011,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 262,
-   "detalle": "262 peticiones de 552 mensajes; todas con requisito",
+   "valor": 263,
+   "detalle": "263 peticiones de 553 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -5220,31 +5230,29 @@
   }
  },
  "totales": {
-  "ok": 341,
+  "ok": 342,
   "aviso": 7,
   "fallo": 2,
-  "sin_comprobar": 5,
-  "sin_datos": 1
+  "sin_comprobar": 5
  },
  "por_severidad": {
   "bloquea": {
    "ok": 141
   },
   "vigila": {
-   "ok": 200,
+   "ok": 201,
    "aviso": 7,
    "fallo": 2,
-   "sin_comprobar": 1,
-   "sin_datos": 1
+   "sin_comprobar": 1
   },
   "info": {
    "sin_comprobar": 4
   }
  },
  "peticiones": {
-  "total": 262,
+  "total": 263,
   "cumplida": 175,
-  "pendiente": 60,
+  "pendiente": 61,
   "rechazada": 1,
   "sin_comprobar": 26,
   "lista": [
@@ -7234,6 +7242,15 @@
     "faltan": [
      "N9.642",
      "N9.647"
+    ]
+   },
+   {
+    "id": "Q263",
+    "mensaje": 553,
+    "pide": "Revisar letra, tamaño y color de cada dato, en los 4 estilos y en claro y oscuro: que nada sea blanco o negro planos y que se vea bien en todas las pantallas, con un diseño moderno",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.648"
     ]
    }
   ]

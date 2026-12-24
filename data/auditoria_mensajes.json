@@ -6,7 +6,7 @@
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
-  "pendiente": 45
+  "pendiente": 46
  },
  "peticiones": [
   {
@@ -3899,6 +3899,24 @@
     "X304 · web:X304: pasa en el navegador",
     "X24 · web:X24: pasa en el navegador",
     "faltan N9.642, N9.647"
+   ]
+  },
+  {
+   "id": "Q263",
+   "mensaje": 553,
+   "tambien": [],
+   "pide": "Revisar letra, tamaño y color de cada dato, en los 4 estilos y en claro y oscuro: que nada sea blanco o negro planos y que se vea bien en todas las pantallas, con un diseño moderno",
+   "requisitos": [
+    "I2",
+    "X310",
+    "X130"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "I2 · web:I2: pasa en el navegador",
+    "X310 · web:X310: pasa en el navegador",
+    "X130 · web:X130: pasa en el navegador",
+    "faltan N9.648"
    ]
   }
  ]

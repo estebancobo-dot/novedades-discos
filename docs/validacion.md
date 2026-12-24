@@ -20,9 +20,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 3 | 1 | 0 | 0 | 0 |
 | validacion | 3 | 0 | 0 | 0 | 0 |
-| web | 270 | 0 | 0 | 1 | 1 |
+| web | 271 | 0 | 0 | 0 | 1 |
 
-**Total: 356 requisitos** · cumplen 341 · aviso 7 · no cumplen 2 · sin datos 1 · sin comprobación 5
+**Total: 356 requisitos** · cumplen 342 · aviso 7 · no cumplen 2 · sin datos 0 · sin comprobación 5
 
 **Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 0, 🟡 0) · vigila 211 (🔴 2, 🟡 7) · info 4 (🔴 0, 🟡 0)
 
@@ -93,7 +93,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**262 peticiones** sacadas del chat · cumplidas 175 · pendientes 60 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
+**263 peticiones** sacadas del chat · cumplidas 175 · pendientes 61 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
 
 | Petición | Mensaje | Qué pediste | Estado | Qué falta |
 |---|---:|---|---|---|
@@ -157,6 +157,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q258 | 545 | El rediseño aún tiene muchos fallos: Tidal como servicio principal, desplegables raros que se quedan marcados, | 🔴 pendiente | N9.629 |
 | Q260 | 547 | Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos op | 🔴 pendiente | N9.641, N9.642, N9.643, N9.644, N9.645 |
 | Q262 | 552 | En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin c | 🔴 pendiente | N9.642, N9.647 |
+| Q263 | 553 | Revisar letra, tamaño y color de cada dato, en los 4 estilos y en claro y oscuro: que nada sea blanco o negro  | 🔴 pendiente | N9.648 |
 | Q044 | 48 | Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado | ⚪ sin comprobar | — |
 | Q074 | 90 | Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens | ⚪ sin comprobar | — |
 | Q081 | 107 | Seguir todo de forma automática sin consultarle, salvo lo que se salga de lo planeado | ⚪ sin comprobar | — |
@@ -527,7 +528,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | G4 | Seguir artistas | web | bloquea | web | 🟢 cumple |
 | G5 | RSS y calendario | web | vigila | web | 🟢 cumple |
 | I1 | Títulos con la letra propia del estilo elegido (con remate en Vinilo; mensaje 530: elegir  | web | bloquea | web | 🟢 cumple |
-| I2 | Paleta sobria con un color de acento | web | bloquea | web | 🟢 cumple |
+| I2 | Paleta sobria con un color de acento para enlaces y botones; el segundo color del estilo e | web | bloquea | web | 🟢 cumple |
 | I3 | Jerarquía y espacios: una cosa importante por bloque | web | bloquea | web | 🟢 cumple |
 | I4 | Iconos propios, sin emojis | web | bloquea | web | 🟢 cumple |
 | I5 | Escritorio: rejilla de 4–6 columnas; página del disco en dos columnas | web | bloquea | web | 🟢 cumple |
@@ -775,4 +776,4 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X311 | Las notas en porcentaje, letra o dobles salen como número en la ficha del disco | web | vigila | web | 🟢 cumple |
 | X312 | El buscador sugiere artistas, discos, canciones y sellos, lo más conocido primero, y encue | web | vigila | web | 🟢 cumple |
 | X313 | Hay un índice de sellos con buscador y orden, cada sello sale una vez y al abrirlo se pide | web | vigila | web | 🟢 cumple |
-| X314 | La página de un sello cuenta quién es (país, años, web, dueño, texto o logotipo) en al men | web | vigila | web | ⚪ sin datos todavía |
+| X314 | La página de un sello cuenta quién es (país, años, web, dueño, texto o logotipo) en al men | web | vigila | web | 🟢 cumple |
