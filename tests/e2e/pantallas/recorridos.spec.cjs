@@ -54,6 +54,25 @@ test('de un disco a su artista, a otro disco suyo, y volver paso a paso hasta la
   await page.goBack(); await expect(page.locator('#ficha')).toBeHidden(); await expect(page).toHaveURL(/orden=mejor/); await expect.poll(async () => Math.abs(await page.evaluate(() => scrollY) - alto)).toBeLessThan(4);
 });
 
+test('de «Lo mejor» a una lista de fin de año en 3 toques, y volver al mismo sitio', async ({ page }) => {      // N9.643
+  const { toca, toques } = await abrir(page);
+  await toca(page.locator('#secciones [data-destino="mejor"]')); await toca(page.locator('[data-periodo="listas"]')); await expect(page.locator('[data-seccion="listas-suma"] [data-id]').first()).toBeVisible();
+  const l = page.locator('[data-seccion="listas-criticos"] [data-ir-lista]').first(); await l.evaluate(e => e.scrollIntoView({ block: 'center' })); await expect.poll(() => enPantalla(l)).toBe(true);
+  const nombre = await l.locator('b').innerText(), alto = await page.evaluate(() => scrollY); await toca(l); expect(toques()).toBe(3);
+  await expect(page.locator('.a-nombre')).toHaveText(nombre); await expect(page.locator('#secciones [data-destino="mejor"]')).toHaveAttribute('aria-current', 'page'); expect(await page.evaluate(() => scrollY)).toBe(0);
+  const d = page.locator('#discosLista [data-id]').first(); await expect(d).toBeVisible(); await d.click(); await expect(page.locator('#fichaTitulo')).toBeVisible(); await page.goBack(); await expect(page.locator('.a-nombre')).toHaveText(nombre);
+  await page.goBack(); await expect(page.locator('[data-seccion="listas-criticos"]')).toBeVisible(); await expect.poll(async () => Math.abs(await page.evaluate(() => scrollY) - alto)).toBeLessThan(4);
+});
+
+test('de un disco a una de las listas en las que sale, y «←» de quien llega por un enlace', async ({ page }) => {      // N9.643
+  await abrir(page, './?orden=mejor&anio=2025'); await page.locator('#contenido [data-id]').first().click();
+  const l = page.locator('#ficha [data-ir-lista]').first(); await l.scrollIntoViewIfNeeded(); await l.click();
+  await expect(page.locator('#ficha')).toBeHidden(); await expect(page.locator('[data-seccion="lista"] .a-nombre')).toBeVisible(); await expect(page.locator('#discosLista [data-id]').first()).toBeVisible();
+  await page.goBack(); await expect(page.locator('#ficha')).toBeVisible();
+  const p2 = await page.context().newPage(); await p2.goto('./?orden=mejor&periodo=listas&anio=2025&lista=suma'); await expect(p2.locator('#discosLista [data-id]').first()).toBeVisible();
+  await p2.locator('#volver').click(); await expect(p2.locator('.listas-clases')).toBeVisible(); await p2.close();
+});
+
 test('un disco sin críticas no ofrece el acceso «Crítica», y uno con críticas sí', async ({ page, datos }) => {
   for (const [d, hay] of [[datos.inicio.discos.find(x => !x.n_resenas), 0], [datos.top.find(x => x.n_resenas > 2), 1]]) {
     await page.goto('./?q=' + encodeURIComponent(d.titulo) + '#disco=' + d.id); await expect(page.locator('#ficha .f-cuerpo [data-seccion=f-fuentes]')).toBeAttached(); await expect(page.locator('#fCritica')).toHaveCount(hay);

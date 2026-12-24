@@ -60,7 +60,7 @@ test('en el móvil, la cabecera son dos filas y el primer disco empieza arriba',
     await abrir(page, caso, datos); await page.evaluate(() => scrollTo(0, 0));
     const r = await page.evaluate(() => { const ve = x => { const q = x.getBoundingClientRect(); return q.width > 1 && q.height > 1 && q.top < innerHeight && q.bottom > 0 && q.left < innerWidth && q.right > 0; }, primero = [...document.querySelectorAll('#contenido [data-id] .portada')].find(ve).getBoundingClientRect().top;
       return { primero: Math.round(primero), mandos: [...document.querySelectorAll('.cab button, .cab a, .cab select, .cab input, #contenido button, #contenido select, #contenido input')].filter(x => ve(x) && !x.closest('[data-id]') && x.getBoundingClientRect().bottom <= primero).length }; });
-    expect.soft(r.primero, `${caso}: altura del primer disco`).toBeLessThanOrEqual(tope); expect.soft(r.mandos, `${caso}: cosas que tocar encima de los discos`).toBeLessThanOrEqual(14);
+    expect.soft(r.primero, `${caso}: altura del primer disco`).toBeLessThanOrEqual(tope); expect.soft(r.mandos, `${caso}: cosas que tocar encima de los discos`).toBeLessThanOrEqual(caso === 'mejor' ? 15 : 14);      // (Lo mejor: también las listas del año, N9.643)
   });
   await abrir(page, 'portada', datos); await page.locator('#abrirFiltros').click(); await abreLinea(page, '#rapidosPanel'); await page.locator('#rapidosPanel [data-rapido="30"]').click(); await page.locator('#aplicar').click();
   await expect.poll(() => page.evaluate(() => [estado.desde, estado.hasta].join())).toBe(await page.evaluate(() => rangosRapidos().find(r => r[0] === '30').slice(1).join())); await expect(page.locator('.periodo .semana-txt')).toContainText('30');

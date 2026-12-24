@@ -48,6 +48,7 @@ const CASOS = {
   genero_por_nota: [d => `?sub=${masDe(d.inicio.discos, x => x.subgeneros)}&orden=nota`, null, 53], orden_nota: [() => '?orden=nota'], orden_fama: [() => '?orden=fama'], orden_artista: [() => '?orden=artista'], orden_resenas: [() => '?orden=resenas'],
   nota_minima: [() => '?nmin=8'], con_resenas: [() => '?resenas=1'], pais: [d => '?pais=' + masDe(d.inicio.discos, x => x.pais)], medio: [d => '?medio=' + e(d.base.medios?.[0]?.id || '')], sello: [d => '?sello=' + e(masDe(d.inicio.discos, x => x.sello)), null, 60],
   familia_nota_pais: [d => `?familia=rock&nmin=7&pais=${masDe(d.inicio.discos, x => x.pais)}`], buscar: [() => '?q=love'], mejor: [() => '?orden=mejor&anio=2025'], mejor_familia: [() => '?orden=mejor&anio=2025&familia=metal'],
+  listas: [() => '?orden=mejor&periodo=listas&anio=2025', null, false], lista: [() => '?orden=mejor&periodo=listas&anio=2025&lista=suma', null, 60],      // N9.643
   esperados: [() => '?orden=calendario', '[data-vista-prox="esperados"]', false], calendario: [() => '?orden=calendario', null, false], calendario_dia: [() => '?orden=calendario', '#contenido .cal-dia:not([disabled])', false],
   mi_musica: [() => '?milista=1', null, false], artista: [d => '?artista=' + e(d.top[0].artista), null, 105],      // N9.612: con la foto entera (cuadrada), los discos empiezan al borde de la primera pantalla
  

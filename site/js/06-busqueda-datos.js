@@ -26,7 +26,8 @@ function leerURL(de = location.search) {      // `de`: la dirección de una list
   estado.discoTipo = TIPOS_DISCO.includes(p.get("dtipo")) ? p.get("dtipo") : "";
   estado.discoOrden = ["antiguo", "nota", "popular"].includes(p.get("dorden")) ? p.get("dorden") : "nuevo";
   estado.discoQ = p.get("dq") || "";
-  estado.periodo = ["mes", "semana"].includes(p.get("periodo")) ? p.get("periodo") : "anio";
+  estado.periodo = ["mes", "semana", "listas"].includes(p.get("periodo")) ? p.get("periodo") : "anio";
+  estado.lista = estado.periodo === "listas" && /^[\p{L}\p{N}_-]{1,90}$/u.test(p.get("lista") || "") ? p.get("lista") : ""; estado.listaClase = CLASES_LISTA.includes(p.get("clase")) ? p.get("clase") : "";
   estado.mesRanking = p.get("mes") || "";
   estado.unoPorArtista = p.get("uno") === "1";
   estado.vistaProx = p.get("prox") === "esperados" ? "esperados" : ""; estado.mesCal = p.get("cal") || ""; estado.diaCal = p.get("dia") || "";      // Próximos
@@ -57,6 +58,7 @@ function urlEstado() {
   if (estado.medio) p.set("medio", estado.medio);
   if (estado.orden === "mejor" && estado.anio) p.set("anio", estado.anio);
   if (estado.orden === "mejor" && estado.periodo !== "anio") p.set("periodo", estado.periodo);
+  if (estado.orden === "mejor" && estado.lista) p.set("lista", estado.lista); else if (estado.orden === "mejor" && estado.periodo !== "mes" && estado.listaClase) p.set("clase", estado.listaClase);
   if (estado.orden === "mejor" && estado.periodo === "mes" && estado.mesRanking) p.set("mes", estado.mesRanking);
   if (estado.orden === "mejor" && estado.unoPorArtista) p.set("uno", "1");
   if (estado.generos) p.set("generos", estado.generos);
@@ -385,7 +387,7 @@ function anotarFallo(k) { FALLOS.add(k); if (VISTAS.actual) VISTAS.actual.ok = f
 const htmlFallo = (dato = "data-reintentar-carga") => `<div class="estado vacio-caja" data-seccion="fallo-carga"><p>${t("aviso.fallo")}</p><button class="chip" ${dato}>${t("estado.reintentar")}</button></div>`;
 function faltaPorFallo() {
   if (!FALLOS.size || estado.artista || (estado.generos && DATOS.cuentas)) return false;      // (el artista tiene su propio aviso)
-  if (estado.orden === "mejor" && FALLOS.has("mejores-" + estado.anio)) return true;
+  if (enListas()) return ["", estado.lista && "-" + estado.lista].some(x => FALLOS.has(`listas-${estado.anio}${x}`));
   if (COMPLETO) return false;
   if (!sobraInicio() && (FALLOS.has("inicio") || (FALLOS.has("resto") && pideResto()))) return true;
   if (bastaBuscar() || bastaTop() || bastaMias()) return false;
@@ -530,7 +532,7 @@ function cargarMes(m) {
 // ¿lo que se abre sale entero de su propio fichero, sin el índice de inicio? «Lo mejor», Mi música, un género, o fechas anteriores a la ventana de inicio
 const soloGeneros = () => { const ks = clavesGenero(); return ks.length > 0 && ks.every(k => k.startsWith("s-")); };
 const soloAntiguo = () => !!estado.hasta && estado.hasta < DATOS.desde_inicio && estado.orden === "fecha" && !estado.q && !estado.sello && !estado.milista && !estado.artista && !estado.generos;
-const sobraInicio = () => bastaTop() || (bastaMias() && !Object.keys(SELLOS_SEGUIDOS).length) || soloGeneros() || soloAntiguo();
+const sobraInicio = () => enListas() || bastaTop() || (bastaMias() && !Object.keys(SELLOS_SEGUIDOS).length) || soloGeneros() || soloAntiguo();
 const cargarCompleto = () => COMPLETO ? Promise.resolve() : Promise.all([cargarInicio(), cargarAnios(todosLosAnios())]);
 // lo reciente: este año y los siguientes (próximos); lo que suele hacer falta al empezar a usar la página
 // N9.75: con conexión lenta (3G o menos) o ahorro de datos no se bajan años enteros (722 KB) «por si acaso»: se pide solo lo que lo visible necesita
@@ -616,7 +618,7 @@ function cargarDiscosArtista(nombre) {
   return datosArtista(nombre).then(info => { ARTISTA_PROBADO.add(k); if (info && info.d) { mezclarDiscos(info.d); ARTISTA_LISTO.add(k); } });
 }
 function necesitaCompleto() {
-  if (artistaLocal() || (estado.generos && DATOS.cuentas)) return false;      // N9.488: la pantalla de géneros solo necesita el recuento
+  if (artistaLocal() || enListas() || (estado.generos && DATOS.cuentas)) return false;      // N9.488: la pantalla de géneros solo necesita el recuento
   if (INICIO_PENDIENTE && !sobraInicio()) return true;
   if (bastaBuscar()) return !busquedaLista();
   if (bastaTop()) return !anioCargado(String(estado.anio)) && !TOP_LISTO.has(claveTop());

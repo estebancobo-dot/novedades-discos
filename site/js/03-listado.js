@@ -371,9 +371,9 @@ function pintarVista() {
   main.classList.toggle("lista", VISTA === "lista"); main.classList.toggle("grande", VISTA === "grande");
   main.classList.toggle("tabla", VISTA === "tabla");
   main.classList.toggle("pagina-artista", !!estado.artista); document.documentElement.classList.remove("carga-artista", "carga-pagina");   // N9.88: desde aquí lo mantiene la clase de main
+  if (enListas()) return pintarListas(main);
   const cuantos = totalPerezoso() ?? lista.length;      // N9.488: con la lista a medias se dice el total de verdad, no lo cargado
   if ($("#sugerencias").hidden) anunciar(t("discos.n", { n: cuantos }));      // N9.471 (D5): con las sugerencias abiertas se anuncian ellas, no el recuento de la lista de detrás
-  const info = estado.orden === "mejor" ? DATOS.mejores?.[estado.anio] : null;
   const claveA = estado.artista && claveArtista(estado.artista);
   if (!lista.length && claveA && ((!COMPLETO && !ARTISTA_PROBADO.has(claveA)) || ARTISTAS.get(claveA) === null)) {      // N9.494: aún no hay ningún disco suyo: su nombre y el sitio de lo demás; si su fichero falló, el aviso con «Reintentar»
     pintarArtista(lista, main); return;
@@ -386,7 +386,7 @@ function pintarVista() {
     return;
   }
   const perdidos = estado.milista ? guardadosPerdidos() : [];
-  if (!lista.length && !perdidos.length && !(info && info.tipo === "listas")) {
+  if (!lista.length && !perdidos.length) {
     // una búsqueda sin resultados (p. ej. con una errata: «Intesifier»): los artistas y discos de nombre más parecido
     const parecidos = estado.q && !estado.milista ? parecidosA(estado.q) : [];
     // N9.4: el vacío ofrece una salida dentro del propio contenido (nada de texto seco): ver novedades o quitar filtros
@@ -405,7 +405,7 @@ function pintarVista() {
   }
   let html = "";
   if (estado.artista) { pintarArtista(lista, main); return; }
-  if (estado.orden === "mejor") { pintarMejores(lista, main); return; }
+  if (estado.orden === "mejor") { pintarMeses(); pintarRanking(lista, main); return; }
   if (estado.orden === "calendario") { pintarCalendario(lista, main); return; }
   if (VISTA === "tabla" && !estado.milista) { pintarTabla(lista, main); return; }
   if (estado.orden === "fecha" && !estado.milista && porDias()) { pintarPorDias(lista, main); return; }

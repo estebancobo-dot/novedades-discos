@@ -159,12 +159,11 @@ function eventosVista() {
   $("#contenido").addEventListener("change", e => { const o = e.target.closest?.("[data-orden-vista]"); if (!o) return; pasoFiltro(); estado.orden = o.value; mostrar(); });
   $("#orden").onchange = e => { estado.orden = e.target.value; mostrar(); };
   // el año de «Lo mejor» está en su propia cabecera (W9)
-  $("#contenido").addEventListener("click", e => {          // X28: desplegar las listas de fin de año
-    const b = e.target.closest("#verListas"); if (b) mostrarListasAnuales(b.dataset.anio);
-    const tp = e.target.closest("[data-anio-listas]"); if (tp) mostrarListasAnuales(tp.dataset.anioListas);
+  document.addEventListener("click", e => { const l = e.target.closest("[data-ir-lista]"); if (l) irLista(l.dataset.irLista, l.dataset.anio || estado.anio); });      // N9.643: también desde un disco
+  $("#contenido").addEventListener("click", e => {
     const q = e.target.closest("[data-buscar]"); if (q) { nuevoPaso(); Object.assign(estado, sinFiltros(), { q: q.dataset.buscar, orden: "fecha", desde: "", hasta: "" }); mostrar(); }
   });
-  $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { pasoFiltro(); estado.anio = e.target.value; mostrar(); } });
+  $("#contenido").addEventListener("change", e => { if (e.target.id === "anio") { pasoFiltro(); estado.anio = e.target.value; estado.listaClase = ""; mostrar(); } });
   document.addEventListener("click", e => { if (e.target.closest("[data-reintentar-carga]")) reintentarCarga(); });      // N9.533: en el aviso fijo o dentro de una pantalla vacía
   $("#contenido").addEventListener("click", e => {       // N9.4: salida del estado vacío
     const b = e.target.closest("[data-vacio-salida]"); if (!b) return;
@@ -196,7 +195,7 @@ function eventosCabecera() {
   $("#cerrarBuscar").onclick = () => { $("#q").blur(); $(".cab").classList.remove("buscando"); };
   $("#q").addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== $("#q")) $(".cab").classList.remove("buscando"); }, 200));      // N9.598: en el móvil, la página del artista lleva la barra del disco; el buscador se abre aquí
   $("#volver").onclick = () => { if (PASOS > 0) return atras();
-    const de = paginaActual()?.[0] || ""; if (!/^(sub:|sello)/.test(de)) return irSeccion(NAV.sec || "novedades");      // quien llega por un enlace no tiene pasos: un género sube a Géneros y un sello a Sellos
+    const de = paginaActual()?.[0] || ""; if (de === "lista") return irSeccion("mejor", { orden: "mejor", periodo: "listas", anio: estado.anio }); if (!/^(sub:|sello)/.test(de)) return irSeccion(NAV.sec || "novedades");      // quien llega por un enlace no tiene pasos: un género sube a Géneros y un sello a Sellos
     irSeccion("explorar", { generos: de === "sello" ? "sellos" : "1" }); };
   $("#btnDest").onclick = () => { estado.destacados = !estado.destacados; mostrar(); };
 }

@@ -25,7 +25,7 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 ### Datos que pide (22-dic: 18.362 discos)
 - `data/inicio.json`: 1.497 discos, 133 KB comprimido (tope 150, X160). `inicio_resto.json`: el resto de los primeros meses.
 - `data/anio/<año>.json`, en un proceso aparte (Worker) y por trozos de 250 para no parar la pantalla. Solo se pide al llegar bajando o con un filtro que lo necesita.
-- `data/top/<año>-<familia>.json` (Lo mejor), `data/buscar/<trozo>.json`, `data/genero/<género>-<año>.json`, `data/mejores/<año>.json`, `data/listas/<año>.json`.
+- `data/top/<año>-<familia>.json` (Lo mejor), `data/buscar/<trozo>.json`, `data/genero/<género>-<año>.json`, `data/listas/<año>.json` (índice), `data/listas/<año>-<lista>.json` y `<año>-suma[-<familia>].json`.
 - `data/d/<id>.json`, unos 2 KB: la ficha entera con «Parecidos».
 - `data/artistas/<clave>.json` + `data/base.json`: abrir un artista directo no pide el índice (antes 1.956 KB, ahora unos 145).
 - También se publican `d/<id>.html` y `a/<clave>.html` (para compartir y buscadores), `sitemap.xml`, RSS y calendarios `.ics`.
@@ -41,7 +41,7 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
   Filtros, leyenda y foto ampliada son capas (`abrirCapa`): atrás las cierra. Todo sobrevive a recargar (`sessionStorage`, `nd:nav`). Sin fundidos: el cambio es en un fotograma. Lo prueba `paseo.spec.cjs`: paseos largos al azar, siempre los mismos; antes fallaban 18 de 71 vueltas.
 - **Novedades**: el disco de la semana a todo el ancho y, en filas que se deslizan, tus artistas, esta semana, mejores notas del mes, imprescindibles, poco conocidos, a seguir, sellos, próximos y semanas anteriores.
   Con filtros: por meses, o por días si el tramo es de 31 días o menos, en tandas de 30. Tres vistas: rejilla, lista y tabla (100 filas por tanda; en móvil, fila de dos líneas).
-- **Lo mejor**: año (100), mes (50) y semana (20), un disco por artista. Nota = (nota × n + 7 × 2) / (n + 2), para que una sola reseña no gane. La semana y el mes abren en el último periodo con reseñas.
+- **Lo mejor**: año (100), mes (50) y semana (20), un disco por artista. Nota = (nota × n + 7 × 2) / (n + 2), para que una sola reseña no gane. La semana y el mes abren en el último periodo con reseñas. **Listas** (N9.643): la suma de todas las del año y, debajo, cada una por su clase (`data/listas_fin_de_anio.yaml`); con un género arriba, su suma y sus listas. Cada lista es una página: los discos nuestros con portada y los demás en filas. AllMusic está cerrada a programas: de ella solo llega su lista general, por la recopilación.
   Debajo, las listas de cada medio y «tal día como hoy».
 - **Próximos**: calendario o los 30 más esperados. **Géneros**: lista con recuentos; abrir uno enseña todas las fechas sin bajar los años enteros.
 - **Mi música**: primero lo guardado (para escuchar, favoritos, escuchados) y detrás los artistas seguidos y sus otros discos; copia en fichero y pegar una lista de artistas.
@@ -409,16 +409,10 @@ hoja de Filtros de casi ocho pantallas: ahora están en Mi música. Un disco que
 
 | Situación | Qué hay hoy |
 |---|---|
-| Tiempo hasta que están **todas** las fotos a la vista, en cualquier pantalla | Nada con tope |
 | Página de artista: foto y portadas de la discografía | Que existan (:695; `publicada.cjs:123-127` tras 3,5 s) |
-| Mi música con discos guardados: tiempo y fotos | Que las fotos están pintadas (`listados`); el tiempo, no |
-| Calendario y próximos: tiempo y miniaturas | Que las fotos están pintadas (`listados`); el tiempo, no |
-| Año 2025 y listas de 2025: tiempo y fotos | N4.19 cambia de pestaña y mira nombres. En los datos de hoy, 5.460 de los 9.204 discos de 2025 (59 %) aún traen la foto de otra web, no copia propia |
-| Lo mejor, un género, resultados de búsqueda: fotos | Que las fotos están pintadas (`listados`); el tiempo, no |
 | Primera visita con móvil lento (1,6 Mbit/s) | `rendimiento.cjs` tras cada publicación (23-dic: 3,6 s; 302 KB nuestros) |
 | Recarga estando en un artista, una ficha, un filtro o Mi música | Que los datos siguen (C6, :2017), no el tiempo ni el salto |
 | Volver atrás con las fotos puestas | Nodos iguales, no fotos pintadas. fluidez mira destellos al volver, sin red frenada |
-| Segunda visita con la caché de la web (service worker) | `sw.cjs`, que está rota y no la lanza nadie. `publicada.cjs:94` la activa en la recarga, pero no mira la caché de fotos |
 | Fotos que fallan a medias o tardan 5 s | X163 prueba la foto rota; ninguna una foto lenta |
 | Aviso de datos viejos, novedades de tus artistas, importar artistas (`site/js/09-novedades-artistas.js`) | Solo `novedades_artistas.cjs`, que no lanza nadie |
 | iPhone (WebKit): rapidez | Solo informa, sin procesador ni red frenados (`fluidez.cjs:287`); el aspecto y los caminos sí se exigen |

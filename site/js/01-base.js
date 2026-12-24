@@ -87,7 +87,7 @@ const sigoAlgo = () => misArtistas().size > 0 || Object.keys(SELLOS_SEGUIDOS).le
 const esMio = d => misArtistas().has(normArtista(d)) || sigueSello(d.sello);
 // N9.484: todos los filtros a cero, en un solo sitio. Antes cada botón borraba su propia lista a mano y a cada uno se le olvidaba alguno (Géneros, país, medio…)
 const sinFiltros = () => ({ familia: "todas", subs: new Set(), sello: "", q: "", destacados: false, notaMin: 0, conResenas: false, misArtistas: false, pais: "", medio: "",
-  generos: false, artista: "", tandas: 1 });
+  generos: false, artista: "", lista: "", listaClase: "", tandas: 1 });
 const fechasRecientes = () => ({ desde: restarMeses(HOY, 5), hasta: "" });
 // D1: la página del artista (todos sus discos, sin límite de fechas)
 // Las partes de un disco o de un artista (N9.598; N9.639, mensaje 545): pestañas que se quedan arriba al bajar, marcan en cuál se está y llevan a ella. No esconden nada: todo sigue
@@ -167,7 +167,7 @@ function mostrar(sitio) { NAV.sitio = sitio?.y ? sitio : { y: 0 }; estado.tandas
 let SUSTITUYE_PASO = false;
 function nuevoPaso() { apuntarSitio(); clearTimeout(TEMP_Q); ESCRIBIENDO = false; NAV.sitio = null; NAV.nuevo = true; }      // el paso se escribe con su dirección, en escribirURL()
 function escribirURL() {
-  if (!paginaActual()) NAV.sec = seccionActual(); else NAV.sec ||= estado.artista || estado.q ? "novedades" : "explorar";      // de qué sección cuelga lo que se ve
+  if (!paginaActual()) NAV.sec = seccionActual(); else NAV.sec ||= estado.lista ? "mejor" : estado.artista || estado.q ? "novedades" : "explorar";      // de qué sección cuelga lo que se ve
   if (VOLVIENDO_CAPA || VOLVIENDO) return;      // se está volviendo: se escribe al llegar (popstate)
   const url = urlEstado(), extra = NAV.busca ? { busca: true } : {}; NAV.busca = false;
   if (!NAV.nuevo) { history.replaceState({ ...history.state, ...estadoPaso(extra) }, "", url + location.hash); return; }
@@ -216,9 +216,12 @@ function irSeccion(s, cambios) {
   if (s === "mejor" && !DATOS.mejores?.[estado.anio]) estado.anio = anioPorDefecto();
   mostrar(lista?.sitio);
 }
+// N9.643: las listas de fin de año, dentro de «Lo mejor»: la elegida, o las de un año del que solo hay listas
+const enListas = () => seccionActual() === "mejor" && !estado.artista && (estado.periodo === "listas" || DATOS.mejores?.[estado.anio]?.tipo === "listas");
 // Lo que se abre como una página, con «←» y su nombre en la cabecera: un artista, un género, un sello y, en el móvil, una búsqueda (N9.613, N9.616)
 function paginaActual() {
   if (estado.artista) return ["artista", estado.artista];
+  if (estado.lista && enListas()) return ["lista", tituloLista()];
   if (estado.generos || estado.milista || estado.orden === "mejor" || estado.orden === "calendario") return null;
   if (estado.q) return EN_MOVIL.matches ? ["q", `«${estado.q}»`] : null;
   if (estado.familia !== "todas") return null;
@@ -233,7 +236,7 @@ function pintarSecciones() {
   // el artista es una página: barra con «←» y su nombre en lugar de familias, fechas y filtros aplicados (X4)
   const pagina = !!estado.artista, titulo = tituloPagina();      // N9.616: los índices y un sello también son páginas, y no tenían «←»
   $("#paginaBarra").hidden = !titulo;
-  $("#abrirFiltros").hidden = !!titulo || !!estado.generos; $("#filtrosPagina").hidden = pagina;          // en la página del artista los filtros no hacen nada
+  $("#abrirFiltros").hidden = !!titulo || !!estado.generos || enListas(); $("#filtrosPagina").hidden = pagina || enListas();          // en la página del artista los filtros no hacen nada
   $("#familias").hidden = !!titulo || !!estado.generos || (s === "mia" && !Object.keys(MI_LISTA).length); if (titulo) $("#rapidos").hidden = true;
   if (titulo) $("#tituloPagina").textContent = titulo;
   if (document.activeElement !== $("#q")) $(".cab").classList.remove("buscando");      // mientras se escribe, el campo sigue abierto

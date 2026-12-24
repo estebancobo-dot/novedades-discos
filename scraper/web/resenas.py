@@ -130,14 +130,6 @@ def _clave_disco(artista: str, titulo: str) -> tuple:
     return tuple(re.sub(r"\W", "", normalizar(x or "")) for x in (artista, titulo))
 
 
-def listas_con_foto(por_lista: list[dict], indice: list[dict]) -> list[dict]:
-    """N9.557: cada disco de una lista de fin de año que está en la web lleva también su id y su portada ([artista, título, id, portada]); los demás se quedan como estaban."""
-    nuestros = {_clave_disco(x["artista"], x["titulo"]): x for x in indice if x.get("portada")}
-    for li in por_lista:
-        li["d"] = [[*d[:2], x["id"], x["portada"]] if (x := nuestros.get(_clave_disco(*d[:2]))) else d for d in li["d"]]
-    return por_lista
-
-
 def listas_por_medio(entradas: dict) -> list[dict]:
     """X28: de «disco → listas en las que sale» a «lista → discos»: [{"n": nombre, "d": [[artista, título], …]}], las más largas primero.
     N4.7: si la fuente da el puesto de todos sus discos, la lista sale en ese orden y lleva "o": 1 (los números son reales);

@@ -115,7 +115,7 @@ function lineaTiempo(a) {
   return `<figure class="a-linea" data-seccion="a-linea"><figcaption>${t("artista.linea")}</figcaption>
     <div class="a-barras" role="img" aria-label="${esc(t("artista.linea_alt", { desde: d, hasta: h, n: max, anio: pico }))}">${barras.join("")}</div></figure>`;
 }
-// Un disco de la discografía: con su portada, su año y, si es nuestro, su nota. El que no es nuestro lleva a MusicBrainz (↗): de él solo se sabe el título, el tipo y el año
+// Un disco de la discografía: con su portada, su año y, si es nuestro, su nota. El que no es nuestro lleva a MusicBrainz (con una flecha): de él solo se sabe el título, el tipo y el año
 function discoDe(x) {
   const d = x.id ? POR_ID[x.id] : null;
   // N9.554: la portada de un disco que no es nuestro se pide a Cover Art Archive al acercarse a ella (N9.531)
@@ -221,6 +221,12 @@ const OTRAS_WEBS = [["AllMusic", q => `https://www.allmusic.com/search/artists/$
   ["Album of the Year", q => `https://www.albumoftheyear.org/search/artists/?q=${enc(q)}`], ["Last.fm", q => `https://www.last.fm/search/artists?q=${enc(q)}`]];
 const otrasWebs = (nombre, dz) => `<details class="a-otras" data-seccion="a-otras"><summary>${t("artista.otras_webs")}</summary><p class="aviso">${t("artista.otras_tip")}</p>
   <p class="a-enlaces">${dz && dz.id ? `<a class="a-enl" data-enlace="deezer" href="https://www.deezer.com/artist/${enc(dz.id)}" target="_blank" rel="noopener">${t("artista.en_deezer")}</a>` : ""}${OTRAS_WEBS.map(([n, f]) => `<a class="a-enl a-busca" data-enlace="${esc(n)}" href="${esc(f(nombre))}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</p></details>`;
+function trasLaFoto(main) {
+  const img = $(".a-foto img", main), ya = () => { delete main.dataset.esperaFoto; removeEventListener("scroll", ya); };
+  if (!img || (img.complete && img.naturalWidth)) return ya();
+  for (const e of ["load", "error"]) img.addEventListener(e, ya, { once: true });
+  addEventListener("scroll", ya, { passive: true, once: true }); setTimeout(ya, 2500);
+}
 function pintarArtista(lista, main) {
   const ds = [...lista].sort((a, b) => b.fecha.localeCompare(a.fecha));
   const nombre = ds[0]?.artista || estado.artista;
@@ -235,6 +241,7 @@ function pintarArtista(lista, main) {
   const sellos = [...new Set(ds.map(d => d.sello).filter(Boolean))].slice(0, 3);
   const dzA = homonimos.length === 1 ? homonimos[0].dz : null;       // N9.35: artista de Deezer (seguidores y reproductor)
   const unico = homonimos.length === 1 ? homonimos[0] : null;
+  const suFoto = dzA && dzA.foto !== ""; if (suFoto) PRIORITARIAS = 0;
   const falloFicha = cargada && info === null;       // N9.99: el fichero no llegó (sin red): no es «sin MusicBrainz»
   const sinDisc = cargada && !falloFicha && !homonimos.some(a => (a.discografia || []).length);      // N9.88 (A3): sin discografía que enseñar
   const sinMbid = sinDisc && !homonimos.length;       // N9.478: «no está identificado» solo si de verdad no lo está
@@ -278,8 +285,10 @@ function pintarArtista(lista, main) {
     if (unico) html += fichaArtista(unico);
   }
   html += parecidos() + (cargada ? parte("a-datos", t("artista.en_datos"), resumenArtista(ds, unico)) : "")
-    + parte("a-fuentes", t("ficha.fuentes"), otrasWebs(nombre, dzA) + (unico || homonimos.length ? `<p class="aviso">${t("artista.fuentes_txt")}</p>` : "") + enlacesArtista(unico, avisar));      // al final, como el «Submit corrections» de AllMusic (N9.567)
-  main.innerHTML = html; pintarMeses();
+    + parte("a-fuentes", t("ficha.fuentes"), otrasWebs(nombre, dzA) + (homonimos.length || info?.parecidos?.length ? `<p class="aviso">${t("artista.fuentes_txt")}</p>` : "") + enlacesArtista(unico, avisar));      // al final, como el «Submit corrections» de AllMusic (N9.567)
+  // N9.641: la foto del artista llena la primera pantalla; las portadas de más abajo se piden cuando ya está (o al mover la página). Juntas, con mala conexión, la retrasaban casi un segundo
+  if (suFoto) main.dataset.esperaFoto = "";
+  main.innerHTML = html; pintarMeses(); if (suFoto) trasLaFoto(main);
   ponerSaltos(main, homonimos.length > 1 ? [] : [["[data-seccion=artista-discos]", t("artista.en_cara_a")], ["[data-seccion^=disco-]", t("artista.discografia")], ["[data-seccion=a-canciones]", t("ficha.canciones")], ["[data-seccion=a-bio]", t(unico?.bio ? "salto.bio" : "artista.sobre")],
     ["[data-seccion=a-miembros]", t("artista.miembros")], ["[data-seccion=a-parecidos]", t("salto.parecidos")]]);
   if (cargada) anunciar(main.querySelector(".vacio-disco") ? main.querySelector(".vacio-disco").textContent.trim() : t("artista.n_cara_a", { n: ds.length }) + (estado.discoQ || estado.discoTipo ? " · " + [...main.querySelectorAll("[data-disco-n]")].map(e => e.textContent).join(" + ") : ""));

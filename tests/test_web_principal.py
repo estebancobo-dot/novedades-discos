@@ -32,7 +32,7 @@ def web(raiz_temporal, monkeypatch, capsys):
     """web(discos, …) genera la web en una carpeta vacía y devuelve una función que lee cualquiera de sus ficheros JSON."""
     (raiz_temporal / "data").mkdir()
     (raiz_temporal / "site").mkdir()
-    for f in ("clasificacion", "sellos"):
+    for f in ("clasificacion", "sellos", "listas_fin_de_anio"):
         shutil.copy(os.path.join(AQUI, f"data/{f}.yaml"), raiz_temporal / "data")
     shutil.copy(os.path.join(AQUI, "site/index.html"), raiz_temporal / "site")
     monkeypatch.setattr("sys.argv", ["web"])
@@ -93,8 +93,7 @@ def test_la_cabecera_de_la_web(web):
         "rock": {"nombre": "Rock", "corto": "Rock", "grupos": [{"nombre": "Duro", "i18n": {"en": {"nombre": "Hard"}}, "subs": [sub("aor", "AOR", "rock"), sub("sin-nombre", "sin-nombre", "rock")]},
                                                                {"nombre": "De otras familias", "otras": True, "subs": [ht]}]}}
     assert x["mejores"] == {"2023": {"tipo": "listas", "n_listas": 2}} and x["cifras"] == {"fuentes": 1, "listas": 2} and x["ponderacion"] == {"media": 7.0, "peso": 2.0} and x["actualizado"] == "2026-12-23"
-    assert [e["artista"] for e in w("mejores/2023")] == ["Z", "a", "X"]                          # más listas primero; a igualdad, por nombre sin contar mayúsculas
-    assert [y["n"] for y in w("listas/2023")] == ["NME", "Uncut"] and not (w.raiz / "site/data/listas/2022.json").exists()
+    assert {y["m"] for y in w("listas/2023")["l"]} == {"NME", "Uncut"} and not (w.raiz / "site/data/listas/2022.json").exists()
     assert (x["imprescindible"], x["under_radar"], x["ranking_max"]) == ({"nota": 8.0, "resenas": 3}, {"resenas": 2, "fama_max": 31, "max": 8}, {"anio": 100, "mes": 50, "semana": 20})
     assert (x["mi_musica_artistas"], x["resenas_visibles"], x["variantes_propias"], x["hosts_imagen"], x["puesto_en_detalle"], x["top_por_anio"]) == (60, 6, False, ["ok.test"], True, True) and "medios" not in x
     assert x["caras"] == {"honky-tonk": "https://ok.test/a2.jpg", "aor": "https://ok.test/d.jpg"} and x["buscar"]["canciones"] == 1 and x["cuentas"]["f-rock"] == {"2024": 1, "2026": 1, "2027": 1}
@@ -123,9 +122,9 @@ def test_lo_mejor_del_ano_sale_de_nuestros_discos_si_hay_veinte(web):
     muchos = lambda n, **k: [d(f"{n}-{i}", "2025-05-01", f"Artista {i}", notas=(6,), **k) for i in range(n)]
     listas = {"2025": {str(i): {"artista": f"A{i:03}", "titulo": "T", "listas": ["NME"]} for i in range(160)}}
     w = web(muchos(19), listas=listas)
-    assert w("discos")["mejores"] == {"2025": {"tipo": "listas", "n_listas": 1}} and len(w("mejores/2025")) == 150 and not list((w.raiz / "site/data/top").iterdir())
+    assert w("discos")["mejores"] == {"2025": {"tipo": "listas", "n_listas": 1}} and (len(w("listas/2025-nme")["d"]), w("listas/2025")["l"][0]["n"]) == (160, 160) and not list((w.raiz / "site/data/top").iterdir())
     w = web(muchos(20), {"ranking_max": {"anio": 20}}, listas=listas)
-    assert w("discos")["mejores"] == {"2025": {"tipo": "discos", "n_listas": 1}} and not (w.raiz / "site/data/mejores/2025.json").exists() and len(w("top/2025-todas")) == 20 and w("top/2025-rock") == []
+    assert w("discos")["mejores"] == {"2025": {"tipo": "discos", "n_listas": 1}} and len(w("top/2025-todas")) == 20 and w("top/2025-rock") == []
     w = web(muchos(20), {"ranking_max": {"anio": 21}})
     assert w("discos")["mejores"]["2025"] == {"tipo": "discos", "corto": True, "n_listas": 1}
 

@@ -46,13 +46,10 @@ test('una foto que Deezer ha retirado no tapa la portada de la ficha', async ({ 
   }
 });
 
-test('listas del año: cada disco con su hueco para la foto', async ({ page, datos }) => {
-  await preparar(page); await abrir(page, 'mejor', datos);
-  await page.locator('#verListas').click(); await page.locator('.lista-anual summary').first().click();
-  const filas = page.locator('.lista-anual[open] li'); await expect(filas.first()).toBeVisible();
-  const m = await filas.evaluateAll(f => ({ n: f.length, hueco: f.filter(x => x.querySelector('.portada')).length, foto: f.filter(x => x.querySelector('.portada img')).length }));
-  expect.soft(m.hueco, 'discos con sitio para la foto').toBe(m.n);
-  expect.soft(m.foto, `con foto, de ${m.n}`).toBeGreaterThanOrEqual(m.n / 3);
+test('una lista del año: sus discos con foto y, aparte, los que no están en la web', async ({ page, datos }) => {
+  await preparar(page); await abrir(page, 'lista', datos);
+  const m = await page.evaluate(() => { const l = pedirLista(`${estado.anio}-${estado.lista}`), c = [...document.querySelectorAll('#discosLista .tarjeta')]; return { n: c.length, foto: c.filter(x => x.querySelector('.portada img')).length, fuera: document.querySelectorAll('.lista-fuera li').length, son: l.d.length - l.h }; });
+  expect.soft(m.foto, `con foto, de ${m.n}`).toBeGreaterThanOrEqual(m.n * .9); expect.soft(m.fuera, 'los que no están, en su parte').toBe(m.son);
   expect.soft(await sinDesborde(page), 'nada se sale a lo ancho').toBeLessThanOrEqual(0);
 });
 

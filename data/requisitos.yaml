@@ -1220,7 +1220,7 @@ requisitos:
   comprobaciones:
   - web:X27
 - id: X28
-  texto: 'Los listados anuales completos de la web de listados (cada lista con su medio y sus discos, de 2019 a hoy) se pueden consultar en «Lo mejor»'
+  texto: 'Los listados anuales completos de la web de listados (cada lista con su medio y sus discos, de 2019 a hoy) se pueden consultar en «Lo mejor», en su pestaña «Listas»: la suma de todas y cada una en su clase (de un género, revistas, críticos, premios), abierta como una página con todos sus discos (mensaje 547)'
   origen: data/peticiones.yaml (Q084)
   capa: web
   comprobaciones:
