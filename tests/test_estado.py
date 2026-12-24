@@ -166,6 +166,7 @@ def test_se_escribe_con_los_datos_de_disco_y_un_fallo_no_para_el_proceso(tmp_pat
     (tmp_path / "data/validacion.json").write_text(json.dumps({"fecha": "f"}))
     (tmp_path / "data/estado_pipeline.json").write_text(json.dumps({"modo": "m"}))
     (tmp_path / "data/config.yaml").write_text("rutas: {a: b}")
+    (tmp_path / "data/respuestas.yaml").write_text("sin_jerga: {en_claro: {json: datos}}")
     assert estado.escribir() == "TEXTO ñ" and (tmp_path / "docs/estado.md").read_text(encoding="utf-8") == "TEXTO ñ"
     val, pipe, abiertas, fases, ahora, fuentes, cuentas, cambiados = vistos[-1]
     assert (val, pipe, abiertas, cuentas, cambiados) == ({"fecha": "f"}, {"modo": "m"}, ["abiertas", ["todas"]], ["cuentas", ["todas"]], (["x"], 7))
@@ -175,3 +176,17 @@ def test_se_escribe_con_los_datos_de_disco_y_un_fallo_no_para_el_proceso(tmp_pat
     assert vistos[-1][5] is None and vistos[0][:2] == ({}, None)
     estado.escribir_sin_fallar()
     assert capsys.readouterr().out == ""
+
+
+def test_los_titulos_de_tareas_se_citan_sin_palabras_tecnicas():
+    """M5 llevaba cuatro validaciones en rojo: docs/estado.md copia títulos de tareas con «workflow», «json»…"""
+    import re
+
+    import yaml
+
+    from scraper import estado
+    r = yaml.safe_load(open("data/respuestas.yaml", encoding="utf-8"))["sin_jerga"]
+    assert set(r["prohibidas"]) == set(r["en_claro"])
+    t = estado.en_claro("- N1: Workflow y JSON (`data/tareas.yaml`), subworkflows\n- Q001: quiero un workflow", r["en_claro"]).split("\n")
+    assert t[1] == "- Q001: quiero un workflow" and "`data/tareas`" in t[0] and "subworkflows" in t[0]
+    assert not [w for w in r["prohibidas"] if re.search(r"(?<![\w-])" + re.escape(w) + r"(?![\w-])", t[0].lower())]

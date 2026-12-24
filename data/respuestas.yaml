@@ -12,3 +12,5 @@ plan: {doc: docs/tareas.md, contiene: ["Se comprueba"], commits_de_fase_min: 5}
 sin_jerga:
   docs: [docs/estado.md]
   prohibidas: [commit, workflow, merge, "pull request", json, yaml, pipeline, token, cron, branch, push, deploy, endpoint]
+  # docs/estado.md cita títulos de tareas, que son técnicos: al citarlos se cambian estas palabras (scraper/estado.py)
+  en_claro: {commit: guardado, workflow: proceso de GitHub, merge: unión, "pull request": propuesta de cambio, json: de datos, yaml: de ajustes, pipeline: la carga, token: clave, cron: horario, branch: rama, push: subida, deploy: publicación, endpoint: dirección}

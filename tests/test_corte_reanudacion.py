@@ -45,6 +45,8 @@ for u in range(%(n)d):
     time.sleep(0.08)
     with candado:
         cache[k] = u * 7
+    with open(os.environ["REGISTRO"] + ".hechas", "a") as f:
+        f.write(k + "\\n")                       # la que estaba a medias al cortar no está aquí
     if u %% 3 == 2:                               # guardado propio periódico, como las fases reales
         with candado:
             guardar_json(ruta, dict(cache), ensure_ascii=False, indent=0, sort_keys=True)
@@ -156,10 +158,6 @@ def referencia(tmp_path_factory):
     return _hash_final(trabajo), len(registro.read_text().split())
 
 
-def _unidad(objetivo):
-    return objetivo[5:].replace(" ", ":")
-
-
 @pytest.mark.parametrize("senal", ["SIGTERM", "SIGKILL"])
 def test_cortar_en_cada_fase_y_reanudar_da_lo_mismo_sin_repetir_trabajo(tmp_path, referencia, senal):
     hash_ref, n_ref = referencia
@@ -168,6 +166,8 @@ def test_cortar_en_cada_fase_y_reanudar_da_lo_mismo_sin_repetir_trabajo(tmp_path
     trabajo = _clonar(remoto, tmp_path / "w")
     registro = tmp_path / "registro.txt"
     registro.write_text("")
+    hechas = tmp_path / "registro.txt.hechas"
+    hechas.write_text("")
     repetidas, perdidas, cortes = [], [], 0
     for i, fase in enumerate(FASES):
         punto = PUNTOS[(i + (senal == "SIGKILL")) % 3]
@@ -194,10 +194,12 @@ def test_cortar_en_cada_fase_y_reanudar_da_lo_mismo_sin_repetir_trabajo(tmp_path
         cortes += 1
         if senal == "SIGTERM":                           # con la parada ordenada, lo hecho hasta la señal queda en git
             subidas = _recuperadas(_clonar(remoto, tmp_path / "comprobar"))
-            perdidas += [k for k in pedidas if k.startswith(f"{fase}:") and k not in subidas and k != _unidad(objetivo)]
+            # 24-dic: se perdonaba solo la unidad del corte; con la máquina lenta el corte caía en la siguiente, a medias, y salía como perdida
+            perdidas += [k for k in hechas.read_text().split() if k.startswith(f"{fase}:") and k not in subidas]
         trabajo = _clonar(remoto, trabajo)               # el contenedor «muere»: solo queda lo subido a git
     _correr_hasta_el_final(trabajo, registro, remoto)
     assert cortes >= len(FASES) - 1, f"solo se cortó {cortes} veces"
     assert not repetidas, f"unidades ya recuperadas que se piden otra vez: {repetidas[:10]}"
+    assert len(hechas.read_text().split()) >= UNIDADES * len(FASES)
     assert not perdidas, f"con SIGTERM se perdió trabajo hecho: {perdidas[:10]}"
     assert _hash_final(trabajo) == hash_ref

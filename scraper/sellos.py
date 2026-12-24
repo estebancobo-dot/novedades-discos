@@ -191,7 +191,8 @@ def volcado(nav: Navegador):
 def dueno(f: dict, fin: list[str], oficiales=(), texto: str = "", minimo: int = 2) -> str | None:
     """De quién es, o None si no está claro. Manda Wikidata (`oficiales`); si da varios, el que nombra el texto o el que también dice MusicBrainz.
     Sin Wikidata, el de MusicBrainz (o, si no dice dueño, la casa que lo usa como marca) solo si es uno y tiene `minimo` sellos o lo nombra el texto: allí hay anotaciones
-    sueltas (24-dic: Warner Records salía como de «Recordcore»)."""
+    sueltas (24-dic: Warner Records salía como de «Recordcore»). Si el texto lo llama independiente, MusicBrainz solo vale si el texto nombra a ese dueño
+    (Fat Possum → Epitaph), y «independiente de X» descarta a X aunque lo diga Wikidata (Planet Mu → Virgin)."""
     propio, texto = clave_sello(f.get("nombre") or "", fin), texto.casefold()
 
     def ajeno(n: str) -> bool:      # no es el mismo sello ni su sociedad («Relapse Records, Inc.»)
@@ -202,8 +203,10 @@ def dueno(f: dict, fin: list[str], oficiales=(), texto: str = "", minimo: int = 
     mb = {clave_sello(s["n"], fin): s for s in directos + suben if ajeno(s["n"])} or {clave_sello(s["n"], fin): s for s in casas if ajeno(s["n"])}
     wd = {clave_sello(n, fin): n for n in oficiales if clave_sello(n, fin) not in ("", propio)}      # aquí «Warner Music Group» no es «Warner Records» con otro nombre
     if not wd:
-        wd = {k: s["n"] for k, s in mb.items() if (f.get("_cuantos") or {}).get(s["id"], 0) >= minimo or s["n"].casefold() in texto}
+        libre = "independent" in texto
+        wd = {k: s["n"] for k, s in mb.items() if (not libre and (f.get("_cuantos") or {}).get(s["id"], 0) >= minimo) or s["n"].casefold() in texto}
         wd = {k: n for k, n in wd.items() if not any(k != o and k.startswith(o) for o in wd)}      # «Concord» y «Concord Music Group»: la misma casa
+    wd = {k: n for k, n in wd.items() if not re.search(r"independent(?:ly)? (?:of|from) (?:the )?" + re.escape(n.casefold().split()[0]) + r"(?!\w)", texto)}
     for criba in (lambda k: True, lambda k: wd[k].casefold() in texto, lambda k: k in mb):
         quedan = [k for k in wd if criba(k)]
         if len(quedan) == 1:
