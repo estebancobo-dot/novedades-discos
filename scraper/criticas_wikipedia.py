@@ -245,7 +245,7 @@ def leer_por_lotes(nav, api: dict, titulos: list[str], bloqueo: list[str]) -> di
             continue
         textos = textos_de_lote(r.texto, grupo) if r.estado == 200 else {}
         if not textos:
-            perdidos, motivos = perdidos + len(grupo), motivos | {ocupada(r.texto) or f"HTTP {r.estado}"}
+            perdidos, motivos = perdidos + len(grupo), motivos | {ocupada(r.texto) or f"HTTP {r.estado}: {r.texto[:160]}"}
         out.update(textos)
     if perdidos:
         print(f"!! críticas de Wikipedia: {perdidos} artículos sin leer ({', '.join(sorted(motivos))}); quedan para la próxima carga.", flush=True)

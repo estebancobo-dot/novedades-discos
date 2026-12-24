@@ -1,5 +1,4 @@
 """referencias: red caída y página vacía no tumban la fase ni salen «ok»."""
-import requests
 
 from scraper import referencias
 
@@ -18,7 +17,7 @@ REF = {"url": "http://x/", "paginas": 1, "enlace": r"/m/(?P<titulo>[a-z]+)/(?P<a
 
 
 def test_red_caida():
-    items, est = referencias.leer_referencia(_Nav(requests.ConnectionError()), REF)
+    items, est = referencias.leer_referencia(_Nav(ConnectionError("x.org: Timeout")), REF)
     assert items == [] and "error de red" in est
 
 
@@ -45,7 +44,7 @@ def test_listenbrainz_como_segunda_referencia():
     items, est = referencias.leer_referencia(N(), {"tipo": "listenbrainz", "minimo_items": 1})
     assert est == "ok" and [i["titulo"] for i in items] == ["T"]
     class Caida:
-        def get(self, url, acepta=None): raise requests.ConnectionError()
+        def get(self, url, acepta=None): raise ConnectionError("x.org: Timeout")
     assert "error de red" in referencias.leer_referencia(Caida(), {"tipo": "listenbrainz"})[1]
 
 
@@ -126,7 +125,7 @@ def test_se_leen_todas_las_paginas_de_cada_ano_sin_repetir_discos():
 def test_si_una_pagina_falla_se_conserva_lo_leido_y_se_dice_por_que():
     from scraper.http import Bloqueado, Prohibido
     ref = {**REF, "paginas": 3, "pagina": "p{n}"}
-    for fallo, texto in ((requests.Timeout(), "error de red en la página 2: Timeout"), (Bloqueado("captcha"), "bloqueada: captcha"), (Prohibido("no"), "robots.txt no lo permite: no"),
+    for fallo, texto in ((ConnectionError("x.org: Timeout"), "error de red en la página 2: x.org: Timeout"), (Bloqueado("captcha"), "bloqueada: captcha"), (Prohibido("no"), "robots.txt no lo permite: no"),
                          (503, "HTTP 503 en la página 2")):
         nav = _Paginas({"http://x/": "/m/a/b/", "http://x/p2": fallo})
         items, est = referencias.leer_referencia(nav, ref)
@@ -147,7 +146,8 @@ def test_listenbrainz_solo_albumes_con_etiqueta_una_vez_y_sin_recopilatorios():
     assert nav.pedidas == [(url, {"acepta": "application/json"})] and est == "ok"
     assert items == [{"artista": "A", "titulo": "T", "clave": ["a", "t"], "url": url}, {"artista": "E", "titulo": "V", "clave": ["e", "v"], "url": url}]
     assert referencias.leer_listenbrainz(nav, {**ref, "minimo_items": 3}, hoy)[1] == "aviso: solo 2 discos (mínimo 3); ¿cambió el formato?"
-    for fallo, texto in ((requests.Timeout(), "error de red: Timeout"), (Bloqueado("429"), "bloqueada: 429"), (Prohibido("no"), "robots.txt no lo permite: no"), (500, "HTTP 500")):
+    for fallo, texto in ((ConnectionError("x.org: Timeout"), "error de red: x.org: Timeout"), (Bloqueado("429"), "bloqueada: 429"), (Prohibido("no"), "robots.txt no lo permite: no"), (500, "HTTP 500"),
+                         ("<html>", "error: 200 sin datos ('<html>')")):
         assert referencias.leer_listenbrainz(_Paginas({url: fallo}), ref, hoy) == ([], texto)
     assert referencias.leer_listenbrainz(_Paginas({url.replace("days=7", "days=28"): '{"payload": null}'}), {"tipo": "listenbrainz"}, hoy) == ([], "ok")
 

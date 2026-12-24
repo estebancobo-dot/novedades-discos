@@ -131,10 +131,13 @@ class _Adaptador(HTTPAdapter):
             t0, r, error = time.time(), None, None
             try:
                 r = self.enviar(request, **kw)
+                if not kw.get("stream"):
+                    r.content                             # se lee aquí: una conexión cortada a mitad de página también se reintenta
             except requests.RequestException as e:
                 error = e
             intento += 1
-            if error:
+            vacia = not error and not kw.get("stream") and request.method == "GET" and r.status_code == 200 and not r.content
+            if error or vacia:                            # un «200» sin nada dentro es un tropiezo del sitio: se pide otra vez
                 nav._contar(host, "intentos_sin_respuesta")
                 quedan, seg = nav.p["reintentos_red"], nav._retroceso(nav.p["espera_red_seg"], intento)
             else:
@@ -153,15 +156,15 @@ class _Adaptador(HTTPAdapter):
                     quedan = nav.p["reintentos_503" if "musicbrainz.org" in host else "reintentos_5xx"]
                     seg = max(pide, nav._retroceso(nav.p["espera_503_seg"], intento))
             if intento > quedan or esperado + seg > nav.p["espera_total_max_seg"]:
-                if error or r.status_code != 429:
+                if error or vacia or r.status_code != 429:
                     nav._fallo(host)
-                if error:
-                    raise ConnectionError(f"{host}: {type(error).__name__}") from error
+                if error or vacia:
+                    raise ConnectionError(f"{host}: {type(error).__name__ if error else 'contesta 200 sin contenido'}") from error
                 return r
             if r is not None:
                 r.close()
             esperado += seg
-            nav._descansar(host, seg, todos=error is None)
+            nav._descansar(host, seg, todos=not (error or vacia))
 
 
 class Navegador:

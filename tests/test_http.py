@@ -1,4 +1,5 @@
 """Cliente HTTP educado: bloqueos, 429/503, ritmo con varios hilos, caché y escritura atómica."""
+import http.server
 import json
 import os
 import threading
@@ -335,3 +336,37 @@ def test_la_misma_pagina_pedida_con_otras_cabeceras_es_la_misma_copia(nav):
     red = Red(nav, lambda p: (200, "x", {"Vary": "Accept, User-Agent, Cookie"}))
     nav.get("https://web.example/v", acepta="application/json")
     assert nav.get("https://web.example/v").desde_cache and red.llamadas == 1
+
+
+@pytest.mark.parametrize("guardar", [True, False])
+@pytest.mark.parametrize("fallo, insiste", [("cortada", True), ("muda", True), ("vacia", True), ("siempre_vacia", False)])
+def test_una_pagina_cortada_muda_o_vacia_se_vuelve_a_pedir(tmp_path, monkeypatch, fallo, insiste, guardar):
+    """24-dic: con un servidor de verdad (la red simulada no enseña un corte a mitad de página). La pieza antigua reintentaba los cortes y la nueva, al principio, no."""
+    pedidas = []
+
+    class Sitio(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            pedidas.append(self.path)
+            falla = len(pedidas) == 1 or fallo == "siempre_vacia"
+            if falla and fallo == "muda":                 # cierra sin contestar
+                return
+            self.send_response(200)
+            self.send_header("Content-Length", "5000" if falla and fallo == "cortada" else "0" if falla else "4")
+            self.end_headers()
+            self.wfile.write(b"" if falla and fallo != "cortada" else b"bien")
+
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1")
+    monkeypatch.setenv("no_proxy", "127.0.0.1")
+    with http.server.ThreadingHTTPServer(("127.0.0.1", 0), Sitio) as s:
+        threading.Thread(target=s.serve_forever, daemon=True).start()
+        nav, url = navegador(tmp_path, espera_red_seg=0.01), "http" + f"://127.0.0.1:{s.server_port}/x"
+        if insiste:
+            assert nav.get(url, guardar=guardar).texto == "bien" and len(pedidas) == 2
+        else:
+            with pytest.raises(ConnectionError, match="sin contenido"):
+                nav.get(url, guardar=guardar)
+            assert len(pedidas) == nav.p["reintentos_red"] + 1 and nav.registro_guardado(url) is None      # y nunca se guarda una página en blanco
+        s.shutdown()

@@ -12,8 +12,6 @@ import urllib.parse
 import re
 from collections import Counter
 
-import requests
-
 from . import candidatos_io
 from .clasificar import Taxonomia, cargar_mapeo
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
@@ -62,16 +60,20 @@ def leer_listenbrainz(nav: Navegador, ref: dict, hoy: dt.date | None = None) -> 
     url = f"{LB_FRESCOS}?release_date={hoy.isoformat()}&days={int(ref.get('dias', 28))}&past=true&future=false&sort=release_date"
     try:
         r = nav.get(url, acepta="application/json")
-    except requests.RequestException as e:
-        return [], f"error de red: {type(e).__name__}"
+    except ConnectionError as e:                 # lo que da `nav` al agotar sus reintentos; antes se esperaba el error de requests y un corte tumbaba la fase
+        return [], f"error de red: {e}"
     except Bloqueado as e:
         return [], f"bloqueada: {e}"
     except Prohibido as e:
         return [], f"robots.txt no lo permite: {e}"
     if r.estado != 200:
         return [], f"HTTP {r.estado}"
+    try:
+        lanzamientos = (json.loads(r.texto).get("payload") or {}).get("releases", [])
+    except ValueError:                           # contesta 200 con algo que no son datos (24-dic): se dice qué, y las demás referencias siguen
+        return [], f"error: 200 sin datos ({r.texto[:80]!r})"
     vistos, items = set(), []
-    for x in (json.loads(r.texto).get("payload") or {}).get("releases", []):
+    for x in lanzamientos:
         if (x.get("release_group_primary_type") or "").lower() != "album" or not x.get("release_tags"):
             continue
         a, t = x.get("artist_credit_name") or "", x.get("release_name") or ""
@@ -94,8 +96,8 @@ def leer_referencia(nav: Navegador, ref: dict, hoy: dt.date | None = None) -> tu
             url = base + (ref.get("pagina", "").format(n=n) if n > 1 else "")
             try:
                 r = nav.get(url)
-            except requests.RequestException as e:
-                return items, f"error de red en la página {n}: {type(e).__name__}"
+            except ConnectionError as e:
+                return items, f"error de red en la página {n}: {e}"
             except Bloqueado as e:
                 return items, f"bloqueada: {e}"
             except Prohibido as e:
