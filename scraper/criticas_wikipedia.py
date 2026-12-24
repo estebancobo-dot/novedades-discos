@@ -167,8 +167,7 @@ def textos_de_lote(respuesta: str, pedidos: list[str]) -> dict[str, str]:
     for t in pedidos:
         t2 = t
         for _ in range(4):
-            if t2 in salto:
-                t2 = salto[t2]
+            t2 = salto.get(t2) or salto.get(t2.replace(" ", "_"), t2)      # se piden con «_»: así vuelve «Artificial_(2026_film)#Music»
         if t2 not in destino and t2.replace("_", " ") in destino:      # la API cuenta «_» y « » como lo mismo
             t2 = t2.replace("_", " ")
         if t2 in destino:

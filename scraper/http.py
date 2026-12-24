@@ -136,9 +136,11 @@ class _Adaptador(HTTPAdapter):
             except requests.RequestException as e:
                 error = e
             intento += 1
-            vacia = not error and not kw.get("stream") and request.method == "GET" and r.status_code == 200 and not r.content
-            if error or vacia:                            # un «200» sin nada dentro es un tropiezo del sitio: se pide otra vez
-                nav._contar(host, "intentos_sin_respuesta")
+            motivo = None if error or kw.get("stream") else nav._sin_datos(request, r)
+            if error or motivo:                           # un «200» en blanco, o con otra cosa cuando se piden datos, es un tropiezo del sitio: se pide otra vez
+                nav._contar(host, "intentos_sin_respuesta" if error else "intentos_sin_datos")
+                if motivo:
+                    print(f"  {host}: {motivo} (intento {intento})", flush=True)
                 quedan, seg = nav.p["reintentos_red"], nav._retroceso(nav.p["espera_red_seg"], intento)
             else:
                 r.headers.pop("Vary", None)               # una sola copia por dirección, pida quien la pida
@@ -156,15 +158,15 @@ class _Adaptador(HTTPAdapter):
                     quedan = nav.p["reintentos_503" if "musicbrainz.org" in host else "reintentos_5xx"]
                     seg = max(pide, nav._retroceso(nav.p["espera_503_seg"], intento))
             if intento > quedan or esperado + seg > nav.p["espera_total_max_seg"]:
-                if error or vacia or r.status_code != 429:
+                if error or motivo or r.status_code != 429:
                     nav._fallo(host)
-                if error or vacia:
-                    raise ConnectionError(f"{host}: {type(error).__name__ if error else 'contesta 200 sin contenido'}") from error
+                if error or motivo and not r.content.strip():
+                    raise ConnectionError(f"{host}: {motivo or type(error).__name__}") from error
                 return r
             if r is not None:
                 r.close()
             esperado += seg
-            nav._descansar(host, seg, todos=not (error or vacia))
+            nav._descansar(host, seg, todos=not (error or motivo))
 
 
 class Navegador:
@@ -341,6 +343,18 @@ class Navegador:
         if r.status_code == 404 and not self.caducidad.get("horas_404"):
             return False
         return not self._caida(r) and not self.es_bloqueo(r.status_code, _texto(r), r.headers)
+
+    def _sin_datos(self, peticion, r) -> str | None:
+        """Por qué un «200» no sirve: viene en blanco o, si se pidieron datos (JSON), trae otra cosa. ListenBrainz lo hizo 9 veces del 8 al 24-dic y esos discos
+        se perdían sin avisar. Una página de verificación no es un tropiezo: se deja pasar para que `_pedir` pare."""
+        if r.status_code != 200:
+            return None
+        cuerpo = r.content.lstrip()
+        if not cuerpo:
+            return "contesta 200 sin contenido"
+        if "json" not in str(peticion.headers.get("Accept")) or cuerpo[:1] in b"{[" or self.es_bloqueo(200, _texto(r), r.headers):
+            return None
+        return f"contesta 200 sin datos ({cuerpo[:80]!r})"
 
     def _previa(self, url: str):
         return self.guardada.cache.get_response(self.guardada.cache.create_key(requests.Request("GET", url).prepare()))

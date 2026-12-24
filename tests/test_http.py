@@ -332,8 +332,22 @@ def test_cada_404_caduca_con_su_regla_y_una_lista_cerrada_dura_mas(tmp_path):
         assert red.llamadas == antes + (u != "cerrada")
 
 
+@pytest.mark.parametrize("guardar", [True, False])
+def test_si_se_piden_datos_y_llega_otra_cosa_se_repite_y_una_verificacion_no(tmp_path, guardar):
+    """ListenBrainz contestó 9 veces «200» sin datos (8 al 24-dic) y esos discos se perdían."""
+    n = navegador(tmp_path, espera_red_seg=0)
+    red = Red(n, ["upstream error", '{"a": 1}'])
+    assert n.get("https://api.example/x", acepta="application/json", guardar=guardar).texto == '{"a": 1}' and red.llamadas == 2
+    red = Red(n, lambda p: "<html>no es lo pedido")                   # si insiste, se entrega lo que dio, como siempre
+    assert n.get("https://api.example/y", acepta="application/json", guardar=guardar).texto.startswith("<html>") and red.llamadas == 3
+    red = Red(n, lambda p: "<title>Just a moment...</title>")
+    with pytest.raises(Bloqueado):
+        n.get("https://otra.example/z", acepta="application/json", guardar=guardar)
+    assert red.llamadas == 1
+
+
 def test_la_misma_pagina_pedida_con_otras_cabeceras_es_la_misma_copia(nav):
-    red = Red(nav, lambda p: (200, "x", {"Vary": "Accept, User-Agent, Cookie"}))
+    red = Red(nav, lambda p: (200, "{}", {"Vary": "Accept, User-Agent, Cookie"}))
     nav.get("https://web.example/v", acepta="application/json")
     assert nav.get("https://web.example/v").desde_cache and red.llamadas == 1
 

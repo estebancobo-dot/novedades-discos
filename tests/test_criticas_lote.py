@@ -19,6 +19,11 @@ def test_textos_de_lote_sigue_normalizaciones_y_redirecciones():
     assert cw.textos_de_lote(r, ["Dandelion_(Ella_Langley_album)", "No_such"]) == {"Dandelion_(Ella_Langley_album)": "TEXTO", "No_such": ""}      # el que no existe se apunta
 
 
+def test_un_enlace_a_un_apartado_da_el_articulo_entero():
+    r = _api([("Artificial (2026 film)", "TEXTO")], normalizados=[("Artificial_(2026_film)#Music", "Artificial (2026 film)")])
+    assert cw.textos_de_lote(r, ["Artificial (2026 film)#Music"]) == {"Artificial (2026 film)#Music": "TEXTO"}
+
+
 def test_error_o_basura_no_da_texto():
     assert cw.textos_de_lote(json.dumps({"error": {"code": "maxlag"}}), ["A"]) == {}
     assert cw.textos_de_lote("<html>", ["A"]) == {}

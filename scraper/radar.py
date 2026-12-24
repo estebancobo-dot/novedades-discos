@@ -458,20 +458,21 @@ def leer_radar_listenbrainz(nav, cfg, hoy, desde=None, config=None) -> Resultado
     lo = desde or hoy - dt.timedelta(days=int(cfg.get("dias_atras", 28)))
     hi = hoy + dt.timedelta(days=int(cfg.get("dias_adelante", 90)))
     dias = min(int(cfg.get("dias_por_peticion", 7)), int(cfg.get("dias_maximo_peticion", 90)))     # la API admite hasta 90 días por petición
-    vistos = set()
+    vistos, sin_leer = set(), 0
     fin = lo + dt.timedelta(days=dias - 1)
     while True:
         fin = min(fin, hi)
         url = f"{LB_FRESCOS}?release_date={fin.isoformat()}&days={dias}&past=true&future={'true' if fin >= hoy else 'false'}&sort=release_date"
         # las respuestas de 90 días pesan decenas de MB: con `guardar_en_cache: false` no se meten en la caché HTTP (N9.315)
-        r = nav.get(url, acepta="application/json", **({} if cfg.get("guardar_en_cache", True) else {"guardar": False, "usar_cache": False}))
-        res.paginas += 1
-        if r.estado == 200:
-            try:
+        lanzamientos = None
+        try:
+            r = nav.get(url, acepta="application/json", **({} if cfg.get("guardar_en_cache", True) else {"guardar": False, "usar_cache": False}))
+            if r.estado == 200:
                 lanzamientos = (json.loads(r.texto).get("payload") or {}).get("releases", [])
-            except ValueError:                  # cuerpo vacío o no JSON en 200: se salta esta ventana, no se tira toda la fuente
-                lanzamientos = []
-                res.ventanas_sin_json = getattr(res, "ventanas_sin_json", 0) + 1
+        except (ConnectionError, ValueError):       # `nav` ya lo ha pedido otra vez: este tramo queda sin leer y se avisa; los demás valen
+            sin_leer += 1
+        res.paginas += 1
+        if lanzamientos:
             for x in lanzamientos:
                 if (x.get("release_group_primary_type") or "").lower() != "album" or x.get("release_group_mbid") in vistos:
                     continue
@@ -496,6 +497,8 @@ def leer_radar_listenbrainz(nav, cfg, hoy, desde=None, config=None) -> Resultado
             break
         fin += dt.timedelta(days=dias)
     res.detalle = f"{len(res.items)} álbumes de nuestros géneros o artistas entre {lo} y {hi}"
-    if getattr(res, "ventanas_sin_json", 0):
-        res.detalle += f" ({res.ventanas_sin_json} ventanas sin JSON válido, saltadas)"
+    if sin_leer and not res.items:
+        raise ConnectionError("ListenBrainz no dio datos ni al repetir la petición")
+    if sin_leer:
+        res.aviso = f"{sin_leer} tramos de fechas sin leer: ListenBrainz no dio datos ni al repetir la petición"
     return res
