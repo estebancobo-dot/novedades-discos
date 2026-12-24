@@ -985,6 +985,12 @@
     ]
    },
    "cache_nuevos": 0
+  },
+  "clasificar_2": {
+   "estado": "en_curso",
+   "inicio": "2026-12-24T05:42:57+00:00",
+   "segundos": 0,
+   "estimado_seg": 39
   }
  },
  "ejecucion": {
