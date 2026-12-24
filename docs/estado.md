@@ -31,7 +31,7 @@ Escrito solo el 2026-12-24 15:03 UTC (proceso y validación: `python -m scraper.
 
 ## En marcha
 
-- Proceso de datos (incremental), empezado el 2026-12-24 14:39 UTC: fase **—** (13 de 15). Faltan: validar, auditoria.
+- Proceso de datos (incremental), empezado el 2026-12-24 14:39 UTC: fase **validar** (14 de 15). Faltan: auditoria.
 
 ## Qué falta para terminar
 
