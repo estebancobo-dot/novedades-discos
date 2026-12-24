@@ -4,10 +4,379 @@
  "terminada": false,
  "fases": {
   "recoger": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-24T05:10:03+00:00",
-   "segundos": 0,
-   "estimado_seg": 452
+   "segundos": 1614,
+   "estimado_seg": 452,
+   "fin": "2026-12-24T05:37:01+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 257.1,
+   "unidades": {
+    "hechas": 9921,
+    "total": 9921,
+    "muestras": [
+     [
+      390.3,
+      2011
+     ],
+     [
+      398.0,
+      2059
+     ],
+     [
+      404.7,
+      2069
+     ],
+     [
+      410.3,
+      2077
+     ],
+     [
+      417.2,
+      2086
+     ],
+     [
+      422.2,
+      2101
+     ],
+     [
+      438.8,
+      2107
+     ],
+     [
+      451.1,
+      2117
+     ],
+     [
+      456.7,
+      2125
+     ],
+     [
+      527.1,
+      2126
+     ],
+     [
+      532.7,
+      2159
+     ],
+     [
+      537.8,
+      2162
+     ],
+     [
+      572.8,
+      2172
+     ],
+     [
+      587.1,
+      2199
+     ],
+     [
+      664.6,
+      2249
+     ],
+     [
+      669.9,
+      2295
+     ],
+     [
+      675.3,
+      2296
+     ],
+     [
+      682.9,
+      2303
+     ],
+     [
+      707.1,
+      2314
+     ],
+     [
+      717.2,
+      2332
+     ],
+     [
+      733.8,
+      2339
+     ],
+     [
+      745.8,
+      2349
+     ],
+     [
+      757.8,
+      2359
+     ],
+     [
+      776.9,
+      2364
+     ],
+     [
+      782.3,
+      2384
+     ],
+     [
+      789.8,
+      2410
+     ],
+     [
+      798.8,
+      2425
+     ],
+     [
+      804.2,
+      2428
+     ],
+     [
+      811.8,
+      2433
+     ],
+     [
+      817.1,
+      2436
+     ],
+     [
+      824.2,
+      2441
+     ],
+     [
+      830.5,
+      2453
+     ],
+     [
+      836.2,
+      2462
+     ],
+     [
+      852.6,
+      2471
+     ],
+     [
+      860.2,
+      2502
+     ],
+     [
+      866.9,
+      2507
+     ],
+     [
+      881.2,
+      2511
+     ],
+     [
+      888.8,
+      2521
+     ],
+     [
+      894.3,
+      2533
+     ],
+     [
+      921.0,
+      2672
+     ],
+     [
+      961.0,
+      2960
+     ],
+     [
+      974.5,
+      3739
+     ],
+     [
+      1003.9,
+      4279
+     ],
+     [
+      1012.7,
+      4592
+     ],
+     [
+      1023.9,
+      5090
+     ],
+     [
+      1099.2,
+      5161
+     ],
+     [
+      1108.0,
+      5337
+     ],
+     [
+      1156.0,
+      5356
+     ],
+     [
+      1193.7,
+      5560
+     ],
+     [
+      1206.8,
+      5675
+     ],
+     [
+      1212.8,
+      5834
+     ],
+     [
+      1240.4,
+      6027
+     ],
+     [
+      1272.4,
+      6579
+     ],
+     [
+      1288.9,
+      7081
+     ],
+     [
+      1322.3,
+      7084
+     ],
+     [
+      1392.2,
+      7823
+     ],
+     [
+      1436.3,
+      8781
+     ],
+     [
+      1491.5,
+      9444
+     ],
+     [
+      1560.1,
+      9644
+     ],
+     [
+      1560.8,
+      9921
+     ]
+    ]
+   },
+   "servicios": {
+    "savingcountrymusic.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2172,
+     "bytes": 28480,
+     "hallados": 1
+    },
+    "melodicrock.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1498,
+     "bytes": 39212,
+     "hallados": 1
+    },
+    "pauseandplay.com": {
+     "red": 5,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 9813,
+     "bytes": 718657,
+     "hallados": 4,
+     "no_hallados": 1
+    },
+    "newwestrecords.com": {
+     "red": 5,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 9831,
+     "bytes": 5314291,
+     "hallados": 5
+    },
+    "ohboy.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1922,
+     "bytes": 65901,
+     "hallados": 1
+    },
+    "daily.bandcamp.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4247,
+     "bytes": 97717,
+     "hallados": 1
+    },
+    "musicbrainz.org": {
+     "red": 933,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 2,
+     "intentos_503_global": 348,
+     "intentos_503_search": 104,
+     "ms": 11706164,
+     "bytes": 1337936,
+     "hallados": 475,
+     "5xx": 19,
+     "intentos_sin_respuesta": 2,
+     "intentos_500": 4
+    },
+    "pacificcitysoundvisions.bandcamp.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4385,
+     "bytes": 254100,
+     "hallados": 1
+    },
+    "serenityaustria.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 8232,
+     "bytes": 408676,
+     "hallados": 2
+    },
+    "2emedanger.bandcamp.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4403,
+     "bytes": 334928,
+     "hallados": 1
+    },
+    "twinpeakschicago.bandcamp.com": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4495,
+     "bytes": 378504,
+     "hallados": 1
+    }
+   },
+   "peticiones": 952,
+   "cache_nuevos": 7
   }
  },
  "ejecucion": {
@@ -23,5 +392,123 @@
    "codigo": "c02fcd8a55",
    "fecha": "2026-12-24T05:10:03+00:00"
   }
- ]
+ ],
+ "contadores": {
+  "savingcountrymusic.com": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 2172,
+   "bytes": 28480,
+   "hallados": 1
+  },
+  "melodicrock.com": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1498,
+   "bytes": 39212,
+   "hallados": 1
+  },
+  "pauseandplay.com": {
+   "red": 5,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 9813,
+   "bytes": 718657,
+   "hallados": 4,
+   "no_hallados": 1
+  },
+  "newwestrecords.com": {
+   "red": 5,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 9831,
+   "bytes": 5314291,
+   "hallados": 5
+  },
+  "ohboy.com": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1922,
+   "bytes": 65901,
+   "hallados": 1
+  },
+  "daily.bandcamp.com": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 4247,
+   "bytes": 97717,
+   "hallados": 1
+  },
+  "musicbrainz.org": {
+   "red": 933,
+   "cache": 2,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 2,
+   "intentos_503_global": 348,
+   "intentos_503_search": 104,
+   "ms": 11706164,
+   "bytes": 1337936,
+   "hallados": 475,
+   "5xx": 19,
+   "intentos_sin_respuesta": 2,
+   "intentos_500": 4
+  },
+  "pacificcitysoundvisions.bandcamp.com": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 4385,
+   "bytes": 254100,
+   "hallados": 1
+  },
+  "serenityaustria.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 8232,
+   "bytes": 408676,
+   "hallados": 2
+  },
+  "2emedanger.bandcamp.com": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 4403,
+   "bytes": 334928,
+   "hallados": 1
+  },
+  "twinpeakschicago.bandcamp.com": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 4495,
+   "bytes": 378504,
+   "hallados": 1
+  }
+ }
 }
