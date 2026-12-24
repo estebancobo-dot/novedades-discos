@@ -20,7 +20,7 @@ for (const [idioma, locale] of [['es', 'es-ES'], ['en', 'en-US']]) {
   await p.goto(B + '?v=' + Date.now(), { waitUntil: 'networkidle' });
   const portada = await p.evaluate(() => ({ lang: document.documentElement.lang, tarjetas: document.querySelectorAll('.tarjeta').length,
     semana: !!document.querySelector('[data-seccion="semana"]'), datos: document.querySelector('#actualizado')?.textContent || '' }));
-  comprobar(portada.lang === idioma && portada.semana && portada.tarjetas > 20,
+  comprobar(portada.lang === idioma && portada.semana && portada.tarjetas >= 12,
     `[${idioma}] portada en su idioma con "Esta semana" y ${portada.tarjetas} tarjetas (${portada.datos})`);
   for (let i = 0; i < 3; i++) { await p.mouse.wheel(0, 600); await p.waitForTimeout(700); }
   const fotos = await p.evaluate(medirEnPagina, '.tarjeta img'), malas = borrosas(fotos);

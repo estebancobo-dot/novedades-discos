@@ -106,6 +106,9 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2
           scripts/instalar_chromium.sh
+      - name: Comprimir el código como al publicar (N9.625), para probar lo mismo que se publica
+        if: contains(fromJSON('["fluidez", "pantallas", "iphone"]'), matrix.parte)
+        run: scripts/comprimir_codigo.sh
       - name: La web en móvil y escritorio (trozo ${{ matrix.parte }})
         if: ${{ !contains(fromJSON('["fluidez", "pantallas", "iphone"]'), matrix.parte) }}
         run: WEB_PARTE=${{ matrix.parte }} node tests/e2e/web.mjs site
