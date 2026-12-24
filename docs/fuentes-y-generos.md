@@ -78,7 +78,7 @@ cada web, en `data/terminos.yaml`. Los análisis anteriores están en el histori
 - La carga se para sola a los 310 min y sigue en otra; GitHub rechaza ficheros de más de 100 MB y borra la caché a los 7 días sin uso (10 GB en total).
 - «segundos por llamada: 23,9» en el estado no es lo que tarda MusicBrainz: suma la espera de los 8 hilos.
 - «Fin: tope» en una fuente de una sola página no es un problema. Sí lo es en Side-Line.
-- `fuentes.yaml` dice que las listas anuales no traen discos nuevos; sí los traen (`descubrir_en_listas_anuales`): 72 discos vienen solo de ahí.
+- Lo que sale en una lista de lo mejor de 2025 en adelante entra aunque no sea de nuestros géneros (sin familia; `listas_de_cualquier_genero`, N9.665); si nadie lo fecha, solo con el año.
 - Al cambiar lo que saca un lector hay que subir `VERSION_LECTURA`; si no, se reutiliza la lectura de antes.
 
 **Decisiones tomadas**

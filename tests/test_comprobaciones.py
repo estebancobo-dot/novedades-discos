@@ -43,6 +43,7 @@ WIKI = lambda g: {"data/cache/lecturas/wikipedia.json": {"items": [{"artista": "
 CAPTURAS = {f"docs/capturas/{n}.jpg": "x" for n in ("portada-movil", "portada-escritorio", "ficha-movil", "ficha-escritorio", "lo-mejor-movil", "lo-mejor-escritorio",
                                                      "portada-movil-en", "ficha-movil-en")}
 REED = {"reglas": {"reedicion": r"(?i)deluxe"}}
+DE_LISTAS = {"discos_de_las_listas": {"desde": 2025, "max_pct": 5, "motivos_validos": "EP"}}
 LISTAS = {"listas_anuales_desde": 2025, "listas_anuales_min": 1}
 SITIO = {"tamano_sitio": {"limite_mib": 100 / 1024 / 1024}}
 UNIVERSO = lambda a: {"data/universo_mb.json": {"discos": [{"artista": a, "titulo": "Disco 1", "etiquetas": ["honky tonk", "x"]}, {"artista": "Una", "titulo": "Z", "etiquetas": ["honky tonk"]}]}}
@@ -145,6 +146,7 @@ CASOS = {     # comprobación: (datos buenos, datos malos, estado que debe dar c
     "canciones": ({"fichas": {str(i): {"canciones": ["x"] if i < 6 else []} for i in range(10)}}, {"fichas": {str(i): {"canciones": ["x"] if i < 5 else []} for i in range(10)}}, "fallo"),
     "resenas_cobertura": ({"discos": [D(1, resenas=RES), D(2)]}, {"discos": [D(1, resenas=RES), D(2), D(3)]}, "fallo"),
     "cobertura_universo": (UNIVERSO("Artista 1"), UNIVERSO("Otra"), "fallo"),
+    "discos_de_las_listas": ({"data/listas_anuales.json": {"2025": {"a": {"artista": "Artista 1", "titulo": "Disco 1"}}}, "umb": DE_LISTAS}, {"data/listas_anuales.json": {"2025": {"a": {"artista": "Dolly", "titulo": "Otro"}}}, "umb": DE_LISTAS}, "fallo"),
     "listas_anuales": ({"data/listas_anuales.json": {"2025": {"a": 1}}, "umb": LISTAS}, {"data/listas_anuales.json": {"2024": {"a": 1}}, "umb": LISTAS}, "fallo"),
     "descubrimiento_referencias": (REFERENCIA(9, 1), REFERENCIA(8, 1), "fallo"),
     # --- clasificación revisada por una persona
@@ -168,7 +170,7 @@ CASOS = {     # comprobación: (datos buenos, datos malos, estado que debe dar c
     **{f"respuesta_{k.lower()}": ({"data/respuestas.yaml": json.dumps({"respuestas": {k: {"docs": ["d.md"], "contiene": ["Tidal"]}}}), "d.md": "usamos tidal"},
                                   {"data/respuestas.yaml": json.dumps({"respuestas": {k: {"docs": ["d.md"], "contiene": ["Tidal"]}}}), "d.md": "nada"}, "fallo") for k in ("R25", "M10", "M7", "M8")},
 }
-SIN_DATOS = ["cobertura_campos", "cobertura_portadas", "enlace_directo", "pruebas_por_fuente", "resenas_discos_conocidos", "resenas_por_mes", "modelo_de_datos", "sellos_revisados",
+SIN_DATOS = ["discos_de_las_listas", "cobertura_campos", "cobertura_portadas", "enlace_directo", "pruebas_por_fuente", "resenas_discos_conocidos", "resenas_por_mes", "modelo_de_datos", "sellos_revisados",
              "taxonomia_util", "coherencia_fuentes", "generos_apoyados", "famosos_presentes", "reseñas_con_frase", "resumen_corto", "nombres_de_medios", "fuentes_estado", "acierto_por_fuente",
              "datos_al_dia", "origen_artistas", "discografia_artistas", "fama_cobertura", "fichas_sellos", "popularidad_discos", "acuerdo_wikipedia", "rendimiento_movil", "metricas_por_fuente_guardadas"]
 
@@ -449,3 +451,11 @@ def test_lo_apagado_sin_apuntar_o_sin_revisar_a_tiempo_falla(monkeypatch):
     assert procesos.apagados_revisados(None)["estado"] == "fallo"                           # sin causa
     datos["data/apagado.yaml"]["apagado"] = []
     assert procesos.apagados_revisados(None)["valor"] == 1                                  # sin apuntar
+
+
+def test_de_las_listas_solo_faltan_los_apartados_por_una_regla(pasar):
+    x = lambda a, t: {"artista": a, "titulo": t}
+    datos = {"umb": DE_LISTAS, "discos": varios(2), "descartados": [{**x("Dolly", "Cuatro"), "motivo": "EP según MusicBrainz"}, {**x("Cash", "Pop"), "motivo": "otro género"}],
+             "data/listas_anuales.json": {"2024": {"z": x("Viejo", "Disco")}, "2025": {"a": x("Artista 1 Band", "Disco 1"), "b": x("Dolly", "Cuatro"), "c": x("Cash", "Pop"), "d": x("Nadie", "Nada")}}}
+    r = pasar("discos_de_las_listas", datos)
+    assert r["estado"] == "fallo" and r["ejemplos"] == ["2025 · Cash – Pop: otro género", "2025 · Nadie – Nada: sin rastro"] and "de 4 discos" in r["detalle"]

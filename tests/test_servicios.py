@@ -584,3 +584,10 @@ def test_radar_deezer_guarda_lo_preguntado_aunque_se_corte_y_aguanta_un_fichero_
     with pytest.raises(Bloqueado):
         radar.leer_radar_deezer(Nav(fn), {"id": "radar_deezer"}, dt.date(2026, 12, 1), config={"rutas": {"cache_radar_deezer": str(p_rd)}})
     assert json.loads(p_rd.read_text())["ids"] == {"ana": 5}
+
+
+def test_la_fecha_de_deezer_vale_siempre_si_solo_se_sabia_el_ano_por_una_lista():
+    from scraper.servicios import completar_con_deezer
+    ex = type("Ex", (), {"deezer_disco": lambda self, i: {"tipo": "album", "fecha": "2025-10-03"}})()
+    d = {"fecha": "2025-01-01", "fecha_exacta": False, "fecha_origen": "lista", "deezer": {"id": 1, "tipo": "album"}}
+    assert completar_con_deezer(d, ex, {}) and (d["fecha"], d["fecha_exacta"], d["fecha_origen"]) == ("2025-10-03", True, "deezer")

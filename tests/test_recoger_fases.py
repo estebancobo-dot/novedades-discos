@@ -125,6 +125,18 @@ def test_descubrir_en_las_listas_se_puede_apagar_y_no_mira_otros_anos():
     assert solo(2026, rec={"descubrir_en_listas_anuales": False}) == 0
 
 
+def test_lo_que_sale_en_una_lista_de_lo_mejor_entra_de_cualquier_genero_y_con_su_ano(monkeypatch):
+    """N9.665 (mensaje 597)."""
+    uno = lambda **k: agrupar(it(fuente="la", anio=2026, fecha=None, extra="Big techno beats"), fuentes=ANUAL, **k).discos[0]
+    d = uno()
+    assert (d["elegido"], d["anio_lista"]) == (True, 2026) and uno(rec={"listas_de_cualquier_genero": False})["elegido"] is False
+    assert agrupar(it(), fuentes=ANUAL).discos[0]["elegido"] is False
+    fecha = lambda d: [(x["fecha"], x["fecha_exacta"], x["fecha_origen"]) for x in reglas([d], monkeypatch=monkeypatch, fuentes=ANUAL).salida]
+    base = {"mb": None, "mb_artistas": [], "fecha_fuente": None}
+    assert fecha({**d, **base, "fecha_pub": D(2026, 12, 4)}) == [("2026-01-01", False, "lista")]          # el día en que se publicó la lista no es el del disco
+    assert fecha({**d, **base, "fecha_pub": None, "mb": {"primera_fecha": "2026-05-08"}}) == [("2026-05-08", True, "musicbrainz")]
+
+
 # ------------------------------------------------------------------ reglas: fecha definitiva y descartes con MusicBrainz
 class BandcampFalso:
     abiertas = 0

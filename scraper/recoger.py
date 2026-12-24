@@ -27,6 +27,7 @@ from .punto_control import volcar_unidades
 from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo
 from .config import RAIZ, cargar_config, cargar_fuentes, cargar_yaml, desde_anio, ruta
+from .fusion import dia_de_la_lista
 from .http import Navegador
 from .lectores import Item, ResultadoFuente, leer_fuente
 from .musicbrainz import MusicBrainz, alarma_repetidas
@@ -265,7 +266,9 @@ def fase_agrupar(c):
 
     discos = []
     for k, grupo in grupos.items():
-        d = {"clave": k, "items": grupo}
+        d = {"clave": k, "items": grupo, "anio_lista": max((int(i.anio) for i in grupo if i.anio and por_id[i.fuente].get("rol") == "lista_anual"), default=None)}
+        # N9.665 (mensaje 597): lo que sale en una lista de lo mejor del año entra sea del género que sea
+        d["elegido"] = bool(d["anio_lista"]) and bool(rec.get("listas_de_cualquier_genero", True))
         # Campos cortos (tipo, título, género, notas breves) con la regla normal; las descripciones
         # largas, con la estricta: "Box Set, containing CD, splatter vinyl" son los formatos del disco nuevo.
         textos = " ".join(" ".join(x for x in (i.tipo, i.genero, i.titulo, i.extra if i.extra and len(i.extra) <= corta else None) if x)
@@ -355,7 +358,7 @@ def fase_enriquecer(c):
     def enriquecer_mb(d: dict) -> None:
         it0 = d["items"][0]
         inter = any(por_id[i.fuente].get("intercambiable") for i in d["items"])
-        solo_mixta = all(_mixta(por_id[i.fuente]) for i in d["items"])
+        solo_mixta = all(_mixta(por_id[i.fuente]) for i in d["items"]) and not d.get("elegido")
         if solo_mixta and rx_ajena:
             textos = [x for i in d["items"] for x in (i.extra, i.genero) if x]
             if any(rx_ajena.search(t) for t in textos) and not de_nuestras_familias(textos):
@@ -476,10 +479,12 @@ def fase_reglas(c):
             fecha, exacta, origen = d["fecha_fuente"], True, "fuente"
         elif fmb:
             fecha, exacta, origen = fmb, False, "musicbrainz"
-        elif d["fecha_pub"]:
+        elif d["fecha_pub"] and not (d.get("elegido") and all(por_id[i.fuente].get("rol") == "lista_anual" for i in grupo)):      # el día en que se publicó la lista no es el del disco
             fecha, exacta, origen = d["fecha_pub"], False, "reseña"
-        elif previo and previo.get("fecha"):
+        elif previo and previo.get("fecha") and not dia_de_la_lista(previo):
             fecha, exacta, origen = dt.date.fromisoformat(previo["fecha"]), bool(previo.get("fecha_exacta")), previo.get("fecha_origen")
+        elif d.get("elegido"):          # de una lista de fin de año solo se sabe el año (la web enseña «2025»); Deezer da luego el día
+            fecha, exacta, origen = dt.date(d["anio_lista"], 1, 1), False, "lista"
         tipo = (m.get("tipo") or "").lower()
         sec = set(m.get("tipos_secundarios") or [])
         pistas = m.get("pistas") or next((i.pistas for i in grupo if i.pistas), None)

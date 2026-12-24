@@ -31,7 +31,7 @@ from .portadas import _portadas, compactar, compactar_portada, con_tono, es_nues
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, marcar_publicada, regenerar_previa
 from ..portadas import hacer_miniaturas
 from ..resenas import cargar_medios, deduplicar_medios
-from .listas import ficheros_listas, quitar_repetidas, titulos_propios
+from .listas import apuntar_en_discos, ficheros_listas, quitar_repetidas, titulos_propios
 from .resenas import cita, es_destacado, etiquetas_visibles, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
 
 
@@ -156,6 +156,9 @@ def main():
     sobran = quitar_repetidas(listas, discos, cfg_listas)          # N9.643
     if sobran:
         print(f"  listas de fin de año leídas por dos sitios, unidas: {sobran}")
+    ganan = apuntar_en_discos(listas, discos)
+    if ganan:
+        print(f"  discos con alguna lista de fin de año que los escribe de otra manera: {ganan}")
     nombres_listas = ({n for por_clave in listas.values() if isinstance(por_clave, dict) for e in por_clave.values() if isinstance(e, dict) for n in e.get("listas") or []}
                       | {n for d in discos for n in d.get("listas_anuales") or []})
     reglas = (tax.get("reglas") or {})

@@ -2,9 +2,9 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**35 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 677 hechas, 106 unidas a otra y 159 descartadas.
+**36 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 677 hechas, 106 unidas a otra y 159 descartadas.
 
-## 0. Ciclo de datos: análisis antes de seguir (15)
+## 0. Ciclo de datos: análisis antes de seguir (16)
 
 1. **N9.651** · en curso — Análisis a bajo nivel del ciclo de datos (mensaje 562): arquitectura general y fase de recogida, fichero a fichero (código, configuración y procesos de GitHub): cómo funciona hoy, fuentes, cachés, volcados sin conexión, qué no se vuelve a pedir, cómo se salta una fase, cómo se elige el tramo de fechas, y alternativas (servicios, programas, proyectos, modelos). Las demás fases, después de que el usuario lo vea
    - Se comprueba: Cada pregunta del mensaje 562 contestada con cifras de la última carga; ficheros de la fase leídos enteros y apuntados (python -m scraper.repaso); lo encontrado, en tareas
@@ -31,7 +31,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: tests/e2e/pantallas/casos.spec.cjs («la ficha copia…») en móvil, iPhone y ordenador, en español e inglés, y visto en la web publicada
 9. **N9.664** · en curso — «Lo mejor» parpadeaba al cambiar de género, año o listas (mensaje 597): un esqueleto gris salía y se iba en cada toque, el vinilo gris asomaba antes de cada foto y las listas se rehacían tres veces. Ahora la pantalla de antes espera y se cambia una vez, con las primeras fotos ya bajadas. El género elegido queda centrado y el icono de copiar va detrás de la última palabra
    - Se comprueba: tests/e2e/pantallas/navegacion.spec.cjs (tres pruebas del mensaje 597) y visto fotograma a fotograma en la web publicada
-10. **N9.665** · en curso — Los discos de las listas de lo mejor de 2025 en adelante que no tenemos entran solos (mensaje 597). 24-dic: faltan 782 de 2.023 en 2025 y 541 de 1.541 en 2026; casi todos por ser de otro género (hip hop, electrónica, pop, jazz), unos 120 por no saber su fecha y unos 50 sin rastro
+10. **N9.665** · en curso — Los discos de las listas de lo mejor de 2025 en adelante que no tenemos entran solos (mensaje 597). 24-dic: faltan 782 de 2.023 en 2025 y 541 de 1.541 en 2026; casi todos por ser de otro género (hip hop, electrónica, pop, jazz), unos 120 por no saber su fecha y unos 50 sin rastro. Escrito: entran sin género nuestro, con solo el año si nadie los fecha; los que la lista escribe de otra manera se reconocen; falta la carga real
    - Se comprueba: Tras una carga real, cada disco de una lista de 2025 o 2026 está en la web o en los descartados con un motivo permitido (EP, reedición, otro idioma…); una comprobación lo mira en cada carga
 11. **N9.663** — Actualizar las acciones de GitHub que aún piden Node 20 (checkout, setup-python, setup-node, cache, pages): GitHub avisa en cada ejecución y hoy las fuerza a Node 24
    - Se comprueba: Pruebas, una carga y una publicación en verde, sin el aviso «Node.js 20 is deprecated» en su registro
@@ -47,6 +47,8 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 15. **N9.661** · en curso — Volver a valorar lo descartado (mensaje 588). De 120 revistas: 43 por un fallo técnico que no era bloqueo (36 contestan), 26 bloquean, 13 lo prohíben y 38 no aportaban. Añadir las recuperables que den reseñas a nuestros discos y corregir su motivo en data/fuentes_candidatas.yaml
    - Se comprueba: Cada una de las 43 lleva en data/fuentes_candidatas.yaml cuántos discos nuestros reseña desde 2025 y cuántos no tenían reseña; las que se añaden aparecen con reseñas en una carga real
    - Encontrado: 24-dic, solo en sus páginas más recientes: Punknews 30 discos nuestros (8 sin reseña), Scene Point Blank 18 (6), Metal Trenches 27 (3), Lambgoat 23 (3), Lonesome Highway 96 (5), Sea of Tranquility 25 (2). Condiciones miradas en las 16: ninguna prohíbe leerlas. Las 26 que bloquean: esperan permiso del usuario para una petición a cada una. Las 26 que bloqueaban (visita autorizada, 24-dic): 18 vuelven a bloquear, 1 ya no existe (Grizzly Butts), 2 bloquean a las pocas páginas (Dead Rhetoric, The Punk Site) y 5 contestan: Metal Temple (30 discos nuestros, 12 sin reseña), Betreutes Proggen (20, 6), God Is In The TV (14, 1), Moshville Times (12, 0) y The Bluegrass Situation (sin reseñas). Con el lector real: ninguna de las 47 que contestan ofrece la lista de WordPress (por eso se descartaron); Metal Temple, Moshville, Betreutes y The Bluegrass Situation la bloquean y God Is In The TV pide verificación en ella. Vía por probar: su mapa web (sitemap) con la librería ultimate-sitemap-parser, solo en las que nunca han bloqueado. Hecho en la rama (scraper/mapas_web.py, `por_mapa`): 20 revistas, 14 por su mapa web y 6 por su lista de reseñas; 1.810 discos nuestros y 297 sin reseña antes, medido en local. Falta verlo en una carga real
+36. **N9.666** · en curso — Con varias lecturas a la vez, la biblioteca de las páginas guardadas decía a veces «no está» y se volvían a pedir a la web (lo destapó una prueba que fallaba solo a ratos, 24-dic). Cada consulta espera su turno
+   - Se comprueba: tests/test_http.py: 8 hilos y 2.400 lecturas sin una petición de más; y la carga real sin fuentes perdidas
 
 ## 1. Fotos y rapidez en todas las pantallas (7)
 

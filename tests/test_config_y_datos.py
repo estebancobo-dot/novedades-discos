@@ -90,7 +90,7 @@ DISCO_ESQUEMA = {
         "artista": {"type": "string", "minLength": 1},
         "titulo": {"type": "string", "minLength": 1},
         "fecha": {"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}$"},
-        "familias": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "familias": {"type": "array", "items": {"type": "string"}},
         "subgeneros": {"type": "array", "items": {"type": "string"}},
         "fuentes": {"type": "array", "minItems": 1},
     },
@@ -112,6 +112,7 @@ def test_formato_de_los_datos_publicados(rel):
         if rel.startswith("site"):
             x = dict(x, fuentes=x.get("fuentes") or x.get("aparece") or [{}])
         validador.validate(x)
+        assert x["familias"] or x.get("listas") or any(f.get("rol") == "lista_anual" for f in x["fuentes"]), f"sin género y sin salir en ninguna lista de lo mejor: {x['id']}"     # N9.665
         assert x["id"] not in ids, f"id repetido: {x['id']}"
         ids.add(x["id"])
         assert all(s in tax.sub for s in x["subgeneros"]), x["id"]

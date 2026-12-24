@@ -136,7 +136,7 @@ def fallos_de_fila(v: dict, d: dict | None) -> list[str]:
     """Por qué la clasificación actual no coincide con lo que dio por bueno la persona (vacío = bien)."""
     subs, fams = (set(d.get("subgeneros", [])), set(d.get("familias", []))) if d else (set(), set())
     if v["fuera"]:
-        return ["debía quedar fuera"] if d else []
+        return ["debía quedar fuera"] if d and (subs or fams) else []      # sin género nuestro está bien clasificado: entró por una lista de lo mejor (N9.665)
     if not d:
         return ["debía estar en la web y se descartó"] if v["estaba_fuera"] else ["ha desaparecido de la web"]
     out = []
@@ -266,7 +266,7 @@ def metricas_por_clase(filas: list[dict], discos: list[dict], tax_datos: dict, c
             continue
         revisadas += 1
         if v["fuera"]:
-            fuera["tp" if not d else "fn"] += 1
+            fuera["fn" if d and (d.get("subgeneros") or d.get("familias")) else "tp"] += 1
         elif not d:
             fuera["fp"] += 1                      # el código lo descartó y la persona dice que debía estar
         if not d or v["fuera"]:
@@ -549,7 +549,8 @@ def generos_apoyados(c):
         return R("sin_datos", None, "sin discos")
     u = c.umb.get("generos_apoyados") or {}
     dom = etiquetas_dominantes(c.discos, float(u.get("etiqueta_sola_max_pct", 2)), int(u.get("minimo", 100)))
-    sin = 100 * sum(1 for d in c.discos if not d.get("subgeneros")) / len(c.discos)
+    nuestros = [d for d in c.discos if d.get("familias")] or c.discos      # los de otros géneros que entran por una lista de fin de año (N9.665) no cuentan
+    sin = 100 * sum(1 for d in nuestros if not d.get("subgeneros")) / len(nuestros)
     tope = float(u.get("sin_subgenero_max_pct", 8))
     ej = [f"«{e}» sostiene ella sola {n} discos ({p} %)" for e, n, p in dom] + ([f"{sin:.1f} % de los discos sin subgénero (tope {tope:g} %)"] if sin > tope else [])
     return R("aviso" if ej else "ok", len(dom), f"etiquetas que sostienen solas demasiados discos; {sin:.1f} % sin subgénero", ej)

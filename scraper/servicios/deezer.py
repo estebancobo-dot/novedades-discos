@@ -74,7 +74,7 @@ def completar_con_deezer(d: dict, ex: "Deezer", cfg: dict) -> bool:
             dias = abs((dt.date.fromisoformat(det["fecha"]) - dt.date.fromisoformat(d["fecha"])).days)
         except ValueError:
             dias = None
-        if dias is not None and dias <= int(cfg.get("dias_fecha_cercana", 60)):
+        if dias is not None and (dias <= int(cfg.get("dias_fecha_cercana", 60)) or d.get("fecha_origen") == "lista"):      # de una lista solo se sabía el año
             d["fecha"], d["fecha_exacta"], d["fecha_origen"] = det["fecha"], True, "deezer"
             cambio = True
     return cambio
