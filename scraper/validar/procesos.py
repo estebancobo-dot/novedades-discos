@@ -42,6 +42,18 @@ def reglas_y_cache_al_dia(c):
 
 
 @comprobacion
+def apagados_revisados(c):
+    """N9.660: lo que se apagó por un fallo está en data/apagado.yaml con su respuesta, su causa y la fecha de volver a decidir; si pasa, rojo."""
+    lista, hoy = _yaml("data/apagado.yaml")["apagado"], dt.date.today()
+    dichas = {a.get("fuente") for a in lista}
+    faltan = [f["id"] for f in _yaml("data/fuentes.yaml")["fuentes"] if not f.get("activa", True) and f["id"] not in dichas]
+    cojas = [a.get("fuente") or a.get("id") or "?" for a in lista if not (a.get("respuesta") and a.get("causa") and a.get("fecha") and a.get("revisar"))]
+    pasadas = [f"{a.get('fuente') or a['id']} (tocaba el {a['revisar']}): {a['respuesta']}" for a in lista if a.get("revisar") and a["revisar"] < hoy]
+    mal = [f"{x}: apagada sin apuntar por qué" for x in faltan] + [f"{x}: faltan datos" for x in cojas] + pasadas
+    return R("fallo" if mal else "ok", len(mal), f"{len(lista)} cosas apagadas, {len(mal)} sin apuntar o sin revisar a tiempo", mal[:10])
+
+
+@comprobacion
 def cache_fuera_de_git(c):
     """N9.84/A1: las cachés de páginas y lecturas (127.000 ficheros) no están en git: viajan en la caché de Actions como un solo fichero."""
     from ..pipeline import rutas_fuera_de_git

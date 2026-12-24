@@ -65,13 +65,17 @@ def test_el_texto_llega_a_la_ficha_solo_si_no_hay_wikipedia(tmp_path, monkeypatc
         assert (a["origen"]["bio"], a["origen"]["bio_url"]) == sale and "perfil" not in a
 
 
-def test_con_discogs_apagado_no_se_llama_a_su_web():
-    """22-dic: data.discogs.com respondió 403 (bloqueo): la descarga queda apagada en data/volcados.yaml y el código la respeta."""
+def test_apagado_no_se_llama_a_su_web_y_un_bloqueo_se_dice_sin_romper_nada(monkeypatch, capsys):
+    """22-dic: data.discogs.com respondió 403 y se apagó con ese único fallo. N9.660: encendido; si falla, se dice qué contestó y se sigue."""
     import inspect
 
-    from scraper import volcado_mb
-    from scraper.config import cargar_yaml
-    assert cargar_yaml("data/volcados.yaml")["discogs"]["activo"] is False
+    from scraper import discogs_artistas, volcado_mb
+    from scraper.http import Bloqueado
+
+    def corta(nav, base):
+        raise Bloqueado("data.discogs.com: HTTP 403")
+    monkeypatch.setattr(discogs_artistas, "ultimo", corta)
+    assert discogs_artistas.main() == 0 and "HTTP 403" in capsys.readouterr().out
     fuente = inspect.getsource(volcado_mb)
     assert fuente.index('(cfg.get("discogs") or {}).get("activo")') < fuente.index("completar(nav")
 
