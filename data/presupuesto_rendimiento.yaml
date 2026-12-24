@@ -67,6 +67,7 @@ pantalla_portada_contenido_ms_max: 1300
 # (antes: 53 % en un mes y en un género, 94 % en Sellos). El margen es para la red de la máquina que mide.
 huecos_despacio_pct_max: 2        # bajando a 1.000 px/s
 huecos_normal_pct_max: 3          # a 3.000 px/s
+huecos_seguido_pct_max: 10       # N9.637: Country entero, 20 s seguidos con el dedo, en el peor tramo de 4 s y con las de Deezer; medido el 24-dic: 0-1 (antes, 41-69)
 huecos_deprisa_pct_max: 5         # a 9.000 px/s (diez pantallas por segundo)
 # con 1.500 discos ya recorridos (24-dic, procesador 3 veces más lento): 55-60 fotogramas/s y 40-150 ms al volver; antes de los trozos, 4-13 y 1.200-1.600
 lista_larga_fps_min: 30

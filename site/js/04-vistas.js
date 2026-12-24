@@ -232,11 +232,11 @@ function pintarRanking(lista, main) {
   crecer(DISCOS_POR_TANDA, orden, () => orden, filas, ds => anadirHTML(fila, filas(ds))); conectarMas();
   main.querySelector(".periodos").onclick = e => {
     const b = e.target.closest("button[data-periodo]"); if (!b) return;
-    pasoFiltro(); estado.periodo = b.dataset.periodo; actualizar();
+    pasoFiltro(); estado.periodo = b.dataset.periodo; mostrar();
   };
   const sel = main.querySelector("#mesRanking");
-  if (sel) sel.onchange = () => { pasoFiltro(); estado.mesRanking = sel.value; actualizar(); };
-  main.querySelector("#unoPorArtista").onchange = e => { pasoFiltro(); estado.unoPorArtista = e.target.checked; actualizar(); };
+  if (sel) sel.onchange = () => { pasoFiltro(); estado.mesRanking = sel.value; mostrar(); };
+  main.querySelector("#unoPorArtista").onchange = e => { pasoFiltro(); estado.unoPorArtista = e.target.checked; mostrar(); };
 }
 
 // F8 «Tal día como hoy»: discos de años anteriores publicados el mismo día y mes que hoy (los mejor puntuados primero)

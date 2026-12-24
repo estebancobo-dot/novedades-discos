@@ -85,7 +85,7 @@ button, input { font: inherit; color: inherit; }
 #fPais { width: 100%; min-height: 40px; border: 1px solid var(--linea); border-radius: var(--r); background: var(--superficie); color: var(--tinta); padding: 6px 10px; font: inherit; }
 /* canciones con enlace a Deezer */
 .canciones a.c-titulo { color: inherit; text-decoration: underline; text-decoration-color: var(--linea); text-underline-offset: 3px; }
-.canciones a.c-titulo:hover { text-decoration-color: var(--acento); }
+@media (hover: hover) { .canciones a.c-titulo:hover { text-decoration-color: var(--acento); } }
 /* búsqueda con errata: «¿Buscabas…?» */
 .quisiste { list-style: none; margin: 0; padding: 0; }
 .quisiste li { border-bottom: 1px solid var(--linea); }
@@ -96,9 +96,10 @@ button, input { font: inherit; color: inherit; }
   background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); box-shadow: var(--sombra);
   max-height: 60vh; overflow: auto; }
 .sugerencias li { display: flex; gap: 10px; padding: 10px; border-radius: var(--r); cursor: pointer; min-height: 44px; align-items: center; }
-.sugerencias li[aria-selected="true"], .sugerencias li:hover { background: var(--linea); }
+.sugerencias li[aria-selected="true"] { background: var(--linea); }
+@media (hover: hover) { .sugerencias li:hover { background: var(--linea); } }
 .sugerencias .s-grupo { min-height: 0; padding: 10px 10px 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--tinta-suave); cursor: default; }
-.sugerencias .s-grupo:hover { background: none; }
+@media (hover: hover) { .sugerencias .s-grupo:hover { background: none; } }
 .sugerencias .s-nombre { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sugerencias small { color: var(--tinta-suave); margin-left: auto; flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* U4: buscador de subgéneros del panel */
@@ -176,7 +177,7 @@ html.con-panel, html.con-panel body { overflow: hidden; }
   border: 1px solid var(--linea); background: var(--fondo); border-radius: var(--pildora); padding: 5px 11px; cursor: pointer;
   font-size: 13px; min-height: 32px;
 }
-.chip[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--acento-tinta); }
+.chip[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--fondo); }
 .chip small { opacity: .7; margin-left: 3px; }
 .panel-pie { flex: none; background: var(--superficie); display: flex; gap: 10px; padding-top: 12px; border-top: 1px solid var(--linea); }
 .panel-pie button { flex: 1; min-height: 44px; border-radius: var(--r); cursor: pointer; font-weight: 600; }
@@ -218,9 +219,8 @@ dialog#ficha::backdrop { background: rgb(0 0 0 / .55); }
   border: 1px solid var(--linea); background: var(--superficie); border-radius: var(--pildora); padding: 6px 12px;
   display: inline-flex; gap: 6px; align-items: center; cursor: pointer; min-height: 36px;
 }
-.btn-pill[aria-pressed="true"] { background: var(--acento); color: var(--acento-tinta); border-color: var(--acento); }
+.btn-pill[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }
 .barra { display: flex; gap: 8px; align-items: center; padding: 6px 0 8px; flex-wrap: wrap; }
-.orden select { border: 1px solid var(--linea); background: var(--superficie); border-radius: var(--r); padding: 6px 8px; min-height: 34px; max-width: 38vw; text-overflow: ellipsis; }
 .chip-sm { min-height: 34px; padding: 4px 10px; }
 .vistas { margin-left: auto; display: flex; border: 1px solid var(--linea); border-radius: var(--r); overflow: hidden; }
 .vistas button { border: 0; background: var(--superficie); width: 34px; height: 34px; cursor: pointer; font-size: 16px; }
@@ -256,7 +256,7 @@ dialog#ficha::backdrop { background: rgb(0 0 0 / .55); }
 .reproductor iframe { display: block; width: 100%; height: 250px; border: 0; }
 .b-escuchar { display: block; width: 100%; padding: 14px; border: 1px solid var(--linea); border-radius: var(--r); background: var(--tarjeta, transparent);
   color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
-.b-escuchar:hover { border-color: var(--acento); }
+@media (hover: hover) { .b-escuchar:hover { border-color: var(--acento); } }
 .f-nav { position: absolute; top: 10px; left: 10px; gap: 8px; display: inline-flex; border: 1px solid var(--linea); border-radius: var(--pildora); overflow: hidden; }
 .f-nav button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgb(0 0 0 / .55); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; min-width: 44px; }
 .f-nav button:disabled { opacity: .35; cursor: default; }
@@ -292,14 +292,15 @@ dialog#ficha::backdrop { background: rgb(0 0 0 / .55); }
 /* artista, sello y discos relacionados en la ficha: parecen enlaces y filtran */
 .enlace-filtro { all: unset; cursor: pointer; color: inherit; text-decoration: underline; text-decoration-color: var(--linea);
   text-underline-offset: 3px; }
-.enlace-filtro:hover, .enlace-filtro:focus-visible { text-decoration-color: var(--acento); color: var(--acento); }
+.enlace-filtro:focus-visible { text-decoration-color: var(--acento); color: var(--acento); }
+@media (hover: hover) { .enlace-filtro:hover { text-decoration-color: var(--acento); color: var(--acento); } }
 /* el panel de filtros nunca más ancho que la pantalla (un texto largo sin espacios lo ensanchaba
    y dejaba la × de cerrar fuera de la vista en móvil) */
 
 .panel-caja section, .panel-caja .grupo, .panel-caja .chips, .panel-caja .enlaces { min-width: 0; max-width: 100%; }
 .panel-caja .chips { flex-wrap: wrap; }
 .panel-caja input, .panel-caja select { max-width: 100%; box-sizing: border-box; }
-.panel-caja select { width: 100%; min-height: 36px; font: inherit; color: var(--tinta); background: var(--superficie); border: 1px solid var(--borde-campo); border-radius: var(--r); padding: 6px 10px; }          /* N9.604: salían como una caja gris del navegador · N9.7: ningún control de la hoja de Filtros por debajo de 24 px (el de «Reseñado por» medía 19) */
+.panel-caja select { width: 100%; }      /* N9.604: salían como una caja gris del navegador · N9.7: ningún control de la hoja de Filtros por debajo de 24 px (el de «Reseñado por» medía 19) */
 /* calendario de salidas */
 .calendario h2 { align-items: center; }
 .cal-nav { border: 1px solid var(--linea); background: var(--superficie); border-radius: var(--r); width: 36px; height: 32px; font-size: 18px; cursor: pointer; color: inherit; }
@@ -421,17 +422,11 @@ button.cal-dia { cursor: pointer; }
   color-mix(in srgb, var(--tinta) 14%, var(--superficie)) 23% 94%, var(--superficie) 95%); }
 @media (min-width: 760px) { .f-cab .f-portada.sin { height: 220px; } }
 
-/* ---- idiomas (L1): selector ES / EN en la cabecera, con el mismo aspecto que los botones */
-.idioma select {
-  appearance: none; -webkit-appearance: none; font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .04em;
-  background: var(--superficie); color: var(--tinta); border: 1px solid var(--linea); border-radius: var(--pildora);
-  padding: 7px 12px; min-height: 36px; cursor: pointer;
-}
-.idioma select:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 
 /* ---- W2 completa y W1: "ver todo", puntos de interés, discos a seguir, filtro de reseñas, géneros que filtran */
 .ver-todo { font-size: 13px; font-weight: 600; text-transform: none; color: var(--acento); text-decoration: none; padding: 15px 8px; margin: -15px -8px -15px 2px; display: inline-block; font-family: var(--letra); letter-spacing: 0; white-space: nowrap; }
-.ver-todo:hover, .ver-todo:focus-visible { text-decoration: underline; }
+.ver-todo:focus-visible { text-decoration: underline; }
+@media (hover: hover) { .ver-todo:hover { text-decoration: underline; } }
 /* cinco puntos en un solo elemento (--n = cuántos van llenos; --d = su tamaño): con uno por punto eran 265 elementos en la portada */
 .interes { --d: 5px; --p: calc(var(--d) + 2px); display: inline-block; width: calc(5 * var(--p) - 2px); height: var(--d); margin-right: 6px; vertical-align: 1px;
   background: linear-gradient(90deg, var(--acento) calc(var(--n) * var(--p) - 1px), var(--linea) 0);
@@ -456,10 +451,10 @@ button.cal-dia { cursor: pointer; }
 .filtro-resenas button:disabled { opacity: .5; cursor: default; }
 .resena-tarjeta[hidden] { display: none; }
 .f-cuerpo .chips button.chip { color: var(--tinta); }
-.f-cuerpo .chips button.chip:hover { border-color: var(--acento); }
+@media (hover: hover) { .f-cuerpo .chips button.chip:hover { border-color: var(--acento); } }
 
 /* ---- W3: rankings numerados (estilo AOTY), periodos e imprescindibles */
-.periodos { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 10px; }
+.periodos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 16px; }
 .periodos button { border: 1px solid var(--linea); background: var(--superficie); color: var(--tinta); border-radius: var(--pildora);
   padding: 6px 14px; font: inherit; font-size: 13px; cursor: pointer; min-height: 34px; }
 .periodos button[aria-pressed="true"] { background: var(--tinta); color: var(--superficie); border-color: var(--tinta); }
@@ -570,28 +565,28 @@ img.entera { object-fit: contain !important; background: var(--linea); }
 /* páginas (artista): «←» y el título en lugar de familias y fechas */
 .pagina-barra { display: flex; align-items: center; gap: 6px; padding: 2px 0 8px; }
 .pagina-barra .volver { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--tinta); cursor: pointer; }
-.pagina-barra .volver:hover { background: var(--linea); }
+@media (hover: hover) { .pagina-barra .volver:hover { background: var(--linea); } }
 .pagina-titulo { margin: 0; font-size: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* el disco, a pantalla completa en el móvil, con su barra superior */
 dialog#ficha .f-barra { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 6px; min-height: 52px;
   padding: 4px 8px; padding-top: max(4px, env(safe-area-inset-top)); background: color-mix(in srgb, var(--superficie) 94%, transparent);
   backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
 dialog#ficha .f-barra .f-cerrar { display: grid; place-items: center; padding: 0; position: static; width: 44px; height: 44px; border-radius: 50%; background: none; color: var(--tinta); flex: none; }
-dialog#ficha .f-barra .f-cerrar:hover { background: var(--linea); }
+@media (hover: hover) { dialog#ficha .f-barra .f-cerrar:hover { background: var(--linea); } }
 .f-barra-titulo { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 dialog#ficha .f-barra .f-nav { position: static; }
 dialog#ficha .f-barra .f-nav button { height: 44px; background: none; color: var(--tinta); border-radius: 0; width: 48px; }
 @media (max-width: 559px) {
   dialog#ficha { margin: 0; width: 100vw; height: 100dvh; max-height: none; border-radius: 0; inset: 0; }
   dialog#ficha::backdrop { background: var(--superficie); }
+  dialog#ficha .f-cuerpo { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }      /* N9.636: el menú de abajo también se ve en el disco */
 }
+@media (min-width: 560px) { .secciones.en-ficha { display: none; } }
 /* Filtros: Ordenar y Ver como arriba; los meses, plegados */
 .meses-plegados summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13px; font-weight: 600; color: var(--acento); }
 .meses-plegados summary::-webkit-details-marker { display: none; }
 .meses-plegados summary h3 { margin: 0; }
 .meses-plegados summary::after { color: var(--tinta-suave); content: "▾"; margin-left: 4px; }
-#idioma, #tema { min-height: 40px; border: 1px solid var(--linea); border-radius: var(--r); background: var(--superficie); color: var(--tinta); padding: 6px 10px; font: inherit; }
-.anio-mejor select { min-height: 36px; }
 /* W9 (X2): cabecera más ajustada para que el contenido empiece antes */
 
 /* ---------- W10 (4-dic): móvil Android, logo, leyenda y discos menos conocidos ---------- */
@@ -654,9 +649,6 @@ dialog.leyenda .lista-badge { position: static; }
 .lista-anual ol { margin: 6px 0 4px; padding-left: 26px; }
 .lista-anual li { padding: 3px 0; }
 
-.d-controles { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin: 4px 0 10px; }
-.d-orden { font-size: 13px; color: var(--tinta-suave); display: flex; gap: 6px; align-items: center; }
-.d-orden select { font: inherit; padding: 4px 6px; border-radius: var(--r); border: 1px solid var(--linea); background: var(--fondo-2, transparent); color: inherit; min-height: 36px; }
 
 .discografia .d-cuerpo { min-width: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
 .discografia .d-resenas { color: var(--tinta-suave); font-size: 13px; }
@@ -671,7 +663,7 @@ dialog.leyenda .lista-badge { position: static; }
 .g-intro { margin: 4px 0 8px; font-size: 14px; opacity: .75; }
 .generos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 22px 14px; }
 .genero { color: inherit; cursor: pointer; font: inherit; align-items: start; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-content: start; padding: 0; border: 0; background: none; text-align: left; border-radius: 0; display: block; }
-.genero:hover { border-color: currentColor; }
+@media (hover: hover) { .genero:hover { border-color: currentColor; } }
 .g-nombre { font-weight: 600; }
 .g-n { font-variant-numeric: tabular-nums; opacity: .7; }
 .g-desc { grid-column: 1 / -1; font-size: 13px; opacity: .75; }
@@ -706,7 +698,7 @@ dialog#ficha .ampliada .amp-x { position: absolute; top: 8px; right: 8px; width:
 
 /* N4.18: las etiquetas de la ficha que son un subgénero de la taxonomía filtran por él */
 .etiquetas .etiqueta-enlace { font: inherit; font-size: 13px; border: 1px solid var(--linea); border-radius: var(--pildora); padding: 2px 9px; background: none; color: var(--tinta); cursor: pointer; text-decoration: underline dotted; min-height: 28px; }
-.etiquetas .etiqueta-enlace:hover { background: var(--linea); }
+@media (hover: hover) { .etiquetas .etiqueta-enlace:hover { background: var(--linea); } }
 
 /* N4.20: monograma del medio en cada lista de fin de año */
 .lista-anual summary .logo-medio { flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; font: 700 13px/1 system-ui, sans-serif;
@@ -836,7 +828,6 @@ html.sin-previa #contenido:has(.previa) #estado { display: block; }
 .enlace-filtro:focus-visible, .abre-ficha:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; border-radius: var(--r); text-decoration-color: var(--acento); }
 .tabla-discos .abre-ficha, .tabla-discos th button { min-height: 28px; }
 #ficha button.enlace-filtro { display: inline-block; min-height: 24px; padding-block: 2px; }
-#ficha select { min-height: 32px; }
 #ficha a { display: inline-block; min-height: 24px; padding-block: 2px; }
 @media (max-width: 700px) {
   .tabla-discos th:nth-child(4), .tabla-discos td:nth-child(4), .tabla-discos th:nth-child(5), .tabla-discos td:nth-child(5) { display: none; }
@@ -850,7 +841,6 @@ small { font-size: 13px; }
 /* N9.63–N9.69 (ficha, 13-dic): separación de secciones, selector de servicio con estilo, listas plegadas */
 #ficha .f-cuerpo .f-seccion { margin-top: 30px; margin-bottom: 8px; }
 #ficha .f-cuerpo .descs, #ficha .f-cuerpo .chips + p { margin-bottom: 4px; }
-#ficha #fServicio { min-height: 40px; border: 1px solid var(--linea); border-radius: var(--r); background: var(--superficie); color: var(--tinta); padding: 6px 12px; font: inherit; margin-left: 6px; }
 #ficha #verListas { margin-top: 8px; }
 
 /* N9.73: los atajos de fecha ocupan su sitio antes de llegar los datos (antes 10 px → 44 px y toda la portada se movía: CLS 0,075) */
@@ -909,7 +899,7 @@ small { font-size: 13px; }
 .homonimo .a-mono { width: 72px; height: 72px; font-size: 30px; }
 .a-cargando { min-height: 1.4em; width: 55%; border-radius: var(--r); background: var(--linea); opacity: .55; }
 .a-origen a.a-lugar { display: inline; padding-block: 6px; /* en línea para que el texto parta con normalidad (N9.123); el relleno da la zona de toque */ color: inherit; text-decoration-line: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
-.a-origen a.a-lugar:hover { color: var(--acento); }
+@media (hover: hover) { .a-origen a.a-lugar:hover { color: var(--acento); } }
 .a-sin-dato { color: var(--tinta-suave); font-size: 14.5px; }
 .a-activo { margin: 0 0 8px; color: var(--tinta-suave); font-size: 14.5px; }
 .a-otras { margin: 14px 0 0; border-top: 1px solid var(--linea); }
@@ -923,21 +913,18 @@ small { font-size: 13px; }
 .a-barras i.vacio { background: none; }
 .discografia a.d-ext { min-height: 44px; display: inline-flex; align-items: center; color: var(--tinta); font-family: var(--titulos); font-weight: var(--peso); letter-spacing: var(--apretar); font-size: 15.5px; line-height: 1.2; text-decoration: none; }
 .discografia a.d-ext::after { content: "\2197"; margin-left: 4px; font-size: 12px; opacity: .8; }
-.discografia a.d-ext:hover { color: var(--acento); }
+@media (hover: hover) { .discografia a.d-ext:hover { color: var(--acento); } }
 /* A15 (axe real): el contador del chip activo con opacidad .7 no llegaba a 4,5:1 sobre el color de acento */
 .chip.activo .d-cuenta, .chip[aria-pressed="true"] .d-cuenta { opacity: 1; }
 
-/* N9.94 (F4/F7): la previa escrita en la página ocupa lo mismo que la pantalla final (texto de relleno invisible) y el cambio de pantalla es un fundido corto */
+/* N9.94 (F4/F7): la previa escrita en la página ocupa lo mismo que la pantalla final (texto de relleno invisible) */
 .previa .fantasma { visibility: hidden; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .14s; }
 /* N9.113: mientras llegan datos (Mi música, artista nuevo…) la pantalla anterior se atenúa con retraso (solo si tarda más de 150 ms) en vez de quedarse congelada sin señal */
-#contenido[aria-busy="true"] { opacity: .55; transition: opacity .2s ease .15s; pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { #contenido[aria-busy="true"] { transition: none; } }
-@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+#contenido[aria-busy="true"] { opacity: .55; transition: opacity 0s .6s; pointer-events: none; }      /* solo si tarda de verdad: atenuar a los 0,15 s se veía como un parpadeo en cada cambio (mensaje 545) */
 
 /* N9.24 (WCAG 1.4.11, 13-dic): el borde de los campos de texto, fechas y selectores se distingue del fondo con ≥ 3:1 (antes 1,2–1,6:1) */
 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]), select:not([hidden]), textarea,
-.busca-sub input, .d-orden select, #ficha #fServicio, .panel input[type="date"], .panel #fSello, #fPais, #idioma, #tema, .idioma select { border-color: var(--borde-campo); }
+.busca-sub input, .panel input[type="date"], .panel #fSello { border-color: var(--borde-campo); }
 
 /* N9.53 (buscador, 13-dic): en escritorio la lista de sugerencias mide como un cuadro de búsqueda (520 px, pegada a la derecha) y no 1.250 px, donde el tipo y el nº de discos quedaban a 1.000 px de distancia */
 @media (min-width: 900px) { .sugerencias { left: auto; right: 0; width: min(520px, 100%); } }
@@ -948,7 +935,6 @@ html:is(.carga-artista, .carga-pagina) :is(#familias, #rapidos), html.carga-arti
 html:is(.carga-artista, .carga-pagina) .pagina-barra[hidden] { display: flex !important; visibility: hidden; min-height: 54px; }       /* su sitio, reservado hasta que llega el artista */
 
 /* N9.24 (WCAG 2.4.7): las fechas Desde/Hasta del panel de filtros muestran el contorno al tabular (su regla de caja pisaba el contorno general) */
-.panel input[type="date"]:focus-visible, #fSello:focus-visible, #fPais:focus-visible, #idioma:focus-visible, #tema:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 
 /* N9.101–N9.103 (listado y ficha, 13-dic): lista con sello, país y frase de la crítica; «Ordenar» a la vista; tabla con reseñas y país; insignias, frase y miniaturas en la ficha */
 .t-sello { font-size: 13px; color: var(--tinta-suave); margin-top: 2px; }
@@ -957,13 +943,12 @@ html:is(.carga-artista, .carga-pagina) .pagina-barra[hidden] { display: flex !im
 .t-cita-medio { color: var(--tinta-suave); white-space: nowrap; }
 .t-cita-medio::before { content: " — "; }
 .orden-vista { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; margin-right: 10px; color: var(--tinta-suave); }
-.orden-vista select { font: inherit; font-size: 13px; min-height: 28px; padding: 2px 6px; background: var(--superficie); color: var(--tinta); border: 1px solid var(--borde-campo, var(--tinta-suave)); border-radius: var(--r); }
 .tabla-discos .t-num { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 700px) { .tabla-discos th:nth-child(n+7), .tabla-discos td:nth-child(n+7) { display: none; } }
 .f-insignias { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; }
 .f-ins { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 10px; border: 1px solid var(--linea); border-radius: var(--pildora); background: var(--superficie); font: inherit; font-size: 13px; color: var(--tinta); }
 button.f-ins { cursor: pointer; }
-.f-ins.destacado { background: #2b2200; color: #fff; border-color: #2b2200; font-weight: 700; }
+.f-ins.destacado { font-weight: 700; }
 .f-cita { margin: 0 0 12px; padding: 2px 0 2px 12px; border-left: 3px solid var(--acento); }
 .f-cita blockquote { margin: 0; font-style: italic; line-height: 1.45; font-size: 15.5px; }
 .f-cita figcaption { margin-top: 4px; font-size: 13px; color: var(--tinta-suave); display: flex; align-items: center; gap: 6px; }
@@ -983,15 +968,6 @@ button.f-ins { cursor: pointer; }
    Vista de lista: la miniatura pasa de 56 a 88 px en móvil (72 en pantallas medias); a 2,6 de DPR son 230 px reales y la portada propia es de 250. */
 .lista .portada { width: 88px; }
 @media (min-width: 560px) {  .lista .portada { width: 72px; } }
-/* La ficha entra con un deslizamiento corto y un fundido (antes aparecía de golpe); al cerrar se encarga la transición de vistas (conTransicion).
-   Con «menos movimiento» no hay animación. */
-@media (prefers-reduced-motion: no-preference) {
-  dialog#ficha[open] { animation: ficha-entra .18s cubic-bezier(.2, .8, .2, 1); }
-  dialog#ficha[open]::backdrop { animation: ficha-fondo .18s ease-out; }
-}
-dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estaba abierta antes de recargar */
-@keyframes ficha-entra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes ficha-fondo { from { opacity: 0; } to { opacity: 1; } }
 
 /* N9.121: tabla en móvil = fila de dos líneas (disco arriba, artista debajo; fecha a la izquierda, nota a la derecha); la nota vacía no ocupa sitio */
 @media (max-width: 700px) {
@@ -1021,7 +997,6 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
   .buscar input, #q { min-height: 44px; }
   .btn-pill, .cal-nav { min-height: 44px; }
   .cal-nav { width: 44px; height: 44px; }
-  .orden select, .orden-vista select, .d-orden select, .anio-mejor select, .panel-caja select, #idioma, #tema, #fPais { min-height: 44px; }
   .b-seguir, .de-artista .b-seguir { min-height: 44px; }
   .a-resumen .enlace-filtro, .artista-cab .enlace-filtro, .a-enlaces a { min-height: 44px; }
   .a-origen a.a-lugar { padding-block: 12px; }
@@ -1044,7 +1019,7 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
   .tabla-discos .abre-ficha { min-width: 44px; }
 }
 @media (max-width: 700px) { .tabla-discos td.c-artista { margin-top: -14px; padding-bottom: 4px; } .tabla-discos tbody tr { padding: 0; } }
-.d-buscar { width: 100%; border: 1px solid var(--borde-campo, var(--linea)); border-radius: var(--r); background: var(--superficie); color: var(--tinta); padding: 6px 12px; margin: 4px 0 8px; }
+.d-buscar { width: 100%; border: 1px solid var(--borde-campo, var(--linea)); border-radius: var(--r); background: var(--superficie); color: var(--tinta); padding: 6px 12px; }
 /* N9.123: los enlaces del artista pasan a una segunda línea en vez de cortarse («Avisar de un error en este a…») */
 /* N9.123: cabecera de la lista («RESULTADOS · Ordenar [..] · 17.188 discos»): sin romper palabras ni cifras; si no cabe, el bloque derecho baja entero a la línea siguiente */
 @media (max-width: 480px) { #q { padding-inline: 10px; } #q::placeholder { font-size: 14px; text-overflow: ellipsis; } }
@@ -1146,11 +1121,9 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
   .cab-generos { display: flex; align-items: center; padding-right: var(--gutter); }
   .cab-generos > .familias { flex: 1 1 auto; min-width: 0; margin: 0; padding-inline: var(--gutter) 0; }
   .cab-generos > .rapidos { display: none; }
-  .vista-sel { display: block; font: inherit; font-size: 13px; color: var(--tinta); background: var(--superficie); border: 1px solid var(--borde-campo, var(--tinta-suave)); border-radius: var(--r); min-height: 36px; }
   .vistas-lista { display: none !important; }
-  .vista-sel { position: relative; width: 44px; display: grid; place-items: center; overflow: hidden; }      /* en iPhone el desplegable invisible sobresalía y la página se podía arrastrar de lado */
+  .vista-sel { position: relative; width: 44px; height: 44px; border-radius: var(--r); display: grid; place-items: center; overflow: hidden; }      /* en iPhone el desplegable invisible sobresalía y la página se podía arrastrar de lado */
   .vista-sel select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
-  .vista-sel:has(:focus-visible) { outline: 2px solid var(--acento); outline-offset: 2px; }
   .vista-sel .ico { width: 20px; height: 20px; }
   .sub-semana { display: none; }
   .b-cuantos { display: block; font-size: 13px; line-height: 14px; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--tinta-suave); }
@@ -1161,7 +1134,6 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
   .periodos { row-gap: 0; }
   .periodos .con-resenas { display: none; }      /* está en Filtros */
 }
-@media (max-width: 759px) and (pointer: coarse) { .vista-sel { min-height: 44px; } }
 @media (max-width: 759px) and (prefers-reduced-motion: reduce) { .cab-fila { transition: none; } }
 .grande .discografia { grid-template-columns: minmax(0, 1fr); gap: 28px 24px; }
 @media (min-width: 560px) { .grande .discografia { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1184,15 +1156,11 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
 .lista-anual.con-fotos li > .l-mini[data-abrir] { cursor: pointer; }
 .lista-anual.con-fotos li > .l-mini + span { display: inline-block; vertical-align: middle; max-width: calc(100% - 58px); }
 .lista-anual.con-fotos li { padding: 5px 0; }
-.s-controles { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 4px 0 12px; }
-.s-controles input { flex: 1 1 200px; }
-.s-controles input, .s-controles select { min-height: 44px; font: inherit; font-size: 16px; color: inherit; background: var(--superficie); border: 1px solid var(--tinta-suave); border-radius: var(--r); padding: 0 12px; }
+.s-controles input { min-height: 44px; font: inherit; font-size: 16px; color: inherit; background: var(--superficie); border: 1px solid var(--tinta-suave); border-radius: var(--r); padding: 0 12px; }
 .s-mas { text-align: center; margin: 16px 0; }
 #sellosLista[aria-busy="true"] { min-height: 60vh; }
 /* N9.567 y N9.598: página de artista en el móvil, con el mismo esquema que la ficha del disco: barra «← nombre», foto, nombre, datos, botones y accesos directos */
-.d-tipos { display: flex; align-items: center; gap: 8px; flex: 1 1 100%; flex-wrap: wrap; }
 [data-seccion="discografia"] .a-activo { margin-top: 20px; }
-.d-tipos .chips { margin: 0; }
 
 @media (max-width: 899px) {
   .artista-cab { padding: 0 0 4px; border-bottom: 0; margin-bottom: 8px; }
@@ -1202,9 +1170,7 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
   .a-izq > .a-mono { float: right; margin: 0 0 8px 12px; width: 72px; height: 72px; font-size: 30px; }
   .a-titulo .a-nombre { margin: 0 0 4px; }
   .a-titulo .a-origen { margin: 0 0 2px; line-height: 1.3; }
-  .d-tipos .d-orden > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .d-controles { margin: 0 0 10px; }
-  .d-buscar { margin: 0; }
 }
 
 /* N9.569: en la ficha, los botones de guardar van detrás de la nota. N9.611: en el móvil, todos a la vista y del mismo ancho, con el dibujo encima (antes la fila se
@@ -1219,10 +1185,8 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
 
 .f-acciones .b-seguir { font-weight: 600; background: none; color: var(--acento); border-color: var(--acento); }
 .f-acciones .b-seguir[aria-pressed="true"] { background: var(--acento); color: var(--acento-tinta); }
-.saltos { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; min-height: 44px; margin: 0 calc(-1 * var(--gutter)) 12px; padding: 0 var(--gutter); }
 
 .saltos::-webkit-scrollbar { display: none; }
-.saltos .chip { flex: none; }
 #ficha .f-cuerpo [id], main .semana, main .bloque, main .reproductor, main [data-seccion] { scroll-margin-top: 64px; }
 [tabindex="-1"]:focus { outline: none; }
 /* N9.613: en el móvil, una sola fila: el nombre (o «←» y dónde estás), la lupa y los filtros. El campo de buscar se abre con la lupa y ocupa la fila */
@@ -1249,7 +1213,6 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
   body:has(main.pagina-artista) { background: var(--superficie); }
   .artista-cab { margin-bottom: 0; }
   .a-izq:not(:has(> .a-foto)) { padding-top: 14px; }
-  .saltos { margin-bottom: 4px; }
   .pagina-artista .f-acciones > * { min-height: 44px; font-size: 15px; }
   .pagina-barra .pagina-titulo { flex: 1; min-width: 0; font-size: 16px; }
   #buscarPagina { display: block; }
@@ -1283,11 +1246,10 @@ dialog#ficha.ya, dialog#ficha.ya::backdrop { animation: none; }      /* ya estab
 .ajustes { max-width: 1200px; margin: 0 auto; padding: 8px 16px 28px; box-sizing: border-box; }
 .aj-fila { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; border-bottom: 1px solid var(--linea); max-width: 480px; }
 .aj-fila .l-campo { margin: 0; font-size: 16px; }
-.aj-fila select { min-height: 44px; }
 body:has(#ajustes:not([hidden])) main#contenido { min-height: 0; }
 /* N9.614 (C6): en la ficha manda «Escuchar en…»; guardar, escuchado, favorito y compartir son secundarios. El título ya está en la barra: sin migas en el móvil */
 #fPrincipal:empty { display: none; }
-#fPrincipal { margin: 12px 0; }
+#fPrincipal { margin: 16px 0; }
 #ficha #fPrincipalEnlace { box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 10px 14px; background: var(--acento); border-color: var(--acento); color: var(--acento-tinta); font-weight: 700; text-decoration: none; }
 @media (max-width: 759px) { #ficha .migas { display: none; } #ficha .f-acciones button:not([aria-pressed="true"]) { border-color: transparent; background: none; } }
 
@@ -1386,12 +1348,12 @@ main:not(.lista):not(.grande) .ranking-lista > li:not(:first-child) .r-texto { p
   .f-cab .f-id { padding: 8px var(--gutter) 14px; }      /* guardar, sin bajar, en un Pixel de 762 px */
   #ficha .f-cab .f-id > :is(.f-titulo, .de-artista, .f-nota-bloque, #fPrincipal, .f-acciones) { margin-top: 5px; margin-bottom: 0; }
   #ficha .f-cab .f-id > .f-titulo { margin: 0 0 -4px; }
+  #ficha .f-cab .f-id > :is(.f-nota-bloque, #fPrincipal, .f-acciones) { margin-top: 12px; }
 }
 @media (max-width: 899px) {
   .artista-cab { margin: -10px calc(-1 * var(--gutter)) 18px; padding: 0 var(--gutter) 6px; }
   .artista-cab .a-foto { width: auto; margin: 0 calc(-1 * var(--gutter)) 18px; }
   .artista-cab .a-foto img, .artista-cab .a-foto-espera { border-radius: 0; }
-  .artista-cab .saltos .chip { background: rgb(255 255 255 / .14); }
 }
 @media (min-width: 900px) { .artista-cab { padding: 28px 32px; border-radius: var(--radio); border: 0; } }
 
@@ -1460,7 +1422,7 @@ button.ver-todo { background: none; border: 0; cursor: pointer; }
 @media (min-width: 900px) {
   .pag-cab { grid-template-columns: 240px minmax(0, 1fr); gap: 0 32px; margin: 8px 0 24px; } .pag-cab .p-foto { grid-row: 1 / span 2; align-self: center; } .pag-cab .p-mas { grid-column: 2; align-self: start; } .pag-cab .f-datos { max-width: 520px; }
   .pagina-artista .artista-cab { margin: 8px 0 24px; } .a-izq:has(> :is(.a-foto, .a-mono, .a-foto-espera)) { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 0 36px; align-content: center; }
-  .a-izq > * { grid-column: 2; } .a-izq > :is(.a-foto, .a-mono, .a-foto-espera) { grid-column: 1; grid-row: 1 / span 12; margin: 0; align-self: center; } .a-izq .f-datos { max-width: 520px; } .artista-cab .saltos { margin: 4px 0 0; padding: 0; }
+  .a-izq > * { grid-column: 2; } .a-izq > :is(.a-foto, .a-mono, .a-foto-espera) { grid-column: 1; grid-row: 1 / span 12; margin: 0; align-self: center; } .a-izq .f-datos { max-width: 520px; }
   .a-bio, .a-der { max-width: 80ch; } :is([data-seccion="lo-mejor-de"], [data-seccion="esperados-fila"]) .tarjeta:nth-child(n + 7) { display: none; }
 }
 /* una semana o un mes: su nombre en grande, entre las flechas */
@@ -1516,3 +1478,31 @@ main.grande { --aire-filas: 28px; }
 .trozo.medido { content-visibility: auto; overflow-clip-margin: 16px; }
 @media (max-width: 559px) { main:not(.lista):not(.grande) .con-grande + .rejilla > .tarjeta:first-child { grid-column: 1 / -1; } }
 [data-estilo="escenario"] main:not(.lista, .grande, .tabla) .con-grande + .rejilla:not(.protagonista, .carril) > .tarjeta:first-child { grid-column: 1 / -1; grid-template-columns: minmax(0, min(50%, 240px)) minmax(0, 1fr); }
+
+/* ===================================================================== N9.638 (mensaje 545): los controles, con un solo aspecto y una sola separación
+   Había cinco desplegables distintos con la flecha del navegador, y lo elegido salía unas veces en rojo y otras en negro. Lo elegido va siempre en tinta; el acento queda para enlaces y para lo que hay que pulsar */
+select { appearance: none; -webkit-appearance: none; min-height: 44px; max-width: 100%; padding: 0 34px 0 14px; font: 600 14px/1.3 var(--letra); color: var(--tinta); cursor: pointer; text-overflow: ellipsis;
+  border: 1px solid var(--borde-campo); border-radius: var(--r); background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 17px center / 5px 5px no-repeat, linear-gradient(135deg, currentColor 50%, transparent 50%) right 12px center / 5px 5px no-repeat, var(--superficie); }
+select option { color: var(--tinta); background: var(--superficie); font-weight: 400; }
+/* Con el dedo, un desplegable se quedaba con el recuadro del teclado puesto después de elegir: solo sale si se está usando el teclado (08-arranque.js) */
+:root:not(.con-teclado) select:focus-visible { outline: none; }
+.con-teclado .vista-sel:has(:focus-visible) { outline: 2px solid var(--acento); outline-offset: 2px; }
+/* junto al título, orden y vista son texto e icono, sin caja: mandan los discos */
+.barra-lista .orden-vista select { border-color: transparent; background-color: transparent; padding-left: 8px; text-align: right; }
+/* filtros de los sellos y de la discografía: una fila que se desliza y, debajo, buscar y ordenar */
+.g-indices { margin: 4px 0 20px; }
+.d-controles, .s-controles { display: grid; gap: 12px; margin: 12px 0 20px; }
+.d-controles > .chips { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); }
+.d-controles > .chips .chip { flex: none; }
+.fila-buscar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.fila-buscar > :only-child { justify-self: start; }
+.fila-buscar input { width: 100%; min-width: 0; box-sizing: border-box; min-height: 44px; }
+.fila-buscar label { display: block; }
+.mi-servicio label { display: flex; align-items: center; gap: 12px; }
+/* las partes de un disco y de un artista (N9.639): la misma forma que las pestañas de géneros de arriba */
+.saltos { position: sticky; top: var(--tope, 52px); z-index: 4; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin: 0; padding: 0 calc(var(--gutter) - 10px); background: var(--superficie); border-bottom: 1px solid var(--linea); }
+main.pagina-artista > .artista-cab { margin-bottom: 0; }
+main > .saltos { margin: 0 calc(-1 * var(--gutter)) 16px; background: var(--fondo); }
+.saltos button { flex: none; min-height: 48px; padding: 0 10px; border: 0; border-bottom: 3px solid transparent; border-top: 3px solid transparent; background: none; font-weight: 500; color: var(--tinta-suave); cursor: pointer; white-space: nowrap; }
+.saltos button[aria-current] { color: var(--tinta); border-bottom-color: var(--acento); font-weight: 700; }
+#ficha .f-cuerpo [id], main.pagina-artista [data-seccion] { scroll-margin-top: calc(var(--tope, 52px) + 60px); }

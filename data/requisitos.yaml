@@ -1100,7 +1100,7 @@ requisitos:
   comprobaciones:
   - peticiones_registradas
 - id: C21
-  texto: 'Cada canción de la ficha enlaza a su página (Deezer)'
+  texto: 'Cada canción de la ficha se abre en el servicio de escucha elegido (Tidal si no se elige otro)'
   origen: data/peticiones.yaml (Q060)
   capa: web
   comprobaciones:
@@ -1268,7 +1268,7 @@ requisitos:
   - web:X38
   - web:X40
 - id: N6
-  texto: '«Elige tu servicio» de escucha: el botón principal lleva al servicio preferido (Q085)'
+  texto: '«Elige tu servicio» de escucha: el botón principal lleva al servicio preferido (Q085); mientras no se elija otro, Tidal (mensaje 545)'
   origen: data/peticiones.yaml
   capa: web
   comprobaciones:
@@ -1812,7 +1812,7 @@ requisitos:
   comprobaciones:
   - web:X136
 - id: X137
-  texto: 'F7 y F8: el cambio de pantalla es un fundido (View Transitions) si el navegador lo soporta y sigue funcionando si no; el service worker sirve el cascarón de lo guardado y actualiza detrás, con app.js y styles.css versionados por contenido en index.html'
+  texto: 'F7 y F8: el cambio de pantalla es de una vez, sin fundido ni animación (mensaje 545: el fundido se veía como un parpadeo); el service worker sirve el cascarón de lo guardado y actualiza detrás, con app.js y styles.css versionados por contenido en index.html'
   origen: data/tareas.yaml (N9.94)
   capa: web
   comprobaciones:
