@@ -588,6 +588,8 @@ validacion:
   # R43: un disco conocido apartado por una regla del usuario no cuenta como perdido (sí se lista aparte)
   famosos_motivos_validos: '(?i)\bEP\b|SINGLE|reedición|Compilation|recopilatorio|idioma [a-z]{3}|Live\b|directo|fuera de la ventana'
   fama_min_pct: 95                  # R42: discos publicados con medida de fama
+  sellos_grandes: 300               # N9.644: a los sellos con más discos se les exige ficha
+  sellos_ficha_min_pct: 80          # …y la tienen al menos estos
   taxonomia_min_discos_subgenero: 10   # R48: un subgénero con menos discos no ayuda a filtrar
   taxonomia_max_pct_familia: 30        # R48: ninguna familia con más de este % de los discos
   cobertura_min_pct: {portada: 95, fecha_exacta: 85, sello: 70, pistas: 80, enlace_escucha: 80, subgenero: 75}

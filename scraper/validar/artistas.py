@@ -4,7 +4,7 @@ from __future__ import annotations
 import os
 
 from ..config import ruta
-from .comun import R, _leer, _publicados, comprobacion
+from .comun import R, _leer, _publicados, _yaml, comprobacion
 
 
 def _artistas_publicados(c):
@@ -132,3 +132,21 @@ def aportacion_fuentes_artistas(c):
     avisos = [f"{x['nombre']}: {x['aviso_aportacion']}" for x in f.values() if x["aviso_aportacion"]]
     valor = {k: {"consultas": x["consultas"], "aciertos": x["aciertos"], "tasa_pct": x["tasa_pct"]} for k, x in f.items()}
     return R("aviso" if avisos else "ok", valor, "aportación y acierto de cada fuente de artistas", avisos)
+
+
+@comprobacion
+def fichas_sellos(c):
+    """N9.644: los sellos con más discos tienen algo que contar en su página (país, años, web, dueño, texto o logotipo) y ningún logotipo copiado falta del disco."""
+    from ..sellos import claves_de
+    from ..web.sellos import clave_sello, finales_de
+    info = _leer(c.rutas.get("sellos_info", "data/sellos_info.json"), None)
+    if not info:
+        return R("sin_datos", detalle="aún no hay data/sellos_info.json (fase sellos)")
+    cfg = _yaml("data/sellos.yaml", {})
+    (suyos, _), fin = claves_de(c.discos, cfg), finales_de(cfg)
+    grandes = sorted(suyos, key=lambda k: (-len(suyos[k]), k))[:int(c.umb.get("sellos_grandes", 300))]
+    sin = [k for k in grandes if not any((info.get(clave_sello(k, fin)) or {}).get(x) for x in ("pais", "desde", "web", "dueno", "texto", "logo"))]
+    faltan = [u for x in info.values() if (u := (x.get("logo") or {}).get("u", "")).startswith("img/") and not os.path.exists(ruta(os.path.join("site", u)))]
+    pct, minimo = round(100 * (len(grandes) - len(sin)) / len(grandes), 1) if grandes else 0, float(c.umb.get("sellos_ficha_min_pct", 80))
+    return R("fallo" if faltan or pct < minimo else "ok", pct, f"{len(grandes) - len(sin)} de los {len(grandes)} sellos con más discos con datos propios (mínimo {minimo:g} %); "
+             f"{len(faltan)} logotipos apuntados sin su copia", faltan + sin)
