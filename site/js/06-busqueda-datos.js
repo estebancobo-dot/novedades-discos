@@ -676,7 +676,7 @@ function completarParcial(carga) {
     listo = true;
     if (turno !== TURNO_PINTADO) return;                 // ya se ha pintado otra cosa
     if (VISTAS.actual) Object.assign(VISTAS.actual, { ok: !VISTAS.espera, seq: VISTAS.nuevos.length });      // ya está entera: se guarda para volver a ella (N9.635: no se quitaba la marca y «atrás» la rehacía desde arriba)
-    if (espera) { espera(); return; }
+    if (espera) espera();      // la tanda que se pidió antes de tiempo se añade debajo, sin tocar la cabecera: el total se corrige igual (en Fanzine se quedaba en «168+»)
     totalCabecera(n0 + "+", FMT.num.format(DATOS.discos.filter(d => pasa(d)).length));
   });
 }

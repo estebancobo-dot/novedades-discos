@@ -86,3 +86,14 @@ test('mensaje 553 · con la vista Tabla, «Muy esperados» sale en lista, con el
   await page.goto('./?orden=calendario'); await listo(page); const una = page.locator('main .rejilla.carril .tarjeta').first(); await una.waitFor();
   expect((await una.boundingBox()).width).toBeGreaterThan(page.viewportSize().width - 60);
 });
+
+// 24-dic: en Fanzine (portadas pequeñas) la lista pedía la segunda tanda antes de que llegaran todos los datos y el total se quedaba en «168+ discos» para siempre; en los demás, al bajar deprisa
+for (const estilo of ['revista', 'vinilo', 'escenario', 'fanzine']) test(`${estilo}: el total de un género se corrige al llegar todos los datos, aunque se baje antes`, async ({ page }) => {
+  await page.addInitScript(e => localStorage.setItem('nd:estilo', JSON.stringify(e)), estilo); await preparar(page);
+  let suelta; const espera = new Promise(r => { suelta = r; });
+  await page.route(/data\/inicio_resto\.json/, async r => { await espera; await r.continue(); });
+  await page.goto('./?familia=country'); const total = page.locator('#contenido .barra-lista > .b-n').first();
+  await expect(total).toContainText('+'); await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await page.waitForTimeout(400); suelta();
+  await expect(total).not.toContainText('+'); const dice = +(await total.textContent()).replace(/\D/g, '');
+  expect(dice).toBe(await page.evaluate(() => DATOS.discos.filter(d => pasa(d)).length));
+});
