@@ -1,13 +1,13 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-24 15:03 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-24T14:35:24+00:00.
+Escrito solo el 2026-12-24 15:04 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-24T15:04:20+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 342 de 356 en verde (**96 %**) · 🟡 aviso 7 · 🔴 fallo 2 · ⚫ sin comprobar 5
-- **Tus peticiones del chat**: 176 de 263 cumplidas (**67 %**); 61 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Requisitos**: 341 de 356 en verde (**96 %**) · 🟡 aviso 8 · 🔴 fallo 2 · ⚫ sin comprobar 5
+- **Tus peticiones del chat**: 172 de 263 cumplidas (**65 %**); 65 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 - **Tareas cerradas**: 658 hechas · 618 citan una prueba (que esa prueba sea buena está por medir) · **0 aceptadas por ti**
 
@@ -31,7 +31,7 @@ Escrito solo el 2026-12-24 15:03 UTC (proceso y validación: `python -m scraper.
 
 ## En marcha
 
-- Proceso de datos (incremental), empezado el 2026-12-24 14:39 UTC: fase **validar** (14 de 15). Faltan: auditoria.
+- Proceso de datos (incremental), empezado el 2026-12-24 14:39 UTC: fase **—** (14 de 15). Faltan: auditoria.
 
 ## Qué falta para terminar
 
@@ -48,8 +48,8 @@ Escrito solo el 2026-12-24 15:03 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 23 validaciones seguidas en rojo)
-- 🔴 M5: Preguntas y explicaciones no técnicas — **sin tarea que lo arregle** (lleva 5 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 24 validaciones seguidas en rojo)
+- 🔴 M5: Preguntas y explicaciones no técnicas — **sin tarea que lo arregle** (lleva 6 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
@@ -68,12 +68,16 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q016 (mensaje 1): Plan corto antes de programar y un commit por fase — falta R34
 - Q018 (mensaje 2): Preguntas y explicaciones sin tecnicismos — falta M5
 - Q027 (mensaje 13): Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14) — falta R46
+- Q034 (mensaje 25): Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) — falta R37
 - Q038 (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) — falta P4
+- Q041 (mensaje 42): Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? — falta R37
+- Q042 (mensaje 43): Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar — falta R37
 - Q043 (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? — falta P4
+- Q045 (mensaje 49): Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible — falta R37
 - Q046 (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) — falta P4
 - Q051 (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden — falta R44
 - Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta P4
-- Q053 (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada — falta P4
+- Q053 (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada — falta P4, R37
 - Q061 (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82) — falta R44
 - Q068 (mensaje 85): Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados — falta R47
 - Q070 (mensaje 85): Cómo se decidieron los géneros y subgéneros — falta R46
@@ -123,7 +127,7 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q258 (mensaje 545): El rediseño aún tiene muchos fallos: Tidal como servicio principal, desplegables raros que se quedan marcados, memoria de los filtros al navegar, «atrás» que no vuelve al sitio, parpadeos y transiciones raras, menú de abajo al pulsarlo muchas veces, controles pegados, cómo cambian estilos, letra y colores y en qué se basan claro y oscuro, datos opcionales, pestañas en disco y artista; y lanzar la carga — falta N9.629
 - Q260 (mensaje 547): Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos opcionales y pestañas; qué enseña cada vista; listas de fin de año por género y crítico; y sellos con logotipo y más datos — falta N9.644
 - Q262 (mensaje 552): En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin cargar por defecto; hacerlo bien en otra fase — falta N9.647
-- Q264 (mensaje 556): Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web — falta N9.644, N9.649
+- Q264 (mensaje 556): Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web — falta R37, N9.644, N9.649
 
 ## Lo que Claude descartó sin preguntarte
 

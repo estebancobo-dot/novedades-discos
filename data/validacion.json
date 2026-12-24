@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-24T14:35:24+00:00",
+ "fecha": "2026-12-24T15:04:20+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -31,10 +31,10 @@
    "ok": 3
   },
   "procesos": {
-   "ok": 17,
+   "ok": 16,
    "sin_comprobar": 2,
-   "fallo": 1,
-   "aviso": 3
+   "aviso": 4,
+   "fallo": 1
   },
   "publicacion": {
    "ok": 1
@@ -310,7 +310,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 23
+   "rojo_seguidas": 24
   },
   "R27": {
    "estado": "ok",
@@ -416,7 +416,7 @@
    "fase_duena": "orquestacion"
   },
   "R37": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "procesos",
    "texto": "Persistencia, tolerancia a fallos y reanudar. El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación",
    "comprobaciones": [
@@ -482,7 +482,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion",
-   "rojo_seguidas": 5
+   "rojo_seguidas": 6
   },
   "M7": {
    "estado": "ok",
@@ -4330,7 +4330,7 @@
   "modelo_de_datos": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "datos que no cumplen data/modelo.yaml, de 18391 discos y 13942 artistas; sin unir a su artista 1024; unidos a un artista sin ficha todavía 4",
+   "detalle": "datos que no cumplen data/modelo.yaml, de 18391 discos y 13969 artistas; sin unir a su artista 993; unidos a un artista sin ficha todavía 4",
    "ejemplos": [
     "black-swan-ruins-and-roses",
     "black-swan-fairytales-and-feathered-dreams",
@@ -4733,7 +4733,7 @@
   },
   "origen_artistas": {
    "estado": "ok",
-   "valor": 86.8,
+   "valor": 86.9,
    "detalle": "% de discos (con artista en MusicBrainz) con el país del artista (mínimo 80 %)",
    "ejemplos": []
   },
@@ -4746,7 +4746,7 @@
   "fama_cobertura": {
    "estado": "ok",
    "valor": 95.7,
-   "detalle": "17299 de 18075 discos con alguna medida de fama (mínimo 95.0 %)",
+   "detalle": "17304 de 18075 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Adam Majdecki‐Janicki – Synthworks",
@@ -4782,13 +4782,13 @@
      "max_semana_pct": 12.3
     },
     "parecidos": {
-     "con_fecha": 13627,
+     "con_fecha": 13636,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
      "max_semana_pct": 12.3
     },
     "discografias_sin_total": 404,
-    "discos_sin_artista_pct": 5.6
+    "discos_sin_artista_pct": 5.4
    },
    "detalle": "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)",
    "ejemplos": []
@@ -4802,13 +4802,13 @@
      "tasa_pct": 85.9
     },
     "listenbrainz": {
-     "consultas": 13955,
-     "aciertos": 12759,
+     "consultas": 13964,
+     "aciertos": 12767,
      "tasa_pct": 91.4
     },
     "deezer": {
      "consultas": 15968,
-     "aciertos": 12876,
+     "aciertos": 12877,
      "tasa_pct": 80.6
     },
     "wikidata": {
@@ -4859,25 +4859,16 @@
   },
   "tamano_sitio": {
    "estado": "ok",
-   "valor": 33.9,
-   "detalle": "site/ ocupa 364 MB, el 34 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "valor": 34.1,
+   "detalle": "site/ ocupa 366 MB, el 34 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "portadas_de_casa": {
    "estado": "ok",
-   "valor": 99.7,
-   "detalle": "99.7 % de 17740 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 2621, otras webs 53, Cover Art Archive 1; 651 discos sin portada; la foto grande de la ficha también es nuestra en el 82.2 %",
+   "valor": 100.0,
+   "detalle": "100.0 % de 17740 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 2621, Cover Art Archive 1; 651 discos sin portada; la foto grande de la ficha también es nuestra en el 82.2 %",
    "ejemplos": [
-    "Water Damage – Hotel Vegas 071725",
-    "Water Damage – Flying Island Fest 102525",
-    "haircuts for men – ナンシウェーブ vol 02",
-    "The Pilots – Aloha",
-    "Christian Wig; Mark Olitsky; Dave Rice; Fred Goodnight – Gate to Go Through",
-    "kyrie seiko – SLIGHTLY ➴ BOYHOOD",
-    "kyrie seiko – THE FLESH",
-    "kyrie seiko – THE BEEF",
-    "kyrie seiko – CANNIBALSEASON.zip",
-    "Richard Youngs – Time Drive"
+    "Francisco López & Theo Nugraha – Anchoretic Paralogue"
    ]
   },
   "mejores_del_anio": {
@@ -4962,9 +4953,9 @@
    "estado": "aviso",
    "valor": {
     "discos_viejos": 0,
-    "cache_pct": 0.4
+    "cache_pct": 46.7
    },
-   "detalle": "solo el 0.4 % de las peticiones vino de la caché (mínimo 50 %)",
+   "detalle": "solo el 46.7 % de las peticiones vino de la caché (mínimo 50 %)",
    "ejemplos": []
   },
   "cache_fuera_de_git": {
@@ -4974,10 +4965,12 @@
    "ejemplos": []
   },
   "ejecucion_sin_parar": {
-   "estado": "ok",
-   "valor": "terminada",
-   "detalle": "la última ejecución terminó",
-   "ejemplos": []
+   "estado": "aviso",
+   "valor": "a medias",
+   "detalle": "la ejecución del 2026-12-24T14:39 sigue a medias (sin terminar); la diaria la continúa",
+   "ejemplos": [
+    "validar: en_curso"
+   ]
   },
   "llm_sin_pago": {
    "estado": "ok",
@@ -5230,8 +5223,8 @@
   }
  },
  "totales": {
-  "ok": 342,
-  "aviso": 7,
+  "ok": 341,
+  "aviso": 8,
   "fallo": 2,
   "sin_comprobar": 5
  },
@@ -5240,8 +5233,8 @@
    "ok": 141
   },
   "vigila": {
-   "ok": 201,
-   "aviso": 7,
+   "ok": 200,
+   "aviso": 8,
    "fallo": 2,
    "sin_comprobar": 1
   },
@@ -5251,8 +5244,8 @@
  },
  "peticiones": {
   "total": 264,
-  "cumplida": 176,
-  "pendiente": 61,
+  "cumplida": 172,
+  "pendiente": 65,
   "rechazada": 1,
   "sin_comprobar": 26,
   "lista": [
@@ -5502,8 +5495,10 @@
     "id": "Q034",
     "mensaje": 25,
     "pide": "Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48)",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R37"
+    ]
    },
    {
     "id": "Q035",
@@ -5553,15 +5548,19 @@
     "id": "Q041",
     "mensaje": 42,
     "pide": "Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker?",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R37"
+    ]
    },
    {
     "id": "Q042",
     "mensaje": 43,
     "pide": "Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R37"
+    ]
    },
    {
     "id": "Q043",
@@ -5583,8 +5582,10 @@
     "id": "Q045",
     "mensaje": 49,
     "pide": "Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R37"
+    ]
    },
    {
     "id": "Q046",
@@ -5647,7 +5648,8 @@
     "pide": "Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada",
     "estado": "pendiente",
     "faltan": [
-     "P4"
+     "P4",
+     "R37"
     ]
    },
    {
@@ -7252,6 +7254,7 @@
     "pide": "Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web",
     "estado": "pendiente",
     "faltan": [
+     "R37",
      "N9.644",
      "N9.649"
     ]

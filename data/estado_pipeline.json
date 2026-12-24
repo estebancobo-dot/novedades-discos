@@ -1065,10 +1065,14 @@
    "cache_nuevos": 0
   },
   "validar": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-24T15:03:38+00:00",
-   "segundos": 0,
-   "estimado_seg": 29
+   "segundos": 41,
+   "estimado_seg": 29,
+   "fin": "2026-12-24T15:04:22+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 41.4,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
