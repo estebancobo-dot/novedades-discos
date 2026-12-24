@@ -164,7 +164,7 @@ function anadirHTML(main, html) { main.append(plantilla(html)); }
 // N9.635 (mensajes 534 y 542): UNA reserva de fotos para toda la web. La foto se baja antes de llegar a ella: primero las que se ven, luego las que vienen al bajar (las que ya están
 // escritas y las del trozo siguiente de la lista), después las que se han dejado atrás y, con el móvil parado, las primeras de las otras pestañas. Siempre la misma foto que se
 // va a enseñar (mismo `srcset` y `sizes`, no otra más pequeña). Sustituye al vigilante de «3.000 px antes», que al bajar deprisa se quedaba corto, y a los `new Image()` sueltos.
-const FOTOS_A_LA_VEZ = 48, MARGEN_LISTA = 3000;      // MARGEN_LISTA: cuánto antes del final se añade el trozo siguiente
+const FOTOS_A_LA_VEZ = 24, MARGEN_LISTA = 3000;      // MARGEN_LISTA: cuánto antes del final se añade el trozo siguiente
 // Cuántas fotos por delante: al abrir, desde que se empieza a bajar y con mala conexión (solo al bajar). Con el dedo sin parar pasan de 50 a 75 por segundo: con 120 por delante y 20
 // a la vez, a los 8 segundos faltaba la mitad (N9.637, mensaje 546: Country, todos los años)
 const RESERVA = { quieto: 90, bajando: 360, lenta: 12 };
@@ -185,14 +185,15 @@ function prepararFoto({ src, srcset = "", sizes = "" }) {
 const fotosDe = html => { const x = document.createElement("template"); x.innerHTML = html; return [...x.content.querySelectorAll("img")].map(i => ({ src: i.getAttribute("src"), srcset: i.getAttribute("srcset") || "", sizes: i.sizes })); };
 function pedirFotos() {
   if (document.hidden || typeof DATOS === "undefined" || !DATOS) return;
-  const ficha = $("#ficha"), caja = ficha?.open ? ficha : $("#contenido"), imgs = [...caja.querySelectorAll("img")], lenta = redLenta();
+  const ficha = $("#ficha"), caja = ficha?.open ? ficha : $("#contenido"), imgs = caja.getElementsByTagName("img"), lenta = redLenta();
   let a = 0, b = imgs.length;      // la primera que se ve (van en orden de arriba abajo)
   while (a < b) { const m = (a + b) >> 1; if (imgs[m].getBoundingClientRect().bottom > 0) b = m; else a = m + 1; }
   if (!FOTOS.movida) for (let i = a; i < imgs.length; i++) { const r = imgs[i].getBoundingClientRect(); if (r.top > innerHeight) break; if (!imgs[i].complete && r.left < innerWidth && r.right > 0) return; }      // al abrir no se compite con lo que se ve
   const tope = lenta ? (FOTOS.movida ? RESERVA.lenta : 0) : FOTOS.movida ? RESERVA.bajando : RESERVA.quieto, libre = () => FOTOS.enCurso.size < FOTOS_A_LA_VEZ;
+  const hueco = im => im.hueco ||= im.clientWidth ? (im.clientWidth < 120 ? .25 : 1) : 0;      // se mide una sola vez: esta función corre con cada foto que llega. Las pequeñas (cuatro por sello) pesan la cuarta parte
   const pedir = im => { if (im.loading === "lazy") { im.loading = "eager"; enCurso(im); } };
   let faltan = tope;
-  for (let i = a; i < imgs.length && faltan > 0; i++) { if (!libre()) return; pedir(imgs[i]); faltan -= imgs[i].clientWidth < 120 ? .25 : 1; }      // las pequeñas (cuatro por sello) pesan la cuarta parte
+  for (let i = a; i < imgs.length && faltan > 0; i++) { if (!libre()) return; pedir(imgs[i]); faltan -= hueco(imgs[i]) || .25; }
   const v = VISTAS.actual;
   if (!ficha?.open && faltan > 0 && v?.lista) {      // las tandas que aún no están escritas, de una en una: cada una se mira una sola vez
     const de = [v.k, DATOS.discos.length].join("|"); if (FOTOS.de !== de) Object.assign(FOTOS, { de, cola: [], tanda: 0 });

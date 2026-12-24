@@ -1100,7 +1100,7 @@ requisitos:
   comprobaciones:
   - peticiones_registradas
 - id: C21
-  texto: 'Cada canción de la ficha enlaza a su página (Deezer)'
+  texto: 'Cada canción de la ficha se abre en el servicio de escucha elegido (Tidal si no se elige otro)'
   origen: data/peticiones.yaml (Q060)
   capa: web
   comprobaciones:

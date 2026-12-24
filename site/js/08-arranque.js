@@ -402,13 +402,13 @@ if ("serviceWorker" in navigator) addEventListener("load", () => navigator.servi
 (() => {
   const cab = document.querySelector(".cab");
   if (!cab) return;
-  let ultima = window.scrollY, pendiente = false;
+  let ultima = window.scrollY, pendiente = false; const ventanas = document.getElementsByTagName("dialog"), panel = $("#panel");      // (colección viva: buscar en toda la página en cada fotograma, con 1.500 discos, frenaba la bajada)
   window.addEventListener("scroll", () => {
     if (pendiente) return;
     pendiente = true;
     requestAnimationFrame(() => {
       const y = window.scrollY, estrecha = window.innerWidth < 760;
-      const abierto = document.querySelector("dialog[open]") || !document.querySelector("#panel")?.hidden;
+      const abierto = [...ventanas].some(d => d.open) || !panel?.hidden;
       if (!estrecha || y < 160 || abierto) cab.classList.remove("oculta");
       else if (y > ultima + 6) cab.classList.add("oculta");
       else if (y < ultima - 6) cab.classList.remove("oculta");

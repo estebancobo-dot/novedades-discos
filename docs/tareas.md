@@ -8,7 +8,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 
 1. **N9.636** · en curso — Navegación en dos direcciones (mensajes 545 y 546): hacia dentro (lista, disco, otro disco, artista) y hacia los lados (menú de abajo, también dentro de un disco y de un artista), con memoria por sección. Antes había cinco sitios que guardaban la posición por su cuenta: 18 de 71 vueltas salían mal en paseos al azar
    - Se comprueba: tests/e2e/pantallas/paseo.spec.cjs en verde y el mismo paseo en la web publicada sin fallos
-2. **N9.637** · en curso — Portadas al bajar mucho rato seguido (mensaje 546). En la web publicada, 20 s por Country entero: faltaban 13-17 %, y 41-69 % a partir de los 8 s. La reserva pedía 20 a la vez y 120 por delante; ahora 48 y 360
+2. **N9.637** · en curso — Portadas al bajar mucho rato seguido (mensaje 546). En la web publicada, 20 s por Country entero: faltaban 13-17 %, y 41-69 % a partir de los 8 s. La reserva pedía 20 a la vez y 120 por delante; ahora 24 y 360 (con 48 a la vez no había menos huecos y una lista de 1.500 discos bajaba a 12-26 fotogramas por segundo en GitHub)
    - Se comprueba: huecos.cjs --solo seguido por debajo de huecos_seguido_pct_max en local y en la web publicada
 3. **N9.638** · en curso — Desplegables y botones con un solo aspecto y aire entre ellos en los cuatro estilos, claro y oscuro; tras tocarlos no se quedan marcados (mensaje 545)
    - Se comprueba: paseo.spec.cjs (recuadro) y estilos.spec.cjs en verde; mirados en la web publicada

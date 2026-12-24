@@ -792,8 +792,8 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const can = await p.evaluate(() => [...document.querySelectorAll('dialog#ficha .canciones li .c-dur')].map(e => e.textContent));
     comprobar(can.length === w6.conCanciones.n && can.every(x => /^\d+:\d\d$/.test(x)), `ficha: lista de canciones con duración (${can.length})`, 'C10');
     const enlaces = await p.evaluate(() => [...document.querySelectorAll('dialog#ficha .canciones li a.c-titulo')].map(a => a.href));
-    comprobar(enlaces.length === can.length && enlaces.every(h => /^https:\/\/www\.deezer\.com\/track\/\d+$/.test(h)),
-      `ficha: cada canción enlaza a su página en Deezer (${enlaces.length})`, 'C10');
+    comprobar(enlaces.length === can.length && enlaces.every(h => /^(https:\/\/tidal\.com|tidal:\/)\/search/.test(h)),
+      `ficha: cada canción se abre en el servicio de escucha, que es Tidal si no se elige otro (${enlaces.length})`, 'C10');
     apuntar('C21', enlaces.length === can.length && enlaces.length > 0 && enlaces.every(h => /^https:\/\/www\.deezer\.com\/track\/\d+$/.test(h)));
   } else comprobar(false, 'ficha: lista de canciones con duración (ningún disco tiene canciones)', 'C10');
   if (w6.conOtros) {
@@ -3286,7 +3286,7 @@ if (corre('C')) {
   {
     const { ctx } = await ctxF({ reducedMotion: 'no-preference' }); const p = await ctx.newPage();
     await p.addInitScript(() => { window.__nVT = 0; const o = document.startViewTransition?.bind(document); if (o) document.startViewTransition = cb => { window.__nVT++; return o(cb); }; });
-    await listoN9(p); await p.click('#secMejor'); await p.waitForFunction(() => estado.orden === 'mejor' && document.querySelector('#contenido [data-seccion]'), null, { timeout: 15000 });
+    await listoN9(p); await p.click('#secMejor'); await p.waitForFunction(() => estado.orden === 'mejor' && document.querySelector('#contenido [data-seccion]'), null, { timeout: 15000 }); await p.waitForFunction(() => document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
     const a = await p.evaluate(() => ({ n: window.__nVT, anim: document.getAnimations().filter(x => x.effect?.target?.closest?.('#contenido, #ficha')).length })); await ctx.close();
     comprobar(a.n === 0 && a.anim === 0, `N9.636: al cambiar de sección no hay fundido (${a.n}) ni nada animado en la lista (${a.anim})`, 'X137');
     comprobar(/const VERSION = "v(1[3-9]|[2-9]\d)"/.test(swJs) && /js\\\/\[\\w-\]\+\\\.js\|letras\\\/\[\\w-\]\+\\\.woff2\|styles\\\.css/.test(swJs) && /stale-while-revalidate/.test(swJs) && /<script src="js\/01-base\.js\?v=[0-9a-f]{8}"/.test(indexHtml) && /href="styles\.css\?v=[0-9a-f]{8}"/.test(indexHtml),

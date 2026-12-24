@@ -920,8 +920,7 @@ small { font-size: 13px; }
 /* N9.94 (F4/F7): la previa escrita en la página ocupa lo mismo que la pantalla final (texto de relleno invisible) */
 .previa .fantasma { visibility: hidden; }
 /* N9.113: mientras llegan datos (Mi música, artista nuevo…) la pantalla anterior se atenúa con retraso (solo si tarda más de 150 ms) en vez de quedarse congelada sin señal */
-#contenido[aria-busy="true"] { opacity: .55; transition: opacity .2s ease .15s; pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { #contenido[aria-busy="true"] { transition: none; } }
+#contenido[aria-busy="true"] { opacity: .55; transition: opacity 0s .6s; pointer-events: none; }      /* solo si tarda de verdad: atenuar a los 0,15 s se veía como un parpadeo en cada cambio (mensaje 545) */
 
 /* N9.24 (WCAG 1.4.11, 13-dic): el borde de los campos de texto, fechas y selectores se distingue del fondo con ≥ 3:1 (antes 1,2–1,6:1) */
 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]), select:not([hidden]), textarea,
