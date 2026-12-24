@@ -348,7 +348,7 @@ busqueda_inversa:
     - {id: femmetal, nombre: "Femmetal", web: "https://femmetal.rocks"}
   solo_titulares_reglas: {es_resena_blanca: ['\breviews?\b'], secciones: {aceptan: ['review', '^albums$']}}       # en estas solo vale lo que dice «review»
   # N9.661 (24-dic): revistas sin la lista de WordPress, por su mapa web (scraper/mapas_web.py). `resena` = qué direcciones son reseñas de discos. `sin_frase` = su resumen es
-  # una ficha de datos o no dan: no se pide la página. Se habían descartado sin mirar esto. Medidas ese día: 1.600 discos nuestros con reseña en alguna, unos 240 que no tenían ninguna. Ninguna bloquea, y ni su robots.txt ni sus condiciones lo prohíben.
+  # una ficha de datos o no dan: no se pide la página. Se habían descartado sin mirar esto. Medidas ese día: 1.810 discos nuestros con reseña en alguna, 297 que no tenían ninguna. Ninguna bloquea, y ni su robots.txt ni sus condiciones lo prohíben.
   por_mapa:
     - {id: outofrage, nombre: "Out of Rage", mapa: ["https://www.outofrage.net/blog-posts-sitemap.xml"], resena: '/post/review-'}
     - {id: wonderboxmetal, nombre: "Wonderbox Metal", mapa: ["https://wonderboxmetal.com/sitemap.xml"], resena: '-review/$'}
@@ -364,6 +364,13 @@ busqueda_inversa:
     - {id: rockingmagpie, nombre: "The Rocking Magpie", mapa: ["https://rockingmagpie.wordpress.com/sitemap.xml"], resena: '/20\d\d/', sin_frase: true}
     - {id: auralaggravation, nombre: "Aural Aggravation", mapa: ["https://auralaggravation.com/sitemap.xml"], resena: '/20\d\d/\d\d/\d\d/(?!listen|watch)', frase_quitar: '^.{0,80}?\d{4} Christopher Nosnibor\s*'}
     - {id: chicagobluesguide, nombre: "Chicago Blues Guide", mapa: ["https://www.chicagobluesguide.com/blog-posts-sitemap.xml"], resena: '/post/', sin_frase: true}
+    # sin mapa web: su lista de reseñas por páginas (`paginas` = cuántas la primera vez: hasta enero de 2025)
+    - {id: punknews, nombre: "Punknews.org", lista: "https://www.punknews.org/reviews?page={pagina}", paginas: 20, resena: '/review/\d+/'}
+    - {id: scenepointblank, nombre: "Scene Point Blank", lista: "https://www.scenepointblank.com/reviews/?page={pagina}", paginas: 25, resena: '/reviews/(?!browse/)[^/]+/[^/]+/$', trozos: 2}
+    - {id: metaltrenches, nombre: "Metal Trenches", lista: "https://metaltrenches.com/reviews?page={pagina}", paginas: 25, resena: '/reviews/.+-\d+$', texto: '^(.+?) \(Album Review\)'}
+    - {id: bigtakeover, nombre: "The Big Takeover", lista: "https://bigtakeover.com/reviews", resena: '/recordings/', texto: '^(.+?)(?: \([^()]*\))?$'}
+    - {id: seaoftranquility, nombre: "Sea of Tranquility", lista: "https://www.seaoftranquility.org/reviews.php", resena: 'op=showcontent&id=\d+$', texto: '^(.+?)[ †*]*$', sin_frase: true}
+    - {id: kerrang, nombre: "Kerrang!", lista: "https://www.kerrang.com/categories/album-reviews/p{pagina}", paginas: 20, resena: '/album-review-'}
   palabras_de_resena: [album, review, reviews, first, listen, the, a, an, and, by, of, s, lp, ep, cd, new, deluxe, edition]      # lo único que puede sobrar al quitar artista y disco
   frases_por_carga: 60     # las revistas `por_mapa` dan la frase página a página: las que falten, en la siguiente carga
   no_es_resena: ['\binterview\b', '\bpremiere[sd]?\b', '\bnews\b', '\btour dates?\b', '\bannounces?\b', '\bplaylist\b', '\bbest of (20\d\d|the (year|month|week|decade))\b', '\bunveils?\b', '\[(photos|video|song review)\]', '\bshares?\b.*\b(from|single|video|track)\b', '\b(gig|single|live) review\b', '\breleases?\b.*\bsingle\b', '\bpodcast\b', '\breveals?\b.*\btrack ?list\b', '/(news|interviews?|features?|lists?)/']

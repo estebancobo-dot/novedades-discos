@@ -236,7 +236,7 @@ def revistas(cfg: dict) -> list[dict]:
     propias = [f for f in cargar_yaml("data/fuentes.yaml")["fuentes"] if f["id"] in ids and f.get("activa", True) is not False]
     return [{**f, **(f.get("busqueda_inversa") or {})} for f in propias] \
         + [{**(cfg.get("solo_titulares_reglas") or {}), **f} for f in cfg.get("solo_titulares") or []] \
-        + [{"es_resena_blanca": [], "web": f["mapa"][0], **f} for f in cfg.get("por_mapa") or []]          # `resena` ya dice qué direcciones son reseñas
+        + [{"es_resena_blanca": [], "web": f.get("lista") or f["mapa"][0], **f} for f in cfg.get("por_mapa") or []]          # `resena` ya dice qué direcciones son reseñas
 
 
 def main() -> int:
@@ -265,11 +265,13 @@ def main() -> int:
         pr = por_revista[f["id"]] = {"peticiones": 0, "titulares": 0, "aciertos": 0}
         p_ind = os.path.join(ruta(cfg["carpeta"]), f"{f['id']}.json")
         indice, vetada = _leer_json(p_ind), cache.get(f"_vetada|{f['id']}")
+        por_direccion = bool(f.get("mapa") or f.get("lista"))          # el titular es el nombre de la página: reglas más estrictas
         host, leida = re.match(r"https?://[^/]+", f["web"]).group(0), False
         if not f.get("sin_pedir") and (not vetada or (hoy - dt.date.fromisoformat(vetada["fecha"])).days >= int(cfg["vetada_dias"])):
             cache.pop(f"_vetada|{f['id']}", None)
             try:
-                pr["peticiones"] = mapas_web.actualizar(nav, f, indice, min(mas_antiguo, hoy - dt.timedelta(days=int(cfg["desde_dias"]))).isoformat()) if f.get("mapa") \
+                pr["peticiones"] = mapas_web.leer_lista(nav, f, indice) if f.get("lista") \
+                    else mapas_web.actualizar(nav, f, indice, min(mas_antiguo, hoy - dt.timedelta(days=int(cfg["desde_dias"]))).isoformat()) if f.get("mapa") \
                     else actualizar_indice(nav, host, indice, hoy, int(cfg["desde_dias"]), int(cfg["por_pagina"]), int(cfg["max_paginas"]), mas_antiguo)
                 leida = True
             except (Prohibido, Bloqueado, SinTitulares) as e:
@@ -282,11 +284,11 @@ def main() -> int:
             guardar_json(p_ind, indice, ensure_ascii=False, indent=0)          # lo leído hasta un corte también vale
         posts = indice.get("posts") or []
         halladas = casar_indice(posts, discos, cfg.get("no_es_resena"), f.get("es_resena_blanca", cfg.get("es_resena_blanca")), titulo_min, tolerancia,
-                                {**(cfg.get("secciones") or {}), **(f.get("secciones") or {})}, set(cfg["palabras_de_resena"]) if f.get("mapa") else None)
+                                {**(cfg.get("secciones") or {}), **(f.get("secciones") or {})}, set(cfg["palabras_de_resena"]) if por_direccion else None)
         if leida:
             try:
                 unicas, de_quien = list({x["url"]: x for x in halladas.values()}.values()), {x["url"]: por_id[i] for i, x in halladas.items()}
-                pr["peticiones"] += mapas_web.pedir_frases(nav, unicas, 0 if f.get("sin_frase") else int(cfg["frases_por_carga"]), de_quien, f.get("frase_quitar")) if f.get("mapa") \
+                pr["peticiones"] += mapas_web.pedir_frases(nav, unicas, 0 if f.get("sin_frase") else int(cfg["frases_por_carga"]), de_quien, f.get("frase_quitar")) if por_direccion \
                     else pedir_frases(nav, host, unicas, int(cfg["frases_por_peticion"]), de_quien, f.get("frase_quitar"))
             except (Prohibido, Bloqueado) as e:
                 cache[f"_vetada|{f['id']}"] = {"fecha": hoy.isoformat()}

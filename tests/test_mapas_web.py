@@ -26,7 +26,7 @@ class Nav:
         r = self.paginas.get(url, (404, ""))
         if isinstance(r, Exception):
             raise r
-        return type("R", (), {"estado": r[0], "texto": r[1]})()
+        return type("R", (), {"estado": r[0], "texto": r[1], "url": url})()
 
 
 def test_lee_solo_las_resenas_recientes_y_no_repite():
@@ -52,6 +52,34 @@ def test_si_no_se_puede_leer_se_dice_y_lo_que_habia_se_conserva(respuesta, error
     with pytest.raises(error):
         M.actualizar(nav, {"mapa": ["https://r.example/1.xml", "https://r.example/2.xml"], "resena": "/a/"}, ind, "2025-01-01")
     assert len(ind["posts"]) == 1 and (len(nav.pedidas) == 1) == (error is Bloqueado)
+
+
+def lista(*enlaces):
+    return "<ul>" + "".join(f'<li><a href="{u}"></a><a href="{u}">{t}</a></li>' for u, t in enlaces) + '<li><a href="/reviews/browse/rock/">Rock</a></li></ul>'
+
+
+def test_lista_de_resenas_por_paginas():
+    """La primera vez se leen `paginas`; después se para en la primera sin nada nuevo. Un corte a medias no la da por entera."""
+    f = {"lista": "https://r.example/reviews?page={pagina}", "paginas": 3, "resena": r"/reviews/(?!browse/)[^/]+/[^/]+/$", "trozos": 2}
+    pags = {f["lista"].format(pagina=n): (200, lista((f"/reviews/neon-macaw/letters-{n}/", "Neon Macaw"))) for n in (1, 2, 3)}
+    nav, ind = Nav({**pags, f["lista"].format(pagina=2): ConnectionError("corte")}), {}
+    with pytest.raises(ConnectionError):
+        M.leer_lista(nav, f, ind)
+    assert [p["titular"] for p in ind["posts"]] == ["neon macaw letters 1"] and not ind.get("entera")
+    del ind["posts"][0]
+    assert M.leer_lista(Nav(pags), f, ind) == 3 and len(ind["posts"]) == 3 and M.leer_lista(Nav(pags), f, ind) == 1
+    assert ind["posts"][0]["url"] == "https://r.example/reviews/neon-macaw/letters-1/"
+
+
+def test_lista_con_el_titular_en_el_enlace_y_pagina_que_cambia():
+    f = {"lista": "https://r.example/reviews", "resena": "/recordings/", "texto": r"^(.+?)(?: \([^()]*\))?$"}
+    ind = {}
+    assert M.leer_lista(Nav({f["lista"]: (200, lista(("/recordings/1", "Neon Macaw – Letters (Skep Wax)")))}), f, ind) == 1 and ind["posts"][0]["titular"] == "Neon Macaw – Letters"
+    with pytest.raises(ConnectionError, match="ninguna reseña"):
+        M.leer_lista(Nav({f["lista"]: (200, lista())}), f, {})
+    with pytest.raises(ConnectionError, match="http 404"):
+        M.leer_lista(Nav({}), f, ind)
+    assert len(ind["posts"]) == 1
 
 
 @pytest.mark.parametrize("titular, artista, titulo, vale", [      # casos reales del 24-dic-2026
@@ -82,7 +110,8 @@ def test_la_frase_sale_del_resumen_de_la_pagina_y_no_se_vuelve_a_pedir():
 
 
 def test_la_configuracion_de_cada_revista_esta_completa():
-    fuentes = {f["id"]: f for f in B.revistas(CFG) if f.get("mapa")}
+    fuentes = {f["id"]: f for f in B.revistas(CFG) if f.get("mapa") or f.get("lista")}
     assert len(fuentes) == len(CFG["por_mapa"]) and len({f["id"] for f in B.revistas(CFG)}) == len(B.revistas(CFG))
     for f in fuentes.values():
-        assert f["nombre"] and all(u.startswith("https://") for u in f["mapa"]) and re.compile(f["resena"])
+        assert f["nombre"] and all(u.startswith("https://") for u in f.get("mapa") or [f["lista"]]) and re.compile(f["resena"])
+        assert int(f.get("paginas", 1)) == 1 or "{pagina}" in f["lista"]

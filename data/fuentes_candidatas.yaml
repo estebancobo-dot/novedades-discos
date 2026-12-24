@@ -15,7 +15,7 @@ candidatas:
   - {familia: rock, nombre: Classic Rock Review, url: "https://www.classicrockreview.com/feed/", resultado: descartada, motivo: "reseña discos antiguos y sus titulares no traen artista y título", probada: 2026-12-06}
   - {familia: rock, nombre: MusicRadar rock, url: "https://www.musicradar.com/feeds/tag/rock", resultado: descartada, motivo: "guías de guitarras, no discos", probada: 2026-12-06}
   # --- punk y garage
-  - {familia: punkgarage, nombre: Punknews.org, url: "https://www.punknews.org/rss", resultado: descartada, motivo: "la dirección del RSS da 404", probada: 2026-12-06}
+  - {familia: punkgarage, nombre: Punknews.org, url: "https://www.punknews.org/rss", resultado: activada, id: punknews, motivo: "por su lista de reseñas (N9.661): 67 discos nuestros, 16 sin ninguna reseña", probada: 2026-12-24}
   - {familia: punkgarage, nombre: Razorcake, url: "https://razorcake.org/feed/", resultado: descartada, motivo: "pide una verificación a los programas las dos veces que se probó (la segunda, el 24-dic con permiso del usuario); no se insiste", probada: 2026-12-24}
   - {familia: punkgarage, nombre: Punk Globe, url: "https://www.punkglobe.com/feed", resultado: descartada, motivo: "revista mensual: sus titulares son secciones, sin artista y título", probada: 2026-12-06}
   - {familia: punkgarage, nombre: New Noise, url: "https://www.newnoise.com/feed/", resultado: descartada, motivo: "no respondió en la prueba (502)", probada: 2026-12-06}
@@ -25,7 +25,7 @@ candidatas:
   - {familia: indiepop, nombre: Gorilla vs. Bear, url: "https://www.gorillavsbear.net/feed/", resultado: descartada, motivo: "publica canciones sueltas, no discos", probada: 2026-12-06}
   - {familia: indiepop, nombre: PopMatters, url: "https://www.popmatters.com/feed", resultado: descartada, motivo: "mezcla cine, series y listas; titulares sin artista y título", probada: 2026-12-06}
   - {familia: indiepop, nombre: BrooklynVegan, url: "https://www.brooklynvegan.com/feed/", resultado: descartada, motivo: "su robots.txt no permite leer", probada: 2026-12-06}
-  - {familia: indiepop, nombre: Indie Shuffle, url: "https://www.indieshuffle.com/feed/", resultado: descartada, motivo: "la dirección del RSS da 404", probada: 2026-12-06}
+  - {familia: indiepop, nombre: Indie Shuffle, url: "https://www.indieshuffle.com/feed/", resultado: descartada, motivo: "mapa web de canciones sueltas", probada: 2026-12-06}
   # --- synth y oscuro
   - {familia: synthdark, nombre: Post-Punk.com, url: "https://post-punk.com/feed/", resultado: descartada, motivo: "su robots.txt no permite leer", probada: 2026-12-06}
   - {familia: synthdark, nombre: Brutal Resonance, url: "https://www.brutalresonance.com/feed/", resultado: descartada, motivo: "su certificado de seguridad no es válido", probada: 2026-12-06}
@@ -35,7 +35,7 @@ candidatas:
   - {familia: metal, nombre: MetalSucks, url: "https://metalsucks.net/feed/", resultado: descartada, motivo: "opinión y humor; sus titulares no traen artista y título", probada: 2026-12-06}
   - {familia: metal, nombre: Invisible Oranges, url: "https://www.invisibleoranges.com/feed/", resultado: descartada, motivo: "su robots.txt no permite leer", probada: 2026-12-06}
   # --- 24-dic (mensaje 565): 50 webs que no leíamos, con una o dos peticiones a cada una
-  - {familia: country, nombre: Lonesome Highway, url: "https://www.lonesomehighway.com", resultado: descartada, motivo: "sin lista de entradas ni RSS que se pueda leer", probada: 2026-12-24}
+  - {familia: country, nombre: Lonesome Highway, url: "https://www.lonesomehighway.com", resultado: descartada, motivo: "cada página reseña varios discos: 96 discos nuestros, 5 sin reseña; haría falta un lector propio", probada: 2026-12-24}
   - {familia: country, nombre: The Rocking Magpie, url: "https://rockingmagpie.wordpress.com", resultado: activada, id: rockingmagpie, motivo: "por su mapa web (N9.661): 75 discos nuestros, 10 sin ninguna reseña", probada: 2026-12-24}
   - {familia: country, nombre: Entertainment Focus, url: "https://entertainment-focus.com", resultado: descartada, motivo: "sin lista de entradas ni RSS que se pueda leer", probada: 2026-12-24}
   - {familia: country, nombre: Holler, url: "https://holler.country", resultado: activada, id: hollermag, motivo: "por su mapa web (N9.661): 16 discos nuestros, 6 sin ninguna reseña", probada: 2026-12-24}
@@ -57,15 +57,15 @@ candidatas:
   - {familia: metal, nombre: Heavy Blog Is Heavy, url: "https://www.heavyblogisheavy.com", resultado: activada, id: heavyblog, motivo: "por su mapa web (N9.661): 115 discos nuestros, 9 sin ninguna reseña", probada: 2026-12-24}
   - {familia: metal, nombre: Last Rites, url: "https://yourlastrites.com", resultado: descartada, motivo: "pide una verificación a los programas las dos veces que se probó (la segunda, el 24-dic con permiso del usuario); no se insiste", probada: 2026-12-24}
   - {familia: rock, nombre: Progradar, url: "https://www.progradar.org", resultado: descartada, motivo: "su robots.txt no permite leer", probada: 2026-12-24}
-  - {familia: punkgarage, nombre: Scene Point Blank, url: "https://www.scenepointblank.com", resultado: descartada, motivo: "sin lista de entradas ni RSS que se pueda leer", probada: 2026-12-24}
+  - {familia: punkgarage, nombre: Scene Point Blank, url: "https://www.scenepointblank.com", resultado: activada, id: scenepointblank, motivo: "por su lista de reseñas (N9.661): 80 discos nuestros, 25 sin ninguna reseña", probada: 2026-12-24}
   - {familia: punkgarage, nombre: The Punk Site, url: "https://thepunksite.com", resultado: descartada, motivo: "deja leer la primera página y a la segunda pide verificación (dos veces el 24-dic); no se insiste", probada: 2026-12-24}
   - {familia: metal, nombre: New Noise Magazine, url: "https://newnoisemagazine.com", resultado: descartada, motivo: "su robots.txt no permite leer", probada: 2026-12-24}
-  - {familia: rock, nombre: Stereoboard, url: "https://www.stereoboard.com", resultado: descartada, motivo: "sin lista de entradas ni RSS que se pueda leer", probada: 2026-12-24}
-  - {familia: indiepop, nombre: The Big Takeover, url: "https://bigtakeover.com", resultado: descartada, motivo: "sin lista de entradas ni RSS que se pueda leer", probada: 2026-12-24}
+  - {familia: rock, nombre: Stereoboard, url: "https://www.stereoboard.com", resultado: descartada, motivo: "mapa web de entradas de conciertos; sus reseñas no se distinguen", probada: 2026-12-24}
+  - {familia: indiepop, nombre: The Big Takeover, url: "https://bigtakeover.com", resultado: activada, id: bigtakeover, motivo: "por su lista de reseñas (N9.661): 8 discos nuestros, 3 sin ninguna reseña", probada: 2026-12-24}
   - {familia: indiepop, nombre: Pitch Perfect, url: "https://www.pitchperfectsite.com", resultado: descartada, motivo: "responde 403 a los programas las dos veces que se probó (la segunda, el 24-dic con permiso del usuario); no se insiste", probada: 2026-12-24}
   - {familia: indiepop, nombre: Beats Per Minute, url: "https://beatsperminute.com", resultado: activada, id: bpm_revista, motivo: "por su mapa web (N9.661): 201 discos nuestros, 26 sin ninguna reseña", probada: 2026-12-24}
   - {familia: hardrock, nombre: Rocknload, url: "https://rocknloadmag.com", resultado: activada, id: rocknload, probada: 2026-12-24}
-  - {familia: rock, nombre: Sea of Tranquility, url: "https://www.seaoftranquility.org", resultado: descartada, motivo: "sin lista de entradas ni RSS que se pueda leer", probada: 2026-12-24}
+  - {familia: rock, nombre: Sea of Tranquility, url: "https://www.seaoftranquility.org", resultado: activada, id: seaoftranquility, motivo: "por su lista de reseñas (N9.661): 24 discos nuestros, 1 sin ninguna reseña", probada: 2026-12-24}
   - {familia: rock, nombre: Spill Magazine, url: "https://spillmagazine.com", resultado: descartada, motivo: "pide una verificación a los programas las dos veces que se probó (la segunda, el 24-dic con permiso del usuario); no se insiste", probada: 2026-12-24}
   - {familia: metal, nombre: Rockposer, url: "https://rock-poser.com", resultado: descartada, motivo: "su robots.txt no permite leer", probada: 2026-12-24}
   - {familia: country, nombre: Bluegrass Unlimited, url: "https://www.bluegrassunlimited.com", resultado: descartada, motivo: "su robots.txt no permite leer", probada: 2026-12-24}
@@ -82,7 +82,7 @@ candidatas:
   - {familia: synthdark, nombre: "NewRetroWave", url: "https://newretrowave.com", resultado: descartada, motivo: "cine y vídeos; ninguna reseña de nuestros discos en las 100 últimas", probada: 2026-12-24}
   - {familia: synthdark, nombre: "Chain D.L.K.", url: "https://chaindlk.com", resultado: descartada, motivo: "casi todo son notas de prensa: 3 discos sin reseña de 100 entradas", probada: 2026-12-24}
   - {familia: synthdark, nombre: "Sounds and Shadows", url: "https://soundsandshadows.com", resultado: descartada, motivo: "100 entradas en dos años y medio: 6 discos sin reseña", probada: 2026-12-24}
-  - {familia: punkgarage, nombre: "Maximum Rocknroll", url: "https://www.maximumrocknroll.com", resultado: descartada, motivo: "sus reseñas no están en la lista de entradas", probada: 2026-12-24}
+  - {familia: punkgarage, nombre: "Maximum Rocknroll", url: "https://www.maximumrocknroll.com", resultado: descartada, motivo: "por su mapa web: 3 discos nuestros, 2 sin reseña (casi todo singles y maquetas)", probada: 2026-12-24}
   - {familia: metal, nombre: "Decibel", url: "https://www.decibelmagazine.com", resultado: descartada, motivo: "casi todo son noticias y estrenos: 4 discos sin reseña de 100 entradas", probada: 2026-12-24}
   - {familia: metal, nombre: "Noob Heavy", url: "https://noobheavy.com", resultado: descartada, motivo: "su robots.txt no se pudo bajar: no se sabe qué permite", probada: 2026-12-24}
   - {familia: metal, nombre: "Grizzly Butts", url: "https://grizzlybutts.com", resultado: descartada, motivo: "su dirección lleva ahora a una web de apuestas: la revista ya no está ahí (24-dic)", probada: 2026-12-24}
@@ -90,9 +90,9 @@ candidatas:
   - {familia: metal, nombre: "ThePRP", url: "https://www.theprp.com", resultado: descartada, motivo: "solo noticias", probada: 2026-12-24}
   - {familia: metal, nombre: "Wonderbox Metal", url: "https://wonderboxmetal.com", resultado: activada, id: wonderboxmetal, motivo: "por su mapa web (N9.661): 395 discos nuestros, 47 sin ninguna reseña", probada: 2026-12-24}
   - {familia: rock, nombre: "The Obelisk", url: "https://theobelisk.net/obelisk", resultado: descartada, motivo: "casi todo son noticias: 1 disco sin reseña de 100 entradas", probada: 2026-12-24}
-  - {familia: rock, nombre: "Post-Rock Nation", url: "https://postrocknation.com", resultado: descartada, motivo: "sin lista de entradas ni RSS que se pueda leer", probada: 2026-12-24}
+  - {familia: rock, nombre: "Post-Rock Nation", url: "https://postrocknation.com", resultado: descartada, motivo: "por su mapa web: 4 discos nuestros, 2 sin reseña", probada: 2026-12-24}
   - {familia: rock, nombre: "Wall of Sound", url: "https://wallofsoundau.com", resultado: activada, id: wallofsound, motivo: "por su mapa web (N9.661): 126 discos nuestros, 7 sin ninguna reseña", probada: 2026-12-24}
-  - {familia: rock, nombre: "Kerrang", url: "https://www.kerrang.com", resultado: descartada, motivo: "sin lista de entradas ni RSS que se pueda leer", probada: 2026-12-24}
+  - {familia: rock, nombre: "Kerrang", url: "https://www.kerrang.com", resultado: activada, id: kerrang, motivo: "por su lista de reseñas (N9.661): 248 discos nuestros, 25 sin ninguna reseña", probada: 2026-12-24}
   - {familia: indiepop, nombre: "Flood", url: "https://floodmagazine.com", resultado: descartada, motivo: "sin lista de entradas ni RSS que se pueda leer", probada: 2026-12-24}
   - {familia: indiepop, nombre: "Far Out", url: "https://faroutmagazine.co.uk", resultado: descartada, motivo: "100 entradas en dos días y ninguna es reseña de un disco nuestro", probada: 2026-12-24}
   - {familia: indiepop, nombre: "Melodic", url: "https://www.melodicmag.com", resultado: descartada, motivo: "casi todo son sencillos: 1 disco sin reseña de 100 entradas", probada: 2026-12-24}
@@ -122,21 +122,21 @@ candidatas:
   - {familia: metal, nombre: "Metal Reviews", url: "https://metalreviews.com", resultado: descartada, motivo: "responde 403 a los programas las dos veces que se probó (la segunda, el 24-dic con permiso del usuario); no se insiste", probada: 2026-12-24}
   - {familia: hardrock, nombre: "Cryptic Rock", url: "https://crypticrock.com", resultado: descartada, motivo: "pide una verificación a los programas las dos veces que se probó (la segunda, el 24-dic con permiso del usuario); no se insiste", probada: 2026-12-24}
   - {familia: indiepop, nombre: "Take Effect", url: "https://takeeffectreviews.com", resultado: descartada, motivo: "sin lista de entradas ni RSS que se pueda leer", probada: 2026-12-24}
-  - {familia: metal, nombre: "Metal Trenches", url: "https://metaltrenches.com", resultado: descartada, motivo: "sin lista de entradas ni RSS que se pueda leer", probada: 2026-12-24}
+  - {familia: metal, nombre: "Metal Trenches", url: "https://metaltrenches.com", resultado: activada, id: metaltrenches, motivo: "por su lista de reseñas (N9.661): 132 discos nuestros, 25 sin ninguna reseña", probada: 2026-12-24}
   - {familia: metal, nombre: "Lambgoat", url: "https://lambgoat.com", resultado: activada, id: lambgoat, motivo: "por su mapa web (N9.661): 49 discos nuestros, 5 sin ninguna reseña", probada: 2026-12-24}
   - {familia: metal, nombre: "Out of Rage", url: "https://www.outofrage.net", resultado: activada, id: outofrage, motivo: "por su mapa web (N9.661): 451 discos nuestros, 53 sin ninguna reseña", probada: 2026-12-24}
-  - {familia: indiepop, nombre: "Sense Music", url: "https://www.sensemusicmedia.com", resultado: descartada, motivo: "sin lista de entradas ni RSS que se pueda leer", probada: 2026-12-24}
-  - {familia: punkgarage, nombre: "In Spite", url: "https://www.inspitemagazine.com", resultado: descartada, motivo: "sin lista de entradas ni RSS que se pueda leer", probada: 2026-12-24}
+  - {familia: indiepop, nombre: "Sense Music", url: "https://www.sensemusicmedia.com", resultado: descartada, motivo: "por su mapa web: 12 discos nuestros, 0 sin reseña", probada: 2026-12-24}
+  - {familia: punkgarage, nombre: "In Spite", url: "https://www.inspitemagazine.com", resultado: descartada, motivo: "por su mapa web: 3 discos nuestros, 1 sin reseña", probada: 2026-12-24}
   - {familia: indiepop, nombre: "DIY Magazine", url: "https://diymag.com", resultado: activada, id: diymag, motivo: "por su mapa web (N9.661): 314 discos nuestros, 29 sin ninguna reseña", probada: 2026-12-24}
   - {familia: indiepop, nombre: "Popdose", url: "https://popdose.com", resultado: descartada, motivo: "2 discos sin reseña de 300 entradas", probada: 2026-12-24}
-  - {familia: folk, nombre: "Jambands", url: "https://jambands.com", resultado: descartada, motivo: "solo 10 entradas a la vista y ninguna es de un disco nuestro", probada: 2026-12-24}
+  - {familia: folk, nombre: "Jambands", url: "https://jambands.com", resultado: descartada, motivo: "en su página de reseñas, 6 discos nuestros, 4 sin reseña; sin mapa ni páginas anteriores", probada: 2026-12-24}
   - {familia: folk, nombre: "Relix", url: "https://relix.com", resultado: activada, id: relix, motivo: "por su mapa web (N9.661): 45 discos nuestros, 11 sin ninguna reseña", probada: 2026-12-24}
   - {familia: indiepop, nombre: "HHV Mag", url: "https://www.hhv-mag.com", resultado: activada, id: hhvmag, motivo: "por su mapa web (N9.661): 161 discos nuestros, 22 sin ninguna reseña", probada: 2026-12-24}
   - {familia: punkgarage, nombre: "Janky Smooth", url: "https://www.jankysmooth.com", resultado: descartada, motivo: "300 entradas desde 2022: 2 discos nuestros, ya con reseña", probada: 2026-12-24}
   - {familia: punkgarage, nombre: "Peppermint Iguana", url: "https://peppermintiguana.co.uk", resultado: descartada, motivo: "300 entradas desde 2022: 3 discos nuestros, ya con reseña", probada: 2026-12-24}
   - {familia: indiepop, nombre: "The AU Review", url: "https://www.theaureview.com", resultado: descartada, motivo: "casi todo son noticias y cine: 1 disco sin reseña de 300 entradas", probada: 2026-12-24}
   - {familia: indiepop, nombre: "Aural Aggravation", url: "https://auralaggravation.com", resultado: activada, id: auralaggravation, motivo: "por su mapa web (N9.661): 60 discos nuestros, 8 sin ninguna reseña", probada: 2026-12-24}
-  - {familia: indiepop, nombre: "Onyx Music Reviews", url: "https://onyxmusicreviews.com", resultado: descartada, motivo: "sin lista de entradas ni RSS que se pueda leer", probada: 2026-12-24}
-  - {familia: synthdark, nombre: "easure", url: "https://easure.net", resultado: descartada, motivo: "sin lista de entradas ni RSS que se pueda leer", probada: 2026-12-24}
+  - {familia: indiepop, nombre: "Onyx Music Reviews", url: "https://onyxmusicreviews.com", resultado: descartada, motivo: "por su mapa web: 4 discos nuestros, 1 sin reseña", probada: 2026-12-24}
+  - {familia: synthdark, nombre: "easure", url: "https://easure.net", resultado: descartada, motivo: "es una tienda; textos en alemán", probada: 2026-12-24}
   - {familia: blues, nombre: "Chicago Blues Guide", url: "https://www.chicagobluesguide.com", resultado: activada, id: chicagobluesguide, motivo: "por su mapa web (N9.661): 17 discos nuestros, 0 sin ninguna reseña", probada: 2026-12-24}
-  - {familia: hardrock, nombre: "Riffology", url: "https://riffology.co", resultado: descartada, motivo: "sin lista de entradas ni RSS que se pueda leer", probada: 2026-12-24}
+  - {familia: hardrock, nombre: "Riffology", url: "https://riffology.co", resultado: descartada, motivo: "por su mapa web: 17 discos nuestros, 1 sin reseña", probada: 2026-12-24}
