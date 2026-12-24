@@ -26,7 +26,7 @@ from . import datos_io
 from .punto_control import volcar_unidades
 from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo
-from .config import RAIZ, cargar_config, cargar_fuentes, cargar_yaml, ruta
+from .config import RAIZ, cargar_config, cargar_fuentes, cargar_yaml, desde_anio, ruta
 from .http import Navegador
 from .lectores import Item, ResultadoFuente, leer_fuente
 from .musicbrainz import MusicBrainz, alarma_repetidas
@@ -89,6 +89,8 @@ def fase_preparar(c):
     if fechas:                      # un caso concreto: «2025-12-01:2025-12-31» (un mes), «2026-01-01:2026-12-31» (un año)…
         desde, hasta_pedida = (dt.date.fromisoformat(x) for x in fechas.split(":"))
         hasta = max(hasta_pedida, hasta)     # 8-dic: con «…:2026-12-08» se perdieron los 198 discos próximos; el tramo es lo que se LEE, no lo que se descarta
+        if fuentes and desde.year < int(fuentes[0].get("_anio_ventana") or desde.year):      # N9.658: un año anterior a la ventana también cambia las direcciones por año
+            desde_anio(fuentes, desde.year)
     # 23-dic: desde dónde se CONSERVA lo de cargas anteriores. `--fechas` solo cambia lo que se lee: con la misma fecha para todo, releer noviembre borraba lo de antes
     c.ventana_desde = min(c.ventana_desde, desde)
     margen = dt.timedelta(days=int(reglas.get("margen_dias", 14)))

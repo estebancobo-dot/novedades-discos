@@ -227,7 +227,8 @@ def main(args: list[str]) -> int:
         with tempfile.TemporaryDirectory(dir=os.environ.get("RUNNER_TEMP")) as tmp:
             bajar(nav, f"{c['base']}{ultimo}/mbdump-cover-art-archive.tar.bz2", TABLAS_PORTADA, tmp)
             bajar(nav, f"{c['base']}{ultimo}/mbdump.tar.bz2", TABLAS, tmp)
-            print(f"tablas sacadas en {time.time() - t:.0f} s", flush=True)
+            peso = sum(e.stat().st_size for e in os.scandir(tmp) if e.is_file())
+            print(f"tablas sacadas en {time.time() - t:.0f} s: {peso / 1e9:.1f} GB; quedan libres {shutil.disk_usage(tmp).free / 1e9:.0f} GB", flush=True)
             n = escribir(leer(tmp, gids), destino, ultimo, int(c.get("minimo", 1)))
     print(f"Detalles listos: {n} de {len(gids)} discos, {os.path.getsize(destino) / 1e6:.0f} MB, {time.time() - t:.0f} s", flush=True)
     return 0

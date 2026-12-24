@@ -36,6 +36,7 @@
 
 # ---- Macros: trozos de regex reutilizables. En un patrón se escriben {{NOMBRE}} ----
 macros:
+  ANIOS: '20\d\d'      # al cargar las fuentes, los años que se leen y los dos siguientes (scraper/config.py, `desde_anio`)
   MES: '(?:January|February|March|April|May|June|July|August|September|October|November|December)'
   # Título entre comillas (curvas, rectas, simples o dobles); admite apóstrofos dentro.
   T: '(?:“(?P<titulo>[^”\n]+)”|‘(?P<titulo_2>(?:[^’\n]|’(?=[a-zA-Z]))+)’|"(?P<titulo_3>[^"\n]+)"|''(?P<titulo_4>(?:[^''\n]|''(?=[a-zA-Z]))+)'')'
@@ -862,7 +863,7 @@ fuentes:
   excluir: '(?i)anniversary|deluxe|re-?issue|remaster|box ?set|\bEP\b'
   patrones:
     # "REVIEW: LION’S SHARE – INFERNO (2026)" y "ONES WE MISSED 2026: ACID REIGN – DAZE OF THE WEEK"; el año entre paréntesis es el del disco
-    - '^(?:REVIEW|ONES WE MISSED(?: 20\d\d)?)\s*:\s*(?P<artista>[^–\n]+?)\s+[–-]\s+(?P<titulo>[^\n(]+?)\s*(?:\(20(?:2[5-9]|[3-9]\d)\))?\s*$'
+    - '^(?:REVIEW|ONES WE MISSED(?: 20\d\d)?)\s*:\s*(?P<artista>[^–\n]+?)\s+[–-]\s+(?P<titulo>[^\n(]+?)\s*(?:\({{ANIOS}}\))?\s*$'
 
 - id: razorsedge
   nombre: The Razor’s Edge (metal)
@@ -920,7 +921,7 @@ fuentes:
   excluir: '(?i)anniversary|deluxe|re-?issue|remaster|box ?set|\bEP\b'
   patrones:
     # "Album Review – Seid / Dystopolis (2026)"
-    - '^Album Review\s*[–-]\s*(?P<artista>[^/\n]+?)\s+/\s+(?P<titulo>[^\n]+?)\s*\(20(?:2[5-9]|[3-9]\d)\)\s*$'
+    - '^Album Review\s*[–-]\s*(?P<artista>[^/\n]+?)\s+/\s+(?P<titulo>[^\n]+?)\s*\({{ANIOS}}\)\s*$'
 
 - id: dprp
   nombre: DPRP (rock progresivo)
@@ -998,8 +999,8 @@ fuentes:
   vecinos: {activo: true, min_coincidencias: 3, max: 6000, refrescar_dias: 30}   # 24-dic: 3 de todos los guardados (antes 2 de los mirados ese día) · 6-dic: con 3000 se cortaba entre los de 3 coincidencias (Caitlyn Smith)
   # N9.103-1.5 (13-dic): ~11.262 peticiones por carga → tope. Los artistas sin álbum en la ventana se recuerdan `sin_novedades_dias` (no se
   # vuelven a preguntar); con el tope agotado se sigue en la carga siguiente por los artistas consultados hace más.
-  hilos: 4                      # N9.401: a la vez; el ritmo (4 por segundo como mucho) no cambia
-  presupuesto_peticiones: 8000  # unos 33 min a 4 por segundo, a la vez que las demás fuentes
+  hilos: 8                      # N9.401: a la vez; el ritmo lo pone `peticiones.intervalos`
+  presupuesto_peticiones: 8000  # unos 17 min a 8 por segundo, a la vez que las demás fuentes
   presupuesto_fraccion_artistas: 0.75   # el resto del presupuesto es para los discos de los vecinos
   sin_novedades_dias: 14
 
@@ -1247,7 +1248,7 @@ fuentes:
   anio_desde_url: 'albums-of-(\d{4})'
   urls: []
   paginacion:
-    anios: {plantilla: "https://beatsperminute.com/bpms-top-50-albums-of-{anio}/", desde: 2025, hasta: actual}
+    anios: {plantilla: "https://beatsperminute.com/bpms-top-50-albums-of-{anio}/", desde: ventana, hasta: actual}
   texto:
     marcas: {"em, i": "«»", "h2, h3, h4": ["##", ""]}
   patrones:
@@ -1292,7 +1293,7 @@ fuentes:
   anio_desde_url: '/year/(\d{4})'
   urls: []
   paginacion:
-    anios: {plantilla: "https://theshfl.com/year/{anio}", desde: 2025, hasta: actual}
+    anios: {plantilla: "https://theshfl.com/year/{anio}", desde: ventana, hasta: actual}
   texto: {enlaces: true}
   patrones:
     - '^⟦[^⟧]*/album/[^⟧]*⟧(?P<titulo>[^\n⟦]+)\n(?P<artista>[^\n⟦]+)$'
@@ -1309,7 +1310,7 @@ fuentes:
   urls: []
   paginacion:
     # gráfica anual de radios de raíces; solo años cerrados (la del año en curso está a medias)
-    anios: {plantilla: "https://www.rootsmusicreport.com/charts/print_chart/album/genre/blues/yearly/{anio}", desde: 2025, hasta: anterior}
+    anios: {plantilla: "https://www.rootsmusicreport.com/charts/print_chart/album/genre/blues/yearly/{anio}", desde: ventana, hasta: anterior}
   patrones:
     # "1 | Ain't Done with the Blues | Buddy Guy | RCA/Silvertone | Electric Blues" (solo los 50 primeros)
     - '^(?P<puesto>[1-9]|[1-4]\d|50)\s*\|\s*(?P<titulo>[^|\n]+?)\s*\|\s*(?P<artista>[^|\n]+?)\s*\|\s*(?P<sello>[^|\n]*?)\s*\|\s*(?P<genero>[^|\n]*?)\s*$'
@@ -1325,7 +1326,7 @@ fuentes:
   anio_desde_url: 'yearly/(\d{4})'
   urls: []
   paginacion:
-    anios: {plantilla: "https://www.rootsmusicreport.com/charts/print_chart/album/genre/country/yearly/{anio}", desde: 2025, hasta: anterior}
+    anios: {plantilla: "https://www.rootsmusicreport.com/charts/print_chart/album/genre/country/yearly/{anio}", desde: ventana, hasta: anterior}
   patrones:
     - '^(?P<puesto>[1-9]|[1-4]\d|50)\s*\|\s*(?P<titulo>[^|\n]+?)\s*\|\s*(?P<artista>[^|\n]+?)\s*\|\s*(?P<sello>[^|\n]*?)\s*\|\s*(?P<genero>[^|\n]*?)\s*$'
 
@@ -1340,7 +1341,7 @@ fuentes:
   anio_desde_url: 'yearly/(\d{4})'
   urls: []
   paginacion:
-    anios: {plantilla: "https://www.rootsmusicreport.com/charts/print_chart/album/genre/folk/yearly/{anio}", desde: 2025, hasta: anterior}
+    anios: {plantilla: "https://www.rootsmusicreport.com/charts/print_chart/album/genre/folk/yearly/{anio}", desde: ventana, hasta: anterior}
   patrones:
     - '^(?P<puesto>[1-9]|[1-4]\d|50)\s*\|\s*(?P<titulo>[^|\n]+?)\s*\|\s*(?P<artista>[^|\n]+?)\s*\|\s*(?P<sello>[^|\n]*?)\s*\|\s*(?P<genero>[^|\n]*?)\s*$'
 
@@ -1355,7 +1356,7 @@ fuentes:
   anio_desde_url: 'yearly/(\d{4})'
   urls: []
   paginacion:
-    anios: {plantilla: "https://www.rootsmusicreport.com/charts/print_chart/album/genre/bluegrass/yearly/{anio}", desde: 2025, hasta: anterior}
+    anios: {plantilla: "https://www.rootsmusicreport.com/charts/print_chart/album/genre/bluegrass/yearly/{anio}", desde: ventana, hasta: anterior}
   patrones:
     - '^(?P<puesto>[1-9]|[1-4]\d|50)\s*\|\s*(?P<titulo>[^|\n]+?)\s*\|\s*(?P<artista>[^|\n]+?)\s*\|\s*(?P<sello>[^|\n]*?)\s*\|\s*(?P<genero>[^|\n]*?)\s*$'
 
@@ -1370,7 +1371,7 @@ fuentes:
   anio_desde_url: 'yearly/(\d{4})'
   urls: []
   paginacion:
-    anios: {plantilla: "https://www.rootsmusicreport.com/charts/print_chart/album/sub_genre/blues-rock/yearly/{anio}", desde: 2025, hasta: anterior}
+    anios: {plantilla: "https://www.rootsmusicreport.com/charts/print_chart/album/sub_genre/blues-rock/yearly/{anio}", desde: ventana, hasta: anterior}
   patrones:
     - '^(?P<puesto>[1-9]|[1-4]\d|50)\s*\|\s*(?P<titulo>[^|\n]+?)\s*\|\s*(?P<artista>[^|\n]+?)\s*\|\s*(?P<sello>[^|\n]*?)\s*$'   # sin columna de subgénero
 
@@ -1415,7 +1416,7 @@ fuentes:
   anio_desde_url: 'best-of-(\d{4})'
   urls: []
   paginacion:
-    anios: {plantilla: "https://post-punk.com/post-punk-com-the-best-of-{anio}", desde: 2025, hasta: actual}
+    anios: {plantilla: "https://post-punk.com/post-punk-com-the-best-of-{anio}", desde: ventana, hasta: actual}
   patrones:
     - '^\d{1,2}\.\s+(?P<artista>[^–\n]+?)\s+–\s+(?P<titulo>[^\n<]+?)\s*$'
 

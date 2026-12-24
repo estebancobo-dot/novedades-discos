@@ -75,18 +75,37 @@ def _limpio(p: dict) -> dict:
             "categorias": [c[9:] for c in p.get("class_list") or [] if str(c).startswith("category-")]}      # N9.550: la sección en la que la revista lo publica
 
 
-def actualizar_indice(nav, host: str, indice: dict, hoy: dt.date, desde_dias: int, por_pagina: int = 100, max_paginas: int = 40) -> int:
+def actualizar_indice(nav, host: str, indice: dict, hoy: dt.date, desde_dias: int, por_pagina: int = 100, max_paginas: int = 40, desde: dt.date | None = None) -> int:
     """Añade a `indice` ({«cursor»: fecha-hora del último post, «posts»: [...]}) los posts nuevos de la revista y devuelve las peticiones
-    hechas. Retomable: el cursor avanza con cada página (orden ascendente), así que un corte no pierde nada. Tras `max_paginas` para."""
-    cursor = indice.get("cursor") or f"{(hoy - dt.timedelta(days=desde_dias)).isoformat()}T00:00:00"
-    vistos = {p["url"] for p in indice.setdefault("posts", [])}
+    hechas. Retomable: el cursor avanza con cada página (orden ascendente), así que un corte no pierde nada. Tras `max_paginas` para.
+    N9.658: si hay discos más antiguos que lo ya leído (`desde`), primero se lee ese hueco (`atras`: {cursor, hasta}), con el mismo tope y también retomable."""
+    inicio = min(desde or hoy, hoy - dt.timedelta(days=desde_dias)).isoformat()
+    if indice.get("posts"):
+        leido = indice.get("desde") or min((p["fecha"] for p in indice["posts"] if p.get("fecha")), default=inicio)
+        if not indice.get("atras") and inicio < leido:
+            indice["atras"] = {"cursor": f"{inicio}T00:00:00", "hasta": f"{leido}T23:59:59"}
+    if not indice.get("posts") or indice.get("atras"):
+        indice["desde"] = min(inicio, indice.get("desde") or inicio)
     peticiones = 0
+    if indice.get("atras"):
+        peticiones, acabado = _leer_tramo(nav, host, indice, indice["atras"], por_pagina, max_paginas)
+        if acabado:
+            del indice["atras"]
+    indice.setdefault("cursor", f"{inicio}T00:00:00")
+    return peticiones + (_leer_tramo(nav, host, indice, indice, por_pagina, max_paginas - peticiones)[0] if max_paginas > peticiones else 0)
+
+
+def _leer_tramo(nav, host: str, indice: dict, tramo: dict, por_pagina: int, max_paginas: int) -> tuple[int, bool]:
+    """Los posts desde `tramo["cursor"]` (y hasta `tramo["hasta"]`, si lo lleva), del más antiguo al más nuevo. Devuelve (peticiones, si ha llegado al final)."""
+    cursor = tramo["cursor"]
+    vistos = {p["url"] for p in indice.setdefault("posts", [])}
+    peticiones, hasta = 0, f"&before={urllib.parse.quote(tramo['hasta'])}" if tramo.get("hasta") else ""
     for pagina in range(1, max_paginas + 1):
         r = nav.get(f"{host}/wp-json/wp/v2/posts?per_page={por_pagina}&page={pagina}&orderby=date&order=asc"
-                    f"&after={urllib.parse.quote(cursor)}&_fields=link,title,date,class_list")
+                    f"&after={urllib.parse.quote(cursor)}{hasta}&_fields=link,title,date,class_list")
         peticiones += 1
         if r.estado == 400:                                  # WordPress: «página fuera de rango» = no quedan más
-            break
+            return peticiones, True
         if r.estado >= 500 or r.estado == 408:
             raise ConnectionError(f"http {r.estado}")
         if r.estado != 200 or not r.texto.lstrip().startswith("["):
@@ -98,10 +117,10 @@ def actualizar_indice(nav, host: str, indice: dict, hoy: dt.date, desde_dias: in
                 vistos.add(q["url"])
                 indice["posts"].append(q)
         if lote:
-            indice["cursor"] = (lote[-1].get("date") or cursor)[:19]
+            tramo["cursor"] = (lote[-1].get("date") or cursor)[:19]
         if len(lote) < por_pagina:
-            break
-    return peticiones
+            return peticiones, True
+    return peticiones, False
 
 
 _RX_CODIGO = re.compile(r"\[/?(?:vc_|[a-z_]+\s+[a-z_-]+=)[^\]]*(?:\]|$)")          # restos de maquetación de WordPress: «[vc_row type="…"]»
@@ -221,6 +240,7 @@ def main() -> int:
     nav, candado, t0 = Navegador(config, RAIZ), threading.Lock(), time.time()
     por_revista: dict[str, dict] = {}
     lista = revistas(cfg)
+    mas_antiguo = dt.date.fromisoformat(min((d["fecha"][:10] for d in discos if len(d.get("fecha") or "") >= 10), default=hoy.isoformat())) - dt.timedelta(days=30)      # las revistas escriben algo antes de que salga
 
     def revista(f: dict) -> None:
         """Una revista = un hilo (cada web lleva su propio ritmo en `Navegador`)."""
@@ -231,7 +251,7 @@ def main() -> int:
         if not f.get("sin_pedir") and (not vetada or (hoy - dt.date.fromisoformat(vetada["fecha"])).days >= int(cfg["vetada_dias"])):
             cache.pop(f"_vetada|{f['id']}", None)
             try:
-                pr["peticiones"] = actualizar_indice(nav, host, indice, hoy, int(cfg["desde_dias"]), int(cfg["por_pagina"]), int(cfg["max_paginas"]))
+                pr["peticiones"] = actualizar_indice(nav, host, indice, hoy, int(cfg["desde_dias"]), int(cfg["por_pagina"]), int(cfg["max_paginas"]), mas_antiguo)
                 leida = True
             except (Prohibido, Bloqueado, SinTitulares) as e:
                 cache[f"_vetada|{f['id']}"] = {"fecha": hoy.isoformat()}

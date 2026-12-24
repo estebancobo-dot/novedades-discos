@@ -13,6 +13,7 @@ import os
 import re
 import urllib.parse
 
+from . import candidatos_io
 from .config import cargar_config, ruta
 from .ficheros import escribir
 from .http import Bloqueado, EstadoHTTP, Prohibido
@@ -204,7 +205,7 @@ def hacer_miniaturas(cfg: dict) -> int:
 def main() -> int:
     from .portadas_anio import RX_CAA, bajar_listas, navegador
     cfg = cargar_config()
-    discos = json.load(open(ruta(cfg["rutas"]["discos"]), encoding="utf-8"))
+    discos = candidatos_io.leer(ruta(cfg["rutas"]["discos"]))
     if not discos:                                     # N9.106-B4: sin discos no hay nada que decidir
         raise SystemExit("Portadas: data/discos.json no tiene ningún disco; no se toca ninguna imagen")
     nav = navegador(cfg)

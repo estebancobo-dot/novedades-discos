@@ -89,6 +89,17 @@ def resumen(rg, meta, sec, tags, tag_nombre, ac, es_nuestra) -> dict:
             "discos": sorted(discos, key=lambda x: x["fecha"])}
 
 
+def _leer_con_reintento(tar, desde: int, veces: int = 3):
+    """La descarga (8 GB al vuelo, sin guardarla) se corta a veces: el 8-dic acabó en «unexpected end of data» y hubo que relanzarla a mano. Se empieza otra vez."""
+    for intento in range(1, veces + 1):
+        try:
+            return leer(tar, desde)
+        except (tarfile.ReadError, EOFError, OSError) as e:
+            if intento == veces or not callable(tar[0]):      # un fichero local cortado no se arregla repitiendo
+                raise
+            print(f"  descarga cortada ({type(e).__name__}: {e}); intento {intento + 1} de {veces}", flush=True)
+
+
 def main():
     cfg = cargar_config()
     u = cfg.get("universo") or {}
@@ -103,7 +114,7 @@ def main():
         ultimo = nav.get(BASE + "LATEST", usar_cache=False).texto.strip()
         abrir = lambda n: tarfile.open(fileobj=nav.flujo(f"{BASE}{ultimo}/{n}").raw, mode="r|bz2")
         tar = [lambda: abrir("mbdump-derived.tar.bz2"), lambda: abrir("mbdump.tar.bz2")]      # el segundo pesa ~8 GB: va en streaming
-    datos = resumen(*leer(tar, desde), nuestras)
+    datos = resumen(*_leer_con_reintento(tar, desde), nuestras)
     with escribir(ruta(u.get("salida", "data/universo_mb.json"))) as f:
         json.dump(datos, f, ensure_ascii=False, indent=1)
     print(sum(m["albumes"] for m in datos["meses"].values()), "álbumes,", len(datos["discos"]), "con etiquetas de nuestros géneros")

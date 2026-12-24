@@ -21,7 +21,7 @@ import os
 import urllib.parse
 
 from .clasificar import Taxonomia
-from . import cache_almacen
+from . import cache_almacen, candidatos_io
 from .config import cargar_yaml, ruta
 from .http import Bloqueado, guardar_json
 from .lectores import Item, ResultadoFuente
@@ -81,11 +81,10 @@ def artistas_de_interes(config: dict) -> tuple[set[str], set[str]]:
             ids.add(k[4:])
             nombres.add(normalizar(v.get("nombre")))
     pd = ruta(config["rutas"]["discos"])
-    if os.path.exists(pd):
-        for d in json.load(open(pd, encoding="utf-8")):
-            if d.get("subgeneros"):
-                nombres.add(normalizar(d["artista"]))
-                ids.update(d.get("mbid_artistas") or [])
+    for d in candidatos_io.leer(pd, []):
+        if d.get("subgeneros"):
+            nombres.add(normalizar(d["artista"]))
+            ids.update(d.get("mbid_artistas") or [])
     nombres.discard("")
     return ids, nombres
 
@@ -216,13 +215,13 @@ def conocidos(config: dict, cache: dict, nombres_norm: set[str], firmas: dict | 
         t, anio = titulo_base(titulo), int(str(fecha)[:4]) if str(fecha or "")[:4].isdigit() else 9999
         titulos.setdefault(k, {})[t] = min(anio, titulos.get(k, {}).get(t, 9999))
 
-    def leer(clave):
+    def fichas():
         try:
-            with open(ruta(rutas[clave]), encoding="utf-8") as f:
+            with open(ruta(rutas["cache_artistas"]), encoding="utf-8") as f:
                 return json.load(f)
         except (KeyError, OSError, ValueError):
-            return []
-    for d in leer("discos"):
+            return {}
+    for d in candidatos_io.leer(ruta(rutas["discos"]), []) if rutas.get("discos") else []:
         k = normalizar(d.get("artista"))
         nombres.setdefault(k, d.get("artista"))
         apuntar(k, d.get("titulo"), d.get("fecha"))
@@ -230,7 +229,7 @@ def conocidos(config: dict, cache: dict, nombres_norm: set[str], firmas: dict | 
             firmas.setdefault(titulo_base(d.get("titulo")), []).append((d.get("fecha") or "", d.get("artista")))
         if d.get("resenas") or d.get("listas_anuales") or any(not f["id"].startswith("radar_") for f in d.get("fuentes") or []):
             apoyados.add(k)
-    for a in dict(leer("cache_artistas")).values():
+    for a in fichas().values():
         if isinstance(a, dict) and a.get("discografia"):
             for x in a["discografia"]:
                 apuntar(normalizar(a.get("nombre")), x.get("t"), x.get("a"))
@@ -315,9 +314,14 @@ def leer_radar_deezer(nav, cfg, hoy, desde=None, config=None) -> ResultadoFuente
         if r.estado != 200:
             return None
         try:
-            return json.loads(r.texto)
+            d = json.loads(r.texto)
         except ValueError:
             return None
+        if isinstance(d, dict) and d.get("error"):      # contesta 200 también al decir «demasiado deprisa» (4): antes se leía como «este artista no tiene discos»
+            if (d["error"] or {}).get("code") == 4:
+                cortes.append(ConnectionError("Deezer: demasiadas peticiones"))
+            return None
+        return d
 
     def fichas(aid) -> list | None:
         d = json_dz(f"https://api.deezer.com/artist/{aid}/albums?limit=50")

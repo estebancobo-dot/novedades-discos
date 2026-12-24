@@ -6,6 +6,7 @@ import json
 import os
 import sys
 import shutil
+from .. import candidatos_io
 from ..ficheros import escribir
 from ..clasificar import Taxonomia
 from ..config import cargar_config
@@ -112,10 +113,10 @@ def main():
     config = cargar_config()
     hacer_miniaturas(config)                    # N9.595: ninguna portada se publica sin su miniatura
     tax = cargar_yaml(config["rutas"]["taxonomia"])
-    with open(comun.ruta(config["rutas"]["discos"]), encoding="utf-8") as f:
-        discos = json.load(f)
+    discos = candidatos_io.leer(comun.ruta(config["rutas"]["discos"]))
     if not discos:                                     # N9.106-B4: con cero discos la web anterior se queda como está
         raise SystemExit("Web: data/discos.json no tiene ningún disco; no se toca la web")
+    discos.sort(key=lambda d: (d["fecha"], d["id"]))      # N9.658: el mismo resultado venga el fichero en el orden que venga
     comun._ATOMICO = True
     comun._PENDIENTES.clear()
     shutil.rmtree(comun.ruta("site/.nuevo"), ignore_errors=True)

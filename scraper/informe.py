@@ -10,6 +10,7 @@ import json
 import os
 from collections import Counter, defaultdict
 
+from . import candidatos_io
 from .ficheros import escribir
 from .clasificar import Taxonomia
 from .util import normalizar, similitud
@@ -50,7 +51,7 @@ def main():
     R = config["rutas"]
     tax = Taxonomia(cargar_yaml(R["taxonomia"]))
     fuentes = {f["id"]: f for f in cargar_yaml(R["fuentes"])["fuentes"]}
-    discos = _leer(ruta(R["discos"]), [])
+    discos = candidatos_io.leer(ruta(R["discos"]), [])
     exigir_discos(discos, "informe")
     descartados = _leer(ruta(R["descartados"]), [])
     estado = _leer(ruta(R["estado_fuentes"]), {})

@@ -40,8 +40,15 @@ def cargar_fuentes(config: dict) -> list[dict]:
     v = config.get("ventana") or {}
     mes = hoy.month - int(v.get("meses_atras", 0))
     primero = min([int(a) for a in (v.get("anios_completos") or [])] + [hoy.year + (mes - 1) // 12])
-    fuentes = []
-    for f in datos.get("fuentes", []):
-        if f.get("activa", True):
-            fuentes.append({**f, "_anio_ventana": primero})
+    return desde_anio([dict(f) for f in datos.get("fuentes", []) if f.get("activa", True)], primero)
+
+
+def desde_anio(fuentes: list[dict], anio: int) -> list[dict]:
+    """N9.658: el primer año que se lee, en cada fuente (direcciones con «desde: ventana») y en la macro {{ANIOS}} de los patrones que miran el año del disco.
+    `recoger` lo adelanta si se pide un tramo anterior (`--fechas=2024-01-01:2024-12-31`): antes solo valía la ventana de la configuración."""
+    import datetime as _dt
+    from . import lectores
+    lectores.MACROS["ANIOS"] = "(?:" + "|".join(str(a) for a in range(anio, max(anio, _dt.date.today().year) + 3)) + ")"
+    for f in fuentes:
+        f["_anio_ventana"] = anio
     return fuentes

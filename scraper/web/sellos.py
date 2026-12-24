@@ -66,7 +66,7 @@ def trozo_sello(clave: str, trozos: int = TROZOS) -> int:
 def ficheros_sellos(base: str, info: dict[str, dict], nombres: dict[str, str | None], finales: list[str]) -> dict[str, str]:
     """`data/sello/<trozo>.json`: {clave: ficha} de los sellos que enseña la web (data/sellos_info.json, scraper/sellos.py). Solo lo que se sabe. El dueño y los sellos suyos
     van en `D` y `S` si tienen página aquí, y en `d` y `s` si no. Devuelve {sello: su logotipo pequeño}, para el índice."""
-    propio = {clave_sello(n, finales): n for n in {x for x in nombres.values() if x}}
+    propio = {clave_sello(n, finales): n for n in sorted({x for x in nombres.values() if x})}
     propio |= {k: n for forma, n in nombres.items() if n and (k := clave_sello(forma, finales))}
     trozos: dict[int, dict] = {}
     pequenos: dict[str, str] = {}

@@ -7,6 +7,8 @@
 
 **Mensajes 562 a 571 (24-dic): recogida rehecha con pruebas y números** (N9.651 a N9.657; `docs/fuentes-y-generos.md`). Orden: Pruebas, `modo=humo` con la rama, `volcados.yml` en `main` y, avisando antes al usuario, una carga real.
 
+**Mensaje 577 (24-dic), N9.658:** los discos van en `data/discos/AAAA-MM.jsonl.gz` (`almacen.por_mes`); se leen con `candidatos_io.leer`, nunca abriendo `discos.json`. La primera carga con el código nuevo convierte el fichero único. No cargar 2024 si no lo pide.
+
 **Mensaje 524 (23-dic):** no había modelo escrito. Ahora `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
 **Noche del 23 al 24-dic (mensaje 542: seguir solo hasta la mañana):** revisión línea a línea de la web (N9.635), una sola reserva de fotos para todas las pantallas (`02-portadas.js`), y el rediseño por página: género, sello, artista y ficha con la misma cabecera
 (foto, nombre y datos), semana y mes con flechas, buscador con artistas y sellos. Prueba `tests/e2e/huecos.cjs`: baja por las 18 pantallas a tres velocidades.
@@ -58,14 +60,14 @@ Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida 
 ## Webs bloqueadas o prohibidas: no intentar saltarlo
 - Con comprobación anti-robots: AOTY, Rate Your Music, AllMusic y la lista anual de Paste. Metacritic deja leer sus listas de novedades.
 - Estuvieron cortadas y en la última carga figuran bien: Louder Than War (captcha, 29-nov), Americana UK (4-dic), Heavy Harmonies y Rush On Rock.
-  La carga usó páginas ya guardadas, así que sin comprobar en directo.
+  Con páginas ya guardadas, sin comprobar en directo.
 - Piden verificación al leer sus titulares (22-dic; se paró ahí): Metal Planet, The Punk Site, Blues Matters, Spectrum Culture, God Is in the TV,
   Spill, The Progressive Aspect y Angry Metal Guy (esta se sigue leyendo por su feed).
 - Prohibidas por robots.txt: ReGen Magazine (desde el 21-dic), Sleaze Roxx, Rock and Blues Muse y song.link, que además cerró su acceso gratuito.
 - Apagadas porque no daban discos: Holler (parada), Country Universe, Bluegrass Today, Blabbermouth, Punk Rock Theory y Folk and Tumble (dominio suspendido).
 - Fallan en cada carga: PopMatters (406) y Beats Per Minute (0 discos); su lista anual da 404.
 - iTunes respondió 403 (quitado el 22-dic) y Wikidata 429 al ir deprisa. Tidal bloquea que se compruebe su búsqueda.
-- No se usan: Spotify (su API útil pide cuenta de pago), los filtros de New Music Tracker (robots.txt), y ReccoBeats (catálogo hasta 2024). De Wikimedia Commons, solo logotipos de sellos (N9.644).
+- No se usan: Spotify (su API útil pide cuenta de pago), los filtros de New Music Tracker (robots.txt), y ReccoBeats (catálogo hasta 2024). De Wikimedia Commons, solo logotipos de sellos.
 
 ## Trampas de los datos
 - Una carga «en verde» no dice que cada revista haya traído algo: mirar en su registro la línea de cada fuente y `frescura_fuente` (23-dic: Pause & Play cambió de página el 13-nov y salía «ok»; Bandcamp Daily solo descansa en Navidad).

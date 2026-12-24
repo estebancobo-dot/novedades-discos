@@ -25,7 +25,8 @@ almacen:
   caches: [http, musicbrainz]
   # N9.102-P4: candidatos, discos y descartados también viven en el almacén (scraper/datos_io.py; fichero `rutas.almacen_datos`, fuera de git).
   tablas: [candidato, disco, descartado]
-  # true = además se escriben los JSON (data/candidatos/*, discos.json, descartados.json) y mandan si cambian por fuera:
+  por_mes: [disco]         # N9.658: además de los candidatos, se guardan en un fichero por mes (data/discos/AAAA-MM.jsonl.gz): caben más años
+  # true = además se escriben los JSON (data/candidatos/*, data/discos/*, descartados.json) y mandan si cambian por fuera:
   # sirve para comparar las dos vías. Solo se puede poner false cuando TODAS las fases lean del almacén (hoy mapear, artistas, web… leen el JSON).
   doble_escritura: true
 
@@ -90,7 +91,7 @@ peticiones:
     data.metabrainz.org: 2.0         # volcados (descarga única en streaming)
     tidal.com: 1.0                # solo comprobar que el disco existe (200/404)
     theaudiodb.com: 2.2           # clave pública gratuita: 30 peticiones/minuto
-    api.deezer.com: 0.25          # límite publicado: 50 peticiones cada 5 s (aquí, 4 por segundo)
+    api.deezer.com: 0.125         # límite publicado: 50 peticiones cada 5 s, 10 por segundo (aquí, 8; hasta el 24-dic, 4)
     coverartarchive.org: 1.0
   timeout: 30
   respetar_robots_txt: true
@@ -352,7 +353,7 @@ busqueda_inversa:
   # N9.550: la sección en la que la revista lo publica manda sobre lo anterior, por este orden (folking pone «video» también a sus críticas)
   secciones: {vetan: ['live', 'show', 'concert', 'gig', 'film', 'book', 'interview', 'pick'], aceptan: ['review'], descartan: ['news', 'feature', 'tour', 'video']}
   carpeta: data/cache/lecturas/revistas   # los titulares ya bajados; viaja con las lecturas entre cargas
-  desde_dias: 730          # la primera vez, hasta aquí; después solo lo nuevo
+  desde_dias: 730          # la primera vez, hasta aquí, o hasta el disco más antiguo si lo es más; después solo lo nuevo
   por_pagina: 100
   frases_por_peticion: 50  # el resumen de las reseñas halladas (para su frase) se pide así, sin abrir cada página
   max_paginas: 80          # por revista y carga; si queda más, la siguiente carga sigue desde ahí
@@ -401,7 +402,7 @@ rutas:
   taxonomia: data/taxonomia.yaml
   mapeo_etiquetas: data/mapeo_etiquetas.csv
   candidatos: data/candidatos.json     # salida de la recogida, antes de clasificar; se guarda partido por mes en data/candidatos/AAAA-MM.json (scraper/candidatos_io.py; el fichero único antiguo aún se lee)
-  discos: data/discos.json             # lo que publica la web
+  discos: data/discos.json             # lo que publica la web; en trozos por mes, en data/discos/ (`almacen.por_mes`)
   descartados: data/descartados.json
   estado_fuentes: data/estado_fuentes.json
   busqueda_inversa_resumen: data/busqueda_inversa.json   # N9.102-1a: resumen y últimas ejecuciones de la búsqueda inversa (rama datos)
@@ -694,7 +695,7 @@ web:
 # workflow publicar-rama.yml). Se fusiona solo si todas estas fases cumplen todos sus requisitos, salvo los aceptados.
 publicacion:
   fases: [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12]
-  datos_de_la_rama: ["data/*.json", "data/novedades.db", "data/*/*.json", "data/candidatos/*", "data/cache/busqueda_inversa.json", "data/busqueda_inversa.json", "data/mapeo_etiquetas.csv", "site/data/*", "site/data/*/*", "site/rss/*", "site/cal/*", "site/d/*", "site/a/*", "docs/estado.md",
+  datos_de_la_rama: ["data/*.json", "data/novedades.db", "data/*/*.json", "data/candidatos/*", "data/discos/*", "data/cache/busqueda_inversa.json", "data/busqueda_inversa.json", "data/mapeo_etiquetas.csv", "site/data/*", "site/data/*/*", "site/rss/*", "site/cal/*", "site/d/*", "site/a/*", "docs/estado.md",
     "docs/validacion.md", "docs/informe.md", "docs/auditoria-mensajes.md", "docs/capturas/*", "docs/capturas/*/*",
     "site/img/*", "site/img/*/*"]     # al unir main, estos conflictos los gana la rama
   aceptados: []

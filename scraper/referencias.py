@@ -14,6 +14,7 @@ from collections import Counter
 
 import requests
 
+from . import candidatos_io
 from .clasificar import Taxonomia, cargar_mapeo
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
@@ -134,7 +135,7 @@ def main() -> int:
         top = [g for g in dict.fromkeys(generos)][:n_generos]
         return bool(top) and (nuestra(top[0]) or sum(map(nuestra, top)) * 2 >= len(top))
 
-    discos = json.load(open(ruta(config["rutas"]["discos"]), encoding="utf-8"))
+    discos = candidatos_io.leer(ruta(config["rutas"]["discos"]))
     exigir_discos(discos, "referencias")
     descartados = json.load(open(ruta(config["rutas"]["descartados"]), encoding="utf-8"))
     en_web = {(clave(d["artista"]), clave(d["titulo"])): d["id"] for d in discos}

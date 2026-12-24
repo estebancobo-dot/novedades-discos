@@ -9,7 +9,7 @@ import yaml
 sys.path.insert(0, os.path.dirname(__file__))
 from test_extremo_a_extremo import RAIZ, _montar                                  # noqa: E402
 
-from scraper import humo                                                          # noqa: E402
+from scraper import candidatos_io, humo                                                          # noqa: E402
 
 
 # ------------------------------------------------------------------------------------------------ piezas sueltas
@@ -131,7 +131,7 @@ def test_humo_recorre_las_fases_mide_cada_una_y_restaura_la_configuracion(tmp_pa
     rec = res["fases"][0]
     assert rec["peticiones"] >= 2 and rec["cache"] >= 2 and rec["pct_cache"] > 0       # las dos páginas salieron de la caché sembrada (red simulada); el resto, robots.txt
     assert {c["nombre"] for c in res["comprobaciones"]} >= {"recoger → candidatos", "clasificar → discos", "web → site/data"}
-    discos = json.load(open(tmp_path / "data/discos.json", encoding="utf-8"))
+    discos = candidatos_io.leer(str(tmp_path / "data/discos.json"))
     assert [d["titulo"] for d in discos] == ["Long Gone Daddy"]                         # el «viejo» se quitó y se rehízo
     assert "Fase" in salida and "HUMO TERMINADO SIN FALLOS" in salida
     assert {r: (tmp_path / r).read_bytes() for r in humo.ORIGINALES} == antes           # config y fuentes como antes

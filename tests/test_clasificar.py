@@ -263,13 +263,15 @@ def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, 
     monkeypatch.setattr(C.sys, "argv", ["clasificar"])
     C.main()
     est = json.loads((tmp_path / "estado_fuentes.json").read_text(encoding="utf-8"))["clasificacion"]
-    d1 = json.loads((tmp_path / "discos.json").read_text(encoding="utf-8"))
+    from scraper import candidatos_io as por_mes
+    p_discos = str(tmp_path / "discos.json")
+    d1 = por_mes.leer(p_discos)
     assert d1[0]["version_reglas"] == est["version_reglas"] and est["cambian_subgenero_segunda_pasada"] is None
-    (tmp_path / "discos.json").write_text("[]", encoding="utf-8")         # si se repitiera, volvería a escribirlo
+    por_mes.escribir(p_discos, [{**d1[0], "marca": 1}])         # si se repitiera, volvería a escribirlo
     C.main()
-    assert (tmp_path / "discos.json").read_text(encoding="utf-8") == "[]"           # se saltó
+    assert por_mes.leer(p_discos)[0].get("marca") == 1           # se saltó
     # mapear resuelve «mysterycore» → beta: reglas nuevas, misma lista de candidatos → se repite y cuenta cuántos cambian
-    (tmp_path / "discos.json").write_text(json.dumps(d1), encoding="utf-8")
+    por_mes.escribir(p_discos, d1)
     m = tmp_path / "mapeo_etiquetas.csv"
     m.write_text(m.read_text(encoding="utf-8").replace("pendiente", "b-sub"), encoding="utf-8")
     C.main()
