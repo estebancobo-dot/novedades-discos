@@ -228,7 +228,7 @@ def main() -> int:
         p_ind = os.path.join(ruta(cfg["carpeta"]), f"{f['id']}.json")
         indice, vetada = _leer_json(p_ind), cache.get(f"_vetada|{f['id']}")
         host, leida = re.match(r"https?://[^/]+", f["web"]).group(0), False
-        if not vetada or (hoy - dt.date.fromisoformat(vetada["fecha"])).days >= int(cfg["vetada_dias"]):
+        if not f.get("sin_pedir") and (not vetada or (hoy - dt.date.fromisoformat(vetada["fecha"])).days >= int(cfg["vetada_dias"])):
             cache.pop(f"_vetada|{f['id']}", None)
             try:
                 pr["peticiones"] = actualizar_indice(nav, host, indice, hoy, int(cfg["desde_dias"]), int(cfg["por_pagina"]), int(cfg["max_paginas"]))

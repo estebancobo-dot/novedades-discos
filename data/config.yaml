@@ -334,7 +334,7 @@ busqueda_inversa:
     - {id: folkalley, nombre: "Folk Alley", web: "https://folkalley.com"}
     - {id: rocksins, nombre: "Rock Sins", web: "https://rocksins.com"}
     - {id: electricityclub, nombre: "The Electricity Club", web: "https://www.electricityclub.co.uk"}
-    - {id: clash, nombre: "Clash", web: "https://www.clashmusic.com"}
+    - {id: clash, nombre: "Clash", web: "https://www.clashmusic.com", sin_pedir: true}      # bloqueó el 20-dic (403): no se le pide nada; lo ya hallado se conserva
     - {id: rockatnight, nombre: "Rock At Night", web: "https://www.rockatnight.com"}
     # 24-dic (N9.657), buscadas por subgénero; primera reseña para 53, 71 y 37 discos en la prueba. Synthwave: ninguna web lo cubre (Vehlinggo, 2 discos)
     - {id: idieyoudie, nombre: "I Die: You Die", web: "https://www.idieyoudie.com"}
