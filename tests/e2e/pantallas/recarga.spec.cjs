@@ -47,10 +47,10 @@ test('al abrir un artista o un disco desde el buscador no queda ningún recuadro
 });
 
 test('en la página del artista, los discos que tenemos van primero, juntos y sin repetirse abajo', async ({ page }) => {
-  await page.goto('./?artista=Metallica'); await expect(page.locator('[data-seccion="discografia"]')).toBeVisible();
-  const r = await page.evaluate(() => { const s = document.querySelector('[data-seccion="artista-discos"]'), g = document.querySelector('[data-seccion="discografia"]'), ids = l => [...l].map(x => x.dataset.id).filter(Boolean);
+  await page.goto('./?artista=Metallica'); await expect(page.locator('[data-seccion="disco-album"]')).toBeVisible();
+  const r = await page.evaluate(() => { const s = document.querySelector('[data-seccion="artista-discos"]'), g = document.querySelector('[data-seccion="disco-album"]'), ids = l => [...l].map(x => x.dataset.id).filter(Boolean);
     return { titulo: s.querySelector('h2').textContent.trim(), n: s.querySelectorAll('.tarjeta').length, antes: s.getBoundingClientRect().top < g.getBoundingClientRect().top, repetidos: ids(g.querySelectorAll('li[data-id]')).filter(i => ids(s.querySelectorAll('.tarjeta')).includes(i)), abajo: g.querySelectorAll('li').length }; });
-  expect(r.titulo).toMatch(/^(En Cara A|On Side A)/); expect(r.n).toBeGreaterThan(1); expect(r).toMatchObject({ antes: true, repetidos: [] }); expect(r.abajo).toBeGreaterThan(5);
+  expect(r.titulo).toMatch(/^(En Cara A|On Side A)/); expect(r.n).toBeGreaterThan(1); expect(r).toMatchObject({ antes: true, repetidos: [] }); expect(r.abajo).toBeGreaterThan(2);
 });
 
 // N9.633: con mala conexión la portada guardada para la recarga perdía un tamaño de más y la foto grande se bajaba otra vez

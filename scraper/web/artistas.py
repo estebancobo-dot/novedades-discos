@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+from collections import Counter
 from urllib.parse import quote
 from xml.sax.saxutils import escape
 from ..ficheros import escribir
@@ -71,6 +72,11 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
                 x = por_id.get(f.get("d"))
                 if x and f.get("colab") and float(f.get("confianza") or 0) >= confianza_min and all(y["id"] != x["id"] for y in por_clave.setdefault(k, [])):
                     por_clave[k].append(x)
+    # N9.642: el nombre que se enseña es el que más veces está escrito («Pink Floyd», no el «(Pink Floyd)» de un solo disco)
+    for k, g in grupos.items():
+        escritos = Counter(x["artista"] for x in por_clave.get(k) or [] if clave_archivo(x["artista"]) == k)
+        if escritos:
+            g["nombre"] = min(escritos, key=lambda n: (-escritos[n], n.startswith("("), n != g["nombre"]))
     for k, xs in por_clave.items():                 # artistas sin ficha de MusicBrainz: solo con sus discos
         grupos.setdefault(k, {"nombre": xs[0]["artista"], "artistas": {}})
     for k, g in grupos.items():

@@ -119,3 +119,10 @@ def test_artista_identificado_sin_ficha_recogida_no_se_da_por_desconocido(tmp_pa
     a = json.loads((tmp_path / "data/artistas/arbol-co.json").read_text(encoding="utf-8"))["artistas"]
     assert [(x["mbid"], x["pendiente"], x["discografia"]) for x in a] == [("m1", True, [])]
     assert json.loads((tmp_path / "data/artistas/sin-musicbrainz.json").read_text(encoding="utf-8"))["artistas"] == []
+
+
+def test_el_nombre_es_el_mas_escrito_y_no_el_que_va_entre_parentesis(tmp_path):
+    """N9.642: un solo disco acreditado a «(Pink Floyd)» cambiaba el nombre de toda su página."""
+    indice = [{"id": f"p-{i}", "artista": n, "titulo": str(i), "fecha": f"2026-0{i}-01", "portada": None} for i, n in ((1, "Pink Floyd"), (2, "Pink Floyd"), (3, "(Pink Floyd)"))]
+    web._paginas_artista(str(tmp_path), [{**x, "mbid_artistas": []} for x in indice], indice, {}, indice=indice)
+    assert json.loads((tmp_path / "data/artistas/pink-floyd.json").read_text(encoding="utf-8"))["nombre"] == "Pink Floyd"

@@ -34,7 +34,8 @@ function cajaNota(d, extra = "") {
   return d.nota != null ? `<span class="nota-caja ${claseNota(d.nota)}${extra}" title="${esc(t("nota.media_de", { n: d.n_notas }))}">${nota1(d.nota)}</span>` : "";
 }
 function fechaCorta(iso) { return FMT.corta.format(comoFecha(iso)); }
-const fechaDisco = d => d.fecha_exacta === false ? fechaAprox(d.fecha) : fechaCorta(d.fecha);      // N9.484: si solo se sabe el mes, no se enseña un día
+const conAnio = () => !!(estado.artista || estado.sello || estado.q);      // N9.641: donde se mezclan años, la fecha lleva el suyo
+const fechaDisco = d => d.fecha_exacta === false ? fechaAprox(d.fecha) : conAnio() ? fechaLarga(d.fecha) : fechaCorta(d.fecha);      // N9.484: si solo se sabe el mes, no se enseña un día
 
 // N9.119: en la vista de lista la portada mide 88 px (styles.css), no lo que mide una tarjeta de la rejilla: así el navegador elige la copia pequeña
 const TAMANOS_LISTA = "88px";
@@ -53,7 +54,7 @@ const tarjetas = ds => ds.map(d => tarjeta(d)).join("");
 const marcaLista = id => MI_LISTA[id] ? `<span class="lista-badge" role="img" title="${t("lista.en_mi_lista")}" aria-label="${t("lista.en_mi_lista")}"></span>` : "";
 function tarjeta(d, tamanos = tamanosVista(), extra = "") {
   const estilo = estiloDe(d);
-  const resenas = d.n_resenas ? ` · ${t("resenas.n", { n: d.n_resenas })}` : "";
+  const resenas = d.n_resenas && !(conAnio() && VISTA === "rejilla") ? ` · ${t("resenas.n", { n: d.n_resenas })}` : "";
   return `<button class="tarjeta${tamanos === TAMANOS_HEROE ? " con-ambiente" : ""}" data-id="${esc(d.id)}"${d.nota != null ? ` data-nota="${d.nota}"` : ""}${d.portada ? " data-portada" : ""}${tonoDe(d, tamanos === TAMANOS_HEROE)}>
     <div class="t-img"><div class="portada">${portadaHTML(d, false, tamanos)}</div>${marcaTipo(d)}${d.destacado ? `<span class="t-dest" role="img" aria-label="${esc(t("tarjeta.destacado"))}" title="${esc(t("tarjeta.destacado"))}">★<span class="txt"> ${t("tarjeta.destacado")}</span></span>` : ""}
       ${marcaLista(d.id)}</div>
@@ -258,8 +259,8 @@ function pintarGeneros() {
 // N9.633: una fila que se desliza lleva en el móvil las tres primeras (las que asoman); las demás se ponen al tocarla o al quedarse a la vista. Con todas puestas,
 // abrir la portada pedía 38 fotos, casi todas fuera de la pantalla, y competían con las que se ven
 const EN_FILA = 3, FILAS = matchMedia("(max-width: 899px)");
-const carril = (cartas, clase = "rejilla carril", minimo = EN_FILA) => { const n = FILAS.matches && (VISTA === "rejilla" || !clase.startsWith("rejilla")) ? minimo : cartas.length;
-  return `<div class="${clase}">${cartas.slice(0, n).join("")}${cartas.length > n ? `<template>${cartas.slice(n).join("")}</template>` : ""}</div>`; };
+const carril = (cartas, clase = "rejilla carril", minimo = EN_FILA, tipo = "div") => { const n = FILAS.matches && (VISTA === "rejilla" || !clase.startsWith("rejilla")) ? minimo : cartas.length;
+  return `<${tipo} class="${clase}">${cartas.slice(0, n).join("")}${cartas.length > n ? `<template>${cartas.slice(n).join("")}</template>` : ""}</${tipo}>`; };
 const abrirFila = e => { const f = e?.closest?.(".carril"), resto = f?.querySelector(":scope > template"); if (resto) resto.replaceWith(resto.content); };
 for (const que of ["scroll", "pointerdown", "focusin"]) document.addEventListener(que, e => abrirFila(e.target), { capture: true, passive: true });
 FILAS.addEventListener("change", () => document.querySelectorAll(".carril").forEach(abrirFila));

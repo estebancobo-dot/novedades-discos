@@ -56,7 +56,7 @@ test('de un disco a su artista, a otro disco suyo, y volver paso a paso hasta la
 
 test('un disco sin críticas no ofrece el acceso «Crítica», y uno con críticas sí', async ({ page, datos }) => {
   for (const [d, hay] of [[datos.inicio.discos.find(x => !x.n_resenas), 0], [datos.top.find(x => x.n_resenas > 2), 1]]) {
-    await page.goto('./?q=' + encodeURIComponent(d.titulo) + '#disco=' + d.id); await expect(page.locator('#ficha .f-cuerpo #fCritica')).toBeAttached();
+    await page.goto('./?q=' + encodeURIComponent(d.titulo) + '#disco=' + d.id); await expect(page.locator('#ficha .f-cuerpo [data-seccion=f-fuentes]')).toBeAttached(); await expect(page.locator('#fCritica')).toHaveCount(hay);
     await expect(page.locator('#ficha .saltos button').filter({ hasText: /^(Crítica|Reviews)$/ })).toHaveCount(hay); await page.waitForLoadState('networkidle');
   }
 });

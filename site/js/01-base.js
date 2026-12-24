@@ -96,13 +96,13 @@ function ponerSaltos(raiz, partes) {
   const nav = $(".saltos", raiz); if (!nav) return;
   const barra = raiz.id === "ficha" ? $(".f-barra", raiz) : EN_MOVIL.matches ? $("#paginaBarra") : $(".cab");
   raiz.style.setProperty("--tope", `${barra?.offsetHeight || 0}px`);
-  const hay = partes.map(([sel, texto]) => [$(sel, raiz), texto]).filter(([x]) => x && x.textContent.trim());
-  nav.replaceChildren(...hay.map(([x, texto]) => { const b = document.createElement("button"); b.textContent = texto;
-    b.onclick = () => { x.scrollIntoView({ block: "start" }); x.tabIndex = -1; x.focus({ preventScroll: true }); }; return b; }));
+  const hay = partes.filter(([sel]) => $(sel, raiz)?.textContent.trim());      // se busca cada vez: «Parecidos» se vuelve a escribir cuando llega el año entero, y la pestaña se quedaba apuntando a lo de antes
+  nav.replaceChildren(...hay.map(([sel, texto]) => { const b = document.createElement("button"); b.textContent = texto;
+    b.onclick = () => { const x = $(sel, raiz); if (!x) return; x.scrollIntoView({ block: "start" }); x.tabIndex = -1; x.focus({ preventScroll: true }); }; return b; }));
   nav.marcar = () => {      // la última que ha pasado del tercio de arriba de la pantalla
-    let mejor = -1, alto = -Infinity; hay.forEach(([x], k) => { const y = x.getBoundingClientRect().top; if (y < innerHeight * .34 && y > alto) { alto = y; mejor = k; } });
+    let mejor = -1, alto = -Infinity; hay.forEach(([sel], k) => { const y = $(sel, raiz)?.getBoundingClientRect().top ?? Infinity; if (y < innerHeight * .34 && y > alto) { alto = y; mejor = k; } });
     [...nav.children].forEach((b, k) => { const si = k === mejor; if (si === b.hasAttribute("aria-current")) return;
-      if (si) { b.setAttribute("aria-current", "true"); nav.scrollTo({ left: b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2 }); } else b.removeAttribute("aria-current"); }); };
+      if (si) { b.setAttribute("aria-current", "true"); nav.scrollTo({ left: b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2 }); } else { b.removeAttribute("aria-current"); if (mejor < 0) nav.scrollTo({ left: 0 }); } }); };      // de vuelta arriba del todo, otra vez desde la primera
   nav.marcar(); PESTANAS.add(nav);
 }
 const PESTANAS = new Set();      // las que hay puestas (disco y artista): buscarlas por la página en cada fotograma frenaba la bajada de una lista larga
