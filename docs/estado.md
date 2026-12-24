@@ -1,28 +1,50 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-23 17:00 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T17:00:26+00:00.
+Escrito solo el 2026-12-24 05:10 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-23T17:00:26+00:00.
+
+> Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
 ## Cuánto está hecho
 
 - **Requisitos**: 359 de 372 en verde (**97 %**) · 🟡 aviso 7 · 🔴 fallo 1 · ⚫ sin comprobar 5
 - **Tus peticiones del chat**: 174 de 238 cumplidas (**73 %**); 39 pendientes, 25 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 5/5 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
+- **Tareas cerradas**: 648 hechas · 608 citan una prueba (que esa prueba sea buena está por medir) · **0 aceptadas por ti**
+
+## Publicado, a la espera de que digas si vale
+
+- N9.611 (en la web desde el 2026-12-23): Defectos de aspecto que se ven en la web publicada en el móvil (mensaje 517): texto del buscador cortado; dos selectores casi iguales juntos al elegir un…
+- N9.612 (en la web desde el 2026-12-23): Fotos enteras (mensaje 518): en las páginas de artista medidas la foto pierde el 40 % (se recorta a 5:3), la portada de la ficha el 15 % y las portadas que no…
+- N9.613 (en la web desde el 2026-12-23): Organización, cabecera y navegación (mensajes 518, 519, 521 y 522): lo que se repite en diez webs de música, no una sola (docs/web.md, «Lo que se repite en…
+- N9.614 (en la web desde el 2026-12-23): Página de Filtros (mensajes 518 y 523), como la hoja de IKEA (líneas plegadas, «Ver N discos» y «Borrar todo» fijos abajo): demasiadas cosas a la vez. Una…
+- N9.615 (en la web desde el 2026-12-23): El usuario sigue viendo parpadeo al recargar y fotos lentas (mensaje 518). Con un móvil simulado (4G, procesador 4 veces más lento) no se reproduce el…
+- N9.618 (en la web desde el 2026-12-23): Modelo escrito de la aplicación: 8 entidades con sus campos, obligatorios, opcionales y relaciones; 13 casos de uso con su camino, sus toques y su prueba. Una…
+- N9.616 (en la web desde el 2026-12-23): Volver atrás (mensaje 520): la flecha de la web y la del móvil llevaban a sitios distintos después de volver una vez, de recargar o de buscar; en un sello y en…
+- N9.617 (en la web desde el 2026-12-23): Página de sello y seguir sellos (mensaje 522, como Tracknack): hoy un sello es una lista filtrada y solo se pueden seguir artistas
+- N9.503 (en la web desde el 2026-12-23): Un solo sistema de copia de portadas para todo el catálogo, sacadas de Cover Art Archive y no de Deezer (sus condiciones prohíben copiar). Hoy hay tres…
+- N9.619 (en la web desde el 2026-12-23): El sello como entidad: en los datos es un texto. La web ya junta sus formas de escribirlo (data/sellos.yaml, N9.490), pero quedan 59 grupos de nombres…
+
+## Fase siguiente: revisarlo todo, uno a uno
+
+- 912 de las 912 tareas cerradas, por volver a comprobar (`data/tareas_cerradas.yaml`).
+- 219 de los 341 ficheros han cambiado desde que se leyeron enteros (la lista: `python -m scraper.repaso`).
 
 ## En marcha
 
-- Nada. Último proceso de datos terminado el 2026-12-23 14:59 UTC. El siguiente se lanza a mano (cada día se retoma solo lo que quede a medias).
+- Proceso de datos (incremental), empezado el 2026-12-24 05:10 UTC: fase **recoger** (1 de 14). Faltan: enriquecer, criticas, busqueda_inversa, clasificar, mapear, clasificar_2, artistas, informe, portadas, web, referencias, validar, auditoria.
 
 ## Qué falta para terminar
 
-**20 tareas abiertas** (la lista entera, por orden, en `docs/tareas.md`). «A medias» = hecha en parte, o hecha y a la espera de verla en una carga o en la web.
+**35 tareas abiertas** (la lista entera, por orden, en `docs/tareas.md`). «A medias» = hecha en parte, o hecha y a la espera de verla en una carga o en la web.
 
 | Bloque | Sin empezar | A medias |
 |---|---:|---:|
-| 1. Fotos y rapidez en todas las pantallas | 1 | 1 |
-| 5. Discos y géneros correctos y completos | 0 | 3 |
-| 8. Calidad de los datos, después | 0 | 5 |
-| 9. Orden interno, lo último | 2 | 2 |
+| 1. Fotos y rapidez en todas las pantallas | 1 | 18 |
+| 5. Discos y géneros correctos y completos | 0 | 2 |
+| 9. Orden interno, lo último | 3 | 1 |
 | 10. Esperan una decisión tuya | 6 | 0 |
+| 8. Calidad de los datos, después | 0 | 3 |
+| 99. Fase siguiente: revisarlo todo | 1 | 0 |
 
 ## Qué está mal ahora mismo
 
@@ -79,3 +101,152 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q237 (mensaje 513): Saber si se han leído enteros los registros de las cargas de datos lanzadas desde ayer, si funcionan o no y si se ha corregido lo que fallaba — falta N9.582, N9.572
 - Q238 (mensaje 515): Borrar de la rama de datos las fotos guardadas que la web ya no usa y seguir con las tareas de forma automática — falta N9.596
 - Q239 (mensaje 516): Seguir con las tareas y avisar cuando esté publicado — falta N9.609, N9.582
+
+## Lo que Claude descartó sin preguntarte
+
+144 tareas. Si alguna te interesa, dilo y se reabre.
+
+- N9.81: Revisión completa de los procesos de datos: workflows (semanal, universo, publicar, publicar-rama), fases (recoger → … — *Tarea paraguas: el análisis está hecho y cada propuesta tiene su propia tarea (todas están en esta lista). Mantenerla abierta no hace que se haga nada*
+- N9.83: Cierre real de listado, ficha del álbum, rendimiento, paginación y navegación: repasar cada tarea abierta (N9.71–N9.80… — *Es una tarea para repasar otras tareas; la sustituye este repaso completo con decisión por cada una*
+- N0.32: Resto del backlog de mejoras por fase (data/mejoras.yaml, las que siguen «pendiente»: volcados de Discogs… — *Cajón de sastre: lo útil ya tiene tarea propia o está descartado con medida (volcado de Discogs en N9.105-3, trafilatura en N9.81-E7, puntuaciones de Wikidata…*
+- N3.4: 262 discos sin portada: buscar en Deezer, iTunes y Cover Art Archive (solo fuentes ya permitidas) — *Ya se buscó en todas las fuentes permitidas; TheAudioDB y fanart.tv dieron 2 de 40. Quedan 756 de 18.362 (4,1 %) y la cobertura vigilada (96,3 % de los…*
+- N4.14: Mejores canciones del año y agregado de todas las listas anuales — *No hay ninguna fuente de canciones en el proyecto y la web es de discos. La parte de listas anuales ya existe*
+- N9.16: Leer ENTERAS las guías citadas (NN/g, Baymard, W3C WCAG 2.2 y APG, Apple HIG, Material 3) y extraer reglas concretas… — *Las 11 guías están leídas y sus reglas aplicadas; seguir leyendo guías no cambia la web. Lo que falta (guía del buscador desplegable) ya lo cubren las pruebas…*
+- N9.13: Capturas «después», re-medida de §1 de docs/web.md y envío al usuario como información — *Pedía capturas de «después» de unos cambios del 12-dic; la web ha cambiado mucho desde entonces y las capturas se rehacen en cada carga*
+- N9.44: Huecos de ficha y artista frente a las referencias (docs/web.md §G): comparar lado a lado con capturas, revisar… — *Tarea paraguas («cerrar los huecos»): cada hueco ya tiene o tuvo su propia tarea (N9.31, N9.35 a N9.40, N9.88, N9.99). Mantenerla abierta no hace que se haga…*
+- N9.81-E2: Contratos de datos: un esquema jsonschema por fichero de salida (candidatos, discos, artistas, lecturas) con campo… — *Un esquema jsonschema por fichero repite lo que ya hacen las tablas STRICT con CHECK, los contratos de 5 fases y validar; no hay ningún fallo apuntado que…*
+- N9.81-A9: Solapar fases por servidor (cubo de fichas por host, hilos con límite por host; E4 sustituye asyncio por hilos) una vez… — *Solapar fases gana muy poco (criticas y busqueda_inversa suman 404 s de 19.166) y obliga a rehacer estado, paradas y ritmo por servidor; las portadas ya tienen…*
+- N9.81-A13: Prototipo de DuckDB como derivado para validar y analizar (no como fuente) y decisión escrita con medidas de consulta. — *No hay lentitud que resolver: todas las comprobaciones de datos tardan unos 6 s y la fase validar 21 s*
+- N9.81-A20: Medir el volcado de Discogs masters (609 MB gz) como fuente de estilos para los discos sin subgénero. — *Volcado completo de Discogs, descartado en N9.105-3; lo que puede servir es N9.412*
+- N9.81-E3b: Informe de falsos negativos de los 7.027 'no encontrado' de MusicBrainz con model2vec (segunda opinión, solo informe… — *Ese modelo, medido en otra tarea del proyecto (géneros), acertó 62 de 97 frente a 95 de 97 de la regla; aquí no se ha medido, pero lo no encontrado ya se…*
+- N9.81-E6: zstd en los ficheros de A1 y medir tamaño y tiempo frente a gzip con la caché real de 349 MB. — *zstd ya se usa; comparar niveles no arregla el problema real, que es el número de copias guardadas (N9.466)*
+- N9.81-E7: Medir trafilatura con 20 reseñas reales (de criticas_wikipedia y de la búsqueda inversa) frente a selectores. — *Medido: trafilatura conserva el título en 21 de 30 páginas y nuestros lectores en 26 de 30, y quita tablas que se necesitan*
+- N9.81-E8: Feeds de revistas con ETag (Pitchfork feed-album-reviews, Consequence) en data/fuentes.yaml; antes leer su robots.txt y… — *Pitchfork ya es fuente por su página de próximos y las reseñas de revistas se buscan por la búsqueda inversa; añadir dos RSS más es trabajo de fuentes, no de…*
+- N9.81-E9: uv pip compile con sumas de comprobación y ruff en Pruebas (opcional). — *Las versiones ya están fijadas con == y dependabot las actualiza; sumas de comprobación y ruff no evitan ningún fallo visto*
+- N9.81-E10: Prueba de dlt 1.33.0 en una sola fuente (p. ej. radar_deezer, 78 % de las páginas, G8 de B): medir si su estado… — *dlt mete su propio estado y no sabe de robots ni de ritmo por web; el ETag y la caché ya cubren releer lo no cambiado*
+- N9.81-E13: Corregir D.1 ('util.similitud usa rapidfuzz'): util.py usa difflib. Hecho en la propia sección E. — *Corregía una frase de un documento y ha quedado al revés: util.similitud sí usa rapidfuzz ahora*
+- N9.81-B-C4: Medir los discos conocidos con artículo en Wikipedia que no entran por la lista del año (título distinto) y dar la… — *Es solo una cifra de informe: no cambia qué discos se ven. La cobertura ya se mide contra Metacritic y contra los discos famosos*
+- N9.81-C-T-C2: Medir cuántos de los 1.391 discos sin subgénero tienen etiquetas finas no mapeadas (etiquetas desconocidas por… — *Era una medida y ya está hecha: el resto sin subgénero es falta de dato (839 solo género general; 336 sin etiquetas; 152 sin reconocer)*
+- N9.81-C-T-C6: Medir si el tope `max_subgeneros: 4` recorta (770 discos lo alcanzan, 5,9 %): comparar con tope 6 sobre la muestra. — *Era una medida y ya está hecha: subir el tope de 4 a 6 cambia el 1,8 % y bajarlo a 3 empeora a 66,9 %. Se queda en 4*
+- N9.81-C-T-M4: Corregir el mensaje «LLM: sin clave» (distinguir apagado de sin clave) y documentar que Claude entra por el workflow. — *El mensaje era de llm.py, que se borró*
+- N9.81-C-T-M6: Medir cuánto aporta Wikidata (163 útiles de 1.267) frente a su coste (~6–10 s por etiqueta) y decidir si se mantiene. — *Medido: da subgénero a 222 etiquetas y se usa en 1.841 discos; se mantiene pero acotado (N9.422)*
+- N9.81-D-D.2.5: Tiempos por servicio: registrar peticiones reales y espera por host de la fase portadas en el estado del pipeline. — *Sería una medida que nadie mira: el registro ya dice cuántas se copian y la fase ya anota sus segundos*
+- N9.81-D-D.5.6: Dividir validar.py por capas sin cambiar resultados (hay COMPROBACIONES por decorador). — *Partir un fichero sin cambiar nada no arregla ningún fallo ni lo nota nadie, y obliga a tocar pruebas y rutas*
+- N9.81-D-D.6.3: Leer plan_cierre.yaml una sola vez en auditoria. — *El fichero plan_cierre.yaml ya no existe: el estado sale de las tareas abiertas (N9.493)*
+- N9.81-D-D.7.2-1: universo.yml: cambiar a release-group.tar.xz/JSON, tiempo < 8 min con la misma cobertura. — *Corre una vez al mes, tarda 13-22 min en segundo plano y no frena nada*
+- N9.81-D-D.7.2-2: universo.yml: observar la primera ejecución por schedule y registrar la causa de la fallida del 8-dic. — *Es mirar un fallo de hace dos semanas de un proceso mensual. Si vuelve a fallar se ve en la pestaña Actions*
+- N9.81-D-D.7.3-3: publicar.yml: prueba en vivo antes de publicar a todos (despliegue previo) y revertir si falla. — *0 fallos en 77 publicaciones medidas, la puerta ya prueba la web antes y la publicada se comprueba después*
+- N9.81-D-D.7.4-2: publicar-rama.yml: registrar y clasificar la causa de las 20 ejecuciones fallidas. — *Clasificar fallos viejos no cambia nada: la puerta se rehízo después (N9.479)*
+- N9.81-D-D.7.5-3: Clasificar los 148 fallos de Pruebas por causa (código, datos de datos, red). — *Clasificar 148 fallos viejos no cambia nada para quien usa la web*
+- N9.81-F3-03: F3-03: `yearendlists`: leer por RSS de categoría — *Se midió y es peor: el RSS solo trae 50 listas y la página da 14.468 entradas*
+- N9.81-F1-26: F1-26: Angelic Warlord: saltar si no cambió — *Es una sola página por carga: no ahorra nada que se note*
+- N9.81-F1-29: F1-29: `scm_radar`: quitar duplicados entre sus 3 páginas — *Los repetidos ya se juntan después: los discos se agrupan por artista y título*
+- N9.81-F1-31: F1-31: Wikipedia: saltar páginas sin cambios con `revid` de la API — *Son muy pocas páginas y ya se preguntan con «solo si ha cambiado»*
+- N9.81-F1-33: F1-33: Loudwire: no releer el calendario del año cerrado en el incremental — *Es una página: no ahorra nada que se note*
+- N9.81-F1-39: F1-39: Fireworks: leer números anteriores — *La revista solo publica el número actual; dio 9 entradas y ningún disco que no estuviera ya por otra fuente*
+- N9.81-F1-40: F1-40: MelodicRock: medir si hay archivo paginado — *6 entradas en toda la carga y lleva 182 días sin nada nuevo: no compensa*
+- N9.81-F1-48: F1-48: Revisión trimestral de las apagadas — *La comprobación ya existe (avisa a los 92 días) y solo afecta a webs apagadas por robots; no necesita tarea*
+- N9.81-F2-14: F2-14: Any Decent Music: fecha — *La web no da la fecha; la del disco ya llega por otras fuentes y no hay ningún disco que solo salga aquí*
+- N9.81-F2-16: F2-16: The Line of Best Fit (reseñas): duplicados — *Los repetidos ya se juntan al agrupar por artista y título*
+- N9.81-F2-28: F2-28: Radar MusicBrainz: descubrir artistas por etiqueta — *Ya lo cubre ListenBrainz, que da todos los lanzamientos (22.208 entradas)*
+- N9.81-F3-20: F3-20: Descubrir la URL anual por sitemap — *Pasa una vez al año y ya hay un aviso cuando falta la dirección del año*
+- N9.81-F3-21: F3-21: `scm_esenciales`, `scm_nominados`, `holler_mejores` y demás con plantilla de año: no pedir el año en curso antes… — *Los 404 se recuerdan, así que pedir el año que aún no existe no cuesta nada*
+- N9.81-F3-35: F3-35: `radar_deezer`: escalonar el refresco de `relacionados` — *El presupuesto ya reparte: cada carga sigue por los que hace más que no se miran*
+- N9.81-F3-36: F3-36: `radar_deezer`: homónimos — *Sin un caso real apuntado, y lo de otro género se descarta después con MusicBrainz*
+- N9.81-F3-39: F3-39: `radar_musicbrainz`: contar peticiones reales y no solo tramos — *El radar ya no hace peticiones: sale del índice del volcado*
+- N9.81-F3-41: F3-41: `radar_musicbrainz`: etiquetas de disco para todos los géneros — *El índice ya conserva las etiquetas del disco y del artista*
+- N9.81-F2-06: F2-06: «Album of the Week» de The Quietus — *Una sección de una entrada por semana de una web que ya se lee entera*
+- N9.81-F2-09: F2-09: Silver Lining: titulares sin comillas — *Es un sello con 7 entradas y ningún disco que no estuviera ya por otra fuente*
+- N9.81-F2-10: F2-10: Silver Lining: fecha de salida desde el titular — *Es un sello con 7 entradas: la fecha ya la da MusicBrainz*
+- N9.81-F2-15: F2-15: Any Decent Music: duplicados por URL — *Los repetidos ya se juntan al agrupar por artista y título*
+- N9.81-F2-18: F2-18: The Line of Best Fit (reseñas): parar al llegar a lo ya visto — *Es un ahorro de 20 páginas por carga*
+- N9.81-F2-23: F2-23: Line of Best Fit calendario: nombre limpio — *No queda ningún nombre sucio: 0 casos en los 18.362 discos*
+- N9.81-F2-25: F2-25: Radar Deezer: respuestas más pequeñas — *Ahorro de bytes en un servicio gratuito: no cambia el tiempo, que lo marca la espera entre peticiones*
+- N9.81-F2-32: F2-32: Psychedelic Baby: patrón «Ahead of New Album» — *Un patrón para una sola frase de una web que da 2 discos únicos en 90 días*
+- N9.81-F3-07: F3-07: `yearendlists`: aprovechar el uuid de `/albums/` — *El identificador no se usa para nada: los discos se unen por artista y título*
+- N9.81-F3-08: F3-08: `yearendlists`: usar la señal «número de listas» — *El número de listas ya se guarda en cada disco y la web ya ordena «lo mejor del año» con él*
+- N9.81-F3-27: F3-27: `escape`: revisar el patrón y usar `If-Modified-Since` — *2 entradas por carga*
+- N9.81-F3-28: F3-28: `burningminds_aor`: medir la página y buscar histórico/RSS — *3 entradas por carga y 1 disco único en 90 días*
+- N9.81-F3-29: F3-29: `rmr_*`: probar listas mensuales de `print_chart` — *Las listas de radio no aportan discos que falten (0 únicos)*
+- N9.81-F3-30: F3-30: `rmr_bluesrock`: añadir la columna género al patrón — *El género ya lo dan otras fuentes*
+- N9.81-F3-37: F3-37: `radar_deezer`: probar `/editorial/{genre}/releases` y `/chart` — *Se probó y esas direcciones salen vacías*
+- N9.81-F3-42: F3-42: Separar el origen real de la etiqueta `radar_musicbrainz` — *Solo cambia un nombre interno: no lo ve nadie*
+- N9.81-F3-45: F3-45: `wikipedia`: probar la API de `wikitext` — *El lector actual da 3.605 entradas sin fallos: cambiarlo es riesgo sin ganancia*
+- N9.102-2.4: Contrato en validar: evidencia y motivo obligatorios. — *Vigilaría algo que no puede fallar por separado: la misma función escribe subgénero y motivo; hoy 0 de 18.362 sin ellos*
+- N9.102-2.6: Modelo de fuentes distintas detrás del interruptor modelo: puntos|evidencias. — *Probado y peor: el modelo de evidencias dio 73 % en validación cruzada frente a 78,9 % del actual*
+- N9.102-2.10: Agregadores: leer los 918 discos con agregador y añadir otros con robots.txt permitido; si hay captcha, parar y avisar. — *Los 918 discos con agregador no existen: son 15. Lo dice la tarea N9.103-3.12*
+- N9.102-4.6: Partir app.js en módulos ES con import() por pantalla. — *El código entero pesa 78 KB comprimido y dibujar la lista cuesta 26-53 ms con el móvil frenado: partirlo por pantalla añadiría esperas al cambiar de pantalla…*
+- N9.102-1f: criticas y busqueda_inversa solo insertan en resena; punto_control reducido a SIGTERM → cerrar y salir con 75. — *Las dos fases van una detrás de otra y tardan 17 s y 387 s: ponerlas a la vez no se notaría*
+- N9.102-1g: Partir recoger.main en leer, unir y decidir; separar descargar de interpretar en los lectores. — *recoger ya está partido en fases; y si se cambia un patrón, las páginas salen de la caché*
+- N9.102-P5: artistas, portadas, informe, referencias y auditoría leen y escriben el almacén; artistas se separa en cuatro trabajos… — *Es un paso de la base de datos única (N9.101), que no se hace*
+- N9.102-P6: Partir web.py en un paquete exportar/ que lee solo del almacén y escribe en una carpeta de construcción; publicar.yml… — *Es un paso de la base de datos única (N9.101), que no se hace*
+- N9.102-P7: pipeline.py solo orquesta; estado en tabla ejecucion; almacen.subir/bajar a Releases con rama almacen de respaldo… — *Es un paso de la base de datos única (N9.101), que no se hace*
+- N9.102-P9: pruebas.yml y publicar-rama.yml usan la base de muestra en lugar de superponer 20.000 ficheros; se quita unir_main del… — *Es un paso de la base de datos única (N9.101), que no se hace*
+- N9.102-P10: Quitar la doble escritura y borrar JSON de datos, ~19.000 ficheros derivados de site/ en datos, unir_main… — *Es un paso de la base de datos única (N9.101), que no se hace*
+- N9.102-P11: Partir validar.py en un paquete validar/ por capa con las comprobaciones como consultas. — *Partir validar.py para que tarde menos no compensa: las comprobaciones de datos tardan unos 6 s*
+- N9.103: Segunda auditoría a fondo por fase (7 bloques, línea a línea, con datos reales y requisitos): qué hace cada módulo, qué… — *Es una auditoría escrita, no un cambio; está terminada y la sustituye este repaso. Sus subtareas tienen id propio*
+- N9.103-2.12: Zona gris 0,80–0,86 y año, tipo y pistas en _elegir. — *No existe esa zona gris: de 17.509 emparejados solo 18 tienen un parecido menor de 0,95*
+- N9.103-5.8: Wikidata como fuente de campos de artista (inicio, fin, país, miembros, imagen) y acuerdo con MusicBrainz. — *Medido: de los 1.663 artistas sin país solo 45 tienen identificador de Wikidata, así que la mejora máxima es 45. La foto de Wikidata, que sí serviría, va en la…*
+- N9.103-5.9: Decidir TheAudioDB: medir acierto y guardar biografía, país y año como segunda opinión, o quitarlo. — *se midió y se decidió (TheAudioDB, solo para el género); el código de la medida se retiró el 22-dic (N9.547)*
+- N9.103-5.13: Exportar los artistas desde el almacén y borrar los 7 JSON y el código muerto. — *Es un paso de la base de datos única (N9.101), que no se hace*
+- N9.103-6.4: Tabla portada en el almacén con ancho, alto y bytes. — *Una tabla con ancho y alto de cada foto que nadie iba a leer: todas son cuadradas y el tamaño ya va en el nombre*
+- N9.103-6.9: Sacar métricas a scraper/metricas.py y partir web.main en exportadores sin globales. — *El paquete scraper/web ya está partido en 12 ficheros; seguir partiendo no arregla nada*
+- N9.103-6.12: Informe de 4 secciones desde el almacén con un apartado de cambios desde la semana pasada. — *Nadie lee docs/informe.md: ni la web ni la validación lo usan. Se propone quitarlo, no rehacerlo*
+- N9.103-6.13: Leer Metacritic y ListenBrainz con caché de MusicBrainz en el almacén. — *Las dos referencias se leen y guardan lo consultado (22-dic: 373 discos, 183 en la web, 4 perdidos). Llegar a 300 comparables es una cifra sin efecto*
+- N9.103-1.4: Lecturas guardadas en la tabla cache con la huella dividida en descarga e interpretación. — *La caché de páginas ya evita volver a la red al cambiar un patrón; partir la huella en dos añade complicación*
+- N9.103-1.7: Limpiar fuentes.yaml: mover 9 inactivas a candidatas, decidir prohibidas, limitar louder por fecha, revisar whiskeyriff. — *Las fuentes apagadas ya llevan su motivo y no molestan*
+- N9.103-1.8: Leer candidatos por id desde la tabla candidato y unificar el agrupador de recoger con el de consolidar. — *Mejora teórica sin nada que medir en la carga real*
+- N9.103-3.5: Tablas resena, consulta_inversa y agregada en el almacén con doble escritura; corregir contrato de criticas. — *Tablas nuevas y doble escritura para 11.486 reseñas que caben en memoria y ya se guardan con contrato: más piezas sin mejora visible*
+- N9.103-3.12: Anular N9.102-2.10 (los 918 agregadores no existen: son 15). — *Era un trámite: cerrar N9.102-2.10 como anulada porque los 918 agregadores no existen. Cerrar las dos a la vez (hoy una apunta a la otra y ninguna se cierra)*
+- N9.103-7.5: Un solo ejecutar_fase para carga, humo y pruebas; NOVEDADES_CONFIG_EXTRA en vez de reescribir config.yaml. — *La prueba de humo restaura config.yaml aunque muera a medias y tiene su prueba; unificar los dos bucles no arregla ningún fallo actual*
+- N9.103-7.7: Solapar criticas y busqueda_inversa tras P4. — *criticas tarda 17 s y busqueda_inversa 387 s: solaparlas ahorra 17 s*
+- N9.103-7.9: Cola y rama coherentes: relanzada usa la rama de origen; universo.yml usa la cola datos. — *Se decidió lo contrario: relanzar siempre en main para ver la caché (N9.302). universo.yml sube un solo fichero propio y reintenta con pull, no choca*
+- N9.103-7.13: Dividir semanal.yml en carga.yml y humo.yml y dar margen a la completa. — *El humo ya es un trabajo aparte con su cola; partir el fichero no cambia nada. El margen de tiempo va en N9.450*
+- N9.103-4.4: Acuerdo entre fuentes por web, fiabilidad por fuente concreta y etiquetas_de con fuente_id. — *Ajustar el peso de cada fuente no mejora: el voto con pesos aprendidos dio lo mismo que el actual (87,5 %)*
+- N9.103-4.14: Modelo «evidencias» con validación cruzada (sustituye N9.102-2.6). — *Ya se hizo la validación cruzada y salió peor (73 % frente a 78,9 %)*
+- N9.103-4.15: Medir el LLM contra un humano con 200 de las 3.021 respuestas revisadas. — *Necesita una persona que revise 200 etiquetas y no la hay; la muestra de discos ya mide el resultado*
+- N9.106-C2: Medir el TTFB del HTML publicado y decidir con el dato si compensa Cloudflare Pages. — *Cloudflare Pages gratis admite 20.000 ficheros y el sitio tiene más de 75.000: no cabe. Si se cambia de alojamiento, la decisión es la de N9.485 y N9.492*
+- N9.106-C7: content-visibility con alturas medidas y «cargar más semanas» antes de W7; W7 solo si INP >200 ms. — *Se probó ocultar semanas con content-visibility y la página daba saltos (reservaba 700 px y ocupan varios miles); la carga continua por tandas ya existe y el…*
+- N9.106-A1: Retraso de alta: con dos volcados `release-group` consecutivos y `fresh-releases`, medir días entre fecha de salida y… — *El problema de fondo ya está resuelto: lo no encontrado caduca de forma escalonada y un volcado nuevo pone al día la fecha. Medir el retraso de alta no…*
+- N9.106-A2: Probar una semana el feed de novedades de Apple y `discover_web` de Bandcamp (≤ 1/4 s, con `robots`): cuántos discos… — *Más fuentes de discos nuevos no hacen falta: el 49,8 % de los discos ya llega solo por radares y sin reseñas, por encima del tope de 40 %*
+- N9.106-A3: Volcado de Discogs (CC0) en lugar de la API para estilos, sello y país; sin imágenes ni «datos restringidos» — *Volcado completo de Discogs, descartado en N9.105-3; lo que puede servir es N9.412*
+- N9.106-A5: Medir el ahorro real de la caché condicional (ETag/If-Modified-Since): peticiones y segundos por servicio antes y… — *Ya medido en la carga del 21-dic: solo 39 respuestas «sin cambios», todas de una web (klof). El mecanismo funciona y no hay más que ganar*
+- N9.106-A8: Pesos por medio medidos («dejar uno fuera») y contracción bayesiana por familia; `k` en `config.yaml` — *Pesos medidos por medio para una nota media que no se publica. Hoy los 25 medios pesan 1 y solo el 5,6 % de los discos tiene 3 reseñas o más: no hay datos para…*
+- N9.106-A9: Medir cuántas de las 74 fuentes traen JSON-LD `Review` o REST con reseñas, sin red nueva si hay caché — *Un inventario de formatos no trae ninguna reseña; la vía elegida es el índice por revista de N9.321*
+- N9.106-A10: Conjunto dorado de emparejado (N9.103-2.7) como condición para probar Splink; si precisión ≥ 98 % con reglas, no se… — *Depende de una herramienta nueva (Splink) que la propia tarea descarta si las reglas aciertan el 98 %; la muestra útil es N9.103-2.7*
+- N9.106-A13: Probar `fresh-releases` con y sin token y registrar el cambio de reglas de MetaBrainz — *Funciona sin clave: 22.208 álbumes leídos en la última carga. Si algún día falla, la fuente sale como caída*
+- N9.106-B3: Instantánea consistente antes de subir (`VACUUM INTO`) y `integrity_check` antes de subir y tras bajar; si falla, no se… — *estuvo hecha y ninguna carga la usaba: retirada el 22-dic (N9.547); la copia que sí se hace es la de respaldo.yml (N9.326)*
+- N9.106-B5: Medir las comprobaciones de `validar.py` contra el almacén (SQL) frente a cargar JSON, para decidir el orden de M8 — *Medir SQL frente a JSON para una validación que tarda unos 6 s no cambia ninguna decisión*
+- N9.106-B6: Reducir el cron diario de reanudar a uno semanal y registrar cada vez el retraso real (`started_at` − hora programada)… — *La diaria cuesta minutos gratis y es la red de seguridad cuando se agotan los 4 relanzados; bajarla a semanal alarga las cargas cortadas*
+- N9.106-B7: Monitor de silencio: ping al terminar una carga correcta y alerta si pasan > 36 h; requiere cuenta externa y la decide… — *Pide una cuenta externa para vigilar algo que ya vigila vigilante.yml; y ya no hay carga automática cuyo silencio detectar*
+- N9.106-B9: Prueba de idempotencia: ejecutar cada fase dos veces seguidas sobre la muestra y comparar el hash de las tablas — *Ejecutar cada fase real dos veces es caro y la prueba de corte ya comprueba que reanudar no repite ni cambia el resultado*
+- N9.106-B11: `contratos.yaml` con el vocabulario de ODCS (esquema, calidad, SLA) sin dependencia nueva — *estuvo hecha y nada leía ese contrato: retirada el 22-dic (N9.559)*
+- N9.105-3: Lector del volcado mensual de Discogs (CC0) y del volcado de MusicBrainz: estilos y géneros por disco y artista sin… — *Pide bajar y mantener volcados mensuales grandes para afinar como mucho 1.327 discos (7,2 %) cuando el objetivo ya se cumple; Discogs ya se pregunta disco a…*
+- N9.105-4: Juez LLM por lotes en la Action (token del plan, sin API de pago): entrada = artista, título, etiquetas por fuente y… — *Gastaría la cuota del plan en cada carga y el subgénero principal ya acierta el 90,2 %*
+- N9.105-5: Modelo «híbrido» en `clasificar.py` (interruptor en `data/clasificacion.yaml`, hoy `evidencias` no implementado): regla… — *Depende del juez de Claude, que se descarta; la mejora del estudio (95,8 %) está inflada porque Claude era también quien corregía*
+- N9.105-6: Calibración de la confianza del LLM: tabla confianza declarada frente a acierto real, y umbral de abstención elegido en… — *Sin juez no hay confianza que calibrar*
+- N9.105-7: Los 1.391 discos sin subgénero (10,7 %): pasarlos por el juez (N9.105-4) y revisar a mano una muestra de 50 de lo que… — *El objetivo de menos del 8 % sin subgénero está cumplido (7,2 %) y depende del juez descartado*
+- N9.408: Ampliar el volcado de `universo.py` a las tablas release, release_label, label, language y portada de Cover Art… — *El volcado de ediciones pesa 22 GB y no cabe en la máquina gratuita*
+- N9.409: Lectura de fuentes por (fuente, año): cambiar `desde_anio` no invalida las lecturas de otros años y la huella no lleva… — *La huella ya no lleva la fecha; separar por años solo haría falta con 5-10 años y no está pedido*
+- N9.410: Registro de lectores por decorador o por tipo (incluidos los radares): añadir un lector de prueba sin editar… — *Añadir una fuente de un tipo conocido ya es solo YAML; un tipo nuevo es una línea en LECTORES*
+- N9.411: Pruebas de escala del volcado: 100.000 MBID sintéticos sobre el trozo de 80 MB (tiempo del filtro casi constante… — *Es una prueba de tamaño para un crecimiento que no está pedido*
+- N9.417: Reseñas desde los enlaces «review» de MusicBrainz: contarlos y convertirlos en reseñas (primero medir cuántos… — *Medido en la base local: entre los 20 sitios más enlazados desde MusicBrainz no hay ninguna revista de reseñas; son tiendas, plataformas y bases de datos…*
+- N9.418: Registro de lectores de medios por nombre en `medios.yaml` (jsonld, wp_rest, sitemap, selectores): una revista nueva se… — *Montar un sistema de lectores por configuración para dos revistas que aún no se usan; primero decidir N9.509*
+- N9.419: Búsqueda inversa por rango de años (`desde_año/hasta_año`), cola de histórico separada de las novedades y… — *Colas y versiones de reglas para una búsqueda que hoy da 13 aciertos por carga; con el índice por revista (N9.321) el coste ya no depende del año del disco*
+- N9.420: Medidas opcionales de reseñas: un único SPARQL de P444 (valoraciones de Wikidata) en álbumes y recuento en… — *Ya medido: Wikidata tiene nota de solo 42 álbumes de 2025 en adelante; y el modelo de lenguaje sobre 50-100 casos no llega a ninguna pantalla*
+- N9.421: Módulo `agregados.py` genérico (sello, artista, familia) que reutiliza `nota_agregada` y `cobertura_resenas`, con su… — *Un módulo genérico para una lista que no existe, que reutiliza una nota que no se publica*
+- N9.427: Peso de etiqueta por votos (`min_weight` al estilo beets) en clasificar, medido sobre las 278 filas de la muestra sin… — *El estudio ya probó pesos aprendidos y dieron el mismo acierto*
+- N9.428: Medir `llama-bench` con Qwen3-1.7B Q4 en el runner (5 min) sobre 100 etiquetas, solo si el filtro de embeddings deja… — *Solo tenía sentido si quedaban etiquetas sin resolver y hay 0 pendientes*
+- N9.430: artistas: la discografía y la ficha guardadas se leen sin edad (no depender de la caché HTTP de 20 h para reanudar) y… — *Ya no hace falta: lo guardado se lee por su fecha y no por la caché de 20 h, hay minutos por subpaso, y el tope de 2.000 biografías sobra porque solo 2.518…*
+- N9.431: artistas: relleno de los que no estén en el volcado con `release-group?artist=…&type=album|ep` (menos páginas que el… — *Optimizaba las consultas a la API cuando eran 12.500. Con el volcado, la última ejecución hizo 87 peticiones para todas las fichas. No compensa más código*
+- N9.432: Punto de control por fase con ritmo propio: `cada_minutos` por fase (la caché de artistas pesa 16 MB: subirla cada 30… — *Pensada para una fase de horas. Con el volcado la segunda ejecución duró minutos y se sube como mucho un par de veces por fase. Ritmo por fase no existe y no…*
+- N9.435: `scripts/comprobar_salidas.sh`: receta de 2 minutos para comprobar las fases de salida sobre los datos reales (worktree… — *Pruebas ya hace lo mismo en GitHub con los datos reales en cada envío*
+- N9.443: TTFB de GitHub Pages desde 3 regiones (index.html e inicio.json) y decisión sobre Cloudflare Pages (límite de 20.000… — *Cloudflare Pages admite 20.000 ficheros y la web tiene más de 75.000, así que la medida no puede cambiar la decisión*
+- N9.444: Comprobar bfcache con Chrome real (navegar atrás/adelante) y registrar el resultado y la fecha como dato. — *Apuntar una comprobación de un día no vale de nada: volver con «atrás» dentro de la web ya se prueba en cada envío*
+- N9.448: Documentar y comprobar la decisión «no se reparte MusicBrainz en varios runners» (el límite de 1/s es del proyecto, no… — *Nadie reparte MusicBrainz en varias máquinas y semanal.yml no tiene reparto; basta una línea en el documento de arquitectura, recogida en el resumen nuevo*
+- N9.457: Unir la rama del pipeline `worktree-agent-a82d62c92fe758baa` (huella de entradas, intentos, `ejecutar_fase`, prueba de… — *La rama vieja (33a07e6b6 y db12dbb4c) parte de un pipeline que ya se reescribió; lo útil, la huella por fase, va en N9.477. relevo.md ya no dice que se unió*
+- N9.458: Regla de `validar` `tareas_hechas_con_evidencia`: vigila (aviso) mientras haya hechas sin prueba y bloquea al llegar a… — *Ya lo hace una prueba en cada envío; repetirlo en la validación de datos no detecta nada más*
+- N9.459: Hypothesis en 3-4 funciones puras (normalización de artista y título, fechas, clave de disco, `mes_de`) con… — *Añade una librería para probar cuatro funciones que ya tienen casos en tests/test_util.py. No hay ningún fallo conocido que hubiera cazado; el de los guiones…*
+- N9.462: `vigilante.yml` abre o actualiza un Issue por alarma (etiqueta `vigilante`, idempotente) y lo cierra al resolverse. — *El vigilante ya comenta en la petición 30 y sale en rojo; una incidencia por alarma es otra bandeja más que mirar*
+- N9.463: `datacontract lint` del bloque ODCS de `contratos.yaml` y decisión sobre subir de ODCS 3.1 a 3.2.0 (nota con las… — *El bloque ODCS no lo usa la carga; comprobarlo con otra herramienta o cambiar de versión no mejora ningún dato*
+- N9.465: Limpieza de tareas.yaml según los informes (sin borrar historia): anular N9.102-2.10 (918 agregadores: son 15), borrar… — *Lo hace este barrido con las 837 tareas*
