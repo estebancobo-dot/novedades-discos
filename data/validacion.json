@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-24T15:04:20+00:00",
+ "fecha": "2026-12-24T15:11:37+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -31,10 +31,10 @@
    "ok": 3
   },
   "procesos": {
-   "ok": 16,
+   "ok": 17,
    "sin_comprobar": 2,
-   "aviso": 4,
-   "fallo": 1
+   "fallo": 1,
+   "aviso": 3
   },
   "publicacion": {
    "ok": 1
@@ -310,7 +310,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 24
+   "rojo_seguidas": 25
   },
   "R27": {
    "estado": "ok",
@@ -416,7 +416,7 @@
    "fase_duena": "orquestacion"
   },
   "R37": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Persistencia, tolerancia a fallos y reanudar. El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación",
    "comprobaciones": [
@@ -482,7 +482,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion",
-   "rojo_seguidas": 6
+   "rojo_seguidas": 7
   },
   "M7": {
    "estado": "ok",
@@ -4885,17 +4885,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 95,
-   "detalle": "Lighthouse móvil 95 (mínimo 90) · 2026-12-24 · LCP 2.9 s · bloqueo 10 ms · 1021 elementos",
+   "valor": 92,
+   "detalle": "Lighthouse móvil 92 (mínimo 90) · 2026-12-24 · LCP 3.4 s · bloqueo 30 ms · 1021 elementos",
    "ejemplos": [
     "fecha: 2026-12-24",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.9 s",
-    "tbt: 10 ms",
+    "lcp: 3.4 s",
+    "tbt: 30 ms",
     "cls: 0",
     "fcp: 1.0 s",
     "elementos: 1021",
-    "peso: Total size was 834 KiB"
+    "peso: Total size was 835 KiB"
    ]
   },
   "web_publicada": {
@@ -4965,12 +4965,10 @@
    "ejemplos": []
   },
   "ejecucion_sin_parar": {
-   "estado": "aviso",
-   "valor": "a medias",
-   "detalle": "la ejecución del 2026-12-24T14:39 sigue a medias (sin terminar); la diaria la continúa",
-   "ejemplos": [
-    "validar: en_curso"
-   ]
+   "estado": "ok",
+   "valor": "terminada",
+   "detalle": "la última ejecución terminó",
+   "ejemplos": []
   },
   "llm_sin_pago": {
    "estado": "ok",
@@ -5223,8 +5221,8 @@
   }
  },
  "totales": {
-  "ok": 341,
-  "aviso": 8,
+  "ok": 342,
+  "aviso": 7,
   "fallo": 2,
   "sin_comprobar": 5
  },
@@ -5233,8 +5231,8 @@
    "ok": 141
   },
   "vigila": {
-   "ok": 200,
-   "aviso": 8,
+   "ok": 201,
+   "aviso": 7,
    "fallo": 2,
    "sin_comprobar": 1
   },
@@ -5244,8 +5242,8 @@
  },
  "peticiones": {
   "total": 264,
-  "cumplida": 172,
-  "pendiente": 65,
+  "cumplida": 176,
+  "pendiente": 61,
   "rechazada": 1,
   "sin_comprobar": 26,
   "lista": [
@@ -5495,10 +5493,8 @@
     "id": "Q034",
     "mensaje": 25,
     "pide": "Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48)",
-    "estado": "pendiente",
-    "faltan": [
-     "R37"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q035",
@@ -5548,19 +5544,15 @@
     "id": "Q041",
     "mensaje": 42,
     "pide": "Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker?",
-    "estado": "pendiente",
-    "faltan": [
-     "R37"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q042",
     "mensaje": 43,
     "pide": "Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar",
-    "estado": "pendiente",
-    "faltan": [
-     "R37"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q043",
@@ -5582,10 +5574,8 @@
     "id": "Q045",
     "mensaje": 49,
     "pide": "Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible",
-    "estado": "pendiente",
-    "faltan": [
-     "R37"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q046",
@@ -5648,8 +5638,7 @@
     "pide": "Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada",
     "estado": "pendiente",
     "faltan": [
-     "P4",
-     "R37"
+     "P4"
     ]
    },
    {
@@ -7254,7 +7243,6 @@
     "pide": "Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web",
     "estado": "pendiente",
     "faltan": [
-     "R37",
      "N9.644",
      "N9.649"
     ]
