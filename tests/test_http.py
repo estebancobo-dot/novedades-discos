@@ -415,3 +415,15 @@ def test_una_pagina_cortada_muda_o_vacia_se_vuelve_a_pedir(tmp_path, monkeypatch
                 nav.get(url, guardar=guardar)
             assert len(pedidas) == nav.p["reintentos_red"] + 1 and nav.registro_guardado(url) is None      # y nunca se guarda una página en blanco
         s.shutdown()
+
+
+def test_muchos_hilos_a_la_vez_encuentran_siempre_la_pagina_guardada(tmp_path):
+    """N9.666: ni una petición de más, y cada uno recibe la suya."""
+    n = navegador(tmp_path)
+    red = Red(n, lambda p: "x" * 3000 + p.url)
+    urls = [f"https://a{i}.example/p" for i in range(12)]
+    for u in urls:
+        n.get(u)
+    with ThreadPoolExecutor(8) as ex:
+        textos = list(ex.map(lambda i: n.get(urls[i // 40 % 12]).texto.endswith(urls[i // 40 % 12]), range(2400)))
+    assert all(textos) and red.llamadas == 12

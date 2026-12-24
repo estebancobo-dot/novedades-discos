@@ -20,6 +20,7 @@ import requests_cache
 from protego import Protego
 from pyrate_limiter import Limiter, Rate
 from requests.adapters import HTTPAdapter
+from requests_cache.backends.sqlite import SQLiteDict
 
 from .cache_almacen import ruta_mb
 from .ficheros import escribir
@@ -113,6 +114,18 @@ def clave(request, **_) -> str:
     return hashlib.sha1(request.url.encode()).hexdigest()
 
 
+class _Tabla(SQLiteDict):
+    """N9.666: requests-cache lee sin turno con una sola conexión para todos los hilos, y con varios a la vez decía «no está» de páginas guardadas
+    (medido: 4 de cada 100 con 8 hilos sin parar, 40 si era la misma página): se volvían a pedir a la web. Aquí cada consulta espera su turno."""
+
+    def __getitem__(self, key):
+        with self._lock, self.connection() as con:
+            fila = con.execute(f"SELECT value FROM {self.table_name} WHERE key = ?", (key,)).fetchone()
+        if not fila:
+            raise KeyError(key)
+        return self.deserialize(key, fila[0])
+
+
 class _Adaptador(HTTPAdapter):
     """Por aquí sale cada petición (también cada salto de una redirección y cada reintento): espera su turno, se mide y se reintenta."""
     def __init__(self, nav: Navegador):
@@ -197,6 +210,8 @@ class Navegador:
         self.directa = requests.Session()                        # sin guardar: robots.txt, POST, descargas grandes
         self.guardada = requests_cache.CachedSession(os.path.join(carpeta, "paginas.sqlite"), backend="sqlite", wal=True, allowable_codes=(200, 404),
                                                      key_fn=clave, filter_fn=self._se_guarda)
+        for tabla in (self.guardada.cache.responses, self.guardada.cache.redirects):
+            tabla.__class__ = _Tabla
         for s in (self.directa, self.guardada):
             for esquema in ("https", "http"):
                 s.mount(esquema + "://", self.adaptador)
