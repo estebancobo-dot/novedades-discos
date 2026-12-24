@@ -1,52 +1,36 @@
 """F2-01: el Crawl-delay de robots.txt se respeta (con tope configurable)."""
-from unittest import mock
+import time
 
-from scraper.config import cargar_config
-from scraper.http import Navegador
-
-
-def _nav(tmp_path, maximo=30):
-    cfg = cargar_config()
-    cfg["rutas"] = dict(cfg["rutas"], cache_http=str(tmp_path / "http"))
-    cfg["peticiones"] = dict(cfg["peticiones"], intervalo_por_defecto=2.0, intervalos={}, crawl_delay_maximo=maximo,
-                             respetar_robots_txt=True, apis_documentadas=[])
-    return Navegador(cfg, str(tmp_path))
+from tests.red_falsa import Red, navegador
 
 
-def _robots(texto):
-    r = mock.Mock(status_code=200, text=texto)
-    return r
+def _nav(tmp_path, pide, maximo=30):
+    n = navegador(tmp_path, intervalo_por_defecto=0.05, crawl_delay_maximo=maximo, respetar_robots_txt=True, apis_documentadas=[])
+    return n, Red(n, lambda p: f"User-agent: *\nCrawl-delay: {pide}\n" if p.url.endswith("/robots.txt") else "ok")
 
 
 def test_crawl_delay_sube_el_intervalo(tmp_path):
-    n = _nav(tmp_path)
-    with mock.patch.object(n.sesion, "get", return_value=_robots("User-agent: *\nCrawl-delay: 10\n")), \
-         mock.patch.object(n, "_esperar"):
-        assert n._permitido("https://ejemplo.com/a")
+    n, _ = _nav(tmp_path, 10)
+    assert n._permitido("https://ejemplo.com/a")
     assert n._intervalo("ejemplo.com") == 10.0
-    assert n._intervalo("otra.com") == 2.0
+    assert n._intervalo("otra.com") == 0.05
 
 
 def test_crawl_delay_con_tope(tmp_path):
-    n = _nav(tmp_path, maximo=15)
-    with mock.patch.object(n.sesion, "get", return_value=_robots("User-agent: *\nCrawl-delay: 20\n")), \
-         mock.patch.object(n, "_esperar"):
-        n._permitido("https://ejemplo.com/a")
+    n, _ = _nav(tmp_path, 20, maximo=15)
+    n._permitido("https://ejemplo.com/a")
     assert n._intervalo("ejemplo.com") == 15.0
 
 
 def test_esperar_separa_peticiones_al_menos_el_crawl_delay(tmp_path):
-    """F2-01: con un robots simulado que exige 10 s, el hueco reservado entre dos peticiones a la misma web es ≥ 10 s (sin dormir de verdad)."""
-    n = _nav(tmp_path)
-    with mock.patch.object(n.sesion, "get", return_value=_robots("User-agent: *\nCrawl-delay: 10\n")), \
-         mock.patch.object(n, "_esperar"):
-        n._permitido("https://ejemplo.com/a")
-    # dos reservas seguidas: la segunda empieza ≥ 10 s después de la primera (no 2 s)
-    n.ultimo["web.test"] = 1000.0
-    with mock.patch("scraper.http.time.sleep"), mock.patch("scraper.http.time.time", return_value=1000.0):
-        n.crawl_delay["web.test"] = 10.0
-        n._esperar("web.test")
-    assert n.ultimo["web.test"] >= 1010.0
+    """F2-01: con un robots.txt que pide 0,4 s donde lo normal son 0,05, las páginas salen a 0,4 s una de otra (medido con el reloj)."""
+    n, red = _nav(tmp_path, 0.4)
+    salidas, contesta = [], red.guion
+    red.guion = lambda p: salidas.append(time.time()) or contesta(p)
+    for i in range(3):
+        n.get(f"https://ejemplo.com/{i}")
+    paginas = salidas[1:]
+    assert min(b - a for a, b in zip(paginas, paginas[1:])) >= 0.39
 
 
 def test_validar_intervalo_efectivo_menor_que_crawl_delay_falla():

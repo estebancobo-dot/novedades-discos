@@ -84,12 +84,28 @@ def mejorables(discos: list[dict], existentes: set[str], hechas: dict[str, int],
     return [(f, n) for n, f in cola.items()]
 
 
+def abrir_srgb(datos: bytes):
+    """La imagen en los colores de pantalla (sRGB) y sin el perfil de color dentro: Cover Art Archive deja en algunas el de
+    imprenta (CMYK, de 0,5 a 2,7 MB) aunque la foto ya sea RGB (24-dic: 64 portadas de 10-30 KB pesaban medio mega y llegaban tarde)."""
+    from PIL import Image, ImageCms
+    im = Image.open(io.BytesIO(datos))
+    perfil = im.info.get("icc_profile")
+    if perfil:
+        try:
+            im = ImageCms.profileToProfile(im, ImageCms.ImageCmsProfile(io.BytesIO(perfil)), ImageCms.createProfile("sRGB"), outputMode="RGB")
+        except (ImageCms.PyCMSError, OSError, ValueError):      # perfil roto o que no es del tipo de la imagen: sin él
+            pass
+    im = im.convert("RGB")
+    im.info.pop("icc_profile", None)
+    return im
+
+
 def a_webp(datos: bytes, lado: int, max_bytes: int, calidades=(78, 68, 58, 48, 40)) -> bytes:
     """Imagen reducida a `lado` px como máximo y guardada como webp de como mucho `max_bytes`: baja la calidad y, si aún pesa, el lado (un 15 % cada vez).
     ValueError si no se abre o si ni con el lado mínimo cabe (la portada se queda sin copia: la web usa la de siempre)."""
     from PIL import Image
     try:
-        im = Image.open(io.BytesIO(datos)).convert("RGB")
+        im = abrir_srgb(datos)
     except (OSError, SyntaxError, Image.DecompressionBombError) as e:      # el error de Pillow es un OSError: sin esto parecería un fallo de red (N9.502)
         raise ValueError(f"no se abre: {e}") from e
     while lado >= 120:

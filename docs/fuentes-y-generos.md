@@ -92,23 +92,29 @@ cada web, en `data/terminos.yaml`. Los análisis anteriores están en el histori
 **Lo que se probó y no sirvió**
 | Opción | Por qué no |
 |---|---|
-| Copia propia de MusicBrainz (musicbrainz-docker, mbslave) | no cabe en la máquina gratuita; el índice propio pesa 40 MB y basta |
 | Splink para duplicados (probado el 24-dic) | 457 parejas, 392 de discos distintos; confunde Vol. 1 y Vol. 2. Sirvió para ver 20 repetidos por erratas (`_unir_artista_con_errata`) |
-| Scrapy (probado el 24-dic con 6 webs de mentira) | 7,4 s frente a 8,4 s, pero sigue pidiendo tras un captcha o un 403 (11 peticiones; el nuestro, 4) |
-| crawlee, httpx, requests-cache, hishel | obligan a rehacer el ritmo por web y la parada ante bloqueos |
 | selectolax, DuckDB | sin mejora que se note con este tamaño |
-| Leer YearEndLists por RSS | solo trae 50 listas; la página da 14.468 entradas |
+| YearEndLists por RSS | solo 50 listas; la página, 14.468 entradas |
 | Novedades editoriales de Deezer | vienen vacías |
-| Mirar los artistas parecidos de Deezer | gastaba el 58 % de las peticiones y dio 88 discos; hoy va con tope |
+| Artistas parecidos de Deezer | 58 % de las peticiones para 88 discos |
 | iTunes | responde 403 |
 | Metacritic y Album of the Year | sus términos y el control de Cloudflare |
 | Spotify | sus condiciones |
-| Punknews, Sputnikmusic | sus términos |
+| Sputnikmusic | sus términos |
 | Ghost Cult, Treble | bloquean |
 | Exclaim, Albumism | su RSS da 404 |
 | Blabbermouth | 30 titulares y sin páginas |
 
-Queda una opción gratis sin explotar: el volcado mensual de Discogs (licencia libre), útil para estilos, sellos y textos de artista (N9.412); el 22-dic bloqueó al proceso de GitHub (403) y quedó apagada.
+**Con qué se piden las páginas** (N9.659, 24-dic: las mismas 1.567 páginas reales de 62 fuentes, con las esperas divididas entre 20)
+| Opción | Segundos | Registros | Peticiones ante un 403 · un captcha · un servidor muerto |
+|---|---|---|---|
+| Lo nuestro de antes | 223 | 28.263 | 4 · 4 · 15 |
+| **requests-cache y pyrate-limiter (elegida)** | 139 | los mismos | 4 · 4 · 15 |
+| Scrapy, con 12 líneas para que pare | 163 | los mismos | 4 · 4 · 6; obliga a rehacer los 9 lectores |
+| Crawlee | – | – | 73 · 10 (y lo da por bueno) · 40 |
+
+Discogs (copia mensual, licencia libre; textos de artista, N9.412) contesta 403 a las máquinas de GitHub, el 22 y el 24-dic, y bien a otras: no es la clave ni el tamaño.
+Lo apagado, con lo que contestó y cuándo se revisa, está en `data/apagado.yaml`.
 
 ## Datos y reseñas de cada disco
 
@@ -186,10 +192,13 @@ Con reseña por familia: country 57,7 · blues 56,6 · folk 46,4 · metal 41,6 �
 - **Dos listas en `config.yaml`:** `fuentes` (las que ya leemos) y `solo_titulares` (solo para esto; en ellas solo vale lo que dice «review»).
   Las descartadas y su motivo están en el comentario de la propia lista: no volver a probarlas si piden verificación.
 - Una web que prohíbe, pide verificación o no tiene lista se deja 30 días.
+- **`por_mapa` (24-dic, N9.661):** 20 revistas que no dan la lista de WordPress: 14 se leen por su mapa web (`sitemap.xml`) con la librería `ultimate-sitemap-parser` y 6 por su lista de reseñas página a página (`scraper/mapas_web.py`).
+  El titular es el nombre de la página, así que solo vale si es artista y disco y nada más («run-the-jewels-run-the-jewels-3» no es «Rún» de Rún). Medido con los datos del 24-dic:
+  1.810 discos nuestros, 297 sin ninguna reseña antes. Falta verlo en una carga real. Antes de descartar una web por no tener RSS, mirar su mapa.
 
 ### Notas y medios (`scraper/resenas.py`, `data/medios.yaml`)
 - `nota_10` entiende /5, /10, /100, %, letras y notas dobles (se hace la media). «Positive» y similares quedan sin nota: no se inventa.
-- Hay nota media con 3 medios o más (`nota_agregada`), probada y **no publicada**: la decisión es del usuario (`scraper/web/principal.py:131`).
+- Hay nota media con 3 medios o más (`nota_agregada`), probada y **no publicada**: la decisión es del usuario.
 - Los lectores de Pitchfork y Consequence y el comprobador de enlaces rotos están escritos y **ninguna carga los usa** (tarea N9.509).
 
 ### Lo que se probó y no sirvió (no repetir)
@@ -261,7 +270,7 @@ sus condiciones: identificarse y 1 petición/s. Está declarada como excepción 
 | jahsiaswhite/albumoftheyearapi | Librería para leer AOTY | ❌ Su propio código avisa de que AOTY la bloquea con Cloudflare. Su solución es reutilizar la cookie `cf_clearance` de un navegador e imitar a Chrome, es decir, saltarse la verificación. |
 | rheera/album-of-the-year-analysis | Datos de AOTY y árbol de géneros | ❌ Los datos llegan hasta 2024, el árbol de géneros no tiene subgéneros de country, folk, rock ni metal, e incluye un script para saltarse Cloudflare. |
 | Tema `allmusic` en GitHub | Lectores de AllMusic | ❌ AllMusic responde con la verificación de Cloudflare. |
-| Radares de Spotify (spotify-new-albums-radar, Better-Release-Radar, spotify-albums, musicreleases) | Discos nuevos de artistas que sigues, con la API de Spotify | ⏸ La idea, un **radar de artistas**, es la mejor forma de encontrar más discos y antes. Necesita una app gratuita de Spotify (client id y secret). El 81 % de nuestros artistas tiene su Spotify enlazado en MusicBrainz, así que la identidad sería exacta. |
+| Radares de Spotify (robbyrussell/spotify-new-albums-radar, PaulMcInnis/Better-Release-Radar, spotify-albums, musicreleases) | Discos nuevos de artistas que sigues, con la API de Spotify | ❌ Su app de Spotify exige cuenta Premium. La idea, un **radar de artistas**, sí se usa: con MusicBrainz, ListenBrainz y Deezer. |
 | estebancobo-dot/agenda-conciertos | Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBeats | ✅ Se reutiliza el enfoque: Wikidata, Discogs y Last.fm en `scraper/enriquecer.py`, APIs documentadas exentas de `robots.txt` e identidad por enlaces, no por nombre. ❌ **ReccoBeats** no sirve aquí: su catálogo se queda en 2024; Ian Noe, Willi Carlisle o Kaitlin Butts no tienen nada posterior. |
 
 ### Alternativas para la recogida, vistas otra vez el 24-dic (N9.651)
@@ -270,7 +279,7 @@ sus condiciones: identificarse y 1 petición/s. Está declarada como excepción 
 |---|---|---|
 | Copia completa de MusicBrainz | casi todas las preguntas a su API | **Sí** (N9.653). [mbdata](https://pypi.org/project/mbdata/) y mbslave piden PostgreSQL; basta leer las tablas |
 | [GLiNER2](https://arxiv.org/html/2507.18546v1): modelo pequeño y gratis, sin tarjeta gráfica | sacar artista y título de titulares que no encajan en un patrón | No: 18 de 37 discos y 79 errores con 250 titulares; los patrones, 27 y 1 (N9.656) |
-| [Crawl4AI](https://scrapfly.io/blog/posts/best-open-source-web-scrapers), Crawlee, Scrapy | rastrear miles de páginas o webs con mucho JavaScript | No: 68 webs, despacio y sin navegador |
+| [Crawl4AI](https://scrapfly.io/blog/posts/best-open-source-web-scrapers) | webs con mucho JavaScript | No: abre un navegador por página y nuestras fuentes no lo piden |
 | Firecrawl, Soundcharts, SonoVault | leer webs o listas ya hechas | No: de pago |
 | Wikidata como fuente de discos | más discos | No: 1.520 álbumes de 2026; 552 ya están, 215 rechazados, y de los otros 753 casi todos son de otros idiomas o géneros |
 | Webs por subgénero (N9.657) | discos sin reseña: synthwave 97 %, grindcore 78 %, new wave 77 % | Buscados los 54: 71 probadas, 10 dentro; con Maximum Volume, primera reseña para 442 discos. Synthwave sigue sin críticas de verdad |
@@ -313,7 +322,7 @@ sus condiciones: identificarse y 1 petición/s. Está declarada como excepción 
 | American Blues Scene | ⚠️ No se usa | Solo artículos e historia, sin discos nuevos |
 | Metal Injection: The Weekly Injection | ❌ | El RSS solo trae un resumen y los artículos piden la verificación de Cloudflare |
 | BrooklynVegan | ❌ | Su `robots.txt` no permite el feed de novedades |
-| Punknews | ❌ | El RSS de reseñas existe (`static.punknews.org/feeds/punknews-reviews.rdf`) pero lleva parado desde el 17-sep-2026; el de noticias solo trae los 15 últimos titulares, casi nunca con el título del disco |
+| Punknews | por añadir (N9.661) | Sus reseñas están en `/reviews`, y sus condiciones solo prohíben el uso comercial |
 
 | Fuente | Familia | Estado | Uso |
 |---|---|---|---|
@@ -335,7 +344,9 @@ sus condiciones: identificarse y 1 petición/s. Está declarada como excepción 
 | IDIOTEQ | Hardcore | ❌ No se usa | Titulares narrativos, casi siempre de canciones |
 | Invisible Oranges | Metal | ❌ | Su `robots.txt` no permite el feed |
 | Ghost Cult, Cvlt Nation | Metal / dark | ❌ | Verificación de Cloudflare |
-| New Noise, Northern Transmissions, The Big Takeover, Kerrang! | — | ❌ | Sin RSS (o 404) |
+| New Noise | — | ❌ | Su `robots.txt` lo prohíbe |
+| Northern Transmissions | Indie | ❌ | A veces pide verificación |
+| The Big Takeover, Kerrang! | Indie, rock | ✅ Solo sus reseñas | Sin RSS ni mapa web; por su lista de reseñas (N9.661) |
 
 ### Punk, indie y cantautores
 

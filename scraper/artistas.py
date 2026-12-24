@@ -156,6 +156,7 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador, plazo:
                 e["nombre"], e["origen"], e["wd_visto"] = info.get("name"), origen(info, tax, cfg), VERSION_FICHA
                 e["fecha_ficha"] = hoy.isoformat()
                 e.pop("fallo", None)
+                cache[m] = e                                    # N9.659: ya, no al acabar con su discografía: un corte entre las dos perdía la ficha
             elif not bloqueo and consultas < maximo and estado_ultimo == 404:
                 e["fallo"] = hoy.isoformat()                         # T-A3: no repetir cada día un 404 (N9.313: solo con 404; un 5xx o un corte se reintenta)
             else:

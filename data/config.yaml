@@ -19,10 +19,10 @@ caducidad:
     factor_max: &mb_factor 4            # …y cada «no encontrado» seguido de otro duplica la espera hasta ×N (1 = sin duplicar)
     # Si se buscó con el índice del volcado cargado, «no encontrado» no caduca por días: vale hasta el volcado siguiente (musicbrainz.py)
 
-# Cachés en el almacén SQLite (scraper/almacen.py, scraper/cache_almacen.py). `activo: false` = en ficheros.
+# Datos y caché de MusicBrainz en el almacén SQLite (scraper/almacen.py). `activo: false` = en ficheros. Las páginas web las guarda requests-cache (http.py).
 almacen:
   activo: true
-  caches: [http, musicbrainz]
+  caches: [musicbrainz]
   # N9.102-P4: candidatos, discos y descartados también viven en el almacén (scraper/datos_io.py; fichero `rutas.almacen_datos`, fuera de git).
   tablas: [candidato, disco, descartado]
   por_mes: [disco]         # N9.658: además de los candidatos, se guardan en un fichero por mes (data/discos/AAAA-MM.jsonl.gz): caben más años
@@ -112,13 +112,13 @@ peticiones:
     - https://labs.api.listenbrainz.org/similar-artists/   # artistas parecidos (ListenBrainz Labs)
     - https://data.metabrainz.org/pub/musicbrainz/data/fullexport/   # volcados oficiales de MusicBrainz (universo.py)
     - https://api.listenbrainz.org/1/explore/   # https://listenbrainz.readthedocs.io/en/latest/users/api/explore.html (fresh-releases)
+  reintentos_429: 2              # «vas demasiado rápido»: tras estos reintentos se trata como bloqueo
   reintentos_503: 5              # MusicBrainz responde 503 cuando está saturado
   # Reintentos y esperas de scraper/http.py
   reintentos_red: 2              # fallos de conexión por URL antes de rendirse
   espera_red_seg: 5              # espera tras un fallo de conexión (se multiplica por el nº de intento)
   espera_503_seg: 3              # idem tras un 503 de MusicBrainz
   espera_429_seg: 20             # idem tras un 429 sin Retry-After
-  enfriamiento_global: true      # N9.316: tras un 503/429 la web descansa para todos los hilos, no solo para el que lo recibió
   robots_estados_no_leer: [500, 502, 503, 504]   # N9.316: robots.txt caído = no se lee esa web (RFC 9309); [] = permitido
   retry_after_max_seg: 120       # tope de la espera que pida una web con Retry-After
   # N9.81-E5: retroceso exponencial (espera × 2^(intento-1)) con un añadido aleatorio, para 5xx y fallos de red
@@ -347,6 +347,32 @@ busqueda_inversa:
     - {id: igloo, nombre: "Igloo", web: "https://igloomag.com"}
     - {id: femmetal, nombre: "Femmetal", web: "https://femmetal.rocks"}
   solo_titulares_reglas: {es_resena_blanca: ['\breviews?\b'], secciones: {aceptan: ['review', '^albums$']}}       # en estas solo vale lo que dice «review»
+  # N9.661 (24-dic): revistas sin la lista de WordPress, por su mapa web (scraper/mapas_web.py). `resena` = qué direcciones son reseñas de discos. `sin_frase` = su resumen es
+  # una ficha de datos o no dan: no se pide la página. Se habían descartado sin mirar esto. Medidas ese día: 1.810 discos nuestros con reseña en alguna, 297 que no tenían ninguna. Ninguna bloquea, y ni su robots.txt ni sus condiciones lo prohíben.
+  por_mapa:
+    - {id: outofrage, nombre: "Out of Rage", mapa: ["https://www.outofrage.net/blog-posts-sitemap.xml"], resena: '/post/review-'}
+    - {id: wonderboxmetal, nombre: "Wonderbox Metal", mapa: ["https://wonderboxmetal.com/sitemap.xml"], resena: '-review/$'}
+    - {id: diymag, nombre: "DIY", mapa: ["https://diymag.com/reviewssitemap.xml"], resena: '/review/album/'}
+    - {id: bpm_revista, nombre: "Beats Per Minute", mapa: ["https://beatsperminute.com/sitemap.xml"], resena: '/reviews/album-review'}
+    - {id: hhvmag, nombre: "HHV Mag", mapa: ["https://www.hhv-mag.com/wp-sitemap.xml"], solo_mapas: 'posts-review', resena: '/review/', sin_frase: true}
+    - {id: wallofsound, nombre: "Wall of Sound", mapa: ["https://www.wallofsoundau.com/sitemap.xml"], resena: '/reviews/'}
+    - {id: heavyblog, nombre: "Heavy Blog Is Heavy", mapa: ["https://www.heavyblogisheavy.com/sitemap-posts.xml"], resena: '/20\d\d/'}
+    - {id: relix, nombre: "Relix", mapa: ["https://relix.com/sitemap-index-1.xml"], resena: '/reviews/detail/'}
+    - {id: lambgoat, nombre: "Lambgoat", mapa: ["https://lambgoat.com/sitemap.xml"], resena: '/albums/\d+/', sin_frase: true}
+    - {id: eliteextremophile, nombre: "The Elite Extremophile", mapa: ["https://theeliteextremophile.com/sitemap.xml"], resena: '/album-review-', sin_frase: true}
+    - {id: hollermag, nombre: "Holler", mapa: ["https://holler.country/sitemap-reviews.xml"], resena: '/reviews/album-review/', sin_frase: true}
+    - {id: rockingmagpie, nombre: "The Rocking Magpie", mapa: ["https://rockingmagpie.wordpress.com/sitemap.xml"], resena: '/20\d\d/', sin_frase: true}
+    - {id: auralaggravation, nombre: "Aural Aggravation", mapa: ["https://auralaggravation.com/sitemap.xml"], resena: '/20\d\d/\d\d/\d\d/(?!listen|watch)', frase_quitar: '^.{0,80}?\d{4} Christopher Nosnibor\s*'}
+    - {id: chicagobluesguide, nombre: "Chicago Blues Guide", mapa: ["https://www.chicagobluesguide.com/blog-posts-sitemap.xml"], resena: '/post/', sin_frase: true}
+    # sin mapa web: su lista de reseñas por páginas (`paginas` = cuántas la primera vez: hasta enero de 2025)
+    - {id: punknews, nombre: "Punknews.org", lista: "https://www.punknews.org/reviews?page={pagina}", paginas: 20, resena: '/review/\d+/'}
+    - {id: scenepointblank, nombre: "Scene Point Blank", lista: "https://www.scenepointblank.com/reviews/?page={pagina}", paginas: 25, resena: '/reviews/(?!browse/)[^/]+/[^/]+/$', trozos: 2}
+    - {id: metaltrenches, nombre: "Metal Trenches", lista: "https://metaltrenches.com/reviews?page={pagina}", paginas: 25, resena: '/reviews/.+-\d+$', texto: '^(.+?) \(Album Review\)'}
+    - {id: bigtakeover, nombre: "The Big Takeover", lista: "https://bigtakeover.com/reviews", resena: '/recordings/', texto: '^(.+?)(?: \([^()]*\))?$'}
+    - {id: seaoftranquility, nombre: "Sea of Tranquility", lista: "https://www.seaoftranquility.org/reviews.php", resena: 'op=showcontent&id=\d+$', texto: '^(.+?)[ †*]*$', sin_frase: true}
+    - {id: kerrang, nombre: "Kerrang!", lista: "https://www.kerrang.com/categories/album-reviews/p{pagina}", paginas: 20, resena: '/album-review-'}
+  palabras_de_resena: [album, review, reviews, first, listen, the, a, an, and, by, of, s, lp, ep, cd, new, deluxe, edition]      # lo único que puede sobrar al quitar artista y disco
+  frases_por_carga: 60     # las revistas `por_mapa` dan la frase página a página: las que falten, en la siguiente carga
   no_es_resena: ['\binterview\b', '\bpremiere[sd]?\b', '\bnews\b', '\btour dates?\b', '\bannounces?\b', '\bplaylist\b', '\bbest of (20\d\d|the (year|month|week|decade))\b', '\bunveils?\b', '\[(photos|video|song review)\]', '\bshares?\b.*\b(from|single|video|track)\b', '\b(gig|single|live) review\b', '\breleases?\b.*\bsingle\b', '\bpodcast\b', '\breveals?\b.*\btrack ?list\b', '/(news|interviews?|features?|lists?)/']
   # el titular o la dirección deben encajar con alguna de estas (vacía = todo vale)
   es_resena_blanca: ['\breviews?\b', 'reseña', 'rezension', 'critique', 'album', '\blp\b', '\bep\b']
@@ -407,12 +433,11 @@ rutas:
   estado_fuentes: data/estado_fuentes.json
   busqueda_inversa_resumen: data/busqueda_inversa.json   # N9.102-1a: resumen y últimas ejecuciones de la búsqueda inversa (rama datos)
   cache_busqueda_inversa: data/cache/busqueda_inversa.json
-  cache_http: data/cache/http
+  cache_http: data/cache/http              # páginas leídas (paginas.sqlite, GB): fuera de git, viaja con la caché de Actions
   cache_lecturas: data/cache/lecturas  # lo leído de cada fuente (para reanudar)
   cache_musicbrainz: data/cache/musicbrainz.json   # caché ANTIGUA: con almacen.activo solo se lee una vez para importarla
   almacen_datos: data/almacen_datos.db   # N9.102-P4: candidatos, discos y descartados (~100 MB, fuera de git). No se guarda entre cargas: se vuelve a llenar con los ficheros de la rama `datos`
   almacen: data/novedades.db           # N9.102-P3: almacén SQLite (WAL); MusicBrainz y, luego, el resto de datos
-  almacen_http: data/cache/http/almacen.db   # N9.102-P3: páginas HTTP aparte (GB; fuera de git, viaja con la caché de Actions)
   cache_bandcamp: data/cache/bandcamp.json
   cache_etiquetas_extra: data/cache/etiquetas_extra.json
   listas_anuales: data/listas_anuales.json   # listas de fin de año (lo mejor de cada año)
@@ -716,6 +741,7 @@ portadas_anio:
   repositorios: ["2025", "2026"]
   lados: [400, 800]        # tarjeta y vista grande (Pixel 9a: 184 y 380 px × 2,6)
   calidad: 50              # AVIF: 14,7 y 46,5 KB de media en 39 portadas (22-dic)
+  pequena_max_bytes: 60000 # una de 400 px que pesa más está mal hecha y se copia otra vez (24-dic: de 15.199, las bien hechas no pasan de 48 KB; 64 llevaban dentro el perfil de la imprenta)
   intervalo: 5             # segundos entre peticiones: Cover Art Archive respondió 429 a 1,2 s tras 124 y, el 22-dic, a 3 s tras 9.322 en el mismo día
   a_la_vez: 4              # descargas sin contestar como mucho: el sitio tarda 6-7 s desde GitHub; el ritmo lo sigue marcando `intervalo`
   max_seg: 18000           # 5 h (3.600 portadas) por ejecución, una al día (N9.503); la siguiente sigue donde quedó

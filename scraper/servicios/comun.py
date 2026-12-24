@@ -8,7 +8,6 @@ import threading
 import time
 from collections import Counter
 
-from ..cache_almacen import registro_guardado as _registro_guardado
 from ..http import Bloqueado, Navegador, Prohibido, guardar_json
 
 
@@ -104,7 +103,7 @@ class Servicio:
 
     def _guardada(self, url: str) -> dict | None:
         """La respuesta de una petición anterior guardada en data/cache/http (sin mirar su edad)."""
-        r = _registro_guardado(self.nav, url)
+        r = self.nav.registro_guardado(url)
         try:
             return json.loads(r["texto"]) if r and r.get("estado") == 200 else None
         except (ValueError, KeyError, TypeError):

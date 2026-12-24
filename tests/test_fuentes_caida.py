@@ -6,9 +6,9 @@ from urllib.parse import urlparse
 import pytest
 
 from scraper.config import cargar_config, cargar_fuentes, cargar_yaml
-from scraper.http import Caida, Navegador
+from scraper.http import Caida
 from tests.conftest import RAIZ
-from tests.test_http import RespuestaConHistorial, SesionFalsa
+from tests.red_falsa import Red, navegador
 
 PATRONES = ("suspendedpage", "/cgi-sys/", "domain-for-sale", "parked")
 
@@ -50,21 +50,14 @@ def test_estado_guardado_local_no_tiene_fuentes_activas_suspendidas():
     assert fuentes_activas_con_caida(est, cargar_fuentes(cfg)) == []
 
 
-@pytest.fixture
-def nav(tmp_path):
-    cfg = cargar_config()
-    cfg["rutas"] = dict(cfg["rutas"], cache_http=str(tmp_path / "http"))
-    cfg["peticiones"] = dict(cfg["peticiones"], intervalo_por_defecto=0, intervalos={}, respetar_robots_txt=False)
-    return Navegador(cfg, str(tmp_path))
-
-
-def test_302_a_suspendedpage_en_cada_fuente_activa_es_caida(nav):
+def test_302_a_suspendedpage_en_cada_fuente_activa_es_caida(tmp_path):
     """F3-01 sin red: para el dominio de cada fuente activa, una respuesta simulada tras redirección a suspendedpage es `Caida`."""
     hosts = sorted({urlparse(u).hostname for f in cargar_fuentes(cargar_config()) for u in (f.get("urls") or [])
                     if urlparse(u).scheme == "https"})[:15]
     assert hosts
+    nav = navegador(tmp_path)
+    Red(nav, lambda p: "suspendida" if "suspendedpage" in p.url else (302, "", {"Location": "/cgi-sys/suspendedpage.cgi"}))
     for h in hosts:
-        nav.sesion = SesionFalsa([RespuestaConHistorial(200, "suspendida", url=f"https://{h}/cgi-sys/suspendedpage.cgi")])
         with pytest.raises(Caida):
             nav.get(f"https://{h}/prueba-caida")
 

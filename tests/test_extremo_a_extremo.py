@@ -2,7 +2,6 @@
 con páginas de ejemplo servidas desde la caché (sin red, sin MusicBrainz ni Bandcamp).
 Comprueba las reglas de negocio: duplicados unidos, EP, reediciones, fuera de ventana, otro género."""
 import datetime as dt
-import hashlib
 import json
 import os
 import shutil
@@ -12,14 +11,9 @@ import sys
 import yaml
 
 from scraper import candidatos_io
+from tests.red_falsa import sembrar
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-
-def _sembrar(cache_dir, url, texto):
-    os.makedirs(cache_dir, exist_ok=True)
-    with open(os.path.join(cache_dir, hashlib.sha1(url.encode()).hexdigest() + ".json"), "w", encoding="utf-8") as f:
-        json.dump({"url": url, "estado": 200, "fecha": dt.datetime.now(dt.timezone.utc).isoformat(), "texto": texto}, f)   # N9.84/A2: la edad sale de la fecha interna
 
 
 def _rss_fecha(d):
@@ -61,9 +55,8 @@ def _montar(tmp):
 <item><title>DJ Pulse – Night Drive review</title><link>https://e2e.example/r2</link>
  <pubDate>{_rss_fecha(reciente)}</pubDate><category>Techno</category><description>Big beats. 7/10</description></item>
 </channel></rss>"""
-    cache = os.path.join(tmp, "data/cache/http")
-    _sembrar(cache, "https://e2e.example/lista", pagina)
-    _sembrar(cache, "https://e2e.example/feed", feed)
+    sembrar(tmp, "https://e2e.example/lista", pagina)
+    sembrar(tmp, "https://e2e.example/feed", feed)
     return tmp
 
 

@@ -1,5 +1,7 @@
-"""Peticiones web educadas: ritmo por web, caché en disco, robots.txt y
-detección de verificaciones anti-bots (que nunca se intentan saltar)."""
+"""Peticiones web educadas. N9.659: lo que ya existe hecho sale de librerías (medido con 1.567 páginas reales: los mismos 28.263 registros):
+requests-cache guarda las páginas, su caducidad y el «¿ha cambiado?» (ETag, 304); pyrate-limiter lleva el ritmo de cada web, y Protego lee robots.txt.
+Es propio lo que piden nuestras reglas: parar en una web que bloquea o pide verificación (nunca se salta), dar por caída la que falla seguido o
+manda a otro dominio, no leer con un robots.txt contradictorio o que no responde, y contar lo que cuesta cada web."""
 from __future__ import annotations
 
 import collections
@@ -7,20 +9,20 @@ import datetime as dt
 import hashlib
 import json
 import os
-import re
 import random
-import sqlite3
 import threading
 import time
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
 import requests
+import requests_cache
 from protego import Protego
+from pyrate_limiter import Limiter, Rate
+from requests.adapters import HTTPAdapter
 
+from .cache_almacen import ruta_mb
 from .ficheros import escribir
-from . import almacen as _almacen
-from . import cache_almacen as _ca
 
 
 def guardar_json(ruta: str, datos, **kw) -> None:
@@ -90,535 +92,346 @@ def _sin_www(host: str) -> str:
     return host.removeprefix("www.")
 
 
+REINTENTAR = (429, 500, 502, 503, 504)
+
+
+def _segundos(valor: str | None) -> float:
+    try:
+        return max(0.0, float(valor)) if valor else 0.0
+    except ValueError:
+        return 0.0          # fecha HTTP u otro formato: se usa la espera por defecto
+
+
+def _texto(r) -> str:
+    if not r.encoding or r.encoding.lower() == "iso-8859-1":      # la web no dijo cuál: `requests` supone latin-1 y salen letras raras
+        r.encoding = r.apparent_encoding or "utf-8"
+    return r.text
+
+
+def clave(request, **_) -> str:
+    """Con qué se busca una página guardada: solo su dirección (las cabeceras, como la clave de Discogs, no cuentan)."""
+    return hashlib.sha1(request.url.encode()).hexdigest()
+
+
+class _Adaptador(HTTPAdapter):
+    """Por aquí sale cada petición (también cada salto de una redirección y cada reintento): espera su turno, se mide y se reintenta."""
+    def __init__(self, nav: Navegador):
+        self.nav = nav
+        super().__init__()
+
+    def enviar(self, request, **kw):
+        return super().send(request, **kw)
+
+    def send(self, request, **kw):
+        nav, host, intento, esperado = self.nav, self.nav._host(request.url), 0, 0.0
+        while True:
+            nav._esperar(host)
+            nav.peticiones += 1
+            nav._contar(host, "red")
+            t0, r, error = time.time(), None, None
+            try:
+                r = self.enviar(request, **kw)
+                if not kw.get("stream"):
+                    r.content                             # se lee aquí: una conexión cortada a mitad de página también se reintenta
+            except requests.RequestException as e:
+                error = e
+            intento += 1
+            motivo = None if error or kw.get("stream") else nav._sin_datos(request, r)
+            if error or motivo:                           # un «200» en blanco, o con otra cosa cuando se piden datos, es un tropiezo del sitio: se pide otra vez
+                nav._contar(host, "intentos_sin_respuesta" if error else "intentos_sin_datos")
+                if motivo:
+                    print(f"  {host}: {motivo} (intento {intento})", flush=True)
+                quedan, seg = nav.p["reintentos_red"], nav._retroceso(nav.p["espera_red_seg"], intento)
+            else:
+                r.headers.pop("Vary", None)               # una sola copia por dirección, pida quien la pida
+                nav._medir(host, r.status_code, (time.time() - t0) * 1000)
+                if r.status_code not in REINTENTAR:
+                    nav.fallos_seguidos[host] = 0
+                    return r
+                # MusicBrainz dice en X-RateLimit-Zone quién se pasó: «global» = está saturado él; otro valor = nosotros (N9.316)
+                zona = r.headers.get("X-RateLimit-Zone")
+                nav._contar(host, f"intentos_{r.status_code}" + (f"_{zona}" if zona else ""))
+                pide = min(_segundos(r.headers.get("Retry-After")), nav.p["retry_after_max_seg"])
+                if r.status_code == 429:                  # «vas demasiado rápido»: si sigue, `get` lo trata como bloqueo
+                    quedan, seg = nav.p["reintentos_429"], pide or nav.p["espera_429_seg"] * intento
+                else:                                     # MusicBrainz, saturado, aguanta más reintentos que el resto
+                    quedan = nav.p["reintentos_503" if "musicbrainz.org" in host else "reintentos_5xx"]
+                    seg = max(pide, nav._retroceso(nav.p["espera_503_seg"], intento))
+            if intento > quedan or esperado + seg > nav.p["espera_total_max_seg"]:
+                if error or motivo or r.status_code != 429:
+                    nav._fallo(host)
+                if error or motivo and not r.content.strip():
+                    raise ConnectionError(f"{host}: {motivo or type(error).__name__}") from error
+                return r
+            if r is not None:
+                r.close()
+            esperado += seg
+            nav._descansar(host, seg, todos=not (error or motivo))
+
+
 class Navegador:
     def __init__(self, config: dict, raiz: str):
-        p = config["peticiones"]
-        self.ua = config["identificacion"]["user_agent"]
-        self.ua_mb = config["identificacion"]["user_agent_musicbrainz"]
-        self.intervalo_def = float(p["intervalo_por_defecto"])
-        self.intervalos = {_sin_www(k): float(v) for k, v in (p.get("intervalos") or {}).items()}
+        self.p, self.bloqueo, self.identificacion = dict(config["peticiones"]), config["bloqueo"], config["identificacion"]
+        self.intervalos = {_sin_www(k): float(v) for k, v in (self.p.get("intervalos") or {}).items()}
+        self.robots = self.p["respetar_robots_txt"]
+        self.apis = tuple(self.p.get("apis_documentadas") or ())
         self.cabeceras_host: dict[str, dict[str, str]] = {}      # claves de acceso: van en la cabecera y no se guardan con la página
-        self.timeout = p.get("timeout", 30)
-        self.robots = p.get("respetar_robots_txt", True)
-        self.apis = list(p.get("apis_documentadas") or [])
-        # N9.102-P3: la caducidad de las páginas es la regla `caducidad.http` (una sola); `peticiones.cache_horas` solo si falta
-        cad = _almacen.regla(config, "http")
-        self.cache_seg = float(cad.get("horas", p.get("cache_horas", 20))) * 3600
-        self.reintentos_503 = int(p.get("reintentos_503", 5))
-        self.reintentos_429 = int(p.get("reintentos_429", 2))
-        # N9.84/A21: reintentos y esperas de red (data/config.yaml → peticiones)
-        self.reintentos_red = int(p.get("reintentos_red", 2))
-        self.espera_red = float(p.get("espera_red_seg", 5))
-        self.espera_503 = float(p.get("espera_503_seg", 3))
-        self.espera_429 = float(p.get("espera_429_seg", 20))
-        self.retry_after_max = float(p.get("retry_after_max_seg", 120))
-        # E5: retroceso exponencial con aleatoriedad para 5xx y fallos de red
-        self.reintentos_5xx = int(p.get("reintentos_5xx", 2))
-        self.espera_max = float(p.get("espera_max_seg", 120))
-        self.aleatoriedad = float(p.get("retroceso_aleatorio", 0.25))
-        # F3-12/F3-44: los 404 también se recuerdan (0 = no); se miden en horas
-        self.cache_404_seg = float(cad.get("horas_404", p.get("cache_404_horas", 0))) * 3600
-        # F3-02: señales de dominio suspendido y redirecciones a otro dominio
-        self.caida_patrones = [t.lower() for t in (p.get("caida_patrones_url") or ["suspendedpage.cgi", "/cgi-sys/"])]
-        self.caida_otro_dominio = bool(p.get("caida_redireccion_otro_dominio", True))
-        self.redireccion_permitida = set(p.get("redireccion_otro_dominio_permitida") or [])
-        # N9.81-H/A18: tope del retroceso total por petición y cortacircuitos por servidor (0 = sin cortacircuitos)
-        self.espera_total_max = float(p.get("espera_total_max_seg", 60))
-        self.cortacircuitos = int(p.get("cortacircuitos_fallos", 5))
-        self.cortacircuitos_host = {_sin_www(k): int(v) for k, v in (p.get("cortacircuitos_por_host") or {}).items()}
-        self._fallos_seguidos: dict[str, int] = {}
-        self.hosts_caidos: dict[str, str] = {}
-        self.latencias_ms: dict[str, collections.deque] = {}      # N9.313: ms de las últimas 2000 peticiones reales de cada web
-        self.contadores: dict[str, dict[str, int]] = {}      # por web: red, cache, 304, 404_cache, errores
-        b = config["bloqueo"]
-        self.bloq_estados = set(b.get("estados", []))
-        self.bloq_textos = [t.lower() for t in b.get("textos", [])]
-        self.bloq_cabeceras = {k.lower(): v.lower() for k, v in (b.get("cabeceras") or {}).items()}
-        self.dir_cache = os.path.join(raiz, config["rutas"]["cache_http"])
-        os.makedirs(self.dir_cache, exist_ok=True)
-        # N9.102-P3: las páginas guardadas van a la tabla `cache` del almacén (None = interruptor apagado: un fichero por página)
-        self.almacen_ruta_http = _ca.ruta_http(config, raiz)
-        self.almacen_ruta_mb = _ca.ruta_mb(config, raiz)         # MusicBrainz la usa (ver musicbrainz.py)
-        self.errores_almacen = 0
-        self.ultimo: dict[str, float] = {}
-        self._candados: dict[str, threading.Lock] = {}
-        self._candado_global = threading.Lock()
-        self.hosts_bloqueados: dict[str, str] = {}
-        self.crawl_delay: dict[str, float] = {}   # segundos que pide robots.txt (F2-01)
-        self.robots_info: dict[str, dict] = {}    # F1-47: por web, lo que dijo su robots.txt (estado, hash, grupos, contradicción, crawl-delay)
-        self.robots_vetados: dict[str, str] = {}  # F1-04: webs cuyo robots.txt se contradice (no se leen)
-        self.robots_sin_saber: dict[str, str] = {}  # N9.655: webs cuyo robots.txt no respondió hoy: no se leen, pero están caídas, no prohibidas
-        self.robots_bloqueo = set(p.get("robots_estados_bloqueo") or [403, 406])   # F1-07
-        # N9.316: un robots.txt que responde 5xx = «no se lee» (RFC 9309); lista vacía = como antes (permitido)
-        self.robots_no_leer = set(p.get("robots_estados_no_leer") if p.get("robots_estados_no_leer") is not None else [500, 502, 503, 504])
-        # N9.316: robots.txt nombra al producto, no al agente entero: se da el nombre del producto
-        self.token_robots = str(config["identificacion"].get("token_robots") or "")
-        # N9.316: tras un 503/429 la web descansa para TODOS los hilos (no solo el que lo recibió)
-        self.enfriamiento_global = bool(p.get("enfriamiento_global", True))
-        self._enfriada_hasta: dict[str, float] = {}
-        self.crawl_delay_maximo = float(p.get("crawl_delay_maximo", 30))
-        self._robots: dict[str, Protego | None] = {}
-        self.sesion = requests.Session()
+        self.caducidad = config["caducidad"]["http"]             # la única regla de cuánto vale una página guardada
+        self.contadores: dict[str, dict[str, int]] = {}          # por web: red, cache, 304, 404_cache, errores
+        self.latencias_ms: dict[str, collections.deque] = {}     # N9.313: ms de las últimas 2000 peticiones reales de cada web
         self.peticiones = 0
+        self.fallos_seguidos: dict[str, int] = {}
+        self.hosts_caidos: dict[str, str] = {}
+        self.hosts_bloqueados: dict[str, str] = {}
+        self.crawl_delay: dict[str, float] = {}                  # segundos que pide robots.txt (F2-01)
+        self.robots_info: dict[str, dict] = {}                   # F1-47: por web, lo que dijo su robots.txt
+        self._robots: dict[str, Protego | bool | str] = {}       # por web: sus reglas, True = todo, False = nada, texto = no se sabe por qué
+        self._descanso: dict[str, float] = {}
+        self._limites: dict[str, tuple[float, Limiter]] = {}
+        self._candado = threading.RLock()
+        self._candados_robots: dict[str, threading.Lock] = collections.defaultdict(threading.Lock)
+        carpeta = os.path.join(raiz, config["rutas"]["cache_http"])
+        os.makedirs(carpeta, exist_ok=True)
+        self.almacen_ruta_mb = ruta_mb(config, raiz)            # la caché de MusicBrainz (musicbrainz.py)
+        self.adaptador = _Adaptador(self)
+        self.directa = requests.Session()                        # sin guardar: robots.txt, POST, descargas grandes
+        self.guardada = requests_cache.CachedSession(os.path.join(carpeta, "paginas.sqlite"), backend="sqlite", wal=True, allowable_codes=(200, 404),
+                                                     key_fn=clave, filter_fn=self._se_guarda)
+        for s in (self.directa, self.guardada):
+            for esquema in ("https", "http"):
+                s.mount(esquema + "://", self.adaptador)
 
-    # ------------------------------------------------------------------ util
-    def _host(self, url: str) -> str:
+    # ------------------------------------------------------------- ritmo y cuentas
+    @staticmethod
+    def _host(url: str) -> str:
         return _sin_www(urlparse(url).hostname or "")
 
+    @staticmethod
+    def _de_host(tabla: dict, host: str, defecto):
+        """El valor de una web; si varias claves valen (labs.api.x.org y api.x.org), gana la más específica."""
+        k = max((k for k in tabla if host == k or host.endswith("." + k)), key=len, default=None)
+        return defecto if k is None else tabla[k]
+
     def _intervalo(self, host: str) -> float:
-        """Intervalo de la web; si varias claves valen (labs.api.x.org y api.x.org), gana la más específica."""
-        mejor = None
-        for k in self.intervalos:
-            if (host == k or host.endswith("." + k)) and (mejor is None or len(k) > len(mejor)):
-                mejor = k
-        base = self.intervalos[mejor] if mejor else self.intervalo_def
-        return max(base, self.crawl_delay.get(host, 0.0))
+        return max(float(self._de_host(self.intervalos, host, self.p["intervalo_por_defecto"])), self.crawl_delay.get(host, 0.0))
 
     def _esperar(self, host: str) -> None:
-        """Cubo de fichas por web (E4): una ficha cada `intervalo` segundos, sin ráfagas. Se reserva el siguiente hueco
-        con el candado de esa web (muy breve) y se espera FUERA de él, de modo que las demás webs y los hilos de otras
-        webs nunca esperan por una web lenta. Entre el inicio de dos peticiones a la misma web pasa siempre el intervalo."""
-        with self._candado_global:
-            candado = self._candados.setdefault(host, threading.Lock())
-        with candado:
-            ahora = time.time()
-            inicio = max(ahora, self.ultimo.get(host, 0) + self._intervalo(host), self._enfriada_hasta.get(host, 0))
-            self.ultimo[host] = inicio
-        if inicio > ahora:
-            time.sleep(inicio - ahora)
+        """Una petición cada `intervalo` segundos por web, sin ráfagas y con cualquier número de hilos; ninguna web espera por otra."""
+        if host in self.hosts_caidos:
+            raise Caida(self.hosts_caidos[host])
+        falta = self._descanso.get(host, 0) - time.time()
+        if falta > 0:
+            time.sleep(falta)
+        ms = round(self._intervalo(host) * 1000)
+        if ms <= 0:
+            return
+        with self._candado:
+            if self._limites.get(host, (None,))[0] != ms:
+                self._limites[host] = (ms, Limiter(Rate(1, ms), buffer_ms=1))
+            limite = self._limites[host][1]
+        limite.try_acquire(host)
 
-    def _enfriar(self, host: str, seg: float) -> None:
-        """N9.316: la web pidió calma (503/429): ningún hilo le hace otra petición hasta pasados `seg` segundos."""
-        if self.enfriamiento_global and seg > 0:
-            with self._candado_global:
-                self._enfriada_hasta[host] = max(self._enfriada_hasta.get(host, 0), time.time() + seg)
+    def _descansar(self, host: str, seg: float, todos: bool) -> None:
+        """N9.316: tras un 503 o un 429 la web descansa para todos los hilos, no solo para el que lo recibió; un corte de red, solo para el suyo."""
+        if todos:
+            self._descanso[host] = max(self._descanso.get(host, 0), time.time() + seg)
+        else:
+            time.sleep(seg)
+
+    def _retroceso(self, base: float, intento: int) -> float:
+        """E5: base × 2^(intento-1), con un añadido aleatorio (que no reintenten todos los hilos a la vez) y tope."""
+        return min(self.p["espera_max_seg"], base * 2 ** (intento - 1) * (1 + random.random() * self.p["retroceso_aleatorio"]))
 
     def _contar(self, host: str, clave: str, n: int = 1) -> None:
-        with self._candado_global:
+        with self._candado:
             c = self.contadores.setdefault(host, {"red": 0, "cache": 0, "304": 0, "404_cache": 0, "errores": 0})
             c[clave] = c.get(clave, 0) + n
 
-    def _medir(self, host: str, estado: int | None, ms: float, nbytes: int) -> None:
-        """N9.103-1.1/2.1: por web, lo que costó una petición real: milisegundos, bytes y qué contestó
-        (hallados = 200, no_hallados = 404, 4xx = otros fallos del cliente, 5xx = fallos del servidor)."""
+    def _medir(self, host: str, estado: int, ms: float) -> None:
+        """N9.103-1.1/2.1: lo que costó cada petición real y qué contestó (hallados = 200, no_hallados = 404)."""
         self._contar(host, "ms", int(ms))
-        with self._candado_global:           # N9.313: las últimas latencias de cada web (para el percentil 90, no solo la media)
-            self.latencias_ms.setdefault(host, collections.deque(maxlen=2000)).append(int(ms))
-        self._contar(host, "bytes", int(nbytes))
-        if estado is None:
-            return
-        self._contar(host, "hallados" if estado == 200 else "no_hallados" if estado == 404
+        self._contar(host, "hallados" if estado == 200 else "no_hallados" if estado == 404 else "304" if estado == 304
                      else "4xx" if 400 <= estado < 500 else "5xx" if estado >= 500 else "otros")
-
-    def _retroceso(self, base: float, intento: int) -> float:
-        """E5: base × 2^(intento-1), con un añadido aleatorio de hasta `retroceso_aleatorio` (25 %) y tope `espera_max_seg`."""
-        e = base * (2 ** (intento - 1))
-        return min(self.espera_max, e * (1 + random.random() * self.aleatoriedad))
-
-    @staticmethod
-    def _segundos_retry_after(valor: str | None) -> float:
-        try:
-            return max(0.0, float(valor)) if valor else 0.0
-        except ValueError:
-            return 0.0          # fecha HTTP u otro formato: se usa la espera por defecto
-
-    def _ruta_cache(self, url: str) -> str:
-        """Fichero de la caché ANTIGUA (un fichero por página). Con el almacén activo solo se lee para importarlo una vez."""
-        return os.path.join(self.dir_cache, hashlib.sha1(url.encode()).hexdigest() + ".json")
-
-    # ---- caché de páginas: almacén SQLite (tabla `cache`, espacio `http`) o, apagado el interruptor, ficheros
-    def _alm(self, crear: bool = False):
-        if not self.almacen_ruta_http:
-            return None
-        try:
-            return _almacen.compartido(self.almacen_ruta_http, crear=crear)
-        except sqlite3.Error as e:
-            self._fallo_almacen(e)
-            return None
-
-    def _fallo_almacen(self, e: Exception) -> None:
-        self.errores_almacen += 1
-        if self.errores_almacen == 1:
-            print(f"(almacén de páginas con fallo: {type(e).__name__}: {e}; esa página se pedirá de nuevo)", flush=True)
-
-    def _leer_guardada(self, url: str) -> dict | None:
-        """El registro guardado de una página (sin mirar su edad) o None. Con el almacén: primero él; si no está, la copia antigua en
-        fichero, que se importa en ese momento y desde entonces se ignora."""
-        a = self._alm()
-        if a is not None:
-            try:
-                d = a.cache_leer(_ca.NS_HTTP, _ca.clave_http(url))
-            except sqlite3.Error as e:
-                self._fallo_almacen(e)
-                d = None
-            if d is not None:
-                return d
-        ruta = self._ruta_cache(url)
-        if not os.path.exists(ruta):
-            return None
-        try:
-            with open(ruta, encoding="utf-8") as f:
-                d = json.load(f)
-        except (ValueError, OSError):
-            return None                       # copia dañada: se vuelve a pedir
-        if self.almacen_ruta_http and isinstance(d, dict):
-            if "fecha" not in d:              # registro de antes de N9.84: la fecha del fichero, una sola vez
-                try:
-                    d["fecha"] = dt.datetime.fromtimestamp(os.path.getmtime(ruta), dt.timezone.utc).isoformat(timespec="seconds")
-                except OSError:
-                    pass
-            self._guardar_registro(url, d)
-        return d
-
-    def registro_guardado(self, url: str) -> dict | None:
-        """Para otros módulos (artistas, etiquetas extra): la respuesta de una petición anterior, sin mirar su edad."""
-        d = self._leer_guardada(url)
-        return d if isinstance(d, dict) else None
-
-    def _guardar_registro(self, url: str, reg: dict) -> None:
-        if not self.almacen_ruta_http:
-            guardar_json(self._ruta_cache(url), reg)
-            return
-        a = self._alm(crear=True)
-        if a is None:
-            return
-        try:
-            a.cache_poner(_ca.NS_HTTP, _ca.clave_http(url), reg)
-        except sqlite3.Error as e:
-            self._fallo_almacen(e)
-
-    def _borrar_registro(self, url: str) -> None:
-        if not self.almacen_ruta_http:
-            try:
-                os.remove(self._ruta_cache(url))
-            except OSError:
-                pass
-            return
-        a = self._alm()
-        if a is not None:
-            try:
-                a.cache_borrar(_ca.NS_HTTP, _ca.clave_http(url))
-            except sqlite3.Error as e:
-                self._fallo_almacen(e)
-
-    @staticmethod
-    def _ahora() -> dt.datetime:
-        return dt.datetime.now(dt.timezone.utc)
-
-    def _vigente(self, d: dict, ruta: str | None = None, horas: float | None = None) -> bool:
-        """N9.84/A2: la edad de una página sale de la fecha escrita DENTRO del registro, no del `mtime` del fichero
-        (un `git checkout` o una restauración de caché ponen «ahora» a todos los ficheros). Sin fecha → caducada."""
-        try:
-            f = dt.datetime.fromisoformat(d["fecha"])
-        except (KeyError, ValueError, TypeError):
-            # N9.81-H: un registro sin `fecha` (guardado antes de N9.84) no vale como «caducado» (caché fría de 127.000 páginas):
-            # se usa la fecha del fichero esta vez; al volver a guardarse ya lleva la suya.
-            if "fecha" in d or not ruta:
-                return False
-            try:
-                f = dt.datetime.fromtimestamp(os.path.getmtime(ruta), dt.timezone.utc)
-            except OSError:
-                return False
-        if f.tzinfo is None:
-            f = f.replace(tzinfo=dt.timezone.utc)
-        limite = self.cache_404_seg if d.get("estado") == 404 else self.cache_seg
-        if horas and d.get("estado") == 200:
-            limite = max(limite, float(horas) * 3600)      # F3-05: páginas de un año cerrado, caché larga
-        return (self._ahora() - f).total_seconds() < limite
-
-    def _ua(self, url: str) -> str:
-        """MusicBrainz, ListenBrainz y los volcados de MetaBrainz piden identificarse con el agente del proyecto."""
-        return self.ua_mb if any(h in url for h in ("musicbrainz.org", "listenbrainz.org", "metabrainz.org")) else self.ua
-
-    def _agente_robots(self, url: str) -> str:
-        """Con qué nombre se pregunta a robots.txt: el nombre del producto (así aplica el grupo `User-agent: music-release-tracker-bot`)."""
-        ua = self._ua(url)
-        if self.token_robots:
-            return self.token_robots
-        m = re.search(r"([A-Za-z][\w.-]*bot)\b", ua)
-        return m.group(1) if m else ua
-
-    def _limite_servidor(self, cabeceras) -> None:
-        """ListenBrainz y otros avisan en cabeceras cuando se acaba el cupo: se espera a que se renueve."""
-        try:
-            if str(cabeceras.get("X-RateLimit-Remaining", "1")) == "0":
-                time.sleep(min(float(cabeceras.get("X-RateLimit-Reset-In", 0)), self.retry_after_max))
-        except (ValueError, TypeError, AttributeError):
-            pass
-
-    # ---------------------------------------------------------------- robots
-    def _pedir_robots(self, base: str, host: str, url: str):
-        for intento in range(self.reintentos_red + 1):
-            try:
-                self._esperar(host)
-                return self.sesion.get(base + "/robots.txt", headers={"User-Agent": self._ua(url)}, timeout=self.timeout)
-            except requests.RequestException:
-                if intento == self.reintentos_red:
-                    raise
-                time.sleep(self.espera_red)
-
-    def _permitido(self, url: str) -> bool:
-        if not self.robots or any(url.startswith(a) for a in self.apis):
-            return True
-        u = urlparse(url)
-        base = f"{u.scheme}://{u.netloc}"
-        host = self._host(url)
-        if base not in self._robots:
-            info = {"url": base + "/robots.txt", "fecha": self._ahora().isoformat(timespec="seconds"), "estado": None,
-                    "hash": None, "grupos_comodin": 0, "contradiccion": False, "crawl_delay": None}
-            try:
-                r = self._pedir_robots(base, host, url)
-                info["estado"] = r.status_code
-                if r.status_code == 200 and "<html" not in r.text[:500].lower():
-                    info["hash"] = hashlib.sha1(r.text.encode("utf-8", "replace")).hexdigest()[:12]
-                    info["grupos_comodin"], info["contradiccion"] = grupos_comodin(r.text)
-                    self._robots[base] = rp = Protego.parse(r.text)      # N9.512: RFC 9309 entero, comodines incluidos
-                    cd = rp.crawl_delay(self._agente_robots(url))
-                    if cd:
-                        info["crawl_delay"] = float(cd)
-                        self.crawl_delay[host] = min(float(cd), self.crawl_delay_maximo)
-                    if info["contradiccion"]:      # F1-04: prudencia, mientras el robots.txt se contradiga no se lee
-                        self._robots[base] = None
-                        self.robots_vetados[base] = "robots.txt contradictorio (el mismo camino con Allow y Disallow)"
-                elif r.status_code in self.robots_no_leer:      # N9.316: robots.txt caído = no se lee esa web esta ejecución
-                    self._robots[base] = None
-                    self.robots_sin_saber[base] = f"robots.txt responde HTTP {r.status_code} (no se puede saber qué permite)"
-                elif r.status_code in self.robots_bloqueo:   # F1-07: PopMatters (ModSecurity) responde 406 a los clientes automáticos
-                    self._robots[base] = None
-                    self.hosts_bloqueados[host] = f"{host}: robots.txt responde HTTP {r.status_code} a nuestro cliente (bloqueo)"
-                else:
-                    self._robots[base] = None
-            except requests.RequestException as e:      # sin saber qué permite no se lee (N9.81-B-R9); se prueba otra vez en la próxima carga
-                self._robots[base] = None
-                self.robots_sin_saber[base] = f"robots.txt no se pudo bajar ({type(e).__name__}): no se puede saber qué permite"
-            self.robots_info[host] = info          # F1-47: el hash y el grupo aplicado, para ver cambios entre cargas
-        if host in self.hosts_bloqueados:
-            raise Bloqueado(self.hosts_bloqueados[host])
-        if base in self.robots_sin_saber:
-            raise Caida(f"{host}: {self.robots_sin_saber[base]}")
-        if base in self.robots_vetados:
-            return False
-        rp = self._robots[base]
-        return True if rp is None else rp.can_fetch(url, self._agente_robots(url))
-
-    # ------------------------------------------------------------- principal
-    def es_bloqueo(self, estado: int, texto: str, cabeceras: dict) -> str | None:
-        cab = {k.lower(): str(v).lower() for k, v in cabeceras.items()}
-        for k, v in self.bloq_cabeceras.items():
-            if v in cab.get(k, ""):
-                return f"cabecera {k}: {v}"
-        inicio = texto[:6000].lower()
-        for t in self.bloq_textos:
-            if t in inicio:
-                return f"página de verificación ({t.strip('<>').replace('title>', '')})"
-        if estado in self.bloq_estados:
-            return f"HTTP {estado}"
-        return None
-
-    def _caida(self, url_pedida: str, r) -> str | None:
-        """F3-02: motivo si la respuesta viene de un dominio suspendido o de una redirección a otro dominio."""
-        final = (getattr(r, "url", None) or url_pedida)
-        if not getattr(r, "history", None):
-            return None                       # sin redirecciones no hay nada que sospechar
-        bajo = final.lower()
-        for t in self.caida_patrones:
-            if t in bajo:
-                return f"dominio suspendido o aparcado ({t})"
-        if self.caida_otro_dominio and any(url_pedida.startswith(a) for a in self.apis):
-            return None
-        if self.caida_otro_dominio:
-            a, b = self._host(url_pedida), self._host(final)
-            reg = lambda h: ".".join(h.split(".")[-2:])
-            if b and reg(a) != reg(b) and b not in self.redireccion_permitida and a not in self.redireccion_permitida:
-                return f"redirigida a otro dominio ({b})"
-        return None
+        with self._candado:
+            self.latencias_ms.setdefault(host, collections.deque(maxlen=2000)).append(int(ms))
 
     def _fallo(self, host: str) -> None:
-        """A18: tras N fallos seguidos de un servidor (red o 5xx sin remedio) se salta el resto de sus URLs en esta ejecución."""
-        tope = next((v for k, v in self.cortacircuitos_host.items() if host == k or host.endswith("." + k)), self.cortacircuitos)
-        if tope <= 0:
-            return
-        with self._candado_global:
-            n = self._fallos_seguidos[host] = self._fallos_seguidos.get(host, 0) + 1
-            if n >= tope and host not in self.hosts_caidos:
+        """A18: tras N fallos seguidos de un servidor (red o 5xx sin remedio) se salta el resto de sus páginas en esta ejecución."""
+        self._contar(host, "errores")
+        tope = self._de_host(self.p.get("cortacircuitos_por_host") or {}, host, self.p["cortacircuitos_fallos"])
+        with self._candado:
+            n = self.fallos_seguidos[host] = self.fallos_seguidos.get(host, 0) + 1
+            if 0 < tope <= n and host not in self.hosts_caidos:
                 self.hosts_caidos[host] = f"{host}: {n} fallos seguidos; se salta el resto en esta ejecución"
                 print(f"!! cortacircuitos: {self.hosts_caidos[host]}", flush=True)
 
-    def _exito(self, host: str) -> None:
-        if self._fallos_seguidos.get(host):
-            with self._candado_global:
-                self._fallos_seguidos[host] = 0
+    # ------------------------------------------------------------- robots.txt
+    def _ua(self, url: str) -> str:
+        """MusicBrainz, ListenBrainz y los volcados de MetaBrainz piden identificarse con el agente del proyecto."""
+        mb = any(h in url for h in ("musicbrainz.org", "listenbrainz.org", "metabrainz.org"))
+        return self.identificacion["user_agent_musicbrainz" if mb else "user_agent"]
 
-    def _pedir(self, metodo: str, url: str, host: str, cab: dict, cuerpo=None, flujo: bool = False):
-        """Una petición con ritmo por web, reintentos con retroceso (red, 5xx, 429) y sin saltarse bloqueos (N9.81-A8).
-        El retroceso total de una petición tiene tope (`espera_total_max_seg`) y un servidor que falla N veces seguidas se deja (A18)."""
-        if host in self.hosts_caidos:
-            raise Caida(self.hosts_caidos[host])
-        intento = 0
-        esperado = 0.0
-
-        def dormir(seg: float, enfriar: bool = False) -> bool:
-            nonlocal esperado
-            if esperado + seg > self.espera_total_max:
-                return False
-            esperado += seg
-            if enfriar and self.enfriamiento_global:
-                self._enfriar(host, seg)        # N9.316: el descanso lo cumple `_esperar` en el siguiente intento, igual para todos los hilos
-            else:
-                time.sleep(seg)
+    def _permitido(self, url: str) -> bool:
+        if not self.robots or url.startswith(self.apis or ("\0",)):
             return True
-
-        while True:
-            self._esperar(host)
-            self.peticiones += 1
-            self._contar(host, "red")
-            try:
-                if metodo == "POST":
-                    datos = cuerpo if isinstance(cuerpo, bytes) else json.dumps(cuerpo).encode()      # N9.314: bytes = cuerpo ya hecho (SPARQL)
-                    r = self.sesion.post(url, data=datos, headers=cab, timeout=self.timeout)
-                elif flujo:
-                    r = self.sesion.get(url, headers=cab, timeout=self.timeout, stream=True)
-                else:
-                    r = self.sesion.get(url, headers=cab, timeout=self.timeout)
-            except requests.RequestException as e:
-                self._contar(host, "intentos_sin_respuesta")
-                if intento < self.reintentos_red:
-                    intento += 1
-                    if dormir(self._retroceso(self.espera_red, intento)):
-                        continue
-                self._contar(host, "errores")
-                self._fallo(host)
-                raise ConnectionError(f"{host}: {type(e).__name__}") from e
-            if r.status_code == 429 or r.status_code >= 500:
-                # N9.316: qué contestó cada intento, también los que luego salen bien. MusicBrainz dice en X-RateLimit-Zone quién se pasó: «global» = está
-                # saturado él (22-dic: 29 de 64 intentos a 1,1 s, todos «global»); otro valor = nosotros
-                zona = r.headers.get("X-RateLimit-Zone")
-                self._contar(host, f"intentos_{r.status_code}" + (f"_{zona}" if zona else ""))
-            # 5xx: MusicBrainz (saturado) aguanta más reintentos; el resto, `reintentos_5xx`. Siempre con retroceso aleatorio.
-            maximo_5xx = self.reintentos_503 if "musicbrainz.org" in host else self.reintentos_5xx
-            if r.status_code in (500, 502, 503, 504):
-                if intento < maximo_5xx:
-                    intento += 1
-                    # Retry-After también en 503; el descanso vale para todos los hilos (N9.316)
-                    seg = max(self._retroceso(self.espera_503, intento), min(self._segundos_retry_after(r.headers.get("Retry-After")), self.retry_after_max))
-                    if dormir(seg, enfriar=True):
-                        continue
-                self._fallo(host)
-                self._limite_servidor(r.headers)
-                return r
-            # 429 = "vas demasiado rápido": se espera lo que pida la web y se reintenta (dos veces).
-            # Si sigue, se trata como bloqueo y se deja la web.
-            if r.status_code == 429 and intento < self.reintentos_429:
-                intento += 1
-                seg = min(self._segundos_retry_after(r.headers.get("Retry-After")), self.retry_after_max) or self.espera_429 * intento
-                if dormir(seg, enfriar=True):
-                    continue
-            self._exito(host)
-            self._limite_servidor(r.headers)
-            return r
-
-    def post_json(self, url: str, cuerpo, acepta: str | None = "application/json", tipo: str = "application/json") -> Respuesta:
-        """POST con cuerpo JSON (ListenBrainz): mismo ritmo, robots y detección de bloqueo que `get`; sin caché.
-        N9.314: con `cuerpo` en bytes se manda tal cual y con el `tipo` indicado (consulta SPARQL de Wikidata)."""
-        host = self._host(url)
+        u, host = urlparse(url), self._host(url)
+        base = f"{u.scheme}://{u.netloc}"
+        with self._candado:
+            candado = self._candados_robots[base]
+        with candado:
+            if base not in self._robots:
+                self._robots[base] = self._leer_robots(base, host)
+        reglas = self._robots[base]
         if host in self.hosts_bloqueados:
             raise Bloqueado(self.hosts_bloqueados[host])
-        if not self._permitido(url):
-            raise Prohibido(f"robots.txt de {host} no permite {url}")
-        cab = {"User-Agent": self._ua(url), "Accept-Language": "en-US,en;q=0.8", "Content-Type": tipo}
-        if acepta:
-            cab["Accept"] = acepta
-        r = self._pedir("POST", url, host, cab, cuerpo=cuerpo)
-        motivo = self.es_bloqueo(r.status_code, r.text, r.headers)
-        if motivo and r.status_code != 404:
-            self.hosts_bloqueados[host] = f"{host}: {motivo}"
-            raise Bloqueado(self.hosts_bloqueados[host])
-        return Respuesta(url, r.status_code, r.text)
+        if isinstance(reglas, str):
+            raise Caida(f"{host}: {reglas}")
+        return reglas if isinstance(reglas, bool) else reglas.can_fetch(url, self.identificacion["token_robots"])
 
-    def flujo(self, url: str):
-        """Descarga grande en streaming (volcados de MusicBrainz): devuelve la respuesta abierta (`.raw` para leer por trozos).
-        Mismo ritmo, robots y señales de bloqueo (estado y cabeceras; no se lee el cuerpo). Quien la use debe cerrarla."""
-        host = self._host(url)
-        if host in self.hosts_bloqueados:
-            raise Bloqueado(self.hosts_bloqueados[host])
-        if not self._permitido(url):
-            raise Prohibido(f"robots.txt de {host} no permite {url}")
-        cab = {"User-Agent": self._ua(url), "Accept-Language": "en-US,en;q=0.8"}
-        r = self._pedir("GET", url, host, cab, flujo=True)
-        motivo = self.es_bloqueo(r.status_code, "", r.headers)
-        if motivo:
-            r.close()
-            self.hosts_bloqueados[host] = f"{host}: {motivo}"
-            raise Bloqueado(self.hosts_bloqueados[host])
+    def _leer_robots(self, base: str, host: str) -> Protego | bool | str:
+        info = self.robots_info[host] = {"url": base + "/robots.txt", "fecha": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                                         "estado": None, "hash": None, "grupos_comodin": 0, "contradiccion": False, "crawl_delay": None}
+        try:
+            r = self.directa.get(info["url"], headers={"User-Agent": self._ua(base)}, timeout=self.p["timeout"])
+        except ConnectionError as e:              # sin saber qué permite no se lee (N9.81-B-R9); se prueba otra vez en la próxima carga
+            return f"robots.txt no se pudo bajar ({e}): no se puede saber qué permite"
+        info["estado"] = r.status_code
+        if r.status_code in self.p["robots_estados_no_leer"]:       # RFC 9309: robots.txt caído = no se lee esa web
+            return f"robots.txt responde HTTP {r.status_code} (no se puede saber qué permite)"
+        if r.status_code in (self.p.get("robots_estados_bloqueo") or (403, 406)):      # F1-07: PopMatters responde 406 a los programas
+            self.hosts_bloqueados[host] = f"{host}: robots.txt responde HTTP {r.status_code} a nuestro cliente (bloqueo)"
+        texto = r.content.decode("utf-8-sig", "replace")            # siempre UTF-8 (RFC 9309); con la marca invisible del principio, su primera regla no se entendía
+        if r.status_code != 200 or "<html" in texto[:500].lower():
+            return True
+        info["hash"] = hashlib.sha1(texto.encode("utf-8", "replace")).hexdigest()[:12]
+        info["grupos_comodin"], info["contradiccion"] = grupos_comodin(texto)
+        reglas = Protego.parse(texto)
+        pide = reglas.crawl_delay(self.identificacion["token_robots"])
+        if pide:
+            info["crawl_delay"] = float(pide)
+            self.crawl_delay[host] = min(float(pide), float(self.p["crawl_delay_maximo"]))
+        return False if info["contradiccion"] else reglas            # F1-04: mientras se contradiga, no se lee
+
+    # ------------------------------------------------------------- bloqueos y caídas
+    def es_bloqueo(self, estado: int, texto: str, cabeceras: dict) -> str | None:
+        cab = {k.lower(): str(v).lower() for k, v in cabeceras.items()}
+        for k, v in (self.bloqueo.get("cabeceras") or {}).items():
+            if str(v).lower() in cab.get(k.lower(), ""):
+                return f"cabecera {k}: {v}"
+        inicio = texto[:6000].lower()
+        for t in self.bloqueo.get("textos") or []:
+            if t.lower() in inicio:
+                return f"página de verificación ({t.lower().strip('<>').replace('title>', '')})"
+        return f"HTTP {estado}" if estado in (self.bloqueo.get("estados") or []) else None
+
+    def _caida(self, r) -> str | None:
+        """F3-02: motivo si la respuesta viene de un dominio suspendido o de una redirección a otro dominio."""
+        if not r.history:
+            return None                       # sin redirecciones no hay nada que sospechar
+        pedida, final = r.history[0].url, r.url
+        for t in self.p["caida_patrones_url"]:
+            if t in final.lower():
+                return f"dominio suspendido o aparcado ({t})"
+        a, b = self._host(pedida), self._host(final)
+        if (self.p["caida_redireccion_otro_dominio"] and not pedida.startswith(self.apis or ("\0",)) and b and a.split(".")[-2:] != b.split(".")[-2:]
+                and not {a, b} & set(self.p.get("redireccion_otro_dominio_permitida") or [])):
+            return f"redirigida a otro dominio ({b})"
+        return None
+
+    # ------------------------------------------------------------- páginas guardadas
+    def _se_guarda(self, r) -> bool:
+        """Una verificación, un dominio aparcado o un error no se guardan nunca; un 404, solo si la configuración lo pide."""
+        if r.status_code == 404 and not self.caducidad.get("horas_404"):
+            return False
+        return not self._caida(r) and not self.es_bloqueo(r.status_code, _texto(r), r.headers)
+
+    def _sin_datos(self, peticion, r) -> str | None:
+        """Por qué un «200» no sirve: viene en blanco o, si se pidieron datos (JSON), trae otra cosa. ListenBrainz lo hizo 9 veces del 8 al 24-dic y esos discos
+        se perdían sin avisar. Una página de verificación no es un tropiezo: se deja pasar para que `_pedir` pare."""
         if r.status_code != 200:
+            return None
+        cuerpo = r.content.lstrip()
+        if not cuerpo:
+            if peticion.url.endswith("/robots.txt"):              # vacío es una respuesta: se permite todo (RFC 9309; Echoes and Dust y The Sleeping Shaman)
+                return None
+            return "contesta 200 sin contenido"
+        if "json" not in str(peticion.headers.get("Accept")) or cuerpo[:1] in b"{[" or self.es_bloqueo(200, _texto(r), r.headers):
+            return None
+        return f"contesta 200 sin datos ({cuerpo[:80]!r})"
+
+    def _previa(self, url: str):
+        return self.guardada.cache.get_response(self.guardada.cache.create_key(requests.Request("GET", url).prepare()))
+
+    def registro_guardado(self, url: str) -> dict | None:
+        """Para otros módulos (artistas, etiquetas extra): la respuesta de una petición anterior, sin mirar su edad."""
+        r = self._previa(url)
+        return None if r is None else {"url": r.url, "estado": r.status_code, "texto": _texto(r), "fecha": r.created_at.replace(tzinfo=r.created_at.tzinfo or dt.timezone.utc).isoformat()}
+
+    # ------------------------------------------------------------- pedir
+    def _pedir(self, sesion, metodo: str, url: str, cab: dict, **kw):
+        host = self._host(url)
+        if host in self.hosts_bloqueados:
+            raise Bloqueado(self.hosts_bloqueados[host])
+        cab = {"User-Agent": self._ua(url), "Accept-Language": "en-US,en;q=0.8", **self.cabeceras_host.get(host, {}), **{k: v for k, v in cab.items() if v}}
+        try:
+            r = sesion.request(metodo, url, headers=cab, timeout=self.p["timeout"], **kw)
+        except requests.TooManyRedirects as e:
+            raise ConnectionError(f"{host}: demasiadas redirecciones") from e
+        motivo = self._caida(r)
+        if motivo:
+            self._contar(host, "errores")
+            raise Caida(f"{host}: {motivo}")
+        motivo = self.es_bloqueo(r.status_code, "" if kw.get("stream") else _texto(r), r.headers)
+        if motivo and r.status_code != 404:
             r.close()
-            raise EstadoHTTP(host, r.status_code)
+            self.hosts_bloqueados[host] = f"{host}: {motivo}"
+            raise Bloqueado(self.hosts_bloqueados[host])
+        if not getattr(r, "from_cache", False):
+            if not kw.get("stream"):
+                self._contar(host, "bytes", len(r.content))
+            if str(r.headers.get("X-RateLimit-Remaining", "1")) == "0":       # ListenBrainz avisa cuando se acaba el cupo: se espera a que se renueve
+                time.sleep(min(_segundos(r.headers.get("X-RateLimit-Reset-In")), self.p["retry_after_max_seg"]))
         return r
+
+    def _exigir_permiso(self, url: str) -> None:
+        if self._host(url) not in self.hosts_bloqueados and not self._permitido(url):
+            raise Prohibido(f"robots.txt de {self._host(url)} no permite {url}")
 
     def get(self, url: str, usar_cache: bool = True, acepta: str | None = None, cache_horas: float | None = None, guardar: bool = True) -> Respuesta:
         host = self._host(url)
         if host in self.hosts_bloqueados:
             raise Bloqueado(self.hosts_bloqueados[host])
-        ruta = self._ruta_cache(url)
-        d = None
-        if usar_cache:
-            d = self._leer_guardada(url)
-            if d is not None and self._vigente(d, ruta, cache_horas):
-                # una página de verificación guardada antes de conocer la señal nunca se reutiliza
-                if not self.es_bloqueo(d["estado"], d["texto"], {}):
-                    self._contar(host, "404_cache" if d["estado"] == 404 else "cache")
-                    return Respuesta(d["url"], d["estado"], d["texto"], True)
-                self._borrar_registro(url)
-                d = None
-            # caducada o dañada: se vuelve a pedir y se sobrescribe (no se borra: otros módulos leen la copia sin mirar su edad)
-        if not self._permitido(url):
-            raise Prohibido(f"robots.txt de {host} no permite {url}")
-        cab = {"User-Agent": self._ua(url), "Accept-Language": "en-US,en;q=0.8"}
-        cab.update(self.cabeceras_host.get(host, {}))
-        if acepta:
-            cab["Accept"] = acepta
-        # E1: con una copia caducada que trae validadores, se pregunta «¿ha cambiado?» y la web puede contestar 304 sin cuerpo
-        if d is not None and d.get("estado") == 200 and not self.es_bloqueo(200, d.get("texto", ""), {}):
-            if d.get("etag"):
-                cab["If-None-Match"] = d["etag"]
-            if d.get("last_modified"):
-                cab["If-Modified-Since"] = d["last_modified"]
-        condicional = "If-None-Match" in cab or "If-Modified-Since" in cab
-        t_pet = time.time()
-        r = self._pedir("GET", url, host, cab)
-        ms_pet = (time.time() - t_pet) * 1000
-        if r.status_code == 304 and d is not None and condicional:
-            # sin cambios: se renueva la fecha interna y se sirve la copia
-            d["fecha"] = self._ahora().isoformat(timespec="seconds")
-            self._guardar_registro(url, d)
-            self._contar(host, "304")
-            self._medir(host, None, ms_pet, 0)
-            return Respuesta(d["url"], d["estado"], d["texto"], True, True)
-        motivo_caida = self._caida(url, r)
-        if motivo_caida:
-            self._contar(host, "errores")
-            self._medir(host, getattr(r, "status_code", None), ms_pet, 0)
-            raise Caida(f"{host}: {motivo_caida}")
-        r.encoding = r.encoding if r.encoding and r.encoding.lower() != "iso-8859-1" else (r.apparent_encoding or "utf-8")
-        texto = r.text
-        try:
-            nb = len(r.content or b"")
-        except Exception:                                   # noqa: BLE001 — una métrica nunca rompe una petición
-            nb = len(texto.encode("utf-8", "ignore"))
-        self._medir(host, r.status_code if isinstance(r.status_code, int) else None, ms_pet, nb)
-        motivo = self.es_bloqueo(r.status_code, texto, r.headers)
-        if motivo and r.status_code != 404:
-            self.hosts_bloqueados[host] = f"{host}: {motivo}"
-            raise Bloqueado(self.hosts_bloqueados[host])
-        resp = Respuesta(r.url, r.status_code, texto)
-        if r.status_code == 200 and guardar:       # N9.315: respuestas enormes (ListenBrainz, 33,7 MB) no van a la caché HTTP
-            reg = {"url": r.url, "estado": r.status_code, "fecha": self._ahora().isoformat(timespec="seconds"), "texto": texto}
-            cab_r = {str(k).lower(): v for k, v in (r.headers or {}).items()}
-            if cab_r.get("etag"):
-                reg["etag"] = cab_r["etag"]
-            if cab_r.get("last-modified"):
-                reg["last_modified"] = cab_r["last-modified"]
-            self._guardar_registro(url, reg)
-        elif r.status_code == 404 and self.cache_404_seg > 0 and guardar:
-            self._guardar_registro(url, {"url": r.url, "estado": 404, "fecha": self._ahora().isoformat(timespec="seconds"), "texto": texto[:2000]})
-        return resp
+        previa = self._previa(url) if guardar and usar_cache else None             # `is not None`: para requests, un 404 guardado es «falso»
+        if previa is not None and self.es_bloqueo(200, _texto(previa), {}):          # una verificación guardada antes de conocer su señal no se reutiliza
+            del self.guardada.cache.responses[previa.cache_key]
+        elif previa is not None and not previa.is_expired:
+            self._contar(host, "404_cache" if previa.status_code == 404 else "cache")
+            return Respuesta(previa.url, previa.status_code, _texto(previa), True)
+        self._exigir_permiso(url)
+        if not guardar:                            # N9.315: respuestas enormes (ListenBrainz, 33,7 MB) no se guardan
+            r = self._pedir(self.directa, "GET", url, {"Accept": acepta})
+            return Respuesta(r.url, r.status_code, _texto(r))
+        horas = max(float(cache_horas or 0), float(self.caducidad["horas"]))       # F3-05: páginas de un año cerrado, caché larga
+        r = self._pedir(self.guardada, "GET", url, {"Accept": acepta}, expire_after=horas * 3600, force_refresh=not usar_cache)
+        if r.status_code == 404 and (nueva := self._previa(url)) is not None:                  # un 404 tiene su propia caducidad
+            nueva.expires = nueva.created_at + dt.timedelta(hours=float(self.caducidad["horas_404"]))
+            self.guardada.cache.responses[nueva.cache_key] = nueva
+        return Respuesta(r.url, r.status_code, _texto(r), r.from_cache, getattr(r, "revalidated", False))
+
+    def post_json(self, url: str, cuerpo, acepta: str | None = "application/json", tipo: str = "application/json") -> Respuesta:
+        """POST con cuerpo JSON (ListenBrainz): mismo ritmo, robots y detección de bloqueo que `get`; sin guardar.
+        N9.314: con `cuerpo` en bytes se manda tal cual y con el `tipo` indicado (consulta SPARQL de Wikidata)."""
+        self._exigir_permiso(url)
+        datos = cuerpo if isinstance(cuerpo, bytes) else json.dumps(cuerpo).encode()
+        r = self._pedir(self.directa, "POST", url, {"Content-Type": tipo, "Accept": acepta}, data=datos)
+        return Respuesta(url, r.status_code, _texto(r))
+
+    def flujo(self, url: str):
+        """Descarga grande en streaming (volcados de MusicBrainz): devuelve la respuesta abierta (`.raw` para leer por trozos).
+        Mismo ritmo, robots y señales de bloqueo (estado y cabeceras; no se lee el cuerpo). Quien la use debe cerrarla."""
+        self._exigir_permiso(url)
+        r = self._pedir(self.directa, "GET", url, {}, stream=True)
+        if r.status_code != 200:
+            r.close()
+            raise EstadoHTTP(self._host(url), r.status_code)
+        return r

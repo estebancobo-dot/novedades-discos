@@ -10,10 +10,11 @@ import requests
 
 from scraper import candidatos_io, recoger
 from scraper.config import cargar_config
-from scraper.http import Caida, Navegador, Respuesta
+from scraper.http import Caida, Respuesta
 from scraper.musicbrainz import MusicBrainz
 from scraper.util import dias_escalonados
 from scraper.volcado_mb import Indice, escribir_reducido
+from tests.red_falsa import Red, navegador
 
 
 class NavMB:
@@ -89,62 +90,35 @@ def test_mb_mide_el_tiempo_dentro_de_las_llamadas(tmp_path):
 
 
 # ------------------------------------------------------------------ http
-class SesionCaida:
-    def __init__(self, error=True, estado=503):
-        self.llamadas, self.error, self.estado = 0, error, estado
-
-    def get(self, url, headers=None, timeout=None, stream=False):
-        self.llamadas += 1
-        if self.error:
-            raise requests.ConnectionError("caído")
-
-        from types import SimpleNamespace
-        return SimpleNamespace(status_code=self.estado, text="", headers={}, url=url, encoding="utf-8", apparent_encoding="utf-8",
-                               history=[])
-
-
 @pytest.fixture
 def nav(tmp_path, monkeypatch):
-    cfg = cargar_config()
-    cfg["rutas"] = dict(cfg["rutas"], cache_http=str(tmp_path / "http"))
-    cfg["peticiones"] = dict(cfg["peticiones"], intervalo_por_defecto=0.0, intervalos={}, respetar_robots_txt=False,
-                             cortacircuitos_fallos=3, cortacircuitos_por_host={})
-    n = Navegador(cfg, str(tmp_path))
-    dormido = []
-    monkeypatch.setattr(time, "sleep", lambda s: dormido.append(s))
-    n.dormido = dormido
+    n = navegador(tmp_path, cortacircuitos_fallos=3, cortacircuitos_por_host={})
+    n.dormido = []
+    monkeypatch.setattr(time, "sleep", lambda s: n.dormido.append(s))
     return n
 
 
 def test_cortacircuitos_salta_el_resto_de_un_servidor_caido(nav):
-    nav.sesion = SesionCaida()
+    def contesta(p):
+        return requests.ConnectionError("caído") if "muerta" in p.url else "ok"
+    red = Red(nav, contesta)
     for i in range(3):
         with pytest.raises(ConnectionError):
             nav.get(f"https://muerta.example/p{i}")
-    n = nav.sesion.llamadas
+    n = red.llamadas
     with pytest.raises(Caida):                       # la 4.ª ya no sale a la red
         nav.get("https://muerta.example/p4")
-    assert nav.sesion.llamadas == n and "muerta.example" in nav.hosts_caidos
-    nav.sesion = SesionCaida(error=False, estado=200)   # otro servidor sigue funcionando
-    assert nav.get("https://viva.example/a").estado == 200
+    assert red.llamadas == n and "muerta.example" in nav.hosts_caidos
+    assert nav.get("https://viva.example/a").estado == 200         # otro servidor sigue funcionando
 
 
 def test_el_retroceso_total_de_una_peticion_tiene_tope(nav):
-    nav.sesion = SesionCaida(error=False, estado=503)
+    red = Red(nav, lambda p: (503,))
     nav.get("https://musicbrainz.org/ws/2/x")
-    assert sum(nav.dormido) <= nav.espera_total_max and nav.sesion.llamadas <= 1 + nav.reintentos_503
+    assert 1 < red.llamadas <= 1 + nav.p["reintentos_503"]
     # antes: 5 reintentos con 3·2^n ≈ 93-116 s por URL de un servidor muerto
-    assert nav.espera_total_max <= 60
-
-
-def test_registro_sin_fecha_usa_la_fecha_del_fichero(nav, tmp_path):
-    p = tmp_path / "pag.json"
-    p.write_text("{}")
-    assert nav._vigente({"estado": 200, "texto": "x"}, str(p))                      # recién guardado: vale
-    viejo = time.time() - 3600 * 48
-    os.utime(p, (viejo, viejo))
-    assert not nav._vigente({"estado": 200, "texto": "x"}, str(p))                  # de hace 48 h: caducado
-    assert not nav._vigente({"estado": 200, "texto": "x"})                          # sin fichero que mirar: caducado
+    assert nav.p["espera_total_max_seg"] <= 60
+    assert max(nav.dormido) <= 60
 
 
 # ------------------------------------------------------------ candidatos

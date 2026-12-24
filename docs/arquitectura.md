@@ -63,7 +63,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | Discos, artistas, estado, métricas | `data/*.json` en la rama `datos` | sí |
 | Candidatos | `data/candidatos/AAAA-MM.jsonl.gz` en `datos` (32 ficheros) | sí |
 | Lo consultado a MusicBrainz | `data/novedades.db` (SQLite, valores comprimidos) en `datos` | sí |
-| Páginas y lecturas de fuentes | `data/cache/http/almacen.db` y `data/cache/lecturas`, un solo tar.zst en la caché de Actions | sí, 7 días sin uso y tope de 10 GB |
+| Páginas y lecturas de fuentes | `data/cache/http/paginas.sqlite` (requests-cache) y `data/cache/lecturas`, un solo tar.zst en la caché de Actions | sí, 7 días sin uso y tope de 10 GB |
 | Índices de MusicBrainz | caché de Actions (`volcado-mb-f2-*`, `volcado-artistas-*`, `volcado-detalles-*`) | sí, igual |
 | Tablas de discos, candidatos y descartados | `data/almacen_datos.db` | **no**: se rehace desde los JSON en cada máquina |
 | Web generada | `site/` en `datos`; se vuelve a generar al publicar | sí |

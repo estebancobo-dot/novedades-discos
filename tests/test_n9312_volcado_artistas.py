@@ -105,6 +105,8 @@ def test_artistas_no_consulta_musicbrainz_para_los_que_estan_en_el_indice(volcad
 
     class Nav:
         llamadas = []
+        registro_guardado = staticmethod(lambda url: None)
+
         def get(self, url, **k):
             Nav.llamadas.append(url)
             raise ConnectionError("sin red en la prueba")
@@ -137,6 +139,8 @@ def test_los_mas_escuchados_van_antes_que_los_demas(tmp_path, monkeypatch):
     vistos = []
 
     class Nav:
+        registro_guardado = staticmethod(lambda url: None)
+
         def get(self, url, **k):
             vistos.append(url)
             raise ConnectionError("sin red en la prueba")

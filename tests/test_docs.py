@@ -36,3 +36,20 @@ def test_los_enlaces_de_la_web_a_documentos_del_repositorio_existen():
     assert enlaces
     malos = [ruta for rama, ruta in enlaces if not ((DOCS.parent / ruta).exists() or (rama == "datos" and Path(ruta).name in GENERADOS))]
     assert not malos, malos
+
+
+def test_las_respuestas_dadas_al_usuario_siguen_en_los_documentos():
+    """24-dic: al resumir un documento se borró la respuesta a M7 y solo se vio en la validación de una carga, horas después."""
+    import yaml
+    leer = lambda p: (DOCS.parent / p).read_text(encoding="utf-8")
+    for clave, r in yaml.safe_load(leer("data/respuestas.yaml"))["respuestas"].items():
+        texto = " ".join(leer(d) for d in r["docs"]).lower()
+        assert not [x for x in r["contiene"] if x.lower() not in texto], clave
+
+
+def test_cada_fuente_candidata_activada_se_usa_de_verdad():
+    import yaml
+    leer = lambda p: yaml.safe_load((DOCS.parent / p).read_text(encoding="utf-8"))
+    bi = leer("data/config.yaml")["busqueda_inversa"]
+    usadas = {f["id"] for f in leer("data/fuentes.yaml")["fuentes"] + bi["solo_titulares"] + bi["por_mapa"]}
+    assert not [x["nombre"] for x in leer("data/fuentes_candidatas.yaml")["candidatas"] if x["resultado"] == "activada" and x.get("id") not in usadas]

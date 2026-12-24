@@ -108,7 +108,7 @@ def test_carga_completa_con_una_revista_que_corta_y_otra_que_falla(tmp_path, mon
     cfg = B.cargar_config()
     cfg["rutas"] = dict(cfg["rutas"], candidatos=str(tmp_path / "c.json"), estado_fuentes=str(tmp_path / "e.json"), busqueda_inversa_resumen=str(tmp_path / "bi.json"))
     cfg["busqueda_inversa"] = dict(cfg["busqueda_inversa"], fuentes=["r1", "apagada"], cache=str(tmp_path / "cache.json"), carpeta=str(tmp_path / "ind"),
-                                solo_titulares=[{"id": "corta", "nombre": "Corta", "web": "https://corta.example"}, {"id": "falla", "nombre": "Falla", "web": "https://falla.example"},
+                                por_mapa=[], solo_titulares=[{"id": "corta", "nombre": "Corta", "web": "https://corta.example"}, {"id": "falla", "nombre": "Falla", "web": "https://falla.example"},
                                                 {"id": "quieta", "nombre": "Quieta", "web": "https://quieta.example", "sin_pedir": True}])
     fuentes = [{"id": "r1", "nombre": "R1", "web": "https://r1.example/criticas", "busqueda_inversa": {"secciones": {"aceptan": ["^albums$"]}}},
                {"id": "apagada", "nombre": "A", "web": "https://a.example", "activa": False}]

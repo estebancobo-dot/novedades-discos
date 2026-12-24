@@ -6,7 +6,6 @@ import hashlib
 import json
 import os
 from collections import Counter
-from .cache_almacen import registro_guardado
 from .http import Navegador
 
 
@@ -32,7 +31,7 @@ def _leer_json(p: str, defecto):
 
 def _cache_http(nav: Navegador, url: str) -> dict | None:
     """La respuesta guardada de una petición anterior (sin mirar su edad)."""
-    r = registro_guardado(nav, url)
+    r = nav.registro_guardado(url)
     try:
         return json.loads(r["texto"]) if r and r.get("estado") == 200 else None
     except (ValueError, KeyError, TypeError):

@@ -33,7 +33,7 @@ def _montar(tmp_path, monkeypatch, cache, respuestas, bloquear=False):
 
     class Nav:
         def __init__(s, *a): pass
-        def _ruta_cache(s, u): return str(tmp_path / "nada")
+        def registro_guardado(s, u): return None
         def get(s, url, **k):
             llamadas.append(url)
             if bloquear:

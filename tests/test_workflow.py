@@ -525,11 +525,11 @@ def test_lo_que_importa_el_programa_esta_en_requirements():
     import sys
     from pathlib import Path
     raiz = Path(__file__).resolve().parents[1]
-    paquete = {"PIL": "pillow", "bs4": "beautifulsoup4", "dateutil": "python-dateutil", "yaml": "pyyaml"}
+    paquete = {"PIL": "pillow", "bs4": "beautifulsoup4", "dateutil": "python-dateutil", "usp": "ultimate-sitemap-parser", "yaml": "pyyaml"}
     puestos = {re.split(r"[=<>\[ ]", x)[0].lower() for x in (raiz / "requirements.txt").read_text(encoding="utf-8").splitlines() if x and x[0] != "#"}
     usa = set()
     for f in (raiz / "scraper").rglob("*.py"):
         for n in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
             usa |= {a.name.split(".")[0] for a in n.names} if isinstance(n, ast.Import) else {n.module.split(".")[0]} if isinstance(n, ast.ImportFrom) and not n.level else set()
-    faltan = sorted(m for m in usa - set(sys.stdlib_module_names) - {"scraper"} if paquete.get(m, m).lower() not in puestos)
+    faltan = sorted(m for m in usa - set(sys.stdlib_module_names) - {"scraper"} if paquete.get(m, m).lower().replace("_", "-") not in puestos)
     assert "requests" in usa and not faltan, f"el programa importa algo que no está en requirements.txt: {faltan}"

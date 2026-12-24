@@ -66,7 +66,7 @@ def test_el_texto_llega_a_la_ficha_solo_si_no_hay_wikipedia(tmp_path, monkeypatc
 
 
 def test_apagado_no_se_llama_a_su_web_y_un_bloqueo_se_dice_sin_romper_nada(monkeypatch, capsys):
-    """22-dic: data.discogs.com respondió 403 y se apagó con ese único fallo. N9.660: encendido; si falla, se dice qué contestó y se sigue."""
+    """22-dic: data.discogs.com respondió 403 y se apagó con ese único fallo. N9.660: si se enciende y falla, se dice qué contestó y se sigue."""
     import inspect
 
     from scraper import discogs_artistas, volcado_mb
