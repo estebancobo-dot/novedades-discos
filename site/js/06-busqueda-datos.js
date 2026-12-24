@@ -731,6 +731,13 @@ function actualizar() {
     carga.then(() => { if (estado.artista === nombre && paso === NAV.paso) conFoco(actualizar); });
     return;
   }
+  const listas = enListas() && faltanListas();
+  if (listas) {
+    escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
+    const main = $("#contenido"); main.setAttribute("aria-busy", "true");
+    listas.then(() => faltanListas() || fotosAntes(primerasDeMejor())).then(() => { if (turno === TURNO_CARGA) conFoco(actualizar); });
+    return;
+  }
   if (necesitaCompleto()) {          // lo pedido está fuera del índice de inicio: se pinta cuando llega el completo (U10)
     if (totalPerezoso() != null) {
       escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); seguirPerezosa(); contarFiltros();
@@ -750,7 +757,7 @@ function actualizar() {
     }
     escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); contarFiltros();
     const main = $("#contenido"); main.setAttribute("aria-busy", "true");
-    carga.then(() => { if (turno !== TURNO_CARGA) return; main.removeAttribute("aria-busy"); if (estado.milista) renovarGuardados(); actualizar(); });      // si ya se está en otra pantalla, esta carga no la toca
+    carga.then(() => turno === TURNO_CARGA && seccionActual() === "mejor" && !estado.artista ? fotosAntes(primerasDeMejor()) : null).then(() => { if (turno !== TURNO_CARGA) return; main.removeAttribute("aria-busy"); if (estado.milista) renovarGuardados(); actualizar(); });      // si ya se está en otra pantalla, esta carga no la toca
     return;
   }
   escribirURL(); pintarSecciones(); pintarFamilias(); pintarRapidos(); pintarActivos(); pintar(); contarFiltros();

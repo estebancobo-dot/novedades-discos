@@ -152,6 +152,8 @@ function apuntarSitio() {
 // Coloca la pantalla recién pintada. Si le faltan datos se queda pendiente y se coloca al llegar, salvo que la persona ya la haya movido
 function ponerSitio() {
   const s = NAV.sitio; if (!s) return;
+  const cab = $(".cab"), partes = [cab, $(".cab-fila", cab)];
+  if (cab.classList.contains("oculta") !== (s.y >= 160 && EN_MOVIL.matches)) { partes.forEach(x => x.classList.add("al-momento")); cab.classList.toggle("oculta"); cab.offsetHeight; partes.forEach(x => x.classList.remove("al-momento")); }      // sin deslizarse (mensaje 597)
   if (!s.y) { NAV.sitio = null; scrollTo(0, 0); return; }
   if (Math.abs(scrollY - s.y) > 1) scrollTo(0, s.y);
   const cs = s.id ? [...document.querySelectorAll(`#contenido [data-id="${CSS.escape(s.id)}"]`)].map(c => c.getBoundingClientRect().top - s.top) : [];
@@ -397,7 +399,7 @@ function juegoPortada(url, tamanos, lenta = redLenta()) {
 function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   const url = grande ? (imagenPermitida(d.portada_grande) || d.portada) : d.portada;
   // sin portada: marcador neutro, sin texto. N9.500: con portada, el color medio de la foto (`tono`, scraper/web/portadas.py) mientras llega, en vez de un hueco gris
-  const vacia = url && /^[0-9a-f]{6}$/.test(d.tono || "") ? `<div class="vacia tono" style="background:#${d.tono}" aria-hidden="true"></div>` : `<div class="vacia" aria-hidden="true"></div>`;
+  const vacia = url && /^[0-9a-f]{6}$/.test(d.tono || "") ? `<div class="vacia tono" style="background:#${d.tono}" aria-hidden="true"></div>` : `<div class="vacia${url ? " tono" : ""}" aria-hidden="true"></div>`;      // el vinilo, solo si no hay foto: mientras llega una parpadeaba (mensaje 597)
   const alt = d.portada_alt ? ` data-alt="${esc(d.portada_alt)}"` : "";
   const juego = grande ? null : juegoPortada(url, tamanos);
   const srcset = juego ? ` srcset="${esc(juego)}" sizes="${tamanos}"` : "";
@@ -536,7 +538,7 @@ function portadaFallida(img) {
 // N9.531: Cover Art Archive falla a ratos (la misma portada llega unos segundos después): se pide una vez más antes de dejar el hueco
 function sinPortada(img) {
   const dir = img.src;
-  if (!dir.includes("coverartarchive.org") || img.dataset.otra) { img.remove(); return; }
+  if (!dir.includes("coverartarchive.org") || img.dataset.otra) { const v = img.previousElementSibling; if (v?.matches(".vacia.tono:not([style])")) v.classList.remove("tono"); img.remove(); return; }
   img.dataset.otra = "1"; img.removeAttribute("srcset");
   setTimeout(() => { if (img.isConnected) img.src = dir; }, ESPERA_CAA);
 }

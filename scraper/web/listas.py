@@ -8,6 +8,7 @@ from collections import Counter
 
 from ..ficheros import escribir
 from .comun import clave_archivo
+from .portadas import con_tono
 from .resenas import _clave_disco, listas_por_medio
 
 
@@ -101,7 +102,7 @@ def _escribir_lista(dir_listas: str, nombre: str, ficha: dict, discos: list, suy
     """`d`: sus discos ([artista, título, id si está en la web, en cuántas listas (solo en la suma)]); `x`: los que están, como en el índice, para pintar sus tarjetas sin pedir nada más."""
     d = [[a, t, x["id"] if x else "", *resto] if x or resto else [a, t] for (a, t, *resto), x in zip(discos, suyos)]
     with escribir(os.path.join(dir_listas, f"{nombre}.json")) as f:
-        json.dump({**ficha, "n": len(d), "h": sum(map(bool, suyos)), "d": d, "x": [x for x in suyos if x]}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump({**ficha, "n": len(d), "h": sum(map(bool, suyos)), "d": d, "x": con_tono([x for x in suyos if x])}, f, ensure_ascii=False, separators=(",", ":"))
 
 
 def _sumas(dir_listas: str, anio: str, entradas: dict, nuestros: dict, cfg: dict) -> list[str]:
