@@ -13,7 +13,7 @@ Publicadas y comprobadas en vivo el 23-dic: fotos enteras y las dos flechas de v
 (foto, nombre y datos), lo mejor de cada uno primero, semana y mes con flechas, buscador con artistas y sellos, y cada estilo coloca los discos a su manera. Prueba nueva `tests/e2e/huecos.cjs`: baja por las 18 pantallas a tres velocidades, en cada subida y en la web publicada.
 Trampa: las capturas de `aspecto` se renuevan sin nada más corriendo en la máquina; una renovada con carga salió con un punto de diferencia y habría fallado en GitHub.
 **Mensajes 545 y 546 (24-dic): el rediseño NO está aceptado** («hay muchos fallos todavía»). Rehecho: navegación (N9.636), fotos al bajar mucho rato (N9.637), controles (N9.638), pestañas de disco y artista (N9.639) y Tidal (N9.640); explicado en `docs/web.md`, «Pantallas». Mi fallo: las pruebas medían
-tramos cortos; ahora `paseo.spec.cjs` pasea largo y `huecos.cjs` baja 20 s seguidos. Carga `incremental` 51514912101 lanzada con su permiso. Medida de las pruebas de Python (N9.626): ejecución 51510266307, terminada.
+tramos cortos; ahora `paseo.spec.cjs` pasea largo y `huecos.cjs` baja 20 s seguidos. **Publicado a las 06:39 UTC y comprobado en vivo**; el rediseño (N9.629 a N9.634) espera a que el usuario lo acepte. Carga `incremental` 51514912101 terminada: 18.643 discos (+253). Medida de las pruebas de Python (N9.626): 65 %.
 
 **No subir nada a `portadas-2025` ni `portadas-2026` mientras copian**: su guardado final fallaría.
 Trampa: lo que llame la primera pintada no puede vivir en `09-novedades-artistas.js`, que a veces llega después de los datos (X309).
