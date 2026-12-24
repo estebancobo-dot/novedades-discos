@@ -1941,12 +1941,13 @@ for (const ancho of [360, 412, 768, 1280]) {
     const alto = famosos[0], bajo = famosos[famosos.length - 1];
     const a = { discografia: [{ a: '2000', t: 'Sin datos', tipo: 'Album' }, { a: '2010', t: bajo.titulo, tipo: 'Album', id: bajo.id }, { a: '2005', t: alto.titulo, tipo: 'Album', id: alto.id }, ...conLista.map(d => ({ a: '2012', t: d.titulo, tipo: 'Album', id: d.id }))] };
     estado.discoOrden = 'popular'; estado.discoTipo = 'todos';
-    const caja = document.createElement('div'); caja.innerHTML = htmlDiscografia(a, 'x');
+    const caja = document.createElement('div'), antes = VISTA; caja.innerHTML = htmlDiscografia(a, 'x'); const enRejilla = !!caja.querySelector('.d-listas');      // N9.645: en Rejilla, lo mínimo
+    VISTA = 'lista'; caja.innerHTML = htmlDiscografia(a, 'x'); VISTA = antes;
     const filas = [...caja.querySelectorAll('.discografia li')];
     const opciones = [...caja.querySelectorAll('[data-disco-orden] option')].map(o => o.value);
-    return { primero: filas[0]?.textContent.includes(alto.titulo), ultimo: filas[filas.length - 1]?.textContent.includes('Sin datos'), opciones, listas: !!caja.querySelector('.d-listas'), hayLista: conLista.length };
+    return { primero: filas[0]?.textContent.includes(alto.titulo), ultimo: filas[filas.length - 1]?.textContent.includes('Sin datos'), opciones, listas: !!caja.querySelector('.d-listas') && !enRejilla, hayLista: conLista.length };
   });
-  comprobar(r.primero && r.ultimo && r.opciones.includes('popular') && (!r.hayLista || r.listas), `discografía: orden «más popular» (el más famoso primero, los que no conocemos al final) y «aparece en N listas» (${JSON.stringify(r)})`, 'N4.17');
+  comprobar(r.primero && r.ultimo && r.opciones.includes('popular') && (!r.hayLista || r.listas), `discografía: orden «más popular» (el más famoso primero, los que no conocemos al final) y «aparece en N listas» en la vista Lista, no en Rejilla (${JSON.stringify(r)})`, 'N4.17');
   await ctx.close();
 }
 // N4.18: las etiquetas de la ficha que son un subgénero de la taxonomía se ven y filtran por él
