@@ -118,6 +118,8 @@ const ICO_GUARDADO = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><p
 const ICO_ENLACE = '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ICO_ESCUCHADO = on => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.7 2.7L16 10" fill="none" stroke="${on ? "var(--acento)" : "currentColor"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICO_FAV = on => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const ICO_COPIAR = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICO_COPIADO = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICO_COMPARTIR = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M6 11H5v9h14v-9h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICO_CALENDARIO = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const ICONO_ESTADO = { luego: on => on ? ICO_GUARDADO : ICO_GUARDAR, escuchado: ICO_ESCUCHADO, fav: ICO_FAV };
@@ -303,7 +305,7 @@ function abrirEsqueleto(dlg, id, d) {
   const linea = (w, h = 14) => `<div style="height:${h}px;width:${w}%;border-radius:7px;background:var(--linea);margin:14px 0"></div>`;
   dlg.innerHTML = `<div class="f-barra"><button class="f-cerrar volver" aria-label="${t("nav.atras")}">${ICO_VOLVER}</button><span class="f-barra-titulo">${d ? esc(d.titulo) : ""}</span></div>
     <div class="f-cab con-ambiente"${tonoDe(d, true)}><div class="f-portada${d?.portada ? "" : " sin"}">${d ? portadaHTML(d, true) : `<div class="vacia" aria-hidden="true"></div>`}</div>
-      <div class="f-id">${d ? `<h1 id="fichaTitulo" class="f-titulo"${LE()}>${esc(d.titulo)}</h1><p class="de-artista">${t("ficha.de")} ${esc(d.artista)}</p>` : ""}</div></div>
+      <div class="f-id">${d ? `<div class="f-tit"><h1 id="fichaTitulo" class="f-titulo"${LE()}>${esc(d.titulo)}</h1><span class="f-copiar"></span></div><p class="de-artista">${t("ficha.de")} ${esc(d.artista)}</p>` : ""}</div></div>
     <div class="f-cuerpo" aria-busy="true">${linea(40, 18)}${linea(90)}${linea(75)}${linea(85)}${linea(60)}</div>${menuFicha()}`;
   dlg.dataset.id = id; dlg.dataset.esqueleto = "1";
   $(".f-cerrar", dlg).onclick = () => cerrarFicha();
@@ -375,7 +377,7 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
       <div class="f-portada${d.portada ? "" : " sin"}">${portadaHTML(d, true)}</div>
       <div class="f-id">
         <nav class="migas" aria-label="${t("ficha.migas")}"><button class="enlace-filtro" data-migas-artista>${esc(d.artista)}</button><span aria-hidden="true">/</span><span>${esc(d.titulo)}</span></nav>
-        <h1 id="fichaTitulo" class="f-titulo"${LE()}>${esc(d.titulo)}</h1>
+        <div class="f-tit"><h1 id="fichaTitulo" class="f-titulo"${LE()}>${esc(d.titulo)}</h1><button id="fCopiar" class="f-copiar" aria-label="${t("ficha.copiar")}" title="${t("ficha.copiar")}">${ICO_COPIAR}</button></div>
         <p class="de-artista">${t("ficha.de")} <button class="enlace-filtro" id="fichaArtista" title="${t("ficha.ver_artista")}">${esc(d.artista)}</button> ${botonSeguir(d.artista, "fSeguir")}</p>
         ${htmlNotaGrande(d)}
         <div id="fPrincipal">${htmlPrincipal(d)}</div>
@@ -426,6 +428,10 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
     $("#" + id, dlg).onclick = alPulsarEstado; contarFiltros();
   };
   dlg.querySelectorAll("[data-estado]").forEach(b => { b.onclick = alPulsarEstado; });
+  $("#fCopiar", dlg).onclick = async e => {
+    const b = e.currentTarget;
+    if (await copiar(`${d.artista} – ${d.titulo}`, "ficha.copiado", "ficha.copia_a_mano")) { b.innerHTML = ICO_COPIADO; clearTimeout(b.t); b.t = setTimeout(() => { b.innerHTML = ICO_COPIAR; }, 2200); }
+  };
   $("#fCompartir", dlg).onclick = () => compartir(`${d.artista} – ${d.titulo}`, `${d.artista} – ${d.titulo}`,
     new URL(`d/${enc(d.id)}.html`, location.origin + location.pathname).href);
   dlg.querySelectorAll("[data-reintentar-disco]").forEach(b => { b.onclick = () => abrirFicha(d.id); });

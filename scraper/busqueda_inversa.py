@@ -14,12 +14,14 @@ import html
 import json
 import os
 import re
+import sys
 import threading
 import time
 import urllib.parse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-from . import datos_io
+from . import datos_io, mapas_web
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from .lectores import primera_frase
@@ -75,18 +77,37 @@ def _limpio(p: dict) -> dict:
             "categorias": [c[9:] for c in p.get("class_list") or [] if str(c).startswith("category-")]}      # N9.550: la sección en la que la revista lo publica
 
 
-def actualizar_indice(nav, host: str, indice: dict, hoy: dt.date, desde_dias: int, por_pagina: int = 100, max_paginas: int = 40) -> int:
+def actualizar_indice(nav, host: str, indice: dict, hoy: dt.date, desde_dias: int, por_pagina: int = 100, max_paginas: int = 40, desde: dt.date | None = None) -> int:
     """Añade a `indice` ({«cursor»: fecha-hora del último post, «posts»: [...]}) los posts nuevos de la revista y devuelve las peticiones
-    hechas. Retomable: el cursor avanza con cada página (orden ascendente), así que un corte no pierde nada. Tras `max_paginas` para."""
-    cursor = indice.get("cursor") or f"{(hoy - dt.timedelta(days=desde_dias)).isoformat()}T00:00:00"
-    vistos = {p["url"] for p in indice.setdefault("posts", [])}
+    hechas. Retomable: el cursor avanza con cada página (orden ascendente), así que un corte no pierde nada. Tras `max_paginas` para.
+    N9.658: si hay discos más antiguos que lo ya leído (`desde`), primero se lee ese hueco (`atras`: {cursor, hasta}), con el mismo tope y también retomable."""
+    inicio = min(desde or hoy, hoy - dt.timedelta(days=desde_dias)).isoformat()
+    if indice.get("posts"):
+        leido = indice.get("desde") or min((p["fecha"] for p in indice["posts"] if p.get("fecha")), default=inicio)
+        if not indice.get("atras") and inicio < leido:
+            indice["atras"] = {"cursor": f"{inicio}T00:00:00", "hasta": f"{leido}T23:59:59"}
+    if not indice.get("posts") or indice.get("atras"):
+        indice["desde"] = min(inicio, indice.get("desde") or inicio)
     peticiones = 0
+    if indice.get("atras"):
+        peticiones, acabado = _leer_tramo(nav, host, indice, indice["atras"], por_pagina, max_paginas)
+        if acabado:
+            del indice["atras"]
+    indice.setdefault("cursor", f"{inicio}T00:00:00")
+    return peticiones + (_leer_tramo(nav, host, indice, indice, por_pagina, max_paginas - peticiones)[0] if max_paginas > peticiones else 0)
+
+
+def _leer_tramo(nav, host: str, indice: dict, tramo: dict, por_pagina: int, max_paginas: int) -> tuple[int, bool]:
+    """Los posts desde `tramo["cursor"]` (y hasta `tramo["hasta"]`, si lo lleva), del más antiguo al más nuevo. Devuelve (peticiones, si ha llegado al final)."""
+    cursor = tramo["cursor"]
+    vistos = {p["url"] for p in indice.setdefault("posts", [])}
+    peticiones, hasta = 0, f"&before={urllib.parse.quote(tramo['hasta'])}" if tramo.get("hasta") else ""
     for pagina in range(1, max_paginas + 1):
         r = nav.get(f"{host}/wp-json/wp/v2/posts?per_page={por_pagina}&page={pagina}&orderby=date&order=asc"
-                    f"&after={urllib.parse.quote(cursor)}&_fields=link,title,date,class_list")
+                    f"&after={urllib.parse.quote(cursor)}{hasta}&_fields=link,title,date,class_list")
         peticiones += 1
         if r.estado == 400:                                  # WordPress: «página fuera de rango» = no quedan más
-            break
+            return peticiones, True
         if r.estado >= 500 or r.estado == 408:
             raise ConnectionError(f"http {r.estado}")
         if r.estado != 200 or not r.texto.lstrip().startswith("["):
@@ -98,10 +119,10 @@ def actualizar_indice(nav, host: str, indice: dict, hoy: dt.date, desde_dias: in
                 vistos.add(q["url"])
                 indice["posts"].append(q)
         if lote:
-            indice["cursor"] = (lote[-1].get("date") or cursor)[:19]
+            tramo["cursor"] = (lote[-1].get("date") or cursor)[:19]
         if len(lote) < por_pagina:
-            break
-    return peticiones
+            return peticiones, True
+    return peticiones, False
 
 
 _RX_CODIGO = re.compile(r"\[/?(?:vc_|[a-z_]+\s+[a-z_-]+=)[^\]]*(?:\]|$)")          # restos de maquetación de WordPress: «[vc_row type="…"]»
@@ -129,8 +150,22 @@ def pedir_frases(nav, host: str, posts: list[dict], por_peticion: int = 50, disc
     return peticiones
 
 
+def nombra_solo(titular: str, artista: str, titulo: str, sobran: set[str]) -> bool:
+    """El titular es el artista y el disco y nada más, salvo palabras como «album review» (`palabras_de_resena`). Para las revistas que se leen por su mapa web:
+    no hay sección que diga si es una reseña, y «run-the-jewels-run-the-jewels-3» no es del disco «Rún» de Rún."""
+    quedan = Counter(normalizar(titular).split()) - Counter(f"{normalizar(artista)} {normalizar(titulo)}".split())
+    return not set(quedan) - sobran
+
+
+def _de_antes(visto: str | None, d: dict, tolerancia: int | None) -> bool:
+    """La página dejó de cambiar mucho antes de salir el disco: es de otro del mismo nombre."""
+    if not visto or tolerancia is None or len(d.get("fecha") or "") < 10:
+        return False
+    return (dt.date.fromisoformat(d["fecha"][:10]) - dt.date.fromisoformat(visto)).days > tolerancia
+
+
 def casar_indice(posts: list[dict], discos: list[dict], excluir: list[str] | None, blanca: list[str] | None, titulo_min: int,
-                 tolerancia: int | None, secciones: dict | None = None) -> dict[str, dict]:
+                 tolerancia: int | None, secciones: dict | None = None, sobran: set[str] | None = None) -> dict[str, dict]:
     """{id del disco: post} con el primer post que es reseña de ese disco. Sin red: un índice de palabras (la menos frecuente del
     artista) deja pocos candidatos por disco, así que 17.000 discos × 30.000 posts son segundos."""
     por_palabra: dict[str, list[int]] = {}
@@ -144,6 +179,8 @@ def casar_indice(posts: list[dict], discos: list[dict], excluir: list[str] | Non
             continue
         for i in min((por_palabra.get(w, []) for w in a.split()), key=len):
             x = posts[i]
+            if sobran is not None and (_de_antes(x.get("visto"), d, tolerancia) or not nombra_solo(x["titular"], d["artista"], d["titulo"], sobran)):
+                continue
             if es_resena(x["titular"], x["url"], excluir, blanca, x.get("categorias"), secciones) and coincide(
                     x["titular"], d["artista"], d["titulo"], titulo_min, d.get("fecha"), x.get("fecha"),
                     tolerancia if d.get("fecha_exacta", True) or tolerancia is None else max(tolerancia, 365)):      # del disco solo se sabe el año
@@ -198,21 +235,63 @@ def revistas(cfg: dict) -> list[dict]:
     """Las fuentes de data/fuentes.yaml que además se miran así y las que solo se usan para esto (`solo_titulares`)."""
     ids = set(cfg.get("fuentes") or [])
     propias = [f for f in cargar_yaml("data/fuentes.yaml")["fuentes"] if f["id"] in ids and f.get("activa", True) is not False]
-    return [{**f, **(f.get("busqueda_inversa") or {})} for f in propias] \
-        + [{**(cfg.get("solo_titulares_reglas") or {}), **f} for f in cfg.get("solo_titulares") or []]
+    todas = [{**f, **(f.get("busqueda_inversa") or {})} for f in propias] \
+        + [{**(cfg.get("solo_titulares_reglas") or {}), **f} for f in cfg.get("solo_titulares") or []] \
+        + [{"es_resena_blanca": [], "web": f.get("lista") or f["mapa"][0], **f} for f in cfg.get("por_mapa") or []]          # `resena` ya dice qué direcciones son reseñas
+    return [f for f in todas if f["id"] in cfg["solo"]] if cfg.get("solo") else todas          # `solo`: la carga de prueba no molesta a las 63
 
 
-def main() -> int:
+def _sin_pedir(f: dict, hoy: dt.date) -> bool:
+    """A esta revista no se le pide nada (`sin_pedir`), o no todavía (`sin_pedir_hasta: fecha`); lo ya leído de ella sigue valiendo."""
+    return bool(f.get("sin_pedir")) or (bool(f.get("sin_pedir_hasta")) and hoy < f["sin_pedir_hasta"])
+
+
+def leer_revista(nav, f: dict, indice: dict, cache: dict, cfg: dict, hoy: dt.date, mas_antiguo: dt.date, pr: dict) -> bool:
+    """Pone al día los titulares de una revista (`indice`). Devuelve si se puede seguir pidiéndole cosas (las frases). Lo leído hace menos de `horas_validez`
+    no se pide otra vez: la fase `titulares` ya lo ha hecho antes de `recoger`; si allí falló, aquí se reintenta."""
+    veto, ahora = f"_vetada|{f['id']}", dt.datetime.now(dt.timezone.utc)
+    vetada, leida = cache.get(veto), indice.get("leida") or {}
+    if vetada and vetada["fecha"] == hoy.isoformat() and vetada.get("motivo"):
+        pr["motivo"] = vetada["motivo"]
+    if _sin_pedir(f, hoy) or (vetada and (hoy - dt.date.fromisoformat(vetada["fecha"])).days < int(cfg["vetada_dias"])):
+        return False
+    if leida and ahora - dt.datetime.fromisoformat(leida["hora"]) < dt.timedelta(hours=float(cfg["horas_validez"])):
+        pr["peticiones"] = leida["peticiones"]
+        return True
+    cache.pop(veto, None)
+    try:
+        pr["peticiones"] = mapas_web.leer_lista(nav, f, indice) if f.get("lista") \
+            else mapas_web.actualizar(nav, f, indice, min(mas_antiguo, hoy - dt.timedelta(days=int(cfg["desde_dias"]))).isoformat()) if f.get("mapa") \
+            else actualizar_indice(nav, re.match(r"https?://[^/]+", f["web"]).group(0), indice, hoy, int(cfg["desde_dias"]), int(cfg["por_pagina"]), int(cfg["max_paginas"]), mas_antiguo)
+        indice["leida"] = {"hora": ahora.isoformat(timespec="seconds"), "peticiones": pr["peticiones"]}
+        return True
+    except (Prohibido, Bloqueado, SinTitulares) as e:
+        pr["motivo"] = f"{type(e).__name__}: {e}"[:150]
+        cache[veto] = {"fecha": hoy.isoformat(), "motivo": pr["motivo"]}
+        print(f"  {f['id']}: {pr['motivo']}; se deja {cfg['vetada_dias']} días", flush=True)
+    except Exception as e:  # noqa: BLE001 — red o 5xx: se reintenta más tarde, desde donde se quedó
+        pr["error"] = f"{type(e).__name__}: {e}"[:150]
+    return False
+
+
+def main(args: list[str] | None = None) -> int:
+    """`--leer` (fase `titulares`, antes de `recoger`): solo baja los titulares, para que los discos nuevos que reseñan entren en esta misma carga."""
+    solo_leer = "--leer" in (sys.argv[1:] if args is None else args)
     config = cargar_config()
     cfg = config.get("busqueda_inversa") or {}
     hoy = dt.date.today()
+    if solo_leer and not cfg.get("activo", True):
+        return 0
     if not cfg.get("activo", True):        # N9.103-3.1: aunque no busque, deja rastro
         _resumen(config, {"fecha": hoy.isoformat(), "segundos": 0, "peticiones": 0, "errores": 0, "resenas_nuevas": 0, "por_revista": {},
                           "motivo": "desactivada en config.busqueda_inversa.activo"})
         print("reseñas por revista: desactivada")
         return 0
-    datos_io.preparar(config, "busqueda_inversa")  # N9.102-P4: contrato (lee candidatos del almacén)
-    discos = datos_io.leer(config, "candidato")
+    if solo_leer:
+        discos = datos_io.leer(config, "candidato") if datos_io.existe(config, "candidato") else []      # los de la carga anterior: solo para saber desde qué fecha leer
+    else:
+        datos_io.preparar(config, "busqueda_inversa")  # N9.102-P4: contrato (lee candidatos del almacén)
+        discos = datos_io.leer(config, "candidato")
     por_id = {d["id"]: d for d in discos}
     p_cache = ruta(cfg["cache"])
     # de cargas anteriores solo cuentan las reseñas halladas y las webs vetadas (hasta el 22-dic guardaba también cada pregunta sin respuesta)
@@ -221,33 +300,29 @@ def main() -> int:
     nav, candado, t0 = Navegador(config, RAIZ), threading.Lock(), time.time()
     por_revista: dict[str, dict] = {}
     lista = revistas(cfg)
+    mas_antiguo = dt.date.fromisoformat(min((d["fecha"][:10] for d in discos if len(d.get("fecha") or "") >= 10), default=hoy.isoformat())) - dt.timedelta(days=30)      # las revistas escriben algo antes de que salga
 
     def revista(f: dict) -> None:
         """Una revista = un hilo (cada web lleva su propio ritmo en `Navegador`)."""
         pr = por_revista[f["id"]] = {"peticiones": 0, "titulares": 0, "aciertos": 0}
         p_ind = os.path.join(ruta(cfg["carpeta"]), f"{f['id']}.json")
-        indice, vetada = _leer_json(p_ind), cache.get(f"_vetada|{f['id']}")
-        host, leida = re.match(r"https?://[^/]+", f["web"]).group(0), False
-        if not vetada or (hoy - dt.date.fromisoformat(vetada["fecha"])).days >= int(cfg["vetada_dias"]):
-            cache.pop(f"_vetada|{f['id']}", None)
-            try:
-                pr["peticiones"] = actualizar_indice(nav, host, indice, hoy, int(cfg["desde_dias"]), int(cfg["por_pagina"]), int(cfg["max_paginas"]))
-                leida = True
-            except (Prohibido, Bloqueado, SinTitulares) as e:
-                cache[f"_vetada|{f['id']}"] = {"fecha": hoy.isoformat()}
-                pr["motivo"] = f"{type(e).__name__}: {e}"[:150]
-                print(f"  {f['id']}: {pr['motivo']}; se deja {cfg['vetada_dias']} días", flush=True)
-            except Exception as e:  # noqa: BLE001 — red o 5xx: se reintenta en la próxima carga, desde donde se quedó
-                pr["error"] = f"{type(e).__name__}: {e}"[:150]
+        indice, host = _leer_json(p_ind), re.match(r"https?://[^/]+", f["web"]).group(0)
+        por_direccion = bool(f.get("mapa") or f.get("lista"))          # el titular es el nombre de la página: reglas más estrictas
+        leida = leer_revista(nav, f, indice, cache, cfg, hoy, mas_antiguo, pr)
+        if not _sin_pedir(f, hoy):
             os.makedirs(os.path.dirname(p_ind), exist_ok=True)
             guardar_json(p_ind, indice, ensure_ascii=False, indent=0)          # lo leído hasta un corte también vale
+        if solo_leer:
+            pr["titulares"] = len(indice.get("posts") or [])
+            return
         posts = indice.get("posts") or []
         halladas = casar_indice(posts, discos, cfg.get("no_es_resena"), f.get("es_resena_blanca", cfg.get("es_resena_blanca")), titulo_min, tolerancia,
-                                {**(cfg.get("secciones") or {}), **(f.get("secciones") or {})})
+                                {**(cfg.get("secciones") or {}), **(f.get("secciones") or {})}, set(cfg["palabras_de_resena"]) if por_direccion else None)
         if leida:
             try:
-                pr["peticiones"] += pedir_frases(nav, host, list({x["url"]: x for x in halladas.values()}.values()), int(cfg["frases_por_peticion"]),
-                                                 {x["url"]: por_id[i] for i, x in halladas.items()}, f.get("frase_quitar"))
+                unicas, de_quien = list({x["url"]: x for x in halladas.values()}.values()), {x["url"]: por_id[i] for i, x in halladas.items()}
+                pr["peticiones"] += mapas_web.pedir_frases(nav, unicas, 0 if f.get("sin_frase") else int(cfg["frases_por_carga"]), de_quien, f.get("frase_quitar")) if por_direccion \
+                    else pedir_frases(nav, host, unicas, int(cfg["frases_por_peticion"]), de_quien, f.get("frase_quitar"))
             except (Prohibido, Bloqueado) as e:
                 cache[f"_vetada|{f['id']}"] = {"fecha": hoy.isoformat()}
                 pr["motivo"] = f"frases: {type(e).__name__}: {e}"[:150]
@@ -269,6 +344,10 @@ def main() -> int:
     with ThreadPoolExecutor(max(1, len(lista))) as ex:
         list(ex.map(revista, lista))
     guardar_json(p_cache, cache, ensure_ascii=False, indent=0, sort_keys=True)
+    if solo_leer:
+        print(f"titulares: {len(lista)} revistas, {sum(p['titulares'] for p in por_revista.values())} titulares, {sum(p['peticiones'] for p in por_revista.values())} peticiones, "
+              f"{sum('error' in p for p in por_revista.values())} con error (se reintentan en busqueda_inversa)")
+        return 0
     datos_io.escribir(config, "candidato", discos)
     datos_io.terminar(config, "busqueda_inversa")
     puestas, errores = sum(p["aciertos"] for p in por_revista.values()), sum("error" in p for p in por_revista.values())

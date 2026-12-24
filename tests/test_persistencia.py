@@ -14,7 +14,6 @@ import pytest
 
 from scraper import pipeline, validar
 from scraper.config import cargar_config
-from scraper.http import Navegador, guardar_json
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -185,7 +184,7 @@ def test_la_fase_figura_en_curso_en_el_estado_antes_de_empezar_y_en_git(entorno,
     monkeypatch.setattr(pipeline, "_correr", correr)
     assert pipeline.main(["--git"]) == 0
     assert all(est == "en_curso" for _, est, _ in vistos)
-    assert commits[0].endswith("empieza la fase recoger"), "el primer commit es el de «empieza»"
+    assert commits[0].endswith("empieza la fase titulares"), "el primer commit es el de «empieza»"
     assert vistos[0][2] == 1, "al lanzar la primera fase ya había subido su `en_curso`"
     assert json.loads(estado.read_text())["terminada"] is True
 
@@ -194,7 +193,7 @@ def test_una_ejecucion_manual_no_pisa_la_carga_completa_a_medias(entorno, monkey
     """A4: #93 (`--fases=web`) sobrescribió el estado de una completa a medias y escribió `terminada: true`. Ahora lleva su propio fichero."""
     estado, manual = entorno
     previo = {"modo": "completa", "inicio": pipeline.ahora(), "terminada": False,
-              "fases": {"recoger": {"estado": "hecha"}, "enriquecer": {"estado": "en_curso"}}}
+              "fases": {"titulares": {"estado": "hecha"}, "recoger": {"estado": "hecha"}, "enriquecer": {"estado": "en_curso"}}}
     estado.write_text(json.dumps(previo))
     monkeypatch.setattr(pipeline, "_correr", lambda argv, espera=90: 0)
     for banderas in (["--fases=web"], ["--desde=web"], ["--solo=bpm_mejores"], ["--fechas=2026-01-01:2026-01-31"]):
@@ -215,18 +214,18 @@ def test_una_carga_de_fuentes_sueltas_cortada_por_tiempo_sigue_donde_iba(entorno
     monkeypatch.setattr(pipeline, "punto_de_control", lambda msg, p, cfg=None: True)
     correr = lambda corta: lambda argv, espera=90: llamadas.append(argv[4]) or (75 if corta and argv[4] == "scraper.portadas" else 0)
     monkeypatch.setattr(pipeline, "_correr", correr(True))
-    assert pipeline.main(pide) == 75 and llamadas[0] == "scraper.recoger" and llamadas[-1] == "scraper.portadas"
+    assert pipeline.main(pide) == 75 and llamadas[1] == "scraper.recoger" and llamadas[-1] == "scraper.portadas"
     for otro in (["--solo=louder"], [*pide, "--nueva"]):                    # otra petición, o pedir empezar de nuevo: desde el principio
         antes = manual.read_text()
         llamadas.clear()
         pipeline.main(otro)
-        assert llamadas[0] == "scraper.recoger", otro
+        assert llamadas[1] == "scraper.recoger", otro
         manual.write_text(antes)
     monkeypatch.setattr(pipeline, "_correr", correr(False))
     llamadas.clear()
     assert pipeline.main(pide) == 0 and llamadas[0] == "scraper.portadas" and "scraper.recoger" not in llamadas
     llamadas.clear()
-    assert pipeline.main(pide) == 0 and llamadas[0] == "scraper.recoger", "si ya terminó, volver a pedirlo es una carga nueva"
+    assert pipeline.main(pide) == 0 and llamadas[1] == "scraper.recoger", "si ya terminó, volver a pedirlo es una carga nueva"
 
 
 def test_parada_por_tiempo_deja_estado_parcial_codigo_75_y_la_diaria_continua(entorno, monkeypatch):
@@ -269,14 +268,14 @@ def test_term_entre_fases_tambien_es_parcial_y_no_arranca_otra_fase(entorno, mon
 
     monkeypatch.setattr(pipeline, "_correr", correr)
     assert pipeline.main([]) == 75
-    assert llamadas == ["scraper.recoger"]
+    assert llamadas == ["scraper.busqueda_inversa"]
     e = json.loads(estado.read_text())
-    assert e["fases"]["recoger"]["estado"] == "hecha" and e["parcial"] is True and not e["terminada"]
+    assert e["fases"]["titulares"]["estado"] == "hecha" and e["parcial"] is True and not e["terminada"]
 
 
 def test_un_fallo_de_fase_sigue_siendo_codigo_1(entorno, monkeypatch):
     estado, _ = entorno
-    monkeypatch.setattr(pipeline, "_correr", lambda argv, espera=90: 3)
+    monkeypatch.setattr(pipeline, "_correr", lambda argv, espera=90: 3 if argv[4] == "scraper.recoger" else 0)
     assert pipeline.main([]) == 1
     assert json.loads(estado.read_text())["fases"]["recoger"]["estado"] == "fallida"
 
@@ -351,100 +350,42 @@ def test_los_puntos_de_control_suben_solo_el_estado_y_las_caches_pequenas():
 
 
 # ----------------------------------------------------------------------------------------------- caché HTTP con fecha interna (A2)
-class _R:
-    def __init__(self, estado, texto):
-        self.status_code, self.text, self.headers, self.url = estado, texto, {}, "https://web.example/x"
-        self.encoding = self.apparent_encoding = "utf-8"
-
-
-class _Sesion:
-    def __init__(self, textos):
-        self.textos, self.llamadas = list(textos), 0
-
-    def get(self, url, headers=None, timeout=None):
-        self.llamadas += 1
-        return _R(200, self.textos.pop(0))
-
-
-@pytest.fixture
-def nav(tmp_path, monkeypatch):
-    cfg = cargar_config()
-    cfg["rutas"] = dict(cfg["rutas"], cache_http=str(tmp_path / "http"))
-    cfg["peticiones"] = dict(cfg["peticiones"], intervalo_por_defecto=0.0, intervalos={}, respetar_robots_txt=False)
-    monkeypatch.setattr(time, "sleep", lambda s: None)
-    return Navegador(cfg, str(tmp_path))
-
-
-def _guardar_pagina(nav, url, fecha, texto="viejo"):
-    p = nav._ruta_cache(url)
-    os.makedirs(os.path.dirname(p), exist_ok=True)
-    d = {"url": url, "estado": 200, "texto": texto}
-    if fecha is not None:
-        d["fecha"] = fecha.isoformat()
-    guardar_json(p, d)
-    return p
-
-
-def test_la_cache_http_caduca_por_su_fecha_interna_no_por_el_mtime(nav):
-    """A2: `git checkout`/restaurar la caché ponen «ahora» a todos los ficheros; una página de hace 5 días no puede parecer de hoy."""
-    url = "https://web.example/vieja"
-    p = _guardar_pagina(nav, url, dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=5))
-    os.utime(p, None)                                  # mtime = ahora
-    nav.sesion = _Sesion(["nuevo"])
-    r = nav.get(url)
-    assert r.texto == "nuevo" and not r.desde_cache and nav.sesion.llamadas == 1
-    assert nav.registro_guardado(url)["fecha"] > (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=1)).isoformat(), "la copia nueva lleva fecha"
-
-
-def test_una_pagina_reciente_se_sirve_aunque_el_fichero_parezca_antiguo(nav):
-    url = "https://web.example/reciente"
-    p = _guardar_pagina(nav, url, dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1), "guardado")
-    viejo = time.time() - 30 * 86400
-    os.utime(p, (viejo, viejo))                        # mtime de hace un mes
-    nav.sesion = _Sesion([])
-    r = nav.get(url)
-    assert r.desde_cache and r.texto == "guardado" and nav.sesion.llamadas == 0
-
-
-def test_una_pagina_sin_fecha_interna_se_considera_caducada_pero_sigue_ahi_para_quien_la_lee_sin_mirar_su_edad(nav):
-    url = "https://web.example/sin-fecha"
-    p = _guardar_pagina(nav, url, None, "antigua")
-    assert not nav._vigente(json.load(open(p)))          # sin fichero que mirar: caducada
-    # N9.81-H: con el fichero delante se usa SU fecha (una caché anterior a N9.84 no se tira entera): reciente vale, vieja caduca
-    assert nav._vigente(json.load(open(p)), p)
-    viejo = time.time() - 3 * 86400
-    os.utime(p, (viejo, viejo))
-    nav.sesion = _Sesion(["nueva"])
-    assert nav.get(url).texto == "nueva"
+def test_la_pagina_guardada_caduca_por_su_fecha_interna_no_por_la_del_fichero(tmp_path):
+    """A2: `git checkout` o restaurar la caché ponen «ahora» o una fecha vieja al fichero; lo que cuenta es la fecha guardada con cada página."""
+    from tests.red_falsa import Red, envejecer, navegador
+    nav = navegador(tmp_path)
+    red = Red(nav, ["viejo", "guardado", "nuevo"])
+    nav.get("https://web.example/vieja")
+    nav.get("https://web.example/reciente")
+    envejecer(nav, "https://web.example/vieja", 5 * 24)
+    for f, hace in (("paginas.sqlite", 30 * 86400),):
+        t = time.time() - hace
+        os.utime(tmp_path / "http" / f, (t, t))
+    otra = navegador(tmp_path)                                  # otra ejecución
+    red = Red(otra, ["nuevo"])
+    r = otra.get("https://web.example/reciente")
+    assert r.desde_cache and r.texto == "guardado" and red.llamadas == 0
+    assert otra.registro_guardado("https://web.example/vieja")["texto"] == "viejo"      # quien no mira la edad la sigue viendo
+    r = otra.get("https://web.example/vieja")
+    assert r.texto == "nuevo" and not r.desde_cache and red.llamadas == 1
+    assert otra.registro_guardado("https://web.example/vieja")["fecha"] > (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=1)).isoformat()
 
 
 def test_las_esperas_y_reintentos_de_red_salen_de_la_configuracion(tmp_path, monkeypatch):
     """A21: reintentos y esperas de http.py ya no están escritos en el código."""
     import requests
-    cfg = cargar_config()
-    cfg["rutas"] = dict(cfg["rutas"], cache_http=str(tmp_path / "http"))
-    cfg["peticiones"] = dict(cfg["peticiones"], intervalo_por_defecto=0.0, intervalos={}, respetar_robots_txt=False,
-                             reintentos_red=1, espera_red_seg=7)
-    n = Navegador(cfg, str(tmp_path))
-    esperas = []
+    from tests.red_falsa import Red, navegador
+    n, esperas = navegador(tmp_path, reintentos_red=1, espera_red_seg=7), []
     monkeypatch.setattr(time, "sleep", lambda s: esperas.append(s))
-
-    class Caida:
-        llamadas = 0
-
-        def get(self, *a, **k):
-            Caida.llamadas += 1
-            raise requests.ConnectionError("sin red")
-
-    n.sesion = Caida()
+    red = Red(n, [requests.ConnectionError("sin red")] * 2)
     with pytest.raises(ConnectionError):
         n.get("https://web.example/caida")
-    assert Caida.llamadas == 2 and len(esperas) == 1 and 7.0 <= esperas[0] <= 7.0 * 1.25 + 1e-9   # E5: con aleatoriedad
+    assert red.llamadas == 2 and len(esperas) == 1 and 7.0 <= esperas[0] <= 7.0 * 1.25 + 1e-9   # E5: con aleatoriedad
 
 
 def test_la_configuracion_trae_todas_las_constantes_de_http_y_pipeline():
     c = cargar_config()
-    for k in ("reintentos_red", "espera_red_seg", "espera_503_seg", "espera_429_seg", "retry_after_max_seg"):
+    for k in ("reintentos_red", "reintentos_429", "espera_red_seg", "espera_503_seg", "espera_429_seg", "retry_after_max_seg"):
         assert k in c["peticiones"], k
     for k in ("fuera_de_git", "se_rehace", "git_rutas", "git_reintentos", "caducidad_ejecucion_dias", "codigo_parcial", "punto_control"):
         assert k in c["persistencia"], k

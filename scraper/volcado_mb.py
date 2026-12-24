@@ -15,6 +15,7 @@ import sys
 from collections import defaultdict
 from collections.abc import Iterator
 
+from . import candidatos_io
 from .util import normalizar
 
 
@@ -191,8 +192,7 @@ def ids_y_nombres(config: dict) -> tuple[set[str], set[str]]:
             return json.load(open(ruta(R[clave]), encoding="utf-8"))
         except (KeyError, OSError, ValueError):
             return defecto
-    discos = leer("discos", [])
-    discos = discos["discos"] if isinstance(discos, dict) else discos
+    discos = candidatos_io.leer(ruta(R["discos"]), [])
     ids = {m for d in discos for m in d.get("mbid_artistas") or []}
     ids |= {v["m"] for v in leer("cache_artistas_busqueda", {}).values() if isinstance(v, dict) and v.get("m")}
     ids |= {k for k in leer("cache_artistas", {}) if len(k) == 36}

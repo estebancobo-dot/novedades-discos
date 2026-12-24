@@ -283,3 +283,17 @@ def test_el_contrato_cambia_si_cambia_una_clave():
     assert D.claves_candidato() == list(ficha([Item("lis", "A", "T")]))
     h = D.huella_contrato(["a"], ["b"])
     assert re.fullmatch("[0-9a-f]{16}", h) and h == D.huella_contrato(("a",), ("b",)) and h != D.huella_contrato(["a", "b"], []) != D.huella_contrato([], ["a", "b"])
+
+
+def test_una_revista_que_titula_en_mayusculas_no_las_lleva_a_la_web():
+    """24-dic: Maximum Volume Music escribe todo el titular en mayúsculas. Si MusicBrainz u otra fuente da el nombre, manda ese."""
+    assert [D.sin_mayusculas(s) for s in ("THE HEART WANTS WHAT IT WANTS", "LION’S SHARE", "AC/DC", "ROLLIN’ WITH DJ IV", "Songs OF love")] == \
+        ["The Heart Wants What It Wants", "Lion’s Share", "AC/DC", "Rollin’ with DJ IV", "Songs OF love"]
+    FUENTES["mvm"] = {"id": "mvm", "nombre": "MVM", "rol": "resena", "familia": "hardrock", "titulares_en_mayusculas": True}
+    try:
+        solo, con_otra = ficha([Item("mvm", "KAZ MURPHY", "MAKING NOISE")]), ficha([Item("mvm", "MGMT BAND", "LOSS OF LIFE"), Item("lis", "MgmT Band", "Loss Of Life")])
+        assert (solo["artista"], solo["titulo"]) == ("Kaz Murphy", "Making Noise") and (con_otra["artista"], con_otra["titulo"]) == ("MgmT Band", "Loss Of Life")
+        mb = ficha([Item("mvm", "KISSIN DYNAMITE", "BACK")], mb={"artista": "KISSIN’ DYNAMITE", "titulo": "BACK WITH A BANG"})
+        assert mb["titulo"] == "BACK WITH A BANG"                       # así lo escribe MusicBrainz
+    finally:
+        del FUENTES["mvm"]

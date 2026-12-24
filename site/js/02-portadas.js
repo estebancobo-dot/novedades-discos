@@ -143,7 +143,8 @@ function anadirHTML(main, html) { main.append(plantilla(html)); }
   Object.defineProperty(main, "innerHTML", { configurable: true, get() { return desc.get.call(this); }, set(v) { ponerHTML(this, String(v)); } });
 }
 // N9.115: «Todas», un año… piden datos que aún no están (1–6 s con 4G): main queda con aria-busy y la lista vieja a media opacidad, sin ninguna señal de que algo pasa.
-// A los 150 ms se pone encima un esqueleto de tarjetas (un elemento aparte: main no se toca porque guarda las pantallas) y se quita cuando llega la lista.
+// Lo normal son 0,1–0,3 s: la pantalla de antes se queda quieta y se cambia una sola vez (mensaje 597: el esqueleto a los 0,15 s salía y se iba en cada toque, un parpadeo gris).
+// Si pasa de 1,2 s se pone encima un esqueleto de tarjetas (un elemento aparte: main no se toca porque guarda las pantallas) y se quita cuando llega la lista.
 { const main = $("#contenido"); let espera = 0, caja = null;
   const quitar = () => { clearTimeout(espera); espera = 0; caja?.remove(); caja = null; };
   new MutationObserver(() => {
@@ -159,7 +160,7 @@ function anadirHTML(main, html) { main.append(plantilla(html)); }
       cuadricula.innerHTML = Array.from({ length: 12 }, () => `<div><div style="aspect-ratio:1;${gris}var(--radio)"></div><div style="height:13px;width:80%;margin-top:10px;${gris}6px"></div><div style="height:11px;width:55%;margin-top:7px;${gris}6px"></div></div>`).join("");
       caja.append(cuadricula); document.body.append(caja);
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) cuadricula.animate([{ opacity: 1 }, { opacity: .55 }, { opacity: 1 }], { duration: 1400, iterations: Infinity });
-    }, 150);
+    }, 1200);
   }).observe(main, { attributes: true, attributeFilter: ["aria-busy"] });
 }
 // N9.635 (mensajes 534 y 542): UNA reserva de fotos para toda la web. La foto se baja antes de llegar a ella: primero las que se ven, luego las que vienen al bajar (las que ya están
@@ -182,6 +183,11 @@ function prepararFoto({ src, srcset = "", sizes = "" }) {
   const im = new Image(); if (srcset) { im.sizes = sizes; im.srcset = srcset; } im.src = src;
   FOTOS.listas.set(k, im); if (FOTOS.listas.size > 800) FOTOS.listas.delete(FOTOS.listas.keys().next().value);
   enCurso(im);
+}
+// Las fotos que se verán primero en la pantalla que viene, bajadas antes de cambiar: así no se ve un hueco entre la foto de antes y la nueva (mensaje 597). Como mucho 0,3 s
+function fotosAntes(pares) {
+  const l = pares.filter(([d]) => d?.portada).map(([d, tamanos]) => { const [f] = fotosDe(portadaHTML(d, false, tamanos)); prepararFoto(f); return FOTOS.listas.get(f.srcset || f.src)?.decode().catch(() => {}); });
+  return l.length ? Promise.race([Promise.all(l), new Promise(r => setTimeout(r, 300))]) : null;
 }
 const fotosDe = html => { const x = document.createElement("template"); x.innerHTML = html; return [...x.content.querySelectorAll("img")].map(i => ({ src: i.getAttribute("src"), srcset: i.getAttribute("srcset") || "", sizes: i.sizes })); };
 function pedirFotos() {
@@ -216,9 +222,13 @@ document.addEventListener("load", e => { if (e.target.tagName === "IMG") revisar
 for (const d of [$("#contenido"), $("#ficha")]) new MutationObserver(revisarFotos).observe(d, { childList: true, subtree: true });
 function toast(texto) {
   const t = $("#toast"); t.textContent = texto; t.hidden = false;
-  clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2200);
+  if (t.showPopover) { t.popover = "manual"; if (t.matches(":popover-open")) t.hidePopover(); t.showPopover(); }      // encima de la ficha: es un `dialog` abierto y lo tapaba
+  clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; if (t.showPopover) t.hidePopover(); }, 2200);
 }
 async function compartir(titulo, texto, url) {
   try { if (navigator.share) { await navigator.share({ title: titulo, text: texto, url }); return; } } catch (e) { return; }
-  try { await navigator.clipboard.writeText(url); toast(t("comun.enlace_copiado")); } catch (e) { prompt(t("comun.copia_enlace"), url); }
+  copiar(url, "comun.enlace_copiado", "comun.copia_enlace");
+}
+async function copiar(texto, aviso, aMano) {      // si el navegador no deja copiar, se enseña el texto para copiarlo a mano
+  try { await navigator.clipboard.writeText(texto); toast(t(aviso, { texto })); return true; } catch (e) { prompt(t(aMano), texto); return false; }
 }

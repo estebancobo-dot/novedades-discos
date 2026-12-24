@@ -27,11 +27,14 @@ def test_el_proceso_lanza_solo_portadas_y_web_en_su_cola():
     assert "inputs.fases == 'portadas,web' && 'portadas'" in open(os.path.join(RAIZ, ".github/workflows/semanal.yml"), encoding="utf-8").read()
 
 
-def test_ninguna_actualizacion_de_datos_arranca_sola_hasta_terminar_la_web():
-    """22-dic (mensaje 484): la recogida semanal, la reanudación diaria y las portadas del día se lanzan solo a mano. El horario se repone en N9.562."""
-    for f in ("semanal.yml", "portadas.yml"):
-        disparos = yaml.safe_load(open(os.path.join(RAIZ, ".github/workflows", f), encoding="utf-8"))[True]
-        assert "schedule" not in disparos and "workflow_dispatch" in disparos, f
+def test_los_datos_se_actualizan_solos():
+    """24-dic (mensaje 561): repuestas la recogida del sábado, la reanudación diaria y las portadas de cada noche, quitadas el 19 y el 22-dic. La diaria se reconoce por su
+    horario: si se cambia arriba y no en el paso, cada día saldría una recogida entera."""
+    leer = lambda f: open(os.path.join(RAIZ, ".github/workflows", f), encoding="utf-8").read()
+    horas = lambda f: [x["cron"] for x in yaml.safe_load(leer(f))[True]["schedule"]]
+    semana, diaria = horas("semanal.yml")
+    assert semana.endswith("* * 6") and diaria.endswith("* * *") and f'[ "$CRON" = "{diaria}" ]' in leer("semanal.yml") and len(horas("portadas.yml")) == 1
+    assert yaml.safe_load(open(os.path.join(RAIZ, "data/config.yaml"), encoding="utf-8"))["persistencia"]["semanal_automatica"] is True
 
 
 def test_el_limite_el_motivo_y_lo_que_lee_el_proceso(tmp_path, monkeypatch, capsys):

@@ -167,8 +167,7 @@ def textos_de_lote(respuesta: str, pedidos: list[str]) -> dict[str, str]:
     for t in pedidos:
         t2 = t
         for _ in range(4):
-            if t2 in salto:
-                t2 = salto[t2]
+            t2 = salto.get(t2) or salto.get(t2.replace(" ", "_"), t2)      # se piden con «_»: así vuelve «Artificial_(2026_film)#Music»
         if t2 not in destino and t2.replace("_", " ") in destino:      # la API cuenta «_» y « » como lo mismo
             t2 = t2.replace("_", " ")
         if t2 in destino:
@@ -245,7 +244,7 @@ def leer_por_lotes(nav, api: dict, titulos: list[str], bloqueo: list[str]) -> di
             continue
         textos = textos_de_lote(r.texto, grupo) if r.estado == 200 else {}
         if not textos:
-            perdidos, motivos = perdidos + len(grupo), motivos | {ocupada(r.texto) or f"HTTP {r.estado}"}
+            perdidos, motivos = perdidos + len(grupo), motivos | {ocupada(r.texto) or f"HTTP {r.estado}: {r.texto[:160]}"}
         out.update(textos)
     if perdidos:
         print(f"!! críticas de Wikipedia: {perdidos} artículos sin leer ({', '.join(sorted(motivos))}); quedan para la próxima carga.", flush=True)

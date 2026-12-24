@@ -64,6 +64,9 @@
   "comun.ver_mas": "Show more",
   "comun.enlace_copiado": "Link copied",
   "comun.copia_enlace": "Copy the link:",
+  "ficha.copiar": "Copy artist and album",
+  "ficha.copiado": "Copied: {texto}",
+  "ficha.copia_a_mano": "Copy the artist and album:",
   "comun.busqueda": "Search",
   "discos.n": {
     "one": "{n} album",

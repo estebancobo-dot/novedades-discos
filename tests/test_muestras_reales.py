@@ -9,7 +9,7 @@ import pytest
 from scraper.config import RAIZ, cargar_yaml
 from scripts.muestras_lectores import CARPETA, leer
 
-FUENTES = {f["id"]: f for f in cargar_yaml("data/fuentes.yaml")["fuentes"]}
+FUENTES = {f["id"]: {**f, "_anio_ventana": 2025} for f in cargar_yaml("data/fuentes.yaml")["fuentes"]}
 MUESTRAS = sorted(n[:-5] for n in os.listdir(CARPETA))
 
 

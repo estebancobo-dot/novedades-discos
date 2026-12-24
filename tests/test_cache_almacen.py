@@ -1,5 +1,6 @@
 """N9.102-P3: las cachés de HTTP y de MusicBrainz viven en el almacén SQLite (scraper/cache_almacen.py)."""
 import datetime as dt
+import hashlib
 import http.server
 import json
 import os
@@ -62,7 +63,6 @@ def servidor():
 def _cfg(tmp_path, **extra):
     cfg = cargar_config()
     cfg["rutas"] = dict(cfg["rutas"], cache_http=str(tmp_path / "http"), almacen=str(tmp_path / "n.db"))
-    cfg["rutas"].pop("almacen_http", None)
     cfg["peticiones"] = dict(cfg["peticiones"], intervalo_por_defecto=0.0, intervalos={}, respetar_robots_txt=False)
     cfg.update(extra)
     return cfg
@@ -79,32 +79,11 @@ def test_la_segunda_llamada_no_sale_a_la_red_ni_con_otro_navegador(tmp_path, ser
     assert n1.get(url).texto == "<p>hola</p>" and len(servidor.visitas) == 1
     r = n1.get(url)
     assert r.desde_cache and len(servidor.visitas) == 1
-    almacen.cerrar_todos()                                # «otra ejecución»: el almacén se reabre del disco
     n2 = _nav(tmp_path)
     assert n2.get(url).desde_cache and len(servidor.visitas) == 1
     assert n2.contadores["127.0.0.1"]["cache"] == 1 and n2.contadores["127.0.0.1"]["red"] == 0
-    # una sola base de datos y ningún fichero por página
-    assert os.listdir(tmp_path / "http") == ["almacen.db"] or sorted(os.listdir(tmp_path / "http"))[0] == "almacen.db"
+    assert sorted(os.listdir(tmp_path / "http"))[0] == "paginas.sqlite"             # una sola base de datos y ningún fichero por página
     assert not [f for f in os.listdir(tmp_path / "http") if f.endswith(".json")]
-
-
-def test_caducidad_http_viene_de_la_regla_caducidad(tmp_path, servidor):
-    cfg = _cfg(tmp_path)
-    cfg["caducidad"] = {"http": {"horas": 2, "horas_404": 1}}
-    cfg["peticiones"].pop("cache_horas", None)
-    n = Navegador(cfg, str(tmp_path))
-    assert n.cache_seg == 2 * 3600 and n.cache_404_seg == 3600
-    url = servidor.url + "/b"
-    n.get(url)
-    d = n.registro_guardado(url)
-    d["fecha"] = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1)).isoformat()
-    n._guardar_registro(url, d)
-    assert n.get(url).desde_cache and len(servidor.visitas) == 1          # 1 h < 2 h: vale
-    d["fecha"] = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).isoformat()
-    n._guardar_registro(url, d)
-    r = n.get(url)
-    assert not r.desde_cache and len(servidor.visitas) == 2                # 3 h > 2 h: caducada, se pide de nuevo
-    assert n.get(url).desde_cache and len(servidor.visitas) == 2           # y la copia nueva vuelve a valer
 
 
 def test_404_se_recuerda_el_tiempo_de_su_regla(tmp_path):
@@ -124,46 +103,39 @@ def test_una_sola_regla_de_caducidad_en_el_config():
     mb = c["caducidad"]["musicbrainz"]
     assert (c["recogida"]["dias_reintento_musicbrainz"], c["recogida"]["dispersion_reintento_musicbrainz"],
             c["recogida"]["factor_reintento_musicbrainz_max"]) == (mb["no_encontrado_dias"], mb["dispersion_dias"], mb["factor_max"])
-    assert c["almacen"]["activo"] is True and set(c["almacen"]["caches"]) == {"http", "musicbrainz"}
+    assert c["almacen"]["activo"] is True and set(c["almacen"]["caches"]) == {"musicbrainz"}
     assert c["rutas"]["almacen"] and c["persistencia"]["punto_control"]["caches"][0] == "almacen"
 
 
-def test_migracion_de_la_cache_antigua_se_importa_una_vez_y_luego_se_ignora(tmp_path, servidor):
-    n0 = _nav(tmp_path, almacen={"activo": False})                         # la caché antigua: un fichero por página
-    url = servidor.url + "/vieja"
-    assert n0.get(url).texto == "<p>hola</p>" and len(servidor.visitas) == 1
-    fichero = n0._ruta_cache(url)
-    assert os.path.exists(fichero)
-    n1 = _nav(tmp_path)                                                    # con el almacén: la lee del fichero e importa
-    assert n1.get(url).desde_cache and len(servidor.visitas) == 1
-    assert n1._alm().cache_contar("http") == 1
-    # luego se ignora: aunque el fichero cambie o desaparezca, manda el almacén
-    antiguo = json.load(open(fichero))
-    antiguo["texto"] = "<p>otro</p>"
-    json.dump(antiguo, open(fichero, "w"))
-    assert n1.get(url).texto == "<p>hola</p>"
-    os.remove(fichero)
-    assert n1.get(url).texto == "<p>hola</p>" and len(servidor.visitas) == 1
+def test_las_paginas_de_antes_pasan_una_vez_al_almacen_nuevo_y_nada_se_pierde(tmp_path):
+    """N9.659: la tabla `cache` de almacen.db y los ficheros sueltos de antes; manda la tabla. Sin esto la primera carga volvería a pedirlo todo."""
+    from scraper.paginas_antiguas import importar
+    from tests.red_falsa import Red
+    http, ahora = tmp_path / "http", dt.datetime.now(dt.timezone.utc)
+    os.makedirs(http)
 
+    def pagina(n, texto, horas, **mas):
+        return {"url": f"https://web.example/{n}", "estado": 200, "texto": texto, "fecha": (ahora - dt.timedelta(hours=horas)).isoformat(), **mas}
 
-def test_importar_http_pasa_todas_las_paginas_antiguas(tmp_path):
-    n0 = _nav(tmp_path, almacen={"activo": False})
-    for i in range(5):
-        n0.sesion = type("S", (), {"get": lambda s, u, headers=None, timeout=None, stream=False, i=i: type(
-            "R", (), {"status_code": 200, "text": f"pag{i}", "headers": {}, "url": u, "encoding": "utf-8", "apparent_encoding": "utf-8"})()})()
-        n0.get(f"https://web.example/{i}")
-    destino = str(tmp_path / "x.db")
-    assert cache_almacen.importar_http(str(tmp_path / "http"), destino) == 5
-    assert almacen.compartido(destino).cache_contar("http") == 5
-
-
-def test_interruptor_apagado_usa_ficheros_y_no_crea_base_de_datos(tmp_path, servidor):
-    n = _nav(tmp_path, almacen={"activo": False})
-    n.get(servidor.url + "/f")
-    assert n.almacen_ruta_http is None and n.almacen_ruta_mb is None
-    assert [f for f in os.listdir(tmp_path / "http") if f.endswith(".json")] and not os.path.exists(tmp_path / "http" / "almacen.db")
-    n2 = _nav(tmp_path, almacen={"activo": True, "caches": ["musicbrainz"]})     # solo MusicBrainz: páginas siguen en ficheros
-    assert n2.almacen_ruta_http is None and n2.almacen_ruta_mb
+    def clave(n):
+        return hashlib.sha1(f"https://web.example/{n}".encode()).hexdigest()
+    a = almacen.Almacen(str(http / "almacen.db"))
+    a.comprimir_cache()
+    a.cache_poner_muchos("http", {clave("a"): pagina("a", "de la tabla — ñ" * 50, 1), clave("vieja"): pagina("vieja", "antigua", 100, etag='"e1"'),
+                                  clave("corta"): {**pagina("corta", "tras redirección", 1), "url": "https://web.example/larga"}})
+    a.cerrar()
+    for n, d in (("a", pagina("a", "del fichero", 1)), ("suelta", pagina("suelta", "solo en fichero", 1))):
+        (http / f"{clave(n)}.json").write_text(json.dumps(d), encoding="utf-8")
+    (http / f"{clave('rota')}.json").write_text("{a medias", encoding="utf-8")
+    cfg = _cfg(tmp_path)
+    assert importar(cfg, str(tmp_path)) == 4 and importar(cfg, str(tmp_path)) == 0
+    assert not [f for f in os.listdir(http) if f.endswith(".json") or f.startswith("almacen")]
+    n = _nav(tmp_path)
+    red = Red(n, [(304,)])
+    assert n.get("https://web.example/a").texto == "de la tabla — ñ" * 50 and n.get("https://web.example/suelta").desde_cache
+    assert n.get("https://web.example/corta").url == "https://web.example/larga" and red.llamadas == 0
+    r = n.get("https://web.example/vieja")                                  # caducada: se pregunta si ha cambiado con su ETag
+    assert r.texto == "antigua" and r.revalidada and red.enviadas[0].headers["If-None-Match"] == '"e1"'
 
 
 def test_cortar_a_mitad_de_una_escritura_no_corrompe(tmp_path):

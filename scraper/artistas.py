@@ -25,6 +25,7 @@ import threading
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
+from . import candidatos_io
 from .config import RAIZ, cargar_config, ruta
 from .consolidar import quitar_artistas_especiales
 from .artistas_estado import Estado, Plazo, agotado, huella
@@ -155,6 +156,7 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador, plazo:
                 e["nombre"], e["origen"], e["wd_visto"] = info.get("name"), origen(info, tax, cfg), VERSION_FICHA
                 e["fecha_ficha"] = hoy.isoformat()
                 e.pop("fallo", None)
+                cache[m] = e                                    # N9.659: ya, no al acabar con su discografía: un corte entre las dos perdía la ficha
             elif not bloqueo and consultas < maximo and estado_ultimo == 404:
                 e["fallo"] = hoy.isoformat()                         # T-A3: no repetir cada día un 404 (N9.313: solo con 404; un 5xx o un corte se reintenta)
             else:
@@ -289,8 +291,7 @@ def main(argv: list[str] | None = None) -> int:
         print("artistas: desactivado en data/config.yaml")
         return 0
     R = config["rutas"]
-    discos = _leer_json(ruta(R["discos"]), [])
-    discos = quitar_artistas_especiales(discos["discos"] if isinstance(discos, dict) else discos, config)
+    discos = quitar_artistas_especiales(candidatos_io.leer(ruta(R["discos"]), []), config)
     nav = Navegador(config, RAIZ)
     resueltos, fichas = nombres_resueltos(config)
     aplicar_resueltos(discos, resueltos, fichas)     # N9.103-5.10: lo ya resuelto en cargas anteriores (sin peticiones)

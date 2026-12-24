@@ -55,8 +55,9 @@ def guardar_lectura(carpeta: str, res: ResultadoFuente, huella: str) -> None:
                  ensure_ascii=False)
 
 
-def cargar_lectura(carpeta: str, id_: str, huella: str, horas: float) -> ResultadoFuente | None:
-    """La lectura guardada, si es de la misma definición, reciente y correcta ("ok"); si no, None.
+def cargar_lectura(carpeta: str, id_: str, huella: str, horas: float, horas_aviso: float = 0) -> ResultadoFuente | None:
+    """La lectura guardada, si es de la misma definición, reciente y correcta ("ok"); si no, None. La que leyó pero con un aviso vale `horas_aviso`
+    (N9.655: al reanudar se volvía a leer entera; en Deezer son miles de peticiones).
     Una lectura vacía, bloqueada o con error se vuelve a hacer (puede ser algo pasajero)."""
     p = os.path.join(carpeta, f"{id_}.json")
     if horas <= 0 or not os.path.exists(p):
@@ -65,7 +66,8 @@ def cargar_lectura(carpeta: str, id_: str, huella: str, horas: float) -> Resulta
         with open(p, encoding="utf-8") as f:
             d = json.load(f)
         edad = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(d["leida"])
-        if d.get("huella") != huella or edad > dt.timedelta(hours=horas) or d["estado"] != "ok":
+        validez = {"ok": horas, "aviso": min(horas, horas_aviso)}.get(d["estado"], 0)
+        if d.get("huella") != huella or edad > dt.timedelta(hours=validez) or validez <= 0:
             return None
         items = []
         for x in d["items"]:

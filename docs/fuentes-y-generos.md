@@ -8,13 +8,13 @@ cada web, en `data/terminos.yaml`. Los análisis anteriores están en el histori
 **Qué hace.** `python -m scraper.recoger` lee las fuentes, junta lo que habla del mismo disco, lo busca en MusicBrainz, aplica las reglas
 (solo discos nuevos, largos y en inglés) y deja la lista de candidatos para la fase siguiente.
 
-**Entradas**: `data/fuentes.yaml` (81 fuentes, 72 encendidas), `data/config.yaml` (`recogida`, `peticiones`, `reglas`, `ventana`),
+**Entradas**: `data/fuentes.yaml` (81 fuentes, 68 encendidas), `data/config.yaml` (`recogida`, `peticiones`, `reglas`, `ventana`),
 `data/taxonomia.yaml`, `data/mapeo_etiquetas.csv`, el índice de MusicBrainz (`data/cache/volcado_mb.jsonl.gz`) y lo de la carga anterior.
 **Salidas**: candidatos y descartados (en el almacén SQLite y en `data/candidatos/AAAA-MM.jsonl.gz`), `data/listas_anuales.json` y
 `data/estado_fuentes.json`.
 
 **Fases** (`scraper/recoger.py`, una función por fase):
-1. `fase_preparar`: opciones, fechas y reglas. Ventana de hoy: del 1-ene-2025 al 21-jun-2027.
+1. `fase_preparar`: opciones, fechas y reglas. Ventana de hoy: del 1-ene-2025 (primer año de `anios_completos`) a 6 meses después de hoy.
 2. `fase_leer`: varias webs a la vez, cada una a su ritmo. Lo leído se guarda y vale 30 horas si la carga se corta.
 3. `fase_agrupar`: limpia, separa listas anuales y titulares, y junta por artista + título. Quita EP y reediciones que ya dice la fuente.
 4. `fase_enriquecer`: busca cada disco en MusicBrainz; a la vez, un hilo lee Bandcamp.
@@ -40,7 +40,7 @@ cada web, en `data/terminos.yaml`. Los análisis anteriores están en el histori
 | `sonda` | solo comprueba que se puede leer | Bandcamp |
 | `radar_musicbrainz` | todos los discos del índice | 19.658 entradas y 0 peticiones |
 | `radar_listenbrainz` | lanzamientos de 90 días por petición | 22.208 entradas con 10 peticiones; unos 34 MB cada una, no se guardan |
-| `radar_deezer` | novedades de artistas conocidos | 4.000 peticiones por carga; sigue por los que hace más que no mira |
+| `radar_deezer` | novedades de artistas conocidos | primero los que hace más que no se miran, con tope de 8.000 peticiones; en cada uno, desde su última visita (N9.652) |
 
 **Servicios y límites** (`data/config.yaml`, `peticiones`)
 | Servicio | Ritmo | Notas |
@@ -60,21 +60,25 @@ cada web, en `data/terminos.yaml`. Los análisis anteriores están en el histori
 | Qué | Medida |
 |---|---|
 | Última completa | 5 h 20 min sumando el último intento de cada fase: recoger 2 h 26 min, enriquecer 57 min, portadas 52 min, artistas 38 min. De principio a fin, con cortes, 13 h 20 min |
-| Buscar en MusicBrainz | en ese último intento, 2.847 preguntas por internet y 2.058 resueltas con el índice; 2 h 23 min |
-| Leer todas las fuentes | entre 59 y 82 min (cargas #96, #100 y #101) |
-| Lo más lento al leer revistas | Louder Than War, 58 min (287 páginas); Psychedelic Baby, 50 min (150 páginas) |
 | Unir titulares | menos de 1 s (antes 15 min) |
 | Primera carga sin nada guardado | unas 61.000 preguntas: de 19 a 45 h; de 8 a 12 h con el índice (estimado) |
 | Resultado | 18.362 discos; 15.955 con identificador de MusicBrainz; 17.610 con portada |
 | Solo en bases de datos | 9.075 discos (49 %); de ellos, 2 con crítica |
 
+**Repaso del 24-dic (N9.651): qué no se vuelve a pedir y qué falla**
+- Carga corta del 24-dic: 11 min de recogida. Las 68 lecturas estaban guardadas (1 s) y casi todo el tiempo fue pedir los créditos de 300 discos viejos a MusicBrainz, de los que solo tiene uno de cada doce. Carga del 22-dic: 5 h 9 min y 27.289 peticiones, 4.003 de Deezer.
+- No se repite: la lectura de una fuente (30 h), una página (20 h; después, solo si ha cambiado), un 404 (20 h), un disco ya encontrado en MusicBrainz (nunca), uno no encontrado (de 10 a 20 días, hasta ×4) ni un artista sin novedades en Deezer (14 días).
+- Copias de MusicBrainz: la semanal de discos (1 GB) da nombre, fecha, tipo y etiquetas de 528.233 álbumes; la completa (7,9 GB, `scraper/detalles_mb.py`, cada domingo en `volcados.yml`), sello, canciones, idioma, enlaces y créditos. Probada con 15.626 discos: 64 s frente a unas 5 h preguntando; misma cantidad de canciones en el 97 %, mismo idioma en casi todos. A igual fecha elige la edición con sello y las canciones más habituales. El catálogo gana poco (361 con créditos): lo que se ahorra es tiempo.
+- La carga corta decide con lo que lee ese día; un disco publicado que hoy se rechaza se conserva y ya no sale en los dos sitios, salvo que sea EP, recopilatorio o reedición claros (`sale_del_catalogo`, N9.654).
+- El 1-ene no hay que tocar nada para seguir recogiendo: la ventana empieza en el primer año de `anios_completos`. Añadir 2027 ahí hace que también se compruebe mes a mes.
+
 **Trampas conocidas**
 - No perder `novedades.db` (34,6 MB): guarda lo ya preguntado a MusicBrainz. Sin él, la carga pasa de horas a días.
 - Las cargas largas se lanzan siempre desde `main`: la caché de GitHub no se comparte entre ramas.
-- GitHub corta a los 320 min, rechaza ficheros de más de 100 MB y borra la caché a los 7 días sin uso (10 GB en total).
+- La carga se para sola a los 310 min y sigue en otra; GitHub rechaza ficheros de más de 100 MB y borra la caché a los 7 días sin uso (10 GB en total).
 - «segundos por llamada: 23,9» en el estado no es lo que tarda MusicBrainz: suma la espera de los 8 hilos.
 - «Fin: tope» en una fuente de una sola página no es un problema. Sí lo es en Side-Line.
-- `fuentes.yaml` dice que las listas anuales no traen discos nuevos; sí los traen (`descubrir_en_listas_anuales`): 72 discos vienen solo de ahí.
+- Lo que sale en una lista de lo mejor de 2025 en adelante entra aunque no sea de nuestros géneros (sin familia; `listas_de_cualquier_genero`, N9.665); si nadie lo fecha, solo con el año.
 - Al cambiar lo que saca un lector hay que subir `VERSION_LECTURA`; si no, se reutiliza la lectura de antes.
 
 **Decisiones tomadas**
@@ -88,23 +92,29 @@ cada web, en `data/terminos.yaml`. Los análisis anteriores están en el histori
 **Lo que se probó y no sirvió**
 | Opción | Por qué no |
 |---|---|
-| Copia propia de MusicBrainz (musicbrainz-docker, mbslave) | no cabe en la máquina gratuita; el índice propio pesa 40 MB y basta |
-| Volcado de ediciones de MusicBrainz | 22 GB |
-| Splink o dedupe para duplicados | pocas parejas dudosas; las reglas se entienden mejor |
-| Scrapy, crawlee, httpx, requests-cache, hishel | obligan a rehacer el ritmo por web y la parada ante bloqueos |
+| Splink para duplicados (probado el 24-dic) | 457 parejas, 392 de discos distintos; confunde Vol. 1 y Vol. 2. Sirvió para ver 20 repetidos por erratas (`_unir_artista_con_errata`) |
 | selectolax, DuckDB | sin mejora que se note con este tamaño |
-| Leer YearEndLists por RSS | solo trae 50 listas; la página da 14.468 entradas |
+| YearEndLists por RSS | solo 50 listas; la página, 14.468 entradas |
 | Novedades editoriales de Deezer | vienen vacías |
-| Mirar los artistas parecidos de Deezer | gastaba el 58 % de las peticiones y dio 88 discos; hoy va con tope |
+| Artistas parecidos de Deezer | 58 % de las peticiones para 88 discos |
 | iTunes | responde 403 |
 | Metacritic y Album of the Year | sus términos y el control de Cloudflare |
 | Spotify | sus condiciones |
-| Punknews, Sputnikmusic | sus términos |
+| Sputnikmusic | sus términos |
 | Ghost Cult, Treble | bloquean |
 | Exclaim, Albumism | su RSS da 404 |
 | Blabbermouth | 30 titulares y sin páginas |
 
-Queda una opción gratis sin explotar: el volcado mensual de Discogs (licencia libre), útil para estilos, sellos y textos de artista (N9.412); el 22-dic bloqueó al proceso de GitHub (403) y quedó apagada.
+**Con qué se piden las páginas** (N9.659, 24-dic: las mismas 1.567 páginas reales de 62 fuentes, con las esperas divididas entre 20)
+| Opción | Segundos | Registros | Peticiones ante un 403 · un captcha · un servidor muerto |
+|---|---|---|---|
+| Lo nuestro de antes | 223 | 28.263 | 4 · 4 · 15 |
+| **requests-cache y pyrate-limiter (elegida)** | 139 | los mismos | 4 · 4 · 15 |
+| Scrapy, con 12 líneas para que pare | 163 | los mismos | 4 · 4 · 6; obliga a rehacer los 9 lectores |
+| Crawlee | – | – | 73 · 10 (y lo da por bueno) · 40 |
+
+Discogs (copia mensual, licencia libre; textos de artista, N9.412) contesta 403 a las máquinas de GitHub, el 22 y el 24-dic, y bien a otras: no es la clave ni el tamaño.
+Lo apagado, con lo que contestó y cuándo se revisa, está en `data/apagado.yaml`.
 
 ## Datos y reseñas de cada disco
 
@@ -182,10 +192,15 @@ Con reseña por familia: country 57,7 · blues 56,6 · folk 46,4 · metal 41,6 �
 - **Dos listas en `config.yaml`:** `fuentes` (las que ya leemos) y `solo_titulares` (solo para esto; en ellas solo vale lo que dice «review»).
   Las descartadas y su motivo están en el comentario de la propia lista: no volver a probarlas si piden verificación.
 - Una web que prohíbe, pide verificación o no tiene lista se deja 30 días.
+- **`por_mapa` (24-dic, N9.661):** 20 revistas que no dan la lista de WordPress: 14 se leen por su mapa web (`sitemap.xml`) con la librería `ultimate-sitemap-parser` y 6 por su lista de reseñas página a página (`scraper/mapas_web.py`).
+  El titular es el nombre de la página, así que solo vale si es artista y disco y nada más («run-the-jewels-run-the-jewels-3» no es «Rún» de Rún). Medido con los datos del 24-dic:
+  1.810 discos nuestros, 297 sin ninguna reseña antes. Falta verlo en una carga real. Antes de descartar una web por no tener RSS, mirar su mapa.
+- **Discos nuevos de esos titulares** (`scraper/titulares.py`, fuente `titulares_revistas`, N9.657d): los álbumes que una revista reseña y nadie nos traía, confirmados en el índice de MusicBrainz, sin
+  peticiones. El 24-dic, con 20 de las 63 revistas: 909, de los que 645 no nos habían llegado nunca. En una muestra leída de 40, las 40 bien. Los titulares se leen antes que los discos (fase `titulares`). El género y el idioma los filtran las reglas de siempre.
 
 ### Notas y medios (`scraper/resenas.py`, `data/medios.yaml`)
 - `nota_10` entiende /5, /10, /100, %, letras y notas dobles (se hace la media). «Positive» y similares quedan sin nota: no se inventa.
-- Hay nota media con 3 medios o más (`nota_agregada`), probada y **no publicada**: la decisión es del usuario (`scraper/web/principal.py:131`).
+- Hay nota media con 3 medios o más (`nota_agregada`), probada y **no publicada**: la decisión es del usuario.
 - Los lectores de Pitchfork y Consequence y el comprobador de enlaces rotos están escritos y **ninguna carga los usa** (tarea N9.509).
 
 ### Lo que se probó y no sirvió (no repetir)
@@ -242,9 +257,7 @@ identidad, varias webs cambian:
 |---|---|---|---|
 | Bandcamp | ❌ | ✅ | Sirve las páginas al robot identificado. La búsqueda está prohibida por `robots.txt`. |
 | Rounder | ❌ | ❌ | La web ya responde, pero no tiene página de novedades y `robots.txt` prohíbe ordenar el catálogo por fecha. |
-| Americana Highways | ❌ | ✅ | El RSS responde. Está en `fuentes.yaml` desactivada, a la espera de tu OK. |
 | Sleaze Roxx | ✅ | ❌ | Su `robots.txt` prohíbe todo a cualquier robot salvo Google y similares. Se respeta. |
-| Rock & Blues Muse | ✅ | ❌ | Su `robots.txt` no permite leer el feed. Se respeta. |
 | Album of the Year, The Rockpit, Prog Archives, My Global Mind | ❌ | ❌ | Siguen con la verificación de Cloudflare. |
 
 **MusicBrainz:** su `robots.txt` cierra `/ws` a los rastreadores. Pero `/ws/2` es su
@@ -259,8 +272,20 @@ sus condiciones: identificarse y 1 petición/s. Está declarada como excepción 
 | jahsiaswhite/albumoftheyearapi | Librería para leer AOTY | ❌ Su propio código avisa de que AOTY la bloquea con Cloudflare. Su solución es reutilizar la cookie `cf_clearance` de un navegador e imitar a Chrome, es decir, saltarse la verificación. |
 | rheera/album-of-the-year-analysis | Datos de AOTY y árbol de géneros | ❌ Los datos llegan hasta 2024, el árbol de géneros no tiene subgéneros de country, folk, rock ni metal, e incluye un script para saltarse Cloudflare. |
 | Tema `allmusic` en GitHub | Lectores de AllMusic | ❌ AllMusic responde con la verificación de Cloudflare. |
-| Radares de Spotify (spotify-new-albums-radar, Better-Release-Radar, spotify-albums, musicreleases) | Discos nuevos de artistas que sigues, con la API de Spotify | ⏸ La idea, un **radar de artistas**, es la mejor forma de encontrar más discos y antes. Necesita una app gratuita de Spotify (client id y secret). El 81 % de nuestros artistas tiene su Spotify enlazado en MusicBrainz, así que la identidad sería exacta. |
+| Radares de Spotify (robbyrussell/spotify-new-albums-radar, PaulMcInnis/Better-Release-Radar, spotify-albums, musicreleases) | Discos nuevos de artistas que sigues, con la API de Spotify | ❌ Su app de Spotify exige cuenta Premium. La idea, un **radar de artistas**, sí se usa: con MusicBrainz, ListenBrainz y Deezer. |
 | estebancobo-dot/agenda-conciertos | Wikipedia, Wikidata, Discogs, MusicBrainz, Last.fm, ReccoBeats | ✅ Se reutiliza el enfoque: Wikidata, Discogs y Last.fm en `scraper/enriquecer.py`, APIs documentadas exentas de `robots.txt` e identidad por enlaces, no por nombre. ❌ **ReccoBeats** no sirve aquí: su catálogo se queda en 2024; Ian Noe, Willi Carlisle o Kaitlin Butts no tienen nada posterior. |
+
+### Alternativas para la recogida, vistas otra vez el 24-dic (N9.651)
+
+| Qué | Para qué serviría | Decisión |
+|---|---|---|
+| Copia completa de MusicBrainz | casi todas las preguntas a su API | **Sí** (N9.653). [mbdata](https://pypi.org/project/mbdata/) y mbslave piden PostgreSQL; basta leer las tablas |
+| [GLiNER2](https://arxiv.org/html/2507.18546v1): modelo pequeño y gratis, sin tarjeta gráfica | sacar artista y título de titulares que no encajan en un patrón | No: 18 de 37 discos y 79 errores con 250 titulares; los patrones, 27 y 1 (N9.656) |
+| [Crawl4AI](https://scrapfly.io/blog/posts/best-open-source-web-scrapers) | webs con mucho JavaScript | No: abre un navegador por página y nuestras fuentes no lo piden |
+| Firecrawl, Soundcharts, SonoVault | leer webs o listas ya hechas | No: de pago |
+| Wikidata como fuente de discos | más discos | No: 1.520 álbumes de 2026; 552 ya están, 215 rechazados, y de los otros 753 casi todos son de otros idiomas o géneros |
+| Webs por subgénero (N9.657) | discos sin reseña: synthwave 97 %, grindcore 78 %, new wave 77 % | Buscados los 54: 71 probadas, 10 dentro; con Maximum Volume, primera reseña para 442 discos. Synthwave sigue sin críticas de verdad |
+| [MusicReleaseTracker](https://blck-b.github.io/MusicReleaseTracker) | avisa de discos de tus artistas | No: programa de ordenador, sin géneros ni críticas |
 
 ### Repositorios de GitHub sobre novedades (búsqueda del 22-nov)
 
@@ -271,8 +296,6 @@ sus condiciones: identificarse y 1 petición/s. Está declarada como excepción 
 | InstaZDLL/waveflow-plugin-release-radar | Radar de novedades de tu biblioteca con MusicBrainz y Cover Art Archive | ✅ Escaneo incremental que se para limpiamente ante un 503/429; lo hace igual nuestro navegador |
 | benderham/riff-radar | Agente que busca discos de metal nuevos, los verifica con MusicBrainz y los ordena según tus gustos | 💡 Idea para más adelante: ordenar según "Mi lista" |
 | danworkman1/album-tracker-cli | Próximos discos desde Wikipedia | ✅ Ya usamos Wikipedia |
-| PaulMcInnis/Better-Release-Radar, robbyrussell/spotify-new-albums-radar, jessmartin/spotify-new-releases, MusicReleases/musicreleases.github.io, emlopezr/trackwatch, elenaecheva/album-drop-calendar | Radares con la API de Spotify | ❌ Necesitan una app de Spotify, que exige cuenta Premium |
-| GurnB/Upcoming_Album_Release_Schedule, vir-malhotra/metacritic-scraper, joelzehring/new-music-scraper | Leen Metacritic o AllMusic | ❌ Esas webs devuelven el desafío anti-bots de Cloudflare (no es un veto de `robots.txt`) |
 | hmlON/mun, ChrisSmith/AlbumTracker | Avisos de discos nuevos de tus artistas | 💡 Idea para "Mi lista": avisar cuando un artista guardado anuncie disco |
 
 ### Repositorios de la búsqueda del usuario (capturas, 22-nov)
@@ -286,10 +309,7 @@ sus condiciones: identificarse y 1 petición/s. Está declarada como excepción 
 | tomasdrobnik/new-albums | Lista semanal de una web checa → página y playlist de Spotify | 💡 Secciones plegables por género y aviso por correo con secretos SMTP. Confirma que Spotify exige Premium desde febrero de 2026 |
 | dkozynko/music-album-releases | Wiki anual de r/postrock y Sputnikmusic | ❌ Otro género; Reddit no se puede leer |
 | purarue/albums | Listas de discos aclamados (1001 discos, Rolling Stone 500…) | 💡 Para "lo mejor de cada año" (histórico) |
-| MoonWalker440/Music-Megathread | Lista enorme de recursos | 💡 Nada nuevo para nuestros géneros salvo Metal Tracker (descargas) |
 | Federico0284364/latest-album-releases, savannah-hayes/music-releases, jessicaraepetersen/happyfridays, Better-Release-Radar, musicreleases.github.io | Radares con Spotify | ❌ Spotify exige Premium |
-| newalbumreleases.net, downtify, SoulSync | Descargas de música | ❌ No se usan webs ni herramientas de descarga |
-| hitsculture.com | Novedades de R&B y hip-hop | ❌ Fuera de nuestras familias |
 | Pitchfork: *New Music Releases and Upcoming Albums 2026–2027* | Lista de próximos discos | 💡 Candidata a fuente de "próximamente" (por verificar) |
 
 ### Fuentes por familia
@@ -304,7 +324,7 @@ sus condiciones: identificarse y 1 petición/s. Está declarada como excepción 
 | American Blues Scene | ⚠️ No se usa | Solo artículos e historia, sin discos nuevos |
 | Metal Injection: The Weekly Injection | ❌ | El RSS solo trae un resumen y los artículos piden la verificación de Cloudflare |
 | BrooklynVegan | ❌ | Su `robots.txt` no permite el feed de novedades |
-| Punknews | ❌ | El RSS de reseñas existe (`static.punknews.org/feeds/punknews-reviews.rdf`) pero lleva parado desde el 17-sep-2026; el de noticias solo trae los 15 últimos titulares, casi nunca con el título del disco |
+| Punknews | por añadir (N9.661) | Sus reseñas están en `/reviews`, y sus condiciones solo prohíben el uso comercial |
 
 | Fuente | Familia | Estado | Uso |
 |---|---|---|---|
@@ -326,7 +346,9 @@ sus condiciones: identificarse y 1 petición/s. Está declarada como excepción 
 | IDIOTEQ | Hardcore | ❌ No se usa | Titulares narrativos, casi siempre de canciones |
 | Invisible Oranges | Metal | ❌ | Su `robots.txt` no permite el feed |
 | Ghost Cult, Cvlt Nation | Metal / dark | ❌ | Verificación de Cloudflare |
-| New Noise, Northern Transmissions, The Big Takeover, Kerrang! | — | ❌ | Sin RSS (o 404) |
+| New Noise | — | ❌ | Su `robots.txt` lo prohíbe |
+| Northern Transmissions | Indie | ❌ | A veces pide verificación |
+| The Big Takeover, Kerrang! | Indie, rock | ✅ Solo sus reseñas | Sin RSS ni mapa web; por su lista de reseñas (N9.661) |
 
 ### Punk, indie y cantautores
 

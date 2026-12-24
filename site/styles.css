@@ -254,7 +254,7 @@ dialog#ficha::backdrop { background: rgb(0 0 0 / .55); }
 .info { border: 0; background: none; cursor: pointer; color: var(--tinta-suave); padding: 0 2px; font-size: 13px; min-width: 34px; min-height: 34px; display: inline-grid; place-items: center; }
 .chip-grupo { display: inline-flex; align-items: center; }
 .toast {
-  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 50;
+  position: fixed; inset: auto auto calc(20px + env(safe-area-inset-bottom)) 50%; margin: 0; border: 0; width: max-content; max-width: calc(100vw - 32px); transform: translateX(-50%); z-index: 50;
   background: var(--tinta); color: var(--fondo); padding: 10px 16px; border-radius: var(--r); font-size: 14px; box-shadow: var(--sombra);
 }
 
@@ -269,6 +269,7 @@ dialog#ficha::backdrop { background: rgb(0 0 0 / .55); }
 
 /* en móvil la cabecera se esconde al bajar y vuelve al subir: deja más sitio a las portadas */
 .cab.oculta { transform: translateY(-100%); }
+:is(.cab, .cab .cab-fila).al-momento { transition: none; }      /* al cambiar de pantalla la cabecera ya está en su sitio; solo se desliza al mover la página */
 @media (prefers-reduced-motion: reduce) { .cab { transition: none; } }
 /* subgéneros sin discos con los filtros actuales: se atenúan */
 /* sin opacidad (bajaba el contraste del texto por debajo de AA): borde punteado y texto suave */
@@ -363,6 +364,10 @@ button.cal-dia { cursor: pointer; }
 .migas { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--tinta-suave); margin-bottom: 6px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .migas span:last-child { overflow: hidden; text-overflow: ellipsis; }
+/* mensaje 597: el icono va siempre justo detrás de la última palabra, como una letra más: el hueco lo pone el título (que no se separa de su última palabra) y el botón se coloca encima sin ocupar sitio, así nunca baja solo a otra línea */
+.f-tit { text-wrap: balance; overflow-wrap: anywhere; line-height: 0; }
+.f-tit .f-titulo { display: inline; padding-right: 40px; }
+.f-copiar { width: 44px; height: 44px; margin: -22px 0 -22px -44px; vertical-align: middle; position: relative; top: -7px; display: inline-grid; place-items: center; padding: 0; border: 0; background: none; color: var(--acento); border-radius: var(--pildora); }      /* se toca bien (44 px) sin hacer más alta la fila: empujaba «Guardar» bajo el menú */
 .f-titulo { font-family: var(--titulos); font-size: 30px; line-height: 1.1; margin: 2px 0 4px; font-weight: 700; }
 .de-artista { margin: 0 0 14px; font-size: 17px; }
 .de-artista .enlace-filtro { font-weight: 600; }
@@ -396,9 +401,11 @@ button.cal-dia { cursor: pointer; }
   .f-cab .f-portada { aspect-ratio: 1; max-height: none; }
   .f-id { padding: 22px 26px 8px; }
   .f-titulo { font-size: 36px; }
+  .f-copiar { top: -11px; }
 }
 @media (max-width: 759px) { .f-cab .f-portada { max-height: none; } .f-cab .f-portada:not(.sin) { width: calc(100% - 40px); margin: 4px auto 0; border-radius: var(--radio); overflow: hidden; } }      /* N9.611: cuadrada y entera; con tope de alto se recortaba por arriba y por abajo */
 @media (max-width: 759px) and (orientation: landscape) { .f-cab .f-portada { max-height: 70vh; } .f-cab .f-portada img { object-fit: contain; } }
+:is(.portada, .f-portada) .vacia.tono { background: var(--linea); }      /* hay foto y está llegando: su color, o un fondo liso; el vinilo es para los discos sin foto */
 /* ficha sin portada: un disco neutro pequeño, no un cuadro vacío enorme */
 
 .f-portada.sin { aspect-ratio: auto; height: 150px; }
@@ -871,7 +878,7 @@ small { font-size: 13px; }
 /* N9.94 (F4/F7): la previa escrita en la página ocupa lo mismo que la pantalla final (texto de relleno invisible) */
 .previa .fantasma { visibility: hidden; }
 /* N9.113: mientras llegan datos (Mi música, artista nuevo…) la pantalla anterior se atenúa con retraso (solo si tarda más de 150 ms) en vez de quedarse congelada sin señal */
-#contenido[aria-busy="true"] { opacity: .55; transition: opacity 0s .6s; pointer-events: none; }      /* solo si tarda de verdad: atenuar a los 0,15 s se veía como un parpadeo en cada cambio (mensaje 545) */
+#contenido[aria-busy="true"] { pointer-events: none; }      /* sin atenuar: se veía como un parpadeo (mensajes 545 y 597); si tarda, sale el esqueleto (02-portadas.js) */
 
 /* N9.24 (WCAG 1.4.11, 13-dic): el borde de los campos de texto, fechas y selectores se distingue del fondo con ≥ 3:1 (antes 1,2–1,6:1) */
 input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]), select:not([hidden]), textarea,
@@ -1290,8 +1297,9 @@ main:not(.lista):not(.grande):not(.tabla) .ranking-lista > li:not(:first-child) 
 @media (max-width: 759px) {
   .f-cab .f-portada:not(.sin) { width: 100%; margin: 0; border-radius: 0; }
   .f-cab .f-id { padding: 8px var(--gutter) 14px; }      /* guardar, sin bajar, en un Pixel de 762 px */
-  #ficha .f-cab .f-id > :is(.f-titulo, .de-artista, .f-nota-bloque, #fPrincipal, .f-acciones) { margin-top: 5px; margin-bottom: 0; }
-  #ficha .f-cab .f-id > .f-titulo { margin: 0 0 -4px; }
+  #ficha .f-cab .f-id > :is(.f-tit, .de-artista, .f-nota-bloque, #fPrincipal, .f-acciones) { margin-top: 5px; margin-bottom: 0; }
+  #ficha .f-cab .f-id > .f-tit { margin: 0 0 -4px; }
+  #ficha .f-tit .f-titulo { margin: 0; }
   #ficha .f-cab .f-id > :is(.f-nota-bloque, #fPrincipal, .f-acciones) { margin-top: 12px; }
 }
 @media (max-width: 899px) {

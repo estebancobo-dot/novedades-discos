@@ -3,30 +3,30 @@
 **Qué sigue:** `python -m scraper.tareas --siguiente`. Enseña la tarea, qué documento leer antes y cómo se comprueba. La lista entera, en orden, está en `docs/tareas.md`.
 
 **Mensaje 558 (24-dic): el usuario da la web por buena; lo que venga son mejoras futuras.** Aceptado y cerrado: N9.611 a N9.618, N9.629 a N9.632 y N9.634. N9.633 y N9.635 siguen abiertas: no llegan a sus cifras. Queda: los dueños de los sellos (N9.644), el tag
-`fase1-candidata` en `main` y `fase1-candidata-datos` en `datos` (N9.649), y la última carga completa, que se lanza después; con ella, el tag `fase1`. Mejoras: N9.633, N9.635, N9.503, N9.572, N9.626, más reseñas (N0.27) y portadas que faltan (N9.596). Más adelante: N9.101, N9.324, N9.624 y N9.562. Seis decisiones son del usuario.
+`fase1-candidata` en `main` y `fase1-candidata-datos` en `datos` (N9.649), y la última carga completa, que se lanza después; con ella, el tag `fase1`. Mejoras: N9.633, N9.635, N9.503, N9.572, N9.626, más reseñas (N0.27) y portadas que faltan (N9.596). Más adelante: N9.101, N9.324 y N9.624. Seis decisiones son del usuario.
+
+**Mensajes 562 a 571 (24-dic): recogida rehecha con pruebas y números** (N9.651 a N9.657; `docs/fuentes-y-generos.md`). Orden: Pruebas, `modo=humo` con la rama, `volcados.yml` en `main` y, avisando antes al usuario, una carga real.
+
+**Mensaje 591 (24-dic):** la copia mensual de Discogs no se usa (no sería automática). El cliente nuevo de peticiones (`http.py`) solo se publica si la prueba de humo sale igual o mejor que con el antiguo (195 candidatos, 120 discos, 362 de ListenBrainz).
+Cada humo ha cazado algo: caché en otro formato, cortes a mitad, ListenBrainz sin datos, `robots.txt` vacío. Revistas por su mapa web: `docs/fuentes-y-generos.md`, `por_mapa`.
+
+**Mensaje 594 (24-dic): cerrar ya la recogida.** Orden: Pruebas y publicar la rama; acabar `volcados.yml` en `main`; carga real (`incremental`); mirar qué entra y qué sale y la web; cerrar N9.651 a N9.661. **No lanzar más cargas cortas en seguidilla**: seis en un día hicieron que cuatro revistas pidieran verificación (descansan hasta el 23-ene, `sin_pedir_hasta`).
+
+**Mensaje 577 (24-dic), N9.658:** los discos van en `data/discos/AAAA-MM.jsonl.gz` (`almacen.por_mes`); se leen con `candidatos_io.leer`, nunca abriendo `discos.json`. La primera carga con el código nuevo convierte el fichero único. No cargar 2024 si no lo pide.
 
 **Mensaje 524 (23-dic):** no había modelo escrito. Ahora `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
-Publicadas y comprobadas en vivo el 23-dic: fotos enteras y las dos flechas de volver iguales (N9.612, N9.616).
 **Noche del 23 al 24-dic (mensaje 542: seguir solo hasta la mañana):** revisión línea a línea de la web (N9.635), una sola reserva de fotos para todas las pantallas (`02-portadas.js`), y el rediseño por página: género, sello, artista y ficha con la misma cabecera
 (foto, nombre y datos), semana y mes con flechas, buscador con artistas y sellos. Prueba `tests/e2e/huecos.cjs`: baja por las 18 pantallas a tres velocidades.
 **Mensaje 553 (24-dic):** colores y letra de los 4 estilos (N9.648; `docs/web.md`, «Aspecto»). Publicado a las 12:40 UTC y mirado en vivo. **Mensaje 556:** acabar lo que está a medias (sellos) y poner el tag `fase1-candidata` (N9.649).
 Trampa: las capturas de `aspecto` se renuevan sin nada más corriendo en la máquina.
 **Mensajes 545 y 546 (24-dic):** rehecho: navegación (N9.636), fotos al bajar mucho rato (N9.637), controles (N9.638), pestañas de disco y artista (N9.639) y Tidal (N9.640); explicado en `docs/web.md`, «Pantallas». Mi fallo: las pruebas medían
 tramos cortos; ahora `paseo.spec.cjs` pasea largo y `huecos.cjs` baja 20 s seguidos. **Publicado a las 06:39 UTC y comprobado en vivo**. Carga `incremental` 51514912101 terminada: 18.643 discos (+253). Medida de las pruebas de Python (N9.626): 65 %.
-**Mensaje 547 (24-dic):** disco y artista rehechos con las mismas piezas (N9.641, N9.642); siguen, en este orden: listas de fin de año (N9.643, hecho), sellos (N9.644: página hecha; faltan sus datos: al publicar se lanza la fase `sellos` en GitHub con `inputs[fases]=sellos` y `ref=main`), qué enseña cada vista (N9.645, hecho). Mensajes 550 y 552: solo los años configurados; lo antiguo del artista, detrás de un botón (N9.647, para otra fase).
+**Mensaje 547 (24-dic):** disco, artista, listas de fin de año y sellos rehechos con las mismas piezas (N9.641 a N9.645), publicado y mirado en vivo. Mensajes 550 y 552: solo los años configurados; lo antiguo del artista, detrás de un botón (N9.647, para otra fase).
 
 **No subir nada a `portadas-2025` ni `portadas-2026` mientras copian**: su guardado final fallaría.
 Trampa: lo que llame la primera pintada no puede vivir en `09-novedades-artistas.js`, que a veces llega después de los datos (X309).
-**En `main` desde la tarde del 22-dic, se ve tras la próxima carga**: revistas bien leídas y repetidos (N9.574), Deezer por el enlace exacto (N9.103-2.9), la API de WordPress (N9.402), una carga
-que falla no pierde lo leído (N9.403), foto de artista directa de Deezer (N9.531), y lo que se llama «metal», «blues» o «country» no acaba en otra familia (N9.422).
-**Noche del 22-dic:** `artistas.py` partido en seis (N9.559); la web que se rehace sola ya no se guarda en `datos` (N9.81-D-D.3.2: hace falta `python -m scraper.web` tras `ramas superponer`); portadas de reseña para discos que ya
-tienen género (N9.576); fotos retiradas por Deezer (N9.577); combinaciones de filtros al azar contra los datos (N9.578). Las pruebas de pantalla aceptan `DIA=2027-01-01` (así salió N9.579); la ficha en tableta, N9.580. Discogs (descargas) y, desde las 23:03, la API de Deezer responden 403 a GitHub: no insistir ni buscar otra vía.
-También el 23-dic: frases de reseña de Glide, Line of Best Fit, Louder Than War y Blues Blast (N9.588), críticas ajenas fuera (N9.594), discografía y biografía de los artistas más escuchados primero
-(N9.538; se ve tras otra carga de artistas) y reseñas con el nombre corto del artista (N9.81-F2-17). Al acabar la relectura: `modo=recalcular` con el código nuevo y mirar `docs/validacion.md`.
-Fuera del catálogo desde el 23-dic: EP que su propia reseña llama así (14) y recopilatorios, maquetas y bandas sonoras que MusicBrainz no conoce (37, `titulo_recopilatorio`); y 25 discos que salían dos veces, unidos (`consolidar._misma_salida`).
-**Tarde del 23-dic (mensaje 515: seguir solo; el usuario no mira el móvil):** borradas 15.362 fotos sin uso de `datos` y comprobado en vivo; acceso a idioma y tema desde Filtros (N9.605); comparación con lo que existe hoy, terminada (N9.600); `validar.py`, `enriquecer.py` y `recoger.py` partidos por temas (`scraper/validar/`, `servicios/` y `recogida/`, N9.599; en las pruebas de validar se cambia una función con `en_validar`). Copias de revista a 600 px: 251 de 479; las demás, cuando Bandcamp y Americana Highways dejen (contestan 403: se para, no se insiste). Discos de «Various Artists» con género prestado y «Suno AI», fuera en el próximo recálculo (N9.609).
 **Mensaje 506 (23-dic)**: el usuario vio en su móvil recarga con parpadeo, portadas borrosas, huecos, un recuadro y discos del artista mezclados. Las pruebas no lo miraban: ahora sí (`recarga.spec.cjs`, N9.595; huecos N9.111; portadas que faltan o son pequeñas N9.596).
-**Publicada el 23-dic a las 07:36 UTC** con permiso del usuario (`aceptar_menos`, una vez). Desde el mensaje 505 un año futuro que baja solo avisa; los años ya llegados siguen parando la publicación.
+Desde el mensaje 505 un año futuro que baja solo avisa; los años ya llegados siguen parando la publicación. `aceptar_menos` se usó una vez, con permiso: no repetir.
 Un «1 de enero» de MusicBrainz suele significar «este año» (N9.593): no fiarse de esa fecha.
 Trampa: la carga instala las librerías después de traer el código de `main`; antes usaba la lista vieja de `datos` y se caía con una librería nueva.
 Decidido y medido: los datos siguen en ficheros por pantalla (N9.507, `docs/arquitectura.md`). Las dos cuentas de peticiones cumplidas ya son una (N9.103-7.10).
@@ -49,7 +49,7 @@ Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida 
 - Estados de ánimo, fuera: solo el 1,4 % de los discos los traía (29-nov).
 - La web la valora Claude contra los requisitos; las capturas son informativas.
 - Sin servidor por ahora: no quiere crear una cuenta sin garantía de coste (21-dic). No volver a pedirla.
-- Ninguna actualización de datos arranca sola hasta que la web esté terminada (mensaje 484): fuera la semanal (19-dic), la reanudación diaria y las portadas del día (22-dic). Se reponen en N9.562. No lanzar cargas largas sin avisar.
+- Los datos se actualizan solos desde el 24-dic (mensaje 561): discos nuevos los sábados, reanudación y portadas cada día. No lanzar cargas largas sin avisar.
 - Documentos: quedarse solo con los que valen y se usan; mover o borrar el resto (22-dic).
 - El robot se identifica con la dirección del repositorio, nunca con un correo. La biografía, por la API de Wikipedia.
 - R&B y vaporwave se quedan como están hasta que decida (N9.425).
@@ -57,14 +57,14 @@ Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida 
 ## Webs bloqueadas o prohibidas: no intentar saltarlo
 - Con comprobación anti-robots: AOTY, Rate Your Music, AllMusic y la lista anual de Paste. Metacritic deja leer sus listas de novedades.
 - Estuvieron cortadas y en la última carga figuran bien: Louder Than War (captcha, 29-nov), Americana UK (4-dic), Heavy Harmonies y Rush On Rock.
-  La carga usó páginas ya guardadas, así que sin comprobar en directo.
-- Piden verificación al leer sus titulares (22-dic; se paró ahí): Metal Planet, Maximum Volume, The Punk Site, Blues Matters, Spectrum Culture, God Is in the TV,
+  Con páginas ya guardadas, sin comprobar en directo.
+- Piden verificación al leer sus titulares (22-dic; se paró ahí): Metal Planet, The Punk Site, Blues Matters, Spectrum Culture, God Is in the TV,
   Spill, The Progressive Aspect y Angry Metal Guy (esta se sigue leyendo por su feed).
 - Prohibidas por robots.txt: ReGen Magazine (desde el 21-dic), Sleaze Roxx, Rock and Blues Muse y song.link, que además cerró su acceso gratuito.
 - Apagadas porque no daban discos: Holler (parada), Country Universe, Bluegrass Today, Blabbermouth, Punk Rock Theory y Folk and Tumble (dominio suspendido).
 - Fallan en cada carga: PopMatters (406) y Beats Per Minute (0 discos); su lista anual da 404.
 - iTunes respondió 403 (quitado el 22-dic) y Wikidata 429 al ir deprisa. Tidal bloquea que se compruebe su búsqueda.
-- No se usan: Spotify (su API útil pide cuenta de pago), los filtros de New Music Tracker (robots.txt), y ReccoBeats (catálogo hasta 2024). De Wikimedia Commons, solo logotipos de sellos (N9.644).
+- No se usan: Spotify (su API útil pide cuenta de pago), los filtros de New Music Tracker (robots.txt), y ReccoBeats (catálogo hasta 2024). De Wikimedia Commons, solo logotipos de sellos.
 
 ## Trampas de los datos
 - Una carga «en verde» no dice que cada revista haya traído algo: mirar en su registro la línea de cada fuente y `frescura_fuente` (23-dic: Pause & Play cambió de página el 13-nov y salía «ok»; Bandcamp Daily solo descansa en Navidad).

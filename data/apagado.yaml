@@ -1,0 +1,22 @@
+# N9.660: todo lo que está apagado porque falló, bloqueó o no daba discos. Nada se apaga y se olvida: aquí está qué contestó, por qué y cuándo hay que decidir otra vez.
+# `apagados_revisados` (validar) falla si una fuente apagada no está aquí o si pasó su fecha de `revisar`. Revisar es mirar si algo ha cambiado (su robots.txt, si publica
+# otra vez, si el error era nuestro) y poner fecha nueva o encenderla. A una web que pide verificación o lo prohíbe no se la vuelve a llamar por programa sin permiso del usuario.
+# respuesta = lo que contestó, tal cual; causa = lo que se sabe («sin saber» también vale); `fuente` = id de data/fuentes.yaml.
+apagado:
+- {fuente: holler, fecha: 2026-12-13, revisar: 2027-03-13, respuesta: "sin entradas nuevas desde el 11-nov-2025", causa: la revista dejó de publicar}
+- {fuente: popmatters, fecha: 2026-12-22, revisar: 2027-01-22, respuesta: HTTP 406 en robots.txt, causa: su servidor rechaza nuestro programa}
+- {fuente: countryuniverse, fecha: 2026-11-22, revisar: 2027-02-22, respuesta: 0 discos en 5 meses, causa: no titula sobre discos}
+- {fuente: bluegrasstoday, fecha: 2026-11-22, revisar: 2027-02-22, respuesta: 0 discos en 5 meses, causa: no titula sobre discos}
+- {fuente: sleazeroxx, fecha: 2026-11-21, revisar: 2027-02-21, respuesta: robots.txt no lo permite, causa: decisión de la web}
+- {fuente: metalplanet, fecha: 2026-12-24, revisar: 2027-01-24, respuesta: página de verificación el 22-dic y HTTP 403 el 24-dic, causa: bloquea a los programas}
+- {fuente: rockandbluesmuse, fecha: 2026-11-21, revisar: 2027-02-21, respuesta: robots.txt no lo permite, causa: decisión de la web}
+- {fuente: regen, fecha: 2026-12-22, revisar: 2027-03-22, respuesta: robots.txt no lo permite, causa: decisión de la web}
+- {fuente: blabbermouth, fecha: 2026-12-13, revisar: 2027-03-13, respuesta: "30 noticias, ningún disco con título", causa: su lista no pagina ni anuncia discos}
+- {fuente: punkrocktheory, fecha: 2026-11-22, revisar: 2027-02-22, respuesta: "40 titulares, ningún álbum", causa: solo publica sencillos y vídeos}
+- {fuente: paste_mejores, fecha: 2026-12-12, revisar: 2027-01-12, respuesta: "cf-mitigated: challenge", causa: pide verificación}
+- {fuente: bpm_mejores, fecha: 2026-12-22, revisar: 2027-06-22, respuesta: la dirección es otra web, causa: cambió de dueño}
+- {fuente: beatsperminute, fecha: 2026-12-22, revisar: 2027-06-22, respuesta: la dirección es otra web, causa: cambió de dueño}
+- {fuente: folkandtumble, fecha: 2026-12-12, revisar: 2027-03-12, respuesta: 302 a «cuenta suspendida», causa: el dominio no está pagado}
+- {id: bandcamp_fotos, fecha: 2026-12-24, revisar: 2027-01-24, respuesta: página de verificación tras 127 fotos, causa: demasiadas seguidas, donde: data/sellos.yaml (max_fotos)}
+- {id: discogs_copia, fecha: 2026-12-24, revisar: 2027-01-24, respuesta: HTTP 403 en robots.txt desde GitHub el 22 y el 24-dic, causa: bloquea a las máquinas de GitHub; desde otra contesta bien pero no sería automático y el usuario no lo quiere (24-dic), donde: data/volcados.yaml (discogs)}
+- {id: itunes, fecha: 2026-12-22, revisar: 2027-01-22, respuesta: HTTP 403 dos veces, causa: sin saber, donde: quitado del código}

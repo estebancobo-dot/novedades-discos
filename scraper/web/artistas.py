@@ -56,7 +56,12 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
         fans = de_dz.get("fans") or 0
         if dz and fans >= (a.get("dz") or {}).get("fans", 0):
             a["dz"] = {"id": dz, "fans": fans, **({"foto": de_dz["foto"]} if "foto" in de_dz else {})}
-    clave_de = {m: k for k, g in grupos.items() for m in g["artistas"]}
+    # N9.658: quien firma con dos nombres (Sturgill Simpson y Johnny Blue Skies) es siempre el que tiene más discos, no el que el fichero nombrase el último
+    clave_de: dict[str, str] = {}
+    for k in sorted(grupos):
+        for m, a in grupos[k]["artistas"].items():
+            if m not in clave_de or len(a["discos"]) > len(grupos[clave_de[m]]["artistas"][m]["discos"]):
+                clave_de[m] = k
     por_clave: dict[str, list[dict]] = {}
     for x in indice or []:
         k = clave_archivo(x["artista"])
@@ -76,7 +81,7 @@ def _paginas_artista(base: str, discos: list[dict], salida: list[dict], artistas
     for k, g in grupos.items():
         escritos = Counter(x["artista"] for x in por_clave.get(k) or [] if clave_archivo(x["artista"]) == k)
         if escritos:
-            g["nombre"] = min(escritos, key=lambda n: (-escritos[n], n.startswith("("), n != g["nombre"]))
+            g["nombre"] = min(escritos, key=lambda n: (-escritos[n], n.startswith("("), n))
     for k, xs in por_clave.items():                 # artistas sin ficha de MusicBrainz: solo con sus discos
         grupos.setdefault(k, {"nombre": xs[0]["artista"], "artistas": {}})
     for k, g in grupos.items():

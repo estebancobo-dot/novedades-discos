@@ -421,3 +421,25 @@ def test_el_sencillo_que_un_calendario_anuncia_como_disco_no_entra():
     # confirmado por alguien, de otra época o de otro artista: se queda
     for cambio in ({"mbid": "y"}, {"resenas": [{"nota": 8}]}, {"pistas": 9}, {"fuentes": [{"id": "a"}, {"id": "b"}]}, {"fecha": "2026-02-28"}, {"artista": "Otro"}):
         assert canciones_sueltas([album, {**suelto, **cambio}], cfg) == set(), cambio
+
+
+def test_el_artista_mal_escrito_en_una_fuente_no_hace_otro_disco():
+    """N9.656: 20 discos salían dos veces el 24-dic porque una revista escribió mal el nombre."""
+    bueno = disco("b", "Hooveriii", "Manhunter", "2025-05-16", mbid="m1", fuentes=2)
+    for mal in (disco("x", "Hoverii", "Manhunter", "2025-05-20"), disco("x", "HOOVER III", "Manhunter", "2025-05-16")):
+        r, n = unir_duplicados([bueno, mal])
+        assert [d["artista"] for d in r] == ["Hooveriii"] and n == 1
+    largo = disco("l", "Eximperituserqethhzebib", "Meritoriousness of Equanimity", "2026-01-30", mbid="m2")
+    assert len(unir_duplicados([largo, disco("c", "Eximperitus", "Meritoriousness of Equanimity", "2026-01-30")])[0]) == 1
+    # no se unen: otra semana, otro nombre, dos fichas de MusicBrainz, dos volúmenes
+    for otro in (disco("x", "Hoverii", "Manhunter", "2025-07-16"), disco("x", "Harriet", "Manhunter", "2025-05-16"), disco("x", "Hoverii", "Manhunter", "2025-05-16", mbid="m9"),
+                 disco("x", "Hoverii", "Manhunter 2", "2025-05-16")):
+        assert len(unir_duplicados([bueno, otro])[0]) == 2, otro
+
+
+def test_un_disco_del_que_una_lista_solo_da_el_ano_se_une_al_que_ya_estaba():
+    """N9.665: 1 de enero «por una lista» no es una fecha con la que comparar, y manda la otra."""
+    a = {"id": "a", "artista": "Robert Plant", "titulo": "Saving Grace", "fecha": "2025-01-01", "fecha_exacta": False, "fecha_origen": "lista", "fuentes": [{"id": "l", "rol": "lista_anual"}]}
+    b = {"id": "b", "artista": "Robert Plant", "titulo": "Saving Grace", "fecha": "2025-09-26", "fecha_exacta": False, "fecha_origen": "reseña", "fuentes": [{"id": "r", "rol": "resena"}]}
+    (d,), n = unir_duplicados([a, b])
+    assert (n, d["fecha"], d["fecha_exacta"], d["fecha_origen"]) == (1, "2025-09-26", False, "reseña")

@@ -132,3 +132,14 @@ def test_lo_mas_nuevo_avisa_si_la_pagina_parece_cambiada():
     assert lo_mas_nuevo({"rol": "listado", "frescura_dias": 40}, res(dt.date(2026, 12, 1)), hoy) == "lo más nuevo: 2026-12-01"
     assert lo_mas_nuevo({"rol": "noticia"}, res(futuro), hoy) == "nada ya salido · ¿ha cambiado? Inicio"
     assert lo_mas_nuevo(f, res(muestra=""), hoy) == "" == lo_mas_nuevo({"rol": "lista_anual"}, res(hoy), hoy)
+
+
+def test_una_lectura_con_aviso_vale_unas_horas_y_no_mas(tmp_path):
+    """N9.655: al reanudar una carga cortada se volvía a leer entera la fuente que había dado un aviso."""
+    guardar_lectura(str(tmp_path), ResultadoFuente("f", "aviso", aviso="1 consulta sin respuesta", items=[Item("f", "A", "T")]), "h")
+    assert cargar_lectura(str(tmp_path), "f", "h", 30, 6).aviso and cargar_lectura(str(tmp_path), "f", "h", 30) is None
+    p = tmp_path / "f.json"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    d["leida"] = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=7)).isoformat()
+    p.write_text(json.dumps(d), encoding="utf-8")
+    assert cargar_lectura(str(tmp_path), "f", "h", 30, 6) is None

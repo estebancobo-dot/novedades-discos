@@ -8,6 +8,7 @@ import requests
 import scraper.artistas as A
 from scraper import artistas_ficha
 from scraper.config import cargar_config
+from tests.red_falsa import Red as RedFalsa
 
 MBID = "11111111-1111-1111-1111-111111111111"
 FICHA = {"name": "Banda", "country": "US", "area": {"name": "US", "iso-3166-1-codes": ["US"]}, "begin-area": {"name": "Austin"},
@@ -15,31 +16,18 @@ FICHA = {"name": "Banda", "country": "US", "area": {"name": "US", "iso-3166-1-co
 RGS = {"release-groups": [{"id": "rg1", "title": "Uno", "first-release-date": "2020-05-01", "primary-type": "Album"}]}
 
 
-class R:
-    def __init__(self, estado=200, cuerpo=None, cab=None):
-        self.status_code, self.headers, self.url = estado, cab or {}, "https://x/"
-        self.text = json.dumps(cuerpo) if cuerpo is not None else ""
-        self.encoding = self.apparent_encoding = "utf-8"
+def R(estado=200, cuerpo=None, cab=None):
+    return estado, "" if cuerpo is None else json.dumps(cuerpo), cab or {}
 
 
-class Red:
-    """Sesión falsa: `rutas` = función (metodo, url, cuerpo) → R o excepción."""
-    def __init__(self, f):
-        self.f, self.llamadas = f, []
+class Red(RedFalsa):
+    """`f` = función (metodo, url, cuerpo) → R o excepción."""
+    def __init__(self, nav, f):
+        super().__init__(nav, lambda p: f(p.method, p.url, json.loads(p.body) if p.method == "POST" and "sparql" not in p.url else None))
 
-    def get(self, url, **kw):
-        self.llamadas.append(("GET", url))
-        return self._r(self.f("GET", url, None))
-
-    def post(self, url, data=None, **kw):
-        self.llamadas.append(("POST", url))
-        return self._r(self.f("POST", url, None if "sparql" in url else json.loads(data)))
-
-    @staticmethod
-    def _r(x):
-        if isinstance(x, Exception):
-            raise x
-        return x
+    @property
+    def llamadas(self):
+        return [(p.method, p.url) for p in self.enviadas]
 
 
 def red_normal(metodo, url, cuerpo):
@@ -76,8 +64,7 @@ def entorno(tmp_path, monkeypatch):
 
     def crear(config, raiz):
         n = original(config, raiz)
-        n.sesion = Red(entorno.f)
-        sesiones.append(n.sesion)
+        sesiones.append(Red(n, entorno.f))
         return n
     monkeypatch.setattr(A, "Navegador", crear)
     entorno.f, entorno.sesiones, entorno.dir = red_normal, sesiones, d

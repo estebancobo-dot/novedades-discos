@@ -1092,6 +1092,13 @@ requisitos:
   capa: procesos
   comprobaciones:
   - cache_fuera_de_git
+- id: P44
+  general: true
+  texto: 'Lo que falla se investiga: nada se apaga y se olvida; cada cosa apagada dice qué contestó, por qué y cuándo se vuelve a mirar'
+  origen: data/peticiones.yaml (Q276, mensaje 587)
+  capa: procesos
+  comprobaciones:
+  - apagados_revisados
 - id: P9
   general: true
   texto: 'Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo'
@@ -1979,6 +1986,11 @@ requisitos:
   origen: data/tareas.yaml (N9.103-7.3, F2-31)
   capa: fuentes
   comprobaciones: [fuente_apagada_con_nota]
+- id: R58
+  texto: Los discos de las listas de lo mejor de 2025 en adelante están en la web aunque sean de otro género; fuera solo quedan los apartados por una regla (EP, reedición, otro idioma, otro año)
+  origen: data/peticiones.yaml (Q284, mensaje 597)
+  capa: descubrimiento
+  comprobaciones: [discos_de_las_listas]
 - id: R53
   texto: Los discos están clasificados con la versión actual de las reglas y la caché sirve el mínimo de peticiones
   origen: data/tareas.yaml (N9.103-7.3, N9.99)

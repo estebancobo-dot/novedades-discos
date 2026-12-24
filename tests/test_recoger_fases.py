@@ -10,6 +10,7 @@ import pytest
 
 from scraper import datos_io, recoger
 from scraper.lectores import Item, ResultadoFuente
+from scraper.recogida import disco as reglas_disco
 
 HOY = dt.date(2026, 12, 23)
 D = dt.date
@@ -122,6 +123,18 @@ def test_descubrir_en_las_listas_se_puede_apagar_y_no_mira_otros_anos():
     solo = lambda anio, **k: len(agrupar(it(fuente="la", anio=anio), fuentes=ANUAL, **k).discos)
     assert [solo(2025), solo(2026), solo(2027), solo(2028)] == [0, 1, 1, 0]
     assert solo(2026, rec={"descubrir_en_listas_anuales": False}) == 0
+
+
+def test_lo_que_sale_en_una_lista_de_lo_mejor_entra_de_cualquier_genero_y_con_su_ano(monkeypatch):
+    """N9.665 (mensaje 597)."""
+    uno = lambda **k: agrupar(it(fuente="la", anio=2026, fecha=None, extra="Big techno beats"), fuentes=ANUAL, **k).discos[0]
+    d = uno()
+    assert (d["elegido"], d["anio_lista"]) == (True, 2026) and uno(rec={"listas_de_cualquier_genero": False})["elegido"] is False
+    assert agrupar(it(), fuentes=ANUAL).discos[0]["elegido"] is False
+    fecha = lambda d: [(x["fecha"], x["fecha_exacta"], x["fecha_origen"]) for x in reglas([d], monkeypatch=monkeypatch, fuentes=ANUAL).salida]
+    base = {"mb": None, "mb_artistas": [], "fecha_fuente": None}
+    assert fecha({**d, **base, "fecha_pub": D(2026, 12, 4)}) == [("2026-01-01", False, "lista")]          # el día en que se publicó la lista no es el del disco
+    assert fecha({**d, **base, "fecha_pub": None, "mb": {"primera_fecha": "2026-05-08"}}) == [("2026-05-08", True, "musicbrainz")]
 
 
 # ------------------------------------------------------------------ reglas: fecha definitiva y descartes con MusicBrainz
@@ -393,10 +406,10 @@ def test_los_discos_salen_del_mas_nuevo_al_mas_viejo_y_los_descartes_por_motivo(
 def test_el_estado_apunta_consultas_bloqueos_y_menciones(escribir):
     r = escribir([], mb=MB(), bc=SimpleNamespace(abiertas=3, bloqueado="429"), menciones=[1, 2, 3], sin_pareja=1, men_fuente={"z": {"total": 1}, "a": {"total": 2}})
     assert r.estado == {"fecha": "2026-12-23", "fuentes": {}, "hosts_caidos": {"h": 1}, "hosts_bloqueados": {"b": "403"}, "peticiones": 7, "bandcamp": {"paginas": 3, "bloqueado": "429"},
-                        "musicbrainz": {"consultas": 10, "llamadas_reales": 4, "desde_cache": 5, "bloqueado": None, "desde_volcado": 1, "segundos_fase": 13, "segundos_por_llamada": 1.5, "hilos": 2},
+                        "musicbrainz": {"consultas": 10, "llamadas_reales": 4, "desde_cache": 5, "bloqueado": None, "desde_volcado": 1, "desde_copia": 0, "segundos_fase": 13, "segundos_por_llamada": 1.5, "hilos": 2},
                         "menciones": {"total": 3, "sin_pareja": 1, "emparejadas": 2, "por_fuente": {"a": {"total": 2}, "z": {"total": 1}}}}
     r = escribir([])
-    assert r.estado["musicbrainz"] == {"consultas": 0, "llamadas_reales": 0, "desde_cache": 0, "bloqueado": None, "desde_volcado": 0, "segundos_fase": 13, "segundos_por_llamada": 0, "hilos": 2}
+    assert r.estado["musicbrainz"] == {"consultas": 0, "llamadas_reales": 0, "desde_cache": 0, "bloqueado": None, "desde_volcado": 0, "desde_copia": 0, "segundos_fase": 13, "segundos_por_llamada": 0, "hilos": 2}
     assert r.estado["bandcamp"] == {"paginas": 0, "bloqueado": None}
 
 
@@ -529,10 +542,10 @@ def test_emparejar_por_nombre_y_por_identificador(enriquecer):
 
 def test_con_que_ajustes_se_abren_musicbrainz_y_bandcamp(enriquecer, tmp_path):
     enriquecer(enr={"bandcamp": {"activo": True}})
-    assert MBFalso.creado.args == ("nav", str(tmp_path / "mb.json"), 0.86, 10, 0, 1, None, 0, True) and BCFalso.creado.args == ("nav", str(tmp_path / "bc.json"), 500, 0.86, 30)
+    assert MBFalso.creado.args == ("nav", str(tmp_path / "mb.json"), 0.86, 10, 0, 1, None, 0, True, None, None) and BCFalso.creado.args == ("nav", str(tmp_path / "bc.json"), 500, 0.86, 30)
     rec = {"dias_reintento_musicbrainz": 1, "dispersion_reintento_musicbrainz": 2, "factor_reintento_musicbrainz_max": 3, "max_llamadas_musicbrainz": 4, "escalonar_no_encontrado_tras_volcado": False}
     c = enriquecer(enr={"bandcamp": {"activo": True, "max_paginas_por_ejecucion": 5, "reintento_error_dias": 6}}, rec=rec, reg={"similitud_minima": 0.9})
-    assert MBFalso.creado.args[2:] == (0.9, 1, 2, 3, None, 4, False) and BCFalso.creado.args[2:] == (5, 0.9, 6) and c.vaciadores[-2:] == [c.mb.guardar, c.bc.guardar]
+    assert MBFalso.creado.args[2:] == (0.9, 1, 2, 3, None, 4, False, None, None) and BCFalso.creado.args[2:] == (5, 0.9, 6) and c.vaciadores[-2:] == [c.mb.guardar, c.bc.guardar]
     apagado = enriquecer(cand(), enr={"musicbrainz": False, "bandcamp": {"activo": False}})
     assert (apagado.mb, apagado.bc) == (None, None) and apagado.discos[0]["mb"] is None and apagado.discos[0]["mb_artistas"] == []
     sin = enriquecer(cand(), args=["--sin-mb", "--sin-bandcamp"], enr={"bandcamp": {"activo": True}})
@@ -602,7 +615,7 @@ def test_guardar_y_avisar_mientras_empareja(enriquecer, capsys, monkeypatch):
     monkeypatch.setattr(recoger, "alarma_repetidas", lambda mb, **k: f"aviso {k}")
     c = enriquecer(*[cand(str(i)) for i in range(5)], rec={"log_cada_discos": 2, "guardar_mb_cada_seg": 0, "alarma_repetidas": {"pct": 5}})
     salida = capsys.readouterr().out
-    assert "MusicBrainz 2/5 · consultas 0 (red 2, caché 0, volcado 0, ya guardados 0) · 1.5 s por llamada con 1 hilos · Bandcamp 0 páginas" in salida and "MusicBrainz 4/5" in salida
+    assert "MusicBrainz 2/5 · consultas 0 (red 2, caché 0, volcado 0, copia completa 0, ya guardados 0) · 1.5 s por llamada con 1 hilos · Bandcamp 0 páginas" in salida and "MusicBrainz 4/5" in salida
     assert salida.count("::warning title=Carga pidiendo lo que ya tiene::aviso {'pct': 5}") == 1 and "MusicBrainz 3/5" not in salida
     assert c.mb.guardados == 3                                          # al 2, al 4 y al acabar
     assert enriquecer(*[cand(str(i)) for i in range(5)], rec={"log_cada_discos": 2}).mb.guardados == 1          # cada 2 minutos, no cada vez
@@ -694,3 +707,32 @@ def test_las_fases_van_en_orden_y_el_codigo_es_el_de_la_ultima(monkeypatch):
     for n in nombres:
         monkeypatch.setattr(recoger, "fase_" + n, lambda c, n=n: orden.append((n, id(c))) or 7)
     assert recoger.main() == 7 and [n for n, _ in orden] == list(nombres) and len({i for _, i in orden}) == 1
+
+
+def test_un_disco_que_ya_esta_se_juzga_con_todo_lo_que_se_sabe(monkeypatch):
+    """N9.654: el 24-dic, 106 discos publicados salían a la vez como rechazados porque la carga corta solo miraba lo leído ese día."""
+    revista, radar = [{"id": "klof"}], [{"id": "radar_listenbrainz"}]
+    guardado = lambda t, **k: {"id": reglas_disco._slug(f"ruby hollow|{t.lower()}"), "artista": "Ruby Hollow", "titulo": t, "fecha": "2026-10-02", "fecha_exacta": True,
+                               "fecha_origen": "musicbrainz", "fuentes": revista, "resenas": [], **k}
+    previos = {g["id"]: g for g in (guardado("Con Fecha"), guardado("De Revista"), guardado("Recopila", fuentes=radar), guardado("Recopila Bien"),
+                                    guardado("Corto"), guardado("Largo", pistas=11), guardado("Otro Genero"))}
+    d = lambda t, **k: disco(titulo=t, artista="ruby hollow", **k) | {"clave": f"ruby hollow|{t.lower()}"}
+    comp = {"primera_fecha": "2026-10-02", "tipo": "Album", "tipos_secundarios": ["Compilation"]}
+    lote = lambda: [d("Con Fecha", fuente=None), d("Otro Genero", ajeno="según MusicBrainz: jazz"), d("Recopila", mb=dict(comp)), d("Recopila Bien", mb=dict(comp)),
+                    d("Corto", pistas=4), d("Largo", mb={"tipo": "EP"}, pistas=11), d("Nuevo", fuente=None)]
+    c = reglas(lote(), {"pistas_max_ep": 6}, monkeypatch, {"candidato": previos}, fusionar=True)
+    assert {s["titulo"]: s["fecha"] for s in c.salida} == {"Con Fecha": "2026-10-02", "Otro Genero": "2026-11-06"}      # sin fecha hoy: la que ya se sabía
+    assert sorted(x["titulo"] for x in c.descartados) == ["Corto", "Nuevo", "Recopila"]             # los que se quedan no salen como rechazados
+    assert c.fuera == {reglas_disco._slug("ruby hollow|corto"), reglas_disco._slug("ruby hollow|recopila")}
+    ids = {x["id"] for x in reglas_disco._fusionar(c.salida, previos, D(2026, 1, 1), HOY, fuera=c.fuera)}
+    assert ids == set(previos) - c.fuera
+    c = reglas(lote(), {"pistas_max_ep": 6}, monkeypatch, {"candidato": previos})                     # una carga desde cero sí decide sola
+    assert len(c.descartados) == 7 and not c.fuera and not c.salida
+
+
+@pytest.mark.parametrize("motivo, previo, sale", [
+    ("EP según MusicBrainz", {"tipo_verificado": True, "pistas": 5}, True), ("EP según MusicBrainz", {"resenas": [1, 2], "pistas": 5}, False),
+    ("EP (según la fuente)", {"tipo_verificado": True, "pistas": 5}, False), ("EP (según la fuente)", {}, True), ("probable EP (5 pistas)", {"pistas": 12}, False),
+    ("idioma fra", {}, False), ("no es nuevo: MusicBrainz lo fecha el 2001", {}, False)])
+def test_que_hace_salir_a_un_disco_que_ya_estaba(motivo, previo, sale):
+    assert reglas_disco.sale_del_catalogo(motivo, previo) is sale

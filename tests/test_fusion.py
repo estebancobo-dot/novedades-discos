@@ -125,3 +125,10 @@ def test_cuando_los_dos_traen_datos_se_suman_los_dos():
     (dict(fecha="2025-01-01", fecha_exacta=False, fecha_origen="musicbrainz"), 0), (dict(fecha="2025-01-01", fecha_exacta=True, fecha_origen="fuente"), 2), (dict(fecha=None), 1)])
 def test_cuanto_se_fia_de_cada_fecha(d, seguridad):
     assert fusion.seguridad_fecha(d) == seguridad
+
+
+def test_el_dia_de_una_lista_de_fin_de_ano_no_es_la_fecha_del_disco():
+    lista = {"id": "l", "rol": "lista_anual"}
+    v = {"fecha": "2025-12-04", "fecha_exacta": False, "fecha_origen": "reseña", "fuentes": [lista]}
+    n = {"fecha": "2025-01-01", "fecha_exacta": False, "fecha_origen": "lista", "fuentes": [lista]}
+    assert fusion.conviene_fecha_nueva(n, v, dt.date(2026, 12, 24)) and not fusion.conviene_fecha_nueva(n, {**v, "resenas": [{"fuente": "x"}]}, dt.date(2026, 12, 24))

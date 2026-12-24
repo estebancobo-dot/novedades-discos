@@ -200,12 +200,19 @@ function barraPeriodos(extra = "") {
 function conectarPeriodos(main) {
   main.querySelector(".periodos").onclick = e => {
     const b = e.target.closest("button[data-periodo]"); if (!b) return;
+    for (const x of b.parentNode.querySelectorAll("[data-periodo]")) x.setAttribute("aria-pressed", x === b);      // se marca al tocar, aunque sus discos tarden
     pasoFiltro(); if (b.dataset.periodo === "listas") Object.assign(estado, sinFiltros(), fechasRecientes(), { familia: estado.familia });      // los demás filtros son de discos, no de listas
     estado.periodo = b.dataset.periodo; mostrar();
   };
 }
+// las primeras fotos de «Lo mejor» y de una pantalla de listas, para fotosAntes()
+function primerasDeMejor() {
+  if (enListas()) { const k = `${estado.anio}-${estado.lista || claveSuma()}`, l = LISTAS.get(k); return (l?.d || []).map(d => POR_ID[d[2]]).filter(d => d?.portada).slice(0, 3).map(d => [d, estado.lista ? tamanosVista() : TAMANOS]); }
+  if (VISTA === "tabla") return [];
+  return ordenRanking(DATOS.discos.filter(d => pasa(d))).orden.slice(0, 2).map((d, i) => [d, i || VISTA !== "rejilla" ? tamanosVista() : TAMANOS_HEROE]);
+}
 // Lo mejor del año, de un mes o de la semana (F1, F3): por puntos (nota ponderada, listas, reseñas, fuentes).
-function pintarRanking(lista, main) {
+function ordenRanking(lista) {
   const max = DATOS.ranking_max || { anio: 100, mes: 50, semana: 20 };
   const cuentan = lista.filter(d => d.fecha <= HOY && (d.n_resenas || d.listas?.length));        // un lunes, o el día 1, lo nuevo aún no tiene reseñas: se abre el último mes o semana que sí
   const meses = [...new Set(cuentan.map(d => d.fecha.slice(0, 7)))].sort();
@@ -226,7 +233,10 @@ function pintarRanking(lista, main) {
   if (estado.unoPorArtista) {          // F6 (como RYM): solo el mejor disco de cada artista
     const vistos = new Set(); orden = orden.filter(d => { const k = norm(d.artista); if (vistos.has(k)) return false; vistos.add(k); return true; });
   }
-  orden = orden.slice(0, max[estado.periodo] || 50);
+  return { orden: orden.slice(0, max[estado.periodo] || 50), titulo, meses };
+}
+function pintarRanking(lista, main) {
+  let { orden, titulo, meses } = ordenRanking(lista);
   const puesto = new Map(orden.map((d, i) => [d, i + 1])), T = VISTA === "tabla" && orden.length ? tablaDiscos(orden, estado.tablaMejor || { campo: "puesto", dir: "asc" }, puesto) : null;
   if (T) orden = T.orden;
   const hasta = estado.tandas * DISCOS_POR_TANDA;      // como los demás listados: los 100 de golpe tardaban en salir el doble que cualquier otra pestaña
@@ -277,9 +287,16 @@ const claveLista = nombre => claveArtista(nombre).slice(0, 80);
 const claseLista = l => l.p ? "premios" : l.c ? "criticos" : l.g ? "genero" : "general";
 function pedirLista(k) {
   const v = LISTAS.get(k); if (v && !v.then) return v;
-  if (!v && !FALLOS.has("listas-" + k)) LISTAS.set(k, pedirJSON(`data/listas/${k}.json`).then(x => { if (x.x) mezclarDiscos(x.x, true); LISTAS.set(k, x); }, () => { LISTAS.delete(k); anotarFallo("listas-" + k); })
-    .then(() => { if (enListas()) conFoco(actualizar); }));
+  if (!v && !FALLOS.has("listas-" + k)) LISTAS.set(k, pedirJSON(`data/listas/${k}.json`).then(x => { if (x.x) mezclarDiscos(x.x, true); LISTAS.set(k, x); }, () => { LISTAS.delete(k); anotarFallo("listas-" + k); }));
   VISTAS.espera = true; return null;
+}
+// Lo que le falta por llegar a la pantalla de listas (el índice del año y la suma, o la lista abierta): una promesa, o null si ya está todo. Se espera con la pantalla de antes puesta y se pinta una sola vez (mensaje 597: se rehacía tres)
+const claveSuma = () => "suma" + (estado.familia === "todas" ? "" : "-" + estado.familia);
+function faltanListas() {
+  const anio = String(estado.anio), falta = k => { if (FALLOS.has("listas-" + k)) return null; pedirLista(k); const v = LISTAS.get(k); return v?.then ? v : null; };
+  if (!DATOS.mejores?.[anio]?.n_listas) return null;
+  if (estado.lista) return falta(`${anio}-${estado.lista}`);
+  return falta(anio) || (LISTAS.get(anio)?.s.includes(estado.familia) ? falta(`${anio}-${claveSuma()}`) : null);
 }
 const nombreFamilia = f => tx(DATOS.familias[f] || {}, "corto") || tx(DATOS.familias[f] || {}, "nombre");
 function tituloLista() {
@@ -303,15 +320,14 @@ function pintarListas(main) {
   const anio = String(estado.anio), fam = estado.familia, hay = DATOS.mejores?.[anio]?.n_listas, ind = hay ? pedirLista(anio) : null;
   const cab = `<section class="semana" data-seccion="listas"><h2 class="barra-lista"><span>${t("listas.titulo", { anio })}</span></h2>${barraPeriodos()}`;
   if (!ind) { main.innerHTML = cab + (hay ? FALLOS.has("listas-" + anio) ? htmlFallo() : `<p class="estado">${t("estado.cargando")}</p>` : `<p class="estado">${t("listas.sin", { anio })}</p>`) + "</section>"; conectarPeriodos(main); return; }
-  const claveSuma = "suma" + (fam === "todas" ? "" : "-" + fam);
-  const deClase = c => ind.l.filter(l => claseLista(l) === c), clases = CLASES_LISTA.filter(c => deClase(c).length), clase = fam === "todas" && clases.includes(estado.listaClase) ? estado.listaClase : "", suma = !clase && ind.s.includes(fam) ? pedirLista(`${anio}-${claveSuma}`) : null;
+  const deClase = c => ind.l.filter(l => claseLista(l) === c), clases = CLASES_LISTA.filter(c => deClase(c).length), clase = fam === "todas" && clases.includes(estado.listaClase) ? estado.listaClase : "", suma = !clase && ind.s.includes(fam) ? pedirLista(`${anio}-${claveSuma()}`) : null;
   const rejilla = ls => `<div class="listas-rejilla">${ls.map(fichaLista).join("")}</div>`, bloque = (clave, titulo, ls, todo) => !ls.length ? "" : `<section class="bloque" data-seccion="listas-${clave}"><h2><span>${esc(titulo)}</span>${todo}</h2>`;
   const boton = (c, txt, n) => `<button class="chip${clase === c ? " activo" : ""}" data-lista-clase="${c}" aria-pressed="${clase === c}">${esc(txt)} <span class="d-cuenta">${n}</span></button>`;
   let html = cab + `<p class="aviso">${t(fam === "todas" ? "listas.que_son" : "listas.que_son_familia", { n: ind.l.length, familia: nombreFamilia(fam) })}</p></section>`;
   if (fam === "todas") html += `<div class="chips listas-clases" role="group" aria-label="${esc(t("listas.clases"))}">${boton("", t("cab.todo"), ind.l.length)}${clases.map(c => boton(c, t("listas.clase." + c), deClase(c).length)).join("")}</div>`;
   if (!clase && ind.s.includes(fam)) {
     const con = suma ? suma.d.filter(d => d[2] && POR_ID[d[2]]) : [];
-    html += `<section class="semana" data-seccion="listas-suma"><h2><span>${t("listas.suma")}</span>${verTodo({ periodo: "listas", lista: claveSuma })}</h2>${!suma ? `<div class="rejilla carril">${huecosDisco(6)}</div>` : con.length >= 4 ? carril(con.slice(0, 12).map(d => tarjeta(POR_ID[d[2]], TAMANOS, enCuantas(d[3])))) : filasLista(suma.d.slice(0, 10))}</section>`;
+    html += `<section class="semana" data-seccion="listas-suma"><h2><span>${t("listas.suma")}</span>${verTodo({ periodo: "listas", lista: claveSuma() })}</h2>${!suma ? `<div class="rejilla carril">${huecosDisco(6)}</div>` : con.length >= 4 ? carril(con.slice(0, 12).map(d => tarjeta(POR_ID[d[2]], TAMANOS, enCuantas(d[3])))) : filasLista(suma.d.slice(0, 10))}</section>`;
   }
   if (fam !== "todas") { const ls = ind.l.filter(l => l.g === fam); html += ls.length ? bloque("genero", t("listas.solo_de", { familia: nombreFamilia(fam) }), ls, "") + rejilla(ls) + "</section>" : `<p class="aviso">${t("listas.sin_genero", { familia: nombreFamilia(fam), anio })}</p>`; }
   else if (clase) html += bloque(clase, t("listas.clase." + clase), deClase(clase), "") + rejilla(deClase(clase)) + "</section>";

@@ -265,11 +265,9 @@ def test_radar_divide_el_tramo_si_pasa_del_tope():
     assert len(filas) == 4 and TOPE == 500
 
 
-def test_captcha_de_siteground_es_un_bloqueo():
-    from scraper.config import cargar_config
-    from scraper.http import Navegador
-    from scraper.config import RAIZ
-    nav = Navegador(cargar_config(), RAIZ)
+def test_captcha_de_siteground_es_un_bloqueo(tmp_path):
+    from tests.red_falsa import navegador
+    nav = navegador(tmp_path)
     pagina = '<html><head><meta http-equiv="refresh" content="0;/.well-known/sgcaptcha/?r=%2Ffeed%2F"></meta></head></html>'
     assert nav.es_bloqueo(202, pagina, {})
 
@@ -286,6 +284,7 @@ def test_canciones_de_deezer_en_orden(tmp_path):
             {"id": 33, "title": "Tres", "duration": 90, "track_position": 1, "disk_number": 2}]})
 
     class Nav:
+        def registro_guardado(self, url): return None
         def get(self, url, acepta=None):
             assert url.startswith("https://api.deezer.com/album/42/tracks")
             return Resp()
@@ -525,6 +524,49 @@ def test_radar_deezer_recuerda_sin_novedades_y_no_pierde_los_que_si_tienen(tmp_p
     assert len(ll2) == len(ll1) - 3                      # sin las 2 búsquedas de id (ya guardados) ni el álbum de «Sin Disco»
 
 
+def test_radar_deezer_da_la_vuelta_a_todos_los_artistas(tmp_path, monkeypatch):
+    """N9.652: con más artistas que el tope se cortaba la lista por orden alfabético y de la K en adelante no se preguntaba nunca."""
+    nombres = [f"Artista {c}" for c in "abcdefghij"]
+    con = {"Artista j": [{"title": "Entre visitas", "record_type": "album", "release_date": "2025-03-01", "link": "x"}]}
+    rd, vistos, titulos, hoy = None, set(), [], dt.date(2026, 12, 5)
+    for semana in range(4):
+        res, _, rd = _radar_deezer_de_prueba(tmp_path, monkeypatch, nombres, con, {"max_artistas": 3, "ventana_entera": True, "_anio_ventana": 2025,
+                                                                                   "dias_entre_consultas": 5}, hoy + dt.timedelta(weeks=semana), previo=rd)
+        vistos |= set(rd["consultado"])
+        titulos += [i.titulo for i in res.items]
+    assert len(vistos) == 10 and titulos == ["Entre visitas"]      # salió antes del tramo de la carga corta, y entra igual
+
+
+def test_radar_deezer_no_confunde_a_dos_con_el_mismo_nombre(tmp_path, monkeypatch):
+    """N9.652: de los que se llaman igual se elige el que tiene un disco de los nuestros; si ninguno lo tiene, no entra nada suyo."""
+    import scraper.radar as radar
+    disco = lambda t, f: {"title": t, "record_type": "album", "release_date": f, "link": "x"}
+    p_d = tmp_path / "discos.json"
+    p_d.write_text(json.dumps([{"artista": a, "titulo": t, "fecha": "1987-01-01", "subgeneros": ["x"], "fuentes": [{"id": i}]} for a, t, i in
+                               (("Vorn", "Aurora", "klof"), ("Vorn", "Antiguo", "klof"), ("Under", "Malign", "klof"), ("Solo Radar", "Uno", "radar_listenbrainz"))]))
+    monkeypatch.setattr(radar, "artistas_de_interes", lambda c: (set(), {"vorn", "under", "solo radar"}))
+    monkeypatch.setattr(radar, "ruta", lambda p: str(p))
+    monkeypatch.setattr(radar.cache_almacen, "musicbrainz", lambda c: {})
+
+    def fn(u):
+        if "search/artist" in u:
+            return {"data": [{"id": i, "name": "VORN"} for i in (1, 2)] if "Vorn" in u else [{"id": 3, "name": "Under"}]}
+        return {"data": {"1": [disco("Checkmate", "2026-01-09")], "2": [disco("Aurora (Deluxe)", "2024-01-01"), disco("Nuevo", "2026-02-01"), disco("Nuevo (2026 Mix)", "2026-06-01"), disco("Antiguo", "2026-01-28")],
+                         "3": [disco("Frio Y Serio", "2025-03-21")]}[u.split("/artist/")[1].split("/")[0]]}
+    cfg = {"id": "radar_deezer", "hilos": 1, "solo_con_apoyo": True}
+    res = radar.leer_radar_deezer(Nav(fn), cfg, dt.date(2026, 12, 1), dt.date(2025, 1, 1), {"rutas": {"cache_radar_deezer": str(tmp_path / "rd.json"), "discos": str(p_d)}})
+    assert [(i.artista, i.titulo) for i in res.items] == [("Vorn", "Nuevo")] and "1 con el nombre de otro" in res.detalle
+    assert json.loads((tmp_path / "rd.json").read_text())["ids"] == {"vorn": 2, "under": 3}      # «Solo Radar» no lo nombra ninguna revista: no se pregunta
+
+
+def test_radar_deezer_reconoce_un_disco_que_ya_esta_con_otra_firma():
+    from scraper.radar import como_se_llama
+    firmas = {"something soft": [("2025-05-16", "M(h)aol")], "homegrown": [("2025-07-18", "Cole Quest")], "closer to the bone": [("2025-02-07", "Tommy Castro & the Painkillers")]}
+    quien = lambda t, f, a: como_se_llama(t, dt.date.fromisoformat(f), a, firmas)
+    assert quien("Something Soft", "2025-05-16", "Mhaol") == "M(h)aol" and quien("Closer To The Bone", "2025-02-07", "Tommy Castro") == "Tommy Castro & the Painkillers"
+    assert quien("Homegrown", "2025-07-18", "Darius Rucker") == "Darius Rucker" and quien("Something Soft", "2026-05-16", "Otro") == "Otro"      # una palabra sola, o un año después, es otro disco
+
+
 def test_radar_deezer_guarda_lo_preguntado_aunque_se_corte_y_aguanta_un_fichero_roto(tmp_path, monkeypatch):
     """N9.511: un bloqueo a mitad no pierde los números de artista ya averiguados, y un fichero a medias no deja la fuente rota."""
     import scraper.radar as radar
@@ -542,3 +584,10 @@ def test_radar_deezer_guarda_lo_preguntado_aunque_se_corte_y_aguanta_un_fichero_
     with pytest.raises(Bloqueado):
         radar.leer_radar_deezer(Nav(fn), {"id": "radar_deezer"}, dt.date(2026, 12, 1), config={"rutas": {"cache_radar_deezer": str(p_rd)}})
     assert json.loads(p_rd.read_text())["ids"] == {"ana": 5}
+
+
+def test_la_fecha_de_deezer_vale_siempre_si_solo_se_sabia_el_ano_por_una_lista():
+    from scraper.servicios import completar_con_deezer
+    ex = type("Ex", (), {"deezer_disco": lambda self, i: {"tipo": "album", "fecha": "2025-10-03"}})()
+    d = {"fecha": "2025-01-01", "fecha_exacta": False, "fecha_origen": "lista", "deezer": {"id": 1, "tipo": "album"}}
+    assert completar_con_deezer(d, ex, {}) and (d["fecha"], d["fecha_exacta"], d["fecha_origen"]) == ("2025-10-03", True, "deezer")

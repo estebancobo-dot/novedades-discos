@@ -82,3 +82,18 @@ def completar(nav, cfg: dict, indice: str) -> int:
     with escribir(indice, "wb") as f:                         # la última línea es el cierre: sin ella el índice se da por cortado
         f.write(gzip.compress("".join([*lineas[:-1], *filas, lineas[-1]]).encode(), 6))
     return len(filas)
+
+
+def main() -> int:
+    """¿Contesta hoy la web de descargas de Discogs? Dice cuál es el último fichero o qué ha respondido (N9.660; para la revisión de data/apagado.yaml)."""
+    from .config import RAIZ, cargar_config, cargar_yaml
+    from .http import Bloqueado, Navegador, Prohibido
+    try:
+        print(f"Discogs contesta. Último fichero: {ultimo(Navegador(cargar_config(), RAIZ), cargar_yaml('data/volcados.yaml')['discogs']['base'])}")
+    except (Bloqueado, Prohibido, ConnectionError) as e:
+        print(f"!! Discogs: {e}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

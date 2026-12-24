@@ -24,7 +24,7 @@ class WP:
         self.llamadas += 1
         q = dict(x.split("=") for x in url.split("?")[1].split("&"))
         despues = q["after"].replace("%3A", ":")
-        lote = [p for p in self.posts if p["date"] > despues]
+        lote = [p for p in self.posts if despues < p["date"] < q.get("before", "9999").replace("%3A", ":")]
         pp, pg = int(q["per_page"]), int(q["page"])
         if (pg - 1) * pp >= len(lote) and pg > 1:
             return SimpleNamespace(estado=400, texto="{}")
@@ -50,6 +50,19 @@ def test_indice_retomable_tras_el_tope_de_paginas():
     assert len(indice["posts"]) == 200
     actualizar_indice(wp, "https://rev", indice, HOY, 400)
     assert len(indice["posts"]) == 350
+
+
+def test_si_se_piden_anios_anteriores_se_lee_el_hueco_y_solo_una_vez():
+    """N9.658: con un índice ya hecho, un disco de 2024 no encontraba reseña: solo se leía hacia delante."""
+    wp = WP(500)                                   # del 1 al 11 de diciembre de 2025
+    indice = {"cursor": wp.posts[-1]["date"], "posts": [{"url": p["link"], "titular": "x", "fecha": p["date"][:10], "categorias": []} for p in wp.posts if p["date"] >= "2025-12-08"]}
+    desde = dt.date(2025, 11, 1)
+    actualizar_indice(wp, "https://rev", indice, HOY, 10, max_paginas=2, desde=desde)
+    assert "atras" in indice and len({p["url"] for p in indice["posts"]}) < 500      # se corta en el tope…
+    actualizar_indice(wp, "https://rev", indice, HOY, 10, desde=desde)
+    assert "atras" not in indice and len(indice["posts"]) == len({p["url"] for p in indice["posts"]}) == 500      # …y sigue por donde iba
+    wp.llamadas = 0
+    assert actualizar_indice(wp, "https://rev", indice, HOY, 10, desde=desde) == wp.llamadas == 1
 
 
 def test_lista_blanca_rechaza_noticias_que_nombran_artista_y_disco():

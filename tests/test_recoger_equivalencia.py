@@ -8,7 +8,8 @@ import os
 
 import yaml
 
-from tests.test_extremo_a_extremo import RAIZ, _ejecutar, _montar, _rss_fecha, _sembrar
+from tests.test_extremo_a_extremo import RAIZ, _ejecutar, _montar, _rss_fecha
+from tests.red_falsa import sembrar
 from scraper import datos_io  # noqa: F401  (comprueba que el contrato existe)
 from scraper import candidatos_io
 
@@ -24,7 +25,6 @@ def _montar_15(tmp):
     with open(os.path.join(RAIZ, "data/fuentes.yaml"), encoding="utf-8") as f:
         macros = yaml.safe_load(f)["macros"]
     fuentes = []
-    cache = os.path.join(tmp, "data/cache/http")
     for i in range(N_LISTAS):
         url = f"https://e2e.example/lista{i}"
         fuentes.append({"id": f"lista{i}", "nombre": f"Lista {i}", "familia": "country", "rol": "listado", "lector": "texto",
@@ -36,7 +36,7 @@ def _montar_15(tmp):
                   f"{f1} | Vieja Banda {i} | Clásicos {i} (Remastered) | Album",   # reedición
                   f"{dt.date(hoy.year - 2, 3, 1 + i)} | Pasado {i} | Ayer {i} | Album"]    # fuera de ventana
         lineas = [l.replace("Artista Uno " + str(i), "Artista Uno") for l in lineas]
-        _sembrar(cache, url, "<html><body>" + "".join(f"<p>{x}</p>" for x in lineas) + "</body></html>")
+        sembrar(tmp, url, "<html><body>" + "".join(f"<p>{x}</p>" for x in lineas) + "</body></html>")
     for j in range(N_RESENAS):
         url = f"https://e2e.example/feed{j}"
         fuentes.append({"id": f"rev{j}", "nombre": f"Revista {j}", "familia": "todas", "mixta": True, "rol": "resena", "lector": "rss",
@@ -48,7 +48,7 @@ def _montar_15(tmp):
 <category>Country</category><description>Notable. 7/10</description></item>
 <item><title>DJ Pulse {j} – Noche {j} review</title><link>https://e2e.example/r{j}c</link><pubDate>{_rss_fecha(f1)}</pubDate>
 <category>Techno</category><description>Ritmo. 6/10</description></item>"""
-        _sembrar(cache, url, f'<?xml version="1.0"?><rss><channel>{items}</channel></rss>')
+        sembrar(tmp, url, f'<?xml version="1.0"?><rss><channel>{items}</channel></rss>')
     fuentes.append({"id": "rota", "nombre": "Rota", "familia": "country", "rol": "listado", "lector": "texto",
                     "urls": ["https://e2e.example/lista0"], "patrones": ["(?P<artista>"]})
     assert len(fuentes) == 15

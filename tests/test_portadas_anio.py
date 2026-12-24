@@ -3,12 +3,12 @@ import datetime as dt
 import io
 import json
 
-from PIL import Image
+from PIL import Image, ImageCms
 
 from scraper import portadas_anio
 from scraper.config import cargar_config, codigo_web
 from scraper.http import Bloqueado, EstadoHTTP
-from scraper.portadas_anio import cola_del_anio, copiar, navegador
+from scraper.portadas_anio import cola_del_anio, copiar, copias, navegador
 
 A, B, C = ("a" * 8 + "-0000-0000-0000-" + x * 12 for x in "123")
 HOY = dt.date(2026, 12, 22)
@@ -52,6 +52,27 @@ def test_copia_dos_tamanos_no_agranda_y_no_repite(tmp_path):
     assert len(nav.pedidas) == 2
 
 
+def test_el_perfil_de_color_se_aplica_y_no_viaja_y_las_ya_copiadas_con_el_se_rehacen(tmp_path):
+    p3 = io.BytesIO()
+    perfil = ImageCms.ImageCmsProfile(ImageCms.createProfile("LAB")).tobytes()      # un perfil que no es del tipo de la foto (lo que pasaba con los de imprenta)
+    Image.new("RGB", (900, 900), "red").save(p3, "jpeg", icc_profile=perfil)
+    cmyk = io.BytesIO()
+    Image.new("CMYK", (900, 900), (0, 255, 255, 0)).save(cmyk, "jpeg", icc_profile=b"x" * 300_000)
+    for datos in (p3.getvalue(), cmyk.getvalue()):
+        pequena, grande, lado = copias(datos, (400, 800), 50)
+        assert lado == 800 and len(pequena) < 5000 and not Image.open(io.BytesIO(grande)).info.get("icc_profile")
+        r, g, b = Image.open(io.BytesIO(pequena)).convert("RGB").getpixel((200, 200))
+        assert r > 200 and g < 60 and b < 60
+    nav = Nav(lambda u: _foto(1200))
+    copiar(str(tmp_path), DISCOS, ["2025"], PC, nav, HOY)
+    mala = tmp_path / "p" / A[:2] / f"{A}-400.avif"
+    mala.write_bytes(mala.read_bytes() + b"0" * 500_000)
+    r = copiar(str(tmp_path), DISCOS, ["2025"], PC, nav, HOY)
+    assert r["hechas"] == 1 and A in nav.pedidas[-1] and mala.stat().st_size < PC["pequena_max_bytes"]
+    mala.write_bytes(mala.read_bytes() + b"0" * 500_000)          # 24-dic: quedó una en portadas-2026 porque su disco ya no está en la lista
+    assert copiar(str(tmp_path), [], ["2025"], PC, nav, HOY)["hechas"] == 1 and mala.stat().st_size < PC["pequena_max_bytes"]
+
+
 def test_un_bloqueo_para_y_un_404_se_apunta(tmp_path):
     nav = Nav(lambda u: EstadoHTTP("caa", 404) if B in u else Bloqueado("caa: HTTP 429"))
     muchos = DISCOS + [{"fecha": "2025-01-01", "portada": caa(f"{n:08d}-0000-0000-0000-000000000000")} for n in range(20)]
@@ -62,7 +83,7 @@ def test_un_bloqueo_para_y_un_404_se_apunta(tmp_path):
 
 def test_ritmo_y_429_los_cumple_el_modulo_comun():
     nav = navegador(cargar_config())
-    assert nav._intervalo("coverartarchive.org") >= 3 and nav.reintentos_429 == 0 and nav.robots
+    assert nav._intervalo("coverartarchive.org") >= 3 and nav.p["reintentos_429"] == 0 and nav.robots
 
 
 def test_guarda_el_color_medio_de_cada_portada(tmp_path):

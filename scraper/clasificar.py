@@ -415,7 +415,8 @@ def familias_de(subs: list[str], fam_fuentes: set[str], tax, regla: str = "si_no
     return fam_subs | set(fam_fuentes)
 
 
-def aplicar(d: dict, r: dict, fuentes: dict, tax: Taxonomia, familia_fuente: str, min_resenas_album: int) -> tuple[set[str], str | None]:
+def aplicar(d: dict, r: dict, fuentes: dict, tax: Taxonomia, familia_fuente: str, min_resenas_album: int,
+            listas_bastan: bool = False) -> tuple[set[str], str | None]:
     """Capa 3 de 3 (N9.103-4.13): aplica la decisión de `decidir` al disco según su fuente y su tipo: devuelve (familias, motivo de descarte o None).
     No escribe en el disco; quien llama lo hace (así la misma regla vale en la pasada y en las pruebas de equivalencia)."""
     subs = r["subgeneros"]
@@ -427,6 +428,7 @@ def aplicar(d: dict, r: dict, fuentes: dict, tax: Taxonomia, familia_fuente: str
     if not familias and not d.get("requiere_subgenero"):
         familias = set(r["familias_genericas"])
     motivo = None
+    elegido = listas_bastan and any(x.get("rol") == "lista_anual" for x in d["fuentes"])      # N9.665: sale en una lista de lo mejor del año: entra aunque no sea de ninguno de nuestros géneros
     tipo_dz = (d.get("deezer") or {}).get("tipo")
     if descarta_tipo_deezer(d, min_resenas_album):
         motivo = f"clasificación: {tipo_dz.upper()} según Deezer"
@@ -436,11 +438,13 @@ def aplicar(d: dict, r: dict, fuentes: dict, tax: Taxonomia, familia_fuente: str
             familias = set(r["familias_suman"])       # "country" o "blues" explícito y con peso: basta
         elif not subs and por_defecto and _sin_genero_ajeno(d, tax, r):
             familias = por_defecto                    # sin ninguna etiqueta de género: la de la fuente
+        elif elegido:
+            pass
         elif not subs:
             motivo = motivo_fuente_mixta_sin_subgenero(r)
         elif all(tax.sub[s]["frontera"] for s in subs):
             motivo = "clasificación: solo subgéneros frontera y fuente mixta"
-    if not familias and not motivo:
+    if not familias and not motivo and not elegido:
         motivo = "clasificación: sin familia reconocible"
     return familias, motivo
 
@@ -672,6 +676,7 @@ def main():
     rx_no_disco = re.compile(config["reglas"]["no_es_disco"]) if config["reglas"].get("no_es_disco") else None
     rx_generico = re.compile(config["reglas"]["artista_generico"]) if config["reglas"].get("artista_generico") else None
     min_resenas_album = int(config["reglas"].get("resenas_que_confirman_album", 2))
+    listas_bastan = bool((config.get("recogida") or {}).get("listas_de_cualquier_genero", True))
     familia_fuente = config["reglas"].get("familia_de_la_fuente", "si_no_hay_subgeneros_claros")
     # discos que ya se revisaron a mano y su descarte es correcto (data/revision_descartes.csv): no vuelven a publicarse
     revisados = {}
@@ -691,6 +696,10 @@ def main():
                                 "motivo": f"clasificación: fuera de la ventana {ventana[0]} – {ventana[1]} ({d['fecha']})",
                                 "fecha": d["fecha"]})
             return
+        if d.get("fecha_origen") == "lista" and all(fuentes.get(x["id"], {}).get("anio_dudoso") for x in d["fuentes"]):      # una lista de lo más radiado del año lleva discos del anterior
+            descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
+                                "motivo": "clasificación: sin fecha conocida (solo sale en listas que mezclan años)", "fecha": None})
+            return
         if rx_no_disco and rx_no_disco.search(f"{d['artista']} – {d['titulo']}"):     # también se mira en la recogida
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
                                 "motivo": "no es un disco: titular de noticia (estreno, fichaje, anuncio)", "fecha": d["fecha"]})
@@ -701,7 +710,7 @@ def main():
             return
         r = clasificar_disco(d, tax, mapeo, desconocidas, ejemplo)
         subs = r["subgeneros"]
-        familias, motivo = aplicar(d, r, fuentes, tax, familia_fuente, min_resenas_album)
+        familias, motivo = aplicar(d, r, fuentes, tax, familia_fuente, min_resenas_album, listas_bastan)
         if motivo:
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "motivo": motivo,
                                 "fuentes": [x["id"] for x in d["fuentes"]], "fecha": d["fecha"],

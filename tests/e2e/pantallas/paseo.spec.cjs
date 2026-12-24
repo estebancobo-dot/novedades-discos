@@ -1,7 +1,7 @@
 // N9.636 (mensajes 545 y 546): pasear un rato largo como una persona. Cada paseo toca al azar, siempre igual con la misma semilla: el menú, los géneros, el orden, discos, discos
 // parecidos, artistas, bajar, subir, «←», atrás y adelante; y lleva su propia lista de por dónde ha pasado. Al volver tiene que estar lo mismo: la dirección, la ficha, los
 // filtros, la sección marcada y el mismo disco a la misma altura. Con el código de antes fallaban 18 de 71 vueltas.
-const { test, expect, preparar } = require('./web.cjs');
+const { test, expect, preparar, siguio } = require('./web.cjs');
 const lista = page => page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido').children.length && document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
 const firma = page => page.evaluate(() => {
   const f = document.querySelector('#ficha'), tope = 140, cs = [...document.querySelectorAll('#contenido [data-id]')].map(e => [e, e.getBoundingClientRect()]).filter(([, r]) => r.width && r.bottom > tope);
@@ -14,7 +14,7 @@ for (const semilla of [1, 2, 3, 4]) test(`un paseo largo: cada vuelta deja la pa
   test.skip(!/movil-es|iphone|escritorio/.test(info.project.name), 'ni el idioma ni un ancho parecido cambian la navegación'); test.setTimeout(120000);
   let x = semilla * 7919 + 17; const az = n => { x = (x * 1103515245 + 12345) & 0x7fffffff; return (x >> 8) % n; };
   await preparar(page); await page.goto('./'); await lista(page);
-  const quieto = async () => { await lista(page); await page.waitForTimeout(350); };
+  const quieto = async () => { await lista(page); await siguio(page); await page.waitForTimeout(350); };
   // solo se toca lo que está a la vista y sin nada encima, como con el dedo
   const tocar = (sel, cual) => page.evaluate(([sel, cual]) => { const l = [...document.querySelectorAll(sel)].filter(e => { const r = e.getBoundingClientRect(); if (r.width < 2 || r.top < 0 || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth) return false; const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return e === t || e.contains(t); });
     const e = l[cual % (l.length || 1)]; e?.click(); return !!e; }, [sel, cual]);

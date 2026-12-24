@@ -67,7 +67,7 @@ FICHA_A = {"id": "a", "artista": "Ruby Hollow", "titulo": "T a", "fecha": "2026-
 
 def test_cada_disco_lleva_sus_datos_y_solo_portadas_de_sitios_permitidos(web):
     w = web(DISCOS(), listas=LISTAS, pop={"mb1": {"oyentes": 55}}, art={"ar1": {"nombre": "Ruby Hollow", "origen": {"pais": "US"}}, "ar2": {"origen": {"pais": "GB"}}})
-    a, b, c, e = w("discos")["discos"]
+    e, b, a, c = w("discos")["discos"]                 # siempre por fecha, venga el fichero en el orden que venga
     fama_a = a.pop("fama")
     assert {k: v for k, v in a.items() if k != "idioma"} == FICHA_A and fama_a > e["fama"] > b["fama"] == c["fama"] == 0
     f = w("d/a")["f"]
@@ -135,7 +135,7 @@ def test_la_frase_y_el_nivel_solo_en_lo_reciente(web):
     for x in ds:
         x["resenas"][0].update(frase=frase, autor="Ana")
     w = web(ds)
-    citas = [x.get("cita") or w(f"d/{x['id']}")["f"].get("cita") for x in w("discos")["discos"]]
+    citas = [x.get("cita") or w(f"d/{x['id']}")["f"].get("cita") for x in reversed(w("discos")["discos"])]
     assert citas[0] and frase[:20] in json.dumps(citas[0]) and citas[1] is None                    # 60 días antes del 23-dic: el 24-oct entra y el 23 no
     r = w("d/b")["f"]["resenas"][0]
     assert (r["frase"], r["autor"]) == (frase, "Ana")

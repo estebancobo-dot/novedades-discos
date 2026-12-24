@@ -6,6 +6,7 @@ import json
 import os
 import sys
 import shutil
+from .. import candidatos_io
 from ..ficheros import escribir
 from ..clasificar import Taxonomia
 from ..config import cargar_config
@@ -26,11 +27,11 @@ from .fichas import _fichas_por_disco, _paginas_disco
 from .niveles import ids_con, normalizar
 from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
-from .portadas import _portadas, compactar, compactar_portada, es_nuestra, hosts_imagen, portada_permitida, tono
+from .portadas import _portadas, compactar, compactar_portada, con_tono, es_nuestra, hosts_imagen, portada_permitida
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, marcar_publicada, regenerar_previa
 from ..portadas import hacer_miniaturas
 from ..resenas import cargar_medios, deduplicar_medios
-from .listas import ficheros_listas, quitar_repetidas, titulos_propios
+from .listas import apuntar_en_discos, ficheros_listas, quitar_repetidas, titulos_propios
 from .resenas import cita, es_destacado, etiquetas_visibles, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
 
 
@@ -99,7 +100,7 @@ def ficheros_top(base: str, indice: list[dict], familias, anios: list[str], maxi
         for fam in ["todas", *familias]:
             elegidos = [x for x in del_anio if fam == "todas" or fam in x["familias"]][:maximo]
             with escribir(os.path.join(carpeta, f"{anio}-{fam}.json")) as f:
-                json.dump(elegidos, f, ensure_ascii=False, separators=(",", ":"))
+                json.dump(con_tono(elegidos), f, ensure_ascii=False, separators=(",", ":"))
             n += 1
     return n
 
@@ -112,10 +113,10 @@ def main():
     config = cargar_config()
     hacer_miniaturas(config)                    # N9.595: ninguna portada se publica sin su miniatura
     tax = cargar_yaml(config["rutas"]["taxonomia"])
-    with open(comun.ruta(config["rutas"]["discos"]), encoding="utf-8") as f:
-        discos = json.load(f)
+    discos = candidatos_io.leer(comun.ruta(config["rutas"]["discos"]))
     if not discos:                                     # N9.106-B4: con cero discos la web anterior se queda como está
         raise SystemExit("Web: data/discos.json no tiene ningún disco; no se toca la web")
+    discos.sort(key=lambda d: (d["fecha"], d["id"]))      # N9.658: el mismo resultado venga el fichero en el orden que venga
     comun._ATOMICO = True
     comun._PENDIENTES.clear()
     shutil.rmtree(comun.ruta("site/.nuevo"), ignore_errors=True)
@@ -155,6 +156,9 @@ def main():
     sobran = quitar_repetidas(listas, discos, cfg_listas)          # N9.643
     if sobran:
         print(f"  listas de fin de año leídas por dos sitios, unidas: {sobran}")
+    ganan = apuntar_en_discos(listas, discos)
+    if ganan:
+        print(f"  discos con alguna lista de fin de año que los escribe de otra manera: {ganan}")
     nombres_listas = ({n for por_clave in listas.values() if isinstance(por_clave, dict) for e in por_clave.values() if isinstance(e, dict) for n in e.get("listas") or []}
                       | {n for d in discos for n in d.get("listas_anuales") or []})
     reglas = (tax.get("reglas") or {})
@@ -330,7 +334,7 @@ def main():
               "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera], "radar_discos": [x for x in radar if x["fecha"] < desde_primera]}
     # N9.500: color medio de cada portada, solo en lo que enseña la primera pantalla (unos 8 KB comprimidos): el hueco no se ve gris mientras llega la foto
     for clave in ("discos", "radar_discos"):
-        inicio[clave] = [{**x, "tono": c} if (c := tono(x.get("portada"))) else x for x in inicio[clave]]
+        inicio[clave] = con_tono(inicio[clave])
     with escribir(os.path.join(base, "data/inicio.json")) as f:
         json.dump(con_esquema(inicio), f, ensure_ascii=False, separators=(",", ":"))
     # N9.95 (B2): lo mismo sin discos (7 KB comprimidos): con él y el fichero del artista se abre `?artista=` sin bajar `inicio.json` (400 KB)

@@ -3,7 +3,7 @@ import json
 from collections import Counter
 
 from scraper.config import cargar_yaml
-from scraper.web.listas import ficheros_listas, genero, partes, quitar_repetidas, repetidas, titulos_propios
+from scraper.web.listas import DeLaWeb, apuntar_en_discos, ficheros_listas, genero, partes, quitar_repetidas, repetidas, titulos_propios
 
 CFG = cargar_yaml("data/listas_fin_de_anio.yaml")
 
@@ -62,3 +62,17 @@ def test_un_fichero_por_lista_y_la_suma_de_todas(tmp_path):
     s = leer("2025-suma")
     assert s["d"] == [["Artista b", "Disco b", "b", 2], ["Artista c", "Disco c", "c", 2], ["Artista z", "Disco z", "", 2]] and (s["n"], s["h"]) == (3, 2)
     assert leer("2025-suma-metal")["d"] == [["Artista b", "Disco b", "b", 2]] and not (tmp_path / "2030.json").exists()
+
+
+def test_un_disco_se_reconoce_aunque_la_lista_lo_escriba_de_otra_manera():
+    x = lambda a, t, f="2025-09-26": {"artista": a, "titulo": t, "fecha": f}
+    w = DeLaWeb([x("Robert Plant, Saving Grace with Suzi Dian", "Saving Grace"), x("Shinedown", "Ei8ht"), x("Karate", "Unsolved 2"), x("Kiss Band", "Alive", "2019-01-01"), x("Bob Mould", "Shine")])
+    si = lambda a, t: (w(a, t, "2025") or {}).get("titulo")
+    assert (si("Robert Plant with Suzi Dian", "Saving Grace"), si("Shinedown", "Eight")) == ("Saving Grace", "Ei8ht")
+    assert [si(*p) for p in (("Karate", "Unsolved 3"), ("Kiss", "Alive"), ("Bob Dylan", "Shine"), ("Shinedown", "Planet Zero"))] == [None] * 4      # otro número, otro año, otro artista, otro título
+
+
+def test_el_disco_lleva_tambien_las_listas_que_lo_escriben_de_otra_manera():
+    d = [{"id": "s", "artista": "Shinedown", "titulo": "Ei8ht", "fecha": "2026-05-29", "listas_anuales": ["A"]}, {"id": "o", "artista": "Otro", "titulo": "Más", "fecha": "2026-01-01"}]
+    e = {"2026": {"x": {"artista": "Shinedown", "titulo": "Eight", "listas": ["A", "B"]}}, "2019": {"y": {"artista": "Otro", "titulo": "Más", "listas": ["C"]}}}
+    assert apuntar_en_discos(e, d) == 1 and d[0]["listas_anuales"] == ["A", "B"] and "listas_anuales" not in d[1]

@@ -26,15 +26,18 @@ from . import datos_io
 from .punto_control import volcar_unidades
 from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo
-from .config import RAIZ, cargar_config, cargar_fuentes, cargar_yaml, ruta
+from .config import RAIZ, cargar_config, cargar_fuentes, cargar_yaml, desde_anio, ruta
+from .fusion import dia_de_la_lista
 from .http import Navegador
 from .lectores import Item, ResultadoFuente, leer_fuente
 from .musicbrainz import MusicBrainz, alarma_repetidas
 from .pipeline import identidad_ejecucion
 from .util import clave, fraccion_no_latina, normalizar, restar_meses
+from .detalles_mb import Detalles
 from .recogida.disco import (
     _anadir_fuente, _args_bandcamp, _bc_seguro, _descartado, _disco, _fecha_mb, _fin_periodo, _fusionar, _mixta, artista_desde_etiquetas,
-    fusionar_descartados, mbid_rg_de, orden_emparejado, sencillo_previo,
+    fusionar_descartados, mbid_rg_de, orden_emparejado, sencillo_previo, separar_conocidos,
+    completar_con_la_copia,
 )
 from .recogida.lecturas import (
     _escribir, _huella, _iso, aportacion_por_fuente, bloqueadas_nuevas, caidas_para_parcial, cargar_lectura, cuenta_en_historial, evaluar_aportacion,
@@ -87,6 +90,8 @@ def fase_preparar(c):
     if fechas:                      # un caso concreto: «2025-12-01:2025-12-31» (un mes), «2026-01-01:2026-12-31» (un año)…
         desde, hasta_pedida = (dt.date.fromisoformat(x) for x in fechas.split(":"))
         hasta = max(hasta_pedida, hasta)     # 8-dic: con «…:2026-12-08» se perdieron los 198 discos próximos; el tramo es lo que se LEE, no lo que se descarta
+        if fuentes and desde.year < int(fuentes[0].get("_anio_ventana") or desde.year):      # N9.658: un año anterior a la ventana también cambia las direcciones por año
+            desde_anio(fuentes, desde.year)
     # 23-dic: desde dónde se CONSERVA lo de cargas anteriores. `--fechas` solo cambia lo que se lee: con la misma fecha para todo, releer noviembre borraba lo de antes
     c.ventana_desde = min(c.ventana_desde, desde)
     margen = dt.timedelta(days=int(reglas.get("margen_dias", 14)))
@@ -136,15 +141,16 @@ def fase_leer(c):
         for r in d.get("resenas") or []:
             if r.get("nota") and r.get("url") and (r.get("frase") or r["fuente"] not in da_frase):
                 con_nota[r["fuente"]].add(r["url"])
+    con_sus_notas = lambda f: {**f, "con_nota": con_nota.get(f["id"]) or ()} if f.get("detalle") else f
     leidas_f: list[int] = []                # N9.317: fuentes ya leídas (append es atómico entre hilos)
     def leer_una(f):
         huella = _huella(f, c.huella_ventana)
-        res = cargar_lectura(carpeta_lecturas, f["id"], huella, horas_lectura)
+        res = cargar_lectura(carpeta_lecturas, f["id"], huella, 0 if f.get("releer_siempre") else horas_lectura, float(rec.get("horas_validez_avisos", 6)))
         if res is not None:
             res.detalle = (res.detalle + " (lectura guardada)").strip()
         else:
             try:
-                res = leer_fuente(nav, {**f, "con_nota": con_nota.get(f["id"]) or ()} if f.get("detalle") else f, hoy, lectura_desde)
+                res = leer_fuente(nav, con_sus_notas(f), hoy, lectura_desde)
             except Exception as e:          # un fallo inesperado en una fuente no tumba la recogida
                 res = ResultadoFuente(f["id"], "error", f"{type(e).__name__}: {str(e)[:200]}")
             guardar_lectura(carpeta_lecturas, res, huella)
@@ -165,7 +171,7 @@ def fase_leer(c):
         if res.estado in ("vacia", "error") and (previo.get(f["id"]) or {}).get("items", 0) > 0:
             log(f"  reintento de {f['id']} ({res.estado}; antes tenía {previo[f['id']]['items']} items)")
             try:
-                nuevo = leer_fuente(nav, f, hoy, lectura_desde)
+                nuevo = leer_fuente(nav, con_sus_notas(f), hoy, lectura_desde)
             except Exception as e:
                 nuevo = ResultadoFuente(f["id"], "error", f"{type(e).__name__}: {str(e)[:200]}")
             if nuevo.items:
@@ -260,7 +266,9 @@ def fase_agrupar(c):
 
     discos = []
     for k, grupo in grupos.items():
-        d = {"clave": k, "items": grupo}
+        d = {"clave": k, "items": grupo, "anio_lista": max((int(i.anio) for i in grupo if i.anio and por_id[i.fuente].get("rol") == "lista_anual"), default=None)}
+        # N9.665 (mensaje 597): lo que sale en una lista de lo mejor del año entra sea del género que sea
+        d["elegido"] = bool(d["anio_lista"]) and bool(rec.get("listas_de_cualquier_genero", True))
         # Campos cortos (tipo, título, género, notas breves) con la regla normal; las descripciones
         # largas, con la estricta: "Box Set, containing CD, splatter vinyl" son los formatos del disco nuevo.
         textos = " ".join(" ".join(x for x in (i.tipo, i.genero, i.titulo, i.extra if i.extra and len(i.extra) <= corta else None) if x)
@@ -292,6 +300,14 @@ def fase_agrupar(c):
     c.descartados, c.discos, c.listas, c.menciones = descartados, discos, listas, menciones
 
 
+def _fichas_de_artistas(config: dict):
+    """El índice semanal de artistas, si está (el mismo que usa la fase `artistas`)."""
+    if not config["rutas"].get("indice_volcado_artistas"):
+        return None
+    from .artistas import _indice_volcado
+    return _indice_volcado(config.get("artistas") or {}, config["rutas"], dt.date.today())
+
+
 def fase_enriquecer(c):
     """Fase 3: empareja cada candidato con MusicBrainz (y Bandcamp en paralelo) y descarta lo de otros géneros."""
     args, config, discos, nav, por_id, rec, reglas = c.args, c.config, c.discos, c.nav, c.por_id, c.rec, c.reglas
@@ -302,7 +318,9 @@ def fase_enriquecer(c):
                      int(rec.get("dispersion_reintento_musicbrainz", 0)),
                      int(rec.get("factor_reintento_musicbrainz_max", 1)),
                      _indice_local(config), int(rec.get("max_llamadas_musicbrainz", 0)),
-                     bool(rec.get("escalonar_no_encontrado_tras_volcado", True))) \
+                     bool(rec.get("escalonar_no_encontrado_tras_volcado", True)),
+                     Detalles.abrir(ruta(config["rutas"].get("indice_detalles_mb", "data/cache/volcado_detalles.db"))),
+                     _fichas_de_artistas(config)) \
         if config["enriquecimiento"].get("musicbrainz") and "--sin-mb" not in args else None
     # modo humo: MusicBrainz solo para los primeros N discos (0 = todos); el resto sigue sin MusicBrainz, no se descarta
     limite_mb = int(rec.get("max_discos_musicbrainz", 0))
@@ -340,7 +358,7 @@ def fase_enriquecer(c):
     def enriquecer_mb(d: dict) -> None:
         it0 = d["items"][0]
         inter = any(por_id[i.fuente].get("intercambiable") for i in d["items"])
-        solo_mixta = all(_mixta(por_id[i.fuente]) for i in d["items"])
+        solo_mixta = all(_mixta(por_id[i.fuente]) for i in d["items"]) and not d.get("elegido")
         if solo_mixta and rx_ajena:
             textos = [x for i in d["items"] for x in (i.extra, i.genero) if x]
             if any(rx_ajena.search(t) for t in textos) and not de_nuestras_familias(textos):
@@ -405,7 +423,7 @@ def fase_enriquecer(c):
                 if mb:
                     lat = mb.seg_en_get / max(1, mb.llamadas_reales)
                     log(f"  MusicBrainz {n}/{len(discos)} · consultas {mb.consultas} (red {mb.llamadas_reales}, caché {mb.desde_cache}, "
-                        f"volcado {mb.desde_local}, ya guardados {getattr(mb, 'reutilizados', 0)}) · {lat:.1f} s por llamada con {hilos} hilos · Bandcamp {bc.abiertas if bc else 0} páginas")
+                        f"volcado {mb.desde_local}, copia completa {getattr(mb, 'desde_detalles', 0)}, ya guardados {getattr(mb, 'reutilizados', 0)}) · {lat:.1f} s por llamada con {hilos} hilos · Bandcamp {bc.abiertas if bc else 0} páginas")
                     if not avisado and (aviso := alarma_repetidas(mb, **(rec.get("alarma_repetidas") or {}))):      # N9.476: en los primeros minutos, no a las 5 h
                         avisado = True
                         log(f"::warning title=Carga pidiendo lo que ya tiene::{aviso}")
@@ -431,12 +449,14 @@ def fase_reglas(c):
     # ------------------------------------------- 4. reglas y salida final
     tipos_excl = set(reglas.get("tipos_secundarios_excluidos", []))
     idiomas = set(reglas.get("idiomas_permitidos", ["eng"]))
+    fusionar = getattr(c, "fusionar", False)
     previos = _cargar_previos(config, "candidato")
     previos.update(_cargar_previos(config, "disco"))
     salida = []
     for d in discos:
         grupo, m = d["items"], d.get("mb") or {}
-        if d.get("ajeno"):
+        previo = previos.get(_slug(d["clave"])) if fusionar else None      # N9.654: un disco que ya está se juzga con todo lo que se sabe, no solo con lo leído hoy
+        if d.get("ajeno") and not previo:
             descartados.append(_descartado(grupo, f"otro género ({d['ajeno']})", por_id))
             continue
         motivo = None
@@ -459,8 +479,12 @@ def fase_reglas(c):
             fecha, exacta, origen = d["fecha_fuente"], True, "fuente"
         elif fmb:
             fecha, exacta, origen = fmb, False, "musicbrainz"
-        elif d["fecha_pub"]:
+        elif d["fecha_pub"] and not (d.get("elegido") and all(por_id[i.fuente].get("rol") == "lista_anual" for i in grupo)):      # el día en que se publicó la lista no es el del disco
             fecha, exacta, origen = d["fecha_pub"], False, "reseña"
+        elif previo and previo.get("fecha") and not dia_de_la_lista(previo):
+            fecha, exacta, origen = dt.date.fromisoformat(previo["fecha"]), bool(previo.get("fecha_exacta")), previo.get("fecha_origen")
+        elif d.get("elegido"):          # de una lista de fin de año solo se sabe el año (la web enseña «2025»); Deezer da luego el día
+            fecha, exacta, origen = dt.date(d["anio_lista"], 1, 1), False, "lista"
         tipo = (m.get("tipo") or "").lower()
         sec = set(m.get("tipos_secundarios") or [])
         pistas = m.get("pistas") or next((i.pistas for i in grupo if i.pistas), None)
@@ -493,6 +517,12 @@ def fase_reglas(c):
             bc.guardar()
     if bc:
         bc.guardar()
+    c.fuera = set()
+    if fusionar:
+        descartados[:], c.fuera = separar_conocidos(descartados, previos, int(reglas.get("pistas_max_ep", 6)), int(reglas.get("resenas_que_confirman_album", 2)))
+        c.fuera -= {s["id"] for s in salida}
+        for i in sorted(c.fuera):
+            log(f"  sale del catálogo: {previos[i].get('artista')} – {previos[i].get('titulo')}")
     c.previos, c.salida = previos, salida
 
 
@@ -524,7 +554,11 @@ def fase_escribir(c):
     """Fase 6: fusiona con lo anterior, listas de fin de año, estado de la carga y escritura de candidatos y descartados."""
     bc, config, descartados, estado, fusionar, hilos, lecturas, listas, mb, men_fuente, menciones, nav, p_estado_prev, previos, salida, seg_mb, sin_pareja, solo = c.bc, c.config, c.descartados, c.estado, c.fusionar, c.hilos, c.lecturas, c.listas, c.mb, c.men_fuente, c.menciones, c.nav, c.p_estado_prev, c.previos, c.salida, c.seg_mb, c.sin_pareja, c.solo
     if fusionar:
-        salida = _fusionar(salida, previos, c.ventana_desde, c.hoy, int((config.get("recogida") or {}).get("descripciones_max", 5)))
+        salida = _fusionar(salida, previos, c.ventana_desde, c.hoy, int((config.get("recogida") or {}).get("descripciones_max", 5)), getattr(c, "fuera", None))
+    if (copia := getattr(mb, "detalles", None)):
+        nuevos = completar_con_la_copia(salida, copia, set(config["reglas"].get("idiomas_permitidos", ["eng"])))
+        log("  de la copia de MusicBrainz, sin preguntar: " + " · ".join(f"{n} {k}" for k, n in nuevos.items()))
+        estado["copia_musicbrainz"] = {"volcado": copia.volcado, "discos": copia.discos, "completados": nuevos}
     # listas de fin de año: se guardan aparte y se marcan en los discos que las tienen
     p_listas = ruta(config["rutas"].get("listas_anuales", "data/listas_anuales.json"))
     previas = json.load(open(p_listas, encoding="utf-8")) if os.path.exists(p_listas) else {}
@@ -561,7 +595,7 @@ def fase_escribir(c):
     estado["musicbrainz"] = {"consultas": mb.consultas if mb else 0, "llamadas_reales": mb.llamadas_reales if mb else 0,
                              "desde_cache": mb.desde_cache if mb else 0, "bloqueado": mb.bloqueado if mb else None,
                              # N9.81-H: dónde se va el tiempo (claves nuevas, opcionales para quien lea el estado)
-                             "desde_volcado": mb.desde_local if mb else 0, "segundos_fase": round(seg_mb),
+                             "desde_volcado": mb.desde_local if mb else 0, "desde_copia": getattr(mb, "desde_detalles", 0) if mb else 0, "segundos_fase": round(seg_mb),
                              "segundos_por_llamada": round(mb.seg_en_get / max(1, mb.llamadas_reales), 2) if mb else 0,
                              "hilos": hilos}
     estado["hosts_caidos"] = dict(nav.hosts_caidos)

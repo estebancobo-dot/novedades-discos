@@ -340,8 +340,8 @@ def _rx_pagina_anio(cfg: dict):
     an = (cfg.get("paginacion") or {}).get("anios") or {}
     if not an.get("plantilla_pagina"):
         return None
-    return re.compile(re.escape(an["plantilla_pagina"]).replace(re.escape("{anio}"), r"(?P<anio>\d{4})")
-                      .replace(re.escape("{n}"), r"(?P<n>\d+)"))
+    rx = re.escape(re.sub(r"\{n:0\d+d\}", "{n}", an["plantilla_pagina"]))      # «{n:03d}» = con ceros delante
+    return re.compile(rx.replace(re.escape("{anio}"), r"(?P<anio>\d{4})").replace(re.escape("{n}"), r"(?P<n>\d+)"))
 
 
 def leer_texto(nav, cfg, hoy, desde=None) -> ResultadoFuente:
@@ -1009,16 +1009,17 @@ LECTORES = {"texto": leer_texto, "rss": leer_rss, "wp_rest": leer_wp_rest, "sond
 
 def leer_fuente(nav: Navegador, cfg: dict, hoy: dt.date, desde: dt.date | None = None) -> ResultadoFuente:
     try:
-        if cfg["lector"] in ("radar_musicbrainz", "radar_deezer", "radar_listenbrainz"):
+        if cfg["lector"] in ("radar_musicbrainz", "radar_deezer", "radar_listenbrainz", "titulares"):
             from .config import cargar_config
             from .radar import leer_radar, leer_radar_deezer, leer_radar_listenbrainz
-            fn = {"radar_musicbrainz": leer_radar, "radar_deezer": leer_radar_deezer, "radar_listenbrainz": leer_radar_listenbrainz}[cfg["lector"]]
+            from .titulares import leer_titulares
+            fn = {"titulares": leer_titulares, "radar_musicbrainz": leer_radar, "radar_deezer": leer_radar_deezer, "radar_listenbrainz": leer_radar_listenbrainz}[cfg["lector"]]
             res = fn(nav, cfg, hoy, desde, cargar_config())
         else:
             res = LECTORES[cfg["lector"]](nav, cfg, hoy, desde)
         if not res.items and cfg["lector"] != "sonda":
             # F1-37: «vacía» = la web no dio nada que leer; «sin_novedades» = dio entradas y ninguna encajó con los patrones
-            res.estado = "sin_novedades" if res.leidas else "vacia"
+            res.estado = "sin_novedades" if res.leidas or res.anteriores else "vacia"      # un sello que no saca nada estas semanas no está vacío
         elif res.aviso and res.estado == "ok":      # F1-28: lee, pero algo cambió en la página
             res.estado = "aviso"
             res.detalle = (res.detalle + " AVISO: " + res.aviso).strip()

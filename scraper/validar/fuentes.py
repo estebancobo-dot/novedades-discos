@@ -27,7 +27,7 @@ def fuentes_estado(c):
 def fuentes_por_familia(c):
     """R15 (K6): 5 fuentes especializadas por familia. Cuentan las activas y las candidatas ya probadas y descartadas con
     su motivo (data/fuentes_candidatas.yaml: robots.txt, 403, 404, sin artista y título…): buscar y proponer es el encargo
-    (Q008). Fallo si una candidata «activada» no está en fuentes.yaml, o una «descartada» no trae su motivo."""
+    (Q008). Fallo si una candidata «activada» no se usa en ningún sitio, o una «descartada» no trae su motivo."""
     minimo = int(c.umb.get("fuentes_min_por_familia", 5))
     cuenta, probadas = Counter(), Counter()
     for f in c.fuentes.values():
@@ -36,11 +36,12 @@ def fuentes_por_familia(c):
         for fam in ([f.get("familia")] + [f.get("familia_sin_subgenero")]):
             if fam in c.tax_datos["familias"]:
                 cuenta[fam] += 1
-    mal = []
+    mal, bi = [], c.config.get("busqueda_inversa") or {}
+    usadas = set(c.fuentes) | {f["id"] for k in ("solo_titulares", "por_mapa") for f in bi.get(k) or []}      # estas dan reseñas, no discos: no cuentan como fuente de su familia
     for x in ((_leer_yaml("data/fuentes_candidatas.yaml") or {}).get("candidatas") or []):
         if x["resultado"] == "activada":
-            if x.get("id") not in c.fuentes:
-                mal.append(f"{x['nombre']}: dice activada pero «{x.get('id')}» no está en fuentes.yaml")
+            if x.get("id") not in usadas:
+                mal.append(f"{x['nombre']}: dice activada pero «{x.get('id')}» no está en fuentes.yaml ni en busqueda_inversa (config.yaml)")
         elif x["resultado"] == "descartada":
             if not x.get("motivo"):
                 mal.append(f"{x['nombre']}: descartada sin motivo")
@@ -502,6 +503,33 @@ def listas_anuales(c):
     desde, minimo = int(c.umb.get("listas_anuales_desde", 2019)), int(c.umb.get("listas_anuales_min", 20))
     pocas = [f"{a}: {len(listas.get(str(a), {}))}" for a in range(desde, c.hoy.year) if len(listas.get(str(a), {})) < minimo]
     return R("fallo" if pocas else "ok", {a: len(v) for a, v in listas.items()}, f"discos en listas de fin de año por año (mínimo {minimo})", pocas)
+
+
+@comprobacion
+def discos_de_las_listas(c):
+    """N9.665 (mensaje 597): cada disco de una lista de lo mejor del año, desde el primer año de la web, está en ella o apartado por una regla (EP, reedición, otro idioma…)."""
+    from ..web.listas import DeLaWeb
+    u = c.umb.get("discos_de_las_listas") or {}
+    listas = _leer(c.rutas.get("listas_anuales", "data/listas_anuales.json"), None)
+    if not listas or not c.discos or not u:
+        return R("sin_datos")
+    en_web, apartados, valido = DeLaWeb(c.discos), DeLaWeb(c.descartados), re.compile(u["motivos_validos"])
+    total, con_regla, faltan = 0, Counter(), []
+    for anio in sorted(a for a in listas if int(a) >= int(u["desde"])):
+        for e in listas[anio].values():
+            total += 1
+            if en_web(e["artista"], e["titulo"], anio):
+                continue
+            motivo = (apartados(e["artista"], e["titulo"], anio) or {}).get("motivo") or "sin rastro"
+            if m := valido.search(motivo):
+                con_regla[m.group(0).lower()] += 1
+            else:
+                faltan.append(f"{anio} · {e['artista']} – {e['titulo']}: {motivo}")
+    if not total:
+        return R("sin_datos")
+    pct = round(100 * len(faltan) / total, 1)
+    return R("fallo" if pct > float(u["max_pct"]) else "ok", len(faltan), f"de {total} discos de las listas, {total - len(faltan) - sum(con_regla.values())} están en la web, {sum(con_regla.values())} "
+             f"apartados por una regla ({', '.join(f'{k}: {n}' for k, n in con_regla.most_common(6))}) y {len(faltan)} faltan ({pct} %, tope {u['max_pct']} %)", faltan)
 
 
 @comprobacion
