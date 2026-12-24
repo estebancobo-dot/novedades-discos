@@ -95,13 +95,13 @@ function alternarEstado(d, st) {
 // ya elegidos y con portada. null = sin red o sin fichero: la ficha lo dice y deja reintentar.
 const DISCOS_D = new Map();
 function datosDisco(id) {
-  if (!DISCOS_D.has(id)) DISCOS_D.set(id, fetch(`data/d/${enc(id)}.json`).then(r => r.ok ? r.json() : null).catch(() => null));
+  if (!DISCOS_D.has(id)) DISCOS_D.set(id, fetch(`data/d/${enc(id)}.json`).then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(x => { if (!x) DISCOS_D.delete(id); return x; }));      // sin red: la próxima vez se vuelve a pedir, también desde un enlace o al fallar una foto
   return DISCOS_D.get(id);
 }
 const relacionado = r => POR_ID[r.id] || (normalizar([r]), r);
 function cargarDetalle(d) {
   return datosDisco(d.id).then(x => {
-    if (x === null) DISCOS_D.delete(d.id);            // sin red: se volverá a intentar
     Object.assign(d, { resenas: [], fuentes: [], enlaces: {}, dicen: [] }, x?.f || {}, { _detalle: !!x });
     if (d.portada_alt) d.portada_alt = imagenPermitida(expandirPortada(d.portada_alt));
     if (x) d._rel = { p: (x.p || []).map(relacionado), m: (x.m || []).map(relacionado) };
