@@ -27,7 +27,7 @@ from .fichas import _fichas_por_disco, _paginas_disco
 from .niveles import ids_con, normalizar
 from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
-from .portadas import _portadas, compactar, compactar_portada, es_nuestra, hosts_imagen, portada_permitida, tono
+from .portadas import _portadas, compactar, compactar_portada, con_tono, es_nuestra, hosts_imagen, portada_permitida
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, marcar_publicada, regenerar_previa
 from ..portadas import hacer_miniaturas
 from ..resenas import cargar_medios, deduplicar_medios
@@ -100,7 +100,7 @@ def ficheros_top(base: str, indice: list[dict], familias, anios: list[str], maxi
         for fam in ["todas", *familias]:
             elegidos = [x for x in del_anio if fam == "todas" or fam in x["familias"]][:maximo]
             with escribir(os.path.join(carpeta, f"{anio}-{fam}.json")) as f:
-                json.dump(elegidos, f, ensure_ascii=False, separators=(",", ":"))
+                json.dump(con_tono(elegidos), f, ensure_ascii=False, separators=(",", ":"))
             n += 1
     return n
 
@@ -331,7 +331,7 @@ def main():
               "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera], "radar_discos": [x for x in radar if x["fecha"] < desde_primera]}
     # N9.500: color medio de cada portada, solo en lo que enseña la primera pantalla (unos 8 KB comprimidos): el hueco no se ve gris mientras llega la foto
     for clave in ("discos", "radar_discos"):
-        inicio[clave] = [{**x, "tono": c} if (c := tono(x.get("portada"))) else x for x in inicio[clave]]
+        inicio[clave] = con_tono(inicio[clave])
     with escribir(os.path.join(base, "data/inicio.json")) as f:
         json.dump(con_esquema(inicio), f, ensure_ascii=False, separators=(",", ":"))
     # N9.95 (B2): lo mismo sin discos (7 KB comprimidos): con él y el fichero del artista se abre `?artista=` sin bajar `inicio.json` (400 KB)

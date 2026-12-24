@@ -171,6 +171,11 @@ def tono(url: str | None) -> str | None:
     return None
 
 
+def con_tono(discos: list[dict]) -> list[dict]:
+    """Las mismas fichas del índice, con el color de su foto."""
+    return [{**x, "tono": c} if (c := tono(x.get("portada"))) else x for x in discos]
+
+
 # Anchos en pantalla de la portada de una tarjeta (la rejilla de styles.css: 2, 3 o 4 columnas y, desde 900 px, de
 # unos 190 px). Debe coincidir con TAMANOS de site/app.js.
 TAMANOS_TARJETA = "(min-width: 900px) 240px, (min-width: 820px) 23vw, (min-width: 560px) 31vw, 46vw"

@@ -313,6 +313,9 @@ peticiones:
   - {id: Q279, mensaje: 591, fecha: 2026-12-24, pide: "No usar la copia mensual de Discogs si no es automática; lo nuevo solo se pone si va igual o mejor que lo de antes", requisitos: [P44, P10], tarea: [N9.659, N9.660]}
   - {id: Q280, mensaje: 594, fecha: 2026-12-24, pide: "Acabar ya la fase de recogida: fallos, mejoras y configuración", requisitos: [P44, P10], tarea: [N9.651, N9.657]}
   - {id: Q281, mensaje: 595, fecha: 2026-12-24, pide: "Un botón en la ficha del álbum que copie de un toque el artista y el álbum", requisitos: [R32], tarea: [N9.662]}
+  - {id: Q282, mensaje: 597, fecha: 2026-12-24, pide: "En «Lo mejor», nada de parpadeos al cambiar de género, año o listas; y el botón de copiar, siempre pegado al título", requisitos: [R32], tarea: [N9.664]}
+  - {id: Q283, mensaje: 597, fecha: 2026-12-24, pide: "El género elegido queda centrado en su fila, se toque donde se toque", requisitos: [R32], tarea: [N9.664]}
+  - {id: Q284, mensaje: 597, fecha: 2026-12-24, pide: "Un disco que sale en una lista de lo mejor del año y no tenemos se añade solo al catálogo", requisitos: [P44], tarea: [N9.665]}
 # Mensajes que no piden nada nuevo (preguntas de estado, confirmaciones o permisos): no generan petición.; 165: pregunta de estado y siguientes tareas (respuesta en el chat y docs/tareas.md); 166: permiso para crear la rama datos y seguir el orden de tareas (concedido; N1.1); 167: pregunta de cómo funcionan los dos tipos de tareas, de dónde coge el código cada workflow y cómo se actualizan las ramas (respuesta en el chat; explicado en docs/arquitectura.md §0)
 # 303: número saltado al apuntar (entre el 302, 12-dic 17:41, y el 304, 17:44, no hay ningún mensaje); 353 (14-dic 17:08) y 354 (17:30): quejas por la calidad de la web, sin pedir nada nuevo
 # 514 (23-dic): pregunta si lo que se corrige es código o a mano, y qué queda y en qué orden (contestado en el chat: reglas en Python y listas en data/*.yaml, nunca discos tocados a mano)

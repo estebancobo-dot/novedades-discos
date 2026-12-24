@@ -377,8 +377,7 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
       <div class="f-portada${d.portada ? "" : " sin"}">${portadaHTML(d, true)}</div>
       <div class="f-id">
         <nav class="migas" aria-label="${t("ficha.migas")}"><button class="enlace-filtro" data-migas-artista>${esc(d.artista)}</button><span aria-hidden="true">/</span><span>${esc(d.titulo)}</span></nav>
-        <div class="f-tit"><h1 id="fichaTitulo" class="f-titulo"${LE()}>${esc(d.titulo)}</h1>
-          <button id="fCopiar" class="f-copiar" aria-label="${t("ficha.copiar")}" title="${t("ficha.copiar")}">${ICO_COPIAR}</button></div>
+        <div class="f-tit"><h1 id="fichaTitulo" class="f-titulo"${LE()}>${esc(d.titulo)}</h1><button id="fCopiar" class="f-copiar" aria-label="${t("ficha.copiar")}" title="${t("ficha.copiar")}">${ICO_COPIAR}</button></div>
         <p class="de-artista">${t("ficha.de")} <button class="enlace-filtro" id="fichaArtista" title="${t("ficha.ver_artista")}">${esc(d.artista)}</button> ${botonSeguir(d.artista, "fSeguir")}</p>
         ${htmlNotaGrande(d)}
         <div id="fPrincipal">${htmlPrincipal(d)}</div>

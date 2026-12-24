@@ -108,3 +108,39 @@ test('un disco que no llegó por la red se vuelve a pedir al tocarlo otra vez', 
   const pide = () => page.evaluate(i => datosDisco(i).then(x => !!x), id);
   expect(await pide()).toBe(false); corte = false; expect(await pide()).toBe(true); expect(await pide()).toBe(true); expect(pedidos).toBe(2);
 });
+
+test('«Lo mejor»: cambiar de género, de año o a las listas cambia la pantalla una sola vez, sin cuadros grises por medio', async ({ page }) => {      // mensaje 597
+  await page.route('**/data/**', async r => { await new Promise(ok => setTimeout(ok, 250)); await r.continue().catch(() => {}); });
+  await preparar(page); await page.goto('./?orden=mejor'); await lista(page); await quieto(page);
+  await page.evaluate(() => { window.CAMBIOS = []; const m = document.querySelector('#contenido');
+    new MutationObserver(l => { if (l.some(x => x.target === m && x.addedNodes.length)) CAMBIOS.push(m.innerText.slice(0, 60)); }).observe(m, { childList: true });
+    new MutationObserver(() => { if (document.querySelector('#esqueletoLista')) CAMBIOS.push('esqueleto'); }).observe(document.body, { childList: true }); });
+  const anio = await page.evaluate(() => Object.keys(DATOS.mejores).filter(a => DATOS.mejores[a].n_listas && DATOS.mejores[a].tipo !== 'listas').sort().at(-1));
+  for (const [que, hacer] of [['un género', () => page.locator('#familias [data-f="country"]').click()], ['otro género', () => page.locator('#familias button').nth(4).click()], ['todos', () => page.locator('#familias button').first().click()],
+    ['un año', async () => { if (await page.locator('#anio').inputValue() !== anio) await page.locator('#anio').selectOption(anio); else await page.locator('#familias [data-f="country"]').click(); }],
+    ['listas', () => page.locator('[data-periodo="listas"]').click()], ['listas de un género', () => page.locator('#familias button').nth(3).click()], ['todas las listas', () => page.locator('#familias button').first().click()], ['una lista', () => page.locator('[data-ir-lista]').first().click()]]) {
+    await page.evaluate(() => { CAMBIOS.length = 0; }); await hacer(); await expect.poll(() => page.evaluate(() => CAMBIOS.length), que).toBeGreaterThan(0); await quieto(page); await page.waitForTimeout(400);
+    expect(await page.evaluate(() => CAMBIOS), que).toHaveLength(1);
+  }
+});
+
+test('el género elegido queda en el centro de su fila, se vea entero o no antes de tocarlo', async ({ page }) => {      // mensaje 597
+  for (const de of ['./', './?orden=mejor', './?orden=calendario']) {
+    await preparar(page); await page.goto(de); await lista(page);
+    for (const i of [2, 5, 4, 0]) {
+      await page.locator('#familias button').nth(i).click();
+      await expect.poll(() => page.evaluate(() => { const n = document.querySelector('#familias'), b = n.querySelector('[aria-selected="true"]').getBoundingClientRect(), c = n.getBoundingClientRect(), max = n.scrollWidth - n.clientWidth;
+        const fuera = Math.abs(b.left + b.width / 2 - c.left - c.width / 2); return fuera <= 2 || max <= 0 || (n.scrollLeft <= 1 && b.left + b.width / 2 < c.left + c.width / 2) || (n.scrollLeft >= max - 1 && b.left + b.width / 2 > c.left + c.width / 2); }), `${de} ${i}`).toBe(true);
+    }
+  }
+});
+
+test('el icono de copiar va siempre detrás de la última palabra del título, también si ocupa varias líneas', async ({ page, datos }) => {      // mensaje 597
+  const l = datos.inicio.discos.filter(d => d.portada).sort((a, b) => a.titulo.length - b.titulo.length); await preparar(page);
+  for (const d of [l[0], l[l.length >> 1], l.at(-1)]) {
+    await page.goto('./?x=' + l.indexOf(d) + '#disco=' + encodeURIComponent(d.id)); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); await expect(page.locator('#fCopiar')).toBeVisible();
+    const r = await page.evaluate(() => { const h = document.querySelector('#fichaTitulo'), t = document.createRange(); t.selectNodeContents(h); const fin = [...t.getClientRects()].at(-1), s = document.querySelector('#fCopiar svg').getBoundingClientRect();
+      return { hueco: s.left - fin.right, dentro: s.top >= fin.top && s.bottom <= fin.bottom, cabe: s.right <= innerWidth }; });
+    expect(r.hueco, d.titulo).toBeGreaterThan(4); expect(r.hueco, d.titulo).toBeLessThan(16); expect([r.dentro, r.cabe], d.titulo).toEqual([true, true]);
+  }
+});

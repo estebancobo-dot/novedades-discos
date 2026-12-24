@@ -3,11 +3,22 @@
 // Script clásico (no módulo): comparte el ámbito global con los demás de site/js/ (se cargan en este orden desde index.html); N9.110.
 
 // ------------------------------------------------------------ pintar
+// Lo elegido de una fila que se desliza queda en el centro, se toque donde se toque (mensaje 597: solo se centraba si no se veía entero). Al abrir la página, sin moverse; después, deslizando
+function centrar(nav, b) {
+  if (!b || nav.scrollWidth <= nav.clientWidth) return;
+  const n = nav.getBoundingClientRect(), r = b.getBoundingClientRect(); if (!n.width) return;
+  const x = Math.round(Math.max(0, Math.min(nav.scrollWidth - nav.clientWidth, nav.scrollLeft + r.left + r.width / 2 - n.left - n.width / 2)));
+  if (nav.irA === x && nav.elegido === b) return;      // ya está ahí, o de camino: la pantalla se repinta al llegar sus datos
+  const primera = nav.elegido === undefined; nav.elegido = b; nav.irA = x;
+  nav.scrollTo({ left: x, behavior: primera || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+}
 function pintarFamilias() {
   const nav = $("#familias");
-  const opciones = [["todas", t("cab.todo")], ...Object.entries(DATOS.familias).map(([k, f]) => [k, tx(f, "corto") || tx(f, "nombre")])];
-  nav.innerHTML = opciones.map(([k, n]) =>
-    `<button role="tab" data-f="${k}" aria-selected="${estado.familia === k}">${esc(n)}</button>`).join("");
+  const opciones = [["todas", t("cab.todo")], ...Object.entries(DATOS.familias).map(([k, f]) => [k, tx(f, "corto") || tx(f, "nombre")])], texto = JSON.stringify(opciones);
+  if (nav.texto !== texto) {      // las pestañas se hacen una vez por idioma; al elegir solo cambia la marcada
+    nav.texto = texto; nav.innerHTML = opciones.map(([k, n]) => `<button role="tab" data-f="${k}">${esc(n)}</button>`).join("");
+  }
+  for (const b of nav.children) b.setAttribute("aria-selected", estado.familia === b.dataset.f);
   nav.onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
     pasoFiltro(); estado.generos = false;
@@ -15,16 +26,12 @@ function pintarFamilias() {
     if (estado.familia !== "todas") estado.subs = new Set([...estado.subs].filter(s => s === SIN_SUB || SUB[s]?.familias?.includes(estado.familia)));
     mostrar();
   };
-  // N9.3: la pestaña activa siempre se ve y un degradado avisa de que hay más a los lados (Géneros es la última)
+  // N9.3: un degradado avisa de que hay más a los lados
   const avisar = () => {
     const mas = [nav.scrollLeft > 4 ? "izq" : "", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4 ? "der" : ""].filter(Boolean).join(" ");
     if (nav.dataset.mas !== mas) nav.dataset.mas = mas;
   };
-  const activa = nav.querySelector('[aria-selected="true"]');
-  if (activa && nav.scrollWidth > nav.clientWidth) {
-    const a = activa.getBoundingClientRect(), n = nav.getBoundingClientRect();
-    if (a.left < n.left || a.right > n.right) nav.scrollLeft += (a.left + a.width / 2) - (n.left + n.width / 2);
-  }
+  centrar(nav, nav.querySelector('[aria-selected="true"]'));
   nav.onscroll = avisar; avisar();
 }
 
