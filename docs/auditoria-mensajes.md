@@ -2,16 +2,16 @@
 
 Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/peticiones.yaml` con sus requisitos y con la evidencia real de la última validación (comprobaciones de datos y prueba en navegador). **Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); naranja = falta la prueba; rojo = falla.**
 
-**176 de 264 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
+**185 de 266 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
 
 | Evidencia | Peticiones |
 |---|---:|
-| 🟢 navegador | 30 |
-| 🟡 solo datos | 146 |
+| 🟢 navegador | 31 |
+| 🟡 solo datos | 154 |
 | ⚪ sin comprobar: solo cita un requisito general | 26 |
 | 🟠 sin prueba | 6 |
-| ⏳ pendiente de una tarea | 46 |
-| 🔴 falla | 9 |
+| ⏳ pendiente de una tarea | 40 |
+| 🔴 falla | 8 |
 | ⛔ rechazada por una regla tuya | 1 |
 
 ## Peticiones por revisar (naranja y rojo)
@@ -23,8 +23,6 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
   - M1 · sin ninguna comprobación
 - **Q016** (mensaje 1): Plan corto antes de programar y un commit por fase
   - R34 · sin ninguna comprobación
-- **Q018** (mensaje 2): Preguntas y explicaciones sin tecnicismos
-  - M5 · sin_jerga: fallo
 - **Q027** (mensaje 13): Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14)
   - R46 · sin ninguna comprobación
 - **Q038** (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33)
@@ -69,7 +67,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q015 | 1 | Informe: discos por familia y subgénero, % con subgénero, % en Bandcamp, solo en una fuente, comparación con A | 🟠 sin prueba | M1 |
 | Q016 | 1 | Plan corto antes de programar y un commit por fase | 🟠 sin prueba | R34 |
 | Q017 | 1 | No inventar datos ni fuentes; si algo no funciona, decirlo y seguir | 🟡 solo datos | R20 |
-| Q018 | 2 | Preguntas y explicaciones sin tecnicismos | 🔴 falla | M5 |
+| Q018 | 2 | Preguntas y explicaciones sin tecnicismos | 🟡 solo datos | M5 |
 | Q019 | 3 (+44,45,46,51) | LLM solo con el plan Pro, sin clave ni gasto (repetido en los mensajes 44, 45, 46 y 51) | 🟡 solo datos | R12 |
 | Q020 | 4 | Extensible sin código escrito a mano: todo configurable | 🟡 solo datos | R21 |
 | Q021 | 4 (+6) | Fuentes de r/Music: Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMusic, AOTY (también e | 🟡 solo datos | R14 |
@@ -292,16 +290,16 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q238 | 515 | Borrar de la rama de datos las fotos guardadas que la web ya no usa y seguir con las tareas de forma automátic | ⏳ pendiente de una tarea | P10 |
 | Q239 | 516 | Seguir con las tareas y avisar cuando esté publicado | 🟡 solo datos | P10 |
 | Q240 | 517 | Saber si faltan cientos de cosas por subir y miles de portadas, y cuál es el estado; todo le sigue pareciendo  | ⏳ pendiente de una tarea | P9, P10 |
-| Q241 | 518 (+519) | Fotos sin cortar y rápidas; que no parpadee al recargar; navegación y accesos claros; dónde están los sellos;  | ⏳ pendiente de una tarea | P9, P10 |
-| Q242 | 520 | Saber por qué se recortaron las fotos y por qué cambian de aspecto según la pantalla; que volver atrás lleve s | ⏳ pendiente de una tarea | P10 |
-| Q243 | 521 (+522) | No copiar una sola web: analizar varias enteras, en línea y con las capturas enviadas, y juntar lo que tienen  | ⏳ pendiente de una tarea | P10 |
-| Q244 | 523 | Mirar también webs de referencia de otros negocios, no solo de música, para saber cómo resolver de forma óptim | ⏳ pendiente de una tarea | P10 |
-| Q245 | 524 | Que haya un modelo definido antes de diseñar y programar: entidades, tipos, campos obligatorios y opcionales,  | ⏳ pendiente de una tarea | P18 |
-| Q246 | 526 | Que la revisión de cada línea de código, pruebas y sus variantes, configuración, infraestructura, CI y workflo | ⏳ pendiente de una tarea | P10 |
+| Q241 | 518 (+519) | Fotos sin cortar y rápidas; que no parpadee al recargar; navegación y accesos claros; dónde están los sellos;  | 🟡 solo datos | P9, P10 |
+| Q242 | 520 | Saber por qué se recortaron las fotos y por qué cambian de aspecto según la pantalla; que volver atrás lleve s | 🟡 solo datos | P10 |
+| Q243 | 521 (+522) | No copiar una sola web: analizar varias enteras, en línea y con las capturas enviadas, y juntar lo que tienen  | 🟡 solo datos | P10 |
+| Q244 | 523 | Mirar también webs de referencia de otros negocios, no solo de música, para saber cómo resolver de forma óptim | 🟡 solo datos | P10 |
+| Q245 | 524 | Que haya un modelo definido antes de diseñar y programar: entidades, tipos, campos obligatorios y opcionales,  | 🟡 solo datos | P18 |
+| Q246 | 526 | Que la revisión de cada línea de código, pruebas y sus variantes, configuración, infraestructura, CI y workflo | 🟡 solo datos | P10 |
 | Q247 | 527 | Cómo saber que en las 600 tareas y los 300 ficheros no hay nada inventado: ni la solución, ni la validación, n | ⏳ pendiente de una tarea | P10 |
 | Q248 | 528 | Acabar las tareas pendientes y cerrar esta fase completa, con pruebas unitarias, de integración, de aceptación | ⏳ pendiente de una tarea | P10 |
 | Q249 | 530 | No acepta el rediseño: se ve casi igual que antes (estilos, distribución, pestañas y cabecera). Pide elegir en | ⏳ pendiente de una tarea | P9, P10 |
-| Q250 | 531 | Que el rediseño salga de una comparativa completa de cada pantalla: uso, temas, colores, letras, funciones, na | ⏳ pendiente de una tarea | P9, P10 |
+| Q250 | 531 | Que el rediseño salga de una comparativa completa de cada pantalla: uso, temas, colores, letras, funciones, na | 🟡 solo datos | P9, P10 |
 | Q251 | 534 | Que la web vaya rápida y suave como las conocidas: datos ya listos al navegar, bajar despacio o deprisa sin hu | ⏳ pendiente de una tarea | X132, X136 |
 | Q252 | 535 | Nada de fotos borrosas mientras llega la buena: no lo ha visto en webs de este estilo y no es una opción | ⏳ pendiente de una tarea | X132, X136 |
 | Q253 | 536 | Arreglar el problema de fondo de la velocidad, sin añadir parches | ⏳ pendiente de una tarea | X132, X136 |
@@ -309,14 +307,16 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q255 | 540 | Que el análisis de las imágenes esté hecho en todas las pantallas, no en unas cuantas | ⏳ pendiente de una tarea | X132, X136 |
 | Q256 | 542 | Terminar sin parar, con agentes en paralelo, para mañana por la mañana: el rediseño, las imágenes al instante  | ⏳ pendiente de una tarea | X132, X136 |
 | Q257 | 544 | Usar frameworks que ya existen en lugar de código propio, y hacerlo todo de cero si hace falta; y que se le co | ⏳ pendiente de una tarea | X132, X136 |
-| Q258 | 545 | El rediseño aún tiene muchos fallos: Tidal como servicio principal, desplegables raros que se quedan marcados, | ⏳ pendiente de una tarea | X137, X42, X43, X270 |
+| Q258 | 545 | El rediseño aún tiene muchos fallos: Tidal como servicio principal, desplegables raros que se quedan marcados, | 🟢 navegador | X137, X42, X43, X270 |
 | Q259 | 546 | Navegación a varios niveles, vertical (álbum, artista) y horizontal (vistas y menú de abajo), y que bajando si | 🟢 navegador | X137, X270, X136 |
 | Q260 | 547 | Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos op | ⏳ pendiente de una tarea | X62, X24, X31, X82, D3 |
 | Q261 | 550 (+548) | No quiere discos antiguos: solo los años configurados (2025, 2026 y 2027); los demás los pedirá él por el fluj | ⚪ sin comprobar: solo cita un requisito general | P10 |
 | Q262 | 552 | En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin c | ⏳ pendiente de una tarea | X304, X24 |
 | Q263 | 553 | Revisar letra, tamaño y color de cada dato, en los 4 estilos y en claro y oscuro: que nada sea blanco o negro  | 🟢 navegador | I2, X310, X130 |
 | Q264 | 556 (+555) | Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web | ⏳ pendiente de una tarea | R37 |
+| Q265 | 558 | Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se  | ⏳ pendiente de una tarea | R37 |
+| Q266 | 559 | Que al recargar la página quede igual: en la de un disco se pierden las flechas | ⏳ pendiente de una tarea | X87, X270 |
 
-## Mensajes que no piden nada (299)
+## Mensajes que no piden nada (300)
 
-554, 551, 549, 543, 541, 539, 538, 533, 532, 529, 525, 514, 509, 508, 504, 503, 354, 353, 303, 491, 490, 487, 485, 482, 481, 480, 475, 474, 473, 472, 471, 468, 462, 458, 457, 455, 454, 449, 447, 443, 441, 435, 421, 416, 417, 413, 414, 415, 408, 409, 410, 411, 406, 404, 405, 403, 402, 401, 400, 399, 398, 397, 396, 395, 394, 393, 390, 391, 392, 386, 387, 388, 389, 384, 385, 383, 382, 380, 381, 379, 378, 377, 376, 375, 373, 372, 371, 370, 369, 367, 366, 365, 364, 363, 361, 359, 358, 357, 356, 355, 352, 351, 350, 349, 348, 347, 346, 345, 344, 343, 342, 341, 338, 337, 336, 335, 334, 333, 332, 331, 330, 329, 328, 327, 326, 325, 324, 323, 322, 321, 320, 319, 318, 317, 316, 315, 314, 313, 312, 311, 310, 309, 308, 307, 301, 299, 295, 294, 291, 290, 289, 288, 286, 285, 284, 283, 282, 280, 279, 277, 276, 275, 273, 272, 271, 269, 268, 267, 264, 261, 258, 255, 253, 249, 248, 244, 240, 239, 238, 237, 231, 230, 229, 228, 227, 226, 225, 224, 223, 222, 220, 219, 217, 216, 215, 214, 213, 209, 208, 5, 7, 12, 162, 163, 165, 166, 167, 169, 170, 171, 173, 174, 176, 177, 178, 179, 180, 181, 183, 184, 185, 186, 187, 189, 190, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99, 100, 101, 104, 106, 108, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 125, 126, 127, 128, 129, 130, 137, 140, 149, 150, 151, 152, 153, 155, 157, 158
+557, 554, 551, 549, 543, 541, 539, 538, 533, 532, 529, 525, 514, 509, 508, 504, 503, 354, 353, 303, 491, 490, 487, 485, 482, 481, 480, 475, 474, 473, 472, 471, 468, 462, 458, 457, 455, 454, 449, 447, 443, 441, 435, 421, 416, 417, 413, 414, 415, 408, 409, 410, 411, 406, 404, 405, 403, 402, 401, 400, 399, 398, 397, 396, 395, 394, 393, 390, 391, 392, 386, 387, 388, 389, 384, 385, 383, 382, 380, 381, 379, 378, 377, 376, 375, 373, 372, 371, 370, 369, 367, 366, 365, 364, 363, 361, 359, 358, 357, 356, 355, 352, 351, 350, 349, 348, 347, 346, 345, 344, 343, 342, 341, 338, 337, 336, 335, 334, 333, 332, 331, 330, 329, 328, 327, 326, 325, 324, 323, 322, 321, 320, 319, 318, 317, 316, 315, 314, 313, 312, 311, 310, 309, 308, 307, 301, 299, 295, 294, 291, 290, 289, 288, 286, 285, 284, 283, 282, 280, 279, 277, 276, 275, 273, 272, 271, 269, 268, 267, 264, 261, 258, 255, 253, 249, 248, 244, 240, 239, 238, 237, 231, 230, 229, 228, 227, 226, 225, 224, 223, 222, 220, 219, 217, 216, 215, 214, 213, 209, 208, 5, 7, 12, 162, 163, 165, 166, 167, 169, 170, 171, 173, 174, 176, 177, 178, 179, 180, 181, 183, 184, 185, 186, 187, 189, 190, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99, 100, 101, 104, 106, 108, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 125, 126, 127, 128, 129, 130, 137, 140, 149, 150, 151, 152, 153, 155, 157, 158

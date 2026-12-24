@@ -1,12 +1,12 @@
 {
  "cuenta": {
-  "datos": 146,
-  "fallo": 9,
-  "navegador": 30,
+  "datos": 154,
+  "fallo": 8,
+  "navegador": 31,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
-  "pendiente": 46
+  "pendiente": 40
  },
  "peticiones": [
   {
@@ -262,9 +262,9 @@
    "requisitos": [
     "M5"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "M5 · sin_jerga: fallo"
+    "M5 · sin_jerga: ok (datos)"
    ]
   },
   {
@@ -3544,7 +3544,7 @@
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.611, N9.596"
+    "faltan N9.596"
    ]
   },
   {
@@ -3558,11 +3558,10 @@
     "P9",
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.612, N9.613, N9.614, N9.615, N9.611"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3573,10 +3572,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.612, N9.616"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3589,10 +3587,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.613, N9.614, N9.617"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3603,10 +3600,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.613, N9.614, N9.616"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3617,11 +3613,10 @@
    "requisitos": [
     "P18"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
     "P18 · modelo_de_datos: ok (datos)",
-    "P18 · sellos_revisados: ok (datos)",
-    "faltan N9.618, N9.619, N9.620"
+    "P18 · sellos_revisados: ok (datos)"
    ]
   },
   {
@@ -3632,10 +3627,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.622"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3649,7 +3643,7 @@
    "nivel": "pendiente",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.626, N9.622"
+    "faltan N9.626"
    ]
   },
   {
@@ -3663,7 +3657,7 @@
    "nivel": "pendiente",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.626, N9.622"
+    "faltan N9.626"
    ]
   },
   {
@@ -3679,7 +3673,7 @@
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.629, N9.630, N9.631, N9.632, N9.633"
+    "faltan N9.633"
    ]
   },
   {
@@ -3691,11 +3685,10 @@
     "P9",
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.634, N9.629, N9.630"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3791,7 +3784,7 @@
    "detalle": [
     "X132 · web:X132: pasa en el navegador",
     "X136 · web:X136: pasa en el navegador",
-    "faltan N9.635, N9.629, N9.630, N9.631, N9.632, N9.633"
+    "faltan N9.635, N9.633"
    ]
   },
   {
@@ -3821,13 +3814,12 @@
     "X43",
     "X270"
    ],
-   "nivel": "pendiente",
+   "nivel": "navegador",
    "detalle": [
     "X137 · web:X137: pasa en el navegador",
     "X42 · web:X42: pasa en el navegador",
     "X43 · web:X43: pasa en el navegador",
-    "X270 · web:X270: pasa en el navegador",
-    "faltan N9.629"
+    "X270 · web:X270: pasa en el navegador"
    ]
   },
   {
@@ -3932,6 +3924,36 @@
    "detalle": [
     "R37 · ejecucion_sin_parar: ok (datos)",
     "faltan N9.644, N9.649"
+   ]
+  },
+  {
+   "id": "Q265",
+   "mensaje": 558,
+   "tambien": [],
+   "pide": "Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se pueda",
+   "requisitos": [
+    "R37"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "R37 · ejecucion_sin_parar: ok (datos)",
+    "faltan N9.644, N9.649, N0.27, N9.596"
+   ]
+  },
+  {
+   "id": "Q266",
+   "mensaje": 559,
+   "tambien": [],
+   "pide": "Que al recargar la página quede igual: en la de un disco se pierden las flechas",
+   "requisitos": [
+    "X87",
+    "X270"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "X87 · web:X87: pasa en el navegador",
+    "X270 · web:X270: pasa en el navegador",
+    "faltan N9.650"
    ]
   }
  ]
