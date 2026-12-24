@@ -1498,5 +1498,21 @@ select, button, input { font-family: var(--letra); }
 [data-estilo="escenario"] main:not(.lista, .grande, .tabla) .rejilla:not(.protagonista, .carril) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; }
 [data-estilo="escenario"] main:not(.lista, .grande, .tabla) .rejilla:not(.protagonista, .carril) > .tarjeta { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; align-items: center; padding: 0 12px 0 0; border-radius: var(--radio); overflow: hidden; background: color-mix(in srgb, var(--tono, #888) 26%, var(--superficie)); --tinta-suave: var(--tinta); }
 [data-estilo="escenario"] main:not(.lista, .grande, .tabla) .rejilla:not(.protagonista, .carril) .portada { border-radius: 0; box-shadow: none; }
+/* listas largas en trozos (02-portadas.js, N9.635): entre trozo y trozo, el mismo aire que entre filas; los que ya se han medido no se colocan ni se pintan mientras están lejos */
+.trozo + .trozo { margin-top: var(--aire-filas, 26px); }
+main.lista, main.tabla { --aire-filas: 0; }
+main.grande { --aire-filas: 28px; }
+@media (min-width: 1100px) { main.lista { --aire-filas: 26px; } }
+[data-estilo="escenario"] main:not(.lista, .grande, .tabla) { --aire-filas: 12px; }
+@media (max-width: 559px) { [data-estilo="fanzine"] main:not(.lista, .tabla) { --aire-filas: 14px; } }
+/* en el ordenador, la tabla con columnas fijas: con las del navegador, que mira todas las filas para repartir el ancho, 1.500 discos iban a 4 fotogramas por segundo */
+@media (min-width: 701px) {
+  .tabla-discos, .tabla-discos :is(thead, tbody) { display: block; }
+  .tabla-discos :is(thead, tbody) tr { display: grid; gap: 0; grid-template-columns: 152px minmax(0, 1.2fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.2fr) 58px 84px 122px; align-items: center; }
+  .tabla-discos tbody tr { border-bottom: 1px solid var(--linea); }
+  .tabla-discos td { max-width: none; border: 0; }
+}
+@media (min-width: 701px) and (max-width: 1000px) { .tabla-discos :is(thead, tbody) tr { grid-template-columns: 146px minmax(0, 1.2fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.2fr) 64px; } .tabla-discos :is(th, td):nth-child(n+7) { display: none; } }
+.trozo.medido { content-visibility: auto; overflow-clip-margin: 16px; }
 @media (max-width: 559px) { main:not(.lista):not(.grande) .con-grande + .rejilla > .tarjeta:first-child { grid-column: 1 / -1; } }
 [data-estilo="escenario"] main:not(.lista, .grande, .tabla) .con-grande + .rejilla:not(.protagonista, .carril) > .tarjeta:first-child { grid-column: 1 / -1; grid-template-columns: minmax(0, min(50%, 240px)) minmax(0, 1fr); }

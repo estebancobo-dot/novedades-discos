@@ -22,7 +22,7 @@ for (const [nombre, ruta, y, volver] of [['la portada', './', 0], ['la lista a m
     await p.waitForFunction(() => window.PRIMERO);
     const r = await p.evaluate(() => window.PRIMERO);
     expect(Math.abs(r.y - await p.evaluate(() => scrollY)), JSON.stringify(r)).toBeLessThanOrEqual(1);
-    expect(Math.abs(r.y - antes), 'el mismo sitio de la lista (el simulador de móvil cambia 8 px el alto de un botón al salir)').toBeLessThanOrEqual(10);
+    expect(Math.abs(r.y - antes), `${antes} px antes; ${await p.evaluate(() => sessionStorage.getItem('nd:y'))} guardado; el mismo sitio de la lista (el simulador de móvil cambia 8 px el alto de un botón al salir)`).toBeLessThanOrEqual(10);
     expect(r).toMatchObject({ sinCargar: 0, cargando: false, ficha: ruta === 'ficha' }); if (!/sellos/.test(ruta)) expect(r.fotos).toBeGreaterThan(0);
     await c.close();
   });

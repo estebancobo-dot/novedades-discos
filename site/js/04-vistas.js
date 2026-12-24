@@ -36,6 +36,7 @@ function rejillaFama(ds, minimo = MIN_VISIBLES, conHeroe = false, clase = "") {
 function conectarMas() {
   const mas = $("#mas");
   if (mas) mas.onclick = () => { if (mas.hasAttribute("data-resto") && RESTO_PENDIENTE) cargarResto(true).then(pintarMas); else pintarMas(); };      // portada: las semanas anteriores esperan al resto (N9.102-4.9)
+  alVagar(medirTrozos);
   // carga continua: al acercarse el botón "Ver más", se pinta la tanda siguiente (el botón sigue para teclado)
   observadorMas?.disconnect();
   if (mas && "IntersectionObserver" in window) {
@@ -66,8 +67,9 @@ function pintarTabla(lista, main) {
       <td class="c-disco"><button class="abre-ficha enlace-filtro" data-id="${esc(d.id)}" title="${esc(d.titulo)}">${esc(d.titulo)}</button></td>
       <td class="c-sello" title="${esc(d.sello || "")}">${esc(d.sello || "")}</td><td class="c-genero">${esc(estiloDe(d, 1))}</td>
       <td class="c-nota">${cajaNota(d)}</td><td class="t-num c-resenas">${d.n_resenas || ""}</td><td class="c-pais">${esc(d.pais ? nombrePais(d.pais) : "")}</td></tr>`;
+  const filas = ds => { let h = ""; for (let i = 0; i < ds.length; i += 100) h += `<tbody class="trozo" data-caben="100">${ds.slice(i, i + 100).map(fila).join("")}</tbody>`; return h; };
   main.innerHTML = `<section class="semana" data-seccion="tabla"><h2 class="barra-lista"><span class="b-n">${t("discos.n", { n: totalPerezoso() ?? orden.length })}${RESTO_PENDIENTE ? "+" : ""}</span>${botonesVista()}</h2>
-    <div class="tabla-caja"><table class="tabla-discos"><thead><tr>${cab}</tr></thead><tbody>${vis.map(fila).join("")}</tbody></table></div>
+    <div class="tabla-caja"><table class="tabla-discos"><thead><tr>${cab}</tr></thead>${filas(vis)}</table></div>
     ${orden.length > vis.length ? `<button class="mas" id="mas">${t("comun.ver_mas")}</button>` : ""}</section>`;
   main.querySelector("thead").onclick = e => {
     const b = e.target.closest("button[data-col]"); if (!b) return;
@@ -76,7 +78,8 @@ function pintarTabla(lista, main) {
     estado.tandas = 1; pintar();
   };
   const mas = $("#mas"); if (mas) mas.onclick = pintarMas;
-  const cuerpo = main.querySelector("tbody"); const filas = ds => ds.map(fila).join(""); crecer(100, orden, ordenar, filas, ds => anadirHTML(cuerpo, filas(ds)));
+  const tabla = main.querySelector("table"); crecer(100, orden, ordenar, filas, ds => anadirHTML(tabla, filas(ds)));
+  alVagar(medirTrozos);
   pintarMeses();
 }
 

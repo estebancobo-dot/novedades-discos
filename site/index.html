@@ -28,7 +28,7 @@ function ponerTema(v){var fijo=v==="light"||v==="dark",r=document.documentElemen
 <link rel="icon" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-192.png">
 <link rel="alternate" type="application/rss+xml" title="Todas las novedades" data-i18n-attr="title=panel.rss_todo" href="rss/todo.xml">
-<link rel="stylesheet" href="styles.css?v=199c74e2">
+<link rel="stylesheet" href="styles.css?v=91ea797c">
 <!-- X15: si el idioma de quien entra no es el de los textos escritos en esta página (es), se ocultan la cabecera y la barra
      hasta tener sus textos en su idioma (app.js quita la clase en aplicarTextos): así no se ve español y luego inglés -->
 <script>(function(){try{var d=document.documentElement,L=(d.dataset.idiomas||"es").split(/\s+/),p=new URLSearchParams(location.search).get("lang"),g=null,l=null;try{g=JSON.parse(localStorage.getItem("nd:idioma"))}catch(e){}if(L.indexOf(p)>=0)l=p;else if(L.indexOf(g)>=0)l=g;else{var n=navigator.languages||[navigator.language||""];for(var i=0;i<n.length&&!l;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>=0)l=c}}if(!l)l=L.indexOf(d.dataset.defecto)>=0?d.dataset.defecto:L[0];if(l!==L[0]){var k=document.createElement("link");k.rel="preload";k.as="fetch";k.crossOrigin="anonymous";k.href="i18n/"+l+".json"+(d.dataset.textos||"");document.head.appendChild(k);d.classList.add("espera-idioma");setTimeout(function(){d.classList.remove("espera-idioma")},2500)}}catch(e){}})()</script>
@@ -203,9 +203,9 @@ function ponerTema(v){var fijo=v==="light"||v==="dark",r=document.documentElemen
 </footer>
 <!-- N9.110: el código va en 8 scripts clásicos con defer (se ejecutan en este orden y comparten el ámbito global); scraper/web.py les pone ?v=<hash> -->
 <script src="js/01-base.js?v=e359e8a0" defer></script>
-<script src="js/02-portadas.js?v=fa0e991d" defer></script>
-<script src="js/03-listado.js?v=e6a1051b" defer></script>
-<script src="js/04-vistas.js?v=1c8c67dc" defer></script>
+<script src="js/02-portadas.js?v=35ece929" defer></script>
+<script src="js/03-listado.js?v=5a0be638" defer></script>
+<script src="js/04-vistas.js?v=dcff3392" defer></script>
 <script src="js/05-artista.js?v=515f7207" defer></script>
 <script src="js/06-busqueda-datos.js?v=cd4613a6" defer></script>
 <script src="js/07-ficha.js?v=beb9b3ed" defer></script>

@@ -127,16 +127,19 @@ con sello, país y cita; calendario y RSS.
   | idiomorph 0.8.0 | 2 de 2 | 0 de 1 | 9,2 ms | 10,6 KB |
   | morphdom 2.7.8 | 0 de 2 | 0 de 1 | 6,7 ms | no medido |
 
-- **Rehacer la web con Svelte o Preact** (N9.566, 22-dic; la misma lista de discos hecha de las tres maneras dentro de la web real; móvil de 412 px con procesador 4 veces más lento, mediana de 9; el tiempo incluye
-  colocar la página). Se queda lo propio: Preact empata y Svelte sale algo más lento; ninguna deja fotos en blanco. Repetido el 23-dic (N9.623) al filtrar: propio 107 ms, Preact 75, idiomorph 92; 0 fotos rehechas en las tres. No se nota.
+- **Rehacer la web con un framework** (N9.566 y N9.635). Repetido la noche del 24-dic con la portada y «Todas las fechas» de la web real, hechas también con Preact, Svelte 5 y TanStack Virtual (la que usan muchas listas largas:
+  solo deja en la página lo que se ve). Móvil con procesador 3 veces más lento, 20 Mbit/s, mediana de 3. Diferencias de menos del 20 % son ruido.
 
-  | | Abrir 120 discos | Ver 30 más | Filtrar por rock | Quitar el filtro | Ordenar por nota | Peso añadido |
-  |---|---|---|---|---|---|---|
-  | Lo propio | 100 ms | 56 ms | 125 ms | 113 ms | 147 ms | 0 |
-  | Preact 11.3.0 | 161 ms | 43 ms | 122 ms | 125 ms | 176 ms | 7 KB |
-  | Svelte 5.63.0 | 180 ms | 74 ms | 190 ms | 228 ms | 381 ms | 18 KB |
+  | | Abrir con sus fotos | Con 3.000 discos recorridos: fotogramas/s al bajar | Volver a la lista | Peso del código |
+  |---|---|---|---|---|
+  | Lo propio, antes | 831 ms | 14 | 1.598 ms | 111 KB |
+  | Preact | 852 ms | 13 | 1.814 ms | 116 KB |
+  | Svelte 5 | 884 ms | 12 | 1.674 ms | 142 KB |
+  | TanStack Virtual | 1.060 ms | 58 | 97 ms | 123 KB |
+  | **Lo propio, en trozos** | 801 ms | 58 | 196 ms | 112 KB |
 
-  Repetido dos veces: los tiempos bailan hasta un 40 %, así que diferencias menores no cuentan. Lo que sí ahorraría un framework son unas 60 líneas propias que conservan las fotos (`02-portadas.js`).
+  Lo que frenaba era dibujar miles de tarjetas, y Preact y Svelte las dejan igual. TanStack lo arregla quitándolas, pero «buscar en la página» deja de encontrarlas. `content-visibility` del navegador (`enTrozos`, `medirTrozos` en
+  `02-portadas.js`) da lo mismo sin quitarlas. Vale para rejilla, lista, grande y tabla, en móvil y ordenador; lo vigila el final de `huecos.cjs`.
 - **Pagefind o MiniSearch en lugar del buscador propio** (N9.507, 22-dic; mismos discos, artistas y sellos). Se queda lo propio. «Azar»: 300 nombres sacados al azar, 139 con una errata puesta por un programa.
 
   | | Lo esperado entre los 3 primeros, lista fija | Azar | De ellos, con errata | Se baja una vez | Por búsqueda |

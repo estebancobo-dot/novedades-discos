@@ -41,6 +41,22 @@ function INSTRUMENTO() {
       return { abrir, pct: pct.map(([vistas, faltan]) => vistas ? Math.round(100 * faltan / vistas) : 0) };
     } finally { await ctx.close(); }
   }
+  // la misma lista con 1.500 discos ya recorridos: bajar por ella, irse a otra pestaña y volver donde se estaba (una lista de 120 discos no enseñaba que con miles iba a 10 fotogramas por segundo)
+  async function larga(vista, ancho) {
+    const ctx = await b.newContext({ viewport: { width: ancho, height: 830 }, locale: 'es-ES', ignoreHTTPSErrors: true, ...(ancho < 760 ? { isMobile: true, hasTouch: true, deviceScaleFactor: 2.625 } : {}) });
+    try {
+      await ctx.addInitScript(v => localStorage.setItem('nd:vista', JSON.stringify(v)), vista);
+      const p = await ctx.newPage(), c = await ctx.newCDPSession(p), DISCO = '#contenido :is(.tarjeta, tbody tr)'; await p.goto(URL_BASE + '?desde=2025-01-01', { waitUntil: 'commit' });
+      await p.waitForFunction(s => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector(s), DISCO, { timeout: 30000 }); await p.waitForTimeout(1000);
+      const n = await p.evaluate(async s => { const cuantos = () => document.querySelectorAll(s).length; for (let i = 0; i < 300 && cuantos() < 1500 && document.querySelector('#mas'); i++) { document.querySelector('#mas').click(); await new Promise(r => setTimeout(r, 30)); } return cuantos(); }, DISCO);
+      if (n < 1500) return { error: `solo salen ${n} discos` };
+      await p.waitForTimeout(1500); await c.send('Emulation.setCPUThrottlingRate', { rate: 3 }); await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight * .4)); await p.waitForTimeout(1200);
+      const fps = await p.evaluate(() => new Promise(ok => { const y0 = scrollY, t0 = performance.now(); let n = 0; const f = () => { const t = performance.now() - t0; n++; scrollTo({ top: y0 + 3 * t, behavior: 'instant' }); if (t < 3000) requestAnimationFrame(f); else ok(Math.round(n / t * 1000)); }; requestAnimationFrame(f); }));
+      await p.waitForTimeout(600); const y = await p.evaluate(() => scrollY); await p.click('#secciones [data-destino="mejor"]'); await p.waitForSelector('.ranking-disco'); await p.waitForTimeout(800);
+      const volver = await p.evaluate(s => new Promise(ok => { const t = performance.now(); history.back(); const f = () => { if (document.querySelectorAll(s).length > 1000 || performance.now() - t > 9000) requestAnimationFrame(() => ok(Math.round(performance.now() - t))); else requestAnimationFrame(f); }; requestAnimationFrame(f); }), DISCO);
+      await p.waitForTimeout(500); return { fps, volver, salto: Math.round(Math.abs(await p.evaluate(() => scrollY) - y)) };
+    } finally { await ctx.close(); }
+  }
   const ini = await (await fetch(URL_BASE + 'data/inicio.json')).json(), lunes = new Date(Date.parse(ini.actualizado)); lunes.setUTCDate(lunes.getUTCDate() - (lunes.getUTCDay() + 6) % 7 - 7);
   const mas = (f, n) => new Date(+f + n * 864e5).toISOString().slice(0, 10), pasado = new Date(ini.actualizado); pasado.setUTCDate(0);
   const datos = { semana: mas(lunes, 0), fin: mas(lunes, 6), mes: pasado.toISOString().slice(0, 7), discos: ini.discos.filter(d => d.portada).slice(0, 30) };
@@ -51,5 +67,10 @@ function INSTRUMENTO() {
   const fallos = [];
   for (const k of Object.keys(PANTALLAS)) { let r = res[k]; if (!r) continue; if (mal(r)) r = await una(k);      // un pico de la máquina no se repite; un fallo de verdad, sí
     console.log(k.padEnd(17), r.error || `fotos al abrir ${String(r.abrir).padStart(4)} ms · sin pintar al bajar: ${r.pct.map((x, i) => `${x} % a ${VELOCIDADES[i]} px/s`).join(' · ')}`); if (mal(r)) fallos.push(k); }
-  await b.close(); console.log(fallos.length ? `NO CUMPLE: ${fallos.join(', ')} (topes ${limite.join(', ')} % y ${abrirMax} ms)` : 'Ninguna pantalla enseña huecos'); process.exit(fallos.length ? 1 : 0);
+  if (!SOLO.length || SOLO.includes('larga')) for (const [vista, ancho] of [['rejilla', 412], ['tabla', 412], ['rejilla', 1280], ['tabla', 1280]]) {
+    const una = async () => { try { return await larga(vista, ancho); } catch (e) { return { error: String(e).split('\n')[0].slice(0, 160) }; } }, mal = r => r.error || r.fps < tope('lista_larga_fps_min') || r.volver > tope('lista_larga_volver_ms_max') || r.salto > 4;
+    let r = await una(); if (mal(r)) r = await una(); const k = `1.500 discos, ${vista} a ${ancho} px`;
+    console.log(k, r.error || `${r.fps} fotogramas/s al bajar · volver a la lista ${r.volver} ms · se mueve ${r.salto} px`); if (mal(r)) fallos.push(k);
+  }
+  await b.close(); console.log(fallos.length ? `NO CUMPLE: ${fallos.join(', ')} (topes en data/presupuesto_rendimiento.yaml)` : 'Ninguna pantalla enseña huecos'); process.exit(fallos.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

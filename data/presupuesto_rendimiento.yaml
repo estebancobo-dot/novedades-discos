@@ -68,6 +68,9 @@ pantalla_portada_contenido_ms_max: 1300
 huecos_despacio_pct_max: 2        # bajando a 1.000 px/s
 huecos_normal_pct_max: 3          # a 3.000 px/s
 huecos_deprisa_pct_max: 5         # a 9.000 px/s (diez pantallas por segundo)
+# con 1.500 discos ya recorridos (24-dic, procesador 3 veces más lento): 55-60 fotogramas/s y 40-150 ms al volver; antes de los trozos, 4-13 y 1.200-1.600
+lista_larga_fps_min: 30
+lista_larga_volver_ms_max: 700
 huecos_fotos_al_abrir_ms_max: 2500      # desde que se ve la lista hasta que están todas sus fotos, sin nada guardado
 pantalla_portada_fotos_ms_max: 3200
 pantalla_recarga_contenido_ms_max: 800

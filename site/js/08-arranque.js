@@ -387,7 +387,9 @@ function guardarFoto() {
     localStorage.setItem("nd:foto", JSON.stringify({ v: 2, dia: fechaMovil(), ancho: innerWidth >= 900, cab, sec: sec.outerHTML }));
   } catch (e) { /* modo privado o sin sitio: la próxima vez sale la previa de siempre */ }
 }
-addEventListener("pagehide", () => { try { sessionStorage.setItem("nd:y", Math.round(scrollY) + ($(".cab").classList.contains("oculta") ? "o" : "") + " " + location.href); } catch (e) { /* modo privado */ } });      // la usa el guion «recarga» de index.html
+// se guarda la altura en la que la persona se quedó parada: al marcharse, el navegador puede recolocar la página unos píxeles (y se volvía 19 más allá)
+let Y_PARADA = 0, TEMP_Y; addEventListener("scroll", () => { clearTimeout(TEMP_Y); TEMP_Y = setTimeout(() => { Y_PARADA = scrollY; }, 120); }, { passive: true });
+addEventListener("pagehide", () => { try { sessionStorage.setItem("nd:y", Math.round(Math.abs(scrollY - Y_PARADA) < 40 ? Y_PARADA : scrollY) + ($(".cab").classList.contains("oculta") ? "o" : "") + " " + location.href); } catch (e) { /* modo privado */ } });      // la usa el guion «recarga» de index.html
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") guardarFoto(); });
 
 // En la primera visita, sw.js empieza cuando la página ya está cargada: se le dice qué fotos y datos se han bajado para que los guarde (si no, la segunda vez se bajaban otra vez)

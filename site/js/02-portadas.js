@@ -106,10 +106,36 @@ function crecer(porTanda, orden, ordenar, html, anadir) {
   };
   VISTAS.lista.siguientes = (n, cuantas) => { const l = []; for (; l.length < cuantas && n * porTanda < orden.length; n++) l.push(...fotosDe(html(deTanda(orden, n + 1, porTanda)))); return l; };      // las fotos de los trozos que vienen
 }
+// N9.635: una lista larga va en trozos de filas enteras. En cuanto un trozo se ha colocado una vez se apunta su alto y el navegador deja de colocarlo y pintarlo mientras está lejos
+// (content-visibility, styles.css; sigue en la página: «buscar en la página» lo encuentra). Con 3.000 discos recorridos bajaba a 14 fotogramas por segundo y volver a la pestaña tardaba 1,6 s.
+const ANCHA = matchMedia("(min-width: 900px)"), ESTRECHA = matchMedia("(max-width: 559px)");
+const htmlTrozo = (ds, caben) => `<div class="rejilla trozo" data-caben="${caben}">${ds.map(d => tarjeta(d)).join("")}</div>`;
+function enTrozos(ds, grande = false) {      // 12 y 60 dan filas enteras con cualquier número de columnas; el disco grande ocupa dos sitios o, si va a todo el ancho, su propio trozo
+  const max = ANCHA.matches ? 60 : 12, solo = grande && VISTA === "rejilla" && (ESTRECHA.matches || document.documentElement.dataset.estilo === "escenario");
+  let h = ""; for (let i = 0, n = solo ? 1 : grande && VISTA === "rejilla" ? max - 1 : max; i < ds.length; i += n, n = max) h += htmlTrozo(ds.slice(i, i + n), n);
+  return h;
+}
+function seguirTrozos(ultimo, ds) {      // completa el último trozo y sigue con otros
+  const caben = ultimo.dataset.caben - ultimo.children.length, ya = ds.slice(0, caben), resto = ds.slice(caben);
+  if (resto.length) ultimo.after(plantilla(enTrozos(resto)));
+  if (ya.length) anadirHTML(ultimo, ya.map(d => tarjeta(d)).join(""));
+}
+function medirTrozos() {
+  const l = [...document.querySelectorAll("#contenido .trozo:not(.medido)")], fin = l.at(-1);
+  if (fin && $("#mas") && fin.children.length < fin.dataset.caben) l.pop();      // al último aún le faltan discos
+  l.map(x => [x, x.offsetHeight]).forEach(([x, alto]) => { if (alto) { x.style.containIntrinsicHeight = `auto ${alto}px`; x.classList.add("medido"); } });
+}
+let ANCHO_TROZOS = innerWidth;
+addEventListener("resize", () => {      // girar el móvil cambia el alto de todos, también en las pantallas guardadas
+  if (innerWidth === ANCHO_TROZOS) return; ANCHO_TROZOS = innerWidth;
+  for (const n of [$("#contenido"), ...[...VISTAS.guardadas.values()].flatMap(v => v.nodos)]) n.querySelectorAll?.(".trozo.medido").forEach(x => { x.classList.remove("medido"); x.style.containIntrinsicHeight = ""; });
+  alVagar(medirTrozos);
+});
+for (const m of [ANCHA, ESTRECHA]) m.addEventListener("change", () => { if (DATOS && $("#contenido .trozo")) pintar(); });      // otras columnas: otros trozos
 function pintarMas() {
   estado.tandas++;
   const a = VISTAS.actual, quedan = a?.lista && a.ver === VISTAS.ver ? a.lista(estado.tandas) : null;
-  if (quedan !== null) { a.tandas = estado.tandas; if (quedan) conectarMas(); else { observadorMas?.disconnect(); $("#mas")?.remove(); } return; }
+  if (quedan !== null) { a.tandas = estado.tandas; if (quedan) conectarMas(); else { observadorMas?.disconnect(); $("#mas")?.remove(); alVagar(medirTrozos); } return; }
   AMPLIANDO = true; try { pintar(); } finally { AMPLIANDO = false; }
 }
 // lo que se añade al final de una pantalla (el resto de la portada, tras las primeras tarjetas) reutiliza igual las imágenes
