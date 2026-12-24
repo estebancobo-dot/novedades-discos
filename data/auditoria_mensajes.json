@@ -2,11 +2,11 @@
  "cuenta": {
   "datos": 146,
   "fallo": 9,
-  "navegador": 28,
+  "navegador": 29,
   "sin_prueba": 6,
   "rechazada": 1,
-  "general": 25,
-  "pendiente": 42
+  "general": 26,
+  "pendiente": 45
  },
  "peticiones": [
   {
@@ -3808,6 +3808,97 @@
     "X132 · web:X132: pasa en el navegador",
     "X136 · web:X136: pasa en el navegador",
     "faltan N9.635"
+   ]
+  },
+  {
+   "id": "Q258",
+   "mensaje": 545,
+   "tambien": [],
+   "pide": "El rediseño aún tiene muchos fallos: Tidal como servicio principal, desplegables raros que se quedan marcados, memoria de los filtros al navegar, «atrás» que no vuelve al sitio, parpadeos y transiciones raras, menú de abajo al pulsarlo muchas veces, controles pegados, cómo cambian estilos, letra y colores y en qué se basan claro y oscuro, datos opcionales, pestañas en disco y artista; y lanzar la carga",
+   "requisitos": [
+    "X137",
+    "X42",
+    "X43",
+    "X270"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "X137 · web:X137: pasa en el navegador",
+    "X42 · web:X42: pasa en el navegador",
+    "X43 · web:X43: pasa en el navegador",
+    "X270 · web:X270: pasa en el navegador",
+    "faltan N9.629"
+   ]
+  },
+  {
+   "id": "Q259",
+   "mensaje": 546,
+   "tambien": [],
+   "pide": "Navegación a varios niveles, vertical (álbum, artista) y horizontal (vistas y menú de abajo), y que bajando sin parar por una lista larga (Country, todos los años) las portadas estén",
+   "requisitos": [
+    "X137",
+    "X270",
+    "X136"
+   ],
+   "nivel": "navegador",
+   "detalle": [
+    "X137 · web:X137: pasa en el navegador",
+    "X270 · web:X270: pasa en el navegador",
+    "X136 · web:X136: pasa en el navegador"
+   ]
+  },
+  {
+   "id": "Q260",
+   "mensaje": 547,
+   "tambien": [],
+   "pide": "Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos opcionales y pestañas; qué enseña cada vista; listas de fin de año por género y crítico; y sellos con logotipo y más datos",
+   "requisitos": [
+    "X62",
+    "X24",
+    "X31",
+    "X82",
+    "D3"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "X62 · web:X62: pasa en el navegador",
+    "X24 · web:X24: pasa en el navegador",
+    "X31 · web:X31: pasa en el navegador",
+    "X82 · web:X82: pasa en el navegador",
+    "D3 · web:D3: pasa en el navegador",
+    "faltan N9.641, N9.642, N9.643, N9.644, N9.645"
+   ]
+  },
+  {
+   "id": "Q261",
+   "mensaje": 550,
+   "tambien": [
+    548
+   ],
+   "pide": "No quiere discos antiguos: solo los años configurados (2025, 2026 y 2027); los demás los pedirá él por el flujo normal. Con esto queda sin efecto su «Si usalas» (548) a enlazar de Deezer las portadas de la discografía antigua",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "general",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "solo cita un requisito general y ninguna tarea hecha"
+   ]
+  },
+  {
+   "id": "Q262",
+   "mensaje": 552,
+   "tambien": [],
+   "pide": "En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin cargar por defecto; hacerlo bien en otra fase",
+   "requisitos": [
+    "X304",
+    "X24"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "X304 · web:X304: pasa en el navegador",
+    "X24 · web:X24: pasa en el navegador",
+    "faltan N9.642, N9.647"
    ]
   }
  ]

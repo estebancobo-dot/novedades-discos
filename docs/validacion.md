@@ -20,11 +20,11 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 3 | 1 | 0 | 0 | 0 |
 | validacion | 3 | 0 | 0 | 0 | 0 |
-| web | 270 | 0 | 0 | 0 | 1 |
+| web | 270 | 0 | 0 | 1 | 1 |
 
-**Total: 355 requisitos** · cumplen 341 · aviso 7 · no cumplen 2 · sin datos 0 · sin comprobación 5
+**Total: 356 requisitos** · cumplen 341 · aviso 7 · no cumplen 2 · sin datos 1 · sin comprobación 5
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 0, 🟡 0) · vigila 210 (🔴 2, 🟡 7) · info 4 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 0, 🟡 0) · vigila 211 (🔴 2, 🟡 7) · info 4 (🔴 0, 🟡 0)
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -86,14 +86,14 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - bandcampdaily: sin_novedades 
 - 🟡 **perdidos_reportados**: 2 de 3 en la web; 1 con causa apuntada — 2
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
-- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 81 % (aviso 70 %, fallo 90 %) — 81.4
-    - anio: 3.26 MB de 4.00 (81 %)
-    - buscar: 2.25 MB de 3.00 (75 %)
+- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 81 % (aviso 70 %, fallo 90 %) — 81.3
+    - anio: 3.25 MB de 4.00 (81 %)
+    - buscar: 2.24 MB de 3.00 (75 %)
 - 🟡 **reglas_y_cache_al_dia**: solo el 0.4 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 0.4
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**257 peticiones** sacadas del chat · cumplidas 174 · pendientes 57 · sin comprobar 25 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
+**262 peticiones** sacadas del chat · cumplidas 175 · pendientes 60 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
 
 | Petición | Mensaje | Qué pediste | Estado | Qué falta |
 |---|---:|---|---|---|
@@ -154,6 +154,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q255 | 540 | Que el análisis de las imágenes esté hecho en todas las pantallas, no en unas cuantas | 🔴 pendiente | N9.635 |
 | Q256 | 542 | Terminar sin parar, con agentes en paralelo, para mañana por la mañana: el rediseño, las imágenes al instante  | 🔴 pendiente | N9.635, N9.629, N9.630, N9.631, N9.632, N9.633 |
 | Q257 | 544 | Usar frameworks que ya existen en lugar de código propio, y hacerlo todo de cero si hace falta; y que se le co | 🔴 pendiente | N9.635 |
+| Q258 | 545 | El rediseño aún tiene muchos fallos: Tidal como servicio principal, desplegables raros que se quedan marcados, | 🔴 pendiente | N9.629 |
+| Q260 | 547 | Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos op | 🔴 pendiente | N9.641, N9.642, N9.643, N9.644, N9.645 |
+| Q262 | 552 | En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin c | 🔴 pendiente | N9.642, N9.647 |
 | Q044 | 48 | Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado | ⚪ sin comprobar | — |
 | Q074 | 90 | Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens | ⚪ sin comprobar | — |
 | Q081 | 107 | Seguir todo de forma automática sin consultarle, salvo lo que se salga de lo planeado | ⚪ sin comprobar | — |
@@ -179,6 +182,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q186 | 431 | Saber si todos los workflows se pasan al servidor nuevo o qué cambia exactamente | ⚪ sin comprobar | — |
 | Q187 | 432 | Que el servidor no sea solo para buscar: también filtrar por género, navegar, abrir un disco o un artista | ⚪ sin comprobar | — |
 | Q227 | 494 | Que se conteste a todas las preguntas en cuanto llegan | ⚪ sin comprobar | — |
+| Q261 | 550 | No quiere discos antiguos: solo los años configurados (2025, 2026 y 2027); los demás los pedirá él por el fluj | ⚪ sin comprobar | — |
 | Q025 | 10 | Pruebas de concepto saltándose Cloudflare con otras apps | ⛔ rechazada | La regla del propio usuario (mensaje 1 y CLAUDE.md) es no saltarse captchas ni b |
 | Q001 | 1 | Web de novedades de country/americana/folk y hard rock/AOR, solo discos en inglés | 🟢 cumplida | — |
 | Q002 | 1 | Mejor que el mercado frente a AOTY y la prensa: más discos, antes y con el subgénero correcto; si no, decirlo | 🟢 cumplida | — |
@@ -354,6 +358,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q235 | 511 | Revisar cada fichero de código, configuración, infraestructura y CI contra el estado del arte de hoy (librería | 🟢 cumplida | — |
 | Q236 | 512 | Saber si la ficha del disco y la del artista son siempre iguales o cambian según la información; si el análisi | 🟢 cumplida | — |
 | Q239 | 516 | Seguir con las tareas y avisar cuando esté publicado | 🟢 cumplida | — |
+| Q259 | 546 | Navegación a varios niveles, vertical (álbum, artista) y horizontal (vistas y menú de abajo), y que bajando si | 🟢 cumplida | — |
 
 ## Acierto de la clasificación (muestra ciega revisada)
 
@@ -584,7 +589,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | P41 | Cada disco tiene un identificador propio: los discos y las páginas de disco coinciden (18. | datos | vigila | consolidar | 🟢 cumple |
 | P13 | Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de | procesos | vigila | orquestacion | 🟢 cumple |
 | P9 | Todas las peticiones del chat apuntadas con sus requisitos; su estado se calcula solo | procesos | vigila | orquestacion | 🟢 cumple |
-| C21 | Cada canción de la ficha enlaza a su página (Deezer) | web | bloquea | web | 🟢 cumple |
+| C21 | Cada canción de la ficha se abre en el servicio de escucha elegido (Tidal si no se elige o | web | bloquea | web | 🟢 cumple |
 | X10 | El logo lleva al inicio (Novedades) | web | bloquea | web | 🟢 cumple |
 | X11 | «Quitar filtros» a la vista encima de los resultados en cuanto hay algún filtro | web | bloquea | web | 🟢 cumple |
 | X12 | Leyenda de las marcas (nota en color, puntos de fama, Destacado, Directo) a un toque desde | web | bloquea | web | 🟢 cumple |
@@ -600,7 +605,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X29 | En la ficha de un disco la portada se ve al instante (la pequeña del listado) y la grande, | web | bloquea | web | 🟢 cumple |
 | X30 | «Limpiar» deja la web como al entrar: quita también la búsqueda por texto, el género de ar | web | bloquea | web | 🟢 cumple |
 | X23 | Cualquier filtro (también un rango de fechas, «Este año» o «Todas las fechas») termina en  | web | bloquea | web | 🟢 cumple |
-| X24 | En la discografía de un artista, los discos que tenemos reseñados se distinguen a simple v | web | bloquea | web | 🟢 cumple |
+| X24 | En la página de un artista, los discos que tenemos van juntos, sin repetirse y sin mezclar | web | bloquea | web | 🟢 cumple |
 | X25 | Márgenes coherentes en escritorio: logo, buscador, pestañas, chips de fechas y contenido e | web | bloquea | web | 🟢 cumple |
 | X26 | Los botones de escucha abren la aplicación (Tidal, Spotify, Apple Music) cuando el disco t | web | bloquea | web | 🟢 cumple |
 | X27 | Las fechas rápidas se ven enteras: en el móvil, en un desplegable (mensaje 507, N9.597); e | web | bloquea | web | 🟢 cumple |
@@ -611,7 +616,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | N3 | Velocidad medida de los listados y de la navegación entre ellos; portadas que faltan copia | web | vigila | web | 🟢 cumple |
 | N4 | Discografía del artista con tipo, orden y «ocultar singles»; puesto del año en la ficha; p | web | vigila | web | 🟢 cumple |
 | N5 | Página de géneros con descripción y número de discos; «Under the radar» (RYM, AOTY; Q090–Q | web | vigila | web | 🟢 cumple |
-| N6 | «Elige tu servicio» de escucha: el botón principal lleva al servicio preferido (Q085) | web | vigila | web | 🟢 cumple |
+| N6 | «Elige tu servicio» de escucha: el botón principal lleva al servicio preferido (Q085); mie | web | vigila | web | 🟢 cumple |
 | N7 | Proceso sano: pruebas estables en GitHub y nada se sube con pruebas rotas; cada mensaje de | proceso | vigila | orquestacion | 🟢 cumple |
 | X31 | En la página del artista, la discografía se puede filtrar por tipo (álbumes, EP, directos, | web | bloquea | web | 🟢 cumple |
 | X32 | En la página del artista, la discografía se puede ordenar por más nuevo, más antiguo y mej | web | bloquea | web | 🟢 cumple |
@@ -643,7 +648,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X59 | En móvil las pestañas de familia avisan con un degradado de que hay más, «Géneros» se alca | web | vigila | web | 🟢 cumple |
 | X60 | Al buscar no hay fechas rápidas (se busca en todos los años) y una búsqueda sin resultados | web | vigila | web | 🟢 cumple |
 | X61 | Mi música vacío tiene un botón «Ver novedades» dentro del contenido que lleva a Novedades | web | vigila | web | 🟢 cumple |
-| X62 | La ficha de un disco sin reseñas muestra la sección compacta (no un título grande), deja 1 | web | vigila | web | 🟢 cumple |
+| X62 | La ficha de un disco sin reseñas lo dice en una línea de la cabecera y no tiene parte de c | web | vigila | web | 🟢 cumple |
 | X64 | En Filtros las fechas están en una sola sección (un título de fechas con «Año y mes» dentr | web | vigila | web | 🟢 cumple |
 | X65 | El número de cada día del calendario va sobre fondo opaco con contraste ≥ 4,5 : 1 en claro | web | vigila | web | 🟢 cumple |
 | X66 | Géneros tiene saltos a cada familia y la barra inferior no marca ningún destino mientras s | web | vigila | web | 🟢 cumple |
@@ -662,7 +667,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X79 | La tabla de lanzamientos en móvil no tiene filas altísimas: cada celda cabe en una línea ( | web | vigila | web | 🟢 cumple |
 | X80 | La cabecera del artista muestra cuántos seguidores tiene en Deezer cuando hay dato | web | vigila | web | 🟢 cumple |
 | X81 | La página del artista tiene un botón que carga el reproductor de Deezer con sus canciones  | web | vigila | web | 🟢 cumple |
-| X82 | Si el artista tiene más de 12 discos, la discografía tiene un buscador por título que filt | web | vigila | web | 🟢 cumple |
+| X82 | Si el artista tiene más de 12 discos, su discografía entera (no la página del artista) tie | web | vigila | web | 🟢 cumple |
 | X84 | La cabecera del artista muestra su foto de Deezer, con texto alternativo y enlace a su pág | web | vigila | web | 🟢 cumple |
 | X85 | La ficha del disco usa letra legible en móvil (datos 16 px, botones 15 px, reseñas 15 px,  | web | vigila | web | 🟢 cumple |
 | X86 | La página del artista no tiene texto por debajo de 13 px, no repite el nombre del artista  | web | vigila | web | 🟢 cumple |
@@ -701,7 +706,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X134 | F4: abrir y cerrar una ficha, o ir a un artista y volver con «Atrás», conserva las mismas  | web | vigila | web | 🟢 cumple |
 | X135 | F5: la portada de la ficha usa la misma dirección que ya se ve en el listado (sin otra pet | web | vigila | web | 🟢 cumple |
 | X136 | F6: las portadas fuera de la pantalla no llevan «src» (las pide un cargador con Intersecti | web | vigila | web | 🟢 cumple |
-| X137 | F7 y F8: el cambio de pantalla es un fundido (View Transitions) si el navegador lo soporta | web | vigila | web | 🟢 cumple |
+| X137 | F7 y F8: el cambio de pantalla es de una vez, sin fundido ni animación (mensaje 545: el fu | web | vigila | web | 🟢 cumple |
 | X138 | N9.24: el borde de los campos de texto, fechas y selectores se distingue del fondo con al  | web | vigila | web | 🟢 cumple |
 | X139 | N9.88: abrir directamente la página de un artista en escritorio no mueve la maqueta (CLS ≤ | web | vigila | web | 🟢 cumple |
 | X140 | N9.95 (B1 y B2): abrir directamente ?artista= pide solo base.json y el fichero del artista | web | vigila | web | 🟢 cumple |
@@ -760,7 +765,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X301 | El hueco de una portada propia tiene el color de la foto mientras llega | web | vigila | web | 🟢 cumple |
 | X302 | Los géneros de la ficha del artista filtran también en el móvil | web | vigila | web | 🟢 cumple |
 | X303 | Al llegar la ficha del artista ningún disco cambia de sitio ni de formato (salto 0,010 o m | web | vigila | web | 🟢 cumple |
-| X304 | La discografía se abre en «Álbumes», con «Otros» y sin avisos falsos; nadie sale vacío | web | vigila | web | 🟢 cumple |
+| X304 | En la página del artista solo salen los discos que tenemos; su discografía entera está det | web | vigila | web | 🟢 cumple |
 | X305 | Si falla una descarga se avisa y se puede reintentar; lo demás se sigue pidiendo | web | vigila | web | 🟢 cumple |
 | X306 | «Hoy» es el día del móvil aunque los datos sean de hace días | web | vigila | web | 🟢 cumple |
 | X307 | Un artista escrito con guion normal o tipográfico es uno solo | web | vigila | web | 🟢 cumple |
@@ -770,3 +775,4 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X311 | Las notas en porcentaje, letra o dobles salen como número en la ficha del disco | web | vigila | web | 🟢 cumple |
 | X312 | El buscador sugiere artistas, discos, canciones y sellos, lo más conocido primero, y encue | web | vigila | web | 🟢 cumple |
 | X313 | Hay un índice de sellos con buscador y orden, cada sello sale una vez y al abrirlo se pide | web | vigila | web | 🟢 cumple |
+| X314 | La página de un sello cuenta quién es (país, años, web, dueño, texto o logotipo) en al men | web | vigila | web | ⚪ sin datos todavía |

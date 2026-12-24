@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-24T06:02:50+00:00",
+ "fecha": "2026-12-24T12:00:10+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -48,7 +48,8 @@
   },
   "web": {
    "ok": 270,
-   "sin_comprobar": 1
+   "sin_comprobar": 1,
+   "sin_datos": 1
   }
  },
  "requisitos": {
@@ -310,7 +311,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 20
+   "rojo_seguidas": 21
   },
   "R27": {
    "estado": "ok",
@@ -482,7 +483,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion",
-   "rojo_seguidas": 2
+   "rojo_seguidas": 3
   },
   "M7": {
    "estado": "ok",
@@ -1767,7 +1768,7 @@
   "C21": {
    "estado": "ok",
    "capa": "web",
-   "texto": "Cada canción de la ficha enlaza a su página (Deezer)",
+   "texto": "Cada canción de la ficha se abre en el servicio de escucha elegido (Tidal si no se elige otro)",
    "comprobaciones": [
     "web:C21"
    ],
@@ -1927,7 +1928,7 @@
   "X24": {
    "estado": "ok",
    "capa": "web",
-   "texto": "En la discografía de un artista, los discos que tenemos reseñados se distinguen a simple vista (color propio del enlace y una marca), no solo por la negrita",
+   "texto": "En la página de un artista, los discos que tenemos van juntos, sin repetirse y sin mezclarse con los que no tenemos; en su discografía entera llevan una marca de color",
    "comprobaciones": [
     "web:X24"
    ],
@@ -1967,7 +1968,7 @@
   "X28": {
    "estado": "ok",
    "capa": "web",
-   "texto": "Los listados anuales completos de la web de listados (cada lista con su medio y sus discos, de 2019 a hoy) se pueden consultar en «Lo mejor»",
+   "texto": "Los listados anuales completos de la web de listados (cada lista con su medio y sus discos, de 2019 a hoy) se pueden consultar en «Lo mejor», en su pestaña «Listas»: la suma de todas y cada una en su clase (de un género, revistas, críticos, premios), abierta como una página con todos sus discos (mensaje 547)",
    "comprobaciones": [
     "web:X28"
    ],
@@ -2043,7 +2044,7 @@
   "N6": {
    "estado": "ok",
    "capa": "web",
-   "texto": "«Elige tu servicio» de escucha: el botón principal lleva al servicio preferido (Q085)",
+   "texto": "«Elige tu servicio» de escucha: el botón principal lleva al servicio preferido (Q085); mientras no se elija otro, Tidal (mensaje 545)",
    "comprobaciones": [
     "web:X42",
     "web:X43"
@@ -2366,7 +2367,7 @@
   "X62": {
    "estado": "ok",
    "capa": "web",
-   "texto": "La ficha de un disco sin reseñas muestra la sección compacta (no un título grande), deja 16 px tras la descripción del subgénero y los botones anterior/siguiente no tienen borde doble",
+   "texto": "La ficha de un disco sin reseñas lo dice en una línea de la cabecera y no tiene parte de crítica; ninguna parte sale vacía, hay el mismo aire entre todas y los botones anterior/siguiente no tienen borde doble",
    "comprobaciones": [
     "web:X62"
    ],
@@ -2556,7 +2557,7 @@
   "X82": {
    "estado": "ok",
    "capa": "web",
-   "texto": "Si el artista tiene más de 12 discos, la discografía tiene un buscador por título que filtra y conserva el foco",
+   "texto": "Si el artista tiene más de 12 discos, su discografía entera (no la página del artista) tiene un buscador por título que filtra y conserva el foco",
    "comprobaciones": [
     "web:X82"
    ],
@@ -2946,7 +2947,7 @@
   "X137": {
    "estado": "ok",
    "capa": "web",
-   "texto": "F7 y F8: el cambio de pantalla es un fundido (View Transitions) si el navegador lo soporta y sigue funcionando si no; el service worker sirve el cascarón de lo guardado y actualiza detrás, con app.js y styles.css versionados por contenido en index.html",
+   "texto": "F7 y F8: el cambio de pantalla es de una vez, sin fundido ni animación (mensaje 545: el fundido se veía como un parpadeo); el service worker sirve el cascarón de lo guardado y actualiza detrás, con app.js y styles.css versionados por contenido en index.html",
    "comprobaciones": [
     "web:X137"
    ],
@@ -3548,7 +3549,7 @@
   "X304": {
    "estado": "ok",
    "capa": "web",
-   "texto": "La discografía se abre en «Álbumes», con «Otros» y sin avisos falsos; nadie sale vacío",
+   "texto": "En la página del artista solo salen los discos que tenemos; su discografía entera está detrás de un botón que dice cuántos son, y se abre en el primer tipo que tenga: nadie sale vacío (mensaje 552)",
    "comprobaciones": [
     "web:X304"
    ],
@@ -3641,6 +3642,16 @@
    "texto": "Hay un índice de sellos con buscador y orden, cada sello sale una vez y al abrirlo se piden solo sus discos (menos de 100 KB)",
    "comprobaciones": [
     "web:X313"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
+  "X314": {
+   "estado": "sin_datos",
+   "capa": "web",
+   "texto": "La página de un sello cuenta quién es (país, años, web, dueño, texto o logotipo) en al menos 8 de cada 10 de los 300 con más discos, y ningún logotipo apuntado falta",
+   "comprobaciones": [
+    "fichas_sellos"
    ],
    "severidad": "vigila",
    "fase_duena": "web"
@@ -4815,6 +4826,12 @@
    "detalle": "aportación y acierto de cada fuente de artistas",
    "ejemplos": []
   },
+  "fichas_sellos": {
+   "estado": "sin_datos",
+   "valor": null,
+   "detalle": "aún no hay data/sellos_info.json (fase sellos)",
+   "ejemplos": []
+  },
   "tamano_ficheros": {
    "estado": "ok",
    "valor": 60.6,
@@ -4823,17 +4840,17 @@
   },
   "presupuesto_web": {
    "estado": "aviso",
-   "valor": 81.4,
+   "valor": 81.3,
    "detalle": "el que más se acerca a su tope es «anio», al 81 % (aviso 70 %, fallo 90 %)",
    "ejemplos": [
-    "anio: 3.26 MB de 4.00 (81 %)",
-    "buscar: 2.25 MB de 3.00 (75 %)"
+    "anio: 3.25 MB de 4.00 (81 %)",
+    "buscar: 2.24 MB de 3.00 (75 %)"
    ]
   },
   "tamano_sitio": {
    "estado": "ok",
-   "valor": 33.0,
-   "detalle": "site/ ocupa 354 MB, el 33 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "valor": 33.7,
+   "detalle": "site/ ocupa 362 MB, el 34 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "portadas_de_casa": {
@@ -4867,17 +4884,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 94,
-   "detalle": "Lighthouse móvil 94 (mínimo 90) · 2026-12-24 · LCP 3.1 s · bloqueo 30 ms · 999 elementos",
+   "valor": 91,
+   "detalle": "Lighthouse móvil 91 (mínimo 90) · 2026-12-24 · LCP 3.5 s · bloqueo 80 ms · 1021 elementos",
    "ejemplos": [
     "fecha: 2026-12-24",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 3.1 s",
-    "tbt: 30 ms",
+    "lcp: 3.5 s",
+    "tbt: 80 ms",
     "cls: 0",
-    "fcp: 1.0 s",
-    "elementos: 999",
-    "peso: Total size was 823 KiB"
+    "fcp: 0.9 s",
+    "elementos: 1021",
+    "peso: Total size was 833 KiB"
    ]
   },
   "web_publicada": {
@@ -4909,7 +4926,7 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 516,
+   "valor": 544,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -4921,8 +4938,8 @@
   },
   "resumen_corto": {
    "estado": "ok",
-   "valor": 12.1,
-   "detalle": "% de fichas con resumen (2217 de 18391); todas con 1–2 frases",
+   "valor": 12.3,
+   "detalle": "% de fichas con resumen (2262 de 18391); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -4978,14 +4995,14 @@
   },
   "estudio_repetible": {
    "estado": "ok",
-   "valor": 25,
+   "valor": 26,
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 257,
-   "detalle": "257 peticiones de 544 mensajes; todas con requisito",
+   "valor": 262,
+   "detalle": "262 peticiones de 552 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -5206,7 +5223,8 @@
   "ok": 341,
   "aviso": 7,
   "fallo": 2,
-  "sin_comprobar": 5
+  "sin_comprobar": 5,
+  "sin_datos": 1
  },
  "por_severidad": {
   "bloquea": {
@@ -5216,18 +5234,19 @@
    "ok": 200,
    "aviso": 7,
    "fallo": 2,
-   "sin_comprobar": 1
+   "sin_comprobar": 1,
+   "sin_datos": 1
   },
   "info": {
    "sin_comprobar": 4
   }
  },
  "peticiones": {
-  "total": 257,
-  "cumplida": 174,
-  "pendiente": 57,
+  "total": 262,
+  "cumplida": 175,
+  "pendiente": 60,
   "rechazada": 1,
-  "sin_comprobar": 25,
+  "sin_comprobar": 26,
   "lista": [
    {
     "id": "Q001",
@@ -7169,6 +7188,52 @@
     "estado": "pendiente",
     "faltan": [
      "N9.635"
+    ]
+   },
+   {
+    "id": "Q258",
+    "mensaje": 545,
+    "pide": "El rediseño aún tiene muchos fallos: Tidal como servicio principal, desplegables raros que se quedan marcados, memoria de los filtros al navegar, «atrás» que no vuelve al sitio, parpadeos y transiciones raras, menú de abajo al pulsarlo muchas veces, controles pegados, cómo cambian estilos, letra y colores y en qué se basan claro y oscuro, datos opcionales, pestañas en disco y artista; y lanzar la carga",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.629"
+    ]
+   },
+   {
+    "id": "Q259",
+    "mensaje": 546,
+    "pide": "Navegación a varios niveles, vertical (álbum, artista) y horizontal (vistas y menú de abajo), y que bajando sin parar por una lista larga (Country, todos los años) las portadas estén",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q260",
+    "mensaje": 547,
+    "pide": "Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos opcionales y pestañas; qué enseña cada vista; listas de fin de año por género y crítico; y sellos con logotipo y más datos",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.641",
+     "N9.642",
+     "N9.643",
+     "N9.644",
+     "N9.645"
+    ]
+   },
+   {
+    "id": "Q261",
+    "mensaje": 550,
+    "pide": "No quiere discos antiguos: solo los años configurados (2025, 2026 y 2027); los demás los pedirá él por el flujo normal. Con esto queda sin efecto su «Si usalas» (548) a enlazar de Deezer las portadas de la discografía antigua",
+    "estado": "sin_comprobar",
+    "faltan": []
+   },
+   {
+    "id": "Q262",
+    "mensaje": 552,
+    "pide": "En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin cargar por defecto; hacerlo bien en otra fase",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.642",
+     "N9.647"
     ]
    }
   ]
