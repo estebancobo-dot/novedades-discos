@@ -2342,9 +2342,9 @@ for (const esquema of ['light', 'dark']) {
   await listoN9(p, '');
   const r = await p.evaluate(() => {
     const con = document.createElement('div');
-    con.innerHTML = htmlCanciones([{ t: 'A', s: 100, i: 1, r: 10 }, { t: 'B', s: 100, i: 2, r: 900 }, { t: 'C', s: 100, i: 3, r: 50 }, { t: 'D', s: 100, i: 4, r: 20 }], null);
+    con.innerHTML = htmlCanciones([{ t: 'A', s: 100, i: 1, r: 10 }, { t: 'B', s: 100, i: 2, r: 900 }, { t: 'C', s: 100, i: 3, r: 50 }, { t: 'D', s: 100, i: 4, r: 20 }], { artista: 'X', titulo: 'Y' });
     const sin = document.createElement('div');
-    sin.innerHTML = htmlCanciones([{ t: 'A', s: 100, i: 1, r: null }, { t: 'B', s: 100, i: 2, r: null }, { t: 'C', s: 100, i: 3 }, { t: 'D', s: 100, i: 4 }], null);
+    sin.innerHTML = htmlCanciones([{ t: 'A', s: 100, i: 1, r: null }, { t: 'B', s: 100, i: 2, r: null }, { t: 'C', s: 100, i: 3 }, { t: 'D', s: 100, i: 4 }], { artista: 'X', titulo: 'Y' });
     return { marcadas: con.querySelectorAll('.c-popular').length, cual: con.querySelector('.c-top .c-titulo')?.textContent, sinDato: sin.querySelectorAll('.c-popular').length }; });
   comprobar(r.marcadas === 1 && r.cual === 'B' && r.sinDato === 0, `N9.29: se marca 1 sola canción como «Más escuchada» (${r.cual}) y ninguna si no hay dato de Deezer (${r.sinDato})`, 'X72');
   await ctx.close();
