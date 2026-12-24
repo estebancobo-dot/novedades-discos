@@ -794,7 +794,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const enlaces = await p.evaluate(() => [...document.querySelectorAll('dialog#ficha .canciones li a.c-titulo')].map(a => a.href));
     comprobar(enlaces.length === can.length && enlaces.every(h => /^(https:\/\/tidal\.com|tidal:\/)\/search/.test(h)),
       `ficha: cada canción se abre en el servicio de escucha, que es Tidal si no se elige otro (${enlaces.length})`, 'C10');
-    apuntar('C21', enlaces.length === can.length && enlaces.length > 0 && enlaces.every(h => /^https:\/\/www\.deezer\.com\/track\/\d+$/.test(h)));
+    apuntar('C21', enlaces.length === can.length && enlaces.length > 0 && enlaces.every(h => /^(https:\/\/tidal\.com|tidal:\/)\/search/.test(h)));
   } else comprobar(false, 'ficha: lista de canciones con duración (ningún disco tiene canciones)', 'C10');
   if (w6.conOtros) {
     await p.goto(BASE + '#disco=' + encodeURIComponent(w6.conOtros), { waitUntil: 'networkidle' });
