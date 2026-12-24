@@ -1339,10 +1339,50 @@
    "cache_nuevos": 0
   },
   "referencias": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-24T05:53:32+00:00",
-   "segundos": 0,
-   "estimado_seg": 5
+   "segundos": 119,
+   "estimado_seg": 5,
+   "fin": "2026-12-24T05:55:33+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 2280.0,
+   "servicios": {
+    "metacritic.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 6246,
+     "bytes": 1523405,
+     "hallados": 3
+    },
+    "musicbrainz.org": {
+     "red": 24,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 103364,
+     "bytes": 35248,
+     "hallados": 12,
+     "intentos_503_global": 9,
+     "intentos_503_search": 3,
+     "5xx": 1
+    },
+    "api.listenbrainz.org": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 3928,
+     "bytes": 3475271,
+     "hallados": 1
+    }
+   },
+   "peticiones": 28,
+   "cache_nuevos": 1
   }
  },
  "ejecucion": {
@@ -1422,17 +1462,17 @@
    "hallados": 1
   },
   "musicbrainz.org": {
-   "red": 1010,
+   "red": 1034,
    "cache": 2,
    "304": 0,
    "404_cache": 0,
    "errores": 2,
-   "intentos_503_global": 388,
-   "intentos_503_search": 109,
-   "ms": 12039886,
-   "bytes": 1435497,
-   "hallados": 507,
-   "5xx": 19,
+   "intentos_503_global": 397,
+   "intentos_503_search": 112,
+   "ms": 12143250,
+   "bytes": 1470745,
+   "hallados": 519,
+   "5xx": 20,
    "intentos_sin_respuesta": 2,
    "intentos_500": 4
   },
@@ -1861,11 +1901,14 @@
    "hallados": 1
   },
   "api.listenbrainz.org": {
-   "red": 2,
+   "red": 3,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
-   "errores": 0
+   "errores": 0,
+   "ms": 3928,
+   "bytes": 3475271,
+   "hallados": 1
   },
   "labs.api.listenbrainz.org": {
    "red": 23,
@@ -1886,6 +1929,16 @@
    "ms": 8153,
    "bytes": 1377471,
    "hallados": 4
+  },
+  "metacritic.com": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 6246,
+   "bytes": 1523405,
+   "hallados": 3
   }
  }
 }
