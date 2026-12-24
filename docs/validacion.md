@@ -93,7 +93,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**263 peticiones** sacadas del chat · cumplidas 175 · pendientes 61 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
+**264 peticiones** sacadas del chat · cumplidas 176 · pendientes 61 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
 
 | Petición | Mensaje | Qué pediste | Estado | Qué falta |
 |---|---:|---|---|---|
@@ -155,9 +155,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q256 | 542 | Terminar sin parar, con agentes en paralelo, para mañana por la mañana: el rediseño, las imágenes al instante  | 🔴 pendiente | N9.635, N9.629, N9.630, N9.631, N9.632, N9.633 |
 | Q257 | 544 | Usar frameworks que ya existen en lugar de código propio, y hacerlo todo de cero si hace falta; y que se le co | 🔴 pendiente | N9.635 |
 | Q258 | 545 | El rediseño aún tiene muchos fallos: Tidal como servicio principal, desplegables raros que se quedan marcados, | 🔴 pendiente | N9.629 |
-| Q260 | 547 | Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos op | 🔴 pendiente | N9.641, N9.642, N9.643, N9.644, N9.645 |
-| Q262 | 552 | En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin c | 🔴 pendiente | N9.642, N9.647 |
-| Q263 | 553 | Revisar letra, tamaño y color de cada dato, en los 4 estilos y en claro y oscuro: que nada sea blanco o negro  | 🔴 pendiente | N9.648 |
+| Q260 | 547 | Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos op | 🔴 pendiente | N9.644 |
+| Q262 | 552 | En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin c | 🔴 pendiente | N9.647 |
+| Q264 | 556 | Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web | 🔴 pendiente | N9.644, N9.649 |
 | Q044 | 48 | Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado | ⚪ sin comprobar | — |
 | Q074 | 90 | Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens | ⚪ sin comprobar | — |
 | Q081 | 107 | Seguir todo de forma automática sin consultarle, salvo lo que se salga de lo planeado | ⚪ sin comprobar | — |
@@ -360,6 +360,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q236 | 512 | Saber si la ficha del disco y la del artista son siempre iguales o cambian según la información; si el análisi | 🟢 cumplida | — |
 | Q239 | 516 | Seguir con las tareas y avisar cuando esté publicado | 🟢 cumplida | — |
 | Q259 | 546 | Navegación a varios niveles, vertical (álbum, artista) y horizontal (vistas y menú de abajo), y que bajando si | 🟢 cumplida | — |
+| Q263 | 553 | Revisar letra, tamaño y color de cada dato, en los 4 estilos y en claro y oscuro: que nada sea blanco o negro  | 🟢 cumplida | — |
 
 ## Acierto de la clasificación (muestra ciega revisada)
 

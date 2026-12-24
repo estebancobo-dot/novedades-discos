@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-24T13:50:47+00:00",
+ "fecha": "2026-12-24T14:35:24+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -310,7 +310,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 22
+   "rojo_seguidas": 23
   },
   "R27": {
    "estado": "ok",
@@ -482,7 +482,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion",
-   "rojo_seguidas": 4
+   "rojo_seguidas": 5
   },
   "M7": {
    "estado": "ok",
@@ -4894,13 +4894,13 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 91,
-   "detalle": "Lighthouse móvil 91 (mínimo 90) · 2026-12-24 · LCP 3.5 s · bloqueo 40 ms · 1021 elementos",
+   "valor": 95,
+   "detalle": "Lighthouse móvil 95 (mínimo 90) · 2026-12-24 · LCP 2.9 s · bloqueo 10 ms · 1021 elementos",
    "ejemplos": [
     "fecha: 2026-12-24",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 3.5 s",
-    "tbt: 40 ms",
+    "lcp: 2.9 s",
+    "tbt: 10 ms",
     "cls: 0",
     "fcp: 1.0 s",
     "elementos: 1021",
@@ -5011,8 +5011,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 263,
-   "detalle": "263 peticiones de 553 mensajes; todas con requisito",
+   "valor": 264,
+   "detalle": "264 peticiones de 556 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -5250,8 +5250,8 @@
   }
  },
  "peticiones": {
-  "total": 263,
-  "cumplida": 175,
+  "total": 264,
+  "cumplida": 176,
   "pendiente": 61,
   "rechazada": 1,
   "sin_comprobar": 26,
@@ -7220,11 +7220,7 @@
     "pide": "Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos opcionales y pestañas; qué enseña cada vista; listas de fin de año por género y crítico; y sellos con logotipo y más datos",
     "estado": "pendiente",
     "faltan": [
-     "N9.641",
-     "N9.642",
-     "N9.643",
-     "N9.644",
-     "N9.645"
+     "N9.644"
     ]
    },
    {
@@ -7240,7 +7236,6 @@
     "pide": "En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin cargar por defecto; hacerlo bien en otra fase",
     "estado": "pendiente",
     "faltan": [
-     "N9.642",
      "N9.647"
     ]
    },
@@ -7248,9 +7243,17 @@
     "id": "Q263",
     "mensaje": 553,
     "pide": "Revisar letra, tamaño y color de cada dato, en los 4 estilos y en claro y oscuro: que nada sea blanco o negro planos y que se vea bien en todas las pantallas, con un diseño moderno",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q264",
+    "mensaje": 556,
+    "pide": "Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web",
     "estado": "pendiente",
     "faltan": [
-     "N9.648"
+     "N9.644",
+     "N9.649"
     ]
    }
   ]

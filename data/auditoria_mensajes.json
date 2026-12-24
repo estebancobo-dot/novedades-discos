@@ -2,7 +2,7 @@
  "cuenta": {
   "datos": 146,
   "fallo": 9,
-  "navegador": 29,
+  "navegador": 30,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
@@ -3866,7 +3866,7 @@
     "X31 · web:X31: pasa en el navegador",
     "X82 · web:X82: pasa en el navegador",
     "D3 · web:D3: pasa en el navegador",
-    "faltan N9.641, N9.642, N9.643, N9.644, N9.645"
+    "faltan N9.644"
    ]
   },
   {
@@ -3898,7 +3898,7 @@
    "detalle": [
     "X304 · web:X304: pasa en el navegador",
     "X24 · web:X24: pasa en el navegador",
-    "faltan N9.642, N9.647"
+    "faltan N9.647"
    ]
   },
   {
@@ -3911,12 +3911,27 @@
     "X310",
     "X130"
    ],
-   "nivel": "pendiente",
+   "nivel": "navegador",
    "detalle": [
     "I2 · web:I2: pasa en el navegador",
     "X310 · web:X310: pasa en el navegador",
-    "X130 · web:X130: pasa en el navegador",
-    "faltan N9.648"
+    "X130 · web:X130: pasa en el navegador"
+   ]
+  },
+  {
+   "id": "Q264",
+   "mensaje": 556,
+   "tambien": [
+    555
+   ],
+   "pide": "Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web",
+   "requisitos": [
+    "R37"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "R37 · ejecucion_sin_parar: ok (datos)",
+    "faltan N9.644, N9.649"
    ]
   }
  ]

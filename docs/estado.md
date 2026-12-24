@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-24 14:28 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-24T13:50:47+00:00.
+Escrito solo el 2026-12-24 14:35 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-24T14:35:24+00:00.
 
 ## Cuánto está hecho
 
 - **Requisitos**: 342 de 356 en verde (**96 %**) · 🟡 aviso 7 · 🔴 fallo 2 · ⚫ sin comprobar 5
-- **Tus peticiones del chat**: 175 de 262 cumplidas (**67 %**); 61 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Tus peticiones del chat**: 176 de 263 cumplidas (**67 %**); 61 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 - **Tareas cerradas**: 658 hechas · 618 citan una prueba (que esa prueba sea buena está por medir) · **0 aceptadas por ti**
 
@@ -46,8 +46,8 @@ Escrito solo el 2026-12-24 14:28 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 22 validaciones seguidas en rojo)
-- 🔴 M5: Preguntas y explicaciones no técnicas — **sin tarea que lo arregle** (lleva 4 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 23 validaciones seguidas en rojo)
+- 🔴 M5: Preguntas y explicaciones no técnicas — **sin tarea que lo arregle** (lleva 5 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
@@ -119,9 +119,9 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q256 (mensaje 542): Terminar sin parar, con agentes en paralelo, para mañana por la mañana: el rediseño, las imágenes al instante en todas las pantallas (listas y fichas con cientos o miles) sin huecos, parpadeo ni bajar la calidad de ahora, y las tareas a corto plazo; revisar cada línea y si hay frameworks que mejoren la velocidad. La calidad HD y el resto, mañana — falta N9.635, N9.629, N9.630, N9.631, N9.632, N9.633
 - Q257 (mensaje 544): Usar frameworks que ya existen en lugar de código propio, y hacerlo todo de cero si hace falta; y que se le conteste cuando escribe — falta N9.635
 - Q258 (mensaje 545): El rediseño aún tiene muchos fallos: Tidal como servicio principal, desplegables raros que se quedan marcados, memoria de los filtros al navegar, «atrás» que no vuelve al sitio, parpadeos y transiciones raras, menú de abajo al pulsarlo muchas veces, controles pegados, cómo cambian estilos, letra y colores y en qué se basan claro y oscuro, datos opcionales, pestañas en disco y artista; y lanzar la carga — falta N9.629
-- Q260 (mensaje 547): Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos opcionales y pestañas; qué enseña cada vista; listas de fin de año por género y crítico; y sellos con logotipo y más datos — falta N9.641, N9.642, N9.643, N9.644, N9.645
-- Q262 (mensaje 552): En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin cargar por defecto; hacerlo bien en otra fase — falta N9.642, N9.647
-- Q263 (mensaje 553): Revisar letra, tamaño y color de cada dato, en los 4 estilos y en claro y oscuro: que nada sea blanco o negro planos y que se vea bien en todas las pantallas, con un diseño moderno — falta N9.648
+- Q260 (mensaje 547): Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos opcionales y pestañas; qué enseña cada vista; listas de fin de año por género y crítico; y sellos con logotipo y más datos — falta N9.644
+- Q262 (mensaje 552): En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin cargar por defecto; hacerlo bien en otra fase — falta N9.647
+- Q264 (mensaje 556): Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web — falta N9.644, N9.649
 
 ## Lo que Claude descartó sin preguntarte
 
