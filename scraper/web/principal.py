@@ -156,7 +156,9 @@ def main():
     sobran = quitar_repetidas(listas, discos, cfg_listas)          # N9.643
     if sobran:
         print(f"  listas de fin de año leídas por dos sitios, unidas: {sobran}")
-    print(f"  discos con alguna lista de fin de año que los escribe de otra manera: {apuntar_en_discos(listas, discos)}")
+    ganan = apuntar_en_discos(listas, discos)
+    if ganan:
+        print(f"  discos con alguna lista de fin de año que los escribe de otra manera: {ganan}")
     nombres_listas = ({n for por_clave in listas.values() if isinstance(por_clave, dict) for e in por_clave.values() if isinstance(e, dict) for n in e.get("listas") or []}
                       | {n for d in discos for n in d.get("listas_anuales") or []})
     reglas = (tax.get("reglas") or {})
