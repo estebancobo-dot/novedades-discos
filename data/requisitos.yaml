@@ -716,7 +716,7 @@ requisitos:
   comprobaciones:
   - web:I1
 - id: I2
-  texto: Paleta sobria con un color de acento
+  texto: Paleta sobria con un color de acento para enlaces y botones; el segundo color del estilo es solo para los géneros (mensaje 553)
   origen: lista de requisitos del 28-nov-2026
   capa: web
   comprobaciones:
@@ -2204,7 +2204,7 @@ requisitos:
   comprobaciones:
   - web:X309
 - id: X310
-  texto: Se puede elegir tema claro, oscuro o el del móvil; se recuerda, no hay destello al recargar y la barra del navegador lleva el mismo color
+  texto: Se puede elegir tema claro, oscuro o el del móvil; se recuerda, no hay destello al recargar y la barra del navegador lleva el color de la cabecera
   origen: data/tareas.yaml (N9.473)
   capa: web
   comprobaciones:

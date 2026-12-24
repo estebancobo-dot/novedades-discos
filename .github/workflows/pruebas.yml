@@ -82,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [A, B, C, fluidez, pantallas, iphone]
+        parte: [A, B, C, fluidez, pantallas, pantallas-2, iphone]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
@@ -107,13 +107,13 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2
           scripts/instalar_chromium.sh
       - name: Comprimir el código como al publicar (N9.625), para probar lo mismo que se publica
-        if: contains(fromJSON('["fluidez", "pantallas", "iphone"]'), matrix.parte)
+        if: contains(fromJSON('["fluidez", "pantallas", "pantallas-2", "iphone"]'), matrix.parte)
         run: scripts/comprimir_codigo.sh
       - name: La web en móvil y escritorio (trozo ${{ matrix.parte }})
-        if: ${{ !contains(fromJSON('["fluidez", "pantallas", "iphone"]'), matrix.parte) }}
+        if: ${{ !contains(fromJSON('["fluidez", "pantallas", "pantallas-2", "iphone"]'), matrix.parte) }}
         run: WEB_PARTE=${{ matrix.parte }} node tests/e2e/web.mjs site
       - name: Resultado del trozo (lo reutiliza publicar-rama si el código no cambia)
-        if: ${{ !contains(fromJSON('["fluidez", "pantallas", "iphone"]'), matrix.parte) && always() }}
+        if: ${{ !contains(fromJSON('["fluidez", "pantallas", "pantallas-2", "iphone"]'), matrix.parte) && always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
           name: validacion_web-${{ matrix.parte }}
@@ -126,8 +126,9 @@ jobs:
         if: matrix.parte == 'fluidez' && !cancelled()
         run: node tests/e2e/pantallas.cjs site --json /tmp/pantallas.json
       - name: Todas las pantallas con Playwright Test, en dos idiomas y tres tamaños (N9.565)
-        if: matrix.parte == 'pantallas'
-        run: npx playwright test -c tests/e2e/pantallas --project='movil-*' --project=escritorio
+        if: startsWith(matrix.parte, 'pantallas')
+        # 24-dic: en dos máquinas. Según la que tocara, las 662 tardaban de 9 a 15 min, y dos veces el trabajo se cortó con todas en verde
+        run: npx playwright test -c tests/e2e/pantallas ${{ matrix.parte == 'pantallas' && '--project=movil-es --project=movil-en' || '--project=movil-estrecho --project=escritorio' }}
       - name: Las mismas pantallas y los recorridos con el motor del iPhone (N9.605)
         if: matrix.parte == 'iphone'
         run: |
@@ -136,7 +137,7 @@ jobs:
           if [ -z "${listo:-}" ]; then echo "::warning title=iPhone sin probar::no se pudo descargar WebKit"; exit 0; fi
           npx playwright test -c tests/e2e/pantallas --project=iphone
       - name: Informe con capturas de lo que falla
-        if: (matrix.parte == 'pantallas' || matrix.parte == 'iphone') && failure()
+        if: (startsWith(matrix.parte, 'pantallas') || matrix.parte == 'iphone') && failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: informe-${{ matrix.parte }}

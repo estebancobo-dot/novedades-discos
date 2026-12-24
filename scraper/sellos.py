@@ -52,11 +52,13 @@ def _json(nav: Navegador, url: str) -> dict | None:
     return json.loads(r.texto) if r.estado == 200 else None
 
 
-def quien_es(nav: Navegador, pendientes: list[str], suyos: dict, formas: dict, cfg: dict, fin: list[str]) -> dict[str, str | None]:
-    """{sello: su número en MusicBrainz, o None si ninguno de sus discos lo dice}. Un disco de cada sello en la primera vuelta; los que no contesten, el siguiente disco."""
+def quien_es(nav: Navegador, pendientes: list[str], suyos: dict, formas: dict, cfg: dict, fin: list[str], avisos: list[str]) -> dict[str, str | None]:
+    """{sello: su número en MusicBrainz, o None si ninguno de sus discos lo dice}. Un disco de cada sello en la primera vuelta; los que no contesten, el siguiente disco.
+    Una consulta sin respuesta no tira lo ya averiguado (24-dic: una sola dejó la carga a cero): sus sellos no salen, y vuelven a tocar en la próxima; a la tercera seguida, se para."""
     res: dict[str, str | None] = {}
     lote, tope, vueltas = int(cfg.get("discos_por_consulta", 20)), int(cfg.get("max_consultas", 400)), int(cfg.get("discos_por_sello", 3))
-    hechas = 0
+    hechas = seguidas = 0
+    sin_respuesta: set[str] = set()
     for v in range(vueltas):
         turno = [n for n in pendientes if n not in res and len(suyos[n]) > v]
         for i in range(0, len(turno), lote):
@@ -65,8 +67,18 @@ def quien_es(nav: Navegador, pendientes: list[str], suyos: dict, formas: dict, c
                 return res
             de = {suyos[n][v]["mbid"]: n for n in turno[i:i + lote]}
             q = urllib.parse.urlencode({"query": "rgid:(" + " OR ".join(de) + ")", "limit": 100, "fmt": "json"})
-            j = _json(nav, f"{API}release?{q}")
             hechas += 1
+            try:
+                j, seguidas = _json(nav, f"{API}release?{q}"), 0
+                if j is None:
+                    raise ConnectionError("no contesta bien")
+            except (ConnectionError, ValueError) as e:
+                seguidas += 1
+                sin_respuesta |= set(de.values())
+                if seguidas >= int(cfg.get("fallos_seguidos", 3)):
+                    avisos.append(f"MusicBrainz: {e}, {seguidas} veces seguidas en la consulta {hechas}")
+                    return res
+                continue
             votos: dict[str, Counter] = defaultdict(Counter)
             for r in (j or {}).get("releases") or []:
                 n = de.get((r.get("release-group") or {}).get("id"))
@@ -75,7 +87,9 @@ def quien_es(nav: Navegador, pendientes: list[str], suyos: dict, formas: dict, c
                     if s.get("id") and clave_sello(s.get("name") or "", fin) in formas[n]:
                         votos[n][s["id"]] += 1
             res.update({n: min(c, key=lambda m: (-c[m], m)) for n, c in votos.items()})
-    res.update({n: None for n in pendientes if n not in res})
+    if sin_respuesta - set(res):
+        avisos.append(f"MusicBrainz: {len(sin_respuesta - set(res))} sellos sin respuesta")
+    res.update({n: None for n in pendientes if n not in res and n not in sin_respuesta})
     return res
 
 
@@ -244,6 +258,7 @@ def fichas(config: dict, discos: list[dict], nav: Navegador, filas=None) -> int:
         print(f"sellos: {len(info)} con ficha; {len(por_hacer)} nuevos, aún no compensa leer el volcado")
         por_hacer = []
     avisos: list[str] = []
+    sin_quien: list[str] = []      # aparte: un sello por el que no se pudo preguntar no deja a medias las fichas de los demás
 
     def paso(que: str, hacer, defecto):
         """Si una web se niega, se para con ella y se avisa; lo de las demás se guarda igual."""
@@ -253,11 +268,11 @@ def fichas(config: dict, discos: list[dict], nav: Navegador, filas=None) -> int:
             avisos.append(f"{que}: {e}")
             return defecto
 
-    ids = {} if not por_hacer else paso("MusicBrainz", lambda: quien_es(nav, por_hacer, suyos, formas, cfg, fin), {})
+    ids = {} if not por_hacer else paso("MusicBrainz", lambda: quien_es(nav, por_hacer, suyos, formas, cfg, fin, sin_quien), {})
     con = {m for m in ids.values() if m}
     datos = paso("volcado de sellos", lambda: del_volcado(filas if filas is not None else volcado(nav), con, cfg.get("antes")), {}) if con else {}
     if con and not datos:
-        print("sellos: FASE CON AVISO: " + " · ".join(avisos or ["el volcado no trae ninguno"]) + ". Se queda lo que había")
+        print("sellos: FASE CON AVISO: " + " · ".join(sin_quien + avisos or ["el volcado no trae ninguno"]) + ". Se queda lo que había")
         return 1
     lista, wd = sorted(con), {}
     for i in range(0, len(lista), 300):
@@ -278,6 +293,7 @@ def fichas(config: dict, discos: list[dict], nav: Navegador, filas=None) -> int:
             "dueno": dueno(f, fin), "suyos": f.get("suyos"), "fundadores": f.get("fundadores"), "web": f.get("web"), "redes": f.get("redes"),
             **suya, "texto": t.get("t"), "texto_url": t.get("u")}.items() if v}
     paso("Bandcamp", lambda: fotos_bandcamp(nav, info, [k[n] for n in sorted(suyos, key=lambda n: (-len(suyos[n]), n))], cfg, hoy), None)
+    avisos = sin_quien + avisos
     guardar_json(p, info, ensure_ascii=False, indent=0, sort_keys=True)
     y = [x for x in info.values() if x.get("id")]
     print(f"sellos: {len(info)} mirados, {len(y)} identificados · " + ", ".join(f"{c} {sum(1 for x in y if x.get(c))}" for c in ("pais", "desde", "dueno", "web", "logo", "texto")))

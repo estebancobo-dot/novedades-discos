@@ -6,10 +6,10 @@
 <title>Cara A · Discos nuevos con notas de la crítica</title>
 <meta name="description" content="Cara A: discos nuevos de country, americana, folk, rock, metal, punk, indie y blues, con las notas y reseñas de la crítica. Actualizado cada semana.">
 <!-- N9.473: la barra del navegador acompaña al tema. `ponerTema` corre antes de pintar (sin destello) y la usa también el selector «Tema» (08-arranque.js) -->
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-tema="light">
-<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" data-tema="dark">
-<script>/* N9.630: estilo (uno de cuatro) y claro u oscuro, antes de pintar. Los colores de la barra del navegador son los --c-fondo y --o-fondo de styles.css (lo comprueba tests/test_estilos.py) */
-var ESTILOS={revista:["#ffffff","#111111","bricolage"],vinilo:["#f6f1ea","#14110f","fraunces"],escenario:["#f2eff3","#14121f","outfit"],fanzine:["#ffffff","#111111","anton"]};
+<meta name="theme-color" content="#e6e7ee" media="(prefers-color-scheme: light)" data-tema="light">
+<meta name="theme-color" content="#1a2036" media="(prefers-color-scheme: dark)" data-tema="dark">
+<script>/* N9.630: estilo (uno de cuatro) y claro u oscuro, antes de pintar. Los colores de la barra del navegador son los --c-cab y --o-cab de styles.css (lo comprueba tests/test_estilos.py) */
+var ESTILOS={revista:["#e6e7ee","#1a2036","bricolage"],vinilo:["#eddfd1","#322218","fraunces"],escenario:["#dcd1fb","#2c1d52","outfit"],fanzine:["#ffe629","#123022","anton"]};
 function ponerEstilo(e){e=ESTILOS[e]?e:"revista";document.documentElement.dataset.estilo=e;document.querySelectorAll("meta[data-tema]").forEach(function(m){m.content=ESTILOS[e][m.dataset.tema==="dark"?1:0]});return e}
 function ponerTema(v){var fijo=v==="light"||v==="dark",r=document.documentElement;if(fijo)r.dataset.theme=v;else delete r.dataset.theme;document.querySelectorAll("meta[data-tema]").forEach(function(m){m.media=fijo?(m.dataset.tema===v?"all":"not all"):"(prefers-color-scheme: "+m.dataset.tema+")"})}
 (function(){var l=function(k){try{return JSON.parse(localStorage.getItem("nd:"+k))}catch(e){}};ponerTema(l("tema"));var k=document.createElement("link");k.rel="preload";k.as="font";k.type="font/woff2";k.crossOrigin="anonymous";k.href="letras/"+ESTILOS[ponerEstilo(l("estilo"))][2]+".woff2";document.head.append(k)})()</script>
