@@ -88180,7 +88180,9 @@
 "fecha_discografia": "2026-12-24",
 "fecha_ficha": "2026-12-24",
 "nombre": "Vypera",
-"origen": {},
+"origen": {
+"lb": 28
+},
 "rg_leidos": 2,
 "rg_total": 2,
 "wd_visto": 2
@@ -117389,6 +117391,45 @@
 "rg_total": 1,
 "wd_visto": 2
 },
+"118ee4c2-6600-4fb4-9ee0-549533d01f20": {
+"discografia": [
+{
+"a": "2024",
+"rg": "6f4b6b8b-daab-4850-99c4-b722f2a3be8d",
+"t": "Rise and Shine",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "21576a51-4df6-4ca4-a678-e45690fb5c71",
+"t": "Proud Heart",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "b59f2c0b-ed0b-4b38-9fcd-2f28afe5ddd1",
+"t": "The True Cross",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "David Rodriguez",
+"origen": {
+"bio": "David Roland Rodriguez (January 1, 1952 – October 26, 2015) was an American folk music singer-songwriter, performer and poet.",
+"bio_url": "https://en.wikipedia.org/wiki/David_Rodriguez_%28singer-songwriter%29",
+"ciudad": "Houston",
+"fin": "2015",
+"inicio": "1952",
+"lb": 11,
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q3703317"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
 "11980028-4bfb-4cfd-96da-a617fc8859f8": {
 "discografia": [
 {
@@ -145256,6 +145297,7 @@
 "nombre": "The Weary Boys",
 "origen": {
 "ciudad": "Austin",
+"lb": 485,
 "miembros": [
 {
 "m": "14af3813-d482-4f4c-ac25-a60b18c4168c",
@@ -156325,6 +156367,27 @@
 },
 "rg_leidos": 12,
 "rg_total": 12,
+"wd_visto": 2
+},
+"15de9249-1511-48e3-96a1-7319654be2c9": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Bryan Lee",
+"origen": {
+"bio": "Bryan Lee (March 16, 1943 – August 21, 2020) was an American blues guitarist and singer based in New Orleans, Louisiana. He was also known by the nickname 'Braille Blues Daddy' and was a fixture on Bourbon Street since the 1980s.",
+"bio_url": "https://en.wikipedia.org/wiki/Bryan_Lee",
+"ciudad": "Two Rivers",
+"fin": "2020",
+"inicio": "1943",
+"lb": 984,
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q4980212"
+},
+"rg_leidos": 0,
+"rg_total": 0,
 "wd_visto": 2
 },
 "15e80943-8020-4ba0-98fa-b7c1e9ccfec6": {
@@ -284133,6 +284196,27 @@
 "rg_total": 1,
 "wd_visto": 2
 },
+"228331e8-21fa-458b-9964-bb425fe9a6b8": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Tony Holiday",
+"origen": {
+"bio": "Tony Holiday (born Rolf Peter Knigge; 24 February 1951 – 14 February 1990) was a German pop and schlager singer and songwriter.",
+"bio_url": "https://en.wikipedia.org/wiki/Tony_Holiday_%28musician%29",
+"ciudad": "Hamburg",
+"fin": "1990",
+"inicio": "1951",
+"lb": 1876,
+"pais": "DE",
+"tipo": "Person",
+"wikidata": "Q71908"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
 "22857d0e-4642-4fdd-bdca-a8b7d9945dbf": {
 "discografia": [
 {
@@ -310771,6 +310855,80 @@
 "rg_total": 2,
 "wd_visto": 2
 },
+"2726a5df-692f-40e4-a8b2-4f509a7ea2f6": {
+"discografia": [
+{
+"a": "1992",
+"rg": "dfb3ab8b-14b7-3d2f-a100-9d0ae5c5a6e2",
+"t": "Thirteen",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "e5c111cb-6089-3fdb-ac1c-273c8a84508f",
+"sec": [
+"Compilation"
+],
+"t": "No Sleep 'til the Stardust Motel",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "45a71d54-cf4f-44d3-b49f-7f5203f02772",
+"t": "Crawl",
+"tipo": "Album"
+},
+{
+"a": "1990",
+"rg": "19e72643-d2f7-3238-b907-f23a04f9f8ce",
+"t": "Rupture / Psychosis",
+"tipo": "Album"
+},
+{
+"a": "1990",
+"rg": "18899cf8-d304-40dd-b465-4d64823bcb87",
+"t": "Rupture",
+"tipo": "Album"
+},
+{
+"a": "1989",
+"rg": "3aeb0c82-9b28-4d5d-962d-b4dccdcf6bf5",
+"t": "Psychosis",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Coffin Break",
+"origen": {
+"bio": "Coffin Break are a hardcore punk band from Seattle, Washington.",
+"bio_url": "https://en.wikipedia.org/wiki/Coffin_Break",
+"ciudad": "Seattle",
+"fin": "1993",
+"inicio": "1987",
+"lb": 2609,
+"miembros": [
+{
+"m": "2df2c58f-9748-4724-8ae9-3d05721de17e",
+"n": "Dave Brooks"
+},
+{
+"m": "7ff8c1d6-7298-4518-8ea9-7070c232de97",
+"n": "Peter Litwin"
+},
+{
+"m": "7df24c72-877b-4b90-9f05-2c431abc877e",
+"n": "Rob Skinner"
+}
+],
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q1628665"
+},
+"rg_leidos": 12,
+"rg_total": 12,
+"wd_visto": 2
+},
 "272989c8-5535-492d-a25c-9f58803e027f": {
 "discografia": [],
 "fecha_discografia": "2026-12-23",
@@ -322777,6 +322935,62 @@
 },
 "rg_leidos": 4,
 "rg_total": 4,
+"wd_visto": 2
+},
+"28f344b7-2261-4bbe-8ce9-a8a31b7fd635": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Eddie Clarke",
+"origen": {
+"bio": "Edward Allan Clarke (5 October 1950 – 10 January 2018), better known as \"Fast\" Eddie Clarke or simply \"Fast\" Eddie, was a British guitarist who was a member of rock bands Fastway and Motörhead. Of Motörhead's classic lineup, which consisted of Lemmy and Phil \"Philthy Animal\" Taylor, he was the last surviving member at the time of his death.",
+"bio_url": "https://en.wikipedia.org/wiki/%22Fast%22_Eddie_Clarke",
+"ciudad": "Twickenham",
+"colaboraciones": [
+{
+"d": "1979",
+"h": "1979",
+"m": "704f20b8-09f5-4bf3-8b03-e0ebf5a5ec63",
+"n": "Motördamn"
+}
+],
+"fin": "2018",
+"inicio": "1950",
+"lb": 18,
+"miembro_de": [
+{
+"d": "1982",
+"m": "b5fe748c-28e4-409f-84d6-732555d27ce1",
+"n": "Fastway"
+},
+{
+"m": "f400070b-f3da-43e1-b142-cf131cae1d66",
+"n": "Curtis Knight Zeus"
+},
+{
+"m": "7ceec245-e7cf-4d03-bd36-0bad6d57035b",
+"n": "Headgirl"
+},
+{
+"d": "1976",
+"h": "1982",
+"m": "57961a97-3796-4bf7-9f02-a985a8979ae9",
+"n": "Motörhead"
+},
+{
+"d": "1978",
+"h": "1978",
+"m": "a68f4775-7763-4ea3-8689-671a2afcbd60",
+"n": "Muggers"
+}
+],
+"pais": "GB",
+"tipo": "Person",
+"wikidata": "Q980220"
+},
+"rg_leidos": 0,
+"rg_total": 0,
 "wd_visto": 2
 },
 "28f8971a-2964-4af1-953d-7b36ce228243": {
@@ -437927,6 +438141,43 @@
 "rg_total": 43,
 "wd_visto": 2
 },
+"3b14b1a7-2235-4fcf-a718-383beb79e856": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Johnny Thunders",
+"origen": {
+"bio": "John Anthony Genzale (July 15, 1952 – April 23, 1991), known professionally as Johnny Thunders, was an American guitarist, singer, and songwriter. He came to prominence in the early 1970s as a member of New York Dolls. He later formed the Heartbreakers and played as a solo artist.",
+"bio_url": "https://en.wikipedia.org/wiki/Johnny_Thunders",
+"ciudad": "East Elmhurst",
+"fin": "1991",
+"inicio": "1952",
+"lb": 24196,
+"miembro_de": [
+{
+"m": "f11aa09a-01c7-4748-a9f8-a2ecdde23e4b",
+"n": "The Delinquents"
+},
+{
+"m": "ddf271e5-3505-4e08-8d08-d488b22550f7",
+"n": "The Heartbreakers"
+},
+{
+"d": "1971",
+"h": "1975",
+"m": "1b96b9c9-0832-40cb-9f8d-7274de3733fc",
+"n": "New York Dolls"
+}
+],
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q505072"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
 "3b1c66fb-98ad-417f-b01e-49baf37f06a3": {
 "discografia": [
 {
@@ -443925,6 +444176,282 @@
 },
 "rg_leidos": 5,
 "rg_total": 5,
+"wd_visto": 2
+},
+"3c714102-94d8-42f4-9005-fb8a75c2766d": {
+"discografia": [
+{
+"rg": "4b5685f6-2381-39ed-a77f-491894f99e47",
+"sec": [
+"Compilation"
+],
+"t": "Greatest Hits, Volume 1",
+"tipo": "Album"
+},
+{
+"rg": "2290a5e9-555b-3c92-91c6-273f2a76d478",
+"sec": [
+"Compilation"
+],
+"t": "Gold Greatest Hits",
+"tipo": "Album"
+},
+{
+"rg": "e3d40623-8cc1-3ead-88cf-e98c6a25f3a0",
+"sec": [
+"Compilation"
+],
+"t": "Frankie Valli",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "6ba78525-a2c6-4bbf-b816-507dd41de81d",
+"t": "A Touch of Jazz",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "04abed1a-fc1a-4965-8bbd-30769eabe506",
+"t": "’Tis the Seasons",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "5e93f80e-abfb-4801-bec0-95a7e7876219",
+"sec": [
+"Compilation"
+],
+"t": "Selected Solo Works",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "c99e87b5-ea0e-4e8e-bc35-0e9cf9bb42d8",
+"sec": [
+"Compilation"
+],
+"t": "Working My Way Back to You",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "c0e4401c-c562-43fc-a451-74a16e366f0c",
+"sec": [
+"Compilation"
+],
+"t": "Our Day Will Come / Lady Put the Light Out",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "17308972-afc3-4f48-8e03-2aea71589e4e",
+"sec": [
+"Compilation"
+],
+"t": "Closeup / Valli",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "13d04edf-3564-4e3c-af04-36d4312ec1b8",
+"t": "Romancing the ’60s",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "d9220437-7456-3d9a-9879-8cd84b9af76b",
+"sec": [
+"Compilation"
+],
+"t": "The Very Best of Frankie Valli and The Four Seasons",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "4ec056d7-56b3-3041-ac14-bd94173e1694",
+"sec": [
+"Compilation"
+],
+"t": "The Definitive Frankie Valli & The Four Seasons",
+"tipo": "Album"
+},
+{
+"a": "2001",
+"rg": "139e396b-79d7-4e64-ab80-6e1df603274e",
+"sec": [
+"Compilation"
+],
+"t": "In Season: Anthology",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "02dcbe21-f136-43e3-a5ff-66b217c15f63",
+"sec": [
+"Compilation"
+],
+"t": "The Very Best of Frankie Valli & The Four Seasons",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "f94d6ece-91ea-3901-b5a5-8ab91cb23157",
+"sec": [
+"Compilation"
+],
+"t": "Greatest Hits",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "122fadcb-78cf-3440-9ff2-e3dd9e8e5039",
+"sec": [
+"Compilation"
+],
+"t": "The Very Best of Frankie Valli and The Four Seasons",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "18fbed9e-6b6b-49ea-9c90-8e8f31544f5e",
+"sec": [
+"Compilation"
+],
+"t": "The Best of Frankie Valli and the Four Seasons – 18 Greatest Hits",
+"tipo": "Album"
+},
+{
+"a": "1987",
+"rg": "2ab2e0c8-813c-457d-b815-f2e6f0a99a73",
+"sec": [
+"Compilation"
+],
+"t": "Frankie Valli & The Four Seasons: 1962-1967",
+"tipo": "Album"
+},
+{
+"a": "1980",
+"rg": "bc58f0af-ea08-4b8f-9d1b-135206d0404d",
+"t": "Heaven Above Me",
+"tipo": "Album"
+},
+{
+"a": "1979",
+"rg": "5e2ab814-cd73-42bb-8aa3-6c2f5bd8555f",
+"t": "Valli",
+"tipo": "Album"
+},
+{
+"a": "1978",
+"rg": "a7a29a32-76c8-4296-ba68-ad5552aae595",
+"t": "...Is The Word",
+"tipo": "Album"
+},
+{
+"a": "1977",
+"rg": "fae1c022-1031-4446-992f-023e6be8b2e7",
+"t": "Lady Put the Light Out",
+"tipo": "Album"
+},
+{
+"a": "1976",
+"rg": "b269dc7a-8791-4e23-a606-bda15dfdf919",
+"t": "Fallen Angel",
+"tipo": "Album"
+},
+{
+"a": "1975",
+"rg": "2e548218-1f94-405c-9675-288011fd5990",
+"t": "Our Day Will Come",
+"tipo": "Album"
+},
+{
+"a": "1975",
+"rg": "678c1117-e943-4255-9f2b-15e2242150e9",
+"t": "Inside You",
+"tipo": "Album"
+},
+{
+"a": "1975",
+"rg": "702c003a-6071-36e1-9cb4-db84846bbe31",
+"t": "Closeup",
+"tipo": "Album"
+},
+{
+"a": "1972",
+"rg": "24f9a114-361d-4f53-ac23-b00b37b2bdc9",
+"t": "Chameleon",
+"tipo": "Album"
+},
+{
+"a": "1970",
+"rg": "f45fd0a8-0860-42e0-bb72-f749bebf2c8e",
+"t": "Half & Half",
+"tipo": "Album"
+},
+{
+"a": "1968",
+"rg": "accf571f-1ac5-4229-bcdd-fed025c7a5f8",
+"t": "Timeless",
+"tipo": "Album"
+},
+{
+"a": "1967",
+"rg": "cf61bdd7-7181-4561-8131-5a399aa02a56",
+"t": "Solo",
+"tipo": "Album"
+},
+{
+"a": "1964",
+"rg": "c92f2b4b-bf67-49cf-86d4-acb24aaba954",
+"sec": [
+"Compilation"
+],
+"t": "Starring Frankie Valli / Also Starring...",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Frankie Valli",
+"origen": {
+"bio": "Francesco Stephen Castelluccio (May 3, 1934 – December 20, 2026), better known by his stage name Frankie Valli, was an American singer who was the lead vocalist of the Four Seasons as well as a successful solo artist. He was known for his countertenor voice. Valli placed 29 Top 40 hits in the United States with the Four Seasons, one of them released under the alias The Wonder Who?, and a further nine as a solo artist. These include five No.",
+"bio_url": "https://en.wikipedia.org/wiki/Frankie_Valli",
+"ciudad": "Newark",
+"colaboraciones": [
+{
+"m": "3f64d38c-1ad4-4fb0-941e-7f4b51d4c9e6",
+"n": "The Four Seasons"
+}
+],
+"fin": "2026",
+"inicio": "1934",
+"lb": 37918,
+"miembro_de": [
+{
+"m": "f6b0c061-07f3-4387-9eee-af0314e7bef1",
+"n": "Jersey Artists for Mankind"
+},
+{
+"m": "0993d184-d85e-43e4-b640-7f250c3334c0",
+"n": "The Four Lovers"
+},
+{
+"m": "3f64d38c-1ad4-4fb0-941e-7f4b51d4c9e6",
+"n": "The Four Seasons"
+},
+{
+"m": "75874408-e5a8-4bdd-94cf-3dfc8ce1acdc",
+"n": "The Wonder Who?"
+}
+],
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q465632"
+},
+"rg_leidos": 56,
+"rg_total": 56,
 "wd_visto": 2
 },
 "3c735c15-d59c-42e7-bf27-220bfd92fd3c": {
@@ -578302,6 +578829,7 @@
 "origen": {
 "ciudad": "Madrid",
 "inicio": "2010",
+"lb": 2,
 "miembros": [
 {
 "m": "9104b19f-b628-42a4-9941-12b9f845c97c",
@@ -592665,6 +593193,79 @@
 "rg_total": 19,
 "wd_visto": 2
 },
+"561d854a-6a28-4aa7-8c99-323e6ce46c2a": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Miles Davis",
+"origen": {
+"bio": "Miles Dewey Davis III (May 26, 1926 – September 28, 1991) was an American trumpeter, bandleader, composer, and painter. He is among the most influential and acclaimed figures in the history of jazz and 20th-century music. In a career spanning nearly five decades, Davis was at the forefront of several major stylistic developments in jazz, including bebop, cool jazz, hard bop, third stream, modal jazz, avant-garde jazz and jazz fusion. His legacy extends into rock, funk, classical and hip-hop. Born into an affluent family in Alton, Illinois, and raised in East St.",
+"bio_url": "https://en.wikipedia.org/wiki/Miles_Davis",
+"ciudad": "Alton",
+"colaboraciones": [
+{
+"m": "298fb0c1-5a1f-43c1-854d-663762caad6e",
+"n": "Artists United Against Apartheid"
+}
+],
+"fin": "1991",
+"inicio": "1926",
+"lb": 196469,
+"miembro_de": [
+{
+"m": "e02d4f5a-8bcf-4fd3-8410-57c680389748",
+"n": "Charlie Parker Quintet"
+},
+{
+"m": "8d63d8f8-e743-48af-b45e-5d9639edcd1b",
+"n": "Charlie Parker Septet"
+},
+{
+"m": "607d7275-2b92-49e5-a7ee-32f9cc29b076",
+"n": "Miles Davis All Stars"
+},
+{
+"m": "5464e03d-32be-4e9a-bf74-2567f560df6f",
+"n": "Miles Davis Group"
+},
+{
+"m": "03606dee-b333-48fe-b9af-d671c837d40f",
+"n": "Miles Davis Quartet"
+},
+{
+"m": "fe7245e7-d734-4ca1-8e26-691883f58201",
+"n": "Miles Davis Quintet"
+},
+{
+"m": "88130878-7ee9-4ce2-b24b-1dd9da898030",
+"n": "Miles Davis Septet"
+},
+{
+"m": "f137837b-fa55-48d1-8c85-f13961b3ac77",
+"n": "Miles Davis Sextet"
+},
+{
+"m": "55920730-831f-431f-80f7-539a2bf83f98",
+"n": "Miles Davis and His Band"
+},
+{
+"m": "c52ff92e-b338-4815-bd63-4e9b89795e84",
+"n": "Miles Davis and His Orchestra"
+},
+{
+"m": "16d2b8e6-8930-4c9e-856f-e6d096479350",
+"n": "The Miles Davis Nonet"
+}
+],
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q93341"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
 "56209fc4-b2d0-48ae-af0d-13ea0f96c6de": {
 "discografia": [
 {
@@ -593495,6 +594096,52 @@
 },
 "rg_leidos": 2,
 "rg_total": 2,
+"wd_visto": 2
+},
+"563285f1-a9cc-4bec-8507-4817309ab127": {
+"discografia": [
+{
+"a": "2006",
+"rg": "a4c919ff-de8f-3bbc-873d-5adc6eb1d5db",
+"t": "Turn",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "d2f3f8f3-7535-3801-9bf3-e46af4a2f8d0",
+"t": "Forward",
+"tipo": "Album"
+},
+{
+"a": "2000",
+"rg": "56f8b7b2-2333-395c-b0b4-38d9715a50c0",
+"t": "Antisocial",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Turn",
+"origen": {
+"bio": "Turn are an Irish band.",
+"bio_url": "https://en.wikipedia.org/wiki/Turn_%28band%29",
+"fin": "2006",
+"inicio": "1998",
+"lb": 1385,
+"miembros": [
+{
+"d": "1998",
+"h": "2006",
+"m": "11122cb3-5116-4b4c-95c3-94df1ad80716",
+"n": "Ollie Cole"
+}
+],
+"pais": "IE",
+"tipo": "Group",
+"wikidata": "Q7855631"
+},
+"rg_leidos": 3,
+"rg_total": 3,
 "wd_visto": 2
 },
 "5635b29e-80d5-486b-a984-6bfb4eb5d33b": {
@@ -645585,6 +646232,38 @@
 },
 "rg_leidos": 31,
 "rg_total": 31,
+"wd_visto": 2
+},
+"5e8a6795-ae6e-41d8-80d8-9359215615ef": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Dwight Twilley Band",
+"origen": {
+"ciudad": "Tulsa",
+"fin": "1978",
+"inicio": "1967",
+"lb": 2418,
+"miembros": [
+{
+"m": "dca65e51-7a7c-434a-b582-4678d4c54144",
+"n": "Bill Pitcock IV"
+},
+{
+"m": "07aaebd9-0c37-4a65-80c8-48ae7cc99337",
+"n": "Dwight Twilley"
+},
+{
+"m": "65c1d887-45c3-4837-a62d-58009177caa1",
+"n": "Phil Seymour"
+}
+],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 0,
+"rg_total": 0,
 "wd_visto": 2
 },
 "5e8b4da0-2f54-43d5-a604-f3029037559c": {
@@ -722142,6 +722821,28 @@
 "rg_total": 11,
 "wd_visto": 2
 },
+"68ee487c-fc36-4da2-b23b-926ad696c393": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Ben Jarrell",
+"origen": {
+"fin": "1946",
+"inicio": "1880",
+"lb": 18,
+"miembro_de": [
+{
+"m": "64921043-c670-4939-a886-3776e2fd9d35",
+"n": "Da Costa Woltz’s Southern Broadcasters"
+}
+],
+"pais": "US",
+"tipo": "Person"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
 "68f3af31-10cc-445a-b24d-536fbaf4a1b5": {
 "discografia": [],
 "fecha_discografia": "2026-12-23",
@@ -756929,6 +757630,49 @@
 },
 "rg_leidos": 2,
 "rg_total": 2,
+"wd_visto": 2
+},
+"6e1df868-7304-47c5-b609-f3173f8670f7": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Jimi Jamison",
+"origen": {
+"bio": "Jimmy Wayne Jamison (August 23, 1951 – September 1, 2014) was an American singer. Best known as Jimi Jamison, he earned recognition as the frontman for the rock bands Target, Cobra, and Survivor from 1984 to 1988, performing the songs \"Burning Heart\" from the film Rocky IV (1985) and \"The Moment of Truth\" from The Karate Kid (1984), along with other top-20 Survivor hits \"I Can't Hold Back\", \"High On You\", \"The Search Is Over\", and \"Is This Love\". He officially rejoined Survivor from 2000, until 2006, and rejoined again in 2011.",
+"bio_url": "https://en.wikipedia.org/wiki/Jimi_Jamison",
+"ciudad": "Durant",
+"fin": "2014",
+"inicio": "1951",
+"lb": 3368,
+"miembro_de": [
+{
+"m": "f9517fb3-9914-48b3-8b84-c00260c87840",
+"n": "Cobra"
+},
+{
+"m": "1316b026-20b2-43ae-be01-c38f98565427",
+"n": "Target"
+},
+{
+"d": "1984",
+"h": "2014",
+"m": "55ef024a-6cc0-49ed-8ce2-2e12193c0f46",
+"n": "Survivor"
+},
+{
+"d": "2010",
+"h": "2014",
+"m": "622d75b6-e74d-4e36-9732-b7a47481311f",
+"n": "One Man's Trash"
+}
+],
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q2661614"
+},
+"rg_leidos": 0,
+"rg_total": 0,
 "wd_visto": 2
 },
 "6e1fb21c-1fc5-4d79-8d04-e3faabcee004": {
@@ -976145,6 +976889,36 @@
 "rg_total": 1,
 "wd_visto": 2
 },
+"8aaf5080-b4b3-428f-8b17-c0e3ace3da84": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Yets",
+"origen": {
+"fin": "1980",
+"inicio": "1978",
+"miembros": [
+{
+"d": "1978",
+"h": "1978",
+"m": "451dcab1-1d67-4c5e-8490-4aaf563002a5",
+"n": "Leena Pirhonen"
+},
+{
+"d": "1979",
+"h": "1980",
+"m": "d04fde92-4512-4a44-8f85-85f00357a30b",
+"n": "Tapio Kangas"
+}
+],
+"pais": "FI",
+"tipo": "Group"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
 "8ab08cd1-216b-446f-9a88-ffe281d18aac": {
 "discografia": [
 {
@@ -1018977,6 +1019751,26 @@
 "rg_total": 0,
 "wd_visto": 2
 },
+"92bb6421-ce32-448f-8b6c-70992fb4e8c4": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Pat Kelly",
+"origen": {
+"bio": "Horatious Adolphus \"Pat\" Kelly (6 August 1944 – 16 July 2019) was a prolific, influential Jamaican rocksteady and reggae singer and innovative, groundbreaking sound engineer working with King Tubby, Bunny Lee and Scientist (musician), whose career began in the mid-1960s. He recorded as a solo artist and as a member of the vocal group the Techniques. Slim Smith, who had been the lead vocalist in the band, left The Techniques in 1966 to be replaced by Pat Kelly.",
+"bio_url": "https://en.wikipedia.org/wiki/Pat_Kelly_%28musician%29",
+"fin": "2019",
+"inicio": "1949",
+"lb": 9068,
+"pais": "JM",
+"tipo": "Person",
+"wikidata": "Q1633370"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
 "92cd36d8-f4b3-49bb-ba3f-bdec00a0e24e": {
 "discografia": [
 {
@@ -1026655,6 +1027449,27 @@
 },
 "rg_leidos": 5,
 "rg_total": 5,
+"wd_visto": 2
+},
+"942123a3-df28-463f-9f6e-202b69b8e253": {
+"discografia": [],
+"fecha_discografia": "2026-12-22",
+"fecha_ficha": "2026-12-22",
+"fuente_discografia": "volcado",
+"nombre": "Porter Wagoner",
+"origen": {
+"bio": "Porter Wayne Wagoner (August 12, 1927 – October 28, 2007) was an American country music singer known for his flashy Nudie and Manuel suits and blond pompadour. In 1967 he introduced singer Dolly Parton on his television show, The Porter Wagoner Show. She became part of a well-known vocal duo with him from the late 1960s to the early 1970s. Known as Mr. Grand Ole Opry, Wagoner charted 81 singles from 1954 to 1983. He was elected to the Country Music Hall of Fame in 2002.",
+"bio_url": "https://en.wikipedia.org/wiki/Porter_Wagoner",
+"ciudad": "West Plains",
+"fin": "2007",
+"inicio": "1927",
+"lb": 10563,
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q712139"
+},
+"rg_leidos": 0,
+"rg_total": 0,
 "wd_visto": 2
 },
 "94281561-7c6a-48ac-9c71-8f09ce8255ce": {
@@ -1052512,6 +1053327,47 @@
 "rg_total": 27,
 "wd_visto": 2
 },
+"996bf74f-a1f2-4837-9b15-3dd9cfbb3018": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Conway Savage",
+"origen": {
+"bio": "Conway Victor Savage (27 July 1960 – 2 September 2018) was an Australian rock musician. He was a member of Nick Cave and The Bad Seeds, providing piano, organ & backing vocals from 1990 to 2017. Savage released solo albums entitled Nothing Broken (2000) & Wrong Man's Hands (2004) as well as a compilation called Rare Songs & Performances 1989–2004. He also collaborated with other artists such as Suzie Higgie for Soon Will Be Tomorrow in 1998 & \"Quickie For Ducky\" by Amanda Fox & Robert Tickner in 2007.",
+"bio_url": "https://en.wikipedia.org/wiki/Conway_Savage",
+"ciudad": "Victoria",
+"fin": "2018",
+"inicio": "1960",
+"lb": 166,
+"miembro_de": [
+{
+"m": "6d07de9f-928f-4c10-8171-dbfd477060d0",
+"n": "Moron Tabernacle Choir"
+},
+{
+"m": "bda75a53-911e-4337-b239-b3d3dd6c9053",
+"n": "Steve Lucas & The Acland St Booze Hounds"
+},
+{
+"m": "31665faf-d326-4edb-87a1-78189f58ac4a",
+"n": "The Feral Dinosaurs"
+},
+{
+"d": "1990",
+"h": "2018",
+"m": "172e1f1a-504d-4488-b053-6344ba63e6d0",
+"n": "Nick Cave & the Bad Seeds"
+}
+],
+"pais": "AU",
+"tipo": "Person",
+"wikidata": "Q2996499"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
 "996cb204-5d6b-4017-8ffc-e80b1eba81a6": {
 "discografia": [
 {
@@ -1060226,6 +1061082,81 @@
 "rg_total": 24,
 "wd_visto": 2
 },
+"9b4e77ff-8b84-4f05-91c0-b0cc06b5ac77": {
+"discografia": [
+{
+"a": "2010",
+"rg": "9a50f1de-1d5c-4c81-8fe3-76cc65e09520",
+"t": "Good to Be",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "7d3e4e84-2614-35d6-97e3-49ec8e630da9",
+"t": "The Places We Lived",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "b8d446e4-f912-3f1a-bdfe-a90d2b1bda63",
+"t": "Sick of Debt",
+"tipo": "EP"
+},
+{
+"a": "2007",
+"rg": "27a92e3c-c888-3707-b695-9015eff8973e",
+"t": "Vagabonds and Hooligans",
+"tipo": "Album"
+},
+{
+"a": "2006",
+"rg": "7704a3a3-90e0-3650-be07-4eea97f7d106",
+"t": "Skin and Bones",
+"tipo": "EP"
+},
+{
+"a": "2005",
+"rg": "6e370d59-9050-33b6-bb6d-d2a4e7895447",
+"t": "Bar Room Semantics",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "8b5f58c7-a2ea-34e5-85a2-b09ad2c25825",
+"t": "Backyard Tire Fire",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Backyard Tire Fire",
+"origen": {
+"bio": "Backyard Tire Fire is an American band that formed in Asheville, North Carolina in 2001.",
+"bio_url": "https://en.wikipedia.org/wiki/Backyard_Tire_Fire",
+"ciudad": "Asheville",
+"fin": "2011",
+"inicio": "2000",
+"lb": 4519,
+"miembros": [
+{
+"d": "2001",
+"m": "f5716b7e-feed-4f3e-8e06-97c7e0742b8a",
+"n": "Edward David Anderson"
+},
+{
+"d": "2001",
+"m": "9ae9276d-c1ad-4079-9823-05401e0b466a",
+"n": "Tim Kramp"
+}
+],
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q4839886"
+},
+"rg_leidos": 9,
+"rg_total": 9,
+"wd_visto": 2
+},
 "9b4f5865-eeba-4b00-9b54-d3c2ec9fbdf9": {
 "discografia": [
 {
@@ -1065283,6 +1066214,27 @@
 },
 "rg_leidos": 57,
 "rg_total": 57,
+"wd_visto": 2
+},
+"9c595c86-0041-4d62-950d-3e585c6ad7a6": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "John Jenkins",
+"origen": {
+"bio": "John Jenkins (c. 1592–c. 1678), was an English composer of the early Baroque period. He was born in Maidstone, Kent and died in Kimberley, Norfolk.",
+"bio_url": "https://en.wikipedia.org/wiki/John_Jenkins_%28composer%29",
+"ciudad": "Maidstone",
+"fin": "1678",
+"inicio": "1592",
+"lb": 41,
+"pais": "GB",
+"tipo": "Person",
+"wikidata": "Q1509098"
+},
+"rg_leidos": 0,
+"rg_total": 0,
 "wd_visto": 2
 },
 "9c5eaaee-3830-4d32-ac20-ee3d019e3505": {
@@ -1137539,6 +1138491,176 @@
 "rg_total": 95,
 "wd_visto": 2
 },
+"a7c141da-a31b-4f8f-b26f-cb9cdfbd6a2c": {
+"discografia": [
+{
+"rg": "e2f77525-245a-48a4-85a0-255e836bbaa6",
+"sec": [
+"Compilation"
+],
+"t": "Joe Meek: Complete Independent Productions 1961–62",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "eff3d592-851a-4451-991a-b37bda9f6276",
+"sec": [
+"Compilation"
+],
+"t": "Joe Meek's Tea Chest Tapes: The I Hear a New World Sessions",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "e355b550-357d-4c76-a711-fa78a9283dab",
+"sec": [
+"Compilation"
+],
+"t": "The Telstar Story: Joe Meek's Tea Chest Tapes",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "e8ee3087-441b-402e-96b2-0599a79f5fea",
+"sec": [
+"Compilation"
+],
+"t": "The Heinz Sessions, Vol. 1: Joe Meek's Tea Chest Tapes",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "a300ec96-6c42-48f9-b5ef-fe2de0ce3886",
+"sec": [
+"Compilation"
+],
+"t": "The Lost Recordings",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "aeb515ef-0dff-48f7-84d7-fd47caa5a350",
+"sec": [
+"Compilation"
+],
+"t": "Vampires, Cowboys, Spacemen & Spooks: The Very Best of Joe Meek’s Instrumentals",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "8dcc052c-1a36-4a06-ab36-0c09342503a8",
+"sec": [
+"Compilation"
+],
+"t": "The EP Collection",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "87ec033d-455c-4eb8-b434-8b5a9a192fc6",
+"sec": [
+"Compilation"
+],
+"t": "Joe Meek Freakbeat (You’re Holding Me Down)",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "bdf8bda2-205f-3447-a2b1-c2c49548141d",
+"sec": [
+"Compilation"
+],
+"t": "Portrait of a Genius: The RGM Legacy",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "9464a70e-4480-43ac-8fef-7b95a3201da2",
+"sec": [
+"Compilation"
+],
+"t": "Joe Meek",
+"tipo": "Album"
+},
+{
+"a": "2002",
+"rg": "fd83eba3-6d06-3d18-83f3-4084dd0969be",
+"sec": [
+"Compilation"
+],
+"t": "The Alchemist of Pop: Home Made Hits and Rarities 1959–1966",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "a08425c0-c034-3e5e-a5d6-0fa4b8ffb97d",
+"sec": [
+"Compilation"
+],
+"t": "Let's Go! Joe Meek's Girls",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "19bbfa05-aa29-4aba-ba36-277827fe2234",
+"sec": [
+"Compilation"
+],
+"t": "Joe Meek Presents 304 Holloway Road",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "1718de24-11a4-4a06-8774-606c4586d65f",
+"sec": [
+"Compilation"
+],
+"t": "304 Holloway Road – The Pye Years Volume 2",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "6cc9f1eb-be3c-4f65-9594-87f1df50c045",
+"sec": [
+"Compilation"
+],
+"t": "The Joe Meek Story · The Pye Years",
+"tipo": "Album"
+},
+{
+"a": "1991",
+"rg": "1dd19aa3-13ec-3245-90ff-1fc5fb431a40",
+"sec": [
+"Compilation"
+],
+"t": "I Hear a New World. An Outerspace Music Fantasy by Joe Meek (The Pioneers of Electronic Music)",
+"tipo": "Album"
+},
+{
+"a": "1960",
+"rg": "e7b369ce-43a4-4b77-8d11-19f6802f4480",
+"t": "I Hear a New World",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Joe Meek",
+"origen": {
+"bio": "Robert George \"Joe\" Meek (5 April 1929 – 3 February 1967) was an English record producer and songwriter considered one of the most influential sound engineers of all time, being one of the first to develop ideas such as the recording studio as an instrument, and becoming one of the first producers to be recognised for his individual identity as an artist. Meek pioneered space age and experimental pop music, and assisted in the development of recording practices like overdubbing, sampling and reverberation.",
+"bio_url": "https://en.wikipedia.org/wiki/Joe_Meek",
+"ciudad": "Gloucestershire",
+"fin": "1967",
+"inicio": "1929",
+"lb": 3407,
+"pais": "GB",
+"tipo": "Person",
+"wikidata": "Q741007"
+},
+"rg_leidos": 21,
+"rg_total": 21,
+"wd_visto": 2
+},
 "a7c295b5-2f09-4528-9507-cf07c02d40d3": {
 "discografia": [
 {
@@ -1154265,6 +1155387,28 @@
 },
 "rg_leidos": 12,
 "rg_total": 12,
+"wd_visto": 2
+},
+"aa458e22-8e76-4aab-a5b7-ae73325fb9d6": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Kristian Pommer",
+"origen": {
+"fin": "2019",
+"inicio": "1949",
+"miembro_de": [
+{
+"m": "d1622b91-d51a-4af0-ac7b-2e50c137548e",
+"n": "Dr. Dopo Jam"
+}
+],
+"pais": "DK",
+"tipo": "Person"
+},
+"rg_leidos": 0,
+"rg_total": 0,
 "wd_visto": 2
 },
 "aa484aaa-1f8d-4bad-b6d5-e2483d4bd708": {
@@ -1304899,6 +1306043,7 @@
 "nombre": "Visitant",
 "origen": {
 "inicio": "1996",
+"lb": 17,
 "pais": "MY",
 "tipo": "Group"
 },
@@ -1359404,6 +1360549,57 @@
 "origen": {
 "pais": "US",
 "tipo": "Person"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
+"c6267c55-abc6-47f7-a433-ac5dd049f2d6": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Warfare",
+"origen": {
+"bio": "Warfare was a British heavy metal band from Newcastle upon Tyne that formed in 1982 and disbanded in 1993. They were part of the later stages of the new wave of British heavy metal.",
+"bio_url": "https://en.wikipedia.org/wiki/Warfare_%28band%29",
+"fin": "1993",
+"inicio": "1982",
+"lb": 1360,
+"miembros": [
+{
+"d": "1986",
+"m": "36c7b735-6db9-4491-aa7c-e2829fb6139e",
+"n": "Zlaughter"
+},
+{
+"d": "1990",
+"m": "2310fc26-02b6-4e67-b17d-16c04f96927e",
+"n": "Jeffrey Dunn"
+},
+{
+"d": "1990",
+"m": "74a585d0-10df-4f96-9989-6e34e1ae7886",
+"n": "Lazer"
+},
+{
+"m": "714c6dab-57f3-4e02-a68b-7a854b3a102d",
+"n": "Paul Evo"
+},
+{
+"h": "1985",
+"m": "916acab2-5494-4971-b5fb-8f28811d29e4",
+"n": "Falken"
+},
+{
+"h": "1990",
+"m": "34165f2e-3fa9-4a80-b066-1f69193dbf23",
+"n": "Gunner"
+}
+],
+"pais": "GB",
+"tipo": "Group",
+"wikidata": "Q2549254"
 },
 "rg_leidos": 0,
 "rg_total": 0,
@@ -1445858,6 +1447054,127 @@
 "rg_total": 7,
 "wd_visto": 2
 },
+"d51955f3-df06-432c-a90d-0308f3c48273": {
+"discografia": [
+{
+"a": "2011",
+"rg": "6feecdf2-3b63-450b-a999-02219ae35ae2",
+"t": "Cascades: New Liquid Sounds by Paul Smith",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "b22f8644-d892-426a-ba85-c75bfa302386",
+"t": "Liquid Sounds",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "795f362e-161b-4482-a2ba-8ab1275feb23",
+"t": "Jazz Standards",
+"tipo": "Album"
+},
+{
+"a": "1989",
+"rg": "792b6364-0992-423f-9d60-fc750b0eae77",
+"t": "A Letter From L.A.",
+"tipo": "Album"
+},
+{
+"a": "1979",
+"rg": "48bbddf1-428f-44e3-ae25-df7853765fed",
+"t": "The Good Life",
+"tipo": "Album"
+},
+{
+"a": "1979",
+"rg": "ec758b38-4ba9-4f16-8cc5-889c9109f892",
+"t": "The Good Life",
+"tipo": "Album"
+},
+{
+"a": "1979",
+"rg": "6bf6295c-0c6e-491a-a947-8ec4996f22a0",
+"t": "Paul Smith With Ray Brown And Louis Bellson",
+"tipo": "Album"
+},
+{
+"a": "1978",
+"rg": "b4b4d121-3246-3d3a-8073-65bebb8c6eea",
+"t": "Intensive Care",
+"tipo": "Album"
+},
+{
+"a": "1966",
+"rg": "8dc31408-7aac-46a6-bd8b-7f0da975fa50",
+"t": "Brazilian Detour",
+"tipo": "Album"
+},
+{
+"a": "1958",
+"rg": "8e87d76b-878c-40ab-a66d-c289187009b9",
+"t": "Delicate Jazz",
+"tipo": "Album"
+},
+{
+"a": "1957",
+"rg": "3cd02204-d8b3-4214-9f0d-e40f1b33256d",
+"t": "The Best of Irving Garner",
+"tipo": "Album"
+},
+{
+"a": "1957",
+"rg": "1f587702-cc13-43e3-96e3-cea952ea380f",
+"t": "Cool and Sparkling: The Liquid Sounds of Paul Smith",
+"tipo": "Album"
+},
+{
+"a": "1956",
+"rg": "72f61ff0-7ecf-4e88-a52f-d250f3c77478",
+"t": "By the Fireside",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Paul Smith",
+"origen": {
+"bio": "Paul Thatcher Smith (April 17, 1922 – June 29, 2013) was an American jazz pianist. He performed in various genres of jazz, most typically bebop, but is best known as an accompanist of singers, especially Ella Fitzgerald.",
+"bio_url": "https://en.wikipedia.org/wiki/Paul_Smith_%28pianist%29",
+"ciudad": "San Diego",
+"fin": "2013",
+"inicio": "1922",
+"lb": 693,
+"miembro_de": [
+{
+"m": "9771c766-f2f2-460a-9d13-f3a625f80733",
+"n": "Buddy Bregman Orchestra"
+},
+{
+"m": "8db6e181-d656-4e53-8a28-a6f8b59dae90",
+"n": "Ozzie Nelson and His Orchestra"
+},
+{
+"m": "82eb0cc2-84be-44b2-8b5d-543e3a1a4003",
+"n": "The Benny Goodman Sextet"
+},
+{
+"m": "7b458c24-ce5b-4b77-a1dc-616ff53d1e70",
+"n": "The Paul Smith Quartet"
+},
+{
+"m": "7a81a64e-4fdc-44a8-b33b-a447c611cf33",
+"n": "The Paul Smith Trio"
+}
+],
+"pais": "US",
+"tipo": "Person",
+"wikidata": "Q1471618"
+},
+"rg_leidos": 13,
+"rg_total": 13,
+"wd_visto": 2
+},
 "d5196422-fc00-4370-9d27-27219b1c9b71": {
 "discografia": [
 {
@@ -1447072,6 +1448389,38 @@
 "origen": {},
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"d56598a0-13bb-487b-8ef2-5e60a76ca291": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "NY Loose",
+"origen": {
+"ciudad": "New York",
+"fin": "1997",
+"inicio": "1994",
+"lb": 1966,
+"miembros": [
+{
+"m": "0faeb581-7127-4dba-8a05-3da47243a1ae",
+"n": "Brijitte West"
+},
+{
+"m": "e21ed7d1-9a8e-4870-8c4c-ef7ae044db7c",
+"n": "Danny Nordahl"
+},
+{
+"m": "ef45d111-6054-4673-b754-c528e23bc0b3",
+"n": "Gary Sunshine"
+}
+],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 0,
+"rg_total": 0,
 "wd_visto": 2
 },
 "d5693dce-e41a-4094-97e6-8c620368295c": {
@@ -1495086,6 +1496435,64 @@
 "rg_total": 15,
 "wd_visto": 2
 },
+"dcc5d173-08ab-46ec-9c56-935bdab14d6c": {
+"discografia": [
+{
+"a": "1991",
+"rg": "006a2a80-63cf-33ad-8496-6029c6d98b3e",
+"t": "3-D",
+"tipo": "Album"
+},
+{
+"a": "1989",
+"rg": "dbfb998d-1ab4-35b4-ba1f-41f2b2b5ecc1",
+"t": "Climbin' the Walls",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"nombre": "Wrathchild America",
+"origen": {
+"bio": "Wrathchild America was an American heavy metal band formed in Martinsburg, West Virginia, in 1978. Before settling on the Wrathchild America name in 1988, the band had performed under the names Atlantis, Tyrant, and Wrathchild. They released two studio albums through Atlantic Records, and gained charting success through the Billboard 200. In 1992, they changed their name to Souls at Zero. The band is also notable for including one-time Kix member Brad Divens, and a then-unknown Shannon Larkin, who went on to become the drummer for many bands such as Ugly Kid Joe, Candlebox, and Godsmack.",
+"bio_url": "https://en.wikipedia.org/wiki/Wrathchild_America",
+"fin": "1991",
+"inicio": "1978",
+"lb": 1212,
+"miembros": [
+{
+"d": "1978",
+"h": "1991",
+"m": "f4e19ac9-a1a8-47a3-a157-ba1f3c39089d",
+"n": "Brad Divens"
+},
+{
+"d": "1978",
+"h": "1991",
+"m": "75f71182-c22a-46f6-ae6f-a055cab8229e",
+"n": "Jay Abbene"
+},
+{
+"d": "1978",
+"h": "1991",
+"m": "736a6ab6-1b97-4b5f-a36e-dc7e295e8715",
+"n": "Shannon Larkin"
+},
+{
+"d": "1978",
+"h": "1991",
+"m": "cff6fd09-c7ee-42bc-be49-e4b978d46003",
+"n": "Terry Carter"
+}
+],
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q2516603"
+},
+"rg_leidos": 2,
+"rg_total": 2,
+"wd_visto": 2
+},
 "dccd44fd-976c-485d-a23a-f2296dc26baf": {
 "discografia": [
 {
@@ -1509086,6 +1510493,7 @@
 "fecha_ficha": "2026-12-24",
 "nombre": "Zoe Schwarz",
 "origen": {
+"lb": 6,
 "pais": "GB",
 "tipo": "Person"
 },
@@ -1561694,6 +1563102,26 @@
 "rg_total": 9,
 "wd_visto": 2
 },
+"e8c814df-27fc-4479-93d0-ac416b5aa9e7": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Daphne's Flight",
+"origen": {
+"bio": "Daphne's Flight was a collaboration between five female vocalists, instrumentalists, and songwriters in the British folk and roots music scene: Christine Collister, Melanie Harrold, Julie Matthews, Helen Watson and Chris While. The collaboration resulted in a well-reviewed album and a sell-out tour during the mid-1990s. The project helped to cement relationships between the members, raised their individual profiles nationally and internationally and has been seen as marking a turning point in the role of women within the English folk movement.",
+"bio_url": "https://en.wikipedia.org/wiki/Daphne%27s_Flight",
+"fin": "1996",
+"inicio": "1995",
+"lb": 30,
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q130316273"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
 "e8d09a40-6676-4cf6-af57-d847814f6af6": {
 "discografia": [
 {
@@ -1586430,6 +1587858,33 @@
 "rg_total": 4,
 "wd_visto": 2
 },
+"ecc71d06-dde1-4db4-8fd3-0d2e3dd2e4b1": {
+"discografia": [],
+"fecha_discografia": "2026-12-22",
+"fecha_ficha": "2026-12-22",
+"fuente_discografia": "volcado",
+"nombre": "Bap Kennedy",
+"origen": {
+"bio": "Martin Christopher Kennedy (17 June 1962 – 1 November 2016), known as Bap Kennedy, was a singer-songwriter from Belfast, Northern Ireland. He was noted for his collaborations with Steve Earle, Van Morrison, Shane MacGowan and Mark Knopfler, as well as for writing the song \"Moonlight Kiss\" which was on the soundtrack for the film Serendipity. Kennedy was in the rock band Energy Orchard for many years and also recorded a number of well-received solo albums including Domestic Blues, The Big Picture, The Sailor's Revenge, Let's Start Again and Reckless Heart.",
+"bio_url": "https://en.wikipedia.org/wiki/Bap_Kennedy",
+"ciudad": "Belfast",
+"fin": "2016",
+"inicio": "1962",
+"lb": 2094,
+"miembro_de": [
+{
+"m": "da9e2319-eb1f-4b3e-95b8-640ed3aa6f3c",
+"n": "Energy Orchard"
+}
+],
+"pais": "GB",
+"tipo": "Person",
+"wikidata": "Q4857499"
+},
+"rg_leidos": 0,
+"rg_total": 0,
+"wd_visto": 2
+},
 "ecc8e644-2c4c-4714-b5ad-47fa9e949c02": {
 "discografia": [
 {
@@ -1608429,6 +1609884,27 @@
 },
 "rg_leidos": 7,
 "rg_total": 7,
+"wd_visto": 2
+},
+"f0a4bdc4-0691-4ad6-86bc-ff794d712483": {
+"discografia": [],
+"fecha_discografia": "2026-12-23",
+"fecha_ficha": "2026-12-23",
+"fuente_discografia": "volcado",
+"nombre": "Jackdaw",
+"origen": {
+"bio": "Jackdaw was a Celtic rock band from Buffalo, New York from 2000 to 2009. One of the group's members, George Tutuska, was a former drummer for the Goo Goo Dolls. The band formed in 2000, when Tim Byrne, returning from Europe and Tutuska looking to do something different approached singer/songwriter and Celtic performer Geno McManus about joining him up on his annual \"Irish Week\" of gigs.",
+"bio_url": "https://en.wikipedia.org/wiki/Jackdaw_%28band%29",
+"ciudad": "Buffalo",
+"fin": "2009",
+"inicio": "2000",
+"lb": 209,
+"pais": "US",
+"tipo": "Group",
+"wikidata": "Q6116097"
+},
+"rg_leidos": 0,
+"rg_total": 0,
 "wd_visto": 2
 },
 "f0a4c8af-2b25-45cf-9b41-19171cf4d80f": {
@@ -1646173,6 +1647649,7 @@
 "fecha_ficha": "2026-12-24",
 "nombre": "Weldon Henson",
 "origen": {
+"lb": 34,
 "tipo": "Person"
 },
 "rg_leidos": 2,
