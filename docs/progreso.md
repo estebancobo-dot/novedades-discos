@@ -11,7 +11,7 @@ N9.562 (cuando el usuario dé la web por terminada) y las seis decisiones suyas.
 Publicadas y comprobadas en vivo el 23-dic: fotos enteras y las dos flechas de volver iguales (N9.612, N9.616).
 **Noche del 23 al 24-dic (mensaje 542: seguir solo hasta la mañana):** revisión línea a línea de la web (N9.635), una sola reserva de fotos para todas las pantallas (`02-portadas.js`), y el rediseño por página: género, sello, artista y ficha con la misma cabecera
 (foto, nombre y datos), semana y mes con flechas, buscador con artistas y sellos. Prueba `tests/e2e/huecos.cjs`: baja por las 18 pantallas a tres velocidades.
-**Mensaje 553 (24-dic):** colores y letra de los 4 estilos (N9.648; `docs/web.md`, «Aspecto»).
+**Mensaje 553 (24-dic):** colores y letra de los 4 estilos (N9.648; `docs/web.md`, «Aspecto»). Publicado a las 12:40 UTC y mirado en vivo. **Mensaje 556:** acabar lo que está a medias (sellos) y poner el tag `fase1-candidata` (N9.649).
 Trampa: las capturas de `aspecto` se renuevan sin nada más corriendo en la máquina.
 **Mensajes 545 y 546 (24-dic): el rediseño NO está aceptado** («hay muchos fallos todavía»). Rehecho: navegación (N9.636), fotos al bajar mucho rato (N9.637), controles (N9.638), pestañas de disco y artista (N9.639) y Tidal (N9.640); explicado en `docs/web.md`, «Pantallas». Mi fallo: las pruebas medían
 tramos cortos; ahora `paseo.spec.cjs` pasea largo y `huecos.cjs` baja 20 s seguidos. **Publicado a las 06:39 UTC y comprobado en vivo**; el rediseño (N9.629 a N9.634) espera a que el usuario lo acepte. Carga `incremental` 51514912101 terminada: 18.643 discos (+253). Medida de las pruebas de Python (N9.626): 65 %.
@@ -23,7 +23,6 @@ Trampa: lo que llame la primera pintada no puede vivir en `09-novedades-artistas
 que falla no pierde lo leído (N9.403), foto de artista directa de Deezer (N9.531), y lo que se llama «metal», «blues» o «country» no acaba en otra familia (N9.422).
 **Noche del 22-dic:** `artistas.py` partido en seis (N9.559); la web que se rehace sola ya no se guarda en `datos` (N9.81-D-D.3.2: hace falta `python -m scraper.web` tras `ramas superponer`); portadas de reseña para discos que ya
 tienen género (N9.576); fotos retiradas por Deezer (N9.577); combinaciones de filtros al azar contra los datos (N9.578). Las pruebas de pantalla aceptan `DIA=2027-01-01` (así salió N9.579); la ficha en tableta, N9.580. Discogs (descargas) y, desde las 23:03, la API de Deezer responden 403 a GitHub: no insistir ni buscar otra vía.
-**Mañana del 23-dic:** la carga 51190964212 terminó y está publicada (17.820 discos). La puesta al día corta (`modo=recalcular`, 51250366509) reparó 3.077 discos (N9.586).
 También el 23-dic: frases de reseña de Glide, Line of Best Fit, Louder Than War y Blues Blast (N9.588), críticas ajenas fuera (N9.594), discografía y biografía de los artistas más escuchados primero
 (N9.538; se ve tras otra carga de artistas) y reseñas con el nombre corto del artista (N9.81-F2-17). Al acabar la relectura: `modo=recalcular` con el código nuevo y mirar `docs/validacion.md`.
 Fuera del catálogo desde el 23-dic: EP que su propia reseña llama así (14) y recopilatorios, maquetas y bandas sonoras que MusicBrainz no conoce (37, `titulo_recopilatorio`); y 25 discos que salían dos veces, unidos (`consolidar._misma_salida`).
