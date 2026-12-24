@@ -1,5 +1,5 @@
 {
-"fecha": "2026-12-23",
+"fecha": "2026-12-24",
 "discos": [
 {
 "artista": "Edward Skeletrix",
@@ -11210,6 +11210,15 @@
 "artista": "The Black Crowes",
 "titulo": "A Pound of Feathers",
 "articulo": "A Pound of Feathers",
+"fecha": "2026-03-13",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Brigitte Calls Me Baby",
+"titulo": "Irreversible",
+"articulo": "Irreversible (album)",
 "fecha": "2026-03-13",
 "genero": null,
 "nuestro": false,

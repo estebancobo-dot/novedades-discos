@@ -1233,7 +1233,8 @@
 "url": "https://pitchfork.com/reviews/albums/of-montreal-aethermead/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Affliction Vortex": {
 "agregadas": {},
@@ -1602,15 +1603,33 @@
 "url": "https://theartsdesk.com/new-music/king-gizzard-lizard-wizard-rave-some-alien-metal"
 },
 {
+"medio": "Mojo",
+"nota": "3/5"
+},
+{
 "autor": "Liam Inscoe-James",
 "fecha": "19 August 2026",
 "medio": "Pitchfork",
 "nota": "7.0/10",
 "titulo": "King Gizzard & the Lizard Wizard: Alien Metal Album Review",
 "url": "https://pitchfork.com/reviews/albums/king-gizzard-and-the-lizard-wizard-alien-metal/"
+},
+{
+"medio": "PopMatters",
+"nota": "8/10",
+"url": "https://www.popmatters.com/king-gizzard-alien-metal"
+},
+{
+"medio": "Record Collector",
+"nota": "1/5"
+},
+{
+"medio": "Uncut",
+"nota": "7/10"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Alienation (album)": {
 "agregadas": {},
@@ -3780,7 +3799,7 @@
 "fecha": "29 October 2026",
 "medio": "Chaoszine",
 "nota": "5/5",
-"titulo": "A perfectly executed record – review of “Aura of Decay” by Extol",
+"titulo": "A perfectly executed record – review of \"Aura of Decay\" by Extol",
 "url": "https://chaoszine.net/a-perfectly-executed-record-review-of-aura-of-decay-by-extol/"
 },
 {
@@ -3815,7 +3834,8 @@
 "url": "https://www.sputnikmusic.com/review/91447/Extol-Aura-of-Decay/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Aurora (Yes album)": {
 "agregadas": {
@@ -3996,7 +4016,8 @@
 "url": "https://www.wallofsoundau.com/reviews/imminence-axis-mundi-album-review"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Baby (Dijon album)": {
 "agregadas": {
@@ -7448,7 +7469,7 @@
 },
 {
 "autor": "Jerrome Volk",
-"fecha": "10 June 2026<!--magazine date-->",
+"fecha": "10 June 2026",
 "medio": "DIY",
 "nota": "4/5",
 "titulo": "Albums: Graham Coxon – Castle Park",
@@ -7464,7 +7485,7 @@
 },
 {
 "autor": "Victoria Segal",
-"fecha": "16 June 2026<!--magazine date-->",
+"fecha": "16 June 2026",
 "medio": "Mojo",
 "nota": "4/5",
 "titulo": "Filter Albums: Graham Coxon – Castle Park",
@@ -7504,14 +7525,15 @@
 },
 {
 "autor": "Johnny Sharp",
-"fecha": "22 May 2026<!--magazine date-->",
+"fecha": "22 May 2026",
 "medio": "Uncut",
 "nota": "7/10",
 "titulo": "Archive: Graham Coxon – Castle Park",
 "url": "https://www.uncut.co.uk/features/graham-coxon-i-like-the-imperfections-155128/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Caveman Wakes Up": {
 "agregadas": {},
@@ -8016,7 +8038,8 @@
 "url": "https://www.thetimes.com/culture/music/article/madonna-confessions-ii-review-stuart-price-sabrina-carpenter-p8hbs6cgc"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Conflict DLC": {
 "agregadas": {},
@@ -9436,7 +9459,8 @@
 "nota": "3/5"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Daybreak (Woe, Is Me album)": {
 "agregadas": {},
@@ -9904,12 +9928,13 @@
 {
 "autor": "Alex Yarborough",
 "fecha": "12 November 2026",
-"medio": "Knac.com",
+"medio": "KNAC",
 "nota": "4.7/5",
 "titulo": "IRON SAVIOR 'Deathbringer'",
 "url": "https://www.knac.com/news/albums/albumreview-ironsavior-deathbringer/"
 },
 {
+"autor": "Jonathan Smith",
 "fecha": "12 November 2026",
 "medio": "Sonic Perspectives",
 "nota": "9.4/10",
@@ -9917,7 +9942,8 @@
 "url": "https://www.sonicperspectives.com/album-reviews/iron-savior-deathbringer/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Decades (Motionless in White album)": {
 "agregadas": {},
@@ -10319,7 +10345,8 @@
 "url": "https://www.youtube.com/watch?v=wJGMsBshY9g"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Devoured by the Mouth of Hell": {
 "agregadas": {},
@@ -10605,7 +10632,8 @@
 "url": "https://recordcollectormag.com/reviews/dave-hill-dirtyfoot-lane-album-review"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Discombobulated": {
 "agregadas": {
@@ -13662,7 +13690,8 @@
 "url": "https://spectrumculture.com/2026/06/01/the-bug-club-every-single-muscle-review/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Everybody Needs a Hero (album)": {
 "agregadas": {},
@@ -13843,7 +13872,8 @@
 "url": "https://www.sputnikmusic.com/review/90865/Bleachers-Everyone-for-Ten-Minutes"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Everyone's Talking!": {
 "agregadas": {},
@@ -15680,7 +15710,8 @@
 "url": "https://todayschristianent.com/album-review-switchfoot-forever-now/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Foxes in the Snow": {
 "agregadas": {},
@@ -16527,7 +16558,8 @@
 "url": "https://www.nme.com/reviews/album/jamie-t-ghosts-100-days-of-morning-review-3972263"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Giants & Monsters": {
 "agregadas": {},
@@ -19740,7 +19772,8 @@
 "url": "https://www.sputnikmusic.com/review/90904/Converge-Hum-of-Hurt/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Humanhood": {
 "agregadas": {
@@ -20969,7 +21002,8 @@
 "url": "https://www.rollingstone.com/music/music-album-reviews/rachel-chinouriri-i-think-i-spoke-too-soon-album-review-1235637822/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "I Thought This Story Wasn't About Me": {
 "agregadas": {},
@@ -22961,6 +22995,47 @@
 ],
 "fecha": "2026-12-07"
 },
+"Irreversible (album)": {
+"agregadas": {
+"MC": "75/100"
+},
+"criticas": [
+{
+"autor": "Paulina Subia",
+"fecha": "March 13, 2026",
+"medio": "Clash",
+"nota": "8/10",
+"titulo": "Brigitte Calls Me Baby – Irreversible",
+"url": "https://www.clashmusic.com/reviews/brigitte-calls-me-baby-irreversible/"
+},
+{
+"autor": "Kathryn Vann",
+"fecha": "March 11, 2026",
+"medio": "DIY",
+"nota": "3.5/5",
+"titulo": "Brigitte Calls Me Baby – Irreversible",
+"url": "https://diymag.com/review/album/brigitte-calls-me-baby-irreversible"
+},
+{
+"autor": "Peter McGoran",
+"fecha": "March 13, 2026",
+"medio": "Hot Press",
+"nota": "8/10",
+"titulo": "Album Review: Brigitte Calls Me Baby, Irreversible",
+"url": "https://www.hotpress.com/music/album-review-brigitte-calls-me-baby-irreversible-23133845"
+},
+{
+"autor": "John Porter",
+"fecha": "March 13, 2026",
+"medio": "The Spill Magazine",
+"nota": "8/10",
+"titulo": "Spill Album Review: Brigitte Calls Me Baby – Irreversible",
+"url": "https://spillmagazine.com/spill-album-review-brigitte-calls-me-baby-irreversible/"
+}
+],
+"fecha": "2026-12-24",
+"v": 2
+},
 "Is (My Morning Jacket album)": {
 "agregadas": {
 "ADM": "7.2/10",
@@ -24433,7 +24508,8 @@
 "url": "https://blabbermouth.net/reviews/legacy-2"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Legacy: The Creedence Clearwater Revival Years": {
 "agregadas": {
@@ -24526,7 +24602,8 @@
 "url": "https://www.nme.com/reviews/album/aespa-lemonade-review-3947839"
 }
 ],
-"fecha": "2026-12-05"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Let All That We Imagine Be the Light": {
 "agregadas": {
@@ -25374,7 +25451,8 @@
 "url": "https://pitchfork.com/reviews/albums/cameron-winter-live-at-carnegie-hall/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Live at Old Town School of Folk": {
 "agregadas": {},
@@ -29771,7 +29849,8 @@
 "url": "https://www.allmusic.com/album/my-reckless-abandon-mw0004835366"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "NDA (album)": {
 "agregadas": {},
@@ -30839,7 +30918,8 @@
 "url": "https://www.shatterthestandards.com/p/album-review-no-rest-for-the-wicked"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "No Sleep in Paradise": {
 "agregadas": {},
@@ -33524,7 +33604,8 @@
 "url": "https://www.thetimes.com/culture/music/article/ariana-grande-petal-review-an-old-fashioned-triumph-for-the-wicked-star-gjlz2lqmx"
 }
 ],
-"fecha": "2026-12-05"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Peter Criss (2025 album)": {
 "agregadas": {},
@@ -35186,7 +35267,8 @@
 "url": "https://www.izm.co.kr/posts?id=34042"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Purity Ring (album)": {
 "agregadas": {},
@@ -35463,7 +35545,8 @@
 "url": "https://www.theaureview.com/music/album-review-kita-alexander-rage/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Rainy Sunday Afternoon": {
 "agregadas": {},
@@ -36151,7 +36234,8 @@
 "url": "https://www.uncut.co.uk/reviews/the-durutti-column-155559/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Requiem for a Village": {
 "agregadas": {
@@ -37795,7 +37879,8 @@
 "url": "https://www.wallofsoundau.com/reviews/august-burns-red-season-of-surrender-album-review"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Second Song": {
 "agregadas": {},
@@ -39517,7 +39602,8 @@
 "url": "https://beatsperminute.com/album-review-billy-strings-so-much-for-goodbye/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Social Apocalypse": {
 "agregadas": {},
@@ -42178,7 +42264,8 @@
 "url": "https://www.theskinny.co.uk/music/reviews/albums/lykke-li-the-afterparty?amp"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "The Age of Everything": {
 "agregadas": {},
@@ -42544,11 +42631,12 @@
 "fecha": "August 21, 2026",
 "medio": "Spill",
 "nota": "4.5/5",
-"titulo": "SPILL ALBUM REVIEW: KEB’ MO’ - THE BREAKDOWN",
+"titulo": "SPILL ALBUM REVIEW: KEB' MO' - THE BREAKDOWN",
 "url": "https://spillmagazine.com/spill-album-review-keb-mo-the-breakdown/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "The Breeze Grew a Fire": {
 "agregadas": {},
@@ -44444,7 +44532,8 @@
 "url": "https://todayschristianent.com/album-review-for-king-country-the-most-beautiful-colours/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "The Moth (Devin Townsend album)": {
 "agregadas": {},
@@ -46881,7 +46970,8 @@
 "url": "https://www.rollingstone.com/music/music-album-reviews/brandon-flowers-thrasher-album-review-1235612693/"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Through Shadows": {
 "agregadas": {},
@@ -48989,7 +49079,8 @@
 "url": "https://pitchfork.com/reviews/albums/madeon-victory/"
 }
 ],
-"fecha": "2026-12-05"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Victory Garden (album)": {
 "agregadas": {},
@@ -49115,7 +49206,8 @@
 "url": "https://www.kerrang.com/album-review-black-veil-brides-vindicate"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "Violence Dimension": {
 "agregadas": {},
@@ -52233,7 +52325,8 @@
 "url": "https://www.rollingstone.com/music/music-album-reviews/olivia-rodrigo-you-seem-pretty-sad-for-a-girl-love-review-1235576485"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-24",
+"v": 2
 },
 "You'll Be Alright, Kid": {
 "agregadas": {},
