@@ -269,10 +269,93 @@
    "cache_nuevos": 5
   },
   "enriquecer": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-24T14:50:52+00:00",
-   "segundos": 0,
-   "estimado_seg": 209
+   "segundos": 97,
+   "estimado_seg": 209,
+   "fin": "2026-12-24T14:52:32+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -53.6,
+   "unidades": {
+    "hechas": 24906,
+    "total": 24906,
+    "muestras": [
+     [
+      6.1,
+      1
+     ],
+     [
+      13.7,
+      2001
+     ],
+     [
+      20.3,
+      4001
+     ],
+     [
+      26.8,
+      6001
+     ],
+     [
+      33.4,
+      8001
+     ],
+     [
+      40.0,
+      10001
+     ],
+     [
+      46.6,
+      12001
+     ],
+     [
+      54.0,
+      14001
+     ],
+     [
+      61.0,
+      16001
+     ],
+     [
+      68.1,
+      18001
+     ],
+     [
+      75.1,
+      20001
+     ],
+     [
+      82.7,
+      22001
+     ],
+     [
+      90.3,
+      24001
+     ],
+     [
+      90.6,
+      24906
+     ]
+    ]
+   },
+   "servicios": {
+    "api.deezer.com": {
+     "red": 0,
+     "cache": 422,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "anydecentmusic.com": {
+     "red": 0,
+     "cache": 15,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    }
+   },
+   "peticiones": 0,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
@@ -331,6 +414,20 @@
    "hallados": 314,
    "intentos_sin_respuesta": 2,
    "5xx": 3
+  },
+  "api.deezer.com": {
+   "red": 0,
+   "cache": 422,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
+  },
+  "anydecentmusic.com": {
+   "red": 0,
+   "cache": 15,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
   }
  }
 }

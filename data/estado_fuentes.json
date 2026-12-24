@@ -3691,5 +3691,21 @@
    "fecha": "2026-12-24T05:41:59+00:00"
   }
  },
- "reparado_desde": "404421ea266ecdbe1b7eca6b38b8576555469ecd"
+ "reparado_desde": "404421ea266ecdbe1b7eca6b38b8576555469ecd",
+ "etiquetas_extra": {
+  "discos_sin_subgenero": 6661,
+  "con_subgenero_tras_extra": 0,
+  "consultas": {
+   "deezer": 422
+  },
+  "omitidas": {},
+  "llamadas_reales": {},
+  "desde_cache": {
+   "deezer": 422
+  },
+  "bloqueos": {},
+  "avisos": [],
+  "discos_con_error": 0,
+  "errores_disco": []
+ }
 }
