@@ -483,7 +483,7 @@ const textoPedido = () => estado.q || estado.sello;
 const bastaBuscar = () => !!textoPedido() && !COMPLETO && !FALLOS.has("buscar") && !estado.artista && !estado.generos && !estado.milista && !!claveBuscar(textoPedido());
 const busquedaLista = () => BUSCAR.get(claveBuscar(textoPedido())) === true
   && (!estado.q || largoBuscado(estado.q) < DATOS.buscar.letras || hayCoincidencia(estado.q) || PARECIDOS.has(limpiaBusqueda(estado.q)));
-const cargarBusqueda = () => { const q = estado.q; return cargarBuscar(textoPedido()).then(() => q && !COMPLETO && !hayCoincidencia(q) ? cargarParecidos(q) : undefined); };
+const cargarBusqueda = () => { const q = estado.q; return Promise.all([cargarBuscar(textoPedido()), !q && estado.sello && cargarFichaSello(estado.sello)]).then(() => q && !COMPLETO && !hayCoincidencia(q) ? cargarParecidos(q) : undefined); };
 // N9.488: un género (subgéneros elegidos o familia) pide sus propios ficheros por año (data/genero/<clave>-<año>.json; scraper/web/generos.py), no los años enteros
 const GENERO = new Map(); let GENERO_FALLA = false;                    // «clave-año» → promesa de su fichero (o true si ya está)
 const cuentasGenero = () => DATOS.cuentas ? Object.fromEntries(Object.entries(DATOS.cuentas).filter(([k]) => k.startsWith("s-")).map(([k, x]) => [k.slice(2), Object.values(x).reduce((s, n) => s + n, 0)])) : null;

@@ -15,7 +15,7 @@ from ..consolidar import publicables
 from . import comun
 from .artistas import _paginas_artista
 from .buscar import fichero_sellos, ficheros_buscar, ficheros_canciones, ficheros_nombres
-from .sellos import finales_de, nombres_de_sello
+from .sellos import ficheros_sellos, finales_de, nombres_de_sello
 from .generos import ficheros_genero
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
@@ -282,7 +282,9 @@ def main():
                       int((cfg_web.get("ficha_relacionados") or {}).get("mismo_artista", 20)), ids_con(salida, hoy_n, niv, "ficha_json"))
     buscador = ficheros_buscar(base, indice, cfg_web.get("buscar"))
     ficheros_nombres(base, salida, senales, famas, buscador["letras"])          # N9.491
-    fichero_sellos(base, indice, int(cfg_web.get("sellos_con_fotos", 300)))
+    p_si = comun.ruta(config["rutas"].get("sellos_info", "data/sellos_info.json"))
+    logos = ficheros_sellos(base, json.load(open(p_si, encoding="utf-8")) if os.path.exists(p_si) else {}, sellos, finales_de(cfg_sellos))      # N9.644
+    fichero_sellos(base, indice, int(cfg_web.get("sellos_con_fotos", 300)), logos)
     buscador["canciones"] = ficheros_canciones(base, salida, buscador["letras"], int((cfg_web.get("buscar") or {}).get("canciones_max", 400)))          # N9.563
     cuentas = ficheros_genero(base, indice)
     ficheros_top(base, indice, familias, [a for a, i in mejores.items() if i["tipo"] == "discos"], int((cfg_web.get("ranking_max") or {}).get("anio") or 100))

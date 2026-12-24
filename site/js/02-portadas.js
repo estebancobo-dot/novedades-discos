@@ -64,6 +64,7 @@ function restaurarVista(k) {
   estado.tandas = v.tandas;
   const { nodos, aviso, ...actual } = v; VISTAS.actual = actual;
   anunciar(v.aviso); pintarMeses(); conectarMas(); seguirPerezosa();
+  for (const n of main.querySelectorAll(".saltos")) if (n.marcar) PESTANAS.add(n);
   return true;
 }
 // N9.494: «Ver más» (y la carga continua al bajar) solo AÑADE. Antes se borraba y rehacía la pantalla entera en cada tanda: las portadas parpadeaban y la página saltaba.
@@ -85,10 +86,10 @@ function ampliar(viejo, nuevo) {
   for (const l of cola.values()) for (const c of l) c.remove();
 }
 function ponerHTML(main, html) {
-  html = CABECERA + html; CABECERA = "";
+  html = CABECERA + html; CABECERA = ""; const saltos = () => estado.sello && saltosSello(main);
   if (AMPLIANDO && main.childNodes.length) { const tpl = document.createElement("template"); tpl.innerHTML = html; ampliar(main, tpl.content); return; }
   if (!guardarVista(main)) guardarImagenes(main);
-  main.replaceChildren(plantilla(html));
+  main.replaceChildren(plantilla(html)); saltos();
 }
 // N9.635: al bajar, una lista solo AÑADE su trozo siguiente. Antes se volvía a escribir la pantalla entera en cada tanda para quedarse con lo nuevo: con la portada a medias
 // eran 10 parones de unos 300 ms en una sola bajada, y cada uno más largo que el anterior. Cada vista llama a `crecer` con su lista ya ordenada, cómo se escribe un trozo (`html`) y dónde va (`anadir`).

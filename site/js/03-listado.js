@@ -213,7 +213,7 @@ function pintarSellos() {
     if (q) { const ps = q.split(" "); l = l.filter(x => rango(x.t, q, ps) < 9); if (!l.length) l = conErratas(NOMBRES.s, q, 6).map(x => x.x); }
     if (SELLOS.orden === "nombre") l = [...l].sort((a, b) => a.t.localeCompare(b.t));
     $("#sellosN").textContent = t("sellos.n", { n: l.length }); $("#sellosLista").setAttribute("aria-busy", "false");
-    $("#sellosLista").innerHTML = l.slice(0, SELLOS.ver).map(x => `<button class="genero sello" data-ir-sello="${esc(x.nombre)}">${mosaico(fotosSello(x.nombre))}<span class="g-nombre">${esc(x.nombre)}</span><span class="g-n">${FMT.num.format(x.n)}</span></button>`).join("")
+    $("#sellosLista").innerHTML = l.slice(0, SELLOS.ver).map(x => `<button class="sello-ficha" data-ir-sello="${esc(x.nombre)}">${caraSello(x.nombre)}<b>${esc(x.nombre)}</b><small>${t("discos.n", { n: x.n })}</small></button>`).join("")
       || `<p class="vacio-nota">${esc(t("estado.nada_para", { q: SELLOS.q }))}</p>`;
     $("#sellosMas").hidden = l.length <= SELLOS.ver;
   };
@@ -228,7 +228,8 @@ function pintarSellos() {
     if (NOMBRES) filas(); else { main.innerHTML = htmlFallo("data-reintentar-sellos"); $("[data-reintentar-sellos]").onclick = pintarSellos; } });
 }
 const caraGenero = id => portadaHTML({ portada: expandirPortada(DATOS.caras?.[id]) }, false, "(min-width: 900px) 200px, 46vw");
-const fotosSello = nombre => (SELLOS.fotos?.[nombre] || []).map(portada => ({ portada: expandirPortada(portada) }));
+const fotosSello = nombre => (SELLOS.fotos?.f?.[nombre] || []).map(portada => ({ portada: expandirPortada(portada) }));
+const caraSello = nombre => SELLOS.fotos?.l?.[nombre] ? logoSello(SELLOS.fotos.l[nombre], ' loading="lazy"', mosaico(fotosSello(nombre))) : mosaico(fotosSello(nombre));
 // N5.1: pantalla de géneros: cada subgénero de nuestra clasificación con su número real de discos; al tocarlo, esos discos
 function pintarGeneros() {
   const cuenta = cuentasGenero() || {}, total = DATOS.cuentas ? DATOS.total : DATOS.discos.length;      // N9.488: el recuento ya viene hecho; no hace falta bajar los discos
@@ -288,8 +289,8 @@ function seccionSellosInicio(publ) {
 // N9.629: UNA cabecera para todo lo que es una página (artista, sello, género): su foto, qué es, su nombre en grande, sus datos en rejilla (los mismos huecos que la ficha del disco) y sus botones, sobre el color de la foto
 const dato = (k, v) => v ? `<div><dt>${esc(t("dato." + k))}</dt><dd>${v}</dd></div>` : "";
 const datosPagina = ds => { const l = ds.filter(Boolean); return l.length ? `<dl class="f-datos a-datos">${l.join("")}</dl>` : ""; };
-const cabeceraPagina = ({ seccion, tipo, nombre, foto, de, texto, datos, acciones }) => `<section class="artista-cab pag-cab con-ambiente" data-seccion="${seccion}" aria-label="${esc(nombre)}"${tonoDe(de, true)}>
-    <div class="p-foto">${foto}</div><div class="p-quien"><p class="p-tipo">${esc(tipo)}</p><h2 class="a-nombre"${LE()}>${esc(nombre)}</h2>${datosPagina(datos)}</div>
+const cabeceraPagina = ({ seccion, tipo, nombre, origen, foto, de, texto, datos, acciones }) => `<section class="artista-cab pag-cab con-ambiente" data-seccion="${seccion}" aria-label="${esc(nombre)}"${tonoDe(de, true)}>
+    <div class="p-foto">${foto}</div><div class="p-quien"><p class="p-tipo">${esc(tipo)}</p><h2 class="a-nombre"${LE()}>${esc(nombre)}</h2>${origen ? `<p class="a-origen">${esc(origen)}</p>` : ""}${datosPagina(datos)}</div>
     <div class="p-mas">${texto ? `<p class="p-texto">${texto}</p>` : ""}${acciones ? `<div class="a-acciones f-acciones">${acciones}</div>` : ""}</div></section>`;
 // un artista con la portada de su disco más conocido (la foto del artista solo viene en su propio fichero)
 const caraArtista = (nombre, d) => `<button class="a-par" data-inicial="${esc(inicialArtista(nombre))}" data-ir-artista="${esc(nombre)}">${d?.portada ? `<span class="portada">${portadaHTML(d, false, "88px")}</span>` : ""}<span class="a-par-nombre"${LE()}>${esc(nombre)}</span></button>`;
@@ -310,16 +311,44 @@ function cabeceraActual() {
     datos: n && [dato("discos", FMT.num.format(Object.values(n).reduce((x, y) => x + y, 0))), por(a) && `<div><dt>${a}</dt><dd>${por(a)}</dd></div>`, por(a - 1) && `<div><dt>${a - 1}</dt><dd>${por(a - 1)}</dd></div>`] || [] })
     + (limpia ? filaMejores(t("pagina.mejor_reciente"), DATOS.discos.filter(d => d.fecha >= desde && d.subgeneros.includes(id))) : "");
 }
+// N9.644 (mensaje 547): la ficha de cada sello (data/sello/<trozo>.json; scraper/web/sellos.py). Baja a la vez que sus discos; si no está o falla, la página sale sin esos datos
+const FICHAS_SELLO = new Map();      // trozo → sus fichas, o la promesa de tenerlas
+const trozoSello = k => [...k].reduce((n, c) => (n * 31 + c.codePointAt(0)) % 199, 0);
+function cargarFichaSello(nombre) {
+  const n = trozoSello(claveSello(nombre)); if (!FICHAS_SELLO.has(n)) FICHAS_SELLO.set(n, pedirJSON(`data/sello/${n}.json`).catch(() => ({})).then(x => { FICHAS_SELLO.set(n, x); }));
+  return Promise.resolve(FICHAS_SELLO.get(n));
+}
+const enlaceSello = n => `<button class="enlace-filtro" data-ir-sello="${esc(n)}">${esc(n)}</button>`;
+// si el logotipo no llega, en su sitio salen las portadas del sello
+const logoSello = (l, de, respaldo) => `<span class="logo-sello${/^img\//.test(l) ? " calado" : ""}"><img src="${esc(l)}" alt="" decoding="async"${de} onerror="const c = this.parentNode; c.replaceWith(c.nextElementSibling.content)"></span><template>${respaldo}</template>`;
+const REDES_SELLO = { bandcamp: "Bandcamp", instagram: "Instagram", youtube: "YouTube", facebook: "Facebook", soundcloud: "SoundCloud", discogs: "Discogs" };
+// lo que no se sabe no sale: ni la fila, ni la parte entera
+function sobreSello(f, ds) {
+  const fila = (k, v) => v ? `<div><dt>${esc(t(k))}</dt><dd>${v}</dd></div>` : "", comas = l => l?.length ? `<span class="lista-comas">${l.join("")}</span>` : "";
+  const conNota = ds.filter(d => d.nota != null && d.n_notas >= 2).sort((a, b) => ponderada(b) - ponderada(a)), resenas = ds.reduce((x, d) => x + (d.n_resenas || 0), 0), listas = ds.filter(d => d.listas?.length).length;
+  const filas = fila("sello.fundadores", comas(f.f?.map(x => `<span>${esc(x)}</span>`))) + fila("sello.dueno", f.D ? enlaceSello(f.D) : f.d && esc(f.d)) + fila("sello.suyos", comas([...(f.S || []).map(enlaceSello), ...(f.s || []).map(x => `<span>${esc(x)}</span>`)]))
+    + fila("artista.res.mejor", conNota.length > 1 && `<button class="enlace-filtro abre-ficha" data-id="${esc(conNota[0].id)}">${esc(conNota[0].titulo)}</button><small>${esc(conNota[0].artista)} · ${t("artista.res.nota", { n: nota1(conNota[0].nota), r: conNota[0].n_notas })}</small>`)
+    + fila("artista.res.resenas", resenas && FMT.num.format(resenas)) + fila("artista.res.listas", listas && FMT.num.format(listas));
+  const redes = Object.entries(REDES_SELLO).filter(([k]) => /^https:/.test(f.r?.[k] || "")).map(([k, n]) => `<a class="a-enl" data-enlace="${k}" href="${esc(f.r[k])}" target="_blank" rel="noopener">${n}</a>`).join("");
+  return parte("sello-sobre", t("sello.sobre"), (f.t ? `<p class="a-texto" lang="en">${esc(f.t)}</p>` : "") + (filas ? `<dl class="a-resumen">${filas}</dl>` : "") + (redes ? `<p class="a-enlaces">${redes}</p>` : "")
+    + (f.id ? `<p class="aviso">${t("sello.fuente")} <a href="https://musicbrainz.org/label/${enc(f.id)}" target="_blank" rel="noopener">MusicBrainz</a>${f.u ? ` · <a href="${esc(f.u)}" target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0)` : ""}${f.c ? ` · ${t("sello.logo_de")} <a href="https://commons.wikimedia.org/wiki/File:${enc(f.c)}" target="_blank" rel="noopener">Wikimedia Commons</a>` : ""}</p>` : ""));
+}
+const saltosSello = main => ponerSaltos(main, [["[data-seccion=lo-mejor-de]", t("sello.salto_mejor")], ["[data-seccion=sello-proximos]", t("salto.proximos")], ["[data-seccion=sello-artistas]", t("dato.artistas")], ["[data-seccion=sello-sobre]", t("artista.en_datos")], ["[data-seccion=resultados]", t("dato.discos")]]);
 function cabeceraSello(nombre, limpia) {
   const ds = DATOS.discos.filter(d => d.sello && claveSello(d.sello) === claveSello(nombre)); if (!ds.length) return "";
+  const esta = FICHAS_SELLO.get(trozoSello(claveSello(nombre))), f = esta && !esta.then && esta[claveSello(nombre)] || {};
+  if (!esta || esta.then) cargarFichaSello(nombre).then(() => { if (estado.sello && FICHAS_SELLO.get(trozoSello(claveSello(nombre)))?.[claveSello(nombre)]) conFoco(pintar); });      // llega con sus discos (cargarBusqueda); aquí, si ya estaban todos
   nombre = ds[0].sello; $("#tituloPagina").textContent = nombre;      // un enlace antiguo puede traerlo escrito de otra forma
-  const suyos = new Map(), subs = new Map(), conFoto = ordenFama(ds.filter(d => d.portada));
+  const suyos = new Map(), subs = new Map(), conFoto = ordenFama(ds.filter(d => d.portada)), proximos = ds.filter(d => d.fecha > HOY && pasa(d)).sort((a, b) => a.fecha.localeCompare(b.fecha));
   for (const d of ordenFama([...ds])) { if (!suyos.has(d.artista)) suyos.set(d.artista, []); suyos.get(d.artista).push(d); for (const s of d.subgeneros) subs.set(s, (subs.get(s) || 0) + 1); }
   const arts = [...suyos].sort((a, b) => b[1].length - a[1].length), generos = [...subs].sort((a, b) => b[1] - a[1]).slice(0, 3);
-  return cabeceraPagina({ seccion: "sello", tipo: t("ficha.dato.sello"), nombre, foto: mosaico(conFoto, "(min-width: 900px) 120px, 60px"), de: conFoto[0], texto: generos.map(([s]) => `<button class="enlace-filtro" data-sub-pagina="${esc(s)}">${esc(nombreSub(s))}</button>`).join(" · "),
+  const caras = mosaico(conFoto, "(min-width: 900px) 120px, 60px"), origen = [f.p && nombrePais(f.p), f.a && (f.z ? `${f.a}–${f.z}` : t("sello.desde", { a: f.a }))].filter(Boolean).join(" · ");
+  return cabeceraPagina({ seccion: "sello", tipo: t("ficha.dato.sello"), nombre, origen, foto: f.l ? logoSello(f.l, ' width="240" height="240" fetchpriority="high"', caras) : caras, de: conFoto[0], texto: generos.map(([s]) => `<button class="enlace-filtro" data-sub-pagina="${esc(s)}">${esc(nombreSub(s))}</button>`).join(" · "),
     datos: [dato("discos", FMT.num.format(ds.length)), dato("artistas", FMT.num.format(arts.length)), dato("nota", mediaDe(ds))],
-    acciones: `${botonSello(nombre)}<button class="b-compartir" data-compartir-sello>${t("ficha.compartir")}</button>` })
-    + (limpia ? filaMejores(t("sello.lo_mejor"), ds) + (VISTA === "rejilla" && arts.length > 1 ? filaArtistas(t("sello.sus_artistas"), "sello-artistas", arts.slice(0, 16).map(([a, l]) => caraArtista(a, l.find(d => d.portada)))) : "") : "");
+    acciones: `${botonSello(nombre)}${/^https?:/.test(f.w || "") ? `<a class="b-compartir" href="${esc(f.w)}" target="_blank" rel="noopener">${t("sello.web")}</a>` : ""}<button class="b-compartir" data-compartir-sello>${t("ficha.compartir")}</button>` })
+    + (!limpia ? "" : `<nav class="saltos" aria-label="${esc(t("salto.ir"))}"></nav>` + filaMejores(t("sello.lo_mejor"), ds)
+      + (proximos.length ? `<section class="semana" data-seccion="sello-proximos"><h2><span>${t("sello.proximos")}</span></h2>${carril(proximos.slice(0, 12).map(d => tarjeta(d)))}</section>` : "")
+      + (VISTA === "rejilla" && arts.length > 1 ? filaArtistas(t("sello.sus_artistas"), "sello-artistas", arts.slice(0, 16).map(([a, l]) => caraArtista(a, l.find(d => d.portada)))) : "") + sobreSello(f, ds));
 }
 // al buscar, primero los artistas y los sellos que se llaman así (si los hay) y luego los discos
 function gruposBusqueda(lista) {

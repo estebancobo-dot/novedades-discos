@@ -32,7 +32,7 @@ def generar() -> dict:
     from scraper.util import normalizar
     from scraper.web.buscar import norma
     from scraper.web.comun import clave_archivo, clave_respaldo
-    from scraper.web.sellos import clave_sello, finales_de
+    from scraper.web.sellos import clave_sello, finales_de, trozo_sello
     finales = finales_de(yaml.safe_load((RAIZ / "data/sellos.yaml").read_text(encoding="utf-8")))
     ponder = []
     for notas, media, peso in PONDERADA:
@@ -46,6 +46,7 @@ def generar() -> dict:
         "clave_respaldo": [{"entrada": s, "esperado": clave_respaldo(s)} for s in NOMBRES + ["x", "日本語 ", "😀"]],
         "clave_etiqueta": [{"entrada": s, "esperado": normalizar(s)} for s in ETIQUETAS],
         "norma": [{"entrada": s, "esperado": norma(s)} for s in NORMA],
+        "trozo_sello": [{"entrada": (k := clave_sello(s, finales)), "esperado": trozo_sello(k)} for s in SELLOS],
         "clave_sello": [{"entrada": s, "esperado": clave_sello(s, finales), "finales": finales} for s in SELLOS],
         "semana_lunes": [{"entrada": f, "esperado": _lunes(f)} for f in FECHAS],
         "ponderada": ponder,

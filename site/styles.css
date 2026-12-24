@@ -1099,7 +1099,7 @@ button.f-ins { cursor: pointer; }
 .fila .f-texto b, .fila .f-texto > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .s-controles input { min-height: 44px; font: inherit; font-size: 16px; color: inherit; background: var(--superficie); border: 1px solid var(--tinta-suave); border-radius: var(--r); padding: 0 12px; }
 .s-mas { text-align: center; margin: 16px 0; }
-#sellosLista[aria-busy="true"] { min-height: 60vh; }
+#sellosLista { align-items: start; } #sellosLista[aria-busy="true"] { min-height: 60vh; }
 /* N9.567 y N9.598: página de artista en el móvil, con el mismo esquema que la ficha del disco: barra «← nombre», foto, nombre, datos, botones y accesos directos */
 
 @media (max-width: 899px) {
@@ -1281,7 +1281,6 @@ main:not(.lista):not(.grande) .ranking-lista > li:not(:first-child) .r-texto { p
 
 @media (min-width: 640px) { .generos { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important; } }
 
-.genero.sello .mosaico.m0 { aspect-ratio: 1; }
 
 /* ficha del disco y página del artista: la foto de borde a borde y la cabecera, del color de su foto */
 .f-cab, .artista-cab { --fondo-foto: color-mix(in srgb, var(--tono, #555) 40%, #0e0e10); --tinta: #fff; --tinta-suave: rgb(255 255 255 / .86); --linea: rgb(255 255 255 / .34); --borde-campo: rgb(255 255 255 / .6); --acento: #fff; --acento-tinta: #111; --superficie: var(--fondo-foto); --fondo: var(--fondo-foto);
@@ -1355,6 +1354,8 @@ main:not(.lista):not(.grande) .rejilla .t-meta { flex-wrap: nowrap; } main:not(.
 /* N9.629: la cabecera de una página (sello, género) y la del artista: la foto y, a su lado o debajo, qué es, su nombre, sus datos y sus botones */
 .pag-cab { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px 16px; align-items: end; }
 .pag-cab .p-foto :is(.portada, .mosaico) { width: 100%; border-radius: var(--radio); }
+/* N9.644: el logotipo de un sello, entero y sobre blanco (los nuestros, de Wikimedia Commons, vienen sin fondo y en negro no se veían en el tema oscuro) */
+.logo-sello { outline: 1px solid var(--linea); outline-offset: -1px; display: block; position: relative; aspect-ratio: 1; overflow: hidden; background: #fff; border-radius: var(--radio); box-shadow: var(--sombra); } .logo-sello img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; box-sizing: border-box; background: none; } .logo-sello.calado img { padding: 8%; }
 .p-tipo { margin: 0 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-suave); }
 .pag-cab .a-nombre { margin: 0; font-size: clamp(26px, 7.4vw, 60px); overflow-wrap: anywhere; }
 .p-mas { grid-column: 1 / -1; }
@@ -1382,9 +1383,9 @@ button.ver-todo { background: none; border: 0; cursor: pointer; }
 [data-seccion="periodo-mejor"] { margin-bottom: 26px; }
 /* géneros y sellos: el nombre y el número, sobre su foto */
 
-.genero.sello, .g-foto { position: relative; display: block; border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); aspect-ratio: 1; }
-.genero.sello { width: 100%; } .genero :is(.g-cara, .mosaico) { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
-.genero.sello::after, .g-foto::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / .86) 72%); }
+.g-foto { position: relative; display: block; border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); aspect-ratio: 1; }
+.genero :is(.g-cara, .mosaico) { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+.g-foto::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / .86) 72%); }
 .genero :is(.g-nombre, .g-n) { position: absolute; z-index: 1; left: 12px; right: 12px; color: #fff; } .genero .g-nombre { bottom: 30px; font-family: var(--titulos); font-weight: var(--peso); letter-spacing: var(--apretar); font-size: 20px; line-height: 1.08; overflow-wrap: anywhere; }
 .genero .g-n { bottom: 10px; font-size: 13px; line-height: 18px; }
 .genero .g-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 8px; font-size: 13px; line-height: 1.35; opacity: 1; color: var(--tinta-suave); }
@@ -1453,7 +1454,7 @@ main.pagina-artista > .artista-cab { margin-bottom: 0; }
 main > .saltos { margin: 0 calc(-1 * var(--gutter)) 16px; background: var(--fondo); }
 .saltos button { flex: none; min-height: 48px; padding: 0 10px; border: 0; border-bottom: 3px solid transparent; border-top: 3px solid transparent; background: none; font-weight: 500; color: var(--tinta-suave); cursor: pointer; white-space: nowrap; }
 .saltos button[aria-current] { color: var(--tinta); border-bottom-color: var(--acento); font-weight: 700; }
-#ficha .f-cuerpo :is([id], .parte), main.pagina-artista [data-seccion] { scroll-margin-top: calc(var(--tope, 52px) + 60px); }
+#ficha .f-cuerpo :is([id], .parte), main:has(.saltos) [data-seccion] { scroll-margin-top: calc(var(--tope, 52px) + 60px); }
 
 /* ===================================================================== N9.641 (mensaje 547): las partes de un disco y de un artista son las mismas y tienen el mismo aire
    Había cuatro clases de título (dos tamaños, mayúsculas grises, negrita) y separaciones de 4 a 30 px. Ahora: 40 px entre partes, 14 del título a lo suyo, y lo de dentro con 12 */
@@ -1488,7 +1489,7 @@ main[data-espera-foto] .portada img { display: none; }      /* una foto perezosa
 .parte > :is(.a-resumen, .f-datos) dt { font-size: 14.5px; text-transform: none; letter-spacing: 0; color: var(--tinta-suave); margin: 0; }
 .parte > :is(.a-resumen, .f-datos) dd { margin: 0; font-size: 15.5px; font-weight: 500; overflow-wrap: anywhere; }
 .a-resumen dd small { display: block; font-weight: 400; font-size: 13.5px; color: var(--tinta-suave); }
-.lista-comas > :not(:last-child)::after { content: ","; display: inline-block; margin-right: 6px; }
+.lista-comas .enlace-filtro { display: inline-block; } .lista-comas > :not(:last-child)::after { content: ","; display: inline-block; margin-right: 6px; }
 @media (min-width: 900px) { .parte > .a-resumen, .f-cuerpo .parte > .f-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; } }
 .parte > .a-linea { margin-top: 24px; } .a-linea .a-barras { height: 64px; }
 /* la discografía entera, en su propia pantalla */

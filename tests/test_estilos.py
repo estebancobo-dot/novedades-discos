@@ -60,7 +60,7 @@ def test_sellos_con_sus_portadas_mas_conocidas(tmp_path):
     ds = [{"id": f"a{i}", "sello": "Grande Records", "portada": f"dz:{i}", "fama": i} for i in range(6)]
     ds += [{"id": "lenta", "sello": "Grande Records", "portada": "caa:1", "fama": 98}, {"id": "b", "sello": "GRANDE RECORDS", "portada": None, "fama": 99}, {"id": "c", "sello": "Chico", "portada": None}, {"id": "d", "sello": None, "portada": "dz:9"}]
     buscar.fichero_sellos(str(tmp_path), ds)
-    assert json.loads((tmp_path / "data/sellos.json").read_text()) == {"Grande Records": ["dz:5", "dz:4", "dz:3", "dz:2"]}
+    assert json.loads((tmp_path / "data/sellos.json").read_text()) == {"f": {"Grande Records": ["dz:5", "dz:4", "dz:3", "dz:2"]}, "l": {}}
 
 
 def test_el_protagonista_de_la_previa_es_el_primero_de_cada_dia(tmp_path):

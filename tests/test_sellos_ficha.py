@@ -26,6 +26,9 @@ class Nav:
             return _resp({"query": {"pages": list(self.co)}})
         return _resp({"query": {"pages": list(self.wi)}})
 
+    def flujo(self, url):
+        return types.SimpleNamespace(raw=types.SimpleNamespace(read=lambda *a, **k: b"png"), close=lambda: None)
+
     def post_json(self, url, cuerpo, **kw):
         return _resp({"results": {"bindings": list(self.wd)}})
 
@@ -61,7 +64,7 @@ def test_pais_de_la_region_y_nunca_europa_ni_el_mundo():
 
 def test_ficha_completa_y_lo_que_no_se_sabe_no_se_escribe(tmp_path, monkeypatch):
     p = tmp_path / "sellos_info.json"
-    monkeypatch.setattr(S, "cargar_yaml", lambda _: {"finales": FIN, "fichas": {"minimo_nuevos": 1}})
+    monkeypatch.setattr(S, "cargar_yaml", lambda _: {"finales": FIN, "fichas": {"minimo_nuevos": 1, "carpeta_logos": str(tmp_path / "logos")}})
     nav = Nav({"rg1": [(A, "Atlas Records")]},
               wikidata=[{"m": {"value": A}, "logo": {"value": "http://commons.wikimedia.org/wiki/Special:FilePath/Atlas%20logo.svg"}, "titulo": {"value": "Atlas Records"}}],
               commons=[{"title": "File:Atlas logo.svg", "imageinfo": [{"thumburl": "https://upload.wikimedia.org/x/330px-Atlas_logo.svg.png?u=1", "thumbwidth": 330, "thumbheight": 90}]}],
@@ -73,7 +76,7 @@ def test_ficha_completa_y_lo_que_no_se_sabe_no_se_escribe(tmp_path, monkeypatch)
     j = json.loads(p.read_text())
     a = j[clave_sello("Atlas", FIN)]
     assert (a["pais"], a["desde"], a["web"], a["fundadores"], a["texto"]) == ("US", "1990", "https://atlas.example/", ["Ana"], "Atlas Records is a label.")
-    assert a["logo"] == {"u": "https://upload.wikimedia.org/x/330px-Atlas_logo.svg.png", "w": 330, "h": 90} and "dueno" not in a
+    assert a["logo"] == {"u": f"img/sellos/{A}.png", "c": "Atlas logo.svg"} and "dueno" not in a and (tmp_path / "logos" / f"{A}.png").read_bytes() == b"png"
     assert set(j[clave_sello("Sin datos", FIN)]) == {"f"}
     antes = len(nav.pedidas)
     assert S.fichas({"rutas": {"sellos_info": str(p)}}, discos, nav, filas) == 0 and len(nav.pedidas) == antes      # lo ya mirado no se vuelve a pedir
@@ -112,3 +115,36 @@ def test_el_sello_de_antes_apuntado_a_mano_completa_la_ficha():
     filas = [_fila(B, "Atlas", [{"type": "label founder", "direction": "backward", "artist": {"name": "Ana"}}], **{"life-span": {"begin": "1987"}}), _fila(A, "Atlas Records", country="DE")]
     f = S.del_volcado(filas, {A}, {A: B, C: B})
     assert set(f) == {A} and (f[A]["desde"], f[A]["fundadores"], f[A]["pais"], f[A]["nombre"]) == ("1987", ["Ana"], "DE", "Atlas Records")
+
+
+def test_si_cortan_a_mitad_los_logotipos_copiados_valen_y_lo_que_ya_se_sabia_se_queda(tmp_path, monkeypatch):
+    p = tmp_path / "sellos_info.json"
+    p.write_text(json.dumps({"beta": {"f": "2020-01-01", "id": B, "a_medias": True, "logo": {"u": f"img/sellos/{B}.png", "c": "B.png"}, "texto": "Beta."}}))
+    monkeypatch.setattr(S, "cargar_yaml", lambda _: {"finales": FIN, "fichas": {"minimo_nuevos": 1, "carpeta_logos": str(tmp_path / "logos")}})
+    monkeypatch.setattr(S, "de_wikidata", lambda *a: {A: {"logo": "x/A.png"}, B: {"logo": "x/B.png"}})
+    monkeypatch.setattr(S, "logos", lambda *a: {"A.png": "https://thumb.example/A.png", "B.png": "https://thumb.example/B.png"})
+    nav = Nav({"rg1": [(A, "Atlas")], "rg2": [(B, "Beta")]})
+    bien = nav.flujo
+
+    def flujo(url):
+        if url.endswith("B.png"):
+            raise S.Bloqueado("HTTP 429")
+        return bien(url)
+    nav.flujo = flujo
+    discos = [{"id": 1, "sello": "Atlas", "mbid": "rg1", "fecha": "2026-01-01"}, {"id": 2, "sello": "Beta", "mbid": "rg2", "fecha": "2026-01-01"}]
+    assert S.fichas({"rutas": {"sellos_info": str(p)}}, discos, nav, [_fila(A, "Atlas"), _fila(B, "Beta")]) == 1
+    j = json.loads(p.read_text())
+    assert j["atlas"]["logo"]["u"] == f"img/sellos/{A}.png" and j["beta"]["logo"]["u"] == f"img/sellos/{B}.png" and j["beta"]["texto"] == "Beta."
+
+
+def test_la_web_reparte_las_fichas_y_solo_las_de_nuestros_sellos(tmp_path):
+    from scraper.web.sellos import TROZOS, ficheros_sellos, trozo_sello
+    info = {"atlas": {"id": A, "f": "x", "pais": "US", "dueno": "Beta Records", "suyos": ["Mini", "Atlas Records"], "logo": {"u": f"img/sellos/{A}.png", "c": "A.png"}},
+            "beta": {"id": B, "logo": {"u": "https://otra.example/x.png"}}, "gamma": {"f": "x"}, "ajeno": {"id": C, "pais": "FR"}}
+    logos = ficheros_sellos(str(tmp_path), info, {"Atlas Records": "Atlas", "Beta": "Beta", "Gamma": "Gamma"}, FIN)
+    assert logos == {"Atlas": f"img/sellos/{A}.png"}      # el de una dirección que la web no enseña, no
+    carpeta = tmp_path / "data/sello"
+    assert len(list(carpeta.iterdir())) == TROZOS
+    todas = {k: v for p in carpeta.iterdir() for k, v in json.loads(p.read_text()).items()}
+    assert set(todas) == {"atlas", "beta"} and todas["atlas"] == {"p": "US", "D": "Beta", "s": ["Mini"], "l": f"img/sellos/{A}.png", "c": "A.png", "id": A} and todas["beta"] == {"id": B}
+    assert json.loads((carpeta / f"{trozo_sello('atlas')}.json").read_text())["atlas"]["p"] == "US"

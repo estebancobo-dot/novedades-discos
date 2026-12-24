@@ -87,15 +87,16 @@ def ficheros_nombres(base: str, discos: list[dict], senales: dict, famas: dict, 
             json.dump(x, f, ensure_ascii=False, separators=ESPACIOS)
 
 
-def fichero_sellos(base: str, indice: list[dict], maximo: int = 300) -> None:
+def fichero_sellos(base: str, indice: list[dict], maximo: int = 300, logos: dict[str, str] | None = None) -> None:
     """N9.631: `data/sellos.json`, las cuatro portadas más conocidas de cada uno de los `maximo` sellos con más discos, para el índice de Sellos. Solo lo pide esa pantalla.
-    Cover Art Archive tarda segundos en cada foto: solo si no hay otra. El nombre es el mismo que en `nombres.json`; los demás sellos salen sin foto."""
+    Cover Art Archive tarda segundos en cada foto: solo si no hay otra. El nombre es el mismo que en `nombres.json`; los demás sellos salen sin foto. `f`: portadas; `l`: el
+    logotipo de los que lo tienen (N9.644), que va delante."""
     por_id = {d["id"]: d for d in indice}
     sellos = _agrupar((d["id"], d["sello"]) for d in indice if norma(d.get("sello")))
     con_mas = sorted(sellos.items(), key=lambda x: (-len(x[1]["ids"]), x[0]))[:maximo]
     fotos = {_forma(g): [d["portada"] for d in sorted((por_id[i] for i in g["ids"] if por_id[i].get("portada")), key=lambda d: (d["portada"].startswith("caa:"), -(d.get("fama") or 0), d["id"]))[:4]] for _, g in con_mas}
     with escribir(os.path.join(base, "data/sellos.json")) as f:
-        json.dump({k: v for k, v in fotos.items() if v}, f, ensure_ascii=False, separators=ESPACIOS)
+        json.dump({"f": {k: v for k, v in fotos.items() if v}, "l": {k: logos[k] for k in fotos if k in (logos or {})}}, f, ensure_ascii=False, separators=ESPACIOS)
 
 
 def ficheros_canciones(base: str, discos: list[dict], letras: int = 3, maximo: int = 400) -> int:

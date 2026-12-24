@@ -149,10 +149,10 @@ erDiagram
 | **medio** | Revista o web que publica críticas. | data/medios.yaml | id |
 | **familia** | Cada una de las 9 pestañas de género (Country, Folk, Blues…). | data/taxonomia.yaml | id |
 | **genero** | Subgénero de una familia. La lista es cerrada y solo la cambia el usuario. | data/taxonomia.yaml | id |
-| **sello** | Discográfica. Hoy es solo el nombre escrito en el disco; no tiene ficha propia ni identificador. | dentro de cada disco (`sello`) | nombre |
+| **sello** | Discográfica. En el disco, su nombre; la ficha, con el número de MusicBrainz, sale de sus propios discos (`scraper/sellos.py`). | disco (`sello`) y `sellos_info.json` | nombre junto (`clave_sello`) |
 | **biblioteca** | Lo que guarda cada persona (Mi música). Vive en su teléfono; la web no lo ve. | navegador (`milista`, `siguiendo`) | id del disco o nombre del artista |
 
-Lo que el modelo dejó a la vista: 2.172 discos (12 %) sin unir a su artista (N9.620) y el sello, que es solo un texto: la web junta sus nombres (`data/sellos.yaml`), pero no tiene identificador (N9.619).
+Lo que el modelo dejó a la vista: 2.172 discos (12 %) sin unir a su artista (N9.620).
 
 ## Prueba de humo (`modo=humo`)
 

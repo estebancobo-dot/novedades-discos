@@ -23,7 +23,7 @@ for (const estilo of ESTILOS) for (const tema of ['light', 'dark']) test(`N9.630
   const mira = async donde => { if (!await page.evaluate(() => !!window.axe)) await page.addScriptTag({ path: AXE });
     expect.soft(await page.evaluate(async () => (await axe.run(document, { runOnly: { type: 'rule', values: ['color-contrast', 'target-size'] }, resultTypes: ['violations'] })).violations.flatMap(v => v.nodes.slice(0, 4).map(n => `${n.target.join(' ')} — ${(n.any[0]?.message || '').slice(0, 130)}`))), donde).toEqual([]); };
   for (const caso of ['portada', 'familia', 'mejor', 'artista']) { await abrir(page, caso, datos); await mira(caso); }
-  await page.goto('./?generos=sellos'); await page.locator('.sello').first().waitFor(); await mira('sellos');
+  await page.goto('./?generos=sellos'); await page.locator('#sellosLista .sello-ficha').first().waitFor(); await mira('sellos');
   await page.goto('./'); await listo(page); await page.goto('./#disco=' + datos.top[0].id); await page.locator('#ficha[open] .f-titulo').waitFor(); await mira('ficha');
   await page.goto('./?milista=1'); await listo(page); await page.locator('#abrirAspecto').click(); await mira('aspecto');
 });
@@ -37,10 +37,27 @@ test('N9.631 · a un sello se llega en dos toques desde la portada, desde la fic
   const enSello = async n => { await expect(page.locator('#tituloPagina')).toHaveText(n); await expect(page.locator('#contenido [data-id]').first()).toBeVisible(); };
   await preparar(page); await page.goto('./'); await listo(page);
   const uno = page.locator('[data-seccion="sellos-inicio"] .sello-ficha').first(), n = await uno.getAttribute('data-ir-sello'); await expect(uno.locator('img').first()).toBeAttached(); await uno.click(); await enSello(n);
-  await page.goBack(); await page.locator('[data-seccion="sellos-inicio"] .ver-todo').click(); await expect(page.locator('#sellosLista .sello .mosaico img').first()).toBeAttached();
-  expect(await page.locator('#sellosLista .sello').evaluateAll(l => l.slice(0, 20).filter(x => x.querySelector('.mosaico img')).length), 'los primeros, con sus portadas').toBeGreaterThan(17);
+  await page.goBack(); await page.locator('[data-seccion="sellos-inicio"] .ver-todo').click(); await expect(page.locator('#sellosLista .sello-ficha .mosaico img').first()).toBeAttached();
+  expect(await page.locator('#sellosLista .sello-ficha').evaluateAll(l => l.slice(0, 20).filter(x => x.querySelector(':is(.mosaico, .logo-sello) img')).length), 'los primeros, con sus portadas').toBeGreaterThan(17);
   const d = datos.inicio.discos.find(x => x.sello && x.fecha <= datos.inicio.actualizado); await page.goto('./'); await listo(page); await page.goto('./#disco=' + d.id); await page.locator('#fichaSello').click(); await enSello(d.sello);
   await page.goto('./'); await listo(page); await abreBuscar(page); await page.locator('#q').fill('Nuclear Blast'); await page.locator('#sugerencias [data-sello]').first().click(); await enSello('Nuclear Blast');
+});
+test('N9.644 · la página de un sello: con ficha enseña sus datos y su logotipo; sin ella, o si el logotipo no llega, no deja huecos', async ({ page }) => {
+  await preparar(page); await page.goto('./'); await listo(page); let ficha = null, logo = 200;
+  const n = await page.locator('[data-seccion="sellos-inicio"] .sello-ficha').first().getAttribute('data-ir-sello'), clave = await page.evaluate(x => claveSello(x), n);
+  await page.route('**/data/sello/*.json', r => r.fulfill({ json: ficha ? { [clave]: ficha, otro: { id: 'x', l: 'img/sellos/otro.png' } } : { otro: { id: 'x', l: 'img/sellos/otro.png', f: ['Otra persona'] } } }));
+  await page.route('**/img/sellos/*', r => logo === 200 ? r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="330" height="90"><rect width="330" height="90"/></svg>' }) : r.fulfill({ status: logo }));
+  const ver = async () => { await page.goto('./'); await listo(page); await page.goto('./?sello=' + encodeURIComponent(n)); await expect(page.locator('#contenido [data-id]').first()).toBeVisible();
+    return page.evaluate(() => { const c = document.querySelector('[data-seccion="sello"]'), i = c.querySelector('.p-foto'), s = document.querySelector('[data-seccion="sello-sobre"]');
+      return { texto: c.textContent + (s?.textContent || ''), logo: !!i.querySelector('.logo-sello'), fotos: i.querySelectorAll('.mosaico').length, alto: i.getBoundingClientRect().height, sobra: document.documentElement.scrollWidth - innerWidth,
+        vacias: [...document.querySelectorAll('#contenido dd, #contenido .parte, #contenido .semana')].filter(x => !x.textContent.trim()).length, pestanas: document.querySelectorAll('.saltos button').length }; }); };
+  let r = await ver(); expect(r.logo, 'sin ficha, sus portadas').toBe(false); expect(r.fotos).toBe(1); expect(r.texto, 'nada de otro sello').not.toContain('Otra persona'); expect([r.sobra > 0, r.vacias]).toEqual([false, 0]); const alto = r.alto;
+  ficha = { id: '4189cc4f-fb38-4d62-8271-dbd247585117', p: 'US', a: '1990', f: ['Ana Ejemplo'], d: 'Grupo Mundo', w: 'https://sello.example/', r: { bandcamp: 'https://sello.bandcamp.com/' }, l: 'img/sellos/uno.svg', c: 'Uno.svg', t: 'A record label.', u: 'https://en.wikipedia.org/wiki/X' };
+  r = await ver(); expect(r.logo).toBe(true); for (const x of ['1990', 'Ana Ejemplo', 'Grupo Mundo', 'A record label.', 'Wikimedia Commons', 'Wikipedia']) expect(r.texto).toContain(x);
+  expect(r.alto, 'el logotipo ocupa lo mismo que las portadas').toBeCloseTo(alto, 0); expect([r.sobra > 0, r.vacias]).toEqual([false, 0]); expect(r.pestanas).toBeGreaterThan(2);
+  const pest = page.locator('.saltos button').nth(-2); await pest.click(); await expect(pest).toHaveAttribute('aria-current', 'true');
+  await expect.poll(() => page.evaluate(() => Math.round(document.querySelector('[data-seccion="sello-sobre"] h2').getBoundingClientRect().top - document.querySelector('.saltos').getBoundingClientRect().bottom)), { message: 'la pestaña no tapa el título' }).toBeGreaterThanOrEqual(0);
+  logo = 404; r = await ver(); await expect(page.locator('[data-seccion="sello"] .p-foto .mosaico'), 'si no llega, sus portadas').toBeVisible(); await expect(page.locator('[data-seccion="sello"] .logo-sello')).toHaveCount(0);
 });
 test('N9.632 · dice cuándo se publicó y, si hay otra versión, lo avisa y la pone', async ({ page, baseURL }) => {
   test.skip(!!process.env.URL, 'hace falta cambiar la versión publicada');

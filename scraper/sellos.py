@@ -3,7 +3,7 @@
   1. quién es      MusicBrainz dice qué sello publicó cada uno de nuestros discos (muchos discos por consulta): nunca se busca por el nombre, así que no se
                    cuela otro que se llame igual.
   2. sus datos     el volcado libre de sellos de MusicBrainz (180 MB, se lee al vuelo).
-  3. logo y texto  Wikidata por el número de MusicBrainz, el logotipo en Wikimedia Commons (solo material libre) y la entrada de Wikipedia en inglés.
+  3. logo y texto  Wikidata por el número de MusicBrainz, el logotipo en Wikimedia Commons (solo material libre; se guarda una copia) y la entrada de Wikipedia en inglés.
   4. foto          sin logotipo en Commons, la que el sello puso en su propia página de Bandcamp (se enlaza, no se copia): casi siempre es su logotipo.
 
 Lo que no se sabe no se escribe. No hay fuente gratuita de ventas. Ajustes: data/sellos.yaml → `fichas`."""
@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import re
 import sys
 import urllib.parse
@@ -18,6 +19,7 @@ from collections import Counter, defaultdict
 
 from .artistas_ficha import _leer_json, caducado
 from .artistas_textos import textos_wikipedia
+from .ficheros import escribir
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from .musicbrainz import API
@@ -155,7 +157,7 @@ def fotos_bandcamp(nav: Navegador, info: dict[str, dict], orden: list[str], cfg:
         x["foto_vista"] = hoy.isoformat()
         m = re.search(r'<img src="https://f4\.bcbits\.com/img/(\d+)_\d+\.jpg" class="band-photo"', r.texto) if r and r.estado == 200 else None
         if m:
-            x["logo"] = {"u": f"https://f4.bcbits.com/img/{m[1]}_16.jpg", "p": f"https://f4.bcbits.com/img/{m[1]}_23.jpg"}
+            x["logo"] = {"u": f"https://f4.bcbits.com/img/{m[1]}_25.jpg", "p": f"https://f4.bcbits.com/img/{m[1]}_23.jpg"}
 
 
 def volcado(nav: Navegador):
@@ -188,8 +190,8 @@ def de_wikidata(nav: Navegador, ids: list[str], url: str = URL_SPARQL) -> dict[s
     return {f["m"]["value"]: {k: v["value"] for k, v in f.items() if k != "m" and v.get("value")} for f in json.loads(r.texto)["results"]["bindings"]}
 
 
-def logos(nav: Navegador, ficheros: list[str], cfg: dict) -> dict[str, dict]:
-    """{fichero de Commons: {u: dirección de la copia pequeña, w, h}}: Commons dice la dirección exacta (una inventada puede no existir)."""
+def logos(nav: Navegador, ficheros: list[str], cfg: dict) -> dict[str, str]:
+    """{fichero de Commons: dirección de su copia pequeña}: Commons dice la dirección exacta (una inventada puede no existir)."""
     api, ancho, res = cfg.get("api_commons", "https://commons.wikimedia.org/w/api.php"), int(cfg.get("logo_ancho", 330)), {}
     for i in range(0, len(ficheros), 50):
         titulos = "|".join("File:" + f for f in ficheros[i:i + 50])
@@ -199,8 +201,27 @@ def logos(nav: Navegador, ficheros: list[str], cfg: dict) -> dict[str, dict]:
         for p in j.get("pages") or []:
             ii = (p.get("imageinfo") or [{}])[0]
             if ii.get("thumburl"):
-                res[antes.get(p["title"], p["title"]).removeprefix("File:")] = {"u": ii["thumburl"].split("?")[0], "w": ii["thumbwidth"], "h": ii["thumbheight"]}
+                res[antes.get(p["title"], p["title"]).removeprefix("File:")] = ii["thumburl"].split("?")[0]
     return res
+
+
+def copiar_logos(nav: Navegador, de: dict[str, str], carpeta: str, res: dict[str, str]) -> None:
+    """Apunta en `res` {número del sello: su copia en site/img/sellos}, según llegan: si cortan a mitad, lo copiado vale. Son de licencia libre y Commons no quiere que otra web enseñe los suyos (429, 24-dic): se guarda una copia."""
+    os.makedirs(carpeta, exist_ok=True)
+    for m, u in de.items():
+        nombre = f"{m}{os.path.splitext(u)[1].lower()}"
+        destino = os.path.join(carpeta, nombre)
+        if not os.path.exists(destino):
+            r = nav.flujo(u)
+            try:
+                datos = r.raw.read(400_001, decode_content=True)
+            finally:
+                r.close()
+            if not datos or len(datos) > 400_000:
+                continue
+            with escribir(destino, "wb") as f:
+                f.write(datos)
+        res[m] = f"img/sellos/{nombre}"
 
 
 def fichas(config: dict, discos: list[dict], nav: Navegador, filas=None) -> int:
@@ -243,15 +264,16 @@ def fichas(config: dict, discos: list[dict], nav: Navegador, filas=None) -> int:
         wd.update(paso("Wikidata", lambda i=i: de_wikidata(nav, lista[i:i + 300]), None) or {})
     nombre_logo = {m: urllib.parse.unquote(x["logo"].rsplit("/", 1)[-1]).replace("_", " ") for m, x in wd.items() if x.get("logo")}
     fotos = paso("Wikimedia Commons", lambda: logos(nav, sorted(set(nombre_logo.values())), cfg), {})
+    copias: dict[str, str] = {}
+    paso("copia de los logotipos", lambda: copiar_logos(nav, {m: fotos[n] for m, n in nombre_logo.items() if n in fotos}, ruta(cfg.get("carpeta_logos", "site/img/sellos")), copias), None)
     textos = paso("Wikipedia", lambda: textos_wikipedia(nav, sorted({x["titulo"] for x in wd.values() if x.get("titulo")}), cfg), {})
     for n, m in ids.items():
         f, w = datos.get(m) or {}, wd.get(m) or {}
         t = textos.get(w.get("titulo") or "") or {}
         previo = info.get(k[n]) or {}
-        suya = {c: previo.get(c) for c in ("logo", "foto_vista")} if previo.get("foto_vista") and previo.get("id") == m else {}
-        if fotos.get(nombre_logo.get(m, "")):
-            suya["logo"] = fotos[nombre_logo[m]]
-        info[k[n]] = {c: v for c, v in {
+        mismo = previo if m and previo.get("id") == m else {}
+        suya = {"logo": {"u": copias[m], "c": nombre_logo[m]}} if m in copias else {c: mismo[c] for c in ("logo", "foto_vista") if c in mismo and (mismo.get("foto_vista") or avisos)}
+        info[k[n]] = (mismo if avisos else {}) | {c: v for c, v in {      # en una pasada cortada, lo que ya se sabía se queda
             "f": hoy.isoformat(), "a_medias": bool(avisos and m), "id": m, "pais": f.get("pais") or w.get("pais"), "desde": f.get("desde") or (w.get("desde") or "")[:4], "hasta": f.get("hasta"),
             "dueno": dueno(f, fin), "suyos": f.get("suyos"), "fundadores": f.get("fundadores"), "web": f.get("web"), "redes": f.get("redes"),
             **suya, "texto": t.get("t"), "texto_url": t.get("u")}.items() if v}

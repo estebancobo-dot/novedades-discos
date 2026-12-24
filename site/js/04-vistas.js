@@ -99,7 +99,7 @@ async function fotosDeOtrasPestanas() {
   if (estado.generos !== "1") l.push(...Object.values(DATOS.familias)[0].grupos.flatMap(g => g.otras ? [] : g.subs).slice(0, 8).map(x => caraGenero(x.id)));
   if (estado.generos !== "sellos") {
     await Promise.all([SELLOS.fotos || pedirJSON("data/sellos.json").then(f => { SELLOS.fotos = f; }), cargarNombres()]).catch(() => { /* sin fotos la lista vale igual */ });
-    if (SELLOS.fotos && NOMBRES) l.push(...NOMBRES.s.slice(0, 8).map(x => mosaico(fotosSello(x.nombre))));
+    if (SELLOS.fotos && NOMBRES) l.push(...NOMBRES.s.slice(0, 8).map(x => caraSello(x.nombre)));
   }
   return fotosDe(l.join(""));
 }

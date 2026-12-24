@@ -78,6 +78,8 @@ peticiones:
   crawl_delay_maximo: 30        # tope en segundos al Crawl-delay que pide robots.txt (se respeta siempre hasta este tope)
   intervalos:                    # excepciones por web
     musicbrainz.org: 1.1
+    thumb.wikimedia.org: 5       # N9.644: con las 18 primeras seguidas contestó 429 (24-dic)
+    upload.wikimedia.org: 5
     bandcamp.com: 4.0
     api.discogs.com: 2.5          # sin clave: máximo 25 peticiones/minuto
     query.wikidata.org: 6.0       # N9.314: SPARQL por lotes (límite publicado: 60 s de proceso por minuto y 30 errores por minuto)

@@ -264,6 +264,52 @@
    "esperado": "a-b"
   }
  ],
+ "trozo_sello": [
+  {
+   "entrada": "nuclearblast",
+   "esperado": 95
+  },
+  {
+   "entrada": "newwest",
+   "esperado": 105
+  },
+  {
+   "entrada": "frontiersmusic",
+   "esperado": 129
+  },
+  {
+   "entrada": "records",
+   "esperado": 25
+  },
+  {
+   "entrada": "pias",
+   "esperado": 108
+  },
+  {
+   "entrada": "oraculo",
+   "esperado": 69
+  },
+  {
+   "entrada": "mompopmusic",
+   "esperado": 44
+  },
+  {
+   "entrada": "artscraftsproductions",
+   "esperado": 12
+  },
+  {
+   "entrada": "ホテル",
+   "esperado": 22
+  },
+  {
+   "entrada": "!!!",
+   "esperado": 133
+  },
+  {
+   "entrada": "ab",
+   "esperado": 120
+  }
+ ],
  "clave_sello": [
   {
    "entrada": "Nuclear Blast Records",
