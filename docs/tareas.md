@@ -2,12 +2,13 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**39 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 657 hechas, 106 unidas a otra y 159 descartadas.
+**38 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 658 hechas, 106 unidas a otra y 159 descartadas.
 
 ## 1. Fotos y rapidez en todas las pantallas (21)
 
 1. **N9.644** · en curso — Página de un sello como en las webs de música (mensaje 547): logotipo o foto, país, año, de quién depende, web, descripción, discos mejor valorados, artistas, géneros y próximos. No hay fuente gratuita de ventas: se dice y se ponen reseñas, listas del año y nota media. 2.013 de 18.643 discos no tienen sello en los datos y 1.763 son autoeditados
    - Se comprueba: tests/e2e/pantallas/estilos.spec.cjs (N9.644) y tests/test_sellos_ficha.py; después de la fase `sellos` en GitHub, mirarla en la web publicada. Prueba de navegador con un sello con ficha y otro sin ella (sin huecos); nunca un logotipo de otro sello con el mismo nombre
+   - Encontrado: 24-dic: primera carga (51578096642) vacía, porque una consulta sin respuesta lo tiraba todo: corregido. Segunda (51588514763): 5.277 mirados, 3.729 identificados, 265 con logotipo o foto. Al mirarla, dueños falsos (Warner Records → «Recordcore», Interscope, Sony Music, Columbia): ahora manda Wikidata y, si hay duda, no sale; probado con los 360 casos (265 con dueño, 95 sin él). Falta la tercera carga, corta: `regla: 2` rehace las fichas sin preguntar a MusicBrainz. Bandcamp pidió verificación tras 127 fotos: parado (max_fotos 0).
 2. **N9.649** · en curso — Marcar en GitHub el estado de la web con el tag «fase1-candidata», en el código (main) y en los datos (fase1-candidata-datos), al acabar lo que está a medias (mensaje 556). El definitivo, «fase1», con la carga final y el visto bueno del usuario al diseño
    - Se comprueba: Los dos tags existen en GitHub y apuntan a la versión publicada y comprobada
 3. **N9.634** · en curso — Comparativa completa antes de publicar el rediseño (mensaje 531): cada pantalla con cada aspecto (uso, navegación, información, funciones, colores, letra, tamaños, espacios, fotos, movimiento, velocidad), medida con un programa en webs parecidas y famosas, y además librerías de diseño ya hechas y modelos de IA. Hasta ahora solo se comparó la información y su orden; los estilos los eligió Claude sin referencia
@@ -146,13 +147,10 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: El número «sin unir a su artista» de la comprobación modelo_de_datos baja, sin uniones equivocadas en una muestra
    - Encontrado: 23-dic: 1.172 de los 2.184 ya tenían su artista encontrado y ese resultado no llegaba al disco. Ahora se une al enriquecer: con los datos de hoy quedan 1.044 sin unir. No se une si hay otro artista con ese nombre en el catálogo ni si murió o se separó antes del disco y no se conoce su género (32 discos). Contraste con el género en los 201 que lo permiten: coincide en el 76 % y las 49 diferencias, leídas una a una, son casi todas el mismo artista con mejor género que el nuestro. Los 1.044 restantes: 32 dudosos y el resto no está en MusicBrainz o hay varios con ese nombre. Falta la carga.
 
-## 99. Fase siguiente: revisarlo todo (3)
+## 99. Fase siguiente: revisarlo todo (2)
 
 37. **N9.627** — Revisar todo de nuevo a fondo, uno a uno y sin muestras: cada tarea cerrada (lo que decía, si está en la web o en el código, y qué prueba lo demuestra de verdad) y cada fichero que ha cambiado desde que se leyó; y cada requisito: si su comprobación mira de verdad lo que dice
    - Se comprueba: docs/estado.md: 0 ficheros por volver a leer y 0 tareas cerradas sin revisar; lo que no se sostenga vuelve a data/tareas.yaml
    - Encontrado: Mensaje 528: «Acaba las tareas qué tienes pendientes y cerramos esta fase completa. Y ya revisamos todo de nuevo a fondo en la siguiente». Se empieza cuando el usuario dé por cerrada esta fase. Al volver a comprobar una tarea se le pone `revisada: <fecha>` en data/tareas_cerradas.yaml; al leer un fichero, `python -m scraper.repaso --leido FICHERO`. 187 tareas cerradas tienen el texto cortado con «…»: el entero, con `git log -S`.
 38. **N9.647** — La discografía entera del artista (mensaje 552): hoy está detrás de un botón y sin fotos hasta pulsarlo, pero su lista de títulos aún viaja con la página del artista. Decidir con el usuario si se queda, si se quita o cómo se enseña, y separarla en su propio fichero
    - Se comprueba: Prueba: abrir un artista no baja la lista de los discos que no tenemos
-39. **N9.648** · en curso — Colores y letra de los 4 estilos (mensaje 553): cuatro fondos con color en claro y oscuro, cabecera de disco y artista distinta en cada modo, un segundo color para los géneros y una letra y un tamaño fijos para cada dato
-   - Se comprueba: tests/test_estilos.py y estilos.spec.cjs en verde, y las pantallas miradas en la web publicada en los 4 estilos, claro y oscuro
-   - Encontrado: 24-dic 12:52 UTC: mirado en la web publicada, 112 pantallas (4 estilos, claro y oscuro, 320/412/1280 px, español e inglés). Salió un fallo: el total de un género se quedaba en «168+» en Fanzine; corregido, falta publicarlo.
