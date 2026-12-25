@@ -1,10 +1,10 @@
 {
  "biografias": {
-  "hecho": "2026-12-24",
-  "huella": "05238e2b21c11a9624ebea91a33d1973794fc38e",
-  "minutos": 0.02,
+  "hecho": "2026-12-25",
+  "huella": "0b5fc807e1acd43a4385afa2bad5a5f1a1d326b9",
+  "minutos": 0.43,
   "pendientes": 0,
-  "peticiones": 2
+  "peticiones": 14
  },
  "fama_deezer": {
   "hecho": "2026-12-25",
@@ -21,11 +21,12 @@
   "peticiones": 32
  },
  "fichas_y_discografias": {
-  "hecho": "2026-12-24",
-  "huella": "933d5123f933d8956c38a1dae94bc9d8cda3d705",
-  "minutos": 3.85,
-  "pendientes": 0,
-  "peticiones": 0
+  "cortado_por_plazo": true,
+  "hecho": "2026-12-25",
+  "huella": "9197353378c1863991a0572263f1d9876c4c9e2b",
+  "minutos": 90.51,
+  "pendientes": 1052,
+  "peticiones": 1823
  },
  "parecidos": {
   "hecho": "2026-12-25",
