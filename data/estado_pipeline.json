@@ -8091,10 +8091,84 @@
    "cache_nuevos": 1
   },
   "sellos": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-25T07:00:10+00:00",
-   "segundos": 0,
-   "estimado_seg": 227
+   "segundos": 355,
+   "estimado_seg": 227,
+   "fin": "2026-12-25T07:06:08+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 56.4,
+   "servicios": {
+    "musicbrainz.org": {
+     "red": 50,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 1,
+     "ms": 17509,
+     "5xx": 31,
+     "intentos_503_search": 10,
+     "intentos_503_global": 21,
+     "hallados": 19,
+     "bytes": 1329361
+    },
+    "data.metabrainz.org": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1116,
+     "no_hallados": 1,
+     "hallados": 2,
+     "bytes": 16
+    },
+    "query.wikidata.org": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1804,
+     "hallados": 4,
+     "bytes": 30373
+    },
+    "commons.wikimedia.org": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 356,
+     "hallados": 2,
+     "bytes": 12512,
+     "otros": 1
+    },
+    "thumb.wikimedia.org": {
+     "red": 10,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1215,
+     "otros": 1,
+     "hallados": 9
+    },
+    "en.wikipedia.org": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 414,
+     "hallados": 2,
+     "bytes": 24268
+    }
+   },
+   "peticiones": 72,
+   "cache_nuevos": 1,
+   "aviso": "fase no crítica: falló (código 1)",
+   "codigo": 1
   }
  },
  "ejecucion": {
@@ -8787,15 +8861,15 @@
    "no_hallados": 1
   },
   "en.wikipedia.org": {
-   "red": 25,
+   "red": 27,
    "cache": 0,
    "304": 1,
    "404_cache": 0,
    "errores": 0,
-   "ms": 4879,
-   "hallados": 20,
+   "ms": 5293,
+   "hallados": 22,
    "no_hallados": 4,
-   "bytes": 10421587
+   "bytes": 10445855
   },
   "pitchfork.com": {
    "red": 2,
@@ -9126,17 +9200,17 @@
    "bytes": 57666
   },
   "musicbrainz.org": {
-   "red": 10260,
+   "red": 10310,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
-   "errores": 239,
-   "ms": 1937456,
-   "5xx": 5458,
-   "intentos_503_global": 4317,
-   "hallados": 4800,
-   "bytes": 15350906,
-   "intentos_503_search": 1133,
+   "errores": 240,
+   "ms": 1954965,
+   "5xx": 5489,
+   "intentos_503_global": 4338,
+   "hallados": 4819,
+   "bytes": 16680267,
+   "intentos_503_search": 1143,
    "intentos_sin_respuesta": 2,
    "intentos_500": 8
   },
@@ -14442,14 +14516,14 @@
    "bytes": 299039
   },
   "query.wikidata.org": {
-   "red": 6,
+   "red": 10,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 15911,
-   "hallados": 6,
-   "bytes": 1364554
+   "ms": 17715,
+   "hallados": 10,
+   "bytes": 1394927
   },
   "labs.api.listenbrainz.org": {
    "red": 1540,
@@ -14460,8 +14534,43 @@
    "ms": 549848,
    "hallados": 1540,
    "bytes": 3325411
+  },
+  "data.metabrainz.org": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1116,
+   "no_hallados": 1,
+   "hallados": 2,
+   "bytes": 16
+  },
+  "commons.wikimedia.org": {
+   "red": 3,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 356,
+   "hallados": 2,
+   "bytes": 12512,
+   "otros": 1
+  },
+  "thumb.wikimedia.org": {
+   "red": 10,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1215,
+   "otros": 1,
+   "hallados": 9
   }
  },
  "parada": "2026-12-25T04:32:49+00:00",
- "renovada": "2026-12-25T04:37:59+00:00"
+ "renovada": "2026-12-25T04:37:59+00:00",
+ "avisos": [
+  "sellos: falló (código 1); no es crítica y la ejecución siguió"
+ ]
 }
