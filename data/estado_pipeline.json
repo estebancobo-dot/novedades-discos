@@ -8278,6 +8278,12 @@
    "pasadas": 1,
    "desviacion_pct": 27.9,
    "cache_nuevos": 0
+  },
+  "referencias": {
+   "estado": "en_curso",
+   "inicio": "2026-12-25T07:08:23+00:00",
+   "segundos": 0,
+   "estimado_seg": 31
   }
  },
  "ejecucion": {
