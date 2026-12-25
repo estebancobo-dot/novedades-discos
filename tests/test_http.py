@@ -315,6 +315,11 @@ def test_las_respuestas_de_musicbrainz_no_se_guardan_dos_veces(nav, tmp_path):
     assert mb._json("release-group?query=x") == {"release-groups": []} and len(nav.guardada.cache.responses) == 0
     nav.get("https://revista.example/x")
     assert len(nav.guardada.cache.responses) == 1
+    red = Red(nav, lambda p: '{"name": "Wilco"}')        # N9.668: la ficha del artista sí se guarda: la lee después la fase `artistas`
+    mb.artista("9e53f84d-ef44-4c16-9677-5fd4d78cbd7d")
+    from scraper.artistas import _cache_http
+    from scraper.musicbrainz import url_ficha
+    assert red.llamadas == 1 and _cache_http(nav, url_ficha("9e53f84d-ef44-4c16-9677-5fd4d78cbd7d"))["name"] == "Wilco" and red.llamadas == 1
 
 
 def test_cada_404_caduca_con_su_regla_y_una_lista_cerrada_dura_mas(tmp_path):

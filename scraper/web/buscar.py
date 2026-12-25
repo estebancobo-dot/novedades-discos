@@ -69,14 +69,16 @@ def _puestos(valores: dict[str, int]) -> dict[str, float]:
 def ficheros_nombres(base: str, discos: list[dict], senales: dict, famas: dict, letras: int = 3) -> None:
     """N9.491: lo que el buscador necesita para sugerir y para las erratas sin bajar los años enteros.
 
-    `data/nombres.json`: artistas [nombre, nº de discos] del más al menos conocido, y sellos [nombre, nº de discos] del que más tiene al que menos.
+    `data/nombres.json`: artistas [nombre, nº de discos] del más al menos conocido, y sellos [nombre, nº de discos] del que más tiene al que menos; con un solo
+    disco (tres de cada cuatro), solo el nombre.
     `data/titulos.json`: los títulos ya normalizados, del disco más conocido al menos; solo se pide si lo buscado no aparece en ningún sitio."""
     arts = _agrupar((d["id"], d["artista"]) for d in discos if norma(d["artista"]) and not d["artista"].startswith("["))
     medida = {campo: _puestos({k: max((senales.get(i) or {}).get(campo) or 0 for i in g["ids"]) for k, g in arts.items()}) for campo in ("fans", "oyentes_artista")}
     orden = sorted(arts, key=lambda k: (-max(m[k] for m in medida.values()), -len(arts[k]["ids"]), k))
     sellos = _agrupar((d["id"], d["sello"]) for d in discos if norma(d.get("sello")))
-    datos = {"a": [[_forma(arts[k]), len(arts[k]["ids"])] for k in orden],
-             "s": [[_forma(g), len(g["ids"])] for k, g in sorted(sellos.items(), key=lambda x: (-len(x[1]["ids"]), x[0]))]}
+    fila = lambda g: [_forma(g), len(g["ids"])] if len(g["ids"]) > 1 else _forma(g)
+    datos = {"a": [fila(arts[k]) for k in orden],
+             "s": [fila(g) for k, g in sorted(sellos.items(), key=lambda x: (-len(x[1]["ids"]), x[0]))]}
     titulos: dict[str, int] = {}
     for d in discos:
         t = norma(d["titulo"])

@@ -148,14 +148,14 @@ class MusicBrainz:
         self._almacen.checkpoint("PASSIVE")
         return len(cambios)
 
-    def _json(self, ruta: str) -> dict | None:
+    def _json(self, ruta: str, guardar: bool = False) -> dict | None:
         if self.bloqueado:
             return None
         if self.max_llamadas and self.llamadas_reales >= self.max_llamadas:
             return None                     # tope alcanzado (modo humo): como un fallo de red, no se guarda nada
         t0 = time.time()
         try:
-            r = self.nav.get(API + ruta, usar_cache=True, acepta="application/json", guardar=False)      # N9.81-B-R11: lo que sirve ya va a la caché de MusicBrainz
+            r = self.nav.get(API + ruta, usar_cache=True, acepta="application/json", guardar=guardar)      # N9.81-B-R11: lo que sirve ya va a la caché de MusicBrainz
         except Bloqueado as e:
             self.bloqueado = str(e)
             return None
@@ -410,7 +410,7 @@ class MusicBrainz:
             if fichas and res.get("volcado") != fichas.volcado and (f := fichas.ficha(mbid)):
                 res.update({**{c: v for c, v in _generos(f).items() if v}, "volcado": fichas.volcado})
             return res
-        d = self._json(url_ficha(mbid)[len(API):])
+        d = self._json(url_ficha(mbid)[len(API):], guardar=True)      # N9.668: la fase `artistas` lee de aquí el origen y los miembros; sin guardarla, la pedía otra vez
         if d is None:
             return {}
         res = {

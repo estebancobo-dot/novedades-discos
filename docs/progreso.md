@@ -1,19 +1,21 @@
-# Dónde estamos (24-dic-2026)
+# Dónde estamos (25-dic-2026)
 
 **Qué sigue:** `python -m scraper.tareas --siguiente`. Enseña la tarea, qué documento leer antes y cómo se comprueba. La lista entera, en orden, está en `docs/tareas.md`.
 
 **Mensaje 558 (24-dic): el usuario da la web por buena; lo que venga son mejoras futuras.** Aceptado y cerrado: N9.611 a N9.618, N9.629 a N9.632 y N9.634. N9.633 y N9.635 siguen abiertas: no llegan a sus cifras. Queda: los dueños de los sellos (N9.644), el tag
 `fase1-candidata` en `main` y `fase1-candidata-datos` en `datos` (N9.649), y la última carga completa, que se lanza después; con ella, el tag `fase1`. Mejoras: N9.633, N9.635, N9.503, N9.572, N9.626, más reseñas (N0.27) y portadas que faltan (N9.596). Más adelante: N9.101, N9.324 y N9.624. Seis decisiones son del usuario.
 
-**Mensajes 562 a 571 (24-dic): recogida rehecha con pruebas y números** (N9.651 a N9.657; `docs/fuentes-y-generos.md`). Orden: Pruebas, `modo=humo` con la rama, `volcados.yml` en `main` y, avisando antes al usuario, una carga real.
+**Mensajes 562 a 571 (24-dic): recogida rehecha con pruebas y números** (N9.651 a N9.657; `docs/fuentes-y-generos.md`).
 
 **Mensaje 591 (24-dic):** la copia mensual de Discogs no se usa (no sería automática). El cliente nuevo de peticiones (`http.py`) solo se publica si la prueba de humo sale igual o mejor que con el antiguo (195 candidatos, 120 discos, 362 de ListenBrainz).
 Cada humo ha cazado algo: caché en otro formato, cortes a mitad, ListenBrainz sin datos, `robots.txt` vacío. Revistas por su mapa web: `docs/fuentes-y-generos.md`, `por_mapa`.
 
-**Mensaje 594 (24-dic): cerrar ya la recogida.** Orden: Pruebas y publicar la rama; acabar `volcados.yml` en `main`; carga real (`incremental`); mirar qué entra y qué sale y la web; cerrar N9.651 a N9.661. **No lanzar más cargas cortas en seguidilla**: seis en un día hicieron que cuatro revistas pidieran verificación (descansan hasta el 23-ene, `sin_pedir_hasta`).
+**Mensaje 594 (24-dic): cerrar ya la recogida.** Falta: mirar qué entra y qué sale en la carga real y la web; cerrar N9.651 a N9.668. **No lanzar más cargas cortas en seguidilla**: seis en un día hicieron que cuatro revistas pidieran verificación (descansan hasta el 23-ene, `sin_pedir_hasta`).
 
 **Carga real (24/25-dic):** 51685086628 se paró a las 5 h 10 min (MusicBrainz saturado: 4.468 respuestas «inténtalo luego» de 8.134) y se relanzó sola como 51725487543. Year End Lists dio 0 discos por un cambio de su página
-(N9.667). Al acabar: `incremental` con `solo=yearendlists`, y comparar lo que entra y sale con la versión de antes (rama `datos`, b9ebdbabb7).
+(N9.667). Acabó el 25-dic a las 07:12: de 18.642 a 20.950 discos y 6.338 reseñas más. Carga de las listas: 51864844199 (lanzada a las 23:33); al acabar, comparar con `datos` 63be44122a.
+**Rojos que dejó (N9.668):** los ficheros crecen con el catálogo. Los índices llevan ahora las listas de fin de año como números de `nombres_listas`, sin los ceros, y `inicio.json` ya no arrastra el mes anterior: sus «Imprescindibles» van en `radar_discos`.
+Medido con esos datos: inicio.json 142 KB, años al 82 % de su tope, portada 2.818 KB de 2.900. **No subir los topes: quitar lo que se repite.**
 
 **Mensaje 577 (24-dic), N9.658:** los discos van en `data/discos/AAAA-MM.jsonl.gz` (`almacen.por_mes`); se leen con `candidatos_io.leer`, nunca abriendo `discos.json`. La primera carga con el código nuevo convierte el fichero único. No cargar 2024 si no lo pide.
 
@@ -23,7 +25,7 @@ Cada humo ha cazado algo: caché en otro formato, cortes a mitad, ListenBrainz s
 **Mensaje 553 (24-dic):** colores y letra de los 4 estilos (N9.648; `docs/web.md`, «Aspecto»). Publicado a las 12:40 UTC y mirado en vivo. **Mensaje 556:** acabar lo que está a medias (sellos) y poner el tag `fase1-candidata` (N9.649).
 Trampa: las capturas de `aspecto` se renuevan sin nada más corriendo en la máquina.
 **Mensajes 545 y 546 (24-dic):** rehecho: navegación (N9.636), fotos al bajar mucho rato (N9.637), controles (N9.638), pestañas de disco y artista (N9.639) y Tidal (N9.640); explicado en `docs/web.md`, «Pantallas». Mi fallo: las pruebas medían
-tramos cortos; ahora `paseo.spec.cjs` pasea largo y `huecos.cjs` baja 20 s seguidos. **Publicado a las 06:39 UTC y comprobado en vivo**. Carga `incremental` 51514912101 terminada: 18.643 discos (+253). Medida de las pruebas de Python (N9.626): 65 %.
+tramos cortos; ahora `paseo.spec.cjs` pasea largo y `huecos.cjs` baja 20 s seguidos. **Publicado a las 06:39 UTC y comprobado en vivo**.
 **Mensaje 547 (24-dic):** disco, artista, listas de fin de año y sellos rehechos con las mismas piezas (N9.641 a N9.645), publicado y mirado en vivo. Mensajes 550 y 552: solo los años configurados; lo antiguo del artista, detrás de un botón (N9.647, para otra fase).
 
 **No subir nada a `portadas-2025` ni `portadas-2026` mientras copian**: su guardado final fallaría.
@@ -35,13 +37,13 @@ Trampa: la carga instala las librerías después de traer el código de `main`; 
 Decidido y medido: los datos siguen en ficheros por pantalla (N9.507, `docs/arquitectura.md`). Las dos cuentas de peticiones cumplidas ya son una (N9.103-7.10).
 Trampa: en GitHub, `playwright install --with-deps` se cuelga si el servidor de Ubuntu va lento; por eso existe `scripts/instalar_chromium.sh`.
 Mensaje 498: no reinventar, mirar primero lo que ya existe. Mensajes 501 y 502: comparados Svelte, Preact, Pagefind y MiniSearch con lo propio (tablas en `docs/web.md`): se queda lo propio; seguir solo encadenando tareas. Antes de subir algo de la web, pasar la puerta en local (`validar --puerta`): el 22-dic paró una publicación por un texto sin usar. Al mover algo de sitio, buscar en `tests/e2e/web.mjs` quien lo mire: la página de artista salió roja por eso. Caducidad de los datos de artista repartida (ninguna semana pasa del 15 %). La base de datos (N9.101), más adelante por decisión del usuario (mensaje 489). ReGen, apagada: su robots.txt no permite leer las reseñas.
-Limpieza del catálogo (22-dic), sin otra carga: `consolidar.publicables` deja fuera grabaciones de radio (N9.540), reediciones y titulares sin confirmar (N9.571), lo que solo se sostiene por etiquetas equivocadas (N9.422, `data/correcciones_etiquetas.yaml`) y títulos en otro alfabeto (N9.107), y añade críticas y notas ya leídas (`resenas.completar_resenas`). De 18.349 a 17.711 discos; 6 de los que salen tenían crítica (Kali Malone, clipping., Kettama…), todos de ruido, baile o clásica.
+Limpieza del catálogo (22-dic), sin otra carga: `consolidar.publicables` deja fuera grabaciones de radio (N9.540), reediciones y titulares sin confirmar (N9.571), lo que solo se sostiene por etiquetas equivocadas (N9.422, `data/correcciones_etiquetas.yaml`) y títulos en otro alfabeto (N9.107), y añade críticas y notas ya leídas (`resenas.completar_resenas`).
 **Aviso de seguridad (22-dic, N9.575):** la clave de Discogs se puede leer en el historial público de `datos` (hasta el 13-dic iba en la dirección de cada página guardada). Ya va en la cabecera;
 falta que el usuario genere otra. No reescribir el historial sin permiso.
 **Solo los años del catálogo** (22-dic, mensaje 479): no trabajar en 2019 a 2024.
 Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida principal.
 
-**Datos:** publicada la carga 51340234976 (23-dic, 15:06 UTC): 40 % de los discos con reseña (antes 37 %), 15.124 portadas nítidas. Falta otra: `modo=completa solo=pauseandplay fechas=2026-11-06:…` recupera noviembre de Pause & Play y pasa las reglas nuevas (N9.609, Vince Gill, dos fichas del mismo disco). `fechas` borraba lo anterior al tramo: arreglado, no usarla con código de antes del 23-dic.
+**Datos:** falta una carga `modo=completa solo=pauseandplay fechas=2026-11-06:…` recupera noviembre de Pause & Play y pasa las reglas nuevas (N9.609, Vince Gill, dos fichas del mismo disco). `fechas` borraba lo anterior al tramo: arreglado, no usarla con código de antes del 23-dic.
 
 **Al acabar un paso:** actualizar este fichero (corregir, no añadir debajo), cerrar la tarea con su prueba y subir.
 

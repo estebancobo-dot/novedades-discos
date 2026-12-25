@@ -27,7 +27,7 @@ def test_nombres_por_fama_una_vez_cada_uno_y_titulos_alcanzables(tmp_path):
     ds = [d("a", "Poco Oído", "Songs", None), d("b", "The Cure", "One", "Sub Pop"), d("c", "THE CURE", "Two", "SUB POP"), d("e", "The Cure", "The", None)]
     ficheros_nombres(str(tmp_path), ds, {"a": {"fans": 3}, "b": {"fans": 900}}, {"a": 5, "b": 80, "c": 90, "e": 1})
     x = json.loads((tmp_path / "data/nombres.json").read_text(encoding="utf-8"))
-    assert x == {"a": [["The Cure", 3], ["Poco Oído", 1]], "s": [["Sub Pop", 2]]}
+    assert x == {"a": [["The Cure", 3], "Poco Oído"], "s": [["Sub Pop", 2]]}
     assert json.loads((tmp_path / "data/titulos.json").read_text(encoding="utf-8")) == ["two", "one", "songs", "the"]
 
 

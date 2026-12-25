@@ -1,6 +1,7 @@
 """main(): orquesta todo lo anterior."""
 from __future__ import annotations
 
+from collections import Counter
 import datetime as dt
 import json
 import os
@@ -36,11 +37,10 @@ from .resenas import cita, es_destacado, etiquetas_visibles, medios_filtro, nomb
 
 
 def primera_pantalla_desde(hoy: dt.date, dias: int) -> str:
-    """Desde qué lunes lleva discos `inicio.json` (las semanas salen enteras): los últimos `dias` y, como poco, el mes anterior («Imprescindibles» cae a él).
-    Si ese mes empieza en sábado o domingo, desde el lunes siguiente: esos días no sale nada y traían una semana de más (23-dic: 155 KB, tope 150)."""
-    lunes = lambda d: d - dt.timedelta(days=d.weekday())
-    mes = (hoy.replace(day=1) - dt.timedelta(days=1)).replace(day=1)
-    return min(lunes(hoy - dt.timedelta(days=dias)), lunes(mes + dt.timedelta(days=2) if mes.weekday() >= 5 else mes)).isoformat()
+    """Desde qué lunes lleva discos `inicio.json`: los últimos `dias`, con las semanas enteras. Hasta el 25-dic llevaba además el mes anterior entero, por si
+    «Imprescindibles» caía a él (170 KB, tope 150): esos pocos discos van ahora aparte, como los de «Under the radar»."""
+    desde = hoy - dt.timedelta(days=dias)
+    return (desde - dt.timedelta(days=desde.weekday())).isoformat()
 
 
 
@@ -269,13 +269,16 @@ def main():
                 d["cita"] = c
     puestos_del_anio(salida, int(((cfg_web.get("ranking_max") or {}).get("anio")) or 100))
     medios = medios_filtro(discos, salida, cfg_fuentes, int((cfg_web.get("filtro_medios") or {}).get("minimo_discos", 200)))     # N9.62
+    # Las listas de fin de año van en el índice como números de `nombres_listas`: escritas con su nombre ocupaban 193 KB solo en 2025 (la web las pone al leer)
+    nombres_indice = [n for n, _ in Counter(n for d in salida for n in d["listas"]).most_common()]
+    numero = {n: i for i, n in enumerate(nombres_indice)}
     for d in salida:
         det = {k: d[k] for k in CAMPOS_FICHA if d.get(k) not in (None, [], {})}
         if det.get("portada_alt"):
             det["portada_alt"] = compactar_portada(det["portada_alt"])
         fichas[d["id"]] = det
         # los puntos (interes) no van en el índice: la web los calcula con la fama y los cortes de cada nivel
-        indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"])}))
+        indice.append(compactar({**{k: v for k, v in d.items() if k not in CAMPOS_FICHA and k != "interes"}, "n_resenas": len(d["resenas"]), "listas": [numero[n] for n in d["listas"]]}))
     p_ad = comun.ruta(config["rutas"].get("artistas_discos", "data/artistas_discos.json"))
     artistas_discos = json.load(open(p_ad, encoding="utf-8")) if os.path.exists(p_ad) else None      # N9.103-5.6: sin el fichero, páginas como hasta ahora
     _paginas_artista(base, discos, salida, artistas, parecidos, fama_art, indice, artistas_discos,
@@ -302,7 +305,7 @@ def main():
                    "ponderacion": {"media": round(media_global, 2), "peso": peso_prior},
                    "imprescindible": cfg_web.get("imprescindible") or {"nota": 8.0, "resenas": 3},
                    "under_radar": cfg_web.get("under_radar") or {"resenas": 2, "fama_max": 31, "max": 8},
-                   **({"medios": medios} if medios else {}),
+                   **({"medios": medios} if medios else {}), "nombres_listas": nombres_indice,
                    "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20}, "puesto_en_detalle": True, "top_por_anio": True, "buscar": buscador,
                    "cuentas": cuentas, "caras": caras_genero(indice), "mi_musica_artistas": int(cfg_web.get("mi_musica_artistas", 60)),
                    "resenas_visibles": int(cfg_web.get("resenas_visibles", 6)),
@@ -325,10 +328,13 @@ def main():
     with escribir(os.path.join(base, "data/inicio_resto.json")) as f:
         json.dump(con_esquema({"discos": [x for x in completo["discos"] if desde_inicio <= x["fecha"] < desde_primera]}), f, ensure_ascii=False, separators=(",", ":"))
     # «Under the radar» se calcula sobre toda la ventana de inicio, no solo sobre `inicio.json`: sus discos (el criterio de `under_radar`) van aparte en
-    # `radar_discos`, así la portada los pinta ya y no cambia cuando llega `inicio_resto.json` (que se pide en silencio)
+    # `radar_discos`, así la portada los pinta ya y no cambia cuando llega `inicio_resto.json` (que se pide en silencio). Igual con los «Imprescindibles» del mes anterior
     ur = completo.get("under_radar") or {}
     radar = sorted((x for x in completo["discos"] if desde_inicio <= x["fecha"] <= actualizado and x.get("n_resenas", 0) >= ur.get("resenas", 2)
                     and (x.get("fama") or 0) < ur.get("fama_max", 31)), key=lambda x: -x.get("puntos", 0))[:int(ur.get("max", 8))]
+    impr, mes_antes = completo.get("imprescindible") or {}, (hoy_i.replace(day=1) - dt.timedelta(days=1)).isoformat()[:7]
+    ids_radar = {x["id"] for x in radar}
+    radar += [x for x in completo["discos"] if x["id"] not in ids_radar and x["fecha"][:7] == mes_antes and (x.get("nota") or 0) >= impr.get("nota", 8) and x.get("n_notas", 0) >= impr.get("resenas", 3)]
     inicio = {**completo, "desde_inicio": desde_inicio, "aviso_datos_dias": int(cfg_web.get("aviso_datos_dias", 0)), "sellos_finales": finales_de(cfg_sellos), "desde_primera": desde_primera, "total": len(completo["discos"]),
               "anios": {a: len(xs) for a, xs in sorted(por_anio.items())}, "meses": {m: len(xs) for m, xs in sorted(por_mes.items())}, "por_meses": True,
               "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera], "radar_discos": [x for x in radar if x["fecha"] < desde_primera]}

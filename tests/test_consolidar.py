@@ -437,6 +437,15 @@ def test_el_artista_mal_escrito_en_una_fuente_no_hace_otro_disco():
         assert len(unir_duplicados([bueno, otro])[0]) == 2, otro
 
 
+def test_si_de_uno_solo_se_sabe_el_ano_el_titulo_identico_basta():
+    """25-dic: «Progressives Rock Vol. I» (MusicBrainz: 2026) y «Progressives Rock, Vol. 1» (Deezer: 25-sep) salían como dos discos."""
+    def dos(titulo, fecha, exacta=False):
+        return unir_duplicados([{**disco("a", "Chris Murphy", "Progressives Rock Vol. I", fecha), "fecha_exacta": exacta, "fecha_origen": "musicbrainz", "mbid": "m1"},
+                                disco("b", "Chris Murphy", titulo, "2026-09-25")])[1]
+    assert dos("Progressives Rock, Vol. 1", "2026-01-01") == 1
+    assert dos("Progressives Rock, Vol. 2", "2026-01-01") == dos("Progressives Rock, Vol. 1", "2025-01-01") == dos("Progressives Rock, Vol. 1", "2026-01-01", True) == 0
+
+
 def test_un_disco_del_que_una_lista_solo_da_el_ano_se_une_al_que_ya_estaba():
     """N9.665: 1 de enero «por una lista» no es una fecha con la que comparar, y manda la otra."""
     a = {"id": "a", "artista": "Robert Plant", "titulo": "Saving Grace", "fecha": "2025-01-01", "fecha_exacta": False, "fecha_origen": "lista", "fuentes": [{"id": "l", "rol": "lista_anual"}]}

@@ -117,4 +117,6 @@ def raiz_temporal(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "RAIZ", str(tmp_path))
     from scraper.web import comun
     monkeypatch.setattr(comun, "_ATOMICO", comun._ATOMICO)      # generar la web lo activa: sin devolverlo, la prueba siguiente del mismo proceso no encontraba sus ficheros
+    from scraper.web import portadas
+    monkeypatch.setattr(portadas, "_LISTAS", {})                 # se queda con lo que lee de la configuración: la prueba siguiente usaba la de esta
     return tmp_path

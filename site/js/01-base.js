@@ -392,9 +392,9 @@ const urlGrande = u => { const lado = (window.devicePixelRatio || 1) >= 2 ? "100
   return (u || "").replace("/1000x1000-", `/${lado}x${lado}-`).replace(new RegExp(`(dzcdn\\.net/.*/${lado}x${lado}-[^/]*)\\.jpg$`), "$1.webp"); };
 // Los tamaños que puede pedir el navegador. Con mala conexión, uno menos de cada foto (index.html hace lo mismo con las tarjetas ya escritas)
 function juegoPortada(url, tamanos, lenta = redLenta()) {
-  const juego = srcsetPortada(url, lenta), enGrande = tamanos === TAMANOS_GRANDE || tamanos === TAMANOS_HEROE;
-  if (!juego || !url.includes("dzcdn.net") || (enGrande && lenta)) return juego;
-  return enGrande ? juego + `, ${url.replace("/250x250-", "/800x800-").replace(/\.jpg$/, ".webp")} 800w` : lenta ? juego.replace(/, \S+ 500w$/, "") : juego;
+  const juego = srcsetPortada(url, lenta); if (!juego) return juego;
+  const todo = url.includes("dzcdn.net") && (tamanos === TAMANOS_GRANDE || tamanos === TAMANOS_HEROE) ? juego + `, ${url.replace("/250x250-", "/800x800-").replace(/\.jpg$/, ".webp")} 800w` : juego;
+  return lenta ? todo.replace(/, \S+ (800w|500w)$/, "") : todo;      // de cualquier servicio, no solo de Deezer: con las de Cover Art Archive no coincidía y la foto se pedía dos veces
 }
 function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   const url = grande ? (imagenPermitida(d.portada_grande) || d.portada) : d.portada;

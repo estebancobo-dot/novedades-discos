@@ -37,6 +37,13 @@ def _dia(d: dict) -> dt.date | None:
     return None if d.get("fecha_origen") == "lista" else _fecha(d.get("fecha"))
 
 
+def _sin_dia_el_mismo_anio(d: dict, q: dict) -> bool:
+    """De uno solo se sabe el año (MusicBrainz lo guarda como 1 de enero) y el otro salió ese año: con el título idéntico son el mismo, haya los días que haya
+    («Progressives Rock Vol. I», 2026, y «Progressives Rock, Vol. 1», 25-sep-2026)."""
+    solo_anio = [not x.get("fecha_exacta") and (x.get("fecha") or "").endswith("-01-01") for x in (d, q)]
+    return any(solo_anio) and (d.get("fecha") or "")[:4] == (q.get("fecha") or "")[:4]
+
+
 def _unir_lista(a: list, b: list) -> list:
     vistos, out = set(), []
     for x in a + b:
@@ -246,7 +253,7 @@ def _unir_variantes(discos: list[dict], umbral: float, dias: int, dias_identico:
                 if not (_dos_fichas_del_mismo(a, b, entre, equivalentes) if dos_fichas else _mismos_nombres(a.get("artista"), b.get("artista"))):
                     continue
                 ta, tb = (canon(x.get("titulo"), equivalentes).replace(" ", "") for x in (a, b))
-                igual = bool(ta) and ta == tb and (entre is None or entre <= dias_identico)
+                igual = bool(ta) and ta == tb and (entre is None or entre <= dias_identico or _sin_dia_el_mismo_anio(a, b))
                 if igual or (entre is None or entre <= dias) and _mismo_titulo(a, b, umbral, entre, equivalentes) or _mismo_con_subtitulo(a, b, entre, dias_subtitulo, equivalentes) or _con_errata(a, b, entre, dias_errata):
                     lista[j], lista[i] = _con_el_titulo_simple(fusionar(b, a), a, b), None
                     uniones += 1
@@ -373,7 +380,7 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
                 entre = abs((fa - fb).days) if fa and fb else None
                 identico = canon(d.get("titulo"), equivalentes).replace(" ", "") == canon(q.get("titulo"), equivalentes).replace(" ", "")
                 cerca = entre is None or entre <= (dias_identico if identico else dias)
-                if identico and not cerca and _solo_resenas_posterior(d, q, fa, fb):      # N0.11: la fecha de una reseña no es la de salida
+                if identico and not cerca and (_sin_dia_el_mismo_anio(d, q) or _solo_resenas_posterior(d, q, fa, fb)):      # N0.11: la fecha de una reseña no es la de salida
                     cerca = True
                 parecido = _mismo_titulo(d, q, umbral, entre, equivalentes)
                 mbids_distintos = d.get("mbid") and q.get("mbid") and d["mbid"] != q["mbid"]
