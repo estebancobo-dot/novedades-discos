@@ -1,7 +1,7 @@
 {
  "modo": "incremental",
  "inicio": "2026-12-24T23:22:47+00:00",
- "terminada": false,
+ "terminada": true,
  "fases": {
   "titulares": {
    "estado": "hecha",
@@ -14797,5 +14797,6 @@
  "renovada": "2026-12-25T04:37:59+00:00",
  "avisos": [
   "sellos: falló (código 1); no es crítica y la ejecución siguió"
- ]
+ ],
+ "fin": "2026-12-25T07:12:01+00:00"
 }
