@@ -8171,10 +8171,14 @@
    "codigo": 1
   },
   "informe": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-25T07:06:11+00:00",
-   "segundos": 0,
-   "estimado_seg": 5
+   "segundos": 5,
+   "estimado_seg": 5,
+   "fin": "2026-12-25T07:06:18+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 0.0,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
