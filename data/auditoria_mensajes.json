@@ -1,7 +1,7 @@
 {
  "cuenta": {
-  "datos": 154,
-  "fallo": 15,
+  "datos": 153,
+  "fallo": 16,
   "navegador": 32,
   "sin_prueba": 6,
   "rechazada": 1,
@@ -139,7 +139,7 @@
    "detalle": [
     "R26 · cobertura_campos: ok (datos)",
     "R26 · resenas_cobertura: fallo",
-    "R26 · resenas_por_mes: fallo",
+    "R26 · resenas_por_mes: ok (datos)",
     "R4 · sin_ep: ok (datos)"
    ]
   },
@@ -3610,10 +3610,10 @@
    "requisitos": [
     "P18"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "P18 · modelo_de_datos: ok (datos)",
-    "P18 · sellos_revisados: ok (datos)"
+    "P18 · sellos_revisados: aviso"
    ]
   },
   {
