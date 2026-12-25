@@ -17,15 +17,15 @@ Cada humo ha cazado algo: caché en otro formato, cortes a mitad, ListenBrainz s
 **Rojos que dejó (N9.668):** los ficheros crecen con el catálogo. Los índices llevan ahora las listas de fin de año como números de `nombres_listas`, sin los ceros, y `inicio.json` ya no arrastra el mes anterior: sus «Imprescindibles» van en `radar_discos`.
 Medido con esos datos: inicio.json 142 KB, años al 82 % de su tope, portada 2.818 KB de 2.900. **No subir los topes: quitar lo que se repite.**
 
-**Mensaje 577 (24-dic), N9.658:** los discos van en `data/discos/AAAA-MM.jsonl.gz` (`almacen.por_mes`); se leen con `candidatos_io.leer`, nunca abriendo `discos.json`. La primera carga con el código nuevo convierte el fichero único. No cargar 2024 si no lo pide.
+**Mensaje 577 (24-dic), N9.658:** los discos van en `data/discos/AAAA-MM.jsonl.gz` (`almacen.por_mes`); se leen con `candidatos_io.leer`, nunca abriendo `discos.json`. No cargar 2024 si no lo pide.
 
 **Mensaje 524 (23-dic):** no había modelo escrito. Ahora `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
 **Noche del 23 al 24-dic (mensaje 542: seguir solo hasta la mañana):** revisión línea a línea de la web (N9.635), una sola reserva de fotos para todas las pantallas (`02-portadas.js`), y el rediseño por página: género, sello, artista y ficha con la misma cabecera
 (foto, nombre y datos), semana y mes con flechas, buscador con artistas y sellos. Prueba `tests/e2e/huecos.cjs`: baja por las 18 pantallas a tres velocidades.
-**Mensaje 553 (24-dic):** colores y letra de los 4 estilos (N9.648; `docs/web.md`, «Aspecto»). Publicado a las 12:40 UTC y mirado en vivo. **Mensaje 556:** acabar lo que está a medias (sellos) y poner el tag `fase1-candidata` (N9.649).
+**Mensaje 553 (24-dic):** colores y letra de los 4 estilos (N9.648; `docs/web.md`, «Aspecto»). **Mensaje 556:** acabar lo que está a medias (sellos) y poner el tag `fase1-candidata` (N9.649).
 Trampa: las capturas de `aspecto` se renuevan sin nada más corriendo en la máquina.
 **Mensajes 545 y 546 (24-dic):** rehecho: navegación (N9.636), fotos al bajar mucho rato (N9.637), controles (N9.638), pestañas de disco y artista (N9.639) y Tidal (N9.640); explicado en `docs/web.md`, «Pantallas». Mi fallo: las pruebas medían
-tramos cortos; ahora `paseo.spec.cjs` pasea largo y `huecos.cjs` baja 20 s seguidos. **Publicado a las 06:39 UTC y comprobado en vivo**.
+tramos cortos; ahora `paseo.spec.cjs` pasea largo y `huecos.cjs` baja 20 s seguidos.
 **Mensaje 547 (24-dic):** disco, artista, listas de fin de año y sellos rehechos con las mismas piezas (N9.641 a N9.645), publicado y mirado en vivo. Mensajes 550 y 552: solo los años configurados; lo antiguo del artista, detrás de un botón (N9.647, para otra fase).
 
 **No subir nada a `portadas-2025` ni `portadas-2026` mientras copian**: su guardado final fallaría.

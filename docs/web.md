@@ -63,7 +63,7 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
    Lo vigila `tests/e2e/huecos.cjs`: 18 pantallas a 1.000, 3.000 y 9.000 px/s, en cada subida y en la web publicada. Sin la reserva, 75 % de huecos en un mes a 9.000 px/s; con ella, 0. También 20 s seguidos por Country entero, con las de Deezer: 41–69 % en el peor tramo antes, 0–8 ahora.
 3. Las tarjetas no se quitan al bajar. Hasta 400 imágenes se reutilizan entre pantallas.
 4. Mientras llega se ve el color medio (`tono`), solo si hay copia propia. En la segunda visita, las propias salen de la caché del móvil (`sw.js`, tope 3.000).
-5. Al recargar o volver desde otra web sigue en pantalla lo de antes hasta que la página nueva está en su sitio y con sus fotos (0,9 s como mucho): hoja `espera.css` con `blocking="render"`, que `sw.js` tarda en dar y el guion de `index.html` quita. Ocultar la página no sirve: deja un fotograma en blanco. Sin trabajador de la web sale la última pantalla guardada (`nd:foto`).
+5. Al recargar o volver desde otra web sigue en pantalla lo de antes hasta que la página nueva está en su sitio y con sus fotos (0,9 s como mucho): hoja `espera.css` con `blocking="render"`, que `sw.js` tarda en dar y el guion de `index.html` quita. `sw.js` guarda también las fotos de Cover Art Archive: sin eso, un solo disco sin copiar hacía esperar a toda la pantalla (136 ms en lugar de 900). Ocultar la página no sirve: deja un fotograma en blanco. Sin trabajador de la web sale la última pantalla guardada (`nd:foto`).
 
 ### Reglas de diseño que se siguen
 - Letra de 13 px o más; controles de 44 px con pantalla táctil, nunca menos de 24; contraste 4,5:1 en texto y 3:1 en bordes de campos (`--borde-campo`); foco visible de 2 px.

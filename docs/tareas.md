@@ -51,8 +51,8 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: tests/test_http.py: 8 hilos y 2.400 lecturas sin una petición de más; y la carga real sin fuentes perdidas
 37. **N9.667** · en curso — Year End Lists cambió su página el 24-dic y la carga leyó 0 discos (antes 14.679): el lector entiende la nueva y la vieja; falta releerla en una carga para que entren los discos que solo ella trae
    - Se comprueba: tests/test_lectores.py con las dos formas de la página; y tras la carga, la fuente vuelve a dar más de 14.000 discos y R58 está en verde
-38. **N9.668** · en curso — Los rojos que dejó la carga grande (25-dic, 2.300 discos más): ficheros por encima de su tope (inicio.json 170 KB, tope 150; los años al 91 %; la portada 3.051 KB, tope 2.900), con mala conexión las fotos de Cover Art Archive se pedían dos veces, un disco repetido («Progressives Rock Vol. I») y la ficha de cada artista se pedía dos veces a MusicBrainz
-   - Se comprueba: Tras una carga, R49, P43, X102 y X160 en verde, y «Publicar la web» sin ningún paso en rojo
+38. **N9.668** · en curso — Los rojos que dejó la carga grande (25-dic, 2.300 discos más): ficheros por encima de su tope (inicio.json 170 KB, tope 150; los años al 91 %; la portada 3.051 KB, tope 2.900), con mala conexión las fotos de Cover Art Archive se pedían dos veces, un disco repetido («Progressives Rock Vol. I»), la ficha de cada artista se pedía dos veces a MusicBrainz, la recarga esperaba 0,9 s a la foto de un disco nuevo aún sin copiar (Cover Art Archive) y 20 títulos con el sello pegado contaban como discos que faltan
+   - Se comprueba: Tras una carga, R49, P43, X102 y X160 en verde, y «Publicar la web» sin ningún paso en rojo (N9.74: la recarga en menos de 600 ms)
 
 ## 1. Fotos y rapidez en todas las pantallas (7)
 
