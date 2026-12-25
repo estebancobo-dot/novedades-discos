@@ -19,10 +19,11 @@ def _motivo_suspension(detalle: str) -> bool:
 
 
 def fuentes_activas_con_caida(estado: dict, fuentes: list[dict]) -> list[str]:
-    """Ids de fuentes activas cuyo estado guardado es «caida» (o su detalle habla de dominio suspendido/redirigido)."""
+    """Ids de fuentes activas cuyo dominio está suspendido, en venta o redirigido a otro. Que una web no conteste una noche no es eso (25-dic: Country
+    Standard Time tardó de más, volvió a las horas y nadie podía subir código): de eso avisa la validación («ha dejado de dar discos», «frescura»)."""
     activas = {f["id"] for f in fuentes if f.get("activa", True)}
     return sorted(i for i, v in (estado or {}).items()
-                  if i in activas and (v.get("estado") == "caida" or _motivo_suspension(v.get("detalle", ""))))
+                  if i in activas and _motivo_suspension(v.get("detalle", "")))
 
 
 def test_folkandtumble_esta_apagada_y_con_nota():
@@ -37,7 +38,8 @@ def test_la_prueba_detecta_una_fuente_activa_con_dominio_suspendido():
     estado = {"a": {"estado": "ok"}, "b": {"estado": "caida", "detalle": "dominio suspendido o aparcado (suspendedpage.cgi)"},
               "c": {"estado": "error", "detalle": "302 a suspendedpage.cgi"}}
     assert fuentes_activas_con_caida(estado, fuentes) == ["c"]          # b está apagada: no cuenta
-    assert fuentes_activas_con_caida({"a": {"estado": "caida"}}, fuentes) == ["a"]
+    assert fuentes_activas_con_caida({"a": {"estado": "caida", "detalle": "sin respuesta: a.com: dominio suspendido o aparcado (parked)"}}, fuentes) == ["a"]
+    assert fuentes_activas_con_caida({"a": {"estado": "caida", "detalle": "sin respuesta: a.com: ConnectTimeout"}}, fuentes) == []
 
 
 def test_estado_guardado_local_no_tiene_fuentes_activas_suspendidas():
