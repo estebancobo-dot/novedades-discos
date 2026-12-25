@@ -1297,6 +1297,8 @@ fuentes:
     texto: {enlaces: true}
     patrones:
       - '⟦[^⟧]*/artists/[^⟧]*⟧(?P<artista>[^\n⟦]+)\n⟦[^⟧]*/albums/[^⟧]*⟧(?P<titulo>[^\n⟦]+)'
+      # 25-dic-2026: la web cambió la página (el enlace del artista desapareció) y la carga leyó 0 discos de 14.679
+      - '⟦[^⟧]*/albums/[^⟧]*⟧\n(?P<artista>[^\n⟦]+)\n(?P<titulo>[^\n⟦]+)'
 
 - id: shfl
   nombre: Shfl – selección de músicos y críticos

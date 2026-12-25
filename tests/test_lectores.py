@@ -460,3 +460,17 @@ def test_toda_fuente_wp_rest_lleva_direccion_de_la_api_y_tope_de_paginas():
     fs = [f for f in cargar_yaml("data/fuentes.yaml")["fuentes"] if f.get("lector") == "wp_rest"]
     malas = [f["id"] for f in fs if "/wp-json/wp/v2/" not in f["urls"][0] or "paginacion" in f or not 1 <= f["wp_rest"].get("per_page", 100) <= 100 or not f["wp_rest"].get("max_paginas")]
     assert len(fs) >= 9 and not malas, malas
+
+
+def test_las_listas_de_fin_de_anio_se_leen_con_su_pagina_nueva_y_con_la_vieja():
+    """N9.667: el 24-dic-2026 yearendlists.com quitó el enlace del artista y la carga leyó 0 discos de 14.679."""
+    from scraper.lectores import _items_de_texto, html_a_texto
+    f = next(x for x in cargar_yaml("data/fuentes.yaml")["fuentes"] if x["id"] == "yearendlists")
+    cabecera = '<a href="/albums/the-mountain-1"><img alt="The Mountain - Gorillaz"/></a><p><a href="/list_publishers/u-1"><em>Under the Radar</em></a></p>'
+    nueva = "".join(f'<li value="{n}"><a class="entry-work" href="/albums/x-{n}">\n<div class="album-artist">{a}</div>\n<div class="album-title">{t}</div>\n</a>\n</li>'
+                    for n, (a, t) in enumerate([("Gorillaz", "The Mountain"), ("Ratboys", "Singin' to an Empty Chair")], 1))
+    vieja = '<p><a href="/artists/gorillaz-1">Gorillaz</a></p><p><a href="/albums/the-mountain-1">The Mountain</a></p>'
+    for pagina, esperado in ((nueva, [("Gorillaz", "The Mountain"), ("Ratboys", "Singin' to an Empty Chair")]), (vieja, [("Gorillaz", "The Mountain")])):
+        t = html_a_texto(f"<html><body>{cabecera}<ol>{pagina}</ol></body></html>", "https://www.yearendlists.com/2026/x", **f["detalle"]["texto"])
+        leidos = _items_de_texto(t, f["detalle"], f["id"], dt.date(2026, 12, 25))
+        assert [(i.artista, i.titulo) for i in leidos] == esperado
