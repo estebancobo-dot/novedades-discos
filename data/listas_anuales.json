@@ -12614,6 +12614,116 @@
    "familias": [
     "todas"
    ]
+  },
+  "rain or shine|darkest part of me": {
+   "artista": "Rain or Shine",
+   "titulo": "The Darkest Part of Me",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "cats in space|daytrip to narnia": {
+   "artista": "Cats in Space",
+   "titulo": "Daytrip to Narnia",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "devicious|reflections": {
+   "artista": "Devicious",
+   "titulo": "Reflections",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "lovekillers|s t": {
+   "artista": "Lovekillers",
+   "titulo": "S/T",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "tesla|shock": {
+   "artista": "Tesla",
+   "titulo": "Shock",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "buckcherry|warpaint": {
+   "artista": "Buckcherry",
+   "titulo": "Warpaint",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "rob thomas|chip tooth smile": {
+   "artista": "Rob Thomas",
+   "titulo": "Chip Tooth Smile",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "lava|water": {
+   "artista": "Lava",
+   "titulo": "Water",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "ole borud|outside the limit": {
+   "artista": "Ole Borud",
+   "titulo": "Outside the Limit",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "gin annie|100 proof": {
+   "artista": "Gin Annie",
+   "titulo": "100 Proof",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "burning rain|face the music": {
+   "artista": "Burning Rain",
+   "titulo": "Face the Music",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
   }
  },
  "2020": {
@@ -28447,10 +28557,12 @@
    "artista": "Armored Saint",
    "titulo": "Punching the Sky",
    "listas": [
-    "Decibel: Top 40 Albums of 2020"
+    "Decibel: Top 40 Albums of 2020",
+    "Heavy Harmonies – Best CDs of the year"
    ],
    "familias": [
-    "todas"
+    "todas",
+    "hardrock"
    ]
   },
   "of feather and bone|sulfuric disintegration": {
@@ -29301,6 +29413,126 @@
    ],
    "familias": [
     "country"
+   ]
+  },
+  "unleash the archers|abyss": {
+   "artista": "Unleash the Archers",
+   "titulo": "Abyss",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "dynazty|dark delight": {
+   "artista": "Dynazty",
+   "titulo": "The Dark Delight",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "struts|strange days": {
+   "artista": "The Struts",
+   "titulo": "Strange Days",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "stryper|even the devil believes": {
+   "artista": "Stryper",
+   "titulo": "Even the Devil Believes",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "house of lords|new world new eyes": {
+   "artista": "House of Lords",
+   "titulo": "New World New Eyes",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "gathering of kings|discovery": {
+   "artista": "Gathering of Kings",
+   "titulo": "Discovery",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "kim mitchell|big fantasize": {
+   "artista": "Kim Mitchell",
+   "titulo": "The Big Fantasize",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "pendragon|love over fear": {
+   "artista": "Pendragon",
+   "titulo": "Love Over Fear",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "jeff scott soto|wide awake": {
+   "artista": "Jeff Scott Soto",
+   "titulo": "Wide Awake",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "david reece|cacophony of souls": {
+   "artista": "David Reece",
+   "titulo": "Cacophony of Souls",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "girish and the chronicles|rock the highway": {
+   "artista": "Girish and the Chronicles",
+   "titulo": "Rock the Highway",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "storm force|age of fear": {
+   "artista": "Storm Force",
+   "titulo": "Age of Fear",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
    ]
   }
  },
@@ -38902,10 +39134,12 @@
    "artista": "Cheap Trick",
    "titulo": "In Another World",
    "listas": [
-    "Ultimate Classic Rock: Top 40 Rock Albums of 2021"
+    "Ultimate Classic Rock: Top 40 Rock Albums of 2021",
+    "Heavy Harmonies – Best CDs of the year"
    ],
    "familias": [
-    "todas"
+    "todas",
+    "hardrock"
    ]
   },
   "blackberry smoke|you hear georgia": {
@@ -38998,10 +39232,12 @@
    "artista": "Dirty Honey",
    "titulo": "Dirty Honey",
    "listas": [
-    "Ultimate Classic Rock: Top 40 Rock Albums of 2021"
+    "Ultimate Classic Rock: Top 40 Rock Albums of 2021",
+    "Heavy Harmonies – Best CDs of the year"
    ],
    "familias": [
-    "todas"
+    "todas",
+    "hardrock"
    ]
   },
   "darkness|motorheart": {
@@ -45548,6 +45784,156 @@
    ],
    "familias": [
     "country"
+   ]
+  },
+  "black diamonds|no tell hotel": {
+   "artista": "Black Diamonds",
+   "titulo": "No-Tell Hotel",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "buckcherry|hellbound": {
+   "artista": "Buckcherry",
+   "titulo": "Hellbound",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "doug brons|pull": {
+   "artista": "Doug Brons",
+   "titulo": "Pull",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "page 99|page 99": {
+   "artista": "Page 99",
+   "titulo": "Page 99",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "night flight orchestra|aeromantic ii": {
+   "artista": "The Night Flight Orchestra",
+   "titulo": "Aeromantic II",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "dirtbag republic|tear down your idols": {
+   "artista": "Dirtbag Republic",
+   "titulo": "Tear Down Your Idols",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "orden ogan|final days": {
+   "artista": "Orden Ogan",
+   "titulo": "Final Days",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "victory|gods of tomorrow": {
+   "artista": "Victory",
+   "titulo": "Gods of Tomorrow",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "land of gypsies|land of gypsies": {
+   "artista": "Land of Gypsies",
+   "titulo": "Land of Gypsies",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "wicked smile|wait for the night": {
+   "artista": "Wicked Smile",
+   "titulo": "Wait For the Night",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "electric guitars|freewheeler": {
+   "artista": "Electric Guitars",
+   "titulo": "Freewheeler",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "big city|testify x": {
+   "artista": "Big City",
+   "titulo": "Testify X",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "thy row|unchained": {
+   "artista": "Thy Row",
+   "titulo": "Unchained",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "crisix|pizza ep": {
+   "artista": "Crisix",
+   "titulo": "The Pizza EP",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "fuzzrd|near life experience": {
+   "artista": "FuZZrD",
+   "titulo": "Near Life Experience",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
    ]
   }
  },
@@ -62161,10 +62547,12 @@
    "artista": "Def Leppard",
    "titulo": "Diamond Star Halos",
    "listas": [
-    "Ultimate Classic Rock: Top 30 Rock Albums of 2022"
+    "Ultimate Classic Rock: Top 30 Rock Albums of 2022",
+    "Heavy Harmonies – Best CDs of the year"
    ],
    "familias": [
-    "todas"
+    "todas",
+    "hardrock"
    ]
   },
   "ann wilson|fierce bliss": {
@@ -64071,6 +64459,186 @@
    ],
    "familias": [
     "country"
+   ]
+  },
+  "amberian dawn|take a chance": {
+   "artista": "Amberian Dawn",
+   "titulo": "Take A Chance",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "crashdiet|automaton": {
+   "artista": "Crashdiet",
+   "titulo": "Automaton",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "lords of the trident|offering": {
+   "artista": "Lords of the Trident",
+   "titulo": "The Offering",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "kissin dynamite|not the end of the road": {
+   "artista": "Kissin' Dynamite",
+   "titulo": "Not the End of the Road",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "gunshine|st": {
+   "artista": "Gunshine",
+   "titulo": "ST",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "skid row|gangs all here": {
+   "artista": "Skid Row",
+   "titulo": "The Gang's All Here",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "cats in space|kickstart the sun": {
+   "artista": "Cats In Space",
+   "titulo": "Kickstart The Sun",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "poets of the fall|ghostlight": {
+   "artista": "Poets Of The Fall",
+   "titulo": "Ghostlight",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "leather boys|born and reborn in the 70s": {
+   "artista": "Leather Boys",
+   "titulo": "Born & Reborn in the 70's",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "wyld ryde|gasoline alley": {
+   "artista": "Wyld Ryde",
+   "titulo": "Gasoline Alley",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "midnight devils|never beg for it": {
+   "artista": "The Midnight Devils",
+   "titulo": "Never Beg For It",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "imperial circus dead decadence|mogari": {
+   "artista": "Imperial Circus Dead Decadence",
+   "titulo": "Mogari",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "santa cruz|return of the kings": {
+   "artista": "Santa Cruz",
+   "titulo": "The Return of the Kings",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "septik|marked for death": {
+   "artista": "Septik",
+   "titulo": "Marked For Death",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "iron kingdom|blood of creation": {
+   "artista": "Iron Kingdom",
+   "titulo": "The Blood of Creation",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "warrior soul|out on bail": {
+   "artista": "Warrior Soul",
+   "titulo": "Out On Bail",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "sometimes y|sometimes y": {
+   "artista": "Sometimes Y",
+   "titulo": "Sometimes Y",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "stabbing westward|chasing ghosts": {
+   "artista": "Stabbing Westward",
+   "titulo": "Chasing Ghosts",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
    ]
   }
  },
@@ -71673,11 +72241,13 @@
     "Jon Pareles: New York Times: Best Albums of 2023",
     "Loudwire: 25 Best Rock + Metal Albums of 2023",
     "Uncut: 75 Best Albums of 2023",
-    "Saving Country Music – Essential Albums"
+    "Saving Country Music – Essential Albums",
+    "Heavy Harmonies – Best CDs of the year"
    ],
    "familias": [
     "todas",
-    "country"
+    "country",
+    "hardrock"
    ]
   },
   "paul simon|seven psalms": {
@@ -74019,10 +74589,12 @@
     "Dork: Top 50 Albums of 2023",
     "NME: The Best Albums of 2023",
     "Revolver: 30 Best Albums of 2023",
-    "Loudwire: 25 Best Rock + Metal Albums of 2023"
+    "Loudwire: 25 Best Rock + Metal Albums of 2023",
+    "Heavy Harmonies – Best CDs of the year"
    ],
    "familias": [
-    "todas"
+    "todas",
+    "hardrock"
    ]
   },
   "gabriels|angels and queens": {
@@ -81254,10 +81826,12 @@
    "titulo": "Periphery V: Djent Is Not a Genre",
    "listas": [
     "Revolver: 30 Best Albums of 2023",
-    "Loudwire: 25 Best Rock + Metal Albums of 2023"
+    "Loudwire: 25 Best Rock + Metal Albums of 2023",
+    "Heavy Harmonies – Best CDs of the year"
    ],
    "familias": [
-    "todas"
+    "todas",
+    "hardrock"
    ]
   },
   "kim dracula|gradual decline in morale": {
@@ -82383,10 +82957,12 @@
    "artista": "Godsmack",
    "titulo": "Lighting Up the Sky",
    "listas": [
-    "Loudwire: 25 Best Rock + Metal Albums of 2023"
+    "Loudwire: 25 Best Rock + Metal Albums of 2023",
+    "Heavy Harmonies – Best CDs of the year"
    ],
    "familias": [
-    "todas"
+    "todas",
+    "hardrock"
    ]
   },
   "nita strauss|call of the void": {
@@ -83934,6 +84510,86 @@
    ],
    "familias": [
     "country"
+   ]
+  },
+  "beyond the black|beyond the black": {
+   "artista": "Beyond the Black",
+   "titulo": "Beyond the Black",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "dominum|hey living people": {
+   "artista": "Dominum",
+   "titulo": "Hey Living People",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "ayron jones|chronicles of the kid": {
+   "artista": "Ayron Jones",
+   "titulo": "Chronicles Of The Kid",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "extreme|six": {
+   "artista": "Extreme",
+   "titulo": "Six",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "dokken|heaven comes down": {
+   "artista": "Dokken",
+   "titulo": "Heaven Comes Down",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "old gods of asgard|rebirth greatest hits": {
+   "artista": "Old Gods Of Asgard",
+   "titulo": "Rebirth: Greatest Hits",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "moon safari|himlabacken vol 2": {
+   "artista": "Moon Safari",
+   "titulo": "Himlabacken Vol. 2",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "einar solberg|16": {
+   "artista": "Einar Solberg",
+   "titulo": "16",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
    ]
   }
  },
@@ -100657,10 +101313,12 @@
    "artista": "Sebastian Bach",
    "titulo": "Child Within the Man",
    "listas": [
-    "Ultimate Classic Rock: Top 25 Rock Albums of 2024"
+    "Ultimate Classic Rock: Top 25 Rock Albums of 2024",
+    "Heavy Harmonies – Best CDs of the year"
    ],
    "familias": [
-    "todas"
+    "todas",
+    "hardrock"
    ]
   },
   "melvins|tarantula heart": {
@@ -102493,10 +103151,12 @@
    "artista": "Unleash the Archers",
    "titulo": "Phantoma",
    "listas": [
-    "Loudwire: The 51 Best Rock + Metal Albums of 2024"
+    "Loudwire: The 51 Best Rock + Metal Albums of 2024",
+    "Heavy Harmonies – Best CDs of the year"
    ],
    "familias": [
-    "todas"
+    "todas",
+    "hardrock"
    ]
   },
   "marty friedman|drama": {
@@ -104239,6 +104899,156 @@
    ],
    "familias": [
     "country"
+   ]
+  },
+  "danger zone|shut up": {
+   "artista": "Danger Zone",
+   "titulo": "Shut Up",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "onlap|waves": {
+   "artista": "Onlap",
+   "titulo": "Waves",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "takida|agony flame": {
+   "artista": "Takida",
+   "titulo": "The Agony Flame",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "palace|reckless heart": {
+   "artista": "Palace",
+   "titulo": "Reckless Heart",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "nightblaze|self titled": {
+   "artista": "Nightblaze",
+   "titulo": "Self-Titled",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "adecence|postalgia": {
+   "artista": "Adecence",
+   "titulo": "Postalgia",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "kissin dynamite|back with a bang": {
+   "artista": "Kissin' Dynamite",
+   "titulo": "Back With a Bang",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "king zebra|between the shadows": {
+   "artista": "King Zebra",
+   "titulo": "Between the Shadows",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "royal republic|lovecop": {
+   "artista": "Royal Republic",
+   "titulo": "LoveCop",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "effect|self titled": {
+   "artista": "The Effect",
+   "titulo": "Self-Titled",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "accept|humanoid": {
+   "artista": "Accept",
+   "titulo": "Humanoid",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "mercury riots|in solstice": {
+   "artista": "The Mercury Riots",
+   "titulo": "In Solstice",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "treatment|wake up the neighbourhood": {
+   "artista": "The Treatment",
+   "titulo": "Wake Up The Neighbourhood",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "fans of the dark|video": {
+   "artista": "Fans of the Dark",
+   "titulo": "Video",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "saxon|hell fire and damnation": {
+   "artista": "Saxon",
+   "titulo": "Hell, Fire and Damnation",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
    ]
   }
  },
@@ -118101,7 +118911,8 @@
     "AllMusic: Best Albums of 2025",
     "Dork: Albums of the Year 2025",
     "Loudwire: The 51 Best Rock + Metal Albums of 2025",
-    "Classic Rock (Louder) – 50 best rock albums"
+    "Classic Rock (Louder) – 50 best rock albums",
+    "Heavy Harmonies – Best CDs of the year"
    ],
    "familias": [
     "todas",
@@ -124031,10 +124842,12 @@
    "artista": "Dorothy",
    "titulo": "The Way",
    "listas": [
-    "Loudwire: The 51 Best Rock + Metal Albums of 2025"
+    "Loudwire: The 51 Best Rock + Metal Albums of 2025",
+    "Heavy Harmonies – Best CDs of the year"
    ],
    "familias": [
-    "todas"
+    "todas",
+    "hardrock"
    ]
   },
   "warbringer|wrath and ruin": {
@@ -128634,7 +129447,8 @@
    "artista": "Gotthard",
    "titulo": "Stereo Crush",
    "listas": [
-    "Rush On Rock – The best melodic rock albums"
+    "Rush On Rock – The best melodic rock albums",
+    "Heavy Harmonies – Best CDs of the year"
    ],
    "familias": [
     "hardrock"
@@ -128647,7 +129461,8 @@
    "artista": "W.E.T.",
    "titulo": "Apex",
    "listas": [
-    "Rush On Rock – The best melodic rock albums"
+    "Rush On Rock – The best melodic rock albums",
+    "Heavy Harmonies – Best CDs of the year"
    ],
    "familias": [
     "hardrock"
@@ -129526,6 +130341,156 @@
    ],
    "familias": [
     "country"
+   ]
+  },
+  "andy and the rockets|casino": {
+   "artista": "Andy and the Rockets",
+   "titulo": "Casino",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "darktribe|forgotten reveries": {
+   "artista": "Darktribe",
+   "titulo": "Forgotten Reveries",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "nicklas sonne|electric dreams": {
+   "artista": "Nicklas Sonne",
+   "titulo": "Electric Dreams",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "dynazty|game of faces": {
+   "artista": "Dynazty",
+   "titulo": "Game of Faces",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "rob moratti|sovereign": {
+   "artista": "Rob Moratti",
+   "titulo": "Sovereign",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "battle beast|steelbound": {
+   "artista": "Battle Beast",
+   "titulo": "Steelbound",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "streetlight|night vision": {
+   "artista": "Streetlight",
+   "titulo": "Night Vision",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "amorphis|borderland": {
+   "artista": "Amorphis",
+   "titulo": "Borderland",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "midnite city|bite the bullet": {
+   "artista": "Midnite City",
+   "titulo": "Bite the Bullet",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "aerosmith and yungblud|one more time": {
+   "artista": "Aerosmith and Yungblud",
+   "titulo": "One More Time",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "mammoth wvh|end": {
+   "artista": "Mammoth WVH",
+   "titulo": "The End",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "thundermother|dirty and divine": {
+   "artista": "Thundermother",
+   "titulo": "Dirty and Divine",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "ray of light|salute": {
+   "artista": "Ray of Light",
+   "titulo": "Salute",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "perfect plan|heart of a lion": {
+   "artista": "Perfect Plan",
+   "titulo": "Heart of a Lion",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
+   ]
+  },
+  "treat|wild card": {
+   "artista": "Treat",
+   "titulo": "The Wild Card",
+   "listas": [
+    "Heavy Harmonies – Best CDs of the year"
+   ],
+   "familias": [
+    "hardrock"
    ]
   }
  },
