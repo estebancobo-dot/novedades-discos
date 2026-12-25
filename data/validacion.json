@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-25T07:19:09+00:00",
+ "fecha": "2026-12-25T09:09:02+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -313,7 +313,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 30
+   "rojo_seguidas": 31
   },
   "R27": {
    "estado": "ok",
@@ -1715,7 +1715,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion",
-   "rojo_seguidas": 2
+   "rojo_seguidas": 3
   },
   "P40": {
    "estado": "ok",
@@ -2765,7 +2765,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "web",
-   "rojo_seguidas": 1
+   "rojo_seguidas": 2
   },
   "X103": {
    "estado": "ok",
@@ -3146,7 +3146,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "web",
-   "rojo_seguidas": 1
+   "rojo_seguidas": 2
   },
   "X161": {
    "estado": "ok",
@@ -3208,7 +3208,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "consolidar",
-   "rojo_seguidas": 2
+   "rojo_seguidas": 3
   },
   "R50": {
    "estado": "ok",
@@ -3249,7 +3249,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "recoger",
-   "rojo_seguidas": 3
+   "rojo_seguidas": 4
   },
   "R53": {
    "estado": "aviso",
@@ -4535,16 +4535,16 @@
    "valor": 65.8,
    "detalle": "15252 de 23167 reseñas con frase; 100 empiezan a medias",
    "ejemplos": [
-    "None: primarily known for his involvement with à;Grumh…-has been q",
-    "None: the band and the man – are one of the legendary names for my",
-    "None: claire rousay’s “on holding” pairs dusty piano with field re",
-    "None: he year was 2008. The place is Gelsenkirchen, Germany. Four ",
+    "None: shame thrive when they can be versatile. They can write a cl",
+    "None: are one of the most politically outspoken punk bands today. ",
+    "None: no floor by more eaze & claire rousay Longtime collaborators",
     "None: there can’t be many music fans out there who haven’t heard o",
-    "None: ’ Dreadful Wind & Rain – Shaving a Dead Man This vividly rei",
+    "None: late night drive home are a distinctly and self-consciously ",
+    "None: album review The Lovely Basement Lowlands Precious Recording",
+    "None: 'Tis the season. No, not the holidays. 'Tis the season for d",
     "None: that’s Matthew Murphy, Tord Øverland Knudsen, and Dan Haggis",
-    "None: folk music’s errant prince — returns with Gallants, his eigh",
-    "None: have been on an upwards trajectory their entire career, with",
-    "None: mgk’s newest jump in genre takes him to heartland-pop earnes"
+    "None: spill tab Exists in Extremes on ANGIE",
+    "None: first thoughts José González is a Swedish indie-folk singer "
    ]
   },
   "canciones": {
@@ -4996,17 +4996,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 91,
-   "detalle": "Lighthouse móvil 91 (mínimo 90) · 2026-12-25 · LCP 3.5 s · bloqueo 50 ms · 1030 elementos",
+   "valor": 94,
+   "detalle": "Lighthouse móvil 94 (mínimo 90) · 2026-12-25 · LCP 3.0 s · bloqueo 10 ms · 1043 elementos",
    "ejemplos": [
     "fecha: 2026-12-25",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 3.5 s",
-    "tbt: 50 ms",
+    "lcp: 3.0 s",
+    "tbt: 10 ms",
     "cls: 0",
     "fcp: 1.0 s",
-    "elementos: 1030",
-    "peso: Total size was 826 KiB"
+    "elementos: 1043",
+    "peso: Total size was 1,363 KiB"
    ]
   },
   "web_publicada": {
@@ -5113,7 +5113,7 @@
   },
   "estudio_repetible": {
    "estado": "ok",
-   "valor": 26,
+   "valor": 27,
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },

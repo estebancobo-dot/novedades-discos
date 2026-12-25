@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-25 09:02 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-25T07:19:09+00:00.
+Escrito solo el 2026-12-25 09:09 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-25T09:09:02+00:00.
 
 ## Cuánto está hecho
 
@@ -37,12 +37,12 @@ Escrito solo el 2026-12-25 09:02 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 30 validaciones seguidas en rojo)
-- 🔴 P43: Ningún fichero de la web se acerca a su tope de tamaño sin avisar: aviso al 70 % y fallo al 90 % — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
-- 🔴 X102: La carga de la portada respeta el presupuesto de data/presupuesto_rendimiento (peso y número de peticiones) — **sin tarea que lo arregle**
-- 🔴 X160: N9.102-4.9: la primera pantalla baja un inicio de ≤ 150 KB comprimidos (las últimas semanas y lo próximo); el resto de la ventana de inicio llega después, en silencio, de inicio_resto — **sin tarea que lo arregle**
-- 🔴 R49: Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz) ni pares de títulos casi iguales sin unir — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
-- 🔴 R58: Los discos de las listas de lo mejor de 2025 en adelante están en la web aunque sean de otro género; fuera solo quedan los apartados por una regla (EP, reedición, otro idioma, otro año) — **sin tarea que lo arregle** (lleva 3 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 31 validaciones seguidas en rojo)
+- 🔴 P43: Ningún fichero de la web se acerca a su tope de tamaño sin avisar: aviso al 70 % y fallo al 90 % — **sin tarea que lo arregle** (lleva 3 validaciones seguidas en rojo)
+- 🔴 X102: La carga de la portada respeta el presupuesto de data/presupuesto_rendimiento (peso y número de peticiones) — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
+- 🔴 X160: N9.102-4.9: la primera pantalla baja un inicio de ≤ 150 KB comprimidos (las últimas semanas y lo próximo); el resto de la ventana de inicio llega después, en silencio, de inicio_resto — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
+- 🔴 R49: Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz) ni pares de títulos casi iguales sin unir — **sin tarea que lo arregle** (lleva 3 validaciones seguidas en rojo)
+- 🔴 R58: Los discos de las listas de lo mejor de 2025 en adelante están en la web aunque sean de otro género; fuera solo quedan los apartados por una regla (EP, reedición, otro idioma, otro año) — **sin tarea que lo arregle** (lleva 4 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
