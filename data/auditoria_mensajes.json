@@ -1,12 +1,12 @@
 {
  "cuenta": {
   "datos": 154,
-  "fallo": 8,
-  "navegador": 31,
+  "fallo": 15,
+  "navegador": 32,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
-  "pendiente": 40
+  "pendiente": 50
  },
  "peticiones": [
   {
@@ -516,10 +516,10 @@
     "P9",
     "R37"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "R37 · ejecucion_sin_parar: ok (datos)"
+    "R37 · ejecucion_sin_parar: aviso"
    ]
   },
   {
@@ -630,9 +630,9 @@
     "R31",
     "R33"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: ok (datos)",
+    "R37 · ejecucion_sin_parar: aviso",
     "R31 · web_publicada: ok (datos)",
     "R33 · estudio_repetible: ok (datos)"
    ]
@@ -651,9 +651,9 @@
     "R33",
     "R36"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: ok (datos)",
+    "R37 · ejecucion_sin_parar: aviso",
     "R38 · modulos_con_prueba: ok (datos)",
     "R39 · rendimiento_movil: ok (datos)",
     "R12 · llm_sin_pago: ok (datos)",
@@ -706,10 +706,10 @@
     "P9",
     "R37"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "R37 · ejecucion_sin_parar: ok (datos)"
+    "R37 · ejecucion_sin_parar: aviso"
    ]
   },
   {
@@ -853,7 +853,7 @@
     "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)",
-    "R37 · ejecucion_sin_parar: ok (datos)",
+    "R37 · ejecucion_sin_parar: aviso",
     "K1 · capturas_al_dia: ok (datos)"
    ]
   },
@@ -2703,10 +2703,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.481"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -2896,10 +2895,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.481"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3283,10 +3281,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.562"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -3920,10 +3917,9 @@
    "requisitos": [
     "R37"
    ],
-   "nivel": "pendiente",
+   "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: ok (datos)",
-    "faltan N9.644, N9.649"
+    "R37 · ejecucion_sin_parar: aviso"
    ]
   },
   {
@@ -3934,10 +3930,9 @@
    "requisitos": [
     "R37"
    ],
-   "nivel": "pendiente",
+   "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: ok (datos)",
-    "faltan N9.644, N9.649, N0.27, N9.596"
+    "R37 · ejecucion_sin_parar: aviso"
    ]
   },
   {
@@ -3949,11 +3944,289 @@
     "X87",
     "X270"
    ],
-   "nivel": "pendiente",
+   "nivel": "navegador",
    "detalle": [
     "X87 · web:X87: pasa en el navegador",
-    "X270 · web:X270: pasa en el navegador",
-    "faltan N9.650"
+    "X270 · web:X270: pasa en el navegador"
+   ]
+  },
+  {
+   "id": "Q267",
+   "mensaje": 561,
+   "tambien": [],
+   "pide": "Volver a activar la actualización automática de datos cuando acabe la última carga",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "datos",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)"
+   ]
+  },
+  {
+   "id": "Q268",
+   "mensaje": 562,
+   "tambien": [],
+   "pide": "Análisis a bajo nivel del ciclo de datos, fichero a fichero: arquitectura general y fase de recogida, con fuentes, cachés, volcados, saltar fases, tramo de fechas y alternativas, antes de seguir con las otras fases",
+   "requisitos": [
+    "P10",
+    "P9"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "P9 · peticiones_registradas: ok (datos)",
+    "faltan N9.651, N9.652, N9.653, N9.654, N9.655, N9.656"
+   ]
+  },
+  {
+   "id": "Q269",
+   "mensaje": 563,
+   "tambien": [],
+   "pide": "Revisar ya la recogida por completo, cambiar o analizar lo que haga falta y hacer pruebas para ver qué es lo mejor, sin interrumpir ni romper lo que hay; también la parte común (pipeline, CI, workflows) que le toque",
+   "requisitos": [
+    "P10",
+    "P9"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "P9 · peticiones_registradas: ok (datos)",
+    "faltan N9.652, N9.653, N9.654, N9.655, N9.656"
+   ]
+  },
+  {
+   "id": "Q270",
+   "mensaje": 564,
+   "tambien": [],
+   "pide": "Saber si las alternativas de la recogida se conocen y si se han probado; probar las que puedan mejorar algo (volcado entero, GLiNER2, Scrapy, Splink) y dar los números",
+   "requisitos": [
+    "P10",
+    "P9"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "P9 · peticiones_registradas: ok (datos)",
+    "faltan N9.653, N9.656"
+   ]
+  },
+  {
+   "id": "Q271",
+   "mensaje": 565,
+   "tambien": [],
+   "pide": "Otras fuentes de álbumes y artistas para la recogida, y saber si las reseñas entran en esta fase",
+   "requisitos": [
+    "P10",
+    "P9"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "P9 · peticiones_registradas: ok (datos)",
+    "faltan N0.27, N9.572"
+   ]
+  },
+  {
+   "id": "Q272",
+   "mensaje": 572,
+   "tambien": [],
+   "pide": "Que la recogida esté analizada línea a línea (código, pruebas, configuración y workflows), que se miren todas las alternativas (servicios, APIs, copias completas, librerías, modelos de IA) y que se busquen webs de cada estilo y de cada subgénero",
+   "requisitos": [
+    "P10",
+    "P9"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "P9 · peticiones_registradas: ok (datos)",
+    "faltan N9.657, N0.27"
+   ]
+  },
+  {
+   "id": "Q273",
+   "mensaje": 573,
+   "tambien": [],
+   "pide": "Volver a leer Maximum Volume Music (da permiso); respuesta clara a si se ha leído cada línea de cada fichero, si se han mirado todas las alternativas y si se han buscado webs de cada estilo y subgénero",
+   "requisitos": [
+    "P10",
+    "P9"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "P9 · peticiones_registradas: ok (datos)",
+    "faltan N9.657, N0.27"
+   ]
+  },
+  {
+   "id": "Q274",
+   "mensaje": 577,
+   "tambien": [],
+   "pide": "Si las portadas van en la recogida y que salgan las que faltan y en HD; que el sistema admita otro año entero (2024) sin cargarlo aún; más velocidad y aguante en la recogida; más fuentes, en general y por género y subgénero",
+   "requisitos": [
+    "P10",
+    "P9"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "P9 · peticiones_registradas: ok (datos)",
+    "faltan N9.658, N9.596, N9.657"
+   ]
+  },
+  {
+   "id": "Q275",
+   "mensaje": 583,
+   "tambien": [],
+   "pide": "Comprobar que la recogida no es código propio reinventado: probar de verdad las herramientas que existen, partiendo de cero si hace falta, y poder comprobarlo sin fiarse de mi palabra",
+   "requisitos": [
+    "P10",
+    "P9"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "P9 · peticiones_registradas: ok (datos)",
+    "faltan N9.659"
+   ]
+  },
+  {
+   "id": "Q276",
+   "mensaje": 587,
+   "tambien": [],
+   "pide": "Volver a probar la copia completa de Discogs y saber qué falló; que cada fallo se investigue y se arregle en vez de olvidarse",
+   "requisitos": [
+    "P44",
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P44 · apagados_revisados: ok (datos)",
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.660"
+   ]
+  },
+  {
+   "id": "Q277",
+   "mensaje": 588,
+   "tambien": [],
+   "pide": "Valorar de verdad el resto de servicios y webs descartados, viendo el motivo real de cada fallo",
+   "requisitos": [
+    "P44",
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P44 · apagados_revisados: ok (datos)",
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.661"
+   ]
+  },
+  {
+   "id": "Q278",
+   "mensaje": 590,
+   "tambien": [],
+   "pide": "Dar una visita más a las 26 revistas que bloquearon y ver qué ocurre (autorizado)",
+   "requisitos": [
+    "P44",
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P44 · apagados_revisados: ok (datos)",
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.661"
+   ]
+  },
+  {
+   "id": "Q279",
+   "mensaje": 591,
+   "tambien": [],
+   "pide": "No usar la copia mensual de Discogs si no es automática; lo nuevo solo se pone si va igual o mejor que lo de antes",
+   "requisitos": [
+    "P44",
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P44 · apagados_revisados: ok (datos)",
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.659, N9.660"
+   ]
+  },
+  {
+   "id": "Q280",
+   "mensaje": 594,
+   "tambien": [],
+   "pide": "Acabar ya la fase de recogida: fallos, mejoras y configuración",
+   "requisitos": [
+    "P44",
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P44 · apagados_revisados: ok (datos)",
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.651, N9.657"
+   ]
+  },
+  {
+   "id": "Q281",
+   "mensaje": 595,
+   "tambien": [],
+   "pide": "Un botón en la ficha del álbum que copie de un toque el artista y el álbum",
+   "requisitos": [
+    "R32"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "R32 · web:mi_lista: pasa en el navegador",
+    "R32 · web:calendario: pasa en el navegador",
+    "faltan N9.662"
+   ]
+  },
+  {
+   "id": "Q282",
+   "mensaje": 597,
+   "tambien": [],
+   "pide": "En «Lo mejor», nada de parpadeos al cambiar de género, año o listas; y el botón de copiar, siempre pegado al título",
+   "requisitos": [
+    "R32"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "R32 · web:mi_lista: pasa en el navegador",
+    "R32 · web:calendario: pasa en el navegador",
+    "faltan N9.664"
+   ]
+  },
+  {
+   "id": "Q283",
+   "mensaje": 597,
+   "tambien": [],
+   "pide": "El género elegido queda centrado en su fila, se toque donde se toque",
+   "requisitos": [
+    "R32"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "R32 · web:mi_lista: pasa en el navegador",
+    "R32 · web:calendario: pasa en el navegador",
+    "faltan N9.664"
+   ]
+  },
+  {
+   "id": "Q284",
+   "mensaje": 597,
+   "tambien": [],
+   "pide": "Un disco que sale en una lista de lo mejor del año y no tenemos se añade solo al catálogo",
+   "requisitos": [
+    "R58"
+   ],
+   "nivel": "fallo",
+   "detalle": [
+    "R58 · discos_de_las_listas: fallo"
    ]
   }
  ]

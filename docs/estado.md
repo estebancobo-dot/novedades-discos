@@ -1,13 +1,13 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-25 04:32 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-24T15:30:17+00:00.
+Escrito solo el 2026-12-25 04:35 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-25T04:35:26+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 343 de 356 en verde (**96 %**) · 🟡 aviso 7 · 🔴 fallo 1 · ⚫ sin comprobar 5
-- **Tus peticiones del chat**: 185 de 265 cumplidas (**70 %**); 54 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Requisitos**: 343 de 358 en verde (**96 %**) · 🟡 aviso 8 · 🔴 fallo 2 · ⚫ sin comprobar 5
+- **Tus peticiones del chat**: 186 de 283 cumplidas (**66 %**); 71 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 - **Tareas cerradas**: 677 hechas · 637 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
 
@@ -39,7 +39,8 @@ Escrito solo el 2026-12-25 04:32 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 27 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 28 validaciones seguidas en rojo)
+- 🔴 R58: Los discos de las listas de lo mejor de 2025 en adelante están en la web aunque sean de otro género; fuera solo quedan los apartados por una regla (EP, reedición, otro idioma, otro año) — **sin tarea que lo arregle**
 
 ## Fuentes de artistas
 
@@ -57,12 +58,16 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q015 (mensaje 1): Informe: discos por familia y subgénero, % con subgénero, % en Bandcamp, solo en una fuente, comparación con AOTY — falta M1
 - Q016 (mensaje 1): Plan corto antes de programar y un commit por fase — falta R34
 - Q027 (mensaje 13): Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14) — falta R46
+- Q034 (mensaje 25): Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) — falta R37
 - Q038 (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) — falta P4
+- Q041 (mensaje 42): Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? — falta R37
+- Q042 (mensaje 43): Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar — falta R37
 - Q043 (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? — falta P4
+- Q045 (mensaje 49): Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible — falta R37
 - Q046 (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) — falta P4
 - Q051 (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden — falta R44
 - Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta P4
-- Q053 (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada — falta P4
+- Q053 (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada — falta P4, R37
 - Q061 (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82) — falta R44
 - Q068 (mensaje 85): Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados — falta R47
 - Q070 (mensaje 85): Cómo se decidieron los géneros y subgéneros — falta R46
@@ -73,10 +78,8 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q166 (mensaje 335): La web nueva: ¿está terminada y en main? Siguen tardando las imágenes en listados, ficha (álbumes similares), artistas, y al recargar sigue el parpadeo — falta N9.104
 - Q170 (mensaje 362): En móvil la web sigue mal: el listado tarda con scroll rápido y las portadas tardan en cargar; los álbumes similares salen tarde, lentos y pequeños; la foto redonda del artista y la discografía salen muy pequeñas; hay parpadeo y la navegación no es fluida — falta N9.120
 - Q172 (mensaje 374): Que la web cargue rápido y navegue fluida: imágenes lentas en cualquier página, recarga mala; saber si lo hecho ya está subido — falta N9.120
-- Q179 (mensaje 423): Que copiar a la web las portadas de fuera y crear las miniaturas sea automático, sin tener que pedírselo — falta N9.481
 - Q190 (mensaje 436): Que aguante años de artistas, álbumes e información y entidades nuevas, en velocidad, búsqueda y cargas — falta N9.324, N9.327
 - Q191 (mensaje 437): Con 20 años de discos: filtrar 2014 por género y ordenarlo, un listado de sellos y una búsqueda como la de Spotify o Tidal — falta N9.492
-- Q193 (mensaje 439): La portada parpadea y no carga al bajar; todas las imágenes van lentas; navegación mala y lenta — falta N9.481
 - Q208 (mensaje 460): Revisar los pantallazos y las webs accesibles y resolver el tema de las imágenes al completo, de una vez — falta N9.503
 - Q211 (mensaje 464): Revisar código, pantallas propias, webs accesibles y pantallazos, mezclarlo todo y cerrar la carga de imágenes. Su móvil: Google Pixel 9a, Chrome o Brave, 5G o WiFi — falta N9.503
 - Q215 (mensaje 469): Nada a medias: si GitHub no puede guardar todos los ficheros al crecer, buscar otra solución — falta N9.503, N9.492
@@ -84,7 +87,6 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q217 (mensaje 476): Sí a la copia completa; qué queda para cerrar las imágenes, si se usa lo más moderno o algo hecho a mano, si se puede acelerar y si se han mirado todas las alternativas — falta N9.503
 - Q218 (mensaje 477): Lanzar en paralelo todas las tareas del bloque de imágenes, si se puede — falta N9.503
 - Q220 (mensaje 479): No trabajar en más años que los del catálogo: no lo ha pedido — falta N9.503
-- Q222 (mensaje 484): Quitar la actualización diaria hasta que la aplicación esté completa y terminada — falta N9.562
 - Q224 (mensaje 488): Saber si es cierto lo de las tareas descartadas y repetidas (487: cómo se llegó a esa conclusión) — falta N9.101
 - Q225 (mensaje 489): Dejar la base de datos para más adelante, seguir en paralelo con las tareas que toquen y saber el estado: workflows, logs por revisar, ramas y qué hay en la web — falta N9.101
 - Q231 (mensaje 505): Que un año futuro (2027) avise pero no impida publicar la web; los años ya llegados siguen parando. Y saber por qué no se cargan más portadas — falta N9.503
@@ -104,9 +106,25 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q257 (mensaje 544): Usar frameworks que ya existen en lugar de código propio, y hacerlo todo de cero si hace falta; y que se le conteste cuando escribe — falta N9.635
 - Q260 (mensaje 547): Rehacer a fondo las páginas de disco y de artista (Grateful Dead); explicar estilos, claro y oscuro, campos opcionales y pestañas; qué enseña cada vista; listas de fin de año por género y crítico; y sellos con logotipo y más datos — falta N9.644
 - Q262 (mensaje 552): En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin cargar por defecto; hacerlo bien en otra fase — falta N9.647
-- Q264 (mensaje 556): Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web — falta N9.644, N9.649
-- Q265 (mensaje 558): Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se pueda — falta N9.644, N9.649, N0.27, N9.596
-- Q266 (mensaje 559): Que al recargar la página quede igual: en la de un disco se pierden las flechas — falta N9.650
+- Q264 (mensaje 556): Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web — falta R37, N9.644, N9.649
+- Q265 (mensaje 558): Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se pueda — falta R37, N9.644, N9.649, N0.27, N9.596
+- Q268 (mensaje 562): Análisis a bajo nivel del ciclo de datos, fichero a fichero: arquitectura general y fase de recogida, con fuentes, cachés, volcados, saltar fases, tramo de fechas y alternativas, antes de seguir con las otras fases — falta N9.651, N9.652, N9.653, N9.654, N9.655, N9.656
+- Q269 (mensaje 563): Revisar ya la recogida por completo, cambiar o analizar lo que haga falta y hacer pruebas para ver qué es lo mejor, sin interrumpir ni romper lo que hay; también la parte común (pipeline, CI, workflows) que le toque — falta N9.652, N9.653, N9.654, N9.655, N9.656
+- Q270 (mensaje 564): Saber si las alternativas de la recogida se conocen y si se han probado; probar las que puedan mejorar algo (volcado entero, GLiNER2, Scrapy, Splink) y dar los números — falta N9.653, N9.656
+- Q271 (mensaje 565): Otras fuentes de álbumes y artistas para la recogida, y saber si las reseñas entran en esta fase — falta N0.27, N9.572
+- Q272 (mensaje 572): Que la recogida esté analizada línea a línea (código, pruebas, configuración y workflows), que se miren todas las alternativas (servicios, APIs, copias completas, librerías, modelos de IA) y que se busquen webs de cada estilo y de cada subgénero — falta N9.657, N0.27
+- Q273 (mensaje 573): Volver a leer Maximum Volume Music (da permiso); respuesta clara a si se ha leído cada línea de cada fichero, si se han mirado todas las alternativas y si se han buscado webs de cada estilo y subgénero — falta N9.657, N0.27
+- Q274 (mensaje 577): Si las portadas van en la recogida y que salgan las que faltan y en HD; que el sistema admita otro año entero (2024) sin cargarlo aún; más velocidad y aguante en la recogida; más fuentes, en general y por género y subgénero — falta N9.658, N9.596, N9.657
+- Q275 (mensaje 583): Comprobar que la recogida no es código propio reinventado: probar de verdad las herramientas que existen, partiendo de cero si hace falta, y poder comprobarlo sin fiarse de mi palabra — falta N9.659
+- Q276 (mensaje 587): Volver a probar la copia completa de Discogs y saber qué falló; que cada fallo se investigue y se arregle en vez de olvidarse — falta N9.660
+- Q277 (mensaje 588): Valorar de verdad el resto de servicios y webs descartados, viendo el motivo real de cada fallo — falta N9.661
+- Q278 (mensaje 590): Dar una visita más a las 26 revistas que bloquearon y ver qué ocurre (autorizado) — falta N9.661
+- Q279 (mensaje 591): No usar la copia mensual de Discogs si no es automática; lo nuevo solo se pone si va igual o mejor que lo de antes — falta N9.659, N9.660
+- Q280 (mensaje 594): Acabar ya la fase de recogida: fallos, mejoras y configuración — falta N9.651, N9.657
+- Q281 (mensaje 595): Un botón en la ficha del álbum que copie de un toque el artista y el álbum — falta N9.662
+- Q282 (mensaje 597): En «Lo mejor», nada de parpadeos al cambiar de género, año o listas; y el botón de copiar, siempre pegado al título — falta N9.664
+- Q283 (mensaje 597): El género elegido queda centrado en su fila, se toque donde se toque — falta N9.664
+- Q284 (mensaje 597): Un disco que sale en una lista de lo mejor del año y no tenemos se añade solo al catálogo — falta R58, N9.665
 
 ## Lo que Claude descartó sin preguntarte
 

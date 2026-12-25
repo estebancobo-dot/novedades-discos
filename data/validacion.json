@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-24T15:30:17+00:00",
+ "fecha": "2026-12-25T04:35:26+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -15,7 +15,8 @@
   },
   "descubrimiento": {
    "ok": 4,
-   "aviso": 1
+   "aviso": 1,
+   "fallo": 1
   },
   "estudio": {
    "ok": 1
@@ -33,7 +34,7 @@
   "procesos": {
    "ok": 18,
    "sin_comprobar": 2,
-   "aviso": 3
+   "aviso": 4
   },
   "publicacion": {
    "ok": 1
@@ -309,7 +310,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 27
+   "rojo_seguidas": 28
   },
   "R27": {
    "estado": "ok",
@@ -415,7 +416,7 @@
    "fase_duena": "orquestacion"
   },
   "R37": {
-   "estado": "ok",
+   "estado": "aviso",
    "capa": "procesos",
    "texto": "Persistencia, tolerancia a fallos y reanudar. El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación",
    "comprobaciones": [
@@ -1748,6 +1749,16 @@
    "texto": "Las cachés de páginas y lecturas no están en git (127.000 ficheros): viajan en la caché de Actions como un solo fichero comprimido",
    "comprobaciones": [
     "cache_fuera_de_git"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "orquestacion"
+  },
+  "P44": {
+   "estado": "ok",
+   "capa": "procesos",
+   "texto": "Lo que falla se investiga: nada se apaga y se olvida; cada cosa apagada dice qué contestó, por qué y cuándo se vuelve a mirar",
+   "comprobaciones": [
+    "apagados_revisados"
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion"
@@ -3222,6 +3233,17 @@
    "severidad": "vigila",
    "fase_duena": "recoger"
   },
+  "R58": {
+   "estado": "fallo",
+   "capa": "descubrimiento",
+   "texto": "Los discos de las listas de lo mejor de 2025 en adelante están en la web aunque sean de otro género; fuera solo quedan los apartados por una regla (EP, reedición, otro idioma, otro año)",
+   "comprobaciones": [
+    "discos_de_las_listas"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "recoger",
+   "rojo_seguidas": 1
+  },
   "R53": {
    "estado": "aviso",
    "capa": "procesos",
@@ -3685,19 +3707,11 @@
   },
   "descartes_con_resenas": {
    "estado": "aviso",
-   "valor": 15,
-   "detalle": "descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados",
+   "valor": 2,
+   "detalle": "descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 1 ya revisados",
    "ejemplos": [
     "Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)",
-    "Levi Foster – Appalachian Funk Tree: clasificación: edición ampliada de «Appalachian Funk» (2026-",
-    "Aja Ireland – Cryptid: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "Femi Kuti – Journey Through Life: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "LIFE – LIFE: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "100%WET – 100%WET: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "billy woods – Golliwog: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "For Those I Love – Carving the Stone: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "Armand Hammer & The Alchemist – Mercy: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "Croz Boyce – Croz Boyce: clasificación: fuente mixta y ningún subgénero de la taxonom"
+    "Gary Stewart – One Track Mind: tipo excluido: Compilation"
    ]
   },
   "registros_danados": {
@@ -3860,8 +3874,8 @@
   },
   "acuerdo_wikipedia": {
    "estado": "ok",
-   "valor": 95.4,
-   "detalle": "520 de 545 discos con la familia que indica Wikipedia; mínimo 85.0 %",
+   "valor": 95.5,
+   "detalle": "525 de 550 discos con la familia que indica Wikipedia; mínimo 85.0 %",
    "ejemplos": [
     "Lilly Hiatt – Forever: Wikipedia «Alternative rock», aquí ['country']",
     "Sharon Van Etten & The Attachment Theory – Sharon Van Etten & The Attachment Theory: Wikipedia «Rock», aquí ['country', 'folk']",
@@ -3898,13 +3912,15 @@
   },
   "fuentes_estado": {
    "estado": "ok",
-   "valor": 94.1,
-   "detalle": "64 de 68 fuentes leídas bien",
+   "valor": 91.9,
+   "detalle": "68 de 74 fuentes leídas bien",
    "ejemplos": [
     "Saving Country Music – noticias: sin_novedades vacía: HTTP 200, 28480 bytes, 30 entradas, 25 sin patrón",
+    "Country Standard Time – CD releases: caida sin respuesta: countrystandardtime.com: robots.txt no se pudo bajar (countrystan",
     "Bandcamp Daily – Essential Releases: sin_novedades ",
-    "New West Records – Recent Releases: vacia ",
-    "Oh Boy Records – New Releases: vacia "
+    "New West Records – Recent Releases: sin_novedades ",
+    "Oh Boy Records – New Releases: sin_novedades ",
+    "Year End Lists – listas de discos del año (Mojo, Uncut, Decibel, AllMusic, Clash…): sin_novedades https://www.yearendlists.com/category/2024-albums/page/7 → HTTP 404; https://www"
    ]
   },
   "fuentes_por_familia": {
@@ -3912,21 +3928,25 @@
    "valor": {
     "activas": {
      "country": 21,
-     "hardrock": 17,
-     "metal": 3,
+     "hardrock": 18,
+     "metal": 5,
      "blues": 5,
      "punkgarage": 1,
      "indiepop": 1,
      "synthdark": 3,
+     "rock": 1,
      "folk": 2
     },
     "descartadas": {
-     "folk": 3,
-     "rock": 5,
-     "punkgarage": 4,
-     "indiepop": 5,
-     "synthdark": 3,
-     "metal": 3
+     "folk": 5,
+     "rock": 15,
+     "punkgarage": 9,
+     "indiepop": 20,
+     "synthdark": 11,
+     "metal": 22,
+     "country": 7,
+     "blues": 5,
+     "hardrock": 6
     }
    },
    "detalle": "fuentes especializadas por familia (mínimo 5 entre activas y probadas con motivo)",
@@ -3964,35 +3984,35 @@
   },
   "terminos_fuentes": {
    "estado": "ok",
-   "valor": 68,
-   "detalle": "68 fuentes activas; 0 con problemas de términos",
+   "valor": 74,
+   "detalle": "74 fuentes activas; 0 con problemas de términos",
    "ejemplos": []
   },
   "fuente_con_aporte_unico": {
    "estado": "aviso",
    "valor": {
     "scm_radar": [
-     186,
-     71
+     166,
+     70
     ],
     "scm_resenas": [
-     22,
+     18,
      0
     ],
     "scm_noticias": [
-     2,
+     1,
      0
     ],
     "whiskeyriff": [
-     10,
+     7,
      0
     ],
     "americanauk": [
-     117,
-     39
+     100,
+     36
     ],
     "twangville": [
-     9,
+     8,
      0
     ],
     "cst": [
@@ -4000,56 +4020,52 @@
      2
     ],
     "nodepression": [
-     22,
+     19,
      0
     ],
     "klof": [
-     39,
-     11
+     30,
+     9
     ],
     "glide": [
-     52,
+     45,
      0
     ],
     "americanahighways": [
-     129,
-     53
+     110,
+     48
     ],
     "heavyharmonies": [
-     102,
-     42
+     89,
+     41
     ],
     "fireworks": [
-     2,
+     1,
      0
     ],
     "angelicwarlord": [
-     7,
+     5,
      1
     ],
     "getreadytorock": [
-     60,
-     16
+     54,
+     15
     ],
     "loudwire": [
-     219,
-     19
-    ],
-    "metalplanet": [
-     24,
-     0
+     199,
+     17
     ],
     "louder": [
-     16,
+     15,
      0
     ],
     "pauseandplay": [
-     269,
+     236,
      14
     ],
     "wikipedia": [
-     560,
-     69
+     517,
+     67
     ],
     "pitchfork_proximos": [
      28,
@@ -4064,64 +4080,64 @@
      0
     ],
     "bandcampdaily": [
-     16,
+     15,
      1
     ],
     "stereogum_aotw": [
-     9,
+     8,
      0
     ],
     "bluesblast": [
-     34,
+     33,
      19
     ],
     "bluesrockreview": [
-     26,
-     6
+     21,
+     5
     ],
     "punktastic": [
-     12,
+     11,
      1
     ],
     "tlobf": [
-     49,
-     6
+     42,
+     5
     ],
     "quietus": [
-     42,
+     36,
      1
     ],
     "sideline": [
-     75,
+     74,
      14
     ],
     "angrymetalguy": [
-     129,
+     120,
      3
     ],
     "distortedsound": [
-     71,
+     63,
      2
     ],
     "louderthanwar": [
-     45,
-     9
+     38,
+     8
     ],
     "psychedelicbaby": [
-     19,
+     18,
      4
     ],
     "radar_musicbrainz": [
-     1770,
+     1639,
      6
     ],
     "radar_listenbrainz": [
-     1875,
-     81
+     1741,
+     80
     ],
     "radar_deezer": [
-     298,
-     51
+     277,
+     49
     ],
     "newwest": [
      4,
@@ -4132,7 +4148,7 @@
      0
     ],
     "frontiers": [
-     37,
+     35,
      11
     ],
     "roar": [
@@ -4140,7 +4156,7 @@
      0
     ],
     "silverlining": [
-     2,
+     1,
      0
     ],
     "escape": [
@@ -4148,7 +4164,7 @@
      2
     ],
     "ucr_lanzamientos": [
-     88,
+     79,
      8
     ],
     "burningminds_aor": [
@@ -4156,22 +4172,22 @@
      2
     ],
     "folking": [
-     29,
-     12
+     27,
+     11
     ]
    },
-   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-25)",
+   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-26)",
    "ejemplos": [
-    "scm_resenas: 22 discos, 0 únicos",
-    "scm_noticias: 2 discos, 0 únicos",
-    "whiskeyriff: 10 discos, 0 únicos",
-    "twangville: 9 discos, 0 únicos",
-    "nodepression: 22 discos, 0 únicos",
-    "glide: 52 discos, 0 únicos",
-    "fireworks: 2 discos, 0 únicos",
-    "metalplanet: 24 discos, 0 únicos",
-    "louder: 16 discos, 0 únicos",
-    "pitchfork_proximos: 28 discos, 0 únicos"
+    "scm_resenas: 18 discos, 0 únicos",
+    "scm_noticias: 1 discos, 0 únicos",
+    "whiskeyriff: 7 discos, 0 únicos",
+    "twangville: 8 discos, 0 únicos",
+    "nodepression: 19 discos, 0 únicos",
+    "glide: 45 discos, 0 únicos",
+    "fireworks: 1 discos, 0 únicos",
+    "louder: 15 discos, 0 únicos",
+    "pitchfork_proximos: 28 discos, 0 únicos",
+    "anydecentmusic: 13 discos, 0 únicos"
    ]
   },
   "intervalo_y_crawl_delay": {
@@ -4196,53 +4212,59 @@
    "valor": 9,
    "detalle": "fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días)",
    "ejemplos": [
-    "scm_noticias: último item 2026-10-06 (79 días; su cadencia es de 14 días y el umbral 44)",
-    "whiskeyriff: último item 2026-11-16 (38 días; su cadencia es de 5 días y el umbral 30)",
-    "melodicrock: último item 2026-06-23 (184 días; su cadencia es de 14 días y el umbral 42); mirada el 2026-12-23: sigue viva (noticia del 9-dic) pero no publica críticas desde el 23-jun",
-    "fireworks: último item 2026-10-23 (62 días; su cadencia es de 18 días y el umbral 52)",
-    "anydecentmusic: último item 2026-11-12 (42 días; su cadencia es de 7 días y el umbral 30)",
+    "scm_noticias: último item 2026-10-06 (80 días; su cadencia es de 14 días y el umbral 44)",
+    "whiskeyriff: último item 2026-11-16 (39 días; su cadencia es de 5 días y el umbral 30)",
+    "melodicrock: último item 2026-06-23 (185 días; su cadencia es de 14 días y el umbral 42); mirada el 2026-12-23: sigue viva (noticia del 9-dic) pero no publica críticas desde el 23-jun",
+    "fireworks: último item 2026-10-23 (63 días; su cadencia es de 18 días y el umbral 52)",
+    "anydecentmusic: último item 2026-11-12 (43 días; su cadencia es de 7 días y el umbral 30)",
     "bandcampdaily: casi nada en 2026-11, y sí en los meses de alrededor",
-    "dyingscene: último item 2026-09-07 (108 días; su cadencia es de 16 días y el umbral 46)",
-    "newwest: último item 2026-09-09 (106 días; su cadencia es de 14 días y el umbral 42)",
+    "dyingscene: último item 2026-09-07 (109 días; su cadencia es de 16 días y el umbral 46)",
+    "newwest: último item 2026-09-09 (107 días; su cadencia es de 14 días y el umbral 42)",
     "ucr_lanzamientos: casi nada en 2025-08, 2025-09, 2025-10, 2025-11, y sí en los meses de alrededor"
    ]
   },
   "caida_de_items": {
-   "estado": "ok",
-   "valor": 0,
+   "estado": "aviso",
+   "valor": 1,
    "detalle": "fuentes que dan menos de la mitad de su media de items",
-   "ejemplos": []
+   "ejemplos": [
+    "yearendlists: 0 items frente a una media de 14679 en las últimas 2 lecturas: ¿caída o cambio de formato?"
+   ]
   },
   "fuente_sin_aportacion": {
-   "estado": "ok",
-   "valor": 0,
+   "estado": "aviso",
+   "valor": 1,
    "detalle": "fuentes activas sin aportar nada en varias cargas seguidas",
-   "ejemplos": []
+   "ejemplos": [
+    "bandcamp: 3 cargas seguidas sin aportar ningún disco, reseña ni mención: ¿fuente inútil, mal configurada o cambiada?"
+   ]
   },
   "metricas_por_fuente_guardadas": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "68 fuentes medidas en la última ejecución",
+   "detalle": "74 fuentes medidas en la última ejecución",
    "ejemplos": []
   },
   "acierto_por_fuente": {
    "estado": "aviso",
-   "valor": 4,
+   "valor": 3,
    "detalle": "fuentes con acierto casi nulo (items / entradas leídas)",
    "ejemplos": [
     "scm_noticias: 0 items de 30 entradas leídas (0%; mínimo 10%)",
-    "whiskeyriff: 1 items de 92 entradas leídas (1%; mínimo 10%)",
-    "metalplanet: 2 items de 65 entradas leídas (3%; mínimo 10%)",
+    "whiskeyriff: 1 items de 94 entradas leídas (1%; mínimo 10%)",
     "dyingscene: 1 items de 30 entradas leídas (3%; mínimo 10%)"
    ]
   },
   "estado_sin_novedades_o_aviso": {
    "estado": "aviso",
-   "valor": 2,
+   "valor": 5,
    "detalle": "fuentes en estado «aviso» o «sin_novedades»",
    "ejemplos": [
     "scm_noticias: sin_novedades vacía: HTTP 200, 28480 bytes, 30 entradas, 25 sin patrón",
-    "bandcampdaily: sin_novedades "
+    "bandcampdaily: sin_novedades ",
+    "newwest: sin_novedades ",
+    "ohboy: sin_novedades ",
+    "yearendlists: sin_novedades https://www.yearendlists.com/category/2024-albums/page/7 → HTTP 404; https://www.yearendli"
    ]
   },
   "url_del_anio_en_curso": {
@@ -4265,14 +4287,14 @@
   },
   "configuracion_valida": {
    "estado": "ok",
-   "valor": 81,
+   "valor": 88,
    "detalle": "fuentes configuradas",
    "ejemplos": []
   },
   "fuente_wikipedia": {
    "estado": "ok",
-   "valor": 4148,
-   "detalle": "https://en.wikipedia.org/wiki/List_of_2025_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2025_albums_(July%E2%80%93December) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(July%E2%80%93December) → HTTP 404; (lectura guardada)",
+   "valor": 4151,
+   "detalle": "https://en.wikipedia.org/wiki/List_of_2025_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2025_albums_(July%E2%80%93December) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(July%E2%80%93December) → HTTP 404;",
    "ejemplos": []
   },
   "radares_activos": {
@@ -4287,17 +4309,34 @@
   "listas_anuales": {
    "estado": "ok",
    "valor": {
-    "2019": 1042,
-    "2020": 1396,
-    "2021": 1351,
-    "2022": 1543,
-    "2023": 1664,
-    "2024": 1652,
-    "2025": 2023,
+    "2019": 1053,
+    "2020": 1408,
+    "2021": 1366,
+    "2022": 1561,
+    "2023": 1672,
+    "2024": 1667,
+    "2025": 2038,
     "2026": 1541
    },
    "detalle": "discos en listas de fin de año por año (mínimo 20)",
    "ejemplos": []
+  },
+  "discos_de_las_listas": {
+   "estado": "fallo",
+   "valor": 1011,
+   "detalle": "de 3579 discos de las listas, 2298 están en la web, 270 apartados por una regla (no es nuevo: 88, idioma: 85, ep: 61, tipo excluido: 26, single: 4, no es un disco: 3) y 1011 faltan (28.2 %, tope 5 %)",
+   "ejemplos": [
+    "2025 · Nighthawk – Six Three 0: sin rastro",
+    "2025 · Set It Off – ST: sin rastro",
+    "2025 · Andy and the Rockets – Casino (Dalapop): sin fecha conocida",
+    "2025 · Darktribe – Forgotten Reveries (Scarlet Records): sin fecha conocida",
+    "2025 · Nicklas Sonne – Electric Dreams (Frontiers Records): sin fecha conocida",
+    "2025 · Dynazty – Game of Faces (Nuclear Blast): sin fecha conocida",
+    "2025 · Rob Moratti – Sovereign (Avalon Records): sin fecha conocida",
+    "2025 · Battle Beast – Steelbound (Nuclear Blast): sin fecha conocida",
+    "2025 · Streetlight – Night Vision (Frontiers Music): sin fecha conocida",
+    "2025 · Amorphis – Borderland (Reigning Phoenix): sin fecha conocida"
+   ]
   },
   "anios_por_plantilla": {
    "estado": "ok",
@@ -4358,7 +4397,7 @@
     "subgenero": 92.2,
     "enlace_escucha": 92.8
    },
-   "detalle": "18075 discos ya publicados",
+   "detalle": "18077 discos ya publicados",
    "ejemplos": []
   },
   "cobertura_portadas": {
@@ -4423,7 +4462,7 @@
   "resenas_cobertura": {
    "estado": "fallo",
    "valor": 40.2,
-   "detalle": "7261 de 18075 discos publicados tienen reseña = 40.2 % (mínimo 30.0 %); tres o más: 9.9 %; por familia: blues 62.0 %; country 58.2 %; folk 50.9 %; hardrock 41.5 %; indiepop 33.9 %; metal 49.3 %; punkgarage 36.9 %; rock 34.6 %; synthdark 13.9 %; 8205 discos solo de radar = 45.4 % (máximo 40.0 %)",
+   "detalle": "7261 de 18077 discos publicados tienen reseña = 40.2 % (mínimo 30.0 %); tres o más: 9.9 %; por familia: blues 62.0 %; country 58.2 %; folk 50.9 %; hardrock 41.5 %; indiepop 33.9 %; metal 49.3 %; punkgarage 36.9 %; rock 34.6 %; synthdark 13.9 %; 8205 discos solo de radar = 45.4 % (máximo 40.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
@@ -4683,8 +4722,8 @@
   },
   "famosos_presentes": {
    "estado": "ok",
-   "valor": 95.9,
-   "detalle": "492 de 513 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 29 apartados por las reglas (EP, reedición, otro idioma…)",
+   "valor": 95.3,
+   "detalle": "492 de 516 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 26 apartados por las reglas (EP, reedición, otro idioma…)",
    "ejemplos": [
     "Mac Miller – Balloonerism (Neo soul, jazz, experimental): descartado, no es nuevo: MusicBrainz lo fecha el 2020",
     "Neil Young – Oceanside Countryside (Country): descartado, no es nuevo: MusicBrainz lo fecha el 2024-09-06",
@@ -4708,8 +4747,8 @@
   },
   "cobertura_universo": {
    "estado": "ok",
-   "valor": 66.8,
-   "detalle": "4444 álbumes de MusicBrainz con 2 o más etiquetas y alguna de las nuestras: 2456 en la web (55.3 %), 511 descartados con motivo; mínimo 40.0 % (web + descartados)",
+   "valor": 64.5,
+   "detalle": "4444 álbumes de MusicBrainz con 2 o más etiquetas y alguna de las nuestras: 2456 en la web (55.3 %), 410 descartados con motivo; mínimo 40.0 % (web + descartados)",
    "ejemplos": []
   },
   "duplicados_parecidos": {
@@ -4744,7 +4783,7 @@
   "fama_cobertura": {
    "estado": "ok",
    "valor": 95.7,
-   "detalle": "17304 de 18075 discos con alguna medida de fama (mínimo 95.0 %)",
+   "detalle": "17306 de 18077 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Adam Majdecki‐Janicki – Synthworks",
@@ -4815,9 +4854,9 @@
      "tasa_pct": 89.2
     },
     "theaudiodb": {
-     "consultas": 7852,
-     "aciertos": 1670,
-     "tasa_pct": 21.3
+     "consultas": 8632,
+     "aciertos": 1727,
+     "tasa_pct": 20.0
     }
    },
    "detalle": "aportación y acierto de cada fuente de artistas",
@@ -4848,17 +4887,17 @@
   },
   "presupuesto_web": {
    "estado": "aviso",
-   "valor": 81.3,
+   "valor": 81.4,
    "detalle": "el que más se acerca a su tope es «anio», al 81 % (aviso 70 %, fallo 90 %)",
    "ejemplos": [
-    "anio: 3.25 MB de 4.00 (81 %)",
-    "buscar: 2.24 MB de 3.00 (75 %)"
+    "anio: 3.26 MB de 4.00 (81 %)",
+    "buscar: 2.25 MB de 3.00 (75 %)"
    ]
   },
   "tamano_sitio": {
    "estado": "ok",
    "valor": 34.1,
-   "detalle": "site/ ocupa 366 MB, el 34 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "detalle": "site/ ocupa 367 MB, el 34 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "portadas_de_casa": {
@@ -4883,17 +4922,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 95,
-   "detalle": "Lighthouse móvil 95 (mínimo 90) · 2026-12-24 · LCP 2.9 s · bloqueo 10 ms · 1019 elementos",
+   "valor": 92,
+   "detalle": "Lighthouse móvil 92 (mínimo 90) · 2026-12-25 · LCP 3.4 s · bloqueo 30 ms · 1030 elementos",
    "ejemplos": [
-    "fecha: 2026-12-24",
+    "fecha: 2026-12-25",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.9 s",
-    "tbt: 10 ms",
+    "lcp: 3.4 s",
+    "tbt: 30 ms",
     "cls: 0",
     "fcp: 1.0 s",
-    "elementos: 1019",
-    "peso: Total size was 812 KiB"
+    "elementos: 1030",
+    "peso: Total size was 826 KiB"
    ]
   },
   "web_publicada": {
@@ -4919,13 +4958,13 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0,
+   "valor": 1,
    "detalle": "días desde las capturas (máximo 8)",
    "ejemplos": []
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 544,
+   "valor": 547,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
@@ -4951,9 +4990,15 @@
    "estado": "aviso",
    "valor": {
     "discos_viejos": 0,
-    "cache_pct": 46.7
+    "cache_pct": 1.4
    },
-   "detalle": "solo el 46.7 % de las peticiones vino de la caché (mínimo 50 %)",
+   "detalle": "solo el 1.4 % de las peticiones vino de la caché (mínimo 50 %)",
+   "ejemplos": []
+  },
+  "apagados_revisados": {
+   "estado": "ok",
+   "valor": 0,
+   "detalle": "17 cosas apagadas, 0 sin apuntar o sin revisar a tiempo",
    "ejemplos": []
   },
   "cache_fuera_de_git": {
@@ -4963,10 +5008,12 @@
    "ejemplos": []
   },
   "ejecucion_sin_parar": {
-   "estado": "ok",
-   "valor": "terminada",
-   "detalle": "la última ejecución terminó",
-   "ejemplos": []
+   "estado": "aviso",
+   "valor": "parcial",
+   "detalle": "la ejecución del 2026-12-24T23:22 sigue a medias (tiempo); la diaria la continúa",
+   "ejemplos": [
+    "enriquecer: parcial"
+   ]
   },
   "llm_sin_pago": {
    "estado": "ok",
@@ -5000,14 +5047,14 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 266,
-   "detalle": "266 peticiones de 559 mensajes; todas con requisito",
+   "valor": 284,
+   "detalle": "284 peticiones de 597 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
    "estado": "ok",
-   "valor": 0,
-   "detalle": "última recogida de todas las fuentes el 2026-12-24 (hace 0 días; máximo 8)",
+   "valor": 1,
+   "detalle": "última recogida de todas las fuentes el 2026-12-24 (hace 1 días; máximo 8)",
    "ejemplos": []
   },
   "respuesta_r25": {
@@ -5213,8 +5260,8 @@
  },
  "totales": {
   "ok": 343,
-  "aviso": 7,
-  "fallo": 1,
+  "aviso": 8,
+  "fallo": 2,
   "sin_comprobar": 5
  },
  "por_severidad": {
@@ -5223,8 +5270,8 @@
   },
   "vigila": {
    "ok": 202,
-   "aviso": 7,
-   "fallo": 1,
+   "aviso": 8,
+   "fallo": 2,
    "sin_comprobar": 1
   },
   "info": {
@@ -5232,9 +5279,9 @@
   }
  },
  "peticiones": {
-  "total": 266,
-  "cumplida": 185,
-  "pendiente": 54,
+  "total": 284,
+  "cumplida": 186,
+  "pendiente": 71,
   "rechazada": 1,
   "sin_comprobar": 26,
   "lista": [
@@ -5482,8 +5529,10 @@
     "id": "Q034",
     "mensaje": 25,
     "pide": "Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48)",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R37"
+    ]
    },
    {
     "id": "Q035",
@@ -5533,15 +5582,19 @@
     "id": "Q041",
     "mensaje": 42,
     "pide": "Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker?",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R37"
+    ]
    },
    {
     "id": "Q042",
     "mensaje": 43,
     "pide": "Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R37"
+    ]
    },
    {
     "id": "Q043",
@@ -5563,8 +5616,10 @@
     "id": "Q045",
     "mensaje": 49,
     "pide": "Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R37"
+    ]
    },
    {
     "id": "Q046",
@@ -5627,7 +5682,8 @@
     "pide": "Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada",
     "estado": "pendiente",
     "faltan": [
-     "P4"
+     "P4",
+     "R37"
     ]
    },
    {
@@ -6529,10 +6585,8 @@
     "id": "Q179",
     "mensaje": 423,
     "pide": "Que copiar a la web las portadas de fuera y crear las miniaturas sea automático, sin tener que pedírselo",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.481"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q180",
@@ -6634,10 +6688,8 @@
     "id": "Q193",
     "mensaje": 439,
     "pide": "La portada parpadea y no carga al bajar; todas las imágenes van lentas; navegación mala y lenta",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.481"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q194",
@@ -6854,10 +6906,8 @@
     "id": "Q222",
     "mensaje": 484,
     "pide": "Quitar la actualización diaria hasta que la aplicación esté completa y terminada",
-    "estado": "pendiente",
-    "faltan": [
-     "N9.562"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q223",
@@ -7192,6 +7242,7 @@
     "pide": "Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web",
     "estado": "pendiente",
     "faltan": [
+     "R37",
      "N9.644",
      "N9.649"
     ]
@@ -7202,6 +7253,7 @@
     "pide": "Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se pueda",
     "estado": "pendiente",
     "faltan": [
+     "R37",
      "N9.644",
      "N9.649",
      "N0.27",
@@ -7212,9 +7264,185 @@
     "id": "Q266",
     "mensaje": 559,
     "pide": "Que al recargar la página quede igual: en la de un disco se pierden las flechas",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q267",
+    "mensaje": 561,
+    "pide": "Volver a activar la actualización automática de datos cuando acabe la última carga",
+    "estado": "cumplida",
+    "faltan": []
+   },
+   {
+    "id": "Q268",
+    "mensaje": 562,
+    "pide": "Análisis a bajo nivel del ciclo de datos, fichero a fichero: arquitectura general y fase de recogida, con fuentes, cachés, volcados, saltar fases, tramo de fechas y alternativas, antes de seguir con las otras fases",
     "estado": "pendiente",
     "faltan": [
-     "N9.650"
+     "N9.651",
+     "N9.652",
+     "N9.653",
+     "N9.654",
+     "N9.655",
+     "N9.656"
+    ]
+   },
+   {
+    "id": "Q269",
+    "mensaje": 563,
+    "pide": "Revisar ya la recogida por completo, cambiar o analizar lo que haga falta y hacer pruebas para ver qué es lo mejor, sin interrumpir ni romper lo que hay; también la parte común (pipeline, CI, workflows) que le toque",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.652",
+     "N9.653",
+     "N9.654",
+     "N9.655",
+     "N9.656"
+    ]
+   },
+   {
+    "id": "Q270",
+    "mensaje": 564,
+    "pide": "Saber si las alternativas de la recogida se conocen y si se han probado; probar las que puedan mejorar algo (volcado entero, GLiNER2, Scrapy, Splink) y dar los números",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.653",
+     "N9.656"
+    ]
+   },
+   {
+    "id": "Q271",
+    "mensaje": 565,
+    "pide": "Otras fuentes de álbumes y artistas para la recogida, y saber si las reseñas entran en esta fase",
+    "estado": "pendiente",
+    "faltan": [
+     "N0.27",
+     "N9.572"
+    ]
+   },
+   {
+    "id": "Q272",
+    "mensaje": 572,
+    "pide": "Que la recogida esté analizada línea a línea (código, pruebas, configuración y workflows), que se miren todas las alternativas (servicios, APIs, copias completas, librerías, modelos de IA) y que se busquen webs de cada estilo y de cada subgénero",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.657",
+     "N0.27"
+    ]
+   },
+   {
+    "id": "Q273",
+    "mensaje": 573,
+    "pide": "Volver a leer Maximum Volume Music (da permiso); respuesta clara a si se ha leído cada línea de cada fichero, si se han mirado todas las alternativas y si se han buscado webs de cada estilo y subgénero",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.657",
+     "N0.27"
+    ]
+   },
+   {
+    "id": "Q274",
+    "mensaje": 577,
+    "pide": "Si las portadas van en la recogida y que salgan las que faltan y en HD; que el sistema admita otro año entero (2024) sin cargarlo aún; más velocidad y aguante en la recogida; más fuentes, en general y por género y subgénero",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.658",
+     "N9.596",
+     "N9.657"
+    ]
+   },
+   {
+    "id": "Q275",
+    "mensaje": 583,
+    "pide": "Comprobar que la recogida no es código propio reinventado: probar de verdad las herramientas que existen, partiendo de cero si hace falta, y poder comprobarlo sin fiarse de mi palabra",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.659"
+    ]
+   },
+   {
+    "id": "Q276",
+    "mensaje": 587,
+    "pide": "Volver a probar la copia completa de Discogs y saber qué falló; que cada fallo se investigue y se arregle en vez de olvidarse",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.660"
+    ]
+   },
+   {
+    "id": "Q277",
+    "mensaje": 588,
+    "pide": "Valorar de verdad el resto de servicios y webs descartados, viendo el motivo real de cada fallo",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.661"
+    ]
+   },
+   {
+    "id": "Q278",
+    "mensaje": 590,
+    "pide": "Dar una visita más a las 26 revistas que bloquearon y ver qué ocurre (autorizado)",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.661"
+    ]
+   },
+   {
+    "id": "Q279",
+    "mensaje": 591,
+    "pide": "No usar la copia mensual de Discogs si no es automática; lo nuevo solo se pone si va igual o mejor que lo de antes",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.659",
+     "N9.660"
+    ]
+   },
+   {
+    "id": "Q280",
+    "mensaje": 594,
+    "pide": "Acabar ya la fase de recogida: fallos, mejoras y configuración",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.651",
+     "N9.657"
+    ]
+   },
+   {
+    "id": "Q281",
+    "mensaje": 595,
+    "pide": "Un botón en la ficha del álbum que copie de un toque el artista y el álbum",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.662"
+    ]
+   },
+   {
+    "id": "Q282",
+    "mensaje": 597,
+    "pide": "En «Lo mejor», nada de parpadeos al cambiar de género, año o listas; y el botón de copiar, siempre pegado al título",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.664"
+    ]
+   },
+   {
+    "id": "Q283",
+    "mensaje": 597,
+    "pide": "El género elegido queda centrado en su fila, se toque donde se toque",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.664"
+    ]
+   },
+   {
+    "id": "Q284",
+    "mensaje": 597,
+    "pide": "Un disco que sale en una lista de lo mejor del año y no tenemos se añade solo al catálogo",
+    "estado": "pendiente",
+    "faltan": [
+     "R58",
+     "N9.665"
     ]
    }
   ]
@@ -8359,7 +8587,13 @@
   }
  },
  "avisos_historial": [
-  "motivo «fuera de la ventana»: 51 → 82",
-  "motivo «no es un disco»: 117 → 67"
+  "fuente «radar_deezer»: 78 → 5424",
+  "fuente «yearendlists»: 14679 → 0",
+  "motivo «clasificación»: 5278 → 1",
+  "motivo «no es un disco»: 67 → 13",
+  "motivo «sin fecha conocida»: 157 → 22",
+  "fuente «cst» ha dejado de dar discos (17 → 0)",
+  "fuente «metalplanet» ha dejado de dar discos (2 → 0)",
+  "fuente «yearendlists» ha dejado de dar discos (14679 → 0)"
  ]
 }
