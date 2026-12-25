@@ -8181,10 +8181,93 @@
    "cache_nuevos": 0
   },
   "portadas": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-25T07:06:21+00:00",
-   "segundos": 0,
-   "estimado_seg": 117
+   "segundos": 54,
+   "estimado_seg": 117,
+   "fin": "2026-12-25T07:07:18+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -53.8,
+   "servicios": {
+    "estebancobo-dot.github.io": {
+     "red": 5,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 659,
+     "no_hallados": 1,
+     "hallados": 4,
+     "bytes": 1377926
+    },
+    "getreadytorock.me.uk": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 836,
+     "hallados": 2
+    },
+    "theheadbangingmoose.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 264,
+     "hallados": 2
+    },
+    "f4.bcbits.com": {
+     "red": 10,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1135,
+     "no_hallados": 1,
+     "hallados": 9
+    },
+    "louderthanwar.com": {
+     "red": 5,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 3321,
+     "hallados": 5
+    },
+    "i0.wp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1084,
+     "hallados": 2
+    },
+    "cdn.craft.cloud": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 212,
+     "no_hallados": 1,
+     "hallados": 1
+    },
+    "distortedsoundmag.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 353,
+     "hallados": 2
+    }
+   },
+   "peticiones": 30,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
@@ -8279,13 +8362,13 @@
    "bytes": 424974
   },
   "louderthanwar.com": {
-   "red": 6,
+   "red": 11,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 4227,
-   "hallados": 6,
+   "ms": 7548,
+   "hallados": 11,
    "bytes": 70609
   },
   "folking.com": {
@@ -8380,13 +8463,13 @@
    "bytes": 25539
   },
   "distortedsoundmag.com": {
-   "red": 11,
+   "red": 13,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 4002,
-   "hallados": 11,
+   "ms": 4355,
+   "hallados": 13,
    "bytes": 664024
   },
   "rocksins.com": {
@@ -8845,13 +8928,13 @@
    "no_hallados": 1
   },
   "getreadytorock.me.uk": {
-   "red": 13,
+   "red": 15,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 16548,
-   "hallados": 13,
+   "ms": 17384,
+   "hallados": 15,
    "bytes": 1083833
   },
   "loudwire.com": {
@@ -9016,13 +9099,13 @@
    "bytes": 2147
   },
   "theheadbangingmoose.com": {
-   "red": 6,
+   "red": 8,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 1239,
-   "hallados": 6,
+   "ms": 1503,
+   "hallados": 8,
    "bytes": 310680
   },
   "dprp.net": {
@@ -14582,6 +14665,46 @@
    "ms": 1215,
    "otros": 1,
    "hallados": 9
+  },
+  "estebancobo-dot.github.io": {
+   "red": 5,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 659,
+   "no_hallados": 1,
+   "hallados": 4,
+   "bytes": 1377926
+  },
+  "f4.bcbits.com": {
+   "red": 10,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1135,
+   "no_hallados": 1,
+   "hallados": 9
+  },
+  "i0.wp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1084,
+   "hallados": 2
+  },
+  "cdn.craft.cloud": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 212,
+   "no_hallados": 1,
+   "hallados": 1
   }
  },
  "parada": "2026-12-25T04:32:49+00:00",
