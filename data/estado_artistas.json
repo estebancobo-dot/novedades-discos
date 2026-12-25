@@ -42,10 +42,11 @@
   "peticiones": 32
  },
  "resolver_nombres": {
-  "hecho": "2026-12-24",
-  "huella": "18762161101c15687efdab1494b696c3584c9442",
-  "minutos": 0.13,
-  "pendientes": 0,
-  "peticiones": 0
+  "cortado_por_plazo": true,
+  "hecho": "2026-12-25",
+  "huella": "bbb47f66f07582ba5b3a1d5afb084304017834cf",
+  "minutos": 30.1,
+  "pendientes": 294,
+  "peticiones": 303
  }
 }
