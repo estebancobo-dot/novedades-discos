@@ -7065,6 +7065,12 @@
    },
    "peticiones": 10324,
    "cache_nuevos": 4
+  },
+  "criticas": {
+   "estado": "en_curso",
+   "inicio": "2026-12-25T04:48:20+00:00",
+   "segundos": 0,
+   "estimado_seg": 15
   }
  },
  "ejecucion": {
