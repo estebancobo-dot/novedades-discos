@@ -7067,10 +7067,37 @@
    "cache_nuevos": 4
   },
   "criticas": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-25T04:48:20+00:00",
-   "segundos": 0,
-   "estimado_seg": 15
+   "segundos": 26,
+   "estimado_seg": 15,
+   "fin": "2026-12-25T04:48:49+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 73.3,
+   "servicios": {
+    "en.wikipedia.org": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1093,
+     "hallados": 2,
+     "bytes": 3536990
+    },
+    "query.wikidata.org": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 11938,
+     "hallados": 1,
+     "bytes": 1247909
+    }
+   },
+   "peticiones": 3,
+   "cache_nuevos": 1
   }
  },
  "ejecucion": {
@@ -7761,15 +7788,15 @@
    "no_hallados": 1
   },
   "en.wikipedia.org": {
-   "red": 10,
+   "red": 12,
    "cache": 0,
    "304": 1,
    "404_cache": 0,
    "errores": 0,
-   "ms": 1395,
-   "hallados": 5,
+   "ms": 2488,
+   "hallados": 7,
    "no_hallados": 4,
-   "bytes": 6677200
+   "bytes": 10214190
   },
   "pitchfork.com": {
    "red": 2,
@@ -13414,6 +13441,16 @@
    "ms": 445,
    "hallados": 2,
    "bytes": 299039
+  },
+  "query.wikidata.org": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 11938,
+   "hallados": 1,
+   "bytes": 1247909
   }
  },
  "parada": "2026-12-25T04:32:49+00:00",

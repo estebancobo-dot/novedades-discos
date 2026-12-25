@@ -1,5 +1,5 @@
 {
-"fecha": "2026-12-24",
+"fecha": "2026-12-25",
 "discos": [
 {
 "artista": "Edward Skeletrix",
@@ -11220,8 +11220,8 @@
 "titulo": "Irreversible",
 "articulo": "Irreversible (album)",
 "fecha": "2026-03-13",
-"genero": null,
-"nuestro": false,
+"genero": "New wave, indie rock, jangle pop",
+"nuestro": true,
 "ep": false
 },
 {
@@ -13668,8 +13668,8 @@
 "titulo": "New Self",
 "articulo": "New Self",
 "fecha": "2026-06-12",
-"genero": null,
-"nuestro": false,
+"genero": "Garage punk",
+"nuestro": true,
 "ep": false
 },
 {
@@ -14534,6 +14534,15 @@
 "fecha": "2026-07-24",
 "genero": null,
 "nuestro": false,
+"ep": false
+},
+{
+"artista": "Josaleigh Pollett",
+"titulo": "If I Let It Quiet",
+"articulo": "If I Let It Quiet",
+"fecha": "2026-07-24",
+"genero": "Indie rock",
+"nuestro": true,
 "ep": false
 },
 {
@@ -16571,6 +16580,15 @@
 "ep": false
 },
 {
+"artista": "Entheos",
+"titulo": "Empty on the Inside",
+"articulo": "Empty on the Inside",
+"fecha": "2026-10-23",
+"genero": "Technical deathcore, metalcore",
+"nuestro": true,
+"ep": false
+},
+{
 "artista": "Fine",
 "titulo": "Jazz Dreams",
 "articulo": "Jazz Dreams",
@@ -16864,6 +16882,15 @@
 "articulo": "7llvsion",
 "fecha": "2026-11-06",
 "genero": "Electronic",
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Bryan Adams",
+"titulo": "How's It Goin",
+"articulo": "How's It Goin' (Bryan Adams album)",
+"fecha": "2026-11-06",
+"genero": null,
 "nuestro": false,
 "ep": false
 },
@@ -17259,8 +17286,8 @@
 "titulo": "In Metal",
 "articulo": "In Metal",
 "fecha": "2026-11-27",
-"genero": null,
-"nuestro": false,
+"genero": "Heavy metal, power metal",
+"nuestro": true,
 "ep": false
 },
 {
@@ -17446,7 +17473,7 @@
 {
 "artista": "Damon Albarn",
 "titulo": "Artificial",
-"articulo": "Artificial (2026 film)#Music",
+"articulo": "Artificial (soundtrack)",
 "fecha": "2027-01-15",
 "genero": null,
 "nuestro": false,
@@ -17583,6 +17610,15 @@
 "titulo": "Sugababes",
 "articulo": "Sugababes (album)",
 "fecha": "2027-02-12",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Ai",
+"titulo": "Who's Ai",
+"articulo": "Who's Ai",
+"fecha": "2027-02-17",
 "genero": null,
 "nuestro": false,
 "ep": false
