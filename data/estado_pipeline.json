@@ -7098,6 +7098,12 @@
    },
    "peticiones": 3,
    "cache_nuevos": 1
+  },
+  "busqueda_inversa": {
+   "estado": "en_curso",
+   "inicio": "2026-12-25T04:48:54+00:00",
+   "segundos": 0,
+   "estimado_seg": 43
   }
  },
  "ejecucion": {
