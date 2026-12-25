@@ -2,9 +2,9 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**36 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 677 hechas, 106 unidas a otra y 159 descartadas.
+**37 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 677 hechas, 106 unidas a otra y 159 descartadas.
 
-## 0. Ciclo de datos: análisis antes de seguir (16)
+## 0. Ciclo de datos: análisis antes de seguir (17)
 
 1. **N9.651** · en curso — Análisis a bajo nivel del ciclo de datos (mensaje 562): arquitectura general y fase de recogida, fichero a fichero (código, configuración y procesos de GitHub): cómo funciona hoy, fuentes, cachés, volcados sin conexión, qué no se vuelve a pedir, cómo se salta una fase, cómo se elige el tramo de fechas, y alternativas (servicios, programas, proyectos, modelos). Las demás fases, después de que el usuario lo vea
    - Se comprueba: Cada pregunta del mensaje 562 contestada con cifras de la última carga; ficheros de la fase leídos enteros y apuntados (python -m scraper.repaso); lo encontrado, en tareas
@@ -49,6 +49,8 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Encontrado: 24-dic, solo en sus páginas más recientes: Punknews 30 discos nuestros (8 sin reseña), Scene Point Blank 18 (6), Metal Trenches 27 (3), Lambgoat 23 (3), Lonesome Highway 96 (5), Sea of Tranquility 25 (2). Condiciones miradas en las 16: ninguna prohíbe leerlas. Las 26 que bloquean: esperan permiso del usuario para una petición a cada una. Las 26 que bloqueaban (visita autorizada, 24-dic): 18 vuelven a bloquear, 1 ya no existe (Grizzly Butts), 2 bloquean a las pocas páginas (Dead Rhetoric, The Punk Site) y 5 contestan: Metal Temple (30 discos nuestros, 12 sin reseña), Betreutes Proggen (20, 6), God Is In The TV (14, 1), Moshville Times (12, 0) y The Bluegrass Situation (sin reseñas). Con el lector real: ninguna de las 47 que contestan ofrece la lista de WordPress (por eso se descartaron); Metal Temple, Moshville, Betreutes y The Bluegrass Situation la bloquean y God Is In The TV pide verificación en ella. Vía por probar: su mapa web (sitemap) con la librería ultimate-sitemap-parser, solo en las que nunca han bloqueado. Hecho en la rama (scraper/mapas_web.py, `por_mapa`): 20 revistas, 14 por su mapa web y 6 por su lista de reseñas; 1.810 discos nuestros y 297 sin reseña antes, medido en local. Falta verlo en una carga real
 36. **N9.666** · en curso — Con varias lecturas a la vez, la biblioteca de las páginas guardadas decía a veces «no está» y se volvían a pedir a la web (lo destapó una prueba que fallaba solo a ratos, 24-dic). Cada consulta espera su turno
    - Se comprueba: tests/test_http.py: 8 hilos y 2.400 lecturas sin una petición de más; y la carga real sin fuentes perdidas
+37. **N9.667** · en curso — Year End Lists cambió su página el 24-dic y la carga leyó 0 discos (antes 14.679): el lector entiende la nueva y la vieja; falta releerla en una carga para que entren los discos que solo ella trae
+   - Se comprueba: tests/test_lectores.py con las dos formas de la página; y tras la carga, la fuente vuelve a dar más de 14.000 discos y R58 está en verde
 
 ## 1. Fotos y rapidez en todas las pantallas (7)
 

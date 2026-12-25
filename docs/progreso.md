@@ -12,6 +12,9 @@ Cada humo ha cazado algo: caché en otro formato, cortes a mitad, ListenBrainz s
 
 **Mensaje 594 (24-dic): cerrar ya la recogida.** Orden: Pruebas y publicar la rama; acabar `volcados.yml` en `main`; carga real (`incremental`); mirar qué entra y qué sale y la web; cerrar N9.651 a N9.661. **No lanzar más cargas cortas en seguidilla**: seis en un día hicieron que cuatro revistas pidieran verificación (descansan hasta el 23-ene, `sin_pedir_hasta`).
 
+**Carga real (24/25-dic):** 51685086628 se paró a las 5 h 10 min (MusicBrainz saturado: 4.468 respuestas «inténtalo luego» de 8.134) y se relanzó sola como 51725487543. Year End Lists dio 0 discos por un cambio de su página
+(N9.667). Al acabar: `incremental` con `solo=yearendlists`, y comparar lo que entra y sale con la versión de antes (rama `datos`, b9ebdbabb7).
+
 **Mensaje 577 (24-dic), N9.658:** los discos van en `data/discos/AAAA-MM.jsonl.gz` (`almacen.por_mes`); se leen con `candidatos_io.leer`, nunca abriendo `discos.json`. La primera carga con el código nuevo convierte el fichero único. No cargar 2024 si no lo pide.
 
 **Mensaje 524 (23-dic):** no había modelo escrito. Ahora `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
