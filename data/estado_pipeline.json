@@ -7758,10 +7758,14 @@
    "cache_nuevos": 1
   },
   "clasificar_2": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-25T04:57:47+00:00",
-   "segundos": 0,
-   "estimado_seg": 1
+   "segundos": 49,
+   "estimado_seg": 1,
+   "fin": "2026-12-25T04:58:40+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 4800.0,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
