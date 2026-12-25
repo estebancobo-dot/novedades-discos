@@ -563,6 +563,12 @@
    },
    "peticiones": 842,
    "cache_nuevos": 59
+  },
+  "recoger": {
+   "estado": "en_curso",
+   "inicio": "2026-12-25T23:42:34+00:00",
+   "segundos": 0,
+   "estimado_seg": 16679
   }
  },
  "ejecucion": {
