@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-26 23:49 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T23:20:07+00:00.
+Escrito solo el 2026-12-26 23:50 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T23:50:25+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 342 de 359 en verde (**95 %**) · 🟡 aviso 10 · 🔴 fallo 2 · ⚫ sin comprobar 5
-- **Tus peticiones del chat**: 200 de 312 cumplidas (**64 %**); 86 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Requisitos**: 343 de 359 en verde (**96 %**) · 🟡 aviso 10 · 🔴 fallo 1 · ⚫ sin comprobar 5
+- **Tus peticiones del chat**: 201 de 312 cumplidas (**64 %**); 85 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 - **Tareas cerradas**: 696 hechas · 656 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
 
@@ -37,8 +37,7 @@ Escrito solo el 2026-12-26 23:49 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R13: Clasificación correcta — lo arregla N9.676 (lleva 5 validaciones seguidas en rojo)
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 44 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 45 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
@@ -60,9 +59,8 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q043 (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? — falta P4
 - Q046 (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) — falta P4
 - Q051 (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden — falta R44
-- Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta P4, R13
+- Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta P4
 - Q053 (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada — falta P4
-- Q058 (mensaje 76): Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) — falta R13
 - Q061 (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82) — falta R44
 - Q068 (mensaje 85): Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados — falta R47
 - Q070 (mensaje 85): Cómo se decidieron los géneros y subgéneros — falta R46

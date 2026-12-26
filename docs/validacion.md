@@ -9,7 +9,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Capa | 🟢 | 🟡 | 🔴 | ⚪ | ⚫ |
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
-| clasificacion | 7 | 1 | 1 | 0 | 0 |
+| clasificacion | 8 | 1 | 0 | 0 | 0 |
 | datos | 12 | 2 | 1 | 0 | 1 |
 | descubrimiento | 5 | 1 | 0 | 0 | 0 |
 | estudio | 1 | 0 | 0 | 0 | 0 |
@@ -22,9 +22,9 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | validacion | 3 | 0 | 0 | 0 | 0 |
 | web | 272 | 0 | 0 | 0 | 1 |
 
-**Total: 359 requisitos** · cumplen 342 · aviso 10 · no cumplen 2 · sin datos 0 · sin comprobación 5
+**Total: 359 requisitos** · cumplen 343 · aviso 10 · no cumplen 1 · sin datos 0 · sin comprobación 5
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 0, 🟡 0) · vigila 214 (🔴 2, 🟡 10) · info 4 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 0, 🟡 0) · vigila 214 (🔴 1, 🟡 10) · info 4 (🔴 0, 🟡 0)
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -33,24 +33,18 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 - fuente «roar»: 64 → 0
 - motivo «EP»: 337 → 444
 - motivo «fuera de la ventana»: 79 → 44
-- motivo «no es un disco»: 119 → 384
+- motivo «no es un disco»: 119 → 437
 - fuente «roar» ha dejado de dar discos (64 → 0)
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **muestra_de_referencia**: 179 de 276 discos de prueba ciega exactamente bien (intervalo 95 %: 59.1–70.2 %); mínimo 65.0 %; muestra ciega: 276 revisadas y 39 por revisar; 15 desaparecidos aparte (no cuentan como fallo) — 64.9
-    - Puddle of Mudd – Kiss the Machine: le falta modern-hard-rock
-    - Feeder – Comfort in Sound Live: le falta pop-rock
-    - Andy Hedges – The Westerner: le falta americana
-    - Saint Agnes – Your God Fearing Days are About to Begin: le falta blues-rock; sobra traditional-country
-    - Will Hoge – Sweet Misery: le falta alt-country|southern-rock; falta la familia country|hardrock
-- 🔴 **resenas_cobertura**: 9732 de 21184 discos publicados tienen reseña = 45.9 % (mínimo 30.0 %); tres o más: 12.1 %; por familia: blues 77.4 %; country 57.6 %; folk 53.7 %; hardrock 51.9 %; indiepop 39.5 %; metal 59.4 %; punkgarage 45.0 %; rock 48.0 %; synthdark 17.8 %; 8781 discos solo de radar = 41.5 % (máximo 40.0 %) — 45.9
-- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados — 6
+- 🔴 **resenas_cobertura**: 9729 de 21176 discos publicados tienen reseña = 45.9 % (mínimo 30.0 %); tres o más: 12.1 %; por familia: blues 77.4 %; country 57.6 %; folk 53.7 %; hardrock 51.9 %; indiepop 39.5 %; metal 59.4 %; punkgarage 45.1 %; rock 48.1 %; synthdark 17.8 %; 8776 discos solo de radar = 41.4 % (máximo 40.0 %) — 45.9
+- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados — 7
     - Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)
     - Aja Ireland – Cryptid: clasificación: fuente mixta y ningún subgénero de la taxonom
+    - Femi Kuti – Journey Through Life: clasificación: fuente mixta y ningún subgénero de la taxonom
     - LIFE – LIFE: clasificación: fuente mixta y ningún subgénero de la taxonom
     - 100%WET – 100%WET: clasificación: fuente mixta y ningún subgénero de la taxonom
-    - Croz Boyce – Croz Boyce: clasificación: fuente mixta y ningún subgénero de la taxonom
 - 🟡 **titulos_de_noticia**: no son discos o repiten identificador: siguen en los datos y la web ya los deja fuera (los quitará la próxima clasificación) — 255
     - GUILD MERCHANT – キャップストーン
     - undersaken – 試合終了
@@ -113,13 +107,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - mismo álbum en Bandcamp: Nox Arcana – Winter Songs | Nox Arcana – Dark of Winter
 - 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 84 % (aviso 70 %, fallo 90 %) — 84.5
     - anio: 3.38 MB de 4.00 (84 %)
-    - artistas: 0.81 MB de 1.00 (82 %)
+    - artistas: 0.81 MB de 1.00 (81 %)
     - buscar: 2.35 MB de 3.00 (78 %)
 - 🟡 **reglas_y_cache_al_dia**: solo el 3.6 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 3.6
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**313 peticiones** sacadas del chat · cumplidas 200 · pendientes 86 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
+**313 peticiones** sacadas del chat · cumplidas 201 · pendientes 85 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
 
 | Petición | Mensaje | Qué pediste | Estado | Qué falta |
 |---|---:|---|---|---|
@@ -131,9 +125,8 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 pendiente | P4 |
 | Q046 | 52 | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 pendiente | P4 |
 | Q051 | 57 | Saber cómo entran los discos nuevos cada semana y que no se pierden | 🔴 pendiente | R44 |
-| Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4, R13 |
+| Q052 | 57 | Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) | 🔴 pendiente | P4 |
 | Q053 | 59 | Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada | 🔴 pendiente | P4 |
-| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 pendiente | R13 |
 | Q061 | 80 | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 pendiente | R44 |
 | Q068 | 85 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados | 🔴 pendiente | R47 |
 | Q070 | 85 | Cómo se decidieron los géneros y subgéneros | 🔴 pendiente | R46 |
@@ -281,6 +274,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q055 | 67 | Lo valoras tú contra los requisitos, no yo | 🟢 cumplida | — |
 | Q056 | 73 | Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos e | 🟢 cumplida | — |
 | Q057 | 74 | Todos los años y meses en los filtros y filtros rápidos de fechas | 🟢 cumplida | — |
+| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🟢 cumplida | — |
 | Q059 | 76 | Enlace a Tidal (¿fijo o búsqueda?) | 🟢 cumplida | — |
 | Q060 | 77 | Enlace de cada canción | 🟢 cumplida | — |
 | Q062 | — | ¿Cómo haces las críticas? Ella Langley – Dandelion es muy famoso y no tiene ninguna (mensaje con capturas) | 🟢 cumplida | — |
@@ -439,13 +433,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Acierto de la clasificación (muestra ciega revisada)
 
-227 casos. Acierto del subgénero principal **0.9075** (206 de 227) · F1 jerárquica **0.8743** (hP 0.8911, hR 0.8581) · cobertura 0.9824 (acierto sobre los respondidos 0.9238).
+227 casos. Acierto del subgénero principal **0.9075** (206 de 227) · F1 jerárquica **0.8758** (hP 0.8914, hR 0.8608) · cobertura 0.9824 (acierto sobre los respondidos 0.9238).
 
 | Nivel | Precisión | Recuerdo | F1 |
 |---|---:|---:|---:|
-| subgenero | 0.8535 | 0.8401 | 0.8468 |
-| grupo | 0.913 | 0.8583 | 0.8848 |
-| familia | 0.9196 | 0.8827 | 0.9008 |
+| subgenero | 0.8539 | 0.8423 | 0.8481 |
+| grupo | 0.9133 | 0.861 | 0.8864 |
+| familia | 0.9199 | 0.8858 | 0.9025 |
 
 | Familia | Casos | Bien | Acierto |
 |---|---:|---:|---:|
@@ -453,7 +447,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | country | 39 | 37 | 0.9487 |
 | folk | 27 | 21 | 0.7778 |
 | hardrock | 32 | 26 | 0.8125 |
-| indiepop | 42 | 33 | 0.7857 |
+| indiepop | 42 | 34 | 0.8095 |
 | metal | 64 | 64 | 1.0 |
 | punkgarage | 35 | 32 | 0.9143 |
 | rock | 41 | 33 | 0.8049 |
@@ -509,7 +503,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R9 | Familias "en foco" de agenda-conciertos (rock y metal, punk y garage, indie y pop-rock, bl | clasificacion | vigila | clasificar | 🟢 cumple |
 | R10 | Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv | clasificacion | vigila | clasificar | 🟢 cumple |
 | R12 | LLM solo con el plan Pro, sin pagar API | procesos | bloquea | orquestacion | 🟢 cumple |
-| R13 | Clasificación correcta | clasificacion | vigila | clasificar | 🔴 no cumple |
+| R13 | Clasificación correcta | clasificacion | vigila | clasificar | 🟢 cumple |
 | R14 | Usar todas las fuentes posibles y verificar cada una: prensa, listados y sellos concretos, | fuentes | vigila | recoger | 🟢 cumple |
 | R15 | 5 fuentes extra por familia | fuentes | vigila | recoger | 🟢 cumple |
 | R17 | Bandcamp ≤ 1 petición / 4 s; MusicBrainz ≤ 1 / s | fuentes | vigila | recoger | 🟢 cumple |

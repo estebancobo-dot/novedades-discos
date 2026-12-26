@@ -76,10 +76,13 @@
    "desviacion_pct": 2.7
   },
   "validar": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-26T23:49:29+00:00",
-   "segundos": 0,
-   "estimado_seg": 55
+   "segundos": 56,
+   "estimado_seg": 55,
+   "fin": "2026-12-26T23:50:28+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 1.8
   }
  },
  "ejecucion": {
@@ -103,5 +106,5 @@
    "fecha": "2026-12-26T23:46:31+00:00"
   }
  ],
- "renovada": "2026-12-26T23:49:26+00:00"
+ "renovada": "2026-12-26T23:50:28+00:00"
 }
