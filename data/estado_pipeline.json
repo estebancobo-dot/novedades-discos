@@ -6711,10 +6711,255 @@
    "peticiones": 3
   },
   "busqueda_inversa": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-26T15:32:17+00:00",
-   "segundos": 0,
-   "estimado_seg": 211
+   "segundos": 218,
+   "estimado_seg": 211,
+   "fin": "2026-12-26T15:35:59+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 3.3,
+   "servicios": {
+    "hhv-mag.com": {
+     "red": 0,
+     "cache": 6,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "electricityclub.co.uk": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 9662,
+     "hallados": 2,
+     "bytes": 1666
+    },
+    "diymag.com": {
+     "red": 61,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 75286,
+     "hallados": 61,
+     "bytes": 7164863
+    },
+    "bigtakeover.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 6346,
+     "no_hallados": 1,
+     "hallados": 1,
+     "bytes": 17114
+    },
+    "kerrang.com": {
+     "red": 61,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 81961,
+     "hallados": 61,
+     "bytes": 15022761
+    },
+    "beatsperminute.com": {
+     "red": 61,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 12226,
+     "hallados": 61,
+     "bytes": 242703
+    },
+    "wonderboxmetal.com": {
+     "red": 61,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 24699,
+     "hallados": 61,
+     "bytes": 10042108
+    },
+    "twangville.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1921,
+     "hallados": 2,
+     "bytes": 719
+    },
+    "scenepointblank.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 11626,
+     "hallados": 3,
+     "bytes": 278098
+    },
+    "metaltrenches.com": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 9818,
+     "no_hallados": 1,
+     "hallados": 3,
+     "bytes": 43112
+    },
+    "bluesblastmagazine.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2795,
+     "hallados": 2,
+     "bytes": 2352
+    },
+    "joyzine.org": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 3154,
+     "hallados": 2,
+     "bytes": 496
+    },
+    "igloomag.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2208,
+     "hallados": 2,
+     "bytes": 345
+    },
+    "musicomh.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2014,
+     "hallados": 2,
+     "bytes": 478
+    },
+    "klofmag.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1974,
+     "hallados": 2,
+     "bytes": 412
+    },
+    "relix.com": {
+     "red": 3,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 7537,
+     "hallados": 3,
+     "bytes": 394970
+    },
+    "makingascene.org": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1584,
+     "hallados": 2,
+     "bytes": 2092
+    },
+    "nocleansinging.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2090,
+     "hallados": 2,
+     "bytes": 582
+    },
+    "xsnoize.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1609,
+     "hallados": 2,
+     "bytes": 666
+    },
+    "velvetthunder.co.uk": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1619,
+     "hallados": 2,
+     "bytes": 1044
+    },
+    "americanahighways.org": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 2480,
+     "hallados": 2,
+     "bytes": 3785
+    },
+    "americana-uk.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 973,
+     "hallados": 2,
+     "bytes": 531
+    },
+    "distortedsoundmag.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 571,
+     "hallados": 2,
+     "bytes": 244
+    },
+    "v13.net": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1118,
+     "hallados": 2,
+     "bytes": 313
+    }
+   },
+   "peticiones": 286
   }
  },
  "ejecucion": {
@@ -6744,54 +6989,54 @@
    "no_hallados": 1
   },
   "americana-uk.com": {
-   "red": 5,
+   "red": 7,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 2007,
-   "hallados": 5,
-   "bytes": 671879
+   "ms": 2980,
+   "hallados": 7,
+   "bytes": 672410
   },
   "klofmag.com": {
-   "red": 3,
+   "red": 5,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 912,
-   "hallados": 3,
-   "bytes": 7694
+   "ms": 2886,
+   "hallados": 5,
+   "bytes": 8106
   },
   "americanahighways.org": {
-   "red": 3,
+   "red": 5,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 2462,
-   "hallados": 3,
-   "bytes": 274228
+   "ms": 4942,
+   "hallados": 5,
+   "bytes": 278013
   },
   "twangville.com": {
-   "red": 5,
+   "red": 7,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 1858,
-   "hallados": 5,
-   "bytes": 4363
+   "ms": 3779,
+   "hallados": 7,
+   "bytes": 5082
   },
   "bluesblastmagazine.com": {
-   "red": 6,
+   "red": 8,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 2540,
-   "hallados": 6,
-   "bytes": 418927
+   "ms": 5335,
+   "hallados": 8,
+   "bytes": 421279
   },
   "thequietus.com": {
    "red": 4,
@@ -6835,51 +7080,54 @@
    "bytes": 996
   },
   "musicomh.com": {
-   "red": 2,
+   "red": 4,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 1029,
-   "hallados": 2,
-   "bytes": 2
+   "ms": 3043,
+   "hallados": 4,
+   "bytes": 480
   },
   "makingascene.org": {
-   "red": 2,
+   "red": 4,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 587,
-   "hallados": 2,
-   "bytes": 4138
+   "ms": 2171,
+   "hallados": 4,
+   "bytes": 6230
   },
   "distortedsoundmag.com": {
-   "red": 24,
+   "red": 26,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 12909,
-   "hallados": 24,
-   "bytes": 1302671
+   "ms": 13480,
+   "hallados": 26,
+   "bytes": 1302915
   },
   "nocleansinging.com": {
-   "red": 2,
+   "red": 4,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 1878,
-   "hallados": 2,
-   "bytes": 2
+   "ms": 3968,
+   "hallados": 4,
+   "bytes": 584
   },
   "velvetthunder.co.uk": {
-   "red": 0,
+   "red": 2,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
-   "errores": 0
+   "errores": 0,
+   "ms": 1619,
+   "hallados": 2,
+   "bytes": 1044
   },
   "progreport.com": {
    "red": 0,
@@ -6889,14 +7137,14 @@
    "errores": 0
   },
   "scenepointblank.com": {
-   "red": 26,
+   "red": 29,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 8091,
-   "hallados": 26,
-   "bytes": 5390120
+   "ms": 19717,
+   "hallados": 29,
+   "bytes": 5668218
   },
   "folking.com": {
    "red": 2,
@@ -6919,15 +7167,15 @@
    "bytes": 23977
   },
   "bigtakeover.com": {
-   "red": 2,
+   "red": 4,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 1230,
-   "no_hallados": 1,
-   "hallados": 1,
-   "bytes": 169011
+   "ms": 7576,
+   "no_hallados": 2,
+   "hallados": 2,
+   "bytes": 186125
   },
   "boolintunes.com": {
    "red": 0,
@@ -6944,15 +7192,15 @@
    "errores": 0
   },
   "metaltrenches.com": {
-   "red": 2,
+   "red": 6,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 14892,
-   "no_hallados": 1,
-   "hallados": 1,
-   "bytes": 21783
+   "ms": 24710,
+   "no_hallados": 2,
+   "hallados": 4,
+   "bytes": 64895
   },
   "seaoftranquility.org": {
    "red": 2,
@@ -6972,21 +7220,24 @@
    "errores": 0
   },
   "kerrang.com": {
-   "red": 2,
+   "red": 63,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 1965,
-   "hallados": 2,
-   "bytes": 258498
+   "ms": 83926,
+   "hallados": 63,
+   "bytes": 15281259
   },
   "electricityclub.co.uk": {
-   "red": 0,
+   "red": 2,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
-   "errores": 0
+   "errores": 0,
+   "ms": 9662,
+   "hallados": 2,
+   "bytes": 1666
   },
   "thefirenote.com": {
    "red": 0,
@@ -7069,11 +7320,14 @@
    "errores": 0
   },
   "igloomag.com": {
-   "red": 0,
+   "red": 2,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
-   "errores": 0
+   "errores": 0,
+   "ms": 2208,
+   "hallados": 2,
+   "bytes": 345
   },
   "femmetal.rocks": {
    "red": 2,
@@ -7086,18 +7340,24 @@
    "bytes": 2
   },
   "beatsperminute.com": {
-   "red": 0,
+   "red": 61,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
-   "errores": 0
+   "errores": 0,
+   "ms": 12226,
+   "hallados": 61,
+   "bytes": 242703
   },
   "diymag.com": {
-   "red": 0,
+   "red": 61,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
-   "errores": 0
+   "errores": 0,
+   "ms": 75286,
+   "hallados": 61,
+   "bytes": 7164863
   },
   "heavyblogisheavy.com": {
    "red": 0,
@@ -7121,11 +7381,14 @@
    "errores": 0
   },
   "relix.com": {
-   "red": 0,
+   "red": 3,
    "cache": 31,
    "304": 0,
    "404_cache": 0,
-   "errores": 0
+   "errores": 0,
+   "ms": 7537,
+   "hallados": 3,
+   "bytes": 394970
   },
   "holler.country": {
    "red": 3,
@@ -7160,11 +7423,14 @@
    "errores": 0
   },
   "v13.net": {
-   "red": 0,
+   "red": 2,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
-   "errores": 0
+   "errores": 0,
+   "ms": 1118,
+   "hallados": 2,
+   "bytes": 313
   },
   "theeliteextremophile.com": {
    "red": 0,
@@ -7174,25 +7440,34 @@
    "errores": 0
   },
   "xsnoize.com": {
-   "red": 0,
+   "red": 2,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
-   "errores": 0
+   "errores": 0,
+   "ms": 1609,
+   "hallados": 2,
+   "bytes": 666
   },
   "joyzine.org": {
-   "red": 0,
+   "red": 2,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
-   "errores": 0
+   "errores": 0,
+   "ms": 3154,
+   "hallados": 2,
+   "bytes": 496
   },
   "wonderboxmetal.com": {
-   "red": 0,
+   "red": 61,
    "cache": 1,
    "304": 0,
    "404_cache": 0,
-   "errores": 0
+   "errores": 0,
+   "ms": 24699,
+   "hallados": 61,
+   "bytes": 10042108
   },
   "whiskeyriff.com": {
    "red": 2,
@@ -12763,7 +13038,14 @@
    "ms": 51386,
    "hallados": 1,
    "bytes": 34369973
+  },
+  "hhv-mag.com": {
+   "red": 0,
+   "cache": 6,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
   }
  },
- "renovada": "2026-12-26T15:32:11+00:00"
+ "renovada": "2026-12-26T15:35:59+00:00"
 }
