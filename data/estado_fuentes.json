@@ -4894,28 +4894,29 @@
   }
  },
  "etiquetas_extra": {
-  "discos_sin_subgenero": 8991,
-  "con_subgenero_tras_extra": 469,
+  "discos_sin_subgenero": 10154,
+  "con_subgenero_tras_extra": 121,
   "consultas": {
-   "wikidata": 39,
-   "deezer": 7680,
-   "theaudiodb": 368,
-   "discogs": 348,
-   "tidal": 25
+   "wikidata": 94,
+   "discogs": 1051,
+   "theaudiodb": 929,
+   "deezer": 646,
+   "tidal": 403
   },
   "omitidas": {
-   "theaudiodb": 355
+   "theaudiodb": 114
   },
   "llamadas_reales": {
-   "wikidata": 39,
-   "deezer": 7090,
-   "theaudiodb": 368,
-   "discogs": 263,
-   "tidal": 25
+   "wikidata": 94,
+   "theaudiodb": 929,
+   "discogs": 891,
+   "deezer": 635,
+   "tidal": 400
   },
   "desde_cache": {
-   "deezer": 590,
-   "discogs": 85
+   "discogs": 160,
+   "deezer": 11,
+   "tidal": 3
   },
   "bloqueos": {},
   "avisos": [],
