@@ -270,6 +270,10 @@ def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, 
     por_mes.escribir(p_discos, [{**d1[0], "marca": 1}])         # si se repitiera, volvería a escribirlo
     C.main()
     assert por_mes.leer(p_discos)[0].get("marca") == 1           # se saltó
+    de_verdad = C._bytes
+    monkeypatch.setattr(C, "_bytes", lambda p: de_verdad(p) + (b"# otro" if p.endswith("consolidar.py") else b""))
+    C.main()
+    assert "marca" not in por_mes.leer(p_discos)[0]              # con el programa cambiado se repite, aunque los datos sean los mismos
     # mapear resuelve «mysterycore» → beta: reglas nuevas, misma lista de candidatos → se repite y cuenta cuántos cambian
     por_mes.escribir(p_discos, d1)
     m = tmp_path / "mapeo_etiquetas.csv"
@@ -277,6 +281,11 @@ def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, 
     C.main()
     est2 = json.loads((tmp_path / "estado_fuentes.json").read_text(encoding="utf-8"))["clasificacion"]
     assert est2["version_reglas"] != est["version_reglas"] and est2["cambian_subgenero_segunda_pasada"] == 1
+    # «veces» = en cuántos discos sale hoy la etiqueta, también si ya está resuelta: se quedaba con el número del primer día
+    cand.append({**cand[0], "artista": "Eva", "titulo": "Dos", "etiquetas_originales": ["Mysterycore", "mysterycore"]})
+    (tmp_path / "candidatos.json").write_text(json.dumps(cand), encoding="utf-8")
+    C.main()
+    assert int(C.cargar_mapeo(str(m))["mysterycore"]["veces"]) == 2
 
 def test_disco_danado_no_para_la_fase(tmp_path, monkeypatch):
     """T-C1: un registro roto se aparta con su motivo y los demás siguen."""

@@ -85,16 +85,22 @@ def main(args: list[str] | None = None) -> int:
         print(f"Respuestas con formato inválido ({e}): no se aplica nada.")
         return 1
     tax = Taxonomia(cargar_yaml(config["rutas"]["taxonomia"]))
-    aplicadas, rechazadas = aplicar(mapeo, respuestas if isinstance(respuestas, dict) else {}, tax)
+    if not isinstance(respuestas, dict):
+        print("Respuestas con formato inválido (se espera {etiqueta: [género, nota]}): no se aplica nada.")
+        return 1
+    aplicadas, rechazadas = aplicar(mapeo, respuestas, tax)
     from .mapear import completar_mapeo
     completar_mapeo(mapeo, tax)
     guardar_mapeo(p_mapeo, mapeo)
-    os.remove(p)
-    if os.path.exists(ruta(PENDIENTES)):
-        os.remove(ruta(PENDIENTES))
+    if rechazadas:                                    # se quedan en el fichero para corregirlas: se borraban con las buenas
+        guardar_json(p, {e: respuestas[e] for e in rechazadas}, ensure_ascii=False, indent=1)
+    else:
+        os.remove(p)
+        if os.path.exists(ruta(PENDIENTES)):
+            os.remove(ruta(PENDIENTES))
     print(f"Respuestas aplicadas: {aplicadas} · rechazadas (id inexistente o formato): {len(rechazadas)}"
           + (f" → {', '.join(rechazadas[:10])}" if rechazadas else ""))
-    return 0
+    return 1 if rechazadas else 0
 
 
 if __name__ == "__main__":

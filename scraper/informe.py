@@ -150,9 +150,9 @@ def main():
             acuerdo += 1
         else:
             desacuerdos.append(d)
-    w(f"No hay una referencia independiente fiable (AOTY no es legible). Como control, en los {total_h} discos en "
+    w(f"No hay una referencia independiente fiable (AOTY no es legible). En los {total_h} discos en "
       f"los que la prensa da un género reconocible, el subgénero asignado lo incluye en **{pct(acuerdo, total_h)}** "
-      f"de los casos. Discos sin subgénero: **{n - con_sub}** ({pct(n - con_sub, n)}).\n")
+      f"de los casos (no mide el acierto: esas etiquetas son también las que deciden). Discos sin subgénero: **{n - con_sub}** ({pct(n - con_sub, n)}).\n")
     if desacuerdos:
         w("Ejemplos de desacuerdo para revisar:\n")
         for d in desacuerdos[:10]:
@@ -223,8 +223,8 @@ def main():
         c = Counter(r.get("resultado") for r in rev)
         juzgados = c["correcto"] + c["parcial"] + c["incorrecto"]
         w("### Aciertos medidos en una muestra revisada\n")
-        w(f"Muestra al azar de **{len(rev)}** discos revisados uno a uno (`data/revision_clasificacion.csv`), "
-          "según lo que se sabe de cada artista y el género que da la propia reseña.\n")
+        w(f"**{len(rev) - c['por_revisar']}** discos revisados uno a uno por Claude (los de ajuste de `data/revision_clasificacion.csv`; los de prueba se miden en `validacion.md`). No es una muestra al azar: "
+          "lleva más géneros raros que la web, y se revisó viendo la respuesta del programa. No la ha comprobado ninguna persona.\n")
         w(f"- De los **{juzgados}** con subgénero que se pueden juzgar: correctos **{pct(c['correcto'], juzgados)}**, "
           f"parcialmente correctos (algún subgénero de más) {pct(c['parcial'], juzgados)}, incorrectos {pct(c['incorrecto'], juzgados)}.")
         w(f"- Sin subgénero (pero en su familia): {c['sin_subgenero']} · sin datos suficientes para juzgar: {c['no_verificable']}.")

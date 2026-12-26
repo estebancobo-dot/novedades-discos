@@ -519,12 +519,15 @@ def _bytes(p: str) -> bytes:
 
 
 def _huella_entradas(config: dict, rutas: dict, version: str, ventana) -> str:
-    """T-D2: huella de lo que lee `clasificar` (reglas + entradas). Si no cambia, repetir la pasada da lo mismo."""
+    """T-D2: huella de lo que lee `clasificar` (reglas + entradas) y del propio programa: con código nuevo y los mismos datos decía «sin cambios» y se quedaba el
+    resultado viejo, también en las Pruebas. Si no cambia nada, repetir la pasada da lo mismo."""
     try:
         desc = [x for x in datos_io.leer(config, "descartado", []) if not x["motivo"].startswith(("clasificación:", "no es un disco"))]       # lo que la propia clasificación añade no cuenta
     except (ValueError, KeyError, TypeError):
         desc = None
-    return _sha(version, datos_io.huella(config, "candidato"), json.dumps(desc, sort_keys=True, ensure_ascii=False), _bytes(ruta(rutas["fuentes"])),
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    codigo = _sha(*(_bytes(os.path.join(aqui, f)) for f in ("clasificar.py", "consolidar.py", "fusion.py", "util.py")))
+    return _sha(version, codigo, datos_io.huella(config, "candidato"), json.dumps(desc, sort_keys=True, ensure_ascii=False), _bytes(ruta(rutas["fuentes"])),
                 _bytes(ruta("data/revision_descartes.csv")), json.dumps(config.get("consolidacion") or {}, sort_keys=True, default=str),
                 json.dumps(ventana))
 
@@ -743,6 +746,10 @@ def main():
         else:
             et, ej = ejemplo[n]
             mapeo[n] = {"etiqueta": et, "subgenero": "pendiente", "origen": "", "fecha": hoy, "veces": veces, "ejemplo": ej}
+    # en cuántos discos sale hoy cada etiqueta: se quedaba en lo que hubiera el día que se resolvió («Classical Period», 1, y son 134) y las propuestas salían mal ordenadas
+    discos_con = Counter(n for d in discos for n in {normalizar(t) for e, _ in etiquetas_de(d, tax) for t in (e, *_trocear(e, tax.rx_troceo))})
+    for n, fila in mapeo.items():
+        fila["veces"] = discos_con[n]
     guardar_mapeo(p_mapeo, mapeo)
     for d in quedan:                                            # unir dos fichas o fiarse de una reseña cambia la fecha; el estado sale siempre de ella
         d["estado"] = "proximamente" if (d.get("fecha") or "") > hoy else "publicado"

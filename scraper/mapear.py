@@ -284,7 +284,7 @@ def propuestas_subgenero(mapeo: dict, minimo: int = 1) -> list[dict]:
     taxonomía («ninguno»), ordenadas por nº de discos. Solo es una LISTA para que una persona decida; nunca toca la taxonomía."""
     res = []
     for k, f in mapeo.items():
-        if f.get("subgenero") != "ninguno":
+        if f.get("subgenero") != "ninguno" or f.get("tipo") == "generica":        # «Country Music» ya da la familia country: no falta en la lista
             continue
         m = RX_FUERA.search(f.get("nota") or "")
         veces = int(f.get("veces") or 0)
