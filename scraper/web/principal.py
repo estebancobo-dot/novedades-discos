@@ -72,6 +72,20 @@ def caras_genero(indice: list[dict]) -> dict:
     return caras
 
 
+def sin_familias(discos: list[dict], familias: dict) -> list[dict]:
+    """Los géneros grandes de un disco se saben por sus subgéneros: solo se escriben si no son justo esos (eran 100 KB de `inicio_resto.json`).
+    La web los vuelve a poner al leerlo (`normalizar`, site/js/06-busqueda-datos.js)."""
+    de: dict[str, set] = {}
+    for clave, f in familias.items():
+        for g in f["grupos"]:
+            for s in g["subs"]:
+                de.setdefault(s["id"], set()).add(clave)
+    def sobran(d: dict) -> bool:
+        subs = d.get("subgeneros") or []
+        return bool(subs) and set().union(*(de.get(s, set()) for s in subs)) == set(d.get("familias") or [])
+    return [{k: v for k, v in d.items() if k != "familias"} if sobran(d) else d for d in discos]
+
+
 def ficheros_por_fecha(base: str, indice: list[dict]) -> tuple[dict, dict]:
     """data/anio/AAAA.json y data/mes/AAAA-MM.json. N9.115: por meses (unos 60 KB comprimidos), un año por fechas se ve con el último mes, sin bajar los 700 KB del año."""
     por_anio, por_mes = {}, {}
@@ -322,7 +336,7 @@ def main():
     hoy_i = dt.date.fromisoformat(actualizado)
     desde_primera = max(desde_inicio, primera_pantalla_desde(hoy_i, int(cfg_web.get("inicio_primera_dias", 45))))
     with escribir(os.path.join(base, "data/inicio_resto.json")) as f:
-        json.dump(con_esquema({"discos": [x for x in completo["discos"] if desde_inicio <= x["fecha"] < desde_primera]}), f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(con_esquema({"discos": sin_familias([x for x in completo["discos"] if desde_inicio <= x["fecha"] < desde_primera], completo["familias"])}), f, ensure_ascii=False, separators=(",", ":"))
     # «Under the radar» se calcula sobre toda la ventana de inicio, no solo sobre `inicio.json`: sus discos (el criterio de `under_radar`) van aparte en
     # `radar_discos`, así la portada los pinta ya y no cambia cuando llega `inicio_resto.json` (que se pide en silencio). Igual con los «Imprescindibles» del mes anterior
     ur = completo.get("under_radar") or {}

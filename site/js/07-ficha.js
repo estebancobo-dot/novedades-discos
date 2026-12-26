@@ -260,10 +260,10 @@ function htmlRelacionados(d) {
   if (d._rel) return htmlRelacionadosDe(d._rel.p, d._rel.m, d);          // N9.102-4.5: ya vienen elegidas en el fichero del disco
   const mismos = DATOS.discos.filter(x => x.id !== d.id && norm(x.artista) === norm(d.artista)).sort((a, b) => b.fecha.localeCompare(a.fecha));
   // parecidos: comparten algún subgénero, de otro artista, ordenados por subgéneros en común y cercanía de fecha
-  const subsD = new Set(d.subgeneros), tD = Date.parse(d.fecha);
-  const parecidos = subsD.size ? DATOS.discos
-    .filter(x => x.id !== d.id && norm(x.artista) !== norm(d.artista) && x.subgeneros.some(s => subsD.has(s)))
-    .map(x => [x, x.subgeneros.filter(s => subsD.has(s)).length, Math.abs(Date.parse(x.fecha) - tD)])
+  const campo = d.subgeneros.length ? "subgeneros" : "familias", suyos = new Set(d[campo]), tD = Date.parse(d.fecha);      // sin subgénero, los de su género grande
+  const parecidos = suyos.size ? DATOS.discos
+    .filter(x => x.id !== d.id && norm(x.artista) !== norm(d.artista) && x[campo].some(s => suyos.has(s)))
+    .map(x => [x, x[campo].filter(s => suyos.has(s)).length, Math.abs(Date.parse(x.fecha) - tD)])
     .sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, 6).map(([x]) => x) : [];
   return htmlRelacionadosDe(parecidos, mismos, d);
 }
