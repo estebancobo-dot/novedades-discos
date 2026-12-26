@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-26 23:50 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T23:50:25+00:00.
+Escrito solo el 2026-12-26 23:57 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T23:57:53+00:00.
 
 ## Cuánto está hecho
 
@@ -37,7 +37,7 @@ Escrito solo el 2026-12-26 23:50 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 45 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 46 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
