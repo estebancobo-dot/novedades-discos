@@ -207,6 +207,9 @@ def test_dos_fichas_de_musicbrainz_del_mismo_disco():
     assert quedan(("Kai Hansen", "Born With a Hammer", "2026-09-18"), ("Hansen", "Born with a Hammer", "2026-09-18")) == 1
     assert quedan(("Jizzy Pearl's Love/Hate", "Punk Rock Fiesta!", "2025-03-01"), ("Love/Hate", "Punk Rock Fiesta!", "2025-05-02")) == 1
     assert quedan(("Kai Hansen", "Hammer", "2026-09-18"), ("Hansen", "Hammer", "2026-11-18")) == 2
+    trio = "Shye Ben Tzur, Jonny Greenwood{} and The Rajasthan Express"          # título corto: solo con el mismo nombre y el mismo día
+    assert quedan((trio.format(","), "Ranjha", "2026-05-08"), (trio.format(""), "Ranjha", "2026-05-08")) == 1
+    assert quedan((trio.format(","), "Ranjha", "2026-05-08"), (trio.format(""), "Ranjha", "2026-05-09")) == 2
     assert quedan(("Kai Hansen", "Born With a Hammer", "2026-09-18"), ("Beck Hansen", "Born With a Hammer", "2026-09-18")) == 2
     assert quedan(("Kai Hansen", "Born With a Hammer", "2026-09-18"), ("Hansen", "Born With a Song", "2026-09-18")) == 2
 
