@@ -112,11 +112,16 @@ def _bc_seguro(bc, titulo, url_disco, url_artista) -> None:
         pass
 
 
-def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str]) -> dict[str, int]:
+def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str], conocidos: set[str] = frozenset()) -> dict[str, int]:
     """N9.653: rellena lo que falta (nunca pisa lo que hay) con los detalles de la copia completa de MusicBrainz, también en los discos que hoy no se
-    han leído. Un idioma que no es de los nuestros solo se cuenta: quitar un disco no se decide aquí."""
-    n = {"sellos": 0, "números de canciones": 0, "idiomas": 0, "créditos": 0, "en otro idioma": 0, "listas de canciones": 0}
+    han leído. Un idioma que no es de los nuestros solo se cuenta: quitar un disco no se decide aquí.
+    N9.672: las canciones son siempre las suyas (dominio público); las que se guardaron de Deezer se quitan, que sus condiciones prohíben tener copia."""
+    n = {"sellos": 0, "números de canciones": 0, "idiomas": 0, "créditos": 0, "en otro idioma": 0, "listas de canciones": 0, "listas de Deezer quitadas": 0}
     for d in discos:
+        de_deezer = bool(d.get("canciones")) and d.get("canciones_origen") != "musicbrainz"
+        if de_deezer:
+            d["canciones"] = []
+            n["listas de Deezer quitadas"] += 1
         x = copia.de(d["mbid"]) if d.get("mbid") else None
         if not x:
             continue
@@ -124,9 +129,12 @@ def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str]) -> dict
             if valor and not d.get(campo):
                 d[campo] = valor
                 n[nombre] += 1
-        if not d.get("canciones") and (lista := copia.canciones(d["mbid"])) and len(lista) == d.get("pistas"):
-            d["canciones"], d["canciones_origen"] = lista, "musicbrainz"      # si luego aparecen en Deezer, ganan esas: dicen cuál es la más escuchada
-            n["listas de canciones"] += 1
+        if lista := copia.canciones(d["mbid"]):
+            # sus títulos dicen el idioma si antes ya lo decían los de Deezer o si el disco es nuevo: rellenar uno que ya estaba no lo quita
+            if de_deezer or (d.get("canciones_origen") != "musicbrainz" and d["mbid"] not in conocidos):
+                d["titulos_dicen_idioma"] = True
+            n["listas de canciones"] += lista != d.get("canciones")
+            d["canciones"], d["canciones_origen"] = lista, "musicbrainz"
         if x["idioma"] and not d.get("idioma"):
             nuestro = x["idioma"] in idiomas | {"zxx", "mul"}
             n["idiomas" if nuestro else "en otro idioma"] += 1
@@ -188,15 +196,16 @@ def _fusionar(nuevos: list[dict], previos: dict, limite: dt.date, hoy: dt.date, 
 
 
 def fusionar_descartados(previos: list[dict], nuevos: list[dict], aceptados: list[dict], leidas: set | None,
-                         desde: str) -> list[dict]:
+                         desde: str, leido_desde: str = "") -> list[dict]:
     """Lecturas parciales (la semanal solo relee las últimas semanas; --solo, unas pocas fuentes): se conservan los
     descartes anteriores para que siga apuntado por qué falta un disco. Antes se sobrescribían (4-dic). Se quita un
     descarte anterior si el disco ya entró, si se ha vuelto a descartar ahora, si viene solo de fuentes releídas
-    con --solo o si quedó fuera de la ventana de fechas."""
+    con --solo o si quedó fuera de la ventana de fechas. Lo de antes de `leido_desde` no se ha vuelto a leer (--fechas, o las tres semanas de la semanal): no se
+    quita aunque su fuente se haya leído; lo que no tiene fecha, tampoco."""
     clave_d = lambda x: clave(x.get("artista") or "", x.get("titulo") or "")
     fuera = {clave_d(x) for x in aceptados} | {clave_d(x) for x in nuevos}
     quedan = [x for x in previos if clave_d(x) not in fuera and (x.get("fecha") or "9999") >= desde
-              and not (leidas and set(x.get("fuentes") or []) <= leidas)]
+              and not (leidas and set(x.get("fuentes") or []) <= leidas and (x.get("fecha") or ("" if leido_desde else "9999")) >= leido_desde)]
     return quedan + nuevos
 
 

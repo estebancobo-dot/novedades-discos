@@ -24,6 +24,15 @@ def quitar_homonimos_deezer(discos: list[dict], fama_art: dict, fans_min: int) -
     return sorted(fuera)
 
 
+def con_escuchas(canciones: list[dict] | None, pop: dict | None, minimo: int) -> list[dict] | None:
+    """N9.672: a cada canción, sus escuchas en ListenBrainz (`r`): con ellas la ficha marca «la más escuchada» y el buscador las ordena. Si el disco
+    suma menos de `minimo`, no dicen nada (cuatro escuchas de una persona) y no se ponen."""
+    escuchas = (pop or {}).get("c") or []
+    if not canciones or len(escuchas) != len(canciones) or sum(escuchas) < minimo:
+        return canciones or None
+    return [{**c, **({"r": r} if r else {})} for c, r in zip(canciones, escuchas)]
+
+
 def senales_fama(d: dict, fama_art: dict, popularidad: dict) -> dict:
     """Lo que dice lo conocido que es un disco (4-dic): seguidores del artista en Deezer, oyentes del artista y del
     disco en ListenBrainz, reseñas de prensa, listas de fin de año y si tiene artículo en Wikipedia."""

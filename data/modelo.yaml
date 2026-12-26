@@ -30,7 +30,7 @@ entidades:
         portada: {type: [string, 'null'], que: dirección de la foto}
         idioma: {enum: [eng, mul, zxx, null], que: inglés, varios idiomas o sin letra}
         pistas: {type: [integer, 'null'], minimum: 1}
-        canciones: {type: [array, 'null'], que: 'título, duración en segundos y popularidad en Deezer'}
+        canciones: {type: [array, 'null'], que: 'título y duración en segundos, de MusicBrainz (las escuchas de cada una, de ListenBrainz, van en data/popularidad.json)'}
         mbid: {type: [string, 'null'], pattern: '^[0-9a-f-]{36}$', que: identificador en MusicBrainz}
         mbid_artistas: {type: [array, 'null'], items: {type: string, pattern: '^[0-9a-f-]{36}$'}, que: une el disco con sus artistas}
         artista_por_nombre: {type: boolean, que: el artista se encontró por su nombre (no por el disco) y se rehace en cada carga}

@@ -21,7 +21,7 @@ from rapidfuzz.distance import Levenshtein
 from .config import cargar_yaml, ruta
 from .fusion import de_relleno, sin_repetir
 from .resenas import completar_resenas
-from .util import CIFRAS, canon, clave_nombre, fraccion_no_latina, normalizar, similitud, sin_acentos
+from .util import CIFRAS, canon, clave_nombre, de_una_lista, fraccion_no_latina, normalizar, similitud, sin_acentos
 
 LISTAS = ("fuentes", "resenas", "etiquetas_originales", "etiquetas_musicbrainz_bandcamp", "descripciones")
 
@@ -643,6 +643,7 @@ def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict
     fechas_mal = (config.get("reglas") or {}).get("fechas_a_confirmar") or {}
     from .clasificar import correcciones_etiquetas          # import tardío: clasificar importa este módulo
     corr, tope_titulo = correcciones_etiquetas(), float((config.get("reglas") or {}).get("max_no_latino_titulo", 1))
+    otra_lengua = bool((config.get("recogida") or {}).get("listas_de_cualquier_idioma"))
     rx_ep = [re.compile(p) for k in ("ep_en_descripcion", "ep_en_resena") if (p := (config.get("reglas") or {}).get(k))]
     recop = (config.get("consolidacion") or {}).get("titulo_recopilatorio")
     rx_recop = re.compile(recop) if recop else None
@@ -653,7 +654,7 @@ def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict
             or (rx_viejo and rx_viejo.search(d["titulo"] or "")) or sin_confirmar(d, esperas, hoy, fechas_mal) \
             or i in otras \
             or solo_por_etiquetas_corregidas(d, corr) \
-            or fraccion_no_latina(d["titulo"] or "") > tope_titulo
+            or (fraccion_no_latina(d["titulo"] or "") > tope_titulo and not (otra_lengua and de_una_lista(d)))
         (no if malo else si).append(d)
     fuentes = {f["id"]: f for f in cargar_yaml((config.get("rutas") or {}).get("fuentes", "data/fuentes.yaml"))["fuentes"]}
     for d in si:

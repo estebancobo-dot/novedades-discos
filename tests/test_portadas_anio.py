@@ -1,4 +1,4 @@
-"""N9.503: portadas de cada año en su repositorio, solo de Cover Art Archive, reanudable y sin insistir cuando el sitio pide parar."""
+"""N9.503 y N9.681: portadas de cada año en su repositorio, enteras, nunca de Deezer, reanudable y sin insistir cuando un sitio pide parar."""
 import datetime as dt
 import io
 import json
@@ -7,8 +7,9 @@ from PIL import Image, ImageCms
 
 from scraper import portadas_anio
 from scraper.config import cargar_config, codigo_web
-from scraper.http import Bloqueado, EstadoHTTP
-from scraper.portadas_anio import cola_del_anio, copiar, copias, navegador
+from scraper.http import Bloqueado, EstadoHTTP, Prohibido
+from scraper.portadas import nombre_propia
+from scraper.portadas_anio import cola_del_anio, copiar, copias, navegador, origen, webs_apagadas
 
 A, B, C = ("a" * 8 + "-0000-0000-0000-" + x * 12 for x in "123")
 HOY = dt.date(2026, 12, 22)
@@ -18,16 +19,15 @@ DISCOS = [{"fecha": "2025-01-01", "portada": caa(A), "resenas": []}, {"fecha": "
 PC = cargar_config()["portadas_anio"]
 
 
-def _foto(lado):
+def _foto(ancho, alto=None):
     b = io.BytesIO()
-    Image.new("RGB", (lado, lado), "red").save(b, "jpeg")
+    Image.new("RGB", (ancho, alto or ancho), "red").save(b, "jpeg")
     return b.getvalue()
 
 
 def test_la_cola_es_del_anio_sin_deezer_y_los_mas_resenados_primero():
-    assert cola_del_anio(DISCOS, ["2025"], {}, {}, HOY, 60) == [B, A]
-    assert cola_del_anio(DISCOS, ["2025"], {B: 800}, {A: "2026-12-01"}, HOY, 60) == []
-    assert cola_del_anio(DISCOS, ["2025"], {B: 800}, {A: "2026-01-01"}, HOY, 60) == [A]
+    cola = lambda hechas, sin: list(cola_del_anio(DISCOS, ["2025"], hechas, sin, HOY, 60, PC["no_copiar"]))
+    assert cola({}, {}) == [B, A] and cola({B: 800}, {A: "2026-12-01"}) == [] and cola({B: 800}, {A: "2026-01-01"}) == [A]
 
 
 class Nav:
@@ -143,3 +143,55 @@ def test_cada_fallo_dice_de_que_es(tmp_path, capsys):
     r = copiar(str(tmp_path), DISCOS, ["2025"], {**PC, "a_la_vez": 1}, nav, HOY)
     assert r["fallos"] == 2 and r["motivos"] == {"HTTP 500": 1, "UnidentifiedImageError": 1}
     assert f"{B}: HTTP 500" in capsys.readouterr().out
+
+
+BC, RV = "https://f4.bcbits.com/img/a123_2.jpg", "https://revista.example/wp/portada-300x300.jpg"
+OTRAS = [{"fecha": "2025-01-01", "portada": BC}, {"fecha": "2025-01-02", "portada": RV}]
+
+
+def test_las_de_bandcamp_y_las_de_la_resena_se_copian_por_la_misma_via(tmp_path):
+    """N9.681: antes iban aparte, a 600 px y con un tope de peso que dejaba las de mucho detalle en 433."""
+    nav = Nav(lambda u: EstadoHTTP("revista", 404) if u.endswith("portada.jpg") else _foto(1200))
+    r = copiar(str(tmp_path), OTRAS, ["2025"], {**PC, "a_la_vez": 1}, nav, HOY)
+    assert r["hechas"] == 2 and nav.pedidas == ["https://revista.example/wp/portada.jpg", RV, "https://f4.bcbits.com/img/a123_10.jpg"]      # la mayor; si no está, la que enlaza la revista
+    i = nombre_propia(BC)
+    assert {p.name for p in (tmp_path / "p" / i[:2]).iterdir()} == {f"{i}-400.avif", f"{i}-800.avif", f"{i}-500.jpg"}
+    assert Image.open(tmp_path / "p" / i[:2] / f"{i}-500.jpg").size == (500, 500)
+    assert copiar(str(tmp_path), OTRAS, ["2025"], PC, nav, HOY)["quedan"] == 0 and len(nav.pedidas) == 3
+
+
+def test_la_tira_que_recorta_la_revista_se_cambia_por_la_portada_entera():
+    f = "https://klofmag.com/wp-content/uploads/2025/01/cropped-onilu.jpg"
+    assert origen({"portada": f}, [])[1] == [f.replace("cropped-", ""), f]
+
+
+def test_si_la_revista_no_deja_se_usa_la_copia_que_ya_habia_y_las_demas_siguen(tmp_path):
+    i, j = nombre_propia(RV), nombre_propia(RV.replace("portada", "otra"))
+    mas = [*OTRAS, {"fecha": "2025-01-03", "portada": RV.replace("portada", "otra")}]
+    for error in (Bloqueado("revista: HTTP 403"), Prohibido("robots.txt"), EstadoHTTP("revista", 404)):
+        carpeta = tmp_path / type(error).__name__
+        nav = Nav(lambda u, e=error: _foto(600) if u == f"{PC['copias_antiguas']}{i}.webp" else EstadoHTTP("nuestra", 404) if u == f"{PC['copias_antiguas']}{j}.webp"
+                  else e if "revista" in u else _foto(1200))
+        carpeta.mkdir()
+        r = copiar(str(carpeta), mas, ["2025"], {**PC, "a_la_vez": 1}, nav, HOY)
+        assert r["hechas"] == 2 and r["parado"] is None and json.loads((carpeta / "indice.json").read_text()) == {i: 600, nombre_propia(BC): 800}
+        assert len([u for u in nav.pedidas if "revista" in u]) == {"Bloqueado": 1, "Prohibido": 2, "EstadoHTTP": 4}[type(error).__name__]      # a la que bloquea no se le insiste
+    nav = Nav(lambda u: _foto(600))
+    (tmp_path / "x").mkdir()
+    copiar(str(tmp_path / "x"), OTRAS, ["2025"], PC, nav, HOY, apagadas={"revista.example"})
+    assert not any("revista" in u for u in nav.pedidas)
+    assert "metalplanetmusic.com" in webs_apagadas() and "americana-uk.com" not in webs_apagadas()
+
+
+def test_ninguna_portada_se_recorta_y_las_recortadas_de_antes_se_rehacen(tmp_path):
+    """N9.681: a «Eons» de Mighty Old Redwood (804 × 1200) el recorte le quitaba el nombre del grupo."""
+    peq, gra, lado = copias(_foto(804, 1200), (400, 800), 50)
+    assert Image.open(io.BytesIO(peq)).size == (268, 400) and Image.open(io.BytesIO(gra)).size == (536, 800) and lado == 800
+    nav = Nav(lambda u: (_foto(168, 250) if A in u else _foto(250, 245)) if u.endswith("-250") else _foto(804, 1200))
+    copiar(str(tmp_path), DISCOS, ["2025"], PC, Nav(lambda u: _foto(1200)), HOY)
+    (tmp_path / "enteras.json").unlink()                      # como las 16.800 de antes: no se sabe si están enteras
+    r = copiar(str(tmp_path), DISCOS, ["2025"], {**PC, "a_la_vez": 1}, nav, HOY)
+    assert (r["hechas"], r["miradas"], r["quedan"], r["por_mirar"]) == (1, 1, 0, 0) and nav.pedidas == [caa(A), caa(A).replace("-250", "-1200"), caa(B)]
+    assert Image.open(tmp_path / "p" / A[:2] / f"{A}-800.avif").size == (536, 800) and Image.open(tmp_path / "p" / B[:2] / f"{B}-800.avif").size == (800, 800)
+    copiar(str(tmp_path), DISCOS, ["2025"], PC, nav, HOY)
+    assert len(nav.pedidas) == 3

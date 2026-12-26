@@ -496,6 +496,19 @@ def fuente_wikipedia(c):
 
 
 @comprobacion
+def criticas_de_wikipedia(c):
+    """N9.673: ¿lee algo la fase de críticas? Si Wikipedia cambia o frena, la fase sigue con lo guardado y no se notaba: día de la última lectura y parte de los artículos con críticas."""
+    u, p = c.umb.get("criticas_de_wikipedia") or {}, ruta(c.rutas.get("cache_criticas_wikipedia", "data/cache/criticas_wikipedia.json"))
+    cache = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    if not cache:
+        return R("sin_datos", detalle="aún no se ha leído ningún artículo")
+    ultima, con = max(e.get("fecha") or "" for e in cache.values()), round(100 * sum(bool(e.get("criticas")) for e in cache.values()) / len(cache), 1)
+    dias = (c.hoy - dt.date.fromisoformat(ultima)).days
+    mal = dias > int(u.get("max_dias", 14)) or con < float(u.get("con_criticas_min_pct", 40))
+    return R("fallo" if mal else "ok", con, f"{len(cache)} artículos, {con} % con críticas; el último, leído hace {dias} días")
+
+
+@comprobacion
 def radares_activos(c):
     est = c.estado_fuentes.get("fuentes") or {}
     r = {k: est.get(k, {}).get("estado") for k in ("radar_musicbrainz", "radar_deezer")}
@@ -515,7 +528,7 @@ def listas_anuales(c):
 
 @comprobacion
 def discos_de_las_listas(c):
-    """N9.665 (mensaje 597): cada disco de una lista de lo mejor del año, desde el primer año de la web, está en ella o apartado por una regla (EP, reedición, otro idioma…)."""
+    """N9.665 (mensaje 597): cada disco de una lista de lo mejor del año, desde el primer año de la web, está en ella o apartado por una regla (EP, reedición…)."""
     from ..web.listas import DeLaWeb
     u = c.umb.get("discos_de_las_listas") or {}
     listas = _leer(c.rutas.get("listas_anuales", "data/listas_anuales.json"), None)

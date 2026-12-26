@@ -2781,7 +2781,10 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
 // Sin ningún interruptor de pruebas: mide lo mismo que recibe quien usa la web.
 for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas', '?genero']]) {
   const ctx = await ctxN9(412), p = await ctx.newPage(), veces = {}; let cortadas = 0;
-  p.on('request', r => { if (r.resourceType() === 'image') veces[r.url()] = (veces[r.url()] || 0) + 1; });
+  // solo lo que viaja por la red: el aviso `request` también sale cuando el navegador saca la foto de su memoria (Chrome 161: 75 «repetidas» que no se bajaban)
+  const cdp = await ctx.newCDPSession(p), foto = {}; await cdp.send('Network.enable');
+  cdp.on('Network.requestWillBeSent', e => { if (e.type === 'Image') foto[e.requestId] = e.request.url; }); cdp.on('Network.requestServedFromCache', e => { delete foto[e.requestId]; });
+  cdp.on('Network.responseReceived', e => { const u = foto[e.requestId]; if (u && !e.response.fromDiskCache) veces[u] = (veces[u] || 0) + 1; });
   p.on('requestfailed', r => { if (r.resourceType() === 'image' && /ABORTED/.test(r.failure()?.errorText || '')) cortadas++; });
   await listoN9(p, url && '?sub=indie-rock&desde='); await p.waitForTimeout(1500);
   await p.evaluate(() => { const m = document.querySelector('#contenido'); window.__antes = [...m.querySelectorAll('.tarjeta')]; window.__quitadas = 0;
@@ -2789,9 +2792,9 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
   let tandas = 0;
   for (let i = 0; i < 24; i++) { const h = await p.evaluate(() => document.querySelectorAll('#contenido .tarjeta').length); await p.evaluate(() => scrollBy(0, innerHeight * 1.5)); await p.waitForTimeout(130); if (await p.evaluate(() => document.querySelectorAll('#contenido .tarjeta').length) > h) tandas++; }
   const r = await p.evaluate(() => { const v = [...document.querySelectorAll('#contenido .tarjeta')]; return { quitadas: __quitadas, antes: __antes.length, iguales: __antes.filter((c, i) => v[i] === c).length, ahora: v.length, repetidos: v.length - new Set(v).size }; });
-  const rep = Object.values(veces).filter(n => n > 1).length;
-  comprobar(tandas > 0 && r.ahora > r.antes && !r.quitadas && r.iguales === r.antes && !rep && !cortadas,
-    `N9.494: al bajar por ${donde} (${tandas} tandas, de ${r.antes} a ${r.ahora} tarjetas) se quitan ${r.quitadas}, siguen en su sitio ${r.iguales} de ${r.antes}, ${rep} portadas pedidas dos veces y ${cortadas} cortadas`, 'X297');
+  const rep = Object.values(veces).filter(n => n > 1).length, bajadas = Object.keys(veces).length;
+  comprobar(tandas > 0 && r.ahora > r.antes && !r.quitadas && r.iguales === r.antes && bajadas && !rep && !cortadas,
+    `N9.494: al bajar por ${donde} (${tandas} tandas, de ${r.antes} a ${r.ahora} tarjetas) se quitan ${r.quitadas}, siguen en su sitio ${r.iguales} de ${r.antes}, ${rep} portadas de ${bajadas} bajadas dos veces y ${cortadas} cortadas`, 'X297');
   await ctx.close();
 }
 {
@@ -2906,6 +2909,30 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
   const usa = await p.evaluate(i => document.querySelector(`#contenido .tarjeta[data-id="${i}"] .portada img`)?.src || '', id);
   comprobar(sinAlt && /coverartarchive\.org/.test(usa), `N9.103-6.5: el índice no lleva portada_alt (${sinAlt}) y, si la portada falla, se usa el respaldo del fichero del disco (${usa.slice(0, 60)})`, 'X163');
   await ctx.close();
+}
+// X72 (N9.672): las canciones que MusicBrainz no tiene se piden a Deezer al llegar a esa parte de la ficha, aisladas y sin que la página se mueva: rápido, lento, caído y con una respuesta con malas intenciones
+{
+  const CS = Array.from({ length: 11 }, (_, i) => ({ title: `Canción ${i + 1} (Remastered)`, title_short: `Canción ${i + 1}`, duration: 180 + i, rank: i }));
+  const probar = async modo => {
+    const ctx = await ctxN9(412), p = await ctx.newPage(); let pedidas = 0;
+    await ctx.route(u => u.hostname === 'api.deezer.com' && u.pathname.endsWith('/tracks'), async r => { pedidas++; if (modo === 'caido') return r.abort(); if (modo === 'lento') await new Promise(x => setTimeout(x, 2500));
+      const malo = modo === 'malo' ? 'try { parent.document.title = "robada"; } catch (e) {} da({ data: [{ title: "<img src=x onerror=parent.X72=1>", duration: 1 }] });' : `da(${JSON.stringify({ data: CS })})`;
+      r.fulfill({ contentType: 'application/javascript', body: malo }).catch(() => {}); });
+    await ctx.route('**/data/d/*.json', async r => { const x = await (await r.fetch()).json(); x.f = { ...(x.f || {}), canciones: null, pistas: 11, deezer_id: 42 }; for (const y of [x.r]) if (y) Object.assign(y, { pistas: 11, deezer_id: 42 }); r.fulfill({ contentType: 'application/json', body: JSON.stringify(x) }); });
+    await p.addInitScript(() => { window.SALTOS = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.SALTOS += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+    await listoN9(p); await p.evaluate(() => { DATOS.discos.forEach(d => { d.deezer_id = 42; d.pistas = 11; }); abrirFicha(DATOS.discos.find(d => d.n_resenas > 1).id); });
+    await p.waitForSelector('#fCanciones'); const antes = await p.evaluate(() => ({ saltos: window.SALTOS, alto: document.querySelector('#fCanciones').offsetHeight }));
+    await p.evaluate(() => document.querySelector('#fCanciones').scrollIntoView({ block: 'center' }));
+    await p.waitForFunction(() => !document.querySelector('#fCanciones [aria-busy]'), null, { timeout: 9000 }).catch(() => {}); await p.waitForTimeout(300);
+    const r = await p.evaluate(() => ({ n: document.querySelectorAll('#fCanciones .c-titulo[href]').length, dur: document.querySelector('#fCanciones .c-dur')?.textContent, pie: document.querySelector('#fCanciones .aviso')?.textContent.trim(),
+      enlace: document.querySelector('#fCanciones .aviso a')?.href || '', alto: document.querySelector('#fCanciones').offsetHeight, saltos: window.SALTOS, titulo: document.title, x: window.X72 || 0, marcos: document.querySelectorAll('iframe[sandbox]').length,
+      guardadas: JSON.stringify(localStorage).includes('Canción 1') }));
+    await ctx.close(); return { ...r, saltos: +(r.saltos - antes.saltos).toFixed(4), antes: antes.alto, pedidas }; };
+  const [rapido, lento, caido, malo] = await Promise.all(['rapido', 'lento', 'caido', 'malo'].map(probar));
+  for (const [m, r] of Object.entries({ rapido, lento })) comprobar(r.n === 11 && r.dur === '3:00' && /Deezer/.test(r.pie) && r.pedidas === 1 && !r.marcos && !r.guardadas && r.saltos < 0.01 && Math.abs(r.alto - r.antes) <= 2,
+    `N9.672: las canciones llegan de Deezer (${m}) sin mover la página ni guardarse (${JSON.stringify(r)})`, 'X72');
+  comprobar(caido.n === 0 && /deezer\.com\/album\/42/.test(caido.enlace) && caido.saltos < 0.01 && !caido.marcos, `N9.672: con Deezer caído queda su enlace y nada se mueve (${JSON.stringify(caido)})`, 'X72');
+  comprobar(malo.n === 1 && !malo.x && malo.titulo !== 'robada', `N9.672: lo que conteste Deezer no puede tocar la página (${JSON.stringify(malo)})`, 'X72');
 }
 // X102 (N9.78): presupuesto de la carga de la portada (data/presupuesto_rendimiento.yaml): peso y nº de peticiones hasta ver los datos
 {
@@ -3200,7 +3227,7 @@ if (corre('C')) {
     return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), tz('IHDR', h), tz('IDAT', zlib.deflateSync(f)), tz('IEND', Buffer.alloc(0))]); })();
   const ctxF = async (extra = {}, retraso = 0) => {
     const ctx = await ctxN9(412, extra), reqs = [];
-    await ctx.route(u => !/^http:\/\/localhost/.test(u.href), r => { if (r.request().resourceType() !== 'image') return r.abort(); reqs.push(r.request().url()); r.fulfill({ status: 200, contentType: 'image/png', body: PNG9 }).catch(() => {}); });
+    await ctx.route(u => !/^http:\/\/localhost/.test(u.href), r => { if (r.request().resourceType() !== 'image') return r.abort(); reqs.push(r.request().url()); r.fulfill({ status: 200, contentType: 'image/png', headers: { 'cache-control': 'max-age=600' }, body: PNG9 }).catch(() => {}); });
     if (retraso) await ctx.route('**/data/inicio.json', async r => { await new Promise(x => setTimeout(x, retraso)); r.continue(); });
     return { ctx, reqs };
   };

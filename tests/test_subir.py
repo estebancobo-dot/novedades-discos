@@ -27,3 +27,15 @@ def test_solo_sube_si_todo_va_bien(tmp_path, caso, sube):
     r = subprocess.run(["bash", "scripts/subir.sh", "dos"], cwd=copia, capture_output=True, text=True, env=env)
     assert (r.returncode == 0, "Subido" in r.stdout) == (sube, sube), r.stderr
     assert (g("log", "-1", "--format=%s", "origin/rama") == "dos") is sube
+
+
+def test_antes_de_subir_se_pasan_las_pruebas_de_los_modulos_cambiados():
+    """26-dic: dos subidas seguidas en rojo en GitHub por una prueba que no se había pasado aquí."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("elige", os.path.join(RAIZ, "scripts/pruebas_de_lo_cambiado.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    pruebas = {"tests/test_a.py": "from scraper import disco, recoger\n", "tests/test_b.py": "    from scraper.recogida.disco import x\n", "tests/test_c.py": "# recoger\n",
+               **{f"tests/test_u{n}.py": "from scraper.util import y\n" for n in range(m.TOPE + 1)}}
+    assert m.elegir(["scraper/recoger.py", "docs/web.md"], pruebas) == ["tests/test_a.py"]
+    assert m.elegir(["scraper/recogida/disco.py", "scraper/util.py", "tests/test_c.py"], pruebas) == ["tests/test_a.py", "tests/test_b.py", "tests/test_c.py"]

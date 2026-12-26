@@ -47,7 +47,7 @@ cada web, en `data/terminos.yaml`. Los análisis anteriores están en el histori
 |---|---|---|
 | MusicBrainz | 1 cada 1,1 s, 8 hilos esperando | primero el índice, luego por identificador y al final por nombre |
 | Bandcamp | 1 cada 4 s, 600 páginas por carga | 40 min, pero a la vez que MusicBrainz |
-| Deezer | 4 por segundo | su límite es 50 cada 5 s; sus términos prohíben hacer una copia |
+| Deezer | 4 por segundo | su límite es 50 cada 5 s; prohíbe hacer una copia: sus canciones solo se piden al abrir la ficha (N9.672) |
 | Cualquier otra web | 1 cada 2 s, o lo que pida su robots.txt (hasta 30 s) | |
 
 **Cómo se porta con las webs** (`scraper/http.py`)
@@ -120,7 +120,7 @@ Lo apagado, con lo que contestó y cuándo se revisa, está en `data/apagado.yam
 
 ### El camino de un disco
 1. **recoger** junta discos y reseñas de las revistas y pregunta a **MusicBrainz** (primero al índice local, luego a su servicio).
-2. **enriquecer** añade portada, canciones, sello y etiquetas de género (Deezer, Discogs, Wikidata, TheAudioDB, Tidal) y lee Any Decent Music (ADM).
+2. **enriquecer** añade portada, sello y etiquetas de género (Deezer, Discogs, Wikidata, TheAudioDB, Tidal) y lee Any Decent Music (ADM).
 3. **criticas** lee la tabla de críticas del artículo de Wikipedia de cada disco.
 4. **busqueda_inversa** baja los titulares de las revistas y busca en ellos cada disco.
 5. Después se clasifica, se escribe la web y se valida.
@@ -171,8 +171,8 @@ Quitar también Wikidata resta 128 publicados: no compensa. Sumar la copia siemp
 - El artículo sale de las listas «List of AAAA albums» y, si no está, del identificador de MusicBrainz en Wikidata. Se leen de 50 en 50, nunca de uno en uno (13-dic).
 - Se relee a los 14 días (+0..7) si el disco tiene menos de 240; después cada 120 (365 sin tabla), 60 por carga como mucho.
 - **Bien:** 5.443 de 24.112 reseñas en 23 segundos; 1.067 discos, 263 sin otra vía. De 240 artículos «sin tabla» con copia, 237 no la tienen: el lector acierta. «Ocupado» se reintenta y se avisa. Acuerdo de géneros: 95,7 %.
-- **Mal** (tarea N9.673): 89 de esos 240 cuentan las críticas en el texto, con 333 citas, y se pierden; 45 discos tienen artículo y no se encuentra (Wikidata no trae su identificador: por artista y título sí sale);
-  FKA twigs lleva un 0 de Pitchfork por una nota doble («9.1/108.0/10»); 13 notas sin «/10» no cuentan; 4 medias de Metacritic se pierden por no haber tabla; ninguna comprobación mira si la fase leyó algo.
+- **Arreglado el 26-dic** (N9.673): sin tabla se leen las reseñas del apartado de recepción (`en_texto`: 62 en 41 artículos, casi todas buenas); 46 discos más por artista y título en Wikidata; las notas dobles
+  no se pegan (FKA twigs, 8,6 y no 0); `criticas_de_wikipedia` vigila que la fase lea algo.
 
 ### Reseñas por revista (`scraper/busqueda_inversa.py`, nuevo el 22-dic)
 - Baja la lista de titulares de 35 revistas (interfaz pública de WordPress, de 100 en 100) y busca en ella todos los discos. La primera vez, dos años;

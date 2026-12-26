@@ -183,7 +183,7 @@ Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o un
 ### Las copias de portadas (desde el 22-dic, N9.503)
 - **Cover Art Archive** (14.800 discos): un repositorio por año, `portadas-2025` y `portadas-2026` (`scraper/portadas_anio.py`), en AVIF de 400 px (16 KB, tarjetas) y 800 (43 KB, ficha). Una petición
   cada 5 s y una tanda de 5 h al día (3.600) como mucho: el 22-dic pidió parar tras 9.322 seguidas a 3 s. La carga no le pide nada: solo baja las listas.
-- **Revistas y Bandcamp** (483 discos sin foto en otro sitio): `scraper/portadas.py`, webp de 600 y 200 px en `site/img/p`, por la capa de red común.
+- **Revistas y Bandcamp** (553 discos): desde el 26-dic (N9.681), los mismos repositorios, enteras; la web usa aún `site/img/p` hasta que estén.
 - **Deezer**: solo se enlaza (sus condiciones prohíben guardar copia).
 - Un 403, 429 o 503 para ese sitio y se sigue otro día; un 404, un veto de robots.txt o una foto rota se apuntan y no se repiten en 60 días; un fallo de red no se apunta.
 - Borradas el 23-dic, con permiso (N9.548): 15.362 fotos que la web ya no usaba. Quedan 4.562 ficheros en `site/img/p` (60 MB), 274 en `site/img/ext` y 4 en `site/img/caa`;

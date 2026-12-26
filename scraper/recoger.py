@@ -32,7 +32,7 @@ from .http import Navegador
 from .lectores import Item, ResultadoFuente, leer_fuente
 from .musicbrainz import MusicBrainz, alarma_repetidas
 from .pipeline import identidad_ejecucion
-from .util import clave, fraccion_no_latina, normalizar, restar_meses
+from .util import clave, de_una_lista, fraccion_no_latina, normalizar, restar_meses
 from .detalles_mb import Detalles
 from .recogida.disco import (
     _anadir_fuente, _args_bandcamp, _bc_seguro, _descartado, _disco, _fecha_mb, _fin_periodo, _fusionar, _mixta, artista_desde_etiquetas,
@@ -468,7 +468,8 @@ def fase_reglas(c):
         if d.get("ajeno") and not previo:
             descartados.append(_descartado(grupo, f"otro género ({d['ajeno']})", por_id))
             continue
-        motivo = None
+        motivo, de_lista = None, bool(d.get("elegido") or (previo and de_una_lista(previo)))
+        otra_lengua = de_lista and bool(rec.get("listas_de_cualquier_idioma"))
         fecha, exacta, origen = None, False, None
         fmb, exacta_mb = _fecha_mb(m.get("primera_fecha"))
         fmb_fin = _fin_periodo(m.get("primera_fecha"))
@@ -496,6 +497,7 @@ def fase_reglas(c):
             fecha, exacta, origen = dt.date(d["anio_lista"], 1, 1), False, "lista"
         tipo = (m.get("tipo") or "").lower()
         sec = set(m.get("tipos_secundarios") or [])
+        prohibidos = sec & tipos_excl - (set(rec.get("listas_tipos_admitidos") or []) if de_lista else set())
         pistas = m.get("pistas") or next((i.pistas for i in grupo if i.pistas), None)
         if not fecha:
             motivo = "sin fecha conocida"
@@ -507,15 +509,15 @@ def fase_reglas(c):
             motivo = f"demasiado lejos en el futuro ({fecha})"
         elif tipo in ("ep", "single"):
             motivo = f"{tipo.upper()} según MusicBrainz"
-        elif sec & tipos_excl:
-            motivo = "tipo excluido: " + ", ".join(sorted(sec & tipos_excl))
+        elif prohibidos:
+            motivo = "tipo excluido: " + ", ".join(sorted(prohibidos))
         elif not tipo and pistas and pistas <= int(reglas.get("pistas_max_ep", 6)):
             motivo = f"probable EP ({pistas} pistas)"
-        elif reglas.get("max_no_latino") is not None and fraccion_no_latina(f"{grupo[0].artista} {grupo[0].titulo}") > float(reglas["max_no_latino"]):
+        elif not otra_lengua and reglas.get("max_no_latino") is not None and fraccion_no_latina(f"{grupo[0].artista} {grupo[0].titulo}") > float(reglas["max_no_latino"]):
             motivo = "alfabeto no latino (no es un disco en inglés)"      # N9.107: MusicBrainz marca «eng» discos japoneses, rusos o griegos
-        elif m.get("idioma") and m["idioma"] not in idiomas and m["idioma"] not in ("zxx", "mul"):
+        elif not otra_lengua and m.get("idioma") and m["idioma"] not in idiomas and m["idioma"] not in ("zxx", "mul"):
             motivo = f"idioma {m['idioma']}"
-        elif not m.get("idioma") and reglas.get("idioma_desconocido") == "descartar":
+        elif not otra_lengua and not m.get("idioma") and reglas.get("idioma_desconocido") == "descartar":
             motivo = "idioma sin verificar"
         if motivo:
             descartados.append(_descartado(grupo, motivo, por_id))
@@ -589,7 +591,7 @@ def fase_escribir(c):
     if fusionar:
         salida = _fusionar(salida, previos, c.ventana_desde, c.hoy, int((config.get("recogida") or {}).get("descripciones_max", 5)), getattr(c, "fuera", None))
     if (copia := getattr(mb, "detalles", None)):
-        nuevos = completar_con_la_copia(salida, copia, set(config["reglas"].get("idiomas_permitidos", ["eng"])))
+        nuevos = completar_con_la_copia(salida, copia, set(config["reglas"].get("idiomas_permitidos", ["eng"])), {p.get("mbid") for p in previos.values()})
         log("  de la copia de MusicBrainz, sin preguntar: " + " · ".join(f"{n} {k}" for k, n in nuevos.items()))
         if getattr(mb, "local", None):
             log(f"  fechas corregidas por MusicBrainz en discos que hoy no se han leído: {fechas_de_la_copia(salida, mb.local, c.hoy, int((config.get('recogida') or {}).get('dias_relectura_incremental', 21)))}")
@@ -647,7 +649,7 @@ def fase_escribir(c):
     datos_io.escribir(config, "candidato", salida, default=_iso)     # N9.102-P4: almacén (solo los meses que cambian) + JSON si hay doble escritura
     if fusionar and datos_io.existe(config, "descartado"):
         descartados = fusionar_descartados(datos_io.leer(config, "descartado"), descartados, salida, set(solo) if solo else None,
-                                           c.ventana_desde.isoformat())
+                                           c.ventana_desde.isoformat(), c.lectura_desde.isoformat() if c.incremental or c.desde > c.ventana_desde else "")
     datos_io.escribir(config, "descartado", sorted(descartados, key=lambda x: x["motivo"]), default=_iso)
     if solo and os.path.exists(ruta(config["rutas"]["estado_fuentes"])):
         with open(ruta(config["rutas"]["estado_fuentes"]), encoding="utf-8") as fe:

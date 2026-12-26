@@ -25,7 +25,7 @@ from .musicbrainz import artistas_conocidos
 from .portada_buscada import portada_de_bandcamp, portada_de_resena
 from .punto_control import registrar, volcar_unidades
 from .resenas import fusionar_resenas, leer_agregador
-from .servicios import Extras, aplicar_intervalo_con_clave, canciones_completas, completar_con_deezer, poner_deezer, quitar_deezer
+from .servicios import Extras, aplicar_intervalo_con_clave, completar_con_deezer, poner_deezer, quitar_deezer
 from .util import normalizar
 
 
@@ -71,7 +71,6 @@ class Enriquecedor:
         self.por_nombre = artistas_conocidos(self.mb)      # artista ya identificado por otros discos suyos (Pretenders: «Outlaw» no sale, «Alone» sí)
         self.agregadores = [(a, re.compile(a["url"])) for a in config["enriquecimiento"].get("resenas_agregadores") or []]
         self.usar_deezer = self.cfg.get("deezer", {}).get("activo")
-        self.usar_canciones = self.usar_deezer and self.cfg.get("deezer", {}).get("canciones", True)
         self.roles = {f["id"]: f.get("rol") for f in (cargar_yaml(R["fuentes"]).get("fuentes") or []) if f.get("id")}
         cfg_bc = config["enriquecimiento"].get("bandcamp") or {}
         self.bc = Bandcamp(self.nav, ruta(R["cache_bandcamp"]), int(cfg_bc.get("max_paginas_por_ejecucion", 500)),
@@ -126,11 +125,6 @@ class Enriquecedor:
             d["portada"] = dz["portada"]
         if not d.get("pistas") and dz.get("pistas"):
             d["pistas"] = dz["pistas"]
-        if self.usar_canciones and not canciones_completas(d.get("canciones")):   # W6/J3 (+ enlace)
-            if suyas := ex.canciones_deezer(dz.get("id")):
-                d["canciones"] = suyas
-                d.pop("canciones_origen", None)
-            d.setdefault("canciones", [])      # sin respuesta, las que tenía
         completar_con_deezer(d, ex, self.cfg.get("deezer", {}))
 
     def buscar_portada(self, d: dict) -> None:

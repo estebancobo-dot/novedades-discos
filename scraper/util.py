@@ -178,6 +178,11 @@ def clave_nombre(texto: str | None) -> str:
     return sin or re.sub(r"[^a-z0-9]", "", n)          # "The The" no se queda vacío
 
 
+def de_una_lista(d: dict) -> bool:
+    """¿Sale el disco en una lista de lo mejor del año? A esos no se les pide que sean de nuestros géneros ni en inglés (N9.665, mensajes 597 y 631)."""
+    return bool(d.get("listas_anuales")) or any(isinstance(x, dict) and x.get("rol") == "lista_anual" for x in d.get("fuentes") or [])
+
+
 def fraccion_no_latina(texto: str) -> float:
     """Parte de las letras del texto que no son latinas (japonés, cirílico, griego, coreano, árabe…)."""
     letras = [c for c in unicodedata.normalize("NFKC", texto) if c.isalpha()]        # NFKC: las letras de adorno (𝒞𝑅𝒯, Ａ) son latinas

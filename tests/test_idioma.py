@@ -27,3 +27,19 @@ def test_solo_decide_si_no_se_sabia_y_solo_aparta_lo_que_no_es_ingles():
     d = {"canciones": en}
     assert motivo_idioma(d, R) == "" and d["idioma"] == "eng"
     assert motivo_idioma({}, R) == "" and motivo_idioma({"canciones": fr}, {}) == ""
+
+
+def test_los_de_las_listas_de_lo_mejor_no_se_apartan_por_idioma(tmp_path):
+    """N9.665 (mensaje 631): ni al clasificar, ni al depurar los guardados, ni al hacer la web, ni en la comprobación."""
+    from scraper import consolidar, datos_io
+    from scraper.clasificar import depurar_guardados
+    from scraper.util import de_una_lista
+    base = {"titulo": "Звезда", "fecha": "2026-01-02", "mbid": "m", "canciones": [{"t": x} for x in ("Les nuits de la pleine lune", "Je ne sais pas pourquoi", "Au bord de la rivière", "Le dernier jour de l'été")]}
+    de_lista, radar = {**base, "id": "uno-x", "artista": "Кино", "fuentes": [{"id": "l", "rol": "lista_anual"}]}, {**base, "id": "dos-x", "artista": "Группа", "fuentes": [{"id": "r", "rol": "listado"}]}
+    assert de_una_lista(de_lista) and not de_una_lista(radar) and de_una_lista({"listas_anuales": ["L"]})
+    cfg = {"rutas": {"almacen_datos": str(tmp_path / "a.db"), "discos": str(tmp_path / "discos.json"), "descartados": str(tmp_path / "descartados.json"), "candidatos": str(tmp_path / "candidatos.json")},
+           "reglas": {**R, "max_no_latino": 0.3, "max_no_latino_titulo": 0.5}, "recogida": {"listas_de_cualquier_idioma": True}}
+    datos_io.escribir(cfg, "disco", [de_lista, radar])
+    datos_io.escribir(cfg, "descartado", [])
+    assert depurar_guardados(cfg) == 1 and [d["id"] for d in datos_io.leer(cfg, "disco")] == ["uno-x"]
+    assert [d["id"] for d in consolidar.publicables([de_lista, radar], cfg)[0]] == ["uno-x"]

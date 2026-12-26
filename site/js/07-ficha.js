@@ -34,7 +34,8 @@ function elegirServicio(d, k) {
   SERVICIO_ESC = k; local.set("servicio", SERVICIO_ESC);
   $("#fPrincipal").innerHTML = htmlPrincipal(d);
   const ol = document.querySelector("#ficha .canciones");
-  if (ol && d.canciones?.length) ol.outerHTML = htmlCanciones(d.canciones, d).match(/<ol class="canciones">[\s\S]*?<\/ol>/)[0];
+  const cs = d.canciones || CANCIONES_DZ.get(d.id);
+  if (ol && cs?.length) ol.outerHTML = htmlCanciones(cs, d).match(/<ol class="canciones">[\s\S]*?<\/ol>/)[0];
 }
 // N9.27: incidencia de GitHub ya escrita (disco, id y fuentes); no lleva datos del usuario
 function urlAvisoError(d) {
@@ -208,10 +209,41 @@ function htmlCreditos(cs) {
 function htmlCanciones(cs, d) {
   const titulo = c => `<a class="c-titulo" data-cancion="${esc(c.t)}" href="${esc(urlServicio(d, SERVICIO_ESC, c.t).url)}" target="_blank" rel="noopener"
     title="${esc(t("ficha.cancion_en", { titulo: c.t, servicio: SERVICIOS_ESC[SERVICIO_ESC] }))}">${esc(c.t)}</a>`;      // al servicio de escucha elegido
-  // N9.29: la canción con más «rank» en Deezer se marca como «Más escuchada» (solo si hay ≥ 4 canciones con dato)
+  // N9.29: la canción con más escuchas en ListenBrainz se marca como «Más escuchada» (solo si hay ≥ 4 canciones con dato)
   const conRank = cs.filter(c => c.r > 0), top = conRank.length >= 4 ? conRank.reduce((m, c) => c.r > m.r ? c : m) : null;
   return parte("f-canciones", t("ficha.canciones"), `<ol class="canciones">${cs.map(c => `<li${c === top ? ' class="c-top"' : ""}>${titulo(c)}<span class="c-dur">${duracion(c.s)}</span>${c === top ? `<span class="c-popular" title="${esc(t("ficha.popular_tip"))}">${t("ficha.popular")}</span>` : ""}</li>`).join("")}</ol>
     <p class="aviso">${cuantasCanciones(cs)}</p>`, "fCanciones");
+}
+
+// N9.672: las canciones que MusicBrainz no tiene se preguntan a Deezer solo cuando esa parte de la ficha está a punto de verse, y no se guardan (sus condiciones lo prohíben).
+// Deezer solo contesta con un programa (JSONP): se ejecuta en un marco aislado, sin acceso a esta página, y de él solo se aceptan títulos y duraciones.
+const CANCIONES_DZ = new Map();      // solo mientras la página está abierta
+const huecoCanciones = d => d._detalle && d.deezer_id && d.pistas ? parte("f-canciones", t("ficha.canciones"),      // el sitio ya reservado: al llegar no se mueve nada
+  `<ol class="canciones" aria-busy="true">${'<li><a class="c-titulo">&nbsp;</a><span class="c-dur">&nbsp;</span></li>'.repeat(Math.min(d.pistas, 100))}</ol><p class="aviso">&nbsp;</p>`, "fCanciones") : "";
+function pedirCanciones(d, espera = 8000) {
+  if (CANCIONES_DZ.has(d.id)) return Promise.resolve(CANCIONES_DZ.get(d.id));
+  return new Promise((bien, mal) => {
+    const marco = document.createElement("iframe"), fin = (f, x) => { clearTimeout(reloj); removeEventListener("message", oir); marco.remove(); f(x); };
+    const oir = e => { if (e.source !== marco.contentWindow) return;
+      const cs = (Array.isArray(e.data) ? e.data : []).slice(0, 300).map(c => ({ t: String(c?.t || ""), s: Number(c?.s) || null })).filter(c => c.t);
+      if (!cs.length) return fin(mal); CANCIONES_DZ.set(d.id, cs); fin(bien, cs); };
+    const reloj = setTimeout(() => fin(mal), espera);
+    addEventListener("message", oir);
+    marco.hidden = true; marco.setAttribute("sandbox", "allow-scripts"); marco.setAttribute("aria-hidden", "true");
+    marco.srcdoc = `<script>const da = x => parent.postMessage((x && x.data || []).map(c => ({ t: c.title_short || c.title, s: c.duration })), "*");</` + `script><script src="https://api.deezer.com/album/${enc(d.deezer_id)}/tracks?limit=100&output=jsonp&callback=da" onerror="da()"></` + "script>";
+    document.body.append(marco);
+  });
+}
+function rellenarCanciones(d, dlg) {
+  const caja = $("#fCanciones", dlg); if (!caja || !$("[aria-busy]", caja)) return;
+  new IntersectionObserver((es, ob) => { if (!es.some(e => e.isIntersecting)) return; ob.disconnect();
+    pedirCanciones(d).then(cs => { if (!caja.isConnected) return;
+      caja.outerHTML = htmlCanciones(cs, d); $("#fCanciones .aviso", dlg).append(` · ${t("ficha.canciones_deezer")}`); },
+    () => { if (!caja.isConnected) return;      // no contesta: el enlace, y el hueco solo se cierra si aún no se ve (si no, movería lo que se está leyendo)
+      const ol = $("ol", caja), aviso = $(".aviso", caja); ol.before(aviso); ol.removeAttribute("aria-busy");
+      if (caja.getBoundingClientRect().top > innerHeight) ol.remove(); else ol.style.visibility = "hidden";
+      aviso.innerHTML = `<a class="a-enl" href="https://www.deezer.com/album/${enc(d.deezer_id)}" target="_blank" rel="noopener">${t("ficha.canciones_en_deezer")}</a>`; });
+  }, { rootMargin: "300px" }).observe(caja);
 }
 
 // «Parecidos» y «Más de este artista»: necesitan el índice completo del año; la ficha sale sin esperarlo y esto se rellena al llegar (N3.2)
@@ -228,10 +260,10 @@ function htmlRelacionados(d) {
   if (d._rel) return htmlRelacionadosDe(d._rel.p, d._rel.m, d);          // N9.102-4.5: ya vienen elegidas en el fichero del disco
   const mismos = DATOS.discos.filter(x => x.id !== d.id && norm(x.artista) === norm(d.artista)).sort((a, b) => b.fecha.localeCompare(a.fecha));
   // parecidos: comparten algún subgénero, de otro artista, ordenados por subgéneros en común y cercanía de fecha
-  const subsD = new Set(d.subgeneros), tD = Date.parse(d.fecha);
-  const parecidos = subsD.size ? DATOS.discos
-    .filter(x => x.id !== d.id && norm(x.artista) !== norm(d.artista) && x.subgeneros.some(s => subsD.has(s)))
-    .map(x => [x, x.subgeneros.filter(s => subsD.has(s)).length, Math.abs(Date.parse(x.fecha) - tD)])
+  const campo = d.subgeneros.length ? "subgeneros" : "familias", suyos = new Set(d[campo]), tD = Date.parse(d.fecha);      // sin subgénero, los de su género grande
+  const parecidos = suyos.size ? DATOS.discos
+    .filter(x => x.id !== d.id && norm(x.artista) !== norm(d.artista) && x[campo].some(s => suyos.has(s)))
+    .map(x => [x, x[campo].filter(s => suyos.has(s)).length, Math.abs(Date.parse(x.fecha) - tD)])
     .sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, 6).map(([x]) => x) : [];
   return htmlRelacionadosDe(parecidos, mismos, d);
 }
@@ -398,7 +430,7 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
       <div class="chips">${subs || `<span class="aviso">${generos}</span>`}</div>${htmlDescs}`)
     + parte("f-critica", t("ficha.critica"), !d._detalle || d.resenas.length ? htmlReparto(d) + htmlCritica(d) : "", "fCritica")
     + parte("f-listas", t("ficha.listas"), d.listas?.length ? `<ul class="f-lista listas-anio">${d.listas.map((l, i) => `<li${i >= 5 && plegables ? " data-plegada-lista hidden" : ""}><button class="enlace-filtro" data-ir-lista="${esc(claveLista(l))}" data-anio="${esc(d.fecha.slice(0, 4))}"${LE()}>${esc(l)}</button></li>`).join("")}</ul>${plegables ? `<button class="mas" id="verListas">${t("ficha.ver_todas_listas", { n: d.listas.length })}</button>` : ""}` : "", "fListas")
-    + (d.canciones?.length ? htmlCanciones(d.canciones, d) : "")
+    + (d.canciones?.length ? htmlCanciones(d.canciones, d) : huecoCanciones(d))
     + parte("f-oir", t("ficha.escuchar"), !escuchar && !comprar && !d.deezer_id ? "" : `${proximo ? "" : `<div class="mi-servicio"><label>${t("ficha.mi_servicio")} <select id="fServicio">${Object.entries(SERVICIOS_ESC).map(([k, n]) => `<option value="${k}"${k === SERVICIO_ESC ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label></div>`}
       ${d.deezer_id ? `<div class="reproductor"><button class="b-escuchar" id="fEscuchar">${t("ficha.escuchar_aqui")}</button></div>` : ""}
       ${escuchar ? `<div class="enlaces">${escuchar}</div>` : ""}${escuchar.includes('class="busqueda"') ? `<p class="aviso nota-busqueda">${t("ficha.nota_busqueda")}</p>` : ""}${comprar ? `<h3>${t("ficha.comprar")}</h3><div class="enlaces">${comprar}</div>` : ""}`, "fOir")
@@ -471,6 +503,7 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
   const pintarRelacionados = () => { const caja = $("#fRelacionados", dlg); if (!caja || FICHA_ABIERTA !== d.id) return;
     const parteEn = caja.contains(document.activeElement) && document.activeElement.dataset.seccion;
     caja.innerHTML = htmlRelacionados(d); if (parteEn) { const x = $(`[data-seccion=${parteEn}]`, caja); if (x) { x.tabIndex = -1; x.focus({ preventScroll: true }); } } caja.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir, { nivel: true }); }); };
+  rellenarCanciones(d, dlg);
   const cajaRel = $("#fRelacionados", dlg);
   if (cajaRel && !d._rel && !COMPLETO && conexionRapida()) new IntersectionObserver((es, ob) => { if (!es.some(e => e.isIntersecting)) return; ob.disconnect(); cargarRecientes().then(pintarRelacionados).catch(() => {}); }, { rootMargin: "400px" }).observe(cajaRel);
   // N4.15: tocar la portada la amplía a pantalla completa (se cierra con la X, tocando o con Esc)

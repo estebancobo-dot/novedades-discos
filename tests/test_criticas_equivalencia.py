@@ -201,15 +201,19 @@ def test_el_articulo_tambien_sale_del_identificador_del_disco(tmp_path, monkeypa
     """N9.106-A4: Delta no está en ninguna lista del año, pero Wikidata une su identificador a su artículo; si Wikidata falla, siguen las listas."""
     class ConWikidata(Falso):
         filas: list = [("mb-delta", "Beta"), ("mb-otro", "Cloud 9 (Megan Moroney song)")]
+        titulos: list = [("Uno (album)", "The Uno", "Título"), ("Dos", "Dos", "Igual"), ("Dos (2026 album)", "Dos", "Igual"), ("Tres (song)", "Tres", "Tres")]
 
         def post_json(self, url, cuerpo, **k):
-            assert "P436" in cuerpo.decode() and "2026-01-01" in cuerpo.decode()
+            assert "2026-01-01" in cuerpo.decode()
             if self.filas is None:
                 raise ConnectionError("sin red")
+            if "P436" not in cuerpo.decode():                 # la segunda consulta: por artista y título (N9.673)
+                return R(json.dumps({"results": {"bindings": [{"t": {"value": t}, "al": {"value": a}, "ql": {"value": q}} for t, a, q in self.titulos]}}))
             return R(json.dumps({"results": {"bindings": [{"m": {"value": m}, "t": {"value": t}} for m, t in self.filas]}}))
     filas = _ejecutar(tmp_path, monkeypatch, nav=ConWikidata, extra={"por_identificador": True})
     assert next(d for d in filas if d["titulo"] == "Delta")["wikipedia"] == "Beta"
-    from scraper.wikidata_artistas import articulos_por_mbid
+    from scraper.wikidata_artistas import articulos_por_mbid, articulos_por_titulo
+    assert articulos_por_titulo(ConWikidata(), "2026-01-01", cw.clave_disco) == {cw.clave_disco("Uno", "Título"): "Uno (album)"}      # ni la canción ni el que vale para dos
     assert articulos_por_mbid(ConWikidata(), "2026-01-01") == {"mb-delta": "Beta"}                     # el enlace a la canción no vale
 
 

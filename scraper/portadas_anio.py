@@ -1,8 +1,10 @@
 """Portadas de un año de discos en su propio repositorio (N9.503):  python -m scraper.portadas_anio --carpeta=../portadas-2025 --discos=discos.json [--limite=20]
 
 GitHub Pages admite 1 GB por sitio: las portadas viven en un repositorio por año («portadas-2025», …) y la web principal las pide allí. Lo lanza la Action de
-cada repositorio, que lee sus años en `config.json`. Salen solo de Cover Art Archive (Deezer no deja copiar las suyas): una descarga de 1.200 px por disco y dos
-copias en AVIF, `p/<2 letras>/<id>-400.avif` y `-800.avif`. `indice.json` dice cuáles hay ({id: lado de la grande}); `sin.json`, las que allí no existen.
+cada repositorio, que lee sus años en `config.json`. Salen de Cover Art Archive (<id> = el del disco en MusicBrainz) y, desde N9.681, también de Bandcamp y de la reseña
+(<id> = huella de su dirección); las de Deezer no, que no deja copiarlas. Una descarga de 1.200 px por disco y dos copias en AVIF, enteras aunque no sean cuadradas:
+`p/<2 letras>/<id>-400.avif` y `-800.avif`; las que no son de Cover Art Archive, también `-500.jpg` (WhatsApp y los lectores de RSS no abren AVIF).
+`indice.json` dice cuáles hay ({id: lado de la grande}); `sin.json`, las que ya no existen; `enteras.json`, las que se sabe que no están recortadas.
 `tonos.json`, el color medio de cada una (lo que se ve en su hueco mientras llega).
 La web lee las tres listas de `data/portadas_anio.json` (la escribe la fase `portadas`, con `bajar_listas`). Reanudable: lo hecho no se repite. Un 403, 429 o 503 para la ejecución (no se insiste): sigue en la próxima."""
 from __future__ import annotations
@@ -16,43 +18,72 @@ import os
 import re
 import sys
 import time
+import urllib.parse
 
 from . import candidatos_io
-from .config import RAIZ, cargar_config, ruta
+from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, EstadoHTTP, Navegador, Prohibido
-from .portadas import abrir_srgb, guardar_atomico
+from .portadas import abrir_srgb, fuente_pequena, guardar_atomico, nombre_propia, se_puede_copiar, url_de_descarga
 
 LISTAS = "data/portadas_anio.json"
 RX_CAA = re.compile(r"coverartarchive\.org/release-group/([0-9a-f-]{36})/")
+CAA = "https://coverartarchive.org/release-group/{}/front-{}"
 
 
-def cola_del_anio(discos: list[dict], anios: list[str], hechas: dict, sin: dict, hoy: dt.date, reintento_dias: int) -> list[str]:
-    """Identificadores por copiar: primero los discos con más reseñas y, a igualdad, los más recientes."""
-    cola, vistos = [], set()
+def es_caa(i: str) -> bool:
+    return len(i) == 36
+
+
+def origen(d: dict, no_copiar) -> tuple[str, list[str]] | None:
+    """(identificador, direcciones de más a menos nítida) de la portada de un disco, o None si no tiene o no se puede copiar."""
+    if m := RX_CAA.search(d.get("portada") or ""):
+        return m[1], [CAA.format(m[1], 1200)]
+    f = fuente_pequena(d.get("portada"), d.get("deezer"))
+    return (nombre_propia(f), list(dict.fromkeys((url_de_descarga(f), f)))) if se_puede_copiar(f, no_copiar) else None
+
+
+def cola_del_anio(discos: list[dict], anios: list[str], hechas: dict, sin: dict, hoy: dt.date, reintento_dias: int, no_copiar) -> dict[str, list[str]]:
+    """{identificador: direcciones} de las portadas por copiar: primero los discos con más reseñas y, a igualdad, los más recientes."""
+    cola: dict[str, list[str]] = {}
     for d in sorted((d for d in discos if str(d.get("fecha") or "")[:4] in anios), key=lambda d: (len(d.get("resenas") or []), d["fecha"]), reverse=True):
-        m = RX_CAA.search(d.get("portada") or "")
-        if not m or m[1] in hechas or m[1] in vistos:
-            continue
-        if m[1] in sin and (hoy - dt.date.fromisoformat(sin[m[1]])).days < reintento_dias:
-            continue
-        vistos.add(m[1])
-        cola.append(m[1])
+        i, urls = origen(d, no_copiar) or ("", [])
+        if i and i not in hechas and not (i in sin and (hoy - dt.date.fromisoformat(sin[i])).days < reintento_dias):
+            cola.setdefault(i, urls)
     return cola
 
 
 def copias(datos: bytes, lados: tuple[int, int], calidad: int) -> tuple[bytes, bytes, int]:
-    """(pequeña, grande, lado de la grande) en AVIF, cuadradas y sin agrandar nunca la original."""
-    from PIL import Image, ImageOps
+    """(pequeña, grande, lado mayor de la grande) en AVIF, enteras y sin agrandar nunca la original. Hasta N9.681 se recortaban a un cuadrado: a una de cada doce le
+    faltaba un trozo, a veces con el nombre del artista. La web enseña entera la que no es cuadrada (`verEntera`, 01-base.js)."""
+    from PIL import Image
     im = abrir_srgb(datos)
     if min(im.size) < 50:
         raise ValueError("imagen vacía")
     salida = []
     for lado in lados:
-        n = min(lado, min(im.size))
-        b = io.BytesIO()
-        ImageOps.fit(im, (n, n), Image.LANCZOS).save(b, "avif", quality=calidad, speed=6)
-        salida.append((b.getvalue(), n))
+        x, b = im.copy(), io.BytesIO()
+        x.thumbnail((lado, lado), Image.Resampling.LANCZOS)
+        x.save(b, "avif", quality=calidad, speed=6)
+        salida.append((b.getvalue(), max(x.size)))
     return salida[0][0], salida[1][0], salida[1][1]
+
+
+def para_compartir(datos: bytes) -> bytes:
+    im, b = abrir_srgb(datos), io.BytesIO()
+    im.thumbnail((500, 500))
+    im.save(b, "jpeg", quality=80, optimize=True)
+    return b.getvalue()
+
+
+def no_es_cuadrada(datos: bytes, margen: float) -> bool:
+    from PIL import Image
+    with Image.open(io.BytesIO(datos)) as im:
+        return max(im.size) > margen * min(im.size)
+
+
+def webs_apagadas() -> set[str]:
+    """Las revistas que ya no se leen (activa: false en data/fuentes.yaml: verificación, 403…): a su web tampoco se le pide la foto."""
+    return {urllib.parse.urlparse(f.get("web") or "").netloc.removeprefix("www.") for f in cargar_yaml("data/fuentes.yaml")["fuentes"] if f.get("activa") is False} - {""}
 
 
 def pesadas(carpeta: str, hechas: dict, lado: int, max_bytes: int) -> set[str]:
@@ -87,84 +118,128 @@ def bajar_listas(cfg: dict, nav) -> int:
     return sum(map(len, listas.values()))
 
 
-def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, hoy: dt.date, limite: int | None = None, reloj=time.monotonic) -> dict:
-    """Copia lo que falte. Devuelve {"hechas", "sin", "fallos", "quedan", "parado"}; `parado` dice por qué pidió parar el sitio.
-    El ritmo y robots.txt los cumple `nav` (scraper/http.py): entre dos peticiones pasa siempre el intervalo, con cualquier número de hilos."""
-    leer = lambda n: json.load(open(p, encoding="utf-8")) if os.path.exists(p := os.path.join(carpeta, n)) else {}
-    indice, sin = leer("indice.json"), leer("sin.json")
-    rehacer = pesadas(carpeta, indice, int(pc["lados"][0]), int(pc["pequena_max_bytes"]))
-    cola = cola_del_anio(discos, anios, {k: v for k, v in indice.items() if k not in rehacer}, sin, hoy, int(pc.get("reintento_dias", 60)))
-    cola += sorted(rehacer - set(cola) - set(sin))             # las de discos que ya no están en la lista: la ficha del artista las sigue enseñando
-    r = {"hechas": 0, "sin": 0, "fallos": 0, "parado": None}
-    motivos: collections.Counter = collections.Counter()      # mensaje 513: el registro decía «88 fallos» sin decir de qué
+def copiar(carpeta: str, discos: list[dict], anios: list[str], pc: dict, nav, hoy: dt.date, limite: int | None = None, reloj=time.monotonic, apagadas=frozenset()) -> dict:
+    """Copia lo que falte y, con el tiempo que sobre, mira las copias antiguas y rehace las recortadas. Devuelve {"hechas", "sin", "fallos", "quedan", "parado", "miradas"}.
+    `parado` = por qué pidió parar Cover Art Archive (se sigue otro día); si lo pide otra web, solo se deja esa.
+    El ritmo y robots.txt los cumple `nav` (scraper/http.py): entre dos peticiones a la misma web pasa siempre su intervalo, con cualquier número de hilos."""
+    leer = lambda n, vacio=dict: json.load(open(p, encoding="utf-8")) if os.path.exists(p := os.path.join(carpeta, n)) else vacio()
+    indice, sin, enteras = leer("indice.json"), leer("sin.json"), set(leer("enteras.json", list))
     lados, calidad = tuple(pc["lados"]), int(pc["calidad"])
-    inicio, seguidos = reloj(), 0
+    rehacer = pesadas(carpeta, indice, int(lados[0]), int(pc["pequena_max_bytes"]))
+    cola = cola_del_anio(discos, anios, {k: v for k, v in indice.items() if k not in rehacer}, sin, hoy, int(pc.get("reintento_dias", 60)), pc["no_copiar"])
+    cola |= {i: [CAA.format(i, 1200)] for i in sorted(rehacer - set(cola) - set(sin)) if es_caa(i)}      # las de discos que ya no están en la lista: la ficha del artista las sigue enseñando
+    r = {"hechas": 0, "sin": 0, "fallos": 0, "parado": None, "miradas": 0}
+    motivos: collections.Counter = collections.Counter()      # mensaje 513: el registro decía «88 fallos» sin decir de qué
+    inicio, seguidos, dejadas = reloj(), 0, set(apagadas)
 
     def guardar():
-        for nombre, x in (("indice.json", indice), ("sin.json", sin)):
+        for nombre, x in (("indice.json", indice), ("sin.json", sin), ("enteras.json", sorted(enteras))):
             guardar_atomico(os.path.join(carpeta, nombre), json.dumps(x, sort_keys=True, separators=(",", ":")).encode())
 
-    def bajar(rg):
-        resp = nav.flujo(f"https://coverartarchive.org/release-group/{rg}/front-1200")
+    def pedir(url: str) -> bytes:
+        resp = nav.flujo(url)
         try:
-            return copias(resp.content, lados, calidad)
+            return resp.content
         finally:
             resp.close()
 
-    def fallo(rg, motivo):
+    def bajar(i: str, urls: list[str]) -> dict | None:
+        """Los ficheros de una portada ({final del nombre: contenido} y su lado); None si la copia antigua ya estaba entera."""
+        if i in indice and i not in rehacer and not no_es_cuadrada(pedir(CAA.format(i, 250)), float(pc["margen_cuadrada"])):
+            return None
+        web = urllib.parse.urlparse(urls[0]).netloc.removeprefix("www.")
+        q = calidad
+        try:
+            if web in dejadas:
+                raise Bloqueado(f"{web}: no se le pide")
+            try:
+                datos = pedir(urls[0])
+            except EstadoHTTP as e:
+                if len(urls) == 1 or e.estado not in (400, 404, 410):
+                    raise
+                datos = pedir(urls[1])                   # la original ya no está: la que enlaza la revista
+        except (Bloqueado, Prohibido, EstadoHTTP) as e:
+            if es_caa(i):
+                raise
+            if isinstance(e, Bloqueado):
+                dejadas.add(web)
+            try:                                         # la copia de 600 px que hizo la vía anterior y sigue publicada
+                datos, q = pedir(f"{pc['copias_antiguas']}{i}.webp"), int(pc["calidad_de_copia"])
+            except (Bloqueado, Prohibido, EstadoHTTP):
+                raise e from None
+        pequena, grande, lado = copias(datos, lados, q)
+        return {"lado": lado, f"-{lados[0]}.avif": pequena, f"-{lados[1]}.avif": grande, **({} if es_caa(i) else {"-500.jpg": para_compartir(datos)})}
+
+    def fallo(i, motivo):
         nonlocal seguidos
         r["fallos"] += 1
         seguidos += 1
         motivos[motivo] += 1
         if motivos[motivo] <= 5:
-            print(f"  no se pudo copiar {rg}: {motivo}", flush=True)
+            print(f"  no se pudo copiar {i}: {motivo}", flush=True)
 
-    def recoger(rg, futuro):
+    def recoger(i, futuro):
         nonlocal seguidos
         try:
-            pequena, grande, lado = futuro.result()
-            base = os.path.join(carpeta, "p", rg[:2], rg)
-            os.makedirs(os.path.dirname(base), exist_ok=True)
-            guardar_atomico(f"{base}-{lados[0]}.avif", pequena)
-            guardar_atomico(f"{base}-{lados[1]}.avif", grande)
-            indice[rg] = lado
-            sin.pop(rg, None)
-            r["hechas"] += 1
+            x = futuro.result()
+            if x:
+                base = os.path.join(carpeta, "p", i[:2], i)
+                os.makedirs(os.path.dirname(base), exist_ok=True)
+                indice[i] = x.pop("lado")
+                for final, datos in x.items():
+                    guardar_atomico(base + final, datos)
+                sin.pop(i, None)
+                r["hechas"] += 1
+            else:
+                r["miradas"] += 1
+            enteras.add(i)
             seguidos = 0
         except (Bloqueado, Prohibido) as e:
-            r["parado"] = str(e)
-        except EstadoHTTP as e:
-            if e.estado == 503:
+            if es_caa(i):
                 r["parado"] = str(e)
-            elif e.estado in (400, 404, 410):
-                sin[rg] = hoy.isoformat()
+            elif isinstance(e, Prohibido):               # robots.txt lo veta
+                sin[i] = hoy.isoformat()
                 r["sin"] += 1
             else:
-                fallo(rg, f"HTTP {e.estado}")
+                fallo(i, str(e))
+                seguidos = 0                             # una revista que no quiere no es una red caída
+        except EstadoHTTP as e:
+            if e.estado == 503 and es_caa(i):
+                r["parado"] = str(e)
+            elif e.estado in (400, 404, 410) and i in indice:
+                enteras.add(i)                           # ya no está en su sitio: la copia que hay se queda como está
+            elif e.estado in (400, 404, 410):
+                sin[i] = hoy.isoformat()
+                r["sin"] += 1
+            else:
+                fallo(i, f"HTTP {e.estado}")
         except (OSError, ValueError, SyntaxError) as e:      # red cortada o imagen que no se abre: en la próxima
-            fallo(rg, f"{type(e).__name__}: {str(e)[:120]}" if isinstance(e, ValueError) else type(e).__name__)
+            fallo(i, f"{type(e).__name__}: {str(e)[:120]}" if isinstance(e, ValueError) else type(e).__name__)
 
+    por_mirar = {i: [CAA.format(i, 1200)] for i in sorted(indice) if es_caa(i) and i not in enteras and i not in cola}
+    todo = list({**cola, **por_mirar}.items())[:limite]
     # Varias sin contestar porque cada una tarda 6-7 s desde GitHub; el ritmo no cambia: lo marca `nav`
     en_vuelo: list = []
     with concurrent.futures.ThreadPoolExecutor(int(pc["a_la_vez"])) as pool:
-        for i, rg in enumerate(cola[:limite]):
+        for n, (i, urls) in enumerate(todo, 1):
             while en_vuelo and (en_vuelo[0][1].done() or len(en_vuelo) >= int(pc["a_la_vez"])):
                 recoger(*en_vuelo.pop(0))
             if r["parado"] or reloj() - inicio > float(pc["max_seg"]) or seguidos >= int(pc["fallos_seguidos_max"]):
                 break
-            en_vuelo.append((rg, pool.submit(bajar, rg)))
-            if (i + 1) % 100 == 0:
+            en_vuelo.append((i, pool.submit(bajar, i, urls)))
+            if n % 100 == 0:
                 guardar()
-                print(f"{i + 1} de {len(cola)} · {r}", flush=True)
+                print(f"{n} de {len(todo)} · {r}", flush=True)
         for x in en_vuelo:
             recoger(*x)
     guardar()
     tonos = leer("tonos.json")
-    for rg in indice:
-        if rg not in tonos and os.path.exists(f := os.path.join(carpeta, "p", rg[:2], f"{rg}-{lados[0]}.avif")):
-            tonos[rg] = color_medio(f)
+    for i in indice:
+        if i not in tonos and os.path.exists(f := os.path.join(carpeta, "p", i[:2], f"{i}-{lados[0]}.avif")):
+            tonos[i] = color_medio(f)
     guardar_atomico(os.path.join(carpeta, "tonos.json"), json.dumps(tonos, sort_keys=True, separators=(",", ":")).encode())
-    r["quedan"] = len(cola) - r["hechas"] - r["sin"]
+    r["quedan"] = sum(1 for i in cola if i not in enteras and i not in sin)
+    r["por_mirar"] = sum(1 for i in por_mirar if i not in enteras)
     r["motivos"] = dict(motivos.most_common(8))
     return r
 
@@ -180,7 +255,7 @@ def main() -> int:
     cfg = cargar_config()
     anios = json.load(open(os.path.join(op["carpeta"], "config.json"), encoding="utf-8"))["anios"]
     discos = candidatos_io.leer(op["discos"])
-    r = copiar(op["carpeta"], discos, [str(a) for a in anios], cfg["portadas_anio"], navegador(cfg), dt.date.today(), int(op["limite"]) if op.get("limite") else None)
+    r = copiar(op["carpeta"], discos, [str(a) for a in anios], cfg["portadas_anio"], navegador(cfg), dt.date.today(), int(op["limite"]) if op.get("limite") else None, apagadas=webs_apagadas())
     print(f"Portadas de {', '.join(map(str, anios))}: {r}")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:

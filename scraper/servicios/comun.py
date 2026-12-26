@@ -17,6 +17,8 @@ class Servicio:
     def __init__(self, nav: Navegador, cfg: dict, ruta_cache: str):
         self.nav, self.cfg, self.ruta = nav, cfg, ruta_cache
         self.cache = json.load(open(ruta_cache, encoding="utf-8")) if os.path.exists(ruta_cache) else {}
+        for k in [k for k in self.cache if k.startswith("dzc:")]:      # N9.672: las canciones de Deezer que se guardaban; sus condiciones prohíben tener copia
+            del self.cache[k]
         self.parecido = float(cfg.get("similitud_minima", 0.86))      # nombre y título que devuelve una búsqueda por texto: lo que se tienen que parecer
         self.guardado = time.monotonic()
         self.bloqueos: dict[str, str] = {}
