@@ -7731,6 +7731,12 @@
    "fin": "2026-12-26T19:16:32+00:00",
    "pasadas": 1,
    "desviacion_pct": 11.8
+  },
+  "auditoria": {
+   "estado": "en_curso",
+   "inicio": "2026-12-26T19:16:36+00:00",
+   "segundos": 0,
+   "estimado_seg": 1
   }
  },
  "ejecucion": {
