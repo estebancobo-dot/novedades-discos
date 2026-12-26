@@ -351,9 +351,11 @@ function aplicarTextos() {
 // ------------------------------------------------------------ utilidades
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 // N9.534: los guiones y apóstrofos tipográficos valen lo mismo que los del teclado («Cro‐Mags» y «Cro-Mags» son el mismo grupo); igual que `norma` de scraper/web/buscar.py
-const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]/g, "-").replace(/[\u2019`]/g, "'").toLowerCase();
+const sinTildes = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]/g, "-").replace(/[\u2019`]/g, "'").toLowerCase();
+const LETRAS = { ø: "o", æ: "ae", œ: "oe", ł: "l", ß: "ss", ð: "d", đ: "d", þ: "th", ı: "i" };      // no son letra y acento: «rory» no encontraba «Røry». La misma tabla que scraper/util.py
+const norm = s => sinTildes(s).replace(/[øæœłßðđþı]/g, x => LETRAS[x]);
 // igual que scraper.util.normalizar (la clave con la que el servidor guarda los alias de cada subgénero)
-const claveEtiqueta = s => norm(s).replace(/[&+]/g, " and ").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(the|a|an) /, "").replace(/\s+/g, " ").trim();
+const claveEtiqueta = s => sinTildes(s).replace(/[&+]/g, " and ").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(the|a|an) /, "").replace(/\s+/g, " ").trim();
 const enc = encodeURIComponent;
 // N9.118: «hoy» es el día del móvil, no el de los datos (sin carga durante días, un disco ya publicado seguía en Próximos). Con un desfase de más de 90 días manda la fecha de los datos: es un reloj mal puesto
 let FECHA_DATOS = "";

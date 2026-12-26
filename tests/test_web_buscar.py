@@ -9,7 +9,7 @@ def d(i, artista, titulo, sello=None):
 
 
 def test_claves_por_principio_de_palabra_sin_tildes():
-    assert norma("Beyoncé") == "beyonce"
+    assert norma("Beyoncé") == "beyonce" and norma("RØRY") == "rory" and claves({"artista": "Røry", "titulo": "Æ"}, 3) == {"ror", "ae"}
     assert claves(d("a", "Björk", "U2 Té", "Één"), 3) == {"bjo", "u2", "te", "een"}
     assert claves(d("a", "R.E.M.", "Молчат"), 3) == {"r", "e", "m"}          # otro alfabeto: sin fichero (la web baja los años)
 

@@ -103,11 +103,6 @@ def exigir_entradas(rutas: list[str], permitir: bool) -> None:
     raise SystemExit(msg + " (¿falta superponer la rama datos? python -m scraper.ramas superponer)")
 
 
-def _norm_artista(x: str | None) -> str:
-    """Igual que norm() de site/app.js: sin acentos y en minúsculas."""
-    return "".join(c for c in unicodedata.normalize("NFD", x or "") if not unicodedata.combining(c)).lower()
-
-
 def _absoluta(u: str | None) -> str | None:
     """N9.103-6.1: og:image y las imágenes del RSS necesitan la dirección completa: una copia propia (img/…) lleva delante la de la web; sin ella (carpeta de prueba) no se usa."""
     if not u:
