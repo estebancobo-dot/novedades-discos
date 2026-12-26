@@ -150,11 +150,7 @@ Lista completa en `data/descartados.json`.
 
 ## Etiquetas sin encajar y subgéneros propuestos
 
-- Etiquetas en `data/mapeo_etiquetas.csv`: 7 · resueltas por el LLM: 3 · **pendientes: 3**.
-- Las pendientes no tienen todavía respuesta del LLM (la Action semanal no tiene clave de API); se resuelven una sola vez en una sesión de Claude Code. Las más frecuentes:
-  - «muy rara» (40 veces; p. ej. Ej 2)
-  - «rara» (2 veces; p. ej. Ej 1)
-  - «sin veces» (0 veces; p. ej. Ej 3)
+- Etiquetas en `data/mapeo_etiquetas.csv`: 7 · contestadas por Claude: 3 · con el árbol de géneros de MusicBrainz: 2 · por Wikidata (hasta el 26-dic-2026): 1.
 
 **Subgéneros nuevos propuestos** (no se han creado; decide tú si se añaden a la taxonomía):
 

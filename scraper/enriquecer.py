@@ -12,7 +12,6 @@ import json
 import os
 import re
 import threading
-from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from . import cache_almacen, datos_io
@@ -98,7 +97,7 @@ class Enriquecedor:
         return 1, int(bool(extra and self._clasificar(d)))
 
     def _clasificar(self, d: dict) -> list[str]:
-        return clasificar_disco(d, self.tax, self.mapeo, Counter(), {})["subgeneros"]
+        return clasificar_disco(d, self.tax, self.mapeo)["subgeneros"]
 
     def tiene_genero(self, d: dict) -> bool:
         return bool(self._clasificar(d))

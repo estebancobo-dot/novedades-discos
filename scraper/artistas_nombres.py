@@ -77,7 +77,7 @@ def nombres_resueltos(config: dict) -> tuple[dict, dict]:
 def resolver_nombres(config: dict, discos: list[dict], nav: Navegador, plazo: Plazo | None = None, ind=None) -> tuple[dict, str | None]:
     """Resuelve los nombres sin MBID → data/cache/artistas_busqueda.json. Primero con el índice del volcado (`ind`), sin preguntar: si un solo artista de todo
     MusicBrainz se llama así, es ese (22-dic: 2.338 de 2.343 aciertos con artistas conocidos, y las mismas 95 que dio la búsqueda); si no hay ninguno, no está.
-    Los homónimos y los nombres que el índice no buscó van por búsqueda (artist/?query=, ≤ 1/s).
+    Los homónimos van por búsqueda (artist/?query=, ≤ 1/s): el índice lleva los nombres de todo MusicBrainz.
     {clave: {n, m|None, score, confianza, f}}. Solo `maximo` por ejecución (los de más discos primero); un «ninguno» se repite a
     los `reintento_dias`. Devuelve (los resueltos {clave: {m, confianza}}, motivo si la web bloquea)."""
     cfg = (config.get("artistas") or {}).get("resolver_nombres") or {}

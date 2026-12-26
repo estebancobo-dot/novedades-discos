@@ -42,12 +42,12 @@ API_MB = "https://musicbrainz.org/ws/2/"
 
 
 def _indice_volcado(cfg: dict, R: dict, hoy: dt.date):
-    """N9.312: el índice del volcado de artistas (`volcado_mb.IndiceArtistas`) si está activo, existe, entero y con menos de `max_dias`
+    """N9.312: el índice del volcado de artistas (`volcado_artistas.IndiceArtistas`) si está activo, existe, entero y con menos de `max_dias`
     (data/volcados.yaml); si no, None y todo va por la API como siempre."""
     if not (cfg.get("volcado") or {}).get("activo", True) or not R.get("indice_volcado_artistas"):
         return None
     from .config import cargar_yaml
-    from .volcado_mb import IndiceArtistas
+    from .volcado_artistas import IndiceArtistas
     p = ruta(R["indice_volcado_artistas"])
     if not os.path.exists(p):
         return None
@@ -60,7 +60,7 @@ def _indice_volcado(cfg: dict, R: dict, hoy: dt.date):
     if ind is None or edad is None or edad > maximo:
         print(f"artistas: índice del volcado {'viejo (' + str(edad) + ' días)' if ind else 'dañado o cortado'}: se usa la API")
         return None
-    print(f"artistas: índice del volcado {ind.volcado}: {len(ind.fichas)} fichas (de {edad} días)")
+    print(f"artistas: índice del volcado {ind.volcado}: {len(ind)} fichas (de {edad} días)")
     return ind
 
 
@@ -125,7 +125,7 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador, plazo:
     lb = _leer_json(ruta(R.get("fama_artistas", "data/fama_artistas.json")), {}).get("lb") or {}
     # N9.538: antes que nada los de la copia de MusicBrainz (no piden nada) y luego los más escuchados: The Strokes se quedaban sin hacer por empezar su
     # identificador por «f» y acabarse los minutos. A igualdad, por MBID: el orden no cambia entre ejecuciones (N9.313)
-    orden = sorted(mbids, key=lambda x: (not (vol and x in vol.fichas), -(lb.get(x) or 0), -mbids[x], x))
+    orden = sorted(mbids, key=lambda x: (not (vol is not None and x in vol), -(lb.get(x) or 0), -mbids[x], x))
     for i, m in enumerate(orden):
         volcar_unidades(i, len(orden), "fichas_y_discografias")        # N9.317: progreso (se escribe como mucho cada 5 s)
         if bloqueo or caida or consultas >= maximo or agotado(plazo) or seguidos >= max_seguidos:
@@ -161,10 +161,10 @@ def _discografias(cfg: dict, R: dict, discos: list[dict], nav: Navegador, plazo:
                 e["fallo"] = hoy.isoformat()                         # T-A3: no repetir cada día un 404 (N9.313: solo con 404; un 5xx o un corte se reintenta)
             else:
                 temporales += 1
-        gratis = vol and m in vol.fichas and "rg_total" not in e           # N9.538: leída con una sola página y ahora la copia la tiene entera
+        gratis = vol and m in vol and "rg_total" not in e           # N9.538: leída con una sola página y ahora la copia la tiene entera
         if gratis or caducado(e.get("fecha_discografia"), refrescar, m, hoy, reparto) or necesita_repaginar(e, pagina, max_paginas):
             grupos, total, off, completo = [], None, 0, True
-            if vol and m in vol.fichas:                    # N9.312: el volcado trae TODOS sus release-groups (sin páginas ni tope)
+            if vol and m in vol:                    # N9.312: el volcado trae TODOS sus release-groups (sin páginas ni tope)
                 grupos = vol.grupos(m)
                 total = len(grupos)
                 e["fuente_discografia"] = "volcado"

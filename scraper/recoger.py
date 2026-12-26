@@ -672,7 +672,7 @@ def fase_escribir(c):
     log(f"Discos: {len(salida)} · descartados: {len(descartados)} · peticiones: {nav.peticiones}")
     caidas = sorted(f["id"] for f, r in lecturas if r.estado == "caida")
     if caidas_para_parcial(len(caidas), config):
-        # N9.81-H: antes salía con 75 («parada por tiempo») y el pipeline se saltaba clasificar/mapear/web y se relanzaba en bucle.
+        # N9.81-H: antes salía con 75 («parada por tiempo») y el pipeline se saltaba clasificar/web y se relanzaba en bucle.
         # Unas fuentes sin respuesta NO son una parada: se avisa a la vista y la ejecución sigue (la lectura caída no se guarda como
         # buena, así que la próxima recogida la vuelve a intentar). El código 75 queda solo para la parada por tiempo (TERM).
         log(f"##[warning]{len(caidas)} fuentes sin respuesta ({', '.join(caidas)}): la recogida sigue; esas fuentes se releen en la próxima.")

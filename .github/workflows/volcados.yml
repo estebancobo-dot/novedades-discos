@@ -82,7 +82,7 @@ jobs:
           key: volcado-detalles-${{ steps.copia.outputs.nombre }}
           lookup-only: true
       - name: Traer el índice de discos de la caché
-        if: (steps.ya_det.outputs.cache-hit != 'true' || inputs.forzar) && steps.indice.outputs.construido != 'si'
+        if: steps.indice.outputs.construido != 'si'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_mb.jsonl.gz
@@ -102,8 +102,8 @@ jobs:
         with:
           path: data/cache/volcado_detalles.db
           key: volcado-detalles-${{ steps.copia.outputs.nombre }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}
-      # N9.312: segundo índice, de los artistas nuestros (fichas y discografías) sacado de artist.tar.xz (~1,78 GB) y release-group.tar.xz
-      # (~1 GB), con el extractor genérico de data/volcados.yaml. Necesita la lista de artistas, que vive en la rama `datos`.
+      # N9.312, N9.675: segundo índice, de los artistas con un disco reciente (los dice el índice de arriba) y los nuestros (rama `datos`): ficha, discografía y nombres,
+      # de artist.tar.xz (~1,78 GB) y release-group.tar.xz (~1 GB). Ajustes: data/volcados.yaml.
       # Los MB/s de cada descarga salen en el registro (es la medida que falta del runner). Si falla, no sustituye el índice anterior.
       - name: Traer la lista de artistas (rama datos)
         id: lista
@@ -118,21 +118,21 @@ jobs:
         id: ya_art
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
-          path: data/cache/volcado_artistas.jsonl.gz
+          path: data/cache/volcado_artistas.db
           key: volcado-artistas-${{ steps.ultimo.outputs.nombre }}
           lookup-only: true
       - name: Descargar los volcados de artistas y construir su índice (streaming)
         id: indice_art
         if: steps.ya_art.outputs.cache-hit != 'true' || inputs.forzar
         run: |
-          python -m scraper.volcado_mb artistas --forzar
-          ls -lh data/cache/volcado_artistas.jsonl.gz
+          python -m scraper.volcado_artistas --forzar
+          ls -lh data/cache/volcado_artistas.db
           echo "construido=si" >> "$GITHUB_OUTPUT"
       - name: Guardar el índice de artistas en la caché de Actions
         if: steps.indice_art.outputs.construido == 'si'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
-          path: data/cache/volcado_artistas.jsonl.gz
+          path: data/cache/volcado_artistas.db
           key: volcado-artistas-${{ steps.ultimo.outputs.nombre }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}
       - name: Resumen
         if: always()

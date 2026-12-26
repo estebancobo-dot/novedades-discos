@@ -1,166 +1,78 @@
-"""Mapeo automático de etiquetas:  python -m scraper.mapear [--max=N]
+"""Qué subgénero nuestro es una etiqueta («nordicana», «blackgaze», «Finnish Death Metal»), sin red ni IA (N9.676).
 
-Sin ninguna API de pago (N9.103-4.12; el LLM del plan Pro entra por scraper.etiquetas_llm en una sesión).
-Para cada etiqueta que siga "pendiente" en data/mapeo_etiquetas.csv, tras las reglas de palabras:
-  1. busca en Wikidata un elemento que sea un género musical con ese nombre;
-  2. sube por "subclase de" (P279) hasta 3 niveles;
-  3. el primer antepasado cuyo nombre o alias sea un alias de data/taxonomia.yaml da el
-     subgénero (p. ej. "nordicana" → americana; "blackgaze" → black metal / shoegaze).
-Si es un género pero no llega a nada de la taxonomía queda "ninguno" (con la cadena en la
-nota, para que se pueda proponer como subgénero). Si no es un género (ciudades, personas,
-sellos…) queda "ninguno". Si Wikidata no responde, la etiqueta sigue "pendiente".
-Nunca se crean subgéneros: solo se apunta a los que ya existen."""
+`clasificar` la pregunta al leer cada disco: no hay una fase aparte ni etiquetas pendientes. En este orden:
+  1. el árbol de géneros de MusicBrainz (data/generos_musicbrainz.txt): se sube de género en género hasta el primero que conocemos;
+  2. un alias de la taxonomía al final de la etiqueta («Finnish Death Metal»);
+  3. si MusicBrainz la conoce y no lleva a ninguno nuestro, es un género de fuera; si no, no es nada.
+data/mapeo_etiquetas.csv guarda además lo que ya respondieron personas, Claude y Wikidata: eso manda y no se recalcula.
+Hasta el 26-dic-2026 las nuevas se consultaban en Wikidata una a una (33 min la última carga) y había que clasificar dos veces; medido con
+709 discos de Wikipedia y la muestra revisada, sale lo mismo. Nunca se crean subgéneros: solo se apunta a los que ya existen.
+
+    python -m scraper.mapear --propuestas     → data/propuestas_subgenero.yaml: géneros que no llegan a ninguno nuestro, con sus discos"""
 from __future__ import annotations
 
-import datetime as dt
 import re
-import json
 import sys
-import urllib.parse
 
 from .ficheros import escribir
-from .clasificar import Taxonomia, cargar_mapeo, guardar_mapeo
-from .detalles_mb import generos_de_la_copia
-from .config import RAIZ, cargar_config, cargar_yaml, ruta
-from .http import Bloqueado, Navegador
-from .punto_control import registrar, volcar_unidades
+from .clasificar import Taxonomia, arbol_musicbrainz, cargar_mapeo
+from .config import cargar_config, ruta
 from .util import normalizar
-
-API = "https://www.wikidata.org/w/api.php?format=json&"
-GENERO_MUSICAL = {"Q188451", "Q105540327"}     # "género musical" y "género de música popular"
-PROFUNDIDAD = 3
-
-
-class Wikidata:
-    def __init__(self, nav):
-        self.nav = nav
-        self.entidades: dict[str, dict] = {}
-
-    def _json(self, params: dict) -> dict | None:
-        try:
-            r = self.nav.get(API + urllib.parse.urlencode(params), acepta="application/json")
-        except (Bloqueado, ConnectionError):
-            return None
-        if r.estado != 200:
-            return None
-        try:
-            return json.loads(r.texto)
-        except ValueError:
-            return None
-
-    def buscar(self, texto: str) -> list[dict] | None:
-        d = self._json({"action": "wbsearchentities", "search": texto, "language": "en", "type": "item", "limit": 7})
-        return None if d is None else d.get("search", [])
-
-    def entidades_de(self, ids: list[str]) -> bool:
-        faltan = [i for i in ids if i not in self.entidades]
-        for k in range(0, len(faltan), 50):
-            d = self._json({"action": "wbgetentities", "ids": "|".join(faltan[k:k + 50]),
-                            "props": "labels|aliases|claims|descriptions", "languages": "en"})
-            if d is None:
-                return False
-            self.entidades.update(d.get("entities", {}))
-        return True
-
-
-def _ids(entidad: dict, prop: str) -> list[str]:
-    out = []
-    for c in entidad.get("claims", {}).get(prop, []):
-        v = (((c.get("mainsnak") or {}).get("datavalue") or {}).get("value") or {})
-        if isinstance(v, dict) and v.get("id"):
-            out.append(v["id"])
-    return out
-
-
-def _nombres(entidad: dict) -> list[str]:
-    nombres = [(entidad.get("labels", {}).get("en") or {}).get("value", "")]
-    nombres += [a.get("value", "") for a in entidad.get("aliases", {}).get("en", [])]
-    return [n for n in nombres if n]
-
-
-def es_genero(entidad: dict) -> bool:
-    if set(_ids(entidad, "P31")) & GENERO_MUSICAL:
-        return True
-    desc = (entidad.get("descriptions", {}).get("en") or {}).get("value", "").lower()
-    return "genre" in desc and ("music" in desc or "rock" in desc or "metal" in desc or "folk" in desc)
-
-
-def subgeneros_de(entidad: dict, tax: Taxonomia) -> set[str]:
-    subs = set()
-    for n in _nombres(entidad):
-        subs |= tax.alias.get(normalizar(n), set())
-    return subs
-
-
-def de_su_familia(etiqueta: str, subs: set[str], tax: Taxonomia) -> bool:
-    """N9.422: lo que se llama «… metal», «… blues» o «… country» tiene que acabar en su familia («horror metal» y «jazz metal» subían en Wikidata hasta punk).
-    Con «rock» o «indie» no se exige: son nombres de varias familias."""
-    fam = tax.genericas.get((normalizar(etiqueta).split() or [""])[-1])
-    return fam not in ("metal", "blues", "country") or any(fam == tax.sub[s]["familia"] for s in subs if s in tax.sub)
-
-
-def resolver(etiqueta: str, wd: Wikidata, tax: Taxonomia) -> tuple[str, str] | None:
-    """(subgéneros separados por '|' o 'ninguno', nota) — None si Wikidata no responde."""
-    cand = wd.buscar(etiqueta)
-    if cand is None:
-        return None
-    n_et = normalizar(etiqueta)
-    # solo elementos cuyo nombre o alias coincide con la etiqueta (evita "Heart" el grupo, etc.)
-    ids = [c["id"] for c in cand if normalizar(c.get("label", "")) == n_et
-           or any(normalizar(a) == n_et for a in c.get("aliases", []) or [])
-           or normalizar((c.get("match") or {}).get("text", "")) == n_et]
-    if not ids:
-        return "ninguno", "automático: Wikidata no tiene un elemento con ese nombre"
-    if not wd.entidades_de(ids):
-        return None
-    generos = [wd.entidades[i] for i in ids if i in wd.entidades and es_genero(wd.entidades[i])]
-    if not generos:
-        return "ninguno", "automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)"
-    g = generos[0]
-    nombre_g = _nombres(g)[0] if _nombres(g) else g.get("id", "")
-    nivel, vistos, camino = [g], {g.get("id")}, {g.get("id"): nombre_g}
-    for _ in range(PROFUNDIDAD + 1):
-        encontrados: set[str] = set()
-        via = []
-        for e in nivel:
-            s = subgeneros_de(e, tax)
-            if s:
-                encontrados |= s
-                via.append(camino.get(e.get("id"), ""))
-        if encontrados and not de_su_familia(etiqueta, encontrados, tax):
-            return "ninguno", f"automático: género fuera de la taxonomía (Wikidata {g.get('id')}: {nombre_g} → {normalizar(etiqueta).split()[-1]})"
-        if encontrados:
-            return "|".join(sorted(encontrados)), f"automático (Wikidata {g.get('id')}): {nombre_g} → {', '.join(via)}"
-        padres = [p for e in nivel for p in _ids(e, "P279") if p not in vistos]
-        if not padres:
-            break
-        if not wd.entidades_de(padres):
-            return None
-        siguiente = []
-        for p in padres:
-            vistos.add(p)
-            if p in wd.entidades:
-                siguiente.append(wd.entidades[p])
-                camino[p] = (_nombres(wd.entidades[p]) or [p])[0]
-        nivel = siguiente
-    cadena = " → ".join(list(camino.values())[:5])
-    return "ninguno", f"automático: género fuera de la taxonomía (Wikidata {g.get('id')}: {cadena})"
 
 
 def por_palabras(etiqueta: str, tax: Taxonomia) -> str | None:
-    """Subgénero cuando la etiqueta contiene, como palabras enteras, un alias único de la taxonomía
-    («Finnish Death Metal» → death-metal; «female fronted punk» → punk). Gana el alias más largo; si
-    dos subgéneros empatan o el alias es ambiguo, no responde. Medida (8-dic-2026) contra las 3.021
-    respuestas que dio Claude: acierta 329, falla 43 (88 %) y responde al 56 %; ver tests/test_mapear_palabras.py."""
+    """Subgénero cuando la etiqueta termina en un alias de la taxonomía: en inglés el género va al final («Finnish Death Metal» → death-metal; «female fronted
+    punk» → punk; «punk funk» no es punk). Gana el alias más largo; si es de varios o es amplio («noise»), no responde. Con más de seis palabras es un título."""
     tk = normalizar(etiqueta).replace("#", " ").split()
-    if not tk or len(tk) > 6:
-        return None
-    for largo in range(len(tk), 0, -1):
-        hallados = {next(iter(tax.alias[a])) for i in range(len(tk) - largo + 1)
-                    for a in [" ".join(tk[i:i + largo])] if a in tax.alias and len(tax.alias[a]) == 1}
-        if hallados:
-            return next(iter(hallados)) if len(hallados) == 1 else None
+    for a in (" ".join(tk[i:]) for i in range(len(tk) if len(tk) <= 6 else 0)):
+        if a in tax.genericas or a in tax.amplios:
+            return None
+        if a in tax.alias:
+            return next(iter(tax.alias[a])) if len(tax.alias[a]) == 1 else None
     return None
+
+
+def por_musicbrainz(etiqueta: str, tax: Taxonomia) -> tuple[set[str], str, list[str]] | None:
+    """(subgéneros, familia, camino) del género más cercano que conocemos subiendo por el árbol; vacíos si no llega a ninguno y None si no es un género."""
+    n, arbol = normalizar(etiqueta), arbol_musicbrainz()
+    if n not in arbol:
+        return None
+    capa, vistos, camino = [n], {n}, [n]
+    while capa:
+        capa = [x for x in capa if x not in tax.ajenos]
+        subs = {s for x in capa for s in tax.alias.get(x, ())}
+        if subs:
+            return subs, "", [*camino, *sorted(x for x in capa if x in tax.alias and x != n)]
+        fams = [x for x in capa if x in tax.genericas]
+        if fams:
+            return set(), tax.genericas[fams[0]], [*camino, *(x for x in fams[:1] if x != n)]
+        capa = sorted({p for x in capa for p in arbol.get(x, ())} - vistos)
+        vistos |= set(capa)
+        camino += [x for x in capa[:1] if not any(y in tax.alias or y in tax.genericas for y in capa)]
+    return set(), "", camino
+
+
+def resolver(etiqueta: str, tax: Taxonomia) -> dict:
+    """La fila del mapeo de una etiqueta que nadie ha contestado antes."""
+    mb = por_musicbrainz(etiqueta, tax)
+    if mb and (mb[0] or mb[1]):
+        subs, fam, camino = mb
+        return {"etiqueta": etiqueta, "subgenero": "|".join(sorted(subs)) or "ninguno", "origen": "musicbrainz", "tipo": "subgenero" if subs else "generica", "familia": fam,
+                "nota": "MusicBrainz: " + " → ".join(camino)}
+    sub = por_palabras(etiqueta, tax)
+    if sub:
+        return {"etiqueta": etiqueta, "subgenero": sub, "origen": "palabras", "tipo": "subgenero", "familia": "", "nota": "termina en un alias de la taxonomía"}
+    return {"etiqueta": etiqueta, "subgenero": "ninguno", "origen": "musicbrainz", "tipo": "ajeno" if mb else "ninguno", "familia": "",
+            "nota": f"género fuera de la taxonomía (MusicBrainz: {' → '.join(mb[2])})" if mb else "no es un género de MusicBrainz ni termina en uno nuestro"}
+
+
+CALCULADAS = ("musicbrainz", "palabras", "regla")      # se rehacen en cada pasada: si cambia el árbol o un alias, cambian solas
+
+
+def solo_contestadas(mapeo: dict) -> dict:
+    """Las filas que no se calculan: lo que contestaron personas, Claude o Wikidata. De Wikidata, solo cuando dio algo: su «no lo conozco» lo dice mejor el árbol."""
+    return {k: f for k, f in mapeo.items() if f.get("subgenero") != "pendiente" and (f.get("origen") or "") not in CALCULADAS
+            and not (f.get("origen") == "wikidata" and f.get("subgenero") == "ninguno" and f.get("tipo") != "generica")}
 
 
 def generica_de(etiqueta: str, nota: str, tax: Taxonomia, por_cadena: bool = True) -> str | None:
@@ -216,25 +128,11 @@ def completar_mapeo(mapeo: dict, tax: Taxonomia) -> int:
     return cambios
 
 
-def reabrir_ninguno_wikidata(mapeo: dict, cfg: dict, hoy: dt.date) -> int:
-    """T-M3: una respuesta negativa de Wikidata no es definitiva: pasados `reintento_ninguno_wikidata_dias` vuelve a
-    «pendiente», como mucho `reintento_ninguno_maximo` por ejecución (las más viejas primero). Las de origen «regla» no."""
-    dias, tope = int(cfg.get("reintento_ninguno_wikidata_dias", 180)), int(cfg.get("reintento_ninguno_maximo", 200))
-    if dias <= 0 or tope <= 0:
-        return 0
-    limite = (hoy - dt.timedelta(days=dias)).isoformat()
-    viejas = sorted((k for k, v in mapeo.items() if v["subgenero"] == "ninguno" and v.get("origen") == "wikidata"
-                     and v.get("fecha") and v["fecha"] < limite), key=lambda k: mapeo[k]["fecha"])[:tope]
-    for k in viejas:
-        mapeo[k]["subgenero"] = "pendiente"
-    return len(viejas)
-
-
-RX_FUERA = re.compile(r"género fuera de la taxonomía \(Wikidata (Q\d+): (.*)\)")
+RX_FUERA = re.compile(r"género fuera de la taxonomía \((?:MusicBrainz|Wikidata Q\d+): (.*)\)")
 
 
 def propuestas_subgenero(mapeo: dict, minimo: int = 1) -> list[dict]:
-    """N9.103-4.8: etiquetas que Wikidata reconoce como género musical pero que no llegan a ningún subgénero de la
+    """N9.103-4.8: etiquetas que son un género musical pero que no llegan a ningún subgénero de la
     taxonomía («ninguno»), ordenadas por nº de discos. Solo es una LISTA para que una persona decida; nunca toca la taxonomía."""
     res = []
     for k, f in mapeo.items():
@@ -243,8 +141,7 @@ def propuestas_subgenero(mapeo: dict, minimo: int = 1) -> list[dict]:
         m = RX_FUERA.search(f.get("nota") or "")
         veces = int(f.get("veces") or 0)
         if m and veces >= minimo:
-            res.append({"etiqueta": f.get("etiqueta") or k, "discos": veces, "wikidata": m.group(1),
-                        "cadena": [x.strip() for x in m.group(2).split("→")], "ejemplo": f.get("ejemplo") or ""})
+            res.append({"etiqueta": f.get("etiqueta") or k, "discos": veces, "cadena": [x.strip() for x in m.group(1).split("→")], "ejemplo": f.get("ejemplo") or ""})
     return sorted(res, key=lambda r: (-r["discos"], r["etiqueta"].lower()))
 
 
@@ -259,73 +156,12 @@ def escribir_propuestas(mapeo: dict, destino: str, minimo: int = 1) -> int:
 
 
 def main(args: list[str] | None = None) -> int:
-    args = sys.argv[1:] if args is None else args
+    if "--propuestas" not in (sys.argv[1:] if args is None else args):
+        print(__doc__)
+        return 2
     config = cargar_config()
-    maximo = int(next((a.split("=", 1)[1] for a in args if a.startswith("--max=")), 1000))
-    tax = Taxonomia(cargar_yaml(config["rutas"]["taxonomia"]))
-    p = ruta(config["rutas"]["mapeo_etiquetas"])
-    mapeo = cargar_mapeo(p)
-    hoy = dt.date.today().isoformat()
-    if "--propuestas" in args:   # solo lectura del mapeo; sin red
-        destino = ruta((config.get("mapear") or {}).get("propuestas", "data/propuestas_subgenero.yaml"))
-        print(f"Propuestas de subgénero: {escribir_propuestas(mapeo, destino)} etiquetas → {destino}")
-        return 0
-    reabiertas = reabrir_ninguno_wikidata(mapeo, (config.get("mapear") or {}), dt.date.today())
-    if reabiertas:
-        print(f"Reintento escalonado: {reabiertas} «ninguno» de Wikidata con respuesta vieja vuelven a pendiente")
-    # 0) Sin ninguna palabra de género (nombres, títulos, sellos, lugares) no se pregunta ni se guarda: clasificar lo calcula al momento (N9.103-4.7).
-    #    Las filas que dejó esta regla cuando se guardaban se quitan todas: la que sí nombre un género vuelve sola como pendiente en la siguiente pasada.
-    tax.generos_extra = generos_de_la_copia(config)
-    ruido = [k for k, v in mapeo.items() if (v.get("origen") == "regla" and v["subgenero"] == "ninguno" and v.get("tipo") != "manual")
-             or (v["subgenero"] == "pendiente" and tax.ruido_por_regla(k))]
-    for k in ruido:
-        del mapeo[k]
-    if ruido:
-        guardar_mapeo(p, mapeo)
-    print(f"Sin palabra de género: {len(ruido)} etiquetas fuera del mapeo")
-    pend = sorted((k for k, v in mapeo.items() if v["subgenero"] == "pendiente"),
-                  key=lambda k: -int(mapeo[k].get("veces") or 0))   # N9.306: el tope --max solo limita Wikidata (las reglas son gratis)
-    # 0b) Alias de la taxonomía como palabras enteras dentro de la etiqueta (sin coste, sin red)
-    por_pal = {k: por_palabras(mapeo[k]["etiqueta"], tax) for k in pend}
-    por_pal = {k: v for k, v in por_pal.items() if v}
-    for k, sub in por_pal.items():
-        mapeo[k].update({"subgenero": sub, "origen": "palabras", "fecha": hoy,
-                         "nota": "alias de la taxonomía dentro de la etiqueta (regla automática)"})
-    if por_pal:
-        guardar_mapeo(p, mapeo)
-    print(f"Regla de palabras: {len(por_pal)} etiquetas → subgénero")
-    pend = [k for k in pend if mapeo[k]["subgenero"] == "pendiente"]
-    # 1) Wikidata para lo que quede
-    wd = Wikidata(Navegador(config, RAIZ))
-    registrar(lambda: guardar_mapeo(p, mapeo))      # N9.536: si la paran a mitad, no se pierden las últimas 50
-    hechas = sin_respuesta = con_sub = seguidas = 0
-    a_resolver = pend[:maximo]
-    for i_, k in enumerate(a_resolver, 1):
-        volcar_unidades(i_ - 1, len(a_resolver))        # N9.317: ritmo para estimar el restante
-        try:
-            r = resolver(mapeo[k]["etiqueta"], wd, tax)
-        except Exception as e:       # N9.306: un fallo imprevisto con una etiqueta (también robots) no para la carga: se queda pendiente
-            print(f"  aviso: «{mapeo[k]['etiqueta']}» no se pudo resolver ({type(e).__name__}: {e}); sigue pendiente")
-            r = None
-        if r is None:
-            sin_respuesta += 1
-            seguidas += 1
-            if seguidas >= 5:
-                break                 # Wikidata no responde (5 seguidas): se deja para la próxima vez
-            continue
-        seguidas = 0
-        sub, nota = r
-        mapeo[k].update({"subgenero": sub, "origen": "wikidata", "fecha": hoy, "nota": nota})
-        hechas += 1
-        con_sub += sub != "ninguno"
-        if hechas % 50 == 0:
-            guardar_mapeo(p, mapeo)
-            print(f"  {hechas}/{min(len(pend), maximo)} etiquetas", flush=True)
-    volcar_unidades(len(a_resolver), len(a_resolver), forzar=True)
-    completar_mapeo(mapeo, tax)          # tipo y familia de lo recién resuelto
-    guardar_mapeo(p, mapeo)
-    quedan = sum(1 for v in mapeo.values() if v["subgenero"] == "pendiente")
-    print(f"Etiquetas resueltas: {hechas} ({con_sub} a un subgénero) · sin respuesta: {sin_respuesta} · pendientes: {quedan}")
+    destino = ruta("data/propuestas_subgenero.yaml")
+    print(f"Propuestas de subgénero: {escribir_propuestas(cargar_mapeo(ruta(config['rutas']['mapeo_etiquetas'])), destino)} etiquetas → {destino}")
     return 0
 
 

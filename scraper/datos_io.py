@@ -7,7 +7,7 @@ el formato de trozos por mes (`data/candidatos/`, `data/discos/`): lo usan la do
 Contrato de las tres tablas (`candidato`, `disco`, `descartado`):
 - Fichero del almacén: `rutas.almacen_datos` (por defecto `data/almacen_datos.db`), APARTE del de las cachés (`rutas.almacen`, que va a
   git en `datos`): estas tablas pesan unos 100 MB y no deben ir a git. Viaja con la caché de Actions; si falta, se rehace desde los JSON.
-- Con la doble escritura el JSON es la referencia: si alguien lo cambia por fuera (mapear, una rama superpuesta, la prueba de humo que
+- Con la doble escritura el JSON es la referencia: si alguien lo cambia por fuera (una rama superpuesta, la prueba de humo que
   lo borra) la próxima lectura lo detecta (huella guardada en `meta`) y se vuelve a importar, así que el almacén nunca manda sobre un
   JSON más nuevo. Sin doble escritura (`false`) manda el almacén y los JSON dejan de escribirse (solo cuando todas las fases lo usen).
 - Escritura: primero el JSON (atómico), luego el almacén en UNA transacción junto con la huella del JSON. Un corte entre las dos deja

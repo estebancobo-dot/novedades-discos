@@ -154,7 +154,7 @@ def test_reanudar_deja_apuntada_la_renovacion(tmp_path, monkeypatch):
 def test_toda_fase_que_registra_un_fichero_lo_declara_en_su_contrato():
     """N9.536: si una fase guarda algo al pararla y no está en data/contratos.yaml, se guarda en el disco de una máquina que desaparece."""
     declaradas = {cargar_config()["rutas"][k] for k in pipeline.ficheros_de_contratos(_contratos())}
-    for f in ("criticas_wikipedia", "mapear"):
+    for f in ("criticas_wikipedia",):
         t = open(os.path.join(RAIZ, f"scraper/{f}.py"), encoding="utf-8").read()
         assert "registrar" in t
         for fichero in set(re.findall(r'ruta\("(data/portadas[a-z_]*\.json)"\)', t)):

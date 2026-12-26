@@ -43,7 +43,7 @@ Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida 
 
 ## Decisiones del usuario que siguen valiendo
 - Solo discos en inglés, solo álbumes: ni EP ni reediciones. Géneros cerrados: 9 familias y 54 subgéneros (5-dic); nunca crear uno, proponerlo.
-- Nada de pago. Claude solo con el plan Pro; el usuario no pone el token en GitHub, así que las etiquetas dudosas se resuelven en sesión.
+- Nada de pago. Claude solo con el plan Pro; el usuario no pone el token en GitHub, así que ninguna carga usa Claude.
 - La familia de una revista especializada cuenta solo si el disco no tiene un género claro de otra (29-nov).
 - Estados de ánimo, fuera: solo el 1,4 % de los discos los traía (29-nov).
 - La web la valora Claude contra los requisitos; las capturas son informativas.
@@ -51,7 +51,6 @@ Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida 
 - Los datos se actualizan solos desde el 24-dic (mensaje 561): discos nuevos los sábados, reanudación y portadas cada día. No lanzar cargas largas sin avisar.
 - Documentos: quedarse solo con los que valen y se usan; mover o borrar el resto (22-dic).
 - El robot se identifica con la dirección del repositorio, nunca con un correo. La biografía, por la API de Wikipedia.
-- R&B y vaporwave se quedan como están hasta que decida (N9.425).
 
 ## Webs bloqueadas o prohibidas: no intentar saltarlo
 - Con comprobación anti-robots: AOTY, Rate Your Music, AllMusic y la lista anual de Paste. Metacritic deja leer sus listas de novedades.
