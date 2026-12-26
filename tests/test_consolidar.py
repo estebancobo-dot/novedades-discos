@@ -492,3 +492,25 @@ def test_al_publicar_se_quitan_las_otras_versiones(monkeypatch):
     d = lambda i, t: {"id": i, "artista": "X", "titulo": t, "mbid": i, "mbid_artistas": ["a"], "fecha": "2026-05-01", "fuentes": [{"id": "x", "rol": "listado"}]}
     si, no = consolidar.publicables([d("1", "Woe (Instrumental)"), d("2", "The Sleeping City")], cargar_config())
     assert [x["id"] for x in si] == ["2"] and [x["id"] for x in no] == ["1"]
+
+
+def test_el_mismo_album_de_deezer_es_el_mismo_disco():
+    """N9.677 (26-dic): 27 parejas de la web compartían álbum de Deezer; unas eran el mismo disco dos veces y otras dos volúmenes con el enlace cruzado."""
+    from scraper.consolidar import unir_duplicados
+    def pareja(a, b, n1="7", n2="7"):
+        return [{"id": str(i), "artista": x[0], "titulo": x[1], "fecha": x[2], "mbid": x[3], "fuentes": [{"id": f"f{i}"}], "enlaces": {"deezer": f"https://www.deezer.com/album/{n}"}}
+                for i, (x, n) in enumerate(((a, n1), (b, n2)))]
+    mismo = [(("Lone Assembly", "Knots & Chains", "2026-02-24", "m1"), ("Lone Assembly", "Knots 8 Chains", "2025-12-01", None)),
+             (("NMB", "L.I.F.T.", "2026-02-27", "m1"), ("Neal Morse Band", "L.I.F.T.", "2026-02-27", None)),
+             (("Carrellee", "Carrellee", "2025-05-02", "m1"), ("Carellee", "Carrellee", "2025-05-02", "m2")),
+             (("Glen Hansard", "Don’t Settle (Vol. 1 - Transmissions East)", "2026-04-24", "m1"), ("Glen Hansard", "Don't Settle – Transmissions East", "2026-04-24", None)),
+             (("Bob Catley", "Whispers & Tales", "2026-09-18", "m1"), ("Bob Catley", "Tales & Whispers (Acoustic)", "2026-09-18", None))]
+    distinto = [(("Legacy Pilots", "Camera Obscura Volume I", "2026-09-06", None), ("Legacy Pilots", "Camera Obscura Volume II", "2026-09-06", None)),
+                (("Waldgeflüster", "Knochengesänge II", "2025-11-07", "m1"), ("Waldgeflüster", "Knochengesänge", "2025-11-07", "m2")),
+                (("Amble", "Live from Dublin II", "2026-02-27", "m1"), ("Amble", "Live from Dublin", "2025-07-04", None)),
+                (("Ana Gil", "Blue Rooms", "2025-02-07", "m1"), ("Ana Gil", "Blue Rooms Remixes", "2026-02-07", None))]
+    for a, b in mismo:
+        assert len(unir_duplicados(pareja(a, b))[0]) == 1, a
+    for a, b in distinto:
+        assert len(unir_duplicados(pareja(a, b))[0]) == 2, a
+    assert len(unir_duplicados(pareja(*mismo[0], n2="8"))[0]) == 2
