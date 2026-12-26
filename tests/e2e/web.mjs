@@ -2907,6 +2907,30 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
   comprobar(sinAlt && /coverartarchive\.org/.test(usa), `N9.103-6.5: el índice no lleva portada_alt (${sinAlt}) y, si la portada falla, se usa el respaldo del fichero del disco (${usa.slice(0, 60)})`, 'X163');
   await ctx.close();
 }
+// X72 (N9.672): las canciones que MusicBrainz no tiene se piden a Deezer al llegar a esa parte de la ficha, aisladas y sin que la página se mueva: rápido, lento, caído y con una respuesta con malas intenciones
+{
+  const CS = Array.from({ length: 11 }, (_, i) => ({ title: `Canción ${i + 1} (Remastered)`, title_short: `Canción ${i + 1}`, duration: 180 + i, rank: i }));
+  const probar = async modo => {
+    const ctx = await ctxN9(412), p = await ctx.newPage(); let pedidas = 0;
+    await ctx.route(u => u.hostname === 'api.deezer.com' && u.pathname.endsWith('/tracks'), async r => { pedidas++; if (modo === 'caido') return r.abort(); if (modo === 'lento') await new Promise(x => setTimeout(x, 2500));
+      const malo = modo === 'malo' ? 'try { parent.document.title = "robada"; } catch (e) {} da({ data: [{ title: "<img src=x onerror=parent.X72=1>", duration: 1 }] });' : `da(${JSON.stringify({ data: CS })})`;
+      r.fulfill({ contentType: 'application/javascript', body: malo }).catch(() => {}); });
+    await ctx.route('**/data/d/*.json', async r => { const x = await (await r.fetch()).json(); x.f = { ...(x.f || {}), canciones: null, pistas: 11, deezer_id: 42 }; for (const y of [x.r]) if (y) Object.assign(y, { pistas: 11, deezer_id: 42 }); r.fulfill({ contentType: 'application/json', body: JSON.stringify(x) }); });
+    await p.addInitScript(() => { window.SALTOS = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.SALTOS += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+    await listoN9(p); await p.evaluate(() => { DATOS.discos.forEach(d => { d.deezer_id = 42; d.pistas = 11; }); abrirFicha(DATOS.discos.find(d => d.n_resenas > 1).id); });
+    await p.waitForSelector('#fCanciones'); const antes = await p.evaluate(() => ({ saltos: window.SALTOS, alto: document.querySelector('#fCanciones').offsetHeight }));
+    await p.evaluate(() => document.querySelector('#fCanciones').scrollIntoView({ block: 'center' }));
+    await p.waitForFunction(() => !document.querySelector('#fCanciones [aria-busy]'), null, { timeout: 9000 }).catch(() => {}); await p.waitForTimeout(300);
+    const r = await p.evaluate(() => ({ n: document.querySelectorAll('#fCanciones .c-titulo[href]').length, dur: document.querySelector('#fCanciones .c-dur')?.textContent, pie: document.querySelector('#fCanciones .aviso')?.textContent.trim(),
+      enlace: document.querySelector('#fCanciones .aviso a')?.href || '', alto: document.querySelector('#fCanciones').offsetHeight, saltos: window.SALTOS, titulo: document.title, x: window.X72 || 0, marcos: document.querySelectorAll('iframe[sandbox]').length,
+      guardadas: JSON.stringify(localStorage).includes('Canción 1') }));
+    await ctx.close(); return { ...r, saltos: +(r.saltos - antes.saltos).toFixed(4), antes: antes.alto, pedidas }; };
+  const [rapido, lento, caido, malo] = await Promise.all(['rapido', 'lento', 'caido', 'malo'].map(probar));
+  for (const [m, r] of Object.entries({ rapido, lento })) comprobar(r.n === 11 && r.dur === '3:00' && /Deezer/.test(r.pie) && r.pedidas === 1 && !r.marcos && !r.guardadas && r.saltos < 0.01 && Math.abs(r.alto - r.antes) <= 2,
+    `N9.672: las canciones llegan de Deezer (${m}) sin mover la página ni guardarse (${JSON.stringify(r)})`, 'X72');
+  comprobar(caido.n === 0 && /deezer\.com\/album\/42/.test(caido.enlace) && caido.saltos < 0.01 && !caido.marcos, `N9.672: con Deezer caído queda su enlace y nada se mueve (${JSON.stringify(caido)})`, 'X72');
+  comprobar(malo.n === 1 && !malo.x && malo.titulo !== 'robada', `N9.672: lo que conteste Deezer no puede tocar la página (${JSON.stringify(malo)})`, 'X72');
+}
 // X102 (N9.78): presupuesto de la carga de la portada (data/presupuesto_rendimiento.yaml): peso y nº de peticiones hasta ver los datos
 {
   const pres = Object.fromEntries(fs.readFileSync(path.join(RAIZ, '../data/presupuesto_rendimiento.yaml'), 'utf8').split('\n').map(l => l.match(/^(\w+):\s*(\d+)/)).filter(Boolean).map(m => [m[1], +m[2]]));

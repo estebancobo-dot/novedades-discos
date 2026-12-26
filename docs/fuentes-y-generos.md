@@ -47,7 +47,7 @@ cada web, en `data/terminos.yaml`. Los análisis anteriores están en el histori
 |---|---|---|
 | MusicBrainz | 1 cada 1,1 s, 8 hilos esperando | primero el índice, luego por identificador y al final por nombre |
 | Bandcamp | 1 cada 4 s, 600 páginas por carga | 40 min, pero a la vez que MusicBrainz |
-| Deezer | 4 por segundo | su límite es 50 cada 5 s; sus términos prohíben hacer una copia |
+| Deezer | 4 por segundo | su límite es 50 cada 5 s; prohíbe hacer una copia: sus canciones solo se piden al abrir la ficha (N9.672) |
 | Cualquier otra web | 1 cada 2 s, o lo que pida su robots.txt (hasta 30 s) | |
 
 **Cómo se porta con las webs** (`scraper/http.py`)
@@ -120,7 +120,7 @@ Lo apagado, con lo que contestó y cuándo se revisa, está en `data/apagado.yam
 
 ### El camino de un disco
 1. **recoger** junta discos y reseñas de las revistas y pregunta a **MusicBrainz** (primero al índice local, luego a su servicio).
-2. **enriquecer** añade portada, canciones, sello y etiquetas de género (Deezer, Discogs, Wikidata, TheAudioDB, Tidal) y lee Any Decent Music (ADM).
+2. **enriquecer** añade portada, sello y etiquetas de género (Deezer, Discogs, Wikidata, TheAudioDB, Tidal) y lee Any Decent Music (ADM).
 3. **criticas** lee la tabla de críticas del artículo de Wikipedia de cada disco.
 4. **busqueda_inversa** baja los titulares de las revistas y busca en ellos cada disco.
 5. Después se clasifica, se escribe la web y se valida.

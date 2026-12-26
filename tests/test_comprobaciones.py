@@ -136,7 +136,7 @@ CASOS = {     # comprobación: (datos buenos, datos malos, estado que debe dar c
     "radares_activos": (est(radar_musicbrainz="ok", radar_deezer="ok"), est(radar_musicbrainz="ok"), "fallo"),
     "anios_por_plantilla": (fte(urls=["https://x/{anio}/best-of-2026"]), fte(urls=["https://x/best-of-2026"]), "fallo"),
     # --- las reglas del usuario: qué discos entran
-    "solo_ingles": ({"discos": [D(1, idioma="eng"), D(2, idioma="zxx"), D(3, idioma="mul")]}, {"discos": [D(idioma="spa")]}, "fallo"),
+    "solo_ingles": ({"discos": [D(1, idioma="eng"), D(2, idioma="zxx"), D(3, idioma="mul"), D(4, idioma="fra", listas_anuales=["L"])], "config": {"reglas": {}, "recogida": {"listas_de_cualquier_idioma": True}}}, {"discos": [D(idioma="spa")]}, "fallo"),
     "sin_ep": ({"discos": [D(1), D(2, tipo=None, pistas=7)]}, {"discos": [D(tipo=None, pistas=6)]}, "fallo"),
     "sin_reediciones": ({"config": REED}, {"config": REED, "discos": [D(titulo="Rumours (Deluxe Edition)")]}, "fallo"),
     "duplicados": ({"discos": varios(2)}, {"discos": [D(1), D(2, artista="ARTISTA 1", titulo="Disco 1!")]}, "fallo"),

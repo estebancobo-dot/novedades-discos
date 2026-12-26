@@ -515,7 +515,7 @@ def listas_anuales(c):
 
 @comprobacion
 def discos_de_las_listas(c):
-    """N9.665 (mensaje 597): cada disco de una lista de lo mejor del año, desde el primer año de la web, está en ella o apartado por una regla (EP, reedición, otro idioma…)."""
+    """N9.665 (mensaje 597): cada disco de una lista de lo mejor del año, desde el primer año de la web, está en ella o apartado por una regla (EP, reedición…)."""
     from ..web.listas import DeLaWeb
     u = c.umb.get("discos_de_las_listas") or {}
     listas = _leer(c.rutas.get("listas_anuales", "data/listas_anuales.json"), None)

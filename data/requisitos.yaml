@@ -59,7 +59,7 @@ requisitos:
   comprobaciones:
   - familias_presentes
 - id: R2
-  texto: Solo discos en inglés
+  texto: Solo discos en inglés, salvo los de las listas de lo mejor del año, que entran en cualquier idioma
   origen: lista de requisitos del 28-nov-2026
   capa: reglas
   comprobaciones:
@@ -1525,7 +1525,7 @@ requisitos:
   comprobaciones:
   - web:X71
 - id: X72
-  texto: 'En la lista de canciones de la ficha se marca como «Más escuchada» solo la canción con más popularidad en Deezer, y ninguna si no hay ese dato'
+  texto: 'En la lista de canciones de la ficha se marca como «Más escuchada» solo la canción con más escuchas en ListenBrainz, y ninguna si no hay ese dato'
   origen: data/tareas.yaml (N9.29)
   capa: web
   comprobaciones:
@@ -1987,7 +1987,7 @@ requisitos:
   capa: fuentes
   comprobaciones: [fuente_apagada_con_nota]
 - id: R58
-  texto: Los discos de las listas de lo mejor de 2025 en adelante están en la web aunque sean de otro género; fuera solo quedan los apartados por una regla (EP, reedición, otro idioma, otro año)
+  texto: Los discos de las listas de lo mejor de 2025 en adelante están en la web aunque sean de otro género, en otro idioma o una mixtape; fuera solo quedan los apartados por una regla (EP, reedición, otro año)
   origen: data/peticiones.yaml (Q284, mensaje 597)
   capa: descubrimiento
   comprobaciones: [discos_de_las_listas]

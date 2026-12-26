@@ -67,11 +67,6 @@ def es_adelanto(dz: dict | None) -> bool:
     return bool(dz) and dz.get("tipo") == "single" and int(dz.get("pistas") or 1) <= 3
 
 
-def canciones_completas(canciones: list | None) -> bool:
-    """¿No hace falta volver a pedirlas? Con su enlace, su puesto y su duración: de un disco por salir Deezer dice 0 segundos hasta el día que sale."""
-    return bool(canciones) and all("i" in c and "r" in c and c.get("s") for c in canciones)
-
-
 def quitar_deezer(d: dict) -> None:
     """La ficha era de otro disco (emparejado por nombre): se va con todo lo que trajo (canciones, portada, enlace, nº de canciones, sello y fecha)."""
     viejo = d.pop("deezer", None) or {}
@@ -233,26 +228,6 @@ class Deezer(Servicio):
     def _ficha_deezer(a: dict) -> dict:
         return {"id": a["id"], "titulo": a.get("title"), "url": a.get("link"), "tipo": a.get("record_type"), "pistas": a.get("nb_tracks"), "portada": a.get("cover_medium"),
                 "portada_grande": a.get("cover_xl") or a.get("cover_big")}
-
-    def canciones_deezer(self, album_id) -> list[dict]:
-        """Lista de canciones del disco en Deezer (API pública, sin clave): [{"t": título, "s": segundos, "i": id de
-        la canción en Deezer (para su enlace, deezer.com/track/<i>), "r": «rank» de Deezer (popularidad de la canción,
-        N9.29; None si no lo trae)}]. Las guardadas a medias
-        (`canciones_completas`) se vuelven a pedir."""
-        if not album_id:
-            return []
-        k = f"dzc:{album_id}"
-        if canciones_completas(self.cache.get(k)):
-            return self.cache[k]
-        url = f"https://api.deezer.com/album/{album_id}/tracks?limit=100"
-        d = self._json("deezer", url)
-        if d is None or d.get("error"):
-            return self.cache.get(k, [])
-        res = [{"t": x.get("title_short") or x.get("title"), "s": x.get("duration") or None, "i": x.get("id"), "r": x.get("rank")}
-               for x in sorted(d.get("data", []), key=lambda x: (x.get("disk_number") or 1, x.get("track_position") or 0))
-               if x.get("title")]
-        self.cache[k] = res
-        return res
 
     def deezer_disco(self, album_id) -> dict:
         """Ficha del disco en Deezer (API pública, sin clave): sello, fecha de salida y tipo (album, single, ep)."""

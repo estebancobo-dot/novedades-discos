@@ -22,7 +22,7 @@ from .sellos import ficheros_sellos, finales_de, nombres_de_sello
 from .generos import ficheros_genero
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
-from .fama import compartir_fama_artista, cortes_fama, fama, interes, quitar_homonimos_deezer, senales_fama
+from .fama import compartir_fama_artista, con_escuchas, cortes_fama, fama, interes, quitar_homonimos_deezer, senales_fama
 from .entidades import escribir_entidades
 from .feeds import _ics, _rss
 from .fichas import _fichas_por_disco, _paginas_disco
@@ -220,7 +220,7 @@ def main():
             "idioma": d.get("idioma"), "nota": media, "n_notas": len(notas), "destacado": destacado,
             "puntos": puntos, "listas": en_listas,
             "deezer_id": (d.get("deezer") or {}).get("id"),
-            "canciones": d.get("canciones") or None,
+            "canciones": con_escuchas(d.get("canciones"), popularidad.get(d.get("mbid")), int((config.get("web") or {}).get("canciones_escuchas_min", 20))),
             "creditos": d.get("creditos") or None,                  # créditos del disco (si la fase de artistas los trae)
             "dicen": resumen(d.get("descripciones", []), config.get("web") or {}, nombres_listas),
             "resenas": [{"nombre": nombre_publico(r["nombre"], cfg_fuentes.get(r.get("fuente"))), "url": r.get("url"), "nota": r.get("nota"), "fecha": r.get("fecha"),

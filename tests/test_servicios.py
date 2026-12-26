@@ -272,29 +272,6 @@ def test_captcha_de_siteground_es_un_bloqueo(tmp_path):
     assert nav.es_bloqueo(202, pagina, {})
 
 
-def test_canciones_de_deezer_en_orden(tmp_path):
-    import json
-    from scraper.servicios import Extras
-
-    class Resp:
-        estado = 200
-        texto = json.dumps({"data": [
-            {"id": 22, "title": "Dos", "title_short": "Dos", "duration": 200, "rank": 500, "track_position": 2, "disk_number": 1},
-            {"id": 11, "title": "Uno (Remastered)", "title_short": "Uno", "duration": 185, "rank": 900, "track_position": 1, "disk_number": 1},
-            {"id": 33, "title": "Tres", "duration": 90, "track_position": 1, "disk_number": 2}]})
-
-    class Nav:
-        def registro_guardado(self, url): return None
-        def get(self, url, acepta=None):
-            assert url.startswith("https://api.deezer.com/album/42/tracks")
-            return Resp()
-
-    ex = Extras(Nav(), {}, str(tmp_path / "c.json"))
-    # con el identificador de cada canción (su enlace en Deezer: deezer.com/track/<i>)
-    assert ex.canciones_deezer(42) == [{"t": "Uno", "s": 185, "i": 11, "r": 900}, {"t": "Dos", "s": 200, "i": 22, "r": 500}, {"t": "Tres", "s": 90, "i": 33, "r": None}]
-    assert ex.canciones_deezer(None) == []
-
-
 def test_deezer_no_encontrado_caduca_y_prueba_busqueda_libre(tmp_path):
     import datetime as dt
     import json

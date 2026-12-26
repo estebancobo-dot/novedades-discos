@@ -43,7 +43,7 @@ bloques:
     scraper/idioma.py: {leido: 2026-12-24, huella: "994fef1293", veredicto: se_queda, alternativa: "Usa py3langid (4,5 MB, sin red); probado también lingua (292 MB): mismos aciertos y siete veces más lento", tareas: []}
     scraper/lectores.py: {leido: 2026-12-24, huella: "200e3611f2", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: API de WordPress y products.json de Shopify oficiales; los RSS se leen a mano con BeautifulSoup y existe feedparser", tareas: [N9.512]}
     scraper/radar.py: {leido: 2026-12-24, huella: "8c61b3cf60", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: API oficiales. Los tres radares calculan por separado los mismos artistas de interés y releen discos.json entero cada vez; corregido el guardado de Deezer", tareas: [N9.511, N9.513]}
-    scraper/recoger.py: {leido: 2026-12-26, huella: "23347f5fc6", veredicto: se_queda, alternativa: "Las seis fases. Scrapy y Crawlee rastrean a gran escala; aquí se piden pocas páginas y despacio (docs/arquitectura.md)"}
+    scraper/recoger.py: {leido: 2026-12-26, huella: "13bd9b9eda", veredicto: se_queda, alternativa: "Las seis fases. Scrapy y Crawlee rastrean a gran escala; aquí se piden pocas páginas y despacio (docs/arquitectura.md)"}
     scraper/recogida/__init__.py: {leido: 2026-12-23, huella: "eb1d9f06d3", veredicto: se_queda, alternativa: "Vacío"}
     scraper/recogida/lecturas.py: {leido: 2026-12-26, huella: "ad65ec6984", veredicto: se_queda, alternativa: "Lecturas guardadas y salud de cada fuente: reglas de este catálogo"}
     scraper/recogida/disco.py: {leido: 2026-12-26, huella: "97d175bbeb", veredicto: se_queda, alternativa: "Junta lo que dice cada fuente en una ficha: reglas de este catálogo"}
@@ -64,7 +64,7 @@ bloques:
     scraper/popularidad.py: {leido: 2026-12-22, huella: "7809512a36", veredicto: se_queda, alternativa: "API de ListenBrainz; reglas propias de caducidad, 49 líneas", tareas: []}
     scraper/referencia_wikipedia.py: {leido: 2026-12-22, huella: "42919d6e90", veredicto: se_queda, alternativa: "56 líneas; saca la lista de discos conocidos de lo ya leído", tareas: []}
     scraper/referencias.py: {leido: 2026-12-26, huella: "629b355270", veredicto: se_queda, alternativa: "Compara con Metacritic y ListenBrainz para ver si faltan discos; reglas propias", tareas: []}
-    scraper/util.py: {leido: 2026-12-26, huella: "6ea51dbc7e", veredicto: se_queda, alternativa: "rapidfuzz y dateutil; el resto son normalizaciones propias del proyecto", tareas: []}
+    scraper/util.py: {leido: 2026-12-26, huella: "83ac902966", veredicto: se_queda, alternativa: "rapidfuzz y dateutil; el resto son normalizaciones propias del proyecto", tareas: []}
   "4. Clasificación por género":
     data/clasificacion.yaml: {leido: 2026-12-26, huella: "cba506f1d8", veredicto: se_queda, alternativa: "Toda la política en un fichero corto y sin claves sueltas", tareas: [N9.425]}
     data/correcciones_etiquetas.yaml: {leido: 2026-12-22, huella: "a61472f388", veredicto: se_queda, alternativa: "Lista corta de etiquetas que Wikidata lleva a un género equivocado; ninguna base pública las trae corregidas para estos subgéneros", tareas: [N9.422]}
@@ -114,7 +114,7 @@ bloques:
     scraper/web/artistas.py: {leido: 2026-12-24, huella: "5aff176656", veredicto: se_queda, alternativa: "Medido el 23-dic (N9.623): Preact, idiomorph y Eleventy hacen lo mismo sin diferencia que se note; se queda lo propio. Decía: La página a/ es un HTML escrito a mano que salta a la web; un generador (Astro, Eleventy) haría páginas de verdad con una plantilla", tareas: [N9.623]}
     scraper/web/buscar.py: {leido: 2026-12-23, huella: "80d418eddb", veredicto: se_queda, alternativa: "Pagefind y MiniSearch, medidos el 22-dic (docs/web.md): aciertan menos (167 y 270 de 300 frente a 288) y pesan más. Sigue copiando el disco en cada palabra (53 MB)", tareas: [N9.491, N9.563, N9.507]}
     scraper/web/sellos.py: {leido: 2026-12-24, huella: "2e3f877b79", veredicto: se_queda, alternativa: "Junta las formas de escribir un sello; 35 líneas. MusicBrainz identifica sellos, pero data/discos.json no guarda ese identificador", tareas: [N9.490]}
-    scraper/web/listas.py: {leido: 2026-12-24, huella: "f211160a68", veredicto: se_queda, alternativa: "Junta y reparte nuestras listas de fin de año; la recopilación solo da el texto", tareas: [N9.643]}
+    scraper/web/listas.py: {leido: 2026-12-26, huella: "22e5f999cc", veredicto: se_queda, alternativa: "Junta y reparte nuestras listas de fin de año; la recopilación solo da el texto", tareas: [N9.643]}
     scraper/web/comun.py: {leido: 2026-12-22, huella: "bb052b7342", veredicto: se_queda, alternativa: "Piezas comunes: nombres de fichero y cambio de carpetas sin dejarlas a medias", tareas: [N9.486]}
     scraper/web/confianza.py: {leido: 2026-12-22, huella: "c018ed0891", veredicto: se_queda, alternativa: "Cálculo propio de estos datos; no hay producto equivalente", tareas: [N9.486]}
     scraper/web/entidades.py: {leido: 2026-12-22, huella: "3692251445", veredicto: se_queda, alternativa: "Sin datos todavía (sellos): se revisa cuando se use", tareas: [N9.486]}

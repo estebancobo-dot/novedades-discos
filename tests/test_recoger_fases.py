@@ -786,3 +786,19 @@ def test_un_disco_que_ya_esta_se_juzga_con_todo_lo_que_se_sabe(monkeypatch):
     ("idioma fra", {}, False), ("no es nuevo: MusicBrainz lo fecha el 2001", {}, False)])
 def test_que_hace_salir_a_un_disco_que_ya_estaba(motivo, previo, sale):
     assert reglas_disco.sale_del_catalogo(motivo, previo) is sale
+
+
+def test_un_disco_de_una_lista_de_lo_mejor_entra_en_otro_idioma_y_si_es_una_mixtape(monkeypatch):
+    """N9.665 (mensaje 631); el resto del catálogo sigue solo en inglés y sin mixtapes."""
+    rec = {"listas_de_cualquier_idioma": True, "listas_tipos_admitidos": ["Demo"]}
+    def motivo(mb=None, rec=rec, previos=None, **k):
+        d = disco({"primera_fecha": "2026-10-02", "tipo": "Album", **(mb or {})}, **k)
+        c = reglas([d], {"max_no_latino": 0.3}, monkeypatch, previos, rec=rec, fusionar=bool(previos))
+        return c.descartados[0]["motivo"] if c.descartados else None
+    fra, demo, ruso = {"idioma": "fra"}, {"tipos_secundarios": ["Demo"]}, {"artista": "Кино", "titulo": "Звезда"}
+    assert motivo(fra) == "idioma fra" and motivo(demo) == "tipo excluido: Demo" and motivo(**ruso).startswith("alfabeto no latino")
+    assert motivo(fra, elegido=True, anio_lista=2026) is motivo(demo, elegido=True, anio_lista=2026) is motivo(elegido=True, anio_lista=2026, **ruso) is None
+    assert motivo({"tipos_secundarios": ["Compilation", "Demo"]}, elegido=True, anio_lista=2026) == "tipo excluido: Compilation"
+    assert motivo({"tipo": "EP"}, elegido=True, anio_lista=2026) == "EP según MusicBrainz" and motivo(fra, rec={}, elegido=True, anio_lista=2026) == "idioma fra"
+    ya = {"candidato": {"ruby-hollow-long-gone": {"id": "ruby-hollow-long-gone", "artista": "Ruby Hollow", "titulo": "Long Gone", "fecha": "2026-10-02", "fuentes": [{"id": "l", "rol": "lista_anual"}]}}}
+    assert motivo(fra, previos=ya) is None                                             # hoy solo lo trae un radar, pero ya había entrado por la lista

@@ -22,7 +22,6 @@ class ExtrasFalso:
     def deezer_exacto(self, *a): return self._di("deezer_exacto", *a)
     def deezer(self, *a): return self._di("deezer", *a)
     def deezer_fuera(self, *a): return self.dice.get("deezer_fuera")
-    def canciones_deezer(self, *a): return self._di("canciones", *a)
     def deezer_disco(self, *a): return self._di("deezer_disco", *a, defecto={})
     def wikidata(self, *a): return self._di("wikidata", *a, defecto=[])
     def discogs(self, *a): return self._di("discogs", *a, defecto=[])
@@ -81,13 +80,13 @@ def test_con_que_se_prepara(crear):
     assert en.ex.args == (("nav", E.RAIZ), {"wikidata": {"activo": True}}, "/r/e.json") and en.mapeo == {"mapeo": "/r/m.csv"}
     assert en.bc.args == (("nav", E.RAIZ), "/r/bc.json", 9, {"reintento_error_dias": 4}) and en.vaciadores == [en.ex.guardar, en.bc.guardar]
     assert en.artistas_de == {"g1": ["a1"], "g2": ["a2"]} and en.por_nombre == {"ruby hollow": ["a1"], "twins": ["a2"]} and en.roles == {"rev": "resena", "x": None}
-    assert [(a["id"], rx.pattern) for a, rx in en.agregadores] == [("agr", "agr[.]example")] and not en.usar_deezer and not en.usar_canciones
+    assert [(a["id"], rx.pattern) for a, rx in en.agregadores] == [("agr", "agr[.]example")] and not en.usar_deezer
     en.guardar()
     assert (en.ex.guardados, en.bc.guardados) == (1, 1)
     sin = crear(deezer={"activo": True})
-    assert sin.bc is None and sin.usar_deezer and sin.usar_canciones and sin.agregadores == [] and crear(bandcamp={"activo": True}).bc.args[2:] == (500, {"reintento_error_dias": 30})
+    assert sin.bc is None and sin.usar_deezer and sin.agregadores == [] and crear(bandcamp={"activo": True}).bc.args[2:] == (500, {"reintento_error_dias": 30})
     sin.guardar()
-    assert sin.ex.guardados == 1 and not crear(deezer={"activo": True, "canciones": False}).usar_canciones
+    assert sin.ex.guardados == 1
 
 
 def test_el_artista_se_reconoce_por_otros_discos_suyos(crear):
@@ -173,22 +172,15 @@ def test_deezer_completa_lo_que_falta_y_no_pisa_lo_que_hay(crear, monkeypatch):
     completados = []
     monkeypatch.setattr(E, "completar_con_deezer", lambda d, ex, cfg: completados.append(cfg))
     cfg = {"activo": True, "x": 1}
-    en, d = crear(deezer=cfg, dice={"deezer_exacto": DZ, "canciones": [{"i": 1, "r": 1}]}), disco(enlaces={"deezer": "exacto"})
+    en, d = crear(deezer=cfg, dice={"deezer_exacto": DZ}), disco(enlaces={"deezer": "exacto"})
     en.poner_de_deezer(d)
-    assert en.ex.llamadas == [("deezer_exacto", "exacto", "Ruby Hollow", "Long Gone"), ("canciones", 5)] and completados == [cfg]
-    assert (d["deezer"], d["portada"], d["pistas"], d["canciones"], d["enlaces"]) == (DZ, "dz.jpg", 11, [{"i": 1, "r": 1}], {"deezer": "exacto"})
-    en, d = crear(deezer=cfg, dice={"deezer": DZ}), disco(portada="p.jpg", pistas=9, canciones=[{"i": 1, "r": 2, "s": 60}])
+    assert en.ex.llamadas == [("deezer_exacto", "exacto", "Ruby Hollow", "Long Gone")] and completados == [cfg]
+    assert (d["deezer"], d["portada"], d["pistas"], d["enlaces"]) == (DZ, "dz.jpg", 11, {"deezer": "exacto"}) and "canciones" not in d      # N9.672: las canciones no se guardan
+    en, d = crear(deezer=cfg, dice={"deezer": DZ}), disco(portada="p.jpg", pistas=9, canciones=[{"t": "Una", "s": 60}])
     en.poner_de_deezer(d)
     assert en.ex.llamadas == [("deezer_exacto", None, "Ruby Hollow", "Long Gone"), ("deezer", "Ruby Hollow", "Long Gone", "2026-11-06", False, 9)]          # ya con portada y canciones enteras
-    assert (d["portada"], d["pistas"], d["canciones"], d["enlaces"]) == ("p.jpg", 9, [{"i": 1, "r": 2, "s": 60}], {"deezer": DZ["url"]})
-    en, d = crear(deezer=cfg, dice={"deezer": DZ, "canciones": []}), disco(canciones=[{"t": "Vieja", "s": 200}])      # lista antigua, sin enlace, y Deezer no contesta
-    en.poner_de_deezer(d)
-    assert ("canciones", 5) in en.ex.llamadas and d["canciones"] == [{"t": "Vieja", "s": 200}]
-    for canciones in ([], [{"i": 1}], [{"r": 1}], [{"i": 1, "r": 1}, {"i": 2}]):                # lista a medias: se vuelve a pedir
-        en = crear(deezer=cfg, dice={"deezer": DZ, "canciones": ["nuevas"]})
-        en.poner_de_deezer(d := disco(canciones=canciones))
-        assert d["canciones"] == ["nuevas"] and en.ex.llamadas[1][-2] is True
-    en = crear(deezer={**cfg, "canciones": False}, dice={"deezer": {**DZ, "portada": None, "pistas": None}})
+    assert (d["portada"], d["pistas"], d["canciones"], d["enlaces"]) == ("p.jpg", 9, [{"t": "Una", "s": 60}], {"deezer": DZ["url"]})
+    en = crear(deezer=cfg, dice={"deezer": {**DZ, "portada": None, "pistas": None}})
     en.poner_de_deezer(d := disco())
     assert "canciones" not in d and "portada" not in d and "pistas" not in d
     n = len(completados)

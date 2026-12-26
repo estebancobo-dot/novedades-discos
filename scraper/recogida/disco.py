@@ -112,11 +112,16 @@ def _bc_seguro(bc, titulo, url_disco, url_artista) -> None:
         pass
 
 
-def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str]) -> dict[str, int]:
+def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str], conocidos: set[str] = frozenset()) -> dict[str, int]:
     """N9.653: rellena lo que falta (nunca pisa lo que hay) con los detalles de la copia completa de MusicBrainz, también en los discos que hoy no se
-    han leído. Un idioma que no es de los nuestros solo se cuenta: quitar un disco no se decide aquí."""
-    n = {"sellos": 0, "números de canciones": 0, "idiomas": 0, "créditos": 0, "en otro idioma": 0, "listas de canciones": 0}
+    han leído. Un idioma que no es de los nuestros solo se cuenta: quitar un disco no se decide aquí.
+    N9.672: las canciones son siempre las suyas (dominio público); las que se guardaron de Deezer se quitan, que sus condiciones prohíben tener copia."""
+    n = {"sellos": 0, "números de canciones": 0, "idiomas": 0, "créditos": 0, "en otro idioma": 0, "listas de canciones": 0, "listas de Deezer quitadas": 0}
     for d in discos:
+        de_deezer = bool(d.get("canciones")) and d.get("canciones_origen") != "musicbrainz"
+        if de_deezer:
+            d["canciones"] = []
+            n["listas de Deezer quitadas"] += 1
         x = copia.de(d["mbid"]) if d.get("mbid") else None
         if not x:
             continue
@@ -124,9 +129,12 @@ def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str]) -> dict
             if valor and not d.get(campo):
                 d[campo] = valor
                 n[nombre] += 1
-        if not d.get("canciones") and (lista := copia.canciones(d["mbid"])) and len(lista) == d.get("pistas"):
-            d["canciones"], d["canciones_origen"] = lista, "musicbrainz"      # si luego aparecen en Deezer, ganan esas: dicen cuál es la más escuchada
-            n["listas de canciones"] += 1
+        if lista := copia.canciones(d["mbid"]):
+            # sus títulos dicen el idioma si antes ya lo decían los de Deezer o si el disco es nuevo: rellenar uno que ya estaba no lo quita
+            if de_deezer or (d.get("canciones_origen") != "musicbrainz" and d["mbid"] not in conocidos):
+                d["titulos_dicen_idioma"] = True
+            n["listas de canciones"] += lista != d.get("canciones")
+            d["canciones"], d["canciones_origen"] = lista, "musicbrainz"
         if x["idioma"] and not d.get("idioma"):
             nuestro = x["idioma"] in idiomas | {"zxx", "mul"}
             n["idiomas" if nuestro else "en otro idioma"] += 1
