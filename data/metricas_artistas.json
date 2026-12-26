@@ -1499,6 +1499,118 @@
      "5xx": 0
     }
    }
+  },
+  {
+   "inicio": "2026-12-26T16:11:31+00:00",
+   "trabajos": {
+    "popularidad": {
+     "segundos": 3.08,
+     "peticiones": 6,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 37093,
+     "por_web": {
+      "api.listenbrainz.org": {
+       "ms": 1789,
+       "bytes": 26540,
+       "red": 3,
+       "hallados": 3
+      },
+      "labs.api.listenbrainz.org": {
+       "ms": 1586,
+       "bytes": 10553,
+       "red": 3,
+       "hallados": 3
+      }
+     },
+     "ms_por_peticion": 562,
+     "ms_p90": 855,
+     "5xx": 0
+    },
+    "fama_listenbrainz": {
+     "segundos": 2.78,
+     "peticiones": 6,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 35831,
+     "por_web": {
+      "api.listenbrainz.org": {
+       "ms": 640,
+       "bytes": 24829,
+       "red": 3,
+       "hallados": 3
+      },
+      "labs.api.listenbrainz.org": {
+       "ms": 628,
+       "bytes": 11002,
+       "red": 3,
+       "hallados": 3
+      }
+     },
+     "ms_por_peticion": 211,
+     "ms_p90": 708,
+     "5xx": 0
+    },
+    "fama_deezer": {
+     "segundos": 45.81,
+     "peticiones": 284,
+     "cache": 2,
+     "errores": 0,
+     "bytes": 310481,
+     "por_web": {
+      "api.deezer.com": {
+       "ms": 43011,
+       "bytes": 310481,
+       "cache": 2,
+       "red": 284,
+       "hallados": 284
+      }
+     },
+     "ms_por_peticion": 151,
+     "ms_p90": 192,
+     "5xx": 0
+    },
+    "parecidos": {
+     "segundos": 242.6,
+     "peticiones": 240,
+     "cache": 0,
+     "errores": 0,
+     "bytes": 1011974,
+     "por_web": {
+      "labs.api.listenbrainz.org": {
+       "ms": 52510,
+       "bytes": 1011974,
+       "red": 240,
+       "hallados": 240
+      }
+     },
+     "ms_por_peticion": 219,
+     "ms_p90": 228,
+     "5xx": 0
+    },
+    "resolver_nombres": {
+     "segundos": 1811.2,
+     "peticiones": 248,
+     "cache": 0,
+     "errores": 16,
+     "bytes": 111817,
+     "por_web": {
+      "musicbrainz.org": {
+       "ms": 28083,
+       "bytes": 111817,
+       "intentos_503_search": 66,
+       "5xx": 187,
+       "red": 248,
+       "hallados": 61,
+       "errores": 16,
+       "intentos_503_global": 121
+      }
+     },
+     "ms_por_peticion": 113,
+     "ms_p90": 127,
+     "5xx": 187
+    }
+   }
   }
  ]
 }

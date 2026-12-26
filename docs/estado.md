@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-26 16:11 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T10:40:10+00:00.
+Escrito solo el 2026-12-26 17:00 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T10:40:10+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
@@ -22,7 +22,7 @@ Escrito solo el 2026-12-26 16:11 UTC (proceso y validación: `python -m scraper.
 
 ## En marcha
 
-- Proceso de datos (incremental), empezado el 2026-12-26 11:50 UTC: fase **artistas** (9 de 16). Faltan: sellos, informe, portadas, web, referencias, validar, auditoria.
+- Proceso de datos (incremental), empezado el 2026-12-26 11:50 UTC: fase **—** (8 de 16). Faltan: artistas, sellos, informe, portadas, web, referencias, validar, auditoria.
 
 ## Qué falta para terminar
 
@@ -45,10 +45,10 @@ Escrito solo el 2026-12-26 16:11 UTC (proceso y validación: `python -m scraper.
 
 Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o casi nunca acierta).
 
-- 🟢 **MusicBrainz**: 13700 de 15865 fichas con país de origen (86,4 %) · última carga: 1698 peticiones, 25 errores
-- 🟢 **ListenBrainz**: 14559 de 15839 artistas con oyentes (91,9 %) · última carga: 95 peticiones, 0 errores
-- 🟢 **Deezer**: 14706 de 18051 artistas con seguidores (81,5 %) · última carga: 80 peticiones, 0 errores
-- 🟢 **Wikidata**: 5061 de 5683 biografías con texto (89,1 %) · última carga: 1 peticiones, 0 errores
+- 🟢 **MusicBrainz**: 13774 de 15939 fichas con país de origen (86,4 %) · última carga: 248 peticiones, 16 errores
+- 🟢 **ListenBrainz**: 14777 de 16070 artistas con oyentes (92,0 %) · última carga: 252 peticiones, 0 errores
+- 🟢 **Deezer**: 14907 de 18547 artistas con seguidores (80,4 %) · última carga: 284 peticiones, 0 errores
+- 🟢 **Wikidata**: 5061 de 5683 biografías con texto (89,1 %)
 - 🟢 **TheAudioDB**: 1874 de 9124 artistas con género o estilo (20,5 %)
 
 ## Tus peticiones pendientes

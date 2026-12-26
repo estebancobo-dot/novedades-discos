@@ -1,53 +1,53 @@
 {
- "biografias": {
-  "hecho": "2026-12-26",
-  "huella": "fc16f4b0bbbd58edc724255f62d9f0243e922627",
-  "minutos": 0.02,
-  "pendientes": 0,
-  "peticiones": 2
- },
- "fama_deezer": {
-  "hecho": "2026-12-26",
-  "huella": "f83ac4539104329a68720692deda4c27070521e0",
-  "minutos": 0.76,
-  "pendientes": 0,
-  "peticiones": 284
- },
- "fama_listenbrainz": {
-  "hecho": "2026-12-26",
-  "huella": "b6a0ccccf4ca7ee893404c6e5a74294f86b503d6",
-  "minutos": 0.05,
-  "pendientes": 0,
-  "peticiones": 6
- },
- "fichas_y_discografias": {
-  "cortado_por_plazo": true,
-  "hecho": "2026-12-26",
-  "huella": "069e0257b091f1d7ee9c413a11d99e9b6f93f898",
-  "minutos": 90.27,
-  "pendientes": 717,
-  "peticiones": 1414
- },
- "parecidos": {
-  "hecho": "2026-12-26",
-  "huella": "0a4bb23815b86b5b5ed137da4d99ad0a1b0c055b",
-  "minutos": 4.04,
-  "pendientes": 0,
-  "peticiones": 240
- },
- "popularidad": {
-  "hecho": "2026-12-26",
-  "huella": "c178046d2876d7e9c43716637b0b075c220f9491",
-  "minutos": 0.05,
-  "pendientes": 0,
-  "peticiones": 6
- },
- "resolver_nombres": {
-  "cortado_por_plazo": true,
-  "hecho": "2026-12-26",
-  "huella": "9f80f1ff631204ea650c32af815e9de75d063252",
-  "minutos": 30.17,
-  "pendientes": 144,
-  "peticiones": 284
- }
+"biografias": {
+"hecho": "2026-12-26",
+"huella": "fc16f4b0bbbd58edc724255f62d9f0243e922627",
+"minutos": 0.02,
+"pendientes": 0,
+"peticiones": 2
+},
+"fama_deezer": {
+"hecho": "2026-12-26",
+"huella": "f83ac4539104329a68720692deda4c27070521e0",
+"minutos": 0.76,
+"pendientes": 0,
+"peticiones": 284
+},
+"fama_listenbrainz": {
+"hecho": "2026-12-26",
+"huella": "b6a0ccccf4ca7ee893404c6e5a74294f86b503d6",
+"minutos": 0.05,
+"pendientes": 0,
+"peticiones": 6
+},
+"fichas_y_discografias": {
+"cortado_por_plazo": true,
+"hecho": "2026-12-26",
+"huella": "069e0257b091f1d7ee9c413a11d99e9b6f93f898",
+"minutos": 90.27,
+"pendientes": 717,
+"peticiones": 1414
+},
+"parecidos": {
+"hecho": "2026-12-26",
+"huella": "0a4bb23815b86b5b5ed137da4d99ad0a1b0c055b",
+"minutos": 4.04,
+"pendientes": 0,
+"peticiones": 240
+},
+"popularidad": {
+"hecho": "2026-12-26",
+"huella": "c178046d2876d7e9c43716637b0b075c220f9491",
+"minutos": 0.05,
+"pendientes": 0,
+"peticiones": 6
+},
+"resolver_nombres": {
+"cortado_por_plazo": true,
+"hecho": "2026-12-26",
+"huella": "122c53242743b37c86c86d83c33b0811401c78b6",
+"minutos": 30.19,
+"pendientes": 192,
+"peticiones": 248
+}
 }
