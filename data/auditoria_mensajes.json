@@ -6,7 +6,7 @@
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
-  "pendiente": 63
+  "pendiente": 77
  },
  "peticiones": [
   {
@@ -375,7 +375,8 @@
    ],
    "nivel": "datos",
    "detalle": [
-    "R22 · fuente_wikipedia: ok (datos)"
+    "R22 · fuente_wikipedia: ok (datos)",
+    "R22 · criticas_de_wikipedia: ok (datos)"
    ]
   },
   {
@@ -4409,6 +4410,202 @@
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
     "faltan N9.679, N9.680, N9.669, N9.675, N9.676"
+   ]
+  },
+  {
+   "id": "Q298",
+   "mensaje": 625,
+   "tambien": [],
+   "pide": "Los géneros son un punto de dolor de la web: muchos discos no tienen el suyo y hay familias que se repiten; arreglarlo de fondo",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.676"
+   ]
+  },
+  {
+   "id": "Q299",
+   "mensaje": 626,
+   "tambien": [],
+   "pide": "De dónde sale el género de Ella Langley – Dandelion (Country y también Hard rock); no va a dar más ejemplos: los fallos los busca Claude",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.676"
+   ]
+  },
+  {
+   "id": "Q300",
+   "mensaje": 627,
+   "tambien": [],
+   "pide": "No ve válido un sistema de reglas a mano: buscar otra solución y revisar todo el estado del arte",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.676"
+   ]
+  },
+  {
+   "id": "Q301",
+   "mensaje": 631,
+   "tambien": [],
+   "pide": "Alternativas a las canciones de Deezer: otras API, copias descargables o pedirlas solo al abrir o pulsar algo",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.672"
+   ]
+  },
+  {
+   "id": "Q302",
+   "mensaje": 631,
+   "tambien": [],
+   "pide": "En las listas de lo mejor del año entran también los discos en otros idiomas y las mixtapes",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.665"
+   ]
+  },
+  {
+   "id": "Q303",
+   "mensaje": 632,
+   "tambien": [],
+   "pide": "Sí a quitar las canciones guardadas de Deezer y poner las de MusicBrainz, pidiendo a Deezer las que falten al abrir la ficha; y saber para qué se usa Deezer, porque si no se puede usar quedan solo casos sueltos",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.672"
+   ]
+  },
+  {
+   "id": "Q304",
+   "mensaje": 634,
+   "tambien": [],
+   "pide": "Sin el reproductor de Deezer y sin que la web vaya más lenta: lo suyo, en segundo plano y solo si no cambia la velocidad; si no, quitarlo entero y buscar otras opciones. Y si una web que junta lo propio con peticiones a otros servicios escala como si todo fuese propio",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.672"
+   ]
+  },
+  {
+   "id": "Q305",
+   "mensaje": 635,
+   "tambien": [],
+   "pide": "Qué alternativas hay a Deezer y probarlas todas",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.672"
+   ]
+  },
+  {
+   "id": "Q306",
+   "mensaje": 636,
+   "tambien": [],
+   "pide": "Que el estudio de las alternativas a Deezer se haga desde cero y no con lo de días anteriores",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.672"
+   ]
+  },
+  {
+   "id": "Q307",
+   "mensaje": 640,
+   "tambien": [],
+   "pide": "Que las copias nuevas, los horarios de los workflows, el guardado y los modos (semana, meses y años pasados, próximos) estén acompasados y no se pierda nada; y por qué no se usan las copias de ListenBrainz y Cover Art",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.675"
+   ]
+  },
+  {
+   "id": "Q308",
+   "mensaje": 641,
+   "tambien": [],
+   "pide": "Que lo que se guarda en disco se rote o se reparta para no pasar los topes de tamaño del repositorio ni de cada fichero",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.675"
+   ]
+  },
+  {
+   "id": "Q309",
+   "mensaje": 642,
+   "tambien": [],
+   "pide": "Saber en qué fase va y cómo funciona la descarga de portadas en alta calidad; revisarla desde cero y rediseñarla mirando todo el estado del arte y las alternativas",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.681"
+   ]
+  },
+  {
+   "id": "Q310",
+   "mensaje": 651,
+   "tambien": [],
+   "pide": "Que las portadas e imágenes se vean a calidad completa, sin perder nada, y tan rápido o más que en la web de ahora",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.681"
+   ]
+  },
+  {
+   "id": "Q311",
+   "mensaje": 653,
+   "tambien": [],
+   "pide": "Implementar y acabar todas las tareas de los bloques; no entiende qué se le pide de Deezer (contestado: nada; los datos de Deezer que quedan se conservan y se van cambiando por los de MusicBrainz)",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.675"
    ]
   }
  ]
