@@ -47,6 +47,7 @@ jobs:
           # Una regla de clasificar nueva en esta rama aún no está aplicada en `datos` (las cargas usan el código de main): se aplica aquí, o las pruebas
           # con datos reales mirarían el resultado de las reglas viejas.
           python -m scraper.clasificar
+          python -m scraper.portadas_anio --listas      # N9.681: lo copiado desde la última carga; si no contesta, sigue la lista de `datos`
           python -m scraper.web
           python -m scraper.auditoria > /dev/null
       - name: Pruebas y cobertura
@@ -103,6 +104,7 @@ jobs:
           # 11-dic: la web se regenera entera con el código de ESTA rama y los datos de la rama datos. Antes solo la previa: los puntos y el
           # resto de site/data venían calculados con el código de main y una corrección de la rama no se podía probar (círculo: sin prueba
           # verde no llega a main y sin llegar a main los datos no se recalculan). Los datos están completos desde la carga del 8-dic.
+          python -m scraper.portadas_anio --listas      # N9.681: lo copiado desde la última carga; si no contesta, sigue la lista de `datos`
           python -m scraper.web
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:

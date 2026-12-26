@@ -231,3 +231,16 @@ def test_la_web_pide_la_nitida_a_la_misma_edicion_que_se_copio(tmp_path, monkeyp
     monkeypatch.setattr(wp.comun, "ruta", lambda p: str(tmp_path / p))
     assert [wp.portada_nitida(u, None) for u in (caa(A), caa(B), caa(C), bc, None)] == ["https://coverartarchive.org/release/dig-a/front-1200", None, None, "https://f4.bcbits.com/img/a123_10.jpg", None]
     assert wp._anio_de(A) == ("portadas-2025", "aabbcc", "dig-a")
+
+
+def test_la_web_se_monta_siempre_con_las_listas_al_dia(monkeypatch, capsys):
+    """N9.681: sin esto, una portada de revista ya copiada salía sin foto hasta la siguiente carga."""
+    import pathlib
+    import re
+    monkeypatch.setattr(portadas_anio, "bajar_listas", lambda cfg, nav: 7)
+    monkeypatch.setattr("sys.argv", ["portadas_anio", "--listas"])
+    assert portadas_anio.main() == 0 and capsys.readouterr().out.strip().endswith(": 7")
+    for f in ("pruebas", "publicar-rama", "publicar"):
+        texto = pathlib.Path(f".github/workflows/{f}.yml").read_text(encoding="utf-8")
+        montar = [m.start() for m in re.finditer(r"python -m scraper\.web(?: +#.*)?\n", texto)]
+        assert montar and all("scraper.portadas_anio --listas" in texto[:i].rstrip().split("\n")[-1] for i in montar), f

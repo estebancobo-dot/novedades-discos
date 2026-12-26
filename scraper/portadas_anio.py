@@ -278,8 +278,12 @@ def navegador(cfg: dict) -> Navegador:
 
 
 def main() -> int:
+    """Con `--listas`, solo baja las listas: lo hacen los procesos que montan la web, para que enseñe lo copiado desde la última carga."""
     op = dict(a.lstrip("-").split("=", 1) for a in sys.argv[1:] if "=" in a)
     cfg = cargar_config()
+    if "--listas" in sys.argv:
+        print(f"Portadas en los repositorios de cada año: {bajar_listas(cfg, navegador(cfg))}")
+        return 0
     anios = json.load(open(os.path.join(op["carpeta"], "config.json"), encoding="utf-8"))["anios"]
     discos = candidatos_io.leer(op["discos"])
     r = copiar(op["carpeta"], discos, [str(a) for a in anios], cfg["portadas_anio"], navegador(cfg), dt.date.today(), int(op["limite"]) if op.get("limite") else None, apagadas=webs_apagadas(),

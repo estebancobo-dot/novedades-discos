@@ -187,7 +187,7 @@ Cada disco trae una dirección de foto. Un repositorio por año guarda nuestra c
 - `indice.json` (cuáles hay), `sin.json` (no existen; se reintentan a los 60 días), `enteras.json` (no recortadas), `ediciones.json` (de qué edición) y `tonos.json` (color mientras llega).
 - Un 403, 429 o 503: se para y se sigue otro día. Las webs de revistas que nos bloquean no se piden.
 - Deezer nunca se copia. En `site/img` quedan copias viejas que la web ya no usa; no se borran sin permiso.
-- La carga no copia nada: la fase `portadas` baja las listas. `portadas.yml`, cada noche, lanza `fases=portadas,web` si hay copias nuevas que la web no conoce.
+- La carga no copia nada: las listas se bajan cada vez que se monta la web. `portadas.yml`, cada noche, lanza `fases=portadas,web` si hay copias nuevas que la web no conoce.
 
 ### Por qué así (medido el 26-dic con las mismas fotos)
 | Opción | Resultado |
