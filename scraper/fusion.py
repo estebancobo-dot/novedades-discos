@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import datetime as dt
 
+from .util import normalizar
+
 FECHA = ("fecha", "fecha_exacta", "fecha_origen")
 IDENTIDAD = ("mbid", "mbid_artistas", "artista", "titulo", "tipo", "tipo_verificado")      # van juntas: son de un mismo disco de MusicBrainz
 PROPIAS = {*FECHA, *IDENTIDAD, "id", "estado", "requiere_subgenero", "fuentes", "resenas", "descripciones", "primera_mencion", "enlaces", "artista_por_nombre",
@@ -54,6 +56,20 @@ def sin_repetir(lista: list[dict]) -> list[dict]:
             falta = {c: v for c, v in x.items() if v and not q.get(c) and (c == "salida" or x.get("url") == q.get("url"))}
             vistos[k] = {**q, **falta}
     return list(vistos.values())
+
+
+def fusionar_etiquetas_extra(previas: list[dict] | None, nuevas: list[dict]) -> list[dict]:
+    """N9.103-2.3: las etiquetas extra se ACUMULAN (no se rehacen de cero): lo ya guardado se conserva y se añade lo nuevo, sin repetir
+    (misma etiqueta normalizada y mismo origen). Idempotente: aplicarla dos veces da lo mismo. Así un disco no pierde las de
+    TheAudioDB cuando esa pasada llega a su tope de consultas."""
+    salida, vistas = [], set()
+    for e in list(previas or []) + list(nuevas or []):
+        clave = (normalizar(e.get("etiqueta")), e.get("origen"))
+        if clave in vistas:
+            continue
+        vistas.add(clave)
+        salida.append(e)
+    return salida
 
 
 def _sumar(a: list, b: list) -> list:

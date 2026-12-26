@@ -240,10 +240,10 @@ def lotes(titulos: list[str], n: int):
 def motivo_lectura(e: dict | None, d: dict, art: str, hoy: dt.date, refrescar: int, dispersion: int, recientes: int,
                    antiguos: int = 0, antiguos_sin_tabla: int = 0) -> str | None:
     """Por qué hay que (volver a) leer un artículo, o None si no hace falta (N9.103-3.14):
-    - "nuevo": sin caché, o leído sin críticas por una versión anterior de esta lectura.  - "caducado": disco reciente (< `recientes` días) y caché más vieja que `refrescar` (+ dispersión por artículo).
+    - "nuevo": sin caché, o leído por una versión anterior sin críticas o con dos notas pegadas («9.1/108.0/10»).  - "caducado": disco reciente (< `recientes` días) y caché más vieja que `refrescar` (+ dispersión por artículo).
     - "antiguo": disco de `recientes` días o más: antes NO se volvía a leer nunca; ahora, cada `antiguos` días (0 = como antes, nunca), y si la
       última lectura no tenía tabla de críticas, solo cada `antiguos_sin_tabla` días (0 = igual que `antiguos`): sin llamadas inútiles."""
-    if not e or (not e.get("criticas") and e.get("v") != VERSION_LECTURA):
+    if not e or e.get("v") != VERSION_LECTURA and (not e.get("criticas") or any(str(c.get("nota") or "").count("/") > 1 for c in e["criticas"])):
         return "nuevo"
     try:
         edad = (hoy - dt.date.fromisoformat(d["fecha"])).days
