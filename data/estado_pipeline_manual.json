@@ -4234,6 +4234,12 @@
    "pasadas": 1,
    "desviacion_pct": -20.0,
    "cache_nuevos": 0
+  },
+  "portadas": {
+   "estado": "en_curso",
+   "inicio": "2026-12-26T02:30:41+00:00",
+   "segundos": 0,
+   "estimado_seg": 10
   }
  },
  "ejecucion": {
