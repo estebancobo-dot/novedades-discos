@@ -10,7 +10,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
 | clasificacion | 7 | 1 | 1 | 0 | 0 |
-| datos | 12 | 1 | 2 | 0 | 1 |
+| datos | 12 | 2 | 1 | 0 | 1 |
 | descubrimiento | 5 | 1 | 0 | 0 | 0 |
 | estudio | 1 | 0 | 0 | 0 | 0 |
 | fuentes | 16 | 1 | 0 | 0 | 0 |
@@ -22,38 +22,36 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | validacion | 3 | 0 | 0 | 0 | 0 |
 | web | 272 | 0 | 0 | 0 | 1 |
 
-**Total: 359 requisitos** · cumplen 342 · aviso 9 · no cumplen 3 · sin datos 0 · sin comprobación 5
+**Total: 359 requisitos** · cumplen 342 · aviso 10 · no cumplen 2 · sin datos 0 · sin comprobación 5
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 0, 🟡 0) · vigila 214 (🔴 3, 🟡 9) · info 4 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 0, 🟡 0) · vigila 214 (🔴 2, 🟡 10) · info 4 (🔴 0, 🟡 0)
 
 ## Cambios bruscos frente a la ejecución anterior
 
-- familia «blues»: 1392 → 895
+- familia «blues»: 1392 → 896
 - fuente «glide»: 87 → 42
 - fuente «roar»: 64 → 0
 - motivo «EP»: 337 → 444
 - motivo «fuera de la ventana»: 79 → 44
-- motivo «no es un disco»: 119 → 331
+- motivo «no es un disco»: 119 → 384
 - fuente «roar» ha dejado de dar discos (64 → 0)
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **acuerdo_wikipedia**: % de 477 discos en que acierta algún género de Wikipedia. Por géneros grandes, de 709: justo los mismos, 54 %; de los 532 nuestros, en otro 13.3 %, alguno de más 22 %, alguno de menos 16 %; de los 177 que no son de ninguno, le ponemos uno al 29 % — 64.4
-    - Parchman Prison Prayer – Another Mississippi Sunday Morning: Wikipedia dice «Gospel, blues» y saldría contemporary-folk
-    - Kathryn Mohr – Waiting Room: Wikipedia dice «Ambient pop» y saldría experimental-rock
-    - Matt Berry – Heard Noises: Wikipedia dice «Psychedelic rock, psychedelic pop» y saldría contemporary-folk, americana
-    - Eddie Chacon – Lay Low: Wikipedia dice «Pop, R&B» y saldría indiepop
-    - L.S. Dunes – Violet: Wikipedia dice «Post-hardcore» y saldría indiepop, rock
-- 🔴 **duplicados**: mismo artista y título, o mismo disco de MusicBrainz — 1
-    - Shye Ben Tzur, Jonny Greenwood and The Rajasthan Express – Ranjha (2026-05-08 y 2026-05-08)
-- 🔴 **resenas_cobertura**: 9732 de 21217 discos publicados tienen reseña = 45.9 % (mínimo 30.0 %); tres o más: 12.0 %; por familia: blues 77.3 %; country 57.6 %; folk 54.0 %; hardrock 51.9 %; indiepop 39.4 %; metal 59.4 %; punkgarage 45.0 %; rock 47.4 %; synthdark 17.8 %; 8815 discos solo de radar = 41.5 % (máximo 40.0 %) — 45.9
-- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados — 7
+- 🔴 **muestra_de_referencia**: 179 de 276 discos de prueba ciega exactamente bien (intervalo 95 %: 59.1–70.2 %); mínimo 65.0 %; muestra ciega: 276 revisadas y 39 por revisar; 15 desaparecidos aparte (no cuentan como fallo) — 64.9
+    - Puddle of Mudd – Kiss the Machine: le falta modern-hard-rock
+    - Feeder – Comfort in Sound Live: le falta pop-rock
+    - Andy Hedges – The Westerner: le falta americana
+    - Saint Agnes – Your God Fearing Days are About to Begin: le falta blues-rock; sobra traditional-country
+    - Will Hoge – Sweet Misery: le falta alt-country|southern-rock; falta la familia country|hardrock
+- 🔴 **resenas_cobertura**: 9732 de 21184 discos publicados tienen reseña = 45.9 % (mínimo 30.0 %); tres o más: 12.1 %; por familia: blues 77.4 %; country 57.6 %; folk 53.7 %; hardrock 51.9 %; indiepop 39.5 %; metal 59.4 %; punkgarage 45.0 %; rock 48.0 %; synthdark 17.8 %; 8781 discos solo de radar = 41.5 % (máximo 40.0 %) — 45.9
+- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados — 6
     - Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)
     - Aja Ireland – Cryptid: clasificación: fuente mixta y ningún subgénero de la taxonom
-    - Femi Kuti – Journey Through Life: clasificación: fuente mixta y ningún subgénero de la taxonom
     - LIFE – LIFE: clasificación: fuente mixta y ningún subgénero de la taxonom
     - 100%WET – 100%WET: clasificación: fuente mixta y ningún subgénero de la taxonom
-- 🟡 **titulos_de_noticia**: no son discos o repiten identificador: siguen en los datos y la web ya los deja fuera (los quitará la próxima clasificación) — 256
+    - Croz Boyce – Croz Boyce: clasificación: fuente mixta y ningún subgénero de la taxonom
+- 🟡 **titulos_de_noticia**: no son discos o repiten identificador: siguen en los datos y la web ya los deja fuera (los quitará la próxima clasificación) — 255
     - GUILD MERCHANT – キャップストーン
     - undersaken – 試合終了
     - crying chiyo – (=ዋωዋ=)
@@ -113,15 +111,15 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - mismo álbum en Bandcamp: Futurebirds – Far Out Country I | Futurebirds – Far Out Country I & II
     - mismo álbum en Bandcamp: Kybernaut 783 – Synths From Space | Kybernaut 783 – Artificial Intelligence
     - mismo álbum en Bandcamp: Nox Arcana – Winter Songs | Nox Arcana – Dark of Winter
-- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 85 % (aviso 70 %, fallo 90 %) — 84.6
-    - anio: 3.38 MB de 4.00 (85 %)
-    - artistas: 0.82 MB de 1.00 (82 %)
+- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 84 % (aviso 70 %, fallo 90 %) — 84.5
+    - anio: 3.38 MB de 4.00 (84 %)
+    - artistas: 0.81 MB de 1.00 (82 %)
     - buscar: 2.35 MB de 3.00 (78 %)
 - 🟡 **reglas_y_cache_al_dia**: solo el 3.6 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 3.6
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**313 peticiones** sacadas del chat · cumplidas 188 · pendientes 98 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
+**313 peticiones** sacadas del chat · cumplidas 200 · pendientes 86 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
 
 | Petición | Mensaje | Qué pediste | Estado | Qué falta |
 |---|---:|---|---|---|
@@ -177,23 +175,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q262 | 552 | En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin c | 🔴 pendiente | N9.647 |
 | Q264 | 556 | Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web | 🔴 pendiente | N9.644, N9.649 |
 | Q265 | 558 | Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se  | 🔴 pendiente | N9.644, N9.649, N0.27, N9.596 |
-| Q268 | 562 | Análisis a bajo nivel del ciclo de datos, fichero a fichero: arquitectura general y fase de recogida, con fuen | 🔴 pendiente | N9.651, N9.652, N9.653, N9.654, N9.655, N9.656 |
-| Q269 | 563 | Revisar ya la recogida por completo, cambiar o analizar lo que haga falta y hacer pruebas para ver qué es lo m | 🔴 pendiente | N9.652, N9.653, N9.654, N9.655, N9.656 |
-| Q270 | 564 | Saber si las alternativas de la recogida se conocen y si se han probado; probar las que puedan mejorar algo (v | 🔴 pendiente | N9.653, N9.656 |
+| Q268 | 562 | Análisis a bajo nivel del ciclo de datos, fichero a fichero: arquitectura general y fase de recogida, con fuen | 🔴 pendiente | N9.651, N9.652 |
+| Q269 | 563 | Revisar ya la recogida por completo, cambiar o analizar lo que haga falta y hacer pruebas para ver qué es lo m | 🔴 pendiente | N9.652 |
 | Q271 | 565 | Otras fuentes de álbumes y artistas para la recogida, y saber si las reseñas entran en esta fase | 🔴 pendiente | N0.27, N9.572 |
 | Q272 | 572 | Que la recogida esté analizada línea a línea (código, pruebas, configuración y workflows), que se miren todas  | 🔴 pendiente | N9.657, N0.27 |
 | Q273 | 573 | Volver a leer Maximum Volume Music (da permiso); respuesta clara a si se ha leído cada línea de cada fichero,  | 🔴 pendiente | N9.657, N0.27 |
 | Q274 | 577 | Si las portadas van en la recogida y que salgan las que faltan y en HD; que el sistema admita otro año entero  | 🔴 pendiente | N9.658, N9.596, N9.657 |
-| Q275 | 583 | Comprobar que la recogida no es código propio reinventado: probar de verdad las herramientas que existen, part | 🔴 pendiente | N9.659 |
-| Q276 | 587 | Volver a probar la copia completa de Discogs y saber qué falló; que cada fallo se investigue y se arregle en v | 🔴 pendiente | N9.660 |
-| Q277 | 588 | Valorar de verdad el resto de servicios y webs descartados, viendo el motivo real de cada fallo | 🔴 pendiente | N9.661 |
-| Q278 | 590 | Dar una visita más a las 26 revistas que bloquearon y ver qué ocurre (autorizado) | 🔴 pendiente | N9.661 |
-| Q279 | 591 | No usar la copia mensual de Discogs si no es automática; lo nuevo solo se pone si va igual o mejor que lo de a | 🔴 pendiente | N9.659, N9.660 |
 | Q280 | 594 | Acabar ya la fase de recogida: fallos, mejoras y configuración | 🔴 pendiente | N9.651, N9.657 |
-| Q281 | 595 | Un botón en la ficha del álbum que copie de un toque el artista y el álbum | 🔴 pendiente | N9.662 |
-| Q282 | 597 | En «Lo mejor», nada de parpadeos al cambiar de género, año o listas; y el botón de copiar, siempre pegado al t | 🔴 pendiente | N9.664 |
-| Q283 | 597 | El género elegido queda centrado en su fila, se toque donde se toque | 🔴 pendiente | N9.664 |
-| Q284 | 597 | Un disco que sale en una lista de lo mejor del año y no tenemos se añade solo al catálogo | 🔴 pendiente | N9.665 |
 | Q285 | 602 | Cuánto queda para cerrar la recogida, y hacer la auditoría de la etapa siguiente en paralelo | 🔴 pendiente | N9.669 |
 | Q286 | 603 | Análisis completo desde cero, sin implementarlo, de la fase siguiente de la pipeline (enriquecer): cada ficher | 🔴 pendiente | N9.669 |
 | Q287 | 605 | Auditar a fondo cada fichero de la fase enriquecer, con mejoras y alternativas; la pipeline es confusa, comple | 🔴 pendiente | N9.669 |
@@ -203,15 +191,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q291 | 610 | Sí, quitar los discos que son otra versión de uno que ya existía (ediciones especiales, sin voz y sesiones de  | 🔴 pendiente | R41 |
 | Q292 | 614 | Menos reglas a mano y condiciones sueltas en el código; que sea automático y con un patrón mejor (y cuántos if | 🔴 pendiente | N9.675 |
 | Q293 | 616 | Saber qué se ha revisado línea a línea en cada fichero de enriquecer y de la pipeline (código, pruebas, config | 🔴 pendiente | N9.669, N9.672, N9.675 |
-| Q294 | 617 | Saber qué hay en marcha en los workflows y a qué se espera; y si se han leído enteros los registros de las eje | 🔴 pendiente | N9.680 |
 | Q295 | 618 | La lista de géneros la escribió Claude a mano y el mensaje sobre ello se dejó de lado: que cambie | 🔴 pendiente | N9.676 |
 | Q296 | 619 | Los géneros, como todo: revisar línea a línea cada fichero de su fase (código, pruebas, configuración, infraes | 🔴 pendiente | N9.676, N9.672 |
-| Q297 | 621 | Seguir en automático sin que mire el móvil, sin importar la hora de las 11, y acabar enteros los seis bloques  | 🔴 pendiente | N9.679, N9.680, N9.669, N9.675, N9.676 |
+| Q297 | 621 | Seguir en automático sin que mire el móvil, sin importar la hora de las 11, y acabar enteros los seis bloques  | 🔴 pendiente | N9.679, N9.669, N9.675, N9.676 |
 | Q298 | 625 | Los géneros son un punto de dolor de la web: muchos discos no tienen el suyo y hay familias que se repiten; ar | 🔴 pendiente | N9.676 |
 | Q299 | 626 | De dónde sale el género de Ella Langley – Dandelion (Country y también Hard rock); no va a dar más ejemplos: l | 🔴 pendiente | N9.676 |
 | Q300 | 627 | No ve válido un sistema de reglas a mano: buscar otra solución y revisar todo el estado del arte | 🔴 pendiente | N9.676 |
 | Q301 | 631 | Alternativas a las canciones de Deezer: otras API, copias descargables o pedirlas solo al abrir o pulsar algo | 🔴 pendiente | N9.672 |
-| Q302 | 631 | En las listas de lo mejor del año entran también los discos en otros idiomas y las mixtapes | 🔴 pendiente | N9.665 |
 | Q303 | 632 | Sí a quitar las canciones guardadas de Deezer y poner las de MusicBrainz, pidiendo a Deezer las que falten al  | 🔴 pendiente | N9.672 |
 | Q304 | 634 | Sin el reproductor de Deezer y sin que la web vaya más lenta: lo suyo, en segundo plano y solo si no cambia la | 🔴 pendiente | N9.672 |
 | Q305 | 635 | Qué alternativas hay a Deezer y probarlas todas | 🔴 pendiente | N9.672 |
@@ -438,16 +424,28 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q263 | 553 | Revisar letra, tamaño y color de cada dato, en los 4 estilos y en claro y oscuro: que nada sea blanco o negro  | 🟢 cumplida | — |
 | Q266 | 559 | Que al recargar la página quede igual: en la de un disco se pierden las flechas | 🟢 cumplida | — |
 | Q267 | 561 | Volver a activar la actualización automática de datos cuando acabe la última carga | 🟢 cumplida | — |
+| Q270 | 564 | Saber si las alternativas de la recogida se conocen y si se han probado; probar las que puedan mejorar algo (v | 🟢 cumplida | — |
+| Q275 | 583 | Comprobar que la recogida no es código propio reinventado: probar de verdad las herramientas que existen, part | 🟢 cumplida | — |
+| Q276 | 587 | Volver a probar la copia completa de Discogs y saber qué falló; que cada fallo se investigue y se arregle en v | 🟢 cumplida | — |
+| Q277 | 588 | Valorar de verdad el resto de servicios y webs descartados, viendo el motivo real de cada fallo | 🟢 cumplida | — |
+| Q278 | 590 | Dar una visita más a las 26 revistas que bloquearon y ver qué ocurre (autorizado) | 🟢 cumplida | — |
+| Q279 | 591 | No usar la copia mensual de Discogs si no es automática; lo nuevo solo se pone si va igual o mejor que lo de a | 🟢 cumplida | — |
+| Q281 | 595 | Un botón en la ficha del álbum que copie de un toque el artista y el álbum | 🟢 cumplida | — |
+| Q282 | 597 | En «Lo mejor», nada de parpadeos al cambiar de género, año o listas; y el botón de copiar, siempre pegado al t | 🟢 cumplida | — |
+| Q283 | 597 | El género elegido queda centrado en su fila, se toque donde se toque | 🟢 cumplida | — |
+| Q284 | 597 | Un disco que sale en una lista de lo mejor del año y no tenemos se añade solo al catálogo | 🟢 cumplida | — |
+| Q294 | 617 | Saber qué hay en marcha en los workflows y a qué se espera; y si se han leído enteros los registros de las eje | 🟢 cumplida | — |
+| Q302 | 631 | En las listas de lo mejor del año entran también los discos en otros idiomas y las mixtapes | 🟢 cumplida | — |
 
 ## Acierto de la clasificación (muestra ciega revisada)
 
-227 casos. Acierto del subgénero principal **0.9075** (206 de 227) · F1 jerárquica **0.8751** (hP 0.8898, hR 0.8608) · cobertura 0.9824 (acierto sobre los respondidos 0.9238).
+227 casos. Acierto del subgénero principal **0.9075** (206 de 227) · F1 jerárquica **0.8743** (hP 0.8911, hR 0.8581) · cobertura 0.9824 (acierto sobre los respondidos 0.9238).
 
 | Nivel | Precisión | Recuerdo | F1 |
 |---|---:|---:|---:|
-| subgenero | 0.8519 | 0.8423 | 0.8471 |
-| grupo | 0.9107 | 0.861 | 0.8852 |
-| familia | 0.9199 | 0.8858 | 0.9025 |
+| subgenero | 0.8535 | 0.8401 | 0.8468 |
+| grupo | 0.913 | 0.8583 | 0.8848 |
+| familia | 0.9196 | 0.8827 | 0.9008 |
 
 | Familia | Casos | Bien | Acierto |
 |---|---:|---:|---:|
@@ -455,7 +453,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | country | 39 | 37 | 0.9487 |
 | folk | 27 | 21 | 0.7778 |
 | hardrock | 32 | 26 | 0.8125 |
-| indiepop | 42 | 34 | 0.8095 |
+| indiepop | 42 | 33 | 0.7857 |
 | metal | 64 | 64 | 1.0 |
 | punkgarage | 35 | 32 | 0.9143 |
 | rock | 41 | 33 | 0.8049 |
@@ -809,7 +807,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X162 | N9.103-5.1: la página del artista enseña lo que ya recoge el código (final de la trayector | web | vigila | web | 🟢 cumple |
 | X163 | N9.103-6.5: el índice de discos no lleva portada_alt (el respaldo de la portada va en data | web | vigila | web | 🟢 cumple |
 | P15 | Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega a | fuentes | vigila | recoger | 🟡 aviso |
-| R49 | Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz), ni pares de  | datos | vigila | consolidar | 🔴 no cumple |
+| R49 | Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz), ni pares de  | datos | vigila | consolidar | 🟡 aviso |
 | R50 | Cobertura del universo de MusicBrainz de nuestros géneros (en la web o descartado con moti | descubrimiento | vigila | recoger | 🟢 cumple |
 | R51 | Ningún disco publicado procede solo de una web que prohíbe su lectura (regla del usuario s | fuentes | bloquea | recoger | 🟢 cumple |
 | R52 | Toda fuente apagada deja escrito el motivo | fuentes | vigila | recoger | 🟢 cumple |

@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-26 23:12 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T21:06:16+00:00.
+Escrito solo el 2026-12-26 23:12 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T23:12:57+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 342 de 359 en verde (**95 %**) · 🟡 aviso 9 · 🔴 fallo 3 · ⚫ sin comprobar 5
-- **Tus peticiones del chat**: 188 de 312 cumplidas (**60 %**); 98 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Requisitos**: 342 de 359 en verde (**95 %**) · 🟡 aviso 10 · 🔴 fallo 2 · ⚫ sin comprobar 5
+- **Tus peticiones del chat**: 200 de 312 cumplidas (**64 %**); 86 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 - **Tareas cerradas**: 696 hechas · 656 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
 
@@ -37,9 +37,8 @@ Escrito solo el 2026-12-26 23:12 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R13: Clasificación correcta — **sin tarea que lo arregle** (lleva 3 validaciones seguidas en rojo)
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 42 validaciones seguidas en rojo)
-- 🔴 R49: Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz), ni pares de títulos casi iguales sin unir, ni datos que se contradicen — **sin tarea que lo arregle** (lleva 5 validaciones seguidas en rojo)
+- 🔴 R13: Clasificación correcta — lo arregla N9.676 (lleva 4 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 43 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
@@ -105,23 +104,13 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q262 (mensaje 552): En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin cargar por defecto; hacerlo bien en otra fase — falta N9.647
 - Q264 (mensaje 556): Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web — falta N9.644, N9.649
 - Q265 (mensaje 558): Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se pueda — falta N9.644, N9.649, N0.27, N9.596
-- Q268 (mensaje 562): Análisis a bajo nivel del ciclo de datos, fichero a fichero: arquitectura general y fase de recogida, con fuentes, cachés, volcados, saltar fases, tramo de fechas y alternativas, antes de seguir con las otras fases — falta N9.651, N9.652, N9.653, N9.654, N9.655, N9.656
-- Q269 (mensaje 563): Revisar ya la recogida por completo, cambiar o analizar lo que haga falta y hacer pruebas para ver qué es lo mejor, sin interrumpir ni romper lo que hay; también la parte común (pipeline, CI, workflows) que le toque — falta N9.652, N9.653, N9.654, N9.655, N9.656
-- Q270 (mensaje 564): Saber si las alternativas de la recogida se conocen y si se han probado; probar las que puedan mejorar algo (volcado entero, GLiNER2, Scrapy, Splink) y dar los números — falta N9.653, N9.656
+- Q268 (mensaje 562): Análisis a bajo nivel del ciclo de datos, fichero a fichero: arquitectura general y fase de recogida, con fuentes, cachés, volcados, saltar fases, tramo de fechas y alternativas, antes de seguir con las otras fases — falta N9.651, N9.652
+- Q269 (mensaje 563): Revisar ya la recogida por completo, cambiar o analizar lo que haga falta y hacer pruebas para ver qué es lo mejor, sin interrumpir ni romper lo que hay; también la parte común (pipeline, CI, workflows) que le toque — falta N9.652
 - Q271 (mensaje 565): Otras fuentes de álbumes y artistas para la recogida, y saber si las reseñas entran en esta fase — falta N0.27, N9.572
 - Q272 (mensaje 572): Que la recogida esté analizada línea a línea (código, pruebas, configuración y workflows), que se miren todas las alternativas (servicios, APIs, copias completas, librerías, modelos de IA) y que se busquen webs de cada estilo y de cada subgénero — falta N9.657, N0.27
 - Q273 (mensaje 573): Volver a leer Maximum Volume Music (da permiso); respuesta clara a si se ha leído cada línea de cada fichero, si se han mirado todas las alternativas y si se han buscado webs de cada estilo y subgénero — falta N9.657, N0.27
 - Q274 (mensaje 577): Si las portadas van en la recogida y que salgan las que faltan y en HD; que el sistema admita otro año entero (2024) sin cargarlo aún; más velocidad y aguante en la recogida; más fuentes, en general y por género y subgénero — falta N9.658, N9.596, N9.657
-- Q275 (mensaje 583): Comprobar que la recogida no es código propio reinventado: probar de verdad las herramientas que existen, partiendo de cero si hace falta, y poder comprobarlo sin fiarse de mi palabra — falta N9.659
-- Q276 (mensaje 587): Volver a probar la copia completa de Discogs y saber qué falló; que cada fallo se investigue y se arregle en vez de olvidarse — falta N9.660
-- Q277 (mensaje 588): Valorar de verdad el resto de servicios y webs descartados, viendo el motivo real de cada fallo — falta N9.661
-- Q278 (mensaje 590): Dar una visita más a las 26 revistas que bloquearon y ver qué ocurre (autorizado) — falta N9.661
-- Q279 (mensaje 591): No usar la copia mensual de Discogs si no es automática; lo nuevo solo se pone si va igual o mejor que lo de antes — falta N9.659, N9.660
 - Q280 (mensaje 594): Acabar ya la fase de recogida: fallos, mejoras y configuración — falta N9.651, N9.657
-- Q281 (mensaje 595): Un botón en la ficha del álbum que copie de un toque el artista y el álbum — falta N9.662
-- Q282 (mensaje 597): En «Lo mejor», nada de parpadeos al cambiar de género, año o listas; y el botón de copiar, siempre pegado al título — falta N9.664
-- Q283 (mensaje 597): El género elegido queda centrado en su fila, se toque donde se toque — falta N9.664
-- Q284 (mensaje 597): Un disco que sale en una lista de lo mejor del año y no tenemos se añade solo al catálogo — falta N9.665
 - Q285 (mensaje 602): Cuánto queda para cerrar la recogida, y hacer la auditoría de la etapa siguiente en paralelo — falta N9.669
 - Q286 (mensaje 603): Análisis completo desde cero, sin implementarlo, de la fase siguiente de la pipeline (enriquecer): cada fichero, configuración, infraestructura, CI y procesos — falta N9.669
 - Q287 (mensaje 605): Auditar a fondo cada fichero de la fase enriquecer, con mejoras y alternativas; la pipeline es confusa, compleja y con muchos puntos de fallo — falta N9.669
@@ -131,15 +120,13 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q291 (mensaje 610): Sí, quitar los discos que son otra versión de uno que ya existía (ediciones especiales, sin voz y sesiones de radio); y decir el estado actual — falta R41
 - Q292 (mensaje 614): Menos reglas a mano y condiciones sueltas en el código; que sea automático y con un patrón mejor (y cuántos if hay) — falta N9.675
 - Q293 (mensaje 616): Saber qué se ha revisado línea a línea en cada fichero de enriquecer y de la pipeline (código, pruebas, configuración, infraestructura, CI) y frente al estado del arte; probar las alternativas en paralelo, quedarse con la mejor tras la prueba, y si se ha hecho con varios agentes — falta N9.669, N9.672, N9.675
-- Q294 (mensaje 617): Saber qué hay en marcha en los workflows y a qué se espera; y si se han leído enteros los registros de las ejecuciones de la noche y arreglado lo que salía — falta N9.680
 - Q295 (mensaje 618): La lista de géneros la escribió Claude a mano y el mensaje sobre ello se dejó de lado: que cambie — falta N9.676
 - Q296 (mensaje 619): Los géneros, como todo: revisar línea a línea cada fichero de su fase (código, pruebas, configuración, infraestructura, CI), frente al estado del arte actual, probar las alternativas en paralelo con varios agentes y quedarse con la mejor — falta N9.676, N9.672
-- Q297 (mensaje 621): Seguir en automático sin que mire el móvil, sin importar la hora de las 11, y acabar enteros los seis bloques (recogida, registros de los workflows, CI y esperas, enriquecer, pipeline y géneros) antes de pasar a lo siguiente — falta N9.679, N9.680, N9.669, N9.675, N9.676
+- Q297 (mensaje 621): Seguir en automático sin que mire el móvil, sin importar la hora de las 11, y acabar enteros los seis bloques (recogida, registros de los workflows, CI y esperas, enriquecer, pipeline y géneros) antes de pasar a lo siguiente — falta N9.679, N9.669, N9.675, N9.676
 - Q298 (mensaje 625): Los géneros son un punto de dolor de la web: muchos discos no tienen el suyo y hay familias que se repiten; arreglarlo de fondo — falta N9.676
 - Q299 (mensaje 626): De dónde sale el género de Ella Langley – Dandelion (Country y también Hard rock); no va a dar más ejemplos: los fallos los busca Claude — falta N9.676
 - Q300 (mensaje 627): No ve válido un sistema de reglas a mano: buscar otra solución y revisar todo el estado del arte — falta N9.676
 - Q301 (mensaje 631): Alternativas a las canciones de Deezer: otras API, copias descargables o pedirlas solo al abrir o pulsar algo — falta N9.672
-- Q302 (mensaje 631): En las listas de lo mejor del año entran también los discos en otros idiomas y las mixtapes — falta N9.665
 - Q303 (mensaje 632): Sí a quitar las canciones guardadas de Deezer y poner las de MusicBrainz, pidiendo a Deezer las que falten al abrir la ficha; y saber para qué se usa Deezer, porque si no se puede usar quedan solo casos sueltos — falta N9.672
 - Q304 (mensaje 634): Sin el reproductor de Deezer y sin que la web vaya más lenta: lo suyo, en segundo plano y solo si no cambia la velocidad; si no, quitarlo entero y buscar otras opciones. Y si una web que junta lo propio con peticiones a otros servicios escala como si todo fuese propio — falta N9.672
 - Q305 (mensaje 635): Qué alternativas hay a Deezer y probarlas todas — falta N9.672
