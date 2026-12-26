@@ -70,7 +70,8 @@ def es_adelanto(dz: dict | None) -> bool:
 def quitar_deezer(d: dict) -> None:
     """La ficha era de otro disco (emparejado por nombre): se va con todo lo que trajo (canciones, portada, enlace, nº de canciones, sello y fecha)."""
     viejo = d.pop("deezer", None) or {}
-    d["canciones"] = []
+    if d.get("canciones_origen") != "musicbrainz":
+        d["canciones"] = []
     if d.get("portada") and d["portada"] == viejo.get("portada"):
         d["portada"] = None
     if (d.get("enlaces") or {}).get("deezer") == viejo.get("url"):

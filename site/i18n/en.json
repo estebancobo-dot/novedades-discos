@@ -297,6 +297,10 @@
     "one": "{n} track · {min} min",
     "other": "{n} tracks · {min} min"
   },
+  "ficha.num_canciones": {
+    "one": "{n} track",
+    "other": "{n} tracks"
+  },
   "panel.anio_mes": "Year and month",
   "rapido.recientes": "5 months",
   "rapido.semana": "This week",

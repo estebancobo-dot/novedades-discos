@@ -784,7 +784,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   const w6 = await p.evaluate(async () => {
     const x = await (await fetch('data/discos.json')).json();
     let conCanciones = null;
-    for (const d of x.discos.slice(0, 300)) { const n = (await (await fetch(`data/d/${encodeURIComponent(d.id)}.json`)).json().catch(() => ({}))).f?.canciones?.length; if (n) { conCanciones = { id: d.id, n }; break; } }
+    for (const d of x.discos.slice(0, 300)) { const n = (await (await fetch(`data/d/${encodeURIComponent(d.id)}.json`)).json().catch(() => ({}))).f?.canciones?.filter((c, _, cs) => cs.every(x => x.s)).length; if (n) { conCanciones = { id: d.id, n }; break; } }
     const cuenta = {}; for (const d of x.discos) cuenta[d.artista] = (cuenta[d.artista] || 0) + 1;
     const conOtros = x.discos.find(d => cuenta[d.artista] > 1 && d.portada);
     return { conCanciones, conOtros: conOtros?.id };

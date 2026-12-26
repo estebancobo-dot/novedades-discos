@@ -466,7 +466,8 @@ def quitar_adelanto(d: dict) -> None:
     dz = d["deezer"]
     if d.get("pistas") == dz.get("pistas") and not d.get("tipo_verificado"):
         d["pistas"] = None
-    d["canciones"] = [c for c in d.get("canciones") or [] if len(d["canciones"]) > int(dz.get("pistas") or 1)]
+    if d.get("canciones_origen") != "musicbrainz":
+        d["canciones"] = [c for c in d.get("canciones") or [] if len(d["canciones"]) > int(dz.get("pistas") or 1)]
     if d.get("portada") and d["portada"] in (dz.get("portada"), dz.get("portada_grande")):
         d["portada"] = None
     if (d.get("enlaces") or {}).get("deezer") == dz.get("url"):

@@ -297,6 +297,10 @@
     "one": "{n} canción · {min} min",
     "other": "{n} canciones · {min} min"
   },
+  "ficha.num_canciones": {
+    "one": "{n} canción",
+    "other": "{n} canciones"
+  },
   "panel.anio_mes": "Año y mes",
   "rapido.recientes": "5 meses",
   "rapido.semana": "Esta semana",
