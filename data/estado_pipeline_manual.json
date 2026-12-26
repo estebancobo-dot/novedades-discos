@@ -104,6 +104,12 @@
     }
    },
    "peticiones": 17
+  },
+  "clasificar_2": {
+   "estado": "en_curso",
+   "inicio": "2026-12-26T19:27:06+00:00",
+   "segundos": 0,
+   "estimado_seg": 65
   }
  },
  "ejecucion": {
