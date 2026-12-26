@@ -514,3 +514,40 @@ def test_el_mismo_album_de_deezer_es_el_mismo_disco():
     for a, b in distinto:
         assert len(unir_duplicados(pareja(a, b))[0]) == 2, a
     assert len(unir_duplicados(pareja(*mismo[0], n2="8"))[0]) == 2
+
+
+def test_dos_fuentes_de_acuerdo_ganan_la_fecha_a_musicbrainz():
+    """N9.678 (26-dic): 93 de 3.502 discos llevaban la fecha de MusicBrainz aunque dos o más fuentes coincidieran en otra."""
+    import datetime as dt
+
+    from scraper.consolidar import fecha_por_fuentes
+    copia = {"radar_musicbrainz": "musicbrainz", "radar_listenbrainz": "musicbrainz"}
+    def queda(salidas, origen="musicbrainz", exacta=True, fecha="2026-02-24"):
+        d = {"fecha": fecha, "fecha_exacta": exacta, "fecha_origen": origen, "estado": "publicado", "fuentes": [{"id": i, "salida": s} if s else {"id": i} for i, s in salidas.items()]}
+        r = fecha_por_fuentes(d, copia, dt.date(2026, 3, 1))
+        return r["fecha"], r["fecha_origen"], r["estado"]
+    igual = ("2026-02-24", "musicbrainz", "publicado")
+    assert queda({"pauseandplay": "2026-02-27", "wikipedia": "2026-02-27", "radar_musicbrainz": "2026-02-24"}) == ("2026-02-27", "fuente", "publicado")
+    assert queda({"loudwire": "2026-04-10", "wikipedia": "2026-04-10"}) == ("2026-04-10", "fuente", "proximamente")
+    assert queda({"loudwire": "2026-02-27"}) == igual                                                                  # una sola no basta
+    assert queda({"loudwire": "2026-02-27", "wikipedia": "2026-03-06"}) == igual                                        # no se ponen de acuerdo
+    assert queda({"loudwire": "2026-02-27", "wikipedia": "2026-02-27", "radar_deezer": "2026-02-24"}) == igual          # empate: se queda la que está
+    assert queda({"radar_musicbrainz": "2026-02-27", "radar_listenbrainz": "2026-02-27"}) == igual                      # las dos copian a MusicBrainz
+    assert queda({"loudwire": None, "wikipedia": None}) == igual
+    assert queda({"a": "2026-02-20", "b": "2026-02-20"}, "reseña", False) == ("2026-02-20", "fuente", "publicado")
+
+
+def test_cada_fuente_guarda_el_dia_de_salida_que_dice():
+    import datetime as dt
+
+    from scraper.fusion import sumar
+    from scraper.lectores import Item
+    from scraper.recogida.disco import _anadir_fuente
+    por_id = {i: {"id": i, "nombre": i, "rol": r} for i, r in (("loudwire", "listado"), ("dprp", "resena"))}
+    d = {"titulo": "T", "artista": "A", "fuentes": [], "resenas": [], "etiquetas_originales": []}
+    _anadir_fuente(d, Item(fuente="loudwire", artista="A", titulo="T", fecha=dt.date(2026, 2, 27), fecha_tipo="lanzamiento"), por_id)
+    _anadir_fuente(d, Item(fuente="dprp", artista="A", titulo="T", fecha=dt.date(2026, 3, 9), fecha_tipo="publicacion"), por_id)
+    assert [(x.get("salida"), x["fecha"]) for x in d["fuentes"]] == [("2026-02-27", None), (None, "2026-03-09")]
+    base = {"fecha": "2026-02-24", "fecha_exacta": True, "fecha_origen": "musicbrainz", "resenas": []}
+    nuevo = sumar({**base, "fuentes": [{"id": "loudwire"}]}, {**base, "fuentes": [{"id": "loudwire", "salida": "2026-02-27"}]}, dt.date(2026, 3, 1))
+    assert nuevo["fuentes"] == [{"id": "loudwire", "salida": "2026-02-27"}]

@@ -334,6 +334,21 @@ def fecha_por_resenas(d: dict, dias: int = 30, max_dias: int = 400) -> dict:
     return {**d, "fecha": primera, "fecha_exacta": False, "fecha_origen": "reseña"}
 
 
+def fecha_por_fuentes(d: dict, misma_mano: dict[str, str], hoy: dt.date, minimo: int = 2) -> dict:
+    """N9.678: MusicBrainz mandaba siempre, y 93 de 3.502 discos llevaban su fecha aunque dos o más fuentes coincidieran en otra («The Mountain», de Gorillaz; «Arcade», de
+    Deb Never, un año antes). Cada fuente da un voto a su día de salida y MusicBrainz otro; `misma_mano` ({fuente: de quién copia la fecha}) evita contar dos veces al mismo."""
+    votos = defaultdict(set)
+    for x in d.get("fuentes") or []:
+        if x.get("salida"):
+            votos[x["salida"]].add(misma_mano.get(x["id"], x["id"]))
+    if d.get("fecha_origen") == "musicbrainz" and d.get("fecha_exacta"):
+        votos[d["fecha"]].add("musicbrainz")
+    mejor = max(sorted(votos), key=lambda f: len(votos[f]), default=None)
+    if not mejor or mejor == d.get("fecha") or len(votos[mejor]) < minimo or len(votos[mejor]) <= len(votos.get(d.get("fecha"), ())):
+        return d
+    return {**d, "fecha": mejor, "fecha_exacta": True, "fecha_origen": "fuente", "estado": "proximamente" if mejor > hoy.isoformat() else "publicado"}
+
+
 def _cerca(d: dict, q: dict, dias: int) -> bool:
     fa, fb = _dia(d), _dia(q)
     return not (fa and fb) or abs((fa - fb).days) <= dias
