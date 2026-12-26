@@ -455,7 +455,7 @@ para que no cambien las direcciones de los RSS y calendarios; `rockmetal` se par
 |---|---|
 | Lista cerrada: 9 familias y 54 subgéneros, con sus alias | `data/taxonomia.yaml` (`main`) |
 | Pesos, topes, mínimos y desempate | `data/clasificacion.yaml` (`main`) |
-| Qué es un género: 2.870 nombres de MusicBrainz | `data/generos_musicbrainz.txt` (`main`) |
+| Qué es un género y de cuál es hijo: 2.870 nombres de MusicBrainz | `data/generos_musicbrainz.txt` (`main`) |
 | Traducción de etiquetas aprendida (5.321 filas) | `data/mapeo_etiquetas.csv` (`datos`) |
 | Discos con género, subgéneros, evidencia y motivo | almacén de la rama `datos` |
 | Historial de 30 pasadas, versión de reglas, acierto | `data/estado_fuentes.json`, bloque `clasificacion` (`datos`) |
@@ -467,7 +467,9 @@ para que no cambien las direcciones de los RSS y calendarios; `rockmetal` se par
   y Deezer 2; resto de MusicBrainz y TheAudioDB 1.
 - Se queda con un máximo de 4 subgéneros; cada uno necesita al menos la mitad de puntos que el primero.
 - Un alias **amplio** (experimental, soft rock, noise) solo cuenta si otra etiqueta lo apoya.
-- Si los géneros ajenos (K-pop, EDM, rap) pesan claramente más, no se le pone subgénero; en fuentes mixtas el disco se descarta.
+- **Primero, los géneros grandes** (N9.676): cuentan todas las palabras de género, también las de fuera de la lista (pop, jazz, hip hop). Cada uno necesita la mitad
+  de lo que se dice del más citado y la mitad de lo que se dice de los de fuera. Un hijo de algo nuestro es nuestro («barber beats» es vaporwave).
+- Si no queda ninguno, el disco entra sin género. Solo se descarta si pesan claramente más los de `generos_ajenos` y la fuente es mixta.
 - La familia de la fuente solo se usa si no hay subgéneros claros (decisión del usuario, 29-nov).
 - Si no hay subgénero se apunta el motivo. Hoy ningún disco está sin motivo ni sin evidencia.
 - «Sin datos» (951 descartes) se reintenta; «no es nuestro» (3.188), no.
@@ -480,26 +482,25 @@ para que no cambien las direcciones de los RSS y calendarios; `rockmetal` se par
 ### Resultado de hoy
 | Medida | Valor |
 |---|---|
-| Lista exacta igual a la revisada | 69,2 % (margen 63,5-74,4; mínimo fijado por el usuario el 21-dic: 65) |
+| Lista exacta igual a la revisada | 65,6 % (mínimo del usuario: 65) |
+| Géneros grandes iguales a los de Wikipedia (712 discos) | 54 % (46 % sin contar los de fuera); inventados, 28 % (44 %) |
 | **Subgénero principal correcto** | **90,2 %** (margen 85,6-93,4) |
 | Discos ajenos bien dejados fuera | 41 de 48 |
-| Sin subgénero | 1.327 discos (7,2 %; el objetivo era menos del 8 %) |
-| De ellos, solo dicen «country» o «blues» | 839 (no hay más dato) |
-| Etiquetas pendientes | 0 |
+| Sin ningún género grande | unos 2.250 de 21.557, casi todos de otra música |
 
-De los 84 fallos de la lista exacta, 38 son solo un subgénero de más. Lo más flojo: cantautor (precisión 0,38), folk contemporáneo (0,58) y
+Lo más flojo: cantautor (precisión 0,38), folk contemporáneo (0,58) y
 rock alternativo (0,67).
 
 ### Decisiones vigentes
 - La lista de géneros nunca se cambia sola; se propone y decide el usuario. Aprobada el 5-dic (de 156 a 54 subgéneros).
-- Mínimo de acierto 65 (`data/config.yaml:516`).
-- R&B dentro de soul-blues y vaporwave dentro de synthwave: el usuario pidió esperar al análisis (`data/peticiones.yaml:202`). Ya hay datos: es la pregunta de N9.425 (vaporwave: 681 discos solo por esa etiqueta; R&B: 373).
+- Mínimo de acierto 65.
+- La lista se queda como está (26-dic). Vaporwave cuenta como synthwave. R&B solo cuenta como blues si el disco dice más de blues: a secas metía pop en Blues (N9.676).
 - TheAudioDB se usa solo para género.
 
 ### Lo probado que no sirvió (no repetir)
 | Prueba | Resultado |
 |---|---|
-| Máximo de 3 subgéneros / de 6 | 66,9 % (peor) / cambia el 1,8 % |
+| Máximo de 3 subgéneros / de 6 | 66,9 % / cambia el 1,8 % |
 | Mínimo de apoyo 0,4 / 0,6 / 0,7 / 0,8 en vez de 0,5 | 66,5 / 61,5 / 54 / 50 % |
 | Quitar «folk» cuando hay otro folk más concreto | 68,3 % |
 | Modelo de evidencias | 73 % en prueba cruzada frente a 78,9 % del actual |

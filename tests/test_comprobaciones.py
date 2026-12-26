@@ -41,8 +41,8 @@ TERMINOS = {"por_defecto": {"revisado": "2026-10-01"}, "dominios": {}}
 SEMANAL = "on: {workflow_dispatch: {}}\njobs: {recoger: {}}\n"
 def WIKI(g):
     """MusicBrainz dice «aor» y la propia lista de Wikipedia, `g`: lo que viene de ella no puede darse la razón a sí misma."""
-    ev = [{"fuente": "fuente", "etiqueta": g, "peso": 9, "subgenero": "honky"}, {"fuente": "musicbrainz", "etiqueta": "aor", "peso": 1, "subgenero": "aor"}]
-    return {"data/referencia_wikipedia.json": {"discos": [{"artista": "Artista 1", "titulo": "Disco 1", "genero": g}]}, "discos": [D(evidencia=ev)]}
+    return {"data/referencia_wikipedia.json": {"discos": [{"artista": "Artista 1", "titulo": "Disco 1", "genero": g}]},
+            "discos": [D(etiquetas_originales=[g] * 3, etiquetas_musicbrainz_bandcamp=["aor"])]}
 CAPTURAS = {f"docs/capturas/{n}.jpg": "x" for n in ("portada-movil", "portada-escritorio", "ficha-movil", "ficha-escritorio", "lo-mejor-movil", "lo-mejor-escritorio",
                                                      "portada-movil-en", "ficha-movil-en")}
 REED = {"reglas": {"reedicion": r"(?i)deluxe"}}
@@ -482,12 +482,8 @@ def test_los_generos_frente_a_wikipedia_se_cuentan_tambien_por_familias():
     from scraper.config import cargar_yaml
     from scraper.validar.clasificacion import frente_a_wikipedia
     tax = Taxonomia(cargar_yaml("data/taxonomia.yaml"))
-    suyo = {}
-    for alias, subs in tax.alias.items():
-        if len(subs) == 1 and tax.sub[next(iter(subs))]["familia"] not in suyo:
-            suyo[tax.sub[next(iter(subs))]["familia"]] = (alias, next(iter(subs)))
-    (a, sa), (b, sb) = list(suyo.values())[:2]
-    ev = lambda *subs: [{"fuente": "musicbrainz", "etiqueta": "x", "peso": 1, "subgenero": s} for s in subs]
-    casos = [("Uno", a, ev(sa)), ("Dos", a, ev(sa, sb)), ("Tres", f"{a}, {b}", ev(sa)), ("Cuatro", a, ev(sb))]
-    m = frente_a_wikipedia([{"id": t, "artista": "Grupo", "titulo": t, "evidencia": e} for t, _, e in casos], [{"artista": "Grupo", "titulo": t, "genero": g} for t, g, _ in casos], tax)
-    assert [m[k] for k in ("discos", "justas", "de_mas", "de_menos", "otra_familia")] == [4, 1, 1, 1, 1]
+    casos = [("Uno", "honky tonk", ["honky tonk"]), ("Dos", "honky tonk", ["honky tonk", "death metal"]), ("Tres", "honky tonk, death metal", ["honky tonk"]),
+             ("Cuatro", "honky tonk", ["death metal"]), ("Cinco", "Pop, R&B", ["death metal"]), ("Seis", "Jazz", ["jazz", "hip hop", "soul", "death metal"])]
+    m = frente_a_wikipedia([{"id": t, "artista": "Grupo", "titulo": t, "etiquetas_musicbrainz_bandcamp": e} for t, _, e in casos],
+                           [{"artista": "Grupo", "titulo": t, "genero": g} for t, g, _ in casos], tax)
+    assert [m[k] for k in ("discos", "justas", "de_mas", "de_menos", "otra_familia", "de_fuera", "inventado")] == [6, 2, 1, 1, 1, 2, 1]
