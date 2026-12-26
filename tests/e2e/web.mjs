@@ -288,20 +288,19 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   });
   comprobar(ordenNotas, '"Mejores notas recientes" ordenadas con la nota ponderada por el número de reseñas', 'A9');
   // F5: en «Lo mejor» (sin contar las listas de fin de año, que suman aparte) un disco con una sola reseña no queda por encima de uno con 6 o más de nota parecida (±0,5)
-  await p.evaluate(() => { irSeccion('mejor'); estado.periodo = 'mes'; estado.mesRanking = '2026-11'; estado.unoPorArtista = false; actualizar(); }); await p.waitForSelector('.ranking-disco', { timeout: 15000 }); await p.waitForTimeout(600);   // por mes: ahí entran discos con solo reseñas
-  await verEntera(p);
+  // En todo el catálogo, año a año y con el orden de la propia web (26-dic: se miraba un solo mes, y sin parejas que comparar salía en rojo sin decir nada; en el año entero hay miles y apareció un caso real)
   const f5 = await p.evaluate(async () => {
-    const datos = await (await fetch('data/discos.json')).json(); const por = Object.fromEntries(datos.discos.map(d => [d.id, d]));
-    const orden = [...document.querySelectorAll('.ranking-disco')].map(b => por[b.dataset.id]).filter(d => d && d.nota != null && !(d.listas || []).length);
-    let malos = 0, ejemplo = '', pares = 0;
-    for (let i = 0; i < orden.length; i++) for (let j = 0; j < orden.length; j++) {
-      const poco = orden[i], mucho = orden[j];
-      if ((poco.n_notas || 0) <= 1 && (mucho.n_notas || 0) >= 6 && mucho.nota >= poco.nota - 0.5) {
-        pares++; if (i < j) { malos++; ejemplo = `${poco.titulo} (${poco.n_notas}) > ${mucho.titulo} (${mucho.n_notas})`; } } }
-    return { n: orden.length, malos, ejemplo, pares };
+    const { discos } = await (await fetch('data/discos.json')).json(), r = { n: 0, pares: 0, malos: 0, ejemplo: '' }, antes = { anio: estado.anio, periodo: estado.periodo };
+    estado.periodo = 'anio';
+    for (const anio of new Set(discos.map(d => d.fecha.slice(0, 4)))) {
+      const todos = discos.filter(d => d.fecha.startsWith(anio) && d.nota != null && !(d.listas || []).length), max = DATOS.ranking_max; DATOS.ranking_max = { ...max, anio: todos.length || 1 };
+      const orden = ordenRanking(todos).orden; DATOS.ranking_max = max; r.n += orden.length;
+      const pocos = orden.map((d, i) => [d, i]).filter(([d]) => (d.n_notas || 0) <= 1), muchos = orden.map((d, i) => [d, i]).filter(([d]) => (d.n_notas || 0) >= 6);
+      for (const [a, i] of pocos) for (const [b, j] of muchos) if (b.nota >= a.nota - 0.5) { r.pares++; if (i < j) { r.malos++; r.ejemplo = `${a.titulo} (${a.n_notas}) > ${b.titulo} (${b.n_notas})`; } }
+    }
+    Object.assign(estado, antes); return r;
   });
   comprobar(f5.n >= 5 && f5.pares > 0 && f5.malos === 0, `«Lo mejor» sin listas: ningún disco con 1 reseña queda por encima de uno con 6 o más de nota parecida (${f5.n} discos, ${f5.pares} parejas comparables, ${f5.malos} mal ${f5.ejemplo})`, 'F5');
-  await p.evaluate(() => { estado.periodo = 'anio'; irSeccion('novedades'); }); await p.waitForTimeout(400);
   // "Ver todo ›" de "Mejores notas" lleva al orden por nota
   if (await p.locator('[data-seccion="mejores-notas"] .ver-todo').count()) {
     await p.click('[data-seccion="mejores-notas"] .ver-todo'); await p.waitForTimeout(250);

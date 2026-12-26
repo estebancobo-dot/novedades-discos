@@ -453,8 +453,18 @@ def creditos_de(relaciones: list[dict], maximo: int = 40) -> list[dict]:
     return res[:maximo]
 
 
+RX_NO_ESCUCHA = re.compile(r"^(shop|store|artists)\.(spotify|apple)\.")      # la tienda de vinilos o la zona de artistas: no se escucha el disco
+
+
+def enlaces_buenos(enlaces: dict | None) -> dict:
+    """Sin vacíos ni los guardados antes del 26-dic como «spotify» que llevan a su tienda (la web los enseñaba como si fueran el disco)."""
+    return {k: u for k, u in (enlaces or {}).items() if u and not RX_NO_ESCUCHA.match(urllib.parse.urlparse(str(u)).hostname or "")}
+
+
 def servicio_de(url: str) -> str:
     h = urllib.parse.urlparse(url).hostname or ""
+    if RX_NO_ESCUCHA.match(h):
+        return h
     for nombre in ("bandcamp", "spotify", "apple", "deezer", "tidal", "qobuz", "youtube", "discogs",
                    "allmusic", "wikidata", "wikipedia", "soundcloud", "amazon", "facebook", "instagram"):
         if nombre in h:

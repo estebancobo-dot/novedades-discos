@@ -196,3 +196,12 @@ def test_la_copia_propia_de_la_portada_no_lleva_respaldo_y_da_su_color(web):
     p, q = w("inicio")["discos"]
     assert re.fullmatch(r"img/p/.+\.webp", p["portada"]) and p["tono"] == "ff0000" and "portada_alt" not in w("d/p")["f"]
     assert q["portada"].startswith("img/ext/") and q["tono"] == "000000" and w("d/q")["f"]["portada_alt"] == url["q"] and "tono" not in w("discos")["discos"][0]
+
+
+def test_la_tienda_de_spotify_no_es_un_enlace_para_escuchar_el_disco():
+    from scraper.musicbrainz import enlaces_buenos, servicio_de
+    tienda, disco = "https://shop.spotify.com/en/artist/4QM5/product/worst-man", "https://open.spotify.com/album/1"
+    assert servicio_de(tienda) == "shop.spotify.com" and servicio_de("https://artists.apple.com/a") != "apple"      # no le quita el sitio al enlace bueno
+    assert servicio_de(disco) == "spotify" and servicio_de("https://music.apple.com/us/album/1") == "apple" and servicio_de("https://shop.bandcamp.com/album/x") == "bandcamp"
+    assert enlaces_buenos({"spotify": tienda, "apple": None, "tidal": "https://tidal.com/album/1"}) == {"tidal": "https://tidal.com/album/1"}
+    assert enlaces_buenos(None) == {}

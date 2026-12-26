@@ -14,6 +14,7 @@ from ..config import cargar_config
 from ..clasificar import cargar_mapeo
 from ..config import cargar_yaml
 from ..consolidar import publicables
+from ..musicbrainz import enlaces_buenos
 from . import comun
 from .artistas import _paginas_artista
 from .buscar import fichero_sellos, ficheros_buscar, ficheros_canciones, ficheros_nombres
@@ -235,7 +236,7 @@ def main():
                          **({"coincide": x["fecha"] == d["fecha"]} if _da_lanzamiento(x) else {})}
                         for x in d.get("fuentes", [])],
             "confianza": confianza_fecha(d)[0], "confianza_n": confianza_fecha(d)[1],
-            "enlaces": {k: v for k, v in (d.get("enlaces") or {}).items() if v},
+            "enlaces": enlaces_buenos(d.get("enlaces")),
             "etiquetas": etiquetas_visibles(d, tax_obj, mapeo),
         })
     base = comun.ruta("site")
