@@ -17,7 +17,7 @@ Reseñas por revista, sin tarea aún: 6.549 de 9.643 discos con reseña no tiene
 **Mensaje 594 (24-dic): cerrar ya la recogida.** Falta: mirar qué entra y qué sale en la carga real y la web; cerrar N9.651 a N9.668. **No lanzar más cargas cortas en seguidilla**: seis en un día hicieron que cuatro revistas pidieran verificación (descansan hasta el 23-ene, `sin_pedir_hasta`).
 
 **Carga real (24/25-dic):** 51685086628 se paró a las 5 h 10 min (MusicBrainz saturado: 4.468 respuestas «inténtalo luego» de 8.134) y se relanzó sola como 51725487543. Year End Lists dio 0 discos por un cambio de su página
-(N9.667). Acabó el 25-dic a las 07:12: de 18.642 a 20.950 discos y 6.338 reseñas más. Carga de las listas: 51864844199 (lanzada a las 23:33); al acabar, comparar con `datos` 63be44122a.
+(N9.667). Acabó el 25-dic a las 07:12: de 18.642 a 20.950 discos y 6.338 reseñas más. Listas (51864844199, 26-dic): 331 discos más, todos vistos en la web; faltan 91 de 3.692 (R58 en verde). Mirar tras la carga de las 05:23 UTC: que se unan los 2 repetidos, X26, X102, X160, P43 y el radar desde la K.
 **Rojos que dejó (N9.668):** los ficheros crecen con el catálogo: `inicio.json` lleva las listas como números de `nombres_listas` y el mes anterior en `radar_discos`. **No subir los topes: quitar lo que se repite.** Las Pruebas usan los datos que haya en `datos` en ese momento: con una carga en marcha, un rojo puede venir de lo recién entrado.
 
 **Mensaje 577 (24-dic), N9.658:** los discos van en `data/discos/AAAA-MM.jsonl.gz` (`almacen.por_mes`); se leen con `candidatos_io.leer`, nunca abriendo `discos.json`. No cargar 2024 si no lo pide.

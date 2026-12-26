@@ -465,3 +465,30 @@ def test_una_lista_que_escribe_titulo_y_artista_al_reves_no_crea_otro_disco():
     assert len(unir_duplicados([dict(bueno), otro])[0]) == 2
     homonimo = {**lista, "artista": "Goldstar", "titulo": "Goldstar"}
     assert len(unir_duplicados([homonimo])[0]) == 1
+
+
+def test_otra_version_de_un_disco_no_es_una_novedad():
+    """N9.674 (mensajes 610 y 614): decide si existe el original, no una lista de discos. Fuera la edición, el mismo sin voz y las sesiones de radio; dentro lo que MusicBrainz
+    tiene como disco propio sin otro del que venga, lo que trae una revista o una lista del año, y los títulos que solo llevan esa palabra en el nombre."""
+    from scraper.consolidar import versiones
+    disco = lambda t, mbid="propio", rol="listado", fecha="2026-05-01": {"artista": "X", "titulo": t, "mbid": mbid, "mbid_artistas": ["a"], "fecha": fecha, "fuentes": [{"id": "x", "rol": rol}]}
+    artistas = {"a": {"discografia": [{"t": "Cabin Fever", "a": "2012", "rg": "r1"}, {"t": "Woe", "a": "2022", "rg": "r2"}, {"t": "Dreamer+", "a": "2026", "rg": "r3"},
+                                      {"t": "Infinity Rave (Definitive Edition)", "a": "2026", "rg": "propio"}, {"t": "Mañana", "a": "2027", "rg": "r4"}]}}
+    fuera = [disco("Cabin Fever Deluxe (Dark Horse Edition)", None), disco("Woe (Instrumental Version)"), disco("Dreamer+ Deluxe"), disco("Modern Pain (Dark Horse Edition)", None),
+             disco("Audiotree Live"), disco("Guitar (Live On KEXP)"), disco("The Dark – The Instrumentals")]
+    dentro = [disco("The Dark"), disco("Infinity Rave (Definitive Edition)"), disco("Deluxe Company", None), disco("Instrumental Exorcism"), disco("Mañana (Deluxe)"),
+              disco("Woe (Instrumental)", rol="resena"), disco("Woe (Deluxe Edition)", rol="lista_anual"), disco("Woe (Live)"), disco("Woe II")]
+    todos = fuera + dentro
+    motivos = versiones(todos, REGLAS, artistas)
+    assert sorted(motivos) == list(range(len(fuera))), {todos[i]["titulo"]: m for i, m in motivos.items()}
+    assert motivos[1] == "otra versión de «Woe (2022)»" and motivos[6] == "otra versión de «The Dark»"
+    assert versiones(todos, {}, artistas) == {} and set(versiones(fuera, REGLAS, {})) == {0, 3, 4, 5}      # sin discografía no se adivina
+
+
+def test_al_publicar_se_quitan_las_otras_versiones(monkeypatch):
+    from scraper import consolidar
+    from scraper.config import cargar_config
+    monkeypatch.setattr(consolidar, "leer_artistas", lambda config: {"a": {"discografia": [{"t": "Woe", "a": "2022", "rg": "r2"}]}})
+    d = lambda i, t: {"id": i, "artista": "X", "titulo": t, "mbid": i, "mbid_artistas": ["a"], "fecha": "2026-05-01", "fuentes": [{"id": "x", "rol": "listado"}]}
+    si, no = consolidar.publicables([d("1", "Woe (Instrumental)"), d("2", "The Sleeping City")], cargar_config())
+    assert [x["id"] for x in si] == ["2"] and [x["id"] for x in no] == ["1"]
