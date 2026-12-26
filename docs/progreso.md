@@ -15,7 +15,7 @@ Reseñas por revista, sin tarea aún: 15 revistas publican nota y no la leemos (
 Necesita su sí: la lista de géneros, borrar discos o datos, gastar dinero. **No lanzar cargas cortas en seguidilla**: seis en un día hicieron que cuatro revistas pidieran verificación (descansan hasta el 23-ene, `sin_pedir_hasta`).
 **No subir los topes de tamaño: quitar lo que se repite** (N9.668). Las Pruebas usan los datos que haya en `datos` en ese momento: un rojo puede venir de lo recién entrado, no del código.
 
-**Mensaje 577 (24-dic), N9.658:** los discos van en `data/discos/AAAA-MM.jsonl.gz` (`almacen.por_mes`); se leen con `candidatos_io.leer`, nunca abriendo `discos.json`. No cargar 2024 si no lo pide.
+**Mensaje 577 (24-dic), N9.658:** los discos van en `data/discos/AAAA-MM.jsonl` (`almacen.por_mes`); se leen con `candidatos_io.leer`, nunca abriendo `discos.json`. No cargar 2024 si no lo pide.
 
 **Mensaje 524:** `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
 **Mensaje 556:** acabar lo que está a medias (sellos) y poner el tag `fase1-candidata` (N9.649).

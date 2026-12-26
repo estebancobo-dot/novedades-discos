@@ -62,7 +62,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | Qué | Dónde | ¿Sobrevive a la máquina? |
 |---|---|---|
 | Discos, artistas, estado, métricas | `data/*.json` en la rama `datos` | sí |
-| Candidatos | `data/candidatos/AAAA-MM.jsonl.gz` en `datos` (32 ficheros) | sí |
+| Candidatos | `data/candidatos/AAAA-MM.jsonl` en `datos` (32 ficheros) | sí |
 | Lo consultado a MusicBrainz | `data/cache/musicbrainz/*.jsonl` en `datos`; al abrirlo se monta `data/novedades.db` (SQLite, fuera de git) | sí |
 | Páginas y lecturas de fuentes | `data/cache/http/paginas.sqlite` (requests-cache) y `data/cache/lecturas`, un solo tar.zst en la caché de Actions | sí, 7 días sin uso y tope de 10 GB |
 | Índices de MusicBrainz | caché de Actions (`volcado-mb-f2-*`, `volcado-artistas-*`, `volcado-detalles-*`) | sí, igual |
@@ -143,7 +143,7 @@ erDiagram
 
 | Entidad | Qué es | Dónde se guarda | Campos obligatorios |
 |---|---|---|---|
-| **disco** | Un álbum de estudio o en directo, en inglés, de 2025 en adelante. Es la entidad central. | data/discos/AAAA-MM.jsonl.gz | id, artista, titulo, fecha, fecha_exacta, fecha_origen, estado, familias, tipo, fuentes, detectado |
+| **disco** | Un álbum de estudio o en directo, en inglés, de 2025 en adelante. Es la entidad central. | data/discos/AAAA-MM.jsonl | id, artista, titulo, fecha, fecha_exacta, fecha_origen, estado, familias, tipo, fuentes, detectado |
 | **resena** | La crítica de un disco en una revista o web. | dentro de cada disco (`resenas`) | fuente, nombre |
 | **artista** | Persona o grupo con ficha propia. | data/artistas.json | fecha_discografia |
 | **medio** | Revista o web que publica críticas. | data/medios.yaml | id |

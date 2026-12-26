@@ -1,0 +1,100 @@
+1 indie rock
+2 indie rock, indie folk
+3 synth-pop, electropop
+4 black metal
+5 indie pop, dream pop, shoegaze
+6 alternative rock, indie rock
+7 indie rock, pop rock
+8 indie pop, indie rock
+9 sludge metal, post-metal, experimental rock
+10 sludge metal, stoner rock
+11 progressive rock, psychedelic rock
+12 doom metal, stoner metal
+13 progressive metal
+14 indie rock, alternative country
+15 indie rock, indie pop
+16 indie rock
+17 post-punk, indie rock
+18 hardcore punk
+19 folk rock, indie folk
+20 r&b
+21 electronic, techno
+22 shoegaze, dream pop
+23 pop, country pop
+24 pop punk, ska punk
+25 punk rock, alternative rock
+26 pop, r&b
+27 progressive metal, alternative metal
+28 indie rock, indie pop
+29 psychedelic rock, folk rock
+30 indie folk, singer-songwriter
+31 pop rock
+32 alternative rock, indie rock
+33 metalcore, post-hardcore
+34 progressive rock, aor
+35 punk rock
+36 hardcore punk, metalcore
+37 alternative rock, post-grunge
+38 indie rock, alternative country
+39 country pop
+40 art pop, experimental
+41 pop rock, electropop
+42 deathcore, symphonic metal
+43 post-rock
+44 indie folk, contemporary folk
+45 post-metal, post-rock
+46 alternative rock, indie rock
+47 death metal
+48 rock opera, alternative rock
+49 alternative rock, nu metal
+50 baroque pop, folk
+51 pop, electropop
+52 shoegaze, noise pop, indie rock
+53 indie folk, art pop
+54 synth-pop, pop rock
+55 deathcore, metalcore
+56 progressive rock
+57 doom metal, death metal
+58 industrial metal, industrial
+59 post-punk, indie rock
+60 metalcore
+61 indie rock, indie pop
+62 alternative rock
+63 alternative metal
+64 art punk, experimental rock
+65 hip hop
+66 folk rock, jangle pop
+67 experimental, folk
+68 contemporary folk, singer-songwriter
+69 electropop, alternative pop
+70 indie folk, indie rock
+71 progressive metal
+72 r&b, pop
+73 power metal
+74 electropop, indie pop
+75 bedroom pop, r&b
+76 r&b, indie pop
+77 experimental, electronic
+78 progressive metal
+79 indie rock
+80 metalcore, melodic death metal
+81 metalcore, hardcore punk
+82 experimental rock, post-rock
+83 deathcore, metalcore
+84 noise rock, post-punk
+85 gothic metal, alternative metal
+86 alternative rock, indie rock
+87 metalcore
+88 experimental rock, noise rock
+89 punk rock, power pop
+90 shoegaze, dream pop
+91 metalcore, post-hardcore
+92 emo, indie rock
+93 dance-pop, electropop
+94 art pop, synth-pop
+95 indie pop, alternative pop
+96 post-hardcore, hardcore punk
+97 indie rock, alternative rock
+98 indie folk, folk pop
+99 thrash metal
+100 r&b

@@ -100,7 +100,7 @@ def fase_preparar(c):
     # N9.300: una incremental sin candidatos previos NO se degrada en silencio a completa (relee toda la ventana y no fusiona):
     # falla con un aviso claro. La primera carga (sin candidatos y sin --incremental) sigue funcionando.
     if pide_incremental and not hay_candidatos and (config.get("recogida") or {}).get("incremental_exige_candidatos", True):
-        raise SystemExit("recoger --incremental: no hay candidatos previos (data/candidatos/*.jsonl.gz ni almacén). No se sigue en modo "
+        raise SystemExit("recoger --incremental: no hay candidatos previos (data/candidatos/*.jsonl ni almacén). No se sigue en modo "
                          "completa a escondidas: lanza la carga completa (sin --incremental) o restaura la rama `datos`.")
     incremental = pide_incremental and hay_candidatos
     # --fusionar: lee toda la ventana (no solo las últimas semanas) pero conserva lo recogido antes;

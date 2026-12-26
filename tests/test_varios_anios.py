@@ -21,11 +21,11 @@ def test_los_discos_se_guardan_por_meses_y_se_parte_del_fichero_unico(tmp_path):
     (tmp_path / "discos.json").write_text(json.dumps(DISCOS))                 # lo que hay hoy en la rama `datos`
     assert {d["id"] for d in datos_io.leer(cfg, "disco")} == {"a", "b", "c"}
     datos_io.escribir(cfg, "disco", DISCOS)
-    assert sorted(os.listdir(tmp_path / "discos")) == ["2024-03.jsonl.gz", "2026-01.jsonl.gz"] and not (tmp_path / "discos.json").exists()
+    assert sorted(os.listdir(tmp_path / "discos")) == ["2024-03.jsonl", "2026-01.jsonl"] and not (tmp_path / "discos.json").exists()
     assert datos_io.leer(cfg, "disco") == candidatos_io.leer(cfg["rutas"]["discos"]) == [DISCOS[1], DISCOS[0], DISCOS[2]]
-    antes = (tmp_path / "discos/2024-03.jsonl.gz").read_bytes()
+    antes = (tmp_path / "discos/2024-03.jsonl").read_bytes()
     datos_io.escribir(cfg, "disco", [*DISCOS, {"id": "d", "fecha": "2026-02-01", "artista": "D"}])      # otro mes: los demás ficheros quedan idénticos
-    assert (tmp_path / "discos/2024-03.jsonl.gz").read_bytes() == antes and len(datos_io.leer(cfg, "disco")) == 4
+    assert (tmp_path / "discos/2024-03.jsonl").read_bytes() == antes and len(datos_io.leer(cfg, "disco")) == 4
     almacen.cerrar_todos()
 
 
