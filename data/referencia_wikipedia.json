@@ -15797,6 +15797,15 @@
 "ep": false
 },
 {
+"artista": "Emma Ruth Rundle",
+"titulo": "These Killing Times",
+"articulo": "These Killing Times",
+"fecha": "2026-09-18",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
 "artista": "Empress Of",
 "titulo": "Dream House",
 "articulo": "Dream House (Empress Of album)",
@@ -16115,6 +16124,15 @@
 "artista": "Stornoway",
 "titulo": "Beyonder",
 "articulo": "Beyonder (album)",
+"fecha": "2026-09-25",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Stryper",
+"titulo": "Throne of Thorns",
+"articulo": "Throne of Thorns",
 "fecha": "2026-09-25",
 "genero": null,
 "nuestro": false,
@@ -16584,7 +16602,7 @@
 "titulo": "Empty on the Inside",
 "articulo": "Empty on the Inside",
 "fecha": "2026-10-23",
-"genero": "Technical deathcore, metalcore",
+"genero": "Metalcore",
 "nuestro": true,
 "ep": false
 },
