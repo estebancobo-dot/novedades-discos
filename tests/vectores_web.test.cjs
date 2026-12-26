@@ -46,5 +46,19 @@ for (const v of V.ponderada) {
   if (gap > 0.05) fallos.push(`ponderada: ${JSON.stringify(v.notas)}: python ${v.esperado}, JS ${got}`);
 }
 if (mostrar) process.exit(0);
+// Con mala conexión, index.html quita el tamaño grande a las tarjetas ya escritas y juegoPortada a las que pinta: si no quitan lo mismo, la foto se baja dos veces
+// (25-dic: pasaba con las de Cover Art Archive en la web publicada; las pruebas fijas solo tenían de las demás en la primera pantalla)
+const html = fs.readFileSync(path.join(RAIZ, 'site/index.html'), 'utf8'), REGLA = String.raw`if(/-800\.avif/.test(j))i.removeAttribute(k);else i.setAttribute(k,j.replace(/, \S+ (800w|500w)$/,""))`;
+if (!html.includes(REGLA)) fallos.push('red lenta: la regla de index.html ha cambiado: ponerla también aquí y en juegoPortada (01-base.js)');
+const enPagina = j => !j ? null : /-800\.avif/.test(j) ? null : j.replace(/, \S+ (800w|500w)$/, '');
+const pa = vm.runInContext('expandirPortada', ctx)('pa:2026/00000000-0000-0000-0000-000000000000');
+for (const u of [pa, 'img/p/0123456789abcdef.webp', 'https://coverartarchive.org/release-group/x/front-250', 'https://cdn-images.dzcdn.net/images/cover/x/250x250-000000-80-0-0.jpg',
+  'https://is1-ssl.mzstatic.com/image/thumb/x/250x250bb.jpg', 'https://f4.bcbits.com/img/a1_2.jpg'])
+  for (const tam of ['TAMANOS', 'TAMANOS_GRANDE', 'TAMANOS_HEROE']) {
+    const j = lenta => js(`u => juegoPortada(u, ${tam}, ${lenta})`, u);
+    if (!j(false)) fallos.push(`red lenta: ${u} sin tamaños`);
+    caso('red_lenta', [u, tam], j(true), { esperado: enPagina(j(false)) });
+  }
+
 if (fallos.length) { console.error(fallos.join('\n')); process.exit(1); }
 console.log(`ok: ${n} vectores coinciden Python ↔ JS`);

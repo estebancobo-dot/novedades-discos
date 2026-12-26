@@ -271,11 +271,15 @@ consolidacion:
   etiquetas_no_nuevo: '(?i)^\s*(reissues?|box ?sets?|compilations?|remaster(s|ed)?|anthology)\s*$'   # etiqueta de la propia fuente
   descartar_ampliaciones: true      # "Título (In Full Bloom)" que sale meses después de "Título": no es disco nuevo
   dias_minimos_ampliacion: 30
+  fuentes_que_ganan_la_fecha: 2     # N9.678: con 2 o más fuentes independientes de acuerdo, su día de salida gana al de MusicBrainz
   titulos_de_una_serie: 4           # con 4 o más «Título: otro nombre» en fechas distintas es una serie de discos, no reediciones (Vince Gill, «50 Years From Home»)
   titulos_equivalentes:         # grafías especiales del mismo título (se comparan normalizadas)
     ei8ht: eight
   artista_recopilatorio: '(?i)^\s*(various artists|various|va|v\.a\.|tributes?|multiple artists|varios artistas)\s*$'
   titulo_no_nuevo: '(?i)(^\s*(watch (the )?(new |official )?video for|listen to )|original (motion picture )?soundtrack|\bOST\b|music from the (motion picture|series|film)|\bthe best of (19|20)\d\d\b|\(so far\)|\bgreatest hits\b|\bthe very best of\b|\b(19|20)\d\d\s*[-–]\s*(19|20)?\d\d\b|(?<=\w)\s+(deluxe|redux|expanded)( edition| version)?\s*$|\bdeluxe edition\b|[(\[-]\s*(deluxe|redux|expanded|anniversary)\b|\bremaster(ed)?\b|\bbroadcast(ing|s)?\b.*\b(19\d\d|20[01]\d)\b|(\b19\d\d|\b20[01]\d|[''’]\d\d)\b.*\bbroadcast(ing|s)?\b)'   # N9.540: grabaciones antiguas de radio (Tom Petty 1977, Tool 1993)
+  # N9.674 (mensajes 610 y 614): otra versión de un disco. Estas palabras solo dicen dónde mirar: decide si existe el original (consolidar.versiones). Las sesiones son programas que graban a otros
+  otra_version: '(?i)\b(edition|deluxe|instrumentals?)\b'
+  sesion_de_radio: '(?i)\b(audiotree|2 meter sessions?|daytrotter|peel sessions?|kexp|paste sessions?)\b'
   # «Sin recopilatorios» (mensaje 191): MusicBrainz los marca; esto es para los que MusicBrainz no conoce (38 el 23-dic, revisados uno a uno)
   titulo_recopilatorio: '(?i)^(the )?best of (?!luck|all\b|both|me\b|us\b|times|what|bottleneck)|[-–:(]\s*(the )?best of\b|^the best of$|\bcomplete (singles|recordings|\w+ recordings|sessions)\b|\banthology\b|\bdefinitive collection\b|^singles\b|\bdeluxe\W*$|\(demos?\)|\b(alternate|unreleased) mixes\b|\bsoundtrack\b|\bnon-album works\b|\brarities\b|\bb-sides\b|^the essentials\b|\ball the hits\b|\b(live|energized) hits\b'
 

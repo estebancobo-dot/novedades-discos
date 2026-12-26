@@ -1,5 +1,5 @@
 // N9.635 (mensaje 542): cambiar de pantalla y volver, revisado línea a línea el 23-dic. Cada prueba es un fallo que tenía la web publicada.
-const { test, expect, PUNTO, preparar, siguio } = require('./web.cjs');
+const { test, expect, fotosDeFuera, preparar, siguio } = require('./web.cjs');
 const lista = page => page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido [data-id]') && document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
 const quieto = page => page.waitForLoadState('networkidle');
 // el primer disco que asoma y a qué altura
@@ -65,7 +65,7 @@ test('la tabla se ordena por cualquier columna sin parar la web', async ({ page 
 
 // El trabajador (sw.js), con la red cortada y al publicar
 const conTrabajador = async (browser, baseURL, use) => { const { viewport, isMobile, hasTouch, userAgent } = use, c = await browser.newContext({ baseURL, viewport, isMobile, hasTouch, userAgent, locale: 'es-ES', serviceWorkers: 'allow' });
-  await c.route(u => u.hostname !== new URL(baseURL).hostname, r => r.request().resourceType() === 'image' ? r.fulfill({ body: PUNTO, contentType: 'image/png', headers: { 'cache-control': 'max-age=600' } }) : r.abort()); return c; };
+  await fotosDeFuera(c, baseURL); return c; };
 test('sin conexión: tras una sola visita, y después de haber abierto un filtro, la web se abre con sus discos', async ({ browser, baseURL }, info) => {
   test.skip(!/movil-es|iphone/.test(info.project.name), 'ni el idioma ni el ancho cambian el trabajador'); test.skip(info.project.name === 'iphone', 'Playwright no corta la red del trabajador en el motor del iPhone');
   const c = await conTrabajador(browser, baseURL, info.project.use), p = await c.newPage(); await p.goto('./'); await p.waitForFunction(() => navigator.serviceWorker.controller); await quieto(p); await p.waitForTimeout(1000);

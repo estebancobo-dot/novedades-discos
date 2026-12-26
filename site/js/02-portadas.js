@@ -96,13 +96,18 @@ function ponerHTML(main, html) {
 // Si entre tanto han llegado datos (un mes, un año) se ordena otra vez: si lo que ya se ve queda igual, se sigue por donde iba; si no, `null` y se compara la pantalla entera (`ampliar`).
 const deTanda = (l, n, cuantos) => l.slice((n - 1) * cuantos, n * cuantos);      // lo que añade la tanda n (la primera es la 1)
 function crecer(porTanda, orden, ordenar, html, anadir) {
-  let cargados = DATOS.discos.length;
+  let mirados = DATOS.discos.length, vale = true;
+  // Si han llegado más discos, la lista se rehace (salvo que cambie algo de lo ya escrito: entonces hay que pintarla entera). También para la reserva de fotos: con la lista vieja se
+  // quedaba sin nada que pedir hasta que se escribía otro trozo, y al bajar deprisa faltaban fotos (N9.668)
+  const alDia = escritos => {
+    if (mirados !== DATOS.discos.length) { const otra = ordenar(DATOS.discos.filter(d => pasa(d))); mirados = DATOS.discos.length; vale = !orden.slice(0, escritos).some((x, i) => x !== otra[i]); if (vale) orden = otra; }
+    return vale;
+  };
   VISTAS.lista = n => {
-    const ya = (n - 1) * porTanda;
-    if (cargados !== DATOS.discos.length) { const otra = ordenar(DATOS.discos.filter(d => pasa(d))); cargados = DATOS.discos.length; if (orden.slice(0, ya).some((x, i) => x !== otra[i])) return null; orden = otra; }
+    const ya = (n - 1) * porTanda; if (!alDia(ya)) return null;
     const quedan = orden.length > n * porTanda; anadir(deTanda(orden, n, porTanda), { ultimo: orden[ya - 1], quedan }); return quedan;
   };
-  VISTAS.lista.fotos = n => (n - 1) * porTanda < orden.length ? fotosDe(html(deTanda(orden, n, porTanda))) : null;      // las fotos de la tanda n, sin escribirla
+  VISTAS.lista.fotos = n => alDia(estado.tandas * porTanda) && (n - 1) * porTanda < orden.length ? fotosDe(html(deTanda(orden, n, porTanda))) : null;      // las fotos de la tanda n, sin escribirla
 }
 // N9.635: una lista larga va en trozos de filas enteras. En cuanto un trozo se ha colocado una vez se apunta su alto y el navegador deja de colocarlo y pintarlo mientras está lejos
 // (content-visibility, styles.css; sigue en la página: «buscar en la página» lo encuentra). Con 3.000 discos recorridos bajaba a 14 fotogramas por segundo y volver a la pestaña tardaba 1,6 s.

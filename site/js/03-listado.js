@@ -550,7 +550,7 @@ function pintarVista() {
     // 1 bis. Imprescindibles del mes (F7): nota alta con un mínimo de reseñas; si este mes aún no hay, los del anterior
     const mesActual = HOY.slice(0, 7), mesAnterior = restarMeses(HOY, 1).slice(0, 7);
     let mesImp = mesActual, imp = publ.filter(d => d.fecha.startsWith(mesActual) && imprescindible(d));
-    if (!imp.length) { mesImp = mesAnterior; imp = publ.filter(d => d.fecha.startsWith(mesAnterior) && imprescindible(d)); }
+    if (!imp.length) { mesImp = mesAnterior; imp = [...new Set([...publ, ...RADAR_EXTRA])].filter(d => d.fecha.startsWith(mesAnterior) && imprescindible(d)); }
     imp = imp.sort((a, b) => b.puntos - a.puntos).slice(0, 8);
     if (imp.length) html += `<section class="semana" data-seccion="imprescindibles"><h2><span>${esc(t("inicio.imprescindibles", { mes: FMT.mesLargo.format(comoFecha(mesImp + "-01")) }))}</span><span>${verTodo({ orden: "mejor", anio: mesImp.slice(0, 4), periodo: "mes", mesRanking: mesImp })}</span></h2>
       ${carril(imp.map(d => tarjeta(d)))}</section>`;

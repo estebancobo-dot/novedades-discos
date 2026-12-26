@@ -49,6 +49,12 @@ const srv = http.createServer((q, r) => {
   // offline: lo guardado se sirve
   const foto = u => p.evaluate(u => new Promise(res => { const i = new Image(); i.onload = () => res(i.naturalWidth); i.onerror = () => res(0); i.src = u; }), u);
   for (const u of FOTOS) { await foto(u); await p.waitForTimeout(300); await foto(u + '#2'); ok(hits[u] === 1, `portada ${u.slice(0, 16)}…: la segunda vez sale del móvil (${hits[u]} petición)`); }
+  // las de Cover Art Archive, también: al recargar, la pantalla entera esperaba a que ese servicio contestara otra vez (25-dic). Su última máquina a veces no da permiso (CORS): entonces, como siempre
+  const CAA = 'https://coverartarchive.org/release-group/' + RG + '/front-'; let caa = [];
+  await ctx.route('https://coverartarchive.org/**', r => { const con = r.request().url().endsWith('250'); caa.push(r.request().url()); return r.fulfill({ status: 200, contentType: 'image/png', body: PNG, headers: con ? { 'access-control-allow-origin': '*', 'cache-control': 'no-store' } : { 'cache-control': 'no-store' } }); });
+  for (const v of [1, 2]) { ok(await foto(`${CAA}250#${v}`) === 1, `Cover Art Archive: se ve (${v})`); await p.waitForTimeout(300); }
+  ok(caa.length === 1, `Cover Art Archive: la segunda vez sale del móvil (${caa.length} petición)`);
+  ok(await foto(CAA + '500') === 1, 'Cover Art Archive sin permiso para guardar: la foto se ve igual');
   await ctx.setOffline(true); ok(await get() === 2, 'offline: sirve lo guardado (2)');
   for (const u of FOTOS) ok(await foto(u + '#3') === 1, `sin conexión: se ve la portada ${u.slice(0, 16)}…`); await ctx.setOffline(false);
   // cachés viejas: se borran al activar la nueva versión

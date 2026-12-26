@@ -133,7 +133,7 @@ function filtrarSubs() {
 // data/titulos.json, solo cuando lo escrito no aparece en ningún sitio (una errata). Ninguna búsqueda baja ya los años enteros por eso (eran 1,7 MB).
 let NOMBRES = null, NOMBRES_PROMESA = null, TITULOS = null, TITULOS_PROMESA = null;
 const PARECIDOS = new Map();                    // búsqueda normalizada → [{ a } | { s } | { d }]: lo más parecido, ya calculado
-const filaNombre = ([nombre, n]) => ({ nombre, n, t: norm(nombre) });
+const filaNombre = x => { const [nombre, n] = typeof x === "string" ? [x, 1] : x; return { nombre, n, t: norm(nombre) }; };      // con un solo disco, el fichero trae solo el nombre
 const cargarNombres = () => NOMBRES_PROMESA ??= pedirJSON("data/nombres.json").then(x => { NOMBRES = { a: x.a.map(filaNombre), s: x.s.map(filaNombre) }; }).catch(() => { NOMBRES_PROMESA = null; });      // sin él, los de los discos ya cargados
 // N9.563: canciones con una palabra que empieza así: [título, id del disco, artista], la más oída primero (data/canciones/<clave>.json, unos 15 KB)
 const CANCIONES = new Map();
@@ -409,7 +409,7 @@ function normalizar(ds) {          // índice ligero (U6): portadas abreviadas y
   for (const d of ds) {
     d.portada = imagenPermitida(expandirPortada(d.portada)); d.portada_alt = imagenPermitida(expandirPortada(d.portada_alt));
     if (!d.portada && d.portada_alt) { d.portada = d.portada_alt; d.portada_alt = null; }       // la principal era de un host no permitido: la alternativa pasa a principal
-    d.fecha_exacta ??= true; d.destacado ??= false; d.tipo ??= "álbum"; d.listas ??= []; d.nota ??= null; d.sello ??= null;
+    d.fecha_exacta ??= true; d.destacado ??= false; d.tipo ??= "álbum"; d.listas = (d.listas || []).map(l => DATOS.nombres_listas?.[l] ?? l); d.nota ??= null; d.sello ??= null; d.n_resenas ??= 0; d.n_notas ??= 0;
     d.fama ??= 0; d.interes = 1 + FAMA_CORTES.filter(c => d.fama >= c).length;     // puntos de 1 a 5 (R42)
   }
 }
@@ -576,7 +576,7 @@ function pideResto() {
 }
 const artistaLocal = () => !!estado.artista && (ARTISTA_LISTO.has(claveArtista(estado.artista)));
 // `resto`: los discos de `inicio_resto.json` no invalidan las pantallas guardadas: lo que se pintó sin ellos no los necesitaba (si hubiera hecho falta, se habría esperado a que llegaran)
-// `RADAR_EXTRA`: discos de «Under the radar» que caen en la parte de `inicio_resto.json` (van en `inicio.json` como `radar_discos`); ya están en POR_ID, pero no en DATOS.discos
+// `RADAR_EXTRA`: discos de «Under the radar» y de «Imprescindibles» del mes anterior que caen en la parte de `inicio_resto.json` (van en `inicio.json` como `radar_discos`); ya están en POR_ID, pero no en DATOS.discos
 // hasta que llega su parte: entonces se reutiliza ese mismo objeto (`RADAR_PEND`)
 const RADAR_EXTRA = [], RADAR_PEND = new Set();
 // N9.115: lo guardado en Mi música lleva lo justo para pintar su tarjeta; esa copia se enseña al abrir y la completa el disco de verdad en cuanto llega

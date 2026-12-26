@@ -78,3 +78,13 @@ def test_un_artista_que_falla_en_deezer_no_tira_a_los_demas(tmp_path, monkeypatc
     (tmp_path / "rd.json").unlink()
     with pytest.raises(ConnectionError):
         radar.leer_radar_deezer(Nav(), cfg, HOY, dt.date(2026, 1, 1), config)
+
+
+def test_una_lista_que_ahora_se_lee_bien_quita_su_version_sucia():
+    """25-dic: Heavy Harmonies dejaba el sello pegado al título; corregido el lector, la versión vieja seguía y contaba como disco que falta."""
+    e = lambda a, t, *listas: {"artista": a, "titulo": t, "listas": list(listas)}
+    guardadas = {"d1": {**e("Dynazty", "Game of Faces (Nuclear Blast)", "HH"), "puestos": {"HH": 3}}, "d2": e("Dynazty", "Game of Faces", "HH"),
+                 "g": e("Ghost", "Skeleta (Loma Vista)", "HH", "NME"), "w": e("Weezer", "Weezer (Blue)", "HH"), "o": e("Otro", "Ya no sale (Sello)", "HH")}
+    leidas = {"d2": e("Dynazty", "Game of Faces", "HH"), "g2": e("Ghost", "Skeleta", "HH"), "w": e("Weezer", "Weezer (Blue)", "HH"), "w2": e("Weezer", "Weezer", "HH")}
+    assert recoger.quitar_mal_escritos(guardadas, leidas) == 1
+    assert sorted(guardadas) == ["d2", "g", "o", "w"] and guardadas["g"]["listas"] == ["NME"]      # la otra lista sí lo escribe así; lo que hoy no sale se queda

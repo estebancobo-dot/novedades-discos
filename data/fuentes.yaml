@@ -951,6 +951,7 @@ fuentes:
   mixta: true
   lector: radar_musicbrainz
   fecha_es: lanzamiento
+  fecha_de: musicbrainz
   dias_adelante: 180
   tipos: "primarytype:album"
   # N9.310: con el índice del volcado (volcados.yml, formato 2: etiquetas y crédito del artista) se lee SIN llamar a musicbrainz.org (antes 65-82 min);
@@ -972,6 +973,7 @@ fuentes:
   lector: titulares
   releer_siempre: true      # no cuesta peticiones, y lo que da cambia con cada lectura de las revistas
   fecha_es: lanzamiento
+  fecha_de: musicbrainz
   dias_adelante: 180
 
 - id: radar_listenbrainz
@@ -983,6 +985,7 @@ fuentes:
   mixta: true
   lector: radar_listenbrainz
   fecha_es: lanzamiento
+  fecha_de: musicbrainz
   dias_atras: 28          # en la completa se amplía con `fechas=` (un mes, un año)
   dias_adelante: 90
   dias_por_peticion: 90   # N9.315: una petición de 90 días en vez de 13 de 7 (máximo de la API)

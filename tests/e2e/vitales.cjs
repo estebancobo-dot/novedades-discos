@@ -29,7 +29,7 @@ const PRIORIDAD = () => { const q = s => [...document.querySelectorAll(s)];
   const imgs = q('img[fetchpriority="high"]').map(i => i.currentSrc || i.src), pre = q('link[rel="preload"][as="image"]').map(l => l.href), preAlta = q('link[rel="preload"][as="image"][fetchpriority="high"]').map(l => l.href);
   const abs = u => new URL(u, location.href).href;      // N9.501: la misma portada en otro tamaño (precarga de 250 px e imagen de 500) cuenta como una
   return { elementos_high: q('[fetchpriority="high"]').length, imagenes_high: imgs.length, precargas_imagen: pre.length, precargas_imagen_high: preAlta.length,
-    portadas_high_distintas: new Set([...imgs, ...preAlta].map(u => abs(u).replace(/\/\d+x\d+[^/]*$/, '').replace(/(-\d{3,4})?\.(jpg|png|webp)$/, ''))).size, fetch_high: q('link[rel="preload"][as="fetch"][fetchpriority="high"]').length }; };
+    portadas_high_distintas: new Set([...imgs, ...preAlta].map(u => abs(u).replace(/\/\d+x\d+[^/]*$/, '').replace(/(-\d{3,4})?\.(avif|jpg|png|webp)$/, ''))).size, fetch_high: q('link[rel="preload"][as="fetch"][fetchpriority="high"]').length }; };
 (async () => {
   const srv = await servir(), URLB = 'http://localhost:' + srv.address().port + '/';
   let navegador;

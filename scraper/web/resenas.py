@@ -169,4 +169,5 @@ def puntuacion(notas: list[float], n_listas: int, n_resenas: int, n_fuentes: int
     if len(notas) == 1:
         ponderada = min(ponderada, notas[0])
         destacado = destacado and n_listas > 0
-    return round(ponderada + 1.5 * n_listas + 0.3 * min(n_resenas, tope_resenas) + 0.2 * min(n_fuentes, 5) + (1 if destacado else 0), 2)
+    tope_fuentes = 5 if len(notas) >= 2 or n_listas else 4      # 26-dic: mirando todo el catálogo, un 7 suelto con cinco webs aún pasaba por 0,02 a un 6,7 de seis reseñas
+    return round(ponderada + 1.5 * n_listas + 0.3 * min(n_resenas, tope_resenas) + 0.2 * min(n_fuentes, tope_fuentes) + (1 if destacado else 0), 2)

@@ -437,9 +437,117 @@ def test_el_artista_mal_escrito_en_una_fuente_no_hace_otro_disco():
         assert len(unir_duplicados([bueno, otro])[0]) == 2, otro
 
 
+def test_si_de_uno_solo_se_sabe_el_ano_el_titulo_identico_basta():
+    """25-dic: «Progressives Rock Vol. I» (MusicBrainz: 2026) y «Progressives Rock, Vol. 1» (Deezer: 25-sep) salían como dos discos."""
+    def dos(titulo, fecha, exacta=False):
+        return unir_duplicados([{**disco("a", "Chris Murphy", "Progressives Rock Vol. I", fecha), "fecha_exacta": exacta, "fecha_origen": "musicbrainz", "mbid": "m1"},
+                                disco("b", "Chris Murphy", titulo, "2026-09-25")])[1]
+    assert dos("Progressives Rock, Vol. 1", "2026-01-01") == 1
+    assert dos("Progressives Rock, Vol. 2", "2026-01-01") == dos("Progressives Rock, Vol. 1", "2025-01-01") == dos("Progressives Rock, Vol. 1", "2026-01-01", True) == 0
+
+
 def test_un_disco_del_que_una_lista_solo_da_el_ano_se_une_al_que_ya_estaba():
     """N9.665: 1 de enero «por una lista» no es una fecha con la que comparar, y manda la otra."""
     a = {"id": "a", "artista": "Robert Plant", "titulo": "Saving Grace", "fecha": "2025-01-01", "fecha_exacta": False, "fecha_origen": "lista", "fuentes": [{"id": "l", "rol": "lista_anual"}]}
     b = {"id": "b", "artista": "Robert Plant", "titulo": "Saving Grace", "fecha": "2025-09-26", "fecha_exacta": False, "fecha_origen": "reseña", "fuentes": [{"id": "r", "rol": "resena"}]}
     (d,), n = unir_duplicados([a, b])
     assert (n, d["fecha"], d["fecha_exacta"], d["fecha_origen"]) == (1, "2025-09-26", False, "reseña")
+
+
+def test_una_lista_que_escribe_titulo_y_artista_al_reves_no_crea_otro_disco():
+    from scraper.consolidar import unir_duplicados
+    bueno = {"artista": "Imperial Triumphant", "titulo": "Goldstar", "fecha": "2025-03-21", "mbid": "m1", "fuentes": [{"id": "wikipedia", "rol": "calendario"}]}
+    lista = {"artista": "Goldstar", "titulo": "Imperial Triumphant", "fecha": "2025-03-13", "fuentes": [{"id": "yearendlists", "rol": "lista_anual"}]}
+    for orden in ([bueno, lista], [lista, bueno]):
+        salida, n = unir_duplicados([dict(d) for d in orden])
+        assert n == 1 and [(d["artista"], d["titulo"], len(d["fuentes"])) for d in salida] == [("Imperial Triumphant", "Goldstar", 2)]
+    otro = {**lista, "fuentes": [{"id": "klof", "rol": "resena"}]}          # si lo trae alguien más, puede ser otro disco de verdad
+    assert len(unir_duplicados([dict(bueno), otro])[0]) == 2
+    homonimo = {**lista, "artista": "Goldstar", "titulo": "Goldstar"}
+    assert len(unir_duplicados([homonimo])[0]) == 1
+
+
+def test_otra_version_de_un_disco_no_es_una_novedad():
+    """N9.674 (mensajes 610 y 614): decide si existe el original, no una lista de discos. Fuera la edición, el mismo sin voz y las sesiones de radio; dentro lo que MusicBrainz
+    tiene como disco propio sin otro del que venga, lo que trae una revista o una lista del año, y los títulos que solo llevan esa palabra en el nombre."""
+    from scraper.consolidar import versiones
+    disco = lambda t, mbid="propio", rol="listado", fecha="2026-05-01": {"artista": "X", "titulo": t, "mbid": mbid, "mbid_artistas": ["a"], "fecha": fecha, "fuentes": [{"id": "x", "rol": rol}]}
+    artistas = {"a": {"discografia": [{"t": "Cabin Fever", "a": "2012", "rg": "r1"}, {"t": "Woe", "a": "2022", "rg": "r2"}, {"t": "Dreamer+", "a": "2026", "rg": "r3"},
+                                      {"t": "Infinity Rave (Definitive Edition)", "a": "2026", "rg": "propio"}, {"t": "Mañana", "a": "2027", "rg": "r4"}]}}
+    fuera = [disco("Cabin Fever Deluxe (Dark Horse Edition)", None), disco("Woe (Instrumental Version)"), disco("Dreamer+ Deluxe"), disco("Modern Pain (Dark Horse Edition)", None),
+             disco("Audiotree Live"), disco("Guitar (Live On KEXP)"), disco("The Dark – The Instrumentals")]
+    dentro = [disco("The Dark"), disco("Infinity Rave (Definitive Edition)"), disco("Deluxe Company", None), disco("Instrumental Exorcism"), disco("Mañana (Deluxe)"),
+              disco("Woe (Instrumental)", rol="resena"), disco("Woe (Deluxe Edition)", rol="lista_anual"), disco("Woe (Live)"), disco("Woe II")]
+    todos = fuera + dentro
+    motivos = versiones(todos, REGLAS, artistas)
+    assert sorted(motivos) == list(range(len(fuera))), {todos[i]["titulo"]: m for i, m in motivos.items()}
+    assert motivos[1] == "otra versión de «Woe (2022)»" and motivos[6] == "otra versión de «The Dark»"
+    assert versiones(todos, {}, artistas) == {} and set(versiones(fuera, REGLAS, {})) == {0, 3, 4, 5}      # sin discografía no se adivina
+
+
+def test_al_publicar_se_quitan_las_otras_versiones(monkeypatch):
+    from scraper import consolidar
+    from scraper.config import cargar_config
+    monkeypatch.setattr(consolidar, "leer_artistas", lambda config: {"a": {"discografia": [{"t": "Woe", "a": "2022", "rg": "r2"}]}})
+    d = lambda i, t: {"id": i, "artista": "X", "titulo": t, "mbid": i, "mbid_artistas": ["a"], "fecha": "2026-05-01", "fuentes": [{"id": "x", "rol": "listado"}]}
+    si, no = consolidar.publicables([d("1", "Woe (Instrumental)"), d("2", "The Sleeping City")], cargar_config())
+    assert [x["id"] for x in si] == ["2"] and [x["id"] for x in no] == ["1"]
+
+
+def test_el_mismo_album_de_deezer_es_el_mismo_disco():
+    """N9.677 (26-dic): 27 parejas de la web compartían álbum de Deezer; unas eran el mismo disco dos veces y otras dos volúmenes con el enlace cruzado."""
+    from scraper.consolidar import unir_duplicados
+    def pareja(a, b, n1="7", n2="7"):
+        return [{"id": str(i), "artista": x[0], "titulo": x[1], "fecha": x[2], "mbid": x[3], "fuentes": [{"id": f"f{i}"}], "enlaces": {"deezer": f"https://www.deezer.com/album/{n}"}}
+                for i, (x, n) in enumerate(((a, n1), (b, n2)))]
+    mismo = [(("Lone Assembly", "Knots & Chains", "2026-02-24", "m1"), ("Lone Assembly", "Knots 8 Chains", "2025-12-01", None)),
+             (("NMB", "L.I.F.T.", "2026-02-27", "m1"), ("Neal Morse Band", "L.I.F.T.", "2026-02-27", None)),
+             (("Carrellee", "Carrellee", "2025-05-02", "m1"), ("Carellee", "Carrellee", "2025-05-02", "m2")),
+             (("Glen Hansard", "Don’t Settle (Vol. 1 - Transmissions East)", "2026-04-24", "m1"), ("Glen Hansard", "Don't Settle – Transmissions East", "2026-04-24", None)),
+             (("Bob Catley", "Whispers & Tales", "2026-09-18", "m1"), ("Bob Catley", "Tales & Whispers (Acoustic)", "2026-09-18", None))]
+    distinto = [(("Legacy Pilots", "Camera Obscura Volume I", "2026-09-06", None), ("Legacy Pilots", "Camera Obscura Volume II", "2026-09-06", None)),
+                (("Waldgeflüster", "Knochengesänge II", "2025-11-07", "m1"), ("Waldgeflüster", "Knochengesänge", "2025-11-07", "m2")),
+                (("Amble", "Live from Dublin II", "2026-02-27", "m1"), ("Amble", "Live from Dublin", "2025-07-04", None)),
+                (("Ana Gil", "Blue Rooms", "2025-02-07", "m1"), ("Ana Gil", "Blue Rooms Remixes", "2026-02-07", None))]
+    for a, b in mismo:
+        assert len(unir_duplicados(pareja(a, b))[0]) == 1, a
+    for a, b in distinto:
+        assert len(unir_duplicados(pareja(a, b))[0]) == 2, a
+    assert len(unir_duplicados(pareja(*mismo[0], n2="8"))[0]) == 2
+
+
+def test_dos_fuentes_de_acuerdo_ganan_la_fecha_a_musicbrainz():
+    """N9.678 (26-dic): 93 de 3.502 discos llevaban la fecha de MusicBrainz aunque dos o más fuentes coincidieran en otra."""
+    import datetime as dt
+
+    from scraper.consolidar import fecha_por_fuentes
+    copia = {"radar_musicbrainz": "musicbrainz", "radar_listenbrainz": "musicbrainz"}
+    def queda(salidas, origen="musicbrainz", exacta=True, fecha="2026-02-24"):
+        d = {"fecha": fecha, "fecha_exacta": exacta, "fecha_origen": origen, "estado": "publicado", "fuentes": [{"id": i, "salida": s} if s else {"id": i} for i, s in salidas.items()]}
+        r = fecha_por_fuentes(d, copia, dt.date(2026, 3, 1))
+        return r["fecha"], r["fecha_origen"], r["estado"]
+    igual = ("2026-02-24", "musicbrainz", "publicado")
+    assert queda({"pauseandplay": "2026-02-27", "wikipedia": "2026-02-27", "radar_musicbrainz": "2026-02-24"}) == ("2026-02-27", "fuente", "publicado")
+    assert queda({"loudwire": "2026-04-10", "wikipedia": "2026-04-10"}) == ("2026-04-10", "fuente", "proximamente")
+    assert queda({"loudwire": "2026-02-27"}) == igual                                                                  # una sola no basta
+    assert queda({"loudwire": "2026-02-27", "wikipedia": "2026-03-06"}) == igual                                        # no se ponen de acuerdo
+    assert queda({"loudwire": "2026-02-27", "wikipedia": "2026-02-27", "radar_deezer": "2026-02-24"}) == igual          # empate: se queda la que está
+    assert queda({"radar_musicbrainz": "2026-02-27", "radar_listenbrainz": "2026-02-27"}) == igual                      # las dos copian a MusicBrainz
+    assert queda({"loudwire": None, "wikipedia": None}) == igual
+    assert queda({"a": "2026-02-20", "b": "2026-02-20"}, "reseña", False) == ("2026-02-20", "fuente", "publicado")
+
+
+def test_cada_fuente_guarda_el_dia_de_salida_que_dice():
+    import datetime as dt
+
+    from scraper.fusion import sumar
+    from scraper.lectores import Item
+    from scraper.recogida.disco import _anadir_fuente
+    por_id = {i: {"id": i, "nombre": i, "rol": r} for i, r in (("loudwire", "listado"), ("dprp", "resena"))}
+    d = {"titulo": "T", "artista": "A", "fuentes": [], "resenas": [], "etiquetas_originales": []}
+    _anadir_fuente(d, Item(fuente="loudwire", artista="A", titulo="T", fecha=dt.date(2026, 2, 27), fecha_tipo="lanzamiento"), por_id)
+    _anadir_fuente(d, Item(fuente="dprp", artista="A", titulo="T", fecha=dt.date(2026, 3, 9), fecha_tipo="publicacion"), por_id)
+    assert [(x.get("salida"), x["fecha"]) for x in d["fuentes"]] == [("2026-02-27", None), (None, "2026-03-09")]
+    base = {"fecha": "2026-02-24", "fecha_exacta": True, "fecha_origen": "musicbrainz", "resenas": []}
+    nuevo = sumar({**base, "fuentes": [{"id": "loudwire"}]}, {**base, "fuentes": [{"id": "loudwire", "salida": "2026-02-27"}]}, dt.date(2026, 3, 1))
+    assert nuevo["fuentes"] == [{"id": "loudwire", "salida": "2026-02-27"}]

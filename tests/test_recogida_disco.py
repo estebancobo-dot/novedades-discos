@@ -37,7 +37,7 @@ def test_una_sola_linea_da_la_ficha_minima_completa():
         "id": "ruby-hollow-long-gone", "artista": "Ruby Hollow", "titulo": "Long Gone", "fecha": "2026-11-06", "fecha_exacta": True, "fecha_origen": "fuente",
         "estado": "publicado", "sello": None, "familias": ["country"], "subgeneros": [], "etiquetas_originales": [], "descripciones": [],
         "etiquetas_musicbrainz_bandcamp": [], "portada": None, "pistas": None, "tipo": "álbum", "tipo_verificado": False, "idioma": None, "creditos": [],
-        "fuentes": [{"id": "lis", "nombre": "Lista", "rol": "listado", "url": "https://lis.example", "fecha": None}], "resenas": [], "enlaces": {},
+        "fuentes": [{"id": "lis", "nombre": "Lista", "rol": "listado", "url": "https://lis.example", "fecha": None, "salida": "2026-11-06"}], "resenas": [], "enlaces": {},
         "enlace_artista_bandcamp": None, "en_bandcamp": False, "mbid": None, "mbid_artistas": [], "requiere_subgenero": False, "primera_mencion": None,
         "detectado": "2026-12-23"}
 

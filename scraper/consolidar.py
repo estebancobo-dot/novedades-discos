@@ -11,6 +11,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import hashlib
+import json
 import os
 import re
 from collections import defaultdict
@@ -20,7 +21,7 @@ from rapidfuzz.distance import Levenshtein
 from .config import cargar_yaml, ruta
 from .fusion import de_relleno
 from .resenas import completar_resenas
-from .util import clave_nombre, fraccion_no_latina, normalizar, similitud
+from .util import clave_nombre, fraccion_no_latina, normalizar, similitud, sin_acentos
 
 LISTAS = ("fuentes", "resenas", "etiquetas_originales", "etiquetas_musicbrainz_bandcamp", "descripciones")
 
@@ -35,6 +36,13 @@ def _fecha(s: str | None) -> dt.date | None:
 def _dia(d: dict) -> dt.date | None:
     """La fecha con la que se compara con otro disco: ninguna si solo se sabe el año por una lista de fin de año (N9.665)."""
     return None if d.get("fecha_origen") == "lista" else _fecha(d.get("fecha"))
+
+
+def _sin_dia_el_mismo_anio(d: dict, q: dict) -> bool:
+    """De uno solo se sabe el año (MusicBrainz lo guarda como 1 de enero) y el otro salió ese año: con el título idéntico son el mismo, haya los días que haya
+    («Progressives Rock Vol. I», 2026, y «Progressives Rock, Vol. 1», 25-sep-2026)."""
+    solo_anio = [not x.get("fecha_exacta") and (x.get("fecha") or "").endswith("-01-01") for x in (d, q)]
+    return any(solo_anio) and (d.get("fecha") or "")[:4] == (q.get("fecha") or "")[:4]
 
 
 def _unir_lista(a: list, b: list) -> list:
@@ -246,7 +254,7 @@ def _unir_variantes(discos: list[dict], umbral: float, dias: int, dias_identico:
                 if not (_dos_fichas_del_mismo(a, b, entre, equivalentes) if dos_fichas else _mismos_nombres(a.get("artista"), b.get("artista"))):
                     continue
                 ta, tb = (canon(x.get("titulo"), equivalentes).replace(" ", "") for x in (a, b))
-                igual = bool(ta) and ta == tb and (entre is None or entre <= dias_identico)
+                igual = bool(ta) and ta == tb and (entre is None or entre <= dias_identico or _sin_dia_el_mismo_anio(a, b))
                 if igual or (entre is None or entre <= dias) and _mismo_titulo(a, b, umbral, entre, equivalentes) or _mismo_con_subtitulo(a, b, entre, dias_subtitulo, equivalentes) or _con_errata(a, b, entre, dias_errata):
                     lista[j], lista[i] = _con_el_titulo_simple(fusionar(b, a), a, b), None
                     uniones += 1
@@ -326,9 +334,78 @@ def fecha_por_resenas(d: dict, dias: int = 30, max_dias: int = 400) -> dict:
     return {**d, "fecha": primera, "fecha_exacta": False, "fecha_origen": "reseña"}
 
 
+def fecha_por_fuentes(d: dict, misma_mano: dict[str, str], hoy: dt.date, minimo: int = 2) -> dict:
+    """N9.678: MusicBrainz mandaba siempre, y 93 de 3.502 discos llevaban su fecha aunque dos o más fuentes coincidieran en otra («The Mountain», de Gorillaz; «Arcade», de
+    Deb Never, un año antes). Cada fuente da un voto a su día de salida y MusicBrainz otro; `misma_mano` ({fuente: de quién copia la fecha}) evita contar dos veces al mismo."""
+    votos = defaultdict(set)
+    for x in d.get("fuentes") or []:
+        if x.get("salida"):
+            votos[x["salida"]].add(misma_mano.get(x["id"], x["id"]))
+    if d.get("fecha_origen") == "musicbrainz" and d.get("fecha_exacta"):
+        votos[d["fecha"]].add("musicbrainz")
+    mejor = max(sorted(votos), key=lambda f: len(votos[f]), default=None)
+    if not mejor or mejor == d.get("fecha") or len(votos[mejor]) < minimo or len(votos[mejor]) <= len(votos.get(d.get("fecha"), ())):
+        return d
+    return {**d, "fecha": mejor, "fecha_exacta": True, "fecha_origen": "fuente", "estado": "proximamente" if mejor > hoy.isoformat() else "publicado"}
+
+
 def _cerca(d: dict, q: dict, dias: int) -> bool:
     fa, fb = _dia(d), _dia(q)
     return not (fa and fb) or abs((fa - fb).days) <= dias
+
+
+def _unir_escritos_al_reves(discos: list[dict], dias: int) -> tuple[list[dict], int]:
+    """Alguna lista de lo mejor del año escribe «título – artista»: «Goldstar – Imperial Triumphant» salía aparte de «Imperial Triumphant – Goldstar» (26-dic).
+    Solo se une el que nadie más trae (listas, sin MusicBrainz) a otro que tiene los dos nombres cambiados de sitio y una fecha cercana."""
+    clave = lambda d: (clave_nombre(d.get("artista")), clave_nombre(d.get("titulo")))
+    donde = {clave(d): i for i, d in enumerate(discos)}
+    quitar = set()
+    for i, d in enumerate(discos):
+        a, t = clave(d)
+        j = donde.get((t, a))
+        if a == t or j is None or j in quitar or d.get("mbid") or any(f.get("rol") != "lista_anual" for f in d.get("fuentes") or [{}]):
+            continue
+        fa, fb = _dia(d), _dia(discos[j])
+        if fa is None or fb is None or abs((fa - fb).days) <= dias:
+            discos[j] = fusionar(discos[j], d)
+            quitar.add(i)
+    return [d for i, d in enumerate(discos) if i not in quitar], len(quitar)
+
+
+def _album_deezer(d: dict) -> str | None:
+    m = re.search(r"/album/(\d+)", (d.get("enlaces") or {}).get("deezer") or "")
+    return m.group(1) if m else None
+
+
+def _mismo_album_deezer(a: dict, b: dict, equivalentes: dict | None = None) -> bool:
+    """N9.677: dos discos nuestros con el mismo álbum de Deezer son el mismo, se escriban como se escriban («Knots & Chains» y «Knots 8 Chains»). Salvo que el enlace de uno
+    esté mal: si son dos volúmenes («Camera Obscura Volume I» y «II»), o si MusicBrainz los tiene por separado con otro título. Cuando solo uno lleva número o dice
+    ser acústico, remezcla…, han de salir a la vez."""
+    ta, tb = (canon(x.get("titulo"), equivalentes) for x in (a, b))
+    dos_fichas = bool(a.get("mbid") and b.get("mbid") and a["mbid"] != b["mbid"])
+    if dos_fichas:
+        return ta == tb
+    na, nb = ({m[0] or m[1] for m in re.findall(r"\b(?:volume|part|chapter|act|book) (\d{1,2})\b|\b(\d{1,2})$", t)} for t in (ta, tb))
+    fa, fb = _dia(a), _dia(b)
+    a_la_vez = bool(fa and fb and abs((fa - fb).days) <= 3)
+    if na != nb and (na and nb or not a_la_vez):
+        return False
+    return a_la_vez or not (DISTINTIVAS - {"live"}) & (set(ta.split()) ^ set(tb.split()))
+
+
+def _unir_mismo_deezer(discos: list[dict], equivalentes: dict | None = None) -> tuple[list[dict], int]:
+    lista, vistos, uniones = [], defaultdict(list), 0
+    for d in discos:
+        n = _album_deezer(d)
+        i = next((i for i in vistos[n] if _mismo_album_deezer(lista[i], d, equivalentes)), None) if n else None
+        if i is None:
+            if n:
+                vistos[n].append(len(lista))
+            lista.append(d)
+        else:
+            lista[i] = fusionar(lista[i], d)
+            uniones += 1
+    return lista, uniones
 
 
 def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
@@ -360,6 +437,7 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
         else:
             sin_mbid.append(d)
     lista = list(por_mbid.values()) + sin_mbid
+    lista, al_reves = _unir_escritos_al_reves(lista, dias_identico)
     # 2) mismo artista + título casi igual + fechas cercanas (y que no sean dos MBID distintos)
     por_artista = defaultdict(list)
     for d in lista:     # "Neil Young & The Chrome Hearts" y "Neil Young & Chrome Hearts" son el mismo artista
@@ -373,7 +451,7 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
                 entre = abs((fa - fb).days) if fa and fb else None
                 identico = canon(d.get("titulo"), equivalentes).replace(" ", "") == canon(q.get("titulo"), equivalentes).replace(" ", "")
                 cerca = entre is None or entre <= (dias_identico if identico else dias)
-                if identico and not cerca and _solo_resenas_posterior(d, q, fa, fb):      # N0.11: la fecha de una reseña no es la de salida
+                if identico and not cerca and (_sin_dia_el_mismo_anio(d, q) or _solo_resenas_posterior(d, q, fa, fb)):      # N0.11: la fecha de una reseña no es la de salida
                     cerca = True
                 parecido = _mismo_titulo(d, q, umbral, entre, equivalentes)
                 mbids_distintos = d.get("mbid") and q.get("mbid") and d["mbid"] != q["mbid"]
@@ -386,7 +464,8 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
         salida.extend(quedan)
     salida, mas = _unir_variantes(salida, umbral, dias, dias_identico, dias_subtitulo, equivalentes)
     salida, erratas = _unir_artista_con_errata(salida)
-    return salida, uniones + mas + erratas
+    salida, deezer = _unir_mismo_deezer(salida, equivalentes)
+    return salida, uniones + mas + erratas + al_reves + deezer
 
 
 def ids_unicos(discos: list[dict]) -> list[dict]:
@@ -430,6 +509,52 @@ def ampliaciones(discos: list[dict], dias_minimos: int = 30, equivalentes: dict 
                     out[i] = f"edición ampliada de «{discos[j]['titulo']}» ({discos[j]['fecha']})"
                     break
     return out
+
+
+def _plano(t: str | None) -> str:
+    """El título en minúsculas y sin signos, con todo: `normalizar` borra «(… Edition)» y así una edición parecía el propio disco (N9.674)."""
+    return " ".join(re.findall(r"\w+", sin_acentos(t or "").lower()))
+
+
+def _titulos_sin_version(titulo: str, rx: re.Pattern) -> set[str]:
+    """Lo que queda del título al quitar la parte que dice qué versión es: «Woe (Instrumental Version)» → {«woe»}. Vacío si esa palabra es parte del nombre («Deluxe Company»)."""
+    cortes = re.finditer(r"\s*[(\[]|\s+[-–—:]\s+|:\s+|\s+(?=\w+\s*$)", titulo)
+    return {_plano(titulo[:m.start()]) for m in cortes if rx.search(titulo[m.start():])} - {""}
+
+
+def versiones(discos: list[dict], reglas: dict, artistas: dict) -> dict[int, str]:
+    """N9.674: los discos que son otra versión de uno que ya existía, sin listas de discos escritas a mano. → {posición: motivo}.
+    La palabra del título (`otra_version`) solo dice dónde mirar; decide si el original está en la discografía de MusicBrainz del artista (`artistas`) o entre los
+    nuestros, o si MusicBrainz no lo tiene como disco propio. Las sesiones de radio, por el nombre del programa. No se quita lo que trae una revista o una lista del año."""
+    rx, sesion = (re.compile(reglas[k]) if reglas.get(k) else None for k in ("otra_version", "sesion_de_radio"))
+    nuestros = defaultdict(dict)
+    for i, d in enumerate(discos):
+        nuestros[clave_nombre(d.get("artista"))].setdefault(_plano(d.get("titulo")), i)
+    out = {}
+    for i, d in enumerate(discos):
+        titulo = d.get("titulo") or ""
+        if any(f.get("rol") in ("resena", "lista_anual") for f in d.get("fuentes") or [] if isinstance(f, dict)):
+            continue
+        if sesion and (m := sesion.search(titulo)):
+            out[i] = f"sesión de radio («{m.group(0)}»)"
+        elif rx and rx.search(titulo) and (sin := _titulos_sin_version(titulo, rx)):
+            suyos = [g for m in d.get("mbid_artistas") or [] for g in (artistas.get(m) or {}).get("discografia") or []]
+            original = next((f"{g['t']} ({g.get('a')})" for g in suyos if g.get("rg") != d.get("mbid") and (g.get("a") or "9999") <= (d.get("fecha") or "")[:4]
+                             and _plano(g.get("t")) in sin), None)
+            j = next((j for t, j in nuestros[clave_nombre(d.get("artista"))].items() if t in sin and j != i), None)
+            if original or j is not None:
+                out[i] = f"otra versión de «{original or discos[j]['titulo']}»"
+            elif not d.get("mbid"):
+                out[i] = "otra versión de un disco: MusicBrainz no lo tiene como disco propio"
+    return out
+
+
+def leer_artistas(config: dict) -> dict:
+    try:
+        with open(ruta((config.get("rutas") or {}).get("artistas", "data/artistas.json")), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
 
 
 def motivo_no_nuevo(d: dict, reglas: dict) -> str | None:
@@ -522,6 +647,7 @@ def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict
     if os.path.exists(p):
         with open(p, encoding="utf-8", newline="") as f:
             revisados = {(normalizar(r["artista"]), normalizar(r["titulo"])) for r in csv.DictReader(f) if r.get("veredicto") == "descarte correcto"}
+    otras = versiones(discos, config.get("consolidacion") or {}, leer_artistas(config))
     quitar_artistas_especiales(discos, config)
     esperas, hoy = (config.get("reglas") or {}).get("fuentes_a_confirmar") or {}, dt.date.today()
     fechas_mal = (config.get("reglas") or {}).get("fechas_a_confirmar") or {}
@@ -532,9 +658,10 @@ def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict
     rx_recop = re.compile(recop) if recop else None
     si, no = [], []
     sueltas = canciones_sueltas(discos, (config.get("reglas") or {}).get("cancion_de_otro_disco"))
-    for d in discos:
+    for i, d in enumerate(discos):
         malo = d.get("id") in sueltas or ep_segun_resena(d, rx_ep) or (rx_recop and not d.get("mbid") and rx_recop.search(d["titulo"] or "")) or (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados \
             or (rx_viejo and rx_viejo.search(d["titulo"] or "")) or sin_confirmar(d, esperas, hoy, fechas_mal) \
+            or i in otras \
             or solo_por_etiquetas_corregidas(d, corr) \
             or fraccion_no_latina(d["titulo"] or "") > tope_titulo
         (no if malo else si).append(d)

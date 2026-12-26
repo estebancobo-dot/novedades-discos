@@ -61,7 +61,7 @@ DISCOS = lambda: [
     d("e", "2024-01-15", "Zeta", ["rock"], [], notas=("4/10",))]
 LISTAS = {"2023": {"k": {"artista": "X", "titulo": "Y", "listas": ["NME"]}, "z": {"artista": "a", "titulo": "Z", "listas": ["NME"]}, "l": {"artista": "Z", "titulo": "Dos listas", "listas": ["NME", "Uncut"]}}, "2022": {}}
 FICHA_A = {"id": "a", "artista": "Ruby Hollow", "titulo": "T a", "fecha": "2026-12-20", "fecha_exacta": False, "sello": "Sello", "familias": ["country"], "subgeneros": ["honky-tonk"], "portada": "https://ok.test/a2.jpg",
-           "tipo": "Album", "pais": "US", "nota": 8.5, "n_notas": 2, "destacado": True, "listas": ["NME", "Uncut"], "n_resenas": 3,
+           "tipo": "Album", "pais": "US", "nota": 8.5, "n_notas": 2, "destacado": True, "listas": [0, 1], "n_resenas": 3,
            "puntos": 12.85}      # (8 + 9 + 2 de peso × 7 de media de todas las notas) / 4 = 7,75 · 2 listas × 1,5 · 3 reseñas × 0,3 · 1 fuente × 0,2 · destacado 1
 
 
@@ -104,7 +104,7 @@ def test_la_cabecera_de_la_web(web):
 
 
 def test_que_discos_van_en_la_primera_pantalla(web):
-    """Hoy es 23-dic: la primera pantalla empieza el lunes 2-nov (45 días y el mes anterior entero) y la ventana de inicio, el 24-jun."""
+    """Hoy es 23-dic: la primera pantalla empieza el lunes 2-nov (45 días) y la ventana de inicio, el 24-jun."""
     fechas = {"v": "2026-06-23", "w": "2026-06-24", "x": "2026-11-01", "y": "2026-11-02", "hoy": "2026-12-23", "z": "2026-12-24"}
     w = web([d(i, f, f"Artista {i}", notas=() if i == "x" else (5, 5)) for i, f in fechas.items()], {"aviso_datos_dias": 4, "under_radar": {"resenas": 0, "fama_max": 101, "max": 9}})
     i, base = w("inicio"), w("base")
@@ -116,6 +116,10 @@ def test_que_discos_van_en_la_primera_pantalla(web):
     assert (w("inicio")["desde_inicio"], w("inicio")["desde_primera"]) == ("2026-09-24", "2026-09-24") and w.ids("inicio") == ["x", "y", "hoy", "z"] and w.ids("inicio_resto") == [] == w("inicio")["radar_discos"]
     w = web([d(i, f, f"Artista {i}", notas=() if i == "x" else (5, 5)) for i, f in fechas.items()], {"under_radar": {"resenas": 2, "fama_max": 0}})
     assert w("inicio")["radar_discos"] == []                                        # todos son más conocidos que el tope
+    n9 = ("9/10",) * 3
+    nov = {"p": ("2026-11-01", n9), "q": ("2026-11-01", n9[:2]), "r": ("2026-10-30", n9), "s": ("2026-11-06", n9)}
+    w = web([d(i, f, f"Artista {i}", notas=n) for i, (f, n) in nov.items()], {"under_radar": {"resenas": 2, "fama_max": 0}})
+    assert [x["id"] for x in w("inicio")["radar_discos"]] == ["p"]                   # «Imprescindible» del mes anterior que no cabe en la primera pantalla
 
 
 def test_lo_mejor_del_ano_sale_de_nuestros_discos_si_hay_veinte(web):
@@ -192,3 +196,12 @@ def test_la_copia_propia_de_la_portada_no_lleva_respaldo_y_da_su_color(web):
     p, q = w("inicio")["discos"]
     assert re.fullmatch(r"img/p/.+\.webp", p["portada"]) and p["tono"] == "ff0000" and "portada_alt" not in w("d/p")["f"]
     assert q["portada"].startswith("img/ext/") and q["tono"] == "000000" and w("d/q")["f"]["portada_alt"] == url["q"] and "tono" not in w("discos")["discos"][0]
+
+
+def test_la_tienda_de_spotify_no_es_un_enlace_para_escuchar_el_disco():
+    from scraper.musicbrainz import enlaces_buenos, servicio_de
+    tienda, disco = "https://shop.spotify.com/en/artist/4QM5/product/worst-man", "https://open.spotify.com/album/1"
+    assert servicio_de(tienda) == "shop.spotify.com" and servicio_de("https://artists.apple.com/a") != "apple"      # no le quita el sitio al enlace bueno
+    assert servicio_de(disco) == "spotify" and servicio_de("https://music.apple.com/us/album/1") == "apple" and servicio_de("https://shop.bandcamp.com/album/x") == "bandcamp"
+    assert enlaces_buenos({"spotify": tienda, "apple": None, "tidal": "https://tidal.com/album/1"}) == {"tidal": "https://tidal.com/album/1"}
+    assert enlaces_buenos(None) == {}
