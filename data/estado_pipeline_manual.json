@@ -4,10 +4,14 @@
  "terminada": false,
  "fases": {
   "titulares": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-26T07:45:40+00:00",
-   "segundos": 0,
-   "estimado_seg": 450
+   "segundos": 8,
+   "estimado_seg": 450,
+   "fin": "2026-12-26T07:45:52+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -98.2,
+   "cache_nuevos": 58
   }
  },
  "ejecucion": {
