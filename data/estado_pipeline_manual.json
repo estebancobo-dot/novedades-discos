@@ -1,189 +1,59 @@
 {
- "modo": "completa",
- "inicio": "2026-12-26T19:25:10+00:00",
- "terminada": true,
+ "modo": "incremental",
+ "inicio": "2026-12-26T20:06:11+00:00",
+ "terminada": false,
  "fases": {
   "titulares": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-26T19:25:10+00:00"
+   "fin": "2026-12-26T20:06:11+00:00"
   },
   "recoger": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-26T19:25:10+00:00"
-  },
-  "enriquecer": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-26T19:25:10+00:00"
-  },
-  "criticas": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-26T19:25:10+00:00"
-  },
-  "busqueda_inversa": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-26T19:25:10+00:00"
+   "fin": "2026-12-26T20:06:11+00:00"
   },
   "artistas": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-26T19:25:10+00:00"
+   "fin": "2026-12-26T20:06:11+00:00"
   },
   "sellos": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-26T19:25:10+00:00"
-  },
-  "portadas": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-26T19:25:10+00:00"
+   "fin": "2026-12-26T20:06:11+00:00"
   },
   "referencias": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-26T19:25:10+00:00"
+   "fin": "2026-12-26T20:06:11+00:00"
   },
-  "clasificar": {
-   "estado": "hecha",
-   "inicio": "2026-12-26T19:25:10+00:00",
-   "segundos": 63,
-   "estimado_seg": 62,
-   "fin": "2026-12-26T19:26:16+00:00",
-   "pasadas": 1,
-   "desviacion_pct": 1.6
-  },
-  "mapear": {
-   "estado": "hecha",
-   "inicio": "2026-12-26T19:26:27+00:00",
-   "segundos": 33,
-   "estimado_seg": 1963,
-   "fin": "2026-12-26T19:27:03+00:00",
-   "pasadas": 1,
-   "desviacion_pct": -98.3,
-   "unidades": {
-    "hechas": 7,
-    "total": 7,
-    "muestras": [
-     [
-      0.6,
-      0
-     ],
-     [
-      16.7,
-      2
-     ],
-     [
-      24.7,
-      4
-     ],
-     [
-      30.7,
-      6
-     ],
-     [
-      32.7,
-      7
-     ]
-    ]
-   },
-   "servicios": {
-    "wikidata.org": {
-     "red": 17,
-     "cache": 2,
-     "304": 0,
-     "404_cache": 0,
-     "errores": 0,
-     "ms": 1616,
-     "hallados": 17,
-     "bytes": 124899
-    }
-   },
-   "peticiones": 17
-  },
-  "clasificar_2": {
-   "estado": "hecha",
-   "inicio": "2026-12-26T19:27:06+00:00",
-   "segundos": 51,
-   "estimado_seg": 65,
-   "fin": "2026-12-26T19:28:00+00:00",
-   "pasadas": 1,
-   "desviacion_pct": -21.5
-  },
-  "informe": {
-   "estado": "hecha",
-   "inicio": "2026-12-26T19:28:09+00:00",
-   "segundos": 5,
-   "estimado_seg": 6,
-   "fin": "2026-12-26T19:28:17+00:00",
-   "pasadas": 1,
-   "desviacion_pct": -16.7
-  },
-  "web": {
-   "estado": "hecha",
-   "inicio": "2026-12-26T19:28:20+00:00",
-   "segundos": 61,
-   "estimado_seg": 79,
-   "fin": "2026-12-26T19:29:25+00:00",
-   "pasadas": 1,
-   "desviacion_pct": -22.8
-  },
-  "validar": {
-   "estado": "hecha",
-   "inicio": "2026-12-26T19:29:28+00:00",
-   "segundos": 43,
-   "estimado_seg": 57,
-   "fin": "2026-12-26T19:30:13+00:00",
-   "pasadas": 1,
-   "desviacion_pct": -24.6
-  },
-  "auditoria": {
-   "estado": "hecha",
-   "inicio": "2026-12-26T19:30:16+00:00",
-   "segundos": 1,
-   "estimado_seg": 1,
-   "fin": "2026-12-26T19:30:20+00:00",
-   "pasadas": 1,
-   "desviacion_pct": 0.0
+  "enriquecer": {
+   "estado": "en_curso",
+   "inicio": "2026-12-26T20:06:11+00:00",
+   "segundos": 0,
+   "estimado_seg": 1380
   }
  },
  "ejecucion": {
-  "id": "51986170721-1",
+  "id": "52001319168-1",
   "rama": "main",
-  "sha": "567a881bf7",
-  "fecha": "2026-12-26T19:25:10+00:00",
-  "modo": "completa"
+  "sha": "68dc31bd9f",
+  "fecha": "2026-12-26T20:06:11+00:00",
+  "modo": "incremental"
  },
  "manual": true,
  "pedido": {
-  "fases": "clasificar,mapear,clasificar_2,informe,web,validar,auditoria",
+  "fases": "enriquecer,criticas,busqueda_inversa,clasificar,mapear,clasificar_2,informe,portadas,web,validar,auditoria",
   "desde": null,
   "solo": null,
   "fechas": null
  },
  "pasadas": [
   {
-   "id": "51986170721-1",
-   "codigo": "567a881bf7",
-   "fecha": "2026-12-26T19:25:10+00:00"
+   "id": "52001319168-1",
+   "codigo": "68dc31bd9f",
+   "fecha": "2026-12-26T20:06:11+00:00"
   }
- ],
- "renovada": "2026-12-26T19:30:20+00:00",
- "contadores": {
-  "wikidata.org": {
-   "red": 17,
-   "cache": 2,
-   "304": 0,
-   "404_cache": 0,
-   "errores": 0,
-   "ms": 1616,
-   "hallados": 17,
-   "bytes": 124899
-  }
- },
- "fin": "2026-12-26T19:30:25+00:00"
+ ]
 }
