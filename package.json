@@ -3,7 +3,7 @@
   "description": "Herramientas de las pruebas en navegador. Las versiones exactas de todo lo que arrastran están en package-lock.json (npm ci).",
   "private": true,
   "devDependencies": {
-    "axe-core": "4.10.2",
+    "axe-core": "4.14.1",
     "playwright": "1.63.0"
   },
   "optionalDependencies": {
