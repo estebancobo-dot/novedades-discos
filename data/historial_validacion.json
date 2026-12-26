@@ -5683,5 +5683,52 @@
 "burningminds_aor": "incremental",
 "folking": "incremental"
 }
+},
+{
+"fecha": "2026-12-26",
+"modo": "completa",
+"discos": 85,
+"descartados": 2706,
+"por_familia": {
+"metal": 17,
+"rock": 24,
+"indiepop": 30,
+"synthdark": 14,
+"folk": 9,
+"hardrock": 6,
+"blues": 6,
+"punkgarage": 14,
+"country": 5
+},
+"por_fuente": {
+"klof": 11,
+"glide": 87,
+"melodicrock": 0,
+"pauseandplay": 53,
+"wikipedia": 2405,
+"bandcampdaily": 0,
+"radar_musicbrainz": 235,
+"titulares_revistas": 2,
+"radar_listenbrainz": 354,
+"radar_deezer": 0,
+"bandcamp": 0
+},
+"por_motivo": {
+"EP": 11,
+"EP según MusicBrainz": 2,
+"alfabeto no latino": 2,
+"clasificación": 72,
+"demasiado lejos en el futuro": 214,
+"fuera de la ventana": 2284,
+"idioma jpn": 1,
+"no es nuevo": 67,
+"no es un disco de un artista": 23,
+"otro género": 23,
+"probable EP": 1,
+"reedición o formato especial": 2,
+"sin fecha conocida": 2,
+"tipo excluido": 2
+},
+"lectura": {}
 }
 ]

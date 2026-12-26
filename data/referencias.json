@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-26T02:31:52+00:00",
+ "fecha": "2026-12-26T10:08:48+00:00",
  "referencias": {
   "metacritic": {
    "nombre": "Metacritic – All New Music by Release Date",
@@ -25,7 +25,7 @@
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
      "resultado": "descartado",
-     "motivo": "tipo excluido: Soundtrack"
+     "motivo": "otro género (según la descripción de la fuente)"
     },
     {
      "artista": "slayyyter",
@@ -35,7 +35,8 @@
       "wortmaninamerica"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
     },
     {
      "artista": "peter gabriel",
@@ -45,7 +46,8 @@
       "oi"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-27)"
     },
     {
      "artista": "u2",
@@ -55,7 +57,8 @@
       "carnavaldeluz"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-13)"
     },
     {
      "artista": "various artists",
@@ -75,7 +78,8 @@
       "omybeloved"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-06)"
     },
     {
      "artista": "diiv",
@@ -85,7 +89,8 @@
       "zirp"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-30)"
     },
     {
      "artista": "the avalanches",
@@ -95,7 +100,8 @@
       "nobadmemories"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-16)"
     },
     {
      "artista": "eels",
@@ -105,7 +111,8 @@
       "cookiehappened"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-16)"
     },
     {
      "artista": "panda bear",
@@ -116,7 +123,7 @@
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
      "resultado": "descartado",
-     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+     "motivo": "no es nuevo: MusicBrainz lo fecha el 2026-12-11"
     },
     {
      "artista": "soak",
@@ -126,7 +133,8 @@
       "decembers"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "no es nuevo: MusicBrainz lo fecha el 2026-12-04"
     },
     {
      "artista": "various artists",
@@ -146,7 +154,8 @@
       "cocoon"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "no es nuevo: MusicBrainz lo fecha el 2026-12-04"
     },
     {
      "artista": "various artists",
@@ -166,7 +175,8 @@
       "giventonight"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-27)"
     },
     {
      "artista": "liz harris",
@@ -176,8 +186,8 @@
       "musicfortwofilmsaboutwater"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "descartado",
-     "motivo": "tipo excluido: Compilation, Soundtrack"
+     "generos": [],
+     "resultado": "sin_genero"
     },
     {
      "artista": "factory floor",
@@ -187,7 +197,8 @@
       "onetrip"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-27)"
     },
     {
      "artista": "sheherazaad",
@@ -197,8 +208,11 @@
       "khudgarzi"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "descartado",
-     "motivo": "idioma urd"
+     "generos": [
+      "contemporary folk",
+      "folk"
+     ],
+     "resultado": "perdido"
     },
     {
      "artista": "joshua redman",
@@ -209,7 +223,7 @@
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
      "resultado": "descartado",
-     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+     "motivo": "fuera de la ventana (salió el 2026-11-20)"
     },
     {
      "artista": "pharaoh overlord",
@@ -219,7 +233,17 @@
       "7"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "generos": [
+      "psychedelic rock",
+      "stoner rock",
+      "experimental rock",
+      "heavy metal",
+      "krautrock",
+      "psychedelic",
+      "rock",
+      "space rock"
+     ],
+     "resultado": "perdido"
     },
     {
      "artista": "lael neale",
@@ -229,7 +253,8 @@
       "askillersdo"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-20)"
     },
     {
      "artista": "abstract concrete",
@@ -239,7 +264,8 @@
       "guiltybuildings"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "generos": [],
+     "resultado": "sin_genero"
     },
     {
      "artista": "los bitchos",
@@ -249,7 +275,8 @@
       "losbitchosfriendsvol1"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-13)"
     },
     {
      "artista": "anna butterss john raymond ben lumsdaine",
@@ -270,7 +297,8 @@
       "troublemountain"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-13)"
     },
     {
      "artista": "wavves",
@@ -280,7 +308,8 @@
       "cherrysoda"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-13)"
     },
     {
      "artista": "howlin rain",
@@ -290,7 +319,8 @@
       "watermelon"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "generos": [],
+     "resultado": "sin_genero"
     },
     {
      "artista": "various artists",
@@ -310,7 +340,8 @@
       "wholewideworld"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-13)"
     },
     {
      "artista": "trentemoller",
@@ -337,7 +368,8 @@
       "saintsinwethouse"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-13)"
     },
     {
      "artista": "brad mehldau",
@@ -347,8 +379,12 @@
       "fantasyreveries"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "descartado",
-     "motivo": "idioma nld"
+     "generos": [
+      "jazz",
+      "post-bop",
+      "third stream"
+     ],
+     "resultado": "fuera_de_genero"
     },
     {
      "artista": "menahan street band",
@@ -358,7 +394,12 @@
       "illusions"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "generos": [
+      "funk",
+      "instrumental",
+      "soul"
+     ],
+     "resultado": "fuera_de_genero"
     },
     {
      "artista": "snoh aalegra",
@@ -368,7 +409,8 @@
       "legendarylove"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-13)"
     },
     {
      "artista": "jake bugg",
@@ -378,7 +420,8 @@
       "alamo"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-13)"
     },
     {
      "artista": "kim deal",
@@ -388,7 +431,8 @@
       "liveatbarbican"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-13)"
     },
     {
      "artista": "radie peat",
@@ -398,7 +442,15 @@
       "nohumantonguecantell"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "generos": [
+      "folk",
+      "irish folk",
+      "celtic",
+      "contemporary folk",
+      "indie folk",
+      "singer-songwriter"
+     ],
+     "resultado": "perdido"
     },
     {
      "artista": "armand hammer",
@@ -408,7 +460,8 @@
       "snakesladders"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-11)"
     },
     {
      "artista": "la roux",
@@ -418,7 +471,8 @@
       "oldflames"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-06)"
     },
     {
      "artista": "skepta",
@@ -428,7 +482,8 @@
       "forkknife"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-06)"
     },
     {
      "artista": "willi carlisle",
@@ -438,7 +493,8 @@
       "universalbubba"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-06)"
     },
     {
      "artista": "sylvie",
@@ -448,7 +504,10 @@
       "newseason"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "generos": [
+      "folk rock"
+     ],
+     "resultado": "perdido"
     },
     {
      "artista": "steven wilson",
@@ -458,7 +517,8 @@
       "requiemforavillage"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-06)"
     },
     {
      "artista": "shygirl",
@@ -468,7 +528,8 @@
       "swallow"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-06)"
     },
     {
      "artista": "daine",
@@ -478,7 +539,8 @@
       "inendlessaweagony"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-06)"
     },
     {
      "artista": "untitled halo",
@@ -488,7 +550,11 @@
       "untitledhalo"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "generos": [
+      "dream pop",
+      "shoegaze"
+     ],
+     "resultado": "perdido"
     },
     {
      "artista": "do nothing",
@@ -498,7 +564,8 @@
       "friendworld"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-06)"
     },
     {
      "artista": "django django",
@@ -508,7 +575,8 @@
       "doveland"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-06)"
     },
     {
      "artista": "royal blood",
@@ -518,7 +586,8 @@
       "deadcompany"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-13)"
     },
     {
      "artista": "ane brun",
@@ -528,7 +597,11 @@
       "ithoughtweweresame"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "generos": [
+      "art pop",
+      "rock"
+     ],
+     "resultado": "perdido"
     },
     {
      "artista": "2hollis",
@@ -538,7 +611,8 @@
       "pirouette"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-11)"
     },
     {
      "artista": "bob dylan",
@@ -558,7 +632,8 @@
       "holycrosstigers"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-11-06)"
     },
     {
      "artista": "editors",
@@ -568,7 +643,8 @@
       "surfaceechosound"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-30)"
     },
     {
      "artista": "chuck roth",
@@ -578,7 +654,8 @@
       "texturesongs"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "generos": [],
+     "resultado": "sin_genero"
     },
     {
      "artista": "clinic",
@@ -588,7 +665,8 @@
       "wildinstreets"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-30)"
     },
     {
      "artista": "nickelback",
@@ -598,7 +676,8 @@
       "everythingundersun"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-30)"
     },
     {
      "artista": "2nd grade",
@@ -608,7 +687,8 @@
       "girlsboys"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-30)"
     },
     {
      "artista": "moses boyd",
@@ -618,7 +698,8 @@
       "songsforsinners"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-30)"
     },
     {
      "artista": "ministry",
@@ -628,7 +709,8 @@
       "hatetogotakeoutordelivery"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-30)"
     },
     {
      "artista": "miguel atwood ferguson",
@@ -638,8 +720,17 @@
       "anantaspiritofcoltrane"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: ambient, classical, contemporary jazz)"
+     "generos": [
+      "ambient",
+      "classical",
+      "contemporary jazz",
+      "electronic",
+      "hip hop",
+      "jazz",
+      "new age",
+      "pop"
+     ],
+     "resultado": "fuera_de_genero"
     },
     {
      "artista": "andy stott",
@@ -649,7 +740,8 @@
       "lateloop"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-30)"
     },
     {
      "artista": "sampa the great",
@@ -659,7 +751,8 @@
       "nuzamrock"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-30)"
     },
     {
      "artista": "the big moon",
@@ -669,7 +762,8 @@
       "forever"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-30)"
     },
     {
      "artista": "queens of the stone age",
@@ -679,7 +773,8 @@
       "perfecth"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-30)"
     },
     {
      "artista": "sam burton",
@@ -689,7 +784,8 @@
       "fairweatherfriend"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "generos": [],
+     "resultado": "sin_genero"
     },
     {
      "artista": "radio free alice",
@@ -699,7 +795,8 @@
       "whatsinbetween"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "generos": [],
+     "resultado": "sin_genero"
     },
     {
      "artista": "exre",
@@ -709,27 +806,8 @@
       "saveas"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "piss",
-     "titulo": "you made me skin on linen",
-     "clave": [
-      "piss",
-      "youmademeskinonlinen"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "rip magic",
-     "titulo": "123",
-     "clave": [
-      "ripmagic",
-      "123"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-30)"
     },
     {
      "artista": "kali malone",
@@ -739,7 +817,30 @@
       "burningsong"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-30)"
+    },
+    {
+     "artista": "piss",
+     "titulo": "you made me skin on linen",
+     "clave": [
+      "piss",
+      "youmademeskinonlinen"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-30)"
+    },
+    {
+     "artista": "rip magic",
+     "titulo": "123",
+     "clave": [
+      "ripmagic",
+      "123"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-30)"
     },
     {
      "artista": "amy winehouse",
@@ -759,7 +860,8 @@
       "gentlinghorseatwaltwhitmanmall"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-23)"
     },
     {
      "artista": "manic street preachers",
@@ -769,7 +871,8 @@
       "holybiblelive"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-23)"
     },
     {
      "artista": "shovel dance collective",
@@ -779,7 +882,12 @@
       "everythinginreadiness"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "generos": [
+      "folk",
+      "avant-folk",
+      "progressive folk"
+     ],
+     "resultado": "perdido"
     },
     {
      "artista": "james brandon lewis",
@@ -790,7 +898,7 @@
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
      "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: avant-garde jazz, contemporary jazz, jazz)"
+     "motivo": "fuera de la ventana (salió el 2026-10-23)"
     },
     {
      "artista": "dis fig",
@@ -800,7 +908,11 @@
       "whattomakeofthesemortalhands"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "generos": [
+      "death industrial",
+      "post-industrial"
+     ],
+     "resultado": "perdido"
     },
     {
      "artista": "orchestra baobab",
@@ -811,7 +923,7 @@
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
      "resultado": "descartado",
-     "motivo": "otro género (según la descripción de la fuente)"
+     "motivo": "fuera de la ventana (salió el 2026-10-23)"
     },
     {
      "artista": "michael kiwanuka",
@@ -821,7 +933,8 @@
       "fudge"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-23)"
     },
     {
      "artista": "shabazz palaces",
@@ -831,7 +944,8 @@
       "itsastylesport"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-23)"
     },
     {
      "artista": "jeffrey silverstein",
@@ -841,7 +955,8 @@
       "doggone"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "generos": [],
+     "resultado": "sin_genero"
     },
     {
      "artista": "fenne lily",
@@ -851,7 +966,8 @@
       "winwin"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-23)"
     },
     {
      "artista": "the olivia tremor control",
@@ -861,7 +977,8 @@
       "sameplace"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-23)"
     },
     {
      "artista": "anderson paak cordae",
@@ -871,7 +988,8 @@
       "heavyiscrown"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-23)"
     },
     {
      "artista": "tony iommi",
@@ -882,7 +1000,7 @@
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
      "resultado": "descartado",
-     "motivo": "fuera de la ventana (2026-10-23)"
+     "motivo": "fuera de la ventana (salió el 2026-10-23)"
     },
     {
      "artista": "ella thompson",
@@ -892,8 +1010,11 @@
       "triumphsadness"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "descartado",
-     "motivo": "otro género (según la descripción de la fuente)"
+     "generos": [
+      "r&b",
+      "soul"
+     ],
+     "resultado": "perdido"
     },
     {
      "artista": "june mcdoom",
@@ -903,7 +1024,8 @@
       "followlight"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "generos": [],
+     "resultado": "sin_genero"
     },
     {
      "artista": "richard thompson",
@@ -913,7 +1035,8 @@
       "hippiesthugsheroes"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-16)"
     },
     {
      "artista": "charlie parr",
@@ -923,7 +1046,8 @@
       "roominghouse"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "generos": [],
+     "resultado": "sin_genero"
     },
     {
      "artista": "rachel chinouriri",
@@ -933,7 +1057,8 @@
       "ithinkispoketoosoon"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-16)"
     },
     {
      "artista": "flora hibberd",
@@ -943,7 +1068,14 @@
       "mammoth"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "generos": [
+      "chamber pop",
+      "folk",
+      "indie folk",
+      "indie pop",
+      "indie rock"
+     ],
+     "resultado": "perdido"
     },
     {
      "artista": "fontaines dc",
@@ -953,17 +1085,8 @@
       "dopaminechamber"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "dummy",
-     "titulo": "do you love the color of the sky",
-     "clave": [
-      "dummy",
-      "doyoulovecolorofsky"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-16)"
     },
     {
      "artista": " at",
@@ -973,7 +1096,19 @@
       "autosmile"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "generos": [],
+     "resultado": "sin_genero"
+    },
+    {
+     "artista": "dummy",
+     "titulo": "do you love the color of the sky",
+     "clave": [
+      "dummy",
+      "doyoulovecolorofsky"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-16)"
     },
     {
      "artista": "bodega",
@@ -983,7 +1118,8 @@
       "allinsideaquarium"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-09)"
     },
     {
      "artista": "jamie t",
@@ -993,7 +1129,8 @@
       "ghosts100daysofmorning"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-09)"
     },
     {
      "artista": "the tallest man on earth",
@@ -1003,7 +1140,8 @@
       "justbeyondendlessmountain"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-09)"
     },
     {
      "artista": "sheryl crow",
@@ -1013,7 +1151,8 @@
       "pickyouup"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-09)"
     },
     {
      "artista": "death valley girls",
@@ -1023,7 +1162,8 @@
       "welcometoearth"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-09)"
     },
     {
      "artista": "imperial teen",
@@ -1033,57 +1173,8 @@
       "alloveryou"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=2",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "jeremiah chiu",
-     "titulo": "edge conditions",
-     "clave": [
-      "jeremiahchiu",
-      "edgeconditions"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "pet shop boys",
-     "titulo": "a man from the future",
-     "clave": [
-      "petshopboys",
-      "manfromfuture"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "jess williamson",
-     "titulo": "a mile south of heaven",
-     "clave": [
-      "jesswilliamson",
-      "milesouthofheaven"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "more eaze",
-     "titulo": "valley and structure",
-     "clave": [
-      "moreeaze",
-      "valleystructure"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "haai",
-     "titulo": "digitise",
-     "clave": [
-      "haai",
-      "digitise"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-09)"
     },
     {
      "artista": "dawn richard",
@@ -1093,37 +1184,30 @@
       "creoleculture"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-09)"
     },
     {
-     "artista": "teenage fanclub",
-     "titulo": "do not dare to dream",
+     "artista": "haai",
+     "titulo": "digitise",
      "clave": [
-      "teenagefanclub",
-      "donotdaretodream"
+      "haai",
+      "digitise"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-09)"
     },
     {
-     "artista": "remi wolf",
-     "titulo": "mud",
+     "artista": "pet shop boys",
+     "titulo": "a man from the future",
      "clave": [
-      "remiwolf",
-      "mud"
+      "petshopboys",
+      "manfromfuture"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "troye sivan",
-     "titulo": "shes the best",
-     "clave": [
-      "troyesivan",
-      "shesbest"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-09)"
     },
     {
      "artista": "cameron winter",
@@ -1133,47 +1217,30 @@
       "liveatcarnegiehall"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-09)"
     },
     {
-     "artista": "meshell ndegeocello",
-     "titulo": "synonym",
+     "artista": "troye sivan",
+     "titulo": "shes the best",
      "clave": [
-      "meshellndegeocello",
-      "synonym"
+      "troyesivan",
+      "shesbest"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-09)"
     },
     {
-     "artista": "wynonna",
-     "titulo": "the hard truth",
+     "artista": "remi wolf",
+     "titulo": "mud",
      "clave": [
-      "wynonna",
-      "hardtruth"
+      "remiwolf",
+      "mud"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "victoria monet",
-     "titulo": "frequency of love",
-     "clave": [
-      "victoriamonet",
-      "frequencyoflove"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "helen",
-     "titulo": "lindas head",
-     "clave": [
-      "helen",
-      "lindashead"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-09)"
     },
     {
      "artista": "kaitlyn aurelia smith",
@@ -1183,47 +1250,61 @@
       "ruinitsnotjustmusic"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-02)"
     },
     {
-     "artista": "miranda lambert",
-     "titulo": "crisco",
+     "artista": "victoria monet",
+     "titulo": "frequency of love",
      "clave": [
-      "mirandalambert",
-      "crisco"
+      "victoriamonet",
+      "frequencyoflove"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-02)"
     },
     {
-     "artista": "the beatles",
-     "titulo": "rubber soul special edition super deluxe box set",
+     "artista": "wynonna",
+     "titulo": "the hard truth",
      "clave": [
-      "beatles",
-      "rubbersoulspecialeditionsuperdeluxeboxset"
+      "wynonna",
+      "hardtruth"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "no_es_nuevo"
+     "generos": [
+      "country",
+      "contemporary country",
+      "country pop"
+     ],
+     "resultado": "perdido"
     },
     {
-     "artista": "vanishing twin",
-     "titulo": "archives",
+     "artista": "drink the sea",
+     "titulo": "drink the sea iii",
      "clave": [
-      "vanishingtwin",
-      "archives"
+      "drinksea",
+      "drinkseaiii"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "generos": [],
+     "resultado": "sin_genero"
     },
     {
-     "artista": "fat dog",
-     "titulo": "cancel me im tired",
+     "artista": "jon hassell",
+     "titulo": "music is invisible pentimento volume three",
      "clave": [
-      "fatdog",
-      "cancelmeimtired"
+      "jonhassell",
+      "musicisinvisiblepentimentovolumethree"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "generos": [
+      "acid jazz",
+      "ambient",
+      "jazz",
+      "tribal ambient"
+     ],
+     "resultado": "fuera_de_genero"
     },
     {
      "artista": "susanne sundfor",
@@ -1246,6 +1327,27 @@
      "resultado": "perdido"
     },
     {
+     "artista": "fat dog",
+     "titulo": "cancel me im tired",
+     "clave": [
+      "fatdog",
+      "cancelmeimtired"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-02)"
+    },
+    {
+     "artista": "helen",
+     "titulo": "lindas head",
+     "clave": [
+      "helen",
+      "lindashead"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "sin_comprobar"
+    },
+    {
      "artista": "johnny marr",
      "titulo": "the age of everything",
      "clave": [
@@ -1253,29 +1355,51 @@
       "ageofeverything"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-02)"
     },
     {
-     "artista": "jon hassell",
-     "titulo": "music is invisible pentimento volume three",
+     "artista": "miranda lambert",
+     "titulo": "crisco",
      "clave": [
-      "jonhassell",
-      "musicisinvisiblepentimentovolumethree"
+      "mirandalambert",
+      "crisco"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
      "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: acid jazz, ambient, jazz)"
+     "motivo": "fuera de la ventana (salió el 2026-10-02)"
     },
     {
-     "artista": "drink the sea",
-     "titulo": "drink the sea iii",
+     "artista": "vanishing twin",
+     "titulo": "archives",
      "clave": [
-      "drinksea",
-      "drinkseaiii"
+      "vanishingtwin",
+      "archives"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
      "resultado": "descartado",
-     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+     "motivo": "fuera de la ventana (salió el 2026-10-02)"
+    },
+    {
+     "artista": "meshell ndegeocello",
+     "titulo": "synonym",
+     "clave": [
+      "meshellndegeocello",
+      "synonym"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-02)"
+    },
+    {
+     "artista": "the beatles",
+     "titulo": "rubber soul special edition super deluxe box set",
+     "clave": [
+      "beatles",
+      "rubbersoulspecialeditionsuperdeluxeboxset"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "no_es_nuevo"
     },
     {
      "artista": "greg freeman",
@@ -1285,7 +1409,8 @@
       "allsetbone"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-02)"
     },
     {
      "artista": "wishy",
@@ -1295,85 +1420,8 @@
       "naturespill"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "faust",
-     "titulo": "moi",
-     "clave": [
-      "faust",
-      "moi"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "generos": [
-      "krautrock",
-      "experimental rock",
-      "progressive rock",
-      "drone",
-      "electronic",
-      "sound collage"
-     ],
-     "resultado": "perdido"
-    },
-    {
-     "artista": "blondshell",
-     "titulo": "violins",
-     "clave": [
-      "blondshell",
-      "violins"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "penelope isles",
-     "titulo": "3",
-     "clave": [
-      "penelopeisles",
-      "3"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "space afrika",
-     "titulo": "quiet storm",
-     "clave": [
-      "spaceafrika",
-      "quietstorm"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "protomartyr",
-     "titulo": "hotel usona",
-     "clave": [
-      "protomartyr",
-      "hotelusona"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "m83",
-     "titulo": "i wrote you a letter",
-     "clave": [
-      "m83",
-      "iwroteyoualetter"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "can",
-     "titulo": "live in arles 1975",
-     "clave": [
-      "can",
-      "liveinarles1975"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-10-02)"
     },
     {
      "artista": "peter hammill",
@@ -1383,7 +1431,63 @@
       "tearsintime"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-25)"
+    },
+    {
+     "artista": "oren ambarchi",
+     "titulo": "cooked",
+     "clave": [
+      "orenambarchi",
+      "cooked"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-25)"
+    },
+    {
+     "artista": "leon bridges",
+     "titulo": "happiness anytime",
+     "clave": [
+      "leonbridges",
+      "happinessanytime"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-25)"
+    },
+    {
+     "artista": "tom morello",
+     "titulo": "everyone gets everything they want",
+     "clave": [
+      "tommorello",
+      "everyonegetseverythingtheywant"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-25)"
+    },
+    {
+     "artista": "m83",
+     "titulo": "i wrote you a letter",
+     "clave": [
+      "m83",
+      "iwroteyoualetter"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-25)"
+    },
+    {
+     "artista": "tinashe",
+     "titulo": "popstar",
+     "clave": [
+      "tinashe",
+      "popstar"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-25)"
     },
     {
      "artista": "gilla band",
@@ -1393,7 +1497,8 @@
       "pugnello"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-25)"
     },
     {
      "artista": "the yummy fur",
@@ -1403,7 +1508,8 @@
       "everybodytalksaboutweather"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-25)"
     },
     {
      "artista": "joy division",
@@ -1426,44 +1532,14 @@
      "resultado": "no_es_nuevo"
     },
     {
-     "artista": "julia jacklin",
-     "titulo": "the gem",
+     "artista": "faust",
+     "titulo": "moi",
      "clave": [
-      "juliajacklin",
-      "gem"
+      "faust",
+      "moi"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "adult dvd",
-     "titulo": "adult dvd",
-     "clave": [
-      "adultdvd",
-      "adultdvd"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "tra phaidin",
-     "titulo": "clochs clai",
-     "clave": [
-      "traphaidin",
-      "clochsclai"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "oren ambarchi",
-     "titulo": "cooked",
-     "clave": [
-      "orenambarchi",
-      "cooked"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "godflesh",
@@ -1473,27 +1549,18 @@
       "decay"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-25)"
     },
     {
-     "artista": "tom morello",
-     "titulo": "everyone gets everything they want",
+     "artista": "tra phaidin",
+     "titulo": "clochs clai",
      "clave": [
-      "tommorello",
-      "everyonegetseverythingtheywant"
+      "traphaidin",
+      "clochsclai"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "tinashe",
-     "titulo": "popstar",
-     "clave": [
-      "tinashe",
-      "popstar"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "gurriers",
@@ -1503,17 +1570,83 @@
       "nobodyscomingtosaveyou"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "sin_comprobar"
     },
     {
-     "artista": "leon bridges",
-     "titulo": "happiness anytime",
+     "artista": "blondshell",
+     "titulo": "violins",
      "clave": [
-      "leonbridges",
-      "happinessanytime"
+      "blondshell",
+      "violins"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-25)"
+    },
+    {
+     "artista": "julia jacklin",
+     "titulo": "the gem",
+     "clave": [
+      "juliajacklin",
+      "gem"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-25)"
+    },
+    {
+     "artista": "penelope isles",
+     "titulo": "3",
+     "clave": [
+      "penelopeisles",
+      "3"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "sin_comprobar"
+    },
+    {
+     "artista": "adult dvd",
+     "titulo": "adult dvd",
+     "clave": [
+      "adultdvd",
+      "adultdvd"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-25)"
+    },
+    {
+     "artista": "space afrika",
+     "titulo": "quiet storm",
+     "clave": [
+      "spaceafrika",
+      "quietstorm"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-25)"
+    },
+    {
+     "artista": "protomartyr",
+     "titulo": "hotel usona",
+     "clave": [
+      "protomartyr",
+      "hotelusona"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-25)"
+    },
+    {
+     "artista": "can",
+     "titulo": "live in arles 1975",
+     "clave": [
+      "can",
+      "liveinarles1975"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-25)"
     },
     {
      "artista": "hermanos gutierrez",
@@ -1524,47 +1657,49 @@
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
      "resultado": "descartado",
-     "motivo": "idioma spa"
+     "motivo": "fuera de la ventana (salió el 2026-09-25)"
     },
     {
-     "artista": "beck",
-     "titulo": "ride lonesome",
+     "artista": "son lux",
+     "titulo": "out into",
      "clave": [
-      "beck",
-      "ridelonesome"
-     ],
-     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
-    },
-    {
-     "artista": "miley",
-     "titulo": "bass persuades",
-     "clave": [
-      "miley",
-      "basspersuades"
+      "sonlux",
+      "outinto"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
      "resultado": "descartado",
-     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+     "motivo": "fuera de la ventana (salió el 2026-09-18)"
     },
     {
-     "artista": "beabadoobee",
-     "titulo": "pylon",
+     "artista": "boy harsher",
+     "titulo": "get mean",
      "clave": [
-      "beabadoobee",
-      "pylon"
+      "boyharsher",
+      "getmean"
      ],
      "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-11)"
+    },
+    {
+     "artista": "lizzy mcalpine",
+     "titulo": "angel",
+     "clave": [
+      "lizzymcalpine",
+      "angel"
+     ],
+     "url": "https://www.metacritic.com/browse/music/all/all/current-year/new/?page=3",
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (salió el 2026-09-18)"
     }
    ],
    "resumen": {
-    "sin_genero": 2,
-    "descartado": 15,
-    "en_web": 122,
+    "sin_genero": 13,
+    "descartado": 103,
     "no_es_nuevo": 9,
-    "fuera_de_genero": 1,
-    "perdido": 2
+    "perdido": 12,
+    "fuera_de_genero": 5,
+    "sin_comprobar": 5
    }
   },
   "listenbrainz": {
@@ -1579,10 +1714,7 @@
       "subnautica2tartrekoriginalgamesoundtrack"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "chiptune"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Nocmar",
@@ -1592,7 +1724,8 @@
       "somnium"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-11-28)"
     },
     {
      "artista": "Sir Pathétik",
@@ -1602,10 +1735,7 @@
       "entrelesuccesdeuxhiverspisunecaissedebiere"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "hip hop"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "The Moo.d",
@@ -1615,7 +1745,8 @@
       "mood"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-11-28)"
     },
     {
      "artista": "time theft",
@@ -1625,7 +1756,8 @@
       "quietvacation"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-11-28)"
     },
     {
      "artista": "Wolfgang Amadeus Mozart; Lili Kraus, Walter Gieseking, Vlado Perlemuter, Wilhelm Backhaus",
@@ -1646,7 +1778,8 @@
       "borrius1"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-11-29)"
     },
     {
      "artista": "Framewerk",
@@ -1656,12 +1789,7 @@
       "framewerkultimatevocalselection"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "breaks",
-      "deep house",
-      "progressive house"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Horizon Resonances",
@@ -1671,8 +1799,7 @@
       "softsignalvalley"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "James Kennedy and The Underdogs",
@@ -1682,7 +1809,8 @@
       "rebel"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-11-30)"
     },
     {
      "artista": "Tarng",
@@ -1692,7 +1820,8 @@
       "outpost"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-11-30)"
     },
     {
      "artista": "The Official Laz",
@@ -1703,7 +1832,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "tipo excluido: Soundtrack"
+     "motivo": "fuera de la ventana (2026-11-30)"
     },
     {
      "artista": "Atrium Carceri",
@@ -1713,7 +1842,8 @@
       "somnarch"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-01)"
     },
     {
      "artista": "Borders Down",
@@ -1723,7 +1853,8 @@
       "futurelessiswritten"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-01)"
     },
     {
      "artista": "Buddy DML",
@@ -1734,7 +1865,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "tipo excluido: Soundtrack"
+     "motivo": "fuera de la ventana (2026-12-01)"
     },
     {
      "artista": "Buddy DML",
@@ -1745,7 +1876,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "tipo excluido: Soundtrack"
+     "motivo": "fuera de la ventana (2026-12-01)"
     },
     {
      "artista": "Deciduous Forest",
@@ -1755,7 +1886,8 @@
       "hymnsoftime"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-01)"
     },
     {
      "artista": "dj dwonh",
@@ -1765,12 +1897,7 @@
       "laur1beattape34"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "hip hop",
-      "instrumental hip hop",
-      "turntablism"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Henrik Oja & Frida Johansson",
@@ -1780,8 +1907,7 @@
       "helaofmicemagicoriginalgamesoundtrack"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Jogging House",
@@ -1803,7 +1929,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+     "motivo": "fuera de la ventana (2026-12-01)"
     },
     {
      "artista": "Lux Klein",
@@ -1813,11 +1939,7 @@
       "popcrush"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "electronic",
-      "pop"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Olas Perdidas",
@@ -1827,8 +1949,7 @@
       "almaoeste"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Old Nick",
@@ -1849,8 +1970,7 @@
       "souffle"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "saken",
@@ -1861,7 +1981,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "tipo excluido: Compilation"
+     "motivo": "fuera de la ventana (2026-12-01)"
     },
     {
      "artista": "Sanny PS",
@@ -1871,10 +1991,8 @@
       "resonansi"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "indie pop"
-     ],
-     "resultado": "perdido"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-01)"
     },
     {
      "artista": "Starbreaker",
@@ -1885,7 +2003,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "reedición o formato especial (según la fuente)"
+     "motivo": "fuera de la ventana (2026-12-01)"
     },
     {
      "artista": "Super Piano 64",
@@ -1906,7 +2024,8 @@
       "incandlelight"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-01)"
     },
     {
      "artista": "Cloaked何Wanderer",
@@ -1916,7 +2035,8 @@
       "epiphany"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-02)"
     },
     {
      "artista": "Kodeseven",
@@ -1926,7 +2046,8 @@
       "hyperk"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-02)"
     },
     {
      "artista": "rum 8",
@@ -1936,7 +2057,8 @@
       "dundrandedeliriumvol3"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-02)"
     },
     {
      "artista": "Salt Divination",
@@ -1946,7 +2068,8 @@
       "deadconstellationsreflectinginblackoceans"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-02)"
     },
     {
      "artista": "w u s o 命",
@@ -1956,7 +2079,8 @@
       "hundreddays"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-02)"
     },
     {
      "artista": "At First Light",
@@ -1966,7 +2090,8 @@
       "subalternobsequy"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-03)"
     },
     {
      "artista": "Carro del Sole",
@@ -1977,7 +2102,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "idioma ita"
+     "motivo": "fuera de la ventana (2026-12-03)"
     },
     {
      "artista": "Code Kunst",
@@ -1987,10 +2112,7 @@
       "prankstar"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "pop rap"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Codename",
@@ -2000,7 +2122,8 @@
       "necromancer"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-03)"
     },
     {
      "artista": "El JAF",
@@ -2010,11 +2133,7 @@
       "un12citopalacarne"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "banda sinaloense",
-      "regional mexicano"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Giovanni Scorpio",
@@ -2024,7 +2143,8 @@
       "christmasforcretins"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-03)"
     },
     {
      "artista": "PARISISHESH",
@@ -2045,11 +2165,7 @@
       "inpausa"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "ambient",
-      "drone"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Pradziad",
@@ -2059,8 +2175,7 @@
       "muzykapradziada"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Rafael Anton Irisarri",
@@ -2071,7 +2186,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+     "motivo": "fuera de la ventana (2026-12-03)"
     },
     {
      "artista": "Adam Majdecki‐Janicki",
@@ -2081,7 +2196,8 @@
       "schematymusicfortapessynthesizer"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "Alicia Cordisco",
@@ -2091,7 +2207,8 @@
       "systemwontsaveyoufromsystem"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "Andrew Cyrille, Billy Hart, Bill Stewart & Nasheet Waits",
@@ -2101,12 +2218,7 @@
       "drumstories"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "jazz",
-      "avant-garde jazz",
-      "free jazz"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Auralayer",
@@ -2116,7 +2228,8 @@
       "intoauralair"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "BLAZE DOGS",
@@ -2127,7 +2240,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "idioma pol"
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "Braxton Knight",
@@ -2137,8 +2250,7 @@
       "vividknightmares"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Caleb R.K. Williams",
@@ -2148,8 +2260,7 @@
       "newdarkestdays"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Desmond Cheese",
@@ -2159,7 +2270,8 @@
       "sensations"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "DΛRKNΣSS",
@@ -2169,7 +2281,8 @@
       "blindobedience"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "Fléau Dicaprio",
@@ -2179,10 +2292,7 @@
       "epicure"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "hip hop"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "French 79",
@@ -2214,7 +2324,8 @@
       "threebushelbagfulslivefromgrandjunction"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "Holly Frost",
@@ -2224,8 +2335,7 @@
       "chansonsdelacote"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Humanfobia",
@@ -2236,7 +2346,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "idioma jpn"
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "Jayface",
@@ -2246,15 +2356,7 @@
       "beyondlightalbum"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "dance",
-      "edm",
-      "electronic",
-      "house",
-      "techno",
-      "trance"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "kita kouhei",
@@ -2264,8 +2366,7 @@
       "tinysketchbookx"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "La Rumeur & Chilly Gonzales",
@@ -2275,13 +2376,7 @@
       "vousallezadorer"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "hip hop",
-      "conscious hip hop",
-      "hardcore hip hop",
-      "political hip hop"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "LOTD",
@@ -2291,8 +2386,7 @@
       "hrdwrejungle"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "LSZ",
@@ -2302,8 +2396,7 @@
       "barycentricdrift"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "descartado",
-     "motivo": "otro género (según la descripción de la fuente)"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "LSZ",
@@ -2313,8 +2406,7 @@
       "berryessaspillway"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "descartado",
-     "motivo": "otro género (según la descripción de la fuente)"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "LSZ",
@@ -2324,7 +2416,8 @@
       "hyperbarriers"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "Macroblank",
@@ -2334,7 +2427,8 @@
       ""
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "Mael",
@@ -2344,7 +2438,8 @@
       "alteredheads"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "Mark Lee",
@@ -2354,12 +2449,7 @@
       "windmill"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "k-pop",
-      "hip hop",
-      "pop"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Melchior Sultana",
@@ -2369,8 +2459,7 @@
       "loyaltyoverrelevance"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Milieu",
@@ -2380,11 +2469,7 @@
       "collectedplanx"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "ambient",
-      "downtempo"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Morphine",
@@ -2394,7 +2479,8 @@
       "cocoon"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "no es nuevo: MusicBrainz lo fecha el 2026-12-04"
     },
     {
      "artista": "Mr. Hare",
@@ -2404,7 +2490,8 @@
       "simplestoryofagreatepicofgrandpa"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "Nadja",
@@ -2415,7 +2502,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "alfabeto no latino (no es un disco en inglés)"
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "NYX × Isobel Anderson",
@@ -2425,8 +2512,7 @@
       "firstbreath"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "OSCOB",
@@ -2437,7 +2523,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: _add named after)"
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "Patrik Andrén & Johan Söderqvist",
@@ -2447,8 +2533,7 @@
       "frozentrailarcraidersoriginalvideogamesoundtrack"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "pty",
@@ -2458,8 +2543,7 @@
       "singtocold"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "RINGGO",
@@ -2469,8 +2553,7 @@
       "alterna"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Sad Moses",
@@ -2480,11 +2563,7 @@
       "solongsuckersdying"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "ambient",
-      "dark ambient"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Secret Meadow",
@@ -2494,7 +2573,8 @@
       "deathinpink"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "silk",
@@ -2504,7 +2584,8 @@
       "hummingbirdheart"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "Slava Zima",
@@ -2514,7 +2595,8 @@
       "smiarotny"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "Sonologyst",
@@ -2524,8 +2606,7 @@
       "deepsea"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "descartado",
-     "motivo": "otro género (según la descripción de la fuente)"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "twinsmatic",
@@ -2535,10 +2616,7 @@
       "atlas2"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "instrumental hip hop"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "U.S. Christmas",
@@ -2548,7 +2626,8 @@
       "darknarrow"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "Vonn Zandus",
@@ -2558,7 +2637,8 @@
       "origen"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "WBBL",
@@ -2568,8 +2648,7 @@
       "wbblshotbitsvol8"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "descartado",
-     "motivo": "otro género (según la descripción de la fuente)"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Whitey Morgan and the 78’s",
@@ -2579,7 +2658,8 @@
       "hellonhighway"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-04)"
     },
     {
      "artista": "Звёздный Храм",
@@ -2589,8 +2669,7 @@
       ""
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "descartado",
-     "motivo": "alfabeto no latino (no es un disco en inglés)"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Karelio",
@@ -2600,7 +2679,8 @@
       ""
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-05)"
     },
     {
      "artista": "Alika Amara",
@@ -2610,7 +2690,8 @@
       "nextchapter"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-06)"
     },
     {
      "artista": "Maudie",
@@ -2621,7 +2702,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "idioma zho"
+     "motivo": "fuera de la ventana (2026-12-06)"
     },
     {
      "artista": "Noufuture",
@@ -2631,7 +2712,8 @@
       "weird"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-06)"
     },
     {
      "artista": "倖田來未",
@@ -2641,8 +2723,7 @@
       "walkofmylive"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "AR8",
@@ -2652,14 +2733,7 @@
       "ar8bleedinglandscape"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "darkstep",
-      "drumfunk",
-      "electronic",
-      "neurofunk",
-      "techstep"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Bryan Adams",
@@ -2669,7 +2743,8 @@
       "greatbigholidayjam26"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-07)"
     },
     {
      "artista": "HoKø, Thaehan",
@@ -2679,7 +2754,8 @@
       "fadingsoul"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-07)"
     },
     {
      "artista": "Male Alchemy",
@@ -2690,7 +2766,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: barber beats, barber beats)"
+     "motivo": "fuera de la ventana (2026-12-07)"
     },
     {
      "artista": "Nils Frahm",
@@ -2723,7 +2799,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "tipo excluido: Compilation"
+     "motivo": "fuera de la ventana (2026-12-07)"
     },
     {
      "artista": "takumi",
@@ -2733,8 +2809,7 @@
       "probablecause"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "ネ オ ン Machine.",
@@ -2745,7 +2820,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "alfabeto no latino (no es un disco en inglés)"
+     "motivo": "fuera de la ventana (2026-12-07)"
     },
     {
      "artista": "DEL-kun",
@@ -2755,8 +2830,7 @@
       "echolumen"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Dread Velvet",
@@ -2766,7 +2840,8 @@
       "parasite"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-08)"
     },
     {
      "artista": "Maudie",
@@ -2776,7 +2851,8 @@
       "mantisitnam"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-08)"
     },
     {
      "artista": "Polygonia",
@@ -2786,15 +2862,7 @@
       "fragmentsdarkmatter"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "electronic",
-      "ambient",
-      "downtempo",
-      "dub techno",
-      "idm",
-      "minimal techno"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "EE7A",
@@ -2804,8 +2872,7 @@
       "cascadecode"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "EridKel",
@@ -2815,7 +2882,8 @@
       "veredicto"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-09)"
     },
     {
      "artista": "Giovanni Scorpio",
@@ -2825,7 +2893,8 @@
       "whateveriamondisplay"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-09)"
     },
     {
      "artista": "kanalizirana poruka",
@@ -2836,7 +2905,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "idioma hrv"
+     "motivo": "fuera de la ventana (2026-12-09)"
     },
     {
      "artista": "known artiste & УВБ-76",
@@ -2846,7 +2915,8 @@
       ""
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-09)"
     },
     {
      "artista": "MeeM",
@@ -2856,7 +2926,8 @@
       "lemiroirdelame"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-09)"
     },
     {
      "artista": "Timm Gransier",
@@ -2867,7 +2938,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "idioma deu"
+     "motivo": "fuera de la ventana (2026-12-09)"
     },
     {
      "artista": "WadeLen",
@@ -2878,7 +2949,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "tipo excluido: Compilation"
+     "motivo": "fuera de la ventana (2026-12-09)"
     },
     {
      "artista": "Wings of Desire",
@@ -2888,7 +2959,8 @@
       "standstilllikehummingbird"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-09)"
     },
     {
      "artista": "Alpha Wann",
@@ -2898,12 +2970,7 @@
       "dupainetdesjeux"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "hip hop",
-      "conscious hip hop",
-      "east coast hip hop"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Patrick Martin",
@@ -2913,7 +2980,8 @@
       "gonestillwithme"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-10)"
     },
     {
      "artista": "Remmy Valenzuela",
@@ -2923,12 +2991,7 @@
       "xvanostour"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "corrido",
-      "narcocorrido",
-      "regional mexicano"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "saken",
@@ -2939,7 +3002,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "alfabeto no latino (no es un disco en inglés)"
+     "motivo": "fuera de la ventana (2026-12-10)"
     },
     {
      "artista": "Sans Pression",
@@ -2949,10 +3012,7 @@
       "pointedefleche"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "hip hop"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Wonter",
@@ -2963,7 +3023,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "tipo excluido: Remix"
+     "motivo": "fuera de la ventana (2026-12-10)"
     },
     {
      "artista": "Alan Silvestri",
@@ -2983,7 +3043,8 @@
       "addictedtoanykindofrot"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-11)"
     },
     {
      "artista": "Book of Wyrms",
@@ -2993,7 +3054,8 @@
       "megacelestial"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-11)"
     },
     {
      "artista": "Code Eternal",
@@ -3003,7 +3065,8 @@
       "unframed"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-11)"
     },
     {
      "artista": "Cognition Delay",
@@ -3014,7 +3077,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
+     "motivo": "fuera de la ventana (2026-12-11)"
     },
     {
      "artista": "Cowboy Troy",
@@ -3024,11 +3087,7 @@
       "enjoyloiter"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "country rap",
-      "hip hop"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Deep Gnome",
@@ -3038,7 +3097,8 @@
       "svirfneblin"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-11)"
     },
     {
      "artista": "Dreamer",
@@ -3048,7 +3108,8 @@
       "autogenesis"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-11)"
     },
     {
      "artista": "Eduardo Gudin / Mônica Salmaso / Roberta Oliveira",
@@ -3058,12 +3119,7 @@
       "sacodeapoeira100anosdepaulovanzolini"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "choro",
-      "mpb",
-      "samba"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Egdon Heath",
@@ -3073,7 +3129,8 @@
       "springpastalive"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-11)"
     },
     {
      "artista": "Gazzara",
@@ -3084,7 +3141,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: acid jazz, acid jazz)"
+     "motivo": "fuera de la ventana (2026-12-11)"
     },
     {
      "artista": "Helve",
@@ -3094,7 +3151,8 @@
       "withinearth"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-11)"
     },
     {
      "artista": "Leavers",
@@ -3104,7 +3162,8 @@
       "cherries"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-11)"
     },
     {
      "artista": "Louf",
@@ -3114,8 +3173,7 @@
       "lifelong"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "MiyaGi",
@@ -3125,8 +3183,7 @@
       "suspense"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Pink Floyd",
@@ -3136,7 +3193,8 @@
       "livefrommemorialcoliseumportlandormay121977"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-11)"
     },
     {
      "artista": "Red Boiling Springs",
@@ -3146,7 +3204,8 @@
       "stenosis"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-11)"
     },
     {
      "artista": "Tomasz Bednarczyk",
@@ -3156,8 +3215,7 @@
       "ambient2"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Two Minute Hate",
@@ -3167,8 +3225,8 @@
       "stainsregrets"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-11)"
     },
     {
      "artista": "Void Sector Zero",
@@ -3178,7 +3236,8 @@
       "deadspaceenigma"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "fuera de la ventana (2026-12-11)"
     },
     {
      "artista": "Выблеванные сфинктеры волосатых гусениц",
@@ -3189,7 +3248,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "alfabeto no latino (no es un disco en inglés)"
+     "motivo": "fuera de la ventana (2026-12-11)"
     },
     {
      "artista": "Arcangel Legrand - Brotherswagg",
@@ -3200,7 +3259,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "idioma hat"
+     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
     },
     {
      "artista": "Desi Slava",
@@ -3210,8 +3269,7 @@
       ""
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Romance",
@@ -3221,11 +3279,7 @@
       "alliwantforchristmasisyou"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "ambient",
-      "modern classical"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Superdou",
@@ -3235,11 +3289,7 @@
       "onemorelawnchristmasradio"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "ai",
-      "artificial inteligence"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "BACKWHEN",
@@ -3270,8 +3320,7 @@
       "lasvegasgrimreaper"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "descartado",
-     "motivo": "tipo excluido: Mixtape/Street"
+     "resultado": "en_web"
     },
     {
      "artista": "Mysteriously Unknown",
@@ -3281,8 +3330,7 @@
       "toallgirls"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "en_web"
     },
     {
      "artista": "Özel Türkbaş Orkestrası",
@@ -3292,8 +3340,7 @@
       "allaturca1975turkishstyle"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "descartado",
-     "motivo": "idioma tur"
+     "resultado": "en_web"
     },
     {
      "artista": "Van House 現実",
@@ -3314,8 +3361,7 @@
       ""
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Kristof Bathory",
@@ -3325,8 +3371,7 @@
       "neonruins"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Lil Chainz & Akashi Cruz",
@@ -3336,8 +3381,7 @@
       "debiloide2"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Matoy",
@@ -3347,12 +3391,7 @@
       "breakdoors"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "disco",
-      "funk",
-      "jazz-funk"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Matthew Chalmers",
@@ -3362,14 +3401,7 @@
       "warframetauofficialsoundtrack"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "canada",
-      "soundtrack",
-      "vgm",
-      "video game music",
-      "warframe"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Šventinis bankuchenas",
@@ -3379,8 +3411,7 @@
       "paprastaszmogausgyvenimas"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "TheAdelaidean",
@@ -3390,8 +3421,7 @@
       "reverberance"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: ambient, space ambient, ambient)"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "DJMAX Entertainment",
@@ -3411,12 +3441,7 @@
       "punchuponatimeofficialgamesoundtrack"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "_tidy",
-      "vgm",
-      "video game music"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Opal Vessel",
@@ -3426,7 +3451,8 @@
       "disappearwithyou"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
     },
     {
      "artista": "Phoebe Bridgers",
@@ -3447,10 +3473,7 @@
       "brightdarkness"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "pop"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "360noscoper",
@@ -3460,8 +3483,7 @@
       "360noscoper"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Gilgareth",
@@ -3471,7 +3493,8 @@
       "monothrone"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "clasificación: idioma deu (por los títulos de sus canciones)"
     },
     {
      "artista": "Wonter",
@@ -3481,8 +3504,7 @@
       "letsraveagainhardtechnoremixes"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "descartado",
-     "motivo": "tipo excluido: Remix"
+     "resultado": "en_web"
     },
     {
      "artista": "Ayyuka",
@@ -3492,8 +3514,7 @@
       "anasonradyo"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "descartado",
-     "motivo": "idioma tur"
+     "resultado": "en_web"
     },
     {
      "artista": "Café del Mar",
@@ -3503,10 +3524,7 @@
       "cafedelmaribizachilloutmixix"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "chillout"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Contemplation",
@@ -3546,8 +3564,7 @@
       "wizardofdancefloor"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Iggy and The Stooges",
@@ -3567,15 +3584,7 @@
       "boroughghoul"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "acid house",
-      "acid techno",
-      "breaks",
-      "electro",
-      "idm",
-      "juke"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Olga Anna Markowska, Maja Miro",
@@ -3585,8 +3594,7 @@
       "lesnuitssanssommeil"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Schonwald",
@@ -3606,8 +3614,7 @@
       "velvetysongs"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "descartado",
-     "motivo": "tipo excluido: Compilation"
+     "resultado": "en_web"
     },
     {
      "artista": "Unexist",
@@ -3628,7 +3635,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: пост-панк)"
+     "motivo": "alfabeto no latino (no es un disco en inglés)"
     },
     {
      "artista": "Kate Carr",
@@ -3638,8 +3645,7 @@
       "protocolsforrecordingotherwisetofromlondoneye"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Brickmason",
@@ -3669,8 +3675,7 @@
       "dr"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Aindulmedir",
@@ -3690,8 +3695,7 @@
       "instances"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Jeff Pearce",
@@ -3701,8 +3705,7 @@
       "infiniteambientslowlyfalling"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Kai Whiston",
@@ -3712,8 +3715,7 @@
       "lesfleursdunlifer"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "MixmstrStel",
@@ -3753,8 +3755,7 @@
       "eleventhahalfannualreport"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "descartado",
-     "motivo": "otro género (según la descripción de la fuente)"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Fritz Reiner",
@@ -3764,10 +3765,7 @@
       "bartokbeethovendvorakglinkaalbenizhaydnlisztmozartrossinistrausstchaikovskiwagner"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "classical"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Ado",
@@ -3788,10 +3786,7 @@
       "reflectivetherapy"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "hip hop"
-     ],
-     "resultado": "fuera_de_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Jon Pinkbaux",
@@ -3802,7 +3797,7 @@
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
      "resultado": "descartado",
-     "motivo": "tipo excluido: Remix"
+     "motivo": "clasificación: fuente mixta y ningún subgénero de la taxonomía"
     },
     {
      "artista": "Mick Chillage",
@@ -3812,8 +3807,7 @@
       "2026reflectedcompilationambientmix"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "sin_comprobar"
     },
     {
      "artista": "Christmasasaurus",
@@ -3823,12 +3817,7 @@
       "christmasasaurusunleashed4"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "alternative rock",
-      "electropop",
-      "pop rock"
-     ],
-     "resultado": "perdido"
+     "resultado": "en_web"
     },
     {
      "artista": "Häxan",
@@ -3838,8 +3827,7 @@
       "siewcybluznierstwa"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "en_web"
     },
     {
      "artista": "Acidgvrl",
@@ -3849,17 +3837,14 @@
       "snwbass"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "descartado",
-     "motivo": "otro género (según MusicBrainz: hip hop, breakbeat, dance)"
+     "resultado": "en_web"
     }
    ],
    "resumen": {
-    "fuera_de_genero": 33,
-    "en_web": 72,
-    "descartado": 53,
-    "sin_genero": 39,
-    "perdido": 2,
-    "no_es_nuevo": 4
+    "sin_comprobar": 76,
+    "descartado": 103,
+    "no_es_nuevo": 4,
+    "en_web": 20
    }
   }
  }

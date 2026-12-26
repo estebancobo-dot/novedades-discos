@@ -231,6 +231,13 @@
 "n": "Ags Connolly",
 "score": 100
 },
+"aindulmedir": {
+"confianza": 1.0,
+"f": "2026-12-26",
+"m": "e20584c7-f383-489c-b80b-75c8b763b449",
+"n": "Aindulmedir",
+"score": 100
+},
 "aki onda": {
 "f": "2026-12-25",
 "m": null,
@@ -903,6 +910,13 @@
 "f": "2026-12-25",
 "m": "b6d4b656-8ac3-411a-8c0e-492c1fe21f69",
 "n": "Astral Magic",
+"score": 100
+},
+"asundered": {
+"confianza": 1.0,
+"f": "2026-12-26",
+"m": "4f8d6679-de67-43b8-b1da-662ae63ded4c",
+"n": "asundered力",
 "score": 100
 },
 "at": {
@@ -2567,6 +2581,13 @@
 "m": null,
 "n": "The Cheap Thrills"
 },
+"ched helias": {
+"confianza": 1.0,
+"f": "2026-12-26",
+"m": "0ea2d6b0-0bfd-416e-a6b8-dca171971b77",
+"n": "Ched Hélias",
+"score": 100
+},
 "chillicothe": {
 "f": "2026-12-23",
 "m": null,
@@ -2694,6 +2715,11 @@
 "f": "2026-12-23",
 "m": "e4861b14-ab01-4826-aac5-7371362bec25",
 "n": "Christina Martin"
+},
+"christmasasaurus": {
+"f": "2026-12-26",
+"m": null,
+"n": "Christmasasaurus"
 },
 "christopher dean band": {
 "f": "2026-12-23",
@@ -2978,6 +3004,11 @@
 "f": "2026-12-23",
 "m": null,
 "n": "Constellation Myths"
+},
+"contemplation": {
+"f": "2026-12-26",
+"m": null,
+"n": "Contemplation"
 },
 "content blocks": {
 "f": "2026-12-23",

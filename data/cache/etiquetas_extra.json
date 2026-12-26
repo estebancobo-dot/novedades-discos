@@ -2099,6 +2099,11 @@
 "Funk / Soul",
 "Pop"
 ],
+"dg:master:3950576": [
+"Contemporary R&B",
+"Soul",
+"Funk / Soul"
+],
 "dg:master:3951371": [
 "Country",
 "Pop Rap",
@@ -7840,6 +7845,10 @@
 "Techno",
 "Electronic"
 ],
+"dg:master:4447404": [
+"Experimental",
+"Electronic"
+],
 "dg:master:4447800": [
 "Electroacoustic",
 "Electronic"
@@ -7870,8 +7879,20 @@
 "Techno",
 "Electronic"
 ],
+"dg:master:4449968": [
+"Dark Electro",
+"EBM",
+"Synthwave",
+"Electronic"
+],
 "dg:master:4449995": [
 "Pop"
+],
+"dg:master:4451066": [
+"Speed Metal",
+"Heavy Metal",
+"Thrash",
+"Rock"
 ],
 "dg:master:4451396": [
 "Ambient",
@@ -19395,6 +19416,11 @@
 "Synthwave",
 "Electronic"
 ],
+"dg:release:39076892": [
+"Garage Rock",
+"Punk",
+"Rock"
+],
 "dg:release:39077063": [
 "Pop Rock",
 "Rock",
@@ -19902,6 +19928,13 @@
 "Jazz",
 "Non-Music"
 ],
+"dg:release:39439385": [
+"Pop Rock",
+"Pop Punk",
+"Alternative Rock",
+"Rock",
+"Pop"
+],
 "dg:release:39440789": [
 "Jazz"
 ],
@@ -19921,6 +19954,9 @@
 "Noise",
 "Electronic"
 ],
+"dg:release:39471714": [
+"Pop"
+],
 "dg:release:39478212": [
 "Emo",
 "Rock"
@@ -19935,6 +19971,11 @@
 ],
 "dg:release:39504182": [
 "Pop"
+],
+"dg:release:39504482": [
+"Power Violence",
+"Sludge Metal",
+"Rock"
 ],
 "dg:release:39505262": [
 "Funk / Soul"
@@ -20940,6 +20981,7 @@
 "Vaporwave",
 "Electronic"
 ],
+"dga:10871788|essential software bundle": [],
 "dga:1087831|good grief": [
 "Pop"
 ],
@@ -22130,6 +22172,7 @@
 ],
 "dga:12534775|i wonder where you hide all your love": [],
 "dga:12554054|gateways and trains": [],
+"dga:12561281|disappear with you": [],
 "dga:12562502|cherry valley forever": [],
 "dga:1256497|library of sound": [
 "Hip Hop"
@@ -22822,6 +22865,7 @@
 "Rock"
 ],
 "dga:1371221|in full colour": [],
+"dga:13713769|mix it fix it": [],
 "dga:1372401|dopamine hits": [],
 "dga:1372988|rill of savvy": [
 "Ambient",
@@ -22940,6 +22984,7 @@
 ],
 "dga:137624|dokumentation 2 remix": [],
 "dga:137624|particles": [],
+"dga:137624|re attack": [],
 "dga:1376377|hazel eyes": [
 "Indie Pop",
 "Funk / Soul",
@@ -23431,6 +23476,7 @@
 "dga:14323631|watership down": [],
 "dga:14323631|youll be alright in a mile": [],
 "dga:14323631|zintaural drop": [],
+"dga:1432998|polygon hotel": [],
 "dga:14353|ordinary life of a magic woman": [],
 "dga:1435727|life at best": [
 "Folk, World, & Country"
@@ -23481,6 +23527,7 @@
 "Folk, World, & Country"
 ],
 "dga:14493937|": [],
+"dga:14493937|i": [],
 "dga:14495902|all that jive": [
 "Hard Rock",
 "Rock"
@@ -24015,6 +24062,7 @@
 "Pop"
 ],
 "dga:152957|happy holidays": [],
+"dga:15300228|river of light sessions": [],
 "dga:15300228|shine until tomorrow": [],
 "dga:15300228|trianon paris france 7 june 2025": [],
 "dga:1530196|strawberry": [
@@ -24353,6 +24401,7 @@
 "Symphonic Rock",
 "Rock"
 ],
+"dga:159350|grassroots internet revolution": [],
 "dga:159350|live at kexp seattle": [],
 "dga:1594930|back to the wild": [],
 "dga:1595831|up up above": [],
@@ -25647,6 +25696,7 @@
 "Electronic",
 "Pop"
 ],
+"dga:17339656|free instrumental beats series s4": [],
 "dga:1735574|liquid center": [
 "Techno",
 "Dub",
@@ -26829,6 +26879,7 @@
 "dga:219986|live at tower theater philly 1975": [],
 "dga:219986|live from asbury park 2024": [],
 "dga:219986|nebraska 82": [],
+"dga:219986|phoenix memorial coliseum 8 july 1978": [],
 "dga:219986|somewhere north of nashville": [],
 "dga:219986|streets of philadelphia sessions": [],
 "dga:220235|plexuses planes": [
@@ -27042,6 +27093,7 @@
 ],
 "dga:2290750|louise bande originale du film": [],
 "dga:2290750|opening 10 year anniversary": [],
+"dga:2290|deep cuts": [],
 "dga:2290|singles 93 03": [],
 "dga:2294501|mijin": [
 "Ambient",
@@ -28023,6 +28075,7 @@
 "Hard Rock",
 "Rock"
 ],
+"dga:263589|gods of thunder": [],
 "dga:263605|061524 live": [],
 "dga:263614|brittle second star to the right and straight on til morning": [],
 "dga:263716|fall of the peacemakers 1980 1985": [
@@ -28654,6 +28707,7 @@
 "Hardcore",
 "Rock"
 ],
+"dga:2813|happy tears": [],
 "dga:2814872|believe": [
 "Rock & Roll",
 "Rock"
@@ -29039,6 +29093,7 @@
 "Indie Pop",
 "Pop"
 ],
+"dga:294469|townesville": [],
 "dga:2945282|votive offering": [
 "Neofolk",
 "Ambient",
@@ -29794,6 +29849,7 @@
 "Rock",
 "Folk, World, & Country"
 ],
+"dga:339132|1974 international tour highlights": [],
 "dga:339132|adios farewell goodbye good luck so long": [],
 "dga:339132|at the mint buck owens live in vegas": [],
 "dga:339132|at the mint las vegas 1968": [],
@@ -29804,6 +29860,7 @@
 "dga:3392729|hedonist": [],
 "dga:3392729|megtisztulas": [],
 "dga:3392729|polo 28": [],
+"dga:3393348|legend metal forth": [],
 "dga:3395664|decide which way the eyes are looking": [
 "Rock"
 ],
@@ -30127,6 +30184,10 @@
 "Power Pop",
 "Surf",
 "Rock"
+],
+"dga:3550|steamroom 71": [
+"Experimental",
+"Electronic"
 ],
 "dga:35528|keep moving": [
 "Hardcore Hip-Hop",
@@ -30544,6 +30605,7 @@
 "Country",
 "Folk, World, & Country"
 ],
+"dga:3798446|odyssey remixes": [],
 "dga:3802101|fuck a friendzone 2": [
 "Contemporary R&B",
 "Pop Rap",
@@ -30682,6 +30744,7 @@
 "Symphonic Metal",
 "Rock"
 ],
+"dga:3882|artificial": [],
 "dga:388408|pulling at threads live in europe 2023": [],
 "dga:3884943|quadrant shield vol 4": [],
 "dga:38863|serenading the moon live": [],
@@ -30835,6 +30898,11 @@
 "dga:39765|works": [],
 "dga:39765|works vol 1": [],
 "dga:39770|1972 demos": [],
+"dga:39770|head on 1974": [
+"Garage Rock",
+"Punk",
+"Rock"
+],
 "dga:39776|in memoriam": [],
 "dga:397847|slidemaster": [
 "Blues"
@@ -31257,6 +31325,7 @@
 "Atmospheric Black Metal",
 "Rock"
 ],
+"dga:4144389|eternity shrugs": [],
 "dga:4152139|here comes the church": [
 "Gospel",
 "Electronic",
@@ -31423,6 +31492,7 @@
 ],
 "dga:425725|nightwoven": [],
 "dga:425759|born in time": [],
+"dga:4258482|m": [],
 "dga:42623|accult 2": [],
 "dga:4265243|forever ends someday": [
 "Rhythm & Blues",
@@ -32748,6 +32818,7 @@
 "Emo",
 "Rock"
 ],
+"dga:4913111|everythings on fire but were on tour live at rock city": [],
 "dga:4913915|sea of floating mirrors": [
 "Prog Rock",
 "Alternative Rock",
@@ -32914,6 +32985,7 @@
 "dga:5014107|water taste of blood": [],
 "dga:5019210|fine": [],
 "dga:502371|freedom of speech": [],
+"dga:5026079|totatanzer": [],
 "dga:5028238|christmas stinks": [
 "Rock"
 ],
@@ -33128,8 +33200,16 @@
 "Blues Rock",
 "Rock"
 ],
+"dga:5148547|jinxmas": [
+"Pop Rock",
+"Pop Punk",
+"Alternative Rock",
+"Rock",
+"Pop"
+],
 "dga:5148831|emotion engine": [],
 "dga:5153025|am i the drama the snow mix": [],
+"dga:5153346|amsterdamage": [],
 "dga:515|enth": [
 "Abstract",
 "Ambient",
@@ -33540,6 +33620,7 @@
 "Electronic",
 "Folk, World, & Country"
 ],
+"dga:540828|mausoleum 1": [],
 "dga:5409128|arrival": [
 "Harmonica Blues",
 "Blues"
@@ -34680,6 +34761,7 @@
 ],
 "dga:61800|grace under fire super deluxe edition": [],
 "dga:6180782|b sides and rarities 2015 2020": [],
+"dga:6180782|what is truth": [],
 "dga:6181145|good music hypnotizes": [
 "Jazzy Hip-Hop",
 "Hip Hop"
@@ -34820,6 +34902,11 @@
 "dga:6263450|sennyu": [
 "Ambient",
 "Electronic"
+],
+"dga:626941|paroxyst": [
+"Power Violence",
+"Sludge Metal",
+"Rock"
 ],
 "dga:627442|symphony no 6 valse triste karelia suite en saga": [],
 "dga:628012|lost in motion": [
@@ -36276,6 +36363,7 @@
 "dga:7135730|kosmik winds": [],
 "dga:7135730|kurnik": [],
 "dga:7135730|loner folk path": [],
+"dga:7135730|lost 2008 album reconstruction from all available sources": [],
 "dga:7135730|majdecki audio research": [],
 "dga:7135730|memoirs from the orange twilight 2006 2008": [],
 "dga:7135730|minima": [],
@@ -36557,6 +36645,7 @@
 "dga:7272108|uncommon side effects": [
 "Rock"
 ],
+"dga:7273108|eclectic live broadcast": [],
 "dga:727541|flow and fracture": [
 "Ambient",
 "Drone",
@@ -36853,6 +36942,8 @@
 "Rock",
 "Folk, World, & Country"
 ],
+"dga:745711|ambient four": [],
+"dga:745711|ambient lofi": [],
 "dga:7459804|total obscurity": [
 "Doom Metal",
 "Heavy Metal",
@@ -36923,6 +37014,11 @@
 "Rock"
 ],
 "dga:753400|live at rockpalast 1975 live cologne 1975": [],
+"dga:7536548|hearts sold separately live": [
+"Contemporary R&B",
+"Soul",
+"Funk / Soul"
+],
 "dga:7538137|10 more": [],
 "dga:7547251|guy on a rock": [],
 "dga:7558040|totaal techniek": [
@@ -37024,6 +37120,9 @@
 "Folk, World, & Country"
 ],
 "dga:7592685|easier": [],
+"dga:7592689|live at third man records": [
+"Pop"
+],
 "dga:759504|phantom of canton": [
 "Alternative Rock",
 "Psychedelic Rock",
@@ -37313,6 +37412,12 @@
 "Vaporwave",
 "Electronic"
 ],
+"dga:7796371|into your nightmare": [
+"Speed Metal",
+"Heavy Metal",
+"Thrash",
+"Rock"
+],
 "dga:7811040|marrow": [
 "Hip Hop",
 "Pop"
@@ -37542,6 +37647,7 @@
 "dga:7978130|boatshoes": [
 "Hip Hop"
 ],
+"dga:798521|cailin": [],
 "dga:798521|callin": [],
 "dga:7991069|all eyes on shiest": [
 "Trap",
@@ -38254,6 +38360,12 @@
 "dga:8686645|ici noe": [
 "Pop"
 ],
+"dga:86882|disorder": [
+"Dark Electro",
+"EBM",
+"Synthwave",
+"Electronic"
+],
 "dga:869107|v": [
 "Arena Rock",
 "Rock"
@@ -38788,6 +38900,7 @@
 "Electronic",
 "Rock"
 ],
+"dga:934830|insiders lp vol xiii": [],
 "dga:934830|long surrender and the fellow passengers of pain": [
 "Rock",
 "Folk, World, & Country"
@@ -38919,6 +39032,7 @@
 "Rock"
 ],
 "dga:9493462|last warning": [],
+"dga:9493462|legion awakens": [],
 "dga:9500248|more is more": [
 "Contemporary R&B",
 "Funk / Soul"
@@ -1937346,6 +1937460,10 @@
 "f": "2026-12-14",
 "v": []
 },
+"tadb:aigle libre aka bops": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:air": {
 "f": "2026-12-22",
 "v": [
@@ -1938789,6 +1938907,10 @@
 "f": "2026-12-20",
 "v": []
 },
+"tadb:arcangel legrand brotherswagg": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:archaea": {
 "f": "2026-12-26",
 "v": []
@@ -1938959,6 +1939081,12 @@
 "tadb:arya": {
 "f": "2026-12-14",
 "v": []
+},
+"tadb:as december falls": {
+"f": "2026-12-26",
+"v": [
+"Emo"
+]
 },
 "tadb:asa tone": {
 "f": "2026-12-25",
@@ -1939214,6 +1939342,10 @@
 "v": []
 },
 "tadb:august benjamin": [],
+"tadb:aunt cynthias cabin": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:aura": {
 "f": "2026-12-25",
 "v": [
@@ -1939434,6 +1939566,12 @@
 "f": "2026-12-23",
 "v": [
 "Unknown"
+]
+},
+"tadb:babymetal": {
+"f": "2026-12-26",
+"v": [
+"Metal"
 ]
 },
 "tadb:babymorocco": {
@@ -1941296,6 +1941434,10 @@
 "Indie Rock",
 "Rock/Pop"
 ],
+"tadb:brain salad underground": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:braince": {
 "f": "2026-12-25",
 "v": []
@@ -1941580,7 +1941722,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:brother against brother": [],
+"tadb:brother against brother": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:brother and the hayes": {
 "f": "2026-12-14",
 "v": []
@@ -1946856,9 +1947001,12 @@
 "tadb:erin rae": [
 "Folk"
 ],
-"tadb:erinyes": [
+"tadb:erinyes": {
+"f": "2026-12-26",
+"v": [
 "Metal"
-],
+]
+},
 "tadb:erland cooper": [],
 "tadb:erland cooper bbc scottish symphony orchestra freya goldmark and janne nisonen": {
 "f": "2026-12-26",
@@ -1948078,6 +1948226,10 @@
 ],
 "tadb:francisco lopez and theo nugraha": {
 "f": "2026-12-23",
+"v": []
+},
+"tadb:francisco lopez and thomas bey william bailey": {
+"f": "2026-12-26",
 "v": []
 },
 "tadb:franck carducci and the fantastic squad": {
@@ -1950220,6 +1950372,10 @@
 "Metal"
 ],
 "tadb:heavensgate": [],
+"tadb:heavensouls": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:heavy drunk and watermelon slim": {
 "f": "2026-12-14",
 "v": []
@@ -1950274,6 +1950430,12 @@
 "tadb:helen svoboda": {
 "f": "2026-12-25",
 "v": []
+},
+"tadb:helena deland": {
+"f": "2026-12-26",
+"v": [
+"Folk"
+]
 },
 "tadb:helene cronin": {
 "f": "2026-12-14",
@@ -1950820,6 +1950982,10 @@
 "v": [
 "Rock"
 ]
+},
+"tadb:iam mortuo": {
+"f": "2026-12-26",
+"v": []
 },
 "tadb:iamtheshadow": [
 "Goth"
@@ -1952919,6 +1953085,10 @@
 "Blues",
 "Folk"
 ],
+"tadb:john maus": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:john mccutcheon": [],
 "tadb:john mcdonald and mark maxwell": {
 "f": "2026-12-14",
@@ -1953087,6 +1953257,10 @@
 "v": []
 },
 "tadb:jon palmer": [],
+"tadb:jon pinkbaux": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:jon schaffers sons of liberty": [],
 "tadb:jon slidewell and the reedcutters": {
 "f": "2026-12-14",
@@ -1953815,10 +1953989,13 @@
 "f": "2026-12-22",
 "v": []
 },
-"tadb:kate nash": [
+"tadb:kate nash": {
+"f": "2026-12-26",
+"v": [
 "Pop",
 "Rock/Pop"
-],
+]
+},
 "tadb:kateryna kasper justin doyle rias kammerchor and konzerthausorchester berlin": {
 "f": "2026-12-23",
 "v": []
@@ -1955157,10 +1955334,13 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:lee aaron": [
+"tadb:lee aaron": {
+"f": "2026-12-26",
+"v": [
 "Hard Rock",
 "Rock/Pop"
-],
+]
+},
 "tadb:lee abraham": [],
 "tadb:lee brice": {
 "f": "2026-12-23",
@@ -1956410,6 +1956590,12 @@
 "f": "2026-12-23",
 "v": []
 },
+"tadb:mabisyo": {
+"f": "2026-12-26",
+"v": [
+"Barber Beats"
+]
+},
 "tadb:mac cornish": {
 "f": "2026-12-20",
 "v": []
@@ -1956870,6 +1957056,13 @@
 },
 "tadb:mariah carey": {
 "f": "2026-12-22",
+"v": [
+"R&B",
+"Urban/R&B"
+]
+},
+"tadb:mariah the scientist": {
+"f": "2026-12-26",
 "v": [
 "R&B",
 "Urban/R&B"
@@ -1959215,10 +1959408,13 @@
 "Country"
 ]
 },
-"tadb:needtobreathe": [
+"tadb:needtobreathe": {
+"f": "2026-12-26",
+"v": [
 "Rock",
 "Rock/Pop"
-],
+]
+},
 "tadb:negative thirteen": {
 "f": "2026-12-14",
 "v": []
@@ -1960204,6 +1960400,10 @@
 "f": "2026-12-25",
 "v": []
 },
+"tadb:opal vessel": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:open mike eagle": {
 "f": "2026-12-26",
 "v": [
@@ -1960265,10 +1960465,13 @@
 "f": "2026-12-22",
 "v": []
 },
-"tadb:orden ogan": [
+"tadb:orden ogan": {
+"f": "2026-12-26",
+"v": [
 "Power Metal",
 "Metal"
-],
+]
+},
 "tadb:order": [
 "Hard Rock"
 ],
@@ -1960321,6 +1960524,10 @@
 ]
 },
 "tadb:ornatorpet": [],
+"tadb:ornatorpet fantratt": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:ornella noulet and egon wolfson": {
 "f": "2026-12-14",
 "v": []
@@ -1966699,6 +1966906,10 @@
 "R&B",
 "Urban/R&B"
 ],
+"tadb:szivilizs": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:t a l k r a d i o": [],
 "tadb:t g sheppard": [],
 "tadb:t h ligeti": {
@@ -1967221,6 +1967432,10 @@
 "R&B",
 "Urban/R&B"
 ]
+},
+"tadb:tezzus and dj drama": {
+"f": "2026-12-26",
+"v": []
 },
 "tadb:tha alkaholiks": {
 "f": "2026-12-14",
@@ -1968694,6 +1968909,10 @@
 "f": "2026-12-14",
 "v": []
 },
+"tadb:vanitas": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:vanity and takahiro aoki": {
 "f": "2026-12-20",
 "v": []
@@ -1969689,6 +1969908,10 @@
 "f": "2026-12-22",
 "v": []
 },
+"tadb:windows96": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:windsong": {
 "f": "2026-12-20",
 "v": []
@@ -1969858,6 +1970081,12 @@
 "tadb:wonderlick loves you": {
 "f": "2026-12-23",
 "v": []
+},
+"tadb:woob": {
+"f": "2026-12-26",
+"v": [
+"Ambient"
+]
 },
 "tadb:woody crabapple": {
 "f": "2026-12-14",
@@ -1979374,6 +1979603,11 @@
 ],
 "wd:Q111670883": [],
 "wd:Q111839829": [],
+"wd:Q11190781": [
+"pop music",
+"J-pop",
+"kawaii metal"
+],
 "wd:Q111947886": [
 "indie pop",
 "indie rock",
@@ -1979522,6 +1979756,9 @@
 "hip-hop"
 ],
 "wd:Q1154144": [],
+"wd:Q115474895": [
+"speed metal"
+],
 "wd:Q115492161": [
 "neoperreo",
 "Latin electronic music",
@@ -1980432,6 +1980669,7 @@
 "heavy metal music"
 ],
 "wd:Q140310374": [],
+"wd:Q140460265": [],
 "wd:Q140540115": [
 "pop music"
 ],
@@ -1980464,6 +1980702,7 @@
 "pop rock"
 ],
 "wd:Q141479835": [],
+"wd:Q141484765": [],
 "wd:Q14159799": [],
 "wd:Q141678394": [
 "indie pop"
@@ -1980474,6 +1980713,7 @@
 "wd:Q141979568": [],
 "wd:Q141980951": [],
 "wd:Q142091103": [],
+"wd:Q142141426": [],
 "wd:Q1422381": [
 "indie rock"
 ],
@@ -1980700,6 +1980940,9 @@
 "rhythm and blues",
 "pop music",
 "soul"
+],
+"wd:Q15427584": [
+"hardcore punk"
 ],
 "wd:Q15457818": [
 "hip-hop"
@@ -1981022,6 +1981265,13 @@
 ],
 "wd:Q165864": [
 "country music"
+],
+"wd:Q166006": [
+"alternative rock",
+"hardcore punk",
+"punk rock",
+"college rock",
+"power pop"
 ],
 "wd:Q1660966": [
 "groove metal",
@@ -1982495,6 +1982745,11 @@
 "jazz"
 ],
 "wd:Q24266633": [],
+"wd:Q24276660": [
+"pop rock",
+"pop-punk",
+"alternative rock"
+],
 "wd:Q244219": [
 "black metal",
 "avant-garde metal"
@@ -1982714,6 +1982969,7 @@
 "dance-pop",
 "pop music"
 ],
+"wd:Q26758113": [],
 "wd:Q26794276": [],
 "wd:Q26856928": [
 "thrash metal",
@@ -1982759,6 +1983015,17 @@
 "rock music",
 "alternative rock",
 "blues"
+],
+"wd:Q272069": [
+"alternative rock",
+"indie rock",
+"Britpop",
+"worldbeat",
+"alternative hip-hop",
+"world music",
+"hip-hop",
+"art rock",
+"dub music"
 ],
 "wd:Q27224902": [],
 "wd:Q272260": [
@@ -1984508,6 +1984775,13 @@
 "ambient music"
 ],
 "wd:Q48699039": [],
+"wd:Q48699789": [
+"garage rock",
+"art rock",
+"rock and roll",
+"glam rock",
+"indie rock"
+],
 "wd:Q48700579": [
 "doom metal"
 ],
@@ -1984635,6 +1984909,9 @@
 ],
 "wd:Q5029183": [
 "country music"
+],
+"wd:Q504090": [
+"heavy metal music"
 ],
 "wd:Q50415953": [
 "experimental hip-hop",
@@ -1984795,6 +1985072,9 @@
 "wd:Q5317118": [
 "country music"
 ],
+"wd:Q5317407": [
+"indie pop"
+],
 "wd:Q5319192": [
 "heavy metal music",
 "power metal",
@@ -1984927,6 +1985207,10 @@
 "experimental pop",
 "psychedelic music",
 "electronic music"
+],
+"wd:Q547373": [
+"experimental music",
+"indie rock"
 ],
 "wd:Q5477365": [
 "alternative rock"
@@ -1985114,6 +1985398,9 @@
 "drone music",
 "electronic music"
 ],
+"wd:Q569462": [
+"futurepop"
+],
 "wd:Q572729": [
 "death metal"
 ],
@@ -1985201,6 +1985488,9 @@
 ],
 "wd:Q597911": [
 "deathcore"
+],
+"wd:Q5980315": [
+"rock music"
 ],
 "wd:Q5982351": [
 "new wave"
@@ -1985449,6 +1985739,11 @@
 "rhythm and blues",
 "soul"
 ],
+"wd:Q63243883": [
+"indie pop",
+"pop music",
+"rock music"
+],
 "wd:Q633": [
 "country music",
 "grunge",
@@ -1985518,6 +1985813,11 @@
 "wd:Q64518397": [
 "hard rock",
 "blues rock"
+],
+"wd:Q645980": [
+"alternative rock",
+"indie rock",
+"post-rock"
 ],
 "wd:Q64743664": [],
 "wd:Q64746371": [],
@@ -1986282,6 +1986582,9 @@
 "hip-hop",
 "pop music"
 ],
+"wd:Q7713462": [
+"post-rock"
+],
 "wd:Q77177": [
 "opera",
 "symphony",
@@ -1986502,6 +1986805,9 @@
 "pop music"
 ],
 "wd:Q84323645": [],
+"wd:Q84356665": [
+"alternative R&B"
+],
 "wd:Q846016": [
 "West Coast hip-hop"
 ],
@@ -1987228,7 +1987534,7 @@
 "wdl:Q30587784": "progressive metalcore",
 "wdl:Q30632022": "synth funk",
 "wdl:Q30638997": "mumble rap",
-"wdl:Q3071": null,
+"wdl:Q3071": "punk rock",
 "wdl:Q3108920": "glitch hop",
 "wdl:Q3140141": "honky tonk",
 "wdl:Q3163340": "Afro-Cuban jazz",
@@ -1987977,6 +1988283,9 @@
 "wdp:Q1136388": [
 "Q83270"
 ],
+"wdp:Q113714552": [
+"Q10922"
+],
 "wdp:Q1138174": [
 "Q11366"
 ],
@@ -1988021,6 +1988330,9 @@
 "wdp:Q1145666": [
 "Q49451",
 "Q11366"
+],
+"wdp:Q114613242": [
+"Q183862"
 ],
 "wdp:Q114651": [
 "Q83270"
@@ -1988369,6 +1988681,9 @@
 "Q3071"
 ],
 "wdp:Q1263396": [],
+"wdp:Q12636170": [
+"Q11399"
+],
 "wdp:Q126370954": [],
 "wdp:Q126371150": [],
 "wdp:Q1268": [],
@@ -1988734,6 +1989049,10 @@
 "wdp:Q1385102": [
 "Q1403744"
 ],
+"wdp:Q138542395": [
+"Q43343",
+"Q235858"
+],
 "wdp:Q138546908": [
 "Q484641",
 "Q11366",
@@ -1989004,6 +1989323,10 @@
 "Q22908553",
 "Q15300817"
 ],
+"wdp:Q1464530": [
+"Q3071",
+"Q183504"
+],
 "wdp:Q1478077": [
 "Q667659",
 "Q20378"
@@ -1989025,6 +1989348,9 @@
 ],
 "wdp:Q14947290": [
 "Q37073"
+],
+"wdp:Q15044932": [
+"Q11366"
 ],
 "wdp:Q15052940": [
 "Q7749"
@@ -1989289,6 +1989615,13 @@
 ],
 "wdp:Q16599970": [
 "Q11366"
+],
+"wdp:Q166006": [
+"Q11366",
+"Q10922",
+"Q3071",
+"Q783097",
+"Q837837"
 ],
 "wdp:Q16639100": [],
 "wdp:Q16640334": [
@@ -1990254,6 +1990587,9 @@
 "wdp:Q2276196": [
 "Q438503"
 ],
+"wdp:Q2277663": [
+"Q183504"
+],
 "wdp:Q2279286": [
 "Q9778"
 ],
@@ -1990457,6 +1990793,9 @@
 "Q11366",
 "Q379671"
 ],
+"wdp:Q24828": [
+"Q235858"
+],
 "wdp:Q2483121": [
 "Q49451",
 "Q236913"
@@ -1990508,6 +1990847,9 @@
 "Q206159"
 ],
 "wdp:Q2527165": [],
+"wdp:Q253259": [
+"Q486415"
+],
 "wdp:Q25344715": [
 "Q842324",
 "Q1298934",
@@ -1990620,6 +1990962,7 @@
 "wdp:Q2672625": [
 "Q10922"
 ],
+"wdp:Q26758113": [],
 "wdp:Q268612": [
 "Q484344",
 "Q49451"
@@ -1990658,6 +1991001,17 @@
 "Q11399",
 "Q11366",
 "Q9759"
+],
+"wdp:Q272069": [
+"Q11366",
+"Q183504",
+"Q189045",
+"Q2064394",
+"Q438503",
+"Q205049",
+"Q11401",
+"Q217467",
+"Q212688"
 ],
 "wdp:Q272260": [
 "Q2599472"
@@ -1990705,6 +1991059,9 @@
 "wdp:Q27677163": [],
 "wdp:Q277230": [
 "Q850412"
+],
+"wdp:Q277352": [
+"Q38848"
 ],
 "wdp:Q2780170": [],
 "wdp:Q278143": [
@@ -1991966,6 +1992323,13 @@
 "Q193207"
 ],
 "wdp:Q48699039": [],
+"wdp:Q48699789": [
+"Q211573",
+"Q217467",
+"Q7749",
+"Q76092",
+"Q183504"
+],
 "wdp:Q4877254": [
 "Q9778"
 ],
@@ -1992047,6 +1992411,9 @@
 "wdp:Q5029183": [
 "Q83440"
 ],
+"wdp:Q5039695": [
+"Q183504"
+],
 "wdp:Q504090": [
 "Q38848"
 ],
@@ -1992123,6 +1992490,10 @@
 "wdp:Q51138872": [
 "Q484641",
 "Q183504"
+],
+"wdp:Q5118436": [
+"Q1298934",
+"Q325397"
 ],
 "wdp:Q512312": [
 "Q11366"
@@ -1992208,6 +1992579,9 @@
 ],
 "wdp:Q5308043": [
 "Q83270"
+],
+"wdp:Q5317407": [
+"Q842324"
 ],
 "wdp:Q5335238": [
 "Q11401"
@@ -1992439,6 +1992813,10 @@
 "Q183862",
 "Q616679"
 ],
+"wdp:Q571672": [
+"Q38848",
+"Q57143"
+],
 "wdp:Q572729": [
 "Q483251"
 ],
@@ -1992471,6 +1992849,11 @@
 ],
 "wdp:Q5781872": [
 "Q235858"
+],
+"wdp:Q578376": [
+"Q83270",
+"Q617240",
+"Q193355"
 ],
 "wdp:Q57923": [
 "Q83270"
@@ -1992716,6 +1993099,11 @@
 "Q37073"
 ],
 "wdp:Q6451190": [],
+"wdp:Q645980": [
+"Q11366",
+"Q183504",
+"Q209137"
+],
 "wdp:Q64743664": [],
 "wdp:Q6474645": [
 "Q842324"
@@ -1993313,6 +1993701,13 @@
 "Q484344"
 ],
 "wdp:Q78045434": [],
+"wdp:Q780588": [
+"Q132438",
+"Q775614",
+"Q1641839",
+"Q641357",
+"Q1298934"
+],
 "wdp:Q7810984": [
 "Q11399"
 ],
@@ -1993515,6 +1993910,9 @@
 "Q703778"
 ],
 "wdp:Q85811903": [],
+"wdp:Q85812693": [
+"Q842324"
+],
 "wdp:Q85814746": [
 "Q183504",
 "Q487914",
@@ -1993544,6 +1993942,9 @@
 "Q484641",
 "Q83270",
 "Q20378"
+],
+"wdp:Q877512": [
+"Q1298934"
 ],
 "wdp:Q87809578": [],
 "wdp:Q88541247": [],

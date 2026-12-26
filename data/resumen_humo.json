@@ -1,0 +1,267 @@
+{
+ "modo": "humo",
+ "inicio": "2026-12-26T10:02:18+00:00",
+ "codigo_sha": "c022a433471895231abbbf3c3680fa6ac8a0b86b",
+ "ok": false,
+ "max_minutos": 25,
+ "fases": [
+  {
+   "fase": "titulares",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 1.1,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  },
+  {
+   "fase": "recoger",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 196.8,
+   "peticiones": 44,
+   "red": 42,
+   "cache": 1,
+   "errores": 1,
+   "pct_cache": 2.3,
+   "red_por_web": {
+    "api.listenbrainz.org": 1,
+    "daily.bandcamp.com": 2,
+    "en.wikipedia.org": 7,
+    "glidemagazine.com": 3,
+    "klofmag.com": 3,
+    "melodicrock.com": 3,
+    "musicbrainz.org": 9,
+    "newwestrecords.bandcamp.com": 2,
+    "pauseandplay.com": 7,
+    "rainbowbodytheband.bandcamp.com": 3,
+    "shesgreen.bandcamp.com": 2
+   }
+  },
+  {
+   "fase": "enriquecer",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 68.3,
+   "peticiones": 92,
+   "red": 91,
+   "cache": 1,
+   "errores": 0,
+   "pct_cache": 1.1,
+   "red_por_web": {
+    "api.deezer.com": 6,
+    "api.discogs.com": 47,
+    "klofmag.com": 2,
+    "theaudiodb.com": 29,
+    "wikidata.org": 7
+   }
+  },
+  {
+   "fase": "criticas",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 8.3,
+   "peticiones": 2,
+   "red": 2,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": 0.0,
+   "red_por_web": {
+    "en.wikipedia.org": 1,
+    "query.wikidata.org": 1
+   }
+  },
+  {
+   "fase": "busqueda_inversa",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 0.8,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  },
+  {
+   "fase": "clasificar",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 1.7,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  },
+  {
+   "fase": "mapear",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 0.6,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  },
+  {
+   "fase": "clasificar_2",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 0.6,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  },
+  {
+   "fase": "artistas",
+   "estado": "fallo",
+   "codigo": 1,
+   "segundos": 95.0,
+   "peticiones": 41,
+   "red": 41,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": 0.0,
+   "red_por_web": {
+    "api.deezer.com": 1,
+    "api.listenbrainz.org": 2,
+    "en.wikipedia.org": 1,
+    "labs.api.listenbrainz.org": 6,
+    "musicbrainz.org": 29,
+    "query.wikidata.org": 2
+   }
+  },
+  {
+   "fase": "sellos",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 0.5,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  },
+  {
+   "fase": "informe",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 0.6,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  },
+  {
+   "fase": "portadas",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 8.5,
+   "peticiones": 5,
+   "red": 5,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": 0.0,
+   "red_por_web": {
+    "estebancobo-dot.github.io": 5
+   }
+  },
+  {
+   "fase": "web",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 4.5,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  },
+  {
+   "fase": "referencias",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 65.7,
+   "peticiones": 13,
+   "red": 12,
+   "cache": 1,
+   "errores": 1,
+   "pct_cache": 7.7,
+   "red_por_web": {
+    "metacritic.com": 4,
+    "musicbrainz.org": 8
+   }
+  },
+  {
+   "fase": "validar",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 6.7,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  },
+  {
+   "fase": "auditoria",
+   "estado": "ok",
+   "codigo": 0,
+   "segundos": 0.7,
+   "peticiones": 0,
+   "red": 0,
+   "cache": 0,
+   "errores": 0,
+   "pct_cache": null,
+   "red_por_web": {}
+  }
+ ],
+ "problemas": [
+  "la fase artistas FALLÓ (código 1)"
+ ],
+ "avisos": [],
+ "comprobaciones": [
+  {
+   "nombre": "recoger → candidatos",
+   "ok": true,
+   "detalle": "157 candidatos (mínimo 5)"
+  },
+  {
+   "nombre": "clasificar → discos",
+   "ok": true,
+   "detalle": "85 discos (mínimo 1)"
+  },
+  {
+   "nombre": "fuentes de humo en «ok»",
+   "ok": true,
+   "detalle": "8 de 11 (mínimo 5); no ok: melodicrock: caida, radar_deezer: vacia, bandcampdaily: sin_novedades"
+  },
+  {
+   "nombre": "web → site/data",
+   "ok": true,
+   "detalle": "2327 ficheros"
+  },
+  {
+   "nombre": "validar → data/validacion.json",
+   "ok": true,
+   "detalle": "escrito en esta ejecución"
+  }
+ ],
+ "segundos": 460.5,
+ "fin": "2026-12-26T10:09:59+00:00"
+}

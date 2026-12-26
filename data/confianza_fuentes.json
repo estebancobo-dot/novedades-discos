@@ -1,7 +1,22 @@
 {
- "silverlining": {
-  "con_fecha": 5,
-  "coinciden": 0,
-  "exactitud": 0.0
+ "pauseandplay": {
+  "con_fecha": 3,
+  "coinciden": 3,
+  "exactitud": 100.0
+ },
+ "radar_listenbrainz": {
+  "con_fecha": 51,
+  "coinciden": 51,
+  "exactitud": 100.0
+ },
+ "radar_musicbrainz": {
+  "con_fecha": 27,
+  "coinciden": 27,
+  "exactitud": 100.0
+ },
+ "wikipedia": {
+  "con_fecha": 40,
+  "coinciden": 38,
+  "exactitud": 95.0
  }
 }

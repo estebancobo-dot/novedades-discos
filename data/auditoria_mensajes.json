@@ -1,12 +1,12 @@
 {
  "cuenta": {
-  "datos": 157,
-  "fallo": 10,
+  "fallo": 35,
+  "datos": 137,
   "navegador": 32,
-  "sin_prueba": 6,
+  "sin_prueba": 4,
   "rechazada": 1,
   "general": 26,
-  "pendiente": 60
+  "pendiente": 62
  },
  "peticiones": [
   {
@@ -18,9 +18,9 @@
     "R1",
     "R2"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R1 · familias_presentes: ok (datos)",
+    "R1 · familias_presentes: fallo",
     "R2 · solo_ingles: ok (datos)"
    ]
   },
@@ -32,9 +32,9 @@
    "requisitos": [
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -87,9 +87,9 @@
     "R14",
     "R18"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R14 · fuentes_estado: ok (datos)",
+    "R14 · fuentes_estado: fallo",
     "R18 · bloqueos_respetados: ok (datos)",
     "R18 · portadas_respetan_bloqueo: ok (datos)"
    ]
@@ -137,9 +137,9 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "R26 · cobertura_campos: ok (datos)",
+    "R26 · cobertura_campos: fallo",
     "R26 · resenas_cobertura: fallo",
-    "R26 · resenas_por_mes: ok (datos)",
+    "R26 · resenas_por_mes: sin_datos",
     "R4 · sin_ep: ok (datos)"
    ]
   },
@@ -308,9 +308,9 @@
    "requisitos": [
     "R14"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R14 · fuentes_estado: ok (datos)"
+    "R14 · fuentes_estado: fallo"
    ]
   },
   {
@@ -347,9 +347,9 @@
    "requisitos": [
     "R23"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R23 · radares_activos: ok (datos)"
+    "R23 · radares_activos: fallo"
    ]
   },
   {
@@ -389,10 +389,10 @@
     "R9",
     "R46"
    ],
-   "nivel": "sin_prueba",
+   "nivel": "fallo",
    "detalle": [
     "R9 · taxonomia_valida: ok (datos)",
-    "R9 · familias_presentes: ok (datos)",
+    "R9 · familias_presentes: fallo",
     "R46 · sin ninguna comprobación"
    ]
   },
@@ -483,9 +483,9 @@
     "R23",
     "R33"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R23 · radares_activos: ok (datos)",
+    "R23 · radares_activos: fallo",
     "R33 · estudio_repetible: ok (datos)"
    ]
   },
@@ -516,10 +516,10 @@
     "P9",
     "R37"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "R37 · ejecucion_sin_parar: ok (datos)"
+    "R37 · ejecucion_sin_parar: sin_datos"
    ]
   },
   {
@@ -583,10 +583,10 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "R14 · fuentes_estado: ok (datos)",
+    "R14 · fuentes_estado: fallo",
     "R36 · datos_al_dia: ok (datos)",
     "R36 · llm_sin_pago: ok (datos)",
-    "P4 · descartes_con_resenas: aviso",
+    "P4 · descartes_con_resenas: ok (datos)",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)"
    ]
@@ -630,9 +630,9 @@
     "R31",
     "R33"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: ok (datos)",
+    "R37 · ejecucion_sin_parar: sin_datos",
     "R31 · web_publicada: ok (datos)",
     "R33 · estudio_repetible: ok (datos)"
    ]
@@ -651,9 +651,9 @@
     "R33",
     "R36"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: ok (datos)",
+    "R37 · ejecucion_sin_parar: sin_datos",
     "R38 · modulos_con_prueba: ok (datos)",
     "R39 · rendimiento_movil: ok (datos)",
     "R12 · llm_sin_pago: ok (datos)",
@@ -674,10 +674,10 @@
     "P4",
     "R33"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "P4 · descartes_con_resenas: aviso",
+    "P4 · descartes_con_resenas: ok (datos)",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)",
     "R33 · estudio_repetible: ok (datos)"
@@ -706,10 +706,10 @@
     "P9",
     "R37"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "R37 · ejecucion_sin_parar: ok (datos)"
+    "R37 · ejecucion_sin_parar: sin_datos"
    ]
   },
   {
@@ -723,11 +723,11 @@
     "R36",
     "P4"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "R36 · datos_al_dia: ok (datos)",
     "R36 · llm_sin_pago: ok (datos)",
-    "P4 · descartes_con_resenas: aviso",
+    "P4 · descartes_con_resenas: ok (datos)",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)"
    ]
@@ -759,10 +759,10 @@
     "D1",
     "I3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "B1 · web:B1: pasa en el navegador",
-    "J1 · cobertura_portadas: ok (datos)",
+    "J1 · cobertura_portadas: fallo",
     "B4 · web:B4: pasa en el navegador",
     "C4 · web:C4: pasa en el navegador",
     "C5 · web:C5: pasa en el navegador",
@@ -810,9 +810,9 @@
    "nivel": "fallo",
    "detalle": [
     "R35 · datos_al_dia: ok (datos)",
-    "R3 · descubrimiento_referencias: ok (datos)",
-    "R43 · famosos_presentes: ok (datos)",
-    "R44 · perdidos_reportados: aviso"
+    "R3 · descubrimiento_referencias: fallo",
+    "R43 · famosos_presentes: fallo",
+    "R44 · perdidos_reportados: fallo"
    ]
   },
   {
@@ -829,13 +829,13 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "P4 · descartes_con_resenas: aviso",
+    "P4 · descartes_con_resenas: ok (datos)",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)",
-    "R13 · coherencia_fuentes: ok (datos)",
+    "R13 · coherencia_fuentes: sin_datos",
     "R13 · muestra_de_referencia: ok (datos)",
-    "R13 · acuerdo_wikipedia: ok (datos)",
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R13 · acuerdo_wikipedia: sin_datos",
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -850,10 +850,10 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "P4 · descartes_con_resenas: aviso",
+    "P4 · descartes_con_resenas: ok (datos)",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)",
-    "R37 · ejecucion_sin_parar: ok (datos)",
+    "R37 · ejecucion_sin_parar: sin_datos",
     "K1 · capturas_al_dia: ok (datos)"
    ]
   },
@@ -954,11 +954,11 @@
    "requisitos": [
     "R13"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R13 · coherencia_fuentes: ok (datos)",
+    "R13 · coherencia_fuentes: sin_datos",
     "R13 · muestra_de_referencia: ok (datos)",
-    "R13 · acuerdo_wikipedia: ok (datos)"
+    "R13 · acuerdo_wikipedia: sin_datos"
    ]
   },
   {
@@ -1002,9 +1002,9 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "R44 · perdidos_reportados: aviso",
-    "R3 · descubrimiento_referencias: ok (datos)",
-    "R14 · fuentes_estado: ok (datos)"
+    "R44 · perdidos_reportados: fallo",
+    "R3 · descubrimiento_referencias: fallo",
+    "R14 · fuentes_estado: fallo"
    ]
   },
   {
@@ -1015,10 +1015,10 @@
    "requisitos": [
     "R45"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R45 · resenas_discos_conocidos: ok (datos)",
-    "R45 · resenas_enlazan_a_su_disco: ok (datos)"
+    "R45 · resenas_discos_conocidos: sin_datos",
+    "R45 · resenas_enlazan_a_su_disco: sin_datos"
    ]
   },
   {
@@ -1091,11 +1091,11 @@
     "R42",
     "R43"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R42 · fama_cobertura: ok (datos)",
+    "R42 · fama_cobertura: fallo",
     "R42 · web:R42: pasa en el navegador",
-    "R43 · famosos_presentes: ok (datos)"
+    "R43 · famosos_presentes: fallo"
    ]
   },
   {
@@ -1181,9 +1181,9 @@
    "requisitos": [
     "R48"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R48 · taxonomia_util: ok (datos)"
+    "R48 · taxonomia_util: fallo"
    ]
   },
   {
@@ -1195,9 +1195,9 @@
     "R48",
     "R46"
    ],
-   "nivel": "sin_prueba",
+   "nivel": "fallo",
    "detalle": [
-    "R48 · taxonomia_util: ok (datos)",
+    "R48 · taxonomia_util: fallo",
     "R46 · sin ninguna comprobación"
    ]
   },
@@ -1414,9 +1414,9 @@
    "requisitos": [
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -1427,9 +1427,9 @@
    "requisitos": [
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -1440,9 +1440,9 @@
    "requisitos": [
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -1454,10 +1454,10 @@
     "X28",
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "X28 · web:X28: pasa en el navegador",
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -1468,9 +1468,9 @@
    "requisitos": [
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -1481,9 +1481,9 @@
    "requisitos": [
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -1494,9 +1494,9 @@
    "requisitos": [
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -1509,9 +1509,9 @@
    "requisitos": [
     "R3"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R3 · descubrimiento_referencias: ok (datos)"
+    "R3 · descubrimiento_referencias: fallo"
    ]
   },
   {
@@ -1542,12 +1542,12 @@
     "N5",
     "N6"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "N1 · prueba:tests/test_separacion_codigo_datos.py: la ejecutan las Pruebas en cada subida",
     "N2 · prueba:tests/test_auditoria.py::test_cumplida_solo_si_se_hizo_lo_pedido: la ejecutan las Pruebas en cada subida",
     "N3 · rendimiento_movil: ok (datos)",
-    "N3 · portadas_de_casa: ok (datos)",
+    "N3 · portadas_de_casa: aviso",
     "N4 · web:X31: pasa en el navegador",
     "N4 · web:X32: pasa en el navegador",
     "N4 · web:X104: pasa en el navegador",
@@ -3610,10 +3610,10 @@
    "requisitos": [
     "P18"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "P18 · modelo_de_datos: ok (datos)",
-    "P18 · sellos_revisados: aviso"
+    "P18 · sellos_revisados: ok (datos)"
    ]
   },
   {
@@ -3917,10 +3917,9 @@
    "requisitos": [
     "R37"
    ],
-   "nivel": "pendiente",
+   "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: ok (datos)",
-    "faltan N9.644, N9.649"
+    "R37 · ejecucion_sin_parar: sin_datos"
    ]
   },
   {
@@ -3931,10 +3930,9 @@
    "requisitos": [
     "R37"
    ],
-   "nivel": "pendiente",
+   "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: ok (datos)",
-    "faltan N9.644, N9.649, N0.27, N9.596"
+    "R37 · ejecucion_sin_parar: sin_datos"
    ]
   },
   {
@@ -4226,10 +4224,9 @@
    "requisitos": [
     "R58"
    ],
-   "nivel": "pendiente",
+   "nivel": "fallo",
    "detalle": [
-    "R58 · discos_de_las_listas: ok (datos)",
-    "faltan N9.665"
+    "R58 · discos_de_las_listas: fallo"
    ]
   },
   {
@@ -4324,9 +4321,9 @@
    "requisitos": [
     "R41"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "R41 · titulos_de_noticia: aviso"
+    "R41 · titulos_de_noticia: ok (datos)"
    ]
   },
   {
@@ -4341,6 +4338,76 @@
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
     "faltan N9.675"
+   ]
+  },
+  {
+   "id": "Q293",
+   "mensaje": 616,
+   "tambien": [],
+   "pide": "Saber qué se ha revisado línea a línea en cada fichero de enriquecer y de la pipeline (código, pruebas, configuración, infraestructura, CI) y frente al estado del arte; probar las alternativas en paralelo, quedarse con la mejor tras la prueba, y si se ha hecho con varios agentes",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.669, N9.672, N9.675"
+   ]
+  },
+  {
+   "id": "Q294",
+   "mensaje": 617,
+   "tambien": [],
+   "pide": "Saber qué hay en marcha en los workflows y a qué se espera; y si se han leído enteros los registros de las ejecuciones de la noche y arreglado lo que salía",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.680"
+   ]
+  },
+  {
+   "id": "Q295",
+   "mensaje": 618,
+   "tambien": [],
+   "pide": "La lista de géneros la escribió Claude a mano y el mensaje sobre ello se dejó de lado: que cambie",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.676"
+   ]
+  },
+  {
+   "id": "Q296",
+   "mensaje": 619,
+   "tambien": [],
+   "pide": "Los géneros, como todo: revisar línea a línea cada fichero de su fase (código, pruebas, configuración, infraestructura, CI), frente al estado del arte actual, probar las alternativas en paralelo con varios agentes y quedarse con la mejor",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.676, N9.672"
+   ]
+  },
+  {
+   "id": "Q297",
+   "mensaje": 621,
+   "tambien": [],
+   "pide": "Seguir en automático sin que mire el móvil, sin importar la hora de las 11, y acabar enteros los seis bloques (recogida, registros de los workflows, CI y esperas, enriquecer, pipeline y géneros) antes de pasar a lo siguiente",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.679, N9.680, N9.669, N9.675, N9.676"
    ]
   }
  ]

@@ -1,53 +1,52 @@
 {
  "biografias": {
   "hecho": "2026-12-26",
-  "huella": "d526ad970cefa2773fa9f1bfe06742af9b8b960c",
-  "minutos": 0.4,
-  "pendientes": 0,
-  "peticiones": 13
- },
- "fama_deezer": {
-  "hecho": "2026-12-26",
-  "huella": "076f741f1fe8f063e234e3088156b4f2e95611d9",
-  "minutos": 0.28,
-  "pendientes": 0,
-  "peticiones": 80
- },
- "fama_listenbrainz": {
-  "hecho": "2026-12-26",
-  "huella": "4d9d2b29102d4f91fc5c63096b4d52c31269a91d",
-  "minutos": 0.01,
-  "pendientes": 0,
-  "peticiones": 1
- },
- "fichas_y_discografias": {
-  "cortado_por_plazo": true,
-  "hecho": "2026-12-26",
-  "huella": "be4474253f664a2d14b94c0070f93fe8d27091f8",
-  "minutos": 90.08,
-  "pendientes": 954,
-  "peticiones": 1707
- },
- "parecidos": {
-  "hecho": "2026-12-26",
-  "huella": "0d3b979f365908fcba30b4ea383c895eb5f3841c",
-  "minutos": 1.57,
-  "pendientes": 0,
-  "peticiones": 92
- },
- "popularidad": {
-  "hecho": "2026-12-26",
-  "huella": "a425477b26069cb98b69e1505b7cdabe8cc138fb",
+  "huella": "a8aa206810f70bdbf9cf565040830b31e9dff931",
   "minutos": 0.02,
   "pendientes": 0,
   "peticiones": 2
  },
- "resolver_nombres": {
+ "fama_deezer": {
+  "hecho": "2026-12-26",
+  "huella": "0ef070adc8dfbd453e78253dd878d80532dfd42f",
+  "minutos": 0.01,
+  "pendientes": 1,
+  "peticiones": 1
+ },
+ "fama_listenbrainz": {
+  "hecho": "2026-12-26",
+  "huella": "a258d0e652e0aa43a82972c28c5cafc4e84c3920",
+  "minutos": 0.01,
+  "pendientes": 0,
+  "peticiones": 2
+ },
+ "fichas_y_discografias": {
   "cortado_por_plazo": true,
   "hecho": "2026-12-26",
-  "huella": "9f80f1ff631204ea650c32af815e9de75d063252",
-  "minutos": 30.17,
-  "pendientes": 144,
-  "peticiones": 284
+  "huella": "5f8fccc0442fe20f46a7a5aac77ed688cf8dc8ab",
+  "minutos": 1.39,
+  "pendientes": 9,
+  "peticiones": 23
+ },
+ "parecidos": {
+  "hecho": "2026-12-26",
+  "huella": "693db14801d57bf8dcf6214ea7acf793b31e67dd",
+  "minutos": 0.1,
+  "pendientes": 0,
+  "peticiones": 6
+ },
+ "popularidad": {
+  "hecho": "2026-12-26",
+  "huella": "d85fe67c80ff6fd505336b1ea593143a635518ed",
+  "minutos": 0.01,
+  "pendientes": 0,
+  "peticiones": 2
+ },
+ "resolver_nombres": {
+  "hecho": "2026-12-26",
+  "huella": "fca3a694a85610f7117fdc2a96157bb95d317295",
+  "minutos": 0.14,
+  "pendientes": 0,
+  "peticiones": 6
  }
 }
