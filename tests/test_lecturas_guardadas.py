@@ -4,7 +4,7 @@ import json
 from scraper.lectores import Item, ResultadoFuente
 from scraper.recoger import _fecha_mb, _fin_periodo
 from scraper.recogida.lecturas import (_huella, aportacion_por_fuente, bloqueadas_nuevas, caidas_para_parcial, cargar_lectura, cuenta_en_historial,
-                                       evaluar_aportacion, evaluar_caida, guardar_lectura, lo_mas_nuevo, ventana_huella)
+                                       evaluar_aportacion, evaluar_caida, guardar_lectura, lo_mas_nuevo, semanas_cortas, ventana_huella)
 
 
 def _res():
@@ -143,3 +143,15 @@ def test_una_lectura_con_aviso_vale_unas_horas_y_no_mas(tmp_path):
     d["leida"] = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=7)).isoformat()
     p.write_text(json.dumps(d), encoding="utf-8")
     assert cargar_lectura(str(tmp_path), "f", "h", 30, 6) is None
+
+
+def test_una_semana_que_se_queda_corta_se_ve_aunque_el_total_no_baje():
+    """N9.679: Pause & Play cambió de formato y la semana del 21 de agosto pasó de 61 discos a 1; la fuente seguía dando 2.991."""
+    vie = [dt.date(2026, 8, 14), dt.date(2026, 8, 21), dt.date(2026, 12, 11)]
+    conocido = lambda f, n, fuente="pp": [{"fuentes": [{"id": fuente, "salida": f.isoformat()}, {"id": "otra"}]} for _ in range(n)]
+    leido = lambda f, n, tipo="lanzamiento": [Item("pp", "A", str(i), fecha=f, fecha_tipo=tipo) for i in range(n)]
+    antes = conocido(vie[0], 20) + conocido(vie[1], 40) + conocido(vie[2], 9)
+    mira = lambda items, desde=dt.date(2026, 1, 1), hasta=dt.date(2026, 12, 26), fuente="pp": semanas_cortas(items, antes, fuente, desde, hasta)
+    assert mira(leido(vie[0], 20) + leido(vie[1], 1) + leido(vie[1], 30, "publicacion")) == "semanas con muchos menos discos que antes: 2026-08-17 (1 de 40)"
+    assert mira(leido(vie[0], 10) + leido(vie[1], 20)) is None                    # la mitad vale, y con 9 discos no se compara
+    assert mira([], desde=dt.date(2026, 8, 20)) is None and mira([], hasta=dt.date(2026, 8, 9)) is None and mira([], fuente="otra") is None      # fuera de lo leído, o sin fecha suya

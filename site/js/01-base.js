@@ -419,7 +419,8 @@ function portadaHTML(d, grande = false, tamanos = TAMANOS) {
   if (!url) return vacia;
   // N9.94 (F6): las portadas que no están en la primera pantalla no llevan «src»: las pide el cargador (más abajo) solo si se quedan a la vista
   if (!prioritaria) return `${vacia}<img loading="lazy" src="${esc(url)}"${srcset}${alt} alt="" decoding="async" onerror="portadaFallida(this)">`;
-  return `${vacia}<img src="${esc(url)}"${srcset}${alt} alt=""${carga} decoding="async" onerror="portadaFallida(this)">`;
+  // N9.680: las que se ven al abrir se pintan con su tarjeta. Con «async», el iPhone enseñaba el vinilo gris de 0,8 a 2,4 s con la foto ya descargada (9 de 9 vídeos)
+  return `${vacia}<img src="${esc(url)}"${srcset}${alt} alt=""${carga} decoding="sync" onerror="portadaFallida(this)">`;
 }
 // la versión mediana (≥ 350 px) del juego de imágenes de una portada: la que se usa cuando no hay otra ya descargada
 function portadaMediana(url) {

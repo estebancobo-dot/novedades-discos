@@ -101,7 +101,7 @@ def ejecutar() -> dict:
             res_comp[nombre] = f(c)
         except Exception as e:      # una comprobación rota no tumba las demás: se ve como fallo
             res_comp[nombre] = R("fallo", detalle=f"error al comprobar: {type(e).__name__}: {e}")
-    res_req = {}
+    res_req, web_vieja = {}, navegador_de_otra_web()
     for r in reqs:
         estados = []
         for nombre in r["comprobaciones"]:
@@ -121,6 +121,8 @@ def ejecutar() -> dict:
         estado = min(estados, key=lambda e: ORDEN[e]) if estados else "sin_comprobar"
         res_req[r["id"]] = {"estado": estado, "capa": r["capa"], "texto": r["texto"], "comprobaciones": r["comprobaciones"],
                             **sev[r["id"]], **({"tarea": r["tarea"]} if r.get("tarea") else {})}
+        if web_vieja and estado == "fallo" and all(n.startswith("web:") for n, e in zip(r["comprobaciones"], estados) if e == "fallo"):
+            res_req[r["id"]]["de_la_web_anterior"] = True
     previos = (_leer("data/validacion.json", {}) or {}).get("requisitos") or {}
     apuntar_rojos(res_req, previos)
     capas = defaultdict(Counter)
@@ -139,15 +141,22 @@ def ejecutar() -> dict:
     return salida, c
 
 
+def navegador_de_otra_web() -> bool:
+    """La prueba en navegador guardada es de antes de rehacer la web (dentro de la carga se valida primero y se prueba después): sus rojos aún pueden cambiar."""
+    prueba, web = ruta("data/validacion_web.json"), ruta("site/data/inicio.json")
+    return os.path.exists(prueba) and os.path.exists(web) and os.path.getmtime(prueba) < os.path.getmtime(web)
+
+
 def apuntar_rojos(res_req: dict, previos: dict) -> None:
     """N9.489: cuántas validaciones seguidas lleva en rojo cada requisito. Lo que ya estaba en rojo no cierra la puerta, y sin esto nadie lo reclamaba."""
     for i, r in res_req.items():
         if r["estado"] == "fallo":
-            r["rojo_seguidas"] = 1 + ((previos.get(i) or {}).get("rojo_seguidas", 1) if (previos.get(i) or {}).get("estado") == "fallo" else 0)
+            r["rojo_seguidas"] = (not r.get("de_la_web_anterior")) + ((previos.get(i) or {}).get("rojo_seguidas", 1) if (previos.get(i) or {}).get("estado") == "fallo" else 0)
 
 
 def rojos_sin_tarea(requisitos: dict, seguidas: int = 2) -> list[str]:
-    return sorted(i for i, r in requisitos.items() if r["estado"] == "fallo" and r.get("rojo_seguidas", 1) >= seguidas and not r.get("tarea"))
+    return sorted(i for i, r in requisitos.items() if r["estado"] == "fallo" and r.get("rojo_seguidas", 1) >= seguidas
+                  and not r.get("tarea") and not r.get("de_la_web_anterior"))
 
 
 def estado_peticiones(res_req: dict) -> dict:
