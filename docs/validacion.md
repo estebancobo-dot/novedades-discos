@@ -20,11 +20,13 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 3 | 1 | 0 | 0 | 0 |
 | validacion | 3 | 0 | 0 | 0 | 0 |
-| web | 269 | 0 | 2 | 0 | 1 |
+| web | 268 | 0 | 3 | 0 | 1 |
 
-**Total: 358 requisitos** · cumplen 340 · aviso 8 · no cumplen 5 · sin datos 0 · sin comprobación 5
+**Total: 358 requisitos** · cumplen 339 · aviso 8 · no cumplen 6 · sin datos 0 · sin comprobación 5
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 0, 🟡 0) · vigila 213 (🔴 5, 🟡 8) · info 4 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 1, 🟡 0) · vigila 213 (🔴 5, 🟡 8) · info 4 (🔴 0, 🟡 0)
+
+Requisitos que bloquean y hoy no cumplen: X26 (fallo)
 
 ## Cambios bruscos frente a la ejecución anterior
 
@@ -102,7 +104,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**284 peticiones** sacadas del chat · cumplidas 189 · pendientes 68 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
+**284 peticiones** sacadas del chat · cumplidas 187 · pendientes 70 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
 
 | Petición | Mensaje | Qué pediste | Estado | Qué falta |
 |---|---:|---|---|---|
@@ -120,6 +122,8 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q068 | 85 | Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados | 🔴 pendiente | R47 |
 | Q070 | 85 | Cómo se decidieron los géneros y subgéneros | 🔴 pendiente | R46 |
 | Q073 | 88 | Adelante con la propuesta de géneros tal cual (y de dónde la he sacado) | 🔴 pendiente | R46 |
+| Q084 | 122 | Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta;  | 🔴 pendiente | X26 |
+| Q085 | 123 | La foto del detalle de un disco tarda ~2 s con 5G/wifi y los listados tardan; comprobar que «Limpiar filtros»  | 🔴 pendiente | X26 |
 | Q114 | 204 | Tidal abre el navegador y no la app (Spotify sí abre la app); en la web Spotify sale destacado y Tidal con lup | 🔴 pendiente | N0.19 |
 | Q115 | 205 | Por qué las fases son así, qué hacen las apps profesionales, qué frameworks, proyectos de GitHub, persistencia | 🔴 pendiente | N0.19 |
 | Q163 | 324 | Persistencia en ficheros de texto guardados en git en 2026 es absurda; los cambios explicados son cosméticos,  | 🔴 pendiente | N9.101 |
@@ -265,8 +269,6 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 | Q079 | 97 | ¿Todo es automático y tú no haces nada? Gastar pocos tokens pero acabar todas las tareas pendientes del plan;  | 🟢 cumplida | — |
 | Q080 | 102 | Que decida yo la arquitectura y el orden: sin ruido, sin gastar tokens, automático y asíncrono (fusión automát | 🟢 cumplida | — |
 | Q082 | 109 | Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, por | 🟢 cumplida | — |
-| Q084 | 122 | Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta;  | 🟢 cumplida | — |
-| Q085 | 123 | La foto del detalle de un disco tarda ~2 s con 5G/wifi y los listados tardan; comprobar que «Limpiar filtros»  | 🟢 cumplida | — |
 | Q086 | 124 | Cómo solucionar que AOTY, RYM y AllMusic bloqueen con Cloudflare (hoy solo se conocen por documentación). Resp | 🟢 cumplida | — |
 | Q087 | 131 | Capturas hechas por el usuario de AllMusic (nuevos lanzamientos por semana, ficha de disco, crítica, lista de  | 🟢 cumplida | — |
 | Q088 | 132 | Capturas hechas por el usuario de Album of the Year (portada, ficha de disco con notas de crítica y de usuario | 🟢 cumplida | — |
@@ -430,7 +432,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | W9 | 🟢 9 de 9 | — |
 | W10 | 🟢 7 de 7 | — |
 | W11 | 🟢 5 de 5 | — |
-| W12 | 🟢 36 de 36 | — |
+| W12 | 35 de 36 | X26 |
 | W13 | 🟢 10 de 10 | — |
 | W14 | 🟢 19 de 19 | — |
 | W15 | 🟢 8 de 8 | — |
@@ -639,7 +641,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X23 | Cualquier filtro (también un rango de fechas, «Este año» o «Todas las fechas») termina en  | web | bloquea | web | 🟢 cumple |
 | X24 | En la página de un artista, los discos que tenemos van juntos, sin repetirse y sin mezclar | web | bloquea | web | 🟢 cumple |
 | X25 | Márgenes coherentes en escritorio: logo, buscador, pestañas, chips de fechas y contenido e | web | bloquea | web | 🟢 cumple |
-| X26 | Los botones de escucha abren la aplicación (Tidal, Spotify, Apple Music) cuando el disco t | web | bloquea | web | 🟢 cumple |
+| X26 | Los botones de escucha abren la aplicación (Tidal, Spotify, Apple Music) cuando el disco t | web | bloquea | web | 🔴 no cumple |
 | X27 | Las fechas rápidas se ven enteras: en el móvil, en un desplegable (mensaje 507, N9.597); e | web | bloquea | web | 🟢 cumple |
 | X28 | Los listados anuales completos de la web de listados (cada lista con su medio y sus discos | web | bloquea | web | 🟢 cumple |
 | X20 | Cada disco dice cuánto se fía uno de su fecha (alta, media o baja según cuántas pruebas co | web | bloquea | web | 🟢 cumple |

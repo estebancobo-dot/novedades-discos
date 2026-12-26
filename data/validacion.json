@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-26T02:33:50+00:00",
+ "fecha": "2026-12-26T02:39:59+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -48,9 +48,9 @@
    "ok": 3
   },
   "web": {
-   "ok": 269,
+   "ok": 268,
    "sin_comprobar": 1,
-   "fallo": 2
+   "fallo": 3
   }
  },
  "requisitos": {
@@ -312,7 +312,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 32
+   "rojo_seguidas": 33
   },
   "R27": {
    "estado": "ok",
@@ -1714,7 +1714,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion",
-   "rojo_seguidas": 4
+   "rojo_seguidas": 5
   },
   "P40": {
    "estado": "ok",
@@ -1957,14 +1957,15 @@
    "fase_duena": "web"
   },
   "X26": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "web",
    "texto": "Los botones de escucha abren la aplicación (Tidal, Spotify, Apple Music) cuando el disco tiene su identificador; si solo hay búsqueda, se dice",
    "comprobaciones": [
     "web:X26"
    ],
    "severidad": "bloquea",
-   "fase_duena": "web"
+   "fase_duena": "web",
+   "rojo_seguidas": 1
   },
   "X27": {
    "estado": "ok",
@@ -2764,7 +2765,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "web",
-   "rojo_seguidas": 3
+   "rojo_seguidas": 4
   },
   "X103": {
    "estado": "ok",
@@ -3145,7 +3146,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "web",
-   "rojo_seguidas": 3
+   "rojo_seguidas": 4
   },
   "X161": {
    "estado": "ok",
@@ -3207,7 +3208,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "consolidar",
-   "rojo_seguidas": 4
+   "rojo_seguidas": 5
   },
   "R50": {
    "estado": "ok",
@@ -4992,17 +4993,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 94,
-   "detalle": "Lighthouse móvil 94 (mínimo 90) · 2026-12-25 · LCP 3.0 s · bloqueo 10 ms · 1043 elementos",
+   "valor": 99,
+   "detalle": "Lighthouse móvil 99 (mínimo 90) · 2026-12-26 · LCP 2.2 s · bloqueo 0 ms · 1011 elementos",
    "ejemplos": [
-    "fecha: 2026-12-25",
+    "fecha: 2026-12-26",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 3.0 s",
-    "tbt: 10 ms",
+    "lcp: 2.2 s",
+    "tbt: 0 ms",
     "cls: 0",
     "fcp: 1.0 s",
-    "elementos: 1043",
-    "peso: Total size was 1,363 KiB"
+    "elementos: 1011",
+    "peso: Total size was 1,251 KiB"
    ]
   },
   "web_publicada": {
@@ -5028,7 +5029,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 1,
+   "valor": 0,
    "detalle": "días desde las capturas (máximo 8)",
    "ejemplos": []
   },
@@ -5231,9 +5232,11 @@
   },
   "W12": {
    "total": 36,
-   "ok": 36,
-   "faltan": [],
-   "lista": true
+   "ok": 35,
+   "faltan": [
+    "X26"
+   ],
+   "lista": false
   },
   "W13": {
    "total": 10,
@@ -5329,14 +5332,15 @@
   }
  },
  "totales": {
-  "ok": 340,
+  "ok": 339,
   "aviso": 8,
-  "fallo": 5,
+  "fallo": 6,
   "sin_comprobar": 5
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 141
+   "ok": 140,
+   "fallo": 1
   },
   "vigila": {
    "ok": 199,
@@ -5350,8 +5354,8 @@
  },
  "peticiones": {
   "total": 284,
-  "cumplida": 189,
-  "pendiente": 68,
+  "cumplida": 187,
+  "pendiente": 70,
   "rechazada": 1,
   "sin_comprobar": 26,
   "lista": [
@@ -5969,15 +5973,19 @@
     "id": "Q084",
     "mensaje": 122,
     "pide": "Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta; filtros; filtros rápidos de fechas; márgenes; navegación confusa; estilo moderno; Tidal no abre la app; cómo se validó; discografía con los discos reseñados con otro color; imágenes lentas; texto y divisiones confusos; cómo funcionan las webs de referencia; dónde están los listados anuales completos; qué hacemos mejor, peor o igual)",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "X26"
+    ]
    },
    {
     "id": "Q085",
     "mensaje": 123,
     "pide": "La foto del detalle de un disco tarda ~2 s con 5G/wifi y los listados tardan; comprobar que «Limpiar filtros» funciona; Tidal se abría la app y ya no; analizar al 100 % en detalle todo lo pedido (cientos de cosas) y decir qué se arregla y cómo",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "X26"
+    ]
    },
    {
     "id": "Q086",
