@@ -465,3 +465,18 @@ def test_una_lista_que_escribe_titulo_y_artista_al_reves_no_crea_otro_disco():
     assert len(unir_duplicados([dict(bueno), otro])[0]) == 2
     homonimo = {**lista, "artista": "Goldstar", "titulo": "Goldstar"}
     assert len(unir_duplicados([homonimo])[0]) == 1
+
+
+def test_otra_version_de_un_disco_no_es_una_novedad():
+    """N9.674 (mensaje 610): fuera ediciones especiales, el mismo disco sin voz y sesiones de radio; dentro lo que trae una revista o una lista, y lo revisado."""
+    from scraper.config import cargar_config
+    from scraper.consolidar import publicables
+    radar, otra = [{"id": "radar_deezer", "rol": "listado"}], lambda rol: [{"id": "x", "rol": rol}, {"id": "radar_deezer", "rol": "listado"}]
+    fuera = ["Modern Pain (Dark Horse Edition)", "Dreamer+ Deluxe", "The Dark (Instrumental)", "Naturally - The Instrumentals", "Audiotree Live", "Live on KEXP", "2 Meter Sessions", "Peel Sessions 1978"]
+    dentro = ["Deluxe Company", "Instrumental Exorcism", "With Love To Los Angeles - Live Ambient Set, B-Sides & Instrumentals", "DELUXE ’70, V7", "New Editions", "Deluxe"]
+    si, no = publicables([{"artista": "X", "titulo": t, "fecha": "2026-05-01", "mbid": t, "fuentes": radar} for t in fuera + dentro], cargar_config())
+    assert [d["titulo"] for d in no] == fuera and [d["titulo"] for d in si] == dentro
+    assert motivo_no_nuevo({"artista": "X", "titulo": "The Dark (Instrumental)", "fuentes": radar}, REGLAS).startswith("otra versión")
+    for rol in ("resena", "lista_anual"):
+        assert motivo_no_nuevo({"artista": "X", "titulo": "Bunna Summa (Ice Cream Summer Deluxe)", "fuentes": otra(rol)}, REGLAS) is None
+    assert motivo_no_nuevo({"artista": "Walras", "titulo": "Infinity Rave (Definitive Edition)", "fuentes": radar}, REGLAS) is None

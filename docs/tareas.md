@@ -157,7 +157,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 33. **N9.407** · Decisión del usuario — ¿Quitar los discos que solo salen en bases de datos (MusicBrainz, ListenBrainz, Deezer) y que nadie más menciona, o dejarlos?
    - Se comprueba: Decisión del usuario; si pide quitarlos, prueba en tests/ de la regla y número de discos que salen
    - Encontrado: Recomendación: dejarlos. Medido el 22-dic: son 9.075 de 18.362. Con las 35 revistas nuevas, 317 ganan crítica. Exigir una segunda señal (dos etiquetas de género, 1.000 seguidores del artista o una crítica) quitaría 2.232; casi todos son discos reales de grupos pequeños.
-44. **N9.674** — ¿Quitar unos 75 discos que son otra versión de uno que ya existía? Ediciones especiales («Dark Horse Edition», unas 20), el mismo disco sin voz («Instrumental», unos 27) y sesiones de radio («Audiotree Live», «2 Meter Sessions», KEXP, 26). La regla ya aparta otras ediciones y grabaciones de radio, pero no reconoce estas.
+44. **N9.674** · en curso — Quitar los discos que son otra versión de uno que ya existía (mensaje 610: «Sí, quítalos»): 68 salen por una regla (`consolidacion.otra_version`); se quedan los que trae una revista o una lista del año y los que no son versión de ningún otro. Falta verlo en la web publicada y tras una carga.
    - Se comprueba: Los discos con esos títulos, revisados uno a uno, salen solo si el usuario dice que sí; ningún disco nuevo de verdad se pierde
 
 ## 99. Fase siguiente: revisarlo todo (2)

@@ -458,6 +458,23 @@ def ampliaciones(discos: list[dict], dias_minimos: int = 30, equivalentes: dict 
     return out
 
 
+def otra_version(d: dict, patron: str | None) -> str | None:
+    """N9.674: lo que delata en el título que es otra versión de un disco (edición especial, sin voz, sesión de radio), o None. Si lo trae una revista o una
+    lista de lo mejor del año se queda (puede ser lo único que tenemos de un disco nuevo), y también lo revisado que resultó ser el original (data/revision_descartes.csv)."""
+    m = re.search(patron, d.get("titulo") or "") if patron else None
+    if not m or any(f.get("rol") in ("resena", "lista_anual") for f in d.get("fuentes") or [] if isinstance(f, dict)):
+        return None
+    return None if (normalizar(d.get("artista") or ""), normalizar(d["titulo"])) in _revisados("es el original") else m.group(0).strip()
+
+
+def _revisados(veredicto: str) -> set[tuple[str, str]]:
+    p = ruta("data/revision_descartes.csv")
+    if not os.path.exists(p):
+        return set()
+    with open(p, encoding="utf-8", newline="") as f:
+        return {(normalizar(r["artista"]), normalizar(r["titulo"])) for r in csv.DictReader(f) if r.get("veredicto") == veredicto}
+
+
 def motivo_no_nuevo(d: dict, reglas: dict) -> str | None:
     """Por qué no es un disco nuevo de un artista (o None)."""
     rx_artista = reglas.get("artista_recopilatorio")
@@ -468,6 +485,8 @@ def motivo_no_nuevo(d: dict, reglas: dict) -> str | None:
         m = re.search(rx_titulo, d.get("titulo") or "")
         if m:
             return f"no es un disco nuevo («{m.group(0).strip()}» en el título)"
+    if version := otra_version(d, reglas.get("otra_version")):
+        return f"otra versión de un disco («{version}» en el título)"
     rx_etq = reglas.get("etiquetas_no_nuevo")
     if rx_etq:
         for e in d.get("etiquetas_originales") or []:
@@ -544,10 +563,8 @@ def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict
     rx = re.compile(patron) if patron else None
     viejo = (config.get("consolidacion") or {}).get("titulo_no_nuevo")
     rx_viejo = re.compile(viejo) if viejo else None
-    revisados, p = set(), ruta("data/revision_descartes.csv")
-    if os.path.exists(p):
-        with open(p, encoding="utf-8", newline="") as f:
-            revisados = {(normalizar(r["artista"]), normalizar(r["titulo"])) for r in csv.DictReader(f) if r.get("veredicto") == "descarte correcto"}
+    revisados = _revisados("descarte correcto")
+    version = (config.get("consolidacion") or {}).get("otra_version")
     quitar_artistas_especiales(discos, config)
     esperas, hoy = (config.get("reglas") or {}).get("fuentes_a_confirmar") or {}, dt.date.today()
     fechas_mal = (config.get("reglas") or {}).get("fechas_a_confirmar") or {}
@@ -561,6 +578,7 @@ def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict
     for d in discos:
         malo = d.get("id") in sueltas or ep_segun_resena(d, rx_ep) or (rx_recop and not d.get("mbid") and rx_recop.search(d["titulo"] or "")) or (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados \
             or (rx_viejo and rx_viejo.search(d["titulo"] or "")) or sin_confirmar(d, esperas, hoy, fechas_mal) \
+            or otra_version(d, version) \
             or solo_por_etiquetas_corregidas(d, corr) \
             or fraccion_no_latina(d["titulo"] or "") > tope_titulo
         (no if malo else si).append(d)
