@@ -1,5 +1,4 @@
 """N0.18: casos de negocio, nominales, borde, esquina y de error de la clasificación de géneros."""
-from collections import Counter
 
 import pytest
 
@@ -35,8 +34,8 @@ def disco(**k):
 
 
 def clasificar(d, mapeo=None):
-    tax, desconocidas = Taxonomia(TAX), Counter()
-    return clasificar_disco(d, tax, mapeo or {}, desconocidas, {}), desconocidas
+    mapeo = mapeo or {}
+    return clasificar_disco(d, Taxonomia(TAX), mapeo), mapeo
 
 
 # --- nominales: variantes de escritura de la misma etiqueta
@@ -59,8 +58,8 @@ def test_etiqueta_con_almohadilla_de_bandcamp():
 
 # --- borde
 def test_etiquetas_vacias_y_solo_espacios_no_rompen():
-    r, desconocidas = clasificar(disco(etiquetas_originales=["", "   ", "-"]))
-    assert r["subgeneros"] == [] and not any(k.strip(" -") for k in desconocidas)
+    r, nuevas = clasificar(disco(etiquetas_originales=["", "   ", "-"]))
+    assert r["subgeneros"] == [] and not any(k.strip(" -") for k in nuevas)
 
 
 def test_disco_sin_ninguna_clave_de_etiquetas():
@@ -111,10 +110,9 @@ def test_mapeo_a_subgenero_que_no_existe_se_ignora():
     assert r["subgeneros"] == []
 
 
-def test_mapeo_ninguno_y_pendiente():
-    _, desc = clasificar(disco(etiquetas_originales=["nombre de banda", "rara"]),
-                         {"nombre de banda": {"subgenero": "ninguno"}, "rara": {"subgenero": "pendiente"}})
-    assert "rara" in desc and "nombre de banda" not in desc
+def test_lo_contestado_manda_sobre_lo_que_se_calcularia():
+    r, _ = clasificar(disco(etiquetas_originales=["swedish outlaw country"]), {"swedish outlaw country": {"subgenero": "ninguno"}})
+    assert r["subgeneros"] == [] and clasificar(disco(etiquetas_originales=["swedish outlaw country"]))[0]["subgeneros"] == ["outlaw-country"]
 
 
 def test_mapeo_con_clave_en_otra_capitalizacion():
@@ -125,19 +123,19 @@ def test_mapeo_con_clave_en_otra_capitalizacion():
 # --- errores: etiquetas que no son géneros
 @pytest.mark.parametrize("etiqueta", ["Vinyl", "CD", "Album Reviews", "News", "news 2026"])
 def test_ruido_de_fuente_se_ignora(etiqueta):
-    r, desconocidas = clasificar(disco(etiquetas_originales=[etiqueta]))
-    assert r["subgeneros"] == [] and not desconocidas
+    r, nuevas = clasificar(disco(etiquetas_originales=[etiqueta]))
+    assert r["subgeneros"] == [] and not nuevas
 
 
 def test_nombre_de_banda_no_clasifica_y_la_regla_lo_decide_al_momento():
-    """N9.103-4.7: sin palabra de género es ruido por regla, calculado al momento (no se apunta como pendiente)."""
-    r, desconocidas = clasificar(disco(etiquetas_originales=["Faceless Burial"]))
-    assert r["subgeneros"] == [] and not desconocidas
+    """N9.103-4.7: sin palabra de género es ruido por regla, calculado al momento (no se apunta)."""
+    r, nuevas = clasificar(disco(etiquetas_originales=["Faceless Burial"]))
+    assert r["subgeneros"] == [] and not nuevas
 
 
-def test_etiqueta_con_palabra_de_genero_desconocida_sigue_pendiente():
-    r, desconocidas = clasificar(disco(etiquetas_originales=["Faceless Burialcore"]))
-    assert r["subgeneros"] == [] and "faceless burialcore" in desconocidas
+def test_etiqueta_con_palabra_de_genero_desconocida_se_apunta():
+    r, nuevas = clasificar(disco(etiquetas_originales=["Faceless Burialcore"]))
+    assert r["subgeneros"] == [] and nuevas["faceless burialcore"]["subgenero"] == "ninguno"
 
 
 # --- descripciones

@@ -1,5 +1,4 @@
 """N0.19: los géneros de Deezer (39 de 40 discos sin etiquetas los tenían) rescatan discos que antes se descartaban."""
-from collections import Counter
 from scraper.clasificar import Taxonomia, clasificar_disco
 from scraper.config import cargar_config, cargar_yaml
 
@@ -10,7 +9,7 @@ MAPEO = {}      # sin la tabla de equivalencias: solo la taxonomía, y así da l
 
 def clasif(generos):
     d = {"artista": "x", "titulo": "y", "etiquetas_extra": [{"etiqueta": g, "origen": "deezer"} for g in generos]}
-    return clasificar_disco(d, TAX, MAPEO, Counter(), {})
+    return clasificar_disco(d, TAX, MAPEO)
 
 
 def test_country_de_deezer_suma_familia():
@@ -32,7 +31,7 @@ def test_indie_rock_da_subgenero():
 
 def test_theaudiodb_estilo_da_subgenero():
     d = {"artista": "x", "titulo": "y", "etiquetas_extra": [{"etiqueta": "Death Metal", "origen": "theaudiodb"}]}
-    assert "death-metal" in clasificar_disco(d, TAX, MAPEO, Counter(), {})["subgeneros"]
+    assert "death-metal" in clasificar_disco(d, TAX, MAPEO)["subgeneros"]
 
 
 def test_artista_principal_y_titulo_base():

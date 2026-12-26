@@ -27,7 +27,7 @@ on:
         type: string
         default: "0"
       fases:
-        description: "Opcional: solo estas fases, separadas por comas (p. ej. mapear,clasificar_2,web); con un menos delante, todas menos esas (-recoger). Vacío = todas"
+        description: "Opcional: solo estas fases, separadas por comas (p. ej. clasificar,informe,web); con un menos delante, todas menos esas (-recoger). Vacío = todas"
         type: string
         default: ""
       solo:
@@ -130,7 +130,7 @@ jobs:
           path: data/cache/volcado_artistas.jsonl.gz
           key: volcado-artistas-no-existe
           restore-keys: volcado-artistas-
-      - name: Fases (recoger → enriquecer → clasificar → mapear → informe → web)
+      - name: Fases (recoger → enriquecer → clasificar → artistas → informe → web)
         id: fases
         env:
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}

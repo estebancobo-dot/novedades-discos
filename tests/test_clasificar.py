@@ -1,5 +1,4 @@
 """Clasificación: alias, genéricas, mapeo, ignoradas y familias."""
-from collections import Counter
 
 from scraper.clasificar import Taxonomia, clasificar_disco
 
@@ -27,9 +26,8 @@ def disco(**k):
 
 
 def clasificar(d, mapeo=None):
-    tax, desconocidas, ej = Taxonomia(TAX), Counter(), {}
-    r = clasificar_disco(d, tax, mapeo or {}, desconocidas, ej)
-    return r, desconocidas
+    mapeo = {} if mapeo is None else mapeo
+    return clasificar_disco(d, Taxonomia(TAX), mapeo), mapeo
 
 
 def test_alias_y_peso_por_origen():
@@ -48,15 +46,15 @@ def test_generica_da_familia_sin_subgenero():
 
 
 def test_mapeo_del_llm_o_wikidata():
-    mapeo = {"yacht rock": {"subgenero": "aor"}, "cosas": {"subgenero": "ninguno"}, "x": {"subgenero": "pendiente"}}
-    r, desconocidas = clasificar(disco(etiquetas_originales=["Yacht Rock", "cosas", "x"]), mapeo)
+    mapeo = {"yacht rock": {"subgenero": "aor"}, "cosas": {"subgenero": "ninguno"}}
+    r, _ = clasificar(disco(etiquetas_originales=["Yacht Rock", "cosas", "x"]), mapeo)
     assert r["subgeneros"] == ["aor"]
-    assert "x" in desconocidas and "cosas" not in desconocidas
+    assert set(mapeo) == {"yacht rock", "cosas"}
 
 
-def test_ignoradas_y_regex_no_cuentan_como_pendientes():
-    r, desconocidas = clasificar(disco(etiquetas_originales=["Vinyl", "Album Reviews", "News 2026"]))
-    assert r["subgeneros"] == [] and not desconocidas
+def test_ignoradas_y_regex_no_se_apuntan():
+    r, nuevas = clasificar(disco(etiquetas_originales=["Vinyl", "Album Reviews", "News 2026"]))
+    assert r["subgeneros"] == [] and not nuevas
 
 
 def test_alias_en_descripcion_solo_si_tiene_varias_palabras():
@@ -71,24 +69,23 @@ def test_maximo_de_subgeneros():
 
 
 def test_disco_sin_nada():
-    r, desconocidas = clasificar(disco())
+    r, nuevas = clasificar(disco())
     assert r == {"subgeneros": [], "familias_genericas": [], "familias_suman": [], "puntos": {}, "evidencia": [],
-                 "motivo_sin_subgenero": "sin_etiquetas"} and not desconocidas
+                 "motivo_sin_subgenero": "sin_etiquetas"} and not nuevas
 
 
 def test_categoria_amplia_de_discogs_no_se_trocea_y_genericas_que_suman():
-    from collections import Counter
     from scraper.clasificar import Taxonomia, clasificar_disco
     from scraper.config import cargar_yaml
     from tests.conftest import RAIZ
     tax = Taxonomia(cargar_yaml(f"{RAIZ}/data/taxonomia.yaml"))
     d = {"artista": "Morgan Myles", "titulo": "Laced", "etiquetas_extra": [{"etiqueta": "Folk, World, & Country", "origen": "discogs"}]}
-    r = clasificar_disco(d, tax, {}, Counter(), {})
+    r = clasificar_disco(d, tax, {})
     assert r["subgeneros"] == [] and r["familias_genericas"] == []       # ni "contemporary folk" ni country: no dice el género
     d = {"artista": "A", "titulo": "B", "etiquetas_originales": ["soul blues", "Blues"]}
-    assert "blues" in clasificar_disco(d, tax, {}, Counter(), {})["familias_suman"]
+    assert "blues" in clasificar_disco(d, tax, {})["familias_suman"]
     d = {"artista": "A", "titulo": "B", "etiquetas_musicbrainz_bandcamp": ["x", "y", "z", "blues"]}   # peso débil
-    assert clasificar_disco(d, tax, {}, Counter(), {})["familias_suman"] == []
+    assert clasificar_disco(d, tax, {})["familias_suman"] == []
 
 
 def test_familia_por_defecto_de_fuente_mixta_solo_sin_genero_ajeno():
@@ -104,17 +101,16 @@ def test_familia_por_defecto_de_fuente_mixta_solo_sin_genero_ajeno():
 
 def test_subgenero_secundario_necesita_apoyo():
     """Una etiqueta suelta de MusicBrainz no añade un subgénero a un disco con otro muy apoyado."""
-    from collections import Counter
     from scraper.clasificar import Taxonomia, clasificar_disco
     from scraper.config import cargar_yaml
     datos = cargar_yaml("data/taxonomia.yaml")
     tax = Taxonomia(datos)
     d = {"artista": "X", "titulo": "Y", "etiquetas_originales": ["Black Metal", "Heavy Metal"],
          "etiquetas_musicbrainz_bandcamp": ["black metal", "heavy metal", "metal", "classic rock"]}
-    subs = clasificar_disco(d, tax, {}, Counter(), {})["subgeneros"]
+    subs = clasificar_disco(d, tax, {})["subgeneros"]
     assert "black-metal" in subs and "classic-rock" not in subs
     datos["reglas"].update(apoyo_minimo_relativo=0, familia_minimo_relativo=0)          # sin las reglas, sí entraría
-    assert "classic-rock" in clasificar_disco(d, Taxonomia(datos), {}, Counter(), {})["subgeneros"]
+    assert "classic-rock" in clasificar_disco(d, Taxonomia(datos), {})["subgeneros"]
 
 
 def test_pesos_por_origen_configurables():
@@ -156,7 +152,7 @@ def test_power_metal_es_de_la_familia_metal():
     tax = Taxonomia(cargar_yaml("data/taxonomia.yaml"))
     d = {"artista": "Temperance", "titulo": "Arcani", "etiquetas_originales": ["Power Metal", "Melodic Metal"],
          "etiquetas_musicbrainz_bandcamp": ["power metal", "symphonic metal", "heavy metal"]}
-    subs = clasificar_disco(d, tax, {}, Counter(), {})["subgeneros"]
+    subs = clasificar_disco(d, tax, {})["subgeneros"]
     assert subs[0] == "heavy-metal" and tax.sub["heavy-metal"]["familia"] == "metal"
 
 
@@ -199,16 +195,15 @@ def test_largo_maximo_y_separadores_son_configurables():
 
 def test_con_los_mismos_puntos_van_por_orden_alfabetico():
     d = {"artista": "X", "titulo": "Y", "etiquetas_originales": ["beta", "alpha"]}
-    assert clasificar_disco(d, _tax_min(max_subgeneros=1), {}, Counter(), {})["subgeneros"] == ["a-sub"]
+    assert clasificar_disco(d, _tax_min(max_subgeneros=1), {})["subgeneros"] == ["a-sub"]
 
 
 def test_cambiar_un_peso_cambia_el_resultado():
     from scraper.clasificar import clasificar_disco
-    from collections import Counter
     d = {"artista": "X", "titulo": "Y", "etiquetas_originales": ["alpha"], "etiquetas_extra": [{"etiqueta": "beta", "origen": "lastfm"}]}
-    assert clasificar_disco(d, _tax_min(max_subgeneros=1, apoyo_minimo_relativo=0.9), {}, Counter(), {})["subgeneros"] == ["a-sub"]       # fuente 3 > lastfm 2
+    assert clasificar_disco(d, _tax_min(max_subgeneros=1, apoyo_minimo_relativo=0.9), {})["subgeneros"] == ["a-sub"]       # fuente 3 > lastfm 2
     t = _tax_min(max_subgeneros=1, apoyo_minimo_relativo=0.9, pesos_origen={"fuente": 1, "lastfm": 5})
-    assert clasificar_disco(d, t, {}, Counter(), {})["subgeneros"] == ["b-sub"]
+    assert clasificar_disco(d, t, {})["subgeneros"] == ["b-sub"]
 
 
 def _entorno(tmp_path, monkeypatch, cand):
@@ -247,7 +242,7 @@ def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, 
     from scraper import candidatos_io as por_mes
     p_discos = str(tmp_path / "discos.json")
     d1 = por_mes.leer(p_discos)
-    assert d1[0]["version_reglas"] == est["version_reglas"] and est["cambian_subgenero_segunda_pasada"] is None
+    assert d1[0]["version_reglas"] == est["version_reglas"] and est["cambian_subgenero"] is None
     por_mes.escribir(p_discos, [{**d1[0], "marca": 1}])         # si se repitiera, volvería a escribirlo
     C.main()
     assert por_mes.leer(p_discos)[0].get("marca") == 1           # se saltó
@@ -255,13 +250,13 @@ def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, 
     monkeypatch.setattr(C, "_bytes", lambda p: de_verdad(p) + (b"# otro" if p.endswith("consolidar.py") else b""))
     C.main()
     assert "marca" not in por_mes.leer(p_discos)[0]              # con el programa cambiado se repite, aunque los datos sean los mismos
-    # mapear resuelve «mysterycore» → beta: reglas nuevas, misma lista de candidatos → se repite y cuenta cuántos cambian
+    # alguien contesta «mysterycore» → beta: reglas nuevas, misma lista de candidatos → se repite y cuenta cuántos cambian
     por_mes.escribir(p_discos, d1)
     m = tmp_path / "mapeo_etiquetas.csv"
-    m.write_text(m.read_text(encoding="utf-8").replace("pendiente", "b-sub"), encoding="utf-8")
+    m.write_text(m.read_text(encoding="utf-8").replace("mysterycore,ninguno,musicbrainz", "mysterycore,b-sub,llm"), encoding="utf-8")
     C.main()
     est2 = json.loads((tmp_path / "estado_fuentes.json").read_text(encoding="utf-8"))["clasificacion"]
-    assert est2["version_reglas"] != est["version_reglas"] and est2["cambian_subgenero_segunda_pasada"] == 1
+    assert est2["version_reglas"] != est["version_reglas"] and est2["cambian_subgenero"] == 1
     # «veces» = en cuántos discos sale hoy la etiqueta, también si ya está resuelta: se quedaba con el número del primer día
     cand.append({**cand[0], "artista": "Eva", "titulo": "Dos", "etiquetas_originales": ["Mysterycore", "mysterycore"]})
     (tmp_path / "candidatos.json").write_text(json.dumps(cand), encoding="utf-8")
@@ -297,13 +292,12 @@ def test_rnb_y_rhythm_and_blues_dan_soul_blues():
 def test_descarte_sin_datos_distinto_de_no_es_nuestro_y_se_reintenta():
     """N9.103-4.10: mismo disco de fuente mixta: sin etiquetas → «sin datos»; con etiquetas ajenas → «no es nuestro»; al llegar
     etiquetas de la taxonomía ya no se descarta (el motivo sale del resultado de clasificar_disco, que se rehace cada pasada)."""
-    from collections import Counter
     from scraper.clasificar import MOTIVO_NO_NUESTRO, MOTIVO_SIN_DATOS, Taxonomia, clasificar_disco, motivo_fuente_mixta_sin_subgenero
     from scraper.config import cargar_yaml
     from tests.conftest import RAIZ
     tax = Taxonomia(cargar_yaml(f"{RAIZ}/data/taxonomia.yaml"))
     def r(**kw):
-        return clasificar_disco({"artista": "A", "titulo": "B", **kw}, tax, {}, Counter(), {})
+        return clasificar_disco({"artista": "A", "titulo": "B", **kw}, tax, {})
     assert motivo_fuente_mixta_sin_subgenero(r()) == MOTIVO_SIN_DATOS
     assert motivo_fuente_mixta_sin_subgenero(r(etiquetas_originales=["k-pop", "hip hop"])) == MOTIVO_NO_NUESTRO
     assert r(etiquetas_originales=["death metal"])["subgeneros"]
@@ -312,8 +306,8 @@ def test_descarte_sin_datos_distinto_de_no_es_nuestro_y_se_reintenta():
 def test_historial_de_pasadas_se_acumula_sin_duplicar_y_con_tope():
     """N9.103-4.9: bloque clasificacion del estado con historial por pasada."""
     from scraper.clasificar import historial_pasadas
-    p1 = {"fecha": "2026-12-01", "version_reglas": "v1", "huella": "a", "discos": 10, "cambian_subgenero_segunda_pasada": None, "etiquetas_pendientes": 3}
-    p2 = {"fecha": "2026-12-02", "version_reglas": "v2", "huella": "b", "discos": 11, "cambian_subgenero_segunda_pasada": 2, "etiquetas_pendientes": 1}
+    p1 = {"fecha": "2026-12-01", "version_reglas": "v1", "huella": "a", "discos": 10, "cambian_subgenero": None}
+    p2 = {"fecha": "2026-12-02", "version_reglas": "v2", "huella": "b", "discos": 11, "cambian_subgenero": 2}
     h = historial_pasadas(None, p1)
     assert h == []
     h = historial_pasadas({**p1, "historial": h}, p2)
@@ -351,7 +345,7 @@ def test_un_grupo_que_se_llama_como_un_genero_no_borra_ese_genero():
     discos = [disco(artista="Outlaw Country", sello="Third Man"), disco(artista="Country", sello="Roots / Sub Pop"), disco(artista=None, sello=None)]
     assert nombres_propios(discos, tax) == {"third man", "sub pop"}
     tax.ignorar |= nombres_propios(discos, tax)
-    r = clasificar_disco(disco(artista="Cody Jinks", etiquetas_musicbrainz_bandcamp=["outlaw country"]), tax, {}, Counter(), {})
+    r = clasificar_disco(disco(artista="Cody Jinks", etiquetas_musicbrainz_bandcamp=["outlaw country"]), tax, {})
     assert r["subgeneros"] == ["outlaw-country"]
 
 
@@ -381,5 +375,5 @@ def test_lo_que_no_entra_se_guarda_con_su_motivo_y_sus_etiquetas(tmp_path, monke
 def test_un_disco_con_tanto_ajeno_como_el_limite_ya_no_es_nuestro():
     """1,5 veces lo nuestro justas (32 discos reales están en el límite) y a partir de 4 puntos."""
     d = lambda n: {"artista": "X", "titulo": "Y", "etiquetas_originales": [], "etiquetas_extra": [{"etiqueta": "alpha", "origen": "deezer"}, *({"etiqueta": "hip hop", "origen": "theaudiodb"} for _ in range(n))]}
-    ve = lambda n, minimo: clasificar_disco(d(n), _tax_min(generos_ajenos=["hip hop"], ajenos_min=minimo), {}, Counter(), {})["motivo_sin_subgenero"]
+    ve = lambda n, minimo: clasificar_disco(d(n), _tax_min(generos_ajenos=["hip hop"], ajenos_min=minimo), {})["motivo_sin_subgenero"]
     assert (ve(2, 1), ve(3, 1), ve(3, 4), ve(4, 4)) == (None, "ajenos", None, "ajenos")

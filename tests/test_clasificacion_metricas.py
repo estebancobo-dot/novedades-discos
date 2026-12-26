@@ -87,4 +87,4 @@ def test_simular_dice_que_cambia_sin_escribir(capsys):
     assert (r["salen"], r["entran"], r["cambian"]) == (["B – 2"], ["C – 3"], ["A – 1: punk → emo"]) and "no se escribe nada" in capsys.readouterr().out
     f = getsource(clasificar.main)
     corte = f.index("return informe_simulacion(")
-    assert all(f.index(x) > corte for x in ("datos_io.escribir(", "guardar_json(")) and "and not simular:" in f[:f.index("guardar_mapeo(")]
+    assert all(f.index(x) > corte for x in ("datos_io.escribir(", "guardar_json(", "guardar_mapeo("))

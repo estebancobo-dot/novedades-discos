@@ -254,7 +254,7 @@ calendario 1.774 → 1.260, buscar 1.336 → 822, artista 1.244 → 980, Mi mús
 
 ### Entradas y salidas
 
-La fase es `python -m scraper.artistas`; va después de `clasificar_2` y antes de `informe` (`data/fases.yaml:16`).
+La fase es `python -m scraper.artistas`; va después de `clasificar` y antes de `informe` (`data/fases.yaml:16`).
 Lee los discos y escribe (`data/contratos.yaml:20-24`; rutas en `data/config.yaml`):
 
 | Fichero | Qué guarda | Hoy |
@@ -328,7 +328,7 @@ nuestro. Vive en la caché de GitHub, no en la rama `datos`. Si falta o está co
 | Campo (en `origen`) | Qué es | Fuente / límite |
 |---|---|---|
 | `fin` | año de fin (grupo disuelto, persona fallecida); `disuelto: true` si MusicBrainz dice «terminado» sin año | `life-span` |
-| `genero[]` | hasta 3 ids de subgénero de `data/taxonomia.yaml` (los géneros de MusicBrainz traducidos con `mapear.por_palabras`; lo que no encaja se descarta: taxonomía cerrada) | `genres` (`artistas.genero_max`) |
+| `genero[]` | hasta 3 ids de subgénero de `data/taxonomia.yaml` (los géneros de MusicBrainz traducidos con `mapear.resolver`; lo que no encaja se descarta: taxonomía cerrada) | `genres` (`artistas.genero_max`) |
 | `miembros[]` | `{m: mbid, n: nombre, d: año entrada, h: año salida}`; los actuales (sin `h`) primero; varias etapas se funden | `member of band`, dirección «backward» (`max_miembros: 30`) |
 | `miembro_de[]` | igual, para una persona: los grupos a los que pertenece (cada uno se puede abrir si está en la web) | `member of band`, «forward» |
 | `colaboraciones[]` | `{m, n, d, h}` | `collaboration` (`max_colaboraciones: 20`) |

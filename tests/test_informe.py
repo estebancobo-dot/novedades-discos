@@ -35,7 +35,7 @@ ESTADO = {"fecha": "2026-12-23", "ventana": ["2025-01-01", "2027-06-23"], "petic
           "fuentes": {"rev": {"nombre": "Revista", "estado": "ok", "leidas": 0, "items": 4, "menciones": {"emparejadas": 2, "sin_pareja": 6}}, "son": {"nombre": "Sonda", "estado": "ok"},
                       "aoty": {"nombre": "AOTY", "estado": "bloqueada", "detalle": "403"}, "x": {"nombre": "X", "estado": "inventado", "leidas": 3}}}
 DESCARTADOS = [{"motivo": m} for m in ("EP (según la fuente)", "EP según MusicBrainz", "EP (según la fuente)", "tipo excluido: Demo", "tipo excluido: Live")]
-MAPEO = ("etiqueta,subgenero,origen,nota,veces,ejemplo\nhonky,honky-tonk,llm,,3,\nrara,pendiente,,,2,Ej 1\nmuy rara,pendiente,,,40,Ej 2\nsin veces,pendiente,,,,Ej 3\n"
+MAPEO = ("etiqueta,subgenero,origen,nota,veces,ejemplo\nhonky,honky-tonk,llm,,3,\nrara,ninguno,musicbrainz,,2,Ej 1\nmuy rara,punk,palabras,,40,Ej 2\nsin veces,punk,wikidata,,,Ej 3\n"
          "p1,ninguno,llm,Propuesta: Cosmic Twang,4,\np2,ninguno,llm,propuesta: Cosmic Twang,1,\np3,ninguno,,PROPUESTA: Otro: raro,9,\n")
 REVISION = ("artista,titulo,resultado,nota\nA,T1,correcto,\nA,T2,correcto,bien\nA,T3,parcial,sobra uno\nA,T4,incorrecto,\nA,T5,sin_subgenero,\nA,T6,no_verificable,\nA,T7,fuera_mal,era country\nA,T8,fuera_bien,x\n")
 
@@ -77,9 +77,9 @@ def test_sin_estado_ni_descartados_ni_mapeo_lo_dice_y_no_se_inventa_nada(informa
     assert "En los 0 discos en los que la prensa da un género reconocible, el subgénero asignado lo incluye en **—**" in t and "Ejemplos de desacuerdo" not in t
     assert "De los 0 discos reseñados por la prensa, **0 (—)**" in t and "- 1 discos publicados (100 %) no tienen" in t
     assert "\nMusicBrainz: 0 consultas. Bandcamp: 0 páginas. Peticiones totales: 0.\n" in t
-    for falta in ("Menciones (titulares", "Carga ", "Webs que respondieron", "Aciertos medidos", "propuestos**", "Las pendientes no tienen"):
+    for falta in ("Menciones (titulares", "Carga ", "Webs que respondieron", "Aciertos medidos", "propuestos**"):
         assert falta not in t
-    assert "- Etiquetas en `data/mapeo_etiquetas.csv`: 0 · resueltas por el LLM: 0 · **pendientes: 0**." in t
+    assert "- Etiquetas en `data/mapeo_etiquetas.csv`: 0 · contestadas por Claude: 0 · con el árbol de géneros de MusicBrainz: 0 · por Wikidata (hasta el 26-dic-2026): 0." in t
 
 
 def test_si_album_of_the_year_se_lee_no_se_dice_que_esta_bloqueada(informar):
@@ -91,9 +91,9 @@ def test_si_album_of_the_year_se_lee_no_se_dice_que_esta_bloqueada(informar):
 
 
 def test_las_listas_largas_se_cortan(informar):
-    """Diez desacuerdos, doce incoherencias, quince duplicados y etiquetas, seis meses, cuatro fuentes y tres etiquetas por disco."""
+    """Diez desacuerdos, doce incoherencias, quince duplicados, seis meses, cuatro fuentes y tres etiquetas por disco."""
     discos = [d(f"Disco numero {i:02}", f"2026-{1 + i % 8:02}-01", "lis", *(f"f{j}" for j in range(min(i, 5))), sub=["honky-tonk"], etiquetas_originales=["aor"], artista="Uno" if i < 7 else f"Otro {i}") for i in range(20)]
-    mapeo = "etiqueta,subgenero,origen,nota,veces\n" + "".join(f"e{i},pendiente,,,{i}\n" for i in range(20)) + "".join(f"q{i},ninguno,,propuesta: Q,1\n" for i in range(8))
+    mapeo = "etiqueta,subgenero,origen,nota,veces\n" + "".join(f"q{i},ninguno,,propuesta: Q,1\n" for i in range(8))
     t = informar(discos, {"fecha": "2026-12-01"}, mapeo=mapeo)
     lineas = lambda s: [x for x in s.split("\n") if x.startswith(("- ", "  - "))]
     assert len(lineas(_seccion(t, "### ¿Asigna bien el subgénero?"))) == 10 and len(lineas(_seccion(t, "### Coherencia de la clasificación con fuentes especializadas"))) == 12
@@ -101,8 +101,7 @@ def test_las_listas_largas_se_cortan(informar):
     assert "unido: **21**" in dup and len(lineas(dup)) == 15 and lineas(dup)[0] == "- Uno: *Disco numero 00* (2026-01-01) · *Disco numero 01* (2026-02-01) — similitud 0.93"
     prensa = _seccion(t, "### Frente a cada fuente de prensa por separado")
     assert "| Mes | Web | Lista | f0 | f1 | f2 | Mejor fuente sola |" in prensa and "febrero 2026" not in prensa and prensa.count("marzo 2026") == prensa.count("agosto 2026") == 2
-    etiquetas = t.split("Las más frecuentes:\n")[1]
-    assert etiquetas.startswith("  - «e19» (19 veces;") and etiquetas.count("  - «") == 15 and "**Q**: 8 apariciones (etiquetas: q0, q1, q2, q3, q4, q5)" in etiquetas
+    assert "**Q**: 8 apariciones (etiquetas: q0, q1, q2, q3, q4, q5)" in t
 
 
 def test_duplicados_desde_un_75_por_ciento_o_con_un_titulo_dentro_del_otro(informar):

@@ -60,7 +60,7 @@ def crear(monkeypatch):
     monkeypatch.setattr(E, "aplicar_intervalo_con_clave", lambda nav, cfg: None)
     vaciadores = []
     monkeypatch.setattr(E, "registrar", vaciadores.append)
-    monkeypatch.setattr(E, "clasificar_disco", lambda d, tax, mapeo, c, e: {"subgeneros": [s for s in [*d.get("etiquetas_originales", []), *(x["etiqueta"] for x in d.get("etiquetas_extra") or [])] if s in tax.sub]})
+    monkeypatch.setattr(E, "clasificar_disco", lambda d, tax, mapeo: {"subgeneros": [s for s in [*d.get("etiquetas_originales", []), *(x["etiqueta"] for x in d.get("etiquetas_extra") or [])] if s in tax.sub]})
 
     def f(bandcamp=None, agregadores=None, dice=None, **cfg):
         en = E.Enriquecedor({"rutas": {"taxonomia": "taxo.yaml", "mapeo_etiquetas": "m.csv", "cache_etiquetas_extra": "e.json", "fuentes": "fuentes.yaml", "cache_bandcamp": "bc.json"},

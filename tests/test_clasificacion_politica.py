@@ -3,7 +3,6 @@ import copy
 import csv
 import json
 import os
-from collections import Counter
 
 import pytest
 
@@ -40,7 +39,7 @@ def test_mismos_subgeneros_que_antes_sobre_una_muestra():
     t = Taxonomia(TAXD)
     for d in datos["discos"]:
         t.ignorar = {normalizar(str(x)) for x in TAXD.get("ignorar", [])} | {normalizar(d["artista"])}
-        r = clasificar_disco(d, t, mapeo, Counter(), {})
+        r = clasificar_disco(d, t, mapeo)
         antes = d["antes"]
         assert (r["subgeneros"], r["familias_genericas"], r["familias_suman"]) == \
             (antes["subgeneros"], antes["familias_genericas"], antes["familias_suman"]), f"{d['artista']} – {d['titulo']}"
@@ -57,7 +56,7 @@ def test_mismos_subgeneros_que_antes_sobre_una_muestra():
 
 def test_evidencia_guarda_fuente_etiqueta_peso_y_subgenero():
     d = disco(etiquetas_originales=["Americana"], etiquetas_extra=[{"etiqueta": "outlaw country", "origen": "deezer"}])
-    r = clasificar_disco(d, tax(), {}, Counter(), {})
+    r = clasificar_disco(d, tax(), {})
     assert set(r["subgeneros"]) == {"americana", "outlaw-country"}
     por_sub = {e["subgenero"]: e for e in r["evidencia"]}
     assert por_sub["americana"] == {"fuente": "fuente", "etiqueta": "Americana", "peso": POL["reglas"]["pesos_origen"]["fuente"],
@@ -72,7 +71,7 @@ def test_evidencia_guarda_fuente_etiqueta_peso_y_subgenero():
     (disco(etiquetas_musicbrainz_bandcamp=["k-pop", "kpop", "hip hop"], etiquetas_originales=["outlaw country"]), "ajenos"),
 ])
 def test_motivo_sin_subgenero(d, motivo):
-    r = clasificar_disco(d, tax(), {}, Counter(), {})
+    r = clasificar_disco(d, tax(), {})
     assert r["subgeneros"] == [] and r["motivo_sin_subgenero"] == motivo
     assert motivo in POL["motivos_sin_subgenero"]
 
@@ -81,23 +80,23 @@ def test_motivo_sin_subgenero(d, motivo):
 def test_cambiar_un_peso_cambia_el_resultado():
     d = disco(etiquetas_originales=["Americana"], etiquetas_extra=[{"etiqueta": "outlaw country", "origen": "lastfm"}])
     base = {"apoyo_minimo_relativo": 0.9}
-    r1 = clasificar_disco(d, tax(**base), {}, Counter(), {})["subgeneros"]
+    r1 = clasificar_disco(d, tax(**base), {})["subgeneros"]
     pesos = {**POL["reglas"]["pesos_origen"], "lastfm": 5}
-    r2 = clasificar_disco(d, tax(**base, pesos_origen=pesos), {}, Counter(), {})["subgeneros"]
+    r2 = clasificar_disco(d, tax(**base, pesos_origen=pesos), {})["subgeneros"]
     assert r1 == ["americana"] and r2 == ["outlaw-country"]
 
 
 def test_cambiar_un_umbral_cambia_el_resultado():
     d = disco(etiquetas_originales=["Americana"], etiquetas_extra=[{"etiqueta": "outlaw country", "origen": "lastfm"}])
-    assert len(clasificar_disco(d, tax(apoyo_minimo_relativo=0), {}, Counter(), {})["subgeneros"]) == 2
-    assert clasificar_disco(d, tax(apoyo_minimo_relativo=0.9), {}, Counter(), {})["subgeneros"] == ["americana"]
-    assert len(clasificar_disco(d, tax(apoyo_minimo_relativo=0, max_subgeneros=1), {}, Counter(), {})["subgeneros"]) == 1
+    assert len(clasificar_disco(d, tax(apoyo_minimo_relativo=0), {})["subgeneros"]) == 2
+    assert clasificar_disco(d, tax(apoyo_minimo_relativo=0.9), {})["subgeneros"] == ["americana"]
+    assert len(clasificar_disco(d, tax(apoyo_minimo_relativo=0, max_subgeneros=1), {})["subgeneros"]) == 1
 
 
 def test_el_umbral_de_generica_fuerte_es_configurable():
     d = disco(etiquetas_extra=[{"etiqueta": "country", "origen": "deezer"}], requiere_subgenero=True)
-    assert clasificar_disco(d, tax(), {}, Counter(), {})["familias_suman"] == ["country"]
-    assert clasificar_disco(d, tax(generica_fuerte_min_peso=9), {}, Counter(), {})["familias_suman"] == []
+    assert clasificar_disco(d, tax(), {})["familias_suman"] == ["country"]
+    assert clasificar_disco(d, tax(generica_fuerte_min_peso=9), {})["familias_suman"] == []
 
 
 def test_la_politica_no_deja_claves_sin_valor_y_falla_en_voz_alta():
@@ -108,7 +107,7 @@ def test_la_politica_no_deja_claves_sin_valor_y_falla_en_voz_alta():
     assert not {"pesos_origen", "apoyo_minimo_relativo", "max_subgeneros", "ajenos_ratio"} & set(TAXD["reglas"])
     pobre = {"reglas": {k: v for k, v in POL["reglas"].items() if k != "ajenos_min"}}
     with pytest.raises(KeyError, match="ajenos_min"):
-        clasificar_disco(disco(etiquetas_originales=["Americana"]), Taxonomia(TAXD, pobre), {}, Counter(), {})
+        clasificar_disco(disco(etiquetas_originales=["Americana"]), Taxonomia(TAXD, pobre), {})
 
 
 def test_la_version_de_reglas_incluye_la_politica():
@@ -149,10 +148,10 @@ def test_una_generica_mapeada_da_familia_sin_inventar_subgenero():
     m = {"country music": {"etiqueta": "country music", "subgenero": "ninguno", "origen": "wikidata", "nota": "", "tipo": "generica",
                            "familia": "country"}}
     d = disco(etiquetas_extra=[{"etiqueta": "Country Music", "origen": "deezer"}], requiere_subgenero=True)
-    r = clasificar_disco(d, t, m, Counter(), {})
+    r = clasificar_disco(d, t, m)
     assert r["subgeneros"] == [] and r["familias_suman"] == ["country"] and r["motivo_sin_subgenero"] == "solo_genericas"
     assert r["evidencia"][0]["via"] == "mapeo_generica" and r["evidencia"][0]["subgenero"] is None
-    assert clasificar_disco(d, t, {}, Counter(), {})["familias_suman"] == []                 # antes: «ninguno», sin familia
+    assert clasificar_disco(d, t, {})["familias_suman"] == ["country"]        # sin la fila sale lo mismo: lo dice MusicBrainz
 
 
 def test_en_el_mapeo_real_ninguna_generica_queda_ninguno():
@@ -174,7 +173,7 @@ def test_en_el_mapeo_real_ninguna_generica_queda_ninguno():
 
 # ---------------------------------------------------------------- N9.103-4.6: alias amplios (nashville, experimental, vaporwave, soft rock, pop rock, hard rock)
 def _subs(**k):
-    return clasificar_disco(disco(**k), tax(), {}, Counter(), {})["subgeneros"]
+    return clasificar_disco(disco(**k), tax(), {})["subgeneros"]
 
 
 def test_alias_amplios_con_apoyo_experimental_y_soft_rock():

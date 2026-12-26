@@ -563,7 +563,7 @@ def test_recalcular_aplica_reglas_nuevas_sin_volver_a_las_revistas(entorno, monk
     llamadas = []
     monkeypatch.setattr(pipeline, "_correr", lambda argv, espera=90: llamadas.append(argv[4]) or 0)
     assert pipeline.main(["--recalcular"]) == 0
-    assert llamadas == ["scraper.clasificar", "scraper.mapear", "scraper.clasificar", "scraper.informe", "scraper.web", "scraper.validar", "scraper.auditoria"]
+    assert llamadas == ["scraper.clasificar", "scraper.informe", "scraper.web", "scraper.validar", "scraper.auditoria"]
     assert not {"scraper.recoger", "scraper.enriquecer", "scraper.criticas_wikipedia", "scraper.busqueda_inversa", "scraper.artistas"} & set(llamadas)
     assert not estado.exists() and json.loads(manual.read_text())["terminada"] is True
 

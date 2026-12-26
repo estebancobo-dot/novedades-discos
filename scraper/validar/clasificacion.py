@@ -225,9 +225,9 @@ def frente_a_wikipedia(discos: list[dict], ref: list[dict], tax, mapeo: dict | N
         if not d or not dice:
             continue
         suyas = frozenset().union(*dice) - {""}
-        r = clasificar_disco({**d, "etiquetas_originales": [e for e in d.get("etiquetas_originales") or [] if e not in palabras | {x["genero"]}]}, tax, mapeo, Counter(), {})
+        r = clasificar_disco({**d, "etiquetas_originales": [e for e in d.get("etiquetas_originales") or [] if e not in palabras | {x["genero"]}]}, tax, mapeo)
         nuestras = {tax.sub[s]["familia"] for s in r["subgeneros"]} | set(r["familias_suman"] if r["subgeneros"] else r["familias_genericas"])
-        juez = {s for t in palabras for s in tax.alias.get(normalizar(t), ())}
+        juez = {s for t in palabras for s in tax.alias.get(normalizar(t), ()) if normalizar(t) not in tax.ajenos}      # «R&B» a secas no es nuestro (decidido el 26-dic): tampoco aquí
         n.update(discos=1, justas=nuestras == suyas, de_fuera=not suyas, inventado=bool(nuestras and not suyas), con_juez=bool(juez), aciertan=bool(juez & set(r["subgeneros"])))
         if suyas:
             otra = bool(nuestras) and not suyas & nuestras

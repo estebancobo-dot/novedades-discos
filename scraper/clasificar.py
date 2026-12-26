@@ -4,9 +4,9 @@ Para cada disco reúne sus etiquetas (pistas de la fuente, géneros de
 MusicBrainz, etiquetas de Bandcamp, descripciones) y las traduce a subgéneros
 de data/taxonomia.yaml mediante:
   1. los alias de la taxonomía,
-  2. data/mapeo_etiquetas.csv (respuestas del LLM, una sola vez por etiqueta).
-Las etiquetas que no encajan se apuntan en el CSV como "pendiente" para que un
-LLM las clasifique una única vez. Nunca se crean subgéneros nuevos."""
+  2. data/mapeo_etiquetas.csv (lo que contestaron personas, Claude o Wikidata, una sola vez por etiqueta),
+  3. y las demás, al momento, con el árbol de géneros de MusicBrainz (scraper/mapear.py).
+Nunca se crean subgéneros nuevos."""
 from __future__ import annotations
 
 import csv
@@ -99,7 +99,8 @@ def arbol_musicbrainz() -> dict[str, frozenset[str]]:
         filas = [x.rstrip("\n").partition("\t") for x in f if x.strip()]
     arbol: dict[str, set[str]] = defaultdict(set)
     for g, _, p in filas:
-        arbol[normalizar(g)] |= {normalizar(x) for x in p.split(" | ") if x} - {normalizar(g)}
+        if normalizar(g):          # los que solo tienen nombre en otro alfabeto se quedan sin letras: eran todos el mismo género, vacío
+            arbol[normalizar(g)] |= {normalizar(x) for x in p.split(" | ")} - {normalizar(g), ""}
     return {g: frozenset(p) for g, p in arbol.items()}
 
 
@@ -241,7 +242,7 @@ def guardar_mapeo(p: str, mapeo: dict[str, dict]):
     with escribir(p, newline="") as f:
         w = csv.DictWriter(f, fieldnames=CAMPOS_CSV)
         w.writeheader()
-        for k in sorted(mapeo, key=lambda k: (mapeo[k]["subgenero"] != "pendiente", k)):
+        for k in sorted(mapeo):
             w.writerow({c: mapeo[k].get(c, "") for c in CAMPOS_CSV})
 
 
@@ -281,11 +282,11 @@ def _sin_genero_ajeno(d: dict, tax: Taxonomia, r: dict) -> bool:
 
 
 def historial_pasadas(previo: dict | None, actual: dict, maximo: int = 30) -> list[dict]:
-    """N9.103-4.9: historial de pasadas de clasificar (version_reglas, discos, cambios de subgénero, pendientes). Se conserva el de la
+    """N9.103-4.9: historial de pasadas de clasificar (version_reglas, discos, cambios de subgénero). Se conserva el de la
     pasada anterior y se añade la anterior misma; una pasada repetida (misma fecha y versión) sustituye a la suya en lugar de duplicarse."""
     hist = list((previo or {}).get("historial") or [])
     if previo:
-        hist.append({k: previo.get(k) for k in ("fecha", "version_reglas", "huella", "discos", "cambian_subgenero_segunda_pasada", "etiquetas_pendientes", "acierto")})
+        hist.append({k: previo.get(k) for k in ("fecha", "version_reglas", "huella", "discos", "cambian_subgenero", "acierto")})
     vistos, res = set(), []
     for h in reversed(hist):
         clave = (h.get("fecha"), h.get("version_reglas"), h.get("huella"))
@@ -319,9 +320,10 @@ def motivo_fuente_mixta_sin_subgenero(r: dict) -> str:
     return MOTIVO_SIN_DATOS if r.get("motivo_sin_subgenero") == "sin_etiquetas" else MOTIVO_NO_NUESTRO
 
 
-def interpretar(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter, ejemplo: dict) -> dict:
+def interpretar(d: dict, tax: Taxonomia, mapeo: dict) -> dict:
     """Capa 1 de 3 (N9.103-4.13): LEE las etiquetas y descripciones del disco y las traduce a puntos por subgénero, familias genéricas y
-    rastro de evidencias. No decide nada: no hay umbrales de salida aquí. Apunta las etiquetas desconocidas en `desconocidas`/`ejemplo`."""
+    rastro de evidencias. No decide nada: no hay umbrales de salida aquí. Una etiqueta que no está en `mapeo` se resuelve al momento y se añade."""
+    from .mapear import resolver          # import tardío: mapear importa este módulo
     puntos: Counter = Counter()
     evid: list[dict] = []
     amp: list[tuple] = []                      # alias amplios pendientes de resolver (N9.103-4.6)
@@ -335,15 +337,15 @@ def interpretar(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter, eje
             if fam or palabra not in suyo:         # el grupo Darkside o el disco «MAD!» no son del género que se llama así
                 voz[fam].setdefault((palabra, origen.replace("_top", "")), peso)      # la misma palabra de la misma fuente cuenta una vez
     for etiqueta, origen in etiquetas_de(d, tax):
-        reconocida = False
         entera = normalizar(etiqueta)
         trozos = [etiqueta] if _conocida_entera(entera, tax, mapeo) else _trocear(etiqueta, tax.rx_troceo)
         peso = tax.pesos.get(origen, 1)
         for trozo in trozos:
             n = normalizar(trozo)
             if not n or n in tax.ignorar:
-                reconocida = True
                 continue
+            if (len(trozos) == 1 or trozo != etiqueta) and n not in mapeo and n not in tax.alias and n not in tax.genericas and len(n) <= tax.largo_max and not tax.ruido_por_regla(n):      # la lista entera no: se resuelven sus partes. Un nombre, título, lugar o sello no se apunta (N9.103-4.7)
+                mapeo[n] = {**resolver(trozo, tax), "ejemplo": f"{d['artista']} – {d['titulo']}"}
             fam_map = es_generica_mapeada(mapeo.get(n))
             apunta(n, origen, peso)
             if n in tax.alias:
@@ -353,7 +355,6 @@ def interpretar(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter, eje
                         continue
                     puntos[s] += peso
                     evid.append({"fuente": origen, "etiqueta": trozo, "peso": peso, "subgenero": s, "via": "alias"})
-                reconocida = True
             elif n in tax.genericas or fam_map:
                 fam = tax.genericas.get(n) or fam_map
                 familias_gen.add(fam)
@@ -361,20 +362,11 @@ def interpretar(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter, eje
                     familias_gen_fuertes.add(fam)
                 evid.append({"fuente": origen, "etiqueta": trozo, "peso": peso, "subgenero": None, "familia": fam,
                              "via": "generica" if n in tax.genericas else "mapeo_generica"})
-                reconocida = True
-            elif n in mapeo and mapeo[n]["subgenero"] not in ("pendiente", ""):
+            elif n in mapeo:
                 for s in mapeo[n]["subgenero"].split("|"):
                     if s in tax.sub:
                         puntos[s] += peso
                         evid.append({"fuente": origen, "etiqueta": trozo, "peso": peso, "subgenero": s, "via": "mapeo"})
-                reconocida = True
-            elif n not in mapeo and tax.ruido_por_regla(n):
-                reconocida = True                  # N9.103-4.7: nombre, título, lugar o sello; decidido al momento, sin fila en el mapeo
-        if not reconocida:
-            n = normalizar(etiqueta)
-            if n and len(n) <= tax.largo_max:
-                desconocidas[n] += 1
-                ejemplo.setdefault(n, (etiqueta, f"{d['artista']} – {d['titulo']}"))
     if tax.rx_texto:
         for texto in d.get("descripciones", []):
             for m in sorted(set(tax.rx_texto.findall(normalizar(texto)))):
@@ -439,10 +431,10 @@ def decidir(d: dict, tax: Taxonomia, lectura: dict) -> dict:
             "evidencia": _evidencia_final(evid, set(subs), tax), "motivo_sin_subgenero": motivo}
 
 
-def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter, ejemplo: dict) -> dict:
+def clasificar_disco(d: dict, tax: Taxonomia, mapeo: dict) -> dict:
     """Decide los subgéneros de un disco (modelo «puntos»): interpretar → decidir (N9.103-4.13). Además de la decisión devuelve su rastro
     (N9.102-2.3): `evidencia` (qué etiqueta, de qué fuente, con qué peso y a qué subgénero apunta) y `motivo_sin_subgenero`."""
-    return decidir(d, tax, interpretar(d, tax, mapeo, desconocidas, ejemplo))
+    return decidir(d, tax, interpretar(d, tax, mapeo))
 
 
 def _evidencia_final(evid: list[dict], subs: set[str], tax: Taxonomia) -> list[dict]:
@@ -550,8 +542,10 @@ def _sha(*partes) -> str:
 
 def version_reglas(tax_datos: dict, mapeo: dict, reglas_config: dict | None = None, politica: dict | None = None) -> str:
     """T-C4: huella de todo lo que decide una clasificación (taxonomía + mapeo de etiquetas resuelto + reglas de config).
-    Cambiar un alias, un peso o una fila del mapeo cambia la huella; el orden de las claves y las cifras de «veces» no."""
-    fijo = {e: m.get("subgenero", "") for e, m in sorted(mapeo.items()) if m.get("subgenero") not in ("pendiente", "", None)}
+    Cambiar un alias, un peso o una fila del mapeo cambia la huella; el orden de las claves, las cifras de «veces» y las filas que se calculan solas, no."""
+    from .mapear import solo_contestadas
+    mapeo = solo_contestadas(mapeo)
+    fijo = {e: m.get("subgenero", "") for e, m in sorted(mapeo.items()) if m.get("subgenero")}
     fijo.update({e: "generica:" + m["familia"] for e, m in sorted(mapeo.items()) if es_generica_mapeada(m)})
     politica = cargar_politica() if politica is None else politica          # los pesos y umbrales también deciden
     return _sha(json.dumps(tax_datos, sort_keys=True, default=str, ensure_ascii=False),
@@ -575,7 +569,7 @@ def _huella_entradas(config: dict, rutas: dict, version: str, ventana) -> str:
     except (ValueError, KeyError, TypeError):
         desc = None
     aqui = os.path.dirname(os.path.abspath(__file__))
-    codigo = _sha(*(_bytes(os.path.join(aqui, f)) for f in ("clasificar.py", "consolidar.py", "fusion.py", "util.py")))
+    codigo = _sha(*(_bytes(os.path.join(aqui, f)) for f in ("clasificar.py", "consolidar.py", "fusion.py", "mapear.py", "util.py")))
     return _sha(version, codigo, datos_io.huella(config, "candidato"), json.dumps(desc, sort_keys=True, ensure_ascii=False), _bytes(ruta(rutas["fuentes"])),
                 _bytes(ruta("data/revision_descartes.csv")), _bytes(ruta(RUTA_GENEROS)), json.dumps(sorted(generos_de_la_copia(config))), json.dumps(config.get("consolidacion") or {}, sort_keys=True, default=str),
                 json.dumps(ventana))
@@ -585,7 +579,6 @@ def depurar_guardados(config) -> int:
     """N9.108/N9.107: sin candidatos (solo viven en la caché de Actions, no en `datos`) no se puede reclasificar, pero sí aplicar a los discos ya
     guardados las reglas de descarte que no necesitan reclasificar: alfabeto no latino y identificador de menos de 3 caracteres.
     Devuelve cuántos quita."""
-    datos_io.preparar(config, "clasificar_2")
     discos = datos_io.leer(config, "disco")
     tope = (config.get("reglas") or {}).get("max_no_latino")
     tope = float(tope) if tope is not None else None
@@ -615,7 +608,7 @@ def depurar_guardados(config) -> int:
         descartados += [{"artista": d["artista"], "titulo": d["titulo"], "motivo": "clasificación: " + m} for d, m in fuera]
         datos_io.escribir(config, "disco", [d for d, _ in quedan])
         datos_io.escribir(config, "descartado", sorted(descartados, key=lambda x: x["motivo"]))
-    datos_io.terminar(config, "clasificar_2")
+    datos_io.terminar(config, "clasificar")
     print(f"Depuración de los discos guardados (sin candidatos): {len(fuera)} fuera, {len(quedan)} se quedan.")
     return len(fuera)
 
@@ -676,12 +669,11 @@ def main():
     fuentes = {f["id"]: f for f in cargar_yaml(rutas["fuentes"])["fuentes"]}
     p_mapeo = ruta(rutas["mapeo_etiquetas"])
     mapeo = cargar_mapeo(p_mapeo)
-    from .mapear import completar_mapeo          # import tardío: mapear importa este módulo
+    from .mapear import completar_mapeo, solo_contestadas          # import tardío: mapear importa este módulo
+    mapeo = solo_contestadas(mapeo)          # las demás se calculan otra vez al leer los discos
     simular = "--simular" in sys.argv[1:]        # N9.423: repite toda la clasificación sin escribir nada y dice qué cambiaría
-    if completar_mapeo(mapeo, tax) and not simular:              # 2.1 / 2.2: tipo, familia y confianza de cada fila (idempotente)
-        guardar_mapeo(p_mapeo, mapeo)
-    # T-C4 / T-D2: huella de las reglas y de las entradas; si nada cambió desde la última pasada (p. ej. clasificar_2 tras un mapear
-    # sin etiquetas nuevas), no se repite: ahorra el tiempo y el commit. `--forzar` la repite siempre.
+    completar_mapeo(mapeo, tax)              # 2.1 / 2.2: tipo y familia de cada fila (idempotente)
+    # T-C4 / T-D2: huella de las reglas y de las entradas; si nada cambió desde la última pasada, no se repite: ahorra el tiempo y el commit. `--forzar` la repite siempre.
     estado_p = ruta(rutas["estado_fuentes"])
     estado_prev = _leer_json_o(estado_p, {})
     ventana = estado_prev.get("ventana") or ["", "9999"]
@@ -730,7 +722,6 @@ def main():
     # Corte exacto de la ventana (por si la recogida se hizo con otra configuración).
     # nombres de artistas y sellos del propio conjunto: como etiqueta no dicen nada del género
     tax.ignorar |= nombres_propios(discos, tax)
-    desconocidas, ejemplo = Counter(), {}
     quedan = []
     rx_no_disco = re.compile(config["reglas"]["no_es_disco"]) if config["reglas"].get("no_es_disco") else None
     rx_generico = re.compile(config["reglas"]["artista_generico"]) if config["reglas"].get("artista_generico") else None
@@ -767,7 +758,7 @@ def main():
             descartados.append({"artista": d["artista"], "titulo": d["titulo"], "fuentes": [x["id"] for x in d["fuentes"]],
                                 "motivo": f"no es un disco de un artista: recopilatorio de varios («{d['artista']}»)", "fecha": d["fecha"]})
             return
-        r = clasificar_disco(d, tax, mapeo, desconocidas, ejemplo)
+        r = clasificar_disco(d, tax, mapeo)
         subs = r["subgeneros"]
         familias, motivo = aplicar(d, r, fuentes, tax, familia_fuente, min_resenas_album, listas_bastan)
         if motivo:
@@ -793,12 +784,6 @@ def main():
     if simular:
         return informe_simulacion(datos_io.leer(config, "disco", []) or [], quedan)
     hoy = dt.date.today().isoformat()
-    for n, veces in desconocidas.items():
-        if n in mapeo:
-            mapeo[n]["veces"] = veces
-        else:
-            et, ej = ejemplo[n]
-            mapeo[n] = {"etiqueta": et, "subgenero": "pendiente", "origen": "", "fecha": hoy, "veces": veces, "ejemplo": ej}
     # en cuántos discos sale hoy cada etiqueta: se quedaba en lo que hubiera el día que se resolvió («Classical Period», 1, y son 134) y las propuestas salían mal ordenadas
     discos_con = Counter(n for d in discos for n in {normalizar(t) for e, _ in etiquetas_de(d, tax) for t in (e, *_trocear(e, tax.rx_troceo))})
     for n, fila in mapeo.items():
@@ -808,7 +793,7 @@ def main():
         d["estado"] = "proximamente" if (d.get("fecha") or "") > hoy else "publicado"
     datos_io.escribir(config, "disco", quedan)                  # N9.102-P4: almacén (solo las filas que cambian) + JSON si hay doble escritura
     datos_io.escribir(config, "descartado", sorted(descartados, key=lambda x: x["motivo"]))
-    # T-D1: cuántos discos cambian de subgénero en la segunda pasada sobre los mismos candidatos (¿sirve clasificar_2?)
+    # T-D1: con los mismos candidatos, cuántos discos cambian de subgénero respecto a la pasada anterior: lo que ha hecho un cambio de reglas
     cambian = None
     if isinstance(discos_prev, list):
         antes = {(normalizar(x.get("artista")), normalizar(x.get("titulo"))): x.get("subgeneros") for x in discos_prev}
@@ -817,18 +802,16 @@ def main():
     estado_nuevo = _leer_json_o(estado_p, {})
     previo = estado_nuevo.get("clasificacion")
     estado_nuevo["clasificacion"] = {"version_reglas": version, "huella": huella, "candidatos": _sha(datos_io.huella(config, "candidato")),
-                                     "fecha": hoy, "discos": len(quedan), "cambian_subgenero_segunda_pasada": cambian,
-                                     "etiquetas_pendientes": sum(1 for v in mapeo.values() if v["subgenero"] == "pendiente"),
+                                     "fecha": hoy, "discos": len(quedan), "cambian_subgenero": cambian,
                                      "acierto": acierto_muestra(quedan),
                                      "descartes_por_motivo": dict(Counter(x["motivo"] for x in descartados if x["motivo"].startswith("clasificación:")))}
     estado_nuevo["clasificacion"]["historial"] = historial_pasadas(previo, estado_nuevo["clasificacion"])
     guardar_json(estado_p, estado_nuevo, ensure_ascii=False, indent=1)
     if cambian is not None:
-        print(f"Segunda pasada: {cambian} discos cambian de subgénero")
-    pend = sum(1 for v in mapeo.values() if v["subgenero"] == "pendiente")
+        print(f"Con los mismos candidatos, {cambian} discos cambian de subgénero")
     con = sum(1 for d in quedan if d["subgeneros"])
     n_dan = sum(1 for x in descartados if x["motivo"] == MOTIVO_DAÑADO)
-    print(f"Discos: {len(quedan)} · con subgénero: {con} · etiquetas pendientes de mapear: {pend} · registros dañados apartados: {n_dan}")
+    print(f"Discos: {len(quedan)} · con subgénero: {con} · etiquetas resueltas con MusicBrainz: {sum(1 for f in mapeo.values() if f['origen'] == 'musicbrainz')} · registros dañados apartados: {n_dan}")
     if quedan:
         datos_io.terminar(config, "clasificar")   # N9.102-P4: contrato (debe haber discos en el almacén)
     else:                                         # 0 discos no es un fallo del almacén (pruebas con un solo registro dañado); lo vigilan humo y validar

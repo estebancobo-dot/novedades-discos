@@ -50,12 +50,12 @@ def generos_de(info: dict, tax, maximo: int = 3) -> list[str]:
     (ids de data/taxonomia.yaml). Lo que no encaja se descarta: nunca se crea un subgénero."""
     if tax is None:
         return []
-    from .mapear import por_palabras
+    from .mapear import resolver
     res: list[str] = []
     for g in sorted(info.get("genres") or [], key=lambda g: -(g.get("count") or 0)):
-        sid = por_palabras(g.get("name") or "", tax)
-        if sid and sid not in res:
-            res.append(sid)
+        for sid in resolver(g.get("name") or "", tax)["subgenero"].split("|"):
+            if sid in tax.sub and sid not in res:
+                res.append(sid)
     return res[:maximo]
 
 

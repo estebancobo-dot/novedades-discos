@@ -1,6 +1,6 @@
 """Orquestador de fases, reanudable:  python -m scraper.pipeline [--incremental] [--nueva] [--git]
 
-Ejecuta en orden recoger → enriquecer → criticas → clasificar → mapear → clasificar → informe → web.
+Ejecuta en orden recoger → enriquecer → criticas → clasificar → artistas → informe → web (data/fases.yaml).
 Cada fase es un proceso aparte y su resultado queda en archivos (data/, docs/, site/), así
 que si la ejecución se corta (reinicio de la máquina, límite de tiempo de la Action, error
 de red), al relanzar este mismo comando se sigue por la primera fase que no terminó.
@@ -40,7 +40,6 @@ from .estado import desviacion_pct, estimado_inicial, mas_larga
 from .http import guardar_json
 
 # (nombre, módulo, argumentos), en orden topológico. N9.323: salen de data/fases.yaml (scraper/fases.py); si falta, la lista de siempre.
-# "mapear" resuelve etiquetas nuevas sin LLM; después se vuelve a clasificar para aprovecharlas.
 FASES = cargar_fases()
 # Valores por defecto; los reales salen de data/config.yaml → persistencia (N9.84/A21)
 CADUCIDAD_DIAS = 7          # una ejecución a medias más antigua no se reanuda: se empieza otra (cada fase que avanza renueva el plazo: «renovada»)
@@ -589,7 +588,7 @@ def _a_la_carta(o: argparse.Namespace, modo: str) -> dict | int:
     """Ejecución nueva de `--fases`, `--desde`, `--solo` o `--fechas`: las fases que no se piden se dan por hechas."""
     nombres = [f[0] for f in FASES]
     pedidas, nota = nombres, ""
-    if o.fases:                                         # p. ej. --fases=mapear,clasificar_2,web
+    if o.fases:                                         # p. ej. --fases=clasificar,informe,web
         pedidas, nota = o.fases.split(","), NO_PEDIDA
         if all(x.startswith("-") for x in pedidas):      # N9.655: «--fases=-recoger,-portadas» = todas menos esas
             fuera = [x[1:] for x in pedidas]

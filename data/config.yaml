@@ -31,7 +31,7 @@ almacen:
   freno: {tablas: [candidato, disco], desde: 1000, minimo: 0.8}
   por_mes: [disco]         # N9.658: además de los candidatos, se guardan en un fichero por mes (data/discos/AAAA-MM.jsonl): caben más años
   # true = además se escriben los JSON (data/candidatos/*, data/discos/*, descartados.json) y mandan si cambian por fuera:
-  # sirve para comparar las dos vías. Solo se puede poner false cuando TODAS las fases lean del almacén (hoy mapear, artistas, web… leen el JSON).
+  # sirve para comparar las dos vías. Solo se puede poner false cuando TODAS las fases lean del almacén (hoy artistas, web… leen el JSON).
   doble_escritura: true
 
 recogida:
@@ -440,7 +440,7 @@ enriquecimiento:
     tidal: {comprobar: true, max_por_carga: 1500, dias_vivo: 60, dias_muerto: 14}   # N0.17: quita los enlaces a discos que Tidal ya no tiene
     theaudiodb: {activo: true, max_por_carga: 1200, solo_si_sin_resolver: true, refrescar_dias: 180, url: "https://www.theaudiodb.com/api/v1/json/123/search.php?s={artista}"}   # género/estilo del artista (clave pública 123). E4 (13-dic, medido con la rama datos): SE MANTIENE, 1.080 discos tienen subgénero útil solo por ella; E2: solo se pregunta si lo demás no resolvió, y con tope se empieza por los artistas sin consultar
   # Mapeo de etiquetas con la API de pago de Anthropic: DESACTIVADO (decisión del usuario: sin gasto).
-  # Si alguna vez quedan etiquetas que Wikidata no resuelve, se contestan en una sesión con scraper.etiquetas_llm (plan Pro).
+  # Las etiquetas nuevas las resuelve scraper/mapear.py con el árbol de géneros de MusicBrainz, sin red ni IA.
   llm: {activo: false}
 
 rutas:
@@ -548,8 +548,6 @@ artistas:
          refrescar_dias: 90, refrescar_lb_dias: 14, max_consultas_deezer: 12000,     # 4 por segundo: caben en los 60 min de subpasos.fama_deezer
          enlazar_wikidata: true, lote_enlace: 400, refrescar_enlace_dias: 180}   # N9.568: número de Deezer por Wikidata para los artistas sin ningún disco allí
 
-# T-M3 (scraper/mapear.py): una respuesta negativa de Wikidata se reintenta pasado este tiempo, con tope por ejecución
-mapear: {reintento_ninguno_wikidata_dias: 180, reintento_ninguno_maximo: 200}
 
 # N9.84 (A1, A3, A4, A21): qué va a git, puntos de control y reanudación del orquestador (scraper/pipeline.py)
 persistencia:
@@ -563,12 +561,12 @@ persistencia:
   git_tope_seg: 240              # una orden de git que no termina en este tiempo se corta y no se repite (una subida colgada paraba la carga sin decir nada)
   git_cerrojo_seg: 60            # el cerrojo que deja un git muerto se quita pasado este tiempo (antes no se guardaba nada y acababa en verde)
   fallos_seguidos_max: 3         # si la misma fase falla tantas veces, esa carga no se sigue más: la siguiente empieza de nuevo y vuelve a leer las revistas
-  tope_fase_min: {clasificar: 30, mapear: 120, clasificar_2: 30, informe: 30, web: 30, validar: 30, auditoria: 30}   # las que no van a internet (o casi) tardan menos de 13 min: si pasan de esto, están colgadas y se paran con error
+  tope_fase_min: {clasificar: 30, informe: 30, web: 30, validar: 30, auditoria: 30}   # las que no van a internet (o casi) tardan menos de 13 min: si pasan de esto, están colgadas y se paran con error
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 7    # una ejecución a medias más antigua no se reanuda; cada reanudación renueva el plazo (N9.302)
   semanal_automatica: true      # N9.517: true = si la última recogida tiene más de `validacion.datos_max_dias` − 1 días, la revisión diaria lanza la semanal
   fases_no_criticas: [titulares, artistas, sellos, informe, portadas, referencias, auditoria]   # `artistas` (N9.81-C-T-A7): si Wikidata, Deezer o ListenBrainz cortan, se para y se avisa, pero la web sale con lo que había. D.1.1/D.6.2/N9.308: si fallan se apunta el aviso y la ejecución sigue (una portada rota no para web ni validar)
-  fases_recalculo: [clasificar, mapear, clasificar_2, informe, web, validar, auditoria]   # N9.477: modo=recalcular: reglas nuevas sobre lo ya leído, sin ir a las revistas (el 22-dic estas fases sumaron unos 9 min; la carga completa, más de 7 h)
+  fases_recalculo: [clasificar, informe, web, validar, auditoria]   # N9.477: modo=recalcular: reglas nuevas sobre lo ya leído, sin ir a las revistas (el 22-dic estas fases sumaron unos 9 min; la carga completa, más de 7 h)
   codigo_parcial: 75             # código de salida del pipeline cuando se para por tiempo (EX_TEMPFAIL): no es éxito ni fallo
   punto_control:
     cada_minutos: 30             # subida periódica de las cachés pequeñas mientras una fase sigue en marcha
@@ -814,7 +812,6 @@ humo:
         tidal: {max_por_carga: 40}
         theaudiodb: {max_por_carga: 40}
     artistas: {max_consultas: 40, wd_max_por_ejecucion: 20, parecidos: {maximo: 40}, fama: {max_consultas_deezer: 40}, subpasos: {popularidad: {minutos: 0.4}, fama_listenbrainz: {minutos: 0.4}, fama_deezer: {minutos: 0.4}, resolver_nombres: {minutos: 0.4}, fichas_y_discografias: {minutos: 1.2}, parecidos: {minutos: 0.6}, biografias: {minutos: 0.4}}}   # 21-dic (N9.313): cada subpaso con su presupuesto pequeño; la fase termina sola (código 0) dentro de los 300 s
-    mapear: {reintento_ninguno_maximo: 20}
     portadas: {max_por_ejecucion: 30}
     criticas_wikipedia: {max_articulos: 40}
     busqueda_inversa: {max_paginas: 1, solo: [klof, joyzine, punknews, diymag]}      # una de cada clase: el 24-dic, seis pruebas seguidas a las 63 hicieron que cuatro pidieran verificación

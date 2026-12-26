@@ -438,17 +438,15 @@ para que no cambien las direcciones de los RSS y calendarios; `rockmetal` se par
 - **Lista cerrada.** Un disco puede tener varios subgéneros, pero solo de esta lista.
 - **Alias por subgénero**: las distintas formas de escribir la misma etiqueta en las fuentes («alt country»,
   «alternative country», «insurgent country» → alt-country).
-- **Las etiquetas que no encajan se preguntan una sola vez al LLM** («¿a qué subgénero de esta lista corresponde, o a
-  ninguno?») y la respuesta se guarda en `data/mapeo_etiquetas.csv` (5.321 filas). Nunca se repite la pregunta.
+- **Las etiquetas nuevas las resuelve el árbol de géneros de MusicBrainz**, sin preguntar a nadie. Las 3.021 que contestó Claude se guardan en `data/mapeo_etiquetas.csv`.
 - **Nunca se crean subgéneros nuevos automáticamente**: se proponen y los decide el usuario.
 
 ## Géneros: cómo se decide el de cada disco
 
 ### El recorrido
-1. **`clasificar`** (25 s): junta las etiquetas de cada disco, las traduce a nuestros subgéneros y decide. Lo que no conoce lo apunta como «pendiente».
-2. **`mapear`** (393 s): resuelve las etiquetas pendientes. Primero fuera lo que no nombra un género, luego por palabras, luego Wikidata.
-3. **`clasificar_2`** (28 s): repite el paso 1 con lo aprendido. En la última carga cambió 43 discos. Si nada cambió, se salta.
-4. Al final de la carga hay un paso de Claude para las etiquetas que queden. **Hoy no hace nada** (N9.320).
+Una fase, `clasificar`: junta las etiquetas de cada disco, las traduce a nuestros subgéneros y decide. Una etiqueta nueva se resuelve al momento (`scraper/mapear.py`):
+se sube por el árbol de MusicBrainz hasta el primer género que conocemos; si MusicBrainz no la tiene, manda su final («Finnish *death metal*»); lo que no nombra un género no cuenta.
+Lo que contestaron personas, Claude o Wikidata se respeta. Hasta el 26-dic eran tres fases: apuntar, preguntar a Wikidata (393 s; 33 min con 444 nuevas) y repetir; sale lo mismo.
 
 ### Entradas y salidas
 | Qué | Dónde |
@@ -456,7 +454,7 @@ para que no cambien las direcciones de los RSS y calendarios; `rockmetal` se par
 | Lista cerrada: 9 familias y 54 subgéneros, con sus alias | `data/taxonomia.yaml` (`main`) |
 | Pesos, topes, mínimos y desempate | `data/clasificacion.yaml` (`main`) |
 | Qué es un género y de cuál es hijo: 2.870 nombres de MusicBrainz | `data/generos_musicbrainz.txt` (`main`) |
-| Traducción de etiquetas aprendida (5.321 filas) | `data/mapeo_etiquetas.csv` (`datos`) |
+| Traducción de etiquetas: 3.361 contestadas y las calculadas | `data/mapeo_etiquetas.csv` (`datos`) |
 | Discos con género, subgéneros, evidencia y motivo | almacén de la rama `datos` |
 | Historial de 30 pasadas, versión de reglas, acierto | `data/estado_fuentes.json`, bloque `clasificacion` (`datos`) |
 | Muestra revisada: 330 de prueba y 162 de ajuste | `data/revision_clasificacion.csv` (`datos`) |
@@ -474,10 +472,6 @@ para que no cambien las direcciones de los RSS y calendarios; `rockmetal` se par
 - Si no hay subgénero se apunta el motivo. Hoy ningún disco está sin motivo ni sin evidencia.
 - «Sin datos» (951 descartes) se reintenta; «no es nuestro» (3.188), no.
 - El código está en tres capas: `interpretar`, `decidir`, `aplicar`. Un disco dañado se aparta y la fase sigue.
-
-### Servicios y límites
-- Solo `mapear` usa la red: Wikidata, unos 3,2-3,5 s por etiqueta, máximo 1.000 por ejecución, guarda cada 50, corta con 5 fallos seguidos.
-- Lo que Wikidata no supo se vuelve a preguntar a los 180 días, 200 por carga como mucho.
 
 ### Resultado de hoy
 | Medida | Valor |
@@ -510,8 +504,7 @@ rock alternativo (0,67).
 | Embeddings MiniLM / modelo NLI | 65/31 y 50/46 (acuerdo / falsos positivos) |
 | Embeddings Model2Vec, umbral 0,7 / 0,8 | cubre 71 / 39 %, acuerdo 87 / 90 %, falsos 6,3 / 2,3 % |
 | Clasificar por audio (Essentia) | 56/41; no hay audio y la licencia no lo permite |
-
-Model2Vec es lo único con cifras aceptables, pero ahorraría minutos de Wikidata que hoy no molestan (393 s y 0 pendientes).
+| Solo la palabra final, dentro de la etiqueta o ninguna regla de palabras | igual (179, 178 y 180 de 276): manda la final |
 
 ### Trampas
 - `data/mapeo_etiquetas.csv` no está en `main`. En GitHub las pruebas corren con la tabla vacía; en local, con la real si se han superpuesto los datos.

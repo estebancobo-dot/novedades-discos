@@ -10,7 +10,7 @@ import sys
 from .config import cargar_config
 
 # desde aquí la carga reescribe la web: copiar portadas a la vez chocaría al subir (site/data)
-FASES_QUE_CHOCAN_DESDE = "clasificar_2"
+FASES_QUE_CHOCAN_DESDE = "artistas"
 
 
 def decidir(lista: dict, indices: dict, estado: dict) -> tuple[bool, str]:

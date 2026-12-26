@@ -15,9 +15,7 @@ fases:
   enriquecer:       {lee: [tabla:candidato],                   escribe: [tabla:candidato]}
   criticas:         {lee: [tabla:candidato],                   escribe: [tabla:candidato, fichero:cache_criticas_wikipedia, fichero:referencia_wikipedia]}
   busqueda_inversa: {lee: [tabla:candidato],                   escribe: [tabla:candidato]}
-  clasificar:       {lee: [tabla:candidato],                   escribe: [tabla:disco]}
-  mapear:           {lee: [tabla:disco],                       escribe: [tabla:disco, fichero:mapeo_etiquetas]}
-  clasificar_2:     {lee: [tabla:disco],                       escribe: [tabla:disco]}
+  clasificar:       {lee: [tabla:candidato],                   escribe: [tabla:disco, fichero:mapeo_etiquetas]}
   artistas:         {lee: [tabla:disco],                       escribe: [fichero:cache_artistas, fichero:fama_artistas, fichero:parecidos_artistas,
                                                                         fichero:popularidad, fichero:popularidad_estado, fichero:cache_artistas_busqueda,
                                                                         fichero:cache_bio_artistas, fichero:metricas_artistas, fichero:estado_artistas,
