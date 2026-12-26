@@ -1433663,6 +1433663,57 @@
 "rg_total": 15,
 "wd_visto": 2
 },
+"afbfaa45-d43c-4d2c-bdbb-0d324f1312ba": {
+"discografia": [
+{
+"a": "2022",
+"rg": "31bc1fcc-3715-46d9-ab09-691a2a952d75",
+"t": "In Lieu Of Light",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "590f1e8c-dc4a-4f5c-aaaa-73e6a141fd14",
+"t": "un | love",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "ff40f4a6-3c12-471b-8828-e6291883cb1e",
+"t": "Arms of a Dream",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "e3caf43f-42f1-418e-9afa-1973dc71267a",
+"t": "Funeral Sky",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Reuben and the Dark",
+"origen": {
+"ciudad": "Calgary",
+"inicio": "2012",
+"miembros": [
+{
+"m": "3b45c063-6ff5-498b-a702-da02f1f7456d",
+"n": "Brock Geiger"
+},
+{
+"m": "ca1f17ce-3c55-469e-9dfb-a046d9fc5b7d",
+"n": "Reuben Bullock"
+}
+],
+"pais": "CA",
+"tipo": "Group",
+"wikidata": "Q20685291"
+},
+"rg_leidos": 9,
+"rg_total": 9,
+"wd_visto": 2
+},
 "afc127f9-a29b-41cb-bf97-8afb65393a2e": {
 "discografia": [
 {
@@ -1462947,6 +1462998,30 @@
 },
 "rg_leidos": 3,
 "rg_total": 3,
+"wd_visto": 2
+},
+"b259364c-3763-45c9-8168-ba9ffd6d01fb": {
+"discografia": [
+{
+"a": "2024",
+"rg": "1c105256-6a86-4223-acd5-f3f095029eec",
+"t": "Are You Flirting With Me",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Bureau de Change",
+"origen": {
+"genero": [
+"post-punk",
+"punk"
+],
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "b25b6669-e368-4566-bdeb-0481fa22fb4d": {

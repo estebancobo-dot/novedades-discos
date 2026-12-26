@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-26 17:06 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T17:03:10+00:00.
+Escrito solo el 2026-12-26 19:07 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T17:03:10+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
@@ -22,7 +22,7 @@ Escrito solo el 2026-12-26 17:06 UTC (proceso y validación: `python -m scraper.
 
 ## En marcha
 
-- Proceso de datos (incremental), empezado el 2026-12-26 11:50 UTC: fase **artistas** (9 de 16). Faltan: sellos, informe, portadas, web, referencias, validar, auditoria.
+- Proceso de datos (incremental), empezado el 2026-12-26 11:50 UTC: fase **—** (9 de 16). Faltan: sellos, informe, portadas, web, referencias, validar, auditoria.
 
 ## Qué falta para terminar
 
@@ -49,10 +49,10 @@ Escrito solo el 2026-12-26 17:06 UTC (proceso y validación: `python -m scraper.
 
 Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o casi nunca acierta).
 
-- 🟢 **MusicBrainz**: 13774 de 15939 fichas con país de origen (86,4 %) · última carga: 248 peticiones, 16 errores
-- 🟢 **ListenBrainz**: 14777 de 16070 artistas con oyentes (92,0 %) · última carga: 252 peticiones, 0 errores
-- 🟢 **Deezer**: 14907 de 18547 artistas con seguidores (80,4 %) · última carga: 284 peticiones, 0 errores
-- 🟢 **Wikidata**: 5061 de 5683 biografías con texto (89,1 %)
+- 🟢 **MusicBrainz**: 14550 de 16903 fichas con país de origen (86,1 %) · última carga: 1376 peticiones, 35 errores
+- 🟢 **ListenBrainz**: 14816 de 16109 artistas con oyentes (92,0 %) · última carga: 47 peticiones, 0 errores
+- 🟢 **Deezer**: 14908 de 18547 artistas con seguidores (80,4 %) · última carga: 1 peticiones, 0 errores
+- 🟢 **Wikidata**: 5262 de 5906 biografías con texto (89,1 %) · última carga: 11 peticiones, 0 errores
 - 🟢 **TheAudioDB**: 1874 de 9124 artistas con género o estilo (20,5 %)
 
 ## Tus peticiones pendientes
