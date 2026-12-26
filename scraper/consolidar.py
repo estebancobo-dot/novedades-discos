@@ -14,14 +14,14 @@ import hashlib
 import json
 import os
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 from rapidfuzz.distance import Levenshtein
 
 from .config import cargar_yaml, ruta
-from .fusion import de_relleno
+from .fusion import de_relleno, sin_repetir
 from .resenas import completar_resenas
-from .util import clave_nombre, fraccion_no_latina, normalizar, similitud, sin_acentos
+from .util import CIFRAS, canon, clave_nombre, fraccion_no_latina, normalizar, similitud, sin_acentos
 
 LISTAS = ("fuentes", "resenas", "etiquetas_originales", "etiquetas_musicbrainz_bandcamp", "descripciones")
 
@@ -46,9 +46,11 @@ def _sin_dia_el_mismo_anio(d: dict, q: dict) -> bool:
 
 
 def _unir_lista(a: list, b: list) -> list:
+    if any(isinstance(x, dict) for x in a + b):
+        return sin_repetir(a + b)
     vistos, out = set(), []
     for x in a + b:
-        k = repr(sorted(x.items())) if isinstance(x, dict) else normalizar(str(x))
+        k = normalizar(str(x))
         if k not in vistos:
             vistos.add(k)
             out.append(x)
@@ -77,20 +79,6 @@ def fusionar(base: dict, otro: dict) -> dict:
     return res
 
 
-ABREVIATURAS = {"pt": "part", "pts": "parts", "vol": "volume", "vols": "volumes"}
-
-
-def canon(t: str | None, equivalentes: dict | None = None) -> str:
-    """Título normalizado y sin abreviaturas ("Pt. III" = "Part III", "Vol. 2" = "Volume 2").
-    'equivalentes' (config) iguala grafías especiales: "ei8ht" = "eight". El número de una parte, volumen o acto, o el del final, en cifras:
-    "Part I" = "Part 1", "Volume Two" = "Volume 2", "Month of May I" = "Month of May 1"."""
-    p = [ABREVIATURAS.get(x, x) for x in normalizar(t).split()]
-    p = [CIFRAS[x] if x in CIFRAS and i and (p[i - 1] in ("volume", "part", "chapter", "act", "book") or i == len(p) - 1) else x for i, x in enumerate(p)]
-    n = " ".join(p)
-    return (equivalentes or {}).get(n, n)
-
-
-CIFRAS = {x: str(n) for v in ("i ii iii iv v vi vii viii ix x xi xii xiii xiv xv", "one two three four five six seven eight nine ten") for n, x in enumerate(v.split(), 1)}
 NUMERALES = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv", "vol", "volume", "part", "pt", "chapter"}
 
 
@@ -416,12 +404,14 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
     uniones = 0
     # 0) un titular mal partido («Robin Trower – One Moment In Time» como artista y «Live In The USA» como título):
     #    si lo que va antes del guion es el artista de otro disco, ese es el artista y el resto pasa al título
-    artistas = {clave_nombre(d.get("artista")) for d in discos}
+    #    (si el nombre entero firma más de un disco, es que se llama así)
+    artistas = Counter(clave_nombre(d.get("artista")) for d in discos)
     reparados = []
     for d in discos:
+        d = {**d, **{k: sin_repetir(d[k]) for k in ("fuentes", "resenas") if d.get(k)}}
         a = d.get("artista") or ""
         m = re.match(r"^(.+?)\s+[–—-]\s+(.+)$", a)
-        if m and clave_nombre(a) not in artistas - {clave_nombre(a)} and clave_nombre(m.group(1)) in artistas:
+        if m and artistas[clave_nombre(a)] < 2 and clave_nombre(m.group(1)) in artistas:
             d = {**d, "artista": m.group(1).strip(), "titulo": f"{m.group(2).strip()} {d.get('titulo') or ''}".strip()}
         reparados.append(d)
     discos = _artista_dentro_del_titular([fecha_por_resenas(d) for d in reparados], dias_identico, equivalentes)

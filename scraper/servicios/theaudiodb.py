@@ -14,7 +14,7 @@ class TheAudioDB(Servicio):
         e = self.cache.get(f"tadb:{normalizar(artista)}")
         return "" if e is None else (e.get("f", "0") if isinstance(e, dict) else "0")
 
-    def theaudiodb(self, artista: str) -> list[str]:
+    def theaudiodb(self, artista: str, mbid: str | None = None) -> list[str]:
         """Género y estilo del ARTISTA (clave pública de prueba, sin registro). N0.19: 14 de 40 discos sin etiquetas.
         La caché guarda {v: [...], f: fecha} (lee también la lista antigua) y la respuesta se repite pasados `refrescar_dias`."""
         k = f"tadb:{normalizar(artista)}"
@@ -33,7 +33,8 @@ class TheAudioDB(Servicio):
         d = self._json("theaudiodb", cfg["url"].format(artista=urllib.parse.quote(artista)))
         if d is None:
             return (e.get("v", []) if isinstance(e, dict) else e) if e is not None else []     # falló la petición: se conserva lo que había
-        a = next(iter((d or {}).get("artists") or []), None)
+        # con dos artistas del mismo nombre, el nuestro: la ficha dice su número de MusicBrainz
+        a = next((x for x in (d or {}).get("artists") or [] if not mbid or (x.get("strMusicBrainzID") or mbid) == mbid), None)
         res = []
         if a and similitud(a.get("strArtist"), artista) >= self.parecido:
             res = list(dict.fromkeys(x for x in (a.get("strGenre"), a.get("strStyle")) if x))

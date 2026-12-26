@@ -6,7 +6,7 @@
 //   --url   mide una web ya publicada en lugar de servir la carpeta (con --real: portadas reales, sin sustituir)
 // Presupuestos: data/presupuesto_rendimiento.yaml (claves fluidez_*). Sale con código 1 si se supera alguno.
 const playwright = require('playwright');
-const { lanzarMotor } = require('./fluidez_imagenes.cjs');
+const { lanzarMotor, bajar } = require('./fluidez_imagenes.cjs');
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 
 const args = process.argv.slice(2);
@@ -182,7 +182,7 @@ function analizar(frames) {
     // 4. scroll rápido: 8 deslizamientos de 1.000 px en 0,9 s desde arriba
     { const { ctx, p, cov } = await abrir(false); await p.goto(BASE); await listo(p); await p.waitForTimeout(2500);
       await p.evaluate(() => { scrollTo(0, 0); __f.reset(); }); await p.waitForTimeout(400); cov.n = 0; cov.kb = 0;
-      await p.mouse.move(200, 400); for (let i = 0; i < 8; i++) { await p.mouse.wheel(0, 1000); await p.waitForTimeout(110); }
+      await p.mouse.move(200, 400); for (let i = 0; i < 8; i++) { await bajar(p, MOTOR, 1000); await p.waitForTimeout(110); }
       const cob = {}; const t0 = Date.now();
       for (const ms of [250, 1000, 3000]) { await p.waitForTimeout(Math.max(0, ms - (Date.now() - t0))); const c = await p.evaluate(() => __f.cobertura()); cob[ms] = c.vis ? Math.round(100 * c.pint / c.vis) : 100; cob['vis' + ms] = c.vis; }
       const r = await recoger(p);
@@ -192,7 +192,7 @@ function analizar(frames) {
     //    (con el cargador de 40 % y 150 ms de N9.94 salía 15–31 %; con el «lazy» nativo y con el actual, 0) y el tiempo máximo que una portada visible espera.
     { const { ctx, p, c, cov } = await abrir(false); await p.goto(BASE); await listo(p); await p.waitForTimeout(2500);
       await p.evaluate(() => { scrollTo(0, 0); }); await p.waitForTimeout(500); await p.evaluate(() => __f.reset());
-      const ini = Date.now(); let ult = ini; while (Date.now() - ini < 3300) { await new Promise(r => setTimeout(r, 16)); const a = Date.now(), dt = (a - ult) / 1000; ult = a; if (c) await c.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 200, y: 400, deltaX: 0, deltaY: 1200 * dt }); else await p.mouse.wheel(0, 1200 * dt); }
+      const ini = Date.now(); let ult = ini; while (Date.now() - ini < 3300) { await new Promise(r => setTimeout(r, 16)); const a = Date.now(), dt = (a - ult) / 1000; ult = a; if (c) await c.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 200, y: 400, deltaX: 0, deltaY: 1200 * dt }); else await bajar(p, MOTOR, 1200 * dt); }
       await p.waitForTimeout(1500);
       const r = await recoger(p); let sinT = 0, visT = 0, racha = 0, rachaMax = 0;
       for (let i = 0; i < r.frames.length - 1; i++) { const f = r.frames[i], dt = r.frames[i + 1].t - f.t; sinT += (f.vis - f.pint) * dt; visT += f.vis * dt; if (f.vis > f.pint) { racha += dt; rachaMax = Math.max(rachaMax, racha); } else racha = 0; }

@@ -6,7 +6,7 @@ import datetime as dt
 import hashlib
 import json
 import os
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 from ..http import guardar_json
 from ..lectores import Item, ResultadoFuente
@@ -102,6 +102,18 @@ def evaluar_caida(historial: list, modo: str, n_items: int, cfg: dict | None = N
         if media >= float(cfg.get("minimo_media", 10)) and n_items < media * float(cfg.get("fraccion_minima", 0.5)):
             aviso = f"{n_items} items frente a una media de {media:.0f} en las últimas {len(previas)} lecturas: ¿caída o cambio de formato?"
     return (list(historial) + [[modo, n_items]])[-(n_hist * 2):], aviso
+
+
+def semanas_cortas(items: list[Item], conocidos: list[dict], fuente: str, desde: dt.date, hoy: dt.date, cfg: dict | None = None) -> str | None:
+    """N9.679: semanas de estreno de las que esta fuente ya había dado muchos discos y ahora trae menos de `fraccion_minima`. El total no lo ve: en diciembre de 2026
+    Pause & Play cambió de formato, la semana del 21 de agosto pasó de 61 discos a 1 y la fuente seguía dando miles. Cuenta con la fecha que dio la propia fuente (`salida`)."""
+    cfg = cfg or {}
+    lunes = lambda f: f - dt.timedelta(days=f.weekday())
+    ahora = Counter(lunes(i.fecha) for i in items if i.fecha and i.fecha_tipo == "lanzamiento")
+    antes = Counter(lunes(dt.date.fromisoformat(f["salida"])) for d in conocidos for f in d.get("fuentes") or [] if f["id"] == fuente and f.get("salida"))
+    mal = [f"{s} ({ahora[s]} de {n})" for s, n in sorted(antes.items())
+           if lunes(desde) < s <= hoy and n >= float(cfg.get("minimo_semana", 10)) and ahora[s] < n * float(cfg.get("fraccion_minima", 0.5))]
+    return f"semanas con muchos menos discos que antes: {', '.join(mal[:6])}" if mal else None
 
 
 def aportacion_por_fuente(salida: list[dict], men_fuente: dict | None = None) -> dict[str, dict]:

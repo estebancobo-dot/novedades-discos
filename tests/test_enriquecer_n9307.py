@@ -71,7 +71,7 @@ def test_main_vacia_en_sigterm_aparta_el_disco_roto_y_escribe_candidatos_por_blo
 def test_theaudiodb_solo_se_pregunta_por_lo_que_nadie_mas_resolvio(tmp_path, monkeypatch):
     """N9.81-B-E2: el tope de consultas se gastaba siempre en los mismos, aunque ya tuvieran su estilo."""
     preguntados = []
-    monkeypatch.setattr(E.Extras, "theaudiodb", lambda self, artista: preguntados.append(artista) or [])
+    monkeypatch.setattr(E.Extras, "theaudiodb", lambda self, artista, mbid=None: preguntados.append(artista) or [])
 
     def tocar(ee, candidatos):
         ee["theaudiodb"] = {"activo": True}

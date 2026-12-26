@@ -1,18 +1,29 @@
-"""N7.2: scripts/subir.sh no hace push si pytest falla."""
+"""N7.2: scripts/subir.sh no sube nada si falla una prueba o el guardado."""
 import os
 import subprocess
-import tempfile
+
+import pytest
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def test_subir_para_si_pytest_falla():
-    """En un repositorio de mentira con una prueba rota, el script sale con error y no llega al push."""
-    with tempfile.TemporaryDirectory() as d:
-        os.makedirs(os.path.join(d, "scripts"))
-        os.makedirs(os.path.join(d, "tests"))
-        sh = open(os.path.join(RAIZ, "scripts/subir.sh"), encoding="utf-8").read()
-        open(os.path.join(d, "scripts/subir.sh"), "w").write(sh)
-        open(os.path.join(d, "tests/test_rota.py"), "w").write("def test_rota():\n    assert False\n")
-        r = subprocess.run(["bash", "scripts/subir.sh"], cwd=d, capture_output=True, text=True)
-        assert r.returncode != 0 and "Subido" not in r.stdout
+@pytest.mark.parametrize("caso, sube", [("bien", True), ("prueba rota", False), ("commit rechazado", False)])
+def test_solo_sube_si_todo_va_bien(tmp_path, caso, sube):
+    """Repositorio de mentira con su remoto: el guion es el real; `python` contesta lo que diga el caso (antes el guion caía en su primera línea y la prueba pasaba siempre)."""
+    copia, origen, bin_ = tmp_path / "copia", tmp_path / "origen", tmp_path / "bin"
+    for d in (copia / "scripts", bin_):
+        d.mkdir(parents=True)
+    (copia / "scripts/subir.sh").write_text(open(os.path.join(RAIZ, "scripts/subir.sh"), encoding="utf-8").read(), encoding="utf-8")
+    (bin_ / "python").write_text("#!/bin/sh\ncase \"$*\" in *pytest*) exit %d;; esac\n" % (caso == "prueba rota"))
+    (bin_ / "python").chmod(0o755)
+    env = {**os.environ, "RAMA": "rama", "PATH": f"{bin_}:{os.environ['PATH']}", **{f"GIT_{q}_{k}": "x@x" for q in ("AUTHOR", "COMMITTER") for k in ("NAME", "EMAIL")}}
+    g = lambda *a: subprocess.run(["git", *a], cwd=copia, check=True, capture_output=True, text=True, env=env).stdout.strip()
+    subprocess.run(["git", "init", "-q", "--bare", str(origen)], check=True)
+    g("init", "-q", "-b", "rama"), g("remote", "add", "origin", str(origen)), g("add", "-A"), g("commit", "-qm", "uno"), g("push", "-q", "origin", "rama")
+    if caso == "commit rechazado":
+        (copia / ".git/hooks/pre-commit").write_text("#!/bin/sh\nexit 1\n")
+        (copia / ".git/hooks/pre-commit").chmod(0o755)
+    (copia / "nuevo.txt").write_text("x")
+    r = subprocess.run(["bash", "scripts/subir.sh", "dos"], cwd=copia, capture_output=True, text=True, env=env)
+    assert (r.returncode == 0, "Subido" in r.stdout) == (sube, sube), r.stderr
+    assert (g("log", "-1", "--format=%s", "origin/rama") == "dos") is sube

@@ -1,5 +1,6 @@
 """N7.4: la carga larga se para sola antes del límite de GitHub, para que se guarde lo hecho."""
 import glob
+import json
 import os
 import re
 
@@ -51,6 +52,7 @@ def test_la_validacion_tras_la_parada_sube_y_si_no_puede_falla_a_la_vista():
     chk = next(p for p in pasos if p.get("name") == "Comprobar que la validación se subió")
     assert "steps.validacion.outputs.sin_subir == 'si'" in chk["if"] and "exit 1" in chk["run"] and chk["if"].startswith("always()")
     assert pasos.index(chk) > pasos.index(val)
+    assert "steps.validacion.outcome == 'failure'" in chk["if"], "cortada a los 20 min o caída antes de subir, la carga salía en verde"
 
 
 def test_la_cache_de_actions_es_un_solo_fichero_y_se_comprueba_que_se_guardo():
@@ -90,6 +92,32 @@ def test_aviso_no_interpola_el_evento_dentro_de_la_orden_y_dice_si_es_parcial():
     assert "scraper.aviso" in run and "Pasos que fallaron" in txt
 
 
+def test_avisa_de_todo_lo_que_falla_sin_que_nadie_mire():
+    """26-dic: 9 publicaciones en rojo y 2 cortadas por tiempo sin aviso: no se escuchaban. Fuera, lo que se lanza a mano y el propio aviso."""
+    import glob
+    nombres = {_wf(os.path.basename(p))["name"] for p in glob.glob(os.path.join(RAIZ, ".github/workflows/*.yml"))}
+    aviso = _wf("aviso.yml")
+    assert set(aviso[True]["workflow_run"]["workflows"]) == nombres - {aviso["name"], _wf("mutacion.yml")["name"]}
+    assert "'cancelled'" in aviso["jobs"]["avisar"]["if"] and "'timed_out'" in aviso["jobs"]["avisar"]["if"]
+
+
+def test_ninguna_descarga_de_git_se_queda_colgada():
+    """26-dic: un `git fetch` estuvo 45 minutos callado y paró la cola de publicación."""
+    import glob
+    for p in glob.glob(os.path.join(RAIZ, ".github/workflows/*.yml")):
+        w = _wf(os.path.basename(p))
+        if "actions/checkout" in str(w["jobs"]) or "git fetch" in str(w["jobs"]):
+            assert w["env"] == {"GIT_HTTP_LOW_SPEED_LIMIT": 1000, "GIT_HTTP_LOW_SPEED_TIME": 60}, os.path.basename(p)
+
+
+def test_un_programa_que_falla_no_se_esconde_dentro_de_echo():
+    """`echo "x=$(programa)"` sale bien aunque el programa falle: la clave de la caché de los volcados quedaba vacía."""
+    import glob
+    mal = [(os.path.basename(p), ln.strip()) for p in glob.glob(os.path.join(RAIZ, ".github/workflows/*.yml"))
+           for ln in open(p, encoding="utf-8") if re.search(r'echo "\w+=\$\(python', ln)]
+    assert not mal, mal
+
+
 # ---- N1.4–N1.6 (7-dic-2026): publicar la web no espera a las cargas de datos ----
 def _wf(nombre):
     import yaml
@@ -98,8 +126,12 @@ def _wf(nombre):
 
 def test_publicar_tiene_su_propia_cola_distinta_de_la_de_datos():
     pub, sem = _wf("publicar.yml"), _wf("semanal.yml")
-    assert pub["concurrency"]["group"] == "publicar"
-    assert "'datos'" in sem["concurrency"]["group"] and pub["concurrency"]["group"] not in sem["concurrency"]["group"]     # humo tiene su cola, el resto «datos»
+    cola, vigila = (pub["jobs"][j]["concurrency"] for j in ("publicar", "comprobar"))
+    assert cola["group"] == "publicar" and cola["cancel-in-progress"] is False and "concurrency" not in pub
+    assert "'datos'" in sem["concurrency"]["group"] and cola["group"] not in sem["concurrency"]["group"]     # humo tiene su cola, el resto «datos»
+    # 26-dic: comprobar la web publicada (10 min) no hace esperar a la siguiente publicación, y si sale otra versión se comprueba esa
+    assert vigila == {"group": "comprobar-publicada", "cancel-in-progress": True} and pub["jobs"]["comprobar"]["needs"] == "publicar"
+    assert "tests/e2e" not in str(pub["jobs"]["publicar"]["steps"]) and len([p for p in pub["jobs"]["comprobar"]["steps"] if "tests/e2e/" in str(p.get("run"))]) == 5
 
 
 def test_la_semanal_ya_no_despliega_ni_se_lanza_por_cambios_de_la_web():
@@ -140,7 +172,7 @@ def test_las_cargas_de_datos_trabajan_solo_en_la_rama_datos():
 
 def test_publicar_pone_los_datos_de_datos_sobre_el_codigo_de_main():
     txt = open(os.path.join(RAIZ, ".github/workflows/publicar.yml"), encoding="utf-8").read()
-    assert "ref: main" in txt and "git fetch -q origin datos" in txt and "scraper.ramas superponer" in txt
+    assert "ref: main" in txt and "git fetch -q --depth=1 origin datos" in txt and "scraper.ramas superponer" in txt
     assert txt.index("scraper.ramas superponer") < txt.index("upload-pages-artifact")   # antes de empaquetar la web
 
 
@@ -282,6 +314,9 @@ def test_la_cache_de_actions_se_guarda_antes_de_validar():
     gua = _indice(pasos, lambda p: str(p.get("uses", "")).startswith("actions/cache/save"))
     assert emp < gua < val
     assert str(pasos[emp].get("if")).startswith("always()") and str(pasos[gua].get("if")).startswith("always()")
+    # 26-dic: con la copia abierta a medias se guardaba el trozo (601 páginas de 2.000 en la prueba) y la carga siguiente partía de él
+    abre = _indice(pasos, lambda p: p.get("id") == "descomprimir")
+    assert abre < emp and "steps.descomprimir.outcome == 'success'" in pasos[emp]["if"] and "empaquetada == 'si'" in pasos[gua]["if"]
     assert pasos[-1]["name"].startswith("Comprobar que la caché se guardó")
 
 
@@ -363,6 +398,8 @@ def test_la_linea_base_de_avisos_falla_solo_con_avisos_nuevos(tmp_path):
     assert lw.main([str(act), str(zz), "--base", str(base)]) == 0          # los mismos avisos: bien
     act.write_text(act.read_text() * 2, encoding="utf-8")                  # el mismo aviso dos veces: uno nuevo
     assert lw.main([str(act), str(zz), "--base", str(base)]) == 1
+    act.write_text("", encoding="utf-8")                                   # un aviso admitido que ya no sale: hay que quitarlo de la lista, o cabe otro nuevo en su sitio
+    assert lw.main([str(act), str(zz), "--base", str(base)]) == 1
     # shellcheck pone línea y columna del script en el texto: mover una línea no es un aviso nuevo (N9.516)
     sc = '{"message":"SC2012:info:%d:78: usa find","filepath":".github/workflows/x.yml"}'
     assert not lw.comparar(lw.claves_actionlint(sc % 8), lw.leer_base("1\t" + lw.claves_actionlint(sc % 7)[0])[0])
@@ -412,12 +449,18 @@ def test_quien_lanza_las_pantallas_instala_lo_que_piden():
         with open(p, encoding="utf-8") as f:
             piden |= {m.split("/")[0] for m in re.findall(r"""(?:require|require\.resolve)\(['"]([a-z][^'"]*)['"]\)""", f.read())}
     piden -= {"path", "fs", "http", "os", "url"} | {m for m in piden if m.startswith("node:")}
+    with open(os.path.join(RAIZ, "package.json"), encoding="utf-8") as f, open(os.path.join(RAIZ, "package-lock.json"), encoding="utf-8") as g:
+        paquete, fijado = json.load(f), json.load(g)["packages"]
+    assert not piden - set(paquete["devDependencies"])
+    assert all(p.get("integrity") for r, p in fijado.items() if r), "cada paquete lleva su huella: no puede cambiar sin que se note"
+    assert {**fijado[""]["devDependencies"], **fijado[""]["optionalDependencies"]} == {**paquete["devDependencies"], **paquete["optionalDependencies"]}
     assert "axe-core" in piden and "playwright" in piden
     for p in glob.glob(os.path.join(RAIZ, ".github/workflows/*.yml")):
         with open(p, encoding="utf-8") as f:
             txt = f.read()
+        assert "npm install" not in txt, f"{os.path.basename(p)}: `npm install` trae lo que haya ese día; `npm ci` trae lo de package-lock.json"
         if "tests/e2e/pantallas" in txt:
-            assert not (falta := {m for m in piden if f"{m}@" not in txt}), f"{os.path.basename(p)} no instala {falta}"
+            assert "npm ci --ignore-scripts" in txt, f"{os.path.basename(p)} no instala lo que pide"
 
 
 def test_la_copia_de_seguridad_sube_la_nueva_antes_de_borrar_las_viejas():
@@ -547,6 +590,7 @@ def test_no_se_publica_codigo_subido_despues_de_las_pruebas(tmp_path):
     pasos = yaml.safe_load(open(os.path.join(RAIZ, ".github/workflows/publicar-rama.yml"), encoding="utf-8"))["jobs"]
     orden = next(p["run"] for j in pasos.values() for p in j["steps"] if p.get("name") == "Fusionar a main y publicar la web")
     trozo = orden[:orden.index("# N1.7")] + "\necho FUSIONA\n"
+    assert '-f sha="$(git rev-parse FETCH_HEAD)"' in orden, "GitHub rechaza la fusión si la rama cambia después de mirarla"
     g = lambda *a, d=tmp_path / "copia": subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@x", *a], cwd=d, check=True, capture_output=True, text=True).stdout.strip()
     (tmp_path / "copia").mkdir()
     g("init", "-q", "--bare", str(tmp_path / "origen"))

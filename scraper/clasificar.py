@@ -744,6 +744,8 @@ def main():
             et, ej = ejemplo[n]
             mapeo[n] = {"etiqueta": et, "subgenero": "pendiente", "origen": "", "fecha": hoy, "veces": veces, "ejemplo": ej}
     guardar_mapeo(p_mapeo, mapeo)
+    for d in quedan:                                            # unir dos fichas o fiarse de una reseña cambia la fecha; el estado sale siempre de ella
+        d["estado"] = "proximamente" if (d.get("fecha") or "") > hoy else "publicado"
     datos_io.escribir(config, "disco", quedan)                  # N9.102-P4: almacén (solo las filas que cambian) + JSON si hay doble escritura
     datos_io.escribir(config, "descartado", sorted(descartados, key=lambda x: x["motivo"]))
     # T-D1: cuántos discos cambian de subgénero en la segunda pasada sobre los mismos candidatos (¿sirve clasificar_2?)

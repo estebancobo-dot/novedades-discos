@@ -18,7 +18,7 @@ from collections import Counter
 
 from . import cache_almacen as _ca
 from .http import Bloqueado, Navegador, guardar_json
-from .util import dias_escalonados, normalizar, similitud
+from .util import dias_escalonados, mismos_numeros, normalizar, similitud
 
 API = "https://musicbrainz.org/ws/2/"
 # N9.103-5.3: UNA sola URL de ficha de artista para `recoger` (MusicBrainz.artista) y para la fase `artistas`: misma URL = misma
@@ -308,7 +308,7 @@ class MusicBrainz:
             p = st * 0.6 + sa * 0.4
             # Mismo nombre para el disco y su sencillo (la canción que da título): a igualdad, el disco.
             p += {"Album": 0.02, "EP": 0.01}.get(rg.get("primary-type") or "", 0.0)
-            if st >= self.umbral and sa >= self.umbral and p > puntos:
+            if st >= self.umbral and sa >= self.umbral and p > puntos and mismos_numeros(rg.get("title"), titulo):
                 mejor, puntos = rg, p
         return mejor, puntos
 

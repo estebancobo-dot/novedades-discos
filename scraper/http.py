@@ -13,6 +13,7 @@ import random
 import threading
 import time
 from dataclasses import dataclass
+from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse
 
 import requests
@@ -100,7 +101,10 @@ def _segundos(valor: str | None) -> float:
     try:
         return max(0.0, float(valor)) if valor else 0.0
     except ValueError:
-        return 0.0          # fecha HTTP u otro formato: se usa la espera por defecto
+        try:                # la otra forma que admite HTTP: la hora a la que se puede volver
+            return max(0.0, parsedate_to_datetime(valor).timestamp() - time.time())
+        except (ValueError, TypeError):
+            return 0.0      # otro formato: se usa la espera por defecto
 
 
 def _texto(r) -> str:
@@ -141,7 +145,7 @@ class _Adaptador(HTTPAdapter):
             nav._esperar(host)
             nav.peticiones += 1
             nav._contar(host, "red")
-            t0, r, error = time.time(), None, None
+            t0, r, error, pide = time.time(), None, None, 0.0
             try:
                 r = self.enviar(request, **kw)
                 if not kw.get("stream"):
@@ -170,10 +174,10 @@ class _Adaptador(HTTPAdapter):
                 else:                                     # MusicBrainz, saturado, aguanta más reintentos que el resto
                     quedan = nav.p["reintentos_503" if "musicbrainz.org" in host else "reintentos_5xx"]
                     seg = max(pide, nav._retroceso(nav.p["espera_503_seg"], intento))
-            if intento > quedan or esperado + seg > nav.p["espera_total_max_seg"]:
+            if intento > quedan or esperado + seg > max(nav.p["espera_total_max_seg"], pide):      # si la web dice cuánto (hasta `retry_after_max_seg`), se le hace caso
                 if error or motivo or r.status_code != 429:
                     nav._fallo(host)
-                if error or motivo and not r.content.strip():
+                if error or motivo and (not r.content.strip() or nav._error_pasajero(r)):
                     raise ConnectionError(f"{host}: {motivo or type(error).__name__}") from error
                 return r
             if r is not None:
@@ -358,7 +362,7 @@ class Navegador:
         """Una verificación, un dominio aparcado o un error no se guardan nunca; un 404, solo si la configuración lo pide."""
         if r.status_code == 404 and not self.caducidad.get("horas_404"):
             return False
-        return not self._caida(r) and not self.es_bloqueo(r.status_code, _texto(r), r.headers)
+        return not self._caida(r) and not self._error_pasajero(r) and not self.es_bloqueo(r.status_code, _texto(r), r.headers)
 
     def _sin_datos(self, peticion, r) -> str | None:
         """Por qué un «200» no sirve: viene en blanco o, si se pidieron datos (JSON), trae otra cosa. ListenBrainz lo hizo 9 veces del 8 al 24-dic y esos discos
@@ -366,6 +370,8 @@ class Navegador:
         if r.status_code != 200:
             return None
         cuerpo = r.content.lstrip()
+        if codigo := self._error_pasajero(r):
+            return f"contesta 200 con un error pasajero ({codigo})"
         if not cuerpo:
             if peticion.url.endswith("/robots.txt"):              # vacío es una respuesta: se permite todo (RFC 9309; Echoes and Dust y The Sleeping Shaman)
                 return None
@@ -374,8 +380,24 @@ class Navegador:
             return None
         return f"contesta 200 sin datos ({cuerpo[:80]!r})"
 
+    def _error_pasajero(self, r) -> str | None:
+        """N9.671: Deezer dice «demasiado deprisa» con un 200 y {"error": {"code": 4}}. Se tomaba por «no lo tenemos» y se guardaba: discos sin enlace y
+        listas de canciones vacías para siempre. Qué códigos son pasajeros, por servicio, en data/config.yaml."""
+        if r.status_code != 200 or len(r.content) > 5000 or b'"error"' not in r.content:
+            return None
+        codigos = self._de_host(self.p.get("errores_pasajeros") or {}, self._host(r.url), None)
+        try:
+            codigo = str((json.loads(r.content).get("error") or {}).get("code")) if codigos else ""
+        except (ValueError, AttributeError):
+            return None
+        return codigo if codigos and codigo in map(str, codigos) else None
+
     def _previa(self, url: str):
-        return self.guardada.cache.get_response(self.guardada.cache.create_key(requests.Request("GET", url).prepare()))
+        previa = self.guardada.cache.get_response(self.guardada.cache.create_key(requests.Request("GET", url).prepare()))
+        if previa is not None and self._error_pasajero(previa):
+            del self.guardada.cache.responses[previa.cache_key]
+            return None
+        return previa
 
     def registro_guardado(self, url: str) -> dict | None:
         """Para otros módulos (artistas, etiquetas extra): la respuesta de una petición anterior, sin mirar su edad."""

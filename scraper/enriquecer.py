@@ -26,7 +26,7 @@ from .musicbrainz import artistas_conocidos
 from .portada_buscada import portada_de_bandcamp, portada_de_resena
 from .punto_control import registrar, volcar_unidades
 from .resenas import fusionar_resenas, leer_agregador
-from .servicios import Extras, aplicar_intervalo_con_clave, completar_con_deezer, poner_deezer
+from .servicios import Extras, aplicar_intervalo_con_clave, completar_con_deezer, poner_deezer, quitar_deezer
 from .util import normalizar
 
 
@@ -116,8 +116,10 @@ class Enriquecedor:
 
     def poner_de_deezer(self, d: dict) -> None:
         ex = self.ex
-        dz = ex.deezer_exacto((d.get("enlaces") or {}).get("deezer"), d["artista"], d["titulo"]) or ex.deezer(d["artista"], d["titulo"], d.get("fecha"), not d.get("portada"))
+        dz = ex.deezer_exacto((d.get("enlaces") or {}).get("deezer"), d["artista"], d["titulo"]) or ex.deezer(d["artista"], d["titulo"], d.get("fecha"), not d.get("portada"), d.get("pistas"))
         if not dz:
+            if (fuera := ex.deezer_fuera(d["artista"], d["titulo"])) and (d.get("deezer") or {}).get("id") == fuera:
+                quitar_deezer(d)
             return
         poner_deezer(d, dz)
         d.setdefault("enlaces", {}).setdefault("deezer", dz.get("url"))
@@ -165,7 +167,7 @@ class Enriquecedor:
             if resuelto and cfg["theaudiodb"].get("solo_si_sin_resolver", True):
                 ex.consultas_omitidas["theaudiodb"] += 1
             else:
-                extra += [{"etiqueta": e, "origen": "theaudiodb"} for e in ex.theaudiodb(d["artista"])]
+                extra += [{"etiqueta": e, "origen": "theaudiodb"} for e in ex.theaudiodb(d["artista"], ids[0] if ids else None)]
         return fusionar_etiquetas_extra(previas, extra)
 
     def precargar_wikidata(self, candidatos: list[dict]) -> None:

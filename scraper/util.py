@@ -53,6 +53,31 @@ def normalizar(s: str | None) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+ABREVIATURAS = {"pt": "part", "pts": "parts", "vol": "volume", "vols": "volumes"}
+
+
+def canon(t: str | None, equivalentes: dict | None = None) -> str:
+    """Título normalizado y sin abreviaturas ("Pt. III" = "Part III", "Vol. 2" = "Volume 2").
+    'equivalentes' (config) iguala grafías especiales: "ei8ht" = "eight". El número de una parte, volumen o acto, o el del final, en cifras:
+    "Part I" = "Part 1", "Volume Two" = "Volume 2", "Month of May I" = "Month of May 1"."""
+    p = [ABREVIATURAS.get(x, x) for x in normalizar(t).split()]
+    p = [CIFRAS[x] if x in CIFRAS and i and (p[i - 1] in ("volume", "part", "chapter", "act", "book") or i == len(p) - 1) else x for i, x in enumerate(p)]
+    n = " ".join(p)
+    return (equivalentes or {}).get(n, n)
+
+
+CIFRAS = {x: str(n) for v in ("i ii iii iv v vi vii viii ix x xi xii xiii xiv xv", "one two three four five six seven eight nine ten") for n, x in enumerate(v.split(), 1)}
+ROMANOS = {k: v for k, v in CIFRAS.items() if len(k) > 1 and set(k) <= set("ivx")}
+
+
+def mismos_numeros(a: str | None, b: str | None) -> bool:
+    """¿Llevan los dos títulos los mismos números? «Volume II» y «Vol. 2», sí; «Volume I» y «Volume II», no, y por letras se parecen un 98 % (N9.672: el
+    volumen equivocado de Deezer, Discogs, Bandcamp y MusicBrainz). Un año que solo pone uno de los dos («Live (2025)») no cuenta."""
+    x, y = ({ROMANOS.get(p, p).lstrip("0") or "0" for p in canon(t).split() if ROMANOS.get(p, p).isdigit()} for t in (a, b))
+    ax, ay = ({n for n in s if re.fullmatch(r"(19|20)\d\d", n)} for s in (x, y))
+    return x == y if ax and ay else x - ax == y - ay
+
+
 def dias_escalonados(base: int, dispersion: int, clave_: str) -> int:
     """Caducidad `base` + una dispersión FIJA por clave (0..`dispersion` días, hash estable: no cambia entre ejecuciones ni
     máquinas). Así lo que se guardó el mismo día no caduca todo a la vez (A10/R3/C1). Con dispersion 0 devuelve `base`."""
@@ -66,8 +91,14 @@ def clave(artista: str | None, titulo: str | None) -> str:
     return f"{normalizar(artista)}|{normalizar(titulo)}"
 
 
+LETRAS = str.maketrans({"ø": "o", "Ø": "O", "æ": "ae", "Æ": "Ae", "œ": "oe", "Œ": "Oe", "ł": "l", "Ł": "L", "ß": "ss", "ð": "d", "Ð": "D", "đ": "d", "Đ": "D", "þ": "th", "Þ": "Th", "ı": "i"})
+
+
 def similitud(a: str | None, b: str | None) -> float:
-    na, nb = normalizar(a), normalizar(b)
+    # estas letras no se separan en letra y acento: «MØL» quedaba en «m l» y no se parecía a «MOL». Solo al comparar: en `normalizar` cambiarían los identificadores
+    na, nb = (normalizar(t if not t or t.isascii() else t.translate(LETRAS)) for t in (a, b))
+    if not na and not nb and a and b:            # los dos sin letras latinas («新しい日々»): se comparan tal cual
+        na, nb = a.casefold().strip(), b.casefold().strip()
     if not na or not nb:
         return 0.0
     if na == nb:

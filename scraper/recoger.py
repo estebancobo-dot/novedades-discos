@@ -41,7 +41,7 @@ from .recogida.disco import (
 )
 from .recogida.lecturas import (
     _escribir, _huella, _iso, aportacion_por_fuente, bloqueadas_nuevas, caidas_para_parcial, cargar_lectura, cuenta_en_historial, evaluar_aportacion,
-    evaluar_caida, guardar_lectura, lo_mas_nuevo, log, ventana_huella,
+    evaluar_caida, guardar_lectura, lo_mas_nuevo, log, semanas_cortas, ventana_huella,
 )
 from .recogida.menciones import emparejar_mencion, indexar_discos
 from .recogida.disco import _slug, claves_candidato, claves_item, huella_contrato  # noqa: F401  (las usan otros módulos y las pruebas desde aquí)
@@ -423,7 +423,7 @@ def fase_enriquecer(c):
                 if mb:
                     lat = mb.seg_en_get / max(1, mb.llamadas_reales)
                     log(f"  MusicBrainz {n}/{len(discos)} · consultas {mb.consultas} (red {mb.llamadas_reales}, caché {mb.desde_cache}, "
-                        f"volcado {mb.desde_local}, copia completa {getattr(mb, 'desde_detalles', 0)}, ya guardados {getattr(mb, 'reutilizados', 0)}) · {lat:.1f} s por llamada con {hilos} hilos · Bandcamp {bc.abiertas if bc else 0} páginas")
+                        f"volcado {mb.desde_local}, copia completa {getattr(mb, 'desde_detalles', 0)}, ya guardados {getattr(mb, 'reutilizados', 0)}) · {lat:.1f} s por llamada, contando la cola de {hilos} hilos · Bandcamp {bc.abiertas if bc else 0} páginas")
                     if not avisado and (aviso := alarma_repetidas(mb, **(rec.get("alarma_repetidas") or {}))):      # N9.476: en los primeros minutos, no a las 5 h
                         avisado = True
                         log(f"::warning title=Carga pidiendo lo que ya tiene::{aviso}")
@@ -452,7 +452,7 @@ def fase_reglas(c):
     fusionar = getattr(c, "fusionar", False)
     previos = _cargar_previos(config, "candidato")
     previos.update(_cargar_previos(config, "disco"))
-    salida = []
+    salida, guardadas = [], bc.abiertas if bc else 0
     for d in discos:
         grupo, m = d["items"], d.get("mb") or {}
         previo = previos.get(_slug(d["clave"])) if fusionar else None      # N9.654: un disco que ya está se juzga con todo lo que se sabe, no solo con lo leído hoy
@@ -513,8 +513,9 @@ def fase_reglas(c):
             continue
         salida.append(_disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc,
                              int(rec.get("descripciones_max", 5))))
-        if bc and len(salida) % int(rec.get("guardar_bandcamp_cada", 25)) == 0:
+        if bc and bc.abiertas - guardadas >= int(rec.get("guardar_bandcamp_cada", 25)):        # páginas abiertas, no discos: se reescribía entero 968 veces sin nada nuevo
             bc.guardar()
+            guardadas = bc.abiertas
     if bc:
         bc.guardar()
     c.fuera = set()
@@ -612,6 +613,10 @@ def fase_escribir(c):
         if ef is None:
             continue
         ef["aporta"] = aporte.get(f_["id"], {"discos": 0, "unicos": 0, "resenas": 0, "menciones": 0})
+        if r_.estado == "ok" and "(lectura guardada)" not in r_.detalle and (corta := semanas_cortas(
+                r_.items, list(previos.values()), f_["id"], c.lectura_desde, min(c.hoy, c.hasta), (config.get("recogida") or {}).get("caida_fuente"))):
+            ef["aviso_caida"] = " · ".join(x for x in (ef.get("aviso_caida"), corta) if x)
+            log(f"  !! {f_['id']}: {corta}")
         if r_.estado != "caida" and "(lectura guardada)" not in r_.detalle:
             ef["historial_aporta"], ef["aviso_aportacion"] = evaluar_aportacion(ef.get("historial_aporta"), ef["aporta"], cargas_cero)
             if ef["aviso_aportacion"]:

@@ -59,6 +59,21 @@ def test_la_previa_solo_lleva_las_tarjetas_que_la_web_enseña(tmp_path):
     assert (tmp_path / "index.html").read_text(encoding="utf-8").count('class="tarjeta') == 11
 
 
+def test_las_portadas_de_la_primera_pantalla_se_pintan_con_su_tarjeta(tmp_path):
+    """N9.680: con «async», el motor del iPhone enseñaba el vinilo gris de 0,8 a 2,4 s con la foto ya descargada (14 de 14 vídeos de la web publicada)."""
+    import re
+    from pathlib import Path
+    from scraper.web import previa
+    (tmp_path / "index.html").write_text("<!-- previa:inicio --><!-- previa:fin -->", encoding="utf-8")
+    ds = [{"id": f"d{i}", "titulo": f"T{i}", "artista": f"A{i}", "fecha": "2026-12-11", "portada": f"https://x/{i}-400.avif", "anadido": "2026-12-01", "fama": 90 - i, "interes": 5} for i in range(9)]
+    previa._previa_portada(str(tmp_path), ds, "2026-12-13", 24)
+    fotos = re.findall(r"<img [^>]+>", (tmp_path / "index.html").read_text(encoding="utf-8"))
+    primeras = ['loading="eager"' in f for f in fotos]
+    assert any(primeras) and not all(primeras) and ['decoding="sync"' in f for f in fotos] == primeras
+    js = Path("site/js/01-base.js").read_text(encoding="utf-8")
+    assert '${carga} decoding="sync"' in js and '<img loading="lazy" src="${esc(url)}"${srcset}${alt} alt="" decoding="async"' in js
+
+
 def test_la_previa_lleva_las_tarjetas_de_cada_uno_de_los_proximos_dias(tmp_path):
     """N9.587: un disco que sale al día siguiente (o una semana nueva) corría de puesto todas las portadas y el navegador las volvía a crear."""
     from scraper.web import previa

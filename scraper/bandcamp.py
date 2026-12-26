@@ -15,7 +15,7 @@ import re
 from urllib.parse import urljoin, urlparse
 
 from .http import Bloqueado, Navegador, guardar_json, Prohibido
-from .util import similitud
+from .util import mismos_numeros, similitud
 
 
 class Bandcamp:
@@ -95,7 +95,8 @@ class Bandcamp:
         for href, texto in re.findall(r'<a href="(/album/[^"?#]+)"[^>]*>(.*?)</a>', r.texto, re.S):
             nombre = re.sub(r"<[^>]+>", " ", texto)
             nombre = re.sub(r"\s+", " ", nombre).strip()
-            s = max(similitud(nombre, titulo), similitud(href.split("/")[-1].replace("-", " "), titulo))
+            en_direccion = href.split("/")[-1].replace("-", " ")
+            s = max(similitud(n, titulo) if mismos_numeros(n, titulo) else 0.0 for n in (nombre, en_direccion))
             if s > puntos:
                 mejor, puntos = urljoin(base, href), s
         if mejor and puntos >= self.umbral:

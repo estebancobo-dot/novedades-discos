@@ -205,12 +205,12 @@ class Almacen:
             except sqlite3.Error:
                 pass
 
-    def checkpoint(self, modo: str = "TRUNCATE") -> None:
-        """Pasa el WAL al fichero principal: después de esto el `.db` por sí solo tiene todo lo confirmado (para copiarlo o subirlo)."""
+    def checkpoint(self, modo: str = "TRUNCATE") -> bool:
+        """Pasa el WAL al fichero principal: si devuelve True, el `.db` por sí solo tiene todo lo confirmado (para copiarlo o subirlo). False: otro proceso lo tiene cogido."""
         if modo not in ("PASSIVE", "FULL", "RESTART", "TRUNCATE"):
             raise ValueError(modo)
         with self.cerrojo:
-            self.c.execute(f"PRAGMA wal_checkpoint({modo})")
+            return not self.c.execute(f"PRAGMA wal_checkpoint({modo})").fetchone()[0]
 
     # ---- esquema
     @property
@@ -606,8 +606,7 @@ def checkpoint_todos() -> int:
     n = 0
     for a in list(_ABIERTOS.values()):
         try:
-            a.checkpoint()
-            n += 1
+            n += a.checkpoint()
         except sqlite3.Error:
             pass
     return n
