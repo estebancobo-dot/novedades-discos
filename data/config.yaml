@@ -29,7 +29,7 @@ almacen:
   # Antes de guardar: si una fase deja menos de `minimo` (parte de lo que había), se para sin escribir. Antes, una lista vacía borraba todos los meses y el control
   # de cada fase solo miraba que quedara algo. `desde`: con menos registros que esto (pruebas, humo) no se mira.
   freno: {tablas: [candidato, disco], desde: 1000, minimo: 0.8}
-  por_mes: [disco]         # N9.658: además de los candidatos, se guardan en un fichero por mes (data/discos/AAAA-MM.jsonl.gz): caben más años
+  por_mes: [disco]         # N9.658: además de los candidatos, se guardan en un fichero por mes (data/discos/AAAA-MM.jsonl): caben más años
   # true = además se escriben los JSON (data/candidatos/*, data/discos/*, descartados.json) y mandan si cambian por fuera:
   # sirve para comparar las dos vías. Solo se puede poner false cuando TODAS las fases lean del almacén (hoy mapear, artistas, web… leen el JSON).
   doble_escritura: true
@@ -37,12 +37,15 @@ almacen:
 recogida:
   # En la ejecución semanal (--incremental) solo se releen las páginas de los
   # últimos N días; lo recogido antes se conserva mientras siga en la ventana.
-  dias_relectura_incremental: 21
+  dias_relectura_incremental: 21     # como poco; si la última lectura buena de una fuente es más vieja, desde ella (N9.675)
   incremental_exige_candidatos: true   # N9.300: --incremental sin candidatos previos falla con aviso (false = pasa a completa)
   descubrir_en_listas_anuales: true   # las listas de fin de año del año en curso también aportan discos
-  listas_de_cualquier_genero: true    # N9.665 (mensaje 597): y entran aunque no sean de nuestros géneros (sin familia); siguen fuera EP, reediciones, recopilatorios y otros idiomas
+  listas_de_cualquier_genero: true    # N9.665 (mensaje 597): y entran aunque no sean de nuestros géneros (sin familia); siguen fuera EP, reediciones y recopilatorios
+  listas_de_cualquier_idioma: true    # N9.665 (mensaje 631): y aunque no sean en inglés; el resto del catálogo, solo en inglés
+  listas_tipos_admitidos: [Mixtape/Street]   # y de reglas.tipos_secundarios_excluidos, estos no los dejan fuera
   # MusicBrainz: si un disco no aparece, se vuelve a buscar pasados N días.
   dias_reintento_musicbrainz: *mb_dias        # P3: sale de `caducidad.musicbrainz` (arriba)
+  reintentos_musicbrainz_por_ejecucion: 100   # N9.675: «no encontrado» que se vuelven a preguntar a su web por carga (los demás, solo en la copia local)
   creditos_por_ejecucion: 300         # N9.100: discos ya completados a los que se piden los créditos (productor, músicos) una vez; tope por carga
   # Dispersión fija por disco (A10/R3): cada «no encontrado» caduca a los 10 + (0..N) días según su clave, para que los de un mismo
   # día no vuelvan todos a la vez (≈ 7.000 búsquedas = 2-4 h de espera). 0 = sin dispersión.
@@ -97,6 +100,7 @@ peticiones:
     theaudiodb.com: 2.2           # clave pública gratuita: 30 peticiones/minuto
     api.deezer.com: 0.125         # límite publicado: 50 peticiones cada 5 s, 10 por segundo (aquí, 8; hasta el 24-dic, 4)
     coverartarchive.org: 1.0
+    bcbits.com: 4.0               # las fotos de Bandcamp: el mismo ritmo que su web
   timeout: 30
   respetar_robots_txt: true
   # APIs públicas documentadas para uso por programas. Su robots.txt va dirigido a
@@ -296,6 +300,11 @@ criticas_wikipedia:
   listas: ["List_of_{anio}_albums", "List_of_{anio}_albums_(January–June)", "List_of_{anio}_albums_(July–December)"]   # una o dos páginas por año; la que no existe da 404 y se salta
   por_identificador: true             # N9.106-A4: además de las listas, el artículo que Wikidata une a cada disco (una consulta por carga)
   plantillas: ["Album ratings", "Music ratings", "Album reviews"]
+  en_texto:                           # N9.673: artículos sin tabla que cuentan las críticas en su apartado de recepción
+    apartado: 'reception|critical response|^\s*reviews?\s*$'
+    es_critica: 'review|recensie|kritik'           # en el titular o en la dirección; con nota escrita no hace falta
+    no_es_critica: '\b(best|top \d+|rank(ed|ing)?|lists?|listed|chart(ed|s)?|awards?|nominat\w*|grammy|billboard 200|copies|sold|sales|certified|year-end|most anticipated|streams|interview|announce[sd]?|premieres?|new single|spill news|film|movies?|musical|music guide|need to hear)\b|/(news|features?|interviews?)/'
+    no_son_medios: [Metacritic, "AnyDecentMusic?", Album of the Year]
   refrescar_dias: 14
   dispersion_dias: 7                  # C1: cada artículo se refresca a los 14 + (0..7) días según su título (no todos el mismo día)
   refrescar_si_menos_de_dias: 240
@@ -326,8 +335,8 @@ busqueda_inversa:
     - {id: echoesanddust, nombre: "Echoes and Dust", web: "https://www.echoesanddust.com", sin_pedir_hasta: 2027-01-23}      # las cuatro con esta fecha pidieron verificación o dieron 403 el 24-dic, tras seis cargas cortas en un día: descansan 30 días
     - {id: northerntransmissions, nombre: "Northern Transmissions", web: "https://www.northerntransmissions.com"}
     - {id: makingascene, nombre: "Making a Scene", web: "https://www.makingascene.org"}
-    - {id: boolintunes, nombre: "Boolin Tunes", web: "https://boolintunes.com"}
-    - {id: musicomh, nombre: "musicOMH", web: "https://www.musicomh.com"}
+    - {id: boolintunes, nombre: "Boolin Tunes", web: "https://boolintunes.com", nota_en: pagina}
+    - {id: musicomh, nombre: "musicOMH", web: "https://www.musicomh.com", nota_en: pagina}
     - {id: firenote, nombre: "The Fire Note", web: "https://thefirenote.com", frase_quitar: '^.{0,160}?\[\d{4}\]\s*'}
     - {id: sleepingshaman, nombre: "The Sleeping Shaman", web: "https://www.thesleepingshaman.com", sin_pedir_hasta: 2027-01-23}
     - {id: narc, nombre: "NARC", web: "https://www.narcmagazine.com", sin_pedir_hasta: 2027-01-23}
@@ -347,11 +356,11 @@ busqueda_inversa:
     - {id: rockatnight, nombre: "Rock At Night", web: "https://www.rockatnight.com"}
     # 24-dic (N9.657), buscadas por subgénero. Primera reseña en la prueba: 53, 71, 37 · 34, 31, 17, 14 y 11 discos. Synthwave: SynthpopWorld lo cubre, pero son anuncios, no reseñas
     - {id: idieyoudie, nombre: "I Die: You Die", web: "https://www.idieyoudie.com"}
-    - {id: progressivesubway, nombre: "The Progressive Subway", web: "https://theprogressivesubway.com"}
+    - {id: progressivesubway, nombre: "The Progressive Subway", web: "https://theprogressivesubway.com", nota_en: texto}
     - {id: thesoundboard, nombre: "The Soundboard", web: "https://thesoundboardreviews.com"}
     - {id: joyzine, nombre: "Joyzine", web: "https://joyzine.org", secciones: {aceptan: ['^album-reviews$']}}      # aparte lleva sencillos y conciertos
     - {id: metaltalk, nombre: "MetalTalk", web: "https://www.metaltalk.net", sin_pedir_hasta: 2027-01-23}
-    - {id: noizze, nombre: "Noizze", web: "https://noizze.co.uk"}
+    - {id: noizze, nombre: "Noizze", web: "https://noizze.co.uk", nota_en: pagina}
     - {id: igloo, nombre: "Igloo", web: "https://igloomag.com"}
     - {id: femmetal, nombre: "Femmetal", web: "https://femmetal.rocks"}
   solo_titulares_reglas: {es_resena_blanca: ['\breviews?\b'], secciones: {aceptan: ['review', '^albums$']}}       # en estas solo vale lo que dice «review»
@@ -360,27 +369,29 @@ busqueda_inversa:
   por_mapa:
     - {id: outofrage, nombre: "Out of Rage", mapa: ["https://www.outofrage.net/blog-posts-sitemap.xml"], resena: '/post/review-'}
     - {id: wonderboxmetal, nombre: "Wonderbox Metal", mapa: ["https://wonderboxmetal.com/sitemap.xml"], resena: '-review/$'}
-    - {id: diymag, nombre: "DIY", mapa: ["https://diymag.com/reviewssitemap.xml"], resena: '/review/album/'}
-    - {id: bpm_revista, nombre: "Beats Per Minute", mapa: ["https://beatsperminute.com/sitemap.xml"], resena: '/reviews/album-review'}
+    - {id: diymag, nombre: "DIY", mapa: ["https://diymag.com/reviewssitemap.xml"], resena: '/review/album/', nota_en: pagina}
+    - {id: bpm_revista, nombre: "Beats Per Minute", mapa: ["https://beatsperminute.com/sitemap.xml"], resena: '/reviews/album-review', nota_en: pagina}
     - {id: hhvmag, nombre: "HHV Mag", mapa: ["https://www.hhv-mag.com/wp-sitemap.xml"], solo_mapas: 'posts-review', resena: '/review/', sin_frase: true}
-    - {id: wallofsound, nombre: "Wall of Sound", mapa: ["https://www.wallofsoundau.com/sitemap.xml"], resena: '/reviews/'}
+    - {id: wallofsound, nombre: "Wall of Sound", mapa: ["https://www.wallofsoundau.com/sitemap.xml"], resena: '/reviews/', nota_en: pagina}
     - {id: heavyblog, nombre: "Heavy Blog Is Heavy", mapa: ["https://www.heavyblogisheavy.com/sitemap-posts.xml"], resena: '/20\d\d/'}
     - {id: relix, nombre: "Relix", mapa: ["https://relix.com/sitemap-index-1.xml"], resena: '/reviews/detail/'}
-    - {id: lambgoat, nombre: "Lambgoat", mapa: ["https://lambgoat.com/sitemap.xml"], resena: '/albums/\d+/', sin_frase: true}
-    - {id: eliteextremophile, nombre: "The Elite Extremophile", mapa: ["https://theeliteextremophile.com/sitemap.xml"], resena: '/album-review-', sin_frase: true}
-    - {id: hollermag, nombre: "Holler", mapa: ["https://holler.country/sitemap-reviews.xml"], resena: '/reviews/album-review/', sin_frase: true}
+    - {id: lambgoat, nombre: "Lambgoat", mapa: ["https://lambgoat.com/sitemap.xml"], resena: '/albums/\d+/', sin_frase: true, nota_en: pagina}
+    - {id: eliteextremophile, nombre: "The Elite Extremophile", mapa: ["https://theeliteextremophile.com/sitemap.xml"], resena: '/album-review-', sin_frase: true, nota_en: pagina}
+    - {id: hollermag, nombre: "Holler", mapa: ["https://holler.country/sitemap-reviews.xml"], resena: '/reviews/album-review/', sin_frase: true, nota_en: pagina}
     - {id: rockingmagpie, nombre: "The Rocking Magpie", mapa: ["https://rockingmagpie.wordpress.com/sitemap.xml"], resena: '/20\d\d/', sin_frase: true}
     - {id: auralaggravation, nombre: "Aural Aggravation", mapa: ["https://auralaggravation.com/sitemap.xml"], resena: '/20\d\d/\d\d/\d\d/(?!listen|watch)', frase_quitar: '^.{0,80}?\d{4} Christopher Nosnibor\s*'}
     - {id: chicagobluesguide, nombre: "Chicago Blues Guide", mapa: ["https://www.chicagobluesguide.com/blog-posts-sitemap.xml"], resena: '/post/', sin_frase: true}
     # sin mapa web: su lista de reseñas por páginas (`paginas` = cuántas la primera vez: hasta enero de 2025)
-    - {id: punknews, nombre: "Punknews.org", lista: "https://www.punknews.org/reviews?page={pagina}", paginas: 20, resena: '/review/\d+/'}
-    - {id: scenepointblank, nombre: "Scene Point Blank", lista: "https://www.scenepointblank.com/reviews/?page={pagina}", paginas: 25, resena: '/reviews/(?!browse/)[^/]+/[^/]+/$', trozos: 2}
+    - {id: punknews, nombre: "Punknews.org", lista: "https://www.punknews.org/reviews?page={pagina}", paginas: 20, resena: '/review/\d+/', nota_en: pagina}
+    - {id: scenepointblank, nombre: "Scene Point Blank", lista: "https://www.scenepointblank.com/reviews/?page={pagina}", paginas: 25, resena: '/reviews/(?!browse/)[^/]+/[^/]+/$', trozos: 2, nota_en: pagina}
     - {id: metaltrenches, nombre: "Metal Trenches", lista: "https://metaltrenches.com/reviews?page={pagina}", paginas: 25, resena: '/reviews/.+-\d+$', texto: '^(.+?) \(Album Review\)'}
     - {id: bigtakeover, nombre: "The Big Takeover", lista: "https://bigtakeover.com/reviews", resena: '/recordings/', texto: '^(.+?)(?: \([^()]*\))?$'}
     - {id: seaoftranquility, nombre: "Sea of Tranquility", lista: "https://www.seaoftranquility.org/reviews.php", resena: 'op=showcontent&id=\d+$', texto: '^(.+?)[ †*]*$', sin_frase: true}
-    - {id: kerrang, nombre: "Kerrang!", lista: "https://www.kerrang.com/categories/album-reviews/p{pagina}", paginas: 20, resena: '/album-review-'}
+    - {id: kerrang, nombre: "Kerrang!", lista: "https://www.kerrang.com/categories/album-reviews/p{pagina}", paginas: 20, resena: '/album-review-', nota_en: pagina}
   palabras_de_resena: [album, review, reviews, first, listen, the, a, an, and, by, of, s, lp, ep, cd, new, deluxe, edition]      # lo único que puede sobrar al quitar artista y disco
-  frases_por_carga: 60     # las revistas `por_mapa` dan la frase página a página: las que falten, en la siguiente carga
+  # páginas de reseña que se abren por revista y carga; las que falten, en la siguiente. De ahí salen la frase (`por_mapa`) y la nota (`nota_en: pagina`). Con `nota_en: texto`
+  # la nota viene en la lista de WordPress, 50 por petición. Medido el 26-dic: 13 revistas la publican. Blues Rock Review también, pero pidió verificación: no se le pide
+  paginas_por_carga: 100
   no_es_resena: ['\binterview\b', '\bpremiere[sd]?\b', '\bnews\b', '\btour dates?\b', '\bannounces?\b', '\bplaylist\b', '\bbest of (20\d\d|the (year|month|week|decade))\b', '\bunveils?\b', '\[(photos|video|song review)\]', '\bshares?\b.*\b(from|single|video|track)\b', '\b(gig|single|live) review\b', '\breleases?\b.*\bsingle\b', '\bpodcast\b', '\breveals?\b.*\btrack ?list\b', '/(news|interviews?|features?|lists?)/']
   # el titular o la dirección deben encajar con alguna de estas (vacía = todo vale)
   es_resena_blanca: ['\breviews?\b', 'reseña', 'rezension', 'critique', 'album', '\blp\b', '\bep\b']
@@ -422,7 +433,7 @@ enriquecimiento:
     discogs: {activo: true, variable_token: DISCOGS_TOKEN, intervalo_con_token: 1.1}   # el token es opcional; con él el límite es 60/min (1,1 s), sin él 25/min (2,5 s en peticiones.intervalos)
     guardar_cada_seg: 60            # N9.103-2.15: las respuestas guardadas (25 MB) se escriben como mucho una vez por minuto; al parar, siempre
     guardar_candidatos_cada: 2000   # N9.307: cada tantos discos se escribe `candidatos` (punto de control; un corte no pierde la fase)
-    deezer: {activo: true, canciones: true, reintentar_dias: 7, dias_fecha_cercana: 60, ventana_reintento: {antes_dias: 7, despues_dias: 14}}   # N9.103-2.11: un «no está» con fecha solo se reintenta entre fecha−7 y fecha+14 días
+    deezer: {activo: true, reintentar_dias: 7, dias_fecha_cercana: 60, ventana_reintento: {antes_dias: 7, despues_dias: 14}}   # N9.103-2.11: un «no está» con fecha solo se reintenta entre fecha−7 y fecha+14 días
     portada_resena_dias: 180     # N9.551: la página de una reseña en la que no había portada no se vuelve a pedir en este tiempo (eran ~350 por carga)
     acumular_etiquetas: true     # N9.103-2.3: etiquetas_extra se acumulan (no se rehacen de cero) y no se repiten
     similitud_minima: 0.86       # búsquedas por texto (Deezer, Discogs, TheAudioDB): artista y título devueltos se parecen al menos esto (1 = iguales)
@@ -522,7 +533,7 @@ artistas:
               refrescar_dias: 180, reintento_dias: 30, reparto_caducidad_dias: 60,
               lote_wikidata: 50, lote_wikipedia: 20,
               api_wikidata: "https://www.wikidata.org/w/api.php", api_wikipedia: "https://en.wikipedia.org/w/api.php"}
-  popularidad: {activo: true, lote: 100, pausa: 1.5, refrescar_dias: 30, sin_dato_dias: 90, reparto_caducidad_dias: 30, guardar_cada_lotes: 10,   # N9.103-5.11
+  popularidad: {activo: true, lote: 100, lote_canciones: 1000, pausa: 1.5, refrescar_dias: 30, sin_dato_dias: 90, reparto_caducidad_dias: 30, guardar_cada_lotes: 10,   # N9.103-5.11
                 url: "https://api.listenbrainz.org/1/popularity/release-group"}
   # Fama del artista (4-dic): oyentes en ListenBrainz y seguidores en Deezer (gratis, sin clave). La web ordena
   # cada semana por fama (web.fama) para que los discos conocidos salgan primero.
@@ -617,8 +628,10 @@ validacion:
   fuentes_min_por_familia: 5
   fuentes_ok_min_pct: 90
   coherencia_fuentes_min_pct: 90
+  criticas_de_wikipedia: {max_dias: 14, con_criticas_min_pct: 40}      # N9.673: 26-dic, 3 días y 64 %
+  wikipedia_acierta_min_pct: 65         # N9.676: 26-dic, 72 % de 477 discos
+  wikipedia_otra_familia_max_pct: 15    # 26-dic, 11 %
   muestra_acierto_min_pct: 65     # 21-dic: decisión del usuario, «lo más laxo y sencillo» (se mide el acierto exacto)
-  acuerdo_wikipedia_min_pct: 85
   resenas_min_pct: 30             # N9.103-3.11: la cifra única: % de los discos PUBLICADOS con al menos una reseña
   resenas_familia_min_pct: 0      # N9.103-3.11: mínimo por familia (0 = solo informa; el plan es 40 cuando suban las reseñas)
   universo_min_pct: 40            # 11-dic (N0.20): álbumes de MusicBrainz de nuestros géneros (≥2 etiquetas) que están en la web o descartados (hoy 46 %)
@@ -719,6 +732,7 @@ web:
   ranking_max: {anio: 100, mes: 50, semana: 20}
   # N9.102-4.9: buscador por trozos (scraper/web/buscar.py): letras de la clave y discos a partir de los que una clave es «corriente» (su
   # fichero solo se pide si no hay otra palabra). canciones_max: canciones por fichero, las más oídas primero (N9.563)
+  canciones_escuchas_min: 20      # N9.672: escuchas en ListenBrainz que tiene que sumar un disco para decir cuál es su canción más escuchada
   buscar: {letras: 3, trozo_max: 1000, canciones_max: 400}
   # N9.488: Mi música pide solo los ficheros de los artistas guardados (unos 3 KB cada uno); con más artistas que estos se bajan los años enteros
   mi_musica_artistas: 60
@@ -748,7 +762,7 @@ publicacion:
 portadas:                  # copias en la propia web de las portadas de revistas y Bandcamp (scraper/portadas.py); las de Cover Art Archive, en `portadas_anio`
   diaria_minimo: 5         # N9.481: el proceso diario (portadas.yml) solo corre si al menos estas portadas de inicio vienen de webs ajenas
   max_por_ejecucion: 600   # unas 420 en total el 22-dic; al ritmo de `peticiones`, unos 20 minutos si faltaran todas
-  no_copiar: [dzcdn.net]   # N9.503: las condiciones de Deezer prohíben guardar copia: sus fotos solo se enlazan
+  no_copiar: &no_copiar [dzcdn.net]   # N9.503: las condiciones de Deezer prohíben guardar copia: sus fotos solo se enlazan
   reintento_dias: 60       # las que no tiene (404) no se vuelven a pedir hasta pasado este tiempo
   propia_lado: 600         # site/img/p/<hash>.webp. La tarjeta del móvil pide 478-483 px (184 × 2,6) y con 400 se veía borrosa (N9.596, 23-dic)
   propia_max_bytes: 45000  # ninguna pesa más (baja la calidad y, si hace falta, el lado)
@@ -761,6 +775,10 @@ portadas_anio:
   repositorios: ["2025", "2026"]
   lados: [400, 800]        # tarjeta y vista grande (Pixel 9a: 184 y 380 px × 2,6)
   calidad: 50              # AVIF: 14,7 y 46,5 KB de media en 39 portadas (22-dic)
+  no_copiar: *no_copiar
+  margen_cuadrada: 1.05    # N9.681: una portada con un lado más de un 5 % mayor que el otro no es cuadrada: se copia y se enseña entera (igual que `verEntera`, 01-base.js)
+  copias_antiguas: https://estebancobo-dot.github.io/novedades-discos/img/p/   # N9.681: si la revista ya no deja pedir la foto, se aprovecha la copia de 600 px de la vía anterior
+  calidad_de_copia: 70     # AVIF hecho desde otra copia: con 50 perdía 6 puntos más de nitidez
   pequena_max_bytes: 60000 # una de 400 px que pesa más está mal hecha y se copia otra vez (24-dic: de 15.199, las bien hechas no pasan de 48 KB; 64 llevaban dentro el perfil de la imprenta)
   intervalo: 5             # segundos entre peticiones: Cover Art Archive respondió 429 a 1,2 s tras 124 y, el 22-dic, a 3 s tras 9.322 en el mismo día
   a_la_vez: 4              # descargas sin contestar como mucho: el sitio tarda 6-7 s desde GitHub; el ritmo lo sigue marcando `intervalo`
@@ -825,6 +843,8 @@ vigilante:
   volcado_max_dias: 14           # la caché del índice de MusicBrainz más vieja que esto, o ninguna = volcado sin construir
   pasos_cache: ["caché"]         # un paso fallido de la última carga cuyo nombre contiene esto = caché sin guardar
   cache_actions_max_gb: 10       # tope de la caché de Actions por repositorio (GitHub)
+  repositorio_max_gb: 10         # N9.675: lo que GitHub aconseja como mucho para un repositorio con toda su historia (docs.github.com, «Repository limits», 26-dic-2026)
+  repositorio_aviso_pct: 50      # aviso si alguno de los nuestros pasa de este %
   cache_actions_aviso_pct: 70    # aviso si el uso supera este % del tope (N9.106-A11)
   copias_conservar: 2            # copias de cache-datos que se guardan (nunca menos de 2); las más viejas se borran (N9.466)
   copias_minimo_pct: 80          # si la última pesa menos de este % de la anterior puede estar a medias: no se borra ninguna

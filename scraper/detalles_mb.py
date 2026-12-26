@@ -26,7 +26,7 @@ from .util import normalizar
 
 FORMATO = 1
 TABLAS = ("release_group", "release", "release_label", "label", "medium", "release_country", "release_unknown_country", "l_release_url", "url",
-          "l_artist_release", "track", "link", "link_type", "link_attribute", "link_attribute_type", "artist", "language", "iso_3166_1", "release_status", "genre", "genre_alias")
+          "l_artist_release", "track", "recording", "link", "link_type", "link_attribute", "link_attribute_type", "artist", "language", "iso_3166_1", "release_status", "genre", "genre_alias")
 TABLAS_PORTADA = ("cover_art_archive.cover_art", "cover_art_archive.cover_art_type")
 
 
@@ -97,7 +97,9 @@ def leer(carpeta: str, gids: set[str]):
     for c in filas(carpeta, "track"):           # 60 millones: se queda con las de la edición elegida (sin lo escondido antes de la primera ni los datos del CD)
         if c[3] in medios and c[4] != "0" and c[11] != "t":
             r, disco = medios[c[3]]
-            canciones[r].append((disco, int(c[4]), _texto(c[6]), round(int(c[8]) / 1000) if c[8] != "\\N" else None))
+            canciones[r].append((disco, int(c[4]), _texto(c[6]), round(int(c[8]) / 1000) if c[8] != "\\N" else None, c[2]))
+    grabadas = {x[4] for v in canciones.values() for x in v}
+    grabadas = {c[0]: c[1] for c in filas(carpeta, "recording") if c[0] in grabadas}      # su identificador: con él se piden sus escuchas a ListenBrainz (N9.672)
 
     enlaces = defaultdict(list)
     for c in filas(carpeta, "l_release_url"):
@@ -136,7 +138,7 @@ def leer(carpeta: str, gids: set[str]):
         yield gid, {"release": e["id"], "fecha_release": e["fecha"], "pais": e["pais"], "idioma": idioma[0][0] if idioma else None,
                     "sellos": [sellos[s] for _, s in sorted(suyos.get(r, [])) if s in sellos], "pistas": e["pistas"] or None, "enlaces": enl,
                     "creditos": creditos_de(relaciones), "portada": f"https://coverartarchive.org/release-group/{gid}/front-250" if g in con_portada else None,
-                    "canciones": [x[2:] for x in sorted(canciones.pop(r, []), key=lambda x: x[:2])]}
+                    "canciones": [[*x[2:4], grabadas.get(x[4])] for x in sorted(canciones.pop(r, []), key=lambda x: x[:2])]}
 
 
 def generos(carpeta: str) -> list[str]:
@@ -220,7 +222,12 @@ class Detalles:
 
     def canciones(self, rg: str) -> list[dict]:
         """[{"t": título, "s": segundos o None}] de la edición elegida; vacía si no las dice o si el índice es de antes de guardarlas."""
-        return [{"t": t, "s": s} for t, s in self._leer("canciones", rg) or []] if "canciones" in self.tablas else []
+        return [{"t": x[0], "s": x[1]} for x in self._leer("canciones", rg) or []] if "canciones" in self.tablas else []
+
+    def grabaciones(self, rg: str) -> list[str | None]:
+        """El identificador de MusicBrainz de cada una de `canciones(rg)`, en el mismo orden; vacía si el índice es de antes de guardarlos."""
+        x = (self._leer("canciones", rg) or []) if "canciones" in self.tablas else []
+        return [c[2] for c in x] if x and len(x[0]) > 2 else []
 
     def generos(self) -> list[str]:
         return [f[0] for f in self._db.execute("SELECT n FROM genero")] if "genero" in self.tablas else []

@@ -105,8 +105,18 @@ def test_la_frase_sale_del_resumen_de_la_pagina_y_no_se_vuelve_a_pedir():
     og = '<html><head><meta property="og:description" content="%s"></head></html>'
     posts = [{"url": f"https://r.example/{n}", "titular": "neon macaw letters to nora"} for n in "abc"]
     nav = Nav({"https://r.example/a": (200, og % "An instinct-led, pleasingly unpolished record that rewards patience."), "https://r.example/b": (200, "<html></html>")})
-    assert M.pedir_frases(nav, posts, 2, {}) == 2 and M.pedir_frases(nav, posts, 0, {}) == 0 and M.pedir_frases(nav, posts, 9, {}) == 1
-    assert [p["frase"] for p in posts] == ["An instinct-led, pleasingly unpolished record that rewards patience.", "", ""] and M.pedir_frases(nav, posts, 9, {}) == 0
+    assert M.pedir_paginas(nav, posts, 2, {}) == 2 and M.pedir_paginas(nav, posts, 0, {}) == 0 and M.pedir_paginas(nav, posts, 9, {}) == 1
+    assert [p["frase"] for p in posts] == ["An instinct-led, pleasingly unpolished record that rewards patience.", "", ""] and M.pedir_paginas(nav, posts, 9, {}) == 0
+
+
+def test_la_nota_sale_de_la_misma_pagina_y_primero_la_de_los_discos_nuevos():
+    """N9.682: la revista que ya tenía la frase vuelve a abrirse una sola vez, solo por la nota; una página que falla no se repite."""
+    posts = [{"url": f"https://r.example/{n}", "titular": "x", "frase": "Ya estaba."} for n in "abc"]
+    nav = Nav({"https://r.example/a": (200, "<p>Score:8/10</p>"), "https://r.example/b": (200, "<p>Sin nota</p>")})
+    discos = {"https://r.example/a": {"fecha": "2025-01-01"}, "https://r.example/b": {"fecha": "2026-05-01"}, "https://r.example/c": {"fecha": "2024-01-01"}}
+    assert M.pedir_paginas(nav, posts, 1, discos, nota=True) == 1 and posts[1]["nota"] == "" and "nota" not in posts[0]
+    assert M.pedir_paginas(nav, posts, 9, discos, frase=False, nota=True) == 2 and [p["nota"] for p in posts] == ["8/10", "", ""]
+    assert M.pedir_paginas(nav, posts, 9, discos, nota=True) == 0 and {p["frase"] for p in posts} == {"Ya estaba."}
 
 
 def test_la_configuracion_de_cada_revista_esta_completa():

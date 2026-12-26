@@ -103,7 +103,7 @@ def fichero_sellos(base: str, indice: list[dict], maximo: int = 300, logos: dict
 
 def ficheros_canciones(base: str, discos: list[dict], letras: int = 3, maximo: int = 400) -> int:
     """N9.563: `data/canciones/<clave>.json`, las canciones con una palabra que empieza así: [título, id del disco, artista], de la más a la menos oída
-    (el puesto de Deezer que ya trae cada canción). Una canción en varios discos del mismo artista sale una vez, en el que más se oye. De cada clave se
+    (escuchas en ListenBrainz). Una canción en varios discos del mismo artista sale una vez, en el que más se oye. De cada clave se
     guardan las `maximo` más oídas: una canción poco oída se encuentra por su palabra menos corriente. Devuelve cuántas canciones distintas hay."""
     mejor: dict[tuple[str, str], tuple] = {}
     for d in discos:

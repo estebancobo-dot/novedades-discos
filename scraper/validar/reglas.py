@@ -7,7 +7,7 @@ import re
 from collections import Counter
 
 from ..config import ruta
-from ..util import clave_nombre
+from ..util import clave_nombre, de_una_lista
 from .comun import R, comprobacion, sobre_discos
 
 
@@ -24,7 +24,8 @@ def familias_presentes(c):
 @sobre_discos
 def solo_ingles(c):
     permitidos = set(c.config["reglas"].get("idiomas_permitidos", ["eng"])) | {"zxx", "mul"}
-    malos = [d for d in c.discos if d.get("idioma") and d["idioma"] not in permitidos]
+    listas = bool((c.config.get("recogida") or {}).get("listas_de_cualquier_idioma"))      # mensaje 631: los de las listas de lo mejor, en cualquier idioma
+    malos = [d for d in c.discos if d.get("idioma") and d["idioma"] not in permitidos and not (listas and de_una_lista(d))]
     sin = sum(1 for d in c.discos if not d.get("idioma"))
     return R("fallo" if malos else ("aviso" if sin > len(c.discos) * 0.5 else "ok"), len(malos),
              f"{sin} discos sin idioma verificado", [f"{d['artista']} – {d['titulo']} ({d['idioma']})" for d in malos])

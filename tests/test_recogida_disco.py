@@ -278,6 +278,8 @@ def test_los_descartes_anteriores_se_conservan_salvo_que_ya_no_valgan():
     r = D.fusionar_descartados(previos, nuevos, [x("ENTRÓ")], {"b"}, "2026-01-01")
     assert [d["titulo"] for d in r] == ["sigue", "a medias", "límite", "sin fecha", "Otra Vez"]
     assert [d["titulo"] for d in D.fusionar_descartados(previos, nuevos, [], None, "2026-01-01")] == ["sigue", "entró", "releído", "a medias", "límite", "sin fecha", "Otra Vez"]
+    # con --fechas solo se ha leído un tramo: lo anterior y lo que no tiene fecha se conserva aunque sea de esa fuente
+    assert [d["titulo"] for d in D.fusionar_descartados([x("marzo", "2026-03-01"), x("mayo"), x("sin fecha", None)], [], [], {"a"}, "2026-01-01", "2026-04-01")] == ["marzo", "sin fecha"]
 
 
 def test_un_descarte_apunta_por_que_y_de_quien():

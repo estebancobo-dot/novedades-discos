@@ -2141,6 +2141,12 @@ const PNG_1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQ
 const ctxN9 = async (ancho = 412, extra = {}) => { const c = await navegador.newContext({ viewport: { width: ancho, height: ancho < 768 ? 923 : 900 }, deviceScaleFactor: 1, isMobile: ancho < 768, hasTouch: ancho < 768, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce', ...extra });
   await c.route(u => /^https:\/\/api\.deezer\.com\/artist\/[^/]+\/image/.test(u.href), r => r.fulfill({ status: 200, contentType: 'image/png', body: PNG_1 })); return c; };
 const listoN9 = async (p, url = '') => { await p.goto(BASE + url, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 }); await p.waitForTimeout(500); };
+// Cuántas veces viaja por la red cada foto, con la memoria del navegador encendida como la tiene quien usa la web: Playwright la apaga si hay algún desvío (`route`), y desde
+// Chrome 161 tampoco usa entonces la de fotos (73 de 158 salían «repetidas»). El aviso `request` tampoco vale: sale también cuando la foto se saca de esa memoria.
+const fotosPorLaRed = async (ctx) => { await ctx.unrouteAll(); const p = await ctx.newPage(), veces = {}, foto = {}, cdp = await ctx.newCDPSession(p); await cdp.send('Network.enable');
+  cdp.on('Network.requestWillBeSent', e => { if (e.type === 'Image') foto[e.requestId] = e.request.url; }); cdp.on('Network.requestServedFromCache', e => { delete foto[e.requestId]; });
+  cdp.on('Network.responseReceived', e => { const u = foto[e.requestId]; if (u && !e.response.fromDiskCache) veces[u] = (veces[u] || 0) + 1; });
+  return { p, veces }; };
 if (corre('B')) {
 // X58 (N9.2): un título largo se ve en 2 líneas (no se corta en una), sin hueco bajo los cortos (N9.556), y las portadas de cada fila siguen alineadas
 for (const ancho of [412, 1280]) {
@@ -2780,8 +2786,7 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
 // X297–X298 (N9.494): bajar por la portada o por una lista solo AÑADE (nada de lo que se ve se quita, se recoloca ni se vuelve a pedir) y un artista se abre al tocar.
 // Sin ningún interruptor de pruebas: mide lo mismo que recibe quien usa la web.
 for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas', '?genero']]) {
-  const ctx = await ctxN9(412), p = await ctx.newPage(), veces = {}; let cortadas = 0;
-  p.on('request', r => { if (r.resourceType() === 'image') veces[r.url()] = (veces[r.url()] || 0) + 1; });
+  const ctx = await ctxN9(412), { p, veces } = await fotosPorLaRed(ctx); let cortadas = 0;
   p.on('requestfailed', r => { if (r.resourceType() === 'image' && /ABORTED/.test(r.failure()?.errorText || '')) cortadas++; });
   await listoN9(p, url && '?sub=indie-rock&desde='); await p.waitForTimeout(1500);
   await p.evaluate(() => { const m = document.querySelector('#contenido'); window.__antes = [...m.querySelectorAll('.tarjeta')]; window.__quitadas = 0;
@@ -2789,9 +2794,9 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
   let tandas = 0;
   for (let i = 0; i < 24; i++) { const h = await p.evaluate(() => document.querySelectorAll('#contenido .tarjeta').length); await p.evaluate(() => scrollBy(0, innerHeight * 1.5)); await p.waitForTimeout(130); if (await p.evaluate(() => document.querySelectorAll('#contenido .tarjeta').length) > h) tandas++; }
   const r = await p.evaluate(() => { const v = [...document.querySelectorAll('#contenido .tarjeta')]; return { quitadas: __quitadas, antes: __antes.length, iguales: __antes.filter((c, i) => v[i] === c).length, ahora: v.length, repetidos: v.length - new Set(v).size }; });
-  const rep = Object.values(veces).filter(n => n > 1).length;
-  comprobar(tandas > 0 && r.ahora > r.antes && !r.quitadas && r.iguales === r.antes && !rep && !cortadas,
-    `N9.494: al bajar por ${donde} (${tandas} tandas, de ${r.antes} a ${r.ahora} tarjetas) se quitan ${r.quitadas}, siguen en su sitio ${r.iguales} de ${r.antes}, ${rep} portadas pedidas dos veces y ${cortadas} cortadas`, 'X297');
+  const rep = Object.values(veces).filter(n => n > 1).length, bajadas = Object.keys(veces).length;
+  comprobar(tandas > 0 && r.ahora > r.antes && !r.quitadas && r.iguales === r.antes && bajadas && !rep && !cortadas,
+    `N9.494: al bajar por ${donde} (${tandas} tandas, de ${r.antes} a ${r.ahora} tarjetas) se quitan ${r.quitadas}, siguen en su sitio ${r.iguales} de ${r.antes}, ${rep} portadas de ${bajadas} bajadas dos veces y ${cortadas} cortadas`, 'X297');
   await ctx.close();
 }
 {
@@ -2906,6 +2911,30 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
   const usa = await p.evaluate(i => document.querySelector(`#contenido .tarjeta[data-id="${i}"] .portada img`)?.src || '', id);
   comprobar(sinAlt && /coverartarchive\.org/.test(usa), `N9.103-6.5: el índice no lleva portada_alt (${sinAlt}) y, si la portada falla, se usa el respaldo del fichero del disco (${usa.slice(0, 60)})`, 'X163');
   await ctx.close();
+}
+// X72 (N9.672): las canciones que MusicBrainz no tiene se piden a Deezer al llegar a esa parte de la ficha, aisladas y sin que la página se mueva: rápido, lento, caído y con una respuesta con malas intenciones
+{
+  const CS = Array.from({ length: 11 }, (_, i) => ({ title: `Canción ${i + 1} (Remastered)`, title_short: `Canción ${i + 1}`, duration: 180 + i, rank: i }));
+  const probar = async modo => {
+    const ctx = await ctxN9(412), p = await ctx.newPage(); let pedidas = 0;
+    await ctx.route(u => u.hostname === 'api.deezer.com' && u.pathname.endsWith('/tracks'), async r => { pedidas++; if (modo === 'caido') return r.abort(); if (modo === 'lento') await new Promise(x => setTimeout(x, 2500));
+      const malo = modo === 'malo' ? 'try { parent.document.title = "robada"; } catch (e) {} da({ data: [{ title: "<img src=x onerror=parent.X72=1>", duration: 1 }] });' : `da(${JSON.stringify({ data: CS })})`;
+      r.fulfill({ contentType: 'application/javascript', body: malo }).catch(() => {}); });
+    await ctx.route('**/data/d/*.json', async r => { const x = await (await r.fetch()).json(); x.f = { ...(x.f || {}), canciones: null, pistas: 11, deezer_id: 42 }; for (const y of [x.r]) if (y) Object.assign(y, { pistas: 11, deezer_id: 42 }); r.fulfill({ contentType: 'application/json', body: JSON.stringify(x) }); });
+    await p.addInitScript(() => { window.SALTOS = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.SALTOS += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+    await listoN9(p); await p.evaluate(() => { DATOS.discos.forEach(d => { d.deezer_id = 42; d.pistas = 11; }); abrirFicha(DATOS.discos.find(d => d.n_resenas > 1).id); });
+    await p.waitForSelector('#fCanciones'); const antes = await p.evaluate(() => ({ saltos: window.SALTOS, alto: document.querySelector('#fCanciones').offsetHeight }));
+    await p.evaluate(() => document.querySelector('#fCanciones').scrollIntoView({ block: 'center' }));
+    await p.waitForFunction(() => !document.querySelector('#fCanciones [aria-busy]'), null, { timeout: 9000 }).catch(() => {}); await p.waitForTimeout(300);
+    const r = await p.evaluate(() => ({ n: document.querySelectorAll('#fCanciones .c-titulo[href]').length, dur: document.querySelector('#fCanciones .c-dur')?.textContent, pie: document.querySelector('#fCanciones .aviso')?.textContent.trim(),
+      enlace: document.querySelector('#fCanciones .aviso a')?.href || '', alto: document.querySelector('#fCanciones').offsetHeight, saltos: window.SALTOS, titulo: document.title, x: window.X72 || 0, marcos: document.querySelectorAll('iframe[sandbox]').length,
+      guardadas: JSON.stringify(localStorage).includes('Canción 1') }));
+    await ctx.close(); return { ...r, saltos: +(r.saltos - antes.saltos).toFixed(4), antes: antes.alto, pedidas }; };
+  const [rapido, lento, caido, malo] = await Promise.all(['rapido', 'lento', 'caido', 'malo'].map(probar));
+  for (const [m, r] of Object.entries({ rapido, lento })) comprobar(r.n === 11 && r.dur === '3:00' && /Deezer/.test(r.pie) && r.pedidas === 1 && !r.marcos && !r.guardadas && r.saltos < 0.01 && Math.abs(r.alto - r.antes) <= 2,
+    `N9.672: las canciones llegan de Deezer (${m}) sin mover la página ni guardarse (${JSON.stringify(r)})`, 'X72');
+  comprobar(caido.n === 0 && /deezer\.com\/album\/42/.test(caido.enlace) && caido.saltos < 0.01 && !caido.marcos, `N9.672: con Deezer caído queda su enlace y nada se mueve (${JSON.stringify(caido)})`, 'X72');
+  comprobar(malo.n === 1 && !malo.x && malo.titulo !== 'robada', `N9.672: lo que conteste Deezer no puede tocar la página (${JSON.stringify(malo)})`, 'X72');
 }
 // X102 (N9.78): presupuesto de la carga de la portada (data/presupuesto_rendimiento.yaml): peso y nº de peticiones hasta ver los datos
 {
@@ -3200,7 +3229,7 @@ if (corre('C')) {
     return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), tz('IHDR', h), tz('IDAT', zlib.deflateSync(f)), tz('IEND', Buffer.alloc(0))]); })();
   const ctxF = async (extra = {}, retraso = 0) => {
     const ctx = await ctxN9(412, extra), reqs = [];
-    await ctx.route(u => !/^http:\/\/localhost/.test(u.href), r => { if (r.request().resourceType() !== 'image') return r.abort(); reqs.push(r.request().url()); r.fulfill({ status: 200, contentType: 'image/png', body: PNG9 }).catch(() => {}); });
+    await ctx.route(u => !/^http:\/\/localhost/.test(u.href), r => { if (r.request().resourceType() !== 'image') return r.abort(); reqs.push(r.request().url()); r.fulfill({ status: 200, contentType: 'image/png', headers: { 'cache-control': 'max-age=600' }, body: PNG9 }).catch(() => {}); });
     if (retraso) await ctx.route('**/data/inicio.json', async r => { await new Promise(x => setTimeout(x, retraso)); r.continue(); });
     return { ctx, reqs };
   };
@@ -3258,13 +3287,13 @@ if (corre('C')) {
   }
   // X135 (F5): la portada de la ficha es la misma dirección que ya se ve en el listado (sin pedir otra) y sale pintada en el primer fotograma
   {
-    const { ctx, reqs } = await ctxF(); const p = await ctx.newPage(); await listoN9(p); await p.waitForTimeout(800);
+    const ctx = await ctxN9(412), { p, veces } = await fotosPorLaRed(ctx); await listoN9(p); await p.waitForTimeout(800);
     const d = await p.evaluate(() => { const c = [...document.querySelectorAll('#contenido .tarjeta[data-portada]')].find(x => { const i = x.querySelector('img'); return i && i.complete && i.naturalWidth > 0 && /dzcdn|\/img\/p\/|\/portadas-20/.test(i.currentSrc); }); return c ? { id: c.dataset.id, url: c.querySelector('img').currentSrc, jpg: POR_ID[c.dataset.id].portada } : null; });
     let ok = false, txt = 'sin tarjeta de Deezer pintada';
     if (d) {
-      reqs.length = 0; await p.evaluate(i => abrirFicha(i), d.id); await p.waitForSelector('#ficha[open]:not([aria-busy]) .f-portada img.base', { timeout: 30000 }); await p.waitForTimeout(700);
+      for (const u of Object.keys(veces)) delete veces[u]; await p.evaluate(i => abrirFicha(i), d.id); await p.waitForSelector('#ficha[open]:not([aria-busy]) .f-portada img.base', { timeout: 30000 }); await p.waitForTimeout(700);
       const f = await p.evaluate(() => { const b = document.querySelector('#ficha .f-portada img.base'); return { src: b.getAttribute('src'), pintada: b.complete && b.naturalWidth > 0, dec: b.getAttribute('decoding') }; });
-      ok = f.src === d.url && f.pintada && !reqs.includes(d.jpg) && !reqs.includes(d.url); txt = `la base de la ficha ${f.src === d.url ? 'es' : 'NO es'} la del listado, pintada ${f.pintada}, peticiones repetidas ${reqs.filter(u => u === d.jpg || u === d.url).length}`;
+      const otra = [...new Set([d.jpg, d.url])].reduce((n, u) => n + (veces[u] || 0), 0); ok = f.src === d.url && f.pintada && !otra; txt = `la base de la ficha ${f.src === d.url ? 'es' : 'NO es'} la del listado, pintada ${f.pintada}, descargas repetidas ${otra}`;
     }
     comprobar(ok, `N9.94 (F5): ${txt}`, 'X135');
     await ctx.close();

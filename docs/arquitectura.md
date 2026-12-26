@@ -62,7 +62,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | Qué | Dónde | ¿Sobrevive a la máquina? |
 |---|---|---|
 | Discos, artistas, estado, métricas | `data/*.json` en la rama `datos` | sí |
-| Candidatos | `data/candidatos/AAAA-MM.jsonl.gz` en `datos` (32 ficheros) | sí |
+| Candidatos | `data/candidatos/AAAA-MM.jsonl` en `datos` (32 ficheros) | sí |
 | Lo consultado a MusicBrainz | `data/cache/musicbrainz/*.jsonl` en `datos`; al abrirlo se monta `data/novedades.db` (SQLite, fuera de git) | sí |
 | Páginas y lecturas de fuentes | `data/cache/http/paginas.sqlite` (requests-cache) y `data/cache/lecturas`, un solo tar.zst en la caché de Actions | sí, 7 días sin uso y tope de 10 GB |
 | Índices de MusicBrainz | caché de Actions (`volcado-mb-f2-*`, `volcado-artistas-*`, `volcado-detalles-*`) | sí, igual |
@@ -81,8 +81,8 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 |---|---|---|
 | `semanal.yml` | sábados 05:23 (recogida); cada día 04:47 (reanudar) | `incremental` (lo normal), `recalcular` (reglas nuevas sobre lo ya leído, sin ir a las revistas), `reanudar`, `humo` y `completa` (pide `motivo` si ya hay discos), con `fases`, `solo`, `fechas` |
 | `portadas.yml` | cada día 02:19 | si faltan portadas propias, lanza `semanal` con `fases=portadas,web` |
-| `vigilante.yml` | cada día 07:23 | datos viejos (8 días), carga a medias (36 h), volcado viejo (14 días), caché llena (70 %), fallos nuevos; comenta en la petición #30 |
-| `volcados.yml` | domingo 06:41 | construye los índices del volcado de MusicBrainz |
+| `vigilante.yml` | cada día 07:23 | datos viejos (8 días), carga a medias (36 h), volcado viejo (14 días), caché (70 %) o repositorio (50 % de 10 GB) llenos, fallos nuevos; comenta en la petición #30 |
+| `volcados.yml` | viernes 06:41 | construye los índices del volcado de MusicBrainz |
 | `universo.yml` | día 8, 03:17 | cuenta cuántos discos existen de nuestros géneros |
 | `pruebas.yml` | al subir código | pytest (cobertura mínima 70 %), análisis de workflows, web en 4 trozos |
 | `publicar-rama.yml` | tras Pruebas en verde | puerta de validación y fusión a `main` |
@@ -99,7 +99,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 **Quién lo hace.** El workflow `semanal.yml` de GitHub, sin sesión de Claude. La carga con discos nuevos sale sola cada sábado; cada día se reanuda sola la que quede a medias y cada noche se copian las portadas que falten.
 
 **Discos nuevos:**
-1. `recoger` lee las fuentes. En modo incremental solo relee las últimas 3 semanas (`dias_relectura_incremental: 21`); en la completa, toda la ventana. Une repetidos, busca el disco en MusicBrainz y Bandcamp y aplica las reglas. Lo apartado queda en `data/descartados.json` con su motivo.
+1. `recoger` lee las fuentes. En modo incremental relee 3 semanas (`dias_relectura_incremental: 21`), o desde la última lectura buena de cada fuente (`leida_bien`) si es más vieja; en la completa, toda la ventana. Une repetidos, busca el disco en MusicBrainz y Bandcamp y aplica las reglas. Lo apartado queda en `data/descartados.json` con su motivo.
 2. `enriquecer` añade enlace, portada, canciones y etiquetas de otros servicios.
 3. `criticas` y `busqueda_inversa` buscan notas y reseñas.
 4. `clasificar`, `mapear` y otra vez `clasificar` ponen familia y subgénero.
@@ -143,7 +143,7 @@ erDiagram
 
 | Entidad | Qué es | Dónde se guarda | Campos obligatorios |
 |---|---|---|---|
-| **disco** | Un álbum de estudio o en directo, en inglés, de 2025 en adelante. Es la entidad central. | data/discos/AAAA-MM.jsonl.gz | id, artista, titulo, fecha, fecha_exacta, fecha_origen, estado, familias, tipo, fuentes, detectado |
+| **disco** | Un álbum de estudio o en directo, en inglés, de 2025 en adelante. Es la entidad central. | data/discos/AAAA-MM.jsonl | id, artista, titulo, fecha, fecha_exacta, fecha_origen, estado, familias, tipo, fuentes, detectado |
 | **resena** | La crítica de un disco en una revista o web. | dentro de cada disco (`resenas`) | fuente, nombre |
 | **artista** | Persona o grupo con ficha propia. | data/artistas.json | fecha_discografia |
 | **medio** | Revista o web que publica críticas. | data/medios.yaml | id |
@@ -163,7 +163,7 @@ ritmo; ajustes en `data/config.yaml` → `humo`. No guarda caché ni toca `datos
 - **Falla (código 1, ejecución en rojo)** si: alguna fase termina con código distinto de 0 o parcial; una fase pasa de su tope; la ejecución pasa de 25 min; o falta una salida mínima: ≥ 5 candidatos tras `recoger`, ≥ 1 disco tras `clasificar`, ≥ 5 de las 8 fuentes en «ok» (una web caída un día no debe tumbar la prueba), `site/data` con ficheros, `data/validacion.json` escrito. Un ritmo sospechoso (más peticiones de red a una web de las que caben en el tiempo de la fase a su intervalo) sale como **aviso** 🟡, no como fallo: el ritmo lo impone la capa HTTP (MusicBrainz ≥ 1,1 s, Bandcamp 4 s, `robots.txt` y `Crawl-delay`) igual que en la carga real.
 - Qué **no** comprueba: la prueba en navegador y Lighthouse de la validación completa (se pasan en `Pruebas` y en la carga completa), la publicación en Pages, el guardado de la caché de Actions ni las llamadas a Claude. Las salidas y el aviso de caché fría sirven solo de orientación: en humo la caché de páginas está caliente y el % de caché es alto.
 
-**Volcado de MusicBrainz (A6).** `volcados.yml` (domingos, o a demanda; cola `volcados`; permisos de solo lectura) baja el último `release-group.tar.xz` (~1 GB) en streaming con `Navegador.flujo` (ritmo, robots y bloqueo de la capa común), lo descomprime al vuelo, se queda con los álbumes y EP de 2023 en adelante (o sin fecha) y escribe el índice reducido `data/cache/volcado_mb.jsonl.gz` (atómico; falla si salen menos de `volcados.minimo_guardados` filas o si el flujo se corta antes del final, y no sustituye un índice bueno por uno malo). Lo guarda en la **caché de Actions** (clave `volcado-mb-<fecha del volcado>`), nunca en git (`persistencia.fuera_de_git` incluye `indice_volcado_mb`). `semanal.yml` (y el humo) lo restauran con `restore-keys: volcado-mb-`; `recoger` lo carga (`enriquecimiento.musicbrainz_indice`, `volcado_mb.Indice`, que lee la lista JSON de antes y este JSONL) y `MusicBrainz` lo consulta **antes** de la API: pareja exacta de título y artista y la misma `_elegir` de siempre; sin pareja se llama a la API, y el índice **nunca** produce «no encontrado» (el volcado puede tener días de retraso). Contador: `estado_fuentes.json → musicbrainz.desde_volcado`. Matiz de alcance de la caché de Actions: una caché creada desde una rama solo la ven esa rama y las que salen de ella; la del `schedule` (rama por defecto) la ven todas.
+**Volcado de MusicBrainz (A6).** `volcados.yml` (viernes, o a demanda; cola `volcados`; permisos de solo lectura) baja el último `release-group.tar.xz` (~1 GB) en streaming con `Navegador.flujo` (ritmo, robots y bloqueo de la capa común), lo descomprime al vuelo, se queda con los álbumes y EP de 2023 en adelante (o sin fecha) y escribe el índice reducido `data/cache/volcado_mb.jsonl.gz` (atómico; falla si salen menos de `volcados.minimo_guardados` filas o si el flujo se corta antes del final, y no sustituye un índice bueno por uno malo). Lo guarda en la **caché de Actions** (clave `volcado-mb-<fecha del volcado>`), nunca en git (`persistencia.fuera_de_git` incluye `indice_volcado_mb`). `semanal.yml` (y el humo) lo restauran con `restore-keys: volcado-mb-`; `recoger` lo carga (`enriquecimiento.musicbrainz_indice`, `volcado_mb.Indice`, que lee la lista JSON de antes y este JSONL) y `MusicBrainz` lo consulta **antes** de la API: pareja exacta de título y artista y la misma `_elegir` de siempre; sin pareja se llama a la API una vez; lo que ya no estaba se mira gratis en cada copia nueva y solo 100 por carga se repreguntan. Contador: `estado_fuentes.json → musicbrainz.desde_volcado`. Matiz de alcance de la caché de Actions: una caché creada desde una rama solo la ven esa rama y las que salen de ella; la del `schedule` (rama por defecto) la ven todas.
 
 ## Portadas y ficheros de la web
 
@@ -183,7 +183,7 @@ Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o un
 ### Las copias de portadas (desde el 22-dic, N9.503)
 - **Cover Art Archive** (14.800 discos): un repositorio por año, `portadas-2025` y `portadas-2026` (`scraper/portadas_anio.py`), en AVIF de 400 px (16 KB, tarjetas) y 800 (43 KB, ficha). Una petición
   cada 5 s y una tanda de 5 h al día (3.600) como mucho: el 22-dic pidió parar tras 9.322 seguidas a 3 s. La carga no le pide nada: solo baja las listas.
-- **Revistas y Bandcamp** (483 discos sin foto en otro sitio): `scraper/portadas.py`, webp de 600 y 200 px en `site/img/p`, por la capa de red común.
+- **Revistas y Bandcamp** (553 discos): desde el 26-dic (N9.681), los mismos repositorios, enteras; la web usa aún `site/img/p` hasta que estén.
 - **Deezer**: solo se enlaza (sus condiciones prohíben guardar copia).
 - Un 403, 429 o 503 para ese sitio y se sigue otro día; un 404, un veto de robots.txt o una foto rota se apuntan y no se repiten en 60 días; un fallo de red no se apunta.
 - Borradas el 23-dic, con permiso (N9.548): 15.362 fotos que la web ya no usaba. Quedan 4.562 ficheros en `site/img/p` (60 MB), 274 en `site/img/ext` y 4 en `site/img/caa`;

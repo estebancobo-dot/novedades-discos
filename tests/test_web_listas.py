@@ -76,3 +76,9 @@ def test_el_disco_lleva_tambien_las_listas_que_lo_escriben_de_otra_manera():
     d = [{"id": "s", "artista": "Shinedown", "titulo": "Ei8ht", "fecha": "2026-05-29", "listas_anuales": ["A"]}, {"id": "o", "artista": "Otro", "titulo": "Más", "fecha": "2026-01-01"}]
     e = {"2026": {"x": {"artista": "Shinedown", "titulo": "Eight", "listas": ["A", "B"]}}, "2019": {"y": {"artista": "Otro", "titulo": "Más", "listas": ["C"]}}}
     assert apuntar_en_discos(e, d) == 1 and d[0]["listas_anuales"] == ["A", "B"] and "listas_anuales" not in d[1]
+
+
+def test_las_letras_que_no_se_separan_de_su_signo_no_impiden_reconocer_el_disco():
+    """«Yıldırım» se quedaba en «y ld r m» y su disco figuraba como que faltaba (listas de 2025)."""
+    w = DeLaWeb([{"artista": "Derya Yıldırım & Grup Şimşek", "titulo": "Yarın Yoksa", "fecha": "2025-03-14"}, {"artista": "Hataalii", "titulo": "I'LL BE AROUND", "fecha": "2025-04-04"}])
+    assert w("Derya Yildirim & Grup Simsek", "Yarın Yoksa", "2025") and w("Hataałii", "I'll Be Around", "2025") and not w("Hataałii", "Otro", "2025")

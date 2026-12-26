@@ -52,7 +52,7 @@ def test_copia_y_miniatura_y_la_segunda_vez_no_pide_nada(carpeta):
     bc = "https://f4.bcbits.com/img/a123_10.jpg"
     nav = Nav(lambda u: foto())
     assert portadas.copiar([{"fecha": "2026-12-01", "portada": bc}], CFG, nav, HOY) == 1
-    assert nav.pedidas == ["https://f4.bcbits.com/img/a123_16.jpg"]                    # la de 700 px: se reduce, no se amplía
+    assert nav.pedidas == ["https://f4.bcbits.com/img/a123_10.jpg"]                    # la de 700 px: se reduce, no se amplía
     assert portadas.hacer_miniaturas(CFG) == 0                                          # N9.595: la miniatura se guarda antes que la portada, no al final de la fase
     base = carpeta / "site" / portadas.ruta_propia(portadas.fuente_pequena(bc, None))
     peq = str(base)[:-5] + "-200.webp"

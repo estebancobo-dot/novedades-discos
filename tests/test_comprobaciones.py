@@ -39,7 +39,10 @@ fte = lambda **k: {"fuentes": {"f1": {**BASE["fuentes"]["f1"], **k}}}
 RES = [{"fuente": "f1", "nombre": "F"}]
 TERMINOS = {"por_defecto": {"revisado": "2026-10-01"}, "dominios": {}}
 SEMANAL = "on: {workflow_dispatch: {}}\njobs: {recoger: {}}\n"
-WIKI = lambda g: {"data/cache/lecturas/wikipedia.json": {"items": [{"artista": "Artista 1", "titulo": "Disco 1", "genero": g}]}}
+def WIKI(g):
+    """MusicBrainz dice «aor» y la propia lista de Wikipedia, `g`: lo que viene de ella no puede darse la razón a sí misma."""
+    ev = [{"fuente": "fuente", "etiqueta": g, "peso": 9, "subgenero": "honky"}, {"fuente": "musicbrainz", "etiqueta": "aor", "peso": 1, "subgenero": "aor"}]
+    return {"data/referencia_wikipedia.json": {"discos": [{"artista": "Artista 1", "titulo": "Disco 1", "genero": g}]}, "discos": [D(evidencia=ev)]}
 CAPTURAS = {f"docs/capturas/{n}.jpg": "x" for n in ("portada-movil", "portada-escritorio", "ficha-movil", "ficha-escritorio", "lo-mejor-movil", "lo-mejor-escritorio",
                                                      "portada-movil-en", "ficha-movil-en")}
 REED = {"reglas": {"reedicion": r"(?i)deluxe"}}
@@ -91,7 +94,7 @@ CASOS = {     # comprobación: (datos buenos, datos malos, estado que debe dar c
     # --- clasificación
     "mapeo_sin_pendientes": ({"mapeo": {"x": {"subgenero": "honky|aor"}}}, {"mapeo": {"x": {"subgenero": "honky|inventado"}}}, "fallo"),
     "coherencia_fuentes": ({}, {"discos": [D(subgeneros=["aor"])]}, "fallo"),
-    "acuerdo_wikipedia": (WIKI("Honky tonk"), WIKI("Pop, AOR"), "fallo"),
+    "acuerdo_wikipedia": (WIKI("Pop, AOR"), WIKI("Honky tonk"), "fallo"),
     "generos_apoyados": ({}, {"discos": [D(subgeneros=[])]}, "aviso"),
     "taxonomia_traducida": ({}, {"tax_datos": {"familias": {"country": {"nombre": "C", "grupos": {}}}}}, "fallo"),
     "taxonomia_util": ({"discos": varios(1) + [D(9, familias=["rock"], subgeneros=["aor"])], "umb": {"taxonomia_min_discos_subgenero": 1, "taxonomia_max_pct_familia": 50}},
@@ -129,11 +132,13 @@ CASOS = {     # comprobación: (datos buenos, datos malos, estado que debe dar c
     "robots_por_fuente": (est(f1="ok"), est(f1="prohibida"), "fallo"),
     "bloqueos_respetados": ({**est(f1="ok"), "config": {"bloqueo": {"textos": ["captcha"]}}}, {**est(f1="bloqueada"), "config": {"bloqueo": {"textos": ["captcha"]}}}, "aviso"),
     "configuracion_valida": ({}, fte(familia="pop"), "fallo"),
+    "criticas_de_wikipedia": ({"data/cache/criticas_wikipedia.json": {"A": {"fecha": HOY.isoformat(), "criticas": [{"medio": "Mojo"}]}}},
+                              {"data/cache/criticas_wikipedia.json": {"A": {"fecha": "2026-01-01", "criticas": [{"medio": "Mojo"}]}}}, "fallo"),
     "fuente_wikipedia": (est(wikipedia="ok"), est(wikipedia="error"), "fallo"),
     "radares_activos": (est(radar_musicbrainz="ok", radar_deezer="ok"), est(radar_musicbrainz="ok"), "fallo"),
     "anios_por_plantilla": (fte(urls=["https://x/{anio}/best-of-2026"]), fte(urls=["https://x/best-of-2026"]), "fallo"),
     # --- las reglas del usuario: qué discos entran
-    "solo_ingles": ({"discos": [D(1, idioma="eng"), D(2, idioma="zxx"), D(3, idioma="mul")]}, {"discos": [D(idioma="spa")]}, "fallo"),
+    "solo_ingles": ({"discos": [D(1, idioma="eng"), D(2, idioma="zxx"), D(3, idioma="mul"), D(4, idioma="fra", listas_anuales=["L"])], "config": {"reglas": {}, "recogida": {"listas_de_cualquier_idioma": True}}}, {"discos": [D(idioma="spa")]}, "fallo"),
     "sin_ep": ({"discos": [D(1), D(2, tipo=None, pistas=7)]}, {"discos": [D(tipo=None, pistas=6)]}, "fallo"),
     "sin_reediciones": ({"config": REED}, {"config": REED, "discos": [D(titulo="Rumours (Deluxe Edition)")]}, "fallo"),
     "duplicados": ({"discos": varios(2)}, {"discos": [D(1), D(2, artista="ARTISTA 1", titulo="Disco 1!")]}, "fallo"),

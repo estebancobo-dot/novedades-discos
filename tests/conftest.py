@@ -2,9 +2,6 @@
 from __future__ import annotations
 
 import datetime as dt
-import glob
-import gzip
-import json
 import os
 import sys
 
@@ -33,15 +30,28 @@ def _nada_pendiente_de_otra_prueba():
     almacen.cerrar_todos()
 
 
+@pytest.fixture(autouse=True)
+def _el_almacen_de_verdad_no_se_toca(monkeypatch):
+    """Una prueba que cambia de sitio los discos y se olvida del almacén escribía en el de verdad, y otra que leyera a la vez veía sus discos de mentira (26-dic: tres)."""
+    from scraper import datos_io
+    from scraper.config import ruta
+    real, de_siempre = os.path.join(RAIZ, "data"), datos_io.ruta_db
+
+    def aparte(config):
+        p, d = de_siempre(config), os.path.dirname(os.path.abspath(ruta((config.get("rutas") or {}).get("discos") or "data/discos.json")))
+        return os.path.join(d, "almacen_datos.db") if os.path.dirname(os.path.abspath(p)) == real != d else p
+    monkeypatch.setattr(datos_io, "ruta_db", aparte)
+
+
 @pytest.fixture(scope="session")
 def discos_reales() -> list[dict]:
     """Los discos de la rama `datos` (Pruebas los superpone antes). En GitHub tienen que estar: hasta el 26-dic tres pruebas buscaban un fichero que ya no
     existía y se saltaban siempre sin que se notara."""
-    ficheros = sorted(glob.glob(os.path.join(RAIZ, "data", "discos", "*.jsonl.gz")))
-    if not ficheros and not os.environ.get("GITHUB_ACTIONS"):
+    from scraper import candidatos_io
+    p = os.path.join(RAIZ, "data", "discos.json")
+    if not candidatos_io.existe(p) and not os.environ.get("GITHUB_ACTIONS"):
         pytest.skip("sin los datos reales: git fetch origin datos && python -m scraper.ramas superponer")
-    assert ficheros, "no está data/discos/*.jsonl.gz: ¿ha cambiado de sitio en la rama `datos`?"
-    return [json.loads(x) for p in ficheros for x in gzip.open(p, "rt", encoding="utf-8")]
+    return candidatos_io.leer(p)          # si no están, falla aquí
 
 
 if os.environ.get("MUTANT_UNDER_TEST") is not None and os.path.exists(os.path.join(RAIZ, "sitecustomize.py")):      # solo en la copia de scripts/mutacion.py

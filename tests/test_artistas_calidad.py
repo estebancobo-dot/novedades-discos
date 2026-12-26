@@ -126,6 +126,25 @@ def test_popularidad_sin_dato_y_no_preguntado():             # 5.11
     assert P.toca_preguntar(est, "b", HOY + dt.timedelta(days=400), reparto=0)
 
 
+def test_escuchas_de_cada_cancion(tmp_path, monkeypatch):             # N9.672
+    from scraper import artistas_fama as F, detalles_mb
+    from scraper.web.fama import con_escuchas
+    suyas, preguntas = {"a": ["r1", None, "r3"], "b": ["r4"], "sin": []}, []
+    monkeypatch.setattr(detalles_mb.Detalles, "abrir", classmethod(lambda cls, p: type("C", (), {"grabaciones": staticmethod(lambda m: suyas[m])})))
+    monkeypatch.setattr(F, "_json_lb", lambda nav, url, cuerpo: preguntas.append(cuerpo["recording_mbids"]) or [{"recording_mbid": x, "total_listen_count": n} for x, n in (("r1", 4), ("r3", 30), ("r4", None))])
+    pop, est = ({m: {"oyentes": 5} for m in "ab"}, {m: {"f": "2026-12-01", "r": P.DATO} for m in "ab"})
+    pop["sin"], est["sin"], est["nadie"] = {"oyentes": 1}, {"f": "2026-12-01"}, {"f": "2026-12-01", "r": P.SIN_DATO}
+    paso = lambda: F._escuchas_de_canciones({"lote_canciones": 3}, {"indice_detalles_mb": "x"}, ["a", "b", "sin", "nadie", "otro"], None, pop, est, None)
+    assert paso() is None and preguntas == [["r1", "r3"], ["r4"]] and pop["a"]["c"] == [4, 0, 30] and "c" not in pop["b"]
+    paso()
+    assert len(preguntas) == 2                                                           # ya preguntadas: nada hasta que se renueve el disco
+    P.registrar_lote(pop, est, ["a"], [{"release_group_mbid": "a", "total_user_count": 6}], HOY)
+    assert pop["a"]["c"] == [4, 0, 30] and next(P.lotes_de_canciones(pop, est, ["a"], suyas.get, 9)) == {"a": suyas["a"]}      # se conservan hasta tener las nuevas
+    cs = [{"t": "x"}, {"t": "y"}, {"t": "z"}]
+    assert con_escuchas(cs, pop["a"], 20) == [{"t": "x", "r": 4}, {"t": "y"}, {"t": "z", "r": 30}]
+    assert con_escuchas(cs, pop["a"], 50) == con_escuchas(cs, None, 0) == con_escuchas(cs, {"c": [1]}, 0) == cs and con_escuchas([], pop["a"], 0) is None
+
+
 def test_calidad_validar(tmp_path, en_validar):             # 5.14 / 5.2 / N9.92
     from scraper import validar as V
     hoy = dt.date.today()

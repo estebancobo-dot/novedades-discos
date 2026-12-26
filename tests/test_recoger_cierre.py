@@ -97,3 +97,11 @@ def test_robots_de_busca_por_host_sin_www():
     assert robots_de(N(), "https://www.ejemplo.com/x") == {"estado": 200}
     assert robots_de(N(), "https://otra.com") is None
     assert robots_de(N(), None) is None
+
+
+def test_se_avisa_de_una_fuente_que_lleva_semanas_sin_leerse_bien():
+    from scraper.validar.fuentes import sin_leer_bien
+    est = {"fecha": "2026-12-26", "fuentes": {"a": {"leida_bien": "2026-12-04"}, "b": {"leida_bien": "2026-12-05"}, "c": {"leida_bien": None},
+                                               "d": {"leida_bien": "2026-01-01"}, "e": {"leida_bien": "2026-01-01"}}}
+    assert sin_leer_bien(est, {"a": {}, "b": {}, "c": {}, "d": {"activa": False}}, 21) == ["a: su última lectura buena es del 2026-12-04"]
+    assert sin_leer_bien({}, {}, 21) == []

@@ -194,6 +194,34 @@ def fama_artistas(config: dict, discos: list[dict], nav: Navegador) -> dict:
     return fama
 
 
+def _escuchas_de_canciones(pop_cfg: dict, R: dict, rgs: list[str], nav: Navegador, pop: dict, est: dict, plazo: Plazo | None) -> str | None:
+    """N9.672: las escuchas de cada canción («la más escuchada» de la ficha y el orden del buscador), que antes eran el puesto de Deezer. Lo que no dé
+    tiempo sigue otro día. Devuelve el motivo si la web bloquea."""
+    from . import popularidad as P
+    from .detalles_mb import Detalles
+    copia = Detalles.abrir(ruta(R["indice_detalles_mb"]) if R.get("indice_detalles_mb") else None)
+    if not copia:
+        print("  escuchas por canción: sin la copia de MusicBrainz no se sabe qué canciones preguntar; se dejan las que había")
+        return None
+    url, con, discos = pop_cfg.get("url_canciones", "https://api.listenbrainz.org/1/popularity/recording"), 0, 0
+    for lote in P.lotes_de_canciones(pop, est, rgs, copia.grabaciones, int(pop_cfg.get("lote_canciones", 1000))):
+        if agotado(plazo):
+            print("  escuchas por canción: se acabó el presupuesto de minutos; el resto sigue en la próxima ejecución")
+            break
+        try:
+            datos = _json_lb(nav, url, {"recording_mbids": list(dict.fromkeys(i for ids in lote.values() for i in ids if i))})
+        except (Bloqueado, Prohibido) as e:      # parar y avisar
+            print(f"  ⚠ ListenBrainz bloquea: {e}. Se para y se avisa.")
+            return str(e)
+        except ConnectionError as e:
+            print(f"  escuchas por canción: un lote sin respuesta ({e})")
+            continue
+        con += P.registrar_canciones(pop, est, lote, datos)
+        discos += len(lote)
+    print(f"  escuchas por canción: {con} discos con dato de {discos} preguntados")
+    return None
+
+
 def _popularidad(cfg: dict, R: dict, discos: list[dict], nav: Navegador, plazo: Plazo | None = None) -> str | None:
     """Popularidad (ListenBrainz): oyentes y escuchas de cada disco, en lotes. Devuelve el motivo si la web bloquea."""
     pop_cfg = cfg.get("popularidad") or {}
@@ -236,6 +264,10 @@ def _popularidad(cfg: dict, R: dict, discos: list[dict], nav: Navegador, plazo: 
             guardar_json(p_pop, pop, ensure_ascii=False, indent=0, sort_keys=True)
     guardar_json(p_est, est, ensure_ascii=False, indent=0, sort_keys=True)
     guardar_json(p_pop, pop, ensure_ascii=False, indent=0, sort_keys=True)
+    if not bloq and preguntados == len(pend):
+        bloq = _escuchas_de_canciones(pop_cfg, R, rgs, nav, pop, est, plazo)
+        guardar_json(p_est, est, ensure_ascii=False, indent=0, sort_keys=True)
+        guardar_json(p_pop, pop, ensure_ascii=False, indent=0, sort_keys=True)
     if plazo:
         plazo.pendientes = len(pend) - preguntados
     print(f"popularidad: {len(pop)} discos con oyentes en ListenBrainz (de {len(rgs)} con identificador; {len(pend)} preguntados ahora, {ok} con dato)")

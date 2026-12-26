@@ -22,7 +22,7 @@ from .sellos import ficheros_sellos, finales_de, nombres_de_sello
 from .generos import ficheros_genero
 from .comun import CAMPOS_FICHA, _carpeta_nueva, _intercambiar_carpetas, exigir_entradas, marcar_modo
 from .confianza import _da_lanzamiento, confianza_fecha, exactitud_fuentes
-from .fama import compartir_fama_artista, cortes_fama, fama, interes, quitar_homonimos_deezer, senales_fama
+from .fama import compartir_fama_artista, con_escuchas, cortes_fama, fama, interes, quitar_homonimos_deezer, senales_fama
 from .entidades import escribir_entidades
 from .feeds import _ics, _rss
 from .fichas import _fichas_por_disco, _paginas_disco
@@ -70,6 +70,20 @@ def caras_genero(indice: list[dict]) -> dict:
                 caras[s] = x["portada"]
                 usadas.add(x["portada"])
     return caras
+
+
+def sin_familias(discos: list[dict], familias: dict) -> list[dict]:
+    """Los géneros grandes de un disco se saben por sus subgéneros: solo se escriben si no son justo esos (eran 100 KB de `inicio_resto.json`).
+    La web los vuelve a poner al leerlo (`normalizar`, site/js/06-busqueda-datos.js)."""
+    de: dict[str, set] = {}
+    for clave, f in familias.items():
+        for g in f["grupos"]:
+            for s in g["subs"]:
+                de.setdefault(s["id"], set()).add(clave)
+    def sobran(d: dict) -> bool:
+        subs = d.get("subgeneros") or []
+        return bool(subs) and set().union(*(de.get(s, set()) for s in subs)) == set(d.get("familias") or [])
+    return [{k: v for k, v in d.items() if k != "familias"} if sobran(d) else d for d in discos]
 
 
 def ficheros_por_fecha(base: str, indice: list[dict]) -> tuple[dict, dict]:
@@ -220,7 +234,7 @@ def main():
             "idioma": d.get("idioma"), "nota": media, "n_notas": len(notas), "destacado": destacado,
             "puntos": puntos, "listas": en_listas,
             "deezer_id": (d.get("deezer") or {}).get("id"),
-            "canciones": d.get("canciones") or None,
+            "canciones": con_escuchas(d.get("canciones"), popularidad.get(d.get("mbid")), int((config.get("web") or {}).get("canciones_escuchas_min", 20))),
             "creditos": d.get("creditos") or None,                  # créditos del disco (si la fase de artistas los trae)
             "dicen": resumen(d.get("descripciones", []), config.get("web") or {}, nombres_listas),
             "resenas": [{"nombre": nombre_publico(r["nombre"], cfg_fuentes.get(r.get("fuente"))), "url": r.get("url"), "nota": r.get("nota"), "fecha": r.get("fecha"),
@@ -322,7 +336,7 @@ def main():
     hoy_i = dt.date.fromisoformat(actualizado)
     desde_primera = max(desde_inicio, primera_pantalla_desde(hoy_i, int(cfg_web.get("inicio_primera_dias", 45))))
     with escribir(os.path.join(base, "data/inicio_resto.json")) as f:
-        json.dump(con_esquema({"discos": [x for x in completo["discos"] if desde_inicio <= x["fecha"] < desde_primera]}), f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(con_esquema({"discos": sin_familias([x for x in completo["discos"] if desde_inicio <= x["fecha"] < desde_primera], completo["familias"])}), f, ensure_ascii=False, separators=(",", ":"))
     # «Under the radar» se calcula sobre toda la ventana de inicio, no solo sobre `inicio.json`: sus discos (el criterio de `under_radar`) van aparte en
     # `radar_discos`, así la portada los pinta ya y no cambia cuando llega `inicio_resto.json` (que se pide en silencio). Igual con los «Imprescindibles» del mes anterior
     ur = completo.get("under_radar") or {}

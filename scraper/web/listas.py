@@ -8,7 +8,7 @@ import re
 from collections import Counter, defaultdict
 
 from ..ficheros import escribir
-from ..util import clave_nombre, normalizar
+from ..util import LETRAS, clave_nombre, normalizar
 from .comun import clave_archivo
 from .portadas import con_tono
 from .resenas import _clave_disco, listas_por_medio
@@ -21,16 +21,18 @@ class DeLaWeb:
     def __init__(self, discos: list[dict], parecido: float = 0.8):
         self.parecido, self.exacto, self.titulo, self.artista = parecido, {}, defaultdict(list), defaultdict(list)
         for d in discos:
-            a, t = _clave_disco(d.get("artista"), d.get("titulo"))
+            artista, titulo = ((d.get(k) or "").translate(LETRAS) for k in ("artista", "titulo"))      # «Hataałii» y «Hataalii», «Yıldırım» y «Yildirim»
+            a, t = _clave_disco(artista, titulo)
             self.exacto[a, t] = d
-            self.titulo[t].append((self._nombres(d.get("artista")), d))
-            self.artista[clave_nombre(d.get("artista"))].append((clave_nombre(d.get("titulo")), d))
+            self.titulo[t].append((self._nombres(artista), d))
+            self.artista[clave_nombre(artista)].append((clave_nombre(titulo), d))
 
     @staticmethod
     def _nombres(artista) -> set:
         return {*re.sub(r"\W", " ", normalizar(artista or "")).split()} - {"the", "and", "with", "feat", "x"}
 
     def __call__(self, artista: str, titulo: str, anio: str = "") -> dict | None:
+        artista, titulo = (artista or "").translate(LETRAS), (titulo or "").translate(LETRAS)
         a, t = _clave_disco(artista, titulo)
         if d := self.exacto.get((a, t)):
             return d

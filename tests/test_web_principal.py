@@ -204,3 +204,11 @@ def test_la_tienda_de_spotify_no_es_un_enlace_para_escuchar_el_disco():
     assert servicio_de(disco) == "spotify" and servicio_de("https://music.apple.com/us/album/1") == "apple" and servicio_de("https://shop.bandcamp.com/album/x") == "bandcamp"
     assert enlaces_buenos({"spotify": tienda, "apple": None, "tidal": "https://tidal.com/album/1"}) == {"tidal": "https://tidal.com/album/1"}
     assert enlaces_buenos(None) == {}
+
+
+def test_los_generos_grandes_solo_se_escriben_si_no_se_saben_por_los_subgeneros():
+    from scraper.web.principal import sin_familias
+    fam = {"rock": {"grupos": [{"subs": [{"id": "surf"}, {"id": "rock-sureno"}]}]}, "country": {"grupos": [{"subs": [{"id": "rock-sureno"}]}]}}
+    ds = [{"id": 1, "subgeneros": ["surf"], "familias": ["rock"]}, {"id": 2, "subgeneros": ["rock-sureno"], "familias": ["country", "rock"]},
+          {"id": 3, "subgeneros": ["rock-sureno"], "familias": ["country"]}, {"id": 4, "subgeneros": [], "familias": ["rock"]}]
+    assert [d.get("familias") for d in sin_familias(ds, fam)] == [None, None, ["country"], ["rock"]] and ds[0]["familias"] == ["rock"]

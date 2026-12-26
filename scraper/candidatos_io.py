@@ -1,12 +1,12 @@
-"""N9.81-A12/A13: capa única de lectura y escritura de los candidatos y, desde N9.658, de los discos (`data/discos/AAAA-MM.jsonl.gz`): discos.json
+"""N9.81-A12/A13: capa única de lectura y escritura de los candidatos y, desde N9.658, de los discos (`data/discos/AAAA-MM.jsonl`): discos.json
 pesaba 64 MB con dos años y GitHub no admite ficheros de más de 100; por meses, otro año son doce ficheros más y los demás no cambian.
 
 `data/candidatos.json` llegó al 99,85 % del aviso de 50 MiB de GitHub. Ahora los candidatos se guardan partidos por mes de
 publicación en la carpeta `data/candidatos/` (un fichero `AAAA-MM.json` por mes, `sin-fecha.json` para los que no tienen fecha).
 La ruta que se configura sigue siendo `rutas.candidatos` (p. ej. `data/candidatos.json`): la carpeta es esa ruta sin `.json`.
-A12 (13-dic): cada trozo es ahora `AAAA-MM.jsonl.gz` (un candidato por línea, comprimido: de 52 MB a unos 6 MB, lejos del límite de 50 MiB de
-GitHub). Se siguen leyendo los trozos `AAAA-MM.json` de antes y el fichero único antiguo (en una carpeta pueden convivir ambos formatos:
-si un mes está en los dos, manda el `.jsonl.gz`, que es el más nuevo).
+N9.675 (26-dic): cada trozo es `AAAA-MM.jsonl`, un disco por línea y SIN comprimir. Comprimido (`.jsonl.gz`, del 13 al 26-dic), git no puede guardar solo lo que
+cambia entre dos versiones y las guardaba enteras: dos tercios de los 430 MB que creció el repositorio en dos días. Medido con las mismas 60 versiones de tres meses: 48 MB → 7.
+Se siguen leyendo los formatos de antes (`.json`, `.jsonl.gz` y el fichero único); si un mes está en varios, manda el más nuevo.
 
 - Lectura: si existe la carpeta se leen sus trozos (en orden); si no, se lee el fichero único antiguo (compatible hacia atrás).
 - Escritura: atómica. Los trozos nuevos se escriben en una carpeta temporal y se cambian por la anterior con renombrados;
@@ -16,15 +16,14 @@ Todos los módulos pasan por aquí; nadie abre `candidatos.json` directamente.
 import glob
 import gzip
 import hashlib
-import io
 import json
 import os
 import shutil
 import time
 
 SIN_FECHA = "sin-fecha"
-EXT_NUEVA = ".jsonl.gz"
-EXT_ANTIGUA = ".json"
+EXT_NUEVA = ".jsonl"
+EXTENSIONES = (".json", ".jsonl.gz", EXT_NUEVA)      # de más vieja a más nueva
 
 
 def carpeta(p: str) -> str:
@@ -63,22 +62,22 @@ def recuperar(p: str) -> None:
 
 
 def _trozos(p: str) -> list:
-    """Trozos de la carpeta, en orden de mes; si un mes está en los dos formatos, gana `.jsonl.gz`."""
+    """Trozos de la carpeta, en orden de mes; si un mes está en varios formatos, gana el más nuevo."""
     d = carpeta(p)
     recuperar(p)
     if not os.path.isdir(d):
         return []
-    por_mes = {}
-    for f in sorted(os.listdir(d)):
-        for ext in (EXT_ANTIGUA, EXT_NUEVA):          # el nuevo va después y pisa al antiguo
+    por_mes, nombres = {}, sorted(os.listdir(d))
+    for ext in EXTENSIONES:                     # la más nueva va la última y pisa a las demás
+        for f in nombres:
             if f.endswith(ext):
                 por_mes[f[:-len(ext)]] = os.path.join(d, f)
     return [por_mes[m] for m in sorted(por_mes)]
 
 
 def _leer_trozo(t: str) -> list:
-    if t.endswith(EXT_NUEVA):
-        with gzip.open(t, "rt", encoding="utf-8") as f:
+    if not t.endswith(".json"):
+        with (gzip.open if t.endswith(".gz") else open)(t, "rt", encoding="utf-8") as f:
             return [json.loads(linea) for linea in f if linea.strip()]
     with open(t, encoding="utf-8") as f:
         return json.load(f)
@@ -124,7 +123,7 @@ def _mes(d) -> str:
 
 
 def escribir(p: str, discos, **kw) -> None:
-    """Escribe la lista entera partida por mes (`AAAA-MM.jsonl.gz`), de forma atómica. `kw` va a json.dumps (default…;
+    """Escribe la lista entera partida por mes (`AAAA-MM.jsonl`), de forma atómica. `kw` va a json.dumps (default…;
     `indent` se ignora: una línea por candidato)."""
     kw.setdefault("ensure_ascii", False)
     kw.pop("indent", None)
@@ -138,10 +137,7 @@ def escribir(p: str, discos, **kw) -> None:
     os.makedirs(tmp)
     try:
         for mes, lista in grupos.items():
-            # mtime=0: la misma lista da siempre los mismos bytes (la huella de clasificar no cambia sin motivo)
-            with open(os.path.join(tmp, f"{mes}{EXT_NUEVA}"), "wb") as crudo, \
-                    gzip.GzipFile(filename="", mode="wb", fileobj=crudo, compresslevel=6, mtime=0) as gz, \
-                    io.TextIOWrapper(gz, encoding="utf-8") as f:
+            with open(os.path.join(tmp, f"{mes}{EXT_NUEVA}"), "w", encoding="utf-8", newline="\n") as f:
                 for d in lista:
                     f.write(json.dumps(d, **kw) + "\n")
         if os.path.isdir(dest):

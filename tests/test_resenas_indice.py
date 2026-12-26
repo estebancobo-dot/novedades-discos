@@ -106,6 +106,29 @@ def test_las_frases_se_piden_juntas_y_una_sola_vez():
     assert pedir_frases(Web(), "https://rev", posts, 3) == 0
 
 
+def test_la_nota_escrita_en_el_texto_viene_en_la_misma_lista():
+    """N9.682: The Progressive Subway la pone al final; se pide el texto de 50 en 50 y no se repite aunque la frase ya estuviera."""
+    pedidas = []
+
+    class Web:
+        def get(self, url):
+            pedidas.append(url)
+            return SimpleNamespace(estado=200, texto=json.dumps([{"link": "https://rev/uno/", "excerpt": {"rendered": ""}, "content": {"rendered": "<p>A 7/8 riff.</p><p>Final verdict: <b>6.5</b>/10</p>"}}]))
+
+    posts = [{"url": "https://rev/uno/", "titular": "Uno", "frase": "Ya estaba."}, {"url": "https://rev/dos/", "titular": "Dos"}]
+    assert pedir_frases(Web(), "https://rev", posts, nota=True) == 1 and "content" in pedidas[0]
+    assert [(p["frase"], p["nota"]) for p in posts] == [("Ya estaba.", "6.5/10"), ("", "")] and pedir_frases(Web(), "https://rev", posts, nota=True) == 0
+
+
+def test_poner_no_pisa_una_nota_que_ya_estaba():
+    from scraper.busqueda_inversa import _poner
+    f = {"id": "rev", "nombre": "Rev"}
+    d = {"resenas": [{"fuente": "rev", "nombre": "Rev", "url": "https://rev/1", "nota": None}]}
+    _poner(d, f, "https://rev/1", None, None, "8/10")
+    _poner(d, f, "https://rev/1", None, None, "2/10")
+    assert [r["nota"] for r in d["resenas"]] == ["8/10"]
+
+
 def test_poner_anade_la_frase_a_una_reseña_que_ya_estaba():
     from scraper.busqueda_inversa import _poner
     d, f = {"resenas": [{"fuente": "x", "nombre": "Revista", "url": "https://rev/uno/"}]}, {"id": "x", "nombre": "Revista"}

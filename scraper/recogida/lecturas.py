@@ -37,6 +37,27 @@ def ventana_huella(config: dict, args: list, incremental: bool) -> list:
     return ["completa", v.get("meses_atras"), v.get("anios_completos"), (config.get("reglas") or {}).get("margen_dias"), fechas]
 
 
+def leer_desde(previa: dict | None, normal: dt.date, completa: dt.date, margen_dias: int) -> dt.date:
+    """N9.675: desde qué día se relee UNA fuente en la carga semanal. Eran siempre 21 días: con la fuente caída o sin cargas más tiempo, lo de en medio no se
+    leía nunca. Ahora, desde su última lectura buena menos un margen; una fuente que no se ha leído nunca, la ventana entera."""
+    if not previa:
+        return completa
+    if bien := previa.get("leida_bien"):
+        return max(completa, min(normal, dt.date.fromisoformat(bien) - dt.timedelta(days=margen_dias)))
+    desde = previa.get("lectura_desde")          # estado escrito antes de que existiera `leida_bien`: lo que se intentó leer la última vez
+    return max(completa, min(normal, dt.date.fromisoformat(desde))) if desde else normal
+
+
+def leida_bien(previa: dict | None, res: ResultadoFuente, desde: dt.date, hoy: dt.date) -> str | None:
+    """Hasta qué día está leída una fuente sin huecos. Una lectura caída, bloqueada, vacía o cortada por un error no cuenta; tampoco la que empieza después
+    de donde se quedó la última buena (`--fechas`)."""
+    antes = (previa or {}).get("leida_bien")
+    cortada = res.fin == "error_http" and not (res.fecha_min and res.fecha_min <= desde)
+    if res.estado not in ("ok", "aviso", "sin_novedades") or cortada or (antes and desde.isoformat() > antes):
+        return antes
+    return max(antes or "", (res.leida or hoy.isoformat())[:10])
+
+
 def _huella(cfg: dict, ventana) -> str:
     """Cambia si cambia la definición de la fuente o el tramo a leer (`ventana`: ver `ventana_huella`; una fecha también vale)."""
     from ..lectores import VERSION_LECTURA     # y si cambia lo que sacan los lectores (VERSION_LECTURA)

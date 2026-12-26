@@ -326,3 +326,15 @@ def test_si_se_pide_parar_mientras_acaba_una_fase_la_siguiente_ni_se_apunta(carg
     codigo, lanzadas = carga("--incremental", al_lanzar=lambda n: n == "clasificar" and P._PARANDO.set())
     fases = carga.estado()["fases"]
     assert codigo == 75 and lanzadas[-1][0] == "clasificar" and fases["clasificar"]["estado"] == "hecha" and FASES[len(lanzadas)] not in fases
+
+
+def test_si_ya_se_ha_pedido_parar_no_se_empieza_ni_se_sube_nada_de_la_siguiente(tmp_path, monkeypatch):
+    """Quedan segundos para que GitHub corte: ni rehacer la web para validar ni subir a git que empieza una fase que no va a empezar."""
+    hecho = []
+    monkeypatch.setattr(P, "_correr", lambda *a, **k: hecho.append("programa") or 0)
+    monkeypatch.setattr(P, "punto_de_control", lambda *a, **k: hecho.append("subida"))
+    monkeypatch.setattr(P, "RAIZ", str(tmp_path))
+    monkeypatch.setattr(P.Carga, "parcial", lambda self, nombre, *a: (nombre, "para"))
+    carga = P.Carga({"modo": "x", "fases": {}}, str(tmp_path / "e.json"), {**_config_pruebas(), "persistencia": {"se_rehace": ["site/data"]}}, True)
+    P._PARANDO.set()
+    assert carga.fase("validar", "scraper.validar", []) == (None, "para") and hecho == [] and carga.estado["fases"] == {}

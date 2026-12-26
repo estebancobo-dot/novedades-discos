@@ -32,16 +32,16 @@ from .http import Navegador
 from .lectores import Item, ResultadoFuente, leer_fuente
 from .musicbrainz import MusicBrainz, alarma_repetidas
 from .pipeline import identidad_ejecucion
-from .util import clave, fraccion_no_latina, normalizar, restar_meses
+from .util import clave, de_una_lista, fraccion_no_latina, normalizar, restar_meses
 from .detalles_mb import Detalles
 from .recogida.disco import (
     _anadir_fuente, _args_bandcamp, _bc_seguro, _descartado, _disco, _fecha_mb, _fin_periodo, _fusionar, _mixta, artista_desde_etiquetas,
     fusionar_descartados, mbid_rg_de, orden_emparejado, sencillo_previo, separar_conocidos,
-    completar_con_la_copia,
+    completar_con_la_copia, fechas_de_la_copia,
 )
 from .recogida.lecturas import (
     _escribir, _huella, _iso, aportacion_por_fuente, bloqueadas_nuevas, caidas_para_parcial, cargar_lectura, cuenta_en_historial, evaluar_aportacion,
-    evaluar_caida, guardar_lectura, lo_mas_nuevo, log, semanas_cortas, ventana_huella,
+    evaluar_caida, guardar_lectura, leer_desde, leida_bien, lo_mas_nuevo, log, semanas_cortas, ventana_huella,
 )
 from .recogida.menciones import emparejar_mencion, indexar_discos
 from .recogida.disco import _slug, claves_candidato, claves_item, huella_contrato  # noqa: F401  (las usan otros módulos y las pruebas desde aquí)
@@ -100,7 +100,7 @@ def fase_preparar(c):
     # N9.300: una incremental sin candidatos previos NO se degrada en silencio a completa (relee toda la ventana y no fusiona):
     # falla con un aviso claro. La primera carga (sin candidatos y sin --incremental) sigue funcionando.
     if pide_incremental and not hay_candidatos and (config.get("recogida") or {}).get("incremental_exige_candidatos", True):
-        raise SystemExit("recoger --incremental: no hay candidatos previos (data/candidatos/*.jsonl.gz ni almacén). No se sigue en modo "
+        raise SystemExit("recoger --incremental: no hay candidatos previos (data/candidatos/*.jsonl ni almacén). No se sigue en modo "
                          "completa a escondidas: lanza la carga completa (sin --incremental) o restaura la rama `datos`.")
     incremental = pide_incremental and hay_candidatos
     # --fusionar: lee toda la ventana (no solo las últimas semanas) pero conserva lo recogido antes;
@@ -142,15 +142,24 @@ def fase_leer(c):
             if r.get("nota") and r.get("url") and (r.get("frase") or r["fuente"] not in da_frase):
                 con_nota[r["fuente"]].add(r["url"])
     con_sus_notas = lambda f: {**f, "con_nota": con_nota.get(f["id"]) or ()} if f.get("detalle") else f
+    p_estado_prev = ruta(config["rutas"]["estado_fuentes"])
+    previo = (json.load(open(p_estado_prev, encoding="utf-8")).get("fuentes", {}) if os.path.exists(p_estado_prev) else {})
+    # N9.675: en la incremental, cada fuente desde su última lectura buena; sin estado anterior (o en la completa), todas desde el mismo día
+    margen = int(config.get("reglas", {}).get("margen_dias", 14))
+    desde_f = {f["id"]: leer_desde(previo.get(f["id"]), lectura_desde, c.desde - c.margen, margen) if incremental and previo else lectura_desde for f in fuentes}
+    huella_f = {f["id"]: _huella(f, c.huella_ventana + ([desde_f[f["id"]].isoformat()] if desde_f[f["id"]] < lectura_desde else [])) for f in fuentes}
+    for i, d in desde_f.items():
+        if d < lectura_desde:
+            log(f"  {i}: se lee desde {d.isoformat()}, donde se quedó su última lectura buena")
     leidas_f: list[int] = []                # N9.317: fuentes ya leídas (append es atómico entre hilos)
     def leer_una(f):
-        huella = _huella(f, c.huella_ventana)
+        huella = huella_f[f["id"]]
         res = cargar_lectura(carpeta_lecturas, f["id"], huella, 0 if f.get("releer_siempre") else horas_lectura, float(rec.get("horas_validez_avisos", 6)))
         if res is not None:
             res.detalle = (res.detalle + " (lectura guardada)").strip()
         else:
             try:
-                res = leer_fuente(nav, con_sus_notas(f), hoy, lectura_desde)
+                res = leer_fuente(nav, con_sus_notas(f), hoy, desde_f[f["id"]])
             except Exception as e:          # un fallo inesperado en una fuente no tumba la recogida
                 res = ResultadoFuente(f["id"], "error", f"{type(e).__name__}: {str(e)[:200]}")
             guardar_lectura(carpeta_lecturas, res, huella)
@@ -165,18 +174,16 @@ def fase_leer(c):
         lecturas = list(ex_fuentes.map(leer_una, fuentes))
     # Una fuente que vuelve vacía o con error cuando en la recogida anterior sí tenía discos suele ser
     # un fallo pasajero (una página que no respondió): se reintenta una vez, sin caché.
-    p_estado_prev = ruta(config["rutas"]["estado_fuentes"])
-    previo = (json.load(open(p_estado_prev, encoding="utf-8")).get("fuentes", {}) if os.path.exists(p_estado_prev) else {})
     for i, (f, res) in enumerate(lecturas):
         if res.estado in ("vacia", "error") and (previo.get(f["id"]) or {}).get("items", 0) > 0:
             log(f"  reintento de {f['id']} ({res.estado}; antes tenía {previo[f['id']]['items']} items)")
             try:
-                nuevo = leer_fuente(nav, con_sus_notas(f), hoy, lectura_desde)
+                nuevo = leer_fuente(nav, con_sus_notas(f), hoy, desde_f[f["id"]])
             except Exception as e:
                 nuevo = ResultadoFuente(f["id"], "error", f"{type(e).__name__}: {str(e)[:200]}")
             if nuevo.items:
                 nuevo.detalle = (nuevo.detalle + " (al reintentar)").strip()
-                guardar_lectura(carpeta_lecturas, nuevo, _huella(f, c.huella_ventana))
+                guardar_lectura(carpeta_lecturas, nuevo, huella_f[f["id"]])
                 lecturas[i] = (f, nuevo)
     modo_lectura = "incremental" if incremental else "completa"
     cfg_caida = rec.get("caida_fuente") or {}
@@ -186,7 +193,8 @@ def fase_leer(c):
         estado["fuentes"][f["id"]] = {"nombre": f["nombre"], "web": f.get("web"), "familia": f.get("familia"),
                                      "rol": f.get("rol"), "estado": res.estado, "detalle": res.detalle.strip(),
                                      "paginas": res.paginas, "items": len(res.items),
-                                     "fin": res.fin, "fecha_min": _iso(res.fecha_min), "lectura_desde": lectura_desde.isoformat(),   # F2-02
+                                     "fin": res.fin, "fecha_min": _iso(res.fecha_min), "lectura_desde": desde_f[f["id"]].isoformat(),   # F2-02
+                                     "leida_bien": leida_bien(previo.get(f["id"]), res, desde_f[f["id"]], hoy),
                                      # N9.102-1b: cuántas entradas leyó la web, cuántos items repetidos/antiguos se quitaron en origen y el aviso
                                      "leidas": res.leidas, "duplicados": res.duplicados, "anteriores": res.anteriores, "aviso": res.aviso}
         ri = robots_de(nav, f.get("web")) or (previo.get(f["id"]) or {}).get("robots_info")      # lectura guardada: no se vuelve a pedir robots.txt
@@ -326,6 +334,7 @@ def fase_enriquecer(c):
     limite_mb = int(rec.get("max_discos_musicbrainz", 0))
     con_mb = {d["clave"] for d in discos[:limite_mb]} if limite_mb else None
     if mb:
+        mb.reintentos_pendientes = rec.get("reintentos_musicbrainz_por_ejecucion") if getattr(mb, "volcado_id", None) else None
         mb.creditos_pendientes = int(rec.get("creditos_por_ejecucion", 300))      # N9.100: créditos de discos ya completados (tope por carga)
     bc_cfg = config["enriquecimiento"].get("bandcamp") or {}
     bc = Bandcamp(nav, ruta(config["rutas"]["cache_bandcamp"]), int(bc_cfg.get("max_paginas_por_ejecucion", 500)), umbral, int(bc_cfg.get("reintento_error_dias", 30))) \
@@ -459,7 +468,8 @@ def fase_reglas(c):
         if d.get("ajeno") and not previo:
             descartados.append(_descartado(grupo, f"otro género ({d['ajeno']})", por_id))
             continue
-        motivo = None
+        motivo, de_lista = None, bool(d.get("elegido") or (previo and de_una_lista(previo)))
+        otra_lengua = de_lista and bool(rec.get("listas_de_cualquier_idioma"))
         fecha, exacta, origen = None, False, None
         fmb, exacta_mb = _fecha_mb(m.get("primera_fecha"))
         fmb_fin = _fin_periodo(m.get("primera_fecha"))
@@ -487,6 +497,7 @@ def fase_reglas(c):
             fecha, exacta, origen = dt.date(d["anio_lista"], 1, 1), False, "lista"
         tipo = (m.get("tipo") or "").lower()
         sec = set(m.get("tipos_secundarios") or [])
+        prohibidos = sec & tipos_excl - (set(rec.get("listas_tipos_admitidos") or []) if de_lista else set())
         pistas = m.get("pistas") or next((i.pistas for i in grupo if i.pistas), None)
         if not fecha:
             motivo = "sin fecha conocida"
@@ -498,15 +509,15 @@ def fase_reglas(c):
             motivo = f"demasiado lejos en el futuro ({fecha})"
         elif tipo in ("ep", "single"):
             motivo = f"{tipo.upper()} según MusicBrainz"
-        elif sec & tipos_excl:
-            motivo = "tipo excluido: " + ", ".join(sorted(sec & tipos_excl))
+        elif prohibidos:
+            motivo = "tipo excluido: " + ", ".join(sorted(prohibidos))
         elif not tipo and pistas and pistas <= int(reglas.get("pistas_max_ep", 6)):
             motivo = f"probable EP ({pistas} pistas)"
-        elif reglas.get("max_no_latino") is not None and fraccion_no_latina(f"{grupo[0].artista} {grupo[0].titulo}") > float(reglas["max_no_latino"]):
+        elif not otra_lengua and reglas.get("max_no_latino") is not None and fraccion_no_latina(f"{grupo[0].artista} {grupo[0].titulo}") > float(reglas["max_no_latino"]):
             motivo = "alfabeto no latino (no es un disco en inglés)"      # N9.107: MusicBrainz marca «eng» discos japoneses, rusos o griegos
-        elif m.get("idioma") and m["idioma"] not in idiomas and m["idioma"] not in ("zxx", "mul"):
+        elif not otra_lengua and m.get("idioma") and m["idioma"] not in idiomas and m["idioma"] not in ("zxx", "mul"):
             motivo = f"idioma {m['idioma']}"
-        elif not m.get("idioma") and reglas.get("idioma_desconocido") == "descartar":
+        elif not otra_lengua and not m.get("idioma") and reglas.get("idioma_desconocido") == "descartar":
             motivo = "idioma sin verificar"
         if motivo:
             descartados.append(_descartado(grupo, motivo, por_id))
@@ -580,8 +591,10 @@ def fase_escribir(c):
     if fusionar:
         salida = _fusionar(salida, previos, c.ventana_desde, c.hoy, int((config.get("recogida") or {}).get("descripciones_max", 5)), getattr(c, "fuera", None))
     if (copia := getattr(mb, "detalles", None)):
-        nuevos = completar_con_la_copia(salida, copia, set(config["reglas"].get("idiomas_permitidos", ["eng"])))
+        nuevos = completar_con_la_copia(salida, copia, set(config["reglas"].get("idiomas_permitidos", ["eng"])), {p.get("mbid") for p in previos.values()})
         log("  de la copia de MusicBrainz, sin preguntar: " + " · ".join(f"{n} {k}" for k, n in nuevos.items()))
+        if getattr(mb, "local", None):
+            log(f"  fechas corregidas por MusicBrainz en discos que hoy no se han leído: {fechas_de_la_copia(salida, mb.local, c.hoy, int((config.get('recogida') or {}).get('dias_relectura_incremental', 21)))}")
         estado["copia_musicbrainz"] = {"volcado": copia.volcado, "discos": copia.discos, "completados": nuevos}
     # listas de fin de año: se guardan aparte y se marcan en los discos que las tienen
     p_listas = ruta(config["rutas"].get("listas_anuales", "data/listas_anuales.json"))
@@ -636,7 +649,7 @@ def fase_escribir(c):
     datos_io.escribir(config, "candidato", salida, default=_iso)     # N9.102-P4: almacén (solo los meses que cambian) + JSON si hay doble escritura
     if fusionar and datos_io.existe(config, "descartado"):
         descartados = fusionar_descartados(datos_io.leer(config, "descartado"), descartados, salida, set(solo) if solo else None,
-                                           c.ventana_desde.isoformat())
+                                           c.ventana_desde.isoformat(), c.lectura_desde.isoformat() if c.incremental or c.desde > c.ventana_desde else "")
     datos_io.escribir(config, "descartado", sorted(descartados, key=lambda x: x["motivo"]), default=_iso)
     if solo and os.path.exists(ruta(config["rutas"]["estado_fuentes"])):
         with open(ruta(config["rutas"]["estado_fuentes"]), encoding="utf-8") as fe:

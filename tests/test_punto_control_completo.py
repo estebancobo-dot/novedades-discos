@@ -23,7 +23,7 @@ from scraper.config import RAIZ, cargar_config
 
 FICHEROS_ARTISTAS = ["cache_artistas", "fama_artistas", "parecidos_artistas", "popularidad", "popularidad_estado",
                      "cache_artistas_busqueda", "cache_bio_artistas", "metricas_artistas"]
-SOLO_LECTURA = {"discos", "taxonomia", "indice_volcado_artistas"}                 # rutas que `artistas.py` lee y no escribe
+SOLO_LECTURA = {"discos", "taxonomia", "indice_detalles_mb", "indice_volcado_artistas"}                 # rutas que `artistas.py` lee y no escribe
 
 
 @pytest.fixture(autouse=True)

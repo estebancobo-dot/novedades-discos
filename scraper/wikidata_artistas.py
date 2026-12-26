@@ -65,17 +65,38 @@ def deezer_por_mbid(nav, mbids: list[str], url: str = URL_SPARQL) -> dict[str, i
         return None
 
 
-def articulos_por_mbid(nav, desde: str, url: str = URL_SPARQL) -> dict[str, str] | None:
-    """El artículo de la Wikipedia inglesa de cada disco publicado desde `desde`, por su identificador de MusicBrainz (P436): {mbid: título}. Una sola consulta
-    (22-dic: 1.282 discos en 3 s). Se quitan los enlaces que van a la canción del mismo nombre. None si la consulta falla."""
-    consulta = (f'SELECT ?m ?t WHERE {{ ?q wdt:P577 ?f . FILTER(?f >= "{desde}T00:00:00Z"^^xsd:dateTime) ?q wdt:P436 ?m . '
-                '?a schema:about ?q ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?t }')
+def _filas(nav, consulta: str, url: str) -> list[dict] | None:
+    """Las filas de una consulta como {variable: valor}, o None si falla."""
     r = nav.post_json(url, ("query=" + urllib.parse.quote(consulta, safe="")).encode(), acepta="application/sparql-results+json",
                       tipo="application/x-www-form-urlencoded")
     if r.estado != 200:
         return None
     try:
-        filas = json.loads(r.texto)["results"]["bindings"]
-        return {f["m"]["value"]: f["t"]["value"] for f in filas if not re.search(r"\b(song|single)\)$", f["t"]["value"])}
+        return [{k: v["value"] for k, v in f.items()} for f in json.loads(r.texto)["results"]["bindings"]]
     except (ValueError, KeyError, TypeError):
         return None
+
+
+_ES_CANCION = re.compile(r"\b(song|single)\)$")
+
+
+def articulos_por_mbid(nav, desde: str, url: str = URL_SPARQL) -> dict[str, str] | None:
+    """El artículo de la Wikipedia inglesa de cada disco publicado desde `desde`, por su identificador de MusicBrainz (P436): {mbid: título}. Una sola consulta
+    (22-dic: 1.282 discos en 3 s). Se quitan los enlaces que van a la canción del mismo nombre. None si la consulta falla."""
+    filas = _filas(nav, f'SELECT ?m ?t WHERE {{ ?q wdt:P577 ?f . FILTER(?f >= "{desde}T00:00:00Z"^^xsd:dateTime) ?q wdt:P436 ?m . '
+                   '?a schema:about ?q ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?t }', url)
+    return None if filas is None else {f["m"]: f["t"] for f in filas if not _ES_CANCION.search(f["t"])}
+
+
+def articulos_por_titulo(nav, desde: str, clave, url: str = URL_SPARQL) -> dict[str, str] | None:
+    """N9.673: lo mismo por artista y título ({clave(artista, título): artículo}): de 2.895 discos y canciones con artículo, 1.644 no llevan el identificador. Si una clave
+    vale para dos artículos no se usa ninguno. Puede colarse una canción que se llama como el disco: lo ve `criticas_wikipedia.criticas` al leer el artículo."""
+    filas = _filas(nav, f'SELECT ?t ?al ?ql WHERE {{ ?q wdt:P577 ?f . FILTER(?f >= "{desde}T00:00:00Z"^^xsd:dateTime) ?q wdt:P175 ?a . ?article schema:about ?q ; '
+                   'schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?t . ?a rdfs:label ?al . FILTER(LANG(?al)="en") ?q rdfs:label ?ql . FILTER(LANG(?ql)="en") }', url)
+    if filas is None:
+        return None
+    por: dict[str, set] = {}
+    for f in filas:
+        if not _ES_CANCION.search(f["t"]):
+            por.setdefault(clave(f["al"], f["ql"]), set()).add(f["t"])
+    return {k: v.pop() for k, v in por.items() if len(v) == 1}

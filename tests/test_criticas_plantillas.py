@@ -35,3 +35,35 @@ def test_un_comentario_o_el_nombre_antiguo_de_la_tabla_no_la_esconden():
     una = "| rev1 = [[AllMusic]]\n| rev1score = {{Rating|4|5}}\n}}"
     for cabeza in ("{{Music ratings <!-- Only use notable critics\n from reliable sources | in the template. -->\n", "{{Music ratings\n<!-- no more than 10 -->\n", "{{Album reviews\n"):
         assert criticas(cabeza + una, nombres)[0] == [{"medio": "AllMusic", "nota": "4/5"}], cabeza
+
+
+def test_dos_notas_en_dos_lineas_no_se_pegan():
+    """FKA twigs, «Eusexua»: «9.1/10<br>8.0/10» se leía «9.1/108.0/10» y salía un 0 (N9.673)."""
+    from scraper.resenas import nota_10
+    r = criticas("{{Album ratings|rev1=Pitchfork|rev1Score=9.1/10<br />8.0/10<ref>[https://x.test/1 Uno]</ref>}}", N)[0]
+    assert r[0]["nota"] == "9.1/10 8.0/10" and 8 < nota_10(r[0]["nota"]) < 9.1
+
+
+def test_las_criticas_contadas_en_el_texto_tambien_cuentan():
+    """N9.673: sin tabla, las reseñas del apartado de recepción; ni noticias, ni listas, ni Metacritic, ni lo de otros apartados."""
+    from scraper.config import cargar_config
+    cfg, ref = cargar_config()["criticas_wikipedia"]["en_texto"], lambda n, m, t, u="https://x.test/reviews/a": f'<ref name="{n}">{{{{cite web |url={u} |title={t} |work=[[{m}]] |date=1 May 2026}}}}</ref>'
+    t = f"""{{{{Infobox album|name=X}}}} Uno.<ref name="k" />
+== Background ==
+''Mojo'' said it was coming.{ref("m", "Mojo", "X review")}
+== Critical reception ==
+Writing for ''[[Kerrang!]]'', Ana Paz called it "a joy" and gave it four and a half stars out of five.{ref("k", "Kerrang!", "X", "https://x.test/k")} ''Clash'' felt it was long.{ref("c", "Clash", "Artist – X")}
+''Uncut'' ranked it among the best albums.{ref("u", "Uncut", "X review")} ''NME'' shared the video.{ref("n", "NME", "Artist shares X", "https://x.test/news/n")}
+[[Metacritic]] gave it 80 out of 100.{ref("mc", "Metacritic", "X Reviews")} Fans liked it.{ref("q", "The Quietus", "X review")}
+== Track listing ==
+''Paste'' liked this one.{ref("p", "Paste", "X review")}"""
+    r = criticas(t, N, cfg)[0]
+    assert [(c["medio"], c["nota"], c["url"]) for c in r] == [("Kerrang!", "4.5/5", "https://x.test/k"), ("Clash", None, "https://x.test/reviews/a")] and criticas(t, N) == ([], {})
+    assert criticas(t.replace("Infobox album", "Infobox song"), N, cfg) == ([], {})          # el artículo de la canción que se llama como el disco
+    assert criticas("{{Album ratings|rev1=B|rev1score=7/10}}" + t, N, cfg)[0] == [{"medio": "B", "nota": "7/10"}]      # con tabla, manda la tabla
+
+
+def test_la_nota_escrita_en_una_frase():
+    from scraper.criticas_wikipedia import nota_en_frase as n
+    assert [n(x) for x in ("four out of five stars", "gave it 8 out of 10", "7.5/10", "three and a half stars out of five", "77/100")] == ["4/5", "8/10", "7.5/10", "3.5/5", "77/100"]
+    assert [n(x) for x in ("one of three singles", "8/10 and then 9/10", "24/7", "9 out of 5", "")] == [None] * 5

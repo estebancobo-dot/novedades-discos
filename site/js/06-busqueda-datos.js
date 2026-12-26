@@ -409,6 +409,7 @@ function normalizar(ds) {          // índice ligero (U6): portadas abreviadas y
     d.portada = imagenPermitida(expandirPortada(d.portada)); d.portada_alt = imagenPermitida(expandirPortada(d.portada_alt));
     if (!d.portada && d.portada_alt) { d.portada = d.portada_alt; d.portada_alt = null; }       // la principal era de un host no permitido: la alternativa pasa a principal
     d.fecha_exacta ??= true; d.destacado ??= false; d.tipo ??= "álbum"; d.listas = (d.listas || []).map(l => DATOS.nombres_listas?.[l] ?? l); d.nota ??= null; d.sello ??= null; d.n_resenas ??= 0; d.n_notas ??= 0;
+    d.familias ??= [...new Set(d.subgeneros.flatMap(s => SUB[s]?.familias || []))];      // solo faltan si son justo las de sus subgéneros (sin_familias, scraper/web/principal.py)
     d.fama ??= 0; d.interes = 1 + FAMA_CORTES.filter(c => d.fama >= c).length;     // puntos de 1 a 5 (R42)
   }
 }
