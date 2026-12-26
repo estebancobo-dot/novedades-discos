@@ -671,6 +671,8 @@ def main():
     tax_datos = cargar_yaml(rutas["taxonomia"])
     tax = Taxonomia(tax_datos)
     tax.generos_extra = generos_de_la_copia(config)
+    if not arbol_musicbrainz():      # se lee ya: si falta, la fase para aquí. Dentro del bucle, cada disco daba el mismo error y se apartaban todos por «dañados»
+        raise SystemExit(f"clasificar: {RUTA_GENEROS} está vacío; se para sin escribir nada")
     fuentes = {f["id"]: f for f in cargar_yaml(rutas["fuentes"])["fuentes"]}
     p_mapeo = ruta(rutas["mapeo_etiquetas"])
     mapeo = cargar_mapeo(p_mapeo)
