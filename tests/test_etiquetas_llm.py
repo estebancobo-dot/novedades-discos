@@ -51,6 +51,27 @@ def test_main_aplicar_sin_respuestas_o_con_formato_malo(monkeypatch, tmp_path, c
     assert "formato inválido" in capsys.readouterr().out
 
 
+def test_las_respuestas_que_no_valen_se_quedan_para_corregirlas(monkeypatch, tmp_path, capsys):
+    """Se borraba el fichero entero aunque no se hubiera podido aplicar ninguna."""
+    import json
+    from scraper import etiquetas_llm as e
+    monkeypatch.setattr(e, "ruta", lambda r: str(tmp_path / r.replace("/", "_")))
+    guardado = []
+    monkeypatch.setattr(e, "cargar_mapeo", lambda p: mapeo())
+    monkeypatch.setattr(e, "guardar_mapeo", lambda p, m: guardado.append(m))
+    monkeypatch.setattr(e, "cargar_yaml", lambda r: {"familias": {"country": {"grupos": {"g": {"americana": {}}}}}})
+    r, pend = tmp_path / "r.json", tmp_path / "data_etiquetas_pendientes.json"
+    pend.write_text("[]", encoding="utf-8")
+    r.write_text(json.dumps({"Nordicana": ["americana", ""], "x": ["inventado", "nota"]}), encoding="utf-8")
+    assert e.main(["aplicar", "r.json"]) == 1
+    assert json.loads(r.read_text(encoding="utf-8")) == {"x": ["inventado", "nota"]} and pend.exists()
+    assert guardado[-1]["nordicana"]["subgenero"] == "americana" and guardado[-1]["x"]["subgenero"] == "pendiente"
+    r.write_text('["Nordicana"]', encoding="utf-8")
+    assert e.main(["aplicar", "r.json"]) == 1 and r.exists() and len(guardado) == 1
+    r.write_text(json.dumps({"x": ["americana", ""]}), encoding="utf-8")
+    assert e.main(["aplicar", "r.json"]) == 0 and not r.exists() and not pend.exists()
+
+
 def test_main_exportar_escribe_la_lista_de_pendientes(monkeypatch, tmp_path, capsys):
     from scraper import etiquetas_llm as e
     monkeypatch.setattr(e, "ruta", lambda r: str(tmp_path / r.replace("/", "_")))

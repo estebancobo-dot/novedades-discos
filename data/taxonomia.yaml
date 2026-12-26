@@ -33,17 +33,6 @@ reglas:
   # "Lo mejor del año": cuántas reseñas "imaginarias" con la nota media de todas se suman a cada
   # disco al ordenar (media bayesiana). Con 2, una sola reseña de 10 cuenta como un 8,3.
   peso_media_global: 2
-  # Etiquetas nuevas sin ninguna palabra de género (las de los alias + estas) se marcan "ninguno" sin
-  # LLM: son nombres de músicos, grupos, discos, sellos o lugares (scraper/mapear.py, paso 0).
-  ninguno_sin_palabra_de_genero: true
-  palabras_de_genero: [rock, metal, blues, folk, country, punk, pop, jazz, soul, funk, core, wave, grass, gaze, doom, death,
-    thrash, grind, sludge, stoner, psych, psychedelic, prog, progressive, indie, alternative, alt, emo, goth, gothic, industrial,
-    synth, electro, electronic, ambient, drone, noise, hardcore, americana, roots, gospel, bluegrass, rockabilly, swing, boogie,
-    rnb, "r&b", hip, hop, rap, trap, dub, reggae, ska, disco, house, techno, singer, songwriter, acoustic, orchestral, symphonic,
-    classical, avant, garde, experimental, shoegaze, grunge, garage, surf, lofi, lo-fi, outlaw, honky, tonk, western, cowboy,
-    appalachian, celtic, traditional, power, speed, heavy, melodic, djent, math, post, black, viking, pagan, crust, dark, ebm,
-    aor, glam, sleaze, southern, delta, piedmont, skiffle, zydeco, cajun, twang, old-time, fiddle, banjo, slide, harmonica,
-    nwobhm, osdm, outrun, krautrock, kosmische, neofolk]
 
 familias:
   country:
@@ -297,7 +286,7 @@ familias:
           descripcion: Metal extremo de voces rasgadas, trémolo y atmósfera fría, también el atmosférico.
           descripcion_en: Extreme metal with shrieked vocals, tremolo picking and a cold atmosphere, including atmospheric black metal.
           antes: [black-metal, atmospheric-black-metal, depressive-black-metal]
-          alias: [melodic black metal, atmospheric black metal, depressive black metal]
+          alias: [post-black metal, melodic black metal, atmospheric black metal, depressive black metal]
         doom-metal:
           nombre: Doom, sludge y stoner metal
           nombre_en: Doom, sludge & stoner metal
@@ -340,7 +329,7 @@ familias:
           descripcion: Metal atmosférico de crescendos largos, a medio camino con el post-rock.
           descripcion_en: Atmospheric metal with long crescendos, halfway to post-rock.
           antes: [post-metal]
-          alias: []
+          alias: [post-black metal]
   rock:
     nombre: Rock
     nombre_corto: Rock
@@ -527,8 +516,6 @@ familias:
           antes: [goth-rock, deathrock]
           alias: [gothic rock, goth, rock gotico, deathrock]
 
-ignorar_regex: '(?i)\b(album reviews?|reviews?|news|all posts|posts?|videos?|streams?|premieres?|interviews?|playlists?|readers|pick|featured|of the (week|month|year)|best of|reissues?|box ?sets?|artist of|exclusives?|galler(y|ies)|podcasts?|tours?|mobile|charts?|uncategori[sz]ed|lists?|essentials?|features?|columns?|blog|giveaways?|contests?|special purpose|guitarist|songwriting|concept album|live album|debut album|single|singles|ep|eps|pure metal)\b|\b(pr|publicity|press|records|recordings|music group)\s*$|^#|^(american|belgian|brazilian|british|danish|dutch|english|french|german|irish|italian|japanese|polish|russian|spanish|swedish|norwegian|finnish|scottish|austrian|swiss|chilean|peruvian|portuguese|icelandic|belarusian|costa rican|greek|international|uk|u\.k\.|us|new zealand)\s+(metal|rock)$'
-
-# Etiquetas que no dicen nada de género (lugares, décadas, formatos…). No se
-# consultan al LLM ni cuentan como "sin encajar".
-ignorar: ["folk, world, & country", usa, us, uk, american, british, canadian, australian, english, scottish, irish, swedish, norwegian, finnish, german, italian, nashville tennessee, texas usa, male vocalists, female vocalists, female vocals, male vocals, vocal, vocals, live, album, albums, music, new, 2020s, 2026, 2025, 2027, guitar, acoustic, instrumental, band, cover, covers, christmas, holiday, vinyl, cd, cassette, digital, debut, ep, lp, seen live, favorites, favourite, a]
+# Etiquetas que llevan un género dentro y aun así no lo dicen: «Folk, World, & Country» es el cajón de Discogs e «instrumental» sale en todos.
+# Lo que no nombra ningún género («vinyl», «2026», «female vocalists»…) no hace falta apuntarlo.
+ignorar: ["folk, world, & country", instrumental]

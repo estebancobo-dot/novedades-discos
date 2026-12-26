@@ -22,10 +22,11 @@ from collections import Counter, defaultdict
 
 from .config import RAIZ, cargar_config, ruta
 from .musicbrainz import ROLES_CREDITOS, creditos_de, servicio_de
+from .util import normalizar
 
 FORMATO = 1
 TABLAS = ("release_group", "release", "release_label", "label", "medium", "release_country", "release_unknown_country", "l_release_url", "url",
-          "l_artist_release", "link", "link_type", "link_attribute", "link_attribute_type", "artist", "language", "iso_3166_1", "release_status")
+          "l_artist_release", "track", "link", "link_type", "link_attribute", "link_attribute_type", "artist", "language", "iso_3166_1", "release_status", "genre", "genre_alias")
 TABLAS_PORTADA = ("cover_art_archive.cover_art", "cover_art_archive.cover_art_type")
 
 
@@ -70,8 +71,10 @@ def leer(carpeta: str, gids: set[str]):
                 f, pais = _fecha(*c[2:5] if con_pais else c[1:4]), paises.get(c[1]) if con_pais else None
                 if (e["fecha"] is None and e["pais"] is None) or (f or "9999", pais or "ZZ") < (e["fecha"] or "9999", e["pais"] or "ZZ"):
                     e["fecha"], e["pais"] = f, pais
+    medios = {}
     for c in filas(carpeta, "medium"):
         if c[1] in ediciones:
+            medios[c[0]] = (c[1], int(c[2]))
             ediciones[c[1]]["pistas"] += int(c[7]) if c[7].isdigit() else 0
     # de cada disco cuenta la edición oficial más antigua, como en la API
     por_grupo = defaultdict(list)
@@ -88,6 +91,13 @@ def leer(carpeta: str, gids: set[str]):
         oficiales = [r for r in rs if ediciones[r]["estado"] in (None, "Official")] or rs
         cuantas = Counter(ediciones[r]["pistas"] for r in oficiales if ediciones[r]["pistas"])
         elegida[min(oficiales, key=lambda r: _orden(ediciones[r], [sellos.get(x, "[") for _, x in suyos.get(r, [])], cuantas, int(r)))] = g
+
+    medios = {m: x for m, x in medios.items() if x[0] in elegida}
+    canciones = defaultdict(list)
+    for c in filas(carpeta, "track"):           # 60 millones: se queda con las de la edición elegida (sin lo escondido antes de la primera ni los datos del CD)
+        if c[3] in medios and c[4] != "0" and c[11] != "t":
+            r, disco = medios[c[3]]
+            canciones[r].append((disco, int(c[4]), _texto(c[6]), round(int(c[8]) / 1000) if c[8] != "\\N" else None))
 
     enlaces = defaultdict(list)
     for c in filas(carpeta, "l_release_url"):
@@ -125,10 +135,22 @@ def leer(carpeta: str, gids: set[str]):
                       for _, lk, a in sorted(rel.get(r, [])) if lk in clase and a in artistas]
         yield gid, {"release": e["id"], "fecha_release": e["fecha"], "pais": e["pais"], "idioma": idioma[0][0] if idioma else None,
                     "sellos": [sellos[s] for _, s in sorted(suyos.get(r, [])) if s in sellos], "pistas": e["pistas"] or None, "enlaces": enl,
-                    "creditos": creditos_de(relaciones), "portada": f"https://coverartarchive.org/release-group/{gid}/front-250" if g in con_portada else None}
+                    "creditos": creditos_de(relaciones), "portada": f"https://coverartarchive.org/release-group/{gid}/front-250" if g in con_portada else None,
+                    "canciones": [x[2:] for x in sorted(canciones.pop(r, []), key=lambda x: x[:2])]}
 
 
-def escribir(detalles, destino: str, volcado: str, minimo: int = 1) -> int:
+def generos(carpeta: str) -> list[str]:
+    """Los nombres de género de MusicBrainz, con sus otros nombres (CC0)."""
+    return sorted({_texto(c[2]).strip().lower() for t in ("genre", "genre_alias") for c in filas(carpeta, t)})
+
+
+def generos_de_la_copia(config: dict) -> set[str]:
+    """Los de la copia mensual ya instalada: con ellos, un género que MusicBrainz añada se reconoce sin tocar data/generos_musicbrainz.txt. Sin copia, ninguno."""
+    d = Detalles.abrir(ruta((config.get("rutas") or {}).get("indice_detalles_mb") or "") or None)
+    return {normalizar(x) for x in d.generos()} if d else set()
+
+
+def escribir(detalles, destino: str, volcado: str, minimo: int = 1, nombres_genero: list[str] = ()) -> int:
     """El índice (SQLite: se consulta en disco, sin cargarlo en memoria). Se escribe aparte y solo sustituye al anterior si salió entero."""
     tmp = destino + ".nuevo"
     if os.path.exists(tmp):
@@ -139,8 +161,15 @@ def escribir(detalles, destino: str, volcado: str, minimo: int = 1) -> int:
         db.execute("PRAGMA journal_mode=OFF")
         db.execute("CREATE TABLE detalle (rg BLOB PRIMARY KEY, v BLOB) WITHOUT ROWID")
         db.execute("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)")
-        db.executemany("INSERT INTO detalle VALUES (?, ?)", ((bytes.fromhex(g.replace("-", "")), zlib.compress(json.dumps(
-            {k: v for k, v in d.items() if v}, ensure_ascii=False, separators=(",", ":")).encode(), 9)) for g, d in detalles))
+        db.execute("CREATE TABLE canciones (rg BLOB PRIMARY KEY, v BLOB) WITHOUT ROWID")       # aparte: `de` se guarda en la caché de MusicBrainz y ahí sobran
+        paquete = lambda x: zlib.compress(json.dumps(x, ensure_ascii=False, separators=(",", ":")).encode(), 9)
+        for g, d in detalles:
+            clave = bytes.fromhex(g.replace("-", ""))
+            db.execute("INSERT INTO detalle VALUES (?, ?)", (clave, paquete({k: v for k, v in d.items() if v and k != "canciones"})))
+            if d.get("canciones"):
+                db.execute("INSERT INTO canciones VALUES (?, ?)", (clave, paquete(d["canciones"])))
+        db.execute("CREATE TABLE genero (n TEXT PRIMARY KEY)")
+        db.executemany("INSERT INTO genero VALUES (?)", ((x,) for x in nombres_genero))
         n = db.execute("SELECT count(*) FROM detalle").fetchone()[0]
         db.executemany("INSERT INTO meta VALUES (?, ?)", (("volcado", volcado), ("formato", str(FORMATO)), ("discos", str(n))))
     db.close()
@@ -164,6 +193,7 @@ class Detalles:
         if int(meta.get("formato", 0)) != FORMATO:
             raise ValueError(f"índice de detalles de otro formato ({meta.get('formato')})")
         self.volcado, self.discos = meta["volcado"], int(meta["discos"])
+        self.tablas = {f[0] for f in self._db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
 
     @classmethod
     def abrir(cls, camino: str | None) -> "Detalles | None":
@@ -175,14 +205,25 @@ class Detalles:
             print(f"  (índice de detalles no usable: {type(e).__name__}: {e})", flush=True)
             return None
 
-    def de(self, rg: str) -> dict | None:
+    def _leer(self, tabla: str, rg: str):
         try:
             clave = bytes.fromhex(rg.replace("-", ""))
         except ValueError:
             return None
         with self._candado:
-            f = self._db.execute("SELECT v FROM detalle WHERE rg = ?", (clave,)).fetchone()
-        return {**{k: type(v)() if isinstance(v, (list, dict)) else v for k, v in self.VACIO.items()}, **json.loads(zlib.decompress(f[0]))} if f else None
+            f = self._db.execute(f"SELECT v FROM {tabla} WHERE rg = ?", (clave,)).fetchone()
+        return json.loads(zlib.decompress(f[0])) if f else None
+
+    def de(self, rg: str) -> dict | None:
+        v = self._leer("detalle", rg)
+        return None if v is None else {**{k: type(x)() if isinstance(x, (list, dict)) else x for k, x in self.VACIO.items()}, **v}
+
+    def canciones(self, rg: str) -> list[dict]:
+        """[{"t": título, "s": segundos o None}] de la edición elegida; vacía si no las dice o si el índice es de antes de guardarlas."""
+        return [{"t": t, "s": s} for t, s in self._leer("canciones", rg) or []] if "canciones" in self.tablas else []
+
+    def generos(self) -> list[str]:
+        return [f[0] for f in self._db.execute("SELECT n FROM genero")] if "genero" in self.tablas else []
 
 
 def bajar(nav, url: str, tablas, carpeta: str) -> None:
@@ -219,7 +260,7 @@ def main(args: list[str]) -> int:
     gids = gids_del_indice(ruta(config["enriquecimiento"]["musicbrainz_indice"]))
     carpeta = next((a.split("=", 1)[1] for a in args if a.startswith("--carpeta=")), None)
     if carpeta:
-        n = escribir(leer(carpeta, gids), destino, "local", int(c.get("minimo", 1)))
+        n = escribir(leer(carpeta, gids), destino, "local", int(c.get("minimo", 1)), generos(carpeta))
     else:
         from .http import Navegador
         nav = Navegador(config, RAIZ)
@@ -229,7 +270,7 @@ def main(args: list[str]) -> int:
             bajar(nav, f"{c['base']}{ultimo}/mbdump.tar.bz2", TABLAS, tmp)
             peso = sum(e.stat().st_size for e in os.scandir(tmp) if e.is_file())
             print(f"tablas sacadas en {time.time() - t:.0f} s: {peso / 1e9:.1f} GB; quedan libres {shutil.disk_usage(tmp).free / 1e9:.0f} GB", flush=True)
-            n = escribir(leer(tmp, gids), destino, ultimo, int(c.get("minimo", 1)))
+            n = escribir(leer(tmp, gids), destino, ultimo, int(c.get("minimo", 1)), generos(tmp))
     print(f"Detalles listos: {n} de {len(gids)} discos, {os.path.getsize(destino) / 1e6:.0f} MB, {time.time() - t:.0f} s", flush=True)
     return 0
 

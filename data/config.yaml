@@ -23,6 +23,7 @@ caducidad:
 almacen:
   activo: true
   caches: [musicbrainz]
+  trozos: {max_mb: 20, max_ficheros: 200}   # N9.675: lo que va a `datos` de lo consultado a MusicBrainz: un fichero de texto por subida, solo con lo nuevo; al llegar a 200 se juntan
   # N9.102-P4: candidatos, discos y descartados también viven en el almacén (scraper/datos_io.py; fichero `rutas.almacen_datos`, fuera de git).
   tablas: [candidato, disco, descartado]
   # Antes de guardar: si una fase deja menos de `minimo` (parte de lo que había), se para sin escribir. Antes, una lista vacía borraba todos los meses y el control
@@ -166,9 +167,6 @@ bloqueo:
     cf-mitigated: challenge
 
 reglas:
-  # T-M1 (N9.81-C): raíces de género que la regla «sin palabra de género» (scraper/mapear.py) no conocía y daban «ninguno» por error
-  # (jerga o variantes de escritura). Se suman a `palabras_de_genero` de data/taxonomia.yaml; son palabras, no subgéneros.
-  palabras_de_genero_extra: [dsbm, jangly, kosmiche, countrypolitan, bro-country, cowpunk, nu-gaze, blackgaze, deathrock, darkwave, coldwave, chillwave]
   # Alias de la taxonomía que, solos, NO bastan para decir que un disco es de nuestros géneros: «R&B» es el alias de
   # «Soul-blues y R&B» (Blues), pero el R&B actual (Drake, Ariana Grande, Chris Brown…) no es blues (5-dic, K2).
   alias_ambiguos: [r and b, rhythm and blues]
@@ -449,7 +447,8 @@ rutas:
   cache_lecturas: data/cache/lecturas  # lo leído de cada fuente (para reanudar)
   cache_musicbrainz: data/cache/musicbrainz.json   # caché ANTIGUA: con almacen.activo solo se lee una vez para importarla
   almacen_datos: data/almacen_datos.db   # N9.102-P4: candidatos, discos y descartados (~100 MB, fuera de git). No se guarda entre cargas: se vuelve a llenar con los ficheros de la rama `datos`
-  almacen: data/novedades.db           # N9.102-P3: almacén SQLite (WAL); MusicBrainz y, luego, el resto de datos
+  almacen: data/novedades.db           # N9.102-P3: lo consultado a MusicBrainz (SQLite). Fuera de git: se monta con sus trozos al abrirlo
+  trozos_musicbrainz: data/cache/musicbrainz   # N9.675: esas mismas filas en ficheros de texto; esto es lo que va a `datos` (scraper/cache_almacen.py)
   cache_bandcamp: data/cache/bandcamp.json
   cache_etiquetas_extra: data/cache/etiquetas_extra.json
   listas_anuales: data/listas_anuales.json   # listas de fin de año (lo mejor de cada año)
@@ -547,11 +546,15 @@ mapear: {reintento_ninguno_wikidata_dias: 180, reintento_ninguno_maximo: 200}
 persistencia:
   # Claves de `rutas` que NO se guardan en git (son cachés y viajan en la caché de Actions como un solo fichero comprimido).
   # git_guardar las excluye al añadir y, si ya estaban versionadas, las saca con `git rm --cached` en el siguiente guardado.
-  fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb, indice_volcado_artistas, indice_detalles_mb, almacen_datos]
+  fuera_de_git: [cache_http, cache_lecturas, indice_volcado_mb, indice_volcado_artistas, indice_detalles_mb, almacen_datos, almacen]
   git_rutas: [data, docs, site/img, site/index.html]   # index.html: la previa de la portada depende de los datos
   se_rehace: [site/data, site/rss, site/cal, site/d, site/a]   # N9.81-D-D.3.2: 50.801 ficheros de los que `scraper.web` rehace todos en 45 s; Pruebas, la puerta y la publicación ya lo hacían. No van a `datos` y, si están, el siguiente guardado los saca
   git_max_mb: 95                 # N9.487: un fichero más grande no se sube (GitHub rechaza la subida entera a partir de 100)
   limite_carga_min: 310          # N9.450: minutos tras los que una carga se para sola y sigue en otra ejecución (GitHub corta a los 360; el trabajo, a los 355)
+  git_tope_seg: 240              # una orden de git que no termina en este tiempo se corta y no se repite (una subida colgada paraba la carga sin decir nada)
+  git_cerrojo_seg: 60            # el cerrojo que deja un git muerto se quita pasado este tiempo (antes no se guardaba nada y acababa en verde)
+  fallos_seguidos_max: 3         # si la misma fase falla tantas veces, esa carga no se sigue más: la siguiente empieza de nuevo y vuelve a leer las revistas
+  tope_fase_min: {clasificar: 30, mapear: 120, clasificar_2: 30, informe: 30, web: 30, validar: 30, auditoria: 30}   # las que no van a internet (o casi) tardan menos de 13 min: si pasan de esto, están colgadas y se paran con error
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 7    # una ejecución a medias más antigua no se reanuda; cada reanudación renueva el plazo (N9.302)
   semanal_automatica: true      # N9.517: true = si la última recogida tiene más de `validacion.datos_max_dias` − 1 días, la revisión diaria lanza la semanal
@@ -560,7 +563,7 @@ persistencia:
   codigo_parcial: 75             # código de salida del pipeline cuando se para por tiempo (EX_TEMPFAIL): no es éxito ni fallo
   punto_control:
     cada_minutos: 30             # subida periódica de las cachés pequeñas mientras una fase sigue en marcha
-    caches: [almacen, cache_musicbrainz, cache_etiquetas_extra, cache_bandcamp, cache_busqueda_inversa]   # claves de `rutas`
+    caches: [trozos_musicbrainz, cache_musicbrainz, cache_etiquetas_extra, cache_bandcamp, cache_busqueda_inversa]   # claves de `rutas`
     espera_parada_seg: 90        # tras TERM, lo que se espera a que la fase vacíe sus cachés antes de matarla
     vaciado_seg: 20              # lo que tarda como máximo cada fase en vaciar sus cachés al recibir TERM
 
@@ -737,7 +740,7 @@ web:
 # workflow publicar-rama.yml). Se fusiona solo si todas estas fases cumplen todos sus requisitos, salvo los aceptados.
 publicacion:
   fases: [W1, W2, W3, W4, W5, W6, W7, W8, W9, W10, W11, W12]
-  datos_de_la_rama: ["data/*.json", "data/novedades.db", "data/*/*.json", "data/candidatos/*", "data/discos/*", "data/cache/busqueda_inversa.json", "data/busqueda_inversa.json", "data/mapeo_etiquetas.csv", "site/data/*", "site/data/*/*", "site/rss/*", "site/cal/*", "site/d/*", "site/a/*", "docs/estado.md",
+  datos_de_la_rama: ["data/*.json", "data/novedades.db", "data/cache/musicbrainz/*", "data/*/*.json", "data/candidatos/*", "data/discos/*", "data/cache/busqueda_inversa.json", "data/busqueda_inversa.json", "data/mapeo_etiquetas.csv", "site/data/*", "site/data/*/*", "site/rss/*", "site/cal/*", "site/d/*", "site/a/*", "docs/estado.md",
     "docs/validacion.md", "docs/informe.md", "docs/auditoria-mensajes.md", "docs/capturas/*", "docs/capturas/*/*",
     "site/img/*", "site/img/*/*"]     # al unir main, estos conflictos los gana la rama
   aceptados: []
@@ -791,7 +794,7 @@ humo:
   fuentes: [melodicrock, glide, klof, wikipedia, radar_deezer, radar_listenbrainz, radar_musicbrainz, titulares_revistas, bandcamp, pauseandplay, bandcampdaily]   # una de cada lector: rss, texto (2: revista y lista), wp_rest, radar_*, sonda
   minimo_fuentes_ok: 5             # de las anteriores, al menos estas deben quedar «ok» (una web caída un día no debe tumbar la prueba de arquitectura)
   minimos: {candidatos: 5, discos: 1}   # lo que deben haber producido recoger y clasificar
-  limpiar: [candidatos, discos, descartados, almacen_datos, estado_fuentes, estado_pipeline, estado_pipeline_manual]   # claves de `rutas`: salidas anteriores que se quitan para empezar de cero
+  limpiar: [candidatos, discos, descartados, almacen_datos, estado_fuentes, estado_pipeline, estado_pipeline_manual, validacion]   # claves de `rutas`: salidas anteriores que se quitan para empezar de cero
   git_rutas: [data, docs]    # lo que se guarda en la rama (las cachés de páginas y lecturas nunca)
   config:
     ventana: {meses_atras: 1, meses_adelante: 1, anios_completos: []}

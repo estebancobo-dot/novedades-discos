@@ -26,7 +26,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import threading
 import time
 
 import yaml
@@ -354,32 +353,15 @@ def ejecutar(args: list[str]) -> int:
             tope = float(topes.get(nombre, topes.get("default", 240)))
             print(f"== {nombre} ({P.ahora()}) · tope {tope:.0f} s", flush=True)
             os.environ["NOVEDADES_METRICAS_FASE"] = m_ruta
-            vencido = threading.Event()
-
-            def parar():
-                vencido.set()
-                hijo = P._hijo
-                if hijo is not None and hijo.poll() is None:
-                    try:
-                        hijo.send_signal(15)
-                    except OSError:
-                        pass
-
-            reloj = threading.Timer(tope, parar)
-            reloj.daemon = True
-            reloj.start()
             t0 = time.time()
-            try:
-                codigo = P._correr(argv, float(((config.get("persistencia") or {}).get("punto_control") or {}).get("espera_parada_seg", 90)))
-            finally:
-                reloj.cancel()
+            codigo = P._correr(argv, float(((config.get("persistencia") or {}).get("punto_control") or {}).get("espera_parada_seg", 90)), tope)
             seg = time.time() - t0
             try:
                 vol = json.load(open(m_ruta, encoding="utf-8"))
             except (OSError, ValueError):
                 vol = None
             met = resumir_metricas(vol)
-            if vencido.is_set():
+            if codigo == P.FUERA_DE_TIEMPO:
                 est_f = "tiempo"
                 res["problemas"].append(f"la fase {nombre} pasó de su tope de {tope:.0f} s y se paró")
             elif codigo == 0:

@@ -8,7 +8,6 @@ from scraper.clasificar import Taxonomia, clasificar_disco
 TAX = {
     "reglas": {"max_subgeneros": 3, "alias_en_texto_min_palabras": 2},
     "ignorar": ["vinyl", "cd"],
-    "ignorar_regex": r"(?i)\b(album reviews?|news)\b",
     "familias": {
         "country": {"genericas": ["country"], "grupos": {"g": {
             "outlaw-country": {"nombre": "Outlaw", "alias": ["outlaw", "red dirt"]},
@@ -131,13 +130,9 @@ def test_ruido_de_fuente_se_ignora(etiqueta):
 
 
 def test_nombre_de_banda_no_clasifica_y_la_regla_lo_decide_al_momento():
-    """N9.103-4.7: sin palabra de género es ruido por regla, calculado al momento (no se apunta como pendiente); con la regla apagada, queda desconocido."""
+    """N9.103-4.7: sin palabra de género es ruido por regla, calculado al momento (no se apunta como pendiente)."""
     r, desconocidas = clasificar(disco(etiquetas_originales=["Faceless Burial"]))
     assert r["subgeneros"] == [] and not desconocidas
-    tax, desc = Taxonomia(TAX), Counter()
-    tax.reglas["mapeo_regla_al_momento"] = False
-    r = clasificar_disco(disco(etiquetas_originales=["Faceless Burial"]), tax, {}, desc, {})
-    assert r["subgeneros"] == [] and "faceless burial" in desc
 
 
 def test_etiqueta_con_palabra_de_genero_desconocida_sigue_pendiente():

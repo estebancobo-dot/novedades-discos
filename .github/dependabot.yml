@@ -5,14 +5,17 @@ updates:
   - package-ecosystem: pip
     directory: "/"
     schedule: {interval: monthly}
+    groups: {menores: {update-types: [minor, patch]}}    # una sola petición con todas: cada una por separado eran 10 baterías de pruebas en la cola (26-dic)
     cooldown: {default-days: 7}              # una versión recién salida espera una semana: las que salen mal o con trampa se retiran en días
     open-pull-requests-limit: 5
   - package-ecosystem: github-actions
     directory: "/"
     schedule: {interval: monthly}
+    groups: {menores: {update-types: [minor, patch]}}
     cooldown: {default-days: 7}
     open-pull-requests-limit: 10
   - package-ecosystem: npm                   # package.json: el navegador de las pruebas, accesibilidad y Lighthouse
     directory: "/"
     schedule: {interval: monthly}
+    groups: {menores: {update-types: [minor, patch]}}
     cooldown: {default-days: 7}

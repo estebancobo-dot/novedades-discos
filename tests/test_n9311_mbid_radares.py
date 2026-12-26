@@ -137,7 +137,7 @@ def test_salta_la_alarma_si_se_pide_lo_que_ya_estaba_guardado(tmp_path, monkeypa
 
 def test_aviso_si_una_fase_tarda_mucho_mas_que_la_ultima_vez():
     from scraper.pipeline import aviso_lentitud
-    assert aviso_lentitud("recoger", 5 * 3600, 2955) == "recoger lleva 300 min y la última vez tardó 49"
+    assert aviso_lentitud("recoger", 5 * 3600, 2955) == "recoger lleva 300 min y lo más que ha tardado en las últimas cargas son 49"
     assert aviso_lentitud("recoger", 3000, 2955) is None and aviso_lentitud("web", 90, 30) is None and aviso_lentitud("x", 9999, None) is None
 
 

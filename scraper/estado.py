@@ -51,6 +51,13 @@ def estimado_inicial(ejecuciones: list, fase: str) -> float | None:
     return None
 
 
+def mas_larga(ejecuciones: list, fase: str, ultimas: int = 10) -> float | None:
+    """Lo más que ha tardado esta fase en las `ultimas` veces que acabó bien: contra esto se avisa de que va lenta. Contra la última vez salían 10 avisos
+    en 31 cargas, casi todos falsos: tras una carga pequeña (678 s), cualquier carga normal parecía lenta."""
+    s = [float(f["segundos"]) for e in ejecuciones or [] if (f := (e.get("fases") or {}).get(fase) or {}).get("estado") == "hecha" and f.get("segundos")]
+    return max(s[-ultimas:], default=None)
+
+
 def desviacion_pct(estimado: float | None, real: float | None) -> float | None:
     """Cuánto se equivocó el estimado respecto a lo real (en %; positivo = tardó más de lo estimado)."""
     return None if not estimado or real is None else round(100 * (real - estimado) / estimado, 1)

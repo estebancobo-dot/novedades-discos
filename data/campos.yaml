@@ -74,7 +74,8 @@ campos:
   fuente:    {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si, nota: "id de la fuente que devolvió el Item (solo en lectores)"}
   fuentes:   {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si}
   extra:     {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: por comprobar, nota: "campo libre del lector; contenido variable"}
-  canciones: {fuentes: [deezer], licencia: por comprobar, caducidad: sin caducidad, publicar: si, nota: "mirado el 23-dic en scraper/web: sale en la web"}
+  canciones: {fuentes: [deezer, musicbrainz_nombres], licencia: por comprobar, caducidad: sin caducidad, publicar: si, nota: "mirado el 23-dic en scraper/web: sale en la web"}
+  canciones_origen: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "«musicbrainz» si no son de Deezer; no sale en la web"}
   deezer: {fuentes: [deezer], licencia: por comprobar, caducidad: sin caducidad, publicar: si, nota: "mirado el 23-dic en scraper/web: sale en la web"}
   etiquetas_extra: {fuentes: [musicbrainz_etiquetas], licencia: por comprobar, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
   evidencia: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
@@ -83,6 +84,5 @@ campos:
   notas_agregadas: {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
   portada_origen: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
   sello_origen: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
-  subgeneros_frontera: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
   version_reglas: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
   wikipedia: {fuentes: [wikipedia], licencia: por comprobar, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}

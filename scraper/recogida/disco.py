@@ -115,15 +115,18 @@ def _bc_seguro(bc, titulo, url_disco, url_artista) -> None:
 def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str]) -> dict[str, int]:
     """N9.653: rellena lo que falta (nunca pisa lo que hay) con los detalles de la copia completa de MusicBrainz, también en los discos que hoy no se
     han leído. Un idioma que no es de los nuestros solo se cuenta: quitar un disco no se decide aquí."""
-    n = {"sellos": 0, "canciones": 0, "idiomas": 0, "créditos": 0, "en otro idioma": 0}
+    n = {"sellos": 0, "números de canciones": 0, "idiomas": 0, "créditos": 0, "en otro idioma": 0, "listas de canciones": 0}
     for d in discos:
         x = copia.de(d["mbid"]) if d.get("mbid") else None
         if not x:
             continue
-        for campo, valor, nombre in (("sello", next(iter(x["sellos"]), None), "sellos"), ("pistas", x["pistas"], "canciones"), ("creditos", x["creditos"], "créditos")):
+        for campo, valor, nombre in (("sello", next(iter(x["sellos"]), None), "sellos"), ("pistas", x["pistas"], "números de canciones"), ("creditos", x["creditos"], "créditos")):
             if valor and not d.get(campo):
                 d[campo] = valor
                 n[nombre] += 1
+        if not d.get("canciones") and (lista := copia.canciones(d["mbid"])) and len(lista) == d.get("pistas"):
+            d["canciones"], d["canciones_origen"] = lista, "musicbrainz"      # si luego aparecen en Deezer, ganan esas: dicen cuál es la más escuchada
+            n["listas de canciones"] += 1
         if x["idioma"] and not d.get("idioma"):
             nuestro = x["idioma"] in idiomas | {"zxx", "mul"}
             n["idiomas" if nuestro else "en otro idioma"] += 1
@@ -239,7 +242,10 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
     grupo, m = d["items"], d.get("mb") or {}
     # nombre a mostrar: MusicBrainz, o la versión de la fuente que no esté en mayúsculas
     cand = sorted(grupo, key=lambda i: (_mayusculas(i.artista) or _mayusculas(i.titulo), por_id[i.fuente].get("rol") != "listado"))
-    artista = m.get("artista") or cand[0].artista
+    # sin MusicBrainz, el artista lo escribe mejor un catálogo (los radares) que una lista a mano: con «NODEGA» (Pause & Play) BODEGA perdía su artista y su género
+    catalogo = next((i.artista for i in cand if str(por_id[i.fuente].get("lector", "")).startswith("radar")
+                     and (_mayusculas(cand[0].artista) or not _mayusculas(i.artista))), None)
+    artista = m.get("artista") or catalogo or cand[0].artista
     titulo = m.get("titulo") or cand[0].titulo
     if _mayusculas(artista) and not _mayusculas(cand[0].artista):
         artista = cand[0].artista

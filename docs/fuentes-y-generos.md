@@ -73,7 +73,7 @@ cada web, en `data/terminos.yaml`. Los análisis anteriores están en el histori
 - El 1-ene no hay que tocar nada para seguir recogiendo: la ventana empieza en el primer año de `anios_completos`. Añadir 2027 ahí hace que también se compruebe mes a mes.
 
 **Trampas conocidas**
-- No perder `novedades.db` (34,6 MB): guarda lo ya preguntado a MusicBrainz. Sin él, la carga pasa de horas a días.
+- No perder `data/cache/musicbrainz`: guarda lo ya preguntado a MusicBrainz. Sin él, la carga pasa de horas a días.
 - Las cargas largas se lanzan siempre desde `main`: la caché de GitHub no se comparte entre ramas.
 - La carga se para sola a los 310 min y sigue en otra; GitHub rechaza ficheros de más de 100 MB y borra la caché a los 7 días sin uso (10 GB en total).
 - «segundos por llamada: 23,9» en el estado no es lo que tarda MusicBrainz: suma la espera de los 8 hilos.
@@ -141,7 +141,7 @@ Con reseña por familia: country 57,7 · blues 56,6 · folk 46,4 · metal 41,6 �
 - **Lo no encontrado** caduca a los 10 días de forma escalonada; un volcado nuevo pone al día fecha y tipo sin red (`musicbrainz.py:212-222`).
 - **Créditos:** hasta 300 discos antiguos por carga (`data/config.yaml:47`); los nuevos los traen en la misma llamada.
   De 18.337 discos preguntados, 1.488 (8 %) tienen créditos: completar todos subiría poco.
-- **Guardado:** `data/novedades.db`, tabla `cache` con `ns='musicbrainz'` (62.335 filas: 34.986 por nombre, 8.904 por identificador, 18.414 artistas).
+- **Guardado:** `data/cache/musicbrainz` (`arquitectura.md`): 69.078 fichas (nombre, identificador y artista).
 - **Trampa:** `_json` no distingue «no existe» de «fallo de red».
 
 ### Enriquecer: auditoría por fichero (26-dic, N9.669). **La meta es el mejor resultado, no menos piezas** (mensaje 608): la columna «Idea» es lo que hay que probar, no lo decidido
@@ -441,14 +441,12 @@ para que no cambien las direcciones de los RSS y calendarios; `rockmetal` se par
 - **Las etiquetas que no encajan se preguntan una sola vez al LLM** («¿a qué subgénero de esta lista corresponde, o a
   ninguno?») y la respuesta se guarda en `data/mapeo_etiquetas.csv` (5.321 filas). Nunca se repite la pregunta.
 - **Nunca se crean subgéneros nuevos automáticamente**: se proponen y los decide el usuario.
-- **Fronteras**: ya no hay subgéneros «frontera» (todas las familias son foco); la regla sigue en el código por si
-  vuelve a hacer falta.
 
 ## Géneros: cómo se decide el de cada disco
 
 ### El recorrido
 1. **`clasificar`** (25 s): junta las etiquetas de cada disco, las traduce a nuestros subgéneros y decide. Lo que no conoce lo apunta como «pendiente».
-2. **`mapear`** (393 s): resuelve las etiquetas pendientes. Primero la regla «sin palabra de género», luego por palabras, luego Wikidata.
+2. **`mapear`** (393 s): resuelve las etiquetas pendientes. Primero fuera lo que no nombra un género, luego por palabras, luego Wikidata.
 3. **`clasificar_2`** (28 s): repite el paso 1 con lo aprendido. En la última carga cambió 43 discos. Si nada cambió, se salta.
 4. Al final de la carga hay un paso de Claude para las etiquetas que queden. **Hoy no hace nada** (N9.320).
 
@@ -457,7 +455,7 @@ para que no cambien las direcciones de los RSS y calendarios; `rockmetal` se par
 |---|---|
 | Lista cerrada: 9 familias y 54 subgéneros, con sus alias | `data/taxonomia.yaml` (`main`) |
 | Pesos, topes, mínimos y desempate | `data/clasificacion.yaml` (`main`) |
-| Palabras de género y alias ambiguos | `data/config.yaml:160-175` (`main`) |
+| Qué es un género: 2.870 nombres de MusicBrainz | `data/generos_musicbrainz.txt` (`main`) |
 | Traducción de etiquetas aprendida (5.321 filas) | `data/mapeo_etiquetas.csv` (`datos`) |
 | Discos con género, subgéneros, evidencia y motivo | almacén de la rama `datos` |
 | Historial de 30 pasadas, versión de reglas, acierto | `data/estado_fuentes.json`, bloque `clasificacion` (`datos`) |
@@ -465,8 +463,8 @@ para que no cambien las direcciones de los RSS y calendarios; `rockmetal` se par
 | Revisión de alias dudosos (90 filas) | `data/revision_alias.csv` |
 
 ### Cómo decide
-- Cada etiqueta suma puntos según quién la dice: medio de reseñas 3, Discogs 3; Bandcamp, tres primeras de MusicBrainz, descripción, Wikidata
-  y Deezer 2; resto de MusicBrainz, categoría y TheAudioDB 1.
+- Cada etiqueta suma puntos según quién la dice: medio de reseñas 3, Discogs 3; tres primeras de MusicBrainz, descripción, Wikidata
+  y Deezer 2; resto de MusicBrainz y TheAudioDB 1.
 - Se queda con un máximo de 4 subgéneros; cada uno necesita al menos la mitad de puntos que el primero.
 - Un alias **amplio** (experimental, soft rock, noise) solo cuenta si otra etiqueta lo apoya.
 - Si los géneros ajenos (K-pop, EDM, rap) pesan claramente más, no se le pone subgénero; en fuentes mixtas el disco se descarta.

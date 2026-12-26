@@ -10,7 +10,7 @@ from scraper import informe
 
 ESPERADO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures/informe_esperado.md")
 TAX = {"familias": {
-    "country": {"nombre": "Country", "grupos": {"Clásico": {"honky-tonk": {"nombre": "Honky Tonk", "alias": ["honky"]}, "outlaw": {}}, "Otro": {"cow-pop": {"nombre": "Cow Pop", "frontera": True}}}},
+    "country": {"nombre": "Country", "grupos": {"Clásico": {"honky-tonk": {"nombre": "Honky Tonk", "alias": ["honky"]}, "outlaw": {}}, "Otro": {"cow-pop": {"nombre": "Cow Pop"}}}},
     "rock": {"nombre": "Rock", "grupos": {"Duro": {"aor": {"nombre": "AOR"}}}}}}
 FUENTES = {"fuentes": [{"id": "rev", "nombre": "Revista – reseñas", "rol": "resena", "familia": "country"}, {"id": "lis", "nombre": "Lista", "rol": "listado", "familia": "rock"},
                        {"id": "mix", "nombre": "Mezcla", "rol": "sello", "familia": "rock", "mixta": True}, {"id": "son", "nombre": "Sonda", "rol": "sonda", "familia": "todas"}]}
@@ -74,7 +74,7 @@ def test_sin_estado_ni_descartados_ni_mapeo_lo_dice_y_no_se_inventa_nada(informa
     assert "Ventana: del **?** (5 meses atrás" in t and "| Descartados | 0 (" in t and "| Discos en la web | **1** (1 publicados · 0 próximamente) |" in t
     aoty = _seccion(t, "### Frente a Album of the Year")
     assert aoty.startswith("Album of the Year responde") and "no se puede afirmar" in aoty and "Último intento" not in aoty
-    assert "en los 0 discos en los que la prensa da un género reconocible, el subgénero asignado lo incluye en **—**" in t and "Ejemplos de desacuerdo" not in t
+    assert "En los 0 discos en los que la prensa da un género reconocible, el subgénero asignado lo incluye en **—**" in t and "Ejemplos de desacuerdo" not in t
     assert "De los 0 discos reseñados por la prensa, **0 (—)**" in t and "- 1 discos publicados (100 %) no tienen" in t
     assert "\nMusicBrainz: 0 consultas. Bandcamp: 0 páginas. Peticiones totales: 0.\n" in t
     for falta in ("Menciones (titulares", "Carga ", "Webs que respondieron", "Aciertos medidos", "propuestos**", "Las pendientes no tienen"):

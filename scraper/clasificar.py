@@ -17,20 +17,22 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict
+from functools import lru_cache
 
 from .ficheros import escribir
 from . import datos_io
 from .config import cargar_config, cargar_yaml, ruta
 from .http import guardar_json
 from .consolidar import ampliaciones, fecha_por_fuentes, ids_unicos, leer_artistas, motivo_no_nuevo, quitar_etiquetas_sin_artista, unir_duplicados, versiones
+from .detalles_mb import generos_de_la_copia
 from .idioma import motivo_idioma
 from .util import fraccion_no_latina, normalizar
 
 # N9.102-2.5: pesos, umbrales y demás política viven en data/clasificacion.yaml (nada de cifras en el código).
 RUTA_POLITICA = "data/clasificacion.yaml"
-MODELOS = ("puntos", "evidencias")
+RUTA_GENEROS = "data/generos_musicbrainz.txt"
 # 2.2: el mapeo crece con columnas nuevas al final; un CSV antiguo sin ellas se lee igual (valor vacío).
-CAMPOS_CSV = ["etiqueta", "subgenero", "origen", "fecha", "veces", "ejemplo", "nota", "tipo", "familia", "confianza"]
+CAMPOS_CSV = ["etiqueta", "subgenero", "origen", "fecha", "veces", "ejemplo", "nota", "tipo", "familia"]
 SIN_RESOLVER = ("pendiente", "", "ninguno")
 
 
@@ -49,16 +51,10 @@ class Taxonomia:
         self.politica = cargar_politica() if politica is None else politica
         self.reglas = {**(self.politica.get("reglas") or {}), **(datos.get("reglas") or {})}
         self.datos = datos
-        self.modelo = self.politica.get("modelo", "puntos")
-        if self.modelo not in MODELOS:
-            raise ValueError(f"clasificacion.yaml: modelo «{self.modelo}» desconocido (válidos: {', '.join(MODELOS)})")
-        if self.modelo == "evidencias":
-            raise NotImplementedError("modelo «evidencias»: pendiente (N9.102-2.6); el de producción es «puntos»")
-        self.palabras_extra: list[str] = []      # config.reglas.palabras_de_genero_extra (la pone quien carga la configuración)
-        self._ruido: dict | None = None
+        self.generos_extra: set[str] = set()     # los de la copia mensual de MusicBrainz que aún no están en RUTA_GENEROS (los pone `main`)
+        self._ruido: dict[str, bool] = {}
         self.largo_max = int(self.regla("etiqueta_largo_max"))
         self.rx_troceo = re.compile(self.regla("separadores_etiqueta"))
-        self.desempate = self.regla("desempate")                          # alfabetico | orden_taxonomia
         self.pesos = {**(self.politica.get("reglas") or {}).get("pesos_origen", {}), **(datos.get("reglas") or {}).get("pesos_origen", {})}
         if not self.pesos:
             raise KeyError(f"falta reglas.pesos_origen en {RUTA_POLITICA}")
@@ -68,15 +64,12 @@ class Taxonomia:
         self.ignorar = {normalizar(str(x)) for x in datos.get("ignorar", [])}
         # 11-dic (N0.26): géneros de fuera de nuestro alcance (k-pop, edm, trap, hip hop, r&b…): si pesan mucho más que lo nuestro, el disco no entra
         self.ajenos = {normalizar(str(x)) for x in self.reglas.get("generos_ajenos", [])}
-        self.rx_ignorar = re.compile(datos["ignorar_regex"]) if datos.get("ignorar_regex") else None
         for fam, fd in datos["familias"].items():
             for g in fd.get("genericas", []):
                 self.genericas[normalizar(str(g))] = fam
             for grupo, subs in fd["grupos"].items():
                 for sid, sd in subs.items():
-                    self.sub[sid] = {"id": sid, "nombre": sd.get("nombre", sid), "familia": fam, "grupo": grupo,
-                                     "frontera": bool(sd.get("frontera")),
-                                     "familias": [fam] + [str(x) for x in sd.get("tambien_en", [])]}
+                    self.sub[sid] = {"id": sid, "nombre": sd.get("nombre", sid), "familia": fam, "grupo": grupo}
                     for a in [sid.replace("-", " ")] + list(sd.get("alias", [])):
                         self.alias[normalizar(str(a))].add(sid)
         # Alias «amplios» (N9.103-4.6): etiquetas demasiado generales para decidir un subgénero por sí solas (taxonomia.yaml → reglas.alias_amplios).
@@ -87,18 +80,10 @@ class Taxonomia:
         self.rx_texto = re.compile(r"\b(" + "|".join(re.escape(a) for a in largos) + r")\b") if largos else None
 
     def ruido_por_regla(self, n: str) -> bool:
-        """N9.103-4.7: la regla «sin palabra de género → ninguno» se CALCULA al momento (no se guarda una fila por etiqueta en el mapeo).
-        Activa con reglas.mapeo_regla_al_momento (data/clasificacion.yaml) y reglas.ninguno_sin_palabra_de_genero (taxonomia.yaml).
-        Las palabras extra de la configuración (`palabras_de_genero_extra`) las pone quien carga la configuración en `palabras_extra`."""
-        if not (self.reglas.get("mapeo_regla_al_momento") and self.reglas.get("ninguno_sin_palabra_de_genero", True)):
-            return False
-        if self._ruido is None:
-            self._ruido = {}
-        r = self._ruido.get(n)
-        if r is None:
-            extra = [str(x) for x in self.reglas.get("palabras_de_genero", [])] + [str(x) for x in self.palabras_extra]
-            r = self._ruido[n] = not tiene_palabra_de_genero(n, self, extra)
-        return r
+        """N9.103-4.7: la regla «sin palabra de género → ninguno» se calcula al momento (no se guarda una fila por etiqueta en el mapeo)."""
+        if n not in self._ruido:
+            self._ruido[n] = not tiene_palabra_de_genero(n, self)
+        return self._ruido[n]
 
     def regla(self, clave: str):
         """Una regla de la política; si no está en ningún sitio, error claro (no hay valores escondidos en el código)."""
@@ -107,19 +92,22 @@ class Taxonomia:
         return self.reglas[clave]
 
 
-def tiene_palabra_de_genero(etiqueta: str, tax: "Taxonomia", extra: list[str]) -> bool:
-    """¿Contiene alguna palabra que nombre un género? (las de los alias y genéricas de la taxonomía + 'palabras_de_genero' de
-    taxonomia.yaml, también como trozo: "deathcore", "noisegaze"). Sin ninguna, la etiqueta es casi siempre un nombre de músico, grupo,
-    disco, sello o lugar. (Vive aquí desde N9.103-4.7 para que clasificar la calcule al momento; scraper.mapear la reexporta.)"""
-    n = normalizar(etiqueta).replace("#", " ")
-    palabras = set(re.findall(r"[a-z0-9&'\-]+", n))
-    voc = {w for a in list(tax.alias) + list(tax.genericas) for w in a.split() if len(w) >= 3} | set(extra)
-    voc -= {"the", "and", "new", "music", "band", "style", "sound", "old", "school", "modern", "contemporary", "time", "way"}
-    if palabras & voc:
-        return True
-    pegado = n.replace(" ", "")
-    return any(r in pegado for r in ("core", "wave", "gaze", "grass", "metal", "rock", "punk", "folk", "blues",
-                                     "pop", "jazz", "soul", "funk", "tronic", "psych", "goth", "doom", "thrash", "grind"))
+@lru_cache(maxsize=1)
+def generos_musicbrainz() -> frozenset[str]:
+    with open(ruta(RUTA_GENEROS), encoding="utf-8") as f:
+        return frozenset(normalizar(x) for x in f if x.strip())
+
+
+def tiene_palabra_de_genero(etiqueta: str, tax: "Taxonomia") -> bool:
+    """¿Nombra algún género? Si no, la etiqueta es casi siempre un músico, un grupo, un disco, un sello o un lugar y no se pregunta. Lo nombra si lleva dentro,
+    como palabras enteras, un género de MusicBrainz (2.870 nombres, CC0) o uno de nuestros alias, o si pega una de `raices_de_genero` («jazzwave»).
+    N9.676: antes eran 139 palabras puestas a mano aquí, en la taxonomía y en la configuración; con esto se preguntan menos (6.013 por 6.310) y se escapan menos discos (249 por 377)."""
+    t = re.findall(r"[a-z0-9&'\-]+", normalizar(etiqueta).replace("#", " "))
+    trozos = {" ".join(t[i:j]) for i in range(len(t)) for j in range(i + 1, min(len(t), i + 6) + 1)}
+    if not trozos.isdisjoint(tax.alias) or not trozos.isdisjoint(tax.genericas) or not trozos.isdisjoint(tax.generos_extra) or not trozos.isdisjoint(generos_musicbrainz()):
+        return not (t[-1] in tax.regla("finales_que_no_son_genero") and " ".join(t) not in generos_musicbrainz())
+    pegado = "".join(t)
+    return any(r in pegado for r in tax.regla("raices_de_genero"))
 
 
 def _resolver_amplios(amp: list, puntos: Counter, tax: Taxonomia) -> list[dict]:
@@ -137,9 +125,9 @@ def _resolver_amplios(amp: list, puntos: Counter, tax: Taxonomia) -> list[dict]:
     for (a, s), pts in suma.items():
         modo = tax.amplios[a].get("modo", "con_apoyo")
         otros = {k: v for k, v in firmes.items() if k != s}
-        fam = set(tax.sub[s]["familias"])
+        fam = {tax.sub[s]["familia"]}
         if modo == "con_apoyo":
-            bien = any(fam & set(tax.sub[k]["familias"]) for k in otros)
+            bien = any(tax.sub[k]["familia"] in fam for k in otros)
         elif modo == "sin_mayor":
             bien = max(otros.values(), default=0) <= firmes.get(s, 0) + pts
         elif modo == "sin_rival":
@@ -170,15 +158,20 @@ def correcciones_etiquetas() -> dict[str, str]:
 
 
 def _corregir(mapeo: dict[str, dict]) -> dict[str, dict]:
-    for k, sub in correcciones_etiquetas().items():
+    """Se corrige al leer. Una corrección que se quite del fichero deja de valer: la etiqueta vuelve a preguntarse (se quedaba escrita en la tabla para siempre)."""
+    corr = correcciones_etiquetas()
+    for k, r in mapeo.items():
+        if r.get("origen") == "correccion" and k not in corr:
+            r.update(subgenero="pendiente", origen="", nota="corrección retirada", tipo="", familia="")
+    for k, sub in corr.items():
         r = mapeo.get(k)
         if r and r.get("subgenero") != sub:
-            r.update(subgenero=sub, origen="correccion", nota="corregida a mano (data/correcciones_etiquetas.yaml)", tipo="ninguno" if sub == "ninguno" else "subgenero", familia="", confianza="1.0")
+            r.update(subgenero=sub, origen="correccion", nota="corregida a mano (data/correcciones_etiquetas.yaml)", tipo="ninguno" if sub == "ninguno" else "subgenero", familia="")
     return mapeo
 
 
 def cargar_mapeo(p: str) -> dict[str, dict]:
-    """Lee el mapeo. Retrocompatible (2.2): un CSV sin las columnas tipo / familia / confianza se lee igual, con valores vacíos."""
+    """Lee el mapeo. Retrocompatible (2.2): un CSV sin las columnas tipo / familia se lee igual, con valores vacíos."""
     if not os.path.exists(p):
         return {}
     with open(p, encoding="utf-8", newline="") as f:
@@ -200,7 +193,6 @@ def es_generica_mapeada(fila: dict | None) -> str | None:
 def guardar_mapeo(p: str, mapeo: dict[str, dict]):
     """Escritura atómica (archivo temporal + renombrado): quien lea la tabla a la vez nunca ve
     un archivo a medias."""
-    _corregir(mapeo)                                                # también lo que mapear acaba de resolver
     with escribir(p, newline="") as f:
         w = csv.DictWriter(f, fieldnames=CAMPOS_CSV)
         w.writeheader()
@@ -326,8 +318,6 @@ def interpretar(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter, eje
                 reconocida = True                  # N9.103-4.7: nombre, título, lugar o sello; decidido al momento, sin fila en el mapeo
         if not reconocida:
             n = normalizar(etiqueta)
-            if tax.rx_ignorar and tax.rx_ignorar.search(etiqueta):
-                continue
             if n and len(n) <= tax.largo_max:
                 desconocidas[n] += 1
                 ejemplo.setdefault(n, (etiqueta, f"{d['artista']} – {d['titulo']}"))
@@ -346,7 +336,7 @@ def interpretar(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter, eje
 
 
 def decidir(d: dict, tax: Taxonomia, lectura: dict) -> dict:
-    """Capa 2 de 3 (N9.103-4.13): con lo interpretado decide los subgéneros del disco (géneros ajenos, apoyo mínimo, máximo, frontera) y
+    """Capa 2 de 3 (N9.103-4.13): con lo interpretado decide los subgéneros del disco (géneros ajenos, apoyo mínimo, máximo) y
     el motivo si se queda sin ninguno. Solo aplica la política (data/clasificacion.yaml); no toca el disco ni el mapeo."""
     puntos, evid = lectura["puntos"], lectura["evid"]
     familias_gen, familias_gen_fuertes = lectura["familias_gen"], lectura["familias_gen_fuertes"]
@@ -362,16 +352,8 @@ def decidir(d: dict, tax: Taxonomia, lectura: dict) -> dict:
     # Un subgénero secundario necesita al menos esta parte del apoyo del principal: una etiqueta suelta
     # de MusicBrainz ("classic rock" en un disco de black metal) no basta (reglas.apoyo_minimo_relativo).
     tope = max(puntos.values(), default=0) * float(tax.regla("apoyo_minimo_relativo"))
-    pos = {sid: i for i, sid in enumerate(tax.sub)}
-    desempate = (lambda s: pos.get(s, 0)) if tax.desempate == "orden_taxonomia" else (lambda s: s)
-    orden = [s for s, _ in sorted(puntos.items(), key=lambda kv: (-kv[1], desempate(kv[0])))]
+    orden = [s for s, _ in sorted(puntos.items(), key=lambda kv: (-kv[1], kv[0]))]
     subs = [s for s in orden if puntos[s] >= tope][:maxs]
-    # si solo quedan subgéneros frontera (que no bastan para entrar), se conserva el mejor de los demás: en un
-    # disco de power metal, "heavy metal" dice a qué familia pertenece aunque tenga menos apoyo (Temperance, 29-nov)
-    if subs and all(tax.sub[s]["frontera"] for s in subs):
-        otro = next((s for s in orden if not tax.sub[s]["frontera"]), None)
-        if otro:
-            subs = (subs + [otro])[:maxs] if len(subs) < maxs else subs[:maxs - 1] + [otro]
     suman = set(tax.regla("genericas_suman_familia") or [])
     motivo = None
     if not subs:
@@ -404,15 +386,10 @@ def _evidencia_final(evid: list[dict], subs: set[str], tax: Taxonomia) -> list[d
 
 
 def familias_de(subs: list[str], fam_fuentes: set[str], tax, regla: str = "si_no_hay_subgeneros_claros") -> set[str]:
-    """Familias de un disco: las de sus subgéneros (los claros; si solo hay frontera, esos) y la de sus fuentes
-    especializadas. La de la fuente cuenta si el disco no tiene subgéneros claros (no frontera) de otra familia
-    (decidido por el usuario el 29-nov: antes, Bryan Adams o Twisted Teens entraban en Country solo por la fuente).
-    Con regla "siempre" (reglas.familia_de_la_fuente), como antes: siempre se suma."""
-    claros = {f for s in subs if not tax.sub[s]["frontera"] for f in tax.sub[s]["familias"]}
-    fam_subs = claros or {f for s in subs for f in tax.sub[s]["familias"]}
-    if claros and regla != "siempre":
-        return set(fam_subs)
-    return fam_subs | set(fam_fuentes)
+    """Familias de un disco: las de sus subgéneros; la de sus fuentes especializadas solo cuenta si no tiene ninguno (decidido por el usuario el 29-nov:
+    antes, Bryan Adams o Twisted Teens entraban en Country solo por la fuente). Con regla "siempre" (reglas.familia_de_la_fuente) siempre se suma."""
+    fam_subs = {tax.sub[s]["familia"] for s in subs}
+    return fam_subs if fam_subs and regla != "siempre" else fam_subs | set(fam_fuentes)
 
 
 def aplicar(d: dict, r: dict, fuentes: dict, tax: Taxonomia, familia_fuente: str, min_resenas_album: int,
@@ -442,8 +419,6 @@ def aplicar(d: dict, r: dict, fuentes: dict, tax: Taxonomia, familia_fuente: str
             pass
         elif not subs:
             motivo = motivo_fuente_mixta_sin_subgenero(r)
-        elif all(tax.sub[s]["frontera"] for s in subs):
-            motivo = "clasificación: solo subgéneros frontera y fuente mixta"
     if not familias and not motivo and not elegido:
         motivo = "clasificación: sin familia reconocible"
     return familias, motivo
@@ -466,7 +441,8 @@ def quitar_adelanto(d: dict) -> None:
     dz = d["deezer"]
     if d.get("pistas") == dz.get("pistas") and not d.get("tipo_verificado"):
         d["pistas"] = None
-    d["canciones"] = [c for c in d.get("canciones") or [] if len(d["canciones"]) > int(dz.get("pistas") or 1)]
+    if d.get("canciones_origen") != "musicbrainz":
+        d["canciones"] = [c for c in d.get("canciones") or [] if len(d["canciones"]) > int(dz.get("pistas") or 1)]
     if d.get("portada") and d["portada"] in (dz.get("portada"), dz.get("portada_grande")):
         d["portada"] = None
     if (d.get("enlaces") or {}).get("deezer") == dz.get("url"):
@@ -519,13 +495,16 @@ def _bytes(p: str) -> bytes:
 
 
 def _huella_entradas(config: dict, rutas: dict, version: str, ventana) -> str:
-    """T-D2: huella de lo que lee `clasificar` (reglas + entradas). Si no cambia, repetir la pasada da lo mismo."""
+    """T-D2: huella de lo que lee `clasificar` (reglas + entradas) y del propio programa: con código nuevo y los mismos datos decía «sin cambios» y se quedaba el
+    resultado viejo, también en las Pruebas. Si no cambia nada, repetir la pasada da lo mismo."""
     try:
         desc = [x for x in datos_io.leer(config, "descartado", []) if not x["motivo"].startswith(("clasificación:", "no es un disco"))]       # lo que la propia clasificación añade no cuenta
     except (ValueError, KeyError, TypeError):
         desc = None
-    return _sha(version, datos_io.huella(config, "candidato"), json.dumps(desc, sort_keys=True, ensure_ascii=False), _bytes(ruta(rutas["fuentes"])),
-                _bytes(ruta("data/revision_descartes.csv")), json.dumps(config.get("consolidacion") or {}, sort_keys=True, default=str),
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    codigo = _sha(*(_bytes(os.path.join(aqui, f)) for f in ("clasificar.py", "consolidar.py", "fusion.py", "util.py")))
+    return _sha(version, codigo, datos_io.huella(config, "candidato"), json.dumps(desc, sort_keys=True, ensure_ascii=False), _bytes(ruta(rutas["fuentes"])),
+                _bytes(ruta("data/revision_descartes.csv")), _bytes(ruta(RUTA_GENEROS)), json.dumps(sorted(generos_de_la_copia(config))), json.dumps(config.get("consolidacion") or {}, sort_keys=True, default=str),
                 json.dumps(ventana))
 
 
@@ -617,7 +596,7 @@ def main():
     datos_io.preparar(config, "clasificar")       # N9.102-P4: contrato (lee candidatos del almacén)
     tax_datos = cargar_yaml(rutas["taxonomia"])
     tax = Taxonomia(tax_datos)
-    tax.palabras_extra = list((config.get("reglas") or {}).get("palabras_de_genero_extra") or [])
+    tax.generos_extra = generos_de_la_copia(config)
     fuentes = {f["id"]: f for f in cargar_yaml(rutas["fuentes"])["fuentes"]}
     p_mapeo = ruta(rutas["mapeo_etiquetas"])
     mapeo = cargar_mapeo(p_mapeo)
@@ -726,7 +705,7 @@ def main():
         d["motivo_sin_subgenero"] = None if subs else r["motivo_sin_subgenero"]
         d["version_reglas"] = version
         d["familias"] = sorted(familias)
-        d["subgeneros_frontera"] = [s for s in subs if tax.sub[s]["frontera"]]
+        d.pop("subgeneros_frontera", None)          # hasta el 26-dic-2026; ningún subgénero lo era
         quedan.append(d)
     for d in discos:
         try:
@@ -743,6 +722,10 @@ def main():
         else:
             et, ej = ejemplo[n]
             mapeo[n] = {"etiqueta": et, "subgenero": "pendiente", "origen": "", "fecha": hoy, "veces": veces, "ejemplo": ej}
+    # en cuántos discos sale hoy cada etiqueta: se quedaba en lo que hubiera el día que se resolvió («Classical Period», 1, y son 134) y las propuestas salían mal ordenadas
+    discos_con = Counter(n for d in discos for n in {normalizar(t) for e, _ in etiquetas_de(d, tax) for t in (e, *_trocear(e, tax.rx_troceo))})
+    for n, fila in mapeo.items():
+        fila["veces"] = discos_con[n]
     guardar_mapeo(p_mapeo, mapeo)
     for d in quedan:                                            # unir dos fichas o fiarse de una reseña cambia la fecha; el estado sale siempre de ella
         d["estado"] = "proximamente" if (d.get("fecha") or "") > hoy else "publicado"

@@ -94,14 +94,22 @@ def vaciar_todo(tope_seg: float) -> int:
 
 
 def preparar_copia(config: dict | None = None) -> bool:
-    """N9.102-P3: antes de que el orquestador meta el fichero del almacén en un commit: pasa su WAL al fichero principal (checkpoint
-    TRUNCATE desde otra conexión, sin parar a la fase que lo tiene abierto). Un SQLite en modo WAL copiado a secas puede perder lo
-    último que está en el `-wal`. Devuelve si había fichero y se pudo."""
-    from . import almacen
+    """N9.102-P3: antes de que el orquestador suba los datos: pasa lo consultado a MusicBrainz del almacén (SQLite, no va a git) a sus trozos de
+    texto, sin parar a la fase que lo tiene abierto. Devuelve si había fichero y se pudo."""
+    import sqlite3
+
+    from . import cache_almacen
     from .config import cargar_config, ruta
     config = config if config is not None else cargar_config()
     p = ruta((config.get("rutas") or {}).get("almacen") or "data/novedades.db")
-    return almacen.checkpoint_fichero(p)
+    if not os.path.exists(p):
+        return False
+    try:
+        cache_almacen.partir(p, **((config.get("almacen") or {}).get("trozos") or {}))
+        return True
+    except (sqlite3.Error, OSError) as e:
+        print(f"(almacén de MusicBrainz sin pasar a sus trozos: {type(e).__name__}: {e})", flush=True)
+        return False
 
 
 def _config_parada() -> tuple[int, float]:

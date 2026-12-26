@@ -14,11 +14,9 @@ Revistas por su mapa web: `docs/fuentes-y-generos.md`, `por_mapa`.
 Trampa de las pruebas de género: `data/revision_clasificacion.csv` se revisó viendo lo que proponía el sistema y favorece a las fuentes de hoy; antes de elegir hace falta una muestra revisada a ciegas.
 Reseñas por revista, sin tarea aún: 15 revistas publican nota y no la leemos (1.214 discos ganarían la primera). V13 pidió verificación: no insistir.
 
-**Mensaje 594 (24-dic): cerrar ya la recogida.** Falta: mirar qué entra y qué sale en la carga real y la web; cerrar N9.651 a N9.668. **No lanzar más cargas cortas en seguidilla**: seis en un día hicieron que cuatro revistas pidieran verificación (descansan hasta el 23-ene, `sin_pedir_hasta`).
-
-**Carga real (24/25-dic):** 51685086628 se paró a las 5 h 10 min (MusicBrainz saturado: 4.468 respuestas «inténtalo luego» de 8.134) y se relanzó sola como 51725487543. Year End Lists dio 0 discos por un cambio de su página
-(N9.667). Acabó el 25-dic a las 07:12: de 18.642 a 20.950 discos y 6.338 reseñas más. Listas (26-dic): 331 discos más, vistos en la web; faltan 91 de 3.692. Mirar tras la carga de las 05:23 UTC: repetidos unidos, X26, X102, X160, P43 y el radar desde la K.
-**Rojos que dejó (N9.668):** los ficheros crecen con el catálogo: `inicio.json` lleva las listas como números de `nombres_listas` y el mes anterior en `radar_discos`. **No subir los topes: quitar lo que se repite.** Las Pruebas usan los datos que haya en `datos` en ese momento: con una carga en marcha, un rojo puede venir de lo recién entrado.
+**Mensajes 610 a 621 (26-dic): acabar enteros seis bloques antes de abrir otra cosa**, sin esperar al usuario: recogida (N9.679), registros de los workflows (N9.680), CI y esperas (N9.663), enriquecer (N9.671, N9.672), pipeline (N9.675) y géneros (N9.676). Lo hecho y lo que falta, en el texto de cada tarea.
+Necesita su sí: la lista de géneros, borrar discos o datos, gastar dinero. **No lanzar cargas cortas en seguidilla**: seis en un día hicieron que cuatro revistas pidieran verificación (descansan hasta el 23-ene, `sin_pedir_hasta`).
+**No subir los topes de tamaño: quitar lo que se repite** (N9.668). Las Pruebas usan los datos que haya en `datos` en ese momento: un rojo puede venir de lo recién entrado, no del código.
 
 **Mensaje 577 (24-dic), N9.658:** los discos van en `data/discos/AAAA-MM.jsonl.gz` (`almacen.por_mes`); se leen con `candidatos_io.leer`, nunca abriendo `discos.json`. No cargar 2024 si no lo pide.
 

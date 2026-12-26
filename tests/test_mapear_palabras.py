@@ -33,18 +33,18 @@ def test_precision_frente_a_lo_que_clasifico_claude():
     assert len(resp) / len(ref) >= 0.4, "responde a menos del 40 %"
 
 
-def test_audit_regla_ninguno_encuentra_falsos_ninguno_y_las_raices_nuevas_ya_cuentan():
-    """T-M1: etiquetas con jerga de género que la regla dejó en «ninguno» se devuelven a pendiente; las raíces del config ya no caen en «ninguno»."""
-    from scraper.config import cargar_config
-    from scraper.mapear import auditar_regla_ninguno, tiene_palabra_de_genero
-    extra = cargar_config()["reglas"]["palabras_de_genero_extra"]
-    for e in ("DSBM", "jangly", "kosmiche", "countrypolitan"):
-        assert tiene_palabra_de_genero(e, TAX, extra), e
-    assert not tiene_palabra_de_genero("Faceless Burial", TAX, extra)
-    mapeo = {"dsbm": {"etiqueta": "DSBM", "subgenero": "ninguno", "origen": "regla"},
-             "faceless burial": {"etiqueta": "Faceless Burial", "subgenero": "ninguno", "origen": "regla"},
-             "finnish death metal": {"etiqueta": "Finnish Death Metal", "subgenero": "ninguno", "origen": "llm"}}
-    assert auditar_regla_ninguno(mapeo, TAX, extra) == ["dsbm"]          # el de origen llm no es de la regla
+def test_que_es_una_palabra_de_genero():
+    """N9.676: lo dicen los géneros de MusicBrainz, nuestros alias y las raíces; no una lista de palabras a mano. «Post-black metal» (151 discos) se callaba por «post»."""
+    from scraper.clasificar import tiene_palabra_de_genero
+    for e in ("countrypolitan", "cowpunk", "Barber Beats", "klezmer", "post-black metal", "post-industrial", "jazzwave", "Finnish Death Metal"):
+        assert tiene_palabra_de_genero(e, TAX), e
+    for e in ("Faceless Burial", "Black Royal", "The Cold Steel", "Metal Blade Records", "Hard Rock Reviews", "Folk Music News", "vinyl", "2026", "female vocalists", ""):
+        assert not tiene_palabra_de_genero(e, TAX), e
+    from copy import copy
+    t = copy(TAX)
+    t.generos_extra = {"faceless"}                                       # un género nuevo de la copia mensual cuenta sin tocar el fichero
+    assert tiene_palabra_de_genero("Faceless Burial", t)
+
 
 def test_ninguno_de_wikidata_se_reabre_escalonado():
     import datetime as dt

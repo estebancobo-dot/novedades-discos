@@ -13,7 +13,7 @@ from scraper.web import comun, principal
 
 AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAX = {"reglas": {"peso_media_global": 2}, "familias": {
-    "country": {"nombre": "Country y americana", "nombre_corto": "Country", "nombre_en": "Country & Americana", "grupos": {"Clásico": {"honky-tonk": {"nombre": "Honky Tonk", "alias": ["honky"], "tambien_en": ["rock", "nada"]}}}},
+    "country": {"nombre": "Country y americana", "nombre_corto": "Country", "nombre_en": "Country & Americana", "grupos": {"Clásico": {"honky-tonk": {"nombre": "Honky Tonk", "alias": ["honky"]}}}},
     "rock": {"nombre": "Rock", "grupos_en": {"Duro": "Hard"}, "grupos": {"Duro": {"aor": {"nombre": "AOR"}, "sin-nombre": {}}}}}}
 CONFIG = {
     "rutas": {"taxonomia": "data/taxonomia.yaml", "discos": "data/discos.json", "estado_fuentes": "data/estado.json", "fuentes": "data/fuentes.yaml", "mapeo_etiquetas": "data/mapeo.csv",
@@ -86,12 +86,11 @@ def test_cada_disco_lleva_sus_datos_y_solo_portadas_de_sitios_permitidos(web):
 def test_la_cabecera_de_la_web(web):
     w = web(DISCOS(), listas=LISTAS)
     x = w("discos")
-    sub = lambda i, n, fam, *alias: {"id": i, "nombre": n, "frontera": False, "descripcion": "", "familia": fam, "alias": list(alias)}
+    sub = lambda i, n, fam, *alias: {"id": i, "nombre": n, "descripcion": "", "familia": fam, "alias": list(alias)}
     ht = sub("honky-tonk", "Honky Tonk", "country", "honky")
     assert x["familias"] == {
         "country": {"nombre": "Country y americana", "corto": "Country", "i18n": {"en": {"nombre": "Country & Americana"}}, "grupos": [{"nombre": "Clásico", "subs": [ht]}]},
-        "rock": {"nombre": "Rock", "corto": "Rock", "grupos": [{"nombre": "Duro", "i18n": {"en": {"nombre": "Hard"}}, "subs": [sub("aor", "AOR", "rock"), sub("sin-nombre", "sin-nombre", "rock")]},
-                                                               {"nombre": "De otras familias", "otras": True, "subs": [ht]}]}}
+        "rock": {"nombre": "Rock", "corto": "Rock", "grupos": [{"nombre": "Duro", "i18n": {"en": {"nombre": "Hard"}}, "subs": [sub("aor", "AOR", "rock"), sub("sin-nombre", "sin-nombre", "rock")]}]}}
     assert x["mejores"] == {"2023": {"tipo": "listas", "n_listas": 2}} and x["cifras"] == {"fuentes": 1, "listas": 2} and x["ponderacion"] == {"media": 7.0, "peso": 2.0} and x["actualizado"] == "2026-12-23"
     assert {y["m"] for y in w("listas/2023")["l"]} == {"NME", "Uncut"} and not (w.raiz / "site/data/listas/2022.json").exists()
     assert (x["imprescindible"], x["under_radar"], x["ranking_max"]) == ({"nota": 8.0, "resenas": 3}, {"resenas": 2, "fama_max": 31, "max": 8}, {"anio": 100, "mes": 50, "semana": 20})

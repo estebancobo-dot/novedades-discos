@@ -49,9 +49,9 @@ MB = {"rg:a|uno": {"rg": "g1", "artista": "Ruby Hollow", "artistas_id": ["a1"]},
 
 @pytest.fixture
 def crear(monkeypatch):
-    """Un Enriquecedor con servicios de mentira. Un disco tiene género si lleva la etiqueta «honky-tonk» («frontera» no basta)."""
+    """Un Enriquecedor con servicios de mentira. Un disco tiene género si lleva la etiqueta «honky-tonk»."""
     monkeypatch.setattr(E, "ruta", lambda r: "/r/" + r)
-    monkeypatch.setattr(E, "cargar_yaml", lambda r: {"taxo.yaml": {"familias": {"country": {"grupos": {"g": {"honky-tonk": {}, "frontera": {"frontera": True}}}}}},
+    monkeypatch.setattr(E, "cargar_yaml", lambda r: {"taxo.yaml": {"familias": {"country": {"grupos": {"g": {"honky-tonk": {}}}}}},
                                                      "fuentes.yaml": {"fuentes": [{"id": "rev", "rol": "resena"}, {"id": "x"}, {"rol": "sin id"}]}}[r])
     monkeypatch.setattr(E, "cargar_mapeo", lambda p: {"mapeo": p})
     monkeypatch.setattr(E, "Navegador", lambda c, r: ("nav", r))
@@ -106,7 +106,6 @@ def test_solo_se_piden_etiquetas_a_los_discos_sin_genero(crear):
     assert en.procesar(con) == (0, 0) and en.ex.llamadas == [] and "etiquetas_extra" not in con
     d = disco()
     assert crear(**w).procesar(d) == (1, 1) and d["etiquetas_extra"] == [{"etiqueta": "honky-tonk", "origen": "wikidata"}]
-    assert crear(**w).procesar(disco(etiquetas_originales=["frontera"])) == (1, 1)       # un género frontera, solo, no basta
     assert crear(wikidata={"activo": True}, dice={"wikidata": ["polka"]}).procesar(disco()) == (1, 0) and crear().procesar(disco()) == (1, 0)
     assert crear(todos=True, **w).procesar(disco(etiquetas_originales=["honky-tonk"])) == (1, 1)
 
@@ -182,6 +181,9 @@ def test_deezer_completa_lo_que_falta_y_no_pisa_lo_que_hay(crear, monkeypatch):
     en.poner_de_deezer(d)
     assert en.ex.llamadas == [("deezer_exacto", None, "Ruby Hollow", "Long Gone"), ("deezer", "Ruby Hollow", "Long Gone", "2026-11-06", False, 9)]          # ya con portada y canciones enteras
     assert (d["portada"], d["pistas"], d["canciones"], d["enlaces"]) == ("p.jpg", 9, [{"i": 1, "r": 2}], {"deezer": DZ["url"]})
+    en, d = crear(deezer=cfg, dice={"deezer": DZ, "canciones": []}), disco(canciones=[{"t": "Vieja", "s": 200}])      # lista antigua, sin enlace, y Deezer no contesta
+    en.poner_de_deezer(d)
+    assert ("canciones", 5) in en.ex.llamadas and d["canciones"] == [{"t": "Vieja", "s": 200}]
     for canciones in ([], [{"i": 1}], [{"r": 1}], [{"i": 1, "r": 1}, {"i": 2}]):                # lista a medias: se vuelve a pedir
         en = crear(deezer=cfg, dice={"deezer": DZ, "canciones": ["nuevas"]})
         en.poner_de_deezer(d := disco(canciones=canciones))

@@ -160,7 +160,7 @@ def test_dos_escritores_sobre_datos_se_unen_y_en_conflicto_gana_lo_propio(tmp_pa
 @pytest.fixture
 def entorno(tmp_path, monkeypatch):
     estado, manual = tmp_path / "estado.json", tmp_path / "manual.json"
-    monkeypatch.setattr(pipeline, "cargar_config", lambda: {"rutas": {"estado_pipeline": str(estado), "estado_pipeline_manual": str(manual)},
+    monkeypatch.setattr(pipeline, "cargar_config", lambda: {"rutas": {"estado_pipeline": str(estado), "estado_pipeline_manual": str(manual), "metricas_carga": str(tmp_path / "metricas.json")},
                                                            "persistencia": {"codigo_parcial": 75}})
     monkeypatch.setattr(pipeline, "ruta", lambda r: r)
     monkeypatch.setattr(pipeline, "escribir_estado", lambda: None)
@@ -471,24 +471,15 @@ def test_los_modulos_de_infraestructura_no_llevan_direcciones_de_servicios_escri
         assert not [l for l in codigo if "http://" in l or "https://" in l], f
 
 
-def test_a7_metricas_de_carga_guardan_historico_y_cuentan_ficheros_nuevos(tmp_path, monkeypatch):
-    """N9.81-A7: cada ejecución terminada añade segundos y llamadas nuevas por fase a metricas_carga.json (últimas N)."""
-    import time as _t
+def test_a7_metricas_de_carga_guardan_historico(tmp_path):
+    """N9.81-A7: cada ejecución terminada añade sus segundos por fase a metricas_carga.json (últimas N)."""
     from scraper import pipeline
-    cache = tmp_path / "cache"
-    cache.mkdir()
-    (cache / "viejo").write_text("x")
-    os.utime(cache / "viejo", (1, 1))
-    t0 = _t.time() - 5
-    (cache / "nuevo1").write_text("x")
-    (cache / "nuevo2").write_text("x")
-    assert pipeline.contar_ficheros_nuevos(str(cache), t0) == 2
     destino = tmp_path / "m.json"
     cfg = {"rutas": {"metricas_carga": str(destino)}}
     est = {"inicio": "2026-12-12T00:00:00+00:00", "modo": "completa", "terminada": True,
-           "fases": {"recoger": {"segundos": 60, "cache_nuevos": 10, "estado": "hecha"}, "web": {"segundos": 5, "estado": "hecha"}}}
+           "fases": {"recoger": {"segundos": 60, "estado": "hecha"}, "web": {"segundos": 5, "estado": "hecha"}}}
     r = pipeline.registrar_metricas(est, cfg, maximo=2)
-    assert r["segundos"] == 65 and r["llamadas_nuevas"] == 10
+    assert r["segundos"] == 65
     pipeline.registrar_metricas(est, cfg, maximo=2)          # la misma ejecución no se duplica
     est2 = dict(est, inicio="2026-12-13T00:00:00+00:00")
     pipeline.registrar_metricas(est2, cfg, maximo=2)

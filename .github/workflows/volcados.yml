@@ -48,7 +48,7 @@ jobs:
           echo "nombre=$n" >> "$GITHUB_OUTPUT"
       - name: ¿Ya tenemos su índice en la caché?
         id: ya
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_mb.jsonl.gz
           key: volcado-mb-f2-${{ steps.ultimo.outputs.nombre }}
@@ -63,7 +63,7 @@ jobs:
           echo "construido=si" >> "$GITHUB_OUTPUT"
       - name: Guardar el índice en la caché de Actions
         if: steps.indice.outputs.construido == 'si'
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_mb.jsonl.gz
           key: volcado-mb-f2-${{ steps.ultimo.outputs.nombre }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}
@@ -76,14 +76,14 @@ jobs:
           echo "nombre=$n" >> "$GITHUB_OUTPUT"
       - name: ¿Ya tenemos sus detalles en la caché?
         id: ya_det
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_detalles.db
           key: volcado-detalles-${{ steps.copia.outputs.nombre }}
           lookup-only: true
       - name: Traer el índice de discos de la caché
         if: (steps.ya_det.outputs.cache-hit != 'true' || inputs.forzar) && steps.indice.outputs.construido != 'si'
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_mb.jsonl.gz
           key: volcado-mb-f2-${{ steps.ultimo.outputs.nombre }}
@@ -98,7 +98,7 @@ jobs:
           echo "construido=si" >> "$GITHUB_OUTPUT"
       - name: Guardar los detalles en la caché de Actions
         if: steps.detalles.outputs.construido == 'si'
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_detalles.db
           key: volcado-detalles-${{ steps.copia.outputs.nombre }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}
@@ -116,7 +116,7 @@ jobs:
           done
       - name: ¿Ya tenemos el índice de artistas de este volcado?
         id: ya_art
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_artistas.jsonl.gz
           key: volcado-artistas-${{ steps.ultimo.outputs.nombre }}
@@ -130,7 +130,7 @@ jobs:
           echo "construido=si" >> "$GITHUB_OUTPUT"
       - name: Guardar el índice de artistas en la caché de Actions
         if: steps.indice_art.outputs.construido == 'si'
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_artistas.jsonl.gz
           key: volcado-artistas-${{ steps.ultimo.outputs.nombre }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}

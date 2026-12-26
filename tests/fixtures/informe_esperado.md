@@ -52,7 +52,7 @@ Cuántos discos de la web aparecen en cada fuente, por mes de salida. «Web» es
 
 ### ¿Asigna bien el subgénero?
 
-No hay una referencia independiente fiable (AOTY no es legible). Como control, en los 4 discos en los que la prensa da un género reconocible, el subgénero asignado lo incluye en **50 %** de los casos. Discos sin subgénero: **1** (17 %).
+No hay una referencia independiente fiable (AOTY no es legible). En los 4 discos en los que la prensa da un género reconocible, el subgénero asignado lo incluye en **50 %** de los casos (no mide el acierto: esas etiquetas son también las que deciden). Discos sin subgénero: **1** (17 %).
 
 Ejemplos de desacuerdo para revisar:
 
@@ -89,7 +89,7 @@ Parejas del mismo artista con títulos muy parecidos que **no** se han unido: **
 
 ### Aciertos medidos en una muestra revisada
 
-Muestra al azar de **8** discos revisados uno a uno (`data/revision_clasificacion.csv`), según lo que se sabe de cada artista y el género que da la propia reseña.
+**8** discos revisados uno a uno por Claude (los de ajuste de `data/revision_clasificacion.csv`; los de prueba se miden en `validacion.md`). No es una muestra al azar: lleva más géneros raros que la web, y se revisó viendo la respuesta del programa. No la ha comprobado ninguna persona.
 
 - De los **4** con subgénero que se pueden juzgar: correctos **50 %**, parcialmente correctos (algún subgénero de más) 25 %, incorrectos 25 %.
 - Sin subgénero (pero en su familia): 1 · sin datos suficientes para juzgar: 1.
@@ -108,7 +108,7 @@ Errores y su causa:
 |---|---|---:|
 | Clásico | Honky Tonk | 4 |
 | Clásico | outlaw | 1 |
-| Otro | Cow Pop *(frontera)* | 0 |
+| Otro | Cow Pop | 0 |
 | — | *sin subgénero* | 1 |
 
 ### Rock · 4 discos

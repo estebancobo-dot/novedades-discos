@@ -1,7 +1,6 @@
 """Etiquetas extra para clasificar:  python -m scraper.enriquecer
 
-Solo para los discos que, con lo ya recogido, no tienen ningún subgénero
-(o solo subgéneros frontera). Consulta, por este orden y según data/config.yaml:
+Solo para los discos que, con lo ya recogido, no tienen ningún subgénero. Consulta, por este orden y según data/config.yaml:
   - Wikidata: géneros del artista (P136). API pública, sin clave.
   - Discogs: estilos del disco. API pública; sin clave solo por identificador
     (el enlace sale de MusicBrainz); con DISCOGS_TOKEN también busca.
@@ -103,7 +102,7 @@ class Enriquecedor:
         return clasificar_disco(d, self.tax, self.mapeo, Counter(), {})["subgeneros"]
 
     def tiene_genero(self, d: dict) -> bool:
-        return any(not self.tax.sub[s]["frontera"] for s in self._clasificar(d))
+        return bool(self._clasificar(d))
 
     def poner_agregadores(self, d: dict) -> None:
         for ag, rx in self.agregadores:               # a todos: reseñas completas del agregador de crítica
@@ -128,7 +127,10 @@ class Enriquecedor:
         if not d.get("pistas") and dz.get("pistas"):
             d["pistas"] = dz["pistas"]
         if self.usar_canciones and (not d.get("canciones") or not all("i" in c and "r" in c for c in d["canciones"])):   # W6/J3 (+ enlace)
-            d["canciones"] = ex.canciones_deezer(dz.get("id"))
+            if suyas := ex.canciones_deezer(dz.get("id")):
+                d["canciones"] = suyas
+                d.pop("canciones_origen", None)
+            d.setdefault("canciones", [])      # sin respuesta, las que tenía
         completar_con_deezer(d, ex, self.cfg.get("deezer", {}))
 
     def buscar_portada(self, d: dict) -> None:

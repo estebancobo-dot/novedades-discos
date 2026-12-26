@@ -41,10 +41,10 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 ### El orquestador (`python -m scraper.pipeline`)
 - Opciones: `--incremental`, `--nueva`, `--git`, `--solo-reanudar`, `--recalcular`, `--con-motivo`, `--desde=`, `--fases=`, `--solo=` (fuentes), `--fechas=`, `--humo`.
 - Códigos de salida: 0 terminó, 1 falló una fase, 2 parámetro malo, **75 parada parcial** (a propósito, se reanuda).
-- Estado en `data/estado_pipeline.json`. Las ejecuciones a la carta (`--fases`, `--desde`, `--solo`, `--fechas`) usan `data/estado_pipeline_manual.json`, nuevo en cada pasada, y no pisan una carga a medias.
-- Una carga a medias se puede reanudar durante 7 días desde la última reanudación.
-- «Hecha» significa solo que el estado lo dice. No hay huella: si cambia el código entre pasadas, lo ya hecho no se repite (pendiente en N9.477).
-
+- Estado en `data/estado_pipeline.json`. Las ejecuciones a la carta (`--fases`, `--desde`, `--solo`, `--fechas`) usan `data/estado_pipeline_manual.json` y no pisan una carga a medias. La semanal aparta la completa a medias (`…_completa.json`) y luego sigue.
+- `--solo-reanudar` (la diaria) sigue la carga a medias, la «a la carta» cortada o la apartada. Plazo: 7 días desde la última fase que avanzó; si una fase falla 3 veces, se empieza otra.
+- «Hecha» significa solo que el estado lo dice: el código nuevo no la repite. Una fase nueva a mitad sí obliga a repetir las de detrás.
+- Qué hace cuando algo se tuerce (git muerto o colgado, estado roto, fase colgada…): `tests/test_pipeline_situaciones.py`. Luigi, Kedro, Hamilton y DBOS se probaron en 21 situaciones y ninguno mejora esto (N9.675).
 - **Saltarse una fase** (analizado el 24-dic, N9.651): se nombran las que sí se quieren con `fases=` (las demás se dan por hechas y se usa lo guardado); en la línea de órdenes, `--desde=` sigue desde una. `modo=recalcular` son las 7 fases que no salen a internet a leer revistas. Todas menos una: `fases=-portadas` (N9.655).
 
 ### Cortes y reanudación (`scraper/punto_control.py`)
@@ -55,7 +55,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 5. El mismo punto de control se sube cada 30 min y al empezar cada fase. Al cerrar una fase se sube todo.
 6. El workflow se relanza solo, hasta 4 veces, con los mismos parámetros. En la carga real tardó 3-4 minutos en volver a empezar.
 - **Regla al tocar una fase**: fichero nuevo que cueste rehacer → `registrar_guardado` en el código **y** `fichero:<clave>` en `contratos.yaml`.
-- Prueba de referencia: `tests/test_corte_reanudacion.py` (TERM y KILL en todas las fases, con fases de juguete y el orquestador real).
+- Prueba de referencia: `tests/test_corte_reanudacion.py` (TERM y KILL en todas las fases, de juguete).
 
 ### Dónde se guarda cada cosa de verdad
 
@@ -63,7 +63,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 |---|---|---|
 | Discos, artistas, estado, métricas | `data/*.json` en la rama `datos` | sí |
 | Candidatos | `data/candidatos/AAAA-MM.jsonl.gz` en `datos` (32 ficheros) | sí |
-| Lo consultado a MusicBrainz | `data/novedades.db` (SQLite, valores comprimidos) en `datos` | sí |
+| Lo consultado a MusicBrainz | `data/cache/musicbrainz/*.jsonl` en `datos`; al abrirlo se monta `data/novedades.db` (SQLite, fuera de git) | sí |
 | Páginas y lecturas de fuentes | `data/cache/http/paginas.sqlite` (requests-cache) y `data/cache/lecturas`, un solo tar.zst en la caché de Actions | sí, 7 días sin uso y tope de 10 GB |
 | Índices de MusicBrainz | caché de Actions (`volcado-mb-f2-*`, `volcado-artistas-*`, `volcado-detalles-*`) | sí, igual |
 | Tablas de discos, candidatos y descartados | `data/almacen_datos.db` | **no**: se rehace desde los JSON en cada máquina |
