@@ -186,6 +186,7 @@ function citaFicha(d) {
 let LISTA_AL_ABRIR = "", FICHA_ABIERTA = null, FICHA_PRIMERA = null, FICHA_EN_HISTORIAL = false, NAV_FICHA = [];
 let VOLVIENDO = false;      // se ha cerrado la ficha y el navegador aún está volviendo atrás
 // Canciones con su duración (C10, como New Music Tracker), y el total.
+const cuantasCanciones = cs => cs.every(c => c.s) ? t("ficha.duracion", { n: cs.length, min: Math.max(1, Math.round(cs.reduce((a, c) => a + c.s, 0) / 60)) }) : t("ficha.num_canciones", { n: cs.length });      // MusicBrainz no siempre sabe lo que dura
 const duracion = s => s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
 // N9.32: AnyDecentMusic marca con «Print edition only» las críticas que solo salen en la edición impresa (no hay texto en la web del medio)
 const SOLO_IMPRESA = /\s*Print edition only\.?\s*$/i;
@@ -205,13 +206,12 @@ function htmlCreditos(cs) {
   return filas ? `<h3>${t("ficha.creditos")}</h3><dl class="f-creditos" data-seccion="creditos">${filas}</dl><p class="aviso">${t("ficha.creditos_fuente")}</p>` : "";
 }
 function htmlCanciones(cs, d) {
-  const total = cs.reduce((a, c) => a + (c.s || 0), 0);
   const titulo = c => `<a class="c-titulo" data-cancion="${esc(c.t)}" href="${esc(urlServicio(d, SERVICIO_ESC, c.t).url)}" target="_blank" rel="noopener"
     title="${esc(t("ficha.cancion_en", { titulo: c.t, servicio: SERVICIOS_ESC[SERVICIO_ESC] }))}">${esc(c.t)}</a>`;      // al servicio de escucha elegido
   // N9.29: la canción con más «rank» en Deezer se marca como «Más escuchada» (solo si hay ≥ 4 canciones con dato)
   const conRank = cs.filter(c => c.r > 0), top = conRank.length >= 4 ? conRank.reduce((m, c) => c.r > m.r ? c : m) : null;
   return parte("f-canciones", t("ficha.canciones"), `<ol class="canciones">${cs.map(c => `<li${c === top ? ' class="c-top"' : ""}>${titulo(c)}<span class="c-dur">${duracion(c.s)}</span>${c === top ? `<span class="c-popular" title="${esc(t("ficha.popular_tip"))}">${t("ficha.popular")}</span>` : ""}</li>`).join("")}</ol>
-    <p class="aviso">${t("ficha.duracion", { n: cs.length, min: Math.round(total / 60) })}</p>`, "fCanciones");
+    <p class="aviso">${cuantasCanciones(cs)}</p>`, "fCanciones");
 }
 
 // «Parecidos» y «Más de este artista»: necesitan el índice completo del año; la ficha sale sin esperarlo y esto se rellena al llegar (N3.2)
@@ -356,11 +356,10 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
   const tipo = !d.tipo || d.tipo === "álbum" ? t("ficha.album") : TEXTOS["ficha.tipo." + d.tipo] ? t("ficha.tipo." + d.tipo) : esc(d.tipo);
   // N9.25: datos etiqueta → valor (como AllMusic, RYM y New Music Tracker)
   const fila = (k, v) => v ? `<div><dt>${t("ficha.dato." + k)}</dt><dd>${v}</dd></div>` : "";
-  const totalSeg = (d.canciones || []).reduce((a, c) => a + (c.s || 0), 0);
   const principales = `<dl class="f-datos">${fila("tipo", tipo)}${fila("fecha", fechaLarga(d.fecha, d.fecha_exacta) + (proximo ? ` · ${t("ficha.proximamente")}` : ""))}
     ${fila("sello", d.sello ? `<button class="enlace-filtro" id="fichaSello" title="${t("ficha.ver_sello")}">${esc(d.sello)}</button>` : "")}</dl>`;
   const puesto = puestoAnio(d);
-  const mas = `<dl class="f-datos">${fila("duracion", d.canciones?.length && totalSeg ? t("ficha.duracion", { n: d.canciones.length, min: Math.max(1, Math.round(totalSeg / 60)) }) : "")}
+  const mas = `<dl class="f-datos">${fila("duracion", d.canciones?.length ? cuantasCanciones(d.canciones) : "")}
     ${fila("pais", d.pais ? esc(nombrePais(d.pais)) : "")}
     ${fila("popular", d.interes ? puntosInteres(d) + d.interes + "/5" : "")}
     ${fila("oyentes", d.oyentes ? `<span class="oyentes" title="${t("ficha.oyentes_fuente")}">${t("ficha.oyentes_dd", { n: FMT.num.format(d.oyentes) })}</span>` : "")}

@@ -140,3 +140,21 @@ def test_la_auditoria_y_la_validacion_dan_la_misma_cifra_de_cumplidas(monkeypatc
     cumplidas = {x["id"] for x in validar.estado_peticiones(res)["lista"] if x["estado"] == "cumplida"}
     assert 20 < len(cumplidas) < 200
     assert cumplidas == {f["id"] for f in auditoria.auditar()[0] if f["nivel"] in ("datos", "navegador")}
+
+
+def test_un_rojo_de_la_prueba_en_navegador_anterior_no_se_reclama(monkeypatch, tmp_path):
+    """N9.680: dentro de la carga se valida antes de probar la web nueva; X26, X102 y X160 salían como «dos validaciones en rojo» y minutos después cumplían."""
+    import os
+    from scraper import validar
+    from scraper.validar import motor
+    r = {"A": {"estado": "fallo", "de_la_web_anterior": True}, "B": {"estado": "fallo"}}
+    validar.apuntar_rojos(r, {k: {"estado": "fallo", "rojo_seguidas": 1} for k in "AB"})
+    assert (r["A"]["rojo_seguidas"], r["B"]["rojo_seguidas"]) == (1, 2) and validar.rojos_sin_tarea(r, 1) == ["B"]
+    monkeypatch.setattr(motor, "ruta", lambda p: str(tmp_path / p.replace("/", "_")))
+    prueba, web = tmp_path / "data_validacion_web.json", tmp_path / "site_data_inicio.json"
+    assert not motor.navegador_de_otra_web()
+    prueba.write_text("{}"); web.write_text("{}")
+    os.utime(prueba, (100, 100)); os.utime(web, (200, 200))
+    assert motor.navegador_de_otra_web()
+    os.utime(prueba, (300, 300))
+    assert not motor.navegador_de_otra_web()

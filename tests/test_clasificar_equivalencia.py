@@ -17,7 +17,6 @@ from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from scraper import clasificar as C                                  # noqa: E402
-from scraper.mapear import quitar_decisiones_de_regla                # noqa: E402
 from scraper.util import normalizar                                  # noqa: E402
 
 RUTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "equivalencia_clasificar.json")
@@ -28,11 +27,9 @@ def _cargar():
         return json.load(f)
 
 
-def _tax(fx: dict, al_momento: bool):
-    politica = copy.deepcopy(fx["politica"])
-    politica["reglas"]["mapeo_regla_al_momento"] = al_momento
+def _tax(fx: dict):
+    politica = {**fx["politica"], "reglas": {**C.cargar_politica()["reglas"], **fx["politica"]["reglas"]}}
     tax = C.Taxonomia(copy.deepcopy(fx["taxonomia"]), politica)
-    tax.palabras_extra = list(fx["palabras_extra"])
     for d in fx["discos"]:
         tax.ignorar.add(normalizar(d.get("artista")))
     tax.ignorar.discard("")
@@ -55,7 +52,7 @@ def salidas(fx: dict, tax, mapeo: dict) -> tuple[dict, set]:
 
 def test_capas_dan_la_misma_salida_congelada():
     fx = _cargar()
-    obtenido, _ = salidas(fx, _tax(fx, False), copy.deepcopy(fx["mapeo"]))
+    obtenido, _ = salidas(fx, _tax(fx), copy.deepcopy(fx["mapeo"]))
     esperado = fx["esperado"]
     assert set(obtenido) == set(esperado)
     malos = [k for k in esperado if json.loads(json.dumps(obtenido[k])) != esperado[k]]
@@ -65,36 +62,18 @@ def test_capas_dan_la_misma_salida_congelada():
 
 def test_capas_existen_y_clasificar_disco_las_compone():
     fx = _cargar()
-    tax = _tax(fx, False)
+    tax = _tax(fx)
     d = copy.deepcopy(fx["discos"][0])
     a = C.clasificar_disco(copy.deepcopy(d), tax, fx["mapeo"], Counter(), {})
     b = C.decidir(d, tax, C.interpretar(copy.deepcopy(d), tax, fx["mapeo"], Counter(), {}))
     assert a == b
 
 
-def test_regla_al_momento_no_cambia_la_clasificacion_y_quita_filas():
+def test_la_regla_sin_palabra_de_genero_no_necesita_filas_en_el_mapeo():
     fx = _cargar()
-    completo = copy.deepcopy(fx["mapeo"])
-    antes, desc_antes = salidas(fx, _tax(fx, False), completo)
-    tax = _tax(fx, True)
-    compacto = copy.deepcopy(fx["mapeo"])
-    extra = [str(x) for x in fx["taxonomia"]["reglas"]["palabras_de_genero"]] + fx["palabras_extra"]
-    quitadas = quitar_decisiones_de_regla(compacto, tax, extra)
-    n_regla = sum(1 for v in fx["mapeo"].values() if v["origen"] == "regla")
-    assert quitadas > 0 and len(compacto) == len(fx["mapeo"]) - quitadas
-    assert quitadas >= 0.9 * n_regla                                          # casi todas las de regla salen del mapeo
-    despues, desc_despues = salidas(fx, tax, compacto)
-    assert despues == antes                                                   # misma clasificación, disco a disco
-    assert desc_despues <= desc_antes                                         # y no aparece ninguna etiqueta pendiente nueva
-    assert quitar_decisiones_de_regla(compacto, tax, extra) == 0              # idempotente
-
-
-def test_regla_al_momento_apagada_no_cambia_nada():
-    fx = _cargar()
-    tax = _tax(fx, False)
-    assert tax.ruido_por_regla("faceless burial") is False
-    assert _tax(fx, True).ruido_por_regla("faceless burial") is True
-    assert _tax(fx, True).ruido_por_regla("death metal") is False
+    sin = {k: v for k, v in fx["mapeo"].items() if v["origen"] != "regla"}
+    assert len(sin) < len(fx["mapeo"]) and salidas(fx, _tax(fx), sin)[0] == salidas(fx, _tax(fx), copy.deepcopy(fx["mapeo"]))[0]
+    assert _tax(fx).ruido_por_regla("faceless burial") and not _tax(fx).ruido_por_regla("death metal")
 
 
 def _generar():
@@ -114,16 +93,15 @@ def _generar():
     mapeo = C.cargar_mapeo(os.path.join(base, "mapeo_etiquetas.csv"))
     taxo = cargar_yaml(cfg["rutas"]["taxonomia"])
     pol = C.cargar_politica()
-    tax = C.Taxonomia(copy.deepcopy(taxo), {**pol, "reglas": {**pol["reglas"], "mapeo_regla_al_momento": False}})
+    tax = C.Taxonomia(copy.deepcopy(taxo), pol)
     usados = set()
     for d in muestra:
         for e, _ in C.etiquetas_de(d, tax):
             usados |= {normalizar(e)} | {normalizar(t) for t in C._trocear(e, tax.rx_troceo)}
     fuentes = {f["id"]: {k: f[k] for k in ("familia", "mixta", "familia_sin_subgenero") if k in f} for f in cargar_yaml(cfg["rutas"]["fuentes"])["fuentes"]}
-    fx = {"taxonomia": taxo, "politica": pol, "palabras_extra": list((cfg.get("reglas") or {}).get("palabras_de_genero_extra") or []),
+    fx = {"taxonomia": taxo, "politica": pol,
           "fuentes": fuentes, "discos": muestra, "mapeo": {k: v for k, v in mapeo.items() if k in usados}}
-    fx["politica"]["reglas"]["mapeo_regla_al_momento"] = False
-    esperado, _ = salidas(fx, _tax(fx, False), copy.deepcopy(fx["mapeo"]))
+    esperado, _ = salidas(fx, _tax(fx), copy.deepcopy(fx["mapeo"]))
     fx["esperado"] = json.loads(json.dumps(esperado))
     with open(RUTA, "w", encoding="utf-8") as f:
         json.dump(fx, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)

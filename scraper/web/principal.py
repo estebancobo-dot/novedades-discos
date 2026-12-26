@@ -133,7 +133,7 @@ def main():
     cfg_fuentes = {f["id"]: f for f in (cargar_yaml(config["rutas"]["fuentes"]).get("fuentes") or []) if f.get("id")}
     mapeo = cargar_mapeo(comun.ruta(config["rutas"]["mapeo_etiquetas"]))
     idiomas = (config.get("web") or {}).get("idiomas") or ["es"]
-    familias, nombres_sub, prestados = {}, {}, {}
+    familias, nombres_sub = {}, {}
     for fk, fd in tax["familias"].items():
         familias[fk] = {"nombre": fd["nombre"], "corto": fd.get("nombre_corto", fd["nombre"]),
                         **_traducciones(idiomas, nombre=_en_idiomas(fd, "nombre", idiomas),
@@ -145,11 +145,6 @@ def main():
         for subs in fd["grupos"].values():
             for sid, sd in subs.items():
                 nombres_sub[sid] = sd.get("nombre", sid)
-                for otra in sd.get("tambien_en", []) or []:
-                    prestados.setdefault(str(otra), []).append({**_sub(sid, sd, fk, idiomas), "frontera": False})
-    for fk, subs in prestados.items():     # subgéneros que también cuentan en otra familia (la web pone el nombre)
-        if fk in familias:
-            familias[fk]["grupos"].append({"nombre": "De otras familias", "otras": True, "subs": subs})
     p_listas = comun.ruta(config["rutas"].get("listas_anuales", "data/listas_anuales.json"))
     listas = json.load(open(p_listas, encoding="utf-8")) if os.path.exists(p_listas) else {}
     cfg_listas = cargar_yaml("data/listas_fin_de_anio.yaml")

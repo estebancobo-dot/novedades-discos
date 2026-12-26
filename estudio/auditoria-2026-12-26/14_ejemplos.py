@@ -1,0 +1,11 @@
+from disenos import *
+import pickle
+ds=discos(); R=pickle.load(open('propuesta.pkl','rb')); random.seed(11)
+def ej(f,n=4):
+    q=[d for d in ds if d['n'] and f(d)]; return f'{len([d for d in ds if f(d)])}: '+' | '.join(f"{d['a']} — {d['t'][:34]} ({'/'.join(d['subs']) or '-'} → {'/'.join(R[d['id']][0]) or R[d['id']][2] or 'solo '+'/'.join(R[d['id']][1])})" for d in random.sample(q,min(n,len(q))))
+hay=lambda d,*w:any(pega(e) in {pega(x) for x in w} for e,_ in d['et'])
+s=lambda d,x:x in d['subs']; r=lambda d,x:x in R[d['id']][0]
+for n,f in {'vaporwave en synthwave':lambda d:s(d,'synthwave') and r(d,'vaporwave') and not r(d,'synthwave'),'dungeon synth en synthwave':lambda d:s(d,'synthwave') and hay(d,'dungeon synth'),'chillwave en synthwave':lambda d:s(d,'synthwave') and r(d,'chillwave') and not r(d,'vaporwave'),
+'R&B/hip hop en soul-blues':lambda d:s(d,'soul-blues') and R[d['id']][2]=='ajeno','noise en experimental-rock':lambda d:s(d,'experimental-rock') and r(d,'noise'),'ambient hoy en folk/rock':lambda d:r(d,'ambient') and (set(d['subs'])&{'contemporary-folk','post-rock','experimental-rock'}),
+'ambient sin subgénero hoy':lambda d:r(d,'ambient') and not d['subs'],'sludge en doom':lambda d:s(d,'doom-metal') and r(d,'sludge metal') and not r(d,'doom metal'),'power en heavy':lambda d:s(d,'heavy-metal') and r(d,'power metal') and not r(d,'heavy metal'),'emo en post-hardcore':lambda d:s(d,'post-hardcore') and r(d,'emo') and not r(d,'post-hardcore'),
+'dream pop en shoegaze':lambda d:s(d,'shoegaze') and r(d,'dream pop') and not r(d,'shoegaze'),'folk metal en sinfónico':lambda d:s(d,'symphonic-metal') and hay(d,'folk metal') and not hay(d,'symphonic metal'),'hard rock actual':lambda d:s(d,'modern-hard-rock'),'glam-sleaze':lambda d:s(d,'glam-sleaze'),'hoy sin subgénero y ahora con':lambda d:not d['subs'] and R[d['id']][0],'hoy con y ahora solo familia':lambda d:d['subs'] and not R[d['id']][0] and not R[d['id']][2],'hoy con y ahora nada':lambda d:d['subs'] and not R[d['id']][0] and not R[d['id']][2] and not R[d['id']][1],'jazz/clásica hoy con subgénero':lambda d:d['subs'] and R[d['id']][2]=='ajeno' and hay(d,'jazz','classical'),'hip hop hoy con subgénero':lambda d:d['subs'] and R[d['id']][2]=='ajeno' and hay(d,'hip hop')}.items(): print(n,'·',ej(f))

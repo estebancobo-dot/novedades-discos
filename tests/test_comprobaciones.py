@@ -137,6 +137,7 @@ CASOS = {     # comprobación: (datos buenos, datos malos, estado que debe dar c
     "sin_ep": ({"discos": [D(1), D(2, tipo=None, pistas=7)]}, {"discos": [D(tipo=None, pistas=6)]}, "fallo"),
     "sin_reediciones": ({"config": REED}, {"config": REED, "discos": [D(titulo="Rumours (Deluxe Edition)")]}, "fallo"),
     "duplicados": ({"discos": varios(2)}, {"discos": [D(1), D(2, artista="ARTISTA 1", titulo="Disco 1!")]}, "fallo"),
+    "datos_que_se_contradicen": ({"discos": varios(2)}, {"discos": [D(1, deezer={"id": 7}), D(2, deezer={"id": 7})]}, "aviso"),
     "duplicados_parecidos": ({"discos": [D(1, titulo="Live Vol. 3"), D(2, artista="Artista 1", titulo="Live Vol. 4")], "umb": {"duplicados_parecidos_max": 0}},
                              {"discos": [D(1, titulo="Midnight Train"), D(2, artista="Artista 1", titulo="Midnight Trains")], "umb": {"duplicados_parecidos_max": 0}}, "aviso"),
     "fuente_por_disco": ({}, {"discos": [D(fuentes=[{"nombre": "x"}])]}, "fallo"),
@@ -297,6 +298,15 @@ def test_fuentes_y_fechas_de_cada_disco(vale):
 
 def test_sin_la_confianza_de_las_fuentes_falla(vale):
     vale("pruebas_por_fuente", {}, "fallo", None, "falta data/confianza_fuentes.json (se escribe al construir la web)")
+
+
+def test_datos_que_se_contradicen(vale):
+    texto = "datos que se contradicen entre sí o con lo que se ve (aviso a partir de 1)"
+    album = {"enlaces": {"bandcamp": "https://a.bandcamp.com/album/uno", "spotify": "https://open.spotify.com/artist/x"}, "deezer": {}}
+    vale("datos_que_se_contradicen", {"discos": [D(1, **album), D(2, **album), D(3, sello="Pr\ufffd\ufffdtz"), D(4, resenas=[{"frase": "Uno &ndash; dos"}]),
+         D(5, canciones=[{"t": "Rock & Roll; no", "s": None}, {"t": "x", "s": 0}]), D(6, titulo="Rhythm & Blues; vol. 2")]}, "aviso", 4, texto,
+         "canciones de 0 segundos en Artista 5 – Disco 5", "letras rotas en Artista 3 – Disco 3: Pr\ufffd\ufffdtz", "letras rotas en Artista 4 – Disco 4: Uno &ndash; dos",
+         "mismo álbum en Bandcamp: Artista 1 – Disco 1 | Artista 2 – Disco 2")
 
 
 def test_duplicados_por_nombre_o_por_musicbrainz(vale):

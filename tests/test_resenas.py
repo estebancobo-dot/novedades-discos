@@ -259,6 +259,30 @@ def test_nota_agregada_solo_con_tres_medios_distintos():
     assert nota_agregada([r("Mojo", "4/5"), r("Uncut", "8/10")], m3) == 8.0
 
 
+def test_un_disco_que_se_llama_como_su_grupo_no_guarda_resenas_de_otro():
+    """N9.675: 13 reseñas guardadas de antes de que la regla de los homónimos existiera; las 477 buenas se quedan."""
+    from scraper.resenas import completar_resenas, habla_de_otro
+    D = lambda a, f, t=None: {"artista": a, "titulo": t or a, "fecha": f}
+    N, G = "https://nodepression.org/", "https://glidemagazine.com/1/"
+    fuera = [(D("The Rose", "2026-08-30"), N + "album-review-with-piano-and-voice-rose-cousins-makes-a-daring-exploration/", "2025-03-13"),
+             (D("TEN", "2026-08-26"), G + "improvisatory-collective-bright-dog-red-celebrates-ten-years-with-poetic-album-review/", None),
+             (D("Megadeth", "2026-01-23"), "https://louder.com/symphony-x-the-divine-wings-of-tragedy", "2026-11-23"),
+             (D("Heartbreak City", "2025-11-28"), G + "blues-veteran-larry-mccray-mixes-contemporary-on-unyielding-heartbreak-city-album-review", "2025-06-11"),
+             (D("Cactus Lee", "2025-03-28"), N + "album-review-cactus-lee-delivers-unexpectedly-moving-songs-on-lees-dream", "2026-12-17"),
+             (D("Rún", "2025-08-22"), "https://www.makingascene.org/tomoko-omura-run-run-run/", "2025-11-01")]
+    dentro = [(D("Shakespeare’s Bones", "2026-11-06"), N + "album-review-lacy-green-and-adam-wrights-shakespeares-bones-demonstrates-the-power", "2026-11-06"),
+              (D("Brennan Wedl", "2026-08-21"), N + "album-review-brennan-wedl-makes-room-for-the-mess", "2026-08-19"),
+              (D("Joe Troop & The Truth Machine", "2026-03-28"), "https://t.com/joe-troop-the-truth-machine-joe-troop-the-truth-machine", "2026-03-28"),
+              (D("Rún", "2025-08-22"), "https://thequietus.com/quietus-reviews/run-run-review/", "2025-08-28"), (D("Steak", "2026-10-08"), "https://t.com/steak-st", None),
+              (D("OSMIUM", "2025-06-20"), "https://thequietus.com/1234/", None), (D("Rose", "2026-08-30", "Otro"), N + "algo-que-no-nombra-ni-al-grupo-ni-al-disco", None), (D("X", "2026-01-01"), None, None)]
+    assert [habla_de_otro(*x) for x in fuera + dentro] == [True] * 6 + [False] * 8
+    d, url, _ = fuera[0]
+    d.update(resenas=[{"fuente": "nodepression", "nombre": "N", "url": url}, {"fuente": "clash", "nombre": "C", "url": "https://c.com/the-rose-rose", "frase": "A &ndash; B"}],
+             fuentes=[{"id": "nodepression", "nombre": "N", "rol": "resena", "url": url}, {"id": "radar", "nombre": "R", "rol": "listado", "url": "https://m.org/1"}])
+    completar_resenas(d, {})
+    assert [(r["fuente"], r.get("frase")) for r in d["resenas"]] == [("clash", "A – B")] and [f["id"] for f in d["fuentes"]] == ["radar"]
+
+
 def test_url_limpia_con_los_casos_reales_del_22_dic():
     from scraper.resenas import normalizar_resenas, url_limpia
     casos = {"https://blabbermouth.net/reviews/not-your-kingdom/=24 July 2026": "https://blabbermouth.net/reviews/not-your-kingdom/",

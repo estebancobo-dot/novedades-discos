@@ -247,7 +247,7 @@ function pintarGeneros() {
     <nav class="g-saltos" aria-label="${esc(t("generos.saltos"))}">${Object.entries(DATOS.familias).map(([fk, fam]) => `<button class="chip chip-sm" data-salto="${fk}">${esc(tx(fam, "corto") || tx(fam, "nombre"))}</button>`).join("")}</nav>`;      // N9.10: saltar a cada familia
   for (const [fk, fam] of Object.entries(DATOS.familias)) {
     html += `<h3 class="fam-titulo fam-${fk}" id="fam-${fk}">${esc(tx(fam, "nombre"))}</h3>`;
-    html += `<div class="grupo generos">${fam.grupos.filter(g => !g.otras).flatMap(g => g.subs).map(s => fila(s.id, tx(s, "nombre"), tx(s, "descripcion"))).join("")}</div>`;      // seguidos: con un título por grupo quedaban filas de una sola foto
+    html += `<div class="grupo generos">${fam.grupos.flatMap(g => g.subs).map(s => fila(s.id, tx(s, "nombre"), tx(s, "descripcion"))).join("")}</div>`;      // seguidos: con un título por grupo quedaban filas de una sola foto
   }
   html += `<h3 class="fam-titulo">${esc(t("panel.otros"))}</h3><div class="grupo generos">${fila(SIN_SUB, t("panel.sin_subgenero"), "")}</div></section>`;
   const main = $("#contenido");

@@ -15,16 +15,18 @@ from scraper.ficheros import escribir
 PROPIO = {"scraper/ficheros.py", "scraper/volcado_mb.py", "scraper/candidatos_io.py"}
 
 
-def test_un_fallo_a_mitad_deja_el_anterior(tmp_path):
+def test_un_fallo_a_mitad_deja_el_anterior(tmp_path, monkeypatch):
     p = tmp_path / "a.json"
     p.write_text("viejo")
     with pytest.raises(ValueError), escribir(p) as f:
         f.write("a medias")
         raise ValueError
     assert p.read_text() == "viejo" and os.listdir(tmp_path) == ["a.json"]
+    a_disco = []
+    monkeypatch.setattr("scraper.ficheros.os.fsync", lambda fd: a_disco.append(open(p).read()))
     with escribir(p, a_disco=True) as f:
         f.write("ñ")
-    assert p.read_text(encoding="utf-8") == "ñ"
+    assert p.read_text(encoding="utf-8") == "ñ" and a_disco == ["viejo"]          # espera al disco antes de cambiar el nombre
     with escribir(tmp_path / "b.bin", "wb") as f:
         f.write(b"\x00")
     assert (tmp_path / "b.bin").read_bytes() == b"\x00"

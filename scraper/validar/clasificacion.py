@@ -68,7 +68,7 @@ def coherencia_fuentes(c):
         for f in fams:
             total += 1
             validas = {f} | set(afines.get(f, []))
-            if any(validas & set(c.tax.sub[s]["familias"]) for s in d["subgeneros"] if s in c.tax.sub):
+            if any(c.tax.sub[s]["familia"] in validas for s in d["subgeneros"] if s in c.tax.sub):
                 bien += 1
             else:
                 malos.append(f"{d['artista']} – {d['titulo']}: fuente de {f}, subgéneros {d['subgeneros']}")
@@ -95,8 +95,8 @@ _sp = lambda x: set(filter(None, (x or "").split("|")))
 def leer_muestra() -> list[dict]:
     """Filas de data/revision_clasificacion.csv. Columnas nuevas (N9.103-4.2): `conjunto` (calibracion | prueba; vacío = calibracion),
     `prediccion` (dentro | fuera: lo que decidió el código al extraer la fila) y `revision`: vacío = por revisar (NO se mide);
-    `correcto` = una persona confirma que subgeneros/familias/prediccion de la fila son lo que debía salir;
-    `corregido` = una persona ha rellenado `esperado` (lista COMPLETA de subgéneros correctos), `familia_esperada` y/o `fuera`.
+    `correcto` = quien revisa (hasta hoy, siempre Claude: columna `revisor`) confirma que subgeneros/familias/prediccion de la fila son lo que debía salir;
+    `corregido` = quien revisa ha rellenado `esperado` (lista COMPLETA de subgéneros correctos), `familia_esperada` y/o `fuera`.
     `revisor` (13-dic): quién rellenó la revisión; «claude» = revisión automática contra los datos, NO humana (no la lee la medición)."""
     p = ruta(RUTA_MUESTRA)
     if not os.path.exists(p):
@@ -106,7 +106,7 @@ def leer_muestra() -> list[dict]:
 
 
 def verdad_de_fila(r: dict) -> dict | None:
-    """Lo que una persona dio por bueno en una fila: {fuera, pos, neg, fpos, fneg, completa} o None si está por revisar.
+    """Lo que se dio por bueno al revisar una fila: {fuera, pos, neg, fpos, fneg, completa} o None si está por revisar.
     `completa`: la lista de subgéneros es entera (revision correcto/corregido), así que lo que no está es falso; en las filas
     antiguas (sin `revision`) `esperado` y `no_esperado` son solo lo que se sabía."""
     rev = (r.get("revision") or "").strip()
@@ -133,7 +133,7 @@ def _indices(discos: list[dict]) -> tuple[dict, dict]:
 
 
 def fallos_de_fila(v: dict, d: dict | None) -> list[str]:
-    """Por qué la clasificación actual no coincide con lo que dio por bueno la persona (vacío = bien)."""
+    """Por qué la clasificación actual no coincide con lo que se dio por bueno al revisar (vacío = bien)."""
     subs, fams = (set(d.get("subgeneros", [])), set(d.get("familias", []))) if d else (set(), set())
     if v["fuera"]:
         return ["debía quedar fuera"] if d and (subs or fams) else []      # sin género nuestro está bien clasificado: entró por una lista de lo mejor (N9.665)
@@ -186,7 +186,7 @@ def medir_muestra(filas: list[dict], discos: list[dict]) -> dict:
 
 @comprobacion
 def muestra_de_referencia(c):
-    """Acierto de la clasificación contra lo que una persona revisó (data/revision_clasificacion.csv), disco a disco, cada semana.
+    """Acierto de la clasificación contra las filas revisadas (por Claude; data/revision_clasificacion.csv), disco a disco, cada semana.
     Manda la muestra ciega (`conjunto` = prueba) cuando tiene al menos `muestra_prueba_min_revisadas` filas revisadas; mientras no,
     manda la de calibración (la de siempre, sesgada hacia casos dudosos) y se dice cuántas filas ciegas faltan por revisar."""
     filas = leer_muestra()
@@ -495,8 +495,8 @@ def _familias_de_texto(c, texto: str) -> set[str]:
         if v and v["subgenero"] not in ("pendiente", "ninguno", ""):
             subs |= set(v["subgenero"].split("|"))
         for s in subs:
-            if s in c.tax.sub and not c.tax.sub[s]["frontera"]:
-                fams |= set(c.tax.sub[s]["familias"])
+            if s in c.tax.sub:
+                fams.add(c.tax.sub[s]["familia"])
         if n in c.tax.genericas:
             fams.add(c.tax.genericas[n])
     return fams

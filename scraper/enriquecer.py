@@ -1,7 +1,6 @@
 """Etiquetas extra para clasificar:  python -m scraper.enriquecer
 
-Solo para los discos que, con lo ya recogido, no tienen ningún subgénero
-(o solo subgéneros frontera). Consulta, por este orden y según data/config.yaml:
+Solo para los discos que, con lo ya recogido, no tienen ningún subgénero. Consulta, por este orden y según data/config.yaml:
   - Wikidata: géneros del artista (P136). API pública, sin clave.
   - Discogs: estilos del disco. API pública; sin clave solo por identificador
     (el enlace sale de MusicBrainz); con DISCOGS_TOKEN también busca.
@@ -26,7 +25,7 @@ from .musicbrainz import artistas_conocidos
 from .portada_buscada import portada_de_bandcamp, portada_de_resena
 from .punto_control import registrar, volcar_unidades
 from .resenas import fusionar_resenas, leer_agregador
-from .servicios import Extras, aplicar_intervalo_con_clave, completar_con_deezer, poner_deezer
+from .servicios import Extras, aplicar_intervalo_con_clave, canciones_completas, completar_con_deezer, poner_deezer, quitar_deezer
 from .util import normalizar
 
 
@@ -103,7 +102,7 @@ class Enriquecedor:
         return clasificar_disco(d, self.tax, self.mapeo, Counter(), {})["subgeneros"]
 
     def tiene_genero(self, d: dict) -> bool:
-        return any(not self.tax.sub[s]["frontera"] for s in self._clasificar(d))
+        return bool(self._clasificar(d))
 
     def poner_agregadores(self, d: dict) -> None:
         for ag, rx in self.agregadores:               # a todos: reseñas completas del agregador de crítica
@@ -116,8 +115,10 @@ class Enriquecedor:
 
     def poner_de_deezer(self, d: dict) -> None:
         ex = self.ex
-        dz = ex.deezer_exacto((d.get("enlaces") or {}).get("deezer"), d["artista"], d["titulo"]) or ex.deezer(d["artista"], d["titulo"], d.get("fecha"), not d.get("portada"))
+        dz = ex.deezer_exacto((d.get("enlaces") or {}).get("deezer"), d["artista"], d["titulo"]) or ex.deezer(d["artista"], d["titulo"], d.get("fecha"), not d.get("portada"), d.get("pistas"))
         if not dz:
+            if (fuera := ex.deezer_fuera(d["artista"], d["titulo"])) and (d.get("deezer") or {}).get("id") == fuera:
+                quitar_deezer(d)
             return
         poner_deezer(d, dz)
         d.setdefault("enlaces", {}).setdefault("deezer", dz.get("url"))
@@ -125,8 +126,11 @@ class Enriquecedor:
             d["portada"] = dz["portada"]
         if not d.get("pistas") and dz.get("pistas"):
             d["pistas"] = dz["pistas"]
-        if self.usar_canciones and (not d.get("canciones") or not all("i" in c and "r" in c for c in d["canciones"])):   # W6/J3 (+ enlace)
-            d["canciones"] = ex.canciones_deezer(dz.get("id"))
+        if self.usar_canciones and not canciones_completas(d.get("canciones")):   # W6/J3 (+ enlace)
+            if suyas := ex.canciones_deezer(dz.get("id")):
+                d["canciones"] = suyas
+                d.pop("canciones_origen", None)
+            d.setdefault("canciones", [])      # sin respuesta, las que tenía
         completar_con_deezer(d, ex, self.cfg.get("deezer", {}))
 
     def buscar_portada(self, d: dict) -> None:
@@ -165,7 +169,7 @@ class Enriquecedor:
             if resuelto and cfg["theaudiodb"].get("solo_si_sin_resolver", True):
                 ex.consultas_omitidas["theaudiodb"] += 1
             else:
-                extra += [{"etiqueta": e, "origen": "theaudiodb"} for e in ex.theaudiodb(d["artista"])]
+                extra += [{"etiqueta": e, "origen": "theaudiodb"} for e in ex.theaudiodb(d["artista"], ids[0] if ids else None)]
         return fusionar_etiquetas_extra(previas, extra)
 
     def precargar_wikidata(self, candidatos: list[dict]) -> None:

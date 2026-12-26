@@ -1,6 +1,5 @@
 """N9.102-P2: almacén SQLite (scraper/almacen.py) y contratos por fase (data/contratos.yaml)."""
 import hashlib
-import json
 import subprocess
 import sys
 import textwrap
@@ -31,16 +30,10 @@ def test_ida_y_vuelta_de_discos_con_el_mismo_hash(tmp_path):
     assert _sha(tmp_path / "fuera.json") == _sha(origen)
 
 
-def test_ida_y_vuelta_con_el_fichero_real_si_esta_superpuesto(tmp_path):
-    import os
-    p = os.path.join(RAIZ, "data", "discos.json")
-    if not os.path.exists(p):
-        pytest.skip("data/discos.json vive en la rama datos")
+def test_ida_y_vuelta_con_los_discos_de_verdad(tmp_path, discos_reales):
     with almacen.abrir(str(tmp_path / "a.db")) as a:
-        a.importar_json("disco", p)
-        a.exportar_json("disco", str(tmp_path / "o.json"))
-    with open(p, encoding="utf-8") as f, open(tmp_path / "o.json", encoding="utf-8") as g:
-        assert json.load(g) == json.load(f)          # el contenido; el fichero publicado puede tener aún el formato con sangrías
+        a.reemplazar("disco", discos_reales)
+        assert a.leer("disco") == discos_reales
 
 
 def test_migraciones_versionadas_y_reapertura(tmp_path):
@@ -159,7 +152,7 @@ def test_cada_fase_del_pipeline_tiene_contrato_bien_formado():
         assert set(c) == {"lee", "escribe"}, nombre
         for e in c["lee"] + c["escribe"]:
             tipo, _, n = e.partition(":")
-            assert tipo in ("tabla", "cache", "fichero") and n, (nombre, e)
+            assert tipo in ("tabla", "fichero") and n, (nombre, e)
             assert tipo != "tabla" or n in almacen.TABLAS, (nombre, e)
 
 

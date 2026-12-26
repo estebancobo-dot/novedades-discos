@@ -142,7 +142,8 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
             srcset = f' srcset="{escape(juego)}" sizes="{TAMANOS_HEROE if es_heroe else TAMANOS_TARJETA}"' if juego else ""
             # N9.470 (D1): solo la primera portada lleva prioridad alta (la del LCP); las otras tres de la primera fila, «eager» sin prioridad
             carga = (' loading="eager" fetchpriority="high"' if es_heroe else ' loading="eager"') if i < 4 else ' loading="lazy"'
-            img = f'<img src="{escape(d["portada"])}"{srcset} alt=""{carga} decoding="async" data-previa="1">'
+            # N9.680: las de la primera pantalla se pintan a la vez que su tarjeta (con «async», el iPhone enseñaba antes el vinilo gris, de 0,8 a 2,4 s)
+            img = f'<img src="{escape(d["portada"])}"{srcset} alt=""{carga} decoding="{"sync" if i < 4 else "async"}" data-previa="1">'
         nota = ""
         if d.get("nota") is not None:
             clase = "verde" if d["nota"] >= 8 else "amarillo" if d["nota"] >= 6 else "rojo"

@@ -13,7 +13,7 @@ class Wikidata(Servicio):
 
     def _wd_api(self, ids: list[str], props: str) -> dict | None:
         d = self._json("wikidata", f"https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props={props}"
-                                   + ("&languages=en" if props == "labels" else "") + f"&ids={'|'.join(ids)}")
+                                   + ("&languages=en|mul" if props == "labels" else "") + f"&ids={'|'.join(ids)}")
         return None if d is None else (d.get("entities") or {})
 
     def _generos_wd(self, qs: list[str]) -> None:
@@ -30,14 +30,16 @@ class Wikidata(Servicio):
                                               if c.get("mainsnak", {}).get("datavalue")][:12]
 
     def _etiquetas_wd(self, ids: list[str]) -> None:
-        faltan = [q for q in dict.fromkeys(ids) if f"wdl:{q}" not in self.cache]
+        faltan = [q for q in dict.fromkeys(ids) if not self.cache.get(f"wdl:{q}")]
         for j in range(0, len(faltan), self._lote_wd()):
             lote = faltan[j:j + self._lote_wd()]
             ents = self._wd_api(lote, "labels")
             if ents is None:
                 continue
             for q in lote:
-                self.cache[f"wdl:{q}"] = ((ents.get(q) or {}).get("labels", {}).get("en") or {}).get("value")
+                nombres = (ents.get(q) or {}).get("labels") or {}
+                if nombre := (nombres.get("en") or nombres.get("mul") or {}).get("value"):      # sin nombre no se apunta nada: se pide otra vez en otra carga
+                    self.cache[f"wdl:{q}"] = nombre
 
     def precargar_wikidata(self, urls: list[str]) -> None:
         """Pide de golpe (lotes de 50) los géneros de muchos artistas: así `wikidata()` ya los encuentra en la caché."""
@@ -58,5 +60,7 @@ class Wikidata(Servicio):
         if ids is None:                    # la petición falló: no se guarda nada y se reintenta en otra carga
             return []
         self._etiquetas_wd(ids)
-        self.cache[k] = [n for n in (self.cache.get(f"wdl:{g}") for g in ids) if n]
-        return self.cache[k]
+        nombres = [n for n in (self.cache.get(f"wdl:{g}") for g in ids) if n]
+        if len(nombres) == len(ids):       # si falta alguno, se vuelve a intentar en otra carga
+            self.cache[k] = nombres
+        return nombres

@@ -1,12 +1,10 @@
 """Validación de la configuración real (fuentes, taxonomía, mapeo, reglas) y del formato de los datos.
 Si alguien añade una fuente o un subgénero mal escrito, falla aquí antes de ejecutar nada."""
 import csv
-import json
 import os
 import re
 
 import jsonschema
-import pytest
 import yaml
 
 from scraper.clasificar import Taxonomia
@@ -63,11 +61,7 @@ def test_fuentes_bien_definidas():
 def test_taxonomia_coherente():
     tax = Taxonomia(TAX)
     ids = [sid for fd in TAX["familias"].values() for subs in fd["grupos"].values() for sid in subs]
-    assert len(ids) == len(set(ids)), "subgénero repetido en dos familias (usa tambien_en)"
-    for sid, s in tax.sub.items():
-        for fam in s["familias"]:
-            assert fam in TAX["familias"], f"{sid}: tambien_en {fam} no existe"
-    re.compile(TAX["ignorar_regex"])
+    assert len(ids) == len(set(ids)), "subgénero repetido en dos familias"
     # ninguna genérica debería ser a la vez alias (el alias gana y la genérica no serviría)
     assert not (set(tax.genericas) & set(tax.alias))
 
@@ -97,20 +91,11 @@ DISCO_ESQUEMA = {
 }
 
 
-@pytest.mark.parametrize("rel", ["data/discos.json", "site/data/discos.json"])
-def test_formato_de_los_datos_publicados(rel):
-    p = os.path.join(RAIZ, rel)
-    if not os.path.exists(p):
-        pytest.skip(f"{rel} aún no existe")
-    with open(p, encoding="utf-8") as f:
-        d = json.load(f)
-    discos = d["discos"] if isinstance(d, dict) else d
+def test_formato_de_los_discos_de_verdad(discos_reales):
     tax = Taxonomia(TAX)
     ids = set()
     validador = jsonschema.validators.validator_for(DISCO_ESQUEMA)(DISCO_ESQUEMA)   # N9.70: compilado una vez (validate() lo revisaba por disco: 60 s)
-    for x in discos:
-        if rel.startswith("site"):
-            x = dict(x, fuentes=x.get("fuentes") or x.get("aparece") or [{}])
+    for x in discos_reales:
         validador.validate(x)
         assert x["familias"] or x.get("listas") or any(f.get("rol") == "lista_anual" for f in x["fuentes"]), f"sin género y sin salir en ninguna lista de lo mejor: {x['id']}"     # N9.665
         assert x["id"] not in ids, f"id repetido: {x['id']}"

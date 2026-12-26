@@ -41,6 +41,18 @@ def test_429_espera_y_reintenta_antes_de_bloquear(nav):
     assert r.estado == 200 and r.texto == "bien" and red.llamadas == 2
 
 
+@pytest.mark.parametrize("dice, espera", [("3", 3), ("100", 100), ("fecha", 40), ("mañana", None), (None, None)])
+def test_se_espera_lo_que_pide_la_web(tmp_path, monkeypatch, dice, espera):
+    """Con más de 60 segundos no se esperaba y la web se daba por bloqueada toda la carga; con la hora en vez de los segundos, no se le hacía caso."""
+    from email.utils import formatdate
+    n, dormido = navegador(tmp_path), []
+    monkeypatch.setattr("scraper.http.time.sleep", dormido.append)
+    cab = {} if dice is None else {"Retry-After": formatdate(time.time() + 40, usegmt=True) if dice == "fecha" else dice}
+    Red(n, [(429, "", cab), (200, "bien")])
+    assert n.get("https://web.example/api").texto == "bien"
+    assert abs(max(dormido) - (espera or n.p["espera_429_seg"])) <= 1.5
+
+
 def test_429_persistente_acaba_en_bloqueo(nav):
     red = Red(nav, [(429,)] * 3)
     with pytest.raises(Bloqueado):

@@ -129,7 +129,7 @@ def main() -> int:
 
     def nuestra(e: str) -> bool:
         n = normalizar(e)
-        return (n in tax.alias and not all(tax.sub[s]["frontera"] for s in tax.alias[n])) or n in tax.genericas or n in mapeadas
+        return n in tax.alias or n in tax.genericas or n in mapeadas
 
     def de_las_nuestras(generos: list[str]) -> bool:
         """Mira los géneros principales (los más votados), no cualquier etiqueta: el primero es nuestro,

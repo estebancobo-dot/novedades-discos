@@ -23,4 +23,10 @@ async function lanzarMotor(playwright, motor) {
   catch (e) { return { aviso: `AVISO ${motor} no está disponible aquí (${String(e.message).split('\n')[0].slice(0, 120)}); se salta la medida. Para activarla: npx playwright install ${motor}` }; }
 }
 
-module.exports = { medirEnPagina, borrosas, lanzarMotor };
+// Bajar `dy` píxeles: en el iPhone simulado (WebKit de móvil) no hay rueda de ratón y Playwright da error, así que se mueve la página
+async function bajar(p, motor, dy) {
+  if (motor === 'webkit') return p.evaluate(y => scrollBy({ top: y, behavior: 'instant' }), dy);
+  return p.mouse.wheel(0, dy);
+}
+
+module.exports = { medirEnPagina, borrosas, lanzarMotor, bajar };

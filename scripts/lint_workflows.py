@@ -84,8 +84,12 @@ def main(argv: list[str] | None = None) -> int:
     nuevos = comparar(claves, base)
     for n in nuevos:
         print(f"::error title=Aviso nuevo en los workflows::{n}")
-    print(f"{len(claves)} avisos, {sum(base.values())} en la línea base, {len(nuevos)} claves con avisos nuevos")
-    return 1 if nuevos else 0
+    sobran = comparar([k for k, n in base.items() for _ in range(n)], collections.Counter(claves))
+    if sobran:             # la lista admitía 85 avisos y ya solo quedaban 36: cabían 50 nuevos sin que nada fallara
+        print("::error title=Lista de avisos admitidos caducada::admite avisos que ya no salen; sustituye sus líneas por estas:")
+        print(escribir_base(claves))
+    print(f"{len(claves)} avisos, {sum(base.values())} en la línea base, {len(nuevos)} claves con avisos nuevos, {len(sobran)} que ya no salen")
+    return 1 if nuevos or sobran else 0
 
 
 if __name__ == "__main__":

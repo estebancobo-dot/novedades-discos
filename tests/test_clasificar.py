@@ -1,4 +1,4 @@
-"""Clasificación: alias, genéricas, mapeo, ignoradas, frontera, varias familias."""
+"""Clasificación: alias, genéricas, mapeo, ignoradas y familias."""
 from collections import Counter
 
 from scraper.clasificar import Taxonomia, clasificar_disco
@@ -6,12 +6,11 @@ from scraper.clasificar import Taxonomia, clasificar_disco
 TAX = {
     "reglas": {"max_subgeneros": 3, "alias_en_texto_min_palabras": 2},
     "ignorar": ["vinyl"],
-    "ignorar_regex": r"(?i)\b(album reviews?|news)\b",
     "familias": {
         "country": {"genericas": ["country"], "grupos": {"g": {
             "outlaw-country": {"nombre": "Outlaw", "alias": ["outlaw"]},
             "americana": {"nombre": "Americana", "alias": ["roots"]},
-            "southern-rock": {"nombre": "Southern rock", "frontera": True, "tambien_en": ["hardrock"]},
+            "southern-rock": {"nombre": "Southern rock"},
         }}},
         "hardrock": {"genericas": ["hard rock"], "grupos": {"g": {
             "aor": {"nombre": "AOR", "alias": ["melodic rock"]},
@@ -69,12 +68,6 @@ def test_alias_en_descripcion_solo_si_tiene_varias_palabras():
 def test_maximo_de_subgeneros():
     r, _ = clasificar(disco(etiquetas_originales=["outlaw", "americana", "melodic rock", "southern rock"]))
     assert len(r["subgeneros"]) == 3
-
-
-def test_subgenero_en_varias_familias():
-    tax = Taxonomia(TAX)
-    assert tax.sub["southern-rock"]["familias"] == ["country", "hardrock"]
-    assert tax.sub["southern-rock"]["frontera"]
 
 
 def test_disco_sin_nada():
@@ -158,23 +151,13 @@ def test_el_sencillo_que_se_llama_como_el_album_no_lo_descarta():
     assert descarta_tipo_deezer({"titulo": "Nothing But a Child / On The Road to Bethlehem", "fuentes": [{"id": "newwest"}], "deezer": {**dz, "pistas": 2}})
 
 
-def test_no_quedan_solo_subgeneros_frontera_si_hay_otro():
-    from collections import Counter
-    from scraper.clasificar import Taxonomia, clasificar_disco
+def test_power_metal_es_de_la_familia_metal():
     from scraper.config import cargar_yaml
-    # con la lista para discos (5-dic) el power metal es «Heavy y power metal», de la familia Metal: ya no es frontera
     tax = Taxonomia(cargar_yaml("data/taxonomia.yaml"))
     d = {"artista": "Temperance", "titulo": "Arcani", "etiquetas_originales": ["Power Metal", "Melodic Metal"],
          "etiquetas_musicbrainz_bandcamp": ["power metal", "symphonic metal", "heavy metal"]}
     subs = clasificar_disco(d, tax, {}, Counter(), {})["subgeneros"]
-    assert subs[0] == "heavy-metal" and tax.sub["heavy-metal"]["familias"] == ["metal"]
-    assert not any(sd["frontera"] for sd in tax.sub.values())
-    # la regla sigue funcionando si un día vuelve a haber subgéneros frontera
-    tax2 = Taxonomia({"familias": {"m": {"grupos": {"g": {"power-metal": {"frontera": True}, "heavy-metal": {}}}}}})
-    d2 = {"artista": "A", "titulo": "B", "etiquetas_originales": ["Power Metal", "Power Metal"],
-          "etiquetas_musicbrainz_bandcamp": ["heavy metal"]}
-    subs2 = clasificar_disco(d2, tax2, {}, Counter(), {})["subgeneros"]
-    assert "power-metal" in subs2 and "heavy-metal" in subs2
+    assert subs[0] == "heavy-metal" and tax.sub["heavy-metal"]["familia"] == "metal"
 
 
 def test_familia_de_la_fuente_solo_sin_subgeneros_claros_de_otra():
@@ -183,7 +166,6 @@ def test_familia_de_la_fuente_solo_sin_subgeneros_claros_de_otra():
     tax = Taxonomia(TAX)
     assert familias_de(["aor"], {"country"}, tax) == {"hardrock"}
     assert familias_de(["aor"], {"country"}, tax, "siempre") == {"hardrock", "country"}
-    assert "country" in familias_de(["southern-rock"], {"country"}, tax)       # solo frontera: cuenta la fuente
     assert familias_de([], {"country"}, tax) == {"country"}                      # sin subgéneros: la de la fuente
     assert familias_de(["americana"], {"country"}, tax) == {"country"}
 
@@ -215,17 +197,9 @@ def test_largo_maximo_y_separadores_son_configurables():
     assert _tax_min().largo_max == 40
 
 
-def test_desempate_configurable():
-    from scraper.clasificar import clasificar_disco
-    from collections import Counter
-    d = {"artista": "X", "titulo": "Y", "etiquetas_originales": ["alpha", "beta"]}
-    r1 = clasificar_disco(d, _tax_min(max_subgeneros=1), {}, Counter(), {})
-    r2 = clasificar_disco(d, _tax_min(max_subgeneros=1, desempate="orden_taxonomia"), {}, Counter(), {})
-    assert r1["subgeneros"] == ["a-sub"] == r2["subgeneros"]
-    d2 = {"artista": "X", "titulo": "Y", "etiquetas_originales": ["beta", "alpha"]}
-    t = _tax_min(max_subgeneros=1, desempate="orden_taxonomia")
-    t.sub = {"b-sub": t.sub["b-sub"], "a-sub": t.sub["a-sub"]}           # orden de la taxonomía distinto del alfabético
-    assert clasificar_disco(d2, t, {}, Counter(), {})["subgeneros"] == ["b-sub"]
+def test_con_los_mismos_puntos_van_por_orden_alfabetico():
+    d = {"artista": "X", "titulo": "Y", "etiquetas_originales": ["beta", "alpha"]}
+    assert clasificar_disco(d, _tax_min(max_subgeneros=1), {}, Counter(), {})["subgeneros"] == ["a-sub"]
 
 
 def test_cambiar_un_peso_cambia_el_resultado():
@@ -237,8 +211,8 @@ def test_cambiar_un_peso_cambia_el_resultado():
     assert clasificar_disco(d, t, {}, Counter(), {})["subgeneros"] == ["b-sub"]
 
 
-def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, monkeypatch):
-    """T-D2: con las mismas reglas y entradas no se repite; T-D1: si cambia el mapeo, cuenta cuántos discos cambian de subgénero."""
+def _entorno(tmp_path, monkeypatch, cand):
+    """La fase entera en una carpeta: dos subgéneros, una fuente y los candidatos que se le den."""
     import json
     from scraper import clasificar as C
     cfg = C.cargar_config()
@@ -249,7 +223,6 @@ def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, 
     tax = tmp_path / "tax.yaml"
     tax.write_text("familias:\n  rock:\n    genericas: [rock]\n    grupos:\n      g:\n        a-sub: {alias: [alpha]}\n        b-sub: {alias: [beta]}\n", encoding="utf-8")
     R["taxonomia"] = str(tax)
-    cand = [{"artista": "Ana", "titulo": "Uno", "fecha": "2026-01-02", "fuentes": [{"id": "f"}], "etiquetas_originales": ["alpha", "mysterycore"]}]
     (tmp_path / "candidatos.json").write_text(json.dumps(cand), encoding="utf-8")
     R["candidatos"] = str(tmp_path / "candidatos.json")
     (tmp_path / "descartados.json").write_text("[]", encoding="utf-8")
@@ -261,6 +234,14 @@ def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, 
     monkeypatch.setattr(C, "ruta", lambda r: r if r.startswith("/") else str(tmp_path / "x" / r))
     monkeypatch.setattr(C, "cargar_yaml", lambda r: __import__("yaml").safe_load(open(r, encoding="utf-8")))
     monkeypatch.setattr(C.sys, "argv", ["clasificar"])
+    return C
+
+
+def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, monkeypatch):
+    """T-D2: con las mismas reglas y entradas no se repite; T-D1: si cambia el mapeo, cuenta cuántos discos cambian de subgénero."""
+    import json
+    cand = [{"artista": "Ana", "titulo": "Uno", "fecha": "2026-01-02", "fuentes": [{"id": "f"}], "etiquetas_originales": ["alpha", "mysterycore"]}]
+    C = _entorno(tmp_path, monkeypatch, cand)
     C.main()
     est = json.loads((tmp_path / "estado_fuentes.json").read_text(encoding="utf-8"))["clasificacion"]
     from scraper import candidatos_io as por_mes
@@ -270,6 +251,10 @@ def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, 
     por_mes.escribir(p_discos, [{**d1[0], "marca": 1}])         # si se repitiera, volvería a escribirlo
     C.main()
     assert por_mes.leer(p_discos)[0].get("marca") == 1           # se saltó
+    de_verdad = C._bytes
+    monkeypatch.setattr(C, "_bytes", lambda p: de_verdad(p) + (b"# otro" if p.endswith("consolidar.py") else b""))
+    C.main()
+    assert "marca" not in por_mes.leer(p_discos)[0]              # con el programa cambiado se repite, aunque los datos sean los mismos
     # mapear resuelve «mysterycore» → beta: reglas nuevas, misma lista de candidatos → se repite y cuenta cuántos cambian
     por_mes.escribir(p_discos, d1)
     m = tmp_path / "mapeo_etiquetas.csv"
@@ -277,6 +262,11 @@ def test_segunda_pasada_sin_cambios_se_salta_y_cuenta_los_que_cambian(tmp_path, 
     C.main()
     est2 = json.loads((tmp_path / "estado_fuentes.json").read_text(encoding="utf-8"))["clasificacion"]
     assert est2["version_reglas"] != est["version_reglas"] and est2["cambian_subgenero_segunda_pasada"] == 1
+    # «veces» = en cuántos discos sale hoy la etiqueta, también si ya está resuelta: se quedaba con el número del primer día
+    cand.append({**cand[0], "artista": "Eva", "titulo": "Dos", "etiquetas_originales": ["Mysterycore", "mysterycore"]})
+    (tmp_path / "candidatos.json").write_text(json.dumps(cand), encoding="utf-8")
+    C.main()
+    assert int(C.cargar_mapeo(str(m))["mysterycore"]["veces"]) == 2
 
 def test_disco_danado_no_para_la_fase(tmp_path, monkeypatch):
     """T-C1: un registro roto se aparta con su motivo y los demás siguen."""
@@ -336,7 +326,7 @@ def test_historial_de_pasadas_se_acumula_sin_duplicar_y_con_tope():
     assert len(historial_pasadas({**p2, "historial": largo}, {"fecha": "x"}, maximo=5)) == 5
 
 
-def test_acierto_de_la_pasada_contra_la_muestra_y_en_el_historial(en_validar):
+def test_acierto_de_la_pasada_contra_la_muestra_y_en_el_historial(en_validar, capsys):
     """N9.103-4.9: la pasada guarda su acierto por conjunto y el historial lo conserva."""
     from scraper import clasificar as C
     filas = [{"id": "a", "artista": "A", "titulo": "T", "revision": "correcto", "subgeneros": "death-metal", "familias": "metal", "conjunto": "prueba"},
@@ -348,6 +338,8 @@ def test_acierto_de_la_pasada_contra_la_muestra_y_en_el_historial(en_validar):
     assert C.acierto_muestra(discos) == {"prueba": 50.0}                    # la fila sin revisar no cuenta
     en_validar("leer_muestra", lambda: [])
     assert C.acierto_muestra(discos) is None
+    en_validar("leer_muestra", lambda: 1 / 0)
+    assert C.acierto_muestra(discos) is None and "Acierto de los géneros" in capsys.readouterr().out      # no para, pero se ve
     h = C.historial_pasadas({"fecha": "1", "version_reglas": "v", "huella": "h", "acierto": {"prueba": 50.0}}, {"fecha": "2"})
     assert h[0]["acierto"] == {"prueba": 50.0}
 
@@ -370,3 +362,24 @@ def test_un_disco_de_una_lista_de_lo_mejor_entra_sin_ser_de_nuestros_generos():
     f = lambda rol="lista_anual", bastan=True, **k: aplicar({"fuentes": [{"id": "x", "rol": rol}], "requiere_subgenero": True, "etiquetas_originales": ["hip hop"], **k}, r, {}, TAX, "si_no_hay_subgeneros_claros", 2, bastan)
     assert f() == (set(), None)
     assert f(bastan=False)[1] and f("listado")[1] and "EP" in f(deezer={"tipo": "ep"})[1]
+
+
+def test_lo_que_no_entra_se_guarda_con_su_motivo_y_sus_etiquetas(tmp_path, monkeypatch):
+    base = {"titulo": "T", "fuentes": [{"id": "f"}], "fecha": "2026-01-02"}
+    C = _entorno(tmp_path, monkeypatch, [
+        {**base, "artista": "Dentro", "etiquetas_originales": ["alpha"]}, {**base, "artista": "Antiguo", "fecha": "2024-05-05", "etiquetas_originales": ["alpha"]},
+        {**base, "artista": "Mixto", "requiere_subgenero": True, "etiquetas_originales": ["Raro"], "etiquetas_musicbrainz_bandcamp": ["polka"]}])
+    C.main()
+    import json
+    from scraper import candidatos_io as por_mes
+    fuera = {d["artista"]: d for d in json.loads((tmp_path / "descartados.json").read_text(encoding="utf-8"))}
+    assert [d["artista"] for d in por_mes.leer(str(tmp_path / "discos.json"))] == ["Dentro"] and set(fuera) == {"Antiguo", "Mixto"}
+    assert fuera["Antiguo"]["motivo"] == "clasificación: fuera de la ventana 2026-01-01 – 2026-12-31 (2024-05-05)"
+    assert fuera["Mixto"]["motivo"] == C.MOTIVO_NO_NUESTRO and fuera["Mixto"]["etiquetas"] == ["Raro", "polka"]
+
+
+def test_un_disco_con_tanto_ajeno_como_el_limite_ya_no_es_nuestro():
+    """1,5 veces lo nuestro justas (32 discos reales están en el límite) y a partir de 4 puntos."""
+    d = lambda n: {"artista": "X", "titulo": "Y", "etiquetas_originales": [], "etiquetas_extra": [{"etiqueta": "alpha", "origen": "deezer"}, *({"etiqueta": "hip hop", "origen": "theaudiodb"} for _ in range(n))]}
+    ve = lambda n, minimo: clasificar_disco(d(n), _tax_min(generos_ajenos=["hip hop"], ajenos_min=minimo), {}, Counter(), {})["motivo_sin_subgenero"]
+    assert (ve(2, 1), ve(3, 1), ve(3, 4), ve(4, 4)) == (None, "ajenos", None, "ajenos")

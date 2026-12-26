@@ -4,9 +4,9 @@
 #   N9.301: `fichero:<clave de rutas>` en `escribe` = un fichero de data/ que la fase escribe a mano (no está en el almacén). El almacén lo
 #   ignora, pero el orquestador lo sube en cada punto de control (pipeline.rutas_punto_control) y una prueba comprueba que la clave existe en
 #   data/config.yaml → rutas. Quien haga que una fase escriba un fichero nuevo lo apunta aquí; si no, una parada por tiempo lo pierde.
-# Cada elemento es  tabla:<disco|candidato|descartado>  o  cache:<espacio>.
+# Cada elemento es  tabla:<disco|candidato|descartado>  o  fichero:<clave de rutas>.
 # N9.102-P4: recoger, enriquecer, criticas, busqueda_inversa y clasificar ya lo usan (scraper/datos_io.py: preparar al empezar, terminar al acabar).
-# El resto sigue siendo borrador hasta conectarlas. tests/test_almacen.py comprueba que cada fase del pipeline tiene contrato.
+# Las demás leen los discos con scraper/informe.py (exigir_discos: con 0 discos la fase falla); aquí constan por los ficheros que suben. tests/test_almacen.py comprueba que cada fase del pipeline tiene contrato.
 # Contrato REAL de las conectadas: `descartado` no se exige ni se verifica (una carga pequeña puede no descartar nada y no es un fallo);
 # criticas y busqueda_inversa escriben `candidato` (reseñas nuevas), no una caché del almacén.
 fases:
@@ -18,8 +18,7 @@ fases:
   clasificar:       {lee: [tabla:candidato],                   escribe: [tabla:disco]}
   mapear:           {lee: [tabla:disco],                       escribe: [tabla:disco, fichero:mapeo_etiquetas]}
   clasificar_2:     {lee: [tabla:disco],                       escribe: [tabla:disco]}
-  artistas:         {lee: [tabla:disco],                       escribe: [cache:artistas,
-                                                                        fichero:cache_artistas, fichero:fama_artistas, fichero:parecidos_artistas,
+  artistas:         {lee: [tabla:disco],                       escribe: [fichero:cache_artistas, fichero:fama_artistas, fichero:parecidos_artistas,
                                                                         fichero:popularidad, fichero:popularidad_estado, fichero:cache_artistas_busqueda,
                                                                         fichero:cache_bio_artistas, fichero:metricas_artistas, fichero:estado_artistas,
                                                                         fichero:artistas, fichero:indice_artistas, fichero:artistas_discos]}
@@ -27,7 +26,7 @@ fases:
   informe:          {lee: [tabla:disco],                       escribe: []}
   portadas:         {lee: [tabla:disco],                       escribe: [fichero:portadas_copiadas,
                                                                         fichero:portadas_propias_sin, fichero:portadas_propias_lado, fichero:portadas_anio]}      # N9.536
-  web:              {lee: [tabla:disco, cache:artistas],       escribe: []}
+  web:              {lee: [tabla:disco],                       escribe: []}
   referencias:      {lee: [tabla:disco],                       escribe: []}
   validar:          {lee: [tabla:disco],                       escribe: []}
   auditoria:        {lee: [tabla:disco],                       escribe: []}

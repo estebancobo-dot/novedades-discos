@@ -44,6 +44,21 @@ def test_e6_avisa_si_un_servicio_contesta_vacio_casi_siempre(tmp_path):
     assert len(av) == 1 and av[0].startswith("deezer: 12 de 12")
 
 
+def test_e6_avisa_si_un_servicio_no_contesta_nunca_o_bloquea(tmp_path):
+    """Con el servicio caído del todo no salía ningún aviso: solo se contaban las que habían contestado algo."""
+    from scraper.http import Bloqueado
+
+    class Caido:
+        def get(self, url, **kw):
+            raise Bloqueado("wikidata.org: 403") if "wikidata" in url else ConnectionError("sin red")
+    ex = Extras(Caido(), {"aviso_vacio_min_llamadas": 10}, str(tmp_path / "c.json"))
+    for i in range(12):
+        ex._json("deezer", f"https://api.deezer.com/x{i}")
+        ex._json("wikidata", f"https://www.wikidata.org/y{i}")
+    assert [a.split(":")[0] for a in ex.avisos()] == ["deezer", "wikidata"] and "12 de 12" in ex.avisos()[0]
+    assert not ex.consultas                                    # el tope de preguntas por carga no se gasta con las que no salieron
+
+
 def test_e6_pocas_llamadas_no_avisan(tmp_path):
     ex = Extras(Nav(lambda u: Resp(200, "[]")), {}, str(tmp_path / "c.json"))
     for i in range(5):

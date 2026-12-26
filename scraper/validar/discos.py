@@ -408,3 +408,26 @@ def duplicados_parecidos(c):
     ejemplos = [f"{a['artista']}: «{a['titulo']}» ~ «{b['titulo']}» ({r})" for a, b, r in pares]
     maximo = int(c.umb.get("duplicados_parecidos_max", 30))
     return R("ok" if len(pares) <= maximo else "aviso", len(pares), f"{len(pares)} pares sospechosos (aviso a partir de {maximo})", ejemplos)
+
+
+ROTO = re.compile(r"\ufffd|&(?:#\d+|#x[0-9a-fA-F]+|[a-z]+\d*);")          # «Pr��tz», «&ndash;»
+
+
+@comprobacion
+@sobre_discos
+def datos_que_se_contradicen(c):
+    """N9.675: lo que un campo bien formado no enseña: dos discos con el mismo álbum en un servicio, letras rotas a la vista y canciones de 0 segundos."""
+    de_quien, malos = defaultdict(list), []
+    for d in c.discos:
+        n, enlaces = f"{d.get('artista')} – {d.get('titulo')}", d.get("enlaces") or {}
+        de_quien["Deezer", (d.get("deezer") or {}).get("id")].append(n)
+        for s in ("bandcamp", "spotify"):
+            de_quien[s.capitalize(), enlaces.get(s) if "/album/" in (enlaces.get(s) or "") else None].append(n)
+        a_la_vista = [d.get("artista"), d.get("titulo"), d.get("sello"), *(r.get("frase") for r in d.get("resenas") or []), *(x.get("t") for x in d.get("canciones") or [])]
+        if roto := next((x for x in a_la_vista if x and ROTO.search(x)), None):
+            malos.append(f"letras rotas en {n}: {roto[:80]}")
+        if any(x.get("s") == 0 for x in d.get("canciones") or []):
+            malos.append(f"canciones de 0 segundos en {n}")
+    malos += [f"mismo álbum en {s}: {' | '.join(ns)}" for (s, album), ns in de_quien.items() if album and len(ns) > 1]
+    maximo = int(c.umb.get("contradicciones_max", 0))
+    return R("ok" if len(malos) <= maximo else "aviso", len(malos), f"datos que se contradicen entre sí o con lo que se ve (aviso a partir de {maximo + 1})", sorted(malos))

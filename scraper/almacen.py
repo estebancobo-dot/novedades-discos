@@ -1,7 +1,6 @@
 """N9.102-P2: almacén de datos en un solo fichero SQLite (solo `sqlite3` de la biblioteca estándar).
 
-Sustituye, poco a poco, a los JSON grandes que hoy viajan por git. Esta primera versión NO está conectada a las fases (eso es P3+):
-solo da la capa de acceso y los contratos de cada fase.
+La usan las fases a través de `scraper/datos_io.py` (discos, candidatos y descartados) y `scraper/cache_almacen.py` (lo consultado a MusicBrainz).
 
 - Apertura: `with abrir() as a:`; modo WAL, claves y transacciones explícitas. Ruta por defecto: `rutas.almacen` de la
   configuración o `data/novedades.db`.
@@ -205,12 +204,10 @@ class Almacen:
             except sqlite3.Error:
                 pass
 
-    def checkpoint(self, modo: str = "TRUNCATE") -> None:
-        """Pasa el WAL al fichero principal: después de esto el `.db` por sí solo tiene todo lo confirmado (para copiarlo o subirlo)."""
-        if modo not in ("PASSIVE", "FULL", "RESTART", "TRUNCATE"):
-            raise ValueError(modo)
+    def checkpoint(self, modo: str = "TRUNCATE") -> bool:
+        """Pasa el WAL al fichero principal: si devuelve True, el `.db` por sí solo tiene todo lo confirmado (para copiarlo o subirlo). False: otro proceso lo tiene cogido."""
         with self.cerrojo:
-            self.c.execute(f"PRAGMA wal_checkpoint({modo})")
+            return not self.c.execute(f"PRAGMA wal_checkpoint({modo})").fetchone()[0]
 
     # ---- esquema
     @property
@@ -477,19 +474,12 @@ class Almacen:
         tipo, _, nombre = elemento.partition(":")
         if tipo == "tabla":
             return self.contar(nombre) > 0
-        if tipo == "cache":
-            return self.cache_contar(nombre) > 0
         if tipo == "fichero":                       # N9.301: un fichero de data/ (lo sube el punto de control); no vive en el almacén
             return True
-        raise ValueError(f"elemento de contrato desconocido: {elemento!r} (usa tabla:<nombre> o cache:<espacio>)")
+        raise ValueError(f"elemento de contrato desconocido: {elemento!r} (usa tabla:<nombre> o fichero:<clave de rutas>)")
 
     def _contrato(self, fase: str) -> dict:
-        try:
-            datos = cargar_yaml("data/contratos.yaml")
-        except FileNotFoundError:           # raíz de pruebas sin copia: vale el contrato del código
-            with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data/contratos.yaml"), encoding="utf-8") as f:
-                datos = __import__("yaml").safe_load(f)
-        fases = (datos or {}).get("fases") or {}
+        fases = _leer_contratos()["fases"]
         if fase not in fases:
             raise KeyError(f"la fase «{fase}» no tiene contrato en data/contratos.yaml")
         return fases[fase] or {}
@@ -507,49 +497,9 @@ class Almacen:
             raise ContratoIncumplido(fase, "después", faltan)
 
 
-def exigir(fase: str, path: str | None = None) -> None:
-    with abrir(path) as a:
-        a.exigir(fase)
-
-
-def verificar(fase: str, path: str | None = None) -> None:
-    with abrir(path) as a:
-        a.verificar(fase)
-
-
-# ---------------------------------------------------------------- N9.106-B9: huella de las tablas (idempotencia de las fases)
-def huella_tablas(a: "Almacen", incluir_cache: bool = True) -> str:
-    """sha1 del contenido de todas las tablas de datos (y de la caché si `incluir_cache`; sin `creado`/`caduca`, que cambian con el reloj).
-    Dos ejecuciones seguidas de una fase idempotente dan la misma huella. No incluye `meta` ni `metrica`."""
-    h = hashlib.sha1()
-    with a.cerrojo:
-        for t in TABLAS:
-            h.update(f"#{t}\n".encode())
-            for fila in a.c.execute(f"SELECT {_COLS} FROM {t} ORDER BY pos"):
-                h.update(_dumps(list(fila)).encode("utf-8"))
-                h.update(b"\n")
-        if incluir_cache:
-            h.update(b"#cache\n")
-            for fila in a.c.execute("SELECT ns, clave, valor FROM cache ORDER BY ns, clave"):
-                h.update(_dumps([fila[0], fila[1], _valor(fila[2])]).encode("utf-8"))
-                h.update(b"\n")
-    return h.hexdigest()
-
-
 # ---------------------------------------------------------------- contrato de cada fase (data/contratos.yaml)
 def _leer_contratos() -> dict:
-    try:
-        c = cargar_yaml("data/contratos.yaml") or {}
-    except FileNotFoundError:
-        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data/contratos.yaml"), encoding="utf-8") as f:
-            c = __import__("yaml").safe_load(f) or {}
-    # N9.323: una fase nueva puede declarar `lee`/`escribe` en data/fases.yaml; el contrato de contratos.yaml manda si está en los dos
-    from .fases import contratos_extra
-    fases = c.setdefault("fases", {})
-    for n, d in contratos_extra().items():
-        if n not in fases:
-            fases[n] = {"lee": d.get("lee", []), "escribe": d.get("escribe", [])}
-    return c
+    return cargar_yaml("data/contratos.yaml")
 
 
 class _Tx:
@@ -606,8 +556,7 @@ def checkpoint_todos() -> int:
     n = 0
     for a in list(_ABIERTOS.values()):
         try:
-            a.checkpoint()
-            n += 1
+            n += a.checkpoint()
         except sqlite3.Error:
             pass
     return n

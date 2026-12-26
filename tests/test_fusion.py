@@ -1,8 +1,5 @@
 """N9.586: una puesta al día suma a lo que ya se sabía de un disco; nunca quita ni empeora."""
 import datetime as dt
-import gzip
-import json
-import subprocess
 
 import pytest
 
@@ -71,27 +68,6 @@ def test_la_recogida_usa_esta_fusion_y_conserva_los_no_leidos():
     assert set(r) == {"a-t", "sigue"} and r["a-t"]["mbid"] == "rg1" and r["sigue"] is sigue
 
 
-def test_reparar_desde_una_copia_guardada_en_git(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr(fusion, "ruta", lambda r: str(tmp_path / r))
-    (tmp_path / "data/candidatos").mkdir(parents=True)
-    (tmp_path / "data/candidatos/2025-01.jsonl.gz").write_bytes(gzip.compress((json.dumps(completo()) + "\n").encode()))
-    git = lambda *a: subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@x", *a], cwd=tmp_path, check=True, capture_output=True, text=True).stdout.strip()
-    git("init", "-q"), git("add", "."), git("commit", "-qm", "copia")
-    buenos = fusion.candidatos_de(git("rev-parse", "HEAD"))
-    actuales = [disco(), disco(id="nuevo")]
-    assert fusion.reparar(actuales, buenos, HOY) == 1 and actuales[0]["mbid"] == "rg1" and len(actuales) == 2
-    assert fusion.reparar(actuales, buenos, HOY) == 0           # repetirlo no cambia nada
-    guardado = {"candidato": [disco()]}
-    monkeypatch.setattr(fusion, "cargar_config", lambda: {"rutas": {"estado_fuentes": "e.json"}, "recogida": {"reparar_desde": "HEAD"}})
-    monkeypatch.setattr(fusion.datos_io, "leer", lambda c, t: guardado[t])
-    monkeypatch.setattr(fusion.datos_io, "escribir", lambda c, t, x: guardado.update({t: x}))
-    (tmp_path / "e.json").write_text('{"fuentes": {"klof": 1}}')
-    assert fusion.main() == 0 and guardado["candidato"][0]["mbid"] == "rg1"
-    assert json.loads((tmp_path / "e.json").read_text()) == {"fuentes": {"klof": 1}, "reparado_desde": "HEAD"}
-    guardado["candidato"] = []
-    assert fusion.main() == 0 and guardado["candidato"] == [] and "ya se repararon" in capsys.readouterr().out      # una sola vez
-
-
 def test_un_uno_de_enero_de_relleno_no_pisa_una_fecha_buena():
     """N9.593: «Metalite – Discovery» salió el 25 de septiembre y MusicBrainz decía 1 de enero."""
     relleno, buena = disco(fecha="2026-01-01", fecha_exacta=True, fecha_origen="musicbrainz"), disco(fecha="2026-09-25", fecha_exacta=True, fecha_origen="fuente")
@@ -132,3 +108,18 @@ def test_el_dia_de_una_lista_de_fin_de_ano_no_es_la_fecha_del_disco():
     v = {"fecha": "2025-12-04", "fecha_exacta": False, "fecha_origen": "reseña", "fuentes": [lista]}
     n = {"fecha": "2025-01-01", "fecha_exacta": False, "fecha_origen": "lista", "fuentes": [lista]}
     assert fusion.conviene_fecha_nueva(n, v, dt.date(2026, 12, 24)) and not fusion.conviene_fecha_nueva(n, {**v, "resenas": [{"fuente": "x"}]}, dt.date(2026, 12, 24))
+
+
+def test_la_misma_resena_y_la_misma_fuente_una_sola_vez():
+    """144 discos llevaban la misma reseña dos veces: una con la nota y otra, de la búsqueda inversa, sin ella."""
+    a = {"fuente": "rev", "nombre": "Rev", "url": "u", "nota": "6/10", "fecha": "2026-01-02"}
+    b = {"fuente": "rev", "nombre": "Rev", "url": "u", "nota": None, "frase": "Muy bien", "via": "busqueda_inversa"}
+    otra = {"fuente": "rev", "nombre": "Rev", "url": "u2"}
+    medio = {"fuente": "rev", "nombre": "Otro medio", "url": "u"}                      # una página que junta varios medios
+    assert fusion.sin_repetir([a, b, otra, medio]) == [{**a, "frase": "Muy bien", "via": "busqueda_inversa"}, otra, medio]
+    assert fusion.sin_repetir([b, a])[0]["nota"] == "6/10" and a["fecha"] == "2026-01-02" and "frase" not in a
+    f = [{"id": "w", "url": "1", "fecha": None}, {"id": "w", "url": "2", "fecha": "2026-01-01", "salida": "2026-02-02"}, {"id": "z", "url": "1"}]
+    assert fusion.sin_repetir(f) == [{"id": "w", "url": "1", "fecha": None, "salida": "2026-02-02"}, f[2]]
+    nuevo, viejo = completo(), completo()
+    nuevo["resenas"], viejo["resenas"] = [dict(a), dict(b)], []
+    assert len(fusion.sumar(nuevo, viejo, dt.date(2026, 6, 1))["resenas"]) == 1

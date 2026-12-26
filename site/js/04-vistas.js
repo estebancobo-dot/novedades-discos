@@ -95,7 +95,7 @@ async function fotosDeOtrasPestanas() {
     l.push(...masEsperados(lista).slice(0, 4).map(d => portadaHTML(d)), ...[...dias.values()].map(caraDia));
   }
   if (s !== "mejor") l.push(...lista.filter(d => d.fecha.startsWith(String(anioPorDefecto())) && d.fecha <= HOY).sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha)).slice(0, 6).map(d => portadaHTML(d, false, TAMANOS_GRANDE)));
-  if (estado.generos !== "1") l.push(...Object.values(DATOS.familias)[0].grupos.flatMap(g => g.otras ? [] : g.subs).slice(0, 8).map(x => caraGenero(x.id)));
+  if (estado.generos !== "1") l.push(...Object.values(DATOS.familias)[0].grupos.flatMap(g => g.subs).slice(0, 8).map(x => caraGenero(x.id)));
   if (estado.generos !== "sellos") {
     await Promise.all([SELLOS.fotos || pedirJSON("data/sellos.json").then(f => { SELLOS.fotos = f; }), cargarNombres()]).catch(() => { /* sin fotos la lista vale igual */ });
     if (SELLOS.fotos && NOMBRES) l.push(...NOMBRES.s.slice(0, 8).map(x => caraSello(x.nombre)));
@@ -128,7 +128,7 @@ function pintarCalendario(lista, main) {
     const f = `${mes}-${String(dia).padStart(2, "0")}`, ds = porDia.get(f) || [];
     celdas += ds.length
       ? `<button class="cal-dia${f === HOY ? " hoy" : f < HOY ? " pasado" : ""}${f === estado.diaCal ? " activo" : ""}" data-dia="${f}" aria-label="${esc(t("cal.dia", { dia, n: ds.length }))}">
-          ${caraDia(ds)}<span class="n">${dia}</span><b>${ds.length}</b></button>`
+          ${caraDia(ds)}<span class="n">${dia}</span> <b>${ds.length}</b></button>`
       : `<div class="cal-dia${f === HOY ? " hoy" : ""}"><span class="n">${dia}</span></div>`;
   }
   const sinDiaMes = ordenFama(sinDia.filter(d => d.fecha.startsWith(mes)));

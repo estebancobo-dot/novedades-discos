@@ -33,7 +33,14 @@ def carpeta(p: str) -> str:
 
 
 def _vieja(ruta: str, seg: float = 120) -> bool:
-    """Solo se toca lo que lleva un rato quieto (un proceso que escribe ahora mismo no debe perder su carpeta temporal)."""
+    """Solo se toca lo que lleva un rato quieto o es de un proceso que ya no existe (su número va en el nombre): uno que escribe ahora mismo no debe perder su carpeta
+    temporal, y tras un corte los datos tienen que volver ya, no a los dos minutos (si alguien escribía entonces, se perdían)."""
+    try:
+        os.kill(int(ruta.rsplit(".", 2)[1]), 0)
+    except (ProcessLookupError, OverflowError):
+        return True
+    except (ValueError, IndexError, PermissionError):
+        pass
     try:
         return time.time() - os.path.getmtime(ruta) > seg
     except OSError:
@@ -148,13 +155,3 @@ def escribir(p: str, discos, **kw) -> None:
     shutil.rmtree(viejo, ignore_errors=True)
     if os.path.exists(p):           # el fichero único antiguo ya no manda
         os.remove(p)
-
-
-def migrar(p: str) -> bool:
-    """Si todavía existe el fichero único antiguo (cerca del límite de GitHub), lo parte en trozos ya (también en las paradas
-    parciales, no solo al terminar `recoger`). Devuelve True si migró."""
-    if not os.path.exists(p):
-        return False
-    discos = leer(p)
-    escribir(p, discos, indent=1)
-    return True

@@ -16,11 +16,11 @@ por_defecto:
 
 dominios:
   deezer.com:
-    uso: "Prohíben crear una copia o base de datos local del contenido (metadatos incluidos) y exigen uso privado y no comercial"
+    uso: "Prohíben crear una copia o base de datos local del contenido (metadatos incluidos) y exigen uso privado y no comercial (III.4); prohíben usar su contenido con inteligencia artificial, tampoco como entrada (III.8)"
     url: "https://developers.deezer.com/termsofuse"
-    revisado: "2026-12-22"
+    revisado: "2026-12-26"
     uso_no_comercial: true
-    decision: "Prototipo no comercial (decisión del usuario). Se usa solo como señal de «hay un álbum nuevo de este artista»; la caché de números de artista (radar_deezer.json) vive en la rama `datos` y no se publica nunca en la web; la web solo enseña título, artista y enlace/portada de cada disco, no copias del catálogo de Deezer. 22-dic (condiciones del 27-oct-2026, solo uso no comercial): no se guarda copia de sus portadas (portadas.no_copiar en data/config.yaml); se enlazan solo donde Cover Art Archive no tiene la portada (N9.503)"
+    decision: "Prototipo no comercial (decisión del usuario). Se usa solo como señal de «hay un álbum nuevo de este artista»; la caché de números de artista (radar_deezer.json) vive en la rama `datos` y no se publica nunca en la web; la web enseña título, artista, enlace, portada y las canciones de cada disco (y las busca): eso último choca con III.4 y falta que lo decida el usuario; desde el 26-dic las que faltaban salen de MusicBrainz (CC0). Nada de Deezer se manda a ningún modelo. 22-dic (condiciones del 27-oct-2026, solo uso no comercial): no se guarda copia de sus portadas (portadas.no_copiar en data/config.yaml); se enlazan solo donde Cover Art Archive no tiene la portada (N9.503)"
     no_publicar: [radar_deezer.json]
   bandcamp.com:
     uso: "Restringen guardar su contenido; se leen sus páginas públicas de forma educada"

@@ -4,8 +4,8 @@ requests-cache==1.4.0       # páginas guardadas, caducidad y ETag (N9.659)
 pyrate-limiter==4.6.0       # ritmo por web (N9.659)
 ultimate-sitemap-parser==1.8.2      # lee el mapa web de las revistas (N9.661)
 beautifulsoup4==4.15.0
-lxml==6.1.3
-PyYAML==6.0.3
+lxml==6.2.1
+PyYAML==6.0.5
 python-dateutil==2.9.0.post0
 Pillow==13.0.0
 rapidfuzz==3.14.7

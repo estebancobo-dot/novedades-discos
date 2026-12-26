@@ -39,6 +39,13 @@ def test_ejecucion_a_medias_cache_sin_guardar_y_volcado():
     assert ids(s) == ["ejecucion_a_medias", "cache_sin_guardar", "volcado_sin_construir"]
 
 
+def test_un_volcado_de_mas_de_dos_semanas_avisa():
+    s = _sano()
+    for dias, avisa in ((14, []), (15, ["volcado_sin_construir"])):
+        s["volcado_cache_dias"] = dias
+        assert ids(s) == avisa
+
+
 def test_rojo_nuevo_solo_si_no_estaba_en_la_pasada_anterior():
     s = _sano()
     s["validacion"] = {"comprobaciones": {"a": {"estado": "fallo"}, "b": {"estado": "fallo"}, "c": {"estado": "aviso"}}}
@@ -182,3 +189,11 @@ def test_solo_sobran_las_copias_viejas_de_las_cargas(tmp_path, capsys):
     assert capsys.readouterr().out.split("\n")[:2] == ["3 cache-datos-1000003 800", "1 cache-datos-1000001 700"]
     for w in ("vigilante.yml", "semanal.yml"):
         assert "scripts/borrar_copias_viejas.sh" in open(os.path.join(RAIZ, ".github/workflows", w), encoding="utf-8").read()
+
+
+def test_una_carga_que_sigue_avanzando_no_sale_como_abandonada():
+    """Empezada hace 60 h y con una fase terminada hace 1 h: salía como «sin terminar»."""
+    ahora = dt.datetime(2026, 12, 26, 12, tzinfo=dt.timezone.utc)
+    h = lambda n: (ahora - dt.timedelta(hours=n)).isoformat()
+    ids = lambda **k: {a["id"] for a in vigilante.evaluar({"estado_pipeline": {"modo": "completa", "inicio": h(60), "terminada": False, "fases": {}, **k}}, {}, ahora)}
+    assert "ejecucion_a_medias" not in ids(renovada=h(1)) and "ejecucion_a_medias" in ids(renovada=h(40)) and "ejecucion_a_medias" in ids()

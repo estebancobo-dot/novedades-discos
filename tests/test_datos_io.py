@@ -6,6 +6,8 @@ import subprocess
 import sys
 import textwrap
 
+import pytest
+
 sys.path.insert(0, os.path.dirname(__file__))
 from test_extremo_a_extremo import RAIZ, _montar, _ejecutar        # noqa: E402
 
@@ -106,3 +108,50 @@ def test_cortar_a_mitad_de_la_escritura_y_reanudar_no_pierde_ni_duplica(tmp_path
     assert sorted(d["id"] for d in final) == ids
     with almacen.abrir(cfg["rutas"]["almacen_datos"]) as a:
         assert a.leer("candidato", por_mes=True) == candidatos_io.leer(cfg["rutas"]["candidatos"])
+
+
+@pytest.mark.parametrize("doble", [True, False])
+def test_no_se_guarda_una_lista_que_pierde_muchos_discos(tmp_path, doble):
+    cfg = _cfg(tmp_path, doble)
+    cfg["almacen"]["freno"] = {"tablas": ["candidato"], "desde": 5, "minimo": 0.8}
+    diez = [_c(i, "2026-01") for i in range(10)]
+    datos_io.escribir(cfg, "candidato", diez)
+    for pocos in ([], diez[:7]):
+        with pytest.raises(datos_io.PerdidaDeDatos, match="había 10"):
+            datos_io.escribir(cfg, "candidato", pocos)
+        assert len(datos_io.leer(cfg, "candidato")) == 10
+    datos_io.escribir(cfg, "candidato", diez[:8])
+    datos_io.escribir(cfg, "descartado", diez)
+    datos_io.escribir(cfg, "descartado", [])                          # los descartados sí pueden quedarse en nada
+    datos_io.escribir(cfg, "candidato", diez[:7])                     # 7 de 8: el mínimo se mide contra lo que hay
+    datos_io.escribir(cfg, "candidato", diez[:6])
+    cfg["almacen"]["freno"]["desde"] = 7
+    datos_io.escribir(cfg, "candidato", [])                           # con tan pocos (pruebas, humo) no se mira
+
+
+def test_el_almacen_dice_si_otro_proceso_lo_tiene_cogido(tmp_path):
+    import sqlite3
+    a = almacen.Almacen(str(tmp_path / "n.db"))
+    a.c.execute("PRAGMA busy_timeout=50")
+    a.sincronizar("candidato", [_c(1, "2026-01")])
+    lector = sqlite3.connect(str(tmp_path / "n.db"), isolation_level=None)
+    lector.execute("BEGIN")
+    lector.execute("SELECT count(*) FROM candidato").fetchone()
+    a.sincronizar("candidato", [_c(2, "2026-01")])
+    assert a.checkpoint() is False
+    lector.execute("COMMIT")
+    assert a.checkpoint() is True
+    lector.close()
+    a.cerrar()
+
+
+def test_una_fase_no_empieza_sin_lo_que_lee_ni_acaba_sin_lo_que_escribe(tmp_path):
+    cfg = _cfg(tmp_path)
+    with pytest.raises(almacen.ContratoIncumplido, match="antes"):
+        datos_io.preparar(cfg, "clasificar")
+    datos_io.escribir(cfg, "candidato", [_c(1, "2026-01")])
+    datos_io.preparar(cfg, "clasificar")
+    with pytest.raises(almacen.ContratoIncumplido, match="después"):
+        datos_io.terminar(cfg, "clasificar")
+    datos_io.escribir(cfg, "disco", [_c(1, "2026-01")])
+    datos_io.terminar(cfg, "clasificar")

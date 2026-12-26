@@ -55,6 +55,8 @@ def _pathspec(raiz: str, ref: str, rutas: list[str], solo_carpeta: bool = False)
 def sincronizar(raiz: str, patrones: list[str], base: str = "origin/main") -> dict:
     """En la rama actual (`datos`): deja TODO lo que no es dato generado igual que en `base` (main): ficheros nuevos o
     cambiados se copian y los que main ya no tiene se quitan. Lo generado no se toca. Hace un commit si hay cambios."""
+    if not _git("ls-tree", "--name-only", base, raiz=raiz):          # una base que no existe se leía como «main está vacío»: borraba todo el código y respondía bien
+        return {"ok": False, "error": f"no existe {base}, o está vacía", "traidos": 0, "quitados": 0, "commit": False}
     en_base = [r for r in (_git("ls-tree", "-r", "--name-only", base, raiz=raiz) or "").split("\n") if r]
     aqui = [r for r in (_git("ls-files", raiz=raiz) or "").split("\n") if r]
     propio = lambda r: es_generado(r, patrones) or any(fnmatch.fnmatch(r, p) for p in NO_SINCRONIZAR)
@@ -149,6 +151,9 @@ def main() -> int:
             r = sincronizar(RAIZ, patrones_generados(), base=base)      # N9.81-H: la prueba de humo puede traer el código de la rama que se prueba
         print(sys.argv[1], r)
         return 0 if r["ok"] else 1
+    if len(sys.argv) > 1 and sys.argv[1] not in ("comprobar", "--git"):
+        print(f"No conozco «{sys.argv[1]}»: sincronizar, superponer o comprobar")
+        return 2
     p = problemas_de_datos(ficheros_de_datos())
     print("rama datos: " + ("correcta" if not p else "; ".join(p)))
     return 1 if p else 0

@@ -77,11 +77,10 @@ def test_mapear_ciclos_en_la_jerarquia_no_cuelgan():
 
 def test_regla_sin_palabra_de_genero():
     from scraper.config import cargar_yaml
-    from scraper.mapear import tiene_palabra_de_genero
+    from scraper.clasificar import tiene_palabra_de_genero
     from tests.conftest import RAIZ
-    t = cargar_yaml(f"{RAIZ}/data/taxonomia.yaml")
-    tax, extra = Taxonomia(t), t["reglas"]["palabras_de_genero"]
+    tax = Taxonomia(cargar_yaml(f"{RAIZ}/data/taxonomia.yaml"))
     for nombre in ["Bart Billekens", "Alvin Youngblood Hart", "Abbey Road", "Ain't Wasting Time"]:
-        assert not tiene_palabra_de_genero(nombre, tax, extra), nombre          # → "ninguno" sin LLM
-    for genero in ["A24 OSDM", "noisegaze", "#acousticblues", "zydeco", "Blackened Crust", "deathcore"]:
-        assert tiene_palabra_de_genero(genero, tax, extra), genero              # → se revisa (LLM o sesión)
+        assert not tiene_palabra_de_genero(nombre, tax), nombre          # → "ninguno" sin LLM
+    for genero in ["noisegaze", "#acousticblues", "zydeco", "Blackened Crust", "deathcore"]:
+        assert tiene_palabra_de_genero(genero, tax), genero              # → se revisa (LLM o sesión)

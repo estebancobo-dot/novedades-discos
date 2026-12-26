@@ -299,14 +299,20 @@ def test_al_recibir_term_vacia_y_sale_con_el_codigo_parcial(monkeypatch, sin_alm
     assert salidas == [9] and sin_almacen == ["cache", "checkpoint"] and "vacío las cachés de la fase y paro (código 9)" in salida and "== 1 de 3 vaciados hechos" in salida
 
 
-def test_preparar_copia_pasa_el_almacen_de_la_configuracion(monkeypatch):
-    from scraper import almacen, config
+def test_preparar_copia_pasa_el_almacen_de_la_configuracion_a_sus_trozos(tmp_path, monkeypatch, capsys):
+    from scraper import cache_almacen, config
     vistos = []
-    monkeypatch.setattr(almacen, "checkpoint_fichero", lambda p: vistos.append(p) or True)
-    monkeypatch.setattr(config, "ruta", lambda r: "/raiz/" + r)
-    monkeypatch.setattr(config, "cargar_config", lambda: {"rutas": {"almacen": "de_config.db"}})
-    assert punto_control.preparar_copia({"rutas": {"almacen": "x.db"}}) is True and punto_control.preparar_copia({}) and punto_control.preparar_copia()
-    assert vistos == ["/raiz/x.db", "/raiz/data/novedades.db", "/raiz/de_config.db"]
+    monkeypatch.setattr(cache_almacen, "partir", lambda p, **k: vistos.append((p, k)))
+    monkeypatch.setattr(config, "ruta", lambda r: str(tmp_path / r))
+    monkeypatch.setattr(config, "cargar_config", lambda: {"rutas": {"almacen": "de_config.db"}, "almacen": {"trozos": {"max_mb": 3}}})
+    assert punto_control.preparar_copia({"rutas": {"almacen": "x.db"}}) is False and vistos == []            # no hay fichero
+    for f in ("x.db", "de_config.db"):
+        (tmp_path / f).write_text("")
+    assert punto_control.preparar_copia({"rutas": {"almacen": "x.db"}}) is True and punto_control.preparar_copia() is True
+    assert vistos == [(str(tmp_path / "x.db"), {}), (str(tmp_path / "de_config.db"), {"max_mb": 3})]
+    monkeypatch.undo()
+    (tmp_path / "x.db").write_text("esto no es una base de datos")
+    assert punto_control.preparar_copia({"rutas": {"almacen": str(tmp_path / "x.db")}}) is False and "sin pasar a sus trozos" in capsys.readouterr().out
 
 
 @pytest.fixture

@@ -136,15 +136,6 @@ def test_candidatos_se_recuperan_tras_un_corte_entre_los_renombrados(tmp_path):
     assert os.path.isdir(d) and not os.path.exists(viejo) and not os.path.exists(f"{d}.123.nuevo")
 
 
-def test_migrar_parte_el_fichero_unico_en_trozos(tmp_path):
-    p = str(tmp_path / "candidatos.json")
-    with open(p, "w") as f:
-        json.dump([{"id": "a", "fecha": "2026-01-02"}, {"id": "b", "fecha": "2026-02-02"}, {"id": "c"}], f)
-    assert candidatos_io.migrar(p) and not os.path.exists(p)
-    assert sorted(os.listdir(candidatos_io.carpeta(p))) == ["2026-01.jsonl.gz", "2026-02.jsonl.gz", "sin-fecha.jsonl.gz"]
-    assert not candidatos_io.migrar(p)
-
-
 # ------------------------------------------------------ recoger / Bandcamp
 def test_bandcamp_adelantado_usa_los_mismos_argumentos_que_disco():
     from scraper.lectores import Item

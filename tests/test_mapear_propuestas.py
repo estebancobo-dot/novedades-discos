@@ -13,6 +13,8 @@ MAPEO = {
                 "nota": "automático: género fuera de la taxonomía (Wikidata Q9: dream x → genre)"},
     "madrid": {"etiqueta": "Madrid", "subgenero": "ninguno", "veces": "50",
                "nota": "automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)"},
+    "country music": {"etiqueta": "Country Music", "subgenero": "ninguno", "veces": "81", "tipo": "generica", "familia": "country",       # ya da la familia: no falta
+                      "nota": "automático: género fuera de la taxonomía (Wikidata Q83440: country music → music genre)"},
     "punk": {"etiqueta": "punk", "subgenero": "punk", "veces": "99", "nota": "x"},
 }
 
