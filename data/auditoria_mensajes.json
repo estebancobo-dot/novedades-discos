@@ -1,12 +1,12 @@
 {
  "cuenta": {
   "datos": 157,
-  "fallo": 11,
+  "fallo": 12,
   "navegador": 30,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
-  "pendiente": 53
+  "pendiente": 60
  },
  "peticiones": [
   {
@@ -4230,6 +4230,117 @@
    "detalle": [
     "R58 · discos_de_las_listas: ok (datos)",
     "faltan N9.665"
+   ]
+  },
+  {
+   "id": "Q285",
+   "mensaje": 602,
+   "tambien": [],
+   "pide": "Cuánto queda para cerrar la recogida, y hacer la auditoría de la etapa siguiente en paralelo",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.669"
+   ]
+  },
+  {
+   "id": "Q286",
+   "mensaje": 603,
+   "tambien": [],
+   "pide": "Análisis completo desde cero, sin implementarlo, de la fase siguiente de la pipeline (enriquecer): cada fichero, configuración, infraestructura, CI y procesos",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.669"
+   ]
+  },
+  {
+   "id": "Q287",
+   "mensaje": 605,
+   "tambien": [],
+   "pide": "Auditar a fondo cada fichero de la fase enriquecer, con mejoras y alternativas; la pipeline es confusa, compleja y con muchos puntos de fallo",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.669"
+   ]
+  },
+  {
+   "id": "Q288",
+   "mensaje": 608,
+   "tambien": [],
+   "pide": "Que enriquecer funcione lo mejor posible, no que se simplifique: probar de verdad todas las alternativas (frameworks, librerías, API, copias de datos, lotes, modelos de IA, servicios externos) para cada tipo de fichero",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.669, N9.672"
+   ]
+  },
+  {
+   "id": "Q289",
+   "mensaje": 608,
+   "tambien": [],
+   "pide": "La pipeline general es compleja por tanta pieza hecha a medida: compararla con lo estándar",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.675"
+   ]
+  },
+  {
+   "id": "Q290",
+   "mensaje": 609,
+   "tambien": [],
+   "pide": "Cuando toque la fase de géneros, revisar la taxonomía entera, que se definió a mano, con todo lo que hay hoy en Internet",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.676"
+   ]
+  },
+  {
+   "id": "Q291",
+   "mensaje": 610,
+   "tambien": [],
+   "pide": "Sí, quitar los discos que son otra versión de uno que ya existía (ediciones especiales, sin voz y sesiones de radio); y decir el estado actual",
+   "requisitos": [
+    "R41"
+   ],
+   "nivel": "fallo",
+   "detalle": [
+    "R41 · titulos_de_noticia: aviso"
+   ]
+  },
+  {
+   "id": "Q292",
+   "mensaje": 614,
+   "tambien": [],
+   "pide": "Menos reglas a mano y condiciones sueltas en el código; que sea automático y con un patrón mejor (y cuántos if hay)",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.675"
    ]
   }
  ]
