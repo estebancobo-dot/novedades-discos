@@ -45,9 +45,9 @@
  "resolver_nombres": {
   "cortado_por_plazo": true,
   "hecho": "2026-12-26",
-  "huella": "80f040faa9b361f6da2d659d25d8313b1de7f7f4",
-  "minutos": 30.09,
-  "pendientes": 214,
-  "peticiones": 277
+  "huella": "9f80f1ff631204ea650c32af815e9de75d063252",
+  "minutos": 30.17,
+  "pendientes": 144,
+  "peticiones": 284
  }
 }

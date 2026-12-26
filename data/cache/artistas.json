@@ -469607,6 +469607,57 @@
 "wd_visto": 2
 },
 "37c600e8-4c66-47dd-a81c-a064b7e7ea2f": {
+"discografia": [
+{
+"a": "2026",
+"rg": "ba93ca8e-d27c-4a60-8bd7-3225b1989645",
+"t": "Panarama",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "b5813322-3dd2-40c6-a25c-49b64b99420f",
+"t": "Confines",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "9d50fd3e-5856-4193-842e-de2e88adbfa6",
+"t": "Nice Town",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "ad3b07c1-3914-46b8-9aaf-e08934a1df16",
+"t": "EAT",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "5ba7b481-4a82-4170-8235-7fde77dbe39c",
+"t": "HA Chu",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "1377e104-9122-4f07-b419-a630b9478d5e",
+"t": "Straight to Tape",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "c8edcada-45b8-4dc3-9292-4ee37e411421",
+"t": "Elevator Music, Vol. 1",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "22a149ff-3081-4bb4-884a-aa719e36b467",
+"t": "The Pocket Watch",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
 "fecha_ficha": "2026-12-26",
 "nombre": "Pan Amsterdam",
 "origen": {
@@ -469620,6 +469671,8 @@
 "pais": "US",
 "tipo": "Group"
 },
+"rg_leidos": 19,
+"rg_total": 19,
 "wd_visto": 2
 },
 "37c73e35-c941-4dda-8926-bad545ef639f": {
@@ -740249,14 +740302,42 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-07",
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "Death in Vegas",
 "origen": {
 "ciudad": "London",
+"genero": [
+"psychedelic-rock",
+"shoegaze",
+"garage-rock"
+],
 "inicio": "1994",
-"pais": "GB",
-"tipo": "Group"
+"miembros": [
+{
+"m": "ecf0b9fb-0b94-413c-995e-7ab74c3a07ec",
+"n": "Richard Fearless"
+},
+{
+"m": "c8e5d305-6ad2-4076-94b9-975a15bd614e",
+"n": "Tim Holmes"
+},
+{
+"d": "1994",
+"h": "1997",
+"m": "0cb3184e-c272-48db-a8f8-9d1fd448bab9",
+"n": "Steve Hellier"
 }
+],
+"pais": "GB",
+"tipo": "Group",
+"wikidata": "Q1181292"
+},
+"rg_leidos": 33,
+"rg_total": 33,
+"wd_visto": 2
 },
 "5b3882e6-8fd2-4d7c-9691-da969fae5b4a": {
 "discografia": [
@@ -970223,8 +970304,18 @@
 }
 ],
 "fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Álvaro Díaz",
+"origen": {
+"ciudad": "San Juan",
+"inicio": "1995",
+"pais": "PR",
+"tipo": "Person",
+"wikidata": "Q115016995"
+},
 "rg_leidos": 51,
-"rg_total": 51
+"rg_total": 51,
+"wd_visto": 2
 },
 "759aaef0-2008-4b99-b94e-f6c770afdb38": {
 "discografia": [
@@ -1112878,14 +1112969,32 @@
 "tipo": "EP"
 }
 ],
-"fecha_discografia": "2026-12-07",
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"fuente_discografia": "volcado",
+"fuente_ficha": "volcado",
 "nombre": "James Morrison",
 "origen": {
 "ciudad": "Rugby",
+"colaboraciones": [
+{
+"m": "7e6fc38e-3671-4650-a8bb-3484c5eac375",
+"n": "Helping Haiti"
+}
+],
+"genero": [
+"pop-rock",
+"alternative-rock",
+"indie-rock"
+],
 "inicio": "1984",
 "pais": "GB",
-"tipo": "Person"
-}
+"tipo": "Person",
+"wikidata": "Q316301"
+},
+"rg_leidos": 38,
+"rg_total": 38,
+"wd_visto": 2
 },
 "88ad4c96-34e9-4fab-9e36-62739ad42048": {
 "discografia": [
@@ -1346620,6 +1346729,114 @@
 "wd_visto": 2
 },
 "ab1a3f85-e0ea-470a-af5c-175447ae774c": {
+"discografia": [
+{
+"a": "2026",
+"rg": "cec81633-5419-4f92-b0ac-6e9c508a042f",
+"t": "U",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "e62dd650-9203-46cc-8d9e-9dcc4e12f136",
+"t": "Wallsocket",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "2090feb4-b233-499e-a471-d619b46e9e82",
+"sec": [
+"DJ-mix"
+],
+"t": "I'm Feeling Lucky",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "38c52a32-229f-40a6-b1f6-9981787d1f1a",
+"sec": [
+"Live"
+],
+"t": "underscores @ Lollapalooza 2022",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "520c4c85-5f95-4a05-8329-04ad77127205",
+"sec": [
+"DJ-mix"
+],
+"t": "The Story of S*nny (aka The hip new youth pastor has something to say)",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "b30a0a12-77b7-4a55-877b-0746664b4b39",
+"t": "fishmonger (demos)",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "553b2325-9ad5-4df0-b9df-83b58da95f84",
+"t": "fishmonger (b-sides)",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "59eda79b-6975-490e-873e-12790e4bda01",
+"t": "fishmonger",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "fdb3f68f-d1cf-4c3e-90fb-7ffa7830c7bc",
+"t": "boneyard aka fearmonger",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "9e876419-35d0-4c0f-a749-b2be9257738b",
+"t": "character development!",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "9c382549-4d88-4ce0-8348-b99ec7bb615b",
+"t": "we never got strawberry cake",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "86c2d52d-6646-430b-827f-44a63a32e71d",
+"t": "skin purifying treatment (b-sides)",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "00fe18c1-e6ce-4a33-a193-76f1172cdf99",
+"t": "skin purifying treatment",
+"tipo": "EP"
+},
+{
+"a": "2017",
+"rg": "ae9380ca-d3f8-48bd-9811-c00f36d99ae6",
+"t": "chronology",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "399a2f45-b94f-48d7-a7ee-54a8a4ee88ae",
+"t": "Air Freshener",
+"tipo": "EP"
+},
+{
+"a": "2015",
+"rg": "33a956a1-19f8-43ab-af18-333e72a4ef58",
+"t": "Trust Exercises EP",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
 "fecha_ficha": "2026-12-26",
 "nombre": "underscores",
 "origen": {
@@ -1346644,6 +1346861,8 @@
 "tipo": "Person",
 "wikidata": "Q121745420"
 },
+"rg_leidos": 84,
+"rg_total": 84,
 "wd_visto": 2
 },
 "ab1f460e-9780-4fd3-8d32-5b0b9aa32d60": {
@@ -1427900,7 +1428119,9 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-14",
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-10-18",
+"fuente_discografia": "volcado",
 "nombre": "Sophia Kennedy",
 "origen": {
 "ciudad": "Baltimore",
@@ -1427919,6 +1428140,8 @@
 "tipo": "Person",
 "wikidata": "Q33011715"
 },
+"rg_leidos": 10,
+"rg_total": 10,
 "wd_visto": 2
 },
 "b579694b-6272-4cfa-9d9b-89b5d74e69d2": {
@@ -1615687,9 +1615910,13 @@
 "tipo": "Album"
 }
 ],
-"fecha_discografia": "2026-12-14",
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-11-01",
+"fuente_discografia": "volcado",
 "nombre": "Neon Union",
 "origen": {},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "c5e47fa7-f995-4ab2-bfc6-aa89c4db4570": {
@@ -1658630,8 +1658857,64 @@
 }
 ],
 "fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Adrian Sherwood",
+"origen": {
+"ciudad": "London",
+"inicio": "1958",
+"miembro_de": [
+{
+"m": "9b30a687-a841-4b91-b1d8-a0ba5b6085ea",
+"n": "African Head Charge"
+},
+{
+"m": "91fe60a2-65ce-463e-8d2a-4e322f993e48",
+"n": "Barmy Army"
+},
+{
+"m": "24f59b19-2da7-4927-85a2-615cb7ab8877",
+"n": "Fats Comet"
+},
+{
+"m": "f42e3cd8-3459-4601-a1fd-3d011f1546da",
+"n": "Forehead Bros"
+},
+{
+"m": "58d58b75-f8f5-4e5e-b7e6-9c2180d2e5ed",
+"n": "London Underground"
+},
+{
+"m": "4e35d1f3-0da8-4889-8ee0-2240f7742547",
+"n": "Playgroup"
+},
+{
+"m": "f3ed35c8-6939-4699-a662-c34d62ba148b",
+"n": "Singers & Players"
+},
+{
+"m": "4baf46b6-4222-4860-9f39-01404e586903",
+"n": "Strange Parcels"
+},
+{
+"m": "aa04539d-f6e1-4e9b-bee8-d36a99b56c29",
+"n": "Tackhead"
+},
+{
+"m": "fc4f03ef-cc86-46ee-8d2b-7f500cbf7ccf",
+"n": "The Enemy Within"
+},
+{
+"m": "28383a88-e435-4466-b10a-25bd4f13894d",
+"n": "The Missing Brazilians"
+}
+],
+"pais": "GB",
+"tipo": "Person",
+"wikidata": "Q374206"
+},
 "rg_leidos": 35,
-"rg_total": 35
+"rg_total": 35,
+"wd_visto": 2
 },
 "cbfd164b-3c08-44f3-a1f5-992f4062063c": {
 "discografia": [
@@ -1740004,6 +1740287,21 @@
 "wd_visto": 2
 },
 "d7ebc60e-4554-4ee5-a987-fefae2e744d4": {
+"discografia": [
+{
+"a": "2025",
+"rg": "494d7872-5301-47bb-b72d-62b0630a16b8",
+"t": "Freak Out City",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "ccec9ebe-855a-495f-b815-e4e5c18cea1c",
+"t": "Songs Without Jokes",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
 "fecha_ficha": "2026-12-26",
 "nombre": "Bret McKenzie",
 "origen": {
@@ -1740031,6 +1740329,8 @@
 "tipo": "Person",
 "wikidata": "Q910486"
 },
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "d7f0e7b7-3a87-469b-8517-26b014875053": {
