@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-26 20:58 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T20:58:57+00:00.
+Escrito solo el 2026-12-26 20:59 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T20:58:57+00:00.
 
 ## Cuánto está hecho
 
