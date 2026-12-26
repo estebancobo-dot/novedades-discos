@@ -1,12 +1,82 @@
 {
+ "angelicwarlord": {
+  "con_fecha": 30,
+  "coinciden": 27,
+  "exactitud": 90.0
+ },
+ "burningminds_aor": {
+  "con_fecha": 4,
+  "coinciden": 3,
+  "exactitud": 75.0
+ },
+ "cst": {
+  "con_fecha": 13,
+  "coinciden": 10,
+  "exactitud": 76.9
+ },
+ "escape": {
+  "con_fecha": 2,
+  "coinciden": 2,
+  "exactitud": 100.0
+ },
+ "lineofbestfit": {
+  "con_fecha": 74,
+  "coinciden": 73,
+  "exactitud": 98.6
+ },
+ "loudwire": {
+  "con_fecha": 1603,
+  "coinciden": 1505,
+  "exactitud": 93.9
+ },
  "pauseandplay": {
   "con_fecha": 3054,
-  "coinciden": 2748,
-  "exactitud": 90.0
+  "coinciden": 2836,
+  "exactitud": 92.9
+ },
+ "pitchfork_proximos": {
+  "con_fecha": 28,
+  "coinciden": 27,
+  "exactitud": 96.4
+ },
+ "radar_deezer": {
+  "con_fecha": 3358,
+  "coinciden": 3046,
+  "exactitud": 90.7
+ },
+ "radar_listenbrainz": {
+  "con_fecha": 373,
+  "coinciden": 370,
+  "exactitud": 99.2
+ },
+ "radar_musicbrainz": {
+  "con_fecha": 349,
+  "coinciden": 347,
+  "exactitud": 99.4
+ },
+ "scm_radar": {
+  "con_fecha": 1201,
+  "coinciden": 1130,
+  "exactitud": 94.1
  },
  "silverlining": {
   "con_fecha": 5,
   "coinciden": 0,
   "exactitud": 0.0
+ },
+ "titulares_revistas": {
+  "con_fecha": 989,
+  "coinciden": 988,
+  "exactitud": 99.9
+ },
+ "ucr_lanzamientos": {
+  "con_fecha": 228,
+  "coinciden": 187,
+  "exactitud": 82.0
+ },
+ "wikipedia": {
+  "con_fecha": 2971,
+  "coinciden": 2851,
+  "exactitud": 96.0
  }
 }
