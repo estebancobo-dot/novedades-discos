@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-26T10:30:57+00:00",
+ "fecha": "2026-12-26T19:15:25+00:00",
  "referencias": {
   "metacritic": {
    "nombre": "Metacritic – All New Music by Release Date",
@@ -2574,7 +2574,8 @@
       ""
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "resultado": "en_web"
+     "resultado": "descartado",
+     "motivo": "clasificación: idioma jpn (por los títulos de sus canciones)"
     },
     {
      "artista": "Alika Amara",
@@ -3141,8 +3142,7 @@
       "stainsregrets"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "en_web"
     },
     {
      "artista": "Void Sector Zero",
@@ -3255,8 +3255,7 @@
       "toallgirls"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "en_web"
     },
     {
      "artista": "Özel Türkbaş Orkestrası",
@@ -3797,12 +3796,8 @@
       "christmasasaurusunleashed4"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [
-      "alternative rock",
-      "electropop",
-      "pop rock"
-     ],
-     "resultado": "perdido"
+     "resultado": "descartado",
+     "motivo": "tipo excluido: Compilation"
     },
     {
      "artista": "Häxan",
@@ -3812,8 +3807,8 @@
       "siewcybluznierstwa"
      ],
      "url": "https://api.listenbrainz.org/1/explore/fresh-releases/?release_date=2026-12-26&days=28&past=true&future=false&sort=release_date",
-     "generos": [],
-     "resultado": "sin_genero"
+     "resultado": "descartado",
+     "motivo": "idioma pol"
     },
     {
      "artista": "Acidgvrl",
@@ -3829,10 +3824,10 @@
    ],
    "resumen": {
     "fuera_de_genero": 33,
-    "en_web": 72,
-    "descartado": 53,
-    "sin_genero": 39,
-    "perdido": 2,
+    "en_web": 73,
+    "descartado": 56,
+    "sin_genero": 36,
+    "perdido": 1,
     "no_es_nuevo": 4
    }
   }
