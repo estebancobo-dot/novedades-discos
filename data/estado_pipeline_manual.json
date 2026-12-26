@@ -1736,6 +1736,12 @@
    "cache_nuevos": 1,
    "aviso": "fase no crítica: falló (código 1)",
    "codigo": 1
+  },
+  "informe": {
+   "estado": "en_curso",
+   "inicio": "2026-12-26T10:29:02+00:00",
+   "segundos": 0,
+   "estimado_seg": 4
   }
  },
  "ejecucion": {
