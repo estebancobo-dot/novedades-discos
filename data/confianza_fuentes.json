@@ -30,9 +30,9 @@
   "exactitud": 93.9
  },
  "pauseandplay": {
-  "con_fecha": 3041,
-  "coinciden": 2824,
-  "exactitud": 92.9
+  "con_fecha": 3045,
+  "coinciden": 2827,
+  "exactitud": 92.8
  },
  "pitchfork_proximos": {
   "con_fecha": 28,
@@ -40,18 +40,18 @@
   "exactitud": 96.4
  },
  "radar_deezer": {
-  "con_fecha": 3346,
-  "coinciden": 3035,
+  "con_fecha": 3343,
+  "coinciden": 3033,
   "exactitud": 90.7
  },
  "radar_listenbrainz": {
-  "con_fecha": 373,
-  "coinciden": 370,
+  "con_fecha": 359,
+  "coinciden": 356,
   "exactitud": 99.2
  },
  "radar_musicbrainz": {
-  "con_fecha": 349,
-  "coinciden": 347,
+  "con_fecha": 336,
+  "coinciden": 334,
   "exactitud": 99.4
  },
  "scm_radar": {
