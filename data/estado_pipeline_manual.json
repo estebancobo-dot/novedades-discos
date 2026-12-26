@@ -12,6 +12,12 @@
    "pasadas": 1,
    "desviacion_pct": -98.2,
    "cache_nuevos": 58
+  },
+  "recoger": {
+   "estado": "en_curso",
+   "inicio": "2026-12-26T07:45:55+00:00",
+   "segundos": 0,
+   "estimado_seg": 1541
   }
  },
  "ejecucion": {
