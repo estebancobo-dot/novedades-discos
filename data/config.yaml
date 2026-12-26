@@ -29,7 +29,7 @@ almacen:
   # Antes de guardar: si una fase deja menos de `minimo` (parte de lo que había), se para sin escribir. Antes, una lista vacía borraba todos los meses y el control
   # de cada fase solo miraba que quedara algo. `desde`: con menos registros que esto (pruebas, humo) no se mira.
   freno: {tablas: [candidato, disco], desde: 1000, minimo: 0.8}
-  por_mes: [disco]         # N9.658: además de los candidatos, se guardan en un fichero por mes (data/discos/AAAA-MM.jsonl.gz): caben más años
+  por_mes: [disco]         # N9.658: además de los candidatos, se guardan en un fichero por mes (data/discos/AAAA-MM.jsonl): caben más años
   # true = además se escriben los JSON (data/candidatos/*, data/discos/*, descartados.json) y mandan si cambian por fuera:
   # sirve para comparar las dos vías. Solo se puede poner false cuando TODAS las fases lean del almacén (hoy mapear, artistas, web… leen el JSON).
   doble_escritura: true
@@ -618,8 +618,9 @@ validacion:
   fuentes_min_por_familia: 5
   fuentes_ok_min_pct: 90
   coherencia_fuentes_min_pct: 90
+  wikipedia_acierta_min_pct: 65         # N9.676: 26-dic, 72 % de 477 discos
+  wikipedia_otra_familia_max_pct: 15    # 26-dic, 11 %
   muestra_acierto_min_pct: 65     # 21-dic: decisión del usuario, «lo más laxo y sencillo» (se mide el acierto exacto)
-  acuerdo_wikipedia_min_pct: 85
   resenas_min_pct: 30             # N9.103-3.11: la cifra única: % de los discos PUBLICADOS con al menos una reseña
   resenas_familia_min_pct: 0      # N9.103-3.11: mínimo por familia (0 = solo informa; el plan es 40 cuando suban las reseñas)
   universo_min_pct: 40            # 11-dic (N0.20): álbumes de MusicBrainz de nuestros géneros (≥2 etiquetas) que están en la web o descartados (hoy 46 %)

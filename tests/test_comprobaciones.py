@@ -39,7 +39,10 @@ fte = lambda **k: {"fuentes": {"f1": {**BASE["fuentes"]["f1"], **k}}}
 RES = [{"fuente": "f1", "nombre": "F"}]
 TERMINOS = {"por_defecto": {"revisado": "2026-10-01"}, "dominios": {}}
 SEMANAL = "on: {workflow_dispatch: {}}\njobs: {recoger: {}}\n"
-WIKI = lambda g: {"data/cache/lecturas/wikipedia.json": {"items": [{"artista": "Artista 1", "titulo": "Disco 1", "genero": g}]}}
+def WIKI(g):
+    """MusicBrainz dice «aor» y la propia lista de Wikipedia, `g`: lo que viene de ella no puede darse la razón a sí misma."""
+    ev = [{"fuente": "fuente", "etiqueta": g, "peso": 9, "subgenero": "honky"}, {"fuente": "musicbrainz", "etiqueta": "aor", "peso": 1, "subgenero": "aor"}]
+    return {"data/referencia_wikipedia.json": {"discos": [{"artista": "Artista 1", "titulo": "Disco 1", "genero": g}]}, "discos": [D(evidencia=ev)]}
 CAPTURAS = {f"docs/capturas/{n}.jpg": "x" for n in ("portada-movil", "portada-escritorio", "ficha-movil", "ficha-escritorio", "lo-mejor-movil", "lo-mejor-escritorio",
                                                      "portada-movil-en", "ficha-movil-en")}
 REED = {"reglas": {"reedicion": r"(?i)deluxe"}}
@@ -91,7 +94,7 @@ CASOS = {     # comprobación: (datos buenos, datos malos, estado que debe dar c
     # --- clasificación
     "mapeo_sin_pendientes": ({"mapeo": {"x": {"subgenero": "honky|aor"}}}, {"mapeo": {"x": {"subgenero": "honky|inventado"}}}, "fallo"),
     "coherencia_fuentes": ({}, {"discos": [D(subgeneros=["aor"])]}, "fallo"),
-    "acuerdo_wikipedia": (WIKI("Honky tonk"), WIKI("Pop, AOR"), "fallo"),
+    "acuerdo_wikipedia": (WIKI("Pop, AOR"), WIKI("Honky tonk"), "fallo"),
     "generos_apoyados": ({}, {"discos": [D(subgeneros=[])]}, "aviso"),
     "taxonomia_traducida": ({}, {"tax_datos": {"familias": {"country": {"nombre": "C", "grupos": {}}}}}, "fallo"),
     "taxonomia_util": ({"discos": varios(1) + [D(9, familias=["rock"], subgeneros=["aor"])], "umb": {"taxonomia_min_discos_subgenero": 1, "taxonomia_max_pct_familia": 50}},

@@ -10,7 +10,6 @@ from collections import Counter, defaultdict
 from ..ficheros import escribir
 from ..clasificar import etiquetas_de
 from ..config import ruta
-from ..consolidar import canon
 from ..util import clave_nombre, normalizar
 from .comun import R, _publicados, _subgeneros_actuales, comprobacion, leer_csv, sobre_discos
 
@@ -212,6 +211,43 @@ def muestra_de_referencia(c):
              f"{base['bien']} de {base['revisadas']} discos de {'prueba ciega' if ciega else 'calibración'} exactamente bien"
              + (f" (intervalo 95 %: {round(100 * ic[0], 1)}–{round(100 * ic[1], 1)} %)" if ic else "") + f"; mínimo {minimo} %"
              + nota + (f"; {len(des)} desaparecidos aparte (no cuentan como fallo)" if des else ""), base["errores"])
+
+
+def frente_a_wikipedia(discos: list[dict], ref: list[dict], tax) -> dict | None:
+    """N9.676: el género que ponen personas en las listas de Wikipedia, comparado con el que saldría SIN lo que nos dio la propia Wikipedia (si no, se copia a
+    sí misma: 94 % en lugar de 72 %). Solo los discos cuyo género de Wikipedia está en nuestra lista."""
+    por = {(clave_nombre(d["artista"]), clave_nombre(d["titulo"])): d for d in discos}
+    minimo, maximo, n = float(tax.regla("apoyo_minimo_relativo")), int(tax.regla("max_subgeneros")), Counter()
+    mal = []
+    for x in ref:
+        d = por.get((clave_nombre(x["artista"]), clave_nombre(x["titulo"])))
+        suyas = {x.get("genero") or "", *(t.strip() for t in re.split(r"[,/]", x.get("genero") or ""))}
+        juez = {s for t in suyas for s in tax.alias.get(normalizar(t), ())}
+        if not d or not juez:
+            continue
+        puntos: Counter = Counter()
+        for e in d.get("evidencia") or []:
+            if e.get("subgenero") in tax.sub and not (e["fuente"] == "fuente" and e["etiqueta"] in suyas):
+                puntos[e["subgenero"]] += e["peso"]
+        subs = [s for s, p in puntos.most_common(maximo) if p >= minimo * max(puntos.values())]
+        familias = {tax.sub[s]["familia"] for s in juez} | {tax.genericas[normalizar(t)] for t in suyas if normalizar(t) in tax.genericas}
+        otra = bool(subs) and not familias & {tax.sub[s]["familia"] for s in subs}
+        n.update(discos=1, aciertan=bool(juez & set(subs)), otra_familia=otra)
+        if otra:
+            mal.append(f"{d['artista']} – {d['titulo']}: Wikipedia dice «{x['genero']}» y saldría {', '.join(subs)}")
+    return {**n, "mal": mal} if n["discos"] else None
+
+
+@comprobacion
+def acuerdo_wikipedia(c):
+    """N9.676: ¿acierta el método? Al menos un subgénero de Wikipedia (`wikipedia_acierta_min_pct`) y pocos discos en otra familia (`wikipedia_otra_familia_max_pct`)."""
+    p = ruta(c.rutas.get("referencia_wikipedia", "data/referencia_wikipedia.json"))
+    m = frente_a_wikipedia(c.discos, json.load(open(p, encoding="utf-8")).get("discos") or [], c.tax) if os.path.exists(p) else None
+    if not m:
+        return R("sin_datos")
+    bien, otra = 100 * m["aciertan"] / m["discos"], 100 * m["otra_familia"] / m["discos"]
+    mal = bien < float(c.umb.get("wikipedia_acierta_min_pct", 65)) or otra > float(c.umb.get("wikipedia_otra_familia_max_pct", 15))
+    return R("fallo" if mal else "ok", round(bien, 1), f"% de {m['discos']} discos en que acierta algún género de Wikipedia; en otra familia, {otra:.1f} %", m["mal"])
 
 
 def subgeneros_de_taxonomia(c) -> list[str]:
@@ -482,52 +518,6 @@ def alias_dudosos(c):
     if not revisados_total:
         return R("sin_datos", 0, f"{len(lista)} alias con {len(filas)} discos por revisar (columna `veredicto`)")
     return R("aviso" if malos else "ok", revisados_total, f"{revisados_total} discos de alias dudosos revisados", malos)
-
-
-def _familias_de_texto(c, texto: str) -> set[str]:
-    """Familias que nombra un texto de géneros ("Americana, alt-country, folk rock") según la taxonomía,
-    sus genéricas y la tabla de etiquetas."""
-    fams = set()
-    for trozo in re.split(r"\s*[,;/]\s*", texto or ""):
-        n = normalizar(trozo)
-        subs = set(c.tax.alias.get(n, ()))
-        v = c.mapeo.get(n)
-        if v and v["subgenero"] not in ("pendiente", "ninguno", ""):
-            subs |= set(v["subgenero"].split("|"))
-        for s in subs:
-            if s in c.tax.sub:
-                fams.add(c.tax.sub[s]["familia"])
-        if n in c.tax.genericas:
-            fams.add(c.tax.genericas[n])
-    return fams
-
-
-@comprobacion
-def acuerdo_wikipedia(c):
-    """¿Coincide la familia que damos con el género que pone Wikipedia para ese disco? (Wikipedia también
-    es una de nuestras fuentes, así que no es del todo independiente: sirve para detectar desvíos.)"""
-    p = ruta(os.path.join(c.rutas.get("cache_lecturas", "data/cache/lecturas"), "wikipedia.json"))
-    if not os.path.exists(p):
-        return R("sin_datos")
-    items = json.load(open(p, encoding="utf-8")).get("items", [])
-    por_clave = {(normalizar(d["artista"]), canon(d["titulo"]).replace(" ", "")): d for d in c.discos}
-    total = bien = 0
-    malos = []
-    for it in items:
-        d = por_clave.get((normalizar(it.get("artista")), canon(it.get("titulo")).replace(" ", "")))
-        esperadas = _familias_de_texto(c, it.get("genero"))
-        if not d or not esperadas:
-            continue
-        total += 1
-        if esperadas & set(d.get("familias", [])):
-            bien += 1
-        else:
-            malos.append(f"{d['artista']} – {d['titulo']}: Wikipedia «{it.get('genero')}», aquí {d.get('familias')}")
-    if not total:
-        return R("sin_datos")
-    pct = round(100 * bien / total, 1)
-    minimo = float(c.umb.get("acuerdo_wikipedia_min_pct", 85))
-    return R("ok" if pct >= minimo else "fallo", pct, f"{bien} de {total} discos con la familia que indica Wikipedia; mínimo {minimo} %", malos)
 
 
 def etiquetas_dominantes(discos: list[dict], pct_max: float, minimo: int) -> list[tuple[str, int, float]]:

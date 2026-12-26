@@ -35,7 +35,7 @@ jobs:
             docs
       - name: Comprimir y comprobar que se puede recuperar igual
         run: |
-          python3 -c "import glob, gzip, json; n = sum(sum(1 for _ in gzip.open(f)) for f in glob.glob('data/discos/*.gz')) or len(json.load(open('data/discos.json'))); assert n > 1000, n; print(n, 'discos')"
+          python3 -c "import glob, gzip, json; n = sum(sum(1 for _ in (gzip.open if f.endswith('.gz') else open)(f, 'rb')) for f in glob.glob('data/discos/*.jsonl*')) or len(json.load(open('data/discos.json'))); assert n > 1000, n; print(n, 'discos')"
           tar --zstd -cf "$RUNNER_TEMP/datos.tar.zst" data docs
           mkdir "$RUNNER_TEMP/vuelta" && tar --zstd -xf "$RUNNER_TEMP/datos.tar.zst" -C "$RUNNER_TEMP/vuelta"
           diff -r data "$RUNNER_TEMP/vuelta/data" && diff -r docs "$RUNNER_TEMP/vuelta/docs"
