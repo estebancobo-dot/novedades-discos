@@ -29,3 +29,12 @@ def test_motor_no_instalado_se_salta_con_aviso_sin_fallar():
               ".then(r=>console.log(JSON.stringify({b:!!r.b,aviso:r.aviso})))")
     r = _node(codigo)
     assert r["b"] is False and "webkit" in r["aviso"] and "playwright install webkit" in r["aviso"]
+
+
+def test_en_el_iphone_simulado_se_baja_sin_rueda_de_raton():
+    """El WebKit de móvil no tiene rueda: la medida se rompía al empezar y, al ser informativa, nadie lo veía (26-dic)."""
+    codigo = ("const {bajar}=require('./fluidez_imagenes.cjs');const h=[];"
+              "const p={evaluate:async(f,y)=>h.push(['pagina',y]),mouse:{wheel:async(x,y)=>h.push(['rueda',y])}};"
+              "bajar(p,'webkit',1000).then(()=>bajar(p,'chromium',500)).then(()=>console.log(JSON.stringify(h)))")
+    assert _node(codigo) == [["pagina", 1000], ["rueda", 500]]
+    assert "mouse.wheel(" not in (E2E / "fluidez.cjs").read_text(encoding="utf-8")
