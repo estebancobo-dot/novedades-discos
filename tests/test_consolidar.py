@@ -452,3 +452,16 @@ def test_un_disco_del_que_una_lista_solo_da_el_ano_se_une_al_que_ya_estaba():
     b = {"id": "b", "artista": "Robert Plant", "titulo": "Saving Grace", "fecha": "2025-09-26", "fecha_exacta": False, "fecha_origen": "reseña", "fuentes": [{"id": "r", "rol": "resena"}]}
     (d,), n = unir_duplicados([a, b])
     assert (n, d["fecha"], d["fecha_exacta"], d["fecha_origen"]) == (1, "2025-09-26", False, "reseña")
+
+
+def test_una_lista_que_escribe_titulo_y_artista_al_reves_no_crea_otro_disco():
+    from scraper.consolidar import unir_duplicados
+    bueno = {"artista": "Imperial Triumphant", "titulo": "Goldstar", "fecha": "2025-03-21", "mbid": "m1", "fuentes": [{"id": "wikipedia", "rol": "calendario"}]}
+    lista = {"artista": "Goldstar", "titulo": "Imperial Triumphant", "fecha": "2025-03-13", "fuentes": [{"id": "yearendlists", "rol": "lista_anual"}]}
+    for orden in ([bueno, lista], [lista, bueno]):
+        salida, n = unir_duplicados([dict(d) for d in orden])
+        assert n == 1 and [(d["artista"], d["titulo"], len(d["fuentes"])) for d in salida] == [("Imperial Triumphant", "Goldstar", 2)]
+    otro = {**lista, "fuentes": [{"id": "klof", "rol": "resena"}]}          # si lo trae alguien más, puede ser otro disco de verdad
+    assert len(unir_duplicados([dict(bueno), otro])[0]) == 2
+    homonimo = {**lista, "artista": "Goldstar", "titulo": "Goldstar"}
+    assert len(unir_duplicados([homonimo])[0]) == 1

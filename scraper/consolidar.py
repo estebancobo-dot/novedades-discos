@@ -338,6 +338,24 @@ def _cerca(d: dict, q: dict, dias: int) -> bool:
     return not (fa and fb) or abs((fa - fb).days) <= dias
 
 
+def _unir_escritos_al_reves(discos: list[dict], dias: int) -> tuple[list[dict], int]:
+    """Alguna lista de lo mejor del año escribe «título – artista»: «Goldstar – Imperial Triumphant» salía aparte de «Imperial Triumphant – Goldstar» (26-dic).
+    Solo se une el que nadie más trae (listas, sin MusicBrainz) a otro que tiene los dos nombres cambiados de sitio y una fecha cercana."""
+    clave = lambda d: (clave_nombre(d.get("artista")), clave_nombre(d.get("titulo")))
+    donde = {clave(d): i for i, d in enumerate(discos)}
+    quitar = set()
+    for i, d in enumerate(discos):
+        a, t = clave(d)
+        j = donde.get((t, a))
+        if a == t or j is None or j in quitar or d.get("mbid") or any(f.get("rol") != "lista_anual" for f in d.get("fuentes") or [{}]):
+            continue
+        fa, fb = _dia(d), _dia(discos[j])
+        if fa is None or fb is None or abs((fa - fb).days) <= dias:
+            discos[j] = fusionar(discos[j], d)
+            quitar.add(i)
+    return [d for i, d in enumerate(discos) if i not in quitar], len(quitar)
+
+
 def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
                     dias_identico: int = 200, equivalentes: dict | None = None, dias_subtitulo: int = 60) -> tuple[list[dict], int]:
     """→ (discos sin duplicados, nº de uniones). Con el título idéntico (tras quitar abreviaturas,
@@ -367,6 +385,7 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
         else:
             sin_mbid.append(d)
     lista = list(por_mbid.values()) + sin_mbid
+    lista, al_reves = _unir_escritos_al_reves(lista, dias_identico)
     # 2) mismo artista + título casi igual + fechas cercanas (y que no sean dos MBID distintos)
     por_artista = defaultdict(list)
     for d in lista:     # "Neil Young & The Chrome Hearts" y "Neil Young & Chrome Hearts" son el mismo artista
@@ -393,7 +412,7 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
         salida.extend(quedan)
     salida, mas = _unir_variantes(salida, umbral, dias, dias_identico, dias_subtitulo, equivalentes)
     salida, erratas = _unir_artista_con_errata(salida)
-    return salida, uniones + mas + erratas
+    return salida, uniones + mas + erratas + al_reves
 
 
 def ids_unicos(discos: list[dict]) -> list[dict]:
