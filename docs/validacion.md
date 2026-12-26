@@ -28,12 +28,12 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Cambios bruscos frente a la ejecución anterior
 
-- motivo «fuera de la ventana»: 79 → 6
-- motivo «no es un disco»: 119 → 172
+- fuente «pauseandplay»: 53 → 4251
+- motivo «EP»: 337 → 450
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **resenas_cobertura**: 9604 de 20579 discos publicados tienen reseña = 46.7 % (mínimo 30.0 %); tres o más: 12.5 %; por familia: blues 63.1 %; country 58.9 %; folk 53.2 %; hardrock 52.7 %; indiepop 39.9 %; metal 59.1 %; punkgarage 45.5 %; rock 47.7 %; synthdark 18.4 %; 8423 discos solo de radar = 40.9 % (máximo 40.0 %) — 46.7
+- 🔴 **resenas_cobertura**: 9615 de 20658 discos publicados tienen reseña = 46.5 % (mínimo 30.0 %); tres o más: 12.5 %; por familia: blues 62.7 %; country 58.8 %; folk 53.0 %; hardrock 52.6 %; indiepop 39.7 %; metal 59.1 %; punkgarage 45.4 %; rock 47.6 %; synthdark 18.3 %; 8338 discos solo de radar = 40.4 % (máximo 40.0 %) — 46.5
 - 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados — 7
     - Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)
     - Aja Ireland – Cryptid: clasificación: fuente mixta y ningún subgénero de la taxonom
@@ -83,16 +83,16 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - bandcampdaily: sin_novedades 
     - newwest: sin_novedades 
     - ohboy: sin_novedades 
-- 🟡 **sellos_revisados**: grupos de sellos con nombre parecido y sin revisar — 14
+- 🟡 **sellos_revisados**: grupos de sellos con nombre parecido y sin revisar — 17
     - A-N Records | N&R Recordings
     - Atlantic | Atlantic Records UK
     - Cadiz Entertainment | Cadiz Music
-    - Eclipse Music | Eclipse Records
-    - Epic | Epic Records UK | epic label
+    - Columbia | RECORDS Label / Columbia | RECORDS Label, LLC / Columbia
+    - Community Music | Community Music Group | Community Records
 - 🟡 **perdidos_reportados**: 2 de 3 en la web; 1 con causa apuntada — 2
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
-- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 83 % (aviso 70 %, fallo 90 %) — 83.0
-    - anio: 3.32 MB de 4.00 (83 %)
+- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 83 % (aviso 70 %, fallo 90 %) — 83.4
+    - anio: 3.34 MB de 4.00 (83 %)
     - artistas: 0.80 MB de 1.00 (80 %)
     - buscar: 2.30 MB de 3.00 (77 %)
 - 🟡 **reglas_y_cache_al_dia**: solo el 2.1 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 2.1
@@ -398,21 +398,21 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Acierto de la clasificación (muestra ciega revisada)
 
-227 casos. Acierto del subgénero principal **0.9119** (207 de 227) · F1 jerárquica **0.8756** (hP 0.8561, hR 0.896) · cobertura 0.9912 (acierto sobre los respondidos 0.92).
+227 casos. Acierto del subgénero principal **0.9119** (207 de 227) · F1 jerárquica **0.8739** (hP 0.8569, hR 0.8916) · cobertura 0.9912 (acierto sobre los respondidos 0.92).
 
 | Nivel | Precisión | Recuerdo | F1 |
 |---|---:|---:|---:|
-| subgenero | 0.8252 | 0.8716 | 0.8478 |
-| grupo | 0.8753 | 0.8992 | 0.8871 |
-| familia | 0.8772 | 0.9259 | 0.9009 |
+| subgenero | 0.8283 | 0.8694 | 0.8484 |
+| grupo | 0.8747 | 0.8937 | 0.8841 |
+| familia | 0.8765 | 0.9198 | 0.8976 |
 
 | Familia | Casos | Bien | Acierto |
 |---|---:|---:|---:|
 | blues | 22 | 21 | 0.9545 |
 | country | 39 | 37 | 0.9487 |
 | folk | 27 | 23 | 0.8519 |
-| hardrock | 32 | 30 | 0.9375 |
-| indiepop | 42 | 37 | 0.881 |
+| hardrock | 32 | 29 | 0.9062 |
+| indiepop | 42 | 36 | 0.8571 |
 | metal | 64 | 64 | 1.0 |
 | punkgarage | 35 | 31 | 0.8857 |
 | rock | 41 | 37 | 0.9024 |
