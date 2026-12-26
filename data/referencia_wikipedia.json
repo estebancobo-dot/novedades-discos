@@ -1,5 +1,5 @@
 {
-"fecha": "2026-12-25",
+"fecha": "2026-12-26",
 "discos": [
 {
 "artista": "Edward Skeletrix",
@@ -17726,6 +17726,15 @@
 "artista": "Hamish Hawk",
 "titulo": "Intriguer/Tenderness",
 "articulo": "Intriguer/Tenderness",
+"fecha": "2027-04-02",
+"genero": null,
+"nuestro": false,
+"ep": false
+},
+{
+"artista": "Jisoo",
+"titulo": "Blur",
+"articulo": "Blur (Jisoo album)",
 "fecha": "2027-04-02",
 "genero": null,
 "nuestro": false,

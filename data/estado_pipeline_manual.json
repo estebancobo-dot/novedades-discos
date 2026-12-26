@@ -3294,10 +3294,37 @@
    "cache_nuevos": 1
   },
   "criticas": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-26T00:18:28+00:00",
-   "segundos": 0,
-   "estimado_seg": 26
+   "segundos": 35,
+   "estimado_seg": 26,
+   "fin": "2026-12-26T00:19:06+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 34.6,
+   "servicios": {
+    "en.wikipedia.org": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1331,
+     "hallados": 4,
+     "bytes": 5431285
+    },
+    "query.wikidata.org": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 17764,
+     "hallados": 1,
+     "bytes": 34369038
+    }
+   },
+   "peticiones": 5,
+   "cache_nuevos": 1
   }
  },
  "ejecucion": {
@@ -6232,6 +6259,26 @@
    "304": 0,
    "404_cache": 0,
    "errores": 0
+  },
+  "en.wikipedia.org": {
+   "red": 4,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1331,
+   "hallados": 4,
+   "bytes": 5431285
+  },
+  "query.wikidata.org": {
+   "red": 1,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 17764,
+   "hallados": 1,
+   "bytes": 34369038
   }
  }
 }
