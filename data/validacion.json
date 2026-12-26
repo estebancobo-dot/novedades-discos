@@ -1,12 +1,13 @@
 {
- "fecha": "2026-12-26T19:16:29+00:00",
+ "fecha": "2026-12-26T19:30:11+00:00",
  "capas": {
   "alcance": {
    "ok": 1
   },
   "clasificacion": {
    "ok": 7,
-   "aviso": 2
+   "fallo": 1,
+   "aviso": 1
   },
   "datos": {
    "ok": 12,
@@ -32,9 +33,9 @@
    "ok": 3
   },
   "procesos": {
-   "ok": 17,
+   "ok": 18,
    "sin_comprobar": 2,
-   "aviso": 5
+   "aviso": 4
   },
   "publicacion": {
    "ok": 1
@@ -49,7 +50,7 @@
   "web": {
    "ok": 268,
    "fallo": 3,
-   "sin_comprobar": 1
+   "sin_comprobar": 2
   }
  },
  "requisitos": {
@@ -156,7 +157,7 @@
    "fase_duena": "clasificar"
   },
   "R10": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "clasificacion",
    "texto": "Etiqueta nueva → LLM una sola vez → mapeo_etiquetas.csv",
    "comprobaciones": [
@@ -176,7 +177,7 @@
    "fase_duena": "orquestacion"
   },
   "R13": {
-   "estado": "ok",
+   "estado": "fallo",
    "capa": "clasificacion",
    "texto": "Clasificación correcta",
    "comprobaciones": [
@@ -185,7 +186,8 @@
     "acuerdo_wikipedia"
    ],
    "severidad": "vigila",
-   "fase_duena": "clasificar"
+   "fase_duena": "clasificar",
+   "rojo_seguidas": 1
   },
   "R14": {
    "estado": "ok",
@@ -312,7 +314,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 39
+   "rojo_seguidas": 40
   },
   "R27": {
    "estado": "ok",
@@ -418,7 +420,7 @@
    "fase_duena": "orquestacion"
   },
   "R37": {
-   "estado": "aviso",
+   "estado": "ok",
    "capa": "procesos",
    "texto": "Persistencia, tolerancia a fallos y reanudar. El estado de la carga es verdadero: una parada por tiempo queda como «parcial» (código 75, aviso visible) y una ejecución a medias se ve en la validación",
    "comprobaciones": [
@@ -446,7 +448,7 @@
    ],
    "severidad": "bloquea",
    "fase_duena": "web",
-   "rojo_seguidas": 2
+   "rojo_seguidas": 3
   },
   "R40": {
    "estado": "ok",
@@ -1487,7 +1489,7 @@
    ],
    "severidad": "bloquea",
    "fase_duena": "web",
-   "rojo_seguidas": 2
+   "rojo_seguidas": 3
   },
   "E11": {
    "estado": "ok",
@@ -2028,7 +2030,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "web",
-   "rojo_seguidas": 2
+   "rojo_seguidas": 3
   },
   "N4": {
    "estado": "ok",
@@ -3208,7 +3210,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "consolidar",
-   "rojo_seguidas": 2
+   "rojo_seguidas": 3
   },
   "R50": {
    "estado": "ok",
@@ -3671,6 +3673,16 @@
    "severidad": "vigila",
    "fase_duena": "web"
   },
+  "X315": {
+   "estado": "sin_comprobar",
+   "capa": "web",
+   "texto": "La portada de la ficha sale al momento de nuestra copia y la de 1.200 px del original entra encima, también al ampliarla; con mala conexión no se pide",
+   "comprobaciones": [
+    "web:X315"
+   ],
+   "severidad": "vigila",
+   "fase_duena": "web"
+  },
   "X314": {
    "estado": "ok",
    "capa": "web",
@@ -3686,15 +3698,15 @@
   "familias_presentes": {
    "estado": "ok",
    "valor": {
-    "synthdark": 3643,
-    "metal": 4189,
-    "rock": 4008,
-    "indiepop": 4892,
-    "country": 2748,
-    "hardrock": 2029,
-    "blues": 1486,
-    "folk": 3268,
-    "punkgarage": 2779
+    "synthdark": 2979,
+    "metal": 4051,
+    "rock": 3419,
+    "indiepop": 4247,
+    "country": 2550,
+    "hardrock": 1627,
+    "folk": 2701,
+    "punkgarage": 2197,
+    "blues": 892
    },
    "detalle": "mínimo 20 por familia",
    "ejemplos": []
@@ -3702,7 +3714,7 @@
   "solo_ingles": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "1886 discos sin idioma verificado",
+   "detalle": "1910 discos sin idioma verificado",
    "ejemplos": []
   },
   "sin_ep": {
@@ -3739,19 +3751,19 @@
   },
   "titulos_de_noticia": {
    "estado": "aviso",
-   "valor": 259,
+   "valor": 256,
    "detalle": "no son discos o repiten identificador: siguen en los datos y la web ya los deja fuera (los quitará la próxima clasificación)",
    "ejemplos": [
-    "Pale Jay – Low End Love Songs (Instrumentals)",
     "GUILD MERCHANT – キャップストーン",
     "undersaken – 試合終了",
     "crying chiyo – (=ዋωዋ=)",
     "Botanique le système – 勝利",
     "Macroblank – 栄光の探求 lp",
-    "If I Were You – Wither//Without (Instrumental)",
     "Brad Marino – On The Brink: Rarities, Remixes & Unreleased",
     "Color Green – God In A $ / Hazel Eyes",
-    "Drive-By Truckers – The Complete Dirty South"
+    "Drive-By Truckers – The Complete Dirty South",
+    "Explosions in the Sky – American Primeval (Soundtrack from the Netflix Series)",
+    "Macroblank – ヒーロー v2"
    ]
   },
   "sin_reediciones": {
@@ -3763,29 +3775,29 @@
   "ventana_y_meses": {
    "estado": "ok",
    "valor": {
-    "2025-01": 788,
-    "2025-02": 842,
-    "2025-03": 1011,
-    "2025-04": 976,
-    "2025-05": 1084,
-    "2025-06": 930,
+    "2025-01": 790,
+    "2025-02": 845,
+    "2025-03": 1012,
+    "2025-04": 977,
+    "2025-05": 1086,
+    "2025-06": 932,
     "2025-07": 740,
-    "2025-08": 938,
-    "2025-09": 1018,
-    "2025-10": 1246,
-    "2025-11": 914,
+    "2025-08": 939,
+    "2025-09": 1020,
+    "2025-10": 1247,
+    "2025-11": 916,
     "2025-12": 504,
-    "2026-01": 797,
+    "2026-01": 799,
     "2026-02": 838,
     "2026-03": 923,
-    "2026-04": 927,
-    "2026-05": 1036,
-    "2026-06": 883,
-    "2026-07": 728,
+    "2026-04": 928,
+    "2026-05": 1037,
+    "2026-06": 884,
+    "2026-07": 731,
     "2026-08": 823,
-    "2026-09": 939,
+    "2026-09": 940,
     "2026-10": 1203,
-    "2026-11": 784,
+    "2026-11": 786,
     "2026-12": 400,
     "2027-01": 118,
     "2027-02": 125,
@@ -3804,27 +3816,24 @@
   },
   "varios_subgeneros": {
    "estado": "ok",
-   "valor": 9176,
-   "detalle": "discos con dos o más subgéneros: 42.5 % (mínimo 10.0 %)",
+   "valor": 8057,
+   "detalle": "discos con dos o más subgéneros: 37.3 % (mínimo 10.0 %)",
    "ejemplos": []
   },
   "mapeo_sin_pendientes": {
-   "estado": "aviso",
+   "estado": "ok",
    "valor": {
-    "pendientes": 13,
-    "en_discos_sin_subgenero": 2,
+    "pendientes": 0,
+    "en_discos_sin_subgenero": 0,
     "ids_invalidos": 0
    },
    "detalle": "etiquetas pendientes que dejan discos sin subgénero; ids que no existen",
-   "ejemplos": [
-    "1950's style R&B",
-    "lo-fi music"
-   ]
+   "ejemplos": []
   },
   "coherencia_fuentes": {
    "estado": "ok",
-   "valor": 90.4,
-   "detalle": "3977 de 4398; mínimo 90.0 %",
+   "valor": 90.2,
+   "detalle": "3910 de 4333; mínimo 90.0 %",
    "ejemplos": [
     "Worlds Beyond – Rhapsody of Life: fuente de rock, subgéneros ['symphonic-metal']",
     "The John Irvine Band – Here Come The Robots!: fuente de rock, subgéneros ['prog-rock']",
@@ -3843,33 +3852,33 @@
    "valor": 65.2,
    "detalle": "180 de 276 discos de prueba ciega exactamente bien (intervalo 95 %: 59.4–70.6 %); mínimo 65.0 %; muestra ciega: 276 revisadas y 39 por revisar; 15 desaparecidos aparte (no cuentan como fallo)",
    "ejemplos": [
-    "Puddle of Mudd – Kiss the Machine: sobra alternative-metal",
+    "Puddle of Mudd – Kiss the Machine: le falta modern-hard-rock",
     "Feeder – Comfort in Sound Live: sobra modern-hard-rock",
     "Andy Hedges – The Westerner: le falta americana",
     "Saint Agnes – Your God Fearing Days are About to Begin: le falta blues-rock; sobra traditional-country",
     "Will Hoge – Sweet Misery: le falta alt-country|southern-rock; falta la familia country|hardrock",
+    "DeWolff – Fuego!: le falta southern-rock; falta la familia blues|hardrock|rock",
     "38 Special – Milestone: le falta southern-rock",
     "The Lemon Twigs – Written by Ronnie D’Addario: sobra glam-sleaze",
-    "The Darkness – One Way Ticket to Birmingham: Live at the NEC 2006: sobra heavy-metal",
-    "David Allan Coe – A Million Reasons: sobra alt-country|americana|singer-songwriter",
+    "David Allan Coe – A Million Reasons: sobra alt-country|americana",
     "Ruby Dice – Take Me Back: le falta americana|outlaw-country|singer-songwriter; falta la familia country|folk"
    ]
   },
   "acuerdo_wikipedia": {
-   "estado": "ok",
-   "valor": 71.9,
-   "detalle": "% de 477 discos en que acierta algún género de Wikipedia; en otra familia, 10.9 %",
+   "estado": "fallo",
+   "valor": 63.9,
+   "detalle": "% de 479 discos en que acierta algún género de Wikipedia. Por géneros grandes, de 714: justo los mismos, 54 %; de los 532 nuestros, en otro 13.3 %, alguno de más 21 %, alguno de menos 17 %; de los 182 que no son de ninguno, le ponemos uno al 29 %",
    "ejemplos": [
+    "Parchman Prison Prayer – Another Mississippi Sunday Morning: Wikipedia dice «Gospel, blues» y saldría contemporary-folk",
+    "FKA twigs – Eusexua: Wikipedia dice «Avant-pop, techno» y saldría experimental-rock",
+    "Kathryn Mohr – Waiting Room: Wikipedia dice «Ambient pop» y saldría experimental-rock",
     "Matt Berry – Heard Noises: Wikipedia dice «Psychedelic rock, psychedelic pop» y saldría contemporary-folk, americana",
+    "L.S. Dunes – Violet: Wikipedia dice «Post-hardcore» y saldría indiepop, rock",
     "Lilly Hiatt – Forever: Wikipedia dice «Alternative rock» y saldría americana",
-    "Mereba – The Breeze Grew a Fire: Wikipedia dice «Soul, folk-pop» y saldría soul-blues",
-    "Bob Mould – Here We Go Crazy: Wikipedia dice «Power pop» y saldría alternative-rock",
-    "Charley Crockett – Lonesome Drifter: Wikipedia dice «Country blues» y saldría americana",
-    "Psyclon Nine – And Then Oblivion: Wikipedia dice «Industrial metal» y saldría ebm",
-    "Sleigh Bells – Bunky Becky Birthday Boy: Wikipedia dice «Pop-punk, pop metal» y saldría indie-pop, indie-rock",
-    "Bon Iver – Sable, Fable: Wikipedia dice «R&B, soft rock, pop» y saldría contemporary-folk, indie-folk",
-    "Prima Queen – The Prize: Wikipedia dice «Indie pop» y saldría indie-folk",
-    "Cwfen – Sorrows: Wikipedia dice «Post-punk» y saldría doom-metal"
+    "Mike – Showbiz!: Wikipedia dice «Hip-hop» y saldría indiepop",
+    "Sharon Van Etten & The Attachment Theory – Sharon Van Etten & The Attachment Theory: Wikipedia dice «Rock» y saldría contemporary-folk, singer-songwriter",
+    "bdrmm – Microtonic: Wikipedia dice «Electronic» y saldría indie-rock, shoegaze",
+    "Split Dogs – Here To Destroy: Wikipedia dice «Rock» y saldría punk"
    ]
   },
   "muestra_ciega_cobertura": {
@@ -3887,7 +3896,7 @@
   "acierto_jerarquico": {
    "estado": "ok",
    "valor": 227,
-   "detalle": "227 casos: acierto del principal 0.9119 (intervalo 95 %: 0.868–0.942), F1 jerárquica 0.8743, cobertura 0.9912; sin segunda pasada",
+   "detalle": "227 casos: acierto del principal 0.9075 (intervalo 95 %: 0.863–0.939), F1 jerárquica 0.8751, cobertura 0.9824; sin segunda pasada",
    "ejemplos": []
   },
   "alias_dudosos": {
@@ -3906,9 +3915,9 @@
   "generos_apoyados": {
    "estado": "aviso",
    "valor": 0,
-   "detalle": "etiquetas que sostienen solas demasiados discos; 8.3 % sin subgénero",
+   "detalle": "etiquetas que sostienen solas demasiados discos; 8.8 % sin subgénero",
    "ejemplos": [
-    "8.3 % de los discos sin subgénero (tope 8 %)"
+    "8.8 % de los discos sin subgénero (tope 8 %)"
    ]
   },
   "taxonomia_traducida": {
@@ -4039,7 +4048,7 @@
      0
     ],
     "klof": [
-     30,
+     31,
      9
     ],
     "glide": [
@@ -4119,7 +4128,7 @@
      3
     ],
     "quietus": [
-     42,
+     43,
      0
     ],
     "sideline": [
@@ -4167,15 +4176,15 @@
      37
     ],
     "radar_musicbrainz": [
-     1672,
+     1674,
      7
     ],
     "titulares_revistas": [
-     128,
+     130,
      38
     ],
     "radar_listenbrainz": [
-     1776,
+     1778,
      77
     ],
     "radar_deezer": [
@@ -4377,7 +4386,7 @@
   "discos_de_las_listas": {
    "estado": "ok",
    "valor": 41,
-   "detalle": "de 3673 discos de las listas, 3203 están en la web, 429 apartados por una regla (idioma: 139, no es nuevo: 99, ep: 95, fuera de la ventana: 38, tipo excluido: 32, no es un disco: 18) y 41 faltan (1.1 %, tope 5 %)",
+   "detalle": "de 3673 discos de las listas, 3225 están en la web, 407 apartados por una regla (idioma: 116, no es nuevo: 99, ep: 96, fuera de la ventana: 38, tipo excluido: 32, no es un disco: 18) y 41 faltan (1.1 %, tope 5 %)",
    "ejemplos": [
     "2025 · Jesse Lovelock and the Velvet Voices – Self-Titled: sin rastro",
     "2025 · Classic Rock – Best Of 2025 Edition: sin fecha conocida",
@@ -4420,23 +4429,23 @@
   "modelo_de_datos": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "datos que no cumplen data/modelo.yaml, de 21601 discos y 16403 artistas; sin unir a su artista 1436; unidos a un artista sin ficha todavía 31",
+   "detalle": "datos que no cumplen data/modelo.yaml, de 21629 discos y 16403 artistas; sin unir a su artista 1442; unidos a un artista sin ficha todavía 48",
    "ejemplos": [
+    "baianasystem-o-mundo-da-voltas",
+    "joao-selva-onda",
     "jackdaw-ghost-in-the-big-house",
+    "laurie-torres-apres-coup",
+    "neton-vega-mi-vida-mi-muerte",
     "yets-pinup-girl",
+    "jordana-physical-attraction",
     "tony-holiday-keep-your-head-up",
-    "daphnes-flight-favourable-light",
-    "coffin-break-revival",
-    "warfare-lemmy-sessions",
-    "john-jenkins-restless-hearts",
-    "david-rodriguez-harboring-pearls",
-    "joe-meek-curious-mind",
-    "jonathan-and-abigail-peyton-how-weve-come-so-far"
+    "barbara-hannigan-katia-and-marielle-labeque-david-chalmin-electric-fields",
+    "daphnes-flight-favourable-light"
    ]
   },
   "sellos_revisados": {
    "estado": "aviso",
-   "valor": 19,
+   "valor": 20,
    "detalle": "grupos de sellos con nombre parecido y sin revisar",
    "ejemplos": [
     "A-N Records | N&R Recordings",
@@ -4463,11 +4472,11 @@
     "portada": 96.8,
     "fecha_exacta": 95.8,
     "sello": 90.5,
-    "pistas": 95.7,
-    "subgenero": 88.8,
+    "pistas": 95.8,
+    "subgenero": 81.7,
     "enlace_escucha": 92.8
    },
-   "detalle": "21269 discos ya publicados",
+   "detalle": "21297 discos ya publicados",
    "ejemplos": []
   },
   "cobertura_portadas": {
@@ -4478,7 +4487,7 @@
   },
   "enlace_directo": {
    "estado": "ok",
-   "valor": "tidal 34.4 % · spotify 38.6 % · apple 45.3 %",
+   "valor": "tidal 34.3 % · spotify 38.6 % · apple 45.3 %",
    "detalle": "enlace directo por servicio",
    "ejemplos": []
   },
@@ -4491,11 +4500,11 @@
   "pruebas_por_fuente": {
    "estado": "ok",
    "valor": {
-    "media": 12780,
-    "alta": 6538,
-    "baja": 2283
+    "media": 12801,
+    "alta": 6540,
+    "baja": 2288
    },
-   "detalle": "21601 de 21601 discos con fuente; confianza en la fecha: 6538 alta, 12780 media, 2283 baja; 16 fuentes medidas",
+   "detalle": "21629 de 21629 discos con fuente; confianza en la fecha: 6540 alta, 12801 media, 2288 baja; 16 fuentes medidas",
    "ejemplos": []
   },
   "duplicados": {
@@ -4520,7 +4529,7 @@
   "resenas_enlazan_a_su_disco": {
    "estado": "ok",
    "valor": 99.92,
-   "detalle": "21630 de 21648 direcciones de reseña nombran a su disco (144 webs)",
+   "detalle": "21640 de 21658 direcciones de reseña nombran a su disco (144 webs)",
    "ejemplos": [
     "Tate McRae – So Close to What: https://www.telegraph.co.uk/music/news/sam-fender-people-watching-album-of-the-week/",
     "Dream Theater – Parasomnia: https://www.allmusic.com/album/view-from-the-top-of-the-world-mw0004399106",
@@ -4537,13 +4546,13 @@
   "resenas_cobertura": {
    "estado": "fallo",
    "valor": 45.7,
-   "detalle": "9730 de 21269 discos publicados tienen reseña = 45.7 % (mínimo 30.0 %); tres o más: 11.9 %; por familia: blues 60.4 %; country 57.6 %; folk 51.8 %; hardrock 51.2 %; indiepop 38.7 %; metal 58.8 %; punkgarage 45.3 %; rock 47.1 %; synthdark 18.4 %; 8858 discos solo de radar = 41.6 % (máximo 40.0 %)",
+   "detalle": "9737 de 21297 discos publicados tienen reseña = 45.7 % (mínimo 30.0 %); tres o más: 11.9 %; por familia: blues 76.7 %; country 57.5 %; folk 53.9 %; hardrock 51.8 %; indiepop 39.4 %; metal 59.4 %; punkgarage 44.9 %; rock 47.4 %; synthdark 17.6 %; 8865 discos solo de radar = 41.6 % (máximo 40.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
    "estado": "ok",
    "valor": 69.4,
-   "detalle": "16730 de 24111 reseñas con frase; 106 empiezan a medias",
+   "detalle": "16736 de 24124 reseñas con frase; 106 empiezan a medias",
    "ejemplos": [
     "None: primarily known for his involvement with à;Grumh…-has been q",
     "None: the band and the man – are one of the legendary names for my",
@@ -4560,7 +4569,7 @@
   "canciones": {
    "estado": "ok",
    "valor": 78.0,
-   "detalle": "16852 de 21601 fichas con lista de canciones",
+   "detalle": "16878 de 21629 fichas con lista de canciones",
    "ejemplos": []
   },
   "popularidad_discos": {
@@ -4570,234 +4579,231 @@
    "ejemplos": []
   },
   "resenas_por_mes": {
-   "estado": "fallo",
+   "estado": "ok",
    "valor": {
     "blues": {
-     "2025-01": 59.6,
-     "2025-02": 70.7,
-     "2025-03": 60.3,
-     "2025-04": 65.8,
-     "2025-05": 59.3,
-     "2025-06": 62.2,
-     "2025-07": 51.7,
-     "2025-08": 62.8,
-     "2025-09": 55.9,
-     "2025-10": 62.0,
-     "2025-11": 57.6,
-     "2025-12": 56.0,
-     "2026-01": 63.6,
-     "2026-02": 63.2,
-     "2026-03": 57.8,
-     "2026-04": 50.8,
-     "2026-05": 72.0,
-     "2026-06": 59.7,
-     "2026-07": 56.5,
-     "2026-08": 65.5,
-     "2026-09": 62.9,
-     "2026-10": 56.8
+     "2025-01": 67.6,
+     "2025-02": 73.2,
+     "2025-03": 68.4,
+     "2025-04": 84.4,
+     "2025-05": 65.5,
+     "2025-06": 80.4,
+     "2025-07": 67.7,
+     "2025-08": 84.1,
+     "2025-09": 72.7,
+     "2025-10": 77.6,
+     "2025-11": 75.6,
+     "2026-01": 84.2,
+     "2026-02": 85.7,
+     "2026-03": 67.4,
+     "2026-04": 83.9,
+     "2026-05": 84.6,
+     "2026-06": 69.4,
+     "2026-07": 77.8,
+     "2026-08": 88.6,
+     "2026-09": 75.0,
+     "2026-10": 81.6
     },
     "country": {
-     "2025-01": 63.1,
-     "2025-02": 64.5,
-     "2025-03": 64.1,
-     "2025-04": 62.4,
-     "2025-05": 60.0,
-     "2025-06": 59.7,
-     "2025-07": 59.5,
-     "2025-08": 59.7,
-     "2025-09": 61.0,
-     "2025-10": 61.7,
-     "2025-11": 67.0,
-     "2025-12": 28.2,
-     "2026-01": 53.2,
-     "2026-02": 46.5,
-     "2026-03": 55.5,
-     "2026-04": 53.0,
-     "2026-05": 54.4,
-     "2026-06": 54.1,
-     "2026-07": 53.3,
-     "2026-08": 50.7,
-     "2026-09": 64.2,
-     "2026-10": 58.7
+     "2025-01": 63.6,
+     "2025-02": 64.0,
+     "2025-03": 60.4,
+     "2025-04": 62.0,
+     "2025-05": 61.0,
+     "2025-06": 58.8,
+     "2025-07": 61.4,
+     "2025-08": 58.4,
+     "2025-09": 60.5,
+     "2025-10": 61.4,
+     "2025-11": 69.0,
+     "2025-12": 28.9,
+     "2026-01": 53.3,
+     "2026-02": 47.3,
+     "2026-03": 54.8,
+     "2026-04": 53.3,
+     "2026-05": 54.2,
+     "2026-06": 53.7,
+     "2026-07": 53.6,
+     "2026-08": 51.1,
+     "2026-09": 63.6,
+     "2026-10": 60.5
     },
     "folk": {
-     "2025-01": 53.8,
-     "2025-02": 62.6,
-     "2025-03": 46.4,
-     "2025-04": 57.4,
-     "2025-05": 53.1,
-     "2025-06": 49.7,
-     "2025-07": 50.0,
-     "2025-08": 60.3,
-     "2025-09": 65.8,
-     "2025-10": 49.5,
-     "2025-11": 46.0,
-     "2025-12": 38.2,
-     "2026-01": 41.0,
-     "2026-02": 45.3,
-     "2026-03": 56.1,
-     "2026-04": 41.8,
-     "2026-05": 55.8,
-     "2026-06": 50.0,
-     "2026-07": 48.5,
-     "2026-08": 54.2,
-     "2026-09": 60.3,
-     "2026-10": 49.5
+     "2025-01": 60.5,
+     "2025-02": 64.8,
+     "2025-03": 49.2,
+     "2025-04": 61.1,
+     "2025-05": 58.2,
+     "2025-06": 51.2,
+     "2025-07": 54.5,
+     "2025-08": 61.3,
+     "2025-09": 66.9,
+     "2025-10": 51.2,
+     "2025-11": 45.5,
+     "2025-12": 46.2,
+     "2026-01": 43.5,
+     "2026-02": 46.2,
+     "2026-03": 56.0,
+     "2026-04": 42.2,
+     "2026-05": 54.8,
+     "2026-06": 49.6,
+     "2026-07": 52.4,
+     "2026-08": 55.9,
+     "2026-09": 63.8,
+     "2026-10": 52.8
     },
     "hardrock": {
-     "2025-01": 52.1,
-     "2025-02": 55.2,
-     "2025-03": 60.0,
-     "2025-04": 52.7,
-     "2025-05": 54.5,
-     "2025-06": 43.8,
-     "2025-07": 56.2,
-     "2025-08": 50.8,
-     "2025-09": 60.2,
-     "2025-10": 49.0,
-     "2025-11": 47.1,
-     "2025-12": 36.7,
-     "2026-01": 54.7,
-     "2026-02": 42.1,
-     "2026-03": 72.1,
-     "2026-04": 53.5,
-     "2026-05": 68.4,
-     "2026-06": 72.9,
-     "2026-07": 53.4,
-     "2026-08": 31.5,
-     "2026-09": 48.3,
-     "2026-10": 41.3
+     "2025-01": 57.1,
+     "2025-02": 51.8,
+     "2025-03": 63.2,
+     "2025-04": 56.8,
+     "2025-05": 55.6,
+     "2025-06": 43.7,
+     "2025-07": 59.6,
+     "2025-08": 51.1,
+     "2025-09": 60.3,
+     "2025-10": 50.0,
+     "2025-11": 54.4,
+     "2025-12": 33.3,
+     "2026-01": 54.0,
+     "2026-02": 44.3,
+     "2026-03": 71.4,
+     "2026-04": 49.3,
+     "2026-05": 74.3,
+     "2026-06": 79.2,
+     "2026-07": 49.0,
+     "2026-08": 28.2,
+     "2026-09": 46.1,
+     "2026-10": 41.5
     },
     "indiepop": {
-     "2025-01": 34.4,
-     "2025-02": 43.5,
-     "2025-03": 39.7,
+     "2025-01": 33.6,
+     "2025-02": 45.6,
+     "2025-03": 41.6,
      "2025-04": 47.6,
-     "2025-05": 46.9,
-     "2025-06": 37.6,
-     "2025-07": 44.2,
-     "2025-08": 36.4,
-     "2025-09": 41.3,
-     "2025-10": 36.3,
-     "2025-11": 36.1,
-     "2025-12": 19.8,
-     "2026-01": 36.2,
-     "2026-02": 38.5,
-     "2026-03": 43.1,
-     "2026-04": 31.6,
-     "2026-05": 41.4,
-     "2026-06": 41.4,
-     "2026-07": 43.0,
-     "2026-08": 40.2,
-     "2026-09": 39.6,
-     "2026-10": 33.8
+     "2025-05": 47.8,
+     "2025-06": 36.7,
+     "2025-07": 45.9,
+     "2025-08": 39.0,
+     "2025-09": 42.4,
+     "2025-10": 35.1,
+     "2025-11": 38.9,
+     "2025-12": 22.4,
+     "2026-01": 35.9,
+     "2026-02": 40.3,
+     "2026-03": 42.2,
+     "2026-04": 30.1,
+     "2026-05": 41.3,
+     "2026-06": 42.9,
+     "2026-07": 43.6,
+     "2026-08": 39.3,
+     "2026-09": 39.8,
+     "2026-10": 34.3
     },
     "metal": {
-     "2025-01": 62.6,
-     "2025-02": 61.8,
-     "2025-03": 58.8,
-     "2025-04": 58.6,
+     "2025-01": 62.5,
+     "2025-02": 63.2,
+     "2025-03": 59.1,
+     "2025-04": 59.3,
      "2025-05": 58.5,
-     "2025-06": 56.7,
-     "2025-07": 60.0,
-     "2025-08": 61.6,
-     "2025-09": 55.9,
-     "2025-10": 58.5,
-     "2025-11": 58.8,
-     "2025-12": 33.3,
-     "2026-01": 59.9,
-     "2026-02": 59.6,
-     "2026-03": 62.5,
+     "2025-06": 57.9,
+     "2025-07": 61.2,
+     "2025-08": 63.5,
+     "2025-09": 56.0,
+     "2025-10": 59.6,
+     "2025-11": 60.4,
+     "2025-12": 33.7,
+     "2026-01": 60.1,
+     "2026-02": 59.3,
+     "2026-03": 63.5,
      "2026-04": 56.0,
-     "2026-05": 57.7,
-     "2026-06": 59.2,
-     "2026-07": 59.1,
-     "2026-08": 60.7,
-     "2026-09": 60.5,
-     "2026-10": 59.2
+     "2026-05": 57.6,
+     "2026-06": 59.5,
+     "2026-07": 59.6,
+     "2026-08": 62.5,
+     "2026-09": 59.8,
+     "2026-10": 59.8
     },
     "punkgarage": {
-     "2025-01": 51.4,
-     "2025-02": 54.2,
-     "2025-03": 45.0,
-     "2025-04": 44.8,
-     "2025-05": 45.7,
-     "2025-06": 39.0,
-     "2025-07": 38.5,
-     "2025-08": 46.7,
-     "2025-09": 43.5,
-     "2025-10": 39.2,
-     "2025-11": 39.3,
-     "2025-12": 28.0,
-     "2026-01": 39.6,
-     "2026-02": 48.1,
-     "2026-03": 53.2,
-     "2026-04": 50.5,
-     "2026-05": 48.1,
-     "2026-06": 49.5,
-     "2026-07": 54.8,
-     "2026-08": 51.5,
-     "2026-09": 47.0,
-     "2026-10": 42.8
+     "2025-01": 52.4,
+     "2025-02": 50.6,
+     "2025-03": 39.8,
+     "2025-04": 46.5,
+     "2025-05": 46.8,
+     "2025-06": 39.4,
+     "2025-07": 36.2,
+     "2025-08": 48.2,
+     "2025-09": 43.0,
+     "2025-10": 36.3,
+     "2025-11": 38.7,
+     "2025-12": 32.4,
+     "2026-01": 43.2,
+     "2026-02": 47.8,
+     "2026-03": 50.0,
+     "2026-04": 54.2,
+     "2026-05": 48.5,
+     "2026-06": 48.9,
+     "2026-07": 54.2,
+     "2026-08": 54.7,
+     "2026-09": 44.0,
+     "2026-10": 41.2
     },
     "rock": {
-     "2025-01": 38.8,
-     "2025-02": 47.7,
-     "2025-03": 50.3,
-     "2025-04": 56.0,
-     "2025-05": 46.7,
-     "2025-06": 50.3,
-     "2025-07": 48.8,
-     "2025-08": 51.9,
-     "2025-09": 47.3,
-     "2025-10": 46.8,
-     "2025-11": 40.4,
-     "2025-12": 33.0,
-     "2026-01": 46.0,
-     "2026-02": 42.5,
-     "2026-03": 44.5,
-     "2026-04": 40.2,
-     "2026-05": 50.0,
-     "2026-06": 52.9,
-     "2026-07": 48.6,
-     "2026-08": 52.2,
-     "2026-09": 59.8,
-     "2026-10": 53.0
+     "2025-01": 39.8,
+     "2025-02": 49.2,
+     "2025-03": 50.9,
+     "2025-04": 56.7,
+     "2025-05": 47.6,
+     "2025-06": 46.9,
+     "2025-07": 49.5,
+     "2025-08": 48.1,
+     "2025-09": 50.6,
+     "2025-10": 46.1,
+     "2025-11": 39.4,
+     "2025-12": 36.5,
+     "2026-01": 44.8,
+     "2026-02": 45.1,
+     "2026-03": 43.4,
+     "2026-04": 38.8,
+     "2026-05": 48.1,
+     "2026-06": 52.7,
+     "2026-07": 49.6,
+     "2026-08": 57.3,
+     "2026-09": 60.3,
+     "2026-10": 53.6
     },
     "synthdark": {
-     "2025-01": 10.6,
+     "2025-01": 8.1,
      "2025-02": 15.0,
      "2025-03": 17.4,
-     "2025-04": 20.1,
-     "2025-05": 15.2,
-     "2025-06": 17.5,
-     "2025-07": 18.9,
-     "2025-08": 12.7,
-     "2025-09": 24.7,
-     "2025-10": 21.1,
-     "2025-11": 14.5,
-     "2025-12": 21.5,
-     "2026-01": 13.0,
-     "2026-02": 18.7,
-     "2026-03": 23.4,
-     "2026-04": 26.7,
-     "2026-05": 22.6,
-     "2026-06": 22.7,
-     "2026-07": 14.7,
-     "2026-08": 15.7,
-     "2026-09": 27.6,
-     "2026-10": 20.6
+     "2025-04": 19.1,
+     "2025-05": 13.2,
+     "2025-06": 15.8,
+     "2025-07": 17.1,
+     "2025-08": 15.1,
+     "2025-09": 24.8,
+     "2025-10": 19.4,
+     "2025-11": 12.9,
+     "2025-12": 20.9,
+     "2026-01": 12.7,
+     "2026-02": 20.6,
+     "2026-03": 24.1,
+     "2026-04": 26.4,
+     "2026-05": 21.5,
+     "2026-06": 22.6,
+     "2026-07": 12.8,
+     "2026-08": 13.8,
+     "2026-09": 24.2,
+     "2026-10": 18.6
     }
    },
    "detalle": "% de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media",
-   "ejemplos": [
-    "country 2025-12: 28.2 % (media de la familia 57 %)"
-   ]
+   "ejemplos": []
   },
   "famosos_presentes": {
    "estado": "ok",
    "valor": 96.9,
-   "detalle": "502 de 518 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 29 apartados por las reglas (EP, reedición, otro idioma…)",
+   "detalle": "503 de 519 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 28 apartados por las reglas (EP, reedición, otro idioma…)",
    "ejemplos": [
     "Mac Miller – Balloonerism (Neo soul, jazz, experimental): descartado, no es nuevo: MusicBrainz lo fecha el 2020",
     "Neil Young – Oceanside Countryside (Country): descartado, no es nuevo: MusicBrainz lo fecha el 2024-09-06",
@@ -4867,14 +4873,14 @@
   },
   "discografia_artistas": {
    "estado": "ok",
-   "valor": 99.8,
+   "valor": 99.7,
    "detalle": "% de artistas con su discografía consultada en MusicBrainz (mínimo 80 %)",
    "ejemplos": []
   },
   "fama_cobertura": {
    "estado": "ok",
    "valor": 96.3,
-   "detalle": "20479 de 21269 discos con alguna medida de fama (mínimo 95.0 %)",
+   "detalle": "20506 de 21297 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Adam Majdecki‐Janicki – Synthworks",
@@ -4916,7 +4922,7 @@
      "max_semana_pct": 12.2
     },
     "discografias_sin_total": 266,
-    "discos_sin_artista_pct": 6.6
+    "discos_sin_artista_pct": 6.7
    },
    "detalle": "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)",
    "ejemplos": []
@@ -4978,35 +4984,35 @@
   },
   "presupuesto_web": {
    "estado": "aviso",
-   "valor": 85.9,
-   "detalle": "el que más se acerca a su tope es «anio», al 86 % (aviso 70 %, fallo 90 %)",
+   "valor": 84.7,
+   "detalle": "el que más se acerca a su tope es «anio», al 85 % (aviso 70 %, fallo 90 %)",
    "ejemplos": [
-    "anio: 3.44 MB de 4.00 (86 %)",
+    "anio: 3.39 MB de 4.00 (85 %)",
     "artistas: 0.82 MB de 1.00 (82 %)",
-    "buscar: 2.38 MB de 3.00 (79 %)"
+    "buscar: 2.35 MB de 3.00 (78 %)"
    ]
   },
   "tamano_sitio": {
    "estado": "ok",
-   "valor": 36.9,
-   "detalle": "site/ ocupa 396 MB, el 37 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "valor": 36.2,
+   "detalle": "site/ ocupa 388 MB, el 36 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "portadas_de_casa": {
    "estado": "ok",
-   "valor": 99.9,
-   "detalle": "99.9 % de 20786 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 3701, Cover Art Archive 20, otras webs 9; 815 discos sin portada; la foto grande de la ficha también es nuestra en el 79.6 %",
+   "valor": 99.8,
+   "detalle": "99.8 % de 20819 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 3722, otras webs 26, Cover Art Archive 22; 810 discos sin portada",
    "ejemplos": [
-    "Lab Rat – Lab Rat",
-    "Dumbells – Up Late With",
-    "post-ironic stress disorder – sorry for bothering you.",
-    "Azathoth’s Dream – Solitary Forest Necromancy",
-    "Whimsical Creature – Wistful Thinking",
-    "Per Svensson Psychedelic Sounds – Berlin Nights",
-    "The Magpie Arc – Gil Brenton",
-    "Ayka – Doggy Bag",
+    "Jordána – Physical Attraction",
+    "Richard Youngs – Time Drive",
+    "Artur Tokhtash – Ruins with Timetables",
     "GBSR Duo / Taylor MacLennan – Morton Feldman: Trios",
-    "Kole – You Could Touch the Sky"
+    "Euclid Agenda – HYPERAGORA II™",
+    "Jeffrey Lewis – 2024 Tapes",
+    "Caught in Joy – Midnight Was A Color Once",
+    "sekkar – virtual dissociation",
+    "TREVØR – Selected Ambient Works",
+    "Sex Mex – This Will Be Repackaged III Eventually"
    ]
   },
   "mejores_del_anio": {
@@ -5038,8 +5044,8 @@
   },
   "web_publicada": {
    "estado": "ok",
-   "valor": 21601,
-   "detalle": "la web tiene 21601 discos y los datos 21601",
+   "valor": 21629,
+   "detalle": "la web tiene 21629 discos y los datos 21629",
    "ejemplos": []
   },
   "rss_y_calendarios": {
@@ -5071,14 +5077,14 @@
   },
   "paginas_de_disco": {
    "estado": "ok",
-   "valor": 21601,
-   "detalle": "páginas de disco de 21601 (faltan 0, sin vista previa 0, sobran 0)",
+   "valor": 21629,
+   "detalle": "páginas de disco de 21629 (faltan 0, sin vista previa 0, sobran 0)",
    "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
    "valor": 14.9,
-   "detalle": "% de fichas con resumen (3215 de 21601); todas con 1–2 frases",
+   "detalle": "% de fichas con resumen (3218 de 21629); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -5109,12 +5115,10 @@
    "ejemplos": []
   },
   "ejecucion_sin_parar": {
-   "estado": "aviso",
-   "valor": "a medias",
-   "detalle": "la ejecución del 2026-12-26T11:50 sigue a medias (sin terminar); la diaria la continúa",
-   "ejemplos": [
-    "validar: en_curso"
-   ]
+   "estado": "ok",
+   "valor": "terminada",
+   "detalle": "la última ejecución terminó",
+   "ejemplos": []
   },
   "llm_sin_pago": {
    "estado": "ok",
@@ -5125,7 +5129,7 @@
   "pruebas_web_que_faltan": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "0 de 261 nombres web: sin prueba en tests/e2e (escribir la prueba o retirar el requisito con `descartado:` y motivo)",
+   "detalle": "0 de 262 nombres web: sin prueba en tests/e2e (escribir la prueba o retirar el requisito con `descartado:` y motivo)",
    "ejemplos": []
   },
   "modulos_con_prueba": {
@@ -5148,8 +5152,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 311,
-   "detalle": "311 peticiones de 654 mensajes; todas con requisito",
+   "valor": 313,
+   "detalle": "313 peticiones de 660 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -5363,10 +5367,10 @@
   }
  },
  "totales": {
-  "ok": 337,
-  "aviso": 11,
-  "fallo": 5,
-  "sin_comprobar": 5
+  "ok": 338,
+  "aviso": 9,
+  "fallo": 6,
+  "sin_comprobar": 6
  },
  "por_severidad": {
   "bloquea": {
@@ -5374,19 +5378,19 @@
    "fallo": 2
   },
   "vigila": {
-   "ok": 198,
-   "aviso": 11,
-   "fallo": 3,
-   "sin_comprobar": 1
+   "ok": 199,
+   "aviso": 9,
+   "fallo": 4,
+   "sin_comprobar": 2
   },
   "info": {
    "sin_comprobar": 4
   }
  },
  "peticiones": {
-  "total": 311,
-  "cumplida": 181,
-  "pendiente": 103,
+  "total": 313,
+  "cumplida": 184,
+  "pendiente": 102,
   "rechazada": 1,
   "sin_comprobar": 26,
   "lista": [
@@ -5415,10 +5419,8 @@
     "id": "Q004",
     "mensaje": 1,
     "pide": "Etiquetas que no encajan: al LLM una sola vez y guardar la respuesta en mapeo_etiquetas.csv",
-    "estado": "pendiente",
-    "faltan": [
-     "R10"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q005",
@@ -5636,10 +5638,8 @@
     "id": "Q034",
     "mensaje": 25,
     "pide": "Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48)",
-    "estado": "pendiente",
-    "faltan": [
-     "R37"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q035",
@@ -5689,10 +5689,8 @@
     "id": "Q041",
     "mensaje": 42,
     "pide": "Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker?",
-    "estado": "pendiente",
-    "faltan": [
-     "R37"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q042",
@@ -5700,7 +5698,6 @@
     "pide": "Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar",
     "estado": "pendiente",
     "faltan": [
-     "R37",
      "R39"
     ]
    },
@@ -5724,10 +5721,8 @@
     "id": "Q045",
     "mensaje": 49,
     "pide": "Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible",
-    "estado": "pendiente",
-    "faltan": [
-     "R37"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q046",
@@ -5781,7 +5776,8 @@
     "pide": "Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas)",
     "estado": "pendiente",
     "faltan": [
-     "P4"
+     "P4",
+     "R13"
     ]
    },
    {
@@ -5790,8 +5786,7 @@
     "pide": "Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada",
     "estado": "pendiente",
     "faltan": [
-     "P4",
-     "R37"
+     "P4"
     ]
    },
    {
@@ -5828,8 +5823,10 @@
     "id": "Q058",
     "mensaje": 76,
     "pide": "Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20)",
-    "estado": "cumplida",
-    "faltan": []
+    "estado": "pendiente",
+    "faltan": [
+     "R13"
+    ]
    },
    {
     "id": "Q059",
@@ -7358,7 +7355,6 @@
     "pide": "Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web",
     "estado": "pendiente",
     "faltan": [
-     "R37",
      "N9.644",
      "N9.649"
     ]
@@ -7369,7 +7365,6 @@
     "pide": "Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se pueda",
     "estado": "pendiente",
     "faltan": [
-     "R37",
      "N9.644",
      "N9.649",
      "N0.27",
@@ -7810,6 +7805,24 @@
     "faltan": [
      "N9.675"
     ]
+   },
+   {
+    "id": "Q312",
+    "mensaje": 658,
+    "pide": "La lista de géneros se queda como está (no se juntan vecinos); el rediseño de géneros le decepciona: no ha cambiado casi nada",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.676"
+    ]
+   },
+   {
+    "id": "Q313",
+    "mensaje": 659,
+    "pide": "Resolver los géneros y no parar",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.676"
+    ]
    }
   ]
  },
@@ -7834,16 +7847,16 @@
    "Shed Seven – Liquid Gold (Live at York Museum Gardens Edition)"
   ],
   "fuera": {
-   "tp": 38,
-   "fn": 10,
+   "tp": 43,
+   "fn": 5,
    "fp": 1,
    "precision_ic95": [
-    0.868,
-    0.995
+    0.882,
+    0.996
    ],
    "recuerdo_ic95": [
-    0.657,
-    0.883
+    0.778,
+    0.955
    ]
   },
   "subgeneros": {
@@ -7882,12 +7895,12 @@
    "alternative-metal": {
     "familia": "metal",
     "tp": 7,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.875,
+    "precision": 1.0,
     "precision_ic95": [
-     0.529,
-     0.978
+     0.646,
+     1.0
     ],
     "recuerdo": 1.0,
     "recuerdo_ic95": [
@@ -7897,18 +7910,18 @@
    },
    "alternative-rock": {
     "familia": "rock",
-    "tp": 15,
-    "fp": 7,
-    "fn": 1,
-    "precision": 0.682,
+    "tp": 13,
+    "fp": 6,
+    "fn": 3,
+    "precision": 0.684,
     "precision_ic95": [
-     0.473,
-     0.836
+     0.46,
+     0.846
     ],
-    "recuerdo": 0.938,
+    "recuerdo": 0.812,
     "recuerdo_ic95": [
-     0.717,
-     0.989
+     0.57,
+     0.934
     ]
    },
    "americana": {
@@ -7994,12 +8007,12 @@
    "classic-hard-rock": {
     "familia": "hardrock",
     "tp": 10,
-    "fp": 2,
+    "fp": 1,
     "fn": 0,
-    "precision": 0.833,
+    "precision": 0.909,
     "precision_ic95": [
-     0.552,
-     0.953
+     0.623,
+     0.984
     ],
     "recuerdo": 1.0,
     "recuerdo_ic95": [
@@ -8025,18 +8038,18 @@
    },
    "contemporary-folk": {
     "familia": "folk",
-    "tp": 14,
+    "tp": 13,
     "fp": 9,
-    "fn": 1,
-    "precision": 0.609,
+    "fn": 2,
+    "precision": 0.591,
     "precision_ic95": [
-     0.408,
-     0.778
+     0.387,
+     0.767
     ],
-    "recuerdo": 0.933,
+    "recuerdo": 0.867,
     "recuerdo_ic95": [
-     0.702,
-     0.988
+     0.621,
+     0.963
     ]
    },
    "country-pop": {
@@ -8106,12 +8119,12 @@
    "doom-metal": {
     "familia": "metal",
     "tp": 8,
-    "fp": 0,
+    "fp": 1,
     "fn": 0,
-    "precision": 1.0,
+    "precision": 0.889,
     "precision_ic95": [
-     0.676,
-     1.0
+     0.565,
+     0.98
     ],
     "recuerdo": 1.0,
     "recuerdo_ic95": [
@@ -8170,12 +8183,12 @@
    "folk-rock": {
     "familia": "folk",
     "tp": 8,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.889,
+    "precision": 1.0,
     "precision_ic95": [
-     0.565,
-     0.98
+     0.676,
+     1.0
     ],
     "recuerdo": 1.0,
     "recuerdo_ic95": [
@@ -8186,12 +8199,12 @@
    "garage-rock": {
     "familia": "punkgarage",
     "tp": 4,
-    "fp": 3,
+    "fp": 0,
     "fn": 1,
-    "precision": 0.571,
+    "precision": 1.0,
     "precision_ic95": [
-     0.25,
-     0.842
+     0.51,
+     1.0
     ],
     "recuerdo": 0.8,
     "recuerdo_ic95": [
@@ -8266,70 +8279,6 @@
    "heavy-metal": {
     "familia": "metal",
     "tp": 13,
-    "fp": 3,
-    "fn": 0,
-    "precision": 0.812,
-    "precision_ic95": [
-     0.57,
-     0.934
-    ],
-    "recuerdo": 1.0,
-    "recuerdo_ic95": [
-     0.772,
-     1.0
-    ]
-   },
-   "indie-folk": {
-    "familia": "folk",
-    "tp": 11,
-    "fp": 2,
-    "fn": 2,
-    "precision": 0.846,
-    "precision_ic95": [
-     0.578,
-     0.957
-    ],
-    "recuerdo": 0.846,
-    "recuerdo_ic95": [
-     0.578,
-     0.957
-    ]
-   },
-   "indie-pop": {
-    "familia": "indiepop",
-    "tp": 10,
-    "fp": 3,
-    "fn": 3,
-    "precision": 0.769,
-    "precision_ic95": [
-     0.497,
-     0.918
-    ],
-    "recuerdo": 0.769,
-    "recuerdo_ic95": [
-     0.497,
-     0.918
-    ]
-   },
-   "indie-rock": {
-    "familia": "indiepop",
-    "tp": 13,
-    "fp": 3,
-    "fn": 1,
-    "precision": 0.812,
-    "precision_ic95": [
-     0.57,
-     0.934
-    ],
-    "recuerdo": 0.929,
-    "recuerdo_ic95": [
-     0.685,
-     0.987
-    ]
-   },
-   "metalcore": {
-    "familia": "metal",
-    "tp": 13,
     "fp": 2,
     "fn": 0,
     "precision": 0.867,
@@ -8343,20 +8292,84 @@
      1.0
     ]
    },
-   "modern-hard-rock": {
-    "familia": "hardrock",
-    "tp": 5,
-    "fp": 1,
-    "fn": 0,
+   "indie-folk": {
+    "familia": "folk",
+    "tp": 10,
+    "fp": 2,
+    "fn": 3,
     "precision": 0.833,
     "precision_ic95": [
-     0.436,
-     0.97
+     0.552,
+     0.953
     ],
-    "recuerdo": 1.0,
+    "recuerdo": 0.769,
     "recuerdo_ic95": [
-     0.566,
-     1.0
+     0.497,
+     0.918
+    ]
+   },
+   "indie-pop": {
+    "familia": "indiepop",
+    "tp": 10,
+    "fp": 4,
+    "fn": 3,
+    "precision": 0.714,
+    "precision_ic95": [
+     0.454,
+     0.883
+    ],
+    "recuerdo": 0.769,
+    "recuerdo_ic95": [
+     0.497,
+     0.918
+    ]
+   },
+   "indie-rock": {
+    "familia": "indiepop",
+    "tp": 13,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.867,
+    "precision_ic95": [
+     0.621,
+     0.963
+    ],
+    "recuerdo": 0.929,
+    "recuerdo_ic95": [
+     0.685,
+     0.987
+    ]
+   },
+   "metalcore": {
+    "familia": "metal",
+    "tp": 12,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.857,
+    "precision_ic95": [
+     0.601,
+     0.96
+    ],
+    "recuerdo": 0.923,
+    "recuerdo_ic95": [
+     0.667,
+     0.986
+    ]
+   },
+   "modern-hard-rock": {
+    "familia": "hardrock",
+    "tp": 4,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.8,
+    "precision_ic95": [
+     0.376,
+     0.964
+    ],
+    "recuerdo": 0.8,
+    "recuerdo_ic95": [
+     0.376,
+     0.964
     ]
    },
    "new-wave": {
@@ -8394,12 +8407,12 @@
    "pop-punk": {
     "familia": "punkgarage",
     "tp": 9,
-    "fp": 1,
+    "fp": 0,
     "fn": 1,
-    "precision": 0.9,
+    "precision": 1.0,
     "precision_ic95": [
-     0.596,
-     0.982
+     0.701,
+     1.0
     ],
     "recuerdo": 0.9,
     "recuerdo_ic95": [
@@ -8473,34 +8486,34 @@
    },
    "post-rock": {
     "familia": "rock",
-    "tp": 5,
+    "tp": 4,
     "fp": 2,
-    "fn": 0,
-    "precision": 0.714,
+    "fn": 1,
+    "precision": 0.667,
     "precision_ic95": [
-     0.359,
-     0.918
+     0.3,
+     0.903
     ],
-    "recuerdo": 1.0,
+    "recuerdo": 0.8,
     "recuerdo_ic95": [
-     0.566,
-     1.0
+     0.376,
+     0.964
     ]
    },
    "prog-rock": {
     "familia": "hardrock",
-    "tp": 7,
-    "fp": 1,
-    "fn": 1,
-    "precision": 0.875,
+    "tp": 6,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
     "precision_ic95": [
-     0.529,
-     0.978
+     0.61,
+     1.0
     ],
-    "recuerdo": 0.875,
+    "recuerdo": 0.75,
     "recuerdo_ic95": [
-     0.529,
-     0.978
+     0.409,
+     0.929
     ]
    },
    "progressive-metal": {
@@ -8521,29 +8534,29 @@
    },
    "psychedelic-rock": {
     "familia": "rock",
-    "tp": 12,
+    "tp": 11,
     "fp": 1,
-    "fn": 1,
-    "precision": 0.923,
+    "fn": 2,
+    "precision": 0.917,
     "precision_ic95": [
-     0.667,
-     0.986
+     0.646,
+     0.985
     ],
-    "recuerdo": 0.923,
+    "recuerdo": 0.846,
     "recuerdo_ic95": [
-     0.667,
-     0.986
+     0.578,
+     0.957
     ]
    },
    "punk": {
     "familia": "punkgarage",
     "tp": 8,
-    "fp": 3,
+    "fp": 2,
     "fn": 0,
-    "precision": 0.727,
+    "precision": 0.8,
     "precision_ic95": [
-     0.434,
-     0.903
+     0.49,
+     0.943
     ],
     "recuerdo": 1.0,
     "recuerdo_ic95": [
@@ -8553,29 +8566,29 @@
    },
    "shoegaze": {
     "familia": "indiepop",
-    "tp": 6,
+    "tp": 5,
     "fp": 1,
-    "fn": 3,
-    "precision": 0.857,
+    "fn": 4,
+    "precision": 0.833,
     "precision_ic95": [
-     0.487,
-     0.974
+     0.436,
+     0.97
     ],
-    "recuerdo": 0.667,
+    "recuerdo": 0.556,
     "recuerdo_ic95": [
-     0.354,
-     0.879
+     0.267,
+     0.811
     ]
    },
    "singer-songwriter": {
     "familia": "folk",
     "tp": 3,
-    "fp": 2,
+    "fp": 0,
     "fn": 3,
-    "precision": 0.6,
+    "precision": 1.0,
     "precision_ic95": [
-     0.231,
-     0.882
+     0.438,
+     1.0
     ],
     "recuerdo": 0.5,
     "recuerdo_ic95": [
@@ -8601,29 +8614,29 @@
    },
    "southern-rock": {
     "familia": "hardrock",
-    "tp": 3,
+    "tp": 2,
     "fp": 0,
-    "fn": 2,
+    "fn": 3,
     "precision": 1.0,
     "precision_ic95": [
-     0.438,
+     0.342,
      1.0
     ],
-    "recuerdo": 0.6,
+    "recuerdo": 0.4,
     "recuerdo_ic95": [
-     0.231,
-     0.882
+     0.118,
+     0.769
     ]
    },
    "stoner-rock": {
     "familia": "hardrock",
     "tp": 6,
-    "fp": 2,
+    "fp": 1,
     "fn": 0,
-    "precision": 0.75,
+    "precision": 0.857,
     "precision_ic95": [
-     0.409,
-     0.929
+     0.487,
+     0.974
     ],
     "recuerdo": 1.0,
     "recuerdo_ic95": [
@@ -8649,18 +8662,18 @@
    },
    "synth-pop": {
     "familia": "synthdark",
-    "tp": 5,
-    "fp": 2,
-    "fn": 1,
-    "precision": 0.714,
+    "tp": 4,
+    "fp": 1,
+    "fn": 2,
+    "precision": 0.8,
     "precision_ic95": [
-     0.359,
-     0.918
+     0.376,
+     0.964
     ],
-    "recuerdo": 0.833,
+    "recuerdo": 0.667,
     "recuerdo_ic95": [
-     0.436,
-     0.97
+     0.3,
+     0.903
     ]
    },
    "synthwave": {
@@ -8732,12 +8745,12 @@
    "country": {
     "familia": "country",
     "tp": 30,
-    "fp": 12,
+    "fp": 11,
     "fn": 0,
-    "precision": 0.714,
+    "precision": 0.732,
     "precision_ic95": [
-     0.564,
-     0.828
+     0.581,
+     0.843
     ],
     "recuerdo": 1.0,
     "recuerdo_ic95": [
@@ -8747,61 +8760,61 @@
    },
    "folk": {
     "familia": "folk",
-    "tp": 20,
-    "fp": 12,
-    "fn": 3,
-    "precision": 0.625,
+    "tp": 18,
+    "fp": 8,
+    "fn": 5,
+    "precision": 0.692,
     "precision_ic95": [
-     0.453,
-     0.771
+     0.5,
+     0.835
     ],
-    "recuerdo": 0.87,
+    "recuerdo": 0.783,
     "recuerdo_ic95": [
-     0.679,
-     0.955
+     0.581,
+     0.903
     ]
    },
    "hardrock": {
     "familia": "hardrock",
-    "tp": 15,
-    "fp": 20,
-    "fn": 3,
-    "precision": 0.429,
+    "tp": 13,
+    "fp": 16,
+    "fn": 5,
+    "precision": 0.448,
     "precision_ic95": [
-     0.28,
-     0.591
+     0.284,
+     0.625
     ],
-    "recuerdo": 0.833,
+    "recuerdo": 0.722,
     "recuerdo_ic95": [
-     0.608,
-     0.942
+     0.491,
+     0.875
     ]
    },
    "indiepop": {
     "familia": "indiepop",
-    "tp": 23,
-    "fp": 19,
-    "fn": 4,
-    "precision": 0.548,
+    "tp": 22,
+    "fp": 18,
+    "fn": 5,
+    "precision": 0.55,
     "precision_ic95": [
-     0.399,
-     0.688
+     0.398,
+     0.693
     ],
-    "recuerdo": 0.852,
+    "recuerdo": 0.815,
     "recuerdo_ic95": [
-     0.675,
-     0.941
+     0.633,
+     0.918
     ]
    },
    "metal": {
     "familia": "metal",
     "tp": 55,
-    "fp": 12,
+    "fp": 10,
     "fn": 0,
-    "precision": 0.821,
+    "precision": 0.846,
     "precision_ic95": [
-     0.713,
-     0.894
+     0.739,
+     0.914
     ],
     "recuerdo": 1.0,
     "recuerdo_ic95": [
@@ -8812,12 +8825,12 @@
    "punkgarage": {
     "familia": "punkgarage",
     "tp": 25,
-    "fp": 14,
+    "fp": 9,
     "fn": 1,
-    "precision": 0.641,
+    "precision": 0.735,
     "precision_ic95": [
-     0.484,
-     0.773
+     0.569,
+     0.854
     ],
     "recuerdo": 0.962,
     "recuerdo_ic95": [
@@ -8827,34 +8840,34 @@
    },
    "rock": {
     "familia": "rock",
-    "tp": 19,
-    "fp": 25,
-    "fn": 2,
-    "precision": 0.432,
+    "tp": 16,
+    "fp": 23,
+    "fn": 5,
+    "precision": 0.41,
     "precision_ic95": [
-     0.297,
-     0.578
+     0.271,
+     0.566
     ],
-    "recuerdo": 0.905,
+    "recuerdo": 0.762,
     "recuerdo_ic95": [
-     0.711,
-     0.973
+     0.549,
+     0.894
     ]
    },
    "synthdark": {
     "familia": "synthdark",
-    "tp": 17,
-    "fp": 4,
-    "fn": 1,
-    "precision": 0.81,
+    "tp": 16,
+    "fp": 3,
+    "fn": 2,
+    "precision": 0.842,
     "precision_ic95": [
-     0.6,
-     0.923
+     0.624,
+     0.945
     ],
-    "recuerdo": 0.944,
+    "recuerdo": 0.889,
     "recuerdo_ic95": [
-     0.742,
-     0.99
+     0.672,
+     0.969
     ]
    }
   }
@@ -8864,30 +8877,30 @@
   "sin_esperado": 0,
   "principal": {
    "n": 227,
-   "bien": 207,
-   "acierto": 0.9119
+   "bien": 206,
+   "acierto": 0.9075
   },
   "f1_nivel": {
    "subgenero": {
-    "precision": 0.8301,
-    "recuerdo": 0.8694,
-    "f1": 0.8493
+    "precision": 0.8519,
+    "recuerdo": 0.8423,
+    "f1": 0.8471
    },
    "grupo": {
-    "precision": 0.8747,
-    "recuerdo": 0.8937,
-    "f1": 0.8841
+    "precision": 0.9107,
+    "recuerdo": 0.861,
+    "f1": 0.8852
    },
    "familia": {
-    "precision": 0.8765,
-    "recuerdo": 0.9198,
-    "f1": 0.8976
+    "precision": 0.9199,
+    "recuerdo": 0.8858,
+    "f1": 0.9025
    }
   },
   "f1_jerarquica": {
-   "hP": 0.8576,
-   "hR": 0.8916,
-   "hF": 0.8743
+   "hP": 0.8898,
+   "hR": 0.8608,
+   "hF": 0.8751
   },
   "por_familia": {
    "blues": {
@@ -8902,18 +8915,18 @@
    },
    "folk": {
     "n": 27,
-    "bien": 23,
-    "acierto": 0.8519
+    "bien": 21,
+    "acierto": 0.7778
    },
    "hardrock": {
     "n": 32,
-    "bien": 29,
-    "acierto": 0.9062
+    "bien": 26,
+    "acierto": 0.8125
    },
    "indiepop": {
     "n": 42,
-    "bien": 35,
-    "acierto": 0.8333
+    "bien": 34,
+    "acierto": 0.8095
    },
    "metal": {
     "n": 64,
@@ -8927,25 +8940,25 @@
    },
    "rock": {
     "n": 41,
-    "bien": 37,
-    "acierto": 0.9024
+    "bien": 33,
+    "acierto": 0.8049
    },
    "synthdark": {
     "n": 22,
-    "bien": 20,
-    "acierto": 0.9091
+    "bien": 19,
+    "acierto": 0.8636
    }
   },
   "abstencion": {
    "n": 227,
-   "respondidos": 225,
-   "abstenciones": 2,
-   "cobertura": 0.9912,
-   "acierto_sobre_respondidos": 0.92
+   "respondidos": 223,
+   "abstenciones": 4,
+   "cobertura": 0.9824,
+   "acierto_sobre_respondidos": 0.9238
   },
   "principal_ic95": [
-   0.868,
-   0.942
+   0.863,
+   0.939
   ],
   "doble_pasada": {
    "filas": 0,
@@ -8954,10 +8967,12 @@
   }
  },
  "avisos_historial": [
+  "familia «blues»: 1392 → 892",
   "fuente «glide»: 87 → 42",
   "fuente «roar»: 64 → 0",
   "motivo «EP»: 337 → 444",
   "motivo «fuera de la ventana»: 79 → 44",
+  "motivo «no es un disco»: 119 → 225",
   "fuente «roar» ha dejado de dar discos (64 → 0)"
  ]
 }
