@@ -6,6 +6,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import html
+import json
 import os
 import re
 import urllib.parse
@@ -86,6 +87,38 @@ def nota_10(texto: str | None, medios: dict | None = None) -> float | None:
         if modo == "primera":
             valores = valores[:1]
     return round(sum(valores) / len(valores), 1)
+
+
+_RX_NOTA = re.compile(r"(?i)(?P<rotulo>\b(?:verdict|score|rating)\s*:?\s*)?(?<![\d./])(?P<v>\d{1,3}(?:\.\d{1,2})?)\s?/\s?(?P<de>5|10|100)(?:\.0)?(?![\d/]|\.\d)")
+
+
+def nota_del_texto(texto: str) -> str | None:
+    """La nota escrita en una reseña («Final verdict: 8/10», «7.5 / 10»). Manda la que lleva rótulo; si hay varias distintas no se sabe cuál es y no se da ninguna."""
+    halladas = [(bool(m["rotulo"]), f"{m['v']}/{m['de']}") for m in _RX_NOTA.finditer(texto) if float(m["v"]) <= float(m["de"])]
+    con_rotulo = {n for r, n in halladas if r}
+    notas = con_rotulo or {n for _, n in halladas}
+    return notas.pop() if len(notas) == 1 else None
+
+
+def nota_de_pagina(fuente: str) -> str | None:
+    """La nota de una página de reseña: la que declara para los buscadores (schema.org) o, si no hay, la del texto. Holler declara como máximo la propia nota («8» de «8»):
+    ahí manda el texto. Si declara varias distintas, ninguna."""
+    pagina, dadas = BeautifulSoup(fuente, "lxml"), set()
+    for guion in pagina.find_all("script", type="application/ld+json"):
+        texto = guion.string or ""
+        for m in re.finditer(r'"reviewRating"\s*:\s*(?={)', texto):          # solo ese trozo: a Punknews le falta una coma y el resto no se puede leer
+            try:
+                n = json.JSONDecoder(strict=False).raw_decode(texto, m.end())[0]
+            except ValueError:
+                continue
+            v, de = str(n.get("ratingValue") or "").strip(), str(n.get("bestRating") or "").strip()
+            dadas.add(v if v.endswith("%") else f"{v}/{de}")
+    for x in pagina(["script", "style"]):
+        x.extract()
+    escrita = nota_del_texto(" ".join(pagina.get_text(" ").split()))
+    if len(dadas) == 1 and nota_10(dada := dadas.pop()) is not None and not (escrita and len(set(dada.split("/"))) == 1):
+        return dada
+    return escrita
 
 
 def _completitud(r: dict) -> tuple:

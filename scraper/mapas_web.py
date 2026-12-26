@@ -13,6 +13,7 @@ from usp.web_client.abstract_client import AbstractWebClient, LocalWebClientSucc
 
 from .http import Bloqueado, Prohibido
 from .lectores import primera_frase
+from .resenas import nota_de_pagina
 from .util import normalizar
 
 logging.getLogger("usp").setLevel(logging.CRITICAL)      # avisa de cada rareza del XML; aquí cuenta si hay páginas o no
@@ -101,16 +102,22 @@ def leer_lista(nav, f: dict, indice: dict) -> int:
     return peticiones
 
 
-def pedir_frases(nav, posts: list[dict], maximo: int, discos: dict[str, dict], quitar: str | None = None) -> int:
-    """La frase de cada reseña hallada que aún no la tiene: el resumen que la propia página da para compartirla (og:description). Una petición por reseña, `maximo` por carga."""
-    faltan = [p for p in posts if "frase" not in p][:maximo]
+def pedir_paginas(nav, posts: list[dict], maximo: int, discos: dict[str, dict], quitar: str | None = None, frase: bool = True, nota: bool = False) -> int:
+    """Lo que aún falte de cada reseña hallada, de su página: la frase (el resumen que da para compartirla, og:description) y la nota. Una petición por reseña, `maximo` por
+    carga; primero las de discos más nuevos. Lo que no trae queda vacío y no se vuelve a pedir."""
+    campos = [c for c, si in (("frase", frase), ("nota", nota)) if si]
+    faltan = sorted((p for p in posts if any(c not in p for c in campos)), key=lambda p: (discos.get(p["url"]) or {}).get("fecha") or "", reverse=True)[:maximo]
     for p in faltan:
         r = nav.get(p["url"], guardar=False)
         if r.estado != 200:
-            p["frase"] = ""
+            p.update({c: "" for c in campos if c not in p})
+            continue
+        if nota and "nota" not in p:
+            p["nota"] = nota_de_pagina(r.texto) or ""
+        if not frase or "frase" in p:
             continue
         meta = BeautifulSoup(r.texto, "lxml").find("meta", attrs={"property": "og:description"})
         d = discos.get(p["url"]) or {}
-        frase = primera_frase(BeautifulSoup(meta.get("content") or "", "lxml").get_text(" "), quitar=quitar, artista=d.get("artista"), titulo=d.get("titulo")) if meta else None
-        p["frase"] = "" if not frase or normalizar(frase) in p["titular"] else frase
+        hallada = primera_frase(BeautifulSoup(meta.get("content") or "", "lxml").get_text(" "), quitar=quitar, artista=d.get("artista"), titulo=d.get("titulo")) if meta else None
+        p["frase"] = "" if not hallada or normalizar(hallada) in p["titular"] else hallada
     return len(faltan)

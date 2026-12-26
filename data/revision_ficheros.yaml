@@ -26,7 +26,7 @@ bloques:
     scraper/detalles_mb.py: {leido: 2026-12-26, huella: "dc930ff92b", veredicto: se_queda, alternativa: "Lee las tablas de la copia completa de MusicBrainz sin base de datos aparte. mbdata y mbslave piden un PostgreSQL; medido: 15.626 discos en 64 s", tareas: [N9.653]}
     scraper/volcado_mb.py: {leido: 2026-12-24, huella: "829a9e83cb", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: Índice propio del volcado. Conserva órdenes y un formato antiguos, y el comentario dice que no se usa aunque sí se usa", tareas: [N9.518]}
   "2. Recogida de discos":
-    data/fuentes.yaml: {leido: 2026-12-24, huella: "9e9f77b8dd", veredicto: se_queda, alternativa: "81 fuentes descritas sin código, 68 activas; no hay producto que traiga estas reglas. 14 revistas se leen aún página a página (hasta 400): pasar las que lo permitan a la API de WordPress, 100 entradas por petición", tareas: [N9.402]}
+    data/fuentes.yaml: {leido: 2026-12-26, huella: "8eeba7e8ba", veredicto: se_queda, alternativa: "81 fuentes descritas sin código, 68 activas; no hay producto que traiga estas reglas. 14 revistas se leen aún página a página (hasta 400): pasar las que lo permitan a la API de WordPress, 100 entradas por petición", tareas: [N9.402]}
     data/fuentes_candidatas.yaml: {leido: 2026-12-24, huella: "84ee3418fa", veredicto: se_queda, alternativa: "Lista de fuentes descartadas y por qué; es memoria del proyecto", tareas: []}
     data/lenguaje.yaml: {leido: 2026-12-22, huella: "f3dd793799", veredicto: se_queda, alternativa: "Reglas propias de los textos de la web; 5 líneas", tareas: []}
     data/terminos.yaml: {leido: 2026-12-24, huella: "fd51cb3ff0", veredicto: se_queda, alternativa: "Qué permite cada web, leído a mano; no hay producto que lo dé", tareas: []}
@@ -34,8 +34,8 @@ bloques:
     data/listas_fin_de_anio.yaml: {leido: 2026-12-24, huella: "e8126449be", veredicto: se_queda, alternativa: "Clases de lista y su género, puestas a mano; ninguna fuente las da", tareas: [N9.643]}
     scraper/bandcamp.py: {leido: 2026-12-24, huella: "f2efb4e07f", veredicto: se_queda, alternativa: "Lee los datos estructurados (JSON-LD) que publica la página; Bandcamp no tiene API abierta", tareas: []}
     scraper/titulares.py: {leido: 2026-12-24, huella: "dbba678867", veredicto: se_queda, alternativa: "Cruza lo que ya se lee de las revistas con el índice semanal de MusicBrainz; ningún servicio gratuito da «discos reseñados que no tienes»", tareas: [N9.657]}
-    scraper/mapas_web.py: {leido: 2026-12-24, huella: "9256c13210", veredicto: se_queda, alternativa: "La lectura del mapa es de la librería ultimate-sitemap-parser; propio queda qué dirección es una reseña y de qué disco", tareas: [N9.661]}
-    scraper/busqueda_inversa.py: {leido: 2026-12-24, huella: "209b03f58c", veredicto: se_queda, alternativa: "API oficial de WordPress; baja los titulares de cada revista y los casa en memoria. Quitada la otra forma (preguntar disco a disco), que daba 53 reseñas por carga frente a 830", tareas: []}
+    scraper/mapas_web.py: {leido: 2026-12-26, huella: "cedea6eaa6", veredicto: se_queda, alternativa: "La lectura del mapa es de la librería ultimate-sitemap-parser; propio queda qué dirección es una reseña y de qué disco", tareas: [N9.661]}
+    scraper/busqueda_inversa.py: {leido: 2026-12-26, huella: "fc4c62ec6d", veredicto: se_queda, alternativa: "API oficial de WordPress; baja los titulares de cada revista y los casa en memoria. Quitada la otra forma (preguntar disco a disco), que daba 53 reseñas por carga frente a 830", tareas: []}
     scraper/candidatos_io.py: {leido: 2026-12-26, huella: "0861984cbb", veredicto: simplificar, alternativa: "Formato propio de trozos por mes; desaparece al quitar la doble escritura", tareas: [N9.624]}
     scraper/consolidar.py: {leido: 2026-12-26, huella: "8b48ab14f6", veredicto: se_queda, alternativa: "Parecido de textos con rapidfuzz y reglas propias; existen Splink y dedupe, pensados para millones de registros sin identificador, y aquí manda el MBID", tareas: []}
     scraper/html_texto.py: {leido: 2026-12-24, huella: "894df564c4", veredicto: se_queda, alternativa: "BeautifulSoup y lxml; añade marcas propias que usan las reglas de fuentes.yaml, que html2text o trafilatura no dan", tareas: []}
@@ -49,7 +49,7 @@ bloques:
     scraper/recogida/disco.py: {leido: 2026-12-26, huella: "b42824e5ac", veredicto: se_queda, alternativa: "Junta lo que dice cada fuente en una ficha: reglas de este catálogo"}
     scraper/recogida/menciones.py: {leido: 2026-12-24, huella: "265768141b", veredicto: se_queda, alternativa: "Titular con su disco: coincidencia exacta de palabras. Splink y dedupe se miraron para discos repetidos, no para titulares (docs/fuentes-y-generos.md)"}
   "3. Enriquecer e identificar":
-    data/config.yaml: {leido: 2026-12-26, huella: "2cd7523ba8", veredicto: se_queda, alternativa: "Fuera los comentarios de historia (23-dic, N9.625). Decía: 723 líneas; muchos comentarios cuentan la historia en vez de explicar el valor. Las caducidades están repartidas entre varias secciones", tareas: [N9.625]}
+    data/config.yaml: {leido: 2026-12-26, huella: "fc822ad41e", veredicto: se_queda, alternativa: "Fuera los comentarios de historia (23-dic, N9.625). Decía: 723 líneas; muchos comentarios cuentan la historia en vez de explicar el valor. Las caducidades están repartidas entre varias secciones", tareas: [N9.625]}
     scraper/config.py: {leido: 2026-12-24, huella: "abe44fdc03", veredicto: se_queda, alternativa: "PyYAML; 47 líneas", tareas: []}
     scraper/enriquecer.py: {leido: 2026-12-26, huella: "1e74f0f8a0", veredicto: se_queda, alternativa: "Solo el recorrido y sus pasos. beets y MusicMetaLinker miran canciones de archivos propios: no sirven aquí (docs/arquitectura.md)"}
     scraper/portada_buscada.py: {leido: 2026-12-23, huella: "6b6d8162dd", veredicto: se_queda, alternativa: "Portada de la reseña o de Bandcamp; no hay API que la dé"}
@@ -77,7 +77,7 @@ bloques:
   "5. Reseñas y medios":
     data/medios.yaml: {leido: 2026-12-22, huella: "83e2eb639a", veredicto: se_queda, alternativa: "Lista propia de medios, alias y escalas de nota: es configuración, no hay producto que la dé", tareas: []}
     scraper/criticas_wikipedia.py: {leido: 2026-12-26, huella: "e850e31888", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: El lector de plantillas de Wikipedia está hecho a mano (unas 100 líneas); existe mwparserfromhell, gratuito y mantenido. La API por lotes es la oficial", tareas: [N9.510]}
-    scraper/resenas.py: {leido: 2026-12-24, huella: "119eb123cc", veredicto: se_queda, alternativa: "BeautifulSoup para leer y reglas propias para unir reseñas del mismo medio; no hay producto para eso", tareas: []}
+    scraper/resenas.py: {leido: 2026-12-26, huella: "29db37f0d1", veredicto: se_queda, alternativa: "BeautifulSoup para leer y reglas propias para unir reseñas del mismo medio; no hay producto para eso", tareas: []}
   "6. Artistas":
     data/entidades.yaml: {leido: 2026-12-22, huella: "98eb9f8125", veredicto: se_queda, alternativa: "Lo usa N9.490 (sellos)"}
     scraper/artistas.py: {leido: 2026-12-24, huella: "b36b14c883", veredicto: se_queda, alternativa: "API oficiales (MusicBrainz, ListenBrainz, Deezer, Wikidata) con código propio; partido por trabajo en seis ficheros. Existe musicbrainzngs, pero no aporta sobre la capa común", tareas: [N9.559]}

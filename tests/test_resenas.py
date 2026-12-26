@@ -186,6 +186,18 @@ def test_fusion_no_duplica_medio_entre_vias_y_pone_medio_id_y_nota_10():
     assert [r["medio_id"] for r in d["resenas"]] == ["saving-country-music", "mojo"] and d["resenas"][1]["nota_10"] == 8.0
 
 
+def test_la_nota_de_una_pagina_de_resena():
+    """N9.682, formas reales del 26-dic: la ficha para buscadores (Punknews, con una coma de menos; Scene Point Blank, en %) y la del texto."""
+    from scraper.resenas import nota_de_pagina, nota_del_texto
+    ficha = lambda n, texto="": '<script type="application/ld+json">{"a": "b" "reviewRating": {"ratingValue": %s}, }</script><p>%s</p>' % (n, texto)
+    assert nota_de_pagina(ficha('"9", "bestRating": "10"')) == "9/10" and nota_de_pagina(ficha('83, "bestRating": 100')) == "83/100" and nota_de_pagina(ficha('"90%"')) == "90%"
+    assert nota_de_pagina(ficha('"8", "bestRating": "8"', "going next. 8/10 Muscadine")) == "8/10" and nota_de_pagina(ficha('"5", "bestRating": "5"', "No more. 5/10")) == "5/10"
+    assert nota_de_pagina(ficha('"5", "bestRating": "5"')) == "5/5" and nota_de_pagina("<p>nada</p>") is None
+    assert nota_del_texto("a 10/10 single. Verdict: 4/5 For fans of") == "4/5" and nota_del_texto("9 /10 Jun 14. Rating: 9/10 out") == "9/10" and nota_del_texto("Rating : 2.5/5.0 DR") == "2.5/5"
+    for sin in ("8/10 first, 6/10 second", "Verdict: 4/5 and Verdict: 3/5", "on 24/10/2026", "11/10 would listen", "Rating: Very Good!", ""):
+        assert nota_del_texto(sin) is None, sin
+
+
 def test_nota_10_tabla_de_casos():
     """N9.103-3.2: escalas, porcentaje, letras, dobles; lo no convertible es None."""
     from scraper.resenas import nota_10
