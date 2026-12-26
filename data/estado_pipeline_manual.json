@@ -3672,6 +3672,12 @@
    "pasadas": 1,
    "desviacion_pct": -27.7,
    "cache_nuevos": 0
+  },
+  "mapear": {
+   "estado": "en_curso",
+   "inicio": "2026-12-26T00:23:32+00:00",
+   "segundos": 0,
+   "estimado_seg": 253
   }
  },
  "ejecucion": {
