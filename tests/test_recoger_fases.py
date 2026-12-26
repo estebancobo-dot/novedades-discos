@@ -427,7 +427,7 @@ def escribir(monkeypatch, tmp_path):
         men = defaultdict(dict, k.pop("men_fuente", {}))
         c = SimpleNamespace(**{**dict(bc=None, config={"rutas": {"estado_fuentes": "estado.json", "listas_anuales": "listas.json"}}, descartados=[], hilos=2, lecturas=[], mb=None, men_fuente=men,
                                       menciones=[], nav=SimpleNamespace(hosts_caidos={"h": 1}, hosts_bloqueados={"b": "403"}, peticiones=7), p_estado_prev=str(tmp_path / "estado.json"), previos={},
-                                      seg_mb=12.6, sin_pareja=0, solo=None, fusionar=False, hoy=HOY, ventana_desde=D(2026, 1, 1), salida=salida, lectura_desde=D(2026, 1, 1), hasta=D(2027, 6, 1),
+                                      seg_mb=12.6, sin_pareja=0, solo=None, fusionar=False, incremental=False, hoy=HOY, ventana_desde=D(2026, 1, 1), desde=D(2026, 1, 1), salida=salida, lectura_desde=D(2026, 1, 1), hasta=D(2027, 6, 1),
                                       estado={"fecha": "2026-12-23", "fuentes": {}, **(estado or {})}, listas=listas or {}), **k})
         assert recoger.fase_escribir(c) == 0 and guardado["fin"] == "recoger"
         lee = lambda n: json.loads((tmp_path / n).read_text(encoding="utf-8")) if (tmp_path / n).exists() else None

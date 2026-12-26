@@ -100,6 +100,7 @@ peticiones:
     theaudiodb.com: 2.2           # clave pública gratuita: 30 peticiones/minuto
     api.deezer.com: 0.125         # límite publicado: 50 peticiones cada 5 s, 10 por segundo (aquí, 8; hasta el 24-dic, 4)
     coverartarchive.org: 1.0
+    bcbits.com: 4.0               # las fotos de Bandcamp: el mismo ritmo que su web
   timeout: 30
   respetar_robots_txt: true
   # APIs públicas documentadas para uso por programas. Su robots.txt va dirigido a
@@ -759,7 +760,7 @@ publicacion:
 portadas:                  # copias en la propia web de las portadas de revistas y Bandcamp (scraper/portadas.py); las de Cover Art Archive, en `portadas_anio`
   diaria_minimo: 5         # N9.481: el proceso diario (portadas.yml) solo corre si al menos estas portadas de inicio vienen de webs ajenas
   max_por_ejecucion: 600   # unas 420 en total el 22-dic; al ritmo de `peticiones`, unos 20 minutos si faltaran todas
-  no_copiar: [dzcdn.net]   # N9.503: las condiciones de Deezer prohíben guardar copia: sus fotos solo se enlazan
+  no_copiar: &no_copiar [dzcdn.net]   # N9.503: las condiciones de Deezer prohíben guardar copia: sus fotos solo se enlazan
   reintento_dias: 60       # las que no tiene (404) no se vuelven a pedir hasta pasado este tiempo
   propia_lado: 600         # site/img/p/<hash>.webp. La tarjeta del móvil pide 478-483 px (184 × 2,6) y con 400 se veía borrosa (N9.596, 23-dic)
   propia_max_bytes: 45000  # ninguna pesa más (baja la calidad y, si hace falta, el lado)
@@ -772,6 +773,10 @@ portadas_anio:
   repositorios: ["2025", "2026"]
   lados: [400, 800]        # tarjeta y vista grande (Pixel 9a: 184 y 380 px × 2,6)
   calidad: 50              # AVIF: 14,7 y 46,5 KB de media en 39 portadas (22-dic)
+  no_copiar: *no_copiar
+  margen_cuadrada: 1.05    # N9.681: una portada con un lado más de un 5 % mayor que el otro no es cuadrada: se copia y se enseña entera (igual que `verEntera`, 01-base.js)
+  copias_antiguas: https://estebancobo-dot.github.io/novedades-discos/img/p/   # N9.681: si la revista ya no deja pedir la foto, se aprovecha la copia de 600 px de la vía anterior
+  calidad_de_copia: 70     # AVIF hecho desde otra copia: con 50 perdía 6 puntos más de nitidez
   pequena_max_bytes: 60000 # una de 400 px que pesa más está mal hecha y se copia otra vez (24-dic: de 15.199, las bien hechas no pasan de 48 KB; 64 llevaban dentro el perfil de la imprenta)
   intervalo: 5             # segundos entre peticiones: Cover Art Archive respondió 429 a 1,2 s tras 124 y, el 22-dic, a 3 s tras 9.322 en el mismo día
   a_la_vez: 4              # descargas sin contestar como mucho: el sitio tarda 6-7 s desde GitHub; el ritmo lo sigue marcando `intervalo`

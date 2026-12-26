@@ -49,7 +49,7 @@ bloques:
     scraper/recogida/disco.py: {leido: 2026-12-26, huella: "b42824e5ac", veredicto: se_queda, alternativa: "Junta lo que dice cada fuente en una ficha: reglas de este catálogo"}
     scraper/recogida/menciones.py: {leido: 2026-12-24, huella: "265768141b", veredicto: se_queda, alternativa: "Titular con su disco: coincidencia exacta de palabras. Splink y dedupe se miraron para discos repetidos, no para titulares (docs/fuentes-y-generos.md)"}
   "3. Enriquecer e identificar":
-    data/config.yaml: {leido: 2026-12-26, huella: "80844fa812", veredicto: se_queda, alternativa: "Fuera los comentarios de historia (23-dic, N9.625). Decía: 723 líneas; muchos comentarios cuentan la historia en vez de explicar el valor. Las caducidades están repartidas entre varias secciones", tareas: [N9.625]}
+    data/config.yaml: {leido: 2026-12-26, huella: "2cd7523ba8", veredicto: se_queda, alternativa: "Fuera los comentarios de historia (23-dic, N9.625). Decía: 723 líneas; muchos comentarios cuentan la historia en vez de explicar el valor. Las caducidades están repartidas entre varias secciones", tareas: [N9.625]}
     scraper/config.py: {leido: 2026-12-24, huella: "abe44fdc03", veredicto: se_queda, alternativa: "PyYAML; 47 líneas", tareas: []}
     scraper/enriquecer.py: {leido: 2026-12-26, huella: "1e74f0f8a0", veredicto: se_queda, alternativa: "Solo el recorrido y sus pasos. beets y MusicMetaLinker miran canciones de archivos propios: no sirven aquí (docs/arquitectura.md)"}
     scraper/portada_buscada.py: {leido: 2026-12-23, huella: "6b6d8162dd", veredicto: se_queda, alternativa: "Portada de la reseña o de Bandcamp; no hay API que la dé"}
@@ -94,8 +94,8 @@ bloques:
     scripts/repositorio_portadas/README.md: {leido: 2026-12-22, huella: "dd3f19b32c", veredicto: se_queda, alternativa: "Plantilla de cada repositorio de portadas; GitHub no la trae hecha", tareas: [N9.503]}
     scripts/repositorio_portadas/config.json: {leido: 2026-12-22, huella: "f2c8ab935c", veredicto: se_queda, alternativa: "Plantilla de cada repositorio de portadas; GitHub no la trae hecha", tareas: [N9.503]}
     scripts/repositorio_portadas/.github/workflows/copiar.yml: {leido: 2026-12-24, huella: "ea9497bb35", veredicto: se_queda, alternativa: "Plantilla de cada repositorio de portadas; GitHub no la trae hecha", tareas: [N9.503]}
-    scraper/portadas_anio.py: {leido: 2026-12-24, huella: "d7fa9678ce", veredicto: se_queda, alternativa: "Ningún servicio gratuito sin cuenta guarda y sirve las portadas; Pillow hace la compresión", tareas: [N9.503]}
-    scraper/portadas.py: {leido: 2026-12-24, huella: "923b3599d4", veredicto: simplificar, alternativa: "Pillow ya hace la imagen (se queda). wsrv.nl (sin límites publicados) y Cloudflare Images (tope 5.000 al mes, pide cuenta): descartados. Lo propio que sobra: tres sistemas de copia (caa, ext y propia) para lo mismo", tareas: [N9.486, N9.502, N9.503]}
+    scraper/portadas_anio.py: {leido: 2026-12-26, huella: "665b342c4b", veredicto: se_queda, alternativa: "Ningún servicio gratuito sin cuenta guarda y sirve las portadas; Pillow hace la compresión", tareas: [N9.503]}
+    scraper/portadas.py: {leido: 2026-12-26, huella: "4371ec4f66", veredicto: simplificar, alternativa: "Pillow ya hace la imagen (se queda). wsrv.nl (sin límites publicados) y Cloudflare Images (tope 5.000 al mes, pide cuenta): descartados. Lo propio que sobra: tres sistemas de copia (caa, ext y propia) para lo mismo", tareas: [N9.486, N9.502, N9.503]}
     scraper/portadas_diarias.py: {leido: 2026-12-22, huella: "386049ce8f", veredicto: se_queda, alternativa: "Solo decide si hace falta lanzar la copia diaria; no hay producto que sustituya 40 líneas", tareas: [N9.481]}
     scraper/web/portadas.py: {leido: 2026-12-23, huella: "88ba2221af", veredicto: simplificar, alternativa: "Sin alternativa ya hecha: traduce direcciones a nuestras copias. Con un solo sistema de copia sobran las ramas de caa y ext y la dirección abreviada", tareas: [N9.503]}
     scraper/web/previa.py: {leido: 2026-12-23, huella: "c57b7bacfb", veredicto: se_queda, alternativa: "Medido el 23-dic (N9.623): Preact, idiomorph y Eleventy hacen lo mismo sin diferencia que se note; se queda lo propio. Decía: Repite en Python la tarjeta y el orden que ya hace la web; un generador de páginas (Astro, Eleventy) los hace con una sola plantilla", tareas: [N9.623]}
@@ -176,7 +176,8 @@ bloques:
     scripts/instalar_chromium.sh: {leido: 2026-12-22, huella: "b28fd80ecd", veredicto: se_queda, alternativa: "Una descarga colgada se corta y se repite. La imagen oficial de Playwright evitaría la descarga, pero obliga a cambiar los cuatro procesos y a instalar Python dentro", tareas: []}
     scripts/muestras_lectores.py: {leido: 2026-12-22, huella: "672f2dc115", veredicto: se_queda, alternativa: "syrupy guarda lo esperado, pero no recorta la página real; con JSON basta y no añade otra librería", tareas: []}
     scripts/lint_workflows.py: {leido: 2026-12-26, huella: "213fdc4faa", veredicto: se_queda, alternativa: "actionlint y zizmor; corregido: mover una línea contaba como aviso nuevo", tareas: [N9.516]}
-    scripts/subir.sh: {leido: 2026-12-26, huella: "c413a1ddfc", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: corregido ese día. Decía: ejecuta las pruebas en local, contra la regla 10 de CLAUDE.md", tareas: [N9.518]}
+    scripts/subir.sh: {leido: 2026-12-26, huella: "21fc0f4529", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: corregido ese día. Decía: ejecuta las pruebas en local, contra la regla 10 de CLAUDE.md", tareas: [N9.518]}
+    scripts/pruebas_de_lo_cambiado.py: {leido: 2026-12-26, huella: "8df4336e40", veredicto: se_queda, alternativa: "pytest-testmon hace esto con más detalle, pero necesita pasar antes las 1.800 pruebas en cada máquina nueva", tareas: [N9.663]}
     scripts/comprimir_codigo.sh: {leido: 2026-12-24, huella: "14ccdfe723", veredicto: se_queda, alternativa: "Es la herramienta: esbuild 0.28.2, sin configurar nada; Terser haría lo mismo pero no comprime el CSS", tareas: [N9.625]}
   "12. Workflows":
     .github/dependabot.yml: {leido: 2026-12-26, huella: "513e8c0cd5", veredicto: se_queda, alternativa: "Dependabot de GitHub", tareas: []}
@@ -196,7 +197,7 @@ bloques:
     CLAUDE.md: {leido: 2026-12-22, huella: "1a41c9a774", veredicto: se_queda, alternativa: "Reglas de trabajo; corregidas el 22-dic las que se pisaban", tareas: []}
     README.md: {leido: 2026-12-22, huella: "747d1f4381", veredicto: se_queda, alternativa: "portada del repositorio; corregidas dos frases falsas", tareas: [N9.524]}
     docs/README.md: {leido: 2026-12-22, huella: "a63038f290", veredicto: se_queda, alternativa: "Rehecho el 22-dic: índice y cuándo leer cada documento", tareas: []}
-    docs/arquitectura.md: {leido: 2026-12-24, huella: "b60b23d07c", veredicto: se_queda, alternativa: "Rehecho el 22-dic (N9.495): 31 KB en vez de 847; el análisis viejo está en git", tareas: []}
+    docs/arquitectura.md: {leido: 2026-12-26, huella: "9f73b8f45a", veredicto: se_queda, alternativa: "Rehecho el 22-dic (N9.495): 31 KB en vez de 847; el análisis viejo está en git", tareas: []}
     docs/estado-del-arte/README.md: {leido: 2026-12-22, huella: "079da1d9d5", veredicto: se_queda, alternativa: "Recortado el 22-dic a qué se copió de cada web", tareas: []}
     docs/fuentes-y-generos.md: {leido: 2026-12-26, huella: "c33b5720ec", veredicto: se_queda, alternativa: "Rehecho el 22-dic (N9.495) con recogida, reseñas y géneros", tareas: []}
     docs/progreso.md: {leido: 2026-12-24, huella: "f57e5cdc77", veredicto: se_queda, alternativa: "Rehecho el 22-dic: una página con el estado, las decisiones y las trampas", tareas: []}

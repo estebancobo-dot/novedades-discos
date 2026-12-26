@@ -67,10 +67,10 @@ def se_puede_copiar(fuente: str | None, no_copiar) -> bool:
 
 
 def url_de_descarga(fuente: str) -> str:
-    """De dónde bajar la imagen: Bandcamp tiene una mayor (_16 = 700 px) y WordPress guarda la original sin el «-250x250» del nombre (N9.596); reducir desde ahí sale más nítido."""
+    """De dónde bajar la imagen: Bandcamp tiene una mayor (_10 = 1.200 px y entera; _16 = 700 y recortada a un cuadrado) y WordPress guarda la original sin el «-250x250» (N9.596) ni el «cropped-» (N9.681: la tira de 1.200 × 630 que recorta KLOF) del nombre; reducir desde ahí sale más nítido."""
     if "bcbits.com" in fuente:
-        return re.sub(r"^(https://f\d\.bcbits\.com/img/[a-z]?\d+)_\d+\.", r"\1_16.", fuente)
-    return re.sub(r"-\d{2,4}x\d{2,4}(\.\w{3,4})$", r"\1", fuente)
+        return re.sub(r"^(https://f\d\.bcbits\.com/img/[a-z]?\d+)_\d+\.", r"\1_10.", fuente)
+    return re.sub(r"-\d{2,4}x\d{2,4}(\.\w{3,4})$", r"\1", fuente).replace("/cropped-", "/")
 
 
 def mejorables(discos: list[dict], existentes: set[str], hechas: dict[str, int], lado: int, no_copiar=()) -> list[tuple[str, str]]:
