@@ -2141,6 +2141,12 @@ const PNG_1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQ
 const ctxN9 = async (ancho = 412, extra = {}) => { const c = await navegador.newContext({ viewport: { width: ancho, height: ancho < 768 ? 923 : 900 }, deviceScaleFactor: 1, isMobile: ancho < 768, hasTouch: ancho < 768, locale: 'es-ES', serviceWorkers: 'block', reducedMotion: 'reduce', ...extra });
   await c.route(u => /^https:\/\/api\.deezer\.com\/artist\/[^/]+\/image/.test(u.href), r => r.fulfill({ status: 200, contentType: 'image/png', body: PNG_1 })); return c; };
 const listoN9 = async (p, url = '') => { await p.goto(BASE + url, { waitUntil: 'domcontentloaded' }); await p.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'), null, { timeout: 30000 }); await p.waitForTimeout(500); };
+// Cuántas veces viaja por la red cada foto, con la memoria del navegador encendida como la tiene quien usa la web: Playwright la apaga si hay algún desvío (`route`), y desde
+// Chrome 161 tampoco usa entonces la de fotos (73 de 158 salían «repetidas»). El aviso `request` tampoco vale: sale también cuando la foto se saca de esa memoria.
+const fotosPorLaRed = async (ctx) => { await ctx.unrouteAll(); const p = await ctx.newPage(), veces = {}, foto = {}, cdp = await ctx.newCDPSession(p); await cdp.send('Network.enable');
+  cdp.on('Network.requestWillBeSent', e => { if (e.type === 'Image') foto[e.requestId] = e.request.url; }); cdp.on('Network.requestServedFromCache', e => { delete foto[e.requestId]; });
+  cdp.on('Network.responseReceived', e => { const u = foto[e.requestId]; if (u && !e.response.fromDiskCache) veces[u] = (veces[u] || 0) + 1; });
+  return { p, veces }; };
 if (corre('B')) {
 // X58 (N9.2): un título largo se ve en 2 líneas (no se corta en una), sin hueco bajo los cortos (N9.556), y las portadas de cada fila siguen alineadas
 for (const ancho of [412, 1280]) {
@@ -2780,11 +2786,7 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
 // X297–X298 (N9.494): bajar por la portada o por una lista solo AÑADE (nada de lo que se ve se quita, se recoloca ni se vuelve a pedir) y un artista se abre al tocar.
 // Sin ningún interruptor de pruebas: mide lo mismo que recibe quien usa la web.
 for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas', '?genero']]) {
-  const ctx = await ctxN9(412), p = await ctx.newPage(), veces = {}; let cortadas = 0;
-  // solo lo que viaja por la red: el aviso `request` también sale cuando el navegador saca la foto de su memoria (Chrome 161: 75 «repetidas» que no se bajaban)
-  const cdp = await ctx.newCDPSession(p), foto = {}; await cdp.send('Network.enable');
-  cdp.on('Network.requestWillBeSent', e => { if (e.type === 'Image') foto[e.requestId] = e.request.url; }); cdp.on('Network.requestServedFromCache', e => { delete foto[e.requestId]; });
-  cdp.on('Network.responseReceived', e => { const u = foto[e.requestId]; if (u && !e.response.fromDiskCache) veces[u] = (veces[u] || 0) + 1; });
+  const ctx = await ctxN9(412), { p, veces } = await fotosPorLaRed(ctx); let cortadas = 0;
   p.on('requestfailed', r => { if (r.resourceType() === 'image' && /ABORTED/.test(r.failure()?.errorText || '')) cortadas++; });
   await listoN9(p, url && '?sub=indie-rock&desde='); await p.waitForTimeout(1500);
   await p.evaluate(() => { const m = document.querySelector('#contenido'); window.__antes = [...m.querySelectorAll('.tarjeta')]; window.__quitadas = 0;
@@ -3285,13 +3287,13 @@ if (corre('C')) {
   }
   // X135 (F5): la portada de la ficha es la misma dirección que ya se ve en el listado (sin pedir otra) y sale pintada en el primer fotograma
   {
-    const { ctx, reqs } = await ctxF(); const p = await ctx.newPage(); await listoN9(p); await p.waitForTimeout(800);
+    const ctx = await ctxN9(412), { p, veces } = await fotosPorLaRed(ctx); await listoN9(p); await p.waitForTimeout(800);
     const d = await p.evaluate(() => { const c = [...document.querySelectorAll('#contenido .tarjeta[data-portada]')].find(x => { const i = x.querySelector('img'); return i && i.complete && i.naturalWidth > 0 && /dzcdn|\/img\/p\/|\/portadas-20/.test(i.currentSrc); }); return c ? { id: c.dataset.id, url: c.querySelector('img').currentSrc, jpg: POR_ID[c.dataset.id].portada } : null; });
     let ok = false, txt = 'sin tarjeta de Deezer pintada';
     if (d) {
-      reqs.length = 0; await p.evaluate(i => abrirFicha(i), d.id); await p.waitForSelector('#ficha[open]:not([aria-busy]) .f-portada img.base', { timeout: 30000 }); await p.waitForTimeout(700);
+      for (const u of Object.keys(veces)) delete veces[u]; await p.evaluate(i => abrirFicha(i), d.id); await p.waitForSelector('#ficha[open]:not([aria-busy]) .f-portada img.base', { timeout: 30000 }); await p.waitForTimeout(700);
       const f = await p.evaluate(() => { const b = document.querySelector('#ficha .f-portada img.base'); return { src: b.getAttribute('src'), pintada: b.complete && b.naturalWidth > 0, dec: b.getAttribute('decoding') }; });
-      ok = f.src === d.url && f.pintada && !reqs.includes(d.jpg) && !reqs.includes(d.url); txt = `la base de la ficha ${f.src === d.url ? 'es' : 'NO es'} la del listado, pintada ${f.pintada}, peticiones repetidas ${reqs.filter(u => u === d.jpg || u === d.url).length}`;
+      const otra = [...new Set([d.jpg, d.url])].reduce((n, u) => n + (veces[u] || 0), 0); ok = f.src === d.url && f.pintada && !otra; txt = `la base de la ficha ${f.src === d.url ? 'es' : 'NO es'} la del listado, pintada ${f.pintada}, descargas repetidas ${otra}`;
     }
     comprobar(ok, `N9.94 (F5): ${txt}`, 'X135');
     await ctx.close();
