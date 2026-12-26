@@ -95,7 +95,7 @@ jobs:
       # no van a git (scraper.pipeline.git_guardar las excluye), así que esta caché es lo único que las conserva.
       - name: Recuperar páginas y lecturas guardadas de la ejecución anterior (un solo fichero)
         id: cache_restaurar
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: ${{ runner.temp }}/cache-datos/cache.tar.zst
           key: cache-datos-${{ github.run_id }}
@@ -111,21 +111,21 @@ jobs:
           fi
       # N9.81-A6: índice local de los release-groups de MusicBrainz (lo construye volcados.yml). Si no existe, recoger usa solo la API.
       - name: Recuperar el índice local de MusicBrainz (si existe)
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_mb.jsonl.gz
           key: volcado-mb-no-existe
           restore-keys: volcado-mb-
       # N9.653: detalles de cada disco sacados de la copia completa de MusicBrainz (volcados.yml); si no existe, se preguntan a la API.
       - name: Recuperar los detalles de la copia de MusicBrainz (si existen)
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_detalles.db
           key: volcado-detalles-no-existe
           restore-keys: volcado-detalles-
       # N9.312: índice de artistas del volcado (fichas y discografías de nuestros artistas); si no existe, `artistas` usa la API.
       - name: Recuperar el índice de artistas del volcado (si existe)
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_artistas.jsonl.gz
           key: volcado-artistas-no-existe
@@ -396,7 +396,7 @@ jobs:
           echo "HUMO_CODIGO_SHA=$SHA" >> "$GITHUB_ENV"
       - name: Recuperar páginas y lecturas guardadas (solo lectura; el humo no guarda caché)
         id: cache_restaurar
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: ${{ runner.temp }}/cache-datos/cache.tar.zst
           key: cache-datos-${{ github.run_id }}
@@ -406,14 +406,14 @@ jobs:
           f="$RUNNER_TEMP/cache-datos/cache.tar.zst"
           if [ -f "$f" ]; then tar -I zstd -xf "$f" && echo "Caché restaurada: $(find data/cache -type f | wc -l) ficheros"; else echo "Caché fría: todo se descarga (más lento)"; fi
       - name: Recuperar el índice local de MusicBrainz (si existe)
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_mb.jsonl.gz
           key: volcado-mb-no-existe
           restore-keys: volcado-mb-
       # N9.653: detalles de cada disco sacados de la copia completa de MusicBrainz (volcados.yml); si no existe, se preguntan a la API.
       - name: Recuperar los detalles de la copia de MusicBrainz (si existen)
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_detalles.db
           key: volcado-detalles-no-existe
