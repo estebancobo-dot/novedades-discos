@@ -2,7 +2,7 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**43 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 677 hechas, 106 unidas a otra y 159 descartadas.
+**44 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 677 hechas, 106 unidas a otra y 159 descartadas.
 
 ## 0. Ciclo de datos: análisis antes de seguir (23)
 
@@ -131,7 +131,7 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: Una carga entera con una sola escritura da los mismos discos; ningún módulo lee data/discos.json salvo el que prepara la web
    - Encontrado: Mensaje 526. N9.102-1h se cerró sin esto.
 
-## 10. Esperan una decisión tuya (6)
+## 10. Esperan una decisión tuya (7)
 
 28. **N9.425** · Decisión del usuario — ¿Quitar vaporwave (681 discos entran solo por esa etiqueta) y R&B (373)? Son géneros ajenos a los que pediste.
    - Se comprueba: Decisión del usuario registrada en data/peticiones.yaml y alias aplicados con prueba, o rechazados con motivo
@@ -153,6 +153,8 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
 33. **N9.407** · Decisión del usuario — ¿Quitar los discos que solo salen en bases de datos (MusicBrainz, ListenBrainz, Deezer) y que nadie más menciona, o dejarlos?
    - Se comprueba: Decisión del usuario; si pide quitarlos, prueba en tests/ de la regla y número de discos que salen
    - Encontrado: Recomendación: dejarlos. Medido el 22-dic: son 9.075 de 18.362. Con las 35 revistas nuevas, 317 ganan crítica. Exigir una segunda señal (dos etiquetas de género, 1.000 seguidores del artista o una crítica) quitaría 2.232; casi todos son discos reales de grupos pequeños.
+44. **N9.674** — ¿Quitar unos 75 discos que son otra versión de uno que ya existía? Ediciones especiales («Dark Horse Edition», unas 20), el mismo disco sin voz («Instrumental», unos 27) y sesiones de radio («Audiotree Live», «2 Meter Sessions», KEXP, 26). La regla ya aparta otras ediciones y grabaciones de radio, pero no reconoce estas.
+   - Se comprueba: Los discos con esos títulos, revisados uno a uno, salen solo si el usuario dice que sí; ningún disco nuevo de verdad se pierde
 
 ## 99. Fase siguiente: revisarlo todo (2)
 

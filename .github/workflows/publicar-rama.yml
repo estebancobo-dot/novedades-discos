@@ -102,7 +102,14 @@ jobs:
           exit "$puerta"
       - name: Fusionar a main y publicar la web
         if: steps.previo.outputs.listo == 'si'
+        env:
+          SHA_PROBADO: ${{ github.event.workflow_run.head_sha }}
         run: |
+          # 26-dic: se fusiona la punta de la rama, que puede llevar código subido mientras esto corría y sin probar. Ese envío tiene sus propias Pruebas y se publica después
+          git fetch -q origin "$RAMA"
+          if [ -n "$SHA_PROBADO" ] && ! git diff --quiet "$SHA_PROBADO" FETCH_HEAD -- . ':(exclude)docs' ':(exclude)*.md' ':(exclude)data/peticiones.yaml' ':(exclude)data/tareas.yaml' ':(exclude)data/tareas_cerradas.yaml'; then
+            echo "::notice::La rama lleva código posterior a lo probado ($SHA_PROBADO): no se publica ahora, lo harán las Pruebas de ese envío"; exit 0
+          fi
           # N1.7 (7-dic): aquí NO se sube nada a la rama de trabajo (antes chocaba con los commits de la sesión y de las cargas).
           # La unión con main solo se usó para probar; la fusión real la hace GitHub en el servidor (petición o /merges).
           n=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=${GITHUB_REPOSITORY_OWNER}:$RAMA&state=open" --jq '.[0].number // empty')

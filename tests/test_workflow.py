@@ -539,3 +539,30 @@ def test_un_paso_de_fluidez_en_rojo_no_tapa_los_siguientes():
     """26-dic: «Core Web Vitals» no corría si fallaba uno anterior, y su rojo salió dos tandas más tarde."""
     pasos = [p for p in _wf("pruebas.yml")["jobs"]["web"]["steps"] if "node tests/e2e/" in str(p.get("run")) and p.get("if", "").startswith("matrix.parte == 'fluidez'")]
     assert len(pasos) >= 5 and not [p["name"] for p in pasos[1:] if "!cancelled()" not in p["if"] and not p.get("continue-on-error")]
+
+
+def test_no_se_publica_codigo_subido_despues_de_las_pruebas(tmp_path):
+    """26-dic: el paso que fusiona cogía la punta de la rama, con lo que se hubiera subido mientras tanto. Se ejecuta el trozo real sobre un repositorio de verdad."""
+    import subprocess
+    pasos = yaml.safe_load(open(os.path.join(RAIZ, ".github/workflows/publicar-rama.yml"), encoding="utf-8"))["jobs"]
+    orden = next(p["run"] for j in pasos.values() for p in j["steps"] if p.get("name") == "Fusionar a main y publicar la web")
+    trozo = orden[:orden.index("# N1.7")] + "\necho FUSIONA\n"
+    g = lambda *a, d=tmp_path / "copia": subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@x", *a], cwd=d, check=True, capture_output=True, text=True).stdout.strip()
+    (tmp_path / "copia").mkdir()
+    g("init", "-q", "--bare", str(tmp_path / "origen"))
+    g("init", "-q", "-b", "rama")
+    g("remote", "add", "origin", str(tmp_path / "origen"))
+
+    def sube(fichero):
+        f = tmp_path / "copia" / fichero
+        f.parent.mkdir(exist_ok=True)
+        f.write_text(f.read_text() + "x" if f.exists() else "x")
+        g("add", "-A"), g("commit", "-qm", fichero), g("push", "-q", "origin", "rama")
+        return g("rev-parse", "HEAD")
+    corre = lambda sha: subprocess.run(["bash", "-e", "-c", trozo], cwd=tmp_path / "copia", env={**os.environ, "RAMA": "rama", "SHA_PROBADO": sha}, capture_output=True, text=True, check=True).stdout
+    probado = sube("scraper/a.py")
+    assert "FUSIONA" in corre(probado) and "FUSIONA" in corre("")
+    sube("docs/nota.md"), sube("data/tareas.yaml")
+    assert "FUSIONA" in corre(probado)                       # solo apuntes: sigue siendo lo probado
+    sube("scraper/a.py")
+    assert "FUSIONA" not in corre(probado)
