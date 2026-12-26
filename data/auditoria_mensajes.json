@@ -1,12 +1,12 @@
 {
  "cuenta": {
-  "datos": 151,
-  "fallo": 20,
+  "datos": 154,
+  "fallo": 15,
   "navegador": 30,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
-  "pendiente": 77
+  "pendiente": 81
  },
  "peticiones": [
   {
@@ -60,9 +60,9 @@
    "requisitos": [
     "R10"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "R10 · mapeo_sin_pendientes: aviso"
+    "R10 · mapeo_sin_pendientes: ok (datos)"
    ]
   },
   {
@@ -139,7 +139,7 @@
    "detalle": [
     "R26 · cobertura_campos: ok (datos)",
     "R26 · resenas_cobertura: fallo",
-    "R26 · resenas_por_mes: fallo",
+    "R26 · resenas_por_mes: ok (datos)",
     "R4 · sin_ep: ok (datos)"
    ]
   },
@@ -517,10 +517,10 @@
     "P9",
     "R37"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "R37 · ejecucion_sin_parar: aviso"
+    "R37 · ejecucion_sin_parar: ok (datos)"
    ]
   },
   {
@@ -631,9 +631,9 @@
     "R31",
     "R33"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
-    "R37 · ejecucion_sin_parar: aviso",
+    "R37 · ejecucion_sin_parar: ok (datos)",
     "R31 · web_publicada: ok (datos)",
     "R33 · estudio_repetible: ok (datos)"
    ]
@@ -654,7 +654,7 @@
    ],
    "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: aviso",
+    "R37 · ejecucion_sin_parar: ok (datos)",
     "R38 · modulos_con_prueba: ok (datos)",
     "R39 · rendimiento_movil: fallo",
     "R12 · llm_sin_pago: ok (datos)",
@@ -707,10 +707,10 @@
     "P9",
     "R37"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "R37 · ejecucion_sin_parar: aviso"
+    "R37 · ejecucion_sin_parar: ok (datos)"
    ]
   },
   {
@@ -835,7 +835,7 @@
     "P4 · registros_danados: ok (datos)",
     "R13 · coherencia_fuentes: ok (datos)",
     "R13 · muestra_de_referencia: ok (datos)",
-    "R13 · acuerdo_wikipedia: ok (datos)",
+    "R13 · acuerdo_wikipedia: fallo",
     "R3 · descubrimiento_referencias: ok (datos)"
    ]
   },
@@ -854,7 +854,7 @@
     "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)",
-    "R37 · ejecucion_sin_parar: aviso",
+    "R37 · ejecucion_sin_parar: ok (datos)",
     "K1 · capturas_al_dia: ok (datos)"
    ]
   },
@@ -955,11 +955,11 @@
    "requisitos": [
     "R13"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "R13 · coherencia_fuentes: ok (datos)",
     "R13 · muestra_de_referencia: ok (datos)",
-    "R13 · acuerdo_wikipedia: ok (datos)"
+    "R13 · acuerdo_wikipedia: fallo"
    ]
   },
   {
@@ -3918,9 +3918,10 @@
    "requisitos": [
     "R37"
    ],
-   "nivel": "fallo",
+   "nivel": "pendiente",
    "detalle": [
-    "R37 · ejecucion_sin_parar: aviso"
+    "R37 · ejecucion_sin_parar: ok (datos)",
+    "faltan N9.644, N9.649"
    ]
   },
   {
@@ -3931,9 +3932,10 @@
    "requisitos": [
     "R37"
    ],
-   "nivel": "fallo",
+   "nivel": "pendiente",
    "detalle": [
-    "R37 · ejecucion_sin_parar: aviso"
+    "R37 · ejecucion_sin_parar: ok (datos)",
+    "faltan N9.644, N9.649, N0.27, N9.596"
    ]
   },
   {
@@ -4606,6 +4608,34 @@
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
     "faltan N9.675"
+   ]
+  },
+  {
+   "id": "Q312",
+   "mensaje": 658,
+   "tambien": [],
+   "pide": "La lista de géneros se queda como está (no se juntan vecinos); el rediseño de géneros le decepciona: no ha cambiado casi nada",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.676"
+   ]
+  },
+  {
+   "id": "Q313",
+   "mensaje": 659,
+   "tambien": [],
+   "pide": "Resolver los géneros y no parar",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.676"
    ]
   }
  ]
