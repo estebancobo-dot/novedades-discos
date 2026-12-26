@@ -2240,6 +2240,12 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X313
+- id: X315
+  texto: La portada de la ficha sale al momento de nuestra copia y la de 1.200 px del original entra encima, también al ampliarla; con mala conexión no se pide
+  origen: data/peticiones.yaml (mensaje 651)
+  capa: web
+  comprobaciones:
+  - web:X315
 - id: X314
   texto: La página de un sello cuenta quién es (país, años, web, dueño, texto o logotipo) en al menos 8 de cada 10 de los 300 con más discos, y ningún logotipo apuntado falta
   origen: data/peticiones.yaml (mensaje 547)

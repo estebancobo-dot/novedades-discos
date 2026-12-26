@@ -21,7 +21,8 @@ def copia(tmp_path):
         "iso_3166_1": [["222", "US"], ["221", "GB"]],
         "release_country": [["10", "222", "2024", "1", "1"], ["11", "222", "2026", "3", "6"], ["11", "221", "2026", "3", "6"], ["12", "222", "2026", "9", "1"]],
         "release_unknown_country": [["20", "2026", N, N]],
-        "medium": [["1", "11", "1", "1", "", "0", "f", "7", "g"], ["2", "11", "2", "1", "", "0", "f", "5", "g"], ["3", "30", "1", "1", "", "0", "f", "9", "g"]],
+        "medium": [["1", "11", "1", "1", "", "0", "f", "7", "g"], ["2", "11", "2", "1", "", "0", "f", "5", "g"], ["3", "30", "1", "1", "", "0", "f", "9", "g"], ["4", "12", "1", "12", "", "0", "f", "12", "g"],
+                   ["5", "20", "1", "12", "", "0", "f", "0", "g"]],
         "recording": [["1", "rec-1", "Primera"], ["2", "rec-2", "Segunda"], ["9", "rec-9", "De otro"]],
         "track": [[str(i), "g", {"Primera": "1", "Segunda": "2"}.get(nombre, "8"), m, pos, "A1", nombre, "7", ms, "0", "h", datos] for i, (m, pos, nombre, ms, datos) in enumerate(
             [("2", "1", "Tercera\\\\B", N, "f"), ("1", "2", "Segunda", "61500", "f"), ("1", "1", "Primera", "200499", "f"), ("1", "0", "Escondida", "9", "f"), ("2", "2", "Datos", "9", "t"),
@@ -38,8 +39,8 @@ def copia(tmp_path):
         "artist": [["7", "a7", "Ana"], ["8", "a8", "Bea"]],
         "genre": [["1", "g1", "Acid House", "", "0", "x"]],
         "genre_alias": [["1", "1", "acid", "en", "0", "x"]],
-        "cover_art_archive.cover_art": [["400", "12"], ["401", "20"]],
-        "cover_art_archive.cover_art_type": [["400", "1"], ["401", "2"]],
+        "cover_art_archive.cover_art": [["400", "12"], ["401", "20"], ["402", "11"], ["403", "10"]],
+        "cover_art_archive.cover_art_type": [["400", "1"], ["401", "2"], ["402", "1"], ["403", "1"]],
     }
     c = tmp_path / "copia"
     c.mkdir()
@@ -169,3 +170,12 @@ def test_los_generos_de_la_copia_se_suman_a_los_del_fichero(copia, tmp_path):
     assert DM.generos_de_la_copia({"rutas": {"indice_detalles_mb": str(tmp_path / "no-esta.db")}}) == set() == DM.generos_de_la_copia({})
     copia.tablas.discard("genero")
     assert copia.generos() == []
+
+
+def test_la_portada_se_coge_de_la_edicion_digital_si_tambien_hay_foto_del_cd(copia, tmp_path):
+    """N9.681: Cover Art Archive daba la foto del CD o del vinilo (oscura, torcida o con la pegatina) teniendo la digital limpia. `Dos` no tiene portada: no sale."""
+    assert copia.portadas_digitales() == {G1: "r-tarde"} and "portada_digital" not in copia.de(G1)
+    import sqlite3
+    with sqlite3.connect(str(tmp_path / "detalles.db")) as db:
+        db.execute("DROP TABLE portada_digital")
+    assert DM.Detalles.abrir(str(tmp_path / "detalles.db")).portadas_digitales() == {}

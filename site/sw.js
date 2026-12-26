@@ -6,7 +6,7 @@ const VERSION = "v23";
 // N9.106-C6 y N9.503: portadas propias (img/… y las AVIF de portadas-<año>, en el mismo dominio) «caché primero» en su propia caché, con tope (se descartan las más antiguas); sobreviven a las versiones del cascarón.
 const PORTADAS = "portadas-v1", TOPE_PORTADAS = 3000, ES_FOTO = /\/(img|portadas-\d+\/p)\/.+\.(avif|webp|jpe?g|png)$/, ES_DATO = /\/data\/.+\.json$/;
 // Las de Cover Art Archive (discos nuevos que aún no hemos copiado) también se guardan: cada una da tres saltos y al recargar se pedía otra vez; la pantalla entera la esperaba (0,9 s, 25-dic)
-const DE_CAA = url => url.hostname === "coverartarchive.org" && /^\/release-group\/[^/]+\/front/.test(url.pathname);
+const DE_CAA = url => url.hostname === "coverartarchive.org" && /^\/release(-group)?\/[^/]+\/front/.test(url.pathname);
 const pedirFoto = peticion => DE_CAA(new URL(peticion.url)) ? fetch(peticion.url, { mode: "cors", credentials: "omit" }).catch(() => fetch(peticion)) : fetch(peticion);
 let GUARDADAS = 0;
 async function portadaPropia(e) {

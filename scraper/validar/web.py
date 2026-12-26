@@ -79,17 +79,16 @@ def tamano_sitio(c):
 
 @comprobacion
 def portadas_de_casa(c):
-    """N9.527: qué parte de las portadas sale de nuestras copias (`pa:` = repositorio del año, `img/` = este sitio) y no de una web ajena, que es de donde venía la espera."""
+    """N9.527: qué parte de las portadas sale de nuestras copias (`pa:` = repositorio del año) y no de una web ajena, que es de donde venía la espera."""
     portadas = [(d, d.get("portada") or "") for d in c.web.get("discos") or []]
     con = [(d, p) for d, p in portadas if p]
     if not con:
         return R("sin_datos", None, "no hay portadas que medir")
-    fuera = [(d, p) for d, p in con if not p.startswith(("pa:", "img/"))]
+    fuera = [(d, p) for d, p in con if not p.startswith("pa:")]
     ajenas = [(d, p) for d, p in fuera if not p.startswith("dz:")]      # Deezer prohíbe guardar copia: las suyas se enseñan desde su sitio a propósito (N9.503)
     pct = 100 * (1 - len(ajenas) / len(con))
     de = Counter("Deezer" if p.startswith("dz:") else "Cover Art Archive" if p.startswith("caa:") else "otras webs" for _, p in fuera)
-    detalle = f"{pct:.1f} % de {len(con)} portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: {', '.join(f'{k} {v}' for k, v in de.most_common()) or 'ninguna'}; {len(portadas) - len(con)} discos sin portada; " \
-        f"la foto grande de la ficha también es nuestra en el {100 * sum(p.startswith(('pa:', 'img/caa/', 'img/ext/')) for _, p in con) / len(con):.1f} %"      # las de img/p son de 400 px: la grande se pide fuera
+    detalle = f"{pct:.1f} % de {len(con)} portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: {', '.join(f'{k} {v}' for k, v in de.most_common()) or 'ninguna'}; {len(portadas) - len(con)} discos sin portada"
     return R("ok" if pct >= float(c.umb.get("portadas_de_casa_pct_min", 98)) else "aviso", round(pct, 1), detalle, [f"{d.get('artista')} – {d.get('titulo')}" for d, _ in ajenas])
 
 

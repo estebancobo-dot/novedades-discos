@@ -8,17 +8,17 @@ from scraper import portadas_diarias
 from scraper.portadas_diarias import decidir
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-fuera = lambda n: [{"portada": "caa:x"}] * n + [{"portada": "img/p/a.webp"}, {"portada": None}]
 A_MEDIAS = {"terminada": False, "fases": {"recoger": {"estado": "en_curso"}}}
+LISTA = {"2025": {"a": ""}, "2026": {"b": ""}}
 
 
-def test_se_copian_si_faltan_y_la_carga_no_esta_reescribiendo_la_web():
-    lista = {"variantes_propias": True}
-    assert decidir({**lista, "discos": fuera(132)}, {"terminada": True})[0]
-    assert decidir({**lista, "discos": fuera(132)}, A_MEDIAS)[0]                      # una carga recogiendo no estorba
-    assert decidir({"variantes_propias": False, "discos": fuera(0)}, {"terminada": True})[0]     # faltan las miniaturas
-    assert not decidir({**lista, "discos": fuera(2)}, {"terminada": True})[0]
-    assert not decidir({**lista, "discos": fuera(132)}, {"terminada": False, "fases": {"clasificar_2": {"estado": "hecha"}}})[0]
+def test_se_publica_si_hay_copias_nuevas_y_la_carga_no_esta_reescribiendo_la_web():
+    nuevas = {"2025": {"a": 800}, "2026": {"b": 800, "c": 800}}
+    assert decidir(LISTA, nuevas, {"terminada": True}) == (True, "1 portadas copiadas que la web aún no enseña")
+    assert decidir(LISTA, nuevas, A_MEDIAS)[0] and decidir({}, nuevas, A_MEDIAS)[0]                      # una carga recogiendo no estorba
+    assert decidir(LISTA, {"2025": {"a": 800}, "2026": {}}, {"terminada": True}) == (False, "0 portadas copiadas que la web aún no enseña")
+    for estado, si in (("en_curso", False), ("hecha", False), ("fallida", True)):
+        assert decidir(LISTA, nuevas, {"fases": {"clasificar_2": {"estado": estado}}})[0] is si
 
 
 def test_el_proceso_lanza_solo_portadas_y_web_en_su_cola():
@@ -37,19 +37,14 @@ def test_los_datos_se_actualizan_solos():
     assert yaml.safe_load(open(os.path.join(RAIZ, "data/config.yaml"), encoding="utf-8"))["persistencia"]["semanal_automatica"] is True
 
 
-def test_el_limite_el_motivo_y_lo_que_lee_el_proceso(tmp_path, monkeypatch, capsys):
+def test_lo_que_lee_el_proceso(tmp_path, monkeypatch, capsys):
     """N9.626: el proceso de GitHub solo mira la primera línea («si»/«no»); el motivo va aparte."""
-    lista = {"variantes_propias": True}
-    assert decidir({**lista, "discos": fuera(5)}, {"terminada": True}) == (True, "5 portadas vienen de fuera")
-    assert decidir({**lista, "discos": fuera(4)}, {"terminada": True}) == (False, "solo 4 portadas vienen de fuera")
-    assert decidir({**lista, "discos": [{"portada": "pa:1"}, {"portada": "dz:2"}]}, {}, 1) == (False, "solo 0 portadas vienen de fuera")
-    assert decidir({}, {"terminada": True}) == (True, "0 portadas vienen de fuera; faltan las miniaturas")
-    for estado, copiar in (("en_curso", False), ("hecha", False), ("fallida", True)):
-        assert decidir({**lista, "discos": fuera(9)}, {"fases": {"clasificar_2": {"estado": estado}}})[0] is copiar
-    monkeypatch.setattr(portadas_diarias, "cargar_config", lambda: {"portadas": {"diaria_minimo": 3}})
-    for n, dice in ((3, "si"), (2, "no")):
-        (tmp_path / "i.json").write_text(json.dumps({**lista, "discos": fuera(n)})), (tmp_path / "e.json").write_text('{"terminada": true}')
-        monkeypatch.setattr("sys.argv", ["x", f"--inicio={tmp_path / 'i.json'}", f"--estado={tmp_path / 'e.json'}"])
+    from scraper import portadas_anio
+    monkeypatch.setattr(portadas_anio, "navegador", lambda cfg: type("N", (), {"get": lambda s, u, **k: type("R", (), {"texto": '{"a": 800}'})()})())
+    (tmp_path / "e.json").write_text('{"terminada": true}')
+    for lista, dice in (({"2025": {"a": ""}, "2026": {"a": ""}}, "no"), ({"2025": {"a": ""}}, "si")):
+        (tmp_path / "l.json").write_text(json.dumps(lista))
+        monkeypatch.setattr("sys.argv", ["x", f"--lista={tmp_path / 'l.json'}", f"--estado={tmp_path / 'e.json'}"])
         assert portadas_diarias.main() == 0
         s = capsys.readouterr()
-        assert s.out == dice + "\n" and f"{n} portadas" in s.err
+        assert s.out == dice + "\n" and "portadas copiadas" in s.err

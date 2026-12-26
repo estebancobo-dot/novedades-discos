@@ -52,7 +52,7 @@ const html = fs.readFileSync(path.join(RAIZ, 'site/index.html'), 'utf8'), REGLA 
 if (!html.includes(REGLA)) fallos.push('red lenta: la regla de index.html ha cambiado: ponerla también aquí y en juegoPortada (01-base.js)');
 const enPagina = j => !j ? null : /-800\.avif/.test(j) ? null : j.replace(/, \S+ (800w|500w)$/, '');
 const pa = vm.runInContext('expandirPortada', ctx)('pa:2026/00000000-0000-0000-0000-000000000000');
-for (const u of [pa, 'img/p/0123456789abcdef.webp', 'https://coverartarchive.org/release-group/x/front-250', 'https://cdn-images.dzcdn.net/images/cover/x/250x250-000000-80-0-0.jpg',
+for (const u of [pa, vm.runInContext('expandirPortada', ctx)('pa:2026/0123456789abcdef'), 'https://coverartarchive.org/release-group/x/front-250', 'https://cdn-images.dzcdn.net/images/cover/x/250x250-000000-80-0-0.jpg',
   'https://is1-ssl.mzstatic.com/image/thumb/x/250x250bb.jpg', 'https://f4.bcbits.com/img/a1_2.jpg'])
   for (const tam of ['TAMANOS', 'TAMANOS_GRANDE', 'TAMANOS_HEROE']) {
     const j = lenta => js(`u => juegoPortada(u, ${tam}, ${lenta})`, u);

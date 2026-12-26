@@ -297,7 +297,6 @@ const ARRANQUE = (ARTISTA_DIRECTO ? Promise.all([pedirJSON("data/base.json"), da
 Promise.all([ARRANQUE, IDIOMA_LISTO])
   .then(([datos]) => {
     DATOS = datos;
-    SIN_VARIANTES = !datos.variantes_propias;     // N9.466b: sin variantes de 200 px en disco no se piden (cada una era un 404 + reintento)
     FECHA_DATOS = datos.actualizado; HOY = hoyWeb(FECHA_DATOS);
     SIGUIENDO = Object.fromEntries(Object.values(SIGUIENDO).map(a => [norm(a), a]));      // N9.534: las claves guardadas antes de igualar guiones y apóstrofos
     FAMA_CORTES = datos.fama_cortes || [];

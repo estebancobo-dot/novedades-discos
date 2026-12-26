@@ -48,7 +48,7 @@ const fechaDisco = d => d.fecha_exacta === false ? fechaAprox(d.fecha) : conAnio
 const TAMANOS_LISTA = "88px";
 // N9.629: el primer disco de la portada va a todo el ancho, con la frase de su reseña y el fondo del color de su foto
 const TAMANOS_HEROE = "(min-width: 900px) 440px, (min-width: 760px) 45vw, 100vw";
-const fotoMini = u => !u ? "" : u.includes("dzcdn.net") ? u.replace(/\/\d+x\d+-/, "/56x56-") : u.includes("mzstatic.com") ? u.replace(/\/\d+x\d+bb/, "/60x60bb") : RX_COPIA_PROPIA.test(u) && !SIN_VARIANTES ? u.replace(/\.webp$/, `-${COPIA_PEQUENA}.webp`) : u;
+const fotoMini = u => !u ? "" : u.includes("dzcdn.net") ? u.replace(/\/\d+x\d+-/, "/56x56-") : u.includes("mzstatic.com") ? u.replace(/\/\d+x\d+bb/, "/60x60bb") : u;
 // el color medio de la foto (en los listados) y, en las cabeceras grandes, además la foto en pequeño para el fondo (.con-ambiente)
 const tonoDe = (d, ambiente = false) => { const s = (/^[0-9a-f]{6}$/.test(d?.tono || "") ? `--tono:#${d.tono};` : "") + (ambiente && d?.portada ? `--amb:url("${encodeURI(fotoMini(d.portada))}");` : ""); return s ? ` style="${esc(s)}"` : ""; };
 function heroe(d) {

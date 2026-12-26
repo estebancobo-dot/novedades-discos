@@ -168,39 +168,41 @@ ritmo; ajustes en `data/config.yaml` → `humo`. No guarda caché ni toca `datos
 ## Portadas y ficheros de la web
 
 ### Las portadas en una frase
-Cada disco trae una dirección de foto (Deezer, Cover Art Archive, Bandcamp o una revista). La fase `portadas` guarda copias en `site/img` y la fase
-`web` decide, disco a disco, si usa la copia o manda al navegador a buscarla fuera.
+Cada disco trae una dirección de foto. Un repositorio por año guarda nuestra copia y la web la enseña al momento; si no hay copia, la pide a su sitio.
 
-### De dónde sale la foto de cada disco (contado el 23-dic en la web publicada, 18.429 discos)
+### De dónde sale la foto de cada disco (26-dic, 21.557 discos)
 | Origen | Discos | Cómo se ve |
 |---|---:|---|
-| Copia de Cover Art Archive (`portadas-2025` y `portadas-2026`, 400 y 800 px) | 14.583 | rápida y nítida |
-| Deezer, enlazada (sus condiciones no dejan copiar) | 2.625 | nítida; algo más lenta |
-| Copia de revistas y Bandcamp `img/p` (600 y 200 px) | 483 | rápida; 228 siguen a 400 px (su web no dejó volver a pedirlas) |
-| Otras (copia antigua o Cover Art Archive directa) | 5 | — |
-| Sin foto en ninguna fuente | 733 | dibujo con el nombre |
+| Nuestra copia (`portadas-2025`, `portadas-2026`): Cover Art Archive | 15.301 | al momento; en la ficha y al ampliar, 1.200 px |
+| Nuestra copia: Bandcamp y revistas | 528 | igual; las de revistas, hasta 800 px |
+| Deezer, enlazada (sus condiciones no dejan copiar) | 4.827 | nítida; algo más lenta |
+| Cover Art Archive directa, aún sin copiar | 88 | más lenta |
+| Sin foto en ninguna fuente | 813 | dibujo con el nombre |
 
-### Las copias de portadas (desde el 22-dic, N9.503)
-- **Cover Art Archive** (14.800 discos): un repositorio por año, `portadas-2025` y `portadas-2026` (`scraper/portadas_anio.py`), en AVIF de 400 px (16 KB, tarjetas) y 800 (43 KB, ficha). Una petición
-  cada 5 s y una tanda de 5 h al día (3.600) como mucho: el 22-dic pidió parar tras 9.322 seguidas a 3 s. La carga no le pide nada: solo baja las listas.
-- **Revistas y Bandcamp** (553 discos): desde el 26-dic (N9.681), los mismos repositorios, enteras; la web usa aún `site/img/p` hasta que estén.
-- **Deezer**: solo se enlaza (sus condiciones prohíben guardar copia).
-- Un 403, 429 o 503 para ese sitio y se sigue otro día; un 404, un veto de robots.txt o una foto rota se apuntan y no se repiten en 60 días; un fallo de red no se apunta.
-- Borradas el 23-dic, con permiso (N9.548): 15.362 fotos que la web ya no usaba. Quedan 4.562 ficheros en `site/img/p` (60 MB), 274 en `site/img/ext` y 4 en `site/img/caa`;
-  de ellos, 1.783 copias de Deezer que nadie usa y que esperan permiso para borrarse.
-- El nombre de la copia es la huella de la dirección de origen más «v2». Si un disco cambia de origen, se copia otra vez.
-- Hosts cerrados (`imagen_hosts` en `data/presupuesto_rendimiento.yaml`): la web solo pide a Deezer, Cover Art Archive, Bandcamp y Apple.
+### Cómo se copian (`scraper/portadas_anio.py`, N9.503 y N9.681)
+- La lanza cada repositorio, una vez al día y por turnos: 1 petición cada 5 s a Cover Art Archive y cada 4 a Bandcamp, 5 h como mucho. Primero lo nuevo, luego lo que hay que rehacer.
+- De una descarga de 1.200 px salen dos AVIF **enteros**, de 400 y 800 px (13 y 41 KB); las de Bandcamp y revistas, también un JPG de 500 para WhatsApp y RSS.
+- **Edición digital**: si Cover Art Archive tiene la portada del CD o del vinilo y la digital, se copia la digital (2.214 discos). La otra suele ser una foto del disco: oscura, torcida o con
+  pegatina; en 9 de 9 la digital era la limpia. Lo dice la copia de MusicBrainz (`data/discos_portada_digital.json`), sin preguntar a nadie.
+- `indice.json` (cuáles hay), `sin.json` (no existen; se reintentan a los 60 días), `enteras.json` (no recortadas), `ediciones.json` (de qué edición) y `tonos.json` (color mientras llega).
+- Un 403, 429 o 503: se para y se sigue otro día. Las webs de revistas que nos bloquean no se piden.
+- Deezer nunca se copia. En `site/img` quedan copias viejas que la web ya no usa; no se borran sin permiso.
+- La carga no copia nada: la fase `portadas` baja las listas. `portadas.yml`, cada noche, lanza `fases=portadas,web` si hay copias nuevas que la web no conoce.
 
-### Cuándo corre
-- En cada carga grande, tras `informe` y antes de `web`. No es crítica: si falla, la web sigue.
-- `portadas.yml`, cada noche: si en la portada de inicio publicada quedan 5 o más fotos de fuera, lanza `semanal.yml` con
-  `fases=portadas,web`, que tiene cola propia. No lo hace si una carga grande ya pasó de `clasificar_2` (reescribirían los mismos ficheros).
-- El 22-dic: 4.908 s en la ejecución suelta y 3.134 s dentro de la carga.
+### Por qué así (medido el 26-dic con las mismas fotos)
+| Opción | Resultado |
+|---|---|
+| Copia de 800 px | 0,12 s con 4G buena y 0,36 con lenta; en listas no pierde nada, en la ficha sí (54 puntos de 100 frente a 65) |
+| Original de 1.200 en Cover Art Archive | 1,3 y 2,3 s: por eso entra por detrás, sin esperarla |
+| Guardar también 1.080 px | 890-1.030 MB solo 2025: GitHub Pages admite 1.000 |
+| WebP, JPEG XL | WebP pesa más; JPEG XL no está en todos los móviles |
+| wsrv.nl, jsDelivr | 0,5-0,8 s y sin garantías; jsDelivr no admite repositorios de más de 50 MB |
+| Comparar con otra fuente para hallar equivocadas | 400 discos: ninguna de otro disco; 24 distintas, casi todas por la edición |
 
-### La web en el navegador (`site/js/01-base.js`, `02-portadas.js`, `site/sw.js`)
-- Las fotos se piden cuando se acercan (30 % de pantalla al abrir; 200-300 % desde 1 s después). Una petición empezada nunca se cancela.
-- Prioridad alta solo a lo visible; 200, 400 o 600 px según el hueco; color medio de la foto mientras llega (solo primera pantalla).
-- El navegador guarda hasta 1.200 fotos nuestras; las de fuera no.
+### En el navegador (`site/js/01-base.js`, `02-portadas.js`, `site/sw.js`)
+- La ficha pinta la foto que ya se veía, encima la de 800 y, cuando no queda otra foto en camino, la de 1.200 (`masNitida`). No la pide con mala conexión o ahorro de datos, ni la pone si no es la misma foto.
+- Una sola reserva de fotos (`pedirFotos`): primero lo que se ve, luego lo que viene al bajar. Las portadas guardadas en el móvil: hasta 3.000.
+- Hosts cerrados (`imagen_hosts` en `data/presupuesto_rendimiento.yaml`): nuestras copias, Deezer, Cover Art Archive, Bandcamp y Apple.
 
 ### Los ficheros de la web (`scraper/web/`, unos 35 s)
 `python -m scraper.web` lee `data/*.json` y escribe: `inicio.json` (lo que se ve al abrir) e `inicio_resto.json`; `anio/`; `genero/`; `artistas/`;
