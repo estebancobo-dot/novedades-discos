@@ -551,10 +551,68 @@
    "desviacion_pct": -4.8
   },
   "mapear": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-26T20:53:32+00:00",
-   "segundos": 0,
-   "estimado_seg": 33
+   "segundos": 71,
+   "estimado_seg": 33,
+   "fin": "2026-12-26T20:54:47+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 115.2,
+   "unidades": {
+    "hechas": 12,
+    "total": 12,
+    "muestras": [
+     [
+      0.7,
+      0
+     ],
+     [
+      9.1,
+      1
+     ],
+     [
+      20.9,
+      2
+     ],
+     [
+      29.1,
+      4
+     ],
+     [
+      35.0,
+      5
+     ],
+     [
+      43.1,
+      6
+     ],
+     [
+      55.1,
+      8
+     ],
+     [
+      62.9,
+      10
+     ],
+     [
+      71.0,
+      12
+     ]
+    ]
+   },
+   "servicios": {
+    "wikidata.org": {
+     "red": 36,
+     "cache": 6,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 6737,
+     "hallados": 36,
+     "bytes": 1167678
+    }
+   },
+   "peticiones": 36
   }
  },
  "ejecucion": {
@@ -580,14 +638,14 @@
  ],
  "contadores": {
   "wikidata.org": {
-   "red": 94,
-   "cache": 0,
+   "red": 130,
+   "cache": 6,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 18460,
-   "hallados": 94,
-   "bytes": 4353345
+   "ms": 25197,
+   "hallados": 130,
+   "bytes": 5521023
   },
   "api.discogs.com": {
    "red": 891,
@@ -811,5 +869,5 @@
    "bytes": 4558783
   }
  },
- "renovada": "2026-12-26T20:53:21+00:00"
+ "renovada": "2026-12-26T20:54:47+00:00"
 }
