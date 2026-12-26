@@ -97,6 +97,8 @@ LETRAS = str.maketrans({"ø": "o", "Ø": "O", "æ": "ae", "Æ": "Ae", "œ": "oe"
 def similitud(a: str | None, b: str | None) -> float:
     # estas letras no se separan en letra y acento: «MØL» quedaba en «m l» y no se parecía a «MOL». Solo al comparar: en `normalizar` cambiarían los identificadores
     na, nb = (normalizar(t if not t or t.isascii() else t.translate(LETRAS)) for t in (a, b))
+    if not na and not nb and a and b:            # los dos sin letras latinas («新しい日々»): se comparan tal cual
+        na, nb = a.casefold().strip(), b.casefold().strip()
     if not na or not nb:
         return 0.0
     if na == nb:

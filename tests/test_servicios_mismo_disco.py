@@ -161,3 +161,22 @@ def test_theaudiodb_con_dos_artistas_del_mismo_nombre(tmp_path):
     dos = {"artists": [{"strArtist": "Nirvana", "strGenre": "Psych", "strMusicBrainzID": "uk"}, {"strArtist": "Nirvana", "strGenre": "Grunge", "strMusicBrainzID": "us"}]}
     pide = lambda mbid, n: Extras(Nav(lambda u: dos), {"theaudiodb": {"url": "https://x/{artista}"}}, str(tmp_path / f"{n}.json")).theaudiodb("Nirvana", mbid)
     assert pide("us", 1) == ["Grunge"] and pide(None, 2) == ["Psych"] and pide("otro", 3) == []
+
+
+def test_un_disco_que_deezer_ha_juntado_con_otro_no_se_pide_en_cada_carga(tmp_path):
+    """Se pide el 5 y contesta con el 9: al no coincidir los números se volvía a preguntar siempre (474 discos)."""
+    nav = Nav(lambda u: ficha(9, "Uno"))
+    ex = Extras(nav, {}, str(tmp_path / "c.json"))
+    for _ in range(3):
+        assert ex.deezer_exacto("https://www.deezer.com/album/5", "Legacy Pilots", "Uno")["id"] == 9
+    assert len(nav.urls) == 1
+    d = {}
+    poner_deezer(d, ex.deezer_exacto("https://www.deezer.com/album/5", "Legacy Pilots", "Uno"))
+    assert not {"pedido", "titulo"} & set(d["deezer"])          # son apuntes de la caché, no del disco
+
+
+def test_los_nombres_sin_letras_latinas_no_comparten_ficha(tmp_path):
+    nav = Nav(lambda u: {"data": [ficha(1, "新しい日々", "羊文学"), ficha(2, "夜の歌", "羊文学")]})
+    ex = Extras(nav, {}, str(tmp_path / "c.json"))
+    assert [ex.deezer("羊文学", t)["id"] for t in ("新しい日々", "夜の歌")] == [1, 2]
+    assert similitud("羊文学", "羊文学") == 1 and similitud("羊文学", "きのこ帝国") < 0.5 and similitud("", "") == similitud("†", None) == 0

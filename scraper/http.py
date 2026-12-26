@@ -13,6 +13,7 @@ import random
 import threading
 import time
 from dataclasses import dataclass
+from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse
 
 import requests
@@ -100,7 +101,10 @@ def _segundos(valor: str | None) -> float:
     try:
         return max(0.0, float(valor)) if valor else 0.0
     except ValueError:
-        return 0.0          # fecha HTTP u otro formato: se usa la espera por defecto
+        try:                # la otra forma que admite HTTP: la hora a la que se puede volver
+            return max(0.0, parsedate_to_datetime(valor).timestamp() - time.time())
+        except (ValueError, TypeError):
+            return 0.0      # otro formato: se usa la espera por defecto
 
 
 def _texto(r) -> str:
@@ -141,7 +145,7 @@ class _Adaptador(HTTPAdapter):
             nav._esperar(host)
             nav.peticiones += 1
             nav._contar(host, "red")
-            t0, r, error = time.time(), None, None
+            t0, r, error, pide = time.time(), None, None, 0.0
             try:
                 r = self.enviar(request, **kw)
                 if not kw.get("stream"):
@@ -170,7 +174,7 @@ class _Adaptador(HTTPAdapter):
                 else:                                     # MusicBrainz, saturado, aguanta más reintentos que el resto
                     quedan = nav.p["reintentos_503" if "musicbrainz.org" in host else "reintentos_5xx"]
                     seg = max(pide, nav._retroceso(nav.p["espera_503_seg"], intento))
-            if intento > quedan or esperado + seg > nav.p["espera_total_max_seg"]:
+            if intento > quedan or esperado + seg > max(nav.p["espera_total_max_seg"], pide):      # si la web dice cuánto (hasta `retry_after_max_seg`), se le hace caso
                 if error or motivo or r.status_code != 429:
                     nav._fallo(host)
                 if error or motivo and (not r.content.strip() or nav._error_pasajero(r)):

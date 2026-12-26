@@ -7,7 +7,7 @@ const azar = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 function combinacion(r, D, medios) {
   // se parte de un disco de verdad para que la mayoría de las combinaciones den algo
   const d = D[Math.floor(r() * D.length)], f = {}, si = p => r() < p;
-  if (si(.4)) f.familia = d.familias[Math.floor(r() * d.familias.length)];
+  if (si(.4) && d.familias.length) f.familia = d.familias[Math.floor(r() * d.familias.length)];
   if (si(.4) && d.subgeneros.length) f.sub = d.subgeneros.slice(0, si(.3) ? 2 : 1).join(',');
   if (si(.3) && d.pais) f.pais = d.pais;
   if (si(.3) && d.medios?.length) f.medio = medios[d.medios[0]].id;

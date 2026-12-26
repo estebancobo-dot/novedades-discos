@@ -91,7 +91,7 @@ def poner_deezer(d: dict, dz: dict) -> None:
         quitar_deezer(d)
         if tenia_enlace and dz.get("url"):
             d.setdefault("enlaces", {})["deezer"] = dz["url"]
-    d["deezer"] = {k: v for k, v in dz.items() if k != "titulo"}
+    d["deezer"] = {k: v for k, v in dz.items() if k not in ("titulo", "pedido")}
 
 
 def completar_con_deezer(d: dict, ex: "Deezer", cfg: dict) -> bool:
@@ -139,7 +139,7 @@ class Deezer(Servicio):
     def deezer(self, artista: str, titulo: str, fecha: str | None = None, sin_portada: bool = False, pistas: int | None = None) -> dict:
         """Disco en Deezer (API pública, sin clave): enlace, tipo (album/ep/single),
         fecha, pistas y portada. Sirve también para el reproductor de 30 s."""
-        k = f"dz:{normalizar(artista)}|{normalizar(titulo)}"
+        k = self._clave(artista, titulo)
         previo = self.cache.get(k)
         dias = int((self.cfg.get("deezer") or {}).get("reintentar_dias", 7))
         adelanto = es_adelanto(previo)              # N9.603: el sencillo de adelanto con el nombre del álbum no vale para siempre: el álbum aparece cuando sale
@@ -187,6 +187,11 @@ class Deezer(Servicio):
         return {} if res.get("_no") else res
 
     @staticmethod
+    def _clave(artista: str, titulo: str) -> str:
+        """Sin letras latinas `normalizar` no deja nada, y todos esos discos compartían la misma casilla."""
+        return "dz:" + "|".join(normalizar(x) or (x or "").casefold().strip() for x in (artista, titulo))
+
+    @staticmethod
     def _por_mirar(previo: dict, titulo: str, pistas: int | None) -> bool:
         """N9.672: una ficha encontrada por nombre valía para siempre, también la de otro volumen. Las guardadas sin su título se buscan otra vez, una sola,
         si nuestro título lleva número o no tienen las mismas canciones (unas 700 de 8.056)."""
@@ -196,7 +201,7 @@ class Deezer(Servicio):
 
     def deezer_fuera(self, artista: str, titulo: str):
         """El número de la ficha que se le dio a este disco y era de otro."""
-        return (self.cache.get(f"dz:{normalizar(artista)}|{normalizar(titulo)}") or {}).get("fuera")
+        return (self.cache.get(self._clave(artista, titulo)) or {}).get("fuera")
 
     def deezer_exacto(self, enlace: str | None, artista: str, titulo: str) -> dict:
         """N9.103-2.9: el disco del enlace que da MusicBrainz, sin buscar por texto (que confundía «Odyssey of Noise Vol. IV» y «Vol. V»). Si lo
@@ -205,8 +210,8 @@ class Deezer(Servicio):
         if not m:
             return {}
         k = f"dzi:{m.group(1)}"
-        for previo in (self.cache.get(k), self.cache.get(f"dz:{normalizar(artista)}|{normalizar(titulo)}")):
-            if previo and str(previo.get("id")) == m.group(1):
+        for previo in (self.cache.get(k), self.cache.get(self._clave(artista, titulo))):
+            if previo and m.group(1) in (str(previo.get("id")), previo.get("pedido")):
                 return previo
         if self.cache.get(k):                       # «no está» de otra carga
             if not self._toca_reintentar_deezer(self.cache[k], None, int((self.cfg.get("deezer") or {}).get("reintentar_dias", 7))):
@@ -214,7 +219,8 @@ class Deezer(Servicio):
         d = self._json("deezer", f"https://api.deezer.com/album/{m.group(1)}")
         if d is None:
             return {}
-        self.cache[k] = self._ficha_deezer(d) if d.get("id") else {"_no": dt.date.today().isoformat()}
+        # Deezer junta discos repetidos y contesta con otro número: si no se apunta el pedido, se vuelve a preguntar en cada carga (474 discos)
+        self.cache[k] = {**self._ficha_deezer(d), "pedido": m.group(1)} if d.get("id") else {"_no": dt.date.today().isoformat()}
         return self.cache[k] if d.get("id") else {}
 
     @staticmethod
