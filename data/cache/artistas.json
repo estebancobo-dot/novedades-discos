@@ -1888,6 +1888,51 @@
 "rg_total": 0,
 "wd_visto": 2
 },
+"0032436d-b50c-45dc-89f7-0bc01f3de646": {
+"discografia": [
+{
+"a": "2026",
+"rg": "09d0ba28-6528-45e6-863e-2da433c09223",
+"t": "The One Who Propels",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "de142933-fe98-4e6c-abed-3fc46090598d",
+"t": "Ocean of Silence",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "3266a03a-3ad7-4d0d-b558-d06be9109e65",
+"t": "Indistinct Beacon",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "813ebf40-3b56-4b90-b00c-1c78aa50e4b9",
+"t": "Still Unavailing",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Gavran",
+"origen": {
+"ciudad": "Rotterdam",
+"genero": [
+"doom-metal",
+"post-metal",
+"progressive-metal"
+],
+"inicio": "2018",
+"pais": "NL",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "0035af78-e7c0-46cb-ad4b-7672d736c1df": {
 "discografia": [
 {
@@ -6731,6 +6776,64 @@
 },
 "rg_leidos": 14,
 "rg_total": 14,
+"wd_visto": 2
+},
+"00dac258-56c1-439f-b6c9-c3a463ec5903": {
+"discografia": [
+{
+"a": "2025",
+"rg": "0fd2d4a1-d3bd-4471-94a7-9b662b500015",
+"t": "Where Angels Fear to Tread",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "080ed583-c960-4056-bbe1-312c2086145b",
+"t": "Sacrifice",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "703b9144-d1eb-4e93-91e6-b3e6c0fd3462",
+"t": "Nothingness Forever",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Surfaced",
+"origen": {
+"genero": [
+"metalcore"
+],
+"inicio": "2023",
+"miembros": [
+{
+"d": "2023",
+"m": "7b58404a-30c9-4de7-ad85-16a7fff91f2b",
+"n": "Blake Smith"
+},
+{
+"d": "2023",
+"m": "ae2cc077-2883-419c-9c1b-b4aaa59a85d6",
+"n": "JP Kaine"
+},
+{
+"d": "2023",
+"m": "2367c645-0012-4c9e-a629-ea1f68bd309d",
+"n": "Quinton Steyn"
+},
+{
+"d": "2023",
+"m": "0fcd7a20-6ee5-4c8b-888c-629f5da2db1f",
+"n": "Zayden Welch"
+}
+],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
 "wd_visto": 2
 },
 "00db9cec-0e44-47b2-9659-7d516b3ed304": {
@@ -24860,6 +24963,25 @@
 "rg_total": 35,
 "wd_visto": 2
 },
+"0208c964-b499-4f14-9e8f-6f47df4ef8da": {
+"discografia": [
+{
+"a": "2025",
+"rg": "1628cd60-e129-4d69-9a27-63adca5de51f",
+"t": "Chaos Era",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Midnight Rodeo",
+"origen": {
+"pais": "GB"
+},
+"rg_leidos": 1,
+"rg_total": 1,
+"wd_visto": 2
+},
 "020c203f-0c6b-473e-ae98-734e87afbeb4": {
 "discografia": [
 {
@@ -31541,6 +31663,28 @@
 },
 "rg_leidos": 3,
 "rg_total": 3,
+"wd_visto": 2
+},
+"0325633c-8257-4eed-9cd4-35b7ab1d3c48": {
+"discografia": [
+{
+"a": "1986",
+"rg": "7e15ab24-db15-3396-bcaa-945e81091ebc",
+"t": "Different Breed",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Beltane Fire",
+"origen": {
+"fin": "1989",
+"inicio": "1983",
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "032df649-daf7-4bd5-b714-959d2b10fc7d": {
@@ -38460,6 +38604,39 @@
 "rg_total": 0,
 "wd_visto": 2
 },
+"03a669ef-3b59-43cb-b055-62d332e171da": {
+"discografia": [
+{
+"a": "2025",
+"rg": "4cf52381-4ec6-4b15-ad28-bddec93c0432",
+"t": "Deep Living",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "26fc687e-26e4-4255-959c-23b5ef987af9",
+"t": "Some Things Take Work",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "e146f277-1fcb-46c3-8f9e-b8b3d96d1e08",
+"t": "What Big Eyes",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Lower Slaughter",
+"origen": {
+"ciudad": "Brighton",
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
 "03aabe42-232d-45aa-bbd6-6685bfce5a3e": {
 "discografia": [
 {
@@ -40673,6 +40850,34 @@
 },
 "rg_leidos": 16,
 "rg_total": 16,
+"wd_visto": 2
+},
+"0438a8ea-62c3-4c68-a1bd-be39ddb6349c": {
+"discografia": [
+{
+"a": "2026",
+"rg": "726b7332-d80a-4744-8d7a-90f55053cfca",
+"t": "Cathexis",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "89459e39-4211-47ec-9218-c979fc052441",
+"t": "Sanctum: Sic Transit Gloria Mundi",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Phendrana",
+"origen": {
+"ciudad": "Ciudad de México",
+"inicio": "2016",
+"pais": "MX",
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "043b8eff-be15-418d-82f9-7aa03f0c2516": {
@@ -49052,6 +49257,37 @@
 "rg_total": 12,
 "wd_visto": 2
 },
+"0568e25d-fa68-49ad-9149-e7276289de84": {
+"discografia": [
+{
+"a": "2025",
+"rg": "b0c5bbfa-aae6-45b4-863d-56a1facc28cb",
+"t": "I like it / I hate it",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "808e03ea-4bd9-4cfe-a0e0-a63a0d6c3247",
+"t": "Even the best are the worst",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "02d3c69c-caf5-4751-8cad-e5d20d614f4f",
+"t": "Songs About Sally",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Diesein",
+"origen": {
+"pais": "DE"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
 "0568e321-d42b-4da4-a025-2643c9fc13dd": {
 "discografia": [
 {
@@ -50240,6 +50476,83 @@
 },
 "rg_leidos": 83,
 "rg_total": 83,
+"wd_visto": 2
+},
+"058534fc-e9b6-4e2a-a2cf-2f894c54bec5": {
+"discografia": [
+{
+"a": "2025",
+"rg": "5bb90853-0d2d-4cdc-b7e8-ae6b2ae19319",
+"t": "The Path",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "9752b756-2d70-407e-bf28-cd14591be74a",
+"t": "The Agony Index",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "9b6cce61-f7fc-4f9d-afee-4ca3b761b4c8",
+"t": "Sinner",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "791c3208-7ac8-45b7-bab0-32ac1b161ad8",
+"t": "Thorn",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "17d45cf6-b68a-4a72-ac48-62a23075afdd",
+"sec": [
+"Compilation"
+],
+"t": "Memory Corrosion",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "4e6da713-6fc4-4739-8f3a-3b6d83519b20",
+"t": "Cover Story",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "8438bbe8-5ef1-4044-977c-fb44ed45a22e",
+"t": "Destruction EP",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "ef0267ef-74cc-46f3-b72f-9e16a3ee1943",
+"t": "The Dissociation EP",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "7e5701d1-9123-49d9-bb5d-b3dc7fa19a0a",
+"t": "Chained, Burnt and Split",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "a655609b-1316-48b1-96ca-745b84d6231f",
+"t": "Broken",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Inva//id",
+"origen": {
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 18,
+"rg_total": 18,
 "wd_visto": 2
 },
 "0585df2c-f905-45e7-b772-0f3057bcf3d9": {
@@ -55400,6 +55713,71 @@
 },
 "rg_leidos": 139,
 "rg_total": 139,
+"wd_visto": 2
+},
+"0686f3fa-a8d7-4924-8e48-7cfd951351c6": {
+"discografia": [
+{
+"a": "2025",
+"rg": "2e66a0ac-164e-48ff-bec2-b00573fdb0cf",
+"t": "Fust",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "e3cd1360-d12e-4f3b-ba29-1f839d8e9b43",
+"t": "Tides",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "2b20aad6-6206-40c0-9d8e-7c4a365ef9ed",
+"t": "Marking the Day",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "2f13a5bf-eb76-46ad-be87-5e2ebb0fbdd4",
+"t": "Holy Giants",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "821796fa-8d54-47f8-a4ee-72d38275ce6c",
+"sec": [
+"Demo"
+],
+"t": "DFWG",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Nomadic Rituals",
+"origen": {
+"genero": [
+"doom-metal"
+],
+"inicio": "2012",
+"miembros": [
+{
+"m": "7d62e552-267a-402b-9e36-ca94f797bd73",
+"n": "Craig Trevor Carson"
+},
+{
+"m": "39f369d5-2526-4417-8d96-91ef766efbc8",
+"n": "Mark Smyth"
+},
+{
+"m": "0e934a31-070c-413c-8ec2-22e433a7428e",
+"n": "Peter Hunter"
+}
+],
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 7,
+"rg_total": 7,
 "wd_visto": 2
 },
 "068bd7ab-c38e-4fae-8ed2-cb0c153ed68f": {
@@ -74228,6 +74606,44 @@
 "rg_total": 6,
 "wd_visto": 2
 },
+"07aca977-3bc8-4c62-bceb-9dcea5fdbf2c": {
+"discografia": [
+{
+"a": "2026",
+"rg": "0dde7daa-4d41-4e82-a955-bab180891b02",
+"t": "Biomes",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "d8ae7ebf-9ca7-4d6e-8c85-fb3c0b22c718",
+"t": "Voyage",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "afbe1f83-b852-439e-8cdf-640edc600945",
+"t": "Sylvain",
+"tipo": "EP"
+},
+{
+"a": "2017",
+"rg": "5f31ea55-5105-4060-9777-631003a06459",
+"t": "Grant the Sun",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Grant The Sun",
+"origen": {
+"pais": "NO",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "07c24b18-8de0-497a-860d-98803a6fc43a": {
 "discografia": [
 {
@@ -79286,6 +79702,73 @@
 },
 "rg_leidos": 0,
 "rg_total": 0,
+"wd_visto": 2
+},
+"083f429c-3548-4d89-9796-d5f957f4c289": {
+"discografia": [
+{
+"a": "2026",
+"rg": "293af855-e613-4c0e-b758-19e459b73c77",
+"t": "Eternal Mistake",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "c4712b34-0ae1-4955-bd57-0e9efbe02cd8",
+"sec": [
+"Remix"
+],
+"t": "Strings From the Edge of Sound (remixed)",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "b0407289-6c25-485a-b38f-f92b40b9f1ef",
+"t": "Strings From the Edge of Sound",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "0119846d-8f8d-4dbf-b14f-e074bb9081c7",
+"t": "Room 101",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "c9558c0e-6157-4fda-a2f1-795341bafb7e",
+"t": "The Day Is Done",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "e076e67a-94d6-47e7-bbe5-e5aaa7e9db13",
+"t": "Silence Between Sounds",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "c44c9d83-257f-48bc-92e9-cd3db0b9ac3f",
+"t": "Odd Trip",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "0aa9188e-1a05-4601-be8d-db86c77e1508",
+"t": "Karmamoi",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Karmamoi",
+"origen": {
+"inicio": "2008",
+"pais": "IT",
+"tipo": "Group",
+"wikidata": "Q16568623"
+},
+"rg_leidos": 8,
+"rg_total": 8,
 "wd_visto": 2
 },
 "0845d9a3-2083-4fc1-bd5f-e49de92ae945": {
@@ -86102,6 +86585,80 @@
 "rg_total": 16,
 "wd_visto": 2
 },
+"0981edf0-cc05-4505-8587-301c829043db": {
+"discografia": [
+{
+"a": "2026",
+"rg": "43d27e0d-6e2b-47f2-beea-7b56a8dd937d",
+"t": "Filter",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "e1a5bcde-3ed4-4ff4-9f6d-27e61c5e6015",
+"t": "Mordant Lake",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "4a45bf82-cb79-42eb-9e9a-5af0b96dacb2",
+"t": "Polarchoral",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "1f55b6b9-d8d6-4022-8a58-c79e6f2b57d8",
+"t": "one thousand birds symphony",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "dfd797a6-fbbc-414f-84e3-57651f2f4224",
+"t": "One Thousand Birds",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "519d4ed2-84ff-49c3-a163-82c120be3178",
+"t": "The Grey of Granite Stone",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "56f4bc16-2c6c-4f57-be9a-bd46750c0c8a",
+"sec": [
+"Remix"
+],
+"t": "Refractions",
+"tipo": "EP"
+},
+{
+"a": "2015",
+"rg": "ee85440e-1872-4eb2-9440-af20ea660361",
+"t": "Alexandrine",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "42303d46-2ee5-4d46-9cef-f34edd69688b",
+"t": "Propeller",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "GRICE",
+"origen": {
+"genero": [
+"experimental-rock"
+],
+"pais": "GB",
+"tipo": "Person"
+},
+"rg_leidos": 12,
+"rg_total": 12,
+"wd_visto": 2
+},
 "09830e79-cc8d-422f-ae25-6efde4320b73": {
 "discografia": [
 {
@@ -89230,6 +89787,48 @@
 },
 "rg_leidos": 9,
 "rg_total": 9,
+"wd_visto": 2
+},
+"09fef48e-1727-46b1-b105-000da7cdd81d": {
+"discografia": [
+{
+"a": "2026",
+"rg": "6644de40-d03f-43b0-9f30-ca481dd7caf3",
+"t": "Turned to Stone: Chapter 10: Ten East/Softsun",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "4e0d8559-febc-466c-bae9-2b603e17ba1e",
+"t": "Eternal Sunrise",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "11ca8a56-aeb9-42ee-9c46-8dff5756cb04",
+"t": "Daylight in the Dark",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "SoftSun",
+"origen": {
+"genero": [
+"shoegaze",
+"stoner-rock"
+],
+"miembros": [
+{
+"m": "59c0c3bc-a6ec-4bb2-b606-7f9066a5cf10",
+"n": "Daniel Joeright"
+}
+],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
 "wd_visto": 2
 },
 "09ff9713-9d4d-4d4e-a8b2-c3bdeb318006": {
@@ -96387,6 +96986,31 @@
 },
 "rg_leidos": 23,
 "rg_total": 23,
+"wd_visto": 2
+},
+"0b719827-9fe5-4525-80ba-ee8a5fdfa22c": {
+"discografia": [
+{
+"a": "2025",
+"rg": "74cc8af2-9eec-47a4-864c-3c37b1f361ce",
+"t": "Surface | Essence",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "ac9b7780-1351-4974-a61d-f51e2de009f5",
+"t": "The Endless Mountain",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "After Nations",
+"origen": {
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "0b76f632-25fa-4681-9862-86499c28afd3": {
@@ -106098,6 +106722,49 @@
 },
 "rg_leidos": 3,
 "rg_total": 3,
+"wd_visto": 2
+},
+"0d32e8a2-edfd-48bb-83c1-d78081138f31": {
+"discografia": [
+{
+"a": "2026",
+"rg": "59506898-f638-4b8c-9111-165d5fa82729",
+"sec": [
+"Field recording"
+],
+"t": "Particularly Dangerous Situation",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "27e67211-e224-4b1e-aade-c9c8fb728e2f",
+"sec": [
+"Field recording"
+],
+"t": "The Night the Stars Fell",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "d2870019-2050-44be-ac57-196a2e49ed3b",
+"t": "On the Darkest Day, You Took My Hand and Swore It Will Be Okay",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "0cb0b5a6-1d0e-464d-add5-69503c51a547",
+"t": "Bioaccumulation",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Ian Wellman",
+"origen": {
+"tipo": "Person"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "0d351b4b-7986-4fd2-ac7f-40fdf2a34c71": {
@@ -165636,6 +166303,41 @@
 "rg_total": 3806,
 "wd_visto": 2
 },
+"12607229-c7e8-4cc5-926b-fef5f60f2934": {
+"discografia": [
+{
+"a": "2026",
+"rg": "aba3790d-67c9-4d8a-8fa8-57d2aa4f7aff",
+"t": "Bloccstar",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "df5a01b9-f194-4c40-98b0-8cbce6c09aa5",
+"t": "blair babies",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "3cc84394-b475-4aee-a570-628c24b8ebfd",
+"sec": [
+"Mixtape/Street"
+],
+"t": "LAMBETH AKA A DUNRAVEN BABES",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Ceebo",
+"origen": {
+"pais": "GB",
+"tipo": "Person"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "126c5390-15a4-4a5f-80a2-0033b44cfe20": {
 "discografia": [
 {
@@ -172036,6 +172738,62 @@
 "rg_total": 0,
 "wd_visto": 2
 },
+"1364ea7d-ec97-4e25-9ab4-8f73fbd4a0f5": {
+"discografia": [
+{
+"a": "2025",
+"rg": "c500b1c6-1874-451e-8e1b-b6f755dc2ea5",
+"t": "Opaque",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "de4cb9de-c49f-4af9-8369-9fb944dbf6fa",
+"t": "Simple Distractions",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "767d1955-372a-45fa-b966-df2ecc4b0c1e",
+"t": "Deep Cuts",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "6d0bd7c8-9af6-4d7e-9788-a8e3bf2a9b34",
+"t": "Inhabitations of Time",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "56a67284-a6e3-4637-aa6f-26bee7f5c570",
+"t": "The Envoy",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "910e1015-5ba3-4353-a1ac-8f1a096b4018",
+"t": "Blood::Muscles::Bones",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "f5f46736-2c21-4afe-ad48-ea63156a4b4f",
+"t": "Rusty Eyes and Hydrocarbons",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Street Eaters",
+"origen": {
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 7,
+"rg_total": 7,
+"wd_visto": 2
+},
 "1365d91d-ebbb-4f8e-83cb-9fbbd7c62b8d": {
 "discografia": [
 {
@@ -173231,6 +173989,36 @@
 },
 "rg_leidos": 0,
 "rg_total": 0,
+"wd_visto": 2
+},
+"13c006dc-9513-4a01-86f2-be1197cbf72a": {
+"discografia": [
+{
+"a": "2025",
+"rg": "aa5cdab0-54c4-4b9e-8395-a7d19ab6e2a0",
+"t": "The Harrow of the Lost",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "315ac2c8-9ccc-4b6a-ac62-356edb17197c",
+"t": "The Embers of the Stars",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Ahamkara",
+"origen": {
+"genero": [
+"black-metal"
+],
+"inicio": "2012",
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "13c6fd6b-2616-474c-8bcc-9b2a56bcfe43": {
@@ -176294,6 +177082,38 @@
 "rg_total": 13,
 "wd_visto": 2
 },
+"1408b016-6190-4d79-ba08-9aeaab7ab838": {
+"discografia": [
+{
+"a": "2026",
+"rg": "52e7f5a3-d1bb-4a06-b6c1-f6764ef29e72",
+"t": "Trademark",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "6f80dbac-d04e-4a90-9a64-075d77e698ff",
+"t": "20X MULTIPLIER",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "36cf002a-78b1-4b7f-a8aa-ed3c6898d3f3",
+"t": "Community Chest",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Choncy",
+"origen": {
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
+"wd_visto": 2
+},
 "14093e0f-a84e-4731-9c19-691c4c8848fa": {
 "discografia": [
 {
@@ -179286,6 +180106,38 @@
 "n": "Kate Meizner"
 }
 ],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
+"14b08987-cff0-4bae-978e-f4528051e3d9": {
+"discografia": [
+{
+"a": "2026",
+"rg": "767d8d8c-f298-4d11-92f2-fe46f9522a63",
+"t": "A Flashing on Plain Glass",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "e980cca9-3b66-48ec-99ca-8d87617ca6b0",
+"t": "Through the Dying Light",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "ff61ca65-b9ac-44e9-90b5-6ad6f5d3c8c6",
+"t": "Summer Wars",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Lesotho",
+"origen": {
 "pais": "US",
 "tipo": "Group"
 },
@@ -193629,6 +194481,65 @@
 "rg_total": 7,
 "wd_visto": 2
 },
+"16af0c4b-ffb0-4e73-b072-5d238478209c": {
+"discografia": [
+{
+"a": "2026",
+"rg": "085ceac3-68a8-4458-b301-b748e48c5cc3",
+"t": "Ailments",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "2a20bc85-7743-4ced-a1af-5d2fb04dd5d7",
+"t": "Orphan Donor",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "8b0a8e1f-a284-46b4-9948-029566ced1e0",
+"t": "Unraveled",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "77741a01-b8c6-44a6-ba7b-239745b1134c",
+"t": "Old Patterns",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "453a40f6-c32b-4b92-bf11-ae061db6b7df",
+"sec": [
+"Compilation"
+],
+"t": "Songs For Schizophrenics",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "d3373e04-f8d4-46ea-86ab-1de6263fc609",
+"t": "Orphan Donor / Pretty Mouth",
+"tipo": "EP"
+},
+{
+"a": "2012",
+"rg": "f0e6a908-fa90-45ac-805e-bac20ba37025",
+"t": "Get to the Chopper / Orphan Donor",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Orphan Donor",
+"origen": {
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 10,
+"rg_total": 10,
+"wd_visto": 2
+},
 "16b074b3-5efa-4f93-9b03-d3b53e525910": {
 "discografia": [
 {
@@ -200624,6 +201535,46 @@
 "rg_total": 2,
 "wd_visto": 2
 },
+"17463aa3-e192-4f02-8cac-b5f3d4f238b1": {
+"discografia": [
+{
+"a": "2026",
+"rg": "977a132e-7902-4324-b2c4-45702705fe64",
+"t": "The Sin of Empathy",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "d70f3275-86ea-4e2c-9d60-420419d12a85",
+"t": "Hyperstition",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "ba4e36f0-dcb2-4bfb-805c-c6582f45f5f5",
+"t": "Final Hour",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "619c1831-3879-445e-8dee-e219d22580d6",
+"t": "The Year of the Harvest",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "State Power",
+"origen": {
+"ciudad": "Utrecht",
+"inicio": "2024",
+"pais": "NL",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
+"wd_visto": 2
+},
 "174ee222-cde6-4075-ad33-2f94d2413703": {
 "discografia": [
 {
@@ -206965,6 +207916,59 @@
 },
 "rg_leidos": 12,
 "rg_total": 12,
+"wd_visto": 2
+},
+"1838cc06-cb64-4a41-9b58-0d4335d6ae95": {
+"discografia": [
+{
+"a": "2025",
+"rg": "31d85578-daf9-422c-8f63-323a7508a467",
+"t": "Pink Noise Youth",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "e10be069-d9a8-4bc2-aa37-71f2df181698",
+"t": "Spring in Blue",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "0e7def8c-5e95-4f1a-836f-096bbdb56c5e",
+"sec": [
+"Compilation"
+],
+"t": "Svnth",
+"tipo": "EP"
+},
+{
+"a": "2017",
+"rg": "6d735038-0466-436d-b0e6-4b1ce750cfd8",
+"t": "Toward Akina",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "d9bc348e-249a-4a86-997f-08d86f7892f8",
+"t": "Breeze of Memories",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Svnth",
+"origen": {
+"ciudad": "Roma",
+"genero": [
+"black-metal",
+"post-rock"
+],
+"inicio": "2006",
+"pais": "IT",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "1839ed69-b5ce-409b-a5d8-baf11a0aa30c": {
@@ -234531,6 +235535,38 @@
 "rg_total": 5,
 "wd_visto": 2
 },
+"1b362089-a848-45c3-83aa-8f18083ad7d0": {
+"discografia": [
+{
+"a": "2026",
+"rg": "98b7365b-a6d7-47a9-a15a-5de1d549fda2",
+"t": "This Too Shall Pass",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "dd2cbe4c-6d8b-4501-88f1-6fac4299e4ac",
+"t": "Apophenian Bliss",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "002b2e4d-93b7-4a9f-9b15-09b9b019a2d3",
+"t": "Red Kite",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Red Kite",
+"origen": {
+"pais": "NO",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
 "1b3779c0-7414-465a-b811-a84f07131b89": {
 "discografia": [
 {
@@ -239174,6 +240210,50 @@
 },
 "rg_leidos": 14,
 "rg_total": 14,
+"wd_visto": 2
+},
+"1ba9fecc-badf-49d1-acc3-b4edd79234e0": {
+"discografia": [
+{
+"a": "2026",
+"rg": "a5d00f82-66c4-4a11-8310-5cd3ae0cccb1",
+"t": "Unravelling",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "c2e8025c-cb17-4b2d-9a23-f7ceaedb77c6",
+"t": "Endless/Regression",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "d6d338cb-98db-4ea4-838b-4afbffcd5d12",
+"t": "Nuclear Sundown",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "aaa86352-2148-4e58-a962-3fbe971489b4",
+"t": "Ad Personam",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Exitium Sui",
+"origen": {
+"ciudad": "Leipzig",
+"genero": [
+"doom-metal"
+],
+"inicio": "2020",
+"pais": "DE",
+"tipo": "Group",
+"wikidata": "Q124316464"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "1bb28e46-46e3-4b05-b9a7-fdf8ebf785fa": {
@@ -252742,6 +253822,184 @@
 "rg_total": 98,
 "wd_visto": 2
 },
+"1d9882bf-87e2-400a-8f5e-8b1d4c2e51da": {
+"discografia": [
+{
+"a": "2026",
+"rg": "93fd913f-acc7-481a-9add-5b7243b2eed7",
+"t": "Phantom Fuzzy Exotica",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "e65f4a64-2aa9-4ead-8712-a54e9dafdd66",
+"sec": [
+"Live"
+],
+"t": "Official Live Bootleg, vol,11",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "096c2a00-7986-4aa9-bc9c-6f5d2ca67198",
+"sec": [
+"Compilation"
+],
+"t": "UK Tour Sampler",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "35d38baf-1072-4e78-9e53-496df5acf8fe",
+"sec": [
+"Live"
+],
+"t": "Official Live Bootleg vol,10",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "c5bb2d7e-6612-4865-8315-3138e1965c97",
+"t": "Flashback Stonehenge",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "055af8d0-3e7e-4010-ac4b-d439cb19b1ba",
+"sec": [
+"Live"
+],
+"t": "Official Live Bootleg vol,9",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "f390d575-7fbe-4718-a97f-a451c06eca28",
+"t": "Magical Metamorphosis Third Eye",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "58540e92-a05d-4463-97d5-08ae06a871ed",
+"sec": [
+"Live"
+],
+"t": "Official Live Bootleg Vol. 8",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "07f9c2fc-db94-4dd0-bd5e-cd5e3edf00ea",
+"sec": [
+"Live"
+],
+"t": "Official Live Bootleg vol.6 UK Tour 2019/Live at J.t.soar",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "e1a19eba-c1a5-40af-9967-8198e4cdbbe9",
+"sec": [
+"Live"
+],
+"t": "Official Live Bootleg vol,7 live at Tokyo(Nakano Moonstep)",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "bfd39424-6388-41c8-b539-a325b618f8d0",
+"sec": [
+"Live"
+],
+"t": "Official Live Bootleg Vol 6",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "f1b23812-2af7-46fe-b978-fe46147422f9",
+"t": "Turn On, Tune In, Freak Out!",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "c3e02edc-4d87-4ed3-ab13-2004bb150006",
+"sec": [
+"Live"
+],
+"t": "Official Live Bootleg Vol,5",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "d2026756-78af-42e5-b48b-d21d23b62b5c",
+"sec": [
+"Live"
+],
+"t": "Official Live Bootleg Vol,4",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "e65e5e9c-7ee0-4ea9-a0b4-fc1c895675b0",
+"sec": [
+"Live"
+],
+"t": "Official Live Bootleg Vol,3",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "c23547ef-1d1f-4a12-a5cb-f2c53988425f",
+"sec": [
+"Live"
+],
+"t": "Official Live Bootleg Vol,2",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "93230908-69ed-4191-ad74-a417579d8aed",
+"sec": [
+"Live"
+],
+"t": "Official Live Bootleg Vol,1",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "f4289024-dccc-441e-b781-e549f37de455",
+"t": "Freak Out Orgasm!",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Hibushibire",
+"origen": {
+"ciudad": "Osaka",
+"genero": [
+"psychedelic-rock"
+],
+"inicio": "2012",
+"miembros": [
+{
+"d": "2015",
+"m": "fb0e3af9-448d-45d0-ad7d-d03955462b2f",
+"n": "松元隆"
+},
+{
+"m": "e01f9f34-9a85-4ef9-a13e-651f3cbaa34a",
+"n": "Chang Chang"
+}
+],
+"pais": "JP",
+"tipo": "Group",
+"wikidata": "Q55521606"
+},
+"rg_leidos": 18,
+"rg_total": 18,
+"wd_visto": 2
+},
 "1d9ec7ea-0fa4-41d9-917b-723c735ebbfe": {
 "discografia": [
 {
@@ -252848,6 +254106,41 @@
 },
 "rg_leidos": 29,
 "rg_total": 29,
+"wd_visto": 2
+},
+"1da0df22-ea88-4954-8e28-d03e51089160": {
+"discografia": [
+{
+"a": "2025",
+"rg": "f0536588-d87d-458d-a9e8-4fa5b49c84c1",
+"t": "Sphaîra",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "723e95f5-c616-465d-ba3f-193e162fd539",
+"sec": [
+"Live"
+],
+"t": "SHEEN LURK",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "e9c063f3-7734-4aa0-a250-04a1da0390e5",
+"t": "Boundary",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Sara Persico",
+"origen": {
+"pais": "DE",
+"tipo": "Person"
+},
+"rg_leidos": 3,
+"rg_total": 3,
 "wd_visto": 2
 },
 "1da24398-d915-4017-9452-e66de612ebd3": {
@@ -311733,6 +313026,55 @@
 "rg_total": 6,
 "wd_visto": 2
 },
+"20937004-6cd2-478f-a9c8-8788993e62e0": {
+"discografia": [
+{
+"a": "2025",
+"rg": "9436e744-ff91-4e8e-92bd-b315d6ffa933",
+"t": "The Gobi",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "7f5559ea-9bae-4db1-aa36-75a048daecca",
+"t": "The Plague Tapes",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "9ed3bfa2-bc42-4e30-8dca-7c31e4bc3ccc",
+"t": "The Island",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "81cf6b77-47ef-49ba-950a-18313af7aab0",
+"t": "The Mountain Ghost",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Kylver",
+"origen": {
+"genero": [
+"post-metal",
+"post-rock",
+"progressive-metal"
+],
+"miembros": [
+{
+"m": "616392d4-0a94-493f-8c5a-8c4f28a254fa",
+"n": "James Bowmaker"
+}
+],
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "2093e8b7-6230-408d-a9d4-024bce91b576": {
 "discografia": [],
 "fecha_discografia": "2026-12-22",
@@ -314927,6 +316269,52 @@
 "origen": {},
 "rg_leidos": 0,
 "rg_total": 0,
+"wd_visto": 2
+},
+"213f6a12-1a66-4c13-9888-ed908efc446f": {
+"discografia": [
+{
+"a": "2025",
+"rg": "799c1a6d-732a-441b-8dc5-17c2039dcab0",
+"t": "Liminal Spaces",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "f7d9137b-360a-48cb-9a0c-70a10f88f0ac",
+"t": "Aqva",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "f02a99cc-75cd-4f19-9c5f-6c21fe04e163",
+"t": "The Path Beyond the Moon",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "6e14a76a-bffb-4ed7-9213-ce70d2e5420f",
+"t": "The Line",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Beriedir",
+"origen": {
+"ciudad": "Bergamo",
+"inicio": "2009",
+"miembros": [
+{
+"m": "f46ec994-6faa-4ff9-aa4a-5d2e3ad64e4a",
+"n": "Simone Bacchi Mottin"
+}
+],
+"pais": "IT",
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
 "wd_visto": 2
 },
 "214237f6-9c62-4b6f-a895-95c1e4382965": {
@@ -328636,6 +330024,85 @@
 "rg_total": 69,
 "wd_visto": 2
 },
+"2345fa4b-4a30-4d79-ac0a-17980b4f06f4": {
+"discografia": [
+{
+"a": "2026",
+"rg": "4c789207-fd90-45b9-bb2f-229b84c4a9eb",
+"t": "Skeleton Claim His Being",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "46cdfddf-1208-48cf-a277-0858548e88df",
+"sec": [
+"Compilation"
+],
+"t": "Four Sorrows",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "f1b63c1b-c46b-46ac-a581-e5a5ec6ec379",
+"t": "Ancient Monuments and Modern Sadness",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "ca6ef694-8a61-492d-be1b-782960a71bbd",
+"t": "Waking",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "d8657dda-2310-4ed9-b319-7f1735a7b9bc",
+"t": "Wind, Breeze, or Breath",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "503be38b-74de-4ed7-9cb6-26a4b86c12a0",
+"t": "The What It Is to Be",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "3dcce3d1-5afc-4337-899f-ada0a483793b",
+"t": "18° Below the Horizon",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "ec1ec3ae-cd0a-46b2-a07a-d5d9a001ac0a",
+"sec": [
+"Demo"
+],
+"t": "Starer",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Starer",
+"origen": {
+"genero": [
+"black-metal",
+"symphonic-metal"
+],
+"inicio": "2020",
+"miembros": [
+{
+"m": "9d90b502-ced0-4f51-a4ab-35e9977c483e",
+"n": "Josh Hines"
+}
+],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 16,
+"rg_total": 16,
+"wd_visto": 2
+},
 "2346c19e-7300-4ba0-9c32-a1ab56cf18e6": {
 "discografia": [
 {
@@ -329888,6 +331355,57 @@
 },
 "rg_leidos": 34,
 "rg_total": 34,
+"wd_visto": 2
+},
+"237f4dbd-c384-4caa-8068-fc1cd146536a": {
+"discografia": [
+{
+"a": "2025",
+"rg": "83902fa6-989b-40c0-9f35-f565a58b36d6",
+"t": "Fortress",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "95ca3c40-ae04-4a7d-943c-f5bc7b9cff71",
+"t": "Fall River",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "cafbd7a6-1011-41d2-ad69-9feb41aa82f4",
+"t": "Dorre / Bethmoora Split",
+"tipo": "EP"
+},
+{
+"a": "2015",
+"rg": "24cc591e-5a7c-4c85-9dc3-6cb750bdf1de",
+"t": "One Mic Garage Takes",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "aaa62e5c-a6cd-4d58-aec3-6bc1a322e7c0",
+"t": "One Collapsed at the Altar",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Dorre",
+"origen": {
+"ciudad": "Leuven",
+"genero": [
+"doom-metal",
+"psychedelic-rock",
+"stoner-rock"
+],
+"inicio": "2008",
+"pais": "BE",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "2380d2c3-3a2e-4a87-be28-ce15d922b760": {
@@ -332107,6 +333625,67 @@
 },
 "rg_leidos": 68,
 "rg_total": 68,
+"wd_visto": 2
+},
+"23caeef7-b9c1-48aa-9fdb-5ac41dbe8c99": {
+"discografia": [
+{
+"a": "2026",
+"rg": "18c7a18d-6670-4b94-a7ab-9e7fbefb204f",
+"t": "Turmoil",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "0de63410-ae0e-482c-b202-7b0c5caef253",
+"t": "Sentience Revoked",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "9e01ee6f-00b3-4636-9484-b453aa6e7d20",
+"t": "Agony Reborn",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "d20e41c6-dd41-4d27-b496-979bd39cc3bc",
+"t": "Pathogenic Automation",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "e3376065-beaf-4591-bf08-84f24b234cc2",
+"t": "Inner Supremacy",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "f024ab26-f842-4edc-8921-25fa2dfca431",
+"t": "Torturetorium",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "82f80da9-9271-4d76-8923-e80a3ef70aaa",
+"sec": [
+"Demo"
+],
+"t": "Demo '08",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Gorgatron",
+"origen": {
+"ciudad": "Fargo",
+"inicio": "2006",
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 7,
+"rg_total": 7,
 "wd_visto": 2
 },
 "23ce0f88-b868-42e4-8550-c2285808d24b": {
@@ -339323,6 +340902,55 @@
 "rg_total": 2,
 "wd_visto": 2
 },
+"246882ff-495e-467f-b8d9-69a6ad8be838": {
+"discografia": [
+{
+"a": "2026",
+"rg": "d864e774-5385-44c8-a5d8-8f565209df02",
+"t": "The Complex Permutation",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "ab35d118-2766-4821-a302-1458b62a464d",
+"t": "Ergo Atlas",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "5c2acd94-0a67-43a4-a8c4-0a0d5e744228",
+"t": "The Far Star",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "0cbe9e7c-f654-4dff-822c-39d37d515b88",
+"t": "When Hope and Despair Collide",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "58015296-fd80-40f6-9e6c-8b26c9671c1a",
+"t": "A Quest to Remain",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Apotheus",
+"origen": {
+"ciudad": "Paços de Ferreira",
+"genero": [
+"progressive-metal"
+],
+"inicio": "2008",
+"pais": "PT",
+"tipo": "Group"
+},
+"rg_leidos": 8,
+"rg_total": 8,
+"wd_visto": 2
+},
 "2468a8c9-92e9-4689-a335-d166b44e3a2e": {
 "discografia": [
 {
@@ -345073,6 +346701,25 @@
 "rg_total": 27,
 "wd_visto": 2
 },
+"257a3235-0c95-403e-bbc9-441245514b06": {
+"discografia": [
+{
+"a": "2025",
+"rg": "3d955795-c6c5-48c5-9813-44a480788f4a",
+"t": "Harbinger",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Barney Keen",
+"origen": {
+"tipo": "Person"
+},
+"rg_leidos": 1,
+"rg_total": 1,
+"wd_visto": 2
+},
 "257d029a-180a-40c5-8d7b-640b5bb15572": {
 "discografia": [
 {
@@ -349805,6 +351452,51 @@
 },
 "rg_leidos": 2,
 "rg_total": 2,
+"wd_visto": 2
+},
+"26980b68-2749-4225-a8c5-888a9c28f54f": {
+"discografia": [
+{
+"rg": "06b86d51-7832-42d1-9707-32005922d598",
+"t": "Tangram",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "db63d909-e3ad-41cc-937a-41cbbe1b5f77",
+"t": "The Hungry Heart",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "d8a50e61-0402-4087-8d28-5437e31d6691",
+"t": "The Ocean",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "b12ba4b3-b6e2-4d12-b8a2-527e1fad0964",
+"t": "Circles",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Smalltape",
+"origen": {
+"ciudad": "Berlin",
+"inicio": "2011",
+"miembros": [
+{
+"m": "79807d89-114c-4a05-bfe0-224403ffdf26",
+"n": "Philipp Nespital"
+}
+],
+"pais": "DE",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "2698be66-fe29-43b9-aef8-496485a866ec": {
@@ -405160,6 +406852,28 @@
 "rg_total": 6,
 "wd_visto": 2
 },
+"2d29e93d-8602-4534-bd19-bed34ed305c4": {
+"discografia": [
+{
+"a": "2026",
+"rg": "df6bf73c-9dc4-4464-bc73-993b46327f44",
+"t": "A Slaughter for the Empire",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "SALOS",
+"origen": {
+"ciudad": "Kalamata",
+"inicio": "2018",
+"pais": "GR",
+"tipo": "Group"
+},
+"rg_leidos": 1,
+"rg_total": 1,
+"wd_visto": 2
+},
 "2d2e5519-6f03-48ce-9006-6b182deab678": {
 "discografia": [
 {
@@ -407599,6 +409313,35 @@
 },
 "rg_leidos": 7,
 "rg_total": 7,
+"wd_visto": 2
+},
+"2d819822-f1b1-4622-a9a3-7fae56148dbb": {
+"discografia": [
+{
+"a": "2026",
+"rg": "6e3f0437-7062-4d8c-8bb9-8ce641e5310a",
+"t": "The Conversation",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "a94e9666-014b-461e-956d-5e1018880c62",
+"t": "LOCKSLIP",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Lockslip",
+"origen": {
+"genero": [
+"hardcore"
+],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "2d830c4f-b36a-4e8c-a2b6-14b628091979": {
@@ -439806,6 +441549,39 @@
 "rg_total": 0,
 "wd_visto": 2
 },
+"327791cd-250f-4834-bf25-da23526d77da": {
+"discografia": [
+{
+"a": "2025",
+"rg": "fb19de2c-0cce-47fe-b809-d6ef926ce501",
+"t": "Dilated",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "8b4170e6-d1d7-42cc-b732-81337ba508a1",
+"t": "New Arrows",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "aa21969a-ed20-482f-a88a-0029fb2538d1",
+"t": "Personality Cult",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Personality Cult",
+"origen": {
+"inicio": "2018",
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
 "327a36ef-1065-4e76-96d6-b5a89c01a64d": {
 "discografia": [
 {
@@ -444511,6 +446287,36 @@
 },
 "rg_leidos": 36,
 "rg_total": 36,
+"wd_visto": 2
+},
+"334030d7-1c2a-49bd-919c-47c31782fb82": {
+"discografia": [
+{
+"a": "2025",
+"rg": "b2a15958-cf35-4d45-b3e0-6b952e846d23",
+"t": "Young Love",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Boo Boos",
+"origen": {
+"inicio": "2025",
+"miembros": [
+{
+"m": "a9c96496-fc04-42d5-8df0-af3058d116b4",
+"n": "Kate Mattison"
+},
+{
+"m": "e09e2e95-275e-47ef-9d2e-7750e5a05a12",
+"n": "Mark Oliver Everett"
+}
+],
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "33480788-7051-4e55-b41b-1736b72ea521": {
@@ -449885,6 +451691,50 @@
 },
 "rg_leidos": 9,
 "rg_total": 9,
+"wd_visto": 2
+},
+"347337a0-09f0-41d6-983d-4a827ae397a9": {
+"discografia": [
+{
+"a": "2026",
+"rg": "4f15e22c-086d-4c69-83be-4d50b2047309",
+"t": "Break The Ice",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "2366705e-3384-4fd8-b255-328e030c5d69",
+"t": "Mercy Killing",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "aa2cb878-6bba-4a98-b7cb-9708e4e6990e",
+"t": "Small World",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "d620b643-f471-4b9e-b8fb-41a84199af29",
+"t": "Small World",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "3edbef22-82cc-4d61-ba0f-9d2dc6c6e3e4",
+"t": "Pestilent",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Negative Frame",
+"origen": {
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "347418c5-81e4-4e2b-b5d8-092f7412ee0c": {
@@ -461486,6 +463336,83 @@
 "rg_total": 7,
 "wd_visto": 2
 },
+"36725c92-b0fa-4204-bc02-052719015cbb": {
+"discografia": [
+{
+"a": "2025",
+"rg": "a38b3c7a-02d7-4016-8075-3ee8361b83c1",
+"t": "Wasteland",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "d7b304ca-aac5-45f9-8e1a-959e235f00ab",
+"t": "Destroyer",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "b1a4f05a-b31c-4942-99f9-e9052cbebbcd",
+"t": "Destroyed",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "3cca9471-2216-42ef-97fe-6d04d31b63a4",
+"t": "Shallow Under Skin",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "b79588c5-7a38-455c-8baf-94644727ffb8",
+"t": "One From Many",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "d536f860-ad2b-4427-81a7-4a91f616f2da",
+"t": "Love Parasite / Control",
+"tipo": "EP"
+},
+{
+"a": "2014",
+"rg": "aac4657d-4bfc-4553-a9f3-fe56e20e2287",
+"t": "End of Line",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "79f68d62-a720-496d-bd27-d3a409d2edb0",
+"t": "Invaded",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "55a81562-a0de-4fcb-9d1c-57a7a256eaee",
+"t": "It Gets Darker",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "797aecb8-d55e-4e0a-9f1a-40b1a9c6e01c",
+"t": "Time to Play",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Dicepeople",
+"origen": {
+"genero": [
+"ebm"
+],
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 17,
+"rg_total": 17,
+"wd_visto": 2
+},
 "367d9248-3a36-4afb-8035-89480fcd3ffc": {
 "discografia": [],
 "fecha_discografia": "2026-12-23",
@@ -465572,6 +467499,33 @@
 "rg_total": 5,
 "wd_visto": 2
 },
+"3728524b-1ad5-4ef9-a3dc-cbc033406d63": {
+"discografia": [
+{
+"a": "2025",
+"rg": "40aab633-fc21-4e49-a901-5f3d094881fb",
+"sec": [
+"Live"
+],
+"t": "Live in Philadelphia",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Marshall Allen’s Ghost Horizons",
+"origen": {
+"miembros": [
+{
+"m": "354203a0-fa53-4296-9094-12a232da0503",
+"n": "Marshall Allen"
+}
+]
+},
+"rg_leidos": 1,
+"rg_total": 1,
+"wd_visto": 2
+},
 "372ac810-4eb2-43e8-98ac-7f495d1cd6aa": {
 "discografia": [
 {
@@ -466586,6 +468540,77 @@
 "rg_total": 2,
 "wd_visto": 2
 },
+"376179b1-6bd6-473e-bd6b-c94658121467": {
+"discografia": [
+{
+"a": "2025",
+"rg": "631a3439-6d03-4f2b-91f1-c9470765874c",
+"t": "La grande bouffe",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "cc5c85da-dc34-4443-a6a3-39d8cab9d243",
+"t": "Mouth of the World",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "a523c667-b791-4d75-80cc-99729c782e78",
+"t": "Primordial Bong Soup",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "eada672c-fde0-410e-b91b-209a616433f6",
+"t": "Hivemind (Instrumental)",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "77988100-13c0-4f2a-ac10-23bf8a36d442",
+"t": "Hivemind",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "1ba60b11-8d0c-4542-b45e-10ed97c8b203",
+"t": "Ow, My Eye",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "fa56d596-1a80-4923-9e13-3c7c4c58ac80",
+"t": "Ashbreather",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Ashbreather",
+"origen": {
+"inicio": "2017",
+"miembros": [
+{
+"m": "a955f7f1-384f-455a-8da7-5f43fee5ea46",
+"n": "Charles Richards"
+},
+{
+"m": "3797de0d-f30e-4790-b7fa-df97d04c5e90",
+"n": "Colin MacAndrew"
+},
+{
+"m": "c4aa6f98-43a1-4246-b568-b8ba72a0a087",
+"n": "Mackay Agellon"
+}
+],
+"pais": "CA",
+"tipo": "Group"
+},
+"rg_leidos": 10,
+"rg_total": 10,
+"wd_visto": 2
+},
 "37718309-1cfb-4d5c-bc1e-744d47e3f65b": {
 "discografia": [],
 "fecha_discografia": "2026-12-23",
@@ -466627,6 +468652,44 @@
 },
 "rg_leidos": 3,
 "rg_total": 3,
+"wd_visto": 2
+},
+"377f031a-9ab6-47b9-b468-8c0ef0fd5873": {
+"discografia": [
+{
+"a": "2025",
+"rg": "984468b3-da52-4a3d-9a71-9de743f8a19b",
+"t": "I Tried to Tell You",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "f2deae3e-3824-4113-bc41-5a4e669e3607",
+"t": "CAR WARS PT. 2",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "200b5480-84df-40ea-be2a-2f84227977e8",
+"t": "4 Tha Freakas",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "107fbf6c-f290-4ffc-931f-20d98ff8d368",
+"t": "SOUTHEAST LOVE STORY",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "KP Skywalka",
+"origen": {
+"pais": "US",
+"tipo": "Person"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "37895c5c-8d4d-46a4-8a36-027cc24d28e1": {
@@ -497948,6 +500011,38 @@
 },
 "rg_leidos": 5,
 "rg_total": 5,
+"wd_visto": 2
+},
+"3b081844-196b-465c-8681-8381d40316c2": {
+"discografia": [
+{
+"a": "2026",
+"rg": "de82818a-a471-40ad-af21-d7f126b2069b",
+"t": "Schadenfreude Ploy",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "e6191cad-55b8-4cd9-8202-522bb009f2c1",
+"t": "DEBT FOREVER",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "f39a59c3-7bca-4840-a574-160e7fd8be0e",
+"t": "Finite Jest",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Charm School",
+"origen": {
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
 "wd_visto": 2
 },
 "3b0e8f01-3fd9-4104-9532-1e4b526ce562": {
@@ -534377,6 +536472,47 @@
 "rg_total": 20,
 "wd_visto": 2
 },
+"3f9d04d0-f9f4-4d45-aa7a-eb3d78aa0049": {
+"discografia": [
+{
+"a": "2025",
+"rg": "c91a5bc2-f85a-4c0e-9bd2-670db5d99885",
+"t": "How It's Done",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "7fe1708f-690e-4c6c-a585-9774634f94da",
+"t": "Growth",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "901cab2f-b17a-45bc-b102-6b93479b40af",
+"t": "Soil",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "d345a278-c24a-4b0e-85fe-00d9896df8f7",
+"t": "America's Dream",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Pat and the Pissers",
+"origen": {
+"genero": [
+"punk"
+],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "3fa365a0-f280-4f32-a731-bc7e43168d8d": {
 "discografia": [
 {
@@ -545621,6 +547757,41 @@
 "rg_total": 4,
 "wd_visto": 2
 },
+"4170a428-b35d-449d-94e2-93bfb00a3a66": {
+"discografia": [
+{
+"a": "2025",
+"rg": "8c507bd1-9e07-461a-bf65-cac9edca6850",
+"t": "Theatre of Shame",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "0c73eac0-2aff-460a-973c-525836f52842",
+"t": "Shout at the Hetero",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "f9e461ad-07cd-44b0-853f-6b6cb37cd751",
+"t": "Too Fag for Love",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Middle-Aged Queers",
+"origen": {
+"genero": [
+"punk"
+],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "4173ee0d-e003-496a-98eb-a2eaa90cb3f7": {
 "discografia": [
 {
@@ -551042,6 +553213,58 @@
 },
 "rg_leidos": 3,
 "rg_total": 3,
+"wd_visto": 2
+},
+"42bef72c-6f47-4a9f-9202-45ded27cf56c": {
+"discografia": [
+{
+"a": "2026",
+"rg": "c290e56a-5639-48b4-b7f0-587d226172a9",
+"t": "Binary Suns, Part 2: Alternate Reality",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "8a6d995f-f111-4326-8c6a-4c7f80c97af6",
+"t": "Binary Suns, Part 1",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "6e3b4e29-7421-4cc9-9252-2cf530a019e6",
+"t": "The Burden of Paradise",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "ddcdbf81-cc1f-4b6d-b654-d0160b33f0eb",
+"t": "Icons That Weep",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "7b1ce893-20db-4403-bd8b-af19f0f8c76a",
+"t": "All About Yourself",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Different Light",
+"origen": {
+"ciudad": "Malta",
+"inicio": "1994",
+"miembros": [
+{
+"m": "bc928da1-027b-46d6-aa3a-31880aff286f",
+"n": "Trevor Tabone"
+}
+],
+"pais": "CZ",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "42bf37c1-4485-4e80-8a81-73d02a1760ec": {
@@ -575335,6 +577558,46 @@
 "rg_total": 26,
 "wd_visto": 2
 },
+"44fac513-a9ab-427d-94f2-e1c709770125": {
+"discografia": [
+{
+"a": "2026",
+"rg": "1564221c-d836-4f00-88a6-76c1c6068fd9",
+"t": "Asuras",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "3ca1fe01-62b3-4fb1-9b3d-5d024ea81d64",
+"t": "Singularitäten",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "53237ef7-be44-43de-8351-9af7e436f17c",
+"t": "Ferndal",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Ferndal",
+"origen": {
+"ciudad": "Münster",
+"inicio": "2016",
+"miembros": [
+{
+"m": "e06330c1-f558-40c0-9950-896d647ec29a",
+"n": "Lestaya"
+}
+],
+"pais": "DE",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
+"wd_visto": 2
+},
 "44fd61e1-119c-479e-8301-8ac5c77148bf": {
 "discografia": [
 {
@@ -578253,6 +580516,97 @@
 "rg_total": 2,
 "wd_visto": 2
 },
+"458b2d42-312a-47e1-a5b5-71c1af03d3c9": {
+"discografia": [
+{
+"a": "2026",
+"rg": "fa618a4f-3f9c-4636-a5c4-94dc12e1782e",
+"t": "Anatomy of Rage",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "d6a53e5f-e3da-4f5f-9a77-e64e02aaed6a",
+"t": "Extinct",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "f76a898e-9368-4458-be0c-78bfd5fb0cf0",
+"t": "IV",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "c49f8e5b-cbdb-4781-ac01-a2486b816cab",
+"sec": [
+"Live"
+],
+"t": "Live Tape",
+"tipo": "EP"
+},
+{
+"a": "2014",
+"rg": "79d2a487-fb34-46fa-a990-d90bbdd5e1b6",
+"t": "Opus 3",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Convulsif",
+"origen": {
+"genero": [
+"doom-metal",
+"experimental-rock",
+"psychedelic-rock"
+],
+"miembros": [
+{
+"m": "e0e23fbf-7666-4612-ad99-bf6c49bf4f1f",
+"n": "Christian Müller"
+},
+{
+"m": "a67d7bd7-8c23-4f3a-b886-d38b41cd73e6",
+"n": "Jamasp Jhabvala"
+},
+{
+"m": "b10921ef-de56-4f08-a934-181aaa179a69",
+"n": "Loïc Grobéty"
+},
+{
+"m": "5e6d7c82-0260-434f-9716-dfb8d7da8075",
+"n": "Maxime Hänsenberger"
+}
+],
+"pais": "CH",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
+"wd_visto": 2
+},
+"459085bb-c5db-4abe-87da-1915c8b1d4c6": {
+"discografia": [
+{
+"a": "2025",
+"rg": "0716fa82-486d-4e15-9d78-846d70bdc3ac",
+"t": "Station on the Hill",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Concrete Vehicles",
+"origen": {
+"inicio": "2024",
+"pais": "CA",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
 "459111ff-0063-4eef-94a7-ba7ffd0399b7": {
 "discografia": [
 {
@@ -578904,6 +581258,37 @@
 "rg_total": 12,
 "wd_visto": 2
 },
+"45a2b9c7-f618-431b-b027-d4e05d852b3d": {
+"discografia": [
+{
+"a": "2025",
+"rg": "e08a29d2-2155-43df-8e33-d65d792a3d5a",
+"t": "Subterrania",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "fcd5b7fd-b412-4e1c-960c-cbfa3a80eca9",
+"t": "Unlight: Songs of Earth and Atrophy",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Miasmata",
+"origen": {
+"genero": [
+"black-metal",
+"heavy-metal"
+],
+"inicio": "2020",
+"pais": "NZ",
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
+"wd_visto": 2
+},
 "45a63c58-b721-4062-aed3-57d12e861eb7": {
 "discografia": [
 {
@@ -579348,6 +581733,97 @@
 },
 "rg_leidos": 160,
 "rg_total": 160,
+"wd_visto": 2
+},
+"45aac285-f37c-4ddb-b740-8252fe56c3fc": {
+"discografia": [
+{
+"a": "2026",
+"rg": "3c582d1e-e80c-4b93-b585-9b59f3b6e050",
+"t": "Missing Times",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "88491bf3-a957-48fb-90e2-692486bc563a",
+"t": "Another Present",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "bffae449-8595-4b27-b17b-d8ffe7415730",
+"t": "Ghost Rhythms live at l'Ermitage",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "a254c321-1858-4197-8e93-0a6e1b6a3cd3",
+"t": "Arcanes",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "da387530-299b-43bd-b8cd-98aed0d7d05c",
+"t": "The Empress",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "ea09c6ea-8457-47ef-8f55-f06d1ea7ac8d",
+"t": "Spectral Music",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "fb26a4d5-4b44-4903-b9e0-8eef51a8a350",
+"t": "Imaginary Mountains",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "ff909b77-beac-4be0-93a6-22f9b8f2bd9b",
+"t": "Arcanes",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "7be28c13-bc72-4f0d-bcb8-94431dba05f4",
+"t": "Live At Yoshiwara",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "ae72e62c-353c-48e7-bb55-a819555f6432",
+"t": "Mind the goat",
+"tipo": "EP"
+},
+{
+"a": "2015",
+"rg": "f9b4e933-d303-4c57-bfb1-3b56e457952b",
+"t": "Madeleine",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "ae85c5aa-2458-4aad-99eb-3470e763df63",
+"t": "Sept Cercles",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "741662cd-1291-4526-ae9e-720aa733974f",
+"t": "Ghost Rhythms",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Ghost Rhythms",
+"origen": {
+"tipo": "Group"
+},
+"rg_leidos": 13,
+"rg_total": 13,
 "wd_visto": 2
 },
 "45ae4038-8639-41bb-8a74-993b0558dbf6": {
@@ -579902,6 +582378,79 @@
 },
 "rg_leidos": 58,
 "rg_total": 58,
+"wd_visto": 2
+},
+"45c1c5b9-bebc-48b2-9f8e-a2bd265eb84f": {
+"discografia": [
+{
+"a": "2025",
+"rg": "37e6ce2b-84d4-4c86-967c-ab45b2128bd3",
+"t": "Clair-Obscur",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "f4dc8aef-ca9d-4cda-b1bc-5ad86ae4b5b0",
+"sec": [
+"Live"
+],
+"t": "Supersonic Live",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "57fd557c-4db4-4f04-aad8-e5a29bd4379c",
+"t": "Psychic Death Safari",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "5c79f7d4-02a3-4a5c-86d1-7a77b817214f",
+"t": "Electric Jaguar Baby",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "490db07d-d44d-47d8-b3ea-3c69807a9ad5",
+"sec": [
+"Compilation"
+],
+"t": "The EP compilation",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "37e27cdd-70fe-4631-842e-01373ec3fe0c",
+"t": "Old Songs from Beyond",
+"tipo": "EP"
+},
+{
+"a": "2017",
+"rg": "6a1309a8-f8e2-4229-b359-d5412d86cf49",
+"t": "Moonshiner EP",
+"tipo": "EP"
+},
+{
+"a": "2016",
+"rg": "14b8a9cc-74cb-4768-8740-8077ea2a44a6",
+"t": "Electric Jaguar Baby",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Electric Jaguar Baby",
+"origen": {
+"ciudad": "Paris",
+"genero": [
+"stoner-rock"
+],
+"inicio": "2015",
+"pais": "FR",
+"tipo": "Group"
+},
+"rg_leidos": 9,
+"rg_total": 9,
 "wd_visto": 2
 },
 "45c25199-fa62-4d4c-b0a2-11eeed6923c3": {
@@ -595794,6 +598343,51 @@
 "rg_total": 27,
 "wd_visto": 2
 },
+"48acc960-1a27-4a11-b49e-df0ce6811604": {
+"discografia": [
+{
+"a": "2026",
+"rg": "5a232491-9b67-4323-9ad3-9c459c0da5e3",
+"t": "Matsutake",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "bf0b978f-b994-4a2a-94d3-c6d18a08e91b",
+"t": "Ausdauer",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "93b8ee6e-14b4-4981-9efc-68fe06757c2e",
+"t": "Retrocausality",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "c7f8fd9a-893e-4e36-b0f1-a9dcec318aed",
+"t": "Schwerpunkt",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Bismut",
+"origen": {
+"ciudad": "Nijmegen",
+"genero": [
+"stoner-rock",
+"post-rock",
+"progressive-metal"
+],
+"inicio": "2016",
+"pais": "NL",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "48accb6d-eafc-46db-9f59-c4838a63e2e2": {
 "discografia": [
 {
@@ -599824,6 +602418,65 @@
 "rg_total": 2,
 "wd_visto": 2
 },
+"49af9926-e0fa-4ef9-a6e2-8c40781a6099": {
+"discografia": [
+{
+"a": "2026",
+"rg": "ebd1841b-f27c-4f9a-b274-05f958071cb1",
+"t": "As All Is Undone",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "bc066683-94c9-4339-821d-56ca4c58643c",
+"t": "Hiraeth",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "157f2b0e-b718-4103-b43f-42326019ea30",
+"sec": [
+"Remix"
+],
+"t": "The Wretched Sounds (chiptune)",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "9b478899-e4e0-49bc-ab48-41a20a3a1e7a",
+"t": "The Wretched Sounds",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "10792d97-8246-4d97-b421-6e228157c9de",
+"t": "Abyssal",
+"tipo": "EP"
+},
+{
+"a": "2013",
+"rg": "734856b5-10c8-43fb-89a6-9d3bebc83fbb",
+"t": "Obsidian Depths",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Nott",
+"origen": {
+"ciudad": "Seattle",
+"genero": [
+"doom-metal",
+"metalcore"
+],
+"inicio": "2013",
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
+"wd_visto": 2
+},
 "49b4f893-e135-42a5-b952-a267e475066c": {
 "discografia": [
 {
@@ -602017,6 +604670,58 @@
 },
 "rg_leidos": 9,
 "rg_total": 9,
+"wd_visto": 2
+},
+"49fbf6f9-4aff-42d7-9fc1-8c6ca785c0fb": {
+"discografia": [
+{
+"a": "2026",
+"rg": "bad6f79e-9bea-4488-a843-e093c7404969",
+"t": "CURSED FRAME",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "b7a743a5-1aae-4112-8efc-a53faf417458",
+"t": "BODY FARM",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "1de149de-c565-4af3-9225-0b9d55f01220",
+"t": "RAW TAPES UNYIELDING LOVE, Vol. 2",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "cbfc94c8-b846-41e8-a94a-fcab5672c284",
+"t": "RAW TAPES UNYIELDING LOVE, Vol. 1",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "7d405142-f2ce-4c96-af3a-d0bec1fd101c",
+"sec": [
+"Mixtape/Street"
+],
+"t": "Beauty³ Mixtape",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "3b4d6bce-df78-41fa-8a8d-2f224437e4cc",
+"t": "GRIEF STRICKEN LISTED BUILDINGS",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Another Country $$$$",
+"origen": {
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
 "wd_visto": 2
 },
 "49fc54ff-ec3d-4a3a-909d-18233c5c304d": {
@@ -609949,6 +612654,25 @@
 },
 "rg_leidos": 13,
 "rg_total": 13,
+"wd_visto": 2
+},
+"4ab000d6-3fba-4580-a706-c26014c880b6": {
+"discografia": [
+{
+"a": "2025",
+"rg": "5d48d53b-4202-4df1-8e42-4410866967b3",
+"t": "The Book Of Hours",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Agropelter",
+"origen": {
+"tipo": "Group"
+},
+"rg_leidos": 1,
+"rg_total": 1,
 "wd_visto": 2
 },
 "4ab40b83-0b41-46af-b330-7162df3512ea": {
@@ -619140,6 +621864,35 @@
 "origen": {},
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"4bfb3ea5-ed9c-473d-ae0f-9163efee9184": {
+"discografia": [
+{
+"a": "2026",
+"rg": "7ede197a-749d-4efa-a89a-3e21d7216a11",
+"t": "Get a Life!",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "bd894b62-17c5-481a-9fe8-f1dff955f532",
+"t": "BEAUTY IN THE BEAST",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "473709cd-f82a-4cec-bd9e-940e63dacf28",
+"t": "WHAT WAS THE QUESTION",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Curtisy",
+"origen": {},
+"rg_leidos": 3,
+"rg_total": 3,
 "wd_visto": 2
 },
 "4bfb42ce-849d-4464-bda6-2c3f920fa602": {
@@ -629133,6 +631886,69 @@
 "rg_total": 13,
 "wd_visto": 2
 },
+"4d4ef35a-890e-480e-9758-a45f8f2f1cca": {
+"discografia": [
+{
+"a": "2026",
+"rg": "33d62723-a60f-44d1-a5b3-17448cf83576",
+"t": "Mountains",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "f3c7b28f-4bbd-459f-a3f7-783e5a3d79a8",
+"t": "Void Weaver",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "85796748-3c30-40c7-a056-6f6f67f78e60",
+"t": "Memoria",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "1d1e0945-2992-44a1-910a-d747217415b2",
+"t": "Hadal Sherpa",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Hadal Sherpa",
+"origen": {
+"ciudad": "Vantaa",
+"genero": [
+"prog-rock",
+"psychedelic-rock"
+],
+"inicio": "2013",
+"miembros": [
+{
+"m": "3a66cee0-fc89-49ee-8051-f0e272c665db",
+"n": "Ilja Juutilainen"
+},
+{
+"m": "7461ae10-b7f7-4fde-b6f9-e9dc7113d413",
+"n": "Pi Viana"
+},
+{
+"m": "c96394d9-b7c9-43fa-8362-98c1227b6799",
+"n": "Ville Kainulainen"
+},
+{
+"h": "2025",
+"m": "1ee1cc37-e406-429d-9972-102d85e8a226",
+"n": "Vesa Pasanen"
+}
+],
+"pais": "FI",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "4d4f5d92-0589-42fa-bc0e-1bd73e17a2ce": {
 "discografia": [
 {
@@ -635706,6 +638522,31 @@
 "origen": {},
 "rg_leidos": 0,
 "rg_total": 0,
+"wd_visto": 2
+},
+"4df2435d-22c5-4ec9-8606-cdad559f922a": {
+"discografia": [
+{
+"a": "2026",
+"rg": "372c81c0-7b80-4c51-b0c4-5e2f160183f6",
+"t": "notes from the air",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "0e6d24a1-3c47-4f5c-b485-b46eab5a6894",
+"t": "I'll Take You Into The Guard Rail",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Ciro Vitiello",
+"origen": {
+"tipo": "Person"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "4df3f8c4-9f1e-4317-861f-90c6d09232db": {
@@ -643048,6 +645889,50 @@
 "rg_total": 18,
 "wd_visto": 2
 },
+"4eed3922-4cbf-4167-851a-b8d689c5156d": {
+"discografia": [
+{
+"a": "2026",
+"rg": "2f715d22-2006-4ef4-9496-fc6e92b2589f",
+"t": "Caravaggio",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "7b8f763e-e6f5-4df2-8ca2-b17fa8ca780d",
+"t": "Pages From the Sea",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "25621498-ab38-4dbc-9b96-b47c0589f495",
+"t": "Beyond the Illusion",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "d38089dd-22ce-43ff-876f-95f9595f2ff4",
+"t": "A Rose",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "aa134739-5afe-4f78-a227-ff45811bd853",
+"t": "Timelines",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Stefano Panunzi",
+"origen": {
+"pais": "IT",
+"tipo": "Person"
+},
+"rg_leidos": 5,
+"rg_total": 5,
+"wd_visto": 2
+},
 "4eedcf7c-0da5-490a-8fee-e633afa7dcae": {
 "discografia": [
 {
@@ -644000,6 +646885,49 @@
 },
 "rg_leidos": 27,
 "rg_total": 27,
+"wd_visto": 2
+},
+"4f1569de-a6ea-4f14-b51a-5ceb76df6d0e": {
+"discografia": [
+{
+"a": "2026",
+"rg": "9c1b3554-f36a-443e-8487-0025c94767d2",
+"t": "Eerie Meadows",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "532b33a5-f941-4f70-b318-27e173ef7dce",
+"t": "Black Harvest",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "2ad39895-354f-4983-a19d-390c6f4cb59b",
+"t": "Solar Plexus",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "84b950c6-dae3-499b-9eef-f4d71a06beaa",
+"t": "Green Desert Water",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Green Desert Water",
+"origen": {
+"ciudad": "Oviedo",
+"genero": [
+"stoner-rock",
+"psychedelic-rock"
+],
+"pais": "ES",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "4f25c23d-80ce-477c-b138-73326199ec16": {
@@ -647825,6 +650753,66 @@
 "rg_leidos": 500,
 "rg_total": 518,
 "truncada": true,
+"wd_visto": 2
+},
+"4f461342-7d74-4e21-8af0-be496ca8bd32": {
+"discografia": [
+{
+"a": "2026",
+"rg": "6e0aca6e-6f3f-4d85-a709-b32f73e9c6ed",
+"t": "Primal Forms",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "6961dcc7-a9f0-4c4c-a621-68643275c48a",
+"t": "Phantom Horse / Hellvete",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "24229f37-30ec-4b95-bb08-ebcec21ce547",
+"t": "Mehr Null",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "19f36cb9-53e5-4148-a66a-78bf4da2e484",
+"t": "Als ob",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "0db8ff2f-ae6a-4941-aa0c-e29e4204f5cc",
+"t": "Different Forces",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "d40f98cb-cce3-4bfe-9702-e310650e054f",
+"t": "Phantom Horse",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Phantom Horse",
+"origen": {
+"miembros": [
+{
+"m": "fa381353-dde9-4f0e-ad13-450d1a825429",
+"n": "Niklas Dommaschk"
+},
+{
+"m": "903a2b0e-8ead-409f-a090-7c1c5fce97cc",
+"n": "Ulf Schütte"
+}
+],
+"pais": "DE",
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
 "wd_visto": 2
 },
 "4f48167c-29b8-4bde-a749-6803ce0a3922": {
@@ -676022,6 +679010,48 @@
 "rg_total": 10,
 "wd_visto": 2
 },
+"533146a2-21b6-4af9-a02a-cfd00b5cda1c": {
+"discografia": [
+{
+"a": "2026",
+"rg": "09da0b9e-b363-4d12-a934-3aa1ae80a40e",
+"t": "To the Great Monolith III: Rifts",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "ece6706b-7a82-42b7-a57f-c115e54c01c6",
+"t": "To the Great Monolith 2.5",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "5551db0a-f1b4-4e40-b5a7-b1a04b03d904",
+"t": "To the Great Monolith II",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "9a7a7027-ec2e-4bcd-8182-d21f20252436",
+"t": "To the Great Monolith I",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Death. Void. Terror.",
+"origen": {
+"genero": [
+"black-metal",
+"doom-metal"
+],
+"pais": "CH",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "5331cc43-3b2a-4817-a622-b2c3813a5ec9": {
 "discografia": [
 {
@@ -682371,6 +685401,52 @@
 "pais": "BR",
 "tipo": "Person"
 }
+},
+"53d84c9d-bfb6-4870-9fea-f51736d44803": {
+"discografia": [
+{
+"a": "2026",
+"rg": "61fca97a-2815-4b26-b8fc-063a7d153b19",
+"t": "Arcane Desert Rituals Vol.2",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "8fa16d6e-bde8-4101-858b-b0c724a87e77",
+"t": "Arcane Desert Rituals Vol.1",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "5aaffbfe-ce0c-4561-8ccf-6f656f66df3f",
+"t": "Goat Rider",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "ce648145-7782-473f-a21d-070011984501",
+"sec": [
+"Demo"
+],
+"t": "King Potenaz (Demo 6:66)",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "King Potenaz",
+"origen": {
+"genero": [
+"psychedelic-rock",
+"stoner-rock"
+],
+"inicio": "2019",
+"pais": "IT",
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
+"wd_visto": 2
 },
 "53ddd5a0-336d-4c34-8803-ffe7a49a3f39": {
 "discografia": [
@@ -689642,6 +692718,32 @@
 "rg_total": 32,
 "wd_visto": 2
 },
+"54d64a97-2ee1-47a5-ae5a-b830deb9de35": {
+"discografia": [
+{
+"a": "2025",
+"rg": "ed73e12b-f903-4d9c-8d0a-e027a951271f",
+"t": "The Imposter",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "0cf4b346-9366-470e-a178-ea196743fc8a",
+"t": "Animasochist",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Black Dahlia",
+"origen": {
+"pais": "AU",
+"tipo": "Person"
+},
+"rg_leidos": 5,
+"rg_total": 5,
+"wd_visto": 2
+},
 "54d76201-3b30-4722-978f-2abdd62e88dd": {
 "discografia": [
 {
@@ -692782,6 +695884,67 @@
 "rg_total": 4,
 "wd_visto": 2
 },
+"553b15cc-eee8-41bf-bc34-0014dc3ba7e3": {
+"discografia": [
+{
+"a": "2025",
+"rg": "b8b26a4d-baf0-4125-bea7-44ae82f6437a",
+"t": "Kuboa",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "29b0e962-eb23-4f1d-94fb-506582ddef7f",
+"sec": [
+"Compilation"
+],
+"t": "Deterioration",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "850b8ad3-afc5-49d4-a833-007a6cd96739",
+"t": "JUMBO",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "b47af269-dd97-4378-ae02-0e5b8e691cd2",
+"t": "GAWTHROP",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "116d0168-a914-482e-87cd-bce35855a04b",
+"t": "Drug Noose / GAWTHROP",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "c82f363d-6cf9-46cf-845d-ab6920f8f680",
+"sec": [
+"Demo"
+],
+"t": "Demo",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "GAWTHROP",
+"origen": {
+"ciudad": "Seoul",
+"genero": [
+"doom-metal"
+],
+"inicio": "2018",
+"pais": "KR",
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
+"wd_visto": 2
+},
 "553e8430-2f59-4a91-964f-bc1e42cd2217": {
 "discografia": [
 {
@@ -693066,6 +696229,22 @@
 },
 "rg_leidos": 7,
 "rg_total": 7,
+"wd_visto": 2
+},
+"55628375-0fbd-42b3-be38-bdab39662330": {
+"fecha_ficha": "2026-12-26",
+"nombre": "Horizon Ablaze",
+"origen": {
+"inicio": "2008",
+"miembros": [
+{
+"m": "5f2d2e5e-c265-4284-b2b5-94307470655a",
+"n": "Kevin Kvåle"
+}
+],
+"pais": "NO",
+"tipo": "Group"
+},
 "wd_visto": 2
 },
 "556364f2-14b5-439e-81c5-ac219381bfbb": {
@@ -706849,6 +710028,38 @@
 "rg_total": 7,
 "wd_visto": 2
 },
+"572f549d-1147-4c97-be6c-ca5004cb639a": {
+"discografia": [
+{
+"a": "2025",
+"rg": "ce8b5f5b-3021-4177-b399-f245644965e5",
+"t": "Salt of the Earth",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "ca58f26c-c908-42b0-a792-715e634d1501",
+"t": "Hit Record",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "923a87cb-de6e-445c-801b-4a5a0d7b0f07",
+"t": "Private Lives",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Private Lives",
+"origen": {
+"pais": "CA",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
 "573359a8-b47f-4bda-b068-47449b7c6e6b": {
 "discografia": [
 {
@@ -711348,6 +714559,40 @@
 "fin": "2017",
 "inicio": "2017",
 "pais": "FR",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
+"57ae1602-eb34-4d81-89ab-a8834cf712d8": {
+"discografia": [
+{
+"a": "2025",
+"rg": "a4b2bff0-f07f-4a66-8971-c40f0aec8bb0",
+"t": "Hope In The Haze",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "6d3854c7-ce58-450d-8272-0b6197573050",
+"t": "Lousy, thanks.",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "65bc0770-21cd-4af5-adfe-1117f56cc9f1",
+"t": "Patterns",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Tired Radio",
+"origen": {
+"ciudad": "Brooklyn",
+"inicio": "2017",
+"pais": "US",
 "tipo": "Group"
 },
 "rg_leidos": 3,
@@ -736134,6 +739379,45 @@
 "rg_total": 1,
 "wd_visto": 2
 },
+"5b0c606e-8ed5-4792-9131-29a102cb70c7": {
+"discografia": [
+{
+"a": "2025",
+"rg": "6871820e-1719-4dd6-9e59-c05ac2593fa5",
+"t": "Feral",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "fe506342-1cfe-4c23-8a30-bb1af00deb48",
+"t": "A NY Split",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "16c8380a-1128-4eda-82f4-f5cee2ce883a",
+"t": "BORE II",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "78a934c0-a105-4bdf-b426-92eeeecc888b",
+"t": "BORE",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Bore",
+"origen": {
+"ciudad": "Long Island",
+"inicio": "2018",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "5b0c68ba-e685-4908-b359-9af26450df02": {
 "discografia": [
 {
@@ -740060,6 +743344,46 @@
 "rg_total": 25,
 "wd_visto": 2
 },
+"5b1e90e9-376c-45fa-ad42-c30346381021": {
+"discografia": [
+{
+"a": "2026",
+"rg": "530a8f2f-6513-48d3-9a0e-f1da3da16a6d",
+"t": "Omnicide - Chapter I",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "d4d70757-8e77-4563-879d-d3954f94a45b",
+"t": "Caviary to the General",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "9f9dcdc9-a170-480d-aab7-51c0e4059551",
+"t": "Indian Summer Brought Mushroom Clouds",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "a7251ac0-f956-4cd6-9838-a44ac91eaf7e",
+"t": "Universal Hate Speech",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Terrestrial Hospice",
+"origen": {
+"genero": [
+"black-metal"
+],
+"pais": "PL"
+},
+"rg_leidos": 6,
+"rg_total": 6,
+"wd_visto": 2
+},
 "5b1f07ae-6d02-4a70-b4ec-7853241e695e": {
 "discografia": [
 {
@@ -740147,6 +743471,47 @@
 },
 "rg_leidos": 2,
 "rg_total": 2,
+"wd_visto": 2
+},
+"5b264fae-dda9-4b79-8ebc-e6209fc5e2db": {
+"discografia": [
+{
+"a": "2026",
+"rg": "cc7aeee5-3f8e-4b3e-968e-29033909cdf7",
+"t": "Tomorrow Starts Without You",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "fb15c06a-2af7-45fd-a112-9bac1714f0e5",
+"t": "Leaving to Mourn",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "357f9204-8837-45f9-aae9-f91accef67a7",
+"t": "It's Not Permanent",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "859fd4c3-a544-44a4-b4c2-0235fe0b267c",
+"t": "Showing Up Anyway",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "False Body",
+"origen": {
+"genero": [
+"hardcore"
+],
+"pais": "CA",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "5b305b44-c059-4e67-a526-0e2b55125f55": {
@@ -743051,6 +746416,44 @@
 "pais": "US",
 "tipo": "Group"
 }
+},
+"5b9ec368-db42-4495-a167-179a2226c74d": {
+"discografia": [
+{
+"a": "2026",
+"rg": "a82de673-1fa0-4eb9-add8-cc8c80fe0afa",
+"t": "GLIDER",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "d4233b09-5bcd-4f65-aa3b-b62cfb95a584",
+"t": "Omni Classix Volume 1 (Omnichord Version)",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "8a9c0203-36b0-45b3-9773-a26c0326abd2",
+"t": "ALTAVAN",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "8c9201b1-bfd9-4b77-a2a0-9e6937f342e3",
+"t": "Blond in Car",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Blond in Car",
+"origen": {
+"ciudad": "Los Angeles",
+"pais": "US"
+},
+"rg_leidos": 9,
+"rg_total": 9,
+"wd_visto": 2
 },
 "5ba43ff1-f124-4b94-aed8-6428bd90bdd4": {
 "discografia": [
@@ -782939,6 +786342,51 @@
 "rg_total": 5,
 "wd_visto": 2
 },
+"62c07871-a66d-4c72-b25f-92ae0fc8195a": {
+"discografia": [
+{
+"a": "2026",
+"rg": "d07f4fd5-79be-4e14-bec3-b8072039b61f",
+"t": "Tortural Symphony of the Flesh",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "b3db5727-26f5-4d88-ae07-9a34096cb5a9",
+"t": "Ecdysis",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "85f6f30a-4525-45d6-98a5-f53f9a689b67",
+"t": "Unearthly Rites",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Unearthly Rites",
+"origen": {
+"genero": [
+"death-metal"
+],
+"miembros": [
+{
+"m": "85f510ab-e48d-42a5-8512-a125f8373a13",
+"n": "Simo Perkiömäki"
+},
+{
+"m": "16100df7-438c-449c-9242-6ccc4b3d276a",
+"n": "Tapio Lepistö"
+}
+],
+"pais": "FI",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
 "62c28bc0-f696-4c50-8e54-5f8e9120bdb8": {
 "discografia": [
 {
@@ -801447,6 +804895,44 @@
 },
 "rg_leidos": 5,
 "rg_total": 5,
+"wd_visto": 2
+},
+"65163aa0-331b-4543-8c88-911453626ecb": {
+"discografia": [
+{
+"a": "2025",
+"rg": "e2b72daa-c1d6-4c43-8ffb-b7b78c2de2c8",
+"t": "Shards",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "2d34e89f-24e0-4c01-b8ac-15a64066020f",
+"t": "Firmament",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "19f6a6e2-c80b-47c9-93ed-2a63aa2843d7",
+"t": "Flown",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Dim Gray",
+"origen": {
+"miembros": [
+{
+"m": "bcc5e219-71c5-485d-a7e0-4176de16b727",
+"n": "Oskar Holldorff"
+}
+],
+"pais": "NO",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "6521bd52-c6d6-4135-aac9-41b014ce21f0": {
@@ -831056,6 +834542,31 @@
 "rg_total": 6,
 "wd_visto": 2
 },
+"670c4d43-491a-46c4-9095-c9cfba1039db": {
+"discografia": [
+{
+"a": "2026",
+"rg": "8ca5eb8d-3e6e-436e-8d03-90d5520632e6",
+"t": "100 Acre Wood",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "f1a863a4-9af4-4c80-afd6-0a2b1426b2d9",
+"t": "Winston Hytwr",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Winston Hightower",
+"origen": {
+"tipo": "Person"
+},
+"rg_leidos": 2,
+"rg_total": 2,
+"wd_visto": 2
+},
 "670ecbb7-e206-486f-a460-54907ef61f74": {
 "discografia": [],
 "fecha_discografia": "2026-12-23",
@@ -831328,6 +834839,43 @@
 },
 "rg_leidos": 7,
 "rg_total": 7,
+"wd_visto": 2
+},
+"6722bdaa-fa3d-4e09-bd73-235b9f11fa76": {
+"discografia": [
+{
+"a": "2026",
+"rg": "231bb153-f1a2-4a22-9ab9-c166cc998167",
+"t": "Death Comes Twice",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "21736bff-4699-4a19-8fbc-7cda2984ea2c",
+"t": "Ritual",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "3fccd0a8-3011-4a4e-a361-0e05533d1954",
+"t": "Evil Eye",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Goat Major",
+"origen": {
+"genero": [
+"doom-metal",
+"classic-hard-rock",
+"heavy-metal"
+],
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "67270a0f-4a3c-471c-a728-67d65147b8ad": {
@@ -832650,6 +836198,155 @@
 },
 "rg_leidos": 61,
 "rg_total": 61,
+"wd_visto": 2
+},
+"675568a1-95df-44e8-8a39-ecd67a5cb4e7": {
+"discografia": [
+{
+"a": "2026",
+"rg": "c8790330-e7e9-455a-950f-a166845cd007",
+"t": "wordsonwings",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "b0e3849a-26d0-4347-b52d-42fa74bc1d5d",
+"t": "sleepy3weepy",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "7019ce28-de5a-4dcd-a3e0-b5ed67d03508",
+"t": "shadow projection",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "9c458e42-ff14-4e7c-98ca-b280100d8e3f",
+"t": "ivxfs2",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "325a0eaa-d813-4751-ac6a-4db8936cce12",
+"t": "i went to buttonworld and all i got was pocket lint",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "a6e125af-0d0c-47a4-8ec8-26354c5412f5",
+"t": "The Long Sleep",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "cb8ccbd4-7807-4236-b578-16b7960fd0aa",
+"t": "Fools & Horses",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "ad2de3f0-6a6a-42dc-871d-a9cda8aaaa28",
+"t": "5G demented intimate heaven kill drill",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "7d505a7e-bbaf-4cb9-8601-25759e7efa8b",
+"t": "the tears bull the cay",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "dc7f7eec-f76f-42ac-8e38-69781d7a0325",
+"t": "Wish",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "f854ee67-981a-43fc-a10e-2cb040a7f9d4",
+"t": "Swords2 EP",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "0cccb701-fd8b-4903-8a9f-8d09a5b600db",
+"t": "Never See Me Again",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "de259c69-12db-4dc0-be99-9d4415a739b4",
+"t": "2 Swords 1 Cup",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Swords2",
+"origen": {
+"tipo": "Person"
+},
+"rg_leidos": 15,
+"rg_total": 15,
+"wd_visto": 2
+},
+"67575d6a-4527-4d3c-8a3b-2ab0be2c9827": {
+"discografia": [
+{
+"a": "2026",
+"rg": "8588f5d3-9b5f-446e-a2a3-3c3a06db9e19",
+"t": "Two Steps at a Time",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "c703da6f-84b5-4c7d-8a71-68d9d3b95b32",
+"t": "Railcard",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "efc1105f-8a23-426a-8606-43184f88bc0d",
+"t": "Railcard E.P. 2",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "75e1343e-2c88-4429-b61b-e24fba032e3e",
+"t": "Railcard E.P.",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Railcard",
+"origen": {
+"ciudad": "London",
+"inicio": "2025",
+"miembros": [
+{
+"m": "c286b941-c2fe-42b7-bac4-79293b530efc",
+"n": "Allison Thomson"
+},
+{
+"m": "a8260f25-6290-4241-ab78-2d6bb8952ee5",
+"n": "Ian Button"
+},
+{
+"m": "00f7489a-7a39-419a-ba08-1c6e9ba67164",
+"n": "Peter Momtchiloff"
+},
+{
+"m": "a9e618a8-ef8b-447a-80e3-f450a5b89a7a",
+"n": "Rachel Bor"
+}
+],
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "6758787a-fb75-47c6-ad16-8552c7a316b8": {
@@ -843987,6 +847684,26 @@
 },
 "rg_leidos": 0,
 "rg_total": 0,
+"wd_visto": 2
+},
+"68a2a7a3-7079-4e11-83d1-ca854f439d0d": {
+"discografia": [
+{
+"a": "2025",
+"rg": "46571f04-e3b7-433a-b2cf-87133a23a6c8",
+"t": "A Separation From Habit",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Joy Moughanni",
+"origen": {
+"pais": "LB",
+"tipo": "Person"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "68aef85f-41e5-4689-a651-3ec6ba7b563d": {
@@ -872545,6 +876262,70 @@
 "rg_total": 7,
 "wd_visto": 2
 },
+"6c46416b-e15a-4d12-9166-822909913675": {
+"discografia": [
+{
+"a": "2025",
+"rg": "ff6fd8a5-0390-4dbc-bcae-ad859084a2d8",
+"t": "Die Underground",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "60a218f1-283b-4d24-8b0b-9e7a0f28a58d",
+"t": "The Dark Arts",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "81a4ec0e-698c-475d-b8ae-b668f935b6a9",
+"t": "More Hearing",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "e1781f71-57f0-447a-a4dd-b69f6f52c028",
+"t": "The Dark Arts / 7 Seven Oaks",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "99d84cbe-e920-47b0-b713-aa897d3df376",
+"sec": [
+"Live"
+],
+"t": "Beheaded Aural Execution",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "761a5d56-f0ca-4e53-82f8-4230597d5d51",
+"t": "Over-Gain Optimal Death",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Over-Gain Optimal Death",
+"origen": {
+"ciudad": "Pasadena",
+"genero": [
+"garage-rock",
+"psychedelic-rock"
+],
+"miembros": [
+{
+"m": "685af178-25cb-4bff-b1a3-96f39b58358d",
+"n": "David Jasso"
+}
+],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
+"wd_visto": 2
+},
 "6c4e40a9-4ce4-4d17-81ca-135982d69cb9": {
 "discografia": [
 {
@@ -874953,6 +878734,31 @@
 },
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"6cb0aa06-425b-4d8e-a3be-d3ac96e190dd": {
+"discografia": [
+{
+"a": "2025",
+"rg": "54845377-5fa5-41ac-9c30-cd0c1cc06556",
+"t": "Center of Affection",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "37c71415-bd39-4691-9cd0-18c2d1ee1491",
+"t": "Happiest Woman",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Wilby",
+"origen": {
+"tipo": "Person"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "6cb79cb2-9087-44d4-828b-5c6fdff2c957": {
@@ -878757,6 +882563,33 @@
 "origen": {},
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"6d35b73b-5b87-411a-ab7f-7426edcc8822": {
+"discografia": [
+{
+"a": "2025",
+"rg": "ad6ee5a2-fdd9-4e81-84b7-bb71fd9bbb9d",
+"t": "Tentacula",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "af5dbafc-3be0-4cd6-be6a-d1cdb1f04055",
+"t": "Reliqideus",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Cthuluminati",
+"origen": {
+"inicio": "2015",
+"pais": "NL",
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "6d389437-94c5-456a-acc4-c078c87cb397": {
@@ -890895,6 +894728,37 @@
 },
 "rg_leidos": 5,
 "rg_total": 5,
+"wd_visto": 2
+},
+"6f319d0b-83d0-422b-aaf8-e411b85840b3": {
+"discografia": [
+{
+"a": "2025",
+"rg": "f861c68d-aa30-45d0-a157-1e6e6a6d0f4f",
+"t": "A Monument to Oblivion",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "888f3e54-6ae7-4488-9e6b-63cb8706e082",
+"t": "Centuries of Decay",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Centuries of Decay",
+"origen": {
+"genero": [
+"death-metal",
+"progressive-metal"
+],
+"inicio": "2013",
+"pais": "CA",
+"tipo": "Group"
+},
+"rg_leidos": 8,
+"rg_total": 8,
 "wd_visto": 2
 },
 "6f38418e-4695-4e20-a792-431929e95ee5": {
@@ -926000,6 +929864,31 @@
 "rg_total": 2149,
 "wd_visto": 2
 },
+"70254b5b-c89e-47ba-ada5-2a7ddc87f8f5": {
+"discografia": [
+{
+"a": "2026",
+"rg": "db7bec60-c6ef-478b-99f2-c7c509cc3e1c",
+"t": "Strange Lot",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "278afca5-4184-4893-8cf3-969e711eaeec",
+"t": "Another Mind",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Strange Lot",
+"origen": {
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "7025bc84-a063-4e66-86ad-c1f5b2776fbf": {
 "discografia": [],
 "fecha_discografia": "2026-12-23",
@@ -926249,6 +930138,57 @@
 },
 "rg_leidos": 49,
 "rg_total": 49,
+"wd_visto": 2
+},
+"702b6df7-7c1e-45c3-88b7-9cb81cccd6e6": {
+"discografia": [
+{
+"a": "2025",
+"rg": "7e9e3730-f0ec-40cf-be8a-489d3c776135",
+"t": "Space, Rituals and Magick",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "2ac7b4f1-a757-4e59-8482-ccada970ad1e",
+"t": "Into a Dark Divinity",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "890acf8e-a0eb-4641-9b96-588e37e513b2",
+"t": "Mausoleum Gate",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "f6c972d4-da40-46f4-ba47-f47b7144dd2e",
+"sec": [
+"Compilation"
+],
+"t": "Gateways for the Wicked & Obsessed by Metal Sessions",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "b2efe57d-bb03-4d79-87cb-f084ad187b3d",
+"sec": [
+"Demo"
+],
+"t": "Gateways for the Wicked",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Mausoleum Gate",
+"origen": {
+"inicio": "2008",
+"pais": "FI",
+"tipo": "Group"
+},
+"rg_leidos": 8,
+"rg_total": 8,
 "wd_visto": 2
 },
 "702bc8ff-e250-4b9e-9d43-d4f2798c04bd": {
@@ -937585,6 +941525,39 @@
 },
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"727d42c2-eed8-459b-8656-8b2acf6f655c": {
+"discografia": [
+{
+"a": "2026",
+"rg": "87217cb8-07a8-4692-8503-a17a2646dc60",
+"t": "Consumação",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "971188bc-e992-4ead-9978-a0efed219146",
+"t": "El Mundo Oscuro",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "19e5555c-43b1-40c8-99ca-79bd49549675",
+"t": "Não sou perfeito",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "PT Musik",
+"origen": {
+"ciudad": "Angola",
+"pais": "PT",
+"tipo": "Person"
+},
+"rg_leidos": 3,
+"rg_total": 3,
 "wd_visto": 2
 },
 "7284054c-b98e-4e7a-8838-fcb8e929bb9f": {
@@ -956456,6 +960429,42 @@
 "rg_total": 0,
 "wd_visto": 2
 },
+"743cf046-0fb2-4178-8f50-b0f4e1b720ed": {
+"discografia": [
+{
+"a": "2025",
+"rg": "5f790d0c-fc81-4c89-96f3-c734c8667657",
+"t": "Descension",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "d0b3d4d9-f2ac-41a3-9fe0-5479387a809a",
+"t": "Chosen Bereft",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "a6fe9565-97ea-46ca-9c11-5bb8e4bef1ab",
+"t": "That Which Haunts the Dead",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Citadel",
+"origen": {
+"genero": [
+"death-metal"
+],
+"inicio": "2020",
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
+"wd_visto": 2
+},
 "743df3d2-796b-4356-9f83-2948997cae9e": {
 "discografia": [
 {
@@ -958117,6 +962126,35 @@
 },
 "rg_leidos": 31,
 "rg_total": 31,
+"wd_visto": 2
+},
+"746968c5-57a8-4570-a8c1-c45590b339a4": {
+"discografia": [
+{
+"a": "2026",
+"rg": "40ca7417-c9a6-4c72-afd0-5d50949b7701",
+"t": "From Here to Ohio",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "1fe5e238-ff8f-46d5-b5f2-f763acfdaa6e",
+"t": "How Far",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "2bccfe2f-bed0-4771-b781-10b1e5b98034",
+"t": "Only Time Will Tell",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Deadbeat Beat",
+"origen": {},
+"rg_leidos": 3,
+"rg_total": 3,
 "wd_visto": 2
 },
 "747803cf-7a68-4b16-b6f5-7eb552201b38": {
@@ -972257,6 +976295,31 @@
 },
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"75ee22bf-c253-4d56-a22f-e47ffb86f059": {
+"discografia": [
+{
+"a": "2026",
+"rg": "a33f85e0-b9d4-4869-8426-274e52ebeb5b",
+"t": "This Is Why We Lost",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "3de2ffb7-fc2b-4446-8d8c-562b19695973",
+"t": "SPDS",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Smag På Dig Selv",
+"origen": {
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "75ef4186-ede2-429b-aff2-3069a8be1c27": {
@@ -1007274,6 +1011337,45 @@
 "rg_total": 5,
 "wd_visto": 2
 },
+"7b57f0e0-cbe1-41e5-b497-1ccbdd6fb18d": {
+"discografia": [
+{
+"a": "2026",
+"rg": "d5128861-5382-442f-a1bc-7a73aefc2213",
+"t": "Red Sun Leaves",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "f023591f-c9cd-4e8f-b7d2-22a6e998a57b",
+"t": "Leaves",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "ea2d52e4-3952-4cc4-aaf4-c472f567bebd",
+"t": "Red Sun EP",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "31f1f0ca-efb3-4c35-ac7b-95ce1c22eb36",
+"t": "Sykofant",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Sykofant",
+"origen": {
+"ciudad": "Norway",
+"pais": "NO",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "7b59175c-8d23-4ac6-b398-f2b1c60b7001": {
 "discografia": [
 {
@@ -1013434,6 +1017536,37 @@
 "rg_total": 32,
 "wd_visto": 2
 },
+"7c6b8f36-2cdc-4d88-b3fb-d00fc8c4f064": {
+"discografia": [
+{
+"a": "2025",
+"rg": "d91cc404-a953-42d2-8420-2089ba6985f6",
+"t": "Clube da mariposa mórbida",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "95e989e0-213b-42e4-9771-ec42c09ff50e",
+"t": "Akira Umeda (1988-2018)",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Akira Umeda",
+"origen": {
+"ciudad": "São Paulo",
+"genero": [
+"experimental-rock"
+],
+"inicio": "1966",
+"pais": "BR",
+"tipo": "Person"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
 "7c6eca15-4e98-4016-95cd-a238d840bca1": {
 "discografia": [
 {
@@ -1013691,6 +1017824,69 @@
 },
 "rg_leidos": 8,
 "rg_total": 8,
+"wd_visto": 2
+},
+"7c707388-8951-4aae-b72a-5cfac5018491": {
+"discografia": [
+{
+"a": "2025",
+"rg": "4e8ea993-3a67-4c13-9859-903d8d7cf167",
+"t": "Sword of Vengeance",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "7fe5a523-c41a-4bc9-8bf9-ce7e7705aeaf",
+"t": "Loka Mær",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "1352cbff-ee46-4406-a90c-7b0652399ad0",
+"t": "RÖK",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "8e5dd435-7ec5-49c8-ae70-f127ead676c2",
+"t": "Thursian Flame",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "b748b12c-cb82-4eee-84d4-2a56c5b1bc14",
+"t": "Seiðr",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "fe0f9732-54f5-4a49-8b03-a1c2dcccf6e4",
+"sec": [
+"Demo"
+],
+"t": "The Reawakening",
+"tipo": "EP"
+},
+{
+"a": "2010",
+"rg": "710a17bb-692c-4d3d-8913-fe50c64ab306",
+"sec": [
+"Demo"
+],
+"t": "Dark Powers",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Mara",
+"origen": {
+"inicio": "2010",
+"pais": "SE",
+"tipo": "Group"
+},
+"rg_leidos": 7,
+"rg_total": 7,
 "wd_visto": 2
 },
 "7c773972-6003-4a60-addc-4d343233551b": {
@@ -1018283,6 +1022479,57 @@
 },
 "rg_leidos": 30,
 "rg_total": 30,
+"wd_visto": 2
+},
+"7d4181ab-70db-4104-9386-26d48df91ae6": {
+"discografia": [
+{
+"rg": "2416ab7f-f186-42da-95ee-8bd97c907e46",
+"t": "Whoptober 2",
+"tipo": "Album"
+},
+{
+"rg": "63b9d617-8770-4e55-965b-5f8891dcb71f",
+"t": "Whoptober",
+"tipo": "Album"
+},
+{
+"rg": "f1af3329-97b6-4ca8-b11d-33fbd7efb3ba",
+"t": "W.W.3",
+"tipo": "Album"
+},
+{
+"rg": "5972ab1d-544d-4baa-9474-0caa19efbe08",
+"t": "JUZ Bekauz",
+"tipo": "Album"
+},
+{
+"rg": "6370c557-d65c-4fdd-98f5-76a1fd8427fd",
+"t": "Big Bezzy",
+"tipo": "Album"
+},
+{
+"rg": "15ed0955-d8dc-4bb4-9919-8af8e067c079",
+"t": "Addy World",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "87fbe030-b4b6-4e97-a167-b1c255bf5ae3",
+"t": "Out The Blue",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "WNC WhopBezzy",
+"origen": {
+"inicio": "1998",
+"pais": "US",
+"tipo": "Person"
+},
+"rg_leidos": 10,
+"rg_total": 10,
 "wd_visto": 2
 },
 "7d42c1d6-dfc9-4854-a2d1-e0272199ebdd": {
@@ -1024653,6 +1028900,50 @@
 },
 "rg_leidos": 9,
 "rg_total": 9,
+"wd_visto": 2
+},
+"7e7529a8-a65a-488e-84fd-0c5d3cac71c0": {
+"discografia": [
+{
+"a": "2025",
+"rg": "ccaced43-a24e-41ea-859a-1dae470a9640",
+"t": "Posthumous Resurrection",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "a06c433e-aa87-49a5-91f9-805a2d26a03a",
+"t": "Origin of the Lugubrious",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "d10d5854-c46f-419b-a795-196de14627e8",
+"t": "Eroding Empires",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "a99d5183-0013-4f2d-a40a-bf2634899afa",
+"t": "Unity in Black",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Master Charger",
+"origen": {
+"genero": [
+"doom-metal",
+"heavy-metal",
+"prog-rock"
+],
+"inicio": "2006",
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "7e759144-6802-4249-88ef-e43f928100ac": {
@@ -1035132,6 +1039423,56 @@
 "rg_total": 3,
 "wd_visto": 2
 },
+"7f9656fe-8b26-4154-a33c-9fa162baab47": {
+"discografia": [
+{
+"a": "2026",
+"rg": "6ff2a3d7-b403-4688-aa5c-68d909ebae0f",
+"t": "Limitations of the Human Form",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "70f581b5-6580-424d-88fa-d75d706e3d6e",
+"t": "Forged from the Sun",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "b4c2a190-450f-4536-b7f3-57d2d1ff3dbb",
+"t": "Silence Will Not Protect You",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "8f6aea89-42be-4325-8e98-943738d9f852",
+"t": "Desolate Hands Move the Hour",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "36655e5c-a6eb-494a-bf2d-1bf5f5983a76",
+"t": "Isle of Flowers",
+"tipo": "EP"
+},
+{
+"a": "2015",
+"rg": "be910cff-5611-450b-ba68-e1168ec7d276",
+"t": "Zodiacal Dust",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "CADY",
+"origen": {
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 7,
+"rg_total": 7,
+"wd_visto": 2
+},
 "7f9e297b-7a23-427c-90ab-0944e6e0d1c6": {
 "discografia": [
 {
@@ -1041614,6 +1045955,39 @@
 "rg_total": 20,
 "wd_visto": 2
 },
+"8074510b-28ff-4b0f-9dc9-e2cb07e6b2fc": {
+"discografia": [
+{
+"a": "2025",
+"rg": "50e59183-892c-451e-b0c0-0c066570be08",
+"t": "SPERAMVS MELIORA // RESVRGET CINERIBVS",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "4785324b-50d5-4a2c-aafe-695725886fda",
+"t": "DEUS EST IN SUO CAELO // OMNIA RECTUS CUM MUNDI",
+"tipo": "EP"
+},
+{
+"a": "2017",
+"rg": "f7a876a1-4543-4799-b836-f87b933f1224",
+"t": "Through a Glass, Darkly",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Through a Glass, Darkly",
+"origen": {
+"ciudad": "Austin",
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "80791234-9e97-454c-9b51-e8fe97dbcf4f": {
 "discografia": [
 {
@@ -1044980,6 +1049354,69 @@
 "origen": {},
 "rg_leidos": 2,
 "rg_total": 2,
+"wd_visto": 2
+},
+"80efe67f-5e1b-42a1-ad75-21ecaf124a04": {
+"discografia": [
+{
+"a": "2026",
+"rg": "d349b3f9-70ae-435a-8bfb-907f81129841",
+"t": "Transmogrify",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "28c34655-5a2e-4414-878d-960da4190ccb",
+"t": "Division World",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "c637108f-8d0d-4d40-9c3d-44a4cd0a9e06",
+"t": "Anomalia",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "f22a90a6-c2da-41aa-958c-e3412f9b22a4",
+"t": "On Tour",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "c0c92bb7-5808-4fd8-a3d7-65eaf11a683d",
+"t": "On",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Jane Getter Premonition",
+"origen": {
+"inicio": "2015",
+"miembros": [
+{
+"m": "d2b50bd4-6def-4988-9ef8-408f06829a4e",
+"n": "Adam Holzman"
+},
+{
+"m": "b5633a47-4c4d-40d2-963c-5bf6a2815739",
+"n": "Bryan Beller"
+},
+{
+"m": "c3d1bbce-b664-4487-922f-4b3bfb8f73b1",
+"n": "Chad Wackerman"
+},
+{
+"m": "59e7af68-bc45-41c7-85bc-ab996678a20d",
+"n": "Jane Getter"
+}
+],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "80f1854f-2b9a-4784-80b8-a9f8c97ee1a9": {
@@ -1055707,6 +1060144,44 @@
 },
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"829af8e9-c71c-4a55-b9e4-fe1dfec942e1": {
+"discografia": [
+{
+"a": "2026",
+"rg": "9976ef07-c8b7-428f-b347-6a667d7e159e",
+"t": "Back into the Womb",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "80e9fcbb-f8ad-48f8-acc0-72a20b532255",
+"t": "Hello, Boil Brain",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "551b22d4-e4b9-41b5-a99e-1fc0be4b2971",
+"t": "Aged",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "cb79fe0a-1407-42a1-a414-fab9b1e971d2",
+"t": "Worms",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Sans Froid",
+"origen": {
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
 "wd_visto": 2
 },
 "829cdc80-7c5a-4524-981e-99f81abdbe5c": {
@@ -1077649,6 +1082124,37 @@
 "rg_total": 22,
 "wd_visto": 2
 },
+"83e73ad7-6f48-4fd0-b249-ea2ded89c2ae": {
+"discografia": [
+{
+"a": "2025",
+"rg": "4283ca72-0449-4dbd-a93d-a55217fffe35",
+"t": "What Remains When Hope Has Failed",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "0d95cd47-242e-41e3-af72-e3cecced729e",
+"t": "Nemorous",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Nemorous",
+"origen": {
+"ciudad": "England",
+"genero": [
+"black-metal"
+],
+"inicio": "2018",
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
+"wd_visto": 2
+},
 "84004202-9e61-4d4b-9083-e9e4a612f8f0": {
 "discografia": [],
 "fecha_discografia": "2026-12-22",
@@ -1090866,6 +1095372,26 @@
 "rg_total": 3,
 "wd_visto": 2
 },
+"856e5ce9-cff7-4b20-adfe-8009294e576a": {
+"discografia": [
+{
+"a": "2026",
+"rg": "3924beef-b01f-4e16-b213-819e40173885",
+"t": "Official Researchers Of The NJ Devil",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Mopar Stars",
+"origen": {
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 1,
+"rg_total": 1,
+"wd_visto": 2
+},
 "8577430e-ea1a-439a-9ee1-fbbb64773844": {
 "discografia": [
 {
@@ -1099612,6 +1104138,43 @@
 "origen": {},
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"8705ac1c-1d52-422b-aa05-cf1b24dfe4e5": {
+"discografia": [
+{
+"a": "2026",
+"rg": "35fa826d-5249-4181-b418-1f9e3304f80b",
+"t": "Cover Girl",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "63011885-2636-40a2-bb15-24c90e977b8e",
+"t": "Take Me to the Water",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "8975e6c4-7ce7-4865-b600-284c23b5cf41",
+"t": "Ennanga",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "3bb193de-87ac-4e5e-b2d4-b60442cd9791",
+"t": "The Ballad of the Brown King & Selected Songs",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Ashley Jackson",
+"origen": {
+"tipo": "Person"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "87067fb4-49de-4c40-89ab-1daa16caf870": {
@@ -1124733,6 +1129296,36 @@
 "tipo": "Person"
 }
 },
+"8aeddc30-1832-4cbd-b3ed-9296aaa265ec": {
+"discografia": [
+{
+"a": "2025",
+"rg": "7012f6e7-dd87-475a-a577-28621ef2a0bb",
+"t": "The Sketch",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "1c58b8af-f7b4-408b-bdc7-5a1d4f50e6fc",
+"t": "Gus Baldwin",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Gus Baldwin",
+"origen": {
+"miembro_de": [
+{
+"m": "979f3dd8-05d8-435e-938c-add754ef6134",
+"n": "The Sketch"
+}
+]
+},
+"rg_leidos": 2,
+"rg_total": 2,
+"wd_visto": 2
+},
 "8aede14b-ebce-4c95-b6e7-a81446acdd4c": {
 "discografia": [
 {
@@ -1136492,6 +1141085,67 @@
 },
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"8ce07cb0-67ef-471e-8230-021675d8793c": {
+"discografia": [
+{
+"a": "2025",
+"rg": "b55954f6-65e4-4198-9b3c-603b8c243194",
+"sec": [
+"Live"
+],
+"t": "Mere, on Stage!",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "159d149a-e8c3-465d-bc69-eec4e7fdff9a",
+"t": "Stranger Skies",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "5c15ef47-9be9-4086-8839-84efb836ab2e",
+"sec": [
+"Live"
+],
+"t": "Livesmere",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "350c2d90-4399-4066-91e3-2faf18e3dcb8",
+"t": "Wyrd",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "eb33501b-3f19-4d26-a689-41e660f533f8",
+"t": "Ellesmere II: From Sea and Beyond",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "51698ea9-a6b0-440e-a1b8-8adce7ea4046",
+"t": "Les Châteaux de la Loire",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Ellesmere",
+"origen": {
+"ciudad": "Roma",
+"genero": [
+"prog-rock"
+],
+"inicio": "2014",
+"pais": "IT",
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
 "wd_visto": 2
 },
 "8ce1ea28-67b5-4b71-8b8d-1e88b8eb36d4": {
@@ -1152980,6 +1157634,50 @@
 "rg_total": 1,
 "wd_visto": 2
 },
+"8f732983-9bbc-4867-b4d7-0e8cccd759df": {
+"discografia": [
+{
+"a": "2026",
+"rg": "fde0cb00-16a9-46eb-99ee-9c28717190e4",
+"t": "Songs Of Embrace",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "3a578f1d-02d6-4ce9-a558-f37b2f18124a",
+"t": "Songs of Abandon",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "3b4f7294-2d61-4928-bde8-902ce2f80c68",
+"t": "Eye",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "6366da54-edf9-4c9d-a111-95ac13798971",
+"t": "My Rotten Heart",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "93f94b46-cc42-4ae3-a29f-d2f99acfd3c7",
+"t": "Doppelleben",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "The Mon",
+"origen": {
+"pais": "IT",
+"tipo": "Person"
+},
+"rg_leidos": 9,
+"rg_total": 9,
+"wd_visto": 2
+},
 "8f745e62-3dce-4ebb-b484-2478688b93e2": {
 "discografia": [
 {
@@ -1158240,6 +1162938,62 @@
 },
 "rg_leidos": 13,
 "rg_total": 13,
+"wd_visto": 2
+},
+"90404c08-b200-420a-a864-d2cfe8003788": {
+"discografia": [
+{
+"a": "2026",
+"rg": "bdd4e07c-07a3-4128-8513-cdd49dfcf0b0",
+"t": "Sankalpa",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "0ad92a91-609f-4ab3-a21d-95eb2244fe3e",
+"t": "Pressure",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "8951cdc2-a7b4-4514-aee0-5803cdd8c321",
+"t": "The Ghost",
+"tipo": "EP"
+},
+{
+"a": "2020",
+"rg": "b43c2f35-1508-4136-8e01-d238802a9e25",
+"t": "The Body",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "8c18eac9-4bdb-47b5-a559-91da5f061b2a",
+"t": "Science Fiction",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "3293ada2-ee88-4af6-a060-bc9246481c77",
+"t": "Radiant Knife",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Radiant Knife",
+"origen": {
+"ciudad": "Lafayette",
+"genero": [
+"doom-metal",
+"progressive-metal"
+],
+"inicio": "2016",
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
 "wd_visto": 2
 },
 "90410e0d-fc8b-493b-b067-91c1e815957e": {
@@ -1169366,6 +1174120,49 @@
 "rg_total": 18,
 "wd_visto": 2
 },
+"92784473-afae-4fa1-ad32-ee8c4b2a4ce7": {
+"discografia": [
+{
+"a": "2026",
+"rg": "d816337c-8f0f-484c-88cc-25d2fff55995",
+"t": "Apocryphon of the Unborn Light",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "bffe8df0-71be-49c0-a989-fd12e1e2f3d2",
+"t": "Topheth",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "008f70df-a373-43c6-a351-33f84a7b96da",
+"t": "Gash'khalah",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "43f3eeb4-e4c8-40d3-a33c-dafd4a1bc948",
+"t": "Affliction of the Divine",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Novae Militiae",
+"origen": {
+"ciudad": "Paris",
+"genero": [
+"black-metal"
+],
+"inicio": "2009",
+"pais": "FR",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "927cd7e5-ccec-418d-997f-c5e7edbdb51c": {
 "discografia": [
 {
@@ -1172396,6 +1177193,86 @@
 },
 "rg_leidos": 36,
 "rg_total": 36,
+"wd_visto": 2
+},
+"9353de3d-a053-45f0-a7d4-4f6056b81839": {
+"discografia": [
+{
+"a": "2025",
+"rg": "bd189294-4720-432c-83d9-5d8eeb2e40aa",
+"t": "The Animals Are Coming",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "096c2a00-7986-4aa9-bc9c-6f5d2ca67198",
+"sec": [
+"Compilation"
+],
+"t": "UK Tour Sampler",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "75e2905c-9e5f-4626-a0c1-f9472b07bf44",
+"t": "UM",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "e2c52b33-bd0e-4b7b-ab21-7baca04bdb42",
+"t": "The Wholly Other",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "99d405f6-6032-4da6-a034-72f659994c4e",
+"sec": [
+"Live"
+],
+"t": "Cvlt Nation Sessions 2020",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "ccc677b5-3cba-4dfa-a945-e50f43ee2dc6",
+"t": "Primitive Fuck",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Black Helium",
+"origen": {
+"ciudad": "London",
+"genero": [
+"psychedelic-rock",
+"experimental-rock"
+],
+"inicio": "2016",
+"miembros": [
+{
+"m": "5823582d-25b0-419f-bdbd-75f8520832ce",
+"n": "Beck Harvey"
+},
+{
+"m": "6383539b-7cd1-476e-b2f3-673996969643",
+"n": "Ben Davies"
+},
+{
+"m": "1bb9f606-b1b7-4d2b-8d4d-84dc1fa7e427",
+"n": "Davey Mulka"
+},
+{
+"m": "abe0409b-c5ab-4242-9225-eaa655999b23",
+"n": "Stuart Gray"
+}
+],
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
 "wd_visto": 2
 },
 "9357482a-9517-456e-b949-e7370e926034": {
@@ -1177915,6 +1182792,45 @@
 },
 "rg_leidos": 4,
 "rg_total": 4,
+"wd_visto": 2
+},
+"93f21e49-0547-4090-8676-92e75bc6c5d3": {
+"discografia": [
+{
+"a": "2025",
+"rg": "fb1b86f5-b840-4423-bbdf-10e1cef2eb85",
+"t": "Inertia Cult",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "45665111-ba53-416e-af50-37b13594dea6",
+"t": "Grief",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "386a5de1-0766-404c-a2db-e172aef91348",
+"sec": [
+"Demo"
+],
+"t": "Lockdown Sessions",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Ghostsmoker",
+"origen": {
+"genero": [
+"doom-metal"
+],
+"inicio": "2021",
+"pais": "AU",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "93f4b59e-2d64-432a-bb9b-ab8f73e2cff1": {
@@ -1185235,6 +1190151,34 @@
 "rg_total": 5,
 "wd_visto": 2
 },
+"95e5eed3-2116-45f1-b055-3909e4c7089e": {
+"discografia": [
+{
+"a": "2025",
+"rg": "f6707038-27b4-4a4a-b4f8-80c88111e4b5",
+"t": "Emperor of the Sun",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "c3d42d70-7e6a-4556-8300-7fabfdb1997a",
+"t": "Cursed by the Crown",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Räum",
+"origen": {
+"ciudad": "Liège",
+"inicio": "2020",
+"pais": "BE",
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
+"wd_visto": 2
+},
 "95e92d7d-dc5b-4f48-bcb7-5628a5c3536f": {
 "discografia": [
 {
@@ -1190531,6 +1195475,66 @@
 "rg_total": 10,
 "wd_visto": 2
 },
+"96a7afe9-7fb2-49ee-9f39-c96d12ecd960": {
+"discografia": [
+{
+"a": "2026",
+"rg": "c84f05a3-fb31-4632-b3ab-eed3f41df91e",
+"t": "Williwaw",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "1d93e406-8015-4ee1-bb9d-77674972acc9",
+"sec": [
+"Live"
+],
+"t": "Live at The Freehouse",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "10ae06b4-ab6f-4066-8ec4-5646aa28b847",
+"t": "Sakurajima",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "ede5731b-3789-4835-804a-c6131a840f44",
+"t": "Under the Reefs Orchestra",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Under the Reefs Orchestra",
+"origen": {
+"ciudad": "Ixelles / Elsene",
+"genero": [
+"prog-rock"
+],
+"inicio": "2017",
+"miembros": [
+{
+"m": "d9d7cb12-5e18-4ae0-a6d5-f532e7f14680",
+"n": "Clément Nourry"
+},
+{
+"m": "5a7e4311-7018-4913-b3d9-530e6cf8c41a",
+"n": "Louis Evrard"
+},
+{
+"m": "e69f6249-8b74-4b85-88b7-a21a2ae3c5c3",
+"n": "Marti Melià"
+}
+],
+"pais": "BE",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "96bbc8c0-443b-45d3-b3f7-7d50a670ac74": {
 "discografia": [
 {
@@ -1195277,6 +1200281,86 @@
 "rg_total": 13,
 "wd_visto": 2
 },
+"97692ea3-fc7f-4156-9477-365a73929bbe": {
+"discografia": [
+{
+"a": "2026",
+"rg": "8292c499-afeb-42ee-ab0d-b38e1d3072af",
+"sec": [
+"Live"
+],
+"t": "No More, No Less: Live in the Studio 2022",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "6c62a237-4683-4617-af58-85872f4848a8",
+"t": "Core",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "92494838-4d94-4a39-9999-c715819c1c38",
+"t": "Supermassive",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "60052906-122a-4874-8bb3-9b17e5ddb574",
+"t": "On This Day",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "5941ea17-8fe6-471c-8267-dfab06900c2b",
+"t": "Nightscape",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "eeb3fdff-5bfb-49f4-a0b4-ba997c94314c",
+"t": "Meeting Point",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "56c45226-50eb-4d2c-a9ac-ec45539c3a70",
+"t": "Guiding Light",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "89594c0d-5cda-4116-a1f9-8a3fa3dc109c",
+"t": "Directions",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "13ee84c8-624a-4d1d-b2fa-7b65293152f0",
+"t": "Inspirations",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Pymlico",
+"origen": {
+"ciudad": "Oslo",
+"inicio": "2009",
+"miembros": [
+{
+"d": "2009",
+"m": "d21fa7aa-3229-4d7c-90f8-6f6f6d59d688",
+"n": "Arild Brøter"
+}
+],
+"pais": "NO",
+"tipo": "Group"
+},
+"rg_leidos": 9,
+"rg_total": 9,
+"wd_visto": 2
+},
 "976e5ee5-c143-4045-8c67-811a6b9cc5da": {
 "discografia": [
 {
@@ -1198250,6 +1203334,54 @@
 "rg_total": 1,
 "wd_visto": 2
 },
+"97d235d2-8d51-42b5-8861-0c0373de9bd5": {
+"discografia": [
+{
+"a": "2025",
+"rg": "3380bd51-c559-4974-9c69-438280f1f000",
+"t": "On Through the Sky Maze",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "85b8c9f2-c500-4f78-a12f-f7f799d54b7e",
+"t": "The Eastern Scrolls",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "d3674320-949d-421e-acb8-788dcdc5c493",
+"t": "LUNA",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "c37b2e16-e4e7-4603-950b-3b6e5486a98f",
+"t": "Heavy on the Cosmic",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "d198b2a9-f195-44d6-afdd-0565e432413a",
+"t": "All Is Fine / Summer Haze",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "AAWKS",
+"origen": {
+"genero": [
+"psychedelic-rock",
+"stoner-rock"
+],
+"pais": "CA",
+"tipo": "Group"
+},
+"rg_leidos": 12,
+"rg_total": 12,
+"wd_visto": 2
+},
 "97daaad9-847d-417c-a4e4-da2049aabf7e": {
 "discografia": [
 {
@@ -1199156,6 +1204288,69 @@
 },
 "rg_leidos": 9,
 "rg_total": 9,
+"wd_visto": 2
+},
+"980aeac6-1716-43c5-b88c-a7dff13e7a06": {
+"discografia": [
+{
+"a": "2025",
+"rg": "c07b31e5-8cee-4564-b591-0fcae9a2cab2",
+"t": "Headless Kross / Pound Land",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "1441c25a-61ba-4c7c-862d-2945c6e19e4f",
+"t": "Projections II",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "8db6b85e-32f1-47b0-8ab2-389fcdf4fcba",
+"sec": [
+"Live"
+],
+"t": "Live at Desertfest London 2019",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "92968054-65bf-431b-9daa-4f6ab86bd2c0",
+"t": "Projections I",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "dc7c749a-1e97-4db9-a04a-de5e81c68143",
+"t": "Volumes",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "9d69e892-a67a-486b-a5af-846e1065b854",
+"t": "Demises",
+"tipo": "EP"
+},
+{
+"a": "2011",
+"rg": "19b3d4f6-c5c8-48ed-b188-5b6ba8df1090",
+"t": "Bear",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Headless Kross",
+"origen": {
+"genero": [
+"doom-metal",
+"psychedelic-rock"
+],
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 8,
+"rg_total": 8,
 "wd_visto": 2
 },
 "981220b7-6ba1-4814-a5c4-a4e2220025d1": {
@@ -1202545,6 +1207740,36 @@
 },
 "rg_leidos": 9,
 "rg_total": 9,
+"wd_visto": 2
+},
+"98863b83-b552-4f9b-8f15-881f76885114": {
+"discografia": [
+{
+"a": "2026",
+"rg": "3dabc0a9-6cd1-4646-972d-0356c344bad1",
+"t": "Longing Voracity",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "d5193664-d234-4aa9-908a-6df66edba9dd",
+"t": "Purulent Manifestations",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Teratoma",
+"origen": {
+"genero": [
+"death-metal"
+],
+"inicio": "2021",
+"pais": "DE",
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "988da5d3-c2d7-440c-985c-30c987574bdd": {
@@ -1208244,6 +1213469,71 @@
 "rg_total": 12,
 "wd_visto": 2
 },
+"9993de91-8a6c-48d3-9bce-d80342185636": {
+"discografia": [
+{
+"a": "2026",
+"rg": "adca126f-e0b8-414e-b59e-34620056fd6b",
+"t": "Omni",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "6f3b3a9c-a4d4-431d-8076-e9e6eddc6ece",
+"t": "Abstraction Is Deliverance",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "00fe3f6c-aa06-4fe9-bf73-72ae2dbe95c2",
+"t": "Transfiguration",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "a9b3859b-e741-4558-97ec-f591ef4b4b2f",
+"sec": [
+"Live"
+],
+"t": "MSM Molecular Systematic Music Live",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "eecd6015-5682-46d2-abd9-54a0cb9f3222",
+"t": "Code Of Being",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "James Brandon Lewis Quartet",
+"origen": {
+"miembros": [
+{
+"m": "caba6139-c66a-4562-b011-9d88385e1f38",
+"n": "Aruán Ortiz"
+},
+{
+"m": "dbe582aa-8a17-4c7f-a4a1-605b1b51c00f",
+"n": "Brad Jones"
+},
+{
+"m": "f9621d71-ae23-41c4-8142-7877f2368586",
+"n": "Chad Taylor"
+},
+{
+"m": "bcdd85f7-cd18-46cf-9b69-2f58f42e00c4",
+"n": "James Brandon Lewis"
+}
+],
+"tipo": "Group",
+"wikidata": "Q120805357"
+},
+"rg_leidos": 5,
+"rg_total": 5,
+"wd_visto": 2
+},
 "9993e67e-7806-4294-ac46-583a37b97be1": {
 "discografia": [
 {
@@ -1208298,6 +1213588,65 @@
 },
 "rg_leidos": 2,
 "rg_total": 2,
+"wd_visto": 2
+},
+"99a49e03-bd22-4bec-8419-959035a70127": {
+"discografia": [
+{
+"a": "2026",
+"rg": "b8810ac1-1ac9-4860-9d88-824f8bb78675",
+"t": "Two Lives",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "4816963b-2604-4b28-b53b-7fd80708cdcc",
+"t": "Phoenix",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "615f8132-d37c-4edf-9b42-fd417c2b9c80",
+"t": "Second World",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "64b1b814-0b82-4a4a-8a3a-a29f7abfd6b2",
+"t": "Nero",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "e30da971-3f10-4e4e-9da4-273bd208dae0",
+"t": "Limnotapes",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "8411e08b-9cc7-36f0-83b4-8d78d7368a66",
+"t": "Blue Circles",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "3f8365f3-1f03-3ebb-ac1b-f97409fa5ab3",
+"t": "Nerotica",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Neronia",
+"origen": {
+"genero": [
+"prog-rock"
+],
+"pais": "DE",
+"tipo": "Group"
+},
+"rg_leidos": 7,
+"rg_total": 7,
 "wd_visto": 2
 },
 "99a6ac02-ef13-43a4-9e17-a52584aeb817": {
@@ -1210660,6 +1216009,37 @@
 },
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"9a0a2b2d-d9da-4676-903d-815537cc2806": {
+"discografia": [
+{
+"a": "2026",
+"rg": "8e65f948-1533-46be-8eab-f9b070262ead",
+"t": "Zeitgeist On The Run",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "1bd1f337-9224-48b0-8e4e-f805460fbb60",
+"t": "Iron Jinn",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Iron Jinn",
+"origen": {
+"miembros": [
+{
+"m": "b8dfa1a5-10b6-4056-896a-590b00884954",
+"n": "Oeds Beydals"
+}
+],
+"pais": "NL"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "9a0d0b2d-a727-44a6-a172-53766f186834": {
@@ -1214706,6 +1220086,54 @@
 },
 "rg_leidos": 5,
 "rg_total": 5,
+"wd_visto": 2
+},
+"9a6f3690-66c3-4d94-ae44-821ea98cca2f": {
+"discografia": [
+{
+"a": "2026",
+"rg": "f047cc28-06bb-4811-a851-ddfa49a093c0",
+"t": "STRIKE CLUB",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "c2e68e60-7eea-4e13-9195-addec17bd322",
+"t": "UW6",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "d955c887-512e-4171-b0ed-331f59684b81",
+"t": "SUPERSPORT",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "fdc37ba3-a714-4a6d-94ba-7a3decf09b42",
+"t": "ARP",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "dc5c088d-fea1-4b8f-b305-823722c2ca59",
+"t": "TRAPPING & SHOOTING",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "ST6 JodyBoof",
+"origen": {
+"miembro_de": [
+{
+"m": "5776799d-1f35-46c0-87c4-6ceab07b3180",
+"n": "TooManyStrikers"
+}
+]
+},
+"rg_leidos": 6,
+"rg_total": 6,
 "wd_visto": 2
 },
 "9a8736a6-ae1c-4650-807c-0213f72a4469": {
@@ -1250796,6 +1256224,31 @@
 "rg_total": 53,
 "wd_visto": 2
 },
+"9df4ba22-f4a7-488c-92f6-10740fa22778": {
+"discografia": [
+{
+"a": "2026",
+"rg": "2c2b9c69-8cb8-4428-b166-0a7c9e5ea858",
+"t": "Second Last Day of Summer",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "511383a0-9e66-4152-a4a4-a45db23cc8a6",
+"t": "Escape at Your Own Pace",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "654b100e-338d-4317-88e6-482ab530d30e",
+"t": "Clues Recalled From Memory",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"rg_leidos": 6,
+"rg_total": 6
+},
 "9df9b90e-53ec-458e-954a-69650cbe84eb": {
 "discografia": [
 {
@@ -1251967,6 +1257420,32 @@
 },
 "rg_leidos": 48,
 "rg_total": 48,
+"wd_visto": 2
+},
+"9e281a85-f319-4e8b-9a7e-916496bbe051": {
+"discografia": [
+{
+"a": "2025",
+"rg": "c80383c6-1d08-4de5-9250-80b5d7a054f5",
+"t": "Autofiction Pt. 1 - Shards",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "86a5524c-2972-4a49-8474-e57df3db7e1b",
+"t": "Here and Now",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Joviac",
+"origen": {
+"pais": "FI",
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "9e2b4933-6fc9-4af6-9d75-3f88e734582e": {
@@ -1254476,6 +1259955,26 @@
 },
 "rg_leidos": 5,
 "rg_total": 5,
+"wd_visto": 2
+},
+"9eb532c4-d21e-45c5-96c8-edc0d3e240a3": {
+"discografia": [
+{
+"a": "2025",
+"rg": "d8146402-67c0-4f65-9821-caca7447ed61",
+"t": "Bath Time",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Brenda",
+"origen": {
+"pais": "AU",
+"tipo": "Person"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "9ebaa4d9-d8ca-4783-a262-cd895c5ad168": {
@@ -1282110,6 +1287609,50 @@
 "rg_total": 12,
 "wd_visto": 2
 },
+"a2566397-57d3-4be2-9e41-52bdbf6fd279": {
+"discografia": [
+{
+"a": "2026",
+"rg": "14a76779-2a31-4982-b100-7033d58307c0",
+"t": "Mirage",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "75e97605-5114-4bc6-a250-f953d9a316f2",
+"t": "Phases",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "28154cb8-5014-4903-a482-088969f6bc0a",
+"t": "Tales",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "ca323c4f-4be0-440c-ac52-1799cf03c222",
+"t": "Eleutheromania EP",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Sound of Smoke",
+"origen": {
+"ciudad": "Freiburg im Breisgau",
+"genero": [
+"post-rock",
+"psychedelic-rock",
+"stoner-rock"
+],
+"pais": "DE",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
+"wd_visto": 2
+},
 "a25e0c27-49b3-4167-827b-a7889ee4052c": {
 "discografia": [
 {
@@ -1282835,6 +1288378,48 @@
 },
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"a2890a45-eb3a-4869-8b25-e9a9313a7a16": {
+"discografia": [
+{
+"a": "2025",
+"rg": "0121edb5-e0f8-428a-ab88-baae78dfbd08",
+"t": "TOTAAL TECHNIEK",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "30edfd21-0491-4867-a9aa-adf699974534",
+"t": "Hate You",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "0bdb40f5-e8ea-42e6-8210-270f97d1d95b",
+"t": "KLÄMP",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "KLÄMP",
+"origen": {
+"miembros": [
+{
+"m": "8359f786-9f39-4e26-97d0-df37beb375be",
+"n": "Adam Devonshire"
+},
+{
+"m": "02ad83c7-64c7-404c-ac13-b3f10911b5fd",
+"n": "Jason Stöll"
+}
+],
+"pais": "NL",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "a28b336c-15bc-4cfd-a653-d6251b73ed33": {
@@ -1289779,6 +1295364,33 @@
 },
 "rg_leidos": 9,
 "rg_total": 9,
+"wd_visto": 2
+},
+"a36c2ba0-199e-471a-9104-f7e64cbf6c28": {
+"discografia": [
+{
+"a": "2025",
+"rg": "58c34e95-421a-483b-b44f-5fb913c34d91",
+"t": "Blackhole",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "2a65fca4-ecff-45b7-8b18-b7685bfd8a9c",
+"t": "Hög",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Hög",
+"origen": {
+"inicio": "2022",
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "a36f921f-c30b-4ae5-8255-e1743d5b64e4": {
@@ -1310819,6 +1316431,55 @@
 "rg_total": 11,
 "wd_visto": 2
 },
+"a56322bf-66a5-4390-b6d5-c797c260cd2e": {
+"discografia": [
+{
+"a": "2025",
+"rg": "46f5a2ef-edd3-4ecd-b4c8-07b308a8df80",
+"t": "Crippled Country",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "06a7cd5a-1f5d-4fcd-b750-5f7c3284a519",
+"t": "Bittersweet (Love Song)",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "7b1c8e8a-3bf1-4d12-bcef-54b019787310",
+"t": "Aftermath",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "03c7ef8b-23a0-4498-81ad-51fc9eedf21b",
+"t": "Talk to Me",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "c035a727-db23-4305-8141-f0c71cdb138a",
+"t": "Architecture",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Mission Jupiter",
+"origen": {
+"genero": [
+"alternative-metal",
+"experimental-rock",
+"prog-rock"
+],
+"pais": "BY",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
+"wd_visto": 2
+},
 "a566e674-e7de-4079-9c7f-58804211d900": {
 "discografia": [
 {
@@ -1331410,6 +1337071,60 @@
 "rg_total": 21,
 "wd_visto": 2
 },
+"a88f0cac-3b55-4ff0-8935-7db5ef488ece": {
+"discografia": [
+{
+"a": "2025",
+"rg": "5c0c4e86-1384-4357-bc7f-67e2d302b45f",
+"t": "CODE NOIR",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "0c248ad2-bec9-4252-b2d8-9a711b3cc814",
+"t": "Black Noise",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "323287b6-50fd-408c-a7e2-9e756169e028",
+"t": "HAVE MERCY ON ME",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "df676c7b-51f9-4ac5-9eb4-00a16a3801c0",
+"t": "As a Motherfucker",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "b2438c85-ee62-42ec-b7b0-af12dc2c02a2",
+"sec": [
+"Remix"
+],
+"t": "Aarupa Remixes",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "5445f06b-ab43-463e-a65b-17a5e4144483",
+"t": "Aarupa",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Quinton Barnes",
+"origen": {
+"pais": "CA",
+"tipo": "Person",
+"wikidata": "Q134879216"
+},
+"rg_leidos": 14,
+"rg_total": 14,
+"wd_visto": 2
+},
 "a89237a6-c968-420b-b191-16382c022f3c": {
 "discografia": [
 {
@@ -1332498,6 +1338213,81 @@
 },
 "rg_leidos": 21,
 "rg_total": 21,
+"wd_visto": 2
+},
+"a8ddee47-1cc7-4947-8299-9ddc2e735a05": {
+"discografia": [
+{
+"a": "2025",
+"rg": "2b2a15a6-3fd7-464f-b992-0c1be176b502",
+"t": "Premonition",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "3f1c511e-cd8a-4167-931f-0f69e9ee493d",
+"t": "The Cosmic Cauldron",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "384062f3-79ea-4b91-b6ae-8f4eefb5ce59",
+"t": "Heresy",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "2141d38d-f7de-4fa9-bcd9-12db7ba618d7",
+"t": "The Dark Spirit of Ages",
+"tipo": "EP"
+},
+{
+"a": "2009",
+"rg": "5fe06899-b1b2-4a35-b114-1cbfb12b4c1f",
+"sec": [
+"Demo"
+],
+"t": "Earthborn",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Needless",
+"origen": {
+"ciudad": "Pest",
+"genero": [
+"death-metal",
+"thrash"
+],
+"inicio": "2004",
+"miembros": [
+{
+"m": "4ade8509-527b-4f6d-b889-5388bb552657",
+"n": "Botond Kasper"
+},
+{
+"m": "d94a9aa9-51bb-45a2-8ce0-3a60233146ec",
+"n": "Kristóf Katona"
+},
+{
+"m": "6bd0ce5b-df32-4b97-864b-1f54090baa00",
+"n": "László Bánfalvi"
+},
+{
+"m": "38e379c4-1d8e-4c88-9698-783069577e8b",
+"n": "Tamás Bárány"
+},
+{
+"m": "55f0cc56-b695-4d52-b00c-8e1c11b4e3f0",
+"n": "Ádám Forczek"
+}
+],
+"pais": "HU",
+"tipo": "Group"
+},
+"rg_leidos": 13,
+"rg_total": 13,
 "wd_visto": 2
 },
 "a8e935c6-3fcc-414c-900c-77e8170e7e7c": {
@@ -1340732,6 +1346522,41 @@
 },
 "rg_leidos": 8,
 "rg_total": 8,
+"wd_visto": 2
+},
+"aa1431b8-213f-4b8c-8ca0-6f15aabc39ef": {
+"discografia": [
+{
+"a": "2025",
+"rg": "66daac93-f897-44f0-9347-293d8b8ecd70",
+"t": "Run Away With a Wild and a Rare One",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "3c0d36db-8a19-45a3-a5a8-15ac3f793898",
+"t": "After the End",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Wave Generators",
+"origen": {
+"miembros": [
+{
+"m": "418d0388-b36f-4387-adea-ee065002e550",
+"n": "Height Keech"
+},
+{
+"m": "227c7922-f96a-44ca-b813-6edd0107f2c0",
+"n": "Nosaj"
+}
+],
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "aa1718af-9322-4a29-9992-45aa60f5bf3a": {
@@ -1349145,6 +1354970,44 @@
 "rg_total": 11,
 "wd_visto": 2
 },
+"ab887e03-fc40-4f94-bd7b-5dabef8ee4de": {
+"discografia": [
+{
+"a": "2025",
+"rg": "a9805589-0681-4823-9be0-5d1d5c27148a",
+"t": "Terra Triumphans Jubila",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "2e2e83bd-a0a1-4cf4-b5c5-dc423ac8f677",
+"t": "Au peuple de l’abîme",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "14984e26-f958-48ef-9093-043a9038f8a8",
+"t": "Split",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Heir",
+"origen": {
+"genero": [
+"black-metal",
+"post-hardcore",
+"doom-metal"
+],
+"inicio": "2015",
+"pais": "FR",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
 "ab8d199d-6e7d-46d7-aa08-f361cb725df5": {
 "discografia": [
 {
@@ -1349810,6 +1355673,44 @@
 },
 "rg_leidos": 3,
 "rg_total": 3,
+"wd_visto": 2
+},
+"abb5ef30-9a37-4f9d-8fc3-04a3e464ea55": {
+"discografia": [
+{
+"a": "2025",
+"rg": "c205bbf9-7ccb-4f47-840e-5de43b23f1ad",
+"t": "Låst Comet",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "96c1e36b-4cb8-4847-bc83-10b91b18d0c5",
+"t": "Staring at the Sun before goin’ blind",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "dea20078-a642-4137-8a4d-9eba4b45315a",
+"t": "ØR",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "be7cafd3-a17d-4eae-9df7-ecc9d9e4bbc0",
+"t": "Oslo Tapes (un cuore in pasto a pesci con teste di cane)",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Oslo Tapes",
+"origen": {
+"pais": "IT",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "abc48764-7350-4398-b4ae-f1ea401cab2c": {
@@ -1351001,6 +1356902,34 @@
 },
 "rg_leidos": 11,
 "rg_total": 11,
+"wd_visto": 2
+},
+"abe03b46-38d7-4cfa-b750-e08cfd1ce42f": {
+"discografia": [
+{
+"a": "2025",
+"rg": "4de7ab21-9b6d-4f28-8fdc-71dd8bd564b0",
+"t": "King Hüsky",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "King Hüsky",
+"origen": {
+"ciudad": "Norway",
+"genero": [
+"pop-rock"
+],
+"miembros": [
+{
+"m": "a80fc6eb-e047-427b-b2ed-37dc32b9f892",
+"n": "Vidar Landa"
+}
+]
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "abe2669a-a612-4bf6-9193-bb4f4b8a9088": {
@@ -1365984,6 +1371913,40 @@
 },
 "rg_leidos": 69,
 "rg_total": 69,
+"wd_visto": 2
+},
+"ae60848e-43d1-4a4c-8a5f-16205898f49b": {
+"discografia": [
+{
+"a": "2025",
+"rg": "78f3653b-5f7b-4f20-9b57-82f055bd2ce0",
+"t": "Trio of Bloom",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Trio of Bloom",
+"origen": {
+"miembros": [
+{
+"m": "cbca2fda-d5ec-458b-b413-ee17ac316958",
+"n": "Craig Taborn"
+},
+{
+"m": "d3694b9d-a6e0-4b2a-ac39-c38a3a774412",
+"n": "Marcus Gilmore"
+},
+{
+"m": "afa7b889-c499-4194-9367-7b80c9f88325",
+"n": "Nels Cline"
+}
+],
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 1,
+"rg_total": 1,
 "wd_visto": 2
 },
 "ae641868-c11d-46e4-af67-b56d211eef1d": {
@@ -1397246,6 +1403209,52 @@
 "rg_total": 19,
 "wd_visto": 2
 },
+"b112c56c-ace4-4228-8ec4-0fabd97adf0c": {
+"discografia": [
+{
+"a": "2025",
+"rg": "d63766fa-f750-4522-a9dd-893e24e0d395",
+"t": "Untamed Revulsion",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "8091790e-d611-4ba3-950b-58d4d6f1b1fa",
+"t": "Synaptic Perfidy",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "c47e2f3f-d6c3-426e-b9a1-4e5732a6a2d3",
+"t": "Lacerating Pattern",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "09b59288-715f-4b2d-9111-955e5926a785",
+"sec": [
+"Demo"
+],
+"t": "Demo",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Tentacult",
+"origen": {
+"ciudad": "Sacramento",
+"genero": [
+"death-metal"
+],
+"inicio": "2018",
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "b1182639-6638-4645-825a-6f379fa8e791": {
 "discografia": [
 {
@@ -1401231,6 +1407240,36 @@
 "rg_total": 118,
 "wd_visto": 2
 },
+"b2055351-d335-42db-bc77-0b4e143df00d": {
+"discografia": [
+{
+"a": "2025",
+"rg": "2ff69524-9322-4cf9-8973-b29b7fa1e1b2",
+"t": "Colossus Suprema",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "c29698f7-d96d-4240-917c-ca294afe4cc2",
+"t": "PRIMAL IMPULSE",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Brainblast",
+"origen": {
+"genero": [
+"death-metal"
+],
+"inicio": "2015",
+"pais": "CO",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
 "b20847c7-1eb4-4fb5-a857-8fbc9f2bcbd1": {
 "discografia": [
 {
@@ -1401362,6 +1407401,42 @@
 },
 "rg_leidos": 8,
 "rg_total": 8,
+"wd_visto": 2
+},
+"b2142062-fc60-49d9-8005-918f7b31fa10": {
+"discografia": [
+{
+"a": "2025",
+"rg": "fe951430-f0dc-45c3-b907-5172187f6e26",
+"t": "The Illusion of Our Choices in a World of No Options",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "cdd33c3b-0d36-42a1-839c-083be3560ed7",
+"t": "As It Came for Me, So Shall It Come for You.",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "54a6fb05-21bc-4d63-8fc9-584667c1ddad",
+"t": "I Was Never Here",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Abrupt Decay",
+"origen": {
+"genero": [
+"metalcore"
+],
+"inicio": "2022",
+"pais": "CA",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "b230a553-f5c8-4f64-8f0e-168ee1ae53bd": {
@@ -1410504,6 +1416579,16 @@
 "rg_total": 7,
 "wd_visto": 2
 },
+"b38ae3b7-ae2d-4332-ac1c-2e2ce1a7dd4a": {
+"fecha_ficha": "2026-12-26",
+"nombre": "Trudger",
+"origen": {
+"inicio": "2011",
+"pais": "GB",
+"tipo": "Group"
+},
+"wd_visto": 2
+},
 "b38b27ce-56f2-4c7b-8f6f-e97693192aa1": {
 "discografia": [
 {
@@ -1413734,6 +1419819,40 @@
 "rg_total": 5,
 "wd_visto": 2
 },
+"b453359c-3064-49fd-94a2-9e742bae8326": {
+"discografia": [
+{
+"a": "2026",
+"rg": "ace8b781-4846-41b5-bed3-89105c38a5a0",
+"t": "Good Effort!",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "c6ff0622-4614-4bfd-ba21-94bdbf9f0bdd",
+"t": "White Space",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "dd14a48c-9a95-440e-9708-fb7a678ef248",
+"t": "Youniss",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Youniss",
+"origen": {
+"ciudad": "Antwerp",
+"inicio": "1994",
+"pais": "BE",
+"tipo": "Person"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "b45335d1-5219-4262-a44d-936aa36eeaed": {
 "discografia": [
 {
@@ -1416927,6 +1423046,37 @@
 "rg_total": 9,
 "wd_visto": 2
 },
+"b4f40d0f-d364-4840-a98e-76928ba75b87": {
+"discografia": [
+{
+"a": "2026",
+"rg": "26a2d7a0-ae91-4387-8195-3f06d95973a1",
+"t": "Dala What We Must",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "e314f314-967a-499d-9e31-eb1fe04a7e1c",
+"t": "Aweh EP",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Esa Williams",
+"origen": {
+"miembro_de": [
+{
+"m": "f0a01966-12f3-40b3-89ee-915f02fb6949",
+"n": "Ground"
+}
+],
+"tipo": "Person"
+},
+"rg_leidos": 2,
+"rg_total": 2,
+"wd_visto": 2
+},
 "b4f60c9f-b1ed-4f03-bac6-ffb41d5ccdc7": {
 "discografia": [
 {
@@ -1416955,6 +1423105,91 @@
 },
 "rg_leidos": 14,
 "rg_total": 14,
+"wd_visto": 2
+},
+"b4f72aee-a56f-493f-a2eb-cf24a09146da": {
+"discografia": [
+{
+"a": "2025",
+"rg": "526cd62c-44d9-4823-8918-570dad30bf2a",
+"t": "Enkbera",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "1bdf5d3b-a5e6-4788-8ecc-332a28c87187",
+"t": "Enat meret",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "a7e1e470-3a34-486a-a915-5f8ede72a039",
+"t": "Nahaxar",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "6f841fd4-6042-4012-97df-e425beb64803",
+"t": "Awaxhun",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "07202296-5596-4960-9fe6-7bbc31e63b1a",
+"t": "IRIX ZERIUS",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "877350a5-c55b-4813-8131-540a18b045b5",
+"t": "IGEWANDA",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "43dde049-4359-46e5-8c33-3b4f6cb693c0",
+"t": "UNIVERSUM",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "69f47ac2-1a7e-4d37-abcc-1cbc0dfd5332",
+"t": "Era 1",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Nishaiar",
+"origen": {
+"ciudad": "Ethiopia",
+"genero": [
+"black-metal",
+"post-rock"
+],
+"miembros": [
+{
+"m": "58248e62-3388-4117-9513-09e7a59ed19a",
+"n": "Arcturian Night"
+},
+{
+"m": "af3f3d6d-e5f5-4d21-a0f4-07426bede14e",
+"n": "Explorer of the Abyss"
+},
+{
+"m": "9e6707fd-7835-48fd-ab65-575a37608c8b",
+"n": "Lord of Zenadadz"
+},
+{
+"m": "14be147e-58db-45a0-8130-ff6871c9c6a6",
+"n": "Lycus Aeternam"
+}
+],
+"pais": "ET",
+"tipo": "Group"
+},
+"rg_leidos": 8,
+"rg_total": 8,
 "wd_visto": 2
 },
 "b4fae0e1-446a-46f2-82bb-4b3824fe9ea7": {
@@ -1444926,6 +1451161,381 @@
 "rg_total": 8,
 "wd_visto": 2
 },
+"b6d4b656-8ac3-411a-8c0e-492c1fe21f69": {
+"discografia": [
+{
+"a": "2025",
+"rg": "bb34c212-a1e1-4d1b-849a-12b3f1af270b",
+"sec": [
+"Compilation"
+],
+"t": "The Ultra Chosen Ones",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "9872b0a9-bf14-4333-8da3-e10abba162b7",
+"t": "In Space We Trust",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "0ef968dc-0678-4f0f-aba8-e4d992b6b1f0",
+"t": "Dance Of Destiny",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "dc2edb60-cac5-4c0d-b449-1d7cbecadf85",
+"t": "Wizard’s Euphoria",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "7f7f311f-cf5c-451e-92ef-0ea2d7ad2a53",
+"t": "Those Who Came From the Stars",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "4ddd2950-310f-4800-9629-7dbda5ea376f",
+"sec": [
+"Compilation"
+],
+"t": "The Secret Paths: More Rarities",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "876e9370-b4c2-48f1-9ec8-c6a2b87302f5",
+"t": "The Hidden Way, Rare and Unreleased",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "0c4a6e01-3060-48e7-aa96-3f18a36898fb",
+"t": "Strange Sensation",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "a566af3b-3bef-45b1-8a5a-41ad2048e1ae",
+"sec": [
+"Remix"
+],
+"t": "Shadows Over Jupiter Remixed",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "ee5d3ecb-1787-4680-a94b-dd1a807e2d67",
+"t": "Mind Melt Machine EP",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "6a32d9fe-1dfd-4f74-890d-069f8f5c63fe",
+"t": "Interstellar Relations",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "3f9cf077-fb8e-4f9b-b9a6-723a36cf399a",
+"t": "Floating in Space",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "20efe7b3-c7c8-4830-975a-a6aec5a62455",
+"t": "End of Time",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "1e65d849-4cab-491f-b7df-128f6b96afde",
+"t": "Emerald Tablet / Taste of Sunlight (In My Mouth)",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "ec63dde0-2534-4b3f-a9c9-e63e19b0ba96",
+"t": "Echoes From A Star Cluster",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "5fd1ccee-a5d6-4342-9911-dfc0b6f5d8e0",
+"t": "Cruising the Celestial Highways",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "e1690ec0-c97d-4cab-80ee-0409926b7ed6",
+"t": "Wonderland",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "2ec0c87f-1e7e-4230-82ad-6f6b07eeed9a",
+"sec": [
+"Compilation"
+],
+"t": "Where the Magic Is Strong",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "4ecfe5fb-cbd3-4dfe-b31b-f33bd25ab710",
+"t": "We Are Stardust",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "51beea7d-4413-4a0a-b0c7-60a22a837c96",
+"t": "Vortex of Eternal Light",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "ffa62d33-f3da-45dd-b96d-100430e64b12",
+"t": "The Last Survivors on Planet Earth",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "a371b419-1010-4641-abe2-4ebad74c0f5f",
+"t": "Sacred Mysteries",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "2481804d-0810-4f0b-b00a-77b4493a3ec6",
+"t": "Mystic Dreams Reversed",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "6c29de9c-f64f-468c-88c9-f953731b729d",
+"sec": [
+"Compilation"
+],
+"t": "Flight Charts",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "141a7876-de4b-4b65-932b-6c51967c9bb5",
+"t": "Experiences in Hyperspace",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "07c43429-2f8b-498a-9d53-c63cf95fdaf5",
+"t": "Electronique Psychedelique",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "54f9ae54-a8f3-44e3-a420-1e5d9c68fc96",
+"t": "Deep Space Expedition",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "52c2da49-c29c-444a-b258-86b897f0f499",
+"t": "Cosmic Energy Flow",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "91887644-76a8-4def-bec3-cea0607841b9",
+"t": "Balance Of Oblivion",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "40aed2f1-250d-42c9-b26e-50e15a36a8ef",
+"t": "Am I Dreaming?",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "052b6521-d75f-40fc-954d-c4104abcf2eb",
+"t": "Ad Infinitum",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "27276b88-5fbd-47fe-8de5-45c77322ce87",
+"t": "The Mental Universe",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "83a69dcb-cf80-4343-9fd8-43518553672f",
+"t": "Meetings with the Universal Mind",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "72858798-2f52-425e-ae14-e20151cb7c7d",
+"t": "Magical Kingdom",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "c86f26e3-4e65-4c07-a8a9-2c506f4319e1",
+"t": "Lords of Space",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "79765525-7b61-4ad0-b166-e752586f3db9",
+"t": "Inner Journey",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "8d04852b-2d64-411d-bac2-038bbd5b580e",
+"t": "In A Haze",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "142d8a28-d3db-4c35-bf30-c0c632ac1ae7",
+"t": "Dreamtime Activities",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "a0057a95-689b-48ea-b68f-6551316c0c8e",
+"sec": [
+"Compilation"
+],
+"t": "Cosmic Debris",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "65212438-7139-4c2b-bfd7-19ce182a74a1",
+"t": "Apparition’s Breath",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "529d2b9e-18c9-4116-a9aa-926db42d9132",
+"t": "Alien Visitations",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "25dd6164-a24f-48d7-b3bf-b868b3d22807",
+"t": "A Peak Into The Future",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "32a57704-b6a8-4412-b737-3b9c8adb22e0",
+"t": "Visions of Infinity",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "27094a58-ca8e-44c5-ae1a-4b185359cb61",
+"t": "Transmissions From Outer Space",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "aca23756-af2c-414b-83ef-8251bd3fe747",
+"t": "The Mists of Orion",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "a4bc6af0-3009-42a9-b14e-b1e821af30f8",
+"t": "The Lost Transmissions",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "d8606f48-57d2-47a7-848c-2fa69b7f473e",
+"sec": [
+"Compilation"
+],
+"t": "The Chosen Ones",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "a4ef7bf3-d44c-45af-b371-3274902547bb",
+"t": "Shadows Over Jupiter",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "bc304365-690a-4343-bda7-83abf97d8dc9",
+"t": "Ode to the Stars",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "401c3066-29bf-4dc9-9fc8-b24519d15aaa",
+"t": "Electronic Vol. 4",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "b41da266-0305-47d4-a519-3e3adef6c15b",
+"t": "A Trip To Alpha Centauri",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "adb0b621-04c9-4d45-ae4a-50507564f9eb",
+"t": "A Crack in the Fabric of Reality",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "726c2ef0-dfdf-4473-8569-37abc158b68a",
+"t": "Pathway to the Stars",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "720897fa-cc11-49e8-b305-cc4f9f62c30d",
+"t": "Inside the Space Cabin",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "470bde79-1457-4c80-baaf-a003df8d8672",
+"t": "In Orbit",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Astral Magic",
+"origen": {
+"genero": [
+"experimental-rock",
+"psychedelic-rock"
+],
+"miembros": [
+{
+"m": "33f51b4d-c429-470b-8c54-6d970a3cb824",
+"n": "Santtu Laakso"
+}
+],
+"pais": "FI",
+"tipo": "Group"
+},
+"rg_leidos": 59,
+"rg_total": 59,
+"wd_visto": 2
+},
 "b6d92d19-5918-4536-9be3-211643988f30": {
 "discografia": [
 {
@@ -1458380,6 +1464990,45 @@
 },
 "rg_leidos": 0,
 "rg_total": 0,
+"wd_visto": 2
+},
+"b8810c14-60e4-40a2-b3db-7a559688e175": {
+"discografia": [
+{
+"a": "2026",
+"rg": "008896ae-20ea-41b4-8a13-ba6bd610165b",
+"t": "Still Time",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "05c55cbb-ffdb-4e43-980b-0fdd82ff716a",
+"t": "Concrete Reborn",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "d403f273-7c42-4b55-b3f8-6f9e40a9f899",
+"t": "Recall Fade Return",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "c9e708a1-500e-4454-a287-026b45fcd364",
+"t": "Lost Highway",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Parastatic",
+"origen": {
+"inicio": "2011",
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 11,
+"rg_total": 11,
 "wd_visto": 2
 },
 "b8847e5c-1bfd-4506-84ba-473a37d4dcd6": {
@@ -1513924,6 +1520573,21 @@
 "rg_total": 22,
 "wd_visto": 2
 },
+"b9aa0f5a-8b69-4c80-9a52-7d8023aa8524": {
+"fecha_ficha": "2026-12-26",
+"nombre": "Enragement",
+"origen": {
+"ciudad": "Helsinki",
+"genero": [
+"death-metal"
+],
+"inicio": "2006",
+"pais": "FI",
+"tipo": "Group",
+"wikidata": "Q30038604"
+},
+"wd_visto": 2
+},
 "b9ab80d3-7964-412d-81b6-aa8311c59a77": {
 "discografia": [
 {
@@ -1527267,6 +1533931,46 @@
 "origen": {},
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"baa29eea-45db-41b5-ba71-a03bd83ac8aa": {
+"discografia": [
+{
+"a": "2026",
+"rg": "7fac8832-1958-4d41-92bd-0630d17e18b2",
+"t": "Inhabit",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "b6ed4c7d-8a23-4b06-8f66-a81350faa1cd",
+"sec": [
+"Live"
+],
+"t": "Live at Chiesa Armena",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "9b8f750b-71b7-451a-be00-3e215e753093",
+"t": "Gem",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Bosco Sacro",
+"origen": {
+"genero": [
+"doom-metal",
+"shoegaze"
+],
+"inicio": "2020",
+"pais": "IT",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
 "wd_visto": 2
 },
 "baaf92f5-f2b2-4f51-9723-abed41a257f8": {
@@ -1540785,6 +1547489,43 @@
 },
 "rg_leidos": 7,
 "rg_total": 7,
+"wd_visto": 2
+},
+"bc8faff5-6074-4662-a78c-51ba07d7cc58": {
+"discografia": [
+{
+"a": "2025",
+"rg": "be43f68e-62c3-48c4-9ef9-0ede189f6189",
+"t": "Tell Me About Your Day Again.",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "584ceec0-42fb-434f-ab9b-9bf60b32ee5e",
+"t": "The Great Overgrowth",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "81b9a596-4b19-436a-8538-f8d6b9b649d4",
+"t": "In The Undergrowth",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "c10e4f97-0645-4642-857b-012ce75459e8",
+"t": "In The Undergrowth",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "SUDS",
+"origen": {
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
 "wd_visto": 2
 },
 "bc91de2a-0b0a-419c-8c70-e39464e2a327": {
@@ -1567049,6 +1573790,38 @@
 },
 "rg_leidos": 2,
 "rg_total": 2,
+"wd_visto": 2
+},
+"c06e2fa6-8ebc-4389-aea9-7fbd32d9abd9": {
+"discografia": [
+{
+"a": "2024",
+"rg": "cfaab365-aba8-4675-9d0f-4b992a1bccbd",
+"t": "黙黙祷 A moment for a prayer",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "e12c88f2-4372-42cb-a4d2-06268f659ba9",
+"t": "Rhygin",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "0a843e1d-5355-40c0-b979-93d525a3617f",
+"t": "Home",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Anja Ngozi",
+"origen": {
+"pais": "GB",
+"tipo": "Person"
+},
+"rg_leidos": 6,
+"rg_total": 6,
 "wd_visto": 2
 },
 "c075f2ca-25f7-4b31-9e07-674035d76f59": {
@@ -1605622,6 +1612395,86 @@
 "rg_total": 3,
 "wd_visto": 2
 },
+"c4a09bd0-435c-4b9e-9c73-4461abe71978": {
+"discografia": [
+{
+"a": "2026",
+"rg": "f0c41f88-d693-42c5-be56-8fac9a37f791",
+"t": "Hričov - Súľov - Lietava",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "5b0d525e-47da-42d6-8471-ce6819646658",
+"t": "Path to the Haunted Ruins",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "815f6acb-ca3d-48d6-add5-5d7fc151f286",
+"t": "When the Moon Sang Our Songs",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "7f496ddd-4505-4cd1-8131-46561576d73f",
+"t": "Funeral Winds & Crimson Sky",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "69250d31-0d27-4283-97ef-d4d99c6e20d7",
+"sec": [
+"Demo"
+],
+"t": "Promo",
+"tipo": "EP"
+},
+{
+"a": "2017",
+"rg": "3d40d41a-f416-4e95-99f9-70044ae697f0",
+"t": "Flying Above Ancient Ruins",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "244014a2-5e82-47e6-a0d6-32dd89af08eb",
+"t": "At the End of a New Age",
+"tipo": "EP"
+},
+{
+"a": "2014",
+"rg": "97ed1ea7-5320-42f5-b01e-b014150270bd",
+"sec": [
+"Demo"
+],
+"t": "When the Moon Sang Our Songs",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Krolok",
+"origen": {
+"ciudad": "Bratislava",
+"genero": [
+"black-metal"
+],
+"inicio": "2011",
+"miembros": [
+{
+"d": "2022",
+"m": "ba19210a-f419-4029-8de7-e8475f896579",
+"n": "Svarthen"
+}
+],
+"pais": "SK",
+"tipo": "Group"
+},
+"rg_leidos": 9,
+"rg_total": 9,
+"wd_visto": 2
+},
 "c4a20639-20b1-43f8-8267-e9163f60cfee": {
 "discografia": [
 {
@@ -1622767,6 +1629620,42 @@
 "rg_total": 2,
 "wd_visto": 2
 },
+"c709ae3d-64b0-4ceb-a627-d73afa266d2c": {
+"discografia": [
+{
+"a": "2025",
+"rg": "b12a3c36-202e-4cbb-89dd-51bb9a0d19dc",
+"t": "Dark Night of the Soul",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "e9298701-129f-4aa1-bffb-e24dcaca8859",
+"t": "The Rarity of Reason",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "b77202c5-8d61-410a-a72a-738926a66cb6",
+"t": "Before It Awakes",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "After Earth",
+"origen": {
+"genero": [
+"death-metal"
+],
+"inicio": "2017",
+"pais": "SE",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "c70abada-7200-4602-b365-5ad95fe3f197": {
 "discografia": [
 {
@@ -1627911,6 +1634800,31 @@
 "rg_total": 11,
 "wd_visto": 2
 },
+"c750aa7d-f448-49e7-ad58-9fd775da978d": {
+"discografia": [
+{
+"a": "2026",
+"rg": "b1ffded1-c0f1-4dfd-ab7c-6dabb3551ce5",
+"t": "We Can Have It",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "9e45cd7a-dfdc-4d69-b36e-1b4b7a86b874",
+"t": "Be Gay Have Fun",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "2eaf4fce-9bf3-4993-b2a9-a4f1abf2d135",
+"t": "Quarter Life Crisis",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"rg_leidos": 3,
+"rg_total": 3
+},
 "c7533d55-7665-44bf-ba43-4a800b212530": {
 "discografia": [
 {
@@ -1632066,6 +1638980,62 @@
 },
 "rg_leidos": 2,
 "rg_total": 2,
+"wd_visto": 2
+},
+"c7ffa039-b8e1-473b-9c27-8d44a4d81270": {
+"discografia": [
+{
+"a": "2025",
+"rg": "86260e41-69a3-4245-95e7-a2ed06af1b71",
+"t": "Ruminations",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "585ffc4c-dc14-4324-94da-3bb1359f8145",
+"t": "Matriffe",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Primrose Path",
+"origen": {
+"genero": [
+"progressive-metal"
+],
+"inicio": "2021",
+"miembros": [
+{
+"m": "0766e798-5e83-4a75-ae53-923beba88efb",
+"n": "Ashley Doodkorte"
+},
+{
+"m": "44cc95fa-a92a-43f4-a42e-fe639981289f",
+"n": "Brenton Lush"
+},
+{
+"m": "fb60399c-f6c6-4801-9cac-b9e40b8797d7",
+"n": "Lindsay Rose"
+},
+{
+"m": "2864057e-ea71-4ac7-8d6d-61922eb3385f",
+"n": "Matt Gashk"
+},
+{
+"m": "cd38ed67-a437-4561-ba08-dce4f7dc90a2",
+"n": "Rhett Robinson"
+},
+{
+"m": "adf0f6c3-da2e-490d-a252-f1a4575edd7c",
+"n": "Scott Henry"
+}
+],
+"pais": "AU",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "c8058b17-e894-436f-804e-e83361f19a33": {
@@ -1636725,6 +1643695,41 @@
 "rg_total": 7,
 "wd_visto": 2
 },
+"c8ab3b2d-c78c-49f7-9c1b-9195df9bdede": {
+"discografia": [
+{
+"a": "2025",
+"rg": "af4ec1a8-3970-4f63-8da8-bfb5e4fa1a23",
+"t": "Journey to the Sun",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "b16bc7bb-831e-4b77-ad83-806c110554eb",
+"t": "Chaos Theory",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "5f4b9404-4600-48ef-800e-72b915dd4e76",
+"t": "Vanitas",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Vanitas",
+"origen": {
+"genero": [
+"progressive-metal"
+],
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 15,
+"rg_total": 15,
+"wd_visto": 2
+},
 "c8b03190-306c-4120-bb0b-6f2ebfc06ea9": {
 "discografia": [
 {
@@ -1639667,6 +1646672,51 @@
 "rg_total": 33,
 "wd_visto": 2
 },
+"c928568a-a888-497f-92ef-2fbb01003551": {
+"discografia": [
+{
+"a": "2026",
+"rg": "a2f3bfec-75bf-4026-a9db-6f5cb52c4402",
+"t": "Hollywood Saviour",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Al Doyle",
+"origen": {
+"ciudad": "Leeds",
+"inicio": "1980",
+"miembro_de": [
+{
+"m": "f0a01966-12f3-40b3-89ee-915f02fb6949",
+"n": "Ground"
+},
+{
+"m": "d8915e13-d67a-4aa0-9c0b-1f126af951af",
+"n": "Hot Chip"
+},
+{
+"m": "a1b4929b-263d-4d81-b10b-b8c5dec54ba8",
+"n": "Lanark"
+},
+{
+"m": "cd81dba8-ee9c-4eeb-b3e5-8bc96bc7c065",
+"n": "New Build"
+},
+{
+"m": "8dde6f9e-c2a8-4c19-be98-24808f5fe8ed",
+"n": "Powerdance"
+}
+],
+"pais": "GB",
+"tipo": "Person",
+"wikidata": "Q56249708"
+},
+"rg_leidos": 1,
+"rg_total": 1,
+"wd_visto": 2
+},
 "c92a4663-3bda-4493-8d91-13b01e3907dd": {
 "discografia": [
 {
@@ -1641527,6 +1648577,49 @@
 },
 "rg_leidos": 3,
 "rg_total": 3,
+"wd_visto": 2
+},
+"c98a2dbb-85f9-42dc-9525-97b86049ff1c": {
+"discografia": [
+{
+"a": "2026",
+"rg": "077f5b34-30af-4b61-ab12-e30735883cf6",
+"t": "The Carrion Waltz",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "13127efc-bb78-41b2-ab4f-e790abd8090c",
+"t": "The Futility of Breathing",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "e7a90c00-8f50-44b2-86ca-a49be5c11182",
+"t": "Seasons",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "0f3c6325-487e-40ae-8d68-c08681bc07d8",
+"t": "Slow Wave Violence",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Dimwind",
+"origen": {
+"genero": [
+"alternative-metal",
+"alternative-rock",
+"post-rock"
+],
+"pais": "SE",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "c98cb595-3f47-467a-967a-ac23656f8f29": {
@@ -1648262,6 +1655355,55 @@
 "rg_total": 6,
 "wd_visto": 2
 },
+"caa5eeb4-9973-4125-99df-90d2ca3a3542": {
+"discografia": [
+{
+"a": "2026",
+"rg": "900aff1b-2d6e-4fae-88c8-23342fe1b3ee",
+"t": "Doublespeak (Extended Versions)",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "81e59281-4199-49ec-9a32-239ba11f4a29",
+"t": "Doublespeak",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "21641782-3af8-4e30-8534-3557bc53aeaa",
+"t": "Doublespeak",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Doublespeak",
+"origen": {
+"inicio": "2026",
+"miembros": [
+{
+"d": "2026",
+"m": "59468e60-b522-4112-8157-39832e8f1a2b",
+"n": "Benge"
+},
+{
+"d": "2026",
+"m": "a6e2aeac-64f4-4811-93a2-11ea1e4e06a6",
+"n": "Neil Arthur"
+},
+{
+"d": "2026",
+"m": "6ef12fc1-40f4-41ea-ac52-f487840255bd",
+"n": "Vince Clarke"
+}
+],
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
+"wd_visto": 2
+},
 "caa63976-36f5-4953-ba7e-0a240d3a9575": {
 "discografia": [
 {
@@ -1654568,6 +1661710,48 @@
 },
 "rg_leidos": 14,
 "rg_total": 14,
+"wd_visto": 2
+},
+"cb7520cd-c566-4a65-85e0-8607b7beb256": {
+"discografia": [
+{
+"a": "2026",
+"rg": "77918e2b-c139-45a9-8012-97eaf132f1b7",
+"t": "Canvas",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "53a8b75f-5136-4730-a019-c292f4009fb9",
+"t": "The Living",
+"tipo": "EP"
+},
+{
+"a": "2019",
+"rg": "f9768598-4e1f-4200-ad67-4bd10a945161",
+"t": "Deranged",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "967301dd-c0aa-41cc-bc8b-7f73ddd1e1eb",
+"t": "Indoctrination Forest",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Mors Verum",
+"origen": {
+"genero": [
+"death-metal"
+],
+"inicio": "2015",
+"pais": "CA",
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
 "wd_visto": 2
 },
 "cb7c9976-890c-4943-b8dd-59152e16b9e8": {
@@ -1665739,6 +1672923,81 @@
 "rg_total": 6,
 "wd_visto": 2
 },
+"cd1cc455-3fd2-4c1b-9182-ef7547932870": {
+"discografia": [
+{
+"a": "2025",
+"rg": "e71c2263-4354-430d-8cdc-0fb310511591",
+"t": "Four Five",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "16cd9aab-5d77-4e03-ba74-71fce93ebdfd",
+"t": "Sweet Williams",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "21b0795f-38f5-43b2-a4f3-b9b6e9322aba",
+"t": "Tweezers EP",
+"tipo": "EP"
+},
+{
+"a": "2021",
+"rg": "b8df7dcb-0f84-4ddd-bfe9-9e3e83fc2712",
+"t": "What's Wrong With You",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "2db41903-15fc-466a-92db-de81500f4a53",
+"t": "That What You Hit",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "7fb3e014-ea1c-4cde-8ce7-0973b0a824b0",
+"t": "Where Does the Time Come From",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "5efdeed6-7efc-4350-8938-691e7a8e46d3",
+"t": "Please Let Me Sleep on Your Tonight",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "3a3ef367-002f-43f6-8496-ec7c55230fc6",
+"t": "You Might Be Singing to Yourself",
+"tipo": "EP"
+},
+{
+"a": "2014",
+"rg": "b459d806-2439-45e8-ad9a-afef44c44c53",
+"t": "Two Clocks",
+"tipo": "EP"
+},
+{
+"a": "2011",
+"rg": "f74190cc-3d25-4028-b6c1-0d76b633da8b",
+"t": "Bliss",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Sweet Williams",
+"origen": {
+"inicio": "2011",
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 11,
+"rg_total": 11,
+"wd_visto": 2
+},
 "cd202d01-6e15-481e-8310-884cd1eb90aa": {
 "discografia": [],
 "fecha_discografia": "2026-12-23",
@@ -1675815,6 +1683074,59 @@
 "rg_total": 16,
 "wd_visto": 2
 },
+"ced7b1f4-b5f7-4adf-ac20-157e8755b02d": {
+"discografia": [
+{
+"a": "2025",
+"rg": "13048335-36ee-4453-8bab-707085164d98",
+"t": "Merged in Abstract Perdition",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "b5418e92-505c-4a59-8b82-5e4e6987bf9f",
+"t": "Sadistic Iterations... Tales of Mental Rearrangement",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "f098954f-89d2-48f4-bcf1-e4c646442340",
+"t": "Now...Submit Your Flesh to the Master's Imagination",
+"tipo": "Album"
+},
+{
+"a": "2008",
+"rg": "de02870c-244b-47b1-8266-f79761298282",
+"t": "After the Domestication Comes the Manipulation",
+"tipo": "EP"
+},
+{
+"a": "2005",
+"rg": "1662d218-af64-4d8f-82cb-fca00246a9bd",
+"sec": [
+"Demo"
+],
+"t": "Domestication of Human Race",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Undersave",
+"origen": {
+"ciudad": "Loures",
+"genero": [
+"death-metal",
+"progressive-metal"
+],
+"inicio": "2004",
+"pais": "PT",
+"tipo": "Group"
+},
+"rg_leidos": 7,
+"rg_total": 7,
+"wd_visto": 2
+},
 "cee3e39e-fb10-414d-9f11-b50fa7d6fb7a": {
 "discografia": [
 {
@@ -1682000,6 +1689312,43 @@
 },
 "rg_leidos": 2,
 "rg_total": 2,
+"wd_visto": 2
+},
+"cf9d5456-48fe-4985-ac48-7eca9e9ba9e4": {
+"discografia": [
+{
+"a": "2026",
+"rg": "11eaf887-2a0a-406b-b6ff-0dac2b39be19",
+"t": "Rogue Planet",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "363687d2-8f7d-46ae-852b-1cff25791b85",
+"t": "The Largest Fire Known to Man",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "87ccf128-e983-4198-a2bc-0cb1e157f89d",
+"t": "Nightingale Express",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "A Liquid Landscape",
+"origen": {
+"ciudad": "Groningen",
+"genero": [
+"prog-rock"
+],
+"inicio": "2010",
+"pais": "NL",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
 "wd_visto": 2
 },
 "cf9d7a43-7cd0-4b19-959d-3b7d116845a5": {
@@ -1696028,6 +1703377,39 @@
 "rg_total": 8,
 "wd_visto": 2
 },
+"d25ad8fa-b69c-42f9-a280-74ad7b5de92a": {
+"discografia": [
+{
+"a": "2025",
+"rg": "ed5b02ea-85c3-42cd-a773-a490d38cfcda",
+"t": "Random Number Generator: Episode 1",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "7fcf1dcd-1ebb-4efe-93dd-97629ee225fe",
+"t": "A New Kind of Sideways",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "5faa3432-4b98-410c-8b9e-a2111d2b3d2a",
+"t": "Delta-V",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Kepler Ten",
+"origen": {
+"inicio": "2014",
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 8,
+"rg_total": 8,
+"wd_visto": 2
+},
 "d25e8597-f93a-48c6-ab4e-c1bb5005530c": {
 "discografia": [
 {
@@ -1696787,6 +1704169,29 @@
 },
 "rg_leidos": 2,
 "rg_total": 2,
+"wd_visto": 2
+},
+"d27d8836-2705-4c32-878c-fdafe1f01a67": {
+"discografia": [
+{
+"a": "2025",
+"rg": "27fbc29f-305d-462f-8067-a5b7e73ca487",
+"t": "Dark Tales of Zarathustra",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Belnejoum",
+"origen": {
+"genero": [
+"death-metal",
+"black-metal"
+],
+"pais": "XW"
+},
+"rg_leidos": 1,
+"rg_total": 1,
 "wd_visto": 2
 },
 "d2848065-832d-408e-adc8-2930b87874cb": {
@@ -1722025,6 +1729430,37 @@
 "rg_total": 6,
 "wd_visto": 2
 },
+"d63fcad4-f418-4285-b48b-59d6cd76abe6": {
+"discografia": [
+{
+"a": "2025",
+"rg": "f0b45d68-102e-480d-a6e2-82dfd32f0b4f",
+"t": "Nikan Axkan",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "ff5b9027-fb06-4298-bc62-bdce80b526fc",
+"t": "El Despertar de Los Tiempos",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Kalaveraztekah",
+"origen": {
+"ciudad": "Aguascalientes",
+"genero": [
+"death-metal"
+],
+"inicio": "2012",
+"pais": "MX",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
+"wd_visto": 2
+},
 "d64e1f89-bbc2-46c1-871a-91e137ac8162": {
 "discografia": [
 {
@@ -1735330,6 +1742766,32 @@
 },
 "rg_leidos": 7,
 "rg_total": 7,
+"wd_visto": 2
+},
+"d6fea071-aebe-460f-8119-9115df81595b": {
+"discografia": [
+{
+"a": "2025",
+"rg": "801595ae-3ddd-4b1f-a6cc-3915d389ef2e",
+"t": "Lunga",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Sydney Minsky-Sargeant",
+"origen": {
+"miembro_de": [
+{
+"m": "f302475b-a7d3-4db8-ba35-cbfd75ee64d8",
+"n": "Demise Of Love"
+}
+],
+"pais": "GB",
+"tipo": "Person"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "d700b3f5-45af-4d02-95ed-57d301bda93e": {
@@ -1756433,6 +1763895,25 @@
 "rg_total": 47,
 "wd_visto": 2
 },
+"db061e60-0954-4874-bedb-93efeb6b974d": {
+"discografia": [
+{
+"a": "2026",
+"rg": "3e789143-7fcd-46cd-91a1-861108533f92",
+"t": "angels",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "logan",
+"origen": {
+"tipo": "Person"
+},
+"rg_leidos": 2,
+"rg_total": 2,
+"wd_visto": 2
+},
 "db06efac-5375-4a45-8c4d-eea145f69ff5": {
 "discografia": [
 {
@@ -1759144,6 +1766625,26 @@
 },
 "rg_leidos": 0,
 "rg_total": 0,
+"wd_visto": 2
+},
+"db97815e-7614-4fb0-b26f-49d14a47db8b": {
+"discografia": [
+{
+"a": "2026",
+"rg": "fa615d08-60ff-41c3-a83e-b1c089a6bfd0",
+"t": "Monochrome",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "HÉR",
+"origen": {
+"pais": "PL",
+"tipo": "Group"
+},
+"rg_leidos": 1,
+"rg_total": 1,
 "wd_visto": 2
 },
 "dba693ca-ddf5-4d09-b101-c8e2bbbee97b": {
@@ -1772050,6 +1779551,39 @@
 "rg_total": 22,
 "wd_visto": 2
 },
+"de442c43-e2a6-4663-a04f-ffaa6df69686": {
+"discografia": [
+{
+"a": "2025",
+"rg": "0e00f5a1-14c7-4f3a-9cbd-14521a4f3a72",
+"t": "Unending Confluence",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "6c1279da-60f5-4658-83c3-e39d4d8c9a2a",
+"t": "Cerebral Alchemy",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "f83bed1a-2e78-4cfe-b2eb-490001ad7736",
+"t": "Conversing with Ghosts",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Kamra",
+"origen": {
+"inicio": "2020",
+"pais": "SI",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
 "de48f9e2-aae8-4f35-b78e-33a14d61f643": {
 "discografia": [
 {
@@ -1772247,6 +1779781,38 @@
 },
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"de57a0d1-9c2e-428e-8b62-129034b84808": {
+"discografia": [
+{
+"a": "2025",
+"rg": "78bcf96c-f2e0-47de-89f7-a2454d89f47d",
+"t": "Gilded",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "25743c91-35e9-4e03-9db0-c44f31ab153b",
+"t": "Endless, Shapeless",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "cd70e10c-dcc4-4cdc-bd4a-5606b97dc635",
+"t": "Cuan (eilean 61)",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Ian Nyquist",
+"origen": {
+"pais": "IE",
+"tipo": "Person"
+},
+"rg_leidos": 3,
+"rg_total": 3,
 "wd_visto": 2
 },
 "de5da59f-0e39-4a08-b9dc-a2ae1dac126a": {
@@ -1775324,6 +1782890,48 @@
 },
 "rg_leidos": 42,
 "rg_total": 42,
+"wd_visto": 2
+},
+"df73e0b6-fa3d-45a8-86dd-ec8d4a2f3941": {
+"discografia": [
+{
+"a": "2026",
+"rg": "d2b4ab0d-ed80-473a-91d2-d803572da9f3",
+"t": "Exomia",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "2111602d-dff1-414c-9c6d-c0ebf1a143b7",
+"t": "Observers of the Inevitable",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "edb53516-3e09-4861-bc48-386d12bbfc96",
+"t": "Dimensions Unfurled",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Celestial Scourge",
+"origen": {
+"genero": [
+"death-metal"
+],
+"inicio": "2021",
+"miembros": [
+{
+"m": "61de3b9b-826d-496e-8b17-a6bebf19400c",
+"n": "Sindre Wathne Johnsen"
+}
+],
+"pais": "NO",
+"tipo": "Group"
+},
+"rg_leidos": 7,
+"rg_total": 7,
 "wd_visto": 2
 },
 "df765d93-621c-437f-99fe-fda9e135f89a": {
@@ -1783188,6 +1790796,57 @@
 },
 "rg_leidos": 30,
 "rg_total": 30,
+"wd_visto": 2
+},
+"e0cb6388-c50f-4731-b2a8-d794dd5a56cf": {
+"discografia": [
+{
+"a": "2026",
+"rg": "4cb79eac-0f41-4272-a250-e9d5e9fc0268",
+"t": "Janus",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "0b489542-61fb-4613-bf92-e0d3bb7a31f6",
+"t": "Furvent",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "1d0ad910-4cb4-43a1-8910-8b2f4ac4100b",
+"t": "Vaisseau Monde",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "dcd8c3c7-2fc6-4dc0-b481-bf0a0b6fbb35",
+"sec": [
+"Live"
+],
+"t": "Vaisseau monde (live)",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Le Grand Sbam",
+"origen": {
+"genero": [
+"experimental-rock",
+"prog-rock"
+],
+"miembros": [
+{
+"m": "0e07229b-93e3-4669-94d5-50a581de3a1c",
+"n": "Jessica Martin-Maresco"
+}
+],
+"pais": "FR",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "e0d5462c-5252-481c-92c3-90f37578b142": {
@@ -1799812,6 +1807471,63 @@
 "rg_total": 28,
 "wd_visto": 2
 },
+"e281e053-acac-480b-8f9b-2679e364de64": {
+"discografia": [
+{
+"a": "2025",
+"rg": "31fed27e-8092-44a1-95f9-5c8bb5bd074c",
+"t": "The Arcane & Paranormal Earth",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "aa8ee2b0-03d0-4a9f-9f67-0171decc5c67",
+"t": "Ye Gods II",
+"tipo": "EP"
+},
+{
+"a": "2023",
+"rg": "3a0159ae-21ba-41bf-b89d-34c98d5f9f37",
+"t": "Performs",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "e0d0e323-40f2-43e3-aadd-ae39e5604143",
+"t": "Babalon Works",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "9ffbc738-7c6e-4f67-a8f6-ae6d39232b1d",
+"t": "Dumah",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "abe7d048-6474-4b09-9ed0-725dd082a6de",
+"t": "Ye Gods",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "04dcbf7f-e7b5-4b32-a30a-bc39ec863655",
+"t": "Panzerkreuz 1036",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Ye Gods",
+"origen": {
+"ciudad": "Bristol",
+"pais": "US",
+"tipo": "Person"
+},
+"rg_leidos": 7,
+"rg_total": 7,
+"wd_visto": 2
+},
 "e2830cf3-6c78-4561-bb50-f54fb527d85f": {
 "discografia": [
 {
@@ -1807019,6 +1814735,32 @@
 },
 "rg_leidos": 19,
 "rg_total": 19,
+"wd_visto": 2
+},
+"e3793a17-d3ee-4384-b826-62063d20369a": {
+"discografia": [
+{
+"a": "2026",
+"rg": "8b91f06e-ca2b-455e-9fa1-84d72960b84a",
+"t": "but, there's beauty in the fall from Grace",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "d517afbe-4d22-4195-a27b-351162cb8646",
+"t": "Welcome to the Garden",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Emily Steinwall",
+"origen": {
+"pais": "CA",
+"tipo": "Person"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "e37a7bea-4de1-4f04-93ef-c4dee998bc69": {
@@ -1819352,6 +1827094,60 @@
 "rg_total": 76,
 "wd_visto": 2
 },
+"e4e1d387-5b04-4df3-981a-b04bad31b53e": {
+"discografia": [
+{
+"a": "2025",
+"rg": "776ccf1f-b7d5-43fa-a805-8cac9588c9ff",
+"t": "Valediction",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "bc191df1-af45-457c-8f6b-b2dac98df94f",
+"t": "Time Held Me Grey and Dying",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Ofnus",
+"origen": {
+"ciudad": "Cardiff",
+"genero": [
+"black-metal"
+],
+"inicio": "2021",
+"miembros": [
+{
+"d": "2021",
+"m": "f7335efd-2c73-426a-82b4-30e20b49ba72",
+"n": "Alyn Hunter"
+},
+{
+"m": "9af6c7aa-5a66-41bc-8fe2-62e1d840003e",
+"n": "Ethan Reed Spargo"
+},
+{
+"m": "66b72c68-3a2f-4c14-a208-fdc35854e401",
+"n": "James Ponsford"
+},
+{
+"m": "b21f6dae-bcca-42ea-8103-eaaabf001d47",
+"n": "Richard Rees"
+},
+{
+"m": "73ef82e3-b274-47c6-b2a1-c5ede140d4e4",
+"n": "William Philpot"
+}
+],
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
+"wd_visto": 2
+},
 "e4e53470-e5fd-4cfb-99ac-4f6e40249700": {
 "discografia": [],
 "fecha_discografia": "2026-12-23",
@@ -1821134,6 +1828930,257 @@
 },
 "rg_leidos": 3,
 "rg_total": 3,
+"wd_visto": 2
+},
+"e5460370-96aa-40bc-804b-8f722950e16f": {
+"discografia": [
+{
+"rg": "0a1413c9-97bc-4837-9948-e0b870c4dc7b",
+"t": "Canto Ostinato",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "92a1c359-df1e-4667-ae2f-1b86ad7eee98",
+"t": "Canto Ostinato",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "6bd696ac-b7e5-42f4-9cb7-ce5f31dcaab3",
+"t": "Minimalist",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "71225cef-9bae-444e-86d6-b621afa2ab6c",
+"t": "Canto Ostinato (New Arrangement for Solo Harp)",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "d541d968-7d46-4d0c-9f24-c42bd367455e",
+"t": "Canto Ostinato",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "5dced2e7-5f76-4312-9790-655eac4da1dd",
+"t": "Infinity. Adam Kośmieja Plays Canto Ostinato",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "41324496-262d-4c0a-ab54-94546643c42a",
+"t": "Incantatie IV",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "7e459a1e-8750-4fa1-b430-8b653bd99aba",
+"t": "Canto Ostinato XXL",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "f7827c29-0b97-4dbd-a9d6-0203cd7ebeb1",
+"sec": [
+"Compilation"
+],
+"t": "Canto Ostinato XL",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "42b20335-c8c2-4cc7-b039-2c10df6541bd",
+"t": "Hommage: Bagatellen",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "53845f4f-5eae-4e3d-9481-06323a903f6e",
+"t": "Canto ostinato",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "b3a430ff-c126-4c68-aca6-9bea4dec2763",
+"t": "Canto Ostinato for Synthesizers",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "cae263fb-b6aa-4d5d-8940-3f202a606b93",
+"t": "Canto Ostinato for Cello",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "edd28fca-9987-44e8-871e-dfb3ecac66ef",
+"sec": [
+"Compilation"
+],
+"t": "Solo Piano Music: Volumes I-V: Canto Ostinato / Natalon in E / Aforisme II / Solo Devil's Dances / Eadem sed aliter",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "c5c9d220-69d5-4e9c-b485-c04494777bc5",
+"sec": [
+"Compilation"
+],
+"t": "Complete Multiple Piano Works",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "89baa9bb-8c6c-4970-b276-899afd04d347",
+"t": "Canto Ostinato for Marimbas",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "8a27f30a-4900-4cd4-9241-77428568fab0",
+"t": "Horizon",
+"tipo": "Album"
+},
+{
+"a": "2010",
+"rg": "b97e93ab-d1ac-3ea3-b84d-05d3b88f3cab",
+"t": "Canto Ostinato for Keyboards",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "9407bc11-07e6-434f-ab35-b719ba7d46c6",
+"t": "Canto Ostinato",
+"tipo": "Album"
+},
+{
+"a": "2009",
+"rg": "fe50dfd2-8c0c-4195-9724-58ecc82d0ddf",
+"t": "Canto Ostinato",
+"tipo": "Album"
+},
+{
+"a": "2007",
+"rg": "8664e02e-67e4-497a-851d-470e147e3a3f",
+"t": "Canto Ostinato for Three Pianos and Organ",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "b8471d70-775a-4fe4-af41-c84c6e8e7da2",
+"t": "Canto Ostinato",
+"tipo": "Album"
+},
+{
+"a": "2004",
+"rg": "4f941f10-9a95-37a4-a7e2-221502513630",
+"t": "Natalon in E / 20 Bagatellen",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "d002b8e1-134c-39a5-981c-41b1ade02ae1",
+"t": "ten Holt: Natalon in E / Soler: Fandango",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "8d1ca03a-61f4-3de2-ad89-18df37e6380a",
+"t": "Holt: Neither Shadow nor Prey / Pärt: Hymn to a Great City",
+"tipo": "Album"
+},
+{
+"a": "2003",
+"rg": "4274dd5d-7b2c-3b48-be2c-0ff465c9d5b2",
+"sec": [
+"Compilation"
+],
+"t": "Highlights",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "0a0374a9-8195-37bf-9d31-320cbdd7ae9c",
+"t": "Solo Devil Dance III / Eadem Sed Aliter",
+"tipo": "Album"
+},
+{
+"a": "1999",
+"rg": "e5a146a9-3a08-34e6-98db-f32c4ccd3bc7",
+"t": "Palimpsest",
+"tipo": "Album"
+},
+{
+"a": "1998",
+"rg": "3c27762a-50ca-362d-8a9f-d0e4c28e6bea",
+"t": "Incantatie IV",
+"tipo": "Album"
+},
+{
+"a": "1996",
+"rg": "5e7414a9-9312-39b1-9ba4-b6f432f61e94",
+"t": "Canto Ostinato",
+"tipo": "Album"
+},
+{
+"a": "1993",
+"rg": "3ea65011-b621-3f2f-8900-b757b9e02b31",
+"t": "Incantatie IV",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "e0d357eb-6239-396b-bcd9-5dbdefcb8fea",
+"t": "Soloduiveldans no. 2",
+"tipo": "Album"
+},
+{
+"a": "1992",
+"rg": "13eb1abc-8ff7-3370-8581-12c21c2629f3",
+"t": "Natalon in E / Cyclus aan de waanzin deel drie",
+"tipo": "Album"
+},
+{
+"a": "1988",
+"rg": "939f3449-6792-350c-98a6-86f286a424ff",
+"t": "Méandres",
+"tipo": "Album"
+},
+{
+"a": "1988",
+"rg": "2a2f7f6f-a031-3380-8348-812b9a24ebfa",
+"t": "Lemniscaat",
+"tipo": "Album"
+},
+{
+"a": "1988",
+"rg": "a2e5730b-d515-371d-8a79-cc2421a29f95",
+"t": "Horizon",
+"tipo": "Album"
+},
+{
+"a": "1988",
+"rg": "5078512a-7f52-3836-91e5-b185e78842e3",
+"t": "Canto Ostinato",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Simeon ten Holt",
+"origen": {
+"ciudad": "Bergen",
+"fin": "2012",
+"inicio": "1923",
+"pais": "NL",
+"tipo": "Person",
+"wikidata": "Q377032"
+},
+"rg_leidos": 38,
+"rg_total": 38,
 "wd_visto": 2
 },
 "e54a4b34-c0c9-46a0-9f01-a44766647732": {
@@ -1829560,6 +1837607,39 @@
 "rg_total": 0,
 "wd_visto": 2
 },
+"e66eba0a-d2a3-4c98-ba2e-0c443b40aeb1": {
+"discografia": [
+{
+"a": "2025",
+"rg": "07012c7c-cdf5-4f6c-bc72-2601c506f05b",
+"t": "Ritual of Split Tongues",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "2b0f4bd5-58b2-4755-bf1e-0993faa73bf1",
+"t": "Voidfever",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "4e839e33-1aba-4aed-83f1-c764106ec57a",
+"t": "I",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Drofnosura",
+"origen": {
+"inicio": "2010",
+"pais": "CA",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
 "e671a93e-e6a0-4144-aefd-7c96d4a7c33a": {
 "discografia": [
 {
@@ -1832704,6 +1840784,50 @@
 },
 "rg_leidos": 13,
 "rg_total": 13,
+"wd_visto": 2
+},
+"e72f1b44-5d4c-46ae-aca6-d56f86c962d9": {
+"discografia": [
+{
+"a": "2025",
+"rg": "dbb24f48-46f2-45cc-83a2-49fda97111b7",
+"t": "The Constant Void",
+"tipo": "Album"
+},
+{
+"a": "2022",
+"rg": "c1f15938-0f5a-4e42-b019-0f970a3179f3",
+"t": "Philosophobia",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Philosophobia",
+"origen": {
+"genero": [
+"progressive-metal"
+],
+"inicio": "2020",
+"miembros": [
+{
+"m": "f4b25d76-f111-495c-ad74-70ae406585ad",
+"n": "Alex Landenburg"
+},
+{
+"m": "38789efb-afb4-4711-ad09-05a659baaade",
+"n": "Domenik Papaemmanouil"
+},
+{
+"m": "365b0735-12e7-4ab8-a406-53c0537c1792",
+"n": "Kristoffer Gildenlöw"
+}
+],
+"pais": "XW",
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "e73003e4-f7d4-43eb-a347-a99089db9c0a": {
@@ -1845992,6 +1854116,87 @@
 "rg_total": 20,
 "wd_visto": 2
 },
+"e96eae97-7a03-4dff-924f-f0c4cf0df29e": {
+"discografia": [
+{
+"a": "2026",
+"rg": "1e53699c-0913-4020-84c8-59969bc377f3",
+"t": "Grey Sky Thinking",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "baac3ed7-3c98-49e1-af39-1f26e9fcd059",
+"sec": [
+"Live"
+],
+"t": "Live: From the Razor’s Edge",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "4aa6ddaa-012c-4477-9b92-1e226d7f358f",
+"t": "Honey on the Razor’s Edge",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "6be602ea-269d-4253-b680-29feb2542986",
+"sec": [
+"Live"
+],
+"t": "Live in Liverpool",
+"tipo": "EP"
+},
+{
+"a": "2012",
+"rg": "4048d579-953f-46b1-854e-f6a7b9ca3389",
+"t": "First in a Field of One",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "546b816a-f226-4e73-9bb3-2e89ffe0a0a0",
+"sec": [
+"Live"
+],
+"t": "Live at The Wesley Centre, Maltby",
+"tipo": "Album"
+},
+{
+"a": "2011",
+"rg": "351e5643-bb21-40a7-aadc-3056bd99579a",
+"t": "Dancing With Ghosts",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Alan Reed",
+"origen": {
+"inicio": "1964",
+"miembro_de": [
+{
+"d": "1983",
+"h": "1984",
+"m": "e6cbdaaa-6eef-492f-9dd2-35670b75f0f3",
+"n": "Abel Ganz"
+},
+{
+"d": "1984",
+"h": "2010",
+"m": "be51870d-2bdc-4586-b55a-d18d21e301c3",
+"n": "Pallas"
+}
+],
+"pais": "GB",
+"tipo": "Person",
+"wikidata": "Q123014674"
+},
+"rg_leidos": 15,
+"rg_total": 15,
+"wd_visto": 2
+},
 "e96f36c9-8b6f-49b0-8db2-f1f23d6b2a8b": {
 "discografia": [
 {
@@ -1849746,6 +1857951,49 @@
 },
 "rg_leidos": 0,
 "rg_total": 0,
+"wd_visto": 2
+},
+"ea300d01-6c21-49f7-83bb-7906513b6787": {
+"discografia": [
+{
+"a": "2025",
+"rg": "39f28adc-6ea1-4933-9c97-a02c7186855e",
+"t": "OSMIUM",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "OSMIUM",
+"origen": {
+"inicio": "2022",
+"miembros": [
+{
+"d": "2022",
+"m": "8a399a51-6b93-448e-82c0-f86c83602605",
+"n": "Hildur Guðnadóttir"
+},
+{
+"d": "2022",
+"m": "2a7e80b5-3093-4bf7-8a0a-e6d166e03a6e",
+"n": "James Ginzburg"
+},
+{
+"d": "2022",
+"m": "9fc2d29a-2023-4ac8-8130-bc4f5aa05e97",
+"n": "Rully Shabara"
+},
+{
+"d": "2022",
+"m": "c4b3f547-6ac5-4547-939b-cba073b5d6ac",
+"n": "Sam Slater"
+}
+],
+"pais": "DE",
+"tipo": "Group"
+},
+"rg_leidos": 1,
+"rg_total": 1,
 "wd_visto": 2
 },
 "ea3552ed-715d-42e8-b1ad-116c2605e03c": {
@@ -1857850,6 +1866098,67 @@
 "rg_total": 57,
 "wd_visto": 2
 },
+"eaef14a3-aa4b-48c2-a4a4-765fa6de65d1": {
+"discografia": [
+{
+"a": "2026",
+"rg": "b141d057-5b3a-4174-ab17-c61c7601f6b9",
+"t": "Collective Intelligence",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "d7d2117b-ccd1-4672-a1ce-d414d42a30b9",
+"t": "Speech of Species",
+"tipo": "Album"
+},
+{
+"a": "2021",
+"rg": "3fe3e1fc-8ccd-4cd2-8b3b-370b302a14c9",
+"t": "Breakout",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "dac26a59-59ea-40c4-938f-d6ef48a18491",
+"t": "First Provocations",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Echoes of Zoo",
+"origen": {
+"ciudad": "Ghent",
+"genero": [
+"psychedelic-rock"
+],
+"inicio": "2018",
+"miembros": [
+{
+"m": "b2079627-99ec-456a-b7d9-077ac86cd73b",
+"n": "Bart Vervaeck"
+},
+{
+"m": "54e0a12a-179b-44a7-baa5-9fcac6676f58",
+"n": "Falk Schrauwen"
+},
+{
+"m": "1cfc8afa-27fb-4cfd-8035-551a9c294b4d",
+"n": "Lieven Van Pée"
+},
+{
+"m": "6188d7b6-950e-443b-9002-8f757c84f9fc",
+"n": "Nathan Daems"
+}
+],
+"pais": "BE",
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
+"wd_visto": 2
+},
 "eaef344f-a746-4088-9623-bc2fbba758af": {
 "discografia": [
 {
@@ -1858853,6 +1867162,51 @@
 },
 "rg_leidos": 55,
 "rg_total": 55,
+"wd_visto": 2
+},
+"eb2d8b94-ba62-4c48-b39a-3bd0e34500b2": {
+"discografia": [
+{
+"a": "2025",
+"rg": "daa97d04-e7d7-4bc9-9a6a-449bc1af3c6e",
+"t": "She of the Sea and Stars",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "81332a2a-f893-4ea9-b823-d7fa2fa88a8a",
+"t": "Furia",
+"tipo": "EP"
+},
+{
+"a": "2018",
+"rg": "51ebbc3e-3790-442d-bf3a-4b9c11ec4018",
+"t": "Moira",
+"tipo": "Album"
+},
+{
+"a": "2017",
+"rg": "349290fd-e7e4-4955-9e5c-c7fad03dbb2f",
+"t": "Ourania",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "32ef3e3c-a2e2-4ce6-8b05-4659c9111bd1",
+"t": "Innocence Descent",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Ann My Guard",
+"origen": {
+"inicio": "2007",
+"pais": "NL",
+"tipo": "Group"
+},
+"rg_leidos": 14,
+"rg_total": 14,
 "wd_visto": 2
 },
 "eb3173a7-190b-4533-be50-ceea5c4cd4d0": {
@@ -1874770,6 +1883124,63 @@
 },
 "rg_leidos": 17,
 "rg_total": 17,
+"wd_visto": 2
+},
+"edc47854-6bfa-402a-8eb1-ea918c240367": {
+"discografia": [
+{
+"a": "2026",
+"rg": "81416477-e922-486d-ab90-4d98a63d9924",
+"t": "The Lords of Wisdom 1: Reconquista 2",
+"tipo": "Album"
+},
+{
+"a": "2026",
+"rg": "3463fa37-7c55-485e-b192-0172245b101e",
+"t": "The Lords of Wisdom 1 - Reconquista I",
+"tipo": "Album"
+},
+{
+"a": "2019",
+"rg": "980e7ce9-80f5-4ce5-b147-ada5b8ef409a",
+"t": "Seven Deadly Sins",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "e0962e42-5cef-4f1e-b0fb-c9536a4d520e",
+"t": "Talking to the Moon",
+"tipo": "Album"
+},
+{
+"a": "2016",
+"rg": "364fa85f-5a2a-4f14-90eb-a5cd5fa2363e",
+"t": "Lord of the Time",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Last Knight",
+"origen": {
+"genero": [
+"contemporary-folk",
+"experimental-rock",
+"prog-rock"
+],
+"inicio": "1996",
+"miembros": [
+{
+"m": "26576260-d3b0-4a37-8df6-a8aa8a7e2f13",
+"n": "Jose Manuel Medina"
+}
+],
+"pais": "ES",
+"tipo": "Group",
+"wikidata": "Q139310400"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "edc6a85e-1ea4-41a0-9659-1aa8f4e10044": {
@@ -1907924,6 +1916335,52 @@
 "rg_total": 12,
 "wd_visto": 2
 },
+"f29ccd18-139b-4bb9-8534-466a25c132db": {
+"discografia": [
+{
+"a": "2025",
+"rg": "77802429-a311-41e0-9aa1-1e205d25eca3",
+"t": "HausLive 4",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "9775cef3-70ed-4f93-8d45-7ee7e1b0b5a3",
+"sec": [
+"Live"
+],
+"t": "Four Guitars Live",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Bill Orcutt Guitar Quartet",
+"origen": {
+"miembros": [
+{
+"m": "69404491-79c2-40ae-b4dc-714b259d928c",
+"n": "Ava Mendoza"
+},
+{
+"m": "24f4bc88-cc47-4cce-875e-abb1950d0ef2",
+"n": "Bill Orcutt"
+},
+{
+"m": "401384ba-f883-4d06-82cf-2b2549ceb30a",
+"n": "Shane Parish"
+},
+{
+"m": "38ad6626-54e7-4301-8637-02952462f90e",
+"n": "Wendy Eisenberg"
+}
+],
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
+"wd_visto": 2
+},
 "f29e031f-c6b6-4d52-8edd-dc8e14378e74": {
 "discografia": [
 {
@@ -1911104,6 +1919561,36 @@
 },
 "rg_leidos": 37,
 "rg_total": 37,
+"wd_visto": 2
+},
+"f33814fa-9a57-46e5-9b64-a34b28e62311": {
+"discografia": [
+{
+"a": "2026",
+"rg": "2fc2ed34-5678-487a-8319-7097444b2af5",
+"t": "Accepting Omega",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "2ad3f3f3-25d8-44f8-9483-b7f655c6d531",
+"t": "East of the Sun, West of the Moon",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Holystone",
+"origen": {
+"genero": [
+"stoner-rock",
+"psychedelic-rock"
+],
+"pais": "AU",
+"tipo": "Group"
+},
+"rg_leidos": 2,
+"rg_total": 2,
 "wd_visto": 2
 },
 "f33ef314-5096-437d-a577-9404168a3155": {
@@ -1914583,6 +1923070,51 @@
 },
 "rg_leidos": 0,
 "rg_total": 0,
+"wd_visto": 2
+},
+"f390af16-5a2b-4efe-8b7f-f751d404bd5b": {
+"discografia": [
+{
+"a": "2026",
+"rg": "3bd507cd-2ca5-4628-87ff-dfd4d0b0bbf5",
+"t": "Interstellar I",
+"tipo": "Album"
+},
+{
+"a": "2025",
+"rg": "3d3a15b9-4c04-4d16-ad72-2591d9e3589c",
+"t": "Trust",
+"tipo": "EP"
+},
+{
+"a": "2024",
+"rg": "03883351-8bbd-4960-b8e1-179ecb2d0b52",
+"t": "Solace",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "8a13fa0e-10f8-4bbd-b55d-5e67eaed73e5",
+"t": "Odyssey",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Voidchaser",
+"origen": {
+"inicio": "2023",
+"miembros": [
+{
+"m": "3797de0d-f30e-4790-b7fa-df97d04c5e90",
+"n": "Colin MacAndrew"
+}
+],
+"pais": "CA",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "f390ffcd-0be7-4fad-96a3-0cbeeca929b2": {
@@ -1921456,6 +1929988,43 @@
 "rg_total": 0,
 "wd_visto": 2
 },
+"f49ddc79-5e3d-4d5f-a1e5-f03885144bb6": {
+"discografia": [
+{
+"a": "2025",
+"rg": "9cadbbdd-b321-4058-8ba9-60ca39757c22",
+"t": "Mercator",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "5535b179-ddef-4b33-8b3b-2f9fb396522c",
+"t": "Battle for Cimmeria",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "948cd44a-dbc9-445c-9f6a-27d322c76942",
+"t": "Shadowheart",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Heruvim",
+"origen": {
+"ciudad": "Odessa",
+"genero": [
+"death-metal"
+],
+"inicio": "2019",
+"pais": "UA",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "f4a31f0a-51dd-4fa7-986d-3095c40c5ed9": {
 "discografia": [
 {
@@ -1922106,6 +1930675,51 @@
 },
 "rg_leidos": 1,
 "rg_total": 1,
+"wd_visto": 2
+},
+"f4b2f533-51ed-40f6-8dff-0283eb22ac01": {
+"discografia": [
+{
+"a": "2026",
+"rg": "a084ff27-a933-400c-bd82-cb5ec5eefcff",
+"t": "Tear It On Down",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "3c616fa3-b048-4871-8417-5e877e19f04e",
+"t": "Love Child",
+"tipo": "Album"
+},
+{
+"a": "2023",
+"rg": "36cf56ee-568b-462b-8bdf-a6c614352d43",
+"t": "Sweat/Negative Blast Split EP",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "376ddec4-cf48-4252-a4c1-fa50f01d39f5",
+"t": "Gotta Give it Up",
+"tipo": "Album"
+},
+{
+"a": "2020",
+"rg": "d4c9d19d-911f-40c1-b7ec-2ce0a94a307a",
+"t": "Sweat S/T",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Sweat",
+"origen": {
+"inicio": "2019",
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "f4b384d7-aaa8-49cf-8377-34b34abb27ce": {
@@ -1931855,6 +1940469,49 @@
 "rg_total": 2,
 "wd_visto": 2
 },
+"f66ccd93-63d5-4e01-87b2-287e011c2150": {
+"discografia": [
+{
+"a": "2025",
+"rg": "bfbb3c81-fe38-4fcd-a377-ed4868448f92",
+"t": "Mortality Denied",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "e3b7561f-2f64-4f14-9638-e8afd5ca6a01",
+"t": "Mass of Gore",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "6be534b3-a8a4-4486-93d8-290b5799ff82",
+"t": "Flesh Monstrosity",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Rancid Cadaver",
+"origen": {
+"genero": [
+"death-metal"
+],
+"inicio": "2021",
+"miembros": [
+{
+"d": "2021",
+"m": "654821ec-5c5f-4dc4-bb1a-b016a699181f",
+"n": "Conor Quinn"
+}
+],
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 3,
+"rg_total": 3,
+"wd_visto": 2
+},
 "f66d378e-d9f0-4c5d-a4b9-0ee1b9fb2e09": {
 "discografia": [
 {
@@ -1939222,6 +1947879,59 @@
 "rg_total": 34,
 "wd_visto": 2
 },
+"f7cea030-95d5-4e62-a144-73bea95b15e0": {
+"discografia": [
+{
+"a": "2026",
+"rg": "d6aa281f-3c60-43ca-86ab-47261ac16ca7",
+"t": "The Fourth Crossing",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "067eb33f-628f-4cfd-a2c0-117484531476",
+"t": "Soundtracks",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "4feed3b1-9ba4-497e-a259-fcc944db5eda",
+"t": "III",
+"tipo": "Album"
+},
+{
+"a": "2012",
+"rg": "a3bcce74-31e8-41fb-95f1-d4a94264fbe4",
+"t": "Faithscience",
+"tipo": "Album"
+},
+{
+"a": "2005",
+"rg": "4594ea67-207b-36d0-835b-9a3695f87345",
+"t": "Transformation",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Tim Morse",
+"origen": {
+"ciudad": "United States",
+"genero": [
+"prog-rock"
+],
+"miembro_de": [
+{
+"m": "f8e243fb-cef3-468b-9458-4986910555f9",
+"n": "Cuntsaw"
+}
+],
+"tipo": "Person"
+},
+"rg_leidos": 5,
+"rg_total": 5,
+"wd_visto": 2
+},
 "f7d8f1ce-6a72-422a-b746-22137b3a05d0": {
 "discografia": [
 {
@@ -1942745,6 +1951455,50 @@
 "tipo": "Group",
 "wikidata": "Q2411608"
 },
+"wd_visto": 2
+},
+"f8bcb8d1-16a8-49f9-ab2f-0854d65832a3": {
+"discografia": [
+{
+"a": "2026",
+"rg": "1f63b31f-e8e5-490a-aec9-ca469a714b9a",
+"t": "They Promised Eden, Vol. 2",
+"tipo": "EP"
+},
+{
+"a": "2026",
+"rg": "f742aeb9-078c-4f0b-bbda-cb44c420f7f1",
+"t": "They Promised Eden, Vol. 1",
+"tipo": "EP"
+},
+{
+"a": "2025",
+"rg": "4c1237f5-080c-4eb7-af46-209e4287422f",
+"t": "A Vivid Depiction of Collapse",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "04a14a08-c535-479b-b69d-4c63e1b6728f",
+"t": "Traumatic Entanglement",
+"tipo": "EP"
+},
+{
+"a": "2022",
+"rg": "fa43ac60-6035-4035-8853-9aff5f9e7c65",
+"t": "Americanxiety",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Wounded Touch",
+"origen": {
+"pais": "US",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
 "wd_visto": 2
 },
 "f8bf63aa-9bc9-4c03-8673-396cfd5d3cab": {
@@ -1949904,6 +1958658,54 @@
 },
 "rg_leidos": 11,
 "rg_total": 11,
+"wd_visto": 2
+},
+"f984a3bf-e7dd-467e-a01f-2166880fe1e7": {
+"discografia": [
+{
+"a": "2025",
+"rg": "a59266f3-72cf-4e6d-8fa5-32e14c485027",
+"t": "Voidserpent",
+"tipo": "Album"
+},
+{
+"a": "2018",
+"rg": "c2f9ce86-8841-4cf1-9012-65c1f2eb3ef3",
+"t": "Weltformel",
+"tipo": "Album"
+},
+{
+"a": "2014",
+"rg": "b6ce2ad2-26be-49ba-97f5-dc70cdd6a75b",
+"t": "The Initial Frontier Pt. 2",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "ad764604-57c5-43e4-b3ef-b338cd82ef33",
+"t": "The Initial Frontier Pt. 1",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Vyre",
+"origen": {
+"genero": [
+"post-metal"
+],
+"miembros": [
+{
+"m": "9c4393d5-bebb-427d-85a1-055e3a0d4af9",
+"n": "Tobias Hoppe"
+}
+],
+"pais": "DE",
+"tipo": "Group",
+"wikidata": "Q55234239"
+},
+"rg_leidos": 4,
+"rg_total": 4,
 "wd_visto": 2
 },
 "f98eba6a-dca4-4972-8d39-03b3556938a3": {
@@ -1966022,6 +1974824,57 @@
 "rg_total": 7,
 "wd_visto": 2
 },
+"fbb8d9d9-2ddd-412e-9616-3cd5a26f53e0": {
+"discografia": [
+{
+"a": "2025",
+"rg": "7bf0ecee-d236-48c3-ba8b-d8653d64b25c",
+"t": "Within the Slumber of the Mind",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Defiled Serenity",
+"origen": {
+"genero": [
+"death-metal"
+],
+"inicio": "2021",
+"miembros": [
+{
+"d": "2021",
+"m": "788f75df-0582-4576-8788-743518edd885",
+"n": "Jarkko Mäkelä"
+},
+{
+"d": "2021",
+"m": "bb030abf-bcf2-4c35-ab62-323e75ce790a",
+"n": "Mikko Sormunen"
+},
+{
+"d": "2021",
+"m": "5733ee27-89d8-46de-ae87-1a0e3b20fc35",
+"n": "Paavo Laapotti"
+},
+{
+"d": "2022",
+"m": "f8423591-5ff3-44c5-a280-5ae03c416968",
+"n": "Arttu Airo"
+},
+{
+"d": "2023",
+"m": "1da1ad08-8c2f-47f5-a464-b50565206453",
+"n": "Lauri Seppälä"
+}
+],
+"pais": "FI",
+"tipo": "Group"
+},
+"rg_leidos": 5,
+"rg_total": 5,
+"wd_visto": 2
+},
 "fbb99fd2-0662-49a8-aee2-739389d884ce": {
 "discografia": [
 {
@@ -1969254,6 +1978107,46 @@
 "rg_total": 3,
 "wd_visto": 2
 },
+"fc4dee6a-c450-45b4-ae16-ea16e7748679": {
+"discografia": [
+{
+"a": "2025",
+"rg": "b886fd58-b1e4-4c9e-89c7-e5c9bc228ffd",
+"t": "8030",
+"tipo": "Album"
+},
+{
+"a": "2015",
+"rg": "c0ec4f69-1d16-4e87-9ce6-7462d2cd3e9b",
+"t": "Transfiction",
+"tipo": "Album"
+},
+{
+"a": "2013",
+"rg": "8123b8b1-93f9-49bc-9410-4103cfeb5f88",
+"t": "Insight",
+"tipo": "Album"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Elleven",
+"origen": {
+"ciudad": "Nordrhein-Westfalen",
+"inicio": "2001",
+"miembros": [
+{
+"m": "862f3694-5522-4afd-96ce-dc983d237714",
+"n": "Armin Riemer"
+}
+],
+"pais": "DE",
+"tipo": "Group"
+},
+"rg_leidos": 4,
+"rg_total": 4,
+"wd_visto": 2
+},
 "fc55716e-84e1-45be-a1c9-f47427046c08": {
 "discografia": [
 {
@@ -1970508,6 +1979401,36 @@
 },
 "rg_leidos": 3,
 "rg_total": 3,
+"wd_visto": 2
+},
+"fccf5164-5783-422e-ae3d-a9f65f1d2b1c": {
+"discografia": [
+{
+"a": "2026",
+"rg": "ffc5afeb-f198-4487-be97-3e97b21f03c6",
+"t": "Human Poultry",
+"tipo": "Album"
+},
+{
+"a": "2024",
+"rg": "2f1d4463-8fda-484f-976a-f452b405f2e2",
+"t": "Wipe Clean",
+"tipo": "EP"
+}
+],
+"fecha_discografia": "2026-12-26",
+"fecha_ficha": "2026-12-26",
+"nombre": "Conscious Pilot",
+"origen": {
+"genero": [
+"punk"
+],
+"inicio": "2023",
+"pais": "GB",
+"tipo": "Group"
+},
+"rg_leidos": 6,
+"rg_total": 6,
 "wd_visto": 2
 },
 "fcd90489-0e61-4920-8ddb-752870208edc": {
