@@ -106,6 +106,19 @@ def test_musicbrainz_mira_la_copia_antes_de_preguntar_y_refresca_lo_guardado(cop
     assert len(Nav.pedidas) == 1 and "release" not in de_hoy      # no está en la copia: a la API, como siempre
 
 
+def test_el_mismo_disco_por_nombre_y_por_id_es_una_sola_ficha(copia, tmp_path):
+    """7.941 discos tenían dos fichas y solo se ponía al día la que se pedía: el sello o el idioma dependían de por dónde se llegara."""
+    import json
+    por_nombre = {"rg": G3, "titulo": "Tres", "primera_fecha": "2026-01-01", "volcado": "200-1798145583", "release": "r1", "sellos": ["Viejo"], "pistas": 9, "creditos": [{"n": "x"}]}
+    por_id = {"rg": G3, "titulo": "Tres", "primera_fecha": "2025", "volcado": "300-1797977128", "release": "r2", "sellos": ["Nuevo"], "copia": "20261216"}
+    solo, nada = {"rg": G2, "titulo": "Dos"}, {"no_encontrado": "2026-12-01"}
+    (tmp_path / "mb.json").write_text(json.dumps({"rg:a|tres": por_nombre, f"gid:{G3}": por_id, "rg:b|dos": solo, "rg:c|x": nada, "rg:c|y": None}))
+    mb = MusicBrainz(None, str(tmp_path / "mb.json"), detalles=copia)
+    una = mb.cache["rg:a|tres"]
+    assert una is mb.cache[f"gid:{G3}"] and una == {**por_id, "primera_fecha": "2026-01-01", "volcado": "200-1798145583", "pistas": 9, "creditos": [{"n": "x"}]}
+    assert (mb.cache["rg:b|dos"], mb.cache["rg:c|x"], mb.cache["rg:c|y"]) == (solo, nada, None) and mb._una_por_disco() == 0
+
+
 def test_rellena_lo_que_falta_sin_pisar_lo_que_hay(copia):
     uno = {"mbid": G1, "sello": "El que había", "pistas": None, "creditos": [], "idioma": None, "enlaces": {"bandcamp": "el mío"}}
     otro = {"mbid": G3, "sello": None}

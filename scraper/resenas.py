@@ -5,8 +5,10 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import html
 import os
 import re
+import urllib.parse
 from functools import lru_cache
 
 from bs4 import BeautifulSoup
@@ -149,10 +151,35 @@ def no_son_resenas() -> frozenset[str]:
 def frase_limpia(frase: str, quitar: str | None = None) -> str | None:
     """N9.588: la frase sin los datos de ficha del principio (`frase_quitar` de la revista) ni una comilla que se abre y no se cierra.
     Si no quedaba más que la ficha («Alligator Records http://… 12 Tracks»), None: la próxima lectura trae la frase."""
+    frase = html.unescape(frase)                       # «Reviews &#124; AllMusic» se veía tal cual
     f = re.sub(quitar, "", frase, count=1).strip() if quitar else frase
     if f[:1] == '"' and f.count('"') % 2 == 1 or f[:1] == "“" and f.count("“") > f.count("”"):
         f = f[1:].lstrip()
     return f if len(f) >= 30 or f == frase else None
+
+
+def _palabras_url(url: str | None) -> str:
+    """El titular que lleva la dirección: su trozo con más palabras."""
+    trozos = urllib.parse.unquote(urllib.parse.urlparse(url or "").path).split("/")
+    return re.sub(r"[-_]+", " ", max(trozos, key=lambda x: len(re.split(r"[-_]+", x))))
+
+
+def habla_de_otro(d: dict, url: str | None, fecha: str | None, palabras_min: int = 6, dias: int = 60, dias_despues: int = 120) -> bool:
+    """N9.675: un disco que se llama como su grupo guardaba para siempre reseñas ajenas de antes de la regla de `menciones._nombra_al_homonimo` («…celebrates Ten
+    Years» en «TEN»; Rose Cousins en «The Rose»). Se mira el titular de la dirección, si es largo: no lo nombra, lo nombra suelto por el medio, o es de un disco posterior."""
+    from .recogida.menciones import _nombra_al_homonimo
+    sin_y = lambda x: re.sub(r" and(?= )", "", f" {normalizar(x)} ")
+    nombre, titular = sin_y(d.get("artista")).strip(), re.sub(r"^ (album )?review(?= )", "", sin_y(_palabras_url(url)))
+    if not nombre or nombre != sin_y(d.get("titulo")).strip():
+        return False
+    if re.search(rf"^(?! {re.escape(nombre)} ).* {re.escape(nombre)} {re.escape(nombre)} {re.escape(nombre)} $", titular):      # «Tomoko Omura – Run Run Run» no es «Rún»
+        return True
+    if len(titular.split()) < palabras_min or _nombra_al_homonimo(titular, nombre, d, None):
+        return False
+    pasados = (dt.date.fromisoformat(fecha[:10]) - dt.date.fromisoformat(d["fecha"])).days if fecha and d.get("fecha") else None
+    if titular.startswith(f" {nombre} "):
+        return pasados is not None and pasados > dias_despues
+    return f" {nombre} " not in titular or " " not in nombre or pasados is None or abs(pasados) > dias
 
 
 def completar_resenas(d: dict, fuentes: dict[str, dict]) -> None:
@@ -161,8 +188,11 @@ def completar_resenas(d: dict, fuentes: dict[str, dict]) -> None:
     Si el disco lleva dos etiquetas de nota distintas no se sabe cuál es la suya y no se pone ninguna."""
     if d.get("resenas"):
         d["resenas"] = [r for r in d["resenas"] if (r.get("url") or r.get("nota") or r.get("frase"))          # sin nada que leer no es una reseña (9 el 23-dic)
-                        and r.get("url") not in no_son_resenas() and not es_anuncio_por_url(fuentes.get(r["fuente"]) or {}, r.get("url"))]
+                        and r.get("url") not in no_son_resenas() and not es_anuncio_por_url(fuentes.get(r["fuente"]) or {}, r.get("url"))
+                        and (":" in r["fuente"] or not habla_de_otro(d, r.get("url"), r.get("fecha")))]
         quitar_fecha_imposible(d)
+    if de_otro := [f for f in d.get("fuentes") or [] if f.get("rol") == "resena" and habla_de_otro(d, f.get("url"), f.get("fecha"))]:
+        d["fuentes"] = [f for f in d["fuentes"] if f not in de_otro] or d["fuentes"]
     for f in d.get("fuentes") or []:
         cfg = fuentes.get(f["id"]) or {}
         if es_resena_por_url(cfg, f.get("url")) and not any(r.get("url") == f["url"] or r["fuente"] == f["id"] for r in d.get("resenas") or []):

@@ -104,6 +104,7 @@ class MusicBrainz:
             with open(ruta_cache, encoding="utf-8") as f:
                 self.cache = json.load(f)
 
+        self._una_por_disco()
         # N9.475: qué discos ya tienen sus detalles, por id de release-group, estén guardados con la clave que estén (`rg:` nombre o `gid:` id)
         self._por_rg: dict[str, dict] = {v["rg"]: v for v in self.cache.values()
                                          if isinstance(v, dict) and v.get("rg") and "release" in v}
@@ -111,6 +112,27 @@ class MusicBrainz:
         # N9.476: lo que ya estaba completo (con créditos) al empezar. Si algo de esto se pide a la red, la caché no se está usando: `repetidas` lo cuenta
         self._completos = frozenset(r for r, v in self._por_rg.items() if "creditos" in v)
         self.repetidas = 0
+
+    def _una_por_disco(self) -> int:
+        """N9.675: el mismo disco guardado por su nombre y por su id tenía dos fichas (7.941 de 29.729, el 26-dic) y solo se ponía al día la que se pedía: el dato
+        que salía (sello, pistas, idioma) dependía de por dónde se llegara. Todas sus claves dan la misma: los detalles de la copia más nueva y lo demás del
+        volcado más nuevo. Devuelve cuántos discos se contradecían."""
+        por_rg: dict[str, list[str]] = {}
+        for k in sorted(self.cache):
+            if isinstance(v := self.cache[k], dict) and v.get("rg"):
+                por_rg.setdefault(v["rg"], []).append(k)
+        n = 0
+        for claves in por_rg.values():
+            fichas = [self.cache[k] for k in claves]
+            if len(fichas) == 1:
+                continue
+            fila = max(fichas, key=lambda v: int((v.get("volcado") or "0").rsplit("-", 1)[-1]))
+            una = {c: x for c, x in fila.items() if c not in CAMPOS_DETALLE}
+            for v in sorted(fichas, key=lambda v: ("release" in v, v.get("copia") or "", "creditos" in v)):      # manda la última; lo que no dice, de las otras
+                una.update({c: v[c] for c in CAMPOS_DETALLE if c in v and (v[c] or c not in una)})
+            n += any({**v, "puntuacion": 0} != {**una, "puntuacion": 0} for v in fichas)
+            self.cache.update(dict.fromkeys(claves, una))
+        return n
 
     def _guardado(self, rg: str | None) -> dict | None:
         """La entrada completa (con detalles) de ese release-group, o None. `getattr`: hay pruebas que crean el objeto sin `__init__`."""
