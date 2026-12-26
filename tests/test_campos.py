@@ -1,8 +1,6 @@
 """N9.106-A6: data/campos.yaml da a cada campo de un disco su fuente, licencia, caducidad y si se publica (sin inventar: «por comprobar»)."""
-import json
 from pathlib import Path
 
-import pytest
 import yaml
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -17,13 +15,8 @@ def test_cada_campo_del_contrato_tiene_fuente_y_licencia():
     assert not faltan, f"campos sin entrada en data/campos.yaml: {faltan}"
 
 
-def test_campos_de_discos_json_si_existe():
-    p = RAIZ / "data/discos.json"
-    if not p.exists():  # está en la rama `datos`, no en main
-        pytest.skip("sin discos.json (vive en la rama datos)")
-    datos = json.loads(p.read_text(encoding="utf-8"))
-    discos = datos if isinstance(datos, list) else datos.get("discos", [])
-    vistos = {k for d in discos for k in d}
+def test_cada_campo_de_los_discos_de_verdad_esta_en_campos_yaml(discos_reales):
+    vistos = {k for d in discos_reales for k in d}
     assert not (vistos - set(CAMPOS["campos"])), sorted(vistos - set(CAMPOS["campos"]))
 
 

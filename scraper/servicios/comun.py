@@ -102,11 +102,3 @@ class Servicio:
     def _recordar_404(self, clave: str) -> None:
         if getattr(self.estado_ultimo, "v", None) == 404:
             self.cache[f"no404:{clave}"] = dt.date.today().isoformat()
-
-    def _guardada(self, url: str) -> dict | None:
-        """La respuesta de una petición anterior guardada en data/cache/http (sin mirar su edad)."""
-        r = self.nav.registro_guardado(url)
-        try:
-            return json.loads(r["texto"]) if r and r.get("estado") == 200 else None
-        except (ValueError, KeyError, TypeError):
-            return None

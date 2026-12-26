@@ -253,11 +253,12 @@ def historial_pasadas(previo: dict | None, actual: dict, maximo: int = 30) -> li
 def acierto_muestra(discos: list[dict]) -> dict | None:
     """N9.103-4.9: % de acierto de esta pasada contra la muestra revisada (data/revision_clasificacion.csv), por conjunto
     (calibracion | prueba). Solo cuentan las filas revisadas; sin muestra o sin revisadas → None. Usa la medición de scraper.validar (import
-    tardío: validar importa este módulo). Nunca hace fallar la clasificación."""
+    tardío: validar importa este módulo). Nunca hace fallar la clasificación, pero lo dice."""
     try:
         from .validar import leer_muestra, medir_muestra
         m = medir_muestra(leer_muestra(), discos)
-    except Exception:
+    except Exception as e:                       # noqa: BLE001
+        print(f"::warning title=Acierto de los géneros::no se ha podido medir con la muestra revisada: {type(e).__name__}: {e}", flush=True)
         return None
     res = {c: round(100 * v["bien"] / v["revisadas"], 1) for c, v in m.items() if v["revisadas"]}
     return res or None

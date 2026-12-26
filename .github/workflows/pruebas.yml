@@ -137,9 +137,10 @@ jobs:
       - name: Las mismas pantallas y los recorridos con el motor del iPhone (N9.605)
         if: matrix.parte == 'iphone'
         run: |
-          # la descarga de WebKit se cuelga a veces (22-dic): dos intentos con tope; si no llega, se avisa y no se para una subida por eso
-          for i in 1 2; do echo "intento $i"; timeout 180 npx playwright install --with-deps webkit && listo=1 && break; done
-          if [ -z "${listo:-}" ]; then echo "::warning title=iPhone sin probar::no se pudo descargar WebKit"; exit 0; fi
+          # la descarga de WebKit se cuelga a veces (1 de 50 ejecuciones): tres intentos con tope. Si no llega, en rojo: hasta el 26-dic salía verde sin
+          # haber probado nada; se arregla repitiendo solo este trabajo («Re-run failed jobs»)
+          for i in 1 2 3; do echo "intento $i"; timeout 150 npx playwright install --with-deps webkit && listo=1 && break; done
+          if [ -z "${listo:-}" ]; then echo "::error title=iPhone sin probar::no se pudo descargar WebKit en tres intentos: repetir este trabajo"; exit 1; fi
           npx playwright test -c tests/e2e/pantallas --project=iphone
       - name: Informe con capturas de lo que falla
         if: (startsWith(matrix.parte, 'pantallas') || matrix.parte == 'iphone') && failure()

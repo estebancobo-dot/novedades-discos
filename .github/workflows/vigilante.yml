@@ -99,11 +99,6 @@ jobs:
           previo=""; [ -f vigilante_previo.json ] && previo="--previo vigilante_previo.json"
           python -m scraper.vigilante --datos rama_datos/data --ejecucion ejecucion.json $previo --salida vigilante_previo.json --aviso aviso.txt
           echo "codigo=$?" >> "$GITHUB_OUTPUT"
-      - name: Guardar la pasada
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
-        with:
-          path: vigilante_previo.json
-          key: vigilante-previo-${{ github.run_id }}
       - name: Avisar en #30
         if: steps.vigilar.outputs.codigo != '0'
         env:
@@ -112,4 +107,11 @@ jobs:
           URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           gh api "repos/$REPO/issues/30/comments" -f body="$(cat aviso.txt) ($URL)"
-          exit 1
+      - name: Guardar la pasada        # después de avisar: si el aviso no salió, la siguiente pasada lo repite
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: vigilante_previo.json
+          key: vigilante-previo-${{ github.run_id }}
+      - name: En rojo si hay algo nuevo
+        if: steps.vigilar.outputs.codigo != '0'
+        run: exit 1

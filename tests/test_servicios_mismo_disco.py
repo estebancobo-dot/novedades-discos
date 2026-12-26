@@ -95,6 +95,16 @@ def test_las_canciones_no_se_quedan_vacias_para_siempre(tmp_path):
     assert ex.canciones_deezer(6) == [{"t": "Uno", "s": 60, "i": 1, "r": 3}]    # una lista vacía guardada se vuelve a mirar
 
 
+def test_un_disco_por_salir_no_se_queda_con_canciones_de_cero_segundos(tmp_path):
+    """26-dic: Kingfishr (abril de 2027) tenía 11 de 15 canciones con 0 segundos, y guardadas así no se volvían a pedir nunca."""
+    dura, pedidas = [0], []
+    ex = Extras(Nav(lambda u: pedidas.append(u) or {"data": [{"id": 1, "title": "Uno", "duration": dura[0], "rank": 3}]}), {}, str(tmp_path / "c.json"))
+    assert ex.canciones_deezer(9) == [{"t": "Uno", "s": None, "i": 1, "r": 3}]
+    dura[0] = 185
+    assert ex.canciones_deezer(9)[0]["s"] == 185
+    assert ex.canciones_deezer(9)[0]["s"] == 185 and len(pedidas) == 2          # completas: ya no se piden más
+
+
 def test_demasiado_deprisa_con_un_200_se_espera_se_repite_y_no_se_guarda(tmp_path, monkeypatch):
     """N9.671: Deezer contesta 200 y {"error": {"code": 4}}; se apuntaba como «no está en Deezer»."""
     monkeypatch.setattr("time.sleep", lambda s: None)

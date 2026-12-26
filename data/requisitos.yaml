@@ -1967,10 +1967,10 @@ requisitos:
   - robots_por_fuente
   tarea: N9.572
 - id: R49
-  texto: Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz) ni pares de títulos casi iguales sin unir
+  texto: Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz), ni pares de títulos casi iguales sin unir, ni datos que se contradicen
   origen: data/tareas.yaml (N9.103-7.3, N0.21)
   capa: datos
-  comprobaciones: [duplicados, duplicados_parecidos]
+  comprobaciones: [duplicados, duplicados_parecidos, datos_que_se_contradicen]
 - id: R50
   texto: Cobertura del universo de MusicBrainz de nuestros géneros (en la web o descartado con motivo) por encima del mínimo
   origen: data/tareas.yaml (N9.103-7.3, N0.20)

@@ -33,7 +33,7 @@ import tempfile
 import threading
 import time
 
-from . import candidatos_io, datos_io
+from . import datos_io
 from .config import RAIZ, cargar_config, ruta
 from .fases import cargar_fases, modulo_existe
 from .estado import desviacion_pct, estimado_inicial, mas_larga
@@ -299,19 +299,10 @@ def git_guardar(mensaje: str, rutas: list[str] | None = None, config: dict | Non
     pers = _pers(config)
     tope = float(pers.get("git_tope_seg", 600))
     fuera = rutas_fuera_de_git(config) + list(pers.get("se_rehace") or [])
-    extra = []
-    try:                                        # N9.81-H: el fichero único de candidatos (al 111 % de 50 MiB) se parte antes de subir, también en paradas parciales
-        p_cand = os.path.join(RAIZ, (config.get("rutas") or {}).get("candidatos", "data/candidatos.json"))
-        if candidatos_io.migrar(p_cand):
-            extra = [_rel(p_cand), _rel(candidatos_io.carpeta(p_cand))]
-    except Exception as e:                      # noqa: BLE001 — nunca impide guardar lo demás
-        print(f"(candidatos sin trocear: {type(e).__name__}: {e})", flush=True)
     from .punto_control import preparar_copia
     if not preparar_copia(config) and os.path.exists(os.path.join(RAIZ, (config.get("rutas") or {}).get("almacen") or "data/novedades.db")):
         print("::warning title=Lo consultado a MusicBrainz::no se ha podido pasar a sus ficheros; lo lleva la subida siguiente", flush=True)
     base = [r for r in (rutas or rutas_de_git(config)) if os.path.exists(os.path.join(RAIZ, r))]
-    if rutas is not None:
-        base += [r for r in extra if r and r not in base]
     # `….nuevo` y `….viejo` son temporales de candidatos_io.escribir: nunca van a git
     ignorar = [":(exclude,glob)**/*.nuevo/**", ":(exclude,glob)**/*.viejo/**", ":(exclude,glob)**/*.db-wal", ":(exclude,glob)**/*.db-shm", ":(exclude,glob)**/*.db.trozos"]
     with _CANDADO_GIT:

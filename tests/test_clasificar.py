@@ -326,7 +326,7 @@ def test_historial_de_pasadas_se_acumula_sin_duplicar_y_con_tope():
     assert len(historial_pasadas({**p2, "historial": largo}, {"fecha": "x"}, maximo=5)) == 5
 
 
-def test_acierto_de_la_pasada_contra_la_muestra_y_en_el_historial(en_validar):
+def test_acierto_de_la_pasada_contra_la_muestra_y_en_el_historial(en_validar, capsys):
     """N9.103-4.9: la pasada guarda su acierto por conjunto y el historial lo conserva."""
     from scraper import clasificar as C
     filas = [{"id": "a", "artista": "A", "titulo": "T", "revision": "correcto", "subgeneros": "death-metal", "familias": "metal", "conjunto": "prueba"},
@@ -338,6 +338,8 @@ def test_acierto_de_la_pasada_contra_la_muestra_y_en_el_historial(en_validar):
     assert C.acierto_muestra(discos) == {"prueba": 50.0}                    # la fila sin revisar no cuenta
     en_validar("leer_muestra", lambda: [])
     assert C.acierto_muestra(discos) is None
+    en_validar("leer_muestra", lambda: 1 / 0)
+    assert C.acierto_muestra(discos) is None and "Acierto de los géneros" in capsys.readouterr().out      # no para, pero se ve
     h = C.historial_pasadas({"fecha": "1", "version_reglas": "v", "huella": "h", "acierto": {"prueba": 50.0}}, {"fecha": "2"})
     assert h[0]["acierto"] == {"prueba": 50.0}
 

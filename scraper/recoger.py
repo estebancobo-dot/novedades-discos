@@ -653,9 +653,8 @@ def fase_escribir(c):
             de_otras = json.load(open(p_estado_prev, encoding="utf-8"))
         except (OSError, ValueError):
             de_otras = {}
-        for k in ("busqueda_inversa", "reparado_desde"):
-            if de_otras.get(k):
-                estado.setdefault(k, de_otras[k])
+        if de_otras.get("busqueda_inversa"):
+            estado.setdefault("busqueda_inversa", de_otras["busqueda_inversa"])
     _escribir(ruta(config["rutas"]["estado_fuentes"]), estado)
     log(f"Discos: {len(salida)} · descartados: {len(descartados)} · peticiones: {nav.peticiones}")
     caidas = sorted(f["id"] for f, r in lecturas if r.estado == "caida")

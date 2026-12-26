@@ -38,7 +38,6 @@ recogida:
   # En la ejecución semanal (--incremental) solo se releen las páginas de los
   # últimos N días; lo recogido antes se conserva mientras siga en la ventana.
   dias_relectura_incremental: 21
-  # N9.586: `reparar_desde: <commit de la rama datos>` recupera una sola vez lo que una puesta al día haya pisado (python -m scraper.fusion).
   incremental_exige_candidatos: true   # N9.300: --incremental sin candidatos previos falla con aviso (false = pasa a completa)
   descubrir_en_listas_anuales: true   # las listas de fin de año del año en curso también aportan discos
   listas_de_cualquier_genero: true    # N9.665 (mensaje 597): y entran aunque no sean de nuestros géneros (sin familia); siguen fuera EP, reediciones, recopilatorios y otros idiomas
@@ -623,6 +622,7 @@ validacion:
   resenas_min_pct: 30             # N9.103-3.11: la cifra única: % de los discos PUBLICADOS con al menos una reseña
   resenas_familia_min_pct: 0      # N9.103-3.11: mínimo por familia (0 = solo informa; el plan es 40 cuando suban las reseñas)
   universo_min_pct: 40            # 11-dic (N0.20): álbumes de MusicBrainz de nuestros géneros (≥2 etiquetas) que están en la web o descartados (hoy 46 %)
+  contradicciones_max: 10         # 26-dic: 7 son de MusicBrainz (dos discos suyos con el mismo enlace de Bandcamp o Spotify): aquí no se pueden arreglar
   solo_radar_max_pct: 40          # 11-dic: tope de discos que solo traen los radares (4.308 de 13.013 = 33 %, casi sin reseñas)
   resenas_mes_min_fraccion: 0.5   # ningún mes con menos de la mitad de la media de discos con reseña (30-nov)
   fuente_exactitud_min: 50      # % de fechas de lanzamiento que tiene que acertar una fuente (K5)

@@ -7,14 +7,11 @@
 
 **Mensajes 562 a 571 (24-dic): recogida rehecha con pruebas y números** (N9.651 a N9.657; `docs/fuentes-y-generos.md`).
 
-**Mensaje 591 (24-dic):** la copia mensual de Discogs no se usa (no sería automática). El cliente nuevo de peticiones (`http.py`) solo se publica si la prueba de humo sale igual o mejor que con el antiguo (195 candidatos, 120 discos, 362 de ListenBrainz).
-Revistas por su mapa web: `docs/fuentes-y-generos.md`, `por_mapa`.
-
 **Mensajes 601 a 609 (26-dic):** una fase cada vez: primero cerrar la recogida. «Enriquecer»: **que funcione lo mejor posible**, probando todas las alternativas (N9.672). La pipeline general, contra lo estándar (N9.675). **Orden pedido en el 615: nada de listas a mano; luego pipeline y arquitectura desde cero.** Hecho: otras versiones fuera sin lista (N9.674). Por ver en la carga: repetidos por álbum de Deezer (N9.677), fecha por mayoría de fuentes (N9.678) y lo leído sin rastro (N9.679). La taxonomía se escribió a mano: revisarla entera en su fase (N9.676).
 Trampa de las pruebas de género: `data/revision_clasificacion.csv` se revisó viendo lo que proponía el sistema y favorece a las fuentes de hoy; antes de elegir hace falta una muestra revisada a ciegas.
 Reseñas por revista, sin tarea aún: 15 revistas publican nota y no la leemos (1.214 discos ganarían la primera). V13 pidió verificación: no insistir.
 
-**Mensajes 610 a 621 (26-dic): acabar enteros seis bloques antes de abrir otra cosa**, sin esperar al usuario: recogida (N9.679), registros de los workflows (N9.680), CI y esperas (N9.663), enriquecer (N9.671, N9.672), pipeline (N9.675) y géneros (N9.676). Lo hecho y lo que falta, en el texto de cada tarea.
+**Mensajes 610 a 622 (26-dic): acabar enteros seis bloques antes de abrir otra cosa**, sin esperar al usuario: recogida (N9.679), registros de los workflows (N9.680), CI y esperas (N9.663), enriquecer (N9.671, N9.672), pipeline (N9.675) y géneros (N9.676). Lo hecho y lo que falta, en el texto de cada tarea. **Por dónde seguir (cortado por cuota el 26-dic): campo «reanudar» de N9.675;** informes y guiones de prueba en `estudio/auditoria-2026-12-26/`.
 Necesita su sí: la lista de géneros, borrar discos o datos, gastar dinero. **No lanzar cargas cortas en seguidilla**: seis en un día hicieron que cuatro revistas pidieran verificación (descansan hasta el 23-ene, `sin_pedir_hasta`).
 **No subir los topes de tamaño: quitar lo que se repite** (N9.668). Las Pruebas usan los datos que haya en `datos` en ese momento: un rojo puede venir de lo recién entrado, no del código.
 

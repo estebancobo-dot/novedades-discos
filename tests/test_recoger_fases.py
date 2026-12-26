@@ -441,9 +441,9 @@ def test_una_carga_parcial_no_borra_ni_discos_ni_descartes_ni_el_estado_de_las_d
 
 def test_una_carga_entera_no_arrastra_lo_anterior_salvo_lo_que_escriben_otras_fases(escribir):
     escribir([], descartados=[{"motivo": "viejo"}])
-    r = escribir([sal("n")], previos={"viejo": sal("viejo")}, antes={"fecha": "2026-12-20", "fuentes": {"a": {}}, "busqueda_inversa": {"x": 1}, "reparado_desde": "c1", "otra": 1})
+    r = escribir([sal("n")], previos={"viejo": sal("viejo")}, antes={"fecha": "2026-12-20", "fuentes": {"a": {}}, "busqueda_inversa": {"x": 1}, "otra": 1})
     assert [d["id"] for d in r.discos] == ["n"] and r.descartados == [] and r.estado["fecha"] == "2026-12-23" and r.estado["fuentes"] == {}
-    assert r.estado["busqueda_inversa"] == {"x": 1} and r.estado["reparado_desde"] == "c1" and "otra" not in r.estado and "fecha_lectura_parcial" not in r.estado
+    assert r.estado["busqueda_inversa"] == {"x": 1} and "otra" not in r.estado and "fecha_lectura_parcial" not in r.estado
     assert escribir([], antes="{roto").estado["fuentes"] == {}                       # un estado anterior dañado no impide guardar el nuevo
 
 

@@ -18,7 +18,7 @@ def test_la_cache_de_musicbrainz_se_comprime_sin_cambiar_nada(tmp_path):
     a.cache_poner_muchos("musicbrainz", {**_entradas(3000), "corta": None})
     a.meta("migrado_musicbrainz", "ya")
     a.checkpoint()
-    antes, huella = (tmp_path / "n.db").stat().st_size, almacen.huella_tablas(a)
+    antes = (tmp_path / "n.db").stat().st_size
     a.cerrar()
     try:
         b = cache_almacen.abrir_mb(db, None)                       # la primera apertura con este código comprime lo que hay
@@ -29,7 +29,7 @@ def test_la_cache_de_musicbrainz_se_comprime_sin_cambiar_nada(tmp_path):
         assert b.cache_leer("musicbrainz", "rg:3005") == _entradas(1, 3005)["rg:3005"]
         for i in range(3000, 3010):
             b.cache_borrar("musicbrainz", f"rg:{i}")
-        assert almacen.huella_tablas(b) == huella
+        assert b.cache_todo("musicbrainz") == {**_entradas(3000), "corta": None}
         assert b.comprimir_cache() == 0                            # solo una vez
     finally:
         almacen.cerrar_todos()

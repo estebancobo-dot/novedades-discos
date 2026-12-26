@@ -44,6 +44,7 @@ jobs:
         run: |
           et="respaldo-$(date -u +%Y%m%d-%H%M%S)"
           gh release create "$et" "$RUNNER_TEMP/datos.tar.zst" --target datos --prerelease --title "Copia de los datos $(date -u +%F)" --notes "Copia automática de data/ y docs/ de la rama datos (N9.326)."
-          gh release view "$et" --json assets --jq '.assets[].name' | grep -qx datos.tar.zst
+          # la misma huella que el fichero de aquí: una subida a medias también tiene nombre
+          gh api "repos/$GH_REPO/releases/tags/$et" --jq '.assets[] | select(.name == "datos.tar.zst") | .digest' | grep -qx "sha256:$(sha256sum "$RUNNER_TEMP/datos.tar.zst" | cut -d' ' -f1)"
           gh release list --limit 50 --json tagName --jq '.[].tagName' | grep '^respaldo-[0-9]*-[0-9]*$' | sort -r | tail -n +$((CONSERVAR + 1)) | while read -r v; do gh release delete "$v" --yes --cleanup-tag; done
           echo "Copia guardada: $et" >> "$GITHUB_STEP_SUMMARY"
