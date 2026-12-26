@@ -10,9 +10,9 @@
 **Mensaje 591 (24-dic):** la copia mensual de Discogs no se usa (no sería automática). El cliente nuevo de peticiones (`http.py`) solo se publica si la prueba de humo sale igual o mejor que con el antiguo (195 candidatos, 120 discos, 362 de ListenBrainz).
 Revistas por su mapa web: `docs/fuentes-y-generos.md`, `por_mapa`.
 
-**Mensajes 601 a 609 (26-dic):** una fase cada vez: primero cerrar la recogida. «Enriquecer»: auditada por fichero; **no simplificar: que funcione lo mejor posible**, probando de verdad todas las alternativas (N9.672). La pipeline general, contra lo estándar (N9.675). La taxonomía se escribió a mano: revisarla entera en su fase (N9.676).
+**Mensajes 601 a 609 (26-dic):** una fase cada vez: primero cerrar la recogida. «Enriquecer»: auditada por fichero; **no simplificar: que funcione lo mejor posible**, probando de verdad todas las alternativas (N9.672). La pipeline general, contra lo estándar (N9.675). **Orden pedido en el 615: nada de listas a mano; luego pipeline y arquitectura desde cero.** Hecho: otras versiones fuera sin lista (N9.674). Por ver en la carga: repetidos por álbum de Deezer (N9.677), fecha por mayoría de fuentes (N9.678) y lo leído sin rastro (N9.679). La taxonomía se escribió a mano: revisarla entera en su fase (N9.676).
 Trampa de las pruebas de género: `data/revision_clasificacion.csv` se revisó viendo lo que proponía el sistema y favorece a las fuentes de hoy; antes de elegir hace falta una muestra revisada a ciegas.
-Reseñas por revista, sin tarea aún: 6.549 de 9.643 discos con reseña no tienen nota y 15 revistas la publican (1.214 discos ganarían la primera); un veto al pedir frases no guarda el motivo; V13 pidió verificación: no insistir.
+Reseñas por revista, sin tarea aún: 15 revistas publican nota y no la leemos (1.214 discos ganarían la primera). V13 pidió verificación: no insistir.
 
 **Mensaje 594 (24-dic): cerrar ya la recogida.** Falta: mirar qué entra y qué sale en la carga real y la web; cerrar N9.651 a N9.668. **No lanzar más cargas cortas en seguidilla**: seis en un día hicieron que cuatro revistas pidieran verificación (descansan hasta el 23-ene, `sin_pedir_hasta`).
 
@@ -23,7 +23,7 @@ Reseñas por revista, sin tarea aún: 6.549 de 9.643 discos con reseña no tiene
 **Mensaje 577 (24-dic), N9.658:** los discos van en `data/discos/AAAA-MM.jsonl.gz` (`almacen.por_mes`); se leen con `candidatos_io.leer`, nunca abriendo `discos.json`. No cargar 2024 si no lo pide.
 
 **Mensaje 524:** `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
-**Mensaje 553 (24-dic):** colores y letra de los 4 estilos (N9.648; `docs/web.md`, «Aspecto»). **Mensaje 556:** acabar lo que está a medias (sellos) y poner el tag `fase1-candidata` (N9.649).
+**Mensaje 556:** acabar lo que está a medias (sellos) y poner el tag `fase1-candidata` (N9.649).
 Trampa: las capturas de `aspecto` se renuevan sin nada más corriendo en la máquina.
 **Mensaje 547 (24-dic):** disco, artista, listas de fin de año y sellos rehechos con las mismas piezas (N9.641 a N9.645), publicado y mirado en vivo. Mensajes 550 y 552: solo los años configurados; lo antiguo del artista, detrás de un botón (N9.647, para otra fase).
 
