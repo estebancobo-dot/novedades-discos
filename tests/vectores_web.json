@@ -262,6 +262,22 @@
   {
    "entrada": "A—B",
    "esperado": "a-b"
+  },
+  {
+   "entrada": "Røry",
+   "esperado": "rory"
+  },
+  {
+   "entrada": "Æther Realm",
+   "esperado": "aether realm"
+  },
+  {
+   "entrada": "Hataałii",
+   "esperado": "hataalii"
+  },
+  {
+   "entrada": "Straße",
+   "esperado": "strasse"
   }
  ],
  "trozo_sello": [

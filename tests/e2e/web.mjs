@@ -76,12 +76,16 @@ const fecha = async (p, k) => { const b = p.locator(`#rapidos button[data-rapido
 // N9.612: en las páginas (artista, géneros, sello) el campo de buscar se abre con la lupa
 const buscar = async (p, texto) => { if (!await p.locator('#q').isVisible()) await p.locator('#buscarPagina:visible, #abrirBuscar:visible').first().click(); await p.fill('#q', texto); };
 const seccion = async (p, s) => { await p.click(`#secciones [data-destino="${s}"]`); await p.waitForTimeout(300); };
+// Una foto gris de ese tamaño. Con una de 1 × 1 el navegador la ajusta al ancho que declara la web y la cuenta como de 0 píxeles: parecía sin pintar
+const foto = (w, h) => { const tz = (t, x) => { const c = Buffer.concat([Buffer.from(t), x]), l = Buffer.alloc(4), k = Buffer.alloc(4); l.writeUInt32BE(x.length); k.writeUInt32BE(zlib.crc32(c)); return Buffer.concat([l, c, k]); };
+  const cab = Buffer.alloc(13); cab.writeUInt32BE(w, 0); cab.writeUInt32BE(h, 4); cab[8] = 8;      // gris liso
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), tz('IHDR', cab), tz('IDAT', zlib.deflateSync(Buffer.alloc((w + 1) * h, 0).map((_, i) => i % (w + 1) ? 120 : 0))), tz('IEND', Buffer.alloc(0))]); };
 const navegador = await chromium.launch();
 // 21-dic: ninguna prueba depende de la red de fuera. Las portadas remotas (Deezer, Cover Art Archive) que aún no tienen copia propia dejaban
 // `goto(networkidle/load)` esperando hasta el límite de 30 s en GitHub. Todo contexto nuevo sirve una imagen mínima a las imágenes externas y
 // corta lo demás; las pruebas que ya ponían su propia ruta siguen mandando (la última ruta registrada tiene prioridad).
 {
-  const PNG_FUERA = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkaPhfDwAEhQHNwUYG6wAAAABJRU5ErkJggg==', 'base64');
+  const PNG_FUERA = foto(400, 400);
   const nuevo = navegador.newContext.bind(navegador);
   // N9.118: «hoy» es el día del móvil. El de la prueba es el día de los datos: así da lo mismo de cuándo sea la carga con la que corre
   const DESFASE = Math.round((Date.parse(JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/inicio.json'), 'utf8')).actualizado + 'T00:00:00Z') - Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z')) / 864e5) * 864e5;
@@ -2830,9 +2834,26 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
     return { sigue: !!una && una.isConnected && una === document.querySelector('#ficha .f-portada img'), fotos: document.querySelectorAll('#ficha .f-portada img').length };
   });
   comprobar(f && f.sigue && f.fotos <= 2, `N9.500: al llegar el detalle, la portada de la ficha es la misma imagen que ya se veía (${JSON.stringify(f)})`, 'X300');
-  const c = await p.evaluate(() => { const v = DATOS.discos.filter(d => /^img\//.test(d.portada || '')), x = v.find(d => d.tono), h = x ? portadaHTML(x) : ''; return { propias: v.length, con: v.filter(d => /^[0-9a-f]{6}$/.test(d.tono || '')).length, hueco: !!x && h.includes(`background:#${x.tono}`) }; });
-  comprobar(!c.propias || (c.con >= c.propias * .95 && c.hueco), `N9.500: ${c.con} de ${c.propias} portadas propias de la portada llevan su color para el hueco mientras llegan`, 'X301');
+  const c = await p.evaluate(() => { const v = DATOS.discos.filter(d => RX_ANIO.test(d.portada || '')), x = v.find(d => d.tono), h = x ? portadaHTML(x) : ''; return { propias: v.length, con: v.filter(d => /^[0-9a-f]{6}$/.test(d.tono || '')).length, hueco: !!x && h.includes(`background:#${x.tono}`) }; });
+  comprobar(c.propias > 0 && c.con >= c.propias * .95 && c.hueco, `N9.500: ${c.con} de ${c.propias} portadas propias de la portada llevan su color para el hueco mientras llegan`, 'X301');
   await ctx.close();
+}
+// X315 (N9.681): nuestra copia sale al momento y la de 1.200 px del original entra encima, en la ficha y al ampliar; ni con mala conexión ni si es otra foto (una copia antigua, recortada)
+{
+  const probar = async (caso, alto = 1200) => { const ctx = await ctxN9(412, { deviceScaleFactor: 2.625 }), pedidas = [];
+    if (caso === 'lenta') await ctx.addInitScript(() => Object.defineProperty(Navigator.prototype, 'connection', { get: () => ({ saveData: true, effectiveType: '4g', addEventListener() {} }) }));
+    await ctx.route(/portadas-\d+\/p\//, r => r.fulfill({ contentType: 'image/png', body: foto(800, 800) }));
+    await ctx.route(/coverartarchive\.org/, r => { if (/front-1200/.test(r.request().url())) pedidas.push(r.request().url()); return r.fulfill({ contentType: 'image/png', body: foto(1200, alto) }); });
+    const p = await ctx.newPage(); await listoN9(p);
+    const id = await p.evaluate(() => { const d = DATOS.discos.find(x => /portadas-\d+\/p\/..\/[0-9a-f-]{36}-/.test(x.portada || '')); if (d) abrirFicha(d.id); return d?.id; });
+    if (!id) { await ctx.close(); return null; }
+    await p.waitForSelector('#ficha .f-portada img.grande.lista'); await p.waitForFunction(() => document.querySelector('#ficha .f-portada img.grande.lista[src*="front-1200"], #ficha .f-portada img.grande.lista[src*="_10."]'), null, { timeout: 4000 }).catch(() => {});
+    const ficha = await p.evaluate(() => [...document.querySelectorAll('#ficha .f-portada img.grande')].at(-1).naturalWidth);
+    await p.click('#ficha .f-portada'); await p.waitForTimeout(400); const ampliada = await p.evaluate(() => document.querySelector('.ampliada img')?.naturalWidth);
+    await ctx.close(); return { ficha, ampliada, pedidas: pedidas.length }; };
+  const [bien, lenta, otra] = await Promise.all([probar('bien'), probar('lenta'), probar('otra', 900)]);
+  comprobar(!bien || bien.ficha === 1200 && bien.ampliada === 1200 && lenta.ficha === 800 && lenta.pedidas === 0 && otra.ficha === 800 && otra.ampliada === 800,
+    `N9.681: la portada de 1.200 px entra sobre la nuestra en la ficha y al ampliar (${JSON.stringify(bien)}); con mala conexión no se pide (${JSON.stringify(lenta)}) y si es otra foto no se pone (${JSON.stringify(otra)})`, 'X315');
 }
 // X161 (N9.102-4.5): abrir una ficha = 1 petición a data/d/<id>.json (≤ 6 KB comprimidos) que ya trae «Parecidos» y «Más de este artista» con portada; sin trozos de mes ni años
 {

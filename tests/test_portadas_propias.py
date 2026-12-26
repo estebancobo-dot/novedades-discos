@@ -1,46 +1,31 @@
-"""N9.104 (portadas propias en webp ≤ 12 KB), N9.103-6.1 (og:image y RSS con dirección completa), 6.5 (sin portada_alt si hay copia propia),
+"""N9.103-6.1 (og:image y RSS con dirección completa),
 6.6 (data/discos.json no se publica) y N9.102-4.4 (la previa lleva las tarjetas visibles). Todo con datos sintéticos, sin red."""
 import os
 import re
 
 import yaml
 
-from scraper import portadas, web
+from scraper import web
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-
-def test_la_web_usa_la_copia_propia_y_quita_el_respaldo(tmp_path, monkeypatch):
-    monkeypatch.setattr(web.comun, "ruta", lambda r: str(tmp_path / r))
-    foto = "https://americanahighways.org/wp-content/uploads/a.jpg"
-    assert web._portadas(foto, None)[0] == foto
-    propia = portadas.ruta_propia(foto)
-    os.makedirs(os.path.dirname(tmp_path / "site" / propia))
-    (tmp_path / "site" / propia).write_bytes(b"x")
-    peq, gra = web._portadas(foto, None)
-    assert peq == propia and gra                                    # la grande sigue siendo la remota (la ficha la pide detrás)
-    assert web.portada_permitida(peq, ["cdn-images.dzcdn.net"]) == propia      # una copia propia nunca la cierra la lista de hosts
-    # N9.503: las condiciones de Deezer prohíben guardar copia: aunque quede una vieja, su foto se enseña desde Deezer
-    dz = "https://cdn-images.dzcdn.net/images/cover/" + "b" * 32 + "/250x250-000000-80-0-0.jpg"
-    (tmp_path / "site" / portadas.ruta_propia(dz)).write_bytes(b"x")
-    assert web._portadas(None, {"portada": dz})[0] == dz and "500w" in web.srcset_portada(dz)
+W = "https://estebancobo-dot.github.io/portadas-2026/p/01/0123456789abcdef"      # una portada de Bandcamp o de una revista, copiada por nosotros
 
 
 def test_og_image_y_rss_con_direccion_completa(tmp_path, monkeypatch):
     monkeypatch.setattr(web.comun, "URL_WEB", "https://x.test/")
-    d = {"id": "a-b", "artista": "A", "titulo": "B", "fecha": "2026-12-01", "nota": None, "n_notas": 0, "sello": None, "portada": "img/p/0123456789abcdef.webp",
-         "portada_grande": "img/caa/x.jpg", "familias": [], "subgeneros": [], "enlaces": {}}
+    d = {"id": "a-b", "artista": "A", "titulo": "B", "fecha": "2026-12-01", "nota": None, "n_notas": 0, "sello": None, "portada": f"{W}-400.avif",
+         "portada_grande": f"{W}-800.avif", "familias": [], "subgeneros": [], "enlaces": {}}
     web._paginas_disco(str(tmp_path), [d], "es")
     h = (tmp_path / "d/a-b.html").read_text(encoding="utf-8")
-    assert 'og:image" content="https://x.test/img/caa/x.jpg"' in h and '<link rel="canonical" href="https://x.test/d/a-b.html">' in h
+    assert 'og:image" content="' + W + '-500.jpg"' in h and '<link rel="canonical" href="https://x.test/d/a-b.html">' in h
     web._rss(str(tmp_path), [d], {}, {}, "2026-12-13")
     x = (tmp_path / "rss/todo.xml").read_text(encoding="utf-8")
-    assert '<img src="https://x.test/img/p/0123456789abcdef.webp"' in x
+    assert f'<img src="{W}-500.jpg"' in x                                # N9.681: WhatsApp y los lectores de RSS no abren AVIF
     # N9.103-6.7: contenido propio (h1), sin meta refresh y con su entrada en el sitemap
     assert "<h1>B</h1>" in h and "http-equiv=\"refresh\"" not in h
     assert "<loc>https://x.test/d/a-b.html</loc>" in (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
     monkeypatch.setattr(web.comun, "URL_WEB", "")
-    web._paginas_disco(str(tmp_path), [d], "es")
+    web._paginas_disco(str(tmp_path), [{**d, "portada": "img/x.jpg", "portada_grande": None}], "es")
     assert "og:image" not in (tmp_path / "d/a-b.html").read_text(encoding="utf-8")            # sin dirección de la web no se escribe una relativa
 
 
@@ -94,7 +79,7 @@ def test_publicar_no_despliega_discos_json_y_el_tamano_esta_en_la_config():
     sin = "\n".join(l for l in txt.splitlines() if not l.strip().startswith("#"))
     assert sin.index("python -m scraper.web") < sin.index("rm -f site/data/discos.json") < sin.index("upload-pages-artifact")
     cfg = yaml.safe_load(open(os.path.join(RAIZ, "data/config.yaml"), encoding="utf-8"))
-    assert cfg["portadas"]["propia_lado"] >= 483 and cfg["portadas"]["propia_max_bytes"] <= 45_000 and cfg["web"]["previa_tarjetas"] >= 24
+    assert cfg["web"]["previa_tarjetas"] >= 24
     from scraper.config import codigo_web
     app = codigo_web()
     assert not re.search(r"fetch\([^)]*discos\.json", app)                  # la web no lo pide nunca

@@ -62,7 +62,7 @@ class Taxonomia:
         self.alias: dict[str, set[str]] = defaultdict(set)
         self.genericas: dict[str, str] = {}
         self.ignorar = {normalizar(str(x)) for x in datos.get("ignorar", [])}
-        # 11-dic (N0.26): géneros de fuera de nuestro alcance (k-pop, edm, trap, hip hop, r&b…): si pesan mucho más que lo nuestro, el disco no entra
+        # géneros de fuera de nuestra lista que MusicBrainz no trae con ese nombre, o que son ajenos aunque también sean alias (R&B): `es_ajeno`
         self.ajenos = {normalizar(str(x)) for x in self.reglas.get("generos_ajenos", [])}
         for fam, fd in datos["familias"].items():
             for g in fd.get("genericas", []):
@@ -93,9 +93,18 @@ class Taxonomia:
 
 
 @lru_cache(maxsize=1)
-def generos_musicbrainz() -> frozenset[str]:
+def arbol_musicbrainz() -> dict[str, frozenset[str]]:
+    """Cada género de MusicBrainz con aquellos de los que es un tipo («barber beats» → vaporwave); vacío si no es de ninguno. Otro nombre cuelga del principal."""
     with open(ruta(RUTA_GENEROS), encoding="utf-8") as f:
-        return frozenset(normalizar(x) for x in f if x.strip())
+        filas = [x.rstrip("\n").partition("\t") for x in f if x.strip()]
+    arbol: dict[str, set[str]] = defaultdict(set)
+    for g, _, p in filas:
+        arbol[normalizar(g)] |= {normalizar(x) for x in p.split(" | ") if x} - {normalizar(g)}
+    return {g: frozenset(p) for g, p in arbol.items()}
+
+
+def generos_musicbrainz() -> frozenset[str]:
+    return frozenset(arbol_musicbrainz())
 
 
 def tiene_palabra_de_genero(etiqueta: str, tax: "Taxonomia") -> bool:
@@ -108,6 +117,42 @@ def tiene_palabra_de_genero(etiqueta: str, tax: "Taxonomia") -> bool:
         return not (t[-1] in tax.regla("finales_que_no_son_genero") and " ".join(t) not in generos_musicbrainz())
     pegado = "".join(t)
     return any(r in pegado for r in tax.regla("raices_de_genero"))
+
+
+def _nuestra(n: str, tax: "Taxonomia", mapeo: dict) -> frozenset[str]:
+    """Géneros grandes nuestros que nombra esa palabra (por alias, genérica o tabla de etiquetas)."""
+    if n in tax.alias:
+        return frozenset(tax.sub[s]["familia"] for s in tax.alias[n])
+    fam, fila = tax.genericas.get(n) or es_generica_mapeada(mapeo.get(n)), mapeo.get(n) or {}
+    if fam:
+        return frozenset({fam})
+    return frozenset(tax.sub[s]["familia"] for s in fila.get("subgenero", "").split("|") if s in tax.sub) if fila.get("subgenero") not in SIN_RESOLVER else frozenset()
+
+
+def de_que_es(n: str, tax: "Taxonomia", mapeo: dict) -> frozenset[str] | None:
+    """N9.676: géneros grandes nuestros de esa palabra; {""} si es un género de fuera de la lista (pop, jazz, hip hop, house…) y None si no es un género. Lo dice MusicBrainz:
+    antes solo contaban como de fuera 45 palabras puestas a mano, y un disco de pop y R&B con un «electropop» suelto salía en dark wave. Un tipo de algo nuestro es nuestro
+    («barber beats» es vaporwave): se sube por el árbol hasta el primero que lo sea."""
+    if n in tax.ignorar:
+        return None
+    arbol = arbol_musicbrainz()
+    capa, vistos = {n}, set()
+    while capa:
+        nuestras = frozenset().union(*(_nuestra(x, tax, mapeo) for x in capa if x not in tax.ajenos))
+        if nuestras:
+            return nuestras
+        vistos |= capa
+        capa = {p for x in capa if x not in tax.ajenos for p in arbol.get(x, ())} - vistos
+    return frozenset({""}) if n in arbol or n in tax.ajenos else None
+
+
+@lru_cache(maxsize=None)
+def _de_los_que_es_un_tipo(n: str) -> frozenset[str]:
+    arbol, todos, capa = arbol_musicbrainz(), set(), {n}
+    while capa:
+        capa = {p for x in capa for p in arbol.get(x, ())} - todos
+        todos |= capa
+    return frozenset(todos)
 
 
 def _resolver_amplios(amp: list, puntos: Counter, tax: Taxonomia) -> list[dict]:
@@ -282,6 +327,13 @@ def interpretar(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter, eje
     amp: list[tuple] = []                      # alias amplios pendientes de resolver (N9.103-4.6)
     familias_gen, familias_gen_fuertes = set(), set()
     fuerte_min = int(tax.regla("generica_fuerte_min_peso"))
+    voz: dict[str, dict] = defaultdict(dict)      # N9.676: lo que dice el disco de cada género grande y de lo ajeno (""): {género grande: {(palabra, fuente): peso}}
+    suyo = {normalizar(d.get("artista") or ""), normalizar(d.get("titulo") or "")}
+
+    def apunta(palabra: str, origen: str, peso: int):
+        for fam in de_que_es(palabra, tax, mapeo) or ():
+            if fam or palabra not in suyo:         # el grupo Darkside o el disco «MAD!» no son del género que se llama así
+                voz[fam].setdefault((palabra, origen.replace("_top", "")), peso)      # la misma palabra de la misma fuente cuenta una vez
     for etiqueta, origen in etiquetas_de(d, tax):
         reconocida = False
         entera = normalizar(etiqueta)
@@ -293,6 +345,7 @@ def interpretar(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter, eje
                 reconocida = True
                 continue
             fam_map = es_generica_mapeada(mapeo.get(n))
+            apunta(n, origen, peso)
             if n in tax.alias:
                 for s in tax.alias[n]:
                     if n in tax.amplios:
@@ -325,6 +378,7 @@ def interpretar(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter, eje
     if tax.rx_texto:
         for texto in d.get("descripciones", []):
             for m in sorted(set(tax.rx_texto.findall(normalizar(texto)))):
+                apunta(m, "descripcion", tax.pesos["descripcion"])
                 for s in tax.alias[m]:
                     if m in tax.amplios:
                         amp.append((m, s, "descripcion", m, tax.pesos["descripcion"], "descripcion"))
@@ -333,7 +387,11 @@ def interpretar(d: dict, tax: Taxonomia, mapeo: dict, desconocidas: Counter, eje
                     evid.append({"fuente": "descripcion", "etiqueta": m, "peso": tax.pesos["descripcion"], "subgenero": s, "via": "descripcion"})
     if amp:
         evid += _resolver_amplios(amp, puntos, tax)
-    return {"puntos": puntos, "evid": evid, "familias_gen": familias_gen, "familias_gen_fuertes": familias_gen_fuertes}
+    # si dice «synth-pop», su «pop» y su «electronic» son lo mismo dicho en general, no otro género
+    generales = frozenset().union(*(_de_los_que_es_un_tipo(n) for f, v in voz.items() if f for n, _ in v))
+    voz[""] = {k: p for k, p in voz[""].items() if k[0] not in generales}
+    return {"puntos": puntos, "evid": evid, "familias_gen": familias_gen, "familias_gen_fuertes": familias_gen_fuertes,
+            "voz": {f: sum(v.values()) for f, v in voz.items()}, "ajenas": sorted(voz[""])}
 
 
 def decidir(d: dict, tax: Taxonomia, lectura: dict) -> dict:
@@ -349,13 +407,25 @@ def decidir(d: dict, tax: Taxonomia, lectura: dict) -> dict:
         evid += [{"fuente": o, "etiqueta": e, "peso": tax.pesos.get(o, 1), "subgenero": None, "via": "ajeno"} for e, o in ajenos_et]
         return {"subgeneros": [], "familias_genericas": sorted(familias_gen), "familias_suman": [], "puntos": dict(puntos),
                 "ajenos": ajeno, "evidencia": _evidencia_final(evid, set(), tax), "motivo_sin_subgenero": "ajenos"}
+    orden = [s for s, _ in sorted(puntos.items(), key=lambda kv: (-kv[1], kv[0]))]
+    # N9.676: de los géneros grandes se queda el del subgénero principal y los que tienen al menos `familia_minimo_relativo` de lo que se dice del más citado; y todos,
+    # también ese, `familia_minimo_ajeno` de lo que se dice de los géneros de fuera de la lista. Si no queda ninguno, el disco entra pero no se le inventa un género.
+    voz = dict(lectura["voz"])
+    de_fuera, mayor = voz.pop("", 0), max(voz.values(), default=0)
+    fijo = tax.sub[orden[0]]["familia"] if orden else None
+    quedan = {f for f, v in voz.items() if (f == fijo or v >= float(tax.regla("familia_minimo_relativo")) * mayor) and v >= float(tax.regla("familia_minimo_ajeno")) * de_fuera}
     maxs = int(tax.regla("max_subgeneros"))
     # Un subgénero secundario necesita al menos esta parte del apoyo del principal: una etiqueta suelta
     # de MusicBrainz ("classic rock" en un disco de black metal) no basta (reglas.apoyo_minimo_relativo).
     tope = max(puntos.values(), default=0) * float(tax.regla("apoyo_minimo_relativo"))
-    orden = [s for s, _ in sorted(puntos.items(), key=lambda kv: (-kv[1], kv[0]))]
-    subs = [s for s in orden if puntos[s] >= tope][:maxs]
+    subs = [s for s in orden if puntos[s] >= tope and tax.sub[s]["familia"] in quedan][:maxs]
     suman = set(tax.regla("genericas_suman_familia") or [])
+    entraba = puntos or familias_gen_fuertes & suman or (familias_gen and not d.get("requiere_subgenero"))
+    familias_gen, familias_gen_fuertes = familias_gen & quedan, familias_gen_fuertes & quedan
+    if entraba and not subs and (puntos or not familias_gen):
+        evid += [{"fuente": o, "etiqueta": n, "peso": tax.pesos.get(o, 1), "subgenero": None, "via": "ajeno"} for n, o in lectura["ajenas"]]
+        return {"subgeneros": [], "familias_genericas": [], "familias_suman": [], "puntos": dict(puntos),
+                "ajenos": de_fuera, "evidencia": _evidencia_final(evid, set(), tax), "motivo_sin_subgenero": "de_otro_genero"}
     motivo = None
     if not subs:
         if familias_gen:
@@ -400,13 +470,15 @@ def aplicar(d: dict, r: dict, fuentes: dict, tax: Taxonomia, familia_fuente: str
     subs = r["subgeneros"]
     fam_fuentes = {fuentes[x["id"]].get("familia") for x in d["fuentes"]
                    if x["id"] in fuentes and not fuentes[x["id"]].get("mixta")} - {None, "todas", "ninguna"}
+    if r.get("motivo_sin_subgenero") == "de_otro_genero":      # N9.676: entra igual que antes; ni la revista ni nadie le pone un género que no tiene
+        fam_fuentes = set()
     familias = familias_de(subs, fam_fuentes, tax, familia_fuente)
     if familias:
         familias |= set(r["familias_suman"])
     if not familias and not d.get("requiere_subgenero"):
         familias = set(r["familias_genericas"])
     motivo = None
-    elegido = listas_bastan and any(x.get("rol") == "lista_anual" for x in d["fuentes"])      # N9.665: sale en una lista de lo mejor del año: entra aunque no sea de ninguno de nuestros géneros
+    elegido = r.get("motivo_sin_subgenero") == "de_otro_genero" or listas_bastan and any(x.get("rol") == "lista_anual" for x in d["fuentes"])      # N9.665: sale en una lista de lo mejor del año: entra aunque no sea de ninguno de nuestros géneros
     tipo_dz = (d.get("deezer") or {}).get("tipo")
     if descarta_tipo_deezer(d, min_resenas_album):
         motivo = f"clasificación: {tipo_dz.upper()} según Deezer"
@@ -599,6 +671,8 @@ def main():
     tax_datos = cargar_yaml(rutas["taxonomia"])
     tax = Taxonomia(tax_datos)
     tax.generos_extra = generos_de_la_copia(config)
+    if not arbol_musicbrainz():      # se lee ya: si falta, la fase para aquí. Dentro del bucle, cada disco daba el mismo error y se apartaban todos por «dañados»
+        raise SystemExit(f"clasificar: {RUTA_GENEROS} está vacío; se para sin escribir nada")
     fuentes = {f["id"]: f for f in cargar_yaml(rutas["fuentes"])["fuentes"]}
     p_mapeo = ruta(rutas["mapeo_etiquetas"])
     mapeo = cargar_mapeo(p_mapeo)

@@ -1,3197 +1,3197 @@
-2 step
-2 step garage
-2 tone
-2-step
-2-step garage
-2-tone
-3-step
-3ball
-8-bit music
-aak
-abhang
-aboio
-abstract hip hop
-abstract hip-hop
-abstract hiphop
-abstract rap
+2 step	2-step
+2 step garage	2-step
+2 tone	ska
+2-step	uk garage
+2-step garage	2-step
+2-tone	2 tone
+3-step	afro house
+3ball	tribal guarachero
+8-bit music	chiptune
+aak	korean classical
+abhang	hindustani classical
+aboio	work song
+abstract hip hop	hip hop
+abstract hip-hop	abstract hip hop
+abstract hiphop	abstract hip hop
+abstract rap	abstract hip hop
 acholitronix
-acid breakbeat
-acid breaks
-acid folk
-acid house
-acid jazz
-acid rock
-acid techno
-acid trance
-acidcore
-acousmatic
-acoustic blues
-acoustic chicago blues
-acoustic rock
-acoustic texas blues
-adhan
+acid breakbeat	acid breaks
+acid breaks	breakbeat
+acid folk	psychedelic folk
+acid house	house
+acid jazz	funk | hip hop | jazz | soul
+acid rock	psychedelic rock
+acid techno	techno
+acid trance	trance
+acidcore	hardcore techno
+acousmatic	electroacoustic
+acoustic blues	blues
+acoustic chicago blues	chicago blues
+acoustic rock	rock
+acoustic texas blues	texas blues
+adhan	islamic religious music
 adhunik geet
-adult oriented rock
-adult-oriented rock
+adult oriented rock	aor
+adult-oriented rock	aor
 afoxê
-african blues
-african jazz
-afro funk
-afro house
-afro rock
-afro trap
-afro-bolivian saya
-afro-cuban jazz
-afro-funk
-afro-jazz
-afro-rock
-afro-trap
-afro-zouk
-afrobeat
+african blues	blues
+african jazz	afro-jazz
+afro funk	afro-funk
+afro house	house
+afro rock	rock
+afro trap	hip hop
+afro-bolivian saya	saya afroboliviana
+afro-cuban jazz	latin jazz
+afro-funk	funk
+afro-jazz	jazz
+afro-rock	afro rock
+afro-trap	afro trap
+afro-zouk	zouk
+afrobeat	funk | highlife | jazz
 afrobeats
-afrofunk
-afropiano
-afrorock
-afroswing
-afrotrap
+afrofunk	afro-funk
+afropiano	afrobeats
+afrorock	afro rock
+afroswing	hip hop
+afrotrap	afro trap
 agbadza
 agbekor
-aggrotech
-agronejo
+aggrotech	dark electro
+agronejo	sertanejo universitário
 ahwash
 aita
-akishibu-kei
+akishibu-kei	j-pop
 al jeel
 aleke
-aleteo
+aleteo	guaracha edm
 algerian chaabi
-algorave
+algorave	electronic
 alloukou
 alpenrock
-alpini song
-alt country
-alt folk
-alt metal
-alt pop
-alt rock
-alt-country
-alt-folk
-alt-metal
-alt-pop
-alt-rock
-alte
-alternative country
-alternative dance
-alternative folk
-alternative hip hop
-alternative hip-hop
-alternative hiphop
-alternative metal
-alternative pop
-alternative punk
-alternative r&b
-alternative rap
-alternative rock
-alté
-amapiano
-ambas-i-bay
+alpini song	canto degli alpini
+alt country	alternative country
+alt folk	alternative folk
+alt metal	alternative metal
+alt pop	alternative pop
+alt rock	alternative rock
+alt-country	alternative country
+alt-folk	alternative folk
+alt-metal	alternative metal
+alt-pop	alternative pop
+alt-rock	alternative rock
+alte	alté
+alternative country	country
+alternative dance	alternative rock | dance
+alternative folk	contemporary folk
+alternative hip hop	hip hop
+alternative hip-hop	alternative hip hop
+alternative hiphop	alternative hip hop
+alternative metal	metal
+alternative pop	pop
+alternative punk	punk
+alternative r&b	contemporary r&b
+alternative rap	alternative hip hop
+alternative rock	rock
+alté	afrobeats
+amapiano	house
+ambas-i-bay	ambasse bey
 ambasse bey
 ambient
-ambient americana
-ambient dub
-ambient house
-ambient industrial
-ambient noise wall
-ambient plugg
-ambient pop
-ambient techno
-ambient trance
-ambrosian chant
-american gamelan
-american primitive guitar
-american primitivism
+ambient americana	ambient
+ambient dub	ambient | dub
+ambient house	house
+ambient industrial	dark ambient
+ambient noise wall	harsh noise wall
+ambient plugg	plugg
+ambient pop	pop
+ambient techno	techno
+ambient trance	trance
+ambrosian chant	plainchant
+american gamelan	gamelan | modern classical
+american primitive guitar	contemporary folk
+american primitivism	american primitive guitar
 americana
-amigacore
-anadolu rock
-anarcho-punk
-anatolian rock
-andalusi classical
-andalusian classical
-andean new age
-andean rock
-anglican chant
-animal sounds
-anti-folk
-aor
+amigacore	hardcore techno
+anadolu rock	anatolian rock
+anarcho-punk	punk
+anatolian rock	rock
+andalusi classical	andalusian classical
+andalusian classical	classical
+andean new age	new age
+andean rock	rock andino
+anglican chant	church music
+animal sounds	nature sounds
+anti-folk	contemporary folk
+aor	rock
 apala
-apocalyptic folk
-appalachian folk
-aquacrunk
+apocalyptic folk	neofolk
+appalachian folk	folk
+aquacrunk	edm
 arabesk
-arabesk rap
-arabesque rap
-arena rock
+arabesk rap	hip hop
+arabesque rap	arabesk rap
+arena rock	rock
 arrocha
-arrocha funk
-arrocha sertanejo
-arrochadeira
-ars antiqua
-ars nova
-ars subtilior
-art music
-art pop
-art punk
-art rock
-art song
-art-pop
-art-punk
-art-rock
-artcore
-artpop
-ashkenazi cantorial music
-asian rock
+arrocha funk	funk brasileiro
+arrocha sertanejo	arrocha | sertanejo universitário
+arrochadeira	arrocha | pagodão
+ars antiqua	medieval
+ars nova	medieval
+ars subtilior	medieval
+art music	classical
+art pop	pop
+art punk	punk
+art rock	rock
+art song	western classical
+art-pop	art pop
+art-punk	art punk
+art-rock	art rock
+artcore	edm
+artpop	art pop
+ashkenazi cantorial music	chazzanut
+asian rock	pluggnb
 asmr
 assiko
-atmo-black
-atmospheric black metal
-atmospheric drum and bass
-atmospheric sludge
-atmospheric sludge metal
+atmo-black	atmospheric black metal
+atmospheric black metal	black metal
+atmospheric drum and bass	drum and bass
+atmospheric sludge	atmospheric sludge metal
+atmospheric sludge metal	sludge metal
 audio documentary
 audio drama
-audio play
-audio theatre
-autonomic
-autonomic drum and bass
-avant-folk
+audio play	audio drama
+audio theatre	audio drama
+autonomic	minimal drum and bass
+autonomic drum and bass	autonomic
+avant-folk	contemporary folk
 avant-garde
-avant-garde folk
-avant-garde jazz
-avant-garde metal
-avant-garde pop
-avant-jazz
-avant-metal
-avant-pop
-avant-prog
-avant-rock
-avanzada
-avtorskaya pesnya
-axé
-bacardi
-bachata
-bachaton
-bachatón
-bagad
-bagatelle
-baggy
-baguala
+avant-garde folk	avant-folk
+avant-garde jazz	jazz
+avant-garde metal	metal
+avant-garde pop	pop
+avant-jazz	avant-garde jazz
+avant-metal	avant-garde metal
+avant-pop	avant-garde pop
+avant-prog	progressive rock
+avant-rock	experimental rock
+avanzada	guarania | polka paraguaya
+avtorskaya pesnya	singer-songwriter
+axé	calypso | forró | frevo | maracatu | reggae
+bacardi	kwaito
+bachata	latin
+bachaton	bachatón
+bachatón	reggaeton
+bagad	folk
+bagatelle	western classical
+baggy	madchester
+baguala	folk
 baila
-bailanta
-baile funk
-baisha xiyue
+bailanta	cumbia argentina
+baile funk	funk brasileiro
+baisha xiyue	chinese classical
 baithak gana
 baião
-bakersfield sound
-balani show
-balearic beat
-balearic house
-balearic trance
-balinese gamelan
+bakersfield sound	country
+balani show	edm
+balearic beat	house
+balearic house	balearic beat
+balearic trance	trance
+balinese gamelan	gamelan
 balitaw
 ballad
-ballad opera
-ballet
-ballet de cour
-ballroom house
-ballroom rumba
-baltimore club
+ballad opera	opera
+ballet	western classical
+ballet de cour	ballet
+ballroom house	house
+ballroom rumba	rhumba
+baltimore club	edm
 bambuco
-banda sinaloense
+banda sinaloense	regional mexicano
 bandari
-bandeño
+bandeño	norteño banda
 bandinha
 banga
 bantengan
 baqashot
-barber beats
+barber beats	vaporwave
 barbershop
-barbershop music
-bard rock
-bardcore
-baroque
-baroque music
-baroque pop
-baroque suite
-baroque zarzuela
-bashment soca
-bass house
-bassline
-bassline house
-batida
-batidão romântico
-batonebi songs
-battle rap
-battle record
+barbershop music	barbershop
+bard rock	avtorskaya pesnya | rock
+bardcore	pop
+baroque	western classical
+baroque music	baroque
+baroque pop	pop
+baroque suite	western classical
+baroque zarzuela	zarzuela barroca
+bashment soca	soca
+bass house	house
+bassline	uk garage
+bassline house	bassline
+batida	kuduro
+batidão romântico	brega funk
+batonebi songs	lullaby
+battle rap	hip hop
+battle record	turntablism
 batucada
 batuque
 baul gaan
-be bop
-beach music
-beat bolha
-beat bruxaria
-beat fino
-beat music
-beat poetry
-beat rock
-beatbox
+be bop	bebop
+beach music	r&b
+beat bolha	funk brasileiro
+beat bruxaria	funk mandelão
+beat fino	funk brasileiro
+beat music	pop rock
+beat poetry	poetry
+beat rock	rock
+beatbox	beatboxing
 beatboxing
-beatdown hardcore
-bebop
-bedoui oranais
+beatdown hardcore	hardcore punk
+bebop	jazz
+bedoui oranais	bedoui wahrani
 bedoui wahrani
-bedroom pop
-beguine
-beijing opera
-bele
-belgian hardcore techno
-belgian techno
+bedroom pop	indie pop
+beguine	biguine
+beijing opera	chinese opera
+bele	bélé
+belgian hardcore techno	belgian techno
+belgian techno	hardcore techno
 bend-skin
-beneventan chant
+beneventan chant	plainchant
 benga
-beni
+beni	marching band
 benna
 beompae
-berlin school
-bhaavageete
+berlin school	progressive electronic
+bhaavageete	bhavageethe
 bhajan
-bhangra
-bhavageeth
+bhangra	folk | pop
+bhavageeth	bhavageethe
 bhavageethe
-bhojpuri pop
-big band
-big band music
-big beat
-big room
-big room house
-big room trance
-bigin
-bigroom
-bigroom house
-biguine
+bhojpuri pop	indian pop
+big band	jazz
+big band music	big band
+big beat	breakbeat
+big room	big room house
+big room house	house
+big room trance	trance
+bigin	biguine
+bigroom	big room house
+bigroom house	big room house
+biguine	bélé | polka
 bikutsi
-binaural beats
-biraha
-birdsong
-birmingham sound
-bit music
-bitpop
-black & roll
-black 'n' roll
-black ambient
-black and roll
-black metal
-black midi
-black noise
-black'n'roll
-blackened crust
-blackened death metal
-blackgaze
-bleep and bass
-bleep techno
-blue eyed soul
-blue-eyed soul
-bluegrass
-bluegrass gospel
-bluegrass music
+binaural beats	sound effects
+biraha	folk
+birdsong	animal sounds
+birmingham sound	industrial techno
+bit music	electronic
+bitpop	bit music | pop
+black & roll	black 'n' roll
+black 'n' roll	black metal
+black ambient	dark ambient
+black and roll	black 'n' roll
+black metal	metal
+black midi	electronic
+black noise	noise
+black'n'roll	black 'n' roll
+blackened crust	crust punk
+blackened death metal	death metal
+blackgaze	black metal | shoegaze
+bleep and bass	bleep techno
+bleep techno	techno
+blue eyed soul	blue-eyed soul
+blue-eyed soul	r&b
+bluegrass	country
+bluegrass gospel	bluegrass
+bluegrass music	bluegrass
 blues
-blues jazz
-blues punk
-blues rock
-bmore
-bmore club
-bmore house
+blues jazz	jazz blues
+blues punk	punk blues
+blues rock	blues | rock
+bmore	baltimore club
+bmore club	baltimore club
+bmore house	baltimore club
 bocet
 boduberu
 boedra
 bogino duu
 bolero
 bolero español
-bolero son
-bolero-beat
-bollywood
+bolero son	bolero | son cubano
+bolero-beat	canción melódica
+bollywood	filmi
 bomba
 bomba del chota
-bongo flava
-bongoflava
-boogaloo
-boogie
-boogie rock
-boogie woogie
-boogie-woogie
-boom bap
-boom-bap
-boomba music
-bop
-bosnian root music
-bossa nova
-bossa-nova
-bossanova
-bounce
-bounce beat
-bounce music
-bouncy techno
+bongo flava	hip hop
+bongoflava	bongo flava
+boogaloo	latin
+boogie	disco
+boogie rock	blues rock
+boogie woogie	boogie-woogie
+boogie-woogie	blues
+boom bap	hip hop
+boom-bap	boom bap
+boomba music	kapuka
+bop	bebop
+bosnian root music	izvorna bosanska muzika
+bossa nova	samba
+bossa-nova	bossa nova
+bossanova	bossa nova
+bounce	hip hop
+bounce beat	go-go
+bounce music	bounce
+bouncy techno	happy hardcore
 bouyon
-bovver rock
-boyfriend country
-bozlak
-braindance
-brass band
-brazilian bass
-brazilian phonk
-break-in
-breakbeat
-breakbeat hardcore
-breakbeat kota
-breakcore
+bovver rock	glam rock
+boyfriend country	country pop
+bozlak	uzun hava
+braindance	idm
+brass band	western classical
+brazilian bass	house
+brazilian phonk	funk mandelão
+break-in	comedy
+breakbeat	edm
+breakbeat hardcore	breakbeat
+breakbeat kota	breakbeat
+breakcore	edm
 breaks
-breakstep
+breakstep	uk garage
 brega
-brega calypso
-brega funk
-brega funky
-brega pop
-bregafunk
-briddim
-brill building
-brill building pop
-brit funk
-brit pop
-brit-funk
-britcore
-britfunk
-british beat
-british blues
-british brass band
-british folk rock
-british rhythm & blues
-britpop
-bro-country
-broadband noise
-broken beat
-broken transmission
-brostep
-bruk
-brutal death
-brutal death metal
-brutal prog
-bubblegum
-bubblegum bass
-bubblegum dance
-bubblegum pop
-bubbling
-bubbling house
-buchiage trance
-budget rock
-budots
-buleria
-bulería
+brega calypso	brega
+brega funk	funk brasileiro | tecnobrega
+brega funky	brega funk
+brega pop	brega calypso
+bregafunk	brega funk
+briddim	brostep
+brill building	pop
+brill building pop	brill building
+brit funk	funk
+brit pop	britpop
+brit-funk	brit funk
+britcore	hardcore hip hop
+britfunk	brit funk
+british beat	beat music
+british blues	blues
+british brass band	brass band
+british folk rock	folk rock
+british rhythm & blues	r&b
+britpop	alternative rock
+bro-country	country pop
+broadband noise	sound effects
+broken beat	edm
+broken transmission	vaporwave
+brostep	dubstep
+bruk	broken beat
+brutal death	brutal death metal
+brutal death metal	death metal
+brutal prog	progressive rock
+bubblegum	bubblegum pop
+bubblegum bass	edm
+bubblegum dance	eurodance
+bubblegum pop	pop
+bubbling	edm
+bubbling house	bubbling | house
+buchiage trance	hands up
+budget rock	garage punk
+budots	edm
+buleria	bulería
+bulería	flamenco
 bullerengue
-burger-highlife
-burmese classical
+burger-highlife	highlife
+burmese classical	southeast asian classical
 burmese mono
-burmese stereo
-burning spirits
+burmese stereo	pop rock
+burning spirits	hardcore punk
 burrakatha
-bytebeat
-byzantine chant
+bytebeat	bit music
+byzantine chant	church music
 bélé
-bérite club
-c-pop
-c86
-ca trù
-cabaret
-cabo zouk
-cabo-love
-cabo-zouk
-cachaca
-cadence lypso
+bérite club	edm
+c-pop	pop
+c86	indie pop
+ca trù	vietnamese classical
+cabaret	musical
+cabo zouk	zouk
+cabo-love	cabo zouk
+cabo-zouk	cabo zouk
+cachaca	cumbia
+cadence lypso	cadence rampa | calypso
 cadence rampa
-cadence-lypso
-cafurna
+cadence-lypso	cadence lypso
+cafurna	unakesa
 cajun
-cajun music
+cajun music	cajun
 cakewalk
-calipso venezolano
+calipso venezolano	calypso
 calypso
-calypso music
-cambodian classical
+calypso music	calypso
+cambodian classical	pinpeat
 campursari
 campus folk
-canción criolla
-canción melódica
+canción criolla	música criolla
+canción melódica	pop
 candombe
-candombe beat
-cantata
+candombe beat	beat music | candombe
+cantata	western classical
 cante alentejano
-canterbury scene
+canterbury scene	psychedelic rock
 canto a lo poeta
-canto beneventano
-canto cardenche
+canto beneventano	beneventan chant
+canto cardenche	regional mexicano
 canto degli alpini
-canto hispánico
-canto mozárabe
-canto visigótico
-cantonese opera
-cantopop
+canto hispánico	mozarabic chant
+canto mozárabe	mozarabic chant
+canto visigótico	mozarabic chant
+cantonese opera	chinese opera
+cantopop	c-pop
 cantoria
 cantu a chiterra
 cantu a tenore
-cantus planus
-cantèra
-canzona
-canzona napulitana
+cantus planus	plainchant
+cantèra	polifonia occitana
+canzona	western classical
+canzona napulitana	canzone napoletana
 canzone d'autore
 canzone napoletana
-canzone neomelodica
-cape breton fiddling
-cape jazz
+canzone neomelodica	canzone napoletana | pop
+cape breton fiddling	celtic
+cape jazz	jazz
 caporal
-capriccio
-carimbo
+capriccio	western classical
+carimbo	carimbó
 carimbó
-carnatic classical
-carnatic classical music
+carnatic classical	indian classical
+carnatic classical music	carnatic classical
 carnavalito
 carranga
-cartoon rave
-catalan rumba
-ccm
-celtic
-celtic chant
-celtic electronica
-celtic metal
-celtic music
-celtic new age
-celtic punk
-celtic rock
+cartoon rave	toytown techno
+catalan rumba	rumba catalana
+ccm	contemporary christian
+celtic	folk
+celtic chant	plainchant
+celtic electronica	electronic
+celtic metal	folk metal
+celtic music	celtic
+celtic new age	new age
+celtic punk	folk punk
+celtic rock	folk rock
 central asian throat singing
-cha-cha-cha
-cha-cha-chá
+cha-cha-cha	chachachá
+cha-cha-chá	chachachá
 chacarera
-chachacha
+chachacha	chachachá
 chachachá
-chakacha
-chalga
-chamame
+chakacha	ngoma
+chalga	dance-pop | folk
+chamame	chamamé
 chamamé
-chamamé tropical
+chamamé tropical	chamamé
 chamarrita açoriana
 chamarrita rioplatense
-chamber folk
-chamber pop
+chamber folk	contemporary folk
+chamber pop	indie pop
 champeta
 chanchona
-changa tuki
+changa tuki	house
 change ringing
 changjak gugak
-changui
+changui	changüí
 changüí
 chanson française
-chanson québécoise
-chanson réaliste
-chanson à texte
+chanson québécoise	chanson française
+chanson réaliste	chanson française
+chanson à texte	chanson française
 chaozhou xianshi
-chap hop
-character piece
-charakterstück
+chap hop	comedy hip hop
+character piece	western classical
+charakterstück	character piece
 charanga
 chazzanut
-chicago blues
-chicago bop
-chicago drill
-chicago house
-chicago polka
-chicago soul
-chicano rap
-chicha
-chicken scratch
-children
-children's
+chicago blues	blues
+chicago bop	pop rap
+chicago drill	drill
+chicago house	house
+chicago polka	polka
+chicago soul	soul
+chicano rap	hip hop
+chicha	cumbia peruana
+chicken scratch	waila
+children	children's music
+children's	children's music
 children's music
-children's song
-childrens music
-children’s music
-chilena
-chill hop
-chill out
-chill-hop
-chill-out
-chillhop
+children's song	children's music
+childrens music	children's music
+children’s music	children's music
+chilena	regional mexicano
+chill hop	lo-fi hip hop
+chill out	chillout
+chill-hop	lo-fi hip hop
+chill-out	chillout
+chillhop	lo-fi hip hop
 chillout
-chillstep
-chillsynth
-chillwave
-chimayche
-chimaychi
+chillstep	dubstep
+chillsynth	electronic
+chillwave	indietronica
+chimayche	huayno
+chimaychi	chimayche
 chimurenga
-chinese classical
+chinese classical	classical
 chinese literati music
-chinese opera
-chinese revolutionary opera
-chipmunk soul
-chiptune
-chopped and screwed
-chopper
-choral symphony
+chinese opera	chinese classical
+chinese revolutionary opera	beijing opera
+chipmunk soul	hip hop
+chiptune	bit music
+chopped and screwed	hip hop
+chopper	hardcore hip hop
+choral symphony	symphony
 choro
 chotis madrileño
-christian hardcore
-christian hip hop
-christian hip-hop
-christian hiphop
-christian liturgical music
-christian metal
-christian rap
-christian rock
+christian hardcore	hardcore punk
+christian hip hop	hip hop
+christian hip-hop	christian hip hop
+christian hiphop	christian hip hop
+christian liturgical music	church music
+christian metal	metal
+christian rap	christian hip hop
+christian rock	rock
 christmas music
 church music
-chuscada
+chuscada	huayno
 chutney
-chutney soca
-chèo
+chutney soca	chutney | soca
+chèo	musical
 chöd
 cilokaq
-cinematic classical
+cinematic classical	western classical
 ciranda
-circus march
-city pop
-classic blues
-classic country
-classic jazz
-classic rag
-classic ragtime
-classic rock
+circus march	march
+city pop	pop
+classic blues	blues
+classic country	country
+classic jazz	jazz
+classic rag	classic ragtime
+classic ragtime	ragtime
+classic rock	rock
 classical
-classical crossover
-classical period
-classical ragtime
-cleveland-style polka
-close harmony
-cloud rap
-club
-club jazz
-club music
-cocaine rap
-cocktail nation
+classical crossover	pop
+classical period	western classical
+classical ragtime	classic ragtime
+cleveland-style polka	polka
+close harmony	traditional country
+cloud rap	hip hop
+club	electronic
+club jazz	acid jazz
+club music	club
+cocaine rap	coke rap
+cocktail nation	easy listening
 coco
-coke rap
+coke rap	gangsta rap
 coladeira
-cold wave
-coldwave
-colinde
+cold wave	coldwave
+coldwave	post-punk
+colinde	colindă
 colindă
-color bass
-colour bass
+color bass	colour bass
+colour bass	brostep
 comedy
-comedy hip hop
-comedy hip-hop
-comedy hiphop
-comedy rap
-comedy rock
-comfy synth
+comedy hip hop	hip hop
+comedy hip-hop	comedy hip hop
+comedy hiphop	comedy hip hop
+comedy rap	comedy hip hop
+comedy rock	rock
+comfy synth	dungeon synth
 compas
-compas direct
-complextro
-comédie-ballet
-concert band
-concert spiritual
-concertina band
-concerto
-concerto for orchestra
-concerto grosso
-conducted improvisation
+compas direct	compas
+complextro	electro house
+comédie-ballet	ballet
+concert band	western classical
+concert spiritual	spirituals
+concertina band	western classical
+concerto	western classical
+concerto for orchestra	concerto
+concerto grosso	concerto
+conducted improvisation	experimental
 conga
 congolese rumba
-congotronics
-conscious hip hop
-conscious hip-hop
-conscious hiphop
-conscious rap
-contemporary christian
-contemporary christian music
-contemporary classical
-contemporary classical music
-contemporary country
-contemporary folk
-contemporary gospel
-contemporary jazz
-contemporary r&b
-contemporary rhythm and blues
-contemporary rnb
-contemporary worship
+congotronics	tradi-moderne congolais
+conscious hip hop	hip hop
+conscious hip-hop	conscious hip hop
+conscious hiphop	conscious hip hop
+conscious rap	conscious hip hop
+contemporary christian	pop
+contemporary christian music	contemporary christian
+contemporary classical	western classical
+contemporary classical music	contemporary classical
+contemporary country	country
+contemporary folk	folk
+contemporary gospel	gospel
+contemporary jazz	jazz
+contemporary r&b	r&b
+contemporary rhythm and blues	contemporary r&b
+contemporary rnb	contemporary r&b
+contemporary worship	praise & worship
 contenance angloise
 contra
-contra dance
-cool jazz
+contra dance	contra
+cool jazz	jazz
 coon song
 copla
 copla cajamarquina
-corrido
-corrido tumbado
-cosmic country
+corrido	regional mexicano
+corrido tumbado	sierreño
+cosmic country	country rock
 country
-country & irish
-country and irish
-country blues
-country boogie
-country folk
-country gospel
-country hip hop
-country hip-hop
-country hiphop
-country music
-country pop
-country punk
-country rap
-country rock
-country soul
-country yodeling
-countrypolitan
-coupe-decale
-coupé-décalé
-cowboy
-cowboy poetry
-cowpunk
-crack rock steady
-crime jazz
-crossbreed
-crossover jazz
-crossover prog
-crossover thrash
-cruise
-crunk
-crunkcore
-crust
-crust punk
-csardas
-csárdás
+country & irish	country and irish
+country and irish	country | irish folk
+country blues	blues
+country boogie	traditional country
+country folk	contemporary folk | country
+country gospel	traditional country
+country hip hop	country rap
+country hip-hop	country rap
+country hiphop	country rap
+country music	country
+country pop	country | pop
+country punk	cowpunk
+country rap	country | hip hop
+country rock	country | rock
+country soul	country | soul
+country yodeling	country
+countrypolitan	country pop
+coupe-decale	coupé-décalé
+coupé-décalé	edm
+cowboy	western
+cowboy poetry	poetry
+cowpunk	punk
+crack rock steady	ska punk
+crime jazz	jazz
+crossbreed	darkstep | hardcore techno
+crossover jazz	jazz
+crossover prog	progressive rock
+crossover thrash	hardcore punk | thrash metal
+cruise	edm
+crunk	hip hop
+crunkcore	crunk | edm | post-hardcore
+crust	crust punk
+crust punk	hardcore punk
+csardas	csárdás
+csárdás	hungarian folk
 cuarteto
-cuban rumba
-cubaton
-cubatón
-cuddlecore
+cuban rumba	rumba cubana
+cubaton	cubatón
+cubatón	reggaeton
+cuddlecore	twee pop
 cueca
-cueca brava
-cueca centrina
-cueca chilenera
+cueca brava	cueca
+cueca centrina	cueca brava
+cueca chilenera	cueca brava
 cumbia
-cumbia amazónica
-cumbia argentina
-cumbia chilena
-cumbia colombiana
-cumbia mexicana
-cumbia norteña mexicana
-cumbia norteña peruana
-cumbia peruana
-cumbia pop
-cumbia rebajada
-cumbia salvadoreña
-cumbia sanjuanera
-cumbia santafesina
-cumbia sonidera
-cumbia sureña peruana
-cumbia tejana
-cumbia turra
-cumbia villera
-cumbiaton
-cumbiatón
-cuple
+cumbia amazónica	cumbia peruana
+cumbia argentina	cumbia
+cumbia chilena	cumbia
+cumbia colombiana	cumbia
+cumbia mexicana	cumbia
+cumbia norteña mexicana	norteño
+cumbia norteña peruana	cumbia peruana
+cumbia peruana	cumbia
+cumbia pop	cumbia argentina
+cumbia rebajada	cumbia sonidera
+cumbia salvadoreña	cumbia
+cumbia sanjuanera	cumbia peruana
+cumbia santafesina	cumbia argentina
+cumbia sonidera	cumbia mexicana
+cumbia sureña peruana	cumbia peruana
+cumbia tejana	cumbia | tejano
+cumbia turra	cumbia argentina
+cumbia villera	cumbia argentina
+cumbiaton	cumbiatón
+cumbiatón	reggaeton
+cuple	cuplé
 cuplé
 currulao
 cururu
-cut-up noise
-cyber metal
-cyber-metal
-cybergrind
+cut-up noise	harsh noise
+cyber metal	industrial metal
+cyber-metal	cyber metal
+cybergrind	grindcore
 cyberpunk
-czardas
-czárdás
+czardas	csárdás
+czárdás	csárdás
 cải lương
-d&b
-d'n'b
-d-beat
+d&b	drum and bass
+d'n'b	drum and bass
+d-beat	hardcore punk
 dabke
 dance
-dance-pop
-dance-punk
-dance-punk revival
-dance-rock
-dancefloor d&b
-dancefloor dnb
-dancefloor drum and bass
-dancehall
-dangak
+dance-pop	pop
+dance-punk	post-punk
+dance-punk revival	dance-punk
+dance-rock	rock
+dancefloor d&b	dancefloor drum and bass
+dancefloor dnb	dancefloor drum and bass
+dancefloor drum and bass	drum and bass
+dancehall	reggae
+dangak	korean classical
 dangdut
-danmono
-dansband
-dansbandsmusik
-dansktop
-danzon
+danmono	sōkyoku
+dansband	pop
+dansbandsmusik	dansband
+dansktop	pop
+danzon	danzón
 danzón
-dariacore
+dariacore	edm
 dark ambient
 dark cabaret
-dark disco
-dark dungeon music
-dark electro
-dark folk
-dark garage
-dark jazz
-dark plugg
-dark psytrance
-dark synth
+dark disco	edm
+dark dungeon music	dungeon synth
+dark electro	electro-industrial
+dark folk	neofolk
+dark garage	uk garage
+dark jazz	jazz
+dark plugg	plugg
+dark psytrance	psytrance
+dark synth	darksynth
 dark wave
-darkcore
-darkcore edm
-darkpsy
-darkside
-darkstep
-darksynth
-darkwave
-data sonification
-death & roll
-death 'n' roll
-death and roll
-death doom
-death doom metal
-death industrial
-death metal
-death rock
-death'n'roll
-death-doom
-death-doom metal
-deathchant hardcore
-deathcore
-deathgrind
-deathrock
-deathstep
-dechovka
-deconstructed club
-deejay
-deep drum and bass
-deep funk
-deep house
-deep soul
-deep tech
-deep techno
-delta blues
+darkcore	breakbeat hardcore
+darkcore edm	hardcore techno
+darkpsy	dark psytrance
+darkside	darkcore
+darkstep	drum and bass
+darksynth	synthwave
+darkwave	dark wave
+data sonification	experimental
+death & roll	death 'n' roll
+death 'n' roll	death metal
+death and roll	death 'n' roll
+death doom	death-doom metal
+death doom metal	death-doom metal
+death industrial	industrial
+death metal	metal
+death rock	deathrock
+death'n'roll	death 'n' roll
+death-doom	death-doom metal
+death-doom metal	doom metal
+deathchant hardcore	hardcore techno
+deathcore	death metal | metalcore
+deathgrind	death metal | grindcore
+deathrock	punk rock
+deathstep	brostep
+dechovka	brass band
+deconstructed club	edm
+deejay	reggae
+deep drum and bass	drum and bass
+deep funk	funk
+deep house	house
+deep soul	soul
+deep tech	tech house
+deep techno	techno
+delta blues	blues
 dembow
 demostyle
-dennery segment
-denpa
-depressive black metal
+dennery segment	soca
+denpa	pop
+depressive black metal	black metal
 descarga
-desert blues
-desert rock
+desert blues	blues rock | folk
+desert rock	stoner rock
 desgarrada
-detroit techno
-detroit trap
-deutscher krach
+detroit techno	techno
+detroit trap	trap
+deutscher krach	edm
 dhaanto
 dhol tasha
-dhrupad
-digicore
-digital cumbia
-digital fusion
-digital hardcore
+dhrupad	hindustani classical
+digicore	hip hop
+digital cumbia	cumbia argentina | electronic
+digital fusion	electronic
+digital hardcore	hardcore punk | hardcore techno
 dikir barat
-dimotika
+dimotika	dimotiko
 dimotiko
-dirty south
+dirty south	southern hip hop
 disco
-disco polo
-disco rap
-disco-punk
-dissonant black metal
-dissonant death metal
-diva house
-divertissement
-dixieland
-dixieland jazz
+disco polo	dance-pop | folk
+disco rap	old school hip hop
+disco-punk	dance-punk
+dissonant black metal	black metal
+dissonant death metal	technical death metal
+diva house	house
+divertissement	western classical
+dixieland	jazz
+dixieland jazz	dixieland
 djanba
-djent
-dnb
-dnbstep
-doble paso
+djent	progressive metal
+dnb	drum and bass
+dnbstep	drumstep
+doble paso	reggaeton
 dobrado
 dohori
 doina
 dondang sayang
-dongjing
+dongjing	chinese classical
 dongzu dage
-donk
-donosti sound
-doo wop
-doo-wop
-doom death
-doom death metal
-doom jazz
-doom metal
-doom-death
-doom-death metal
-doomcore
-doomgaze
-doowop
-dork rock
-doskpop
-downtempo
-downtempo deathcore
-dream pop
-dream trance
-dreampop
-dreampunk
-dreamwave
-drift phonk
-drill
-drill & bass
-drill 'n' bass
-drill and bass
-drill'n'bass
-drinking song
+donk	hard house
+donosti sound	indie pop
+doo wop	doo-wop
+doo-wop	r&b
+doom death	death-doom metal
+doom death metal	death-doom metal
+doom jazz	dark jazz
+doom metal	metal
+doom-death	death-doom metal
+doom-death metal	death-doom metal
+doomcore	hardcore techno
+doomgaze	post-metal
+doowop	doo-wop
+dork rock	geek rock
+doskpop	bit music
+downtempo	electronic
+downtempo deathcore	metalcore
+dream pop	alternative rock
+dream trance	trance
+dreampop	dream pop
+dreampunk	vaporwave
+dreamwave	synthwave
+drift phonk	electronic
+drill	trap
+drill & bass	drill and bass
+drill 'n' bass	drill and bass
+drill and bass	drum and bass | idm
+drill'n'bass	drill and bass
+drinking song	folk
 drone
-drone metal
-drone music
-drum & bass
-drum 'n' bass
-drum and bass
-drum and bugle corps
-drum n bass
-drum'n'bass
-drumandbass
-drumfunk
-drumless hip hop
-drumline
-drumstep
-dub
-dub music
-dub poetry
-dub reggae
-dub techno
-dubstep
-dubstyle
-dubwise
+drone metal	metal
+drone music	drone
+drum & bass	drum and bass
+drum 'n' bass	drum and bass
+drum and bass	edm
+drum and bugle corps	marching band
+drum n bass	drum and bass
+drum'n'bass	drum and bass
+drumandbass	drum and bass
+drumfunk	drum and bass
+drumless hip hop	hip hop
+drumline	marching band
+drumstep	drum and bass
+dub	reggae
+dub music	dub
+dub poetry	poetry
+dub reggae	dub
+dub techno	minimal techno
+dubstep	edm
+dubstyle	hardstyle
+dubwise	drum and bass
 duma
-dunedin sound
-dungeon chip
-dungeon rap
-dungeon sound
-dungeon synth
-duranguense
-dutch house
-dutch trancecore
-eai
-early hardstyle
-east coast hip hop
-east coast hip-hop
-east coast hiphop
-east coast rap
-eastern-style polka
-easy listening
-easycore
-ebm
-eccojams
-edm
-electric blues
-electric texas blues
-electro
-electro hop
-electro house
-electro industrial
-electro latino
-electro punk
-electro swing
-electro trance
-electro-disco
-electro-funk
-electro-house
-electro-industrial
-electro-pop
-electro-punk
-electroacoustic
-electroacoustic improvisation
-electroclash
-electroindustrial
-electrolatino
+dunedin sound	indie rock
+dungeon chip	dungeon synth
+dungeon rap	memphis rap
+dungeon sound	dubstep
+dungeon synth	electronic
+duranguense	norteño
+dutch house	electro house
+dutch trancecore	gabber
+eai	free improvisation
+early hardstyle	hardstyle
+east coast hip hop	hip hop
+east coast hip-hop	east coast hip hop
+east coast hiphop	east coast hip hop
+east coast rap	east coast hip hop
+eastern-style polka	polka
+easy listening	pop
+easycore	pop punk
+ebm	post-industrial
+eccojams	vaporwave
+edm	electronic
+electric blues	blues
+electric texas blues	electric blues | texas blues
+electro	dance
+electro hop	pop
+electro house	house
+electro industrial	electro-industrial
+electro latino	edm
+electro punk	electropunk
+electro swing	electronic | swing
+electro trance	trance
+electro-disco	disco
+electro-funk	funk
+electro-house	electro house
+electro-industrial	industrial
+electro-pop	electropop
+electro-punk	electropunk
+electroacoustic	experimental electronic
+electroacoustic improvisation	eai
+electroclash	edm
+electroindustrial	electro-industrial
+electrolatino	electro latino
 electronic
-electronic body music
-electronic dance music
-electronic music
-electronic rock
-electronica
-electronicore
-electropop
-electropunk
-electrorock
-electrotango
-eleki
-eletrofunk
-embolada
-emo
-emo hip hop
-emo hip-hop
-emo hiphop
-emo pop
-emo pop punk
-emo powerviolence
-emo rap
-emo violence
-emocore
-emotional hardcore
-emoviolence
-english pastoral school
+electronic body music	ebm
+electronic dance music	edm
+electronic music	electronic
+electronic rock	electronic | rock
+electronica	electronic
+electronicore	edm | metalcore
+electropop	pop
+electropunk	punk
+electrorock	electronic rock
+electrotango	electronic | nuevo tango
+eleki	surf rock
+eletrofunk	funk brasileiro
+embolada	coco
+emo	alternative rock | post-hardcore
+emo hip hop	emo rap
+emo hip-hop	emo rap
+emo hiphop	emo rap
+emo pop	emo | pop punk
+emo pop punk	emo pop
+emo powerviolence	emoviolence
+emo rap	emo | hip hop
+emo violence	emoviolence
+emocore	emo | post-hardcore
+emotional hardcore	emocore
+emoviolence	screamo
+english pastoral school	western classical
 enka
-entekhno
-epic collage
-epic doom
-epic doom metal
-epic house
+entekhno	éntekhno
+epic collage	post-industrial
+epic doom	epic doom metal
+epic doom metal	traditional doom metal
+epic house	progressive house
 estrada
-ethereal darkwave
-ethereal goth
-ethereal wave
-ethio jazz
-ethio-jazz
-ethiojazz
-ethiopian chant
-ethnic ambient
-ethno ambient
-etude
-euphoric hardstyle
-euro disco
-euro house
-euro pop
-euro-disco
-euro-house
-euro-nrg
-euro-trance
-eurobeat
-eurodance
-eurodisco
-eurohouse
-europop
-euskal kantagintza berria
-exotica
+ethereal darkwave	ethereal wave
+ethereal goth	ethereal wave
+ethereal wave	dark wave
+ethio jazz	ethio-jazz
+ethio-jazz	jazz
+ethiojazz	ethio-jazz
+ethiopian chant	zema
+ethnic ambient	tribal ambient
+ethno ambient	tribal ambient
+etude	étude
+euphoric hardstyle	hardstyle
+euro disco	euro-disco
+euro house	house
+euro pop	europop
+euro-disco	disco
+euro-house	euro house
+euro-nrg	eurodance
+euro-trance	trance
+eurobeat	dance
+eurodance	dance
+eurodisco	euro-disco
+eurohouse	euro house
+europop	pop
+euskal kantagintza berria	singer-songwriter
+exotica	easy listening
 experimental
-experimental big band
-experimental electronic
-experimental hip hop
-experimental hip-hop
-experimental hiphop
-experimental music
-experimental rock
-expressionism
-extratone
+experimental big band	big band
+experimental electronic	electronic
+experimental hip hop	hip hop
+experimental hip-hop	experimental hip hop
+experimental hiphop	experimental hip hop
+experimental music	experimental
+experimental rock	rock
+expressionism	modern classical
+extratone	speedcore
 fado
-fado de coimbra
-fahrtenlied
-fairy tale
-fairy tales
-fairytale
-fairytales
+fado de coimbra	fado
+fahrtenlied	folk
+fairy tale	spoken word
+fairy tales	fairy tale
+fairytale	fairy tale
+fairytales	fairy tale
 fakaseasea
-falak
+falak	folk
 famo
 fandango
-fandango caiçara
-fantasia
+fandango caiçara	fandango
+fantasia	western classical
 fantezi
-fastcore
-favela funk
-festejo
-festival house
-festival progressive house
-festival trap
-fidget house
-fidjeri
+fastcore	thrashcore
+favela funk	funk brasileiro
+festejo	música criolla
+festival house	big room house
+festival progressive house	house
+festival trap	trap edm
+fidget house	electro house
+fidjeri	fijiri
 field recording
-fife and drum
-fife and drum blues
-fijiri
-filin
+fife and drum	marching band
+fife and drum blues	folk
+fijiri	folk
+filin	bolero
 filipino rondalla
-filk
+filk	contemporary folk
 filmi
-filthstep
-finnish tango
+filthstep	brostep
+finnish tango	tango
 flamenco
-flamenco jazz
-flamenco nuevo
-flamenco pop
-flashcore
-flex dance music
-florida breaks
-fm synthesis
+flamenco jazz	jazz | nuevo flamenco
+flamenco nuevo	nuevo flamenco
+flamenco pop	pop
+flashcore	electronic
+flex dance music	dancehall
+florida breaks	breakbeat
+fm synthesis	bit music
 folk
-folk metal
-folk pop
-folk punk
-folk rock
-folk-metal
-folk-pop
-folk-punk
-folk-rock
+folk metal	metal
+folk pop	contemporary folk | pop
+folk punk	punk
+folk rock	rock
+folk-metal	folk metal
+folk-pop	folk pop
+folk-punk	folk punk
+folk-rock	folk rock
 folkhop
-folktronica
-fon leb
+folktronica	electronic
+fon leb	thai classical
 football chant
-footwork
-footwork jungle
-forest psy
-forest psytrance
-forro
+footwork	edm
+footwork jungle	edm
+forest psy	forest psytrance
+forest psytrance	psytrance
+forro	forró
 forró
-forró de favela
-forró eletrônico
-forró universitário
-fourth world
+forró de favela	forró eletrônico
+forró eletrônico	forró
+forró universitário	forró
+fourth world	ambient
 foxtrot
-frapcore
-frat rap
-frat rock
-freak folk
-freakbeat
-free car music
-free folk
-free funk
+frapcore	hardcore techno
+frat rap	pop rap
+frat rock	garage rock
+freak folk	psychedelic folk
+freakbeat	rock
+free car music	drill
+free folk	psychedelic folk
+free funk	avant-garde jazz | jazz-funk
 free improvisation
-free jazz
-free tekno
-freeform
-freeform hardcore
-freestyle
-freetekno
-french electro
-french house
-frenchcore
-frenchtek
+free jazz	jazz
+free tekno	techno
+freeform	freeform hardcore
+freeform hardcore	hardcore techno
+freestyle	edm
+freetekno	free tekno
+french electro	electro house
+french house	house
+frenchcore	hardcore techno
+frenchtek	jumpstyle
 frevo
-frevo de bloco
-frevo de rua
-frevo elétrico
-frevo-canção
-fugue
+frevo de bloco	frevo
+frevo de rua	frevo
+frevo elétrico	frevo
+frevo-canção	frevo
+fugue	western classical
 fuji
-full-on
-full-on psytrance
-funana
+full-on	psytrance
+full-on psytrance	full-on
+funana	funaná
 funaná
-funeral doom
-funeral doom metal
-funeral march
+funeral doom	funeral doom metal
+funeral doom metal	doom metal
+funeral march	march
 fungi
 funk
-funk automotivo
+funk automotivo	funk mandelão
 funk brasileiro
-funk carioca
-funk consciente
-funk de bh
-funk mandelão
-funk melody
-funk metal
-funk ostentação
-funk proibidão
-funk rock
-funknejo
-funkot
-funktronica
-funky breaks
-funky house
+funk carioca	funk brasileiro
+funk consciente	funk brasileiro
+funk de bh	funk brasileiro
+funk mandelão	funk brasileiro
+funk melody	funk brasileiro
+funk metal	funk rock | metal
+funk ostentação	funk brasileiro
+funk proibidão	funk brasileiro
+funk rock	funk | rock
+funknejo	sertanejo universitário
+funkot	edm
+funktronica	electronic
+funky breaks	breakbeat
+funky house	house
 fusion gugak
-future bass
-future bounce
-future core
-future funk
-future garage
-future house
-future jazz
-future rave
-future riddim
-futurecore
-futurepop
-futurism
-g-funk
-g-house
+future bass	edm
+future bounce	house
+future core	future bass
+future funk	house
+future garage	uk garage
+future house	house
+future jazz	nu jazz
+future rave	edm
+future riddim	riddim dubstep
+futurecore	future core
+futurepop	electronic
+futurism	modern classical
+g-funk	hip hop
+g-house	house
 gaana
-gabber
+gabber	hardcore techno
 gaelic psalm singing
-gagaku
-gagok
+gagaku	japanese classical
+gagok	korean classical
 gaita zuliana
-gallican chant
+gallican chant	plainchant
 gambang kromong
-gamelan
-gamelan angklung
-gamelan beleganjur
-gamelan degung
-gamelan gambang
-gamelan gender wayang
-gamelan gong gede
-gamelan gong kebyar
-gamelan jegog
-gamelan joged bumbung
-gamelan salendro
-gamelan sekaten
-gamelan selonding
-gamelan selunding
-gamelan semar pegulingan
-gamelan siteran
-gamelan surakarta
-gangsta funk
-gangsta house
-gangsta rap
-gangster funk
-gangster rap
-garage house
-garage psych
-garage punk
-garage rock
-garage rock revival
+gamelan	southeast asian classical
+gamelan angklung	balinese gamelan
+gamelan beleganjur	balinese gamelan
+gamelan degung	gamelan
+gamelan gambang	balinese gamelan
+gamelan gender wayang	balinese gamelan
+gamelan gong gede	balinese gamelan
+gamelan gong kebyar	balinese gamelan
+gamelan jegog	balinese gamelan
+gamelan joged bumbung	balinese gamelan
+gamelan salendro	javanese gamelan
+gamelan sekaten	javanese gamelan
+gamelan selonding	gamelan selunding
+gamelan selunding	balinese gamelan
+gamelan semar pegulingan	balinese gamelan
+gamelan siteran	javanese gamelan
+gamelan surakarta	javanese gamelan
+gangsta funk	g-funk
+gangsta house	g-house
+gangsta rap	hip hop
+gangster funk	g-funk
+gangster rap	gangsta rap
+garage house	house
+garage psych	garage rock
+garage punk	garage rock | punk rock
+garage rock	rock
+garage rock revival	garage rock
 garba
-geek rock
-genge
-gengetone
+geek rock	alternative rock
+genge	hip hop
+gengetone	genge
 ghazal
-ghetto funk
-ghetto house
-ghettotech
-ginan
+ghetto funk	glitch hop edm
+ghetto house	house
+ghettotech	edm
+ginan	islamic religious music
 glam
-glam metal
-glam punk
-glam rock
-glitch
-glitch hop
-glitch hop edm
-glitch pop
+glam metal	hard rock
+glam punk	glam rock | proto-punk
+glam rock	rock
+glitch	electronic
+glitch hop	hip hop | idm
+glitch hop edm	edm
+glitch pop	indietronica
 gnawa
-go-go
-goa trance
-gogo
-gommance
+go-go	funk
+goa trance	trance
+gogo	go-go
+gommance	dancehall
 gondang
 goombay
-goregrind
-gorenoise
+goregrind	grindcore
+gorenoise	goregrind
 gospel
-gospel bluegrass
-gospel hip hop
-gospel house
+gospel bluegrass	bluegrass gospel
+gospel hip hop	christian hip hop
+gospel house	garage house
 gospel hymn
-gospel rap
-gospel reggae
-goth metal
-goth rock
+gospel rap	christian hip hop
+gospel reggae	reggae
+goth metal	gothic metal
+goth rock	gothic rock
 gothic
-gothic country
-gothic metal
-gothic rock
-gqom
-grand opera
-grand opéra
-graphical sound
-grebo
-gregorian chant
-grime
-grindcore
+gothic country	alternative country
+gothic metal	metal
+gothic rock	rock
+gqom	house
+grand opera	opera
+grand opéra	grand opera
+graphical sound	electronic
+grebo	alternative rock
+gregorian chant	plainchant
+grime	edm
+grindcore	hardcore punk | metal
 griot
-griot music
-groove metal
-groovy soca
-group sounds
-grunge
-grupera
+griot music	griot
+groove metal	metal
+groovy soca	soca
+group sounds	beat music
+grunge	alternative rock
+grupera	regional mexicano
 gstanzl
-guaguanco
-guaguancó
+guaguanco	guaguancó
+guaguancó	rumba cubana
 guajira
 guangdong yinyue
 guaracha
-guaracha edm
-guaracha santiagueña
+guaracha edm	tribal house
+guaracha santiagueña	chacarera | chamamé
 guarania
 guayla
-gufeng
-guggenmusik
-guided meditation
-guitarrada
+gufeng	c-pop
+guggenmusik	marching band
+guided meditation	spoken word
+guitarrada	lambada
 gumbe
-guoyue
+guoyue	classical
 gwo ka
-gwoka
-gypsy jazz
-gypsy punk
-género chico
-género grande
+gwoka	gwo ka
+gypsy jazz	jazz
+gypsy punk	punk rock
+género chico	zarzuela
+género grande	zarzuela
 għana
 habanera
-hair metal
+hair metal	glam metal
 haitian vodou drumming
-halftime
+halftime	drum and bass
 hambo
-hamburger schule
-handbag house
-hands up
+hamburger schule	indie rock
+handbag house	diva house
+hands up	edm
 hanmai
-haozi
+haozi	work song
 hapa haole
-happy gabber
-happy hardcore
+happy gabber	bouncy techno
+happy hardcore	hardcore techno
 harana
 harawi
-hard bass
-hard beat
-hard bop
-hard drum
-hard house
-hard nrg
-hard renaissance
-hard rock
-hard techno
-hard trance
-hard trap
-hardbag
-hardbass
-hardcore breaks
-hardcore hip hop
-hardcore hip-hop
-hardcore hiphop
-hardcore punk
-hardcore rap
-hardcore techno
-hardgroove techno
-hardstep
-hardstyle
-hardtekk
-hardvapor
-hardvapour
-hardwave
-harsh ebm
-harsh noise
-harsh noise wall
-hasidic pop
+hard bass	hardbass
+hard beat	new beat
+hard bop	jazz
+hard drum	edm
+hard house	house
+hard nrg	edm
+hard renaissance	j-core
+hard rock	rock
+hard techno	techno
+hard trance	trance
+hard trap	trap edm
+hardbag	diva house
+hardbass	hard house
+hardcore breaks	breakbeat hardcore
+hardcore hip hop	hip hop
+hardcore hip-hop	hardcore hip hop
+hardcore hiphop	hardcore hip hop
+hardcore punk	punk rock
+hardcore rap	hardcore hip hop
+hardcore techno	edm
+hardgroove techno	techno
+hardstep	drum and bass
+hardstyle	edm
+hardtekk	edm
+hardvapor	hardvapour
+hardvapour	vaporwave
+hardwave	wave
+harsh ebm	aggrotech
+harsh noise	noise
+harsh noise wall	harsh noise
+hasidic pop	orthodox pop
 hauntology
-hazzanut
-heartland rock
-heaven trap
-heavenly metal
-heavy metal
-heavy psych
-heavy rock
-heikyoku
-hellektro
-henan opera
-hexd
-hi-nrg
-hi-tech
-hi-tech full-on
-hi-tech psytrance
-hick hop
-hick-hop
+hazzanut	chazzanut
+heartland rock	rock
+heaven trap	trap edm
+heavenly metal	christian metal
+heavy metal	metal
+heavy psych	psychedelic rock
+heavy rock	hard rock
+heikyoku	japanese classical
+hellektro	aggrotech
+henan opera	chinese opera
+hexd	electronic
+hi-nrg	electro-disco
+hi-tech	dark psytrance
+hi-tech full-on	trance
+hi-tech psytrance	hi-tech
+hick hop	country rap
+hick-hop	country rap
 highlife
-hill country blues
+hill country blues	blues
 himene tarava
-hindustani classical
-hindustani classical music
+hindustani classical	indian classical
+hindustani classical music	hindustani classical
 hip hop
-hip hop soul
-hip house
-hip-hop
-hip-hop soul
-hip-house
-hipco
-hiphop
-hiphop soul
-hiplife
-hispanic chant
-hk-pop
-holy hip hop
-holy minimalism
-homocore
-honky tonk
-honky-tonk
-honkyoku
-hoodtrap
+hip hop soul	contemporary r&b
+hip house	house
+hip-hop	hip hop
+hip-hop soul	hip hop soul
+hip-house	hip house
+hipco	hip hop
+hiphop	hip hop
+hiphop soul	hip hop soul
+hiplife	hip hop
+hispanic chant	mozarabic chant
+hk-pop	cantopop
+holy hip hop	christian hip hop
+holy minimalism	minimalism
+homocore	queercore
+honky tonk	country
+honky-tonk	honky tonk
+honkyoku	japanese classical
+hoodtrap	jerk
 hopepunk
 hornpipe
-horror hip hop
-horror hip-hop
-horror hiphop
-horror punk
-horror rap
-horror synth
-horrorcore
-hot rod music
-house
-house rap
-houston sound
-huaino
-huaiño
+horror hip hop	horrorcore
+horror hip-hop	horrorcore
+horror hiphop	horrorcore
+horror punk	punk rock
+horror rap	horrorcore
+horror synth	electronic
+horrorcore	hip hop
+hot rod music	surf
+house	edm
+house rap	hip house
+houston sound	hip hop
+huaino	huayno
+huaiño	huayno
 huapango
 huaylarsh
 huayno
-huayno ancashino
-huayno con arpa
-huayño
-hudigääggeler
+huayno ancashino	chuscada
+huayno con arpa	huayno
+huayño	huayno
+hudigääggeler	ländlermusik
 humppa
-hungarian folk
-hyang-ak
-hyangak
-hybrid trap
-hyper techno
-hyperflip
-hyperpop
-hypertechno
-hyphy
-hypnagogic pop
-hát tuồng
-iavnana
-ibiza house
-ibiza trance
-idm
-idol kayo
-idol kayō
-illbient
-impressionism
-impromptu
-indeterminacy
-indi-pop
-indian classical
-indian pop
-indie folk
-indie pop
-indie rock
-indie surf
-indie-pop
-indiepop
-indietronica
-indo jazz
-indorock
+hungarian folk	folk
+hyang-ak	hyangak
+hyangak	korean classical
+hybrid trap	trap edm
+hyper techno	hardcore techno
+hyperflip	dariacore
+hyperpop	pop
+hypertechno	edm
+hyphy	hip hop
+hypnagogic pop	pop
+hát tuồng	vietnamese classical
+iavnana	batonebi songs
+ibiza house	balearic beat
+ibiza trance	balearic trance
+idm	electronic
+idol kayo	idol kayō
+idol kayō	kayōkyoku
+illbient	electronic
+impressionism	western classical
+impromptu	western classical
+indeterminacy	modern classical
+indi-pop	indian pop
+indian classical	classical
+indian pop	pop
+indie folk	contemporary folk
+indie pop	pop
+indie rock	alternative rock
+indie surf	indie rock
+indie-pop	indie pop
+indiepop	indie pop
+indietronica	electronic
+indo jazz	jazz
+indorock	rock and roll
 industrial
-industrial folk music
-industrial folk song
-industrial hardcore
-industrial hip hop
-industrial hip-hop
-industrial hiphop
-industrial metal
-industrial music
-industrial musical
-industrial rap
-industrial rock
-industrial techno
+industrial folk music	industrial folk song
+industrial folk song	work song
+industrial hardcore	hardcore techno
+industrial hip hop	experimental hip hop
+industrial hip-hop	industrial hip hop
+industrial hiphop	industrial hip hop
+industrial metal	industrial | metal
+industrial music	industrial
+industrial musical	musical
+industrial rap	industrial hip hop
+industrial rock	industrial | rock
+industrial techno	techno
 instrumental
-instrumental hip hop
-instrumental hip-hop
-instrumental hiphop
-instrumental jazz
-instrumental rock
-integral serialism
-intelligent dance music
-interview
-iranian classical
-iraqi maqam
-irish folk
-irish traditional
-isa
+instrumental hip hop	hip hop
+instrumental hip-hop	instrumental hip hop
+instrumental hiphop	instrumental hip hop
+instrumental jazz	jazz
+instrumental rock	rock
+integral serialism	serialism
+intelligent dance music	idm
+interview	spoken word
+iranian classical	persian classical
+iraqi maqam	islamic modal music
+irish folk	celtic
+irish traditional	irish folk
+isa	folk
 isicathamiya
-islamic modal music
+islamic modal music	classical
 islamic religious music
-italian occult psychedelia
-italo dance
-italo disco
-italo house
-italo-dance
-italo-disco
-italodance
-italodisco
+italian occult psychedelia	psichedelia occulta italiana
+italo dance	eurodance
+italo disco	italo-disco
+italo house	house
+italo-dance	italo dance
+italo-disco	electro-disco
+italodance	italo dance
+italodisco	italo-disco
 izlan
 izvorna bosanska muzika
-iê-iê-iê
-j-core
-j-euro
-j-pop
-j-rock
-jackin house
-jackin' house
-jackin’ house
+iê-iê-iê	jovem guarda
+j-core	hardcore techno
+j-euro	eurobeat
+j-pop	pop
+j-rock	alternative rock
+jackin house	house
+jackin' house	jackin house
+jackin’ house	jackin house
 jaipongan
-jaiva
-jam band
-jam rock
-jamaican ska
+jaiva	township jive
+jam band	rock
+jam rock	jam band
+jamaican ska	ska
 james bay fiddling
-jamgrass
-jamtronica
-jangle pop
-japanese classical
-japanese rock
-javanese gamelan
-jawaiian
+jamgrass	progressive bluegrass
+jamtronica	livetronica
+jangle pop	pop rock
+japanese classical	classical
+japanese rock	j-rock
+javanese gamelan	gamelan
+jawaiian	pacific reggae
 jazz
-jazz blues
-jazz créole
-jazz flamenco
-jazz funk
-jazz fusion
+jazz blues	blues | jazz
+jazz créole	kréyol djaz
+jazz flamenco	flamenco jazz
+jazz funk	jazz-funk
+jazz fusion	jazz
 jazz guachaca
-jazz hip hop
-jazz hip-hop
-jazz hiphop
-jazz hop
-jazz house
-jazz huachaca
-jazz manouche
-jazz mugham
-jazz poetry
-jazz pop
-jazz rap
-jazz rock
-jazz-funk
-jazz-hop
-jazz-pop
-jazz-rap
-jazz-rock
-jazzstep
-jazzy hip hop
-jazzy hip-hop
-jazzy hiphop
-jeongak
-jerk
-jerk rap
-jerknb
-jersey club
-jersey club rap
-jersey drill
-jersey sound
-jesus metal
-jesus music
+jazz hip hop	jazz rap
+jazz hip-hop	jazz rap
+jazz hiphop	jazz rap
+jazz hop	jazz rap
+jazz house	house
+jazz huachaca	jazz guachaca
+jazz manouche	gypsy jazz
+jazz mugham	modal jazz
+jazz poetry	poetry
+jazz pop	pop
+jazz rap	hip hop
+jazz rock	rock
+jazz-funk	jazz
+jazz-hop	jazz rap
+jazz-pop	jazz pop
+jazz-rap	jazz rap
+jazz-rock	jazz rock
+jazzstep	drum and bass
+jazzy hip hop	jazz rap
+jazzy hip-hop	jazz rap
+jazzy hiphop	jazz rap
+jeongak	korean classical
+jerk	hip hop
+jerk rap	hip hop
+jerknb	jerk
+jersey club	edm
+jersey club rap	hip hop
+jersey drill	drill
+jersey sound	house
+jesus metal	christian metal
+jesus music	pop
 jhumar
-jiangnan sizhu
+jiangnan sizhu	sizhu music
 jibonmukhi gaan
 jit
-jiuta
+jiuta	japanese classical
 joik
 jongo
 joropo
-joruri
+joruri	jōruri
 jota
-jovem guarda
-jrock
-jubilee
-jug band
-juju
-juke
-jump blues
-jump up
-jump-up
-jumpstyle
-jungle
-jungle dutch
-jungle techno
-jungle terror
+jovem guarda	beat music
+jrock	j-rock
+jubilee	barbershop
+jug band	acoustic blues
+juju	jùjú
+juke	ghetto house
+jump blues	blues
+jump up	drum and bass
+jump-up	jump up
+jumpstyle	edm
+jungle	drum and bass
+jungle dutch	breakbeat kota
+jungle techno	breakbeat hardcore
+jungle terror	edm
 junkanoo
 jácara
-jõulumuusika
+jõulumuusika	christmas music
 jùjú
-jōruri
-k-pop
+jōruri	japanese classical
+k-pop	pop
 kabarett
-kacapi suling
+kacapi suling	southeast asian classical
 kadodi
 kadongo kamu
 kafi
 kagura
-kai
-kakawin
-kalabaw
+kai	central asian throat singing
+kakawin	poetry
+kalabaw	burmese mono
 kalattut
 kalindula
 kalon'ny fahiny
 kan ha diskan
 kaneka
-kankyō ongaku
+kankyō ongaku	ambient
 kantan chamorrita
 kanto
 kantruem
-kantrum
+kantrum	kantruem
 kapuka
 kaseko
 kasékò
-kawaii future bass
-kawaii metal
-kayokyoku
-kayōkyoku
+kawaii future bass	future bass
+kawaii metal	metal
+kayokyoku	kayōkyoku
+kayōkyoku	pop
 kecak
-kecapi suling
-kekawin
-keller synth
+kecapi suling	kacapi suling
+kekawin	kakawin
+keller synth	dungeon synth
 keroncong
 kete
 ketuk tilu
-khoomei
-khrueang sai
-khyal
+khoomei	central asian throat singing
+khrueang sai	thai classical
+khyal	hindustani classical
 kidandali
-kiddy rave
+kiddy rave	toytown techno
 kidumbak
-kidumbaki
-kievan chant
+kidumbaki	kidumbak
+kievan chant	kyivan chant
 kilapanga
 kirtan
-kitaarab
+kitaarab	kidumbak
 kizomba
 klapa
-klasik
-kleinkunst
+klasik	hindustani classical
+kleinkunst	singer-songwriter
 klezmer
 kliningan
-koladera
-konnakol
-konpa
-konpa dirèk
-kontakion
-koplo
-korean ballad
-korean classical
-korean court music
-korean revolutionary opera
-korpsmusikk
-kosmische musik
+koladera	coladeira
+konnakol	carnatic classical
+konpa	compas
+konpa dirèk	compas
+kontakion	byzantine chant
+koplo	dangdut
+korean ballad	pop
+korean classical	classical
+korean court music	korean classical
+korean revolutionary opera	chinese opera
+korpsmusikk	marching band
+kosmische musik	krautrock
 kouta
 krakowiak
-kraut rock
-krautrock
-kroncong
-krontjong
-krushclub
-kréyol djaz
+kraut rock	krautrock
+krautrock	experimental rock
+kroncong	keroncong
+krontjong	keroncong
+krushclub	electronic
+kréyol djaz	jazz
 kuda lumping
-kuduro
-kuduru
+kuduro	edm
+kuduru	kuduro
 kujawiak
-kulintang
+kulintang	southeast asian classical
 kumi-daiko
-kumiuta
+kumiuta	sōkyoku
 kundiman
-kunqu
-kwaito
-kwassa kwassa
+kunqu	chinese opera
+kwaito	house
+kwassa kwassa	soukous
 kwela
-kyivan chant
-könsrock
-laika
-laiki
+kyivan chant	russian orthodox liturgical music
+könsrock	punk rock
+laika	laiko
+laiki	laiko
 laiko
 lambada
-landó
-langgam jawa
+landó	música criolla
+langgam jawa	keroncong
 latin
-latin ballad
-latin disco
-latin funk
-latin house
-latin jazz
-latin music
-latin pop
-latin rock
-latin soul
-latin trap
+latin ballad	ballad
+latin disco	disco
+latin funk	funk
+latin house	house
+latin jazz	jazz
+latin music	latin
+latin pop	pop
+latin rock	rock
+latin soul	soul
+latin trap	trap latino
 lauda
 lavani
-laïka
-laïki
-laïko
-laïkó
-lecture
-leftfield
-lento violento
-levenslied
-library music
-lied
-liedermacher
-liquid dnb
-liquid drum & bass
-liquid drum 'n' bass
-liquid drum and bass
-liquid drum'n'bass
-liquid funk
-liquid riddim
+laïka	laiko
+laïki	laiko
+laïko	laiko
+laïkó	laiko
+lecture	spoken word
+leftfield	electronic
+lento violento	edm
+levenslied	pop
+library music	production music
+lied	art song
+liedermacher	singer-songwriter
+liquid dnb	liquid funk
+liquid drum & bass	liquid funk
+liquid drum 'n' bass	liquid funk
+liquid drum and bass	liquid funk
+liquid drum'n'bass	liquid funk
+liquid funk	drum and bass
+liquid riddim	riddim dubstep
 liscio
-lithuanian bass
-livetronica
+lithuanian bass	slap house
+livetronica	jam band
 liwa
-lo-fi
-lo-fi hip hop
-lo-fi hip-hop
-lo-fi hiphop
-lo-fi house
-lofi
-lofi hip hop
-lofi hiphop
-lofi house
-lolicore
-loner folk
-loud kei
-louisiana blues
-lounge
-lovers rock
-low-fi
-lowend
-lowercase
+lo-fi	alternative rock
+lo-fi hip hop	instrumental hip hop
+lo-fi hip-hop	lo-fi hip hop
+lo-fi hiphop	lo-fi hip hop
+lo-fi house	outsider house
+lofi	lo-fi
+lofi hip hop	lo-fi hip hop
+lofi hiphop	lo-fi hip hop
+lofi house	lo-fi house
+lolicore	breakcore
+loner folk	contemporary folk
+loud kei	visual kei
+louisiana blues	blues
+lounge	easy listening
+lovers rock	reggae
+low-fi	lo-fi
+lowend	hip hop
+lowercase	reductionism
 luk krung
 luk thung
-lullabies
-lullaby
+lullabies	lullaby
+lullaby	children's music
 lundu
-lute song
-ländlermusik
-m'godro
-ma'luf
-machine rock
-mad
-madchester
-maddahi
-madrigal
-mafioso rap
+lute song	art song
+ländlermusik	folk
+m'godro	mgodro
+ma'luf	malouf
+machine rock	industrial rock
+mad	plunderphonics
+madchester	alternative dance
+maddahi	islamic religious music
+madrigal	western classical
+mafioso rap	gangsta rap
 maftirim
-mahori
-mahraganat
-mainstream hardcore
-mainstream rock
-mainstyle
-makina
+mahori	southeast asian classical
+mahraganat	shaabi
+mainstream hardcore	nu style gabber
+mainstream rock	rock
+mainstyle	nu style gabber
+makina	techno
 makossa
 malagueña venezolana
-malay gamelan
+malay gamelan	gamelan
 malhun
-mall screamo
-mallsoft
-malouf
+mall screamo	pop screamo
+mallsoft	vaporwave
+malouf	andalusian classical
 maloya
-maloya électronique
-maloya élektrik
+maloya électronique	maloya
+maloya élektrik	maloya
 mambo
 mambo chileno
-mambo urbano
-mandapop
-mandopop
-manele
+mambo urbano	merengue
+mandapop	mandopop
+mandopop	c-pop
+manele	folk pop
 mangambeu
-mangue beat
-mangue bit
-manguebeat
-manguebit
-manila sound
+mangue beat	rock
+mangue bit	mangue beat
+manguebeat	mangue beat
+manguebit	mangue beat
+manila sound	pop rock
 mantra
-manyao
-mappila
-marabi
+manyao	edm
+mappila	islamic religious music
+marabi	jazz
 maracatu
-march
+march	western classical
 marching band
 marchinha
-mariachi
-marinera
-marinera norteña
-maringa
+mariachi	regional mexicano
+marinera	música criolla
+marinera norteña	marinera
+maringa	palm-wine
 marrabenta
-martial industrial
-mashcore
+martial industrial	post-industrial
+mashcore	breakcore
 maskanda
-maskandi
-mass
-mataali
-math pop
-math rock
-mathcore
+maskandi	maskanda
+mass	western classical
+mataali	islamic religious music
+math pop	math rock
+math rock	rock
+mathcore	metalcore
 maxixe
 mazurka
 mbalax
-mbaqanga
+mbaqanga	marabi
 mbolé
 mbube
 mchiriku
-medieval
-medieval folk metal
-medieval lyric poetry
-medieval metal
-medieval music
-medieval rock
-mega funk
-meiji shinkyoku
-melbourne bounce
-melodic bass
-melodic black metal
-melodic death metal
-melodic dubstep
-melodic hardcore
-melodic house
-melodic metalcore
-melodic techno
-melodic trance
-memphis rap
+medieval	western classical
+medieval folk metal	medieval metal
+medieval lyric poetry	medieval
+medieval metal	folk metal
+medieval music	medieval
+medieval rock	folk rock
+mega funk	funk brasileiro
+meiji shinkyoku	japanese classical
+melbourne bounce	electro house
+melodic bass	edm
+melodic black metal	black metal
+melodic death metal	death metal
+melodic dubstep	dubstep
+melodic hardcore	hardcore punk
+melodic house	house
+melodic metalcore	metalcore
+melodic techno	techno
+melodic trance	trance
+memphis rap	hardcore hip hop
 mento
 menzuma
-merecumbé
+merecumbé	cumbia | merengue
 merengue
-merengue típico
-merenhouse
+merengue típico	merengue
+merenhouse	merengue
 merequetengue
-meringue
-mersey beat
-mersey sound
-merseybeat
+meringue	méringue
+mersey beat	merseybeat
+mersey sound	merseybeat
+merseybeat	beat music
 metal
-metalcore
-metis fiddle
-metis fiddling
-mexican cumbia
-meykhana
+metalcore	hardcore punk | metal
+metis fiddle	métis fiddling
+metis fiddling	métis fiddling
+mexican cumbia	cumbia mexicana
+meykhana	meyxana
 meyxana
 mgodro
-miami bass
-microfunk
-microhouse
-microsound
-microtonal classical
-middle eastern classical
-middle eastern classical music
-midtempo bass
-midwest emo
-miejski folk
-military cadence
+miami bass	hip hop
+microfunk	minimal drum and bass
+microhouse	house
+microsound	electronic
+microtonal classical	modern classical
+middle eastern classical	islamic modal music
+middle eastern classical music	islamic modal music
+midtempo bass	edm
+midwest emo	emo
+miejski folk	rock
+military cadence	work song
 milonga
-milonga ciudadana
-milonga porteña
-milonga urbana
+milonga ciudadana	milonga
+milonga porteña	milonga ciudadana
+milonga urbana	milonga ciudadana
 min'yō
-minatory
-mincecore
-minimal dnb
-minimal drum & bass
-minimal drum 'n' bass
-minimal drum and bass
-minimal music
-minimal psytrance
-minimal synth
-minimal techno
-minimal trance
-minimal wave
-minimalism
-minneapolis sound
-minnesang
-minstrelsy
-minyo
-minyue
-mobb music
-mod
-mod revival
-moda de viola
-modal jazz
-modern blues
-modern classical
-modern creative
-modern hardtek
-modern laiko
+minatory	electronic
+mincecore	grindcore
+minimal dnb	minimal drum and bass
+minimal drum & bass	minimal drum and bass
+minimal drum 'n' bass	minimal drum and bass
+minimal drum and bass	drum and bass
+minimal music	minimalism
+minimal psytrance	progressive psytrance
+minimal synth	minimal wave
+minimal techno	techno
+minimal trance	neo-trance
+minimal wave	electronic
+minimalism	modern classical
+minneapolis sound	synth funk
+minnesang	medieval lyric poetry
+minstrelsy	musical
+minyo	min'yō
+minyue	guoyue
+mobb music	hip hop
+mod	rock
+mod revival	mod
+moda de viola	sertanejo raiz
+modal jazz	jazz
+modern blues	blues
+modern classical	western classical
+modern creative	jazz
+modern hardtek	hardcore techno
+modern laiko	laiko
 modinha
-moe song
-molam
-mongolian throat singing
-monodrama
-mood kayo
-mood kayō
-moogsploitation
-moombahcore
-moombahton
+moe song	denpa
+molam	mor lam
+mongolian throat singing	central asian throat singing
+monodrama	opera
+mood kayo	mood kayō
+mood kayō	kayōkyoku
+moogsploitation	electronic
+moombahcore	edm
+moombahton	edm
 mor lam
-mor lam sing
+mor lam sing	mor lam
 morenada
 morna
 moroccan chaabi
-motet
-motown
-motown sound
+motet	western classical
+motown	pop soul
+motown sound	motown
 moutya
-movimiento alterado
-mozarabic chant
+movimiento alterado	norteño
+mozarabic chant	plainchant
 mpb
 muak
-mugham
+mugham	islamic modal music
 mugithi
 muiñeira
-mulatós
+mulatós	pop
 muliza
-murga
-murga uruguaya
+murga	musical
+murga uruguaya	murga
 musette
-music hall
+music hall	musical
 musical
-musical theatre
-musique cadienne
-musique concrète
-musique concrète instrumentale
-musok eumak
+musical theatre	musical
+musique cadienne	cajun
+musique concrète	electroacoustic
+musique concrète instrumentale	modern classical
+musok eumak	muak
 muzika mizrahit
 muzika yehudit mekorit
-muzikat dika'on
+muzikat dika'on	muzika mizrahit
 muziki wa dansi
-muzyka chodnikowa
-muzyka podwórkowa
-muñeira
-muğam
-mákina
-mélodie
+muzyka chodnikowa	disco polo
+muzyka podwórkowa	disco polo
+muñeira	muiñeira
+muğam	mugham
+mákina	makina
+mélodie	art song
 méringue
-métis fiddle
+métis fiddle	métis fiddling
 métis fiddling
-música andalusí
-música cebolla
-música criolla
-música de intervenção
-música de moros y cristianos
-música festera
+música andalusí	andalusian classical
+música cebolla	canción melódica
+música criolla	folk
+música de intervenção	singer-songwriter
+música de moros y cristianos	música festera
+música festera	march
 música llanera
-música popular brasileira
+música popular brasileira	mpb
 música típica chilena
 mūsīqā lubnāniyya
 nagara naam
-nagauta
-nanguan
-narcocorrido
-narodno zabavna glasba
+nagauta	japanese classical
+nanguan	chinese classical
+narcocorrido	corrido
+narodno zabavna glasba	narodnozabavna glasba
 narodnozabavna glasba
-nasheed
-nashville sound
-native american new age
-nature recordings
-nature sounds
-natya sangeet
-ndw
-neapolitan song
-nederbeat
-nederpop
-neo city pop
-neo grime
-neo kyma
-neo rave
-neo soul
-neo trance
-neo-acoustic
-neo-bop
-neo-city pop
-neo-classical dark wave
-neo-classical darkwave
-neo-classical metal
-neo-grime
-neo-medieval folk
-neo-prog
-neo-progressive rock
-neo-psych
-neo-psychedelia
-neo-rockabilly
-neo-soul
-neo-trad
-neo-traditional country
-neo-traditionalist country
-neo-trance
-neoclassical
-neoclassical dark wave
-neoclassical darkwave
-neoclassical metal
-neoclassical new age
-neoclassicism
-neocrust
-neofolk
-neofolklore
-neogrime
-neomedieval folk
-neon pop
-neon pop punk
-neon pop-punk
-neoperreo
-neoprog
-neoprogressive rock
-neopsychedelia
-neorockabilly
-neoromanticism
-neosoul
-neotraditional country
-neotraditionalist country
-neotrance
-nepali lok geet
-nerd rock
-nerdcore
-nerdcore hip hop
-nerdcore hip-hop
-nerdcore hiphop
-nerdcore techno
-neue deutsche härte
-neue deutsche todeskunst
-neue deutsche welle
-neurofunk
-neurohop
+nasheed	islamic religious music
+nashville sound	country
+native american new age	new age
+nature recordings	nature sounds
+nature sounds	field recording
+natya sangeet	hindustani classical
+ndw	neue deutsche welle
+neapolitan song	canzone napoletana
+nederbeat	beat music
+nederpop	pop
+neo city pop	neo-city pop
+neo grime	neo-grime
+neo kyma	éntekhno
+neo rave	edm
+neo soul	soul
+neo trance	neo-trance
+neo-acoustic	pop
+neo-bop	jazz
+neo-city pop	city pop
+neo-classical dark wave	neoclassical dark wave
+neo-classical darkwave	neoclassical dark wave
+neo-classical metal	neoclassical metal
+neo-grime	wave
+neo-medieval folk	folk
+neo-prog	neo-progressive rock
+neo-progressive rock	progressive rock
+neo-psych	neo-psychedelia
+neo-psychedelia	psychedelic
+neo-rockabilly	rock
+neo-soul	neo soul
+neo-trad	néo-trad
+neo-traditional country	contemporary country
+neo-traditionalist country	neo-traditional country
+neo-trance	minimal techno
+neoclassical	neoclassicism
+neoclassical dark wave	dark wave
+neoclassical darkwave	neoclassical dark wave
+neoclassical metal	metal
+neoclassical new age	new age
+neoclassicism	western classical
+neocrust	crust punk
+neofolk	contemporary folk
+neofolklore	contemporary folk
+neogrime	neo-grime
+neomedieval folk	neo-medieval folk
+neon pop	neon pop punk
+neon pop punk	pop punk
+neon pop-punk	neon pop punk
+neoperreo	reggaeton
+neoprog	neo-progressive rock
+neoprogressive rock	neo-progressive rock
+neopsychedelia	neo-psychedelia
+neorockabilly	neo-rockabilly
+neoromanticism	modern classical
+neosoul	neo soul
+neotraditional country	neo-traditional country
+neotraditionalist country	neo-traditional country
+neotrance	neo-trance
+nepali lok geet	folk
+nerd rock	geek rock
+nerdcore	hip hop
+nerdcore hip hop	nerdcore
+nerdcore hip-hop	nerdcore
+nerdcore hiphop	nerdcore
+nerdcore techno	edm
+neue deutsche härte	alternative metal
+neue deutsche todeskunst	dark wave
+neue deutsche welle	new wave
+neurofunk	drum and bass
+neurohop	glitch hop edm
 new age
-new beat
-new complexity
-new flamenco
-new jack
-new jack swing
-new jazz
-new jersey sound
-new mexico music
-new orleans blues
-new orleans bounce
-new orleans r&b
-new orleans r'n'b
-new orleans rhythm and blues
-new rave
-new romantic
-new wave
-new york drill
-new-wave
-newgrass
-newstyle hardcore
-newwave
+new beat	ebm
+new complexity	modern classical
+new flamenco	nuevo flamenco
+new jack	new jack swing
+new jack swing	contemporary r&b
+new jazz	trap
+new jersey sound	jersey sound
+new mexico music	folk
+new orleans blues	blues
+new orleans bounce	bounce
+new orleans r&b	r&b
+new orleans r'n'b	new orleans r&b
+new orleans rhythm and blues	new orleans r&b
+new rave	alternative dance
+new romantic	new wave
+new wave	rock
+new york drill	drill
+new-wave	new wave
+newgrass	progressive bluegrass
+newstyle hardcore	nu style gabber
+newwave	new wave
 ngoma
-ngâm thơ
+ngâm thơ	poetry
 nhạc tiền chiến
 nhạc vàng
 nhạc đỏ
-night full-on
-night psytrance
-nightcore
-nightpsy
+night full-on	full-on
+night psytrance	night full-on
+nightcore	electronic
+nightpsy	night full-on
 nigun
-nintendocore
-nitzhonot
+nintendocore	post-hardcore
+nitzhonot	goa trance
 njuup
-no melody trap
-no wave
-no-wave
-nocturne
-noh
-noiadance
-noir jazz
-noise
-noise pop
-noise rock
-noise-pop
-noise-rock
-noisecore
-noisegrind
+no melody trap	trap
+no wave	experimental rock
+no-wave	no wave
+nocturne	western classical
+noh	japanese classical
+noiadance	dutch house | funk brasileiro
+noir jazz	dark jazz
+noise	experimental
+noise pop	indie rock
+noise rock	rock
+noise-pop	noise pop
+noise-rock	noise rock
+noisecore	hardcore punk
+noisegrind	grindcore
 non-music
-nortec
-nortena
-norteno
-norteña
-norteño
-norteño banda
-norteño-banda
-northern soul
-nouveau zydeco
-nova canco
-nova cançó
-novelty piano
-novo dub
-nowave
-nu breaks
-nu disco
-nu jazz
-nu metal
-nu skool breaks
-nu soul
-nu style gabber
-nu trance
-nu wave
-nu-disco
-nu-jazz
-nu-metal
-nu-skool breaks
-nu-soul
-nu-wave
-nudisco
-nueva cancion
-nueva canción
-nueva canción chilena
-nueva canción española
-nueva cumbia chilena
-nueva trova
-nuevo cancionero
-nuevo flamenco
-nuevo tango
-nujazz
-numetal
-nuskool breaks
-nusoul
-nustyle
-nuwave
-nwobhm
-nyu myujikku
-nyū myūjikku
-néo kýma
-néo-trad
-nóta
+nortec	edm
+nortena	norteño
+norteno	norteño
+norteña	norteño
+norteño	regional mexicano
+norteño banda	norteño
+norteño-banda	norteño banda
+northern soul	soul
+nouveau zydeco	zydeco
+nova canco	nova cançó
+nova cançó	singer-songwriter
+novelty piano	ragtime
+novo dub	dub
+nowave	no wave
+nu breaks	nu skool breaks
+nu disco	electronic
+nu jazz	electronic
+nu metal	alternative metal
+nu skool breaks	breakbeat
+nu soul	neo soul
+nu style gabber	gabber
+nu trance	neo-trance
+nu wave	new wave
+nu-disco	nu disco
+nu-jazz	nu jazz
+nu-metal	nu metal
+nu-skool breaks	nu skool breaks
+nu-soul	neo soul
+nu-wave	new wave
+nudisco	nu disco
+nueva cancion	nueva canción
+nueva canción	singer-songwriter
+nueva canción chilena	nueva canción
+nueva canción española	nueva canción
+nueva cumbia chilena	cumbia
+nueva trova	trova
+nuevo cancionero	nueva canción
+nuevo flamenco	flamenco
+nuevo tango	tango
+nujazz	nu jazz
+numetal	nu metal
+nuskool breaks	nu skool breaks
+nusoul	neo soul
+nustyle	hardstyle
+nuwave	new wave
+nwobhm	heavy metal
+nyu myujikku	nyū myūjikku
+nyū myūjikku	pop
+néo kýma	neo kyma
+néo-trad	folk
+nóta	hungarian folk
 oberek
-oberkrainer
-occult rock
-odissi classical
+oberkrainer	narodnozabavna glasba
+occult rock	rock
+odissi classical	indian classical
 ogene music
-oi
-oi!
-old roman chant
-old school death metal
-old school hip hop
-old school hip-hop
-old school hiphop
-old school rap
-old-school hip-hop
-old-school hiphop
-old-school rap
-old-time
-old-time music
-oldschool hip-hop
-oldschool hiphop
+oi	punk rock
+oi!	oi
+old roman chant	plainchant
+old school death metal	death metal
+old school hip hop	hip hop
+old school hip-hop	old school hip hop
+old school hiphop	old school hip hop
+old school rap	old school hip hop
+old-school hip-hop	old school hip hop
+old-school hiphop	old school hip hop
+old-school rap	old school hip hop
+old-time	folk
+old-time music	old-time
+oldschool hip-hop	old school hip hop
+oldschool hiphop	old school hip hop
 omutibo
 onda nueva
-ondo
+ondo	ondō
 ondō
-onkyo
-onkyokei
-opera
-opera buffa
-opera semiseria
-opera seria
-opera-ballet
-operatic pop
-operetta
-opm
-opéra comique
-opéra-comique
-oratorio
+onkyo	reductionism
+onkyokei	onkyo
+opera	western classical
+opera buffa	opera
+opera semiseria	opera
+opera seria	opera
+opera-ballet	ballet | opera
+operatic pop	classical crossover
+operetta	opera
+opm	pop
+opéra comique	opera
+opéra-comique	opéra comique
+oratorio	western classical
 orchestral
-orchestral jazz
-orchestral song
-organic house
-ori deck
-oriental ballad
-ork-pop
+orchestral jazz	jazz
+orchestral song	art song
+organic house	house
+ori deck	edm
+oriental ballad	korean ballad
+ork-pop	chamber pop
 orkes gambus
-orthodox pop
-osare kei
-oshare kei
-otea
-ottoman classical
-outlaw country
-outrun
-outsider house
-ouverture
-overture
-p-funk
+orthodox pop	pop
+osare kei	visual kei
+oshare kei	osare kei
+otea	ʻōteʻa
+ottoman classical	turkish classical
+outlaw country	progressive country
+outrun	synthwave
+outsider house	house
+ouverture	overture
+overture	western classical
+p-funk	funk
 pachanga
-pacific reggae
-pagan black metal
-pagan folk
+pacific reggae	reggae
+pagan black metal	black metal
+pagan folk	folk
 paghjella
-pagodao
-pagode
-pagode baiano
-pagode romantico
-pagode romântico
-pagodão
-paisley underground
+pagodao	pagodão
+pagode	samba
+pagode baiano	pagodão
+pagode romantico	pagode romântico
+pagode romântico	pagode
+pagodão	samba
+paisley underground	neo-psychedelia
 pala
-palingsound
+palingsound	pop
 palm-wine
 palo de mayo
 pandilla
 pansori
-paramaribop
+paramaribop	jazz
 parang
 parlour music
-partido alto
-partyschlager
+partido alto	samba
+partyschlager	schlager
 pasillo
-paso doble
+paso doble	pasodoble
 pasodoble
-passion setting
+passion setting	western classical
 payada
-pc music
-peak time techno
-peak-time techno
-peking opera
-pep band
-persian classical
-persian pop
-peruvian polka
-philadelphia soul
-philly club
-philly club rap
-philly drill
-philly soul
-phleng phuea chiwit
-phonk
-phonk house
-piano blues
-piano rock
-pibroch
-picopop
-piedmont blues
-pigfuck
+pc music	bubblegum bass
+peak time techno	techno
+peak-time techno	peak time techno
+peking opera	beijing opera
+pep band	marching band
+persian classical	classical
+persian pop	pop
+peruvian polka	polca criolla
+philadelphia soul	philly soul
+philly club	edm
+philly club rap	hip hop
+philly drill	drill
+philly soul	soul
+phleng phuea chiwit	folk rock
+phonk	hip hop
+phonk house	house
+piano blues	blues
+piano rock	rock
+pibroch	pìobaireachd
+picopop	shibuya-kei
+piedmont blues	country blues
+pigfuck	noise rock
 pilón
 pimba
-pinpeat
-piobaireachd
+pinpeat	southeast asian classical
+piobaireachd	pìobaireachd
 piosenka aktorska
 pipe band music
-piphat
+piphat	thai classical
 pirekua
-piseiro
+piseiro	forró eletrônico
 piyyut
-pizzica
-pièce de caractère
-plainchant
-plainsong
+pizzica	tarantella
+pièce de caractère	character piece
+plainchant	church music | medieval
+plainsong	plainchant
 plena
-plugg
-plugg&b
-pluggnb
-plunderphonics
+plugg	trap
+plugg&b	pluggnb
+pluggnb	plugg
+plunderphonics	experimental
 poetry
-pointillism
-polca criolla
+pointillism	integral serialism
+polca criolla	música criolla
 polifonia occitana
-political hip hop
-political hip-hop
-political hiphop
-political rap
+political hip hop	hip hop
+political hip-hop	political hip hop
+political hiphop	political hip hop
+political rap	political hip hop
 polka
-polka criolla
+polka criolla	polca criolla
 polka paraguaya
 polonaise
-pon-chak disco
+pon-chak disco	trot
 pop
-pop country
-pop ghazal
-pop hip hop
-pop hip-hop
-pop hiphop
-pop jazz
-pop kreatif
-pop latino
-pop metal
-pop minang
-pop music
-pop punk
-pop rap
-pop raï
-pop reggae
-pop rock
-pop screamo
-pop soul
-pop sunda
-pop yeh-yeh
-pop-emo
-pop-jazz
-pop-metal
-pop-punk
-pop-rap
-pop-reggae
-pop-rock
-pop-soul
-pop/rock
-porn groove
-pornogrind
+pop country	country pop
+pop ghazal	pop
+pop hip hop	pop rap
+pop hip-hop	pop rap
+pop hiphop	pop rap
+pop jazz	jazz pop
+pop kreatif	pop
+pop latino	latin pop
+pop metal	metal
+pop minang	pop
+pop music	pop
+pop punk	punk rock
+pop rap	hip hop
+pop raï	raï
+pop reggae	reggae-pop
+pop rock	pop | rock
+pop screamo	post-hardcore
+pop soul	pop | soul
+pop sunda	sundanese pop
+pop yeh-yeh	rock
+pop-emo	emo pop
+pop-jazz	jazz pop
+pop-metal	pop metal
+pop-punk	pop punk
+pop-rap	pop rap
+pop-reggae	reggae-pop
+pop-rock	pop rock
+pop-soul	pop soul
+pop/rock	pop rock
+porn groove	funk
+pornogrind	goregrind
 porro
-post bop
-post classical
-post grunge
-post hardcore
-post industrial
-post metal
-post minimalism
-post punk
-post rock
-post-bop
-post-britpop
-post-classical
-post-club
-post-disco
-post-dubstep
-post-grunge
-post-hardcore
-post-industrial
-post-metal
-post-minimalism
-post-punk
-post-punk revival
-post-rock
-postbop
-postclassical
-postgrunge
-posthardcore
-postindustrial
-postmetal
-postminimalism
-postpunk
-postrock
+post bop	post-bop
+post classical	post-classical
+post grunge	post-grunge
+post hardcore	post-hardcore
+post industrial	post-industrial
+post metal	post-metal
+post minimalism	post-minimalism
+post punk	post-punk
+post rock	post-rock
+post-bop	jazz
+post-britpop	alternative rock
+post-classical	contemporary classical
+post-club	deconstructed club
+post-disco	boogie
+post-dubstep	edm
+post-grunge	alternative rock
+post-hardcore	punk
+post-industrial	industrial
+post-metal	metal
+post-minimalism	modern classical
+post-punk	rock
+post-punk revival	post-punk
+post-rock	rock
+postbop	post-bop
+postclassical	post-classical
+postgrunge	post-grunge
+posthardcore	post-hardcore
+postindustrial	post-industrial
+postmetal	post-metal
+postminimalism	post-minimalism
+postpunk	post-punk
+postrock	post-rock
 powada
-power electronics
-power metal
-power noise
-power pop
-power soca
-power violence
-powerpop
-powerstomp
-powerviolence
-praise & worship
-praise and worship
-praise break
-prank calls
-prelude
-process music
+power electronics	noise
+power metal	metal
+power noise	post-industrial
+power pop	pop rock
+power soca	soca
+power violence	powerviolence
+powerpop	power pop
+powerstomp	hardcore techno
+powerviolence	hardcore punk
+praise & worship	contemporary christian
+praise and worship	praise & worship
+praise break	gospel
+prank calls	comedy
+prelude	western classical
+process music	modern classical
 production music
-prog folk
-prog house
-prog metal
-prog pop
-prog rock
-prog-folk
-prog-house
-prog-metal
-prog-pop
-prog-rock
-prog-soul
-progpsy
+prog folk	progressive folk
+prog house	progressive house
+prog metal	progressive metal
+prog pop	progressive pop
+prog rock	progressive rock
+prog-folk	progressive folk
+prog-house	progressive house
+prog-metal	progressive metal
+prog-pop	progressive pop
+prog-rock	progressive rock
+prog-soul	progressive soul
+progpsy	progressive psytrance
 progressive
-progressive bluegrass
-progressive breaks
-progressive country
-progressive electronic
-progressive folk
-progressive house
-progressive metal
-progressive metalcore
-progressive music
-progressive pop
-progressive post-hardcore
-progressive psytrance
-progressive rock
-progressive soul
-progressive trance
-progrock
-proibidão
-proto punk
-proto-punk
-protopunk
-psichedelia occulta italiana
-psybient
-psybreaks
-psych ambient
-psych folk
-psych pop
-psych rock
-psych-ambient
-psych-folk
-psych-pop
-psych-rock
-psychedelia
+progressive bluegrass	bluegrass
+progressive breaks	breakbeat
+progressive country	country
+progressive electronic	electronic
+progressive folk	contemporary folk
+progressive house	house
+progressive metal	metal
+progressive metalcore	metalcore
+progressive music	progressive
+progressive pop	pop
+progressive post-hardcore	post-hardcore
+progressive psytrance	psytrance
+progressive rock	rock
+progressive soul	soul
+progressive trance	trance
+progrock	progressive rock
+proibidão	funk proibidão
+proto punk	proto-punk
+proto-punk	rock
+protopunk	proto-punk
+psichedelia occulta italiana	neo-psychedelia
+psybient	electronic
+psybreaks	breakbeat
+psych ambient	psybient
+psych folk	psychedelic folk
+psych pop	psychedelic pop
+psych rock	psychedelic rock
+psych-ambient	psybient
+psych-folk	psychedelic folk
+psych-pop	psychedelic pop
+psych-rock	psychedelic rock
+psychedelia	psychedelic
 psychedelic
-psychedelic ambient
-psychedelic folk
-psychedelic music
-psychedelic pop
-psychedelic rock
-psychedelic soul
-psychedelic trance
-psychill
-psychobilly
-psychploitation
-psycore
-psydub
-psygressive
-psyprog
-psystyle
-psytrance
-pub rock
+psychedelic ambient	psybient
+psychedelic folk	contemporary folk
+psychedelic music	psychedelic
+psychedelic pop	pop
+psychedelic rock	rock
+psychedelic soul	soul
+psychedelic trance	psytrance
+psychill	psybient
+psychobilly	punk rock | rockabilly
+psychploitation	psychedelic
+psycore	dark psytrance
+psydub	psybient
+psygressive	progressive psytrance
+psyprog	progressive psytrance
+psystyle	hardstyle
+psytrance	trance
+pub rock	rock
 puirt à beul
-pumpcore
-punctualism
+pumpcore	modern hardtek
+punctualism	integral serialism
 pungmul
 punk
-punk blues
-punk poetry
-punk pop
-punk rap
-punk rock
-punk-pop
-punk-rock
+punk blues	rock
+punk poetry	poetry
+punk pop	pop punk
+punk rap	hip hop
+punk rock	punk
+punk-pop	pop punk
+punk-rock	punk rock
 punta
 punto
-purple sound
+purple sound	dubstep
 puxa
-pyrenean polyphonic singing
-pásztordal
-pìobaireachd
-q-pop
+pyrenean polyphonic singing	polifonia occitana
+pásztordal	hungarian folk
+pìobaireachd	classical
+q-pop	pop
 qaraami
 qasidah modern
 qawwali
 quan họ
-queercore
-quelbe
-quiet storm
+queercore	punk rock
+quelbe	fungi
+quiet storm	r&b
 quyi
 r&b
-r'n'b
-rabbit song
+r'n'b	r&b
+rabbit song	folk
 rabiz
-radio drama
-radio play
-radio theatre
-rag time
-rag-time
-raga rock
-rage
-ragga
-ragga hip hop
-ragga hip-hop
-ragga hiphop
-ragga jungle
-raggacore
-raggamuffin
-raggatek
+radio drama	audio drama
+radio play	audio drama
+radio theatre	audio drama
+rag time	ragtime
+rag-time	ragtime
+raga rock	psychedelic rock
+rage	trap
+ragga	dancehall
+ragga hip hop	ragga hip-hop
+ragga hip-hop	hip hop | ragga
+ragga hiphop	ragga hip-hop
+ragga jungle	jungle
+raggacore	breakcore
+raggamuffin	ragga
+raggatek	modern hardtek
 ragtime
-ragtime song
-rai
-rain sounds
-ranchera
-rap
-rap conciencia
-rap house
-rap metal
-rap rock
-rap-metal
-rap-rock
-rapcore
-rapso
+ragtime song	ragtime
+rai	raï
+rain sounds	nature sounds
+ranchera	regional mexicano
+rap	hip hop
+rap conciencia	conscious hip hop
+rap house	hip house
+rap metal	alternative metal
+rap rock	hip hop | rock
+rap-metal	rap metal
+rap-rock	rap rock
+rapcore	hardcore punk | hip hop
+rapso	hip hop | soca
 raqs baladi
 rara
-rare phonk
+rare phonk	phonk
 rasin
 rasqueado cuiabano
-rasteirinha
-ratchet music
-rautalanka
-rave
-rave music
-raw punk
-rawphoric
-rawstyle
+rasteirinha	funk brasileiro
+ratchet music	hip hop
+rautalanka	rock
+rave	edm
+rave music	rave
+raw punk	d-beat
+rawphoric	rawstyle
+rawstyle	hardstyle
 raï
-rebetika
+rebetika	rebetiko
 rebetiko
-red dirt
-red disco
+red dirt	country
+red disco	electro-disco
 red song
-reductionism
-regalia
+reductionism	experimental
+regalia	trap
 reggae
-reggae gospel
-reggae panameño
-reggae pop
-reggae rock
-reggae-pop
+reggae gospel	gospel reggae
+reggae panameño	reggae
+reggae pop	reggae-pop
+reggae rock	rock
+reggae-pop	reggae
 reggaeton
-reggaetón
-regilaul
+reggaetón	reggaeton
+regilaul	runo song
 regional mexicano
-rembetika
-rembetiko
-renaissance
-reparto
-repente
-requiem
-revista
-revue
-rhumba
-rhythm & blues
-rhythm 'n' blues
-rhythm and blues
-rhythm'n'blues
-rhythmic noise
-ricercar
-riddim dubstep
+rembetika	rebetiko
+rembetiko	rebetiko
+renaissance	western classical
+reparto	cubatón
+repente	cantoria
+requiem	mass
+revista	revue
+revue	musical
+rhumba	latin
+rhythm & blues	r&b
+rhythm 'n' blues	r&b
+rhythm and blues	r&b
+rhythm'n'blues	r&b
+rhythmic noise	power noise
+ricercar	western classical
+riddim dubstep	brostep
 rigsar
 ring shout
-riot girl
-riot grrrl
+riot girl	riot grrrl
+riot grrrl	punk rock
 ripsaw
-ritmada
-ritual ambient
+ritmada	funk mandelão
+ritual ambient	dark ambient
 rizitika
-rkt
-rnb
+rkt	reggaeton
+rnb	r&b
 rock
-rock & roll
-rock 'n roll
-rock 'n' roll
-rock acoustique
-rock and roll
-rock andaluz
-rock andino
-rock jiwang
-rock kapak
-rock music
-rock musical
-rock opera
-rock rural
-rock urbano
-rock urbano mexicano
-rock'n'roll
-rockaballad
-rockabilly
+rock & roll	rock and roll
+rock 'n roll	rock and roll
+rock 'n' roll	rock and roll
+rock acoustique	acoustic rock
+rock and roll	rock
+rock andaluz	rock
+rock andino	rock
+rock jiwang	rock kapak
+rock kapak	hard rock
+rock music	rock
+rock musical	musical
+rock opera	rock
+rock rural	folk rock
+rock urbano	rock
+rock urbano mexicano	rock
+rock'n'roll	rock and roll
+rockaballad	rock and roll
+rockabilly	rock and roll
 rocksteady
-rom kbach
-romanian popcorn
-romantic classical
-romantic flow
-romantische oper
-rominimal
-roots reggae
-roots rock
+rom kbach	pop
+romanian popcorn	dance-pop
+romantic classical	western classical
+romantic flow	reggaeton
+romantische oper	opera
+rominimal	tech house
+roots reggae	reggae
+roots rock	rock
 rumba
 rumba catalana
-rumba congolaise
+rumba congolaise	congolese rumba
 rumba cubana
-rumba flamenca
+rumba flamenca	flamenco
 runo song
-russian chanson
-russian orthodox liturgical music
-russian romance
-rustic stomp
-ryukoka
+russian chanson	pop
+russian orthodox liturgical music	church music
+russian romance	art song
+rustic stomp	folk punk
+ryukoka	ryūkōka
 ryūkōka
 rōkyoku
 sa'idi
 sacred harp
-sacred steel
+sacred steel	gospel
 saeta
 salegy
 salsa
-salsa choke
-salsa dura
-salsa romantica
-salsa romántica
-saluang klasik
+salsa choke	salsa
+salsa dura	salsa
+salsa romantica	salsa romántica
+salsa romántica	salsa
+saluang klasik	southeast asian classical
 samba
-samba de breque
-samba de gafieira
-samba de roda
-samba de terreiro
-samba rap
-samba reggae
-samba rock
-samba soul
-samba-cancao
-samba-canção
-samba-choro
-samba-enredo
-samba-exaltacao
-samba-exaltação
-samba-jazz
-samba-joia
-samba-reggae
-samba-rock
-sambalanço
-sambass
-sample drill
-sampledelia
+samba de breque	samba
+samba de gafieira	samba
+samba de roda	samba
+samba de terreiro	samba
+samba rap	hip hop
+samba reggae	samba-reggae
+samba rock	samba-rock
+samba soul	samba-rock
+samba-cancao	samba-canção
+samba-canção	samba
+samba-choro	choro | samba
+samba-enredo	samba
+samba-exaltacao	samba-exaltação
+samba-exaltação	samba
+samba-jazz	jazz | samba
+samba-joia	samba
+samba-reggae	partido alto | reggae
+samba-rock	samba
+sambalanço	samba
+sambass	liquid funk
+sample drill	new york drill
+sampledelia	electronic
 samri
-sana'ani song
+sana'ani song	song of sana’a
 sanjo
 sanjuanito
 santé engagé
 sarala gee
 sardana
-sarum chant
-sasscore
-sawt
+sarum chant	gregorian chant
+sasscore	hardcore punk
+sawt	islamic modal music
 saya afroboliviana
-scam rap
-schlager
-schottische
-schranz
-scottish country dance music
-scouse house
-screamo
-screwed and chopped
-scrumpy and western
-sea shanty
-sean-nós
-seapunk
-seggae
-seguidilla
-seishun punk
+scam rap	gangsta rap
+schlager	pop
+schottische	polka
+schranz	techno
+scottish country dance music	folk
+scouse house	donk
+screamo	post-hardcore
+screwed and chopped	chopped and screwed
+scrumpy and western	folk
+sea shanty	work song
+sean-nós	irish folk
+seapunk	electronic
+seggae	reggae | séga
+seguidilla	folk
+seishun punk	pop punk
 semba
-semi-trot
-serenade
+semi-trot	trot
+serenade	western classical
 seresta
-serial music
-serialism
-sermon
+serial music	serialism
+serialism	modern classical
+sermon	speech
 sertanejo
-sertanejo de raiz
-sertanejo raiz
-sertanejo romantico
-sertanejo romântico
-sertanejo universitario
-sertanejo universitário
-seto leelo
-setu leelo
-sevdalinka
-sevillanas
-sexy drill
+sertanejo de raiz	sertanejo raiz
+sertanejo raiz	sertanejo
+sertanejo romantico	sertanejo romântico
+sertanejo romântico	sertanejo
+sertanejo universitario	sertanejo universitário
+sertanejo universitário	sertanejo
+seto leelo	runo song
+setu leelo	seto leelo
+sevdalinka	folk
+sevillanas	folk
+sexy drill	new york drill
 shaabi
-shabad kirtan
-shan'ge
-shangaan electro
+shabad kirtan	kirtan
+shan'ge	work song
+shangaan electro	edm
 shanto
-shaoxing opera
-shashmaqam
-shatta
-shibuya-kei
+shaoxing opera	yue opera
+shashmaqam	classical
+shatta	dancehall
+shibuya-kei	pop
 shidaiqu
 shima-uta
-shimauta
-shinawi
+shimauta	shima-uta
+shinawi	sinawi
 shinkyoku
-shitgaze
-shoegaze
-shomyo
-shoor
-shōmyō
-sichuan opera
-sierreno
-sierreña
-sierreño
+shitgaze	slacker rock
+shoegaze	alternative rock
+shomyo	shōmyō
+shoor	maddahi
+shōmyō	japanese classical
+sichuan opera	chinese opera
+sierreno	sierreño
+sierreña	sierreño
+sierreño	norteño
 sigidrigi
-sigilkore
-signalwave
+sigilkore	trap
+signalwave	broken transmission
 sikuri
 sinawi
-sinfonia concertante
-singeli
+sinfonia concertante	western classical
+singeli	edm
 singer-songwriter
-singer/songwriter
-singspiel
+singer/songwriter	singer-songwriter
+singspiel	opera
 siren jam
-sissy bounce
-sitarsploitation
+sissy bounce	bounce
+sitarsploitation	exotica
 sizhu music
 ska
-ska punk
-skacore
-skate punk
-skatepunk
-sketch comedy
-skiffle
-skiladika
-skiladiko
-skinhead reggae
-skizzo
-skramz
-skullstep
-skweee
-skyladika
-skyladiko
+ska punk	punk rock | ska
+skacore	ska punk
+skate punk	punk rock
+skatepunk	skate punk
+sketch comedy	comedy
+skiffle	folk
+skiladika	skiladiko
+skiladiko	laiko
+skinhead reggae	reggae
+skizzo	new beat
+skramz	screamo
+skullstep	darkstep
+skweee	electro
+skyladika	skiladiko
+skyladiko	skiladiko
 slack-key guitar
-slacker rock
-slam death metal
-slam poetry
-slamming brutal death
-slamming brutal death metal
-slamming death metal
-slap house
-sleaze rock
-slimepunk
-slovenian-style polka
-slow waltz
-slowcore
+slacker rock	indie rock
+slam death metal	brutal death metal
+slam poetry	poetry
+slamming brutal death	slam death metal
+slamming brutal death metal	slam death metal
+slamming death metal	slam death metal
+slap house	house
+sleaze rock	glam metal
+slimepunk	edm
+slovenian-style polka	cleveland-style polka
+slow waltz	waltz
+slowcore	indie rock
 slowed & reverb
-slowed + reverb
-slowed and reverb
-sludge
-sludge metal
-slushwave
-smooth jazz
-smooth soul
-snap
+slowed + reverb	slowed & reverb
+slowed and reverb	slowed & reverb
+sludge	sludge metal
+sludge metal	metal
+slushwave	vaporwave
+smooth jazz	jazz
+smooth soul	soul
+snap	hip hop
 soca
-soccer chant
-soft rock
-soft visual
-sokyoku
-son calentano
+soccer chant	football chant
+soft rock	rock
+soft visual	visual kei
+sokyoku	sōkyoku
+son calentano	regional mexicano
 son cubano
 son de pascua
-son huasteco
-son istmeño
-son jarocho
-son montuno
+son huasteco	regional mexicano
+son istmeño	regional mexicano
+son jarocho	regional mexicano
+son montuno	son cubano
 son nica
-sonata
+sonata	western classical
 song of sana’a
 songo
-sonido donosti
-sonorism
-sophisti-pop
+sonido donosti	donosti sound
+sonorism	modern classical
+sophisti-pop	pop
 soukous
 soul
-soul blues
-soul jazz
-sound art
-sound collage
+soul blues	blues
+soul jazz	jazz
+sound art	experimental
+sound collage	experimental
 sound effects
-sound poetry
-south asian classical
-southeast asian classical
-southern gospel
-southern hip hop
-southern metal
-southern rock
-southern soul
-sovietwave
-space age pop
-space ambient
-space disco
-space rock
-space rock revival
-spacesynth
-spamwave
-spectral music
-spectralism
-speech
-speed garage
-speed house
-speed metal
-speedcore
-spiritual art song
-spiritual jazz
+sound poetry	poetry
+south asian classical	indian classical
+southeast asian classical	classical
+southern gospel	gospel
+southern hip hop	hip hop
+southern metal	metal
+southern rock	rock
+southern soul	soul
+sovietwave	synthwave
+space age pop	easy listening
+space ambient	ambient
+space disco	electro-disco
+space rock	psychedelic rock
+space rock revival	neo-psychedelia | space rock
+spacesynth	edm
+spamwave	sound collage
+spectral music	spectralism
+spectralism	modern classical
+speech	spoken word
+speed garage	uk garage
+speed house	house
+speed metal	heavy metal
+speedcore	hardcore techno
+spiritual art song	art song | concert spiritual
+spiritual jazz	jazz
 spirituals
-splittercore
+splittercore	speedcore
 spoken word
-spouge
-staifi
-stand up
-stand up comedy
-stand-up
-stand-up comedy
-standup
-standup comedy
+spouge	calypso | ska
+staifi	staïfi
+stand up	standup comedy
+stand up comedy	standup comedy
+stand-up	standup comedy
+stand-up comedy	standup comedy
+standup	standup comedy
+standup comedy	comedy
 staïfi
 steampunk
 steel band
-stenchcore
-sticheron
-stochastic music
-stock music
-stomp and holler
-stoner metal
-stoner rap
-stoner rock
-stornello
+stenchcore	crust punk
+sticheron	byzantine chant
+stochastic music	modern classical
+stock music	production music
+stomp and holler	contemporary folk
+stoner metal	metal
+stoner rap	hip hop
+stoner rock	hard rock
+stornello	folk
 stotra
-street punk
-streetpunk
-stride
-string quartet
-stutter house
-sufi rock
-sufiana kalam
-sundanese pop
+street punk	hardcore punk
+streetpunk	street punk
+stride	jazz
+string quartet	western classical
+stutter house	house
+sufi rock	rock
+sufiana kalam	classical
+sundanese pop	pop
 sungura
-sunshine pop
-suomalainen tango
-suomisaundi
-surf
-surf pop
-surf punk
-surf rock
-sutartinės
-swamp blues
-swamp pop
-swamp rock
-swancore
-sweet jazz
-swing
-swing revival
-swingbeat
-symphonic black metal
-symphonic metal
-symphonic mugham
-symphonic poem
-symphonic prog
-symphonic progressive
-symphonic progressive rock
-symphonic rock
-symphony
-synth funk
-synth pop
-synth punk
-synth-funk
-synth-pop
-synth-punk
-synthcore
-synthfunk
-synthpop
-synthpunk
-synthwave
+sunshine pop	pop
+suomalainen tango	finnish tango
+suomisaundi	psytrance
+surf	rock
+surf pop	vocal surf
+surf punk	punk rock
+surf rock	surf
+sutartinės	folk
+swamp blues	electric blues
+swamp pop	r&b
+swamp rock	rock
+swancore	progressive post-hardcore
+sweet jazz	jazz
+swing	jazz
+swing revival	swing
+swingbeat	new jack swing
+symphonic black metal	black metal
+symphonic metal	metal
+symphonic mugham	western classical
+symphonic poem	western classical
+symphonic prog	progressive rock
+symphonic progressive	symphonic prog
+symphonic progressive rock	symphonic prog
+symphonic rock	rock
+symphony	western classical
+synth funk	funk
+synth pop	synth-pop
+synth punk	electropunk
+synth-funk	synth funk
+synth-pop	pop
+synth-punk	electropunk
+synthcore	electronicore
+synthfunk	synth funk
+synthpop	synth-pop
+synthpunk	electropunk
+synthwave	electronic
 séga
-séga tambour
-séga tipik
-sōkyoku
-t-pop
+séga tambour	traditional séga
+séga tipik	traditional séga
+sōkyoku	japanese classical
+t-pop	pop
 taarab
-taiko
-taizé chant
-tajaraste
+taiko	kumi-daiko
+taizé chant	church music
+tajaraste	folk
 takamba
-talempong
-talempong goyang
-talking blues
-tallava
+talempong	southeast asian classical
+talempong goyang	pop minang
+talking blues	folk
+tallava	folk pop
 tamborera
 tamborito
-tamborzão
-tammurriata
+tamborzão	funk brasileiro
+tammurriata	tarantella
 tango
-tango electrónico
-tango nuevo
+tango electrónico	electrotango
+tango nuevo	nuevo tango
 tanjidor
 taoist ritual music
-tape music
-tappa
+tape music	experimental
+tappa	hindustani classical
 taquirari
-tarana
-tarantella
+tarana	hindustani classical
+tarantella	folk
 tarawangsa
-tarraxinha
-tartan techno
+tarraxinha	kizomba
+tartan techno	bouncy techno
 tassa
 tassu
-tavernwave
-tbm
+tavernwave	bardcore
+tbm	ebm | techno
 tchinkoumé
-tearout
-tearout brostep
-tearout filthstep
-tech house
-tech trance
-technical death metal
-technical thrash metal
-techno
-techno bass
-techno body music
-techno kayō
-technobanda
-technoid
-techstep
-tecno brega
-tecno-rumba
-tecnobanda
-tecnobrega
-tecnocumbia
-tecnofunk
-tecnomerengue
-tecnorumba
-teen pop
-tejano
-tembang cianjuran
-tembang sunda
-terror ebm
-terror plugg
-terrorcore
-tex-mex
-texas blues
-texas country
-text-ljud-komposition
-text-sound composition
-thai classical
-thall
-theme and variations
-third stream
-third wave ska
-thrash
-thrash metal
-thrashcore
-thumri
-tibetan buddhist chant
+tearout	dubstep
+tearout brostep	brostep
+tearout filthstep	tearout brostep
+tech house	house
+tech trance	trance
+technical death metal	death metal
+technical thrash metal	thrash metal
+techno	edm
+techno bass	miami bass
+techno body music	tbm
+techno kayō	kayōkyoku
+technobanda	banda sinaloense
+technoid	drum and bass
+techstep	drum and bass
+tecno brega	tecnobrega
+tecno-rumba	tecnorumba
+tecnobanda	technobanda
+tecnobrega	brega
+tecnocumbia	cumbia
+tecnofunk	funk brasileiro | tecnobrega
+tecnomerengue	merengue
+tecnorumba	dance-pop
+teen pop	pop
+tejano	regional mexicano
+tembang cianjuran	southeast asian classical
+tembang sunda	tembang cianjuran
+terror ebm	aggrotech
+terror plugg	plugg
+terrorcore	hardcore techno
+tex-mex	roots rock
+texas blues	blues
+texas country	country
+text-ljud-komposition	text-sound composition
+text-sound composition	electroacoustic | sound poetry
+thai classical	southeast asian classical
+thall	metalcore
+theme and variations	western classical
+third stream	jazz | western classical
+third wave ska	ska
+thrash	thrash metal
+thrash metal	metal
+thrashcore	hardcore punk
+thumri	hindustani classical
+tibetan buddhist chant	mantra
 tiento
-timba
+timba	salsa
 timbila
-tin pan alley
-tishoumaren
+tin pan alley	traditional pop
+tishoumaren	desert blues
 tivaner inngernerlu
 tizita
 toada de boi
-toasting
-toccata
-tonada asturiana
+toasting	deejay
+toccata	western classical
+tonada asturiana	folk
 tonada potosina
 tonadilla
 tondero
-tone poem
-tontipop
-total serialism
-totalism
-tough guy hardcore
-township bubblegum
+tone poem	symphonic poem
+tontipop	indie pop
+total serialism	integral serialism
+totalism	modern classical
+tough guy hardcore	hardcore punk
+township bubblegum	dance-pop
 township jive
 toypop
-toytown pop
-toytown techno
+toytown pop	pop
+toytown techno	edm
 tradi-moderne congolais
 tradi-moderne ivoirien
-traditional black gospel
-traditional bluegrass
-traditional country
-traditional doom metal
-traditional pop
-traditional séga
-tragédie en musique
+traditional black gospel	gospel
+traditional bluegrass	bluegrass
+traditional country	country
+traditional doom metal	doom metal
+traditional pop	pop
+traditional séga	séga
+tragédie en musique	opera
 trallalero
-tramping music
-trampská hudba
-trance
-trance 2.0
-trance metal
-trancecore
-trancestep
-trap
-trap dancehall
-trap edm
-trap latino
-trap metal
-trap shaabi
-trap soul
-trapfunk
-trapsoul
-tread
-tribal ambient
-tribal guarachero
-tribal house
-trikitixa
-trip hop
-trip-hop
-triphop
-trival
-trop rock
-troparion
-tropical house
-tropical rock
-tropicalia
-tropicalismo
+tramping music	trampská hudba
+trampská hudba	folk
+trance	edm
+trance 2.0	trance
+trance metal	metal
+trancecore	electronicore
+trancestep	drum and bass
+trap	hip hop
+trap dancehall	dancehall
+trap edm	edm
+trap latino	trap
+trap metal	trap
+trap shaabi	trap
+trap soul	contemporary r&b | trap
+trapfunk	funk brasileiro
+trapsoul	trap soul
+tread	trap
+tribal ambient	ambient
+tribal guarachero	edm
+tribal house	house
+trikitixa	folk
+trip hop	downtempo
+trip-hop	trip hop
+triphop	trip hop
+trival	tribal guarachero
+trop rock	tropical rock
+troparion	byzantine chant
+tropical house	house
+tropical rock	pop rock
+tropicalia	tropicália
+tropicalismo	tropicália
 tropicanibalismo
 tropicália
-tropipop
+tropipop	latin pop
 trot
-troubadoric poetry
-troubadour poetry
-troubadour song
+troubadoric poetry	medieval lyric poetry
+troubadour poetry	troubadour song
+troubadour song	medieval lyric poetry
 trova
-trova yucateca
-truck driving country
-truck-driving country
-tsapika
+trova yucateca	regional mexicano
+truck driving country	country
+truck-driving country	truck driving country
+tsapika	tsapiky
 tsapiky
 tsonga disco
 tsugaru-jamisen
 tumba
 tumba francesa
-tumbele
+tumbele	tumbélé
 tumbélé
-turbo-folk
-turkish classical
-turkish folk
-turkish pop
-turntablism
-tuvan throat singing
-twee pop
-twerk
-two step
-two step garage
-two tone
-two-tone
+turbo-folk	folk pop
+turkish classical	islamic modal music
+turkish folk	folk
+turkish pop	pop
+turntablism	hip hop
+tuvan throat singing	central asian throat singing
+twee pop	indie pop
+twerk	trap edm
+two step	2-step
+two step garage	2-step
+two tone	2 tone
+two-tone	2 tone
 twoubadou
 tân cổ giao duyên
 uaajeerneq
-udigrudi
+udigrudi	psychedelic folk
 ufie music
-uk drill
-uk funky
-uk garage
-uk hard house
-uk hardcore
-uk jackin
-uk jackin'
-uk jackin’
-uk street soul
-uk82
-ukg
+uk drill	drill
+uk funky	edm
+uk garage	edm
+uk hard house	hard house
+uk hardcore	happy hardcore
+uk jackin	house
+uk jackin'	uk jackin
+uk jackin’	uk jackin
+uk street soul	contemporary r&b
+uk82	hardcore punk
+ukg	uk garage
 unakesa
-unblack metal
-underground hip hop
-underground hip-hop
-underground hiphop
-underground rap
-unyago
-uplifting trance
+unblack metal	black metal | christian metal
+underground hip hop	hip hop
+underground hip-hop	underground hip hop
+underground hiphop	underground hip hop
+underground rap	underground hip hop
+unyago	ngoma
+uplifting trance	melodic trance
 upopo
-uptempo hardcore
-urban contemporary gospel
-urban cowboy
+uptempo hardcore	hardcore techno
+urban contemporary gospel	gospel
+urban cowboy	country
 urtiin duu
 urumi melam
-us power metal
-uspm
-utopian virtual
-uyghur muqam
+us power metal	heavy metal
+uspm	us power metal
+utopian virtual	vaporwave
+uyghur muqam	islamic modal music
 uzun hava
-v-pop
+v-pop	pop
 vaigat
-valaam chant
+valaam chant	russian orthodox liturgical music
 vallenato
-vals criollo
-vals peruano
-vals venezolano
-valsa brasileira
+vals criollo	música criolla
+vals peruano	vals criollo
+vals venezolano	waltz
+valsa brasileira	waltz
 vanera
-vanerinha
-vanerão
-vaporboogie
-vapornoise
-vaportrap
-vaporwave
-vaudeville
-vaudeville blues
+vanerinha	vanera
+vanerão	vanera
+vaporboogie	future funk
+vapornoise	vaporwave
+vaportrap	vaporwave
+vaporwave	electronic
+vaudeville	musical
+vaudeville blues	blues | vaudeville
 vedic chant
 verbunkos
-verismo
+verismo	opera
 vietnamese bolero
-vietnamese classical
-vietnamese opera
-viking metal
-viking rock
-vikingarock
+vietnamese classical	classical
+vietnamese opera	hát tuồng
+viking metal	metal
+viking rock	punk rock
+vikingarock	viking rock
 villancico
-vinahouse
-visa
-visigothic chant
-visual kei
-vocal house
-vocal jazz
-vocal surf
-vocal trance
-vocalese
-vogue
-volkstümliche musik
+vinahouse	house
+visa	folk
+visigothic chant	mozarabic chant
+visual kei	rock
+vocal house	house
+vocal jazz	jazz
+vocal surf	surf
+vocal trance	trance
+vocalese	vocal jazz
+vogue	ballroom house
+volkstümliche musik	schlager
 vude
-wa euro
+wa euro	j-pop
 waila
 waka
 waltz
 wangga
-war metal
+war metal	black metal
 wassoulou
-waulking song
-wave
-waynu
-wayñu
-weightless
-weihnachtsmusik
-west coast breaks
-west coast hip hop
-west coast hip-hop
-west coast hiphop
-west coast rap
+waulking song	folk
+wave	electronic
+waynu	huayno
+wayñu	huayno
+weightless	grime
+weihnachtsmusik	christmas music
+west coast breaks	breakbeat
+west coast hip hop	hip hop
+west coast hip-hop	west coast hip hop
+west coast hiphop	west coast hip hop
+west coast rap	west coast hip hop
 west coast swing
-western
-western classical
-western classical music
-western country
-western swing
-whale song
+western	country
+western classical	classical
+western classical music	western classical
+western country	western
+western swing	country
+whale song	animal sounds
 whistling
-white metal
-white soul
-white voice
-winter synth
-witch house
-wong shadow
-wonky
-wonky techno
-work song
-world fusion
+white metal	christian metal
+white soul	blue-eyed soul
+white voice	folk
+winter synth	dungeon synth
+witch house	electronic
+wong shadow	pop
+wonky	dubstep | glitch hop
+wonky techno	techno
+work song	folk
+world fusion	folk | jazz
 worldbeat
-wyrd folk
+wyrd folk	psychedelic folk
 xaxado
-xian psych
+xian psych	christian rock
 xote
-xtra raw
-xuc
+xtra raw	rawstyle
+xuc	folk
 xẩm
-yacht rock
-yakousei
-yakshagana
-yangzhou opera
-yanyue
-yaravi
+yacht rock	soft rock
+yakousei	j-rock
+yakshagana	classical
+yangzhou opera	chinese opera
+yanyue	chinese classical
+yaravi	yaraví
 yaraví
-yayue
-ye-ye
-yodel
-yodeling
-ytpmv
+yayue	chinese classical
+ye-ye	yé-yé
+yodel	yodeling
+yodeling	folk
+ytpmv	plunderphonics
 yu-mex
-yue opera
+yue opera	chinese opera
 yukar
-yé-yé
-yéyé
+yé-yé	pop
+yéyé	yé-yé
 zamacueca
 zamba
-zamrock
-zapateo
-zarzuela
-zarzuela barroca
-zarzuela grande
-zeitoper
-zema
-zemirot
-zenonesque
-zess
-zeuhl
-zeybek
-zhongguo feng
+zamrock	psychedelic rock
+zapateo	guaracha edm
+zarzuela	western classical
+zarzuela barroca	zarzuela
+zarzuela grande	género grande
+zeitoper	opera
+zema	church music
+zemirot	piyyut
+zenonesque	progressive psytrance
+zess	dancehall
+zeuhl	avant-prog
+zeybek	turkish folk
+zhongguo feng	c-pop
 ziglibithy
 zikiri
 zinli
-znamenny chant
+znamenny chant	russian orthodox liturgical music
 zoblazo
 zohioliin duu
-zolo
+zolo	rock
 zouglou
 zouk
-zouk love
-zouk-love
+zouk love	zouk
+zouk-love	zouk love
 zydeco
 éntekhno
-étude
+étude	western classical
 özgün müzik
 čalgija
 ʻōteʻa
-έντεχνο
-δημοτικά
-δημοτικό
-λαϊκό
-νέο κύμα
-ρεμπέτικο
-ριζίτικα
-σκυλάδικο
-авторская песня
-богино дуу
-зохиолын дуу
-попфолк
-уртын дуу
-хардбас
-хардбасс
-чалга
-מוזיקה יהודית מקורית
-קלעזמער
-البدوي الوهراني
-الفجيري
-غناء صنعاني
-مألوف
-दोहोरी
-জীবনমুখী গান
-ਭੰਗੜਾ
-ପାଲା
-ปี่พาทย์
-ฟ้อนเล็บ
-ᮏᮄᮕᮧᮍᮔ᮪
-お洒落系
-アキシブ系
-ウポポ
-オサレ系
-グループ・サウンズ
-シティ・ポップ
-テクノ歌謡
-ドラムステップ
-ニューミュージック
-ネオアコ
-ネオ・シティ・ポップ
-バジェナート
-ユーカラ
-ヴィジュアル系
-中国风
-中國風
-京剧
-京劇
-喊麦
-國樂
-地歌
-声明
-小唄
-山歌
-島唄
-平曲
-文人音乐
-文人音樂
-時代曲
-曲艺
-曲藝
-本曲
-校園民歌
-样板戏
-民乐
-江南丝竹
-洞经音乐
-津軽三味線
-流行歌
-浄瑠璃
-浪曲
-渋谷系
-演歌
-燕乐
-白沙细乐
-神楽
-箏曲
-組太鼓
-組歌
-能
-長唄
-雅楽
-雅樂
-青春パンク
-音響系
-音頭
-가곡
-당악
-뽕짝 디스코
-산조
-시나위
-오리엔탈 발라드
-트로트
-판소리
-향악
+έντεχνο	éntekhno
+δημοτικά	dimotiko
+δημοτικό	dimotiko
+λαϊκό	laiko
+νέο κύμα	neo kyma
+ρεμπέτικο	rebetiko
+ριζίτικα	rizitika
+σκυλάδικο	skiladiko
+авторская песня	avtorskaya pesnya
+богино дуу	bogino duu
+зохиолын дуу	zohioliin duu
+попфолк	chalga
+уртын дуу	urtiin duu
+хардбас	hardbass
+хардбасс	hardbass
+чалга	chalga
+מוזיקה יהודית מקורית	muzika yehudit mekorit
+קלעזמער	klezmer
+البدوي الوهراني	bedoui wahrani
+الفجيري	fijiri
+غناء صنعاني	song of sana’a
+مألوف	malouf
+दोहोरी	dohori
+জীবনমুখী গান	jibonmukhi gaan
+ਭੰਗੜਾ	bhangra
+ପାଲା	pala
+ปี่พาทย์	piphat
+ฟ้อนเล็บ	fon leb
+ᮏᮄᮕᮧᮍᮔ᮪	jaipongan
+お洒落系	osare kei
+アキシブ系	akishibu-kei
+ウポポ	upopo
+オサレ系	osare kei
+グループ・サウンズ	group sounds
+シティ・ポップ	city pop
+テクノ歌謡	techno kayō
+ドラムステップ	drumstep
+ニューミュージック	nyū myūjikku
+ネオアコ	neo-acoustic
+ネオ・シティ・ポップ	neo-city pop
+バジェナート	vallenato
+ユーカラ	yukar
+ヴィジュアル系	visual kei
+中国风	zhongguo feng
+中國風	zhongguo feng
+京剧	beijing opera
+京劇	beijing opera
+喊麦	hanmai
+國樂	guoyue
+地歌	jiuta
+声明	shōmyō
+小唄	kouta
+山歌	shan'ge
+島唄	shima-uta
+平曲	heikyoku
+文人音乐	chinese literati music
+文人音樂	chinese literati music
+時代曲	shidaiqu
+曲艺	quyi
+曲藝	quyi
+本曲	honkyoku
+校園民歌	campus folk
+样板戏	chinese revolutionary opera
+民乐	guoyue
+江南丝竹	jiangnan sizhu
+洞经音乐	dongjing
+津軽三味線	tsugaru-jamisen
+流行歌	ryūkōka
+浄瑠璃	jōruri
+浪曲	rōkyoku
+渋谷系	shibuya-kei
+演歌	enka
+燕乐	yanyue
+白沙细乐	baisha xiyue
+神楽	kagura
+箏曲	sōkyoku
+組太鼓	kumi-daiko
+組歌	kumiuta
+能	noh
+長唄	nagauta
+雅楽	gagaku
+雅樂	yayue
+青春パンク	seishun punk
+音響系	onkyo
+音頭	ondō
+가곡	gagok
+당악	dangak
+뽕짝 디스코	pon-chak disco
+산조	sanjo
+시나위	sinawi
+오리엔탈 발라드	oriental ballad
+트로트	trot
+판소리	pansori
+향악	hyangak

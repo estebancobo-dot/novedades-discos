@@ -113,7 +113,7 @@ def test_subgenero_secundario_necesita_apoyo():
          "etiquetas_musicbrainz_bandcamp": ["black metal", "heavy metal", "metal", "classic rock"]}
     subs = clasificar_disco(d, tax, {}, Counter(), {})["subgeneros"]
     assert "black-metal" in subs and "classic-rock" not in subs
-    datos["reglas"]["apoyo_minimo_relativo"] = 0          # sin la regla, sí entraría
+    datos["reglas"].update(apoyo_minimo_relativo=0, familia_minimo_relativo=0)          # sin las reglas, sí entraría
     assert "classic-rock" in clasificar_disco(d, Taxonomia(datos), {}, Counter(), {})["subgeneros"]
 
 

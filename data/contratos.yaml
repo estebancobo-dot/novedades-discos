@@ -24,8 +24,7 @@ fases:
                                                                         fichero:artistas, fichero:indice_artistas, fichero:artistas_discos]}
   sellos:           {lee: [tabla:disco],                       escribe: [fichero:sellos_info, fichero:portadas_copiadas]}
   informe:          {lee: [tabla:disco],                       escribe: []}
-  portadas:         {lee: [tabla:disco],                       escribe: [fichero:portadas_copiadas,
-                                                                        fichero:portadas_propias_sin, fichero:portadas_propias_lado, fichero:portadas_anio]}      # N9.536
+  portadas:         {lee: [tabla:disco],                       escribe: [fichero:portadas_anio, fichero:discos_portada_digital]}      # N9.536
   web:              {lee: [tabla:disco],                       escribe: []}
   referencias:      {lee: [tabla:disco],                       escribe: []}
   validar:          {lee: [tabla:disco],                       escribe: []}

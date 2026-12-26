@@ -151,56 +151,10 @@ def test_reanudar_deja_apuntada_la_renovacion(tmp_path, monkeypatch):
     assert re.search(r'Se reanuda la ejecución.*?estado\["renovada"\] = ahora\(\)', fuente, re.S)
 
 
-def test_cortar_portadas_de_verdad_no_pierde_lo_hecho(tmp_path):
-    """N9.536: se para la fase con SIGTERM a mitad de las descargas: las imágenes y la lista de «no tiene» quedan guardadas y se suben."""
-    import json
-    import signal
-    import subprocess
-    import sys
-    guion = tmp_path / "fase.py"
-    guion.write_text(f"""
-import io, json, os, sys, time
-sys.path.insert(0, {RAIZ!r})
-from PIL import Image
-from scraper import portadas, portadas_anio, punto_control
-from scraper.config import cargar_config
-from scraper.http import EstadoHTTP
-base = {str(tmp_path)!r}
-cfg = cargar_config(); cfg["portadas_anio"] = {{}}
-portadas.cargar_config = lambda: cfg
-portadas.ruta = lambda p: base + "/" + p
-os.makedirs(base + "/data")
-json.dump([{{"artista": "A", "titulo": str(i), "fecha": "2026-12-01", "portada": f"https://revista.example/{{i}}.jpg"}} for i in range(400)], open(base + "/data/discos.json", "w"))
-b = io.BytesIO(); Image.new("RGB", (300, 300), "red").save(b, "JPEG")
-class Nav:
-    n = 0
-    def flujo(self, url):
-        time.sleep(0.02); Nav.n += 1
-        if Nav.n == 12: print("LISTO", flush=True)
-        if Nav.n % 3 == 0: raise EstadoHTTP("revista.example", 404)
-        return type("R", (), {{"content": b.getvalue(), "close": lambda s: None}})()
-portadas_anio.navegador = lambda cfg: Nav()
-punto_control.instalar_manejador()
-portadas.main()
-""")
-    p = subprocess.Popen([sys.executable, str(guion)], stdout=subprocess.PIPE, text=True, cwd=RAIZ)
-    fin = time.time() + 60
-    while time.time() < fin and "LISTO" not in (p.stdout.readline() or "LISTO"):
-        pass
-    time.sleep(0.3)
-    p.send_signal(signal.SIGTERM)
-    assert p.wait(timeout=40) == 75
-    fotos = [f for f in os.listdir(tmp_path / "site/img/p") if f.endswith(".webp")]
-    sin = json.load(open(tmp_path / "data/portadas_propias_sin.json"))
-    assert len(fotos) >= 7 and len(sin) >= 3 and len(fotos) + len(sin) < 400
-    rutas = set(pipeline.rutas_punto_control(cargar_config()))
-    assert {"site/img", "data/portadas_propias_sin.json", "data/mapeo_etiquetas.csv", "data/cache/criticas_wikipedia.json"} <= rutas
-
-
 def test_toda_fase_que_registra_un_fichero_lo_declara_en_su_contrato():
     """N9.536: si una fase guarda algo al pararla y no está en data/contratos.yaml, se guarda en el disco de una máquina que desaparece."""
     declaradas = {cargar_config()["rutas"][k] for k in pipeline.ficheros_de_contratos(_contratos())}
-    for f in ("portadas", "criticas_wikipedia", "mapear"):
+    for f in ("criticas_wikipedia", "mapear"):
         t = open(os.path.join(RAIZ, f"scraper/{f}.py"), encoding="utf-8").read()
         assert "registrar" in t
         for fichero in set(re.findall(r'ruta\("(data/portadas[a-z_]*\.json)"\)', t)):

@@ -29,9 +29,8 @@ from .fichas import _fichas_por_disco, _paginas_disco
 from .niveles import ids_con, normalizar
 from .manifiesto import ESQUEMA, con_esquema, escribir_manifiesto
 from .idiomas import _en_idiomas, _idiomas_en_html, _sub, _traducciones
-from .portadas import _portadas, compactar, compactar_portada, con_tono, es_nuestra, hosts_imagen, portada_permitida
+from .portadas import _portadas, compactar, compactar_portada, con_tono, es_nuestra, hosts_imagen, portada_nitida, portada_permitida
 from .previa import _precargar_portadas, _previa_portada, _versionar_shell, marcar_publicada, regenerar_previa
-from ..portadas import hacer_miniaturas
 from ..resenas import cargar_medios, deduplicar_medios
 from .listas import apuntar_en_discos, ficheros_listas, quitar_repetidas, titulos_propios
 from .resenas import cita, es_destacado, etiquetas_visibles, medios_filtro, nombre_publico, nota_10, puestos_del_anio, puntuacion, resumen
@@ -51,15 +50,6 @@ def ventana_desde(hoy: dt.date, meses: int) -> str:
     return (dt.date(hoy.year + m // 12, m % 12 + 1, 1) - dt.timedelta(days=7)).isoformat()
 
 
-
-def _hay_variantes(indice) -> bool:
-    """True si casi todas las copias propias de portada tienen ya su variante pequeña en disco (si no, la web pediría 404)."""
-    from .portadas import LADO_PEQUENO, ruta_variante, comun
-    propias = [d.get("portada") for d in indice if isinstance(d, dict) and str(d.get("portada") or "").startswith("img/p/")]
-    if not propias:
-        return False
-    hay = sum(os.path.exists(comun.ruta("site/" + ruta_variante(u, LADO_PEQUENO))) for u in propias)
-    return hay >= 0.95 * len(propias)
 
 def caras_genero(indice: list[dict]) -> dict:
     """N9.556: una portada por subgénero para la pantalla de Géneros (como Rate Your Music): la del disco con más puntos que no represente ya a otro."""
@@ -126,7 +116,6 @@ def main():
     if "--previa" in sys.argv:
         return regenerar_previa()
     config = cargar_config()
-    hacer_miniaturas(config)                    # N9.595: ninguna portada se publica sin su miniatura
     tax = cargar_yaml(config["rutas"]["taxonomia"])
     discos = candidatos_io.leer(comun.ruta(config["rutas"]["discos"]))
     if not discos:                                     # N9.106-B4: con cero discos la web anterior se queda como está
@@ -207,8 +196,8 @@ def main():
         peq, gra = _portadas(d.get("portada"), d.get("deezer"))
         peq, gra = portada_permitida(peq, hosts_img), portada_permitida(gra, hosts_img)       # N9.102-4.2: host cerrado (o copia propia); si no, sin portada
         alt = [u for u in (portada_permitida(x, hosts_img) for x in (d.get("portada"), (d.get("deezer") or {}).get("portada"))) if u and u != peq]
-        if es_nuestra(peq) and not peq.startswith(("img/caa", "img/ext")):
-            alt = []                              # N9.103-6.5: la copia propia existe (se comprobó al generar): no hace falta respaldo en el índice
+        if es_nuestra(peq):
+            alt = []                              # N9.103-6.5: la copia propia existe (está en su lista): no hace falta respaldo en el índice
         if not peq and alt:                       # la principal no es de un host permitido: la alternativa (p. ej. Deezer) pasa a principal
             peq, gra, alt = alt[0], gra or alt[0], alt[1:]
         notas = [n for n in (nota_10(r.get("nota")) for r in d.get("resenas", [])) if n is not None]
@@ -225,7 +214,7 @@ def main():
             "id": d["id"], "artista": d["artista"], "titulo": d["titulo"],
             "fecha": d["fecha"], "fecha_exacta": d.get("fecha_exacta", True),
             "sello": sellos.get(d.get("sello")), "familias": d.get("familias", []), "subgeneros": d.get("subgeneros", []),
-            "portada": peq, "portada_grande": gra,
+            "portada": peq, "portada_grande": gra, "portada_nitida": portada_nitida(d.get("portada"), d.get("deezer")),
             # si la portada principal no carga (p. ej. Cover Art Archive sin imagen), la de Deezer
             "portada_alt": alt[0] if alt else None,
             "pistas": d.get("pistas"), "tipo": d.get("tipo"),
@@ -319,7 +308,6 @@ def main():
                    "ranking_max": cfg_web.get("ranking_max") or {"anio": 100, "mes": 50, "semana": 20}, "puesto_en_detalle": True, "top_por_anio": True, "buscar": buscador,
                    "cuentas": cuentas, "caras": caras_genero(indice), "mi_musica_artistas": int(cfg_web.get("mi_musica_artistas", 60)),
                    "resenas_visibles": int(cfg_web.get("resenas_visibles", 6)),
-                   "variantes_propias": _hay_variantes(indice),     # N9.466b: la web pide las miniaturas de 200 px solo si ya existen
                    **({"hosts_imagen": hosts_img} if hosts_img else {}),          # N9.102-4.2: la web también cierra los hosts de portada
                    "fama_cortes": cortes_fama(famas, niveles),
                    "discos": indice}, f,

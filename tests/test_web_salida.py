@@ -107,8 +107,7 @@ def test_un_ano_futuro_que_baja_avisa_y_no_impide_publicar(tmp_path, monkeypatch
     assert not publica(8450, 241, dt.date(2027, 1, 1)) and not publica(5000, 288, dt.date(2026, 12, 23))
 
 
-def test_con_cero_discos_la_web_y_las_fotos_no_se_tocan(tmp_path, monkeypatch):
-    from scraper import portadas
+def test_con_cero_discos_la_web_no_se_toca(tmp_path, monkeypatch):
     from scraper.web import comun, principal
     (tmp_path / "discos.json").write_text("[]")
     cfg = {"rutas": {"discos": "discos.json", "taxonomia": "data/taxonomia.yaml"}, "web": {}}
@@ -117,10 +116,6 @@ def test_con_cero_discos_la_web_y_las_fotos_no_se_tocan(tmp_path, monkeypatch):
     monkeypatch.setattr("sys.argv", ["web"])
     with pytest.raises(SystemExit, match="ningún disco"):
         principal.main()
-    monkeypatch.setattr(portadas, "ruta", lambda p: str(tmp_path / p))
-    monkeypatch.setattr(portadas, "cargar_config", lambda: cfg)
-    with pytest.raises(SystemExit, match="ningún disco"):
-        portadas.main()
 
 
 def test_el_tamano_de_la_web_avisa_al_70_y_cierra_la_puerta_al_90():

@@ -351,9 +351,11 @@ function aplicarTextos() {
 // ------------------------------------------------------------ utilidades
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 // N9.534: los guiones y apóstrofos tipográficos valen lo mismo que los del teclado («Cro‐Mags» y «Cro-Mags» son el mismo grupo); igual que `norma` de scraper/web/buscar.py
-const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]/g, "-").replace(/[\u2019`]/g, "'").toLowerCase();
+const sinTildes = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]/g, "-").replace(/[\u2019`]/g, "'").toLowerCase();
+const LETRAS = { ø: "o", æ: "ae", œ: "oe", ł: "l", ß: "ss", ð: "d", đ: "d", þ: "th", ı: "i" };      // no son letra y acento: «rory» no encontraba «Røry». La misma tabla que scraper/util.py
+const norm = s => sinTildes(s).replace(/[øæœłßðđþı]/g, x => LETRAS[x]);
 // igual que scraper.util.normalizar (la clave con la que el servidor guarda los alias de cada subgénero)
-const claveEtiqueta = s => norm(s).replace(/[&+]/g, " and ").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(the|a|an) /, "").replace(/\s+/g, " ").trim();
+const claveEtiqueta = s => sinTildes(s).replace(/[&+]/g, " and ").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^(the|a|an) /, "").replace(/\s+/g, " ").trim();
 const enc = encodeURIComponent;
 // N9.118: «hoy» es el día del móvil, no el de los datos (sin carga durante días, un disco ya publicado seguía en Próximos). Con un desfase de más de 90 días manda la fecha de los datos: es un reloj mal puesto
 let FECHA_DATOS = "";
@@ -433,7 +435,22 @@ function portadaMediana(url) {
 const VACIA_DZ = "/d41d8cd98f00b204e9800998ecf8427e/";
 function portadaLista(img) {
   const esFoto = img.src.includes("dzcdn.net/") ? fetch(img.src, { method: "HEAD" }).then(r => !r.url.includes(VACIA_DZ), () => true) : true;
-  Promise.all([esFoto, img.decode().catch(() => {})]).then(([si]) => si ? img.classList.add("lista") : img.remove());
+  Promise.all([esFoto, img.decode().catch(() => {})]).then(([si]) => { if (!si) { img.remove(); return; }
+    img.classList.add("lista");
+    const d = POR_ID[$("#ficha").dataset.id];      // N9.681: con la ficha quieta, la de 1.200 px entra encima con el mismo fundido. Al pasar de un disco a otro no se pide
+    const pedir = () => { if (!img.isConnected) return;
+      if (FOTOS.enCurso.size) { setTimeout(pedir, 300); return; }      // antes, las demás fotos que se ven
+      masNitida(img, d, n => { n.className = "grande"; n.alt = ""; img.after(n); requestAnimationFrame(() => n.classList.add("lista")); }); };
+    if (d) setTimeout(pedir, 400); });
+}
+// N9.681: nuestra copia mide 800 px y un móvil enseña más (998 en un Pixel 9a). La nuestra se ve al momento y, por detrás, se pide la de 1.200 del original: `poner` la recibe ya
+// descodificada. No se pide con mala conexión, si la pantalla no la aprovecha o si la nuestra ya es la original; ni se pone si no es la misma foto (una copia antigua, recortada)
+function masNitida(img, d, poner) {
+  const a = RX_ANIO.exec(img.currentSrc || img.src), forma = i => i.naturalWidth / i.naturalHeight;
+  const url = a && (d.portada_nitida || (a[1].length === 36 ? `https://coverartarchive.org/release-group/${a[1]}/front-1200` : null));
+  if (!url || redLenta() || Math.max(img.naturalWidth, img.naturalHeight) < 800 || img.clientWidth * (devicePixelRatio || 1) <= 800) return;
+  const n = new Image(); n.fetchPriority = "low"; n.src = url;
+  n.decode().then(() => { if (img.isConnected && n.naturalWidth > img.naturalWidth && Math.abs(forma(n) / forma(img) - 1) < .02) poner(n); }, () => {});
 }
 window.portadaLista = portadaLista;
 // N9.612: una portada que no es cuadrada se ve entera, con el fondo a los lados, en vez de recortada (perdían hasta la mitad)
@@ -451,7 +468,7 @@ function imagenPermitida(u) {
 }
 // Portada abreviada en el índice ("caa:<id>", "dz:<id>"): debe coincidir con compactar_portada() de scraper/web.py.
 // N9.503: nuestras copias en AVIF (400 y 800 px), en el repositorio de su año: "pa:<año>/<id>". Debe coincidir con data/config.yaml → portadas_anio.base
-const PORTADAS_ANIO = "https://estebancobo-dot.github.io/portadas-", RX_ANIO = /\/portadas-\d+\/p\/..\/([0-9a-f-]{36})-\d+\.avif$/;
+const PORTADAS_ANIO = "https://estebancobo-dot.github.io/portadas-", RX_ANIO = /\/portadas-\d+\/p\/..\/([0-9a-f-]{16,36})-\d+\.avif$/;
 function expandirPortada(u) {
   if (!u) return u;
   if (u.startsWith("pa:")) return `${PORTADAS_ANIO}${u.slice(3, 7)}/p/${u.slice(8, 10)}/${u.slice(8)}-400.avif`;
@@ -461,15 +478,10 @@ function expandirPortada(u) {
 }
 // La misma portada al doble de tamaño (pantallas de alta densidad), según el servicio que la sirve.
 // Las versiones de la portada con su ancho (el navegador elige la que necesita). Debe coincidir con srcset_portada().
-// N9.119: copias propias (img/p/<hash>.webp, 400 px): la variante pequeña de 200 px (<hash>-200.webp) sirve a las miniaturas (56–112 px) y la de 400 a las tarjetas. Debe coincidir con LADO_PEQUENO/LADO_BASE de scraper/web/portadas.py.
-// Si la variante aún no existe (404) portadaFallida vuelve a la de 400 px y, desde entonces, ya no se piden más variantes en esta visita.
-const COPIA_PEQUENA = 200, COPIA_BASE = 400, RX_COPIA_PROPIA = /^img\/p\/([0-9a-f]{16})\.webp$/, RX_VARIANTE_PROPIA = /\/img\/p\/([0-9a-f]{16})-\d+\.webp$/;
-let SIN_VARIANTES = false;
 // Mensaje 506: la foto nítida pesa el triple. Con mala conexión (lo dice el navegador) o con ahorro de datos, la de 400 px: medido a 1,6 Mb/s bajando deprisa, 1,9 s en lugar de 2,8
 const redLenta = () => document.documentElement.classList.contains("red-lenta");      // se decide en index.html, una vez
 function srcsetPortada(url, lenta = redLenta()) {
   if (!url) return null;
-  if (RX_COPIA_PROPIA.test(url)) return SIN_VARIANTES ? null : `${url.replace(/\.webp$/, `-${COPIA_PEQUENA}.webp`)} ${COPIA_PEQUENA}w, ${url} ${COPIA_BASE}w`;
   // Cada copia con su ancho de verdad (mensaje 506): la de 400 se anunciaba como 500 para ahorrar 27 KB y en un Pixel 9a (tarjeta de 483 px reales) se veía borrosa
   if (RX_ANIO.test(url)) return lenta ? null : `${url} 400w, ${url.replace("-400.avif", "-800.avif")} 800w`;
   if (url.includes("coverartarchive.org") && url.endsWith("front-250")) return `${url} 250w, ${url.slice(0, -3)}500 500w`;
@@ -517,10 +529,8 @@ const ESPERA_CAA = 4000;
 // portada que no carga: primero la versión jpg (si falló la webp), luego la alternativa (Deezer) y, si tampoco, queda el fondo con el nombre
 function portadaFallida(img) {
   const actual = img.currentSrc || img.src || "";
-  const v = RX_VARIANTE_PROPIA.exec(actual);      // N9.119: la variante (200 o 1000) aún no existe: la copia de 400 px de siempre
-  if (v && !img.dataset.base) { SIN_VARIANTES = SIN_VARIANTES || actual.includes(`-${COPIA_PEQUENA}.webp`); img.dataset.base = "1"; img.removeAttribute("srcset"); img.src = `img/p/${v[1]}.webp`; return; }
   const a = RX_ANIO.exec(actual);                  // N9.503: nuestra copia no llega (o el navegador no abre AVIF): el original
-  if (a) { img.removeAttribute("srcset"); img.src = `https://coverartarchive.org/release-group/${a[1]}/front-500`; return; }
+  if (a) { img.removeAttribute("srcset"); img.src = a[1].length === 36 ? `https://coverartarchive.org/release-group/${a[1]}/front-500` : actual.replace(/-\d+\.avif$/, "-500.jpg"); return; }
   if (/\/\d+x\d+-000000-80-0-0\.webp$/.test(actual) && !img.dataset.jpg) {       // N9.94: la webp no está: la jpg de siempre (la grande de la ficha, a su tamaño)
     img.dataset.jpg = "1"; img.removeAttribute("srcset");
     img.src = img.classList.contains("grande") ? actual.replace(/\.webp$/, ".jpg") : actual.replace(/\/\d+x\d+-000000-80-0-0\.webp$/, "/250x250-000000-80-0-0.jpg"); return;

@@ -16,7 +16,7 @@ NOMBRES = ["Sigur Rós", "Beyoncé", "The Black Keys", "AC/DC", "Mötley Crüe",
            "Weyes Blood", "Bon Iver", "名前", "Кино", "Björk & Sigur Rós", "Guns N' Roses", "𝄞 clave", "ÅNGSTRÖM", "A$AP Rocky", "Mr. Bungle"]
 ETIQUETAS = ["Country Rock", "Alt-Country", "R&B", "Rock & Roll", "The Band", "A Perfect Circle", "Folk + Americana", "Rock’n’Roll", "Black Metal",
              "Neo-Soul", "  Indie   Folk ", "Pop/Rock", "Post-Rock", "Ñu"]
-NORMA = ["Cro‐Mags", "Cro-Mags", "Bong‑Ra", "Macross 82–99", "Don’t Look Back", "Sigur Rós", "A—B"]      # N9.534: guiones y apóstrofos tipográficos
+NORMA = ["Cro‐Mags", "Cro-Mags", "Bong‑Ra", "Macross 82–99", "Don’t Look Back", "Sigur Rós", "A—B", "Røry", "Æther Realm", "Hataałii", "Straße"]      # N9.534: guiones y apóstrofos tipográficos
 SELLOS = ["Nuclear Blast Records", "New West Records, LLC", "Frontiers Music s.r.l.", "Records", "[PIAS] Recordings", "Oráculo Record", "Mom+Pop Music", "Arts & Crafts Productions Inc.", "ホテル", "!!!", "A_B Co."]
 FECHAS = ["2026-01-01", "2026-12-20", "2026-12-21", "2026-12-27", "2025-12-29", "2024-02-29", "2026-03-01", "2027-01-03", "2026-06-15"]
 PONDERADA = [([8.0], 7.0, 2), ([10.0], 7.0, 2), ([7.0, 8.0, 8.0], 7.0, 2), ([6.5, 7.5, 9.0, 8.0], 7.3, 2), ([9.0] * 12, 7.0, 2), ([5.0, 5.0], 7.2, 3)]

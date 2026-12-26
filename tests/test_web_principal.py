@@ -1,9 +1,7 @@
 """N9.626: la generación de la web entera (scraper/web/principal.py → main) con unos pocos discos inventados y sin red: qué discos van en cada fichero y con qué datos."""
 import datetime as dt
-import hashlib
 import json
 import os
-import re
 import shutil
 
 import pytest
@@ -94,7 +92,7 @@ def test_la_cabecera_de_la_web(web):
     assert x["mejores"] == {"2023": {"tipo": "listas", "n_listas": 2}} and x["cifras"] == {"fuentes": 1, "listas": 2} and x["ponderacion"] == {"media": 7.0, "peso": 2.0} and x["actualizado"] == "2026-12-23"
     assert {y["m"] for y in w("listas/2023")["l"]} == {"NME", "Uncut"} and not (w.raiz / "site/data/listas/2022.json").exists()
     assert (x["imprescindible"], x["under_radar"], x["ranking_max"]) == ({"nota": 8.0, "resenas": 3}, {"resenas": 2, "fama_max": 31, "max": 8}, {"anio": 100, "mes": 50, "semana": 20})
-    assert (x["mi_musica_artistas"], x["resenas_visibles"], x["variantes_propias"], x["hosts_imagen"], x["puesto_en_detalle"], x["top_por_anio"]) == (60, 6, False, ["ok.test"], True, True) and "medios" not in x
+    assert (x["mi_musica_artistas"], x["resenas_visibles"], x["hosts_imagen"], x["puesto_en_detalle"], x["top_por_anio"]) == (60, 6, ["ok.test"], True, True) and "medios" not in x
     assert x["caras"] == {"honky-tonk": "https://ok.test/a2.jpg", "aor": "https://ok.test/d.jpg"} and x["buscar"]["canciones"] == 1 and x["cuentas"]["f-rock"] == {"2024": 1, "2026": 1, "2027": 1}
     assert '<html lang="es" data-idiomas="es en" data-defecto="es">' in (w.raiz / "site/index.html").read_text(encoding="utf-8")
     y = web(DISCOS(), {"mi_musica_artistas": 5, "resenas_visibles": 2, "imprescindible": {"nota": 1}, "under_radar": {"resenas": 9}, "ranking_max": {"anio": 1}, "filtro_medios": {"minimo_discos": 1}, "idioma_por_defecto": "en", "idiomas": ["es"]})("discos")
@@ -167,34 +165,23 @@ def test_marcar_la_hora_y_rehacer_la_previa_no_generan_la_web(monkeypatch, capsy
     assert principal.main() == "PREVIA"
 
 
-def test_hay_variantes_si_casi_todas_las_copias_la_tienen(raiz_temporal):
-    from scraper.web.portadas import LADO_PEQUENO, ruta_variante
-    ind = [{"portada": f"img/p/x{i:02}.webp"} for i in range(20)] + [{"portada": "http://x/y.jpg"}, {"portada": None}, "no es un disco"]
-    assert not principal._hay_variantes(ind) and not principal._hay_variantes(ind[20:])
-    (raiz_temporal / "site/img/p").mkdir(parents=True)
-    for i in range(19):
-        assert not principal._hay_variantes(ind)
-        (raiz_temporal / "site" / ruta_variante(ind[i]["portada"], LADO_PEQUENO)).write_text("x")
-    assert principal._hay_variantes(ind)                                               # 19 de 20 = 95 %
-
-
 def test_la_portada_de_cada_genero_sin_puntos_o_empatadas():
     x = lambda i, p, foto, *subs: {"id": i, "puntos": p, "portada": foto, "subgeneros": subs or None}
     assert principal.caras_genero([x("b", None, "f2", "punk", "ska"), x("a", 0, "f1", "ska"), x("z", 9, "f0"), x("c", 5, "f1", "aor")]) == {"aor": "f1", "punk": "f2"}
 
 
-def test_la_copia_propia_de_la_portada_no_lleva_respaldo_y_da_su_color(web):
-    from PIL import Image
-    from scraper.web.portadas import ruta_propia
-    url = {i: f"http://ok.test/{i}.jpg" for i in "pq"}
-    propia, ext = comun.ruta("site/" + ruta_propia(url["p"])), comun.ruta("site/img/ext/" + hashlib.sha1(url["q"].encode()).hexdigest()[:16] + ".jpg")
-    for r in (propia, ext):
-        os.makedirs(os.path.dirname(r), exist_ok=True)
-        Image.new("RGB", (8, 8), (255, 0, 0) if r == propia else (0, 0, 0)).save(r, **({"lossless": True} if r == propia else {}))
-    w = web([d(i, "2026-12-20", f"Artista {i}", portada=u) for i, u in url.items()])
-    p, q = w("inicio")["discos"]
-    assert re.fullmatch(r"img/p/.+\.webp", p["portada"]) and p["tono"] == "ff0000" and "portada_alt" not in w("d/p")["f"]
-    assert q["portada"].startswith("img/ext/") and q["tono"] == "000000" and w("d/q")["f"]["portada_alt"] == url["q"] and "tono" not in w("discos")["discos"][0]
+def test_la_copia_propia_de_la_portada_no_lleva_respaldo_y_da_su_color(web, monkeypatch):
+    from scraper.web import portadas
+    from scraper.portadas import nombre_propia
+    url = "http://ok.test/p.jpg"
+    n = nombre_propia(url)
+    monkeypatch.setattr(portadas, "base_anio", lambda: "https://ok.test/portadas-")
+    os.makedirs(comun.ruta("data"), exist_ok=True)
+    with open(comun.ruta("data/portadas_anio.json"), "w") as f:
+        json.dump({"2026": {n: "ff0000"}}, f)
+    w = web([d("p", "2026-12-20", "Artista p", portada=url)])
+    p = w("inicio")["discos"][0]
+    assert p["portada"] == f"pa:2026/{n}" and p["tono"] == "ff0000" and "portada_alt" not in w("d/p")["f"] and "tono" not in w("discos")["discos"][0]
 
 
 def test_la_tienda_de_spotify_no_es_un_enlace_para_escuchar_el_disco():

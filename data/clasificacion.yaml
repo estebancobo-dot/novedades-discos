@@ -6,8 +6,8 @@
 
 reglas:
   max_subgeneros: 4
-  # Un subgénero secundario necesita al menos esta parte de los puntos del principal (0,5 = la mitad): una etiqueta suelta
-  # de MusicBrainz ("classic rock" en un disco de black metal) no basta. Medido con la muestra de referencia: de 37 a 41 de 45 bien.
+  # Un subgénero secundario necesita al menos esta parte de los puntos del principal (0,5 = la mitad): una etiqueta suelta de MusicBrainz ("classic rock" en un disco
+  # de black metal) no basta. Con 0,4 o 0,3 la muestra revisada baja del 65 % que pidió el usuario (64,5 y 60,9 %; con 0,5, 65,6 %).
   apoyo_minimo_relativo: 0.5
   # Puntos de cada etiqueta según de dónde viene (fuente = la web que anuncia o reseña el disco).
   pesos_origen: {fuente: 3, discogs: 3, musicbrainz_top: 2, musicbrainz: 1, descripcion: 2,
@@ -19,6 +19,12 @@ reglas:
   # `ajenos_min` puntos, el disco se queda sin subgéneros (medido el 11-dic en 13.013 discos: 198 afectados).
   ajenos_ratio: 1.5
   ajenos_min: 4
+  # N9.676: qué géneros grandes se quedan, contando TODAS las palabras de género del disco (las que no son de nuestra lista las dice MusicBrainz: pop, jazz, hip hop…).
+  # Cada uno necesita esta parte de lo que se dice del más citado y esta otra de lo que se dice de los de fuera. Medido en 712 discos de Wikipedia, antes → después: justo
+  # los mismos géneros grandes, 46 → 54 %; discos que no son de ninguno nuestro y llevaban uno, 44 → 28 %; alguno de más, 31 → 21 %; alguno de menos, 12 → 17 %.
+  # Muestra revisada, lista exacta: 65,2 → 65,6 %.
+  familia_minimo_relativo: 0.5
+  familia_minimo_ajeno: 0.5
   # En descripciones de texto libre solo se buscan alias de 2+ palabras o con guion (evita «western Pennsylvania»).
   alias_en_texto_min_palabras: 2
   # Etiquetas genéricas que, con peso fuerte (>= generica_fuerte_min_peso), suman su familia aunque el disco ya tenga otras.
@@ -40,6 +46,7 @@ evidencia:
 
 # Por qué un disco se queda sin subgénero (campo `motivo_sin_subgenero`; null si tiene alguno). Es el contrato que leerá validar (2.4).
 motivos_sin_subgenero:
+  de_otro_genero: "Se dice más de géneros que no están en la lista (pop, jazz, hip hop, ambient…) que de los nuestros: entra sin género"
   ajenos: "Predominan géneros fuera de nuestro alcance (k-pop, hip hop, edm…)"
   solo_genericas: "Solo etiquetas genéricas de familia (blues, metal, country music…): sabemos la familia, no el subgénero"
   sin_etiquetas: "Ninguna fuente trae etiquetas ni descripción con género"

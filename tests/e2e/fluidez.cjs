@@ -281,9 +281,12 @@ function analizar(frames) {
     ['fluidez_buscador_ms_max', Math.max(E.buscador.sugerencias_caliente_ms, E.buscador.resultado_caliente_ms), 'max', 'buscador con resultados: de escribir a ver sugerencias y de Intro a ver el resultado (índice ya cargado, ms)'],
     ['fluidez_buscador_resultados_min', E.buscador.tarjetas, 'min', 'tarjetas que devuelve la búsqueda de un artista que existe'],
   ];
-  R.presupuesto = T.map(([k, v, tipo, txt]) => { const tope = pres[k] ?? null;
+  // En el motor del iPhone se enseñan, pero no se juzgan, los milisegundos (esa máquina no los da estables: el clic más lento, de 352 a 472) ni lo pedido «hasta la primera pantalla»
+  // (su aviso de «pintado principal» llega más tarde que lo que se ve y cuenta fotos de después; pide las mismas que Chrome). Con ellos el paso salía en rojo siempre y tapaba un fallo real
+  const seJuzga = k => CDP || !/_ms_max$|^fluidez_primera_pantalla_/.test(k);
+  R.presupuesto = T.map(([k, v, tipo, txt]) => { const tope = seJuzga(k) ? pres[k] ?? null : null;
     return { clave: k, medido: v, tope, tipo, texto: txt, ok: tope == null ? null : tipo === 'max' ? v <= tope : v >= tope }; });
-  if (!CDP) console.log('AVISO motor ' + MOTOR + ': sin CPU ×4 ni red 4G emulada (solo Chromium las tiene); los presupuestos se aplican a esta medida más suave.');
+  if (!CDP) console.log('AVISO motor ' + MOTOR + ': sin CPU ×4 ni red 4G emulada (solo Chromium las tiene). Los tiempos y lo pedido hasta la primera pantalla se enseñan sin tope; el resto se juzga igual.');
   const txt = JSON.stringify({ ...R, crudo: undefined }, null, 1); if (SALIDA) fs.writeFileSync(SALIDA, JSON.stringify(R, null, 1));
   console.log(txt);
   const fallos = R.presupuesto.filter(x => x.ok === false);

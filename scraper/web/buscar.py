@@ -12,6 +12,7 @@ import re
 import unicodedata
 
 from ..ficheros import escribir
+from ..util import LETRAS
 from .comun import _carpeta_nueva
 
 ESPACIOS = (",", ":")
@@ -20,9 +21,9 @@ PALABRA = re.compile(r"[^\W_]+")
 
 
 def norma(texto: str | None) -> str:
-    """Igual que `norm` de site/js/01-base.js: sin tildes, en minúsculas y con los guiones y apóstrofos del teclado (N9.534)."""
+    """Igual que `norm` de site/js/01-base.js: sin tildes ni letras nórdicas o polacas («Røry» = «rory»), en minúsculas y con los guiones y apóstrofos del teclado (N9.534)."""
     s = re.sub("[\u0300-\u036f]", "", unicodedata.normalize("NFD", texto or ""))
-    return re.sub("[\u2019`]", "'", re.sub("[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]", "-", s)).lower()
+    return re.sub("[\u2019`]", "'", re.sub("[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]", "-", s)).lower().translate(LETRAS)
 
 
 def claves(disco: dict, letras: int) -> set[str]:

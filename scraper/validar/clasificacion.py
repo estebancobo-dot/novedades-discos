@@ -8,7 +8,7 @@ import re
 from collections import Counter, defaultdict
 
 from ..ficheros import escribir
-from ..clasificar import etiquetas_de
+from ..clasificar import clasificar_disco, de_que_es, etiquetas_de
 from ..config import ruta
 from ..util import clave_nombre, normalizar
 from .comun import R, _publicados, _subgeneros_actuales, comprobacion, leer_csv, sobre_discos
@@ -213,41 +213,47 @@ def muestra_de_referencia(c):
              + nota + (f"; {len(des)} desaparecidos aparte (no cuentan como fallo)" if des else ""), base["errores"])
 
 
-def frente_a_wikipedia(discos: list[dict], ref: list[dict], tax) -> dict | None:
-    """N9.676: el género que ponen personas en las listas de Wikipedia, comparado con el que saldría SIN lo que nos dio la propia Wikipedia (si no, se copia a
-    sí misma: 94 % en lugar de 72 %). Solo los discos cuyo género de Wikipedia está en nuestra lista."""
+def frente_a_wikipedia(discos: list[dict], ref: list[dict], tax, mapeo: dict | None = None) -> dict | None:
+    """N9.676: el género que ponen personas en las listas de Wikipedia, comparado con el que saldría hoy SIN lo que nos dio la propia Wikipedia (si no, se copia a
+    sí misma: 94 % en lugar de 72 %). Cuentan también los discos que para ella son solo de géneros de fuera (pop, R&B, jazz…): ponerles uno nuestro es inventarlo."""
     por = {(clave_nombre(d["artista"]), clave_nombre(d["titulo"])): d for d in discos}
-    minimo, maximo, n = float(tax.regla("apoyo_minimo_relativo")), int(tax.regla("max_subgeneros")), Counter()
-    mal = []
+    n, mal, mapeo = Counter(), [], mapeo or {}
     for x in ref:
         d = por.get((clave_nombre(x["artista"]), clave_nombre(x["titulo"])))
-        suyas = {x.get("genero") or "", *(t.strip() for t in re.split(r"[,/]", x.get("genero") or ""))}
-        juez = {s for t in suyas for s in tax.alias.get(normalizar(t), ())}
-        if not d or not juez:
+        palabras = {t.strip() for t in re.split(r"[,/]", x.get("genero") or "")} - {""}
+        dice = [f for f in (de_que_es(normalizar(t), tax, mapeo) for t in palabras) if f]
+        if not d or not dice:
             continue
-        puntos: Counter = Counter()
-        for e in d.get("evidencia") or []:
-            if e.get("subgenero") in tax.sub and not (e["fuente"] == "fuente" and e["etiqueta"] in suyas):
-                puntos[e["subgenero"]] += e["peso"]
-        subs = [s for s, p in puntos.most_common(maximo) if p >= minimo * max(puntos.values())]
-        familias = {tax.sub[s]["familia"] for s in juez} | {tax.genericas[normalizar(t)] for t in suyas if normalizar(t) in tax.genericas}
-        otra = bool(subs) and not familias & {tax.sub[s]["familia"] for s in subs}
-        n.update(discos=1, aciertan=bool(juez & set(subs)), otra_familia=otra)
-        if otra:
-            mal.append(f"{d['artista']} – {d['titulo']}: Wikipedia dice «{x['genero']}» y saldría {', '.join(subs)}")
-    return {**n, "mal": mal} if n["discos"] else None
+        suyas = frozenset().union(*dice) - {""}
+        r = clasificar_disco({**d, "etiquetas_originales": [e for e in d.get("etiquetas_originales") or [] if e not in palabras | {x["genero"]}]}, tax, mapeo, Counter(), {})
+        nuestras = {tax.sub[s]["familia"] for s in r["subgeneros"]} | set(r["familias_suman"] if r["subgeneros"] else r["familias_genericas"])
+        juez = {s for t in palabras for s in tax.alias.get(normalizar(t), ())}
+        n.update(discos=1, justas=nuestras == suyas, de_fuera=not suyas, inventado=bool(nuestras and not suyas), con_juez=bool(juez), aciertan=bool(juez & set(r["subgeneros"])))
+        if suyas:
+            otra = bool(nuestras) and not suyas & nuestras
+            n.update(otra_familia=otra, de_mas=bool(nuestras & suyas and nuestras - suyas), de_menos=bool(nuestras < suyas))
+        if nuestras and not suyas & nuestras:
+            mal.append(f"{d['artista']} – {d['titulo']}: Wikipedia dice «{x['genero']}» y saldría {', '.join(r['subgeneros'] or sorted(nuestras))}")
+    return {**{k: int(v) for k, v in n.items()}, "mal": mal} if n["discos"] else None
 
 
 @comprobacion
 def acuerdo_wikipedia(c):
-    """N9.676: ¿acierta el método? Al menos un subgénero de Wikipedia (`wikipedia_acierta_min_pct`) y pocos discos en otra familia (`wikipedia_otra_familia_max_pct`)."""
+    """N9.676: ¿acierta el método? Al menos un subgénero de Wikipedia (`wikipedia_acierta_min_pct`) y pocos discos en otra familia (`wikipedia_otra_familia_max_pct`),
+    con alguna que sobra (`wikipedia_de_mas_max_pct`) o con una inventada (`wikipedia_inventado_max_pct`). Dos fuentes buenas solo dan justo las mismas familias en el 33-59 %."""
     p = ruta(c.rutas.get("referencia_wikipedia", "data/referencia_wikipedia.json"))
-    m = frente_a_wikipedia(c.discos, json.load(open(p, encoding="utf-8")).get("discos") or [], c.tax) if os.path.exists(p) else None
+    m = frente_a_wikipedia(c.discos, json.load(open(p, encoding="utf-8")).get("discos") or [], c.tax, c.mapeo) if os.path.exists(p) else None
     if not m:
         return R("sin_datos")
-    bien, otra = 100 * m["aciertan"] / m["discos"], 100 * m["otra_familia"] / m["discos"]
-    mal = bien < float(c.umb.get("wikipedia_acierta_min_pct", 65)) or otra > float(c.umb.get("wikipedia_otra_familia_max_pct", 15))
-    return R("fallo" if mal else "ok", round(bien, 1), f"% de {m['discos']} discos en que acierta algún género de Wikipedia; en otra familia, {otra:.1f} %", m["mal"])
+    pct = lambda k, de: 100 * m[k] / de if de else 0.0
+    nuestros = m["discos"] - m["de_fuera"]
+    bien, otra, de_mas, de_menos = pct("aciertan", m["con_juez"]), *(pct(k, nuestros) for k in ("otra_familia", "de_mas", "de_menos"))
+    inventado = pct("inventado", m["de_fuera"])
+    tope = lambda k, v: float(c.umb.get(f"wikipedia_{k}", v))
+    mal = m["con_juez"] and bien < tope("acierta_min_pct", 65) or otra > tope("otra_familia_max_pct", 15) or de_mas > tope("de_mas_max_pct", 35) or inventado > tope("inventado_max_pct", 40)
+    return R("fallo" if mal else "ok", round(bien, 1), f"% de {m['con_juez']} discos en que acierta algún género de Wikipedia. Por géneros grandes, de {m['discos']}: justo los mismos, "
+             f"{pct('justas', m['discos']):.0f} %; de los {nuestros} nuestros, en otro {otra:.1f} %, alguno de más {de_mas:.0f} %, alguno de menos {de_menos:.0f} %; "
+             f"de los {m['de_fuera']} que no son de ninguno, le ponemos uno al {inventado:.0f} %", m["mal"])
 
 
 def subgeneros_de_taxonomia(c) -> list[str]:

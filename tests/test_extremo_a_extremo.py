@@ -24,7 +24,7 @@ def _montar(tmp):
     hoy = dt.date.today()
     reciente = hoy - dt.timedelta(days=10)
     antiguo = dt.date(hoy.year - 2, 3, 1)
-    for rel in ("data/config.yaml", "data/taxonomia.yaml", "data/clasificacion.yaml", "data/sellos.yaml", "data/listas_fin_de_anio.yaml", "data/fases.yaml", "data/contratos.yaml", "data/mapeo_etiquetas.csv"):
+    for rel in ("data/config.yaml", "data/taxonomia.yaml", "data/clasificacion.yaml", "data/generos_musicbrainz.txt", "data/sellos.yaml", "data/listas_fin_de_anio.yaml", "data/fases.yaml", "data/contratos.yaml", "data/mapeo_etiquetas.csv"):
         os.makedirs(os.path.join(tmp, os.path.dirname(rel)), exist_ok=True)
         shutil.copy(os.path.join(RAIZ, rel), os.path.join(tmp, rel))
     with open(os.path.join(RAIZ, "data/fuentes.yaml"), encoding="utf-8") as f:
@@ -114,3 +114,13 @@ def test_relanzar_reutiliza_lo_leido(tmp_path):
     assert "lectura guardada" in salida
     discos = candidatos_io.leer(os.path.join(tmp, "data/candidatos.json"))
     assert any(d["titulo"] == "Long Gone Daddy" for d in discos)
+
+
+def test_sin_el_fichero_de_generos_la_fase_para_y_no_aparta_los_discos(tmp_path):
+    """N9.676: faltaba el fichero y los dos discos salían como «registro dañado», la fase acababa «bien» y se quedaba sin discos."""
+    tmp = _montar(str(tmp_path))
+    _ejecutar(tmp, "scraper.recoger", "--sin-mb", "--sin-bandcamp")
+    os.remove(os.path.join(tmp, "data/generos_musicbrainz.txt"))
+    env = dict(os.environ, NOVEDADES_RAIZ=str(tmp), PYTHONPATH=RAIZ)
+    r = subprocess.run([sys.executable, "-m", "scraper.clasificar"], cwd=RAIZ, env=env, capture_output=True, text=True, timeout=300)
+    assert r.returncode != 0 and "generos_musicbrainz.txt" in r.stderr
