@@ -138,6 +138,7 @@ requisitos:
   - coherencia_fuentes
   - muestra_de_referencia
   - acuerdo_wikipedia
+  tarea: N9.676
 - id: R14
   texto: 'Usar todas las fuentes posibles y verificar cada una: prensa, listados y sellos concretos, y las de r/Music (Pause & Play, Hello Weimar Republic, Bandcamp Daily, Metacritic, AllMusic, AOTY)'
   tambien: [R16, M4, M6]
@@ -1972,6 +1973,7 @@ requisitos:
   origen: data/tareas.yaml (N9.103-7.3, N0.21)
   capa: datos
   comprobaciones: [duplicados, duplicados_parecidos, datos_que_se_contradicen]
+  tarea: N9.668
 - id: R50
   texto: Cobertura del universo de MusicBrainz de nuestros géneros (en la web o descartado con motivo) por encima del mínimo
   origen: data/tareas.yaml (N9.103-7.3, N0.20)
