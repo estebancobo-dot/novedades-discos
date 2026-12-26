@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-24",
+ "fecha": "2026-12-26",
  "ventana": [
   "2025-01-01",
   "2027-06-26"
@@ -16,14 +16,14 @@
    "items": 1769,
    "fin": "tope",
    "fecha_min": "2025-01-07",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 6,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://savingcountrymusic.com/robots.txt",
-    "fecha": "2026-12-24T23:24:11+00:00",
+    "fecha": "2026-12-26T11:51:22+00:00",
     "estado": 200,
     "hash": "de17b6033fc1",
     "grupos_comodin": 1,
@@ -47,18 +47,23 @@
     [
      "incremental",
      1769
+    ],
+    [
+     "incremental",
+     1769
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:29+00:00",
+   "historial_leida": "2026-12-26T11:51:40+00:00",
    "historial_aporta": [
     528,
     1259,
     1297,
-    1301
+    1301,
+    1309
    ],
    "aporta": {
-    "discos": 1301,
-    "unicos": 380,
+    "discos": 1309,
+    "unicos": 338,
     "resenas": 0,
     "menciones": 0
    },
@@ -72,17 +77,17 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 2,
-   "items": 6,
+   "items": 5,
    "fin": "sin_entradas",
-   "fecha_min": "2026-12-03",
-   "lectura_desde": "2026-12-03",
-   "leidas": 12,
+   "fecha_min": "2026-12-05",
+   "lectura_desde": "2026-12-05",
+   "leidas": 10,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://savingcountrymusic.com/robots.txt",
-    "fecha": "2026-12-24T23:24:11+00:00",
+    "fecha": "2026-12-26T11:51:22+00:00",
     "estado": 200,
     "hash": "de17b6033fc1",
     "grupos_comodin": 1,
@@ -106,19 +111,24 @@
     [
      "incremental",
      6
+    ],
+    [
+     "incremental",
+     5
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:25+00:00",
+   "historial_leida": "2026-12-26T11:51:34+00:00",
    "historial_aporta": [
     85,
     418,
     427,
-    432
+    432,
+    431
    ],
    "aporta": {
     "discos": 214,
     "unicos": 10,
-    "resenas": 218,
+    "resenas": 217,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -129,19 +139,19 @@
    "familia": "country",
    "rol": "noticia",
    "estado": "sin_novedades",
-   "detalle": "vacía: HTTP 200, 28480 bytes, 30 entradas, 25 sin patrón",
+   "detalle": "vacía: HTTP 200, 27271 bytes, 29 entradas, 24 sin patrón",
    "paginas": 1,
    "items": 0,
    "fin": "sin_entradas",
-   "fecha_min": "2026-12-03",
-   "lectura_desde": "2026-12-03",
-   "leidas": 30,
+   "fecha_min": "2026-12-05",
+   "lectura_desde": "2026-12-05",
+   "leidas": 29,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://savingcountrymusic.com/robots.txt",
-    "fecha": "2026-12-24T23:24:11+00:00",
+    "fecha": "2026-12-26T11:51:22+00:00",
     "estado": 200,
     "hash": "de17b6033fc1",
     "grupos_comodin": 1,
@@ -173,12 +183,16 @@
     [
      "incremental",
      0
+    ],
+    [
+     "incremental",
+     0
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:11+00:00",
+   "historial_leida": "2026-12-26T11:51:25+00:00",
    "historial_aporta": [
-    36,
     37,
+    39,
     39,
     39,
     39,
@@ -202,15 +216,15 @@
    "paginas": 1,
    "items": 1,
    "fin": "sin_entradas",
-   "fecha_min": "2026-12-03",
-   "lectura_desde": "2026-12-03",
-   "leidas": 94,
+   "fecha_min": "2026-12-05",
+   "lectura_desde": "2026-12-05",
+   "leidas": 83,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.whiskeyriff.com/robots.txt",
-    "fecha": "2026-12-24T23:24:11+00:00",
+    "fecha": "2026-12-26T11:51:22+00:00",
     "estado": 200,
     "hash": "f04224691a3a",
     "grupos_comodin": 1,
@@ -234,12 +248,17 @@
     [
      "incremental",
      1
+    ],
+    [
+     "incremental",
+     1
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:12+00:00",
+   "historial_leida": "2026-12-26T11:51:23+00:00",
    "historial_aporta": [
     121,
     134,
+    135,
     135,
     135
    ],
@@ -259,17 +278,17 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 2,
-   "items": 25,
+   "items": 23,
    "fin": "sin_entradas",
-   "fecha_min": "2026-12-03",
-   "lectura_desde": "2026-12-03",
-   "leidas": 27,
+   "fecha_min": "2026-12-07",
+   "lectura_desde": "2026-12-05",
+   "leidas": 25,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://americana-uk.com/robots.txt",
-    "fecha": "2026-12-24T23:24:11+00:00",
+    "fecha": "2026-12-26T11:51:22+00:00",
     "estado": 200,
     "hash": "67ae515d8e7f",
     "grupos_comodin": 3,
@@ -293,19 +312,24 @@
     [
      "incremental",
      25
+    ],
+    [
+     "incremental",
+     23
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:19+00:00",
+   "historial_leida": "2026-12-26T11:51:31+00:00",
    "historial_aporta": [
     1952,
     2007,
     2052,
-    2051
+    2051,
+    2040
    ],
    "aporta": {
-    "discos": 991,
-    "unicos": 213,
-    "resenas": 1060,
+    "discos": 992,
+    "unicos": 178,
+    "resenas": 1048,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -321,14 +345,14 @@
    "items": 2,
    "fin": "sin_entradas",
    "fecha_min": "2026-12-13",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 4,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://twangville.com/robots.txt",
-    "fecha": "2026-12-24T23:24:11+00:00",
+    "fecha": "2026-12-26T11:51:22+00:00",
     "estado": 200,
     "hash": "d155eb7e86b5",
     "grupos_comodin": 1,
@@ -352,12 +376,17 @@
     [
      "incremental",
      2
+    ],
+    [
+     "incremental",
+     2
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:15+00:00",
+   "historial_leida": "2026-12-26T11:51:27+00:00",
    "historial_aporta": [
     208,
     251,
+    255,
     255,
     255
    ],
@@ -374,27 +403,32 @@
    "web": "https://www.countrystandardtime.com",
    "familia": "country",
    "rol": "listado",
-   "estado": "caida",
-   "detalle": "sin respuesta: countrystandardtime.com: robots.txt no se pudo bajar (countrystandardtime.com: ConnectTimeout): no se puede saber qué permite",
-   "paginas": 0,
-   "items": 0,
-   "fin": "",
-   "fecha_min": null,
-   "lectura_desde": "2026-12-03",
-   "leidas": 0,
+   "estado": "ok",
+   "detalle": "",
+   "paginas": 1,
+   "items": 17,
+   "fin": "tope",
+   "fecha_min": "2026-10-28",
+   "lectura_desde": "2026-12-05",
+   "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.countrystandardtime.com/robots.txt",
-    "fecha": "2026-12-24T23:24:11+00:00",
-    "estado": null,
-    "hash": null,
-    "grupos_comodin": 0,
+    "fecha": "2026-12-26T11:51:23+00:00",
+    "estado": 200,
+    "hash": "fb19e873e423",
+    "grupos_comodin": 1,
     "contradiccion": false,
     "crawl_delay": null
    },
+   "aviso_caida": null,
    "historial_items": [
+    [
+     "incremental",
+     17
+    ],
     [
      "incremental",
      17
@@ -404,17 +438,19 @@
      17
     ]
    ],
-   "historial_leida": "2026-12-24T23:25:58+00:00",
+   "historial_leida": "2026-12-26T11:51:26+00:00",
    "historial_aporta": [
     15,
-    15
+    15,
+    18
    ],
    "aporta": {
-    "discos": 16,
-    "unicos": 4,
+    "discos": 18,
+    "unicos": 3,
     "resenas": 0,
     "menciones": 0
-   }
+   },
+   "aviso_aportacion": null
   },
   "nodepression": {
    "nombre": "No Depression",
@@ -423,18 +459,18 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "",
-   "paginas": 4,
-   "items": 25,
+   "paginas": 3,
+   "items": 18,
    "fin": "fecha",
-   "fecha_min": "2026-11-04",
-   "lectura_desde": "2026-12-03",
-   "leidas": 4,
+   "fecha_min": "2026-11-18",
+   "lectura_desde": "2026-12-05",
+   "leidas": 3,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://nodepression.org/robots.txt",
-    "fecha": "2026-12-24T23:24:12+00:00",
+    "fecha": "2026-12-26T11:51:25+00:00",
     "estado": 200,
     "hash": "ec7eef6ebeec",
     "grupos_comodin": 1,
@@ -454,24 +490,29 @@
     [
      "incremental",
      25
+    ],
+    [
+     "incremental",
+     18
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:20+00:00",
+   "historial_leida": "2026-12-26T11:51:31+00:00",
    "historial_aporta": [
     470,
     475,
-    483
+    483,
+    482
    ],
    "menciones": {
-    "total": 19,
-    "emparejadas": 13,
-    "sin_pareja": 6
+    "total": 14,
+    "emparejadas": 10,
+    "sin_pareja": 4
    },
    "aporta": {
-    "discos": 235,
+    "discos": 236,
     "unicos": 4,
-    "resenas": 235,
-    "menciones": 13
+    "resenas": 236,
+    "menciones": 10
    },
    "aviso_aportacion": null
   },
@@ -483,17 +524,17 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 2,
-   "items": 10,
+   "items": 7,
    "fin": "sin_entradas",
-   "fecha_min": "2026-12-03",
-   "lectura_desde": "2026-12-03",
-   "leidas": 12,
+   "fecha_min": "2026-12-08",
+   "lectura_desde": "2026-12-05",
+   "leidas": 9,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://klofmag.com/robots.txt",
-    "fecha": "2026-12-24T23:24:15+00:00",
+    "fecha": "2026-12-26T11:51:26+00:00",
     "estado": 200,
     "hash": "1632e01d2939",
     "grupos_comodin": 1,
@@ -517,19 +558,24 @@
     [
      "incremental",
      10
+    ],
+    [
+     "incremental",
+     7
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:20+00:00",
+   "historial_leida": "2026-12-26T11:51:30+00:00",
    "historial_aporta": [
     771,
     809,
     819,
-    817
+    817,
+    819
    ],
    "aporta": {
     "discos": 390,
-    "unicos": 76,
-    "resenas": 427,
+    "unicos": 69,
+    "resenas": 429,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -541,25 +587,25 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "",
-   "paginas": 2,
-   "items": 87,
+   "paginas": 1,
+   "items": 42,
    "fin": "fecha",
-   "fecha_min": "2026-09-17",
-   "lectura_desde": "2026-12-03",
-   "leidas": 2,
+   "fecha_min": "2026-10-15",
+   "lectura_desde": "2026-12-05",
+   "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://glidemagazine.com/robots.txt",
-    "fecha": "2026-12-24T23:24:19+00:00",
+    "fecha": "2026-12-26T11:51:27+00:00",
     "estado": 200,
     "hash": "bd21efb2bae7",
     "grupos_comodin": 1,
     "contradiccion": false,
     "crawl_delay": null
    },
-   "aviso_caida": null,
+   "aviso_caida": "42 items frente a una media de 87 en las últimas 3 lecturas: ¿caída o cambio de formato?",
    "historial_items": [
     [
      "incremental",
@@ -572,24 +618,29 @@
     [
      "incremental",
      87
+    ],
+    [
+     "incremental",
+     42
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:23+00:00",
+   "historial_leida": "2026-12-26T11:51:29+00:00",
    "historial_aporta": [
     916,
     929,
-    941
+    941,
+    910
    ],
    "menciones": {
-    "total": 87,
-    "emparejadas": 55,
-    "sin_pareja": 32
+    "total": 42,
+    "emparejadas": 25,
+    "sin_pareja": 17
    },
    "aporta": {
     "discos": 442,
     "unicos": 0,
-    "resenas": 444,
-    "menciones": 55
+    "resenas": 443,
+    "menciones": 25
    },
    "aviso_aportacion": null
   },
@@ -604,14 +655,14 @@
    "items": 11,
    "fin": "sin_entradas",
    "fecha_min": "2026-12-06",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 15,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://americanahighways.org/robots.txt",
-    "fecha": "2026-12-24T23:24:20+00:00",
+    "fecha": "2026-12-26T11:51:29+00:00",
     "estado": 200,
     "hash": "f517f9582c77",
     "grupos_comodin": 2,
@@ -635,19 +686,24 @@
     [
      "incremental",
      11
+    ],
+    [
+     "incremental",
+     11
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:26+00:00",
+   "historial_leida": "2026-12-26T11:51:35+00:00",
    "historial_aporta": [
     2034,
     2167,
     2221,
-    2219
+    2219,
+    2209
    ],
    "aporta": {
-    "discos": 1059,
-    "unicos": 339,
-    "resenas": 1160,
+    "discos": 1063,
+    "unicos": 309,
+    "resenas": 1146,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -663,14 +719,14 @@
    "items": 300,
    "fin": "tope",
    "fecha_min": "2026-08-02",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://heavyharmonies.com/robots.txt",
-    "fecha": "2026-12-24T23:24:20+00:00",
+    "fecha": "2026-12-26T11:51:30+00:00",
     "estado": 200,
     "hash": "9d72ee57c7f3",
     "grupos_comodin": 2,
@@ -698,18 +754,23 @@
     [
      "incremental",
      300
+    ],
+    [
+     "incremental",
+     300
     ]
    ],
-   "historial_leida": "2026-12-24T23:25:10+00:00",
+   "historial_leida": "2026-12-26T11:52:12+00:00",
    "historial_aporta": [
     0,
     229,
     231,
+    233,
     233
    ],
    "aporta": {
     "discos": 233,
-    "unicos": 104,
+    "unicos": 102,
     "resenas": 0,
     "menciones": 0
    },
@@ -721,25 +782,26 @@
    "familia": "hardrock",
    "rol": "resena",
    "estado": "ok",
-   "detalle": "(lectura guardada)",
+   "detalle": "",
    "paginas": 1,
    "items": 6,
    "fin": "tope",
    "fecha_min": "2026-04-09",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 10,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.melodicrock.com/robots.txt",
-    "fecha": "2026-12-24T05:10:18+00:00",
+    "fecha": "2026-12-26T11:51:31+00:00",
     "estado": 404,
     "hash": null,
     "grupos_comodin": 0,
     "contradiccion": false,
     "crawl_delay": null
    },
+   "aviso_caida": null,
    "historial_items": [
     [
      "incremental",
@@ -752,20 +814,26 @@
     [
      "incremental",
      6
+    ],
+    [
+     "incremental",
+     6
     ]
    ],
-   "historial_leida": "2026-12-24T05:10:20+00:00",
+   "historial_leida": "2026-12-26T11:51:33+00:00",
    "historial_aporta": [
+    12,
     12,
     12,
     12
    ],
    "aporta": {
     "discos": 6,
-    "unicos": 1,
+    "unicos": 0,
     "resenas": 6,
     "menciones": 0
-   }
+   },
+   "aviso_aportacion": null
   },
   "fireworks": {
    "nombre": "Fireworks Magazine – reseñas del número actual",
@@ -778,16 +846,16 @@
    "items": 9,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.fireworks-magazine.com/robots.txt",
-    "fecha": "2026-12-24T23:24:23+00:00",
+    "fecha": "2026-12-26T11:51:31+00:00",
     "estado": 200,
-    "hash": "cd9fd5e56a1a",
+    "hash": "816b9624567c",
     "grupos_comodin": 1,
     "contradiccion": false,
     "crawl_delay": null
@@ -805,18 +873,23 @@
     [
      "incremental",
      9
+    ],
+    [
+     "incremental",
+     9
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:44+00:00",
+   "historial_leida": "2026-12-26T11:51:51+00:00",
    "historial_aporta": [
     18,
     21,
-    21
+    21,
+    20
    ],
    "aporta": {
     "discos": 10,
     "unicos": 1,
-    "resenas": 11,
+    "resenas": 10,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -832,14 +905,14 @@
    "items": 184,
    "fin": "tope",
    "fecha_min": "2025-01-15",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.angelicwarlord.com/robots.txt",
-    "fecha": "2026-12-24T23:24:25+00:00",
+    "fecha": "2026-12-26T11:51:33+00:00",
     "estado": 404,
     "hash": null,
     "grupos_comodin": 0,
@@ -859,16 +932,21 @@
     [
      "incremental",
      184
+    ],
+    [
+     "incremental",
+     184
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:27+00:00",
+   "historial_leida": "2026-12-26T11:51:35+00:00",
    "historial_aporta": [
     58,
     59,
-    59
+    59,
+    60
    ],
    "aporta": {
-    "discos": 59,
+    "discos": 60,
     "unicos": 35,
     "resenas": 0,
     "menciones": 0
@@ -886,14 +964,14 @@
    "items": 17,
    "fin": "fecha",
    "fecha_min": "2026-11-29",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 30,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://getreadytorock.me.uk/robots.txt",
-    "fecha": "2026-12-24T23:24:39+00:00",
+    "fecha": "2026-12-26T11:54:21+00:00",
     "estado": 200,
     "hash": "fcc85fb9ac86",
     "grupos_comodin": 1,
@@ -917,19 +995,24 @@
     [
      "incremental",
      17
+    ],
+    [
+     "incremental",
+     17
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:50+00:00",
+   "historial_leida": "2026-12-26T11:51:47+00:00",
    "historial_aporta": [
     258,
     964,
     993,
-    994
+    994,
+    997
    ],
    "aporta": {
-    "discos": 496,
-    "unicos": 145,
-    "resenas": 498,
+    "discos": 498,
+    "unicos": 130,
+    "resenas": 499,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -945,14 +1028,14 @@
    "items": 2122,
    "fin": "tope",
    "fecha_min": "2025-01-03",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 2,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://loudwire.com/robots.txt",
-    "fecha": "2026-12-24T23:24:27+00:00",
+    "fecha": "2026-12-26T11:51:35+00:00",
     "estado": 200,
     "hash": "4e3c1e68b3e0",
     "grupos_comodin": 1,
@@ -976,18 +1059,23 @@
     [
      "incremental",
      2122
+    ],
+    [
+     "incremental",
+     2122
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:33+00:00",
+   "historial_leida": "2026-12-26T11:51:49+00:00",
    "historial_aporta": [
     1673,
     1693,
     1705,
-    1707
+    1707,
+    1718
    ],
    "aporta": {
-    "discos": 1707,
-    "unicos": 185,
+    "discos": 1718,
+    "unicos": 179,
     "resenas": 0,
     "menciones": 0
    },
@@ -1004,14 +1092,14 @@
    "items": 16,
    "fin": "fecha",
    "fecha_min": "2026-11-12",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 2,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.loudersound.com/robots.txt",
-    "fecha": "2026-12-24T23:24:29+00:00",
+    "fecha": "2026-12-26T11:51:35+00:00",
     "estado": 200,
     "hash": "62b623bc4a64",
     "grupos_comodin": 1,
@@ -1035,12 +1123,17 @@
     [
      "incremental",
      16
+    ],
+    [
+     "incremental",
+     16
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:41+00:00",
+   "historial_leida": "2026-12-26T11:51:47+00:00",
    "historial_aporta": [
     50,
     78,
+    59,
     59,
     59
    ],
@@ -1064,12 +1157,12 @@
    "rol": "listado",
    "estado": "ok",
    "detalle": "",
-   "paginas": 107,
-   "items": 4251,
+   "paginas": 5,
+   "items": 43,
    "fin": "tope",
-   "fecha_min": "2025-01-03",
-   "lectura_desde": "2024-12-18",
-   "leidas": 100,
+   "fecha_min": "2026-12-04",
+   "lectura_desde": "2026-12-05",
+   "leidas": 3,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
@@ -1082,6 +1175,7 @@
     "contradiccion": false,
     "crawl_delay": null
    },
+   "aviso_caida": null,
    "historial_items": [
     [
      "incremental",
@@ -1102,20 +1196,24 @@
     [
      "incremental",
      53
+    ],
+    [
+     "incremental",
+     43
     ]
    ],
-   "historial_leida": "2026-12-26T07:49:38+00:00",
+   "historial_leida": "2026-12-26T11:51:41+00:00",
    "historial_aporta": [
-    1237,
     2232,
     2287,
     2368,
     2370,
-    3407
+    3407,
+    3435
    ],
    "aporta": {
-    "discos": 3407,
-    "unicos": 460,
+    "discos": 3435,
+    "unicos": 366,
     "resenas": 0,
     "menciones": 0
    },
@@ -1132,14 +1230,14 @@
    "items": 4151,
    "fin": "tope",
    "fecha_min": "2024-12-31",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 5,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://en.wikipedia.org/robots.txt",
-    "fecha": "2026-12-24T23:24:33+00:00",
+    "fecha": "2026-12-26T11:51:41+00:00",
     "estado": 200,
     "hash": "104d58828c66",
     "grupos_comodin": 1,
@@ -1163,19 +1261,24 @@
     [
      "incremental",
      4151
+    ],
+    [
+     "incremental",
+     4151
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:52+00:00",
+   "historial_leida": "2026-12-26T11:52:00+00:00",
    "historial_aporta": [
     7670,
     8436,
     8511,
-    8567
+    8567,
+    9554
    ],
    "aporta": {
-    "discos": 3209,
-    "unicos": 391,
-    "resenas": 5358,
+    "discos": 3406,
+    "unicos": 349,
+    "resenas": 6148,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -1191,14 +1294,14 @@
    "items": 39,
    "fin": "tope",
    "fecha_min": "2027-01-08",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://pitchfork.com/robots.txt",
-    "fecha": "2026-12-24T23:24:41+00:00",
+    "fecha": "2026-12-26T11:51:47+00:00",
     "estado": 200,
     "hash": "3e0aa1193e17",
     "grupos_comodin": 1,
@@ -1218,12 +1321,17 @@
     [
      "incremental",
      39
+    ],
+    [
+     "incremental",
+     39
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:44+00:00",
+   "historial_leida": "2026-12-26T11:51:49+00:00",
    "historial_aporta": [
     36,
     37,
+    38,
     38
    ],
    "aporta": {
@@ -1245,14 +1353,14 @@
    "items": 144,
    "fin": "tope",
    "fecha_min": "2026-12-11",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.thelineofbestfit.com/robots.txt",
-    "fecha": "2026-12-24T23:24:44+00:00",
+    "fecha": "2026-12-26T11:51:47+00:00",
     "estado": 200,
     "hash": "6c63cbcf18d9",
     "grupos_comodin": 1,
@@ -1276,12 +1384,17 @@
     [
      "incremental",
      144
+    ],
+    [
+     "incremental",
+     144
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:46+00:00",
+   "historial_leida": "2026-12-26T11:51:50+00:00",
    "historial_aporta": [
     68,
     120,
+    122,
     122,
     122
    ],
@@ -1304,14 +1417,14 @@
    "items": 48,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 3,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "http://www.anydecentmusic.com/robots.txt",
-    "fecha": "2026-12-24T23:24:44+00:00",
+    "fecha": "2026-12-26T11:51:49+00:00",
     "estado": 200,
     "hash": "898186fe79e9",
     "grupos_comodin": 0,
@@ -1331,10 +1444,15 @@
     [
      "incremental",
      48
+    ],
+    [
+     "incremental",
+     48
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:51+00:00",
+   "historial_leida": "2026-12-26T11:51:56+00:00",
    "historial_aporta": [
+    221,
     221,
     221,
     221
@@ -1358,14 +1476,14 @@
    "items": 0,
    "fin": "fecha",
    "fecha_min": "2026-03-13",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://daily.bandcamp.com/robots.txt",
-    "fecha": "2026-12-24T05:10:18+00:00",
+    "fecha": "2026-12-26T11:51:49+00:00",
     "estado": 200,
     "hash": "bd29c93603af",
     "grupos_comodin": 1,
@@ -1397,21 +1515,25 @@
     [
      "incremental",
      0
+    ],
+    [
+     "incremental",
+     0
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:46+00:00",
+   "historial_leida": "2026-12-26T11:51:54+00:00",
    "historial_aporta": [
-    260,
     612,
     620,
     620,
     620,
-    620
+    620,
+    626
    ],
    "aporta": {
-    "discos": 310,
-    "unicos": 101,
-    "resenas": 310,
+    "discos": 313,
+    "unicos": 95,
+    "resenas": 313,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -1427,14 +1549,14 @@
    "items": 80,
    "fin": "fecha",
    "fecha_min": "2025-05-20",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 80,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.stereogum.com/robots.txt",
-    "fecha": "2026-12-24T23:24:46+00:00",
+    "fecha": "2026-12-26T11:51:50+00:00",
     "estado": 200,
     "hash": "97f7ef9ea9af",
     "grupos_comodin": 2,
@@ -1458,25 +1580,30 @@
     [
      "incremental",
      80
+    ],
+    [
+     "incremental",
+     80
     ]
    ],
-   "historial_leida": "2026-12-24T23:25:02+00:00",
+   "historial_leida": "2026-12-26T11:52:06+00:00",
    "historial_aporta": [
     95,
     222,
     224,
-    224
+    224,
+    245
    ],
    "menciones": {
     "total": 80,
-    "emparejadas": 54,
-    "sin_pareja": 26
+    "emparejadas": 69,
+    "sin_pareja": 11
    },
    "aporta": {
-    "discos": 85,
+    "discos": 88,
     "unicos": 0,
-    "resenas": 85,
-    "menciones": 54
+    "resenas": 88,
+    "menciones": 69
    },
    "aviso_aportacion": null
   },
@@ -1491,14 +1618,14 @@
    "items": 24,
    "fin": "fecha",
    "fecha_min": "2026-11-19",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 30,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.bluesblastmagazine.com/robots.txt",
-    "fecha": "2026-12-24T23:24:50+00:00",
+    "fecha": "2026-12-26T11:51:51+00:00",
     "estado": 200,
     "hash": "6b89bd83d986",
     "grupos_comodin": 1,
@@ -1522,19 +1649,24 @@
     [
      "incremental",
      24
+    ],
+    [
+     "incremental",
+     24
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:57+00:00",
+   "historial_leida": "2026-12-26T11:51:57+00:00",
    "historial_aporta": [
     934,
     971,
     981,
-    992
+    992,
+    1001
    ],
    "aporta": {
-    "discos": 483,
-    "unicos": 244,
-    "resenas": 509,
+    "discos": 486,
+    "unicos": 230,
+    "resenas": 515,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -1546,18 +1678,18 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "",
-   "paginas": 5,
-   "items": 9,
+   "paginas": 4,
+   "items": 6,
    "fin": "fecha",
-   "fecha_min": "2026-11-20",
-   "lectura_desde": "2026-12-03",
-   "leidas": 50,
+   "fecha_min": "2026-11-25",
+   "lectura_desde": "2026-12-05",
+   "leidas": 40,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://bluesrockreview.com/robots.txt",
-    "fecha": "2026-12-24T23:24:51+00:00",
+    "fecha": "2026-12-26T11:51:54+00:00",
     "estado": 200,
     "hash": "54d389c8143e",
     "grupos_comodin": 1,
@@ -1581,22 +1713,22 @@
     [
      "incremental",
      9
+    ],
+    [
+     "incremental",
+     6
     ]
    ],
-   "historial_leida": "2026-12-24T23:25:02+00:00",
+   "historial_leida": "2026-12-26T11:52:02+00:00",
    "historial_aporta": [
     382,
     405,
     415,
-    415
+    415,
+    416
    ],
-   "menciones": {
-    "total": 2,
-    "emparejadas": 0,
-    "sin_pareja": 2
-   },
    "aporta": {
-    "discos": 199,
+    "discos": 200,
     "unicos": 42,
     "resenas": 216,
     "menciones": 0
@@ -1614,14 +1746,14 @@
    "items": 1,
    "fin": "fecha",
    "fecha_min": "2026-11-04",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 30,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://dyingscene.com/robots.txt",
-    "fecha": "2026-12-24T23:24:52+00:00",
+    "fecha": "2026-12-26T11:51:56+00:00",
     "estado": 200,
     "hash": "5a68719d66ae",
     "grupos_comodin": 0,
@@ -1641,18 +1773,23 @@
     [
      "incremental",
      1
+    ],
+    [
+     "incremental",
+     1
     ]
    ],
-   "historial_leida": "2026-12-24T23:24:59+00:00",
+   "historial_leida": "2026-12-26T11:52:02+00:00",
    "historial_aporta": [
     52,
     67,
-    67
+    67,
+    69
    ],
    "aporta": {
     "discos": 26,
     "unicos": 9,
-    "resenas": 41,
+    "resenas": 43,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -1664,18 +1801,18 @@
    "rol": "resena",
    "estado": "ok",
    "detalle": "",
-   "paginas": 2,
-   "items": 4,
+   "paginas": 4,
+   "items": 6,
    "fin": "fecha",
-   "fecha_min": "2026-11-16",
-   "lectura_desde": "2026-12-03",
-   "leidas": 20,
+   "fecha_min": "2011-10-11",
+   "lectura_desde": "2026-12-05",
+   "leidas": 40,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.punktastic.com/robots.txt",
-    "fecha": "2026-12-24T23:24:57+00:00",
+    "fecha": "2026-12-26T11:51:57+00:00",
     "estado": 200,
     "hash": "551e49962d22",
     "grupos_comodin": 1,
@@ -1699,19 +1836,24 @@
     [
      "incremental",
      4
+    ],
+    [
+     "incremental",
+     6
     ]
    ],
-   "historial_leida": "2026-12-24T23:25:02+00:00",
+   "historial_leida": "2026-12-26T11:52:06+00:00",
    "historial_aporta": [
     330,
     340,
     344,
-    345
+    345,
+    344
    ],
    "aporta": {
     "discos": 172,
-    "unicos": 28,
-    "resenas": 173,
+    "unicos": 27,
+    "resenas": 172,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -1727,14 +1869,14 @@
    "items": 775,
    "fin": "tope",
    "fecha_min": "2024-10-10",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 20,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.thelineofbestfit.com/robots.txt",
-    "fecha": "2026-12-24T23:24:44+00:00",
+    "fecha": "2026-12-26T11:51:47+00:00",
     "estado": 200,
     "hash": "6c63cbcf18d9",
     "grupos_comodin": 1,
@@ -1758,25 +1900,30 @@
     [
      "incremental",
      775
+    ],
+    [
+     "incremental",
+     775
     ]
    ],
-   "historial_leida": "2026-12-24T23:32:13+00:00",
+   "historial_leida": "2026-12-26T11:57:59+00:00",
    "historial_aporta": [
     990,
     1282,
     957,
-    1289
+    1289,
+    1396
    ],
    "menciones": {
-    "total": 500,
-    "emparejadas": 407,
-    "sin_pareja": 93
+    "total": 564,
+    "emparejadas": 465,
+    "sin_pareja": 99
    },
    "aporta": {
-    "discos": 439,
-    "unicos": 25,
-    "resenas": 443,
-    "menciones": 407
+    "discos": 465,
+    "unicos": 19,
+    "resenas": 466,
+    "menciones": 465
    },
    "aviso_aportacion": null
   },
@@ -1791,14 +1938,14 @@
    "items": 29,
    "fin": "fecha",
    "fecha_min": "2026-11-23",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 96,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://thequietus.com/robots.txt",
-    "fecha": "2026-12-24T23:25:02+00:00",
+    "fecha": "2026-12-26T11:52:02+00:00",
     "estado": 200,
     "hash": "20afd0bf641e",
     "grupos_comodin": 3,
@@ -1822,19 +1969,24 @@
     [
      "incremental",
      29
+    ],
+    [
+     "incremental",
+     29
     ]
    ],
-   "historial_leida": "2026-12-24T23:25:08+00:00",
+   "historial_leida": "2026-12-26T11:52:09+00:00",
    "historial_aporta": [
     583,
     1092,
     1107,
-    1107
+    1107,
+    1151
    ],
    "aporta": {
-    "discos": 553,
-    "unicos": 110,
-    "resenas": 554,
+    "discos": 559,
+    "unicos": 106,
+    "resenas": 592,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -1847,17 +1999,17 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 6,
-   "items": 64,
+   "items": 65,
    "fin": "fecha",
    "fecha_min": "2026-11-26",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 300,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.side-line.com/robots.txt",
-    "fecha": "2026-12-24T23:25:02+00:00",
+    "fecha": "2026-12-26T11:52:02+00:00",
     "estado": 200,
     "hash": "bba29646281a",
     "grupos_comodin": 1,
@@ -1881,19 +2033,24 @@
     [
      "incremental",
      64
+    ],
+    [
+     "incremental",
+     65
     ]
    ],
-   "historial_leida": "2026-12-24T23:25:15+00:00",
+   "historial_leida": "2026-12-26T11:52:15+00:00",
    "historial_aporta": [
     744,
     1188,
     1197,
-    1203
+    1203,
+    1222
    ],
    "aporta": {
-    "discos": 745,
-    "unicos": 347,
-    "resenas": 458,
+    "discos": 751,
+    "unicos": 337,
+    "resenas": 471,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -1906,17 +2063,17 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 6,
-   "items": 33,
+   "items": 30,
    "fin": "fecha",
-   "fecha_min": "2026-11-23",
-   "lectura_desde": "2026-12-03",
+   "fecha_min": "2026-11-25",
+   "lectura_desde": "2026-12-05",
    "leidas": 60,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.angrymetalguy.com/robots.txt",
-    "fecha": "2026-12-24T23:25:02+00:00",
+    "fecha": "2026-12-26T11:52:06+00:00",
     "estado": 200,
     "hash": "0e194a26c86d",
     "grupos_comodin": 2,
@@ -1940,18 +2097,23 @@
     [
      "incremental",
      33
+    ],
+    [
+     "incremental",
+     30
     ]
    ],
-   "historial_leida": "2026-12-24T23:25:14+00:00",
+   "historial_leida": "2026-12-26T11:52:18+00:00",
    "historial_aporta": [
     2250,
     2257,
     2262,
-    2262
+    2262,
+    2264
    ],
    "aporta": {
-    "discos": 1130,
-    "unicos": 40,
+    "discos": 1132,
+    "unicos": 37,
     "resenas": 1132,
     "menciones": 0
    },
@@ -1968,14 +2130,14 @@
    "items": 21,
    "fin": "fecha",
    "fecha_min": "2026-11-17",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 30,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://distortedsoundmag.com/robots.txt",
-    "fecha": "2026-12-24T23:25:08+00:00",
+    "fecha": "2026-12-26T11:52:06+00:00",
     "estado": 200,
     "hash": "4c8c27d9d3b3",
     "grupos_comodin": 1,
@@ -1999,19 +2161,24 @@
     [
      "incremental",
      21
+    ],
+    [
+     "incremental",
+     21
     ]
    ],
-   "historial_leida": "2026-12-24T23:25:15+00:00",
+   "historial_leida": "2026-12-26T11:52:16+00:00",
    "historial_aporta": [
     1430,
     1451,
     1466,
-    1471
+    1471,
+    1467
    ],
    "aporta": {
     "discos": 717,
-    "unicos": 19,
-    "resenas": 754,
+    "unicos": 16,
+    "resenas": 750,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -2024,17 +2191,17 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 1,
-   "items": 7,
+   "items": 5,
    "fin": "sin_entradas",
-   "fecha_min": "2026-12-03",
-   "lectura_desde": "2026-12-03",
-   "leidas": 55,
+   "fecha_min": "2026-12-05",
+   "lectura_desde": "2026-12-05",
+   "leidas": 43,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://louderthanwar.com/robots.txt",
-    "fecha": "2026-12-24T23:25:10+00:00",
+    "fecha": "2026-12-26T11:52:09+00:00",
     "estado": 200,
     "hash": "956bcd73af6f",
     "grupos_comodin": 1,
@@ -2058,19 +2225,24 @@
     [
      "incremental",
      7
+    ],
+    [
+     "incremental",
+     5
     ]
    ],
-   "historial_leida": "2026-12-24T23:25:11+00:00",
+   "historial_leida": "2026-12-26T11:52:10+00:00",
    "historial_aporta": [
     1168,
     1254,
     1248,
-    1251
+    1251,
+    1255
    ],
    "aporta": {
-    "discos": 593,
-    "unicos": 187,
-    "resenas": 658,
+    "discos": 595,
+    "unicos": 176,
+    "resenas": 660,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -2083,17 +2255,17 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 1,
-   "items": 4,
+   "items": 3,
    "fin": "sin_entradas",
-   "fecha_min": "2026-12-03",
-   "lectura_desde": "2026-12-03",
-   "leidas": 36,
+   "fecha_min": "2026-12-07",
+   "lectura_desde": "2026-12-05",
+   "leidas": 26,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.psychedelicbabymag.com/robots.txt",
-    "fecha": "2026-12-24T23:25:11+00:00",
+    "fecha": "2026-12-26T11:52:10+00:00",
     "estado": 200,
     "hash": "5c7caa5366d3",
     "grupos_comodin": 1,
@@ -2117,18 +2289,23 @@
     [
      "incremental",
      4
+    ],
+    [
+     "incremental",
+     3
     ]
    ],
-   "historial_leida": "2026-12-24T23:25:13+00:00",
+   "historial_leida": "2026-12-26T11:52:11+00:00",
    "historial_aporta": [
     93,
     105,
     107,
-    107
+    107,
+    108
    ],
    "aporta": {
-    "discos": 107,
-    "unicos": 51,
+    "discos": 108,
+    "unicos": 46,
     "resenas": 0,
     "menciones": 0
    },
@@ -2142,17 +2319,17 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 2,
-   "items": 53,
+   "items": 56,
    "fin": "sin_entradas",
-   "fecha_min": "2026-12-03",
-   "lectura_desde": "2026-12-03",
-   "leidas": 67,
+   "fecha_min": "2026-12-05",
+   "lectura_desde": "2026-12-05",
+   "leidas": 73,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://maximumvolumemusic.com/robots.txt",
-    "fecha": "2026-12-24T23:25:13+00:00",
+    "fecha": "2026-12-26T11:52:11+00:00",
     "estado": 200,
     "hash": "2b4e86c3439b",
     "grupos_comodin": 1,
@@ -2164,16 +2341,21 @@
     [
      "incremental",
      53
+    ],
+    [
+     "incremental",
+     56
     ]
    ],
-   "historial_leida": "2026-12-24T23:25:17+00:00",
+   "historial_leida": "2026-12-26T11:52:16+00:00",
    "historial_aporta": [
-    102
+    102,
+    116
    ],
    "aporta": {
-    "discos": 51,
-    "unicos": 16,
-    "resenas": 51,
+    "discos": 58,
+    "unicos": 14,
+    "resenas": 58,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -2186,17 +2368,17 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 2,
-   "items": 17,
+   "items": 15,
    "fin": "sin_entradas",
-   "fecha_min": "2026-12-03",
-   "lectura_desde": "2026-12-03",
-   "leidas": 22,
+   "fecha_min": "2026-12-07",
+   "lectura_desde": "2026-12-05",
+   "leidas": 19,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://therazorsedge.rocks/robots.txt",
-    "fecha": "2026-12-24T23:25:14+00:00",
+    "fecha": "2026-12-26T11:52:12+00:00",
     "estado": 200,
     "hash": "2d7efdfe653f",
     "grupos_comodin": 1,
@@ -2208,16 +2390,21 @@
     [
      "incremental",
      17
+    ],
+    [
+     "incremental",
+     15
     ]
    ],
-   "historial_leida": "2026-12-24T23:25:19+00:00",
+   "historial_leida": "2026-12-26T11:52:17+00:00",
    "historial_aporta": [
-    28
+    28,
+    30
    ],
    "aporta": {
-    "discos": 14,
-    "unicos": 2,
-    "resenas": 14,
+    "discos": 15,
+    "unicos": 1,
+    "resenas": 15,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -2230,17 +2417,17 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 2,
-   "items": 14,
+   "items": 10,
    "fin": "sin_entradas",
-   "fecha_min": "2026-12-03",
-   "lectura_desde": "2026-12-03",
-   "leidas": 19,
+   "fecha_min": "2026-12-06",
+   "lectura_desde": "2026-12-05",
+   "leidas": 15,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://atthebarrier.com/robots.txt",
-    "fecha": "2026-12-24T23:25:15+00:00",
+    "fecha": "2026-12-26T11:52:15+00:00",
     "estado": 200,
     "hash": "6d82d4883d4f",
     "grupos_comodin": 1,
@@ -2252,16 +2439,21 @@
     [
      "incremental",
      14
+    ],
+    [
+     "incremental",
+     10
     ]
    ],
-   "historial_leida": "2026-12-24T23:25:19+00:00",
+   "historial_leida": "2026-12-26T11:52:20+00:00",
    "historial_aporta": [
-    26
+    26,
+    28
    ],
    "aporta": {
-    "discos": 13,
+    "discos": 14,
     "unicos": 2,
-    "resenas": 13,
+    "resenas": 14,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -2277,14 +2469,14 @@
    "items": 2,
    "fin": "sin_entradas",
    "fecha_min": "2026-12-10",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 2,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://rocknloadmag.com/robots.txt",
-    "fecha": "2026-12-24T23:25:15+00:00",
+    "fecha": "2026-12-26T11:52:16+00:00",
     "estado": 200,
     "hash": "f2fdc2a5cff3",
     "grupos_comodin": 1,
@@ -2296,15 +2488,20 @@
     [
      "incremental",
      2
+    ],
+    [
+     "incremental",
+     2
     ]
    ],
-   "historial_leida": "2026-12-24T23:25:19+00:00",
+   "historial_leida": "2026-12-26T11:52:20+00:00",
    "historial_aporta": [
+    2,
     2
    ],
    "aporta": {
     "discos": 1,
-    "unicos": 1,
+    "unicos": 0,
     "resenas": 1,
     "menciones": 0
    },
@@ -2321,14 +2518,14 @@
    "items": 28,
    "fin": "fecha",
    "fecha_min": "2026-11-18",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 30,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://theheadbangingmoose.com/robots.txt",
-    "fecha": "2026-12-24T23:25:17+00:00",
+    "fecha": "2026-12-26T11:52:16+00:00",
     "estado": 200,
     "hash": "550074c2bba1",
     "grupos_comodin": 1,
@@ -2340,15 +2537,20 @@
     [
      "incremental",
      28
+    ],
+    [
+     "incremental",
+     28
     ]
    ],
-   "historial_leida": "2026-12-24T23:25:24+00:00",
+   "historial_leida": "2026-12-26T11:52:22+00:00",
    "historial_aporta": [
+    54,
     54
    ],
    "aporta": {
     "discos": 27,
-    "unicos": 11,
+    "unicos": 4,
     "resenas": 27,
     "menciones": 0
    },
@@ -2365,14 +2567,14 @@
    "items": 775,
    "fin": "tope",
    "fecha_min": "2025-01-12",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 147,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.dprp.net/robots.txt",
-    "fecha": "2026-12-24T23:25:19+00:00",
+    "fecha": "2026-12-26T11:52:19+00:00",
     "estado": 200,
     "hash": "d8b38ad9d6a8",
     "grupos_comodin": 1,
@@ -2384,16 +2586,21 @@
     [
      "incremental",
      775
+    ],
+    [
+     "incremental",
+     775
     ]
    ],
-   "historial_leida": "2026-12-24T23:30:51+00:00",
+   "historial_leida": "2026-12-26T11:55:03+00:00",
    "historial_aporta": [
-    1258
+    1258,
+    1274
    ],
    "aporta": {
-    "discos": 629,
-    "unicos": 441,
-    "resenas": 629,
+    "discos": 637,
+    "unicos": 377,
+    "resenas": 637,
     "menciones": 0
    },
    "aviso_aportacion": null
@@ -2404,12 +2611,12 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "14677 artistas por id y 15029 por nombre · desde el índice del volcado 46644298-1798145583 (0 peticiones)",
+   "detalle": "16091 artistas por id y 16505 por nombre · desde el índice del volcado 46644298-1798145583 (0 peticiones)",
    "paginas": 0,
-   "items": 534,
+   "items": 408,
    "fin": "",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 0,
    "duplicados": 0,
    "anteriores": 0,
@@ -2427,17 +2634,22 @@
     [
      "incremental",
      534
+    ],
+    [
+     "incremental",
+     408
     ]
    ],
-   "historial_leida": "2026-12-24T23:26:44+00:00",
+   "historial_leida": "2026-12-26T11:53:52+00:00",
    "historial_aporta": [
     16333,
     16359,
-    16374
+    16374,
+    16386
    ],
    "aporta": {
-    "discos": 16374,
-    "unicos": 171,
+    "discos": 16386,
+    "unicos": 163,
     "resenas": 0,
     "menciones": 0
    },
@@ -2449,13 +2661,13 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "91711 titulares de 62 revistas; 2424 discos que nadie más trae: hhvmag 276, progressivesubway 232, clash 224, echoesanddust 180, quietus 174, makingascene 174",
+   "detalle": "169910 titulares de 62 revistas; 2059 discos que nadie más trae: hhvmag 221, progressivesubway 206, makingascene 165, wonderboxmetal 154, echoesanddust 153, sleepingshaman 124",
    "paginas": 0,
-   "items": 2424,
+   "items": 2059,
    "fin": "",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
-   "leidas": 91711,
+   "lectura_desde": "2026-12-05",
+   "leidas": 169910,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
@@ -2464,15 +2676,20 @@
     [
      "incremental",
      2424
+    ],
+    [
+     "incremental",
+     2059
     ]
    ],
-   "historial_leida": "2026-12-24T23:26:04+00:00",
+   "historial_leida": "2026-12-26T11:53:28+00:00",
    "historial_aporta": [
-    1717
+    1717,
+    1725
    ],
    "aporta": {
-    "discos": 1717,
-    "unicos": 1318,
+    "discos": 1725,
+    "unicos": 762,
     "resenas": 0,
     "menciones": 0
    },
@@ -2484,12 +2701,12 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "605 álbumes de nuestros géneros o artistas entre 2026-12-03 y 2027-03-24",
+   "detalle": "485 álbumes de nuestros géneros o artistas entre 2026-12-05 y 2027-03-26",
    "paginas": 2,
-   "items": 605,
+   "items": 485,
    "fin": "",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 0,
    "duplicados": 0,
    "anteriores": 0,
@@ -2507,17 +2724,22 @@
     [
      "incremental",
      605
+    ],
+    [
+     "incremental",
+     485
     ]
    ],
-   "historial_leida": "2026-12-24T23:26:32+00:00",
+   "historial_leida": "2026-12-26T11:53:49+00:00",
    "historial_aporta": [
     17713,
     17744,
-    17751
+    17751,
+    17777
    ],
    "aporta": {
-    "discos": 17751,
-    "unicos": 1272,
+    "discos": 17777,
+    "unicos": 1232,
     "resenas": 0,
     "menciones": 0
    },
@@ -2529,12 +2751,12 @@
    "familia": "todas",
    "rol": "listado",
    "estado": "ok",
-   "detalle": "3842 de 8588 artistas mirados en esta vuelta y 4039 relacionados (vecinos); 8007 peticiones de 8000; omitidos: 0 sin novedades o mirados hace poco, 6789 por presupuesto, 78 con el nombre de otro",
+   "detalle": "6707 de 10276 artistas mirados en esta vuelta y 2979 relacionados (vecinos); 8007 peticiones de 8000; omitidos: 3830 sin novedades o mirados hace poco, 4553 por presupuesto, 61 con el nombre de otro",
    "paginas": 8007,
-   "items": 5424,
+   "items": 4600,
    "fin": "",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 0,
    "duplicados": 0,
    "anteriores": 0,
@@ -2552,17 +2774,22 @@
     [
      "incremental",
      5424
+    ],
+    [
+     "incremental",
+     4600
     ]
    ],
-   "historial_leida": "2026-12-24T23:43:59+00:00",
+   "historial_leida": "2026-12-26T12:11:08+00:00",
    "historial_aporta": [
     2724,
     2798,
-    6357
+    6357,
+    10305
    ],
    "aporta": {
-    "discos": 6357,
-    "unicos": 1760,
+    "discos": 10305,
+    "unicos": 2818,
     "resenas": 0,
     "menciones": 0
    },
@@ -2579,14 +2806,14 @@
    "items": 0,
    "fin": "sin_entradas",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 0,
    "duplicados": 0,
    "anteriores": 978,
    "aviso": "",
    "robots_info": {
     "url": "https://newwestrecords.com/robots.txt",
-    "fecha": "2026-12-24T05:10:18+00:00",
+    "fecha": "2026-12-26T11:53:29+00:00",
     "estado": 200,
     "hash": "1ebd0b1f56e9",
     "grupos_comodin": 1,
@@ -2614,10 +2841,15 @@
     [
      "incremental",
      0
+    ],
+    [
+     "incremental",
+     0
     ]
    ],
-   "historial_leida": "2026-12-24T23:26:04+00:00",
+   "historial_leida": "2026-12-26T11:53:41+00:00",
    "historial_aporta": [
+    35,
     35,
     35,
     35,
@@ -2643,14 +2875,14 @@
    "items": 0,
    "fin": "sin_entradas",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 0,
    "duplicados": 0,
    "anteriores": 16,
    "aviso": "",
    "robots_info": {
     "url": "https://ohboy.com/robots.txt",
-    "fecha": "2026-12-24T05:10:18+00:00",
+    "fecha": "2026-12-26T11:53:41+00:00",
     "estado": 200,
     "hash": "54272dace9e4",
     "grupos_comodin": 1,
@@ -2678,10 +2910,15 @@
     [
      "incremental",
      0
+    ],
+    [
+     "incremental",
+     0
     ]
    ],
-   "historial_leida": "2026-12-24T23:26:04+00:00",
+   "historial_leida": "2026-12-26T11:53:43+00:00",
    "historial_aporta": [
+    8,
     8,
     8,
     8,
@@ -2704,17 +2941,17 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 8,
-   "items": 6,
+   "items": 5,
    "fin": "sin_entradas",
-   "fecha_min": "2026-12-03",
-   "lectura_desde": "2026-12-03",
+   "fecha_min": "2026-12-07",
+   "lectura_desde": "2026-12-05",
    "leidas": 0,
-   "duplicados": 16,
-   "anteriores": 1374,
+   "duplicados": 11,
+   "anteriores": 1380,
    "aviso": "",
    "robots_info": {
     "url": "https://frontiers-us.shop/robots.txt",
-    "fecha": "2026-12-24T23:26:04+00:00",
+    "fecha": "2026-12-26T11:53:43+00:00",
     "estado": 200,
     "hash": "5c29c510346d",
     "grupos_comodin": 1,
@@ -2738,17 +2975,22 @@
     [
      "incremental",
      6
+    ],
+    [
+     "incremental",
+     5
     ]
    ],
-   "historial_leida": "2026-12-24T23:26:21+00:00",
+   "historial_leida": "2026-12-26T11:54:00+00:00",
    "historial_aporta": [
     10,
     162,
     168,
-    168
+    168,
+    169
    ],
    "aporta": {
-    "discos": 168,
+    "discos": 169,
     "unicos": 35,
     "resenas": 0,
     "menciones": 0
@@ -2760,27 +3002,27 @@
    "web": "https://www.reigningphoenixmusic.com",
    "familia": "hardrock",
    "rol": "sello",
-   "estado": "ok",
-   "detalle": "",
+   "estado": "vacia",
+   "detalle": "https://www.reigningphoenixmusic.com/releases → HTTP 502;",
    "paginas": 1,
-   "items": 64,
+   "items": 0,
    "fin": "tope",
-   "fecha_min": "2024-02-23",
-   "lectura_desde": "2026-12-03",
-   "leidas": 1,
+   "fecha_min": null,
+   "lectura_desde": "2026-12-05",
+   "leidas": 0,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.reigningphoenixmusic.com/robots.txt",
-    "fecha": "2026-12-24T23:26:22+00:00",
+    "fecha": "2026-12-26T11:53:49+00:00",
     "estado": 404,
     "hash": null,
     "grupos_comodin": 0,
     "contradiccion": false,
     "crawl_delay": null
    },
-   "aviso_caida": null,
+   "aviso_caida": "0 items frente a una media de 64 en las últimas 3 lecturas: ¿caída o cambio de formato?",
    "historial_items": [
     [
      "incremental",
@@ -2793,10 +3035,15 @@
     [
      "incremental",
      64
+    ],
+    [
+     "incremental",
+     0
     ]
    ],
-   "historial_leida": "2026-12-24T23:26:25+00:00",
+   "historial_leida": "2026-12-26T11:54:01+00:00",
    "historial_aporta": [
+    25,
     25,
     25,
     25
@@ -2818,16 +3065,16 @@
    "detalle": "",
    "paginas": 1,
    "items": 7,
-   "fin": "tope",
+   "fin": "fecha",
    "fecha_min": "2025-06-10",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 54,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://silverliningmusic.co.uk/robots.txt",
-    "fecha": "2026-12-24T23:26:25+00:00",
+    "fecha": "2026-12-26T11:53:52+00:00",
     "estado": 200,
     "hash": "08c7faa413b0",
     "grupos_comodin": 1,
@@ -2847,10 +3094,15 @@
     [
      "incremental",
      7
+    ],
+    [
+     "incremental",
+     7
     ]
    ],
-   "historial_leida": "2026-12-24T23:26:30+00:00",
+   "historial_leida": "2026-12-26T11:53:53+00:00",
    "historial_aporta": [
+    7,
     7,
     7,
     7
@@ -2874,14 +3126,14 @@
    "items": 2,
    "fin": "tope",
    "fecha_min": "2027-02-19",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.escape-music.com/robots.txt",
-    "fecha": "2026-12-24T23:26:30+00:00",
+    "fecha": "2026-12-26T11:53:53+00:00",
     "estado": 404,
     "hash": null,
     "grupos_comodin": 0,
@@ -2901,10 +3153,15 @@
     [
      "incremental",
      2
+    ],
+    [
+     "incremental",
+     2
     ]
    ],
-   "historial_leida": "2026-12-24T23:26:37+00:00",
+   "historial_leida": "2026-12-26T11:53:55+00:00",
    "historial_aporta": [
+    2,
     2,
     2,
     2
@@ -2928,14 +3185,14 @@
    "items": 866,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 7,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://heavyharmonies.com/robots.txt",
-    "fecha": "2026-12-24T23:24:20+00:00",
+    "fecha": "2026-12-26T11:51:30+00:00",
     "estado": 200,
     "hash": "9d72ee57c7f3",
     "grupos_comodin": 2,
@@ -2963,18 +3220,23 @@
     [
      "incremental",
      866
+    ],
+    [
+     "incremental",
+     866
     ]
    ],
-   "historial_leida": "2026-12-24T23:26:49+00:00",
+   "historial_leida": "2026-12-26T11:54:15+00:00",
    "historial_aporta": [
     0,
     30,
     30,
-    53
+    53,
+    54
    ],
    "aporta": {
-    "discos": 53,
-    "unicos": 13,
+    "discos": 54,
+    "unicos": 11,
     "resenas": 0,
     "menciones": 0
    },
@@ -2991,14 +3253,14 @@
    "items": 566,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 6,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://savingcountrymusic.com/robots.txt",
-    "fecha": "2026-12-24T23:24:11+00:00",
+    "fecha": "2026-12-26T11:51:22+00:00",
     "estado": 200,
     "hash": "de17b6033fc1",
     "grupos_comodin": 1,
@@ -3022,17 +3284,22 @@
     [
      "incremental",
      566
+    ],
+    [
+     "incremental",
+     566
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:00+00:00",
+   "historial_leida": "2026-12-26T11:54:21+00:00",
    "historial_aporta": [
     18,
     95,
     95,
-    98
+    98,
+    100
    ],
    "aporta": {
-    "discos": 98,
+    "discos": 100,
     "unicos": 2,
     "resenas": 0,
     "menciones": 0
@@ -3050,14 +3317,14 @@
    "items": 36,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 2,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://savingcountrymusic.com/robots.txt",
-    "fecha": "2026-12-24T23:24:11+00:00",
+    "fecha": "2026-12-26T11:51:22+00:00",
     "estado": 200,
     "hash": "de17b6033fc1",
     "grupos_comodin": 1,
@@ -3077,12 +3344,17 @@
     [
      "incremental",
      36
+    ],
+    [
+     "incremental",
+     36
     ]
    ],
-   "historial_leida": "2026-12-24T23:26:56+00:00",
+   "historial_leida": "2026-12-26T11:54:09+00:00",
    "historial_aporta": [
     32,
     35,
+    36,
     36
    ],
    "aporta": {
@@ -3104,14 +3376,14 @@
    "items": 25,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://holler.country/robots.txt",
-    "fecha": "2026-12-24T23:26:49+00:00",
+    "fecha": "2026-12-26T11:54:09+00:00",
     "estado": 200,
     "hash": "8ec5808629df",
     "grupos_comodin": 1,
@@ -3131,10 +3403,15 @@
     [
      "incremental",
      25
+    ],
+    [
+     "incremental",
+     25
     ]
    ],
-   "historial_leida": "2026-12-24T23:26:56+00:00",
+   "historial_leida": "2026-12-26T11:54:13+00:00",
    "historial_aporta": [
+    25,
     25,
     25,
     25
@@ -3158,14 +3435,14 @@
    "items": 79,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 2,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.countryuniverse.net/robots.txt",
-    "fecha": "2026-12-24T23:26:56+00:00",
+    "fecha": "2026-12-26T11:54:13+00:00",
     "estado": 200,
     "hash": "7cd90078866d",
     "grupos_comodin": 1,
@@ -3185,17 +3462,22 @@
     [
      "incremental",
      79
+    ],
+    [
+     "incremental",
+     79
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:02+00:00",
+   "historial_leida": "2026-12-26T11:54:19+00:00",
    "historial_aporta": [
     66,
     72,
-    80
+    80,
+    81
    ],
    "aporta": {
-    "discos": 80,
-    "unicos": 11,
+    "discos": 81,
+    "unicos": 8,
     "resenas": 0,
     "menciones": 0
    },
@@ -3212,14 +3494,14 @@
    "items": 20,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 2,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://rushonrock.com/robots.txt",
-    "fecha": "2026-12-24T23:26:56+00:00",
+    "fecha": "2026-12-26T11:54:15+00:00",
     "estado": 200,
     "hash": "472ef674eedf",
     "grupos_comodin": 1,
@@ -3239,10 +3521,15 @@
     [
      "incremental",
      20
+    ],
+    [
+     "incremental",
+     20
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:03+00:00",
+   "historial_leida": "2026-12-26T11:54:21+00:00",
    "historial_aporta": [
+    20,
     20,
     20,
     20
@@ -3266,14 +3553,14 @@
    "items": 50,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.loudersound.com/robots.txt",
-    "fecha": "2026-12-24T23:24:29+00:00",
+    "fecha": "2026-12-26T11:51:35+00:00",
     "estado": 200,
     "hash": "62b623bc4a64",
     "grupos_comodin": 1,
@@ -3293,17 +3580,22 @@
     [
      "incremental",
      50
+    ],
+    [
+     "incremental",
+     50
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:03+00:00",
+   "historial_leida": "2026-12-26T11:54:22+00:00",
    "historial_aporta": [
     49,
     50,
-    51
+    51,
+    52
    ],
    "aporta": {
-    "discos": 51,
-    "unicos": 4,
+    "discos": 52,
+    "unicos": 1,
     "resenas": 0,
     "menciones": 0
    },
@@ -3320,14 +3612,14 @@
    "items": 10,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 2,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://getreadytorock.me.uk/robots.txt",
-    "fecha": "2026-12-24T23:24:39+00:00",
+    "fecha": "2026-12-26T11:54:21+00:00",
     "estado": 200,
     "hash": "fcc85fb9ac86",
     "grupos_comodin": 1,
@@ -3347,12 +3639,17 @@
     [
      "incremental",
      10
+    ],
+    [
+     "incremental",
+     10
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:08+00:00",
+   "historial_leida": "2026-12-26T11:54:28+00:00",
    "historial_aporta": [
     9,
     9,
+    10,
     10
    ],
    "aporta": {
@@ -3369,12 +3666,12 @@
    "familia": "todas",
    "rol": "lista_anual",
    "estado": "ok",
-   "detalle": "https://www.yearendlists.com/category/2024-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2025-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/7 → HTTP 404;",
+   "detalle": "https://www.yearendlists.com/category/2024-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2025-albums/page/7 → HTTP 404; https://www.yearendlists.com/category/2026-albums/page/7 → HTTP 404; (lectura guardada)",
    "paginas": 21,
    "items": 15372,
    "fin": "tope",
    "fecha_min": "2024-09-05",
-   "lectura_desde": "2026-12-04",
+   "lectura_desde": "2026-12-05",
    "leidas": 18,
    "duplicados": 0,
    "anteriores": 0,
@@ -3388,7 +3685,6 @@
     "contradiccion": false,
     "crawl_delay": null
    },
-   "aviso_caida": null,
    "historial_items": [
     [
      "incremental",
@@ -3415,12 +3711,11 @@
     2851
    ],
    "aporta": {
-    "discos": 2851,
-    "unicos": 655,
+    "discos": 2859,
+    "unicos": 417,
     "resenas": 0,
     "menciones": 0
-   },
-   "aviso_aportacion": null
+   }
   },
   "shfl": {
    "nombre": "Shfl – selección de músicos y críticos",
@@ -3433,14 +3728,14 @@
    "items": 40,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 2,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://theshfl.com/robots.txt",
-    "fecha": "2026-12-24T23:27:03+00:00",
+    "fecha": "2026-12-26T11:54:21+00:00",
     "estado": 200,
     "hash": "79dee79efb7e",
     "grupos_comodin": 1,
@@ -3460,17 +3755,22 @@
     [
      "incremental",
      40
+    ],
+    [
+     "incremental",
+     40
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:08+00:00",
+   "historial_leida": "2026-12-26T11:54:25+00:00",
    "historial_aporta": [
     33,
     33,
-    41
+    41,
+    44
    ],
    "aporta": {
-    "discos": 41,
-    "unicos": 4,
+    "discos": 44,
+    "unicos": 3,
     "resenas": 0,
     "menciones": 0
    },
@@ -3487,14 +3787,14 @@
    "items": 50,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.rootsmusicreport.com/robots.txt",
-    "fecha": "2026-12-24T23:27:08+00:00",
+    "fecha": "2026-12-26T11:54:22+00:00",
     "estado": 200,
     "hash": "df499ea595b2",
     "grupos_comodin": 1,
@@ -3514,17 +3814,22 @@
     [
      "incremental",
      50
+    ],
+    [
+     "incremental",
+     50
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:12+00:00",
+   "historial_leida": "2026-12-26T11:54:25+00:00",
    "historial_aporta": [
     38,
     38,
-    47
+    47,
+    52
    ],
    "aporta": {
-    "discos": 47,
-    "unicos": 7,
+    "discos": 52,
+    "unicos": 6,
     "resenas": 0,
     "menciones": 0
    },
@@ -3541,14 +3846,14 @@
    "items": 50,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.rootsmusicreport.com/robots.txt",
-    "fecha": "2026-12-24T23:27:08+00:00",
+    "fecha": "2026-12-26T11:54:22+00:00",
     "estado": 200,
     "hash": "df499ea595b2",
     "grupos_comodin": 1,
@@ -3568,17 +3873,22 @@
     [
      "incremental",
      50
+    ],
+    [
+     "incremental",
+     50
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:10+00:00",
+   "historial_leida": "2026-12-26T11:54:27+00:00",
    "historial_aporta": [
     22,
     22,
+    35,
     35
    ],
    "aporta": {
     "discos": 35,
-    "unicos": 13,
+    "unicos": 9,
     "resenas": 0,
     "menciones": 0
    },
@@ -3595,14 +3905,14 @@
    "items": 50,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.rootsmusicreport.com/robots.txt",
-    "fecha": "2026-12-24T23:27:08+00:00",
+    "fecha": "2026-12-26T11:54:22+00:00",
     "estado": 200,
     "hash": "df499ea595b2",
     "grupos_comodin": 1,
@@ -3622,17 +3932,22 @@
     [
      "incremental",
      50
+    ],
+    [
+     "incremental",
+     50
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:18+00:00",
+   "historial_leida": "2026-12-26T11:54:29+00:00",
    "historial_aporta": [
     19,
     19,
+    42,
     42
    ],
    "aporta": {
     "discos": 42,
-    "unicos": 24,
+    "unicos": 23,
     "resenas": 0,
     "menciones": 0
    },
@@ -3649,14 +3964,14 @@
    "items": 50,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.rootsmusicreport.com/robots.txt",
-    "fecha": "2026-12-24T23:27:08+00:00",
+    "fecha": "2026-12-26T11:54:22+00:00",
     "estado": 200,
     "hash": "df499ea595b2",
     "grupos_comodin": 1,
@@ -3676,17 +3991,22 @@
     [
      "incremental",
      50
+    ],
+    [
+     "incremental",
+     50
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:14+00:00",
+   "historial_leida": "2026-12-26T11:54:31+00:00",
    "historial_aporta": [
     22,
     23,
+    40,
     40
    ],
    "aporta": {
     "discos": 40,
-    "unicos": 17,
+    "unicos": 14,
     "resenas": 0,
     "menciones": 0
    },
@@ -3703,14 +4023,14 @@
    "items": 50,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.rootsmusicreport.com/robots.txt",
-    "fecha": "2026-12-24T23:27:08+00:00",
+    "fecha": "2026-12-26T11:54:22+00:00",
     "estado": 200,
     "hash": "df499ea595b2",
     "grupos_comodin": 1,
@@ -3730,17 +4050,22 @@
     [
      "incremental",
      50
+    ],
+    [
+     "incremental",
+     50
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:16+00:00",
+   "historial_leida": "2026-12-26T11:54:33+00:00",
    "historial_aporta": [
     27,
     27,
-    44
+    44,
+    45
    ],
    "aporta": {
-    "discos": 44,
-    "unicos": 17,
+    "discos": 45,
+    "unicos": 15,
     "resenas": 0,
     "menciones": 0
    },
@@ -3757,14 +4082,14 @@
    "items": 10,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://rushonrock.com/robots.txt",
-    "fecha": "2026-12-24T23:26:56+00:00",
+    "fecha": "2026-12-26T11:54:15+00:00",
     "estado": 200,
     "hash": "472ef674eedf",
     "grupos_comodin": 1,
@@ -3784,16 +4109,21 @@
     [
      "incremental",
      10
+    ],
+    [
+     "incremental",
+     10
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:18+00:00",
+   "historial_leida": "2026-12-26T11:54:31+00:00",
    "historial_aporta": [
     8,
     8,
-    10
+    10,
+    11
    ],
    "aporta": {
-    "discos": 10,
+    "discos": 11,
     "unicos": 2,
     "resenas": 0,
     "menciones": 0
@@ -3811,14 +4141,14 @@
    "items": 50,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 2,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.synthpopfanatic.com/robots.txt",
-    "fecha": "2026-12-24T23:27:18+00:00",
+    "fecha": "2026-12-26T11:54:31+00:00",
     "estado": 200,
     "hash": "45a58a96fe1f",
     "grupos_comodin": 1,
@@ -3838,12 +4168,17 @@
     [
      "incremental",
      50
+    ],
+    [
+     "incremental",
+     50
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:24+00:00",
+   "historial_leida": "2026-12-26T11:54:37+00:00",
    "historial_aporta": [
     46,
     46,
+    49,
     49
    ],
    "aporta": {
@@ -3865,14 +4200,14 @@
    "items": 35,
    "fin": "tope",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://post-punk.com/robots.txt",
-    "fecha": "2026-12-24T23:27:18+00:00",
+    "fecha": "2026-12-26T11:54:31+00:00",
     "estado": 200,
     "hash": "f4a90f0d70f1",
     "grupos_comodin": 1,
@@ -3892,12 +4227,17 @@
     [
      "incremental",
      35
+    ],
+    [
+     "incremental",
+     35
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:25+00:00",
+   "historial_leida": "2026-12-26T11:54:38+00:00",
    "historial_aporta": [
     24,
     24,
+    27,
     27
    ],
    "aporta": {
@@ -3919,7 +4259,7 @@
    "items": 0,
    "fin": "",
    "fecha_min": null,
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 0,
    "duplicados": 0,
    "anteriores": 0,
@@ -3937,10 +4277,15 @@
     [
      "incremental",
      0
+    ],
+    [
+     "incremental",
+     0
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:28+00:00",
+   "historial_leida": "2026-12-26T11:54:37+00:00",
    "historial_aporta": [
+    0,
     0,
     0,
     0
@@ -3964,14 +4309,14 @@
    "items": 650,
    "fin": "tope",
    "fecha_min": "2026-01-02",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 2,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://ultimateclassicrock.com/robots.txt",
-    "fecha": "2026-12-24T23:27:25+00:00",
+    "fecha": "2026-12-26T11:54:37+00:00",
     "estado": 200,
     "hash": "2d64ab9fe24c",
     "grupos_comodin": 1,
@@ -3995,18 +4340,23 @@
     [
      "incremental",
      650
+    ],
+    [
+     "incremental",
+     650
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:29+00:00",
+   "historial_leida": "2026-12-26T11:54:41+00:00",
    "historial_aporta": [
     451,
     494,
     515,
-    529
+    529,
+    535
    ],
    "aporta": {
-    "discos": 529,
-    "unicos": 304,
+    "discos": 535,
+    "unicos": 302,
     "resenas": 0,
     "menciones": 0
    },
@@ -4023,14 +4373,14 @@
    "items": 4,
    "fin": "tope",
    "fecha_min": "2026-03-13",
-   "lectura_desde": "2026-12-03",
+   "lectura_desde": "2026-12-05",
    "leidas": 1,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://www.burningmindsgroup.com/robots.txt",
-    "fecha": "2026-12-24T23:27:28+00:00",
+    "fecha": "2026-12-26T11:54:37+00:00",
     "estado": 200,
     "hash": null,
     "grupos_comodin": 0,
@@ -4054,11 +4404,16 @@
     [
      "incremental",
      4
+    ],
+    [
+     "incremental",
+     4
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:31+00:00",
+   "historial_leida": "2026-12-26T11:54:40+00:00",
    "historial_aporta": [
     0,
+    4,
     4,
     4,
     4
@@ -4079,17 +4434,17 @@
    "estado": "ok",
    "detalle": "",
    "paginas": 1,
-   "items": 9,
+   "items": 7,
    "fin": "sin_entradas",
-   "fecha_min": "2026-12-03",
-   "lectura_desde": "2026-12-03",
-   "leidas": 12,
+   "fecha_min": "2026-12-06",
+   "lectura_desde": "2026-12-05",
+   "leidas": 9,
    "duplicados": 0,
    "anteriores": 0,
    "aviso": "",
    "robots_info": {
     "url": "https://folking.com/robots.txt",
-    "fecha": "2026-12-24T23:27:29+00:00",
+    "fecha": "2026-12-26T11:54:38+00:00",
     "estado": 200,
     "hash": "eed5c9c3b9d6",
     "grupos_comodin": 1,
@@ -4113,69 +4468,100 @@
     [
      "incremental",
      9
+    ],
+    [
+     "incremental",
+     7
     ]
    ],
-   "historial_leida": "2026-12-24T23:27:32+00:00",
+   "historial_leida": "2026-12-26T11:54:40+00:00",
    "historial_aporta": [
     736,
     744,
     753,
-    753
+    753,
+    761
    ],
    "aporta": {
-    "discos": 373,
-    "unicos": 198,
-    "resenas": 380,
+    "discos": 376,
+    "unicos": 174,
+    "resenas": 385,
     "menciones": 0
    },
    "aviso_aportacion": null
   }
  },
  "ejecucion": {
-  "id": "51917177863-1",
+  "id": "51943309897-1",
   "rama": "main",
-  "sha": "34eefc9a32",
-  "fecha": "2026-12-26T07:46:02+00:00",
-  "modo": "completa"
+  "sha": "28b9b20de4",
+  "fecha": "2026-12-26T11:51:21+00:00",
+  "modo": "incremental"
  },
- "lectura_desde": "2024-12-18",
+ "lectura_desde": "2026-12-05",
  "bloqueadas_nuevas": {},
  "copia_musicbrainz": {
   "volcado": "20261216-002810",
   "discos": 523255,
   "completados": {
    "sellos": 0,
-   "canciones": 0,
+   "números de canciones": 0,
    "idiomas": 0,
    "créditos": 0,
-   "en otro idioma": 2
+   "en otro idioma": 2,
+   "listas de canciones": 0
   }
  },
  "musicbrainz": {
-  "consultas": 310,
-  "llamadas_reales": 310,
-  "desde_cache": 0,
+  "consultas": 1705,
+  "llamadas_reales": 1699,
+  "desde_cache": 6,
   "bloqueado": null,
-  "desde_volcado": 88,
-  "desde_copia": 615,
-  "segundos_fase": 1338,
-  "segundos_por_llamada": 33.12,
+  "desde_volcado": 241,
+  "desde_copia": 891,
+  "segundos_fase": 10518,
+  "segundos_por_llamada": 49.06,
   "hilos": 8
  },
  "hosts_caidos": {},
  "bandcamp": {
-  "paginas": 79,
+  "paginas": 600,
   "bloqueado": null
  },
- "peticiones": 951,
+ "peticiones": 14313,
  "hosts_bloqueados": {},
  "menciones": {
-  "total": 0,
-  "sin_pareja": 0,
-  "emparejadas": 0,
-  "por_fuente": {}
+  "total": 716,
+  "sin_pareja": 144,
+  "emparejadas": 572,
+  "por_fuente": {
+   "glide": {
+    "total": 42,
+    "emparejadas": 25,
+    "sin_pareja": 17
+   },
+   "louder": {
+    "total": 16,
+    "emparejadas": 3,
+    "sin_pareja": 13
+   },
+   "nodepression": {
+    "total": 14,
+    "emparejadas": 10,
+    "sin_pareja": 4
+   },
+   "stereogum_aotw": {
+    "total": 80,
+    "emparejadas": 69,
+    "sin_pareja": 11
+   },
+   "tlobf": {
+    "total": 564,
+    "emparejadas": 465,
+    "sin_pareja": 99
+   }
+  }
  },
- "fecha_lectura_parcial": "2026-12-26",
  "busqueda_inversa": {
   "fecha": "2026-12-26",
   "segundos": 208.6,
@@ -4506,378 +4892,5 @@
    "sha": "34eefc9a32",
    "fecha": "2026-12-26T08:22:37+00:00"
   }
- },
- "reparado_desde": "404421ea266ecdbe1b7eca6b38b8576555469ecd",
- "etiquetas_extra": {
-  "discos_sin_subgenero": 8101,
-  "con_subgenero_tras_extra": 32,
-  "consultas": {
-   "wikidata": 6,
-   "deezer": 812,
-   "discogs": 50,
-   "theaudiodb": 58,
-   "tidal": 17
-  },
-  "omitidas": {
-   "theaudiodb": 28
-  },
-  "llamadas_reales": {
-   "wikidata": 6,
-   "discogs": 49,
-   "deezer": 694,
-   "theaudiodb": 58,
-   "tidal": 17
-  },
-  "desde_cache": {
-   "deezer": 118,
-   "discogs": 1
-  },
-  "bloqueos": {},
-  "avisos": [],
-  "discos_con_error": 1,
-  "errores_disco": [
-   {
-    "disco": "Pet Shop Boys – A Man From the Future",
-    "motivo": "Caida: anydecentmusic.com: robots.txt no se pudo bajar (anydecentmusic.com: SSLError): no se puede saber qué permite"
-   }
-  ]
- },
- "clasificacion": {
-  "version_reglas": "e300961c524d",
-  "huella": "6e558370de32",
-  "candidatos": "c354b899893f",
-  "fecha": "2026-12-26",
-  "discos": 21237,
-  "cambian_subgenero_segunda_pasada": 2,
-  "etiquetas_pendientes": 0,
-  "acierto": {
-   "calibracion": 81.2,
-   "prueba": 65.1
-  },
-  "descartes_por_motivo": {
-   "clasificación: otra versión de «Low End Love Songs (2024)»": 1,
-   "clasificación: idioma por (por los títulos de sus canciones)": 20,
-   "clasificación: no es un disco nuevo («OST» en el título)": 10,
-   "clasificación: no es un disco nuevo («1991-08» en el título)": 1,
-   "clasificación: no es un disco nuevo («1990-03» en el título)": 1,
-   "clasificación: no es un disco nuevo («(Deluxe» en el título)": 72,
-   "clasificación: no es un disco nuevo («'74 WNEW broadcast» en el título)": 1,
-   "clasificación: no es un disco nuevo («2006–2008» en el título)": 1,
-   "clasificación: no es un disco nuevo («2026-08» en el título)": 1,
-   "clasificación: edición ampliada de «Adam» (2026-01-14)": 1,
-   "clasificación: no es un disco nuevo («Original Soundtrack» en el título)": 18,
-   "clasificación: edición ampliada de «Chrysopoeian Waves» (2025-01-01)": 1,
-   "clasificación: no es un disco nuevo («1991-1997» en el título)": 4,
-   "clasificación: no es un disco nuevo («1972-1984» en el título)": 1,
-   "clasificación: edición ampliada de «Burnout Days» (2025-01-24)": 1,
-   "clasificación: edición ampliada de «EUSEXUA» (2025-01-24)": 1,
-   "clasificación: no es un disco nuevo («Deluxe» en el título)": 12,
-   "clasificación: otra versión de «Jiminy (2023)»": 1,
-   "clasificación: idioma spa (por los títulos de sus canciones)": 44,
-   "clasificación: edición ampliada de «POST» (2025-09-08)": 1,
-   "clasificación: otra versión de «VENGEANCE (2024)»": 1,
-   "clasificación: edición ampliada de «Slowly, It Dawns» (2025-01-17)": 1,
-   "clasificación: no es un disco nuevo (la fuente lo etiqueta «boxset»)": 3,
-   "clasificación: no es un disco nuevo («(deluxe» en el título)": 4,
-   "clasificación: no es un disco nuevo («1989–1991» en el título)": 1,
-   "clasificación: otra versión de un disco: MusicBrainz no lo tiene como disco propio": 24,
-   "clasificación: sesión de radio («Audiotree»)": 14,
-   "clasificación: edición ampliada de «The Animal» (2025-10-03)": 1,
-   "clasificación: no es un disco nuevo («2008 - 2023» en el título)": 1,
-   "clasificación: no es un disco nuevo («2018-2021» en el título)": 1,
-   "clasificación: no es un disco nuevo («Deluxe Edition» en el título)": 15,
-   "clasificación: otra versión de «Wither//Without (2024)»": 1,
-   "clasificación: no es un disco nuevo (la fuente lo etiqueta «Reissues»)": 13,
-   "clasificación: idioma nld (por los títulos de sus canciones)": 7,
-   "clasificación: idioma isl (por los títulos de sus canciones)": 2,
-   "clasificación: no es un disco nuevo («Broadcast Concert (City Hall Plaza, San Francisco, USA, 8th June 1979» en el título)": 1,
-   "clasificación: no es un disco nuevo («Original Motion Picture Soundtrack» en el título)": 11,
-   "clasificación: idioma jpn (por los títulos de sus canciones)": 2,
-   "clasificación: no es un disco nuevo («1978–81» en el título)": 1,
-   "clasificación: sesión de radio («Peel Sessions»)": 2,
-   "clasificación: idioma fra (por los títulos de sus canciones)": 61,
-   "clasificación: sesión de radio («KEXP»)": 5,
-   "clasificación: otra versión de «GHOSTWRITER»": 1,
-   "clasificación: edición ampliada de «Wildfires» (2025-02-28)": 1,
-   "clasificación: idioma srp (por los títulos de sus canciones)": 5,
-   "clasificación: edición ampliada de «Northern Sky» (2025-02-21)": 1,
-   "clasificación: no es un disco nuevo («2025-02» en el título)": 1,
-   "clasificación: idioma fin (por los títulos de sus canciones)": 6,
-   "clasificación: edición ampliada de «Clann» (2025-04-04)": 1,
-   "clasificación: edición ampliada de «WONDERLOVE» (2025-02-07)": 2,
-   "clasificación: no es un disco nuevo («1996-1997» en el título)": 1,
-   "clasificación: no es un disco nuevo («1977 (Remastered, Live On Broadcasting» en el título)": 1,
-   "clasificación: no es un disco nuevo («1978 (Remastered, Live On Broadcasting» en el título)": 1,
-   "clasificación: otra versión de «TIMELESS (2024)»": 1,
-   "clasificación: no es un disco nuevo («1975 RTL broadcast» en el título)": 1,
-   "clasificación: no es un disco nuevo («Broadcast 1970» en el título)": 1,
-   "clasificación: otra versión de «Everything's Fine (2026)»": 1,
-   "clasificación: no es un disco nuevo («(Redux» en el título)": 5,
-   "clasificación: otra versión de «Only Dust Remains (2025)»": 1,
-   "clasificación: no es un disco nuevo («2009 - 2012» en el título)": 1,
-   "clasificación: no es un disco nuevo («Expanded» en el título)": 2,
-   "clasificación: otra versión de «New Weird Florida Episode One (2025)»": 1,
-   "clasificación: sesión de radio («2 Meter Sessions»)": 8,
-   "clasificación: edición ampliada de «The Great Western Road» (2025-03-21)": 1,
-   "clasificación: edición ampliada de «LOVER ON RENT» (2025-04-30)": 1,
-   "clasificación: no es un disco nuevo («2020-2025» en el título)": 1,
-   "clasificación: edición ampliada de «Halo on the Inside» (2025-03-14)": 1,
-   "clasificación: otra versión de «Outside Space (2018)»": 1,
-   "clasificación: idioma deu (por los títulos de sus canciones)": 28,
-   "clasificación: edición ampliada de «Mayhem» (2025-03-07)": 1,
-   "clasificación: no es un disco nuevo («1975-2025» en el título)": 1,
-   "clasificación: otra versión de «To Cy & Lee: Instrumentals, Vol. 1 (2020)»": 1,
-   "clasificación: edición ampliada de «…and The Mermaid» (2025-09-26)": 1,
-   "clasificación: no es un disco nuevo («Redux» en el título)": 5,
-   "clasificación: edición ampliada de «KOREAN» (2025-04-28)": 1,
-   "clasificación: no es un disco nuevo («2015-2025» en el título)": 1,
-   "clasificación: otra versión de «Digital Dream (2024)»": 1,
-   "clasificación: otra versión de «Artifex (2025)»": 1,
-   "clasificación: idioma kor (por los títulos de sus canciones)": 1,
-   "clasificación: otra versión de «Maps (2023)»": 1,
-   "clasificación: no es un disco nuevo («1988 (Remastered, Live On Broadcasting» en el título)": 1,
-   "clasificación: otra versión de «Is There Anything You Want to Say? (2025)»": 1,
-   "clasificación: idioma ita (por los títulos de sus canciones)": 24,
-   "clasificación: no es un disco nuevo («Greatest Hits» en el título)": 14,
-   "clasificación: no es un disco nuevo («1977–1978» en el título)": 1,
-   "clasificación: otra versión de «Life is Violence (2025)»": 1,
-   "clasificación: no es un disco nuevo («1981-82» en el título)": 1,
-   "clasificación: no es un disco nuevo («2019–2023» en el título)": 1,
-   "clasificación: edición ampliada de «A Requiem» (2025-04-04)": 1,
-   "clasificación: idioma pol (por los títulos de sus canciones)": 5,
-   "clasificación: idioma swe (por los títulos de sus canciones)": 7,
-   "clasificación: otra versión de «Buried Realm (2022)»": 1,
-   "clasificación: otra versión de «The Dormant Darkness (2025)»": 1,
-   "clasificación: no es un disco nuevo («1970-72» en el título)": 1,
-   "clasificación: edición ampliada de «FOREVER» (2025-05-16)": 1,
-   "clasificación: no es un disco nuevo («2018-2023» en el título)": 1,
-   "clasificación: otra versión de «Hegemony (2025)»": 1,
-   "clasificación: no es un disco nuevo («(DELUXE» en el título)": 1,
-   "clasificación: edición ampliada de «That's Showbiz Baby!» (2025-09-12)": 1,
-   "clasificación: no es un disco nuevo («1963–1971» en el título)": 1,
-   "clasificación: edición ampliada de «Foreign Tongues» (2026-07-10)": 1,
-   "clasificación: otra versión de «Aftermath (1966)»": 1,
-   "clasificación: edición ampliada de «Evangeline vs. The Machine» (2025-05-02)": 1,
-   "clasificación: no es un disco nuevo («1996-1998» en el título)": 1,
-   "clasificación: edición ampliada de «The Rubber Teeth Talk» (2025-06-27)": 1,
-   "clasificación: no es un disco nuevo («2019–2025» en el título)": 1,
-   "clasificación: otra versión de «Brett Young (2017)»": 1,
-   "clasificación: edición ampliada de «Brett Young (Platinum Edition)» (2026-08-07)": 1,
-   "clasificación: no es un disco nuevo («DELUXE» en el título)": 3,
-   "clasificación: no es un disco nuevo («Broadcast 1983» en el título)": 1,
-   "clasificación: no es un disco nuevo («1979-1988» en el título)": 1,
-   "clasificación: otra versión de «Side Character In My Own Life (2025)»": 1,
-   "clasificación: no es un disco nuevo («(Expanded» en el título)": 10,
-   "clasificación: no es un disco nuevo («ost» en el título)": 3,
-   "clasificación: otra versión de «Downtown Castles Can Never Block the Sun (2018)»": 1,
-   "clasificación: edición ampliada de «Iron» (2025-07-25)": 1,
-   "clasificación: edición ampliada de «The Revenge of Alice Cooper» (2025-07-25)": 1,
-   "clasificación: no es un disco nuevo («1992 broadcast» en el título)": 1,
-   "clasificación: idioma tur (por los títulos de sus canciones)": 1,
-   "clasificación: no es un disco nuevo («Broadcast Recording 1993» en el título)": 1,
-   "clasificación: no es un disco nuevo («2003-2021» en el título)": 1,
-   "clasificación: otra versión de «Volume III (Climbing the Bone Mountain) (2025)»": 1,
-   "clasificación: edición ampliada de «NOTHING LEFT TO SAY» (2026-05-17)": 1,
-   "clasificación: edición ampliada de «From Me» (2025-08-29)": 1,
-   "clasificación: edición ampliada de «Portal» (2025-08-29)": 1,
-   "clasificación: no es un disco nuevo («1984-1998» en el título)": 1,
-   "clasificación: edición ampliada de «The Clearing» (2025-08-22)": 1,
-   "clasificación: edición ampliada de «ALL IS BEAUTIFUL… BECAUSE WE’RE DOOMED» (2025-08-22)": 1,
-   "clasificación: no es un disco nuevo («2010-2023» en el título)": 1,
-   "clasificación: edición ampliada de «Into Darkness» (2025-08-16)": 1,
-   "clasificación: otra versión de «Zoom (1998)»": 1,
-   "clasificación: idioma cat (por los títulos de sus canciones)": 3,
-   "clasificación: no es un disco nuevo («2003–2009» en el título)": 1,
-   "clasificación: no es un disco nuevo («2022-2024» en el título)": 1,
-   "clasificación: no es un disco nuevo («broadcast 1993» en el título)": 1,
-   "clasificación: otra versión de «OPVS NOIR Vol. 1 (2025)»": 1,
-   "clasificación: otra versión de «OPVS NOIR Vol. 2 (2025)»": 1,
-   "clasificación: otra versión de «OPVS NOIR Vol. 3 (2026)»": 1,
-   "clasificación: edición ampliada de «PNEUMA» (2025-11-08)": 1,
-   "clasificación: edición ampliada de «Everything I Wanted» (2025-09-19)": 1,
-   "clasificación: edición ampliada de «Back To Earth» (2025-09-19)": 1,
-   "clasificación: otra versión de «The Color Clear (2015)»": 1,
-   "clasificación: otra versión de «Crystal Eyes (2026)»": 1,
-   "clasificación: alfabeto no latino (no es un disco en inglés)": 1,
-   "clasificación: no es un disco nuevo («1970 – 1988» en el título)": 1,
-   "clasificación: idioma ces (por los títulos de sus canciones)": 1,
-   "clasificación: no es un disco nuevo («1991-1998» en el título)": 1,
-   "clasificación: edición ampliada de «Take it or leave it» (2025-10-31)": 1,
-   "clasificación: otra versión de «DIARY FOR THE LONELY HEARTS (2025)»": 1,
-   "clasificación: edición ampliada de «Debbie Downers» (2025-10-24)": 1,
-   "clasificación: otra versión de «Cataclysm (2025)»": 1,
-   "clasificación: edición ampliada de «Shadows» (2025-10-20)": 2,
-   "clasificación: otra versión de «Woe (2022)»": 1,
-   "clasificación: no es un disco nuevo («1977-1979» en el título)": 1,
-   "clasificación: edición ampliada de «Oblio» (2025-10-16)": 1,
-   "clasificación: no es un disco nuevo («Listen to» en el título)": 2,
-   "clasificación: no es un disco nuevo («1970-1981» en el título)": 1,
-   "clasificación: edición ampliada de «Stay Here Where It's Warm» (2025-10-09)": 1,
-   "clasificación: edición ampliada de «Worldwide» (2025-10-03)": 1,
-   "clasificación: no es un disco nuevo («1980 - 1984» en el título)": 1,
-   "clasificación: no es un disco nuevo («1980-1984» en el título)": 1,
-   "clasificación: edición ampliada de «Cherry Valley» (2025-10-03)": 1,
-   "clasificación: otra versión de «Heartbreak City (2025)»": 1,
-   "clasificación: edición ampliada de «With You» (2025-11-14)": 1,
-   "clasificación: edición ampliada de «Everyone’s a Star!» (2025-11-14)": 1,
-   "clasificación: no es un disco nuevo («2024–09» en el título)": 1,
-   "clasificación: edición ampliada de «The Haunting of Us» (2025-12-05)": 1,
-   "clasificación: otra versión de «Leap.....Year 29 February, 2028»": 1,
-   "clasificación: edición ampliada de «Waking Up» (2026-01-30)": 1,
-   "clasificación: no es un disco nuevo («1997-1999» en el título)": 1,
-   "clasificación: edición ampliada de «Act I» (2026-01-23)": 1,
-   "clasificación: otra versión de «Dreamer+ (2026)»": 1,
-   "clasificación: no es un disco nuevo («1970-1974» en el título)": 1,
-   "clasificación: idioma dan (por los títulos de sus canciones)": 2,
-   "clasificación: edición ampliada de «Speed Kills» (2026-02-19)": 1,
-   "clasificación: no es un disco nuevo («Broadcast, 2004» en el título)": 1,
-   "clasificación: edición ampliada de «VICECORE» (2026-02-06)": 1,
-   "clasificación: recopilatorio de varios artistas u homenaje": 10,
-   "clasificación: edición ampliada de «Torn» (2026-03-06)": 1,
-   "clasificación: no es un disco nuevo («2026-04» en el título)": 2,
-   "clasificación: otra versión de «Beautiful Day»": 1,
-   "clasificación: no es un disco nuevo («1970-1978» en el título)": 1,
-   "clasificación: edición ampliada de «Don’t Be So Mean!» (2026-04-17)": 1,
-   "clasificación: edición ampliada de «Cruel World» (2026-04-10)": 1,
-   "clasificación: no es un disco nuevo («1992–1999» en el título)": 1,
-   "clasificación: no es un disco nuevo («Broadcast 2001» en el título)": 1,
-   "clasificación: idioma zho (por los títulos de sus canciones)": 2,
-   "clasificación: edición ampliada de «MUSICK» (2026-05-01)": 1,
-   "clasificación: no es un disco nuevo («2016-2026» en el título)": 1,
-   "clasificación: otra versión de «Circadian Promise (2026)»": 1,
-   "clasificación: edición ampliada de «Dirty Blonde» (2026-06-12)": 1,
-   "clasificación: edición ampliada de «Sunriser» (2026-06-05)": 1,
-   "clasificación: edición ampliada de «Wicked: For Good – The Soundtrack» (2025-11-21)": 1,
-   "clasificación: edición ampliada de «Get It Honest» (2026-07-24)": 1,
-   "clasificación: no es un disco nuevo («1976-1977» en el título)": 1,
-   "clasificación: otra versión de «Cabin Fever (Deluxe)»": 1,
-   "clasificación: idioma hun (por los títulos de sus canciones)": 2,
-   "clasificación: otra versión de «Cyberstrictive (2024)»": 1,
-   "clasificación: no es un disco nuevo («1995-1998» en el título)": 1,
-   "clasificación: otra versión de «The Dark (2026)»": 1,
-   "clasificación: otra versión de «Love on a High Floor (2026)»": 1,
-   "clasificación: no es un disco nuevo («2026-11» en el título)": 1,
-   "clasificación: no es un disco nuevo («2006-2012» en el título)": 1,
-   "clasificación: idioma nor (por los títulos de sus canciones)": 4,
-   "clasificación: edición ampliada de «Live from the Rainbow Theatre» (2025-04-12)": 1,
-   "clasificación: no es un disco nuevo («1956-1963» en el título)": 2,
-   "clasificación: no es un disco nuevo («2021–2023» en el título)": 1,
-   "clasificación: no es un disco nuevo («1980 - 1985» en el título)": 1,
-   "clasificación: no es un disco nuevo (la fuente lo etiqueta «compilation»)": 1,
-   "clasificación: no es un disco nuevo («2006-2009» en el título)": 1,
-   "clasificación: no es un disco nuevo («1968-75» en el título)": 1,
-   "clasificación: no es un disco nuevo («1984-1991» en el título)": 1,
-   "clasificación: no es un disco nuevo («1993-2011» en el título)": 1,
-   "clasificación: no es un disco nuevo («1992-2011» en el título)": 1,
-   "clasificación: no es un disco nuevo (la fuente lo etiqueta «Box Set»)": 1,
-   "clasificación: no es un disco nuevo («1963-64» en el título)": 1,
-   "clasificación: no es un disco nuevo («1978-1982» en el título)": 1,
-   "clasificación: no es un disco nuevo («1930 – 1940» en el título)": 1,
-   "clasificación: no es un disco nuevo («1973-1983» en el título)": 1,
-   "clasificación: no es un disco nuevo («1973-75» en el título)": 2,
-   "clasificación: no es un disco nuevo («1929-2025» en el título)": 1,
-   "clasificación: no es un disco nuevo (la fuente lo etiqueta «Compilation»)": 1,
-   "clasificación: otra versión de «Loose Talk (2025)»": 1,
-   "clasificación: no es un disco nuevo («2003 - 2008» en el título)": 1,
-   "clasificación: no es un disco nuevo («1974-76» en el título)": 1,
-   "clasificación: no es un disco nuevo («1981-85» en el título)": 1,
-   "clasificación: no es un disco nuevo («1967-70» en el título)": 2,
-   "clasificación: no es un disco nuevo («1982-92» en el título)": 1,
-   "clasificación: no es un disco nuevo («1989-93» en el título)": 1,
-   "clasificación: no es un disco nuevo («1974-1982» en el título)": 1,
-   "clasificación: no es un disco nuevo («1962-79» en el título)": 1,
-   "clasificación: no es un disco nuevo («deluxe» en el título)": 1,
-   "clasificación: no es un disco nuevo («1969-78» en el título)": 1,
-   "clasificación: no es un disco nuevo («The Best of 2025» en el título)": 1,
-   "clasificación: no es un disco nuevo («The Best of 2026» en el título)": 1,
-   "clasificación: no es un disco nuevo («1976-78» en el título)": 1,
-   "clasificación: no es un disco nuevo («1995 – 2002» en el título)": 1,
-   "clasificación: otra versión de «Neck Deep (2024)»": 1,
-   "clasificación: no es un disco nuevo («1979 - 1982» en el título)": 1,
-   "clasificación: otra versión de «Eye to the Telescope (2004)»": 1,
-   "clasificación: no es un disco nuevo («1972-74» en el título)": 2,
-   "clasificación: otra versión de «BADLANDS (2015)»": 1,
-   "clasificación: no es un disco nuevo («1973-74» en el título)": 1,
-   "clasificación: no es un disco nuevo («1975-77» en el título)": 1,
-   "clasificación: no es un disco nuevo («1965-99» en el título)": 1,
-   "clasificación: no es un disco nuevo («- Deluxe» en el título)": 1,
-   "clasificación: no es un disco nuevo («1982-2021» en el título)": 1,
-   "clasificación: no es un disco nuevo («1987-1992» en el título)": 1,
-   "clasificación: no es un disco nuevo («1987-92» en el título)": 1,
-   "clasificación: no es un disco nuevo («1963-70» en el título)": 1,
-   "clasificación: no es un disco nuevo («1961-1962» en el título)": 1,
-   "clasificación: otra versión de «Dream Come True (1986)»": 1,
-   "clasificación: otra versión de «The Story of a Young Heart (1984)»": 1,
-   "clasificación: no es un disco nuevo («1987 -1990» en el título)": 1,
-   "clasificación: no es un disco nuevo («1969-74» en el título)": 1,
-   "clasificación: no es un disco nuevo («1977-88» en el título)": 1,
-   "clasificación: no es un disco nuevo («1979-1985» en el título)": 1,
-   "clasificación: no es un disco nuevo («1971-1972» en el título)": 1,
-   "clasificación: no es un disco nuevo («1976-77» en el título)": 1,
-   "clasificación: no es un disco nuevo («1969-1974» en el título)": 1,
-   "clasificación: edición ampliada de «Live & Loud» (2026-03-18)": 1,
-   "clasificación: no es un disco nuevo («1965-69» en el título)": 1,
-   "clasificación: no es un disco nuevo (la fuente lo etiqueta «Box sets»)": 4,
-   "clasificación: no es un disco nuevo («2009-2012» en el título)": 1,
-   "clasificación: no es un disco nuevo («2001-2003» en el título)": 1,
-   "clasificación: no es un disco nuevo («1985-1999» en el título)": 1,
-   "clasificación: no es un disco nuevo («1981-1990» en el título)": 1,
-   "clasificación: no es un disco nuevo («1999-2007» en el título)": 1,
-   "clasificación: no es un disco nuevo («1984-1992» en el título)": 1,
-   "clasificación: no es un disco nuevo («1994 - 2024» en el título)": 1,
-   "clasificación: no es un disco nuevo («1972-1980» en el título)": 1,
-   "clasificación: no es un disco nuevo («1929-41» en el título)": 1,
-   "clasificación: no es un disco nuevo («1975-83» en el título)": 1,
-   "clasificación: no es un disco nuevo («1984–2025» en el título)": 1,
-   "clasificación: otra versión de «Eyes Open (2006)»": 1,
-   "clasificación: no es un disco nuevo («1992–2010» en el título)": 1,
-   "clasificación: no es un disco nuevo («1923-1928» en el título)": 1,
-   "clasificación: no es un disco nuevo («1993-1997» en el título)": 1,
-   "clasificación: no es un disco nuevo («1980-85» en el título)": 1,
-   "clasificación: no es un disco nuevo («-Redux» en el título)": 1,
-   "clasificación: idioma rus (por los títulos de sus canciones)": 1,
-   "clasificación: no es un disco nuevo («1992-2025» en el título)": 1,
-   "clasificación: no es un disco nuevo («2019-2024» en el título)": 1,
-   "clasificación: otra versión de «LK99 (2026)»": 1,
-   "clasificación: no es un disco nuevo («1996-2006» en el título)": 1,
-   "clasificación: no es un disco nuevo («1974-1976» en el título)": 1,
-   "clasificación: no es un disco nuevo («1982-1987» en el título)": 1,
-   "clasificación: no es un disco nuevo («1981-1984» en el título)": 1,
-   "clasificación: no es un disco nuevo («1989-1993» en el título)": 1,
-   "clasificación: no es un disco nuevo («1998–2003» en el título)": 1,
-   "clasificación: no es un disco nuevo («1957-61» en el título)": 1,
-   "clasificación: no es un disco nuevo («1973-1975» en el título)": 1,
-   "clasificación: fuente mixta y ningún subgénero de la taxonomía": 3885,
-   "clasificación: sin datos aún (fuente mixta y ninguna etiqueta; se reintenta al llegar etiquetas)": 981,
-   "clasificación: EP según Deezer": 130,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-26 (2024-10-07)": 2,
-   "clasificación: revisado a mano, recopilatorio": 1,
-   "clasificación: SINGLE según Deezer": 5,
-   "clasificación: sin fecha conocida (solo sale en listas que mezclan años)": 17,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-26 (2024-10-15)": 1,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-26 (2024-11-01)": 1,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-26 (2024-11-14)": 1,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-26 (2024-11-15)": 1,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-26 (2024-10-25)": 1,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-26 (2024-09-28)": 1,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-26 (2024-11-06)": 1,
-   "clasificación: fuera de la ventana 2025-01-01 – 2027-06-26 (2024-11-09)": 1,
-   "clasificación: revisado a mano, lista de canciones": 1,
-   "clasificación: revisado a mano, artículo de homenaje": 1
-  },
-  "historial": [
-   {
-    "fecha": "2026-12-26",
-    "version_reglas": "e24ccb2e25f6",
-    "huella": "59eca3c03839",
-    "discos": 21236,
-    "cambian_subgenero_segunda_pasada": null,
-    "etiquetas_pendientes": 8,
-    "acierto": {
-     "calibracion": 81.2,
-     "prueba": 65.1
-    }
-   }
-  ]
  }
 }
