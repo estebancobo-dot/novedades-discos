@@ -386,7 +386,7 @@ def escribir(monkeypatch, tmp_path):
         men = defaultdict(dict, k.pop("men_fuente", {}))
         c = SimpleNamespace(**{**dict(bc=None, config={"rutas": {"estado_fuentes": "estado.json", "listas_anuales": "listas.json"}}, descartados=[], hilos=2, lecturas=[], mb=None, men_fuente=men,
                                       menciones=[], nav=SimpleNamespace(hosts_caidos={"h": 1}, hosts_bloqueados={"b": "403"}, peticiones=7), p_estado_prev=str(tmp_path / "estado.json"), previos={},
-                                      seg_mb=12.6, sin_pareja=0, solo=None, fusionar=False, hoy=HOY, ventana_desde=D(2026, 1, 1), salida=salida,
+                                      seg_mb=12.6, sin_pareja=0, solo=None, fusionar=False, hoy=HOY, ventana_desde=D(2026, 1, 1), salida=salida, lectura_desde=D(2026, 1, 1), hasta=D(2027, 6, 1),
                                       estado={"fecha": "2026-12-23", "fuentes": {}, **(estado or {})}, listas=listas or {}), **k})
         assert recoger.fase_escribir(c) == 0 and guardado["fin"] == "recoger"
         lee = lambda n: json.loads((tmp_path / n).read_text(encoding="utf-8")) if (tmp_path / n).exists() else None
@@ -448,6 +448,15 @@ def test_la_aportacion_se_apunta_y_avisa_solo_en_las_fuentes_leidas_de_verdad(es
     assert r["a"] == {"historial_aporta": [0, 0, 3], "aviso_aportacion": None, "aporta": {"discos": 1, "unicos": 1, "resenas": 0, "menciones": 2}}
     assert r["b"]["historial_aporta"] == [0, 0, 0] and r["b"]["aviso_aportacion"].startswith("3 cargas seguidas") and r["b"]["aporta"] == {"discos": 0, "unicos": 0, "resenas": 0, "menciones": 0}
     assert r["guardada"]["historial_aporta"] == r["caida"]["historial_aporta"] == [0, 0] and "aviso_aportacion" not in r["caida"] and "desconocida" not in r
+
+
+def test_una_semana_que_se_queda_corta_deja_su_aviso(escribir, capsys):
+    """N9.679: el aviso va con el de «da menos que otras veces», que es el que lee la validación; una lectura guardada no se compara."""
+    antes = {f"d{i}": sal(f"d{i}", fuentes=[{"id": x, "salida": "2026-08-21"} for x in ("a", "guardada")]) for i in range(12)}
+    r = escribir([], previos=antes, estado={"fuentes": {"a": {"aviso_caida": "pocos"}, "guardada": {}}},
+                 lecturas=[({"id": "a"}, ResultadoFuente("a")), ({"id": "guardada"}, ResultadoFuente("guardada", "ok", "(lectura guardada)"))]).estado["fuentes"]
+    assert r["a"]["aviso_caida"] == "pocos · semanas con muchos menos discos que antes: 2026-08-17 (0 de 12)" and "aviso_caida" not in r["guardada"]
+    assert "!! a: semanas con muchos menos" in capsys.readouterr().out
 
 
 def test_si_muchas_fuentes_no_responden_la_carga_acaba_bien_y_deja_el_aviso(escribir):
@@ -615,7 +624,7 @@ def test_guardar_y_avisar_mientras_empareja(enriquecer, capsys, monkeypatch):
     monkeypatch.setattr(recoger, "alarma_repetidas", lambda mb, **k: f"aviso {k}")
     c = enriquecer(*[cand(str(i)) for i in range(5)], rec={"log_cada_discos": 2, "guardar_mb_cada_seg": 0, "alarma_repetidas": {"pct": 5}})
     salida = capsys.readouterr().out
-    assert "MusicBrainz 2/5 · consultas 0 (red 2, caché 0, volcado 0, copia completa 0, ya guardados 0) · 1.5 s por llamada con 1 hilos · Bandcamp 0 páginas" in salida and "MusicBrainz 4/5" in salida
+    assert "MusicBrainz 2/5 · consultas 0 (red 2, caché 0, volcado 0, copia completa 0, ya guardados 0) · 1.5 s por llamada, contando la cola de 1 hilos · Bandcamp 0 páginas" in salida and "MusicBrainz 4/5" in salida
     assert salida.count("::warning title=Carga pidiendo lo que ya tiene::aviso {'pct': 5}") == 1 and "MusicBrainz 3/5" not in salida
     assert c.mb.guardados == 3                                          # al 2, al 4 y al acabar
     assert enriquecer(*[cand(str(i)) for i in range(5)], rec={"log_cada_discos": 2}).mb.guardados == 1          # cada 2 minutos, no cada vez

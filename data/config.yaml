@@ -49,7 +49,7 @@ recogida:
   escalonar_no_encontrado_tras_volcado: true   # N9.316: un volcado nuevo no invalida todos los «no encontrado» a la vez: caducan escalonados por días
   # A22: una fuente que da menos de esta fracción de la media de sus últimas lecturas se avisa como posible caída/cambio de formato.
   alarma_repetidas: {minimo: 100, pct: 10}      # N9.476: aviso si más de este % de lo pedido a MusicBrainz ya estaba guardado completo
-  caida_fuente: {lecturas_historial: 4, fraccion_minima: 0.5, minimo_media: 10}
+  caida_fuente: {lecturas_historial: 4, fraccion_minima: 0.5, minimo_media: 10, minimo_semana: 10}     # minimo_semana: discos que ya había dado en una semana para compararla (N9.679)
   # A18: si tantas fuentes quedan «caídas» (red sin respuesta) la recogida termina PARCIAL (código 75) tras escribir lo leído.
   fuentes_caidas_para_parcial: 3
   # N9.103-1.6: aviso si una fuente leída con éxito no aporta ni discos, ni reseñas, ni menciones en tantas cargas seguidas.
