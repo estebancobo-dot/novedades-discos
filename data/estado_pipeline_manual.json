@@ -4333,10 +4333,14 @@
    "cache_nuevos": 0
   },
   "auditoria": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-26T02:33:55+00:00",
-   "segundos": 0,
-   "estimado_seg": 1
+   "segundos": 1,
+   "estimado_seg": 1,
+   "fin": "2026-12-26T02:33:58+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 0.0,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {

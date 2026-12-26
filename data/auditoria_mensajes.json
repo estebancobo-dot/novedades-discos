@@ -1,12 +1,12 @@
 {
  "cuenta": {
   "datos": 157,
-  "fallo": 10,
+  "fallo": 9,
   "navegador": 32,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
-  "pendiente": 52
+  "pendiente": 53
  },
  "peticiones": [
   {
@@ -4226,9 +4226,10 @@
    "requisitos": [
     "R58"
    ],
-   "nivel": "fallo",
+   "nivel": "pendiente",
    "detalle": [
-    "R58 · discos_de_las_listas: fallo"
+    "R58 · discos_de_las_listas: ok (datos)",
+    "faltan N9.665"
    ]
   }
  ]

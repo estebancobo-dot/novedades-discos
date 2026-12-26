@@ -10,8 +10,8 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | 🟡 solo datos | 157 |
 | ⚪ sin comprobar: solo cita un requisito general | 26 |
 | 🟠 sin prueba | 6 |
-| ⏳ pendiente de una tarea | 52 |
-| 🔴 falla | 10 |
+| ⏳ pendiente de una tarea | 53 |
+| 🔴 falla | 9 |
 | ⛔ rechazada por una regla tuya | 1 |
 
 ## Peticiones por revisar (naranja y rojo)
@@ -46,8 +46,6 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
   - R46 · sin ninguna comprobación
 - **Q245** (mensaje 524): Que haya un modelo definido antes de diseñar y programar: entidades, tipos, campos obligatorios y opcionales, relaciones, casos de uso, requisitos y flujos de usuario
   - P18 · sellos_revisados: aviso
-- **Q284** (mensaje 597): Un disco que sale en una lista de lo mejor del año y no tenemos se añade solo al catálogo
-  - R58 · discos_de_las_listas: fallo
 
 ## Todas las peticiones
 
@@ -336,7 +334,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q281 | 595 | Un botón en la ficha del álbum que copie de un toque el artista y el álbum | ⏳ pendiente de una tarea | R32 |
 | Q282 | 597 | En «Lo mejor», nada de parpadeos al cambiar de género, año o listas; y el botón de copiar, siempre pegado al t | ⏳ pendiente de una tarea | R32 |
 | Q283 | 597 | El género elegido queda centrado en su fila, se toque donde se toque | ⏳ pendiente de una tarea | R32 |
-| Q284 | 597 | Un disco que sale en una lista de lo mejor del año y no tenemos se añade solo al catálogo | 🔴 falla | R58 |
+| Q284 | 597 | Un disco que sale en una lista de lo mejor del año y no tenemos se añade solo al catálogo | ⏳ pendiente de una tarea | R58 |
 
 ## Mensajes que no piden nada (322)
 
