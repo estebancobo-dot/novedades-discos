@@ -7569,6 +7569,12 @@
     ]
    },
    "peticiones": 2458
+  },
+  "sellos": {
+   "estado": "en_curso",
+   "inicio": "2026-12-26T19:07:47+00:00",
+   "segundos": 0,
+   "estimado_seg": 159
   }
  },
  "ejecucion": {
