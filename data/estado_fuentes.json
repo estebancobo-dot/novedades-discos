@@ -4506,5 +4506,34 @@
    "fecha": "2026-12-25T04:52:28+00:00"
   }
  },
- "reparado_desde": "404421ea266ecdbe1b7eca6b38b8576555469ecd"
+ "reparado_desde": "404421ea266ecdbe1b7eca6b38b8576555469ecd",
+ "etiquetas_extra": {
+  "discos_sin_subgenero": 8045,
+  "con_subgenero_tras_extra": 39,
+  "consultas": {
+   "wikidata": 6,
+   "deezer": 1366,
+   "discogs": 340,
+   "tidal": 165,
+   "theaudiodb": 207
+  },
+  "omitidas": {
+   "theaudiodb": 33
+  },
+  "llamadas_reales": {
+   "wikidata": 6,
+   "deezer": 846,
+   "discogs": 332,
+   "tidal": 165,
+   "theaudiodb": 207
+  },
+  "desde_cache": {
+   "deezer": 520,
+   "discogs": 8
+  },
+  "bloqueos": {},
+  "avisos": [],
+  "discos_con_error": 0,
+  "errores_disco": []
+ }
 }
