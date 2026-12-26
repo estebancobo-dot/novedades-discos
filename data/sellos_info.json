@@ -665,6 +665,9 @@
 "4748017recordsdk": {
 "f": "2026-12-24"
 },
+"48lightsgoodtalkcapitol": {
+"f": "2026-12-26"
+},
 "4ad": {
 "desde": "1979",
 "dueno": "Beggars Group",
@@ -858,6 +861,9 @@
 },
 "v": 3,
 "web": "https://777music.no/"
+},
+"777recordskartelmusicgroup": {
+"f": "2026-12-26"
 },
 "7872509recordsdk": {
 "f": "2026-12-25"
@@ -1134,6 +1140,9 @@
 },
 "v": 3
 },
+"abbeycone": {
+"f": "2026-12-26"
+},
 "abccountry": {
 "dueno": "ABC Music",
 "f": "2026-12-24",
@@ -1199,6 +1208,9 @@
 "abluelion": {
 "f": "2026-12-24"
 },
+"abluelionsoundlymusic": {
+"f": "2026-12-26"
+},
 "abmproductions": {
 "f": "2026-12-24",
 "id": "340a199e-6fe4-4c22-baad-17786fcfee2c",
@@ -1240,6 +1252,18 @@
 "f": "2026-12-24",
 "id": "fe6dc289-f752-4622-8f00-12c09c160ada",
 "v": 3
+},
+"absolute": {
+"desde": "1998",
+"f": "2026-12-26",
+"id": "65b8552f-560a-49ed-a796-595b3595d6c1",
+"pais": "GB",
+"redes": {
+"discogs": "https://www.discogs.com/label/38749",
+"facebook": "https://www.facebook.com/absoluteltd"
+},
+"v": 3,
+"web": "https://absolutelabelservices.com/"
 },
 "absolutedarkness": {
 "f": "2026-12-24"
@@ -1827,6 +1851,9 @@
 "aimlessincthirtytigers": {
 "f": "2026-12-24"
 },
+"aimlessthirtytigers": {
+"f": "2026-12-26"
+},
 "aimstudio": {
 "desde": "2025",
 "f": "2026-12-24",
@@ -1955,6 +1982,9 @@
 "texto_url": "https://en.wikipedia.org/wiki/Alamo_Records",
 "v": 3,
 "web": "https://www.alamo-records.com/"
+},
+"alamorecordssonymusic": {
+"f": "2026-12-26"
 },
 "alayn": {
 "f": "2026-12-24"
@@ -2357,6 +2387,16 @@
 "alright": {
 "f": "2026-12-24"
 },
+"also": {
+"dueno": "Sony Music Entertainment France",
+"f": "2026-12-26",
+"id": "a1c75c00-3a80-4824-88d6-f7d48ab7978e",
+"pais": "FR",
+"redes": {
+"discogs": "https://www.discogs.com/label/663516"
+},
+"v": 3
+},
 "alteredstates": {
 "f": "2026-12-24"
 },
@@ -2680,6 +2720,9 @@
 },
 "amplifiremusic": {
 "f": "2026-12-24"
+},
+"amplifiremusictogetherwecanworktogether": {
+"f": "2026-12-26"
 },
 "amradio": {
 "f": "2026-12-24",
@@ -3207,6 +3250,12 @@
 "discogs": "https://www.discogs.com/label/2745662"
 },
 "v": 3
+},
+"apeshitbluenote": {
+"f": "2026-12-26"
+},
+"apeshitmassappealempire": {
+"f": "2026-12-26"
 },
 "apf": {
 "desde": "2017",
@@ -4260,6 +4309,9 @@
 "v": 3,
 "web": "https://www.atlanticrecords.com/"
 },
+"atlanticjuly12": {
+"f": "2026-12-26"
+},
 "atlanticoutpost": {
 "desde": "2025",
 "dueno": "Atlantic Music Group",
@@ -4364,6 +4416,9 @@
 "f": "2026-12-24",
 "id": "ba2b208a-a49d-4fc7-9a63-d4c590713707",
 "v": 3
+},
+"atrainlobster": {
+"f": "2026-12-26"
 },
 "atrate": {
 "f": "2026-12-24"
@@ -4805,6 +4860,9 @@
 },
 "awalrecordingsamericajan21": {
 "f": "2026-12-24"
+},
+"awalrecordingsmay19": {
+"f": "2026-12-26"
 },
 "awayday": {
 "f": "2026-12-24"
@@ -6099,6 +6157,9 @@
 "id": "e14b1efa-cfb7-45b0-ac56-5955c0ae4209",
 "v": 3
 },
+"bettysoo": {
+"f": "2026-12-26"
+},
 "bexpop": {
 "f": "2026-12-24"
 },
@@ -6312,6 +6373,9 @@
 "v": 3,
 "web": "https://bigloudrecords.com/"
 },
+"bigloudrockmercury": {
+"f": "2026-12-26"
+},
 "bigloudtexas": {
 "desde": "2023",
 "f": "2026-12-24",
@@ -6420,6 +6484,9 @@
 "id": "9939dd0f-11ed-43e5-94af-cc5be22f0879",
 "pais": "IE",
 "v": 3
+},
+"bigsmokeepic": {
+"f": "2026-12-26"
 },
 "bigstar": {
 "f": "2026-12-24",
@@ -7191,6 +7258,9 @@
 "bloodblast": {
 "f": "2026-12-24"
 },
+"bloodblastdistribution": {
+"f": "2026-12-26"
+},
 "bloodcravingproductions": {
 "f": "2026-12-24"
 },
@@ -7792,6 +7862,9 @@
 },
 "boostr": {
 "f": "2026-12-24"
+},
+"boostrmusic": {
+"f": "2026-12-26"
 },
 "bootleggizzard": {
 "f": "2026-12-24"
@@ -8409,6 +8482,9 @@
 "id": "c0409461-0707-4659-bad3-955691f61e81",
 "v": 3
 },
+"brothermisterproductionsmackavenuemusicgroup": {
+"f": "2026-12-26"
+},
 "brotherswaggstudiorecords": {
 "desde": "2017",
 "dueno": "TM3 MUSIC GROUP",
@@ -8445,6 +8521,9 @@
 "texto_url": "https://en.wikipedia.org/wiki/Brownswood_Recordings",
 "v": 3,
 "web": "http://www.brownswoodrecordings.com/"
+},
+"brownswoodrecordingsparlophone": {
+"f": "2026-12-26"
 },
 "bruisescovermyarms": {
 "desde": "2026",
@@ -9441,6 +9520,22 @@
 },
 "v": 3
 },
+"cascine": {
+"desde": "2010",
+"f": "2026-12-26",
+"id": "5ab50d11-315d-4189-844d-184e61153cf1",
+"pais": "US",
+"redes": {
+"bandcamp": "https://cascine.bandcamp.com/",
+"discogs": "https://www.discogs.com/label/222096",
+"soundcloud": "https://soundcloud.com/cascine"
+},
+"suyos": [
+"CSCN"
+],
+"v": 3,
+"web": "http://www.cascine.us/"
+},
 "cashmerethoughts": {
 "desde": "2018",
 "f": "2026-12-25",
@@ -9600,6 +9695,9 @@
 "f": "2026-12-24",
 "id": "bebcf0e6-9cda-469b-a762-a930671c3b57",
 "v": 3
+},
+"cc4lcolumbia": {
+"f": "2026-12-26"
 },
 "cdn": {
 "f": "2026-12-24",
@@ -11047,6 +11145,9 @@
 "v": 3,
 "web": "http://communitymusic.com/"
 },
+"communitymusicgroup": {
+"f": "2026-12-26"
+},
 "companystudio": {
 "desde": "2016",
 "f": "2026-12-24",
@@ -12161,6 +12262,11 @@
 "v": 3,
 "web": "http://www.cryptrecords.com/"
 },
+"cryptid": {
+"f": "2026-12-26",
+"id": "e44e9dc1-6885-46db-a0ca-12757999b18d",
+"v": 3
+},
 "cryptofthewizard": {
 "f": "2026-12-25",
 "id": "c08bed92-56d8-4956-b175-d59610545b02",
@@ -12434,6 +12540,9 @@
 "discogs": "https://www.discogs.com/label/202279"
 },
 "v": 3
+},
+"cwrecordscommunitymusic": {
+"f": "2026-12-26"
 },
 "cyansun": {
 "f": "2026-12-24",
@@ -13617,6 +13726,17 @@
 "v": 3,
 "web": "http://www.deepelm.com/"
 },
+"deeplove": {
+"desde": "2025",
+"dueno": "Atlantic",
+"f": "2026-12-26",
+"id": "dc13d8da-74d6-41dd-b6cb-f912cc3b9457",
+"redes": {
+"instagram": "https://www.instagram.com/deeploverecordings/"
+},
+"v": 3,
+"web": "https://www.deeploverecordings.com/"
+},
 "deepmatter": {
 "desde": "2017",
 "f": "2026-12-24",
@@ -13673,6 +13793,9 @@
 "texto_url": "https://en.wikipedia.org/wiki/Deewee",
 "v": 3,
 "web": "http://deeweestudio.com/"
+},
+"deeweebecausemusic": {
+"f": "2026-12-26"
 },
 "defenserecordsmaximed": {
 "f": "2026-12-24"
@@ -15131,6 +15254,16 @@
 },
 "v": 3
 },
+"domrecs": {
+"desde": "2024",
+"f": "2026-12-26",
+"id": "f7ce9f2a-7ec4-48fb-aa45-cb44d7d096ef",
+"redes": {
+"instagram": "https://www.instagram.com/domrecs/"
+},
+"v": 3,
+"web": "https://www.dominatorrecords.com/"
+},
 "donaldwglindsay": {
 "f": "2026-12-24"
 },
@@ -15286,6 +15419,9 @@
 },
 "doubledragon": {
 "f": "2026-12-24"
+},
+"doubledragonrecordsvirginmusicgroup": {
+"f": "2026-12-26"
 },
 "doublehelix": {
 "desde": "2001",
@@ -15469,6 +15605,9 @@
 "v": 3,
 "web": "http://dreamville.com/"
 },
+"dreamvilleinterscope": {
+"f": "2026-12-26"
+},
 "dreamwaves": {
 "f": "2026-12-24",
 "id": "9a9fa7f7-4457-4ee2-862b-7599da5a7304",
@@ -15545,6 +15684,22 @@
 "v": 3,
 "web": "https://dromedary-records.com/"
 },
+"drone": {
+"f": "2026-12-26",
+"fundadores": [
+"Richard Fearless"
+],
+"id": "e0316dbe-8216-431a-aa2f-2f997f84dcb7",
+"pais": "GB",
+"redes": {
+"bandcamp": "https://droneout.bandcamp.com/",
+"discogs": "https://www.discogs.com/label/29772",
+"facebook": "https://www.facebook.com/droneoutlabel",
+"soundcloud": "https://soundcloud.com/drone-out"
+},
+"v": 3,
+"web": "http://droneout.co.uk/"
+},
 "dronealone": {
 "desde": "2023",
 "f": "2026-12-24",
@@ -15564,6 +15719,9 @@
 },
 "v": 3,
 "web": "https://drongorecords.com/"
+},
+"drongorecordsripcord": {
+"f": "2026-12-26"
 },
 "drsam": {
 "f": "2026-12-24"
@@ -16019,6 +16177,9 @@
 "v": 3,
 "web": "https://easyeyesound.com/"
 },
+"easyeyesoundconcord": {
+"f": "2026-12-26"
+},
 "easylife": {
 "f": "2026-12-24",
 "id": "8537921c-319d-4c79-b586-df09ca086c42",
@@ -16432,6 +16593,9 @@
 "id": "cf737327-2dc9-470c-ab8e-a5a16e42c350",
 "v": 3
 },
+"ehioserecordsthirtytigers": {
+"f": "2026-12-26"
+},
 "eiderdown": {
 "desde": "2011",
 "f": "2026-12-24",
@@ -16796,6 +16960,9 @@
 "v": 3,
 "web": "http://www.el-puerto-records.com/"
 },
+"elusivebutterflythecomplete1966jacknitzschesessions": {
+"f": "2026-12-26"
+},
 "elyvilon": {
 "f": "2026-12-24"
 },
@@ -16898,6 +17065,9 @@
 },
 "emilrottmayer": {
 "f": "2026-12-24"
+},
+"eminashville": {
+"f": "2026-12-26"
 },
 "eminorth": {
 "desde": "2023",
@@ -18287,6 +18457,9 @@
 "fantasyaudiomagazine": {
 "f": "2026-12-24"
 },
+"fantasyconcord": {
+"f": "2026-12-26"
+},
 "fantasydeluxe": {
 "f": "2026-12-24",
 "fundadores": [
@@ -19573,6 +19746,12 @@
 "id": "7cf62319-d391-432a-9e06-6afdc107cd99",
 "v": 3
 },
+"foreverdayspositiva": {
+"f": "2026-12-26"
+},
+"foreverfaithlessthegreatesthits": {
+"f": "2026-12-26"
+},
 "forevergrey": {
 "f": "2026-12-24"
 },
@@ -19855,6 +20034,9 @@
 },
 "freelunch": {
 "f": "2026-12-24"
+},
+"freelunchrecordswarner": {
+"f": "2026-12-26"
 },
 "freelunchwarner": {
 "f": "2026-12-24"
@@ -21535,6 +21717,9 @@
 },
 "v": 3
 },
+"goldenmoments": {
+"f": "2026-12-26"
+},
 "goldenpoppymusic": {
 "f": "2026-12-24",
 "id": "443eb3cd-8fea-4aa1-a842-d7d10172e741",
@@ -21942,6 +22127,9 @@
 },
 "v": 3
 },
+"greenwallentertainmentplaygroundmusic": {
+"f": "2026-12-26"
+},
 "greenway": {
 "f": "2026-12-24",
 "id": "353d0410-9950-45b1-b707-a3a303ae6fa3",
@@ -22053,6 +22241,9 @@
 "texto": "Griselda Records (also Griselda x Fashion Rebels; GXFR) is an American independent Hip-hop record label based in Buffalo, New York. It was founded by rapper Westside Gunn, his brother Conway the Machine, and Mach-Hommy in 2012. In addition to the founding members, Benny the Butcher and in-house producer Daringer make up the flagship artists of the Griselda Records roster. The name Griselda comes from drug lord Griselda Blanco. \"Griselda\" also refers to a loose-knit hip-hop collective composed of the core signees of the label, amongst others. The collective's de facto leader is the label's founder Westside Gunn.",
 "texto_url": "https://en.wikipedia.org/wiki/Griselda_Records",
 "v": 3
+},
+"griseldarecordsmassappeal": {
+"f": "2026-12-26"
 },
 "gronland": {
 "desde": "1999",
@@ -22263,6 +22454,9 @@
 "discogs": "https://www.discogs.com/label/773601"
 },
 "v": 3
+},
+"gwendolynrecordsvirginmusicgroup": {
+"f": "2026-12-26"
 },
 "gymnocalindustries": {
 "f": "2026-12-25"
@@ -22760,8 +22954,14 @@
 "harmonyglen": {
 "f": "2026-12-24"
 },
+"harpeth60recordswarnermusicnashville": {
+"f": "2026-12-26"
+},
 "harpeth60recordswarnernashville": {
 "f": "2026-12-24"
+},
+"harryshouse": {
+"f": "2026-12-26"
 },
 "hartland": {
 "f": "2026-12-24",
@@ -23987,6 +24187,18 @@
 "f": "2026-12-25",
 "id": "12f157fd-95c1-4fa0-9cb3-5aaafeb4d855",
 "v": 3
+},
+"horton": {
+"f": "2026-12-26",
+"id": "fc7c1977-f24b-404d-888c-8458da3d4a48",
+"redes": {
+"bandcamp": "https://hortonrecords.bandcamp.com/",
+"discogs": "https://www.discogs.com/label/513106",
+"facebook": "https://www.facebook.com/pages/Horton-Records/282558285137449",
+"instagram": "https://www.instagram.com/HortonRecords/"
+},
+"v": 3,
+"web": "http://www.hortonrecords.org/"
 },
 "hospitalproductions": {
 "desde": "1997",
@@ -25545,6 +25757,9 @@
 "interscopelosthighway": {
 "f": "2026-12-24"
 },
+"interscopenov11": {
+"f": "2026-12-26"
+},
 "interstellarsmoke": {
 "f": "2026-12-24"
 },
@@ -25645,6 +25860,9 @@
 },
 "v": 3,
 "web": "http://invictusproductions.net/"
+},
+"invisibleplanet": {
+"f": "2026-12-26"
 },
 "invogue": {
 "desde": "2009",
@@ -25762,6 +25980,19 @@
 },
 "v": 3,
 "web": "https://irascible.ch/"
+},
+"irismusic": {
+"f": "2026-12-26",
+"id": "448793dc-c315-4fac-a20a-418bdd15fa8e",
+"pais": "FR",
+"redes": {
+"discogs": "https://www.discogs.com/label/47049"
+},
+"suyos": [
+"Arco Iris"
+],
+"v": 3,
+"web": "http://www.iris-music.com/"
 },
 "ironblooddeathcorporation": {
 "f": "2026-12-24",
@@ -25998,6 +26229,9 @@
 "isosupremacypulse": {
 "f": "2026-12-24"
 },
+"isosupremacypulseconcord": {
+"f": "2026-12-26"
+},
 "isosupremacyunitedmasters": {
 "f": "2026-12-25"
 },
@@ -26053,6 +26287,9 @@
 "f": "2026-12-24",
 "id": "7a28043a-ff62-439d-9803-b37cb8fe5fc8",
 "v": 3
+},
+"itsallforfunsecretlydistribution": {
+"f": "2026-12-26"
 },
 "itseleven": {
 "f": "2026-12-24",
@@ -27009,6 +27246,16 @@
 "karmanjakah": {
 "f": "2026-12-24"
 },
+"kartelcreative": {
+"f": "2026-12-26",
+"id": "cc8dc3ac-60b9-44c4-902b-721f79d3efe8",
+"pais": "GB",
+"redes": {
+"discogs": "https://www.discogs.com/label/21217"
+},
+"v": 3,
+"web": "http://www.kartel.mu/"
+},
 "kartelmusicgroup": {
 "desde": "2003",
 "f": "2026-12-24",
@@ -27115,6 +27362,9 @@
 "texto": "Kemosabe Records is an American record label founded by record producer Dr. Luke in 2011. It was launched as an imprint of RCA Records, a division of Sony Music Entertainment. Based in Los Angeles, California, the label has signed acts including Doja Cat, Kesha, Becky G, Juicy J, R. City, Lil Bibby, G.R.L., LunchMoney Lewis, and Yelle.",
 "texto_url": "https://en.wikipedia.org/wiki/Kemosabe_Records",
 "v": 3
+},
+"kemosaberca": {
+"f": "2026-12-26"
 },
 "kenopsia": {
 "f": "2026-12-24"
@@ -29256,6 +29506,19 @@
 "littleearth": {
 "f": "2026-12-24"
 },
+"littleidiot": {
+"desde": "2009",
+"f": "2026-12-26",
+"fundadores": [
+"Moby"
+],
+"id": "da032f4b-5683-4f2a-b89c-e224c80d6eaf",
+"pais": "US",
+"redes": {
+"discogs": "https://www.discogs.com/label/154588"
+},
+"v": 3
+},
 "littleoperation": {
 "f": "2026-12-24",
 "id": "7a1d208a-1986-4346-a0b8-9308dfe50c7b",
@@ -29340,6 +29603,9 @@
 "Live From Earth Klub"
 ],
 "v": 3
+},
+"livefromearthcolumbia": {
+"f": "2026-12-26"
 },
 "liveherenow": {
 "desde": "2004",
@@ -29578,6 +29844,9 @@
 "texto_url": "https://en.wikipedia.org/wiki/Loma_Vista_Recordings",
 "v": 3,
 "web": "http://www.lomavistarecordings.com/"
+},
+"lomavistarecordingsconcord": {
+"f": "2026-12-26"
 },
 "london": {
 "desde": "1947",
@@ -31709,6 +31978,9 @@
 "mercuryrecordsrepublicowned": {
 "f": "2026-12-26"
 },
+"mercuryrepublic": {
+"f": "2026-12-26"
+},
 "mercurystudios": {
 "desde": "2020",
 "f": "2026-12-24",
@@ -32037,6 +32309,9 @@
 "discogs": "https://www.discogs.com/label/445162"
 },
 "v": 3
+},
+"mgmmetropolitangroovemerchants": {
+"f": "2026-12-26"
 },
 "miakellymusic": {
 "f": "2026-12-24"
@@ -33686,6 +33961,19 @@
 "v": 3,
 "web": "http://www.mushroomrecords.com.au/"
 },
+"mushroomhourhalfhour": {
+"f": "2026-12-26",
+"id": "1dcd4504-4356-4c44-8630-9c309a90a5a6",
+"redes": {
+"bandcamp": "https://mushroomhour.bandcamp.com/",
+"discogs": "https://www.discogs.com/label/1298658",
+"facebook": "https://www.facebook.com/MushroomHour",
+"instagram": "https://www.instagram.com/mushroomhour/",
+"soundcloud": "https://soundcloud.com/mushroomhour"
+},
+"v": 3,
+"web": "https://www.mushroomhour.com/"
+},
 "mushroomkeep": {
 "desde": "2024",
 "f": "2026-12-24",
@@ -34440,6 +34728,9 @@
 },
 "v": 3
 },
+"neighbourhoodrecordingscapitol": {
+"f": "2026-12-26"
+},
 "neilwighton": {
 "f": "2026-12-25"
 },
@@ -34665,6 +34956,9 @@
 "web": "https://www.neurotrecordings.com/"
 },
 "neverbrokeagainmotown": {
+"f": "2026-12-26"
+},
+"neverbrokeagainrecordsmotown": {
 "f": "2026-12-26"
 },
 "nevernervous": {
@@ -36337,6 +36631,9 @@
 "v": 3,
 "web": "http://www.octobertone.com/"
 },
+"oddfuturetancressidawarner": {
+"f": "2026-12-26"
+},
 "oddysseys": {
 "f": "2026-12-24"
 },
@@ -36389,6 +36686,14 @@
 },
 "offseasonstudios": {
 "f": "2026-12-25"
+},
+"oglioentertainment": {
+"f": "2026-12-26",
+"id": "2810c501-2407-4f62-85a5-d86eb45d909b",
+"suyos": [
+"Oglio Comedy"
+],
+"v": 3
 },
 "ohboy": {
 "desde": "1981",
@@ -36890,6 +37195,9 @@
 "v": 3,
 "web": "https://opiumopium.com/"
 },
+"opiuminterscope": {
+"f": "2026-12-26"
+},
 "oppressivesky": {
 "desde": "2016",
 "f": "2026-12-24",
@@ -37148,6 +37456,14 @@
 "v": 3,
 "web": "https://other-people.net/"
 },
+"othersuns": {
+"f": "2026-12-26",
+"id": "2c9a32d7-7662-43a7-8652-b03a6d5e125c",
+"redes": {
+"discogs": "https://www.discogs.com/label/3176930"
+},
+"v": 3
+},
 "otoroku": {
 "desde": "2012",
 "f": "2026-12-24",
@@ -37174,6 +37490,9 @@
 "facebook": "https://www.facebook.com/ourness.record"
 },
 "v": 3
+},
+"ournesscapitol": {
+"f": "2026-12-26"
 },
 "outhouse": {
 "f": "2026-12-24"
@@ -37507,6 +37826,9 @@
 "v": 3,
 "web": "https://www.palacecreek.com/"
 },
+"palacecreekvirginmusic": {
+"f": "2026-12-26"
+},
 "palebluedot": {
 "f": "2026-12-25"
 },
@@ -37602,6 +37924,16 @@
 "v": 3,
 "web": "http://p-a-n.org/"
 },
+"pangur": {
+"desde": "2018",
+"f": "2026-12-26",
+"id": "2097ab0f-6277-4fa0-ab0d-f213615ec78d",
+"redes": {
+"discogs": "https://www.discogs.com/label/1416931"
+},
+"v": 3,
+"web": "http://www.pangurmusic.com/"
+},
 "panthermountain": {
 "f": "2026-12-24",
 "id": "4e5703be-05a0-49d9-b955-f2c429535ea4",
@@ -37644,6 +37976,19 @@
 },
 "paperlady": {
 "f": "2026-12-24"
+},
+"paperplanerecordsint": {
+"desde": "2017",
+"f": "2026-12-26",
+"fundadores": [
+"Alice Merton"
+],
+"id": "4127af74-ecca-4093-8f65-cf20cbd70f9d",
+"pais": "DE",
+"redes": {
+"discogs": "https://www.discogs.com/label/1197163"
+},
+"v": 3
 },
 "paperpools": {
 "f": "2026-12-24",
@@ -38679,6 +39024,15 @@
 "id": "e5321339-436c-4929-a5cb-26b35e17d416",
 "redes": {
 "discogs": "https://www.discogs.com/label/3653921"
+},
+"v": 3
+},
+"piasrecordingsgermany": {
+"dueno": "[PIAS] Entertainment Group",
+"f": "2026-12-26",
+"id": "f5502561-a675-440b-ba97-f148ed50524f",
+"redes": {
+"discogs": "https://www.discogs.com/label/630265"
 },
 "v": 3
 },
@@ -40513,6 +40867,9 @@
 "v": 3,
 "web": "https://www.rabidrecords.com/"
 },
+"rabidrecordsdh2": {
+"f": "2026-12-26"
+},
 "rackem": {
 "f": "2026-12-24",
 "id": "c925c393-1e33-4ef5-8391-e6c53d50a3d8",
@@ -40961,6 +41318,9 @@
 "realoutlawz": {
 "f": "2026-12-24"
 },
+"realoutlawzrecordsbbrmusicgroup": {
+"f": "2026-12-26"
+},
 "realworld": {
 "desde": "1989",
 "f": "2026-12-24",
@@ -41187,6 +41547,12 @@
 },
 "recordslabel": {
 "f": "2026-12-24"
+},
+"recordslabelcolumbia": {
+"f": "2026-12-26"
+},
+"recordslabelllccolumbia": {
+"f": "2026-12-26"
 },
 "recordsman": {
 "f": "2026-12-24"
@@ -42081,6 +42447,17 @@
 "v": 3,
 "web": "https://www.sodatone.com/revolution-records"
 },
+"revolver": {
+"desde": "1978",
+"f": "2026-12-26",
+"id": "9e1812b6-d1b7-4052-8cc1-06d2bed3bcd4",
+"pais": "GB",
+"redes": {
+"discogs": "https://www.discogs.com/label/93552"
+},
+"v": 3,
+"web": "http://revolverrecords.com/"
+},
 "revotr4k": {
 "f": "2026-12-24"
 },
@@ -42299,6 +42676,12 @@
 "righthandmusicgrouprca": {
 "f": "2026-12-25"
 },
+"righton": {
+"f": "2026-12-26",
+"id": "c70db24d-4099-43d2-8442-fb1a4aaaf920",
+"pais": "US",
+"v": 3
+},
 "rightonrecordstheorchard": {
 "f": "2026-12-24"
 },
@@ -42488,6 +42871,9 @@
 },
 "v": 3
 },
+"riserecordsbmgrightsmanagement": {
+"f": "2026-12-26"
+},
 "riserhouse": {
 "f": "2026-12-24",
 "id": "5af8c16e-5991-4d1d-a48b-2ecf0199fbea",
@@ -42546,6 +42932,9 @@
 },
 "v": 3,
 "web": "https://riverlearecords.com/"
+},
+"riverlearecordingsroughtrade": {
+"f": "2026-12-26"
 },
 "rivertaleproductions": {
 "desde": "2015",
@@ -42698,6 +43087,9 @@
 },
 "v": 3
 },
+"robynsbest": {
+"f": "2026-12-26"
+},
 "roccabella": {
 "f": "2026-12-24",
 "id": "9b0d23a6-284c-483d-86b6-2d434be02646",
@@ -42808,6 +43200,9 @@
 },
 "rockinghamholdings": {
 "f": "2026-12-24"
+},
+"rockinghamholdingsptyltdawaltheorchard": {
+"f": "2026-12-26"
 },
 "rockinghorsemusic": {
 "f": "2026-12-26"
@@ -44081,6 +44476,18 @@
 "schoolofthearts": {
 "f": "2026-12-24",
 "id": "a0885589-796e-4a76-9f9d-f94edf1d56ce",
+"v": 3
+},
+"schubertmusiceurope": {
+"f": "2026-12-26",
+"id": "b6af58aa-689c-475f-8787-834e4b721ccb",
+"pais": "AT",
+"redes": {
+"discogs": "https://www.discogs.com/label/1906842"
+},
+"suyos": [
+"Atlantic Curve"
+],
 "v": 3
 },
 "scissortail": {
@@ -45431,6 +45838,14 @@
 "v": 3,
 "web": "http://www.skingraftrecords.com/"
 },
+"skipalong": {
+"f": "2026-12-26",
+"id": "d2886951-eb3f-499e-8ed9-bf9ec969d2e3",
+"redes": {
+"discogs": "https://www.discogs.com/label/553173"
+},
+"v": 3
+},
 "skycrunch": {
 "f": "2026-12-24",
 "id": "cbf9aae7-b246-49b9-bfd8-f88b7e16253e",
@@ -45492,6 +45907,13 @@
 "f": "2026-12-24",
 "id": "e4170394-eea7-4ea2-bdfa-8ad4ebb34314",
 "v": 3
+},
+"slamminmedia": {
+"desde": "2014",
+"f": "2026-12-26",
+"id": "e6b04658-6c73-4f15-b674-1ddc838f55f9",
+"v": 3,
+"web": "http://www.slamminmedia.ca/"
 },
 "slang": {
 "f": "2026-12-24",
@@ -45698,6 +46120,9 @@
 "texto_url": "https://en.wikipedia.org/wiki/Slumberland_Records",
 "v": 3,
 "web": "http://www.slumberlandrecords.com/"
+},
+"slumberlandskepwax": {
+"f": "2026-12-26"
 },
 "slumbolabs": {
 "f": "2026-12-24"
@@ -46191,6 +46616,9 @@
 },
 "solonholt": {
 "f": "2026-12-24"
+},
+"solriserecordsvirginmusicgroup": {
+"f": "2026-12-26"
 },
 "soman": {
 "f": "2026-12-25"
@@ -47348,6 +47776,9 @@
 "squeakyfeetmusic": {
 "f": "2026-12-25"
 },
+"srockborder": {
+"f": "2026-12-26"
+},
 "srockmusicproduction": {
 "f": "2026-12-26",
 "id": "a8ddf248-0e47-4d21-b168-53fe0098eadc",
@@ -47430,6 +47861,9 @@
 "id": "99196d5e-f376-470b-aea8-31810a427c7c",
 "v": 3
 },
+"stancastermusicllcthirtytigers": {
+"f": "2026-12-26"
+},
 "standardinfi": {
 "f": "2026-12-24",
 "id": "eea7b4e9-ea57-43b7-be07-702254dee02e",
@@ -47453,6 +47887,9 @@
 "discogs": "https://www.discogs.com/label/1815066"
 },
 "v": 3
+},
+"stanleysimmons": {
+"f": "2026-12-26"
 },
 "stanzefredde": {
 "f": "2026-12-24",
@@ -47498,6 +47935,16 @@
 "pais": "FR",
 "redes": {
 "facebook": "https://www.facebook.com/theweepingkingdom"
+},
+"v": 3
+},
+"starsbyedel": {
+"dueno": "Edel Music & Entertainment GmbH",
+"f": "2026-12-26",
+"id": "59d6dc14-d8ed-4892-9b37-efe09f95dd95",
+"pais": "DE",
+"redes": {
+"discogs": "https://www.discogs.com/label/3241730"
 },
 "v": 3
 },
@@ -47779,6 +48226,9 @@
 "f": "2026-12-25",
 "id": "1eaadaa1-efc9-4f1b-ab51-9383c15af55d",
 "v": 3
+},
+"stolenjuiceawal": {
+"f": "2026-12-26"
 },
 "stomp": {
 "desde": "1994",
@@ -48520,6 +48970,9 @@
 "texto_url": "https://en.wikipedia.org/wiki/Sumerian_Records",
 "v": 3
 },
+"summerhouseepic": {
+"f": "2026-12-26"
+},
 "summersoupsongs": {
 "f": "2026-12-24",
 "id": "b040bda5-ff31-48f6-b5d6-73a5e2d5b7bd",
@@ -48769,6 +49222,19 @@
 },
 "v": 3,
 "web": "https://sunyatarecords.com/"
+},
+"super": {
+"desde": "2008",
+"f": "2026-12-26",
+"fundadores": [
+"McFly"
+],
+"id": "5c8ec49c-604d-4f56-8008-39a91b5206ee",
+"pais": "GB",
+"redes": {
+"discogs": "https://www.discogs.com/label/232262"
+},
+"v": 3
 },
 "superlove": {
 "f": "2026-12-25"
@@ -49521,6 +49987,11 @@
 "v": 3,
 "web": "http://www.teepeerecords.com/"
 },
+"tejanopunkboyz": {
+"f": "2026-12-26",
+"id": "c11d5b2f-4d96-4f2d-a52c-7b635b9f96d8",
+"v": 3
+},
 "tejeskeksz": {
 "desde": "2010",
 "f": "2026-12-24",
@@ -49560,6 +50031,9 @@
 "discogs": "https://www.discogs.com/label/447269"
 },
 "v": 3
+},
+"telmavarrecordstheorchard": {
+"f": "2026-12-26"
 },
 "temporaldrift": {
 "f": "2026-12-25",
@@ -49757,6 +50231,12 @@
 },
 "v": 3
 },
+"thebestoftalkingheads": {
+"f": "2026-12-26"
+},
+"thebestofthedamned": {
+"f": "2026-12-26"
+},
 "thebigchair": {
 "desde": "2019",
 "f": "2026-12-24",
@@ -49897,6 +50377,9 @@
 "theericnamcompanytheorchard": {
 "f": "2026-12-24"
 },
+"theessentialbozscaggs": {
+"f": "2026-12-26"
+},
 "theestateofkevingilbert": {
 "f": "2026-12-24",
 "id": "5c36327c-d5f9-4015-a47f-df15401afe04",
@@ -49924,6 +50407,9 @@
 "f": "2026-12-24",
 "id": "424b675d-40fa-4c61-9edd-0c70654cbb62",
 "v": 3
+},
+"thefellowshipsecretlydistribution": {
+"f": "2026-12-26"
 },
 "thefence": {
 "f": "2026-12-24"
@@ -50483,6 +50969,16 @@
 "id": "7ae65a39-69e1-420c-926a-f04a5ed3d728",
 "redes": {
 "discogs": "https://www.discogs.com/label/149364"
+},
+"v": 3
+},
+"thevaporsown": {
+"desde": "2020",
+"f": "2026-12-26",
+"id": "096a2b91-b0a2-4190-bfc2-09de395d07db",
+"pais": "GB",
+"redes": {
+"discogs": "https://www.discogs.com/label/1830955"
 },
 "v": 3
 },
@@ -51121,6 +51617,9 @@
 },
 "v": 3
 },
+"tinykingdom": {
+"f": "2026-12-26"
+},
 "tinykingdommusic": {
 "f": "2026-12-24"
 },
@@ -51402,6 +51901,9 @@
 "texto_url": "https://en.wikipedia.org/wiki/Top_Dawg_Entertainment",
 "v": 3,
 "web": "http://topdawgmusic.com/"
+},
+"topdawgentertainmentwarner": {
+"f": "2026-12-26"
 },
 "topdog": {
 "f": "2026-12-24",
@@ -52141,6 +52643,9 @@
 "v": 3,
 "web": "https://truepanther.com/"
 },
+"truepantherdirtyhit": {
+"f": "2026-12-26"
+},
 "truepanthersounds": {
 "desde": "2004",
 "dueno": "Matador",
@@ -52674,6 +53179,9 @@
 },
 "underground": {
 "f": "2026-12-24"
+},
+"undergroundinstitute": {
+"f": "2026-12-26"
 },
 "underwatercomputing": {
 "f": "2026-12-24",
@@ -54029,6 +54537,15 @@
 },
 "v": 3
 },
+"villainsforgood": {
+"f": "2026-12-26",
+"id": "5e785cb4-255b-4975-bf58-2392d43ca508",
+"redes": {
+"instagram": "https://www.instagram.com/v4grecords/"
+},
+"v": 3,
+"web": "https://www.villains4good.com/"
+},
 "vina": {
 "f": "2026-12-24",
 "id": "0c89f549-ef46-44c8-ad69-a6e30d17b994",
@@ -54049,6 +54566,9 @@
 "instagram": "https://www.instagram.com/vhsound/"
 },
 "v": 3
+},
+"vinesmusic": {
+"f": "2026-12-26"
 },
 "vingolf": {
 "f": "2026-12-24",
@@ -55340,6 +55860,19 @@
 "pais": "US",
 "v": 3
 },
+"whitedove": {
+"f": "2026-12-26",
+"fundadores": [
+"Annie Haslam"
+],
+"id": "097ba53c-e76e-4757-9a5c-e58eb8c67344",
+"pais": "US",
+"redes": {
+"discogs": "https://www.discogs.com/label/115548"
+},
+"v": 3,
+"web": "https://web.archive.org/web/20110208124310/http://anandaangel.com/shop/home.asp"
+},
 "whitedovemusic": {
 "f": "2026-12-24",
 "id": "5786b01b-b83e-45f8-a3bf-b4ab64556244",
@@ -55411,8 +55944,14 @@
 "id": "3ef0f073-8cd8-4905-9144-0329efd58c18",
 "v": 3
 },
+"whobelievesinangels": {
+"f": "2026-12-26"
+},
 "whollyabar": {
 "f": "2026-12-24"
+},
+"whollyabarthirtytigers": {
+"f": "2026-12-26"
 },
 "whosdexterenterprises": {
 "f": "2026-12-25",
@@ -55845,6 +56384,16 @@
 "texto_url": "https://en.wikipedia.org/wiki/Woodsist",
 "v": 3,
 "web": "http://www.fuckittapes.com/woodsist.htm"
+},
+"woodwardavenue": {
+"f": "2026-12-26",
+"id": "18aac8ee-816b-4cd2-a01a-45ddc6b9e9cb",
+"redes": {
+"discogs": "https://www.discogs.com/label/949678",
+"facebook": "https://www.facebook.com/Woodward-Avenue-Records-212994028727559"
+},
+"v": 3,
+"web": "http://www.woodwardavenuerecords.com/"
 },
 "wordforword": {
 "f": "2026-12-24"
@@ -56612,6 +57161,15 @@
 "redes": {
 "discogs": "https://www.discogs.com/label/2556244"
 },
+"v": 3
+},
+"yzy": {
+"desde": "2022",
+"f": "2026-12-26",
+"id": "76e622f7-7a58-4ca7-881b-7024ad1cf0a8",
+"pais": "US",
+"texto": "Yeezy Record Label, LLC (doing business as YZY) is an American independent record label founded by rapper Kanye West, following his departure from Def Jam in 2021. Based in Los Angeles, California, the label specializes in hip-hop, R&B and trap music. It is distributed by Gamma. YZY was established as the successor to West's earlier record label, GOOD Music, which he founded in 2004. Before its formation, West had announced plans for a separate record label in 2020 named YZY SND, which later became YZY.",
+"texto_url": "https://en.wikipedia.org/wiki/YZY_%28record_label%29",
 "v": 3
 },
 "z2comics": {
