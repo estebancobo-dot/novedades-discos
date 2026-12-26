@@ -43,10 +43,10 @@ bloques:
     scraper/idioma.py: {leido: 2026-12-24, huella: "994fef1293", veredicto: se_queda, alternativa: "Usa py3langid (4,5 MB, sin red); probado también lingua (292 MB): mismos aciertos y siete veces más lento", tareas: []}
     scraper/lectores.py: {leido: 2026-12-24, huella: "200e3611f2", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: API de WordPress y products.json de Shopify oficiales; los RSS se leen a mano con BeautifulSoup y existe feedparser", tareas: [N9.512]}
     scraper/radar.py: {leido: 2026-12-24, huella: "8c61b3cf60", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: API oficiales. Los tres radares calculan por separado los mismos artistas de interés y releen discos.json entero cada vez; corregido el guardado de Deezer", tareas: [N9.511, N9.513]}
-    scraper/recoger.py: {leido: 2026-12-26, huella: "13bd9b9eda", veredicto: se_queda, alternativa: "Las seis fases. Scrapy y Crawlee rastrean a gran escala; aquí se piden pocas páginas y despacio (docs/arquitectura.md)"}
+    scraper/recoger.py: {leido: 2026-12-26, huella: "9ac4aef2a0", veredicto: se_queda, alternativa: "Las seis fases. Scrapy y Crawlee rastrean a gran escala; aquí se piden pocas páginas y despacio (docs/arquitectura.md)"}
     scraper/recogida/__init__.py: {leido: 2026-12-23, huella: "eb1d9f06d3", veredicto: se_queda, alternativa: "Vacío"}
     scraper/recogida/lecturas.py: {leido: 2026-12-26, huella: "ad65ec6984", veredicto: se_queda, alternativa: "Lecturas guardadas y salud de cada fuente: reglas de este catálogo"}
-    scraper/recogida/disco.py: {leido: 2026-12-26, huella: "97d175bbeb", veredicto: se_queda, alternativa: "Junta lo que dice cada fuente en una ficha: reglas de este catálogo"}
+    scraper/recogida/disco.py: {leido: 2026-12-26, huella: "b42824e5ac", veredicto: se_queda, alternativa: "Junta lo que dice cada fuente en una ficha: reglas de este catálogo"}
     scraper/recogida/menciones.py: {leido: 2026-12-24, huella: "265768141b", veredicto: se_queda, alternativa: "Titular con su disco: coincidencia exacta de palabras. Splink y dedupe se miraron para discos repetidos, no para titulares (docs/fuentes-y-generos.md)"}
   "3. Enriquecer e identificar":
     data/config.yaml: {leido: 2026-12-26, huella: "80844fa812", veredicto: se_queda, alternativa: "Fuera los comentarios de historia (23-dic, N9.625). Decía: 723 líneas; muchos comentarios cuentan la historia en vez de explicar el valor. Las caducidades están repartidas entre varias secciones", tareas: [N9.625]}
@@ -76,7 +76,7 @@ bloques:
     scraper/mapear.py: {leido: 2026-12-26, huella: "b31dadd9b3", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: La subida de tres niveles en Wikidata mete géneros ajenos. Alternativa: el árbol de MusicBrainz, sin comprobar. Basta acotar niveles y un fichero de correcciones", tareas: [N9.422, N9.451]}
   "5. Reseñas y medios":
     data/medios.yaml: {leido: 2026-12-22, huella: "83e2eb639a", veredicto: se_queda, alternativa: "Lista propia de medios, alias y escalas de nota: es configuración, no hay producto que la dé", tareas: []}
-    scraper/criticas_wikipedia.py: {leido: 2026-12-24, huella: "e40945a9f2", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: El lector de plantillas de Wikipedia está hecho a mano (unas 100 líneas); existe mwparserfromhell, gratuito y mantenido. La API por lotes es la oficial", tareas: [N9.510]}
+    scraper/criticas_wikipedia.py: {leido: 2026-12-26, huella: "e850e31888", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: El lector de plantillas de Wikipedia está hecho a mano (unas 100 líneas); existe mwparserfromhell, gratuito y mantenido. La API por lotes es la oficial", tareas: [N9.510]}
     scraper/resenas.py: {leido: 2026-12-24, huella: "119eb123cc", veredicto: se_queda, alternativa: "BeautifulSoup para leer y reglas propias para unir reseñas del mismo medio; no hay producto para eso", tareas: []}
   "6. Artistas":
     data/entidades.yaml: {leido: 2026-12-22, huella: "98eb9f8125", veredicto: se_queda, alternativa: "Lo usa N9.490 (sellos)"}
@@ -89,7 +89,7 @@ bloques:
     scraper/artistas_nombres.py: {leido: 2026-12-22, huella: "0ae22708af", veredicto: se_queda, alternativa: "Sale de artistas.py sin cambios: artistas sin identificador, por nombre y discografía", tareas: [N9.559]}
     scraper/artistas_estado.py: {leido: 2026-12-22, huella: "4783410d6f", veredicto: se_queda, alternativa: "Estado y minutos por subpaso, a mano; pequeño (86 líneas). Dagster o Prefect lo darían, pero piden un servidor encendido", tareas: []}
     scraper/artistas_metricas.py: {leido: 2026-12-22, huella: "8e9668bdfa", veredicto: se_queda, alternativa: "Contadores propios en un JSON; OpenTelemetry o Prometheus necesitan un servicio aparte", tareas: []}
-    scraper/wikidata_artistas.py: {leido: 2026-12-22, huella: "2d64ab2a64", veredicto: se_queda, alternativa: "SPARQL oficial de Wikidata: una consulta por cientos de artistas. Lo que no se usaba se quitó (N9.547)"}
+    scraper/wikidata_artistas.py: {leido: 2026-12-26, huella: "840fb42b8e", veredicto: se_queda, alternativa: "SPARQL oficial de Wikidata: una consulta por cientos de artistas. Lo que no se usaba se quitó (N9.547)"}
   "7. Portadas":
     scripts/repositorio_portadas/README.md: {leido: 2026-12-22, huella: "dd3f19b32c", veredicto: se_queda, alternativa: "Plantilla de cada repositorio de portadas; GitHub no la trae hecha", tareas: [N9.503]}
     scripts/repositorio_portadas/config.json: {leido: 2026-12-22, huella: "f2c8ab935c", veredicto: se_queda, alternativa: "Plantilla de cada repositorio de portadas; GitHub no la trae hecha", tareas: [N9.503]}
@@ -165,7 +165,7 @@ bloques:
     scraper/validar/comun.py: {leido: 2026-12-24, huella: "bb2038bbf2", veredicto: se_queda, alternativa: "Registro, contexto y resultado. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
     scraper/validar/reglas.py: {leido: 2026-12-23, huella: "813d336516", veredicto: se_queda, alternativa: "Alcance. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
     scraper/validar/clasificacion.py: {leido: 2026-12-26, huella: "0f53cd722d", veredicto: se_queda, alternativa: "Géneros y muestra ciega. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
-    scraper/validar/fuentes.py: {leido: 2026-12-26, huella: "b49ab6cb11", veredicto: se_queda, alternativa: "Estado y salud de las fuentes. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
+    scraper/validar/fuentes.py: {leido: 2026-12-26, huella: "077b9282ad", veredicto: se_queda, alternativa: "Estado y salud de las fuentes. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
     scraper/validar/discos.py: {leido: 2026-12-26, huella: "d7c15e7fff", veredicto: se_queda, alternativa: "Datos por disco. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
     scraper/validar/artistas.py: {leido: 2026-12-23, huella: "482abfaf41", veredicto: se_queda, alternativa: "Fichas de artista. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}
     scraper/validar/web.py: {leido: 2026-12-23, huella: "93c575c482", veredicto: se_queda, alternativa: "Web publicada. Great Expectations, Soda y pandera no cubren ni la web ni los requisitos"}

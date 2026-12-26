@@ -32,9 +32,9 @@ from .punto_control import registrar_guardado
 from .referencia_wikipedia import clave_disco, es_de_nuestras_familias, guardar_referencia  # noqa: F401  (reexportadas: antes vivían aquí)
 from .resenas import fusionar_resenas
 from .util import dias_escalonados, normalizar, parse_fecha
-from .wikidata_artistas import articulos_por_mbid
+from .wikidata_artistas import articulos_por_mbid, articulos_por_titulo
 
-VERSION_LECTURA = 2          # 2 = 22-dic: tablas con comentarios y «Album reviews». Al subirla se releen los artículos que quedaron sin críticas
+VERSION_LECTURA = 3          # 2 = 22-dic: tablas con comentarios y «Album reviews». 3 = 26-dic: críticas contadas en el texto (N9.673). Al subirla se releen los artículos que quedaron sin críticas
 _CITAS = ("cite web", "cite news", "cite magazine", "cite journal", "cite av media", "cite")
 
 
@@ -68,14 +68,60 @@ def nota(valor) -> str | None:
         v = [limpiar_wiki(x.value) for x in p.params if not x.showkey]
         if m and v and re.fullmatch(r"[\d.]+", v[0]) and (m.group(1) or v[1:] and v[1].isdigit()):
             return f"{float(v[0]):g}/{m.group(1) or v[1]}"
-    return limpiar_wiki(valor)[:20] or None
+    codigo = mw.parse(str(valor or ""))
+    for t in codigo.filter_tags(matches=lambda t: str(t.tag).strip().lower() == "br"):      # dos notas en dos líneas: «9.1/10<br>8.0/10» se leía «9.1/108.0/10», un cero (N9.673)
+        codigo.replace(t, " ")
+    return limpiar_wiki(codigo)[:20] or None
+
+
+_NUMEROS = {n: i for i, n in enumerate("zero one two three four five six seven eight nine ten".split())}
+_NUM = r"(\d+(?:\.\d+)?|" + "|".join(_NUMEROS) + r")"
+_RX_DE = re.compile(rf"\b{_NUM}(\s+and\s+a\s+half)?(?:\s+stars?)?\s*(?:/|\s+out\s+of(?:\s+a\s+possible)?\s+)\s*{_NUM}\b", re.I)
+
+
+def nota_en_frase(texto: str) -> str | None:
+    """«gave it four and a half stars out of five» → «4.5/5»; «8 out of 10» → «8/10». Con dos notas distintas no se sabe cuál es: None."""
+    v = lambda x: float(_NUMEROS.get(x.lower(), x) if x[0].isalpha() else x)
+    n = {(v(a) + (0.5 if medio else 0), v(b)) for a, medio, b in _RX_DE.findall(texto)}
+    n = {(a, b) for a, b in n if b in (5, 10, 100) and a <= b}
+    return "{:g}/{:g}".format(*n.pop()) if len(n) == 1 else None
+
+
+def criticas_en_texto(codigo, cfg: dict) -> list[dict]:
+    """N9.673: las críticas de un artículo sin tabla, contadas en su apartado de recepción. Una referencia es una crítica si su medio está nombrado en la frase que la
+    lleva, trae nota o su titular o su dirección dicen que es una reseña, y nada habla de listas, premios, ventas, noticias o películas (`cfg`: criticas_wikipedia.en_texto)."""
+    apartado = next(iter(codigo.get_sections(matches=cfg["apartado"], flags=re.I, include_headings=False)), None)
+    if apartado is None:
+        return []
+    con_nombre = {_nombre_ref(t): t.contents for t in _referencias(codigo) if _nombre_ref(t) and not t.self_closing and t.contents}
+    fuera, dentro, out, vistos, frase = re.compile(cfg["no_es_critica"], re.I), re.compile(cfg["es_critica"], re.I), [], {normalizar(m) for m in cfg.get("no_son_medios") or []}, ""
+    for trozo in re.split(r"(<ref[^>]*?/>|<ref.*?</ref>|\n)", str(apartado), flags=re.S | re.I):
+        if not trozo.lower().startswith("<ref"):
+            texto = limpiar_wiki(trozo)
+            if texto or trozo == "\n":                       # varias referencias seguidas cierran la misma frase
+                frase = re.split(r"(?<=[.!?”\"])\s+(?=[A-Z])", texto)[-1] if re.search(r"[.!?”\"]\s*$", texto) else texto
+            continue
+        c = cita_de(trozo, con_nombre)
+        medio = c.pop("medio", None)
+        if not medio or not c.get("url") or not frase or fuera.search(f"{frase} {c.get('titulo') or ''} {c['url']}") or normalizar(medio) in vistos:
+            continue
+        puntos = nota_en_frase(frase)
+        if f" {normalizar(medio)} " in f" {normalizar(frase)} " and (puntos or dentro.search(f"{c.get('titulo') or ''} {c['url']}")):
+            vistos.add(normalizar(medio))
+            out.append({"medio": medio, "nota": puntos, **c})
+    return out
 
 
 def _nombre_ref(t) -> str | None:
     return next((str(a.value).strip() for a in t.attributes if str(a.name).strip().lower() == "name" and a.value), None)
 
 
-def cita(valor, con_nombre: dict) -> dict:
+def cita_de(valor, con_nombre: dict) -> dict:
+    """Lo de `cita` más el medio que nombra la referencia."""
+    return cita(valor, con_nombre, ("work", "website", "magazine", "newspaper", "journal", "publisher"))
+
+
+def cita(valor, con_nombre: dict, medio: tuple = ()) -> dict:
     """{url, titulo, fecha, autor} de la referencia que acompaña a la nota (en línea o por nombre)."""
     for t in _referencias(mw.parse(valor)):
         contenido = con_nombre.get(_nombre_ref(t)) if t.self_closing or not t.contents else t.contents
@@ -89,16 +135,18 @@ def cita(valor, con_nombre: dict) -> dict:
             continue
         c = {k: limpiar_wiki(v) for k, v in parametros(p).items()}
         autor = c.get("author") or " ".join(x for x in (c.get("first") or c.get("first1"), c.get("last") or c.get("last1")) if x)
-        return {k: v for k, v in {"url": c.get("url"), "titulo": c.get("title"), "fecha": c.get("date"), "autor": autor}.items() if v}
+        return {k: v for k, v in {"medio": next((c[k] for k in medio if c.get(k)), None), "url": c.get("url"), "titulo": c.get("title"), "fecha": c.get("date"), "autor": autor}.items() if v}
     return {}
 
 
-def criticas(texto: str, nombres: list[str]) -> tuple[list[dict], dict]:
-    """→ ([{medio, nota, url, titulo, fecha, autor}], {"MC": "86/100", …}) de la tabla de críticas del artículo."""
+def criticas(texto: str, nombres: list[str], en_texto: dict | None = None) -> tuple[list[dict], dict]:
+    """→ ([{medio, nota, url, titulo, fecha, autor}], {"MC": "86/100", …}) de la tabla de críticas del artículo; sin tabla y con `en_texto`, de su apartado de recepción."""
+    if re.search(r"\{\{\s*infobox[ _](song|single)\b", texto, re.I) and not re.search(r"\{\{\s*infobox[ _]album\b", texto, re.I):
+        return [], {}                              # el artículo es el de la canción que se llama como el disco
     codigo = mw.parse(texto)
     tabla = plantilla(codigo, nombres)
     if tabla is None:
-        return [], {}
+        return (criticas_en_texto(codigo, en_texto), {}) if en_texto else ([], {})
     p = parametros(tabla)
     con_nombre: dict = {}
     for t in _referencias(codigo):
@@ -279,16 +327,19 @@ def main(argv: list[str] | None = None) -> int:
         articulos.update(articulos_de_lista(texto))
     print(f"críticas de Wikipedia: {len(articulos)} discos con artículo en las listas de {', '.join(anios)}")
     guardar_referencia(config, articulos)
-    por_id = {}
+    por_id, por_titulo = {}, {}
     if cfg.get("por_identificador") and anios:        # N9.106-A4: los que no están en las listas, por su identificador de MusicBrainz
         try:
             por_id = articulos_por_mbid(nav, f"{anios[0]}-01-01") or {}
+            por_titulo = articulos_por_titulo(nav, f"{anios[0]}-01-01", clave_disco) or {}
         except (Bloqueado, Prohibido, ConnectionError) as e:
             print(f"!! críticas de Wikipedia: Wikidata no contesta ({e}); solo se usan las listas del año", flush=True)
 
     def articulo(d: dict) -> str | None:
-        return articulos.get(clave_disco(d.get("artista", ""), d.get("titulo", ""))) or por_id.get(d.get("mbid"))
-    print(f"  por identificador: {sum(1 for d in discos if articulo(d) and d.get('mbid') in por_id and clave_disco(d.get('artista', ''), d.get('titulo', '')) not in articulos)} discos más")
+        clave = clave_disco(d.get("artista", ""), d.get("titulo", ""))
+        return articulos.get(clave) or por_id.get(d.get("mbid")) or por_titulo.get(clave)
+    print(f"  por identificador: {sum(1 for d in discos if articulo(d) and d.get('mbid') in por_id and clave_disco(d.get('artista', ''), d.get('titulo', '')) not in articulos)} discos más; "
+          f"por artista y título en Wikidata: {sum(1 for d in discos if articulo(d) and d.get('mbid') not in por_id and clave_disco(d.get('artista', ''), d.get('titulo', '')) not in articulos)} más")
 
     # 2. críticas de cada artículo (con caché)
     p_cache = ruta(R.get("cache_criticas_wikipedia", "data/cache/criticas_wikipedia.json"))
@@ -324,15 +375,15 @@ def main(argv: list[str] | None = None) -> int:
             continue
         e = cache.get(art)
         if art in por_lote:
-            lista, agregadas = criticas(por_lote.pop(art), nombres)
+            lista, agregadas = criticas(por_lote.pop(art), nombres, cfg.get("en_texto"))
             leidos += 1
             e = cache[art] = {"fecha": hoy.isoformat(), "criticas": lista, "agregadas": agregadas, "v": VERSION_LECTURA}
+        if e and e.get("agregadas"):                # aunque la tabla solo traiga la media (Metacritic) y ninguna crítica
+            d["notas_agregadas"] = e["agregadas"]
         if not e or not e.get("criticas"):
             continue
         con_tabla += 1
         d["wikipedia"] = art
-        if e.get("agregadas"):
-            d["notas_agregadas"] = e["agregadas"]
         resenas = []
         for c in e["criticas"]:
             f = parse_fecha(c.get("fecha"), hoy) if c.get("fecha") else None
@@ -345,7 +396,7 @@ def main(argv: list[str] | None = None) -> int:
     datos_io.terminar(config, "criticas")
     if bloqueo:
         print("!! AVISO: Wikipedia frenó las lecturas; las críticas nuevas quedan para la próxima ejecución.", flush=True)
-    print(f"críticas de Wikipedia: {con_tabla} discos con tabla de críticas · {nuevas} reseñas nuevas · "
+    print(f"críticas de Wikipedia: {con_tabla} discos con críticas · {nuevas} reseñas nuevas · "
           f"{leidos} artículos leídos ahora")
     return 0
 

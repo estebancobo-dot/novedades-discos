@@ -649,7 +649,7 @@ def fase_escribir(c):
     datos_io.escribir(config, "candidato", salida, default=_iso)     # N9.102-P4: almacén (solo los meses que cambian) + JSON si hay doble escritura
     if fusionar and datos_io.existe(config, "descartado"):
         descartados = fusionar_descartados(datos_io.leer(config, "descartado"), descartados, salida, set(solo) if solo else None,
-                                           c.ventana_desde.isoformat())
+                                           c.ventana_desde.isoformat(), c.lectura_desde.isoformat() if c.incremental or c.desde > c.ventana_desde else "")
     datos_io.escribir(config, "descartado", sorted(descartados, key=lambda x: x["motivo"]), default=_iso)
     if solo and os.path.exists(ruta(config["rutas"]["estado_fuentes"])):
         with open(ruta(config["rutas"]["estado_fuentes"]), encoding="utf-8") as fe:

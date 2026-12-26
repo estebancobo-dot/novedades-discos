@@ -196,15 +196,16 @@ def _fusionar(nuevos: list[dict], previos: dict, limite: dt.date, hoy: dt.date, 
 
 
 def fusionar_descartados(previos: list[dict], nuevos: list[dict], aceptados: list[dict], leidas: set | None,
-                         desde: str) -> list[dict]:
+                         desde: str, leido_desde: str = "") -> list[dict]:
     """Lecturas parciales (la semanal solo relee las últimas semanas; --solo, unas pocas fuentes): se conservan los
     descartes anteriores para que siga apuntado por qué falta un disco. Antes se sobrescribían (4-dic). Se quita un
     descarte anterior si el disco ya entró, si se ha vuelto a descartar ahora, si viene solo de fuentes releídas
-    con --solo o si quedó fuera de la ventana de fechas."""
+    con --solo o si quedó fuera de la ventana de fechas. Lo de antes de `leido_desde` no se ha vuelto a leer (--fechas, o las tres semanas de la semanal): no se
+    quita aunque su fuente se haya leído; lo que no tiene fecha, tampoco."""
     clave_d = lambda x: clave(x.get("artista") or "", x.get("titulo") or "")
     fuera = {clave_d(x) for x in aceptados} | {clave_d(x) for x in nuevos}
     quedan = [x for x in previos if clave_d(x) not in fuera and (x.get("fecha") or "9999") >= desde
-              and not (leidas and set(x.get("fuentes") or []) <= leidas)]
+              and not (leidas and set(x.get("fuentes") or []) <= leidas and (x.get("fecha") or ("" if leido_desde else "9999")) >= leido_desde)]
     return quedan + nuevos
 
 

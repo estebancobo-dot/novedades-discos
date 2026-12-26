@@ -188,6 +188,7 @@ requisitos:
   capa: fuentes
   comprobaciones:
   - fuente_wikipedia
+  - criticas_de_wikipedia
 - id: R23
   texto: Usar los repositorios compartidos (agenda-conciertos, radar de MusicBrainz, Deezer, UI de roberto-cabal…)
   origen: lista de requisitos del 28-nov-2026

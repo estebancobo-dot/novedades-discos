@@ -2781,7 +2781,10 @@ for (const [ancho, tope] of [[412, 0.06], [1280, 0.03]]) {
 // Sin ningún interruptor de pruebas: mide lo mismo que recibe quien usa la web.
 for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas', '?genero']]) {
   const ctx = await ctxN9(412), p = await ctx.newPage(), veces = {}; let cortadas = 0;
-  p.on('request', r => { if (r.resourceType() === 'image') veces[r.url()] = (veces[r.url()] || 0) + 1; });
+  // solo lo que viaja por la red: el aviso `request` también sale cuando el navegador saca la foto de su memoria (Chrome 161: 75 «repetidas» que no se bajaban)
+  const cdp = await ctx.newCDPSession(p), foto = {}; await cdp.send('Network.enable');
+  cdp.on('Network.requestWillBeSent', e => { if (e.type === 'Image') foto[e.requestId] = e.request.url; }); cdp.on('Network.requestServedFromCache', e => { delete foto[e.requestId]; });
+  cdp.on('Network.responseReceived', e => { const u = foto[e.requestId]; if (u && !e.response.fromDiskCache) veces[u] = (veces[u] || 0) + 1; });
   p.on('requestfailed', r => { if (r.resourceType() === 'image' && /ABORTED/.test(r.failure()?.errorText || '')) cortadas++; });
   await listoN9(p, url && '?sub=indie-rock&desde='); await p.waitForTimeout(1500);
   await p.evaluate(() => { const m = document.querySelector('#contenido'); window.__antes = [...m.querySelectorAll('.tarjeta')]; window.__quitadas = 0;
@@ -2789,9 +2792,9 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
   let tandas = 0;
   for (let i = 0; i < 24; i++) { const h = await p.evaluate(() => document.querySelectorAll('#contenido .tarjeta').length); await p.evaluate(() => scrollBy(0, innerHeight * 1.5)); await p.waitForTimeout(130); if (await p.evaluate(() => document.querySelectorAll('#contenido .tarjeta').length) > h) tandas++; }
   const r = await p.evaluate(() => { const v = [...document.querySelectorAll('#contenido .tarjeta')]; return { quitadas: __quitadas, antes: __antes.length, iguales: __antes.filter((c, i) => v[i] === c).length, ahora: v.length, repetidos: v.length - new Set(v).size }; });
-  const rep = Object.values(veces).filter(n => n > 1).length;
-  comprobar(tandas > 0 && r.ahora > r.antes && !r.quitadas && r.iguales === r.antes && !rep && !cortadas,
-    `N9.494: al bajar por ${donde} (${tandas} tandas, de ${r.antes} a ${r.ahora} tarjetas) se quitan ${r.quitadas}, siguen en su sitio ${r.iguales} de ${r.antes}, ${rep} portadas pedidas dos veces y ${cortadas} cortadas`, 'X297');
+  const rep = Object.values(veces).filter(n => n > 1).length, bajadas = Object.keys(veces).length;
+  comprobar(tandas > 0 && r.ahora > r.antes && !r.quitadas && r.iguales === r.antes && bajadas && !rep && !cortadas,
+    `N9.494: al bajar por ${donde} (${tandas} tandas, de ${r.antes} a ${r.ahora} tarjetas) se quitan ${r.quitadas}, siguen en su sitio ${r.iguales} de ${r.antes}, ${rep} portadas de ${bajadas} bajadas dos veces y ${cortadas} cortadas`, 'X297');
   await ctx.close();
 }
 {
@@ -3224,7 +3227,7 @@ if (corre('C')) {
     return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), tz('IHDR', h), tz('IDAT', zlib.deflateSync(f)), tz('IEND', Buffer.alloc(0))]); })();
   const ctxF = async (extra = {}, retraso = 0) => {
     const ctx = await ctxN9(412, extra), reqs = [];
-    await ctx.route(u => !/^http:\/\/localhost/.test(u.href), r => { if (r.request().resourceType() !== 'image') return r.abort(); reqs.push(r.request().url()); r.fulfill({ status: 200, contentType: 'image/png', body: PNG9 }).catch(() => {}); });
+    await ctx.route(u => !/^http:\/\/localhost/.test(u.href), r => { if (r.request().resourceType() !== 'image') return r.abort(); reqs.push(r.request().url()); r.fulfill({ status: 200, contentType: 'image/png', headers: { 'cache-control': 'max-age=600' }, body: PNG9 }).catch(() => {}); });
     if (retraso) await ctx.route('**/data/inicio.json', async r => { await new Promise(x => setTimeout(x, retraso)); r.continue(); });
     return { ctx, reqs };
   };

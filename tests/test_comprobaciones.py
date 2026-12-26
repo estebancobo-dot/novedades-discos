@@ -132,6 +132,8 @@ CASOS = {     # comprobación: (datos buenos, datos malos, estado que debe dar c
     "robots_por_fuente": (est(f1="ok"), est(f1="prohibida"), "fallo"),
     "bloqueos_respetados": ({**est(f1="ok"), "config": {"bloqueo": {"textos": ["captcha"]}}}, {**est(f1="bloqueada"), "config": {"bloqueo": {"textos": ["captcha"]}}}, "aviso"),
     "configuracion_valida": ({}, fte(familia="pop"), "fallo"),
+    "criticas_de_wikipedia": ({"data/cache/criticas_wikipedia.json": {"A": {"fecha": HOY.isoformat(), "criticas": [{"medio": "Mojo"}]}}},
+                              {"data/cache/criticas_wikipedia.json": {"A": {"fecha": "2026-01-01", "criticas": [{"medio": "Mojo"}]}}}, "fallo"),
     "fuente_wikipedia": (est(wikipedia="ok"), est(wikipedia="error"), "fallo"),
     "radares_activos": (est(radar_musicbrainz="ok", radar_deezer="ok"), est(radar_musicbrainz="ok"), "fallo"),
     "anios_por_plantilla": (fte(urls=["https://x/{anio}/best-of-2026"]), fte(urls=["https://x/best-of-2026"]), "fallo"),

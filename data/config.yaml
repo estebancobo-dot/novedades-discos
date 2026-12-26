@@ -299,6 +299,11 @@ criticas_wikipedia:
   listas: ["List_of_{anio}_albums", "List_of_{anio}_albums_(January–June)", "List_of_{anio}_albums_(July–December)"]   # una o dos páginas por año; la que no existe da 404 y se salta
   por_identificador: true             # N9.106-A4: además de las listas, el artículo que Wikidata une a cada disco (una consulta por carga)
   plantillas: ["Album ratings", "Music ratings", "Album reviews"]
+  en_texto:                           # N9.673: artículos sin tabla que cuentan las críticas en su apartado de recepción
+    apartado: 'reception|critical response|^\s*reviews?\s*$'
+    es_critica: 'review|recensie|kritik'           # en el titular o en la dirección; con nota escrita no hace falta
+    no_es_critica: '\b(best|top \d+|rank(ed|ing)?|lists?|listed|chart(ed|s)?|awards?|nominat\w*|grammy|billboard 200|copies|sold|sales|certified|year-end|most anticipated|streams|interview|announce[sd]?|premieres?|new single|spill news|film|movies?|musical|music guide|need to hear)\b|/(news|features?|interviews?)/'
+    no_son_medios: [Metacritic, "AnyDecentMusic?", Album of the Year]
   refrescar_dias: 14
   dispersion_dias: 7                  # C1: cada artículo se refresca a los 14 + (0..7) días según su título (no todos el mismo día)
   refrescar_si_menos_de_dias: 240
@@ -620,6 +625,7 @@ validacion:
   fuentes_min_por_familia: 5
   fuentes_ok_min_pct: 90
   coherencia_fuentes_min_pct: 90
+  criticas_de_wikipedia: {max_dias: 14, con_criticas_min_pct: 40}      # N9.673: 26-dic, 3 días y 64 %
   wikipedia_acierta_min_pct: 65         # N9.676: 26-dic, 72 % de 477 discos
   wikipedia_otra_familia_max_pct: 15    # 26-dic, 11 %
   muestra_acierto_min_pct: 65     # 21-dic: decisión del usuario, «lo más laxo y sencillo» (se mide el acierto exacto)

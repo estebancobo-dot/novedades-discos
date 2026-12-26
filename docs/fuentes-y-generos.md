@@ -171,8 +171,8 @@ Quitar también Wikidata resta 128 publicados: no compensa. Sumar la copia siemp
 - El artículo sale de las listas «List of AAAA albums» y, si no está, del identificador de MusicBrainz en Wikidata. Se leen de 50 en 50, nunca de uno en uno (13-dic).
 - Se relee a los 14 días (+0..7) si el disco tiene menos de 240; después cada 120 (365 sin tabla), 60 por carga como mucho.
 - **Bien:** 5.443 de 24.112 reseñas en 23 segundos; 1.067 discos, 263 sin otra vía. De 240 artículos «sin tabla» con copia, 237 no la tienen: el lector acierta. «Ocupado» se reintenta y se avisa. Acuerdo de géneros: 95,7 %.
-- **Mal** (tarea N9.673): 89 de esos 240 cuentan las críticas en el texto, con 333 citas, y se pierden; 45 discos tienen artículo y no se encuentra (Wikidata no trae su identificador: por artista y título sí sale);
-  FKA twigs lleva un 0 de Pitchfork por una nota doble («9.1/108.0/10»); 13 notas sin «/10» no cuentan; 4 medias de Metacritic se pierden por no haber tabla; ninguna comprobación mira si la fase leyó algo.
+- **Arreglado el 26-dic** (N9.673): sin tabla se leen las reseñas del apartado de recepción (`en_texto`: 62 en 41 artículos, casi todas buenas); 46 discos más por artista y título en Wikidata; las notas dobles
+  no se pegan (FKA twigs, 8,6 y no 0); `criticas_de_wikipedia` vigila que la fase lea algo.
 
 ### Reseñas por revista (`scraper/busqueda_inversa.py`, nuevo el 22-dic)
 - Baja la lista de titulares de 35 revistas (interfaz pública de WordPress, de 100 en 100) y busca en ella todos los discos. La primera vez, dos años;
