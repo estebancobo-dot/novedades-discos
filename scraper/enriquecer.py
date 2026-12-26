@@ -100,7 +100,7 @@ class Enriquecedor:
 
     def poner_de_deezer(self, d: dict) -> None:
         ex = self.ex
-        dz = ex.deezer_exacto((d.get("enlaces") or {}).get("deezer"), d["artista"], d["titulo"]) or ex.deezer(d["artista"], d["titulo"], d.get("fecha"), not d.get("portada"), d.get("pistas"))
+        dz = ex.deezer_exacto((d.get("enlaces") or {}).get("deezer"), d["artista"], d["titulo"], d.get("pistas")) or ex.deezer(d["artista"], d["titulo"], d.get("fecha"), not d.get("portada"), d.get("pistas"))
         if not dz:
             if (fuera := ex.deezer_fuera(d["artista"], d["titulo"])) and (d.get("deezer") or {}).get("id") == fuera:
                 quitar_deezer(d)

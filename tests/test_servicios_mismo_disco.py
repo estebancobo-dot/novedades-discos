@@ -173,6 +173,18 @@ def test_un_disco_que_deezer_ha_juntado_con_otro_no_se_pide_en_cada_carga(tmp_pa
     assert not {"pedido", "titulo"} & set(d["deezer"])          # son apuntes de la caché, no del disco
 
 
+def test_el_enlace_que_puso_nuestra_busqueda_no_es_exacto(tmp_path):
+    """26-dic: «Fiend I» y «Fiend II» llevaban la misma ficha; el enlace equivocado, guardado en el disco, pasaba por ser el de MusicBrainz y no se volvía a mirar."""
+    nav = Nav(lambda u: ficha(2, "Fiend II", "Caustic") if u.endswith("/album/2") else {"data": [ficha(1, "Fiend I", "Caustic"), ficha(2, "Fiend II", "Caustic")]})
+    ex, url = Extras(nav, {}, str(tmp_path / "c.json")), "https://www.deezer.com/album/2"
+    for t in ("Fiend I", "Fiend II"):
+        ex.cache[ex._clave("Caustic", t)] = {"id": 2, "pistas": 11, "tipo": "album", "url": url}        # como se guardaba antes: sin su título
+    assert ex.deezer_exacto(url, "Caustic", "Fiend I", 11) == {} and ex.deezer("Caustic", "Fiend I", pistas=11)["id"] == 1
+    assert ex.deezer_exacto(url, "Caustic", "Fiend II", 11)["id"] == 2
+    n = len(nav.urls)
+    assert ex.deezer_exacto(url, "Caustic", "Fiend II", 11)["id"] == 2 and ex.deezer("Caustic", "Fiend I", pistas=11)["id"] == 1 and len(nav.urls) == n == 2       # una sola vez
+
+
 def test_los_nombres_sin_letras_latinas_no_comparten_ficha(tmp_path):
     nav = Nav(lambda u: {"data": [ficha(1, "新しい日々", "羊文学"), ficha(2, "夜の歌", "羊文学")]})
     ex = Extras(nav, {}, str(tmp_path / "c.json"))

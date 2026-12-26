@@ -174,11 +174,11 @@ def test_deezer_completa_lo_que_falta_y_no_pisa_lo_que_hay(crear, monkeypatch):
     cfg = {"activo": True, "x": 1}
     en, d = crear(deezer=cfg, dice={"deezer_exacto": DZ}), disco(enlaces={"deezer": "exacto"})
     en.poner_de_deezer(d)
-    assert en.ex.llamadas == [("deezer_exacto", "exacto", "Ruby Hollow", "Long Gone")] and completados == [cfg]
+    assert en.ex.llamadas == [("deezer_exacto", "exacto", "Ruby Hollow", "Long Gone", None)] and completados == [cfg]
     assert (d["deezer"], d["portada"], d["pistas"], d["enlaces"]) == (DZ, "dz.jpg", 11, {"deezer": "exacto"}) and "canciones" not in d      # N9.672: las canciones no se guardan
     en, d = crear(deezer=cfg, dice={"deezer": DZ}), disco(portada="p.jpg", pistas=9, canciones=[{"t": "Una", "s": 60}])
     en.poner_de_deezer(d)
-    assert en.ex.llamadas == [("deezer_exacto", None, "Ruby Hollow", "Long Gone"), ("deezer", "Ruby Hollow", "Long Gone", "2026-11-06", False, 9)]          # ya con portada y canciones enteras
+    assert en.ex.llamadas == [("deezer_exacto", None, "Ruby Hollow", "Long Gone", 9), ("deezer", "Ruby Hollow", "Long Gone", "2026-11-06", False, 9)]          # ya con portada y canciones enteras
     assert (d["portada"], d["pistas"], d["canciones"], d["enlaces"]) == ("p.jpg", 9, [{"t": "Una", "s": 60}], {"deezer": DZ["url"]})
     en = crear(deezer=cfg, dice={"deezer": {**DZ, "portada": None, "pistas": None}})
     en.poner_de_deezer(d := disco())
