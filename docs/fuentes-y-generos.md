@@ -154,40 +154,39 @@ Con reseña por familia: country 57,7 · blues 56,6 · folk 46,4 · metal 41,6 �
 | Tidal | que el enlace exista | 60/14 días | — |
 
 **Bien:** en la carga grande, 27.757 candidatos en unos 40 min con un corte por medio, 0 con error y sin repetir lo contestado. Pruebas: 91 % del código (Deezer, 79 %).
-No volver a buscar lo que «no está en Deezer» es correcto: 0 de 120 al azar están (y de 40 que sí están, el buscador encuentra 39).
+No volver a buscar lo que «no está en Deezer» es correcto: 0 de 120 al azar están.
 
-**Mal, por orden de daño** (sin tocar aún; tareas N9.670 a N9.672):
+**Mal, por orden de daño** (N9.670 a N9.672):
 1. **1.139 discos tienen el artista identificado por su nombre y su ficha de MusicBrainz no se pide nunca** (`artistas_conocidos`, `aplicar_resueltos`): 463 están entre los 2.191 sin subgénero. De 13 fichas leídas, 8 traían género o enlace a Discogs o Wikidata; 2 lo resolvían ya.
 2. **104 discos son más de un año anteriores según Deezer** («Rumble in Brixton», 2004; «The Traveling Wilburys, Vol. 3»): reediciones o el Deezer de otra edición. La fecha se guarda y nadie la compara. En 8.676 ni se ha pedido.
-3. **Deezer dice «vas demasiado deprisa» con un 200** y aquí se guarda como «no existe» (`deezer`, `deezer_exacto`) o como disco sin canciones, para siempre. Reproducido; el radar ya lo trata bien (`radar.py:320`). Sin señales de daño: 10 listas vacías de 22.352.
+3. **Deezer dice «vas demasiado deprisa» con un 200** y aquí se guarda como «no existe» (`deezer`, `deezer_exacto`) o como disco sin canciones, para siempre. El radar ya lo trata bien (`radar.py:320`). Sin señales de daño: 10 listas vacías de 22.352.
 4. **Si un servicio se cae, nadie se entera:** el aviso se guarda en `estado_fuentes.json` y ninguna comprobación lo lee. Al reanudar, además, se pisan las cuentas de la primera parte.
-5. **Los enlaces de Tidal solo se miran en los discos sin género:** 982 de 5.764; de los mirados, el 4 % están muertos.
+5. **Los enlaces de Tidal solo se miran en los discos sin género:** 982 de 5.764; de esos, el 4 % muertos.
 6. **Trabajo que no se usa:** 6.426 candidatos que no se publican también se preguntan, y se bajan las canciones de 3.353.
-7. **Lo vacío no caduca** en Discogs por artista (3.431 de 6.511) ni en Wikidata (644 de 2.305), y la popularidad de las canciones se queda en la del primer día (8 de 40 han cambiado más de un 25 %).
+7. **Lo vacío no caduca** en Discogs (3.431 de 6.511) ni en Wikidata (644 de 2.305), y la popularidad de las canciones se queda en la del primer día (8 de 40 han cambiado más de un 25 %).
 8. `data/cache/etiquetas_extra.json` pesa 30 MB (17 son canciones) y se escribe entero; quedan 3.000 respuestas de servicios que ya no se usan (iTunes, búsqueda de Discogs).
 
-**Alternativas:** beets, whatlastgenre y Moe preguntan a los mismos sitios y parten de ficheros de música: no aportan otra fuente. Las etiquetas de los artistas están en la copia de MusicBrainz (uso no comercial): sirve para el punto 1 sin una petición más.
+**Alternativas:** beets, whatlastgenre y Moe preguntan a los mismos sitios y parten de ficheros de música: no aportan otra fuente. Las etiquetas de los artistas están en la copia de MusicBrainz (uso no comercial): sirve para el punto 1 sin pedir nada.
 
-### Críticas de Wikipedia (`scraper/criticas_wikipedia.py`, `referencia_wikipedia.py`)
-- El artículo de cada disco se busca en las listas «List of AAAA albums» (una página o dos mitades de año). Se lee por lotes de 20 con la API oficial
-  (decisión del usuario del 13-dic); nunca de uno en uno.
-- Se relee a los 14 días (+0..7) si el disco tiene menos de 240 días; después cada 120 (365 si no tenía tabla), 60 por carga como mucho.
-- Da el 37 % de las reseñas en solo 17 segundos. 837 discos tienen artículo; 371 tienen nota de Metacritic por esta vía.
-- Acuerdo entre nuestros géneros y los suyos: 95,7 %.
-- **Trampa:** si Wikipedia contesta «ocupado» (`maxlag`) el lote se pierde sin avisar (líneas 206-236).
+### Críticas de Wikipedia (`scraper/criticas_wikipedia.py`, `referencia_wikipedia.py`), analizada entera el 26-dic (N9.669)
+- El artículo sale de las listas «List of AAAA albums» y, si no está, del identificador de MusicBrainz en Wikidata. Se leen de 50 en 50, nunca de uno en uno (13-dic).
+- Se relee a los 14 días (+0..7) si el disco tiene menos de 240; después cada 120 (365 sin tabla), 60 por carga como mucho.
+- **Bien:** 5.443 de 24.112 reseñas en 23 segundos; 1.067 discos, 263 sin otra vía. De 240 artículos «sin tabla» con copia, 237 no la tienen: el lector acierta. «Ocupado» se reintenta y se avisa. Acuerdo de géneros: 95,7 %.
+- **Mal** (tarea N9.673): 89 de esos 240 cuentan las críticas en el texto, con 333 citas, y se pierden; 45 discos tienen artículo y no se encuentra (Wikidata no trae su identificador: por artista y título sí sale);
+  FKA twigs lleva un 0 de Pitchfork por una nota doble («9.1/108.0/10»); 13 notas sin «/10» no cuentan; 4 medias de Metacritic se pierden por no haber tabla; ninguna comprobación mira si la fase leyó algo.
 
 ### Reseñas por revista (`scraper/busqueda_inversa.py`, nuevo el 22-dic)
 - Baja la lista de titulares de 35 revistas (interfaz pública de WordPress, de 100 en 100) y busca en ella todos los discos. La primera vez, dos años;
   después solo lo nuevo. Antes preguntaba disco a disco: 300 preguntas y entre 13 y 53 reseñas por carga.
 - **Medido con los datos del 22-dic:** unas 4.170 reseñas nuevas; discos con alguna, de 5.662 a 6.843 (31 % → 37 %); con 3 o más, de 1.030 a 1.598.
-  En una muestra leída de 90, 89 buenas. Falta verlo en una carga real.
+  En una muestra leída de 90, 89 buenas.
 - **Se acepta** si el titular nombra artista y disco enteros (dos veces si se llaman igual), la fecha está a ±200 días y la sección de la revista es de críticas.
 - **Dos listas en `config.yaml`:** `fuentes` (las que ya leemos) y `solo_titulares` (solo para esto; en ellas solo vale lo que dice «review»).
   Las descartadas y su motivo están en el comentario de la propia lista: no volver a probarlas si piden verificación.
 - Una web que prohíbe, pide verificación o no tiene lista se deja 30 días.
 - **`por_mapa` (24-dic, N9.661):** 20 revistas que no dan la lista de WordPress: 14 se leen por su mapa web (`sitemap.xml`) con la librería `ultimate-sitemap-parser` y 6 por su lista de reseñas página a página (`scraper/mapas_web.py`).
   El titular es el nombre de la página, así que solo vale si es artista y disco y nada más («run-the-jewels-run-the-jewels-3» no es «Rún» de Rún). Medido con los datos del 24-dic:
-  1.810 discos nuestros, 297 sin ninguna reseña antes. Falta verlo en una carga real. Antes de descartar una web por no tener RSS, mirar su mapa.
+  1.810 discos nuestros, 297 sin ninguna reseña antes. Antes de descartar una web por no tener RSS, mirar su mapa.
 - **Discos nuevos de esos titulares** (`scraper/titulares.py`, fuente `titulares_revistas`, N9.657d): los álbumes que una revista reseña y nadie nos traía, confirmados en el índice de MusicBrainz, sin
   peticiones. El 24-dic, con 20 de las 63 revistas: 909, de los que 645 no nos habían llegado nunca. En una muestra leída de 40, las 40 bien. Los titulares se leen antes que los discos (fase `titulares`). El género y el idioma los filtran las reglas de siempre.
 
@@ -202,18 +201,14 @@ No volver a buscar lo que «no está en Deezer» es correcto: 0 de 120 al azar e
 | Notas de Wikidata (P444) | 42 álbumes de 2025 en adelante |
 | Nota de usuarios de Discogs | 126 de 18.362 discos (0,7 %); 47 con 5 votos o más |
 | Reseñas desde enlaces de MusicBrainz | Ninguna revista entre los 20 sitios más enlazados: tiendas y bases de datos |
-| Metacritic, ficha del disco | 403. No se insiste |
+| Metacritic (ficha del disco), iTunes | 403. No se insiste |
 | AOTY, RYM, AllMusic | 403, desafío o condiciones. No se leen |
 | Clash | 403 de Cloudflare |
 | NME | Veta su API de WordPress |
 | CritiqueBrainz | Lo prohíbe su `robots.txt` |
-| iTunes | 403 dos veces (28-nov) |
 | Last.fm | Descartado por el usuario |
 | Common Crawl, Wayback, GDELT, buscadores web, Reddit | Sin utilidad para notas o contra sus condiciones |
-| Agregadores «918 discos» | No existen: eran 15 |
 | Elegir discos por fama del **artista** | No predice nada (≈32 % en todos los tramos) |
-| Zona dudosa 0,80–0,86 de parecido | No hay casos |
-| Preguntar «¿ha cambiado?» a las webs (ETag) | Funciona, pero solo ahorró 39 peticiones, todas de KLOF |
 
 **Lo que sí predice:** los oyentes del **disco** (de 33 % a 68 % con reseña según suben). Por eso la búsqueda debe empezar por ellos.
 Contando solo discos «con señal» (10 oyentes o 2 fuentes que no sean radar) la cobertura era del 45,9 % (medido el 21-dic con datos del 14-dic): cambiar la base de la cuenta es decisión del usuario.

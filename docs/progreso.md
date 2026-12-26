@@ -10,7 +10,7 @@
 **Mensaje 591 (24-dic):** la copia mensual de Discogs no se usa (no sería automática). El cliente nuevo de peticiones (`http.py`) solo se publica si la prueba de humo sale igual o mejor que con el antiguo (195 candidatos, 120 discos, 362 de ListenBrainz).
 Cada humo ha cazado algo: caché en otro formato, cortes a mitad, ListenBrainz sin datos, `robots.txt` vacío. Revistas por su mapa web: `docs/fuentes-y-generos.md`, `por_mapa`.
 
-**Mensajes 601 a 603 (26-dic):** análisis de la fase siguiente, enriquecer, hecho sin tocar código (N9.669; `docs/fuentes-y-generos.md`, «Enriquecer»). Lo encontrado: N9.670 a N9.672, para después de cerrar la recogida. Luego, críticas.
+**Mensajes 601 a 603 (26-dic):** análisis de la fase siguiente, enriquecer, hecho sin tocar código (N9.669; `docs/fuentes-y-generos.md`, «Enriquecer»). Críticas de Wikipedia, también. Lo encontrado: N9.670 a N9.673, para después de cerrar la recogida. Luego, reseñas por revista y géneros.
 
 **Mensaje 594 (24-dic): cerrar ya la recogida.** Falta: mirar qué entra y qué sale en la carga real y la web; cerrar N9.651 a N9.668. **No lanzar más cargas cortas en seguidilla**: seis en un día hicieron que cuatro revistas pidieran verificación (descansan hasta el 23-ene, `sin_pedir_hasta`).
 
