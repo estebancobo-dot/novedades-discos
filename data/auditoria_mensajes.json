@@ -1,12 +1,12 @@
 {
  "cuenta": {
-  "datos": 156,
+  "datos": 165,
   "fallo": 11,
-  "navegador": 32,
+  "navegador": 35,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
-  "pendiente": 81
+  "pendiente": 69
  },
  "peticiones": [
   {
@@ -834,8 +834,8 @@
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)",
     "R13 · coherencia_fuentes: ok (datos)",
-    "R13 · muestra_de_referencia: ok (datos)",
-    "R13 · acuerdo_wikipedia: fallo",
+    "R13 · muestra_de_referencia: fallo",
+    "R13 · acuerdo_wikipedia: ok (datos)",
     "R3 · descubrimiento_referencias: ok (datos)"
    ]
   },
@@ -958,8 +958,8 @@
    "nivel": "fallo",
    "detalle": [
     "R13 · coherencia_fuentes: ok (datos)",
-    "R13 · muestra_de_referencia: ok (datos)",
-    "R13 · acuerdo_wikipedia: fallo"
+    "R13 · muestra_de_referencia: fallo",
+    "R13 · acuerdo_wikipedia: ok (datos)"
    ]
   },
   {
@@ -3979,7 +3979,7 @@
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
     "P9 · peticiones_registradas: ok (datos)",
-    "faltan N9.651, N9.652, N9.653, N9.654, N9.655, N9.656"
+    "faltan N9.651, N9.652"
    ]
   },
   {
@@ -3995,7 +3995,7 @@
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
     "P9 · peticiones_registradas: ok (datos)",
-    "faltan N9.652, N9.653, N9.654, N9.655, N9.656"
+    "faltan N9.652"
    ]
   },
   {
@@ -4007,11 +4007,10 @@
     "P10",
     "P9"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "P9 · peticiones_registradas: ok (datos)",
-    "faltan N9.653, N9.656"
+    "P9 · peticiones_registradas: ok (datos)"
    ]
   },
   {
@@ -4087,11 +4086,10 @@
     "P10",
     "P9"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "P9 · peticiones_registradas: ok (datos)",
-    "faltan N9.659"
+    "P9 · peticiones_registradas: ok (datos)"
    ]
   },
   {
@@ -4103,11 +4101,10 @@
     "P44",
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
     "P44 · apagados_revisados: ok (datos)",
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.660"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4119,11 +4116,10 @@
     "P44",
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
     "P44 · apagados_revisados: ok (datos)",
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.661"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4135,11 +4131,10 @@
     "P44",
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
     "P44 · apagados_revisados: ok (datos)",
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.661"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4151,11 +4146,10 @@
     "P44",
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
     "P44 · apagados_revisados: ok (datos)",
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.659, N9.660"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4182,11 +4176,10 @@
    "requisitos": [
     "R32"
    ],
-   "nivel": "pendiente",
+   "nivel": "navegador",
    "detalle": [
     "R32 · web:mi_lista: pasa en el navegador",
-    "R32 · web:calendario: pasa en el navegador",
-    "faltan N9.662"
+    "R32 · web:calendario: pasa en el navegador"
    ]
   },
   {
@@ -4197,11 +4190,10 @@
    "requisitos": [
     "R32"
    ],
-   "nivel": "pendiente",
+   "nivel": "navegador",
    "detalle": [
     "R32 · web:mi_lista: pasa en el navegador",
-    "R32 · web:calendario: pasa en el navegador",
-    "faltan N9.664"
+    "R32 · web:calendario: pasa en el navegador"
    ]
   },
   {
@@ -4212,11 +4204,10 @@
    "requisitos": [
     "R32"
    ],
-   "nivel": "pendiente",
+   "nivel": "navegador",
    "detalle": [
     "R32 · web:mi_lista: pasa en el navegador",
-    "R32 · web:calendario: pasa en el navegador",
-    "faltan N9.664"
+    "R32 · web:calendario: pasa en el navegador"
    ]
   },
   {
@@ -4227,10 +4218,9 @@
    "requisitos": [
     "R58"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "R58 · discos_de_las_listas: ok (datos)",
-    "faltan N9.665"
+    "R58 · discos_de_las_listas: ok (datos)"
    ]
   },
   {
@@ -4366,10 +4356,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.680"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
@@ -4411,7 +4400,7 @@
    "nivel": "pendiente",
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.679, N9.680, N9.669, N9.675, N9.676"
+    "faltan N9.679, N9.669, N9.675, N9.676"
    ]
   },
   {
@@ -4478,10 +4467,9 @@
    "requisitos": [
     "P10"
    ],
-   "nivel": "pendiente",
+   "nivel": "datos",
    "detalle": [
-    "P10 · trabajo_largo_en_github: ok (datos)",
-    "faltan N9.665"
+    "P10 · trabajo_largo_en_github: ok (datos)"
    ]
   },
   {
