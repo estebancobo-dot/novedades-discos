@@ -30,7 +30,7 @@ def disco(**k):
 
 # ---------------------------------------------------------------- 2.3: la evidencia no cambia la decisión
 def test_mismos_subgeneros_que_antes_sobre_una_muestra():
-    """300 discos reales (250 con subgénero, 50 sin): lo que clasificó el código ANTERIOR (subgéneros, familias genéricas y
+    """300 discos reales (250 con subgénero, 50 sin): lo que salió con la regla de los géneros grandes (N9.676; subgéneros, familias genéricas y
     «suman») sigue saliendo igual; la evidencia solo se añade. Fixture: tests/fixtures/muestra_clasificacion.json."""
     with open(os.path.join(RAIZ, "tests/fixtures/muestra_clasificacion.json"), encoding="utf-8") as f:
         datos = json.load(f)

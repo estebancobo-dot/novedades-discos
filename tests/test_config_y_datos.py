@@ -97,7 +97,9 @@ def test_formato_de_los_discos_de_verdad(discos_reales):
     validador = jsonschema.validators.validator_for(DISCO_ESQUEMA)(DISCO_ESQUEMA)   # N9.70: compilado una vez (validate() lo revisaba por disco: 60 s)
     for x in discos_reales:
         validador.validate(x)
-        assert x["familias"] or x.get("listas") or any(f.get("rol") == "lista_anual" for f in x["fuentes"]), f"sin género y sin salir en ninguna lista de lo mejor: {x['id']}"     # N9.665
+        # sin género solo está lo que sale en una lista de lo mejor (N9.665) o lo que es de otra música, con su motivo y lo que dice cada fuente (N9.676)
+        de_otro = x.get("motivo_sin_subgenero") == "de_otro_genero" and not x["subgeneros"] and any(e.get("via") == "ajeno" for e in x.get("evidencia") or [])
+        assert x["familias"] or x.get("listas") or any(f.get("rol") == "lista_anual" for f in x["fuentes"]) or de_otro, f"sin género y sin motivo: {x['id']}"
         assert x["id"] not in ids, f"id repetido: {x['id']}"
         ids.add(x["id"])
         assert all(s in tax.sub for s in x["subgeneros"]), x["id"]
