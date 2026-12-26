@@ -843,10 +843,244 @@
    "cache_nuevos": 2
   },
   "enriquecer": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-26T08:13:26+00:00",
-   "segundos": 0,
-   "estimado_seg": 589
+   "segundos": 287,
+   "estimado_seg": 589,
+   "fin": "2026-12-26T08:18:16+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -51.3,
+   "unidades": {
+    "hechas": 28205,
+    "total": 28205,
+    "muestras": [
+     [
+      8.4,
+      1
+     ],
+     [
+      13.5,
+      1745
+     ],
+     [
+      20.0,
+      1985
+     ],
+     [
+      27.4,
+      2001
+     ],
+     [
+      32.7,
+      2063
+     ],
+     [
+      38.2,
+      3775
+     ],
+     [
+      47.0,
+      4001
+     ],
+     [
+      52.1,
+      4332
+     ],
+     [
+      57.5,
+      5870
+     ],
+     [
+      63.6,
+      6001
+     ],
+     [
+      68.7,
+      7120
+     ],
+     [
+      77.9,
+      8001
+     ],
+     [
+      94.9,
+      9046
+     ],
+     [
+      101.0,
+      10001
+     ],
+     [
+      107.9,
+      11168
+     ],
+     [
+      114.5,
+      11299
+     ],
+     [
+      123.3,
+      11586
+     ],
+     [
+      129.5,
+      12001
+     ],
+     [
+      136.2,
+      12777
+     ],
+     [
+      147.2,
+      12859
+     ],
+     [
+      153.8,
+      13087
+     ],
+     [
+      167.7,
+      13869
+     ],
+     [
+      174.2,
+      14001
+     ],
+     [
+      180.8,
+      14067
+     ],
+     [
+      189.4,
+      16001
+     ],
+     [
+      196.1,
+      16874
+     ],
+     [
+      213.8,
+      16884
+     ],
+     [
+      220.3,
+      18001
+     ],
+     [
+      226.2,
+      18630
+     ],
+     [
+      235.2,
+      20001
+     ],
+     [
+      245.8,
+      22001
+     ],
+     [
+      251.0,
+      23930
+     ],
+     [
+      257.7,
+      24001
+     ],
+     [
+      264.3,
+      24367
+     ],
+     [
+      271.0,
+      26001
+     ],
+     [
+      279.4,
+      28001
+     ],
+     [
+      279.7,
+      28205
+     ]
+    ]
+   },
+   "servicios": {
+    "wikidata.org": {
+     "red": 6,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1004,
+     "hallados": 6,
+     "bytes": 2073945
+    },
+    "api.deezer.com": {
+     "red": 694,
+     "cache": 118,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 126119,
+     "hallados": 694,
+     "bytes": 10012931
+    },
+    "api.discogs.com": {
+     "red": 49,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 9969,
+     "hallados": 49,
+     "bytes": 665805
+    },
+    "theaudiodb.com": {
+     "red": 58,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 5496,
+     "hallados": 58,
+     "bytes": 61728
+    },
+    "tidal.com": {
+     "red": 33,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 4660,
+     "otros": 16,
+     "hallados": 16,
+     "bytes": 161872,
+     "no_hallados": 1
+    },
+    "anydecentmusic.com": {
+     "red": 19,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 1,
+     "ms": 9124,
+     "hallados": 16,
+     "bytes": 729113,
+     "intentos_sin_respuesta": 3
+    },
+    "bluesblastmagazine.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 586,
+     "hallados": 2,
+     "bytes": 104140
+    }
+   },
+   "peticiones": 861,
+   "cache_nuevos": 1
   }
  },
  "ejecucion": {
@@ -1532,6 +1766,79 @@
    "ms": 571,
    "hallados": 3,
    "bytes": 476172
+  },
+  "wikidata.org": {
+   "red": 6,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1004,
+   "hallados": 6,
+   "bytes": 2073945
+  },
+  "api.deezer.com": {
+   "red": 694,
+   "cache": 118,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 126119,
+   "hallados": 694,
+   "bytes": 10012931
+  },
+  "api.discogs.com": {
+   "red": 49,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 9969,
+   "hallados": 49,
+   "bytes": 665805
+  },
+  "theaudiodb.com": {
+   "red": 58,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 5496,
+   "hallados": 58,
+   "bytes": 61728
+  },
+  "tidal.com": {
+   "red": 33,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 4660,
+   "otros": 16,
+   "hallados": 16,
+   "bytes": 161872,
+   "no_hallados": 1
+  },
+  "anydecentmusic.com": {
+   "red": 19,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 1,
+   "ms": 9124,
+   "hallados": 16,
+   "bytes": 729113,
+   "intentos_sin_respuesta": 3
+  },
+  "bluesblastmagazine.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 586,
+   "hallados": 2,
+   "bytes": 104140
   }
  }
 }

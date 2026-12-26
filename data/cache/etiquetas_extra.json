@@ -1097,6 +1097,10 @@
 "Contemporary R&B",
 "Funk / Soul"
 ],
+"dg:master:3826311": [
+"Funk / Soul",
+"Pop"
+],
 "dg:master:3827322": [
 "Experimental",
 "Electronic"
@@ -1494,6 +1498,10 @@
 "Country",
 "Folk, World, & Country"
 ],
+"dg:master:3879055": [
+"Conscious",
+"Hip Hop"
+],
 "dg:master:3880051": [
 "Rock"
 ],
@@ -1579,6 +1587,14 @@
 "Post Rock",
 "Electronic",
 "Rock"
+],
+"dg:master:3892555": [
+"Vocal",
+"Ballad",
+"Easy Listening",
+"Soft Rock",
+"Jazz",
+"Pop"
 ],
 "dg:master:3893461": [
 "K-pop",
@@ -1800,6 +1816,12 @@
 "Experimental",
 "Ambient",
 "Electronic"
+],
+"dg:master:3919195": [
+"Industrial",
+"Dark Electro",
+"Electronic",
+"Rock"
 ],
 "dg:master:3919225": [
 "Country",
@@ -3754,6 +3776,10 @@
 "Industrial",
 "Rock"
 ],
+"dg:master:4115086": [
+"Country",
+"Folk, World, & Country"
+],
 "dg:master:4115671": [
 "Blues Rock",
 "Hard Rock",
@@ -5343,6 +5369,12 @@
 "Orchestra",
 "Classical"
 ],
+"dg:master:4249431": [
+"Experimental",
+"Ballet",
+"Electronic",
+"Classical"
+],
 "dg:master:4249743": [
 "Country",
 "Folk, World, & Country"
@@ -5516,6 +5548,15 @@
 "Downtempo",
 "Electronic"
 ],
+"dg:master:4262331": [
+"Contemporary R&B",
+"Trap",
+"Memphis Rap",
+"Vocal",
+"Hip Hop",
+"Funk / Soul",
+"Pop"
+],
 "dg:master:4263093": [
 "Country",
 "Folk, World, & Country"
@@ -5614,6 +5655,12 @@
 "dg:master:4271445": [
 "Indie Rock",
 "Rock"
+],
+"dg:master:4271631": [
+"Jazz",
+"Rock",
+"Blues",
+"Pop"
 ],
 "dg:master:4272540": [
 "Experimental",
@@ -9414,6 +9461,9 @@
 "String Instrument",
 "Classical"
 ],
+"dg:release:33804906": [
+"Jazz"
+],
 "dg:release:33813246": [
 "Neo Soul",
 "Electronic",
@@ -10048,6 +10098,11 @@
 "Folk",
 "Folk, World, & Country"
 ],
+"dg:release:34225852": [
+"Gangsta",
+"Pop Rap",
+"Hip Hop"
+],
 "dg:release:34226002": [
 "Dream Pop",
 "Slowcore",
@@ -10106,6 +10161,11 @@
 "dg:release:34266010": [
 "Folk",
 "Folk, World, & Country"
+],
+"dg:release:34268167": [
+"Religious",
+"Rock",
+"Pop"
 ],
 "dg:release:34268452": [
 "Country",
@@ -10532,6 +10592,10 @@
 "dg:release:34498183": [
 "Hip Hop"
 ],
+"dg:release:34498471": [
+"Power Pop",
+"Rock"
+],
 "dg:release:34501300": [
 "Garage House",
 "Electronic"
@@ -10633,6 +10697,9 @@
 "Country",
 "Folk",
 "Folk, World, & Country"
+],
+"dg:release:34591600": [
+"Jazz"
 ],
 "dg:release:34593997": [
 "Country",
@@ -11868,6 +11935,10 @@
 "Berlin-School",
 "Electronic"
 ],
+"dg:release:35348116": [
+"Jazz",
+"Funk / Soul"
+],
 "dg:release:35349571": [
 "Pop Rap",
 "Trap",
@@ -13006,6 +13077,12 @@
 "Ambient",
 "Tribal",
 "Electronic"
+],
+"dg:release:35928577": [
+"Rock & Roll",
+"Pop Rock",
+"Rock",
+"Pop"
 ],
 "dg:release:35932687": [
 "Noise",
@@ -15299,6 +15376,11 @@
 "Rock",
 "Blues"
 ],
+"dg:release:37198638": [
+"Folk Rock",
+"Rock",
+"Folk, World, & Country"
+],
 "dg:release:37200510": [
 "Industrial",
 "Techno",
@@ -16621,6 +16703,10 @@
 "Prog Rock",
 "Rock"
 ],
+"dg:release:37736745": [
+"Cumbia",
+"Latin"
+],
 "dg:release:37738896": [
 "Jazz",
 "Blues"
@@ -17101,6 +17187,9 @@
 "Jazz-Rock",
 "Jazz",
 "Rock"
+],
+"dg:release:37967436": [
+"Hip Hop"
 ],
 "dg:release:37967883": [
 "Pop"
@@ -18584,6 +18673,13 @@
 "Vaporwave",
 "Electronic"
 ],
+"dg:release:38756004": [
+"Alternative Rock",
+"Indie Rock",
+"Folk Rock",
+"Rock",
+"Folk, World, & Country"
+],
 "dg:release:38756469": [
 "Classical",
 "Piano",
@@ -19002,6 +19098,9 @@
 "dg:release:38954504": [
 "Indie Pop",
 "Pop"
+],
+"dg:release:38955503": [
+"Funk / Soul"
 ],
 "dg:release:38955746": [
 "Jazz",
@@ -19834,6 +19933,9 @@
 "Rhythm & Blues",
 "Funk / Soul"
 ],
+"dg:release:39504182": [
+"Pop"
+],
 "dg:release:39505262": [
 "Funk / Soul"
 ],
@@ -19940,6 +20042,7 @@
 ],
 "dga:1004520|everybodys talking": [],
 "dga:1004574|debbie downers karaoke": [],
+"dga:1004574|debbie downers woodwinds": [],
 "dga:10050700|beneath a painted moon": [
 "Vaporwave",
 "Experimental",
@@ -20176,6 +20279,7 @@
 "Bass Music",
 "Electronic"
 ],
+"dga:10374385|heavy duty heart recorded live to tape in nashville with his touring band producer sadler vaden new single ill hold you": [],
 "dga:10374385|live and acoustic": [],
 "dga:1037990|earth looked up and cried": [],
 "dga:1037990|suenos y realidades": [],
@@ -20620,6 +20724,7 @@
 "Alt-Pop",
 "Pop"
 ],
+"dga:1071189|reel 2 reel 4 real americana legends 20th album producers hubbard jonathan tyler new single look what the cat drug in": [],
 "dga:10720039|2025 album": [],
 "dga:10720039|entire memory in your hands": [],
 "dga:10720039|sound torture": [],
@@ -21527,6 +21632,7 @@
 "dga:11862650|ye live in mexico": [],
 "dga:11862650|ye live in mexico part 1": [],
 "dga:11862650|ye vangelion": [],
+"dga:11865530|king of having fun alt country singer songwriter nick carpenters sixth album new single home depot": [],
 "dga:11865530|takeaways": [
 "Folk",
 "Pop",
@@ -22013,6 +22119,7 @@
 "dga:12519430|world i didnt want": [
 "Pop"
 ],
+"dga:1252894|wildfire swedish singers third album new single coming close": [],
 "dga:1253307|there is a hell believe me ive seen it there is a heaven lets keep it a secret": [],
 "dga:12534775|balloon balloon balloon": [
 "Psychedelic Rock",
@@ -22041,6 +22148,12 @@
 "Electronic"
 ],
 "dga:12588|dead son rising": [],
+"dga:12588|perfect circle live": [
+"Industrial",
+"Dark Electro",
+"Electronic",
+"Rock"
+],
 "dga:12594179|ruperts tear": [
 "Piano",
 "Classical"
@@ -22111,6 +22224,13 @@
 "dga:12686834|rhythm immortal": [
 "Experimental",
 "Electronic"
+],
+"dga:12687515|lost cause": [
+"Alternative Rock",
+"Indie Rock",
+"Folk Rock",
+"Rock",
+"Folk, World, & Country"
 ],
 "dga:12698147|future in eutopia": [],
 "dga:12700985|enter gulf": [],
@@ -22423,6 +22543,7 @@
 "New Age",
 "Electronic"
 ],
+"dga:1317775|vsq performs frank ocean": [],
 "dga:1317775|vsq performs sza": [],
 "dga:1318036|dear nashville": [
 "Country",
@@ -22870,6 +22991,7 @@
 "Spiritual Jazz",
 "Jazz"
 ],
+"dga:1384225|cascades l a based dark dreampop duos sixth album new single time to dream": [],
 "dga:13847785|insomnis somnia": [
 "Symphonic Metal",
 "Melodic Death Metal",
@@ -26270,6 +26392,7 @@
 "Electronic"
 ],
 "dga:2044778|wasted potential": [],
+"dga:2045619|john field complete nocturnes": [],
 "dga:2048309|lummernikt": [
 "Jazz"
 ],
@@ -27875,6 +27998,7 @@
 "Rock & Roll",
 "Rock"
 ],
+"dga:2629667|compositions for guitar vol 1 and 2": [],
 "dga:263017|richochet": [
 "Alternative Rock",
 "Punk",
@@ -30036,6 +30160,15 @@
 "Electronic"
 ],
 "dga:3572721|roll mega": [],
+"dga:357753|brown": [
+"Contemporary R&B",
+"Trap",
+"Memphis Rap",
+"Vocal",
+"Hip Hop",
+"Funk / Soul",
+"Pop"
+],
 "dga:3580047|som sistema": [],
 "dga:3581826|outlier": [],
 "dga:3584293|secrets to strangers": [],
@@ -30332,6 +30465,8 @@
 "Blues"
 ],
 "dga:3753420|source material vol 1": [],
+"dga:3753955|splendour and obedience": [],
+"dga:3753955|vol ii splendour and obedience decius vol ii splendour and obedience": [],
 "dga:3756183|in waves": [],
 "dga:3756183|in waves official soundtrack": [],
 "dga:37565|space bomb": [],
@@ -30367,6 +30502,13 @@
 "dga:37731|forever yours the farewell performance": [
 "Avant-garde Jazz",
 "Jazz"
+],
+"dga:3775|mirage": [],
+"dga:3775|mirage ballet for 16 dancers": [
+"Experimental",
+"Ballet",
+"Electronic",
+"Classical"
 ],
 "dga:3778930|ordo ab chao": [],
 "dga:3780647|blood moon": [
@@ -31637,6 +31779,10 @@
 "Rock"
 ],
 "dga:4461062|sound orchestra": [],
+"dga:4462459|american palm": [
+"Country",
+"Folk, World, & Country"
+],
 "dga:4462459|roots": [
 "Country",
 "Pop Rap",
@@ -32840,6 +32986,10 @@
 "Noise",
 "Rock"
 ],
+"dga:5060024|forever dream": [
+"Conscious",
+"Hip Hop"
+],
 "dga:5061171|happiness and misery": [
 "Folk, World, & Country"
 ],
@@ -32919,6 +33069,10 @@
 "dga:510458|soul on the real side 16": [],
 "dga:5108669|game": [
 "Blues"
+],
+"dga:5111526|el poder": [
+"Cumbia",
+"Latin"
 ],
 "dga:5120228|crimson tapes": [],
 "dga:5120683|travails": [
@@ -33178,6 +33332,7 @@
 "Minimal",
 "Electronic"
 ],
+"dga:52824|what is lost will return electronic duo of wires colin newman and minimal compacts malka spigel new single we dont need your validation": [],
 "dga:5285366|uhlmann johnson wilkes": [
 "Contemporary Jazz",
 "Avant-garde Jazz",
@@ -33206,6 +33361,10 @@
 "dga:5306520|live in paris": [
 "Prog Rock",
 "Rock"
+],
+"dga:53067|waves": [
+"Funk / Soul",
+"Pop"
 ],
 "dga:5309212|whats the matter m ross": [
 "Power Pop",
@@ -33256,6 +33415,14 @@
 "Darkwave",
 "Electronic",
 "Rock"
+],
+"dga:53248|secret of life partners volume two": [
+"Vocal",
+"Ballad",
+"Easy Listening",
+"Soft Rock",
+"Jazz",
+"Pop"
 ],
 "dga:5327633|4 the love": [],
 "dga:5327633|in rhythm": [
@@ -33902,6 +34069,12 @@
 "dga:5754339|revival nights at red rocks": [],
 "dga:5758131|on the same night": [],
 "dga:5758131|outside space coastal edition": [],
+"dga:5767969|doro": [],
+"dga:5767969|garden": [
+"Folk Rock",
+"Rock",
+"Folk, World, & Country"
+],
 "dga:5768058|bubble bath for giants": [
 "Ambient",
 "Spiritual Jazz",
@@ -34060,6 +34233,7 @@
 "Blues"
 ],
 "dga:5894326|konigin instrumental edition": [],
+"dga:5894905|debi tirar mas fotos new single pitorro de coco": [],
 "dga:589509|ambrosia": [
 "Rock"
 ],
@@ -35233,6 +35407,12 @@
 "dga:6585932|life of the party": [
 "Indie Rock",
 "Rock"
+],
+"dga:6587727|sweet chaos": [
+"Jazz",
+"Rock",
+"Blues",
+"Pop"
 ],
 "dga:65891|uncharted waters": [
 "Avant-garde Jazz",
@@ -36904,6 +37084,7 @@
 "dga:7659232|3ok": [],
 "dga:7659808|lively air": [],
 "dga:7659876|sunshine": [],
+"dga:7661435|optimizer chicago post punk trios third album producer andrew oswald new single instakill": [],
 "dga:7661674|national record of achievement": [
 "Art Rock",
 "Punk",
@@ -37443,6 +37624,9 @@
 "Electronic",
 "Folk, World, & Country"
 ],
+"dga:8035840|before i forget": [
+"Pop"
+],
 "dga:8036679|pavement drawings": [
 "Indie Pop",
 "Jangle Pop",
@@ -37811,6 +37995,9 @@
 "Krautrock",
 "Psychedelic Rock",
 "Rock"
+],
+"dga:839717|in session": [
+"Funk / Soul"
 ],
 "dga:840034|vergehen": [],
 "dga:8406732|black mozart batiste piano series vol 2": [
@@ -44400,6 +44587,14 @@
 "dz:abbey blackwell|dream a day": {
 "_no": "2026-12-12"
 },
+"dz:abbey cone|greener": {
+"id": 709614491,
+"pistas": 9,
+"portada": "https://cdn-images.dzcdn.net/images/cover/b7cfaae1d098e960ecbb044aaa38f7df/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/b7cfaae1d098e960ecbb044aaa38f7df/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/709614491"
+},
 "dz:abbie falls|life is just a temporary plan": {
 "id": 814322971,
 "pistas": 10,
@@ -45855,6 +46050,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/962322111"
 },
+"dz:adam rudolph|invisible threads": {
+"id": 1030137032,
+"pistas": 9,
+"portada": "https://cdn-images.dzcdn.net/images/cover/9851eb76d5aa644c965410e85157073d/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/9851eb76d5aa644c965410e85157073d/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1030137032"
+},
 "dz:adam sandler club|triste y enojado": {
 "id": 892750772,
 "pistas": 7,
@@ -45983,6 +46186,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/af61ee832582ee1ed6d5ddb48f1dde4e/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/1045431722"
+},
+"dz:adam tilzer|cult leader": {
+"id": 738436151,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/b69d5ae88b892d3c131adf24a705884b/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/b69d5ae88b892d3c131adf24a705884b/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/738436151"
 },
 "dz:adam weikert|to whom ourselves we owe": {
 "id": 828131781,
@@ -48651,6 +48862,10 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/a58f3d48c151273137a0d7a9075a842f/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/788321201"
+},
+"dz:alexander iv|alchemist debut album from dutch producer multi instrumentalist and drummer joris feiertag new single this wont do": {
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:alexander lindo|bright light": {
 "id": 710588541,
@@ -52526,6 +52741,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/37fef65762f12e9d08987c5e3a52a085/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/766985421"
+},
+"dz:anna vogelzang|afterglow": {
+"id": 725434581,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/4f9f145eedd3a0bfd6accfa258120858/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/4f9f145eedd3a0bfd6accfa258120858/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/725434581"
 },
 "dz:anna von hausswolff|iconoclasts": {
 "id": 795362631,
@@ -58877,6 +59100,10 @@
 "dz:bad brains|live at the bayou washington d c july 14 1980 march 15 1981": {
 "_no": "2026-12-14"
 },
+"dz:bad bunny|debi tirar mas fotos new single pitorro de coco": {
+"_no": "2026-12-26",
+"v": 2
+},
 "dz:bad company|cant get enough a tribute to bad company": {
 "id": 774893471,
 "pistas": 10,
@@ -59752,6 +59979,14 @@
 "url": "https://www.deezer.com/album/1068836331"
 },
 "dz:barbra streisand|secret of life partners volume 2": {
+"id": 777046131,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/bf1c90831483e99771c3562c92908eef/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/bf1c90831483e99771c3562c92908eef/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/777046131"
+},
+"dz:barbra streisand|secret of life partners volume two": {
 "id": 777046131,
 "pistas": 11,
 "portada": "https://cdn-images.dzcdn.net/images/cover/bf1c90831483e99771c3562c92908eef/250x250-000000-80-0-0.jpg",
@@ -60940,7 +61175,8 @@
 "url": "https://www.deezer.com/album/941762541"
 },
 "dz:beatrio|beatrio": {
-"_no": "2026-12-14"
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:beatrix|aliens react to beatrix": {
 "id": 832596821,
@@ -62322,6 +62558,10 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/fec5354fb0f27d8ce46d23ea5502bbfa/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/879645912"
+},
+"dz:benjamin william hastings|how id sing it on a sunday from the studio live albu featuring cxmmxns and reuben morgan with the support of worship together new single lord i give you my heart": {
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:benjamino|cucino": {
 "id": 847278172,
@@ -68743,6 +68983,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/824833611"
 },
+"dz:borderline|borderline": {
+"id": 958318961,
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/dad68168c865b6d266452940e61fa5e6/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/dad68168c865b6d266452940e61fa5e6/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/958318961"
+},
 "dz:borders down|futureless is written": {
 "_no": "2026-12-13"
 },
@@ -70536,6 +70784,14 @@
 "dz:brock davis|nothing lasts forever": {
 "_no": "2026-12-12"
 },
+"dz:brock geiger|some nights": {
+"id": 696154341,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/d454b83cb24115e8c5fbd014b96cc483/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/d454b83cb24115e8c5fbd014b96cc483/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/696154341"
+},
 "dz:brockbeats|nod off": {
 "id": 965570621,
 "pistas": 8,
@@ -71808,6 +72064,14 @@
 "dz:buhlmann roland|igneus": {
 "_no": "2026-12-23",
 "v": 2
+},
+"dz:buick audra|adult child": {
+"id": 719738591,
+"pistas": 9,
+"portada": "https://cdn-images.dzcdn.net/images/cover/1e5b70c6759227c23892d77a586c7bf0/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/1e5b70c6759227c23892d77a586c7bf0/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/719738591"
 },
 "dz:build buildings x molly gochman|continuum": {
 "_no": "2026-12-13"
@@ -74401,6 +74665,14 @@
 "tipo": "ep",
 "url": "https://www.deezer.com/album/1148475561"
 },
+"dz:carolesdaughter|you cant spell sweetheart without thea": {
+"id": 1023361551,
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/a8e65e5f66eb876138c04a5f6dba60d7/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/a8e65e5f66eb876138c04a5f6dba60d7/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1023361551"
+},
 "dz:caroline jones|good omen": {
 "id": 912940761,
 "pistas": 12,
@@ -74817,6 +75089,10 @@
 },
 "dz:casiopea|sunshine and moonlight": {
 "_no": "2026-12-20"
+},
+"dz:casi|casi": {
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:casket cassette|reducer": {
 "id": 931294541,
@@ -78346,6 +78622,10 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/744145241"
 },
+"dz:christian mcbride big band|without further ado vol 1": {
+"_no": "2026-12-26",
+"v": 2
+},
 "dz:christian mistress|children of the earth": {
 "id": 688059741,
 "pistas": 8,
@@ -81226,6 +81506,14 @@
 "dz:colin blunstone zombies|one year and more live from union chapel": {
 "_no": "2026-12-23",
 "v": 2
+},
+"dz:colin blunstone|one year and more live from union chapel": {
+"id": 912764091,
+"pistas": 21,
+"portada": "https://cdn-images.dzcdn.net/images/cover/f385b2319f80e7ecd5d2e311dcd8a224/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/f385b2319f80e7ecd5d2e311dcd8a224/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/912764091"
 },
 "dz:colin hancocks jazz hounds featuring catherine russell|cat and the hounds": {
 "_no": "2026-12-25",
@@ -86106,6 +86394,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/932654931"
 },
+"dz:damian lewis|sweet chaos": {
+"id": 938488731,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/29cff01690732244586762089491274c/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/29cff01690732244586762089491274c/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/938488731"
+},
 "dz:damian wolf|mortars": {
 "id": 1127379261,
 "pistas": 8,
@@ -89635,6 +89931,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/982383731"
 },
+"dz:dead tooth|dead tooth": {
+"id": 741298021,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/087ad9b9b654cd29ec56d8a50900a945/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/087ad9b9b654cd29ec56d8a50900a945/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/741298021"
+},
 "dz:dead voices on air|dadu tutu": {
 "id": 895468902,
 "pistas": 25,
@@ -90599,6 +90903,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/e2baa4a3fc8cc2023bf39d5909fe4c18/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/812877851"
+},
+"dz:dee dee bridgewater and bill charlap|elemental": {
+"id": 743564541,
+"pistas": 9,
+"portada": "https://cdn-images.dzcdn.net/images/cover/2d26738717cca25b0923064e850ee939/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/2d26738717cca25b0923064e850ee939/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/743564541"
 },
 "dz:dee robinson|dee from decatur": {
 "id": 731240321,
@@ -92267,6 +92579,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/4c9e8164d809930432b327e0dc172093/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/944219181"
+},
+"dz:devils cigarette|meet me on the floor tonight": {
+"id": 878554902,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/a4c733495aba930a21f9182b035f5fed/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/a4c733495aba930a21f9182b035f5fed/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/878554902"
 },
 "dz:devils cut|roadkill": {
 "id": 894330772,
@@ -94641,6 +94961,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1081261502"
 },
+"dz:dogs on shady lane|knots": {
+"id": 1024575531,
+"pistas": 8,
+"portada": "https://cdn-images.dzcdn.net/images/cover/ab68d3169420f2fff9acf4627a2f51d8/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/ab68d3169420f2fff9acf4627a2f51d8/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1024575531"
+},
 "dz:dogshite|violation": {
 "_no": "2026-12-23",
 "v": 2
@@ -96082,6 +96410,10 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/863459892"
 },
+"dz:drayton farley|heavy duty heart recorded live to tape in nashville with his touring band producer sadler vaden new single ill hold you": {
+"_no": "2026-12-26",
+"v": 2
+},
 "dz:drayton farley|live and acoustic": {
 "_no": "2026-12-23",
 "v": 2
@@ -97389,6 +97721,14 @@
 },
 "dz:dustin brown|dustin brown": {
 "_no": "2026-12-07"
+},
+"dz:dustin douglas and the electric gentlemen|iv": {
+"id": 742444641,
+"pistas": 9,
+"portada": "https://cdn-images.dzcdn.net/images/cover/9c29472a4d26a5f6cf83694a592dc800/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/9c29472a4d26a5f6cf83694a592dc800/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/742444641"
 },
 "dz:dustin kensrue|that spirit of christmas": {
 "id": 1100662622,
@@ -108841,6 +109181,10 @@
 "_no": "2026-12-23",
 "v": 2
 },
+"dz:flowers ghosts and echoes|flow state": {
+"_no": "2026-12-26",
+"v": 2
+},
 "dz:flowers of rust|crude exhibitions of the soul": {
 "id": 957265281,
 "pistas": 7,
@@ -108932,6 +109276,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/4e40de691de58d5fc35f2b11866cb654/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/847618562"
+},
+"dz:fly anakin|forever dream": {
+"id": 996346201,
+"pistas": 30,
+"portada": "https://cdn-images.dzcdn.net/images/cover/6a9fd64439d40331ff31e059214ae69d/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/6a9fd64439d40331ff31e059214ae69d/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/996346201"
 },
 "dz:flying circus|eternal moment": {
 "_no": "2026-12-25",
@@ -110390,6 +110742,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/864443962"
 },
+"dz:franni cash|here i am": {
+"id": 1076043982,
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/b39a35e3824cb31120b1291d77f9803c/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/b39a35e3824cb31120b1291d77f9803c/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1076043982"
+},
 "dz:frantic amber|death becomes her": {
 "id": 701637491,
 "pistas": 11,
@@ -110910,6 +111270,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/a926c440471eb2f44ab6a82a9cf7bb12/1000x1000-000000-80-0-0.jpg",
 "tipo": "single",
 "url": "https://www.deezer.com/album/1073197762"
+},
+"dz:friend of a friend|desire": {
+"id": 694079261,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/b882aaea673b4859d7f31d619e386ab1/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/b882aaea673b4859d7f31d619e386ab1/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/694079261"
 },
 "dz:friendly fires|dig deeper": {
 "id": 1125206062,
@@ -112838,6 +113206,10 @@
 "dz:gary numan|disguise and disconnection london broadcast 1983": {
 "_no": "2026-12-14"
 },
+"dz:gary numan|perfect circle live": {
+"_no": "2026-12-26",
+"v": 2
+},
 "dz:gary numan|perfect circle live at ovo arena wembley": {
 "id": 902081562,
 "pistas": 24,
@@ -113880,6 +114252,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/901553182"
 },
+"dz:get alongs|second to none": {
+"id": 946604471,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/64adaaa622fe75d5b6a93fed9608aef9/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/64adaaa622fe75d5b6a93fed9608aef9/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/946604471"
+},
 "dz:get arounds|going out tonight": {
 "id": 1034976342,
 "pistas": 13,
@@ -114657,6 +115037,14 @@
 },
 "dz:giovanni scorpio|you fucking lose": {
 "_no": "2026-12-14"
+},
+"dz:giovannie and the hired guns|quitter": {
+"id": 683689001,
+"pistas": 12,
+"portada": "https://cdn-images.dzcdn.net/images/cover/bede3fca8665b04f068009c44f16b2d5/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/bede3fca8665b04f068009c44f16b2d5/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/683689001"
 },
 "dz:gipsy kings and tonino baliardo|historia": {
 "id": 855137052,
@@ -116437,6 +116825,10 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/baa4d66e60417b451a91f91e04711ad1/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/821016691"
+},
+"dz:good health good wealth|this time next year well be millionaires london duos debut album new single this time next year well be millionaires": {
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:good kid|can we hang out sometime": {
 "id": 864686132,
@@ -118445,6 +118837,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/19f16fd260c82301f0646f0f13901745/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/732120021"
+},
+"dz:grip weeds|soul bender": {
+"id": 732375551,
+"pistas": 12,
+"portada": "https://cdn-images.dzcdn.net/images/cover/59099301badc7dc33200ae7d83474ea0/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/59099301badc7dc33200ae7d83474ea0/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/732375551"
 },
 "dz:grivo|impose": {
 "id": 989156321,
@@ -120485,6 +120885,10 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/934836571"
 },
+"dz:hank tree|care i": {
+"_no": "2026-12-26",
+"v": 2
+},
 "dz:hank williams jr and lois johnson|send me some lovin and whole lotta lovin": {
 "_no": "2026-12-07"
 },
@@ -120849,6 +121253,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/90e56bbb757f373f34dce94b55d03152/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/51646922"
+},
+"dz:happy sad|world is grand when we see": {
+"id": 988763601,
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/5b60356e03d0eaaba275405eaeee852f/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/5b60356e03d0eaaba275405eaeee852f/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/988763601"
 },
 "dz:happyco|displacement over time": {
 "id": 793426331,
@@ -125829,7 +126241,8 @@
 "url": "https://www.deezer.com/album/896587512"
 },
 "dz:howard jones|piano composed": {
-"_no": "2026-12-14"
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:howard jones|piano composed spirio": {
 "id": 761063411,
@@ -128058,6 +128471,10 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/fc3c1b5f6cf8c23181518835bcaee5f6/1000x1000-000000-80-0-0.jpg",
 "tipo": "single",
 "url": "https://www.deezer.com/album/1046846812"
+},
+"dz:immersion|what is lost will return electronic duo of wires colin newman and minimal compacts malka spigel new single we dont need your validation": {
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:immersion|wtf": {
 "id": 787830071,
@@ -130391,6 +130808,10 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/fb557e62e218d46dcba4a702521ac2c2/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/846072702"
+},
+"dz:itzhak perlman|way we were my american songbook his first new album in more than a decade arriving in celebration of his 80th birthday in august guests jon batiste josh groban ella fitzgerald appears posthumously in a virtual voice pairing on someone to watch over me": {
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:ius|ashes": {
 "_no": "2026-12-14"
@@ -133378,6 +133799,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/702410941"
 },
+"dz:jeanines|how long can it last": {
+"id": 732141821,
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/8f98fff220196f8cf860e25e3bc56d5c/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/8f98fff220196f8cf860e25e3bc56d5c/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/732141821"
+},
 "dz:jedd hughes|night shades": {
 "id": 734580011,
 "pistas": 10,
@@ -133472,6 +133901,14 @@
 "dz:jeff symonds|deep dive vol 2": {
 "_no": "2026-12-23",
 "v": 2
+},
+"dz:jeff symonds|dont worry i do alright": {
+"id": 971437881,
+"pistas": 6,
+"portada": "https://cdn-images.dzcdn.net/images/cover/ccd4cd3364893e85dd508c9a9be8b395/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/ccd4cd3364893e85dd508c9a9be8b395/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/971437881"
 },
 "dz:jeff tobias|one hundredfold now in this age": {
 "id": 839606852,
@@ -135325,6 +135762,14 @@
 },
 "dz:jimi tenor|swap tide": {
 "_no": "2026-12-07"
+},
+"dz:jimmie allen|wild dreams the cover collection": {
+"id": 906417112,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/11b1ffc3e4ae5dee71792fdcd1193fc4/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/11b1ffc3e4ae5dee71792fdcd1193fc4/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/906417112"
 },
 "dz:jimmie d and nicholas craven|good music hypnotizes": {
 "_no": "2026-12-07"
@@ -143650,6 +144095,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1000572231"
 },
+"dz:killian walsh|ise": {
+"id": 1017107191,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/5fdfebed62c596567e6fb0f36b818068/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/5fdfebed62c596567e6fb0f36b818068/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1017107191"
+},
 "dz:killigans|this is only a drill": {
 "id": 899519402,
 "pistas": 10,
@@ -145880,6 +146333,10 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/dc8abe9118dcc3d452ca771b2f3b8718/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/1122493582"
+},
+"dz:kristin chenoweth f murray abraham et al|queen of versailles original broadway cast recording": {
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:kristin hersh|downers on blackstone": {
 "_no": "2026-12-23",
@@ -148765,6 +149222,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/958165451"
 },
+"dz:law d soul|sex pills bass and thrill": {
+"id": 1054092932,
+"pistas": 9,
+"portada": "https://cdn-images.dzcdn.net/images/cover/899cba0232d76cf653ebe0194fd2135c/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/899cba0232d76cf653ebe0194fd2135c/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1054092932"
+},
 "dz:lawful chaotic x haircuts for men|nancy anderson worked at mcdonalds": {
 "_no": "2026-12-14"
 },
@@ -149064,6 +149529,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/d48cc1714a3a92f43253004c03e5792b/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/863752742"
+},
+"dz:leafblower|burn cruise": {
+"id": 754949401,
+"pistas": 8,
+"portada": "https://cdn-images.dzcdn.net/images/cover/9600e8f6ee2f3f3151883a2efea20043/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/9600e8f6ee2f3f3151883a2efea20043/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/754949401"
 },
 "dz:leah blevins|all dressed up": {
 "id": 938794231,
@@ -149496,6 +149969,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/86c9facb1ec8ebfcadcecbe71158a3e3/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/682121361"
+},
+"dz:legendary ten seconds|mellotron and guitar": {
+"id": 1028217922,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/41fa9236f9efd5c2a5e8ac14aeea3b5e/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/41fa9236f9efd5c2a5e8ac14aeea3b5e/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1028217922"
 },
 "dz:legendary trainhoppers|conspiracy of ravens": {
 "_no": "2026-12-13"
@@ -151012,6 +151493,14 @@
 },
 "dz:lil red and the rooster with bobby floyd|7": {
 "_no": "2026-12-07"
+},
+"dz:lil wayne|tha carter vi": {
+"id": 768293101,
+"pistas": 19,
+"portada": "https://cdn-images.dzcdn.net/images/cover/25ce34d96f9f68e0b8a9bdf752913f5f/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/25ce34d96f9f68e0b8a9bdf752913f5f/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/768293101"
 },
 "dz:lil yachty|its us vol 2": {
 "_no": "2026-12-13"
@@ -153259,6 +153748,10 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/898978142"
 },
+"dz:loreen|wildfire swedish singers third album new single coming close": {
+"_no": "2026-12-26",
+"v": 2
+},
 "dz:loren connors and david grubbs|somewhere in the wind": {
 "_no": "2026-12-07"
 },
@@ -154045,6 +154538,10 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/819323991"
 },
+"dz:low girl|is it too late to freak out british indie rock bands debut album new single overgrown": {
+"_no": "2026-12-26",
+"v": 2
+},
 "dz:low v and aexion|timeless drift": {
 "_no": "2026-12-08"
 },
@@ -154133,6 +154630,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/4728c25c18180ad91824fc260b7c9844/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/962063341"
+},
+"dz:lowrev|its hard to lie to strangers": {
+"id": 981315821,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/4d682a0f1c8d3e0400a2ff8847681f1c/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/4d682a0f1c8d3e0400a2ff8847681f1c/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/981315821"
 },
 "dz:lows alan sparhawk|with trampled by turtles": {
 "_no": "2026-12-23",
@@ -157183,6 +157688,10 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/826942871"
 },
+"dz:magic wands|cascades l a based dark dreampop duos sixth album new single time to dream": {
+"_no": "2026-12-26",
+"v": 2
+},
 "dz:magnavolt feezz|syndacate": {
 "_no": "2026-12-14"
 },
@@ -159195,6 +159704,14 @@
 "dz:maria teresa pirrigheddu and vieri mura|rundinas": {
 "_no": "2026-12-13"
 },
+"dz:maria usbeck|naturaleza": {
+"id": 699487251,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/7713740f37ebd75089fc88a70c54f848/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/7713740f37ebd75089fc88a70c54f848/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/699487251"
+},
 "dz:maria violenza and irtumbranda|untitled": {
 "_no": "2026-12-14"
 },
@@ -159985,6 +160502,14 @@
 "dz:martha ackmann|aint nobodys fool": {
 "_no": "2026-12-23",
 "v": 2
+},
+"dz:martha reeves|searching": {
+"id": 997196131,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/bd43c8709408f464994a2211ab7f0d8e/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/bd43c8709408f464994a2211ab7f0d8e/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/997196131"
 },
 "dz:martha tilston|live at the barrel house totnes": {
 "_no": "2026-12-23",
@@ -161208,6 +161733,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/937696641"
 },
+"dz:matthew west|come home for christmas": {
+"id": 834046362,
+"pistas": 8,
+"portada": "https://cdn-images.dzcdn.net/images/cover/73a3d669c524b03d88c8c18a5b89fc36/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/73a3d669c524b03d88c8c18a5b89fc36/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/834046362"
+},
 "dz:matthew west|jesus is king": {
 "id": 1022443861,
 "pistas": 12,
@@ -161543,6 +162076,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/ec71769802de7792782a672c090c18ba/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/942096981"
+},
+"dz:maxwell knowles|daydreaming in the dark": {
+"id": 700162321,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/f70d312de6d0c07b2fdb69d64b78a7cd/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/f70d312de6d0c07b2fdb69d64b78a7cd/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/700162321"
 },
 "dz:may a|goodbye if you call that gone": {
 "id": 862341922,
@@ -162015,6 +162556,10 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1064842411"
 },
+"dz:medium build|king of having fun alt country singer songwriter nick carpenters sixth album new single home depot": {
+"_no": "2026-12-26",
+"v": 2
+},
 "dz:medium build|takeaways": {
 "id": 856242802,
 "pistas": 7,
@@ -162350,6 +162895,10 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/364fccbf7317f5b53c6f9855267ea9d0/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/841192462"
+},
+"dz:melanie martinez|hades her fourth album 18 songs new single disney princess": {
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:melanie radford|for the sake of stillness": {
 "id": 964677431,
@@ -162939,6 +163488,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/df6f2f2e0154b42ab2cbc108bcd28f55/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/700830811"
+},
+"dz:men without hats|men without hats on the moon": {
+"id": 818620221,
+"pistas": 7,
+"portada": "https://cdn-images.dzcdn.net/images/cover/6129ede13101bb5597a45e30f6a47960/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/6129ede13101bb5597a45e30f6a47960/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/818620221"
 },
 "dz:men without hats|on the moon": {
 "id": 818620221,
@@ -174044,6 +174601,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1109366562"
 },
+"dz:niko moon|american palm": {
+"id": 788028881,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/b6446515d9097970a2a8f9e0b3015fd6/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/b6446515d9097970a2a8f9e0b3015fd6/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/788028881"
+},
 "dz:niko moon|roots": {
 "id": 963460861,
 "pistas": 15,
@@ -174815,6 +175380,14 @@
 },
 "dz:nocturne velvet|ghost shadow": {
 "_no": "2026-12-14"
+},
+"dz:nodega|rot in helvetica": {
+"id": 916706461,
+"pistas": 8,
+"portada": "https://cdn-images.dzcdn.net/images/cover/87952498afb6963c2fdefd1a352a3012/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/87952498afb6963c2fdefd1a352a3012/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/916706461"
 },
 "dz:noe preszow|comment fais tu pour vivre live au cirque royal": {
 "id": 881241722,
@@ -179712,7 +180285,8 @@
 "url": "https://www.deezer.com/album/923139131"
 },
 "dz:p rish|rita": {
-"_no": "2026-12-13"
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:p rman nt z imp|": {
 "_no": "2026-12-08"
@@ -188825,6 +189399,10 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/905326692"
 },
+"dz:purbayan chatterjee and mark lettieri|feathered creatures": {
+"_no": "2026-12-26",
+"v": 2
+},
 "dz:pure reason revolution|coming up to consciousness": {
 "id": 726973191,
 "pistas": 25,
@@ -191502,6 +192080,10 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/807a6debb3328ebaf6ffac8526eb8f4d/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/978031651"
+},
+"dz:ray wylie hubbard|reel 2 reel 4 real americana legends 20th album producers hubbard jonathan tyler new single look what the cat drug in": {
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:raydeo|growth": {
 "id": 785542811,
@@ -195740,6 +196322,14 @@
 "dz:roger hurricane wilson trio|live at madlife volume 2": {
 "_no": "2026-12-14"
 },
+"dz:roger joseph manning jr|hopium": {
+"id": 992632881,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/bb85f3ad5fe37aa283bd554b22754ccf/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/bb85f3ad5fe37aa283bd554b22754ccf/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/992632881"
+},
 "dz:roger miller|curiosity for solo electric guitar": {
 "_no": "2026-12-23",
 "v": 2
@@ -196227,6 +196817,10 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/1b050c8c1987b15cc303da35b5c53a5c/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/788674931"
+},
+"dz:roomful of teeth and gabriel kahane|elevator songs": {
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:rooms without doors|black box": {
 "id": 775416741,
@@ -200292,6 +200886,10 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/3752341f404c02ecabb8fbb8b2ab1e03/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/819403701"
+},
+"dz:sammy hagar and the best of all worlds band|sammy hagar and the best of all worlds band the residency": {
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:sammy hagar|best of all worlds band the residency": {
 "id": 831616711,
@@ -210929,6 +211527,10 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/931476531"
 },
+"dz:sova|alight troy ny based pianist composer sophia subbayya vasteks third album new single hymn for slowing": {
+"_no": "2026-12-26",
+"v": 2
+},
 "dz:sowulo|niht": {
 "id": 758088301,
 "pistas": 13,
@@ -213453,6 +214055,14 @@
 "dz:steve boyd and the loners|king of the loners": {
 "_no": "2026-12-07"
 },
+"dz:steve cole|sleight of hand": {
+"id": 954011061,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/7328933bc8e7075d5276674cea3f9a7b/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/7328933bc8e7075d5276674cea3f9a7b/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/954011061"
+},
 "dz:steve cropper and the midnight hour|watching the tide": {
 "_no": "2026-12-13"
 },
@@ -213816,6 +214426,14 @@
 "dz:steve postell|walking through these blues": {
 "_no": "2026-12-23"
 },
+"dz:steve queralt|swallow": {
+"id": 717981111,
+"pistas": 9,
+"portada": "https://cdn-images.dzcdn.net/images/cover/6f01630b2e710572c9a2870f9ea94f6f/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/6f01630b2e710572c9a2870f9ea94f6f/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/717981111"
+},
 "dz:steve rachmad|light and time": {
 "id": 1036114062,
 "pistas": 15,
@@ -214127,6 +214745,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/0fb22ddc5565dafc3400201312ef3994/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/821524271"
+},
+"dz:stimmerman|challenging music for difficult people": {
+"id": 896913622,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/3c73e5111e99a470b337767e472f8537/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/3c73e5111e99a470b337767e472f8537/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/896913622"
 },
 "dz:sting|3 0 live": {
 "_no": "2026-12-14"
@@ -215010,6 +215636,10 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/883232782"
 },
+"dz:stuck|optimizer chicago post punk trios third album producer andrew oswald new single instakill": {
+"_no": "2026-12-26",
+"v": 2
+},
 "dz:studio electrophonique|studio electrophonique": {
 "id": 781244911,
 "pistas": 12,
@@ -215025,6 +215655,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/27394e0e34d9447e97e559bc76734ac5/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/1006830861"
+},
+"dz:stupidity|beyond stupidity": {
+"id": 985729851,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/5474cb493b4d719668b85b1e5253702d/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/5474cb493b4d719668b85b1e5253702d/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/985729851"
 },
 "dz:sturgill simpson|mutiny after midnight": {
 "_no": "2026-12-23",
@@ -215270,6 +215908,10 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/53213a23b17577d16862d013f7fa2f78/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/1047851132"
+},
+"dz:suede aka the london suede|antidepressants": {
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:suede|antidepressants": {
 "_no": "2026-12-07"
@@ -216421,7 +217063,8 @@
 "url": "https://www.deezer.com/album/714490321"
 },
 "dz:sutton foster michael urie brooks ashmanskas et al|once upon a mattress the 2024 broadway cast recording": {
-"_no": "2026-12-14"
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:suzan peeters|cassotto": {
 "id": 820009291,
@@ -218134,6 +218777,15 @@
 "portada_grande": null,
 "tipo": "album",
 "url": "https://www.deezer.com/album/1137586091"
+},
+"dz:tasha layton|worship through it live": {
+"id": 639394971,
+"pistas": 2,
+"portada": "https://cdn-images.dzcdn.net/images/cover/d31b7b16b888e78153e419f19d5b818a/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/d31b7b16b888e78153e419f19d5b818a/1000x1000-000000-80-0-0.jpg",
+"tipo": "single",
+"url": "https://www.deezer.com/album/639394971",
+"visto": "2026-12-26"
 },
 "dz:tasha|you are spring": {
 "id": 946471951,
@@ -221142,7 +221794,8 @@
 "url": "https://www.deezer.com/album/1072808432"
 },
 "dz:thomas erak and the ouroboros|au": {
-"_no": "2026-12-14"
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:thomas kahn|undertones": {
 "id": 1070192962,
@@ -228485,6 +229138,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/982155531"
 },
+"dz:upperroom|1350 live": {
+"id": 744190681,
+"pistas": 19,
+"portada": "https://cdn-images.dzcdn.net/images/cover/42c3a0f6b7b39b403464eeaacb4788c6/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/42c3a0f6b7b39b403464eeaacb4788c6/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/744190681"
+},
 "dz:uprising|under threat": {
 "id": 748798261,
 "pistas": 7,
@@ -234477,6 +235138,14 @@
 "dz:waxahatchee|snocaps": {
 "_no": "2026-12-07"
 },
+"dz:waxed|continental way": {
+"id": 892284612,
+"pistas": 9,
+"portada": "https://cdn-images.dzcdn.net/images/cover/d644d6551e5b690d9490a369105b0cb0/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/d644d6551e5b690d9490a369105b0cb0/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/892284612"
+},
 "dz:way dynamic|massive shoe": {
 "id": 1050913472,
 "pistas": 12,
@@ -238105,6 +238774,14 @@
 "_no": "2026-12-23",
 "v": 2
 },
+"dz:world famous pets|world famous pets": {
+"id": 1006236131,
+"pistas": 12,
+"portada": "https://cdn-images.dzcdn.net/images/cover/d7f226b69cbca73b74f495b66c288af8/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/d7f226b69cbca73b74f495b66c288af8/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1006236131"
+},
 "dz:world interrupted|sorrow bring me joy": {
 "id": 833352411,
 "pistas": 9,
@@ -239123,6 +239800,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/cfafdbf730b537fedf66ab749f2f7b27/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/1008684681"
+},
+"dz:xol meissner|excess of loss": {
+"id": 742839551,
+"pistas": 7,
+"portada": "https://cdn-images.dzcdn.net/images/cover/aad40f85a8576eba482ac56e58db71f6/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/aad40f85a8576eba482ac56e58db71f6/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/742839551"
 },
 "dz:xorsist|aberrations": {
 "id": 920287591,
@@ -240654,7 +241339,8 @@
 "url": "https://www.deezer.com/album/1064436191"
 },
 "dz:yumi zouma|no lost love to kindness": {
-"_no": "2026-12-13"
+"_no": "2026-12-26",
+"v": 2
 },
 "dz:yumi zouma|no love lost to kindness": {
 "id": 806864211,
@@ -243247,6 +243933,17 @@
 "sello": "Talitres",
 "tipo": "album"
 },
+"dza:1006236131": {
+"fecha": "2026-09-25",
+"generos": [
+"Alternative",
+"Indie Rock",
+"Rock",
+"Indie Rock/Rock Pop"
+],
+"sello": "Shuffle Records Inc",
+"tipo": "album"
+},
 "dza:1006319021": {
 "fecha": "2026-07-24",
 "generos": [
@@ -245379,6 +246076,15 @@
 "Pop"
 ],
 "sello": "Big Girl Music",
+"tipo": "album"
+},
+"dza:1017107191": {
+"fecha": "2026-06-26",
+"generos": [
+"Electro",
+"Techno/House"
+],
+"sello": "Ardchumhacht",
 "tipo": "album"
 },
 "dza:1017149891": {
@@ -247608,6 +248314,14 @@
 "sello": "Rob Tognoni",
 "tipo": "single"
 },
+"dza:1028217922": {
+"fecha": "2026-09-30",
+"generos": [
+"Rock"
+],
+"sello": "The Legendary Ten Seconds",
+"tipo": "album"
+},
 "dza:1028220282": {
 "fecha": "2026-07-31",
 "generos": [
@@ -248057,6 +248771,14 @@
 "sello": "Ghostly International",
 "tipo": "album"
 },
+"dza:1030057582": {
+"fecha": "2026-07-17",
+"generos": [
+"Rap/Hip Hop"
+],
+"sello": "Maybach Music Group under exclusive license to gamma.",
+"tipo": "album"
+},
 "dza:1030107202": {
 "fecha": "2026-07-16",
 "generos": [
@@ -248080,6 +248802,14 @@
 "Electro"
 ],
 "sello": "Mad Decent",
+"tipo": "album"
+},
+"dza:1030137032": {
+"fecha": "2026-09-18",
+"generos": [
+"Classical"
+],
+"sello": "Omni Sound",
 "tipo": "album"
 },
 "dza:1030182062": {
@@ -248966,6 +249696,14 @@
 ],
 "sello": "Golden Robot Records",
 "tipo": "single"
+},
+"dza:1035262612": {
+"fecha": "2026-09-25",
+"generos": [
+"Pop"
+],
+"sello": "Sony Music/Lullaby Records",
+"tipo": "album"
 },
 "dza:1035263862": {
 "fecha": "2026-08-21",
@@ -252926,6 +253664,15 @@
 "Country"
 ],
 "sello": "Masorti",
+"tipo": "album"
+},
+"dza:1054092932": {
+"fecha": "2026-09-18",
+"generos": [
+"Electro",
+"Techno/House"
+],
+"sello": "GIVE/TAKE",
 "tipo": "album"
 },
 "dza:1054203902": {
@@ -257579,6 +258326,14 @@
 "Pop"
 ],
 "sello": "Aron!",
+"tipo": "album"
+},
+"dza:1076043982": {
+"fecha": "2026-09-18",
+"generos": [
+"Christian"
+],
+"sello": "Capitol CMG Label Group",
 "tipo": "album"
 },
 "dza:1076093502": {
@@ -271253,6 +272008,14 @@
 "sello": "Underdog records",
 "tipo": "album"
 },
+"dza:639394971": {
+"fecha": "2024-09-27",
+"generos": [
+"Christian"
+],
+"sello": "BEC Recordings",
+"tipo": "single"
+},
 "dza:639533891": {
 "fecha": "2025-01-17",
 "generos": [
@@ -275061,6 +275824,15 @@
 "sello": "Blue Corn Music",
 "tipo": "album"
 },
+"dza:683707531": {
+"fecha": "2025-04-25",
+"generos": [
+"Alternative",
+"Indie Pop"
+],
+"sello": "Nettwerk Music Group",
+"tipo": "album"
+},
 "dza:683714181": {
 "fecha": "2025-02-28",
 "generos": [
@@ -277242,6 +278014,15 @@
 "Metal"
 ],
 "sello": "Necronos",
+"tipo": "album"
+},
+"dza:696154341": {
+"fecha": "2025-03-18",
+"generos": [
+"Alternative",
+"Indie Pop"
+],
+"sello": "Brock Geiger Music",
 "tipo": "album"
 },
 "dza:696154481": {
@@ -279923,6 +280704,14 @@
 "sello": "Warner Music Group - X5 Music Group",
 "tipo": "album"
 },
+"dza:706074201": {
+"fecha": "2025-04-11",
+"generos": [
+"R&B"
+],
+"sello": "Unique Records",
+"tipo": "album"
+},
 "dza:706086631": {
 "fecha": "2025-02-28",
 "generos": [
@@ -280972,6 +281761,14 @@
 "Dance"
 ],
 "sello": "Young Art Records",
+"tipo": "album"
+},
+"dza:709614491": {
+"fecha": "2025-04-11",
+"generos": [
+"Country"
+],
+"sello": "tiny horse music",
 "tipo": "album"
 },
 "dza:709622201": {
@@ -283538,6 +284335,15 @@
 "sello": "Orchid Classics",
 "tipo": "album"
 },
+"dza:718743961": {
+"fecha": "2025-05-09",
+"generos": [
+"Christian",
+"Gospel"
+],
+"sello": "Curb | Word",
+"tipo": "album"
+},
 "dza:718755851": {
 "fecha": "2025-04-04",
 "generos": [
@@ -284032,6 +284838,15 @@
 "Indie Rock/Rock Pop"
 ],
 "sello": "Run For Cover Records",
+"tipo": "album"
+},
+"dza:720431431": {
+"fecha": "2025-04-25",
+"generos": [
+"Alternative",
+"Pop"
+],
+"sello": "Vitamin Records",
 "tipo": "album"
 },
 "dza:720433301": {
@@ -285356,6 +286171,14 @@
 "sello": "Chandos",
 "tipo": "album"
 },
+"dza:725434581": {
+"fecha": "2025-06-13",
+"generos": [
+"Folk"
+],
+"sello": "Paper Anchor Music",
+"tipo": "album"
+},
 "dza:725442011": {
 "fecha": "2025-04-04",
 "generos": [
@@ -285917,6 +286740,15 @@
 "Classical"
 ],
 "sello": "Onyx Classics",
+"tipo": "album"
+},
+"dza:727093361": {
+"fecha": "2025-06-06",
+"generos": [
+"Christian",
+"Gospel"
+],
+"sello": "Essential Records",
 "tipo": "album"
 },
 "dza:727107071": {
@@ -287288,6 +288120,14 @@
 "sello": "Jazz Is Dead",
 "tipo": "album"
 },
+"dza:732375551": {
+"fecha": "2025-06-27",
+"generos": [
+"Rock"
+],
+"sello": "JEM",
+"tipo": "album"
+},
 "dza:732413031": {
 "fecha": "2025-06-27",
 "generos": [
@@ -287601,6 +288441,14 @@
 "Rock"
 ],
 "sello": "Capitan",
+"tipo": "album"
+},
+"dza:733498371": {
+"fecha": "2025-03-28",
+"generos": [
+"Pop"
+],
+"sello": "SMG Music LLC & Friends Keep Secrets under exclusive license to Interscope Records",
 "tipo": "album"
 },
 "dza:733510301": {
@@ -288905,6 +289753,14 @@
 "Rap/Hip Hop"
 ],
 "sello": "Dexterity Records",
+"tipo": "album"
+},
+"dza:738436151": {
+"fecha": "2025-06-13",
+"generos": [
+"Rock"
+],
+"sello": "The Factory",
 "tipo": "album"
 },
 "dza:738533571": {
@@ -290499,6 +291355,14 @@
 "sello": "Batmac Music",
 "tipo": "album"
 },
+"dza:743564541": {
+"fecha": "2025-06-13",
+"generos": [
+"Jazz"
+],
+"sello": "Mack Avenue Records",
+"tipo": "album"
+},
 "dza:743571981": {
 "fecha": "2025-05-30",
 "generos": [
@@ -290832,12 +291696,36 @@
 "sello": "Big Machine Rock",
 "tipo": "album"
 },
+"dza:744165331": {
+"fecha": "2025-04-25",
+"generos": [
+"Christian"
+],
+"sello": "Sparrow (SPR)",
+"tipo": "album"
+},
 "dza:744165361": {
 "fecha": "2025-04-25",
 "generos": [
 "Country"
 ],
 "sello": "Kassi Ashton PS",
+"tipo": "album"
+},
+"dza:744190611": {
+"fecha": "2025-04-25",
+"generos": [
+"Jazz"
+],
+"sello": "Decca (UMO)",
+"tipo": "album"
+},
+"dza:744190681": {
+"fecha": "2025-04-25",
+"generos": [
+"Christian"
+],
+"sello": "Upper Room II",
 "tipo": "album"
 },
 "dza:744190811": {
@@ -297544,6 +298432,14 @@
 "sello": "Big Loud Rock",
 "tipo": "album"
 },
+"dza:768293101": {
+"fecha": "2025-06-06",
+"generos": [
+"Rap/Hip Hop"
+],
+"sello": "Lil Wayne PD 2025",
+"tipo": "album"
+},
 "dza:768333291": {
 "fecha": "2025-06-06",
 "generos": [
@@ -302737,6 +303633,14 @@
 "Pop"
 ],
 "sello": "Maravilla Records",
+"tipo": "album"
+},
+"dza:788028881": {
+"fecha": "2025-07-18",
+"generos": [
+"Country"
+],
+"sello": "Happy Cowboy Records / EMPIRE",
 "tipo": "album"
 },
 "dza:788085751": {
@@ -324521,6 +325425,16 @@
 "sello": "OMN Label Services",
 "tipo": "album"
 },
+"dza:878554902": {
+"fecha": "2026-03-27",
+"generos": [
+"Alternative",
+"Indie Rock",
+"Rock"
+],
+"sello": "Wild Kingdom",
+"tipo": "album"
+},
 "dza:878557582": {
 "fecha": "2026-03-06",
 "generos": [
@@ -326827,6 +327741,16 @@
 "sello": "Small Fry Music",
 "tipo": "album"
 },
+"dza:892284612": {
+"fecha": "2026-04-03",
+"generos": [
+"Rock",
+"Hard Rock",
+"Metal"
+],
+"sello": "Missing Piece Records",
+"tipo": "album"
+},
 "dza:892304582": {
 "fecha": "2026-01-23",
 "generos": [
@@ -328034,6 +328958,15 @@
 "sello": "Dot Music Records",
 "tipo": "album"
 },
+"dza:896913622": {
+"fecha": "2026-03-27",
+"generos": [
+"Rock",
+"Indie Rock/Rock Pop"
+],
+"sello": "Invisible Planet Records",
+"tipo": "album"
+},
 "dza:896916022": {
 "fecha": "2026-05-15",
 "generos": [
@@ -328992,6 +329925,14 @@
 "Pop"
 ],
 "sello": "labels r 4 soup",
+"tipo": "album"
+},
+"dza:900789052": {
+"fecha": "2026-07-03",
+"generos": [
+"Rock"
+],
+"sello": "Wicked Cool Records",
 "tipo": "album"
 },
 "dza:900869042": {
@@ -330813,6 +331754,14 @@
 "sello": "tonproduktion records",
 "tipo": "album"
 },
+"dza:906417112": {
+"fecha": "2026-03-20",
+"generos": [
+"Country"
+],
+"sello": "Cleopatra Records",
+"tipo": "album"
+},
 "dza:906436202": {
 "fecha": "2026-03-06",
 "generos": [
@@ -331208,6 +332157,14 @@
 "Film Scores"
 ],
 "sello": "3427445 Records DK",
+"tipo": "album"
+},
+"dza:908004772": {
+"fecha": "2026-04-03",
+"generos": [
+"Country"
+],
+"sello": "Horton Records",
 "tipo": "album"
 },
 "dza:908039082": {
@@ -331737,6 +332694,14 @@
 "sello": "NAKED",
 "tipo": "album"
 },
+"dza:910395721": {
+"fecha": "2026-04-17",
+"generos": [
+"Country"
+],
+"sello": "Universal Music Canada",
+"tipo": "album"
+},
 "dza:910408451": {
 "fecha": "2026-04-17",
 "generos": [
@@ -332243,6 +333208,14 @@
 "Rock"
 ],
 "sello": "Yakkie",
+"tipo": "album"
+},
+"dza:912764091": {
+"fecha": "2026-02-20",
+"generos": [
+"Rock"
+],
+"sello": "GONZO",
 "tipo": "album"
 },
 "dza:912767291": {
@@ -333091,6 +334064,14 @@
 "fecha": "2025-05-07",
 "generos": [
 "Pop"
+],
+"sello": "Chrysalis Records",
+"tipo": "album"
+},
+"dza:916706461": {
+"fecha": "2025-07-18",
+"generos": [
+"Rock"
 ],
 "sello": "Chrysalis Records",
 "tipo": "album"
@@ -337923,6 +338904,14 @@
 "sello": "Venn Records",
 "tipo": "ep"
 },
+"dza:938488731": {
+"fecha": "2026-06-05",
+"generos": [
+"Rock"
+],
+"sello": "Thin Red Duke",
+"tipo": "album"
+},
 "dza:938504261": {
 "fecha": "2026-06-17",
 "generos": [
@@ -341409,6 +342398,14 @@
 "sello": "Papa Collin's Rodeo Recordings Inc.",
 "tipo": "album"
 },
+"dza:954011061": {
+"fecha": "2026-06-05",
+"generos": [
+"Jazz"
+],
+"sello": "Artistry Music",
+"tipo": "album"
+},
 "dza:954019881": {
 "fecha": "2026-04-18",
 "generos": [
@@ -341701,6 +342698,12 @@
 "Blues"
 ],
 "sello": "Anni Piper",
+"tipo": "album"
+},
+"dza:955706541": {
+"fecha": "2026-06-19",
+"generos": [],
+"sello": "OPT",
 "tipo": "album"
 },
 "dza:955710561": {
@@ -342089,6 +343092,15 @@
 "sello": "Banner Music Records",
 "tipo": "single"
 },
+"dza:957350451": {
+"fecha": "2026-06-05",
+"generos": [
+"Classical",
+"Electro"
+],
+"sello": "Warner Classics",
+"tipo": "album"
+},
 "dza:957354801": {
 "fecha": "2026-05-22",
 "generos": [
@@ -342409,6 +343421,14 @@
 "Jazz"
 ],
 "sello": "popop",
+"tipo": "album"
+},
+"dza:958272131": {
+"fecha": "2026-08-28",
+"generos": [
+"Alternative"
+],
+"sello": "Artist Theory",
 "tipo": "album"
 },
 "dza:958315541": {
@@ -344049,6 +345069,14 @@
 "sello": "Anti/Epitaph",
 "tipo": "album"
 },
+"dza:966601041": {
+"fecha": "2026-04-24",
+"generos": [
+"Pop"
+],
+"sello": "Columbia",
+"tipo": "album"
+},
 "dza:966648141": {
 "fecha": "2026-07-10",
 "generos": [
@@ -345008,6 +346036,14 @@
 "Electro"
 ],
 "sello": "LAAPS",
+"tipo": "album"
+},
+"dza:971437881": {
+"fecha": "2026-06-05",
+"generos": [
+"Rock"
+],
+"sello": "ElectraCast Records",
 "tipo": "album"
 },
 "dza:971438501": {
@@ -346125,6 +347161,14 @@
 "Electro"
 ],
 "sello": "Richie Culver",
+"tipo": "album"
+},
+"dza:976957691": {
+"fecha": "2026-05-08",
+"generos": [
+"R&B"
+],
+"sello": "Chris Brown Entertainment/RCA Records",
 "tipo": "album"
 },
 "dza:977061691": {
@@ -348400,6 +349444,16 @@
 "sello": "BASSCOMESAVEME",
 "tipo": "album"
 },
+"dza:985729851": {
+"fecha": "2026-06-19",
+"generos": [
+"Alternative",
+"Indie Rock",
+"Rock"
+],
+"sello": "Wicked Cool Records",
+"tipo": "album"
+},
 "dza:985758631": {
 "fecha": "2026-07-10",
 "generos": [
@@ -349191,6 +350245,14 @@
 "sello": "EtnaVeraVela",
 "tipo": "album"
 },
+"dza:988763601": {
+"fecha": "2026-06-11",
+"generos": [
+"Folk"
+],
+"sello": "2026 Epictronic Records",
+"tipo": "album"
+},
 "dza:988766601": {
 "fecha": "2026-06-03",
 "generos": [
@@ -349767,6 +350829,15 @@
 "Alternative"
 ],
 "sello": "EVOL Music Group",
+"tipo": "album"
+},
+"dza:992632881": {
+"fecha": "2026-09-18",
+"generos": [
+"Alternative",
+"Rock"
+],
+"sello": "Omnivore Recordings",
 "tipo": "album"
 },
 "dza:992673011": {
@@ -350417,6 +351488,14 @@
 "sello": "Anyway",
 "tipo": "album"
 },
+"dza:996346201": {
+"fecha": "2026-06-12",
+"generos": [
+"Rap/Hip Hop"
+],
+"sello": "Lex Records",
+"tipo": "album"
+},
 "dza:996347301": {
 "fecha": "2026-10-28",
 "generos": [
@@ -350748,6 +351827,14 @@
 "Alternative"
 ],
 "sello": "A24 Music",
+"tipo": "album"
+},
+"dza:997196131": {
+"fecha": "2026-08-14",
+"generos": [
+"R&B"
+],
+"sello": "Fun Day Records",
 "tipo": "album"
 },
 "dza:997215821": {
@@ -359646,6 +360733,80 @@
 "t": "Changed"
 }
 ],
+"dzc:1002802361": [
+{
+"i": 4078863861,
+"r": 132904,
+"s": 185,
+"t": "Howl"
+},
+{
+"i": 4078863871,
+"r": 107778,
+"s": 152,
+"t": "Maybe I Never Loved You"
+},
+{
+"i": 4078863881,
+"r": 90268,
+"s": 218,
+"t": "Peaches"
+},
+{
+"i": 4078863891,
+"r": 83678,
+"s": 323,
+"t": "Love Has No Ending"
+},
+{
+"i": 4078863901,
+"r": 107748,
+"s": 232,
+"t": "Mother Of Pearl"
+},
+{
+"i": 4078863911,
+"r": 90263,
+"s": 206,
+"t": "Slowly (feat. Andreas Vollenweider)"
+},
+{
+"i": 4078863921,
+"r": 93522,
+"s": 185,
+"t": "Four In the Morning"
+},
+{
+"i": 4078863931,
+"r": 75775,
+"s": 168,
+"t": "The More I Look For You"
+},
+{
+"i": 4078863941,
+"r": 99442,
+"s": 239,
+"t": "Love The Way I Do"
+},
+{
+"i": 4078863951,
+"r": 70281,
+"s": 192,
+"t": "The Father Daughter Dance"
+},
+{
+"i": 4078863961,
+"r": 48643,
+"s": 236,
+"t": "Share The End"
+},
+{
+"i": 4078863971,
+"r": 76597,
+"s": 245,
+"t": "Do It Anyway"
+}
+],
 "dzc:1002803731": [
 {
 "i": 4078867601,
@@ -367472,6 +368633,80 @@
 "r": 26823,
 "s": 177,
 "t": "Gasmask View"
+}
+],
+"dzc:1006236131": [
+{
+"i": 4088686191,
+"r": 38898,
+"s": 223,
+"t": "Hadna Been For You"
+},
+{
+"i": 4088686211,
+"r": 21905,
+"s": 209,
+"t": "Bleeding in the Dark"
+},
+{
+"i": 4088686221,
+"r": 7326,
+"s": 362,
+"t": "Happened So Fast"
+},
+{
+"i": 4088686231,
+"r": 8071,
+"s": 252,
+"t": "Propaganda"
+},
+{
+"i": 4088686241,
+"r": 32369,
+"s": 170,
+"t": "Next"
+},
+{
+"i": 4088686251,
+"r": 21829,
+"s": 293,
+"t": "Truly"
+},
+{
+"i": 4088686261,
+"r": 22347,
+"s": 219,
+"t": "I Guess It's You"
+},
+{
+"i": 4088686271,
+"r": 51672,
+"s": 183,
+"t": "I Will Say No"
+},
+{
+"i": 4088686281,
+"r": 37104,
+"s": 253,
+"t": "Maybe Somehow"
+},
+{
+"i": 4088686291,
+"r": 32368,
+"s": 191,
+"t": "Connected"
+},
+{
+"i": 4088686301,
+"r": 32365,
+"s": 220,
+"t": "Real"
+},
+{
+"i": 4088686311,
+"r": 25988,
+"s": 225,
+"t": "Never Want To Leave You"
 }
 ],
 "dzc:1006247281": [
@@ -399091,6 +400326,74 @@
 "t": "Lonesome"
 }
 ],
+"dzc:1017107191": [
+{
+"i": 4121555751,
+"r": 21822,
+"s": 280,
+"t": "Let's Dance"
+},
+{
+"i": 4121555771,
+"r": 2018,
+"s": 376,
+"t": "Let's Float"
+},
+{
+"i": 4121555781,
+"r": 6961,
+"s": 678,
+"t": "Ardchumhacht"
+},
+{
+"i": 4121555791,
+"r": 22019,
+"s": 616,
+"t": "Squirrel"
+},
+{
+"i": 4121555801,
+"r": 10664,
+"s": 482,
+"t": "I See It"
+},
+{
+"i": 4121555811,
+"r": 22452,
+"s": 327,
+"t": "Away With The Fairies"
+},
+{
+"i": 4121555821,
+"r": 22020,
+"s": 420,
+"t": "Robin"
+},
+{
+"i": 4121555831,
+"r": 9900,
+"s": 590,
+"t": "Harvest Moon"
+},
+{
+"i": 4121555841,
+"r": 179,
+"s": 357,
+"t": "The Build"
+},
+{
+"i": 4121555851,
+"r": 100000,
+"s": 308,
+"t": "Let's Play Bongos"
+},
+{
+"i": 4121555861,
+"r": 100000,
+"s": 412,
+"t": "Squirrel"
+}
+],
 "dzc:1017143111": [
 {
 "i": 4121663461,
@@ -417576,6 +418879,86 @@
 "t": "Zeal"
 }
 ],
+"dzc:1023361551": [
+{
+"i": 4138815341,
+"r": 72051,
+"s": 163,
+"t": "Baccarat Rouge"
+},
+{
+"i": 4138815351,
+"r": 50798,
+"s": 144,
+"t": "Jean Paul Gaultier"
+},
+{
+"i": 4138815361,
+"r": 54954,
+"s": 163,
+"t": "I Never Met A Dollar Bill That I Didn't Like"
+},
+{
+"i": 4138815371,
+"r": 37494,
+"s": 126,
+"t": "Stick By Me"
+},
+{
+"i": 4138815381,
+"r": 65555,
+"s": 154,
+"t": "The Invisible Man"
+},
+{
+"i": 4138815391,
+"r": 105107,
+"s": 115,
+"t": "What I Want"
+},
+{
+"i": 4138815421,
+"r": 39258,
+"s": 141,
+"t": "Ran Thru"
+},
+{
+"i": 4138815451,
+"r": 87734,
+"s": 157,
+"t": "Don't Raise Your Voice At Me"
+},
+{
+"i": 4138815471,
+"r": 155203,
+"s": 192,
+"t": "King Baby"
+},
+{
+"i": 4138815481,
+"r": 68702,
+"s": 156,
+"t": "Lavender"
+},
+{
+"i": 4138815491,
+"r": 54261,
+"s": 152,
+"t": "No Name No. 1"
+},
+{
+"i": 4138815501,
+"r": 32756,
+"s": 153,
+"t": "Tears On My Pillow"
+},
+{
+"i": 4138815511,
+"r": 21740,
+"s": 98,
+"t": "Pearls In The Trap"
+}
+],
 "dzc:1023364681": [
 {
 "i": 4138824551,
@@ -421071,6 +422454,56 @@
 "r": 67284,
 "s": 220,
 "t": "Broken Angels"
+}
+],
+"dzc:1024575531": [
+{
+"i": 4142222391,
+"r": 38931,
+"s": 317,
+"t": "Full View"
+},
+{
+"i": 4142222401,
+"r": 39861,
+"s": 228,
+"t": "Grow"
+},
+{
+"i": 4142222411,
+"r": 18378,
+"s": 178,
+"t": "Summertime"
+},
+{
+"i": 4142222421,
+"r": 25542,
+"s": 251,
+"t": "Find You"
+},
+{
+"i": 4142222431,
+"r": 21798,
+"s": 136,
+"t": "Prom"
+},
+{
+"i": 4142222441,
+"r": 11748,
+"s": 105,
+"t": "25"
+},
+{
+"i": 4142222451,
+"r": 31476,
+"s": 49,
+"t": "The Wait"
+},
+{
+"i": 4142222461,
+"r": 31115,
+"s": 218,
+"t": "Colors"
 }
 ],
 "dzc:1024576361": [
@@ -431666,6 +433099,68 @@
 "t": "Dustpiles"
 }
 ],
+"dzc:1028217922": [
+{
+"i": 4151608402,
+"r": 100000,
+"s": 190,
+"t": "Torre Abbey (Instrumental)"
+},
+{
+"i": 4151608412,
+"r": 100000,
+"s": 187,
+"t": "Valiant Squires (Instrumental)"
+},
+{
+"i": 4151608422,
+"r": 100000,
+"s": 157,
+"t": "King Richard’s Visit (Instrumental)"
+},
+{
+"i": 4151608432,
+"r": 100000,
+"s": 203,
+"t": "Old Torquay Fire Brigade (Instrumental)"
+},
+{
+"i": 4151608442,
+"r": 100000,
+"s": 169,
+"t": "Percy Fawcett (Instrumental)"
+},
+{
+"i": 4151608452,
+"r": 100000,
+"s": 191,
+"t": "Wait Until (Instrumental)"
+},
+{
+"i": 4151608462,
+"r": 100000,
+"s": 123,
+"t": "Mutiny in Launcesto (Instrumental)"
+},
+{
+"i": 4151608472,
+"r": 100000,
+"s": 98,
+"t": "Omaha Beach (Instrumental)"
+},
+{
+"i": 4151608482,
+"r": 100000,
+"s": 152,
+"t": "Love Dies (Instrumental)"
+},
+{
+"i": 4151608492,
+"r": 100000,
+"s": 166,
+"t": "Keep Us Free (Instrumental)"
+}
+],
 "dzc:1028220282": [
 {
 "i": 4151615092,
@@ -437902,6 +439397,122 @@
 "t": "Sun Song"
 }
 ],
+"dzc:1030057582": [
+{
+"i": 4156415782,
+"r": 320145,
+"s": 214,
+"t": "Caviar Bumps"
+},
+{
+"i": 4156415792,
+"r": 390351,
+"s": 213,
+"t": "Mahogany Caskets"
+},
+{
+"i": 4156415802,
+"r": 339506,
+"s": 170,
+"t": "Minks In Miami"
+},
+{
+"i": 4156415812,
+"r": 283036,
+"s": 238,
+"t": "Face Down"
+},
+{
+"i": 4156415822,
+"r": 322268,
+"s": 241,
+"t": "Ring Around The Rolls"
+},
+{
+"i": 4156415832,
+"r": 263005,
+"s": 205,
+"t": "Camel Meat"
+},
+{
+"i": 4156415842,
+"r": 329770,
+"s": 292,
+"t": "Maybach Music VII"
+},
+{
+"i": 4156415852,
+"r": 385620,
+"s": 148,
+"t": "Living Large"
+},
+{
+"i": 4156415862,
+"r": 249555,
+"s": 170,
+"t": "Purple Fentanyl"
+},
+{
+"i": 4156415872,
+"r": 290552,
+"s": 177,
+"t": "#23"
+},
+{
+"i": 4156415882,
+"r": 296861,
+"s": 156,
+"t": "Porsche GT3 - RS"
+},
+{
+"i": 4156415892,
+"r": 319764,
+"s": 187,
+"t": "City Lights"
+},
+{
+"i": 4156415902,
+"r": 303295,
+"s": 162,
+"t": "Chain of Command"
+},
+{
+"i": 4156415912,
+"r": 306282,
+"s": 226,
+"t": "Remarkable Hussle"
+},
+{
+"i": 4156415922,
+"r": 269423,
+"s": 235,
+"t": "Big Fish"
+},
+{
+"i": 4156415932,
+"r": 270209,
+"s": 271,
+"t": "Diamonds Never Die"
+},
+{
+"i": 4156415942,
+"r": 205811,
+"s": 143,
+"t": "She’s My Star"
+},
+{
+"i": 4156415952,
+"r": 265181,
+"s": 225,
+"t": "Do It One Time"
+},
+{
+"i": 4156415962,
+"r": 281395,
+"s": 226,
+"t": "The Algorithm"
+}
+],
 "dzc:1030065152": [
 {
 "i": 4156436042,
@@ -438417,6 +440028,62 @@
 "r": 156684,
 "s": 197,
 "t": "Venice Loop"
+}
+],
+"dzc:1030137032": [
+{
+"i": 4156609222,
+"r": 31043,
+"s": 318,
+"t": "Dreaming of the Skyway"
+},
+{
+"i": 4156609232,
+"r": 1477,
+"s": 198,
+"t": "The Spin"
+},
+{
+"i": 4156609242,
+"r": 4287,
+"s": 302,
+"t": "Mirrors"
+},
+{
+"i": 4156609252,
+"r": 21457,
+"s": 278,
+"t": "Archaic Imaginations"
+},
+{
+"i": 4156609262,
+"r": 21448,
+"s": 213,
+"t": "Woven"
+},
+{
+"i": 4156609272,
+"r": 13152,
+"s": 270,
+"t": "Ascensions"
+},
+{
+"i": 4156609282,
+"r": 25572,
+"s": 286,
+"t": "Invisible Threads"
+},
+{
+"i": 4156609292,
+"r": 25569,
+"s": 277,
+"t": "Unseen"
+},
+{
+"i": 4156609302,
+"r": 15659,
+"s": 441,
+"t": "Love for All"
 }
 ],
 "dzc:1030154952": [
@@ -452707,6 +454374,98 @@
 "r": 217866,
 "s": 206,
 "t": "Afterglow"
+}
+],
+"dzc:1035262612": [
+{
+"i": 4169885812,
+"r": 50154,
+"s": 126,
+"t": "Leaving Town Tonight"
+},
+{
+"i": 4169885822,
+"r": 90876,
+"s": 293,
+"t": "Lost Cause"
+},
+{
+"i": 4169885832,
+"r": 38801,
+"s": 230,
+"t": "Face"
+},
+{
+"i": 4169885842,
+"r": 66376,
+"s": 202,
+"t": "Wind"
+},
+{
+"i": 4169885852,
+"r": 49082,
+"s": 225,
+"t": "Sailor And The Sea"
+},
+{
+"i": 4169885862,
+"r": 46873,
+"s": 235,
+"t": "I Wish Change Was Real"
+},
+{
+"i": 4169885872,
+"r": 37645,
+"s": 282,
+"t": "Still Dressed In Gold"
+},
+{
+"i": 4169885882,
+"r": 18749,
+"s": 278,
+"t": "The Day"
+},
+{
+"i": 4169885892,
+"r": 31964,
+"s": 141,
+"t": "Interlude"
+},
+{
+"i": 4169885902,
+"r": 31453,
+"s": 226,
+"t": "Parents"
+},
+{
+"i": 4169885922,
+"r": 53756,
+"s": 207,
+"t": "Say What You Want"
+},
+{
+"i": 4169885942,
+"r": 38882,
+"s": 130,
+"t": "Lover And His Lass"
+},
+{
+"i": 4169885962,
+"r": 20408,
+"s": 217,
+"t": "Surf Song"
+},
+{
+"i": 4169885992,
+"r": 48337,
+"s": 243,
+"t": "Der Kuss"
+},
+{
+"i": 4169886012,
+"r": 33035,
+"s": 256,
+"t": "Drop Out"
 }
 ],
 "dzc:1035263862": [
@@ -505313,6 +507072,62 @@
 "r": 100000,
 "s": 203,
 "t": "City Lights"
+}
+],
+"dzc:1054092932": [
+{
+"i": 4223598992,
+"r": 100000,
+"s": 209,
+"t": "EveryboD. Go HarD."
+},
+{
+"i": 4223599002,
+"r": 18446,
+"s": 232,
+"t": "This Is Infinite D."
+},
+{
+"i": 4223599012,
+"r": 100000,
+"s": 194,
+"t": "Ba D.ada (BASS On Another Level)"
+},
+{
+"i": 4223599022,
+"r": 100000,
+"s": 189,
+"t": "Tear It D.own"
+},
+{
+"i": 4223599032,
+"r": 100000,
+"s": 171,
+"t": "Sex, Pills, BASS & Thrill (To The D.isco!)"
+},
+{
+"i": 4223599042,
+"r": 100000,
+"s": 236,
+"t": "E D. M"
+},
+{
+"i": 4223599052,
+"r": 2760,
+"s": 205,
+"t": "Lala La Lala (Vibe N’ Step)"
+},
+{
+"i": 4223599062,
+"r": 6965,
+"s": 144,
+"t": "When D. Baseline Hits (I’m A Freak)"
+},
+{
+"i": 4223599072,
+"r": 100000,
+"s": 223,
+"t": "In The D.ancehall"
 }
 ],
 "dzc:1054203902": [
@@ -568163,6 +569978,86 @@
 "r": 131249,
 "s": 214,
 "t": "Broken Guitar"
+}
+],
+"dzc:1076043982": [
+{
+"i": 4279403212,
+"r": 73885,
+"s": 204,
+"t": "Sunday Morning"
+},
+{
+"i": 4279403222,
+"r": 91462,
+"s": 186,
+"t": "Raised By Wolves"
+},
+{
+"i": 4279403232,
+"r": 56118,
+"s": 149,
+"t": "Darken The Doorway"
+},
+{
+"i": 4279403242,
+"r": 62797,
+"s": 184,
+"t": "Church Clothes"
+},
+{
+"i": 4279403252,
+"r": 53166,
+"s": 201,
+"t": "Menace"
+},
+{
+"i": 4279403262,
+"r": 51717,
+"s": 230,
+"t": "Jesus Girl"
+},
+{
+"i": 4279403272,
+"r": 84393,
+"s": 179,
+"t": "Honest To God"
+},
+{
+"i": 4279403282,
+"r": 105524,
+"s": 179,
+"t": "Jezebel"
+},
+{
+"i": 4279403292,
+"r": 31421,
+"s": 233,
+"t": "Shoes To Fill"
+},
+{
+"i": 4279403302,
+"r": 52527,
+"s": 99,
+"t": "My Piano"
+},
+{
+"i": 4279403312,
+"r": 25680,
+"s": 211,
+"t": "The Real Thing"
+},
+{
+"i": 4279403322,
+"r": 20103,
+"s": 210,
+"t": "Jesus All Along"
+},
+{
+"i": 4279403332,
+"r": 53266,
+"s": 166,
+"t": "Welcome To The Club"
 }
 ],
 "dzc:107604582": [
@@ -731169,6 +733064,20 @@
 "t": "Lost En Route"
 }
 ],
+"dzc:639394971": [
+{
+"i": 2982095241,
+"r": 31070,
+"s": 222,
+"t": "Worship Through It"
+},
+{
+"i": 2982095251,
+"r": 26073,
+"s": 220,
+"t": "Worship Through It"
+}
+],
 "dzc:639533891": [
 {
 "i": 2982591161,
@@ -752547,6 +754456,86 @@
 "r": 17784,
 "s": 201,
 "t": "Fowl Play (feat. Little Freddie King)"
+}
+],
+"dzc:663724751": [
+{
+"i": 3067708821,
+"r": 221786,
+"s": 203,
+"t": "Next Chapter"
+},
+{
+"i": 3067708831,
+"r": 21395,
+"s": 199,
+"t": "Lucky Girl"
+},
+{
+"i": 3067708841,
+"r": 8454,
+"s": 201,
+"t": "Dear Life"
+},
+{
+"i": 3067708851,
+"r": 30236,
+"s": 227,
+"t": "Boots on the Moon"
+},
+{
+"i": 3067708861,
+"r": 8866,
+"s": 201,
+"t": "What If I Did?"
+},
+{
+"i": 3067708871,
+"r": 10673,
+"s": 191,
+"t": "The Roads"
+},
+{
+"i": 3067708881,
+"r": 22466,
+"s": 190,
+"t": "8th Day"
+},
+{
+"i": 3067708891,
+"r": 640,
+"s": 190,
+"t": "Second Fiddle"
+},
+{
+"i": 3067708901,
+"r": 1928,
+"s": 1,
+"t": "Looking at Houses"
+},
+{
+"i": 3067708911,
+"r": 21865,
+"s": 163,
+"t": "Girl's Girl"
+},
+{
+"i": 3067708921,
+"r": 18666,
+"s": 212,
+"t": "Casual Drinking"
+},
+{
+"i": 3067708931,
+"r": 807,
+"s": 160,
+"t": "Irish Goodbye"
+},
+{
+"i": 3067708941,
+"r": 7885,
+"s": 192,
+"t": "That Girl"
 }
 ],
 "dzc:663724991": [
@@ -774105,6 +776094,134 @@
 "t": "Heart Song"
 }
 ],
+"dzc:676846711": [
+{
+"i": 3117190051,
+"r": 26794,
+"s": 294,
+"t": "Falling In Love With My Girl"
+},
+{
+"i": 3117190061,
+"r": 4855,
+"s": 241,
+"t": "Who Am I"
+},
+{
+"i": 3117190071,
+"r": 25320,
+"s": 254,
+"t": "Leave So Soon"
+},
+{
+"i": 3117190081,
+"r": 25215,
+"s": 284,
+"t": "Sad Tomorrows"
+},
+{
+"i": 3117190091,
+"r": 12405,
+"s": 219,
+"t": "Infatuation"
+},
+{
+"i": 3117190101,
+"r": 55358,
+"s": 191,
+"t": "Yes, I Will"
+},
+{
+"i": 3117190111,
+"r": 25799,
+"s": 252,
+"t": "Jealousy"
+},
+{
+"i": 3117190121,
+"r": 20287,
+"s": 284,
+"t": "Whatever Happened to Our Love"
+},
+{
+"i": 3117190131,
+"r": 21529,
+"s": 273,
+"t": "You’ll Live Forever"
+},
+{
+"i": 3117190141,
+"r": 26794,
+"s": 219,
+"t": "Endless Days"
+},
+{
+"i": 3117190151,
+"r": 21305,
+"s": 207,
+"t": "Take Me Back to Rainbows"
+},
+{
+"i": 3117190161,
+"r": 18428,
+"s": 266,
+"t": "Lost and Alone"
+},
+{
+"i": 3117190171,
+"r": 11629,
+"s": 253,
+"t": "Don’t Leave Me Here"
+},
+{
+"i": 3117190181,
+"r": 18431,
+"s": 293,
+"t": "Holy Water"
+},
+{
+"i": 3117190191,
+"r": 24981,
+"s": 275,
+"t": "Rock and a Heartbeat"
+},
+{
+"i": 3117190201,
+"r": 10136,
+"s": 224,
+"t": "I Could Never Leave Her"
+},
+{
+"i": 3117190211,
+"r": 25795,
+"s": 167,
+"t": "Debbie"
+},
+{
+"i": 3117190221,
+"r": 6901,
+"s": 145,
+"t": "Sonnet 18"
+},
+{
+"i": 3117190231,
+"r": 21532,
+"s": 301,
+"t": "I Get a Feeling"
+},
+{
+"i": 3117190241,
+"r": 7282,
+"s": 242,
+"t": "If I Fail"
+},
+{
+"i": 3117190251,
+"r": 1460,
+"s": 206,
+"t": "Take Me Back to Rainbows"
+}
+],
 "dzc:676941141": [
 {
 "i": 3117489841,
@@ -781533,6 +783650,188 @@
 "r": 173608,
 "s": 302,
 "t": "Love Lives Here"
+}
+],
+"dzc:680585701": [
+{
+"i": 3130630891,
+"r": 40026,
+"s": 91,
+"t": "Intro"
+},
+{
+"i": 3130630901,
+"r": 102025,
+"s": 246,
+"t": "Five Colours in Her Hair"
+},
+{
+"i": 3130630911,
+"r": 87953,
+"s": 239,
+"t": "That Girl"
+},
+{
+"i": 3130630921,
+"r": 114459,
+"s": 157,
+"t": "Surfer Babe"
+},
+{
+"i": 3130630931,
+"r": 79104,
+"s": 205,
+"t": "Broccoli"
+},
+{
+"i": 3130630941,
+"r": 108425,
+"s": 200,
+"t": "I Wanna Hold You"
+},
+{
+"i": 3130630951,
+"r": 102516,
+"s": 211,
+"t": "I'll Be OK"
+},
+{
+"i": 3130630961,
+"r": 93944,
+"s": 236,
+"t": "Ultraviolet"
+},
+{
+"i": 3130630971,
+"r": 101958,
+"s": 206,
+"t": "I've Got You"
+},
+{
+"i": 3130630981,
+"r": 100403,
+"s": 255,
+"t": "Star Girl"
+},
+{
+"i": 3130630991,
+"r": 91238,
+"s": 408,
+"t": "Transylvania"
+},
+{
+"i": 3130631001,
+"r": 87975,
+"s": 278,
+"t": "Sorry's Not Good Enough"
+},
+{
+"i": 3130631011,
+"r": 74051,
+"s": 317,
+"t": "Bubblewrap"
+},
+{
+"i": 3130631021,
+"r": 112151,
+"s": 261,
+"t": "Lies"
+},
+{
+"i": 3130631031,
+"r": 106697,
+"s": 212,
+"t": "One for the Radio"
+},
+{
+"i": 3130631041,
+"r": 119695,
+"s": 280,
+"t": "Falling in Love"
+},
+{
+"i": 3130631051,
+"r": 70137,
+"s": 204,
+"t": "Party Girl"
+},
+{
+"i": 3130631061,
+"r": 92790,
+"s": 255,
+"t": "iF U C Kate"
+},
+{
+"i": 3130631071,
+"r": 131771,
+"s": 304,
+"t": "Shine a Light"
+},
+{
+"i": 3130631081,
+"r": 108899,
+"s": 260,
+"t": "Love Is Easy"
+},
+{
+"i": 3130631091,
+"r": 87937,
+"s": 197,
+"t": "Happiness"
+},
+{
+"i": 3130631101,
+"r": 124900,
+"s": 375,
+"t": "Red"
+},
+{
+"i": 3130631111,
+"r": 82162,
+"s": 547,
+"t": "Acoustic Medley"
+},
+{
+"i": 3130631121,
+"r": 54602,
+"s": 242,
+"t": "Room on the 3rd Floor"
+},
+{
+"i": 3130631131,
+"r": 65349,
+"s": 201,
+"t": "Obviously"
+},
+{
+"i": 3130631141,
+"r": 109992,
+"s": 407,
+"t": "Forever's Not Enough"
+},
+{
+"i": 3130631151,
+"r": 78310,
+"s": 247,
+"t": "Honey I'm Home"
+},
+{
+"i": 3130631161,
+"r": 69950,
+"s": 360,
+"t": "Memory Lane"
+},
+{
+"i": 3130631171,
+"r": 67867,
+"s": 335,
+"t": "All About You"
+},
+{
+"i": 3130631181,
+"r": 88908,
+"s": 429,
+"t": "The Heart Never Lies"
 }
 ],
 "dzc:680635451": [
@@ -790083,6 +792382,80 @@
 "t": "The Monster Hero"
 }
 ],
+"dzc:683689001": [
+{
+"i": 3141907071,
+"r": 21001,
+"s": 210,
+"t": "Cheap Tequila"
+},
+{
+"i": 3141907081,
+"r": 66891,
+"s": 204,
+"t": "Quitter"
+},
+{
+"i": 3141907091,
+"r": 38546,
+"s": 173,
+"t": "Talk Dirty"
+},
+{
+"i": 3141907101,
+"r": 8873,
+"s": 194,
+"t": "Great Escape"
+},
+{
+"i": 3141907111,
+"r": 2941,
+"s": 261,
+"t": "Chiquita"
+},
+{
+"i": 3141907121,
+"r": 25439,
+"s": 243,
+"t": "Good Day"
+},
+{
+"i": 3141907131,
+"r": 9565,
+"s": 231,
+"t": "Pineapple Sunshine"
+},
+{
+"i": 3141907141,
+"r": 25283,
+"s": 240,
+"t": "Letcha Down"
+},
+{
+"i": 3141907151,
+"r": 30252,
+"s": 237,
+"t": "Over and Over"
+},
+{
+"i": 3141907161,
+"r": 1315,
+"s": 246,
+"t": "Land of the Lost"
+},
+{
+"i": 3141907171,
+"r": 25061,
+"s": 184,
+"t": "We Never Change"
+},
+{
+"i": 3141907181,
+"r": 26285,
+"s": 210,
+"t": "You"
+}
+],
 "dzc:683696471": [
 {
 "i": 3141932341,
@@ -790267,6 +792640,74 @@
 "r": 1623,
 "s": 181,
 "t": "We're All Gonna Live"
+}
+],
+"dzc:683707531": [
+{
+"i": 3141972291,
+"r": 47655,
+"s": 173,
+"t": "Vertigo"
+},
+{
+"i": 3141972301,
+"r": 90945,
+"s": 168,
+"t": "Sadgirl"
+},
+{
+"i": 3141972311,
+"r": 8149,
+"s": 169,
+"t": "Jelly Tot"
+},
+{
+"i": 3141972321,
+"r": 24642,
+"s": 185,
+"t": "Hello, Anxiety"
+},
+{
+"i": 3141972331,
+"r": 13180,
+"s": 131,
+"t": "I Need a Man"
+},
+{
+"i": 3141972341,
+"r": 54864,
+"s": 195,
+"t": "Liar Liar"
+},
+{
+"i": 3141972351,
+"r": 11625,
+"s": 220,
+"t": "Kingpin"
+},
+{
+"i": 3141972361,
+"r": 59281,
+"s": 189,
+"t": "Future Us"
+},
+{
+"i": 3141972371,
+"r": 18282,
+"s": 172,
+"t": "American Dream"
+},
+{
+"i": 3141972381,
+"r": 26421,
+"s": 190,
+"t": "Jean (Two Ships)"
+},
+{
+"i": 3141972391,
+"r": 237,
+"s": 197,
+"t": "Alright"
 }
 ],
 "dzc:683709451": [
@@ -814531,6 +816972,68 @@
 "t": "Prayer for Peace. Ps. 122 (Kyrie Eleison)"
 }
 ],
+"dzc:694079261": [
+{
+"i": 3174005021,
+"r": 125303,
+"s": 204,
+"t": "oasis"
+},
+{
+"i": 3174005031,
+"r": 38828,
+"s": 227,
+"t": "Anna"
+},
+{
+"i": 3174005041,
+"r": 108798,
+"s": 162,
+"t": "FTV"
+},
+{
+"i": 3174005051,
+"r": 41648,
+"s": 273,
+"t": "gloria"
+},
+{
+"i": 3174005061,
+"r": 32925,
+"s": 170,
+"t": "mama"
+},
+{
+"i": 3174005071,
+"r": 40721,
+"s": 221,
+"t": "beautiful ppl"
+},
+{
+"i": 3174005081,
+"r": 41725,
+"s": 201,
+"t": "desire"
+},
+{
+"i": 3174005091,
+"r": 15787,
+"s": 145,
+"t": "moonlight"
+},
+{
+"i": 3174005101,
+"r": 10175,
+"s": 245,
+"t": "Hh 2"
+},
+{
+"i": 3174005111,
+"r": 10175,
+"s": 177,
+"t": "maverick"
+}
+],
 "dzc:694089051": [
 {
 "i": 3174024771,
@@ -822909,6 +825412,68 @@
 "r": 25115,
 "s": 401,
 "t": "Reap the Cosmos"
+}
+],
+"dzc:696154341": [
+{
+"i": 3180681341,
+"r": 7808,
+"s": 33,
+"t": "Pressure On a Pink Line"
+},
+{
+"i": 3180681351,
+"r": 11928,
+"s": 137,
+"t": "Steps Taken"
+},
+{
+"i": 3180681361,
+"r": 1318,
+"s": 251,
+"t": "Some Nights"
+},
+{
+"i": 3180681371,
+"r": 6115,
+"s": 208,
+"t": "Say Enough"
+},
+{
+"i": 3180681381,
+"r": 6922,
+"s": 203,
+"t": "After Later"
+},
+{
+"i": 3180681391,
+"r": 391,
+"s": 144,
+"t": "Evidence"
+},
+{
+"i": 3180681401,
+"r": 26642,
+"s": 186,
+"t": "Lemonade"
+},
+{
+"i": 3180681411,
+"r": 23631,
+"s": 248,
+"t": "Early August Rain"
+},
+{
+"i": 3180681421,
+"r": 17027,
+"s": 193,
+"t": "October Is Monochrome"
+},
+{
+"i": 3180681431,
+"r": 7801,
+"s": 334,
+"t": "Acquiescence"
 }
 ],
 "dzc:696154481": [
@@ -834437,6 +837002,68 @@
 "t": "Kizeesh"
 }
 ],
+"dzc:699487251": [
+{
+"i": 3191567441,
+"r": 97836,
+"s": 272,
+"t": "Floating"
+},
+{
+"i": 3191567451,
+"r": 31385,
+"s": 236,
+"t": "Mar"
+},
+{
+"i": 3191567461,
+"r": 6849,
+"s": 233,
+"t": "Chao Sirena"
+},
+{
+"i": 3191567471,
+"r": 13161,
+"s": 156,
+"t": "Pink Lake"
+},
+{
+"i": 3191567481,
+"r": 31189,
+"s": 183,
+"t": "Garza Azul"
+},
+{
+"i": 3191567491,
+"r": 36601,
+"s": 208,
+"t": "Mantarraya"
+},
+{
+"i": 3191567501,
+"r": 36612,
+"s": 198,
+"t": "Current"
+},
+{
+"i": 3191567511,
+"r": 26569,
+"s": 155,
+"t": "Hallucinations"
+},
+{
+"i": 3191567521,
+"r": 221,
+"s": 249,
+"t": "Iguana"
+},
+{
+"i": 3191567531,
+"r": 221,
+"s": 253,
+"t": "Let Go"
+}
+],
 "dzc:699504911": [
 {
 "i": 3191611491,
@@ -836131,6 +838758,68 @@
 "r": 967,
 "s": 310,
 "t": "Worry No More"
+}
+],
+"dzc:700162321": [
+{
+"i": 3193421911,
+"r": 100000,
+"s": 127,
+"t": "A Message In A Bottle"
+},
+{
+"i": 3193421921,
+"r": 100000,
+"s": 219,
+"t": "Daydreaming In The Dark"
+},
+{
+"i": 3193421931,
+"r": 100000,
+"s": 198,
+"t": "When I Remember You"
+},
+{
+"i": 3193421941,
+"r": 100000,
+"s": 268,
+"t": "Sea (Forget The River)"
+},
+{
+"i": 3193421951,
+"r": 100000,
+"s": 244,
+"t": "Letters"
+},
+{
+"i": 3193421961,
+"r": 22154,
+"s": 237,
+"t": "I Can't Die (Without You)"
+},
+{
+"i": 3193421971,
+"r": 100000,
+"s": 91,
+"t": "it's 10:47pm and i'm thinking of you"
+},
+{
+"i": 3193421981,
+"r": 100000,
+"s": 126,
+"t": "Heal Holding Hands"
+},
+{
+"i": 3193421991,
+"r": 100000,
+"s": 192,
+"t": "Can't Break Me Down"
+},
+{
+"i": 3193422001,
+"r": 100000,
+"s": 246,
+"t": "Monsters"
 }
 ],
 "dzc:700228191": [
@@ -862667,6 +865356,74 @@
 "t": "Au Revoir"
 }
 ],
+"dzc:706074201": [
+{
+"i": 3211990661,
+"r": 7871,
+"s": 139,
+"t": "Love Is A Distraction"
+},
+{
+"i": 3211990671,
+"r": 33454,
+"s": 215,
+"t": "Unstoppable"
+},
+{
+"i": 3211990681,
+"r": 18250,
+"s": 270,
+"t": "Save"
+},
+{
+"i": 3211990691,
+"r": 63560,
+"s": 168,
+"t": "Going Going Gone"
+},
+{
+"i": 3211990701,
+"r": 25256,
+"s": 60,
+"t": "Death Of A Hypocrite"
+},
+{
+"i": 3211990711,
+"r": 20169,
+"s": 192,
+"t": "Heartbreak (In A Really Good Way)"
+},
+{
+"i": 3211990721,
+"r": 2217,
+"s": 133,
+"t": "Caught In Your Web"
+},
+{
+"i": 3211990731,
+"r": 10040,
+"s": 201,
+"t": "Swingin Party"
+},
+{
+"i": 3211990741,
+"r": 26974,
+"s": 300,
+"t": "Ride"
+},
+{
+"i": 3211990751,
+"r": 18016,
+"s": 242,
+"t": "Maggot Brain"
+},
+{
+"i": 3211990761,
+"r": 10149,
+"s": 267,
+"t": "Common Stranger"
+}
+],
 "dzc:706086631": [
 {
 "i": 3212017661,
@@ -876361,6 +879118,62 @@
 "r": 33137,
 "s": 140,
 "t": "Infinity's Embrace"
+}
+],
+"dzc:709614491": [
+{
+"i": 3223070561,
+"r": 184701,
+"s": 259,
+"t": "If You Were A Song"
+},
+{
+"i": 3223070571,
+"r": 16891,
+"s": 144,
+"t": "Video Games"
+},
+{
+"i": 3223070581,
+"r": 26218,
+"s": 148,
+"t": "worst case scenario (worktape)"
+},
+{
+"i": 3223070591,
+"r": 41860,
+"s": 177,
+"t": "I Hate Springsteen"
+},
+{
+"i": 3223070601,
+"r": 27866,
+"s": 129,
+"t": "Little Bit of You"
+},
+{
+"i": 3223070611,
+"r": 22349,
+"s": 229,
+"t": "this little lighter of mine (joy version)"
+},
+{
+"i": 3223070621,
+"r": 8930,
+"s": 175,
+"t": "cry that it happened"
+},
+{
+"i": 3223070631,
+"r": 29128,
+"s": 152,
+"t": "i kissed my friend last night"
+},
+{
+"i": 3223070641,
+"r": 300302,
+"s": 205,
+"t": "Greener"
 }
 ],
 "dzc:709622201": [
@@ -909891,6 +912704,62 @@
 "t": "High Road"
 }
 ],
+"dzc:717981111": [
+{
+"i": 3248456931,
+"r": 32615,
+"s": 328,
+"t": "Mission Creep"
+},
+{
+"i": 3248456941,
+"r": 197542,
+"s": 316,
+"t": "Lonely Town"
+},
+{
+"i": 3248456951,
+"r": 17736,
+"s": 418,
+"t": "High Teens"
+},
+{
+"i": 3248456961,
+"r": 55233,
+"s": 296,
+"t": "A Porsche Shaped Hole"
+},
+{
+"i": 3248456971,
+"r": 55246,
+"s": 291,
+"t": "Swiss Air"
+},
+{
+"i": 3248456981,
+"r": 7910,
+"s": 249,
+"t": "I Don’t Know How To Sing"
+},
+{
+"i": 3248456991,
+"r": 74619,
+"s": 227,
+"t": "Messengers"
+},
+{
+"i": 3248457001,
+"r": 76158,
+"s": 371,
+"t": "1988"
+},
+{
+"i": 3248457011,
+"r": 62657,
+"s": 305,
+"t": "Motor Boats"
+}
+],
 "dzc:717988141": [
 {
 "i": 3248477171,
@@ -914169,6 +917038,98 @@
 "t": "The Blind Banister: II. Ringing Weights - Coda. Teneramente"
 }
 ],
+"dzc:718743961": [
+{
+"i": 3251092381,
+"r": 45701,
+"s": 252,
+"t": "Let It Begin"
+},
+{
+"i": 3251092391,
+"r": 11511,
+"s": 242,
+"t": "My Hope Is Jesus"
+},
+{
+"i": 3251092401,
+"r": 32650,
+"s": 257,
+"t": "I've Just Seen Too Much"
+},
+{
+"i": 3251092411,
+"r": 56949,
+"s": 223,
+"t": "Stranger No More"
+},
+{
+"i": 3251092421,
+"r": 37259,
+"s": 211,
+"t": "Heaven Changes Everything"
+},
+{
+"i": 3251092431,
+"r": 24915,
+"s": 231,
+"t": "Louder Than The Lies"
+},
+{
+"i": 3251092441,
+"r": 17388,
+"s": 244,
+"t": "Constantly"
+},
+{
+"i": 3251092451,
+"r": 37192,
+"s": 181,
+"t": "Lions And Eagles"
+},
+{
+"i": 3251092461,
+"r": 39599,
+"s": 287,
+"t": "Have Your Way"
+},
+{
+"i": 3251092471,
+"r": 24106,
+"s": 255,
+"t": "Free"
+},
+{
+"i": 3251092481,
+"r": 39403,
+"s": 207,
+"t": "God Is In This Story"
+},
+{
+"i": 3251092491,
+"r": 47430,
+"s": 181,
+"t": "Good Grief"
+},
+{
+"i": 3251092501,
+"r": 21212,
+"s": 278,
+"t": "Jaybird"
+},
+{
+"i": 3251092511,
+"r": 88397,
+"s": 192,
+"t": "This Is Not The End"
+},
+{
+"i": 3251092521,
+"r": 64519,
+"s": 252,
+"t": "Let It Begin"
+}
+],
 "dzc:718755851": [
 {
 "i": 3251125981,
@@ -917881,6 +920842,62 @@
 "r": 6950,
 "s": 222,
 "t": "Concert Suite for piano from the ballet The Sleeping Beauty: XI. Finale"
+}
+],
+"dzc:719738591": [
+{
+"i": 3254318171,
+"r": 17837,
+"s": 185,
+"t": "The Worst People Win"
+},
+{
+"i": 3254318181,
+"r": 8214,
+"s": 203,
+"t": "Questions for the Gods of Human Behavior"
+},
+{
+"i": 3254318191,
+"r": 25904,
+"s": 202,
+"t": "Yellow"
+},
+{
+"i": 3254318201,
+"r": 24668,
+"s": 279,
+"t": "One-Step Close-Up"
+},
+{
+"i": 3254318211,
+"r": 1806,
+"s": 138,
+"t": "Birthdays & Bullshit"
+},
+{
+"i": 3254318221,
+"r": 17296,
+"s": 226,
+"t": "It All Belonged to Me"
+},
+{
+"i": 3254318231,
+"r": 13473,
+"s": 156,
+"t": "Losing My Courage"
+},
+{
+"i": 3254318241,
+"r": 30071,
+"s": 252,
+"t": "Firstborn"
+},
+{
+"i": 3254318251,
+"r": 100000,
+"s": 35,
+"t": "A List"
 }
 ],
 "dzc:719741521": [
@@ -921685,6 +924702,86 @@
 "r": 66326,
 "s": 231,
 "t": "Humblest Pleasures"
+}
+],
+"dzc:720431431": [
+{
+"i": 3256790571,
+"r": 41293,
+"s": 199,
+"t": "Lost"
+},
+{
+"i": 3256790581,
+"r": 38171,
+"s": 188,
+"t": "Chanel"
+},
+{
+"i": 3256790591,
+"r": 16639,
+"s": 176,
+"t": "Pink + White"
+},
+{
+"i": 3256790601,
+"r": 15940,
+"s": 200,
+"t": "Pyramids"
+},
+{
+"i": 3256790611,
+"r": 52232,
+"s": 196,
+"t": "Swim Good"
+},
+{
+"i": 3256790621,
+"r": 13440,
+"s": 197,
+"t": "Nights"
+},
+{
+"i": 3256790631,
+"r": 42078,
+"s": 199,
+"t": "Ivy"
+},
+{
+"i": 3256790641,
+"r": 20749,
+"s": 219,
+"t": "Super Rich Kids"
+},
+{
+"i": 3256790651,
+"r": 25976,
+"s": 205,
+"t": "Self Control"
+},
+{
+"i": 3256790661,
+"r": 26435,
+"s": 161,
+"t": "Godspeed"
+},
+{
+"i": 3256790671,
+"r": 53001,
+"s": 189,
+"t": "Thinkin Bout You"
+},
+{
+"i": 3256790681,
+"r": 18715,
+"s": 190,
+"t": "Novacane"
+},
+{
+"i": 3256790691,
+"r": 25645,
+"s": 230,
+"t": "White Ferrari"
 }
 ],
 "dzc:720433301": [
@@ -941713,6 +944810,74 @@
 "t": "THE HARMONY MACHINE"
 }
 ],
+"dzc:725434581": [
+{
+"i": 3272603991,
+"r": 17985,
+"s": 197,
+"t": "King & Queen"
+},
+{
+"i": 3272604001,
+"r": 3428,
+"s": 170,
+"t": "The Light"
+},
+{
+"i": 3272604011,
+"r": 6876,
+"s": 209,
+"t": "Searchlight"
+},
+{
+"i": 3272604021,
+"r": 3427,
+"s": 162,
+"t": "Hometown"
+},
+{
+"i": 3272604031,
+"r": 15987,
+"s": 240,
+"t": "Seventeen"
+},
+{
+"i": 3272604041,
+"r": 7785,
+"s": 188,
+"t": "Small Dreams"
+},
+{
+"i": 3272604051,
+"r": 7836,
+"s": 213,
+"t": "The Answer"
+},
+{
+"i": 3272604061,
+"r": 3099,
+"s": 182,
+"t": "Stay Home"
+},
+{
+"i": 3272604071,
+"r": 6099,
+"s": 247,
+"t": "Stardust"
+},
+{
+"i": 3272604081,
+"r": 16383,
+"s": 267,
+"t": "Breakwall"
+},
+{
+"i": 3272604091,
+"r": 3086,
+"s": 274,
+"t": "Afterglow"
+}
+],
 "dzc:725442011": [
 {
 "i": 3272624131,
@@ -944499,6 +947664,92 @@
 "r": 3837,
 "s": 265,
 "t": "No Moment"
+}
+],
+"dzc:725891721": [
+{
+"i": 3274028181,
+"r": 377031,
+"s": 234,
+"t": "Mycelium Eyes"
+},
+{
+"i": 3274028191,
+"r": 419612,
+"s": 212,
+"t": "What You Sow"
+},
+{
+"i": 3274028201,
+"r": 278083,
+"s": 208,
+"t": "Skinny Loser"
+},
+{
+"i": 3274028211,
+"r": 229197,
+"s": 189,
+"t": "Stay Still"
+},
+{
+"i": 3274028221,
+"r": 229271,
+"s": 139,
+"t": "Like Love"
+},
+{
+"i": 3274028231,
+"r": 251905,
+"s": 208,
+"t": "In Sunder"
+},
+{
+"i": 3274028241,
+"r": 156958,
+"s": 212,
+"t": "Clip thru U"
+},
+{
+"i": 3274028251,
+"r": 319948,
+"s": 136,
+"t": "Mascara"
+},
+{
+"i": 3274028261,
+"r": 156959,
+"s": 185,
+"t": "Make Me Forget"
+},
+{
+"i": 3274028271,
+"r": 253494,
+"s": 187,
+"t": "Fingernails"
+},
+{
+"i": 3274028281,
+"r": 196366,
+"s": 166,
+"t": "This Void Can Be Satiated"
+},
+{
+"i": 3274028291,
+"r": 174917,
+"s": 190,
+"t": "Fill this empty mall with water and ivy"
+},
+{
+"i": 3274028301,
+"r": 142199,
+"s": 151,
+"t": "See Myself"
+},
+{
+"i": 3274028311,
+"r": 204358,
+"s": 167,
+"t": "When I Can't Make You Mine"
 }
 ],
 "dzc:725892071": [
@@ -948087,6 +951338,86 @@
 "r": 21608,
 "s": 627,
 "t": "Symphony No. 6 in B Minor, Op. 74, 'Pathetique': IV. Adagio lamentoso"
+}
+],
+"dzc:727093361": [
+{
+"i": 3277598051,
+"r": 161514,
+"s": 214,
+"t": "Walk With Me"
+},
+{
+"i": 3277598061,
+"r": 61629,
+"s": 192,
+"t": "Deeper Still"
+},
+{
+"i": 3277598071,
+"r": 106527,
+"s": 251,
+"t": "Yet To Come"
+},
+{
+"i": 3277598081,
+"r": 104596,
+"s": 194,
+"t": "If It Was Up To Me"
+},
+{
+"i": 3277598091,
+"r": 62768,
+"s": 234,
+"t": "Turn"
+},
+{
+"i": 3277598101,
+"r": 62425,
+"s": 197,
+"t": "Don't Let Me Forget"
+},
+{
+"i": 3277598111,
+"r": 69821,
+"s": 231,
+"t": "If I Got Jesus"
+},
+{
+"i": 3277598121,
+"r": 48708,
+"s": 181,
+"t": "Since Jesus"
+},
+{
+"i": 3277598131,
+"r": 127274,
+"s": 193,
+"t": "Walk Through Fire"
+},
+{
+"i": 3277598141,
+"r": 37805,
+"s": 233,
+"t": "Black Sheep"
+},
+{
+"i": 3277598151,
+"r": 68485,
+"s": 223,
+"t": "See What I Mean"
+},
+{
+"i": 3277598161,
+"r": 77816,
+"s": 197,
+"t": "Higher"
+},
+{
+"i": 3277598171,
+"r": 77298,
+"s": 234,
+"t": "I'll Sing For You"
 }
 ],
 "dzc:727103701": [
@@ -965747,6 +969078,86 @@
 "t": "Love Is Overrated"
 }
 ],
+"dzc:732141821": [
+{
+"i": 3292786491,
+"r": 15431,
+"s": 122,
+"t": "To Fail"
+},
+{
+"i": 3292786501,
+"r": 21695,
+"s": 103,
+"t": "You Can't Get It Back"
+},
+{
+"i": 3292786511,
+"r": 24984,
+"s": 96,
+"t": "You'll Figure It Out"
+},
+{
+"i": 3292786521,
+"r": 24981,
+"s": 136,
+"t": "Coaxed A Storm"
+},
+{
+"i": 3292786531,
+"r": 21294,
+"s": 95,
+"t": "That's What You Say"
+},
+{
+"i": 3292786541,
+"r": 32439,
+"s": 90,
+"t": "What's Done Is Done"
+},
+{
+"i": 3292786551,
+"r": 5001,
+"s": 93,
+"t": "On And On"
+},
+{
+"i": 3292786561,
+"r": 10223,
+"s": 91,
+"t": "What's Lost"
+},
+{
+"i": 3292786571,
+"r": 18781,
+"s": 100,
+"t": "What You Do"
+},
+{
+"i": 3292786581,
+"r": 1314,
+"s": 83,
+"t": "One Art"
+},
+{
+"i": 3292786591,
+"r": 22047,
+"s": 116,
+"t": "Satisfied"
+},
+{
+"i": 3292786601,
+"r": 2474,
+"s": 108,
+"t": "How Long Can It Last"
+},
+{
+"i": 3292786611,
+"r": 18781,
+"s": 71,
+"t": "Wrong Direction"
+}
+],
 "dzc:732141851": [
 {
 "i": 3292786731,
@@ -967055,6 +970466,80 @@
 "r": 36409,
 "s": 327,
 "t": "Safira"
+}
+],
+"dzc:732375551": [
+{
+"i": 3293445271,
+"r": 18566,
+"s": 217,
+"t": "Soul Bender"
+},
+{
+"i": 3293445281,
+"r": 18442,
+"s": 173,
+"t": "Flowers For Cynthia"
+},
+{
+"i": 3293445291,
+"r": 2488,
+"s": 195,
+"t": "Spinning The Wheel"
+},
+{
+"i": 3293445301,
+"r": 11482,
+"s": 222,
+"t": "Promise (Of The Real)"
+},
+{
+"i": 3293445311,
+"r": 1999,
+"s": 160,
+"t": "Conquer And Divide"
+},
+{
+"i": 3293445321,
+"r": 22453,
+"s": 176,
+"t": "Fragmented"
+},
+{
+"i": 3293445331,
+"r": 26282,
+"s": 202,
+"t": "Column Of Air"
+},
+{
+"i": 3293445341,
+"r": 22451,
+"s": 162,
+"t": "Gene Clark (Broken Wing)"
+},
+{
+"i": 3293445351,
+"r": 1999,
+"s": 175,
+"t": "Someone In Love"
+},
+{
+"i": 3293445361,
+"r": 26313,
+"s": 219,
+"t": "If You Were Here"
+},
+{
+"i": 3293445371,
+"r": 21986,
+"s": 198,
+"t": "Wake Up Time"
+},
+{
+"i": 3293445381,
+"r": 25155,
+"s": 250,
+"t": "Love Comes In Different Ways"
 }
 ],
 "dzc:732394781": [
@@ -972157,6 +975642,104 @@
 "r": 27185,
 "s": 341,
 "t": "The Ascent"
+}
+],
+"dzc:733498371": [
+{
+"i": 3296668341,
+"r": 153922,
+"s": 44,
+"t": "I Said I Love You First"
+},
+{
+"i": 3296668351,
+"r": 170191,
+"s": 189,
+"t": "Younger And Hotter Than Me"
+},
+{
+"i": 3296668361,
+"r": 162146,
+"s": 127,
+"t": "Call Me When You Break Up"
+},
+{
+"i": 3296668371,
+"r": 187851,
+"s": 201,
+"t": "Ojos Tristes"
+},
+{
+"i": 3296668381,
+"r": 164075,
+"s": 207,
+"t": "Don’t Wanna Cry"
+},
+{
+"i": 3296668391,
+"r": 216269,
+"s": 168,
+"t": "Sunset Blvd"
+},
+{
+"i": 3296668401,
+"r": 208685,
+"s": 184,
+"t": "Cowboy"
+},
+{
+"i": 3296668411,
+"r": 188669,
+"s": 162,
+"t": "Bluest Flame"
+},
+{
+"i": 3296668421,
+"r": 187334,
+"s": 161,
+"t": "How Does It Feel To Be Forgotten"
+},
+{
+"i": 3296668431,
+"r": 149694,
+"s": 37,
+"t": "Do You Wanna Be Perfect"
+},
+{
+"i": 3296668441,
+"r": 170975,
+"s": 179,
+"t": "You Said You Were Sorry"
+},
+{
+"i": 3296668451,
+"r": 158888,
+"s": 157,
+"t": "I Can’t Get Enough"
+},
+{
+"i": 3296668461,
+"r": 169128,
+"s": 154,
+"t": "Don’t Take It Personally"
+},
+{
+"i": 3296668471,
+"r": 220251,
+"s": 110,
+"t": "Scared Of Loving You"
+},
+{
+"i": 3296668481,
+"r": 267738,
+"s": 168,
+"t": "Call Me When You Break Up"
+},
+{
+"i": 3296668491,
+"r": 376269,
+"s": 207,
+"t": "Stained"
 }
 ],
 "dzc:733510301": [
@@ -984639,6 +988222,86 @@
 "t": "Crépuscule et Fantasmi (Automelodi extended mix)"
 }
 ],
+"dzc:736513091": [
+{
+"i": 3305135971,
+"r": 11656,
+"s": 49,
+"t": "Introduction"
+},
+{
+"i": 3305135981,
+"r": 50680,
+"s": 195,
+"t": "An Invitation"
+},
+{
+"i": 3305135991,
+"r": 32036,
+"s": 184,
+"t": "Abattoir"
+},
+{
+"i": 3305136001,
+"r": 55804,
+"s": 178,
+"t": "We're the Flora"
+},
+{
+"i": 3305136011,
+"r": 18628,
+"s": 195,
+"t": "Proof of Life"
+},
+{
+"i": 3305136021,
+"r": 26342,
+"s": 167,
+"t": "Compass/Needle"
+},
+{
+"i": 3305136031,
+"r": 25090,
+"s": 88,
+"t": "Souvenir"
+},
+{
+"i": 3305136041,
+"r": 21716,
+"s": 148,
+"t": "Saint"
+},
+{
+"i": 3305136051,
+"r": 46872,
+"s": 190,
+"t": "In the Glass Room"
+},
+{
+"i": 3305136061,
+"r": 25668,
+"s": 128,
+"t": "One of Me"
+},
+{
+"i": 3305136071,
+"r": 43144,
+"s": 192,
+"t": "Two of Me"
+},
+{
+"i": 3305136081,
+"r": 26447,
+"s": 198,
+"t": "Old Seed/New Grain"
+},
+{
+"i": 3305136091,
+"r": 32033,
+"s": 196,
+"t": "Wayfinding"
+}
+],
 "dzc:736539331": [
 {
 "i": 3305195491,
@@ -992413,6 +996076,68 @@
 "r": 22241,
 "s": 235,
 "t": "Yet Again"
+}
+],
+"dzc:738436151": [
+{
+"i": 3312163151,
+"r": 22000,
+"s": 315,
+"t": "Choking On Vomit"
+},
+{
+"i": 3312163161,
+"r": 35794,
+"s": 214,
+"t": "I'm Gonna Start A Cult"
+},
+{
+"i": 3312163171,
+"r": 2756,
+"s": 263,
+"t": "The Best Fucking Plan"
+},
+{
+"i": 3312163181,
+"r": 22302,
+"s": 225,
+"t": "...Can't Be Wrong (feat. Jordan Popky)"
+},
+{
+"i": 3312163191,
+"r": 100000,
+"s": 156,
+"t": "My Man (feat. Kiirstin Marilyn & Trophy Wife)"
+},
+{
+"i": 3312163201,
+"r": 100000,
+"s": 215,
+"t": "Burn It Down"
+},
+{
+"i": 3312163211,
+"r": 100000,
+"s": 236,
+"t": "Gram (feat. Giselle Bellas)"
+},
+{
+"i": 3312163221,
+"r": 100000,
+"s": 212,
+"t": "Love You Til You Cry"
+},
+{
+"i": 3312163231,
+"r": 100000,
+"s": 373,
+"t": "Les Lius"
+},
+{
+"i": 3312163241,
+"r": 100000,
+"s": 262,
+"t": "And I'll Die"
 }
 ],
 "dzc:738528381": [
@@ -1004051,6 +1007776,74 @@
 "t": "Another Day In Hell"
 }
 ],
+"dzc:741298021": [
+{
+"i": 3321533331,
+"r": 848,
+"s": 129,
+"t": "Song of the Weak"
+},
+{
+"i": 3321533341,
+"r": 7933,
+"s": 254,
+"t": "Surf's Up"
+},
+{
+"i": 3321533351,
+"r": 2227,
+"s": 203,
+"t": "You Never Do Shit"
+},
+{
+"i": 3321533361,
+"r": 8984,
+"s": 33,
+"t": "My Heart Will Go On"
+},
+{
+"i": 3321533371,
+"r": 10190,
+"s": 267,
+"t": "Jack Dawson"
+},
+{
+"i": 3321533381,
+"r": 3317,
+"s": 222,
+"t": "Bad For You"
+},
+{
+"i": 3321533391,
+"r": 8901,
+"s": 178,
+"t": "Chuckin' and Wingin' it"
+},
+{
+"i": 3321533401,
+"r": 3071,
+"s": 122,
+"t": "Love Visions"
+},
+{
+"i": 3321533411,
+"r": 11686,
+"s": 141,
+"t": "Hollywood Carradine"
+},
+{
+"i": 3321533421,
+"r": 1020,
+"s": 213,
+"t": "Mind's Eye"
+},
+{
+"i": 3321533431,
+"r": 9242,
+"s": 231,
+"t": "Bare Bones"
+}
+],
 "dzc:741303211": [
 {
 "i": 3321546671,
@@ -1008607,6 +1012400,62 @@
 "t": "Exit"
 }
 ],
+"dzc:742444641": [
+{
+"i": 3324689291,
+"r": 22155,
+"s": 209,
+"t": "Long Gone"
+},
+{
+"i": 3324689301,
+"r": 2766,
+"s": 169,
+"t": "Damage"
+},
+{
+"i": 3324689311,
+"r": 2382,
+"s": 223,
+"t": "Dangerous Game"
+},
+{
+"i": 3324689321,
+"r": 10243,
+"s": 236,
+"t": "Drunk and Alone"
+},
+{
+"i": 3324689331,
+"r": 21254,
+"s": 202,
+"t": "Satisfied"
+},
+{
+"i": 3324689341,
+"r": 21611,
+"s": 226,
+"t": "Please and Thank You"
+},
+{
+"i": 3324689351,
+"r": 21574,
+"s": 176,
+"t": "Every Dog Has His Day"
+},
+{
+"i": 3324689361,
+"r": 22064,
+"s": 265,
+"t": "Give It to Me Straight"
+},
+{
+"i": 3324689371,
+"r": 26751,
+"s": 410,
+"t": "Missin' You"
+}
+],
 "dzc:742446801": [
 {
 "i": 3324695231,
@@ -1010367,6 +1014216,50 @@
 "r": 785,
 "s": 131,
 "t": "This Must Be The End."
+}
+],
+"dzc:742839551": [
+{
+"i": 3325866141,
+"r": 14097,
+"s": 297,
+"t": "Cake [100]"
+},
+{
+"i": 3325866151,
+"r": 2079,
+"s": 326,
+"t": "Breeder [99]"
+},
+{
+"i": 3325866161,
+"r": 15801,
+"s": 353,
+"t": "Lung Hours [98]"
+},
+{
+"i": 3325866171,
+"r": 25995,
+"s": 402,
+"t": "Hunt [97]"
+},
+{
+"i": 3325866181,
+"r": 7824,
+"s": 450,
+"t": "Pyramid [96]"
+},
+{
+"i": 3325866191,
+"r": 11636,
+"s": 211,
+"t": "Mother [95]"
+},
+{
+"i": 3325866201,
+"r": 6865,
+"s": 314,
+"t": "Cave Play [94]"
 }
 ],
 "dzc:742839631": [
@@ -1013809,6 +1017702,62 @@
 "r": 40404,
 "s": 231,
 "t": "Tension Is a Passing Note"
+}
+],
+"dzc:743564541": [
+{
+"i": 3328022561,
+"r": 153841,
+"s": 313,
+"t": "Beginning to See the Light"
+},
+{
+"i": 3328022571,
+"r": 117469,
+"s": 421,
+"t": "Mood Indigo"
+},
+{
+"i": 3328022581,
+"r": 104862,
+"s": 238,
+"t": "Honeysuckle Rose"
+},
+{
+"i": 3328022591,
+"r": 71723,
+"s": 340,
+"t": "Here's That Rainy Day"
+},
+{
+"i": 3328022601,
+"r": 76158,
+"s": 364,
+"t": "Love for Sale"
+},
+{
+"i": 3328022611,
+"r": 85763,
+"s": 159,
+"t": "'S Wonderful"
+},
+{
+"i": 3328022621,
+"r": 52861,
+"s": 517,
+"t": "In the Still of the Night"
+},
+{
+"i": 3328022631,
+"r": 113263,
+"s": 273,
+"t": "Caravan"
+},
+{
+"i": 3328022641,
+"r": 87590,
+"s": 190,
+"t": "The More I See You"
 }
 ],
 "dzc:743571981": [
@@ -1018017,6 +1021966,80 @@
 "t": "Angel Like You"
 }
 ],
+"dzc:744165331": [
+{
+"i": 3329771031,
+"r": 44601,
+"s": 92,
+"t": "<?>"
+},
+{
+"i": 3329771041,
+"r": 74491,
+"s": 212,
+"t": "gonna have to trust you"
+},
+{
+"i": 3329771051,
+"r": 166588,
+"s": 165,
+"t": "hell or high water"
+},
+{
+"i": 3329771061,
+"r": 81984,
+"s": 197,
+"t": "i still have you"
+},
+{
+"i": 3329771071,
+"r": 41445,
+"s": 240,
+"t": "your heart"
+},
+{
+"i": 3329771081,
+"r": 38016,
+"s": 174,
+"t": "not by sight"
+},
+{
+"i": 3329771091,
+"r": 53270,
+"s": 174,
+"t": "this far down"
+},
+{
+"i": 3329771101,
+"r": 116290,
+"s": 208,
+"t": "in my blood"
+},
+{
+"i": 3329771111,
+"r": 199837,
+"s": 221,
+"t": "don't wait on me"
+},
+{
+"i": 3329771121,
+"r": 72864,
+"s": 169,
+"t": "signs"
+},
+{
+"i": 3329771131,
+"r": 177890,
+"s": 141,
+"t": "find some peace of mind"
+},
+{
+"i": 3329771141,
+"r": 118135,
+"s": 258,
+"t": "trustfall"
+}
+],
 "dzc:744165361": [
 {
 "i": 3329771171,
@@ -1018637,6 +1022660,178 @@
 "r": 63690,
 "s": 415,
 "t": "Sad Face Baby"
+}
+],
+"dzc:744190611": [
+{
+"i": 3329847001,
+"r": 294672,
+"s": 224,
+"t": "I Don't Know Why (I Just Do)"
+},
+{
+"i": 3329847011,
+"r": 165057,
+"s": 353,
+"t": "The Grease Patrol"
+},
+{
+"i": 3329847021,
+"r": 169089,
+"s": 254,
+"t": "We'll Meet Again"
+},
+{
+"i": 3329847031,
+"r": 123696,
+"s": 272,
+"t": "Blue Minor"
+},
+{
+"i": 3329847041,
+"r": 209824,
+"s": 271,
+"t": "The Best Is Yet To Come"
+},
+{
+"i": 3329847051,
+"r": 140617,
+"s": 293,
+"t": "Bye-Ya"
+},
+{
+"i": 3329847061,
+"r": 154465,
+"s": 263,
+"t": "Stella By Starlight"
+},
+{
+"i": 3329847071,
+"r": 141237,
+"s": 172,
+"t": "Bouncing With Bud"
+},
+{
+"i": 3329847081,
+"r": 111211,
+"s": 283,
+"t": "Ev'ry Time We Say Goodbye"
+}
+],
+"dzc:744190681": [
+{
+"i": 3329847511,
+"r": 92163,
+"s": 625,
+"t": "Abide"
+},
+{
+"i": 3329847521,
+"r": 188258,
+"s": 275,
+"t": "Blood of Jesus"
+},
+{
+"i": 3329847531,
+"r": 150529,
+"s": 394,
+"t": "Blood of Jesus (Spontaneous)"
+},
+{
+"i": 3329847541,
+"r": 139715,
+"s": 394,
+"t": "Lamb of God"
+},
+{
+"i": 3329847551,
+"r": 158426,
+"s": 269,
+"t": "My Reward"
+},
+{
+"i": 3329847561,
+"r": 124694,
+"s": 433,
+"t": "Leadership of the Lord (My Reward)"
+},
+{
+"i": 3329847571,
+"r": 94910,
+"s": 581,
+"t": "Dream"
+},
+{
+"i": 3329847581,
+"r": 114738,
+"s": 332,
+"t": "Consider Him"
+},
+{
+"i": 3329847591,
+"r": 69012,
+"s": 418,
+"t": "Slow Down"
+},
+{
+"i": 3329847601,
+"r": 127782,
+"s": 471,
+"t": "Always and Forever"
+},
+{
+"i": 3329847611,
+"r": 55946,
+"s": 429,
+"t": "At Your Altar"
+},
+{
+"i": 3329847621,
+"r": 99641,
+"s": 389,
+"t": "Hosanna"
+},
+{
+"i": 3329847631,
+"r": 70310,
+"s": 295,
+"t": "Hosanna (Spontaneous)"
+},
+{
+"i": 3329847641,
+"r": 211210,
+"s": 661,
+"t": "Open The Scroll (Only You Are Worthy)"
+},
+{
+"i": 3329847651,
+"r": 23992,
+"s": 387,
+"t": "Where You Stand"
+},
+{
+"i": 3329847661,
+"r": 65695,
+"s": 369,
+"t": "How Holy"
+},
+{
+"i": 3329847671,
+"r": 71434,
+"s": 599,
+"t": "Pure Thing"
+},
+{
+"i": 3329847681,
+"r": 67862,
+"s": 546,
+"t": "The Church"
+},
+{
+"i": 3329847691,
+"r": 19481,
+"s": 225,
+"t": "His Banner Over Me"
 }
 ],
 "dzc:744190701": [
@@ -1029691,6 +1033886,68 @@
 "r": 3067,
 "s": 261,
 "t": "3069 (Page15)"
+}
+],
+"dzc:747342011": [
+{
+"i": 3338865881,
+"r": 6958,
+"s": 194,
+"t": "Econoline"
+},
+{
+"i": 3338865891,
+"r": 26909,
+"s": 122,
+"t": "Naked Self Portrait #2"
+},
+{
+"i": 3338865901,
+"r": 23416,
+"s": 142,
+"t": "Omfg"
+},
+{
+"i": 3338865911,
+"r": 9258,
+"s": 135,
+"t": "Homesick Hour"
+},
+{
+"i": 3338865921,
+"r": 8550,
+"s": 167,
+"t": "My Scratched CD of a Brain"
+},
+{
+"i": 3338865931,
+"r": 825,
+"s": 196,
+"t": "The Way She Said It"
+},
+{
+"i": 3338865941,
+"r": 26908,
+"s": 117,
+"t": "Fireworks on the Moon"
+},
+{
+"i": 3338865951,
+"r": 8862,
+"s": 173,
+"t": "Triplet Daughters"
+},
+{
+"i": 3338865961,
+"r": 6995,
+"s": 227,
+"t": "My Diving Board Game"
+},
+{
+"i": 3338865971,
+"r": 8922,
+"s": 196,
+"t": "101 S"
 }
 ],
 "dzc:747342861": [
@@ -1065493,6 +1069750,56 @@
 "r": 100000,
 "s": 313,
 "t": "Closer (Night Drive Version)"
+}
+],
+"dzc:754949401": [
+{
+"i": 3361589171,
+"r": 32464,
+"s": 226,
+"t": "Long Night"
+},
+{
+"i": 3361589181,
+"r": 47882,
+"s": 142,
+"t": "Namaste Home"
+},
+{
+"i": 3361589191,
+"r": 25103,
+"s": 196,
+"t": "Burn Cruise"
+},
+{
+"i": 3361589201,
+"r": 3087,
+"s": 262,
+"t": "Reverse Upward Spiral"
+},
+{
+"i": 3361589211,
+"r": 24953,
+"s": 165,
+"t": "Unsatisfied"
+},
+{
+"i": 3361589221,
+"r": 47298,
+"s": 260,
+"t": "Ghosts"
+},
+{
+"i": 3361589231,
+"r": 471,
+"s": 176,
+"t": "Night Sweat"
+},
+{
+"i": 3361589241,
+"r": 23375,
+"s": 77,
+"t": "Stoopin'"
 }
 ],
 "dzc:754991261": [
@@ -1103487,6 +1107794,56 @@
 "t": "Garry's Night Out (Bonus Track)"
 }
 ],
+"dzc:765201511": [
+{
+"i": 3392989951,
+"r": 116524,
+"s": 251,
+"t": "Saint Morrissey"
+},
+{
+"i": 3392989961,
+"r": 73123,
+"s": 279,
+"t": "Before the Song Fades Out"
+},
+{
+"i": 3392989971,
+"r": 67136,
+"s": 178,
+"t": "Porter Square"
+},
+{
+"i": 3392989981,
+"r": 68427,
+"s": 265,
+"t": "Wanna Know Why"
+},
+{
+"i": 3392989991,
+"r": 76725,
+"s": 245,
+"t": "Rock Island Line"
+},
+{
+"i": 3392990001,
+"r": 68429,
+"s": 226,
+"t": "WIll You Wait"
+},
+{
+"i": 3392990011,
+"r": 64025,
+"s": 266,
+"t": "Hide"
+},
+{
+"i": 3392990021,
+"r": 61879,
+"s": 171,
+"t": "Don't Stop"
+}
+],
 "dzc:765201541": [
 {
 "i": 3392990101,
@@ -1116789,6 +1121146,122 @@
 "r": 62345,
 "s": 280,
 "t": "HIDDEN CORPSE"
+}
+],
+"dzc:768293101": [
+{
+"i": 3401916561,
+"r": 140581,
+"s": 104,
+"t": "King Carter"
+},
+{
+"i": 3401916571,
+"r": 252317,
+"s": 215,
+"t": "Welcome to Tha Carter"
+},
+{
+"i": 3401916581,
+"r": 234210,
+"s": 201,
+"t": "Bells"
+},
+{
+"i": 3401916591,
+"r": 533895,
+"s": 241,
+"t": "Hip-Hop"
+},
+{
+"i": 3401916601,
+"r": 278880,
+"s": 231,
+"t": "Sharks"
+},
+{
+"i": 3401916611,
+"r": 166725,
+"s": 218,
+"t": "Banned From NO"
+},
+{
+"i": 3401916621,
+"r": 250409,
+"s": 261,
+"t": "The Days"
+},
+{
+"i": 3401916631,
+"r": 190009,
+"s": 211,
+"t": "Cotton Candy"
+},
+{
+"i": 3401916641,
+"r": 193725,
+"s": 170,
+"t": "Flex Up"
+},
+{
+"i": 3401916651,
+"r": 122003,
+"s": 263,
+"t": "Island Holiday"
+},
+{
+"i": 3401916661,
+"r": 185517,
+"s": 250,
+"t": "Loki’s Theme"
+},
+{
+"i": 3401916671,
+"r": 147063,
+"s": 172,
+"t": "If I Played Guitar"
+},
+{
+"i": 3401916681,
+"r": 144484,
+"s": 200,
+"t": "Peanuts 2 N Elephant"
+},
+{
+"i": 3401916691,
+"r": 177696,
+"s": 167,
+"t": "Rari"
+},
+{
+"i": 3401916701,
+"r": 246066,
+"s": 203,
+"t": "Maria"
+},
+{
+"i": 3401916711,
+"r": 202143,
+"s": 279,
+"t": "Bein Myself"
+},
+{
+"i": 3401916721,
+"r": 87904,
+"s": 228,
+"t": "Mula Komin In"
+},
+{
+"i": 3401916731,
+"r": 142874,
+"s": 172,
+"t": "Alone In The Studio With My Gun"
+},
+{
+"i": 3401916741,
+"r": 158848,
+"s": 291,
+"t": "Written History"
 }
 ],
 "dzc:768333291": [
@@ -1189529,6 +1194002,74 @@
 "t": "This Strange Engine (Live)"
 }
 ],
+"dzc:787762061": [
+{
+"i": 3458725771,
+"r": 123800,
+"s": 260,
+"t": "Bloom"
+},
+{
+"i": 3458725781,
+"r": 195905,
+"s": 337,
+"t": "Damp"
+},
+{
+"i": 3458725791,
+"r": 132414,
+"s": 297,
+"t": "Ambient Heat"
+},
+{
+"i": 3458725801,
+"r": 119636,
+"s": 222,
+"t": "Adder"
+},
+{
+"i": 3458725811,
+"r": 139558,
+"s": 200,
+"t": "Nectarine"
+},
+{
+"i": 3458725821,
+"r": 102313,
+"s": 169,
+"t": "Animal/Symbol"
+},
+{
+"i": 3458725831,
+"r": 71426,
+"s": 192,
+"t": "Reaching"
+},
+{
+"i": 3458725841,
+"r": 147609,
+"s": 230,
+"t": "Woolf"
+},
+{
+"i": 3458725851,
+"r": 81266,
+"s": 217,
+"t": "Ghosts"
+},
+{
+"i": 3458725861,
+"r": 94055,
+"s": 202,
+"t": "Anchor"
+},
+{
+"i": 3458725871,
+"r": 78483,
+"s": 215,
+"t": "Fawning"
+}
+],
 "dzc:787781681": [
 {
 "i": 3458777131,
@@ -1190467,6 +1195008,68 @@
 "r": 7871,
 "s": 194,
 "t": "Volver a Mí (Corazón Divino)"
+}
+],
+"dzc:788028881": [
+{
+"i": 3459808301,
+"r": 101058,
+"s": 173,
+"t": "I LOVE THIS BEACH"
+},
+{
+"i": 3459808331,
+"r": 131151,
+"s": 163,
+"t": "BOAT SONG"
+},
+{
+"i": 3459808351,
+"r": 41650,
+"s": 170,
+"t": "SANDBAR"
+},
+{
+"i": 3459808381,
+"r": 28986,
+"s": 186,
+"t": "KING OF THE ISLAND"
+},
+{
+"i": 3459808401,
+"r": 42234,
+"s": 149,
+"t": "SEA FOREVER"
+},
+{
+"i": 3459808421,
+"r": 140734,
+"s": 205,
+"t": "SANDCASTLES"
+},
+{
+"i": 3459808461,
+"r": 20885,
+"s": 185,
+"t": "YOU, ME & A BEACH"
+},
+{
+"i": 3459808481,
+"r": 33193,
+"s": 185,
+"t": "GOOD ONES"
+},
+{
+"i": 3459808511,
+"r": 66831,
+"s": 206,
+"t": "SOMETHING IN THE WATER"
+},
+{
+"i": 3459808531,
+"r": 10198,
+"s": 227,
+"t": "MARGARITAVILLE"
 }
 ],
 "dzc:788042601": [
@@ -1323787,6 +1328390,92 @@
 "t": "Golden Daze"
 }
 ],
+"dzc:821817181": [
+{
+"i": 3556991581,
+"r": 163776,
+"s": 221,
+"t": "Easy Peeler"
+},
+{
+"i": 3556991591,
+"r": 111380,
+"s": 197,
+"t": "The Carpet Song"
+},
+{
+"i": 3556991601,
+"r": 77982,
+"s": 217,
+"t": "Willows"
+},
+{
+"i": 3556991611,
+"r": 78171,
+"s": 192,
+"t": "Sunny Day (Deadline)"
+},
+{
+"i": 3556991621,
+"r": 178298,
+"s": 186,
+"t": "Blue Star"
+},
+{
+"i": 3556991631,
+"r": 77973,
+"s": 178,
+"t": "Front Row"
+},
+{
+"i": 3556991641,
+"r": 76860,
+"s": 125,
+"t": "Nothing Can Be Fixed in This Place"
+},
+{
+"i": 3556991651,
+"r": 48080,
+"s": 203,
+"t": "Dirty Dream"
+},
+{
+"i": 3556991661,
+"r": 62988,
+"s": 234,
+"t": "Japanese Garden"
+},
+{
+"i": 3556991671,
+"r": 62982,
+"s": 192,
+"t": "I've Stopped Getting Chills for a While Now"
+},
+{
+"i": 3556991681,
+"r": 38048,
+"s": 128,
+"t": "Cruel"
+},
+{
+"i": 3556991691,
+"r": 31208,
+"s": 218,
+"t": "Sleep It Off"
+},
+{
+"i": 3556991701,
+"r": 32358,
+"s": 182,
+"t": "It Never Happened"
+},
+{
+"i": 3556991711,
+"r": 38732,
+"s": 179,
+"t": "Hot Wheels"
+}
+],
 "dzc:821819751": [
 {
 "i": 3556998621,
@@ -1330157,6 +1334846,86 @@
 "r": 10098,
 "s": 367,
 "t": "Rude, Awaken"
+}
+],
+"dzc:822992341": [
+{
+"i": 3560065781,
+"r": 287401,
+"s": 214,
+"t": "Ignorance is Bliss"
+},
+{
+"i": 3560065801,
+"r": 188849,
+"s": 204,
+"t": "Coasting"
+},
+{
+"i": 3560065811,
+"r": 288453,
+"s": 207,
+"t": "Visions"
+},
+{
+"i": 3560065821,
+"r": 269127,
+"s": 172,
+"t": "Cruel Intentions"
+},
+{
+"i": 3560065841,
+"r": 178395,
+"s": 198,
+"t": "Boogie Man"
+},
+{
+"i": 3560065851,
+"r": 191836,
+"s": 201,
+"t": "Mirage"
+},
+{
+"i": 3560065871,
+"r": 166692,
+"s": 179,
+"t": "Jane Street"
+},
+{
+"i": 3560065891,
+"r": 170534,
+"s": 217,
+"t": "On The Wire"
+},
+{
+"i": 3560065901,
+"r": 182977,
+"s": 203,
+"t": "Willow Trees in Tokyo"
+},
+{
+"i": 3560065921,
+"r": 147469,
+"s": 185,
+"t": "Joyriding"
+},
+{
+"i": 3560065941,
+"r": 257198,
+"s": 184,
+"t": "Landline"
+},
+{
+"i": 3560065961,
+"r": 170710,
+"s": 246,
+"t": "Marigold"
+},
+{
+"i": 3560065981,
+"r": 145970,
+"s": 218,
+"t": "Treasure Island"
 }
 ],
 "dzc:823000631": [
@@ -1375033,6 +1379802,56 @@
 "t": "Worry Anymore"
 }
 ],
+"dzc:834046362": [
+{
+"i": 3591089402,
+"r": 156620,
+"s": 223,
+"t": "Come Home For Christmas"
+},
+{
+"i": 3591089422,
+"r": 122961,
+"s": 169,
+"t": "It's the Most Wonderful Time of the Year"
+},
+{
+"i": 3591089462,
+"r": 141502,
+"s": 181,
+"t": "Joy To The World"
+},
+{
+"i": 3591089472,
+"r": 374127,
+"s": 263,
+"t": "Because of Bethlehem"
+},
+{
+"i": 3591089482,
+"r": 103519,
+"s": 158,
+"t": "White Christmas"
+},
+{
+"i": 3591089492,
+"r": 323062,
+"s": 215,
+"t": "O Little Town Of Bethlehem"
+},
+{
+"i": 3591089502,
+"r": 134612,
+"s": 209,
+"t": "Dysfunctional Family Christmas"
+},
+{
+"i": 3591089512,
+"r": 174600,
+"s": 164,
+"t": "Gobble Gobble"
+}
+],
 "dzc:834075312": [
 {
 "i": 3591166172,
@@ -1417653,6 +1422472,68 @@
 "t": "What A Time To Be Alive"
 }
 ],
+"dzc:845500722": [
+{
+"i": 3624006542,
+"r": 64176,
+"s": 167,
+"t": "Too Close For Comfort"
+},
+{
+"i": 3624006552,
+"r": 36112,
+"s": 186,
+"t": "Mission Impossible"
+},
+{
+"i": 3624006562,
+"r": 49524,
+"s": 176,
+"t": "Fly Me To The Moon"
+},
+{
+"i": 3624006572,
+"r": 10054,
+"s": 262,
+"t": "The Good Life"
+},
+{
+"i": 3624006582,
+"r": 15910,
+"s": 200,
+"t": "Avenues & Alleyways (feat. Tony Christie)"
+},
+{
+"i": 3624006592,
+"r": 36034,
+"s": 187,
+"t": "Summer Wind"
+},
+{
+"i": 3624006602,
+"r": 33125,
+"s": 217,
+"t": "Sea Of Love"
+},
+{
+"i": 3624006612,
+"r": 32712,
+"s": 171,
+"t": "Tender Is The Night"
+},
+{
+"i": 3624006622,
+"r": 30235,
+"s": 251,
+"t": "There Must Be A Way"
+},
+{
+"i": 3624006632,
+"r": 32666,
+"s": 206,
+"t": "If I Can Dream"
+}
+],
 "dzc:845501162": [
 {
 "i": 3624007862,
@@ -1443871,6 +1448752,56 @@
 "r": 202737,
 "s": 273,
 "t": "Summer Wages"
+}
+],
+"dzc:853842862": [
+{
+"i": 3648172972,
+"r": 22397,
+"s": 151,
+"t": "You're Giving Up"
+},
+{
+"i": 3648172982,
+"r": 26403,
+"s": 195,
+"t": "Keepsake Theory"
+},
+{
+"i": 3648172992,
+"r": 26402,
+"s": 240,
+"t": "Only Have Myself"
+},
+{
+"i": 3648173002,
+"r": 32004,
+"s": 220,
+"t": "Are You In Love"
+},
+{
+"i": 3648173012,
+"r": 17779,
+"s": 156,
+"t": "Once And For All (I Gotta Forget You)"
+},
+{
+"i": 3648173022,
+"r": 15528,
+"s": 172,
+"t": "Requiem For A Friend"
+},
+{
+"i": 3648173032,
+"r": 8627,
+"s": 228,
+"t": "Romanticize"
+},
+{
+"i": 3648173042,
+"r": 21148,
+"s": 228,
+"t": "Funeral Collage"
 }
 ],
 "dzc:853846492": [
@@ -1490911,6 +1495842,128 @@
 "t": "Plastic Jesus"
 }
 ],
+"dzc:872024802": [
+{
+"i": 3700804002,
+"r": 4322,
+"s": 229,
+"t": "Old Mick"
+},
+{
+"i": 3700804012,
+"r": 21858,
+"s": 159,
+"t": "Santiana"
+},
+{
+"i": 3700804022,
+"r": 22227,
+"s": 129,
+"t": "Roll Boys Roll"
+},
+{
+"i": 3700804032,
+"r": 9044,
+"s": 178,
+"t": "Ranzo Ray"
+},
+{
+"i": 3700804042,
+"r": 15783,
+"s": 221,
+"t": "Yankee John Stormalong"
+},
+{
+"i": 3700804052,
+"r": 7925,
+"s": 144,
+"t": "Round the Bay of Mexico"
+},
+{
+"i": 3700804062,
+"r": 22234,
+"s": 264,
+"t": "Reuben Ranzo"
+},
+{
+"i": 3700804072,
+"r": 10222,
+"s": 225,
+"t": "Deep Blue Sea"
+},
+{
+"i": 3700804082,
+"r": 23301,
+"s": 250,
+"t": "Lowlands"
+},
+{
+"i": 3700804092,
+"r": 11194,
+"s": 119,
+"t": "Eagle Alley"
+},
+{
+"i": 3700804102,
+"r": 30522,
+"s": 196,
+"t": "Haul Away Joe"
+},
+{
+"i": 3700804112,
+"r": 21298,
+"s": 212,
+"t": "Maggie May"
+},
+{
+"i": 3700804122,
+"r": 8848,
+"s": 247,
+"t": "I Wish I Were Back in Liverpool"
+},
+{
+"i": 3700804132,
+"r": 8906,
+"s": 223,
+"t": "Mingulay"
+},
+{
+"i": 3700804142,
+"r": 21856,
+"s": 276,
+"t": "Sally Rackett"
+},
+{
+"i": 3700804152,
+"r": 23366,
+"s": 191,
+"t": "Holiday"
+},
+{
+"i": 3700804162,
+"r": 22231,
+"s": 139,
+"t": "Down Trinidad"
+},
+{
+"i": 3700804172,
+"r": 30515,
+"s": 297,
+"t": "TEU"
+},
+{
+"i": 3700804182,
+"r": 6945,
+"s": 172,
+"t": "Fire Marengo"
+},
+{
+"i": 3700804192,
+"r": 23362,
+"s": 207,
+"t": "Rio Grande"
+}
+],
 "dzc:872040632": [
 {
 "i": 3700834182,
@@ -1495935,6 +1500988,56 @@
 "r": 77265,
 "s": 221,
 "t": "Por Alguien (En Vivo)"
+}
+],
+"dzc:873375322": [
+{
+"i": 3704159382,
+"r": 66932,
+"s": 185,
+"t": "The Dance"
+},
+{
+"i": 3704159392,
+"r": 39871,
+"s": 175,
+"t": "(As Free As) The Great Outdoors (revisited)"
+},
+{
+"i": 3704159402,
+"r": 53298,
+"s": 200,
+"t": "On The Streets of Hard Labor (revisited)"
+},
+{
+"i": 3704159412,
+"r": 39111,
+"s": 100,
+"t": "Divorce"
+},
+{
+"i": 3704159422,
+"r": 38212,
+"s": 97,
+"t": "The Narrative (First Movement)"
+},
+{
+"i": 3704159442,
+"r": 33940,
+"s": 156,
+"t": "The Narrative (Second Movement)"
+},
+{
+"i": 3704159452,
+"r": 38308,
+"s": 154,
+"t": "The Narrative (Third Movement)"
+},
+{
+"i": 3704159462,
+"r": 65840,
+"s": 184,
+"t": "To Transcend"
 }
 ],
 "dzc:873394712": [
@@ -1509876,6 +1514979,56 @@
 "t": "Fear Of"
 }
 ],
+"dzc:878057122": [
+{
+"i": 3718421162,
+"r": 146321,
+"s": 131,
+"t": "The Chop"
+},
+{
+"i": 3718421172,
+"r": 225829,
+"s": 124,
+"t": "Leglock"
+},
+{
+"i": 3718421182,
+"r": 78989,
+"s": 110,
+"t": "Pressure Points"
+},
+{
+"i": 3718421192,
+"r": 71338,
+"s": 75,
+"t": "Clenched Fist"
+},
+{
+"i": 3718421202,
+"r": 99583,
+"s": 143,
+"t": "Rigged Survival"
+},
+{
+"i": 3718421212,
+"r": 66316,
+"s": 115,
+"t": "Safety On"
+},
+{
+"i": 3718421222,
+"r": 71342,
+"s": 120,
+"t": "Toolkit For Denial"
+},
+{
+"i": 3718421232,
+"r": 70279,
+"s": 216,
+"t": "95%"
+}
+],
 "dzc:878057172": [
 {
 "i": 3718421352,
@@ -1511618,6 +1516771,68 @@
 "r": 218737,
 "s": 333,
 "t": "Rock Me Baby"
+}
+],
+"dzc:878554902": [
+{
+"i": 3719827212,
+"r": 2775,
+"s": 142,
+"t": "Meet Me On the Floor Tonight"
+},
+{
+"i": 3719827222,
+"r": 25477,
+"s": 177,
+"t": "I'm Bored"
+},
+{
+"i": 3719827232,
+"r": 3188,
+"s": 244,
+"t": "Bright Red Eyes"
+},
+{
+"i": 3719827242,
+"r": 962,
+"s": 199,
+"t": "Dirty Fingers"
+},
+{
+"i": 3719827252,
+"r": 6996,
+"s": 297,
+"t": "A-A-A"
+},
+{
+"i": 3719827262,
+"r": 6998,
+"s": 180,
+"t": "Radio Baby"
+},
+{
+"i": 3719827272,
+"r": 6948,
+"s": 320,
+"t": "This is a Hippie Killing Device"
+},
+{
+"i": 3719827282,
+"r": 16656,
+"s": 189,
+"t": "Come On to Me"
+},
+{
+"i": 3719827292,
+"r": 15967,
+"s": 167,
+"t": "Ordinary Man"
+},
+{
+"i": 3719827302,
+"r": 2956,
+"s": 317,
+"t": "The Greyhound Race"
 }
 ],
 "dzc:878557582": [
@@ -1545625,6 +1550840,62 @@
 "t": "Temple of Flies and Moss"
 }
 ],
+"dzc:892284612": [
+{
+"i": 3759713892,
+"r": 22448,
+"s": 325,
+"t": "Mother's Day"
+},
+{
+"i": 3759713902,
+"r": 11460,
+"s": 165,
+"t": "Big Blind"
+},
+{
+"i": 3759713912,
+"r": 26022,
+"s": 289,
+"t": "She's Had Enough"
+},
+{
+"i": 3759713922,
+"r": 22248,
+"s": 171,
+"t": "Christ for One Day"
+},
+{
+"i": 3759713932,
+"r": 11621,
+"s": 294,
+"t": "Slow Lane"
+},
+{
+"i": 3759713942,
+"r": 18179,
+"s": 410,
+"t": "Whole Milk, Red Meat"
+},
+{
+"i": 3759713952,
+"r": 22248,
+"s": 283,
+"t": "Secrets of the Trade"
+},
+{
+"i": 3759713962,
+"r": 2755,
+"s": 237,
+"t": "The Clash of Big Men"
+},
+{
+"i": 3759713972,
+"r": 22248,
+"s": 454,
+"t": "It's Not Just You, Murray"
+}
+],
 "dzc:892301772": [
 {
 "i": 3759755872,
@@ -1562885,6 +1568156,68 @@
 "t": "Eclipse"
 }
 ],
+"dzc:896913622": [
+{
+"i": 3772740092,
+"r": 25045,
+"s": 90,
+"t": "Intro Music"
+},
+{
+"i": 3772740102,
+"r": 6665,
+"s": 274,
+"t": "Before the Dove"
+},
+{
+"i": 3772740112,
+"r": 1313,
+"s": 128,
+"t": "Year End Clearance"
+},
+{
+"i": 3772740122,
+"r": 21828,
+"s": 194,
+"t": "Bent"
+},
+{
+"i": 3772740132,
+"r": 11528,
+"s": 160,
+"t": "Outer Planets"
+},
+{
+"i": 3772740142,
+"r": 26738,
+"s": 179,
+"t": "Trust"
+},
+{
+"i": 3772740152,
+"r": 13668,
+"s": 270,
+"t": "Your Own Good"
+},
+{
+"i": 3772740162,
+"r": 27425,
+"s": 265,
+"t": "Comedy Gold"
+},
+{
+"i": 3772740172,
+"r": 10887,
+"s": 302,
+"t": "Come to Me in Birds"
+},
+{
+"i": 3772740182,
+"r": 25544,
+"s": 202,
+"t": "Let You"
+}
+],
 "dzc:896916022": [
 {
 "i": 3772745712,
@@ -1576911,6 +1582244,68 @@
 "r": 67205,
 "s": 163,
 "t": "Parking Lot Dreams"
+}
+],
+"dzc:900789052": [
+{
+"i": 3783932772,
+"r": 22060,
+"s": 229,
+"t": "Dreaming Screaming"
+},
+{
+"i": 3783932782,
+"r": 64400,
+"s": 249,
+"t": "Over Again"
+},
+{
+"i": 3783932792,
+"r": 17511,
+"s": 240,
+"t": "Haunted By American Dreams"
+},
+{
+"i": 3783932802,
+"r": 39755,
+"s": 196,
+"t": "That Girl"
+},
+{
+"i": 3783932812,
+"r": 21534,
+"s": 198,
+"t": "Godspeed"
+},
+{
+"i": 3783932822,
+"r": 21404,
+"s": 222,
+"t": "Weed & Wine"
+},
+{
+"i": 3783932832,
+"r": 21746,
+"s": 195,
+"t": "The Come to Jesus Moment"
+},
+{
+"i": 3783932842,
+"r": 2007,
+"s": 217,
+"t": "Wasted"
+},
+{
+"i": 3783932852,
+"r": 2007,
+"s": 204,
+"t": "I Don't Know Why I Love You"
+},
+{
+"i": 3783932862,
+"r": 21743,
+"s": 236,
+"t": "If You Go"
 }
 ],
 "dzc:900795272": [
@@ -1609867,6 +1615262,74 @@
 "t": "Hate This Heart"
 }
 ],
+"dzc:906417112": [
+{
+"i": 3807329152,
+"r": 18046,
+"s": 204,
+"t": "Always Remember Us This Way"
+},
+{
+"i": 3807329162,
+"r": 10267,
+"s": 205,
+"t": "Should've Been A Cowboy"
+},
+{
+"i": 3807329172,
+"r": 16993,
+"s": 199,
+"t": "Free Fallin'"
+},
+{
+"i": 3807329182,
+"r": 100000,
+"s": 185,
+"t": "Hold On Loosely"
+},
+{
+"i": 3807329192,
+"r": 100000,
+"s": 169,
+"t": "Small Town"
+},
+{
+"i": 3807329202,
+"r": 17869,
+"s": 164,
+"t": "Here Comes The Sun"
+},
+{
+"i": 3807329212,
+"r": 100000,
+"s": 204,
+"t": "Keep On Loving You"
+},
+{
+"i": 3807329222,
+"r": 100000,
+"s": 247,
+"t": "Alone"
+},
+{
+"i": 3807329232,
+"r": 100000,
+"s": 215,
+"t": "Home Sweet Home"
+},
+{
+"i": 3807329242,
+"r": 100000,
+"s": 217,
+"t": "Only Wanna Be With You"
+},
+{
+"i": 3807329252,
+"r": 1430,
+"s": 204,
+"t": "Best Shot"
+}
+],
 "dzc:906423852": [
 {
 "i": 3807346652,
@@ -1616047,6 +1621510,68 @@
 "r": 100000,
 "s": 85,
 "t": "A Key"
+}
+],
+"dzc:908004772": [
+{
+"i": 3812083062,
+"r": 24876,
+"s": 188,
+"t": "More"
+},
+{
+"i": 3812083072,
+"r": 45485,
+"s": 272,
+"t": "Family"
+},
+{
+"i": 3812083082,
+"r": 15797,
+"s": 247,
+"t": "Seven"
+},
+{
+"i": 3812083092,
+"r": 30175,
+"s": 225,
+"t": "Grandmother"
+},
+{
+"i": 3812083102,
+"r": 24942,
+"s": 283,
+"t": "Honeysuckle"
+},
+{
+"i": 3812083112,
+"r": 14686,
+"s": 177,
+"t": "Way Out"
+},
+{
+"i": 3812083122,
+"r": 52771,
+"s": 236,
+"t": "Tsudadatla Tsisqwa"
+},
+{
+"i": 3812083132,
+"r": 5344,
+"s": 226,
+"t": "Windsong"
+},
+{
+"i": 3812083142,
+"r": 62462,
+"s": 284,
+"t": "Cherokee County"
+},
+{
+"i": 3812083152,
+"r": 27992,
+"s": 266,
+"t": "Garden"
 }
 ],
 "dzc:908019552": [
@@ -1623209,6 +1628734,80 @@
 "r": 10057,
 "s": 329,
 "t": "Together"
+}
+],
+"dzc:910395721": [
+{
+"i": 3818663021,
+"r": 8656,
+"s": 187,
+"t": "Phone Call From Home"
+},
+{
+"i": 3818663031,
+"r": 132387,
+"s": 200,
+"t": "Rest Of My"
+},
+{
+"i": 3818663041,
+"r": 15984,
+"s": 186,
+"t": "Taillight This Town"
+},
+{
+"i": 3818663061,
+"r": 40175,
+"s": 195,
+"t": "Miles Away"
+},
+{
+"i": 3818663071,
+"r": 26313,
+"s": 210,
+"t": "Same Blood"
+},
+{
+"i": 3818663081,
+"r": 65943,
+"s": 211,
+"t": "Born Again"
+},
+{
+"i": 3818663091,
+"r": 15953,
+"s": 152,
+"t": "Going Missing"
+},
+{
+"i": 3818663101,
+"r": 144711,
+"s": 175,
+"t": "Love Hate Love"
+},
+{
+"i": 3818663111,
+"r": 9955,
+"s": 170,
+"t": "Mailbox"
+},
+{
+"i": 3818663121,
+"r": 3106,
+"s": 193,
+"t": "Last Thing On My Mind"
+},
+{
+"i": 3818663131,
+"r": 114300,
+"s": 250,
+"t": "In The Feeling"
+},
+{
+"i": 3818663141,
+"r": 48046,
+"s": 299,
+"t": "Anything But Me"
 }
 ],
 "dzc:910408451": [
@@ -1632221,6 +1637820,134 @@
 "r": 164788,
 "s": 162,
 "t": "Fields Behind the House"
+}
+],
+"dzc:912764091": [
+{
+"i": 3826735711,
+"r": 2043,
+"s": 201,
+"t": "Time To Move"
+},
+{
+"i": 3826735721,
+"r": 76590,
+"s": 231,
+"t": "What Becomes Of The Brokenhearted"
+},
+{
+"i": 3826735731,
+"r": 21327,
+"s": 306,
+"t": "The Wild Places"
+},
+{
+"i": 3826735741,
+"r": 26439,
+"s": 327,
+"t": "Levi Stubbs' Tears"
+},
+{
+"i": 3826735751,
+"r": 24920,
+"s": 224,
+"t": "The Tracks Of My Tears"
+},
+{
+"i": 3826735761,
+"r": 15824,
+"s": 173,
+"t": "Hung Up On A Dream"
+},
+{
+"i": 3826735771,
+"r": 1080,
+"s": 280,
+"t": "Andorra"
+},
+{
+"i": 3826735781,
+"r": 26713,
+"s": 314,
+"t": "Any Other Way"
+},
+{
+"i": 3826735791,
+"r": 62767,
+"s": 355,
+"t": "Old and Wise"
+},
+{
+"i": 3826735801,
+"r": 25130,
+"s": 241,
+"t": "I Don't Believe In Miracles"
+},
+{
+"i": 3826735811,
+"r": 21170,
+"s": 191,
+"t": "She Loves The Way They Love Her"
+},
+{
+"i": 3826735821,
+"r": 26642,
+"s": 323,
+"t": "Misty Roses"
+},
+{
+"i": 3826735831,
+"r": 25239,
+"s": 197,
+"t": "Smokey Day"
+},
+{
+"i": 3826735841,
+"r": 2750,
+"s": 188,
+"t": "Caroline Goodbye"
+},
+{
+"i": 3826735851,
+"r": 21048,
+"s": 216,
+"t": "Though You Are Far Away"
+},
+{
+"i": 3826735861,
+"r": 21503,
+"s": 210,
+"t": "Mary Won't You Warm My Bed"
+},
+{
+"i": 3826735871,
+"r": 21046,
+"s": 230,
+"t": "Her Song"
+},
+{
+"i": 3826735881,
+"r": 26355,
+"s": 213,
+"t": "I Can't Live Without You"
+},
+{
+"i": 3826735891,
+"r": 26775,
+"s": 182,
+"t": "Let Me Come Closer To You"
+},
+{
+"i": 3826735901,
+"r": 41500,
+"s": 218,
+"t": "Say You Don't Mind"
+},
+{
+"i": 3826735911,
+"r": 7200,
+"s": 149,
+"t": "Just Out Of Reach"
 }
 ],
 "dzc:912767291": [
@@ -1645787,6 +1651514,56 @@
 "r": 2227,
 "s": 244,
 "t": "Housewife Dreams Of America (Live in London)"
+}
+],
+"dzc:916706461": [
+{
+"i": 3837297401,
+"r": 38655,
+"s": 35,
+"t": "Monthly Follower"
+},
+{
+"i": 3837297411,
+"r": 71757,
+"s": 154,
+"t": "Quantify"
+},
+{
+"i": 3837297421,
+"r": 55011,
+"s": 153,
+"t": "Guess What"
+},
+{
+"i": 3837297431,
+"r": 133668,
+"s": 162,
+"t": "Rot In Helvetica"
+},
+{
+"i": 3837297461,
+"r": 45845,
+"s": 216,
+"t": "Comatose Chameleon"
+},
+{
+"i": 3837297471,
+"r": 37852,
+"s": 130,
+"t": "Network"
+},
+{
+"i": 3837297481,
+"r": 46853,
+"s": 166,
+"t": "Show The Scaffolding"
+},
+{
+"i": 3837297491,
+"r": 36259,
+"s": 119,
+"t": "Gestation Crate"
 }
 ],
 "dzc:916715291": [
@@ -1715252,6 +1721029,68 @@
 "t": "STILL ASLEEP"
 }
 ],
+"dzc:938488731": [
+{
+"i": 3897318181,
+"r": 39105,
+"s": 239,
+"t": "No Man's Land"
+},
+{
+"i": 3897318191,
+"r": 26015,
+"s": 221,
+"t": "Traffic Jam"
+},
+{
+"i": 3897318201,
+"r": 53502,
+"s": 236,
+"t": "Sweet Chaos"
+},
+{
+"i": 3897318211,
+"r": 31968,
+"s": 237,
+"t": "King"
+},
+{
+"i": 3897318221,
+"r": 15723,
+"s": 277,
+"t": "Leech"
+},
+{
+"i": 3897318231,
+"r": 38344,
+"s": 250,
+"t": "Advent"
+},
+{
+"i": 3897318241,
+"r": 13341,
+"s": 240,
+"t": "Question Mark"
+},
+{
+"i": 3897318251,
+"r": 31127,
+"s": 280,
+"t": "Pentonville Prison"
+},
+{
+"i": 3897318261,
+"r": 37626,
+"s": 114,
+"t": "Grey at the Temple"
+},
+{
+"i": 3897318271,
+"r": 21704,
+"s": 205,
+"t": "Fix Me Up"
+}
+],
 "dzc:938504261": [
 {
 "i": 3897358761,
@@ -1741110,6 +1746949,68 @@
 "t": "RESURFACE"
 }
 ],
+"dzc:946604471": [
+{
+"i": 3919335581,
+"r": 12667,
+"s": 247,
+"t": "Come On"
+},
+{
+"i": 3919335591,
+"r": 26705,
+"s": 208,
+"t": "9 Times Out of 10"
+},
+{
+"i": 3919335601,
+"r": 3095,
+"s": 151,
+"t": "Sunday Afternoon"
+},
+{
+"i": 3919335611,
+"r": 25257,
+"s": 205,
+"t": "Haunt"
+},
+{
+"i": 3919335621,
+"r": 12064,
+"s": 153,
+"t": "One and Everything"
+},
+{
+"i": 3919335631,
+"r": 18705,
+"s": 133,
+"t": "Secret Shopper"
+},
+{
+"i": 3919335641,
+"r": 1765,
+"s": 254,
+"t": "Merry Way"
+},
+{
+"i": 3919335651,
+"r": 14609,
+"s": 181,
+"t": "Sound"
+},
+{
+"i": 3919335661,
+"r": 9126,
+"s": 258,
+"t": "On and On"
+},
+{
+"i": 3919335671,
+"r": 10110,
+"s": 395,
+"t": "2:32"
+}
+],
 "dzc:946605081": [
 {
 "i": 3919336611,
@@ -1751514,6 +1757415,68 @@
 "t": "Middle Way"
 }
 ],
+"dzc:949184481": [
+{
+"i": 3926385581,
+"r": 204715,
+"s": 201,
+"t": "Sunshine Girl"
+},
+{
+"i": 3926385591,
+"r": 57075,
+"s": 211,
+"t": "Love is a Beat"
+},
+{
+"i": 3926385601,
+"r": 102192,
+"s": 218,
+"t": "Good Days"
+},
+{
+"i": 3926385611,
+"r": 91075,
+"s": 198,
+"t": "They Never Said"
+},
+{
+"i": 3926385621,
+"r": 65419,
+"s": 239,
+"t": "Heart Flame"
+},
+{
+"i": 3926385631,
+"r": 54172,
+"s": 179,
+"t": "So Far So Good"
+},
+{
+"i": 3926385641,
+"r": 23404,
+"s": 208,
+"t": "Mettle"
+},
+{
+"i": 3926385661,
+"r": 37812,
+"s": 206,
+"t": "Archetypal"
+},
+{
+"i": 3926385671,
+"r": 38575,
+"s": 189,
+"t": "Silver Linings"
+},
+{
+"i": 3926385681,
+"r": 109394,
+"s": 176,
+"t": "The Balance"
+}
+],
 "dzc:949186401": [
 {
 "i": 3926392711,
@@ -1756880,6 +1762843,92 @@
 "r": 70978,
 "s": 223,
 "t": "The Fields of Demeter"
+}
+],
+"dzc:951579701": [
+{
+"i": 3932404831,
+"r": 578790,
+"s": 256,
+"t": "When It's Cold I'd Like to Die"
+},
+{
+"i": 3932404841,
+"r": 433382,
+"s": 300,
+"t": "This Was Never Meant for Us"
+},
+{
+"i": 3932404851,
+"r": 484110,
+"s": 404,
+"t": "Retreat"
+},
+{
+"i": 3932404861,
+"r": 411260,
+"s": 402,
+"t": "Estrella del Mar"
+},
+{
+"i": 3932404871,
+"r": 346805,
+"s": 307,
+"t": "Ruhe"
+},
+{
+"i": 3932404881,
+"r": 524740,
+"s": 348,
+"t": "Mott St 1992"
+},
+{
+"i": 3932404891,
+"r": 349296,
+"s": 339,
+"t": "Precious Mind"
+},
+{
+"i": 3932404901,
+"r": 328667,
+"s": 393,
+"t": "Tallinn"
+},
+{
+"i": 3932404911,
+"r": 343697,
+"s": 289,
+"t": "On Air"
+},
+{
+"i": 3932404921,
+"r": 257726,
+"s": 332,
+"t": "Selene"
+},
+{
+"i": 3932404931,
+"r": 297008,
+"s": 366,
+"t": "Le Vide"
+},
+{
+"i": 3932404941,
+"r": 278526,
+"s": 513,
+"t": "Great Absence"
+},
+{
+"i": 3932404951,
+"r": 239673,
+"s": 351,
+"t": "Mono No Aware"
+},
+{
+"i": 3932404961,
+"r": 270119,
+"s": 508,
+"t": "The Opposite of Fear"
 }
 ],
 "dzc:951597801": [
@@ -1766102,6 +1772151,68 @@
 "t": "Hyperdreadnought (Croatian Guy Space Shanty Version)"
 }
 ],
+"dzc:954011061": [
+{
+"i": 3941023081,
+"r": 187114,
+"s": 259,
+"t": "Maybe, Maybe Not"
+},
+{
+"i": 3941023091,
+"r": 32384,
+"s": 254,
+"t": "Maceology"
+},
+{
+"i": 3941023101,
+"r": 15448,
+"s": 225,
+"t": "Groove Ballad"
+},
+{
+"i": 3941023111,
+"r": 24403,
+"s": 306,
+"t": "Knock Out"
+},
+{
+"i": 3941023121,
+"r": 1577,
+"s": 244,
+"t": "UK"
+},
+{
+"i": 3941023131,
+"r": 32705,
+"s": 234,
+"t": "Lucky"
+},
+{
+"i": 3941023141,
+"r": 54587,
+"s": 232,
+"t": "Sleight of Hand"
+},
+{
+"i": 3941023151,
+"r": 32889,
+"s": 247,
+"t": "Quick Step"
+},
+{
+"i": 3941023161,
+"r": 26347,
+"s": 213,
+"t": "Good Times"
+},
+{
+"i": 3941023171,
+"r": 18695,
+"s": 240,
+"t": "Sunrise"
+}
+],
 "dzc:954019881": [
 {
 "i": 3941047631,
@@ -1769634,6 +1775745,56 @@
 "r": 32635,
 "s": 205,
 "t": "F.I.G.J.A.M."
+}
+],
+"dzc:955706541": [
+{
+"i": 3945396671,
+"r": 8895,
+"s": 276,
+"t": "El Poder"
+},
+{
+"i": 3945396681,
+"r": 2855,
+"s": 210,
+"t": "Fantasma"
+},
+{
+"i": 3945396691,
+"r": 31342,
+"s": 229,
+"t": "Entre La Montaña"
+},
+{
+"i": 3945396701,
+"r": 10041,
+"s": 309,
+"t": "Chipi Chipi"
+},
+{
+"i": 3945396711,
+"r": 16981,
+"s": 231,
+"t": "Desierto"
+},
+{
+"i": 3945396721,
+"r": 10298,
+"s": 332,
+"t": "Cumbia Locura"
+},
+{
+"i": 3945396731,
+"r": 6563,
+"s": 335,
+"t": "Escalofriante"
+},
+{
+"i": 3945396741,
+"r": 2191,
+"s": 408,
+"t": "Diablada"
 }
 ],
 "dzc:955710561": [
@@ -1774877,6 +1781038,56 @@
 "t": "III"
 }
 ],
+"dzc:957350451": [
+{
+"i": 3949749211,
+"r": 208670,
+"s": 762,
+"t": "Bangalter: Mirage: Part I"
+},
+{
+"i": 3949749221,
+"r": 210071,
+"s": 596,
+"t": "Bangalter: Mirage: Part II"
+},
+{
+"i": 3949749231,
+"r": 213373,
+"s": 161,
+"t": "Bangalter: Mirage: Part III"
+},
+{
+"i": 3949749241,
+"r": 201594,
+"s": 466,
+"t": "Bangalter: Mirage: Part IV"
+},
+{
+"i": 3949749251,
+"r": 156731,
+"s": 168,
+"t": "Bangalter: Mirage: Part V"
+},
+{
+"i": 3949749261,
+"r": 243877,
+"s": 365,
+"t": "Bangalter: Mirage: Part VI"
+},
+{
+"i": 3949749271,
+"r": 272733,
+"s": 300,
+"t": "Bangalter: Mirage: Part VII"
+},
+{
+"i": 3949749281,
+"r": 141021,
+"s": 177,
+"t": "Bangalter: Mirage: Part VIII"
+}
+],
 "dzc:957354801": [
 {
 "i": 3949757761,
@@ -1778527,6 +1784738,80 @@
 "t": "I Need More Water"
 }
 ],
+"dzc:958272131": [
+{
+"i": 3952303151,
+"r": 342872,
+"s": 180,
+"t": "Something Real"
+},
+{
+"i": 3952303161,
+"r": 267104,
+"s": 222,
+"t": "Ruine"
+},
+{
+"i": 3952303171,
+"r": 271559,
+"s": 230,
+"t": "You Should Care"
+},
+{
+"i": 3952303181,
+"r": 263813,
+"s": 248,
+"t": "Sick Animal"
+},
+{
+"i": 3952303191,
+"r": 234817,
+"s": 173,
+"t": "Mundane"
+},
+{
+"i": 3952303201,
+"r": 284621,
+"s": 196,
+"t": "If Ever Your Devil Is Kind"
+},
+{
+"i": 3952303211,
+"r": 214328,
+"s": 145,
+"t": "Pink"
+},
+{
+"i": 3952303221,
+"r": 204338,
+"s": 252,
+"t": "Craven"
+},
+{
+"i": 3952303231,
+"r": 264884,
+"s": 257,
+"t": "Slow Down Sally"
+},
+{
+"i": 3952303241,
+"r": 221928,
+"s": 258,
+"t": "Mary"
+},
+{
+"i": 3952303251,
+"r": 233381,
+"s": 256,
+"t": "Weatherman"
+},
+{
+"i": 3952303261,
+"r": 220566,
+"s": 227,
+"t": "The Only Ones"
+}
+],
 "dzc:958315541": [
 {
 "i": 3952417791,
@@ -1778569,6 +1784854,86 @@
 "r": 26980,
 "s": 107,
 "t": "Keep Yo Eyes Open"
+}
+],
+"dzc:958318961": [
+{
+"i": 3952426421,
+"r": 41818,
+"s": 218,
+"t": "Can't Stop Myself"
+},
+{
+"i": 3952426431,
+"r": 157506,
+"s": 182,
+"t": "Skyline"
+},
+{
+"i": 3952426441,
+"r": 88796,
+"s": 175,
+"t": "Terrify"
+},
+{
+"i": 3952426451,
+"r": 154994,
+"s": 173,
+"t": "Tainted"
+},
+{
+"i": 3952426461,
+"r": 73126,
+"s": 194,
+"t": "Die Hard"
+},
+{
+"i": 3952426471,
+"r": 63099,
+"s": 193,
+"t": "Save This"
+},
+{
+"i": 3952426481,
+"r": 42097,
+"s": 199,
+"t": "That Girl"
+},
+{
+"i": 3952426491,
+"r": 143886,
+"s": 186,
+"t": "Watching It Burn"
+},
+{
+"i": 3952426501,
+"r": 64797,
+"s": 220,
+"t": "Deep End"
+},
+{
+"i": 3952426511,
+"r": 41382,
+"s": 49,
+"t": "Ringtone"
+},
+{
+"i": 3952426521,
+"r": 63188,
+"s": 218,
+"t": "Free Throw"
+},
+{
+"i": 3952426531,
+"r": 53286,
+"s": 238,
+"t": "When It's Raining"
+},
+{
+"i": 3952426541,
+"r": 54625,
+"s": 238,
+"t": "When It All Falls Apart"
 }
 ],
 "dzc:958321181": [
@@ -1803525,6 +1809890,152 @@
 "t": "The Allegory"
 }
 ],
+"dzc:966601041": [
+{
+"i": 3975579151,
+"r": 240280,
+"s": 175,
+"t": "ME + YOU"
+},
+{
+"i": 3975579161,
+"r": 298252,
+"s": 160,
+"t": "JULY"
+},
+{
+"i": 3975579181,
+"r": 270316,
+"s": 165,
+"t": "PRIVATE"
+},
+{
+"i": 3975579191,
+"r": 240038,
+"s": 143,
+"t": "COME DOWN"
+},
+{
+"i": 3975579201,
+"r": 248055,
+"s": 264,
+"t": "RATHER BE (feat. Lithe)"
+},
+{
+"i": 3975579211,
+"r": 244785,
+"s": 189,
+"t": "A PERFECT WORLD"
+},
+{
+"i": 3975579221,
+"r": 235131,
+"s": 100,
+"t": "5:21AM"
+},
+{
+"i": 3975579231,
+"r": 286496,
+"s": 179,
+"t": "A COLD PLAY"
+},
+{
+"i": 3975579241,
+"r": 255108,
+"s": 177,
+"t": "THE MOMENT"
+},
+{
+"i": 3975579251,
+"r": 255693,
+"s": 178,
+"t": "NEVER CAME BACK"
+},
+{
+"i": 3975579271,
+"r": 262236,
+"s": 218,
+"t": "THANK GOD"
+},
+{
+"i": 3975579281,
+"r": 258537,
+"s": 222,
+"t": "I'M SO IN LOVE WITH YOU"
+},
+{
+"i": 3975579291,
+"r": 211304,
+"s": 202,
+"t": "MAYBE I'M WRONG"
+},
+{
+"i": 3975579301,
+"r": 215955,
+"s": 143,
+"t": "HER INTERLUDE"
+},
+{
+"i": 3975579311,
+"r": 245289,
+"s": 161,
+"t": "BACK WHEN YOU WERE MINE"
+},
+{
+"i": 3975579321,
+"r": 320519,
+"s": 215,
+"t": "BACK 2 LOVE"
+},
+{
+"i": 3975579341,
+"r": 298118,
+"s": 193,
+"t": "HOLD STILL"
+},
+{
+"i": 3975579351,
+"r": 246945,
+"s": 142,
+"t": "I CONDEMN"
+},
+{
+"i": 3975579361,
+"r": 326355,
+"s": 203,
+"t": "QUIT YOU"
+},
+{
+"i": 3975579371,
+"r": 301900,
+"s": 162,
+"t": "WEAKEST FEELING"
+},
+{
+"i": 3975579391,
+"r": 396374,
+"s": 205,
+"t": "PIECES"
+},
+{
+"i": 3975579401,
+"r": 265088,
+"s": 147,
+"t": "MOVE YOUR BODY"
+},
+{
+"i": 3975579411,
+"r": 292617,
+"s": 139,
+"t": "ECHOES"
+},
+{
+"i": 3975579421,
+"r": 311722,
+"s": 162,
+"t": "DYING ON THIS HILL"
+}
+],
 "dzc:966603041": [
 {
 "i": 3975583761,
@@ -1816210,6 +1822721,44 @@
 "t": "Fult"
 }
 ],
+"dzc:971437881": [
+{
+"i": 3990289321,
+"r": 100000,
+"s": 188,
+"t": "Water from a Glass"
+},
+{
+"i": 3990289341,
+"r": 100000,
+"s": 203,
+"t": "Estate Sale"
+},
+{
+"i": 3990289361,
+"r": 100000,
+"s": 325,
+"t": "48 Lines About 12 Men (For Craig Finn)"
+},
+{
+"i": 3990289371,
+"r": 100000,
+"s": 275,
+"t": "It's Too Late"
+},
+{
+"i": 3990289391,
+"r": 100000,
+"s": 321,
+"t": "Back of the Stage"
+},
+{
+"i": 3990289411,
+"r": 100000,
+"s": 734,
+"t": "2:17pm (Solano & Masonic)"
+}
+],
 "dzc:971438361": [
 {
 "i": 3990291451,
@@ -1818874,6 +1825423,56 @@
 "r": 32298,
 "s": 325,
 "t": "Face of Tears"
+}
+],
+"dzc:971861991": [
+{
+"i": 3991540291,
+"r": 18782,
+"s": 127,
+"t": "Leather Lungs Pt. I"
+},
+{
+"i": 3991540301,
+"r": 19166,
+"s": 217,
+"t": "I Just Quit My Job at the Liquor Store"
+},
+{
+"i": 3991540311,
+"r": 6959,
+"s": 135,
+"t": "Can't Stop It"
+},
+{
+"i": 3991540321,
+"r": 6989,
+"s": 166,
+"t": "Kill All Cops"
+},
+{
+"i": 3991540331,
+"r": 6959,
+"s": 129,
+"t": "Leather Lungs Pt. II"
+},
+{
+"i": 3991540341,
+"r": 4325,
+"s": 70,
+"t": "You're So Fine I Can't Believe It"
+},
+{
+"i": 3991540351,
+"r": 6264,
+"s": 71,
+"t": "Sometimes I Miss My Ex-Girlfriend's Dad"
+},
+{
+"i": 3991540361,
+"r": 18783,
+"s": 257,
+"t": "Theme Song to Compandas"
 }
 ],
 "dzc:971871751": [
@@ -1832733,136 +1839332,163 @@
 "dzc:976957691": [
 {
 "i": 4005152841,
+"r": 465611,
 "s": 363,
 "t": "Leave Me Alone"
 },
 {
 "i": 4005152851,
+"r": 485002,
 "s": 186,
 "t": "Obvious"
 },
 {
 "i": 4005152861,
+"r": 463563,
 "s": 189,
 "t": "Honey Pack"
 },
 {
 "i": 4005152871,
+"r": 443441,
 "s": 271,
 "t": "It Depends (feat. Bryson Tiller)"
 },
 {
 "i": 4005152881,
+"r": 449793,
 "s": 266,
 "t": "Fallin' (feat. Leon Thomas)"
 },
 {
 "i": 4005152891,
+"r": 434790,
 "s": 138,
 "t": "Hate Me"
 },
 {
 "i": 4005152901,
+"r": 445749,
 "s": 271,
 "t": "Call Your Name (feat. Sexyy Red & GloRilla)"
 },
 {
 "i": 4005152911,
+"r": 495319,
 "s": 206,
 "t": "For The Moment"
 },
 {
 "i": 4005152931,
+"r": 452358,
 "s": 277,
 "t": "Fuck and Party (feat. Vybz Kartel)"
 },
 {
 "i": 4005152961,
+"r": 437667,
 "s": 212,
 "t": "Red Rum (feat. YoungBoy Never Broke Again)"
 },
 {
 "i": 4005152981,
+"r": 511279,
 "s": 187,
 "t": "It's Not You It's Me"
 },
 {
 "i": 4005153001,
+"r": 414204,
 "s": 146,
 "t": "Cry For Me"
 },
 {
 "i": 4005153021,
+"r": 447629,
 "s": 186,
 "t": "Say Nothin'"
 },
 {
 "i": 4005153041,
+"r": 407379,
 "s": 210,
 "t": "Slow Jamz (feat. Lucky Daye)"
 },
 {
 "i": 4005153051,
+"r": 445084,
 "s": 258,
 "t": "Perfect Timing (feat. Fridayy)"
 },
 {
 "i": 4005153061,
+"r": 412665,
 "s": 168,
 "t": "In My Head"
 },
 {
 "i": 4005153071,
+"r": 376648,
 "s": 205,
 "t": "What's Love"
 },
 {
 "i": 4005153081,
+"r": 541463,
 "s": 196,
 "t": "Something In The Water"
 },
 {
 "i": 4005153091,
+"r": 489102,
 "s": 178,
 "t": "Won't Let Me Leave"
 },
 {
 "i": 4005153101,
+"r": 407250,
 "s": 148,
 "t": "#BODYGOALS (feat. Tank)"
 },
 {
 "i": 4005153111,
+"r": 428716,
 "s": 208,
 "t": "Colours"
 },
 {
 "i": 4005153121,
+"r": 401191,
 "s": 165,
 "t": "Skin To Skin"
 },
 {
 "i": 4005153131,
+"r": 357005,
 "s": 183,
 "t": "Theme Song"
 },
 {
 "i": 4005153141,
+"r": 394141,
 "s": 168,
 "t": "Your Time"
 },
 {
 "i": 4005153151,
+"r": 368228,
 "s": 177,
 "t": "It's Personal"
 },
 {
 "i": 4005153161,
+"r": 400810,
 "s": 170,
 "t": "Holy Blindfold"
 },
 {
 "i": 4005153171,
+"r": 445725,
 "s": 197,
 "t": "Present"
 }
@@ -1849694,6 +1856320,74 @@
 "t": "Statesboro Blues"
 }
 ],
+"dzc:981315821": [
+{
+"i": 4017175341,
+"r": 47081,
+"s": 244,
+"t": "I Hope I Get To See You Again"
+},
+{
+"i": 4017175351,
+"r": 13695,
+"s": 218,
+"t": "Where You Going?"
+},
+{
+"i": 4017175361,
+"r": 13696,
+"s": 270,
+"t": "It's True"
+},
+{
+"i": 4017175371,
+"r": 15209,
+"s": 282,
+"t": "It's Hard To Lie To Strangers"
+},
+{
+"i": 4017175381,
+"r": 10092,
+"s": 141,
+"t": "You're Nothing"
+},
+{
+"i": 4017175391,
+"r": 26817,
+"s": 81,
+"t": "Interlude 26"
+},
+{
+"i": 4017175401,
+"r": 22179,
+"s": 285,
+"t": "Smiles Light Up The Room"
+},
+{
+"i": 4017175411,
+"r": 1642,
+"s": 170,
+"t": "Time Has Faded"
+},
+{
+"i": 4017175421,
+"r": 10583,
+"s": 256,
+"t": "Bulletproof"
+},
+{
+"i": 4017175431,
+"r": 47085,
+"s": 165,
+"t": "Cold Shoulders"
+},
+{
+"i": 4017175441,
+"r": 51465,
+"s": 283,
+"t": "Gather Power"
+}
+],
 "dzc:981350091": [
 {
 "i": 4017352921,
@@ -1852015,6 +1858709,68 @@
 "r": 98225,
 "s": 1010,
 "t": "Still I'm Sad (Live at Düsseldorf Philipshalle, Düsseldorf 27.9.1976)"
+}
+],
+"dzc:982006111": [
+{
+"i": 4019542241,
+"r": 50468,
+"s": 250,
+"t": "Say Yes"
+},
+{
+"i": 4019542251,
+"r": 64019,
+"s": 199,
+"t": "Summer Summer Summer"
+},
+{
+"i": 4019542261,
+"r": 48975,
+"s": 223,
+"t": "Take a Run at the Sun"
+},
+{
+"i": 4019542271,
+"r": 66048,
+"s": 213,
+"t": "Milk & Coffee"
+},
+{
+"i": 4019542281,
+"r": 68287,
+"s": 206,
+"t": "Crystal Is Thinking of Something"
+},
+{
+"i": 4019542291,
+"r": 36235,
+"s": 236,
+"t": "Someday Soon"
+},
+{
+"i": 4019542301,
+"r": 52673,
+"s": 213,
+"t": "Continental Drifter"
+},
+{
+"i": 4019542311,
+"r": 50842,
+"s": 145,
+"t": "Doodlebug"
+},
+{
+"i": 4019542321,
+"r": 64726,
+"s": 326,
+"t": "Everything Is All About You"
+},
+{
+"i": 4019542331,
+"r": 42973,
+"s": 210,
+"t": "Finally"
 }
 ],
 "dzc:982050291": [
@@ -1862811,6 +1869567,74 @@
 "r": 220883,
 "s": 170,
 "t": "Old Times"
+}
+],
+"dzc:985729851": [
+{
+"i": 4029448761,
+"r": 21448,
+"s": 171,
+"t": "Spread It Around"
+},
+{
+"i": 4029448771,
+"r": 10197,
+"s": 165,
+"t": "Carolina"
+},
+{
+"i": 4029448781,
+"r": 3081,
+"s": 277,
+"t": "Midnight Man"
+},
+{
+"i": 4029448791,
+"r": 6879,
+"s": 171,
+"t": "Heart of the City"
+},
+{
+"i": 4029448801,
+"r": 3067,
+"s": 177,
+"t": "World Shut Your Mouth"
+},
+{
+"i": 4029448811,
+"r": 21979,
+"s": 165,
+"t": "Innocents"
+},
+{
+"i": 4029448831,
+"r": 10341,
+"s": 127,
+"t": "BBC"
+},
+{
+"i": 4029448841,
+"r": 15967,
+"s": 163,
+"t": "Get Outa My Pagoda"
+},
+{
+"i": 4029448851,
+"r": 8936,
+"s": 174,
+"t": "Cold Cold Shoes"
+},
+{
+"i": 4029448861,
+"r": 6873,
+"s": 153,
+"t": "There´s a Ghost In My House"
+},
+{
+"i": 4029448871,
+"r": 18108,
+"s": 127,
+"t": "Stupidity"
 }
 ],
 "dzc:985729991": [
@@ -1874277,6 +1881101,86 @@
 "t": "There Is No Other Side"
 }
 ],
+"dzc:988763601": [
+{
+"i": 4038103201,
+"r": 100000,
+"s": 312,
+"t": "Red Sun,Red Rain Fall on the Ground"
+},
+{
+"i": 4038103211,
+"r": 100000,
+"s": 146,
+"t": "It's Raining in Guangzhou"
+},
+{
+"i": 4038103221,
+"r": 100000,
+"s": 145,
+"t": "Requiem for Dead Flowers"
+},
+{
+"i": 4038103231,
+"r": 100000,
+"s": 120,
+"t": "Daily Life"
+},
+{
+"i": 4038103241,
+"r": 29759,
+"s": 190,
+"t": "Lily"
+},
+{
+"i": 4038103251,
+"r": 100000,
+"s": 124,
+"t": "A Waltz for the Fleeting Beauty of Nature"
+},
+{
+"i": 4038103261,
+"r": 100000,
+"s": 136,
+"t": "The Flow of Time"
+},
+{
+"i": 4038103271,
+"r": 100000,
+"s": 271,
+"t": "Sunflower"
+},
+{
+"i": 4038103281,
+"r": 100000,
+"s": 96,
+"t": "Changeable"
+},
+{
+"i": 4038103291,
+"r": 100000,
+"s": 130,
+"t": "Floating Mellow"
+},
+{
+"i": 4038103301,
+"r": 100000,
+"s": 165,
+"t": "Confirmation"
+},
+{
+"i": 4038103311,
+"r": 100000,
+"s": 173,
+"t": "Nobody Knows Your Hidden Feelings"
+},
+{
+"i": 4038103321,
+"r": 100000,
+"s": 216,
+"t": "Crown of Flowers"
+}
+],
 "dzc:988766601": [
 {
 "i": 4038109541,
@@ -1883218,6 +1890122,68 @@
 "t": "Manifesto"
 }
 ],
+"dzc:992632881": [
+{
+"i": 4048825921,
+"r": 68905,
+"s": 194,
+"t": "Modern Dance (The After School Specials)"
+},
+{
+"i": 4048825931,
+"r": 31863,
+"s": 250,
+"t": "Just Lust"
+},
+{
+"i": 4048825941,
+"r": 17732,
+"s": 369,
+"t": "My Magic Bicycle"
+},
+{
+"i": 4048825951,
+"r": 8008,
+"s": 223,
+"t": "Wish Away"
+},
+{
+"i": 4048825971,
+"r": 13764,
+"s": 292,
+"t": "The Lords Of Altamont"
+},
+{
+"i": 4048825981,
+"r": 25055,
+"s": 266,
+"t": "That Is Why"
+},
+{
+"i": 4048825991,
+"r": 46298,
+"s": 195,
+"t": "The Loser"
+},
+{
+"i": 4048826011,
+"r": 24861,
+"s": 186,
+"t": "Pray For The Many"
+},
+{
+"i": 4048826021,
+"r": 1796,
+"s": 186,
+"t": "Funhouse"
+},
+{
+"i": 4048826031,
+"r": 60971,
+"s": 238,
+"t": "The King Is Half-Undressed"
+}
+],
 "dzc:992638791": [
 {
 "i": 4048837601,
@@ -1891513,6 +1898479,86 @@
 "t": "Green Grass"
 }
 ],
+"dzc:995927261": [
+{
+"i": 4057367411,
+"r": 117398,
+"s": 195,
+"t": "Malabar Princess"
+},
+{
+"i": 4057367421,
+"r": 167491,
+"s": 167,
+"t": "Peur de quoi"
+},
+{
+"i": 4057367431,
+"r": 108770,
+"s": 192,
+"t": "Lola les yeux fermés"
+},
+{
+"i": 4057367441,
+"r": 123673,
+"s": 170,
+"t": "Arrêter le temps (feat. Sofiane Pamart)"
+},
+{
+"i": 4057367451,
+"r": 102523,
+"s": 168,
+"t": "Hard (feat. Hanni El Khatib)"
+},
+{
+"i": 4057367461,
+"r": 117951,
+"s": 189,
+"t": "Tout résonne"
+},
+{
+"i": 4057367471,
+"r": 116143,
+"s": 215,
+"t": "J'irai en enfer"
+},
+{
+"i": 4057367481,
+"r": 127433,
+"s": 186,
+"t": "Pour toi"
+},
+{
+"i": 4057367491,
+"r": 85751,
+"s": 191,
+"t": "Encore une fois"
+},
+{
+"i": 4057367501,
+"r": 124320,
+"s": 177,
+"t": "Rien n'a changé"
+},
+{
+"i": 4057367511,
+"r": 70824,
+"s": 196,
+"t": "Si t'étais là"
+},
+{
+"i": 4057367521,
+"r": 54554,
+"s": 181,
+"t": "Des montagnes de toi"
+},
+{
+"i": 4057367531,
+"r": 143811,
+"s": 164,
+"t": "Je ne reviendrai pas"
+}
+],
 "dzc:995938491": [
 {
 "i": 4057401381,
@@ -1893190,6 +1900236,188 @@
 "r": 9099,
 "s": 197,
 "t": "Drive Open In The Delicate Streams"
+}
+],
+"dzc:996346201": [
+{
+"i": 4058605291,
+"r": 31420,
+"s": 155,
+"t": "Good Clothes"
+},
+{
+"i": 4058605301,
+"r": 34056,
+"s": 169,
+"t": "Teen Summit"
+},
+{
+"i": 4058605311,
+"r": 7944,
+"s": 295,
+"t": "My N*gga"
+},
+{
+"i": 4058605321,
+"r": 6087,
+"s": 90,
+"t": "Lil One (Intro)"
+},
+{
+"i": 4058605331,
+"r": 63820,
+"s": 279,
+"t": "Lil One"
+},
+{
+"i": 4058605341,
+"r": 18378,
+"s": 234,
+"t": "CheckOnMe"
+},
+{
+"i": 4058605351,
+"r": 31527,
+"s": 316,
+"t": "NOTTOOSHABBY"
+},
+{
+"i": 4058605361,
+"r": 25884,
+"s": 211,
+"t": "Lord Forgives, I Hold Grudges"
+},
+{
+"i": 4058605371,
+"r": 65271,
+"s": 246,
+"t": "The Times"
+},
+{
+"i": 4058605381,
+"r": 32551,
+"s": 32,
+"t": "Forever Dream (Interlude)"
+},
+{
+"i": 4058605391,
+"r": 37006,
+"s": 198,
+"t": "Forever Dream"
+},
+{
+"i": 4058605401,
+"r": 32616,
+"s": 189,
+"t": "Corner Pocket"
+},
+{
+"i": 4058605411,
+"r": 24335,
+"s": 74,
+"t": "Dr Phil (Skit)"
+},
+{
+"i": 4058605421,
+"r": 41293,
+"s": 187,
+"t": "YOUGOTME!!"
+},
+{
+"i": 4058605431,
+"r": 36868,
+"s": 59,
+"t": "Foreverever Dream (Interlude)"
+},
+{
+"i": 4058605441,
+"r": 9143,
+"s": 328,
+"t": "Say Thank You"
+},
+{
+"i": 4058605451,
+"r": 8942,
+"s": 61,
+"t": "Clock In-tro"
+},
+{
+"i": 4058605461,
+"r": 19712,
+"s": 211,
+"t": "Happiness"
+},
+{
+"i": 4058605471,
+"r": 23661,
+"s": 142,
+"t": "Sayless"
+},
+{
+"i": 4058605481,
+"r": 14420,
+"s": 191,
+"t": "I Need Those"
+},
+{
+"i": 4058605491,
+"r": 14421,
+"s": 55,
+"t": "Big Fat Jelly Got a Word For Us"
+},
+{
+"i": 4058605501,
+"r": 32619,
+"s": 212,
+"t": "Sadatay"
+},
+{
+"i": 4058605511,
+"r": 15531,
+"s": 244,
+"t": "Bloodletting"
+},
+{
+"i": 4058605521,
+"r": 19704,
+"s": 66,
+"t": "Cauldron Coochie Lucy-lude"
+},
+{
+"i": 4058605531,
+"r": 39965,
+"s": 230,
+"t": "A Twerk Song"
+},
+{
+"i": 4058605541,
+"r": 10072,
+"s": 158,
+"t": "Got a Gun"
+},
+{
+"i": 4058605551,
+"r": 33188,
+"s": 280,
+"t": "SSX Tricky"
+},
+{
+"i": 4058605561,
+"r": 20407,
+"s": 369,
+"t": "Socks Over the Smoke Detector"
+},
+{
+"i": 4058605571,
+"r": 13409,
+"s": 182,
+"t": "Sandwich Bag Boys"
+},
+{
+"i": 4058605581,
+"r": 9837,
+"s": 52,
+"t": "Clock Out-tro"
 }
 ],
 "dzc:996347301": [
@@ -1898484,6 +1905712,74 @@
 "t": "Bliss"
 }
 ],
+"dzc:997196131": [
+{
+"i": 4061078871,
+"r": 100000,
+"s": 28,
+"t": "Intro"
+},
+{
+"i": 4061078881,
+"r": 96321,
+"s": 311,
+"t": "To Know You Is to Love You"
+},
+{
+"i": 4061078891,
+"r": 103910,
+"s": 264,
+"t": "Searching"
+},
+{
+"i": 4061078901,
+"r": 25314,
+"s": 219,
+"t": "Watch Your Back"
+},
+{
+"i": 4061078911,
+"r": 26255,
+"s": 213,
+"t": "Mood Indigo"
+},
+{
+"i": 4061078921,
+"r": 39943,
+"s": 256,
+"t": "I Got It Bad"
+},
+{
+"i": 4061078931,
+"r": 162919,
+"s": 325,
+"t": "God Bless the Child"
+},
+{
+"i": 4061078941,
+"r": 44319,
+"s": 268,
+"t": "Summertime"
+},
+{
+"i": 4061078951,
+"r": 6952,
+"s": 238,
+"t": "The Golden Hour"
+},
+{
+"i": 4061078961,
+"r": 38744,
+"s": 124,
+"t": "Thank You, Jesus!"
+},
+{
+"i": 4061078971,
+"r": 21337,
+"s": 271,
+"t": "To Know You Is to Love You (Bonus Version)"
+}
+],
 "dzc:997204381": [
 {
 "i": 4061104611,
@@ -1899266,6 +1906562,86 @@
 "r": 44381,
 "s": 141,
 "t": "Quit My Job"
+}
+],
+"dzc:997382151": [
+{
+"i": 4061554941,
+"r": 749562,
+"s": 156,
+"t": "EMERALD EYES"
+},
+{
+"i": 4061554951,
+"r": 580959,
+"s": 199,
+"t": "SAME STARS"
+},
+{
+"i": 4061554961,
+"r": 585137,
+"s": 159,
+"t": "PASSENGER"
+},
+{
+"i": 4061554971,
+"r": 554874,
+"s": 199,
+"t": "RESCUER"
+},
+{
+"i": 4061554981,
+"r": 626055,
+"s": 161,
+"t": "CRY WOLF"
+},
+{
+"i": 4061554991,
+"r": 518465,
+"s": 187,
+"t": "FINE PLACE TO DIE"
+},
+{
+"i": 4061555001,
+"r": 409489,
+"s": 86,
+"t": "ARE YOU HAVING FUN, ALEX?"
+},
+{
+"i": 4061555011,
+"r": 525640,
+"s": 184,
+"t": "I MISS YOU MORE"
+},
+{
+"i": 4061555021,
+"r": 482139,
+"s": 214,
+"t": "ONLY THING LEFT"
+},
+{
+"i": 4061555031,
+"r": 729629,
+"s": 153,
+"t": "FEVER DREAM"
+},
+{
+"i": 4061555041,
+"r": 537165,
+"s": 168,
+"t": "WON'T GO BACK AGAIN"
+},
+{
+"i": 4061555051,
+"r": 498789,
+"s": 196,
+"t": "LAST TIME"
+},
+{
+"i": 4061555061,
+"r": 525133,
+"s": 247,
+"t": "WILDCHILD"
 }
 ],
 "dzc:997389551": [
@@ -1906130,6 +1913506,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1001683371"
 },
+"dzi:1002802361": {
+"id": 1002802361,
+"pistas": 12,
+"portada": "https://cdn-images.dzcdn.net/images/cover/e0e14a26c470f399867bf8abbfad0b88/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/e0e14a26c470f399867bf8abbfad0b88/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1002802361"
+},
 "dzi:1002912211": {
 "id": 1002912211,
 "pistas": 15,
@@ -1906834,6 +1914218,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1030687332"
 },
+"dzi:1030057582": {
+"id": 1030057582,
+"pistas": 19,
+"portada": "https://cdn-images.dzcdn.net/images/cover/7e6cb487f9f64e88ff89945c9245651e/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/7e6cb487f9f64e88ff89945c9245651e/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1030057582"
+},
 "dzi:1030107202": {
 "id": 1030107202,
 "pistas": 22,
@@ -1906977,6 +1914369,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/06b21de4f241fd844bfe19d481dbc882/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/1035247902"
+},
+"dzi:1035262612": {
+"id": 1035262612,
+"pistas": 15,
+"portada": "https://cdn-images.dzcdn.net/images/cover/e3c07e22b42bd82da35c3f85c95246a5/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/e3c07e22b42bd82da35c3f85c95246a5/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1035262612"
 },
 "dzi:1035445512": {
 "id": 1035445512,
@@ -1908981,6 +1916381,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/624006351"
 },
+"dzi:625913281": {
+"id": 902080242,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/935729c2d9cb19ba0cce9bebf044116e/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/935729c2d9cb19ba0cce9bebf044116e/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/902080242"
+},
 "dzi:626695421": {
 "id": 626695421,
 "pistas": 13,
@@ -1909205,6 +1916613,9 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/655506391"
 },
+"dzi:656009151": {
+"_no": "2026-12-26"
+},
 "dzi:657795291": {
 "id": 657795291,
 "pistas": 12,
@@ -1909372,6 +1916783,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/e4e43233b2e6c8ed511b1ec8271bda65/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/663599501"
+},
+"dzi:663724751": {
+"id": 663724751,
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/8fcc6fe846fc33577ba49c65309b9cd2/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/8fcc6fe846fc33577ba49c65309b9cd2/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/663724751"
 },
 "dzi:664046321": {
 "id": 1040231572,
@@ -1909725,6 +1917144,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/686301571"
 },
+"dzi:676846711": {
+"id": 676846711,
+"pistas": 21,
+"portada": "https://cdn-images.dzcdn.net/images/cover/af02eeea9217c9f747238d624753aeab/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/af02eeea9217c9f747238d624753aeab/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/676846711"
+},
 "dzi:677051731": {
 "id": 677051731,
 "pistas": 10,
@@ -1909867,6 +1917294,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/680450141"
 },
+"dzi:680585701": {
+"id": 680585701,
+"pistas": 30,
+"portada": "https://cdn-images.dzcdn.net/images/cover/7701dc726ced918c921cbb00d7410da1/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/7701dc726ced918c921cbb00d7410da1/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/680585701"
+},
 "dzi:681158631": {
 "id": 681158631,
 "pistas": 8,
@@ -1910002,6 +1917437,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/c529d26c1fb9fb354774d285e5e2f323/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/683622531"
+},
+"dzi:683707531": {
+"id": 683707531,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/82b5a9c4a60ef9ba2ae39ef76ffbcb42/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/82b5a9c4a60ef9ba2ae39ef76ffbcb42/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/683707531"
 },
 "dzi:683712851": {
 "id": 683712851,
@@ -1911200,6 +1918643,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/905326692"
 },
+"dzi:706074201": {
+"id": 706074201,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/f56f3698f9af6b5dbab89a562d1dfcd8/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/f56f3698f9af6b5dbab89a562d1dfcd8/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/706074201"
+},
 "dzi:706121021": {
 "id": 706121021,
 "pistas": 11,
@@ -1911627,6 +1919078,14 @@
 "dzi:712436861": {
 "_no": "2026-12-23"
 },
+"dzi:712442261": {
+"id": 1100239682,
+"pistas": 21,
+"portada": "https://cdn-images.dzcdn.net/images/cover/2f2f706059ac2ada8587fa0799ff8fbd/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/2f2f706059ac2ada8587fa0799ff8fbd/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/1100239682"
+},
 "dzi:712447711": {
 "id": 712447711,
 "pistas": 6,
@@ -1911652,12 +1919111,12 @@
 "url": "https://www.deezer.com/album/712703151"
 },
 "dzi:712826811": {
-"id": 926966621,
+"id": 926125241,
 "pistas": 12,
 "portada": "https://cdn-images.dzcdn.net/images/cover/52e861ff42280f4f1cc5833bff07e94d/250x250-000000-80-0-0.jpg",
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/52e861ff42280f4f1cc5833bff07e94d/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
-"url": "https://www.deezer.com/album/926966621"
+"url": "https://www.deezer.com/album/926125241"
 },
 "dzi:712833011": {
 "id": 712833011,
@@ -1912017,6 +1919476,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/718743051"
 },
+"dzi:718743961": {
+"id": 718743961,
+"pistas": 15,
+"portada": "https://cdn-images.dzcdn.net/images/cover/761d6e420a8d853b98739daa272a062a/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/761d6e420a8d853b98739daa272a062a/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/718743961"
+},
 "dzi:719091421": {
 "id": 715033841,
 "pistas": 8,
@@ -1912112,6 +1919579,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/01e3e96d14cfa960d1a8fbe46ccddb21/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/823118861"
+},
+"dzi:720431431": {
+"id": 720431431,
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/1d149ad3b25725b8f3d8d0f0b5e0ba48/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/1d149ad3b25725b8f3d8d0f0b5e0ba48/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/720431431"
 },
 "dzi:720452201": {
 "id": 720452201,
@@ -1912387,6 +1919862,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/725850031"
 },
+"dzi:725891721": {
+"id": 725891721,
+"pistas": 14,
+"portada": "https://cdn-images.dzcdn.net/images/cover/4a553f3e9506b5b5294864c2200c80ab/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/4a553f3e9506b5b5294864c2200c80ab/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/725891721"
+},
 "dzi:725891971": {
 "id": 727047271,
 "pistas": 8,
@@ -1912474,6 +1919957,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/411426897f110a89871a1abd552e1dc1/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/727082721"
+},
+"dzi:727093361": {
+"id": 727093361,
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/cde0e968e8d35dbb26d44522859f3dc3/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/cde0e968e8d35dbb26d44522859f3dc3/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/727093361"
 },
 "dzi:727252561": {
 "id": 727252561,
@@ -1912871,6 +1920362,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/733465791"
 },
+"dzi:733498371": {
+"id": 733498371,
+"pistas": 16,
+"portada": "https://cdn-images.dzcdn.net/images/cover/6f9bed70596a44a15a128972367b810e/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/6f9bed70596a44a15a128972367b810e/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/733498371"
+},
 "dzi:733541761": {
 "_no": "2026-12-23"
 },
@@ -1913081,6 +1920580,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/206850971fc369f2b74a5267178321ba/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/736255291"
+},
+"dzi:736513091": {
+"id": 736513091,
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/51520c713d11083b3c2c1fe3b59930d6/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/51520c713d11083b3c2c1fe3b59930d6/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/736513091"
 },
 "dzi:736722521": {
 "_no": "2026-12-23"
@@ -1913537,6 +1921044,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/1064272581"
 },
+"dzi:744165331": {
+"id": 744165331,
+"pistas": 12,
+"portada": "https://cdn-images.dzcdn.net/images/cover/f9337bf7b48741f0b386a8630e7e1ad4/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/f9337bf7b48741f0b386a8630e7e1ad4/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/744165331"
+},
 "dzi:744166251": {
 "id": 744166251,
 "pistas": 14,
@@ -1913552,6 +1921067,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/f20ef0d93755fc7b8147df96ceb5a35a/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/744167091"
+},
+"dzi:744190611": {
+"id": 744190611,
+"pistas": 9,
+"portada": "https://cdn-images.dzcdn.net/images/cover/a33ad0da583d22aa042db098df4506c9/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/a33ad0da583d22aa042db098df4506c9/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/744190611"
 },
 "dzi:744191071": {
 "id": 744191071,
@@ -1913729,6 +1921252,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/4871f4a6fcb20af64f3612eb87235889/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/747325011"
+},
+"dzi:747342011": {
+"id": 747342011,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/8ee4f8a1a5ac732e2673d3c5969e3b3d/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/8ee4f8a1a5ac732e2673d3c5969e3b3d/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/747342011"
 },
 "dzi:747383781": {
 "id": 906039002,
@@ -1914724,6 +1922255,9 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/764210111"
 },
+"dzi:764371241": {
+"_no": "2026-12-26"
+},
 "dzi:764465361": {
 "id": 764465361,
 "pistas": 8,
@@ -1914796,6 +1922330,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/764855421"
 },
+"dzi:765201511": {
+"id": 765201511,
+"pistas": 8,
+"portada": "https://cdn-images.dzcdn.net/images/cover/c1282c778b4ac3601ae3a3ee50bb6a78/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/c1282c778b4ac3601ae3a3ee50bb6a78/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/765201511"
+},
 "dzi:765201541": {
 "id": 765201541,
 "pistas": 10,
@@ -1914813,12 +1922355,12 @@
 "url": "https://www.deezer.com/album/765216251"
 },
 "dzi:765219431": {
-"id": 796709241,
+"id": 954094981,
 "pistas": 11,
-"portada": "https://cdn-images.dzcdn.net/images/cover/3d77bebb56ac4e72da3c9c8ce1cefa05/250x250-000000-80-0-0.jpg",
-"portada_grande": "https://cdn-images.dzcdn.net/images/cover/3d77bebb56ac4e72da3c9c8ce1cefa05/1000x1000-000000-80-0-0.jpg",
+"portada": "https://cdn-images.dzcdn.net/images/cover/5a45ac62b68a418a9208d37dd3ad66c4/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/5a45ac62b68a418a9208d37dd3ad66c4/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
-"url": "https://www.deezer.com/album/796709241"
+"url": "https://www.deezer.com/album/954094981"
 },
 "dzi:765241521": {
 "id": 765241521,
@@ -1914990,6 +1922532,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/609136987ebec2790352f2aac04986e0/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/769816011"
+},
+"dzi:769984651": {
+"id": 780755751,
+"pistas": 35,
+"portada": "https://cdn-images.dzcdn.net/images/cover/e4a4f99e5b4b92c3d93a246a49afd0f7/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/e4a4f99e5b4b92c3d93a246a49afd0f7/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/780755751"
 },
 "dzi:770041851": {
 "id": 902081562,
@@ -1916114,6 +1923664,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/0b7e0a9d3f38b3aa188320c5ddabab22/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/787662491"
+},
+"dzi:787762061": {
+"id": 787762061,
+"pistas": 11,
+"portada": "https://cdn-images.dzcdn.net/images/cover/02f11a8bedd7eebad38d0acb80f67a4b/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/02f11a8bedd7eebad38d0acb80f67a4b/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/787762061"
 },
 "dzi:787791051": {
 "id": 787791051,
@@ -1918098,6 +1925656,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/821714411"
 },
+"dzi:821817181": {
+"id": 821817181,
+"pistas": 14,
+"portada": "https://cdn-images.dzcdn.net/images/cover/2cef04296ba17a7eeed62a5b63dd257b/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/2cef04296ba17a7eeed62a5b63dd257b/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/821817181"
+},
 "dzi:821890921": {
 "id": 906046652,
 "pistas": 12,
@@ -1918193,6 +1925759,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/2c09c17c3fe63dd9c51254bee4965965/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/822647921"
+},
+"dzi:822992341": {
+"id": 822992341,
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/5c9153c6a5d999222d6e0c4b1302b397/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/5c9153c6a5d999222d6e0c4b1302b397/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/822992341"
 },
 "dzi:823093851": {
 "id": 823093851,
@@ -1919291,6 +1926865,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/845278292"
 },
+"dzi:845500722": {
+"id": 845500722,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/74eb7fce315c12ab866aff5bcb026ecf/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/74eb7fce315c12ab866aff5bcb026ecf/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/845500722"
+},
 "dzi:845821812": {
 "id": 845821812,
 "pistas": 20,
@@ -1919598,6 +1927180,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/1470225e88707483c13fff95be96c361/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/853790992"
+},
+"dzi:853842862": {
+"id": 853842862,
+"pistas": 8,
+"portada": "https://cdn-images.dzcdn.net/images/cover/ca770393500492a950202e9a7810020d/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/ca770393500492a950202e9a7810020d/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/853842862"
 },
 "dzi:853894222": {
 "id": 853894222,
@@ -1920261,6 +1927851,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/871510032"
 },
+"dzi:872024802": {
+"id": 872024802,
+"pistas": 20,
+"portada": "https://cdn-images.dzcdn.net/images/cover/4e4befab495aff29bd5bfd2313336fa6/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/4e4befab495aff29bd5bfd2313336fa6/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/872024802"
+},
 "dzi:872040632": {
 "id": 872040632,
 "pistas": 59,
@@ -1920319,6 +1927917,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/22ae191a0f075e64b5cd2f8ff257fee3/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/873135342"
+},
+"dzi:873375322": {
+"id": 873375322,
+"pistas": 8,
+"portada": "https://cdn-images.dzcdn.net/images/cover/9c2cd6d0c799d5f6521477d5dcfab696/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/9c2cd6d0c799d5f6521477d5dcfab696/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/873375322"
 },
 "dzi:873539862": {
 "id": 946165771,
@@ -1920482,6 +1928088,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/0c542405011e3be1576a8eb2f3a2ebb8/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/878050212"
+},
+"dzi:878057122": {
+"id": 878057122,
+"pistas": 8,
+"portada": "https://cdn-images.dzcdn.net/images/cover/bc11038224d39515dddd0a1a5578ef18/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/bc11038224d39515dddd0a1a5578ef18/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/878057122"
 },
 "dzi:878059262": {
 "id": 878059262,
@@ -1921164,6 +1928778,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/908737282"
 },
+"dzi:897572902": {
+"id": 951579701,
+"pistas": 14,
+"portada": "https://cdn-images.dzcdn.net/images/cover/8dffd50c759c3e711a0ccc466d60cdab/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/8dffd50c759c3e711a0ccc466d60cdab/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/951579701"
+},
 "dzi:897670372": {
 "id": 897670372,
 "pistas": 12,
@@ -1921291,6 +1928913,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/c24a9fe9ff738aff0b1eea59acb26e66/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/894471012"
+},
+"dzi:900789052": {
+"id": 900789052,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/5a6aae6a9a7152fb29183b44f5a53f6e/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/5a6aae6a9a7152fb29183b44f5a53f6e/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/900789052"
 },
 "dzi:901156102": {
 "id": 901156102,
@@ -1921575,6 +1929205,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/907928672"
 },
+"dzi:908004772": {
+"id": 908004772,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/74f210ffb69e72ec81ab13ceb2869af6/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/74f210ffb69e72ec81ab13ceb2869af6/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/908004772"
+},
 "dzi:908034972": {
 "id": 908034972,
 "pistas": 10,
@@ -1921679,6 +1929317,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/910337151"
 },
+"dzi:910395721": {
+"id": 910395721,
+"pistas": 12,
+"portada": "https://cdn-images.dzcdn.net/images/cover/fd9768016fb95409c58f763ad31319a3/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/fd9768016fb95409c58f763ad31319a3/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/910395721"
+},
 "dzi:910408451": {
 "id": 910408451,
 "pistas": 12,
@@ -1921720,12 +1929366,12 @@
 "url": "https://www.deezer.com/album/910933741"
 },
 "dzi:911073761": {
-"id": 891902172,
-"pistas": 1,
-"portada": "https://cdn-images.dzcdn.net/images/cover/560c83e8553914015fc0d2fc444c1841/250x250-000000-80-0-0.jpg",
-"portada_grande": "https://cdn-images.dzcdn.net/images/cover/560c83e8553914015fc0d2fc444c1841/1000x1000-000000-80-0-0.jpg",
-"tipo": "single",
-"url": "https://www.deezer.com/album/891902172"
+"id": 968528671,
+"pistas": 12,
+"portada": "https://cdn-images.dzcdn.net/images/cover/a6c14ac0ebb3cc5c3a762c2ab137dcca/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/a6c14ac0ebb3cc5c3a762c2ab137dcca/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/968528671"
 },
 "dzi:911119871": {
 "id": 911119871,
@@ -1923133,6 +1930779,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/949148891"
 },
+"dzi:949184481": {
+"id": 949184481,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/881feddd8ccbe5e3e6e61b1ed1eb998a/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/881feddd8ccbe5e3e6e61b1ed1eb998a/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/949184481"
+},
 "dzi:949235691": {
 "id": 949235691,
 "pistas": 10,
@@ -1923363,6 +1931017,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/955615791"
 },
+"dzi:955706541": {
+"id": 955706541,
+"pistas": 8,
+"portada": "https://cdn-images.dzcdn.net/images/cover/724f83168272fd7fdd09e441492ab023/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/724f83168272fd7fdd09e441492ab023/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/955706541"
+},
 "dzi:955746341": {
 "id": 955746041,
 "pistas": 2,
@@ -1923426,6 +1931088,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/9e2845fe4fd71fd7f607a65db451736b/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/957089091"
+},
+"dzi:957350451": {
+"id": 957350451,
+"pistas": 8,
+"portada": "https://cdn-images.dzcdn.net/images/cover/787c7452a20067d0fdac4af92844d1f0/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/787c7452a20067d0fdac4af92844d1f0/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/957350451"
 },
 "dzi:957354801": {
 "id": 957354801,
@@ -1923498,6 +1931168,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/4abe772e00a08862106b5aaaff6d44ae/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/958174261"
+},
+"dzi:958272131": {
+"id": 958272131,
+"pistas": 12,
+"portada": "https://cdn-images.dzcdn.net/images/cover/1cf7b7d9bca5afa3839c3e649f90c31e/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/1cf7b7d9bca5afa3839c3e649f90c31e/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/958272131"
 },
 "dzi:958349651": {
 "id": 958349651,
@@ -1923862,6 +1931540,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/966459301"
 },
+"dzi:966601041": {
+"id": 966601041,
+"pistas": 24,
+"portada": "https://cdn-images.dzcdn.net/images/cover/7ceafc5ac65cd4909b98abec6014dc7b/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/7ceafc5ac65cd4909b98abec6014dc7b/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/966601041"
+},
 "dzi:966657991": {
 "_no": "2026-12-23"
 },
@@ -1924123,6 +1931809,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/1aeeabdf5452068b20fa45719611ae04/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/971791391"
+},
+"dzi:971861991": {
+"id": 971861991,
+"pistas": 8,
+"portada": "https://cdn-images.dzcdn.net/images/cover/2fb0c0de79b347b47e944d3f2f5c01dd/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/2fb0c0de79b347b47e944d3f2f5c01dd/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/971861991"
 },
 "dzi:972407831": {
 "id": 1063586471,
@@ -1924454,6 +1932148,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/c4a38a68f5b9ba38dd5ad124bcbf6b27/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/981867451"
+},
+"dzi:982006111": {
+"id": 982006111,
+"pistas": 10,
+"portada": "https://cdn-images.dzcdn.net/images/cover/1d74a7097be850a22791762f9264eb35/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/1d74a7097be850a22791762f9264eb35/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/982006111"
 },
 "dzi:982050321": {
 "_no": "2026-12-23"
@@ -1924829,6 +1932531,14 @@
 "tipo": "album",
 "url": "https://www.deezer.com/album/995743521"
 },
+"dzi:995927261": {
+"id": 995927261,
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/9c1e1c2240e229678eede657eab11c0c/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/9c1e1c2240e229678eede657eab11c0c/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/995927261"
+},
 "dzi:996141621": {
 "id": 1115060472,
 "pistas": 12,
@@ -1924900,6 +1932610,14 @@
 "portada_grande": "https://cdn-images.dzcdn.net/images/cover/c8586ced397cb03694b4525c1fc5eeaf/1000x1000-000000-80-0-0.jpg",
 "tipo": "album",
 "url": "https://www.deezer.com/album/997101671"
+},
+"dzi:997382151": {
+"id": 997382151,
+"pistas": 13,
+"portada": "https://cdn-images.dzcdn.net/images/cover/8b5f3ce32fcab014c9ac82cc2d508050/250x250-000000-80-0-0.jpg",
+"portada_grande": "https://cdn-images.dzcdn.net/images/cover/8b5f3ce32fcab014c9ac82cc2d508050/1000x1000-000000-80-0-0.jpg",
+"tipo": "album",
+"url": "https://www.deezer.com/album/997382151"
 },
 "dzi:997580501": {
 "id": 997580501,
@@ -1928362,6 +1936080,7 @@
 "sinp2:illusion of choice|https://getreadytorock.me.uk/blog/2026/01/album-review-retreat-from-moscow-the-illusion-of-choice/": "2026-12-23",
 "sinp2:illusion of choice|https://www.dprp.net/reviews/2026/001#retreat-from-moscow": "2026-12-25",
 "sinp2:im nice now|https://louderthanwar.com/album-of-the-week-upchuck-im-nice-now-album-review/": "2026-12-23",
+"sinp2:im too old for games a live tribute to odetta|https://www.bluesblastmagazine.com/misty-blues-im-too-old-for-games-a-live-tribute-to-odetta-album-review/": "2026-12-26",
 "sinp2:impossible frontiers|https://americanahighways.org/2025/10/07/review-rosie-flores-the-talismen-impossible-frontiers/": "2026-12-23",
 "sinp2:impossible frontiers|https://twangville.com/2025/10/08/rosie-flores-the-talismen-impossible-frontiers/": "2026-12-23",
 "sinp2:in concert 1976 live in nurnberg|https://getreadytorock.me.uk/blog/2026/08/album-review-rainbow-in-concert-1976-live-in-nurnberg/": "2026-12-23",
@@ -1929192,6 +1936911,10 @@
 "Country"
 ]
 },
+"tadb:abbey cone": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:abel autopsy": {
 "f": "2026-12-22",
 "v": []
@@ -1929380,12 +1937103,20 @@
 "f": "2026-12-20",
 "v": []
 },
+"tadb:adam rudolph": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:adam sandosa": {
 "f": "2026-12-22",
 "v": []
 },
 "tadb:adam schatz": {
 "f": "2026-12-23",
+"v": []
+},
+"tadb:adam tilzer": {
+"f": "2026-12-26",
 "v": []
 },
 "tadb:adam weil": {
@@ -1929904,6 +1937635,10 @@
 },
 "tadb:alexa rose": {
 "f": "2026-12-22",
+"v": []
+},
+"tadb:alexander iv": {
+"f": "2026-12-26",
 "v": []
 },
 "tadb:alexander lindo": {
@@ -1931609,7 +1939344,10 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:ayumi tanaka thomas morgan and thomas str nen": [],
+"tadb:ayumi tanaka thomas morgan and thomas str nen": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:az chike": {
 "f": "2026-12-23",
 "v": []
@@ -1931798,6 +1939536,13 @@
 "tadb:bad bad hats": [
 "Indie Pop"
 ],
+"tadb:bad bunny": {
+"f": "2026-12-26",
+"v": [
+"Latin",
+"Urban/R&B"
+]
+},
 "tadb:bad debts": [],
 "tadb:bad habit": {
 "f": "2026-12-22",
@@ -1932369,6 +1940114,10 @@
 "Experimental",
 "Electronic"
 ],
+"tadb:ben fuller": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:ben gallaher": {
 "f": "2026-12-23",
 "v": [
@@ -1932456,6 +1940205,10 @@
 },
 "tadb:benjamin russell": {
 "f": "2026-12-23",
+"v": []
+},
+"tadb:benjamin william hastings": {
+"f": "2026-12-26",
 "v": []
 },
 "tadb:bennett valuks": {
@@ -1934605,6 +1942358,10 @@
 "f": "2026-12-23",
 "v": []
 },
+"tadb:casi": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:casket sealed shut": [],
 "tadb:cassandra coleman": {
 "f": "2026-12-23",
@@ -1935140,6 +1942897,13 @@
 "f": "2026-12-14",
 "v": []
 },
+"tadb:chris brown": {
+"f": "2026-12-26",
+"v": [
+"R&B",
+"Urban/R&B"
+]
+},
 "tadb:chris cheek": {
 "f": "2026-12-26",
 "v": [
@@ -1935229,6 +1942993,10 @@
 },
 "tadb:christian lee hutson": {
 "f": "2026-12-14",
+"v": []
+},
+"tadb:christian mcbride big band": {
+"f": "2026-12-26",
 "v": []
 },
 "tadb:christina aguilera": {
@@ -1936353,6 +1944121,10 @@
 "tadb:dallas good and richard reed parry": [],
 "tadb:dalton": [],
 "tadb:damh the bard": [],
+"tadb:damian lewis": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:damn freaks": [],
 "tadb:damned": [
 "Punk Rock",
@@ -1937146,6 +1944918,10 @@
 },
 "tadb:decomposition in agony": {
 "f": "2026-12-20",
+"v": []
+},
+"tadb:dee dee bridgewater and bill charlap": {
+"f": "2026-12-26",
 "v": []
 },
 "tadb:dee robinson": {
@@ -1937962,7 +1945738,10 @@
 "f": "2026-12-14",
 "v": []
 },
-"tadb:dragonflies": [],
+"tadb:dragonflies": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:dragonflies nigel godrich and dhani harrison": {
 "f": "2026-12-23",
 "v": []
@@ -1940119,6 +1947898,10 @@
 "Country"
 ],
 "tadb:florida rains and t a l k r a d i o": [],
+"tadb:flowers ghosts and echoes": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:flowers of rust": {
 "f": "2026-12-25",
 "v": []
@@ -1940126,6 +1947909,10 @@
 "tadb:flozigg": [],
 "tadb:flur": {
 "f": "2026-12-25",
+"v": []
+},
+"tadb:fly anakin": {
+"f": "2026-12-26",
 "v": []
 },
 "tadb:flying circus": {
@@ -1940355,6 +1948142,10 @@
 },
 "tadb:franklyn monk": {
 "f": "2026-12-14",
+"v": []
+},
+"tadb:franni cash": {
+"f": "2026-12-26",
 "v": []
 },
 "tadb:franz halasz": {
@@ -1941214,7 +1949005,10 @@
 "tadb:giovanni scorpio": [
 "Experimental"
 ],
-"tadb:giraffe": [],
+"tadb:giraffe": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:girl group": [
 "Pop"
 ],
@@ -1941433,6 +1949227,10 @@
 ],
 "tadb:good co": {
 "f": "2026-12-23",
+"v": []
+},
+"tadb:good health good wealth": {
+"f": "2026-12-26",
 "v": []
 },
 "tadb:good neighbours": {
@@ -1941829,7 +1949627,10 @@
 "Rock",
 "Rock/Pop"
 ],
-"tadb:guest list": [],
+"tadb:guest list": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:guided by voices": [
 "Indie Rock",
 "Rock/Pop"
@@ -1942151,6 +1949952,10 @@
 "tadb:hania rani": [
 "Classical"
 ],
+"tadb:hank tree": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:hank williams jr": [
 "Country"
 ],
@@ -1943183,7 +1950988,10 @@
 "Jazz"
 ]
 },
-"tadb:immersion": [],
+"tadb:immersion": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:immortal nightbody": {
 "f": "2026-12-23",
 "v": []
@@ -1943535,6 +1951343,13 @@
 "v": []
 },
 "tadb:itsalie": [],
+"tadb:itzhak perlman": {
+"f": "2026-12-26",
+"v": [
+"Violinist",
+"Classical"
+]
+},
 "tadb:ivan jacquin": {
 "f": "2026-12-25",
 "v": []
@@ -1944573,6 +1952388,12 @@
 "f": "2026-12-22",
 "v": []
 },
+"tadb:jimmie allen": {
+"f": "2026-12-26",
+"v": [
+"Country"
+]
+},
 "tadb:jimmie d and nicholas craven": {
 "f": "2026-12-14",
 "v": []
@@ -1945274,7 +1953095,10 @@
 "tadb:jon spencer": [
 "Rock"
 ],
-"tadb:jon von boehm": [],
+"tadb:jon von boehm": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:jon wolfe": {
 "f": "2026-12-23",
 "v": []
@@ -1946350,6 +1954174,13 @@
 ]
 },
 "tadb:kid francescoli": [],
+"tadb:kid laroi": {
+"f": "2026-12-26",
+"v": [
+"Rap",
+"Urban/R&B"
+]
+},
 "tadb:kid wise": [],
 "tadb:kids return": {
 "f": "2026-12-14",
@@ -1946389,6 +1954220,10 @@
 "v": []
 },
 "tadb:killers confession": [],
+"tadb:killian walsh": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:killing of a sacred deer": {
 "f": "2026-12-25",
 "v": []
@@ -1946747,6 +1954582,10 @@
 },
 "tadb:krislyn arthurs": {
 "f": "2026-12-23",
+"v": []
+},
+"tadb:kristin chenoweth f murray abraham et al": {
+"f": "2026-12-26",
 "v": []
 },
 "tadb:kristin hersh": [
@@ -1947216,6 +1955055,10 @@
 "v": []
 },
 "tadb:lavenue": [],
+"tadb:law d soul": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:lawful chaotic": [
 "Barber Beats"
 ],
@@ -1947356,6 +1955199,10 @@
 },
 "tadb:legacy pilots": {
 "f": "2026-12-25",
+"v": []
+},
+"tadb:legendary ten seconds": {
+"f": "2026-12-26",
 "v": []
 },
 "tadb:legendary trainhoppers": {
@@ -1947645,6 +1955492,13 @@
 "f": "2026-12-26",
 "v": [
 "Hip-Hop"
+]
+},
+"tadb:lil wayne": {
+"f": "2026-12-26",
+"v": [
+"Hip-Hop",
+"Urban/R&B"
 ]
 },
 "tadb:lil yachty": [
@@ -1948013,6 +1955867,13 @@
 "f": "2026-12-25",
 "v": []
 },
+"tadb:loreen": {
+"f": "2026-12-26",
+"v": [
+"Pop",
+"Electronic"
+]
+},
 "tadb:lorenzo bedini": {
 "f": "2026-12-25",
 "v": []
@@ -1948121,7 +1955982,10 @@
 "f": "2026-12-20",
 "v": []
 },
-"tadb:low girl": [],
+"tadb:low girl": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:low v and aexion": [],
 "tadb:low water bridge band": {
 "f": "2026-12-23",
@@ -1949573,6 +1957437,10 @@
 "f": "2026-12-22",
 "v": []
 },
+"tadb:medium build": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:meg mac": [
 "Singer Songwriter"
 ],
@@ -1949634,6 +1957502,12 @@
 "v": [
 "Pop",
 "Rock/Pop"
+]
+},
+"tadb:melanie martinez": {
+"f": "2026-12-26",
+"v": [
+"Indie Pop"
 ]
 },
 "tadb:melinda hagan": {
@@ -1951805,6 +1959679,10 @@
 "f": "2026-12-20",
 "v": []
 },
+"tadb:nodega": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:noe preszow": {
 "f": "2026-12-22",
 "v": []
@@ -1952451,6 +1960329,10 @@
 "f": "2026-12-25",
 "v": []
 },
+"tadb:orquestra pacifico tropical": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:osamason": {
 "f": "2026-12-26",
 "v": []
@@ -1952577,7 +1960459,10 @@
 },
 "tadb:p h a n t o m 2 7": [],
 "tadb:p j m bond": [],
-"tadb:p rish": [],
+"tadb:p rish": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:p st": {
 "f": "2026-12-20",
 "v": []
@@ -1953918,6 +1961803,10 @@
 "f": "2026-12-20",
 "v": []
 },
+"tadb:purbayan chatterjee and mark lettieri": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:purelink": {
 "f": "2026-12-26",
 "v": []
@@ -1954476,6 +1962365,13 @@
 "Country"
 ]
 },
+"tadb:ray wylie hubbard": {
+"f": "2026-12-26",
+"v": [
+"Rock",
+"Rock/Pop"
+]
+},
 "tadb:raye": {
 "f": "2026-12-23",
 "v": [
@@ -1954608,7 +1962504,10 @@
 "f": "2026-12-20",
 "v": []
 },
-"tadb:regrowth": [],
+"tadb:regrowth": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:reigns": [],
 "tadb:rein": {
 "f": "2026-12-25",
@@ -1954862,6 +1962761,13 @@
 "Pop",
 "Britpop"
 ],
+"tadb:rick ross": {
+"f": "2026-12-26",
+"v": [
+"Hip-Hop",
+"Urban/R&B"
+]
+},
 "tadb:rick springfield": {
 "f": "2026-12-23",
 "v": [
@@ -1955294,6 +1963200,13 @@
 "f": "2026-12-14",
 "v": []
 },
+"tadb:roger joseph manning jr": {
+"f": "2026-12-26",
+"v": [
+"Pop",
+"Electronic"
+]
+},
 "tadb:roger sanchez": {
 "f": "2026-12-23",
 "v": [
@@ -1955401,6 +1963314,10 @@
 },
 "tadb:ronnie stone": {
 "f": "2026-12-25",
+"v": []
+},
+"tadb:roomful of teeth and gabriel kahane": {
+"f": "2026-12-26",
 "v": []
 },
 "tadb:rooms without doors": [],
@@ -1955712,10 +1963629,17 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:ryan charles": [],
+"tadb:ryan charles": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:ryan david green": [],
 "tadb:ryan ellis": {
 "f": "2026-12-14",
+"v": []
+},
+"tadb:ryan hamilton": {
+"f": "2026-12-26",
 "v": []
 },
 "tadb:ryan hartt": {
@@ -1955970,6 +1963894,10 @@
 "Hard Rock",
 "Rock/Pop"
 ],
+"tadb:sammy hagar and the best of all worlds band": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:sammy virji": {
 "f": "2026-12-22",
 "v": []
@@ -1956195,7 +1964123,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:sawyer hill": [],
+"tadb:sawyer hill": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:saxophones": [
 "Unknown"
 ],
@@ -1957774,6 +1965705,10 @@
 "f": "2026-12-23",
 "v": []
 },
+"tadb:sova": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:space afrika": {
 "f": "2026-12-20",
 "v": []
@@ -1958103,6 +1966038,10 @@
 "f": "2026-12-23",
 "v": []
 },
+"tadb:stephen stanley": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:stephen wilson jr": [
 "Country"
 ],
@@ -1958151,6 +1966090,10 @@
 },
 "tadb:steve boyd and the loners": {
 "f": "2026-12-22",
+"v": []
+},
+"tadb:steve cole": {
+"f": "2026-12-26",
 "v": []
 },
 "tadb:steve cropper and the midnight hour": [],
@@ -1958452,6 +1966395,10 @@
 "f": "2026-12-23",
 "v": []
 },
+"tadb:stuck": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:studio electrophonique": {
 "f": "2026-12-22",
 "v": []
@@ -1958481,6 +1966428,10 @@
 },
 "tadb:subverge": [],
 "tadb:sudoestemara": [],
+"tadb:suede aka the london suede": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:sugababes": {
 "f": "2026-12-23",
 "v": [
@@ -1958870,6 +1966821,10 @@
 "f": "2026-12-23",
 "v": []
 },
+"tadb:tasha layton": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:tashi dorji": {
 "f": "2026-12-22",
 "v": []
@@ -1959195,7 +1967150,10 @@
 "tadb:terri clark": [
 "Country"
 ],
-"tadb:terrian": [],
+"tadb:terrian": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:terry callier": [
 "Guitarist",
 "Jazz"
@@ -1960294,7 +1968252,10 @@
 "v": []
 },
 "tadb:twang": [],
-"tadb:twanguero": [],
+"tadb:twanguero": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:twenty one pilots": [
 "Alternative Rock",
 "Urban/R&B"
@@ -1960625,6 +1968586,10 @@
 "v": []
 },
 "tadb:unwell": [],
+"tadb:upperroom": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:upsammy and valentina magaletti": {
 "f": "2026-12-20",
 "v": []
@@ -1962263,7 +1970228,10 @@
 "f": "2026-12-23",
 "v": []
 },
-"tadb:young martyrs": [],
+"tadb:young martyrs": {
+"f": "2026-12-26",
+"v": []
+},
 "tadb:young miko": {
 "f": "2026-12-20",
 "v": [
@@ -1963513,6 +1971481,10 @@
 "hasta": "2027-02-20",
 "vivo": true
 },
+"tidal:https://tidal.com/album/421098880": {
+"hasta": "2027-02-24",
+"vivo": true
+},
 "tidal:https://tidal.com/album/421118784": {
 "hasta": "2027-02-11",
 "vivo": true
@@ -1963709,6 +1971681,10 @@
 "hasta": "2027-02-24",
 "vivo": true
 },
+"tidal:https://tidal.com/album/423793004": {
+"hasta": "2027-02-24",
+"vivo": true
+},
 "tidal:https://tidal.com/album/423797634": {
 "hasta": "2027-02-18",
 "vivo": true
@@ -1963783,6 +1971759,10 @@
 },
 "tidal:https://tidal.com/album/424997543": {
 "hasta": "2027-02-06",
+"vivo": true
+},
+"tidal:https://tidal.com/album/425175202": {
+"hasta": "2027-02-24",
 "vivo": true
 },
 "tidal:https://tidal.com/album/425254953": {
@@ -1964049,6 +1972029,10 @@
 "hasta": "2027-02-12",
 "vivo": true
 },
+"tidal:https://tidal.com/album/430545680": {
+"hasta": "2027-02-24",
+"vivo": true
+},
 "tidal:https://tidal.com/album/430678990": {
 "hasta": "2027-02-06",
 "vivo": true
@@ -1964072,6 +1972056,14 @@
 "tidal:https://tidal.com/album/430783343": {
 "hasta": "2027-01-06",
 "vivo": false
+},
+"tidal:https://tidal.com/album/430794584": {
+"hasta": "2027-02-24",
+"vivo": true
+},
+"tidal:https://tidal.com/album/430795687": {
+"hasta": "2027-02-24",
+"vivo": true
 },
 "tidal:https://tidal.com/album/430878176": {
 "hasta": "2027-02-06",
@@ -1964553,6 +1972545,10 @@
 "hasta": "2027-01-08",
 "vivo": false
 },
+"tidal:https://tidal.com/album/438955988": {
+"hasta": "2027-01-09",
+"vivo": false
+},
 "tidal:https://tidal.com/album/439018338": {
 "hasta": "2027-02-12",
 "vivo": true
@@ -1964649,6 +1972645,10 @@
 "hasta": "2027-02-06",
 "vivo": true
 },
+"tidal:https://tidal.com/album/440469641": {
+"hasta": "2027-02-24",
+"vivo": true
+},
 "tidal:https://tidal.com/album/440559411": {
 "hasta": "2027-02-23",
 "vivo": true
@@ -1964680,6 +1972680,10 @@
 "tidal:https://tidal.com/album/440976408": {
 "hasta": "2027-01-06",
 "vivo": false
+},
+"tidal:https://tidal.com/album/441114399": {
+"hasta": "2027-02-24",
+"vivo": true
 },
 "tidal:https://tidal.com/album/441267825": {
 "hasta": "2027-02-23",
@@ -1967373,6 +1975377,10 @@
 "hasta": "2027-02-20",
 "vivo": true
 },
+"tidal:https://tidal.com/album/490904624": {
+"hasta": "2027-02-24",
+"vivo": true
+},
 "tidal:https://tidal.com/album/490942889": {
 "hasta": "2027-02-12",
 "vivo": true
@@ -1967494,6 +1975502,10 @@
 "vivo": true
 },
 "tidal:https://tidal.com/album/494310173": {
+"hasta": "2027-02-24",
+"vivo": true
+},
+"tidal:https://tidal.com/album/494370260": {
 "hasta": "2027-02-24",
 "vivo": true
 },
@@ -1968413,6 +1976425,10 @@
 "hasta": "2027-02-12",
 "vivo": true
 },
+"tidal:https://tidal.com/album/514286718": {
+"hasta": "2027-02-24",
+"vivo": true
+},
 "tidal:https://tidal.com/album/514301989": {
 "hasta": "2027-02-18",
 "vivo": true
@@ -1968601,6 +1976617,10 @@
 "hasta": "2027-02-12",
 "vivo": true
 },
+"tidal:https://tidal.com/album/518033304": {
+"hasta": "2027-02-24",
+"vivo": true
+},
 "tidal:https://tidal.com/album/518090111": {
 "hasta": "2027-02-06",
 "vivo": true
@@ -1968763,6 +1976783,10 @@
 },
 "tidal:https://tidal.com/album/521623759": {
 "hasta": "2027-02-12",
+"vivo": true
+},
+"tidal:https://tidal.com/album/522041135": {
+"hasta": "2027-02-24",
 "vivo": true
 },
 "tidal:https://tidal.com/album/522062409": {
@@ -1969581,6 +1977605,10 @@
 "hasta": "2027-02-10",
 "vivo": true
 },
+"tidal:https://tidal.com/album/543430401": {
+"hasta": "2027-02-24",
+"vivo": true
+},
 "tidal:https://tidal.com/album/543529784": {
 "hasta": "2027-02-06",
 "vivo": true
@@ -1969651,6 +1977679,10 @@
 },
 "tidal:https://tidal.com/album/545109475": {
 "hasta": "2027-02-06",
+"vivo": true
+},
+"tidal:https://tidal.com/album/545367286": {
+"hasta": "2027-02-24",
 "vivo": true
 },
 "tidal:https://tidal.com/album/545436477": {
@@ -1970717,6 +1978749,10 @@
 "hasta": "2027-02-06",
 "vivo": true
 },
+"tidal:https://tidal.com/album/573478833": {
+"hasta": "2027-02-24",
+"vivo": true
+},
 "tidal:https://tidal.com/album/573516340": {
 "hasta": "2027-02-06",
 "vivo": true
@@ -1971276,6 +1979312,7 @@
 "wd:Q110026384": [],
 "wd:Q110223135": [],
 "wd:Q110596363": [],
+"wd:Q110630051": [],
 "wd:Q110661297": [
 "Afrobeat",
 "African popular music"
@@ -1971299,6 +1979336,11 @@
 ],
 "wd:Q110789330": [],
 "wd:Q110818562": [],
+"wd:Q1108375": [
+"pop music",
+"soft rock",
+"baroque pop"
+],
 "wd:Q110864081": [],
 "wd:Q110876429": [],
 "wd:Q110880366": [
@@ -1971758,12 +1979800,14 @@
 ],
 "wd:Q123000688": [],
 "wd:Q123014674": [],
+"wd:Q123125373": [],
 "wd:Q123226749": [],
 "wd:Q123239748": [
 "shoegaze"
 ],
 "wd:Q123248567": [],
 "wd:Q123312434": [],
+"wd:Q123418504": [],
 "wd:Q123457005": [],
 "wd:Q123495909": [],
 "wd:Q123517129": [],
@@ -1972468,6 +1980512,7 @@
 "Southern metal",
 "stoner metal"
 ],
+"wd:Q1443979": [],
 "wd:Q1448175": [
 "heavy metal music",
 "hard rock"
@@ -1972588,6 +1980633,9 @@
 "pop rock",
 "pop-punk"
 ],
+"wd:Q1514729": [
+"country music"
+],
 "wd:Q1517721": [
 "synth-punk",
 "dance-punk",
@@ -1972677,6 +1980725,20 @@
 ],
 "wd:Q154895": [
 "classical music"
+],
+"wd:Q155700": [
+"contemporary R&B",
+"pop music",
+"hip-hop"
+],
+"wd:Q15615": [
+"Southern hip-hop",
+"bounce music",
+"gangsta rap",
+"trap music",
+"pop rap",
+"hardcore hip-hop",
+"dirty south"
 ],
 "wd:Q156322": [
 "pop music",
@@ -1974291,6 +1982353,10 @@
 "alternative rock",
 "jazz fusion"
 ],
+"wd:Q233529": [
+"jazz",
+"vocal music"
+],
 "wd:Q233750": [
 "pop music"
 ],
@@ -1974668,6 +1982734,9 @@
 "alternative music",
 "jazz"
 ],
+"wd:Q270534": [
+"pop music"
+],
 "wd:Q27058578": [],
 "wd:Q2706308": [
 "hip-hop",
@@ -1974731,6 +1982800,11 @@
 "wd:Q275059": [
 "rock music",
 "hard rock"
+],
+"wd:Q27655361": [
+"K-pop",
+"J-pop",
+"dance-pop"
 ],
 "wd:Q276620": [
 "indie rock"
@@ -1975007,6 +1983081,14 @@
 ],
 "wd:Q297210": [
 "thrash metal"
+],
+"wd:Q297831": [
+"Southern hip-hop",
+"gangsta rap",
+"mafioso rap",
+"trap music",
+"hardcore hip-hop",
+"dirty south"
 ],
 "wd:Q2978793": [
 "alternative country",
@@ -1975467,6 +1983549,9 @@
 ],
 "wd:Q341387": [
 "thrash metal"
+],
+"wd:Q342533": [
+"Shakespearean comedy"
 ],
 "wd:Q34389": [
 "pop music",
@@ -1975996,6 +1984081,10 @@
 "wd:Q442207": [
 "country music"
 ],
+"wd:Q44333953": [
+"Latin trap",
+"reggaeton"
+],
 "wd:Q443851": [
 "gothic metal",
 "industrial metal",
@@ -1976237,6 +1984326,13 @@
 "jazz",
 "free jazz"
 ],
+"wd:Q471656": [
+"dance music",
+"pop music",
+"film score",
+"ballet",
+"French house"
+],
 "wd:Q4725782": [
 "indie rock"
 ],
@@ -1976331,6 +1984427,17 @@
 "jazz",
 "new age music",
 "blue-eyed soul"
+],
+"wd:Q483376": [
+"pop music",
+"dance-pop",
+"indie pop",
+"indie rock",
+"trip hop",
+"Eurodance",
+"trance",
+"electropop",
+"music of Sweden"
 ],
 "wd:Q4833780": [
 "indie rock"
@@ -1977541,6 +1985648,9 @@
 "country music",
 "folk music"
 ],
+"wd:Q6730886": [
+"dream pop"
+],
 "wd:Q6735227": [
 "country music",
 "folk music"
@@ -1978134,6 +1986244,9 @@
 "film score",
 "video game music"
 ],
+"wd:Q76387": [
+"classical music"
+],
 "wd:Q764671": [
 "hardcore punk",
 "New York hardcore"
@@ -1978192,6 +1986305,7 @@
 "traditional heavy metal"
 ],
 "wd:Q77359253": [],
+"wd:Q7738318": [],
 "wd:Q7739122": [],
 "wd:Q7739621": [
 "alternative rock"
@@ -1978318,6 +1986432,14 @@
 "wd:Q826598": [
 "funk",
 "soul"
+],
+"wd:Q82890761": [
+"Australian hip-hop",
+"contemporary R&B",
+"pop music",
+"emo rap",
+"pop-punk",
+"alternative rock"
 ],
 "wd:Q829725": [
 "techno"
@@ -1978845,6 +1986967,7 @@
 "wdl:Q114133626": "garage pop",
 "wdl:Q1147692": "goregrind",
 "wdl:Q1147752": "incidental music",
+"wdl:Q1152184": "Shakespearean comedy",
 "wdl:Q115691081": "Chicago drill",
 "wdl:Q1162954": "French pop",
 "wdl:Q1165777": "UK garage",
@@ -1979195,6 +1987318,7 @@
 "wdl:Q488205": "singer-songwriter",
 "wdl:Q492264": "film score",
 "wdl:Q49451": "progressive rock",
+"wdl:Q4949812": "bounce music",
 "wdl:Q4965901": "Jersey club",
 "wdl:Q504635": "crossover",
 "wdl:Q507246": "serialism",
@@ -1979262,6 +1987386,7 @@
 "wdl:Q667659": "funk metal",
 "wdl:Q675553": "swamp rock",
 "wdl:Q677542": "riot grrrl",
+"wdl:Q685884": "vocal music",
 "wdl:Q6865341": "minimal wave",
 "wdl:Q6868046": "Minneapolis sound",
 "wdl:Q703778": "neo-psychedelia",
@@ -1979293,6 +1987418,7 @@
 "wdl:Q775614": "neofolk",
 "wdl:Q7800608": "desert blues",
 "wdl:Q783097": "college rock",
+"wdl:Q783243": "Australian hip-hop",
 "wdl:Q790188": "avant-garde jazz",
 "wdl:Q7915876": "variety",
 "wdl:Q7972788": "Wassoulou music",
@@ -1979714,6 +1987840,7 @@
 ],
 "wdp:Q110542300": [],
 "wdp:Q110588939": [],
+"wdp:Q110630051": [],
 "wdp:Q110661297": [
 "Q388296",
 "Q972634"
@@ -1979728,6 +1987855,11 @@
 ],
 "wdp:Q110789330": [],
 "wdp:Q110818457": [],
+"wdp:Q1108375": [
+"Q37073",
+"Q217191",
+"Q46046"
+],
 "wdp:Q110877092": [
 "Q213714",
 "Q43343",
@@ -1980012,6 +1988144,9 @@
 ],
 "wdp:Q118105374": [],
 "wdp:Q118122908": [],
+"wdp:Q1181292": [
+"Q484641"
+],
 "wdp:Q118142854": [],
 "wdp:Q118179875": [
 "Q183504",
@@ -1980021,6 +1988156,9 @@
 "Q187760",
 "Q598929",
 "Q104695865"
+],
+"wdp:Q1182355": [
+"Q11366"
 ],
 "wdp:Q118347398": [],
 "wdp:Q11883685": [],
@@ -1980084,6 +1988222,9 @@
 "Q4965901",
 "Q111133884"
 ],
+"wdp:Q121842162": [
+"Q37073"
+],
 "wdp:Q122020": [
 "Q484641",
 "Q187760",
@@ -1980120,6 +1988261,7 @@
 "Q39046859",
 "Q2687544"
 ],
+"wdp:Q123125373": [],
 "wdp:Q12314110": [],
 "wdp:Q123154773": [
 "Q132438",
@@ -1980130,6 +1988272,7 @@
 "Q8341"
 ],
 "wdp:Q123312434": [],
+"wdp:Q123418504": [],
 "wdp:Q123583502": [],
 "wdp:Q123786384": [
 "Q11399",
@@ -1980717,6 +1988860,19 @@
 "Q11366",
 "Q183504"
 ],
+"wdp:Q14045": [
+"Q170611",
+"Q251192",
+"Q817138",
+"Q205560",
+"Q193207",
+"Q20502",
+"Q9778",
+"Q325504",
+"Q757143",
+"Q3071",
+"Q11366"
+],
 "wdp:Q140460265": [],
 "wdp:Q140500423": [
 "Q11399",
@@ -1980824,6 +1988980,7 @@
 "wdp:Q1433019": [
 "Q209137"
 ],
+"wdp:Q1443979": [],
 "wdp:Q14517": [
 "Q28746819",
 "Q383982",
@@ -1980896,6 +1989053,9 @@
 "Q3724735",
 "Q10926"
 ],
+"wdp:Q1514729": [
+"Q83440"
+],
 "wdp:Q1518141": [
 "Q193207"
 ],
@@ -1980967,6 +1989127,20 @@
 "wdp:Q15505142": [],
 "wdp:Q1550617": [
 "Q49451"
+],
+"wdp:Q155700": [
+"Q850412",
+"Q37073",
+"Q11401"
+],
+"wdp:Q15615": [
+"Q1253172",
+"Q4949812",
+"Q753679",
+"Q2913982",
+"Q2572585",
+"Q966564",
+"Q8560269"
 ],
 "wdp:Q15640990": [],
 "wdp:Q1573910": [
@@ -1981410,6 +1989584,9 @@
 ],
 "wdp:Q18162802": [
 "Q20474"
+],
+"wdp:Q181683": [
+"Q37073"
 ],
 "wdp:Q1817575": [
 "Q753520"
@@ -1982058,6 +1990235,12 @@
 "Q2280497",
 "Q438476"
 ],
+"wdp:Q223768": [
+"Q484641",
+"Q487914",
+"Q11366",
+"Q3071"
+],
 "wdp:Q224002": [
 "Q9730"
 ],
@@ -1982124,6 +1990307,9 @@
 "Q2256407",
 "Q9794"
 ],
+"wdp:Q2307426": [
+"Q45981"
+],
 "wdp:Q23199048": [
 "Q193355"
 ],
@@ -1982133,6 +1990319,10 @@
 "wdp:Q232193": [
 "Q37073",
 "Q43343"
+],
+"wdp:Q233529": [
+"Q8341",
+"Q685884"
 ],
 "wdp:Q233932": [
 "Q37073"
@@ -1982495,6 +1990685,11 @@
 "Q8341",
 "Q28746819"
 ],
+"wdp:Q27655361": [
+"Q213665",
+"Q131578",
+"Q211756"
+],
 "wdp:Q27671029": [],
 "wdp:Q27671080": [
 "Q1253172",
@@ -1982503,6 +1990698,9 @@
 "Q16829781",
 "Q111133884",
 "Q65089257"
+],
+"wdp:Q276745": [
+"Q37073"
 ],
 "wdp:Q27677163": [],
 "wdp:Q277230": [
@@ -1982622,6 +1990820,10 @@
 "Q11366",
 "Q3231749"
 ],
+"wdp:Q29016765": [
+"Q842324",
+"Q11366"
+],
 "wdp:Q2902279": [
 "Q1253172",
 "Q141459",
@@ -1982659,6 +1990861,14 @@
 ],
 "wdp:Q2964809": [
 "Q11366"
+],
+"wdp:Q297831": [
+"Q1253172",
+"Q753679",
+"Q9302696",
+"Q2913982",
+"Q966564",
+"Q8560269"
 ],
 "wdp:Q298726": [
 "Q790188"
@@ -1982798,6 +1991008,12 @@
 "Q188994",
 "Q212688",
 "Q54365"
+],
+"wdp:Q316301": [
+"Q11399",
+"Q484641",
+"Q268253",
+"Q131272"
 ],
 "wdp:Q316873": [
 "Q3840596",
@@ -1982995,6 +1991211,9 @@
 ],
 "wdp:Q341387": [
 "Q483352"
+],
+"wdp:Q342533": [
+"Q1152184"
 ],
 "wdp:Q3437069": [],
 "wdp:Q34389": [
@@ -1983462,6 +1991681,10 @@
 "Q22991878",
 "Q25094849"
 ],
+"wdp:Q44333953": [
+"Q54329757",
+"Q202930"
+],
 "wdp:Q443418": [
 "Q11399"
 ],
@@ -1983625,6 +1991848,13 @@
 "wdp:Q471477": [
 "Q8341",
 "Q211781"
+],
+"wdp:Q471656": [
+"Q316930",
+"Q37073",
+"Q492264",
+"Q4851628",
+"Q1455292"
 ],
 "wdp:Q4725782": [
 "Q183504"
@@ -1984129,6 +1992359,12 @@
 "Q83440",
 "Q186170"
 ],
+"wdp:Q55656955": [
+"Q188450",
+"Q1298934",
+"Q842324",
+"Q95469495"
+],
 "wdp:Q557384": [
 "Q41343"
 ],
@@ -1984577,8 +1992813,14 @@
 "wdp:Q670335": [
 "Q487965"
 ],
+"wdp:Q6730886": [
+"Q592330"
+],
 "wdp:Q6737336": [
 "Q8341"
+],
+"wdp:Q6766078": [
+"Q2332751"
 ],
 "wdp:Q6768712": [],
 "wdp:Q678142": [
@@ -1984975,6 +1993217,9 @@
 "Q492264",
 "Q1062702"
 ],
+"wdp:Q76387": [
+"Q9730"
+],
 "wdp:Q7639373": [
 "Q235858"
 ],
@@ -1985019,6 +1993264,7 @@
 "wdp:Q7729314": [
 "Q183862"
 ],
+"wdp:Q7738318": [],
 "wdp:Q7739122": [],
 "wdp:Q7739621": [
 "Q11366"
@@ -1985153,6 +1993399,10 @@
 "Q38848",
 "Q57143"
 ],
+"wdp:Q81624": [
+"Q37073",
+"Q187760"
+],
 "wdp:Q81625056": [],
 "wdp:Q816495": [
 "Q11366"
@@ -1985185,6 +1993435,14 @@
 "wdp:Q826598": [
 "Q164444",
 "Q131272"
+],
+"wdp:Q82890761": [
+"Q783243",
+"Q850412",
+"Q37073",
+"Q12362064",
+"Q487914",
+"Q11366"
 ],
 "wdp:Q831841": [
 "Q1298934",
