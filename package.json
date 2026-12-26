@@ -7,6 +7,6 @@
     "playwright": "1.63.0"
   },
   "optionalDependencies": {
-    "lighthouse": "12.6.1"
+    "lighthouse": "13.9.1"
   }
 }
