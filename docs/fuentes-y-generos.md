@@ -135,8 +135,8 @@ Con reseña por familia: country 57,7 · blues 56,6 · folk 46,4 · metal 41,6 �
 ### MusicBrainz (`scraper/musicbrainz.py`, `scraper/volcado_mb.py`)
 - **Entrada:** artista y título, o el identificador si la fuente lo trae (`por_gid`). **Salida:** identificador, fecha, tipo, idioma, sello, enlaces, créditos.
 - **Límite:** 1 petición por segundo en total. Es del proyecto, no de la máquina: **decidido no repartirlo en varias máquinas**; la salida es el índice local.
-- **Índice local:** `volcados.yml` (domingos) baja el volcado de álbumes (~1 GB) y deja un índice de álbumes y EP desde 2023 (41 MB, 8 min 44 s).
-  No va a git: vive en la caché de Actions. El volcado de artistas pesa 1,78 GB y también se procesa ahí.
+- **Índice local:** `volcados.yml` (viernes) baja el volcado de álbumes (~1 GB) y deja un índice de álbumes y EP desde 2023 (41 MB, 8 min 44 s).
+  No va a git: vive en la caché de Actions. Los artistas, aparte (`docs/web.md`).
 - **Reglas de emparejado:** parecido mínimo 0,86 (60 % título, 40 % artista), con preferencia por el álbum. Solo 18 de 17.509 parejas bajan de 0,95.
 - **Lo no encontrado** caduca a los 10 días de forma escalonada; un volcado nuevo pone al día fecha y tipo sin red (`musicbrainz.py:212-222`).
 - **Créditos:** hasta 300 discos antiguos por carga (`data/config.yaml:47`); los nuevos los traen en la misma llamada.

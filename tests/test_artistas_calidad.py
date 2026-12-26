@@ -2,6 +2,7 @@
 popularidad con estado y la comprobación de calidad de validar. Sin red."""
 import datetime as dt
 import json
+from types import SimpleNamespace
 
 from scraper import artistas as A
 from scraper import artistas_ficha, artistas_nombres
@@ -97,24 +98,22 @@ def test_unir_por_nombre_no_adivina_y_se_rehace():
 
 
 def test_los_nombres_se_resuelven_con_el_indice_sin_preguntar(tmp_path, monkeypatch):
-    """N9.103-5.10: un solo artista con ese nombre en todo MusicBrainz → ese; ninguno → no está; homónimos o nombre no buscado → se pregunta."""
-    from scraper.volcado_mb import IndiceArtistas
+    """N9.103-5.10: un solo artista con ese nombre en todo MusicBrainz → ese; ninguno → no está; homónimos → se pregunta."""
     monkeypatch.setattr(artistas_nombres, "ruta", lambda r: str(tmp_path / r.replace("/", "_")))
-    ind = IndiceArtistas()
-    ind._nombres.update({"unico": {"M1"}, "memoriam": {"M2", "M3"}})
-    ind.buscados = {"unico", "memoriam", "nadie"}
+    nombres = {"The Unico": ["M1"], "Memoriam": ["M2", "M3"]}
+    ind = SimpleNamespace(por_nombre=lambda n: nombres.get(n, []))
     urls = []
 
     class Nav:
         def get(s, url, **k):
             urls.append(url)
             return type("R", (), {"estado": 200, "texto": json.dumps({"artists": []})})()
-    discos = [{"artista": n, "id": n} for n in ("The Unico", "Memoriam", "Nadie", "Nuevo")]
+    discos = [{"artista": n, "id": n} for n in ("The Unico", "Memoriam", "Nadie")]
     cfg = {"rutas": {}, "artistas": {"resolver_nombres": {"maximo": 5}}}
     res, _ = artistas_nombres.resolver_nombres(cfg, discos, Nav(), ind=ind)
-    assert {k: v["m"] for k, v in res.items()} == {"unico": "M1"} and len(urls) == 2 and not any("Nadie" in u or "Unico" in u for u in urls)
-    ind._nombres["nadie"] = {"M4"}                                                       # el volcado siguiente ya lo trae: no se espera a que caduque el «no está»
-    assert artistas_nombres.resolver_nombres(cfg, discos, Nav(), ind=ind)[0]["nadie"]["m"] == "M4" and len(urls) == 2
+    assert {k: v["m"] for k, v in res.items()} == {"unico": "M1"} and len(urls) == 1 and "Memoriam" in urls[0]
+    nombres["Nadie"] = ["M4"]                                                   # el volcado siguiente ya lo trae: no se espera a que caduque el «no está»
+    assert artistas_nombres.resolver_nombres(cfg, discos, Nav(), ind=ind)[0]["nadie"]["m"] == "M4" and len(urls) == 1
 
 
 def test_popularidad_sin_dato_y_no_preguntado():             # 5.11

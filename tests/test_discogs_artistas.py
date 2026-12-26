@@ -3,6 +3,8 @@ import datetime as dt
 import gzip
 import io
 import json
+import lzma
+import sqlite3
 
 import pytest
 
@@ -42,17 +44,17 @@ def test_el_ultimo_volcado_aunque_acabe_de_empezar_el_anio():
 
 def test_el_texto_llega_a_la_ficha_solo_si_no_hay_wikipedia(tmp_path, monkeypatch):
     from scraper import artistas as A
-    from scraper.volcado_mb import IndiceArtistas
-    indice = str(tmp_path / "i.jsonl.gz")
-    with gzip.open(indice, "wt", encoding="utf-8") as f:
-        for fila in ({"_cabecera": {"volcado": "v"}}, {"t": "artistas", "id": M, "name": "Uno", "relations": [{"type": "discogs", "url": {"resource": "https://www.discogs.com/artist/77"}}]},
-                     {"_fin": {"artistas": 1}}):
-            f.write(json.dumps(fila) + "\n")
+    from scraper.volcado_artistas import IndiceArtistas, _clave, _paquete, construir
+    indice, vacio = str(tmp_path / "i.db"), tmp_path / "v.tar.xz"
+    vacio.write_bytes(lzma.compress(b""))
+    construir({"volcados": {"artistas": {"minimo_filas": 0}, "grupos": {"minimo_filas": 0}}}, {"artistas": vacio, "grupos": vacio}, set(), indice, "v")
+    with sqlite3.connect(indice) as db:
+        db.execute("INSERT INTO ficha VALUES (?, ?)", (_clave(M), _paquete({"id": M, "relations": [{"type": "discogs", "url": {"resource": "https://www.discogs.com/artist/77"}}]})))
     texto = "Uno is a rock band from Chicago, formed in 2020 by four friends who met at school."
     xml = f"<artists><artist><id>7</id><name>No</name><profile>{texto}</profile></artist><artist><id>77</id><name>Uno</name><profile>{texto}</profile></artist></artists>"
     nav = Nav({"data/": "discogs_20261201_artists.xml.gz"}, gzip.compress(xml.encode()))
     assert completar(nav, {"base": "https://d/", "minimo_letras": 80, "letras": 600}, indice) == 1
-    ind = IndiceArtistas.cargar(indice)                          # sigue entero: conserva su línea de cierre
+    ind = IndiceArtistas.cargar(indice)                        
     assert ind.perfiles == {M: {"t": texto, "u": "https://www.discogs.com/artist/77"}}
 
     monkeypatch.setattr(A, "ruta", lambda r: r)
@@ -69,13 +71,13 @@ def test_apagado_no_se_llama_a_su_web_y_un_bloqueo_se_dice_sin_romper_nada(monke
     """22-dic: data.discogs.com respondió 403 y se apagó con ese único fallo. N9.660: si se enciende y falla, se dice qué contestó y se sigue."""
     import inspect
 
-    from scraper import discogs_artistas, volcado_mb
+    from scraper import discogs_artistas, volcado_artistas
     from scraper.http import Bloqueado
 
     def corta(nav, base):
         raise Bloqueado("data.discogs.com: HTTP 403")
     monkeypatch.setattr(discogs_artistas, "ultimo", corta)
     assert discogs_artistas.main() == 0 and "HTTP 403" in capsys.readouterr().out
-    fuente = inspect.getsource(volcado_mb)
+    fuente = inspect.getsource(volcado_artistas)
     assert fuente.index('(cfg.get("discogs") or {}).get("activo")') < fuente.index("completar(nav")
 

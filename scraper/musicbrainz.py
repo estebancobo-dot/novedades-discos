@@ -68,7 +68,7 @@ class MusicBrainz:
     def __init__(self, nav: Navegador, ruta_cache: str, umbral: float = 0.86, dias_reintento: int = 10,
                  dispersion_dias: int = 0, factor_reintento_max: int = 1, local=None, max_llamadas: int = 0,
                  escalonar_volcado: bool = True, detalles=None, fichas=None):
-        self.fichas = fichas                # N9.655: índice semanal de artistas (volcado_mb.IndiceArtistas) o None: para refrescar géneros y etiquetas
+        self.fichas = fichas                # N9.655: índice semanal de artistas (volcado_artistas.IndiceArtistas) o None: para refrescar géneros y etiquetas
         self.detalles = detalles            # N9.653: los detalles de la copia completa (detalles_mb.Detalles) o None: se miran ANTES de la API
         self.desde_detalles = 0
         self.escalonar_volcado = escalonar_volcado      # N9.316: False = un volcado nuevo invalida todos los «no encontrado» a la vez (como antes)
@@ -438,10 +438,11 @@ class MusicBrainz:
         if k in self.cache:
             res, fichas = self.cache[k], getattr(self, "fichas", None)
             # N9.655: se guardaba para siempre: un artista sin etiquetas el primer día se quedaba sin ellas aunque MusicBrainz ya las tuviera
-            if fichas and res.get("volcado") != fichas.volcado and (f := fichas.ficha(mbid)):
+            if fichas is not None and res.get("volcado") != fichas.volcado and (f := fichas.ficha(mbid)):
                 res.update({**{c: v for c, v in _generos(f).items() if v}, "volcado": fichas.volcado})
             return res
-        d = self._json(url_ficha(mbid)[len(API):], guardar=True)      # N9.668: la fase `artistas` lee de aquí el origen y los miembros; sin guardarla, la pedía otra vez
+        de_la_copia = self.fichas.ficha(mbid) if self.fichas is not None else None      # N9.675: trae a todos los que tienen un disco reciente; solo se pregunta por los creados después
+        d = de_la_copia or self._json(url_ficha(mbid)[len(API):], guardar=True)      # N9.668: la fase `artistas` lee de aquí el origen y los miembros; sin guardarla, la pedía otra vez
         if d is None:
             return {}
         res = {
@@ -449,6 +450,7 @@ class MusicBrainz:
             "pais": d.get("country"),
             **_generos(d),
             "enlaces": {},
+            **({"volcado": self.fichas.volcado} if de_la_copia else {}),
         }
         for u in d.get("relations", []):
             url = (u.get("url") or {}).get("resource")

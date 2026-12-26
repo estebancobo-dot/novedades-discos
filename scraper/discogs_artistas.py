@@ -1,6 +1,6 @@
 """Texto de presentación de los artistas sin Wikipedia, del volcado mensual de Discogs (N9.412; datos CC0, https://data.discogs.com).
 
-Lo llama `scraper.volcado_mb` al hacer el índice de artistas (volcados.yml, una vez por volcado). El enlace es exacto: MusicBrainz dice qué número de
+Lo llama `scraper.volcado_artistas` al hacer el índice de artistas (volcados.yml, una vez por volcado). El enlace es exacto: MusicBrainz dice qué número de
 Discogs tiene cada artista. El fichero (~500 MB) se lee al vuelo, sin guardarlo, y solo queda el texto de los nuestros. Ajustes: data/volcados.yaml → discogs."""
 from __future__ import annotations
 
@@ -9,12 +9,13 @@ import gzip
 import html
 import json
 import re
+import sqlite3
+import zlib
 from collections.abc import Iterator
 
 import py3langid
 
 from .artistas_ficha import _recortar as recortar
-from .ficheros import escribir
 
 RX_NUMERO = re.compile(r"discogs\.com/(?:[a-z]{2}/)?artist/(\d+)")
 RX_LISTAS = re.compile(r"(?im)^[ \t]*(?:\[[bui]\])*[ \t]*(?:[\w&' -]{0,30}\b)?(?:members?|line-?ups?|personnel|musicians|styles?|genres?|websites?|years active|"
@@ -59,29 +60,29 @@ def ultimo(nav, base: str, hoy: dt.date | None = None) -> str | None:
 
 
 def completar(nav, cfg: dict, indice: str) -> int:
-    """Añade al índice de artistas una fila `perfiles` por artista con texto. Devuelve cuántos."""
-    numeros: dict[str, str] = {}
-    with gzip.open(indice, "rt", encoding="utf-8") as f:
-        lineas = f.readlines()
-    for l in lineas:
-        d = json.loads(l) if '"discogs"' in l else {}
-        for r in d.get("relations") or []:
-            m = RX_NUMERO.search((r.get("url") or {}).get("resource") or "") if r.get("type") == "discogs" else None
-            if m and d.get("t") == "artistas":
-                numeros.setdefault(m[1], d["id"])
-    url = ultimo(nav, cfg["base"]) if numeros else None
-    if not url:
-        return 0
-    r = nav.flujo(url)
+    """Añade al índice de artistas el texto de cada uno que lo tenga. Devuelve cuántos."""
+    db = sqlite3.connect(indice)
     try:
-        with gzip.GzipFile(fileobj=r.raw) as gz:
-            textos = [(n, t) for n, p in perfiles(iter(lambda: gz.read(1 << 22), b""), set(numeros)) if (t := limpiar(p, int(cfg["minimo_letras"])))]
+        numeros: dict[str, bytes] = {}
+        for k, v in db.execute("SELECT id, v FROM ficha"):
+            for r in json.loads(zlib.decompress(v)).get("relations") or []:
+                if r.get("type") == "discogs" and (m := RX_NUMERO.search((r.get("url") or {}).get("resource") or "")):
+                    numeros.setdefault(m[1], k)
+        url = ultimo(nav, cfg["base"]) if numeros else None
+        if not url:
+            return 0
+        r = nav.flujo(url)
+        try:
+            with gzip.GzipFile(fileobj=r.raw) as gz:
+                textos = [(n, t) for n, p in perfiles(iter(lambda: gz.read(1 << 22), b""), set(numeros)) if (t := limpiar(p, int(cfg["minimo_letras"])))]
+        finally:
+            r.close()
+        with db:
+            db.executemany("INSERT OR REPLACE INTO perfil VALUES (?, ?)", [(numeros[n], zlib.compress(json.dumps(
+                {"t": recortar(t, int(cfg["letras"])), "u": f"https://www.discogs.com/artist/{n}"}, ensure_ascii=False).encode())) for n, t in textos])
+        return len(textos)
     finally:
-        r.close()
-    filas = [json.dumps({"t": "perfiles", "id": numeros[n], "texto": recortar(t, int(cfg["letras"])), "url": f"https://www.discogs.com/artist/{n}"}, ensure_ascii=False) + "\n" for n, t in textos]
-    with escribir(indice, "wb") as f:                         # la última línea es el cierre: sin ella el índice se da por cortado
-        f.write(gzip.compress("".join([*lineas[:-1], *filas, lineas[-1]]).encode(), 6))
-    return len(filas)
+        db.close()
 
 
 def main() -> int:

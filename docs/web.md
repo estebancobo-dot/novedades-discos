@@ -283,14 +283,14 @@ sus datos no han cambiado, se salta. Medido el 22-dic: la primera ejecución gas
 | Servicio | Para qué | Límite que respetamos |
 |---|---|---|
 | Copia semanal de MusicBrainz | ficha y discografía, **sin peticiones** (4.197 fichas y 2.484 discografías) | domingos, 06:41 UTC; caduca a 14 días |
-| MusicBrainz en directo | lo que no esté en la copia y buscar nombres | 1 petición por segundo |
+| MusicBrainz en directo | los artistas creados después de la copia y los homónimos | 1 petición por segundo |
 | ListenBrainz | oyentes (100 por petición) y parecidos (1 por artista) | 1 por segundo |
 | Deezer | seguidores y número del artista | 4 por segundo |
 | Wikidata y Wikipedia | biografía: 300 artistas por consulta y 20 textos por petición | 33 peticiones, 71 s en total |
 | TheAudioDB | solo el género, en la fase enriquecer | su propio tope |
 
-La copia es un índice con nuestros artistas: `.github/workflows/volcados.yml` baja dos ficheros (1,78 y 1,29 GB) y guarda solo lo
-nuestro. Vive en la caché de GitHub, no en la rama `datos`. Si falta o está cortado, la fase vuelve a preguntar en directo.
+La copia (`scraper/volcado_artistas.py`, `volcados.yml`) lleva a los artistas con un disco desde 2023, los nuestros y los nombres de todos: 330.000 fichas en 355 MB. Hasta
+el 26-dic solo los nuestros: a los nuevos se les preguntaba uno a uno (2 h 50 min). Vive en la caché de GitHub; si falta, se pregunta en directo.
 
 ### Decisiones que hay que respetar
 

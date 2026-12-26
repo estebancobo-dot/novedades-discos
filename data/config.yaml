@@ -485,7 +485,7 @@ rutas:
   cache_radar_deezer: data/cache/radar_deezer.json  # número de Deezer de cada artista y sus relacionados (radar)
   indice_volcado_mb: data/cache/volcado_mb.jsonl.gz  # A6: índice local de release-groups (volcados.yml); viaja en la caché de Actions, no en git
   indice_detalles_mb: data/cache/volcado_detalles.db  # N9.653: sello, canciones, idioma, enlaces y créditos de cada disco (volcados.yml); caché de Actions
-  indice_volcado_artistas: data/cache/volcado_artistas.jsonl.gz  # N9.312: fichas y discografías de nuestros artistas del volcado (volcados.yml); caché de Actions
+  indice_volcado_artistas: data/cache/volcado_artistas.db  # N9.312: fichas y discografías de los artistas con discos recientes y los nuestros (volcados.yml); caché de Actions
   estado_pipeline_humo: data/estado_pipeline_humo.json   # modo humo (N9.81-H): su estado no pisa el de la carga real
   resumen_humo: data/resumen_humo.json                    # modo humo: resultado por fase (tiempo, peticiones, % caché, errores)
   peticiones: data/peticiones.yaml           # D.6.1: lo que lee la auditoría (scraper/auditoria.py)

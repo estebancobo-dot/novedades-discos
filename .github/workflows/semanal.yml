@@ -123,11 +123,11 @@ jobs:
           path: data/cache/volcado_detalles.db
           key: volcado-detalles-no-existe
           restore-keys: volcado-detalles-
-      # N9.312: índice de artistas del volcado (fichas y discografías de nuestros artistas); si no existe, `artistas` usa la API.
+      # N9.312: índice de artistas del volcado (ficha, discografía y nombres; scraper/volcado_artistas.py); si no existe, `artistas` usa la API.
       - name: Recuperar el índice de artistas del volcado (si existe)
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
-          path: data/cache/volcado_artistas.jsonl.gz
+          path: data/cache/volcado_artistas.db
           key: volcado-artistas-no-existe
           restore-keys: volcado-artistas-
       - name: Fases (recoger → enriquecer → clasificar → artistas → informe → web)
