@@ -37,12 +37,13 @@ almacen:
 recogida:
   # En la ejecución semanal (--incremental) solo se releen las páginas de los
   # últimos N días; lo recogido antes se conserva mientras siga en la ventana.
-  dias_relectura_incremental: 21
+  dias_relectura_incremental: 21     # como poco; si la última lectura buena de una fuente es más vieja, desde ella (N9.675)
   incremental_exige_candidatos: true   # N9.300: --incremental sin candidatos previos falla con aviso (false = pasa a completa)
   descubrir_en_listas_anuales: true   # las listas de fin de año del año en curso también aportan discos
   listas_de_cualquier_genero: true    # N9.665 (mensaje 597): y entran aunque no sean de nuestros géneros (sin familia); siguen fuera EP, reediciones, recopilatorios y otros idiomas
   # MusicBrainz: si un disco no aparece, se vuelve a buscar pasados N días.
   dias_reintento_musicbrainz: *mb_dias        # P3: sale de `caducidad.musicbrainz` (arriba)
+  reintentos_musicbrainz_por_ejecucion: 100   # N9.675: «no encontrado» que se vuelven a preguntar a su web por carga (los demás, solo en la copia local)
   creditos_por_ejecucion: 300         # N9.100: discos ya completados a los que se piden los créditos (productor, músicos) una vez; tope por carga
   # Dispersión fija por disco (A10/R3): cada «no encontrado» caduca a los 10 + (0..N) días según su clave, para que los de un mismo
   # día no vuelvan todos a la vez (≈ 7.000 búsquedas = 2-4 h de espera). 0 = sin dispersión.
@@ -825,6 +826,8 @@ vigilante:
   volcado_max_dias: 14           # la caché del índice de MusicBrainz más vieja que esto, o ninguna = volcado sin construir
   pasos_cache: ["caché"]         # un paso fallido de la última carga cuyo nombre contiene esto = caché sin guardar
   cache_actions_max_gb: 10       # tope de la caché de Actions por repositorio (GitHub)
+  repositorio_max_gb: 10         # N9.675: lo que GitHub aconseja como mucho para un repositorio con toda su historia (docs.github.com, «Repository limits», 26-dic-2026)
+  repositorio_aviso_pct: 50      # aviso si alguno de los nuestros pasa de este %
   cache_actions_aviso_pct: 70    # aviso si el uso supera este % del tope (N9.106-A11)
   copias_conservar: 2            # copias de cache-datos que se guardan (nunca menos de 2); las más viejas se borran (N9.466)
   copias_minimo_pct: 80          # si la última pesa menos de este % de la anterior puede estar a medias: no se borra ninguna

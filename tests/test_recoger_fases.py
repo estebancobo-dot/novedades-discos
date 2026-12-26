@@ -284,7 +284,7 @@ def leer(monkeypatch, tmp_path):
         monkeypatch.setattr(recoger, "leer_fuente", leer_fuente)
         c = SimpleNamespace(**{**dict(args=list(args), config={"rutas": {"cache_lecturas": "lecturas", "estado_fuentes": "estado.json"}, "peticiones": {}}, hasta=D(2027, 1, 1), hoy=HOY,
                                       fuentes=fuentes or [{"id": x, "nombre": x.upper(), "web": f"https://www.{x}.example", "familia": "folk", "rol": "listado"} for x in respuestas],
-                                      incremental=False, lectura_desde=D(2025, 12, 18), nav=nav, rec=rec or {}, ventana_desde=D(2026, 1, 1), huella_ventana=["v"]), **k})
+                                      incremental=False, lectura_desde=D(2025, 12, 18), desde=D(2026, 1, 1), margen=dt.timedelta(days=14), nav=nav, rec=rec or {}, ventana_desde=D(2026, 1, 1), huella_ventana=["v"]), **k})
         recoger.fase_leer(c)
         c.leidas = leidas
         return c
@@ -302,11 +302,45 @@ def test_leer_apunta_el_estado_completo_de_cada_fuente(leer):
     momento = f.pop("historial_leida")
     assert dt.datetime.fromisoformat(momento).tzinfo and f == {
         "nombre": "A", "web": "https://www.a.example", "familia": "folk", "rol": "listado", "estado": "ok", "detalle": "bien", "paginas": 3, "items": 2, "fin": "fecha",
-        "fecha_min": "2025-12-01", "lectura_desde": "2025-12-18", "leidas": 9, "duplicados": 1, "anteriores": 4, "aviso": "ojo", "robots_info": {"estado": 200}, "aviso_caida": None,
+        "fecha_min": "2025-12-01", "lectura_desde": "2025-12-18", "leida_bien": momento[:10], "leidas": 9, "duplicados": 1, "anteriores": 4, "aviso": "ojo", "robots_info": {"estado": 200}, "aviso_caida": None,
         "historial_items": [["completa", 2]], "historial_aporta": []}
     assert {k: v for k, v in c.estado.items() if k != "fuentes"} == {
         "fecha": "2026-12-23", "ventana": ["2026-01-01", "2027-01-01"], "ejecucion": {"modo": "completa"}, "lectura_desde": "2025-12-18", "bloqueadas_nuevas": {}}
     assert [i.titulo for i in c.items] == ["T0", "T1"] and c.leidas == [("a", None, D(2025, 12, 18))]
+
+
+def test_cada_fuente_se_relee_desde_su_ultima_lectura_buena(leer, tmp_path):
+    """N9.675: 21 días como poco; tras un mes caída, desde donde se quedó; una nunca leída, la ventana entera. Lo que falla no mueve la fecha."""
+    antes = {"al_dia": {"leida_bien": "2026-12-19"}, "caida": {"leida_bien": "2026-11-20", "lectura_desde": "2026-12-01"}, "vieja": {"lectura_desde": "2026-11-28"},
+             "sigue_mal": {"leida_bien": "2026-11-20"}, "olvidada": {"leida_bien": "2020-01-01"}}
+    (tmp_path / "estado.json").write_text(json.dumps({"fuentes": antes}), encoding="utf-8")
+    r = {x: [ok(x)] for x in ("al_dia", "caida", "vieja", "olvidada", "nueva")}
+    c = leer({**r, "sigue_mal": [ResultadoFuente("sigue_mal", "caida")]}, incremental=True, lectura_desde=D(2026, 12, 2), desde=D(2026, 1, 1), margen=dt.timedelta(days=14))
+    assert {i: d for i, _, d in c.leidas} == {"al_dia": D(2026, 12, 2), "caida": D(2026, 11, 6), "vieja": D(2026, 11, 28), "sigue_mal": D(2026, 11, 6),
+                                             "olvidada": D(2025, 12, 18), "nueva": D(2025, 12, 18)}
+    f = c.estado["fuentes"]
+    assert f["sigue_mal"]["leida_bien"] == "2026-11-20" and f["caida"]["leida_bien"] > "2026-12" and f["caida"]["lectura_desde"] == "2026-11-06"
+
+
+def test_una_lectura_con_hueco_o_cortada_no_cuenta_como_buena():
+    from scraper.recogida.lecturas import leida_bien
+    hoy, antes = D(2026, 12, 23), {"leida_bien": "2026-11-20"}
+    assert leida_bien(antes, ok("a"), D(2026, 11, 6), hoy) == "2026-12-23" == leida_bien(None, ok("a"), D(2026, 12, 2), hoy)
+    assert leida_bien(antes, ok("a"), D(2026, 12, 2), hoy) == "2026-11-20"                                                          # --fechas: deja un hueco
+    assert leida_bien(antes, ok("a", fin="error_http", fecha_min=D(2026, 12, 9)), D(2026, 11, 6), hoy) == "2026-11-20"              # cortada a la mitad
+    assert leida_bien(antes, ok("a", fin="error_http", fecha_min=D(2026, 11, 1)), D(2026, 11, 6), hoy) == "2026-12-23"
+    assert leida_bien(None, ResultadoFuente("a", "bloqueada"), D(2026, 12, 2), hoy) is None
+
+
+def test_un_disco_anunciado_cambia_de_dia_aunque_hoy_no_se_lea():
+    from scraper.recogida.disco import fechas_de_la_copia
+    base = {"fecha_origen": "musicbrainz", "fecha_exacta": True, "estado": "proximamente"}
+    D_ = [{**base, "mbid": m, "fecha": f} for m, f in (("a", "2027-01-08"), ("b", "2027-01-08"), ("c", "2026-03-01"), ("d", "2027-01-08"), ("x", "2027-01-08"))]
+    D_ += [{**base, "mbid": "a", "fecha": "2027-01-08", "fecha_origen": "fuente"}, {**base, "fecha": "2027-01-08"}]
+    dias = {"a": "2027-02-26", "b": "2026-12-20", "c": "2026-04-01", "d": "2027"}
+    indice = SimpleNamespace(por_id=lambda i: {"first-release-date": dias[i]} if i in dias else None)
+    assert fechas_de_la_copia(D_, indice, D(2026, 12, 23), 21) == 2
+    assert [(d["fecha"], d["estado"]) for d in D_] == [("2027-02-26", "proximamente"), ("2026-12-20", "publicado"), ("2026-03-01", "proximamente")] + [("2027-01-08", "proximamente")] * 4
 
 
 def test_una_fuente_que_revienta_queda_en_error_y_las_demas_siguen(leer):

@@ -136,6 +136,19 @@ def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str]) -> dict
     return n
 
 
+def fechas_de_la_copia(discos: list[dict], indice, hoy: dt.date, dias: int) -> int:
+    """N9.675: un disco anunciado que hoy no ha salido en ninguna lectura no se enteraba de un aplazamiento. Se mira en el índice local de MusicBrainz, sin
+    preguntar, el día de los que aún no han salido o salieron hace menos de `dias`, si el que tienen ya era de MusicBrainz."""
+    n, desde = 0, (hoy - dt.timedelta(days=dias)).isoformat()
+    for d in discos:
+        if d.get("mbid") and d.get("fecha_origen") == "musicbrainz" and (d.get("fecha") or "") >= desde:
+            nueva = (indice.por_id(d["mbid"]) or {}).get("first-release-date") or ""
+            if len(nueva) == 10 and not nueva.endswith("-01-01") and nueva != d["fecha"]:
+                d["fecha"], d["fecha_exacta"], d["estado"] = nueva, True, "proximamente" if nueva > hoy.isoformat() else "publicado"
+                n += 1
+    return n
+
+
 def sale_del_catalogo(motivo: str, previo: dict, pistas_max_ep: int = 6, resenas_album: int = 2) -> bool:
     """N9.654: un disco que ya está y que hoy la recogida rechazaría, ¿sale? Solo si lo dice algo del propio disco y nada de lo guardado lo desmiente;
     lo que hoy no se ha leído no cuenta en contra (el 24-dic, 106 publicados salían a la vez como rechazados y en 98 faltaban por leer fuentes)."""

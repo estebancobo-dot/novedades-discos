@@ -92,12 +92,24 @@ jobs:
           case "$usada" in ''|*[!0-9]*) usada=null ;; esac
           echo "{\"pasos_fallidos\": $pasos, \"volcado_cache_dias\": $dias, \"carga_en_curso\": $en_curso, \"cache_actions_bytes\": $usada}" > ejecucion.json
           cat ejecucion.json
+      # N9.675: lo que ocupa cada repositorio con toda su historia, en MB (el principal y los de portadas); si la API no responde, no se avisa
+      - name: Qué ocupan los repositorios
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          DUENO: ${{ github.repository_owner }}
+        run: |
+          python -c "from scraper.config import cargar_config as c; print(*c()['portadas_anio']['repositorios'], sep='\n')" > anios.txt
+          gh api "repos/$REPO" --jq '{(.name): (.size / 1024 | floor)}' > tamanos.txt
+          while read -r anio; do gh api "repos/$DUENO/portadas-$anio" --jq '{(.name): (.size / 1024 | floor)}' >> tamanos.txt; done < anios.txt
+          jq -sc add tamanos.txt > repositorios.json; cat repositorios.json
       - name: Vigilar
         id: vigilar
         run: |
           set +e
           previo=""; [ -f vigilante_previo.json ] && previo="--previo vigilante_previo.json"
-          python -m scraper.vigilante --datos rama_datos/data --ejecucion ejecucion.json $previo --salida vigilante_previo.json --aviso aviso.txt
+          python -m scraper.vigilante --datos rama_datos/data --ejecucion ejecucion.json --repositorios repositorios.json $previo --salida vigilante_previo.json --aviso aviso.txt
           echo "codigo=$?" >> "$GITHUB_OUTPUT"
       - name: Avisar en #30
         if: steps.vigilar.outputs.codigo != '0'
