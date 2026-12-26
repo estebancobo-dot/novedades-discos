@@ -2,14 +2,14 @@
 "10 (Sault album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "10 Til' Midnight": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "11:11 (Biig Piig album)": {
 "agregadas": {
@@ -58,9 +58,16 @@
 },
 "13 Months of Sunshine": {
 "agregadas": {},
-"criticas": [],
+"criticas": [
+{
+"medio": "Npr",
+"nota": null,
+"titulo": "Music review: Aminé's \"13 Months of Sunshine\"",
+"url": "https://www.npr.org/2025/05/18/nx-s1-5399523/music-review-amines-13-months-of-sunshine"
+}
+],
 "fecha": "2026-12-26",
-"v": 2
+"v": 3
 },
 "1991 (Drop Nineteens album)": {
 "agregadas": {
@@ -118,8 +125,8 @@
 "2025 SM Town: The Culture, the Future": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "21st Century Fiction": {
 "agregadas": {},
@@ -271,8 +278,8 @@
 "7th Year: A Moment of Stillness in the Thorns": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "A Blade Because a Blade Is Whole": {
 "agregadas": {
@@ -404,8 +411,8 @@
 "A Cry from the Sky Above": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-25",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "A Dark Poem, Pt. I: The Shores of Melancholia": {
 "agregadas": {},
@@ -769,8 +776,8 @@
 "A Pale White Dot": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "A Pound of Feathers": {
 "agregadas": {
@@ -964,8 +971,8 @@
 "A Wonderful Life (Tom Odell album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "A*Pop": {
 "agregadas": {
@@ -1054,8 +1061,8 @@
 "A6 (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Abomination Revealed at Last": {
 "agregadas": {},
@@ -1194,9 +1201,34 @@
 },
 "Act III: This City Made Us": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Lucas Bell",
+"fecha": "January 20, 2026",
+"medio": "The Live Wire Music Media",
+"nota": null,
+"titulo": "ALBUM REVIEW: The Protomen – Act III: This City Made Us",
+"url": "https://thelivewire.com.au/2026/01/20/album-review-the-protomen-act-iii-this-city-made-us/"
+},
+{
+"autor": "Spyros Chondrogiannis",
+"fecha": "2026-01-12",
+"medio": "Rocking.gr",
+"nota": null,
+"titulo": "The Protomen - Act III: This City Made Us",
+"url": "https://www.rocking.gr/reviews/album/The-Protomen-Act-III-This-City-Made-Us/13429"
+},
+{
+"autor": "Nicholas Jason Lopez",
+"fecha": "November 23, 2026",
+"medio": "The Music Bugle",
+"nota": null,
+"titulo": "Act III: This City Made Us",
+"url": "https://themusicbugle.com/article/album-review-the-protomen-act-iii-this-city-made-us"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Ad Astra (album)": {
 "agregadas": {
@@ -1257,20 +1289,20 @@
 "Adam (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Addicted to the Violence": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Addiction (Sakurazaka46 album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Addison (album)": {
 "agregadas": {
@@ -1577,8 +1609,8 @@
 "Age of the Ram": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Ain't Done with the Blues": {
 "agregadas": {},
@@ -1686,20 +1718,29 @@
 "Airbourne (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Airplane Mode (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Alamo (Jake Bugg album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "John Moore",
+"fecha": "2026-11-12",
+"medio": "Glide Magazine",
+"nota": null,
+"titulo": "Jake Bugg Returns to His Roots with More Organic Country and Folk Sounds on 'Alamo' (ALBUM REVIEW)",
+"url": "https://glidemagazine.com/333039/jake-bugg-returns-to-his-roots-with-more-organic-country-and-folk-sounds-on-alamo-album-review/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Alex (album)": {
 "agregadas": {},
@@ -1787,8 +1828,8 @@
 "Algorithm (Natalie Imbruglia album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Alien Metal": {
 "agregadas": {},
@@ -1875,14 +1916,14 @@
 "All Asimov and No Fresh Air": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "All Eyes on Shiest": {
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-26",
-"v": 2
+"v": 3
 },
 "All Is Beautiful... Because We're Doomed": {
 "agregadas": {},
@@ -1906,15 +1947,23 @@
 },
 "All Is Love and Pain in the Mouse Parade": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"fecha": "15 October 2025",
+"medio": "When The Horn Blows",
+"nota": null,
+"titulo": "Album Review: Of Monsters and Men – 'All Is Love and Pain in the Mouse Parade'",
+"url": "https://whenthehornblows.com/content/2025/10/15/album-review-of-monsters-and-men-all-is-love-and-pain-in-the-mouse-parade"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "All Night Days": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "All Smiles Tonight": {
 "agregadas": {},
@@ -2111,8 +2160,8 @@
 "All That's in My Head": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "All Washed Up": {
 "agregadas": {
@@ -2156,8 +2205,8 @@
 "All the King's Men (Chvrches album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "All the Right Weaknesses": {
 "agregadas": {},
@@ -2273,8 +2322,8 @@
 "Allied with the Enemy": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Almost There (The Academy Is... album)": {
 "agregadas": {},
@@ -2970,14 +3019,22 @@
 "An Ending in Itself": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "An Eraser and a Maze": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Sydney Peterson",
+"medio": "Northern Transmissions",
+"nota": "7.2/10",
+"titulo": "An Eraser and a Maze",
+"url": "https://northerntransmissions.com/an-eraser-and-a-maze-modest-mouse/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "An Undying Love for a Burning World": {
 "agregadas": {
@@ -3187,26 +3244,26 @@
 "And the Adjacent Possible": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Anemoia (Northlane album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Anemoia (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Anew (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Angel (Lizzy McAlpine album)": {
 "agregadas": {
@@ -3332,8 +3389,8 @@
 "Another Dimension (T.O.P album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Another Miracle": {
 "agregadas": {},
@@ -3378,8 +3435,8 @@
 "Anthems (Bugoy Drilon album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Antidepressants (album)": {
 "agregadas": {
@@ -3536,8 +3593,8 @@
 "Aperture (The Head and the Heart album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Apple Cores": {
 "agregadas": {
@@ -3557,14 +3614,23 @@
 "Apple Music Live: Mayhem Requiem": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Arcadia (Alison Krauss & Union Station album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Kitty Empire",
+"fecha": "March 28, 2025",
+"medio": "The Guardian",
+"nota": null,
+"titulo": "Alison Krauss & Union Station: Arcadia review – a fresh start",
+"url": "https://www.theguardian.com/music/2025/mar/28/alison-krauss-union-station-arcadia-review-russell-moore-a-fresh-start"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Arcani (album)": {
 "agregadas": {},
@@ -3820,15 +3886,32 @@
 },
 "Artificial (soundtrack)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-25",
-"v": 2
+"criticas": [
+{
+"autor": "Liz Shannon Miller",
+"fecha": "2026-10-06",
+"medio": "Consequence",
+"nota": null,
+"titulo": "Artificial Review: Luca Guadagnino's OpenAI Origin Story",
+"url": "https://consequence.net/2026/10/artificial-review-luca-guadagnino-andrew-garfield/"
+},
+{
+"autor": "Tim Grierson",
+"fecha": "2026-10-06",
+"medio": "Screen International",
+"nota": null,
+"titulo": "‘Artificial’ review: Andrew Garfield impresses as OpenAI’s Sam Altman in Luca Guadagnino’s surprisingly toothless AI thriller",
+"url": "https://www.screendaily.com/reviews/artificial-review-andrew-garfield-impresses-as-openais-sam-altman-in-luca-guadagninos-surprisingly-toothless-ai-thriller/5221095.article"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "As I Lay Dying (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Ascension (Paradise Lost album)": {
 "agregadas": {},
@@ -3879,8 +3962,8 @@
 "Aspiral (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Astropical": {
 "agregadas": {},
@@ -4248,8 +4331,8 @@
 "Automatic (The Lumineers album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Autosmile": {
 "agregadas": {
@@ -4419,8 +4502,8 @@
 "Baby Don't Say That, I'm Sensitive": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Back from Hell (Caliban album)": {
 "agregadas": {},
@@ -4555,20 +4638,20 @@
 "Bad Pieces": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Bailar o Morir": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Bananas 4 Cats": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Band of Brothers (Warmen album)": {
 "agregadas": {},
@@ -4610,14 +4693,14 @@
 "Banks of the Trinity": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Barbara (Old Dominion album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Based on a True Story (Will Smith album)": {
 "agregadas": {
@@ -4710,8 +4793,8 @@
 "Based on the Best Seller": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Bass Persuades": {
 "agregadas": {
@@ -4806,8 +4889,8 @@
 "Be Not Afraid": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Be Sweet to Me": {
 "agregadas": {
@@ -4940,20 +5023,20 @@
 "Bear's Sonic Journals: You're Doin' Fine": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Beautiful Madness (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Before I Crash Out": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Before I Forget (The Kid Laroi album)": {
 "agregadas": {
@@ -5041,8 +5124,8 @@
 "Before the World Turns to Dust": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Bellum Regiis": {
 "agregadas": {},
@@ -5186,8 +5269,8 @@
 "Beneath the Lilypad": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Beside Myself (DJ Haram album)": {
 "agregadas": {
@@ -5483,26 +5566,26 @@
 "Big Modern!": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Big Money (album)": {
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-26",
-"v": 2
+"v": 3
 },
 "Big Ole Album Vol. 1": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Bigger Than All of Us": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Billboard Heart": {
 "agregadas": {},
@@ -5591,9 +5674,25 @@
 },
 "Birds of Paradise (Thomas Dollbaum album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Sam Sodomsky",
+"medio": "Pitchfork",
+"nota": "7.8/10",
+"titulo": "Thomas Dollbaum: Birds of Paradise",
+"url": "https://pitchfork.com/reviews/albums/thomas-dollbaum-birds-of-paradise/"
+},
+{
+"autor": "Andrew Gulden",
+"fecha": "20 May 2026",
+"medio": "Americana Highways",
+"nota": null,
+"titulo": "Review: Thomas Dollbaum \"Birds of Paradise\"",
+"url": "https://americanahighways.org/2026/05/20/review-thomas-dollbaum-birds-of-paradise/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Birth of Malice": {
 "agregadas": {},
@@ -5901,8 +6000,8 @@
 "Bitknot": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Black Hole Superette": {
 "agregadas": {
@@ -6249,8 +6348,8 @@
 "Blood Dynasty": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Blood of Your Empire": {
 "agregadas": {},
@@ -6736,8 +6835,8 @@
 "Bluegrass Women": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Blumenfantasie": {
 "agregadas": {
@@ -6767,7 +6866,7 @@
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-26",
-"v": 2
+"v": 3
 },
 "Blurrr": {
 "agregadas": {
@@ -6810,20 +6909,20 @@
 "Bodies (Thornhill album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Bootleg (The Garden album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Borderland (Amorphis album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Born to Kill (album)": {
 "agregadas": {
@@ -6899,9 +6998,33 @@
 },
 "Boycott Heaven": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Matthew D'Iorio",
+"fecha": "January 30, 2026",
+"medio": "The Alternative",
+"nota": null,
+"titulo": "Review: The Format – Boycott Heaven",
+"url": "https://www.getalternative.com/review-the-format-boycott-heaven/"
+},
+{
+"autor": "Maria Lockard",
+"fecha": "April 8, 2026",
+"medio": "PopMatters",
+"nota": "8/10",
+"titulo": "The Format: Boycott Heaven",
+"url": "https://www.popmatters.com/the-format-boycott-heaven"
+},
+{
+"fecha": "January 22, 2026",
+"medio": "The Indy Review",
+"nota": null,
+"titulo": "Album Review: The Format – Boycott Heaven",
+"url": "https://theindyreview.com/2026/01/22/album-review-the-format-boycott-heaven/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Breach (Twenty One Pilots album)": {
 "agregadas": {},
@@ -7017,8 +7140,8 @@
 "Breakthrough (Joe Bonamassa album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Breathe on It": {
 "agregadas": {},
@@ -7045,8 +7168,8 @@
 "Bridges (Jo Dee Messina album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Bright Nights (album)": {
 "agregadas": {},
@@ -7241,20 +7364,20 @@
 "Broken Branches (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Broken Hearts 3": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Broken View": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Brown (Chris Brown album)": {
 "agregadas": {},
@@ -7508,14 +7631,14 @@
 "Bury the Key": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Butter Miracle, The Complete Sweets!": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Buya Buya: Come Back": {
 "agregadas": {},
@@ -7574,8 +7697,8 @@
 "Buzzkill (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Cabin in the Sky (De La Soul album)": {
 "agregadas": {
@@ -7935,8 +8058,8 @@
 "Capital Fiction": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Carnaval de Luz": {
 "agregadas": {
@@ -8347,9 +8470,18 @@
 },
 "Chakzilla": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Joe Muggs",
+"fecha": "September 18, 2026",
+"medio": "The Arts Desk",
+"nota": "3/5",
+"titulo": "Funk original Chaka Khan's nouveau-disco Chakzilla hits an odd note",
+"url": "https://theartsdesk.com/new-music/funk-original-chaka-khans-nouveau-disco-chakzilla-hits-odd-note"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Chama (album)": {
 "agregadas": {},
@@ -8399,37 +8531,62 @@
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-26",
-"v": 2
+"v": 3
 },
 "Change of Plans (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Changes All the Time": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-25",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Cherry Soda (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Chicago Kinfolk: The Juke Joint Blues": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Chris Bound",
+"fecha": "2025-03-03",
+"medio": "Mystic Sons",
+"nota": "7/10",
+"titulo": "Terry Blade - 'Chicago Kinfolk: The Juke Joint Blues'",
+"url": "https://www.mysticsons.com/article/terry-blade-chicago-kinfolk-juke-joint-blues"
+},
+{
+"autor": "Preston Frazier",
+"fecha": "2025-03-04",
+"medio": "Something Else! Reviews",
+"nota": null,
+"titulo": "Terry Blade – Chicago Kinfolk: The Juke Joint Blues (2025)",
+"url": "https://somethingelsereviews.com/2025/03/04/terry-blade-chicago-kinfolk-the-juke-joint-blues/"
+},
+{
+"autor": "Jonathan Keefe",
+"fecha": "2025-05-12",
+"medio": "Country Universe",
+"nota": "4.5/5",
+"titulo": "Album Review Roundup: Vol. 1, No. 17",
+"url": "https://www.countryuniverse.net/2025/05/12/album-review-roundup-vol-1-no-17/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Childstar (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Choke Enough": {
 "agregadas": {
@@ -8504,8 +8661,8 @@
 "Circling from Above": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "City of Clowns": {
 "agregadas": {},
@@ -8547,8 +8704,8 @@
 "Cityfolk": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Clockworked": {
 "agregadas": {},
@@ -8644,15 +8801,23 @@
 },
 "Cocoon (Morphine album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"fecha": "2026-12-04",
+"medio": "Sputnikmusic",
+"nota": null,
+"titulo": "Morphine - Cocoon review",
+"url": "https://www.sputnikmusic.com/review/91589/Morphine-Cocoon/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Colonial Drift": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Come Closer (Tomora album)": {
 "agregadas": {
@@ -8735,8 +8900,8 @@
 "Come This Madness": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Comes in Waves": {
 "agregadas": {
@@ -8802,8 +8967,8 @@
 "Compañero (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Confessions (Mimi Webb album)": {
 "agregadas": {},
@@ -8910,9 +9075,26 @@
 },
 "Conflict DLC": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Joe Goggins",
+"fecha": "10 December 2025",
+"medio": "DIY",
+"nota": null,
+"titulo": "HEALTH - Conflict DLC",
+"url": "https://diymag.com/review/album/health-conflict-dlc"
+},
+{
+"autor": "Ben Scanga",
+"fecha": "11 December 2025",
+"medio": "The Spill Magazine",
+"nota": null,
+"titulo": "SPILL ALBUM REVIEW: HEALTH - CONFLICT DLC",
+"url": "https://spillmagazine.com/spill-album-review-health-conflict-dlc/#google_vignette"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Consentrik Quartet": {
 "agregadas": {},
@@ -9071,14 +9253,14 @@
 "Copper Changes Color": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Cornucopia (film)#Live album": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-25",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Cosmic Opera: Act I": {
 "agregadas": {},
@@ -9087,9 +9269,26 @@
 },
 "Cotton Crown": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Ryan Dillon",
+"fecha": "March 5, 2025",
+"medio": "Glide",
+"nota": null,
+"titulo": "The Tubs' 'Cotton Crown' Loads Up On Infectious Anthems & Jangly Guitar Rock",
+"url": "https://glidemagazine.com/310596/the-tubs-cotton-crown-loads-up-on-infectious-anthems-jangly-guitar-rock-album-review/"
+},
+{
+"autor": "Patrick Gill",
+"fecha": "4 March 2025",
+"medio": "PopMatters",
+"nota": null,
+"titulo": "The Tubs Explore Love and Loss on ‘Cotton Crown’",
+"url": "https://www.popmatters.com/the-tubs-cotton-crown-review"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Count Your Blessings: Repented": {
 "agregadas": {},
@@ -9123,8 +9322,8 @@
 "Country! Country!": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Cover the Mirrors": {
 "agregadas": {},
@@ -9237,8 +9436,8 @@
 "Crawlspace of the Pantheon": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Creature in the Black Night": {
 "agregadas": {},
@@ -9461,8 +9660,8 @@
 "Critters Encore": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Crooked Wing": {
 "agregadas": {
@@ -9592,9 +9791,18 @@
 },
 "Crown of Roses": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Rob Hughes",
+"fecha": "6 August 2025",
+"medio": "Uncut",
+"nota": null,
+"titulo": "Patty Griffin – Crown Of Roses reviewed: a sublime masterclass in understatement",
+"url": "https://www.uncut.co.uk/reviews/patty-griffin-crown-of-roses-150748/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Cruel World (album)": {
 "agregadas": {
@@ -9647,8 +9855,8 @@
 "Cruel World of Dreams and Fears": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Cry Baby (Vince Staples album)": {
 "agregadas": {
@@ -9837,8 +10045,8 @@
 "Curious Ruminant": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Cursed (Paleface Swiss album)": {
 "agregadas": {},
@@ -9863,8 +10071,8 @@
 "Cursum Perficio": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Cutthroat (album)": {
 "agregadas": {},
@@ -10092,8 +10300,8 @@
 "Danceteria (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Dancing at the Edge of the World (album)": {
 "agregadas": {},
@@ -10246,8 +10454,8 @@
 "Dark Asylum": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Darkness Invisible": {
 "agregadas": {},
@@ -10356,8 +10564,8 @@
 "Dave's Picks Volume 61": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Day and Night (Carly Rae Jepsen album)": {
 "agregadas": {
@@ -10444,8 +10652,8 @@
 "Daybreak (Woe, Is Me album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Days (The Mountain Goats album)": {
 "agregadas": {
@@ -10470,8 +10678,8 @@
 "Days of Unrest": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Dead Channel Sky": {
 "agregadas": {
@@ -10599,8 +10807,8 @@
 "Dead to Rights (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Deadbeat (album)": {
 "agregadas": {
@@ -11082,8 +11290,8 @@
 "Decembers (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Defiant (album)": {
 "agregadas": {},
@@ -11147,8 +11355,8 @@
 "Depeche Mode: M": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Descent (Immolation album)": {
 "agregadas": {},
@@ -11246,15 +11454,24 @@
 },
 "Desire on Ice": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Kris Needs",
+"fecha": "October 2025",
+"medio": "Classic Rock",
+"nota": "8/10",
+"titulo": "Tav Falco: Desire on Ice (review)",
+"url": "https://archive.org/details/classic-rock-uk-october-2025/page/74/mode/2up"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Desire: Unleash": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Detached from the Rest of You": {
 "agregadas": {
@@ -11425,14 +11642,14 @@
 "Diamonds (Waylon Jennings album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Diamonds of the Night: Vol. 1": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Die Close": {
 "agregadas": {},
@@ -11728,7 +11945,7 @@
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-26",
-"v": 2
+"v": 3
 },
 "Dirt Buyer III": {
 "agregadas": {},
@@ -11871,14 +12088,14 @@
 "Dissenter (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Dissonance Theory (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Distracted (album)": {
 "agregadas": {
@@ -11942,9 +12159,17 @@
 },
 "Divided We Fall (Biohazard album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Lord Seriousface",
+"medio": "Stormbringer",
+"nota": null,
+"titulo": "BIOHAZARD - Divided We Fall | Review bei Stormbringer",
+"url": "https://stormbringer.at/reviews/19688/biohazard-divided-we-fall"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Do That Again (Malcolm Todd album)": {
 "agregadas": {
@@ -12140,14 +12365,14 @@
 "Dollar a Day": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Domination (Primal Fear album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Don't Be Dumb": {
 "agregadas": {
@@ -12435,8 +12660,8 @@
 "Don't Tell the Dog": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Don't Trust Mirrors": {
 "agregadas": {
@@ -12536,7 +12761,7 @@
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-26",
-"v": 2
+"v": 3
 },
 "Dopamine Chamber": {
 "agregadas": {
@@ -12760,8 +12985,8 @@
 "DragonForce (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Dream Chaser (album)": {
 "agregadas": {},
@@ -12939,9 +13164,17 @@
 },
 "Dream Ride": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"fecha": "1 September 2025",
+"medio": "The Sound Bar",
+"nota": null,
+"titulo": "ALBUM REVIEW: G Flip Dream Ride",
+"url": "https://thesoundboardreviews.com/2025/09/01/album-review-g-flip-dream-ride/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Dreams of Being Dust": {
 "agregadas": {},
@@ -13185,33 +13418,88 @@
 },
 "Dua Lipa - Live from Mexico": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Neil Z. Yeung",
+"medio": "AllMusic",
+"nota": "4.5/5",
+"titulo": "Dua Lipa: Live From Mexico Review by Neil Z. Yeung",
+"url": "https://www.allmusic.com/album/dua-lipa-live-from-mexico-mw0004813071"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Dumb (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Dustpiles": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Duél (Jinjer album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Mykey Root",
+"fecha": "2025-02-06",
+"medio": "Metal Injection",
+"nota": null,
+"titulo": "Album Review: JINJER Duél",
+"url": "https://metalinjection.net/reviews/album-review-jinjer-duel"
+},
+{
+"fecha": "2025-02-06",
+"medio": "Kerrang!",
+"nota": null,
+"titulo": "Album review: Jinjer – Duél",
+"url": "https://www.kerrang.com/album-review-jinjer-duel"
+},
+{
+"autor": "Thomas Woroniak",
+"fecha": "2025-01-27",
+"medio": "Antihero Magazine",
+"nota": null,
+"titulo": "JINJER - Duél - A Relentless Symphony of Fury, Introspection, and Masterful Groove Metal - Album Review",
+"url": "https://www.antiheromagazine.com/jinjer-duel-a-relentless-symphony-of-fury-introspection-and-masterful-groove-metal-album-review/"
+},
+{
+"autor": "Jonathan Smith",
+"fecha": "2025-02-04",
+"medio": "Sonic Perspectives",
+"nota": null,
+"titulo": "JINJER – Duel (Album Review)",
+"url": "https://www.sonicperspectives.com/album-reviews/jinjer-duel/"
+},
+{
+"fecha": "2025-02-07",
+"medio": "Angry Metal Guy",
+"nota": null,
+"titulo": "Jinjer - Duel Review",
+"url": "https://www.angrymetalguy.com/jinjer-duel-review/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Dying in This House": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"fecha": "November 2026",
+"medio": "When the Cowboy Sings",
+"nota": "4.5/5",
+"titulo": "Dying in This House",
+"url": "https://whentcowboysings.com/mack-geiger-dying-in-this-house-review/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Där skogen sjunger under evighetens granar": {
 "agregadas": {},
@@ -13747,9 +14035,17 @@
 },
 "Electric Love (Brother Wallace album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"fecha": "May 13, 2026",
+"medio": "Listen With Monger",
+"nota": null,
+"titulo": "BROTHER WALLACE - ALBUM REVIEW",
+"url": "https://listenwithmonger.blogspot.com/2026/05/brother-wallace-album-review.html"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Elemental (Dee Dee Bridgewater and Bill Charlap album)": {
 "agregadas": {},
@@ -14140,8 +14436,8 @@
 "Endless (Breaking Benjamin album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Enemy (KMFDM album)": {
 "agregadas": {},
@@ -14270,20 +14566,20 @@
 "Entropy (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Equilibrium (Anitta album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Equilibrium II": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Equinox (Equilibrium album)": {
 "agregadas": {},
@@ -14324,8 +14620,8 @@
 "Eraserhead Xiu Xiu": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Escalate (album)": {
 "agregadas": {},
@@ -14871,8 +15167,8 @@
 "Evangeline vs. the Machine": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Even in Arcadia": {
 "agregadas": {
@@ -14963,9 +15259,41 @@
 },
 "Everest (album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Steve Beebee",
+"fecha": "2025-08-04",
+"medio": "Kerrang!",
+"nota": null,
+"titulo": "Album review: Halestorm – Everest",
+"url": "https://www.kerrang.com/album-review-halestorm-everest"
+},
+{
+"autor": "Jeremy Lukens",
+"fecha": "7 August 2025",
+"medio": "Glide Magazine",
+"nota": null,
+"titulo": "Halestorm's 'Everest' Is Loaded With Infectious Riffs, Big Melodies & Rock N' Roll Swagger (ALBUM REVIEW)",
+"url": "https://glidemagazine.com/315969/halestorms-everest-is-loaded-with-infectious-riffs-big-melodies-rock-n-roll-swagger-album-review/"
+},
+{
+"fecha": "2025-08-08",
+"medio": "Rock News",
+"nota": null,
+"titulo": "Halestorm's Everest Album Review: A Monumental Climb to New Heights",
+"url": "https://www.rocknews.co.uk/blog/2025/08/08/halestorms-everest-album-review-a-monumental-climb-to-new-heights/"
+},
+{
+"autor": "Mike DeWald",
+"fecha": "2025-08-04",
+"medio": "RIFF Magazine",
+"nota": null,
+"titulo": "Halestorm unlocks raw power on 'Everest' ALBUM REVIEW",
+"url": "https://riffmagazine.com/album-reviews/halestorm-everest/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Every Single Muscle": {
 "agregadas": {},
@@ -15183,8 +15511,8 @@
 "Everyone's Talking!": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Everyone's a Star!": {
 "agregadas": {
@@ -15273,8 +15601,8 @@
 "Everything Every Single Day": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Everything Is Recorded by Richard Russell": {
 "agregadas": {
@@ -15355,9 +15683,18 @@
 },
 "Everything Must Go (Goose album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "David Browne",
+"fecha": "2025-04-23",
+"medio": "Rolling Stone",
+"nota": "3/5",
+"titulo": "Are Goose the New Dead? The New Phish? The New ... Ed Sheeran?",
+"url": "https://www.rollingstone.com/music/music-album-reviews/goose-everything-must-go-review-1235317574/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Everything Under the Sun (Nickelback album)": {
 "agregadas": {
@@ -15525,15 +15862,24 @@
 },
 "Excelsior (Benny the Butcher album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Quincy",
+"fecha": "2025-05-02",
+"medio": "RATINGS GAME MUSIC",
+"nota": null,
+"titulo": "Benny The Butcher - Excelsíor (Album Review)",
+"url": "https://ratingsgamemusic.com/2025/05/02/benny-the-butcher-excelsior-album-review/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Experiencing Feelings of Joy": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Experimental Rap (album)": {
 "agregadas": {},
@@ -15635,14 +15981,14 @@
 "Extinction Level Event (Dark Angel album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Extraction (EP)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "F.I.G": {
 "agregadas": {},
@@ -15667,15 +16013,23 @@
 },
 "Face Down in the Garden": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Shaad D’Souza",
+"medio": "Pitchfork",
+"nota": "6.8/10",
+"titulo": "Tennis: Face Down in the Garden",
+"url": "https://pitchfork.com/reviews/albums/tennis-face-down-in-the-garden/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Fake Moon": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Falling for Robots & Wishing I Was One": {
 "agregadas": {},
@@ -15694,8 +16048,8 @@
 "Far from God": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Faster than Death": {
 "agregadas": {},
@@ -15852,8 +16206,8 @@
 "Father Figure (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Felt Better Alive": {
 "agregadas": {
@@ -16057,8 +16411,8 @@
 "Final Girl (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Finally Over It": {
 "agregadas": {
@@ -16146,14 +16500,14 @@
 "Fire Upon Your Lands": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Fire from the Hip": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Flesh Stays Together": {
 "agregadas": {},
@@ -16195,8 +16549,8 @@
 "Flickering Resonance": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Florescence": {
 "agregadas": {
@@ -16231,8 +16585,8 @@
 "Flow State (Keith Urban album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Flowers (Durand Jones & The Indications album)": {
 "agregadas": {},
@@ -16406,20 +16760,20 @@
 "Flying Blind (Slash album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Flying with Angels": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Fools for the Fleeting": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "For Love of Grace & the Hereafter": {
 "agregadas": {
@@ -16601,14 +16955,14 @@
 "For the People (Dropkick Murphys album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Forbidden (Forbidden album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Force Majeure (Delivery album)": {
 "agregadas": {},
@@ -17102,8 +17456,8 @@
 "Foxes in the Snow": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Framtiden som aldrig blev av": {
 "agregadas": {},
@@ -17177,8 +17531,8 @@
 "Free (Kid Cudi album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Frequency of Love": {
 "agregadas": {},
@@ -17730,8 +18084,8 @@
 "Futique": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Future Quiet": {
 "agregadas": {
@@ -17817,8 +18171,8 @@
 "Future Soul (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Gallows (Blessthefall album)": {
 "agregadas": {},
@@ -17843,8 +18197,8 @@
 "Generic Everything": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Genotype (album)": {
 "agregadas": {},
@@ -17888,14 +18242,14 @@
 "Gentleman (Budjerah album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Get It Honest": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Get Sunk": {
 "agregadas": {
@@ -18178,14 +18532,14 @@
 "Ginkgo (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Girl Violence": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Girlfriend (Grace Ives album)": {
 "agregadas": {
@@ -18245,8 +18599,8 @@
 "Give My Country Back": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Glory (Perfume Genius album)": {
 "agregadas": {
@@ -18337,8 +18691,8 @@
 "Glory (Teen Jesus and the Jean Teasers album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Glutton for Punishment (album)": {
 "agregadas": {
@@ -18627,8 +18981,8 @@
 "God Save the Three": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "God of Angels Trust": {
 "agregadas": {},
@@ -18685,9 +19039,17 @@
 },
 "Godbreath": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"fecha": "20 October 2026",
+"medio": "Kerrang",
+"nota": "4/5",
+"titulo": "Album review: Stand Atlantic Godbreath",
+"url": "https://www.kerrang.com/album-review-stand-atlantic-godbreath"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Goddess (Goddess album)": {
 "agregadas": {},
@@ -18712,32 +19074,41 @@
 "Gods of Thunder": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Gods, Myths & Titans": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Gold Star Baby": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Royvi Hernandez",
+"fecha": "15 August 2025",
+"medio": "Earmilk",
+"nota": "4/5",
+"titulo": "The Aces bring a magical disco club to town with “Gold Star Baby” [Album Review] – EARMILK",
+"url": "https://earmilk.com/album-reviews/the-aces-bring-a-magical-disco-club-to-town-with-gold-star-baby-album-review/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Golden Hour: Part.3": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Golden Wolf": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Goldfish (Hit-Boy and the Alchemist album)": {
 "agregadas": {},
@@ -18922,25 +19293,25 @@
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-26",
-"v": 2
+"v": 3
 },
 "Good God / Baad Man": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Good Grief (Sara Bareilles album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Goodbye (If You Call That Gone)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Goodbye Small Head": {
 "agregadas": {},
@@ -19005,14 +19376,14 @@
 "Graceland Way": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Grand Serpent Rising": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Grass Can Move Stones Part 1: Year of the Goat": {
 "agregadas": {},
@@ -19038,14 +19409,14 @@
 "Grateful (The Red Clay Strays album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Great As Ever: Live in Philadelphia '86": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Greater Than Death": {
 "agregadas": {},
@@ -19099,8 +19470,8 @@
 "Group Therapy (The Rubens album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Guitar (Mac DeMarco album)": {
 "agregadas": {
@@ -19518,21 +19889,52 @@
 },
 "Hannah Lew (album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Jennifer Kelly",
+"fecha": "April 15, 2026",
+"medio": "Bandcamp Daily",
+"nota": null,
+"titulo": "Hannah Lew, \"Hannah Lew\"",
+"url": "https://daily.bandcamp.com/album-of-the-day/hannah-lew-self-titled-review"
+},
+{
+"autor": "Bill Pearis",
+"fecha": "April 10, 2026",
+"medio": "BrooklynVegan",
+"nota": null,
+"titulo": "Indie Basement (4/10): Squarepusher, My New Band Believe, more",
+"url": "https://www.brooklynvegan.com/album-reviews-station-model-violence-hannah-lew-my-new-band-believe-squarepusher-album-reviews/"
+},
+{
+"fecha": "April 13, 2026",
+"medio": "Spectrum Culture",
+"nota": null,
+"titulo": "Hannah Lew: Hannah Lew",
+"url": "https://spectrumculture.com/2026/04/13/hannah-lew-hannah-lew-review/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Happiness Anytime": {
 "agregadas": {},
-"criticas": [],
+"criticas": [
+{
+"medio": "Any Decent Music",
+"nota": null,
+"titulo": "Recent music reviews & album reviews by Any Decent Music",
+"url": "https://anydecentmusic.com/about.aspx"
+}
+],
 "fecha": "2026-12-26",
-"v": 2
+"v": 3
 },
 "Happiness Is Going to Get You": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Happy Birthday (Finn Wolfhard album)": {
 "agregadas": {},
@@ -19574,14 +19976,23 @@
 "Hard Headed Woman (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Hard Road (Christone Ingram album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Ian Corbridge",
+"fecha": "September 26, 2025",
+"medio": "Louder Than War",
+"nota": null,
+"titulo": "Christone 'Kingfish' Ingram: Hard Road – Album Review",
+"url": "https://louderthanwar.com/christone-kingfish-ingram-hard-road-album-review/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Hard Times Furious Dancing": {
 "agregadas": {},
@@ -19634,8 +20045,8 @@
 "Hate to Go – Take Out or Delivery": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Hazel Eyes (album)": {
 "agregadas": {
@@ -19759,8 +20170,8 @@
 "Headlines (BGYO EP)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Heard Noises": {
 "agregadas": {
@@ -19817,8 +20228,8 @@
 "Heartsong": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Heaven 2": {
 "agregadas": {},
@@ -19884,26 +20295,26 @@
 "Heavy Is the Crown (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Heavy on the Soul": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Heimat (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Hell Is a State of Mind": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Hell Is an Airport": {
 "agregadas": {},
@@ -20012,9 +20423,16 @@
 },
 "Hempispheres": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"medio": "Any Decent Music",
+"nota": null,
+"titulo": "Recent music reviews & album reviews by Any Decent Music",
+"url": "https://anydecentmusic.com/about.aspx"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Hen's Teeth": {
 "agregadas": {
@@ -20559,8 +20977,8 @@
 "High Noon (Blondie album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Highway 79 (album)": {
 "agregadas": {},
@@ -20577,10 +20995,89 @@
 "v": 2
 },
 "Hippies, Thugs and Heroes": {
-"agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"agregadas": {
+"ADM": "8.4/10",
+"MC": "92/100"
+},
+"criticas": [
+{
+"autor": "Mark Deming",
+"medio": "AllMusic",
+"nota": "4.5/5",
+"titulo": "Richard Thomspon: Hippies, Th... Tracks & Reviews",
+"url": "https://www.allmusic.com/album/hippies-thugs-and-heroes-mw0004857187"
+},
+{
+"fecha": "November 2026",
+"medio": "Classic Rock",
+"nota": "8/10",
+"titulo": "Richard Thompson - Hippies, Thugs and Heroes"
+},
+{
+"autor": "Pat Carty",
+"fecha": "14 October 2026",
+"medio": "Loudersound",
+"nota": "4/5",
+"titulo": "\"Where he really gets you are the songs of heartbreak.\" Richard Thompson's mastery of Fender and folk shines on Hippies, Thugs And Heroes",
+"url": "https://www.loudersound.com/music/albums/richard-thompson-hippies-thugs-and-heroes"
+},
+{
+"autor": "Robert Plummer",
+"fecha": "11 October 2026",
+"medio": "Louder Than War",
+"nota": "4.5/5",
+"titulo": "Richard Thompson: Hippies, Thugs And Heroes – Album Review",
+"url": "https://louderthanwar.com/richard-thompson-hippies-thugs-and-heroes-album-review/"
+},
+{
+"autor": "Jim Wirth",
+"fecha": "15 October 2026",
+"medio": "Mojo",
+"nota": "5/5",
+"titulo": "Richard Thompson – Hippies, Thugs And Heroes reviewed: Fairport guitarist delivers one of the bleakest, and best, records of his career",
+"url": "https://www.mojo4music.com/articles/new-music/richard-thompson-hippies-thugs-and-heroes-reviewed/"
+},
+{
+"autor": "John Murphy",
+"fecha": "20 October 2026",
+"medio": "MusicOMH",
+"nota": "4/5",
+"titulo": "Richard Thompson – Hippies, Thugs And Heroes",
+"url": "https://www.musicomh.com/reviews/albums/richard-thompson-hippies-thugs-and-heroes"
+},
+{
+"autor": "Gianfranco Marmoro",
+"fecha": "23 October 2026",
+"medio": "Ondarock",
+"nota": "8.5/10",
+"titulo": "Richard Thompson - Hippies, Thugs And Heroes",
+"url": "https://ondarock.com/reviews/riding-the-wave/2026-richard-thompson-hippies-thugs-and-heroes/"
+},
+{
+"autor": "Steve Horowitz",
+"fecha": "19 October 2026",
+"medio": "PopMatters",
+"nota": "9/10",
+"titulo": "Richard Thompson Sings About 'Hippies, Thugs and Heroes'",
+"url": "https://www.popmatters.com/richard-thompson-hippies-thugs"
+},
+{
+"autor": "Michael Heatley",
+"fecha": "29 September 2026",
+"medio": "Record Collector",
+"nota": "5/5",
+"titulo": "Richard Thompson Hippies, Thugs And Heroes Album Review",
+"url": "https://recordcollectormag.com/reviews/richard-thompson-hippies-thugs-and-heroes-album-review"
+},
+{
+"fecha": "November 2026",
+"medio": "Uncut",
+"nota": "9/10",
+"titulo": "Richard Thompson - Hippies, Thugs and Heroes"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "History of Silence": {
 "agregadas": {},
@@ -20762,14 +21259,30 @@
 "Honest Woman": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Honkytonk Hollywood": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "James Daykin",
+"fecha": "2025-04-10",
+"medio": "Entertainment Focus",
+"nota": null,
+"titulo": "Review: Jon Pardi evolves on new album 'Honkytonk Hollywood'",
+"url": "https://entertainment-focus.com/2025/04/10/review-jon-pardi-evolves-on-new-album-honkytonk-hollywood/"
+},
+{
+"autor": "brianmc",
+"medio": "Get Ready to Rock!",
+"nota": null,
+"titulo": "Album review : Jon Pardi – Honkytonk Hollywood",
+"url": "https://getreadytorock.me.uk/blog/2025/04/album-review-jon-pardi-honkytonk-hollywood/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Honora (album)": {
 "agregadas": {
@@ -21302,20 +21815,27 @@
 "Hotel Rock Bottom": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Hotel Usona": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"medio": "Any Decent Music",
+"nota": null,
+"titulo": "Recent music reviews & album reviews by Any Decent Music",
+"url": "https://anydecentmusic.com/about.aspx"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "House of Cards (The Amity Affliction album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "How Did I Get Here?": {
 "agregadas": {
@@ -21408,14 +21928,14 @@
 "How Long Will It Take?": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "How Many Songs": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "How to Be Human": {
 "agregadas": {},
@@ -21489,9 +22009,26 @@
 },
 "How's It Goin' (Bryan Adams album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-25",
-"v": 2
+"criticas": [
+{
+"autor": "Emma Constance",
+"fecha": "6 November 2026",
+"medio": "Clash",
+"nota": "7/10",
+"titulo": "Bryan Adams – How's It Goin'",
+"url": "https://www.clashmusic.com/reviews/bryan-adams-hows-it-goin/"
+},
+{
+"autor": "Phil",
+"fecha": "26 November 2026",
+"medio": "SonicAbuse",
+"nota": "8.5/10",
+"titulo": "Bryan Adams – How's It Going' Album Review",
+"url": "https://sonicabuse.com/bryan-adams-hows-it-going-album-review/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Hum of Hurt": {
 "agregadas": {},
@@ -21617,8 +22154,8 @@
 "Humanise": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Hun (album)": {
 "agregadas": {},
@@ -22050,8 +22587,8 @@
 "I Built You a Tower": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "I Can See the Future": {
 "agregadas": {},
@@ -22078,8 +22615,8 @@
 "I Didn't Come Here to Leave": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "I Don't Know How but They Found Me! (album)": {
 "agregadas": {},
@@ -22651,8 +23188,8 @@
 "I Only Trust Rock n Roll": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "I Quit (album)": {
 "agregadas": {
@@ -22958,14 +23495,22 @@
 "I Want My Loved Ones to Go with Me": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "I Wrote You a Letter": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"fecha": "2026-09-22",
+"medio": "Riff Magazine",
+"nota": null,
+"titulo": "M83 turns disillusionment into atmosphere on ‘I Wrote You a Letter’",
+"url": "https://riffmagazine.com/album-reviews/m83-i-wrote-you-a-letter/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "I'll Be Waving as You Drive Away (album)": {
 "agregadas": {},
@@ -23153,8 +23698,8 @@
 "I'm a TV": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "I'm the Problem (Morgan Wallen album)": {
 "agregadas": {
@@ -23940,8 +24485,8 @@
 "If You Go There, I Hope You Find It": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Imperium Delirium": {
 "agregadas": {},
@@ -24326,8 +24871,8 @@
 "In Verses": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "In Waves (Jamie xx album)": {
 "agregadas": {
@@ -24498,8 +25043,8 @@
 "In the Shadow of Your Shadow": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "In the Vanishing Echoes of Goodbye": {
 "agregadas": {},
@@ -24565,20 +25110,20 @@
 "Indigo (Asia album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Indigo Park": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Inertia (Pendulum album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Inferno (Boards of Canada album)": {
 "agregadas": {
@@ -24887,8 +25432,8 @@
 "International (Saint Etienne album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Into Oblivion (Lamb of God album)": {
 "agregadas": {},
@@ -24978,8 +25523,8 @@
 "Intriguer/Tenderness": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Iris Silver Mist": {
 "agregadas": {
@@ -25171,8 +25716,8 @@
 "Is This What You've Been Waiting For?": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "It Goes On": {
 "agregadas": {
@@ -25471,8 +26016,8 @@
 "It's a Dying Art": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "It's the Long Goodbye": {
 "agregadas": {
@@ -25734,8 +26279,8 @@
 "Jenius (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Jinx (Waterparks album)": {
 "agregadas": {},
@@ -25940,8 +26485,8 @@
 "Karaoke Bar": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Karma (Stray Kids album)": {
 "agregadas": {},
@@ -26006,8 +26551,8 @@
 "Kill the King (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Kinda Hard": {
 "agregadas": {},
@@ -26069,8 +26614,8 @@
 "Kingdom Within": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Kingmaker (Xzibit album)": {
 "agregadas": {},
@@ -26178,8 +26723,8 @@
 "Kiss of the Spider Woman (soundtrack)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Kiss the Beast": {
 "agregadas": {},
@@ -26213,8 +26758,8 @@
 "Kleinkunst (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Konnakol (album)": {
 "agregadas": {},
@@ -26224,8 +26769,8 @@
 "Krushers of the World": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "L.I.F.T.": {
 "agregadas": {},
@@ -26454,14 +26999,14 @@
 "Last Night on Earth (Finger Eleven album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Later Tonight": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Lateral (album)": {
 "agregadas": {},
@@ -26632,8 +27177,8 @@
 "Learn the Hard Way": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Learning Greek": {
 "agregadas": {},
@@ -26727,14 +27272,14 @@
 "Legend (Chanmina album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Legends (Sabaton album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Lemonade (Aespa album)": {
 "agregadas": {},
@@ -26919,13 +27464,13 @@
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-26",
-"v": 2
+"v": 3
 },
 "Let Your Horses Run – The Album": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Lethal (Rico Nasty album)": {
 "agregadas": {
@@ -27068,20 +27613,20 @@
 "Life Is Beautiful! Life Is Beautiful! Life Is Beautiful!": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Life, Death and Dennis Hopper": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Lifetime (Erika de Casier album)": {
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-26",
-"v": 2
+"v": 3
 },
 "Light Hit My Face Like a Straight Right": {
 "agregadas": {},
@@ -27169,8 +27714,8 @@
 "Lightning Might Strike": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Lightning in a Bottle (album)": {
 "agregadas": {},
@@ -27425,20 +27970,20 @@
 "Listen Up! (New Found Glory album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Little Dreaming": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Little Miracles": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Little Miss Twain": {
 "agregadas": {
@@ -27615,8 +28160,8 @@
 "Live Forever (Hurray for the Riff Raff album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Live God": {
 "agregadas": {
@@ -27843,14 +28388,14 @@
 "Live at Old Town School of Folk": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Live at WOMAD 1982": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Live at the Oval 1971": {
 "agregadas": {},
@@ -27907,44 +28452,44 @@
 "Live at the Warfield (Jerry Garcia Band album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Live from Glastonbury (A BBC Recording)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Live from Sound City": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Live from The Great Divide": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Live from the Rainbow Theatre": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Liveforms: An Evening with Haken": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Locked In (mixtape)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Locket (album)": {
 "agregadas": {
@@ -28141,8 +28686,8 @@
 "Lonely at the Top (Joey Badass album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Loner (Barry Can't Swim album)": {
 "agregadas": {
@@ -28439,14 +28984,14 @@
 "Longing (Pete Murray album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Look Outside Your Window": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Look Up (Ringo Starr album)": {
 "agregadas": {
@@ -28652,8 +29197,8 @@
 "Looking for the Thread": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Los Thuthanaka": {
 "agregadas": {},
@@ -29088,8 +29633,8 @@
 "Love & Fear": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Love & Hyperbole": {
 "agregadas": {},
@@ -29130,8 +29675,8 @@
 "Love & Light (Maddie & Tae album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Love (Dexys Midnight Runners album)": {
 "agregadas": {
@@ -29214,8 +29759,8 @@
 "Love Balloon": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Love Is Like": {
 "agregadas": {
@@ -29361,14 +29906,22 @@
 "Love Is the New Gangsta": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Love Songs (Don Walker album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "John Moyle",
+"medio": "Australian Arts Review",
+"nota": null,
+"titulo": "Don Walker: Love Songs",
+"url": "https://artsreview.com.au/don-walker-love-songs/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Love You Madly Hate You Badly": {
 "agregadas": {},
@@ -29387,8 +29940,8 @@
 "Love, Love, Love (Stephen Sanchez album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Love?... or Something Like It": {
 "agregadas": {},
@@ -29488,20 +30041,37 @@
 "Lover Girl (Lexi Jayde album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Lovesick (album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Raniel Santos",
+"fecha": "2025-09-19",
+"medio": "Earmilk",
+"nota": null,
+"titulo": "The Happy Fits' Lovesick will leave you head over heels",
+"url": "https://earmilk.com/album-reviews/the-happy-fits-lovesick-will-leave-you-head-over-heels-album-review/"
+},
+{
+"autor": "Emily McCormack",
+"fecha": "2025-09-19",
+"medio": "Melodic",
+"nota": null,
+"titulo": "The Happy Fits will make you dance and cry with their latest album, Lovesick",
+"url": "https://www.melodicmag.com/album-reviews/the-happy-fits-will-make-you-dance-and-cry-with-their-latest-album-lovesick-album-review/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Lovesick Sentimental": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Lovin' You (Richard Ashcroft album)": {
 "agregadas": {
@@ -29579,8 +30149,8 @@
 "Lucius (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Luck... or Something": {
 "agregadas": {
@@ -29674,8 +30244,8 @@
 "Lucro Sucio; Unfinished Business": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Luminal (album)": {
 "agregadas": {},
@@ -29963,8 +30533,8 @@
 "Lyra (Delain album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "MASA (album)": {
 "agregadas": {},
@@ -30077,14 +30647,14 @@
 "Made You Think I Was Gone ...But": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Made for This": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Magazine (YHWH Nailgun album)": {
 "agregadas": {
@@ -30151,8 +30721,8 @@
 "Magic for a While": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Magic, Alive!": {
 "agregadas": {
@@ -30524,9 +31094,18 @@
 },
 "Man on the Moon (Fitz and the Tantrums album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Shawn Donohue",
+"fecha": "24 July 2025",
+"medio": "Glide Magazine",
+"nota": null,
+"titulo": "Fitz and the Tantrums Deliver More Slick Neon Laced Tracks With 'Man On The Moon' (ALBUM REVIEW)",
+"url": "https://glidemagazine.com/315465/fitz-and-the-tantrums-deliver-more-slick-neon-laced-tracks-with-man-on-the-moon-album-review/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Man's Best Friend (Sabrina Carpenter album)": {
 "agregadas": {
@@ -30621,7 +31200,7 @@
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-26",
-"v": 2
+"v": 3
 },
 "Mantras (Katie Pruitt album)": {
 "agregadas": {},
@@ -30828,9 +31407,18 @@
 },
 "Masks Off (album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Ryan Dillon",
+"fecha": "June 11, 2026",
+"medio": "Glide Magazine",
+"nota": null,
+"titulo": "Jesse Welles Balances Vulnerable & Observational Storytelling On Urgent 'Masks Off' (ALBUM REVIEW)",
+"url": "https://glidemagazine.com/326567/jesse-welles-balances-vulnerable-observational-storytelling-on-urgent-masks-off-album-review/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Materia (Julia Holter album)": {
 "agregadas": {
@@ -30895,8 +31483,8 @@
 "Matter Does Not Define": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "May the Bridges We Burn Light the Way": {
 "agregadas": {},
@@ -31142,8 +31730,8 @@
 "Memento Mori: Mexico City": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Memoir of a Sparklemuffin": {
 "agregadas": {
@@ -31212,8 +31800,8 @@
 "Memories and Empties": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Mercury Comet (album)": {
 "agregadas": {},
@@ -31661,8 +32249,8 @@
 "Midnight Mavericks": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Midnight Sun (Zara Larsson album)": {
 "agregadas": {
@@ -31769,20 +32357,44 @@
 "Mixtape: Dominate": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Mið": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Jordan Blum",
+"fecha": "28 October 2026",
+"medio": "Sonic Perspectives",
+"nota": null,
+"titulo": "ENSLAVED – Mið (Album Review)",
+"url": "https://www.sonicperspectives.com/album-reviews/enslaved-mid/"
+},
+{
+"autor": "Baz Anderson",
+"medio": "Metal Storm",
+"nota": null,
+"titulo": "Enslaved - Mið - review",
+"url": "https://metalstorm.net/pub/review.php?review_id=21469"
+},
+{
+"autor": "A.N. Grier",
+"fecha": "30 October 2026",
+"medio": "Angry Metal Guy",
+"nota": null,
+"titulo": "Enslaved – Mið Review",
+"url": "https://www.angrymetalguy.com/enslaved-mid-review/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Modern Rituals": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Moisturizer (album)": {
 "agregadas": {
@@ -32353,8 +32965,8 @@
 "Mr. Peaked in High School": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Mud (Remi Wolf album)": {
 "agregadas": {
@@ -32413,9 +33025,16 @@
 },
 "Mule (Orville Peck album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"medio": "Any Decent Music",
+"nota": "7.1/10",
+"titulo": "Mule by Orville Peck reviews",
+"url": "http://www.anydecentmusic.com/review/15743/Orville-Peck-Mule.aspx"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Muse (John Legend album)": {
 "agregadas": {},
@@ -32677,8 +33296,8 @@
 "Mutiny After Midnight": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Mvd Luv": {
 "agregadas": {},
@@ -32938,8 +33557,8 @@
 "My Mess, My Heart, My Life": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "My New Band Believe (album)": {
 "agregadas": {
@@ -33041,14 +33660,14 @@
 "NDA (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "NSFW (Tyga album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Nation Shall Speak Unto Nation": {
 "agregadas": {},
@@ -33169,8 +33788,8 @@
 "Natural Light (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Natural Pleasure": {
 "agregadas": {},
@@ -33663,9 +34282,25 @@
 },
 "New Light (Modola EP)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Emmanuel Esomnofu",
+"medio": "This Day",
+"nota": null,
+"titulo": "EP Review: MODOLA Is Contemplative & Fearlessly Defiant in the Long-Awaited PROJECT: New Light",
+"url": "https://www.thisdaylive.com/2025/08/05/ep-review-modola-is-contemplative-fearlessly-defiant-in-the-long-awaited-project-new-light/"
+},
+{
+"autor": "Toni Kan",
+"fecha": "28 June 2025",
+"medio": "The Lagos Review",
+"nota": null,
+"titulo": "Modola drops 'New Light' EP, igniting afropop scene",
+"url": "https://thelagosreview.ng/modola-drops-new-light-ep-igniting-afropop-scene/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "New Radiations": {
 "agregadas": {},
@@ -33704,9 +34339,49 @@
 },
 "New Self": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Mark Deming",
+"medio": "AllMusic",
+"nota": "4/5",
+"titulo": "New Self Review",
+"url": "https://www.allmusic.com/album/new-self-mw0004779425"
+},
+{
+"autor": "Guy Oddy",
+"fecha": "June 11, 2026",
+"medio": "The Arts Desk",
+"nota": "4/5",
+"titulo": "After a four-year hiatus, the Bobby Lees reveal their 'New Self'",
+"url": "https://www.theartsdesk.com/new-music/after-four-year-hiatus-bobby-lees-reveal-their-new-self"
+},
+{
+"autor": "Charlotte Griffiths",
+"fecha": "June 15, 2026",
+"medio": "Distorted Sound",
+"nota": "10/10",
+"titulo": "Album Review: New Self – The Bobby Lees",
+"url": "https://distortedsoundmag.com/album-review-new-self-the-bobby-lees/"
+},
+{
+"autor": "Julia Mason",
+"fecha": "June 11, 2026",
+"medio": "God Is in the TV",
+"nota": "9/10",
+"titulo": "The Bobby Lees – New Self (Epitaph Records)",
+"url": "https://www.godisinthetvzine.co.uk/2026/06/11/the-bobby-lees-new-self-epitaph-records/"
+},
+{
+"autor": "Jasmine Longhurst",
+"fecha": "June 9, 2026",
+"medio": "Kerrang!",
+"nota": "3/5",
+"titulo": "Album Review: The Bobby Lees – New Self",
+"url": "https://www.kerrang.com/album-review-the-bobby-lees-new-self"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "New Threats from the Soul": {
 "agregadas": {
@@ -33761,9 +34436,18 @@
 },
 "Night Life (The Horrors album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "John Wohlmacher",
+"fecha": "2025-03-27",
+"medio": "Beats Per Minute",
+"nota": "77/100",
+"titulo": "Album Review: The Horrors – Night Life",
+"url": "https://beatsperminute.com/album-review-the-horrors-night-life/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Night Light (White Lies album)": {
 "agregadas": {
@@ -34092,20 +34776,20 @@
 "No Hard Feelings (The Beaches album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "No One Was Driving the Car": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "No Place for Me (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "No Rain, No Flowers": {
 "agregadas": {
@@ -34258,8 +34942,8 @@
 "No Sleep in Paradise": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Noble and Godlike in Ruin": {
 "agregadas": {
@@ -34317,8 +35001,8 @@
 "Nobody's Girl (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Nocturnal Birding": {
 "agregadas": {},
@@ -34358,15 +35042,23 @@
 },
 "Nomadica": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"fecha": "2025-09-04",
+"medio": "Mystic Sons",
+"nota": "8/10",
+"titulo": "Carla Patullo - 'Nomadica'",
+"url": "https://www.mysticsons.com/article/carla-patullo-nomadica"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Nostalgia (Mother Mother album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Not Like Everybody Else": {
 "agregadas": {
@@ -34752,14 +35444,14 @@
 "Nu Delhi": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "O My Beloved": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "O'Joy!": {
 "agregadas": {},
@@ -34986,8 +35678,8 @@
 "Odyssey (Illenium album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Of Earth & Wires": {
 "agregadas": {
@@ -35294,8 +35986,8 @@
 "Old Flames (La Roux album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Old Mervs (album)": {
 "agregadas": {},
@@ -35368,8 +36060,8 @@
 "On the Moon (Men Without Hats album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Once Upon a Time in California": {
 "agregadas": {},
@@ -35468,20 +36160,29 @@
 "One Night in DC: May 15, 1984": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "One Simple Trick": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "One of Us (James Barker Band album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "James Daykin",
+"fecha": "September 5, 2025",
+"medio": "Entertainment Focus",
+"nota": null,
+"titulo": "Review: James Barker Band bring the energy on new album ‘One of Us’",
+"url": "https://entertainment-focus.com/2025/09/05/review-james-barker-band-bring-the-energy-on-new-album-one-of-us/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Only Dust Remains": {
 "agregadas": {
@@ -35612,8 +36313,8 @@
 "Optimize = Optdemise": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Order Chaos Order": {
 "agregadas": {},
@@ -35689,14 +36390,14 @@
 "Outstanding Power": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Overnight Success (Ella Hooper album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Ow ∞": {
 "agregadas": {},
@@ -35900,8 +36601,8 @@
 "Pantheon (Dance Gavin Dance album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Para Bellum (album)": {
 "agregadas": {},
@@ -35992,8 +36693,8 @@
 "Paradise (Peking Duk album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Paradise (Thaiboy Digital and Swedm album)": {
 "agregadas": {},
@@ -36511,8 +37212,8 @@
 "Peace + War": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Peace in Place": {
 "agregadas": {},
@@ -36556,9 +37257,16 @@
 },
 "Peaches!": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"medio": "AllMusic",
+"nota": "3.5/5",
+"titulo": "Peaches! The Black Keys",
+"url": "https://www.allmusic.com/album/peaches-mw0004763423"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "People Watching (album)": {
 "agregadas": {
@@ -36659,8 +37367,8 @@
 "Perfect Imperfection (Eric Cantona album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Perfecth": {
 "agregadas": {
@@ -36932,9 +37640,17 @@
 },
 "Personal History (album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Mark Deming",
+"medio": "AllMusic",
+"nota": "4/5",
+"titulo": "Personal History - Mary Chapin Carpenter Album - AllMusic",
+"url": "https://www.allmusic.com/album/personal-history-mw0004521875"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Petal (album)": {
 "agregadas": {
@@ -37028,8 +37744,8 @@
 "Peter Criss (2025 album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Peterson (album)": {
 "agregadas": {},
@@ -37050,14 +37766,14 @@
 "MC": "74/100"
 },
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Phase 1: Soft Violence": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Philadelphia's Been Good to Me": {
 "agregadas": {
@@ -37126,8 +37842,8 @@
 "Pick You Up (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Pinball II": {
 "agregadas": {},
@@ -37265,8 +37981,8 @@
 "Pink Moon (Silverstein album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Pink Silence": {
 "agregadas": {},
@@ -37941,9 +38657,17 @@
 },
 "Porcelain (Peach PRC album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"fecha": "3 April 2026",
+"medio": "Good Call Live",
+"nota": null,
+"titulo": "ALBUM REVIEW: PEACH PRC – Porcelain",
+"url": "https://goodcalllive.com/album-review-peach-prc-porcelain/#:~:text=%27Porcelain%27%20shows%20off%20everything%20that,vocals%20are%20on%20full%20display."
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Post Script": {
 "agregadas": {},
@@ -37962,14 +38686,14 @@
 "Prang (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Preacher Kids": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Precipice (album)": {
 "agregadas": {
@@ -38060,8 +38784,8 @@
 "Prema (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Prima (album)": {
 "agregadas": {
@@ -38296,14 +39020,14 @@
 "Prizefighter (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Prong (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Prophecies (Dragonland album)": {
 "agregadas": {},
@@ -38653,8 +39377,8 @@
 "Pure (Delta Goodrem album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Pure Devotion (Overmono album)": {
 "agregadas": {
@@ -38926,9 +39650,34 @@
 },
 "Qualifying Miles": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Karolina Kratochwil",
+"fecha": "30 November 2025",
+"medio": "Regen Magazine",
+"nota": null,
+"titulo": "ReView: We Are Scientists – Qualifying Miles",
+"url": "https://regenmag.com/reviews/review-we-are-scientists-qualifying-miles/"
+},
+{
+"autor": "Stefanie Sanchez",
+"fecha": "18 July 2025",
+"medio": "New Noise Magazine",
+"nota": "5/5",
+"titulo": "Album Review: We Are Scientists – Qualifying Miles",
+"url": "https://newnoisemagazine.com/reviews/album-review-we-are-scientists-qualifying-miles/"
+},
+{
+"autor": "Robin Murray",
+"fecha": "30 July 2025",
+"medio": "Clash",
+"nota": null,
+"titulo": "We Are Scientists – Qualifying Miles",
+"url": "https://www.clashmusic.com/reviews/we-are-scientists-qualifying-miles/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Quicksand Heart": {
 "agregadas": {
@@ -39277,8 +40026,8 @@
 "Raven (Isabel LaRosa album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Ready for Heaven": {
 "agregadas": {},
@@ -39359,8 +40108,8 @@
 "Ready, Set, Go! (Live, Riverside Studios '03)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Reality Awaits": {
 "agregadas": {
@@ -39478,14 +40227,14 @@
 "Reborn (Nate Sib album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Red Sunset": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Redstar Wu & the Worldwide Scourge": {
 "agregadas": {
@@ -39582,14 +40331,14 @@
 "Reforged – Machine World": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Reliance (Soen album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Remember the Humans": {
 "agregadas": {
@@ -39824,8 +40573,8 @@
 "Resodance": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Rest in Bass": {
 "agregadas": {},
@@ -39974,8 +40723,8 @@
 "Ricochet (Rise Against album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Ricochet (Snail Mail album)": {
 "agregadas": {
@@ -40275,8 +41024,8 @@
 "Rise (Melissa Etheridge album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Ritual Decay": {
 "agregadas": {},
@@ -40299,8 +41048,8 @@
 "Rituals (Watchhouse album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Riviera (The Hellp album)": {
 "agregadas": {},
@@ -40359,8 +41108,8 @@
 "Roar (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Roar Like Thunder": {
 "agregadas": {},
@@ -40395,14 +41144,14 @@
 "Roboticist (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Rockhampton Hangover": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Role Model Hermit": {
 "agregadas": {
@@ -40795,14 +41544,30 @@
 "Rudim3ntal": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Rumspringa (album)": {
 "agregadas": {},
-"criticas": [],
+"criticas": [
+{
+"autor": "Samuel Hyland",
+"medio": "Pitchfork",
+"nota": "7.3/10",
+"titulo": "ear: Rumspringa",
+"url": "https://pitchfork.com/reviews/albums/ear-rumspringa/"
+},
+{
+"autor": "Jeff Ihaza",
+"fecha": "2026-06-02",
+"medio": "Rolling Stone",
+"nota": null,
+"titulo": "Ear's Rumspringa Lives in the Tension Between Bedroom and Rave",
+"url": "https://www.rollingstone.com/music/music-album-reviews/ears-rumspringa-album-review-1235571261/"
+}
+],
 "fecha": "2026-12-26",
-"v": 2
+"v": 3
 },
 "Running with Scissors (Cavetown album)": {
 "agregadas": {},
@@ -40905,8 +41670,8 @@
 "SKZ-Replay 2026 Pt.2": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Sable, Fable": {
 "agregadas": {
@@ -40998,8 +41763,8 @@
 "Sacrosanct (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Sad and Beautiful World": {
 "agregadas": {
@@ -41142,14 +41907,29 @@
 "Same Difference (Swae Lee album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Same Sun / Same Sky": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"fecha": "September 2026",
+"medio": "Uncut",
+"nota": "7/10",
+"titulo": "The Darling Buds",
+"url": "https://pocketmags.com/us/uncut-magazine/september-2026/articles/the-darling-buds"
+},
+{
+"fecha": "2026",
+"medio": "A Pessimist Is Never Disappointed",
+"nota": null,
+"titulo": "Lost Time: A Review Of The New Album From The Darling Buds",
+"url": "http://www.apessimistisneverdisappointed.com/2026/07/lost-time-review-of-new-album-from.html"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Sanctuary (Evanescence album)": {
 "agregadas": {},
@@ -41234,8 +42014,8 @@
 "Sanguivore II: Mistress of Death": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Sankofa (album)": {
 "agregadas": {},
@@ -41261,9 +42041,18 @@
 },
 "Satanic Rites of the Wildhearts": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Robin Boardman",
+"fecha": "2025-03-02",
+"medio": "Louder Than War",
+"nota": null,
+"titulo": "The Wildhearts: Satanic Rites of the Wildhearts - Album Review",
+"url": "https://louderthanwar.com/the-wildhearts-satanic-rites-of-the-wildhearts-album-review/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Saturday Night/Sunday Morning": {
 "agregadas": {},
@@ -41451,9 +42240,17 @@
 },
 "Sea Glass (Candice Night album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Marcel Hartenberg",
+"medio": "Written in Music",
+"nota": null,
+"titulo": "Candice Night - Sea Glass",
+"url": "https://writteninmusic.com/albumrecensie/candice-night-sea-glass/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Season of Surrender": {
 "agregadas": {},
@@ -41783,26 +42580,26 @@
 "Sen i Dah": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Send a Prayer My Way": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Sentimental Ultra": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Sequence 01": {
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-26",
-"v": 2
+"v": 3
 },
 "Service Station at the End of the Universe": {
 "agregadas": {
@@ -41920,9 +42717,18 @@
 },
 "Sex Hysteria": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Jem Aswad",
+"fecha": "July 18, 2025",
+"medio": "Variety",
+"nota": null,
+"titulo": "Jessie Murph Leans Hard Into Her Hip-Hop Roots With Sass, Swagger, and 36 F-Bombs on 'Sex Hysteria': Album Review",
+"url": "https://variety.com/2025/music/reviews/jessie-murph-sex-hysteria-album-review-1236464679/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Sexistential": {
 "agregadas": {
@@ -42433,8 +43239,8 @@
 "Sidequest (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Sidings (album)": {
 "agregadas": {
@@ -42464,14 +43270,14 @@
 "Signs (Luke Bryan album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Sila (Nikolija album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Silence Outlives the Earth": {
 "agregadas": {},
@@ -42596,14 +43402,14 @@
 "Silver Deliverer": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Silver Sands Marina": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Silver Shade": {
 "agregadas": {},
@@ -43127,8 +43933,8 @@
 "Small Achievements": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Small Talk (Whitney album)": {
 "agregadas": {
@@ -43232,9 +44038,17 @@
 },
 "Snakes & Ladders (Armand Hammer album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Andre Gee",
+"medio": "Pitchfork",
+"nota": "8.3/10",
+"titulo": "Armand Hammer: Snakes & Ladders",
+"url": "https://pitchfork.com/reviews/albums/armand-hammer-snakes-and-ladders/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Snipe Hunter": {
 "agregadas": {
@@ -43294,8 +44108,8 @@
 "Snocaps (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "So Close to What": {
 "agregadas": {
@@ -43432,14 +44246,14 @@
 "Social Apocalypse": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Soft (LANY album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Soft Control": {
 "agregadas": {
@@ -43546,8 +44360,8 @@
 "Soft Pop": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Sol y Sombra (album)": {
 "agregadas": {},
@@ -43598,13 +44412,22 @@
 "agregadas": {},
 "criticas": [],
 "fecha": "2026-12-26",
-"v": 2
+"v": 3
 },
 "Solaris (The Ocean album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Andy",
+"fecha": "2026-09-25",
+"medio": "The Progressive Subway",
+"nota": "5/10",
+"titulo": "Review: The Ocean - Solaris",
+"url": "https://theprogressivesubway.com/2026/09/25/review-the-ocean-solaris/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Sologamy (album)": {
 "agregadas": {},
@@ -43630,8 +44453,8 @@
 "Soma (Skrillex album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Some Sexy Songs 4 U": {
 "agregadas": {
@@ -43835,8 +44658,8 @@
 "Something Good (Claire Rousay and Zander Raymond album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Something Soft": {
 "agregadas": {},
@@ -43976,8 +44799,8 @@
 "Somewhere Further Than Far Away": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Son of Spergy": {
 "agregadas": {
@@ -44165,8 +44988,8 @@
 "Songs from the Wedding Cake": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Songs in the Key of Yikes": {
 "agregadas": {},
@@ -44248,9 +45071,17 @@
 },
 "Soulstar (Boy Soda album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"fecha": "5 October 2025",
+"medio": "Shatter the Standards",
+"nota": "4/5",
+"titulo": "Album Review: SOULSTAR by BOY SODA",
+"url": "https://www.shatterthestandards.com/p/album-review-soulstar-by-boy-soda"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Sound Signal Serenades": {
 "agregadas": {},
@@ -44732,8 +45563,8 @@
 "Steel Town (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Steep Stims": {
 "agregadas": {},
@@ -44770,9 +45601,18 @@
 },
 "Stereo Crush": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Joe Miller",
+"fecha": "2025-03-24",
+"medio": "Defenders of the Faith",
+"nota": "5/10",
+"titulo": "Gotthard – Stereo Crush",
+"url": "https://defendersofthefaithmetal.com/gotthard-stereo-crush/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Still Blooming": {
 "agregadas": {},
@@ -44869,21 +45709,38 @@
 },
 "Stockholm Syndrome (Fishbone album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Gerrod Harris",
+"fecha": "2025-06-27",
+"medio": "The Spill Magazine",
+"nota": null,
+"titulo": "Spill Album Review: Fishbone - Stockholm Syndrome",
+"url": "https://spillmagazine.com/spill-album-review-fishbone-stockholm-syndrome/"
+},
+{
+"autor": "Mark Diggins",
+"fecha": "2025-06-06",
+"medio": "The Rockpit",
+"nota": null,
+"titulo": "ALBUM REVIEW: Fishbone - Stockholm Syndrome",
+"url": "https://www.therockpit.net/2025/album-review-fishbone-stockholm-syndrome/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Stoned Cowboys": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Straight Line Was a Lie": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Strike Up the Band (Little Feat album)": {
 "agregadas": {
@@ -44903,14 +45760,14 @@
 "Strike and Kill": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Studio We: Recording 4": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Stygian Wavz": {
 "agregadas": {},
@@ -44977,8 +45834,8 @@
 "Sugababes (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Sulfur Surfer": {
 "agregadas": {},
@@ -45184,8 +46041,8 @@
 "Sunshine (Jungle album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Sunshine and Balance Beams": {
 "agregadas": {},
@@ -45301,14 +46158,14 @@
 "Superheaven (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Supreme Clientele 2": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Surface, Echo & Sound": {
 "agregadas": {},
@@ -45570,14 +46427,14 @@
 "Sweet (Mayday Parade EP)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Sweet Bitter Sweet": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Switcheroo (Gelli Haha album)": {
 "agregadas": {},
@@ -45662,8 +46519,8 @@
 "System Error: Humanity": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Take Care (BigXthaPlug album)": {
 "agregadas": {},
@@ -45681,8 +46538,8 @@
 "Tales of a Failed Shapeshifter": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Talkin to the Trees": {
 "agregadas": {
@@ -45897,20 +46754,20 @@
 "Taste (Haechan album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Tattoos Used to Come Off in the Pool": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Te Rā": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Tell Me It's a Dream": {
 "agregadas": {
@@ -45987,8 +46844,8 @@
 "Temptation's Gates": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Ten Crowns": {
 "agregadas": {
@@ -46063,8 +46920,8 @@
 "Terrestrials (Pond album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Terrified (Fakemink album)": {
 "agregadas": {},
@@ -46092,14 +46949,14 @@
 "Tex Mex Tapes": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Texas Forever": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Tha Carter VI": {
 "agregadas": {
@@ -46300,8 +47157,8 @@
 "That's Just Me": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "That's Showbiz Baby!": {
 "agregadas": {
@@ -46492,9 +47349,16 @@
 },
 "The Age of Everything": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"medio": "Any Decent Music",
+"nota": "7.1/10",
+"titulo": "The Age of Everything by Johnny Marr reviews",
+"url": "http://www.anydecentmusic.com/review/15746/Johnny-Marr-The-Age-of-Everything.aspx"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Apple Tree Under the Sea": {
 "agregadas": {
@@ -46579,14 +47443,14 @@
 "The Archaeoptimist": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Arsonist (Sodom album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Art of Loving (album)": {
 "agregadas": {
@@ -46819,8 +47683,8 @@
 "The Blue Nowhere": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Boy Who Played the Harp": {
 "agregadas": {
@@ -47070,8 +47934,8 @@
 "The Circus (Man with a Mission album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Clearing (Wolf Alice album)": {
 "agregadas": {
@@ -47297,14 +48161,14 @@
 "The Core (XG album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-25",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Cosmic Selector, Vol. 1": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Crux (Djo album)": {
 "agregadas": {
@@ -47390,8 +48254,8 @@
 "MC": "79/100"
 },
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Dead Ones": {
 "agregadas": {},
@@ -47525,8 +48389,8 @@
 "MC": "78/100"
 },
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Emperor's New Clothes (Raekwon album)": {
 "agregadas": {
@@ -47635,14 +48499,14 @@
 "The End Will Show Us How": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The End of All Gods": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Epilogue (album)": {
 "agregadas": {},
@@ -47652,8 +48516,8 @@
 "The Eternal Buzz": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Fall-Off": {
 "agregadas": {
@@ -47739,14 +48603,14 @@
 "The Fatal Flaw": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Fiddle and the Drum (Renée Fleming and Béla Fleck album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Film (Sumac and Moor Mother album)": {
 "agregadas": {
@@ -47823,8 +48687,8 @@
 "The First Family: Live at Winchester Cathedral 1967": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Forest Is the Path": {
 "agregadas": {
@@ -48091,20 +48955,20 @@
 "The Ghost of a Future Dead": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Go-Jo Variety Show": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Godbody LP": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Great Divide (Noah Kahan album)": {
 "agregadas": {},
@@ -48380,8 +49244,8 @@
 "The Great Western Road (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Great Yellow Light": {
 "agregadas": {},
@@ -48416,8 +49280,8 @@
 "The Greatest 30 Years on Earth": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Greatest Album of All Time": {
 "agregadas": {},
@@ -48594,8 +49458,8 @@
 "The Hard Way (Cameron Whitcomb album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Hart": {
 "agregadas": {},
@@ -48648,8 +49512,8 @@
 "The High Road (Kane Brown album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Hives Forever Forever the Hives": {
 "agregadas": {
@@ -48833,8 +49697,8 @@
 "The Last Goodbye (Escape the Fate album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Life You Save": {
 "agregadas": {
@@ -48985,8 +49849,8 @@
 "The Light for Days": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Long Surrender": {
 "agregadas": {},
@@ -49250,8 +50114,8 @@
 "The New Contender": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The New Eve Is Rising": {
 "agregadas": {},
@@ -49361,8 +50225,8 @@
 "The Outlaw Cherie Lee & Other Western Tales": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Overview (album)": {
 "agregadas": {
@@ -49546,8 +50410,8 @@
 "The Penthouse (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Pilot (mixtape)": {
 "agregadas": {},
@@ -49593,14 +50457,14 @@
 "The Plot in You (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Price of Admission (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Prize (album)": {
 "agregadas": {},
@@ -49909,14 +50773,14 @@
 "The Same Old Wasted Wonderful World": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Same Place (Olivia Tremor Control album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Scholars (album)": {
 "agregadas": {
@@ -50009,20 +50873,20 @@
 "The Screaming of the Valkyries": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Sea Has No Mercy": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Secret of Life: Partners, Volume Two": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Shit Ov God": {
 "agregadas": {},
@@ -50242,15 +51106,30 @@
 },
 "The Smile You Send Out Returns to You": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"fecha": "27 February 2025",
+"medio": "The Scotsman",
+"nota": null,
+"titulo": "Album reviews: Doves Constant Follower Red Sky July",
+"url": "https://www.scotsman.com/arts-and-culture/music/album-reviews-doves-constant-follower-red-sky-july-5011140"
+},
+{
+"fecha": "12 March 2025",
+"medio": "Backseat Mafia",
+"nota": "9/10",
+"titulo": "Album Review: Constant Follower – The Smile You Send Out Returns to You",
+"url": "https://www.backseatmafia.com/album-review-constant-follower-the-smile-you-send-out-returns-to-you-a-beautiful-spacial-immersive-album/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Somnial Plunge into Cyclic Ebullition": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Sound a Body Makes When It's Still": {
 "agregadas": {},
@@ -50293,8 +51172,8 @@
 "The Space Between the Darkness and the Light": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Spiritual Sound": {
 "agregadas": {
@@ -50414,21 +51293,29 @@
 },
 "The Sword & the Soaring": {
 "agregadas": {},
-"criticas": [],
+"criticas": [
+{
+"fecha": "November 11, 2025",
+"medio": "Hip Hop Golden Age",
+"nota": null,
+"titulo": "Navy Blue - The Sword & The Soaring Review",
+"url": "https://hiphopgoldenage.com/navy-blue-the-sword-the-soaring-review/"
+}
+],
 "fecha": "2026-12-26",
-"v": 2
+"v": 3
 },
 "The Teardrop Throbs": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Thunderfist Chronicles": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Ugly Side of Me": {
 "agregadas": {},
@@ -50530,9 +51417,18 @@
 },
 "The Version of Me You Get": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "James Daykin",
+"fecha": "September 23, 2026",
+"medio": "Entertainment Focus",
+"nota": null,
+"titulo": "Review: World-weary, hopeful, bruised but not battered: Wade Bowen's new album 'The Version of Me You Get'",
+"url": "https://entertainment-focus.com/2026/09/23/review-world-weary-but-hopeful-bruised-but-not-battered-wade-bowens-new-album-the-version-of-me-you-get/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Way I Am (Luke Combs album)": {
 "agregadas": {
@@ -50624,14 +51520,14 @@
 "The Weight of Sound": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The Weight of the Woods": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "The World Is Still Here and So Are We": {
 "agregadas": {
@@ -50887,8 +51783,8 @@
 "Theft World": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Therapy at the Club": {
 "agregadas": {
@@ -51286,14 +52182,14 @@
 "Thick Rich and Delicious": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Thimk": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Thinking, Dreaming, Scheming": {
 "agregadas": {},
@@ -51619,8 +52515,8 @@
 "This World or the Next": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Thrasher (album)": {
 "agregadas": {
@@ -51798,9 +52694,16 @@
 },
 "Through This Fire Across from Peter Balkan": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"medio": "Paste",
+"nota": "7.4/10",
+"titulo": "The Mountain Goats Turn Catastrophe Into Theater on Through This Fire Across From Peter Balkan",
+"url": "https://www.pastemagazine.com/music/the-mountain-goats/the-mountain-goats-through-this-fire-across-from-peter-balkan-album-review"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Through the Wall": {
 "agregadas": {
@@ -52023,8 +52926,8 @@
 "Time Machine (Tim Minchin album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "To All the Ones That I Love": {
 "agregadas": {},
@@ -52067,8 +52970,8 @@
 "To Be Honest (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "To Rid Myself of Truth": {
 "agregadas": {},
@@ -52292,8 +53195,8 @@
 "Too Fast to Die": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Touch (Tortoise album)": {
 "agregadas": {
@@ -52384,8 +53287,8 @@
 "Tough Love (Nessa Barrett album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Toy with Me": {
 "agregadas": {},
@@ -52420,8 +53323,8 @@
 "Traditions (Fanny Lumsden album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Tragic Magic (Julianna Barwick and Mary Lattimore album)": {
 "agregadas": {
@@ -52510,9 +53413,17 @@
 },
 "Tragic Magic (Matt Corby album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"fecha": "16 April 2026",
+"medio": "The AU Review",
+"nota": null,
+"titulo": "Matt Corby on his new album Tragic Magic, fatherhood, and how he tunes out the noise",
+"url": "https://www.theaureview.com/music/matt-corby-on-his-new-album-tragic-magic/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Trail of Flowers": {
 "agregadas": {},
@@ -52788,8 +53699,8 @@
 "Trespasser (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Tripla (album)": {
 "agregadas": {
@@ -52842,14 +53753,14 @@
 "Tripping Over Time": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Trixies": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Trojan Horse (album)": {
 "agregadas": {},
@@ -52959,8 +53870,8 @@
 "Truth or Consequence": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Trying Times (album)": {
 "agregadas": {
@@ -53394,20 +54305,20 @@
 "Ultra Dundee": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Ultrasound (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Umami (Hanabie. album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Unatoned": {
 "agregadas": {},
@@ -53469,8 +54380,8 @@
 "Unclouded": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Under Tangled Silence": {
 "agregadas": {},
@@ -53512,8 +54423,8 @@
 "Until You're Satisfied": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Until the Sun Explodes": {
 "agregadas": {
@@ -53878,8 +54789,8 @@
 "Veils": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Viagr Aboys": {
 "agregadas": {
@@ -53991,8 +54902,8 @@
 "Victory Garden (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Vie (album)": {
 "agregadas": {
@@ -54083,8 +54994,8 @@
 "Villain Era": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Vindicate": {
 "agregadas": {},
@@ -54155,8 +55066,8 @@
 "Violence Insane in a Beautiful World": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Violent Nature": {
 "agregadas": {},
@@ -54566,8 +55477,8 @@
 "Volume V (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "W/ the Producers": {
 "agregadas": {},
@@ -54609,14 +55520,14 @@
 "Waiting for the Day: Artist Sessions": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Wakas at Simula": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Walk This Road (album)": {
 "agregadas": {
@@ -54686,14 +55597,14 @@
 "Warbrained": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Warning Signs (James Marriott album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Was Here (Stand Atlantic album)": {
 "agregadas": {},
@@ -54703,14 +55614,14 @@
 "Wasted Lands": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Wasted on Youth": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Wasteland (Wolves at the Gate album)": {
 "agregadas": {},
@@ -54751,9 +55662,18 @@
 },
 "Watterson Hall": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Jim Hynes",
+"fecha": "March 1, 2026",
+"medio": "Glide Magazine",
+"nota": null,
+"titulo": "On 'Watterson Hall', William Clark Green Maintains Populist Charm While Exploring Mature Themes",
+"url": "https://glidemagazine.com/322929/on-waterson-hall-william-clark-green-maintains-populist-charm-while-exploring-mature-themes-album-review/"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "We Are All Demons (album)": {
 "agregadas": {},
@@ -54792,8 +55712,8 @@
 "We Are Love (The Charlatans album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "We Are Together Again": {
 "agregadas": {
@@ -54875,8 +55795,8 @@
 "We Need to Talk: Love": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "We Were Made Prey": {
 "agregadas": {},
@@ -54931,9 +55851,17 @@
 },
 "We're Only Human (album)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Jim Hynes",
+"medio": "Country Standard Time",
+"nota": null,
+"titulo": "We're Only Human",
+"url": "https://www.countrystandardtime.com/d/cdreview.asp?xid=7943"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Weezer (Gold Album)": {
 "agregadas": {
@@ -55155,8 +56083,8 @@
 "Welcome to the Future (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Wendy Eisenberg": {
 "agregadas": {
@@ -55208,8 +56136,8 @@
 "Werwulf (soundtrack)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "West End Girl": {
 "agregadas": {
@@ -55503,14 +56431,14 @@
 "What a Time (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "What a Time to Be Alive (The Lone Bellow album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "What's Wrong with New York?": {
 "agregadas": {
@@ -55752,8 +56680,8 @@
 "When the City Sleeps": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "When the Distance Is Blue": {
 "agregadas": {},
@@ -55786,20 +56714,20 @@
 "When the Lights Turn On": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Where Do You Come From?": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Where You'll Find Me": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Where the Light Leaves": {
 "agregadas": {},
@@ -55848,8 +56776,8 @@
 "Where's One?": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Whirlwind (Lainey Wilson album)": {
 "agregadas": {},
@@ -56162,8 +57090,8 @@
 "Who Wants to Talk About Love?": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Who Waters the Wilting Giving Tree Once the Leaves Dry Up and Fruits No Longer Bear?": {
 "agregadas": {
@@ -56294,14 +57222,14 @@
 "Who You Are (Rachael Fahim album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Who's Ai": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-25",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Who's the Clown?": {
 "agregadas": {},
@@ -56359,8 +57287,8 @@
 "Wild (Ashley McBryde album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Wild and Clear and Blue": {
 "agregadas": {},
@@ -56385,8 +57313,8 @@
 "Wild at Heart (Neil Diamond album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Wildchild (album)": {
 "agregadas": {},
@@ -56450,8 +57378,8 @@
 "Wildfire (Loreen album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Will You Haunt Me, with That Same Patience": {
 "agregadas": {},
@@ -56975,8 +57903,8 @@
 "MC": "82/100"
 },
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Worst Girl in America": {
 "agregadas": {
@@ -57136,8 +58064,8 @@
 "Worth Your Love": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Wrath and Ruin": {
 "agregadas": {},
@@ -57374,8 +58302,8 @@
 "Y'all (album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "You & I Are Earth": {
 "agregadas": {},
@@ -57592,8 +58520,8 @@
 "You May Offend": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "You Say I Romanticize": {
 "agregadas": {},
@@ -57792,8 +58720,8 @@
 "Young (Dan + Shay album)": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 },
 "Your Favorite Toy": {
 "agregadas": {
@@ -57884,9 +58812,26 @@
 },
 "Your Mother Your Mother Your Mother (soundtrack)": {
 "agregadas": {},
-"criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"criticas": [
+{
+"autor": "Robert Daniels",
+"fecha": "2026-09-13",
+"medio": "Screen International",
+"nota": null,
+"titulo": "'Your Mother Your Mother Your Mother' review: Mahershala Ali is outstanding as a Muslim assassin in Bassam Tariq's audacious follow-up to 'Mogul Mowgli'",
+"url": "https://www.screendaily.com/reviews/your-mother-your-mother-your-mother-review-mahershala-ali-is-outstanding-as-a-muslim-assassin-in-bassam-tariqs-audacious-follow-up-to-mogul-mowgli/5220364.article"
+},
+{
+"autor": "Siddhant Adlakha",
+"fecha": "2026-09-13",
+"medio": "IGN",
+"nota": null,
+"titulo": "From the Team That *Almost* Made Blade, Your Mother Your Mother Your Mother Takes Mahershala Ali on an Action Odyssey",
+"url": "https://www.ign.com/articles/your-mother-your-mother-your-mother-review"
+}
+],
+"fecha": "2026-12-26",
+"v": 3
 },
 "Yowzers": {
 "agregadas": {
@@ -57955,7 +58900,7 @@
 "Ànv": {
 "agregadas": {},
 "criticas": [],
-"fecha": "2026-12-23",
-"v": 2
+"fecha": "2026-12-26",
+"v": 3
 }
 }
