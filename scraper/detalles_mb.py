@@ -27,6 +27,7 @@ from .util import normalizar
 FORMATO = 1
 TABLAS = ("release_group", "release", "release_label", "label", "medium", "release_country", "release_unknown_country", "l_release_url", "url",
           "l_artist_release", "track", "recording", "link", "link_type", "link_attribute", "link_attribute_type", "artist", "language", "iso_3166_1", "release_status", "genre", "genre_alias")
+DIGITAL = "12"             # en `medium_format`, «Digital Media»
 TABLAS_PORTADA = ("cover_art_archive.cover_art", "cover_art_archive.cover_art_type")
 
 
@@ -71,9 +72,10 @@ def leer(carpeta: str, gids: set[str]):
                 f, pais = _fecha(*c[2:5] if con_pais else c[1:4]), paises.get(c[1]) if con_pais else None
                 if (e["fecha"] is None and e["pais"] is None) or (f or "9999", pais or "ZZ") < (e["fecha"] or "9999", e["pais"] or "ZZ"):
                     e["fecha"], e["pais"] = f, pais
-    medios = {}
+    medios, formatos = {}, defaultdict(set)
     for c in filas(carpeta, "medium"):
         if c[1] in ediciones:
+            formatos[c[1]].add(c[3])
             medios[c[0]] = (c[1], int(c[2]))
             ediciones[c[1]]["pistas"] += int(c[7]) if c[7].isdigit() else 0
     # de cada disco cuenta la edición oficial más antigua, como en la API
@@ -86,11 +88,18 @@ def leer(carpeta: str, gids: set[str]):
             suyos[c[1]].append((int(c[0]), c[2]))
     usados = {s for v in suyos.values() for _, s in v}
     sellos = {c[0]: _texto(c[2]) for c in filas(carpeta, "label") if c[0] in usados}
-    elegida = {}
+    delante = {c[0] for c in filas(carpeta, TABLAS_PORTADA[1]) if c[1] == "1"}      # 1 = portada (Front)
+    con_portada = {c[1] for c in filas(carpeta, TABLAS_PORTADA[0]) if c[1] in ediciones and c[0] in delante}
+    elegida, digital = {}, {}
     for g, rs in por_grupo.items():
         oficiales = [r for r in rs if ediciones[r]["estado"] in (None, "Official")] or rs
         cuantas = Counter(ediciones[r]["pistas"] for r in oficiales if ediciones[r]["pistas"])
-        elegida[min(oficiales, key=lambda r: _orden(ediciones[r], [sellos.get(x, "[") for _, x in suyos.get(r, [])], cuantas, int(r)))] = g
+        orden = lambda r, cuantas=cuantas: _orden(ediciones[r], [sellos.get(x, "[") for _, x in suyos.get(r, [])], cuantas, int(r))
+        elegida[min(oficiales, key=orden)] = g
+        # N9.681: si la portada está subida para el CD o el vinilo y también para la edición digital, vale la digital: la otra suele ser una foto o un escaneo del disco (9 de 9 mejores)
+        digitales = [r for r in oficiales if r in con_portada and formatos[r] == {DIGITAL}]
+        if digitales and any(r in con_portada and formatos[r] != {DIGITAL} for r in rs):
+            digital[g] = ediciones[min(digitales, key=orden)]["id"]
 
     medios = {m: x for m, x in medios.items() if x[0] in elegida}
     canciones = defaultdict(list)
@@ -123,9 +132,7 @@ def leer(carpeta: str, gids: set[str]):
     usados = {x[2] for v in rel.values() for x in v if x[1] in clase}
     artistas = {c[0]: (c[1], _texto(c[2])) for c in filas(carpeta, "artist") if c[0] in usados}
 
-    delante = {c[0] for c in filas(carpeta, TABLAS_PORTADA[1]) if c[1] == "1"}      # 1 = portada (Front)
-    con_portada = {ediciones[c[1]]["rg"] for c in filas(carpeta, TABLAS_PORTADA[0]) if c[1] in ediciones and c[0] in delante}
-
+    con_portada = {ediciones[r]["rg"] for r in con_portada}
     for r, g in elegida.items():
         e, gid = ediciones[r], grupos[g]
         idioma = Counter(ediciones[x]["idioma"] for x in sorted(por_grupo[g], key=int) if ediciones[x]["idioma"]).most_common(1)
@@ -138,7 +145,7 @@ def leer(carpeta: str, gids: set[str]):
         yield gid, {"release": e["id"], "fecha_release": e["fecha"], "pais": e["pais"], "idioma": idioma[0][0] if idioma else None,
                     "sellos": [sellos[s] for _, s in sorted(suyos.get(r, [])) if s in sellos], "pistas": e["pistas"] or None, "enlaces": enl,
                     "creditos": creditos_de(relaciones), "portada": f"https://coverartarchive.org/release-group/{gid}/front-250" if g in con_portada else None,
-                    "canciones": [[*x[2:4], grabadas.get(x[4])] for x in sorted(canciones.pop(r, []), key=lambda x: x[:2])]}
+                    "portada_digital": digital.get(g), "canciones": [[*x[2:4], grabadas.get(x[4])] for x in sorted(canciones.pop(r, []), key=lambda x: x[:2])]}
 
 
 def generos(carpeta: str) -> list[str]:
@@ -164,10 +171,13 @@ def escribir(detalles, destino: str, volcado: str, minimo: int = 1, nombres_gene
         db.execute("CREATE TABLE detalle (rg BLOB PRIMARY KEY, v BLOB) WITHOUT ROWID")
         db.execute("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)")
         db.execute("CREATE TABLE canciones (rg BLOB PRIMARY KEY, v BLOB) WITHOUT ROWID")       # aparte: `de` se guarda en la caché de MusicBrainz y ahí sobran
+        db.execute("CREATE TABLE portada_digital (rg TEXT PRIMARY KEY, edicion TEXT) WITHOUT ROWID")
         paquete = lambda x: zlib.compress(json.dumps(x, ensure_ascii=False, separators=(",", ":")).encode(), 9)
         for g, d in detalles:
             clave = bytes.fromhex(g.replace("-", ""))
-            db.execute("INSERT INTO detalle VALUES (?, ?)", (clave, paquete({k: v for k, v in d.items() if v and k != "canciones"})))
+            db.execute("INSERT INTO detalle VALUES (?, ?)", (clave, paquete({k: v for k, v in d.items() if v and k not in ("canciones", "portada_digital")})))
+            if d.get("portada_digital"):
+                db.execute("INSERT INTO portada_digital VALUES (?, ?)", (g, d["portada_digital"]))
             if d.get("canciones"):
                 db.execute("INSERT INTO canciones VALUES (?, ?)", (clave, paquete(d["canciones"])))
         db.execute("CREATE TABLE genero (n TEXT PRIMARY KEY)")
@@ -228,6 +238,10 @@ class Detalles:
         """El identificador de MusicBrainz de cada una de `canciones(rg)`, en el mismo orden; vacía si el índice es de antes de guardarlos."""
         x = (self._leer("canciones", rg) or []) if "canciones" in self.tablas else []
         return [c[2] for c in x] if x and len(x[0]) > 2 else []
+
+    def portadas_digitales(self) -> dict[str, str]:
+        """{disco: edición digital de la que coger la portada}, solo de los que también la tienen de una edición física; vacío si el índice es de antes."""
+        return dict(self._db.execute("SELECT rg, edicion FROM portada_digital")) if "portada_digital" in self.tablas else {}
 
     def generos(self) -> list[str]:
         return [f[0] for f in self._db.execute("SELECT n FROM genero")] if "genero" in self.tablas else []

@@ -12,7 +12,7 @@ function claveRespaldo(n) {
   for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193) >>> 0; b = (Math.imul(b, 33) + c) >>> 0; }
   return "u-" + a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0");
 }
-const claveArtista = n => norm(n).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || claveRespaldo(n);     // = clave_archivo() de web.py
+const claveArtista = n => sinTildes(n).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || claveRespaldo(n);     // = clave_archivo() de web.py
 function datosArtista(nombre) {
   const k = claveArtista(nombre);
   if (!k) { ARTISTAS.set(k, null); return Promise.resolve(null); }      // sin letras latinas (p. ej. «@»): sin fichero; null (no «undefined») para que pintarArtista no repinte sin fin

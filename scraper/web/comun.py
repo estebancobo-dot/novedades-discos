@@ -15,7 +15,7 @@ URL_WEB = os.environ.get("URL_WEB", "")
 
 
 # Campos que solo usa la ficha: van en site/data/d/<id>.json, no en el índice.
-CAMPOS_FICHA = ("confianza", "confianza_n", "portada_grande", "pistas", "idioma", "deezer_id", "dicen", "resenas", "fuentes", "enlaces", "etiquetas",
+CAMPOS_FICHA = ("confianza", "confianza_n", "portada_grande", "portada_nitida", "pistas", "idioma", "deezer_id", "dicen", "resenas", "fuentes", "enlaces", "etiquetas",
                 "canciones", "oyentes", "puesto_anio", "creditos", "portada_alt")          # N9.103-6.5: el respaldo de la portada ya no va en el índice (−8 %): la web lo pide solo si la portada falla
 
 
@@ -103,17 +103,12 @@ def exigir_entradas(rutas: list[str], permitir: bool) -> None:
     raise SystemExit(msg + " (¿falta superponer la rama datos? python -m scraper.ramas superponer)")
 
 
-def _norm_artista(x: str | None) -> str:
-    """Igual que norm() de site/app.js: sin acentos y en minúsculas."""
-    return "".join(c for c in unicodedata.normalize("NFD", x or "") if not unicodedata.combining(c)).lower()
-
-
 def _absoluta(u: str | None) -> str | None:
     """N9.103-6.1: og:image y las imágenes del RSS necesitan la dirección completa: una copia propia (img/…) lleva delante la de la web; sin ella (carpeta de prueba) no se usa."""
     if not u:
         return None
-    if m := re.search(r"/([0-9a-f-]{36})-\d+\.avif$", u):       # N9.503: WhatsApp y los lectores de RSS no abren AVIF: el jpg del original
-        return f"https://coverartarchive.org/release-group/{m[1]}/front-500"
+    if m := re.search(r"/([0-9a-f-]{16,36})-\d+\.avif$", u):    # N9.503: WhatsApp y los lectores de RSS no abren AVIF: el jpg del original o, si no es de Cover Art Archive, el nuestro
+        return f"https://coverartarchive.org/release-group/{m[1]}/front-500" if len(m[1]) == 36 else re.sub(r"-\d+\.avif$", "-500.jpg", u)
     if re.match(r"https?://", u):
         return u
     return URL_WEB + u if URL_WEB else None

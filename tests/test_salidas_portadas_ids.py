@@ -24,8 +24,6 @@ def test_config_portadas_no_critica_y_topes_altos():
     cfg = _cfg()
     assert "portadas" in cfg["persistencia"]["fases_no_criticas"]
     assert "artistas" in cfg["persistencia"]["fases_no_criticas"]        # N9.81-C-T-A7: un corte de Wikidata o Deezer no deja la carga sin web
-    pc = cfg["portadas"]
-    assert pc["propias_variantes"] == [200]                       # sin -1000: la ficha lo pide a Deezer (site/js/01-base.js)
 
 
 # ------------------------------------------------------------------ N9.308: alarma de tamaño de site/
@@ -80,9 +78,9 @@ def test_ids_unicos_validar_detecta_repetidos(tmp_path, en_validar):
 def test_portadas_de_casa_cuenta_cada_origen(tmp_path, en_validar):
     """N9.527: una de cada origen; las de Cover Art Archive y revistas cuentan como ajenas; las de Deezer no, porque prohíbe copiarlas (N9.503)."""
     c = _ctx(tmp_path, en_validar, {})
-    c.web = {"discos": [{"artista": p, "titulo": "x", "portada": p} for p in ("pa:2026/a", "img/p/b.webp", "caa:c", "dz:d", "https://revista.example/e.jpg", None)]}
+    c.web = {"discos": [{"artista": p, "titulo": "x", "portada": p} for p in ("pa:2026/a", "pa:2026/b", "caa:c", "dz:d", "https://revista.example/e.jpg", None)]}
     r = validar.portadas_de_casa(c)
-    assert r["estado"] == "aviso" and r["valor"] == 60.0 and "1 discos sin portada" in r["detalle"] and "Deezer 1" in r["detalle"] and "nuestra en el 20.0 %" in r["detalle"]
+    assert r["estado"] == "aviso" and r["valor"] == 60.0 and "1 discos sin portada" in r["detalle"] and "Deezer 1" in r["detalle"]
     c.web["discos"] = c.web["discos"][:2]
     assert validar.portadas_de_casa(c)["estado"] == "ok"
     c.web["discos"] = []

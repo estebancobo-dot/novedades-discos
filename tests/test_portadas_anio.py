@@ -2,6 +2,7 @@
 import datetime as dt
 import io
 import json
+import os
 
 from PIL import Image, ImageCms
 
@@ -98,7 +99,7 @@ def test_bajar_listas_conserva_la_anterior_si_un_repositorio_no_contesta(tmp_pat
 
     class N:
         def get(self, url, **kw):
-            if "2026" in url or "tonos" in url:
+            if "2026" in url or "tonos" in url or "ediciones" in url:
                 raise ConnectionError("caido")
             return type("R", (), {"texto": json.dumps({A: 800})})()
     assert portadas_anio.bajar_listas(cargar_config(), N()) == 2
@@ -121,6 +122,15 @@ def test_la_web_usa_la_copia_del_anio_y_si_no_esta_sigue_como_antes(tmp_path, mo
     assert web.srcset_portada(f"{base}-400.avif") == f"{base}-400.avif 400w, {base}-800.avif 800w"
     assert web.tono(corta) == web.tono(f"{base}-400.avif") == "aabbcc" and wp.es_nuestra(f"{base}-400.avif")
     assert web.portada_permitida(f"{base}-400.avif", web.hosts_imagen())
+    # N9.681: igual con una de revista; las de Deezer se enseñan desde Deezer aunque hubiera una copia vieja
+    i, dz_id = nombre_propia(RV), nombre_propia(dz["portada"])
+    (tmp_path / "data/portadas_anio.json").write_text(json.dumps({"2025": {A: "aabbcc"}, "2026": {i: "112233", dz_id: ""}}))
+    os.utime(tmp_path / "data/portadas_anio.json", (1, 1))
+    propia = f"{PC['base']}2026/p/{i[:2]}/{i}"
+    assert web._portadas(RV, None) == (f"{propia}-400.avif", f"{propia}-800.avif") and web._portadas(RV, dz)[0] == web._portadas(None, dz)[0] == dz["portada"]
+    corta = web.compactar_portada(f"{propia}-400.avif")
+    assert corta == f"pa:2026/{i}" and web.expandir_portada(corta) == f"{propia}-400.avif" and web.tono(corta) == "112233"
+    assert comun._absoluta(f"{propia}-800.avif") == f"{propia}-500.jpg"
     assert comun._absoluta(f"{base}-800.avif") == f"https://coverartarchive.org/release-group/{A}/front-500"      # WhatsApp y RSS no abren AVIF
 
 
@@ -195,3 +205,42 @@ def test_ninguna_portada_se_recorta_y_las_recortadas_de_antes_se_rehacen(tmp_pat
     assert Image.open(tmp_path / "p" / A[:2] / f"{A}-800.avif").size == (536, 800) and Image.open(tmp_path / "p" / B[:2] / f"{B}-800.avif").size == (800, 800)
     copiar(str(tmp_path), DISCOS, ["2025"], PC, nav, HOY)
     assert len(nav.pedidas) == 3
+
+
+def test_la_de_la_edicion_digital_sustituye_a_la_foto_del_cd_y_no_se_repite(tmp_path):
+    """A ya estaba copiada de la foto del CD y B es nueva; la edición digital de B no contesta con una foto: se queda la del disco."""
+    nav = Nav(lambda u: EstadoHTTP("coverartarchive.org", 404) if "release/dig-b" in u else _foto(900 if "release/" in u else 600))
+    copiar(str(tmp_path), DISCOS[:1], ["2025"], PC, nav, HOY)
+    ver = lambda n: json.loads((tmp_path / n).read_text())
+    assert ver("ediciones.json") == {} and ver("indice.json") == {A: 600}
+    nav.pedidas.clear()
+    r = copiar(str(tmp_path), DISCOS, ["2025"], PC, nav, HOY, digitales={A: "dig-a", B: "dig-b", C: "dig-c"})
+    assert sorted(nav.pedidas) == sorted(["https://coverartarchive.org/release/dig-b/front-1200", caa(B).replace("250", "1200"), "https://coverartarchive.org/release/dig-a/front-1200"])
+    assert ver("ediciones.json") == {A: "dig-a", B: ""} and ver("indice.json") == {A: 800, B: 600} and r["quedan"] == 0 and set(ver("tonos.json")) == {A, B}
+    nav.pedidas.clear()
+    copiar(str(tmp_path), DISCOS, ["2025"], PC, nav, HOY, digitales={A: "dig-a", B: "dig-b"})
+    assert nav.pedidas == []
+
+
+def test_la_web_pide_la_nitida_a_la_misma_edicion_que_se_copio(tmp_path, monkeypatch):
+    from scraper.web import portadas as wp
+    bc = "https://f4.bcbits.com/img/a123_16.jpg"
+    huella = origen({"portada": bc}, PC["no_copiar"])[0]
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/portadas_anio.json").write_text(json.dumps({"portadas-2025": {A: "aabbcc|dig-a", B: "aabbcc", huella: "112233"}}))
+    monkeypatch.setattr(wp.comun, "ruta", lambda p: str(tmp_path / p))
+    assert [wp.portada_nitida(u, None) for u in (caa(A), caa(B), caa(C), bc, None)] == ["https://coverartarchive.org/release/dig-a/front-1200", None, None, "https://f4.bcbits.com/img/a123_10.jpg", None]
+    assert wp._anio_de(A) == ("portadas-2025", "aabbcc", "dig-a")
+
+
+def test_la_web_se_monta_siempre_con_las_listas_al_dia(monkeypatch, capsys):
+    """N9.681: sin esto, una portada de revista ya copiada salía sin foto hasta la siguiente carga."""
+    import pathlib
+    import re
+    monkeypatch.setattr(portadas_anio, "bajar_listas", lambda cfg, nav: 7)
+    monkeypatch.setattr("sys.argv", ["portadas_anio", "--listas"])
+    assert portadas_anio.main() == 0 and capsys.readouterr().out.strip().endswith(": 7")
+    for f in ("pruebas", "publicar-rama", "publicar"):
+        texto = pathlib.Path(f".github/workflows/{f}.yml").read_text(encoding="utf-8")
+        montar = [m.start() for m in re.finditer(r"python -m scraper\.web(?: +#.*)?\n", texto)]
+        assert montar and all("scraper.portadas_anio --listas" in texto[:i].rstrip().split("\n")[-1] for i in montar), f

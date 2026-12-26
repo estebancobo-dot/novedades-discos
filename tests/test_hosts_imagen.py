@@ -37,14 +37,7 @@ def test_una_portada_de_revista_sin_copia_no_llega_a_la_web():
     assert web.portada_permitida(peq, HOSTS) is None and web.portada_permitida(gra, HOSTS) is None
 
 
-def test_tono_es_el_color_medio_de_la_copia_propia_y_nunca_rompe(tmp_path, monkeypatch):
-    """N9.500: el hueco de una foto se pinta de su color mientras llega; sin copia propia o con un fichero roto, sin color."""
-    from PIL import Image
-    from scraper.web import comun, tono
-    monkeypatch.setattr(comun, "ruta", lambda r: str(tmp_path / r))
-    (tmp_path / "site/img/p").mkdir(parents=True)
-    Image.new("RGB", (40, 40), (200, 100, 50)).save(tmp_path / "site/img/p/0123456789abcdef.webp", lossless=True)
-    (tmp_path / "site/img/p/aaaaaaaaaaaaaaaa.webp").write_bytes(b"roto")
-    assert tono("img/p/0123456789abcdef.webp") == "c86432"
-    assert tono("img/p/aaaaaaaaaaaaaaaa.webp") is None and tono("img/p/bbbbbbbbbbbbbbbb.webp") is None
+def test_sin_copia_propia_no_hay_color():
+    """N9.500: el hueco de una foto se pinta de su color mientras llega (el de las nuestras, en tests/test_portadas_anio.py)."""
+    from scraper.web import tono
     assert tono("dz:abc") is None and tono(None) is None

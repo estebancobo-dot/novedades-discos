@@ -543,7 +543,7 @@ async function abrirFicha(id, { nivel = false, sitio = null } = {}) {
 
 function ampliarPortada(dlg, d) {
   $(".ampliada", dlg)?.remove();
-  const img = $(".f-portada img.grande", dlg) || $(".f-portada img:not(.base)", dlg) || $(".f-portada img", dlg);
+  const img = [...dlg.querySelectorAll(".f-portada img.grande")].at(-1) || $(".f-portada img:not(.base)", dlg) || $(".f-portada img", dlg);
   const url = (img?.currentSrc || img?.src || d.portada_grande || d.portada || "").replace("/600x600-", "/1000x1000-");
   if (!url) return;
   const v = document.createElement("div");
@@ -557,4 +557,6 @@ function ampliarPortada(dlg, d) {
   document.addEventListener("keydown", tecla, true);
   v.onclick = cerrar; abrirCapa(cerrar);
   dlg.appendChild(v); $(".amp-x", v).focus();
+  const nitida = () => masNitida(grande, d, n => { n.alt = grande.alt; grande.replaceWith(n); });
+  if (grande.complete) nitida(); else grande.addEventListener("load", nitida, { once: true });
 }

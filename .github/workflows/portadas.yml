@@ -1,7 +1,7 @@
 name: Portadas del día
 
-# N9.481: cada noche (horario repuesto el 24-dic, N9.562), si quedan portadas que la web pide a sitios ajenos (lentos), lanza «semanal.yml» solo con las fases portadas y web. No recoge discos ni
-# lee fuentes, tiene cola propia (no para ni espera a una carga grande) y publica al terminar. Si no hay nada que copiar, no hace nada.
+# N9.481 y N9.681: cada noche (horario repuesto el 24-dic, N9.562), si los repositorios de portadas han copiado alguna que la web aún no enseña, lanza «semanal.yml» solo con las fases portadas y web. No recoge discos ni
+# lee fuentes, tiene cola propia (no para ni espera a una carga grande) y publica al terminar. Si no hay nada nuevo, no hace nada.
 on:
   workflow_dispatch:
   schedule:
@@ -35,15 +35,14 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
-      - name: Copiar las portadas que falten
+      - name: Enseñar las portadas recién copiadas
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
-          curl -sfL "${URL_WEB}data/inicio.json" -o /tmp/inicio.json
+          gh api "repos/$REPO/contents/data/portadas_anio.json?ref=datos" -H "Accept: application/vnd.github.raw" > /tmp/lista.json
           gh api "repos/$REPO/contents/data/estado_pipeline.json?ref=datos" -H "Accept: application/vnd.github.raw" > /tmp/estado.json
-          hace_falta=$(python -m scraper.portadas_diarias --inicio=/tmp/inicio.json --estado=/tmp/estado.json)
+          hace_falta=$(python -m scraper.portadas_diarias --lista=/tmp/lista.json --estado=/tmp/estado.json)
           echo "¿Hace falta?: $hace_falta"
           if [ "$hace_falta" = "si" ]; then
             gh workflow run semanal.yml --repo "$REPO" --ref main -f modo=incremental -f fases=portadas,web

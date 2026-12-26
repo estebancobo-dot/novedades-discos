@@ -9,7 +9,8 @@ from xml.sax.saxutils import escape
 from ..ficheros import escribir
 from . import comun
 from .artistas import _CLAVES_ARTISTAS
-from .comun import _absoluta, _carpeta_nueva, _norm_artista, clave_archivo
+from .buscar import norma
+from .comun import _absoluta, _carpeta_nueva, clave_archivo
 from .feeds import escribir_sitemap
 
 
@@ -21,7 +22,7 @@ def _fichas_por_disco(base: str, salida: list[dict], indice: list[dict], fichas:
     htmlRelacionados() de site/app.js. N9.327: con `solo_ids` solo se escriben esos discos (los demás se calculan igual, por si son parecidos de otros); None = todos."""
     carpeta = _carpeta_nueva(base, "data/d")
     reg = {x["id"]: x for x in indice}
-    claves = [_norm_artista(d["artista"]) for d in salida]
+    claves = [norma(d["artista"]) for d in salida]
     dias = [dt.date.fromisoformat(d["fecha"]).toordinal() for d in salida]
     por_sub: dict[str, list[int]] = {}
     por_familia: dict[str, list[int]] = {}
