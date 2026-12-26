@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-25T09:09:02+00:00",
+ "fecha": "2026-12-26T02:33:50+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -15,9 +15,8 @@
    "aviso": 1
   },
   "descubrimiento": {
-   "ok": 4,
-   "aviso": 1,
-   "fallo": 1
+   "ok": 5,
+   "aviso": 1
   },
   "estudio": {
    "ok": 1
@@ -313,7 +312,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 31
+   "rojo_seguidas": 32
   },
   "R27": {
    "estado": "ok",
@@ -1715,7 +1714,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "orquestacion",
-   "rojo_seguidas": 3
+   "rojo_seguidas": 4
   },
   "P40": {
    "estado": "ok",
@@ -2765,7 +2764,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "web",
-   "rojo_seguidas": 2
+   "rojo_seguidas": 3
   },
   "X103": {
    "estado": "ok",
@@ -3146,7 +3145,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "web",
-   "rojo_seguidas": 2
+   "rojo_seguidas": 3
   },
   "X161": {
    "estado": "ok",
@@ -3208,7 +3207,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "consolidar",
-   "rojo_seguidas": 3
+   "rojo_seguidas": 4
   },
   "R50": {
    "estado": "ok",
@@ -3241,15 +3240,14 @@
    "fase_duena": "recoger"
   },
   "R58": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "descubrimiento",
    "texto": "Los discos de las listas de lo mejor de 2025 en adelante están en la web aunque sean de otro género; fuera solo quedan los apartados por una regla (EP, reedición, otro idioma, otro año)",
    "comprobaciones": [
     "discos_de_las_listas"
    ],
    "severidad": "vigila",
-   "fase_duena": "recoger",
-   "rojo_seguidas": 4
+   "fase_duena": "recoger"
   },
   "R53": {
    "estado": "aviso",
@@ -3687,15 +3685,15 @@
   "familias_presentes": {
    "estado": "ok",
    "valor": {
-    "synthdark": 3588,
-    "metal": 4119,
-    "rock": 3858,
-    "indiepop": 4718,
-    "country": 2683,
-    "blues": 1392,
-    "folk": 3136,
-    "punkgarage": 2678,
-    "hardrock": 1937
+    "synthdark": 3600,
+    "metal": 4121,
+    "rock": 3881,
+    "indiepop": 4754,
+    "country": 2685,
+    "blues": 1411,
+    "folk": 3149,
+    "punkgarage": 2687,
+    "hardrock": 1938
    },
    "detalle": "mínimo 20 por familia",
    "ejemplos": []
@@ -3703,7 +3701,7 @@
   "solo_ingles": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "1847 discos sin idioma verificado",
+   "detalle": "1863 discos sin idioma verificado",
    "ejemplos": []
   },
   "sin_ep": {
@@ -3741,7 +3739,7 @@
   },
   "titulos_de_noticia": {
    "estado": "aviso",
-   "valor": 262,
+   "valor": 264,
    "detalle": "no son discos o repiten identificador: siguen en los datos y la web ya los deja fuera (los quitará la próxima clasificación)",
    "ejemplos": [
     "GUILD MERCHANT – キャップストーン",
@@ -3765,37 +3763,37 @@
   "ventana_y_meses": {
    "estado": "ok",
    "valor": {
-    "2025-01": 741,
-    "2025-02": 820,
-    "2025-03": 958,
-    "2025-04": 933,
-    "2025-05": 1026,
-    "2025-06": 884,
-    "2025-07": 698,
-    "2025-08": 908,
-    "2025-09": 979,
-    "2025-10": 1176,
-    "2025-11": 880,
-    "2025-12": 517,
-    "2026-01": 744,
-    "2026-02": 797,
-    "2026-03": 876,
-    "2026-04": 893,
-    "2026-05": 979,
-    "2026-06": 843,
-    "2026-07": 699,
-    "2026-08": 781,
-    "2026-09": 895,
-    "2026-10": 1150,
-    "2026-11": 752,
-    "2026-12": 436,
+    "2025-01": 780,
+    "2025-02": 829,
+    "2025-03": 973,
+    "2025-04": 948,
+    "2025-05": 1051,
+    "2025-06": 900,
+    "2025-07": 710,
+    "2025-08": 924,
+    "2025-09": 999,
+    "2025-10": 1209,
+    "2025-11": 888,
+    "2025-12": 480,
+    "2026-01": 772,
+    "2026-02": 814,
+    "2026-03": 899,
+    "2026-04": 909,
+    "2026-05": 1006,
+    "2026-06": 857,
+    "2026-07": 710,
+    "2026-08": 797,
+    "2026-09": 909,
+    "2026-10": 1169,
+    "2026-11": 761,
+    "2026-12": 382,
     "2027-01": 117,
     "2027-02": 123,
     "2027-03": 51,
     "2027-04": 26,
     "2027-06": 7
    },
-   "detalle": "ventana ['2025-01-01', '2027-06-24']; mínimo 30 por mes",
+   "detalle": "ventana ['2025-01-01', '2027-06-25']; mínimo 30 por mes",
    "ejemplos": []
   },
   "taxonomia_valida": {
@@ -3806,8 +3804,8 @@
   },
   "varios_subgeneros": {
    "estado": "ok",
-   "valor": 8932,
-   "detalle": "discos con dos o más subgéneros: 43.2 % (mínimo 10.0 %)",
+   "valor": 8959,
+   "detalle": "discos con dos o más subgéneros: 42.7 % (mínimo 10.0 %)",
    "ejemplos": []
   },
   "mapeo_sin_pendientes": {
@@ -3823,7 +3821,7 @@
   "coherencia_fuentes": {
    "estado": "ok",
    "valor": 90.5,
-   "detalle": "3974 de 4392; mínimo 90.0 %",
+   "detalle": "3975 de 4392; mínimo 90.0 %",
    "ejemplos": [
     "Worlds Beyond – Rhapsody of Life: fuente de rock, subgéneros ['symphonic-metal']",
     "The John Irvine Band – Here Come The Robots!: fuente de rock, subgéneros ['prog-rock']",
@@ -3839,8 +3837,8 @@
   },
   "muestra_de_referencia": {
    "estado": "ok",
-   "valor": 67.0,
-   "detalle": "187 de 279 discos de prueba ciega exactamente bien (intervalo 95 %: 61.3–72.3 %); mínimo 65.0 %; muestra ciega: 279 revisadas y 39 por revisar; 12 desaparecidos aparte (no cuentan como fallo)",
+   "valor": 65.9,
+   "detalle": "184 de 279 discos de prueba ciega exactamente bien (intervalo 95 %: 60.2–71.3 %); mínimo 65.0 %; muestra ciega: 279 revisadas y 39 por revisar; 12 desaparecidos aparte (no cuentan como fallo)",
    "ejemplos": [
     "Puddle of Mudd – Kiss the Machine: sobra alternative-metal",
     "Feeder – Comfort in Sound Live: sobra indie-rock|modern-hard-rock",
@@ -3887,19 +3885,19 @@
   },
   "acuerdo_wikipedia": {
    "estado": "ok",
-   "valor": 95.0,
-   "detalle": "527 de 555 discos con la familia que indica Wikipedia; mínimo 85.0 %",
+   "valor": 94.5,
+   "detalle": "533 de 564 discos con la familia que indica Wikipedia; mínimo 85.0 %",
    "ejemplos": [
     "Lilly Hiatt – Forever: Wikipedia «Alternative rock», aquí ['country']",
     "Sharon Van Etten & The Attachment Theory – Sharon Van Etten & The Attachment Theory: Wikipedia «Rock», aquí ['country', 'folk']",
     "Mereba – The Breeze Grew a Fire: Wikipedia «Soul, folk-pop», aquí ['blues']",
     "Split Dogs – Here To Destroy: Wikipedia «Rock», aquí ['punkgarage']",
     "Jennie – Ruby: Wikipedia «Pop, hip-hop, R&B», aquí []",
+    "DJ Koze – Music Can Hear Us: Wikipedia «Electropop, house, techno», aquí []",
     "Lael Neale – Altogether Stranger: Wikipedia «Rock», aquí ['folk']",
     "Cwfen – Sorrows: Wikipedia «Post-punk», aquí ['metal']",
     "The Gregg Allman Band – One Night in DC, May 15, 1984: Wikipedia «Rock», aquí ['blues', 'hardrock']",
-    "Haim – I quit: Wikipedia «Soft rock», aquí ['indiepop', 'rock']",
-    "We Are Scientists – Qualifying Miles: Wikipedia «Rock», aquí ['indiepop']"
+    "Haim – I quit: Wikipedia «Soft rock», aquí ['indiepop', 'rock']"
    ]
   },
   "generos_apoyados": {
@@ -3927,15 +3925,14 @@
   },
   "fuentes_estado": {
    "estado": "ok",
-   "valor": 91.9,
-   "detalle": "68 de 74 fuentes leídas bien",
+   "valor": 93.2,
+   "detalle": "69 de 74 fuentes leídas bien",
    "ejemplos": [
     "Saving Country Music – noticias: sin_novedades vacía: HTTP 200, 28480 bytes, 30 entradas, 25 sin patrón",
     "Country Standard Time – CD releases: caida sin respuesta: countrystandardtime.com: robots.txt no se pudo bajar (countrystan",
     "Bandcamp Daily – Essential Releases: sin_novedades ",
     "New West Records – Recent Releases: sin_novedades ",
-    "Oh Boy Records – New Releases: sin_novedades ",
-    "Year End Lists – listas de discos del año (Mojo, Uncut, Decibel, AllMusic, Clash…): sin_novedades https://www.yearendlists.com/category/2024-albums/page/7 → HTTP 404; https://www"
+    "Oh Boy Records – New Releases: sin_novedades "
    ]
   },
   "fuentes_por_familia": {
@@ -4043,7 +4040,7 @@
      9
     ],
     "glide": [
-     49,
+     50,
      0
     ],
     "americanahighways": [
@@ -4075,11 +4072,11 @@
      0
     ],
     "pauseandplay": [
-     245,
+     247,
      9
     ],
     "wikipedia": [
-     530,
+     531,
      58
     ],
     "pitchfork_proximos": [
@@ -4127,7 +4124,7 @@
      10
     ],
     "angrymetalguy": [
-     120,
+     119,
      2
     ],
     "distortedsound": [
@@ -4135,7 +4132,7 @@
      1
     ],
     "louderthanwar": [
-     38,
+     37,
      3
     ],
     "psychedelicbaby": [
@@ -4167,7 +4164,7 @@
      42
     ],
     "radar_musicbrainz": [
-     1667,
+     1665,
      7
     ],
     "titulares_revistas": [
@@ -4175,11 +4172,11 @@
      104
     ],
     "radar_listenbrainz": [
-     1762,
+     1760,
      72
     ],
     "radar_deezer": [
-     699,
+     698,
      92
     ],
     "newwest": [
@@ -4207,8 +4204,8 @@
      2
     ],
     "ucr_lanzamientos": [
-     88,
-     15
+     86,
+     13
     ],
     "burningminds_aor": [
      2,
@@ -4219,14 +4216,14 @@
      6
     ]
    },
-   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-26)",
+   "detalle": "fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-27)",
    "ejemplos": [
     "scm_resenas: 19 discos, 0 únicos",
     "scm_noticias: 1 discos, 0 únicos",
     "whiskeyriff: 7 discos, 0 únicos",
     "twangville: 8 discos, 0 únicos",
     "nodepression: 20 discos, 0 únicos",
-    "glide: 49 discos, 0 únicos",
+    "glide: 50 discos, 0 únicos",
     "fireworks: 1 discos, 0 únicos",
     "louder: 15 discos, 0 únicos",
     "pitchfork_proximos: 28 discos, 0 únicos",
@@ -4260,23 +4257,21 @@
    "valor": 8,
    "detalle": "fuentes activas que llevan mucho más de su cadencia sin aportar nada (fallo: obsoletas, más de 180 días)",
    "ejemplos": [
-    "scm_noticias: último item 2026-10-06 (80 días; su cadencia es de 14 días y el umbral 44)",
-    "whiskeyriff: último item 2026-11-16 (39 días; su cadencia es de 5 días y el umbral 30)",
-    "melodicrock: último item 2026-06-23 (185 días; su cadencia es de 14 días y el umbral 42); mirada el 2026-12-23: sigue viva (noticia del 9-dic) pero no publica críticas desde el 23-jun",
-    "fireworks: último item 2026-10-23 (63 días; su cadencia es de 18 días y el umbral 52)",
-    "anydecentmusic: último item 2026-11-12 (43 días; su cadencia es de 7 días y el umbral 30)",
-    "dyingscene: último item 2026-09-07 (109 días; su cadencia es de 16 días y el umbral 46)",
-    "newwest: último item 2026-09-09 (107 días; su cadencia es de 13 días y el umbral 39)",
+    "scm_noticias: último item 2026-10-06 (81 días; su cadencia es de 14 días y el umbral 44)",
+    "whiskeyriff: último item 2026-11-16 (40 días; su cadencia es de 5 días y el umbral 30)",
+    "melodicrock: último item 2026-06-23 (186 días; su cadencia es de 14 días y el umbral 42); mirada el 2026-12-23: sigue viva (noticia del 9-dic) pero no publica críticas desde el 23-jun",
+    "fireworks: último item 2026-10-23 (64 días; su cadencia es de 18 días y el umbral 52)",
+    "anydecentmusic: último item 2026-11-12 (44 días; su cadencia es de 7 días y el umbral 30)",
+    "dyingscene: último item 2026-09-07 (110 días; su cadencia es de 16 días y el umbral 46)",
+    "newwest: último item 2026-09-09 (108 días; su cadencia es de 13 días y el umbral 39)",
     "ucr_lanzamientos: casi nada en 2025-08, 2025-09, 2025-10, 2025-11, y sí en los meses de alrededor"
    ]
   },
   "caida_de_items": {
-   "estado": "aviso",
-   "valor": 1,
+   "estado": "ok",
+   "valor": 0,
    "detalle": "fuentes que dan menos de la mitad de su media de items",
-   "ejemplos": [
-    "yearendlists: 0 items frente a una media de 14679 en las últimas 2 lecturas: ¿caída o cambio de formato?"
-   ]
+   "ejemplos": []
   },
   "fuente_sin_aportacion": {
    "estado": "aviso",
@@ -4304,14 +4299,13 @@
   },
   "estado_sin_novedades_o_aviso": {
    "estado": "aviso",
-   "valor": 5,
+   "valor": 4,
    "detalle": "fuentes en estado «aviso» o «sin_novedades»",
    "ejemplos": [
     "scm_noticias: sin_novedades vacía: HTTP 200, 28480 bytes, 30 entradas, 25 sin patrón",
     "bandcampdaily: sin_novedades ",
     "newwest: sin_novedades ",
-    "ohboy: sin_novedades ",
-    "yearendlists: sin_novedades https://www.yearendlists.com/category/2024-albums/page/7 → HTTP 404; https://www.yearendli"
+    "ohboy: sin_novedades "
    ]
   },
   "url_del_anio_en_curso": {
@@ -4361,17 +4355,17 @@
     "2021": 1366,
     "2022": 1561,
     "2023": 1672,
-    "2024": 1667,
-    "2025": 2038,
-    "2026": 1541
+    "2024": 1703,
+    "2025": 2056,
+    "2026": 1636
    },
    "detalle": "discos en listas de fin de año por año (mínimo 20)",
    "ejemplos": []
   },
   "discos_de_las_listas": {
-   "estado": "fallo",
-   "valor": 424,
-   "detalle": "de 3579 discos de las listas, 2822 están en la web, 333 apartados por una regla (idioma: 102, no es nuevo: 88, ep: 71, fuera de la ventana: 32, tipo excluido: 26, no es un disco: 8) y 424 faltan (11.8 %, tope 5 %)",
+   "estado": "ok",
+   "valor": 91,
+   "detalle": "de 3692 discos de las listas, 3202 están en la web, 399 apartados por una regla (idioma: 139, no es nuevo: 101, ep: 95, tipo excluido: 32, no es un disco: 18, fuera de la ventana: 6) y 91 faltan (2.5 %, tope 5 %)",
    "ejemplos": [
     "2025 · Andy and the Rockets – Casino (Dalapop): sin fecha conocida",
     "2025 · Darktribe – Forgotten Reveries (Scarlet Records): sin fecha conocida",
@@ -4397,24 +4391,24 @@
   "descubrimiento_referencias": {
    "estado": "ok",
    "valor": null,
-   "detalle": "Metacritic – All New Music by Release Date: ok, 151 discos · en la web 113 · perdidos 2 (1.7 %) · descartados con motivo 24 · no son novedad 9 · de otros géneros 1 · sin poder saber su género 2 | ListenBrainz – fresh releases: ok, 233 discos · en la web 88 · perdidos 2 (2.2 %) · descartados con motivo 56 · no son novedad 5 · de otros géneros 37 · sin poder saber su género 45 (máximo 10.0 % perdidos)",
+   "detalle": "Metacritic – All New Music by Release Date: ok, 151 discos · en la web 122 · perdidos 2 (1.6 %) · descartados con motivo 15 · no son novedad 9 · de otros géneros 1 · sin poder saber su género 2 | ListenBrainz – fresh releases: ok, 203 discos · en la web 72 · perdidos 2 (2.7 %) · descartados con motivo 53 · no son novedad 4 · de otros géneros 33 · sin poder saber su género 39 (máximo 10.0 % perdidos)",
    "ejemplos": [
     "perdido: susanne sundfor – revelations of divine love (art pop, electropop, jazz)",
     "perdido: faust – moi (krautrock, experimental rock, progressive rock)",
     "sin género: all – all",
     "sin género: anna butterss john raymond ben lumsdaine – beginningless",
-    "perdido: Aaron Kos – TAKA VEIKA ROCK (phonk, rock)",
     "perdido: Sanny PS – Resonansi (indie pop)",
-    "sin género: ANNA Z – Komiverse",
-    "sin género: Christophe Héral, Grant Kirkhope and Billy Martin – Rayman Legends Retold (Original Game Soundtrack)",
-    "sin género: CROIX HEALING – Where the Day Unfastens",
-    "sin género: Rainer Böhm Sextet – Live At The Bird's Eye"
+    "perdido: Christmasasaurus – Christmasasaurus Unleashed! 4 (alternative rock, electropop, pop rock)",
+    "sin género: Horizon Resonances – Soft Signal Valley",
+    "sin género: Henrik Oja & Frida Johansson – Hela: of Mice & Magic (Original Game Soundtrack)",
+    "sin género: Olas Perdidas – Alma Oeste",
+    "sin género: Saishō 最小 – souffle"
    ]
   },
   "modelo_de_datos": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "datos que no cumplen data/modelo.yaml, de 20689 discos y 14563 artistas; sin unir a su artista 1479; unidos a un artista sin ficha todavía 958",
+   "detalle": "datos que no cumplen data/modelo.yaml, de 21000 discos y 15050 artistas; sin unir a su artista 1340; unidos a un artista sin ficha todavía 835",
    "ejemplos": [
     "worlds-beyond-rhapsody-of-life",
     "john-irvine-band-here-come-the-robots",
@@ -4455,13 +4449,13 @@
    "estado": "ok",
    "valor": {
     "portada": 96.6,
-    "fecha_exacta": 95.0,
-    "sello": 90.1,
-    "pistas": 95.6,
-    "subgenero": 89.5,
-    "enlace_escucha": 92.5
+    "fecha_exacta": 95.4,
+    "sello": 90.2,
+    "pistas": 95.7,
+    "subgenero": 88.6,
+    "enlace_escucha": 92.6
    },
-   "detalle": "20362 discos ya publicados",
+   "detalle": "20673 discos ya publicados",
    "ejemplos": []
   },
   "cobertura_portadas": {
@@ -4472,7 +4466,7 @@
   },
   "enlace_directo": {
    "estado": "ok",
-   "valor": "tidal 33.7 % · spotify 37.7 % · apple 44.4 %",
+   "valor": "tidal 34.5 % · spotify 38.6 % · apple 45.4 %",
    "detalle": "enlace directo por servicio",
    "ejemplos": []
   },
@@ -4485,10 +4479,10 @@
   "pruebas_por_fuente": {
    "estado": "ok",
    "valor": {
-    "media": 17225,
-    "baja": 3464
+    "media": 17539,
+    "baja": 3461
    },
-   "detalle": "20689 de 20689 discos con fuente; confianza en la fecha: 0 alta, 17225 media, 3464 baja; 1 fuentes medidas",
+   "detalle": "21000 de 21000 discos con fuente; confianza en la fecha: 0 alta, 17539 media, 3461 baja; 1 fuentes medidas",
    "ejemplos": []
   },
   "duplicados": {
@@ -4501,16 +4495,17 @@
   },
   "resenas_discos_conocidos": {
    "estado": "ok",
-   "valor": 99.8,
-   "detalle": "433 de 434 discos con nota de Metacritic tienen ≥ 3 reseñas (mínimo 90.0 %)",
+   "valor": 99.6,
+   "detalle": "500 de 502 discos con nota de Metacritic tienen ≥ 3 reseñas (mínimo 90.0 %)",
    "ejemplos": [
-    "Patrick Watson – Uh Oh: 2 reseñas"
+    "Patrick Watson – Uh Oh: 2 reseñas",
+    "Rebecca Black – Age of the Exhibitionist: 2 reseñas"
    ]
   },
   "resenas_enlazan_a_su_disco": {
    "estado": "ok",
-   "valor": 99.91,
-   "detalle": "20984 de 21002 direcciones de reseña nombran a su disco (142 webs)",
+   "valor": 99.92,
+   "detalle": "21617 de 21634 direcciones de reseña nombran a su disco (143 webs)",
    "ejemplos": [
     "Tate McRae – So Close to What: https://www.telegraph.co.uk/music/news/sam-fender-people-watching-album-of-the-week/",
     "Dream Theater – Parasomnia: https://www.allmusic.com/album/view-from-the-top-of-the-world-mw0004399106",
@@ -4526,36 +4521,36 @@
   },
   "resenas_cobertura": {
    "estado": "fallo",
-   "valor": 46.3,
-   "detalle": "9435 de 20362 discos publicados tienen reseña = 46.3 % (mínimo 30.0 %); tres o más: 12.1 %; por familia: blues 63.3 %; country 58.7 %; folk 52.9 %; hardrock 52.5 %; indiepop 39.6 %; metal 58.8 %; punkgarage 45.4 %; rock 47.4 %; synthdark 18.1 %; 8511 discos solo de radar = 41.8 % (máximo 40.0 %)",
+   "valor": 46.5,
+   "detalle": "9606 de 20673 discos publicados tienen reseña = 46.5 % (mínimo 30.0 %); tres o más: 12.5 %; por familia: blues 62.9 %; country 58.7 %; folk 52.9 %; hardrock 52.6 %; indiepop 39.7 %; metal 58.8 %; punkgarage 45.4 %; rock 47.5 %; synthdark 18.3 %; 8506 discos solo de radar = 41.1 % (máximo 40.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
    "estado": "ok",
-   "valor": 65.8,
-   "detalle": "15252 de 23167 reseñas con frase; 100 empiezan a medias",
+   "valor": 67.3,
+   "detalle": "16090 de 23925 reseñas con frase; 106 empiezan a medias",
    "ejemplos": [
-    "None: shame thrive when they can be versatile. They can write a cl",
-    "None: are one of the most politically outspoken punk bands today. ",
-    "None: no floor by more eaze & claire rousay Longtime collaborators",
+    "None: primarily known for his involvement with à;Grumh…-has been q",
+    "None: the band and the man – are one of the legendary names for my",
+    "None: claire rousay’s “on holding” pairs dusty piano with field re",
+    "None: he year was 2008. The place is Gelsenkirchen, Germany. Four ",
     "None: there can’t be many music fans out there who haven’t heard o",
-    "None: late night drive home are a distinctly and self-consciously ",
-    "None: album review The Lovely Basement Lowlands Precious Recording",
-    "None: 'Tis the season. No, not the holidays. 'Tis the season for d",
+    "None: ’ Dreadful Wind & Rain – Shaving a Dead Man This vividly rei",
     "None: that’s Matthew Murphy, Tord Øverland Knudsen, and Dan Haggis",
-    "None: spill tab Exists in Extremes on ANGIE",
-    "None: first thoughts José González is a Swedish indie-folk singer "
+    "None: folk music’s errant prince — returns with Gallants, his eigh",
+    "None: have been on an upwards trajectory their entire career, with",
+    "None: 'I know you're hurting, everyone is hurting, everyone is try"
    ]
   },
   "canciones": {
    "estado": "ok",
-   "valor": 77.0,
-   "detalle": "15935 de 20689 fichas con lista de canciones",
+   "valor": 77.3,
+   "detalle": "16223 de 21000 fichas con lista de canciones",
    "ejemplos": []
   },
   "popularidad_discos": {
    "estado": "ok",
-   "valor": 68.9,
+   "valor": 69.3,
    "detalle": "% de discos (con identificador) con oyentes en ListenBrainz (mínimo 5 %)",
    "ejemplos": []
   },
@@ -4563,94 +4558,94 @@
    "estado": "ok",
    "valor": {
     "blues": {
-     "2025-01": 62.5,
-     "2025-02": 72.9,
-     "2025-03": 62.3,
-     "2025-04": 69.7,
-     "2025-05": 61.0,
-     "2025-06": 66.2,
-     "2025-07": 51.9,
-     "2025-08": 69.4,
+     "2025-01": 58.5,
+     "2025-02": 70.7,
+     "2025-03": 61.8,
+     "2025-04": 70.1,
+     "2025-05": 60.8,
+     "2025-06": 66.7,
+     "2025-07": 51.8,
+     "2025-08": 67.6,
      "2025-09": 59.3,
-     "2025-10": 66.2,
-     "2025-11": 58.1,
-     "2025-12": 65.2,
-     "2026-01": 71.7,
-     "2026-02": 66.7,
-     "2026-03": 60.0,
+     "2025-10": 65.8,
+     "2025-11": 58.7,
+     "2025-12": 66.7,
+     "2026-01": 72.3,
+     "2026-02": 65.5,
+     "2026-03": 61.3,
      "2026-04": 50.8,
-     "2026-05": 73.6,
-     "2026-06": 64.1,
-     "2026-07": 58.6,
-     "2026-08": 65.5,
-     "2026-09": 65.5,
-     "2026-10": 58.7
+     "2026-05": 74.0,
+     "2026-06": 62.1,
+     "2026-07": 59.3,
+     "2026-08": 66.1,
+     "2026-09": 66.1,
+     "2026-10": 57.1
     },
     "country": {
-     "2025-01": 64.0,
+     "2025-01": 63.1,
      "2025-02": 66.7,
      "2025-03": 63.7,
      "2025-04": 62.5,
-     "2025-05": 61.4,
+     "2025-05": 60.9,
      "2025-06": 61.6,
-     "2025-07": 60.6,
+     "2025-07": 61.1,
      "2025-08": 61.0,
      "2025-09": 62.1,
-     "2025-10": 62.7,
+     "2025-10": 62.9,
      "2025-11": 68.1,
      "2025-12": 30.2,
-     "2026-01": 53.8,
+     "2026-01": 54.3,
      "2026-02": 47.0,
      "2026-03": 56.9,
      "2026-04": 53.5,
      "2026-05": 56.2,
      "2026-06": 54.9,
-     "2026-07": 54.9,
+     "2026-07": 54.4,
      "2026-08": 51.4,
      "2026-09": 65.4,
-     "2026-10": 60.1
+     "2026-10": 60.7
     },
     "folk": {
      "2025-01": 54.9,
-     "2025-02": 64.7,
+     "2025-02": 64.2,
      "2025-03": 47.0,
-     "2025-04": 58.5,
+     "2025-04": 58.8,
      "2025-05": 52.8,
      "2025-06": 51.4,
      "2025-07": 50.6,
-     "2025-08": 60.1,
+     "2025-08": 60.7,
      "2025-09": 65.1,
      "2025-10": 49.2,
      "2025-11": 47.0,
      "2025-12": 41.5,
-     "2026-01": 41.0,
-     "2026-02": 45.8,
-     "2026-03": 58.2,
-     "2026-04": 41.7,
-     "2026-05": 57.4,
-     "2026-06": 52.6,
-     "2026-07": 49.5,
-     "2026-08": 55.9,
-     "2026-09": 63.1,
-     "2026-10": 51.6
+     "2026-01": 41.4,
+     "2026-02": 45.9,
+     "2026-03": 57.8,
+     "2026-04": 41.4,
+     "2026-05": 57.3,
+     "2026-06": 52.9,
+     "2026-07": 49.0,
+     "2026-08": 55.5,
+     "2026-09": 62.9,
+     "2026-10": 51.3
     },
     "hardrock": {
-     "2025-01": 52.7,
+     "2025-01": 52.1,
      "2025-02": 56.2,
      "2025-03": 61.7,
-     "2025-04": 51.1,
+     "2025-04": 51.7,
      "2025-05": 55.7,
      "2025-06": 44.8,
-     "2025-07": 58.2,
+     "2025-07": 58.8,
      "2025-08": 50.0,
      "2025-09": 58.0,
      "2025-10": 47.9,
      "2025-11": 47.6,
      "2025-12": 35.3,
      "2026-01": 55.7,
-     "2026-02": 48.5,
-     "2026-03": 73.9,
-     "2026-04": 54.3,
+     "2026-02": 48.6,
+     "2026-03": 73.5,
+     "2026-04": 54.9,
      "2026-05": 70.8,
      "2026-06": 78.5,
      "2026-07": 53.4,
@@ -4659,36 +4654,36 @@
      "2026-10": 44.5
     },
     "indiepop": {
-     "2025-01": 35.5,
-     "2025-02": 42.9,
-     "2025-03": 43.4,
+     "2025-01": 35.2,
+     "2025-02": 42.7,
+     "2025-03": 43.6,
      "2025-04": 49.5,
-     "2025-05": 48.2,
-     "2025-06": 38.4,
-     "2025-07": 44.2,
+     "2025-05": 48.4,
+     "2025-06": 37.8,
+     "2025-07": 43.9,
      "2025-08": 37.6,
-     "2025-09": 42.0,
-     "2025-10": 36.3,
+     "2025-09": 41.8,
+     "2025-10": 36.5,
      "2025-11": 38.1,
-     "2025-12": 20.0,
-     "2026-01": 35.0,
-     "2026-02": 37.9,
-     "2026-03": 43.9,
+     "2025-12": 20.8,
+     "2026-01": 35.7,
+     "2026-02": 38.9,
+     "2026-03": 44.0,
      "2026-04": 33.0,
-     "2026-05": 41.2,
-     "2026-06": 44.5,
-     "2026-07": 44.7,
+     "2026-05": 42.1,
+     "2026-06": 44.8,
+     "2026-07": 44.1,
      "2026-08": 41.3,
-     "2026-09": 42.5,
-     "2026-10": 34.1
+     "2026-09": 42.6,
+     "2026-10": 33.7
     },
     "metal": {
      "2025-01": 62.4,
      "2025-02": 62.9,
      "2025-03": 57.8,
      "2025-04": 57.8,
-     "2025-05": 57.9,
-     "2025-06": 57.6,
+     "2025-05": 58.2,
+     "2025-06": 57.3,
      "2025-07": 60.0,
      "2025-08": 61.4,
      "2025-09": 55.2,
@@ -4696,18 +4691,18 @@
      "2025-11": 58.8,
      "2025-12": 30.8,
      "2026-01": 59.0,
-     "2026-02": 59.7,
+     "2026-02": 59.9,
      "2026-03": 63.4,
      "2026-04": 56.2,
      "2026-05": 58.4,
      "2026-06": 59.7,
-     "2026-07": 59.4,
+     "2026-07": 59.6,
      "2026-08": 60.8,
      "2026-09": 61.4,
      "2026-10": 58.8
     },
     "punkgarage": {
-     "2025-01": 50.0,
+     "2025-01": 50.7,
      "2025-02": 54.3,
      "2025-03": 45.2,
      "2025-04": 44.4,
@@ -4716,67 +4711,67 @@
      "2025-07": 36.2,
      "2025-08": 47.6,
      "2025-09": 43.0,
-     "2025-10": 38.6,
+     "2025-10": 38.8,
      "2025-11": 38.5,
      "2025-12": 25.5,
      "2026-01": 40.4,
      "2026-02": 49.5,
      "2026-03": 55.0,
-     "2026-04": 50.5,
+     "2026-04": 50.0,
      "2026-05": 47.4,
      "2026-06": 51.4,
-     "2026-07": 56.0,
-     "2026-08": 51.6,
-     "2026-09": 46.9,
-     "2026-10": 43.7
+     "2026-07": 55.4,
+     "2026-08": 52.1,
+     "2026-09": 46.5,
+     "2026-10": 43.4
     },
     "rock": {
-     "2025-01": 40.0,
-     "2025-02": 48.3,
+     "2025-01": 40.6,
+     "2025-02": 48.7,
      "2025-03": 50.9,
-     "2025-04": 54.3,
-     "2025-05": 46.7,
+     "2025-04": 54.6,
+     "2025-05": 46.3,
      "2025-06": 50.6,
-     "2025-07": 47.1,
-     "2025-08": 51.0,
+     "2025-07": 46.6,
+     "2025-08": 51.3,
      "2025-09": 48.6,
-     "2025-10": 44.4,
+     "2025-10": 44.0,
      "2025-11": 40.6,
-     "2025-12": 33.6,
-     "2026-01": 44.6,
-     "2026-02": 44.7,
-     "2026-03": 45.0,
+     "2025-12": 33.9,
+     "2026-01": 45.3,
+     "2026-02": 45.1,
+     "2026-03": 45.3,
      "2026-04": 40.9,
-     "2026-05": 48.5,
-     "2026-06": 57.0,
+     "2026-05": 49.1,
+     "2026-06": 56.8,
      "2026-07": 49.3,
      "2026-08": 53.0,
      "2026-09": 61.6,
-     "2026-10": 51.8
+     "2026-10": 52.1
     },
     "synthdark": {
      "2025-01": 9.5,
      "2025-02": 14.5,
      "2025-03": 17.5,
-     "2025-04": 19.6,
+     "2025-04": 20.1,
      "2025-05": 14.9,
      "2025-06": 17.8,
-     "2025-07": 17.6,
-     "2025-08": 12.9,
-     "2025-09": 24.2,
-     "2025-10": 20.7,
+     "2025-07": 18.2,
+     "2025-08": 12.8,
+     "2025-09": 24.6,
+     "2025-10": 21.4,
      "2025-11": 14.1,
      "2025-12": 20.9,
      "2026-01": 12.5,
      "2026-02": 18.0,
      "2026-03": 23.6,
-     "2026-04": 26.2,
+     "2026-04": 26.7,
      "2026-05": 21.6,
-     "2026-06": 23.5,
+     "2026-06": 23.3,
      "2026-07": 15.9,
      "2026-08": 16.3,
      "2026-09": 28.4,
-     "2026-10": 19.4
+     "2026-10": 20.5
     }
    },
    "detalle": "% de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media",
@@ -4784,19 +4779,19 @@
   },
   "famosos_presentes": {
    "estado": "ok",
-   "valor": 96.3,
-   "detalle": "500 de 519 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 28 apartados por las reglas (EP, reedición, otro idioma…)",
+   "valor": 97.1,
+   "detalle": "503 de 518 discos conocidos de nuestros géneros están en la web (mínimo 95.0 %); 29 apartados por las reglas (EP, reedición, otro idioma…)",
    "ejemplos": [
     "Mac Miller – Balloonerism (Neo soul, jazz, experimental): descartado, no es nuevo: MusicBrainz lo fecha el 2020",
     "Neil Young – Oceanside Countryside (Country): descartado, no es nuevo: MusicBrainz lo fecha el 2024-09-06",
     "Peter Capaldi – Sweet Illusions (Rock): descartado, otro género (según MusicBrainz: doctor who)",
-    "DJ Koze – Music Can Hear Us (Electropop, house, techno): descartado, otro género (según MusicBrainz: deep house, electronica, house)",
     "James Arthur – Pisces (Pop rock): descartado, otro género (según MusicBrainz: pop, pop soul, pop)",
     "Lali – No Vayas a Atender Cuando el Demonio Llama (Pop, rock, electropop): descartado, otro género (según MusicBrainz: latin, latin pop, argentina)",
-    "Fuerza Regida – 111xpantia (Regional Mexican, country, reggaeton): descartado, otro género (según MusicBrainz: regional mexicano, regional mexicano)",
     "André 3000 – 7 Piano Sketches (Instrumental, lo-fi): descartado, otro género (según MusicBrainz: hip hop, southern hip hop, hip hop)",
     "Jin – Echo (Pop rock): descartado, otro género (según MusicBrainz: k-pop, pop, k-pop)",
-    "Smerz – Big City Life (Dream pop): descartado, otro género (según MusicBrainz: electronic, electronic)"
+    "Cynthia Erivo – I Forgive You (R&B, gospel, folk): descartado, otro género (según MusicBrainz: soul, soul)",
+    "Rascal Flatts – Life Is a Highway: Refueled Duets (Country): descartado, tipo excluido: Remix",
+    "Pendulum – Inertia (Drum and bass, electronic rock, alternative metal): descartado, clasificación: fuente mixta y ningún subgénero de la taxonomía"
    ]
   },
   "perdidos_reportados": {
@@ -4810,7 +4805,7 @@
   "cobertura_universo": {
    "estado": "ok",
    "valor": 69.2,
-   "detalle": "4444 álbumes de MusicBrainz con 2 o más etiquetas y alguna de las nuestras: 2575 en la web (57.9 %), 501 descartados con motivo; mínimo 40.0 % (web + descartados)",
+   "detalle": "4444 álbumes de MusicBrainz con 2 o más etiquetas y alguna de las nuestras: 2578 en la web (58.0 %), 498 descartados con motivo; mínimo 40.0 % (web + descartados)",
    "ejemplos": []
   },
   "duplicados_parecidos": {
@@ -4832,20 +4827,20 @@
   },
   "origen_artistas": {
    "estado": "ok",
-   "valor": 82.8,
+   "valor": 83.6,
    "detalle": "% de discos (con artista en MusicBrainz) con el país del artista (mínimo 80 %)",
    "ejemplos": []
   },
   "discografia_artistas": {
    "estado": "ok",
-   "valor": 93.7,
+   "valor": 94.6,
    "detalle": "% de artistas con su discografía consultada en MusicBrainz (mínimo 80 %)",
    "ejemplos": []
   },
   "fama_cobertura": {
    "estado": "ok",
-   "valor": 96.1,
-   "detalle": "19565 de 20362 discos con alguna medida de fama (mínimo 95.0 %)",
+   "valor": 96.2,
+   "detalle": "19896 de 20673 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Adam Majdecki‐Janicki – Synthworks",
@@ -4863,31 +4858,31 @@
    "estado": "ok",
    "valor": {
     "ficha": {
-     "con_fecha": 14845,
-     "sin_fecha": 246,
+     "con_fecha": 15306,
+     "sin_fecha": 227,
      "caducados_pct": 0.0,
      "max_semana_pct": 7.1
     },
     "discografia": {
-     "con_fecha": 15092,
+     "con_fecha": 15533,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
-     "max_semana_pct": 12.0
+     "max_semana_pct": 11.9
     },
     "biografia": {
-     "con_fecha": 4817,
+     "con_fecha": 5053,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
      "max_semana_pct": 12.5
     },
     "parecidos": {
-     "con_fecha": 15176,
+     "con_fecha": 15531,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
      "max_semana_pct": 12.3
     },
-    "discografias_sin_total": 303,
-    "discos_sin_artista_pct": 7.1
+    "discografias_sin_total": 283,
+    "discos_sin_artista_pct": 6.4
    },
    "detalle": "calidad por campo de los datos de artista (ficha, discografía, biografía, parecidos)",
    "ejemplos": []
@@ -4896,29 +4891,29 @@
    "estado": "ok",
    "valor": {
     "musicbrainz": {
-     "consultas": 15091,
-     "aciertos": 13003,
-     "tasa_pct": 86.2
+     "consultas": 15533,
+     "aciertos": 13415,
+     "tasa_pct": 86.4
     },
     "listenbrainz": {
-     "consultas": 15412,
-     "aciertos": 14147,
-     "tasa_pct": 91.8
+     "consultas": 15749,
+     "aciertos": 14475,
+     "tasa_pct": 91.9
     },
     "deezer": {
-     "consultas": 17699,
-     "aciertos": 14366,
-     "tasa_pct": 81.2
+     "consultas": 17989,
+     "aciertos": 14644,
+     "tasa_pct": 81.4
     },
     "wikidata": {
-     "consultas": 5412,
-     "aciertos": 4817,
-     "tasa_pct": 89.0
+     "consultas": 5663,
+     "aciertos": 5053,
+     "tasa_pct": 89.2
     },
     "theaudiodb": {
-     "consultas": 8667,
-     "aciertos": 1731,
-     "tasa_pct": 20.0
+     "consultas": 8867,
+     "aciertos": 1809,
+     "tasa_pct": 20.4
     }
    },
    "detalle": "aportación y acierto de cada fuente de artistas",
@@ -4926,8 +4921,8 @@
   },
   "fichas_sellos": {
    "estado": "ok",
-   "valor": 95.3,
-   "detalle": "286 de los 300 sellos con más discos con datos propios (mínimo 80 %); 0 logotipos apuntados sin su copia",
+   "valor": 96.0,
+   "detalle": "288 de los 300 sellos con más discos con datos propios (mínimo 80 %); 0 logotipos apuntados sin su copia",
    "ejemplos": [
     "Psychedelic Source Records",
     "Brawl Records",
@@ -4943,43 +4938,44 @@
   },
   "tamano_ficheros": {
    "estado": "ok",
-   "valor": 41.8,
+   "valor": 42.1,
    "detalle": "el fichero más grande ocupa el 42 % de 100 MiB (aviso 85 %, fallo 95 %)",
    "ejemplos": []
   },
   "presupuesto_web": {
    "estado": "fallo",
-   "valor": 91.2,
-   "detalle": "el que más se acerca a su tope es «anio», al 91 % (aviso 70 %, fallo 90 %)",
+   "valor": 93.2,
+   "detalle": "el que más se acerca a su tope es «anio», al 93 % (aviso 70 %, fallo 90 %)",
    "ejemplos": [
-    "anio: 3.65 MB de 4.00 (91 %)",
-    "buscar: 2.52 MB de 3.00 (84 %)",
-    "artistas: 0.79 MB de 1.00 (79 %)",
-    "genero: 0.91 MB de 1.20 (76 %)",
-    "nombres: 0.50 MB de 0.70 (72 %)"
+    "anio: 3.73 MB de 4.00 (93 %)",
+    "buscar: 2.56 MB de 3.00 (85 %)",
+    "artistas: 0.80 MB de 1.00 (80 %)",
+    "genero: 0.93 MB de 1.20 (77 %)",
+    "nombres: 0.51 MB de 0.70 (73 %)",
+    "mes: 0.42 MB de 0.60 (70 %)"
    ]
   },
   "tamano_sitio": {
    "estado": "ok",
-   "valor": 37.2,
-   "detalle": "site/ ocupa 399 MB, el 37 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "valor": 37.9,
+   "detalle": "site/ ocupa 407 MB, el 38 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "portadas_de_casa": {
    "estado": "ok",
-   "valor": 99.3,
-   "detalle": "99.3 % de 19861 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 4614, Cover Art Archive 138; 828 discos sin portada; la foto grande de la ficha también es nuestra en el 73.4 %",
+   "valor": 99.6,
+   "detalle": "99.6 % de 20163 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 4224, Cover Art Archive 71; 837 discos sin portada; la foto grande de la ficha también es nuestra en el 76.1 %",
    "ejemplos": [
     "Inva//id – The Agony Index",
     "Jadis – Live Snapshot",
     "Christian Necromancy – The Pederast",
+    "Damon Locks – List of Demands",
     "The John Irvine Band – Here Come The Robots!",
     "Fluctus Quadratum – Laplacian",
     "Chaos Inception – Vengeance Evangel",
     "Haswell & Hecker – UPIC Diffusion Session #23",
     "Eye 2 Eye – Lost Horizon",
-    "Gnäw – II",
-    "Osgraef – Reveries of the Arcane Eye"
+    "Steve Lehman Trio + Mark Turner – The Music of Anthony Braxton"
    ]
   },
   "mejores_del_anio": {
@@ -5011,8 +5007,8 @@
   },
   "web_publicada": {
    "estado": "ok",
-   "valor": 20689,
-   "detalle": "la web tiene 20689 discos y los datos 20689",
+   "valor": 21000,
+   "detalle": "la web tiene 21000 discos y los datos 21000",
    "ejemplos": []
   },
   "rss_y_calendarios": {
@@ -5032,7 +5028,7 @@
   },
   "capturas_al_dia": {
    "estado": "ok",
-   "valor": 0,
+   "valor": 1,
    "detalle": "días desde las capturas (máximo 8)",
    "ejemplos": []
   },
@@ -5044,14 +5040,14 @@
   },
   "paginas_de_disco": {
    "estado": "ok",
-   "valor": 20689,
-   "detalle": "páginas de disco de 20689 (faltan 0, sin vista previa 0, sobran 0)",
+   "valor": 21000,
+   "detalle": "páginas de disco de 21000 (faltan 0, sin vista previa 0, sobran 0)",
    "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
-   "valor": 11.4,
-   "detalle": "% de fichas con resumen (2360 de 20689); todas con 1–2 frases",
+   "valor": 11.3,
+   "detalle": "% de fichas con resumen (2379 de 21000); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -5125,8 +5121,8 @@
   },
   "datos_al_dia": {
    "estado": "ok",
-   "valor": 1,
-   "detalle": "última recogida de todas las fuentes el 2026-12-24 (hace 1 días; máximo 8)",
+   "valor": 2,
+   "detalle": "última recogida de todas las fuentes el 2026-12-24 (hace 2 días; máximo 8)",
    "ejemplos": []
   },
   "respuesta_r25": {
@@ -5333,9 +5329,9 @@
   }
  },
  "totales": {
-  "ok": 339,
+  "ok": 340,
   "aviso": 8,
-  "fallo": 6,
+  "fallo": 5,
   "sin_comprobar": 5
  },
  "por_severidad": {
@@ -5343,9 +5339,9 @@
    "ok": 141
   },
   "vigila": {
-   "ok": 198,
+   "ok": 199,
    "aviso": 8,
-   "fallo": 6,
+   "fallo": 5,
    "sin_comprobar": 1
   },
   "info": {
@@ -7506,7 +7502,6 @@
     "pide": "Un disco que sale en una lista de lo mejor del año y no tenemos se añade solo al catálogo",
     "estado": "pendiente",
     "faltan": [
-     "R58",
      "N9.665"
     ]
    }
@@ -7530,16 +7525,16 @@
    "Shed Seven – Liquid Gold (Live at York Museum Gardens Edition)"
   ],
   "fuera": {
-   "tp": 41,
-   "fn": 7,
+   "tp": 38,
+   "fn": 10,
    "fp": 1,
    "precision_ic95": [
-    0.877,
-    0.996
+    0.868,
+    0.995
    ],
    "recuerdo_ic95": [
-    0.728,
-    0.928
+    0.657,
+    0.883
    ]
   },
   "subgeneros": {
@@ -8650,12 +8645,6 @@
   }
  },
  "avisos_historial": [
-  "fuente «radar_deezer»: 78 → 5424",
-  "fuente «yearendlists»: 14679 → 0",
-  "motivo «no es un disco»: 67 → 119",
-  "motivo «sin fecha conocida»: 157 → 22",
-  "fuente «cst» ha dejado de dar discos (17 → 0)",
-  "fuente «metalplanet» ha dejado de dar discos (2 → 0)",
-  "fuente «yearendlists» ha dejado de dar discos (14679 → 0)"
+  "motivo «fuera de la ventana»: 79 → 6"
  ]
 }
