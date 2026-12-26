@@ -150,7 +150,7 @@ jobs:
         if: matrix.parte == 'fluidez' && !cancelled()
         run: node tests/e2e/sw.cjs site
       - name: Core Web Vitals, prioridad de imágenes y axe (N9.470; presupuestos laxos en data/presupuesto_rendimiento.yaml)
-        if: matrix.parte == 'fluidez'
+        if: matrix.parte == 'fluidez' && !cancelled()
         run: node tests/e2e/vitales.cjs site --json /tmp/vitales.json
         env:
           NODE_PATH: ${{ github.workspace }}/node_modules

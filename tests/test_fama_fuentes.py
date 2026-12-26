@@ -14,6 +14,13 @@ HOY = dt.date.today().isoformat()
 HACE = lambda n: (dt.date.today() - dt.timedelta(days=n)).isoformat()
 
 
+@pytest.fixture(autouse=True)
+def _hoy():
+    """El día de cada prueba, no el de cuando arrancó la tanda: el 25-dic cruzó la medianoche y seis salieron en rojo."""
+    global HOY
+    HOY = dt.date.today().isoformat()
+
+
 class Nav:
     """Contesta con lo que diga `dar(url, cuerpo)`; una excepción se lanza y un número es el estado HTTP."""
     def __init__(self, dar):

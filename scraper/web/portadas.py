@@ -127,7 +127,7 @@ _RX_DZ = re.compile(r"^https://cdn-images\.dzcdn\.net/images/cover/([0-9a-f]{32}
 
 
 DEFECTOS_INDICE = {"fecha_exacta": True, "destacado": False, "tipo": "álbum", "listas": [], "nota": None,
-                   "portada_alt": None, "cita": None, "sello": None, "pais": None}
+                   "portada_alt": None, "cita": None, "sello": None, "pais": None, "n_resenas": 0, "n_notas": 0}
 
 
 def compactar_portada(url: str | None) -> str | None:

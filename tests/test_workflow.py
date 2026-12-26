@@ -533,3 +533,9 @@ def test_lo_que_importa_el_programa_esta_en_requirements():
             usa |= {a.name.split(".")[0] for a in n.names} if isinstance(n, ast.Import) else {n.module.split(".")[0]} if isinstance(n, ast.ImportFrom) and not n.level else set()
     faltan = sorted(m for m in usa - set(sys.stdlib_module_names) - {"scraper"} if paquete.get(m, m).lower().replace("_", "-") not in puestos)
     assert "requests" in usa and not faltan, f"el programa importa algo que no está en requirements.txt: {faltan}"
+
+
+def test_un_paso_de_fluidez_en_rojo_no_tapa_los_siguientes():
+    """26-dic: «Core Web Vitals» no corría si fallaba uno anterior, y su rojo salió dos tandas más tarde."""
+    pasos = [p for p in _wf("pruebas.yml")["jobs"]["web"]["steps"] if "node tests/e2e/" in str(p.get("run")) and p.get("if", "").startswith("matrix.parte == 'fluidez'")]
+    assert len(pasos) >= 5 and not [p["name"] for p in pasos[1:] if "!cancelled()" not in p["if"] and not p.get("continue-on-error")]

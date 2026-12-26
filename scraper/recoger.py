@@ -550,6 +550,29 @@ def fase_menciones(c):
     c.men_fuente, c.sin_pareja = men_fuente, sin_pareja
 
 
+def quitar_mal_escritos(guardadas: dict, leidas: dict) -> int:
+    """Lo leído antes con el título sucio, si la misma lista lo da ahora limpio: «Game of Faces (Nuclear Blast)», con el sello pegado, seguía al lado de «Game of Faces»
+    y contaba como un disco que falta (25-dic: 20). Solo del mismo artista y si el de antes empieza igual; lo que hoy simplemente no sale se queda."""
+    limpios = defaultdict(set)
+    for e in leidas.values():
+        for n in e.get("listas", []):
+            limpios[n, normalizar(e["artista"])].add(normalizar(e["titulo"]))
+    quitadas = 0
+    for k in [k for k in guardadas if k not in leidas]:
+        e = guardadas[k]
+        a, t = normalizar(e["artista"]), normalizar(e["titulo"])
+        sobran = [n for n in e.get("listas", []) if "(" in e["titulo"] and any(x and t.startswith(x + " ") for x in limpios.get((n, a), ()))]
+        if not sobran:
+            continue
+        e["listas"] = [n for n in e["listas"] if n not in sobran]
+        for n in sobran:
+            (e.get("puestos") or {}).pop(n, None)
+        if not e["listas"]:
+            del guardadas[k]
+            quitadas += 1
+    return quitadas
+
+
 def fase_escribir(c):
     """Fase 6: fusiona con lo anterior, listas de fin de año, estado de la carga y escritura de candidatos y descartados."""
     bc, config, descartados, estado, fusionar, hilos, lecturas, listas, mb, men_fuente, menciones, nav, p_estado_prev, previos, salida, seg_mb, sin_pareja, solo = c.bc, c.config, c.descartados, c.estado, c.fusionar, c.hilos, c.lecturas, c.listas, c.mb, c.men_fuente, c.menciones, c.nav, c.p_estado_prev, c.previos, c.salida, c.seg_mb, c.sin_pareja, c.solo
@@ -564,6 +587,7 @@ def fase_escribir(c):
     previas = json.load(open(p_listas, encoding="utf-8")) if os.path.exists(p_listas) else {}
     for anio, entradas in listas.items():
         del_anio = previas.setdefault(anio, {})
+        quitar_mal_escritos(del_anio, entradas)
         for k, e in entradas.items():          # se suman las listas, no se sustituyen
             if k in del_anio:
                 for campo in ("listas", "familias"):

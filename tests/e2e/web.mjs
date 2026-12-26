@@ -288,20 +288,19 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   });
   comprobar(ordenNotas, '"Mejores notas recientes" ordenadas con la nota ponderada por el número de reseñas', 'A9');
   // F5: en «Lo mejor» (sin contar las listas de fin de año, que suman aparte) un disco con una sola reseña no queda por encima de uno con 6 o más de nota parecida (±0,5)
-  await p.evaluate(() => { irSeccion('mejor'); estado.periodo = 'mes'; estado.mesRanking = '2026-11'; estado.unoPorArtista = false; actualizar(); }); await p.waitForSelector('.ranking-disco', { timeout: 15000 }); await p.waitForTimeout(600);   // por mes: ahí entran discos con solo reseñas
-  await verEntera(p);
+  // En todo el catálogo, año a año y con el orden de la propia web (26-dic: se miraba un solo mes, y sin parejas que comparar salía en rojo sin decir nada; en el año entero hay miles y apareció un caso real)
   const f5 = await p.evaluate(async () => {
-    const datos = await (await fetch('data/discos.json')).json(); const por = Object.fromEntries(datos.discos.map(d => [d.id, d]));
-    const orden = [...document.querySelectorAll('.ranking-disco')].map(b => por[b.dataset.id]).filter(d => d && d.nota != null && !(d.listas || []).length);
-    let malos = 0, ejemplo = '', pares = 0;
-    for (let i = 0; i < orden.length; i++) for (let j = 0; j < orden.length; j++) {
-      const poco = orden[i], mucho = orden[j];
-      if ((poco.n_notas || 0) <= 1 && (mucho.n_notas || 0) >= 6 && mucho.nota >= poco.nota - 0.5) {
-        pares++; if (i < j) { malos++; ejemplo = `${poco.titulo} (${poco.n_notas}) > ${mucho.titulo} (${mucho.n_notas})`; } } }
-    return { n: orden.length, malos, ejemplo, pares };
+    const { discos } = await (await fetch('data/discos.json')).json(), r = { n: 0, pares: 0, malos: 0, ejemplo: '' }, antes = { anio: estado.anio, periodo: estado.periodo };
+    estado.periodo = 'anio';
+    for (const anio of new Set(discos.map(d => d.fecha.slice(0, 4)))) {
+      const todos = discos.filter(d => d.fecha.startsWith(anio) && d.nota != null && !(d.listas || []).length), max = DATOS.ranking_max; DATOS.ranking_max = { ...max, anio: todos.length || 1 };
+      const orden = ordenRanking(todos).orden; DATOS.ranking_max = max; r.n += orden.length;
+      const pocos = orden.map((d, i) => [d, i]).filter(([d]) => (d.n_notas || 0) <= 1), muchos = orden.map((d, i) => [d, i]).filter(([d]) => (d.n_notas || 0) >= 6);
+      for (const [a, i] of pocos) for (const [b, j] of muchos) if (b.nota >= a.nota - 0.5) { r.pares++; if (i < j) { r.malos++; r.ejemplo = `${a.titulo} (${a.n_notas}) > ${b.titulo} (${b.n_notas})`; } }
+    }
+    Object.assign(estado, antes); return r;
   });
   comprobar(f5.n >= 5 && f5.pares > 0 && f5.malos === 0, `«Lo mejor» sin listas: ningún disco con 1 reseña queda por encima de uno con 6 o más de nota parecida (${f5.n} discos, ${f5.pares} parejas comparables, ${f5.malos} mal ${f5.ejemplo})`, 'F5');
-  await p.evaluate(() => { estado.periodo = 'anio'; irSeccion('novedades'); }); await p.waitForTimeout(400);
   // "Ver todo ›" de "Mejores notas" lleva al orden por nota
   if (await p.locator('[data-seccion="mejores-notas"] .ver-todo').count()) {
     await p.click('[data-seccion="mejores-notas"] .ver-todo'); await p.waitForTimeout(250);
@@ -2807,7 +2806,7 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
 }
 // X299–X301 (N9.500): recargar enseña ya la pantalla entera (no las fotos solas y el resto de golpe), la ficha no repinta su portada y el hueco de una foto tiene su color.
 {
-  const ctx = await ctxN9(412);
+  const ctx = await ctxN9(412); await ctx.clock.setFixedTime(new Date());      // el mismo día antes y después: al cruzar la medianoche la semana cuenta más discos
   const p = await ctx.newPage(); await listoN9(p); await p.waitForTimeout(800);
   const foto = () => p.evaluate(() => ({ cab: ['secciones', 'familias', 'rapidos'].map(k => document.getElementById(k).innerText.replace(/\s+/g, ' ').trim()).join(' | '),
     sem: document.querySelector('#contenido > .semana')?.querySelector('h2, .sub-semana')?.innerText.replace(/\s+/g, ' ').trim(),
@@ -2918,7 +2917,7 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
   const pedidas = {}, bajadas = []; await c.send('Network.enable'); c.on('Network.requestWillBeSent', e => { pedidas[e.requestId] = { u: e.request.url.replace(/^https?:\/\/[^/]+/, '').slice(0, 60), t: e.wallTime }; });
   c.on('Network.loadingFinished', e => { if (pedidas[e.requestId]) bajadas.push({ ...pedidas[e.requestId], b: e.encodedDataLength }); });
   await listoN9(p); await p.waitForFunction(() => window.VISTA_YA); await p.waitForTimeout(800);
-  const ya = await p.evaluate(() => VISTA_YA), esFoto = x => /^\/(img|images|portadas-\d+\/p)\//.test(x.u), carga = bajadas.filter(x => !esFoto(x) || x.t < ya), _tipos = carga.map(x => x.u), n = carga.length;
+  const ya = await p.evaluate(() => VISTA_YA), esFoto = x => /^\/(img|images|portadas-\d+\/p|release-group)\//.test(x.u), carga = bajadas.filter(x => !esFoto(x) || x.t < ya), _tipos = carga.map(x => x.u), n = carga.length;
   const kb = Math.round(carga.reduce((s, x) => s + x.b, 0) / 1024), _img = carga.filter(esFoto).length;
   comprobar(kb <= pres.carga_kb_max && n - _img <= pres.carga_peticiones_max && _img <= pres.carga_portadas_max, `N9.78: la carga de la portada pesa ${kb} KB en ${n - _img} peticiones y ${_img} portadas (tope ${pres.carga_kb_max} KB, ${pres.carga_peticiones_max} peticiones y ${pres.carga_portadas_max} portadas)${n - _img > pres.carga_peticiones_max || _img > pres.carga_portadas_max ? ' · ' + _tipos.join(' | ') : ''}`, 'X102');
   await ctx.close();

@@ -3,6 +3,7 @@ Wikipedia y la lectura «uno a uno». Prueba de caracterización: se escribió A
 import datetime as dt
 import json
 
+import pytest
 
 from scraper import criticas_wikipedia as cw
 from scraper.config import cargar_config
@@ -11,6 +12,13 @@ LISTA = ("{| class=wikitable\n|-\n| [[Uno]]\n| ''[[Alfa (album)|Alfa]]''\n|-\n| 
          "|-\n| [[Tres]]\n| ''[[Gamma]]''\n|}")
 TABLA = "{{Album ratings\n|rev1 = [[AllMusic]]\n|rev1score = {{Rating|4|5}}\n|MC = 80/100\n}}\n"
 HOY = dt.date.today()
+
+
+@pytest.fixture(autouse=True)
+def _hoy():
+    """El día de cada prueba, no el de cuando arrancó la tanda: el 25-dic cruzó la medianoche y seis salieron en rojo."""
+    global HOY
+    HOY = dt.date.today()
 
 
 class R:

@@ -12,6 +12,13 @@ from scraper.servicios.tidal import Tidal
 
 HOY = dt.date.today()
 DIAS = lambda n: (HOY + dt.timedelta(days=n)).isoformat()
+
+
+@pytest.fixture(autouse=True)
+def _hoy():
+    """El día de cada prueba, no el de cuando arrancó la tanda: el 25-dic cruzó la medianoche y seis salieron en rojo."""
+    global HOY
+    HOY = dt.date.today()
 API = "https://api.discogs.com/"
 
 

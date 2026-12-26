@@ -5,11 +5,14 @@
 const VERSION = "v23";
 // N9.106-C6 y N9.503: portadas propias (img/… y las AVIF de portadas-<año>, en el mismo dominio) «caché primero» en su propia caché, con tope (se descartan las más antiguas); sobreviven a las versiones del cascarón.
 const PORTADAS = "portadas-v1", TOPE_PORTADAS = 3000, ES_FOTO = /\/(img|portadas-\d+\/p)\/.+\.(avif|webp|jpe?g|png)$/, ES_DATO = /\/data\/.+\.json$/;
+// Las de Cover Art Archive (discos nuevos que aún no hemos copiado) también se guardan: cada una da tres saltos y al recargar se pedía otra vez; la pantalla entera la esperaba (0,9 s, 25-dic)
+const DE_CAA = url => url.hostname === "coverartarchive.org" && /^\/release-group\/[^/]+\/front/.test(url.pathname);
+const pedirFoto = peticion => DE_CAA(new URL(peticion.url)) ? fetch(peticion.url, { mode: "cors", credentials: "omit" }).catch(() => fetch(peticion)) : fetch(peticion);
 let GUARDADAS = 0;
 async function portadaPropia(e) {
   const c = await caches.open(PORTADAS), guardada = await c.match(e.request);
   if (guardada) return guardada;
-  const r = await fetch(e.request);
+  const r = await pedirFoto(e.request);
   if (r.status === 200) e.waitUntil(c.put(e.request, r.clone()).then(async () => {
     if (GUARDADAS++ % 50) return;          // N9.500: se limpia cada 50 fotos (con cada una frenaba las que esperaban) y en la primera de cada vez que el navegador despierta este programa
     const ks = await c.keys(); for (let i = 0; i < ks.length - TOPE_PORTADAS; i++) await c.delete(ks[i]);
@@ -50,13 +53,14 @@ self.addEventListener("activate", e => {
 self.addEventListener("message", e => {
   if (!Array.isArray(e.data?.guardar)) return;
   e.waitUntil(Promise.all(e.data.guardar.map(async u => {
-    const p = new URL(u).pathname, foto = ES_FOTO.test(p); if (!foto && !ES_DATO.test(p)) return;
+    const p = new URL(u).pathname, foto = ES_FOTO.test(p) || DE_CAA(new URL(u)); if (!foto && !ES_DATO.test(p)) return;
     const c = await caches.open(foto ? PORTADAS : VERSION); if (await c.match(u)) return;
     const r = await fetch(u, { cache: "force-cache" }); if (r.status === 200) await c.put(u, r);
   }).map(x => x.catch(() => {}))));
 });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
+  if (e.request.method === "GET" && e.request.destination === "image" && DE_CAA(url)) { e.respondWith(portadaPropia(e)); return; }
   if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.endsWith("/version.json")) return;      // N9.632: la versión publicada se pregunta siempre a la red
   // Mensaje 506: hoja vacía que tarda aposta: mientras falta, el navegador deja en pantalla lo de antes de recargar (guion de index.html, que la quita al estar listo)
   if (url.pathname.endsWith("/espera.css")) { e.respondWith(new Promise(ok => setTimeout(() => ok(new Response("", { headers: { "content-type": "text/css", "cache-control": "no-store" } })), 1200))); return; }
