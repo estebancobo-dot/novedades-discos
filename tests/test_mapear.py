@@ -25,7 +25,9 @@ def arbol(monkeypatch):
         t = {k.replace("_", " "): frozenset(x.replace("_", " ") for x in v) for k, v in padres.items()}
         monkeypatch.setattr(mapear, "arbol_musicbrainz", lambda: t)
         monkeypatch.setattr(C, "arbol_musicbrainz", lambda: t)
-    return pon
+        mapear._sin_espacios.cache_clear()
+    yield pon
+    mapear._sin_espacios.cache_clear()
 
 
 def _r(e, tax=None):
@@ -64,6 +66,23 @@ def test_si_no_es_un_genero_de_musicbrainz_manda_el_final(arbol):
 
 @pytest.mark.parametrize("etiqueta,sub", [("barber beats", "synthwave"), ("Finnish Death Metal", "death-metal"), ("The Noise Cartel", "ninguno"), ("Heavy Psych Sounds", "ninguno"), ("concerto", "ninguno")])
 def test_con_nuestra_taxonomia(etiqueta, sub):
+    assert resolver(etiqueta, TAX)["subgenero"] == sub
+
+
+def test_si_musicbrainz_la_cuelga_de_otros_no_manda_el_final(arbol):
+    """26-dic: «afro-beat» acababa en garage-rock por «beat», y «UK garage» y «happy hardcore» en garage-rock y hardcore punk. Si no la cuelga de ninguno, sí manda el nombre."""
+    arbol(uk_death_metal=["techno"], techno=[], proto_death_metal=[], blackmetal_wave=["black metal"], swedish_death_metal=["black metal"], r_and_b=["soul"])
+    t = Taxonomia({**MINI, "familias": {**MINI["familias"], "blues": {"nombre": "Blues", "genericas": ["blues"], "grupos": {"g": {"soul-blues": {"alias": ["r&b"]}}}}}})
+    assert _r("UK death metal") == ("ninguno", "ajeno", "") and _r("uk deathmetal") == ("ninguno", "ajeno", "")        # escrita junta es la misma
+    assert _r("proto death metal")[0] == "death-metal" and _r("black metalwave")[0] == "black-metal"
+    assert _r("swedish death metal")[0] == "black-metal|death-metal"                 # lo dicen los dos y no es lo mismo: valen los dos
+    arbol(crescent_city_r_and_b=["r and b"], r_and_b=["soul"])
+    assert _r("Crescent City R&B", t)[0] == "soul-blues"                             # cuenta como «R&B»
+
+
+@pytest.mark.parametrize("etiqueta,sub", [("afro-beat", "ninguno"), ("UK garage", "ninguno"), ("happy hardcore", "ninguno"), ("shoe gaze", "shoegaze"), ("New Orleans R&B", "soul-blues"),
+                                          ("post-britpop", "alternative-rock|pop-rock")])
+def test_con_el_arbol_de_verdad(etiqueta, sub):
     assert resolver(etiqueta, TAX)["subgenero"] == sub
 
 

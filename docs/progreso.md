@@ -37,7 +37,8 @@ falta que el usuario genere otra. No reescribir el historial sin permiso.
 **Solo los años del catálogo** (22-dic, mensaje 479): no trabajar en 2019 a 2024.
 Móvil del usuario: Google Pixel 9a con Chrome o Brave, 5G o WiFi. Es la medida principal.
 
-**Datos:** falta una carga `modo=completa solo=pauseandplay fechas=2026-11-06:…` recupera noviembre de Pause & Play y pasa las reglas nuevas (N9.609, Vince Gill, dos fichas del mismo disco). `fechas` borraba lo anterior al tramo: arreglado, no usarla con código de antes del 23-dic.
+**Mensajes 655 a 661 (26-dic, noche):** seguir solo hasta acabar los seis bloques; la lista de géneros **no se toca ni se vuelve a preguntar**. Géneros publicados. Artistas y buena parte de la recogida salen de la copia semanal de
+MusicBrainz (`scraper/volcado_artistas.py`): falta medir la próxima carga. Trampa: un enlace guardado por nuestra propia búsqueda no es «exacto» (N9.672).
 
 **Al acabar un paso:** actualizar este fichero (corregir, no añadir debajo), cerrar la tarea con su prueba y subir.
 
