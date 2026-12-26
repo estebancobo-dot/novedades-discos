@@ -58,10 +58,52 @@
    "desviacion_pct": 1.6
   },
   "mapear": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-26T19:26:27+00:00",
-   "segundos": 0,
-   "estimado_seg": 1963
+   "segundos": 33,
+   "estimado_seg": 1963,
+   "fin": "2026-12-26T19:27:03+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -98.3,
+   "unidades": {
+    "hechas": 7,
+    "total": 7,
+    "muestras": [
+     [
+      0.6,
+      0
+     ],
+     [
+      16.7,
+      2
+     ],
+     [
+      24.7,
+      4
+     ],
+     [
+      30.7,
+      6
+     ],
+     [
+      32.7,
+      7
+     ]
+    ]
+   },
+   "servicios": {
+    "wikidata.org": {
+     "red": 17,
+     "cache": 2,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1616,
+     "hallados": 17,
+     "bytes": 124899
+    }
+   },
+   "peticiones": 17
   }
  },
  "ejecucion": {
@@ -85,5 +127,17 @@
    "fecha": "2026-12-26T19:25:10+00:00"
   }
  ],
- "renovada": "2026-12-26T19:26:16+00:00"
+ "renovada": "2026-12-26T19:27:03+00:00",
+ "contadores": {
+  "wikidata.org": {
+   "red": 17,
+   "cache": 2,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1616,
+   "hallados": 17,
+   "bytes": 124899
+  }
+ }
 }
