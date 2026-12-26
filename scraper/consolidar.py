@@ -357,6 +357,42 @@ def _unir_escritos_al_reves(discos: list[dict], dias: int) -> tuple[list[dict], 
     return [d for i, d in enumerate(discos) if i not in quitar], len(quitar)
 
 
+def _album_deezer(d: dict) -> str | None:
+    m = re.search(r"/album/(\d+)", (d.get("enlaces") or {}).get("deezer") or "")
+    return m.group(1) if m else None
+
+
+def _mismo_album_deezer(a: dict, b: dict, equivalentes: dict | None = None) -> bool:
+    """N9.677: dos discos nuestros con el mismo álbum de Deezer son el mismo, se escriban como se escriban («Knots & Chains» y «Knots 8 Chains»). Salvo que el enlace de uno
+    esté mal: si son dos volúmenes («Camera Obscura Volume I» y «II»), o si MusicBrainz los tiene por separado con otro título. Cuando solo uno lleva número o dice
+    ser acústico, remezcla…, han de salir a la vez."""
+    ta, tb = (canon(x.get("titulo"), equivalentes) for x in (a, b))
+    dos_fichas = bool(a.get("mbid") and b.get("mbid") and a["mbid"] != b["mbid"])
+    if dos_fichas:
+        return ta == tb
+    na, nb = ({m[0] or m[1] for m in re.findall(r"\b(?:volume|part|chapter|act|book) (\d{1,2})\b|\b(\d{1,2})$", t)} for t in (ta, tb))
+    fa, fb = _dia(a), _dia(b)
+    a_la_vez = bool(fa and fb and abs((fa - fb).days) <= 3)
+    if na != nb and (na and nb or not a_la_vez):
+        return False
+    return a_la_vez or not (DISTINTIVAS - {"live"}) & (set(ta.split()) ^ set(tb.split()))
+
+
+def _unir_mismo_deezer(discos: list[dict], equivalentes: dict | None = None) -> tuple[list[dict], int]:
+    lista, vistos, uniones = [], defaultdict(list), 0
+    for d in discos:
+        n = _album_deezer(d)
+        i = next((i for i in vistos[n] if _mismo_album_deezer(lista[i], d, equivalentes)), None) if n else None
+        if i is None:
+            if n:
+                vistos[n].append(len(lista))
+            lista.append(d)
+        else:
+            lista[i] = fusionar(lista[i], d)
+            uniones += 1
+    return lista, uniones
+
+
 def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
                     dias_identico: int = 200, equivalentes: dict | None = None, dias_subtitulo: int = 60) -> tuple[list[dict], int]:
     """→ (discos sin duplicados, nº de uniones). Con el título idéntico (tras quitar abreviaturas,
@@ -413,7 +449,8 @@ def unir_duplicados(discos: list[dict], umbral: float = 0.95, dias: int = 45,
         salida.extend(quedan)
     salida, mas = _unir_variantes(salida, umbral, dias, dias_identico, dias_subtitulo, equivalentes)
     salida, erratas = _unir_artista_con_errata(salida)
-    return salida, uniones + mas + erratas + al_reves
+    salida, deezer = _unir_mismo_deezer(salida, equivalentes)
+    return salida, uniones + mas + erratas + al_reves + deezer
 
 
 def ids_unicos(discos: list[dict]) -> list[dict]:
