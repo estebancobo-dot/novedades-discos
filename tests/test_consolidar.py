@@ -468,15 +468,27 @@ def test_una_lista_que_escribe_titulo_y_artista_al_reves_no_crea_otro_disco():
 
 
 def test_otra_version_de_un_disco_no_es_una_novedad():
-    """N9.674 (mensaje 610): fuera ediciones especiales, el mismo disco sin voz y sesiones de radio; dentro lo que trae una revista o una lista, y lo revisado."""
+    """N9.674 (mensajes 610 y 614): decide si existe el original, no una lista de discos. Fuera la edición, el mismo sin voz y las sesiones de radio; dentro lo que MusicBrainz
+    tiene como disco propio sin otro del que venga, lo que trae una revista o una lista del año, y los títulos que solo llevan esa palabra en el nombre."""
+    from scraper.consolidar import versiones
+    disco = lambda t, mbid="propio", rol="listado", fecha="2026-05-01": {"artista": "X", "titulo": t, "mbid": mbid, "mbid_artistas": ["a"], "fecha": fecha, "fuentes": [{"id": "x", "rol": rol}]}
+    artistas = {"a": {"discografia": [{"t": "Cabin Fever", "a": "2012", "rg": "r1"}, {"t": "Woe", "a": "2022", "rg": "r2"}, {"t": "Dreamer+", "a": "2026", "rg": "r3"},
+                                      {"t": "Infinity Rave (Definitive Edition)", "a": "2026", "rg": "propio"}, {"t": "Mañana", "a": "2027", "rg": "r4"}]}}
+    fuera = [disco("Cabin Fever Deluxe (Dark Horse Edition)", None), disco("Woe (Instrumental Version)"), disco("Dreamer+ Deluxe"), disco("Modern Pain (Dark Horse Edition)", None),
+             disco("Audiotree Live"), disco("Guitar (Live On KEXP)"), disco("The Dark – The Instrumentals")]
+    dentro = [disco("The Dark"), disco("Infinity Rave (Definitive Edition)"), disco("Deluxe Company", None), disco("Instrumental Exorcism"), disco("Mañana (Deluxe)"),
+              disco("Woe (Instrumental)", rol="resena"), disco("Woe (Deluxe Edition)", rol="lista_anual"), disco("Woe (Live)"), disco("Woe II")]
+    todos = fuera + dentro
+    motivos = versiones(todos, REGLAS, artistas)
+    assert sorted(motivos) == list(range(len(fuera))), {todos[i]["titulo"]: m for i, m in motivos.items()}
+    assert motivos[1] == "otra versión de «Woe (2022)»" and motivos[6] == "otra versión de «The Dark»"
+    assert versiones(todos, {}, artistas) == {} and set(versiones(fuera, REGLAS, {})) == {0, 3, 4, 5}      # sin discografía no se adivina
+
+
+def test_al_publicar_se_quitan_las_otras_versiones(monkeypatch):
+    from scraper import consolidar
     from scraper.config import cargar_config
-    from scraper.consolidar import publicables
-    radar, otra = [{"id": "radar_deezer", "rol": "listado"}], lambda rol: [{"id": "x", "rol": rol}, {"id": "radar_deezer", "rol": "listado"}]
-    fuera = ["Modern Pain (Dark Horse Edition)", "Dreamer+ Deluxe", "The Dark (Instrumental)", "Naturally - The Instrumentals", "Audiotree Live", "Live on KEXP", "2 Meter Sessions", "Peel Sessions 1978"]
-    dentro = ["Deluxe Company", "Instrumental Exorcism", "With Love To Los Angeles - Live Ambient Set, B-Sides & Instrumentals", "DELUXE ’70, V7", "New Editions", "Deluxe"]
-    si, no = publicables([{"artista": "X", "titulo": t, "fecha": "2026-05-01", "mbid": t, "fuentes": radar} for t in fuera + dentro], cargar_config())
-    assert [d["titulo"] for d in no] == fuera and [d["titulo"] for d in si] == dentro
-    assert motivo_no_nuevo({"artista": "X", "titulo": "The Dark (Instrumental)", "fuentes": radar}, REGLAS).startswith("otra versión")
-    for rol in ("resena", "lista_anual"):
-        assert motivo_no_nuevo({"artista": "X", "titulo": "Bunna Summa (Ice Cream Summer Deluxe)", "fuentes": otra(rol)}, REGLAS) is None
-    assert motivo_no_nuevo({"artista": "Walras", "titulo": "Infinity Rave (Definitive Edition)", "fuentes": radar}, REGLAS) is None
+    monkeypatch.setattr(consolidar, "leer_artistas", lambda config: {"a": {"discografia": [{"t": "Woe", "a": "2022", "rg": "r2"}]}})
+    d = lambda i, t: {"id": i, "artista": "X", "titulo": t, "mbid": i, "mbid_artistas": ["a"], "fecha": "2026-05-01", "fuentes": [{"id": "x", "rol": "listado"}]}
+    si, no = consolidar.publicables([d("1", "Woe (Instrumental)"), d("2", "The Sleeping City")], cargar_config())
+    assert [x["id"] for x in si] == ["2"] and [x["id"] for x in no] == ["1"]

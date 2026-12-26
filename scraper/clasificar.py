@@ -22,7 +22,7 @@ from .ficheros import escribir
 from . import datos_io
 from .config import cargar_config, cargar_yaml, ruta
 from .http import guardar_json
-from .consolidar import ampliaciones, ids_unicos, motivo_no_nuevo, quitar_etiquetas_sin_artista, unir_duplicados
+from .consolidar import ampliaciones, ids_unicos, leer_artistas, motivo_no_nuevo, quitar_etiquetas_sin_artista, unir_duplicados, versiones
 from .idioma import motivo_idioma
 from .util import fraccion_no_latina, normalizar
 
@@ -652,11 +652,12 @@ def main():
                                       int(cons.get("dias_maximos_titulo_identico", 200)), equivalentes, int(cons.get("dias_maximos_subtitulo", 60)))
     ampliadas = ampliaciones(discos, int(cons.get("dias_minimos_ampliacion", 30)), equivalentes, int(cons.get("titulos_de_una_serie", 4))) \
         if cons.get("descartar_ampliaciones", True) else {}
+    otras = versiones(discos, cons, leer_artistas(config))          # N9.674
     nuevos = []
     max_no_latino = (config.get("reglas") or {}).get("max_no_latino")
     max_no_latino = float(max_no_latino) if max_no_latino is not None else None
     for i, d in enumerate(discos):
-        motivo = ampliadas.get(i) or motivo_no_nuevo(d, cons)
+        motivo = ampliadas.get(i) or motivo_no_nuevo(d, cons) or otras.get(i)
         if not motivo and max_no_latino is not None and fraccion_no_latina(f"{d.get('artista')} {d.get('titulo')}") > max_no_latino:
             motivo = "alfabeto no latino (no es un disco en inglés)"       # N9.107: también aquí, para limpiar lo que ya estaba guardado
         motivo = motivo or motivo_idioma(d, config["reglas"])

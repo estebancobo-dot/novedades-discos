@@ -276,8 +276,9 @@ consolidacion:
     ei8ht: eight
   artista_recopilatorio: '(?i)^\s*(various artists|various|va|v\.a\.|tributes?|multiple artists|varios artistas)\s*$'
   titulo_no_nuevo: '(?i)(^\s*(watch (the )?(new |official )?video for|listen to )|original (motion picture )?soundtrack|\bOST\b|music from the (motion picture|series|film)|\bthe best of (19|20)\d\d\b|\(so far\)|\bgreatest hits\b|\bthe very best of\b|\b(19|20)\d\d\s*[-–]\s*(19|20)?\d\d\b|(?<=\w)\s+(deluxe|redux|expanded)( edition| version)?\s*$|\bdeluxe edition\b|[(\[-]\s*(deluxe|redux|expanded|anniversary)\b|\bremaster(ed)?\b|\bbroadcast(ing|s)?\b.*\b(19\d\d|20[01]\d)\b|(\b19\d\d|\b20[01]\d|[''’]\d\d)\b.*\bbroadcast(ing|s)?\b)'   # N9.540: grabaciones antiguas de radio (Tom Petty 1977, Tool 1993)
-  # N9.674 (mensaje 610): otra versión de un disco que ya existía: edición especial, el mismo sin voz o una sesión de radio. No se aplica a lo que trae una revista o una lista del año
-  otra_version: '(?i)[(\[][^()\[\]]*\b(edition|deluxe)\s*[)\]]|(?<=\S)\s+deluxe\s*$|[(\[]\s*(the )?instrumentals?( versions?| edition| album)?\s*[)\]]\s*$|\s[-–:]\s*the instrumentals\s*$|\baudiotree\b|\b2 meter sessions?\b|\bdaytrotter\b|\bpeel sessions?\b|\bkexp\b|\bpaste sessions?\b'
+  # N9.674 (mensajes 610 y 614): otra versión de un disco. Estas palabras solo dicen dónde mirar: decide si existe el original (consolidar.versiones). Las sesiones son programas que graban a otros
+  otra_version: '(?i)\b(edition|deluxe|instrumentals?)\b'
+  sesion_de_radio: '(?i)\b(audiotree|2 meter sessions?|daytrotter|peel sessions?|kexp|paste sessions?)\b'
   # «Sin recopilatorios» (mensaje 191): MusicBrainz los marca; esto es para los que MusicBrainz no conoce (38 el 23-dic, revisados uno a uno)
   titulo_recopilatorio: '(?i)^(the )?best of (?!luck|all\b|both|me\b|us\b|times|what|bottleneck)|[-–:(]\s*(the )?best of\b|^the best of$|\bcomplete (singles|recordings|\w+ recordings|sessions)\b|\banthology\b|\bdefinitive collection\b|^singles\b|\bdeluxe\W*$|\(demos?\)|\b(alternate|unreleased) mixes\b|\bsoundtrack\b|\bnon-album works\b|\brarities\b|\bb-sides\b|^the essentials\b|\ball the hits\b|\b(live|energized) hits\b'
 

@@ -11,6 +11,7 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import hashlib
+import json
 import os
 import re
 from collections import defaultdict
@@ -20,7 +21,7 @@ from rapidfuzz.distance import Levenshtein
 from .config import cargar_yaml, ruta
 from .fusion import de_relleno
 from .resenas import completar_resenas
-from .util import clave_nombre, fraccion_no_latina, normalizar, similitud
+from .util import clave_nombre, fraccion_no_latina, normalizar, similitud, sin_acentos
 
 LISTAS = ("fuentes", "resenas", "etiquetas_originales", "etiquetas_musicbrainz_bandcamp", "descripciones")
 
@@ -458,21 +459,50 @@ def ampliaciones(discos: list[dict], dias_minimos: int = 30, equivalentes: dict 
     return out
 
 
-def otra_version(d: dict, patron: str | None) -> str | None:
-    """N9.674: lo que delata en el título que es otra versión de un disco (edición especial, sin voz, sesión de radio), o None. Si lo trae una revista o una
-    lista de lo mejor del año se queda (puede ser lo único que tenemos de un disco nuevo), y también lo revisado que resultó ser el original (data/revision_descartes.csv)."""
-    m = re.search(patron, d.get("titulo") or "") if patron else None
-    if not m or any(f.get("rol") in ("resena", "lista_anual") for f in d.get("fuentes") or [] if isinstance(f, dict)):
-        return None
-    return None if (normalizar(d.get("artista") or ""), normalizar(d["titulo"])) in _revisados("es el original") else m.group(0).strip()
+def _plano(t: str | None) -> str:
+    """El título en minúsculas y sin signos, con todo: `normalizar` borra «(… Edition)» y así una edición parecía el propio disco (N9.674)."""
+    return " ".join(re.findall(r"\w+", sin_acentos(t or "").lower()))
 
 
-def _revisados(veredicto: str) -> set[tuple[str, str]]:
-    p = ruta("data/revision_descartes.csv")
-    if not os.path.exists(p):
-        return set()
-    with open(p, encoding="utf-8", newline="") as f:
-        return {(normalizar(r["artista"]), normalizar(r["titulo"])) for r in csv.DictReader(f) if r.get("veredicto") == veredicto}
+def _titulos_sin_version(titulo: str, rx: re.Pattern) -> set[str]:
+    """Lo que queda del título al quitar la parte que dice qué versión es: «Woe (Instrumental Version)» → {«woe»}. Vacío si esa palabra es parte del nombre («Deluxe Company»)."""
+    cortes = re.finditer(r"\s*[(\[]|\s+[-–—:]\s+|:\s+|\s+(?=\w+\s*$)", titulo)
+    return {_plano(titulo[:m.start()]) for m in cortes if rx.search(titulo[m.start():])} - {""}
+
+
+def versiones(discos: list[dict], reglas: dict, artistas: dict) -> dict[int, str]:
+    """N9.674: los discos que son otra versión de uno que ya existía, sin listas de discos escritas a mano. → {posición: motivo}.
+    La palabra del título (`otra_version`) solo dice dónde mirar; decide si el original está en la discografía de MusicBrainz del artista (`artistas`) o entre los
+    nuestros, o si MusicBrainz no lo tiene como disco propio. Las sesiones de radio, por el nombre del programa. No se quita lo que trae una revista o una lista del año."""
+    rx, sesion = (re.compile(reglas[k]) if reglas.get(k) else None for k in ("otra_version", "sesion_de_radio"))
+    nuestros = defaultdict(dict)
+    for i, d in enumerate(discos):
+        nuestros[clave_nombre(d.get("artista"))].setdefault(_plano(d.get("titulo")), i)
+    out = {}
+    for i, d in enumerate(discos):
+        titulo = d.get("titulo") or ""
+        if any(f.get("rol") in ("resena", "lista_anual") for f in d.get("fuentes") or [] if isinstance(f, dict)):
+            continue
+        if sesion and (m := sesion.search(titulo)):
+            out[i] = f"sesión de radio («{m.group(0)}»)"
+        elif rx and rx.search(titulo) and (sin := _titulos_sin_version(titulo, rx)):
+            suyos = [g for m in d.get("mbid_artistas") or [] for g in (artistas.get(m) or {}).get("discografia") or []]
+            original = next((f"{g['t']} ({g.get('a')})" for g in suyos if g.get("rg") != d.get("mbid") and (g.get("a") or "9999") <= (d.get("fecha") or "")[:4]
+                             and _plano(g.get("t")) in sin), None)
+            j = next((j for t, j in nuestros[clave_nombre(d.get("artista"))].items() if t in sin and j != i), None)
+            if original or j is not None:
+                out[i] = f"otra versión de «{original or discos[j]['titulo']}»"
+            elif not d.get("mbid"):
+                out[i] = "otra versión de un disco: MusicBrainz no lo tiene como disco propio"
+    return out
+
+
+def leer_artistas(config: dict) -> dict:
+    try:
+        with open(ruta((config.get("rutas") or {}).get("artistas", "data/artistas.json")), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
 
 
 def motivo_no_nuevo(d: dict, reglas: dict) -> str | None:
@@ -485,8 +515,6 @@ def motivo_no_nuevo(d: dict, reglas: dict) -> str | None:
         m = re.search(rx_titulo, d.get("titulo") or "")
         if m:
             return f"no es un disco nuevo («{m.group(0).strip()}» en el título)"
-    if version := otra_version(d, reglas.get("otra_version")):
-        return f"otra versión de un disco («{version}» en el título)"
     rx_etq = reglas.get("etiquetas_no_nuevo")
     if rx_etq:
         for e in d.get("etiquetas_originales") or []:
@@ -563,8 +591,11 @@ def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict
     rx = re.compile(patron) if patron else None
     viejo = (config.get("consolidacion") or {}).get("titulo_no_nuevo")
     rx_viejo = re.compile(viejo) if viejo else None
-    revisados = _revisados("descarte correcto")
-    version = (config.get("consolidacion") or {}).get("otra_version")
+    revisados, p = set(), ruta("data/revision_descartes.csv")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8", newline="") as f:
+            revisados = {(normalizar(r["artista"]), normalizar(r["titulo"])) for r in csv.DictReader(f) if r.get("veredicto") == "descarte correcto"}
+    otras = versiones(discos, config.get("consolidacion") or {}, leer_artistas(config))
     quitar_artistas_especiales(discos, config)
     esperas, hoy = (config.get("reglas") or {}).get("fuentes_a_confirmar") or {}, dt.date.today()
     fechas_mal = (config.get("reglas") or {}).get("fechas_a_confirmar") or {}
@@ -575,10 +606,10 @@ def publicables(discos: list[dict], config: dict) -> tuple[list[dict], list[dict
     rx_recop = re.compile(recop) if recop else None
     si, no = [], []
     sueltas = canciones_sueltas(discos, (config.get("reglas") or {}).get("cancion_de_otro_disco"))
-    for d in discos:
+    for i, d in enumerate(discos):
         malo = d.get("id") in sueltas or ep_segun_resena(d, rx_ep) or (rx_recop and not d.get("mbid") and rx_recop.search(d["titulo"] or "")) or (rx and rx.search(f"{d['artista']} – {d['titulo']}")) or (normalizar(d["artista"]), normalizar(d["titulo"])) in revisados \
             or (rx_viejo and rx_viejo.search(d["titulo"] or "")) or sin_confirmar(d, esperas, hoy, fechas_mal) \
-            or otra_version(d, version) \
+            or i in otras \
             or solo_por_etiquetas_corregidas(d, corr) \
             or fraccion_no_latina(d["titulo"] or "") > tope_titulo
         (no if malo else si).append(d)
