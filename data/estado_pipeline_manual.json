@@ -122,6 +122,12 @@
    "fin": "2026-12-26T19:28:17+00:00",
    "pasadas": 1,
    "desviacion_pct": -16.7
+  },
+  "web": {
+   "estado": "en_curso",
+   "inicio": "2026-12-26T19:28:20+00:00",
+   "segundos": 0,
+   "estimado_seg": 79
   }
  },
  "ejecucion": {
