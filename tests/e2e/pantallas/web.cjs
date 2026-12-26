@@ -5,6 +5,10 @@ const ESTILO = [['Movil', 'roboto'], ['MovilSerif', 'noto-serif']].flatMap(([n, 
   `@font-face{font-family:${n};font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(LETRAS, `${f}-latin-${w}-normal.woff2`)).toString('base64')})}`)).join('')
   + ':root{--letra:Movil!important}:root[data-estilo="revista"]{--cita:MovilSerif!important}html,body,button,input,select{font-family:Movil!important}';
 const PUNTO = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+// Las fotos de fuera, cambiadas por un cuadro vacío. Las que pide el trabajador de la web (sw.js, para guardarlas) no llegan como «image» sino como «fetch»: cortarlas las daba por rotas,
+// la web buscaba la de repuesto y, según el momento, el primer fotograma salía sin foto (26-dic: tres rojos en la web publicada que no eran de la web)
+const fotosDeFuera = (c, baseURL) => c.route(u => u.hostname !== new URL(baseURL).hostname, r => r.request().resourceType() === 'image' || r.request().serviceWorker()
+  ? r.fulfill({ body: '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500"/>', contentType: 'image/svg+xml', headers: { 'cache-control': 'max-age=600' } }) : r.abort());      // de 500 px: un punto de 1, encogido, mide 0 y parece una foto rota
 
 // Contra la web publicada, cada fichero se pide una vez y se guarda, como haría un navegador: sin esto eran más de mil peticiones en 40 s y
 // GitHub Pages cortaba («Rate limit exceeded», 429; el límite existe pero no publica la cifra). Si corta, se dice: no es un fallo de la web.
@@ -72,4 +76,4 @@ const abreBuscar = async page => { if (!await page.locator('#q').isVisible()) aw
 const abreLinea = async (page, sel) => { const l = page.locator('#panel .linea', { has: page.locator(sel) }); if (!await l.evaluate(e => e.open)) await l.locator('summary').first().click(); };
 // en una página con «←», el botón es el suyo; se vuelve a elegir si la cabecera cambia justo entonces
 const abreFiltros = page => base.expect(async () => { if (!await page.locator('#panel').isVisible()) await page.locator('#abrirFiltros:visible, #filtrosPagina:visible').first().click({ timeout: 6000 }); }).toPass({ timeout: 20000 });
-module.exports = { abreFiltros, abreBuscar, abreLinea, test, expect: base.expect, PUNTO, CASOS, preparar, abrir, siguio };
+module.exports = { abreFiltros, abreBuscar, abreLinea, test, expect: base.expect, PUNTO, fotosDeFuera, CASOS, preparar, abrir, siguio };

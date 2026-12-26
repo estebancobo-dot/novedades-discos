@@ -1,6 +1,6 @@
 // Mensaje 506: lo que vio el usuario en su móvil y ninguna prueba miraba: la recarga (con el trabajador de la web y las fotos ya guardadas), la nitidez a la
 // densidad de su pantalla (2,6; las demás pruebas van a 1), el recuadro al venir del buscador y qué discos del artista son nuestros.
-const { test, expect, PUNTO, abreBuscar } = require('./web.cjs');
+const { test, expect, fotosDeFuera, abreBuscar } = require('./web.cjs');
 const buscaYabre = async (page, texto, cual) => { await page.goto('./'); await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa'));
   await abreBuscar(page); await page.locator('#q').click(); await page.locator('#q').pressSequentially(texto, { delay: 20 }); await page.locator(cual).first().click(); };
 
@@ -9,13 +9,13 @@ for (const [nombre, ruta, y, volver] of [['la portada', './', 0], ['la lista a m
   test(`${volver ? 'volver desde otra web a' : 'recargar'} ${nombre}: lo primero que se pinta ya está en su sitio y con sus fotos`, async ({ browser, baseURL, datos }, info) => {
     test.skip(!/movil-es|escritorio/.test(info.project.name), 'ni el idioma ni el ancho cambian la recarga');
     const { viewport, isMobile, hasTouch, userAgent } = info.project.use, c = await browser.newContext({ baseURL, viewport, isMobile, hasTouch, userAgent, locale: 'es-ES', serviceWorkers: 'allow' });
-    await c.route(u => u.hostname !== new URL(baseURL).hostname, r => r.request().resourceType() === 'image' ? r.fulfill({ body: PUNTO, contentType: 'image/png', headers: { 'cache-control': 'max-age=600' } }) : r.abort());
+    await fotosDeFuera(c, baseURL);
     const p = await c.newPage(), dir = ruta === 'ficha' ? `./#disco=${datos.inicio.discos.find(d => d.portada && d.n_resenas > 1).id}` : ruta;
     await p.goto(dir); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.waitForLoadState('networkidle');
     await p.evaluate(a => scrollTo(0, a), y); await p.waitForLoadState('networkidle'); await p.waitForTimeout(500);
     // el primer requestAnimationFrame no llega hasta que el navegador puede pintar: es el primer fotograma que se ve
     await p.addInitScript(() => requestAnimationFrame(() => { const f = document.querySelector('#ficha[open]'), v = [...(f || document).querySelectorAll('img')].filter(i => { const r = i.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && r.width; });
-      window.PRIMERO = { y: Math.round(scrollY), fotos: v.length, sinCargar: v.filter(i => !i.complete).length, cargando: !!document.querySelector('#estado, .previa, .a-cargando, #contenido [aria-busy=true]') || document.querySelector('#contenido').children.length === 0, ficha: !!f }; }));
+      window.PRIMERO = { y: Math.round(scrollY), fotos: v.length, sinCargar: v.filter(i => !i.complete).length, rotas: v.filter(i => i.complete && !i.naturalWidth).length, cargando: !!document.querySelector('#estado, .previa, .a-cargando, #contenido [aria-busy=true]') || document.querySelector('#contenido').children.length === 0, ficha: !!f }; }));
     const antes = await p.evaluate(() => scrollY);
     // N9.615: al volver de Spotify o de una reseña la página se monta otra vez (o si el móvil había descartado la pestaña): igual que al recargar
     if (volver) { await p.goto('data:text/html,otra web'); await p.goBack({ waitUntil: 'commit' }); } else await p.reload();
@@ -23,7 +23,7 @@ for (const [nombre, ruta, y, volver] of [['la portada', './', 0], ['la lista a m
     const r = await p.evaluate(() => window.PRIMERO);
     expect(Math.abs(r.y - await p.evaluate(() => scrollY)), JSON.stringify(r)).toBeLessThanOrEqual(1);
     expect(Math.abs(r.y - antes), `${antes} px antes; ${await p.evaluate(() => sessionStorage.getItem('nd:y'))} guardado; el mismo sitio de la lista (el simulador de móvil cambia 8 px el alto de un botón al salir)`).toBeLessThanOrEqual(10);
-    expect(r).toMatchObject({ sinCargar: 0, cargando: false, ficha: ruta === 'ficha' }); if (!/sellos/.test(ruta)) expect(r.fotos).toBeGreaterThan(0);
+    expect(r).toMatchObject({ sinCargar: 0, rotas: 0, cargando: false, ficha: ruta === 'ficha' }); if (!/sellos/.test(ruta)) expect(r.fotos).toBeGreaterThan(0);
     await c.close();
   });
 

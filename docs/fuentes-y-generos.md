@@ -144,9 +144,9 @@ Con reseña por familia: country 57,7 · blues 56,6 · folk 46,4 · metal 41,6 �
 - **Guardado:** `data/novedades.db`, tabla `cache` con `ns='musicbrainz'` (62.335 filas: 34.986 por nombre, 8.904 por identificador, 18.414 artistas).
 - **Trampa:** `_json` no distingue «no existe» de «fallo de red».
 
-### Enriquecer: auditoría por fichero y propuesta (26-dic, N9.669; **sin tocar el código hasta que el usuario la vea**)
+### Enriquecer: auditoría por fichero (26-dic, N9.669). **La meta es el mejor resultado, no menos piezas** (mensaje 608): la columna «Idea» es lo que hay que probar, no lo decidido
 **Por qué confunde:** hace cinco trabajos (género, canciones, portadas, reseñas de AnyDecentMusic, enlaces de Tidal), guarda 15 tipos de respuesta en un JSON de 30 MB que se escribe entero, y hay 9 reglas distintas de cuándo volver a preguntar.
-| Fichero (líneas) | Qué aporta, medido | Propuesta |
+| Fichero (líneas) | Qué aporta, medido | Idea |
 |---|---|---|
 | `enriquecer.py` (239) | 27.757 discos en unos 40 min, 0 con error | Solo género y ficha de Deezer |
 | `servicios/deezer.py` (210) | 16.466 fichas, canciones, sello de 4.632; 1.389 discos con género solo por él; acierto del género, 60 % | Una ficha por disco: ya trae las canciones si son 25 o menos (98 % de los discos; 28 de 28 iguales) |
