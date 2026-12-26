@@ -22,7 +22,7 @@ from .ficheros import escribir
 from . import datos_io
 from .config import cargar_config, cargar_yaml, ruta
 from .http import guardar_json
-from .consolidar import ampliaciones, ids_unicos, leer_artistas, motivo_no_nuevo, quitar_etiquetas_sin_artista, unir_duplicados, versiones
+from .consolidar import ampliaciones, fecha_por_fuentes, ids_unicos, leer_artistas, motivo_no_nuevo, quitar_etiquetas_sin_artista, unir_duplicados, versiones
 from .idioma import motivo_idioma
 from .util import fraccion_no_latina, normalizar
 
@@ -650,6 +650,8 @@ def main():
     equivalentes = {normalizar(k): normalizar(v) for k, v in (cons.get("titulos_equivalentes") or {}).items()}
     discos, uniones = unir_duplicados(discos, float(cons.get("similitud_titulo", 0.95)), int(cons.get("dias_maximos", 45)),
                                       int(cons.get("dias_maximos_titulo_identico", 200)), equivalentes, int(cons.get("dias_maximos_subtitulo", 60)))
+    misma_mano = {i: f["fecha_de"] for i, f in fuentes.items() if f.get("fecha_de")}
+    discos = [fecha_por_fuentes(d, misma_mano, dt.date.today(), int(cons.get("fuentes_que_ganan_la_fecha", 2))) for d in discos]      # N9.678
     ampliadas = ampliaciones(discos, int(cons.get("dias_minimos_ampliacion", 30)), equivalentes, int(cons.get("titulos_de_una_serie", 4))) \
         if cons.get("descartar_ampliaciones", True) else {}
     otras = versiones(discos, cons, leer_artistas(config))          # N9.674

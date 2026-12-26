@@ -233,7 +233,7 @@ def main():
                          **({"frase": r["frase"]} if r.get("frase") else {}), **({"autor": r["autor"]} if r.get("autor") else {})}
                         for r in d.get("resenas", [])],
             "fuentes": [{"nombre": nombre_publico(x["nombre"], cfg_fuentes.get(x.get("id"))), "url": x.get("url"), "fecha": x.get("fecha"), "rol": x.get("rol"),
-                         **({"coincide": x["fecha"] == d["fecha"]} if _da_lanzamiento(x) else {})}
+                         **({"coincide": x["fecha"] == d["fecha"]} if x.get("fecha") and _da_lanzamiento(x) else {})}
                         for x in d.get("fuentes", [])],
             "confianza": confianza_fecha(d)[0], "confianza_n": confianza_fecha(d)[1],
             "enlaces": enlaces_buenos(d.get("enlaces")),
