@@ -1738,10 +1738,14 @@
    "codigo": 1
   },
   "informe": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-26T10:29:02+00:00",
-   "segundos": 0,
-   "estimado_seg": 4
+   "segundos": 6,
+   "estimado_seg": 4,
+   "fin": "2026-12-26T10:29:11+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 50.0,
+   "cache_nuevos": 0
   }
  },
  "ejecucion": {
