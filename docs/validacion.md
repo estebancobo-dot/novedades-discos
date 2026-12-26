@@ -10,46 +10,39 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 |---|---:|---:|---:|---:|---:|
 | alcance | 1 | 0 | 0 | 0 | 0 |
 | clasificacion | 8 | 1 | 0 | 0 | 0 |
-| datos | 12 | 1 | 2 | 0 | 1 |
+| datos | 13 | 1 | 1 | 0 | 1 |
 | descubrimiento | 5 | 1 | 0 | 0 | 0 |
 | estudio | 1 | 0 | 0 | 0 | 0 |
 | fuentes | 16 | 1 | 0 | 0 | 0 |
 | informe | 0 | 0 | 0 | 0 | 1 |
 | proceso | 3 | 0 | 0 | 0 | 0 |
-| procesos | 18 | 3 | 1 | 0 | 2 |
+| procesos | 18 | 4 | 0 | 0 | 2 |
 | publicacion | 1 | 0 | 0 | 0 | 0 |
 | reglas | 3 | 1 | 0 | 0 | 0 |
 | validacion | 3 | 0 | 0 | 0 | 0 |
 | web | 268 | 0 | 3 | 0 | 1 |
 
-**Total: 358 requisitos** · cumplen 339 · aviso 8 · no cumplen 6 · sin datos 0 · sin comprobación 5
+**Total: 358 requisitos** · cumplen 340 · aviso 9 · no cumplen 4 · sin datos 0 · sin comprobación 5
 
-**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 1, 🟡 0) · vigila 213 (🔴 5, 🟡 8) · info 4 (🔴 0, 🟡 0)
+**Por severidad** (cierra la puerta solo lo que *bloquea*): bloquea 141 (🔴 1, 🟡 0) · vigila 213 (🔴 3, 🟡 9) · info 4 (🔴 0, 🟡 0)
 
 Requisitos que bloquean y hoy no cumplen: X26 (fallo)
 
 ## Cambios bruscos frente a la ejecución anterior
 
 - motivo «fuera de la ventana»: 79 → 6
+- motivo «no es un disco»: 119 → 172
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **duplicados**: mismo artista y título, o mismo disco de MusicBrainz — 1
-    - Chris Murphy – Progressives Rock, Vol. 1 (2026-09-25 y 2026-01-01)
-- 🔴 **resenas_cobertura**: 9606 de 20673 discos publicados tienen reseña = 46.5 % (mínimo 30.0 %); tres o más: 12.5 %; por familia: blues 62.9 %; country 58.7 %; folk 52.9 %; hardrock 52.6 %; indiepop 39.7 %; metal 58.8 %; punkgarage 45.4 %; rock 47.5 %; synthdark 18.3 %; 8506 discos solo de radar = 41.1 % (máximo 40.0 %) — 46.5
-- 🔴 **presupuesto_web**: el que más se acerca a su tope es «anio», al 93 % (aviso 70 %, fallo 90 %) — 93.2
-    - anio: 3.73 MB de 4.00 (93 %)
-    - buscar: 2.56 MB de 3.00 (85 %)
-    - artistas: 0.80 MB de 1.00 (80 %)
-    - genero: 0.93 MB de 1.20 (77 %)
-    - nombres: 0.51 MB de 0.70 (73 %)
-- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados — 8
+- 🔴 **resenas_cobertura**: 9604 de 20579 discos publicados tienen reseña = 46.7 % (mínimo 30.0 %); tres o más: 12.5 %; por familia: blues 63.1 %; country 58.9 %; folk 53.2 %; hardrock 52.7 %; indiepop 39.9 %; metal 59.1 %; punkgarage 45.5 %; rock 47.7 %; synthdark 18.4 %; 8423 discos solo de radar = 40.9 % (máximo 40.0 %) — 46.7
+- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados — 7
     - Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)
-    - Levi Foster – Appalachian Funk Tree: clasificación: edición ampliada de «Appalachian Funk» (2026-
     - Aja Ireland – Cryptid: clasificación: fuente mixta y ningún subgénero de la taxonom
     - Femi Kuti – Journey Through Life: clasificación: fuente mixta y ningún subgénero de la taxonom
     - LIFE – LIFE: clasificación: fuente mixta y ningún subgénero de la taxonom
-- 🟡 **titulos_de_noticia**: no son discos o repiten identificador: siguen en los datos y la web ya los deja fuera (los quitará la próxima clasificación) — 264
+    - 100%WET – 100%WET: clasificación: fuente mixta y ningún subgénero de la taxonom
+- 🟡 **titulos_de_noticia**: no son discos o repiten identificador: siguen en los datos y la web ya los deja fuera (los quitará la próxima clasificación) — 252
     - GUILD MERCHANT – キャップストーン
     - undersaken – 試合終了
     - crying chiyo – (=ዋωዋ=)
@@ -92,19 +85,23 @@ Requisitos que bloquean y hoy no cumplen: X26 (fallo)
     - bandcampdaily: sin_novedades 
     - newwest: sin_novedades 
     - ohboy: sin_novedades 
-- 🟡 **sellos_revisados**: grupos de sellos con nombre parecido y sin revisar — 15
+- 🟡 **sellos_revisados**: grupos de sellos con nombre parecido y sin revisar — 14
     - A-N Records | N&R Recordings
     - Atlantic | Atlantic Records UK
     - Cadiz Entertainment | Cadiz Music
-    - Church Productions | Church Recordings
     - Eclipse Music | Eclipse Records
+    - Epic | Epic Records UK | epic label
 - 🟡 **perdidos_reportados**: 2 de 3 en la web; 1 con causa apuntada — 2
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
+- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 83 % (aviso 70 %, fallo 90 %) — 83.0
+    - anio: 3.32 MB de 4.00 (83 %)
+    - artistas: 0.80 MB de 1.00 (80 %)
+    - buscar: 2.30 MB de 3.00 (77 %)
 - 🟡 **reglas_y_cache_al_dia**: solo el 2.1 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 2.1
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**284 peticiones** sacadas del chat · cumplidas 187 · pendientes 70 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
+**292 peticiones** sacadas del chat · cumplidas 187 · pendientes 78 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
 
 | Petición | Mensaje | Qué pediste | Estado | Qué falta |
 |---|---:|---|---|---|
@@ -178,6 +175,14 @@ Requisitos que bloquean y hoy no cumplen: X26 (fallo)
 | Q282 | 597 | En «Lo mejor», nada de parpadeos al cambiar de género, año o listas; y el botón de copiar, siempre pegado al t | 🔴 pendiente | N9.664 |
 | Q283 | 597 | El género elegido queda centrado en su fila, se toque donde se toque | 🔴 pendiente | N9.664 |
 | Q284 | 597 | Un disco que sale en una lista de lo mejor del año y no tenemos se añade solo al catálogo | 🔴 pendiente | N9.665 |
+| Q285 | 602 | Cuánto queda para cerrar la recogida, y hacer la auditoría de la etapa siguiente en paralelo | 🔴 pendiente | N9.669 |
+| Q286 | 603 | Análisis completo desde cero, sin implementarlo, de la fase siguiente de la pipeline (enriquecer): cada ficher | 🔴 pendiente | N9.669 |
+| Q287 | 605 | Auditar a fondo cada fichero de la fase enriquecer, con mejoras y alternativas; la pipeline es confusa, comple | 🔴 pendiente | N9.669 |
+| Q288 | 608 | Que enriquecer funcione lo mejor posible, no que se simplifique: probar de verdad todas las alternativas (fram | 🔴 pendiente | N9.669, N9.672 |
+| Q289 | 608 | La pipeline general es compleja por tanta pieza hecha a medida: compararla con lo estándar | 🔴 pendiente | N9.675 |
+| Q290 | 609 | Cuando toque la fase de géneros, revisar la taxonomía entera, que se definió a mano, con todo lo que hay hoy e | 🔴 pendiente | N9.676 |
+| Q291 | 610 | Sí, quitar los discos que son otra versión de uno que ya existía (ediciones especiales, sin voz y sesiones de  | 🔴 pendiente | R41, N9.674 |
+| Q292 | 614 | Menos reglas a mano y condiciones sueltas en el código; que sea automático y con un patrón mejor (y cuántos if | 🔴 pendiente | N9.675 |
 | Q044 | 48 | Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado | ⚪ sin comprobar | — |
 | Q074 | 90 | Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens | ⚪ sin comprobar | — |
 | Q081 | 107 | Seguir todo de forma automática sin consultarle, salvo lo que se salga de lo planeado | ⚪ sin comprobar | — |
@@ -395,25 +400,25 @@ Requisitos que bloquean y hoy no cumplen: X26 (fallo)
 
 ## Acierto de la clasificación (muestra ciega revisada)
 
-230 casos. Acierto del subgénero principal **0.913** (210 de 230) · F1 jerárquica **0.8751** (hP 0.8537, hR 0.8975) · cobertura 0.9913 (acierto sobre los respondidos 0.9211).
+227 casos. Acierto del subgénero principal **0.9119** (207 de 227) · F1 jerárquica **0.8756** (hP 0.8561, hR 0.896) · cobertura 0.9912 (acierto sobre los respondidos 0.92).
 
 | Nivel | Precisión | Recuerdo | F1 |
 |---|---:|---:|---:|
-| subgenero | 0.8243 | 0.8736 | 0.8482 |
-| grupo | 0.8724 | 0.9005 | 0.8862 |
-| familia | 0.8736 | 0.9268 | 0.8994 |
+| subgenero | 0.8252 | 0.8716 | 0.8478 |
+| grupo | 0.8753 | 0.8992 | 0.8871 |
+| familia | 0.8772 | 0.9259 | 0.9009 |
 
 | Familia | Casos | Bien | Acierto |
 |---|---:|---:|---:|
-| blues | 23 | 22 | 0.9565 |
+| blues | 22 | 21 | 0.9545 |
 | country | 39 | 37 | 0.9487 |
 | folk | 27 | 23 | 0.8519 |
 | hardrock | 32 | 30 | 0.9375 |
 | indiepop | 42 | 37 | 0.881 |
-| metal | 65 | 65 | 1.0 |
+| metal | 64 | 64 | 1.0 |
 | punkgarage | 35 | 31 | 0.8857 |
-| rock | 42 | 38 | 0.9048 |
-| synthdark | 23 | 21 | 0.913 |
+| rock | 41 | 37 | 0.9024 |
+| synthdark | 22 | 20 | 0.9091 |
 
 ## Fases de la web: ¿se pueden publicar?
 
@@ -616,7 +621,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | R48 | Géneros pensados para discos nuevos, no copiados de la agenda de conciertos: cada subgéner | datos | vigila | consolidar | 🟢 cumple |
 | P12 | Los ficheros de datos no se acercan al límite de GitHub: aviso al 85 % de 100 MiB y fallo  | procesos | vigila | orquestacion | 🟢 cumple |
 | D6 | Ninguna etiqueta sola sostiene más del 3 % de los discos sin que se avise, y como mucho el | datos | vigila | consolidar | 🟡 aviso |
-| P43 | Ningún fichero de la web se acerca a su tope de tamaño sin avisar: aviso al 70 % y fallo a | procesos | vigila | orquestacion | 🔴 no cumple |
+| P43 | Ningún fichero de la web se acerca a su tope de tamaño sin avisar: aviso al 70 % y fallo a | procesos | vigila | orquestacion | 🟡 aviso |
 | P40 | El sitio publicado (site/) no se acerca al límite de 1 GB de GitHub Pages: aviso al 85 %,  | procesos | vigila | orquestacion | 🟢 cumple |
 | P42 | Las portadas salen de copias propias y no de otra web: al menos el 98 % | datos | vigila | consolidar | 🟢 cumple |
 | P41 | Cada disco tiene un identificador propio: los discos y las páginas de disco coinciden (18. | datos | vigila | consolidar | 🟢 cumple |
@@ -763,7 +768,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | X162 | N9.103-5.1: la página del artista enseña lo que ya recoge el código (final de la trayector | web | vigila | web | 🟢 cumple |
 | X163 | N9.103-6.5: el índice de discos no lleva portada_alt (el respaldo de la portada va en data | web | vigila | web | 🟢 cumple |
 | P15 | Cada fuente activa aporta algo propio (discos que ninguna otra tiene) y su lectura llega a | fuentes | vigila | recoger | 🟡 aviso |
-| R49 | Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz) ni pares de t | datos | vigila | consolidar | 🔴 no cumple |
+| R49 | Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz) ni pares de t | datos | vigila | consolidar | 🟢 cumple |
 | R50 | Cobertura del universo de MusicBrainz de nuestros géneros (en la web o descartado con moti | descubrimiento | vigila | recoger | 🟢 cumple |
 | R51 | Ningún disco publicado procede solo de una web que prohíbe su lectura (regla del usuario s | fuentes | bloquea | recoger | 🟢 cumple |
 | R52 | Toda fuente apagada deja escrito el motivo | fuentes | vigila | recoger | 🟢 cumple |

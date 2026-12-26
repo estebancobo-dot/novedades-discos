@@ -1,11 +1,11 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-26 05:41 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T02:39:59+00:00.
+Escrito solo el 2026-12-26 05:42 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T05:42:01+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 339 de 358 en verde (**95 %**) · 🟡 aviso 8 · 🔴 fallo 6 · ⚫ sin comprobar 5
-- **Tus peticiones del chat**: 187 de 283 cumplidas (**66 %**); 70 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Requisitos**: 340 de 358 en verde (**95 %**) · 🟡 aviso 9 · 🔴 fallo 4 · ⚫ sin comprobar 5
+- **Tus peticiones del chat**: 187 de 291 cumplidas (**64 %**); 78 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 35/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 4/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 - **Tareas cerradas**: 677 hechas · 637 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
 
@@ -37,12 +37,10 @@ Escrito solo el 2026-12-26 05:41 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 33 validaciones seguidas en rojo)
-- 🔴 P43: Ningún fichero de la web se acerca a su tope de tamaño sin avisar: aviso al 70 % y fallo al 90 % — **sin tarea que lo arregle** (lleva 5 validaciones seguidas en rojo)
-- 🔴 X26: Los botones de escucha abren la aplicación (Tidal, Spotify, Apple Music) cuando el disco tiene su identificador; si solo hay búsqueda, se dice — **sin tarea que lo arregle**
-- 🔴 X102: La carga de la portada respeta el presupuesto de data/presupuesto_rendimiento (peso y número de peticiones) — **sin tarea que lo arregle** (lleva 4 validaciones seguidas en rojo)
-- 🔴 X160: N9.102-4.9: la primera pantalla baja un inicio de ≤ 150 KB comprimidos (las últimas semanas y lo próximo); el resto de la ventana de inicio llega después, en silencio, de inicio_resto — **sin tarea que lo arregle** (lleva 4 validaciones seguidas en rojo)
-- 🔴 R49: Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz) ni pares de títulos casi iguales sin unir — **sin tarea que lo arregle** (lleva 5 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 34 validaciones seguidas en rojo)
+- 🔴 X26: Los botones de escucha abren la aplicación (Tidal, Spotify, Apple Music) cuando el disco tiene su identificador; si solo hay búsqueda, se dice — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
+- 🔴 X102: La carga de la portada respeta el presupuesto de data/presupuesto_rendimiento (peso y número de peticiones) — **sin tarea que lo arregle** (lleva 5 validaciones seguidas en rojo)
+- 🔴 X160: N9.102-4.9: la primera pantalla baja un inicio de ≤ 150 KB comprimidos (las últimas semanas y lo próximo); el resto de la ventana de inicio llega después, en silencio, de inicio_resto — **sin tarea que lo arregle** (lleva 5 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
@@ -126,6 +124,14 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q282 (mensaje 597): En «Lo mejor», nada de parpadeos al cambiar de género, año o listas; y el botón de copiar, siempre pegado al título — falta N9.664
 - Q283 (mensaje 597): El género elegido queda centrado en su fila, se toque donde se toque — falta N9.664
 - Q284 (mensaje 597): Un disco que sale en una lista de lo mejor del año y no tenemos se añade solo al catálogo — falta N9.665
+- Q285 (mensaje 602): Cuánto queda para cerrar la recogida, y hacer la auditoría de la etapa siguiente en paralelo — falta N9.669
+- Q286 (mensaje 603): Análisis completo desde cero, sin implementarlo, de la fase siguiente de la pipeline (enriquecer): cada fichero, configuración, infraestructura, CI y procesos — falta N9.669
+- Q287 (mensaje 605): Auditar a fondo cada fichero de la fase enriquecer, con mejoras y alternativas; la pipeline es confusa, compleja y con muchos puntos de fallo — falta N9.669
+- Q288 (mensaje 608): Que enriquecer funcione lo mejor posible, no que se simplifique: probar de verdad todas las alternativas (frameworks, librerías, API, copias de datos, lotes, modelos de IA, servicios externos) para cada tipo de fichero — falta N9.669, N9.672
+- Q289 (mensaje 608): La pipeline general es compleja por tanta pieza hecha a medida: compararla con lo estándar — falta N9.675
+- Q290 (mensaje 609): Cuando toque la fase de géneros, revisar la taxonomía entera, que se definió a mano, con todo lo que hay hoy en Internet — falta N9.676
+- Q291 (mensaje 610): Sí, quitar los discos que son otra versión de uno que ya existía (ediciones especiales, sin voz y sesiones de radio); y decir el estado actual — falta R41, N9.674
+- Q292 (mensaje 614): Menos reglas a mano y condiciones sueltas en el código; que sea automático y con un patrón mejor (y cuántos if hay) — falta N9.675
 
 ## Lo que Claude descartó sin preguntarte
 
