@@ -9,9 +9,7 @@ fases:
   criticas:         {modulo: scraper.criticas_wikipedia, depende: [enriquecer]}        # tabla de críticas de Wikipedia de los discos conocidos
   busqueda_inversa: {modulo: scraper.busqueda_inversa,   depende: [criticas]}          # N0.30: pregunta a las revistas de su género por los discos sin reseña
   clasificar:       {modulo: scraper.clasificar,         depende: [busqueda_inversa]}
-  mapear:           {modulo: scraper.mapear,             depende: [clasificar]}         # resuelve etiquetas nuevas sin LLM
-  clasificar_2:     {modulo: scraper.clasificar,         depende: [mapear]}             # se vuelve a clasificar para aprovecharlas
-  artistas:         {modulo: scraper.artistas,           depende: [clasificar_2]}       # origen y discografía (MusicBrainz) y popularidad (ListenBrainz)
+  artistas:         {modulo: scraper.artistas,           depende: [clasificar]}         # origen y discografía (MusicBrainz) y popularidad (ListenBrainz)
   sellos:           {modulo: scraper.sellos,             depende: [artistas]}           # N9.644: ficha de cada discográfica (MusicBrainz, Wikidata, Wikipedia)
   informe:          {modulo: scraper.informe,            depende: [sellos]}
   portadas:         {modulo: scraper.portadas,           depende: [informe]}            # copia a la web las portadas lentas de Cover Art Archive

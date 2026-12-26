@@ -222,3 +222,6 @@ def test_lo_leido_sin_criticas_por_la_version_anterior_se_relee_una_vez():
     vieja = {"fecha": HOY.isoformat(), "criticas": []}
     assert cw.motivo_lectura(vieja, d, "X", HOY, 14, 0, 240, 120, 365) == "nuevo"
     assert cw.motivo_lectura({**vieja, "v": cw.VERSION_LECTURA}, d, "X", HOY, 14, 0, 240, 120, 365) is None
+    pegadas = {**vieja, "criticas": [{"medio": "Pitchfork", "nota": "9.1/108.0/10"}]}              # dos notas leídas como una: se relee aunque el disco sea antiguo
+    assert cw.motivo_lectura(pegadas, d, "X", HOY, 14, 0, 240, 120, 365) == "nuevo"
+    assert cw.motivo_lectura({**pegadas, "criticas": [{"medio": "Pitchfork", "nota": "9.1/10"}]}, d, "X", HOY, 14, 0, 240, 120, 365) != "nuevo"

@@ -8,7 +8,7 @@ const VERSION = /const VERSION\s*=\s*"(v\d+)"/.exec(fs.readFileSync(path.join(ro
 // N9.503: una portada propia y una de «portadas-<año>» (otro repositorio, mismo dominio)
 const RG = '01234567-89ab-cdef-0123-456789abcdef', FOTOS = ['/img/p/0123456789abcdef.webp', `/portadas-2025/p/01/${RG}-400.avif`];
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
-fs.mkdirSync(path.join(tmp, 'data'), { recursive: true }); fs.writeFileSync(path.join(tmp, 'data/inicio.json'), '{"v":1}'); fs.writeFileSync(path.join(tmp, 'data/otro.json'), '{"o":1}');
+fs.mkdirSync(path.join(tmp, 'data'), { recursive: true }); fs.writeFileSync(path.join(tmp, 'data/inicio.json'), '{"v":1}'); fs.writeFileSync(path.join(tmp, 'data/prueba.json'), '{"v":1}');      // la página pide inicio.json por su cuenta, a veces dos veces: se cuenta uno que solo pide la prueba
 const hits = {}; let fallos = 0;
 const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALLA ') + m); if (!c) fallos++; };
 const tipos = { json: 'application/json', js: 'text/javascript', html: 'text/html', css: 'text/css' };
@@ -23,24 +23,24 @@ const srv = http.createServer((q, r) => {
 }).listen(0, async () => {
   const base = 'http://127.0.0.1:' + srv.address().port + '/';
   const b = await chromium.launch(); const ctx = await b.newContext(); const p = await ctx.newPage();
-  const get = (u = 'data/inicio.json', k = 'v') => p.evaluate(async ([u, k]) => { const r = await fetch(u); return r.status === 200 ? (await r.json())[k] : r.status; }, [u, k]);
+  const get = (u = 'data/prueba.json', k = 'v') => p.evaluate(async ([u, k]) => { const r = await fetch(u); return r.status === 200 ? (await r.json())[k] : r.status; }, [u, k]);
   // primera visita: sin SW la lectura va a la red, sin pasar por ninguna caché nuestra
-  await p.goto(base); ok(await get() === 1, 'primera visita (sin SW): lee la red'); const antes = hits['/data/inicio.json'];
+  await p.goto(base); ok(await get() === 1, 'primera visita (sin SW): lee la red'); const antes = hits['/data/prueba.json'];
   await p.evaluate(() => navigator.serviceWorker.register('sw.js')); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(1500);
   await p.reload(); await p.waitForTimeout(500);
   ok(await p.evaluate(() => !!navigator.serviceWorker.controller), 'la página está controlada por el SW');
   const caches0 = await p.evaluate(() => caches.keys()); ok(caches0.includes(VERSION), `caché de la versión ${VERSION} creada: ` + caches0.join(','));
-  const h0 = () => hits['/data/inicio.json'] || 0;
+  const h0 = () => hits['/data/prueba.json'] || 0;
   let n = h0(); ok(await get() === 1, '1ª lectura con SW (nada guardado): red'); ok(h0() === n + 1, '  → fue a la red una vez');
-  fs.writeFileSync(path.join(tmp, 'data/inicio.json'), '{"v":2}'); n = h0();
+  fs.writeFileSync(path.join(tmp, 'data/prueba.json'), '{"v":2}'); n = h0();
   ok(await get() === 1, '2ª lectura tras cambiar el servidor: sirve lo guardado (1)'); await p.waitForTimeout(800); ok(h0() === n + 1, '  → y revalidó detrás (1 petición)');
   ok(await get() === 2, '3ª lectura: ya es lo nuevo (2)'); await p.waitForTimeout(500);
   // con ?v= (una clave distinta por versión) no rompe y no acumula claves viejas
-  ok(await get('data/inicio.json?v=aaa') === 2, 'inicio.json?v=aaa funciona'); await p.waitForTimeout(500); ok(await get('data/inicio.json?v=bbb') === 2, 'inicio.json?v=bbb funciona'); await p.waitForTimeout(500);
-  const conV = await p.evaluate(async v => (await (await caches.open(v)).keys()).filter(k => k.url.includes('/data/inicio.json')).map(k => new URL(k.url).search), VERSION);
-  ok(conV.length === 1, 'solo queda una clave de inicio.json en la caché: ' + JSON.stringify(conV));
+  ok(await get('data/prueba.json?v=aaa') === 2, 'prueba.json?v=aaa funciona'); await p.waitForTimeout(500); ok(await get('data/prueba.json?v=bbb') === 2, 'prueba.json?v=bbb funciona'); await p.waitForTimeout(500);
+  const conV = await p.evaluate(async v => (await (await caches.open(v)).keys()).filter(k => k.url.includes('/data/prueba.json')).map(k => new URL(k.url).search), VERSION);
+  ok(conV.length === 1, 'solo queda una clave de prueba.json en la caché: ' + JSON.stringify(conV));
   // cabeceras del navegador (Range / If-None-Match) no rompen: un fetch con cabecera propia pasa igual
-  ok(await p.evaluate(async () => (await (await fetch('data/inicio.json', { headers: { 'x-prueba': '1' } })).json()).v) === 2, 'fetch con cabecera propia funciona');
+  ok(await p.evaluate(async () => (await (await fetch('data/prueba.json', { headers: { 'x-prueba': '1' } })).json()).v) === 2, 'fetch con cabecera propia funciona');
   // 404 y 206 no se guardan
   ok(await get('data/noexiste.json') === 404, '404 se devuelve tal cual'); await p.waitForTimeout(300);
   ok(await get('data/parcial.json') === 206, '206 se devuelve tal cual'); await p.waitForTimeout(300);

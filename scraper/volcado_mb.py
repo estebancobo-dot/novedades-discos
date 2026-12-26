@@ -1,9 +1,9 @@
-"""Índice local de MusicBrainz (N9.85, N9.81-H): lo construye `volcados.yml` cada semana con `descargar` y `artistas`, y lo usan `recoger`,
-los radares y `artistas` para no preguntar por la API lo que ya viene en el volcado.
+"""Índice local de MusicBrainz (N9.85, N9.81-H): lo construye `volcados.yml` cada semana con `descargar`, y lo usan `recoger`
+y los radares para no preguntar por la API lo que ya viene en el volcado.
 
 El volcado (`data.metabrainz.org/pub/musicbrainz/data/json-dumps/<fecha>/release-group.tar.xz`, ~1 GB) es de descarga libre y trae una línea
 JSON por release-group. Se lee en streaming, sin guardar el descomprimido, y se indexa por (título, artista) normalizados; quien decide
-si la pareja vale es `MusicBrainz._elegir`, igual que con la API."""
+si la pareja vale es `MusicBrainz._elegir`, igual que con la API. Los artistas van aparte: scraper/volcado_artistas.py."""
 from __future__ import annotations
 
 import gzip
@@ -15,7 +15,6 @@ import sys
 from collections import defaultdict
 from collections.abc import Iterator
 
-from . import candidatos_io
 from .util import normalizar
 
 
@@ -181,113 +180,8 @@ def descargar(forzar: bool = False) -> int:
     return 0
 
 
-def ids_y_nombres(config: dict) -> tuple[set[str], set[str]]:
-    """N9.312: los MBID de artistas que nos interesan (discos publicados + resueltos por búsqueda + ya con ficha) y los nombres normalizados
-    de los discos sin ningún MBID (para el índice de nombre y alias)."""
-    from .config import ruta
-    R = config["rutas"]
-
-    def leer(clave, defecto):
-        try:
-            return json.load(open(ruta(R[clave]), encoding="utf-8"))
-        except (KeyError, OSError, ValueError):
-            return defecto
-    discos = candidatos_io.leer(ruta(R["discos"]), [])
-    ids = {m for d in discos for m in d.get("mbid_artistas") or []}
-    ids |= {v["m"] for v in leer("cache_artistas_busqueda", {}).values() if isinstance(v, dict) and v.get("m")}
-    ids |= {k for k in leer("cache_artistas", {}) if len(k) == 36}
-    nombres = {normalizar(d["artista"]) for d in discos if d.get("artista") and not d.get("mbid_artistas")}
-    nombres.discard("")
-    return ids, nombres
-
-
-def descargar_artistas(forzar: bool = False) -> int:
-    """`artistas [--forzar]` (N9.312): baja `artist.tar.xz` y `release-group.tar.xz` del último volcado en streaming (nunca enteros en disco),
-    se queda con nuestros artistas (data/volcados.yaml) y escribe el índice `rutas.indice_volcado_artistas`. Imprime los segundos y MB/s de
-    cada volcado: es la medida que falta del runner."""
-
-    from .config import RAIZ, cargar_config, cargar_yaml, ruta
-    from .http import Navegador
-    config = cargar_config()
-    cfg = cargar_yaml("data/volcados.yaml")
-    destino = ruta(config["rutas"]["indice_volcado_artistas"])
-    nav = Navegador(config, RAIZ)
-    ultimo = ultimo_volcado(nav)
-    if not forzar and os.path.exists(destino):
-        previo = IndiceArtistas.cargar(destino)
-        if previo and previo.volcado == ultimo:
-            print(f"El índice de artistas ya es del volcado {ultimo}: nada que hacer.", flush=True)
-            return 0
-    ids, nombres = ids_y_nombres(config)
-    print(f"Volcado {ultimo}: {len(ids)} artistas por MBID y {len(nombres)} nombres sin MBID", flush=True)
-    if not ids:
-        print("!! Sin artistas que buscar (¿falta data/discos.json?): no se construye nada.", flush=True)
-        return 1
-    return _construir_secuencial(nav, cfg, ultimo, ids, nombres, destino)
-
-
-class _Medido:
-    """Envuelve un flujo para contar los bytes leídos (para dar MB/s)."""
-
-    def __init__(self, f):
-        self.f, self.bytes = f, 0
-
-    def read(self, n):
-        d = self.f.read(n)
-        self.bytes += len(d)
-        return d
-
-
-def _construir_secuencial(nav, cfg, ultimo, ids, nombres, destino) -> int:
-    import time
-
-    from .http import Bloqueado, EstadoHTTP, Prohibido
-    flujos: dict = {}
-
-    class Perezoso:
-        """Abre la descarga cuando `construir_artistas` empieza a leerla y la cierra al acabar (una sola conexión a la vez)."""
-        def __init__(self, nombre, spec):
-            self.nombre, self.url, self.r, self.t0, self.m = nombre, f"{cfg.get('base', BASE)}{ultimo}/{spec['fichero']}", None, 0.0, None
-
-        def read(self, n):
-            if self.r is None:
-                self.r, self.t0 = nav.flujo(self.url), time.time()
-                self.m = _Medido(self.r.raw)
-            d = self.m.read(n)
-            if not d:
-                self.cerrar()
-            return d
-
-        def cerrar(self):
-            if self.r is not None:
-                seg = max(time.time() - self.t0, 1e-6)
-                print(f"  {self.nombre}: {self.m.bytes / 1e6:.0f} MB en {seg:.0f} s ({self.m.bytes / 1e6 / seg:.1f} MB/s)", flush=True)
-                self.r.close()
-                self.r = None
-    for nombre, spec in cfg["volcados"].items():
-        flujos[nombre] = Perezoso(nombre, spec)
-    try:
-        meta = construir_artistas(cfg, flujos, ids, nombres, destino, ultimo)
-    except (ValueError, ConnectionError) as e:
-        print(f"!! {e}: no se sustituye el índice anterior.", flush=True)
-        return 1
-    finally:
-        for f in flujos.values():
-            f.cerrar()
-    try:                                                   # N9.412: un añadido: sin él, el índice sirve igual
-        if (cfg.get("discogs") or {}).get("activo"):
-            from .discogs_artistas import completar
-            meta["perfiles"] = completar(nav, cfg["discogs"], destino)
-    except (Bloqueado, EstadoHTTP, Prohibido, ConnectionError, OSError) as e:
-        print(f"!! Discogs: {e}. El índice queda sin sus textos.", flush=True)
-    print(f"Índice de artistas listo: {meta} ({os.path.getsize(destino) / 1e6:.1f} MB)", flush=True)
-    return 0
-
-
 def main(args: list[str]) -> int:
-    """descargar [--forzar]   ·   artistas [--forzar] (N9.312)   ·   ultimo"""
-    if args and args[0] == "artistas":
-        return descargar_artistas("--forzar" in args)
+    """descargar [--forzar]   ·   ultimo"""
     if args and args[0] == "descargar":
         return descargar("--forzar" in args)
     if args and args[0] == "ultimo":
@@ -331,155 +225,6 @@ class Indice:
         st = os.stat(ruta)
         ind.version = f"{st.st_size}-{int(st.st_mtime)}"
         return ind
-
-
-def _valores(rec, ruta: str) -> list:
-    """Los valores que hay en `ruta` ('id', 'artist-credit.*.artist.id'…): «*» recorre una lista. Sin dato → []."""
-    nodos = [rec]
-    for parte in ruta.split("."):
-        sig = []
-        for n in nodos:
-            if parte == "*":
-                sig.extend(n if isinstance(n, list) else [])
-            elif isinstance(n, dict) and n.get(parte) is not None:
-                sig.append(n[parte])
-        nodos = sig
-    return nodos
-
-
-def _relacion_corta(r: dict) -> dict:
-    """Una relación recortada a lo que leen `artistas.origen` y `relaciones`: tipo, sentido, años y el otro artista o la URL."""
-    corta = {k: r[k] for k in ("type", "direction", "begin", "end") if r.get(k)}
-    if r.get("artist"):
-        corta["artist"] = {"id": r["artist"].get("id"), "name": r["artist"].get("name")}
-    if r.get("url"):
-        corta["url"] = {"resource": r["url"].get("resource")}
-    return corta
-
-
-def extraer(rgs, spec: dict, ids: set[str], nombres: set[str] | None = None) -> Iterator[dict]:
-    """Extractor genérico (configurado en data/volcados.yaml): de las líneas de un volcado devuelve solo las de nuestros `ids`, recortadas a
-    `spec['conservar']` (y a las relaciones de `spec['relaciones']['tipos']`). Con `spec['nombres']` activo, los artistas que no están en
-    `ids` pero cuyo nombre o alias normalizado está en `nombres` salen como filas pequeñas marcadas `_nombre` (índice para los sin MBID).
-    No guarda nada en memoria: es un generador."""
-    conservar = spec.get("conservar") or []
-    tipos_rel = set((spec.get("relaciones") or {}).get("tipos") or [])
-    cfg_nombres = spec.get("nombres") or {}
-    por_nombre = bool(cfg_nombres.get("activo")) and bool(nombres)
-    for r in rgs:
-        propios = {v for v in _valores(r, spec.get("ids", "id")) if v in ids}
-        if not propios:
-            if not por_nombre:
-                continue
-            candidatos = {normalizar(r.get("name"))} | {normalizar(a.get("name")) for a in r.get("aliases") or []}
-            if not (candidatos & nombres):
-                continue
-            fila = {k: r[k] for k in cfg_nombres.get("conservar") or ["id", "name"] if k in r}
-            fila["aliases"] = [{"name": a.get("name")} for a in r.get("aliases") or [] if a.get("name")]
-            fila["_nombre"] = True
-            yield fila
-            continue
-        fila = {k: r[k] for k in conservar if k in r}
-        if tipos_rel and r.get("relations"):
-            rel = [_relacion_corta(x) for x in r["relations"] if x.get("type") in tipos_rel]
-            if rel:
-                fila["relations"] = rel
-        if cfg_nombres.get("activo") and r.get("aliases"):
-            fila["aliases"] = [{"name": a.get("name")} for a in r["aliases"] if a.get("name")]
-        if spec.get("ids", "id") != "id":
-            fila["_ids"] = sorted(propios)                 # a qué artistas nuestros pertenece la fila (un release-group puede tener varios)
-        yield fila
-
-
-def construir_artistas(cfg: dict, ficheros: dict, ids: set[str], nombres: set[str], salida: str, volcado: str) -> dict:
-    """Lee cada volcado de `cfg['volcados']` (ficheros: {nombre: ruta .tar.xz, o un objeto con .read}) y escribe UN fichero JSONL.gz atómico:
-    cabecera con el volcado, las filas de cada volcado (marcadas `t`) y una línea de cierre con los recuentos (sin ella el índice está cortado
-    y no se carga). Si algún volcado queda por debajo de su `minimo_filas` lanza ValueError y NO toca el índice anterior."""
-    os.makedirs(os.path.dirname(salida) or ".", exist_ok=True)
-    tmp = salida + ".tmp"
-    cuentas: dict[str, int] = {}
-    try:
-        with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=6) as f:
-            f.write(json.dumps({"_cabecera": {"volcado": volcado, "fecha": dt.date.today().isoformat(), "version": 1}}) + "\n")
-            f.write(json.dumps({"t": "buscados", "nombres": sorted(nombres)}, ensure_ascii=False) + "\n")      # N9.103-5.10: para saber que un nombre no está, y no solo que no se buscó
-            for nombre, spec in cfg["volcados"].items():
-                fuente = ficheros[nombre]
-                filas = lineas_volcado(str(fuente)) if isinstance(fuente, (str, os.PathLike)) else lineas_flujo(fuente, exigir_fin=True)
-                n = 0
-                for fila in extraer(filas, spec, ids, nombres if nombre == "artistas" else set()):
-                    f.write(json.dumps({"t": nombre, **fila}, ensure_ascii=False, separators=(",", ":")) + "\n")
-                    n += 1
-                cuentas[nombre] = n
-                if n < int(spec.get("minimo_filas", 1)):
-                    raise ValueError(f"{nombre}: solo {n} filas (mínimo {spec.get('minimo_filas')}): no se sustituye el índice anterior")
-            f.write(json.dumps({"_fin": cuentas}) + "\n")
-    except BaseException:
-        if os.path.exists(tmp):
-            os.remove(tmp)
-        raise
-    os.replace(tmp, salida)
-    return dict(cuentas, volcado=volcado)
-
-
-class IndiceArtistas:
-    """El índice de `construir_artistas`, cargado: `ficha(mbid)` (con el formato de la API, lo que lee `artistas.origen`),
-    `grupos(mbid)` (release-groups del artista) y `por_nombre(nombre)` (MBID por nombre o alias exacto normalizado)."""
-
-    def __init__(self):
-        self.fichas: dict[str, dict] = {}
-        self.perfiles: dict[str, dict] = {}         # N9.412: {MBID: {t: texto de Discogs, u: su página}}
-        self._grupos: dict[str, list[dict]] = defaultdict(list)
-        self._nombres: dict[str, set[str]] = defaultdict(set)
-        self.buscados: set[str] = set()
-        self.volcado = ""
-        self.fecha = ""
-
-    @classmethod
-    def cargar(cls, ruta: str) -> "IndiceArtistas | None":
-        """None si no existe, está dañado o cortado (sin línea de cierre): artistas vuelve entonces a la API."""
-        ind, cierre = cls(), False
-        try:
-            with gzip.open(ruta, "rt", encoding="utf-8") as f:
-                for linea in f:
-                    fila = json.loads(linea)
-                    if "_cabecera" in fila:
-                        ind.volcado, ind.fecha = fila["_cabecera"].get("volcado", ""), fila["_cabecera"].get("fecha", "")
-                    elif "_fin" in fila:
-                        cierre = True
-                    elif fila.get("t") == "buscados":
-                        ind.buscados = set(fila["nombres"])
-                    elif fila.get("t") == "perfiles":
-                        ind.perfiles[fila["id"]] = {"t": fila["texto"], "u": fila["url"]}
-                    elif fila.get("t") == "grupos":
-                        for a in fila.get("_ids") or []:
-                            ind._grupos[a].append({k: v for k, v in fila.items() if k not in ("t", "_ids")})
-                    elif fila.get("t") == "artistas" and fila.get("id"):
-                        ind.fichas[fila["id"]] = {k: v for k, v in fila.items() if k != "t"}
-                        for n in [fila.get("name")] + [a.get("name") for a in fila.get("aliases") or []]:
-                            if normalizar(n):
-                                ind._nombres[normalizar(n)].add(fila["id"])
-        except (OSError, ValueError, EOFError):
-            return None
-        return ind if cierre else None
-
-    def ficha(self, mbid: str) -> dict | None:
-        """La ficha con el formato de la API, solo si el artista es de los que se pidieron por MBID (no las de solo-nombre)."""
-        f = self.fichas.get(mbid)
-        return None if not f or f.get("_nombre") else f
-
-    def grupos(self, mbid: str) -> list[dict]:
-        return self._grupos.get(mbid, [])
-
-    def por_nombre(self, nombre: str) -> list[str] | None:
-        """MBID de los artistas que se llaman así (nombre o alias). [] = no hay ninguno en MusicBrainz; None = al hacer el índice no se buscó ese nombre."""
-        n = normalizar(nombre)
-        return sorted(self._nombres[n]) if n in self._nombres else [] if n in self.buscados else None
-
-    def edad_dias(self, hoy: dt.date | None = None) -> int | None:
-        try:
-            return ((hoy or dt.date.today()) - dt.date.fromisoformat(self.fecha)).days
-        except ValueError:
-            return None
 
 
 if __name__ == "__main__":

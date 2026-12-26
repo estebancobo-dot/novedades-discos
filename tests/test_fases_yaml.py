@@ -9,7 +9,7 @@ from scraper import fases, pipeline
 from scraper.config import RAIZ
 
 
-ORDEN = ["titulares", "recoger", "enriquecer", "criticas", "busqueda_inversa", "clasificar", "mapear", "clasificar_2", "artistas", "sellos", "informe", "portadas", "web", "referencias",
+ORDEN = ["titulares", "recoger", "enriquecer", "criticas", "busqueda_inversa", "clasificar", "artistas", "sellos", "informe", "portadas", "web", "referencias",
          "validar", "auditoria"]
 
 

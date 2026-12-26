@@ -1,8 +1,12 @@
 """N9.312: el volcado de artistas (artist.tar.xz y release-group.tar.xz) como fuente primaria de ficha y discografía.
 Todo con un volcado MINÚSCULO sintético en tmp_path: no se descarga nada."""
+import gzip
 import io
 import json
+import shutil
+import sqlite3
 import tarfile
+from types import SimpleNamespace
 
 import pytest
 
@@ -19,6 +23,7 @@ def _artista(mbid, nombre, pais="US", alias=()):
             "aliases": [{"name": a, "sort-name": a} for a in alias],
             "relations": [{"type": "member of band", "direction": "backward", "begin": "2000", "end": None, "target-type": "artist", "artist": {"id": "m1", "name": "Miembro"}},
                           {"type": "wikidata", "target-type": "url", "url": {"resource": "https://www.wikidata.org/wiki/Q123"}},
+                          {"type": "bandcamp", "target-type": "url", "url": {"resource": "https://a.bandcamp.com/"}},
                           {"type": "social network", "target-type": "url", "url": {"resource": "https://x.com/a"}}]}
 
 
@@ -40,69 +45,71 @@ def _tar(ruta, filas):
 def volcados(tmp_path):
     arts = [_artista(A1, "Los Conocidos"), _artista(A2, "Otro Grupo", alias=["The Otros"]), _artista(A3, "Sin Pareja", "GB"),
             _artista("a9999999-0000-0000-0000-000000000009", "Ajeno")]
-    rgs = [_rg(1, A1), _rg(2, A1, fecha="2020"), _rg(3, A2, tipo="EP"), _rg(4, "a9999999-0000-0000-0000-000000000009")]
+    rgs = [_rg(1, A1), _rg(2, A1, fecha="2020"), _rg(3, A2, tipo="EP"), _rg(5, A1, tipo="Single"), _rg(4, "a9999999-0000-0000-0000-000000000009")]
     return _tar(tmp_path / "artist.tar.xz", arts), _tar(tmp_path / "release-group.tar.xz", rgs)
 
 
 def _cfg():
     from scraper.config import cargar_yaml
-    return cargar_yaml("data/volcados.yaml")
+    cfg = cargar_yaml("data/volcados.yaml")
+    assert min(v["minimo_filas"] for v in cfg["volcados"].values()) >= 100000
+    for v in cfg["volcados"].values():
+        v["minimo_filas"] = 1
+    return cfg
 
 
-def test_extractor_generico_se_queda_con_los_nuestros_y_recorta(volcados):
-    from scraper.volcado_mb import extraer, lineas_volcado
-    cfg = _cfg()["volcados"]
-    art = list(extraer(lineas_volcado(str(volcados[0])), cfg["artistas"], {A1, A2}, {"sin pareja"}))
-    por_id = {f["id"]: f for f in art}
-    assert set(por_id) == {A1, A2, A3}                            # A3 entra por el nombre (índice de nombres), el ajeno no
-    assert "annotation" not in por_id[A1] and "ipis" not in por_id[A1]
-    assert por_id[A1]["country"] == "US" and por_id[A1]["genres"][0]["name"] == "country rock"
-    assert [r["type"] for r in por_id[A1]["relations"]] == ["member of band", "wikidata"]      # «social network» fuera
-    assert por_id[A3].get("_nombre") is True and "relations" not in por_id[A3]
-    assert por_id[A2]["aliases"] == [{"name": "The Otros"}] or "aliases" in por_id[A2]
-    grupos = list(extraer(lineas_volcado(str(volcados[1])), cfg["grupos"], {A1, A2}, set()))
-    assert sorted(g["id"] for g in grupos) == ["rg1", "rg2", "rg3"] and set(grupos[0]) == {"id", "title", "first-release-date", "primary-type", "secondary-types", "_ids"}
-
-
-def test_construir_guarda_un_fichero_con_cabecera_y_cierre_y_no_pisa_uno_bueno_con_uno_malo(volcados, tmp_path):
-    from scraper.volcado_mb import IndiceArtistas, construir_artistas
+@pytest.fixture
+def indice(volcados, tmp_path):
+    from scraper.volcado_artistas import IndiceArtistas, construir
     cfg = _cfg()
-    cfg["volcados"]["artistas"]["minimo_filas"] = cfg["volcados"]["grupos"]["minimo_filas"] = 1
-    salida = tmp_path / "salida.jsonl.gz"
-    meta = construir_artistas(cfg, {"artistas": volcados[0], "grupos": volcados[1]}, {A1, A2}, {"sin pareja"}, str(salida), "20261219-001001")
-    assert meta["artistas"] == 3 and meta["grupos"] == 3
-    ind = IndiceArtistas.cargar(str(salida))
-    assert ind.volcado == "20261219-001001" and ind.ficha(A1)["name"] == "Los Conocidos" and ind.ficha("nadie") is None
-    assert [g["id"] for g in ind.grupos(A1)] == ["rg1", "rg2"]
-    assert ind.por_nombre("The Otros") == [A2] and ind.por_nombre("sin pareja") == [A3] and ind.por_nombre("zzz") is None      # no se buscó: no se puede decir que no esté
-    # un mínimo no alcanzado falla y deja el índice anterior como estaba
-    antes = salida.read_bytes()
-    cfg["volcados"]["artistas"]["minimo_filas"] = 100
-    with pytest.raises(ValueError):
-        construir_artistas(cfg, {"artistas": volcados[0], "grupos": volcados[1]}, {A1}, set(), str(salida), "otro")
-    assert salida.read_bytes() == antes
+    salida = tmp_path / "vol.db"
+    cuentas = construir(cfg, {"artistas": volcados[0], "grupos": volcados[1]}, {A1, A2}, str(salida), "20261219-001001")
+    return SimpleNamespace(ruta=salida, ind=IndiceArtistas.cargar(str(salida)), cuentas=cuentas, cfg=cfg)
 
 
-def test_un_indice_cortado_no_se_carga(volcados, tmp_path):
-    from scraper.volcado_mb import IndiceArtistas, construir_artistas
-    import gzip
-    cfg = _cfg()
-    cfg["volcados"]["artistas"]["minimo_filas"] = cfg["volcados"]["grupos"]["minimo_filas"] = 1
-    salida = tmp_path / "s.jsonl.gz"
-    construir_artistas(cfg, {"artistas": volcados[0], "grupos": volcados[1]}, {A1}, set(), str(salida), "v")
-    lineas = gzip.open(salida, "rt").read().splitlines()[:-1]                  # sin la línea de cierre
-    with gzip.open(tmp_path / "corto.jsonl.gz", "wt") as f:
-        f.write("\n".join(lineas) + "\n")
-    assert IndiceArtistas.cargar(str(tmp_path / "corto.jsonl.gz")) is None
+def test_extraer_se_queda_con_los_pedidos_y_recorta(volcados):
+    from scraper.volcado_artistas import extraer
+    from scraper.volcado_mb import lineas_volcado
+    cfg, vistos = _cfg()["volcados"], []
+    art = {f["id"]: f for _, f in extraer(lineas_volcado(str(volcados[0])), cfg["artistas"], {A1, A2}, lambda r: vistos.append(r["name"]))}
+    assert set(art) == {A1, A2} and vistos == ["Los Conocidos", "Otro Grupo", "Sin Pareja", "Ajeno"]
+    assert set(art[A1]) == {"id", "name", "sort-name", "type", "country", "area", "begin-area", "life-span", "genres", "tags", "relations"}
+    assert [r["type"] for r in art[A1]["relations"]] == ["member of band", "wikidata", "bandcamp"]      # «social network» fuera
+    grupos = list(extraer(lineas_volcado(str(volcados[1])), cfg["grupos"], {A1, A2}))
+    assert [(de, g["id"]) for de, g in grupos] == [([A1], "rg1"), ([A1], "rg2"), ([A2], "rg3")]                    # el sencillo rg5 no
+    assert set(grupos[0][1]) == {"id", "title", "first-release-date", "primary-type"}
 
 
-def test_artistas_no_consulta_musicbrainz_para_los_que_estan_en_el_indice(volcados, tmp_path, monkeypatch):
-    from scraper.volcado_mb import IndiceArtistas, construir_artistas
-    cfg = _cfg()
-    cfg["volcados"]["artistas"]["minimo_filas"] = cfg["volcados"]["grupos"]["minimo_filas"] = 1
-    salida = tmp_path / "vol.jsonl.gz"
-    construir_artistas(cfg, {"artistas": volcados[0], "grupos": volcados[1]}, {A1, A2}, set(), str(salida), "v")
+def test_el_indice_da_ficha_discos_y_a_quien_corresponde_cada_nombre(indice):
+    ind = indice.ind
+    assert indice.cuentas == {"artistas": 2, "grupos": 3, "nombres": 5, "volcado": "20261219-001001"} and ind.volcado == "20261219-001001" and ind.edad_dias() == 0
+    assert ind.ficha(A1)["name"] == "Los Conocidos" and A1 in ind and A3 not in ind and len(ind) == 2 and ind.ficha(A3) is None and "nadie" not in ind and ind.ficha("nadie") is None
+    assert [g["id"] for g in ind.grupos(A1)] == ["rg1", "rg2"] and ind.grupos(A3) == []
+    # los nombres son los de todo MusicBrainz, con sus alias: [] quiere decir que no está
+    assert ind.por_nombre("The Otros") == ind.por_nombre("otro grupo") == [A2] and ind.por_nombre("sin pareja") == [A3] and ind.por_nombre("zzz") == ind.por_nombre("") == []
 
+
+@pytest.mark.parametrize("volcado", ["artistas", "grupos"])
+def test_con_menos_filas_de_las_debidas_se_queda_el_indice_anterior(volcados, indice, volcado):
+    from scraper.volcado_artistas import construir
+    antes = indice.ruta.read_bytes()
+    indice.cfg["volcados"][volcado]["minimo_filas"] = 100
+    with pytest.raises(ValueError, match=volcado):
+        construir(indice.cfg, {"artistas": volcados[0], "grupos": volcados[1]}, {A1}, str(indice.ruta), "otro")
+    assert indice.ruta.read_bytes() == antes and not list(indice.ruta.parent.glob("*.nuevo"))
+
+
+def test_un_indice_cortado_viejo_o_ausente_no_se_carga(indice, tmp_path):
+    from scraper.volcado_artistas import IndiceArtistas
+    (tmp_path / "corto.db").write_bytes(indice.ruta.read_bytes()[:3000])
+    (tmp_path / "viejo.db").write_bytes(gzip.compress(b'{"_cabecera": {}}'))
+    otro = shutil.copy(indice.ruta, tmp_path / "otro.db")
+    with sqlite3.connect(otro) as db:
+        db.execute("UPDATE meta SET v = '1' WHERE k = 'formato'")
+    assert [IndiceArtistas.cargar(str(tmp_path / n)) for n in ("corto.db", "viejo.db", "otro.db", "no.db")] == [None] * 4
+
+
+def test_artistas_no_consulta_musicbrainz_para_los_que_estan_en_el_indice(indice, tmp_path, monkeypatch):
     class Nav:
         llamadas = []
         registro_guardado = staticmethod(lambda url: None)
@@ -112,9 +119,7 @@ def test_artistas_no_consulta_musicbrainz_para_los_que_estan_en_el_indice(volcad
             raise ConnectionError("sin red en la prueba")
 
     discos = [{"artista": "Los Conocidos", "mbid_artistas": [A1]}, {"artista": "Otro Grupo", "mbid_artistas": [A2]}]
-    ind = IndiceArtistas.cargar(str(salida))
-    assert ind and ind.edad_dias() == 0
-    R = {"cache_artistas": str(tmp_path / "artistas.json"), "indice_volcado_artistas": str(salida)}
+    R = {"cache_artistas": str(tmp_path / "artistas.json"), "indice_volcado_artistas": str(indice.ruta)}
     monkeypatch.setattr(artistas, "_taxonomia", lambda R: None)
     c = {"volcado": {"activo": True}, "tipos_discografia": ["Album", "EP"]}
     artistas._discografias(c, R, discos, Nav())
@@ -130,6 +135,19 @@ def test_artistas_no_consulta_musicbrainz_para_los_que_estan_en_el_indice(volcad
     artistas._discografias({**c, "wd_max_por_ejecucion": 0}, R, discos, Nav())
     cache = json.load(open(tmp_path / "artistas.json"))
     assert Nav.llamadas == [] and all(e["wd_visto"] == artistas_ficha.VERSION_FICHA and "rg_total" in e and e["discografia"] for e in cache.values())
+
+
+def test_la_recogida_toma_el_artista_de_la_copia_sin_preguntar(indice, tmp_path):
+    """N9.675: cada artista nuevo era una pregunta a MusicBrainz, aunque la copia lo trajera."""
+    from scraper.musicbrainz import MusicBrainz
+
+    class Nav:
+        def get(self, url, **k):
+            raise AssertionError(f"no hacía falta pedir {url}")
+    mb = MusicBrainz(Nav(), str(tmp_path / "mb.json"), fichas=indice.ind)
+    a = mb.artista(A1)
+    assert a == {"nombre": "Los Conocidos", "pais": "US", "generos": ["country rock"], "etiquetas": ["rock"], "volcado": "20261219-001001",
+                 "enlaces": {"wikidata": "https://www.wikidata.org/wiki/Q123", "bandcamp": "https://a.bandcamp.com/"}} and mb.artista(A1) == a
 
 
 def test_los_mas_escuchados_van_antes_que_los_demas(tmp_path, monkeypatch):
@@ -157,8 +175,8 @@ def test_los_mas_escuchados_van_antes_que_los_demas(tmp_path, monkeypatch):
 
 
 def test_descarga_en_streaming_de_los_dos_volcados_sin_red_real(volcados, tmp_path, monkeypatch):
-    """El camino del workflow (`volcado_mb artistas`): flujos de red simulados con los dos tar.xz pequeños; nada se baja de verdad."""
-    from scraper import volcado_mb
+    """El camino del workflow (`python -m scraper.volcado_artistas`): flujos de red simulados con los dos tar.xz pequeños; nada se baja de verdad."""
+    from scraper import volcado_artistas
 
     class R:
         def __init__(self, ruta):
@@ -173,21 +191,23 @@ def test_descarga_en_streaming_de_los_dos_volcados_sin_red_real(volcados, tmp_pa
             return R(volcados[0] if url.endswith("artist.tar.xz") else volcados[1])
 
     cfg = _cfg()
-    cfg["volcados"]["artistas"]["minimo_filas"] = cfg["volcados"]["grupos"]["minimo_filas"] = 1
-    salida = tmp_path / "vol.jsonl.gz"
-    assert volcado_mb._construir_secuencial(Nav(), cfg, "20261219-001001", {A1, A2}, {"sin pareja"}, str(salida)) == 0
+    salida = tmp_path / "vol.db"
+    assert volcado_artistas.bajar_y_construir(Nav(), cfg, "20261219-001001", {A1, A2}, str(salida)) == 0
     assert [u.rsplit("/", 1)[1] for u in Nav.pedidas] == ["artist.tar.xz", "release-group.tar.xz"]
-    ind = volcado_mb.IndiceArtistas.cargar(str(salida))
+    ind = volcado_artistas.IndiceArtistas.cargar(str(salida))
     assert ind.volcado == "20261219-001001" and len(ind.grupos(A1)) == 2
     # un volcado por debajo del mínimo: código 1 y el índice anterior intacto
     antes = salida.read_bytes()
     cfg["volcados"]["artistas"]["minimo_filas"] = 1000
-    assert volcado_mb._construir_secuencial(Nav(), cfg, "otro", {A1}, set(), str(salida)) == 1 and salida.read_bytes() == antes
+    assert volcado_artistas.bajar_y_construir(Nav(), cfg, "otro", {A1}, str(salida)) == 1 and salida.read_bytes() == antes
 
 
-def test_ids_y_nombres_salen_de_los_discos_y_de_lo_resuelto(tmp_path):
-    from scraper.volcado_mb import ids_y_nombres
+def test_van_los_artistas_con_disco_reciente_y_los_nuestros(tmp_path, capsys):
+    from scraper.volcado_artistas import ids_que_interesan
+    from scraper.volcado_mb import escribir_reducido
     (tmp_path / "d.json").write_text(json.dumps([{"artista": "Con", "mbid_artistas": [A1]}, {"artista": "Los Sin Mbid"}]))
     (tmp_path / "b.json").write_text(json.dumps({"x": {"m": A2}, "y": {"m": None}}))
-    R = {"discos": str(tmp_path / "d.json"), "cache_artistas_busqueda": str(tmp_path / "b.json"), "cache_artistas": str(tmp_path / "no.json")}
-    assert ids_y_nombres({"rutas": R}) == ({A1, A2}, {"los sin mbid"})
+    escribir_reducido([_rg(1, A3), _rg(2, A1)], str(tmp_path / "mb.gz"))
+    R = {"discos": str(tmp_path / "d.json"), "cache_artistas_busqueda": str(tmp_path / "b.json"), "cache_artistas": str(tmp_path / "no.json"), "indice_volcado_mb": str(tmp_path / "mb.gz")}
+    assert ids_que_interesan({"rutas": R}) == {A1, A2, A3} and "2 artistas nuestros y 1 más" in capsys.readouterr().out
+    assert ids_que_interesan({"rutas": {**R, "indice_volcado_mb": str(tmp_path / "no.gz")}}) == {A1, A2} and "!! Sin el índice de discos" in capsys.readouterr().out

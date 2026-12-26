@@ -19,6 +19,17 @@ def test_mismo_mbid_con_artista_escrito_distinto():
     assert n == 1 and len(r) == 1 and len(r[0]["fuentes"]) == 3 and r[0]["unidos"] == ["a"]
 
 
+def test_al_unir_dos_fichas_del_mismo_disco_se_suman_sus_etiquetas_de_genero():
+    """26-dic: BODEGA «Rot in Helvetica» estaba también como «NODEGA»; mandaba la que solo decía «Rock» y el disco se quedaba sin género."""
+    et = lambda *n: [{"etiqueta": e, "origen": o} for e, o in n]
+    a = {"id": "a", "artista": "NODEGA", "titulo": "Rot in Helvetica", "fecha": "2025-07-18", "mbid": "m1", "fuentes": [{"id": "x"}], "enlaces": {"deezer": "https://www.deezer.com/album/9"},
+         "etiquetas_extra": et(("Rock", "deezer"))}
+    b = {"id": "b", "artista": "BODEGA", "titulo": "Rot in Helvetica", "fecha": "2025-07-18", "fuentes": [{"id": "radar_deezer", "url": "https://www.deezer.com/album/9"}],
+         "etiquetas_extra": et(("post-punk", "wikidata"), ("Rock", "deezer"))}
+    (d,), n = unir_duplicados([a, b])
+    assert n == 1 and [e["etiqueta"] for e in d["etiquetas_extra"]] == ["Rock", "post-punk"]
+
+
 def test_erratas_y_espacios_mismo_artista_y_fechas_cercanas():
     r, n = unir_duplicados([disco("a", "Ricky Warwick", "Fire & Vengeance"), disco("b", "Ricky Warwick", "Fire & Vengence"),
                             disco("c", "Iron Savior", "Deathbringer", "2026-11-13"), disco("d", "Iron Savior", "Death Bringer", "2026-11-06")])
@@ -207,6 +218,9 @@ def test_dos_fichas_de_musicbrainz_del_mismo_disco():
     assert quedan(("Kai Hansen", "Born With a Hammer", "2026-09-18"), ("Hansen", "Born with a Hammer", "2026-09-18")) == 1
     assert quedan(("Jizzy Pearl's Love/Hate", "Punk Rock Fiesta!", "2025-03-01"), ("Love/Hate", "Punk Rock Fiesta!", "2025-05-02")) == 1
     assert quedan(("Kai Hansen", "Hammer", "2026-09-18"), ("Hansen", "Hammer", "2026-11-18")) == 2
+    trio = "Shye Ben Tzur, Jonny Greenwood{} and The Rajasthan Express"          # título corto: solo con el mismo nombre y el mismo día
+    assert quedan((trio.format(","), "Ranjha", "2026-05-08"), (trio.format(""), "Ranjha", "2026-05-08")) == 1
+    assert quedan((trio.format(","), "Ranjha", "2026-05-08"), (trio.format(""), "Ranjha", "2026-05-09")) == 2
     assert quedan(("Kai Hansen", "Born With a Hammer", "2026-09-18"), ("Beck Hansen", "Born With a Hammer", "2026-09-18")) == 2
     assert quedan(("Kai Hansen", "Born With a Hammer", "2026-09-18"), ("Hansen", "Born With a Song", "2026-09-18")) == 2
 

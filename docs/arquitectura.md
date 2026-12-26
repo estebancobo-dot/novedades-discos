@@ -23,8 +23,6 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | criticas | tabla de críticas de Wikipedia | 17 | 15 |
 | busqueda_inversa | busca cada disco en esos titulares | — | 43 |
 | clasificar | subgéneros | 25 | 47 |
-| mapear | etiquetas nuevas con Wikidata | 393 | 1 |
-| clasificar_2 | repite con las etiquetas nuevas | 28 | 1 |
 | artistas | origen, discografía, fama, parecidos, biografía | 2.283 | 247 |
 | sellos | ficha de cada sello (país, años, dueño, logotipo) | — | 3 |
 | informe | `docs/informe.md` | 4 | 5 |
@@ -102,7 +100,7 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 1. `recoger` lee las fuentes. En modo incremental relee 3 semanas (`dias_relectura_incremental: 21`), o desde la última lectura buena de cada fuente (`leida_bien`) si es más vieja; en la completa, toda la ventana. Une repetidos, busca el disco en MusicBrainz y Bandcamp y aplica las reglas. Lo apartado queda en `data/descartados.json` con su motivo.
 2. `enriquecer` añade enlace, portada, canciones y etiquetas de otros servicios.
 3. `criticas` y `busqueda_inversa` buscan notas y reseñas.
-4. `clasificar`, `mapear` y otra vez `clasificar` ponen familia y subgénero.
+4. `clasificar` pone familia y subgénero.
 5. `artistas`, `portadas`, `web`, `referencias` y `validar` completan y comprueban.
 
 **Discos que ya estaban:** se conservan y se les suma lo nuevo sin pisar lo que se sabía (`scraper/fusion.py`: una fecha solo cambia por otra más segura), también en la carga completa (`--fusionar`). Lo consultado caduca y se vuelve a pedir según los plazos de arriba. Una incremental sin candidatos guardados falla con un aviso.

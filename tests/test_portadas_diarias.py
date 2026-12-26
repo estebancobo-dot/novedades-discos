@@ -18,7 +18,7 @@ def test_se_publica_si_hay_copias_nuevas_y_la_carga_no_esta_reescribiendo_la_web
     assert decidir(LISTA, nuevas, A_MEDIAS)[0] and decidir({}, nuevas, A_MEDIAS)[0]                      # una carga recogiendo no estorba
     assert decidir(LISTA, {"2025": {"a": 800}, "2026": {}}, {"terminada": True}) == (False, "0 portadas copiadas que la web aún no enseña")
     for estado, si in (("en_curso", False), ("hecha", False), ("fallida", True)):
-        assert decidir(LISTA, nuevas, {"fases": {"clasificar_2": {"estado": estado}}})[0] is si
+        assert decidir(LISTA, nuevas, {"fases": {"artistas": {"estado": estado}}})[0] is si
 
 
 def test_el_proceso_lanza_solo_portadas_y_web_en_su_cola():

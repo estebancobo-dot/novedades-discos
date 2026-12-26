@@ -12,7 +12,6 @@ import copy
 import json
 import os
 import sys
-from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -36,23 +35,22 @@ def _tax(fx: dict):
     return tax
 
 
-def salidas(fx: dict, tax, mapeo: dict) -> tuple[dict, set]:
-    """Por disco: la decisión completa (las tres capas); y las etiquetas que quedan sin reconocer."""
-    desc, ej = Counter(), {}
+def salidas(fx: dict, tax, mapeo: dict) -> dict:
+    """Por disco: la decisión completa (las tres capas)."""
     out = {}
     for d in copy.deepcopy(fx["discos"]):
-        r = C.clasificar_disco(d, tax, mapeo, desc, ej)
+        r = C.clasificar_disco(d, tax, mapeo)
         familias, motivo = C.aplicar(d, r, fx["fuentes"], tax, "si_no_hay_subgeneros_claros", 2)
         out[d["id"]] = {"subgeneros": r["subgeneros"], "familias": sorted(familias), "familias_genericas": r["familias_genericas"],
                         "familias_suman": r["familias_suman"], "puntos": dict(sorted(r["puntos"].items())),
                         "motivo_sin_subgenero": r["motivo_sin_subgenero"], "motivo": motivo,
                         "evidencia": r["evidencia"]}
-    return out, set(desc)
+    return out
 
 
 def test_capas_dan_la_misma_salida_congelada():
     fx = _cargar()
-    obtenido, _ = salidas(fx, _tax(fx), copy.deepcopy(fx["mapeo"]))
+    obtenido = salidas(fx, _tax(fx), copy.deepcopy(fx["mapeo"]))
     esperado = fx["esperado"]
     assert set(obtenido) == set(esperado)
     malos = [k for k in esperado if json.loads(json.dumps(obtenido[k])) != esperado[k]]
@@ -64,15 +62,16 @@ def test_capas_existen_y_clasificar_disco_las_compone():
     fx = _cargar()
     tax = _tax(fx)
     d = copy.deepcopy(fx["discos"][0])
-    a = C.clasificar_disco(copy.deepcopy(d), tax, fx["mapeo"], Counter(), {})
-    b = C.decidir(d, tax, C.interpretar(copy.deepcopy(d), tax, fx["mapeo"], Counter(), {}))
+    a = C.clasificar_disco(copy.deepcopy(d), tax, fx["mapeo"])
+    b = C.decidir(d, tax, C.interpretar(copy.deepcopy(d), tax, fx["mapeo"]))
     assert a == b
 
 
 def test_la_regla_sin_palabra_de_genero_no_necesita_filas_en_el_mapeo():
     fx = _cargar()
-    sin = {k: v for k, v in fx["mapeo"].items() if v["origen"] != "regla"}
-    assert len(sin) < len(fx["mapeo"]) and salidas(fx, _tax(fx), sin)[0] == salidas(fx, _tax(fx), copy.deepcopy(fx["mapeo"]))[0]
+    m = fx["mapeo"]
+    con = {**m, **{normalizar(e): {"etiqueta": e, "subgenero": "ninguno", "origen": "regla"} for e in ("Album Reviews", "2.5", "Golgothan")}}
+    assert salidas(fx, _tax(fx), con) == salidas(fx, _tax(fx), copy.deepcopy(m))
     assert _tax(fx).ruido_por_regla("faceless burial") and not _tax(fx).ruido_por_regla("death metal")
 
 

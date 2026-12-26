@@ -45,7 +45,7 @@ def test_candidatos_solo_reescribe_los_meses_que_cambian_y_conserva_el_orden(tmp
 def test_json_cambiado_por_fuera_manda_y_borrado_vacia(tmp_path):
     cfg = _cfg(tmp_path)
     datos_io.escribir(cfg, "disco", [{"id": "a"}, {"id": "b"}])
-    (tmp_path / "discos.json").write_text(json.dumps([{"id": "z"}]), encoding="utf-8")   # p. ej. mapear
+    (tmp_path / "discos.json").write_text(json.dumps([{"id": "z"}]), encoding="utf-8")   # lo cambia otro programa
     assert datos_io.leer(cfg, "disco") == [{"id": "z"}]
     os.remove(tmp_path / "discos.json")
     assert not datos_io.existe(cfg, "disco")

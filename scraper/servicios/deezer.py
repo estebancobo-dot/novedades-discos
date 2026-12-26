@@ -204,25 +204,27 @@ class Deezer(Servicio):
         """El número de la ficha que se le dio a este disco y era de otro."""
         return (self.cache.get(self._clave(artista, titulo)) or {}).get("fuera")
 
-    def deezer_exacto(self, enlace: str | None, artista: str, titulo: str) -> dict:
+    def deezer_exacto(self, enlace: str | None, artista: str, titulo: str, pistas: int | None = None) -> dict:
         """N9.103-2.9: el disco del enlace que da MusicBrainz, sin buscar por texto (que confundía «Odyssey of Noise Vol. IV» y «Vol. V»). Si lo
-        encontrado antes por nombre ya es ese mismo disco, no se pide nada. {} = sin enlace o Deezer ya no lo tiene: se busca por nombre."""
+        encontrado antes por nombre ya es ese mismo disco, no se pide nada. {} = sin enlace o Deezer ya no lo tiene: se busca por nombre.
+        El enlace que puso nuestra propia búsqueda no es exacto: si su ficha está por mirar, se lee, y con otro número en el título no vale («Fiend I» llevaba la de «Fiend II»)."""
         m = re.search(r"deezer\.com/(?:[a-z-]+/)?album/(\d+)", enlace or "")
         if not m:
             return {}
-        k = f"dzi:{m.group(1)}"
-        for previo in (self.cache.get(k), self.cache.get(self._clave(artista, titulo))):
-            if previo and m.group(1) in (str(previo.get("id")), previo.get("pedido")):
-                return previo
-        if self.cache.get(k):                       # «no está» de otra carga
-            if not self._toca_reintentar_deezer(self.cache[k], None, int((self.cfg.get("deezer") or {}).get("reintentar_dias", 7))):
+        k, por_nombre = f"dzi:{m.group(1)}", self.cache.get(self._clave(artista, titulo)) or {}
+        nuestro = str(por_nombre.get("id")) == m.group(1)
+        if nuestro and not self._por_mirar(por_nombre, titulo, pistas):
+            return por_nombre
+        previo = self.cache.get(k) or {}
+        if m.group(1) not in (str(previo.get("id")), previo.get("pedido")) or nuestro and "titulo" not in previo:
+            if previo.get("_no") and not self._toca_reintentar_deezer(previo, None, int((self.cfg.get("deezer") or {}).get("reintentar_dias", 7))):
+                return {}                               # «no está» de otra carga
+            d = self._json("deezer", f"https://api.deezer.com/album/{m.group(1)}")
+            if d is None:
                 return {}
-        d = self._json("deezer", f"https://api.deezer.com/album/{m.group(1)}")
-        if d is None:
-            return {}
-        # Deezer junta discos repetidos y contesta con otro número: si no se apunta el pedido, se vuelve a preguntar en cada carga (474 discos)
-        self.cache[k] = {**self._ficha_deezer(d), "pedido": m.group(1)} if d.get("id") else {"_no": dt.date.today().isoformat()}
-        return self.cache[k] if d.get("id") else {}
+            # Deezer junta discos repetidos y contesta con otro número: si no se apunta el pedido, se vuelve a preguntar en cada carga (474 discos)
+            previo = self.cache[k] = {**self._ficha_deezer(d), "pedido": m.group(1)} if d.get("id") else {"_no": dt.date.today().isoformat()}
+        return {} if previo.get("_no") or nuestro and not mismos_numeros(previo.get("titulo"), titulo) else previo
 
     @staticmethod
     def _ficha_deezer(a: dict) -> dict:

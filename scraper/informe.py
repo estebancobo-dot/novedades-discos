@@ -292,14 +292,9 @@ def main():
 
     # ------------------------------------------------ etiquetas y propuestas
     w("## Etiquetas sin encajar y subgéneros propuestos\n")
-    pend = [r for r in mapeo if r["subgenero"] == "pendiente"]
-    w(f"- Etiquetas en `data/mapeo_etiquetas.csv`: {len(mapeo)} · resueltas por el LLM: "
-      f"{sum(1 for r in mapeo if r.get('origen') == 'llm')} · **pendientes: {len(pend)}**.")
-    if pend:
-        w("- Las pendientes no tienen todavía respuesta del LLM (la Action semanal no tiene clave de API); "
-          "se resuelven una sola vez en una sesión de Claude Code. Las más frecuentes:")
-        for r in sorted(pend, key=lambda r: -int(r.get("veces") or 0))[:15]:
-            w(f"  - «{r['etiqueta']}» ({r.get('veces') or 0} veces; p. ej. {r.get('ejemplo')})")
+    n = Counter(r.get("origen") for r in mapeo)
+    w(f"- Etiquetas en `data/mapeo_etiquetas.csv`: {len(mapeo)} · contestadas por Claude: {n['llm']} · con el árbol de géneros de MusicBrainz: {n['musicbrainz'] + n['palabras']} · "
+      f"por Wikidata (hasta el 26-dic-2026): {n['wikidata']}.")
     props = [r for r in mapeo if (r.get("nota") or "").lower().startswith("propuesta")]
     if props:
         w("\n**Subgéneros nuevos propuestos** (no se han creado; decide tú si se añaden a la taxonomía):\n")

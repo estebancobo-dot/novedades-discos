@@ -12,7 +12,6 @@ import json
 import os
 import re
 import threading
-from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from . import cache_almacen, datos_io
@@ -20,6 +19,7 @@ from .artistas_nombres import aplicar_resueltos, nombres_resueltos
 from .bandcamp import Bandcamp
 from .clasificar import Taxonomia, cargar_mapeo, clasificar_disco
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
+from .fusion import fusionar_etiquetas_extra
 from .http import Navegador, guardar_json
 from .musicbrainz import artistas_conocidos
 from .portada_buscada import portada_de_bandcamp, portada_de_resena
@@ -27,20 +27,6 @@ from .punto_control import registrar, volcar_unidades
 from .resenas import fusionar_resenas, leer_agregador
 from .servicios import Extras, aplicar_intervalo_con_clave, completar_con_deezer, poner_deezer, quitar_deezer
 from .util import normalizar
-
-
-def fusionar_etiquetas_extra(previas: list[dict] | None, nuevas: list[dict]) -> list[dict]:
-    """N9.103-2.3: las etiquetas extra se ACUMULAN (no se rehacen de cero): lo ya guardado se conserva y se añade lo nuevo, sin repetir
-    (misma etiqueta normalizada y mismo origen). Idempotente: aplicarla dos veces da lo mismo. Así un disco no pierde las de
-    TheAudioDB cuando esa pasada llega a su tope de consultas."""
-    salida, vistas = [], set()
-    for e in list(previas or []) + list(nuevas or []):
-        clave = (normalizar(e.get("etiqueta")), e.get("origen"))
-        if clave in vistas:
-            continue
-        vistas.add(clave)
-        salida.append(e)
-    return salida
 
 
 def procesar_seguro(procesar, errores: list):
@@ -98,7 +84,7 @@ class Enriquecedor:
         return 1, int(bool(extra and self._clasificar(d)))
 
     def _clasificar(self, d: dict) -> list[str]:
-        return clasificar_disco(d, self.tax, self.mapeo, Counter(), {})["subgeneros"]
+        return clasificar_disco(d, self.tax, self.mapeo)["subgeneros"]
 
     def tiene_genero(self, d: dict) -> bool:
         return bool(self._clasificar(d))
@@ -114,7 +100,7 @@ class Enriquecedor:
 
     def poner_de_deezer(self, d: dict) -> None:
         ex = self.ex
-        dz = ex.deezer_exacto((d.get("enlaces") or {}).get("deezer"), d["artista"], d["titulo"]) or ex.deezer(d["artista"], d["titulo"], d.get("fecha"), not d.get("portada"), d.get("pistas"))
+        dz = ex.deezer_exacto((d.get("enlaces") or {}).get("deezer"), d["artista"], d["titulo"], d.get("pistas")) or ex.deezer(d["artista"], d["titulo"], d.get("fecha"), not d.get("portada"), d.get("pistas"))
         if not dz:
             if (fuera := ex.deezer_fuera(d["artista"], d["titulo"])) and (d.get("deezer") or {}).get("id") == fuera:
                 quitar_deezer(d)

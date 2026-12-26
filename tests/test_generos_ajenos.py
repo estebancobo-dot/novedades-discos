@@ -1,5 +1,4 @@
 """11-dic (N0.26): los discos de géneros ajenos (K-pop, hip hop, EDM…) no entran por una sola etiqueta que cae en nuestros subgéneros."""
-import collections
 
 import yaml
 
@@ -11,7 +10,7 @@ MAPEO = cargar_mapeo("data/mapeo_etiquetas.csv")
 
 def _clas(tags, **extra):
     d = {"artista": "A", "titulo": "T", "etiquetas_originales": [], "etiquetas_musicbrainz_bandcamp": tags, **extra}
-    return clasificar_disco(d, TAX, MAPEO, collections.Counter(), {})
+    return clasificar_disco(d, TAX, MAPEO)
 
 
 def test_kpop_con_electropop_no_es_synth_pop():

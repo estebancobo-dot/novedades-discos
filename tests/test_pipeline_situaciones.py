@@ -203,10 +203,10 @@ def test_un_estado_ilegible_se_dice_y_se_aparta(carga, capsys, roto):
 
 
 def test_una_fase_nueva_a_mitad_obliga_a_repetir_las_de_detras(carga):
-    e = {"modo": "incremental", "inicio": hace(hours=2), "terminada": False, "fases": {n: {"estado": "hecha"} for n in FASES if n not in ("mapear", "auditoria")}}
+    e = {"modo": "incremental", "inicio": hace(hours=2), "terminada": False, "fases": {n: {"estado": "hecha"} for n in FASES if n not in ("sellos", "auditoria")}}
     carga.poner(e)
-    assert [n for n, _ in carga("--incremental")[1]] == FASES[FASES.index("mapear"):]
-    assert [n for n, _ in carga("--fases=mapear,auditoria")[1]] == ["mapear", "auditoria"]                 # las que no se piden, no
+    assert [n for n, _ in carga("--incremental")[1]] == FASES[FASES.index("sellos"):]
+    assert [n for n, _ in carga("--fases=sellos,auditoria")[1]] == ["sellos", "auditoria"]                 # las que no se piden, no
 
 
 def test_solo_se_avisa_de_lenta_si_pasa_de_lo_que_ha_tardado_ultimamente():

@@ -67,6 +67,8 @@ function INSTRUMENTO() {
   try { new PerformanceObserver(l => { for (const e of l.getEntries()) { F.loaf.push(Math.round(e.duration)); F.loafMax = Math.max(F.loafMax, e.duration); } }).observe({ type: 'long-animation-frame', buffered: true }); } catch (e) {}
   try { new PerformanceObserver(l => { for (const e of l.getEntries()) if (e.interactionId) F.evMax = Math.max(F.evMax, e.duration); }).observe({ type: 'event', durationThreshold: 16, buffered: true }); } catch (e) {}
   // cobertura de portadas: de las tarjetas con portada que se ven, cuántas están pintadas; rotas = imagen que falló (el icono de «imagen rota»)
+  // la web, con todas las fotos a la vista ya puestas, adelanta las de más abajo (N9.635: les quita el «lazy»). Desde ese momento no retrasan nada de lo que se ve: no son de la primera pantalla
+  { const pro = HTMLImageElement.prototype, l = Object.getOwnPropertyDescriptor(pro, 'loading'); Object.defineProperty(pro, 'loading', { ...l, set(v) { F.reserva ??= Date.now(); l.set.call(this, v); } }); }
   F.cobertura = () => {
     const vh = innerHeight; let vis = 0, pint = 0, rotas = 0, n = 0, top0 = null;
     for (const c of document.querySelectorAll('#contenido .tarjeta')) {
@@ -132,7 +134,7 @@ function analizar(frames) {
       if (rq.resourceType() !== 'image') return r.abort().catch(() => {});
       if (tengo.has(rq.url())) return r.fulfill({ status: 200, contentType: 'image/png', body: PNG, headers: { 'access-control-allow-origin': '*' } }).catch(() => {});
       const u = rq.url(), ext = (u.match(/\.(webp|avif)/) || [])[1] || 'jpg', w = +((u.match(/\/(\d+)x\1/) || u.match(/front-(\d+)/) || u.match(/-(\d+)\.avif/) || [])[1]) || 250;
-      const kb = (KB[ext][w] || KB[ext][250]); cov.n++; cov.kb += kb; cov.lista.push(u.slice(-40)); pesada(kb, u); if (!URL_EXTERNA && !hostOk(u)) cov.hostsMalos.add(new URL(u).hostname);
+      const kb = (KB[ext][w] || KB[ext][250]); cov.n++; cov.kb += kb; cov.lista.push({ t: Date.now(), kb }); pesada(kb, u); if (!URL_EXTERNA && !hostOk(u)) cov.hostsMalos.add(new URL(u).hostname);
       const ahora = Date.now(), fin = Math.max(ahora + RTT, pipe.libre) + kb * 1024 / BW * 1000; pipe.libre = fin;
       await new Promise(x => setTimeout(x, fin - ahora));
       await r.fulfill({ status: 200, contentType: 'image/png', body: PNG, headers: { 'access-control-allow-origin': '*' } }).then(() => tengo.add(u)).catch(() => {});
@@ -157,7 +159,8 @@ function analizar(frames) {
       await p.goto(BASE, { waitUntil: 'commit' }); await listo(p); const ms = Date.now() - t0;
       // N9.102-4.1: KB que han bajado hasta ver las primeras tarjetas (documento + recursos de la web; las portadas simuladas, por su peso medido según ancho y formato)
       const redKb = await p.evaluate(() => { let b = performance.getEntriesByType('navigation')[0]?.transferSize || 0; for (const e of performance.getEntriesByType('resource')) if (e.initiatorType !== 'img') b += e.transferSize || 0; return Math.round(b / 1024); });
-      const primera = { red_kb: redKb, portadas_kb: cov.kb, total_kb: redKb + cov.kb, fotos: cov.n };      // (las que se piden después, para que estén al bajar o al cambiar de pestaña, no cuentan: N9.635)
+      const reserva = await p.evaluate(() => __f.reserva ?? Infinity), suyas = REAL ? null : cov.lista.filter(x => x.t < reserva), kbSuyas = suyas ? suyas.reduce((a, x) => a + x.kb, 0) : cov.kb;
+      const primera = { red_kb: redKb, portadas_kb: kbSuyas, total_kb: redKb + kbSuyas, fotos: suyas ? suyas.length : cov.n, adelantadas: suyas ? cov.n - suyas.length : 0 };      // (las que se piden después, para que estén al bajar o al cambiar de pestaña, no cuentan: N9.635)
       await p.waitForTimeout(900);
       const r = await recoger(p); corridas.carga_fria.push({ ...r, listo_ms: ms, portadas: cov.n, portadas_kb: cov.kb, primera, hostsMalos: [...cov.hostsMalos], imgMaxKb: cov.imgMaxKb, imgMax: cov.imgMax });
       cov.n = 0; cov.kb = 0; const t1 = Date.now();
@@ -239,7 +242,7 @@ function analizar(frames) {
   E.scroll_rapido = { pintadas_250ms_pct: N(sc, 'pintadas_250ms_pct'), pintadas_1s_pct: N(sc, 'pintadas_1s_pct'), pintadas_3s_pct: N(sc, 'pintadas_3s_pct'), visibles: M(sc, 'visibles'),
     portadas_pedidas: M(sc, 'portadas'), portadas_kb: M(sc, 'portadas_kb'), loaf_ms: M(sc, 'loaf_ms') };
   E.scroll_normal = { sin_pintar_pct: X(corridas.scroll_normal, 'sin_pintar_pct'), espera_max_ms: X(corridas.scroll_normal, 'espera_max_ms'), en_blanco: X(corridas.scroll_normal, 'en_blanco') };
-  E.primera_pantalla = { kb: M(cf.map(x => x.primera), 'total_kb'), red_kb: M(cf.map(x => x.primera), 'red_kb'), portadas_kb: M(cf.map(x => x.primera), 'portadas_kb'), fotos: M(cf.map(x => x.primera), 'fotos') };
+  E.primera_pantalla = { kb: M(cf.map(x => x.primera), 'total_kb'), red_kb: M(cf.map(x => x.primera), 'red_kb'), portadas_kb: M(cf.map(x => x.primera), 'portadas_kb'), fotos: M(cf.map(x => x.primera), 'fotos'), adelantadas: M(cf.map(x => x.primera), 'adelantadas') };
   E.dom = { nodos_documento_inicial: M(corridas.nodos, 'ini'), nodos_documento_tras_3_scrolls: X(corridas.nodos, 'doc'), nodos_contenido_tras_3_scrolls: X(corridas.nodos, 'contenido'), tarjetas_tras_3_scrolls: X(corridas.nodos, 'tarjetas') };
   const malos = [...new Set([...cf, ...corridas.nodos].flatMap(x => x.hostsMalos))];
   const pes = [...cf, ...corridas.nodos].sort((a, b) => b.imgMaxKb - a.imgMaxKb)[0];

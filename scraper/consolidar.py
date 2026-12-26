@@ -19,7 +19,7 @@ from collections import Counter, defaultdict
 from rapidfuzz.distance import Levenshtein
 
 from .config import cargar_yaml, ruta
-from .fusion import de_relleno, sin_repetir
+from .fusion import de_relleno, fusionar_etiquetas_extra, sin_repetir
 from .resenas import completar_resenas
 from .util import CIFRAS, canon, clave_nombre, de_una_lista, fraccion_no_latina, normalizar, similitud, sin_acentos
 
@@ -65,6 +65,8 @@ def fusionar(base: dict, otro: dict) -> dict:
     for k in LISTAS:
         res[k] = _unir_lista(base.get(k) or [], otro.get(k) or [])
     res["enlaces"] = {**(otro.get("enlaces") or {}), **(base.get("enlaces") or {})}
+    if base.get("etiquetas_extra") and otro.get("etiquetas_extra"):        # 26-dic: 36 discos perdían las de una de sus dos fichas (BODEGA «Rot in Helvetica» se quedaba sin género)
+        res["etiquetas_extra"] = fusionar_etiquetas_extra(base["etiquetas_extra"], otro["etiquetas_extra"])
     for k, v in otro.items():
         if res.get(k) in (None, "", [], {}) and v not in (None, "", [], {}):
             res[k] = v
@@ -208,8 +210,11 @@ def _con_el_titulo_simple(res: dict, a: dict, b: dict) -> dict:
 
 def _dos_fichas_del_mismo(a: dict, b: dict, entre: int | None, equivalentes: dict | None = None) -> bool:
     """N9.574: MusicBrainz tiene a veces dos fichas del mismo disco, una por cada forma del nombre («Kai Hansen» y «Hansen – Born With a Hammer»). Lo son con el
-    título idéntico, un nombre entero dentro del otro, de 3 palabras o más, y con tres meses de diferencia como mucho («Love/Hate – Punk Rock Fiesta!»)."""
+    título idéntico, un nombre entero dentro del otro, de 3 palabras o más, y con tres meses de diferencia como mucho («Love/Hate – Punk Rock Fiesta!»).
+    O con el mismo nombre, el mismo título y el mismo día, aunque el título sea corto («Shye Ben Tzur, Jonny Greenwood[,] and The Rajasthan Express – Ranjha»)."""
     ta, tb = (canon(x.get("titulo"), equivalentes) for x in (a, b))
+    if ta and ta == tb and entre == 0 and clave_nombre(a.get("artista")) == clave_nombre(b.get("artista")):
+        return True
     corto, largo = sorted((normalizar(a.get("artista")), normalizar(b.get("artista"))), key=len)
     return ta == tb and len(ta.split()) >= 3 and entre is not None and entre <= 90 and len(corto) >= 5 and f" {corto} " in f" {largo} "
 
