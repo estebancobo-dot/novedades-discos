@@ -453,6 +453,12 @@
     }
    },
    "peticiones": 82
+  },
+  "recoger": {
+   "estado": "en_curso",
+   "inicio": "2026-12-26T11:51:12+00:00",
+   "segundos": 0,
+   "estimado_seg": 1637
   }
  },
  "ejecucion": {
