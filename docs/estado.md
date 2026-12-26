@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-26 20:58 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T19:30:11+00:00.
+Escrito solo el 2026-12-26 20:58 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T20:58:57+00:00.
 
 ## Cuánto está hecho
 
@@ -37,12 +37,12 @@ Escrito solo el 2026-12-26 20:58 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R13: Clasificación correcta — **sin tarea que lo arregle**
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 40 validaciones seguidas en rojo)
-- 🔴 R39: Rendimiento móvil ≥ 90 — **sin tarea que lo arregle** (lleva 3 validaciones seguidas en rojo)
-- 🔴 U10: Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente — **sin tarea que lo arregle** (lleva 3 validaciones seguidas en rojo)
-- 🔴 N3: Velocidad medida de los listados y de la navegación entre ellos; portadas que faltan copiadas a la propia web (Q085) — **sin tarea que lo arregle** (lleva 3 validaciones seguidas en rojo)
-- 🔴 R49: Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz), ni pares de títulos casi iguales sin unir, ni datos que se contradicen — **sin tarea que lo arregle** (lleva 3 validaciones seguidas en rojo)
+- 🔴 R13: Clasificación correcta — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 41 validaciones seguidas en rojo)
+- 🔴 R39: Rendimiento móvil ≥ 90 — **sin tarea que lo arregle** (lleva 4 validaciones seguidas en rojo)
+- 🔴 U10: Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente — **sin tarea que lo arregle** (lleva 4 validaciones seguidas en rojo)
+- 🔴 N3: Velocidad medida de los listados y de la navegación entre ellos; portadas que faltan copiadas a la propia web (Q085) — **sin tarea que lo arregle** (lleva 4 validaciones seguidas en rojo)
+- 🔴 R49: Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz), ni pares de títulos casi iguales sin unir, ni datos que se contradicen — **sin tarea que lo arregle** (lleva 4 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 

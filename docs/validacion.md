@@ -30,25 +30,25 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), U10 (fallo)
 
 ## Cambios bruscos frente a la ejecución anterior
 
-- familia «blues»: 1392 → 892
+- familia «blues»: 1392 → 895
 - fuente «glide»: 87 → 42
 - fuente «roar»: 64 → 0
 - motivo «EP»: 337 → 444
 - motivo «fuera de la ventana»: 79 → 44
-- motivo «no es un disco»: 119 → 225
+- motivo «no es un disco»: 119 → 331
 - fuente «roar» ha dejado de dar discos (64 → 0)
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **acuerdo_wikipedia**: % de 479 discos en que acierta algún género de Wikipedia. Por géneros grandes, de 714: justo los mismos, 54 %; de los 532 nuestros, en otro 13.3 %, alguno de más 21 %, alguno de menos 17 %; de los 182 que no son de ninguno, le ponemos uno al 29 % — 63.9
+- 🔴 **acuerdo_wikipedia**: % de 477 discos en que acierta algún género de Wikipedia. Por géneros grandes, de 709: justo los mismos, 54 %; de los 532 nuestros, en otro 13.3 %, alguno de más 22 %, alguno de menos 16 %; de los 177 que no son de ninguno, le ponemos uno al 29 % — 64.4
     - Parchman Prison Prayer – Another Mississippi Sunday Morning: Wikipedia dice «Gospel, blues» y saldría contemporary-folk
-    - FKA twigs – Eusexua: Wikipedia dice «Avant-pop, techno» y saldría experimental-rock
     - Kathryn Mohr – Waiting Room: Wikipedia dice «Ambient pop» y saldría experimental-rock
     - Matt Berry – Heard Noises: Wikipedia dice «Psychedelic rock, psychedelic pop» y saldría contemporary-folk, americana
+    - Eddie Chacon – Lay Low: Wikipedia dice «Pop, R&B» y saldría indiepop
     - L.S. Dunes – Violet: Wikipedia dice «Post-hardcore» y saldría indiepop, rock
 - 🔴 **duplicados**: mismo artista y título, o mismo disco de MusicBrainz — 1
     - Shye Ben Tzur, Jonny Greenwood and The Rajasthan Express – Ranjha (2026-05-08 y 2026-05-08)
-- 🔴 **resenas_cobertura**: 9737 de 21297 discos publicados tienen reseña = 45.7 % (mínimo 30.0 %); tres o más: 11.9 %; por familia: blues 76.7 %; country 57.5 %; folk 53.9 %; hardrock 51.8 %; indiepop 39.4 %; metal 59.4 %; punkgarage 44.9 %; rock 47.4 %; synthdark 17.6 %; 8865 discos solo de radar = 41.6 % (máximo 40.0 %) — 45.7
+- 🔴 **resenas_cobertura**: 9732 de 21217 discos publicados tienen reseña = 45.9 % (mínimo 30.0 %); tres o más: 12.0 %; por familia: blues 77.3 %; country 57.6 %; folk 54.0 %; hardrock 51.9 %; indiepop 39.4 %; metal 59.4 %; punkgarage 45.0 %; rock 47.4 %; synthdark 17.8 %; 8815 discos solo de radar = 41.5 % (máximo 40.0 %) — 45.9
 - 🔴 **rendimiento_movil**: Lighthouse móvil 89 (mínimo 90) · 2026-12-26 · LCP 3.7 s · bloqueo 90 ms · 1035 elementos — 89
     - fecha: 2026-12-26
     - url: https://estebancobo-dot.github.io/novedades-discos/
@@ -73,8 +73,8 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), U10 (fallo)
     - «experimental» → experimental-rock: 11.1 % de acierto en 9 discos revisados (mínimo 70.0 %)
     - «pop rock» → pop-rock: 60.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
     - «soft rock» → aor: 30.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
-- 🟡 **generos_apoyados**: etiquetas que sostienen solas demasiados discos; 8.8 % sin subgénero — 0
-    - 8.8 % de los discos sin subgénero (tope 8 %)
+- 🟡 **generos_apoyados**: etiquetas que sostienen solas demasiados discos; 8.7 % sin subgénero — 0
+    - 8.7 % de los discos sin subgénero (tope 8 %)
 - 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-27) — scm_radar [166, 56], scm_resenas [19, 0], scm_noticias [1, 0], whiskeyriff [7, 0], americanauk [99, 24], twangville [8, 0], cst [15, 0], nodepression [20, 0]
     - scm_resenas: 19 discos, 0 únicos
     - scm_noticias: 1 discos, 0 únicos
@@ -121,8 +121,8 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), U10 (fallo)
     - mismo álbum en Bandcamp: Futurebirds – Far Out Country I | Futurebirds – Far Out Country I & II
     - mismo álbum en Bandcamp: Kybernaut 783 – Synths From Space | Kybernaut 783 – Artificial Intelligence
     - mismo álbum en Bandcamp: Nox Arcana – Winter Songs | Nox Arcana – Dark of Winter
-- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 85 % (aviso 70 %, fallo 90 %) — 84.7
-    - anio: 3.39 MB de 4.00 (85 %)
+- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 85 % (aviso 70 %, fallo 90 %) — 84.6
+    - anio: 3.38 MB de 4.00 (85 %)
     - artistas: 0.82 MB de 1.00 (82 %)
     - buscar: 2.35 MB de 3.00 (78 %)
 - 🟡 **reglas_y_cache_al_dia**: solo el 3.6 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 3.6
