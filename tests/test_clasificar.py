@@ -210,6 +210,7 @@ def _entorno(tmp_path, monkeypatch, cand):
     """La fase entera en una carpeta: dos subgéneros, una fuente y los candidatos que se le den."""
     import json
     from scraper import clasificar as C
+    C.arbol_musicbrainz()          # se lee antes de cambiar de carpeta: si no, dependía de que otra prueba lo hubiera leído
     cfg = C.cargar_config()
     R = dict(cfg["rutas"])
     for k in ("candidatos", "descartados", "discos", "estado_fuentes", "mapeo_etiquetas"):

@@ -1,9 +1,10 @@
 """Qué subgénero nuestro es una etiqueta («nordicana», «blackgaze», «Finnish Death Metal»), sin red ni IA (N9.676).
 
 `clasificar` la pregunta al leer cada disco: no hay una fase aparte ni etiquetas pendientes. En este orden:
-  1. el árbol de géneros de MusicBrainz (data/generos_musicbrainz.txt): se sube de género en género hasta el primero que conocemos;
-  2. un alias de la taxonomía al final de la etiqueta («Finnish Death Metal»);
-  3. si MusicBrainz la conoce y no lleva a ninguno nuestro, es un género de fuera; si no, no es nada.
+  1. el árbol de géneros de MusicBrainz (data/generos_musicbrainz.txt): se sube de género en género hasta el primero que conocemos, y si no
+     está con ese nombre, sin mirar los espacios («blackmetal»). Si además acaba en otro nuestro, valen los dos («post-britpop»). Si solo lleva a otros, es
+     de fuera, acabe como acabe («afro-beat» no es «beat»; «UK garage» no es garage rock);
+  2. si MusicBrainz no la conoce o no la cuelga de ninguno, un alias de la taxonomía al final de la etiqueta («Finnish Death Metal»).
 data/mapeo_etiquetas.csv guarda además lo que ya respondieron personas, Claude y Wikidata: eso manda y no se recalcula.
 Hasta el 26-dic-2026 las nuevas se consultaban en Wikidata una a una (33 min la última carga) y había que clasificar dos veces; medido con
 709 discos de Wikipedia y la muestra revisada, sale lo mismo. Nunca se crean subgéneros: solo se apunta a los que ya existen.
@@ -11,25 +12,40 @@ Hasta el 26-dic-2026 las nuevas se consultaban en Wikidata una a una (33 min la 
     python -m scraper.mapear --propuestas     → data/propuestas_subgenero.yaml: géneros que no llegan a ninguno nuestro, con sus discos"""
 from __future__ import annotations
 
+import functools
 import re
 import sys
+from collections import Counter
 
 from .ficheros import escribir
-from .clasificar import Taxonomia, arbol_musicbrainz, cargar_mapeo
+from .clasificar import Taxonomia, _de_los_que_es_un_tipo, arbol_musicbrainz, cargar_mapeo
 from .config import cargar_config, ruta
 from .util import normalizar
 
 
-def por_palabras(etiqueta: str, tax: Taxonomia) -> str | None:
-    """Subgénero cuando la etiqueta termina en un alias de la taxonomía: en inglés el género va al final («Finnish Death Metal» → death-metal; «female fronted
-    punk» → punk; «punk funk» no es punk). Gana el alias más largo; si es de varios o es amplio («noise»), no responde. Con más de seis palabras es un título."""
+def alias_final(etiqueta: str, tax: Taxonomia) -> str | None:
+    """El alias de la taxonomía en que termina la etiqueta: en inglés el género va al final («Finnish Death Metal» → death metal; «female fronted punk» → punk;
+    «punk funk» no es punk). Gana el más largo; si es de varios o es amplio («noise»), no responde. Con más de seis palabras es un título."""
     tk = normalizar(etiqueta).replace("#", " ").split()
     for a in (" ".join(tk[i:]) for i in range(len(tk) if len(tk) <= 6 else 0)):
         if a in tax.genericas or a in tax.amplios:
             return None
         if a in tax.alias:
-            return next(iter(tax.alias[a])) if len(tax.alias[a]) == 1 else None
+            return a if len(tax.alias[a]) == 1 else None
     return None
+
+
+def por_palabras(etiqueta: str, tax: Taxonomia) -> str | None:
+    """Subgénero cuando la etiqueta termina en un alias de la taxonomía."""
+    a = alias_final(etiqueta, tax)
+    return next(iter(tax.alias[a])) if a else None
+
+
+@functools.lru_cache(maxsize=1)
+def _sin_espacios() -> dict[str, str]:
+    """{«blackmetal»: «black metal»}: los nombres de MusicBrainz escritos juntos, si solo son de uno."""
+    veces = Counter(g.replace(" ", "") for g in arbol_musicbrainz())
+    return {g.replace(" ", ""): g for g in arbol_musicbrainz() if veces[g.replace(" ", "")] == 1}
 
 
 def por_musicbrainz(etiqueta: str, tax: Taxonomia) -> tuple[set[str], str, list[str]] | None:
@@ -54,14 +70,19 @@ def por_musicbrainz(etiqueta: str, tax: Taxonomia) -> tuple[set[str], str, list[
 
 def resolver(etiqueta: str, tax: Taxonomia) -> dict:
     """La fila del mapeo de una etiqueta que nadie ha contestado antes."""
-    mb = por_musicbrainz(etiqueta, tax)
+    final, mb, etiqueta_mb = alias_final(etiqueta, tax), por_musicbrainz(etiqueta, tax), etiqueta
+    if mb is None and (junta := _sin_espacios().get(normalizar(etiqueta).replace(" ", ""))):
+        etiqueta_mb, mb = junta, por_musicbrainz(junta, tax)
     if mb and (mb[0] or mb[1]):
         subs, fam, camino = mb
+        if subs and final:
+            subs = subs | tax.alias[final]
         return {"etiqueta": etiqueta, "subgenero": "|".join(sorted(subs)) or "ninguno", "origen": "musicbrainz", "tipo": "subgenero" if subs else "generica", "familia": fam,
                 "nota": "MusicBrainz: " + " → ".join(camino)}
-    sub = por_palabras(etiqueta, tax)
-    if sub:
-        return {"etiqueta": etiqueta, "subgenero": sub, "origen": "palabras", "tipo": "subgenero", "familia": "", "nota": "termina en un alias de la taxonomía"}
+    # MusicBrainz no la coloca bajo ninguno («proto-punk»): decide el nombre. Y las de R&B («New Orleans R&B») cuentan como «R&B»: dan su subgénero, que solo vale si el disco dice más de blues
+    padres = _de_los_que_es_un_tipo(normalizar(etiqueta_mb)) if mb else frozenset()
+    if final and (not padres or any(x in tax.alias for x in {final, *padres} & tax.ajenos)):
+        return {"etiqueta": etiqueta, "subgenero": next(iter(tax.alias[final])), "origen": "palabras", "tipo": "subgenero", "familia": "", "nota": "termina en un alias de la taxonomía"}
     return {"etiqueta": etiqueta, "subgenero": "ninguno", "origen": "musicbrainz", "tipo": "ajeno" if mb else "ninguno", "familia": "",
             "nota": f"género fuera de la taxonomía (MusicBrainz: {' → '.join(mb[2])})" if mb else "no es un género de MusicBrainz ni termina en uno nuestro"}
 
