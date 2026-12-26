@@ -628,7 +628,7 @@ validacion:
   fuentes_ok_min_pct: 90
   coherencia_fuentes_min_pct: 90
   criticas_de_wikipedia: {max_dias: 14, con_criticas_min_pct: 40}      # N9.673: 26-dic, 3 días y 64 %
-  wikipedia_acierta_min_pct: 60         # N9.676: 26-dic, 64 %. Era 65 con una cuenta que daba 72 % a los mismos discos que ahora dan 66,5 % (no quitaba todo lo copiado de Wikipedia)
+  wikipedia_acierta_min_pct: 65         # N9.676: 26-dic. Con la regla de los géneros grandes da 64,2 % (antes, 66,5 %): sale en rojo a propósito, no se baja el límite
   wikipedia_otra_familia_max_pct: 15
   wikipedia_de_mas_max_pct: 35
   wikipedia_inventado_max_pct: 40       # de los discos que no son de ninguno de nuestros géneros, a cuántos les ponemos uno: 44 % sin la regla de los géneros de fuera, 28 % con ella
