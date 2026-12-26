@@ -1831,6 +1831,12 @@
    },
    "peticiones": 9,
    "cache_nuevos": 1
+  },
+  "validar": {
+   "estado": "en_curso",
+   "inicio": "2026-12-26T10:31:57+00:00",
+   "segundos": 0,
+   "estimado_seg": 33
   }
  },
  "ejecucion": {
