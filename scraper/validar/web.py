@@ -133,12 +133,14 @@ def resumir_lighthouse(origen: str) -> dict:
     """Lo que interesa del informe completo de Lighthouse (que no se guarda: pesa mucho)."""
     with open(origen, encoding="utf-8") as f:
         r = json.load(f)
-    a = r["audits"]
+    pedidos = {"lcp": ("largest-contentful-paint", "displayValue"), "tbt": ("total-blocking-time", "displayValue"), "cls": ("cumulative-layout-shift", "displayValue"),
+               "fcp": ("first-contentful-paint", "displayValue"), "elementos": ("dom-size-insight", "numericValue"), "peso": ("total-byte-weight", "displayValue")}
+    faltan = [m for m, _ in pedidos.values() if m not in r["audits"]]
+    if faltan:      # 26-dic: Lighthouse 13 cambió el nombre de «dom-size» y por ese dato dos cargas acabaron sin subir la validación ni publicar la web
+        print(f"::warning title=Lighthouse::el informe ya no trae {', '.join(faltan)}: ¿ha cambiado de nombre?", flush=True)
     return {"fecha": r.get("fetchTime", "")[:10], "url": r.get("finalDisplayedUrl") or r.get("finalUrl"),
             "puntuacion": round(100 * (r["categories"]["performance"]["score"] or 0)),
-            "lcp": a["largest-contentful-paint"].get("displayValue"), "tbt": a["total-blocking-time"].get("displayValue"),
-            "cls": a["cumulative-layout-shift"].get("displayValue"), "fcp": a["first-contentful-paint"].get("displayValue"),
-            "elementos": a["dom-size"].get("numericValue"), "peso": a["total-byte-weight"].get("displayValue")}
+            **{k: (r["audits"].get(m) or {}).get(campo) for k, (m, campo) in pedidos.items()}}
 
 
 @comprobacion

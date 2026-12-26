@@ -1,4 +1,6 @@
 """Validación automática: cada requisito tiene comprobaciones que existen, y el motor corre sobre los datos."""
+import json
+
 import yaml
 
 from scraper import validar
@@ -513,3 +515,18 @@ def test_el_historial_avisa_de_un_salto_y_de_una_fuente_que_se_queda_a_cero(tmp_
     assert any("familia «rock»: 90 → 40" in a for a in avisos) and any("«x» ha dejado de dar discos (45 → 0)" in a for a in avisos)
     assert pasa(23, 40, 340) == [] and pasa(24, 40, 30, "incremental") == [], "leer todo o solo lo nuevo no se compara (No Depression 341 → 18, sin perder ni una reseña)"
     assert any("«x»: 30 → 90" in a for a in pasa(25, 40, 90, "incremental"))
+
+
+def test_un_dato_que_falta_en_lighthouse_avisa_y_no_tumba_la_validacion(tmp_path, capsys):
+    """26-dic: con los nombres de Lighthouse 13.9.1 (informe real). Un dato menos es un aviso; antes, dos cargas se quedaron sin publicar la web."""
+    from scraper.validar.web import resumir_lighthouse
+    audits = {"largest-contentful-paint": {"displayValue": "6.9 s"}, "total-blocking-time": {"displayValue": "30 ms"}, "cumulative-layout-shift": {"displayValue": "0.026"},
+              "first-contentful-paint": {"displayValue": "1.5 s"}, "dom-size-insight": {"numericValue": 1037}, "total-byte-weight": {"displayValue": "Total size was 1,784 KiB"}}
+    p = tmp_path / "i.json"
+    informe = {"fetchTime": "2026-12-26T19:00:00Z", "finalDisplayedUrl": "https://e2e.example/", "categories": {"performance": {"score": 0.76}}, "audits": audits}
+    p.write_text(json.dumps(informe), encoding="utf-8")
+    r = resumir_lighthouse(str(p))
+    assert (r["puntuacion"], r["elementos"], r["lcp"]) == (76, 1037, "6.9 s") and "::warning" not in capsys.readouterr().out
+    del audits["dom-size-insight"]
+    p.write_text(json.dumps(informe), encoding="utf-8")
+    assert resumir_lighthouse(str(p))["elementos"] is None and "dom-size-insight" in capsys.readouterr().out
