@@ -1,12 +1,12 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-26 05:42 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T05:42:01+00:00.
+Escrito solo el 2026-12-26 05:48 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T05:48:15+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 340 de 358 en verde (**95 %**) · 🟡 aviso 9 · 🔴 fallo 4 · ⚫ sin comprobar 5
-- **Tus peticiones del chat**: 187 de 291 cumplidas (**64 %**); 78 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 35/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 4/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
+- **Requisitos**: 343 de 358 en verde (**96 %**) · 🟡 aviso 9 · 🔴 fallo 1 · ⚫ sin comprobar 5
+- **Tus peticiones del chat**: 189 de 291 cumplidas (**65 %**); 76 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 - **Tareas cerradas**: 677 hechas · 637 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
 
 ## Publicado, a la espera de que digas si vale
@@ -37,10 +37,7 @@ Escrito solo el 2026-12-26 05:42 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 34 validaciones seguidas en rojo)
-- 🔴 X26: Los botones de escucha abren la aplicación (Tidal, Spotify, Apple Music) cuando el disco tiene su identificador; si solo hay búsqueda, se dice — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
-- 🔴 X102: La carga de la portada respeta el presupuesto de data/presupuesto_rendimiento (peso y número de peticiones) — **sin tarea que lo arregle** (lleva 5 validaciones seguidas en rojo)
-- 🔴 X160: N9.102-4.9: la primera pantalla baja un inicio de ≤ 150 KB comprimidos (las últimas semanas y lo próximo); el resto de la ventana de inicio llega después, en silencio, de inicio_resto — **sin tarea que lo arregle** (lleva 5 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 35 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
@@ -68,8 +65,6 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q068 (mensaje 85): Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados — falta R47
 - Q070 (mensaje 85): Cómo se decidieron los géneros y subgéneros — falta R46
 - Q073 (mensaje 88): Adelante con la propuesta de géneros tal cual (y de dónde la he sacado) — falta R46
-- Q084 (mensaje 122): Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta; filtros; filtros rápidos de fechas; márgenes; navegación confusa; estilo moderno; Tidal no abre la app; cómo se validó; discografía con los discos reseñados con otro color; imágenes lentas; texto y divisiones confusos; cómo funcionan las webs de referencia; dónde están los listados anuales completos; qué hacemos mejor, peor o igual) — falta X26
-- Q085 (mensaje 123): La foto del detalle de un disco tarda ~2 s con 5G/wifi y los listados tardan; comprobar que «Limpiar filtros» funciona; Tidal se abría la app y ya no; analizar al 100 % en detalle todo lo pedido (cientos de cosas) y decir qué se arregla y cómo — falta X26
 - Q114 (mensaje 204): Tidal abre el navegador y no la app (Spotify sí abre la app); en la web Spotify sale destacado y Tidal con lupa (solo búsqueda): arreglarlo; auditar con rigor todo el sistema y algoritmia de carga de datos, fase por fase: qué fases hay, qué estudio del arte, qué herramientas, webs, APIs, frameworks e IAs se usan; y decidir yo cómo seguir sin que el usuario tenga que elegir — falta N0.19
 - Q115 (mensaje 205): Por qué las fases son así, qué hacen las apps profesionales, qué frameworks, proyectos de GitHub, persistencia, tolerancia a fallos y modelos se usan; cómo saber cuántos discos se publican en el mundo cada día, cuáles nos aplican y de ahí información normal, críticas e información especialista — falta N0.19
 - Q163 (mensaje 324): Persistencia en ficheros de texto guardados en git en 2026 es absurda; los cambios explicados son cosméticos, no profundos ni profesionales; exige análisis a fondo de la parte de datos nueva — falta N9.101

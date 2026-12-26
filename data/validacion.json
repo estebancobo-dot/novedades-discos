@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-26T05:42:01+00:00",
+ "fecha": "2026-12-26T05:48:15+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -47,9 +47,8 @@
    "ok": 3
   },
   "web": {
-   "ok": 268,
-   "sin_comprobar": 1,
-   "fallo": 3
+   "ok": 271,
+   "sin_comprobar": 1
   }
  },
  "requisitos": {
@@ -311,7 +310,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 34
+   "rojo_seguidas": 35
   },
   "R27": {
    "estado": "ok",
@@ -1955,15 +1954,14 @@
    "fase_duena": "web"
   },
   "X26": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Los botones de escucha abren la aplicación (Tidal, Spotify, Apple Music) cuando el disco tiene su identificador; si solo hay búsqueda, se dice",
    "comprobaciones": [
     "web:X26"
    ],
    "severidad": "bloquea",
-   "fase_duena": "web",
-   "rojo_seguidas": 2
+   "fase_duena": "web"
   },
   "X27": {
    "estado": "ok",
@@ -2755,15 +2753,14 @@
    "fase_duena": "web"
   },
   "X102": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "La carga de la portada respeta el presupuesto de data/presupuesto_rendimiento.yaml (peso y número de peticiones)",
    "comprobaciones": [
     "web:X102"
    ],
    "severidad": "vigila",
-   "fase_duena": "web",
-   "rojo_seguidas": 5
+   "fase_duena": "web"
   },
   "X103": {
    "estado": "ok",
@@ -3136,15 +3133,14 @@
    "fase_duena": "web"
   },
   "X160": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "N9.102-4.9: la primera pantalla baja un inicio.json de ≤ 150 KB comprimidos (las últimas semanas y lo próximo); el resto de la ventana de inicio llega después, en silencio, de inicio_resto.json",
    "comprobaciones": [
     "web:X160"
    ],
    "severidad": "vigila",
-   "fase_duena": "web",
-   "rojo_seguidas": 5
+   "fase_duena": "web"
   },
   "X161": {
    "estado": "ok",
@@ -4985,17 +4981,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 99,
-   "detalle": "Lighthouse móvil 99 (mínimo 90) · 2026-12-26 · LCP 2.2 s · bloqueo 0 ms · 1011 elementos",
+   "valor": 95,
+   "detalle": "Lighthouse móvil 95 (mínimo 90) · 2026-12-26 · LCP 2.9 s · bloqueo 20 ms · 1011 elementos",
    "ejemplos": [
     "fecha: 2026-12-26",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.2 s",
-    "tbt: 0 ms",
+    "lcp: 2.9 s",
+    "tbt: 20 ms",
     "cls: 0",
     "fcp: 1.0 s",
     "elementos: 1011",
-    "peso: Total size was 1,251 KiB"
+    "peso: Total size was 812 KiB"
    ]
   },
   "web_publicada": {
@@ -5224,11 +5220,9 @@
   },
   "W12": {
    "total": 36,
-   "ok": 35,
-   "faltan": [
-    "X26"
-   ],
-   "lista": false
+   "ok": 36,
+   "faltan": [],
+   "lista": true
   },
   "W13": {
    "total": 10,
@@ -5250,11 +5244,9 @@
   },
   "W17": {
    "total": 5,
-   "ok": 4,
-   "faltan": [
-    "X102"
-   ],
-   "lista": false
+   "ok": 5,
+   "faltan": [],
+   "lista": true
   },
   "W16": {
    "total": 4,
@@ -5324,20 +5316,19 @@
   }
  },
  "totales": {
-  "ok": 340,
+  "ok": 343,
   "aviso": 9,
-  "fallo": 4,
+  "fallo": 1,
   "sin_comprobar": 5
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 140,
-   "fallo": 1
+   "ok": 141
   },
   "vigila": {
-   "ok": 200,
+   "ok": 202,
    "aviso": 9,
-   "fallo": 3,
+   "fallo": 1,
    "sin_comprobar": 1
   },
   "info": {
@@ -5346,8 +5337,8 @@
  },
  "peticiones": {
   "total": 292,
-  "cumplida": 187,
-  "pendiente": 78,
+  "cumplida": 189,
+  "pendiente": 76,
   "rechazada": 1,
   "sin_comprobar": 26,
   "lista": [
@@ -5965,19 +5956,15 @@
     "id": "Q084",
     "mensaje": 122,
     "pide": "Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta; filtros; filtros rápidos de fechas; márgenes; navegación confusa; estilo moderno; Tidal no abre la app; cómo se validó; discografía con los discos reseñados con otro color; imágenes lentas; texto y divisiones confusos; cómo funcionan las webs de referencia; dónde están los listados anuales completos; qué hacemos mejor, peor o igual)",
-    "estado": "pendiente",
-    "faltan": [
-     "X26"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q085",
     "mensaje": 123,
     "pide": "La foto del detalle de un disco tarda ~2 s con 5G/wifi y los listados tardan; comprobar que «Limpiar filtros» funciona; Tidal se abría la app y ya no; analizar al 100 % en detalle todo lo pedido (cientos de cosas) y decir qué se arregla y cómo",
-    "estado": "pendiente",
-    "faltan": [
-     "X26"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q086",

@@ -2,16 +2,16 @@
 
 Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/peticiones.yaml` con sus requisitos y con la evidencia real de la última validación (comprobaciones de datos y prueba en navegador). **Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); naranja = falta la prueba; rojo = falla.**
 
-**187 de 292 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
+**189 de 292 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
 
 | Evidencia | Peticiones |
 |---|---:|
-| 🟢 navegador | 30 |
+| 🟢 navegador | 32 |
 | 🟡 solo datos | 157 |
 | ⚪ sin comprobar: solo cita un requisito general | 26 |
 | 🟠 sin prueba | 6 |
 | ⏳ pendiente de una tarea | 60 |
-| 🔴 falla | 12 |
+| 🔴 falla | 10 |
 | ⛔ rechazada por una regla tuya | 1 |
 
 ## Peticiones por revisar (naranja y rojo)
@@ -44,10 +44,6 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
   - R46 · sin ninguna comprobación
 - **Q073** (mensaje 88): Adelante con la propuesta de géneros tal cual (y de dónde la he sacado)
   - R46 · sin ninguna comprobación
-- **Q084** (mensaje 122): Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta; filtros; filtros rápidos de fechas; márgenes; navegación confusa; estilo moderno; Tidal no abre la app; cómo se validó; discografía con los discos reseñados con otro color; imágenes lentas; texto y divisiones confusos; cómo funcionan las webs de referencia; dónde están los listados anuales completos; qué hacemos mejor, peor o igual)
-  - X26 · web:X26: falla
-- **Q085** (mensaje 123): La foto del detalle de un disco tarda ~2 s con 5G/wifi y los listados tardan; comprobar que «Limpiar filtros» funciona; Tidal se abría la app y ya no; analizar al 100 % en detalle todo lo pedido (cientos de cosas) y decir qué se arregla y cómo
-  - X26 · web:X26: falla
 - **Q245** (mensaje 524): Que haya un modelo definido antes de diseñar y programar: entidades, tipos, campos obligatorios y opcionales, relaciones, casos de uso, requisitos y flujos de usuario
   - P18 · sellos_revisados: aviso
 - **Q291** (mensaje 610): Sí, quitar los discos que son otra versión de uno que ya existía (ediciones especiales, sin voz y sesiones de radio); y decir el estado actual
@@ -140,8 +136,8 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q081 | 107 | Seguir todo de forma automática sin consultarle, salvo lo que se salga de lo planeado | ⚪ sin comprobar: solo cita un requisito general | P10 |
 | Q082 | 109 | Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, por | 🟢 navegador | X15, X16, X17, X18, U10 |
 | Q083 | 117 | Hacer de forma continuada todas las tareas posibles hasta acabar el plan, validado al 100 % y automático (sin  | ⚪ sin comprobar: solo cita un requisito general | P10 |
-| Q084 | 122 | Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta;  | 🔴 falla | X23, X24, X25, X26, X27, X28 |
-| Q085 | 123 | La foto del detalle de un disco tarda ~2 s con 5G/wifi y los listados tardan; comprobar que «Limpiar filtros»  | 🔴 falla | X29, X30, X26, X23, X24, X25, X27, X28 |
+| Q084 | 122 | Análisis honesto y completo (qué queda del plan; usabilidad y funcional; cada pantalla revisada; carga lenta;  | 🟢 navegador | X23, X24, X25, X26, X27, X28 |
+| Q085 | 123 | La foto del detalle de un disco tarda ~2 s con 5G/wifi y los listados tardan; comprobar que «Limpiar filtros»  | 🟢 navegador | X29, X30, X26, X23, X24, X25, X27, X28 |
 | Q086 | 124 | Cómo solucionar que AOTY, RYM y AllMusic bloqueen con Cloudflare (hoy solo se conocen por documentación). Resp | 🟡 solo datos | R3 |
 | Q087 | 131 | Capturas hechas por el usuario de AllMusic (nuevos lanzamientos por semana, ficha de disco, crítica, lista de  | 🟡 solo datos | R3 |
 | Q088 | 132 | Capturas hechas por el usuario de Album of the Year (portada, ficha de disco con notas de crítica y de usuario | 🟡 solo datos | R3 |

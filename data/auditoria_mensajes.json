@@ -1,8 +1,8 @@
 {
  "cuenta": {
   "datos": 157,
-  "fallo": 12,
-  "navegador": 30,
+  "fallo": 10,
+  "navegador": 32,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
@@ -1369,12 +1369,12 @@
     "X27",
     "X28"
    ],
-   "nivel": "fallo",
+   "nivel": "navegador",
    "detalle": [
     "X23 · web:X23: pasa en el navegador",
     "X24 · web:X24: pasa en el navegador",
     "X25 · web:X25: pasa en el navegador",
-    "X26 · web:X26: falla",
+    "X26 · web:X26: pasa en el navegador",
     "X27 · web:X27: pasa en el navegador",
     "X28 · web:X28: pasa en el navegador"
    ]
@@ -1394,11 +1394,11 @@
     "X27",
     "X28"
    ],
-   "nivel": "fallo",
+   "nivel": "navegador",
    "detalle": [
     "X29 · web:X29: pasa en el navegador",
     "X30 · web:X30: pasa en el navegador",
-    "X26 · web:X26: falla",
+    "X26 · web:X26: pasa en el navegador",
     "X23 · web:X23: pasa en el navegador",
     "X24 · web:X24: pasa en el navegador",
     "X25 · web:X25: pasa en el navegador",
