@@ -1,4 +1,9 @@
 {
+ "pauseandplay": {
+  "con_fecha": 3054,
+  "coinciden": 2748,
+  "exactitud": 90.0
+ },
  "silverlining": {
   "con_fecha": 5,
   "coinciden": 0,
