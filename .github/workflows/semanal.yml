@@ -168,8 +168,6 @@ jobs:
           [ -n "$FASES" ] && ORDEN="$ORDEN --fases=$FASES"
           [ -n "$SOLO" ] && ORDEN="$ORDEN --solo=$SOLO"
           [ -n "$FECHAS" ] && ORDEN="$ORDEN --fechas=$FECHAS"
-          python -m scraper.paginas_antiguas          # N9.659: una sola vez, lo guardado hasta el 24-dic pasa al formato nuevo
-          python -m scraper.fusion          # N9.586: recupera, una sola vez, los datos que pisó la puesta al día del 22-dic (recogida.reparar_desde)
           set +e
           $LIMITE $ORDEN
           c=$?
@@ -424,5 +422,4 @@ jobs:
           URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
           # tope duro de 32 min (la propia prueba falla a los 25); --preserve-status: si se corta por tiempo, el paso lo ve como fallo
-          python -m scraper.paginas_antiguas          # N9.659: igual que en la carga real; así se prueba con lo guardado de verdad (24-dic: aquí faltaba y el humo iba sin caché)
           timeout --preserve-status -s TERM 32m python -m scraper.pipeline --humo --subir-humo

@@ -1,8 +1,5 @@
 """N9.586: una puesta al día suma a lo que ya se sabía de un disco; nunca quita ni empeora."""
 import datetime as dt
-import gzip
-import json
-import subprocess
 
 import pytest
 
@@ -69,27 +66,6 @@ def test_la_recogida_usa_esta_fusion_y_conserva_los_no_leidos():
     fuera, sigue = completo(id="viejo", fecha="2024-01-01"), completo(id="sigue")
     r = {d["id"]: d for d in recoger._fusionar([disco()], {"a-t": completo(), "viejo": fuera, "sigue": sigue}, dt.date(2025, 1, 1), HOY)}
     assert set(r) == {"a-t", "sigue"} and r["a-t"]["mbid"] == "rg1" and r["sigue"] is sigue
-
-
-def test_reparar_desde_una_copia_guardada_en_git(tmp_path, monkeypatch, capsys):
-    monkeypatch.setattr(fusion, "ruta", lambda r: str(tmp_path / r))
-    (tmp_path / "data/candidatos").mkdir(parents=True)
-    (tmp_path / "data/candidatos/2025-01.jsonl.gz").write_bytes(gzip.compress((json.dumps(completo()) + "\n").encode()))
-    git = lambda *a: subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@x", *a], cwd=tmp_path, check=True, capture_output=True, text=True).stdout.strip()
-    git("init", "-q"), git("add", "."), git("commit", "-qm", "copia")
-    buenos = fusion.candidatos_de(git("rev-parse", "HEAD"))
-    actuales = [disco(), disco(id="nuevo")]
-    assert fusion.reparar(actuales, buenos, HOY) == 1 and actuales[0]["mbid"] == "rg1" and len(actuales) == 2
-    assert fusion.reparar(actuales, buenos, HOY) == 0           # repetirlo no cambia nada
-    guardado = {"candidato": [disco()]}
-    monkeypatch.setattr(fusion, "cargar_config", lambda: {"rutas": {"estado_fuentes": "e.json"}, "recogida": {"reparar_desde": "HEAD"}})
-    monkeypatch.setattr(fusion.datos_io, "leer", lambda c, t: guardado[t])
-    monkeypatch.setattr(fusion.datos_io, "escribir", lambda c, t, x: guardado.update({t: x}))
-    (tmp_path / "e.json").write_text('{"fuentes": {"klof": 1}}')
-    assert fusion.main() == 0 and guardado["candidato"][0]["mbid"] == "rg1"
-    assert json.loads((tmp_path / "e.json").read_text()) == {"fuentes": {"klof": 1}, "reparado_desde": "HEAD"}
-    guardado["candidato"] = []
-    assert fusion.main() == 0 and guardado["candidato"] == [] and "ya se repararon" in capsys.readouterr().out      # una sola vez
 
 
 def test_un_uno_de_enero_de_relleno_no_pisa_una_fecha_buena():

@@ -74,7 +74,6 @@ jobs:
           SHA_PROBADO: ${{ github.event.workflow_run.head_sha }}
           RUN_PRUEBAS: ${{ github.event.workflow_run.id }}
         run: |
-          pip install -r requirements.txt
           # N9.103-7.8: si tras unir main el código es el mismo que acaba de probar `Pruebas` (main no traía nada nuevo), el resultado del navegador
           # ya existe (artefactos validacion_web-A/B/C) y no se repite (≈ 5 min y una instalación de Chromium).
           # N9.516: se compara el contenido, no el SHA: main siempre lleva la fusión de la publicación anterior, el SHA nunca coincidía y se repetía siempre.

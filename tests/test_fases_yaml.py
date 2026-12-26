@@ -61,12 +61,6 @@ def test_una_fase_nueva_solo_con_yaml_se_ejecuta(tmp_path, monkeypatch):
     assert [f[0] for f in pipeline.pendientes({"fases": {}})] == ORDEN
 
 
-def test_lee_escribe_de_una_fase_nueva_completan_los_contratos(tmp_path):
-    y = tmp_path / "f.yaml"
-    y.write_text(yaml.safe_dump({"fases": {"nueva": {"modulo": "m", "lee": ["tabla:disco"], "escribe": ["fichero:x"]}}}))
-    assert fases.contratos_extra(str(y)) == {"nueva": {"lee": ["tabla:disco"], "escribe": ["fichero:x"]}}
-
-
 def test_fases_yaml_y_contratos_tienen_las_mismas_fases():
     c = yaml.safe_load(open(os.path.join(RAIZ, "data/contratos.yaml"), encoding="utf-8"))["fases"]
     assert set(c) == {f[0] for f in fases.cargar_fases()}

@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import datetime as dt
+import glob
+import gzip
+import json
 import os
 import sys
 
@@ -28,6 +31,17 @@ def _nada_pendiente_de_otra_prueba():
     pipeline._t_term = pipeline._hijo = None
     yield
     almacen.cerrar_todos()
+
+
+@pytest.fixture(scope="session")
+def discos_reales() -> list[dict]:
+    """Los discos de la rama `datos` (Pruebas los superpone antes). En GitHub tienen que estar: hasta el 26-dic tres pruebas buscaban un fichero que ya no
+    existía y se saltaban siempre sin que se notara."""
+    ficheros = sorted(glob.glob(os.path.join(RAIZ, "data", "discos", "*.jsonl.gz")))
+    if not ficheros and not os.environ.get("GITHUB_ACTIONS"):
+        pytest.skip("sin los datos reales: git fetch origin datos && python -m scraper.ramas superponer")
+    assert ficheros, "no está data/discos/*.jsonl.gz: ¿ha cambiado de sitio en la rama `datos`?"
+    return [json.loads(x) for p in ficheros for x in gzip.open(p, "rt", encoding="utf-8")]
 
 
 if os.environ.get("MUTANT_UNDER_TEST") is not None and os.path.exists(os.path.join(RAIZ, "sitecustomize.py")):      # solo en la copia de scripts/mutacion.py

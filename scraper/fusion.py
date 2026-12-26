@@ -6,13 +6,6 @@ identificador y 73 cambiaron de fecha. Para empezar de cero está la carga compl
 from __future__ import annotations
 
 import datetime as dt
-import gzip
-import json
-import subprocess
-
-from . import datos_io
-from .config import cargar_config, ruta
-from .http import guardar_json
 
 FECHA = ("fecha", "fecha_exacta", "fecha_origen")
 IDENTIDAD = ("mbid", "mbid_artistas", "artista", "titulo", "tipo", "tipo_verificado")      # van juntas: son de un mismo disco de MusicBrainz
@@ -106,46 +99,3 @@ def sumar(nuevo: dict, viejo: dict, hoy: dt.date, max_descripciones: int = 5) ->
     menciones = [m for m in (nuevo.get("primera_mencion"), viejo.get("primera_mencion")) if m]
     nuevo["primera_mencion"] = min(menciones, default=None)
     return nuevo
-
-
-def candidatos_de(commit: str) -> dict[str, dict]:
-    """{id: candidato} tal como estaban en ese commit de la rama `datos`. Error claro si no se puede leer."""
-    def git(*a) -> bytes:
-        return subprocess.run(["git", *a], cwd=ruta("."), capture_output=True, check=True, timeout=300).stdout
-    ficheros = [f for f in git("ls-tree", "--name-only", commit, "data/candidatos/").decode().split() if f.endswith(".jsonl.gz")]
-    filas = (json.loads(ln) for f in ficheros for ln in gzip.decompress(git("show", f"{commit}:{f}")).decode("utf-8").splitlines())
-    return {d["id"]: d for d in filas}
-
-
-def reparar(actuales: list[dict], buenos: dict[str, dict], hoy: dt.date) -> int:
-    """Suma a cada candidato de ahora lo que tenía en `buenos` (una copia anterior). No añade ni quita discos. Devuelve cuántos cambian."""
-    n = 0
-    for d in actuales:
-        if d.get("id") in buenos:
-            antes = json.dumps(d, sort_keys=True, ensure_ascii=False)
-            sumar(d, buenos[d["id"]], hoy)
-            n += antes != json.dumps(d, sort_keys=True, ensure_ascii=False)
-    return n
-
-
-def main() -> int:
-    """`python -m scraper.fusion`: si la configuración nombra una copia buena (`recogida.reparar_desde`) y aún no se ha usado, repara con ella los candidatos."""
-    config = cargar_config()
-    copia, p_estado = (config.get("recogida") or {}).get("reparar_desde"), ruta(config["rutas"]["estado_fuentes"])
-    if not copia:
-        return 0
-    with open(p_estado, encoding="utf-8") as f:
-        estado = json.load(f)
-    if estado.get("reparado_desde") == copia:
-        print(f"Candidatos: ya se repararon con la copia {copia[:10]}.")
-        return 0
-    actuales = datos_io.leer(config, "candidato")
-    n = reparar(actuales, candidatos_de(copia), dt.date.today())
-    datos_io.escribir(config, "candidato", actuales)
-    guardar_json(p_estado, {**estado, "reparado_desde": copia}, ensure_ascii=False, indent=1)
-    print(f"Candidatos reparados con la copia {copia[:10]}: {n} de {len(actuales)}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

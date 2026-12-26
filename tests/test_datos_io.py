@@ -143,3 +143,15 @@ def test_el_almacen_dice_si_otro_proceso_lo_tiene_cogido(tmp_path):
     assert a.checkpoint() is True
     lector.close()
     a.cerrar()
+
+
+def test_una_fase_no_empieza_sin_lo_que_lee_ni_acaba_sin_lo_que_escribe(tmp_path):
+    cfg = _cfg(tmp_path)
+    with pytest.raises(almacen.ContratoIncumplido, match="antes"):
+        datos_io.preparar(cfg, "clasificar")
+    datos_io.escribir(cfg, "candidato", [_c(1, "2026-01")])
+    datos_io.preparar(cfg, "clasificar")
+    with pytest.raises(almacen.ContratoIncumplido, match="después"):
+        datos_io.terminar(cfg, "clasificar")
+    datos_io.escribir(cfg, "disco", [_c(1, "2026-01")])
+    datos_io.terminar(cfg, "clasificar")

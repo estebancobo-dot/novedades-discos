@@ -1,6 +1,5 @@
 """N9.102-P3: las cachés de HTTP y de MusicBrainz viven en el almacén SQLite (scraper/cache_almacen.py)."""
 import datetime as dt
-import hashlib
 import http.server
 import json
 import os
@@ -106,37 +105,6 @@ def test_una_sola_regla_de_caducidad_en_el_config():
     assert c["almacen"]["activo"] is True and set(c["almacen"]["caches"]) == {"musicbrainz"}
     assert c["rutas"]["almacen"] and c["persistencia"]["punto_control"]["caches"][0] == "trozos_musicbrainz" and "almacen" in c["persistencia"]["fuera_de_git"]
     assert ruta(c["rutas"]["trozos_musicbrainz"]) == cache_almacen.carpeta_mb(ruta(c["rutas"]["almacen"]))
-
-
-def test_las_paginas_de_antes_pasan_una_vez_al_almacen_nuevo_y_nada_se_pierde(tmp_path):
-    """N9.659: la tabla `cache` de almacen.db y los ficheros sueltos de antes; manda la tabla. Sin esto la primera carga volvería a pedirlo todo."""
-    from scraper.paginas_antiguas import importar
-    from tests.red_falsa import Red
-    http, ahora = tmp_path / "http", dt.datetime.now(dt.timezone.utc)
-    os.makedirs(http)
-
-    def pagina(n, texto, horas, **mas):
-        return {"url": f"https://web.example/{n}", "estado": 200, "texto": texto, "fecha": (ahora - dt.timedelta(hours=horas)).isoformat(), **mas}
-
-    def clave(n):
-        return hashlib.sha1(f"https://web.example/{n}".encode()).hexdigest()
-    a = almacen.Almacen(str(http / "almacen.db"))
-    a.comprimir_cache()
-    a.cache_poner_muchos("http", {clave("a"): pagina("a", "de la tabla — ñ" * 50, 1), clave("vieja"): pagina("vieja", "antigua", 100, etag='"e1"'),
-                                  clave("corta"): {**pagina("corta", "tras redirección", 1), "url": "https://web.example/larga"}})
-    a.cerrar()
-    for n, d in (("a", pagina("a", "del fichero", 1)), ("suelta", pagina("suelta", "solo en fichero", 1))):
-        (http / f"{clave(n)}.json").write_text(json.dumps(d), encoding="utf-8")
-    (http / f"{clave('rota')}.json").write_text("{a medias", encoding="utf-8")
-    cfg = _cfg(tmp_path)
-    assert importar(cfg, str(tmp_path)) == 4 and importar(cfg, str(tmp_path)) == 0
-    assert not [f for f in os.listdir(http) if f.endswith(".json") or f.startswith("almacen")]
-    n = _nav(tmp_path)
-    red = Red(n, [(304,)])
-    assert n.get("https://web.example/a").texto == "de la tabla — ñ" * 50 and n.get("https://web.example/suelta").desde_cache
-    assert n.get("https://web.example/corta").url == "https://web.example/larga" and red.llamadas == 0
-    r = n.get("https://web.example/vieja")                                  # caducada: se pregunta si ha cambiado con su ETag
-    assert r.texto == "antigua" and r.revalidada and red.enviadas[0].headers["If-None-Match"] == '"e1"'
 
 
 def test_cortar_a_mitad_de_una_escritura_no_corrompe(tmp_path):

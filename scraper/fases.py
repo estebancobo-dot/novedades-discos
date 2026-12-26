@@ -67,9 +67,3 @@ def cargar_fases(fichero: str | None = None) -> list[tuple[str, str, list[str]]]
     if not d:
         raise ValueError(f"no hay fases: falta {fichero or RUTA_FASES} o está vacío")
     return ordenar(d)
-
-
-def contratos_extra(fichero: str | None = None) -> dict:
-    """`lee`/`escribe` que data/fases.yaml declara por fase (para completar data/contratos.yaml)."""
-    return {n: {k: list(d[k]) for k in ("lee", "escribe") if d.get(k) is not None}
-            for n, d in (leer_definicion(fichero) or {}).items() if isinstance(d, dict) and (d.get("lee") is not None or d.get("escribe") is not None)}

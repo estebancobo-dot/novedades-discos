@@ -70,6 +70,17 @@ def test_superponer_pone_los_datos_de_datos_sobre_main(tmp_path):
     assert "data/discos.json" not in _g(r, "diff", "--cached", "--name-only")   # y no se guarda en git (solo en la carpeta)
 
 
+def test_superponer_deja_fuera_lo_que_se_excluye_y_si_falla_sale_en_rojo(tmp_path, monkeypatch):
+    r = _repo(tmp_path)
+    _g(r, "checkout", "-q", "main")
+    assert ramas.superponer(r, ["data/*.json"], origen="datos", excluir=("data/",))["ficheros"] == 0
+    assert (tmp_path / "data/discos.json").read_text() == "main-otro"
+    pedido = {}
+    monkeypatch.setattr(ramas, "superponer", lambda raiz, pat, excluir=(): pedido.update(x=excluir) or {"ok": False})
+    monkeypatch.setattr("sys.argv", ["ramas", "superponer", "--excluir=data/cache/http/"])
+    assert ramas.main() == 1 and pedido == {"x": ("data/cache/http/",)}
+
+
 def test_superponer_toma_de_datos_solo_la_previa_de_index(tmp_path):
     """N8.5: index.html es código de main; solo la previa y la precarga (que dependen de los datos) salen de `datos`."""
     r = _repo(tmp_path)

@@ -155,13 +155,3 @@ def escribir(p: str, discos, **kw) -> None:
     shutil.rmtree(viejo, ignore_errors=True)
     if os.path.exists(p):           # el fichero único antiguo ya no manda
         os.remove(p)
-
-
-def migrar(p: str) -> bool:
-    """Si todavía existe el fichero único antiguo (cerca del límite de GitHub), lo parte en trozos ya (también en las paradas
-    parciales, no solo al terminar `recoger`). Devuelve True si migró."""
-    if not os.path.exists(p):
-        return False
-    discos = leer(p)
-    escribir(p, discos, indent=1)
-    return True

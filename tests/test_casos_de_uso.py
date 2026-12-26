@@ -37,7 +37,9 @@ def test_se_puede_pedir_todas_las_fases_menos_una(monkeypatch, tmp_path, capsys)
     """N9.655 (mensaje 562): «si no quiero esa fase y quiero otra, ¿cómo se salta?»."""
     hechas = []
     real = pipeline.cargar_config()
-    monkeypatch.setattr(pipeline, "cargar_config", lambda: {**real, "rutas": {**real["rutas"], **{k: str(tmp_path / f"{k}.json") for k in ("estado_pipeline", "estado_pipeline_manual")}}})
+    monkeypatch.setattr(pipeline, "cargar_config", lambda: {
+        **real, "rutas": {**real["rutas"], **{k: str(tmp_path / f"{k}.json") for k in ("estado_pipeline", "estado_pipeline_manual")}},
+        "persistencia": {**real["persistencia"], "se_rehace": []}})          # con la web sin hacer (un clon limpio) la rehacía antes de validar y contaba una fase más
     monkeypatch.setattr(pipeline, "_correr", lambda argv, espera=90, tope=None: hechas.append(argv[4]) or 0)
     assert pipeline.main(["--fases=-recoger,-portadas"]) == 0
     nombres = [f[0] for f in pipeline.FASES]
