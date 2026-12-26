@@ -2,9 +2,9 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**39 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 677 hechas, 106 unidas a otra y 159 descartadas.
+**42 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 677 hechas, 106 unidas a otra y 159 descartadas.
 
-## 0. Ciclo de datos: análisis antes de seguir (19)
+## 0. Ciclo de datos: análisis antes de seguir (22)
 
 1. **N9.651** · en curso — Análisis a bajo nivel del ciclo de datos (mensaje 562): arquitectura general y fase de recogida, fichero a fichero (código, configuración y procesos de GitHub): cómo funciona hoy, fuentes, cachés, volcados sin conexión, qué no se vuelve a pedir, cómo se salta una fase, cómo se elige el tramo de fechas, y alternativas (servicios, programas, proyectos, modelos). Las demás fases, después de que el usuario lo vea
    - Se comprueba: Cada pregunta del mensaje 562 contestada con cifras de la última carga; ficheros de la fase leídos enteros y apuntados (python -m scraper.repaso); lo encontrado, en tareas
@@ -55,6 +55,13 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: Tras una carga, R49, P43, X102 y X160 en verde, y «Publicar la web» sin ningún paso en rojo (N9.74: la recarga en menos de 600 ms)
 39. **N9.669** · en curso — Análisis completo desde cero, sin implementar (mensajes 601 a 603), de la fase «enriquecer», la que completa los datos de cada disco: código, configuración, cachés, límites, procesos de GitHub y pruebas. Cómo funciona, qué falla, qué se pide de más, alternativas ya hechas y medidas con números. En paralelo al cierre de la recogida. Después, una a una: críticas, reseñas por revista, géneros, artistas, sellos, portadas, web y validación
    - Se comprueba: Ficheros de la etapa leídos enteros y apuntados (python -m scraper.repaso), cada fallo con su cifra en docs/fuentes-y-generos.md y convertido en tarea o descartado con motivo
+   - Encontrado: 26-dic: «enriquecer» analizada y escrita. Falta seguir con críticas
+40. **N9.670** — Enriquecer, género y fechas (análisis N9.669, puntos 1 y 2): pedir la ficha de los 1.139 artistas identificados solo por su nombre, de la copia de MusicBrainz; y comparar la fecha de Deezer con la nuestra para apartar reediciones (104 discos, revisados uno a uno: nada se quita sin mirarlo)
+   - Se comprueba: Tras una carga: ningún artista identificado sin ficha, cuántos de los 463 ganan subgénero, y los 104 con su decisión apuntada
+41. **N9.671** — Enriquecer, fallos que no se ven (análisis N9.669, puntos 3, 4 y 7): el «demasiado deprisa» de Deezer no se guarda como «no existe», una comprobación lee los avisos de los servicios, las cuentas suman las dos partes de una carga reanudada y lo vacío caduca
+   - Se comprueba: Una prueba con la respuesta de error real de Deezer, y otra en la que un servicio caído pone en rojo su comprobación
+42. **N9.672** — Enriquecer, trabajo y peso de más (análisis N9.669, puntos 5, 6 y 8): enlaces de Tidal mirados en todos los discos publicados, canciones solo de los que se publican, fuera las respuestas de servicios apagados
+   - Se comprueba: Peticiones y tamaño de etiquetas_extra.json de una carga, antes y después; ningún disco publicado pierde canciones
 
 ## 1. Fotos y rapidez en todas las pantallas (7)
 
