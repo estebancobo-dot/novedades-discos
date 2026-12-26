@@ -4924,13 +4924,13 @@
   "errores_disco": []
  },
  "clasificacion": {
-  "version_reglas": "8af9b5544b59",
-  "huella": "9b8801b2e483",
+  "version_reglas": "c1125899d572",
+  "huella": "b2c546295bba",
   "candidatos": "dd3964fc1023",
   "fecha": "2026-12-26",
   "discos": 21805,
-  "cambian_subgenero_segunda_pasada": null,
-  "etiquetas_pendientes": 13,
+  "cambian_subgenero_segunda_pasada": 0,
+  "etiquetas_pendientes": 0,
   "acierto": {
    "calibracion": 83.3,
    "prueba": 64.7
@@ -5346,6 +5346,18 @@
     "discos": 21885,
     "cambian_subgenero_segunda_pasada": 36,
     "etiquetas_pendientes": 0,
+    "acierto": {
+     "calibracion": 83.3,
+     "prueba": 64.7
+    }
+   },
+   {
+    "fecha": "2026-12-26",
+    "version_reglas": "8af9b5544b59",
+    "huella": "9b8801b2e483",
+    "discos": 21805,
+    "cambian_subgenero_segunda_pasada": null,
+    "etiquetas_pendientes": 13,
     "acierto": {
      "calibracion": 83.3,
      "prueba": 64.7
