@@ -44,10 +44,10 @@
  },
  "resolver_nombres": {
   "cortado_por_plazo": true,
-  "hecho": "2026-12-25",
-  "huella": "bbb47f66f07582ba5b3a1d5afb084304017834cf",
-  "minutos": 30.1,
-  "pendientes": 294,
-  "peticiones": 303
+  "hecho": "2026-12-26",
+  "huella": "80f040faa9b361f6da2d659d25d8313b1de7f7f4",
+  "minutos": 30.09,
+  "pendientes": 214,
+  "peticiones": 277
  }
 }
