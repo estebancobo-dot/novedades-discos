@@ -370,7 +370,7 @@ def correr(tmp_path, monkeypatch):
         monkeypatch.delenv(v, raising=False)
     salidas = [{"nombre": "todo", "ok": True, "detalle": "d"}]
     monkeypatch.setattr(humo, "comprobar_salidas", lambda config, h, pedidas, fases: [{**s, "vio": [pedidas, sorted(fases)]} for s in salidas])
-    subidas = []
+    subidas, topes = [], []
     monkeypatch.setattr(humo, "guardar_en_rama", lambda c, h: subidas.append(h["fuentes"]))
 
     def f(respuestas, args=(), h=None, cfg=None, lenta=None):
@@ -381,10 +381,12 @@ def correr(tmp_path, monkeypatch):
             (tmp_path / "data/config.yaml").read_text()))
         monkeypatch.setattr(P, "FASES", [(n, f"scraper.{n}", ["--x"] if n == "web" else []) for n in respuestas])
         ordenes = []
+        topes.clear()
 
-        def _correr(argv, espera):
+        def _correr(argv, espera, tope=None):
             codigo, vol = respuestas[argv[4].split(".")[1]]
             ordenes.append((argv, espera))
+            topes.append(tope)
             assert not os.path.exists(os.environ["NOVEDADES_METRICAS_FASE"])
             if vol is not None:
                 with open(os.environ["NOVEDADES_METRICAS_FASE"], "w") as g:
@@ -397,7 +399,7 @@ def correr(tmp_path, monkeypatch):
         assert "NOVEDADES_METRICAS_FASE" not in os.environ
         res = tmp_path / "data/resumen_humo.json"
         return codigo, json.loads(res.read_text()) if res.exists() else None, ordenes
-    f.salidas, f.subidas, f.carpeta = salidas, subidas, tmp_path
+    f.salidas, f.subidas, f.carpeta, f.topes = salidas, subidas, tmp_path, topes
     return f
 
 
@@ -437,12 +439,10 @@ def test_la_prueba_rapida_dice_todo_lo_que_falla(correr, capsys):
     assert "  MAL web: 0 ficheros" in salida and "  !! la fase recoger FALLÓ (código 3)" in salida and "  aviso: recoger: no dejó" in salida and "== HUMO FALLIDO en" in salida
 
 
-def test_una_fase_que_pasa_de_su_tope_recibe_la_senal_de_parar(correr, monkeypatch):
+def test_una_fase_que_pasa_de_su_tope_se_dice(correr):
     from scraper import pipeline as P
-    senales = []
-    monkeypatch.setattr(P, "_hijo", SimpleNamespace(poll=lambda: None, send_signal=senales.append))
-    codigo, res, _ = correr({"web": (75, {})}, h={"max_segundos_fase": {"default": 9, "web": 0.02}}, lenta=lambda: time.sleep(0.15))
-    assert codigo == 1 and senales == [15] and res["fases"][0]["estado"] == "tiempo" and res["problemas"] == ["la fase web pasó de su tope de 0 s y se paró"]
+    codigo, res, _ = correr({"web": (P.FUERA_DE_TIEMPO, {}), "otra": (0, {})}, h={"max_segundos_fase": {"default": 9, "web": 0.02}})
+    assert codigo == 1 and correr.topes == [0.02, 9] and res["fases"][0]["estado"] == "tiempo" and res["problemas"] == ["la fase web pasó de su tope de 0 s y se paró"]
 
 
 def test_si_se_acaba_el_tiempo_del_trabajo_no_empieza_mas_fases(correr):

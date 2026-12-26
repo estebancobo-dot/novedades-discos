@@ -552,6 +552,10 @@ persistencia:
   se_rehace: [site/data, site/rss, site/cal, site/d, site/a]   # N9.81-D-D.3.2: 50.801 ficheros de los que `scraper.web` rehace todos en 45 s; Pruebas, la puerta y la publicación ya lo hacían. No van a `datos` y, si están, el siguiente guardado los saca
   git_max_mb: 95                 # N9.487: un fichero más grande no se sube (GitHub rechaza la subida entera a partir de 100)
   limite_carga_min: 310          # N9.450: minutos tras los que una carga se para sola y sigue en otra ejecución (GitHub corta a los 360; el trabajo, a los 355)
+  git_tope_seg: 600              # una orden de git que no termina en este tiempo se corta (una subida colgada paraba la carga sin decir nada)
+  git_cerrojo_seg: 60            # el cerrojo que deja un git muerto se quita pasado este tiempo (antes no se guardaba nada y acababa en verde)
+  fallos_seguidos_max: 3         # si la misma fase falla tantas veces, esa carga no se sigue más: la siguiente empieza de nuevo y vuelve a leer las revistas
+  tope_fase_min: {clasificar: 30, mapear: 120, clasificar_2: 30, informe: 30, web: 30, validar: 30, auditoria: 30}   # las que no van a internet (o casi) tardan menos de 13 min: si pasan de esto, están colgadas y se paran con error
   git_reintentos: 4              # subidas a `datos`; esperas 2, 4, 8, 16 s…
   caducidad_ejecucion_dias: 7    # una ejecución a medias más antigua no se reanuda; cada reanudación renueva el plazo (N9.302)
   semanal_automatica: true      # N9.517: true = si la última recogida tiene más de `validacion.datos_max_dias` − 1 días, la revisión diaria lanza la semanal
@@ -791,7 +795,7 @@ humo:
   fuentes: [melodicrock, glide, klof, wikipedia, radar_deezer, radar_listenbrainz, radar_musicbrainz, titulares_revistas, bandcamp, pauseandplay, bandcampdaily]   # una de cada lector: rss, texto (2: revista y lista), wp_rest, radar_*, sonda
   minimo_fuentes_ok: 5             # de las anteriores, al menos estas deben quedar «ok» (una web caída un día no debe tumbar la prueba de arquitectura)
   minimos: {candidatos: 5, discos: 1}   # lo que deben haber producido recoger y clasificar
-  limpiar: [candidatos, discos, descartados, almacen_datos, estado_fuentes, estado_pipeline, estado_pipeline_manual]   # claves de `rutas`: salidas anteriores que se quitan para empezar de cero
+  limpiar: [candidatos, discos, descartados, almacen_datos, estado_fuentes, estado_pipeline, estado_pipeline_manual, validacion]   # claves de `rutas`: salidas anteriores que se quitan para empezar de cero
   git_rutas: [data, docs]    # lo que se guarda en la rama (las cachés de páginas y lecturas nunca)
   config:
     ventana: {meses_atras: 1, meses_adelante: 1, anios_completos: []}

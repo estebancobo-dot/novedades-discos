@@ -34,6 +34,11 @@ def _fecha(txt: str | None) -> dt.datetime | None:
     return d if d.tzinfo else d.replace(tzinfo=dt.timezone.utc)
 
 
+def _latido(ep: dict) -> dt.datetime | None:
+    """La última vez que la carga dio señales: una empezada hace 60 h y que avanzó hace 1 h salía como «sin terminar»."""
+    return max((f for k in ("inicio", "renovada", "parada") if (f := _fecha(ep.get(k)))), default=None)
+
+
 def rojos(validacion: dict | None) -> list[str]:
     return sorted(k for k, v in ((validacion or {}).get("comprobaciones") or {}).items() if (v or {}).get("estado") == "fallo")
 
@@ -46,7 +51,7 @@ def en_curso(snap: dict, cfg: dict, ahora: dt.datetime) -> bool:
         return True
     ep = snap.get("estado_pipeline") or {}
     if ep and not ep.get("terminada"):
-        ini = _fecha(ep.get("parada") or ep.get("inicio"))
+        ini = _latido(ep)
         return ini is not None and (ahora - ini).total_seconds() / 3600 <= float(cfg.get("ejecucion_a_medias_horas", 36))
     return False
 
@@ -76,7 +81,7 @@ def evaluar(snap: dict, cfg: dict, ahora: dt.datetime) -> list[dict]:
         out.append({"id": "datos_viejos", "texto": f"los datos son de hace {(ahora - f).days} días (la última recogida es del {f.date()}; máximo {dmax:g})"})
     ep = snap.get("estado_pipeline") or {}
     if ep and not ep.get("terminada"):
-        ini = _fecha(ep.get("parada") or ep.get("inicio"))
+        ini = _latido(ep)
         hmax = float(cfg.get("ejecucion_a_medias_horas", 36))
         if ini is not None and (ahora - ini).total_seconds() / 3600 > hmax:
             pend = [k for k, v in (ep.get("fases") or {}).items() if v.get("estado") != "hecha"]

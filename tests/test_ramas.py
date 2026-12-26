@@ -119,3 +119,16 @@ def test_en_una_copia_parcial_los_ficheros_que_faltan_se_bajan_juntos(tmp_path):
     assert ramas._bajar_juntos(str(copia), "origin/datos", ["0.json", "3.json"]) == 2
     assert ramas._bajar_juntos(str(copia), "origin/datos", ["0.json", "3.json"]) == 0
     assert ramas._bajar_juntos(str(origen), "datos", ["0.json"]) == 0
+
+
+def test_una_base_que_no_existe_no_borra_el_codigo(tmp_path):
+    """Se leía como «main está vacío»: borraba todo el código, lo guardaba y respondía bien."""
+    r = _repo(tmp_path)
+    antes = _g(r, "rev-parse", "HEAD")
+    assert ramas.sincronizar(r, ["data/*.json"], base="origin/no-existe")["ok"] is False
+    assert _g(r, "rev-parse", "HEAD") == antes and (tmp_path / "scraper/a.py").exists()
+
+
+def test_una_orden_que_no_existe_da_error(monkeypatch, capsys):
+    monkeypatch.setattr(ramas.sys, "argv", ["ramas", "sincroniza"])
+    assert ramas.main() == 2 and "sincroniza" in capsys.readouterr().out

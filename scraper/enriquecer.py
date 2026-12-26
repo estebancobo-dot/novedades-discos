@@ -128,7 +128,7 @@ class Enriquecedor:
         if not d.get("pistas") and dz.get("pistas"):
             d["pistas"] = dz["pistas"]
         if self.usar_canciones and (not d.get("canciones") or not all("i" in c and "r" in c for c in d["canciones"])):   # W6/J3 (+ enlace)
-            d["canciones"] = ex.canciones_deezer(dz.get("id"))
+            d["canciones"] = ex.canciones_deezer(dz.get("id")) or d.get("canciones") or []      # sin respuesta, las que tenía
         completar_con_deezer(d, ex, self.cfg.get("deezer", {}))
 
     def buscar_portada(self, d: dict) -> None:

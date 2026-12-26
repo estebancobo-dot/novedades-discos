@@ -38,7 +38,7 @@ def test_se_puede_pedir_todas_las_fases_menos_una(monkeypatch, tmp_path, capsys)
     hechas = []
     real = pipeline.cargar_config()
     monkeypatch.setattr(pipeline, "cargar_config", lambda: {**real, "rutas": {**real["rutas"], **{k: str(tmp_path / f"{k}.json") for k in ("estado_pipeline", "estado_pipeline_manual")}}})
-    monkeypatch.setattr(pipeline, "_correr", lambda argv, espera=90: hechas.append(argv[4]) or 0)
+    monkeypatch.setattr(pipeline, "_correr", lambda argv, espera=90, tope=None: hechas.append(argv[4]) or 0)
     assert pipeline.main(["--fases=-recoger,-portadas"]) == 0
     nombres = [f[0] for f in pipeline.FASES]
     assert len(hechas) == len(nombres) - 2 and not {"scraper.recoger", "scraper.portadas"} & set(hechas)
