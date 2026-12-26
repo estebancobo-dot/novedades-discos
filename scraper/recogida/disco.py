@@ -242,7 +242,10 @@ def _disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc, max_
     grupo, m = d["items"], d.get("mb") or {}
     # nombre a mostrar: MusicBrainz, o la versión de la fuente que no esté en mayúsculas
     cand = sorted(grupo, key=lambda i: (_mayusculas(i.artista) or _mayusculas(i.titulo), por_id[i.fuente].get("rol") != "listado"))
-    artista = m.get("artista") or cand[0].artista
+    # sin MusicBrainz, el artista lo escribe mejor un catálogo (los radares) que una lista a mano: con «NODEGA» (Pause & Play) BODEGA perdía su artista y su género
+    catalogo = next((i.artista for i in cand if str(por_id[i.fuente].get("lector", "")).startswith("radar")
+                     and (_mayusculas(cand[0].artista) or not _mayusculas(i.artista))), None)
+    artista = m.get("artista") or catalogo or cand[0].artista
     titulo = m.get("titulo") or cand[0].titulo
     if _mayusculas(artista) and not _mayusculas(cand[0].artista):
         artista = cand[0].artista

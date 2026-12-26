@@ -128,7 +128,7 @@ function pintarCalendario(lista, main) {
     const f = `${mes}-${String(dia).padStart(2, "0")}`, ds = porDia.get(f) || [];
     celdas += ds.length
       ? `<button class="cal-dia${f === HOY ? " hoy" : f < HOY ? " pasado" : ""}${f === estado.diaCal ? " activo" : ""}" data-dia="${f}" aria-label="${esc(t("cal.dia", { dia, n: ds.length }))}">
-          ${caraDia(ds)}<span class="n">${dia}</span><b>${ds.length}</b></button>`
+          ${caraDia(ds)}<span class="n">${dia}</span> <b>${ds.length}</b></button>`
       : `<div class="cal-dia${f === HOY ? " hoy" : ""}"><span class="n">${dia}</span></div>`;
   }
   const sinDiaMes = ordenFama(sinDia.filter(d => d.fecha.startsWith(mes)));

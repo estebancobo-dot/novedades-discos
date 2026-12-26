@@ -12,6 +12,7 @@ FUENTES = {
     "rev": {"id": "rev", "nombre": "Revista – reseñas", "rol": "resena", "familia": "country", "web": "https://rev.example"},
     "lis": {"id": "lis", "nombre": "Lista", "rol": "listado", "familia": "country", "web": "https://lis.example"},
     "todo": {"id": "todo", "nombre": "Generalista", "rol": "listado", "familia": "todas", "mixta": True},
+    "cat": {"id": "cat", "nombre": "Catálogo", "rol": "listado", "familia": "todas", "lector": "radar_deezer"},
     "sel": {"id": "sel", "nombre": "Sello X", "rol": "sello", "familia": "folk", "sello": "Sello X"},
     "anual": {"id": "anual", "nombre": "Lo mejor", "rol": "lista_anual", "familia": "todas"},
 }
@@ -40,6 +41,14 @@ def test_una_sola_linea_da_la_ficha_minima_completa():
         "fuentes": [{"id": "lis", "nombre": "Lista", "rol": "listado", "url": "https://lis.example", "fecha": None, "salida": "2026-11-06"}], "resenas": [], "enlaces": {},
         "enlace_artista_bandcamp": None, "en_bandcamp": False, "mbid": None, "mbid_artistas": [], "requiere_subgenero": False, "primera_mencion": None,
         "detectado": "2026-12-23"}
+
+
+def test_sin_musicbrainz_manda_el_nombre_del_catalogo_y_no_el_copiado_a_mano():
+    """26-dic: Pause & Play escribe «NODEGA» y Deezer «BODEGA»; con el nombre de la lista el disco se quedaba sin artista y sin género."""
+    lista, catalogo = Item("lis", "NODEGA", "Rot in Helvetica"), Item("cat", "BODEGA", "Rot in Helvetica")
+    for items in ([lista, catalogo], [catalogo, lista]):
+        assert ficha(items)["artista"] == "BODEGA"
+    assert ficha([Item("lis", "Ruby Hollow", "Long Gone"), Item("cat", "RUBY HOLLOW BAND", "LONG GONE")])["artista"] == "Ruby Hollow"      # todo en mayúsculas, no
 
 
 def test_con_musicbrainz_y_bandcamp_la_ficha_lleva_lo_de_los_dos():
