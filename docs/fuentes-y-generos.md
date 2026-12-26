@@ -144,29 +144,28 @@ Con reseña por familia: country 57,7 · blues 56,6 · folk 46,4 · metal 41,6 �
 - **Guardado:** `data/novedades.db`, tabla `cache` con `ns='musicbrainz'` (62.335 filas: 34.986 por nombre, 8.904 por identificador, 18.414 artistas).
 - **Trampa:** `_json` no distingue «no existe» de «fallo de red».
 
-### Enriquecer (`scraper/enriquecer.py`; cada servicio, en `scraper/servicios/`), analizado entero el 26-dic (N9.669)
-| Servicio | Para qué | Ritmo y tope | Discos publicados con género **solo** gracias a él |
-|---|---|---|---|
-| Deezer | portada, canciones, sello, fecha, géneros | 8/s; «no está» se repite solo de 7 días antes a 14 después de salir | 1.389 |
-| Discogs | estilos | 1,1 s con clave; «no existe», 60 días | 618 |
-| TheAudioDB | géneros del artista | 2,2 s, 1.200 por carga, 180 días: **es lo que marca lo que tarda la fase** | 364 |
-| Wikidata | géneros del artista | lotes de 50 | 353 |
-| Tidal | que el enlace exista | 60/14 días | — |
+### Enriquecer: auditoría por fichero y propuesta (26-dic, N9.669; **sin tocar el código hasta que el usuario la vea**)
+**Por qué confunde:** hace cinco trabajos (género, canciones, portadas, reseñas de AnyDecentMusic, enlaces de Tidal), guarda 15 tipos de respuesta en un JSON de 30 MB que se escribe entero, y hay 9 reglas distintas de cuándo volver a preguntar.
+| Fichero (líneas) | Qué aporta, medido | Propuesta |
+|---|---|---|
+| `enriquecer.py` (239) | 27.757 discos en unos 40 min, 0 con error | Solo género y ficha de Deezer |
+| `servicios/deezer.py` (210) | 16.466 fichas, canciones, sello de 4.632; 1.389 discos con género solo por él; acierto del género, 60 % | Una ficha por disco: ya trae las canciones si son 25 o menos (98 % de los discos; 28 de 28 iguales) |
+| `servicios/discogs.py` (62) | 618 solo por él; acierto, 83 % | Se queda |
+| `servicios/wikidata.py` (62) | 353 solo por él; 77 %; 27 peticiones | Se queda |
+| `servicios/theaudiodb.py` (41) | 364 solo por él; 60 %; unos 35 min de espera | **Fuera:** los géneros de artista de la copia semanal de MusicBrainz (90 %) |
+| `servicios/tidal.py` (34) | 4 % de enlaces muertos, y solo mira 982 de 5.764 | Fuera de esta fase: un repaso de enlaces para todos |
+| `servicios/comun.py` (110) | Contadores, guardado y «no existe» propios | Al almacén SQLite que ya usa MusicBrainz, con **una** regla de caducidad |
+| `portada_buscada.py` (46) | 151 portadas | A la fase de portadas |
+| `resenas.leer_agregador` | 15 discos; ninguno se queda sin reseñas al quitarlo | Fuera |
 
-**Bien:** en la carga grande, 27.757 candidatos en unos 40 min con un corte por medio, 0 con error y sin repetir lo contestado. Pruebas: 91 % del código (Deezer, 79 %).
-No volver a buscar lo que «no está en Deezer» es correcto: 0 de 120 al azar están.
+Acierto = coincide en algún subgénero con las etiquetas de las revistas (muestras: MusicBrainz 4.008, Deezer 149, Discogs 100, Wikidata 64, TheAudioDB 35: esta, pequeña).
+**La sustitución, probada con todos los discos:** con subgénero hoy, 18.620 publicados y 1.452 sin publicar; sin TheAudioDB y con la copia **solo cuando no hay nada mejor**, 18.556 y 1.611 (95 más en total; los 64 no se pierden: lo guardado se conserva).
+Quitar también Wikidata resta 128 publicados: no compensa. Sumar la copia siempre, en vez de como reserva, empeora (57 menos).
 
-**Mal, por orden de daño** (N9.670 a N9.672):
-1. **1.139 discos tienen el artista identificado por su nombre y su ficha de MusicBrainz no se pide nunca** (`artistas_conocidos`, `aplicar_resueltos`): 463 están entre los 2.191 sin subgénero. De 13 fichas leídas, 8 traían género o enlace a Discogs o Wikidata; 2 lo resolvían ya.
-2. **104 discos son más de un año anteriores según Deezer** («Rumble in Brixton», 2004; «The Traveling Wilburys, Vol. 3»): reediciones o el Deezer de otra edición. La fecha se guarda y nadie la compara. En 8.676 ni se ha pedido.
-3. **Deezer dice «vas demasiado deprisa» con un 200** y aquí se guarda como «no existe» (`deezer`, `deezer_exacto`) o como disco sin canciones, para siempre. El radar ya lo trata bien (`radar.py:320`). Sin señales de daño: 10 listas vacías de 22.352.
-4. **Si un servicio se cae, nadie se entera:** el aviso se guarda en `estado_fuentes.json` y ninguna comprobación lo lee. Al reanudar, además, se pisan las cuentas de la primera parte.
-5. **Los enlaces de Tidal solo se miran en los discos sin género:** 982 de 5.764; de esos, el 4 % muertos.
-6. **Trabajo que no se usa:** 6.426 candidatos que no se publican también se preguntan, y se bajan las canciones de 3.353.
-7. **Lo vacío no caduca** en Discogs (3.431 de 6.511) ni en Wikidata (644 de 2.305), y la popularidad de las canciones se queda en la del primer día (8 de 40 han cambiado más de un 25 %).
-8. `data/cache/etiquetas_extra.json` pesa 30 MB (17 son canciones) y se escribe entero; quedan 3.000 respuestas de servicios que ya no se usan (iTunes, búsqueda de Discogs).
-
-**Alternativas:** beets, whatlastgenre y Moe preguntan a los mismos sitios y parten de ficheros de música: no aportan otra fuente. Las etiquetas de los artistas están en la copia de MusicBrainz (uso no comercial): sirve para el punto 1 sin pedir nada.
+**Fallos que la propuesta tiene que cerrar** (N9.670 a N9.672): Deezer dice «vas demasiado deprisa» con un 200 y se guarda como «no existe» (`radar.py:320` ya lo hace bien); si un servicio cae, el aviso no lo lee ninguna comprobación;
+104 discos son más de un año anteriores según Deezer y nadie lo compara; lo vacío no caduca en Discogs (3.431 de 6.511) ni en Wikidata (644 de 2.305).
+**No es un fallo:** preguntar por los que no se publican (4.895 esperan justo un género, y las canciones dicen el idioma), ni no volver a buscar lo que «no está en Deezer» (0 de 120 al azar están).
+**Alternativas miradas:** beets, whatlastgenre y Moe preguntan a los mismos sitios y parten de ficheros de música.
 
 ### Críticas de Wikipedia (`scraper/criticas_wikipedia.py`, `referencia_wikipedia.py`), analizada entera el 26-dic (N9.669)
 - El artículo sale de las listas «List of AAAA albums» y, si no está, del identificador de MusicBrainz en Wikidata. Se leen de 50 en 50, nunca de uno en uno (13-dic).

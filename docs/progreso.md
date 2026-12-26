@@ -10,7 +10,8 @@
 **Mensaje 591 (24-dic):** la copia mensual de Discogs no se usa (no sería automática). El cliente nuevo de peticiones (`http.py`) solo se publica si la prueba de humo sale igual o mejor que con el antiguo (195 candidatos, 120 discos, 362 de ListenBrainz).
 Cada humo ha cazado algo: caché en otro formato, cortes a mitad, ListenBrainz sin datos, `robots.txt` vacío. Revistas por su mapa web: `docs/fuentes-y-generos.md`, `por_mapa`.
 
-**Mensajes 601 a 603 (26-dic):** análisis de la fase siguiente, enriquecer, hecho sin tocar código (N9.669; `docs/fuentes-y-generos.md`, «Enriquecer»). Críticas de Wikipedia, también. Lo encontrado: N9.670 a N9.673, para después de cerrar la recogida. Luego, reseñas por revista y géneros.
+**Mensajes 601 a 607 (26-dic):** una fase cada vez: primero cerrar la recogida. «Enriquecer», auditada por fichero, con propuesta (`docs/fuentes-y-generos.md`): **no se toca hasta que el usuario diga sí**. Críticas de Wikipedia: N9.673.
+Reseñas por revista, medido y sin escribir aún como tarea: 9.943 reseñas, 59 de 60 al azar buenas; 6.549 de 9.643 discos con reseña no tienen nota, y 15 revistas la publican en la página (1.214 discos ganarían la primera); un veto al pedir frases no guarda el motivo; V13 pidió verificación el 26-dic: no insistir.
 
 **Mensaje 594 (24-dic): cerrar ya la recogida.** Falta: mirar qué entra y qué sale en la carga real y la web; cerrar N9.651 a N9.668. **No lanzar más cargas cortas en seguidilla**: seis en un día hicieron que cuatro revistas pidieran verificación (descansan hasta el 23-ene, `sin_pedir_hasta`).
 
@@ -23,12 +24,12 @@ Cada humo ha cazado algo: caché en otro formato, cortes a mitad, ListenBrainz s
 **Mensaje 524 (23-dic):** no había modelo escrito. Ahora `data/modelo.yaml` define entidades, campos, relaciones y 13 casos de uso con su prueba: **se mira y se cambia antes de tocar una pantalla o un dato** (N9.618).
 **Mensaje 553 (24-dic):** colores y letra de los 4 estilos (N9.648; `docs/web.md`, «Aspecto»). **Mensaje 556:** acabar lo que está a medias (sellos) y poner el tag `fase1-candidata` (N9.649).
 Trampa: las capturas de `aspecto` se renuevan sin nada más corriendo en la máquina.
-**Mensajes 545 y 546 (24-dic):** pantallas rehechas (N9.636 a N9.640; `docs/web.md`, «Pantallas»). Mi fallo: las pruebas medían tramos cortos; ahora `paseo.spec.cjs` pasea largo y `huecos.cjs` baja 20 s seguidos.
+**Mensajes 545 y 546 (24-dic):** pantallas rehechas (`docs/web.md`, «Pantallas»).
 **Mensaje 547 (24-dic):** disco, artista, listas de fin de año y sellos rehechos con las mismas piezas (N9.641 a N9.645), publicado y mirado en vivo. Mensajes 550 y 552: solo los años configurados; lo antiguo del artista, detrás de un botón (N9.647, para otra fase).
 
 **No subir nada a `portadas-2025` ni `portadas-2026` mientras copian**: su guardado final fallaría.
 Trampa: lo que llame la primera pintada no puede vivir en `09-novedades-artistas.js`, que a veces llega después de los datos (X309).
-**Mensaje 506 (23-dic)**: el usuario vio en su móvil recarga con parpadeo, portadas borrosas, huecos, un recuadro y discos del artista mezclados. Las pruebas no lo miraban: ahora sí (`recarga.spec.cjs`, N9.595; huecos N9.111; portadas que faltan o son pequeñas N9.596).
+**Mensaje 506 (23-dic)**: recarga con parpadeo, huecos y fotos borrosas en su móvil: lo miran `recarga.spec.cjs` (N9.595) y `huecos.cjs`.
 Desde el mensaje 505 un año futuro que baja solo avisa; los años ya llegados siguen parando la publicación. `aceptar_menos` se usó una vez, con permiso: no repetir.
 Un «1 de enero» de MusicBrainz suele significar «este año» (N9.593): no fiarse de esa fecha.
 Trampa: la carga instala las librerías después de traer el código de `main`; antes usaba la lista vieja de `datos` y se caía con una librería nueva.
