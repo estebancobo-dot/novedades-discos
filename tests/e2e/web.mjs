@@ -2807,7 +2807,7 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
 }
 // X299–X301 (N9.500): recargar enseña ya la pantalla entera (no las fotos solas y el resto de golpe), la ficha no repinta su portada y el hueco de una foto tiene su color.
 {
-  const ctx = await ctxN9(412);
+  const ctx = await ctxN9(412); await ctx.clock.setFixedTime(new Date());      // el mismo día antes y después: al cruzar la medianoche la semana cuenta más discos
   const p = await ctx.newPage(); await listoN9(p); await p.waitForTimeout(800);
   const foto = () => p.evaluate(() => ({ cab: ['secciones', 'familias', 'rapidos'].map(k => document.getElementById(k).innerText.replace(/\s+/g, ' ').trim()).join(' | '),
     sem: document.querySelector('#contenido > .semana')?.querySelector('h2, .sub-semana')?.innerText.replace(/\s+/g, ' ').trim(),

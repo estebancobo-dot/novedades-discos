@@ -187,3 +187,15 @@ for (const [nombre, ruta, vista] of [['la portada', './'], ['todas las fechas', 
     expect(r.pasos.length).toBeGreaterThan(1); expect(r.repetidos).toBe(0);
     for (const p of r.pasos) { expect(p.nuevas, JSON.stringify(r)).toBeGreaterThan(0); expect(p.escritas, JSON.stringify(r)).toBe(p.nuevas); expect(p.quitadas, JSON.stringify(r)).toBe(0); }
   });
+
+// N9.668: al llegar el resto de los discos, la reserva de fotos seguía con la lista vieja y se quedaba sin nada que pedir hasta que se escribía otro trozo: bajando deprisa faltaba el 9 % de las fotos
+test('la reserva de fotos sigue con los discos que llegan después', async ({ page, datos }) => {
+  let soltar; const espera = new Promise(r => { soltar = r; });
+  await page.route(u => u.pathname.endsWith('/data/inicio_resto.json'), async r => { await espera; await r.continue().catch(() => {}); });
+  await preparar(page, {}); await page.goto('?familia=country');
+  await page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && VISTAS.actual?.lista);
+  const mira = () => page.evaluate(() => { let n = estado.tandas + 1; while (VISTAS.actual.lista.fotos(n)) n++; return { hay: n - 1, tocan: Math.ceil(DATOS.discos.filter(d => pasa(d)).length / DISCOS_POR_TANDA), pendiente: RESTO_PENDIENTE }; });
+  const antes = await mira(); soltar(); await page.waitForFunction(() => !RESTO_PENDIENTE); const despues = await mira();
+  expect(antes.pendiente).toBe(true); expect(antes.hay).toBe(antes.tocan);
+  expect(despues.tocan).toBeGreaterThan(antes.tocan); expect(despues.hay).toBe(despues.tocan);
+});
