@@ -1,12 +1,12 @@
 {
  "cuenta": {
-  "datos": 157,
-  "fallo": 10,
-  "navegador": 32,
+  "datos": 151,
+  "fallo": 20,
+  "navegador": 30,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
-  "pendiente": 60
+  "pendiente": 63
  },
  "peticiones": [
   {
@@ -60,9 +60,9 @@
    "requisitos": [
     "R10"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R10 · mapeo_sin_pendientes: ok (datos)"
+    "R10 · mapeo_sin_pendientes: aviso"
    ]
   },
   {
@@ -139,7 +139,7 @@
    "detalle": [
     "R26 · cobertura_campos: ok (datos)",
     "R26 · resenas_cobertura: fallo",
-    "R26 · resenas_por_mes: ok (datos)",
+    "R26 · resenas_por_mes: fallo",
     "R4 · sin_ep: ok (datos)"
    ]
   },
@@ -516,10 +516,10 @@
     "P9",
     "R37"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "R37 · ejecucion_sin_parar: ok (datos)"
+    "R37 · ejecucion_sin_parar: aviso"
    ]
   },
   {
@@ -630,9 +630,9 @@
     "R31",
     "R33"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: ok (datos)",
+    "R37 · ejecucion_sin_parar: aviso",
     "R31 · web_publicada: ok (datos)",
     "R33 · estudio_repetible: ok (datos)"
    ]
@@ -651,11 +651,11 @@
     "R33",
     "R36"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: ok (datos)",
+    "R37 · ejecucion_sin_parar: aviso",
     "R38 · modulos_con_prueba: ok (datos)",
-    "R39 · rendimiento_movil: ok (datos)",
+    "R39 · rendimiento_movil: fallo",
     "R12 · llm_sin_pago: ok (datos)",
     "R32 · web:mi_lista: pasa en el navegador",
     "R32 · web:calendario: pasa en el navegador",
@@ -706,10 +706,10 @@
     "P9",
     "R37"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "P9 · peticiones_registradas: ok (datos)",
-    "R37 · ejecucion_sin_parar: ok (datos)"
+    "R37 · ejecucion_sin_parar: aviso"
    ]
   },
   {
@@ -853,7 +853,7 @@
     "P4 · descartes_con_resenas: aviso",
     "P4 · descartes_revisados_sin_publicar: ok (datos)",
     "P4 · registros_danados: ok (datos)",
-    "R37 · ejecucion_sin_parar: ok (datos)",
+    "R37 · ejecucion_sin_parar: aviso",
     "K1 · capturas_al_dia: ok (datos)"
    ]
   },
@@ -916,7 +916,7 @@
     "U9",
     "U10"
    ],
-   "nivel": "navegador",
+   "nivel": "fallo",
    "detalle": [
     "U1 · web:U1: pasa en el navegador",
     "U2 · web:U2: pasa en el navegador",
@@ -927,7 +927,7 @@
     "U7 · web:U7: pasa en el navegador",
     "U8 · web:U8: pasa en el navegador",
     "U9 · web:U9: pasa en el navegador",
-    "U10 · rendimiento_movil: ok (datos)",
+    "U10 · rendimiento_movil: fallo",
     "U10 · web:U10: pasa en el navegador"
    ]
   },
@@ -1332,13 +1332,13 @@
     "X18",
     "U10"
    ],
-   "nivel": "navegador",
+   "nivel": "fallo",
    "detalle": [
     "X15 · web:X15: pasa en el navegador",
     "X16 · web:X16: pasa en el navegador",
     "X17 · web:X17: pasa en el navegador",
     "X18 · web:X18: pasa en el navegador",
-    "U10 · rendimiento_movil: ok (datos)",
+    "U10 · rendimiento_movil: fallo",
     "U10 · web:U10: pasa en el navegador"
    ]
   },
@@ -1542,11 +1542,11 @@
     "N5",
     "N6"
    ],
-   "nivel": "datos",
+   "nivel": "fallo",
    "detalle": [
     "N1 · prueba:tests/test_separacion_codigo_datos.py: la ejecutan las Pruebas en cada subida",
     "N2 · prueba:tests/test_auditoria.py::test_cumplida_solo_si_se_hizo_lo_pedido: la ejecutan las Pruebas en cada subida",
-    "N3 · rendimiento_movil: ok (datos)",
+    "N3 · rendimiento_movil: fallo",
     "N3 · portadas_de_casa: ok (datos)",
     "N4 · web:X31: pasa en el navegador",
     "N4 · web:X32: pasa en el navegador",
@@ -3917,10 +3917,9 @@
    "requisitos": [
     "R37"
    ],
-   "nivel": "pendiente",
+   "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: ok (datos)",
-    "faltan N9.644, N9.649"
+    "R37 · ejecucion_sin_parar: aviso"
    ]
   },
   {
@@ -3931,10 +3930,9 @@
    "requisitos": [
     "R37"
    ],
-   "nivel": "pendiente",
+   "nivel": "fallo",
    "detalle": [
-    "R37 · ejecucion_sin_parar: ok (datos)",
-    "faltan N9.644, N9.649, N0.27, N9.596"
+    "R37 · ejecucion_sin_parar: aviso"
    ]
   },
   {
@@ -4341,6 +4339,76 @@
    "detalle": [
     "P10 · trabajo_largo_en_github: ok (datos)",
     "faltan N9.675"
+   ]
+  },
+  {
+   "id": "Q293",
+   "mensaje": 616,
+   "tambien": [],
+   "pide": "Saber qué se ha revisado línea a línea en cada fichero de enriquecer y de la pipeline (código, pruebas, configuración, infraestructura, CI) y frente al estado del arte; probar las alternativas en paralelo, quedarse con la mejor tras la prueba, y si se ha hecho con varios agentes",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.669, N9.672, N9.675"
+   ]
+  },
+  {
+   "id": "Q294",
+   "mensaje": 617,
+   "tambien": [],
+   "pide": "Saber qué hay en marcha en los workflows y a qué se espera; y si se han leído enteros los registros de las ejecuciones de la noche y arreglado lo que salía",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.680"
+   ]
+  },
+  {
+   "id": "Q295",
+   "mensaje": 618,
+   "tambien": [],
+   "pide": "La lista de géneros la escribió Claude a mano y el mensaje sobre ello se dejó de lado: que cambie",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.676"
+   ]
+  },
+  {
+   "id": "Q296",
+   "mensaje": 619,
+   "tambien": [],
+   "pide": "Los géneros, como todo: revisar línea a línea cada fichero de su fase (código, pruebas, configuración, infraestructura, CI), frente al estado del arte actual, probar las alternativas en paralelo con varios agentes y quedarse con la mejor",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.676, N9.672"
+   ]
+  },
+  {
+   "id": "Q297",
+   "mensaje": 621,
+   "tambien": [],
+   "pide": "Seguir en automático sin que mire el móvil, sin importar la hora de las 11, y acabar enteros los seis bloques (recogida, registros de los workflows, CI y esperas, enriquecer, pipeline y géneros) antes de pasar a lo siguiente",
+   "requisitos": [
+    "P10"
+   ],
+   "nivel": "pendiente",
+   "detalle": [
+    "P10 · trabajo_largo_en_github: ok (datos)",
+    "faltan N9.679, N9.680, N9.669, N9.675, N9.676"
    ]
   }
  ]
