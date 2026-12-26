@@ -1791,10 +1791,46 @@
    "cache_nuevos": 0
   },
   "referencias": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-26T10:30:49+00:00",
-   "segundos": 0,
-   "estimado_seg": 83
+   "segundos": 62,
+   "estimado_seg": 83,
+   "fin": "2026-12-26T10:31:54+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -25.3,
+   "servicios": {
+    "metacritic.com": {
+     "red": 4,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1618,
+     "hallados": 4,
+     "bytes": 1518869
+    },
+    "api.listenbrainz.org": {
+     "red": 0,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "musicbrainz.org": {
+     "red": 5,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 1,
+     "ms": 662,
+     "5xx": 5,
+     "intentos_503_global": 4,
+     "intentos_503_search": 1,
+     "bytes": 83
+    }
+   },
+   "peticiones": 9,
+   "cache_nuevos": 1
   }
  },
  "ejecucion": {
@@ -1832,17 +1868,17 @@
    "otros": 1
   },
   "musicbrainz.org": {
-   "red": 2403,
+   "red": 2408,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
-   "errores": 37,
-   "ms": 349200,
-   "5xx": 1350,
-   "intentos_503_global": 1146,
+   "errores": 38,
+   "ms": 349862,
+   "5xx": 1355,
+   "intentos_503_global": 1150,
    "hallados": 1053,
-   "bytes": 2572856,
-   "intentos_503_search": 204
+   "bytes": 2572939,
+   "intentos_503_search": 205
   },
   "inherited1.bandcamp.com": {
    "red": 2,
@@ -2728,7 +2764,7 @@
   },
   "api.listenbrainz.org": {
    "red": 2,
-   "cache": 0,
+   "cache": 1,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
@@ -2787,6 +2823,16 @@
    "errores": 0,
    "ms": 340,
    "hallados": 2
+  },
+  "metacritic.com": {
+   "red": 4,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 1618,
+   "hallados": 4,
+   "bytes": 1518869
   }
  },
  "avisos": [
