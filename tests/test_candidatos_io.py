@@ -76,3 +76,17 @@ def test_la_huella_no_cambia_si_no_cambia_el_contenido(tmp_path):
     time.sleep(1.1)
     candidatos_io.escribir(p, datos)
     assert candidatos_io.huella(p) == h
+
+
+def test_tras_un_corte_los_datos_vuelven_ya_si_el_proceso_no_existe(tmp_path):
+    """Un corte entre los dos renombrados dejaba la carpeta sin nombre dos minutos: quien leía veía «no hay nada» y, si escribía, se perdía lo anterior."""
+    import subprocess
+    import sys
+    p = str(tmp_path / "candidatos.json")
+    candidatos_io.escribir(p, [_d(i, "2026-01-01") for i in range(10)])
+    muerto = subprocess.Popen([sys.executable, "-c", ""])
+    muerto.wait()
+    os.rename(candidatos_io.carpeta(p), f"{candidatos_io.carpeta(p)}.{muerto.pid}.viejo")
+    assert candidatos_io.existe(p) and len(candidatos_io.leer(p)) == 10
+    os.rename(candidatos_io.carpeta(p), f"{candidatos_io.carpeta(p)}.{os.getpid()}.viejo")      # de un proceso que sigue vivo: puede estar escribiendo ahora mismo
+    assert not candidatos_io.existe(p)

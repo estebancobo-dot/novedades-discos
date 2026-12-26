@@ -132,3 +132,18 @@ def test_el_dia_de_una_lista_de_fin_de_ano_no_es_la_fecha_del_disco():
     v = {"fecha": "2025-12-04", "fecha_exacta": False, "fecha_origen": "reseña", "fuentes": [lista]}
     n = {"fecha": "2025-01-01", "fecha_exacta": False, "fecha_origen": "lista", "fuentes": [lista]}
     assert fusion.conviene_fecha_nueva(n, v, dt.date(2026, 12, 24)) and not fusion.conviene_fecha_nueva(n, {**v, "resenas": [{"fuente": "x"}]}, dt.date(2026, 12, 24))
+
+
+def test_la_misma_resena_y_la_misma_fuente_una_sola_vez():
+    """144 discos llevaban la misma reseña dos veces: una con la nota y otra, de la búsqueda inversa, sin ella."""
+    a = {"fuente": "rev", "nombre": "Rev", "url": "u", "nota": "6/10", "fecha": "2026-01-02"}
+    b = {"fuente": "rev", "nombre": "Rev", "url": "u", "nota": None, "frase": "Muy bien", "via": "busqueda_inversa"}
+    otra = {"fuente": "rev", "nombre": "Rev", "url": "u2"}
+    medio = {"fuente": "rev", "nombre": "Otro medio", "url": "u"}                      # una página que junta varios medios
+    assert fusion.sin_repetir([a, b, otra, medio]) == [{**a, "frase": "Muy bien", "via": "busqueda_inversa"}, otra, medio]
+    assert fusion.sin_repetir([b, a])[0]["nota"] == "6/10" and a["fecha"] == "2026-01-02" and "frase" not in a
+    f = [{"id": "w", "url": "1", "fecha": None}, {"id": "w", "url": "2", "fecha": "2026-01-01", "salida": "2026-02-02"}, {"id": "z", "url": "1"}]
+    assert fusion.sin_repetir(f) == [{"id": "w", "url": "1", "fecha": None, "salida": "2026-02-02"}, f[2]]
+    nuevo, viejo = completo(), completo()
+    nuevo["resenas"], viejo["resenas"] = [dict(a), dict(b)], []
+    assert len(fusion.sumar(nuevo, viejo, dt.date(2026, 6, 1))["resenas"]) == 1

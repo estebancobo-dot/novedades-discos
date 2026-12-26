@@ -50,6 +50,19 @@ def conviene_fecha_nueva(nuevo: dict, viejo: dict, hoy: dt.date) -> bool:
     return (viejo.get("fecha") or "") > hoy.isoformat()                               # un aplazamiento solo cabe en un disco que aún no ha salido
 
 
+def sin_repetir(lista: list[dict]) -> list[dict]:
+    """Cada reseña y cada fuente, una vez: es la misma reseña si es del mismo medio y de la misma página (144 discos la tenían dos veces, una con nota y otra sin ella), y la
+    misma fuente si es la misma web. Vale la primera; lo que le falte lo pone la repetida (de otra página de la misma web, solo el día de salida)."""
+    vistos: dict = {}
+    for x in lista:
+        k = (x["fuente"], x.get("nombre"), x.get("url")) if x.get("fuente") else x.get("id")
+        q = vistos.setdefault(k, x)
+        if q is not x:
+            falta = {c: v for c, v in x.items() if v and not q.get(c) and (c == "salida" or x.get("url") == q.get("url"))}
+            vistos[k] = {**q, **falta}
+    return list(vistos.values())
+
+
 def _sumar(a: list, b: list) -> list:
     return a + [x for x in b if x not in a]
 
@@ -78,6 +91,7 @@ def sumar(nuevo: dict, viejo: dict, hoy: dt.date, max_descripciones: int = 5) ->
             nuevo["resenas"].append(r)
         else:
             de_hoy[r["fuente"]].update({k: v for k, v in r.items() if v and not de_hoy[r["fuente"]].get(k)})
+    nuevo["fuentes"], nuevo["resenas"] = sin_repetir(nuevo["fuentes"]), sin_repetir(nuevo["resenas"])
     de_listas = {x["nombre"] for x in nuevo["fuentes"] if x.get("rol") == "lista_anual"} | set(nuevo.get("listas_anuales") or [])
     nuevo["descripciones"] = sorted(_sumar(viejo.get("descripciones") or [], nuevo.get("descripciones") or []),
                                     key=lambda x: x in de_listas)[:max_descripciones]

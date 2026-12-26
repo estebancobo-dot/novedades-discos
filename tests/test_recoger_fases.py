@@ -221,14 +221,21 @@ def test_descartes_por_tipo_pistas_alfabeto_e_idioma(veredicto):
 
 def test_las_reglas_apuntan_todos_los_discos_y_guardan_bandcamp_cada_tantos(monkeypatch):
     bc = BandcampFalso()
-    bc.disco = lambda *a: None
-    ds = [disco(titulo=f"Disco {i}") for i in range(5)]
+
+    def abre(*a):
+        bc.abiertas += 1
+    bc.disco = abre
+    ds = [disco({"enlaces": {"bandcamp": f"https://r.bandcamp.com/album/{i}"}}, titulo=f"Disco {i}") for i in range(5)]
     ds.insert(1, disco(titulo="Lejos", ajeno="x"))
     ds.insert(3, disco({"tipo": "EP"}, titulo="Corto"))
     previos = {"candidato": {"ruby-hollow-disco-0": {"detectado": "2026-02-02"}, "solo-c": {}}, "disco": {"ruby-hollow-disco-0": {"detectado": "2026-01-01"}}}
     c = reglas(ds, None, monkeypatch, previos, bc=bc, rec={"guardar_bandcamp_cada": 2, "descripciones_max": 5})
     assert [d["titulo"] for d in c.salida] == [f"Disco {i}" for i in range(5)] and [d["titulo"] for d in c.descartados] == ["Lejos", "Corto"]
-    assert bc.guardados == 3                                          # a los 2, a los 4 y al acabar
+    assert bc.guardados == 3                                          # a las 2 páginas abiertas, a las 4 y al acabar
+    quieto = BandcampFalso()
+    quieto.disco = lambda *a: None
+    reglas([disco(titulo=f"Disco {i}") for i in range(9)], None, monkeypatch, bc=quieto, rec={"guardar_bandcamp_cada": 2, "descripciones_max": 5})
+    assert quieto.guardados == 1                                      # sin abrir páginas nuevas no se reescribe la caché
     assert c.salida[0]["detectado"] == "2026-01-01" and set(c.previos) == {"ruby-hollow-disco-0", "solo-c"}          # lo publicado manda sobre lo recogido
 
 
