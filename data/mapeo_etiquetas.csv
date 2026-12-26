@@ -1,55 +1,4 @@
 etiqueta,subgenero,origen,fecha,veces,ejemplo,nota,tipo,familia,confianza
-afro-jazz,pendiente,,2026-12-26,2,Ches Smith – Clone Row,,,,
-ambient electronica,pendiente,,2026-12-26,1,"zakè, Ossa & ASC – Microliths and Momentary Drifts",,,,
-ambient space,pendiente,,2026-12-26,1,"zakè, Ossa & ASC – Microliths and Momentary Drifts",,,,
-ambient space music,pendiente,,2026-12-26,1,"zakè, Ossa & ASC – Microliths and Momentary Drifts",,,,
-american orchestra,pendiente,,2026-12-26,1,Floating Points & San Francisco Ballet Orchestra – Mere Mortals,,,,
-avante garde jazz,pendiente,,2026-12-26,1,Mark Turner – Reflections on: The Autobiography of an Ex-Colored Man,,,,
-backpack rap,pendiente,,2026-12-26,1,Soma79 – Drinking Songs for Children,,,,
-bedroom inde,pendiente,,2026-12-26,1,Veronica Everheart – Lighter in the Morning (3/2),,,,
-british orchestra,pendiente,,2026-12-26,1,"Erland Cooper, BBC Scottish Symphony Orchestra, Freya Goldmark & Janne Nisonen – Dawn Chorus",,,,
-Chicago hip-hop,pendiente,,2026-12-26,1,G Herbo – Lil Herb,,,,
-chicano rap,pendiente,,2026-12-26,1,Cypress Hill – Dios Bendiga,,,,
-cloud folk,pendiente,,2026-12-26,1,Gintė Preisaitė – Instruments of Forgetting and the Singing Bone,,,,
-coke rap,pendiente,,2026-12-26,1,Clipse – Let God Sort Em Out,,,,
-Conscious Hip Hop Jazz Rap,pendiente,,2026-12-26,1,Loyle Carner – hopefully !,,,,
-dark plugg,pendiente,,2026-12-26,1,OsamaSon – psykotic,,,,
-dub house,pendiente,,2026-12-26,1,Loidis – From the Toolkit of Lovers,,,,
-east cost hip hop,pendiente,,2026-12-26,1,xaviersobased – Xavier,,,,
-east cost rap,pendiente,,2026-12-26,1,xaviersobased – Xavier,,,,
-electric bass,pendiente,,2026-12-26,1,"Linda May Han Oh, Ambrose Akinmusire, Tyshawn Sorey – Strange Heavens",,,,
-ethno jazz,pendiente,,2026-12-26,1,Mulatu Astatke – Mulatu Plays Mulatu,,,,
-experiemental hip hop,pendiente,,2026-12-26,1,Soma79 – Drinking Songs for Children,,,,
-experimental indie,pendiente,,2026-12-26,1,Veronica Everheart – Lighter in the Morning (3/2),,,,
-farm-rock,pendiente,,2026-12-26,1,Idle County – Long Gone Saviors,,,,
-funk chic,pendiente,,2026-12-26,1,Say She She – Cut & Rewind,,,,
-future fusion,pendiente,,2026-12-26,1,Kassa Overall – Cream,,,,
-goo core,pendiente,,2026-12-26,1,galen tipton & Shmu – dewCLAWS,,,,
-gospel soul,pendiente,,2026-12-26,1,Annie & The Caldwells – Can’t Lose My (Soul),,,,
-Hip-hop Instrumental,pendiente,,2026-12-26,1,Zo! & Tall Black Guy – Expansions,,,,
-House Progressive,pendiente,,2026-12-26,1,Zo! & Tall Black Guy – Expansions,,,,
-jazz drumming,pendiente,,2026-12-26,1,Billy Hart – Multidirectional,,,,
-jazz drums,pendiente,,2026-12-26,1,Billy Hart – Multidirectional,,,,
-jazz saxophone,pendiente,,2026-12-26,1,Mark Turner – Reflections on: The Autobiography of an Ex-Colored Man,,,,
-K-Rock,pendiente,,2026-12-26,1,Nmixx – Blue Valentine,,,,
-Korean hip-hop,pendiente,,2026-12-26,1,BTS – Arirang,,,,
-minimal ambient,pendiente,,2026-12-26,1,zakè – Cantus for Winter in Six Parts,,,,
-munt punk,pendiente,,2026-12-26,1,Skinner – New Wave Vaudeville,,,,
-NEA Jazz Master,pendiente,,2026-12-26,1,Billy Hart – Multidirectional,,,,
-new york hip hop,pendiente,,2026-12-26,1,xaviersobased – Xavier,,,,
-nu soul,pendiente,,2026-12-26,1,Pan Amsterdam – Panarama,,,,
-orchestral jazz,pendiente,,2026-12-26,1,Resavoir – Themes for Dreams,,,,
-peak time techno,pendiente,,2026-12-26,1,DJ Koze – Music Can Hear Us,,,,
-progressive electronic music,pendiente,,2026-12-26,1,Caterina Barbieri & Bendik Giske – At Source,,,,
-Rare Groove,pendiente,,2026-12-26,1,Sven Wunder – Daybreak,,,,
-real emo,pendiente,,2026-12-26,1,Good Sleepy – CONSTANT HUMMING,,,,
-red deer club label,pendiente,,2026-12-26,1,Stealing Sheep – GLO (Girl Life Online),,,,
-screamo rap,pendiente,,2026-12-26,1,Davido – 5ive,,,,
-Soulful House,pendiente,,2026-12-26,1,Zo! & Tall Black Guy – Expansions,,,,
-spiritiual jazz,pendiente,,2026-12-26,1,Florian T M Zeisig – A New Life,,,,
-techno minimal,pendiente,,2026-12-26,1,Ela Minus – DÍA,,,,
-tropical pop,pendiente,,2026-12-26,2,Hollie Cook – Shy Girl,,,,
-West Point,pendiente,,2026-12-26,1,Annie & The Caldwells – Can’t Lose My (Soul),,,,
 0.5,ninguno,llm,2026-11-28,4,Rushadicus – Night of the Jick Beast,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 00s,ninguno,llm,2026-11-22,1,"Editors – Surface, Echo & Sound","revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 1.0,ninguno,llm,2026-11-28,2,Against I – Anti Life,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
@@ -202,6 +151,7 @@ Afro Funk,ninguno,wikidata,2026-12-23,1,Wrong Way Up – Totally Right,automáti
 Afro Future,ninguno,wikidata,2026-12-14,1,Esa Williams – Dala What We Must,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 afro grunge,alternative-rock,palabras,2026-12-14,2,Boko Yout – Gusto,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 afro house,ninguno,llm,2026-11-28,1,Snoop Dogg – 10 Til’ Midnight,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
+afro-jazz,ninguno,wikidata,2026-12-26,2,Ches Smith – Clone Row,automático: género fuera de la taxonomía (Wikidata Q6168369: Afro-jazz → jazz → music of Africa → popular music → regional music),ajeno,,
 afro-pop,ninguno,wikidata,2026-12-14,1,Africa Express – Africa Express Presents... Bahidorá,automático: género fuera de la taxonomía (Wikidata Q972634: African popular music → popular music → music of Africa → music → regional music),ajeno,,
 afro r&b,ninguno,regla,2026-12-08,1,Tamera – Undeniable,"sin palabra de género: nombre, título, lugar o sello (regla automática)",ruido,,
 afro rock,ninguno,llm,2026-11-28,1,Pigeon – OUTTANATIONAL,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
@@ -341,6 +291,7 @@ ambient drone,ninguno,wikidata,2026-12-14,1,Parasol – An Eternal Vacation,auto
 ambient drone experimental,ninguno,llm,2026-11-28,2,Abul Mogard – Quiet Pieces – Live at Norbergfestival,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 ambient dub,ninguno,llm,2026-11-28,1,Seefeel – Sol.Hz,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 ambient electronic,ninguno,llm,2026-11-22,2,Sensible Soccers – Camminando di Notte,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
+ambient electronica,ninguno,wikidata,2026-12-26,1,"zakè, Ossa & ASC – Microliths and Momentary Drifts",automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 ambient-experimental,experimental-rock,palabras,2026-12-20,2,Wukir Suryadi – The Podium,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 ambient folk,ninguno,llm,2026-11-22,1,BCMC – Stash,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 ambient funk,ninguno,wikidata,2026-12-08,2,Radical Reecer – Pastel Tea : Sunkissed,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
@@ -357,6 +308,8 @@ ambient pop,ninguno,llm,2026-11-22,2,Agnes Obel – The Meaning of Flowers,"revi
 ambient rock,post-rock,llm,2026-11-28,1,Textures – Genotype,,subgenero,,0.72
 ambient slushwave,ninguno,wikidata,2026-12-14,4,memorykeeper7 – 𓀙 𝕭𝖊𝖞𝖔𝖓𝖉 𝖙𝖍𝖊 𝖀𝖓𝖐𝖓𝖔𝖜𝖓 𓅯,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 ambient soundscape,ninguno,wikidata,2026-12-14,1,Parasol – An Eternal Vacation,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+ambient space,ninguno,wikidata,2026-12-26,1,"zakè, Ossa & ASC – Microliths and Momentary Drifts","automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
+ambient space music,ninguno,wikidata,2026-12-26,1,"zakè, Ossa & ASC – Microliths and Momentary Drifts",automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 ambient techno,ninguno,llm,2026-11-28,3,Sonar vs Muslimgauze – Outtakes,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 ambient trance,ninguno,wikidata,2026-12-07,1,Oklou – choke enough,automático: género fuera de la taxonomía (Wikidata Q4993553: ambient trance → chill-out music → electronic music → music → sound),ajeno,,
 ambient trap,ninguno,wikidata,2026-12-20,1,m. c *a – poems / eclipsed,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
@@ -380,6 +333,7 @@ american idol,ninguno,llm,2026-11-22,2,Lauren Alaina – Stages,"revisada: no es
 american melodic death metal,death-metal,palabras,2026-12-25,1,Clad in Shadows – Monuments in Ruin,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 American Metal,ninguno,wikidata,2026-11-28,133,Golgothan – Offering,automático: género fuera de la taxonomía (Wikidata Q2782580: American metal → metal music → music of the United States → rock music → music of North America),generica,metal,
 American Metal Metal,ninguno,llm,2026-11-28,1,Northern Graves – Derelict Heart,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
+american orchestra,ninguno,wikidata,2026-12-26,1,Floating Points & San Francisco Ballet Orchestra – Mere Mortals,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 american primitive,contemporary-folk,llm,2026-11-28,3,Cole Berliner – The Black Door,,subgenero,,0.72
 American primitive banjo,contemporary-folk,llm,2026-11-28,1,Johnny Bell – Mountain States,,subgenero,,0.72
 american primitive guitar,contemporary-folk,llm,2026-11-22,1,Jim O’Rourke – Steamroom 70,,subgenero,,0.72
@@ -591,6 +545,7 @@ avant-vapor,ninguno,wikidata,2026-12-20,1,Geographic Explorer – Hunting Reserv
 Avantasia,ninguno,llm,2026-11-28,6,After Infinity – Beyond Eternity,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 Avante Garde,ninguno,wikidata,2026-12-07,1,Diespnea – Radici,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 Avante-Garde Black Metal,black-metal|experimental-rock,llm,2026-11-28,1,Agenbite Misery – Remorse of Conscience,,subgenero,,0.72
+avante garde jazz,ninguno,wikidata,2026-12-26,1,Mark Turner – Reflections on: The Autobiography of an Ex-Colored Man,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 avante garde metal,ninguno,wikidata,2026-11-29,1,Rushadicus – Night of the Jick Beast,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 avantgarde black metal,ninguno,wikidata,2026-11-29,1,Labor of the Negative – The Triumph of Time and the Disillusioned,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 avantgarde death metal,ninguno,wikidata,2026-12-08,1,Fleshvessel – Obstinacy: Sisyphean Dreams Unfolded,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
@@ -603,6 +558,7 @@ Ayreon,ninguno,llm,2026-11-28,2,Ledmotiv – The Ghost of Carrion,"revisada: gru
 azorean metal,ninguno,wikidata,2026-11-29,1,A Dream of Poe – Katabasis: A Marriage Among Ashes,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 B.B. King,ninguno,llm,2026-11-28,2,Brad “Guitar” Wilson – Boundless,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 back-porch soul music,ninguno,wikidata,2026-12-05,1,"Sassparilla – Honey, I’m Using Again",automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+backpack rap,ninguno,wikidata,2026-12-26,1,Soma79 – Drinking Songs for Children,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Bahrain,ninguno,llm,2026-11-22,1,Osiris – Within a Dream,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 bal folk,contemporary-folk,palabras,2026-12-23,2,Eloise & Co. – avec Elodie,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 Bal-Sagoth,ninguno,wikidata,2026-12-07,1,Anfauglir – Akallabêth,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
@@ -662,6 +618,7 @@ Beck,ninguno,llm,2026-11-22,1,Levi Foster – Appalachian Funk Tree,"revisada: n
 Bedford,ninguno,llm,2026-11-22,1,My Girl The River – Manifest Good Things,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 bedroom,indie-rock,llm,2026-11-22,3,Claud – Me and the Music,,subgenero,,0.72
 bedroom folk,indie-folk|indie-rock,llm,2026-11-28,1,Camille Camille – Enchanted Sea,,subgenero,,0.72
+bedroom inde,ninguno,wikidata,2026-12-26,1,Veronica Everheart – Lighter in the Morning (3/2),automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 bedroom pop,indie-pop|indie-rock,llm,2026-11-22,12,Ari Abdul – THE VOID,,subgenero,,0.72
 bedroom punk,ninguno,wikidata,2026-12-05,1,drug bug – Hell for a Basement,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 bedroom rock,indie-rock,llm,2026-11-22,2,The Sewing Club – Sew,,subgenero,,0.72
@@ -981,6 +938,7 @@ british folk rock,folk-rock|contemporary-folk,llm,2026-11-22,,,,subgenero,,0.72
 british heavy metal,heavy-metal,llm,2026-11-28,1,Tailgunner – Midnight Blitz,,subgenero,,0.72
 british metal,heavy-metal,llm,2026-11-22,,,,subgenero,,0.72
 british music,ninguno,wikidata,2026-12-08,1,Red Telephone – Delay the New Day,automático: género fuera de la taxonomía (Wikidata Q268673: music of the United Kingdom → music of the British Isles → music of Western Europe → music of Northern Europe → music of Europe),ajeno,,
+british orchestra,ninguno,wikidata,2026-12-26,1,"Erland Cooper, BBC Scottish Symphony Orchestra, Freya Goldmark & Janne Nisonen – Dawn Chorus",automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 british rap,ninguno,wikidata,2026-12-08,1,Wretch 32 – Home?,automático: género fuera de la taxonomía (Wikidata Q469343: UK rap → European hip-hop → music of the United Kingdom → hip-hop → music of Europe),ajeno,,
 British Rock,ninguno,llm,2026-11-28,1,Little Barrie – Gravity Freeze,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 british thrash metal,ninguno,wikidata,2026-11-29,1,Xentrix – Allied With the Enemy,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
@@ -1142,6 +1100,7 @@ The Chicago Blues Angels,electric-blues,palabras,2026-12-14,1,Mondo Cortez and T
 Chicago Dog,ninguno,wikidata,2026-12-14,1,Rob Moore “The Wild Boar – Chicago Dog,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 chicago drill,ninguno,wikidata,2026-12-06,1,Thaiboy Digital & swedm® – Paradise,automático: género fuera de la taxonomía (Wikidata Q115691081: Chicago drill → drill → music of Chicago → hip-hop → US bass music),ajeno,,
 Chicago Footwork,ninguno,wikidata,2026-12-14,1,Traxman – Da Mind Of Traxman Vol.3,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+Chicago hip-hop,ninguno,wikidata,2026-12-26,1,G Herbo – Lil Herb,automático: género fuera de la taxonomía (Wikidata Q2963337: Chicago hip-hop → American hip-hop → music of Chicago → hip-hop → music of the United States),ajeno,,
 chicago indie,ninguno,wikidata,2026-11-29,1,Savanna Ruth – The Baseball Diaries,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Chicago jazz,ninguno,llm,2026-11-28,1,Blue Earth Sound – Everything to Remember,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 chicago metal,ninguno,wikidata,2026-12-08,1,Bear Mace – Slaves of the Wolf,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
@@ -1151,6 +1110,7 @@ Chicago Punk,punk,palabras,2026-12-14,1,Sincere Engineer – Probable Claws,alia
 chicago school,ninguno,llm,2026-11-22,1,Jim O’Rourke – Steamroom 70,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 chicago soul,soul-blues,wikidata,2026-12-06,1,Terry Callier – At the Earl of Old Town,automático (Wikidata Q1269729): Chicago soul → rhythm and blues,subgenero,,
 Chicago style blues,ninguno,wikidata,2026-12-14,1,John McDonald & Mark Maxwell – Feeling BLUES,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+chicano rap,ninguno,wikidata,2026-12-26,1,Cypress Hill – Dios Bendiga,automático: género fuera de la taxonomía (Wikidata Q1399695: Chicano rap → Latin hip-hop → gangsta rap → hip-hop → urbano music),ajeno,,
 Children of Bodom,ninguno,llm,2026-11-28,3,Eternity's End – Titanblood,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 Children's Music,ninguno,llm,2026-11-22,1,Ms Rachel – I'm So Happy,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Chilean blues,ninguno,wikidata,2026-12-14,1,Nico Barberan – Away Blues,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
@@ -1251,6 +1211,7 @@ climatewave,ninguno,wikidata,2026-12-14,3,Florida Rains & 2000MC – Shelter In 
 Clint Black,ninguno,llm,2026-11-28,1,Luke Combs – The Way I Am,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 Clive Nolan,ninguno,llm,2026-11-22,1,Osiris – Within a Dream,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Close Enough For Rock'n'Roll,ninguno,llm,2026-11-28,1,NAZARETH – Born Under The Wrong Sign,"revisada: persona, canción, sello, lugar o formato",ninguno,,0.72
+cloud folk,contemporary-folk,palabras,2026-12-26,1,Gintė Preisaitė – Instruments of Forgetting and the Singing Bone,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 cloud rap,ninguno,llm,2026-11-22,1,Trippie Redd – NDA,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 cloud rock,ninguno,wikidata,2026-11-28,1,2070 – Big Blue,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 Clouds,ninguno,llm,2026-11-28,2,Pantheist – Uncanny Times,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
@@ -1266,6 +1227,7 @@ cockcore,ninguno,wikidata,2026-12-23,1,Various Retards – It's Shit-Dabi-Dozi!,
 code red,ninguno,wikidata,2026-12-05,1,The Boxer Rebellion – The Second I'm Asleep,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 Cody Braun,ninguno,llm,2026-11-22,1,Ray Wylie Hubbard – Reel 2 Reel 4 Real,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Coheed and Cambria,ninguno,llm,2026-11-28,2,Psyclops – Bound to Burn: Melody of the Martyr,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
+coke rap,ninguno,wikidata,2026-12-26,1,Clipse – Let God Sort Em Out,automático: género fuera de la taxonomía (Wikidata Q137541541: coke rap → gangsta rap → hardcore hip-hop → hip-hop → popular music),ajeno,,
 Colby Aiken,ninguno,llm,2026-11-28,1,Dustin Arbuckle & The Damnations – Fight Like the Devil or Run Like Hell,"revisada: persona, canción, sello, lugar o formato",ninguno,,0.72
 cold,ninguno,wikidata,2026-11-29,1,Buzzkill – Wasteland,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 cold beat,ninguno,wikidata,2026-11-28,1,Hannah Lew – Hannah Lew,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
@@ -1306,6 +1268,7 @@ Condemned,ninguno,llm,2026-11-28,1,Sermon to the Lambs – Sermon To The Lambs,"
 Connecticut,ninguno,llm,2026-11-22,1,sundots – On the Quay,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Conscious,ninguno,llm,2026-11-28,2,Armand Hammer – Snakes & Ladders,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 conscious hip hop,ninguno,llm,2026-11-28,3,Vince Staples – Cry Baby,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
+Conscious Hip Hop Jazz Rap,ninguno,wikidata,2026-12-26,1,Loyle Carner – hopefully !,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 conscious rap,ninguno,llm,2026-11-28,1,Oddisee & Heno. – From Takoma With Love,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 Consecrated Ground,ninguno,llm,2026-11-22,1,Ann Wilson & Tripsitter – Consecrated Ground,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Conspiracy Of Warheads,ninguno,llm,2026-11-22,1,Eternal – Conspiracy of Warheads,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
@@ -1523,6 +1486,7 @@ dark music,ninguno,wikidata,2026-12-23,1,Atrium Carceri – Somnarch,automático
 Dark Neofolk,ninguno,llm,2026-11-28,1,Moon far away – Acou,propuesta: neofolk / dark folk,ninguno,,0.72
 dark noise,experimental-rock,palabras,2026-12-08,1,Brooddark – Elusive Power,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 The Dark of Our Hymn,ninguno,llm,2026-11-28,1,Marc Silver – The Dark of Our Hymn,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
+dark plugg,ninguno,wikidata,2026-12-26,1,OsamaSon – psykotic,automático: género fuera de la taxonomía (Wikidata Q116679787: dark plugg → plugg music → trap music → US bass music → hip-hop),ajeno,,
 A Dark Poem Part II: Sanguis,ninguno,llm,2026-11-28,1,"Green Carnation – A Dark Poem, Part II: Sanguis","nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 A Dark Poem Part III: The Messiah,ninguno,llm,2026-11-28,1,"Green Carnation – A Dark Poem, Part III: The Messiah Complex","nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 dark pop,ninguno,llm,2026-11-22,1,Ari Abdul – THE VOID,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
@@ -1856,6 +1820,7 @@ drumless hip hop,ninguno,llm,2026-11-28,2,Armand Hammer – Snakes & Ladders,"re
 dsbm,black-metal,llm,2026-11-28,3,Leviathan – Die to This,,subgenero,,0.72
 Duane Eddy,ninguno,llm,2026-11-28,1,Struggle Jennings – Last Name,"revisada: persona, canción, sello, lugar o formato",ninguno,,0.72
 dub,ninguno,llm,2026-11-22,3,Space Afrika – Quiet Storm,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
+dub house,ninguno,wikidata,2026-12-26,1,Loidis – From the Toolkit of Lovers,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 dub music,ninguno,wikidata,2026-12-14,1,"Lee ""Scratch"" Perry – Jungle Lion – The Upsetter Singles 1973: Chapter 1",automático: género fuera de la taxonomía (Wikidata Q212688: dub music → popular music → music → sound → work),ajeno,,
 dub n bass,ninguno,wikidata,2026-12-08,1,Brendon Moeller – Nothing Remains Hidden,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 dub punk,punk,palabras,2026-12-20,1,sapore – Tigri contro Alieni,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
@@ -1904,6 +1869,8 @@ East Borneo,ninguno,wikidata,2026-12-23,1,Theo Nugraha / Gensai Hasegawa – Thu
 East Coast,ninguno,wikidata,2026-12-08,1,AJ Suede – Atomic Justice,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 east coast hip hop,ninguno,llm,2026-11-22,1,Rico Nasty – RX,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 East Coast Rap,ninguno,wikidata,2026-12-08,3,French Montana – Wave Gods 2: Cosmos Brothers (EDITED),automático: género fuera de la taxonomía (Wikidata Q876171: East Coast hip-hop → American hip-hop → hip-hop → music of the United States → popular music),ajeno,,
+east cost hip hop,ninguno,wikidata,2026-12-26,1,xaviersobased – Xavier,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+east cost rap,ninguno,wikidata,2026-12-26,1,xaviersobased – Xavier,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 east java,ninguno,wikidata,2026-12-25,1,Gerogot – Eidoloklas,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 east london,ninguno,wikidata,2026-12-06,1,Amahla – a little hope,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 East Los Angeles,ninguno,wikidata,2026-12-05,1,St. Panther – East Side Love Story,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
@@ -1938,6 +1905,7 @@ el paso,ninguno,llm,2026-11-28,2,Sparta – Cut a Silhouette,"revisada: grupo, p
 elctronica,ninguno,wikidata,2026-12-22,1,Trevor Something – The Shadow,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Eleanor Moss,ninguno,llm,2026-11-22,1,"Elanor Moss – The Knife, The Needle","revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 electric,ninguno,wikidata,2026-12-08,1,The Franklin Electric – Victory Songs,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
+electric bass,ninguno,wikidata,2026-12-26,1,"Linda May Han Oh, Ambrose Akinmusire, Tyshawn Sorey – Strange Heavens","automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 Electric Blues Rock,ninguno,wikidata,2026-12-14,1,Joe Bonamassa – Breakthrough,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 electric guitar,ninguno,llm,2026-11-22,1,Sir Richard Bishop – Hillbilly Erotica,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Electric Swamp Funkin’ Blues,ninguno,llm,2026-11-28,1,Selwyn Birchwood – Electric Swamp Funkin’ Blues,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
@@ -2090,6 +2058,7 @@ ethereal pop,ninguno,wikidata,2026-12-07,2,Grace Power – Act I: Smoke and Mirr
 ethio-jazz,ninguno,wikidata,2026-12-08,1,The Ex – If Your Mirror Breaks,automático: género fuera de la taxonomía (Wikidata Q3591962: Ethio-jazz → jazz → Ethiopic music → popular music → music of Northeast Africa),ajeno,,
 ethiojazz,ninguno,llm,2026-11-28,1,"Witch Prophet – Words Are Spells, Thoughts Are Magic","nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 ethnic metal,ninguno,wikidata,2026-12-08,1,Trivax – The Great Satan,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+ethno jazz,ninguno,wikidata,2026-12-26,1,Mulatu Astatke – Mulatu Plays Mulatu,automático: género fuera de la taxonomía (Wikidata Q1371364: ethno jazz → jazz → popular music → music → sound),ajeno,,
 Ethno-pop,ninguno,wikidata,2026-12-23,1,Jonny Greenwood – Jarak Qaribak: Jalsa,automático: género fuera de la taxonomía (Wikidata Q64055364: ethnic pop → pop music → world music → popular music → music),ajeno,,
 Etta James,ninguno,llm,2026-11-22,1,Tesla – Homage,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Eureka,ninguno,llm,2026-11-22,1,The Western Front – Eureka,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
@@ -2116,6 +2085,7 @@ Exodus,ninguno,llm,2026-11-28,8,Graviton – Graviton,"revisada: grupo, persona,
 exotica,ninguno,llm,2026-11-22,1,Haruomi Hosono – Yours Sincerely,estilo fuera de foco desde el 5-dic-2026,ninguno,,0.72
 Expect No Mercy,ninguno,llm,2026-11-28,1,NAZARETH – Born Under The Wrong Sign,"revisada: persona, canción, sello, lugar o formato",ninguno,,0.72
 experiemental,experimental-rock,llm,2026-11-22,1,Stoned Jesus – Songs to Moon,,subgenero,,0.72
+experiemental hip hop,ninguno,wikidata,2026-12-26,1,Soma79 – Drinking Songs for Children,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Experimental Ambient,ninguno,correccion,2026-12-08,1,Swans – Birthing,corregida a mano (data/correcciones_etiquetas.yaml),ninguno,,1
 experimental big band,ninguno,wikidata,2026-12-06,1,"大友良英, 灰野敬二, Chris Pitsiokos & 中村達也 – On the Impossibility of Change",automático: género fuera de la taxonomía (Wikidata Q98528203: experimental big band → avant-garde jazz → big band → jazz → avant-garde music),ajeno,,
 Experimental Black Metal,black-metal|experimental-rock,llm,2026-11-28,1,Veilburner – All That Glimmers Is Gloam,,subgenero,,0.72
@@ -2133,6 +2103,7 @@ experimental folk rock,ninguno,wikidata,2026-12-08,1,Eli Winter – A Trick of t
 Experimental Folklore,ninguno,llm,2026-11-22,2,sourdure – Outredore,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 experimental guitar,experimental-rock,llm,2026-11-28,1,Marisa Anderson – The Anthology of UnAmerican Folk Music Vol. 1,,subgenero,,0.72
 experimental hip hop,ninguno,wikidata,2026-11-28,16,Armand Hammer – Snakes & Ladders,hip hop: fuera de la taxonomía (revisado en la muestra B1),ninguno,,
+experimental indie,experimental-rock,palabras,2026-12-26,1,Veronica Everheart – Lighter in the Morning (3/2),alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 experimental jazz,ninguno,wikidata,2026-12-06,1,Elori Saxl & Henry Solomon – Seeing Is Forgetting,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Experimental Metal,experimental-rock,llm,2026-11-28,7,Veilburner – All That Glimmers Is Gloam,,subgenero,,0.72
 experimental music,ninguno,llm,2026-11-28,1,Panda Bear – pb band live 25 at power station,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
@@ -2180,6 +2151,7 @@ fantasy metal,heavy-metal,llm,2026-11-22,1,Gloryhammer – Space 1993: Wrath of 
 fantasy synth,ninguno,wikidata,2026-12-06,5,Fogweaver – Dragonfly,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Far And Wide,ninguno,llm,2026-11-22,1,The Pineapple Thief – Far and Wide,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 farm emo,ninguno,wikidata,2026-12-05,1,Nora Kelly Band – So Wrong for So Long,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+farm-rock,ninguno,wikidata,2026-12-26,1,Idle County – Long Gone Saviors,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Farmhand Blues,ninguno,wikidata,2026-12-08,1,Randy Lee Riviere – Farmhand Blues,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 faroese,ninguno,llm,2026-11-22,1,Eivør – Tungl,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Faroese Metal,ninguno,llm,2026-11-28,1,Eivør – Tungl,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
@@ -2356,6 +2328,7 @@ funeral folk,contemporary-folk,palabras,2026-12-08,1,Bridget Hayden and The Appa
 A Funeral in Purgatory,ninguno,wikidata,2026-12-07,2,Blind Equation – A Funeral in Purgatory,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Funeral Synth,ninguno,wikidata,2026-12-20,1,Ancient Pyres – Sous la férule des météores,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 funk,ninguno,llm,2026-11-22,8,Toro y Moi – Unusua,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
+funk chic,ninguno,wikidata,2026-12-26,1,Say She She – Cut & Rewind,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 funk rock,ninguno,llm,2026-11-22,2,Nickelback – Everything Under the Sun,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Funk Soul,ninguno,llm,2026-11-28,1,Karate Boogaloo – Access All Areas,fuera de la taxonomía,ninguno,,0.72
 funktronica,ninguno,llm,2026-11-28,2,Jungle – Sunshine,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
@@ -2377,6 +2350,7 @@ future city pop,ninguno,wikidata,2026-12-20,4,Baptism Solitude – Substitute Di
 future folk,contemporary-folk,palabras,2026-12-14,1,Dumama – Towards an Expanse,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 future folklore,ninguno,wikidata,2026-12-14,1,Dumama – Towards an Expanse,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 future funk,synthwave,wikidata,2026-12-08,23,Frosly – All Night To Cry,automático (Wikidata Q80725127): future funk → vaporwave,subgenero,,
+future fusion,ninguno,wikidata,2026-12-26,1,Kassa Overall – Cream,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 future garage,ninguno,llm,2026-11-28,2,Jacques Greene – jg,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 Future Jazz,ninguno,wikidata,2026-12-08,3,Ibrahim Alfa Jnr – Infinite Black Inside,automático: género fuera de la taxonomía (Wikidata Q1136331: nu jazz → jazz → electronica → popular music → electronic music),ajeno,,
 Future Nausea,ninguno,llm,2026-11-28,1,Spanish Love Songs – Future Nausea,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
@@ -2487,6 +2461,7 @@ Gone with the Devil,ninguno,llm,2026-11-28,2,Yoth Iria – Gone With the Devil,"
 Gong,ninguno,llm,2026-11-22,1,TROY REDFERN – Astral Doorways,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Gong rock,ninguno,wikidata,2026-12-05,1,SCOTT ARCHIBALD the id project – Sol Caravan,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 gonzo neo-vaudeville,ninguno,wikidata,2026-12-05,1,The Claudettes – Garage Glamour,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+goo core,ninguno,wikidata,2026-12-26,1,galen tipton & Shmu – dewCLAWS,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Good As Gold,ninguno,llm,2026-11-28,7,Reclus.É – The World Can't Take Much More,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 Good As Gold Group,ninguno,llm,2026-11-28,7,156/Silence – From a Distance,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 gore cover art,ninguno,wikidata,2026-12-20,1,Devastrosity – Eviscerating Desolation,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
@@ -2501,6 +2476,7 @@ gospel blues,ninguno,wikidata,2026-12-08,1,Robert Finley – Hallelujah! Don't L
 gospel music,ninguno,llm,2026-11-22,,,,ninguno,,0.72
 gospel rap,ninguno,wikidata,2026-12-06,1,1k Phew & Timbaland – SEVEN TRUMPETS,automático: género fuera de la taxonomía (Wikidata Q2238236: Christian hip-hop → hip-hop → Christian music → popular music → religious music),ajeno,,
 Gospel roots,americana,palabras,2026-12-23,1,The McCrary Sisters – Love Is The Only Key,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
+gospel soul,ninguno,wikidata,2026-12-26,1,Annie & The Caldwells – Can’t Lose My (Soul),automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Goth,goth-rock,llm,2026-11-22,6,Then Comes Silence – Requiem Ballroom,,subgenero,,0.72
 goth metal,symphonic-metal,llm,2026-11-28,1,Stitched Up Heart – Medusa,,subgenero,,0.72
 Goth Music,goth-rock,palabras,2026-12-20,1,Kommission Z80 – Hegemony,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
@@ -2723,6 +2699,7 @@ high speed metal,heavy-metal,palabras,2026-12-20,1,Sculforge – Cosmic Crusade 
 Highway Shoes,ninguno,llm,2026-11-22,1,THE UGLY GUYS – Highway Shoes,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 hip hop,ninguno,llm,2026-11-22,,,,ninguno,,0.72
 hip hop culture,ninguno,wikidata,2026-12-20,1,T.O.P – Another Dimension,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
+Hip-hop Instrumental,post-rock,palabras,2026-12-26,1,Zo! & Tall Black Guy – Expansions,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 hip hop instrumentals,ninguno,wikidata,2026-12-08,1,Estee Nack – Estee Nack: SUPER NACK,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 hip hop lo-fi,indie-rock,palabras,2026-12-14,2,Ca 96 – Night In Jogjakarta,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 hip-hop-rap,ninguno,wikidata,2026-12-20,1,Goya Gumbani – Warlord of the Weejuns,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
@@ -2766,6 +2743,7 @@ house music,ninguno,wikidata,2026-11-28,3,Peking Duk – Paradise,automático: g
 The House Must Win,ninguno,llm,2026-11-28,1,Mick Flannery – The House Must Win,"revisada: persona, canción, sello, lugar o formato",ninguno,,0.72
 House Of Cards,ninguno,llm,2026-11-28,1,The Amity Affliction – House of Cards,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 House of the Rising Sun,ninguno,llm,2026-11-28,1,Purple Bluze – hey y’all,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
+House Progressive,prog-rock,wikidata,2026-12-26,1,Zo! & Tall Black Guy – Expansions,automático (Wikidata Q915152): progressive house → progressive electronic dance music,subgenero,,
 Houston,ninguno,llm,2026-11-22,1,Leon III – Candy Cigarettes,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Hudson,ninguno,llm,2026-11-22,1,"Babehoven – I see them, I see me","revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Huey Piano Smith,ninguno,llm,2026-11-28,1,Mitch Woods – A Night in New Orleans,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
@@ -3033,6 +3011,8 @@ jazz beats,ninguno,wikidata,2026-12-20,1,Toshiki Soejima & Nahokimama – Scene,
 jazz-blues,ninguno,llm,2026-11-28,1,Lo Steele – Only A Drop,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 Jazz Corner,ninguno,llm,2026-11-28,1,Robin Katz – Hypnos,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 jazz crossover,ninguno,wikidata,2026-12-20,1,Naná Rizinni – Epiblast,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+jazz drumming,ninguno,wikidata,2026-12-26,1,Billy Hart – Multidirectional,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
+jazz drums,ninguno,wikidata,2026-12-26,1,Billy Hart – Multidirectional,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Jazz Experimental Hip-Hop,experimental-rock,palabras,2026-12-20,1,Sheldon Agwu – Kintsugi,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 jazz-folk,contemporary-folk,palabras,2026-12-20,1,Fergus McCreadie – The Shieling,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 Jazz-Funk,ninguno,llm,2026-11-28,1,Thundercat – Distracted,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
@@ -3048,6 +3028,7 @@ jazz poetry,ninguno,wikidata,2026-12-08,1,Soul Coughing – Live 2024,automátic
 jazz pop,ninguno,llm,2026-11-22,1,Dave Stewart – The Way It Was Back Then,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 jazz rap,ninguno,wikidata,2026-12-05,1,Your Old Droog – Bread & Butter,automático: género fuera de la taxonomía (Wikidata Q255406: jazz rap → hip-hop → popular music → music → sound),ajeno,,
 jazz rock,ninguno,llm,2026-11-22,3,Morphine – Cocoon,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
+jazz saxophone,ninguno,wikidata,2026-12-26,1,Mark Turner – Reflections on: The Autobiography of an Ex-Colored Man,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 jazz trio,ninguno,wikidata,2026-12-20,1,Okonski – Entrance Music,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 jazz vibes,ninguno,wikidata,2026-12-20,1,Toshiki Soejima & Nahokimama – Scene,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 jazz-vibraphone,ninguno,wikidata,2026-12-20,1,Patricia Brennan – Of the Near and Far,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
@@ -3183,6 +3164,7 @@ Justin Pickard,ninguno,llm,2026-11-28,1,Michael Falzarano – Sunrise Over the U
 Justin Townes Earle,ninguno,llm,2026-11-22,1,Bill Scorzari – Sidereal Days (Day 2,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Justin Townes Earle songs,ninguno,llm,2026-11-28,1,Sammy Brue – The Journals,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 K-Pop,ninguno,llm,2026-11-22,2,Ateez – Golden Hour: Part.6,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
+K-Rock,ninguno,wikidata,2026-12-26,1,Nmixx – Blue Valentine,automático: género fuera de la taxonomía (Wikidata Q6432024: Korean rock → rock music → music of South Korea → popular music → music of Korea),generica,rock,
 Kalikshetra Black Metal,ninguno,wikidata,2026-11-29,1,Nirriti – Dhrupad Anutpada (ধ্রুপদ অনুৎপাদ): Apophatic Ragas of Non-Origination,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Kampfar,ninguno,llm,2026-11-28,3,Bokkerijders – Crush Kill Destroy,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 Kanonenfieber,ninguno,llm,2026-11-28,2,Non Est Deus – Blessings and Curses,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
@@ -3237,6 +3219,7 @@ Koe Wetzel,ninguno,llm,2026-11-22,1,Randy Rogers Band – Songbook,"revisada: no
 komponist,ninguno,llm,2026-11-28,2,Jah Wobble & Tian Qiyi – Mystic Liverpool: The Beatles Psychedelic Psongbook,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 kontrabass,ninguno,llm,2026-11-28,2,Jah Wobble & Tian Qiyi – Mystic Liverpool: The Beatles Psychedelic Psongbook,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 korean folk music,contemporary-folk,palabras,2026-12-08,1,Huremic – Seeking Darkness,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
+Korean hip-hop,ninguno,wikidata,2026-12-26,1,BTS – Arirang,automático: género fuera de la taxonomía (Wikidata Q6431989: Korean hip-hop → Asian hip-hop → music of South Korea → hip-hop → music of Asia),ajeno,,
 korean pop,ninguno,wikidata,2026-11-29,1,VANTA – ECLIPSE,automático: género fuera de la taxonomía (Wikidata Q213665: K-pop → A-pop → music of South Korea → popular music → music of Asia),ajeno,,
 korean rock,ninguno,llm,2026-11-22,1,Sailor Honeymoon – The Worst of Sailor Honeymoon,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 kosmiche,psychedelic-rock,llm,2026-11-22,1,Nick Jonah Davis – Rose Delta Rising,,subgenero,,0.72
@@ -3648,6 +3631,7 @@ Milwaukee,ninguno,llm,2026-11-22,1,Snag – All the Cages Holding Us Will One Da
 mincecore,grindcore|hardcore,wikidata,2026-12-08,1,Haggus – Destination Extinction,"automático (Wikidata Q18915482): mincecore → grindcore, hardcore punk",subgenero,,
 Mind Trap,ninguno,wikidata,2026-12-08,1,Inhuman Condition – Mind Trap,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 Minimal,ninguno,llm,2026-11-22,2,Immersion – What Is Lost Will Return,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
+minimal ambient,ninguno,wikidata,2026-12-26,1,zakè – Cantus for Winter in Six Parts,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 minimal composition,ninguno,wikidata,2026-12-25,1,Those Who Walk Away – Afterlife Requiem,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 minimal electronic,ninguno,wikidata,2026-12-20,1,Daniel Knutz – Echoes,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 minimal folk,contemporary-folk,palabras,2026-12-20,1,Tiny Vipers – Tormentor,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
@@ -3761,6 +3745,7 @@ mpb rock,ninguno,wikidata,2026-11-28,1,Pedro Mizutani – NOVA BOSSA: aquele abr
 Muddy Waters,ninguno,llm,2026-11-28,3,Altered Five Blues Band – Hammer & Chisel,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 mumble rap,ninguno,wikidata,2026-12-20,1,Young Thug – UY Scuti,automático: género fuera de la taxonomía (Wikidata Q30638997: mumble rap → hip-hop → popular music → music → sound),ajeno,,
 Municipal Waste,ninguno,llm,2026-11-28,3,Zerre – Rotting on a Golden Throne,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
+munt punk,punk,palabras,2026-12-26,1,Skinner – New Wave Vaudeville,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 Murder Rap,ninguno,wikidata,2026-12-23,1,DJ Die Soon – My Brothel The Wind,automático: género fuera de la taxonomía (Wikidata Q1139136: horrorcore → hip-hop → horror fiction → popular music → speculative fiction),ajeno,,
 Murderpop,ninguno,wikidata,2026-12-08,1,Crippling Alcoholism – Camgirl,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Muscle Shoals,ninguno,llm,2026-11-22,1,The Family – Delusions of Grandeur,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
@@ -3802,6 +3787,7 @@ nature/landscapes,ninguno,llm,2026-11-22,1,Saor – Caledonia,"revisada: no es u
 nature synth,ninguno,wikidata,2026-12-20,1,Uruketo – Breaching the Surface,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 naturewave,ninguno,wikidata,2026-12-14,2,memorykeeper7 – ˖ ⊹𝓗𝓮𝓶𝓵𝓲𝓰𝓪 𝓥𝓪𝓽𝓽𝓮𝓷𝓯𝓪𝓵𝓵𝓮𝓽⊹𓍢ִ໋`⋅,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 nautical metal,ninguno,wikidata,2026-12-20,1,Elcano – The First Circumnavigation Of The World,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+NEA Jazz Master,ninguno,wikidata,2026-12-26,1,Billy Hart – Multidirectional,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Near-Death Travel Services,ninguno,wikidata,2026-12-08,1,Deadguy – Near-Death Travel Services,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 Nearly Human,ninguno,llm,2026-11-22,1,TODD RUNDGREN – Live At The Ritz NYC 1989,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Nechochwen,ninguno,llm,2026-11-28,5,Sunscorched – Blood of the Badlands,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
@@ -3890,6 +3876,7 @@ New York,ninguno,llm,2026-11-22,13,Computerwife – Born From a Wish,"revisada: 
 New York Death Metal,death-metal,palabras,2026-12-08,1,Castrator – Coronation of the Grotesque,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 The New York Dolls,ninguno,llm,2026-11-22,1,Velveteen Queen – The Greater Good,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 new york hardcore,hardcore,palabras,2026-12-08,1,Agnostic Front – Echoes In Eternity,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
+new york hip hop,ninguno,wikidata,2026-12-26,1,xaviersobased – Xavier,automático: género fuera de la taxonomía (Wikidata Q876171: East Coast hip-hop → American hip-hop → hip-hop → music of the United States → popular music),ajeno,,
 new zealand,ninguno,llm,2026-11-28,4,Utilize the Remains – Meaningless Existence,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 New Zealand Metal,ninguno,llm,2026-11-28,2,Utilize the Remains – Meaningless Existence,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 Newcastle,ninguno,llm,2026-11-22,1,SATAN – Out Of The Fire 1981-85,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
@@ -3985,6 +3972,7 @@ nu metal,alternative-metal,taxonomia,2026-11-22,,,ya es alias de la taxonomía,s
 nu metal gnostic,alternative-metal,palabras,2026-12-14,2,Jaxxon James – Witness to Collapse,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 nu-metalcore,metalcore|alternative-metal,llm,2026-11-28,1,Axty – The Pain Made Me Who I Am,,subgenero,,0.72
 nu punk,pop-punk,wikidata,2026-12-06,1,Jack Kays – Call It What You Want,automático (Wikidata Q58809444): nu-punk → pop-punk,subgenero,,
+nu soul,soul-blues,wikidata,2026-12-26,1,Pan Amsterdam – Panarama,automático (Wikidata Q131272): soul → rhythm and blues,subgenero,,
 nucore,ninguno,wikidata,2026-12-05,1,Elwood Stray – Descending,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 nude cover art,ninguno,wikidata,2026-12-20,1,Yuki Noise Wall / Lord Cernunnos / strxndxd – MyLittleCumShrine,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Nueva Cancion,singer-songwriter,wikidata,2026-12-23,1,Naomi in Blue – Is This Body Mine?,automático (Wikidata Q1151259): nueva canción → singer-songwriter music,subgenero,,
@@ -4054,6 +4042,7 @@ Opeth,ninguno,wikidata,2026-11-28,21,Hyperion – Elysia,"automático: en Wikida
 Orangeville Blues & Jazz Festival,ninguno,wikidata,2026-12-20,1,Larry Kurtz & The Law Breakers – Take A Ride,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 orchestral,ninguno,llm,2026-11-22,2,Superfan – My Piledriver Heart,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 orchestral black metal,black-metal,palabras,2026-12-08,1,Anfauglir – Akallabêth,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
+orchestral jazz,ninguno,wikidata,2026-12-26,1,Resavoir – Themes for Dreams,automático: género fuera de la taxonomía (Wikidata Q3807537: orchestral jazz → jazz → popular music → music → sound),ajeno,,
 Orchestral Metal,ninguno,llm,2026-11-28,1,Voivod & Orchestre symphonique de Québec – Symphonique,propuesta: symphonic metal (coherente con «symphonic metal» → ninguno),ninguno,,0.72
 orchestral pop,indie-pop,correccion,2026-11-28,1,Paula Kelley – Blinking as the Starlight Burns Out,corregida a mano (data/correcciones_etiquetas.yaml),subgenero,,1
 Orchestral Rock,ninguno,wikidata,2026-11-29,2,Ledmotiv – The Ghost of Carrion,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
@@ -4130,6 +4119,7 @@ Paul Williams,ninguno,llm,2026-11-22,1,HARMONY IN MY HEAD – The Music That Ins
 Pavey Ark,ninguno,llm,2026-11-22,1,"Mayer’s Picks – the Best of 2026 (So Far), the Albums","revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Paysage d'Hiver,ninguno,llm,2026-11-28,2,Old Sorcery – The Outsider,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 peace punk,punk|hardcore,llm,2026-11-22,1,Straw Man Army – True North,,subgenero,,0.72
+peak time techno,ninguno,wikidata,2026-12-26,1,DJ Koze – Music Can Hear Us,automático: género fuera de la taxonomía (Wikidata Q111182811: peak time techno → techno → electronic dance music → club/dance music → electronic music),ajeno,,
 peasant metal,symphonic-metal,llm,2026-11-28,1,Netherwilds – Peasant Rising,,subgenero,,0.72
 pedal steel,ninguno,llm,2026-11-22,1,Jeffrey Silverstein – Doggone,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Pelican,ninguno,llm,2026-11-28,2,Only Echoes – Born Adrift,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
@@ -4312,6 +4302,7 @@ progressive doom death metal,ninguno,wikidata,2026-11-29,1,Gold Spire – Steps 
 progressive doom metal,ninguno,wikidata,2026-11-29,2,Gold Spire – Steps into Shadow,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Progressive Electro,ninguno,wikidata,2026-11-29,1,Pyrroline – Ambiguity,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 progressive electronic,ninguno,wikidata,2026-11-28,1,Tangerine Dream – 50 Years of Phaedra: At the Barbican,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+progressive electronic music,ninguno,wikidata,2026-12-26,1,Caterina Barbieri & Bendik Giske – At Source,automático: género fuera de la taxonomía (Wikidata Q79784514: progressive electronic music → synth music → progressive music → electronic music → music),ajeno,,
 progressive folk,prog-rock|contemporary-folk,llm,2026-11-28,1,Motorpsycho – The Gaia II Space Corps,,subgenero,,0.72
 progressive funk,ninguno,wikidata,2026-12-23,1,Matt Tecu + Fernando Perdomo – Getting Warmer,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Progressive Grindcore,grindcore,llm,2026-11-28,1,Carbon Tomb – Passage to a Neutron Star,,subgenero,,0.72
@@ -4467,6 +4458,7 @@ rap rock,ninguno,llm,2026-11-22,1,Kid Rock – Halfway 2 Jesus,"revisada: no es 
 rapcore,alternative-metal,llm,2026-11-28,2,Skindred – You Got This,,subgenero,,0.72
 raptor house,ninguno,wikidata,2026-12-20,1,DJ Babatr – Root Echoes,automático: género fuera de la taxonomía (Wikidata Q5071702: changa tuki → house music → Latin electronic music → Latin dance → electronic dance music),ajeno,,
 Rapture,ninguno,llm,2026-11-28,3,Soliloquium – Upheaval,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
+Rare Groove,ninguno,wikidata,2026-12-26,1,Sven Wunder – Daybreak,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 Rarely Unable,ninguno,llm,2026-11-28,7,Great Falls – The Bite That Grows Up,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 Rauhnåcht,ninguno,llm,2026-11-28,2,Bokkerijders – Crush Kill Destroy,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 Raunch'n'Roll Live,ninguno,llm,2026-11-22,1,BLACK OAK ARKANSAS – When Electricity Came To Arkansas Vol 1,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
@@ -4484,6 +4476,7 @@ Ray Charles,ninguno,llm,2026-11-28,2,THE GREIG TAYLOR BAND – Take A Left,"revi
 Ray Hangen,ninguno,llm,2026-11-22,1,Albert Castiglia – Grits & Glory,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Ray Philips,ninguno,llm,2026-11-22,1,BUDGIE – Running From My Soul The MCA Years 1973-75,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Ray West,ninguno,llm,2026-11-28,1,Spread Eagle – The Brutal Divine,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
+real emo,post-hardcore,palabras,2026-12-26,1,Good Sleepy – CONSTANT HUMMING,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 real is back,ninguno,wikidata,2026-12-08,1,De’Wayne – june,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 The Real Life Thing,ninguno,llm,2026-11-28,1,Shooting Daggers – The Real Life Thing,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 real music,ninguno,wikidata,2026-12-05,1,Nashpaints – Everyone Good Is Called Molly,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
@@ -4498,6 +4491,7 @@ Red Bazar,ninguno,wikidata,2026-12-08,1,Tiger Moth Tales – A Visit To Trading 
 The Red Chord,ninguno,wikidata,2026-12-08,1,Pathogenic – Crowned In Corpses,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 The Red Clay Strays,ninguno,llm,2026-11-22,1,Charles Wesley Godwin – Christian Name,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 RED CRK,ninguno,wikidata,2026-11-28,1,Cult of Luna – In the Shadow of Your Shadow,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+red deer club label,ninguno,wikidata,2026-12-26,1,Stealing Sheep – GLO (Girl Life Online),automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Red Devil Lye,ninguno,wikidata,2026-12-20,1,Walk That Walk – Red Devil Lye,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Red Eye Temple,ninguno,wikidata,2026-12-08,1,Bergfried – Romantik III,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 red hot chili peppers,ninguno,wikidata,2026-12-06,1,Quarters – I HOPE THIS ISN'T THE END OF THE WORLD,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
@@ -4730,6 +4724,7 @@ Scottish Metal,ninguno,llm,2026-11-28,5,in:tides – In:Tides,"revisada: grupo, 
 scottish music,ninguno,llm,2026-11-28,2,Carla J. Easton – I Think That I Might Love You,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 Scrapper Blackwell,ninguno,llm,2026-11-28,1,Christopher Wyze & The Tellers – Naptown Blues,"revisada: persona, canción, sello, lugar o formato",ninguno,,0.72
 screamo,post-hardcore,llm,2026-11-22,2,heaven in her arms – The End of Purification,,subgenero,,0.72
+screamo rap,post-hardcore,wikidata,2026-12-26,1,Davido – 5ive,"automático (Wikidata Q9334632): screamo rap → emo, post-hardcore",subgenero,,
 Scumbag,ninguno,llm,2026-11-28,2,Hanging Garden – Dream Death,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 sea punk,punk,palabras,2026-12-22,1,Bussy Kween Power Trip – Coming With The Strap,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 Sean Coleman,ninguno,llm,2026-11-28,1,Sean Coleman Project – Apropos of Nothing,"revisada: persona, canción, sello, lugar o formato",ninguno,,0.72
@@ -4903,6 +4898,7 @@ Soul Salvation,ninguno,wikidata,2026-12-08,1,The Soul of John Black – Soul Sal
 Soul Temptation,ninguno,wikidata,2026-12-08,1,Brainstorm – Plague Of Rats,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 soulful,soul-blues,wikidata,2026-11-29,1,Nûs – Shapes of Longing,automático (Wikidata Q131272): soul → rhythm and blues,subgenero,,
 soulful blues,ninguno,wikidata,2026-12-22,1,Joe Bonamassa – Breakthrough,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+Soulful House,ninguno,wikidata,2026-12-26,1,Zo! & Tall Black Guy – Expansions,automático: género fuera de la taxonomía (Wikidata Q60729751: soulful house → house music → electronic dance music → club/dance music → electronic music),ajeno,,
 The Soulkeeper,ninguno,wikidata,2026-12-22,1,Mother Blues with Gerald McClendon – Sleeping While the River Runs,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 Soulmass,ninguno,llm,2026-11-28,1,Wraithstorm – Revenant,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 soultrainonline.de,ninguno,wikidata,2026-12-25,1,Tomas Janzon – Jazz Diary,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
@@ -4950,6 +4946,7 @@ speed garage,ninguno,correccion,2026-12-08,2,Kettama – Archangel,corregida a m
 speed metal. thrash metal,ninguno,wikidata,2026-12-08,1,Ültra Raptör – Fossilized,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Speed Thrash Metal,heavy-metal|thrash,llm,2026-11-22,1,SATAN – Out Of The Fire 1981-85,,subgenero,,0.72
 speedcore,ninguno,correccion,2026-12-14,5,OtiWolf & Antcubingx – No-Clipped From Reality,corregida a mano (data/correcciones_etiquetas.yaml),ninguno,,1
+spiritiual jazz,ninguno,wikidata,2026-12-26,1,Florian T M Zeisig – A New Life,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Spiritmuse Records,ninguno,llm,2026-11-22,1,Kahil El’Zabar – Sketches For Trane,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Spiritual Jazz,ninguno,llm,2026-11-28,1,Carlos Niño & Friends – Bubble Bath for Giants,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 spiritual punk,ninguno,llm,2026-11-22,1,Straw Man Army – True North,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
@@ -5131,6 +5128,7 @@ Technical Thrash Metal,thrash,llm,2026-11-28,7,Miscreance – Reminiscence,,subg
 techno,ninguno,llm,2026-11-22,2,Jeremiah Chiu – Edge Conditions,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 techno-industrial,ebm,palabras,2026-12-20,2,Caustic – Fiend I,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 techno kayō,synth-pop,wikidata,2026-12-20,4,Yellow Magic Orchestra – YMO TRANS ATLANTIC TOUR LONDON 10/16/1979,automático (Wikidata Q11319232): techno kayō → techno-pop,subgenero,,
+techno minimal,ninguno,wikidata,2026-12-26,1,Ela Minus – DÍA,automático: género fuera de la taxonomía (Wikidata Q1430587: minimal techno → techno → minimal EDM → electronic dance music → minimal electronic music),ajeno,,
 techno punk,punk,palabras,2026-12-08,1,The Wants – Bastard,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 teen pop,ninguno,llm,2026-11-22,1,Tokio Hotel – Encore,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Teitanblood,ninguno,llm,2026-11-28,2,TodoMal – Graveyards of Joy,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
@@ -5310,6 +5308,7 @@ Trondheim,ninguno,llm,2026-11-22,1,Jordan Sand – Baby Ghost,"revisada: no es u
 trop rock,ninguno,llm,2026-11-28,1,Caroline Jones – Good Omen,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 tropical funk,ninguno,wikidata,2026-12-22,1,Antibalas – Hourglass,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 tropical house,ninguno,wikidata,2026-12-07,2,Justin Bieber – SWAG II,automático: género fuera de la taxonomía (Wikidata Q18342587: tropical house → house music → electronic dance music → club/dance music → electronic music),ajeno,,
+tropical pop,ninguno,wikidata,2026-12-26,2,Hollie Cook – Shy Girl,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 tropical rock,ninguno,llm,2026-11-28,1,Caroline Jones – Good Omen,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 Troubadourly Yours,ninguno,llm,2026-11-22,1,Scott Cook – Troubadourly Yours,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 true black metal,black-metal,palabras,2026-12-20,2,Nordjevel – Damnous,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
@@ -5505,6 +5504,7 @@ West Coast swing,aor,palabras,2026-12-08,1,Big Al Dorn & The Blues Howlers – S
 West Covina,ninguno,wikidata,2026-12-22,1,Fleshmangled – Morphing Into Despised Victimology,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 West End,ninguno,llm,2026-11-28,1,Jenny Colquitt – Pockets Full of Rain,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 West Orange,ninguno,llm,2026-11-22,1,GDP – Cross Off Matthew,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
+West Point,ninguno,wikidata,2026-12-26,1,Annie & The Caldwells – Can’t Lose My (Soul),"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 West Springfield,ninguno,wikidata,2026-12-22,1,Restraining Order – First Four Years Odds & Sods,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 West Texas Exiles,ninguno,llm,2026-11-22,1,Dallas Burrow – Modern Day Vagabond,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 West Virginia,ninguno,llm,2026-11-28,1,Paul The Resonator – Unchained,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
