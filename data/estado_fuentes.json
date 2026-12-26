@@ -4924,16 +4924,15 @@
   "errores_disco": []
  },
  "clasificacion": {
-  "version_reglas": "c1125899d572",
-  "huella": "b2c546295bba",
+  "version_reglas": "12cf57c3df72",
+  "huella": "ddc27458441a",
   "candidatos": "dd3964fc1023",
   "fecha": "2026-12-26",
-  "discos": 21805,
-  "cambian_subgenero_segunda_pasada": 0,
-  "etiquetas_pendientes": 0,
+  "discos": 21771,
+  "cambian_subgenero": 324,
   "acierto": {
-   "calibracion": 83.3,
-   "prueba": 64.7
+   "calibracion": 81.9,
+   "prueba": 64.4
   },
   "descartes_por_motivo": {
    "clasificación: otra versión de «Low End Love Songs (2024)»": 1,
@@ -5251,7 +5250,7 @@
    "clasificación: no es un disco nuevo («1998–2003» en el título)": 1,
    "clasificación: no es un disco nuevo («1957-61» en el título)": 1,
    "clasificación: no es un disco nuevo («1973-1975» en el título)": 1,
-   "clasificación: fuente mixta y ningún subgénero de la taxonomía": 4177,
+   "clasificación: fuente mixta y ningún subgénero de la taxonomía": 4210,
    "clasificación: sin datos aún (fuente mixta y ninguna etiqueta; se reintenta al llegar etiquetas)": 1035,
    "clasificación: fuera de la ventana 2025-01-01 – 2027-06-26 (2018-02-16)": 1,
    "clasificación: EP según Deezer": 136,
@@ -5358,6 +5357,17 @@
     "discos": 21805,
     "cambian_subgenero_segunda_pasada": null,
     "etiquetas_pendientes": 13,
+    "acierto": {
+     "calibracion": 83.3,
+     "prueba": 64.7
+    }
+   },
+   {
+    "fecha": "2026-12-26",
+    "version_reglas": "c1125899d572",
+    "huella": "b2c546295bba",
+    "discos": 21805,
+    "cambian_subgenero": null,
     "acierto": {
      "calibracion": 83.3,
      "prueba": 64.7
