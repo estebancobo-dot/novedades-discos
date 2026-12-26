@@ -774,6 +774,7 @@ fuentes:
     # aquí va primero el título y luego el artista: "ALBUM REVIEW: Crown In The Grave – Trivium"
     - '^ALBUM REVIEW:\s*(?P<titulo>.+?)\s+[–-]\s+(?P<artista>[^–\n]+)$'
   nota: '(?i)Rating:\s*(?P<nota>\d{1,2}(?:\.\d)?\s*/\s*10)'
+  busqueda_inversa: {nota_en: texto}      # las que el RSS ya no da
 
 - id: blabbermouth
   nombre: Blabbermouth – noticias (metal y hard rock)

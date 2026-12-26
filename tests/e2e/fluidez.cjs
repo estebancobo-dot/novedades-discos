@@ -123,15 +123,19 @@ function analizar(frames) {
   async function abrir(red4g) {
     const ctx = await b.newContext({ viewport: { width: 412, height: 780 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block' });
     const cov = { n: 0, kb: 0, lista: [], hostsMalos: new Set(), imgMaxKb: 0, imgMax: '' }, pipe = { libre: 0 };
+    // con un desvío (`route`) Playwright apaga la memoria del navegador, y Chrome 161 vuelve a pedir cada foto que ya tiene: aquí se le devuelve al momento y sin contarla, como
+    // haría esa memoria. Cada página que se abre empieza de cero. Que una foto no se baje dos veces de verdad lo mira N9.494 (web.mjs), con la memoria encendida
+    const tengo = new Set(); ctx.on('request', rq => { if (rq.isNavigationRequest()) tengo.clear(); });
     const pesada = (kb, u) => { if (kb > cov.imgMaxKb) { cov.imgMaxKb = kb; cov.imgMax = u.slice(-60); } };
     if (!REAL) await ctx.route(u => !/^https?:\/\/(localhost|127\.0\.0\.1)/.test(u.href) && !URL_EXTERNA?.startsWith(u.origin), async r => {
       const rq = r.request();
       if (rq.resourceType() !== 'image') return r.abort().catch(() => {});
+      if (tengo.has(rq.url())) return r.fulfill({ status: 200, contentType: 'image/png', body: PNG, headers: { 'access-control-allow-origin': '*' } }).catch(() => {});
       const u = rq.url(), ext = (u.match(/\.(webp|avif)/) || [])[1] || 'jpg', w = +((u.match(/\/(\d+)x\1/) || u.match(/front-(\d+)/) || u.match(/-(\d+)\.avif/) || [])[1]) || 250;
       const kb = (KB[ext][w] || KB[ext][250]); cov.n++; cov.kb += kb; cov.lista.push(u.slice(-40)); pesada(kb, u); if (!URL_EXTERNA && !hostOk(u)) cov.hostsMalos.add(new URL(u).hostname);
       const ahora = Date.now(), fin = Math.max(ahora + RTT, pipe.libre) + kb * 1024 / BW * 1000; pipe.libre = fin;
       await new Promise(x => setTimeout(x, fin - ahora));
-      await r.fulfill({ status: 200, contentType: 'image/png', body: PNG, headers: { 'access-control-allow-origin': '*' } }).catch(() => {});
+      await r.fulfill({ status: 200, contentType: 'image/png', body: PNG, headers: { 'access-control-allow-origin': '*' } }).then(() => tengo.add(u)).catch(() => {});
     });
     else ctx.on('request', rq => { if (rq.resourceType() === 'image' && !rq.url().startsWith(BASE)) { cov.n++; } });
     ctx.on('response', async r => { try { if (r.request().resourceType() !== 'image' || !r.url().startsWith(BASE)) return; const n = +(r.headers()['content-length'] || 0) / 1024 || (await r.body()).length / 1024; pesada(Math.round(n), r.url()); } catch (e) {} });       // imágenes propias (img/…): su tamaño real

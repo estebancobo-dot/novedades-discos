@@ -335,8 +335,8 @@ busqueda_inversa:
     - {id: echoesanddust, nombre: "Echoes and Dust", web: "https://www.echoesanddust.com", sin_pedir_hasta: 2027-01-23}      # las cuatro con esta fecha pidieron verificación o dieron 403 el 24-dic, tras seis cargas cortas en un día: descansan 30 días
     - {id: northerntransmissions, nombre: "Northern Transmissions", web: "https://www.northerntransmissions.com"}
     - {id: makingascene, nombre: "Making a Scene", web: "https://www.makingascene.org"}
-    - {id: boolintunes, nombre: "Boolin Tunes", web: "https://boolintunes.com"}
-    - {id: musicomh, nombre: "musicOMH", web: "https://www.musicomh.com"}
+    - {id: boolintunes, nombre: "Boolin Tunes", web: "https://boolintunes.com", nota_en: pagina}
+    - {id: musicomh, nombre: "musicOMH", web: "https://www.musicomh.com", nota_en: pagina}
     - {id: firenote, nombre: "The Fire Note", web: "https://thefirenote.com", frase_quitar: '^.{0,160}?\[\d{4}\]\s*'}
     - {id: sleepingshaman, nombre: "The Sleeping Shaman", web: "https://www.thesleepingshaman.com", sin_pedir_hasta: 2027-01-23}
     - {id: narc, nombre: "NARC", web: "https://www.narcmagazine.com", sin_pedir_hasta: 2027-01-23}
@@ -356,11 +356,11 @@ busqueda_inversa:
     - {id: rockatnight, nombre: "Rock At Night", web: "https://www.rockatnight.com"}
     # 24-dic (N9.657), buscadas por subgénero. Primera reseña en la prueba: 53, 71, 37 · 34, 31, 17, 14 y 11 discos. Synthwave: SynthpopWorld lo cubre, pero son anuncios, no reseñas
     - {id: idieyoudie, nombre: "I Die: You Die", web: "https://www.idieyoudie.com"}
-    - {id: progressivesubway, nombre: "The Progressive Subway", web: "https://theprogressivesubway.com"}
+    - {id: progressivesubway, nombre: "The Progressive Subway", web: "https://theprogressivesubway.com", nota_en: texto}
     - {id: thesoundboard, nombre: "The Soundboard", web: "https://thesoundboardreviews.com"}
     - {id: joyzine, nombre: "Joyzine", web: "https://joyzine.org", secciones: {aceptan: ['^album-reviews$']}}      # aparte lleva sencillos y conciertos
     - {id: metaltalk, nombre: "MetalTalk", web: "https://www.metaltalk.net", sin_pedir_hasta: 2027-01-23}
-    - {id: noizze, nombre: "Noizze", web: "https://noizze.co.uk"}
+    - {id: noizze, nombre: "Noizze", web: "https://noizze.co.uk", nota_en: pagina}
     - {id: igloo, nombre: "Igloo", web: "https://igloomag.com"}
     - {id: femmetal, nombre: "Femmetal", web: "https://femmetal.rocks"}
   solo_titulares_reglas: {es_resena_blanca: ['\breviews?\b'], secciones: {aceptan: ['review', '^albums$']}}       # en estas solo vale lo que dice «review»
@@ -369,27 +369,29 @@ busqueda_inversa:
   por_mapa:
     - {id: outofrage, nombre: "Out of Rage", mapa: ["https://www.outofrage.net/blog-posts-sitemap.xml"], resena: '/post/review-'}
     - {id: wonderboxmetal, nombre: "Wonderbox Metal", mapa: ["https://wonderboxmetal.com/sitemap.xml"], resena: '-review/$'}
-    - {id: diymag, nombre: "DIY", mapa: ["https://diymag.com/reviewssitemap.xml"], resena: '/review/album/'}
-    - {id: bpm_revista, nombre: "Beats Per Minute", mapa: ["https://beatsperminute.com/sitemap.xml"], resena: '/reviews/album-review'}
+    - {id: diymag, nombre: "DIY", mapa: ["https://diymag.com/reviewssitemap.xml"], resena: '/review/album/', nota_en: pagina}
+    - {id: bpm_revista, nombre: "Beats Per Minute", mapa: ["https://beatsperminute.com/sitemap.xml"], resena: '/reviews/album-review', nota_en: pagina}
     - {id: hhvmag, nombre: "HHV Mag", mapa: ["https://www.hhv-mag.com/wp-sitemap.xml"], solo_mapas: 'posts-review', resena: '/review/', sin_frase: true}
-    - {id: wallofsound, nombre: "Wall of Sound", mapa: ["https://www.wallofsoundau.com/sitemap.xml"], resena: '/reviews/'}
+    - {id: wallofsound, nombre: "Wall of Sound", mapa: ["https://www.wallofsoundau.com/sitemap.xml"], resena: '/reviews/', nota_en: pagina}
     - {id: heavyblog, nombre: "Heavy Blog Is Heavy", mapa: ["https://www.heavyblogisheavy.com/sitemap-posts.xml"], resena: '/20\d\d/'}
     - {id: relix, nombre: "Relix", mapa: ["https://relix.com/sitemap-index-1.xml"], resena: '/reviews/detail/'}
-    - {id: lambgoat, nombre: "Lambgoat", mapa: ["https://lambgoat.com/sitemap.xml"], resena: '/albums/\d+/', sin_frase: true}
-    - {id: eliteextremophile, nombre: "The Elite Extremophile", mapa: ["https://theeliteextremophile.com/sitemap.xml"], resena: '/album-review-', sin_frase: true}
-    - {id: hollermag, nombre: "Holler", mapa: ["https://holler.country/sitemap-reviews.xml"], resena: '/reviews/album-review/', sin_frase: true}
+    - {id: lambgoat, nombre: "Lambgoat", mapa: ["https://lambgoat.com/sitemap.xml"], resena: '/albums/\d+/', sin_frase: true, nota_en: pagina}
+    - {id: eliteextremophile, nombre: "The Elite Extremophile", mapa: ["https://theeliteextremophile.com/sitemap.xml"], resena: '/album-review-', sin_frase: true, nota_en: pagina}
+    - {id: hollermag, nombre: "Holler", mapa: ["https://holler.country/sitemap-reviews.xml"], resena: '/reviews/album-review/', sin_frase: true, nota_en: pagina}
     - {id: rockingmagpie, nombre: "The Rocking Magpie", mapa: ["https://rockingmagpie.wordpress.com/sitemap.xml"], resena: '/20\d\d/', sin_frase: true}
     - {id: auralaggravation, nombre: "Aural Aggravation", mapa: ["https://auralaggravation.com/sitemap.xml"], resena: '/20\d\d/\d\d/\d\d/(?!listen|watch)', frase_quitar: '^.{0,80}?\d{4} Christopher Nosnibor\s*'}
     - {id: chicagobluesguide, nombre: "Chicago Blues Guide", mapa: ["https://www.chicagobluesguide.com/blog-posts-sitemap.xml"], resena: '/post/', sin_frase: true}
     # sin mapa web: su lista de reseñas por páginas (`paginas` = cuántas la primera vez: hasta enero de 2025)
-    - {id: punknews, nombre: "Punknews.org", lista: "https://www.punknews.org/reviews?page={pagina}", paginas: 20, resena: '/review/\d+/'}
-    - {id: scenepointblank, nombre: "Scene Point Blank", lista: "https://www.scenepointblank.com/reviews/?page={pagina}", paginas: 25, resena: '/reviews/(?!browse/)[^/]+/[^/]+/$', trozos: 2}
+    - {id: punknews, nombre: "Punknews.org", lista: "https://www.punknews.org/reviews?page={pagina}", paginas: 20, resena: '/review/\d+/', nota_en: pagina}
+    - {id: scenepointblank, nombre: "Scene Point Blank", lista: "https://www.scenepointblank.com/reviews/?page={pagina}", paginas: 25, resena: '/reviews/(?!browse/)[^/]+/[^/]+/$', trozos: 2, nota_en: pagina}
     - {id: metaltrenches, nombre: "Metal Trenches", lista: "https://metaltrenches.com/reviews?page={pagina}", paginas: 25, resena: '/reviews/.+-\d+$', texto: '^(.+?) \(Album Review\)'}
     - {id: bigtakeover, nombre: "The Big Takeover", lista: "https://bigtakeover.com/reviews", resena: '/recordings/', texto: '^(.+?)(?: \([^()]*\))?$'}
     - {id: seaoftranquility, nombre: "Sea of Tranquility", lista: "https://www.seaoftranquility.org/reviews.php", resena: 'op=showcontent&id=\d+$', texto: '^(.+?)[ †*]*$', sin_frase: true}
-    - {id: kerrang, nombre: "Kerrang!", lista: "https://www.kerrang.com/categories/album-reviews/p{pagina}", paginas: 20, resena: '/album-review-'}
+    - {id: kerrang, nombre: "Kerrang!", lista: "https://www.kerrang.com/categories/album-reviews/p{pagina}", paginas: 20, resena: '/album-review-', nota_en: pagina}
   palabras_de_resena: [album, review, reviews, first, listen, the, a, an, and, by, of, s, lp, ep, cd, new, deluxe, edition]      # lo único que puede sobrar al quitar artista y disco
-  frases_por_carga: 60     # las revistas `por_mapa` dan la frase página a página: las que falten, en la siguiente carga
+  # páginas de reseña que se abren por revista y carga; las que falten, en la siguiente. De ahí salen la frase (`por_mapa`) y la nota (`nota_en: pagina`). Con `nota_en: texto`
+  # la nota viene en la lista de WordPress, 50 por petición. Medido el 26-dic: 13 revistas la publican. Blues Rock Review también, pero pidió verificación: no se le pide
+  paginas_por_carga: 100
   no_es_resena: ['\binterview\b', '\bpremiere[sd]?\b', '\bnews\b', '\btour dates?\b', '\bannounces?\b', '\bplaylist\b', '\bbest of (20\d\d|the (year|month|week|decade))\b', '\bunveils?\b', '\[(photos|video|song review)\]', '\bshares?\b.*\b(from|single|video|track)\b', '\b(gig|single|live) review\b', '\breleases?\b.*\bsingle\b', '\bpodcast\b', '\breveals?\b.*\btrack ?list\b', '/(news|interviews?|features?|lists?)/']
   # el titular o la dirección deben encajar con alguna de estas (vacía = todo vale)
   es_resena_blanca: ['\breviews?\b', 'reseña', 'rezension', 'critique', 'album', '\blp\b', '\bep\b']
