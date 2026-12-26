@@ -1,8 +1,8 @@
 {
  "cuenta": {
-  "datos": 154,
-  "fallo": 15,
-  "navegador": 30,
+  "datos": 156,
+  "fallo": 11,
+  "navegador": 32,
   "sin_prueba": 6,
   "rechazada": 1,
   "general": 26,
@@ -652,11 +652,11 @@
     "R33",
     "R36"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "R37 · ejecucion_sin_parar: ok (datos)",
     "R38 · modulos_con_prueba: ok (datos)",
-    "R39 · rendimiento_movil: fallo",
+    "R39 · rendimiento_movil: ok (datos)",
     "R12 · llm_sin_pago: ok (datos)",
     "R32 · web:mi_lista: pasa en el navegador",
     "R32 · web:calendario: pasa en el navegador",
@@ -917,7 +917,7 @@
     "U9",
     "U10"
    ],
-   "nivel": "fallo",
+   "nivel": "navegador",
    "detalle": [
     "U1 · web:U1: pasa en el navegador",
     "U2 · web:U2: pasa en el navegador",
@@ -928,7 +928,7 @@
     "U7 · web:U7: pasa en el navegador",
     "U8 · web:U8: pasa en el navegador",
     "U9 · web:U9: pasa en el navegador",
-    "U10 · rendimiento_movil: fallo",
+    "U10 · rendimiento_movil: ok (datos)",
     "U10 · web:U10: pasa en el navegador"
    ]
   },
@@ -1333,13 +1333,13 @@
     "X18",
     "U10"
    ],
-   "nivel": "fallo",
+   "nivel": "navegador",
    "detalle": [
     "X15 · web:X15: pasa en el navegador",
     "X16 · web:X16: pasa en el navegador",
     "X17 · web:X17: pasa en el navegador",
     "X18 · web:X18: pasa en el navegador",
-    "U10 · rendimiento_movil: fallo",
+    "U10 · rendimiento_movil: ok (datos)",
     "U10 · web:U10: pasa en el navegador"
    ]
   },
@@ -1543,11 +1543,11 @@
     "N5",
     "N6"
    ],
-   "nivel": "fallo",
+   "nivel": "datos",
    "detalle": [
     "N1 · prueba:tests/test_separacion_codigo_datos.py: la ejecutan las Pruebas en cada subida",
     "N2 · prueba:tests/test_auditoria.py::test_cumplida_solo_si_se_hizo_lo_pedido: la ejecutan las Pruebas en cada subida",
-    "N3 · rendimiento_movil: fallo",
+    "N3 · rendimiento_movil: ok (datos)",
     "N3 · portadas_de_casa: ok (datos)",
     "N4 · web:X31: pasa en el navegador",
     "N4 · web:X32: pasa en el navegador",

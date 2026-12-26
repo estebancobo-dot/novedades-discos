@@ -1,12 +1,12 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-26 20:59 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T20:58:57+00:00.
+Escrito solo el 2026-12-26 21:06 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T21:06:16+00:00.
 
 ## Cuánto está hecho
 
-- **Requisitos**: 338 de 359 en verde (**94 %**) · 🟡 aviso 9 · 🔴 fallo 6 · ⚫ sin comprobar 6
-- **Tus peticiones del chat**: 184 de 312 cumplidas (**59 %**); 102 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
-- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 16/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
+- **Requisitos**: 342 de 359 en verde (**95 %**) · 🟡 aviso 9 · 🔴 fallo 3 · ⚫ sin comprobar 5
+- **Tus peticiones del chat**: 188 de 312 cumplidas (**60 %**); 98 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 - **Tareas cerradas**: 679 hechas · 639 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
 
 ## Publicado, a la espera de que digas si vale
@@ -37,12 +37,9 @@ Escrito solo el 2026-12-26 20:59 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R13: Clasificación correcta — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 41 validaciones seguidas en rojo)
-- 🔴 R39: Rendimiento móvil ≥ 90 — **sin tarea que lo arregle** (lleva 4 validaciones seguidas en rojo)
-- 🔴 U10: Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente — **sin tarea que lo arregle** (lleva 4 validaciones seguidas en rojo)
-- 🔴 N3: Velocidad medida de los listados y de la navegación entre ellos; portadas que faltan copiadas a la propia web (Q085) — **sin tarea que lo arregle** (lleva 4 validaciones seguidas en rojo)
-- 🔴 R49: Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz), ni pares de títulos casi iguales sin unir, ni datos que se contradicen — **sin tarea que lo arregle** (lleva 4 validaciones seguidas en rojo)
+- 🔴 R13: Clasificación correcta — **sin tarea que lo arregle** (lleva 3 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 42 validaciones seguidas en rojo)
+- 🔴 R49: Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz), ni pares de títulos casi iguales sin unir, ni datos que se contradicen — **sin tarea que lo arregle** (lleva 5 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
@@ -61,20 +58,16 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q016 (mensaje 1): Plan corto antes de programar y un commit por fase — falta R34
 - Q027 (mensaje 13): Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14) — falta R46
 - Q038 (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) — falta P4
-- Q042 (mensaje 43): Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar — falta R39
 - Q043 (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? — falta P4
 - Q046 (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) — falta P4
 - Q051 (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden — falta R44
 - Q052 (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas) — falta P4, R13
 - Q053 (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada — falta P4
-- Q056 (mensaje 73): Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos en la web — falta U10
 - Q058 (mensaje 76): Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) — falta R13
 - Q061 (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82) — falta R44
 - Q068 (mensaje 85): Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados — falta R47
 - Q070 (mensaje 85): Cómo se decidieron los géneros y subgéneros — falta R46
 - Q073 (mensaje 88): Adelante con la propuesta de géneros tal cual (y de dónde la he sacado) — falta R46
-- Q082 (mensaje 109): Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, portadas lentas, filtros que no funcionan — falta U10
-- Q095 (mensaje 143): ¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del plan al 75 % semanal y 68 % de contexto) — falta N3
 - Q114 (mensaje 204): Tidal abre el navegador y no la app (Spotify sí abre la app); en la web Spotify sale destacado y Tidal con lupa (solo búsqueda): arreglarlo; auditar con rigor todo el sistema y algoritmia de carga de datos, fase por fase: qué fases hay, qué estudio del arte, qué herramientas, webs, APIs, frameworks e IAs se usan; y decidir yo cómo seguir sin que el usuario tenga que elegir — falta N0.19
 - Q115 (mensaje 205): Por qué las fases son así, qué hacen las apps profesionales, qué frameworks, proyectos de GitHub, persistencia, tolerancia a fallos y modelos se usan; cómo saber cuántos discos se publican en el mundo cada día, cuáles nos aplican y de ahí información normal, críticas e información especialista — falta N0.19
 - Q163 (mensaje 324): Persistencia en ficheros de texto guardados en git en 2026 es absurda; los cambios explicados son cosméticos, no profundos ni profesionales; exige análisis a fondo de la parte de datos nueva — falta N9.101

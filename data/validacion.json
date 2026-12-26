@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-26T20:58:57+00:00",
+ "fecha": "2026-12-26T21:06:16+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -48,9 +48,8 @@
    "ok": 3
   },
   "web": {
-   "ok": 268,
-   "fallo": 3,
-   "sin_comprobar": 2
+   "ok": 272,
+   "sin_comprobar": 1
   }
  },
  "requisitos": {
@@ -187,7 +186,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "clasificar",
-   "rojo_seguidas": 2
+   "rojo_seguidas": 3
   },
   "R14": {
    "estado": "ok",
@@ -314,7 +313,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 41
+   "rojo_seguidas": 42
   },
   "R27": {
    "estado": "ok",
@@ -440,15 +439,14 @@
    "fase_duena": "orquestacion"
   },
   "R39": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Rendimiento móvil ≥ 90",
    "comprobaciones": [
     "rendimiento_movil"
    ],
    "severidad": "bloquea",
-   "fase_duena": "web",
-   "rojo_seguidas": 4
+   "fase_duena": "web"
   },
   "R40": {
    "estado": "ok",
@@ -1480,7 +1478,7 @@
    "fase_duena": "web"
   },
   "U10": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente",
    "comprobaciones": [
@@ -1488,8 +1486,7 @@
     "web:U10"
    ],
    "severidad": "bloquea",
-   "fase_duena": "web",
-   "rojo_seguidas": 4
+   "fase_duena": "web"
   },
   "E11": {
    "estado": "ok",
@@ -2021,7 +2018,7 @@
    "fase_duena": "orquestacion"
   },
   "N3": {
-   "estado": "fallo",
+   "estado": "ok",
    "capa": "web",
    "texto": "Velocidad medida de los listados y de la navegación entre ellos; portadas que faltan copiadas a la propia web (Q085)",
    "comprobaciones": [
@@ -2029,8 +2026,7 @@
     "portadas_de_casa"
    ],
    "severidad": "vigila",
-   "fase_duena": "web",
-   "rojo_seguidas": 4
+   "fase_duena": "web"
   },
   "N4": {
    "estado": "ok",
@@ -3210,7 +3206,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "consolidar",
-   "rojo_seguidas": 4
+   "rojo_seguidas": 5
   },
   "R50": {
    "estado": "ok",
@@ -3674,7 +3670,7 @@
    "fase_duena": "web"
   },
   "X315": {
-   "estado": "sin_comprobar",
+   "estado": "ok",
    "capa": "web",
    "texto": "La portada de la ficha sale al momento de nuestra copia y la de 1.200 px del original entra encima, también al ampliarla; con mala conexión no se pide",
    "comprobaciones": [
@@ -5028,18 +5024,18 @@
    "ejemplos": []
   },
   "rendimiento_movil": {
-   "estado": "fallo",
-   "valor": 89,
-   "detalle": "Lighthouse móvil 89 (mínimo 90) · 2026-12-26 · LCP 3.7 s · bloqueo 90 ms · 1035 elementos",
+   "estado": "ok",
+   "valor": 96,
+   "detalle": "Lighthouse móvil 96 (mínimo 90) · 2026-12-26 · LCP 2.8 s · bloqueo 80 ms · 1036 elementos",
    "ejemplos": [
     "fecha: 2026-12-26",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 3.7 s",
-    "tbt: 90 ms",
+    "lcp: 2.8 s",
+    "tbt: 80 ms",
     "cls: 0",
-    "fcp: 0.9 s",
-    "elementos: 1035",
-    "peso: Total size was 902 KiB"
+    "fcp: 1.0 s",
+    "elementos: 1036",
+    "peso: Total size was 1,272 KiB"
    ]
   },
   "web_publicada": {
@@ -5244,12 +5240,9 @@
   },
   "W8": {
    "total": 18,
-   "ok": 16,
-   "faltan": [
-    "U10",
-    "R39"
-   ],
-   "lista": false
+   "ok": 18,
+   "faltan": [],
+   "lista": true
   },
   "W9": {
    "total": 9,
@@ -5367,21 +5360,20 @@
   }
  },
  "totales": {
-  "ok": 338,
+  "ok": 342,
   "aviso": 9,
-  "fallo": 6,
-  "sin_comprobar": 6
+  "fallo": 3,
+  "sin_comprobar": 5
  },
  "por_severidad": {
   "bloquea": {
-   "ok": 139,
-   "fallo": 2
+   "ok": 141
   },
   "vigila": {
-   "ok": 199,
+   "ok": 201,
    "aviso": 9,
-   "fallo": 4,
-   "sin_comprobar": 2
+   "fallo": 3,
+   "sin_comprobar": 1
   },
   "info": {
    "sin_comprobar": 4
@@ -5389,8 +5381,8 @@
  },
  "peticiones": {
   "total": 313,
-  "cumplida": 184,
-  "pendiente": 102,
+  "cumplida": 188,
+  "pendiente": 98,
   "rechazada": 1,
   "sin_comprobar": 26,
   "lista": [
@@ -5696,10 +5688,8 @@
     "id": "Q042",
     "mensaje": 43,
     "pide": "Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar",
-    "estado": "pendiente",
-    "faltan": [
-     "R39"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q043",
@@ -5807,10 +5797,8 @@
     "id": "Q056",
     "mensaje": 73,
     "pide": "Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos en la web",
-    "estado": "pendiente",
-    "faltan": [
-     "U10"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q057",
@@ -6001,10 +5989,8 @@
     "id": "Q082",
     "mensaje": 109,
     "pide": "Revisar la web de arriba a abajo en detalle: carga en español y pasa a inglés, márgenes mal entre widgets, portadas lentas, filtros que no funcionan",
-    "estado": "pendiente",
-    "faltan": [
-     "U10"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q083",
@@ -6094,10 +6080,8 @@
     "id": "Q095",
     "mensaje": 143,
     "pide": "¿Está todo apuntado de verdad en el plan y la agenda? (con capturas: la carga de 2025 a medias y el uso del plan al 75 % semanal y 68 % de contexto)",
-    "estado": "pendiente",
-    "faltan": [
-     "N3"
-    ]
+    "estado": "cumplida",
+    "faltan": []
    },
    {
     "id": "Q096",
