@@ -159,9 +159,24 @@ def huella(config, t: str) -> bytes:
     return _sincronizada(config, t).huella(t, por_mes=por_meses(config, t)).encode()
 
 
+class PerdidaDeDatos(RuntimeError):
+    """Una fase iba a dejar muchos menos registros de los que había. Se para ANTES de escribir: lo guardado sigue como estaba."""
+
+
+def _que_no_se_pierda(config, t: str, quedan: int) -> None:
+    c = (config.get("almacen") or {}).get("freno") or {}
+    if t not in (c.get("tablas") or []):
+        return
+    habia = cuantas(config, t)
+    if habia >= int(c["desde"]) and quedan < habia * float(c["minimo"]):
+        raise PerdidaDeDatos(f"{t}: había {habia} y se iban a guardar {quedan} (mínimo, el {float(c['minimo']):.0%}). No se ha escrito nada. "
+                             "Si es a propósito, cambiar almacen.freno en data/config.yaml")
+
+
 def escribir(config, t: str, filas, default=None) -> dict:
     """Guarda la lista entera: el JSON (si hay doble escritura) y el almacén, tocando en éste solo lo que cambió."""
     filas = list(filas)
+    _que_no_se_pierda(config, t, len(filas))
     por_mes = por_meses(config, t)
     if not usa(config, t):
         _json_escribir(config, t, filas, default)
@@ -191,4 +206,5 @@ def terminar(config, fase: str) -> None:
         return
     a = _db(config)
     a.verificar(fase)
-    a.checkpoint()
+    if not a.checkpoint():
+        print(f"##[warning]{fase}: otro proceso tiene cogido el almacén; su fichero aún no tiene lo último (se vuelve a intentar antes de subirlo)", flush=True)

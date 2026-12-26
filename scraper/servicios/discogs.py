@@ -4,7 +4,7 @@ from __future__ import annotations
 import os
 import re
 
-from ..util import normalizar, similitud
+from ..util import mismos_numeros, normalizar, similitud
 from .comun import Servicio
 
 
@@ -27,11 +27,13 @@ class Discogs(Servicio):
         if d is None:
             self._recordar_404(k)
             return []
-        mejor = max(d.get("releases", []), key=lambda r: similitud(r.get("title"), titulo), default=None)
+        mejor = max((r for r in d.get("releases", []) if mismos_numeros(r.get("title"), titulo)), key=lambda r: similitud(r.get("title"), titulo), default=None)
         res = []
         if mejor and similitud(mejor.get("title"), titulo) >= self.parecido:
             tipo = "master" if mejor.get("type") == "master" else "release"
             res = self._discogs_estilos(tipo, str(mejor["id"]))
+            if f"dg:{tipo}:{mejor['id']}" not in self.cache:          # la ficha no contestó: no es «sin estilos»
+                return []
         self.cache[k] = res
         return res
 

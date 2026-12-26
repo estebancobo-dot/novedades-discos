@@ -25,6 +25,9 @@ almacen:
   caches: [musicbrainz]
   # N9.102-P4: candidatos, discos y descartados también viven en el almacén (scraper/datos_io.py; fichero `rutas.almacen_datos`, fuera de git).
   tablas: [candidato, disco, descartado]
+  # Antes de guardar: si una fase deja menos de `minimo` (parte de lo que había), se para sin escribir. Antes, una lista vacía borraba todos los meses y el control
+  # de cada fase solo miraba que quedara algo. `desde`: con menos registros que esto (pruebas, humo) no se mira.
+  freno: {tablas: [candidato, disco], desde: 1000, minimo: 0.8}
   por_mes: [disco]         # N9.658: además de los candidatos, se guardan en un fichero por mes (data/discos/AAAA-MM.jsonl.gz): caben más años
   # true = además se escriben los JSON (data/candidatos/*, data/discos/*, descartados.json) y mandan si cambian por fuera:
   # sirve para comparar las dos vías. Solo se puede poner false cuando TODAS las fases lean del almacén (hoy mapear, artistas, web… leen el JSON).
@@ -60,7 +63,7 @@ recogida:
   max_discos_con_fallo: 0.01        # N9.403: parte de los discos que pueden fallar al emparejar sin parar la carga (mínimo 20)
   log_cada_discos: 50               # cada cuántos discos emparejados se escribe una línea de avance
   guardar_mb_cada_seg: 120          # cada cuántos segundos se vacía a disco la caché de MusicBrainz durante el emparejado
-  guardar_bandcamp_cada: 25         # cada cuántos discos aceptados se vacía a disco la caché de Bandcamp
+  guardar_bandcamp_cada: 25         # cada cuántas páginas de Bandcamp abiertas se vacía a disco su caché
   # Lo leído de cada fuente se guarda al momento; si la recogida se corta y se relanza
   # antes de N horas, esas fuentes no se vuelven a leer (0 = no reutilizar nunca).
   horas_validez_lecturas: 30
@@ -127,6 +130,9 @@ peticiones:
   espera_max_seg: 120            # tope de una espera con retroceso
   # Tope del retroceso TOTAL de una petición y cortacircuitos: tras N fallos seguidos de un servidor se salta el resto de sus URLs en esta ejecución (0 = no).
   espera_total_max_seg: 60
+  errores_pasajeros:             # N9.671: servicios que dicen «demasiado deprisa» u «ocupado» con un 200 y {"error": {"code": …}}: se espera y se repite; nunca se guarda
+    api.deezer.com: [4, 700]
+    wikidata.org: [maxlag, ratelimited, readonly]
   cortacircuitos_fallos: 5
   cortacircuitos_por_host: {musicbrainz.org: 30}   # MusicBrainz da 503 por rachas y es la fuente crítica: más margen
   retroceso_aleatorio: 0.25      # hasta un 25 % más de espera al azar (evita que todos los hilos reintenten a la vez)

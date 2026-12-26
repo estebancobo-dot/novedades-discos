@@ -22,6 +22,11 @@ concurrency:
   group: publicar-rama
   cancel-in-progress: false
 
+# Un `git fetch` que se queda callado se corta al minuto y el checkout lo reintenta solo (26-dic: uno estuvo 45 min colgado y paró la cola de publicación)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
 jobs:
   fusionar:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
@@ -31,7 +36,7 @@ jobs:
       RAMA: ${{ github.event.workflow_run.head_branch || github.ref_name }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           ref: ${{ github.event.workflow_run.head_branch || github.ref_name }}
           fetch-depth: 0
@@ -43,7 +48,7 @@ jobs:
           echo "Commits por delante de main: $n"
           # (desde N1.2 las cargas de datos viven en la rama `datos`: ya no hay que esperar a que acaben)
           if [ "$n" = "0" ]; then echo "listo=no" >> "$GITHUB_OUTPUT"; else echo "listo=si" >> "$GITHUB_OUTPUT"; fi
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         if: steps.previo.outputs.listo == 'si'
         with:
           python-version: "3.12"
@@ -60,7 +65,7 @@ jobs:
           python -m scraper.ramas superponer --excluir=data/cache/http/        # N1.3: el código no guarda datos; la prueba usa los de la rama `datos`
           git show origin/datos:data/validacion.json > /tmp/validacion_base.json     # N9.479: con qué se compara la puerta
           python -m scraper.web          # N9.479: la web entera con el código de esta rama, como en Pruebas; antes faltaban las páginas d/ y a/ y salían rojos falsos
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         if: steps.previo.outputs.listo == 'si'
         with: {node-version: "22"}
       - name: Prueba en navegador y puerta de validación
@@ -90,7 +95,7 @@ jobs:
             fi
           fi
           if [ "$reutiliza" = no ]; then
-            npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2
+            npm ci --ignore-scripts --omit=optional --no-audit --no-fund      # versiones exactas de todo: package-lock.json
             scripts/instalar_chromium.sh
             tests/e2e/web_paralelo.sh site || echo "La prueba en navegador tiene fallos: la puerta decide"
           fi
@@ -121,7 +126,7 @@ jobs:
             # una petición recién abierta tarda unos segundos en saber si se puede fusionar (7-dic: el primer intento falló solo
             # por eso): se reintenta hasta 8 veces
             for i in 1 2 3 4 5 6 7 8; do
-              gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$n/merge" -f merge_method=merge && break
+              gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$n/merge" -f merge_method=merge -f sha="$(git rev-parse FETCH_HEAD)" && break
               [ "$i" = 8 ] && { echo "::error::no se pudo fusionar la petición $n"; exit 1; }
               sleep 8
             done

@@ -25,6 +25,7 @@ class Servicio:
         self.de_cache = Counter()    # las contestadas con la caché HTTP
         self.consultas_omitidas = Counter()   # E2: preguntas que no hizo falta hacer (ya resuelto con otras fuentes)
         self.fallos = Counter()      # E6: sin respuesta útil (estado ≠ 200, corte de red o JSON roto), por servicio
+        self.sin_respuesta = Counter()      # las que ni contestaron: no gastan tope, pero cuentan para avisar (con el servicio caído del todo no salía ningún aviso)
         self.vacias = Counter()      # E6: respondió 200 con un JSON vacío ({} o []): señal de formato cambiado o servicio caído
         self.estado_ultimo = threading.local()   # E7: estado HTTP de la última petición de ESTE hilo (404 ≠ error)
 
@@ -62,6 +63,7 @@ class Servicio:
             return None
         except (Prohibido, ConnectionError):
             self.fallos[servicio] += 1
+            self.sin_respuesta[servicio] += 1
             return None
         self._contar(servicio, r)
         self.estado_ultimo.v = r.estado
@@ -82,11 +84,11 @@ class Servicio:
         suele ser un formato cambiado o un servicio caído; se anota en estado_fuentes.json y se imprime."""
         pct, minimo = float(self.cfg.get("aviso_vacio_pct", 80)), int(self.cfg.get("aviso_vacio_min_llamadas", 30))
         out = []
-        for sv, n in sorted(self.consultas.items()):
+        for sv, n in sorted((self.consultas + self.sin_respuesta).items()):
             malas = self.fallos[sv] + self.vacias[sv]
             if n >= minimo and malas * 100 / max(n, 1) > pct:
                 out.append(f"{sv}: {malas} de {n} respuestas sin datos ({round(malas * 100 / n)} %)")
-        return out
+        return out + [f"{sv}: ha dejado de contestar a propósito ({motivo})" for sv, motivo in sorted(self.bloqueos.items())]
 
     # E7: «no existe» (404) también se recuerda, con caducidad, para no repetir la pregunta cada día
     def _no_existe(self, clave: str) -> bool:

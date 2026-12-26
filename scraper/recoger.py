@@ -452,7 +452,7 @@ def fase_reglas(c):
     fusionar = getattr(c, "fusionar", False)
     previos = _cargar_previos(config, "candidato")
     previos.update(_cargar_previos(config, "disco"))
-    salida = []
+    salida, guardadas = [], bc.abiertas if bc else 0
     for d in discos:
         grupo, m = d["items"], d.get("mb") or {}
         previo = previos.get(_slug(d["clave"])) if fusionar else None      # N9.654: un disco que ya está se juzga con todo lo que se sabe, no solo con lo leído hoy
@@ -513,8 +513,9 @@ def fase_reglas(c):
             continue
         salida.append(_disco(d, fecha, exacta, origen, pistas, sec, por_id, hoy, previos, bc,
                              int(rec.get("descripciones_max", 5))))
-        if bc and len(salida) % int(rec.get("guardar_bandcamp_cada", 25)) == 0:
+        if bc and bc.abiertas - guardadas >= int(rec.get("guardar_bandcamp_cada", 25)):        # páginas abiertas, no discos: se reescribía entero 968 veces sin nada nuevo
             bc.guardar()
+            guardadas = bc.abiertas
     if bc:
         bc.guardar()
     c.fuera = set()

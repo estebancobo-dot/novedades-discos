@@ -224,7 +224,7 @@ def leer_agregador(nav: Navegador, url: str, cfg: dict) -> list[dict] | None:
     """→ [{medio, nota, frase, url}] o None si no se pudo leer (bloqueo, robots, error)."""
     try:
         r = nav.get(url)
-    except (Bloqueado, Prohibido):
+    except (Bloqueado, Prohibido, ConnectionError):      # si el agregador no contesta, el disco sigue con lo demás (Deezer, portada, géneros)
         return None
     if r.estado != 200:
         return None
