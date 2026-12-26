@@ -4280,10 +4280,47 @@
    "cache_nuevos": 0
   },
   "referencias": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-26T02:31:46+00:00",
-   "segundos": 0,
-   "estimado_seg": 151
+   "segundos": 83,
+   "estimado_seg": 151,
+   "fin": "2026-12-26T02:33:12+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -45.0,
+   "servicios": {
+    "metacritic.com": {
+     "red": 0,
+     "cache": 3,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0
+    },
+    "api.listenbrainz.org": {
+     "red": 1,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 3817,
+     "hallados": 1,
+     "bytes": 3108770
+    },
+    "musicbrainz.org": {
+     "red": 13,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 1,
+     "ms": 1954,
+     "5xx": 9,
+     "intentos_503_global": 6,
+     "intentos_503_search": 3,
+     "bytes": 38960,
+     "hallados": 4
+    }
+   },
+   "peticiones": 14,
+   "cache_nuevos": 1
   }
  },
  "ejecucion": {
@@ -4876,17 +4913,17 @@
    "bytes": 3004207
   },
   "musicbrainz.org": {
-   "red": 2279,
+   "red": 2292,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
-   "errores": 24,
-   "ms": 513120,
-   "hallados": 1125,
-   "bytes": 7877552,
-   "5xx": 1154,
-   "intentos_503_global": 1057,
-   "intentos_503_search": 97
+   "errores": 25,
+   "ms": 515074,
+   "hallados": 1129,
+   "bytes": 7916512,
+   "5xx": 1163,
+   "intentos_503_global": 1063,
+   "intentos_503_search": 100
   },
   "underscores.bandcamp.com": {
    "red": 2,
@@ -7248,14 +7285,14 @@
    "bytes": 34494507
   },
   "api.listenbrainz.org": {
-   "red": 8,
+   "red": 9,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 3350,
-   "hallados": 8,
-   "bytes": 73655
+   "ms": 7167,
+   "hallados": 9,
+   "bytes": 3182425
   },
   "labs.api.listenbrainz.org": {
    "red": 355,
@@ -7328,6 +7365,13 @@
    "ms": 132,
    "no_hallados": 1,
    "hallados": 1
+  },
+  "metacritic.com": {
+   "red": 0,
+   "cache": 3,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0
   }
  }
 }
