@@ -43,10 +43,6 @@ def aplicar(mapeo: dict, respuestas: dict, tax: Taxonomia, origen: str = "llm") 
             rechazadas.append(etiqueta)
             continue
         sub, nota = str(valor[0]).strip(), (str(valor[1]).strip() if len(valor) > 1 else "")
-        try:
-            conf = f"{min(1.0, max(0.0, float(valor[2]))):g}" if len(valor) > 2 and valor[2] not in (None, "") else ""
-        except (TypeError, ValueError):
-            conf = ""
         ids = [s.strip() for s in sub.split("|") if s.strip()]
         if not ids or (ids != ["ninguno"] and any(s not in tax.sub for s in ids)):
             rechazadas.append(etiqueta)
@@ -55,7 +51,7 @@ def aplicar(mapeo: dict, respuestas: dict, tax: Taxonomia, origen: str = "llm") 
         if not fila or fila["subgenero"] != "pendiente":
             continue                                  # no estaba pendiente: no se toca lo ya decidido
         fila.update({"subgenero": "|".join(dict.fromkeys(ids[:3])), "origen": origen, "fecha": hoy, "nota": nota,
-                     "tipo": "", "familia": "", "confianza": conf})          # el tipo lo calcula mapear.completar_mapeo
+                     "tipo": "", "familia": ""})          # el tipo lo calcula mapear.completar_mapeo
         aplicadas += 1
     return aplicadas, rechazadas
 

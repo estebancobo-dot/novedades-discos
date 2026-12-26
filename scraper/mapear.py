@@ -19,7 +19,8 @@ import sys
 import urllib.parse
 
 from .ficheros import escribir
-from .clasificar import Taxonomia, cargar_mapeo, guardar_mapeo, tiene_palabra_de_genero      # noqa: F401 (reexportada: la regla vive en clasificar)
+from .clasificar import Taxonomia, cargar_mapeo, guardar_mapeo
+from .detalles_mb import generos_de_la_copia
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador
 from .punto_control import registrar, volcar_unidades
@@ -95,7 +96,7 @@ def de_su_familia(etiqueta: str, subs: set[str], tax: Taxonomia) -> bool:
     """N9.422: lo que se llama «… metal», «… blues» o «… country» tiene que acabar en su familia («horror metal» y «jazz metal» subían en Wikidata hasta punk).
     Con «rock» o «indie» no se exige: son nombres de varias familias."""
     fam = tax.genericas.get((normalizar(etiqueta).split() or [""])[-1])
-    return fam not in ("metal", "blues", "country") or any(fam in tax.sub[s]["familias"] for s in subs if s in tax.sub)
+    return fam not in ("metal", "blues", "country") or any(fam == tax.sub[s]["familia"] for s in subs if s in tax.sub)
 
 
 def resolver(etiqueta: str, wd: Wikidata, tax: Taxonomia) -> tuple[str, str] | None:
@@ -144,25 +145,6 @@ def resolver(etiqueta: str, wd: Wikidata, tax: Taxonomia) -> tuple[str, str] | N
         nivel = siguiente
     cadena = " → ".join(list(camino.values())[:5])
     return "ninguno", f"automático: género fuera de la taxonomía (Wikidata {g.get('id')}: {cadena})"
-
-
-def auditar_regla_ninguno(mapeo: dict, tax: Taxonomia, extra: list[str]) -> list[str]:
-    """T-M1: etiquetas que la regla «sin palabra de género» dejó en «ninguno» (origen `regla`) y que hoy SÍ llevan una palabra de género
-    (porque el vocabulario creció) o que la regla de palabras resuelve: son los falsos «ninguno» que se pierden en silencio."""
-    return sorted(k for k, v in mapeo.items() if v.get("origen") == "regla" and v.get("subgenero") == "ninguno"
-                  and (tiene_palabra_de_genero(v["etiqueta"], tax, extra) or por_palabras(v["etiqueta"], tax)))
-
-
-def quitar_decisiones_de_regla(mapeo: dict, tax: Taxonomia, extra: list[str]) -> int:
-    """N9.103-4.7: quita del mapeo las filas «ninguno» de origen `regla` (nombres, títulos, lugares, sellos) cuya decisión
-    `clasificar` recalcula sola al momento (Taxonomia.ruido_por_regla). Solo quita las que hoy siguen siendo «ninguno» por la regla: las
-    que ya llevan una palabra de género (los falsos «ninguno») se quedan para que `--auditar` las devuelva a pendiente. Las manuales no se tocan.
-    Idempotente. → filas quitadas."""
-    fuera = [k for k, v in mapeo.items() if v.get("origen") == "regla" and v.get("subgenero") == "ninguno" and v.get("tipo") != "manual"
-             and not tiene_palabra_de_genero(v["etiqueta"], tax, extra) and not por_palabras(v["etiqueta"], tax)]
-    for k in fuera:
-        del mapeo[k]
-    return len(fuera)
 
 
 def por_palabras(etiqueta: str, tax: Taxonomia) -> str | None:
@@ -221,45 +203,17 @@ def tipo_de(fila: dict, tax: Taxonomia, por_cadena: bool = True) -> tuple[str, s
 
 
 def completar_mapeo(mapeo: dict, tax: Taxonomia) -> int:
-    """Rellena tipo, familia y confianza de las filas (idempotente; las de origen «manual» no se tocan). → filas cambiadas.
-    La confianza solo se escribe donde está medida (clasificacion.yaml → mapeo.confianza_por_origen); si no, queda vacía."""
-    cfg = tax.politica.get("mapeo") or {}
-    por_cadena = bool(cfg.get("generica_por_cadena_wikidata", True))
-    conf = cfg.get("confianza_por_origen") or {}
+    """Rellena tipo y familia de las filas (idempotente; las de origen «manual» no se tocan). → filas cambiadas."""
+    por_cadena = bool((tax.politica.get("mapeo") or {}).get("generica_por_cadena_wikidata", True))
     cambios = 0
-    for n, f in mapeo.items():
+    for f in mapeo.values():
         if f.get("origen") == "manual" and f.get("tipo"):
             continue
         tipo, fam = tipo_de(f, tax, por_cadena)
-        nueva = f.get("confianza", "")
-        if not nueva:
-            if tipo == "generica" and normalizar(f.get("etiqueta", "")) in tax.genericas:
-                nueva = conf.get("taxonomia", "")
-            elif tipo in ("subgenero", "ajeno", "entidad", "ruido", "ninguno") and f.get("origen") in conf:
-                nueva = conf[f["origen"]]
-        try:
-            nueva = "" if nueva == "" else f"{float(nueva):g}"
-        except ValueError:
-            nueva = ""
-        if (f.get("tipo"), f.get("familia", ""), f.get("confianza", "")) != (tipo, fam, nueva):
-            f["tipo"], f["familia"], f["confianza"] = tipo, fam, nueva
+        if (f.get("tipo"), f.get("familia", "")) != (tipo, fam):
+            f["tipo"], f["familia"] = tipo, fam
             cambios += 1
     return cambios
-
-
-def reabrir_baja_confianza(mapeo: dict, minimo: float) -> int:
-    """N9.102-2.2: lo que respondió el LLM con confianza menor que `minimo` vuelve a «pendiente» para rehacerse."""
-    n = 0
-    for f in mapeo.values():
-        try:
-            c = float(f.get("confianza") or "")
-        except ValueError:
-            continue
-        if f.get("origen") == "llm" and f["subgenero"] != "pendiente" and c < minimo:
-            f.update({"subgenero": "pendiente", "tipo": "pendiente", "familia": "", "confianza": "", "origen": "",
-                      "nota": "rehacer: confianza del LLM menor de %g" % minimo})
-            n += 1
-    return n
 
 
 def reabrir_ninguno_wikidata(mapeo: dict, cfg: dict, hoy: dt.date) -> int:
@@ -316,45 +270,21 @@ def main(args: list[str] | None = None) -> int:
         destino = ruta((config.get("mapear") or {}).get("propuestas", "data/propuestas_subgenero.yaml"))
         print(f"Propuestas de subgénero: {escribir_propuestas(mapeo, destino)} etiquetas → {destino}")
         return 0
-    rebajadas = reabrir_baja_confianza(mapeo, float((tax.politica.get("mapeo") or {}).get("rehacer_bajo", 0)))
-    if rebajadas:
-        print(f"Confianza baja del LLM: {rebajadas} respuestas vuelven a pendiente para rehacerse")
     reabiertas = reabrir_ninguno_wikidata(mapeo, (config.get("mapear") or {}), dt.date.today())
     if reabiertas:
         print(f"Reintento escalonado: {reabiertas} «ninguno» de Wikidata con respuesta vieja vuelven a pendiente")
+    # 0) Sin ninguna palabra de género (nombres, títulos, sellos, lugares) no se pregunta ni se guarda: clasificar lo calcula al momento (N9.103-4.7).
+    #    Las filas que dejó esta regla cuando se guardaban se quitan todas: la que sí nombre un género vuelve sola como pendiente en la siguiente pasada.
+    tax.generos_extra = generos_de_la_copia(config)
+    ruido = [k for k, v in mapeo.items() if (v.get("origen") == "regla" and v["subgenero"] == "ninguno" and v.get("tipo") != "manual")
+             or (v["subgenero"] == "pendiente" and tax.ruido_por_regla(k))]
+    for k in ruido:
+        del mapeo[k]
+    if ruido:
+        guardar_mapeo(p, mapeo)
+    print(f"Sin palabra de género: {len(ruido)} etiquetas fuera del mapeo")
     pend = sorted((k for k, v in mapeo.items() if v["subgenero"] == "pendiente"),
                   key=lambda k: -int(mapeo[k].get("veces") or 0))   # N9.306: el tope --max solo limita Wikidata (las reglas son gratis)
-    # 0) Regla sin coste: sin ninguna palabra de género → "ninguno" (nombres, títulos, sellos, lugares).
-    #    Revisada a mano en una muestra (28-nov-2026): 3202 de 3776 etiquetas, sin errores en la muestra.
-    reglas = cargar_yaml(config["rutas"]["taxonomia"]).get("reglas") or {}
-    extra = [str(x) for x in reglas.get("palabras_de_genero", [])] + [str(x) for x in (config.get("reglas") or {}).get("palabras_de_genero_extra", [])]
-    if "--auditar" in args:      # T-M1: devuelve a «pendiente» los falsos «ninguno» (solo lecturas; no llama a ningún servicio)
-        malos = auditar_regla_ninguno(mapeo, tax, extra)
-        for k in malos:
-            mapeo[k].update({"subgenero": "pendiente", "origen": "", "nota": "auditoría: la regla «sin palabra de género» se equivocó"})
-        if malos:
-            guardar_mapeo(p, mapeo)
-        print(f"Auditoría de la regla «sin palabra de género»: {len(malos)} falsos «ninguno» devueltos a pendiente: {', '.join(malos[:20])}")
-        return 0
-    if reglas.get("ninguno_sin_palabra_de_genero", True):
-        por_regla = [k for k in pend if not tiene_palabra_de_genero(mapeo[k]["etiqueta"], tax, extra)]
-        if tax.reglas.get("mapeo_regla_al_momento"):
-            # N9.103-4.7: la decisión no se guarda: clasificar la calcula al momento; aquí solo se limpia lo ya guardado
-            tax.palabras_extra = list((config.get("reglas") or {}).get("palabras_de_genero_extra") or [])
-            for k in por_regla:
-                del mapeo[k]
-            quitadas = quitar_decisiones_de_regla(mapeo, tax, extra)
-            if por_regla or quitadas:
-                guardar_mapeo(p, mapeo)
-            print(f"Regla sin palabra de género (al momento, sin guardar): {len(por_regla)} pendientes y {quitadas} filas viejas quitadas del mapeo")
-        else:
-            for k in por_regla:
-                mapeo[k].update({"subgenero": "ninguno", "origen": "regla", "fecha": hoy,
-                                 "nota": "sin palabra de género: nombre, título, lugar o sello (regla automática)"})
-            if por_regla:
-                guardar_mapeo(p, mapeo)
-            print(f"Regla sin palabra de género: {len(por_regla)} etiquetas → ninguno")
-        pend = [k for k in pend if k in mapeo and mapeo[k]["subgenero"] == "pendiente"]
     # 0b) Alias de la taxonomía como palabras enteras dentro de la etiqueta (sin coste, sin red)
     por_pal = {k: por_palabras(mapeo[k]["etiqueta"], tax) for k in pend}
     por_pal = {k: v for k, v in por_pal.items() if v}
@@ -392,7 +322,7 @@ def main(args: list[str] | None = None) -> int:
             guardar_mapeo(p, mapeo)
             print(f"  {hechas}/{min(len(pend), maximo)} etiquetas", flush=True)
     volcar_unidades(len(a_resolver), len(a_resolver), forzar=True)
-    completar_mapeo(mapeo, tax)          # tipo / familia / confianza de lo recién resuelto
+    completar_mapeo(mapeo, tax)          # tipo y familia de lo recién resuelto
     guardar_mapeo(p, mapeo)
     quedan = sum(1 for v in mapeo.values() if v["subgenero"] == "pendiente")
     print(f"Etiquetas resueltas: {hechas} ({con_sub} a un subgénero) · sin respuesta: {sin_respuesta} · pendientes: {quedan}")

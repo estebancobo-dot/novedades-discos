@@ -63,11 +63,7 @@ def test_fuentes_bien_definidas():
 def test_taxonomia_coherente():
     tax = Taxonomia(TAX)
     ids = [sid for fd in TAX["familias"].values() for subs in fd["grupos"].values() for sid in subs]
-    assert len(ids) == len(set(ids)), "subgénero repetido en dos familias (usa tambien_en)"
-    for sid, s in tax.sub.items():
-        for fam in s["familias"]:
-            assert fam in TAX["familias"], f"{sid}: tambien_en {fam} no existe"
-    re.compile(TAX["ignorar_regex"])
+    assert len(ids) == len(set(ids)), "subgénero repetido en dos familias"
     # ninguna genérica debería ser a la vez alias (el alias gana y la genérica no serviría)
     assert not (set(tax.genericas) & set(tax.alias))
 

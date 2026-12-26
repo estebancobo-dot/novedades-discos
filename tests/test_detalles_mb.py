@@ -35,6 +35,8 @@ def copia(tmp_path):
         "link_attribute": [["81", "5"]],
         "link_attribute_type": [["5", "14", "14", "0", "g", "guitar"]],
         "artist": [["7", "a7", "Ana"], ["8", "a8", "Bea"]],
+        "genre": [["1", "g1", "Acid House", "", "0", "x"]],
+        "genre_alias": [["1", "1", "acid", "en", "0", "x"]],
         "cover_art_archive.cover_art": [["400", "12"], ["401", "20"]],
         "cover_art_archive.cover_art_type": [["400", "1"], ["401", "2"]],
     }
@@ -44,7 +46,7 @@ def copia(tmp_path):
         (c / nombre).write_text("".join("\t".join(f) + "\n" for f in filas), encoding="utf-8")
     assert set(t) == {*DM.TABLAS, *DM.TABLAS_PORTADA}
     destino = str(tmp_path / "detalles.db")
-    assert DM.escribir(DM.leer(str(c), {G1, G2}), destino, "20261216") == 2
+    assert DM.escribir(DM.leer(str(c), {G1, G2}), destino, "20261216", 1, DM.generos(str(c))) == 2
     return DM.Detalles.abrir(destino)
 
 
@@ -149,3 +151,12 @@ def test_los_generos_de_un_artista_se_refrescan_con_la_copia_semanal(tmp_path):
     mb.cache.update({f"art:{i}": {"nombre": i, "generos": ["rock"], "etiquetas": [], "enlaces": {"bandcamp": "b"}} for i in ("a1", "a2", "a3")})
     assert mb.artista("a1") == {"nombre": "a1", "generos": ["alt-country"], "etiquetas": ["texas"], "enlaces": {"bandcamp": "b"}, "volcado": "20261223"}
     assert mb.artista("a2")["generos"] == ["rock"] and mb.artista("a3") == {"nombre": "a3", "generos": ["rock"], "etiquetas": [], "enlaces": {"bandcamp": "b"}}
+
+
+def test_los_generos_de_la_copia_se_suman_a_los_del_fichero(copia, tmp_path):
+    """N9.676: un género que MusicBrainz añada se reconoce con la siguiente copia mensual; sin copia, o con una de antes de guardarlos, ninguno."""
+    assert copia.generos() == ["acid", "acid house"]
+    assert DM.generos_de_la_copia({"rutas": {"indice_detalles_mb": str(tmp_path / "detalles.db")}}) == {"acid", "acid house"}
+    assert DM.generos_de_la_copia({"rutas": {"indice_detalles_mb": str(tmp_path / "no-esta.db")}}) == set() == DM.generos_de_la_copia({})
+    copia.tablas.discard("genero")
+    assert copia.generos() == []

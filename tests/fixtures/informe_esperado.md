@@ -108,7 +108,7 @@ Errores y su causa:
 |---|---|---:|
 | Clásico | Honky Tonk | 4 |
 | Clásico | outlaw | 1 |
-| Otro | Cow Pop *(frontera)* | 0 |
+| Otro | Cow Pop | 0 |
 | — | *sin subgénero* | 1 |
 
 ### Rock · 4 discos

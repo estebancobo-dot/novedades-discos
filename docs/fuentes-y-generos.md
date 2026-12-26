@@ -441,14 +441,12 @@ para que no cambien las direcciones de los RSS y calendarios; `rockmetal` se par
 - **Las etiquetas que no encajan se preguntan una sola vez al LLM** («¿a qué subgénero de esta lista corresponde, o a
   ninguno?») y la respuesta se guarda en `data/mapeo_etiquetas.csv` (5.321 filas). Nunca se repite la pregunta.
 - **Nunca se crean subgéneros nuevos automáticamente**: se proponen y los decide el usuario.
-- **Fronteras**: ya no hay subgéneros «frontera» (todas las familias son foco); la regla sigue en el código por si
-  vuelve a hacer falta.
 
 ## Géneros: cómo se decide el de cada disco
 
 ### El recorrido
 1. **`clasificar`** (25 s): junta las etiquetas de cada disco, las traduce a nuestros subgéneros y decide. Lo que no conoce lo apunta como «pendiente».
-2. **`mapear`** (393 s): resuelve las etiquetas pendientes. Primero la regla «sin palabra de género», luego por palabras, luego Wikidata.
+2. **`mapear`** (393 s): resuelve las etiquetas pendientes. Primero fuera lo que no nombra un género, luego por palabras, luego Wikidata.
 3. **`clasificar_2`** (28 s): repite el paso 1 con lo aprendido. En la última carga cambió 43 discos. Si nada cambió, se salta.
 4. Al final de la carga hay un paso de Claude para las etiquetas que queden. **Hoy no hace nada** (N9.320).
 
@@ -457,7 +455,7 @@ para que no cambien las direcciones de los RSS y calendarios; `rockmetal` se par
 |---|---|
 | Lista cerrada: 9 familias y 54 subgéneros, con sus alias | `data/taxonomia.yaml` (`main`) |
 | Pesos, topes, mínimos y desempate | `data/clasificacion.yaml` (`main`) |
-| Palabras de género y alias ambiguos | `data/config.yaml:160-175` (`main`) |
+| Qué es un género: 2.870 nombres de MusicBrainz | `data/generos_musicbrainz.txt` (`main`) |
 | Traducción de etiquetas aprendida (5.321 filas) | `data/mapeo_etiquetas.csv` (`datos`) |
 | Discos con género, subgéneros, evidencia y motivo | almacén de la rama `datos` |
 | Historial de 30 pasadas, versión de reglas, acierto | `data/estado_fuentes.json`, bloque `clasificacion` (`datos`) |
@@ -465,8 +463,8 @@ para que no cambien las direcciones de los RSS y calendarios; `rockmetal` se par
 | Revisión de alias dudosos (90 filas) | `data/revision_alias.csv` |
 
 ### Cómo decide
-- Cada etiqueta suma puntos según quién la dice: medio de reseñas 3, Discogs 3; Bandcamp, tres primeras de MusicBrainz, descripción, Wikidata
-  y Deezer 2; resto de MusicBrainz, categoría y TheAudioDB 1.
+- Cada etiqueta suma puntos según quién la dice: medio de reseñas 3, Discogs 3; tres primeras de MusicBrainz, descripción, Wikidata
+  y Deezer 2; resto de MusicBrainz y TheAudioDB 1.
 - Se queda con un máximo de 4 subgéneros; cada uno necesita al menos la mitad de puntos que el primero.
 - Un alias **amplio** (experimental, soft rock, noise) solo cuenta si otra etiqueta lo apoya.
 - Si los géneros ajenos (K-pop, EDM, rap) pesan claramente más, no se le pone subgénero; en fuentes mixtas el disco se descarta.

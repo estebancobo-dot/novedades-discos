@@ -1027,7 +1027,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   }
   for (const f of Object.values(datos.familias)) {
     const pares = [[f.nombre, f.i18n?.en?.nombre], [f.corto, f.i18n?.en?.corto],
-      ...f.grupos.flatMap(g => [[g.nombre, g.otras ? 'x' : g.i18n?.en?.nombre], ...g.subs.map(x => [x.descripcion, x.i18n?.en?.descripcion]),
+      ...f.grupos.flatMap(g => [[g.nombre, g.i18n?.en?.nombre], ...g.subs.map(x => [x.descripcion, x.i18n?.en?.descripcion]),
         ...g.subs.map(x => [x.nombre, x.i18n?.en?.nombre])])];
     for (const [a, b] of pares) if (a && b && a !== b) trozos.add(a);
   }

@@ -95,7 +95,7 @@ async function fotosDeOtrasPestanas() {
     l.push(...masEsperados(lista).slice(0, 4).map(d => portadaHTML(d)), ...[...dias.values()].map(caraDia));
   }
   if (s !== "mejor") l.push(...lista.filter(d => d.fecha.startsWith(String(anioPorDefecto())) && d.fecha <= HOY).sort((a, b) => b.puntos - a.puntos || b.fecha.localeCompare(a.fecha)).slice(0, 6).map(d => portadaHTML(d, false, TAMANOS_GRANDE)));
-  if (estado.generos !== "1") l.push(...Object.values(DATOS.familias)[0].grupos.flatMap(g => g.otras ? [] : g.subs).slice(0, 8).map(x => caraGenero(x.id)));
+  if (estado.generos !== "1") l.push(...Object.values(DATOS.familias)[0].grupos.flatMap(g => g.subs).slice(0, 8).map(x => caraGenero(x.id)));
   if (estado.generos !== "sellos") {
     await Promise.all([SELLOS.fotos || pedirJSON("data/sellos.json").then(f => { SELLOS.fotos = f; }), cargarNombres()]).catch(() => { /* sin fotos la lista vale igual */ });
     if (SELLOS.fotos && NOMBRES) l.push(...NOMBRES.s.slice(0, 8).map(x => caraSello(x.nombre)));

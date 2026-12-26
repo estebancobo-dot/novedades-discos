@@ -184,7 +184,7 @@ def main():
                        and not fuentes[x["id"]].get("mixta")} - {None, "todas", "ninguna"}
         if not fams_fuente or not d["subgeneros"]:
             continue
-        fams_subs = {f for s_ in d["subgeneros"] if s_ in tax.sub for f in tax.sub[s_]["familias"]}
+        fams_subs = {tax.sub[s_]["familia"] for s_ in d["subgeneros"] if s_ in tax.sub}
         tot_coh += 1
         if fams_fuente & fams_subs:
             coh += 1
@@ -246,7 +246,7 @@ def main():
         w("| Grupo | Subgénero | Discos |\n|---|---|---:|")
         for g, subs in fd["grupos"].items():
             for sid, sd in subs.items():
-                w(f"| {g} | {sd.get('nombre', sid)}{' *(frontera)*' if sd.get('frontera') else ''} | {cuenta.get(sid, 0)} |")
+                w(f"| {g} | {sd.get('nombre', sid)} | {cuenta.get(sid, 0)} |")
         sin = sum(1 for d in discos if fk in d["familias"] and not d["subgeneros"])
         w(f"| — | *sin subgénero* | {sin} |\n")
 

@@ -10,7 +10,7 @@ from scraper import informe
 
 ESPERADO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures/informe_esperado.md")
 TAX = {"familias": {
-    "country": {"nombre": "Country", "grupos": {"Clásico": {"honky-tonk": {"nombre": "Honky Tonk", "alias": ["honky"]}, "outlaw": {}}, "Otro": {"cow-pop": {"nombre": "Cow Pop", "frontera": True}}}},
+    "country": {"nombre": "Country", "grupos": {"Clásico": {"honky-tonk": {"nombre": "Honky Tonk", "alias": ["honky"]}, "outlaw": {}}, "Otro": {"cow-pop": {"nombre": "Cow Pop"}}}},
     "rock": {"nombre": "Rock", "grupos": {"Duro": {"aor": {"nombre": "AOR"}}}}}}
 FUENTES = {"fuentes": [{"id": "rev", "nombre": "Revista – reseñas", "rol": "resena", "familia": "country"}, {"id": "lis", "nombre": "Lista", "rol": "listado", "familia": "rock"},
                        {"id": "mix", "nombre": "Mezcla", "rol": "sello", "familia": "rock", "mixta": True}, {"id": "son", "nombre": "Sonda", "rol": "sonda", "familia": "todas"}]}

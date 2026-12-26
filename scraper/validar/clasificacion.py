@@ -68,7 +68,7 @@ def coherencia_fuentes(c):
         for f in fams:
             total += 1
             validas = {f} | set(afines.get(f, []))
-            if any(validas & set(c.tax.sub[s]["familias"]) for s in d["subgeneros"] if s in c.tax.sub):
+            if any(c.tax.sub[s]["familia"] in validas for s in d["subgeneros"] if s in c.tax.sub):
                 bien += 1
             else:
                 malos.append(f"{d['artista']} – {d['titulo']}: fuente de {f}, subgéneros {d['subgeneros']}")
@@ -495,8 +495,8 @@ def _familias_de_texto(c, texto: str) -> set[str]:
         if v and v["subgenero"] not in ("pendiente", "ninguno", ""):
             subs |= set(v["subgenero"].split("|"))
         for s in subs:
-            if s in c.tax.sub and not c.tax.sub[s]["frontera"]:
-                fams |= set(c.tax.sub[s]["familias"])
+            if s in c.tax.sub:
+                fams.add(c.tax.sub[s]["familia"])
         if n in c.tax.genericas:
             fams.add(c.tax.genericas[n])
     return fams

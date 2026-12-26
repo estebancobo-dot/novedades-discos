@@ -316,8 +316,7 @@ function pintarPanel() {
     if (estado.familia !== "todas" && estado.familia !== fk) continue;
     if (estado.familia === "todas") html += `<p class="fam-titulo fam-${fk}">${esc(tx(fam, "nombre"))}</p>`;
     for (const g of fam.grupos) {
-      if (estado.familia === "todas" && g.otras) continue;
-      html += `<div class="grupo"><h4>${esc(g.otras ? t("panel.de_otras_familias") : tx(g, "nombre"))}</h4><div class="chips">${g.subs.map(s => chip(s.id, tx(s, "nombre"), tx(s, "descripcion"))).join("")}</div></div>`;
+      html += `<div class="grupo"><h4>${esc(tx(g, "nombre"))}</h4><div class="chips">${g.subs.map(s => chip(s.id, tx(s, "nombre"), tx(s, "descripcion"))).join("")}</div></div>`;
     }
   }
   html += `<div class="grupo"><h4>${t("panel.otros")}</h4><div class="chips">${chip(SIN_SUB, t("panel.sin_subgenero"), "")}</div></div>`;

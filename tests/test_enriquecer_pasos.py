@@ -49,9 +49,9 @@ MB = {"rg:a|uno": {"rg": "g1", "artista": "Ruby Hollow", "artistas_id": ["a1"]},
 
 @pytest.fixture
 def crear(monkeypatch):
-    """Un Enriquecedor con servicios de mentira. Un disco tiene género si lleva la etiqueta «honky-tonk» («frontera» no basta)."""
+    """Un Enriquecedor con servicios de mentira. Un disco tiene género si lleva la etiqueta «honky-tonk»."""
     monkeypatch.setattr(E, "ruta", lambda r: "/r/" + r)
-    monkeypatch.setattr(E, "cargar_yaml", lambda r: {"taxo.yaml": {"familias": {"country": {"grupos": {"g": {"honky-tonk": {}, "frontera": {"frontera": True}}}}}},
+    monkeypatch.setattr(E, "cargar_yaml", lambda r: {"taxo.yaml": {"familias": {"country": {"grupos": {"g": {"honky-tonk": {}}}}}},
                                                      "fuentes.yaml": {"fuentes": [{"id": "rev", "rol": "resena"}, {"id": "x"}, {"rol": "sin id"}]}}[r])
     monkeypatch.setattr(E, "cargar_mapeo", lambda p: {"mapeo": p})
     monkeypatch.setattr(E, "Navegador", lambda c, r: ("nav", r))
@@ -106,7 +106,6 @@ def test_solo_se_piden_etiquetas_a_los_discos_sin_genero(crear):
     assert en.procesar(con) == (0, 0) and en.ex.llamadas == [] and "etiquetas_extra" not in con
     d = disco()
     assert crear(**w).procesar(d) == (1, 1) and d["etiquetas_extra"] == [{"etiqueta": "honky-tonk", "origen": "wikidata"}]
-    assert crear(**w).procesar(disco(etiquetas_originales=["frontera"])) == (1, 1)       # un género frontera, solo, no basta
     assert crear(wikidata={"activo": True}, dice={"wikidata": ["polka"]}).procesar(disco()) == (1, 0) and crear().procesar(disco()) == (1, 0)
     assert crear(todos=True, **w).procesar(disco(etiquetas_originales=["honky-tonk"])) == (1, 1)
 

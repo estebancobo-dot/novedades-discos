@@ -84,6 +84,5 @@ campos:
   notas_agregadas: {fuentes: [revistas], licencia: por comprobar, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
   portada_origen: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
   sello_origen: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
-  subgeneros_frontera: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
   version_reglas: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
   wikipedia: {fuentes: [wikipedia], licencia: por comprobar, caducidad: sin caducidad, publicar: "no", nota: "mirado el 23-dic en scraper/web: no sale en la web"}
