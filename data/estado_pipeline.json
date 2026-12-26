@@ -7696,6 +7696,12 @@
    "fin": "2026-12-26T19:15:08+00:00",
    "pasadas": 1,
    "desviacion_pct": 12.9
+  },
+  "referencias": {
+   "estado": "en_curso",
+   "inicio": "2026-12-26T19:15:12+00:00",
+   "segundos": 0,
+   "estimado_seg": 62
   }
  },
  "ejecucion": {
