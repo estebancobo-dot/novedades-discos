@@ -1,7 +1,7 @@
 {
  "modo": "completa",
  "inicio": "2026-12-26T23:46:31+00:00",
- "terminada": false,
+ "terminada": true,
  "fases": {
   "titulares": {
    "estado": "hecha",
@@ -115,5 +115,6 @@
    "fecha": "2026-12-26T23:46:31+00:00"
   }
  ],
- "renovada": "2026-12-26T23:50:35+00:00"
+ "renovada": "2026-12-26T23:50:35+00:00",
+ "fin": "2026-12-26T23:50:38+00:00"
 }
