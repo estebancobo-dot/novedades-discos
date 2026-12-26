@@ -142,6 +142,11 @@ def test_cache_de_actions_avisa_por_encima_del_70_por_ciento():
 def test_sin_dato_de_cache_no_avisa_ni_falla(tmp_path):
     assert ids(_sano()) == []                           # la clave no existe
     s = _sano()
+    s["repositorios_mb"] = {"novedades-discos": 5200, "portadas-2025": 473}
+    assert [a["texto"] for a in vigilante.evaluar(s, CFG, AHORA) if a["id"] == "repositorio_grande"] == [
+        "«novedades-discos» ocupa 5.1 GB con su historia (GitHub aconseja no pasar de 10 GB)"]      # N9.675
+    s["repositorios_mb"] = {"novedades-discos": 5100}
+    assert "repositorio_grande" not in [a["id"] for a in vigilante.evaluar(s, CFG, AHORA)]
     s["cache_actions_bytes"] = None
     assert ids(s) == []
     d = tmp_path / "data"

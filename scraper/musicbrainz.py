@@ -96,6 +96,7 @@ class MusicBrainz:
         self._almacen = None
         self._huellas: dict[str, int] = {}
         self.creditos_pendientes = 0      # N9.100: discos ya completados a los que aún se piden los créditos (lo fija enriquecer)
+        self.reintentos_pendientes: int | None = None      # N9.675: cuántos «no encontrado» se vuelven a preguntar a la web (lo fija enriquecer)
         if self._alm_ruta:
             self._almacen = _ca.abrir_mb(self._alm_ruta, ruta_cache)
             self.cache = self._almacen.cache_todo(_ca.NS_MB)
@@ -205,14 +206,13 @@ class MusicBrainz:
         pistas, idioma, enlaces): se piden luego con completar() si hacen falta."""
         k = f"rg:{normalizar(artista)}|{normalizar(titulo)}"
         res = self.cache.get(k)
+        previos = 0
         if res is not None and "no_encontrado" in res:
-            if not self._no_encontrado_vigente(res, k):
-                previos = int(res.get("intentos") or 1)
-                res = None
-            else:
-                previos = 0
-        else:
-            previos = 0
+            nuevo = self._buscar_local(artista, titulo) if self.volcado_id and res.get("volcado") != self.volcado_id else None
+            if nuevo:                # N9.675: con una copia nueva se mira gratis, aunque aún no toque volver a preguntar
+                res = self.cache[k] = {**nuevo, "volcado": self.volcado_id}
+            elif not self._no_encontrado_vigente(res, k) and self._cabe_reintento():
+                previos, res = int(res.get("intentos") or 1), None
         if res is None:
             res = self._buscar(artista, titulo)
             if res is None:          # error de red o bloqueo: no se guarda
@@ -269,6 +269,15 @@ class MusicBrainz:
             if fila.get(origen):
                 res[campo] = fila[origen]
         res["volcado"] = vid
+
+    def _cabe_reintento(self) -> bool:
+        """N9.675: con la copia de MusicBrainz delante, volver a preguntar a su web por lo que ya no estaba no da casi nada (26-dic: 0 de 284, dos consultas
+        lentas cada uno, y tres horas de carga): solo unos pocos por carga, por si allí se escribe de otra forma. None = sin tope."""
+        with self._candado:
+            if self.reintentos_pendientes is None:
+                return True
+            self.reintentos_pendientes -= 1 if (hay := self.reintentos_pendientes > 0) else 0
+            return hay
 
     def _no_encontrado_vigente(self, res: dict, k: str) -> bool:
         """¿Sigue valiendo un «no encontrado»? Si se buscó con el índice de un volcado, vale hasta que cambie el volcado (no caduca por

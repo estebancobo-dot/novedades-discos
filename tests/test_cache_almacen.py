@@ -261,6 +261,21 @@ def test_no_encontrado_frente_al_volcado_no_caduca_hasta_el_volcado_siguiente(tm
     m2.cache["rg:nadie|nada"] = {"no_encontrado": vieja, "intentos": 1, "volcado": "v1"}
     assert m2.buscar("Nadie", "Nada", completar=False) is None and nav2.llamadas        # volcado nuevo: se vuelve a buscar
     assert m2.cache["rg:nadie|nada"]["volcado"] == "v2" and m2.cache["rg:nadie|nada"]["intentos"] == 2
+    # N9.675: con una copia nueva se mira gratis aunque no toque; y a la web solo se repregunta hasta el tope de la carga
+    class Con(Vol):
+        def candidatos(self, *a):
+            return [{"id": "g1", "title": "Nada", "artist-credit": [{"name": "Nadie", "artist": {"id": "a1"}}], "primary-type": "Album"}]
+    hoy = dt.date.today().isoformat()
+    m4, nav4 = _mb(tmp_path, local=Con("v2"))
+    m4.cache["rg:nadie|nada"] = {"no_encontrado": hoy, "intentos": 1, "volcado": "v1"}
+    assert m4.buscar("Nadie", "Nada", completar=False)["rg"] == "g1" and not nav4.llamadas and m4.cache["rg:nadie|nada"]["volcado"] == "v2"
+    m5, nav5 = _mb(tmp_path, local=Vol("v2"))
+    m5.cache.update({f"rg:{a}|nada": {"no_encontrado": vieja, "intentos": 1, "volcado": "v1"} for a in ("uno", "dos")})
+    m5.reintentos_pendientes = 1
+    assert m5.buscar("Uno", "Nada", completar=False) is None and (n := len(nav5.llamadas)) > 0
+    assert m5.buscar("Dos", "Nada", completar=False) is None and len(nav5.llamadas) == n and m5.cache["rg:dos|nada"]["no_encontrado"] == vieja
+    m5.buscar("Tres", "Nada", completar=False)
+    assert len(nav5.llamadas) > n                    # lo que no se ha buscado nunca no gasta del tope
     # sin volcado, la regla de días de siempre
     m3, nav3 = _mb(tmp_path)
     m3.cache["rg:otro|disco"] = {"no_encontrado": vieja, "intentos": 1}

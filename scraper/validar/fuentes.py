@@ -206,6 +206,7 @@ def lectura_llega_al_inicio_de_ventana(c):
             if f and (x["id"] not in minimas or f < minimas[x["id"]]):
                 minimas[x["id"]] = f
     cortas = lecturas_que_no_llegan(c.estado_fuentes.get("fuentes") or {}, pagina)
+    cortas += sin_leer_bien(c.estado_fuentes, c.fuentes, int((c.config.get("recogida") or {}).get("dias_relectura_incremental", 21)))
     dichas = {x.split(":")[0] for x in cortas}
     for i, fe in pagina.items():
         if i in dichas or not fe.get("activa", True) or fe.get("rol") not in ("listado", "resena") or fe.get("lector") == "sonda":
@@ -214,6 +215,13 @@ def lectura_llega_al_inicio_de_ventana(c):
         if m and m > limite:
             cortas.append(f"{i}: su fecha más antigua es {m}, inicio de ventana {ventana[0]}")
     return R("aviso" if cortas else "ok", len(cortas), f"fuentes cuya lectura no llega a {limite} (o a su inicio de lectura)", cortas)
+
+
+def sin_leer_bien(estado: dict, fuentes: dict, dias: int) -> list[str]:
+    """N9.675: fuentes en uso cuya última lectura buena es de hace más de `dias` (lo que se relee cada semana): cuando vuelvan se leerán desde ahí."""
+    corte = (dt.date.fromisoformat(estado["fecha"][:10]) - dt.timedelta(days=dias)).isoformat() if estado.get("fecha") else ""
+    return [f"{i}: su última lectura buena es del {b}" for i, e in (estado.get("fuentes") or {}).items()
+            if (b := e.get("leida_bien")) and b < corte and i in fuentes and fuentes[i].get("activa", True) is not False]
 
 
 def lecturas_que_no_llegan(estado_fuentes: dict, fuentes: dict) -> list[str]:

@@ -101,6 +101,10 @@ def evaluar(snap: dict, cfg: dict, ahora: dt.datetime) -> list[dict]:
     pmax = float(cfg.get("cache_actions_aviso_pct", 70))
     if ub is not None and gmax > 0 and ub / (gmax * 1024 ** 3) * 100 > pmax:
         out.append({"id": "cache_actions_llena", "texto": f"la caché de Actions ocupa {ub / 1024 ** 3:.1f} GB de {gmax:g} GB ({ub / (gmax * 1024 ** 3) * 100:.0f} %; aviso desde {pmax:g} %): GitHub borra las más viejas al llegar al tope"})
+    tope = float(cfg.get("repositorio_max_gb", 10)) * 1024
+    for nombre, mb in (snap.get("repositorios_mb") or {}).items():      # N9.675: con todas sus versiones anteriores; nadie lo miraba
+        if mb > tope * float(cfg.get("repositorio_aviso_pct", 50)) / 100:
+            out.append({"id": "repositorio_grande", "texto": f"«{nombre}» ocupa {mb / 1024:.1f} GB con su historia (GitHub aconseja no pasar de {tope / 1024:g} GB)"})
     previos = snap.get("rojos_previos")
     if en_curso(snap, cfg, ahora):
         return out
@@ -151,6 +155,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--datos", default="data", help="carpeta con estado_fuentes.json, estado_pipeline.json y validacion.json")
     ap.add_argument("--sobrantes", help="JSON con la lista de cachés de Actions: escribe el id de las copias viejas que se pueden borrar y termina")
     ap.add_argument("--ejecucion", help="JSON {pasos_fallidos: [...], volcado_cache_dias: n|null} reunido con gh")
+    ap.add_argument("--repositorios", help="JSON {nombre: MB} con lo que ocupa cada repositorio")
     ap.add_argument("--previo", help="JSON de la pasada anterior (guarda los rojos para detectar los nuevos)")
     ap.add_argument("--salida", help="dónde dejar el estado de esta pasada (para --previo de la siguiente)")
     ap.add_argument("--aviso", help="dónde dejar el texto del aviso si hay alertas")
@@ -166,7 +171,8 @@ def main(argv: list[str] | None = None) -> int:
     snap = {"estado_fuentes": _json(os.path.join(a.datos, "estado_fuentes.json")), "estado_pipeline": _json(os.path.join(a.datos, "estado_pipeline.json")),
             "validacion": _json(os.path.join(a.datos, "validacion.json")), "rojos_previos": (previo or {}).get("rojos") if previo else None,
             "pasos_fallidos": ej.get("pasos_fallidos") or [], "volcado_cache_dias": ej.get("volcado_cache_dias"),
-            "carga_en_curso": bool(ej.get("carga_en_curso")), "cache_actions_bytes": uso_cache({"active_caches_size_in_bytes": ej.get("cache_actions_bytes")})}
+            "carga_en_curso": bool(ej.get("carga_en_curso")), "cache_actions_bytes": uso_cache({"active_caches_size_in_bytes": ej.get("cache_actions_bytes")}),
+            "repositorios_mb": _json(a.repositorios) or {}}
     ahora = dt.datetime.now(dt.timezone.utc)
     alertas = evaluar(snap, cfg, ahora)
     if a.salida:

@@ -13,7 +13,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "41 6 * * 0"        # domingos 06:41 UTC (tras el volcado del sábado)
+    - cron: "41 6 * * 5"        # viernes 06:41 UTC: con el volcado del miércoles, antes de la carga del sábado (N9.675; en domingo la carga lo usaba con seis días)
 
 permissions:
   contents: read
