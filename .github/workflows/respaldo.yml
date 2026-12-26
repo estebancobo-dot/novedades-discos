@@ -12,6 +12,11 @@ concurrency:
   group: respaldo
   cancel-in-progress: false
 
+# Un `git fetch` que se queda callado se corta al minuto y el checkout lo reintenta solo (26-dic: uno estuvo 45 min colgado y paró la cola de publicación)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
 jobs:
   respaldo:
     runs-on: ubuntu-latest
@@ -21,7 +26,7 @@ jobs:
       GH_REPO: ${{ github.repository }}
       CONSERVAR: 3
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           ref: datos
           persist-credentials: false

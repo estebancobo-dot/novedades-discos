@@ -7,7 +7,8 @@ name: Aviso de ejecuciones terminadas
 
 on:
   workflow_run:
-    workflows: ["Actualización de datos y web", "Publicar la rama de trabajo", "Pruebas"]
+    workflows: ["Actualización de datos y web", "Publicar la rama de trabajo", "Pruebas", "Publicar la web", "Portadas del día", "Vigilante diario",
+                "Volcado de MusicBrainz (índice local de discos)", "Universo de discos (volcado de MusicBrainz)", "Copia de seguridad de los datos"]
     types: [completed]
 
 permissions:
@@ -15,18 +16,26 @@ permissions:
   issues: write
   contents: read
 
+# Un `git fetch` que se queda callado se corta al minuto y el checkout lo reintenta solo (26-dic: uno estuvo 45 min colgado y paró la cola de publicación)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
 jobs:
   avisar:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # ruido fuera: las pruebas solo avisan si fallan; la publicación de la rama, solo si falla
+    # ruido fuera: todo lo que no es una carga solo avisa si falla. «cancelled» es también lo que dice GitHub de un trabajo cortado por su tope de tiempo: se mira abajo
+    # (las Pruebas se cancelan solas con cada envío nuevo: esas no)
     if: >-
       github.event.workflow_run.name == 'Actualización de datos y web'
       || github.event.workflow_run.conclusion == 'failure'
+      || github.event.workflow_run.conclusion == 'timed_out'
+      || (github.event.workflow_run.conclusion == 'cancelled' && github.event.workflow_run.name != 'Pruebas')
     steps:
       # N9.84/A14+A16: los valores del evento se pasan por `env` (no se interpolan dentro de la orden: un nombre de rama con comillas no puede inyectar
       # nada) y el aviso dice POR QUÉ: pasos que fallaron (p. ej. la caché no se guardó), carga parcial y fuentes que se han bloqueado (scraper/aviso.py).
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           sparse-checkout: scraper
           persist-credentials: false
@@ -41,6 +50,11 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           extra=""
+          if [ "$CONCLUSION" = cancelled ] && [ "$NOMBRE" != "Actualización de datos y web" ]; then      # ¿se cortó a mitad o solo dejó paso a otra más nueva antes de empezar?
+            cortados=$(gh api "repos/$REPO/actions/runs/$ID/jobs" --jq '[.jobs[] | select(.name != "comprobar") | .steps[]? | select(.conclusion=="cancelled") | .name] | join("; ")' || echo "no se sabe")
+            [ -n "$cortados" ] || exit 0
+            extra=" Cortado en: $cortados."
+          fi
           fallidos=$(gh api "repos/$REPO/actions/runs/$ID/jobs" --jq '[.jobs[].steps[] | select(.conclusion=="failure") | .name] | join("; ")' 2>/dev/null || true)
           [ -n "$fallidos" ] && extra="$extra Pasos que fallaron: $fallidos."
           humo=$(gh api "repos/$REPO/actions/runs/$ID/jobs" --jq '[.jobs[] | select(.name=="humo") | select(.conclusion != "skipped")] | length' 2>/dev/null || echo 0)

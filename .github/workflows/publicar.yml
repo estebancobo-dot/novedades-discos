@@ -17,29 +17,35 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-  actions: read                 # para comprobar que el paquete de la web ya está disponible antes de publicar
 
-concurrency:
-  group: publicar
-  cancel-in-progress: false
+# Un `git fetch` que se queda callado se corta al minuto y el checkout lo reintenta solo (26-dic: uno estuvo 45 min colgado y paró la cola de publicación)
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
 
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 45            # N9.537: sin tope, una publicación colgada bloqueaba la cola 6 horas
+    timeout-minutes: 15            # N9.537: sin tope, una publicación colgada bloqueaba la cola 6 horas (suele tardar 3-4 min)
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read                # para comprobar que el paquete de la web ya está disponible antes de publicar
+    concurrency: {group: publicar, cancel-in-progress: false}      # la cola es solo de publicar: las comprobaciones (10 min) ya no hacen esperar a la siguiente
+    outputs:
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           ref: main
-          fetch-depth: 0
+          persist-credentials: false
       # 7-dic (N1.2): el código de la web sale de main y los DATOS de la rama `datos` (lo que escriben las cargas):
       # una carga larga y un cambio de la web ya no se estorban.
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.12"
           cache: pip
@@ -50,7 +56,7 @@ jobs:
           # sin URL_WEB la web regenerada pierde og:url/canonical de d/ y a/, los enlaces del RSS y el sitemap.xml/robots.txt (revisión 13-dic)
           URL_WEB: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
-          git fetch -q origin datos
+          git fetch -q --depth=1 origin datos
           python -m scraper.ramas superponer --excluir=data/cache/http/ --excluir=data/cache/radar_deezer.json    # la caché de páginas y la de Deezer (sus términos prohíben copias; N9.322) no se publican ni hacen falta
           # N9.84/A19: la web se regenera ENTERA (7,5 s; antes solo la previa) con el código de main y los datos de `datos`: un cambio en
           # el generador llega a Pages sin esperar a que acabe una carga de 5 h en la cola `datos` (y la previa de index.html sale de los mismos datos).
@@ -66,8 +72,8 @@ jobs:
         run: python -m scraper.web.manifiesto "$URL_WEB"
       - name: Comprimir el código de la web (N9.625)
         run: scripts/comprimir_codigo.sh
-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b  # v5
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
         with:
           path: site
       # GitHub a veces tarda en listar el paquete recién subido y la publicación falla con "No artifacts
@@ -85,42 +91,47 @@ jobs:
       # Aun así, la publicación a veces no lo ve (29-nov, #23: la API lo listaba y deploy-pages no, medio segundo
       # después): si falla, se espera y se intenta una segunda vez; si vuelve a fallar, la ejecución sale en rojo.
       - id: deploy
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
         continue-on-error: true
       - name: Esperar antes del segundo intento
         if: steps.deploy.outcome == 'failure'
         run: sleep 30
       - id: deploy2
         if: steps.deploy.outcome == 'failure'
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4
-      # ---- La web PUBLICADA funciona (navegador real, español e inglés): si no, la ejecución sale en rojo ----
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
+
+  # ---- La web PUBLICADA funciona (navegador real, español e inglés): si no, la ejecución sale en rojo ----
+  comprobar:
+    needs: publicar
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: {group: comprobar-publicada, cancel-in-progress: true}      # si se publica otra versión, se comprueba esa
+    env:
+      PAGINA: ${{ needs.publicar.outputs.url }}
+      URL: ${{ needs.publicar.outputs.url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: {ref: main, persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with: {node-version: 22}
       - name: Comprobar la web publicada
         run: |
-          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.2
+          npm ci --ignore-scripts --omit=optional --no-audit --no-fund      # versiones exactas de todo: package-lock.json
           scripts/instalar_chromium.sh
           sleep 30                         # GitHub Pages tarda unos segundos en servir la versión nueva
-          node tests/e2e/vivo.mjs "${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}"
+          node tests/e2e/vivo.mjs "$PAGINA"
       - name: Medir la web publicada en un móvil (N9.480)
-        env:
-          PAGINA: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
         run: node tests/e2e/publicada.cjs "$PAGINA"
       - name: Ningún hueco al bajar, en las 18 pantallas publicadas (N9.635)
-        if: "!cancelled() && (steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url)"
-        env:
-          PAGINA: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
+        if: "!cancelled()"
         run: node tests/e2e/huecos.cjs "$PAGINA"
       - name: Primera visita con un móvil lento y artista directo (N9.625)
-        if: "!cancelled() && (steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url)"
+        if: "!cancelled()"
         env:
-          PAGINA: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
           PERFILES: movil_medio,movil_lento
         run: node tests/e2e/rendimiento.cjs "$PAGINA"
       - name: Todas las pantallas de la web publicada, en español e inglés (N9.565)
-        if: "!cancelled() && (steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url)"
-        env:
-          URL: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
+        if: "!cancelled()"
         run: npx playwright test -c tests/e2e/pantallas --project=movil-es --project=movil-en
       - name: Informe con capturas de lo que falla
         if: failure()
