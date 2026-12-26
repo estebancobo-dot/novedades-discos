@@ -1204,7 +1204,7 @@ body:has(#ajustes:not([hidden])) main#contenido { min-height: 0; }
 .t-titulo, .r-titulo { font-size: 17px; line-height: 1.12; }
 .logo circle:first-child { fill: var(--tinta); }
 .logo circle:nth-child(2), .logo circle:nth-child(3) { stroke: var(--fondo); opacity: .35; }
-.logo circle:nth-child(4) { fill: var(--acento); } .logo text { fill: var(--acento-tinta); }
+.logo circle:nth-child(4) { fill: var(--acento); } .logo path { fill: var(--acento-tinta); }
 
 /* tarjeta: foto entera sin nada encima salvo «directo»; debajo título, artista, y la nota junto a la fecha */
 .t-img .portada, .tarjeta .portada, .ranking-disco .portada, .portada { border-radius: var(--radio); box-shadow: var(--sombra); }

@@ -48,7 +48,7 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: pip install -r requirements.txt
       - name: Pasada anterior (para ver los rojos nuevos)
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: vigilante_previo.json
           key: vigilante-previo-${{ github.run_id }}
@@ -100,7 +100,7 @@ jobs:
           python -m scraper.vigilante --datos rama_datos/data --ejecucion ejecucion.json $previo --salida vigilante_previo.json --aviso aviso.txt
           echo "codigo=$?" >> "$GITHUB_OUTPUT"
       - name: Guardar la pasada
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830  # v4
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: vigilante_previo.json
           key: vigilante-previo-${{ github.run_id }}
