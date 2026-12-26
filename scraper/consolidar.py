@@ -21,7 +21,7 @@ from rapidfuzz.distance import Levenshtein
 from .config import cargar_yaml, ruta
 from .fusion import de_relleno
 from .resenas import completar_resenas
-from .util import clave_nombre, fraccion_no_latina, normalizar, similitud, sin_acentos
+from .util import CIFRAS, canon, clave_nombre, fraccion_no_latina, normalizar, similitud, sin_acentos
 
 LISTAS = ("fuentes", "resenas", "etiquetas_originales", "etiquetas_musicbrainz_bandcamp", "descripciones")
 
@@ -77,20 +77,6 @@ def fusionar(base: dict, otro: dict) -> dict:
     return res
 
 
-ABREVIATURAS = {"pt": "part", "pts": "parts", "vol": "volume", "vols": "volumes"}
-
-
-def canon(t: str | None, equivalentes: dict | None = None) -> str:
-    """Título normalizado y sin abreviaturas ("Pt. III" = "Part III", "Vol. 2" = "Volume 2").
-    'equivalentes' (config) iguala grafías especiales: "ei8ht" = "eight". El número de una parte, volumen o acto, o el del final, en cifras:
-    "Part I" = "Part 1", "Volume Two" = "Volume 2", "Month of May I" = "Month of May 1"."""
-    p = [ABREVIATURAS.get(x, x) for x in normalizar(t).split()]
-    p = [CIFRAS[x] if x in CIFRAS and i and (p[i - 1] in ("volume", "part", "chapter", "act", "book") or i == len(p) - 1) else x for i, x in enumerate(p)]
-    n = " ".join(p)
-    return (equivalentes or {}).get(n, n)
-
-
-CIFRAS = {x: str(n) for v in ("i ii iii iv v vi vii viii ix x xi xii xiii xiv xv", "one two three four five six seven eight nine ten") for n, x in enumerate(v.split(), 1)}
 NUMERALES = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv", "vol", "volume", "part", "pt", "chapter"}
 
 

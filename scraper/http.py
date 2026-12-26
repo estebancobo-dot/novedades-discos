@@ -173,7 +173,7 @@ class _Adaptador(HTTPAdapter):
             if intento > quedan or esperado + seg > nav.p["espera_total_max_seg"]:
                 if error or motivo or r.status_code != 429:
                     nav._fallo(host)
-                if error or motivo and not r.content.strip():
+                if error or motivo and (not r.content.strip() or nav._error_pasajero(r)):
                     raise ConnectionError(f"{host}: {motivo or type(error).__name__}") from error
                 return r
             if r is not None:
@@ -358,7 +358,7 @@ class Navegador:
         """Una verificación, un dominio aparcado o un error no se guardan nunca; un 404, solo si la configuración lo pide."""
         if r.status_code == 404 and not self.caducidad.get("horas_404"):
             return False
-        return not self._caida(r) and not self.es_bloqueo(r.status_code, _texto(r), r.headers)
+        return not self._caida(r) and not self._error_pasajero(r) and not self.es_bloqueo(r.status_code, _texto(r), r.headers)
 
     def _sin_datos(self, peticion, r) -> str | None:
         """Por qué un «200» no sirve: viene en blanco o, si se pidieron datos (JSON), trae otra cosa. ListenBrainz lo hizo 9 veces del 8 al 24-dic y esos discos
@@ -366,6 +366,8 @@ class Navegador:
         if r.status_code != 200:
             return None
         cuerpo = r.content.lstrip()
+        if codigo := self._error_pasajero(r):
+            return f"contesta 200 con un error pasajero ({codigo})"
         if not cuerpo:
             if peticion.url.endswith("/robots.txt"):              # vacío es una respuesta: se permite todo (RFC 9309; Echoes and Dust y The Sleeping Shaman)
                 return None
@@ -374,8 +376,24 @@ class Navegador:
             return None
         return f"contesta 200 sin datos ({cuerpo[:80]!r})"
 
+    def _error_pasajero(self, r) -> str | None:
+        """N9.671: Deezer dice «demasiado deprisa» con un 200 y {"error": {"code": 4}}. Se tomaba por «no lo tenemos» y se guardaba: discos sin enlace y
+        listas de canciones vacías para siempre. Qué códigos son pasajeros, por servicio, en data/config.yaml."""
+        if r.status_code != 200 or len(r.content) > 5000 or b'"error"' not in r.content:
+            return None
+        codigos = self._de_host(self.p.get("errores_pasajeros") or {}, self._host(r.url), None)
+        try:
+            codigo = str((json.loads(r.content).get("error") or {}).get("code")) if codigos else ""
+        except (ValueError, AttributeError):
+            return None
+        return codigo if codigos and codigo in map(str, codigos) else None
+
     def _previa(self, url: str):
-        return self.guardada.cache.get_response(self.guardada.cache.create_key(requests.Request("GET", url).prepare()))
+        previa = self.guardada.cache.get_response(self.guardada.cache.create_key(requests.Request("GET", url).prepare()))
+        if previa is not None and self._error_pasajero(previa):
+            del self.guardada.cache.responses[previa.cache_key]
+            return None
+        return previa
 
     def registro_guardado(self, url: str) -> dict | None:
         """Para otros módulos (artistas, etiquetas extra): la respuesta de una petición anterior, sin mirar su edad."""

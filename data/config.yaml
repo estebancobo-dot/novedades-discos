@@ -127,6 +127,9 @@ peticiones:
   espera_max_seg: 120            # tope de una espera con retroceso
   # Tope del retroceso TOTAL de una petición y cortacircuitos: tras N fallos seguidos de un servidor se salta el resto de sus URLs en esta ejecución (0 = no).
   espera_total_max_seg: 60
+  errores_pasajeros:             # N9.671: servicios que dicen «demasiado deprisa» u «ocupado» con un 200 y {"error": {"code": …}}: se espera y se repite; nunca se guarda
+    api.deezer.com: [4, 700]
+    wikidata.org: [maxlag, ratelimited, readonly]
   cortacircuitos_fallos: 5
   cortacircuitos_por_host: {musicbrainz.org: 30}   # MusicBrainz da 503 por rachas y es la fuente crítica: más margen
   retroceso_aleatorio: 0.25      # hasta un 25 % más de espera al azar (evita que todos los hilos reintenten a la vez)
