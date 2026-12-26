@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 
 from scraper import almacen, cache_almacen, punto_control
-from scraper.config import RAIZ, cargar_config
+from scraper.config import RAIZ, cargar_config, ruta
 from scraper.http import Navegador
 from scraper.musicbrainz import MusicBrainz
 
@@ -104,7 +104,8 @@ def test_una_sola_regla_de_caducidad_en_el_config():
     assert (c["recogida"]["dias_reintento_musicbrainz"], c["recogida"]["dispersion_reintento_musicbrainz"],
             c["recogida"]["factor_reintento_musicbrainz_max"]) == (mb["no_encontrado_dias"], mb["dispersion_dias"], mb["factor_max"])
     assert c["almacen"]["activo"] is True and set(c["almacen"]["caches"]) == {"musicbrainz"}
-    assert c["rutas"]["almacen"] and c["persistencia"]["punto_control"]["caches"][0] == "almacen"
+    assert c["rutas"]["almacen"] and c["persistencia"]["punto_control"]["caches"][0] == "trozos_musicbrainz" and "almacen" in c["persistencia"]["fuera_de_git"]
+    assert ruta(c["rutas"]["trozos_musicbrainz"]) == cache_almacen.carpeta_mb(ruta(c["rutas"]["almacen"]))
 
 
 def test_las_paginas_de_antes_pasan_una_vez_al_almacen_nuevo_y_nada_se_pierde(tmp_path):

@@ -73,7 +73,7 @@ cada web, en `data/terminos.yaml`. Los análisis anteriores están en el histori
 - El 1-ene no hay que tocar nada para seguir recogiendo: la ventana empieza en el primer año de `anios_completos`. Añadir 2027 ahí hace que también se compruebe mes a mes.
 
 **Trampas conocidas**
-- No perder `novedades.db` (34,6 MB): guarda lo ya preguntado a MusicBrainz. Sin él, la carga pasa de horas a días.
+- No perder `data/cache/musicbrainz`: guarda lo ya preguntado a MusicBrainz. Sin él, la carga pasa de horas a días.
 - Las cargas largas se lanzan siempre desde `main`: la caché de GitHub no se comparte entre ramas.
 - La carga se para sola a los 310 min y sigue en otra; GitHub rechaza ficheros de más de 100 MB y borra la caché a los 7 días sin uso (10 GB en total).
 - «segundos por llamada: 23,9» en el estado no es lo que tarda MusicBrainz: suma la espera de los 8 hilos.
@@ -141,7 +141,7 @@ Con reseña por familia: country 57,7 · blues 56,6 · folk 46,4 · metal 41,6 �
 - **Lo no encontrado** caduca a los 10 días de forma escalonada; un volcado nuevo pone al día fecha y tipo sin red (`musicbrainz.py:212-222`).
 - **Créditos:** hasta 300 discos antiguos por carga (`data/config.yaml:47`); los nuevos los traen en la misma llamada.
   De 18.337 discos preguntados, 1.488 (8 %) tienen créditos: completar todos subiría poco.
-- **Guardado:** `data/novedades.db`, tabla `cache` con `ns='musicbrainz'` (62.335 filas: 34.986 por nombre, 8.904 por identificador, 18.414 artistas).
+- **Guardado:** `data/cache/musicbrainz` (`arquitectura.md`): 69.078 fichas (nombre, identificador y artista).
 - **Trampa:** `_json` no distingue «no existe» de «fallo de red».
 
 ### Enriquecer: auditoría por fichero (26-dic, N9.669). **La meta es el mejor resultado, no menos piezas** (mensaje 608): la columna «Idea» es lo que hay que probar, no lo decidido

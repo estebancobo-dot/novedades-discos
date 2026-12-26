@@ -48,7 +48,7 @@ GIT_RUTAS = ["data", "docs", "site/img", "site/index.html"]   # index.html: la p
 CODIGO_PARCIAL = 75
 FUERA_DE_GIT = {"cache_http": "data/cache/http", "cache_lecturas": "data/cache/lecturas", "indice_volcado_mb": "data/cache/volcado_mb.jsonl.gz",
                 "indice_volcado_artistas": "data/cache/volcado_artistas.jsonl.gz", "indice_detalles_mb": "data/cache/volcado_detalles.db",
-                "almacen_datos": "data/almacen_datos.db"}
+                "almacen_datos": "data/almacen_datos.db", "almacen": "data/novedades.db"}
 
 _CANDADO_GIT = threading.Lock()      # el hilo de subida periódica y el hilo principal no usan git a la vez
 _PARANDO = threading.Event()         # ha llegado SIGTERM (la parada por tiempo)
@@ -182,7 +182,7 @@ def leer_ejecucion(p: str) -> tuple[dict | None, bool]:
 def ejecucion_vigente(estado: dict | None, modo: str, hoy: dt.datetime, dias: int | None = None, max_fallos: int = 3) -> bool:
     """¿Hay una ejecución a medias del mismo modo y reciente que se pueda continuar? Si una fase ha fallado `max_fallos` veces, no: seguir por ella
     volvería a fallar y, mientras, la semanal hacía solo lo que faltaba, sin leer las revistas."""
-    if not estado or estado.get("modo") != modo or estado.get("terminada") or any(f.get("fallos", 0) >= max_fallos for f in estado["fases"].values()):
+    if not estado or estado.get("modo") != modo or estado.get("terminada") or any(f.get("fallos", 0) >= max_fallos for f in (estado.get("fases") or {}).values()):
         return False
     try:
         inicio = dt.datetime.fromisoformat(estado["inicio"])
@@ -306,11 +306,14 @@ def git_guardar(mensaje: str, rutas: list[str] | None = None, config: dict | Non
             extra = [_rel(p_cand), _rel(candidatos_io.carpeta(p_cand))]
     except Exception as e:                      # noqa: BLE001 — nunca impide guardar lo demás
         print(f"(candidatos sin trocear: {type(e).__name__}: {e})", flush=True)
+    from .punto_control import preparar_copia
+    if not preparar_copia(config) and os.path.exists(os.path.join(RAIZ, (config.get("rutas") or {}).get("almacen") or "data/novedades.db")):
+        print("::warning title=Lo consultado a MusicBrainz::no se ha podido pasar a sus ficheros; lo lleva la subida siguiente", flush=True)
     base = [r for r in (rutas or rutas_de_git(config)) if os.path.exists(os.path.join(RAIZ, r))]
     if rutas is not None:
         base += [r for r in extra if r and r not in base]
     # `….nuevo` y `….viejo` son temporales de candidatos_io.escribir: nunca van a git
-    ignorar = [":(exclude,glob)**/*.nuevo/**", ":(exclude,glob)**/*.viejo/**", ":(exclude,glob)**/*.db-wal", ":(exclude,glob)**/*.db-shm"]
+    ignorar = [":(exclude,glob)**/*.nuevo/**", ":(exclude,glob)**/*.viejo/**", ":(exclude,glob)**/*.db-wal", ":(exclude,glob)**/*.db-shm", ":(exclude,glob)**/*.db.trozos"]
     with _CANDADO_GIT:
         if base:
             _anadir([*base, *[f":(exclude){r}" for r in fuera], *ignorar], pers, tope)
@@ -326,9 +329,10 @@ def git_guardar(mensaje: str, rutas: list[str] | None = None, config: dict | Non
                 return
         reintentos = int(pers.get("git_reintentos", 4))
         for intento in range(reintentos):
-            if _git(["push", "-q"], tope) == 0:
+            if (codigo := _git(["push", "-q"], tope)) == 0:
                 return
-            _git(["pull", "-q", "--no-rebase", "--no-edit"], tope)
+            if codigo == 124 or _git(["pull", "-q", "--no-rebase", "--no-edit"], tope) == 124:
+                raise RuntimeError("git se ha quedado colgado al subir: el envío queda hecho aquí y lo sube el guardado siguiente")      # repetir gastaba el tiempo de cerrar la carga
             from .unir_main import resolver_union_en_curso      # conflictos en datos generados: gana lo recogido aquí
             resolver_union_en_curso()
             time.sleep(2 ** (intento + 1))
@@ -352,9 +356,6 @@ def punto_de_control(mensaje: str, p_estado: str, config: dict | None = None) ->
     config = config if config is not None else cargar_config()
     rutas = [r for r in [_rel(p_estado), "docs/estado.md", *rutas_punto_control(config)] if r]
     try:
-        from .punto_control import preparar_copia
-        if not preparar_copia(config) and os.path.exists(os.path.join(RAIZ, (config.get("rutas") or {}).get("almacen") or "data/novedades.db")):
-            print("!! El almacén estaba ocupado: este punto de control va sin lo último que se ha escrito; lo lleva el siguiente", flush=True)      # N9.102-P3: el fichero del almacén (WAL) se copia completo
         git_guardar(mensaje, rutas=rutas, config=config)
         return True
     except Exception as e:                       # noqa: BLE001

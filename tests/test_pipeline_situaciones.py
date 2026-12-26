@@ -92,6 +92,18 @@ def test_una_orden_de_git_colgada_se_corta(tmp_path, monkeypatch, capsys):
     assert P._git(["push"], 0.3) == 124 and time.time() - t0 < 5 and "Git colgado" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("cuelga", ["push", "pull"])
+def test_si_la_subida_se_cuelga_no_se_repite(tmp_path, monkeypatch, cuelga):
+    """Repetirla cuatro veces eran hasta 80 minutos, y desde que se pide parar hasta que GitHub corta la carga hay 45."""
+    repo, _ = _repo(tmp_path)
+    monkeypatch.setattr(P, "RAIZ", str(repo))
+    ordenes = []
+    monkeypatch.setattr(P, "_git", lambda o, tope: ordenes.append(o[0]) or {"push": 1, "diff": 1, cuelga: 124}.get(o[0], 0))
+    with pytest.raises(RuntimeError, match="colgado"):
+        P.git_guardar("x", rutas=[], config=_config_pruebas())
+    assert [o for o in ordenes if o in ("push", "pull")] == ["push", "pull"][:1 if cuelga == "push" else 2]
+
+
 # ------------------------------------------------------------------------------------------------------------ una fase
 def test_una_fase_colgada_se_corta_a_su_tope_y_la_que_no_hace_caso_se_mata(monkeypatch):
     monkeypatch.setattr(P, "_t_term", None)
