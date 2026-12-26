@@ -19,7 +19,7 @@ from collections import Counter, defaultdict
 from rapidfuzz.distance import Levenshtein
 
 from .config import cargar_yaml, ruta
-from .fusion import de_relleno, sin_repetir
+from .fusion import de_relleno, fusionar_etiquetas_extra, sin_repetir
 from .resenas import completar_resenas
 from .util import CIFRAS, canon, clave_nombre, de_una_lista, fraccion_no_latina, normalizar, similitud, sin_acentos
 
@@ -65,6 +65,8 @@ def fusionar(base: dict, otro: dict) -> dict:
     for k in LISTAS:
         res[k] = _unir_lista(base.get(k) or [], otro.get(k) or [])
     res["enlaces"] = {**(otro.get("enlaces") or {}), **(base.get("enlaces") or {})}
+    if base.get("etiquetas_extra") and otro.get("etiquetas_extra"):        # 26-dic: 36 discos perdían las de una de sus dos fichas (BODEGA «Rot in Helvetica» se quedaba sin género)
+        res["etiquetas_extra"] = fusionar_etiquetas_extra(base["etiquetas_extra"], otro["etiquetas_extra"])
     for k, v in otro.items():
         if res.get(k) in (None, "", [], {}) and v not in (None, "", [], {}):
             res[k] = v
