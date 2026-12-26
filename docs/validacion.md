@@ -40,8 +40,8 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), U10 (fallo)
 
 - 🔴 **duplicados**: mismo artista y título, o mismo disco de MusicBrainz — 1
     - Shye Ben Tzur, Jonny Greenwood and The Rajasthan Express – Ranjha (2026-05-08 y 2026-05-08)
-- 🔴 **resenas_cobertura**: 9729 de 21268 discos publicados tienen reseña = 45.7 % (mínimo 30.0 %); tres o más: 11.9 %; por familia: blues 60.4 %; country 57.6 %; folk 51.8 %; hardrock 51.2 %; indiepop 38.7 %; metal 58.8 %; punkgarage 45.3 %; rock 47.1 %; synthdark 18.4 %; 8858 discos solo de radar = 41.6 % (máximo 40.0 %) — 45.7
-- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 59.6, '2025-02': 70.7, '2025-03': 60.3, '2025-04': 65.8, '2025-05': 59.3, '2025-06': 62.2, '2025-07': 51.7, '2025-08': 62.8, '2025-09': 55.9, '2025-10': 62.0, '2025-11': 57.6, '2025-12': 56.0, '2026-01': 63.6, '2026-02': 63.2, '2026-03': 57.8, '2026-04': 50.8, '2026-05': 72.0, '2026-06': 59.7, '2026-07': 56.5, '2026-08': 65.5, '2026-09': 62.9, '2026-10': 56.8}, country {'2025-01': 63.1, '2025-02': 64.5, '2025-03': 64.1, '2025-04': 62.4, '2025-05': 60.0, '2025-06': 59.7, '2025-07': 59.5, '2025-08': 59.7, '2025-09': 61.0, '2025-10': 61.7, '2025-11': 67.0, '2025-12': 28.2, '2026-01': 53.2, '2026-02': 46.5, '2026-03': 55.5, '2026-04': 53.0, '2026-05': 54.4, '2026-06': 54.1, '2026-07': 53.3, '2026-08': 50.7, '2026-09': 64.2, '2026-10': 58.7}, folk {'2025-01': 53.8, '2025-02': 62.6, '2025-03': 46.4, '2025-04': 57.4, '2025-05': 53.1, '2025-06': 49.7, '2025-07': 50.0, '2025-08': 60.3, '2025-09': 65.8, '2025-10': 49.5, '2025-11': 46.0, '2025-12': 38.2, '2026-01': 41.0, '2026-02': 45.3, '2026-03': 56.1, '2026-04': 41.8, '2026-05': 55.8, '2026-06': 50.0, '2026-07': 48.5, '2026-08': 54.2, '2026-09': 60.3, '2026-10': 49.5}, hardrock {'2025-01': 52.1, '2025-02': 55.2, '2025-03': 60.0, '2025-04': 52.7, '2025-05': 54.5, '2025-06': 43.8, '2025-07': 56.2, '2025-08': 50.8, '2025-09': 60.2, '2025-10': 49.0, '2025-11': 47.1, '2025-12': 36.7, '2026-01': 54.7, '2026-02': 42.1, '2026-03': 72.1, '2026-04': 53.5, '2026-05': 68.4, '2026-06': 72.9, '2026-07': 53.4, '2026-08': 31.5, '2026-09': 48.3, '2026-10': 41.3}, indiepop {'2025-01': 34.4, '2025-02': 43.5, '2025-03': 39.7, '2025-04': 47.6, '2025-05': 46.7, '2025-06': 37.6, '2025-07': 44.2, '2025-08': 36.4, '2025-09': 41.3, '2025-10': 36.3, '2025-11': 36.1, '2025-12': 19.8, '2026-01': 36.2, '2026-02': 38.5, '2026-03': 43.1, '2026-04': 31.6, '2026-05': 41.4, '2026-06': 41.4, '2026-07': 43.0, '2026-08': 40.2, '2026-09': 39.6, '2026-10': 33.8}, metal {'2025-01': 62.6, '2025-02': 61.8, '2025-03': 58.8, '2025-04': 58.6, '2025-05': 58.5, '2025-06': 56.7, '2025-07': 60.0, '2025-08': 61.6, '2025-09': 55.9, '2025-10': 58.5, '2025-11': 58.8, '2025-12': 33.3, '2026-01': 59.9, '2026-02': 59.6, '2026-03': 62.5, '2026-04': 56.0, '2026-05': 57.7, '2026-06': 59.2, '2026-07': 59.1, '2026-08': 60.7, '2026-09': 60.5, '2026-10': 59.2}, punkgarage {'2025-01': 51.4, '2025-02': 54.2, '2025-03': 45.0, '2025-04': 44.8, '2025-05': 45.7, '2025-06': 39.0, '2025-07': 38.5, '2025-08': 46.7, '2025-09': 43.5, '2025-10': 39.2, '2025-11': 39.3, '2025-12': 28.0, '2026-01': 39.6, '2026-02': 48.1, '2026-03': 53.2, '2026-04': 50.5, '2026-05': 48.1, '2026-06': 49.5, '2026-07': 54.8, '2026-08': 51.5, '2026-09': 47.0, '2026-10': 42.8}, rock {'2025-01': 38.8, '2025-02': 47.7, '2025-03': 50.3, '2025-04': 56.0, '2025-05': 46.7, '2025-06': 50.3, '2025-07': 48.8, '2025-08': 51.9, '2025-09': 47.3, '2025-10': 46.8, '2025-11': 40.4, '2025-12': 33.0, '2026-01': 46.0, '2026-02': 42.5, '2026-03': 44.5, '2026-04': 40.2, '2026-05': 50.0, '2026-06': 52.9, '2026-07': 48.6, '2026-08': 52.2, '2026-09': 59.8, '2026-10': 53.0}
+- 🔴 **resenas_cobertura**: 9730 de 21269 discos publicados tienen reseña = 45.7 % (mínimo 30.0 %); tres o más: 11.9 %; por familia: blues 60.4 %; country 57.6 %; folk 51.8 %; hardrock 51.2 %; indiepop 38.7 %; metal 58.8 %; punkgarage 45.3 %; rock 47.1 %; synthdark 18.4 %; 8858 discos solo de radar = 41.6 % (máximo 40.0 %) — 45.7
+- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 59.6, '2025-02': 70.7, '2025-03': 60.3, '2025-04': 65.8, '2025-05': 59.3, '2025-06': 62.2, '2025-07': 51.7, '2025-08': 62.8, '2025-09': 55.9, '2025-10': 62.0, '2025-11': 57.6, '2025-12': 56.0, '2026-01': 63.6, '2026-02': 63.2, '2026-03': 57.8, '2026-04': 50.8, '2026-05': 72.0, '2026-06': 59.7, '2026-07': 56.5, '2026-08': 65.5, '2026-09': 62.9, '2026-10': 56.8}, country {'2025-01': 63.1, '2025-02': 64.5, '2025-03': 64.1, '2025-04': 62.4, '2025-05': 60.0, '2025-06': 59.7, '2025-07': 59.5, '2025-08': 59.7, '2025-09': 61.0, '2025-10': 61.7, '2025-11': 67.0, '2025-12': 28.2, '2026-01': 53.2, '2026-02': 46.5, '2026-03': 55.5, '2026-04': 53.0, '2026-05': 54.4, '2026-06': 54.1, '2026-07': 53.3, '2026-08': 50.7, '2026-09': 64.2, '2026-10': 58.7}, folk {'2025-01': 53.8, '2025-02': 62.6, '2025-03': 46.4, '2025-04': 57.4, '2025-05': 53.1, '2025-06': 49.7, '2025-07': 50.0, '2025-08': 60.3, '2025-09': 65.8, '2025-10': 49.5, '2025-11': 46.0, '2025-12': 38.2, '2026-01': 41.0, '2026-02': 45.3, '2026-03': 56.1, '2026-04': 41.8, '2026-05': 55.8, '2026-06': 50.0, '2026-07': 48.5, '2026-08': 54.2, '2026-09': 60.3, '2026-10': 49.5}, hardrock {'2025-01': 52.1, '2025-02': 55.2, '2025-03': 60.0, '2025-04': 52.7, '2025-05': 54.5, '2025-06': 43.8, '2025-07': 56.2, '2025-08': 50.8, '2025-09': 60.2, '2025-10': 49.0, '2025-11': 47.1, '2025-12': 36.7, '2026-01': 54.7, '2026-02': 42.1, '2026-03': 72.1, '2026-04': 53.5, '2026-05': 68.4, '2026-06': 72.9, '2026-07': 53.4, '2026-08': 31.5, '2026-09': 48.3, '2026-10': 41.3}, indiepop {'2025-01': 34.4, '2025-02': 43.5, '2025-03': 39.7, '2025-04': 47.6, '2025-05': 46.9, '2025-06': 37.6, '2025-07': 44.2, '2025-08': 36.4, '2025-09': 41.3, '2025-10': 36.3, '2025-11': 36.1, '2025-12': 19.8, '2026-01': 36.2, '2026-02': 38.5, '2026-03': 43.1, '2026-04': 31.6, '2026-05': 41.4, '2026-06': 41.4, '2026-07': 43.0, '2026-08': 40.2, '2026-09': 39.6, '2026-10': 33.8}, metal {'2025-01': 62.6, '2025-02': 61.8, '2025-03': 58.8, '2025-04': 58.6, '2025-05': 58.5, '2025-06': 56.7, '2025-07': 60.0, '2025-08': 61.6, '2025-09': 55.9, '2025-10': 58.5, '2025-11': 58.8, '2025-12': 33.3, '2026-01': 59.9, '2026-02': 59.6, '2026-03': 62.5, '2026-04': 56.0, '2026-05': 57.7, '2026-06': 59.2, '2026-07': 59.1, '2026-08': 60.7, '2026-09': 60.5, '2026-10': 59.2}, punkgarage {'2025-01': 51.4, '2025-02': 54.2, '2025-03': 45.0, '2025-04': 44.8, '2025-05': 45.7, '2025-06': 39.0, '2025-07': 38.5, '2025-08': 46.7, '2025-09': 43.5, '2025-10': 39.2, '2025-11': 39.3, '2025-12': 28.0, '2026-01': 39.6, '2026-02': 48.1, '2026-03': 53.2, '2026-04': 50.5, '2026-05': 48.1, '2026-06': 49.5, '2026-07': 54.8, '2026-08': 51.5, '2026-09': 47.0, '2026-10': 42.8}, rock {'2025-01': 38.8, '2025-02': 47.7, '2025-03': 50.3, '2025-04': 56.0, '2025-05': 46.7, '2025-06': 50.3, '2025-07': 48.8, '2025-08': 51.9, '2025-09': 47.3, '2025-10': 46.8, '2025-11': 40.4, '2025-12': 33.0, '2026-01': 46.0, '2026-02': 42.5, '2026-03': 44.5, '2026-04': 40.2, '2026-05': 50.0, '2026-06': 52.9, '2026-07': 48.6, '2026-08': 52.2, '2026-09': 59.8, '2026-10': 53.0}
     - country 2025-12: 28.2 % (media de la familia 57 %)
 - 🔴 **rendimiento_movil**: Lighthouse móvil 89 (mínimo 90) · 2026-12-26 · LCP 3.7 s · bloqueo 90 ms · 1035 elementos — 89
     - fecha: 2026-12-26
@@ -55,7 +55,7 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), U10 (fallo)
     - Femi Kuti – Journey Through Life: clasificación: fuente mixta y ningún subgénero de la taxonom
     - LIFE – LIFE: clasificación: fuente mixta y ningún subgénero de la taxonom
     - 100%WET – 100%WET: clasificación: fuente mixta y ningún subgénero de la taxonom
-- 🟡 **titulos_de_noticia**: no son discos o repiten identificador: siguen en los datos y la web ya los deja fuera (los quitará la próxima clasificación) — 260
+- 🟡 **titulos_de_noticia**: no son discos o repiten identificador: siguen en los datos y la web ya los deja fuera (los quitará la próxima clasificación) — 259
     - Pale Jay – Low End Love Songs (Instrumentals)
     - GUILD MERCHANT – キャップストーン
     - undersaken – 試合終了
@@ -118,17 +118,17 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), U10 (fallo)
     - mismo álbum en Bandcamp: Futurebirds – Far Out Country I | Futurebirds – Far Out Country I & II
     - mismo álbum en Bandcamp: Kybernaut 783 – Synths From Space | Kybernaut 783 – Artificial Intelligence
     - mismo álbum en Bandcamp: Nox Arcana – Winter Songs | Nox Arcana – Dark of Winter
-- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 86 % (aviso 70 %, fallo 90 %) — 85.6
-    - anio: 3.42 MB de 4.00 (86 %)
+- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 86 % (aviso 70 %, fallo 90 %) — 85.9
+    - anio: 3.44 MB de 4.00 (86 %)
     - artistas: 0.82 MB de 1.00 (82 %)
-    - buscar: 2.37 MB de 3.00 (79 %)
-- 🟡 **reglas_y_cache_al_dia**: solo el 3.8 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 3.8
-- 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-26T11:50 sigue a medias (tiempo); la diaria la continúa — parcial
-    - artistas: parcial
+    - buscar: 2.38 MB de 3.00 (79 %)
+- 🟡 **reglas_y_cache_al_dia**: solo el 3.6 % de las peticiones vino de la caché (mínimo 50 %) — discos_viejos 0, cache_pct 3.6
+- 🟡 **ejecucion_sin_parar**: la ejecución del 2026-12-26T11:50 sigue a medias (sin terminar); la diaria la continúa — a medias
+    - validar: en_curso
 
 ## Tus peticiones (`data/peticiones.yaml`)
 
-**297 peticiones** sacadas del chat · cumplidas 181 · pendientes 89 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
+**311 peticiones** sacadas del chat · cumplidas 181 · pendientes 103 · sin comprobar 26 · rechazadas por una regla tuya 1. Cumplida: todos sus requisitos en verde y todas sus tareas hechas. Sin comprobar: nada mira lo que se pidió.
 
 | Petición | Mensaje | Qué pediste | Estado | Qué falta |
 |---|---:|---|---|---|
@@ -221,6 +221,20 @@ Requisitos que bloquean y hoy no cumplen: R39 (fallo), U10 (fallo)
 | Q295 | 618 | La lista de géneros la escribió Claude a mano y el mensaje sobre ello se dejó de lado: que cambie | 🔴 pendiente | N9.676 |
 | Q296 | 619 | Los géneros, como todo: revisar línea a línea cada fichero de su fase (código, pruebas, configuración, infraes | 🔴 pendiente | N9.676, N9.672 |
 | Q297 | 621 | Seguir en automático sin que mire el móvil, sin importar la hora de las 11, y acabar enteros los seis bloques  | 🔴 pendiente | N9.679, N9.680, N9.669, N9.675, N9.676 |
+| Q298 | 625 | Los géneros son un punto de dolor de la web: muchos discos no tienen el suyo y hay familias que se repiten; ar | 🔴 pendiente | N9.676 |
+| Q299 | 626 | De dónde sale el género de Ella Langley – Dandelion (Country y también Hard rock); no va a dar más ejemplos: l | 🔴 pendiente | N9.676 |
+| Q300 | 627 | No ve válido un sistema de reglas a mano: buscar otra solución y revisar todo el estado del arte | 🔴 pendiente | N9.676 |
+| Q301 | 631 | Alternativas a las canciones de Deezer: otras API, copias descargables o pedirlas solo al abrir o pulsar algo | 🔴 pendiente | N9.672 |
+| Q302 | 631 | En las listas de lo mejor del año entran también los discos en otros idiomas y las mixtapes | 🔴 pendiente | N9.665 |
+| Q303 | 632 | Sí a quitar las canciones guardadas de Deezer y poner las de MusicBrainz, pidiendo a Deezer las que falten al  | 🔴 pendiente | N9.672 |
+| Q304 | 634 | Sin el reproductor de Deezer y sin que la web vaya más lenta: lo suyo, en segundo plano y solo si no cambia la | 🔴 pendiente | N9.672 |
+| Q305 | 635 | Qué alternativas hay a Deezer y probarlas todas | 🔴 pendiente | N9.672 |
+| Q306 | 636 | Que el estudio de las alternativas a Deezer se haga desde cero y no con lo de días anteriores | 🔴 pendiente | N9.672 |
+| Q307 | 640 | Que las copias nuevas, los horarios de los workflows, el guardado y los modos (semana, meses y años pasados, p | 🔴 pendiente | N9.675 |
+| Q308 | 641 | Que lo que se guarda en disco se rote o se reparta para no pasar los topes de tamaño del repositorio ni de cad | 🔴 pendiente | N9.675 |
+| Q309 | 642 | Saber en qué fase va y cómo funciona la descarga de portadas en alta calidad; revisarla desde cero y rediseñar | 🔴 pendiente | N9.681 |
+| Q310 | 651 | Que las portadas e imágenes se vean a calidad completa, sin perder nada, y tan rápido o más que en la web de a | 🔴 pendiente | N9.681 |
+| Q311 | 653 | Implementar y acabar todas las tareas de los bloques; no entiende qué se le pide de Deezer (contestado: nada;  | 🔴 pendiente | N9.675 |
 | Q044 | 48 | Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado | ⚪ sin comprobar | — |
 | Q074 | 90 | Contestar cada mensaje y tenerlo en cuenta en el plan; terminar sin depender de la sesión (se queda sin tokens | ⚪ sin comprobar | — |
 | Q081 | 107 | Seguir todo de forma automática sin consultarle, salvo lo que se salga de lo planeado | ⚪ sin comprobar | — |
@@ -491,7 +505,7 @@ Una fase se publica solo si cumplen **todos** sus requisitos (`python -m scraper
 | ID | Requisito | Capa | Severidad | Fase dueña | Estado |
 |---|---|---|---|---|---|
 | R1 | Web de novedades de country/americana/folk y hard rock/AOR | alcance | vigila | recoger | 🟢 cumple |
-| R2 | Solo discos en inglés | reglas | bloquea | clasificar | 🟢 cumple |
+| R2 | Solo discos en inglés, salvo los de las listas de lo mejor del año, que entran en cualquie | reglas | bloquea | clasificar | 🟢 cumple |
 | R3 | «Mejor que el mercado» frente a AOTY (más discos, antes, subgénero correcto), auditoría de | descubrimiento | vigila | recoger | 🟢 cumple |
 | R4 | Descartar EP | reglas | vigila | clasificar | 🟢 cumple |
 | R41 | Solo discos: nada de titulares de noticia (estrenos de canciones, fichajes, anuncios) | reglas | vigila | clasificar | 🟡 aviso |

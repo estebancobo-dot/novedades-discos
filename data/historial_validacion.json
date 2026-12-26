@@ -5427,13 +5427,13 @@
 {
 "fecha": "2026-12-26",
 "modo": "incremental",
-"discos": 21600,
+"discos": 21601,
 "descartados": 15600,
 "por_familia": {
 "synthdark": 3643,
 "metal": 4189,
 "rock": 4008,
-"indiepop": 4891,
+"indiepop": 4892,
 "country": 2748,
 "hardrock": 2029,
 "blues": 1486,

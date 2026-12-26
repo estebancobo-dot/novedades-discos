@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-26T17:03:10+00:00",
+ "fecha": "2026-12-26T19:16:29+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -66,7 +66,7 @@
   "R2": {
    "estado": "ok",
    "capa": "reglas",
-   "texto": "Solo discos en inglés",
+   "texto": "Solo discos en inglés, salvo los de las listas de lo mejor del año, que entran en cualquier idioma",
    "comprobaciones": [
     "solo_ingles"
    ],
@@ -264,7 +264,8 @@
    "capa": "fuentes",
    "texto": "Wikipedia \"List of 2026 albums\"",
    "comprobaciones": [
-    "fuente_wikipedia"
+    "fuente_wikipedia",
+    "criticas_de_wikipedia"
    ],
    "severidad": "vigila",
    "fase_duena": "recoger"
@@ -311,7 +312,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 38
+   "rojo_seguidas": 39
   },
   "R27": {
    "estado": "ok",
@@ -445,7 +446,7 @@
    ],
    "severidad": "bloquea",
    "fase_duena": "web",
-   "rojo_seguidas": 1
+   "rojo_seguidas": 2
   },
   "R40": {
    "estado": "ok",
@@ -1486,7 +1487,7 @@
    ],
    "severidad": "bloquea",
    "fase_duena": "web",
-   "rojo_seguidas": 1
+   "rojo_seguidas": 2
   },
   "E11": {
    "estado": "ok",
@@ -2027,7 +2028,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "web",
-   "rojo_seguidas": 1
+   "rojo_seguidas": 2
   },
   "N4": {
    "estado": "ok",
@@ -2469,7 +2470,7 @@
   "X72": {
    "estado": "ok",
    "capa": "web",
-   "texto": "En la lista de canciones de la ficha se marca como «Más escuchada» solo la canción con más popularidad en Deezer, y ninguna si no hay ese dato",
+   "texto": "En la lista de canciones de la ficha se marca como «Más escuchada» solo la canción con más escuchas en ListenBrainz, y ninguna si no hay ese dato",
    "comprobaciones": [
     "web:X72"
    ],
@@ -3207,7 +3208,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "consolidar",
-   "rojo_seguidas": 1
+   "rojo_seguidas": 2
   },
   "R50": {
    "estado": "ok",
@@ -3242,7 +3243,7 @@
   "R58": {
    "estado": "ok",
    "capa": "descubrimiento",
-   "texto": "Los discos de las listas de lo mejor de 2025 en adelante están en la web aunque sean de otro género; fuera solo quedan los apartados por una regla (EP, reedición, otro idioma, otro año)",
+   "texto": "Los discos de las listas de lo mejor de 2025 en adelante están en la web aunque sean de otro género, en otro idioma o una mixtape; fuera solo quedan los apartados por una regla (EP, reedición, otro año)",
    "comprobaciones": [
     "discos_de_las_listas"
    ],
@@ -3688,7 +3689,7 @@
     "synthdark": 3643,
     "metal": 4189,
     "rock": 4008,
-    "indiepop": 4891,
+    "indiepop": 4892,
     "country": 2748,
     "hardrock": 2029,
     "blues": 1486,
@@ -3738,7 +3739,7 @@
   },
   "titulos_de_noticia": {
    "estado": "aviso",
-   "valor": 260,
+   "valor": 259,
    "detalle": "no son discos o repiten identificador: siguen en los datos y la web ya los deja fuera (los quitará la próxima clasificación)",
    "ejemplos": [
     "Pale Jay – Low End Love Songs (Instrumentals)",
@@ -3766,7 +3767,7 @@
     "2025-02": 842,
     "2025-03": 1011,
     "2025-04": 976,
-    "2025-05": 1083,
+    "2025-05": 1084,
     "2025-06": 930,
     "2025-07": 740,
     "2025-08": 938,
@@ -3854,6 +3855,23 @@
     "Ruby Dice – Take Me Back: le falta americana|outlaw-country|singer-songwriter; falta la familia country|folk"
    ]
   },
+  "acuerdo_wikipedia": {
+   "estado": "ok",
+   "valor": 71.9,
+   "detalle": "% de 477 discos en que acierta algún género de Wikipedia; en otra familia, 10.9 %",
+   "ejemplos": [
+    "Matt Berry – Heard Noises: Wikipedia dice «Psychedelic rock, psychedelic pop» y saldría contemporary-folk, americana",
+    "Lilly Hiatt – Forever: Wikipedia dice «Alternative rock» y saldría americana",
+    "Mereba – The Breeze Grew a Fire: Wikipedia dice «Soul, folk-pop» y saldría soul-blues",
+    "Bob Mould – Here We Go Crazy: Wikipedia dice «Power pop» y saldría alternative-rock",
+    "Charley Crockett – Lonesome Drifter: Wikipedia dice «Country blues» y saldría americana",
+    "Psyclon Nine – And Then Oblivion: Wikipedia dice «Industrial metal» y saldría ebm",
+    "Sleigh Bells – Bunky Becky Birthday Boy: Wikipedia dice «Pop-punk, pop metal» y saldría indie-pop, indie-rock",
+    "Bon Iver – Sable, Fable: Wikipedia dice «R&B, soft rock, pop» y saldría contemporary-folk, indie-folk",
+    "Prima Queen – The Prize: Wikipedia dice «Indie pop» y saldría indie-folk",
+    "Cwfen – Sorrows: Wikipedia dice «Post-punk» y saldría doom-metal"
+   ]
+  },
   "muestra_ciega_cobertura": {
    "estado": "ok",
    "valor": 330,
@@ -3883,23 +3901,6 @@
     "«pop rock» → pop-rock: 60.0 % de acierto en 10 discos revisados (mínimo 70.0 %)",
     "«soft rock» → aor: 30.0 % de acierto en 10 discos revisados (mínimo 70.0 %)",
     "«nashville» → country-pop: 0.0 % de acierto en 10 discos revisados (mínimo 70.0 %)"
-   ]
-  },
-  "acuerdo_wikipedia": {
-   "estado": "ok",
-   "valor": 94.7,
-   "detalle": "533 de 563 discos con la familia que indica Wikipedia; mínimo 85.0 %",
-   "ejemplos": [
-    "Lilly Hiatt – Forever: Wikipedia «Alternative rock», aquí ['country']",
-    "Sharon Van Etten & The Attachment Theory – Sharon Van Etten & The Attachment Theory: Wikipedia «Rock», aquí ['country', 'folk']",
-    "Mereba – The Breeze Grew a Fire: Wikipedia «Soul, folk-pop», aquí ['blues']",
-    "Split Dogs – Here To Destroy: Wikipedia «Rock», aquí ['punkgarage']",
-    "Jennie – Ruby: Wikipedia «Pop, hip-hop, R&B», aquí []",
-    "DJ Koze – Music Can Hear Us: Wikipedia «Electropop, house, techno», aquí []",
-    "Lael Neale – Altogether Stranger: Wikipedia «Rock», aquí ['folk']",
-    "Cwfen – Sorrows: Wikipedia «Post-punk», aquí ['metal']",
-    "The Gregg Allman Band – One Night in DC, May 15, 1984: Wikipedia «Rock», aquí ['blues', 'hardrock']",
-    "Haim – I quit: Wikipedia «Soft rock», aquí ['indiepop', 'rock']"
    ]
   },
   "generos_apoyados": {
@@ -4343,6 +4344,12 @@
    "detalle": "https://en.wikipedia.org/wiki/List_of_2025_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2025_albums_(July%E2%80%93December) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(January%E2%80%93June) → HTTP 404; https://en.wikipedia.org/wiki/List_of_2027_albums_(July%E2%80%93December) → HTTP 404;",
    "ejemplos": []
   },
+  "criticas_de_wikipedia": {
+   "estado": "ok",
+   "valor": 69.3,
+   "detalle": "1679 artículos, 69.3 % con críticas; el último, leído hace 0 días",
+   "ejemplos": []
+  },
   "radares_activos": {
    "estado": "ok",
    "valor": {
@@ -4369,19 +4376,19 @@
   },
   "discos_de_las_listas": {
    "estado": "ok",
-   "valor": 44,
-   "detalle": "de 3673 discos de las listas, 3200 están en la web, 429 apartados por una regla (idioma: 139, no es nuevo: 99, ep: 95, fuera de la ventana: 38, tipo excluido: 32, no es un disco: 18) y 44 faltan (1.2 %, tope 5 %)",
+   "valor": 41,
+   "detalle": "de 3673 discos de las listas, 3203 están en la web, 429 apartados por una regla (idioma: 139, no es nuevo: 99, ep: 95, fuera de la ventana: 38, tipo excluido: 32, no es un disco: 18) y 41 faltan (1.1 %, tope 5 %)",
    "ejemplos": [
     "2025 · Jesse Lovelock and the Velvet Voices – Self-Titled: sin rastro",
     "2025 · Classic Rock – Best Of 2025 Edition: sin fecha conocida",
     "2025 · FKA twigs – Eusexua Afterglow: clasificación: edición ampliada de «Eusexua» (2025-01-24)",
     "2025 · Bryson Tiller – Solace & The Vices: sin rastro",
-    "2025 · Derya Yildirim & Grup Simsek – Yarın Yoksa: sin rastro",
-    "2025 · Hataałii – I'll Be Around: sin rastro",
     "2025 · The Fall – Singles Live Vol.1: '78-'81: sin rastro",
     "2025 · Aki Onda – In the Depth of Illusion: A Soundtrack for Nervous Magic Lantern: sin rastro",
     "2025 · Chime Oblivion – Chime Oblivion: sin rastro",
-    "2025 · Silkmoney – Who Waters the Wilting Giving Tree Once the Leaves Dry Up and Fruits No Longer Bear?: sin rastro"
+    "2025 · Silkmoney – Who Waters the Wilting Giving Tree Once the Leaves Dry Up and Fruits No Longer Bear?: sin rastro",
+    "2025 · Julia Reidy – Ghost / Spirit: sin rastro",
+    "2025 · Goldstar – Imperial Triumphant: sin rastro"
    ]
   },
   "anios_por_plantilla": {
@@ -4396,7 +4403,7 @@
   "descubrimiento_referencias": {
    "estado": "ok",
    "valor": null,
-   "detalle": "Metacritic – All New Music by Release Date: ok, 148 discos · en la web 119 · perdidos 3 (2.5 %) · descartados con motivo 14 · no son novedad 9 · de otros géneros 1 · sin poder saber su género 2 | ListenBrainz – fresh releases: ok, 203 discos · en la web 72 · perdidos 2 (2.7 %) · descartados con motivo 53 · no son novedad 4 · de otros géneros 33 · sin poder saber su género 39 (máximo 10.0 % perdidos)",
+   "detalle": "Metacritic – All New Music by Release Date: ok, 148 discos · en la web 119 · perdidos 3 (2.5 %) · descartados con motivo 14 · no son novedad 9 · de otros géneros 1 · sin poder saber su género 2 | ListenBrainz – fresh releases: ok, 203 discos · en la web 73 · perdidos 1 (1.4 %) · descartados con motivo 56 · no son novedad 4 · de otros géneros 33 · sin poder saber su género 36 (máximo 10.0 % perdidos)",
    "ejemplos": [
     "perdido: tony iommi – from the dark (heavy metal, metal, rock)",
     "perdido: susanne sundfor – revelations of divine love (art pop, electropop, jazz)",
@@ -4404,27 +4411,27 @@
     "sin género: all – all",
     "sin género: anna butterss john raymond ben lumsdaine – beginningless",
     "perdido: Sanny PS – Resonansi (indie pop)",
-    "perdido: Christmasasaurus – Christmasasaurus Unleashed! 4 (alternative rock, electropop, pop rock)",
     "sin género: Horizon Resonances – Soft Signal Valley",
     "sin género: Henrik Oja & Frida Johansson – Hela: of Mice & Magic (Original Game Soundtrack)",
-    "sin género: Olas Perdidas – Alma Oeste"
+    "sin género: Olas Perdidas – Alma Oeste",
+    "sin género: Saishō 最小 – souffle"
    ]
   },
   "modelo_de_datos": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "datos que no cumplen data/modelo.yaml, de 21600 discos y 15462 artistas; sin unir a su artista 1435; unidos a un artista sin ficha todavía 756",
+   "detalle": "datos que no cumplen data/modelo.yaml, de 21601 discos y 16403 artistas; sin unir a su artista 1436; unidos a un artista sin ficha todavía 31",
    "ejemplos": [
-    "john-irvine-band-here-come-the-robots",
-    "bren-berry-in-hope-our-stars-align",
-    "talc-iii",
-    "fos-nil-mo-chroi-in-aon-rud",
-    "marco-galletti-musical-objects",
-    "christian-necromancy-pederast",
-    "untold-stories-wind-and-memories",
-    "redshift-chaos-as-planned",
-    "hempire-weight",
-    "haven-causes"
+    "jackdaw-ghost-in-the-big-house",
+    "yets-pinup-girl",
+    "tony-holiday-keep-your-head-up",
+    "daphnes-flight-favourable-light",
+    "coffin-break-revival",
+    "warfare-lemmy-sessions",
+    "john-jenkins-restless-hearts",
+    "david-rodriguez-harboring-pearls",
+    "joe-meek-curious-mind",
+    "jonathan-and-abigail-peyton-how-weve-come-so-far"
    ]
   },
   "sellos_revisados": {
@@ -4460,7 +4467,7 @@
     "subgenero": 88.8,
     "enlace_escucha": 92.8
    },
-   "detalle": "21268 discos ya publicados",
+   "detalle": "21269 discos ya publicados",
    "ejemplos": []
   },
   "cobertura_portadas": {
@@ -4486,9 +4493,9 @@
    "valor": {
     "media": 12780,
     "alta": 6538,
-    "baja": 2282
+    "baja": 2283
    },
-   "detalle": "21600 de 21600 discos con fuente; confianza en la fecha: 6538 alta, 12780 media, 2282 baja; 16 fuentes medidas",
+   "detalle": "21601 de 21601 discos con fuente; confianza en la fecha: 6538 alta, 12780 media, 2283 baja; 16 fuentes medidas",
    "ejemplos": []
   },
   "duplicados": {
@@ -4513,7 +4520,7 @@
   "resenas_enlazan_a_su_disco": {
    "estado": "ok",
    "valor": 99.92,
-   "detalle": "21629 de 21647 direcciones de reseña nombran a su disco (144 webs)",
+   "detalle": "21630 de 21648 direcciones de reseña nombran a su disco (144 webs)",
    "ejemplos": [
     "Tate McRae – So Close to What: https://www.telegraph.co.uk/music/news/sam-fender-people-watching-album-of-the-week/",
     "Dream Theater – Parasomnia: https://www.allmusic.com/album/view-from-the-top-of-the-world-mw0004399106",
@@ -4530,13 +4537,13 @@
   "resenas_cobertura": {
    "estado": "fallo",
    "valor": 45.7,
-   "detalle": "9729 de 21268 discos publicados tienen reseña = 45.7 % (mínimo 30.0 %); tres o más: 11.9 %; por familia: blues 60.4 %; country 57.6 %; folk 51.8 %; hardrock 51.2 %; indiepop 38.7 %; metal 58.8 %; punkgarage 45.3 %; rock 47.1 %; synthdark 18.4 %; 8858 discos solo de radar = 41.6 % (máximo 40.0 %)",
+   "detalle": "9730 de 21269 discos publicados tienen reseña = 45.7 % (mínimo 30.0 %); tres o más: 11.9 %; por familia: blues 60.4 %; country 57.6 %; folk 51.8 %; hardrock 51.2 %; indiepop 38.7 %; metal 58.8 %; punkgarage 45.3 %; rock 47.1 %; synthdark 18.4 %; 8858 discos solo de radar = 41.6 % (máximo 40.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
    "estado": "ok",
    "valor": 69.4,
-   "detalle": "16729 de 24110 reseñas con frase; 106 empiezan a medias",
+   "detalle": "16730 de 24111 reseñas con frase; 106 empiezan a medias",
    "ejemplos": [
     "None: primarily known for his involvement with à;Grumh…-has been q",
     "None: the band and the man – are one of the legendary names for my",
@@ -4553,7 +4560,7 @@
   "canciones": {
    "estado": "ok",
    "valor": 78.0,
-   "detalle": "16851 de 21600 fichas con lista de canciones",
+   "detalle": "16852 de 21601 fichas con lista de canciones",
    "ejemplos": []
   },
   "popularidad_discos": {
@@ -4666,7 +4673,7 @@
      "2025-02": 43.5,
      "2025-03": 39.7,
      "2025-04": 47.6,
-     "2025-05": 46.7,
+     "2025-05": 46.9,
      "2025-06": 37.6,
      "2025-07": 44.2,
      "2025-08": 36.4,
@@ -4854,20 +4861,20 @@
   },
   "origen_artistas": {
    "estado": "ok",
-   "valor": 84.1,
+   "valor": 86.9,
    "detalle": "% de discos (con artista en MusicBrainz) con el país del artista (mínimo 80 %)",
    "ejemplos": []
   },
   "discografia_artistas": {
    "estado": "ok",
-   "valor": 95.3,
+   "valor": 99.8,
    "detalle": "% de artistas con su discografía consultada en MusicBrainz (mínimo 80 %)",
    "ejemplos": []
   },
   "fama_cobertura": {
    "estado": "ok",
    "valor": 96.3,
-   "detalle": "20478 de 21268 discos con alguna medida de fama (mínimo 95.0 %)",
+   "detalle": "20479 de 21269 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Adam Majdecki‐Janicki – Synthworks",
@@ -4885,25 +4892,25 @@
    "estado": "ok",
    "valor": {
     "ficha": {
-     "con_fecha": 15726,
+     "con_fecha": 16690,
      "sin_fecha": 213,
      "caducados_pct": 0.0,
      "max_semana_pct": 7.1
     },
     "discografia": {
-     "con_fecha": 15937,
+     "con_fecha": 16902,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
-     "max_semana_pct": 12.0
+     "max_semana_pct": 11.9
     },
     "biografia": {
-     "con_fecha": 5061,
+     "con_fecha": 5262,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
-     "max_semana_pct": 12.5
+     "max_semana_pct": 12.4
     },
     "parecidos": {
-     "con_fecha": 15863,
+     "con_fecha": 15902,
      "sin_fecha": 0,
      "caducados_pct": 0.0,
      "max_semana_pct": 12.2
@@ -4918,23 +4925,23 @@
    "estado": "ok",
    "valor": {
     "musicbrainz": {
-     "consultas": 15939,
-     "aciertos": 13774,
-     "tasa_pct": 86.4
+     "consultas": 16903,
+     "aciertos": 14550,
+     "tasa_pct": 86.1
     },
     "listenbrainz": {
-     "consultas": 16070,
-     "aciertos": 14777,
+     "consultas": 16109,
+     "aciertos": 14816,
      "tasa_pct": 92.0
     },
     "deezer": {
      "consultas": 18547,
-     "aciertos": 14907,
+     "aciertos": 14908,
      "tasa_pct": 80.4
     },
     "wikidata": {
-     "consultas": 5683,
-     "aciertos": 5061,
+     "consultas": 5906,
+     "aciertos": 5262,
      "tasa_pct": 89.1
     },
     "theaudiodb": {
@@ -4965,41 +4972,41 @@
   },
   "tamano_ficheros": {
    "estado": "ok",
-   "valor": 32.4,
-   "detalle": "el fichero más grande ocupa el 32 % de 100 MiB (aviso 85 %, fallo 95 %)",
+   "valor": 33.6,
+   "detalle": "el fichero más grande ocupa el 34 % de 100 MiB (aviso 85 %, fallo 95 %)",
    "ejemplos": []
   },
   "presupuesto_web": {
    "estado": "aviso",
-   "valor": 85.6,
+   "valor": 85.9,
    "detalle": "el que más se acerca a su tope es «anio», al 86 % (aviso 70 %, fallo 90 %)",
    "ejemplos": [
-    "anio: 3.42 MB de 4.00 (86 %)",
+    "anio: 3.44 MB de 4.00 (86 %)",
     "artistas: 0.82 MB de 1.00 (82 %)",
-    "buscar: 2.37 MB de 3.00 (79 %)"
+    "buscar: 2.38 MB de 3.00 (79 %)"
    ]
   },
   "tamano_sitio": {
    "estado": "ok",
-   "valor": 36.5,
-   "detalle": "site/ ocupa 392 MB, el 36 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
+   "valor": 36.9,
+   "detalle": "site/ ocupa 396 MB, el 37 % de 1024 MiB de GitHub Pages (aviso 70 %, fallo 90 %)",
    "ejemplos": []
   },
   "portadas_de_casa": {
    "estado": "ok",
-   "valor": 99.4,
-   "detalle": "99.4 % de 20785 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 4842, Cover Art Archive 113, otras webs 9; 815 discos sin portada; la foto grande de la ficha también es nuestra en el 73.6 %",
+   "valor": 99.9,
+   "detalle": "99.9 % de 20786 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 3701, Cover Art Archive 20, otras webs 9; 815 discos sin portada; la foto grande de la ficha también es nuestra en el 79.6 %",
    "ejemplos": [
-    "Inva//id – The Agony Index",
     "Lab Rat – Lab Rat",
-    "Jadis – Live Snapshot",
-    "Christian Necromancy – The Pederast",
-    "Damon Locks – List of Demands",
-    "The John Irvine Band – Here Come The Robots!",
-    "Fluctus Quadratum – Laplacian",
-    "Chaos Inception – Vengeance Evangel",
-    "Haswell & Hecker – UPIC Diffusion Session #23",
-    "John Zorn – Erik Friedlander and Michael Nicolas The Bagatelles, Vol. 2"
+    "Dumbells – Up Late With",
+    "post-ironic stress disorder – sorry for bothering you.",
+    "Azathoth’s Dream – Solitary Forest Necromancy",
+    "Whimsical Creature – Wistful Thinking",
+    "Per Svensson Psychedelic Sounds – Berlin Nights",
+    "The Magpie Arc – Gil Brenton",
+    "Ayka – Doggy Bag",
+    "GBSR Duo / Taylor MacLennan – Morton Feldman: Trios",
+    "Kole – You Could Touch the Sky"
    ]
   },
   "mejores_del_anio": {
@@ -5031,8 +5038,8 @@
   },
   "web_publicada": {
    "estado": "ok",
-   "valor": 21600,
-   "detalle": "la web tiene 21600 discos y los datos 21600",
+   "valor": 21601,
+   "detalle": "la web tiene 21601 discos y los datos 21601",
    "ejemplos": []
   },
   "rss_y_calendarios": {
@@ -5058,20 +5065,20 @@
   },
   "idiomas_completos": {
    "estado": "ok",
-   "valor": 547,
+   "valor": 549,
    "detalle": "textos en es, en completos y con los mismos huecos",
    "ejemplos": []
   },
   "paginas_de_disco": {
    "estado": "ok",
-   "valor": 21600,
-   "detalle": "páginas de disco de 21600 (faltan 0, sin vista previa 0, sobran 0)",
+   "valor": 21601,
+   "detalle": "páginas de disco de 21601 (faltan 0, sin vista previa 0, sobran 0)",
    "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
    "valor": 14.9,
-   "detalle": "% de fichas con resumen (3215 de 21600); todas con 1–2 frases",
+   "detalle": "% de fichas con resumen (3215 de 21601); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -5084,9 +5091,9 @@
    "estado": "aviso",
    "valor": {
     "discos_viejos": 0,
-    "cache_pct": 3.8
+    "cache_pct": 3.6
    },
-   "detalle": "solo el 3.8 % de las peticiones vino de la caché (mínimo 50 %)",
+   "detalle": "solo el 3.6 % de las peticiones vino de la caché (mínimo 50 %)",
    "ejemplos": []
   },
   "apagados_revisados": {
@@ -5103,10 +5110,10 @@
   },
   "ejecucion_sin_parar": {
    "estado": "aviso",
-   "valor": "parcial",
-   "detalle": "la ejecución del 2026-12-26T11:50 sigue a medias (tiempo); la diaria la continúa",
+   "valor": "a medias",
+   "detalle": "la ejecución del 2026-12-26T11:50 sigue a medias (sin terminar); la diaria la continúa",
    "ejemplos": [
-    "artistas: parcial"
+    "validar: en_curso"
    ]
   },
   "llm_sin_pago": {
@@ -5141,8 +5148,8 @@
   },
   "peticiones_registradas": {
    "estado": "ok",
-   "valor": 297,
-   "detalle": "297 peticiones de 622 mensajes; todas con requisito",
+   "valor": 311,
+   "detalle": "311 peticiones de 654 mensajes; todas con requisito",
    "ejemplos": []
   },
   "datos_al_dia": {
@@ -5377,9 +5384,9 @@
   }
  },
  "peticiones": {
-  "total": 297,
+  "total": 311,
   "cumplida": 181,
-  "pendiente": 89,
+  "pendiente": 103,
   "rechazada": 1,
   "sin_comprobar": 26,
   "lista": [
@@ -7676,6 +7683,132 @@
      "N9.669",
      "N9.675",
      "N9.676"
+    ]
+   },
+   {
+    "id": "Q298",
+    "mensaje": 625,
+    "pide": "Los géneros son un punto de dolor de la web: muchos discos no tienen el suyo y hay familias que se repiten; arreglarlo de fondo",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.676"
+    ]
+   },
+   {
+    "id": "Q299",
+    "mensaje": 626,
+    "pide": "De dónde sale el género de Ella Langley – Dandelion (Country y también Hard rock); no va a dar más ejemplos: los fallos los busca Claude",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.676"
+    ]
+   },
+   {
+    "id": "Q300",
+    "mensaje": 627,
+    "pide": "No ve válido un sistema de reglas a mano: buscar otra solución y revisar todo el estado del arte",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.676"
+    ]
+   },
+   {
+    "id": "Q301",
+    "mensaje": 631,
+    "pide": "Alternativas a las canciones de Deezer: otras API, copias descargables o pedirlas solo al abrir o pulsar algo",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.672"
+    ]
+   },
+   {
+    "id": "Q302",
+    "mensaje": 631,
+    "pide": "En las listas de lo mejor del año entran también los discos en otros idiomas y las mixtapes",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.665"
+    ]
+   },
+   {
+    "id": "Q303",
+    "mensaje": 632,
+    "pide": "Sí a quitar las canciones guardadas de Deezer y poner las de MusicBrainz, pidiendo a Deezer las que falten al abrir la ficha; y saber para qué se usa Deezer, porque si no se puede usar quedan solo casos sueltos",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.672"
+    ]
+   },
+   {
+    "id": "Q304",
+    "mensaje": 634,
+    "pide": "Sin el reproductor de Deezer y sin que la web vaya más lenta: lo suyo, en segundo plano y solo si no cambia la velocidad; si no, quitarlo entero y buscar otras opciones. Y si una web que junta lo propio con peticiones a otros servicios escala como si todo fuese propio",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.672"
+    ]
+   },
+   {
+    "id": "Q305",
+    "mensaje": 635,
+    "pide": "Qué alternativas hay a Deezer y probarlas todas",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.672"
+    ]
+   },
+   {
+    "id": "Q306",
+    "mensaje": 636,
+    "pide": "Que el estudio de las alternativas a Deezer se haga desde cero y no con lo de días anteriores",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.672"
+    ]
+   },
+   {
+    "id": "Q307",
+    "mensaje": 640,
+    "pide": "Que las copias nuevas, los horarios de los workflows, el guardado y los modos (semana, meses y años pasados, próximos) estén acompasados y no se pierda nada; y por qué no se usan las copias de ListenBrainz y Cover Art",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.675"
+    ]
+   },
+   {
+    "id": "Q308",
+    "mensaje": 641,
+    "pide": "Que lo que se guarda en disco se rote o se reparta para no pasar los topes de tamaño del repositorio ni de cada fichero",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.675"
+    ]
+   },
+   {
+    "id": "Q309",
+    "mensaje": 642,
+    "pide": "Saber en qué fase va y cómo funciona la descarga de portadas en alta calidad; revisarla desde cero y rediseñarla mirando todo el estado del arte y las alternativas",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.681"
+    ]
+   },
+   {
+    "id": "Q310",
+    "mensaje": 651,
+    "pide": "Que las portadas e imágenes se vean a calidad completa, sin perder nada, y tan rápido o más que en la web de ahora",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.681"
+    ]
+   },
+   {
+    "id": "Q311",
+    "mensaje": 653,
+    "pide": "Implementar y acabar todas las tareas de los bloques; no entiende qué se le pide de Deezer (contestado: nada; los datos de Deezer que quedan se conservan y se van cambiando por los de MusicBrainz)",
+    "estado": "pendiente",
+    "faltan": [
+     "N9.675"
     ]
    }
   ]

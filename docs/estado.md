@@ -1,13 +1,13 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-26 19:15 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T17:03:10+00:00.
+Escrito solo el 2026-12-26 19:16 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-26T19:16:29+00:00.
 
 > Hay un proceso en marcha: los números de abajo son de la última validación y pueden estar desfasados hasta que termine.
 
 ## Cuánto está hecho
 
 - **Requisitos**: 337 de 358 en verde (**94 %**) · 🟡 aviso 11 · 🔴 fallo 5 · ⚫ sin comprobar 5
-- **Tus peticiones del chat**: 181 de 296 cumplidas (**61 %**); 89 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
+- **Tus peticiones del chat**: 181 de 310 cumplidas (**58 %**); 103 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 16/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
 - **Tareas cerradas**: 679 hechas · 639 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
 
@@ -22,7 +22,7 @@ Escrito solo el 2026-12-26 19:15 UTC (proceso y validación: `python -m scraper.
 
 ## En marcha
 
-- Proceso de datos (incremental), empezado el 2026-12-26 11:50 UTC: fase **validar** (15 de 16). Faltan: auditoria.
+- Proceso de datos (incremental), empezado el 2026-12-26 11:50 UTC: fase **—** (15 de 16). Faltan: auditoria.
 
 ## Qué falta para terminar
 
@@ -39,11 +39,11 @@ Escrito solo el 2026-12-26 19:15 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 38 validaciones seguidas en rojo)
-- 🔴 R39: Rendimiento móvil ≥ 90 — **sin tarea que lo arregle**
-- 🔴 U10: Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente — **sin tarea que lo arregle**
-- 🔴 N3: Velocidad medida de los listados y de la navegación entre ellos; portadas que faltan copiadas a la propia web (Q085) — **sin tarea que lo arregle**
-- 🔴 R49: Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz), ni pares de títulos casi iguales sin unir, ni datos que se contradicen — **sin tarea que lo arregle**
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 39 validaciones seguidas en rojo)
+- 🔴 R39: Rendimiento móvil ≥ 90 — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
+- 🔴 U10: Rendimiento móvil (Lighthouse) ≥ 90, medido automáticamente — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
+- 🔴 N3: Velocidad medida de los listados y de la navegación entre ellos; portadas que faltan copiadas a la propia web (Q085) — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
+- 🔴 R49: Ningún disco repetido (mismo artista y título, o mismo disco de MusicBrainz), ni pares de títulos casi iguales sin unir, ni datos que se contradicen — **sin tarea que lo arregle** (lleva 2 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
@@ -146,6 +146,20 @@ Qué aporta cada una y cuánto acierta (🟡 = `aviso_aportacion`: no aporta o c
 - Q295 (mensaje 618): La lista de géneros la escribió Claude a mano y el mensaje sobre ello se dejó de lado: que cambie — falta N9.676
 - Q296 (mensaje 619): Los géneros, como todo: revisar línea a línea cada fichero de su fase (código, pruebas, configuración, infraestructura, CI), frente al estado del arte actual, probar las alternativas en paralelo con varios agentes y quedarse con la mejor — falta N9.676, N9.672
 - Q297 (mensaje 621): Seguir en automático sin que mire el móvil, sin importar la hora de las 11, y acabar enteros los seis bloques (recogida, registros de los workflows, CI y esperas, enriquecer, pipeline y géneros) antes de pasar a lo siguiente — falta N9.679, N9.680, N9.669, N9.675, N9.676
+- Q298 (mensaje 625): Los géneros son un punto de dolor de la web: muchos discos no tienen el suyo y hay familias que se repiten; arreglarlo de fondo — falta N9.676
+- Q299 (mensaje 626): De dónde sale el género de Ella Langley – Dandelion (Country y también Hard rock); no va a dar más ejemplos: los fallos los busca Claude — falta N9.676
+- Q300 (mensaje 627): No ve válido un sistema de reglas a mano: buscar otra solución y revisar todo el estado del arte — falta N9.676
+- Q301 (mensaje 631): Alternativas a las canciones de Deezer: otras API, copias descargables o pedirlas solo al abrir o pulsar algo — falta N9.672
+- Q302 (mensaje 631): En las listas de lo mejor del año entran también los discos en otros idiomas y las mixtapes — falta N9.665
+- Q303 (mensaje 632): Sí a quitar las canciones guardadas de Deezer y poner las de MusicBrainz, pidiendo a Deezer las que falten al abrir la ficha; y saber para qué se usa Deezer, porque si no se puede usar quedan solo casos sueltos — falta N9.672
+- Q304 (mensaje 634): Sin el reproductor de Deezer y sin que la web vaya más lenta: lo suyo, en segundo plano y solo si no cambia la velocidad; si no, quitarlo entero y buscar otras opciones. Y si una web que junta lo propio con peticiones a otros servicios escala como si todo fuese propio — falta N9.672
+- Q305 (mensaje 635): Qué alternativas hay a Deezer y probarlas todas — falta N9.672
+- Q306 (mensaje 636): Que el estudio de las alternativas a Deezer se haga desde cero y no con lo de días anteriores — falta N9.672
+- Q307 (mensaje 640): Que las copias nuevas, los horarios de los workflows, el guardado y los modos (semana, meses y años pasados, próximos) estén acompasados y no se pierda nada; y por qué no se usan las copias de ListenBrainz y Cover Art — falta N9.675
+- Q308 (mensaje 641): Que lo que se guarda en disco se rote o se reparta para no pasar los topes de tamaño del repositorio ni de cada fichero — falta N9.675
+- Q309 (mensaje 642): Saber en qué fase va y cómo funciona la descarga de portadas en alta calidad; revisarla desde cero y rediseñarla mirando todo el estado del arte y las alternativas — falta N9.681
+- Q310 (mensaje 651): Que las portadas e imágenes se vean a calidad completa, sin perder nada, y tan rápido o más que en la web de ahora — falta N9.681
+- Q311 (mensaje 653): Implementar y acabar todas las tareas de los bloques; no entiende qué se le pide de Deezer (contestado: nada; los datos de Deezer que quedan se conservan y se van cambiando por los de MusicBrainz) — falta N9.675
 
 ## Lo que Claude descartó sin preguntarte
 
