@@ -663,6 +663,12 @@
    "fin": "2026-12-26T20:57:59+00:00",
    "pasadas": 1,
    "desviacion_pct": 18.0
+  },
+  "validar": {
+   "estado": "en_curso",
+   "inicio": "2026-12-26T20:58:03+00:00",
+   "segundos": 0,
+   "estimado_seg": 43
   }
  },
  "ejecucion": {
