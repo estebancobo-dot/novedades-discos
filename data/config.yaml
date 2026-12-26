@@ -630,6 +630,7 @@ validacion:
   criticas_de_wikipedia: {max_dias: 14, con_criticas_min_pct: 40}      # N9.673: 26-dic, 3 días y 64 %
   wikipedia_acierta_min_pct: 65         # N9.676: 26-dic, 72 % de 477 discos
   wikipedia_otra_familia_max_pct: 15    # 26-dic, 11 %
+  wikipedia_de_mas_max_pct: 35          # 26-dic, 31 %; justo las mismas familias, 43 %; alguna de menos, 14 %
   muestra_acierto_min_pct: 65     # 21-dic: decisión del usuario, «lo más laxo y sencillo» (se mide el acierto exacto)
   resenas_min_pct: 30             # N9.103-3.11: la cifra única: % de los discos PUBLICADOS con al menos una reseña
   resenas_familia_min_pct: 0      # N9.103-3.11: mínimo por familia (0 = solo informa; el plan es 40 cuando suban las reseñas)

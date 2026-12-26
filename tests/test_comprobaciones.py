@@ -474,3 +474,20 @@ def test_de_las_listas_solo_faltan_los_apartados_por_una_regla(pasar):
              "data/listas_anuales.json": {"2024": {"z": x("Viejo", "Disco")}, "2025": {"a": x("Artista 1 Band", "Disco 1"), "b": x("Dolly", "Cuatro"), "c": x("Cash", "Pop"), "d": x("Nadie", "Nada")}}}
     r = pasar("discos_de_las_listas", datos)
     assert r["estado"] == "fallo" and r["ejemplos"] == ["2025 · Cash – Pop: otro género", "2025 · Nadie – Nada: sin rastro"] and "de 4 discos" in r["detalle"]
+
+
+def test_los_generos_frente_a_wikipedia_se_cuentan_tambien_por_familias():
+    """N9.676: justo las mismas familias, alguna de más, alguna de menos u otra: cada disco, en un solo montón."""
+    from scraper.clasificar import Taxonomia
+    from scraper.config import cargar_yaml
+    from scraper.validar.clasificacion import frente_a_wikipedia
+    tax = Taxonomia(cargar_yaml("data/taxonomia.yaml"))
+    suyo = {}
+    for alias, subs in tax.alias.items():
+        if len(subs) == 1 and tax.sub[next(iter(subs))]["familia"] not in suyo:
+            suyo[tax.sub[next(iter(subs))]["familia"]] = (alias, next(iter(subs)))
+    (a, sa), (b, sb) = list(suyo.values())[:2]
+    ev = lambda *subs: [{"fuente": "musicbrainz", "etiqueta": "x", "peso": 1, "subgenero": s} for s in subs]
+    casos = [("Uno", a, ev(sa)), ("Dos", a, ev(sa, sb)), ("Tres", f"{a}, {b}", ev(sa)), ("Cuatro", a, ev(sb))]
+    m = frente_a_wikipedia([{"id": t, "artista": "Grupo", "titulo": t, "evidencia": e} for t, _, e in casos], [{"artista": "Grupo", "titulo": t, "genero": g} for t, g, _ in casos], tax)
+    assert [m[k] for k in ("discos", "justas", "de_mas", "de_menos", "otra_familia")] == [4, 1, 1, 1, 1]

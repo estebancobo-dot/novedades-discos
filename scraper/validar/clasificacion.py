@@ -231,8 +231,10 @@ def frente_a_wikipedia(discos: list[dict], ref: list[dict], tax) -> dict | None:
                 puntos[e["subgenero"]] += e["peso"]
         subs = [s for s, p in puntos.most_common(maximo) if p >= minimo * max(puntos.values())]
         familias = {tax.sub[s]["familia"] for s in juez} | {tax.genericas[normalizar(t)] for t in suyas if normalizar(t) in tax.genericas}
-        otra = bool(subs) and not familias & {tax.sub[s]["familia"] for s in subs}
-        n.update(discos=1, aciertan=bool(juez & set(subs)), otra_familia=otra)
+        nuestras = {tax.sub[s]["familia"] for s in subs}
+        otra = bool(subs) and not familias & nuestras
+        n.update(discos=1, aciertan=bool(juez & set(subs)), otra_familia=otra, justas=nuestras == familias, de_mas=bool(nuestras & familias and nuestras - familias),
+                 de_menos=bool(nuestras < familias))
         if otra:
             mal.append(f"{d['artista']} – {d['titulo']}: Wikipedia dice «{x['genero']}» y saldría {', '.join(subs)}")
     return {**n, "mal": mal} if n["discos"] else None
@@ -240,14 +242,16 @@ def frente_a_wikipedia(discos: list[dict], ref: list[dict], tax) -> dict | None:
 
 @comprobacion
 def acuerdo_wikipedia(c):
-    """N9.676: ¿acierta el método? Al menos un subgénero de Wikipedia (`wikipedia_acierta_min_pct`) y pocos discos en otra familia (`wikipedia_otra_familia_max_pct`)."""
+    """N9.676: ¿acierta el método? Al menos un subgénero de Wikipedia (`wikipedia_acierta_min_pct`) y pocos discos en otra familia (`wikipedia_otra_familia_max_pct`)
+    o con alguna que sobra (`wikipedia_de_mas_max_pct`). Dos fuentes buenas solo dan justo las mismas familias en el 33-59 % de los discos: ese es el techo."""
     p = ruta(c.rutas.get("referencia_wikipedia", "data/referencia_wikipedia.json"))
     m = frente_a_wikipedia(c.discos, json.load(open(p, encoding="utf-8")).get("discos") or [], c.tax) if os.path.exists(p) else None
     if not m:
         return R("sin_datos")
-    bien, otra = 100 * m["aciertan"] / m["discos"], 100 * m["otra_familia"] / m["discos"]
-    mal = bien < float(c.umb.get("wikipedia_acierta_min_pct", 65)) or otra > float(c.umb.get("wikipedia_otra_familia_max_pct", 15))
-    return R("fallo" if mal else "ok", round(bien, 1), f"% de {m['discos']} discos en que acierta algún género de Wikipedia; en otra familia, {otra:.1f} %", m["mal"])
+    bien, otra, justas, de_mas, de_menos = (100 * m[k] / m["discos"] for k in ("aciertan", "otra_familia", "justas", "de_mas", "de_menos"))
+    mal = bien < float(c.umb.get("wikipedia_acierta_min_pct", 65)) or otra > float(c.umb.get("wikipedia_otra_familia_max_pct", 15)) or de_mas > float(c.umb.get("wikipedia_de_mas_max_pct", 35))
+    return R("fallo" if mal else "ok", round(bien, 1), f"% de {m['discos']} discos en que acierta algún género de Wikipedia; en otra familia, {otra:.1f} %. Por familias: justo las mismas, "
+             f"{justas:.0f} %; alguna de más, {de_mas:.0f} %; alguna de menos, {de_menos:.0f} %", m["mal"])
 
 
 def subgeneros_de_taxonomia(c) -> list[str]:
