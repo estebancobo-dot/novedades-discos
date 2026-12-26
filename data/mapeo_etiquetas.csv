@@ -1,12 +1,4 @@
 etiqueta,subgenero,origen,fecha,veces,ejemplo,nota,tipo,familia,confianza
-alternative-folk ambient folk,pendiente,,2026-12-26,1,Rebekka Karijord – The Bell Tower,,,,
-Australian hip-hop,pendiente,,2026-12-26,1,The Kid LAROI – BEFORE I FORGET,,,,
-avant-classical,pendiente,,2026-12-26,1,Xol Meissner – Excess of Loss,,,,
-fast punk,pendiente,,2026-12-26,1,Dry Socket – Self Defense Techniques,,,,
-luxury rap,pendiente,,2026-12-26,1,Rick Ross – Set In Stone,,,,
-NorthWest Psych,pendiente,,2026-12-26,1,Orquestra Pacifico Tropical – El Poder,,,,
-nu-wave,pendiente,,2026-12-26,1,Bleached Cross – Wrath,,,,
-piano album,pendiente,,2026-12-26,1,Mary Ocher – Weimar,,,,
 0.5,ninguno,llm,2026-11-28,4,Rushadicus – Night of the Jick Beast,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 00s,ninguno,llm,2026-11-22,1,"Editors – Surface, Echo & Sound","revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 1.0,ninguno,llm,2026-11-28,2,Against I – Anti Life,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
@@ -253,6 +245,7 @@ alternative electronic,ninguno,wikidata,2026-12-08,2,opal東京 – Return,autom
 alternative electronic pop,ninguno,wikidata,2026-12-07,1,e:lect – Forgotten Future,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 alternative emo,post-hardcore,palabras,2026-12-20,1,Puppy Feet – Puppy Feet,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 Alternative Folk,indie-folk,llm,2026-11-22,11,Shaina Hayes – Take the Case of a Rose,,subgenero,,0.72
+alternative-folk ambient folk,contemporary-folk,palabras,2026-12-26,1,Rebekka Karijord – The Bell Tower,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 Alternative Folk Pop,indie-folk,palabras,2026-12-14,1,Cornelia Murr – Run to the Center,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 alternative folk rock,folk-rock,palabras,2026-12-14,1,Voka Gentle – Domestic Bliss,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 alternative hardcore,ninguno,wikidata,2026-12-05,1,"Valiant Hearts & Galleons – Fables, Vol. 1",automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
@@ -517,6 +510,7 @@ australian death,ninguno,wikidata,2026-12-08,1,Ashen – Leave the Flesh Behind,
 australian death metal,death-metal,palabras,2026-12-08,1,Deliquesce – (dis)harmony,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 australian folk,contemporary-folk,llm,2026-11-28,1,Leah Senior – Pt. Roadknight,,subgenero,,0.72
 Australian gothic,ninguno,wikidata,2026-12-07,1,Halfway – The Styx,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+Australian hip-hop,ninguno,wikidata,2026-12-26,1,The Kid LAROI – BEFORE I FORGET,automático: género fuera de la taxonomía (Wikidata Q783243: Australian hip-hop → hip-hop → music of Australia → popular music → music of Oceania),ajeno,,
 Australian Metal,ninguno,wikidata,2026-11-28,19,Golgothan Remains – Born From Darkness Absolute,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Australian Metalcore,ninguno,wikidata,2026-11-28,1,Future Static – Ornaments & Memories,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Australian pop,ninguno,wikidata,2026-12-08,1,Allo Darlin – Bright Nights,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
@@ -530,6 +524,7 @@ authentic rap,ninguno,wikidata,2026-12-14,2,James Tonic – Safety,automático: 
 Autopsy,ninguno,wikidata,2026-11-28,14,Besotten – Eye of the Monolithicrypt,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 Ava McCabe,ninguno,llm,2026-11-28,1,Dirt Road Souls – (The Life and Times of) Johnny Moonshine,"revisada: persona, canción, sello, lugar o formato",ninguno,,0.72
 avant,experimental-rock,llm,2026-11-22,1,Evil Island – Terraform the Afterlife,,subgenero,,0.72
+avant-classical,ninguno,wikidata,2026-12-26,1,Xol Meissner – Excess of Loss,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 avant-folk,experimental-rock,llm,2026-11-28,3,Keiji Haino & Steve Noble – Cafe OTO,,subgenero,,0.72
 Avant Garde,experimental-rock,llm,2026-11-22,12,Marc Silver – The Dark of Our Hymn,,subgenero,,0.72
 Avant-garde Black Metal,black-metal|experimental-rock,llm,2026-11-28,1,Maladie – The Dance of Tragedies,,subgenero,,0.72
@@ -2165,6 +2160,7 @@ faroese,ninguno,llm,2026-11-22,1,Eivør – Tungl,"revisada: no es un subgénero
 Faroese Metal,ninguno,llm,2026-11-28,1,Eivør – Tungl,"nombre, título o género fuera de la taxonomía (revisada en sesión)",ninguno,,0.72
 Faroian Metal,ninguno,wikidata,2026-12-05,1,Týr – Týr,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 FARTBARF,ninguno,llm,2026-11-22,1,Squid Pisser – Throat Slave,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
+fast punk,punk,palabras,2026-12-26,1,Dry Socket – Self Defense Techniques,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 fastcore,hardcore|thrash,wikidata,2026-11-28,1,Fake Dust – Decrepitizing Din of the Cerebral Psyopticon,"automático (Wikidata Q1995569): thrashcore → thrash metal, hardcore punk",subgenero,,
 Faster than Death,ninguno,wikidata,2026-12-08,1,Hirax – Faster than Death,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 Feb26,ninguno,wikidata,2026-11-28,49,The Magus – Daemonosophia,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
@@ -3421,6 +3417,7 @@ Lunar Moths,ninguno,llm,2026-11-22,1,NINA ANTONIA AND THE LUNAR MOTHS – Droppi
 lust rock,ninguno,wikidata,2026-12-20,1,Jaguar 777 – Jaguar 777,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Luther Dickinson,ninguno,llm,2026-11-28,3,Danielle Nicole – Fireflies,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
 Luther Russell.,ninguno,llm,2026-11-22,1,Freddy Trujillo – Ave Trujillo,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
+luxury rap,ninguno,wikidata,2026-12-26,1,Rick Ross – Set In Stone,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Lydia Loveless,ninguno,llm,2026-11-22,1,Various Artists – Sittin’ With Blaze: A Tribute To Blaze Foley,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Lyle Lovett,ninguno,llm,2026-11-22,1,Rodney Crowell – Then Again,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Lyndon Hughes,ninguno,llm,2026-11-22,1,The Wilder Blue – Cinco,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
@@ -3955,6 +3952,7 @@ northern irish,ninguno,wikidata,2026-12-20,1,Stiff Little Fingers – Peel Sessi
 Northern Metal,ninguno,wikidata,2026-12-22,1,Suotana – Ounas II,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 northern soul,ninguno,llm,2026-11-22,1,Dexys Midnight Runners – Love,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 northwest emo,ninguno,wikidata,2026-12-05,1,Shaking Hand – Shaking Hand,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
+NorthWest Psych,psychedelic-rock,palabras,2026-12-26,1,Orquestra Pacifico Tropical – El Poder,alias de la taxonomía dentro de la etiqueta (regla automática),subgenero,,0.88
 norway,ninguno,llm,2026-11-22,2,Ane Brun – I Thought We Were the Same,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 Norwegian Americana,americana,llm,2026-11-22,1,Embla and the Karidotters – The Fool,,subgenero,,0.72
 norwegian black metal,black-metal,wikidata,2026-11-28,1,Darkthrone – Pre‐Historic Metal,automático (Wikidata Q2296521): Early Norwegian black metal scene → black metal,subgenero,,
@@ -3981,6 +3979,7 @@ nu metal gnostic,alternative-metal,palabras,2026-12-14,2,Jaxxon James – Witnes
 nu-metalcore,metalcore|alternative-metal,llm,2026-11-28,1,Axty – The Pain Made Me Who I Am,,subgenero,,0.72
 nu punk,pop-punk,wikidata,2026-12-06,1,Jack Kays – Call It What You Want,automático (Wikidata Q58809444): nu-punk → pop-punk,subgenero,,
 nu soul,soul-blues,wikidata,2026-12-26,1,Pan Amsterdam – Panarama,automático (Wikidata Q131272): soul → rhythm and blues,subgenero,,
+nu-wave,ninguno,wikidata,2026-12-26,1,Bleached Cross – Wrath,"automático: en Wikidata no es un género musical (lugar, persona, sello, tema…)",entidad,,
 nucore,ninguno,wikidata,2026-12-05,1,Elwood Stray – Descending,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 nude cover art,ninguno,wikidata,2026-12-20,1,Yuki Noise Wall / Lord Cernunnos / strxndxd – MyLittleCumShrine,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 Nueva Cancion,singer-songwriter,wikidata,2026-12-23,1,Naomi in Blue – Is This Body Mine?,automático (Wikidata Q1151259): nueva canción → singer-songwriter music,subgenero,,
@@ -4165,6 +4164,7 @@ phonk house,ninguno,wikidata,2026-12-14,2,Jhon Rebatta Lam – PRIMAL,automátic
 Phosphorescent,ninguno,llm,2026-11-22,1,Various Artists – Sittin’ With Blaze: A Tribute To Blaze Foley,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72
 physchedelic rock,ninguno,wikidata,2026-12-20,1,Sunday Driver – Silk and Filth,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 piano,ninguno,llm,2026-11-28,4,Poppy Ackroyd – Liminal,"revisada: grupo, persona, sello, agencia, lugar, país o estilo fuera de la taxonomía",ninguno,,0.72
+piano album,ninguno,wikidata,2026-12-26,1,Mary Ocher – Weimar,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 piano bar sonics,ninguno,wikidata,2026-12-20,1,Harry James – Trailer Park Throe Aways,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 piano based,ninguno,wikidata,2026-12-20,2,Gleb Kolyadin – Mobula,automático: Wikidata no tiene un elemento con ese nombre,ninguno,,
 piano improvisation,ninguno,llm,2026-11-22,1,Kate Waters – Some Comfort,"revisada: no es un subgénero de la taxonomía (lugar, persona, sello, tema, instrumento u otro estilo)",ninguno,,0.72

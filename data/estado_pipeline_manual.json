@@ -1281,10 +1281,49 @@
    "cache_nuevos": 0
   },
   "mapear": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-26T08:23:49+00:00",
-   "segundos": 0,
-   "estimado_seg": 1
+   "segundos": 21,
+   "estimado_seg": 1,
+   "fin": "2026-12-26T08:24:13+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 2000.0,
+   "unidades": {
+    "hechas": 5,
+    "total": 5,
+    "muestras": [
+     [
+      0.7,
+      0
+     ],
+     [
+      10.9,
+      1
+     ],
+     [
+      18.8,
+      4
+     ],
+     [
+      20.9,
+      5
+     ]
+    ]
+   },
+   "servicios": {
+    "wikidata.org": {
+     "red": 11,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 1140,
+     "hallados": 11,
+     "bytes": 336272
+    }
+   },
+   "peticiones": 11,
+   "cache_nuevos": 1
   }
  },
  "ejecucion": {
@@ -1972,14 +2011,14 @@
    "bytes": 476172
   },
   "wikidata.org": {
-   "red": 6,
+   "red": 17,
    "cache": 0,
    "304": 0,
    "404_cache": 0,
    "errores": 0,
-   "ms": 1004,
-   "hallados": 6,
-   "bytes": 2073945
+   "ms": 2144,
+   "hallados": 17,
+   "bytes": 2410217
   },
   "api.deezer.com": {
    "red": 694,
