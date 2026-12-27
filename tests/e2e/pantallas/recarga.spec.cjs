@@ -14,7 +14,7 @@ for (const [nombre, ruta, y, volver] of [['la portada', './', 0], ['la lista a m
     await p.goto(dir); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.waitForLoadState('networkidle');
     await p.evaluate(a => scrollTo(0, a), y); await p.waitForLoadState('networkidle'); await p.waitForTimeout(500);
     // el primer requestAnimationFrame no llega hasta que el navegador puede pintar: es el primer fotograma que se ve
-    await p.addInitScript(() => requestAnimationFrame(() => { const f = document.querySelector('#ficha[open]'), v = [...(f || document).querySelectorAll('img')].filter(i => { const r = i.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && r.width; });
+    await p.addInitScript(() => requestAnimationFrame(() => { const f = document.querySelector('#ficha[open]'), v = [...(f || document).querySelectorAll('img')].filter(i => { const r = i.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && r.left < innerWidth && r.right > 0 && r.width; });
       window.PRIMERO = { y: Math.round(scrollY), fotos: v.length, sinCargar: v.filter(i => !i.complete).length, rotas: v.filter(i => i.complete && !i.naturalWidth).length, cargando: !!document.querySelector('#estado, .previa, .a-cargando, #contenido [aria-busy=true]') || document.querySelector('#contenido').children.length === 0, ficha: !!f }; }));
     const antes = await p.evaluate(() => scrollY);
     // N9.615: al volver de Spotify o de una reseña la página se monta otra vez (o si el móvil había descartado la pestaña): igual que al recargar
@@ -26,6 +26,21 @@ for (const [nombre, ruta, y, volver] of [['la portada', './', 0], ['la lista a m
     expect(r).toMatchObject({ sinCargar: 0, rotas: 0, cargando: false, ficha: ruta === 'ficha' }); if (!/sellos/.test(ruta)) expect(r.fotos).toBeGreaterThan(0);
     await c.close();
   });
+
+// 27-dic: una foto de la fila que se desliza, a 727 px en una pantalla de 390, aún sin guardar en el móvil, retenía la recarga entera 0,9 s
+test('al recargar, una foto que queda fuera por el lado no retiene la pantalla', async ({ browser, baseURL }, info) => {
+  test.skip(info.project.name !== 'movil-es', 'es el móvil el que las enseña en una fila que se desliza');
+  const { isMobile, hasTouch, userAgent } = info.project.use, c = await browser.newContext({ baseURL, viewport: { width: 412, height: 915 }, isMobile, hasTouch, userAgent, locale: 'es-ES', serviceWorkers: 'allow' });
+  await fotosDeFuera(c, baseURL);
+  const p = await c.newPage(); await p.goto('./'); await p.waitForFunction(() => navigator.serviceWorker.controller); await p.waitForLoadState('networkidle'); await p.waitForTimeout(500);
+  await p.addInitScript(() => { const { get } = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'complete'), quita = HTMLLinkElement.prototype.remove;
+    Object.defineProperty(HTMLImageElement.prototype, 'complete', { get() { const r = this.getBoundingClientRect(); if (r.width && r.left >= innerWidth) return false; return get.call(this); } });
+    HTMLLinkElement.prototype.remove = function () { const t = /espera\.css\?(\d+)/.exec(this.href); if (t) window.ESPERO = Date.now() - t[1]; return quita.call(this); }; });
+  await p.reload(); await p.waitForFunction(() => window.ESPERO !== undefined);
+  const r = await p.evaluate(() => ({ espero: ESPERO, hay: [...document.querySelectorAll('#contenido img')].some(i => { const r = i.getBoundingClientRect(); return r.top < innerHeight && r.left >= innerWidth; }) }));
+  expect(r.hay, 'hay fotos fuera por el lado').toBe(true); expect(r.espero, 'ms retenida (a los 900 se rinde)').toBeLessThan(850);
+  await c.close();
+});
 
 test('las portadas se piden a la resolución de la pantalla', async ({ browser, baseURL }, info) => {
   test.skip(info.project.name !== 'movil-es', 'es la pantalla de 2,6 la que lo necesita');
