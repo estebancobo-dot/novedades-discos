@@ -855,10 +855,36 @@
    "peticiones": 495
   },
   "criticas": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-27T05:28:35+00:00",
-   "segundos": 0,
-   "estimado_seg": 31
+   "segundos": 32,
+   "estimado_seg": 31,
+   "fin": "2026-12-27T05:29:10+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 3.2,
+   "servicios": {
+    "en.wikipedia.org": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 686,
+     "hallados": 2,
+     "bytes": 1335847
+    },
+    "query.wikidata.org": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 21972,
+     "hallados": 2,
+     "bytes": 1318558
+    }
+   },
+   "peticiones": 4
   }
  },
  "ejecucion": {
@@ -1409,7 +1435,27 @@
    "ms": 1238,
    "hallados": 2,
    "bytes": 197768
+  },
+  "en.wikipedia.org": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 686,
+   "hallados": 2,
+   "bytes": 1335847
+  },
+  "query.wikidata.org": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 21972,
+   "hallados": 2,
+   "bytes": 1318558
   }
  },
- "renovada": "2026-12-27T05:28:25+00:00"
+ "renovada": "2026-12-27T05:29:10+00:00"
 }

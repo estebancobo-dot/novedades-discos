@@ -1247,7 +1247,8 @@
 "url": "https://diymag.com/review/album/kasabian-act-iii"
 }
 ],
-"fecha": "2026-12-04"
+"fecha": "2026-12-27",
+"v": 3
 },
 "Act III: This City Made Us": {
 "agregadas": {},
@@ -4675,7 +4676,7 @@
 {
 "autor": "Tobias Dahs",
 "fecha": "16 April 2025",
-"medio": "'",
+"medio": "Powermetal.de",
 "nota": "8.5/10",
 "titulo": "In Sachen Metalcore mit starken Hooks weiterhin eine Bank",
 "url": "https://powermetal.de/review/review-Caliban/Back_From_Hell,44070.html"
@@ -4691,7 +4692,7 @@
 {
 "autor": "Nuutti Heiskala",
 "fecha": "2025",
-"medio": "'",
+"medio": "Soundi",
 "nota": "2/5",
 "titulo": "Arvio: Saksan metalcoreveteraanilla on on asiat päällisin puolin hyvällä mallilla – Calibanin biisit eivät kuitenkaan ole sovitustensa tasoa",
 "url": "https://www.soundi.fi/levyarviot/arvio-saksan-metalcoreveteraanilla-on-on-asiat-paallisin-puolin-hyvalla-mallilla-calibanin-biisit-eivat-kuitenkaan-ole-sovitustensa-tasoa/"
@@ -4707,7 +4708,7 @@
 {
 "autor": "Schaffer, Florian",
 "fecha": "30 April 2025",
-"medio": "'",
+"medio": "Vampster",
 "nota": "Favourable",
 "titulo": "CALIBAN: Back From Hell",
 "url": "https://vampster.com/cd-reviews/caliban-back-from-hell/"
@@ -4715,13 +4716,14 @@
 {
 "autor": "Stefan Reuter",
 "fecha": "2025",
-"medio": "'",
+"medio": "Visions",
 "nota": "7/12",
 "titulo": "Caliban Back From Hell",
 "url": "https://www.visions.de/review/caliban-back-from-hell/"
 }
 ],
-"fecha": "2026-12-07"
+"fecha": "2026-12-27",
+"v": 3
 },
 "Backflips in a Restaurant": {
 "agregadas": {},
@@ -25550,7 +25552,7 @@
 {
 "autor": "Alessandro Elli",
 "fecha": "6 May 2026",
-"medio": "'",
+"medio": "Metalitalia.com",
 "nota": "7.5/10",
 "titulo": "DRACONIAN – In Somnolent Ruin",
 "url": "https://metalitalia.com/album/draconian-in-somnolent-ruin/"
@@ -25558,7 +25560,7 @@
 {
 "autor": "Kevin Hunger",
 "fecha": "6 May 2026",
-"medio": "'",
+"medio": "Powermetal.de",
 "nota": "10/10",
 "titulo": "DRACONIAN tischt eine absolute Sensation auf und übertrifft sich selbst",
 "url": "https://powermetal.de/review/review-Draconian/In_Somnolent_Ruin,46392.html"
@@ -25573,13 +25575,14 @@
 },
 {
 "autor": "Matti Riekki",
-"medio": "'",
+"medio": "Soundi",
 "nota": "3/5",
 "titulo": "Arvio: Draconian osaa rakentaa koskettavia tuomiomarsseja",
 "url": "https://www.soundi.fi/levyarviot/arvio-draconian-osaa-rakentaa-koskettavia-tuomiomarsseja/"
 }
 ],
-"fecha": "2026-12-22"
+"fecha": "2026-12-27",
+"v": 3
 },
 "In Times of Dragons": {
 "agregadas": {
@@ -38180,7 +38183,7 @@
 },
 {
 "fecha": "April 25, 2025",
-"medio": "'",
+"medio": "Soundvenue",
 "nota": "5/6",
 "titulo": "Dansk duo virker mere i live end nogensinde på første regulære studiealbum i 11 år",
 "url": "https://soundvenue.com/musik/2025/04/peahi-ii-the-raveonettes-virker-mere-i-live-end-nogensinde-paa-foerste-regulaere-studiealbum-i-11-aar-621805"
@@ -38209,7 +38212,8 @@
 "url": "https://laut.de/The-Raveonettes/Alben/Peahi-II-125286"
 }
 ],
-"fecha": "2026-12-07"
+"fecha": "2026-12-27",
+"v": 3
 },
 "Peace + War": {
 "agregadas": {},
@@ -40065,7 +40069,7 @@
 {
 "autor": "Ollila, Mape",
 "fecha": "17 October 2026",
-"medio": "'",
+"medio": "Imperiumi",
 "nota": "7+/10",
 "titulo": "Dragonland Prophecies",
 "url": "https://www.impe.fi/reviews/1/25417"
@@ -40081,7 +40085,7 @@
 {
 "autor": "Federico Orano",
 "fecha": "20 October 2026",
-"medio": "'",
+"medio": "Metalitalia.com",
 "nota": "8/10",
 "titulo": "DRAGONLAND – Prophecies",
 "url": "https://metalitalia.com/album/dragonland-prophecies/"
@@ -40095,11 +40099,15 @@
 "url": "https://norwayrock.net/dragonland-prophecies/"
 },
 {
-"medio": "'",
-"nota": "-->"
+"fecha": "22 October 2026",
+"medio": "Rock Hard",
+"nota": "6/10",
+"titulo": "DRAGONLAND - Prophecies",
+"url": "https://www.rockhard.de/reviews/dragonland-prophecies"
 }
 ],
-"fecha": "2026-12-20"
+"fecha": "2026-12-27",
+"v": 3
 },
 "Protect Sarz at All Costs": {
 "agregadas": {},
