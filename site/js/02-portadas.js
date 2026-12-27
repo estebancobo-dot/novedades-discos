@@ -126,12 +126,14 @@ function seguirTrozos(ultimo, ds) {      // completa el último trozo y sigue co
 function medirTrozos() {
   const l = [...document.querySelectorAll("#contenido .trozo:not(.medido)")], fin = l.at(-1);
   if (fin && $("#mas") && fin.children.length < fin.dataset.caben) l.pop();      // al último aún le faltan discos
-  l.map(x => [x, x.offsetHeight]).forEach(([x, alto]) => { if (alto) { x.style.containIntrinsicHeight = `auto ${alto}px`; x.classList.add("medido"); } });
+  l.map(x => [x, x.getBoundingClientRect().height]).forEach(([x, alto]) => { if (alto) { x.style.containIntrinsicHeight = `auto ${alto}px`; x.classList.add("medido"); LEJOS.observe(x); } });
 }
+// Mensaje 667: el navegador vuelve a dibujar un trozo cuando ya casi se ve y, bajando o subiendo deprisa, la pantalla se quedaba en blanco. Se decide aquí, con mucho más margen
+const LEJOS = new IntersectionObserver(es => { for (const e of es) e.target.classList.toggle("lejos", !e.isIntersecting); }, { rootMargin: "8000px 0px" });
 let ANCHO_TROZOS = innerWidth;
 addEventListener("resize", () => {      // girar el móvil cambia el alto de todos, también en las pantallas guardadas
   if (innerWidth === ANCHO_TROZOS) return; ANCHO_TROZOS = innerWidth;
-  for (const n of [$("#contenido"), ...[...VISTAS.guardadas.values()].flatMap(v => v.nodos)]) n.querySelectorAll?.(".trozo.medido").forEach(x => { x.classList.remove("medido"); x.style.containIntrinsicHeight = ""; });
+  for (const n of [$("#contenido"), ...[...VISTAS.guardadas.values()].flatMap(v => v.nodos)]) n.querySelectorAll?.(".trozo.medido").forEach(x => { LEJOS.unobserve(x); x.classList.remove("medido", "lejos"); x.style.containIntrinsicHeight = ""; });
   alVagar(medirTrozos);
 });
 for (const m of [ANCHA, ESTRECHA]) m.addEventListener("change", () => { if (DATOS && $("#contenido .trozo")) pintar(); });      // otras columnas: otros trozos
@@ -175,6 +177,7 @@ const FOTOS_A_LA_VEZ = 24, MARGEN_LISTA = 3000;      // MARGEN_LISTA: cuánto an
 // Cuántas fotos por delante: al abrir, desde que se empieza a bajar y con mala conexión (solo al bajar). Con el dedo sin parar pasan de 50 a 75 por segundo: con 120 por delante y 20
 // a la vez, a los 8 segundos faltaba la mitad (N9.637, mensaje 546: Country, todos los años)
 const RESERVA = { quieto: 90, bajando: 360, lenta: 12 };
+let ABIERTA = false;
 const FOTOS = { listas: new Map(), enCurso: new Set(), cola: [], de: "", tanda: 0, tic: 0, movida: false, otras: false };
 const alVagar = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 150 }) : f => setTimeout(f, 30);
 const revisarFotos = () => { FOTOS.tic ||= alVagar(() => { FOTOS.tic = 0; pedirFotos(); }); };
@@ -196,7 +199,7 @@ function fotosAntes(pares) {
 }
 const fotosDe = html => { const x = document.createElement("template"); x.innerHTML = html; return [...x.content.querySelectorAll("img")].map(i => ({ src: i.getAttribute("src"), srcset: i.getAttribute("srcset") || "", sizes: i.sizes })); };
 function pedirFotos() {
-  if (document.hidden || typeof DATOS === "undefined" || !DATOS) return;
+  if (document.hidden || typeof DATOS === "undefined" || !DATOS || !ABIERTA) return;      // mientras la página se abre, solo las fotos que se ven: las demás alargaban la carga (mensaje 668)
   const ficha = $("#ficha"), caja = ficha?.open ? ficha : $("#contenido"), imgs = caja.getElementsByTagName("img"), lenta = redLenta();
   let a = 0, b = imgs.length;      // la primera que se ve (van en orden de arriba abajo)
   while (a < b) { const m = (a + b) >> 1; if (imgs[m].getBoundingClientRect().bottom > 0) b = m; else a = m + 1; }
@@ -212,7 +215,7 @@ function pedirFotos() {
     FOTOS.tanda = Math.max(FOTOS.tanda, estado.tandas + 1);
     for (;;) {
       while (FOTOS.cola.length) { if (!libre()) return; prepararFoto(FOTOS.cola.shift()); }
-      const l = (FOTOS.tanda - estado.tandas - 1) * DISCOS_POR_TANDA < faltan ? v.lista.fotos(FOTOS.tanda) : null; if (!l) break;
+      const l = (FOTOS.tanda - estado.tandas - 1) * discosPorTanda() < faltan ? v.lista.fotos(FOTOS.tanda) : null; if (!l) break;
       FOTOS.tanda++; FOTOS.cola = l;
     }
   }
@@ -222,7 +225,7 @@ function pedirFotos() {
   else while (FOTOS.otras.length) { if (!libre()) return; prepararFoto(FOTOS.otras.shift()); }
 }
 addEventListener("scroll", () => { FOTOS.movida = true; revisarFotos(); }, { passive: true, capture: true });
-document.addEventListener("visibilitychange", revisarFotos);
+document.addEventListener("visibilitychange", revisarFotos); { const ya = () => { ABIERTA = true; revisarFotos(); }; addEventListener("load", ya); setTimeout(ya, 2500); }      // con tope: una sola foto lenta de otra web retenía el «load» más de 9 s
 document.addEventListener("load", e => { if (e.target.tagName === "IMG") revisarFotos(); }, true);      // (en `document`: el «load» de una foto no llega a `window`)
 for (const d of [$("#contenido"), $("#ficha")]) new MutationObserver(revisarFotos).observe(d, { childList: true, subtree: true });
 function toast(texto) {

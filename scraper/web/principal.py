@@ -347,7 +347,7 @@ def main():
         f.write(json.dumps(con_esquema({k: v for k, v in inicio.items() if k not in ("discos", "radar_discos")}), ensure_ascii=False, separators=(",", ":")))
     _precargar_portadas(base, salida, actualizado)
     _idiomas_en_html(base, idiomas, (config.get("web") or {}).get("idioma_por_defecto") or idiomas[0])
-    _previa_portada(base, salida, actualizado, int(cfg_web.get("previa_tarjetas", 6)))
+    _previa_portada(base, salida, actualizado, int(cfg_web.get("previa_tarjetas", 6)), familias)
     _versionar_shell(base)
     _rss(base, salida, familias, nombres_sub, actualizado, (cfg_web.get("rss") or {}).get("max_ficheros", 40), (cfg_web.get("rss") or {}).get("subgeneros_min_discos", 0))
     _ics(base, salida, familias, actualizado)

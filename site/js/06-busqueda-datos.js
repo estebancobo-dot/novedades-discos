@@ -304,7 +304,12 @@ function pintarSuscribir() {
   // El RSS por subgénero solo existe para los grandes (web.rss.subgeneros_min_discos): enlazar a uno pequeño daría 404.
   $("#suscribir").innerHTML = sus;
 }
+let PANEL_PIDE = "";
 function pintarPanel() {
+  // mensaje 672: con parte de los años sin bajar, el panel contaba solo lo que había («Ver 723 discos» de 2.530) y ahí se quedaba. Ahora no da un número hasta tenerlos todos
+  const falta = estado.orden !== "mejor" && necesitaCompleto(), pide = [urlEstado(), DATOS.discos.length].join("|");
+  if (falta && PANEL_PIDE !== pide) { PANEL_PIDE = pide; Promise.all([sobraInicio() ? null : cargarInicio(), cargarNecesario()]).then(() => { if (!$("#panel").hidden) pintarPanel(); }); }
+  const contando = falta && PANEL_PIDE === pide;
   const sinDiscos = !COMPLETO && soloSubs() && cuentasGenero();      // N9.488: con solo subgéneros elegidos, las cuentas ya vienen hechas
   const base = sinDiscos ? [] : DATOS.discos.filter(d => pasa(d, "subs"));
   const cuenta = sinDiscos || {};
@@ -329,7 +334,8 @@ function pintarPanel() {
   $("#unoEnPanel").checked = estado.unoPorArtista; $("#unoEnPanel").closest("label").hidden = estado.orden !== "mejor";      // N9.611: en el móvil no cabía en la fila de «Lo mejor»
   pintarPaises(); pintarMedios(); pintarLineas();
   const nRes = DATOS.discos.filter(d => pasa(d)).length;
-  $("#aplicar").innerHTML = esc(t("panel.ver", { n: nRes })).replace(FMT.num.format(nRes), m => `<span id="numResultados">${m}</span>`);
+  $("#panel").classList.toggle("contando", contando); $("#aplicar").setAttribute("aria-busy", contando);
+  $("#aplicar").innerHTML = esc(t("panel.ver", { n: nRes })).replace(FMT.num.format(nRes), m => `<span id="numResultados">${contando ? "…" : m}</span>`);
 }
 
 // ¿Hay algo que acote lo que se ve (búsqueda, familia, subgénero, sello, nota, país…)? Entonces se enseña una lista plana
@@ -649,7 +655,7 @@ function listaParcialValida(tandas = estado.tandas) {
   let cov = coberturaDesde();
   if (cov >= HOY) return false;
   if (cov.slice(8) !== "01") { const m = comoFecha(cov); m.setUTCMonth(m.getUTCMonth() + 1, 1); cov = m.toISOString().slice(0, 10); }
-  const necesarios = tandas * DISCOS_POR_TANDA; let n = 0;
+  const necesarios = tandas * discosPorTanda(); let n = 0;
   for (const d of DATOS.discos) if (d.fecha >= cov && d.fecha <= HOY && pasa(d) && ++n > necesarios) return true;
   return false;
 }

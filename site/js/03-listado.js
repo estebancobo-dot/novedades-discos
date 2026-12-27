@@ -269,11 +269,11 @@ function pintarGeneros() {
 const EN_FILA = 3, FILAS = matchMedia("(max-width: 899px)");
 const carril = (cartas, clase = "rejilla carril", minimo = EN_FILA, tipo = "div") => { const n = FILAS.matches && (VISTA === "rejilla" || !clase.startsWith("rejilla")) ? minimo : cartas.length;
   return `<${tipo} class="${clase}">${cartas.slice(0, n).join("")}${cartas.length > n ? `<template>${cartas.slice(n).join("")}</template>` : ""}</${tipo}>`; };
-const abrirFila = e => { const f = e?.closest?.(".carril"), resto = f?.querySelector(":scope > template"); if (resto) resto.replaceWith(resto.content); };
+const abrirFila = e => { const f = e?.closest?.(".carril"), resto = f?.querySelector(":scope > template"); if (resto) resto.replaceWith(plantilla(resto.innerHTML)); };      // (con las fotos que ya había)
 for (const que of ["scroll", "pointerdown", "focusin"]) document.addEventListener(que, e => abrirFila(e.target), { capture: true, passive: true });
 FILAS.addEventListener("change", () => document.querySelectorAll(".carril").forEach(abrirFila));
 let turnoFilas = 0;
-const filasVistas = () => { if (!DATOS) return; clearTimeout(turnoFilas); turnoFilas = setTimeout(() => fotosVistas(false).then(() => { for (const f of document.querySelectorAll("#contenido .carril:has(> template)")) { const r = f.getBoundingClientRect(); if (r.height && r.top < innerHeight && r.bottom > 0) abrirFila(f); } }), 1200); };
+const filasVistas = () => { if (!DATOS) return; clearTimeout(turnoFilas); turnoFilas = setTimeout(() => Promise.race([fotosVistas(false), new Promise(r => setTimeout(r, 600))]).then(() => { for (const f of document.querySelectorAll("#contenido .carril:has(> template)")) { const r = f.getBoundingClientRect(); if (r.height && r.top < 2 * innerHeight && r.bottom > -innerHeight) abrirFila(f); } }), 250); };      // antes de que se toque: si crecía con el dedo encima, daba un tirón (mensaje 671)
 addEventListener("scroll", filasVistas, { passive: true });
 new MutationObserver(filasVistas).observe($("#contenido"), { childList: true });
 

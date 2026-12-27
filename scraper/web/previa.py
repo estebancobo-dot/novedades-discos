@@ -32,7 +32,7 @@ def regenerar_previa():
             if d.get(k):
                 d[k] = expandir_portada(d[k])
     _precargar_portadas(base, discos, datos["actualizado"])
-    _previa_portada(base, discos, datos["actualizado"], int(((cargar_config().get("web") or {}).get("previa_tarjetas", 6))))
+    _previa_portada(base, discos, datos["actualizado"], int(((cargar_config().get("web") or {}).get("previa_tarjetas", 6))), datos.get("familias"))
     _versionar_shell(base)
     if not os.path.isdir(os.path.join(base, "d")):
         marcar_modo(base, "previa")                 # sin páginas de disco: la validación no las exige
@@ -106,6 +106,33 @@ def _a_la_vista(discos: list[dict]) -> list[dict]:
 
 
 DIAS_ESCRITOS = 7
+MESES = {"es": "ene feb mar abr may jun jul ago sept oct nov dic".split(), "en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()}      # como `FMT.corta` de 01-base.js
+
+
+def _textos(base: str) -> dict[str, dict]:
+    res = {}
+    for lang in MESES:
+        p = os.path.join(base, "i18n", f"{lang}.json")
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as f:
+                res[lang] = json.load(f)
+    return res
+
+
+def _en_dos_idiomas(textos: dict[str, dict], hacer, marca: str = "span", atributos: str = "") -> str:
+    """`hacer(textos, idioma)` en español y, en `data-en`, en inglés: index.html pone el que toca antes de pintar. Sin textos, un hueco del mismo alto."""
+    if not {"es", "en"} <= set(textos):
+        return f"<{marca}{atributos}>&nbsp;</{marca}>"
+    return f'<{marca}{atributos} data-en="{escape(hacer(textos["en"], "en"), {chr(34): "&quot;"})}">{hacer(textos["es"], "es")}</{marca}>'
+
+
+def _fecha_corta(iso: str, lang: str) -> str:
+    x = dt.date.fromisoformat(iso)
+    return f"{x.day} {MESES[lang][x.month - 1]}" if lang == "es" else f"{MESES[lang][x.month - 1]} {x.day}"
+
+
+def _cuantos(txt: dict, clave: str, n: int) -> str:
+    return txt[clave]["one" if n == 1 else "other"].replace("{n}", str(n))
 
 
 def _primeras_de(discos: list[dict], dia: str, n: int) -> list[dict]:
@@ -116,7 +143,23 @@ def _primeras_de(discos: list[dict], dia: str, n: int) -> list[dict]:
     return _a_la_vista(sorted((d for d in publ if lunes(d["fecha"]) == semana), key=_orden_semana))[:n]
 
 
-def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None:
+def _titulo_semana(discos: list[dict], dia: dt.date, textos: dict[str, dict]) -> str:
+    """El título de «Esta semana» tal y como lo escribe la web ese día (tituloSemana() en 04-vistas.js), con su semana y su número de discos."""
+    lunes = lambda f: f - dt.timedelta(days=f.weekday())
+    fechas = [dt.date.fromisoformat(d["fecha"]) for d in discos if d["fecha"] <= dia.isoformat()]
+    if not fechas:
+        return "<span>&nbsp;</span>"
+    k = max(map(lunes, fechas))
+    n = sum(1 for f in fechas if lunes(f) == k)
+
+    def hacer(txt: dict, lang: str) -> str:
+        semana = txt["inicio.semana_del"].replace("{fecha}", _fecha_corta(k.isoformat(), lang))
+        titulo = txt["inicio.esta_semana"] if k == lunes(dia) else txt["inicio.semana_pasada"] if k == lunes(dia) - dt.timedelta(days=7) else semana
+        return f'{titulo}<small class="b-cuantos">{semana}<span class="nb"> · {_cuantos(txt, "discos.n", n)}</span></small>'
+    return _en_dos_idiomas(textos, hacer)
+
+
+def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6, familias: dict | None = None) -> None:
     """U10: las primeras tarjetas de "Esta semana" ya escritas en index.html, para que la primera portada se vea
     sin esperar a descargar y leer los datos. Misma estructura que tarjeta() y mismo orden que site/app.js: la web
     las transforma al cargar sin volver a crear la imagen (así la portada que ya se ve no se vuelve a pintar)."""
@@ -125,6 +168,7 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
         return
     # N9.587: las de cada uno de los próximos días, y el guion de index.html deja solo las de hoy. Con las del día de los datos bastaba que al día
     # siguiente saliera un disco para que todas las portadas corrieran un puesto y se volvieran a crear
+    textos, titulos = _textos(base), {}
     dias: dict[str, list[str]] = {}
     puesto: dict[str, int] = {}
     primeros: dict[str, str] = {}
@@ -134,6 +178,7 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
             dias.setdefault(d["id"], []).append(f"{dia:%m%d}")
             puesto[d["id"]] = min(i, puesto.get(d["id"], i))
             primeros.setdefault(f"{dia:%m%d}", d["id"])
+        titulos.setdefault(_titulo_semana(discos, dia, textos), []).append(f"{dia:%m%d}")
     # N9.629: el primero de cada día va aparte, a todo el ancho (heroe() en 03-listado.js); un disco puede ser el primero un día y uno más de la fila al siguiente
     def tarjeta(d: dict, i: int, cuando: list[str], es_heroe: bool) -> str:
         img = ""
@@ -147,17 +192,22 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
         nota = ""
         if d.get("nota") is not None:
             clase = "verde" if d["nota"] >= 8 else "amarillo" if d["nota"] >= 6 else "rojo"
-            nota = f'<span class="nota-caja {clase}">{str(d["nota"]).replace(".", ",")}</span>'
+            nota = f'<span class="nota-caja {clase}" data-en="{d["nota"]}">{str(d["nota"]).replace(".", ",")}</span>'
         tono = f"--tono:#{d['tono']};" if re.fullmatch(r"[0-9a-f]{6}", d.get("tono") or "") else ""
         if es_heroe and d.get("portada"):
             tono += f"--amb:url('{re.sub(r'/250x250-', '/56x56-', d['portada'])}');"
         tono = f' style="{escape(tono)}"' if tono else ""
         # N9.94 (F4): la tarjeta de la previa mide lo mismo que la final (con la línea de estilos si el disco los tiene): al llegar los datos nada se mueve
         estilo = '<div class="t-estilo">&nbsp;</div>' if d.get("subgeneros") or d.get("familias") else ""
-        cita = '<div class="t-cita h-cita">&nbsp;</div>' if es_heroe and (d.get("cita") or {}).get("f") else ""
-        return (f'<button class="tarjeta{" con-ambiente" if es_heroe else ""}" data-id="{escape(d["id"])}"{tono} data-dias="{" ".join(cuando)}" tabindex="-1"><div class="t-img"><div class="portada"><div class="vacia" aria-hidden="true"></div>{img}</div>'
+        frase = (d.get("cita") or {}).get("f") if es_heroe else None
+        cita = f'<div class="t-cita h-cita"><q>{escape(frase)}</q> <span class="t-cita-medio">{escape(d["cita"].get("m") or "")}</span></div>' if frase else ""
+        cuantas = int(d.get("n_resenas") or len(d.get("resenas") or []))
+        cuando_sale = _en_dos_idiomas(textos if d.get("fecha_exacta") is not False else {}, lambda txt, lang: _fecha_corta(d["fecha"], lang) + (f" · {_cuantos(txt, 'resenas.n', cuantas)}" if cuantas else ""),
+                                      atributos=' class="t-fecha-res"')
+        vacia = f'<div class="vacia tono"{" style=" + chr(34) + "background:#" + d["tono"] + chr(34) if re.fullmatch(r"[0-9a-f]{6}", d.get("tono") or "") else ""} aria-hidden="true"></div>' if d.get("portada") else '<div class="vacia" aria-hidden="true"></div>'      # el vinilo, solo si no hay foto
+        return (f'<button class="tarjeta{" con-ambiente" if es_heroe else ""}" data-id="{escape(d["id"])}"{tono} data-dias="{" ".join(cuando)}" tabindex="-1"><div class="t-img"><div class="portada">{vacia}{img}</div>'
                 f'</div><div class="t-texto"><div class="t-titulo">{escape(d["titulo"])}</div>'
-                f'<div class="t-artista">{escape(d["artista"])}</div><div class="t-meta">{nota}<span>&nbsp;</span></div>{estilo}{cita}</div></button>')
+                f'<div class="t-artista">{escape(d["artista"])}</div><div class="t-meta">{nota}{cuando_sale}</div>{estilo}{cita}</div></button>')
     heroes, fila = [], []
     for d in sorted((d for d in discos if d["id"] in dias), key=_orden_semana):
         de_primero = [x for x in dias[d["id"]] if primeros[x] == d["id"]]
@@ -165,12 +215,22 @@ def _previa_portada(base: str, discos: list[dict], hoy: str, n: int = 6) -> None
             heroes.append(tarjeta(d, 0, de_primero, True))
         if otros := [x for x in dias[d["id"]] if x not in de_primero]:
             fila.append(tarjeta(d, max(1, puesto[d["id"]]), otros, False))
-    previa = (f'<section class="semana previa" aria-hidden="true"><h2 class="barra-lista"><span>&nbsp;</span><span class="vistas vistas-lista fantasma"><button tabindex="-1">&nbsp;</button></span><span class="vista-sel fantasma"></span></h2><p class="sub-semana"><span class="fantasma">Semana del 30 nov 2026 · 158 discos</span></p>'
+    ver = (f'<button class="abre-leyenda" tabindex="-1"><i class="ico-i">i</i></button>{_en_dos_idiomas(textos, lambda txt, lang: escape(txt["inicio.ver_todo"]), "a", chr(32) + "class=" + chr(34) + "ver-todo" + chr(34))}' if textos else "")
+    previa = (f'<section class="semana previa" aria-hidden="true"><h2 class="barra-lista">{"".join(x.replace("<span", f'<span data-dias="{" ".join(ds)}"', 1) for x, ds in titulos.items())}{ver}<span class="vistas vistas-lista fantasma"><button tabindex="-1">&nbsp;</button></span><span class="vista-sel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor"/></svg></span></h2><p class="sub-semana"><span class="fantasma">Semana del 30 nov 2026 · 158 discos</span></p>'
               f'<div class="rejilla protagonista">{"".join(heroes)}</div><div class="rejilla carril">{"".join(fila)}</div></section>') if heroes else ""
     with open(p, encoding="utf-8") as f:
         html = f.read()
     nuevo = re.sub(r"<!-- previa:inicio -->.*?<!-- previa:fin -->",
                    lambda m: f"<!-- previa:inicio -->{previa}<!-- previa:fin -->", html, flags=re.S)
+    if familias and {"es", "en"} <= set(textos):      # las pestañas de género, como las hace pintarFamilias() en 03-listado.js
+        en = lambda f: ((f.get("i18n") or {}).get("en") or {})
+        pestanas = "".join(f'<button role="tab" data-f="{escape(k)}" aria-selected="{"true" if k == "todas" else "false"}" data-en="{escape(b)}">{escape(a)}</button>'
+                           for k, a, b in [("todas", textos["es"]["cab.todo"], textos["en"]["cab.todo"]),
+                                           *((k, f.get("corto") or f["nombre"], en(f).get("corto") or en(f).get("nombre") or f.get("corto") or f["nombre"]) for k, f in familias.items())])
+        # y los textos en inglés de la cabecera y la barra, para que a quien entra en inglés no le falten hasta que llega el programa
+        cab = {k: textos["en"][k] for k in re.findall(r'data-i18n="([^"]+)"', html.split("<main", 1)[0] + (re.search(r'<nav class="secciones".*?</nav>', html, re.S) or [""])[0]) if isinstance(textos["en"].get(k), str)}
+        pestanas += f'<script type="application/json">{json.dumps(cab, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>'
+        nuevo = re.sub(r"<!-- familias:inicio -->.*?<!-- familias:fin -->", lambda m: f"<!-- familias:inicio -->{pestanas}<!-- familias:fin -->", nuevo, flags=re.S)
     if nuevo != html:
         with escribir(p) as f:
             f.write(nuevo)

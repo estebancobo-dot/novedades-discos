@@ -276,7 +276,7 @@ dialog#ficha::backdrop { background: rgb(0 0 0 / .55); }
 /* sin opacidad (bajaba el contraste del texto por debajo de AA): borde punteado y texto suave */
 .chip[data-vacio="1"] { opacity: 1; border-style: dashed; color: var(--tinta-suave); background: none; }
 /* lista: cada fila ocupa todo el ancho (los <button> se encogen por defecto); en escritorio, dos columnas */
-.lista .tarjeta { width: 100%; box-sizing: border-box; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 14px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--linea); }
+.lista .tarjeta { width: 100%; box-sizing: border-box; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--linea); }
 @media (min-width: 1100px) { .lista .rejilla { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; } }
 /* artista, sello y discos relacionados en la ficha: parecen enlaces y filtran */
 .enlace-filtro { all: unset; cursor: pointer; color: inherit; text-decoration: underline; text-decoration-color: var(--linea);
@@ -350,7 +350,7 @@ button.cal-dia { cursor: pointer; }
 /* vista de lista con la tarjeta nueva */
 
 .lista .t-img .nota-caja { position: static; min-width: 30px; height: 24px; font-size: 13px; margin-top: 4px; }
-.lista .t-texto { padding-top: 0; }
+.lista .t-texto { padding-top: 0; display: grid; gap: 4px; }
 @media (min-width: 900px) { .rejilla { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } }
 /* La portada siempre encima del marcador (antes el marcador, con position:absolute, tapaba la imagen
    aunque hubiera cargado: "la web no tiene carátulas"). */
@@ -516,6 +516,7 @@ img.entera { object-fit: contain !important; background: var(--linea); }
 /* ---- U2/U3: filtros activos a la vista y nota mínima */
 .activos { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 6px 0 2px; }
 .activos[hidden] { display: none; }
+.panel.contando .chip small { visibility: hidden; }
 .activos .activo { background: var(--tinta); color: var(--superficie); border-color: var(--tinta); }
 .activos .activo span { margin-left: 4px; font-weight: 700; }
 .activos .quitar-todo { background: none; color: var(--acento); border-style: dashed; flex: none; font-weight: 700; }
@@ -606,6 +607,12 @@ dialog.leyenda .lista-badge { position: static; }
 .lista-badge-leyenda { display: inline-block; width: 12px; height: 16px; background: var(--acento);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
 .mas.menos-conocidos { margin-top: 12px; }
+/* mensaje 672: las listas siguen solas; mientras llega lo siguiente se ve una rueda, no un botón (con el teclado, sí) */
+#mas:not(:focus-visible) { border-color: transparent; background: none; color: transparent; pointer-events: none; position: relative; min-height: 60vh; width: 100%; }
+#mas:not(:focus-visible)::after { content: ""; position: absolute; top: 24px; left: 50%; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; border: 3px solid var(--linea); border-top-color: var(--acento); animation: girar 1s linear infinite; }
+#mas, #mas ~ *, footer { overflow-anchor: none; }      /* lo nuevo entra por encima: si el navegador se agarra a esto, arrastra la página hacia abajo y no para de cargar */
+@keyframes girar { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { #mas::after { animation: none !important; } }
 
 .activos .chip { flex: none; }
 
@@ -621,7 +628,7 @@ dialog.leyenda .lista-badge { position: static; }
 .panel .busca-sub { display: block; margin: 8px 0 12px; }
 .panel .meses-plegados summary { min-height: 40px; }
 
-.espera-idioma .cab, .espera-idioma .secciones { visibility: hidden; }
+.espera-idioma:not(.con-textos) :is(.cab, .secciones) { visibility: hidden; }
 /* W11: reseñas de la ficha dentro del ancho (las tarjetas llegaban al borde derecho: un texto largo ensanchaba la columna) */
 
 .resena-tarjeta > * { min-width: 0; }
@@ -974,7 +981,7 @@ button.f-ins { cursor: pointer; }
   .tabla-discos thead tr { gap: 8px; }
   .tabla-discos .abre-ficha { min-width: 44px; }
 }
-@media (max-width: 700px) { .tabla-discos td.c-artista { margin-top: -20px; padding-bottom: 6px; pointer-events: none; } .tabla-discos tbody tr { padding: 0; } }
+@media (max-width: 700px) { .tabla-discos td.c-artista { margin-top: -20px; padding-bottom: 6px; pointer-events: none; } .tabla-discos tbody tr { padding: 8px 0; } }
 .d-buscar { width: 100%; border: 1px solid var(--borde-campo, var(--linea)); border-radius: var(--r); background: var(--superficie); color: var(--tinta); padding: 6px 12px; }
 /* N9.123: los enlaces del artista pasan a una segunda línea en vez de cortarse («Avisar de un error en este a…») */
 /* N9.123: cabecera de la lista («RESULTADOS · Ordenar [..] · 17.188 discos»): sin romper palabras ni cifras; si no cabe, el bloque derecho baja entero a la línea siguiente */
@@ -1055,11 +1062,11 @@ button.f-ins { cursor: pointer; }
 @media (max-width: 759px) { .barra-lista .orden-vista > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (max-width: 399px) { .barra-lista .vistas-lista button { min-width: 36px; width: 36px; } }
 .sub-semana .abre-leyenda, .barra-lista .abre-leyenda { margin: 0; font-size: 15px; padding: 0 8px; min-height: 28px; text-decoration: none; }
-/* N9.564: en el móvil la cabecera entera ya no va pegada (al subir tapaba un tercio de la pantalla): solo la fila del buscador; géneros y fechas se quedan en su sitio, arriba */
+/* mensaje 672: al subir un poco vuelve la cabecera entera (buscador, géneros y filtros puestos), también desde el fondo de una lista de miles. N9.564 la dejó en una fila porque
+   entonces medía 252 px; ahora son unos 100, o 150 con filtros */
 @media (max-width: 759px) {
-  .cab { display: contents; }
-  .cab-fila { position: sticky; top: 0; z-index: 10; background: var(--fondo-cab); margin: 0; padding: max(8px, env(safe-area-inset-top)) var(--gutter) 8px; transition: transform .22s ease; }
-  .cab.oculta .cab-fila { transform: translateY(-100%); }
+  .cab { padding: 0; }
+  .cab-fila { position: relative; z-index: 1; margin: 0; padding: max(8px, env(safe-area-inset-top)) var(--gutter) 8px; }
   .cab > .activos, .cab > .pagina-barra { margin-inline: 0; padding-inline: var(--gutter); }
 }
 /* N9.597 (mensaje 507): en el móvil la cabecera era un tercio de la pantalla (252 px de 762). Dos filas: buscador, y géneros con las fechas en un desplegable; la vista, un solo botón */
@@ -1069,7 +1076,7 @@ button.f-ins { cursor: pointer; }
   .cab-generos > .familias { flex: 1 1 auto; min-width: 0; margin: 0; padding-inline: var(--gutter) 0; }
   .cab-generos > .rapidos { display: none; }
   .vistas-lista { display: none !important; }
-  .vista-sel { position: relative; width: 44px; height: 44px; border-radius: var(--r); display: grid; place-items: center; overflow: hidden; }      /* en iPhone el desplegable invisible sobresalía y la página se podía arrastrar de lado */
+  .vista-sel { color: var(--tinta); position: relative; width: 44px; height: 44px; border-radius: var(--r); display: grid; place-items: center; overflow: hidden; }      /* en iPhone el desplegable invisible sobresalía y la página se podía arrastrar de lado */
   .vista-sel select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
   .vista-sel .ico { width: 20px; height: 20px; }
   .sub-semana { display: none; }
@@ -1228,10 +1235,10 @@ main:not(.lista):not(.grande):not(.tabla) :is(.protagonista .t-artista, .ranking
 /* filas que se deslizan de lado (móvil y tableta) */
 .carril { --ancho: 42vw; }
 @media (max-width: 899px) {
-  .carril { display: grid; grid-auto-flow: column; grid-template-columns: none !important; grid-auto-columns: min(var(--ancho), 200px); gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
-    scroll-padding-left: var(--gutter); margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter) 8px; scrollbar-width: none; }
+  .carril { display: grid; grid-auto-flow: column; grid-template-columns: none !important; grid-auto-columns: min(var(--ancho), 200px); gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter) 8px; scrollbar-width: none; }
   .carril::-webkit-scrollbar { display: none; }
-  .carril > * { scroll-snap-align: start; min-width: 0; }
+  .carril > * { min-width: 0; }      /* sin «imán»: frenaba cada deslizamiento y lo clavaba siempre dos discos más allá (mensaje 671) */
   main:is(.lista, .grande, .tabla) .rejilla.carril { display: grid; grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: 1fr !important; overflow: visible; margin-inline: 0; padding: 0; }
   /* «Mejores notas»: de cuatro en cuatro, y el resto al lado */
   [data-seccion="mejores-notas"] .lista-notas { display: grid; grid-auto-flow: column; grid-template-rows: repeat(4, auto); grid-auto-columns: 84vw; gap: 0 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
@@ -1409,7 +1416,6 @@ button.ver-todo { background: none; border: 0; cursor: pointer; }
 select, button, input { font-family: var(--letra); }
 
 /* cada estilo coloca los discos a su manera: revista, dos grandes; vinilo, cada disco en su funda; escenario, uno por fila sobre el color de su portada; fanzine, tres pequeños y juntos */
-@media (max-width: 559px) { [data-estilo="fanzine"] { --columnas: 3; } [data-estilo="fanzine"] .rejilla:not(.protagonista, .carril) { gap: 14px 8px; } [data-estilo="fanzine"] main:not(.lista, .grande, .tabla) .rejilla:not(.protagonista, .carril) > .tarjeta:not(.con-grande + .rejilla > :first-child) .t-titulo { font-size: 15px; } }
 [data-estilo="vinilo"] main:not(.lista, .grande, .tabla) .rejilla:not(.protagonista) > .tarjeta { background: var(--superficie); border: 1px solid var(--linea); border-radius: calc(var(--radio) + 4px); padding: 8px 8px 10px; box-shadow: var(--sombra); }
 [data-estilo="vinilo"] .rejilla .tarjeta:not(.con-ambiente) .portada { box-shadow: none; }
 [data-estilo="escenario"] main:not(.lista, .grande, .tabla) .rejilla:not(.protagonista, .carril) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; }
@@ -1431,7 +1437,7 @@ main.grande { --aire-filas: 28px; }
   .tabla-discos td { max-width: none; border: 0; }
 }
 @media (min-width: 701px) and (max-width: 1000px) { .tabla-discos :is(thead, tbody) tr { grid-template-columns: var(--puesto,) 164px minmax(0, 1.2fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.2fr) 64px; } .tabla-discos :is(.c-resenas, .c-pais) { display: none; } }
-.trozo.medido { content-visibility: auto; overflow-clip-margin: 16px; }
+.trozo.lejos { content-visibility: auto; overflow-clip-margin: 16px; }
 @media (max-width: 559px) { main:not(.lista):not(.grande):not(.tabla) .con-grande + .rejilla > .tarjeta:first-child { grid-column: 1 / -1; } }
 [data-estilo="escenario"] main:not(.lista, .grande, .tabla) .con-grande + .rejilla:not(.protagonista, .carril) > .tarjeta:first-child { grid-column: 1 / -1; grid-template-columns: minmax(0, min(50%, 240px)) minmax(0, 1fr); }
 

@@ -80,7 +80,7 @@ function eventosPanel() {
     detras().forEach(n => n.inert = true);
     $("#abrirFiltros").setAttribute("aria-expanded", "true"); pintarPanel();
     if (estado.orden === "mejor" && !anioCargado(String(estado.anio))) cargarAnios([String(estado.anio)]).then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.482: el ranking solo trae sus 100
-    if (estado.orden !== "mejor" && necesitaCompleto()) Promise.all([cargarInicio(), cargarNecesario()]).then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.488: la lista puede estar a medias (se baja según se avanza)
+    // lo que falte lo pide pintarPanel()      // N9.488: la lista puede estar a medias (se baja según se avanza)
     if (INICIO_PENDIENTE || RESTO_PENDIENTE) cargarInicio().then(() => { if (!$("#panel").hidden) pintarPanel(); });      // N9.95: las cuentas del panel necesitan el inicio
     $("#cerrarFiltros").focus({ preventScroll: true });
   };
@@ -394,13 +394,19 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 // En la primera visita, sw.js empieza cuando la página ya está cargada: se le dice qué fotos y datos se han bajado para que los guarde (si no, la segunda vez se bajaban otra vez)
 if ("serviceWorker" in navigator && !navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () =>
   navigator.serviceWorker.controller?.postMessage({ guardar: performance.getEntriesByType("resource").map(r => r.name).filter(u => u.startsWith(location.origin) || u.startsWith("https://coverartarchive.org/")) }), { once: true });
-if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+// Las fotos ya no pasan por sw.js (mensaje 668): con la pantalla quieta se le dice cuáles han llegado y las guarda sacándolas de la memoria del navegador
+if ("serviceWorker" in navigator && window.PerformanceObserver) { let l = [], tic = 0; const mandar = () => { tic = 0; if (l.length) navigator.serviceWorker.controller?.postMessage({ guardar: l.splice(0) }); };
+  new PerformanceObserver(es => { if (!navigator.serviceWorker.controller) return; for (const e of es.getEntries()) if (e.initiatorType === "img" && /\/portadas-\d+\//.test(e.name) && e.transferSize) l.push(e.name);
+    if (l.length) tic ||= setTimeout(() => alVagar(mandar), 1200); }).observe({ type: "resource", buffered: true });
+  addEventListener("pagehide", mandar); }
+if ("serviceWorker" in navigator) { let ya = false; const poner = () => { if (!ya) { ya = true; navigator.serviceWorker.register("sw.js").catch(() => {}); } }; addEventListener("load", poner); setTimeout(poner, 5000); }
 
 // cabecera que se esconde al bajar y reaparece al subir (solo pantallas estrechas)
 (() => {
   const cab = document.querySelector(".cab");
   if (!cab) return;
-  let ultima = window.scrollY, pendiente = false; const ventanas = document.getElementsByTagName("dialog"), panel = $("#panel");      // (colección viva: buscar en toda la página en cada fotograma, con 1.500 discos, frenaba la bajada)
+  let ultima = window.scrollY, giro = ultima, pendiente = false;      // `giro`: donde se cambió de sentido. Se cuenta desde ahí y no de un fotograma al siguiente: subiendo despacio la cabecera no volvía nunca (mensaje 672)
+  const ventanas = document.getElementsByTagName("dialog"), panel = $("#panel");      // (colección viva: buscar en toda la página en cada fotograma, con 1.500 discos, frenaba la bajada)
   window.addEventListener("scroll", () => {
     if (pendiente) return;
     pendiente = true;
@@ -408,8 +414,9 @@ if ("serviceWorker" in navigator) addEventListener("load", () => navigator.servi
       const y = window.scrollY, estrecha = window.innerWidth < 760;
       const abierto = [...ventanas].some(d => d.open) || !panel?.hidden;
       if (!estrecha || y < 160 || abierto) cab.classList.remove("oculta");
-      else if (y > ultima + 6) cab.classList.add("oculta");
-      else if (y < ultima - 6) cab.classList.remove("oculta");
+      else if (y > giro + 8) cab.classList.add("oculta");
+      else if (y < giro - 8) cab.classList.remove("oculta");
+      if (cab.classList.contains("oculta") ? y > giro : y < giro) giro = y;      // sigue en el mismo sentido
       ultima = y; pendiente = false;
     });
   }, { passive: true });

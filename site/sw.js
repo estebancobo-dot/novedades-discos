@@ -9,13 +9,14 @@ const PORTADAS = "portadas-v1", TOPE_PORTADAS = 3000, ES_FOTO = /\/(img|portadas
 const DE_CAA = url => url.hostname === "coverartarchive.org" && /^\/release(-group)?\/[^/]+\/front/.test(url.pathname);
 const pedirFoto = peticion => DE_CAA(new URL(peticion.url)) ? fetch(peticion.url, { mode: "cors", credentials: "omit" }).catch(() => fetch(peticion)) : fetch(peticion);
 let GUARDADAS = 0;
+async function quitarViejas(c) { const ks = await c.keys(); for (let i = 0; i < ks.length - TOPE_PORTADAS; i++) await c.delete(ks[i]); }
 async function portadaPropia(e) {
   const c = await caches.open(PORTADAS), guardada = await c.match(e.request);
   if (guardada) return guardada;
   const r = await pedirFoto(e.request);
   if (r.status === 200) e.waitUntil(c.put(e.request, r.clone()).then(async () => {
     if (GUARDADAS++ % 50) return;          // N9.500: se limpia cada 50 fotos (con cada una frenaba las que esperaban) y en la primera de cada vez que el navegador despierta este programa
-    const ks = await c.keys(); for (let i = 0; i < ks.length - TOPE_PORTADAS; i++) await c.delete(ks[i]);
+    await quitarViejas(c);
   }).catch(() => {}));
   return r;
 }
@@ -43,6 +44,9 @@ async function olvidarViejas(c, url) {
   for (const k of await c.keys()) { const u = new URL(k.url); if (u.pathname === url.pathname && u.search !== url.search) await c.delete(k); }
 }
 self.addEventListener("install", e => {
+  // Mensaje 668: una foto nuestra guardada la da el navegador sin despertar este programa y, si no lo está, va directa a la red con la preferencia de la página. Pasando por aquí,
+  // la que se mira esperaba detrás de las que se adelantan. La página dice después cuáles se han bajado («guardar»). Donde no exista `addRoutes`, como siempre: portadaPropia()
+  if (e.addRoutes) e.waitUntil(Promise.resolve(e.addRoutes([{ condition: { requestMethod: "GET", requestDestination: "image", urlPattern: { pathname: "/portadas-*" } }, source: { cacheName: PORTADAS } }])).catch(() => {}));
   e.waitUntil(instalar().then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
@@ -56,7 +60,7 @@ self.addEventListener("message", e => {
     const p = new URL(u).pathname, foto = ES_FOTO.test(p) || DE_CAA(new URL(u)); if (!foto && !ES_DATO.test(p)) return;
     const c = await caches.open(foto ? PORTADAS : VERSION); if (await c.match(u)) return;
     const r = await fetch(u, { cache: "force-cache" }); if (r.status === 200) await c.put(u, r);
-  }).map(x => x.catch(() => {}))));
+  }).map(x => x.catch(() => {}))).then(async () => { if (e.data.guardar.some(u => ES_FOTO.test(u))) await quitarViejas(await caches.open(PORTADAS)); }));
 });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);

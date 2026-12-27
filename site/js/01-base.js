@@ -8,7 +8,8 @@
 const $ = (s, el = document) => el.querySelector(s);
 // Lo que se pinta de una vez (Lighthouse: menos elementos = el móvil responde antes). El resto, con "ver más".
 // U6: en la portada, una semana anterior de entrada; las siguientes se pintan solas al acercarse al final
-const SEMANAS_POR_TANDA = 1, DISCOS_POR_TANDA = 30;
+const SEMANAS_POR_TANDA = 1, DISCOS_POR_TANDA = 30, FILAS_POR_TANDA = 100;
+const discosPorTanda = () => VISTA === "tabla" && estado.orden !== "mejor" ? FILAS_POR_TANDA : DISCOS_POR_TANDA;      // mensaje 672: la tabla pinta de 100 en 100 y la cuenta de lo que faltaba iba de 30 en 30: se paraba en «Ver más» y ponía los que aún no han salido en medio
 let observadorMas = null;
 let ALTAS = 0;            // N9.470 (D1): de las portadas eager de la pantalla solo las 2 primeras llevan fetchpriority="high" (la del LCP y su vecina); el resto, eager sin prioridad
 let PRIORITARIAS = 0;     // las primeras portadas de la pantalla se piden ya, sin esperar (mejor LCP)

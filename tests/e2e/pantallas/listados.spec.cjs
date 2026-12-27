@@ -69,15 +69,16 @@ test('N9.645 · la tabla de «Lo mejor» se ordena por cualquier columna y vuelv
   await page.locator('th [data-col="puesto"]').click(); await expect.poll(puestos).toEqual(uno);
 });
 
-test('al bajar y volver a subir solo tapa la fila del buscador', async ({ page, datos, isMobile }) => {
+// mensaje 672: N9.564 dejaba solo la fila del buscador; desde el fondo de una lista de años no se podía cambiar de género ni quitar un filtro
+test('al bajar se esconde la cabecera y, al subir un poco y despacio, vuelve entera', async ({ page, datos, isMobile }) => {
   test.skip(!isMobile, 'en escritorio la cabecera se queda entera a propósito');
   await preparar(page);
   for (const caso of ['portada', 'familia', 'mejor']) await test.step(caso, async () => {
     await abrir(page, caso, datos); const fila = page.locator('.cab-fila');
     await page.evaluate(() => scrollTo(0, 900)); await expect(fila, `${caso}: al bajar se esconde`).not.toBeInViewport();
-    await page.evaluate(() => scrollTo(0, 700)); await expect(fila, `${caso}: al subir vuelve`).toBeInViewport({ ratio: 1 });
-    await expect(page.locator('#familias'), `${caso}: los géneros no se quedan pegados`).not.toBeInViewport();
-    expect((await fila.boundingBox()).height).toBeLessThanOrEqual(64);
+    await page.evaluate(async () => { for (let i = 1; i <= 40; i++) { scrollBy(0, -3); await new Promise(r => requestAnimationFrame(r)); } }); await expect(fila, `${caso}: al subir despacio vuelve`).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#familias'), `${caso}: con los géneros`).toBeInViewport();
+    expect((await page.locator('.cab').boundingBox()).height, `${caso}: sin tapar más de la quinta parte`).toBeLessThanOrEqual(165);
   });
 });
 

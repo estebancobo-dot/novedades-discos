@@ -72,14 +72,13 @@ function tablaDiscos(ds, orden, puestos) {
       poner({ campo: c, dir: c === campo ? (dir === "asc" ? "desc" : "asc") : (["fecha", "nota", "resenas"].includes(c) ? "desc" : "asc") }); estado.tandas = 1; pintar(); }; } };
 }
 function pintarTabla(lista, main) {
-  const T = tablaDiscos(lista, estado.tabla || { campo: "fecha", dir: "desc" }), vis = T.orden.slice(0, estado.tandas * 100);
-  main.innerHTML = `<section class="semana" data-seccion="tabla"><h2 class="barra-lista"><span class="b-n">${t("discos.n", { n: totalPerezoso() ?? T.orden.length })}${RESTO_PENDIENTE ? "+" : ""}</span>${botonesVista()}</h2>
+  const T = tablaDiscos(lista, estado.tabla || { campo: "fecha", dir: "desc" }), vis = T.orden.slice(0, estado.tandas * FILAS_POR_TANDA), total = totalPerezoso();
+  main.innerHTML = `<section class="semana" data-seccion="tabla"><h2 class="barra-lista"><span class="b-n">${t("discos.n", { n: total ?? T.orden.length })}${RESTO_PENDIENTE && total == null ? "+" : ""}</span>${botonesVista()}</h2>
     ${T.html(vis)}
     ${T.orden.length > vis.length ? `<button class="mas" id="mas">${t("comun.ver_mas")}</button>` : ""}</section>`;
   T.conectar(main, x => { estado.tabla = x; });
-  const mas = $("#mas"); if (mas) mas.onclick = pintarMas;
-  const tabla = main.querySelector("table"); crecer(100, T.orden, T.ordenar, T.filas, ds => anadirHTML(tabla, T.filas(ds)));
-  alVagar(medirTrozos);
+  conectarMas();
+  const tabla = main.querySelector("table"); crecer(FILAS_POR_TANDA, T.orden, T.ordenar, T.filas, ds => anadirHTML(tabla, T.filas(ds)));
 }
 
 const masEsperados = lista => ordenFama(lista.filter(d => d.fecha > HOY && d.portada)).slice(0, 12);
