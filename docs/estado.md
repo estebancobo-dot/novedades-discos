@@ -16,7 +16,7 @@ Escrito solo el 2026-12-27 21:04 UTC (proceso y validación: `python -m scraper.
 ## Fase siguiente: revisarlo todo, uno a uno
 
 - 968 de las 968 tareas cerradas, por volver a comprobar (`data/tareas_cerradas`).
-- 0 de los 359 ficheros han cambiado desde que se leyeron enteros (la lista: `python -m scraper.repaso`).
+- 1 de los 359 ficheros han cambiado desde que se leyeron enteros (la lista: `python -m scraper.repaso`).
 
 ## En marcha
 
