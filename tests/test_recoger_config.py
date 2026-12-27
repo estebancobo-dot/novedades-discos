@@ -53,6 +53,8 @@ def test_rango_de_fechas_por_modo(monkeypatch, modo):
         assert c.incremental and c.fusionar and c.desde == desde_cfg and c.hasta == hasta_cfg
         assert c.lectura_desde == hoy - dt.timedelta(days=dias)
     else:      # un tramo pedido: lo que se LEE es el tramo, pero lo próximo (hasta de la ventana) no se pierde
+        c = _preparar(monkeypatch, "--incremental", "--fechas=2025-12-01:2025-12-31")
+        assert c.incremental and c.fusionar and c.lectura_desde == dt.date(2025, 12, 1) - margen      # 27-dic: leía solo las tres últimas semanas
         c = _preparar(monkeypatch, "--fechas=2025-12-01:2025-12-31")
         assert c.desde == dt.date(2025, 12, 1) and c.hasta == max(dt.date(2025, 12, 31), hasta_cfg)
         assert c.lectura_desde == c.desde - margen
