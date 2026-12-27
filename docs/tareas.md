@@ -2,9 +2,9 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**30 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 703 hechas, 106 unidas a otra y 159 descartadas.
+**31 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 703 hechas, 106 unidas a otra y 159 descartadas.
 
-## 0. Ciclo de datos: análisis antes de seguir (9)
+## 0. Ciclo de datos: análisis antes de seguir (10)
 
 1. **N9.652** · en curso — El radar de Deezer solo mira a los 6.000 primeros artistas por orden alfabético (hasta la K) de 13.432: se recorta la lista antes de poner delante a los que hace más que no se miran (scraper/radar.py, `nombres[:maximo]`). Además, en la carga corta solo acepta discos de los últimos 21 días, pero la vuelta completa a los artistas tarda más: lo que salga entre dos visitas se pierde. Encontrado el 24-dic leyendo el código y comprobado con data/cache/radar_deezer.json (las dos últimas lecturas, 22 y 23-dic, preguntaron por artistas de la A a la F)
    - Se comprueba: Prueba con más artistas que el tope: en cargas seguidas se pregunta por todos, y un disco salido entre dos visitas entra. Tras una carga en GitHub, artistas de todas las letras en radar_deezer.json, y cuántos discos nuevos da
@@ -26,6 +26,8 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: menos artistas sin foto que los 3.839 del 27-dic, contados sobre la web publicada, y ninguna foto de otro artista en una muestra de 50
 30. **N9.686** — Datos guardados que la web no enseña y fotos falsas (mensajes 667 y 675; contado el 27-dic sobre 22.310 discos y 17.499 artistas): enlaces del artista que ya da MusicBrainz (Spotify, Instagram, YouTube, web…: al menos 8.431 artistas); el artículo de Wikipedia del disco (1.173 discos); 106 artistas con la silueta gris de Deezer guardada como foto; y la vista de portadas grandes pide 800 px a Deezer cuando el móvil necesita unos 995 (nuestras copias llegan a 800 y se quedan así: 1.200 pesaría el doble) · 27-dic: hecho en el código; los enlaces salen al rehacer la copia semanal de MusicBrainz (ahora guarda página oficial, perfiles y escucha) y pasar la fase de artistas
    - Se comprueba: contados en la web publicada: enlaces en 8.000 artistas o más, 1.100 discos o más con su artículo, ninguna silueta como foto y la vista grande pidiendo 1.000 px
+31. **N9.687** — Mensaje 677 (27-dic): `tests/e2e/gestos.cjs` («deprisa») prueba 4 de las 16 parejas de estilo y vista y no se ejecuta sobre la web publicada (publicar.yml pasa vivo, publicada, huecos, rendimiento y las pantallas en móvil es y en). Que pruebe las 16 y que publicar.yml la pase también sobre la publicada, sin alargar Pruebas
+   - Se comprueba: Las 16 parejas en verde en Pruebas y el paso de gestos en verde en «Publicar la web»
 
 ## 1. Fotos y rapidez en todas las pantallas (7)
 
