@@ -1313,7 +1313,7 @@ for (const ancho of [360, 412, 768, 1280]) {
     semanas: document.querySelectorAll('#contenido [data-seccion="semana"], #contenido [data-seccion="recientes"]').length,
     cabecera: document.querySelector('[data-seccion="resultados"] h2')?.innerText.replace(/\s+/g, ' ') || '',
     tarjetas: document.querySelectorAll('[data-seccion="resultados"] .tarjeta').length,
-    total: DATOS.discos.filter(d => pasa(d)).length }));
+    total: Object.values(DATOS.cuentas['f-country']).reduce((s, n) => s + n, 0) }));      // el recuento de los datos: los años viejos se bajan al llegar a ellos
   comprobar(r.secciones.includes('resultados') && r.semanas === 0, `con un filtro hay una lista de resultados y ninguna semana (${r.secciones.join(', ')})`, 'X21');
   comprobar(r.tarjetas > 0 && r.cabecera.includes(String(r.total)), `la cabecera dice cuántos hay (${r.cabecera}) y salen tarjetas (${r.tarjetas} de ${r.total})`, 'X21');
   await ctx.close();
@@ -1347,7 +1347,7 @@ for (const ancho of [360, 412, 768, 1280]) {
   const cerrar = async () => { if (await p.locator('#panel').isVisible()) await p.click('#cerrarFiltros'); await p.waitForTimeout(700); };
   const ver = async () => p.evaluate(() => ({ secciones: [...document.querySelectorAll('#contenido [data-seccion]')].map(e => e.dataset.seccion),
     cab: document.querySelector('[data-seccion="resultados"] h2')?.innerText.replace(/\s+/g, ' ') || '', ver: document.querySelector('#aplicar, #verResultados, #numResultados')?.innerText || '' }));
-  for (const [chip, nombre] of [['anio', 'Este año'], ['todo', 'Todas las fechas']]) {
+  for (const [chip, nombre] of [['anio', 'Este año'], ['recientes', '5 meses']]) {      // «Todas» es la portada desde el mensaje 675
     for (let intento = 0; intento < 4; intento++) {          // el panel puede cerrarse solo si la página aún termina de cargar datos
       await abrir(); await linea(p, '#rapidosPanel');
       if (await p.locator(`#panel [data-rapido="${chip}"]`).click({ timeout: 4000 }).then(() => true).catch(() => false)) break;
@@ -3126,9 +3126,9 @@ if (corre('C') && arch88.length) {
   const ctx = await ctxN9(412); const p = await ctx.newPage();
   const hom = arch88.find(x => x.artistas.length > 1 && x.artistas.filter(a => a.dz).length >= 2);
   if (hom) { await listoArt(p, hom.nombre); await p.waitForSelector('.homonimo', { timeout: 15000 });
-    const r = await p.evaluate(() => [...document.querySelectorAll('.homonimo[data-seccion=homonimo]')].map(h => !!h.querySelector('.a-foto')));
-    const esp = hom.artistas.map(a => !!a.dz);
-    comprobar(r.length === esp.length && r.every((v, i) => v === esp[i]), `N9.88 (A9): «${hom.nombre}»: cada artista con foto si tiene dato (${r.join(',')} = ${esp.join(',')})`, 'X127');
+    const r = await p.evaluate(() => [...document.querySelectorAll('.homonimo[data-seccion=homonimo]')].map(h => +(h.querySelector('a.a-foto[href*="deezer.com/artist/"]')?.href.split('/').pop() || 0)));
+    const esp = hom.artistas.map(a => a.dz && a.dz.foto !== '' ? a.dz.id : 0);
+    comprobar(r.length === esp.length && r.every((v, i) => v === esp[i]), `N9.88 (A9): «${hom.nombre}»: cada artista con su foto de Deezer si la tiene, y no la del otro (${r.join(',')} = ${esp.join(',')})`, 'X127');
   } else comprobar(true, 'N9.88 (A9): sin homónimos con foto en los datos de la prueba (nada que medir)', 'X127');
   const conMb = arch88.find(x => x.artistas.length === 1 && x.artistas[0].mbid);
   if (conMb) { await listoArt(p, conMb.nombre);
@@ -3217,8 +3217,8 @@ if (corre('C') && arch88.length) {
     if (sinOr) { await listoArt(p, sinOr.nombre); const m = await p.evaluate(() => document.querySelector('.a-sin-dato')?.textContent || '');
       comprobar(/MusicBrainz/.test(m), `N9.99: artista sin origen ni año («${sinOr.nombre}») lo dice: «${m.trim()}»`, 'X252'); }
     const sinMb = arch88.find(x => x.artistas.length === 0 && x.d && x.d.length);
-    if (sinMb) { await listoArt(p, sinMb.nombre); const m = await p.evaluate(() => ({ t: document.querySelector('.a-sin-mb')?.textContent || '', href: document.querySelector('.a-sin-mb a')?.href || '', foto: !!document.querySelector('.artista-cab .a-mono'), tarjetas: document.querySelectorAll('.rejilla .tarjeta').length }));
-      comprobar(/MusicBrainz/.test(m.t) && /musicbrainz\.org\/search/.test(m.href) && m.foto && m.tarjetas > 0, `N9.99: «${sinMb.nombre}» sin ficha: explica el motivo, enlaza a buscarlo en MusicBrainz, lleva monograma y enseña sus ${m.tarjetas} discos`, 'X252'); }
+    if (sinMb) { await listoArt(p, sinMb.nombre); const m = await p.evaluate(() => ({ t: document.querySelector('.a-sin-mb')?.textContent || '', href: document.querySelector('.a-sin-mb a')?.href || '', foto: !!document.querySelector('.artista-cab :is(.a-mono, .a-foto:not(.a-foto-espera))'), tarjetas: document.querySelectorAll('.rejilla .tarjeta').length }));
+      comprobar(/MusicBrainz/.test(m.t) && /musicbrainz\.org\/search/.test(m.href) && m.foto && m.tarjetas > 0, `N9.99: «${sinMb.nombre}» sin ficha: explica el motivo, enlaza a buscarlo en MusicBrainz, lleva foto o monograma y enseña sus ${m.tarjetas} discos`, 'X252'); }
     const cual = (uno(a => a.discografia.length >= 3) || arch88[0]).nombre;
     let corta = true; await ctx.route(u => u.pathname.includes('/data/artistas/') && corta, r => r.fulfill({ status: 500, body: '' }));
     await p.goto(BASE + '?artista=' + encodeURIComponent(cual) + '&desde=2000-01-01', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('[data-seccion=a-ficha-error]', { timeout: 20000 }).catch(() => {});

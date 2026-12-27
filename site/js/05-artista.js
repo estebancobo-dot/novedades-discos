@@ -203,7 +203,17 @@ const monogramaArtista = nombre => `<span class="a-mono" aria-hidden="true">${es
 // N9.531: la foto se pide directamente al servidor de imágenes de Deezer (`foto`: su identificador; "" = no tiene). Sin ese dato, por su API, que tarda 1 s más
 const urlFotoDz = (id, foto, px) => foto ? `https://cdn-images.dzcdn.net/images/artist/${enc(foto)}/${px}x${px}-000000-80-0-0.jpg` : `https://api.deezer.com/artist/${enc(id)}/image?size=${px > 500 ? "xl" : px > 120 ? "big" : "medium"}`;
 const fotosDz = (id, foto, lados) => `src="${urlFotoDz(id, foto, lados[0])}" srcset="${lados.map(px => `${urlFotoDz(id, foto, px)} ${px}w`).join(", ")}"`;
-const fotoArtista = (dz, nombre) => dz && dz.foto !== "" ? `<a class="a-foto" href="https://www.deezer.com/artist/${enc(dz.id)}" target="_blank" rel="noopener" title="${esc(t("artista.foto_tip"))}"><img ${fotosDz(dz.id, dz.foto, [500, 1000])} sizes="(min-width: 900px) 420px, 100vw" alt="${esc(t("artista.foto_alt", { nombre }))}" width="500" height="500" fetchpriority="high" referrerpolicy="no-referrer" data-ini="${esc(inicialArtista(nombre))}" onerror="const q=this.parentElement;q.removeAttribute('href');q.removeAttribute('title');q.className='a-mono';q.setAttribute('aria-hidden','true');q.textContent=this.dataset.ini"></a>` : monogramaArtista(nombre);
+const SIN_FOTO = `onerror="const q=this.parentElement;q.removeAttribute('href');q.removeAttribute('title');q.className='a-mono';q.setAttribute('aria-hidden','true');q.textContent=this.dataset.ini"`;
+// N9.684: la de Deezer; si no tiene, la libre de Wikimedia Commons (`commons`: el nombre de su fichero; autor y licencia, en la página a la que lleva); si tampoco, la portada de su último disco
+const paginaCommons = f => `https://commons.wikimedia.org/wiki/File:${enc(f)}`;
+function fotoArtista({ dz, commons } = {}, nombre, discos = []) {
+  const img = (atr, alt) => `<img ${atr} alt="${esc(alt)}" width="500" height="500" fetchpriority="high" data-ini="${esc(inicialArtista(nombre))}" ${SIN_FOTO}>`, ancho = `sizes="(min-width: 900px) 420px, 100vw"`, alt = t("artista.foto_alt", { nombre });
+  const enlace = (href, tip, dentro) => `<a class="a-foto" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(tip)}">${dentro}</a>`;
+  if (dz && dz.foto !== "") return enlace(`https://www.deezer.com/artist/${enc(dz.id)}`, t("artista.foto_tip"), img(`${fotosDz(dz.id, dz.foto, [500, 1000])} ${ancho} referrerpolicy="no-referrer"`, alt));
+  if (commons) { const u = px => esc(`https://commons.wikimedia.org/wiki/Special:FilePath/${enc(commons)}?width=${px}`); return enlace(paginaCommons(commons), t("artista.foto_commons_tip"), img(`src="${u(500)}" srcset="${u(500)} 500w, ${u(1000)} 1000w" ${ancho}`, alt)); }
+  const d = discos.find(x => x.portada), juego = d && juegoPortada(d.portada, TAMANOS_GRANDE);
+  return d ? `<span class="a-foto a-foto-disco">${img(`src="${esc(d.portada)}"${juego ? ` srcset="${esc(juego)}" ${ancho}` : ""}`, t("artista.portada_alt", { titulo: d.titulo }))}</span>` : monogramaArtista(nombre);
+}
 const fansArtista = dz => dz && dz.fans > 0 ? ` · <span class="a-fans" title="${esc(t("artista.fans_tip"))}">${t("artista.fans", { n: FMT.num.format(dz.fans) })}</span>` : "";
 // N9.99: enlaces del artista: MusicBrainz, Bandcamp (si el dato llega), Deezer y el lugar en el mapa (búsqueda en OpenStreetMap: no hay coordenadas), más búsquedas en otras webs que abre la persona
 function enlacesArtista(a, extra = "") {
@@ -211,6 +221,12 @@ function enlacesArtista(a, extra = "") {
   if (a && a.mbid) ab("musicbrainz", `https://musicbrainz.org/artist/${enc(a.mbid)}`, t("artista.en_mb"));
   if (a && typeof a.bandcamp === "string" && /^https:\/\/[^/]*bandcamp\.com/.test(a.bandcamp)) ab("bandcamp", a.bandcamp, t("artista.en_bc"));
   return l.length || extra ? `<p class="a-enlaces">${l.join("")}${extra}</p>` : "";
+}
+// N9.686: su página oficial y sus perfiles, los de su ficha de MusicBrainz (por identificador, no buscando el nombre)
+const REDES = { ...SERVICIOS, soundcloud: "SoundCloud", instagram: "Instagram", facebook: "Facebook" };
+function redArtista(a) {
+  const l = Object.entries(a?.enlaces || {}).filter(([k, u]) => (k === "web" || REDES[k]) && /^https?:\/\//.test(u));
+  return l.length ? `<p class="a-enlaces">${l.map(([k, u]) => `<a class="a-enl" data-enlace="${k}" href="${esc(u)}" target="_blank" rel="noopener">${esc(REDES[k] || t("sello.web"))}</a>`).join("")}</p>` : "";
 }
 const OTRAS_WEBS = [["AllMusic", q => `https://www.allmusic.com/search/artists/${enc(q)}`], ["Rate Your Music", q => `https://rateyourmusic.com/search?searchterm=${enc(q)}&searchtype=a`],
   ["Album of the Year", q => `https://www.albumoftheyear.org/search/artists/?q=${enc(q)}`], ["Last.fm", q => `https://www.last.fm/search/artists?q=${enc(q)}`]];
@@ -234,9 +250,9 @@ function pintarArtista(lista, main) {
   const homonimos = cargada && info ? info.artistas || [] : [];
   const notas = ds.filter(d => d.nota != null), media = notas.length ? notas.reduce((x, d) => x + d.nota, 0) / notas.length : null;
   const sellos = [...new Set(ds.map(d => d.sello).filter(Boolean))].slice(0, 3);
-  const dzA = homonimos.length === 1 ? homonimos[0].dz : null;       // N9.35: artista de Deezer (seguidores y reproductor)
+  const dzA = homonimos.length === 1 ? homonimos[0].dz : homonimos.length ? null : info?.dz;       // N9.35: artista de Deezer (seguidores y reproductor)
   const unico = homonimos.length === 1 ? homonimos[0] : null;
-  const suFoto = dzA && dzA.foto !== "" && !document.documentElement.classList.contains("recarga"); if (suFoto) PRIORITARIAS = 0;
+  const suFoto = cargada && homonimos.length < 2 && (dzA && dzA.foto !== "" || unico?.commons || ds.some(d => d.portada)) && !document.documentElement.classList.contains("recarga"); if (suFoto) PRIORITARIAS = 0;
   const falloFicha = cargada && info === null;       // N9.99: el fichero no llegó (sin red): no es «sin MusicBrainz»
   const sinDisc = cargada && !falloFicha && !homonimos.some(a => (a.discografia || []).length);      // N9.88 (A3): sin discografía que enseñar
   const sinMbid = sinDisc && !homonimos.length;       // N9.478: «no está identificado» solo si de verdad no lo está
@@ -247,7 +263,7 @@ function pintarArtista(lista, main) {
       `<button class="a-par" data-inicial="${esc(inicialArtista(x.n))}" data-ir-artista="${esc(x.n)}">${x.dz && x.foto !== "" ? `<img ${fotosDz(x.dz, x.foto, [120, 264])} sizes="88px" alt="" width="88" height="88" loading="lazy" decoding="async" onerror="this.remove()">` : ""}<span class="a-par-nombre"${LE()}>${esc(x.n)}</span></button>`).join("")}</div>`);
   const entera = !estado.discoTipo ? "" : homonimos.length ? homonimos.map(a => (unico ? "" : lineaOrigen(a, true)) + htmlDiscografia(a, a.mbid)).join("") : cargada ? "" : esperaDiscos();      // mientras llega, el hueco es ya el de esta pantalla y no el de la página del artista
   if (entera) { pintarEntera(entera, nombre, main); return; }
-  let html = `<section class="artista-cab con-ambiente" data-seccion="artista"${tonoDe({ portada: dzA?.foto ? urlFotoDz(dzA.id, dzA.foto, 56) : ordenFama(lista.filter(d => d.portada))[0]?.portada }, true)}><div class="a-izq">${!cargada ? esperaFoto() : homonimos.length > 1 ? "" : fotoArtista(dzA, nombre)}
+  let html = `<section class="artista-cab con-ambiente" data-seccion="artista"${tonoDe({ portada: dzA?.foto ? urlFotoDz(dzA.id, dzA.foto, 56) : ordenFama(lista.filter(d => d.portada))[0]?.portada }, true)}><div class="a-izq">${!cargada ? esperaFoto() : homonimos.length > 1 ? "" : fotoArtista({ dz: dzA, commons: unico?.commons }, nombre, ds)}
     <div class="a-titulo"><h1 class="a-nombre" tabindex="-1"${LE()}>${esc(nombre)}</h1>
     ${!cargada ? `<p class="a-origen a-cargando" aria-busy="true"><span class="sr">${t("artista.cargando_ficha")}</span></p>`
       : unico ? lineaOrigen(unico, true) : homonimos.length > 1 ? `<p class="a-origen">${t("artista.homonimos", { n: homonimos.length })}</p>` : ""}</div>
@@ -269,8 +285,8 @@ function pintarArtista(lista, main) {
     const usados = new Set();
     homonimos.forEach((a, i) => {
       const suyos = ds.filter(d => a.discos.includes(d.id)); suyos.forEach(d => usados.add(d.id));
-      html += `<div class="homonimo" data-seccion="homonimo">${fotoArtista(a.dz, nombre)}<h2 class="h-nombre">${esc(nombre)}</h2>
-        ${lineaOrigen(a, true)}${a.dz && a.dz.fans > 0 || a.lb > 0 ? `<p class="a-datos">${(fansArtista(a.dz) + oyentesArtista(a)).replace(/^ · /, "")}</p>` : ""}${bloque(suyos, "artista", botonDiscografia(a))}${fichaArtista(a)}${enlacesArtista(a)}</div>`;
+      html += `<div class="homonimo" data-seccion="homonimo">${fotoArtista(a, nombre, suyos)}<h2 class="h-nombre">${esc(nombre)}</h2>
+        ${lineaOrigen(a, true)}${a.dz && a.dz.fans > 0 || a.lb > 0 ? `<p class="a-datos">${(fansArtista(a.dz) + oyentesArtista(a)).replace(/^ · /, "")}</p>` : ""}${bloque(suyos, "artista", botonDiscografia(a))}${fichaArtista(a)}${redArtista(a)}${enlacesArtista(a)}</div>`;
     });
     const otros = ds.filter(d => !usados.has(d.id));
     if (otros.length) html += `<div class="homonimo"><h2 class="h-nombre">${t("artista.otros_mismo_nombre")}</h2>${bloque(otros, "artista")}</div>`;
@@ -280,7 +296,8 @@ function pintarArtista(lista, main) {
     if (unico) html += fichaArtista(unico);
   }
   html += parecidos() + (cargada ? parte("a-datos", t("artista.en_datos"), resumenArtista(ds, unico)) : "")
-    + parte("a-fuentes", t("ficha.fuentes"), otrasWebs(nombre, dzA) + (homonimos.length || info?.parecidos?.length ? `<p class="aviso">${t("artista.fuentes_txt")}</p>` : "") + enlacesArtista(unico, avisar));      // al final, como el «Submit corrections» de AllMusic (N9.567)
+    + (redArtista(unico) ? parte("a-red", t("artista.en_la_red"), redArtista(unico)) : "")
+    + parte("a-fuentes", t("ficha.fuentes"), otrasWebs(nombre, dzA) + (homonimos.length || info?.parecidos?.length ? `<p class="aviso">${t("artista.fuentes_txt")}${unico?.commons ? ` ${t("artista.foto_commons")} <a href="${esc(paginaCommons(unico.commons))}" target="_blank" rel="noopener">Wikimedia Commons</a>.` : ""}</p>` : "") + enlacesArtista(unico, avisar));      // al final, como el «Submit corrections» de AllMusic (N9.567)
   // N9.641: la foto del artista llena la primera pantalla; las portadas de más abajo se piden cuando ya está (o al mover la página). Juntas, con mala conexión, la retrasaban casi un segundo
   if (suFoto) main.dataset.esperaFoto = "";
   main.innerHTML = html; pintarMeses(); if (suFoto) trasLaFoto(main);

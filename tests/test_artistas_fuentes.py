@@ -58,18 +58,21 @@ def test_deezer_por_wikidata_sin_buscar_por_nombre():
     import threading
     from types import SimpleNamespace as N
     from scraper import artistas_fama
-    from scraper.web.fama import artista_deezer_de
+    from scraper.artistas_deezer import del_disco
     reina, otro, con = ("0383dadf-2a4e-4d10-a46a-e9e041da8eb3", "11111111-2222-3333-4444-555555555555", "66666666-2222-3333-4444-555555555555")
     pedidos = []
 
     class Nav:
         def post_json(self, url, cuerpo, **k):
             pedidos.append(cuerpo.decode())
-            return N(estado=200, texto=J.dumps({"results": {"bindings": [{"m": {"value": reina}, "dz": {"value": "412"}}]}}))
-    discos = [{"mbid_artistas": [reina]}, {"mbid_artistas": [otro]}, {"mbid_artistas": [con], "deezer": {"id": 5}}, {"mbid_artistas": []}]
-    fama = {"dz_disco": {"5": 99}, "dz": {}}
-    assert artistas_fama.enlazar_deezer({}, discos, Nav(), fama, threading.Lock()) == [412]
+            return N(estado=200, texto=J.dumps({"results": {"bindings": [{"m": {"value": reina}, "dz": {"value": "412"}, "img": {"value": "http://commons.wikimedia.org/wiki/Special:FilePath/Queen%20%281984%29.jpg"}}]}}))
+    discos = [{"mbid_artistas": [reina]}, {"mbid_artistas": [otro]}, {"artista": "Con", "mbid_artistas": [con], "deezer": {"id": 5}}, {"mbid_artistas": []}]
+    fama = {"dz_disco": {"5": 99}, "dz": {"99": {"foto": "a"}}}
+    enlaces = artistas_fama.Enlaces(discos, fama, {con: "Con"})
+    artistas_fama.enlazar_deezer({}, Nav(), enlaces, threading.Lock())
+    assert enlaces.de_fuera() == [412] and fama["dz_mb"][reina]["img"] == "Queen (1984).jpg"
     assert len(pedidos) == 1 and reina in pedidos[0] and con not in pedidos[0]
     assert "id" not in fama["dz_mb"][otro] and fama["dz_mb"][otro]["f"]          # sin dato: se apunta para no repetir cada día
-    assert artistas_fama.enlazar_deezer({}, discos, Nav(), fama, threading.Lock()) == [412] and len(pedidos) == 1
-    assert [artista_deezer_de(d, fama) for d in discos] == [412, None, 99, None]
+    artistas_fama.enlazar_deezer({}, Nav(), enlaces, threading.Lock())
+    assert len(pedidos) == 1
+    assert [del_disco(d, fama) for d in discos] == [412, None, 99, None]

@@ -10,7 +10,7 @@ bloques:
   "1. Orquestación, cortes y reanudación":
     data/fases.yaml: {leido: 2026-12-26, huella: "6ef7efacb2", veredicto: se_queda, alternativa: "Lista propia de fases ordenada con graphlib (Python). Alternativas: Snakemake, Prefect o Dagster; piden un servidor o rehacer el estado que ya se guarda en git", tareas: []}
     data/apagado.yaml: {leido: 2026-12-24, huella: "aa28f7f6da", veredicto: se_queda, alternativa: "Lista propia de lo apagado y cuándo revisarlo; un calendario de tareas haría lo mismo sin poder comprobarse solo", tareas: [N9.660]}
-    data/volcados.yaml: {leido: 2026-12-26, huella: "24459e11e4", veredicto: se_queda, alternativa: "Qué se saca de cada volcado de MusicBrainz; 21 líneas", tareas: []}
+    data/volcados.yaml: {leido: 2026-12-27, huella: "e295d751fe", veredicto: se_queda, alternativa: "Qué se saca de cada volcado de MusicBrainz; 21 líneas", tareas: []}
     scraper/estado.py: {leido: 2026-12-26, huella: "0850418953", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: Informe propio; las cuentas de días salen de un plan viejo. Corregido: decía que la carga sale sola el sábado", tareas: [N9.493]}
     scraper/fases.py: {leido: 2026-12-26, huella: "43460e4870", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: graphlib; guarda una segunda copia de la lista de fases por si falta fases.yaml", tareas: [N9.518]}
     scraper/ficheros.py: {leido: 2026-12-24, huella: "aa1e8188d9", veredicto: se_queda, alternativa: "La librería atomicwrites está archivada por su autor, que recomienda os.replace. Sustituye a siete copias de lo mismo", tareas: []}
@@ -24,7 +24,7 @@ bloques:
     scraper/universo.py: {leido: 2026-12-27, huella: "9e65a9b148", veredicto: se_queda, alternativa: "Lee el volcado oficial en streaming; solo cuenta discos para medir la cobertura", tareas: []}
     scraper/discogs_artistas.py: {leido: 2026-12-26, huella: "95b6fc1766", veredicto: se_queda, alternativa: "discogs-xml2db carga el volcado entero en una base de datos; aquí solo hace falta un texto por artista, leído al vuelo en 24 s", tareas: [N9.412]}
     scraper/detalles_mb.py: {leido: 2026-12-26, huella: "78af64814f", veredicto: se_queda, alternativa: "Lee las tablas de la copia completa de MusicBrainz sin base de datos aparte. mbdata y mbslave piden un PostgreSQL; medido: 15.626 discos en 64 s", tareas: [N9.653]}
-    scraper/volcado_artistas.py: {leido: 2026-12-26, huella: "d1e8228723", veredicto: se_queda, alternativa: "SQLite, de la biblioteca de Python, como el índice de detalles. La copia en directo de MusicBrainz pide un servidor PostgreSQL; preguntar uno a uno tardaba horas", tareas: [N9.675]}
+    scraper/volcado_artistas.py: {leido: 2026-12-27, huella: "e110659eb8", veredicto: se_queda, alternativa: "SQLite, de la biblioteca de Python, como el índice de detalles. La copia en directo de MusicBrainz pide un servidor PostgreSQL; preguntar uno a uno tardaba horas", tareas: [N9.675]}
     scraper/volcado_mb.py: {leido: 2026-12-26, huella: "4b2c5142ed", veredicto: se_queda, alternativa: "Comprobado en el código el 23-dic: lo que pedía el repaso está hecho o se midió y se decidió. Decía: Índice propio del volcado. Conserva órdenes y un formato antiguos, y el comentario dice que no se usa aunque sí se usa", tareas: [N9.518]}
   "2. Recogida de discos":
     data/fuentes.yaml: {leido: 2026-12-26, huella: "8eeba7e8ba", veredicto: se_queda, alternativa: "81 fuentes descritas sin código, 68 activas; no hay producto que traiga estas reglas. 14 revistas se leen aún página a página (hasta 400): pasar las que lo permitan a la API de WordPress, 100 entradas por petición", tareas: [N9.402]}
@@ -81,8 +81,9 @@ bloques:
   "6. Artistas":
     data/entidades.yaml: {leido: 2026-12-22, huella: "98eb9f8125", veredicto: se_queda, alternativa: "Lo usa N9.490 (sellos)"}
     scraper/artistas.py: {leido: 2026-12-27, huella: "2381ce3807", veredicto: se_queda, alternativa: "API oficiales (MusicBrainz, ListenBrainz, Deezer, Wikidata) con código propio; partido por trabajo en seis ficheros. Existe musicbrainzngs, pero no aporta sobre la capa común", tareas: [N9.559]}
-    scraper/artistas_ficha.py: {leido: 2026-12-26, huella: "e7fc176639", veredicto: se_queda, alternativa: "Sale de artistas.py sin cambios: lectura de la ficha, funciones sin red", tareas: [N9.559]}
-    scraper/artistas_fama.py: {leido: 2026-12-27, huella: "ac93d2605c", veredicto: se_queda, alternativa: "Sale de artistas.py sin cambios: oyentes, seguidores y foto por las API oficiales", tareas: [N9.559]}
+    scraper/artistas_ficha.py: {leido: 2026-12-27, huella: "7b42236eea", veredicto: se_queda, alternativa: "Sale de artistas.py sin cambios: lectura de la ficha, funciones sin red", tareas: [N9.559]}
+    scraper/artistas_deezer.py: {leido: 2026-12-27, huella: "b151012cc3", veredicto: se_queda, alternativa: "Reconocer por la discografía y no por el nombre; probado con 5.480 artistas ya enlazados", tareas: [N9.684]}
+    scraper/artistas_fama.py: {leido: 2026-12-27, huella: "b5df5f418d", veredicto: se_queda, alternativa: "Sale de artistas.py sin cambios: oyentes, seguidores y foto por las API oficiales", tareas: [N9.559]}
     scraper/artistas_parecidos.py: {leido: 2026-12-22, huella: "e9107b42fa", veredicto: se_queda, alternativa: "Sale de artistas.py sin cambios: parecidos de ListenBrainz o por géneros", tareas: [N9.559]}
     scraper/artistas_textos.py: {leido: 2026-12-27, huella: "d4535e0685", veredicto: se_queda, alternativa: "Sale de artistas.py sin cambios: biografía por la API de Wikipedia", tareas: [N9.559]}
     scraper/sellos.py: {leido: 2026-12-24, huella: "77e711799c", veredicto: se_queda, alternativa: "MusicBrainz, Wikidata, Commons y Wikipedia por sus vías oficiales; fanart.tv tiene logotipos pero pide cuenta", tareas: [N9.644]}
@@ -111,7 +112,7 @@ bloques:
   "9. Preparar los datos de la web":
     scraper/web/__init__.py: {leido: 2026-12-26, huella: "c41f638dcf", veredicto: se_queda, alternativa: "Solo reexporta nombres; sin coste"}
     scraper/web/__main__.py: {leido: 2026-12-22, huella: "a84d17cae9", veredicto: se_queda, alternativa: "Arranque de 5 líneas", tareas: [N9.486]}
-    scraper/web/artistas.py: {leido: 2026-12-27, huella: "c1758d5924", veredicto: se_queda, alternativa: "Medido el 23-dic (N9.623): Preact, idiomorph y Eleventy hacen lo mismo sin diferencia que se note; se queda lo propio. Decía: La página a/ es un HTML escrito a mano que salta a la web; un generador (Astro, Eleventy) haría páginas de verdad con una plantilla", tareas: [N9.623]}
+    scraper/web/artistas.py: {leido: 2026-12-27, huella: "beb726bada", veredicto: se_queda, alternativa: "Medido el 23-dic (N9.623): Preact, idiomorph y Eleventy hacen lo mismo sin diferencia que se note; se queda lo propio. Decía: La página a/ es un HTML escrito a mano que salta a la web; un generador (Astro, Eleventy) haría páginas de verdad con una plantilla", tareas: [N9.623]}
     scraper/web/buscar.py: {leido: 2026-12-27, huella: "abe919b242", veredicto: se_queda, alternativa: "Pagefind y MiniSearch, medidos el 22-dic (docs/web.md): aciertan menos (167 y 270 de 300 frente a 288) y pesan más. Sigue copiando el disco en cada palabra (53 MB)", tareas: [N9.491, N9.563, N9.507]}
     scraper/web/sellos.py: {leido: 2026-12-27, huella: "4b57815521", veredicto: se_queda, alternativa: "Junta las formas de escribir un sello; 35 líneas. MusicBrainz identifica sellos, pero data/discos.json no guarda ese identificador", tareas: [N9.490]}
     scraper/web/listas.py: {leido: 2026-12-27, huella: "2083b0e1bc", veredicto: se_queda, alternativa: "Junta y reparte nuestras listas de fin de año; la recopilación solo da el texto", tareas: [N9.643]}
@@ -192,7 +193,7 @@ bloques:
     .github/workflows/semanal.yml: {leido: 2026-12-26, huella: "da60265543", veredicto: se_queda, alternativa: "GitHub Actions ya es el producto; quitado el 22-dic el paso de Claude. Lo repetido con el ensayo son dos pasos cortos"}
     .github/workflows/universo.yml: {leido: 2026-12-26, huella: "5f30163d3c", veredicto: se_queda, alternativa: "GitHub Actions; una vez al mes", tareas: []}
     .github/workflows/vigilante.yml: {leido: 2026-12-26, huella: "4288cc6673", veredicto: se_queda, alternativa: "GitHub Actions; revisión diaria. Sale en rojo cada vez que hay algo que avisar, a propósito", tareas: []}
-    .github/workflows/volcados.yml: {leido: 2026-12-27, huella: "527461a30d", veredicto: se_queda, alternativa: "GitHub Actions; baja el volcado de MusicBrainz cada domingo", tareas: []}
+    .github/workflows/volcados.yml: {leido: 2026-12-27, huella: "8b6a338736", veredicto: se_queda, alternativa: "GitHub Actions; baja el volcado de MusicBrainz cada domingo", tareas: []}
   "14. Documentos":
     CLAUDE.md: {leido: 2026-12-22, huella: "1a41c9a774", veredicto: se_queda, alternativa: "Reglas de trabajo; corregidas el 22-dic las que se pisaban", tareas: []}
     README.md: {leido: 2026-12-22, huella: "747d1f4381", veredicto: se_queda, alternativa: "portada del repositorio; corregidas dos frases falsas", tareas: [N9.524]}

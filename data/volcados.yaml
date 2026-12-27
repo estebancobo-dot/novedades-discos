@@ -10,7 +10,7 @@ volcados:
     ids: id                                      # dónde está el MBID de la fila (ruta con puntos; «*» recorre una lista)
     conservar: [id, name, sort-name, type, country, area, begin-area, life-span, genres, tags]   # lo que leen artistas_ficha.origen() y MusicBrainz.artista()
     relaciones:                                  # solo estas (el resto no se usa y pesaría varios GB): tipo de relación → se guarda recortada
-      tipos: ["member of band", collaboration, wikidata, discogs, bandcamp]
+      tipos: ["member of band", collaboration, wikidata, discogs, bandcamp, "official homepage", streaming, "free streaming", "social network", youtube, soundcloud]   # las seis últimas, para `artistas.enlaces` (N9.686)
     minimo_filas: 100000                         # menos filas que esto = descarga o filtro malos: no se sustituye el índice anterior
   grupos:
     fichero: release-group.tar.xz                # ~1 GB

@@ -12,7 +12,8 @@ from .artistas_estado import Plazo, agotado
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from . import wikidata_artistas as W
 from .punto_control import registrar_guardado     # N9.301: si paran la fase a mitad (SIGTERM), se guarda lo que hay en memoria
-from .artistas_ficha import _cache_http, _json_lb, _leer_json, caducado, fecha_repartida, principal
+from .artistas_deezer import NADA, Enlaces, identificar, numeros_de_musicbrainz, quitar_homonimos_deezer, quitar_siluetas
+from .artistas_ficha import _cache_http, _json_lb, _leer_json, caducado, fecha_repartida
 
 
 def artista_deezer(canciones: list[dict], artista: str) -> int | None:
@@ -71,23 +72,18 @@ def _fama_lb(cfg: dict, discos: list[dict], nav: Navegador, fama: dict, candado:
     return None
 
 
-def enlazar_deezer(cfg: dict, discos: list[dict], nav: Navegador, fama: dict, candado: threading.Lock) -> list[int]:
-    """Los artistas sin enlace con Deezer (sus discos no están allí: conciertos, reediciones) salían sin foto ni seguidores: 1.883 el 22-dic,
-    Queen y Metallica entre ellos. Su número se pide a Wikidata, en lotes, y se guarda en `fama["dz_mb"]` {mbid: {id?, f}}. Devuelve los números."""
-    hoy, dias, lote = dt.date.today(), int(cfg.get("refrescar_enlace_dias", 180)), int(cfg.get("lote_enlace", 400))
-    con, todos_ = set(), []
-    for d in discos:
-        m = principal(d)
-        if m:
-            todos_.append(m)
-            if fama["dz_disco"].get(str((d.get("deezer") or {}).get("id"))):
-                con.add(m)
-    enlaces = fama.setdefault("dz_mb", {})
-    sin = [m for m in dict.fromkeys(todos_) if m not in con]
-    pedir = [m for m in sin if caducado((enlaces.get(m) or {}).get("f"), dias, m, hoy, 60)]
+def enlazar_deezer(cfg: dict, nav: Navegador, enlaces: Enlaces, candado: threading.Lock) -> None:
+    """A quien se quedaría sin foto se le busca en Wikidata por su número de MusicBrainz, en lotes: su número de Deezer (N9.568: Queen y Metallica entre ellos) y,
+    por si allí tampoco hay foto, el nombre de la que tenga en Wikimedia Commons (P18; libre, y la web la enlaza con su autoría). Queda en `fama["dz_mb"]`
+    {mbid: {id?, img ("" = no tiene), f}}. Hasta el 27-dic no se preguntaba por quien tuviera cualquier otro disco en Deezer, aunque ese no le valiera
+    (Thin Lizzy)."""
+    fama, hoy, dias, lote = enlaces.fama, dt.date.today(), int(cfg.get("refrescar_enlace_dias", 180)), int(cfg.get("lote_enlace", 400))
+    guardado = fama.setdefault("dz_mb", {})
+    sin = enlaces.sin_foto()
+    pedir = [m for m in sin if "img" not in (guardado.get(m) or {}) or caducado(guardado[m].get("f"), dias, m, hoy, 60)]
     for j in range(0, len(pedir), lote):
         try:
-            r = W.deezer_por_mbid(nav, pedir[j:j + lote])
+            r = W.deezer_y_foto_por_mbid(nav, pedir[j:j + lote])
         except (Bloqueado, Prohibido) as e:              # regla del usuario: parar y avisar; Deezer sigue con lo que ya sabe
             print(f"  ⚠ Wikidata bloquea: {e}. Se para y se avisa.")
             break
@@ -99,85 +95,111 @@ def enlazar_deezer(cfg: dict, discos: list[dict], nav: Navegador, fama: dict, ca
             continue
         with candado:
             for m in pedir[j:j + lote]:
-                enlaces[m] = {"f": hoy.isoformat(), **({"id": r[m]} if m in r else {})}
-    ids = [enlaces[m]["id"] for m in sin if (enlaces.get(m) or {}).get("id")]
+                guardado[m] = {"f": hoy.isoformat(), "img": "", **r.get(m, {})}
+    de = [guardado.get(m) or {} for m in sin]
     if sin:
-        print(f"fama: {len(ids)} de {len(sin)} artistas sin disco en Deezer, enlazados por Wikidata")
-    return ids
+        print(f"fama: de {len(sin)} artistas sin foto en Deezer, Wikidata da el número de {sum(1 for e in de if e.get('id'))} y una foto libre de {sum(1 for e in de if e.get('img'))}")
 
 
 def foto_deezer(info: dict) -> str:
     """El identificador de la foto en el servidor de imágenes de Deezer ('' = no tiene): la web la pide directamente (medido el 22-dic: 0,2 s en vez
     de 1 s pasando por api.deezer.com, que contesta con otra dirección). Es un enlace, no una copia: sus condiciones no dejan copiarla."""
     m = re.search(r"/artist/([0-9a-f]{32})/", info.get("picture_big") or "")
-    return m[1] if m else ""
+    return m[1] if m and m[1] != NADA else ""
 
 
-def _fama_dz(cfg: dict, discos: list[dict], nav: Navegador, fama: dict, candado: threading.Lock, p: str, plazo: Plazo | None = None) -> str | None:
-    """Deezer: el número del artista sale de las canciones del disco (ya guardadas) y sus seguidores, de su ficha."""
-    hoy = dt.date.today()
-    refrescar, maximo = int(cfg.get("refrescar_dias", 90)), int(cfg.get("max_consultas_deezer", 4000))
-    consultas, cortado = 0, False
-    enlazados = enlazar_deezer(cfg, discos, nav, fama, candado) if cfg.get("enlazar_wikidata", True) else []
-    for i, d in enumerate([*discos, *({"_dz": a} for a in dict.fromkeys(enlazados))]):
-        if agotado(plazo):
-            cortado = True
-            print("  fama Deezer: se acabó el presupuesto de minutos; el resto sigue en la próxima ejecución")
-            break
-        alb = (d.get("deezer") or {}).get("id")
-        if not alb and not d.get("_dz"):
-            continue
-        k = str(alb)
-        if alb and k not in fama["dz_disco"]:
-            url = f"https://api.deezer.com/album/{alb}/tracks?limit=100"
-            r = _cache_http(nav, url)
-            if r is None and consultas < maximo:
-                try:
-                    pag = nav.get(url, usar_cache=True, acepta="application/json")
-                    consultas += 1
-                    r = json.loads(pag.texto) if pag.estado == 200 else None
-                except (Bloqueado, Prohibido) as e:      # regla del usuario: parar y avisar
-                    print(f"  ⚠ Deezer bloquea: {e}. Se para y se avisa.")
-                    return str(e)
-                except (ConnectionError, ValueError):
-                    r = None
-            aid = artista_deezer((r or {}).get("data") or [], d.get("artista") or "")
-            if aid:
-                with candado:
-                    fama["dz_disco"][k] = aid
-        aid = d.get("_dz") or fama["dz_disco"].get(k)
-        if not aid:
-            continue
-        e = fama["dz"].get(str(aid)) or {}
-        if e.get("fecha") and "foto" in e and (hoy - dt.date.fromisoformat(e["fecha"])).days <= refrescar:
-            continue
-        if consultas >= maximo:
-            cortado = True
-            break
+class _SinCupo(Exception):
+    """Se acabaron los minutos o las peticiones a Deezer de esta carga."""
+
+
+class _Deezer:
+    """Las peticiones a Deezer de una carga, con su cupo y su plazo. Un bloqueo (`Bloqueado`, `Prohibido`) sube: quien llama para y avisa."""
+
+    def __init__(self, cfg: dict, nav: Navegador, fama: dict, candado: threading.Lock, p: str, plazo: Plazo | None):
+        self.nav, self.fama, self.candado, self.p, self.plazo = nav, fama, candado, p, plazo
+        self.refrescar, self.maximo = int(cfg.get("refrescar_dias", 90)), int(cfg.get("max_consultas_deezer", 4000))
+        self.repetida, self.consultas = int(cfg.get("silueta_repetida", 3)), 0
+
+    def pedir(self, url: str) -> dict | None:
+        """La respuesta, o None si no contestó bien (no se apunta nada y se pide otro día)."""
+        if agotado(self.plazo) or self.consultas >= self.maximo:
+            raise _SinCupo("los minutos" if agotado(self.plazo) else "las peticiones")
         try:
-            pag = nav.get(f"https://api.deezer.com/artist/{aid}", usar_cache=True, acepta="application/json")
-            consultas += 1
-            info = json.loads(pag.texto) if pag.estado == 200 else {}
-        except (Bloqueado, Prohibido) as e:
-            print(f"  ⚠ Deezer bloquea: {e}. Se para y se avisa.")
-            return str(e)
+            pag = self.nav.get(url, usar_cache=True, acepta="application/json")
+            self.consultas += 0 if getattr(pag, "desde_cache", False) else 1
+            return json.loads(pag.texto) if pag.estado == 200 else None
         except (ConnectionError, ValueError):
-            continue
+            return None
+
+    def artista_del_disco(self, d: dict) -> int | None:
+        """El número del artista sale de las canciones del disco (casi siempre ya guardadas)."""
+        if not (alb := (d.get("deezer") or {}).get("id")):
+            return None
+        k = str(alb)
+        if k not in self.fama["dz_disco"]:
+            url = f"https://api.deezer.com/album/{alb}/tracks?limit=100"
+            aid = artista_deezer((_cache_http(self.nav, url) or self.pedir(url) or {}).get("data") or [], d.get("artista") or "")
+            if aid:
+                with self.candado:
+                    self.fama["dz_disco"][k] = aid
+        return self.fama["dz_disco"].get(k)
+
+    def ficha(self, aid: int, con_nombre: bool = False) -> None:
+        """Seguidores, foto y cómo se llama en Deezer; no se repite hasta pasados `refrescar_dias`."""
+        e = self.fama["dz"].get(str(aid)) or {}
+        if e.get("fecha") and "foto" in e and ("n" in e or not con_nombre) and (dt.date.today() - dt.date.fromisoformat(e["fecha"])).days <= self.refrescar:
+            return
+        antes = self.consultas
+        info = self.pedir(f"https://api.deezer.com/artist/{aid}") or {}
         if "nb_fan" in info:
-            with candado:
-                fama["dz"][str(aid)] = {"fans": info["nb_fan"], "foto": foto_deezer(info), "fecha": hoy.isoformat()}
-        if consultas % 200 == 0:
-            _guardar_fama(p, fama, candado)
-            print(f"  fama: {i}/{len(discos)} discos · {consultas} consultas a Deezer", flush=True)
-    print(f"fama: {len(fama['dz'])} artistas con seguidores en Deezer · {consultas} consultas")
-    if plazo:
+            with self.candado:
+                self.fama["dz"][str(aid)] = {"fans": info["nb_fan"], "foto": foto_deezer(info), "n": info.get("name") or "", "fecha": dt.date.today().isoformat()}
+        if self.consultas > antes and self.consultas % 200 == 0:
+            _guardar_fama(self.p, self.fama, self.candado)
+            print(f"  fama: {self.consultas} consultas a Deezer", flush=True)
+
+
+def _fama_dz(cfg: dict, discos: list[dict], nav: Navegador, fama: dict, candado: threading.Lock, p: str, plazo: Plazo | None = None,
+             fichas: dict[str, dict] | None = None) -> str | None:
+    """Deezer: el número de cada artista (`artistas_deezer`), sus seguidores y su foto. `fichas`: las de MusicBrainz ya leídas ({mbid: {nombre, discografia}}).
+    Devuelve el motivo si la web bloquea."""
+    fichas, dz, bloqueo, cortado = fichas or {}, _Deezer(cfg, nav, fama, candado, p, plazo), None, False
+    with candado:
+        quitar_siluetas(fama, dz.repetida)
+    try:
+        for d in discos:
+            if aid := dz.artista_del_disco(d):
+                dz.ficha(aid)
+        limpia = {**fama, "dz_disco": dict(fama["dz_disco"])}         # la web no usa los enlaces de los homónimos: aquí tampoco cuentan como «ya tiene foto»
+        for k in ("dz_mb", "dz_titulos"):
+            limpia[k] = fama.setdefault(k, {})
+        quitar_homonimos_deezer(discos, limpia, int(cfg.get("homonimo_fans_min", 20000)))
+        enlaces = Enlaces(discos, limpia, {m: e.get("nombre") for m, e in fichas.items()})
+        for aid in enlaces.por_confirmar():
+            dz.ficha(aid, con_nombre=True)
+        buscar = cfg.get("identificar") or {}
+        pasos = [lambda: None,                                        # lo que ya se sabía y lo que enlaza MusicBrainz
+                 lambda: enlazar_deezer(cfg, nav, enlaces, candado) if cfg.get("enlazar_wikidata", True) else None,
+                 lambda: identificar(buscar, discos, fichas, enlaces, dz.pedir, candado) if buscar.get("activo") else None]
+        for paso in pasos:                                            # cada uno, solo con los que el anterior dejó sin foto
+            paso()
+            for aid in enlaces.de_fuera():
+                dz.ficha(aid)
+    except _SinCupo as e:
+        cortado = True
+        print(f"  fama Deezer: se acabaron {e} de esta carga; el resto sigue en la próxima ejecución")
+    except (Bloqueado, Prohibido) as e:                               # regla del usuario: parar y avisar
+        bloqueo = str(e)
+        print(f"  ⚠ Deezer bloquea: {e}. Se para y se avisa.")
+    print(f"fama: {len(fama['dz'])} artistas con seguidores en Deezer · {dz.consultas} consultas")
+    if plazo and not bloqueo:
         plazo.pendientes = 1 if cortado else 0
-    return None
+    return bloqueo
 
 
 def fama_artistas(config: dict, discos: list[dict], nav: Navegador) -> dict:
     """Oyentes de cada artista en ListenBrainz y seguidores en Deezer → data/fama_artistas.json
-    {lb: {mbid: oyentes}, dz: {id_deezer: {fans, foto, fecha}}, dz_disco: {id_album_deezer: id_artista_deezer}}.
+    {lb: {mbid: oyentes}, dz: {id_deezer: {fans, foto, n: nombre, fecha}}, dz_disco: {id_album_deezer: id_artista_deezer}, dz_enlace, dz_mb y dz_titulos: `artistas_deezer`}.
     T-A10: ListenBrainz y Deezer van a la vez (un hilo por servidor)."""
     cfg = (config.get("artistas") or {}).get("fama") or {}
     p = ruta(config["rutas"].get("fama_artistas", "data/fama_artistas.json"))
@@ -186,9 +208,11 @@ def fama_artistas(config: dict, discos: list[dict], nav: Navegador) -> dict:
     if not cfg.get("activo", True):
         return fama
     candado = threading.Lock()
+    fama["dz_enlace"] = numeros_de_musicbrainz(config, discos)
+    fichas = _leer_json(ruta(config["rutas"].get("cache_artistas", "data/cache/artistas.json")), {})
     with ThreadPoolExecutor(2) as ex:
         f1 = ex.submit(_fama_lb, cfg, discos, nav, fama, candado)
-        f2 = ex.submit(_fama_dz, cfg, discos, nav, fama, candado, p)
+        f2 = ex.submit(_fama_dz, cfg, discos, nav, fama, candado, p, None, fichas)
         f1.result(), f2.result()
     _guardar_fama(p, fama, candado)
     return fama

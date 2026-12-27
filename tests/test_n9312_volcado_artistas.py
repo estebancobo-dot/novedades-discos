@@ -24,7 +24,8 @@ def _artista(mbid, nombre, pais="US", alias=()):
             "relations": [{"type": "member of band", "direction": "backward", "begin": "2000", "end": None, "target-type": "artist", "artist": {"id": "m1", "name": "Miembro"}},
                           {"type": "wikidata", "target-type": "url", "url": {"resource": "https://www.wikidata.org/wiki/Q123"}},
                           {"type": "bandcamp", "target-type": "url", "url": {"resource": "https://a.bandcamp.com/"}},
-                          {"type": "social network", "target-type": "url", "url": {"resource": "https://x.com/a"}}]}
+                          {"type": "social network", "target-type": "url", "url": {"resource": "https://www.instagram.com/a"}},
+                          {"type": "lyrics", "target-type": "url", "url": {"resource": "https://genius.com/a"}}]}
 
 
 def _rg(i, mbid, titulo="Disco", fecha="2024-05-01", tipo="Album"):
@@ -74,7 +75,7 @@ def test_extraer_se_queda_con_los_pedidos_y_recorta(volcados):
     art = {f["id"]: f for _, f in extraer(lineas_volcado(str(volcados[0])), cfg["artistas"], {A1, A2}, lambda r: vistos.append(r["name"]))}
     assert set(art) == {A1, A2} and vistos == ["Los Conocidos", "Otro Grupo", "Sin Pareja", "Ajeno"]
     assert set(art[A1]) == {"id", "name", "sort-name", "type", "country", "area", "begin-area", "life-span", "genres", "tags", "relations"}
-    assert [r["type"] for r in art[A1]["relations"]] == ["member of band", "wikidata", "bandcamp"]      # «social network» fuera
+    assert [r["type"] for r in art[A1]["relations"]] == ["member of band", "wikidata", "bandcamp", "social network"]      # la letra de las canciones, fuera
     grupos = list(extraer(lineas_volcado(str(volcados[1])), cfg["grupos"], {A1, A2}))
     assert [(de, g["id"]) for de, g in grupos] == [([A1], "rg1"), ([A1], "rg2"), ([A2], "rg3")]                    # el sencillo rg5 no
     assert set(grupos[0][1]) == {"id", "title", "first-release-date", "primary-type"}
@@ -154,7 +155,7 @@ def test_la_recogida_toma_el_artista_de_la_copia_sin_preguntar(indice, tmp_path)
     mb = MusicBrainz(Nav(), str(tmp_path / "mb.json"), fichas=indice.ind)
     a = mb.artista(A1)
     assert a == {"nombre": "Los Conocidos", "pais": "US", "generos": ["country rock"], "etiquetas": ["rock"], "volcado": "20261219-001001",
-                 "enlaces": {"wikidata": "https://www.wikidata.org/wiki/Q123", "bandcamp": "https://a.bandcamp.com/"}} and mb.artista(A1) == a
+                 "enlaces": {"wikidata": "https://www.wikidata.org/wiki/Q123", "bandcamp": "https://a.bandcamp.com/", "instagram": "https://www.instagram.com/a"}} and mb.artista(A1) == a
 
 
 def test_los_mas_escuchados_van_antes_que_los_demas(tmp_path, monkeypatch):

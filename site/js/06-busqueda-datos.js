@@ -704,7 +704,8 @@ async function avanzarPerezosa(mas = 1) {          // lo justo para una tanda m�
     const m = mesQueFalta();
     if (m) { await cargarMes(m); continue; }
     const faltan = aniosNecesarios().filter(a => !anioListo(a)).reverse(), hoy = HOY.slice(0, 4);
-    await cargarNecesario([faltan.find(a => a <= hoy) || faltan[0]]);
+    const reciente = faltan.find(a => a <= hoy) || faltan[0];
+    await cargarNecesario(sobraInicio() ? faltan.filter(a => a >= reciente) : [reciente]);      // sin el índice de inicio, con lo anunciado (~10 KB): si no, la lista no se podía pintar hasta tener también los años viejos
   }
 }
 function seguirPerezosa() {

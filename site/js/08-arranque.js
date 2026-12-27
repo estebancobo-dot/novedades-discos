@@ -228,7 +228,7 @@ function eventosAjustes() {
     if (e.target.closest("button[data-dest-barra]")) { pasoFiltro(); estado.destacados = !estado.destacados; mostrar(); return; }
     const b = e.target.closest("button[data-rapido]"); if (!b) return;
     const [, desde, hasta] = rangosRapidos().find(r => r[0] === b.dataset.rapido); pasoFiltro();
-    Object.assign(estado, { desde, hasta });
+    Object.assign(estado, { desde, hasta, destacados: false });      // también si ya era ese: «Todas» es todo
     if (estado.orden === "mejor") estado.orden = "fecha";
     mostrar();
   };
@@ -304,13 +304,13 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
     FAMA_CORTES = datos.fama_cortes || [];
     COMPLETO = !datos.desde_inicio || !datos.anios;            // sin índice de inicio por años: ya está todo
     RESTO_PENDIENTE = !COMPLETO && !!datos.desde_primera;      // N9.102-4.9
-    normalizar(datos.discos);
-    if (RESTO_PENDIENTE && datos.radar_discos) { normalizar(datos.radar_discos); for (const d of datos.radar_discos) if (!POR_ID[d.id]) { POR_ID[d.id] = d; RADAR_EXTRA.push(d); RADAR_PEND.add(d); } }
     for (const [fk, f] of Object.entries(datos.familias))
       for (const g of f.grupos) for (const s of g.subs) {
         const prev = SUB[s.id];
         SUB[s.id] = { ...(prev || s), familias: [...new Set([...(prev?.familias || []), fk])] };
       }
+    normalizar(datos.discos);      // después de SUB: las familias que faltan salen de los subgéneros
+    if (RESTO_PENDIENTE && datos.radar_discos) { normalizar(datos.radar_discos); for (const d of datos.radar_discos) if (!POR_ID[d.id]) { POR_ID[d.id] = d; RADAR_EXTRA.push(d); RADAR_PEND.add(d); } }
     for (const f of Object.values(datos.familias)) for (const g of f.grupos) for (const sb of g.subs)      // N4.18: etiqueta → subgénero (por alias de la taxonomía)
       for (const al of [...(sb.alias || []), claveEtiqueta(sb.nombre || "")]) if (al && !(al in ALIAS_SUB)) ALIAS_SUB[al] = sb.id;
     for (const d of datos.discos) POR_ID[d.id] = d;

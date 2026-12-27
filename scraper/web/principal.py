@@ -7,6 +7,7 @@ import json
 import os
 import sys
 import shutil
+from urllib.parse import quote
 from .. import candidatos_io
 from ..ficheros import escribir
 from ..clasificar import Taxonomia
@@ -63,7 +64,7 @@ def caras_genero(indice: list[dict]) -> dict:
 
 
 def sin_familias(discos: list[dict], familias: dict) -> list[dict]:
-    """Los géneros grandes de un disco se saben por sus subgéneros: solo se escriben si no son justo esos (eran 100 KB de `inicio_resto.json`).
+    """Los géneros grandes de un disco se saben por sus subgéneros: solo se escriben si no son justo esos (eran 100 KB de `inicio_resto.json` y 25 de `inicio.json`).
     La web los vuelve a poner al leerlo (`normalizar`, site/js/06-busqueda-datos.js)."""
     de: dict[str, set] = {}
     for clave, f in familias.items():
@@ -235,7 +236,7 @@ def main():
                          **({"coincide": x["fecha"] == d["fecha"]} if x.get("fecha") and _da_lanzamiento(x) else {})}
                         for x in d.get("fuentes", [])],
             "confianza": confianza_fecha(d)[0], "confianza_n": confianza_fecha(d)[1],
-            "enlaces": enlaces_buenos(d.get("enlaces")),
+            "enlaces": {**enlaces_buenos(d.get("enlaces")), **({"wikipedia": "https://en.wikipedia.org/wiki/" + quote(d["wikipedia"].replace(" ", "_"))} if d.get("wikipedia") else {})},      # N9.686: su artículo
             "etiquetas": etiquetas_visibles(d, tax_obj, mapeo),
         })
     base = comun.ruta("site")
@@ -339,7 +340,7 @@ def main():
               "discos": [x for x in completo["discos"] if x["fecha"] >= desde_primera], "radar_discos": [x for x in radar if x["fecha"] < desde_primera]}
     # N9.500: color medio de cada portada, solo en lo que enseña la primera pantalla (unos 8 KB comprimidos): el hueco no se ve gris mientras llega la foto
     for clave in ("discos", "radar_discos"):
-        inicio[clave] = con_tono(inicio[clave])
+        inicio[clave] = con_tono(sin_familias(inicio[clave], completo["familias"]))
     with escribir(os.path.join(base, "data/inicio.json")) as f:
         f.write(json.dumps(con_esquema(inicio), ensure_ascii=False, separators=(",", ":")))
     # N9.95 (B2): lo mismo sin discos (7 KB comprimidos): con él y el fichero del artista se abre `?artista=` sin bajar `inicio.json` (400 KB)
