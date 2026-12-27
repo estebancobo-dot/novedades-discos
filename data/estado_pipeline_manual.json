@@ -34,10 +34,198 @@
    "fin": "2026-12-27T05:47:23+00:00"
   },
   "recoger": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-27T05:47:23+00:00",
-   "segundos": 0,
-   "estimado_seg": 266
+   "segundos": 1211,
+   "estimado_seg": 266,
+   "fin": "2026-12-27T06:07:37+00:00",
+   "pasadas": 1,
+   "desviacion_pct": 355.3,
+   "unidades": {
+    "hechas": 3646,
+    "total": 3646,
+    "muestras": [
+     [
+      79.2,
+      1
+     ],
+     [
+      176.8,
+      2
+     ],
+     [
+      201.2,
+      3
+     ],
+     [
+      276.0,
+      55
+     ],
+     [
+      285.9,
+      149
+     ],
+     [
+      308.1,
+      157
+     ],
+     [
+      410.3,
+      263
+     ],
+     [
+      440.3,
+      281
+     ],
+     [
+      510.4,
+      448
+     ],
+     [
+      586.7,
+      602
+     ],
+     [
+      612.1,
+      610
+     ],
+     [
+      670.6,
+      821
+     ],
+     [
+      689.5,
+      1000
+     ],
+     [
+      700.5,
+      1005
+     ],
+     [
+      757.6,
+      1067
+     ],
+     [
+      772.1,
+      1236
+     ],
+     [
+      873.4,
+      1404
+     ],
+     [
+      914.2,
+      2295
+     ],
+     [
+      945.1,
+      2431
+     ],
+     [
+      968.5,
+      2489
+     ],
+     [
+      977.0,
+      2534
+     ],
+     [
+      997.3,
+      2580
+     ],
+     [
+      1041.3,
+      2638
+     ],
+     [
+      1061.4,
+      2710
+     ],
+     [
+      1092.7,
+      2716
+     ],
+     [
+      1103.3,
+      2723
+     ],
+     [
+      1190.6,
+      2788
+     ],
+     [
+      1191.1,
+      3646
+     ]
+    ]
+   },
+   "servicios": {
+    "americanahighways.org": {
+     "red": 12,
+     "cache": 1,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 64684,
+     "hallados": 12,
+     "bytes": 14563437
+    },
+    "pauseandplay.com": {
+     "red": 83,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 23549,
+     "hallados": 78,
+     "bytes": 20109396,
+     "no_hallados": 5
+    },
+    "musicbrainz.org": {
+     "red": 471,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 17,
+     "ms": 122063,
+     "5xx": 299,
+     "intentos_503_global": 193,
+     "hallados": 172,
+     "bytes": 18909,
+     "intentos_503_search": 106
+    },
+    "jamesacaster.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 834,
+     "hallados": 2,
+     "bytes": 363282
+    },
+    "arisingempire.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 676,
+     "hallados": 2,
+     "bytes": 277172
+    },
+    "maisumdiscos.bandcamp.com": {
+     "red": 2,
+     "cache": 0,
+     "304": 0,
+     "404_cache": 0,
+     "errores": 0,
+     "ms": 532,
+     "hallados": 2,
+     "bytes": 184893
+    }
+   },
+   "peticiones": 572
   }
  },
  "ejecucion": {
@@ -60,5 +248,72 @@
    "codigo": "ead1c4cca4",
    "fecha": "2026-12-27T05:47:23+00:00"
   }
- ]
+ ],
+ "contadores": {
+  "americanahighways.org": {
+   "red": 12,
+   "cache": 1,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 64684,
+   "hallados": 12,
+   "bytes": 14563437
+  },
+  "pauseandplay.com": {
+   "red": 83,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 23549,
+   "hallados": 78,
+   "bytes": 20109396,
+   "no_hallados": 5
+  },
+  "musicbrainz.org": {
+   "red": 471,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 17,
+   "ms": 122063,
+   "5xx": 299,
+   "intentos_503_global": 193,
+   "hallados": 172,
+   "bytes": 18909,
+   "intentos_503_search": 106
+  },
+  "jamesacaster.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 834,
+   "hallados": 2,
+   "bytes": 363282
+  },
+  "arisingempire.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 676,
+   "hallados": 2,
+   "bytes": 277172
+  },
+  "maisumdiscos.bandcamp.com": {
+   "red": 2,
+   "cache": 0,
+   "304": 0,
+   "404_cache": 0,
+   "errores": 0,
+   "ms": 532,
+   "hallados": 2,
+   "bytes": 184893
+  }
+ },
+ "renovada": "2026-12-27T06:07:37+00:00"
 }
