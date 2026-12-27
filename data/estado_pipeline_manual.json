@@ -2102,6 +2102,12 @@
    "fin": "2026-12-27T12:44:07+00:00",
    "pasadas": 1,
    "desviacion_pct": -37.5
+  },
+  "artistas": {
+   "estado": "en_curso",
+   "inicio": "2026-12-27T12:44:19+00:00",
+   "segundos": 0,
+   "estimado_seg": 2060
   }
  },
  "ejecucion": {
