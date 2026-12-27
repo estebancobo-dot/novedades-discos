@@ -243,7 +243,7 @@ const FOTOS_A_LA_VEZ = 24, MARGEN_LISTA = 3000;      // MARGEN_LISTA: cuánto an
 // a la vez, a los 8 segundos faltaba la mitad (N9.637, mensaje 546: Country, todos los años)
 const RESERVA = { primero: 12, quieto: 90, bajando: 360, lenta: 12 };
 let ABIERTA = false, LISTO_LO_VISTO = false;      // LISTO_LO_VISTO: hasta que se ha preparado lo que se ve (07b-destinos.js), de la lista solo las fotos que vienen justo detrás
-const FOTOS = { espera: "", ritmo: 0, previas: [], listas: new Map(), enCurso: new Set(), porWeb: {}, cola: [], de: "", tanda: 0, tic: 0, movida: false };
+const FOTOS = { espera: "", ritmo: 0, previas: [], grandes: [], pausa: 0, listas: new Map(), enCurso: new Set(), porWeb: {}, cola: [], de: "", tanda: 0, tic: 0, movida: false };
 const alVagar = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 150 }) : f => setTimeout(f, 30);
 const revisarFotos = () => { FOTOS.tic ||= alVagar(() => { FOTOS.tic = 0; pedirFotos(); }); };
 const webDe = src => /^https?:\/\/([^/]+)/.exec(src || "")?.[1] || location.host;
@@ -251,7 +251,7 @@ const hayTurno = src => (FOTOS.porWeb[webDe(src)] || 0) < FOTOS_A_LA_VEZ;
 function enCurso(img) {
   if (img.complete || FOTOS.enCurso.has(img)) return;
   const web = webDe(img.src); FOTOS.porWeb[web] = (FOTOS.porWeb[web] || 0) + 1;
-  const fin = () => { clearTimeout(plazo); if (FOTOS.enCurso.delete(img)) FOTOS.porWeb[web]--; revisarFotos(); }, plazo = setTimeout(fin, 8000);      // una que no contesta no ocupa el sitio para siempre
+  const fin = img.acabar = () => { clearTimeout(plazo); if (FOTOS.enCurso.delete(img)) FOTOS.porWeb[web]--; pedirGrandes(); revisarFotos(); }, plazo = setTimeout(fin, 8000);      // una que no contesta no ocupa el sitio para siempre
   FOTOS.enCurso.add(img); img.addEventListener("load", fin, { once: true }); img.addEventListener("error", fin, { once: true });
 }
 const claveFoto = ({ src, srcset, sizes }) => srcset ? `${srcset}|${sizes}` : src;      // con su medida: la misma portada en el calendario y en su tarjeta son dos ficheros
@@ -259,7 +259,22 @@ function prepararFoto({ src, srcset = "", sizes = "" }) {
   const k = claveFoto({ src, srcset, sizes }); if (!src || FOTOS.listas.has(k)) return;
   const im = new Image(); if (srcset) { im.sizes = sizes; im.srcset = srcset; } im.src = src;
   FOTOS.listas.set(k, im); if (FOTOS.listas.size > 800) FOTOS.listas.delete(FOTOS.listas.keys().next().value);
-  enCurso(im);
+  im.foto = { src, srcset, sizes }; enCurso(im); return im;
+}
+// Las fotos grandes de los discos que se ven, por si se toca uno: de dos en dos. Eran hasta 24 a la vez (190 KB cada una) y, con una conexión normal, la del disco tocado esperaba 1,1 s detrás de las demás (mensaje 699)
+const GRANDES_A_LA_VEZ = 2;
+function pedirGrandes() {
+  let caben = GRANDES_A_LA_VEZ; for (const im of FOTOS.enCurso) if (im.esGrande) caben--;
+  while (caben > 0 && FOTOS.grandes.length && performance.now() >= FOTOS.pausa) { const im = prepararFoto(FOTOS.grandes.shift()); if (im) { im.esGrande = true; caben--; } }
+}
+// Se ha tocado algo: lo que se estaba bajando por si acaso se corta y deja sitio a la foto que se va a ver (`clave`). Lo de la lista se pide de nuevo después
+function dejarPaso(clave) {
+  FOTOS.pausa = performance.now() + 600; setTimeout(() => { pedirGrandes(); revisarFotos(); }, 610);
+  for (const im of [...FOTOS.enCurso]) {
+    const k = im.foto && claveFoto(im.foto); if (!k || k === clave) continue;
+    FOTOS.listas.delete(k); if (im.esGrande) FOTOS.grandes.push(im.foto); else FOTOS.cola.unshift(im.foto);
+    im.removeAttribute("srcset"); im.src = ""; im.acabar();
+  }
 }
 // Las fotos que se verán primero en la pantalla que viene, bajadas antes de cambiar: así no se ve un hueco entre la foto de antes y la nueva (mensaje 597). Como mucho 0,3 s
 function fotosAntes(pares) {
@@ -268,7 +283,7 @@ function fotosAntes(pares) {
 }
 const fotosDe = html => { const x = document.createElement("template"); x.innerHTML = html; return [...x.content.querySelectorAll("img")].map(i => ({ src: i.getAttribute("src"), srcset: i.getAttribute("srcset") || "", sizes: i.sizes })); };
 function pedirFotos() {
-  if (document.hidden || typeof DATOS === "undefined" || !DATOS || !ABIERTA) return;      // mientras la página se abre, solo las fotos que se ven: las demás alargaban la carga (mensaje 668)
+  if (document.hidden || typeof DATOS === "undefined" || !DATOS || !ABIERTA || performance.now() < FOTOS.pausa) return;      // mientras la página se abre, solo las fotos que se ven: las demás alargaban la carga (mensaje 668)
   const ficha = $("#ficha"), caja = ficha?.open ? ficha : $("#contenido"), imgs = caja.getElementsByTagName("img"), lenta = redLenta();
   let a = 0, b = imgs.length;      // la primera que se ve (van en orden de arriba abajo)
   while (a < b) { const m = (a + b) >> 1; if (imgs[m].getBoundingClientRect().bottom > 0) b = m; else a = m + 1; }

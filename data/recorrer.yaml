@@ -26,6 +26,7 @@ ritmos:                           # cuánto mira la persona antes de tocar (ms)
   rapido: 250
   pausado: 1500
 
+espera_foto_ms: 40                # antes de publicar, lo que tarda en contestar el servidor de fotos de la prueba (tests/e2e/fotos_locales.cjs)
 procesador_lento: 2               # veces más lento que la máquina de las pruebas
 
 topes:

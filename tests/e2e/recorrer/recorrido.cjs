@@ -56,6 +56,7 @@ class Recorrido {
     }, { vista: o.vista, estilo: o.estilo });
     await this.contexto.addInitScript(sonda);
     this.pagina = await this.contexto.newPage();
+    this.pagina.on('requestfailed', x => { if (x.resourceType() === 'image' && !/ABORTED/.test(x.failure()?.errorText || '')) this.medidas.sin_dar = (this.medidas.sin_dar || 0) + 1; });
     this.pagina.on('pageerror', x => this.falla('error de la página', x.message.slice(0, 160), 0));
     const c = await this.contexto.newCDPSession(this.pagina), red = config.redes[o.red];
     await c.send('Network.enable');

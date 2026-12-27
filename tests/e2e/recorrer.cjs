@@ -8,6 +8,7 @@ const fs = require('fs'), http = require('http'), path = require('path'), zlib =
 const { recorridos, aTexto, deTexto } = require('./recorrer/opciones.cjs');
 const { Recorrido } = require('./recorrer/recorrido.cjs');
 const { Cobertura } = require('./recorrer/cobertura.cjs');
+const { fotosLocales } = require('./fotos_locales.cjs');
 
 const RAIZ = path.join(__dirname, '../..');
 const TIPOS = {
@@ -45,6 +46,8 @@ function resumen(hechos, opciones) {
     console.log(`\n✗ ${que}: ${l.length} de ${hechos.length} recorridos · el peor, ${peor.valor} (tope ${peor.tope}) ${peor.detalle}\n    --uno "${aTexto(peor.recorrido)}"`);
   }
   console.log(`\nFotos miradas: ${hechos.reduce((n, h) => n + (h.medidas.fotos || 0), 0)}`);
+  const sinDar = hechos.reduce((n, h) => n + (h.medidas.sin_dar || 0), 0);
+  if (sinDar) console.log(`Fotos que su sitio no ha dado (rechazadas o con error): ${sinDar}`);
   const pequenas = [...new Set(hechos.flatMap(h => h.medidas.pequenas || []))];
   if (pequenas.length) console.log(`\nFotos de las que solo tenemos una pequeña (no es un fallo de la web; hay que buscarles otra): ${pequenas.length}\n  ${pequenas.join('\n  ')}`);
   for (const nombre of ['disco', 'artista']) {
@@ -62,7 +65,9 @@ function resumen(hechos, opciones) {
   const mezclas = recorridos(config.opciones, { semilla, cuantosAzar }).slice(opcion('solo_azar') ? -cuantosAzar : 0);
   const todos = opcion('uno') ? [deTexto(opcion('uno'))] : mezclas.filter((_, i) => i % partes === parte - 1);
   console.log(`${todos.length} recorridos (parte ${parte} de ${partes}, semilla ${semilla})`);
-  const navegador = await chromium.launch(), cola = [...todos], hechos = [], cobertura = opcion('cobertura') ? new Cobertura() : null;
+  // antes de publicar, las fotos las da esta máquina: el resultado no depende de que conteste un sitio de fuera. Ya publicada, las de verdad
+  const fotos = /^https?:/.test(donde) ? null : await fotosLocales({ espera: config.espera_foto_ms });
+  const navegador = await chromium.launch(fotos?.navegador), cola = [...todos], hechos = [], cobertura = opcion('cobertura') ? new Cobertura() : null;
   const hacer = recorrido => new Recorrido(navegador, web.base, config, recorrido).correr({ cobertura });
   const trabajar = async () => {
     for (let recorrido; (recorrido = cola.shift());) {
@@ -77,7 +82,7 @@ function resumen(hechos, opciones) {
     }
   };
   await Promise.all(Array.from({ length: +opcion('a_la_vez', 2) }, trabajar));
-  await navegador.close(); web.cerrar();
+  await navegador.close(); web.cerrar(); fotos?.cerrar();
   resumen(hechos, config.opciones);
   if (cobertura) {
     const r = cobertura.resumen();

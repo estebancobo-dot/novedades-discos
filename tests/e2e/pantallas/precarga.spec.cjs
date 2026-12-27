@@ -1,7 +1,7 @@
 // Mensaje 693: en cualquier pantalla, lo que se puede tocar se sabe adónde lleva y está preparado antes de tocarlo; y lo que ya se ha bajado no se vuelve a pedir.
 const { test, expect, preparar, siguio } = require('./web.cjs');
 const lista = page => page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido').childElementCount && document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
-const lista2 = async page => { await lista(page); await siguio(page); await page.waitForFunction(() => (!RESTO_PENDIENTE || INICIO_PENDIENTE) && LISTO_LO_VISTO && !FOTOS.previas.length && !FOTOS.enCurso.size, null, { timeout: 15000 }); };
+const lista2 = async page => { await lista(page); await siguio(page); await page.waitForFunction(() => (!RESTO_PENDIENTE || INICIO_PENDIENTE) && LISTO_LO_VISTO && !FOTOS.previas.length && !FOTOS.grandes.length && !FOTOS.enCurso.size, null, { timeout: 15000 }); };
 const PANTALLAS = { portada: '', género: '?familia=metal', subgénero: '?sub=thrash', sello: '?sello=Nuclear Blast', artista: '?artista=Metallica', 'lo mejor': '?orden=mejor', listas: '?orden=mejor&periodo=listas', próximos: '?orden=calendario',
   esperados: '?orden=calendario&prox=esperados', géneros: '?generos=1', sellos: '?generos=sellos', búsqueda: '?q=opeth' };
 
@@ -23,7 +23,7 @@ test('lo que se ve en una pantalla quieta se abre sin pedir nada: sus datos y su
   test.setTimeout(120000); await page.addInitScript(() => performance.setResourceTimingBufferSize(5000)); await preparar(page); const mal = [];
   for (const [ruta, que] of TOQUES) {
     await page.goto(ruta === 'disco' ? './' : './' + ruta); await lista2(page);
-    if (ruta === 'disco') { await page.evaluate(() => abrirFicha(DATOS.discos.filter(d => d.portada && d.sello && d.fecha <= HOY && idsLista().includes(d.id))[1].id)); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); await siguio(page); await page.waitForFunction(() => (!RESTO_PENDIENTE || INICIO_PENDIENTE) && LISTO_LO_VISTO && !FOTOS.previas.length && !FOTOS.enCurso.size); }
+    if (ruta === 'disco') { await page.evaluate(() => abrirFicha(DATOS.discos.filter(d => d.portada && d.sello && d.fecha <= HOY && idsLista().includes(d.id))[1].id)); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); await siguio(page); await page.waitForFunction(() => (!RESTO_PENDIENTE || INICIO_PENDIENTE) && LISTO_LO_VISTO && !FOTOS.previas.length && !FOTOS.grandes.length && !FOTOS.enCurso.size); }
     const cuantas = await page.evaluate(() => FOTOS.listas.size); if (cuantas > 400) mal.push(`${ruta}: ${cuantas} fotos preparadas sin tocar nada`);      // las que vienen al bajar y ocho por cada sitio adonde se puede ir; antes de preparar nada, Metal ya bajaba 410 (27-dic)
     const pedidos = [], ver = r => { if (/\/data\//.test(r.url())) pedidos.push(r.url().split('/data/')[1]); }; page.on('request', ver);
     const r = await page.evaluate(async que => { const e = [...document.querySelectorAll(que)].find(x => { const r = x.getBoundingClientRect(); return r.width && r.top >= 0 && r.top < innerHeight * 1.5 && r.left < innerWidth; }); if (!e) return { falta: true };
@@ -52,4 +52,16 @@ test('con ahorro de datos no se prepara nada hasta tocarlo', async ({ page }) =>
   await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { get: () => ({ saveData: true, effectiveType: '4g', addEventListener() {} }) }));
   await preparar(page); await page.goto('./'); await lista(page); await page.waitForTimeout(1500); expect(await page.evaluate(() => PREPARADOS.size)).toBe(0);
   await page.locator('#familias button').nth(1).dispatchEvent('pointerdown', { pointerType: 'touch', bubbles: true }); await expect.poll(() => page.evaluate(() => PREPARADOS.size)).toBe(1);
+});
+
+// mensaje 699: con una conexión normal, el disco tocado estaba 1,1 s sin su foto detrás de las que se bajaban por si acaso
+test('lo que se baja por si acaso deja sitio a lo que se toca', async ({ page }) => {
+  await preparar(page); await page.goto('./?orden=mejor&anio=2025'); await lista(page);
+  const r = await page.evaluate(async () => {
+    const lentas = [...Array(6)].map((_, n) => ({ src: `./img/no-llega.png?${n}`, k: `disco prueba-${n}` })), enCamino = () => [...FOTOS.enCurso].filter(i => i.foto?.src.includes('no-llega'));
+    FOTOS.grandes.push(...lentas); pedirGrandes(); const aLaVez = enCamino().length;
+    prepararFoto({ src: './img/no-llega.png?lista' }); dejarPaso(lentas[0].src);
+    return { aLaVez, siguen: enCamino().map(i => i.foto.src), vuelven: FOTOS.cola.some(f => f.src.endsWith('?lista')), sinPedir: FOTOS.grandes.length };
+  });
+  expect(r.aLaVez).toBeLessThanOrEqual(2); expect(r.siguen).toEqual(['./img/no-llega.png?0']); expect(r.vuelven).toBe(true); expect(r.sinPedir).toBe(5);
 });

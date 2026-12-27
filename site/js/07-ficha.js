@@ -289,7 +289,8 @@ function ponerMarcas() {
   if (VISTAS.actual) VISTAS.actual.ver = VISTAS.ver;      // sigue al día: «ver más» y volver no la rehacen
 }
 // el detalle de un disco y su portada grande, antes de abrirlo (la dirección de la grande viene en el detalle: hay que esperarlo)
-const adelantarFicha = async id => { const d = POR_ID[id], x = d ? d._detalle ? d : await cargarDetalle(d) : (await datosDisco(id))?.f, u = urlGrande(x?.portada_grande); if (u) prepararFoto({ src: u }); };
+// `visto`: nadie lo ha tocado aún (07b-destinos.js); espera su turno
+const adelantarFicha = async (id, visto = false) => { const d = POR_ID[id], x = d ? d._detalle ? d : await cargarDetalle(d) : (await datosDisco(id))?.f, u = urlGrande(x?.portada_grande); if (!u) return; const foto = { src: u, k: "disco " + id }; if (visto) { FOTOS.grandes.push(foto); pedirGrandes(); } else prepararFoto(foto); };
 // «←», Esc o tocar fuera: un nivel hacia atrás (la lista, o el disco desde el que se abrió este)
 function cerrarFicha() { const d = $("#ficha"); if (d.open) { if (FICHA_EN_HISTORIAL && location.hash.includes("disco=")) atras(); else d.close(); } }
 // Cada disco abierto es un nivel. Con las flechas de anterior y siguiente se sigue en el mismo
@@ -348,7 +349,7 @@ const enUnInstante = (promesa, hasta) => Promise.race([promesa.then(() => true, 
 function portadaLlegada(d) {
   const [foto] = fotosDe(portadaHTML(d, true)), im = new Image();
   if (!foto) return Promise.resolve();
-  im.src = foto.src;
+  im.fetchPriority = "high"; im.src = foto.src;
   return im.decode().catch(() => {});
 }
 // Los discos por los que pasan las flechas, para guardarlos con el sitio (cien a cada lado: hasta cien pasos se guardan al recargar)
@@ -376,6 +377,7 @@ async function ponerFicha(id, { nivel = false, sitio = null } = {}) {
   const antes = sitio?.lista; if (antes?.includes(id) && !(NAV_FICHA.includes(id) && NAV_FICHA.length >= antes.length)) NAV_FICHA = antes;
   let d = POR_ID[id];
   FICHA_ABIERTA = id;
+  if (!dlg.open) dejarPaso(urlGrande(d?.portada_grande) || "");
   dlg.setAttribute("aria-busy", "true");          // N9.526: hasta que está entera (cabecera y cuerpo); las pruebas esperan a que se quite, igual que un lector de pantalla
   const plazo = performance.now() + ESPERA_DISCO, idas = NAV.idas, sigo = () => FICHA_ABIERTA === id && (dlg.open || NAV.idas === idas);      // no se ha abierto otro ni se ha ido a otro sitio
   const esperar = async promesa => {

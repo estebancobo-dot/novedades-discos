@@ -70,7 +70,7 @@ const PREPARADOS = new Set();      // lo que ya se ha preparado no se vuelve a m
 async function preparar(donde, visto = false) {
   const a = destinoDe(donde); if (!a || !DATOS || !navigator.onLine) return;
   const k = a.disco ? "disco " + a.disco : VISTA + comoSi(a, urlEstado); if (PREPARADOS.has(k) || (visto && !a.disco && !comoSi(a, esLigero))) return;
-  PREPARADOS.add(k); if (a.disco) return adelantarFicha(a.disco);
+  PREPARADOS.add(k); if (a.disco) return adelantarFicha(a.disco, visto);
   for (let i = 0, p; i < 6 && (p = comoSi(a, loQueFalta)); i++) await p;
   await new Promise(alVagar);
   const n = EN_MOVIL.matches ? 6 : 12, l = fotosDe(comoSi(a, () => loPrimero(n)));
@@ -88,7 +88,7 @@ document.addEventListener("pointercancel", () => clearTimeout(esperaToque), { pa
 // Con mala conexión o ahorro de datos, nada: solo al tocar
 const A_LA_VISTA = 24;      // como mucho en cada parada
 let QUIETA = 0, VUELTA = 0;
-const alQuedarQuieta = () => { VUELTA++; for (const f of FOTOS.previas) PREPARADOS.delete(f.k); FOTOS.previas = [];      // se ha movido o ha cambiado de pantalla: lo que no dio tiempo ya no va delante
+const alQuedarQuieta = () => { VUELTA++; for (const f of [...FOTOS.previas, ...FOTOS.grandes]) PREPARADOS.delete(f.k); FOTOS.previas = []; FOTOS.grandes = [];      // se ha movido o ha cambiado de pantalla: lo que no dio tiempo ya no va delante
   LISTO_LO_VISTO = false; clearTimeout(QUIETA); QUIETA = setTimeout(prepararLoVisto, 200); };
 async function prepararLoVisto() {
   if (!DATOS || document.hidden || !conexionRapida() || redLenta()) return;
