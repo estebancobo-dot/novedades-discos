@@ -40,7 +40,7 @@
   "exactitud": 96.4
  },
  "radar_deezer": {
-  "con_fecha": 6736,
+  "con_fecha": 6737,
   "coinciden": 6099,
   "exactitud": 90.5
  },
@@ -70,8 +70,8 @@
   "exactitud": 0.0
  },
  "titulares_revistas": {
-  "con_fecha": 1044,
-  "coinciden": 1043,
+  "con_fecha": 1045,
+  "coinciden": 1044,
   "exactitud": 99.9
  },
  "ucr_lanzamientos": {
@@ -80,7 +80,7 @@
   "exactitud": 81.7
  },
  "wikipedia": {
-  "con_fecha": 3002,
+  "con_fecha": 3003,
   "coinciden": 2880,
   "exactitud": 95.9
  }
