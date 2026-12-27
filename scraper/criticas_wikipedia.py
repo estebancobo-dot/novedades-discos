@@ -48,6 +48,9 @@ def limpiar_wiki(valor) -> str:
     codigo = mw.parse(str(valor or ""))
     for t in list(_referencias(codigo)):
         codigo.remove(t)
+    for t in codigo.filter_templates(recursive=codigo.RECURSE_OTHERS):          # {{ill|Metalitalia|it}}: enlace a la Wikipedia de otro idioma; se borraba y el medio se quedaba en «'»
+        if normalizar(t.name.strip_code()) in ("ill", "interlanguage link", "nowrap") and t.has("1"):
+            codigo.replace(t, (t.get("lt") if t.has("lt", ignore_empty=True) else t.get("1")).value)
     return re.sub(r"\s+", " ", codigo.strip_code().replace("\xa0", " ")).strip()
 
 
@@ -155,7 +158,7 @@ def criticas(texto: str, nombres: list[str], en_texto: dict | None = None) -> tu
     out = []
     for k in sorted((k for k in p if re.fullmatch(r"rev\d+", k)), key=lambda k: int(k[3:])):
         medio, valor = limpiar_wiki(p[k]), p.get(f"{k}score", "")
-        if medio:
+        if re.search(r"\w", medio):
             out.append({"medio": medio, "nota": nota(valor), **cita(valor, con_nombre)})
     return out, {k.upper(): nota(v) for k, v in p.items() if k in ("mc", "adm", "aoty") and nota(v)}
 
@@ -240,10 +243,10 @@ def lotes(titulos: list[str], n: int):
 def motivo_lectura(e: dict | None, d: dict, art: str, hoy: dt.date, refrescar: int, dispersion: int, recientes: int,
                    antiguos: int = 0, antiguos_sin_tabla: int = 0) -> str | None:
     """Por qué hay que (volver a) leer un artículo, o None si no hace falta (N9.103-3.14):
-    - "nuevo": sin caché, o leído por una versión anterior sin críticas o con dos notas pegadas («9.1/108.0/10»).  - "caducado": disco reciente (< `recientes` días) y caché más vieja que `refrescar` (+ dispersión por artículo).
+    - "nuevo": sin caché, o leído por una versión anterior sin críticas o con dos notas pegadas («9.1/108.0/10») o un medio sin nombre.  - "caducado": disco reciente (< `recientes` días) y caché más vieja que `refrescar` (+ dispersión por artículo).
     - "antiguo": disco de `recientes` días o más: antes NO se volvía a leer nunca; ahora, cada `antiguos` días (0 = como antes, nunca), y si la
       última lectura no tenía tabla de críticas, solo cada `antiguos_sin_tabla` días (0 = igual que `antiguos`): sin llamadas inútiles."""
-    if not e or e.get("v") != VERSION_LECTURA and (not e.get("criticas") or any(str(c.get("nota") or "").count("/") > 1 for c in e["criticas"])):
+    if not e or e.get("v") != VERSION_LECTURA and (not e.get("criticas") or any(str(c.get("nota") or "").count("/") > 1 or not re.search(r"\w", c.get("medio") or "") for c in e["criticas"])):
         return "nuevo"
     try:
         edad = (hoy - dt.date.fromisoformat(d["fecha"])).days

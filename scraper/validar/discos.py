@@ -75,6 +75,22 @@ def cobertura_portadas(c):
 
 
 @comprobacion
+def portadas_primera_pantalla(c):
+    """X316: cuántos de los 12 primeros discos de «Esta semana» tienen portada. Lo miraba la prueba de la web (B1), pero depende de los datos: en Navidad salen
+    pocos discos, y con 8 de 12 no dejaba entrar en `main` el código que encuentra las que faltan (27-dic)."""
+    from ..web.fama import interes
+    from ..web.previa import _primeras_de
+    discos = [dict(d, resenas=[0] * int(d.get("n_resenas") or 0)) for d in c.web.get("discos") or [] if d.get("fecha")]
+    niveles = interes({d["id"]: d.get("fama") or 0 for d in discos}) if discos else {}
+    primeros = _primeras_de([dict(d, interes=niveles[d["id"]]) for d in discos], c.hoy.isoformat(), 12)
+    if not primeros:
+        return R("sin_datos")
+    sin = [f"{d['artista']} – {d['titulo']}" for d in primeros if not d.get("portada")]
+    pct, minimo = round(100 * (1 - len(sin) / len(primeros))), int(c.umb.get("portadas_primera_pantalla_pct_min", 75))
+    return R("ok" if pct >= minimo else "fallo", pct, f"{len(primeros) - len(sin)} de los {len(primeros)} primeros (mínimo {minimo} %)", sin)
+
+
+@comprobacion
 def enlace_directo(c):
     """N2.6: qué parte de los discos publicados tiene enlace directo (no solo búsqueda) en Tidal, Spotify y Apple Music."""
     pub = _publicados(c)

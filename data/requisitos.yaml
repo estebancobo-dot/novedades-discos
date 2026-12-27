@@ -2249,6 +2249,12 @@ requisitos:
   capa: web
   comprobaciones:
   - web:X315
+- id: X316
+  texto: Al menos 9 de los 12 primeros discos de «Esta semana» tienen portada
+  origen: data/peticiones.yaml (mensaje 665)
+  capa: datos
+  comprobaciones:
+  - portadas_primera_pantalla
 - id: X314
   texto: La página de un sello cuenta quién es (país, años, web, dueño, texto o logotipo) en al menos 8 de cada 10 de los 300 con más discos, y ningún logotipo apuntado falta
   origen: data/peticiones.yaml (mensaje 547)

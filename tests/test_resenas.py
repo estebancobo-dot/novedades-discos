@@ -31,6 +31,25 @@ def test_lee_y_fusiona_sin_duplicar_medios():
     assert d["resenas"][1]["frase"].startswith("It's just humdrum") and len(d["resenas"]) == 3
 
 
+def test_la_imagen_de_la_resena_es_la_portada_si_la_pagina_lo_dice_o_es_cuadrada():
+    """27-dic: Folking llama «Albion-2.jpg» a la portada, y su página dice en og:image:alt de qué disco es; en otras revistas basta con que sea cuadrada."""
+    from scraper.lectores import portada_de_pagina
+    pag = lambda url, alt, w, h: (f'<meta property="og:image" content="{url}"/><meta property="og:image:width" content="{w}"/><meta property="og:image:height" content="{h}"/>'
+                                  f'<meta property="og:image:alt" content="{alt}"/>')
+    assert portada_de_pagina(pag("https://f.com/Albion-2-300x300.jpg", "It Was In The Month Of May II", 300, 300), "It Was in the Month of May II") == "https://f.com/Albion-2.jpg"
+    assert portada_de_pagina(pag("https://f.com/Rambow-300x248.jpg", "I&#039;m An Artist", 300, 248), "I'm an Artist") == "https://f.com/Rambow.jpg"
+    assert portada_de_pagina(pag("https://f.com/phoenix.jpg", "", 1200, 1200), "The End of the World") == "https://f.com/phoenix.jpg"
+    for url, alt, w, h in (("https://f.com/band.jpg", "Will Graefe", 1200, 633), ("https://f.com/site-logo.png", "", 512, 512), ("https://f.com/mini.jpg", "", 150, 150)):
+        assert portada_de_pagina(pag(url, alt, w, h), "Otro Disco") is None
+
+
+def test_la_nota_que_trajo_el_agregador_se_corrige_y_la_de_la_revista_no():
+    d = {"resenas": [{"fuente": "wikipedia:pitchfork", "nombre": "Pitchfork", "nota": "9.1/108.0/10"}, {"fuente": "tlobf", "nombre": "The Line of Best Fit", "nota": "8/10"},
+                     {"fuente": "wikipedia:", "nombre": "'", "nota": "7+/10"}]}
+    fusionar_resenas(d, [{"medio": "Pitchfork", "nota": "9.1/10 8.0/10"}, {"medio": "The Line of Best Fit", "nota": "3/10"}], "wikipedia")
+    assert [r["nota"] for r in d["resenas"]] == ["9.1/10 8.0/10", "8/10"]                    # y el medio sin nombre se va
+
+
 def test_pagina_que_no_responde_no_rompe_nada():
     cfg = cargar_config()["enriquecimiento"]["resenas_agregadores"][0]
     assert leer_agregador(Nav(estado=404), "u", cfg) is None

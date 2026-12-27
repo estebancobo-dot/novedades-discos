@@ -44,6 +44,7 @@ campos:
   tipo:      {fuentes: [musicbrainz_nombres, revistas, bandcamp], licencia: por comprobar, caducidad: sin caducidad, publicar: si}
   tipo_verificado: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si}
   idioma:    {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si, nota: "solo discos en inglés (regla del usuario)"}
+  titulos_dicen_idioma: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: "no", nota: "los títulos de sus canciones pueden decir el idioma (N9.679)"}
   requiere_subgenero: {fuentes: [propia], licencia: propia, caducidad: sin caducidad, publicar: si}
   # ---- sello, créditos, pistas
   sello:     {fuentes: [revistas, bandcamp, musicbrainz_nombres], licencia: por comprobar, caducidad: sin caducidad, publicar: si}
