@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-27 06:54 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-27T06:54:03+00:00.
+Escrito solo el 2026-12-27 07:01 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-27T07:01:01+00:00.
 
 ## Cuánto está hecho
 
@@ -37,8 +37,8 @@ Escrito solo el 2026-12-27 06:54 UTC (proceso y validación: `python -m scraper.
 
 ## Qué está mal ahora mismo
 
-- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 53 validaciones seguidas en rojo)
-- 🔴 X316: Al menos 9 de los 12 primeros discos de «Esta semana» tienen portada — **sin tarea que lo arregle** (lleva 5 validaciones seguidas en rojo)
+- 🔴 R26: Artista, título, fecha, sello, subgéneros, etiquetas originales, portada, nº de pistas, tipo, fuentes, reseñas (web + nota), enlaces — lo arregla N0.27 (lleva 54 validaciones seguidas en rojo)
+- 🔴 X316: Al menos 9 de los 12 primeros discos de «Esta semana» tienen portada — **sin tarea que lo arregle** (lleva 6 validaciones seguidas en rojo)
 
 ## Fuentes de artistas
 
