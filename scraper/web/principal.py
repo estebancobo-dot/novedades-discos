@@ -76,8 +76,9 @@ def sin_familias(discos: list[dict], familias: dict) -> list[dict]:
     return [{k: v for k, v in d.items() if k != "familias"} if sobran(d) else d for d in discos]
 
 
-def ficheros_por_fecha(base: str, indice: list[dict]) -> tuple[dict, dict]:
-    """data/anio/AAAA.json y data/mes/AAAA-MM.json. N9.115: por meses (unos 60 KB comprimidos), un año por fechas se ve con el último mes, sin bajar los 700 KB del año."""
+def ficheros_por_fecha(base: str, indice: list[dict], familias: dict) -> tuple[dict, dict]:
+    """data/anio/AAAA.json y data/mes/AAAA-MM.json. N9.115: por meses (unos 60 KB comprimidos), un año por fechas se ve con el último mes, sin bajar los 700 KB del año.
+    Sin los géneros grandes que ya dicen los subgéneros: 2025 iba al 88 % de su tope (27-dic)."""
     por_anio, por_mes = {}, {}
     for x in indice:
         por_anio.setdefault(x["fecha"][:4], []).append(x)
@@ -86,7 +87,7 @@ def ficheros_por_fecha(base: str, indice: list[dict]) -> tuple[dict, dict]:
         carpeta = _carpeta_nueva(base, rel)
         for clave, xs in trozos.items():
             with escribir(os.path.join(carpeta, f"{clave}.json")) as f:
-                f.write(json.dumps(con_esquema({"discos": xs}), ensure_ascii=False, separators=(",", ":")))
+                f.write(json.dumps(con_esquema({"discos": sin_familias(xs, familias)}), ensure_ascii=False, separators=(",", ":")))
     return por_anio, por_mes
 
 
@@ -318,7 +319,7 @@ def main():
     with open(os.path.join(base, "data/discos.json"), encoding="utf-8") as f:
         completo = json.load(f)
     # P1: el resto, un archivo por año (data/anio/AAAA.json); la web pide solo los años que necesita lo que se ve
-    por_anio, por_mes = ficheros_por_fecha(base, completo["discos"])
+    por_anio, por_mes = ficheros_por_fecha(base, completo["discos"], completo["familias"])
     # N9.102-4.9: la primera pantalla baja solo lo de las últimas semanas y lo próximo (`inicio.json`, ≤ 150 KB comprimidos); el resto de la
     # ventana de inicio va en `inicio_resto.json`, que la web pide ya con la portada pintada (o antes, si lo que se abre lo necesita)
     hoy_i = dt.date.fromisoformat(actualizado)

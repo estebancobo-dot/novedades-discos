@@ -15,10 +15,14 @@ def test_top_por_anio_y_familia_en_el_orden_del_ranking(tmp_path, monkeypatch):
 
 def test_cada_mes_en_su_fichero_y_el_anio_es_la_suma(tmp_path):
     """N9.115: un año por fechas se baja mes a mes; juntos, los meses tienen los mismos discos que el año."""
-    indice = [{"id": i, "fecha": f} for i, f in (("a", "2025-12-05"), ("b", "2025-12-31"), ("c", "2025-01-01"), ("x", "2026-01-01"))]
-    anios, meses = ficheros_por_fecha(str(tmp_path), indice)
+    subs = {"a": (["punk"], ["rock"]), "b": (["punk"], ["metal", "rock"]), "c": ([], ["rock"]), "x": (["punk"], ["rock"])}
+    indice = [{"id": i, "fecha": f, "subgeneros": subs[i][0], "familias": subs[i][1]} for i, f in (("a", "2025-12-05"), ("b", "2025-12-31"), ("c", "2025-01-01"), ("x", "2026-01-01"))]
+    anios, meses = ficheros_por_fecha(str(tmp_path), indice, {"rock": {"grupos": [{"subs": [{"id": "punk"}]}]}, "metal": {"grupos": []}})
     leer = lambda r: [x["id"] for x in json.loads((tmp_path / "data" / r).read_text(encoding="utf-8"))["discos"]]
     assert leer("mes/2025-12.json") == ["a", "b"] and leer("mes/2025-01.json") == ["c"] and leer("anio/2025.json") == ["a", "b", "c"]
+    for r in ("mes/2025-12.json", "anio/2025.json"):       # el género grande solo se escribe si no es justo el de sus subgéneros (2025 iba al 88 % de su tope)
+        con = {x["id"]: x.get("familias") for x in json.loads((tmp_path / "data" / r).read_text(encoding="utf-8"))["discos"]}
+        assert con["a"] is None and con["b"] == ["metal", "rock"] and con.get("c", ["rock"]) == ["rock"]
     assert sorted(meses) == ["2025-01", "2025-12", "2026-01"] and sorted(anios) == ["2025", "2026"]
 
 
