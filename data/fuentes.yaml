@@ -927,7 +927,7 @@ fuentes:
 - id: dprp
   nombre: DPRP (rock progresivo)
   web: https://www.dprp.net
-  familia: rock
+  familia: hardrock      # el rock progresivo cuelga de ahí en data/taxonomia.yaml; en «rock» estaban mal 205 discos sin subgénero
   rol: resena
   lector: texto
   fecha_es: publicacion
