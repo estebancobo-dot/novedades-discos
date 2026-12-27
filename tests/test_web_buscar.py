@@ -11,7 +11,13 @@ def d(i, artista, titulo, sello=None):
 def test_claves_por_principio_de_palabra_sin_tildes():
     assert norma("Beyoncé") == "beyonce" and norma("RØRY") == "rory" and claves({"artista": "Røry", "titulo": "Æ"}, 3) == {"ror", "ae"}
     assert claves(d("a", "Björk", "U2 Té", "Één"), 3) == {"bjo", "u2", "te", "een"}
-    assert claves(d("a", "R.E.M.", "Молчат"), 3) == {"r", "e", "m"}          # otro alfabeto: sin fichero (la web baja los años)
+    assert claves(d("a", "R.E.M.", "Молчат"), 3) == {"r", "e", "m", "_"}          # N9.703: lo escrito en otro alfabeto, en un solo fichero
+
+def test_lo_escrito_en_otro_alfabeto_va_junto_y_la_web_sabe_cual_es(tmp_path):
+    r = ficheros_buscar(str(tmp_path), [d("a", "Uno", "Dos", "金光兵"), d("b", "ВОЛНА", "Tres"), d("c", "Uno", "Tres")], {"letras": 3, "trozo_max": 1})
+    assert r["otro"] == "_" and "_" not in r["sin"]
+    assert [x["id"] for x in json.loads(next(tmp_path.rglob("_.json")).read_text(encoding="utf-8"))] == ["a", "b"]
+
 
 
 def test_cada_disco_esta_en_el_fichero_de_cada_palabra_y_lo_corriente_va_en_sin(tmp_path):

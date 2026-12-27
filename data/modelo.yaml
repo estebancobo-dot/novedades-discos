@@ -249,7 +249,7 @@ entidades:
     guardado: data/discos_portada_digital.json
     clave: identificador del disco en MusicBrainz
     en: ['data/discos_portada_digital.json#*']
-    esquema: {<<: *mb, que: edición de MusicBrainz, de: [musicbrainz]}
+    esquema: {type: string, pattern: '^[0-9a-f-]{36}( [0-9a-f-]{36})*$', que: 'edición de MusicBrainz; varias si la copia salió pequeña: se queda la foto mayor', de: [musicbrainz]}
   artista:
     que: Persona o grupo con ficha propia.
     guardado: data/artistas.json
@@ -552,7 +552,7 @@ entidades:
 ficheros_web:
   fila:
     que: Un disco en una lista. Es la misma fila en todos los ficheros; lo vacío no se escribe.
-    en: ['site/data/anio/*.json#discos/*', 'site/data/mes/*.json#discos/*', 'site/data/genero/*.json#*', 'site/data/top/*.json#*', 'site/data/buscar/*.json#*',
+    en: ['site/data/anio/*.json#discos/*', 'site/data/mes/*.json#discos/*', 'site/data/semanas/*.json#semanas/*/d/*', 'site/data/genero/*.json#*', 'site/data/top/*.json#*', 'site/data/buscar/*.json#*',
          'site/data/listas/*.json#x/*', 'site/data/artistas/*.json#d/*', 'site/data/d/*.json#r', 'site/data/d/*.json#p/*', 'site/data/d/*.json#m/*',
          'site/data/inicio.json#discos/*', 'site/data/inicio.json#radar_discos/*', 'site/data/inicio_resto.json#discos/*', 'site/data/discos.json#discos/*']
     esquema:

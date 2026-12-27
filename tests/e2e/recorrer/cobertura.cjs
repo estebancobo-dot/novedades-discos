@@ -14,9 +14,12 @@ class Cobertura {
     }
   }
 
+  // Lo de otras máquinas: basta con que una la haya usado
+  unir(funciones) { for (const [clave, usada] of Object.entries(funciones)) this.funciones.set(clave, this.funciones.get(clave) || usada); }
+
   resumen() {
     const todas = [...this.funciones], sinUsar = todas.filter(([, usada]) => !usada).map(([clave]) => clave).sort();
-    return { total: todas.length, usadas: todas.length - sinUsar.length, sinUsar };
+    return { total: todas.length, usadas: todas.length - sinUsar.length, sinUsar, funciones: Object.fromEntries(todas) };
   }
 }
 

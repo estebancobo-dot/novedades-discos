@@ -56,6 +56,20 @@ def test_el_idioma_por_sus_titulos_lo_dice(monkeypatch):
     assert idioma.motivo_idioma(d, {"idioma_canciones": {"x": 1}, "idiomas_permitidos": ["eng"]}) == "" and (d["idioma"], d["idioma_origen"]) == ("eng", "titulos")
 
 
+def test_el_idioma_que_ya_estaba_se_apunta_solo_si_los_titulos_dicen_lo_mismo(monkeypatch):
+    monkeypatch.setattr(idioma, "idioma_de_titulos", lambda *a: "eng")
+    igual, otro, mb = ({"canciones": [{"t": "x"}], "idioma": i, "idioma_origen": o} for i, o in (("eng", None), ("mul", None), ("eng", "musicbrainz")))
+    assert [idioma.motivo_idioma(d, {"idioma_canciones": {"x": 1}, "idiomas_permitidos": ["eng"]}) for d in (igual, otro, mb)] == ["", "", ""]
+    assert [d["idioma_origen"] for d in (igual, otro, mb)] == ["titulos", None, "musicbrainz"]
+
+
+def test_un_disco_sin_ficha_en_musicbrainz_tambien_dice_de_quien_es_cada_dato():
+    d, con = ({"mbid": m, "sello": "S", "idioma": "eng", "pistas": 9, "deezer": {"pistas": 9}} for m in (None, "1"))
+    origenes.deducir(d, {}); origenes.deducir(con, {"sellos": ["A"]})
+    assert [d.get(k + "_origen") for k in ("sello", "idioma", "pistas")] == ["fuente", "titulos", "deezer"]
+    assert [con.get(k + "_origen") for k in ("sello", "idioma", "pistas")] == [None, None, "deezer"]
+
+
 def test_los_que_ya_estaban_se_apuntan_con_la_copia_de_musicbrainz():
     """Lo que coincide con MusicBrainz es de MusicBrainz; lo que coincide con su ficha de Deezer, de Deezer; de lo demás no se dice nada."""
     class Copia:

@@ -147,12 +147,12 @@ function htmlCritica(d) {
 }
 
 function htmlNotaGrande(d) {
-  const notas = d.resenas.map(r => r.n).filter(n => n != null);
-  if (d.nota == null || !notas.length) return d.resenas.length ? `<p class="f-sin-nota">${t("nota.sin_numero", { n: d.resenas.length })}</p>`
+  const conNota = d.resenas ? d.resenas.filter(r => r.n != null).length : d.n_notas, cuantas = d.resenas ? d.resenas.length : d.n_resenas;      // sin su fichero, las cuentas de la lista: son las mismas
+  if (d.nota == null || !conNota) return cuantas ? `<p class="f-sin-nota">${t("nota.sin_numero", { n: cuantas })}</p>`
     : d._detalle && d.fecha <= HOY ? `<p class="f-sin-nota">${t("ficha.sin_resenas")}</p>` : "";      // N9.641: una línea aquí, no una parte vacía más abajo
   return `<div class="f-nota-bloque">
       <span class="nota-grande nota-caja ${claseNota(d.nota)}">${nota1(d.nota)}</span>
-      <div><b class="f-palabra">${palabraNota(d.nota)}</b><span class="f-segun">${t("nota.segun", { n: notas.length })}</span></div>
+      <div><b class="f-palabra">${palabraNota(d.nota)}</b><span class="f-segun">${t("nota.segun", { n: conNota })}</span></div>
     </div>`;
 }
 // el reparto va con las críticas: arriba, junto a la nota, tapaba «Guardar» en la primera pantalla del móvil (N9.569)
@@ -327,30 +327,20 @@ function alCerrarFicha() {
       if (c && (!document.activeElement || document.activeElement === document.body)) c.focus({ preventScroll: true }); };
     enfocar(); for (const ms of [0, 60, 250]) setTimeout(enfocar, ms); }
 }
-// N9.115: al tocar un disco la ficha se abre YA con un esqueleto (barra, portada del listado, título y artista; lo que ya se sabe) y el detalle entra cuando llega
 const ICO_VOLVER = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // Mensaje 506: el foco, a la ficha y no a su primer botón: salía un recuadro en «←»
-function mostrarFicha(dlg) { ABRIENDO = ""; dlg.tabIndex = -1; dlg.showModal(); dlg.focus({ preventScroll: true }); }
-function abrirEsqueleto(dlg, id, d) {
-  const linea = (w, h = 14) => `<div style="height:${h}px;width:${w}%;border-radius:7px;background:var(--linea);margin:14px 0"></div>`;
-  dlg.innerHTML = `<div class="f-barra"><button class="f-cerrar volver" aria-label="${t("nav.atras")}">${ICO_VOLVER}</button><span class="f-barra-titulo">${d ? esc(d.titulo) : ""}</span></div>
-    <div class="f-cab con-ambiente"${tonoDe(d, true)}><div class="f-portada${d?.portada ? "" : " sin"}">${d ? portadaHTML(d, true) : `<div class="vacia" aria-hidden="true"></div>`}</div>
-      <div class="f-id">${d ? `<div class="f-tit"><h1 id="fichaTitulo" class="f-titulo"${LE()}>${esc(d.titulo)}</h1><span class="f-copiar"></span></div><p class="de-artista">${t("ficha.de")} ${esc(d.artista)}</p>` : ""}</div></div>
-    <div class="f-cuerpo" aria-busy="true">${linea(40, 18)}${linea(90)}${linea(75)}${linea(85)}${linea(60)}</div>${menuFicha()}`;
+function mostrarFicha(dlg) { ABRIENDO = ""; dlg.tabIndex = -1; const lista = $("#contenido"); lista.style.containIntrinsicHeight = `${lista.offsetHeight}px`; dlg.showModal(); dlg.focus({ preventScroll: true }); }
+// Mensaje 711: al tocar un disco su ficha sale en el acto, con todo lo que la lista ya sabe de él (portada, título, artista, nota, sello y botones, en su sitio definitivo). Lo que falta es su
+// fichero (2 KB): mientras llega, el cuerpo lleva unas rayas. Nunca se espera a nada antes de abrir: hasta el 27-dic se esperaba hasta 0,25 s y parecía que el toque no había hecho nada
+const rayas = () => [[40, 18], [90], [75], [85], [60]].map(([w, h = 14]) => `<div style="height:${h}px;width:${w}%;border-radius:7px;background:var(--linea);opacity:.25;margin:14px 0"></div>`).join("");
+function abrirSinDatos(dlg, id) {      // un enlace a un disco que aún no se conoce: no se sabe ni el título
+  dlg.innerHTML = `<div class="f-barra"><button class="f-cerrar volver" aria-label="${t("nav.atras")}">${ICO_VOLVER}</button><span class="f-barra-titulo"></span></div>
+    <div class="f-cab con-ambiente"><div class="f-portada sin"><div class="vacia" aria-hidden="true"></div></div><div class="f-id"></div></div><div class="f-cuerpo" aria-busy="true">${rayas()}</div>${menuFicha()}`;
   dlg.dataset.id = id; dlg.dataset.esqueleto = "1";
   $(".f-cerrar", dlg).onclick = () => cerrarFicha();
   dlg.onclose = alCerrarFicha; dlg.onclick = e => { if (e.target === dlg) cerrarFicha(); };
   mostrarFicha(dlg); dlg.scrollTop = 0;
   pasoFicha(id);
-}
-// Un disco sale entero y de una vez (mensaje 696): se espera un instante a sus datos y a que su portada esté lista para pintarse. Si tardan más, sale el esqueleto y después todo junto
-const ESPERA_DISCO = 250;
-const enUnInstante = (promesa, hasta) => Promise.race([promesa.then(() => true, () => true), new Promise(listo => setTimeout(() => listo(false), Math.max(0, hasta - performance.now())))]);
-function portadaLlegada(d) {
-  const [foto] = fotosDe(portadaHTML(d, true)), im = new Image();
-  if (!foto) return Promise.resolve();
-  im.fetchPriority = "high"; im.src = foto.src;
-  return im.decode().catch(() => {});
 }
 // Los discos por los que pasan las flechas, para guardarlos con el sitio (cien a cada lado: hasta cien pasos se guardan al recargar)
 function vecinosFicha() { const i = NAV_FICHA.indexOf(FICHA_ABIERTA); return i < 0 ? undefined : NAV_FICHA.slice(Math.max(0, i - 100), i + 101); }
@@ -379,27 +369,27 @@ async function ponerFicha(id, { nivel = false, sitio = null } = {}) {
   FICHA_ABIERTA = id;
   if (!dlg.open) dejarPaso(urlGrande(d?.portada_grande) || "");
   dlg.setAttribute("aria-busy", "true");          // N9.526: hasta que está entera (cabecera y cuerpo); las pruebas esperan a que se quite, igual que un lector de pantalla
-  const plazo = performance.now() + ESPERA_DISCO, idas = NAV.idas, sigo = () => FICHA_ABIERTA === id && (dlg.open || NAV.idas === idas);      // no se ha abierto otro ni se ha ido a otro sitio
-  const esperar = async promesa => {
-    if (!dlg.open && !await enUnInstante(promesa, plazo) && sigo() && !dlg.open) abrirEsqueleto(dlg, id, d);
-    await promesa; return sigo();
-  };
   if (!d) {          // N9.102-4.5: un enlace a un disco se abre con su fichero (2 KB), sin bajar los años enteros; solo si la publicación no lo tiene se baja lo de siempre
-    const pedido = datosDisco(id); if (!await esperar(pedido)) return;
-    const x = await pedido; if (x?.r) mezclarDiscos([x.r]); else await cargarCompleto();
+    if (!dlg.open) abrirSinDatos(dlg, id);
+    const x = await datosDisco(id); if (x?.r) mezclarDiscos([x.r]); else await cargarCompleto();
     if (FICHA_ABIERTA !== id) return;
     d = POR_ID[id];
     if (!d) { if (dlg.dataset.esqueleto && dlg.open) dlg.close(); toast(t("ficha.no_abre")); return; }      // N9.484: antes no pasaba nada
   }
-  if (!d._detalle && !await esperar(Promise.resolve(cargarDetalle(d)))) return;          // N3.2: la ficha sale con su detalle; el índice del año (0,5 MB) solo completa «Parecidos» y «Más del artista»
-  if (!dlg.open && !dlg.dataset.esqueleto) { await enUnInstante(portadaLlegada(d), plazo); if (!sigo()) return; }
-  if (dlg.dataset.esqueleto && !dlg.open) return;          // se cerró mientras llegaba el detalle
+  const datos = d._detalle ? null : cargarDetalle(d);          // N3.2: la ficha sale con su detalle; el índice del año (0,5 MB) solo completa «Parecidos» y «Más del artista»
+  if (!d._detalle && datos) {
+    pintarFicha(d, dlg, { id, nivel, alto: 0, entera: false });
+    await datos; if (FICHA_ABIERTA !== id || !dlg.open) return;      // se ha abierto otro o se ha cerrado
+  }
+  pintarFicha(d, dlg, { id, nivel, alto, entera: true });
+}
+function pintarFicha(d, dlg, { id, nivel, alto, entera }) {
   const deEsqueleto = dlg.open && dlg.dataset.esqueleto === "1";
-  delete dlg.dataset.esqueleto;
+  if (entera) delete dlg.dataset.esqueleto; else dlg.dataset.esqueleto = "1";
   const subs = d.subgeneros.map(s => `<button class="chip" data-filtro-sub="${esc(s)}" title="${esc(t("ficha.ver_sub", { nombre: nombreSub(s) }))}">${esc(nombreSub(s))}</button>`).join(" ");
   const descs = d.subgeneros.filter(s => tx(SUB[s], "descripcion")).map(s => `<p class="sub-desc"><b>${esc(nombreSub(s))}:</b> ${esc(tx(SUB[s], "descripcion"))}</p>`).join("");
   const htmlDescs = descs && d.subgeneros.length < 2 ? descs : descs && `<details class="sub-descs"><summary>${t("ficha.que_significan")}</summary>${descs}</details>`;
-  const fuentes = d.fuentes.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nombre)}</a>
+  const fuentes = !entera ? "" : d.fuentes.map(f => `<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nombre)}</a>
       <span class="aviso">${f.fecha ? fechaLarga(f.fecha) : ""}${f.coincide === false ? " · " + t("ficha.fecha_distinta") : ""}</span></li>`).join("");
   const q = enc(`${d.artista} ${d.titulo}`);
   const otras = `<a class="busqueda" href="https://www.albumoftheyear.org/search/albums/?q=${q}" target="_blank" rel="noopener">${monoServicio("Album of the Year")}Album of the Year</a>
@@ -445,9 +435,9 @@ async function ponerFicha(id, { nivel = false, sitio = null } = {}) {
     </div>
     <nav class="saltos" aria-label="${esc(t("salto.ir"))}"></nav>`;
   // N9.641 (mensaje 547): las partes del disco, con el mismo aspecto y el mismo orden que las del artista. La que no tiene nada que enseñar no sale
-  const escuchar = enlacesEscucha(d), comprar = enlacesEscucha(d, "comprar"), generos = subs || esc([estiloDe(d), t("ficha.sin_subgenero")].filter(Boolean).join(" · "));
+  const escuchar = entera ? enlacesEscucha(d) : "", comprar = entera ? enlacesEscucha(d, "comprar") : "", generos = subs || esc([estiloDe(d), t("ficha.sin_subgenero")].filter(Boolean).join(" · "));
   const plegables = d.listas?.length > 6;
-  const htmlCuerpo = parte("f-sobre", t(d.dicen?.length ? "ficha.resumen" : "ficha.generos"), `${d.dicen?.length ? `<ul class="dicen">${d.dicen.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+  const htmlCuerpo = () => parte("f-sobre", t(d.dicen?.length ? "ficha.resumen" : "ficha.generos"), `${d.dicen?.length ? `<ul class="dicen">${d.dicen.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       <div class="chips">${subs || `<span class="aviso">${generos}</span>`}</div>${htmlDescs}`)
     + parte("f-critica", t("ficha.critica"), !d._detalle || d.resenas.length ? htmlReparto(d) + htmlCritica(d) : "", "fCritica")
     + parte("f-listas", t("ficha.listas"), d.listas?.length ? `<ul class="f-lista listas-anio">${d.listas.map((l, i) => `<li${i >= 5 && plegables ? " data-plegada-lista hidden" : ""}><button class="enlace-filtro" data-ir-lista="${esc(claveLista(l))}" data-anio="${esc(d.fecha.slice(0, 4))}"${LE()}>${esc(l)}</button></li>`).join("")}</ul>${plegables ? `<button class="mas" id="verListas">${t("ficha.ver_todas_listas", { n: d.listas.length })}</button>` : ""}` : "", "fListas")
@@ -463,7 +453,7 @@ async function ponerFicha(id, { nivel = false, sitio = null } = {}) {
       ${proximo && !d.resenas.length ? "" : `<h3>${t("ficha.ver_nota_en")}</h3><div class="enlaces">${otras}</div>`}
       <p class="a-enlaces">${d.enlaces?.musicbrainz ? `<a class="a-enl" href="${esc(d.enlaces.musicbrainz)}" target="_blank" rel="noopener">${t("ficha.musicbrainz")}</a>` : ""}${/^https:\/\/[a-z-]+\.wikipedia\.org\//.test(d.enlaces?.wikipedia || "") ? `<a class="a-enl" data-enlace="wikipedia" href="${esc(d.enlaces.wikipedia)}" target="_blank" rel="noopener">${t("ficha.wikipedia")}</a>` : ""}<a class="a-enl avisar-error" href="${esc(urlAvisoError(d))}" target="_blank" rel="noopener">${t("ficha.avisar_error")}</a></p>`);
   const yaPintada = deEsqueleto && dlg.dataset.id === d.id ? $(".f-portada", dlg) : null;       // N9.500: la portada del esqueleto se queda tal cual (antes se tiraba y se pintaba otra: parpadeo)
-  dlg.innerHTML = htmlCab + `<div class="f-cuerpo">${htmlCuerpo}</div>${menuFicha()}`;
+  dlg.innerHTML = htmlCab + `<div class="f-cuerpo"${entera ? "" : ' aria-busy="true"'}>${entera ? htmlCuerpo() : rayas()}</div>${menuFicha()}`;
   const vista = yaPintada?.querySelector("img");
   if (vista) {          // (el esqueleto aún no sabía la dirección de la grande: se añade encima y entra con su fundido)
     const nueva = $(".f-portada", dlg), grande = nueva.querySelector("img.grande");
@@ -522,7 +512,7 @@ async function ponerFicha(id, { nivel = false, sitio = null } = {}) {
   const pintarRelacionados = () => { const caja = $("#fRelacionados", dlg); if (!caja || FICHA_ABIERTA !== d.id) return;
     const parteEn = caja.contains(document.activeElement) && document.activeElement.dataset.seccion;
     caja.innerHTML = htmlRelacionados(d); if (parteEn) { const x = $(`[data-seccion=${parteEn}]`, caja); if (x) { x.tabIndex = -1; x.focus({ preventScroll: true }); } } caja.querySelectorAll("[data-abrir]").forEach(b => { b.onclick = () => abrirFicha(b.dataset.abrir, { nivel: true }); }); };
-  rellenarCanciones(d, dlg);
+  if (entera) rellenarCanciones(d, dlg);
   const cajaRel = $("#fRelacionados", dlg);
   if (cajaRel && !d._rel && !COMPLETO && conexionRapida()) new IntersectionObserver((es, ob) => { if (!es.some(e => e.isIntersecting)) return; ob.disconnect(); cargarRecientes().then(pintarRelacionados).catch(() => {}); }, { rootMargin: "400px" }).observe(cajaRel);
   // N4.15: tocar la portada la amplía a pantalla completa (se cierra con la X, tocando o con Esc)
@@ -548,13 +538,13 @@ async function ponerFicha(id, { nivel = false, sitio = null } = {}) {
   dlg.onclick = e => { if (e.target === dlg) cerrarFicha(); };
   if (!dlg.open) mostrarFicha(dlg);
   $(".saltos", dlg)?.marcar?.();      // en qué parte se está: sin abrir, todo mide 0
-  dlg.scrollTop = alto; dlg.querySelectorAll(".f-cuerpo").forEach(x => { x.scrollTop = 0; });   // N8.5: cada disco empieza arriba (antes heredaba el scroll del anterior)
+  if (!deEsqueleto || alto) dlg.scrollTop = alto; dlg.querySelectorAll(".f-cuerpo").forEach(x => { x.scrollTop = 0; });   // N8.5: cada disco empieza arriba (antes heredaba el scroll del anterior)
   if (!nivel) pasoFicha(id);
-  dlg.removeAttribute("aria-busy");
+  if (entera) dlg.removeAttribute("aria-busy");
   // al volver, por donde se iba leyendo; «Parecidos» llega después y hasta entonces puede no haber bastante página
-  if (alto) { const fin = new AbortController(), poner = () => { if (!fin.signal.aborted && dlg.open && FICHA_ABIERTA === id && dlg.scrollTop < alto) dlg.scrollTop = alto; };
-    for (const ev of ["wheel", "touchmove", "keydown"]) dlg.addEventListener(ev, () => fin.abort(), { passive: true, signal: fin.signal });
-    for (const ms of [0, 80, 300, 800]) setTimeout(poner, ms); }
+  if (alto) { const fin = new AbortController(), crece = new ResizeObserver(() => { if (!dlg.open || FICHA_ABIERTA !== id) return fin.abort(); if (dlg.scrollTop < alto) dlg.scrollTop = alto; });
+    fin.signal.addEventListener("abort", () => crece.disconnect()); for (const ev of ["wheel", "touchmove", "keydown", "close"]) dlg.addEventListener(ev, () => fin.abort(), { passive: true, signal: fin.signal });
+    for (const x of dlg.children) crece.observe(x); }
 }
 
 function ampliarPortada(dlg, d) {

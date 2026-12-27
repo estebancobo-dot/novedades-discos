@@ -2,7 +2,8 @@
 
 La clave de una palabra son sus primeras `letras` letras (o la palabra entera si es más corta); cada fichero lleva los discos, en el formato del índice, que
 tienen una palabra así en el artista, el título o el sello. La web pide solo el de la palabra más larga de lo buscado. Las claves muy corrientes («the», «records»)
-van en `sin`: la web solo pide su fichero si no hay otra palabra (N9.563; antes no se escribían y se bajaban los años enteros)."""
+van en `sin`: la web solo pide su fichero si no hay otra palabra (N9.563; antes no se escribían y se bajaban los años enteros).
+Las palabras en otro alfabeto («金光兵», «ВОЛНА») comparten uno, `_` (N9.703: 438 discos)."""
 from __future__ import annotations
 
 import bisect
@@ -18,6 +19,7 @@ from .comun import _carpeta_nueva
 ESPACIOS = (",", ":")
 
 PALABRA = re.compile(r"[^\W_]+")
+OTRO = "_"
 
 
 def norma(texto: str | None) -> str:
@@ -28,11 +30,11 @@ def norma(texto: str | None) -> str:
 
 def claves(disco: dict, letras: int) -> set[str]:
     texto = norma(f'{disco["artista"]} {disco["titulo"]} {disco.get("sello") or ""}')
-    return {p[:letras] for p in PALABRA.findall(texto) if re.fullmatch("[a-z0-9]+", p[:letras])}
+    return {p[:letras] if re.fullmatch("[a-z0-9]+", p[:letras]) else OTRO for p in PALABRA.findall(texto)}
 
 
 def ficheros_buscar(base: str, indice: list[dict], cfg: dict | None = None) -> dict:
-    """Escribe los ficheros y devuelve lo que necesita la web: {"letras": n, "sin": [claves corrientes, solo si no hay otra]}."""
+    """Escribe los ficheros y devuelve lo que necesita la web: {"letras": n, "sin": [claves corrientes, solo si no hay otra], "otro": la de los demás alfabetos}."""
     cfg = cfg or {}
     letras, maximo = int(cfg.get("letras", 3)), int(cfg.get("trozo_max", 1000))
     trozos: dict[str, list[dict]] = {}
@@ -40,11 +42,11 @@ def ficheros_buscar(base: str, indice: list[dict], cfg: dict | None = None) -> d
         for c in claves(d, letras):
             trozos.setdefault(c, []).append(d)
     carpeta = _carpeta_nueva(base, "data/buscar")
-    sin = sorted(c for c, ds in trozos.items() if len(ds) > maximo)
+    sin = sorted(c for c, ds in trozos.items() if len(ds) > maximo and c != OTRO)
     for c, ds in trozos.items():
         with escribir(os.path.join(carpeta, f"{c}.json")) as f:
             f.write(json.dumps(ds, ensure_ascii=False, separators=ESPACIOS))
-    return {"letras": letras, "sin": sin}
+    return {"letras": letras, "sin": sin, **({"otro": OTRO} if OTRO in trozos else {})}
 
 
 def _agrupar(pares) -> dict[str, dict]:

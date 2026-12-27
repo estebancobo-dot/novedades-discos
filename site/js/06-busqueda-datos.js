@@ -472,16 +472,17 @@ function cargarTop(k) {
 }
 // N9.102-4.9: buscar pide data/buscar/<clave>.json (los discos con una palabra que empieza así; scraper/web/buscar.py) en vez de los años enteros (1,5 MB).
 const urlBuscar = k => `data/buscar/${k}.json`;
-function claveBuscar(q, corrientes = true) {      // la de la palabra más larga; las muy corrientes («the», «live»), solo si no hay otra; "" si todo está en otro alfabeto
+function claveBuscar(q, corrientes = true) {      // la de la palabra más larga; las muy corrientes («the», «live»), solo si no hay otra; lo escrito en otro alfabeto, en un solo fichero (N9.703)
   const c = DATOS.buscar; if (!c) return "";
-  let mejor = "", largo = 0, comun = "", largoComun = 0;
+  let mejor = "", largo = 0, comun = "", largoComun = 0, otro = "";
   for (const p of norm(q).split(/\s+/)) {
     const m = p.match(/[\p{L}\p{N}]+/u); if (!m) continue;
     const k = m[0].slice(0, c.letras), entera = m[0].length >= c.letras || m.index + m[0].length < p.length;      // «ma» puede seguir («margo»); «r» en «r.e.m.», no
-    if (!(entera || p === norm(q).trim()) || !/^[a-z0-9]+$/.test(k)) continue;
+    if (!/^[a-z0-9]+$/.test(k)) { otro = c.otro || ""; continue; }
+    if (!(entera || p === norm(q).trim())) continue;
     if (c.sin.includes(k)) { if (m[0].length > largoComun) { comun = k; largoComun = m[0].length; } } else if (m[0].length > largo) { mejor = k; largo = m[0].length; }
   }
-  return mejor || (corrientes ? comun : "");
+  return mejor || otro || (corrientes ? comun : "");
 }
 function cargarBuscar(q) {
   const k = claveBuscar(q);
@@ -562,7 +563,7 @@ function aniosNecesarios() {
   if ((INICIO_PENDIENTE || (RESTO_PENDIENTE && estado.desde < DATOS.desde_primera)) && soloGeneros() && estado.desde) return todos.filter(a => a >= estado.desde.slice(0, 4) && a <= (estado.hasta || "9999").slice(0, 4));      // N9.115: sin el índice de inicio entero, el género sale de sus ficheros
   if (estado.generos || estado.artista || estado.q || estado.sello || estado.milista) return todos;          // buscar: en todos los años
   if (estado.orden === "mejor") return todos.filter(a => a === String(estado.anio));
-  if ((estado.desde && estado.desde >= DATOS.desde_inicio) || (!estado.desde && (estado.orden === "calendario" || (enPortada() && VISTA !== "tabla")))) return [];      // (la portada baja sus semanas al llegar a ellas: traerSemanas)
+  if ((estado.desde && estado.desde >= DATOS.desde_inicio) || (!estado.desde && (estado.orden === "calendario" || (enPortada() && VISTA !== "tabla")))) return [];      // (la portada baja sus semanas al llegar a ellas: pedirSemanas)
   const desde = (estado.desde || "0000").slice(0, 4), hasta = (estado.hasta || "9999").slice(0, 4);
   return todos.filter(a => a >= desde && a <= hasta);
 }
@@ -666,7 +667,6 @@ const coberturaMeses = () => {      // solo meses enteros
 // Con parte de los años por bajar, los discos que ya tienen su sitio definitivo: los publicados desde donde está todo. Los demás, al llegar lo que falta
 const aMedias = () => necesitaCompleto() && listaParcialValida(1);
 const aSalvo = orden => { if (!aMedias()) return orden; const cov = coberturaMeses(); return orden.filter(d => d.fecha >= cov && d.fecha <= HOY); };
-const semanasQueFaltan = ultima => Math.max(1, Math.round((Date.parse(ultima) - Date.parse(`${todosLosAnios()[0]}-01-01`)) / 6048e5));      // de la portada, hasta el primer año
 function listaParcialValida(tandas = estado.tandas) {
   if (COMPLETO || estado.q || estado.sello || estado.milista || estado.artista || estado.generos || estado.orden !== "fecha" || porDias() || (enPortada() && VISTA !== "tabla")) return false;
   if (VISTA === "tabla" && estado.tabla && !(estado.tabla.campo === "fecha" && estado.tabla.dir === "desc")) return false;      // por artista, sello…: hacen falta todos
@@ -715,9 +715,26 @@ function totalPerezoso() {      // el total de la lista si aún está a medias y
   return aniosNecesarios().reduce((s, a) => s + (n[a] || 0), 0);
 }
 const mesQueFalta = (cov = coberturaDesde()) => porMeses() && Object.keys(DATOS.meses).sort().reverse().find(k => k + "-01" < cov && k >= estado.desde.slice(0, 7) && !mesListo(k));      // el mes más reciente que falta por bajar
-// N9.685: la portada sigue hacia atrás, semana a semana, hasta el primer disco: un mes cada vez (unos 70 KB)
-const faltaPortada = () => !COMPLETO && (RESTO_PENDIENTE || (porMeses() ? !!mesQueFalta() : todosLosAnios().some(a => !anioListo(a))));
-const traerSemanas = () => { if (RESTO_PENDIENTE) return cargarResto(true); const m = mesQueFalta(); return m ? cargarMes(m) : cargarAnios(todosLosAnios()); };
+// Lo que falta por bajar para enseñar una semana de la portada (N9.702): data/semanas/AAAA.json lleva, de cada una, los 8-12 discos que se ven y cuántos hay (45 KB un año; scraper/web/semanas.py).
+// Hasta el 27-dic se bajaban sus meses enteros, unos 250 discos por semana, y al bajar deprisa no llegaban a tiempo
+const urlSemanas = a => `data/semanas/${a}.json`, SEM_TOP = new Map(); let SEMANAS_FALLA = false;
+function cargarSemanas(a) {
+  return pedirDatos(urlSemanas(a), { alLlegar: x => { for (const { k, n, d } of x.semanas) {
+    normalizar(d.filter(y => !POR_ID[y.id])); SEM_TOP.set(k, { n, ds: d.map(y => { if (!POR_ID[y.id]) { POR_ID[y.id] = y; RADAR_PEND.add(y); } return POR_ID[y.id]; }) }); } } }).catch(() => { SEMANAS_FALLA = true; });      // sin él, los meses enteros, como antes
+}
+function faltaDeSemana(k) {
+  const a = finSemana(k).slice(0, 4);
+  return SEM_TOP.has(k) ? [] : DATOS.semanas?.[a] && !SEMANAS_FALLA && !tengo(urlSemanas(a)) && k < DATOS.desde_primera ? [() => cargarSemanas(a)] : faltaDeSemanaEntera(k);
+}
+// y para tenerlos todos (al tocar «Ver N discos menos conocidos»): el resto de la ventana de inicio y sus meses (unos 70 KB cada uno); sin ellos, su año
+function faltaDeSemanaEntera(k) {
+  if (COMPLETO || k >= (RESTO_PENDIENTE ? DATOS.desde_primera : DATOS.desde_inicio)) return [];
+  const pide = [], fin = finSemana(k); if (RESTO_PENDIENTE && fin >= DATOS.desde_inicio) pide.push(() => cargarResto(true));
+  if (k >= DATOS.desde_inicio) return pide;
+  for (const m of new Set([k.slice(0, 7), fin.slice(0, 7)])) { if (m + "-01" >= DATOS.desde_inicio) continue; const a = m.slice(0, 4);
+    if (porMeses() ? !mesListo(m) : !!DATOS.anios?.[a] && !anioListo(a)) pide.push(() => porMeses() ? cargarMes(m) : cargarAnios([a])); }
+  return pide;
+}
 function pasoPerezosa(mas = 1) {          // lo siguiente que hace falta para una tanda más (null: nada): primero el resto del inicio y luego un año cada vez, del más reciente al más antiguo
   if (!necesitaCompleto() || listaParcialValida(estado.tandas + mas)) return null;
   if ((INICIO_PENDIENTE || RESTO_PENDIENTE) && !sobraInicio()) return cargarInicio();

@@ -142,7 +142,7 @@ function ponerVista(v) {
   VISTA = v; local.set("vista", v); if (v === "tabla") estado.tandas = 1;
   actualizar();
   if (!esperaba && espera()) {      // la tabla pide más discos de los que hay: la vista cambia ya con ellos y se completa al llegar el resto (antes se quedaba la de antes)
-    pintar(); main.setAttribute("aria-busy", "true");
+    pintar(); main.dataset.amedias = ""; main.setAttribute("aria-busy", "true");
     if (VISTAS.actual) VISTAS.actual.ok = false;
   }
   if (dentro) $(dentro.matches("select") ? `${EN_MOVIL.matches && !$("#familias").hidden ? "#mandos" : "#contenido"} [data-vista-sel]` : `#contenido [data-vista="${v}"]`)?.focus({ preventScroll: true });
@@ -398,7 +398,7 @@ function seccionSiguiendo() {
       <div class="chips">${sellos.map(s => `<button class="chip" data-ir-sello="${esc(s)}">${esc(s)}</button>`).join("")}</div></section>`) + seccionDeSellos();
 }
 function pintar() {
-  $("#contenido").removeAttribute("aria-busy");
+  $("#contenido").removeAttribute("aria-busy"); delete $("#contenido").dataset.amedias;
   const k = claveVista(), f = familiaVista();
   if (restaurarVista(k)) { TURNO_PINTADO++; avisarFallo(); ponerSitio(); if (FOCO_SECCION) focoEncabezado(); return; }
   VISTAS.pendiente = k; VISTAS.familia = f; VISTAS.espera = false; VISTAS.parcial = false; VISTAS.lista = null;
@@ -428,6 +428,12 @@ function ordenDeLista(porMes = new Map()) {      // `porMes`: ahí quedan los di
     porMes.clear(); for (const d of [...ds].sort((a, b) => ((a.fecha > HOY) - (b.fecha > HOY)) || (a.fecha > HOY ? a.fecha.localeCompare(b.fecha) : b.fecha.localeCompare(a.fecha)))) { const m = mesDe(d); if (!porMes.has(m)) porMes.set(m, []); porMes.get(m).push(d); }
     return [...porMes.values()].flatMap(ds => deSello ? ds : ordenFama(ds)); };
 }
+// Una semana de la portada. La que aún no ha llegado, o queda lejos, es su título y un sitio con su alto (pedirSemanas, 02-portadas.js)
+const semanaAntes = k => { const x = comoFecha(k); x.setUTCDate(x.getUTCDate() - 7); return x.toISOString().slice(0, 10); };
+const mesSemana = k => { const m = finSemana(k).slice(0, 7), hoy = HOY.slice(0, 7); return m > hoy ? hoy : m; };
+const tituloDeSemana = k => `<h2><span>${t("inicio.semana_del", { fecha: fechaLarga(k) })}</span><span>${verTodo({ desde: k, hasta: finSemana(k), orden: "fecha" })}</span></h2>`;
+const semanaHTML = (k, top = SEM_TOP.get(k), ds = top?.ds || discosDeSemana(k)) => ds.length ? `<section class="semana" data-semana="${k}" data-mes="${mesSemana(k)}">${tituloDeSemana(k)}${top ? carril(ds.map(d => tarjeta(d))) + menosConocidos(top.n - ds.length, `data-de-semana="${k}"`) : rejillaFama(ds, MIN_VISIBLES, false, " carril")}</section>` : "";
+const sitioSemana = k => { const llego = !faltaDeSemana(k).length; return `<section class="semana ${llego ? "hueco" : "semana-falta"}" data-semana="${k}" data-mes="${mesSemana(k)}"${llego ? ` data-hueco="${huecoDeSemana(k)}"` : ""} data-titulo="${esc(t("inicio.semana_del", { fecha: fechaLarga(k) }))}"></section>`; };      // un solo elemento: son más de cien
 function pintarVista() {
   TURNO_PINTADO++;
   PRIORITARIAS = 4; ALTAS = 0; ESCRITOS = 0; FILA = null; olvidarHuecos();
@@ -527,15 +533,8 @@ function pintarVista() {
   } else {
     const prox = DATOS.discos.filter(d => esFuturo(d) && pasa(d, "", true)).sort((a, b) => a.fecha.localeCompare(b.fecha));
     const publ = lista.filter(d => d.fecha <= HOY);
-    let semanas, claves;
-    const agrupar = ds => { semanas = new Map();
-      for (const d of ds) { const k = lunes(d.fecha); if (!semanas.has(k)) semanas.set(k, []); semanas.get(k).push(d); }
-      const tope = faltaPortada() ? coberturaDesde() : ""; claves = [...semanas.keys()].filter(k => k >= tope).sort().reverse(); };      // una semana sale cuando están todos sus discos (tras abrir un género hay años con solo los suyos)
-    agrupar(publ);
-    // primero lo que ya ha salido con portada; los que no tienen, al final
-    // con portada primero y, entre ellos, las de tamaño de tarjeta (Deezer, Cover Art Archive, Bandcamp) antes que las
-    // grandes de las revistas: la primera imagen llega antes (U10). Debe coincidir con scraper/web.py (_orden_semana).
-    const ordenSemana = ordenFama;
+    discosDeSemana(""); const claves = [...SEMANAS.de.keys()].sort().slice(-1);      // la última semana con discos y, detrás, todas las anteriores hasta el primer año
+    if (claves.length) for (let k = semanaAntes(claves[0]), fin = lunes(`${todosLosAnios()[0]}-01-01`); k >= fin; k = semanaAntes(k)) claves.push(k);
     // 0. D4: novedades de los artistas que sigues, arriba (los dos últimos meses)
     if (Object.keys(SIGUIENDO).length || Object.keys(SELLOS_SEGUIDOS).length) {
       const desdeSeg = restarMeses(HOY, 2);
@@ -545,7 +544,7 @@ function pintarVista() {
     }
     // 1. Esta semana (la última semana con discos publicados)
     if (claves.length) {
-      const k0 = claves[0], ds = ordenSemana(semanas.get(k0));
+      const k0 = claves[0], ds = discosDeSemana(k0);
       html += `<section class="semana" data-seccion="semana" data-mes="${k0.slice(0, 7)}"><h2 class="barra-lista"><span>${tituloSemana(k0)}<small class="b-cuantos">${t("inicio.semana_del", { fecha: fechaCorta(k0) })}<span class="nb"> · ${t("discos.n", { n: ds.length })}</span></small></span><button class="abre-leyenda" aria-haspopup="dialog" aria-label="${esc(t("leyenda.abrir"))}" title="${esc(t("leyenda.abrir"))}"><i class="ico-i" aria-hidden="true">i</i></button>${verTodo({ desde: k0, hasta: finSemana(k0), orden: "fecha" })}${botonesVista()}</h2>
         <p class="sub-semana">${t("inicio.semana_del", { fecha: fechaLarga(k0) })} · ${t("discos.n", { n: ds.length })}</p>
         ${rejillaFama(ds, MIN_ESTA_SEMANA, true)}</section>`;
@@ -588,25 +587,14 @@ function pintarVista() {
       <ol class="lista-compacta">${prox.slice(0, nProx).map(d => filaCompacta(d)).join("")}</ol>
       ${prox.length > nProx ? `<button class="mas" id="masProx">${t("inicio.ver_proximos", { n: prox.length })}</button>` : ""}</section>`;
     // 5. Recientes: las semanas anteriores
-    const anteriores = claves.slice(1, 1 + estado.tandas * SEMANAS_POR_TANDA);
-    const semanaHTML = k => {
-        const ds = ordenSemana(semanas.get(k));
-        const mes = ds.reduce((m, d) => d.fecha.slice(0, 7) > m ? d.fecha.slice(0, 7) : m, "");
-        return `<section class="semana" data-mes="${mes}"><h2><span>${t("inicio.semana_del", { fecha: fechaLarga(k) })}</span><span>${verTodo({ desde: k, hasta: finSemana(k), orden: "fecha" })}</span></h2>
-          ${rejillaFama(ds, MIN_VISIBLES, false, " carril")}</section>`;
-    };
-    const semanasHTML = ks => ks.map(semanaHTML).join("");
-    if (anteriores.length) html += `<div data-seccion="recientes">${semanasHTML(anteriores)}</div>`;
-    crecer(SEMANAS_POR_TANDA, claves.slice(1), ds => { agrupar(ds.filter(d => d.fecha <= HOY)); return claves.slice(1); }, semanasHTML, ks => { const caja = main.querySelector('[data-seccion="recientes"]'); if (caja) anadirHTML(caja, semanasHTML(ks)); });
-    const visibles = [claves[0], ...anteriores];
-    if (claves.length > visibles.length || faltaPortada()) html += `<button class="mas" id="mas" data-resto data-semanas="${semanasQueFaltan(visibles.at(-1))}">${t("inicio.semanas_anteriores")}</button>`;
+    if (claves.length > 1) html += `<div data-seccion="recientes">${claves.slice(1).map((k, i) => i < 2 && !faltaDeSemana(k).length ? semanaHTML(k) : sitioSemana(k)).join("")}</div>`;
     const resto = html.slice(corte), turno = TURNO_PINTADO;
     // U10: las tarjetas que ya venían escritas en la página se transforman en las de verdad sin quitarlas: la primera
     // portada que se ve no depende de descargar los datos y no se vuelve a pintar
     const previa = main.querySelector("section.previa");
     const tpl = document.createElement("template"); tpl.innerHTML = html.slice(0, corte);
     const nueva = tpl.content.querySelector('[data-seccion="semana"]');
-    if (AMPLIANDO || NAV.sitio?.y || VISTAS.actual?.k === VISTAS.pendiente) { main.innerHTML = html; pintarMeses(); conectarMas(); return; }      // N9.494: una semana más se añade al final, sin rehacer la página
+    if (NAV.sitio?.y || VISTAS.actual?.k === VISTAS.pendiente) { main.innerHTML = html; pintarMeses(); conectarMas(); return; }
     if (previa && nueva?.parentNode === tpl.content) {
       const nodos = [...tpl.content.childNodes], i = nodos.indexOf(nueva);
       for (const c of [...main.childNodes]) if (c !== previa) c.remove();

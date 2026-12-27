@@ -31,22 +31,27 @@ function rejillaFama(ds, minimo = MIN_VISIBLES, conHeroe = false, clase = "") {
   const { vis, resto } = repartirFama(ds, minimo);
   if (clase && vis.length > MAX_CARRIL) resto.unshift(...vis.splice(MAX_CARRIL));      // N9.633: una fila que se desliza no lleva 150 portadas; las demás, debajo o en «Ver todo»
   const lista = conHeroe ? `<div class="rejilla protagonista">${heroe(vis[0])}</div>${carril(vis.slice(1).map(d => tarjeta(d)), undefined, Math.max(EN_FILA, document.querySelectorAll(".previa .carril > .tarjeta").length))}` : clase ? carril(vis.map(d => tarjeta(d))) : `<div class="rejilla">${vis.map(d => tarjeta(d)).join("")}</div>`;
-  return lista + (resto.length
-    ? `<button class="mas menos-conocidos" aria-expanded="false">${t("inicio.menos_conocidos", { n: resto.length })}</button>
-       <div class="rejilla" hidden data-plegados="${esc(resto.map(d => d.id).join(" "))}"></div>` : "");
+  return lista + menosConocidos(resto.length, `data-plegados="${esc(resto.map(d => d.id).join(" "))}"`);
+}
+const menosConocidos = (n, cuales) => n ? `<button class="mas menos-conocidos" aria-expanded="false">${t("inicio.menos_conocidos", { n })}</button>
+       <div class="rejilla" hidden ${cuales}></div>` : "";
+// Los plegados se escriben al desplegarlos (N9.635): eran unas cien tarjetas por semana que nadie veía. Los de una semana antigua de la portada, además, se piden entonces
+async function desplegarMenos(boton) {
+  const r = boton.nextElementSibling, k = r.dataset.deSemana;
+  if (k && !r.children.length) {
+    if (boton.getAttribute("aria-busy") === "true") return;
+    const pide = faltaDeSemanaEntera(k); if (pide.length) { boton.setAttribute("aria-busy", "true"); await Promise.all(pide.map(f => f())); boton.removeAttribute("aria-busy"); }
+    const vistos = new Set(SEM_TOP.get(k).ds), l = discosDeSemana(k).filter(d => !vistos.has(d)); if (!l.length) return;      // sin conexión: el aviso ya lo dice y se puede volver a tocar
+    r.innerHTML = l.map(d => tarjeta(d)).join("");
+  }
+  if (r.dataset.plegados) { r.innerHTML = r.dataset.plegados.split(" ").map(i => tarjeta(POR_ID[i])).join(""); r.removeAttribute("data-plegados"); }
+  r.hidden = !r.hidden; boton.setAttribute("aria-expanded", String(!r.hidden));
 }
 
-// Las semanas anteriores se bajan antes de llegar a ellas, cuando se acaban las fotos que preparar (pedirFotos): si no, bajando deprisa sus portadas llegaban tarde. `toca`: ya se ha llegado y se escriben al venir
-function traerAntes(mas) {
-  const v = VISTAS.actual;
-  mas.traer ||= traerSemanas().then(() => { mas.traer = null; if (!mas.isConnected || v !== VISTAS.actual) return; if (mas.toca) { mas.toca = false; mas.onclick(); } else { FOTOS.espera = v.k; revisarFotos(); } });
-}
 function conectarMas() {
   const mas = $("#mas");
   mas?.classList.remove("espera");
-  if (mas) mas.onclick = () => { const v = VISTAS.actual;
-    if (!mas.hasAttribute("data-resto") || !faltaPortada() || v?.lista?.hay?.(estado.tandas + 1)) pintarMas();
-    else { mas.toca = true; traerAntes(mas); } };      // portada: las semanas anteriores (N9.102-4.9, N9.685)
+  if (mas) mas.onclick = pintarMas;
   reservar(); rellenar(); alVagar(medirTrozos);
   // carga continua: al acercarse el botón "Ver más", se pinta la tanda siguiente (el botón sigue para teclado)
   observadorMas?.disconnect();
@@ -210,7 +215,7 @@ function ordenRanking(lista) {
   const cuentan = lista.filter(d => d.fecha <= HOY && (d.n_resenas || d.listas?.length));        // un lunes, o el día 1, lo nuevo aún no tiene reseñas: se abre el último mes o semana que sí
   const meses = [...new Set(cuentan.map(d => d.fecha.slice(0, 7)))].sort();
   if (estado.periodo === "mes" && !meses.includes(estado.mesRanking))
-    estado.mesRanking = meses.includes(HOY.slice(0, 7)) ? HOY.slice(0, 7) : meses[meses.length - 1] || "";
+    estado.mesRanking = meses.includes(HOY.slice(0, 7)) ? HOY.slice(0, 7) : meses.at(-1) || (estado.mesRanking.startsWith(estado.anio) ? estado.mesRanking : `${estado.anio}-01`);      // con un filtro que deja el año sin discos se dice que no hay; vacío, la página daba error
   const semana = lunes(cuentan.map(d => d.fecha).sort().pop() || HOY);
   let ds = lista, titulo = t("mejores.titulo", { anio: String(estado.anio) });
   if (estado.periodo === "mes") {
@@ -226,7 +231,7 @@ function ordenRanking(lista) {
   if (estado.unoPorArtista) {          // F6 (como RYM): solo el mejor disco de cada artista
     const vistos = new Set(); orden = orden.filter(d => { const k = norm(d.artista); if (vistos.has(k)) return false; vistos.add(k); return true; });
   }
-  return { orden: orden.slice(0, max[estado.periodo] || 50), titulo, meses };
+  return { orden: orden.slice(0, max[estado.periodo] || 50), titulo, meses: meses.length ? meses : [estado.mesRanking] };
 }
 function pintarRanking(lista, main) {
   let { orden, titulo, meses } = ordenRanking(lista);

@@ -191,4 +191,4 @@ class Recorrido {
   }
 }
 
-module.exports = { Recorrido, PANTALLAS };
+module.exports = { Recorrido, PANTALLAS, LISTA_LISTA, leerDatos };

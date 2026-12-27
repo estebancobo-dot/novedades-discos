@@ -174,7 +174,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     + Object.values(JSON.parse(fs.readFileSync(path.join(RAIZ, 'i18n/es.json'), 'utf8'))).join(' ')).match(/\p{Extended_Pictographic}/gu) || [];
   comprobar(emojisCodigo.length === 0, `sin emojis en ninguna pantalla de la web (${emojisCodigo.join(' ') || 'ninguno'})`, 'I4');
   const w1 = await p.evaluate(() => {
-    const secciones = [...document.querySelectorAll('#contenido section')];
+    const secciones = [...document.querySelectorAll('#contenido section:not(.hueco, .semana-falta)')], guardadas = [...document.querySelectorAll('#contenido section:is(.hueco, .semana-falta)')];      // las semanas de más abajo guardan su sitio con su título (N9.702)
     const tarjetas = [...document.querySelectorAll('.tarjeta')];
     const seguir = [...document.querySelectorAll('[data-seccion="a-seguir"] li')];
     // paleta: colores con saturación en la interfaz (sin portadas ni cuadros de nota) → tonos distintos
@@ -191,7 +191,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     const fs = sel => parseFloat(getComputedStyle(document.querySelector(sel) || document.body).fontSize);
     return {
       verTodo: secciones.length > 0 && secciones.every(s => s.querySelector('h2 .ver-todo[href]')), nSecciones: secciones.length,
-      unH2: secciones.every(s => s.querySelectorAll(':scope > h2').length === 1),
+      unH2: secciones.every(s => s.querySelectorAll(':scope > h2').length === 1) && guardadas.every(s => /\d{4}$/.test(s.dataset.titulo)),
       separadas: secciones.every(s => parseFloat(getComputedStyle(s).marginTop) + parseFloat(getComputedStyle(s).marginBottom) >= 20),
       jerarquia: fs('.carril .t-titulo') > fs('.carril .t-artista') && fs('.carril .t-artista') >= fs('.carril .t-meta') && fs('#irInicio') > fs('.carril .t-titulo') && fs('.protagonista .t-titulo') > fs('#irInicio'),
       tonos: [...tonos],
@@ -275,12 +275,12 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   // U6: carga ligera: la portada no pinta cientos de tarjetas de golpe, el índice no pesa de más y al bajar se carga más
   const ligera = await p.evaluate(() => ({ elementos: document.querySelectorAll('*').length,
     desglose: [...document.querySelectorAll('main > *, main section, #previa, body > *')].map(e => (e.dataset?.seccion || e.id || e.className || e.tagName) + ':' + e.querySelectorAll('*').length).filter(x => !/:[0-9]$/.test(x)).slice(0, 25).join(' '),
-    semanas: document.querySelectorAll('[data-seccion="recientes"] .semana').length }));
+    semanas: document.querySelectorAll('[data-seccion="recientes"] .semana:not(.hueco, .semana-falta)').length }));
   const pesoIndice = fs.statSync(path.join(RAIZ, 'data/discos.json')).size;
   const _idx = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/discos.json'), 'utf8'));
   const nDiscos = Math.max(1, (Array.isArray(_idx) ? _idx : (_idx.discos || [])).length);   // el límite es por disco: el catálogo crece
   await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(700);
-  const semanasTras = await p.evaluate(() => document.querySelectorAll('[data-seccion="recientes"] .semana').length);
+  const semanasTras = await p.evaluate(() => document.querySelectorAll('[data-seccion="recientes"] .semana:not(.hueco, .semana-falta)').length);
   await p.evaluate(() => window.scrollTo(0, 0));
   comprobar(ligera.elementos < 4000 && pesoIndice / nDiscos < 420 && semanasTras > ligera.semanas,
     `carga ligera: ${ligera.elementos} elementos al abrir, índice de ${(pesoIndice / 1e6).toFixed(2)} MB (${Math.round(pesoIndice / nDiscos)} B por disco, máx. 420), al bajar ${ligera.semanas} → ${semanasTras} semanas${ligera.elementos >= 4000 ? ' · ' + ligera.desglose : ''}`, 'U6');
@@ -752,7 +752,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
     o.sort((a, b) => +b.textContent.match(/\((\d[\d.,]*)\)/)?.[1].replace(/\D/g, '') - +a.textContent.match(/\((\d[\d.,]*)\)/)?.[1].replace(/\D/g, ''));
     return o[0]?.value || ''; });
   if (paisElegido) {
-    await linea(p, '#fPais'); await p.selectOption('#fPais', paisElegido); await p.click('#cerrarFiltros'); await p.waitForTimeout(400);
+    await linea(p, '#fPais'); await p.selectOption('#fPais', paisElegido); await p.click('#cerrarFiltros'); await p.waitForFunction(() => document.querySelector('#activos [data-quitar="pais"]') && document.querySelector('#contenido').getAttribute('aria-busy') !== 'true', null, { timeout: 8000 }).catch(() => {}); await p.waitForTimeout(400);
     const e4 = await p.evaluate(async pa => { const x = await (await fetch('data/discos.json')).json(), por = {};
       for (const d of x.discos) por[d.id] = d.pais;
       const ids = [...document.querySelectorAll('#contenido .tarjeta')].map(t => t.dataset.id);

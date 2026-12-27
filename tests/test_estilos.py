@@ -102,3 +102,16 @@ def test_el_protagonista_de_la_previa_es_el_primero_de_cada_dia(tmp_path):
     assert re.findall(r'data-id="(\w+)"', grande) == ["d0"] and "con-ambiente" in grande and "/56x56-" in grande and "800w" in grande and portadas.TAMANOS_HEROE in grande
     assert re.findall(r'data-id="(\w+)"', fila) == ["d1", "d2", "d3"] and "con-ambiente" not in fila and html.count('fetchpriority="high"') == 1
     assert portadas.TAMANOS_HEROE in open(comun.ruta("site/js/03-listado.js"), encoding="utf-8").read()
+
+
+def test_ninguna_regla_repasa_toda_la_lista():
+    """Mensaje 710: en «X + Y» o «X ~ Y», si X es una etiqueta suelta o «*» (o Y es «*»), Chromium vuelve a mirar todos los discos escritos cada vez que se añade uno: bajando deprisa no llegaba a dibujar."""
+    css = re.sub(r"/\*.*?\*/", "", open("site/styles.css", encoding="utf-8").read(), flags=re.S)
+    con_nombre, malas = re.compile(r"[.#\[]"), []
+    for selectores in re.findall(r"([^{};@]+)\{", css):
+        plano = re.sub(r":(?:not|has|nth-[\w-]+)\([^()]*(?:\([^()]*\)[^()]*)*\)", "", selectores)
+        for sel in re.split(r",(?![^(]*\))", plano):
+            for x, y in re.findall(r"([^\s>+~]+)\s*[+~]\s*([^\s>+~]+)", re.sub(r"\([^()]*\)", lambda m: m.group(0).replace(" ", ""), sel)):
+                if not con_nombre.search(x) or (y.startswith("*") and not x.startswith("#")):
+                    malas.append(sel.strip())
+    assert not malas, malas

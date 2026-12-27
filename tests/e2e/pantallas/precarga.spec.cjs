@@ -8,7 +8,7 @@ const PANTALLAS = { portada: '', género: '?familia=metal', subgénero: '?sub=th
 for (const [nombre, ruta] of Object.entries(PANTALLAS)) test(`${nombre}: todo lo que lleva a otro sitio está en la tabla de destinos`, async ({ page }) => {
   await preparar(page); await page.goto('./' + ruta); await lista(page); await siguio(page);
   // lo que se toca y no cambia de pantalla: guardar, compartir, plegar, saltar dentro de la página, elegir la vista o el orden…
-  const fuera = ['data-vista', 'data-salto', 'data-col', 'data-olvidar', 'data-vacio-salida', 'data-disco-tipo', 'data-discografia', 'data-disco-limpiar', 'data-reintentar', 'data-compartir', 'data-seguir', 'data-dest-barra', 'data-clase', 'data-estado', 'data-faltan', 'data-resto', 'data-ir'];
+  const fuera = ['data-vista', 'data-salto', 'data-col', 'data-olvidar', 'data-vacio-salida', 'data-disco-tipo', 'data-discografia', 'data-disco-limpiar', 'data-reintentar', 'data-compartir', 'data-seguir', 'data-dest-barra', 'data-clase', 'data-estado', 'data-faltan', 'data-ir'];
   const mirar = () => page.evaluate(fuera => { const mal = new Set(), clases = new Set(); for (const b of document.querySelectorAll('#contenido button, #ficha button, #familias button, #secciones button, #rapidos button')) {
     const s = [...b.attributes].map(a => a.name).filter(a => a.startsWith('data-') && a !== 'data-inicial' && a !== 'data-n' && a !== 'data-portada'); if (!s.length || b.disabled || s.some(x => fuera.some(f => f === 'data-ir' ? x === f : x.startsWith(f)))) continue;
     if (destinoDe(b)) clases.add(s[0]); else if (!b.closest('.linea-tiempo')) mal.add(s.join(' ') + ' ' + b.className); } return { mal: [...mal], clases: clases.size }; }, fuera);
@@ -23,7 +23,7 @@ test('lo que se ve en una pantalla quieta se abre sin pedir nada: sus datos y su
   test.setTimeout(120000); await page.addInitScript(() => performance.setResourceTimingBufferSize(5000)); await preparar(page); const mal = [];
   for (const [ruta, que] of TOQUES) {
     await page.goto(ruta === 'disco' ? './' : './' + ruta); await lista2(page);
-    if (ruta === 'disco') { await page.evaluate(() => abrirFicha(DATOS.discos.filter(d => d.portada && d.sello && d.fecha <= HOY && idsLista().includes(d.id))[1].id)); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); await siguio(page); await page.waitForFunction(() => (!RESTO_PENDIENTE || INICIO_PENDIENTE) && LISTO_LO_VISTO && !FOTOS.previas.length && !FOTOS.grandes.length && !FOTOS.enCurso.size); }
+    if (ruta === 'disco') { await page.evaluate(() => abrirFicha(DATOS.discos.filter(d => d.portada && d.sello && claveBuscar(d.sello) && d.fecha <= HOY && idsLista().includes(d.id))[1].id)); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); await siguio(page); await page.waitForFunction(() => (!RESTO_PENDIENTE || INICIO_PENDIENTE) && LISTO_LO_VISTO && !FOTOS.previas.length && !FOTOS.grandes.length && !FOTOS.enCurso.size); }
     const cuantas = await page.evaluate(() => FOTOS.listas.size); if (cuantas > 400) mal.push(`${ruta}: ${cuantas} fotos preparadas sin tocar nada`);      // las que vienen al bajar y ocho por cada sitio adonde se puede ir; antes de preparar nada, Metal ya bajaba 410 (27-dic)
     const pedidos = [], ver = r => { if (/\/data\//.test(r.url())) pedidos.push(r.url().split('/data/')[1]); }; page.on('request', ver);
     const r = await page.evaluate(async que => { const e = [...document.querySelectorAll(que)].find(x => { const r = x.getBoundingClientRect(); return r.width && r.top >= 0 && r.top < innerHeight * 1.5 && r.left < innerWidth; }); if (!e) return { falta: true };
@@ -39,6 +39,13 @@ test('lo que se ve en una pantalla quieta se abre sin pedir nada: sus datos y su
   expect(mal).toEqual([]);
 });
 
+test('un sello escrito en otro alfabeto sale de su fichero, sin bajar los años enteros', async ({ page }) => {
+  await preparar(page); const pedidos = []; page.on('request', r => { const m = /\/data\/((?:anio|mes|buscar)\/.*)/.exec(r.url()); if (m) pedidos.push(m[1]); });
+  await page.goto('./?generos=sellos'); await siguio(page); const sello = await page.evaluate(async () => { await cargarNombres(); return NOMBRES.s.map(x => x.nombre).find(n => !/[a-z0-9]/i.test(n)); }); test.skip(!sello, 'ningún sello en otro alfabeto');
+  pedidos.length = 0; await page.goto('./?sello=' + encodeURIComponent(sello)); await expect(page.locator('#contenido .tarjeta[data-id]').first()).toBeVisible(); await expect(page.locator('#contenido')).not.toHaveAttribute('aria-busy', 'true');
+  expect(pedidos.filter(x => !x.startsWith('buscar/')), sello).toEqual([]); expect(pedidos).toContain('buscar/_.json');
+  expect(await page.evaluate(() => losQuePasan().length)).toBe(await page.evaluate(async s => (await (await fetch('data/discos.json')).json()).discos.filter(d => d.sello && claveSello(d.sello) === claveSello(s)).length, sello));
+});
 test('lo que ya se ha bajado no se vuelve a pedir, por muchas vueltas que se den', async ({ page }) => {
   test.setTimeout(90000); await preparar(page); const n = {}; await page.goto('./'); await lista(page);      // el iPhone cuenta dos veces lo que index.html adelanta: se cuenta desde aquí, con lo ya bajado puesto a uno
   for (const u of await page.evaluate(() => performance.getEntriesByType('resource').map(x => x.name))) { const m = /\/data\/(.+)$/.exec(u); if (m) n[m[1]] = 1; }

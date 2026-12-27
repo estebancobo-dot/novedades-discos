@@ -35,6 +35,8 @@ def idioma_de_titulos(titulos: list[str], cfg: dict) -> str | None:
 def motivo_idioma(d: dict, reglas: dict) -> str:
     """Apunta el idioma en el disco si no lo tenía y devuelve el motivo para apartarlo si no es uno de los permitidos ('' si se queda)."""
     cfg = reglas.get("idioma_canciones")
+    if cfg and d.get("idioma") and not d.get("idioma_origen") and idioma_de_titulos([c.get("t") for c in d.get("canciones") or []], cfg) == d["idioma"]:      # se leyó así antes de apuntarlo
+        d["idioma_origen"] = "titulos"
     if not cfg or d.get("idioma") or (d.get("canciones_origen") == "musicbrainz" and not d.get("titulos_dicen_idioma")):      # 26-dic: sacarían 41 discos que ya estaban, algunos instrumentales
         return ""
     idioma = idioma_de_titulos([c.get("t") for c in d.get("canciones") or []], cfg)

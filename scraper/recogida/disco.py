@@ -124,6 +124,7 @@ def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str], conocid
             d["canciones"] = []
             n["listas de Deezer quitadas"] += 1
         x = copia.de(d["mbid"]) if d.get("mbid") else None
+        origenes.deducir(d, x or {})
         if not x:
             continue
         for campo, valor, nombre in (("sello", next(iter(x["sellos"]), None), "sellos"), ("pistas", x["pistas"], "números de canciones"), ("creditos", x["creditos"], "créditos")):
@@ -132,9 +133,6 @@ def completar_con_la_copia(discos: list[dict], copia, idiomas: set[str], conocid
                 n[nombre] += 1
             if campo in origenes.CON_ORIGEN and valor and d[campo] == valor:      # también el que ya estaba y no decía de quién era
                 d[campo + "_origen"] = "musicbrainz"
-        dz = d.get("deezer") or {}
-        if d.get("pistas") and not d.get("pistas_origen") and d["pistas"] == dz.get("pistas"):
-            d["pistas_origen"] = "deezer"
         if x["portada"] and not imagenes.es_de(d.get("portada"), "cover_art_archive"):      # mensaje 686: la suya va primero aunque ya hubiera otra
             d["portada"] = x["portada"]
             d.pop("portada_origen", None)

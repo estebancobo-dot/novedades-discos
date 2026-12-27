@@ -8,7 +8,7 @@
 const $ = (s, el = document) => el.querySelector(s);
 // Lo que se pinta de una vez (Lighthouse: menos elementos = el móvil responde antes). El resto, con "ver más".
 // U6: en la portada, una semana anterior de entrada; las siguientes se pintan solas al acercarse al final
-const SEMANAS_POR_TANDA = 1, DISCOS_POR_TANDA = 30, FILAS_POR_TANDA = 100;
+const DISCOS_POR_TANDA = 30, FILAS_POR_TANDA = 100;
 const discosPorTanda = () => VISTA === "tabla" && estado.orden !== "mejor" ? FILAS_POR_TANDA : DISCOS_POR_TANDA;      // mensaje 672: la tabla pinta de 100 en 100 y la cuenta de lo que faltaba iba de 30 en 30: se paraba en «Ver más» y ponía los que aún no han salido en medio
 let observadorMas = null;
 let ALTAS = 0;            // N9.470 (D1): de las portadas eager de la pantalla solo las 2 primeras llevan fetchpriority="high" (la del LCP y su vecina); el resto, eager sin prioridad
@@ -143,7 +143,7 @@ function sitioActual() {
   const s = { y: Math.round(scrollY), tandas: estado.tandas }; if (!s.y) return s;
   for (let y = 70; y < innerHeight - 80; y += 45) for (const x of [.25, .6]) {
     const c = document.elementFromPoint(innerWidth * x, y)?.closest("#contenido [data-id]");
-    if (c) { const de = c.closest(".trozo")?.dataset.de; return { ...s, ...(de ? { tandas: Math.ceil((+de + 60) / discosPorTanda()) } : {}), id: c.dataset.id, top: Math.round(c.getBoundingClientRect().top) }; }
+    if (c) { const de = c.closest(".trozo")?.dataset.de, sem = c.closest("[data-semana]"); return { ...s, ...(sem ? { semana: sem.dataset.semana, topSemana: Math.round(sem.getBoundingClientRect().top) } : {}), ...(de ? { tandas: Math.ceil((+de + 60) / discosPorTanda()) } : {}), id: c.dataset.id, top: Math.round(c.getBoundingClientRect().top) }; }
   }
   return s;
 }
@@ -160,8 +160,9 @@ function ponerSitio() {
   if (Math.abs(scrollY - s.y) > 1) scrollTo(0, s.y);
   if (s.id) escribirDisco(s.id);
   const cs = s.id ? [...document.querySelectorAll(`#contenido [data-id="${CSS.escape(s.id)}"]`)].map(c => c.getBoundingClientRect().top - s.top) : [];
-  const dif = cs.sort((a, b) => Math.abs(a) - Math.abs(b))[0] || 0; if (Math.abs(dif) > 1) scrollBy(0, dif);
-  if (cs.length || VISTAS.actual?.ok) NAV.sitio = null; rellenar();
+  const sem = !cs.length && s.semana && $(`#contenido [data-semana="${s.semana}"]`);      // su semana aún no ha llegado: se coloca por ella y otra vez al llegar
+  const dif = sem ? sem.getBoundingClientRect().top - s.topSemana : cs.sort((a, b) => Math.abs(a) - Math.abs(b))[0] || 0; if (Math.abs(dif) > 1) scrollBy(0, dif);
+  if (cs.length || (VISTAS.actual?.ok && !sem?.matches(".semana-falta"))) NAV.sitio = null; rellenar();
 }
 for (const ev of ["wheel", "touchmove", "keydown"]) addEventListener(ev, () => { if (DATOS) NAV.sitio = null; }, { passive: true, capture: true });
 // La única puerta para cambiar de pantalla: arriba del todo si es nueva, en su sitio si se vuelve
@@ -210,12 +211,9 @@ const IR = {
   fechas: (desde, hasta) => ({ desde, hasta, tandas: 1, orden: estado.orden === "mejor" ? "fecha" : estado.orden }),      // en «Lo mejor» manda el año, no las fechas
   rapido: r => { const [, desde, hasta] = rangosRapidos().find(x => x[0] === r); return { ...IR.fechas(desde, hasta), destacados: false }; },      // también si ya era ese: «Todas» es todo
 };
-// Mientras llegan sus datos y su foto se queda la pantalla de antes (artistaListo, 05-artista.js): la página sale entera y no con un hueco. Si entre tanto se va a otro sitio, no se abre
-let TOQUE_ARTISTA = 0;      // si se tocan dos seguidos, vale el último
-async function irArtista(nombre) {
-  const dlg = $("#ficha"), toque = ++TOQUE_ARTISTA, donde = () => [toque === TOQUE_ARTISTA, NAV.idas, dlg.open, dlg.open || ABRIENDO].join(), antes = donde();
-  await artistaListo(nombre);
-  if (donde() !== antes) return;
+// La página sale en el acto, con lo que se sepa: sus datos y su foto se piden a la vez y entran al llegar (mensaje 711: hasta el 27-dic se esperaba a que llegaran, hasta 0,45 s sin que pasara nada)
+function irArtista(nombre) {
+  const dlg = $("#ficha"); pedirArtista(nombre);
   nuevoPaso();
   if (dlg.open) { FICHA_EN_HISTORIAL = false; dlg.close(); }      // el disco conserva su paso: «atrás» vuelve a él (N9.605)
   Object.assign(estado, IR.artista(nombre));

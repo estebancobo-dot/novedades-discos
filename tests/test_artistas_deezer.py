@@ -50,6 +50,18 @@ def test_un_disco_con_otra_firma_solo_vale_si_deezer_dice_que_es_el():
     assert e.de("oz", "Ozzy Osbourne") is None and e.de("oz", "Ozzy Osbourne & Black Sabbath") is None      # la foto del invitado, nunca
 
 
+def test_de_dos_paginas_del_mismo_artista_manda_la_que_mas_siguen():
+    """27-dic: Deezer repite páginas de artista. Contado: en 329 de 7.656 el disco lleva a una y MusicBrainz enlaza otra."""
+    d = [_disco("Danheim", mb=["da"], dz=10)]
+    fama = {"dz_disco": {"10": 1}, "dz_enlace": {"da": {"id": 2}}, "dz": {"1": _dz(1, "Danheim", 128)}}
+    e = Enlaces(d, fama, {"da": "Danheim"})
+    assert e.por_confirmar() == [2] and e.de("da", "Danheim") == 1                  # aún no se sabe cuántos la siguen
+    fama["dz"]["2"] = _dz(2, "Danheim", 38330)
+    assert e.de("da", "Danheim") == 2 and e.por_confirmar() == []
+    fama["dz"]["2"] = _dz(2, "Danheim", 3)
+    assert e.de("da", "Danheim") == 1
+
+
 def test_una_colaboracion_lleva_la_del_primero_que_firma():
     d = [_disco("Neil Young", mb=["ny"], dz=10), _disco("Neil Young & Promise of the Real", mb=["ny", "pr"])]
     e = Enlaces(d, {"dz_disco": {"10": 1}, "dz": {"1": _dz(1)}}, {"ny": "Neil Young"})

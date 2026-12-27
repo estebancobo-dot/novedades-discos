@@ -1,5 +1,5 @@
 // N9.635 (mensaje 542): cambiar de pantalla y volver, revisado línea a línea el 23-dic. Cada prueba es un fallo que tenía la web publicada.
-const { test, expect, fotosDeFuera, preparar, siguio } = require('./web.cjs');
+const { test, expect, fotosDeFuera, preparar, siguio } = require('./web.cjs'), { fotosLocales } = require('../fotos_locales.cjs');
 const lista = page => page.waitForFunction(() => typeof DATOS !== 'undefined' && DATOS && !document.querySelector('.previa') && document.querySelector('#contenido [data-id]') && document.querySelector('#contenido').getAttribute('aria-busy') !== 'true');
 const quieto = page => page.waitForLoadState('networkidle');
 // el primer disco que asoma y a qué altura
@@ -57,6 +57,46 @@ test('el título de la pestaña dice qué pantalla es, también al entrar por un
   expect(await page.title()).toContain(quien.trim());
 });
 
+// Mensaje 711: hasta el 27-dic se esperaba a los datos y a la foto antes de abrir (0,25 s el disco y 0,45 s el artista) y el toque parecía no hacer nada
+test('al tocar un disco y su artista, su ficha está en el dibujo siguiente aunque la red no conteste', async ({ page: deSerie, baseURL, browserName, playwright }, info) => {
+  // Cortar la red desde Playwright apaga la memoria del navegador, y con Chrome 161 la foto que ya se veía en la lista se volvía a pedir. En Chrome las fotos las da esta máquina (fotos_locales.cjs) y los datos
+  // se paran dentro de la página: así la memoria funciona como en un móvil de verdad
+  const deVerdad = browserName === 'chromium', fotos = deVerdad && await fotosLocales({ espera: 40 }), suyo = deVerdad && await playwright.chromium.launch({ ...info.project.use.launchOptions, ...fotos.navegador });
+  const { viewport, isMobile, hasTouch, userAgent, deviceScaleFactor, locale, colorScheme } = info.project.use, page = deVerdad ? await suyo.newPage({ baseURL, viewport, isMobile, hasTouch, userAgent, deviceScaleFactor, locale, colorScheme }) : deSerie;
+  try {
+  if (deVerdad) await page.addInitScript(() => { const pide = window.fetch; let abre; const cerrada = new Promise(r => { abre = r; }); window.CORTAR = () => { window.CORTADA = true; }; window.SOLTAR = () => { window.CORTADA = false; abre(); };
+    window.fetch = async (...a) => { if (window.CORTADA && /\/data\//.test(String(a[0]?.url || a[0]))) await cerrada; return pide(...a); }; });
+  else await fotosDeFuera(page, baseURL);
+  await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true, addEventListener() {} } }));      // con ahorro de datos no se prepara nada antes de tocar
+  await preparar(page); await page.goto('./?familia=country'); await lista(page); await quieto(page);
+  const sin = () => page.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta[data-portada] img')].filter(i => { const r = i.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && !(i.complete && i.naturalWidth); }).map(i => i.currentSrc || i.src));
+  await expect.poll(sin, 'las fotos de la lista, antes de cortar la red').toEqual([]);
+  let soltar = () => page.evaluate(() => SOLTAR()); if (deVerdad) await page.evaluate(() => CORTAR()); else { const espera = new Promise(r => { soltar = r; }); await page.route(/\/data\/|deezer|\/portadas-/, async r => { await espera; await r.continue().catch(() => {}); }); }
+  const tocar = (donde, que) => page.evaluate(async ([s, q]) => { const e = [...document.querySelectorAll(s)].find(x => { const r = x.getBoundingClientRect(); return r.width && r.top > 90 && r.bottom < innerHeight; }) || document.querySelector(s), t0 = performance.now(); e.click();
+    const enseguida = !!document.querySelector(q)?.getClientRects().length; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const f = document.querySelector('#ficha'), foto = f.open && [...f.querySelectorAll('.f-portada img')].some(i => i.complete && i.naturalWidth); return { enseguida, foto, fotos: [...f.querySelectorAll('.f-portada img')].map(i => [i.className, i.src, i.complete, i.naturalWidth]), titulo: document.querySelector(q)?.textContent.trim(), artista: f.open && document.querySelector('#fichaArtista')?.textContent.trim() }; }, [donde, que]);
+  const d = await tocar('#contenido .tarjeta[data-portada]', '#ficha[open] .f-titulo'); expect(d.enseguida, JSON.stringify(d)).toBe(true); expect(d.foto, `la portada de la lista ya está en la ficha: ${JSON.stringify(d.fotos)}`).toBe(true); expect(d.titulo && d.artista).toBeTruthy();
+  const antes = await page.evaluate(() => { const h = document.querySelector('.f-titulo').getBoundingClientRect(); window.TITULO = [h.top, h.left]; return TITULO; });
+  const a = await tocar('#fichaArtista', '#contenido .a-nombre'); expect(a.enseguida, JSON.stringify(a)).toBe(true); expect(a.titulo).toBe(d.artista);
+  await volver(page); await expect(page.locator('#ficha')).toBeVisible(); await soltar();
+  await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); await expect(page.locator('#ficha .f-cuerpo .parte').first()).toBeAttached();
+  const despues = await page.evaluate(() => { const h = document.querySelector('.f-titulo').getBoundingClientRect(); return [h.top, h.left]; }); expect(Math.abs(despues[0] - antes[0]), 'el título no se mueve al llegar los datos').toBeLessThanOrEqual(1);
+  } finally { await suyo?.close?.(); fotos?.cerrar?.(); }
+});
+
+// 27-dic: a los 1,2 s el dibujo de carga se ponía encima de los discos que ya se veían, y no se podían tocar hasta que llegaba el resto
+test('al pasar a la tabla con los datos lentos, los discos que ya salen se pueden tocar', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true, addEventListener() {} } }));      // con ahorro de datos no llega nada por adelantado
+  await preparar(page); await page.goto('./?familia=metal'); await lista(page); await quieto(page);
+  let soltar; const espera = new Promise(r => { soltar = r; }); await page.route(/\/data\/(?!d\/).*\.json/, async r => { await espera; await r.continue().catch(() => {}); });
+  await page.evaluate(() => ponerVista('tabla'));
+  await page.waitForTimeout(1800);
+  const r = await page.evaluate(() => { const e = document.querySelector('#contenido .abre-ficha'), q = e?.getBoundingClientRect(), a = q && document.elementFromPoint(q.x + 20, q.y + q.height / 2);
+    return { esperando: document.querySelector('#contenido').getAttribute('aria-busy') === 'true', tabla: !!document.querySelector('#contenido table'), tapa: a && (e.contains(a) || a.contains(e)) ? '' : a?.outerHTML.slice(0, 120) || 'nada' }; });
+  soltar();
+  expect(r).toEqual({ esperando: true, tabla: true, tapa: '' });
+});
+
 test('la tabla se ordena por cualquier columna sin parar la web', async ({ page }) => {
   await preparar(page, { vista: 'tabla' }); await page.goto('./?desde='); await lista(page);
   const ms = await page.evaluate(async () => { await cargarCompleto(); const r = {}; for (const [c, clave] of COLUMNAS) { const t0 = performance.now(); porClave([...DATOS.discos], clave, (x, y) => x < y ? -1 : x > y ? 1 : 0); r[c] = Math.round(performance.now() - t0); } return r; });
@@ -75,7 +115,7 @@ test('sin conexión: tras una sola visita, y después de haber abierto un filtro
 });
 test('al salir de la portada no se vuelve a pedir ninguna foto', async ({ page }) => {
   let pedidas = [], ultima = Date.now(); page.on('request', r => { if (r.resourceType() === 'image') { pedidas.push(r.url()); ultima = Date.now(); } });
-  await preparar(page); await page.goto('./'); await lista(page); await quieto(page); await expect.poll(() => Date.now() - ultima, { timeout: 30000 }).toBeGreaterThan(1500);      // las de la página, ya bajadas: en una máquina lenta aún llegaban
+  await preparar(page); await page.goto('./'); await lista(page); await quieto(page); await page.waitForFunction(() => !RESTO_PENDIENTE); await expect.poll(() => Date.now() - ultima, { timeout: 30000 }).toBeGreaterThan(1500);      // las de la página, ya bajadas: en una máquina lenta aún llegaban
   expect(pedidas.length).toBeGreaterThan(5); pedidas = [];
   // las fotos de mentira de la prueba se quedan en memoria y copiarlas no pide nada: se mira también que la copia no se haga en este documento, que es lo que las pedía
   expect(await page.evaluate(() => { let n = 0; const c = Node.prototype.cloneNode; Node.prototype.cloneNode = function (...a) { const x = c.apply(this, a); if (x.ownerDocument === document && x.querySelector?.('img')) n++; return x; }; guardarFoto(); Node.prototype.cloneNode = c; return n; })).toBe(0); await page.waitForTimeout(500);

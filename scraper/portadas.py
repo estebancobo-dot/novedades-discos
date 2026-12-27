@@ -58,8 +58,8 @@ def abrir_srgb(datos: bytes):
 def main() -> int:
     from .portadas_anio import apuntar_digitales, bajar_listas, navegador
     cfg = cargar_config()
-    print(f"Discos con la portada de su edición digital: {apuntar_digitales(cfg)}")
     print(f"Portadas en los repositorios de cada año: {bajar_listas(cfg, navegador(cfg))}")
+    print(f"Discos con la portada de su edición digital: {apuntar_digitales(cfg)}")      # después: mira en las listas cuáles han salido pequeñas
     return 0
 
 
