@@ -1,7 +1,7 @@
 {
  "modo": "incremental",
  "inicio": "2026-12-27T12:08:29+00:00",
- "terminada": false,
+ "terminada": true,
  "fases": {
   "titulares": {
    "estado": "hecha",
@@ -4431,5 +4431,6 @@
    "bytes": 1518778
   }
  },
- "renovada": "2026-12-27T13:11:06+00:00"
+ "renovada": "2026-12-27T13:11:06+00:00",
+ "fin": "2026-12-27T13:11:09+00:00"
 }
