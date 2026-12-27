@@ -1953,10 +1953,13 @@
    "peticiones": 611
   },
   "sellos": {
-   "estado": "en_curso",
+   "estado": "hecha",
    "inicio": "2026-12-27T21:03:50+00:00",
-   "segundos": 0,
-   "estimado_seg": 3
+   "segundos": 2,
+   "estimado_seg": 3,
+   "fin": "2026-12-27T21:03:56+00:00",
+   "pasadas": 1,
+   "desviacion_pct": -33.3
   }
  },
  "ejecucion": {
@@ -3246,5 +3249,5 @@
    "bytes": 1731
   }
  },
- "renovada": "2026-12-27T21:03:27+00:00"
+ "renovada": "2026-12-27T21:03:56+00:00"
 }
