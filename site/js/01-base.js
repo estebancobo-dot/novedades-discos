@@ -129,7 +129,7 @@ function focoEncabezado() {
 //    su lista y, si ya se está en ella, sube arriba; no deja pasos repetidos.
 // El cambio es un corte, sin fundido: mientras dura un fundido el navegador no atiende las pulsaciones, y el menú «no funcionaba» al tocarlo seguido.
 history.scrollRestoration = "manual";
-const NAV = { paso: history.state?.paso || 0, sec: history.state?.sec || "", ultimo: history.state?.paso || 0, sitios: {}, listas: {}, nuevo: false, busca: false, sitio: null, bajo: null, volviendo: 0 };
+const NAV = { paso: history.state?.paso || 0, sec: history.state?.sec || "", ultimo: history.state?.paso || 0, sitios: {}, listas: {}, nuevo: false, busca: false, sitio: null, bajo: null, volviendo: 0, idas: 0 };      // `idas`: veces que la persona ha ido a otro sitio (el aviso de que se cerró un disco no cuenta)
 try { const g = JSON.parse(sessionStorage.getItem("nd:nav")); if (g) Object.assign(NAV, { sitios: g.sitios, listas: g.listas, ultimo: Math.max(NAV.ultimo, g.ultimo) }); } catch (e) { /* modo privado: no recuerda al recargar */ }
 NAV.paso ||= ++NAV.ultimo;      // se numeran desde el 1
 const guardarNav = () => { apuntarSitio(); try { sessionStorage.setItem("nd:nav", JSON.stringify({ sitios: NAV.sitios, listas: NAV.listas, ultimo: NAV.ultimo })); } catch (e) { /* modo privado */ } };
@@ -170,7 +170,7 @@ function mostrar(sitio) { NAV.sitio = sitio?.y ? sitio : { y: 0 }; estado.tandas
 // Lo que se va escribiendo en el buscador tiene su paso; al elegir una sugerencia, la página elegida ocupa ese mismo paso: «atrás» vuelve a donde se empezó a buscar,
 // no a una lista de resultados que nadie abrió (N9.616)
 let SUSTITUYE_PASO = false;
-function nuevoPaso() { apuntarSitio(); clearTimeout(TEMP_Q); ESCRIBIENDO = false; NAV.sitio = null; NAV.nuevo = true; }      // el paso se escribe con su dirección, en escribirURL()
+function nuevoPaso() { NAV.idas++; apuntarSitio(); clearTimeout(TEMP_Q); ESCRIBIENDO = false; NAV.sitio = null; NAV.nuevo = true; }      // el paso se escribe con su dirección, en escribirURL()
 function escribirURL() {
   if (!paginaActual()) NAV.sec = seccionActual(); else NAV.sec ||= estado.lista ? "mejor" : estado.artista || estado.q ? "novedades" : "explorar";      // de qué sección cuelga lo que se ve
   if (VOLVIENDO_CAPA || VOLVIENDO) return;      // se está volviendo: se escribe al llegar (popstate)
@@ -213,7 +213,7 @@ const IR = {
 // Mientras llegan sus datos y su foto se queda la pantalla de antes (artistaListo, 05-artista.js): la página sale entera y no con un hueco. Si entre tanto se va a otro sitio, no se abre
 let TOQUE_ARTISTA = 0;      // si se tocan dos seguidos, vale el último
 async function irArtista(nombre) {
-  const dlg = $("#ficha"), toque = ++TOQUE_ARTISTA, donde = () => [toque === TOQUE_ARTISTA, NAV.paso, dlg.open].join(), antes = donde();
+  const dlg = $("#ficha"), toque = ++TOQUE_ARTISTA, donde = () => [toque === TOQUE_ARTISTA, NAV.idas, dlg.open, dlg.open || ABRIENDO].join(), antes = donde();
   await artistaListo(nombre);
   if (donde() !== antes) return;
   nuevoPaso();

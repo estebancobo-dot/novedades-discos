@@ -326,7 +326,7 @@ Promise.all([ARRANQUE, IDIOMA_LISTO])
       abrirFicha(decodeURIComponent(m[1]), { sitio });
     }
     addEventListener("popstate", e => {
-      const deHoja = VOLVIENDO_CAPA, vuelta = VOLVIENDO; VOLVIENDO_CAPA = VOLVIENDO = false; NAV.volviendo = 0;
+      const deHoja = VOLVIENDO_CAPA, vuelta = VOLVIENDO; VOLVIENDO_CAPA = VOLVIENDO = false; NAV.volviendo = 0; if (!vuelta && !deHoja) NAV.idas++;
       if (!deHoja) apuntarSitio();
       const p = e.state || {}; PASOS = p.app || 0; NAV.paso = p.paso || ++NAV.ultimo; NAV.sec = p.sec || "";
       if (deHoja) { escribirURL(); return; }      // se cerró una hoja con su botón: debajo está todo igual

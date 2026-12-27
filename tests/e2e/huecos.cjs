@@ -55,7 +55,9 @@ function INSTRUMENTO() {
       if (n < 1500) return { error: `solo salen ${n} discos` };
       await p.waitForTimeout(1500); await c.send('Emulation.setCPUThrottlingRate', { rate: 3 }); await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight * .4)); await p.waitForTimeout(1200);
       const fps = await p.evaluate(() => new Promise(ok => { const y0 = scrollY, t0 = performance.now(); let n = 0; const f = () => { const t = performance.now() - t0; n++; scrollTo({ top: y0 + 3 * t, behavior: 'instant' }); if (t < 3000) requestAnimationFrame(f); else ok(Math.round(n / t * 1000)); }; requestAnimationFrame(f); }));
-      await p.waitForTimeout(600); const y = await p.evaluate(() => scrollY); await p.click('#secciones [data-destino="mejor"]'); await p.waitForSelector(':is(.ranking-disco, .tabla-discos.con-puesto)'); await p.waitForTimeout(800);
+      // en el ordenador el menú va en la cabecera, que al bajar se esconde: se sube un poco, como haría una persona (si no, Playwright movía la página 880 px para llegar al botón)
+      await p.waitForTimeout(600); if (ancho >= 760) { await p.mouse.move(ancho / 2, 400); await p.mouse.wheel(0, -200); await p.waitForTimeout(600); }
+      const y = await p.evaluate(() => scrollY); await p.click('#secciones [data-destino="mejor"]'); await p.waitForSelector(':is(.ranking-disco, .tabla-discos.con-puesto)'); await p.waitForTimeout(800);
       const volver = await p.evaluate(s => new Promise(ok => { const t = performance.now(); history.back(); const f = () => { if (document.querySelectorAll(s).length > 1000 || performance.now() - t > 9000) requestAnimationFrame(() => ok(Math.round(performance.now() - t))); else requestAnimationFrame(f); }; requestAnimationFrame(f); }), DISCO);
       await p.waitForTimeout(500); return { fps, volver, salto: Math.round(Math.abs(await p.evaluate(() => scrollY) - y)) };
     } finally { await ctx.close(); }

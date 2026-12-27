@@ -356,7 +356,7 @@ function vecinosFicha() { const i = NAV_FICHA.indexOf(FICHA_ABIERTA); return i <
 // `nivel`: se abre desde otro disco y «atrás» vuelve a él; `sitio`: al recargar o volver, por dónde se iba leyendo y los discos de las flechas
 // Un disco que se está abriendo (hasta que se ve) cuenta como abierto: al volver atrás, la dirección lo pedía otra vez y el cierre del anterior, que avisa tarde, lo daba por cerrado
 let ABRIENDO = "";
-const seAbre = id => `${NAV.paso}|${id}`;
+const seAbre = id => `${NAV.idas}|${id}`;
 async function abrirFicha(id, opciones) {
   const esta = seAbre(id);
   if (!$("#ficha").open && ABRIENDO === esta) return;
@@ -377,7 +377,7 @@ async function ponerFicha(id, { nivel = false, sitio = null } = {}) {
   let d = POR_ID[id];
   FICHA_ABIERTA = id;
   dlg.setAttribute("aria-busy", "true");          // N9.526: hasta que está entera (cabecera y cuerpo); las pruebas esperan a que se quite, igual que un lector de pantalla
-  const plazo = performance.now() + ESPERA_DISCO, paso = NAV.paso, sigo = () => FICHA_ABIERTA === id && (dlg.open || NAV.paso === paso);      // no se ha abierto otro ni se ha ido a otro sitio
+  const plazo = performance.now() + ESPERA_DISCO, idas = NAV.idas, sigo = () => FICHA_ABIERTA === id && (dlg.open || NAV.idas === idas);      // no se ha abierto otro ni se ha ido a otro sitio
   const esperar = async promesa => {
     if (!dlg.open && !await enUnInstante(promesa, plazo) && sigo() && !dlg.open) abrirEsqueleto(dlg, id, d);
     await promesa; return sigo();

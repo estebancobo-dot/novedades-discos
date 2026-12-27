@@ -45,6 +45,8 @@ function resumen(hechos, opciones) {
     console.log(`\n✗ ${que}: ${l.length} de ${hechos.length} recorridos · el peor, ${peor.valor} (tope ${peor.tope}) ${peor.detalle}\n    --uno "${aTexto(peor.recorrido)}"`);
   }
   console.log(`\nFotos miradas: ${hechos.reduce((n, h) => n + (h.medidas.fotos || 0), 0)}`);
+  const pequenas = [...new Set(hechos.flatMap(h => h.medidas.pequenas || []))];
+  if (pequenas.length) console.log(`\nFotos de las que solo tenemos una pequeña (no es un fallo de la web; hay que buscarles otra): ${pequenas.length}\n  ${pequenas.join('\n  ')}`);
   for (const nombre of ['disco', 'artista']) {
     const l = hechos.map(h => h.medidas[nombre]).filter(Boolean);
     const de = (campo, parte) => l.map(x => x[campo]).sort((a, b) => a - b)[Math.min(l.length - 1, Math.floor(l.length * parte))];

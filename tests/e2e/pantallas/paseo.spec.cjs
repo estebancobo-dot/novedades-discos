@@ -85,6 +85,25 @@ test('ir al artista y volver, deprisa y muchas veces, siempre lleva a donde toca
   }
 });
 
+test('cerrar un disco y tocar enseguida otro, o un artista, no pierde el toque', async ({ page, datos }) => {
+  await preparar(page); await page.goto('./?orden=mejor&anio=2025'); await page.locator('#contenido [data-id]').first().waitFor();
+  const [a, b] = datos.top.slice(0, 2), ficha = page.locator('#ficha'), abierta = () => page.evaluate(() => document.querySelector('#ficha').open && FICHA_ABIERTA);
+  // se cierra como una persona (con «←» o con Escape) y se toca en cuanto la lista está a la vista
+  const cerrarYTocar = (tecla, ms, disco, artista) => page.evaluate(async ([tecla, ms, disco, artista]) => {
+    const dlg = document.querySelector('#ficha'), cerrada = new Promise(ok => { const mira = () => dlg.open ? requestAnimationFrame(mira) : ok(); requestAnimationFrame(mira); });
+    if (tecla) dlg.requestClose ? dlg.requestClose() : dlg.close(); else dlg.querySelector('.f-cerrar').click();
+    await cerrada; if (ms) await new Promise(ok => setTimeout(ok, ms));
+    if (disco) abrirFicha(disco); else irArtista(artista);
+  }, [tecla, ms, disco, artista]);
+  for (const tecla of [false, true]) for (const ms of [0, 20, 60, 120]) {
+    const caso = `${tecla ? 'Escape' : '«←»'}, ${ms} ms`;
+    await page.evaluate(id => abrirFicha(id), a.id); await expect.poll(abierta).toBe(a.id); await page.waitForTimeout(450);      // quien cierra ha mirado el disco un momento
+    await cerrarYTocar(tecla, ms, b.id); await expect.poll(abierta, `otro disco: ${caso}`).toBe(b.id); await page.waitForTimeout(450); expect(await abierta()).toBe(b.id);
+    await cerrarYTocar(tecla, ms, null, a.artista); await expect(page.locator('.a-nombre'), `el artista: ${caso}`).toBeVisible(); await expect(ficha).toBeHidden(); await page.waitForTimeout(450);
+    await page.goBack(); await expect(page).toHaveURL(/orden=mejor/); await expect(page.locator('.a-nombre')).toBeHidden(); await expect(ficha, `atrás: ${caso}`).toBeHidden();
+  }
+});
+
 // mensaje 696: las pestañas se quedaban fijas debajo de la barra «←», otra fila encima del texto. Ahora se van con la página y solo queda la barra
 test('las partes de un disco llevan a cada una, marcan en cuál se está y no tapan lo que se lee', async ({ page, datos }) => {
   await preparar(page); await page.goto('./#disco=' + datos.top[0].id); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); const nav = page.locator('#ficha .saltos');

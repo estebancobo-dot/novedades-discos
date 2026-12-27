@@ -88,22 +88,30 @@ module.exports = function sonda() {
     }
     return abajo;
   };
-  // Todas las fotos a la vista: la que no ha llegado, la que da error y la que se ve borrosa (la foto tiene menos de la mitad de los puntos que ocupa en la pantalla)
+  // Los puntos que de verdad tiene una foto: con `srcset`, naturalWidth dice lo que ocupa
+  const puntos = async cual => {
+    const real = new Image();
+    real.src = cual;
+    await real.decode().catch(() => {});
+    return real.naturalWidth;
+  };
+  // Todas las fotos a la vista: la que no ha llegado, la que da error y la que se ve borrosa (tiene menos de la mitad de los puntos que ocupa en la pantalla y había otra mayor).
+  // Si la mayor que tenemos ya es pequeña, no es un fallo de la web: va en `pequenas`, para buscarle otra
   window.__fotos = async () => {
-    const caja = document.querySelector('#ficha[open]') || document.querySelector('#contenido'), malas = [];
+    const caja = document.querySelector('#ficha[open]') || document.querySelector('#contenido'), malas = [], pequenas = [];
     const vistas = [...caja.querySelectorAll('img')].filter(i => seVe(i.getBoundingClientRect()) && i.clientWidth >= 40 && opacidad(i, caja) > .5);
     await Promise.all(vistas.map(async i => {
       const cual = i.currentSrc || i.src;
       if (!i.complete) return malas.push(['no ha llegado', cual]);
       if (!i.naturalWidth) return malas.push(['da error', cual]);
       if (cual.endsWith('.svg') || i.closest('.f-portada, .con-grande')?.querySelector('img.grande.lista')) return null;      // debajo hay una nítida
-      const real = new Image();      // con `srcset`, naturalWidth no dice los puntos que tiene, sino lo que ocupa
-      real.src = cual;
-      await real.decode().catch(() => {});
-      const faltan = real.naturalWidth / (i.clientWidth * Math.min(devicePixelRatio, 2));
-      return real.naturalWidth && faltan < .5 ? malas.push([`borrosa (${real.naturalWidth} px en ${i.clientWidth})`, cual]) : null;
+      const tiene = await puntos(cual);
+      if (!tiene || tiene / (i.clientWidth * Math.min(devicePixelRatio, 2)) >= .5) return null;
+      const otras = i.srcset.split(',').map(x => x.trim().split(/\s+/)).filter(([u]) => u).sort((a, b) => parseInt(b[1]) - parseInt(a[1]));
+      const mayor = otras.length ? await puntos(new URL(otras[0][0], location.href).href) : tiene;
+      return mayor > tiene ? malas.push([`borrosa (${tiene} px en ${i.clientWidth}; hay otra de ${mayor})`, cual]) : pequenas.push(`${tiene} px en ${i.clientWidth}: ${cual}`);
     }));
-    return { vistas: vistas.length, malas };
+    return { vistas: vistas.length, malas, pequenas };
   };
   window.__seSale = () => Math.max(0, document.documentElement.scrollWidth - innerWidth);
   // El primer disco a la vista y a qué altura está: para comprobar que «atrás» deja lo mismo

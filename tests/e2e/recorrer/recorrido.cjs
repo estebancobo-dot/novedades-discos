@@ -92,8 +92,9 @@ class Recorrido {
   // Las fotos que se ven, un segundo después de pararse
   async fotos(nombre) {
     await this.espera(650);
-    const { vistas, malas } = await this.pagina.evaluate(() => __fotos());
+    const { vistas, malas, pequenas } = await this.pagina.evaluate(() => __fotos());
     this.medidas.fotos = (this.medidas.fotos || 0) + vistas;
+    this.medidas.pequenas = [...(this.medidas.pequenas || []), ...pequenas];
     for (const tipo of new Set(malas.map(([que]) => que.replace(/ \(.*/, '')))) {
       const suyas = malas.filter(([que]) => que.startsWith(tipo));
       this.falla(`${nombre}: una foto ${tipo}`, suyas.length, this.config.topes.fotos_malas, `${suyas[0].join(' ')}`);
