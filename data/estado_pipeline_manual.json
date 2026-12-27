@@ -935,6 +935,12 @@
     }
    },
    "peticiones": 7
+  },
+  "web": {
+   "estado": "en_curso",
+   "inicio": "2026-12-27T05:30:12+00:00",
+   "segundos": 0,
+   "estimado_seg": 64
   }
  },
  "ejecucion": {
