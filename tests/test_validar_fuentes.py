@@ -156,6 +156,11 @@ def test_un_listado_sin_fecha_propia_tambien_se_vigila_y_dice_los_meses_perdidos
     discos = [d(f"2026-{m:02d}-{x:02d}") for m in (1, 2, 4, 5, 6, 8, 9, 10) for x in range(1, 11)] + [d("2026-07-03")]
     avisos, fallos = validar.fuentes_sin_frescura(discos, {"pp": {"rol": "listado"}}, hoy)
     assert not fallos and any("2026-03, 2026-07" in a for a in avisos) and any("último item 2026-10-10" in a for a in avisos)
+    # un calendario que solo se lee desde un año no pierde meses del anterior, aunque se le crucen discos sueltos
+    viejos = [d("2025-06-01"), *(d(f"2026-{m:02d}-{x:02d}") for m in range(1, 11) for x in range(1, 11))]
+    fe = {"rol": "listado", "paginacion": {"anios": {"desde": 2026}}}
+    assert not any("casi nada" in a for a in validar.fuentes_sin_frescura(viejos, {"pp": fe}, hoy)[0])
+    assert any("casi nada en 2025-06, 2025-07" in a for a in validar.fuentes_sin_frescura(viejos, {"pp": {"rol": "listado"}}, hoy)[0])
     # diciembre, el mes en curso y las fuentes pequeñas no cuentan
     assert validar.meses_perdidos({"2025-11": 20, "2026-01": 20, "2026-12": 0}, hoy) == []
     assert validar.meses_perdidos({"2026-01": 3, "2026-03": 3}, hoy) == []

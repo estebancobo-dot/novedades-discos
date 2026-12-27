@@ -68,7 +68,8 @@ def test_evidencia_guarda_fuente_etiqueta_peso_y_subgenero():
     (disco(), "sin_etiquetas"),
     (disco(etiquetas_originales=["zzz qqq xxx"]), "sin_reconocer"),
     (disco(etiquetas_originales=["blues"]), "solo_genericas"),
-    (disco(etiquetas_musicbrainz_bandcamp=["k-pop", "kpop", "hip hop"], etiquetas_originales=["outlaw country"]), "ajenos"),
+    (disco(etiquetas_musicbrainz_bandcamp=["k-pop", "kpop", "hip hop"], etiquetas_originales=["outlaw country"], requiere_subgenero=True), "ajenos"),
+    (disco(etiquetas_musicbrainz_bandcamp=["k-pop", "kpop", "hip hop"], etiquetas_originales=["outlaw country"]), "de_otro_genero"),
 ])
 def test_motivo_sin_subgenero(d, motivo):
     r = clasificar_disco(d, tax(), {})

@@ -153,7 +153,8 @@ class Deezer(Servicio):
         hoy_iso = dt.date.today().isoformat()
         buscado_antes = bool(previo and fecha and previo.get("_no", "") < fecha <= hoy_iso)
         otra_vez = sin_portada and bool(previo) and int(previo.get("v") or 1) < VERSION_BUSCAR_DEEZER      # N9.596: una vez más con la comparación nueva, solo los que no tienen foto
-        if previo is not None and not adelanto and not por_mirar and not buscado_antes and not otra_vez and not self._toca_reintentar_deezer(previo, fecha, dias):
+        anunciado = sin_portada and (fecha or "") > hoy_iso      # sin foto y por salir: cada `reintentar_dias` hasta que salga, no solo la última semana (27-dic: 176 de 375 sin portada)
+        if previo is not None and not adelanto and not por_mirar and not buscado_antes and not otra_vez and not self._toca_reintentar_deezer(previo, None if anunciado else fecha, dias):
             return {}
         mejor, puntos = None, 0.0
         # primero la búsqueda exacta (artista y disco); si no da nada, la libre (Deezer es estricto con los signos)
@@ -225,6 +226,18 @@ class Deezer(Servicio):
             # Deezer junta discos repetidos y contesta con otro número: si no se apunta el pedido, se vuelve a preguntar en cada carga (474 discos)
             previo = self.cache[k] = {**self._ficha_deezer(d), "pedido": m.group(1)} if d.get("id") else {"_no": dt.date.today().isoformat()}
         return {} if previo.get("_no") or nuestro and not mismos_numeros(previo.get("titulo"), titulo) else previo
+
+    def con_su_foto(self, ficha: dict) -> dict:
+        """Un disco anunciado está en Deezer antes que su portada, y la ficha guardada sin foto valía para siempre (27-dic: 33 discos, entre ellos lo nuevo de Simple Minds
+        y Staind). Se vuelve a pedir cada `reintentar_dias` hasta que la tenga; la ficha es la de la caché: lo que se le pone, queda."""
+        k, hoy = f"dzf:{ficha['id']}", dt.date.today()
+        if ficha.get("portada") or (self.cache.get(k) or "") > (hoy - dt.timedelta(days=int((self.cfg.get("deezer") or {}).get("reintentar_dias", 7)))).isoformat():
+            return ficha
+        d = self._json("deezer", f"https://api.deezer.com/album/{ficha['id']}")
+        if d is not None:
+            self.cache[k] = hoy.isoformat()
+            ficha.update({c: v for c, v in self._ficha_deezer({**d, "id": ficha["id"]}).items() if c.startswith("portada") and v})
+        return ficha
 
     @staticmethod
     def _ficha_deezer(a: dict) -> dict:

@@ -330,6 +330,20 @@ def test_una_lectura_con_hueco_o_cortada_no_cuenta_como_buena():
     assert leida_bien(antes, ok("a", fin="error_http", fecha_min=D(2026, 12, 9)), D(2026, 11, 6), hoy) == "2026-11-20"              # cortada a la mitad
     assert leida_bien(antes, ok("a", fin="error_http", fecha_min=D(2026, 11, 1)), D(2026, 11, 6), hoy) == "2026-12-23"
     assert leida_bien(None, ResultadoFuente("a", "bloqueada"), D(2026, 12, 2), hoy) is None
+    # la web cortó a media paginación («aviso»): de lo que falta entre lo leído y donde se quedó la última buena no se había enterado nadie
+    cortada = lambda hasta: ResultadoFuente("a", "aviso", items=ok("a").items, fin="cortada", fecha_min=hasta)
+    assert leida_bien(antes, cortada(D(2026, 12, 9)), D(2026, 11, 6), hoy) == leida_bien(antes, cortada(None), D(2026, 11, 6), hoy) == "2026-11-20"
+    assert leida_bien(antes, cortada(D(2026, 11, 6)), D(2026, 11, 6), hoy) == "2026-12-23"
+
+
+def test_reanudar_despues_de_medianoche_no_relee_las_fuentes(leer, tmp_path):
+    """La fecha de inicio de cada fuente iba en la huella: el día 23 era «hoy - 21» y el 24 «última buena - 14», y la carga reanudada lo leía todo otra vez."""
+    (tmp_path / "estado.json").write_text(json.dumps({"fuentes": {"a": {"leida_bien": "2026-12-16"}}}), encoding="utf-8")
+    dia = lambda n, **k: leer({"a": [ok("a")]}, incremental=True, lectura_desde=D(2026, 12, n - 21), rec={"horas_validez_lecturas": 30}, **k)
+    assert [x[2] for x in dia(23).leidas] == [D(2026, 12, 2)]
+    assert dia(24).leidas == []
+    (tmp_path / "estado.json").write_text(json.dumps({"fuentes": {"a": {"leida_bien": "2026-11-20"}}}), encoding="utf-8")
+    assert [x[2] for x in dia(24).leidas] == [D(2026, 11, 6)]          # hace falta leer desde antes: lo guardado no llega
 
 
 def test_un_disco_anunciado_cambia_de_dia_aunque_hoy_no_se_lea():
@@ -426,7 +440,7 @@ def escribir(monkeypatch, tmp_path):
             (tmp_path / "estado.json").write_text(antes if isinstance(antes, str) else json.dumps(antes), encoding="utf-8")
         men = defaultdict(dict, k.pop("men_fuente", {}))
         c = SimpleNamespace(**{**dict(bc=None, config={"rutas": {"estado_fuentes": "estado.json", "listas_anuales": "listas.json"}}, descartados=[], hilos=2, lecturas=[], mb=None, men_fuente=men,
-                                      menciones=[], nav=SimpleNamespace(hosts_caidos={"h": 1}, hosts_bloqueados={"b": "403"}, peticiones=7), p_estado_prev=str(tmp_path / "estado.json"), previos={},
+                                      menciones=[], items=[], nav=SimpleNamespace(hosts_caidos={"h": 1}, hosts_bloqueados={"b": "403"}, peticiones=7), p_estado_prev=str(tmp_path / "estado.json"), previos={},
                                       seg_mb=12.6, sin_pareja=0, solo=None, fusionar=False, incremental=False, hoy=HOY, ventana_desde=D(2026, 1, 1), desde=D(2026, 1, 1), salida=salida, lectura_desde=D(2026, 1, 1), hasta=D(2027, 6, 1),
                                       estado={"fecha": "2026-12-23", "fuentes": {}, **(estado or {})}, listas=listas or {}), **k})
         assert recoger.fase_escribir(c) == 0 and guardado["fin"] == "recoger"
@@ -448,7 +462,8 @@ def test_el_estado_apunta_consultas_bloqueos_y_menciones(escribir):
     r = escribir([], mb=MB(), bc=SimpleNamespace(abiertas=3, bloqueado="429"), menciones=[1, 2, 3], sin_pareja=1, men_fuente={"z": {"total": 1}, "a": {"total": 2}})
     assert r.estado == {"fecha": "2026-12-23", "fuentes": {}, "hosts_caidos": {"h": 1}, "hosts_bloqueados": {"b": "403"}, "peticiones": 7, "bandcamp": {"paginas": 3, "bloqueado": "429"},
                         "musicbrainz": {"consultas": 10, "llamadas_reales": 4, "desde_cache": 5, "bloqueado": None, "desde_volcado": 1, "desde_copia": 0, "segundos_fase": 13, "segundos_por_llamada": 1.5, "hilos": 2},
-                        "menciones": {"total": 3, "sin_pareja": 1, "emparejadas": 2, "por_fuente": {"a": {"total": 2}, "z": {"total": 1}}}}
+                        "menciones": {"total": 3, "sin_pareja": 1, "emparejadas": 2, "por_fuente": {"a": {"total": 2}, "z": {"total": 1}}},
+                        "rastro": {"candidatos": 0, "faltaban_al_empezar": 0, "total": 0, "ejemplos": []}}
     r = escribir([])
     assert r.estado["musicbrainz"] == {"consultas": 0, "llamadas_reales": 0, "desde_cache": 0, "bloqueado": None, "desde_volcado": 0, "desde_copia": 0, "segundos_fase": 13, "segundos_por_llamada": 0, "hilos": 2}
     assert r.estado["bandcamp"] == {"paginas": 0, "bloqueado": None}
@@ -468,9 +483,28 @@ def test_una_carga_parcial_no_borra_ni_discos_ni_descartes_ni_el_estado_de_las_d
     escribir([], descartados=[x("uno", "a"), x("dos", "b")])
     r = escribir([sal("nuevo")], fusionar=True, solo=["b"], previos={"viejo": sal("viejo", "2026-02-02"), "caduco": sal("caduco", "2025-12-31")}, descartados=[x("tres", "b", m="A")],
                  estado={"fuentes": {"b": {"n": 2}}}, antes={"fecha": "2026-12-20", "fuentes": {"a": {"n": 1}, "b": {"n": 1}}, "hosts_bloqueados": {"otro": "captcha", "b": "viejo"}})
-    assert [d["id"] for d in r.discos] == ["nuevo", "viejo"] and [d["titulo"] for d in r.descartados] == ["tres", "uno"]
+    assert [d["id"] for d in r.discos] == ["nuevo", "viejo"] and [(d["titulo"], d["motivo"]) for d in r.descartados] == [("tres", "A"), ("uno", "EP"), ("caduco", "fuera de la ventana (2025-12-31)")]
     assert r.estado["fuentes"] == {"a": {"n": 1}, "b": {"n": 2}} and (r.estado["fecha"], r.estado["fecha_lectura_parcial"]) == ("2026-12-20", "2026-12-23")
     assert r.estado["hosts_bloqueados"] == {"otro": "captcha", "b": "403"}
+
+
+def test_un_disco_con_la_fecha_corregida_a_antes_de_la_ventana_no_desaparece(escribir):
+    """N9.679: caso real del 23-dic (Sam Graber Band, Ar Lewi, Evan Rotella…): el candidato caía por fecha y su descarte se borraba en la misma carga."""
+    previos = {"caduco": sal("caduco", "2024-12-12", fuentes=[{"id": "a"}]), "sigue": sal("sigue")}
+    x = lambda t, m: {"artista": "Ruby Hollow", "titulo": t, "fecha": "2024-12-12", "fuentes": ["a"], "motivo": m}
+    escribir([], descartados=[x("caduco", "clasificación: fuera de la ventana 2025-01-01 – 2027-06-26 (2024-12-12)"), x("de antes", "fuera de la ventana (2024-12-12)")])
+    for _ in range(2):                              # tampoco en la carga siguiente
+        r = escribir([], fusionar=True, previos=previos)
+        assert [d["id"] for d in r.discos] == ["sigue"]
+        assert sorted((d["titulo"], d["motivo"]) for d in r.descartados) == [(t, "fuera de la ventana (2024-12-12)") for t in ("caduco", "de antes")]
+        assert r.estado["rastro"] == {"candidatos": 1, "faltaban_al_empezar": 0, "total": 0, "ejemplos": []}
+        previos = {"sigue": sal("sigue")}
+
+
+def test_se_avisa_de_lo_leido_que_se_pierde_y_de_los_candidatos_que_ya_no_estaban(escribir, capsys):
+    """N9.679: el 14-dic se borraron los candidatos guardados y la carga siguiente empezó casi de cero sin que nada lo dijera."""
+    r = escribir([sal("n")], items=[it("n"), it("Perdido")], previos={"n": sal("n")}, fusionar=True, antes={"rastro": {"candidatos": 5}})
+    assert r.estado["rastro"] == {"candidatos": 1, "faltaban_al_empezar": 4, "total": 1, "ejemplos": ["Ruby Hollow – Perdido (leído en lis)"]} and "!! sin rastro" in capsys.readouterr().out
 
 
 def test_una_carga_entera_no_arrastra_lo_anterior_salvo_lo_que_escriben_otras_fases(escribir):

@@ -183,7 +183,7 @@ def separar_conocidos(descartados: list[dict], previos: dict, pistas_max_ep: int
 
 
 def _fusionar(nuevos: list[dict], previos: dict, limite: dt.date, hoy: dt.date, max_descripciones: int = 5, fuera: set | None = None) -> list[dict]:
-    """Modo incremental: conserva lo recogido antes (si sigue en la ventana y no está en `fuera`) y lo suma a lo recién leído de cada disco (fusion.sumar)."""
+    """Modo incremental: conserva lo recogido antes (si sigue en la ventana y no está en `fuera`; lo que cae por fecha lo apunta `caducados`) y lo suma a lo recién leído de cada disco (fusion.sumar)."""
     por_id = {d["id"]: d for d in nuevos}
     for pid, p in previos.items():
         if pid in (fuera or ()):
@@ -195,16 +195,39 @@ def _fusionar(nuevos: list[dict], previos: dict, limite: dt.date, hoy: dt.date, 
     return list(por_id.values())
 
 
-def fusionar_descartados(previos: list[dict], nuevos: list[dict], aceptados: list[dict], leidas: set | None,
-                         desde: str, leido_desde: str = "") -> list[dict]:
+def caducados(salida: list[dict], previos: dict, fuera: set | None = None) -> list[dict]:
+    """N9.679: el candidato guardado que `_fusionar` deja caer (se le corrigió la fecha a antes de la ventana) queda apuntado como descarte. Antes no quedaba en ningún
+    sitio. Sin el prefijo «clasificación:», que `clasificar` rehace desde los candidatos."""
+    quedan = {d["id"] for d in salida} | set(fuera or ())
+    return [{"artista": p.get("artista"), "titulo": p.get("titulo"), "motivo": f"fuera de la ventana ({p.get('fecha') or 'sin fecha'})",
+             "fuentes": sorted({f["id"] for f in p.get("fuentes") or [] if f.get("id")}), "fecha": p.get("fecha"), "familia": p.get("familias") or []}
+            for pid, p in previos.items() if pid not in quedan]
+
+
+def sin_rastro(leidos: list, antes: list[dict], salida: list[dict], descartados: list[dict], de_listas=(), maximo: int = 20) -> dict:
+    """N9.679: lo leído en esta carga y lo que ya estaba (`antes`: candidatos y descartes) que no acaba ni entre los candidatos, ni descartado con su motivo, ni en una
+    lista de fin de año. Tiene que ser 0; lo mira la comprobación `lo_leido_deja_rastro`."""
+    ident = lambda a, t: _slug(clave(a or "", t or ""))
+    hay = {d["id"] for d in salida} | {ident(d.get("artista"), d.get("titulo")) for d in [*salida, *descartados]} | {_slug(k) for k in de_listas}
+    faltan = {}
+    for i in leidos:
+        if not i.mencion and (k := ident(i.artista, i.titulo)) not in hay:
+            faltan.setdefault(k, f"{i.artista} – {i.titulo} (leído en {i.fuente})")
+    for d in antes:
+        if d.get("id") not in hay and (k := ident(d.get("artista"), d.get("titulo"))) not in hay:
+            faltan.setdefault(k, f"{d.get('artista')} – {d.get('titulo')} (ya estaba)")
+    return {"total": len(faltan), "ejemplos": list(faltan.values())[:maximo]}
+
+
+def fusionar_descartados(previos: list[dict], nuevos: list[dict], aceptados: list[dict], leidas: set | None, leido_desde: str = "") -> list[dict]:
     """Lecturas parciales (la semanal solo relee las últimas semanas; --solo, unas pocas fuentes): se conservan los
     descartes anteriores para que siga apuntado por qué falta un disco. Antes se sobrescribían (4-dic). Se quita un
-    descarte anterior si el disco ya entró, si se ha vuelto a descartar ahora, si viene solo de fuentes releídas
-    con --solo o si quedó fuera de la ventana de fechas. Lo de antes de `leido_desde` no se ha vuelto a leer (--fechas, o las tres semanas de la semanal): no se
-    quita aunque su fuente se haya leído; lo que no tiene fecha, tampoco."""
+    descarte anterior si el disco ya entró, si se ha vuelto a descartar ahora o si viene solo de fuentes releídas
+    con --solo. El que es de antes de la ventana se queda: su motivo es justo ese (N9.679). Lo de antes de `leido_desde` no se ha vuelto a leer (--fechas, o las tres
+    semanas de la semanal): no se quita aunque su fuente se haya leído; lo que no tiene fecha, tampoco."""
     clave_d = lambda x: clave(x.get("artista") or "", x.get("titulo") or "")
     fuera = {clave_d(x) for x in aceptados} | {clave_d(x) for x in nuevos}
-    quedan = [x for x in previos if clave_d(x) not in fuera and (x.get("fecha") or "9999") >= desde
+    quedan = [x for x in previos if clave_d(x) not in fuera
               and not (leidas and set(x.get("fuentes") or []) <= leidas and (x.get("fecha") or ("" if leido_desde else "9999")) >= leido_desde)]
     return quedan + nuevos
 

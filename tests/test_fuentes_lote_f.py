@@ -39,6 +39,17 @@ def test_shopify_variantes_merch_y_fecha(nav_falso, hoy):
     assert all(i.fecha and i.fecha_tipo == "alta" for i in res.items)                # fecha en todos
 
 
+def test_shopify_la_foto_del_cd_es_la_caratula_y_la_del_vinilo_no(nav_falso, hoy):
+    """27-dic: 30 discos de Frontiers sin portada, y su tienda la enseña. La del vinilo es un montaje con el disco asomando."""
+    foto = lambda n, w=1000, h=1000: {"images": [{"src": f"https://cdn.example/{n}.jpg", "width": w, "height": h}]}
+    prods = [{**_prod("Everdawn - Kali [Red LP]"), **foto("montaje")}, {**_prod("Everdawn - Kali [CD]", "CD"), **foto("kali")}, {**_prod("Otra - Alta", "CD"), **foto("alta", 800, 1200)},
+             {**_prod("Solo - Vinilo"), **foto("vinilo")}, _prod("Sin - Foto", "CD")]
+    lee = lambda **s: {i.titulo: i.portada for i in leer_fuente(nav_falso({"https://t.example/collections/nuevos/products.json?limit=250&page=1": json.dumps({"products": prods})}),
+                                                                 _cfg(shopify={"limit": 250, "max_paginas": 1, **s}), hoy).items}
+    assert lee(tipos_portada=["CD"]) == {"Kali": "https://cdn.example/kali.jpg", "Alta": None, "Vinilo": None, "Foto": None}
+    assert set(lee().values()) == {None}                      # si la tienda no lo tiene comprobado, ninguna
+
+
 def test_shopify_pagina_siguiente_si_la_primera_viene_llena(nav_falso, hoy):
     p1 = [_prod(f"A{i} - Disco {i}") for i in range(2)]
     nav = nav_falso({"https://t.example/collections/nuevos/products.json?limit=2&page=1": json.dumps({"products": p1}),

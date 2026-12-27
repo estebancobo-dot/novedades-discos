@@ -70,7 +70,7 @@ def test_maximo_de_subgeneros():
 
 def test_disco_sin_nada():
     r, nuevas = clasificar(disco())
-    assert r == {"subgeneros": [], "familias_genericas": [], "familias_suman": [], "puntos": {}, "evidencia": [],
+    assert r == {"subgeneros": [], "familias_genericas": [], "familias_suman": [], "puntos": {}, "evidencia": [], "niega": set(),
                  "motivo_sin_subgenero": "sin_etiquetas"} and not nuevas
 
 
@@ -375,6 +375,6 @@ def test_lo_que_no_entra_se_guarda_con_su_motivo_y_sus_etiquetas(tmp_path, monke
 
 def test_un_disco_con_tanto_ajeno_como_el_limite_ya_no_es_nuestro():
     """1,5 veces lo nuestro justas (32 discos reales están en el límite) y a partir de 4 puntos."""
-    d = lambda n: {"artista": "X", "titulo": "Y", "etiquetas_originales": [], "etiquetas_extra": [{"etiqueta": "alpha", "origen": "deezer"}, *({"etiqueta": "hip hop", "origen": "theaudiodb"} for _ in range(n))]}
+    d = lambda n: {"artista": "X", "titulo": "Y", "requiere_subgenero": True, "etiquetas_originales": [], "etiquetas_extra": [{"etiqueta": "alpha", "origen": "deezer"}, *({"etiqueta": "hip hop", "origen": "theaudiodb"} for _ in range(n))]}
     ve = lambda n, minimo: clasificar_disco(d(n), _tax_min(generos_ajenos=["hip hop"], ajenos_min=minimo), {})["motivo_sin_subgenero"]
     assert (ve(2, 1), ve(3, 1), ve(3, 4), ve(4, 4)) == (None, "ajenos", None, "ajenos")

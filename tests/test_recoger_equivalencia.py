@@ -80,6 +80,8 @@ def test_recoger_con_15_fuentes_da_la_salida_congelada(tmp_path):
         json.dump(actual, open(CONGELADA, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
     esperado = json.load(open(CONGELADA, encoding="utf-8"))
     assert json.loads(json.dumps(actual, sort_keys=True)) == esperado
+    rastro = json.load(open(os.path.join(tmp, "data/estado_fuentes.json"), encoding="utf-8"))["rastro"]
+    assert rastro == {"candidatos": len(actual["candidatos"]), "faltaban_al_empezar": 0, "total": 0, "ejemplos": []}      # N9.679: todo lo leído queda en algún sitio
 
 
 def test_n9103_13_main_es_corto_y_esta_partido_en_fases():
@@ -103,4 +105,5 @@ def test_releer_un_tramo_de_fechas_conserva_lo_anterior(tmp_path):
     _ejecutar(tmp, "scraper.recoger", "--sin-mb", "--sin-bandcamp", "--refrescar", "--fusionar", "--solo=lista0", tramo)
     assert antes and ids() >= antes
     est = json.load(open(os.path.join(tmp, "data/estado_fuentes.json"), encoding="utf-8"))
+    assert est["rastro"]["total"] == est["rastro"]["faltaban_al_empezar"] == 0
     assert est["ventana"][0] < tramo[9:19]          # `clasificar` descarta lo que cae fuera de esta ventana

@@ -1,4 +1,5 @@
 """N9.671, N9.672: que un servicio no dé por bueno otro disco (otro volumen) y que un «ahora no puedo» no se guarde como «no lo tengo»."""
+import datetime as dt
 import json
 
 import pytest
@@ -190,3 +191,32 @@ def test_los_nombres_sin_letras_latinas_no_comparten_ficha(tmp_path):
     ex = Extras(nav, {}, str(tmp_path / "c.json"))
     assert [ex.deezer("羊文学", t)["id"] for t in ("新しい日々", "夜の歌")] == [1, 2]
     assert similitud("羊文学", "羊文学") == 1 and similitud("羊文学", "きのこ帝国") < 0.5 and similitud("", "") == similitud("†", None) == 0
+
+
+def test_la_foto_que_deezer_aun_no_tenia_se_vuelve_a_pedir(tmp_path):
+    """27-dic: la ficha guardada sin foto valía para siempre: lo nuevo de Simple Minds se quedaba sin portada aunque Deezer ya la tuviera."""
+    foto, hoy = {}, dt.date.today()
+    nav = Nav(lambda u: {**ficha(7, "Sacrosanct"), "cover_medium": None, "cover_xl": None, "cover_big": None, **foto})
+    ex = Extras(nav, {"deezer": {"reintentar_dias": 7}}, str(tmp_path / "c.json"))
+    guardada = ex.cache[ex._clave("Simple Minds", "Sacrosanct")] = {"id": 7, "titulo": "Sacrosanct", "portada": None, "portada_grande": None, "pistas": 13}
+    assert not ex.con_su_foto(guardada)["portada"] and not ex.con_su_foto(guardada)["portada"] and len(nav.urls) == 1      # una vez por semana, no en cada carga
+    foto.update(cover_medium="https://x/250.jpg", cover_xl="https://x/1000.jpg")
+    ex.cache["dzf:7"] = (hoy - dt.timedelta(days=8)).isoformat()
+    assert ex.con_su_foto(guardada)["portada"] == "https://x/250.jpg" and guardada["portada_grande"] == "https://x/1000.jpg" and guardada["pistas"] == 13
+    ex.cache["dzf:7"] = "2020-01-01"
+    assert ex.con_su_foto(guardada)["id"] == 7 and len(nav.urls) == 2                                                      # ya la tiene: no se pide más
+    nav.f = lambda u: Resp("", 500)
+    sin = {"id": 8, "portada": None}
+    assert ex.con_su_foto(sin) == sin
+
+
+def test_un_disco_anunciado_sin_foto_se_busca_cada_semana_hasta_que_sale(tmp_path):
+    hoy = dt.date.today()
+    dentro = lambda n: (hoy + dt.timedelta(days=n)).isoformat()
+    nav = Nav(lambda u: {"data": []})
+    ex = Extras(nav, {"deezer": {"reintentar_dias": 7, "ventana_reintento": {"antes_dias": 7, "despues_dias": 14}}}, str(tmp_path / "c.json"))
+    k = ex._clave("Staind", "Nuevo")
+    for sin_portada, preguntado, pide in ((True, -8, True), (True, -3, False), (False, -8, False)):
+        ex.cache[k], nav.urls = {"_no": dentro(preguntado), "v": 99}, []
+        ex.deezer("Staind", "Nuevo", dentro(60), sin_portada)
+        assert bool(nav.urls) == pide, (sin_portada, preguntado)

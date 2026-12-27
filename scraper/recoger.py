@@ -35,8 +35,8 @@ from .pipeline import identidad_ejecucion
 from .util import clave, de_una_lista, fraccion_no_latina, normalizar, restar_meses
 from .detalles_mb import Detalles
 from .recogida.disco import (
-    _anadir_fuente, _args_bandcamp, _bc_seguro, _descartado, _disco, _fecha_mb, _fin_periodo, _fusionar, _mixta, artista_desde_etiquetas,
-    fusionar_descartados, mbid_rg_de, orden_emparejado, sencillo_previo, separar_conocidos,
+    _anadir_fuente, _args_bandcamp, _bc_seguro, _descartado, _disco, _fecha_mb, _fin_periodo, _fusionar, _mixta, artista_desde_etiquetas, caducados,
+    fusionar_descartados, mbid_rg_de, orden_emparejado, sencillo_previo, separar_conocidos, sin_rastro,
     completar_con_la_copia, fechas_de_la_copia,
 )
 from .recogida.lecturas import (
@@ -147,14 +147,14 @@ def fase_leer(c):
     # N9.675: en la incremental, cada fuente desde su última lectura buena; sin estado anterior (o en la completa), todas desde el mismo día
     margen = int(config.get("reglas", {}).get("margen_dias", 14))
     desde_f = {f["id"]: leer_desde(previo.get(f["id"]), lectura_desde, c.desde - c.margen, margen) if incremental and previo else lectura_desde for f in fuentes}
-    huella_f = {f["id"]: _huella(f, c.huella_ventana + ([desde_f[f["id"]].isoformat()] if desde_f[f["id"]] < lectura_desde else [])) for f in fuentes}
+    huella_f = {f["id"]: _huella(f, c.huella_ventana) for f in fuentes}
     for i, d in desde_f.items():
         if d < lectura_desde:
             log(f"  {i}: se lee desde {d.isoformat()}, donde se quedó su última lectura buena")
     leidas_f: list[int] = []                # N9.317: fuentes ya leídas (append es atómico entre hilos)
     def leer_una(f):
         huella = huella_f[f["id"]]
-        res = cargar_lectura(carpeta_lecturas, f["id"], huella, 0 if f.get("releer_siempre") else horas_lectura, float(rec.get("horas_validez_avisos", 6)))
+        res = cargar_lectura(carpeta_lecturas, f["id"], huella, 0 if f.get("releer_siempre") else horas_lectura, float(rec.get("horas_validez_avisos", 6)), desde_f[f["id"]])
         if res is not None:
             res.detalle = (res.detalle + " (lectura guardada)").strip()
         else:
@@ -162,7 +162,7 @@ def fase_leer(c):
                 res = leer_fuente(nav, con_sus_notas(f), hoy, desde_f[f["id"]])
             except Exception as e:          # un fallo inesperado en una fuente no tumba la recogida
                 res = ResultadoFuente(f["id"], "error", f"{type(e).__name__}: {str(e)[:200]}")
-            guardar_lectura(carpeta_lecturas, res, huella)
+            guardar_lectura(carpeta_lecturas, res, huella, desde_f[f["id"]])
         log(f"  leída {f['id']}: {res.estado} · {len(res.items)} items")
         leidas_f.append(1)
         volcar_unidades(len(leidas_f), len(fuentes), "fuentes", forzar=len(leidas_f) >= len(fuentes))
@@ -183,7 +183,7 @@ def fase_leer(c):
                 nuevo = ResultadoFuente(f["id"], "error", f"{type(e).__name__}: {str(e)[:200]}")
             if nuevo.items:
                 nuevo.detalle = (nuevo.detalle + " (al reintentar)").strip()
-                guardar_lectura(carpeta_lecturas, nuevo, huella_f[f["id"]])
+                guardar_lectura(carpeta_lecturas, nuevo, huella_f[f["id"]], desde_f[f["id"]])
                 lecturas[i] = (f, nuevo)
     modo_lectura = "incremental" if incremental else "completa"
     cfg_caida = rec.get("caida_fuente") or {}
@@ -590,6 +590,7 @@ def fase_escribir(c):
     bc, config, descartados, estado, fusionar, hilos, lecturas, listas, mb, men_fuente, menciones, nav, p_estado_prev, previos, salida, seg_mb, sin_pareja, solo = c.bc, c.config, c.descartados, c.estado, c.fusionar, c.hilos, c.lecturas, c.listas, c.mb, c.men_fuente, c.menciones, c.nav, c.p_estado_prev, c.previos, c.salida, c.seg_mb, c.sin_pareja, c.solo
     if fusionar:
         salida = _fusionar(salida, previos, c.ventana_desde, c.hoy, int((config.get("recogida") or {}).get("descripciones_max", 5)), getattr(c, "fuera", None))
+        descartados = descartados + caducados(salida, previos, getattr(c, "fuera", None))
     if (copia := getattr(mb, "detalles", None)):
         nuevos = completar_con_la_copia(salida, copia, set(config["reglas"].get("idiomas_permitidos", ["eng"])), {p.get("mbid") for p in previos.values()})
         log("  de la copia de MusicBrainz, sin preguntar: " + " · ".join(f"{n} {k}" for k, n in nuevos.items()))
@@ -647,9 +648,12 @@ def fase_escribir(c):
     estado["menciones"] = {"total": len(menciones), "sin_pareja": sin_pareja, "emparejadas": len(menciones) - sin_pareja,
                            "por_fuente": {k: dict(v) for k, v in sorted(men_fuente.items())}}
     datos_io.escribir(config, "candidato", salida, default=_iso)     # N9.102-P4: almacén (solo los meses que cambian) + JSON si hay doble escritura
+    antes = list(previos.values()) if fusionar else []
     if fusionar and datos_io.existe(config, "descartado"):
-        descartados = fusionar_descartados(datos_io.leer(config, "descartado"), descartados, salida, set(solo) if solo else None,
-                                           c.ventana_desde.isoformat(), c.lectura_desde.isoformat() if c.incremental or c.desde > c.ventana_desde else "")
+        desc_antes = datos_io.leer(config, "descartado")
+        antes += [] if solo else desc_antes           # con --solo, el descarte de una fuente releída que ya no sale se quita a propósito
+        descartados = fusionar_descartados(desc_antes, descartados, salida, set(solo) if solo else None,
+                                           c.lectura_desde.isoformat() if c.incremental or c.desde > c.ventana_desde else "")
     datos_io.escribir(config, "descartado", sorted(descartados, key=lambda x: x["motivo"]), default=_iso)
     if solo and os.path.exists(ruta(config["rutas"]["estado_fuentes"])):
         with open(ruta(config["rutas"]["estado_fuentes"]), encoding="utf-8") as fe:
@@ -661,6 +665,7 @@ def fase_escribir(c):
         estado["fecha_lectura_parcial"], estado["fecha"] = estado["fecha"], previo_estado.get("fecha", estado["fecha"])
         # los bloqueos de las demás webs siguen apuntados (regla del usuario: avisar de cada bloqueo)
         estado["hosts_bloqueados"] = {**(previo_estado.get("hosts_bloqueados") or {}), **(estado.get("hosts_bloqueados") or {})}
+    guardados = 0
     if os.path.exists(p_estado_prev):      # lo escriben otras fases: una recogida nueva no lo borra
         try:
             de_otras = json.load(open(p_estado_prev, encoding="utf-8"))
@@ -668,6 +673,12 @@ def fase_escribir(c):
             de_otras = {}
         if de_otras.get("busqueda_inversa"):
             estado.setdefault("busqueda_inversa", de_otras["busqueda_inversa"])
+        guardados = int((de_otras.get("rastro") or {}).get("candidatos") or 0)
+    # N9.679: qué se ha leído (o ya estaba) y no ha quedado en ningún sitio, y cuántos candidatos de la carga anterior no estaban al empezar esta (el 14-dic se borraron todos)
+    estado["rastro"] = {"candidatos": len(salida), "faltaban_al_empezar": max(0, guardados - len(previos)),
+                        **sin_rastro(c.items, antes, salida, descartados, {k for x in previas.values() for k in x})}
+    if estado["rastro"]["total"] or estado["rastro"]["faltaban_al_empezar"]:
+        log(f"  !! sin rastro: {estado['rastro']}")
     _escribir(ruta(config["rutas"]["estado_fuentes"]), estado)
     log(f"Discos: {len(salida)} · descartados: {len(descartados)} · peticiones: {nav.peticiones}")
     caidas = sorted(f["id"] for f, r in lecturas if r.estado == "caida")
