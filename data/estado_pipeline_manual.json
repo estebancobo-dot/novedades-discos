@@ -1,135 +1,49 @@
 {
  "modo": "incremental",
- "inicio": "2026-12-27T08:14:49+00:00",
- "terminada": true,
+ "inicio": "2026-12-27T12:08:29+00:00",
+ "terminada": false,
  "fases": {
   "titulares": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-27T08:14:49+00:00"
-  },
-  "recoger": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-27T08:14:49+00:00"
-  },
-  "enriquecer": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-27T08:14:49+00:00"
+   "fin": "2026-12-27T12:08:29+00:00"
   },
   "criticas": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-27T08:14:49+00:00"
+   "fin": "2026-12-27T12:08:29+00:00"
   },
   "busqueda_inversa": {
    "estado": "hecha",
    "nota": "no pedida (--fases)",
-   "fin": "2026-12-27T08:14:49+00:00"
+   "fin": "2026-12-27T12:08:29+00:00"
   },
-  "clasificar": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-27T08:14:49+00:00"
-  },
-  "artistas": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-27T08:14:49+00:00"
-  },
-  "sellos": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-27T08:14:49+00:00"
-  },
-  "informe": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-27T08:14:49+00:00"
-  },
-  "referencias": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-27T08:14:49+00:00"
-  },
-  "validar": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-27T08:14:49+00:00"
-  },
-  "auditoria": {
-   "estado": "hecha",
-   "nota": "no pedida (--fases)",
-   "fin": "2026-12-27T08:14:49+00:00"
-  },
-  "portadas": {
-   "estado": "hecha",
-   "inicio": "2026-12-27T08:14:49+00:00",
-   "segundos": 2,
-   "estimado_seg": 2,
-   "fin": "2026-12-27T08:14:54+00:00",
-   "pasadas": 1,
-   "desviacion_pct": 0.0,
-   "servicios": {
-    "estebancobo-dot.github.io": {
-     "red": 7,
-     "cache": 0,
-     "304": 0,
-     "404_cache": 0,
-     "errores": 0,
-     "ms": 554,
-     "no_hallados": 2,
-     "hallados": 5,
-     "bytes": 1687986
-    }
-   },
-   "peticiones": 7
-  },
-  "web": {
-   "estado": "hecha",
-   "inicio": "2026-12-27T08:14:57+00:00",
-   "segundos": 33,
-   "estimado_seg": 53,
-   "fin": "2026-12-27T08:15:32+00:00",
-   "pasadas": 1,
-   "desviacion_pct": -37.7
+  "recoger": {
+   "estado": "en_curso",
+   "inicio": "2026-12-27T12:08:29+00:00",
+   "segundos": 0,
+   "estimado_seg": 1211
   }
  },
  "ejecucion": {
-  "id": "52079762971-1",
+  "id": "52105906594-1",
   "rama": "main",
-  "sha": "59010c759c",
-  "fecha": "2026-12-27T08:14:49+00:00",
+  "sha": "d449e102ca",
+  "fecha": "2026-12-27T12:08:29+00:00",
   "modo": "incremental"
  },
  "manual": true,
  "pedido": {
-  "fases": "portadas,web",
+  "fases": "-titulares,-criticas,-busqueda_inversa",
   "desde": null,
-  "solo": null,
+  "solo": "radar_deezer",
   "fechas": null
  },
  "pasadas": [
   {
-   "id": "52079762971-1",
-   "codigo": "59010c759c",
-   "fecha": "2026-12-27T08:14:49+00:00"
+   "id": "52105906594-1",
+   "codigo": "d449e102ca",
+   "fecha": "2026-12-27T12:08:29+00:00"
   }
- ],
- "contadores": {
-  "estebancobo-dot.github.io": {
-   "red": 7,
-   "cache": 0,
-   "304": 0,
-   "404_cache": 0,
-   "errores": 0,
-   "ms": 554,
-   "no_hallados": 2,
-   "hallados": 5,
-   "bytes": 1687986
-  }
- },
- "renovada": "2026-12-27T08:15:32+00:00",
- "fin": "2026-12-27T08:15:34+00:00"
+ ]
 }
