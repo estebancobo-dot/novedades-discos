@@ -1,13 +1,13 @@
 # Estado del proyecto
 
-Escrito solo el 2026-12-27 13:17 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-27T13:17:15+00:00.
+Escrito solo el 2026-12-27 20:19 UTC (proceso y validación: `python -m scraper.estado`). Última validación: 2026-12-27T13:17:15+00:00.
 
 ## Cuánto está hecho
 
 - **Requisitos**: 348 de 360 en verde (**97 %**) · 🟡 aviso 6 · 🔴 fallo 1 · ⚫ sin comprobar 5
 - **Tus peticiones del chat**: 218 de 319 cumplidas (**68 %**); 75 pendientes, 26 sin nada que las compruebe y 1 rechazada por una regla tuya
 - **Fases de la web**: W1 20/20 · W2 20/20 · W3 3/3 · W4 2/2 · W5 3/3 · W6 5/5 · W7 9/9 · W8 18/18 · W9 9/9 · W10 7/7 · W11 5/5 · W12 36/36 · W13 10/10 · W14 19/19 · W15 8/8 · W16 4/4 · W17 5/5 · W18 3/3 · W19 8/8 · W20 7/7 · W21 2/2 · W22 1/1 · W23 3/3 · W24 4/4 · W25 4/4 · W26 3/3 · W27 22/22
-- **Tareas cerradas**: 701 hechas · 661 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
+- **Tareas cerradas**: 703 hechas · 663 citan una prueba (que esa prueba sea buena está por medir) · **13 aceptadas por ti**
 
 ## Publicado, a la espera de que digas si vale
 
@@ -15,8 +15,8 @@ Escrito solo el 2026-12-27 13:17 UTC (proceso y validación: `python -m scraper.
 
 ## Fase siguiente: revisarlo todo, uno a uno
 
-- 966 de las 966 tareas cerradas, por volver a comprobar (`data/tareas_cerradas`).
-- 1 de los 347 ficheros han cambiado desde que se leyeron enteros (la lista: `python -m scraper.repaso`).
+- 968 de las 968 tareas cerradas, por volver a comprobar (`data/tareas_cerradas`).
+- 0 de los 359 ficheros han cambiado desde que se leyeron enteros (la lista: `python -m scraper.repaso`).
 
 ## En marcha
 
@@ -24,12 +24,12 @@ Escrito solo el 2026-12-27 13:17 UTC (proceso y validación: `python -m scraper.
 
 ## Qué falta para terminar
 
-**32 tareas abiertas** (la lista entera, por orden, en `docs/tareas.md`). «A medias» = hecha en parte, o hecha y a la espera de verla en una carga o en la web.
+**42 tareas abiertas** (la lista entera, por orden, en `docs/tareas.md`). «A medias» = hecha en parte, o hecha y a la espera de verla en una carga o en la web.
 
 | Bloque | Sin empezar | A medias |
 |---|---:|---:|
-| 0. Ciclo de datos: análisis antes de seguir | 7 | 4 |
-| 1. Fotos y rapidez en todas las pantallas | 0 | 7 |
+| 0. Ciclo de datos: análisis antes de seguir | 9 | 5 |
+| 1. Fotos y rapidez en todas las pantallas | 1 | 13 |
 | 5. Discos y géneros correctos y completos | 0 | 2 |
 | 9. Orden interno, lo último | 2 | 1 |
 | 10. Esperan una decisión tuya | 6 | 1 |
