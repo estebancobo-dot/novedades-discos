@@ -33,8 +33,8 @@ Los 9 ficheros son scripts normales con `defer` y comparten variables globales: 
 ### Pantallas
 - Cada pantalla sirve a un caso de uso de `data/modelo.yaml` (tabla en `docs/requisitos.md`). Si no ayuda a ninguno, no se añade.
 - **Cabecera** (N9.613), en móvil una fila: nombre, lupa y Filtros. En un artista, un género, un sello o una búsqueda: «←», dónde estás, lupa y Filtros (`paginaActual()`); lo que dice el título no se repite como chip.
-  El campo de buscar se abre con la lupa y ocupa la fila. Debajo, como mucho, las familias; los filtros puestos salen como chips que se quitan. No añadir filas: el primer disco empieza antes del 23 % (`listados.spec.cjs`).
-  En el ordenador caben además el buscador y las fechas rápidas. Sin pasos detrás, «←» sube: de un género a Géneros, de un sello a Sellos.
+  El campo de buscar se abre con la lupa y ocupa la fila. Debajo, la única fila fija al bajar: géneros, número, orden y vista (`ponerMandos`); la otra se va y vuelve con el dedo (`moverCab`, N9.689). Fechas y filtros puestos, fuera de lo fijo. No añadir filas (`listados.spec.cjs`).
+  En el ordenador cabe además el buscador. Sin pasos detrás, «←» sube: de un género a Géneros, de un sello a Sellos.
   Cinco destinos: Novedades, Lo mejor, Explorar (géneros y sellos), Próximos, Mi música. Barra inferior por debajo de 760 px; dentro de la cabecera desde ahí.
 - **Navegación** (N9.616, N9.636; mensajes 545 y 546; `01-base.js`, `NAV` y `mostrar()`, la única puerta para cambiar de pantalla). Dos direcciones. *Hacia dentro*: lista → disco → otro disco → artista; cada uno es un paso y «atrás» (la flecha de la web y la del móvil) deshace
   uno, con sus filtros, el mismo disco a la misma altura y lo leído de la ficha. *Hacia los lados*: el menú, visible también en un disco y en un artista, con la sección de la que cuelgan marcada. **Cada sección guarda su lista, sus filtros y su sitio y no se los pasa a las demás**; tocar la que ya está abierta cierra lo de dentro y, si no hay nada, sube arriba. Un filtro nuevo es un paso y empieza arriba.

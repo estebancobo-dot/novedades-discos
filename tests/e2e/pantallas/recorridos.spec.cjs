@@ -83,7 +83,7 @@ test('un disco sin críticas no ofrece el acceso «Crítica», y uno con crític
 test('con la letra del teléfono al doble, el menú de abajo y los botones siguen en la pantalla', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'solo el móvil agranda la letra por su cuenta'); await abrir(page);
   await page.addStyleTag({ content: 'body{-webkit-text-size-adjust:200%;text-size-adjust:200%}' });
-  expect(await page.evaluate(() => [...document.querySelectorAll('#secciones button, #abrirFiltros, #abrirBuscar, .barra-lista button, .barra-lista .vista-sel')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1); }).map(e => e.id || e.className))).toEqual([]);
+  expect(await page.evaluate(() => [...document.querySelectorAll('#secciones button, #abrirFiltros, #abrirBuscar, .barra-lista button, .barra-lista .vista-sel, #mandos .vista-sel')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1); }).map(e => e.id || e.className))).toEqual([]);
   await page.locator('#abrirBuscar').click(); expect((await page.locator('#q').boundingBox()).width, 'el buscador se queda sin sitio').toBeGreaterThan(110);
 });
 

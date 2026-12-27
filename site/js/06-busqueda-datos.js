@@ -666,11 +666,11 @@ function listaParcialValida(tandas = estado.tandas) {
 // El total de la cabecera («1.234 discos») cuenta solo lo cargado: lleva «+» hasta que llegan todos los años y entonces se corrige en su sitio (sin repintar la lista)
 function totalCabecera(antes, despues) {
   const span = $("#contenido .barra-lista > .b-n"); if (!span) return;
-  const tn = [...span.childNodes].reverse().find(n => n.nodeType === 3 && n.nodeValue.includes(antes)); if (tn) tn.nodeValue = tn.nodeValue.replace(antes, despues);
+  const tn = [...span.childNodes].reverse().find(n => n.nodeType === 3 && n.nodeValue.includes(antes)); if (tn) tn.nodeValue = tn.nodeValue.replace(antes, despues); ponerCuenta();
 }
 // N9.564: en la portada, la vista compacta se quedaba con el total de lo primero que llega (1.497 de 4.141)
 function totalTabla() {
-  const n = $('#contenido [data-seccion="tabla"] .b-n'); if (n && !necesitaCompleto() && !estado.artista) n.textContent = t("discos.n", { n: DATOS.discos.filter(d => pasa(d)).length });
+  const n = $('#contenido [data-seccion="tabla"] .b-n'); if (n && !necesitaCompleto() && !estado.artista) { n.textContent = t("discos.n", { n: DATOS.discos.filter(d => pasa(d)).length }); ponerCuenta(); }
 }
 function completarParcial(carga) {
   const turno = TURNO_PINTADO, n0 = FMT.num.format(DATOS.discos.filter(d => pasa(d)).length);

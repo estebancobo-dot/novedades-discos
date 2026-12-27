@@ -21,7 +21,7 @@ for (const semilla of [1, 2, 3, 4]) test(`un paseo largo: cada vuelta deja la pa
   const rueda = async y => { await page.evaluate(y => { const c = document.querySelector('#ficha[open]') || document.scrollingElement; dispatchEvent(new WheelEvent('wheel', { deltaY: y })); c.scrollBy(0, y); }, y); return true; };
   const HECHO = { menu: () => tocar('#ficha[open] [data-destino], #secciones [data-destino]', az(9)), genero: () => tocar('#familias button', az(9)), disco: () => tocar('#contenido .tarjeta[data-id]', az(9)), artista: () => page.evaluate(() => { const b = document.querySelector('#ficha[open] #fichaArtista'); b?.click(); return !!b; }),
     parecido: () => page.evaluate(n => { const l = document.querySelectorAll('#ficha[open] [data-abrir]'); l[n % (l.length || 1)]?.click(); return l.length > 0; }, az(9)), todo: () => tocar('#contenido .ver-todo', az(9)),
-    orden: () => page.evaluate(n => { const s = document.querySelector('#ficha[open]') ? null : document.querySelector('#contenido select[data-orden-vista]'); if (!s) return false; s.selectedIndex = n % s.options.length; s.dispatchEvent(new Event('change', { bubbles: true })); return true; }, az(5)) };
+    orden: () => page.evaluate(n => { const s = document.querySelector('#ficha[open]') ? null : [...document.querySelectorAll('select[data-orden-vista]')].find(x => x.checkVisibility()); if (!s) return false; s.selectedIndex = n % s.options.length; s.dispatchEvent(new Event('change', { bubbles: true })); return true; }, az(5)) };
   const QUE = ['menu', 'menu', 'menu', 'genero', 'disco', 'disco', 'disco', 'artista', 'artista', 'parecido', 'orden', 'todo', 'bajar', 'bajar', 'bajar', 'subir', 'flecha', 'atras', 'atras', 'atras', 'atras', 'adelante'];
   let pila = [await firma(page)], i = 0; const hecho = []; let vueltas = 0;
   for (let k = 0, giros = 0; k < 40 && giros < 400; giros++) {
@@ -62,7 +62,7 @@ test('cada sección recuerda sus filtros y su sitio, y no se los pasa a las dem�
 });
 
 test('tras elegir en un desplegable con el dedo no se queda el recuadro; con el teclado sí sale', async ({ page }) => {
-  await preparar(page); await page.goto('./?familia=country'); await lista(page); const s = page.locator('#contenido select[data-orden-vista]'), borde = () => s.evaluate(e => getComputedStyle(e).outlineStyle);
+  await preparar(page); await page.goto('./?familia=country'); await lista(page); const s = page.locator('select[data-orden-vista]:visible'), borde = () => s.evaluate(e => getComputedStyle(e).outlineStyle);
   await s.click(); await s.focus(); expect(await borde()).toBe('none');
   await page.reload(); await lista(page); await page.keyboard.press('Shift'); await s.focus(); expect(await borde()).not.toBe('none'); expect(await page.evaluate(() => document.documentElement.classList.contains('con-teclado'))).toBe(true);
 });

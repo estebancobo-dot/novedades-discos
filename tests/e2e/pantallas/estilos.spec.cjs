@@ -93,7 +93,7 @@ for (const estilo of ['revista', 'vinilo', 'escenario', 'fanzine']) test(`${esti
   await page.addInitScript(e => localStorage.setItem('nd:estilo', JSON.stringify(e)), estilo); await preparar(page);
   let suelta; const espera = new Promise(r => { suelta = r; }), total = page.locator('#contenido .barra-lista > .b-n').first(), dice = async () => +(await total.textContent()).replace(/\D/g, '');
   await page.route(/data\/(inicio_resto|genero\/f-country-2025)\.json/, async r => { await espera; await r.continue(); });
-  await page.goto('./?familia=country'); await expect(total).toBeVisible();
+  await page.goto('./?familia=country'); await expect(total).toBeAttached();
   const recuento = await page.evaluate(() => Object.values(DATOS.cuentas['f-country']).reduce((s, n) => s + n, 0)); expect(await dice()).toBe(recuento);
   const mitad = await page.evaluate(() => { const d = new Date(DATOS.desde_inicio + 'T00:00Z'); d.setUTCDate(d.getUTCDate() + 3); return d.toISOString().slice(0, 10); });
   await page.goto(`./?familia=country&desde=${mitad}`); await expect(total).toContainText('+'); await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await page.waitForTimeout(400); suelta();

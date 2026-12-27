@@ -2,9 +2,9 @@
 
 Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arriba abajo. Una tarea se cierra cuando su comprobación pasa y se ha visto en la web publicada.
 
-**32 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 703 hechas, 106 unidas a otra y 159 descartadas.
+**33 abiertas** en 6 bloques. Cerradas (con su motivo, en `data/tareas_cerradas.yaml`): 703 hechas, 106 unidas a otra y 159 descartadas.
 
-## 0. Ciclo de datos: análisis antes de seguir (11)
+## 0. Ciclo de datos: análisis antes de seguir (12)
 
 1. **N9.652** · en curso — El radar de Deezer solo mira a los 6.000 primeros artistas por orden alfabético (hasta la K) de 13.432: se recorta la lista antes de poner delante a los que hace más que no se miran (scraper/radar.py, `nombres[:maximo]`). Además, en la carga corta solo acepta discos de los últimos 21 días, pero la vuelta completa a los artistas tarda más: lo que salga entre dos visitas se pierde. Encontrado el 24-dic leyendo el código y comprobado con data/cache/radar_deezer.json (las dos últimas lecturas, 22 y 23-dic, preguntaron por artistas de la A a la F)
    - Se comprueba: Prueba con más artistas que el tope: en cargas seguidas se pregunta por todos, y un disco salido entre dos visitas entra. Tras una carga en GitHub, artistas de todas las letras en radar_deezer.json, y cuántos discos nuevos da
@@ -30,6 +30,8 @@ Lo escribe `python -m scraper.tareas` desde `data/tareas.yaml`. Se hace de arrib
    - Se comprueba: Las 16 parejas en verde en Pruebas y el paso de gestos en verde en «Publicar la web»
 32. **N9.688** — Mensaje 678 (27-dic): al bajar se llegaba a un final falso (se veía el pie de la página) y luego salían discos sin cargar, en todas las vistas. Causa: la página solo medía lo ya escrito, de 30 en 30. Ahora mide desde que se abre lo que ocupan todos los discos: los trozos sin escribir guardan su sitio y se escriben al acercarse, y el pie no se enseña si falta algo. También la portada, por semanas. Medido aquí: country (2.530) al final de verdad en 1 s como mucho; los 22.313, en 1,7 s; además, volver de un salto a discos ya vistos dejaba la pantalla en blanco un instante
    - Se comprueba: `tests/e2e/gestos.cjs` («el final es el final», 4 estilos × 4 vistas) en verde en Pruebas y en la web publicada
+33. **N9.689** — Mensaje 680 (27-dic): la cabecera del móvil salía de golpe (97 px con subir 8) y ocupaba tres filas con la del número y la vista. Ahora número de discos, géneros, orden y vista van en una sola fila, la única que se queda fija (45 px); la del nombre, la lupa y los filtros se va y vuelve pegada al dedo. Las fechas (ordenador y tableta) y los filtros puestos salen de lo fijo. Primer disco de un género: de 207 a 143 px; con filtros, de 259 a 195
+   - Se comprueba: tests/e2e/pantallas/listados.spec.cjs («vuelve pegada al dedo» y «el primer disco empieza arriba», topes nuevos) en verde en Pruebas y sobre la web publicada; medida la publicada en las 10 pantallas, 4 estilos, español e inglés
 
 ## 1. Fotos y rapidez en todas las pantallas (7)
 

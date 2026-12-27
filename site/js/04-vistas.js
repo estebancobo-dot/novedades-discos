@@ -37,12 +37,17 @@ function rejillaFama(ds, minimo = MIN_VISIBLES, conHeroe = false, clase = "") {
        <div class="rejilla" hidden data-plegados="${esc(resto.map(d => d.id).join(" "))}"></div>` : "");
 }
 
+// Las semanas anteriores se bajan antes de llegar a ellas, cuando se acaban las fotos que preparar (pedirFotos): si no, bajando deprisa sus portadas llegaban tarde. `toca`: ya se ha llegado y se escriben al venir
+function traerAntes(mas) {
+  const v = VISTAS.actual;
+  mas.traer ||= traerSemanas().then(() => { mas.traer = null; if (!mas.isConnected || v !== VISTAS.actual) return; if (mas.toca) { mas.toca = false; mas.onclick(); } else revisarFotos(); });
+}
 function conectarMas() {
   const mas = $("#mas");
   mas?.classList.remove("espera");
   if (mas) mas.onclick = () => { const v = VISTAS.actual;
     if (!mas.hasAttribute("data-resto") || !faltaPortada() || v?.lista?.hay?.(estado.tandas + 1)) pintarMas();
-    else if (!mas.traer) mas.traer = traerSemanas().then(() => { mas.traer = null; if (mas.isConnected && v === VISTAS.actual) mas.onclick(); }); };      // portada: las semanas anteriores se bajan al llegar a ellas (N9.102-4.9, N9.685)
+    else { mas.toca = true; traerAntes(mas); } };      // portada: las semanas anteriores (N9.102-4.9, N9.685)
   reservar(); rellenar(); alVagar(medirTrozos);
   // carga continua: al acercarse el botón "Ver más", se pinta la tanda siguiente (el botón sigue para teclado)
   observadorMas?.disconnect();

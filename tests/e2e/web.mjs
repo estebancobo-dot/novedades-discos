@@ -70,7 +70,7 @@ async function enFiltros(p, fn) { await abrirFiltros(p); await p.waitForTimeout(
 // N9.614: Filtros es una lista de líneas plegadas; «linea» abre la que contiene lo que se va a tocar
 const linea = async (p, sel) => { const l = p.locator('#panel .linea', { has: p.locator(sel) }).first(); if (!await l.evaluate(e => e.open)) await l.locator('summary').first().click(); };
 const ordenar = (p, o) => enFiltros(p, async () => { await linea(p, '#orden'); await p.selectOption('#orden', o); });
-const vista = async (p, v) => { const s = p.locator('#contenido [data-vista-sel]').first(); if (await s.isVisible()) await s.selectOption(v); else await p.locator(`#contenido [data-vista="${v}"]`).first().click(); await p.waitForTimeout(250); };
+const vista = async (p, v) => { const s = p.locator(':is(#contenido, #mandos) [data-vista-sel]:visible').first(); if (await s.count()) await s.selectOption(v); else await p.locator(`#contenido [data-vista="${v}"]`).first().click(); await p.waitForTimeout(250); };
 // N9.613: en el móvil las fechas están en Filtros; en el ordenador, también a la vista
 const fecha = async (p, k) => { const b = p.locator(`#rapidos button[data-rapido="${k}"]`); if (await b.isVisible()) return b.click(); await enFiltros(p, async () => { await linea(p, '#rapidosPanel'); await p.click(`#rapidosPanel button[data-rapido="${k}"]`); }); };
 // N9.612: en las páginas (artista, géneros, sello) el campo de buscar se abre con la lupa
@@ -511,7 +511,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   comprobar(await p.evaluate(() => getComputedStyle(document.body).overflow) !== 'hidden', 'al cerrar el panel, la página vuelve a desplazarse');
   // E12 y E1: filtros rápidos de fecha a la vista (sin abrir Filtros): 5 arriba (recientes, semana, 30 días, año, todas)
   // y todos en Filtros → Fechas (4-dic: menos cosas arriba; «Próximos» ya es una sección de la barra)
-  const rapidos = await p.evaluate(() => [...document.querySelectorAll('header #rapidos button[data-rapido]')].map(b => b.dataset.rapido));
+  const rapidos = await p.evaluate(() => [...document.querySelectorAll('#rapidos button[data-rapido]')].map(b => b.dataset.rapido));
   const rapidosPanel = await p.evaluate(() => [...document.querySelectorAll('#rapidosPanel button')].map(b => b.dataset.rapido));
   await fecha(p, '30'); await p.waitForTimeout(300);
   const ids30 = await p.evaluate(() => [...document.querySelectorAll('#contenido .tarjeta, #contenido .abre-ficha')].map(e => e.dataset.id));
@@ -2127,7 +2127,7 @@ for (const ancho of [360, 412, 768, 1280]) {
   comprobar(cont.app === 'novedades-discos' && cont.datos.siguiendo['artista de prueba'] === 'Artista de Prueba' && cont.datos.milista['x-1'] && cont.datos.servicio === 'tidal',
     `exportar descarga un archivo con lo guardado (${Object.keys(cont.datos).join(', ')}) y el nombre «${descarga.suggestedFilename()}»`, 'N4.26');
   await p.evaluate(() => localStorage.clear());
-  await p.reload({ waitUntil: 'networkidle' });
+  await p.goto(BASE, { waitUntil: 'networkidle' });
   await p.waitForSelector('.tarjeta');
   const vacio = await p.evaluate(() => localStorage.getItem('nd:siguiendo'));
   await p.setInputFiles('#copiaArchivo', ruta);
@@ -3464,12 +3464,12 @@ if (corre('C')) {
         fs: Math.min(...[...document.querySelectorAll('.lista .t-cita, .lista .t-sello')].map(e => parseFloat(getComputedStyle(e).fontSize)), 99) }));
       comprobar(q.n >= 1 && q.desborde <= 0 && q.solapa === 0 && q.fs >= 13, `N9.101: en la lista (412 px) hay ${q.n} frases de crítica, sin desborde (${q.desborde}), sin texto fuera de la tarjeta (${q.solapa}) y letra ≥ 13 px (${q.fs})`, 'X150');
       // N9.555 (Rate Your Music): cuatro formas de ver con botones encima del listado, también en Lo mejor, y se recuerda la elegida
-      const medir = () => p.evaluate(() => { const c = [...document.querySelectorAll('#contenido .portada')].filter(e => !e.closest('.ranking-lista > li:first-child, .con-grande + .rejilla > :first-child')).map(e => e.getBoundingClientRect()).filter(r => r.width).slice(0, 4), b = document.querySelector('#contenido .vista-sel').getBoundingClientRect();
-        return { ancho: Math.round(c[0].width), fila: c.length > 1 && c[1].top >= c[0].bottom, desborde: document.documentElement.scrollWidth - innerWidth, pulsado: document.querySelector('#contenido [data-vista-sel]')?.value, toque: Math.round(Math.min(b.width, b.height)) }; });
+      const medir = () => p.evaluate(() => { const c = [...document.querySelectorAll('#contenido .portada')].filter(e => !e.closest('.ranking-lista > li:first-child, .con-grande + .rejilla > :first-child')).map(e => e.getBoundingClientRect()).filter(r => r.width).slice(0, 4), b = document.querySelector('#mandos .vista-sel:not(.orden-sel)').getBoundingClientRect();
+        return { ancho: Math.round(c[0].width), fila: c.length > 1 && c[1].top >= c[0].bottom, desborde: document.documentElement.scrollWidth - innerWidth, pulsado: document.querySelector('#mandos [data-vista-sel]')?.value, toque: Math.round(Math.min(b.width, b.height)) }; });
       const RANGO = { rejilla: [180, 190, false], grande: [370, 390, true], lista: [86, 90, true], tabla: [40, 50, true] }, malas = [];
       for (const q of ['?desde=2000-01-01&lang=es', '?orden=mejor&lang=es']) for (const v of ['grande', 'lista', 'tabla', 'rejilla']) {
-        await listoN9(p, q); await p.waitForSelector('#contenido .vista-sel', { timeout: 20000 }); await p.selectOption('#contenido [data-vista-sel]', v);
-        await listoN9(p, q); await p.waitForFunction(x => document.querySelector('#contenido [data-vista-sel]')?.value === x, v, { timeout: 20000 }).catch(() => {});      // tras recargar sigue la elegida
+        await listoN9(p, q); await p.waitForSelector('#mandos .vista-sel', { timeout: 20000 }); await p.selectOption('#mandos [data-vista-sel]', v);
+        await listoN9(p, q); await p.waitForFunction(x => document.querySelector('#mandos [data-vista-sel]')?.value === x, v, { timeout: 20000 }).catch(() => {});      // tras recargar sigue la elegida
         const m = await medir(), [min, max, fila] = RANGO[v];
         if (m.ancho < min || m.ancho > max || m.fila !== fila || m.pulsado !== v || m.toque < 43 || m.desborde > 0) malas.push(`${q} ${v}: ${JSON.stringify(m)}`);
       }

@@ -155,8 +155,7 @@ function apuntarSitio() {
 // Coloca la pantalla recién pintada. Si le faltan datos se queda pendiente y se coloca al llegar, salvo que la persona ya la haya movido
 function ponerSitio() {
   const s = NAV.sitio; if (!s) return;
-  const cab = $(".cab"), partes = [cab, $(".cab-fila", cab)];
-  if (cab.classList.contains("oculta") !== (s.y >= 160 && EN_MOVIL.matches)) { partes.forEach(x => x.classList.add("al-momento")); cab.classList.toggle("oculta"); cab.offsetHeight; partes.forEach(x => x.classList.remove("al-momento")); }      // sin deslizarse (mensaje 597)
+  medirCab(); moverCab(s.y >= CAB.alto ? CAB.alto : 0);      // ya en su sitio, sin deslizarse (mensaje 597)
   if (!s.y) { NAV.sitio = null; scrollTo(0, 0); return; }
   if (Math.abs(scrollY - s.y) > 1) scrollTo(0, s.y);
   if (s.id) escribirDisco(s.id);

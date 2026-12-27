@@ -123,8 +123,21 @@ function colocarBotonesVista(main) {
   const titulo = $(".rejilla, .ranking-lista, .discografia", main)?.closest("section")?.querySelector("h2");
   if (titulo) { titulo.classList.add("barra-lista"); titulo.insertAdjacentHTML("beforeend", botonesVista()); }
 }
+// Mensaje 680: en el móvil, el número de discos, el orden y la vista van en la fila de los géneros (la única fija) y no en otra fila aparte. Se leen de la barra de la lista, que ahí no se enseña
+function ponerMandos() {
+  const caja = $("#mandos"), con = EN_MOVIL.matches && !$("#familias").hidden, orden = con && $("#contenido [data-orden-vista]"), vista = con && $("#contenido [data-vista]"), clave = [t("orden.etiqueta"), orden ? orden.innerHTML : "", vista ? VISTA : ""].join();
+  if (caja.clave !== clave) { caja.clave = clave;
+    caja.innerHTML = (orden ? `<label class="vista-sel orden-sel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3.5 16.5L7 20l3.5-3.5M17 20V4M13.5 7.5L17 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><select data-orden-vista aria-label="${esc(t("orden.etiqueta"))}">${orden.innerHTML}</select></label>` : "") + (vista ? selectorVista() : ""); }
+  if (orden) $("select", caja).value = estado.orden;
+  document.body.classList.toggle("con-mandos", con); ponerCuenta(); medirCab();
+}
+function ponerCuenta() {
+  const n = $("#contenido .barra-lista > .b-n")?.textContent.match(/\d[\d.,\s]*\+?/)?.[0].trim();
+  for (const b of $("#familias").children) { if (n && b.getAttribute("aria-selected") === "true") b.dataset.n = n; else delete b.dataset.n; }
+  centrar($("#familias"), $('#familias [aria-selected="true"]'));      // con el número y los mandos puestos, la fila ya mide lo que mide
+}
 function ponerVista(v) {
-  const dentro = document.activeElement?.closest?.("#contenido [data-vista], #contenido [data-vista-sel]:focus-visible");
+  const dentro = document.activeElement?.closest?.("#contenido [data-vista], :is(#contenido, #mandos) [data-vista-sel]:focus-visible");
   const main = $("#contenido"), espera = () => main.getAttribute("aria-busy") === "true", esperaba = espera();
   VISTA = v; local.set("vista", v); if (v === "tabla") estado.tandas = 1;
   actualizar();
@@ -132,7 +145,7 @@ function ponerVista(v) {
     pintar(); main.setAttribute("aria-busy", "true");
     if (VISTAS.actual) VISTAS.actual.ok = false;
   }
-  if (dentro) $(dentro.matches("select") ? "#contenido [data-vista-sel]" : `#contenido [data-vista="${v}"]`)?.focus({ preventScroll: true });
+  if (dentro) $(dentro.matches("select") ? `${EN_MOVIL.matches && !$("#familias").hidden ? "#mandos" : "#contenido"} [data-vista-sel]` : `#contenido [data-vista="${v}"]`)?.focus({ preventScroll: true });
 }
 function selectorOrdenVista() {
   return `<label class="orden-vista"><span>${t("orden.etiqueta")}</span><select data-orden-vista>${$("#orden").innerHTML.replace(` value="${estado.orden}"`, ` value="${estado.orden}" selected`).replace(`>${t("orden.fecha")}<`, `>${t(estado.q ? "orden.parecido" : hayBusqueda() && paginaActual()?.[0] !== "sello" ? "orden.meses" : "orden.fecha")}<`)}</select></label>`;      // lo que de verdad hace en cada lista: al buscar, lo que más se parece; en un género, por meses y dentro lo más conocido
@@ -190,7 +203,7 @@ function pintarRapidos() {
   $("#rapidosPanel").innerHTML = rangosRapidos().map(chip(true)).join("");      // N9.60: mismas etiquetas que arriba
 }
 
-const EN_MOVIL = matchMedia("(max-width: 759px)");
+const EN_MOVIL = matchMedia("(max-width: 759px)"); EN_MOVIL.addEventListener("change", () => { if (DATOS) ponerMandos(); });
 // N4.10 (como AllMusic) y N9.629: una semana o un mes enteros son la pantalla: su nombre en grande, con flechas al anterior y al siguiente. Un rango cualquiera, solo su nombre
 function tituloPeriodo(n) {
   const { desde, hasta } = estado, semana = lunes(desde) === desde && finSemana(desde) === hasta, mes = desde.endsWith("-01") && finMes(desde.slice(0, 7)) === hasta;
@@ -391,7 +404,7 @@ function pintar() {
   if (restaurarVista(k)) { TURNO_PINTADO++; avisarFallo(); ponerSitio(); if (FOCO_SECCION) focoEncabezado(); return; }
   VISTAS.pendiente = k; VISTAS.familia = f; VISTAS.espera = false; VISTAS.parcial = false; VISTAS.lista = null;
   pintarVista();
-  colocarBotonesVista($("#contenido")); if (FOCO_SECCION) focoEncabezado();      // N9.471 (D4)
+  colocarBotonesVista($("#contenido")); ponerMandos(); if (FOCO_SECCION) focoEncabezado();      // N9.471 (D4)
   if (faltaPorFallo()) VISTAS.espera = true;      // a medias: no se guarda para volver a ella
   VISTAS.actual = { k, f, ver: VISTAS.ver, ok: !VISTAS.espera && !VISTAS.parcial, tandas: estado.tandas, dep: depVista(), seq: VISTAS.seq, lista: VISTAS.lista, clases: $("#contenido").className };
   ponerSitio(); avisarFallo();

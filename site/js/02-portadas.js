@@ -63,7 +63,7 @@ function restaurarVista(k) {
   main.className = v.clases; main.replaceChildren(...v.nodos);      // (las clases, las de cuando se pintó: al guardarla ya son las de la pantalla siguiente, y volvía con la maquetación del artista)
   estado.tandas = v.tandas; olvidarHuecos(); FILA = null;
   const { nodos, aviso, ...actual } = v; VISTAS.actual = actual;
-  anunciar(v.aviso); pintarMeses(); conectarMas(); seguirPerezosa();
+  anunciar(v.aviso); pintarMeses(); conectarMas(); seguirPerezosa(); ponerMandos();
   for (const n of main.querySelectorAll(".saltos")) if (n.marcar) PESTANAS.add(n);
   return true;
 }
@@ -287,6 +287,7 @@ function pedirFotos() {
       const l = (FOTOS.tanda - estado.tandas - 1) * discosPorTanda() < faltan ? v.lista.fotos(FOTOS.tanda) : null; if (!l) break;
       FOTOS.tanda++; FOTOS.cola = l;
     }
+    const m = $("#mas[data-resto]"); if (m && FOTOS.movida && !lenta && faltaPortada() && (FOTOS.tanda - estado.tandas - 1) * discosPorTanda() < faltan) traerAntes(m);
   }
   if (lenta) return;
   for (let i = a - 1; i >= 0; i--) { if (!libre()) return; pedir(imgs[i]); }
