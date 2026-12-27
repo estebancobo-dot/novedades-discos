@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-27T05:37:04+00:00",
+ "fecha": "2026-12-27T06:26:47+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -312,7 +312,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 50
+   "rojo_seguidas": 51
   },
   "R27": {
    "estado": "ok",
@@ -3688,7 +3688,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "consolidar",
-   "rojo_seguidas": 2
+   "rojo_seguidas": 3
   },
   "X314": {
    "estado": "ok",
@@ -3709,9 +3709,9 @@
     "metal": 4178,
     "rock": 3286,
     "indiepop": 4508,
-    "country": 2527,
+    "country": 2530,
     "hardrock": 1926,
-    "folk": 2889,
+    "folk": 2891,
     "punkgarage": 2279,
     "blues": 920
    },
@@ -3732,15 +3732,14 @@
   },
   "descartes_con_resenas": {
    "estado": "aviso",
-   "valor": 6,
-   "detalle": "descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados",
+   "valor": 5,
+   "detalle": "descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 1 ya revisados",
    "ejemplos": [
     "Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)",
     "Aja Ireland – Cryptid: clasificación: fuente mixta y ningún subgénero de la taxonom",
     "Femi Kuti – Journey Through Life: clasificación: fuente mixta y ningún subgénero de la taxonom",
     "LIFE – LIFE: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "Croz Boyce – Croz Boyce: clasificación: fuente mixta y ningún subgénero de la taxonom",
-    "Gary Stewart – One Track Mind: tipo excluido: Compilation"
+    "Croz Boyce – Croz Boyce: clasificación: fuente mixta y ningún subgénero de la taxonom"
    ]
   },
   "registros_danados": {
@@ -3757,7 +3756,7 @@
   },
   "titulos_de_noticia": {
    "estado": "aviso",
-   "valor": 265,
+   "valor": 267,
    "detalle": "la web no los enseña y siguen en los datos: recopilatorios, bandas sonoras y EP según el título o la reseña, títulos en otro alfabeto y discos que nadie más confirma",
    "ejemplos": [
     "GUILD MERCHANT – キャップストーン",
@@ -3787,10 +3786,10 @@
     "2025-04": 1007,
     "2025-05": 1115,
     "2025-06": 956,
-    "2025-07": 761,
+    "2025-07": 762,
     "2025-08": 963,
-    "2025-09": 1051,
-    "2025-10": 1293,
+    "2025-09": 1053,
+    "2025-10": 1294,
     "2025-11": 947,
     "2025-12": 531,
     "2026-01": 828,
@@ -3800,7 +3799,7 @@
     "2026-05": 1062,
     "2026-06": 908,
     "2026-07": 763,
-    "2026-08": 852,
+    "2026-08": 853,
     "2026-09": 962,
     "2026-10": 1241,
     "2026-11": 815,
@@ -3839,7 +3838,7 @@
   "coherencia_fuentes": {
    "estado": "ok",
    "valor": 94.7,
-   "detalle": "4238 de 4476; mínimo 90.0 %",
+   "detalle": "4240 de 4478; mínimo 90.0 %",
    "ejemplos": [
     "Sunny Bleau and The Moons – Passion & Regrets: fuente de blues, subgéneros ['indie-pop']",
     "moe. – Circle of Giants: fuente de country, subgéneros ['prog-rock']",
@@ -3921,9 +3920,9 @@
   "generos_apoyados": {
    "estado": "aviso",
    "valor": 0,
-   "detalle": "etiquetas que sostienen solas demasiados discos; 8.3 % sin subgénero",
+   "detalle": "etiquetas que sostienen solas demasiados discos; 8.4 % sin subgénero",
    "ejemplos": [
-    "8.3 % de los discos sin subgénero (tope 8 %)"
+    "8.4 % de los discos sin subgénero (tope 8 %)"
    ]
   },
   "taxonomia_traducida": {
@@ -4060,7 +4059,7 @@
      0
     ],
     "americanahighways": [
-     106,
+     107,
      30
     ],
     "heavyharmonies": [
@@ -4088,12 +4087,12 @@
      0
     ],
     "pauseandplay": [
-     287,
+     288,
      4
     ],
     "wikipedia": [
      542,
-     50
+     49
     ],
     "pitchfork_proximos": [
      28,
@@ -4389,8 +4388,8 @@
   },
   "discos_de_las_listas": {
    "estado": "ok",
-   "valor": 41,
-   "detalle": "de 3674 discos de las listas, 3357 están en la web, 276 apartados por una regla (no es nuevo: 98, ep: 96, fuera de la ventana: 39, no es un disco: 18, tipo excluido: 17, single: 6) y 41 faltan (1.1 %, tope 5 %)",
+   "valor": 43,
+   "detalle": "de 3674 discos de las listas, 3357 están en la web, 274 apartados por una regla (no es nuevo: 98, ep: 96, fuera de la ventana: 39, no es un disco: 18, tipo excluido: 15, single: 6) y 43 faltan (1.2 %, tope 5 %)",
    "ejemplos": [
     "2025 · Jesse Lovelock and the Velvet Voices – Self-Titled: sin rastro",
     "2025 · Classic Rock – Best Of 2025 Edition: sin fecha conocida",
@@ -4400,8 +4399,8 @@
     "2025 · Aki Onda – In the Depth of Illusion: A Soundtrack for Nervous Magic Lantern: sin rastro",
     "2025 · Chime Oblivion – Chime Oblivion: sin rastro",
     "2025 · Silkmoney – Who Waters the Wilting Giving Tree Once the Leaves Dry Up and Fruits No Longer Bear?: sin rastro",
-    "2025 · Julia Reidy – Ghost / Spirit: sin rastro",
-    "2025 · Goldstar – Imperial Triumphant: sin rastro"
+    "2025 · Makaya McCraven – Off the Record: otro género (según la descripción de la fuente)",
+    "2025 · Julia Reidy – Ghost / Spirit: sin rastro"
    ]
   },
   "anios_por_plantilla": {
@@ -4433,7 +4432,7 @@
   "modelo_de_datos": {
    "estado": "ok",
    "valor": 0,
-   "detalle": "datos que no cumplen data/modelo.yaml, de 22305 discos y 16821 artistas; sin unir a su artista 1279; unidos a un artista sin ficha todavía 18",
+   "detalle": "datos que no cumplen data/modelo.yaml, de 22310 discos y 16821 artistas; sin unir a su artista 1280; unidos a un artista sin ficha todavía 20",
    "ejemplos": [
     "pale-jay-low-end-love-songs-instrumentals",
     "if-i-were-you-wither-without-instrumental",
@@ -4443,8 +4442,8 @@
     "kentucky-gentlemen-rhinestone-revolution",
     "poison-idea-never-too-old-to-motorhead-final-chapter",
     "jonathan-and-abigail-peyton-how-weve-come-so-far",
-    "wingdings-wingdings",
-    "black-swan-ruins-and-roses"
+    "tom-speight-perfect-strangers",
+    "pentatonix-christmas-in-the-city"
    ]
   },
   "sellos_revisados": {
@@ -4456,12 +4455,12 @@
     "A.S.A.B | B@ Records",
     "Atlantic | Atlantic Records UK",
     "Cadiz Entertainment | Cadiz Music",
-    "Columbia | RECORDS Label, LLC / Columbia",
+    "Columbia | RECORDS Label / Columbia | RECORDS Label, LLC / Columbia",
+    "Community Music | Community Music Group | Community Records",
     "Eclipse Music | Eclipse Records",
-    "Epic | Epic Records UK | epic label",
+    "Free Lunch Records / Warner | Free Lunch/Warner Records",
     "Good Time Music | Good Time Records",
-    "Leaf | The Leaf Label",
-    "MR AND MRS SWIM LLC | Mr & Mrs Swim Records"
+    "Iris Music | Iris Records"
    ]
   },
   "ids_unicos": {
@@ -4473,19 +4472,19 @@
   "cobertura_campos": {
    "estado": "ok",
    "valor": {
-    "portada": 97.5,
+    "portada": 97.1,
     "fecha_exacta": 96.0,
     "sello": 90.7,
     "pistas": 95.8,
     "subgenero": 82.5,
     "enlace_escucha": 93.0
    },
-   "detalle": "21969 discos ya publicados",
+   "detalle": "21974 discos ya publicados",
    "ejemplos": []
   },
   "cobertura_portadas": {
    "estado": "ok",
-   "valor": 97.5,
+   "valor": 97.1,
    "detalle": "mínimo 95 %",
    "ejemplos": []
   },
@@ -4515,11 +4514,11 @@
   "pruebas_por_fuente": {
    "estado": "ok",
    "valor": {
-    "media": 12255,
-    "alta": 7933,
-    "baja": 2117
+    "media": 12256,
+    "alta": 7936,
+    "baja": 2118
    },
-   "detalle": "22305 de 22305 discos con fuente; confianza en la fecha: 7933 alta, 12255 media, 2117 baja; 17 fuentes medidas",
+   "detalle": "22310 de 22310 discos con fuente; confianza en la fecha: 7936 alta, 12256 media, 2118 baja; 17 fuentes medidas",
    "ejemplos": []
   },
   "duplicados": {
@@ -4543,7 +4542,7 @@
   "resenas_enlazan_a_su_disco": {
    "estado": "ok",
    "valor": 99.92,
-   "detalle": "21876 de 21894 direcciones de reseña nombran a su disco (147 webs)",
+   "detalle": "21877 de 21895 direcciones de reseña nombran a su disco (147 webs)",
    "ejemplos": [
     "Tate McRae – So Close to What: https://www.telegraph.co.uk/music/news/sam-fender-people-watching-album-of-the-week/",
     "Dream Theater – Parasomnia: https://www.allmusic.com/album/view-from-the-top-of-the-world-mw0004399106",
@@ -4560,30 +4559,30 @@
   "resenas_cobertura": {
    "estado": "fallo",
    "valor": 44.8,
-   "detalle": "9853 de 21969 discos publicados tienen reseña = 44.8 % (mínimo 30.0 %); tres o más: 11.8 %; por familia: blues 75.7 %; country 54.8 %; folk 52.6 %; hardrock 55.9 %; indiepop 37.9 %; metal 58.3 %; punkgarage 44.4 %; rock 44.1 %; synthdark 17.9 %; 9375 discos solo de radar = 42.7 % (máximo 40.0 %)",
+   "detalle": "9854 de 21974 discos publicados tienen reseña = 44.8 % (mínimo 30.0 %); tres o más: 11.8 %; por familia: blues 75.7 %; country 54.8 %; folk 52.6 %; hardrock 55.9 %; indiepop 37.9 %; metal 58.3 %; punkgarage 44.4 %; rock 44.1 %; synthdark 17.9 %; 9374 discos solo de radar = 42.7 % (máximo 40.0 %)",
    "ejemplos": []
   },
   "reseñas_con_frase": {
    "estado": "ok",
    "valor": 70.6,
-   "detalle": "17244 de 24431 reseñas con frase; 107 empiezan a medias",
+   "detalle": "17245 de 24432 reseñas con frase; 107 empiezan a medias",
    "ejemplos": [
-    "None: shame thrive when they can be versatile. They can write a cl",
-    "None: are one of the most politically outspoken punk bands today. ",
-    "None: no floor by more eaze & claire rousay Longtime collaborators",
+    "None: primarily known for his involvement with à;Grumh…-has been q",
+    "None: the band and the man – are one of the legendary names for my",
+    "None: claire rousay’s “on holding” pairs dusty piano with field re",
+    "None: he year was 2008. The place is Gelsenkirchen, Germany. Four ",
     "None: there can’t be many music fans out there who haven’t heard o",
-    "None: late night drive home are a distinctly and self-consciously ",
-    "None: album review The Lovely Basement Lowlands Precious Recording",
-    "None: 'Tis the season. No, not the holidays. 'Tis the season for d",
     "None: that’s Matthew Murphy, Tord Øverland Knudsen, and Dan Haggis",
-    "None: spill tab Exists in Extremes on ANGIE",
-    "None: first thoughts José González is a Swedish indie-folk singer "
+    "None: folk music’s errant prince — returns with Gallants, his eigh",
+    "None: have been on an upwards trajectory their entire career, with",
+    "None: 'I know you're hurting, everyone is hurting, everyone is try",
+    "None: mgk’s newest jump in genre takes him to heartland-pop earnes"
    ]
   },
   "canciones": {
    "estado": "ok",
    "valor": 81.6,
-   "detalle": "18205 de 22305 fichas con lista de canciones",
+   "detalle": "18207 de 22310 fichas con lista de canciones",
    "ejemplos": []
   },
   "popularidad_discos": {
@@ -4625,10 +4624,10 @@
      "2025-04": 55.3,
      "2025-05": 59.5,
      "2025-06": 55.9,
-     "2025-07": 63.0,
+     "2025-07": 62.2,
      "2025-08": 57.3,
-     "2025-09": 58.8,
-     "2025-10": 58.7,
+     "2025-09": 58.3,
+     "2025-10": 58.3,
      "2025-11": 65.9,
      "2025-12": 24.4,
      "2026-01": 50.0,
@@ -4651,7 +4650,7 @@
      "2025-06": 49.2,
      "2025-07": 47.1,
      "2025-08": 58.3,
-     "2025-09": 66.4,
+     "2025-09": 66.0,
      "2025-10": 50.9,
      "2025-11": 43.7,
      "2025-12": 51.1,
@@ -4662,7 +4661,7 @@
      "2026-05": 54.0,
      "2026-06": 50.3,
      "2026-07": 53.8,
-     "2026-08": 54.5,
+     "2026-08": 55.0,
      "2026-09": 61.1,
      "2026-10": 50.3
     },
@@ -4896,7 +4895,7 @@
   "fama_cobertura": {
    "estado": "ok",
    "valor": 96.4,
-   "detalle": "21182 de 21969 discos con alguna medida de fama (mínimo 95.0 %)",
+   "detalle": "21186 de 21974 discos con alguna medida de fama (mínimo 95.0 %)",
    "ejemplos": [
     "ilearnedtotalkinspring – halflife",
     "Adam Majdecki‐Janicki – Synthworks",
@@ -4967,7 +4966,7 @@
      "tasa_pct": 89.0
     },
     "theaudiodb": {
-     "consultas": 10214,
+     "consultas": 10216,
      "aciertos": 2094,
      "tasa_pct": 20.5
     }
@@ -5000,7 +4999,7 @@
   },
   "presupuesto_web": {
    "estado": "aviso",
-   "valor": 87.5,
+   "valor": 87.6,
    "detalle": "el que más se acerca a su tope es «anio», al 88 % (aviso 70 %, fallo 90 %)",
    "ejemplos": [
     "anio: 3.50 MB de 4.00 (88 %)",
@@ -5017,7 +5016,7 @@
   "portadas_de_casa": {
    "estado": "ok",
    "valor": 99.9,
-   "detalle": "99.9 % de 21493 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 4422, Cover Art Archive 25, otras webs 2; 812 discos sin portada",
+   "detalle": "99.9 % de 21475 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 4431, Cover Art Archive 24, otras webs 2; 835 discos sin portada",
    "ejemplos": [
     "Spesimin – Spesimin",
     "Paranoia Inducta – Middle of Nowhere",
@@ -5060,8 +5059,8 @@
   },
   "web_publicada": {
    "estado": "ok",
-   "valor": 22305,
-   "detalle": "la web tiene 22305 discos y los datos 22305",
+   "valor": 22310,
+   "detalle": "la web tiene 22310 discos y los datos 22310",
    "ejemplos": []
   },
   "rss_y_calendarios": {
@@ -5093,14 +5092,14 @@
   },
   "paginas_de_disco": {
    "estado": "ok",
-   "valor": 22305,
-   "detalle": "páginas de disco de 22305 (faltan 0, sin vista previa 0, sobran 0)",
+   "valor": 22310,
+   "detalle": "páginas de disco de 22310 (faltan 0, sin vista previa 0, sobran 0)",
    "ejemplos": []
   },
   "resumen_corto": {
    "estado": "ok",
-   "valor": 14.4,
-   "detalle": "% de fichas con resumen (3213 de 22305); todas con 1–2 frases",
+   "valor": 14.5,
+   "detalle": "% de fichas con resumen (3228 de 22310); todas con 1–2 frases",
    "ejemplos": []
   },
   "nombres_de_medios": {
@@ -8933,7 +8932,8 @@
   }
  },
  "avisos_historial": [
-  "motivo «fuera de la ventana»: 44 → 121",
+  "fuente «pauseandplay»: 43 → 3267",
+  "motivo «fuera de la ventana»: 44 → 129",
   "motivo «no es un disco»: 437 → 66"
  ]
 }

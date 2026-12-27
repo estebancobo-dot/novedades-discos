@@ -28,7 +28,8 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Cambios bruscos frente a la ejecución anterior
 
-- motivo «fuera de la ventana»: 44 → 121
+- fuente «pauseandplay»: 43 → 3267
+- motivo «fuera de la ventana»: 44 → 129
 - motivo «no es un disco»: 437 → 66
 
 ## Comprobaciones que fallan o avisan
@@ -38,16 +39,16 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - BABYMETAL – LEGEND - METAL FORTH
     - John Waite – Live in 25
     - NEEDTOBREATHE – Insiders LP, Vol. XIII
-- 🔴 **resenas_cobertura**: 9853 de 21969 discos publicados tienen reseña = 44.8 % (mínimo 30.0 %); tres o más: 11.8 %; por familia: blues 75.7 %; country 54.8 %; folk 52.6 %; hardrock 55.9 %; indiepop 37.9 %; metal 58.3 %; punkgarage 44.4 %; rock 44.1 %; synthdark 17.9 %; 9375 discos solo de radar = 42.7 % (máximo 40.0 %) — 44.8
-- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 67.6, '2025-02': 75.6, '2025-03': 67.5, '2025-04': 82.2, '2025-05': 61.7, '2025-06': 80.4, '2025-07': 68.8, '2025-08': 80.4, '2025-09': 75.8, '2025-10': 78.7, '2025-11': 73.3, '2026-01': 85.0, '2026-02': 86.2, '2026-03': 69.0, '2026-04': 80.0, '2026-05': 84.3, '2026-06': 68.6, '2026-07': 78.6, '2026-08': 88.9, '2026-09': 75.0, '2026-10': 74.1}, country {'2025-01': 64.1, '2025-02': 62.1, '2025-03': 56.0, '2025-04': 55.3, '2025-05': 59.5, '2025-06': 55.9, '2025-07': 63.0, '2025-08': 57.3, '2025-09': 58.8, '2025-10': 58.7, '2025-11': 65.9, '2025-12': 24.4, '2026-01': 50.0, '2026-02': 44.6, '2026-03': 50.8, '2026-04': 50.5, '2026-05': 52.5, '2026-06': 50.4, '2026-07': 50.0, '2026-08': 48.5, '2026-09': 61.9, '2026-10': 58.6}, folk {'2025-01': 56.8, '2025-02': 64.1, '2025-03': 47.7, '2025-04': 60.3, '2025-05': 57.8, '2025-06': 49.2, '2025-07': 47.1, '2025-08': 58.3, '2025-09': 66.4, '2025-10': 50.9, '2025-11': 43.7, '2025-12': 51.1, '2026-01': 43.0, '2026-02': 43.2, '2026-03': 54.9, '2026-04': 41.7, '2026-05': 54.0, '2026-06': 50.3, '2026-07': 53.8, '2026-08': 54.5, '2026-09': 61.1, '2026-10': 50.3}, hardrock {'2025-01': 61.8, '2025-02': 55.2, '2025-03': 64.2, '2025-04': 60.6, '2025-05': 59.3, '2025-06': 50.0, '2025-07': 58.7, '2025-08': 57.9, '2025-09': 63.9, '2025-10': 53.4, '2025-11': 60.9, '2025-12': 50.0, '2026-01': 58.3, '2026-02': 50.7, '2026-03': 72.3, '2026-04': 51.7, '2026-05': 74.7, '2026-06': 78.5, '2026-07': 50.0, '2026-08': 31.3, '2026-09': 50.4, '2026-10': 48.5}, indiepop {'2025-01': 31.4, '2025-02': 44.3, '2025-03': 40.2, '2025-04': 43.5, '2025-05': 46.2, '2025-06': 34.8, '2025-07': 43.8, '2025-08': 36.9, '2025-09': 42.7, '2025-10': 35.0, '2025-11': 37.6, '2025-12': 25.0, '2026-01': 35.3, '2026-02': 39.5, '2026-03': 41.5, '2026-04': 29.1, '2026-05': 39.7, '2026-06': 41.0, '2026-07': 42.3, '2026-08': 36.4, '2026-09': 39.1, '2026-10': 32.7}, metal {'2025-01': 63.7, '2025-02': 62.9, '2025-03': 58.5, '2025-04': 58.1, '2025-05': 57.3, '2025-06': 56.4, '2025-07': 59.9, '2025-08': 62.1, '2025-09': 56.6, '2025-10': 58.4, '2025-11': 58.8, '2025-12': 32.4, '2026-01': 56.3, '2026-02': 57.7, '2026-03': 62.8, '2026-04': 54.7, '2026-05': 56.6, '2026-06': 57.9, '2026-07': 58.7, '2026-08': 61.4, '2026-09': 60.5, '2026-10': 59.2}, punkgarage {'2025-01': 52.4, '2025-02': 51.2, '2025-03': 40.0, '2025-04': 45.1, '2025-05': 47.3, '2025-06': 41.1, '2025-07': 36.6, '2025-08': 46.5, '2025-09': 42.2, '2025-10': 35.5, '2025-11': 37.8, '2025-12': 28.9, '2026-01': 43.4, '2026-02': 47.9, '2026-03': 50.0, '2026-04': 50.0, '2026-05': 47.9, '2026-06': 48.9, '2026-07': 52.7, '2026-08': 51.2, '2026-09': 44.1, '2026-10': 40.8}, rock {'2025-01': 34.5, '2025-02': 46.9, '2025-03': 49.0, '2025-04': 51.4, '2025-05': 46.0, '2025-06': 44.0, '2025-07': 46.3, '2025-08': 45.3, '2025-09': 46.8, '2025-10': 43.2, '2025-11': 34.7, '2025-12': 25.6, '2026-01': 42.5, '2026-02': 41.7, '2026-03': 39.7, '2026-04': 35.1, '2026-05': 46.5, '2026-06': 50.8, '2026-07': 47.4, '2026-08': 53.8, '2026-09': 56.8, '2026-10': 50.0}
+- 🔴 **resenas_cobertura**: 9854 de 21974 discos publicados tienen reseña = 44.8 % (mínimo 30.0 %); tres o más: 11.8 %; por familia: blues 75.7 %; country 54.8 %; folk 52.6 %; hardrock 55.9 %; indiepop 37.9 %; metal 58.3 %; punkgarage 44.4 %; rock 44.1 %; synthdark 17.9 %; 9374 discos solo de radar = 42.7 % (máximo 40.0 %) — 44.8
+- 🔴 **resenas_por_mes**: % de discos con reseña por familia y mes; ningún mes por debajo del 50% de su media — blues {'2025-01': 67.6, '2025-02': 75.6, '2025-03': 67.5, '2025-04': 82.2, '2025-05': 61.7, '2025-06': 80.4, '2025-07': 68.8, '2025-08': 80.4, '2025-09': 75.8, '2025-10': 78.7, '2025-11': 73.3, '2026-01': 85.0, '2026-02': 86.2, '2026-03': 69.0, '2026-04': 80.0, '2026-05': 84.3, '2026-06': 68.6, '2026-07': 78.6, '2026-08': 88.9, '2026-09': 75.0, '2026-10': 74.1}, country {'2025-01': 64.1, '2025-02': 62.1, '2025-03': 56.0, '2025-04': 55.3, '2025-05': 59.5, '2025-06': 55.9, '2025-07': 62.2, '2025-08': 57.3, '2025-09': 58.3, '2025-10': 58.3, '2025-11': 65.9, '2025-12': 24.4, '2026-01': 50.0, '2026-02': 44.6, '2026-03': 50.8, '2026-04': 50.5, '2026-05': 52.5, '2026-06': 50.4, '2026-07': 50.0, '2026-08': 48.5, '2026-09': 61.9, '2026-10': 58.6}, folk {'2025-01': 56.8, '2025-02': 64.1, '2025-03': 47.7, '2025-04': 60.3, '2025-05': 57.8, '2025-06': 49.2, '2025-07': 47.1, '2025-08': 58.3, '2025-09': 66.0, '2025-10': 50.9, '2025-11': 43.7, '2025-12': 51.1, '2026-01': 43.0, '2026-02': 43.2, '2026-03': 54.9, '2026-04': 41.7, '2026-05': 54.0, '2026-06': 50.3, '2026-07': 53.8, '2026-08': 55.0, '2026-09': 61.1, '2026-10': 50.3}, hardrock {'2025-01': 61.8, '2025-02': 55.2, '2025-03': 64.2, '2025-04': 60.6, '2025-05': 59.3, '2025-06': 50.0, '2025-07': 58.7, '2025-08': 57.9, '2025-09': 63.9, '2025-10': 53.4, '2025-11': 60.9, '2025-12': 50.0, '2026-01': 58.3, '2026-02': 50.7, '2026-03': 72.3, '2026-04': 51.7, '2026-05': 74.7, '2026-06': 78.5, '2026-07': 50.0, '2026-08': 31.3, '2026-09': 50.4, '2026-10': 48.5}, indiepop {'2025-01': 31.4, '2025-02': 44.3, '2025-03': 40.2, '2025-04': 43.5, '2025-05': 46.2, '2025-06': 34.8, '2025-07': 43.8, '2025-08': 36.9, '2025-09': 42.7, '2025-10': 35.0, '2025-11': 37.6, '2025-12': 25.0, '2026-01': 35.3, '2026-02': 39.5, '2026-03': 41.5, '2026-04': 29.1, '2026-05': 39.7, '2026-06': 41.0, '2026-07': 42.3, '2026-08': 36.4, '2026-09': 39.1, '2026-10': 32.7}, metal {'2025-01': 63.7, '2025-02': 62.9, '2025-03': 58.5, '2025-04': 58.1, '2025-05': 57.3, '2025-06': 56.4, '2025-07': 59.9, '2025-08': 62.1, '2025-09': 56.6, '2025-10': 58.4, '2025-11': 58.8, '2025-12': 32.4, '2026-01': 56.3, '2026-02': 57.7, '2026-03': 62.8, '2026-04': 54.7, '2026-05': 56.6, '2026-06': 57.9, '2026-07': 58.7, '2026-08': 61.4, '2026-09': 60.5, '2026-10': 59.2}, punkgarage {'2025-01': 52.4, '2025-02': 51.2, '2025-03': 40.0, '2025-04': 45.1, '2025-05': 47.3, '2025-06': 41.1, '2025-07': 36.6, '2025-08': 46.5, '2025-09': 42.2, '2025-10': 35.5, '2025-11': 37.8, '2025-12': 28.9, '2026-01': 43.4, '2026-02': 47.9, '2026-03': 50.0, '2026-04': 50.0, '2026-05': 47.9, '2026-06': 48.9, '2026-07': 52.7, '2026-08': 51.2, '2026-09': 44.1, '2026-10': 40.8}, rock {'2025-01': 34.5, '2025-02': 46.9, '2025-03': 49.0, '2025-04': 51.4, '2025-05': 46.0, '2025-06': 44.0, '2025-07': 46.3, '2025-08': 45.3, '2025-09': 46.8, '2025-10': 43.2, '2025-11': 34.7, '2025-12': 25.6, '2026-01': 42.5, '2026-02': 41.7, '2026-03': 39.7, '2026-04': 35.1, '2026-05': 46.5, '2026-06': 50.8, '2026-07': 47.4, '2026-08': 53.8, '2026-09': 56.8, '2026-10': 50.0}
     - country 2025-12: 24.4 % (media de la familia 54 %)
-- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 2 ya revisados — 6
+- 🟡 **descartes_con_resenas**: descartados con 2 o más reseñas especializadas sin revisar (revisar la regla); 1 ya revisados — 5
     - Tuk Smith & The Restless Hearts – Troubled Paradise: EP (según la fuente)
     - Aja Ireland – Cryptid: clasificación: fuente mixta y ningún subgénero de la taxonom
     - Femi Kuti – Journey Through Life: clasificación: fuente mixta y ningún subgénero de la taxonom
     - LIFE – LIFE: clasificación: fuente mixta y ningún subgénero de la taxonom
     - Croz Boyce – Croz Boyce: clasificación: fuente mixta y ningún subgénero de la taxonom
-- 🟡 **titulos_de_noticia**: la web no los enseña y siguen en los datos: recopilatorios, bandas sonoras y EP según el título o la reseña, títulos en otro alfabeto y discos que nadie más confirma — 265
+- 🟡 **titulos_de_noticia**: la web no los enseña y siguen en los datos: recopilatorios, bandas sonoras y EP según el título o la reseña, títulos en otro alfabeto y discos que nadie más confirma — 267
     - GUILD MERCHANT – キャップストーン
     - undersaken – 試合終了
     - crying chiyo – (=ዋωዋ=)
@@ -59,8 +60,8 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - «experimental» → experimental-rock: 11.1 % de acierto en 9 discos revisados (mínimo 70.0 %)
     - «pop rock» → pop-rock: 60.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
     - «soft rock» → aor: 30.0 % de acierto en 10 discos revisados (mínimo 70.0 %)
-- 🟡 **generos_apoyados**: etiquetas que sostienen solas demasiados discos; 8.3 % sin subgénero — 0
-    - 8.3 % de los discos sin subgénero (tope 8 %)
+- 🟡 **generos_apoyados**: etiquetas que sostienen solas demasiados discos; 8.4 % sin subgénero — 0
+    - 8.4 % de los discos sin subgénero (tope 8 %)
 - 🟡 **fuente_con_aporte_unico**: fuentes sin aporte único en los últimos 90 días (discos con fecha desde 2026-09-28) — scm_radar [165, 49], scm_resenas [19, 0], scm_noticias [1, 0], whiskeyriff [7, 0], americanauk [96, 17], twangville [8, 0], cst [15, 0], nodepression [20, 0]
     - scm_resenas: 19 discos, 0 únicos
     - scm_noticias: 1 discos, 0 únicos
@@ -93,7 +94,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - A.S.A.B | B@ Records
     - Atlantic | Atlantic Records UK
     - Cadiz Entertainment | Cadiz Music
-    - Columbia | RECORDS Label, LLC / Columbia
+    - Columbia | RECORDS Label / Columbia | RECORDS Label, LLC / Columbia
 - 🟡 **perdidos_reportados**: 2 de 3 en la web; 1 con causa apuntada — 2
     - Zeitgeist – These Colours: comprobado 2026-12-06: no figura en MusicBrainz ni en Deezer (búsqueda por artista y por título); sin fuente que lo anuncie no se puede añadir
 - 🟡 **datos_que_se_contradicen**: datos que se contradicen entre sí o con lo que se ve (aviso a partir de 11) — 13
@@ -102,7 +103,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
     - mismo álbum en Bandcamp: Caught in Joy – Amber Road | Caught in Joy – A Quiet Place For Broken Satellites
     - mismo álbum en Bandcamp: Futurebirds – Far Out Country I | Futurebirds – Far Out Country I & II
     - mismo álbum en Bandcamp: Kybernaut 783 – Synths From Space | Kybernaut 783 – Artificial Intelligence
-- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 88 % (aviso 70 %, fallo 90 %) — 87.5
+- 🟡 **presupuesto_web**: el que más se acerca a su tope es «anio», al 88 % (aviso 70 %, fallo 90 %) — 87.6
     - anio: 3.50 MB de 4.00 (88 %)
     - artistas: 0.83 MB de 1.00 (83 %)
     - buscar: 2.42 MB de 3.00 (81 %)
