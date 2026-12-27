@@ -2,40 +2,53 @@
 
 Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/peticiones.yaml` con sus requisitos y con la evidencia real de la última validación (comprobaciones de datos y prueba en navegador). **Verde = alguna prueba en navegador la comprueba; amarillo = solo se comprueba con datos (no se mira la web); naranja = falta la prueba; rojo = falla.**
 
-**201 de 313 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
+**196 de 313 cumplidas**: la misma cifra que `docs/validacion.md` (N9.103-7.10); aquí se ve con qué se comprueba cada una.
 
 | Evidencia | Peticiones |
 |---|---:|
 | 🟢 navegador | 35 |
-| 🟡 solo datos | 166 |
+| 🟡 solo datos | 161 |
 | ⚪ sin comprobar: solo cita un requisito general | 26 |
 | 🟠 sin prueba | 6 |
-| ⏳ pendiente de una tarea | 69 |
-| 🔴 falla | 10 |
+| ⏳ pendiente de una tarea | 67 |
+| 🔴 falla | 17 |
 | ⛔ rechazada por una regla tuya | 1 |
 
 ## Peticiones por revisar (naranja y rojo)
 
 - **Q009** (mensaje 1): Datos de cada disco (artista, título, fecha, sello, subgéneros, etiquetas, portada, pistas, tipo, fuentes, reseñas, enlaces); los EP se descartan
   - R26 · resenas_cobertura: fallo
+  - R26 · resenas_por_mes: fallo
 - **Q015** (mensaje 1): Informe: discos por familia y subgénero, % con subgénero, % en Bandcamp, solo en una fuente, comparación con AOTY
   - M1 · sin ninguna comprobación
 - **Q016** (mensaje 1): Plan corto antes de programar y un commit por fase
   - R34 · sin ninguna comprobación
 - **Q027** (mensaje 13): Añadir los géneros y subgéneros de agenda-conciertos (rock, pop y afines; también el mensaje 14)
   - R46 · sin ninguna comprobación
+- **Q034** (mensaje 25): Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48)
+  - R37 · ejecucion_sin_parar: aviso
 - **Q038** (mensaje 32): No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33)
   - P4 · descartes_con_resenas: aviso
+- **Q041** (mensaje 42): Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker?
+  - R37 · ejecucion_sin_parar: aviso
+- **Q042** (mensaje 43): Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad, IA, UX y estado del arte, todo automático sin gastar
+  - R37 · ejecucion_sin_parar: aviso
 - **Q043** (mensaje 47): Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa?
   - P4 · descartes_con_resenas: aviso
+- **Q045** (mensaje 49): Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar lo posible
+  - R37 · ejecucion_sin_parar: aviso
 - **Q046** (mensaje 52): Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53)
   - P4 · descartes_con_resenas: aviso
 - **Q051** (mensaje 57): Saber cómo entran los discos nuevos cada semana y que no se pierden
   - R44 · perdidos_reportados: aviso
 - **Q052** (mensaje 57): Saber que todo el procesamiento es correcto (también 58: descubrimiento, categorías, reseñas)
   - P4 · descartes_con_resenas: aviso
+  - R13 · coherencia_fuentes: fallo
 - **Q053** (mensaje 59): Revisarlo todo automático y al 100 %, en todas las capas, y reanudable sin perder nada
   - P4 · descartes_con_resenas: aviso
+  - R37 · ejecucion_sin_parar: aviso
+- **Q058** (mensaje 76): Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20)
+  - R13 · coherencia_fuentes: fallo
 - **Q061** (mensaje 80): ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensifier (80–82)
   - R44 · perdidos_reportados: aviso
 - **Q068** (mensaje 85): Cómo se completan los datos de los discos nuevos, de los que ya estaban y de años pasados
@@ -45,7 +58,12 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 - **Q073** (mensaje 88): Adelante con la propuesta de géneros tal cual (y de dónde la he sacado)
   - R46 · sin ninguna comprobación
 - **Q245** (mensaje 524): Que haya un modelo definido antes de diseñar y programar: entidades, tipos, campos obligatorios y opcionales, relaciones, casos de uso, requisitos y flujos de usuario
+  - P18 · modelo_de_datos: fallo
   - P18 · sellos_revisados: aviso
+- **Q264** (mensaje 556): Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web
+  - R37 · ejecucion_sin_parar: aviso
+- **Q265** (mensaje 558): Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se pueda
+  - R37 · ejecucion_sin_parar: aviso
 - **Q291** (mensaje 610): Sí, quitar los discos que son otra versión de uno que ya existía (ediciones especiales, sin voz y sesiones de radio); y decir el estado actual
   - R41 · titulos_de_noticia: aviso
 
@@ -86,18 +104,18 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q031 | 16 (+17,26,30,57) | Revisar qué ofrecen AOTY, RYM, Metacritic y AllMusic, de forma automática (también 17, 26, 30 y 57) | 🟡 solo datos | R33, P6 |
 | Q032 | 22 (+23) | Repositorios de GitHub sobre novedades de discos y sus capturas (también el 23) | 🟡 solo datos | R23, R33 |
 | Q033 | 24 | ¿Tidal tiene API gratis? | 🟡 solo datos | M10, R25 |
-| Q034 | 25 (+47,48) | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🟡 solo datos | P9, R37 |
+| Q034 | 25 (+47,48) | Todo lo de las conversaciones en tareas, sin perder nada (también 47 y 48) | 🔴 falla | P9, R37 |
 | Q035 | 27 | Claves LASTFM_KEY y DISCOGS_TOKEN como secretos, sin que salgan en claro | 🟡 solo datos | R40 |
 | Q036 | 29 | Ser automático y autónomo | 🟡 solo datos | R36 |
 | Q037 | 31 | Lo mejor del año: cómo se hace y qué géneros incluye | 🟡 solo datos | R7, F1, F2, F5 |
 | Q038 | 32 (+33) | No cerrar tareas a la ligera; usar todas las fuentes posibles; todo automático (también el 33) | 🔴 falla | R14, R36, P4 |
 | Q039 | 34 | Listas de fin de año de yearendlists.com (AllMusic y todas las de discos) | 🟡 solo datos | R24, F4 |
 | Q040 | 36 | ¿Aportan Musicboard, MusicTaste y The Shfl? | 🟡 solo datos | R24 |
-| Q041 | 42 | Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? | 🟡 solo datos | R37, R31, R33 |
-| Q042 | 43 | Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad,  | 🟡 solo datos | R37, R38, R39, R12, R32, R33, R36 |
+| Q041 | 42 | Persistencia entre fases y datos guardados; web publicada; ¿sirve New Music Tracker? | 🔴 falla | R37, R31, R33 |
+| Q042 | 43 | Arquitectura moderna, escenarios normales, de borde y de error, tolerancia a fallos, persistencia, velocidad,  | 🔴 falla | R37, R38, R39, R12, R32, R33, R36 |
 | Q043 | 47 | Todo lo dicho en un plan con tareas validadas al 100 %; ¿en qué te basas para diseñar cada capa? | 🔴 falla | P9, P4, R33 |
 | Q044 | 48 | Revisar el chat de arriba a abajo y escribir lo pedido, lo hecho y lo validado | ⚪ sin comprobar: solo cita un requisito general | P9 |
-| Q045 | 49 | Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar | 🟡 solo datos | P9, R37 |
+| Q045 | 49 | Plan a corto, medio y largo plazo con bloques, tareas normalizadas, estado, entradas y validación; paralelizar | 🔴 falla | P9, R37 |
 | Q046 | 52 (+53) | Nada a mano en la sesión: todo en código automático sin gastar tokens (también el 53) | 🔴 falla | R36, P4 |
 | Q047 | 54 | Aprobar las peticiones de cambio de forma automática | 🟡 solo datos | K1 |
 | Q048 | 55 | Web profesional: carátulas, reseñas integradas, puntuaciones claras y artistas claros | 🟡 solo datos | B1, J1, B4, C4, C5, D1, I3 |
@@ -110,7 +128,7 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q055 | 67 | Lo valoras tú contra los requisitos, no yo | 🟡 solo datos | K1 |
 | Q056 | 73 | Mejoras de usabilidad en todas las secciones (listados, velocidad, filtros, detalles) y todos los requisitos e | 🟢 navegador | U1, U2, U3, U4, U5, U6, U7, U8, U9, U10 |
 | Q057 | 74 | Todos los años y meses en los filtros y filtros rápidos de fechas | 🟢 navegador | E11, E12 |
-| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🟡 solo datos | R13 |
+| Q058 | 76 | Sí a: la familia de la fuente solo si no hay subgéneros claros de otra, y quitar los estados de ánimo (C20) | 🔴 falla | R13 |
 | Q059 | 76 | Enlace a Tidal (¿fijo o búsqueda?) | 🟢 navegador | C8 |
 | Q060 | 77 | Enlace de cada canción | 🟢 navegador | C21 |
 | Q061 | 80 (+81,82) | ¿Qué fuentes usas? Faltan Caitlyn Smith – Peace in My Mind, Zeitgeist – These Colours y Wycked Angel – Intensi | 🔴 falla | R44, R3, R14 |
@@ -316,8 +334,8 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q261 | 550 (+548) | No quiere discos antiguos: solo los años configurados (2025, 2026 y 2027); los demás los pedirá él por el fluj | ⚪ sin comprobar: solo cita un requisito general | P10 |
 | Q262 | 552 | En la página del artista, los discos que no son de los años configurados, ocultos o detrás de un botón y sin c | ⏳ pendiente de una tarea | X304, X24 |
 | Q263 | 553 | Revisar letra, tamaño y color de cada dato, en los 4 estilos y en claro y oscuro: que nada sea blanco o negro  | 🟢 navegador | I2, X310, X130 |
-| Q264 | 556 (+555) | Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web | ⏳ pendiente de una tarea | R37 |
-| Q265 | 558 | Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se  | ⏳ pendiente de una tarea | R37 |
+| Q264 | 556 (+555) | Acabar lo que está a medias a corto plazo y hacer un tag del estado de la web | 🔴 falla | R37 |
+| Q265 | 558 | Da la web por buena («muy bien ahora»): lo que venga serán mejoras futuras. Cerrar en paralelo todo lo que se  | 🔴 falla | R37 |
 | Q266 | 559 | Que al recargar la página quede igual: en la de un disco se pierden las flechas | 🟢 navegador | X87, X270 |
 | Q267 | 561 | Volver a activar la actualización automática de datos cuando acabe la última carga | 🟡 solo datos | P10 |
 | Q268 | 562 | Análisis a bajo nivel del ciclo de datos, fichero a fichero: arquitectura general y fase de recogida, con fuen | ⏳ pendiente de una tarea | P10, P9 |
@@ -367,6 +385,6 @@ Escrita sola por `python -m scraper.auditoria`. Cruza cada petición de `data/pe
 | Q312 | 658 | La lista de géneros se queda como está (no se juntan vecinos); el rediseño de géneros le decepciona: no ha cam | ⏳ pendiente de una tarea | P10 |
 | Q313 | 659 | Resolver los géneros y no parar | ⏳ pendiente de una tarea | P10 |
 
-## Mensajes que no piden nada (359)
+## Mensajes que no piden nada (363)
 
-661, 660, 657, 656, 655, 654, 652, 650, 649, 648, 647, 646, 645, 644, 643, 639, 638, 637, 633, 630, 629, 628, 624, 623, 622, 620, 615, 613, 612, 611, 607, 606, 604, 601, 600, 599, 598, 596, 593, 592, 589, 586, 585, 584, 582, 581, 580, 579, 578, 576, 575, 574, 571, 570, 569, 568, 567, 566, 560, 557, 554, 551, 549, 543, 541, 539, 538, 533, 532, 529, 525, 514, 509, 508, 504, 503, 354, 353, 303, 491, 490, 487, 485, 482, 481, 480, 475, 474, 473, 472, 471, 468, 462, 458, 457, 455, 454, 449, 447, 443, 441, 435, 421, 416, 417, 413, 414, 415, 408, 409, 410, 411, 406, 404, 405, 403, 402, 401, 400, 399, 398, 397, 396, 395, 394, 393, 390, 391, 392, 386, 387, 388, 389, 384, 385, 383, 382, 380, 381, 379, 378, 377, 376, 375, 373, 372, 371, 370, 369, 367, 366, 365, 364, 363, 361, 359, 358, 357, 356, 355, 352, 351, 350, 349, 348, 347, 346, 345, 344, 343, 342, 341, 338, 337, 336, 335, 334, 333, 332, 331, 330, 329, 328, 327, 326, 325, 324, 323, 322, 321, 320, 319, 318, 317, 316, 315, 314, 313, 312, 311, 310, 309, 308, 307, 301, 299, 295, 294, 291, 290, 289, 288, 286, 285, 284, 283, 282, 280, 279, 277, 276, 275, 273, 272, 271, 269, 268, 267, 264, 261, 258, 255, 253, 249, 248, 244, 240, 239, 238, 237, 231, 230, 229, 228, 227, 226, 225, 224, 223, 222, 220, 219, 217, 216, 215, 214, 213, 209, 208, 5, 7, 12, 162, 163, 165, 166, 167, 169, 170, 171, 173, 174, 176, 177, 178, 179, 180, 181, 183, 184, 185, 186, 187, 189, 190, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99, 100, 101, 104, 106, 108, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 125, 126, 127, 128, 129, 130, 137, 140, 149, 150, 151, 152, 153, 155, 157, 158
+665, 664, 663, 662, 661, 660, 657, 656, 655, 654, 652, 650, 649, 648, 647, 646, 645, 644, 643, 639, 638, 637, 633, 630, 629, 628, 624, 623, 622, 620, 615, 613, 612, 611, 607, 606, 604, 601, 600, 599, 598, 596, 593, 592, 589, 586, 585, 584, 582, 581, 580, 579, 578, 576, 575, 574, 571, 570, 569, 568, 567, 566, 560, 557, 554, 551, 549, 543, 541, 539, 538, 533, 532, 529, 525, 514, 509, 508, 504, 503, 354, 353, 303, 491, 490, 487, 485, 482, 481, 480, 475, 474, 473, 472, 471, 468, 462, 458, 457, 455, 454, 449, 447, 443, 441, 435, 421, 416, 417, 413, 414, 415, 408, 409, 410, 411, 406, 404, 405, 403, 402, 401, 400, 399, 398, 397, 396, 395, 394, 393, 390, 391, 392, 386, 387, 388, 389, 384, 385, 383, 382, 380, 381, 379, 378, 377, 376, 375, 373, 372, 371, 370, 369, 367, 366, 365, 364, 363, 361, 359, 358, 357, 356, 355, 352, 351, 350, 349, 348, 347, 346, 345, 344, 343, 342, 341, 338, 337, 336, 335, 334, 333, 332, 331, 330, 329, 328, 327, 326, 325, 324, 323, 322, 321, 320, 319, 318, 317, 316, 315, 314, 313, 312, 311, 310, 309, 308, 307, 301, 299, 295, 294, 291, 290, 289, 288, 286, 285, 284, 283, 282, 280, 279, 277, 276, 275, 273, 272, 271, 269, 268, 267, 264, 261, 258, 255, 253, 249, 248, 244, 240, 239, 238, 237, 231, 230, 229, 228, 227, 226, 225, 224, 223, 222, 220, 219, 217, 216, 215, 214, 213, 209, 208, 5, 7, 12, 162, 163, 165, 166, 167, 169, 170, 171, 173, 174, 176, 177, 178, 179, 180, 181, 183, 184, 185, 186, 187, 189, 190, 192, 193, 194, 195, 196, 197, 198, 200, 201, 202, 18, 19, 20, 21, 28, 35, 37, 38, 39, 40, 41, 50, 60, 61, 64, 65, 66, 68, 69, 70, 71, 72, 75, 78, 79, 84, 87, 89, 94, 96, 98, 99, 100, 101, 104, 106, 108, 110, 111, 112, 113, 114, 115, 116, 118, 119, 120, 121, 125, 126, 127, 128, 129, 130, 137, 140, 149, 150, 151, 152, 153, 155, 157, 158
