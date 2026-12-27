@@ -6473,6 +6473,12 @@
     }
    },
    "peticiones": 5009
+  },
+  "criticas": {
+   "estado": "en_curso",
+   "inicio": "2026-12-27T03:41:38+00:00",
+   "segundos": 0,
+   "estimado_seg": 140
   }
  },
  "ejecucion": {
