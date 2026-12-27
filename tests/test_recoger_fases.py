@@ -330,6 +330,20 @@ def test_una_lectura_con_hueco_o_cortada_no_cuenta_como_buena():
     assert leida_bien(antes, ok("a", fin="error_http", fecha_min=D(2026, 12, 9)), D(2026, 11, 6), hoy) == "2026-11-20"              # cortada a la mitad
     assert leida_bien(antes, ok("a", fin="error_http", fecha_min=D(2026, 11, 1)), D(2026, 11, 6), hoy) == "2026-12-23"
     assert leida_bien(None, ResultadoFuente("a", "bloqueada"), D(2026, 12, 2), hoy) is None
+    # la web cortó a media paginación («aviso»): de lo que falta entre lo leído y donde se quedó la última buena no se había enterado nadie
+    cortada = lambda hasta: ResultadoFuente("a", "aviso", items=ok("a").items, fin="cortada", fecha_min=hasta)
+    assert leida_bien(antes, cortada(D(2026, 12, 9)), D(2026, 11, 6), hoy) == leida_bien(antes, cortada(None), D(2026, 11, 6), hoy) == "2026-11-20"
+    assert leida_bien(antes, cortada(D(2026, 11, 6)), D(2026, 11, 6), hoy) == "2026-12-23"
+
+
+def test_reanudar_despues_de_medianoche_no_relee_las_fuentes(leer, tmp_path):
+    """La fecha de inicio de cada fuente iba en la huella: el día 23 era «hoy - 21» y el 24 «última buena - 14», y la carga reanudada lo leía todo otra vez."""
+    (tmp_path / "estado.json").write_text(json.dumps({"fuentes": {"a": {"leida_bien": "2026-12-16"}}}), encoding="utf-8")
+    dia = lambda n, **k: leer({"a": [ok("a")]}, incremental=True, lectura_desde=D(2026, 12, n - 21), rec={"horas_validez_lecturas": 30}, **k)
+    assert [x[2] for x in dia(23).leidas] == [D(2026, 12, 2)]
+    assert dia(24).leidas == []
+    (tmp_path / "estado.json").write_text(json.dumps({"fuentes": {"a": {"leida_bien": "2026-11-20"}}}), encoding="utf-8")
+    assert [x[2] for x in dia(24).leidas] == [D(2026, 11, 6)]          # hace falta leer desde antes: lo guardado no llega
 
 
 def test_un_disco_anunciado_cambia_de_dia_aunque_hoy_no_se_lea():

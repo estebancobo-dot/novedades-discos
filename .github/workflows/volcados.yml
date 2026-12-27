@@ -30,7 +30,9 @@ env:
 jobs:
   volcado:
     runs-on: ubuntu-latest
-    timeout-minutes: 150      # el 24-dic la copia completa tardó 40 min y los artistas, unos 35
+    timeout-minutes: 150      # el 26-dic, 21 min el índice y 93 los detalles
+    outputs:
+      nombre: ${{ steps.ultimo.outputs.nombre }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -46,6 +48,8 @@ jobs:
         run: |                       # en dos pasos: dentro de `echo` se perdía el fallo y la clave quedaba vacía
           n=$(python -m scraper.volcado_mb ultimo)
           echo "nombre=$n" >> "$GITHUB_OUTPUT"
+      # Lo construido con `forzar` se guarda con «-<ejecución>» detrás: `cache-hit` solo es cierto con la clave exacta y lo daba por no hecho (26-dic: 84 min
+      # rehaciendo los detalles). `cache-matched-key` dice también si lo hay con ese final.
       - name: ¿Ya tenemos su índice en la caché?
         id: ya
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
@@ -55,7 +59,7 @@ jobs:
           lookup-only: true
       - name: Descargar el volcado y construir el índice (streaming, sin guardar el volcado)
         id: indice
-        if: steps.ya.outputs.cache-hit != 'true' || inputs.forzar
+        if: steps.ya.outputs.cache-matched-key == '' || inputs.forzar
         run: |
           python -m scraper.volcado_mb descargar --forzar
           ls -lh data/cache/volcado_mb.jsonl.gz data/cache/volcado_mb.jsonl.gz.meta.json
@@ -90,7 +94,7 @@ jobs:
           restore-keys: volcado-mb-
       - name: Bajar la copia completa y construir el índice de detalles
         id: detalles
-        if: steps.ya_det.outputs.cache-hit != 'true' || inputs.forzar
+        if: steps.ya_det.outputs.cache-matched-key == '' || inputs.forzar
         run: |
           sudo apt-get install -y --no-install-recommends lbzip2 > /dev/null || echo "sin lbzip2: se usa bzip2 (más lento)"
           df -h "$RUNNER_TEMP" | tail -1
@@ -102,6 +106,41 @@ jobs:
         with:
           path: data/cache/volcado_detalles.db
           key: volcado-detalles-${{ steps.copia.outputs.nombre }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}
+      - name: Resumen
+        if: always()
+        run: |
+          {
+            echo "### Volcado de MusicBrainz: ${{ steps.ultimo.outputs.nombre }}"
+            if [ "${{ steps.indice.outputs.construido }}" = "si" ]; then echo; echo '```'; cat data/cache/volcado_mb.jsonl.gz.meta.json; echo '```'
+            elif [ -n "${{ steps.ya.outputs.cache-matched-key }}" ]; then echo; echo "El índice de este volcado ya estaba en la caché: nada que hacer."
+            else echo; echo "No se construyó el índice (mira el paso de descarga)."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # Trabajo aparte (27-dic): detrás de los detalles, en el mismo, no cabía en los 150 minutos. Va después y no a la vez: una sola descarga del servidor de MusicBrainz.
+  # Si fallan los detalles se hace igual: solo necesita el índice de discos.
+  artistas:
+    needs: volcado
+    if: ${{ !cancelled() && needs.volcado.outputs.nombre != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120      # unos 33 min el 24-dic
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.ref_name || 'main' }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Traer el índice de discos de la caché
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: data/cache/volcado_mb.jsonl.gz
+          key: volcado-mb-f2-${{ needs.volcado.outputs.nombre }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}
+          restore-keys: |
+            volcado-mb-f2-${{ needs.volcado.outputs.nombre }}
+            volcado-mb-
       # N9.312, N9.675: segundo índice, de los artistas con un disco reciente (los dice el índice de arriba) y los nuestros (rama `datos`): ficha, discografía y nombres,
       # de artist.tar.xz (~1,78 GB) y release-group.tar.xz (~1 GB). Ajustes: data/volcados.yaml.
       # Los MB/s de cada descarga salen en el registro (es la medida que falta del runner). Si falla, no sustituye el índice anterior.
@@ -119,11 +158,11 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_artistas.db
-          key: volcado-artistas-${{ steps.ultimo.outputs.nombre }}
+          key: volcado-artistas-${{ needs.volcado.outputs.nombre }}
           lookup-only: true
       - name: Descargar los volcados de artistas y construir su índice (streaming)
         id: indice_art
-        if: steps.ya_art.outputs.cache-hit != 'true' || inputs.forzar
+        if: steps.ya_art.outputs.cache-matched-key == '' || inputs.forzar
         run: |
           python -m scraper.volcado_artistas --forzar
           ls -lh data/cache/volcado_artistas.db
@@ -133,13 +172,4 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: data/cache/volcado_artistas.db
-          key: volcado-artistas-${{ steps.ultimo.outputs.nombre }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}
-      - name: Resumen
-        if: always()
-        run: |
-          {
-            echo "### Volcado de MusicBrainz: ${{ steps.ultimo.outputs.nombre }}"
-            if [ "${{ steps.indice.outputs.construido }}" = "si" ]; then echo; echo '```'; cat data/cache/volcado_mb.jsonl.gz.meta.json; echo '```'
-            elif [ "${{ steps.ya.outputs.cache-hit }}" = "true" ]; then echo; echo "El índice de este volcado ya estaba en la caché: nada que hacer."
-            else echo; echo "No se construyó el índice (mira el paso de descarga)."; fi
-          } >> "$GITHUB_STEP_SUMMARY"
+          key: volcado-artistas-${{ needs.volcado.outputs.nombre }}${{ inputs.forzar && format('-{0}', github.run_id) || '' }}

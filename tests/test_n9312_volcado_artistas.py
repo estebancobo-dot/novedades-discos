@@ -109,6 +109,13 @@ def test_un_indice_cortado_viejo_o_ausente_no_se_carga(indice, tmp_path):
     assert [IndiceArtistas.cargar(str(tmp_path / n)) for n in ("corto.db", "viejo.db", "otro.db", "no.db")] == [None] * 4
 
 
+def test_si_falta_el_indice_se_avisa(tmp_path, capsys):
+    """Sin él cada artista va por la API, a uno por segundo (26-dic: 2 h 50 min), y la carga no decía por qué."""
+    from datetime import date
+    assert artistas._indice_volcado({}, {"indice_volcado_artistas": str(tmp_path / "no.db")}, date(2026, 12, 27)) is None
+    assert "::warning title=Falta el índice de artistas" in capsys.readouterr().out
+
+
 def test_artistas_no_consulta_musicbrainz_para_los_que_estan_en_el_indice(indice, tmp_path, monkeypatch):
     class Nav:
         llamadas = []

@@ -272,6 +272,27 @@ def test_volcados_baja_el_volcado_una_vez_a_la_semana_y_lo_guarda_en_la_cache_no
     assert any(k.startswith("volcado-mb-") for k in claves)
 
 
+def test_volcados_reconoce_lo_que_construyo_forzando():
+    """Con `forzar` la clave acaba en el número de la ejecución: `cache-hit` (clave exacta) decía que no estaba y volvía a bajar 9 GB."""
+    pasos = [p for j in _wf("volcados.yml")["jobs"].values() for p in j["steps"]]
+    mira = {p["id"]: p["with"] for p in pasos if (p.get("with") or {}).get("lookup-only")}
+    guarda = {p["with"]["path"]: p["with"]["key"] for p in pasos if "cache/save" in p.get("uses", "")}
+    assert len(mira) == 3 and all(guarda[w["path"]].startswith(w["key"] + "${{ inputs.forzar") for w in mira.values())
+    for i in mira:
+        assert [p["if"] for p in pasos if f"steps.{i}.outputs" in str(p.get("if"))] == [f"steps.{i}.outputs.cache-matched-key == '' || inputs.forzar"]
+
+
+def test_el_indice_de_artistas_tiene_su_propio_tiempo_y_no_depende_de_los_detalles():
+    """27-dic: detrás de los detalles, en el mismo trabajo, se quedaba sin tiempo; y sin él cada artista de la carga se pregunta por la API."""
+    j = _wf("volcados.yml")["jobs"]
+    texto = {n: str(j[n]["steps"]) for n in j}
+    assert "scraper.volcado_artistas" in texto["artistas"] and "scraper.volcado_artistas" not in texto["volcado"] and "scraper.detalles_mb" in texto["volcado"]
+    assert j["artistas"]["needs"] == "volcado" and "!cancelled()" in j["artistas"]["if"] and "steps.ultimo" not in texto["artistas"]
+    trae = next(p["with"] for p in j["artistas"]["steps"] if "cache/restore" in p.get("uses", ""))
+    guarda = next(p["with"] for p in j["volcado"]["steps"] if "cache/save" in p.get("uses", "") and p["with"]["path"] == trae["path"])
+    assert trae["key"] == guarda["key"].replace("steps.ultimo", "needs.volcado")          # el que se acaba de construir, también con `forzar`
+
+
 def test_pruebas_cancela_la_ejecucion_anterior_de_la_misma_rama():
     """D.7.5-1: dos envíos seguidos no ejecutan dos veces todo."""
     c = _wf("pruebas.yml")["concurrency"]

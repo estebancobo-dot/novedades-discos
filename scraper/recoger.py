@@ -147,14 +147,14 @@ def fase_leer(c):
     # N9.675: en la incremental, cada fuente desde su última lectura buena; sin estado anterior (o en la completa), todas desde el mismo día
     margen = int(config.get("reglas", {}).get("margen_dias", 14))
     desde_f = {f["id"]: leer_desde(previo.get(f["id"]), lectura_desde, c.desde - c.margen, margen) if incremental and previo else lectura_desde for f in fuentes}
-    huella_f = {f["id"]: _huella(f, c.huella_ventana + ([desde_f[f["id"]].isoformat()] if desde_f[f["id"]] < lectura_desde else [])) for f in fuentes}
+    huella_f = {f["id"]: _huella(f, c.huella_ventana) for f in fuentes}
     for i, d in desde_f.items():
         if d < lectura_desde:
             log(f"  {i}: se lee desde {d.isoformat()}, donde se quedó su última lectura buena")
     leidas_f: list[int] = []                # N9.317: fuentes ya leídas (append es atómico entre hilos)
     def leer_una(f):
         huella = huella_f[f["id"]]
-        res = cargar_lectura(carpeta_lecturas, f["id"], huella, 0 if f.get("releer_siempre") else horas_lectura, float(rec.get("horas_validez_avisos", 6)))
+        res = cargar_lectura(carpeta_lecturas, f["id"], huella, 0 if f.get("releer_siempre") else horas_lectura, float(rec.get("horas_validez_avisos", 6)), desde_f[f["id"]])
         if res is not None:
             res.detalle = (res.detalle + " (lectura guardada)").strip()
         else:
@@ -162,7 +162,7 @@ def fase_leer(c):
                 res = leer_fuente(nav, con_sus_notas(f), hoy, desde_f[f["id"]])
             except Exception as e:          # un fallo inesperado en una fuente no tumba la recogida
                 res = ResultadoFuente(f["id"], "error", f"{type(e).__name__}: {str(e)[:200]}")
-            guardar_lectura(carpeta_lecturas, res, huella)
+            guardar_lectura(carpeta_lecturas, res, huella, desde_f[f["id"]])
         log(f"  leída {f['id']}: {res.estado} · {len(res.items)} items")
         leidas_f.append(1)
         volcar_unidades(len(leidas_f), len(fuentes), "fuentes", forzar=len(leidas_f) >= len(fuentes))
@@ -183,7 +183,7 @@ def fase_leer(c):
                 nuevo = ResultadoFuente(f["id"], "error", f"{type(e).__name__}: {str(e)[:200]}")
             if nuevo.items:
                 nuevo.detalle = (nuevo.detalle + " (al reintentar)").strip()
-                guardar_lectura(carpeta_lecturas, nuevo, huella_f[f["id"]])
+                guardar_lectura(carpeta_lecturas, nuevo, huella_f[f["id"]], desde_f[f["id"]])
                 lecturas[i] = (f, nuevo)
     modo_lectura = "incremental" if incremental else "completa"
     cfg_caida = rec.get("caida_fuente") or {}
