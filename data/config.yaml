@@ -662,6 +662,7 @@ validacion:
   sellos_ficha_min_pct: 80          # …y la tienen al menos estos
   taxonomia_min_discos_subgenero: 10   # R48: un subgénero con menos discos no ayuda a filtrar
   taxonomia_max_pct_familia: 30        # R48: ninguna familia con más de este % de los discos
+  portadas_primera_pantalla_pct_min: 75    # X316: de los 12 primeros discos de «Esta semana»
   cobertura_min_pct: {portada: 95, fecha_exacta: 85, sello: 70, pistas: 80, enlace_escucha: 80, subgenero: 75}
   # N2.6: % mínimo de discos publicados con enlace directo (no solo búsqueda) en cada servicio de escucha; no debe bajar
   enlace_directo_min_pct: {tidal: 30, spotify: 35, apple: 42}   # 11-dic: medido en discos con fuente editorial: tidal 33,9 % (sin enlaces muertos) y apple 44,7 %

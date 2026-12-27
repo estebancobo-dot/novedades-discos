@@ -55,6 +55,14 @@ def normalizar(s: str | None) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def sin_la_edicion(titulo: str | None, otros) -> str | None:
+    """El título normal del disco si alguna de sus lecturas lo da: el catálogo de Deezer trae la «(Deluxe)» que salió a la vez, su título tapaba al del disco y
+    la regla de reediciones lo echaba (27-dic: «OCMS XMAS», «Perfect Strangers», «American Palm»)."""
+    if not titulo or not CALIFICADORES.search(titulo):
+        return titulo
+    return next((t for t in otros if t and not CALIFICADORES.search(t) and normalizar(t) == normalizar(titulo)), titulo)
+
+
 ABREVIATURAS = {"pt": "part", "pts": "parts", "vol": "volume", "vols": "volumes"}
 
 

@@ -25,6 +25,10 @@ def D(n=1, **k):
             "fuentes": [{"id": "f1", "nombre": "F", "rol": "resena", "url": "https://x/1", "fecha": "2026-03-10", "fecha_tipo": "lanzamiento"}], **k}
 
 
+def DW(i, **k):
+    return {"id": f"d{i}", "artista": f"A{i}", "titulo": f"T{i}", "fecha": HOY.isoformat(), "fama": 40, **k}
+
+
 def varios(n, **k):
     return [D(i, **k) for i in range(n)]
 
@@ -64,6 +68,7 @@ CASOS = {     # comprobación: (datos buenos, datos malos, estado que debe dar c
                          {"discos": [D(1, sello="Frontiers"), D(2, sello="Frontiers Music")], "data/sellos.yaml": "palabras_flojas: [music]"}, "aviso"),
     "cobertura_campos": ({"discos": [D(sello="Epic")], "umb": {"cobertura_min_pct": {"sello": 90}}}, {"umb": {"cobertura_min_pct": {"sello": 90}}}, "fallo"),
     "cobertura_portadas": ({"discos": [D(portada="img/p/a.webp")]}, {"discos": [D(1, portada="x"), D(2)]}, "fallo"),
+    "portadas_primera_pantalla": ({"web": {"discos": [DW(i, portada="p") for i in range(3)] + [DW(3)]}}, {"web": {"discos": [DW(0, portada="p"), DW(1)]}}, "fallo"),
     "enlace_directo": ({"discos": [D(enlaces={"tidal": "u"}), D(2, fuentes=[{"id": "radar_deezer"}])], "umb": {"enlace_directo_min_pct": {"tidal": 60}}},
                        {"umb": {"enlace_directo_min_pct": {"tidal": 60}}}, "fallo"),
     "pruebas_por_fuente": ({"data/confianza_fuentes.json": {"f1": {"con_fecha": 30, "exactitud": 50}}}, {"data/confianza_fuentes.json": {"f1": {"con_fecha": 30, "exactitud": 49}}}, "aviso"),
@@ -178,7 +183,7 @@ CASOS = {     # comprobación: (datos buenos, datos malos, estado que debe dar c
     **{f"respuesta_{k.lower()}": ({"data/respuestas.yaml": json.dumps({"respuestas": {k: {"docs": ["d.md"], "contiene": ["Tidal"]}}}), "d.md": "usamos tidal"},
                                   {"data/respuestas.yaml": json.dumps({"respuestas": {k: {"docs": ["d.md"], "contiene": ["Tidal"]}}}), "d.md": "nada"}, "fallo") for k in ("R25", "M10", "M7", "M8")},
 }
-SIN_DATOS = ["discos_de_las_listas", "cobertura_campos", "cobertura_portadas", "enlace_directo", "pruebas_por_fuente", "resenas_discos_conocidos", "resenas_por_mes", "modelo_de_datos", "sellos_revisados",
+SIN_DATOS = ["portadas_primera_pantalla", "discos_de_las_listas", "cobertura_campos", "cobertura_portadas", "enlace_directo", "pruebas_por_fuente", "resenas_discos_conocidos", "resenas_por_mes", "modelo_de_datos", "sellos_revisados",
              "taxonomia_util", "coherencia_fuentes", "generos_apoyados", "famosos_presentes", "reseñas_con_frase", "resumen_corto", "nombres_de_medios", "fuentes_estado", "acierto_por_fuente",
              "datos_al_dia", "origen_artistas", "discografia_artistas", "fama_cobertura", "fichas_sellos", "popularidad_discos", "acuerdo_wikipedia", "rendimiento_movil", "metricas_por_fuente_guardadas", "lo_leido_deja_rastro"]
 

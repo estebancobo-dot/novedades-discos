@@ -6,7 +6,7 @@ import datetime as dt
 from .util import normalizar
 
 
-VERSION_PORTADA_PAGINA = 2     # súbela al mejorar lectores.portada_de_pagina: lo recordado como «sin portada» se vuelve a mirar (Empath, N9.576)
+VERSION_PORTADA_PAGINA = 3     # súbela al mejorar lectores.portada_de_pagina: lo recordado como «sin portada» se vuelve a mirar (Empath, N9.576)
 
 
 def portada_de_bandcamp(d: dict, bc, candado) -> str | None:

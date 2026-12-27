@@ -76,4 +76,9 @@ const abreBuscar = async page => { if (!await page.locator('#q').isVisible()) aw
 const abreLinea = async (page, sel) => { const l = page.locator('#panel .linea', { has: page.locator(sel) }); if (!await l.evaluate(e => e.open)) await l.locator('summary').first().click(); };
 // en una página con «←», el botón es el suyo; se vuelve a elegir si la cabecera cambia justo entonces
 const abreFiltros = page => base.expect(async () => { if (!await page.locator('#panel').isVisible()) await page.locator('#abrirFiltros:visible, #filtrosPagina:visible').first().click({ timeout: 6000 }); }).toPass({ timeout: 20000 });
-module.exports = { abreFiltros, abreBuscar, abreLinea, test, expect: base.expect, PUNTO, fotosDeFuera, CASOS, preparar, abrir, siguio };
+// El primero de la lista que tiene discos parecidos: se buscan por género, y uno de las listas del año puede no tener ninguno de los nuestros
+async function abrirConParecidos(page) {
+  const id = await page.locator('#contenido [data-id]').evaluateAll(async l => { for (const x of l) if ((await (await fetch(`data/d/${x.dataset.id}.json`)).json()).p) return x.dataset.id; });
+  await page.locator(`#contenido [data-id="${id}"]`).first().click();
+}
+module.exports = { abrirConParecidos, abreFiltros, abreBuscar, abreLinea, test, expect: base.expect, PUNTO, fotosDeFuera, CASOS, preparar, abrir, siguio };

@@ -566,3 +566,9 @@ def test_cada_fuente_guarda_el_dia_de_salida_que_dice():
     base = {"fecha": "2026-02-24", "fecha_exacta": True, "fecha_origen": "musicbrainz", "resenas": []}
     nuevo = sumar({**base, "fuentes": [{"id": "loudwire"}]}, {**base, "fuentes": [{"id": "loudwire", "salida": "2026-02-27"}]}, dt.date(2026, 3, 1))
     assert nuevo["fuentes"] == [{"id": "loudwire", "salida": "2026-02-27"}]
+
+
+def test_al_unir_dos_fichas_queda_el_titulo_del_disco_y_no_el_de_la_edicion():
+    for orden in (1, -1):
+        r, n = unir_duplicados([disco("a", "Noemi Aurora", "Kintsugi (Disaster Version)", fuentes=2), disco("b", "Noemi Aurora", "Kintsugi")][::orden])
+        assert n == 1 and r[0]["titulo"] == "Kintsugi" and motivo_no_nuevo(r[0], REGLAS) is None

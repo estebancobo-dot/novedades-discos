@@ -1,5 +1,5 @@
 // Funciones que ninguna otra prueba usa como una persona (N9.545): el aviso de datos antiguos, importar artistas y sus novedades, y el motivo de cada parecido.
-const { test, expect, preparar, abrir } = require('./web.cjs');
+const { abrirConParecidos, test, expect, preparar, abrir } = require('./web.cjs');
 const conInicio = (page, cambia) => page.route('**/data/inicio.json*', async r => { const resp = await r.fetch(), j = await resp.json(); Object.assign(j, cambia); await r.fulfill({ response: resp, json: j }); });
 
 test('avisa si los datos son antiguos, y solo entonces', async ({ page, datos }, info) => {
@@ -27,7 +27,7 @@ test('importar artistas escritos a mano, sin repetir, y ver sus discos nuevos', 
 });
 
 test('cada disco parecido dice por qué se parece', async ({ page, datos }) => {
-  await preparar(page); await abrir(page, 'mejor', datos); await page.locator('#contenido [data-id]').first().click();
+  await preparar(page); await abrir(page, 'mejor', datos); await abrirConParecidos(page);
   const filas = page.locator('#fRelacionados .mini-tarjetas li:has(.m-artista)'); await expect(filas.first()).toBeAttached();
   expect(await filas.evaluateAll(f => f.filter(x => !x.querySelector('.motivo')?.textContent.trim()).length), 'parecidos sin motivo').toBe(0);
 });
@@ -49,7 +49,7 @@ test('los meses se leen «Diciembre de 2026» y las fotos no son sellos', async 
   await page.goto('./?desde=2000-01-01'); const mes = page.locator('.mes-grupo span').first(); await expect(mes).toBeVisible();
   await expect(mes, '«Diciembre De 2026» (N8.3)').toHaveCSS('text-transform', 'none'); await expect(mes).not.toContainText(/ De /);
   // N9.112: el usuario las vio «demasiado pequeñas»; medidas mínimas de lo que se ve hoy
-  await preparar(page); await abrir(page, 'mejor', datos); await page.locator('#contenido [data-id]').first().click();
+  await preparar(page); await abrir(page, 'mejor', datos); await abrirConParecidos(page);
   const parecido = page.locator('#fRelacionados .mini-tarjetas img').first(); await expect(parecido).toBeAttached();
   expect(await parecido.evaluate(i => i.getBoundingClientRect().width), 'portada de un parecido').toBeGreaterThanOrEqual(88);
 });

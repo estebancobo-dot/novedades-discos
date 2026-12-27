@@ -134,6 +134,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
       primera, secciones: [...document.querySelectorAll('[data-seccion]')].map(e => e.dataset.seccion),
       cuadrosColor: tarjetas.filter(t => !t.querySelector('img') && (t.querySelector('.portada')?.textContent || '').trim()).length,
       // con portada según los datos (en la prueba no hay red: las imágenes externas no cargan)
+      sinVer: tarjetas.filter(t => DATOS.discos.find(d => d.id === t.dataset.id)?.portada && !t.querySelector('.portada img') && !t.hasAttribute('data-portada')).length,
       conImg: tarjetas.filter(t => t.querySelector('.portada img') || t.hasAttribute('data-portada')).length, n: tarjetas.length,
       titulo: !!t0?.querySelector('.t-titulo'), artista: !!t0?.querySelector('.t-artista'),
       // un solo artista por tarjeta y ningún nombre pintado sobre la portada (un disco homónimo repite el nombre, y está bien)
@@ -154,7 +155,7 @@ for (const [nombre, opciones] of [['móvil', { ...devices['iPhone 13'] }], ['esc
   aceptacion(portada.mesesFuera, 'cabecera limpia: la fila de meses va dentro de Filtros', 'A6');
   aceptacion(portada.semanaTexto, '"Semana del …" visible', 'A7');
   aceptacion(portada.secciones.includes('mejores-notas'), '"Mejores notas recientes" en la portada', 'A9');
-  aceptacion(portada.n > 0 && portada.conImg >= Math.ceil(portada.n * 0.75), `portadas en las primeras tarjetas (${portada.conImg} de ${portada.n})`, 'B1');
+  aceptacion(portada.conImg > 0 && portada.sinVer === 0, `las primeras tarjetas enseñan todas las portadas que hay en los datos (${portada.conImg} de ${portada.n}; faltan ${portada.sinVer})`, 'B1');      // cuántas hay lo vigila portadas_primera_pantalla (X316)
   // la portada cargada es lo que se ve: en el centro de cada imagen visible no hay nada encima
   const tapadas = await p.evaluate(() => [...document.querySelectorAll('.tarjeta .portada img')].filter(img => {
     const r = img.getBoundingClientRect(), cy = r.y + r.height / 2;
@@ -2231,7 +2232,7 @@ for (const ancho of [412, 1280]) {
   await p.waitForSelector('#ficha[open]:not([aria-busy]) .f-cuerpo', { timeout: 15000 }); await p.waitForTimeout(500);
   const r = await p.evaluate(() => {
     const l = [...document.querySelectorAll('#ficha .f-cuerpo .parte')], c = l.map(x => x.getBoundingClientRect());      // N9.641: la parte que no tiene nada no sale; entre las demás, siempre el mismo aire
-    return { critica: !!document.querySelector('#fCritica'), vacias: l.filter(x => x.children.length < 2 || !x.querySelector('h2 + *').textContent.trim() && !x.querySelector('h2 + * img')).map(x => x.dataset.seccion), aires: [...new Set(c.slice(1).map((r, i) => Math.round(r.top - c[i].bottom)))], nav: [] };
+    return { critica: !!document.querySelector('#fCritica'), vacias: l.filter(x => x.children.length < 2 || !x.querySelector('[aria-busy]') && !x.querySelector('h2 + *').textContent.trim() && !x.querySelector('h2 + * img')).map(x => x.dataset.seccion), aires: [...new Set(c.slice(1).map((r, i) => Math.round(r.top - c[i].bottom)))], nav: [] };
   });
   await p.keyboard.press('Escape'); await p.evaluate(() => { history.replaceState(null, '', location.pathname); });
   await listoN9(p); await p.locator('.tarjeta').first().click(); await p.waitForSelector('#ficha[open]:not([aria-busy]) .f-nav button'); await p.waitForTimeout(300);
