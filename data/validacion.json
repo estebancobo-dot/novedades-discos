@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-27T07:01:01+00:00",
+ "fecha": "2026-12-27T08:21:01+00:00",
  "capas": {
   "alcance": {
    "ok": 1
@@ -312,7 +312,7 @@
    "severidad": "vigila",
    "fase_duena": "consolidar",
    "tarea": "N0.27",
-   "rojo_seguidas": 54
+   "rojo_seguidas": 55
   },
   "R27": {
    "estado": "ok",
@@ -3688,7 +3688,7 @@
    ],
    "severidad": "vigila",
    "fase_duena": "consolidar",
-   "rojo_seguidas": 6
+   "rojo_seguidas": 7
   },
   "X314": {
    "estado": "ok",
@@ -4490,10 +4490,9 @@
   },
   "portadas_primera_pantalla": {
    "estado": "fallo",
-   "valor": 64,
-   "detalle": "7 de los 11 primeros (mínimo 75 %)",
+   "valor": 73,
+   "detalle": "8 de los 11 primeros (mínimo 75 %)",
    "ejemplos": [
-    "ALBION – It Was In The Month Of May II",
     "BABYMETAL – LEGEND - METAL FORTH",
     "John Waite – Live in 25",
     "NEEDTOBREATHE – Insiders LP, Vol. XIII"
@@ -5016,7 +5015,7 @@
   "portadas_de_casa": {
    "estado": "ok",
    "valor": 99.9,
-   "detalle": "99.9 % de 21478 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 4432, Cover Art Archive 25, otras webs 2; 835 discos sin portada",
+   "detalle": "99.9 % de 21512 portadas son copia nuestra o de Deezer, que no deja copiarlas; fuera: Deezer 4277, Cover Art Archive 10, otras webs 2; 801 discos sin portada",
    "ejemplos": [
     "Spesimin – Spesimin",
     "Paranoia Inducta – Middle of Nowhere",
@@ -5027,7 +5026,7 @@
     "Anna Högberg Attack – Ensamseglaren",
     "See The Lieutenant – WhatsReallyGood.",
     "GBSR Duo / Taylor MacLennan – Morton Feldman: Trios",
-    "DJ Ramon Sucesso – Sexta dos crias 2.0"
+    "Solstice – Clann: The Stables Gathering"
    ]
   },
   "mejores_del_anio": {
@@ -5044,17 +5043,17 @@
   },
   "rendimiento_movil": {
    "estado": "ok",
-   "valor": 96,
-   "detalle": "Lighthouse móvil 96 (mínimo 90) · 2026-12-27 · LCP 2.8 s · bloqueo 30 ms · 1085 elementos",
+   "valor": 97,
+   "detalle": "Lighthouse móvil 97 (mínimo 90) · 2026-12-27 · LCP 2.7 s · bloqueo 20 ms · 1085 elementos",
    "ejemplos": [
     "fecha: 2026-12-27",
     "url: https://estebancobo-dot.github.io/novedades-discos/",
-    "lcp: 2.8 s",
-    "tbt: 30 ms",
+    "lcp: 2.7 s",
+    "tbt: 20 ms",
     "cls: 0",
     "fcp: 0.9 s",
     "elementos: 1085",
-    "peso: Total size was 952 KiB"
+    "peso: Total size was 951 KiB"
    ]
   },
   "web_publicada": {
@@ -5161,7 +5160,7 @@
   },
   "estudio_repetible": {
    "estado": "ok",
-   "valor": 28,
+   "valor": 29,
    "detalle": "días desde el último estudio (máximo 120)",
    "ejemplos": []
   },

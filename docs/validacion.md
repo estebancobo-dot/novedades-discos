@@ -34,8 +34,7 @@ Generado por `python -m scraper.validar` (cada semana en la Action). Cada requis
 
 ## Comprobaciones que fallan o avisan
 
-- 🔴 **portadas_primera_pantalla**: 7 de los 11 primeros (mínimo 75 %) — 64
-    - ALBION – It Was In The Month Of May II
+- 🔴 **portadas_primera_pantalla**: 8 de los 11 primeros (mínimo 75 %) — 73
     - BABYMETAL – LEGEND - METAL FORTH
     - John Waite – Live in 25
     - NEEDTOBREATHE – Insiders LP, Vol. XIII
