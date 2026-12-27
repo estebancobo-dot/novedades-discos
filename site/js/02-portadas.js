@@ -147,7 +147,7 @@ function reservar() {
   }
   const mide = n => Math.max(0, Math.ceil(n / FILA.col) * FILA.alto - FILA.aire);
   for (const x of SIN_ESCRIBIR) if (!x.style.height) x.style.height = `${mide(deHueco(x)?.n || 0)}px`;
-  if (mas) mas.style.setProperty("--falta", `${Math.round(mide(+mas.dataset.faltan || 0))}px`);
+  if (mas) mas.style.setProperty("--falta", `${Math.round(mide(+mas.dataset.faltan || 0) + FILA.aire)}px`);      // con la separación de la última fila escrita; el botón no añade la suya (la tabla encogía 20 px al llegar lo último)
 }
 const primerHueco = (y, l = SIN_ESCRIBIR) => { let a = 0, b = l.length; while (a < b) { const m = (a + b) >> 1; if (l[m].getBoundingClientRect().bottom > y) b = m; else a = m + 1; } return a; };
 function escribirHueco(i, arriba) {

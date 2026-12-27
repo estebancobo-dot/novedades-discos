@@ -13,7 +13,8 @@ function certificado() {
   fs.rmSync(d, { recursive: true }); return r;
 }
 // El ancho que dice la dirección; si no lo dice, 1.000
-const lado = u => +(u.match(/-(\d+)\.avif$/) || u.match(/\/(\d+)x\d+/) || u.match(/front-(\d+)/) || [])[1] || 1000;
+const DE_BANDCAMP = { 2: 350, 10: 1200, 16: 700, 23: 300, 25: 700 };      // su dirección lleva un número de tamaño, no el ancho
+const lado = u => DE_BANDCAMP[(u.match(/bcbits\.com\/.*_(\d+)\.\w+$/) || [])[1]] || +(u.match(/-(\d+)\.avif$/) || u.match(/\/(\d+)x\d+/) || u.match(/front-(\d+)/) || [])[1] || 1000;
 const peso = u => 1024 * (/\.avif$/.test(u) && AVIF[lado(u)] || KB[Object.keys(KB).map(Number).find(k => k >= lado(u)) || 1200]);
 // Un PNG gris de ese ancho, con relleno detrás del final: el navegador lo pinta y por la red pesa lo que una portada de verdad
 const hechos = new Map();
@@ -31,8 +32,8 @@ async function fotosLocales({ espera = 0 } = {}) {
   const s = http2.createSecureServer({ ...certificado(), allowHTTP1: true }, async (q, r) => {
     const fin = (c, h, b) => { try { r.writeHead(c, h); r.end(b); } catch (e) { /* el navegador ya se fue */ } };
     if (q.headers['sec-fetch-dest'] !== 'image' && !/^image\//.test(q.headers.accept || '')) { cuenta.otras++; return fin(404, { 'access-control-allow-origin': '*' }, ''); }
-    cuenta.fotos++; await new Promise(ok => setTimeout(ok, espera));
-    fin(200, { 'content-type': 'image/png', 'cache-control': 'max-age=86400', 'access-control-allow-origin': '*' }, Buffer.concat([png(Math.min(lado(q.url), 1200)), Buffer.alloc(peso(q.url))]));
+    const u = (q.headers[':authority'] || q.headers.host || '') + q.url; cuenta.fotos++; await new Promise(ok => setTimeout(ok, espera));
+    fin(200, { 'content-type': 'image/png', 'cache-control': 'max-age=86400', 'access-control-allow-origin': '*' }, Buffer.concat([png(Math.min(lado(u), 1200)), Buffer.alloc(peso(u))]));
   });
   const px = http.createServer((q, r) => { r.writeHead(502); r.end(); });
   px.on('connect', (q, c) => { const d = net.connect(s.address().port, '127.0.0.1', () => { c.write('HTTP/1.1 200 OK\r\n\r\n'); d.pipe(c); c.pipe(d); }); d.on('error', () => c.destroy()); c.on('error', () => d.destroy()); });

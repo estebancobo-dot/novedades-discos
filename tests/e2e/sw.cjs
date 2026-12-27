@@ -8,7 +8,7 @@ const VERSION = /const VERSION\s*=\s*"(v\d+)"/.exec(fs.readFileSync(path.join(ro
 // N9.503: una portada propia y una de «portadas-<año>» (otro repositorio, mismo dominio)
 const RG = '01234567-89ab-cdef-0123-456789abcdef', FOTOS = ['/img/p/0123456789abcdef.webp', `/portadas-2025/p/01/${RG}-400.avif`];
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
-fs.mkdirSync(path.join(tmp, 'data'), { recursive: true }); fs.writeFileSync(path.join(tmp, 'data/inicio.json'), '{"v":1}'); fs.writeFileSync(path.join(tmp, 'data/prueba.json'), '{"v":1}'); fs.writeFileSync(path.join(tmp, 'data/reciente.json'), '{"v":1}');      // la página pide inicio.json por su cuenta, a veces dos veces: se cuenta uno que solo pide la prueba
+fs.mkdirSync(path.join(tmp, 'data'), { recursive: true }); fs.writeFileSync(path.join(tmp, 'data/inicio.json'), '{"v":1}'); for (const n of ['primera', 'prueba']) fs.writeFileSync(path.join(tmp, `data/${n}.json`), '{"v":1}'); fs.writeFileSync(path.join(tmp, 'data/reciente.json'), '{"v":1}');      // la página pide inicio.json por su cuenta, a veces dos veces: se cuenta uno que solo pide la prueba
 const hits = {}; let fallos = 0, vieja = true;      // `vieja`: lo que sirve tiene una hora; lo de hace menos de diez minutos no se vuelve a preguntar (mensaje 693)
 const ok = (c, m) => { console.log((c ? 'OK   ' : 'FALLA ') + m); if (!c) fallos++; };
 const tipos = { json: 'application/json', js: 'text/javascript', html: 'text/html', css: 'text/css' };
@@ -25,7 +25,7 @@ const srv = http.createServer((q, r) => {
   const b = await chromium.launch(); const ctx = await b.newContext(); const p = await ctx.newPage();
   const get = (u = 'data/prueba.json', k = 'v') => p.evaluate(async ([u, k]) => { const r = await fetch(u); return r.status === 200 ? (await r.json())[k] : r.status; }, [u, k]);
   // primera visita: sin SW la lectura va a la red, sin pasar por ninguna caché nuestra
-  await p.goto(base); ok(await get() === 1, 'primera visita (sin SW): lee la red'); const antes = hits['/data/prueba.json'];
+  await p.goto(base); ok(await get('data/primera.json') === 1, 'primera visita (sin SW): lee la red');      // otro fichero que los de abajo: la página manda guardar lo que ya se ha bajado, a veces antes de la «1ª lectura»
   await p.evaluate(() => navigator.serviceWorker.register('sw.js')); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(1500);
   await p.reload(); await p.waitForTimeout(500);
   ok(await p.evaluate(() => !!navigator.serviceWorker.controller), 'la página está controlada por el SW');

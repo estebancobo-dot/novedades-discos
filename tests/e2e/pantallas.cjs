@@ -20,7 +20,7 @@ function servir() {
     const fin = (c, h, b) => { try { r.writeHead(c, h); r.end(b); } catch (e) { /* el navegador ya se fue */ } };
     if (!/^localhost/.test(q.headers[':authority'] || q.headers.host || '')) {
       cuenta.fuera++; await dormir(ESPERA_FOTO);
-      return fin(200, { 'content-type': 'image/png', 'cache-control': 'max-age=86400', 'access-control-allow-origin': '*' }, Buffer.concat([PNG, Buffer.alloc(peso(q.url))]));
+      return fin(200, { 'content-type': 'image/png', 'cache-control': 'max-age=86400', 'access-control-allow-origin': '*' }, Buffer.concat([PNG, Buffer.alloc(peso((q.headers[':authority'] || q.headers.host) + q.url))]));
     }
     let p = decodeURIComponent(new URL(q.url, 'https://x').pathname); if (p.endsWith('/')) p += 'index.html';
     const f = path.join(RAIZ, p), foto = /\.(jpg|webp|png)$/.test(p); if (foto) await dormir(ESPERA_FOTO);
