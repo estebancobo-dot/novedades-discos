@@ -74,7 +74,9 @@ def nota(valor) -> str | None:
     codigo = mw.parse(str(valor or ""))
     for t in codigo.filter_tags(matches=lambda t: str(t.tag).strip().lower() == "br"):      # dos notas en dos líneas: «9.1/10<br>8.0/10» se leía «9.1/108.0/10», un cero (N9.673)
         codigo.replace(t, " ")
-    return limpiar_wiki(codigo)[:20] or None
+    t = limpiar_wiki(codigo)
+    notas = re.findall(r"\d+(?:\.\d+)?/\d+", t)
+    return " ".join(notas) if len(t) > 20 and notas else t[:20] or None      # «8/10 (Pt.1), 6/10 (Pt.2)» se cortaba por la mitad de la segunda
 
 
 _NUMEROS = {n: i for i, n in enumerate("zero one two three four five six seven eight nine ten".split())}
@@ -246,7 +248,7 @@ def motivo_lectura(e: dict | None, d: dict, art: str, hoy: dt.date, refrescar: i
     - "nuevo": sin caché, o leído por una versión anterior sin críticas o con dos notas pegadas («9.1/108.0/10») o un medio sin nombre.  - "caducado": disco reciente (< `recientes` días) y caché más vieja que `refrescar` (+ dispersión por artículo).
     - "antiguo": disco de `recientes` días o más: antes NO se volvía a leer nunca; ahora, cada `antiguos` días (0 = como antes, nunca), y si la
       última lectura no tenía tabla de críticas, solo cada `antiguos_sin_tabla` días (0 = igual que `antiguos`): sin llamadas inútiles."""
-    if not e or e.get("v") != VERSION_LECTURA and (not e.get("criticas") or any(str(c.get("nota") or "").count("/") > 1 or not re.search(r"\w", c.get("medio") or "") for c in e["criticas"])):
+    if not e or e.get("v") != VERSION_LECTURA and (not e.get("criticas") or any(str(c.get("nota") or "").count("/") > 1 or "<" in str(c.get("nota")) or not re.search(r"\w", c.get("medio") or "") for c in e["criticas"])):
         return "nuevo"
     try:
         edad = (hoy - dt.date.fromisoformat(d["fecha"])).days
