@@ -782,7 +782,7 @@ portadas_anio:
   fallos_seguidos_max: 15  # red caída: parar y seguir en la próxima
   reintento_dias: 60
 
-# N0.20/N0.23: universo de discos del mundo (volcado de MusicBrainz, workflow universo.yml)
+# N0.20/N0.23: universo de discos del mundo (de la copia semanal de MusicBrainz, en cada carga: scraper/universo.py)
 universo:
   desde: 2025-01-01
   salida: data/universo_mb.json
@@ -843,4 +843,3 @@ vigilante:
   cache_actions_aviso_pct: 70    # aviso si el uso supera este % del tope (N9.106-A11)
   copias_conservar: 2            # copias de cache-datos que se guardan (nunca menos de 2); las más viejas se borran (N9.466)
   copias_minimo_pct: 80          # si la última pesa menos de este % de la anterior puede estar a medias: no se borra ninguna
-  pr_aviso: 30

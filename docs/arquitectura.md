@@ -81,7 +81,6 @@ Rehecho el 22-dic-2026 leyendo el código entero. Lo que falta está en `docs/ta
 | `portadas.yml` | cada día 02:19 | si faltan portadas propias, lanza `semanal` con `fases=portadas,web` |
 | `vigilante.yml` | cada día 07:23 | datos viejos (8 días), carga a medias (36 h), volcado viejo (14 días), caché (70 %) o repositorio (50 % de 10 GB) llenos, fallos nuevos; comenta en la petición #30 |
 | `volcados.yml` | viernes 06:41 | construye los índices del volcado de MusicBrainz |
-| `universo.yml` | día 8, 03:17 | cuenta cuántos discos existen de nuestros géneros |
 | `pruebas.yml` | al subir código | pytest (cobertura mínima 70 %), análisis de workflows, la web en 10 máquinas a la vez |
 | `publicar-rama.yml` | tras Pruebas en verde | puerta de validación y fusión a `main` |
 | `publicar.yml` | cambios de `site/` en `main`, tras una carga o a mano | datos + web + despliegue + prueba en vivo |
@@ -247,7 +246,7 @@ Lo medido antes sigue en «Decisiones tomadas y lo que se probó» de cada parte
 | Datos de la máquina | rama `datos`, SQLite y Releases | [Hugging Face](https://huggingface.co/docs/hub/storage-limits): público gratis, menos de 100.000 ficheros | Se queda: pide cuenta. Es la mejor salida si GitHub se queda corto |
 | Fotos | un repositorio por año | Cloudflare R2 (10 GB gratis), ImageKit (20 GB al mes), Bunny y Cloudinary (de pago al crecer) | Se queda: piden cuenta |
 | Vigilancia | `vigilante.yml` | [Healthchecks.io](https://healthchecks.io) (20 avisos gratis, pide cuenta), Uptime Kuma (pide servidor), Upptime (usa el mismo reloj de GitHub que falla) | Se queda |
-| Comprobar datos | `validar.py` | Soda Core (licencia restrictiva desde enero de 2026), Great Expectations, Pandera | Se queda; hay que partir `validar.py` (N9.599) |
+| Comprobar datos | `scraper/validar/` | Soda Core (licencia restrictiva desde enero de 2026), Great Expectations, Pandera | Se queda |
 | Leer la nota de una reseña | 1 función con BeautifulSoup | [extruct](https://pypi.org/project/extruct/): última versión de noviembre de 2024 | Se queda |
 | Recoger de revistas y tiendas | `navegador.py` y `lectores.py` | [Scrapy y Crawlee](https://dev.to/crawlee/scrapy-vs-crawlee-3omi) (gratis; su ventaja es rastrear a gran escala o con navegador). `feedparser`, medido el 23-dic con los 12 feeds activos: 251 de 251 entradas con el mismo título, enlace y fecha, y tarda más | Se queda: aquí se piden pocas páginas, despacio y con `robots.txt` |
 | Discos nuevos del mundo | MusicBrainz, ListenBrainz y Deezer | [«Fresh releases» de ListenBrainz](https://listenbrainz.readthedocs.io/en/latest/users/api/misc.html) (hasta 90 días por petición) | Ya es una de nuestras fuentes (`radar_listenbrainz`) |
@@ -305,24 +304,23 @@ reseñas» se puso cuando el tope era de 500 y no se quitó al subirlo a 6.000.
 - Tiempos: validar en Python, unos 6 s; la prueba en navegador, unos 5 min; el paso entero de la carga, 5-6 min (tope 12).
 
 **Cómo se decide un estado**
-- Cada requisito nombra comprobaciones: funciones de `validar.py` o `web:NOMBRE`. Vale la peor. Estados: bien, aviso, fallo, sin datos, sin comprobar.
-- Severidad: `bloquea` (fases W1-W12 de `publicacion.fases` y las marcadas a mano), `vigila` o `info` (`validar.py:2192-2215`).
+- Cada requisito nombra comprobaciones: funciones de `scraper/validar/` o `web:NOMBRE`. Vale la peor. Estados: bien, aviso, fallo, sin datos, sin comprobar.
+- Severidad: `bloquea` (fases W1-W12 de `publicacion.fases` y las marcadas a mano), `vigila` o `info` (`scraper/validar/`).
 - Los requisitos nuevos de la web (W13 en adelante) solo «vigilan» en los datos, pero sí frenan: en `web.mjs` usan `comprobar`, que rompe Pruebas. Solo 17 usan
   `aceptacion` (`web.mjs:61`), que no rompe Pruebas; esos 17 frenan en la puerta.
-- **Puerta** (`validar.py:2364`, `publicar-rama.yml:99`): cierra solo si algo que cumplía deja de cumplir. Lo que ya estaba en rojo en `datos` no cierra (decisión N9.479, para que
+- **Puerta** (`scraper/validar/`, `publicar-rama.yml:99`): cierra solo si algo que cumplía deja de cumplir. Lo que ya estaba en rojo en `datos` no cierra (decisión N9.479, para que
   un arreglo de la web no espere a una carga).
-- **Peticiones** (`validar.py:2262`): salen «cumplida» si todos sus requisitos están en verde. No mira sus tareas.
-- Comparación con la carga anterior del mismo tipo: avisa si algo cambia más del 30 % (`validar.py:2274`).
+- **Peticiones** (`scraper/validar/`): salen «cumplida» si todos sus requisitos están en verde. No mira sus tareas.
+- Comparación con la carga anterior del mismo tipo: avisa si algo cambia más del 30 % (`scraper/validar/`).
 
 El resultado de la última carga está en `docs/validacion.md` (se escribe solo).
 
 
 **Trampas conocidas**
 - Un aviso no es un verde: una petición con un requisito en aviso sale «pendiente».
-- `modulos_con_prueba` (`validar.py:1629`) solo busca el nombre del módulo en las pruebas.
+- `modulos_con_prueba` (`scraper/validar/`) solo busca el nombre del módulo en las pruebas.
 - `web.mjs` cambia toda imagen externa por un punto de 1×1 (`:69-80`): ahí nunca se verán portadas lentas.
 - `capturas_al_dia` mira la fecha del fichero en disco, que en GitHub es la de la descarga: siempre da 0 días.
-- El 1 de enero, `mejores_del_anio` (`validar.py:1508`) mira el año nuevo, casi vacío: puede dar un falso rojo (sin comprobar).
 - Con `| tee` se pierde el código de salida: del 5 al 21-dic la puerta no frenó nada por eso.
 - `git add` sin `-f` de algo ignorado hace fallar el paso; con `continue-on-error` queda en verde. Pasó del 8 al 11-dic.
 

@@ -407,7 +407,7 @@ if ("serviceWorker" in navigator) { let ya = false; const poner = () => { if (!y
 (() => {
   const cab = document.querySelector(".cab");
   if (!cab) return;
-  let ultima = window.scrollY, giro = ultima, pendiente = false;      // `giro`: donde se cambió de sentido. Se cuenta desde ahí y no de un fotograma al siguiente: subiendo despacio la cabecera no volvía nunca (mensaje 672)
+  let giro = window.scrollY, pendiente = false;      // `giro`: donde se cambió de sentido. Se cuenta desde ahí y no de un fotograma al siguiente: subiendo despacio la cabecera no volvía nunca (mensaje 672)
   const ventanas = document.getElementsByTagName("dialog"), panel = $("#panel");      // (colección viva: buscar en toda la página en cada fotograma, con 1.500 discos, frenaba la bajada)
   window.addEventListener("scroll", () => {
     if (pendiente) return;
@@ -419,7 +419,7 @@ if ("serviceWorker" in navigator) { let ya = false; const poner = () => { if (!y
       else if (y > giro + 8) cab.classList.add("oculta");
       else if (y < giro - 8) cab.classList.remove("oculta");
       if (cab.classList.contains("oculta") ? y > giro : y < giro) giro = y;      // sigue en el mismo sentido
-      ultima = y; pendiente = false;
+      pendiente = false;
     });
   }, { passive: true });
   cab.addEventListener("focusin", () => cab.classList.remove("oculta"));

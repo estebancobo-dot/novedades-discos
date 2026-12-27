@@ -8,7 +8,7 @@ name: Aviso de ejecuciones terminadas
 on:
   workflow_run:
     workflows: ["Actualización de datos y web", "Publicar la rama de trabajo", "Pruebas", "Publicar la web", "Portadas del día", "Vigilante diario",
-                "Volcado de MusicBrainz (índice local de discos)", "Universo de discos (volcado de MusicBrainz)", "Copia de seguridad de los datos"]
+                "Volcado de MusicBrainz (índice local de discos)", "Copia de seguridad de los datos"]
     types: [completed]
 
 permissions:

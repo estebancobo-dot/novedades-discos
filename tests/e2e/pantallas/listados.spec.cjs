@@ -200,3 +200,14 @@ test('la reserva de fotos sigue con los discos que llegan después', async ({ pa
   expect(antes.pendiente).toBe(true); expect(antes.hay).toBe(antes.tocan);
   expect(despues.tocan).toBeGreaterThan(antes.tocan); expect(despues.hay).toBe(despues.tocan);
 });
+
+test('con los datos llegando despacio, la vista cambia al tocarla y la lista se completa después', async ({ page }) => {
+  let suelta; const llega = new Promise(f => { suelta = f; });
+  await preparar(page); await page.route(/data\/(genero|anio|mes|inicio_resto)/, async r => { await llega; await r.continue(); });
+  await page.goto('./?familia=country'); await expect(page.locator('#contenido .tarjeta').first()).toBeVisible();
+  const lista = page.locator('#contenido [data-vista-sel]:visible').first();
+  if (await lista.count()) await lista.selectOption('tabla'); else await page.locator('#contenido [data-vista="tabla"]:visible').first().click();
+  await expect(page.locator('#contenido .tabla-discos tbody tr').first()).toBeVisible({ timeout: 1000 }); await expect(page.locator('#contenido .barra-lista')).not.toContainText(/\+.*\+/);
+  suelta(); await expect.poll(() => page.locator('#contenido .tabla-discos tbody tr').count()).toBeGreaterThanOrEqual(100);
+  await expect(page.locator('#contenido')).not.toHaveAttribute('aria-busy', 'true');
+});

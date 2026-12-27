@@ -282,7 +282,7 @@ sus datos no han cambiado, se salta. Medido el 22-dic: la primera ejecución gas
 
 | Servicio | Para qué | Límite que respetamos |
 |---|---|---|
-| Copia semanal de MusicBrainz | ficha y discografía, **sin peticiones** (4.197 fichas y 2.484 discografías) | domingos, 06:41 UTC; caduca a 14 días |
+| Copia semanal de MusicBrainz | ficha y discografía, **sin peticiones** (4.197 fichas y 2.484 discografías) | viernes, 06:41 UTC; caduca a 14 días |
 | MusicBrainz en directo | los artistas creados después de la copia y los homónimos | 1 petición por segundo |
 | ListenBrainz | oyentes (100 por petición) y parecidos (1 por artista) | 1 por segundo |
 | Deezer | número, seguidores y foto del artista (se enlaza, no se copia) | 8 por segundo |
@@ -354,7 +354,7 @@ El índice de artistas (`site/data/artistas/indice.json`) lo genera la propia we
 
 - Cada comprobación lleva una clave (A1, X54…) que se guarda en `data/validacion_web.json`; la lee `scraper/validar/` y la cruza con `web:CLAVE` de `data/requisitos.yaml`.
   Hoy todas las claves pedidas tienen prueba, menos C20, que está descartada a propósito. (N9.103-7.11 habla de 82 sin prueba: es una cuenta vieja.)
-- Trampa: `aceptacion()` (:61, usada 27 veces) apunta el fallo pero no pone la prueba en rojo; lo ve la puerta, y la puerta no cierra por algo que ya fallaba antes (`validar.py`, `puerta`).
+- Trampa: `aceptacion()` (:61, usada 27 veces) apunta el fallo pero no pone la prueba en rojo; lo ve la puerta, y la puerta no cierra por algo que ya fallaba antes (`scraper/validar/`, `puerta`).
 - Trampa: si se cae un trozo por un error, no escribe su resultado (se guarda al final, :3514): se pierden todas sus comprobaciones, no una.
 - El último resultado guardado por una carga (22-dic, 01:50) tenía tres claves en rojo: U10, F5 y D4. Es lo que recoge N9.501; el arreglo en Pruebas posterior no lo he comprobado.
 

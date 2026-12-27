@@ -29,8 +29,6 @@ reglas:
     soft rock: {modo: con_apoyo}
     pop rock: {modo: sin_mayor}
     hard rock: {modo: sin_rival, rivales: [modern-hard-rock, alternative-rock]}
-  # Un disco es "Destacado" con nota media >= este valor o con 3 reseñas o más.
-  destacado_nota: 8.0
   # "Lo mejor del año": cuántas reseñas "imaginarias" con la nota media de todas se suman a cada
   # disco al ordenar (media bayesiana). Con 2, una sola reseña de 10 cuenta como un 8,3.
   peso_media_global: 2

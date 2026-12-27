@@ -3,7 +3,7 @@
 Los requisitos están en `data/requisitos.yaml`, cada uno con la comprobación que lo vigila. El resultado de la última carga está en `docs/validacion.md` de la rama `datos`.
 Lo que pidió el usuario, mensaje a mensaje, en `data/peticiones.yaml`. La tabla antigua está en el historial (`git show 1c9cdc9c5:docs/requisitos.md`).
 
-- Un requisito nombra comprobaciones: funciones de `scraper/validar.py` o `web:NOMBRE` de `tests/e2e/web.mjs`. Vale la peor.
+- Un requisito nombra comprobaciones: funciones de `scraper/validar/` o `web:NOMBRE` de `tests/e2e/web.mjs`. Vale la peor.
 - `bloquea` frena una publicación si algo que cumplía deja de cumplir; `vigila` avisa; `info` solo se cuenta.
 - Un requisito nuevo entra con su comprobación. Si no se puede comprobar, es una forma de trabajar y va en `CLAUDE.md`.
 - Cómo decide cada estado y sus trampas: `docs/arquitectura.md`, «Validación, requisitos y peticiones».

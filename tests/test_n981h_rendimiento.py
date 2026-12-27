@@ -118,7 +118,7 @@ def test_el_retroceso_total_de_una_peticion_tiene_tope(nav):
     assert 1 < red.llamadas <= 1 + nav.p["reintentos_503"]
     # antes: 5 reintentos con 3·2^n ≈ 93-116 s por URL de un servidor muerto
     assert nav.p["espera_total_max_seg"] <= 60
-    assert max(nav.dormido) <= 60
+    assert max(nav.dormido) <= 60 and sum(nav.dormido) <= nav.p["espera_total_max_seg"] + 5      # sin el tope, 101 s
 
 
 # ------------------------------------------------------------ candidatos

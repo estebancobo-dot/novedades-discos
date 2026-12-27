@@ -14,6 +14,7 @@ from collections import Counter
 
 from . import candidatos_io
 from .clasificar import Taxonomia, cargar_mapeo
+from . import universo
 from .config import RAIZ, cargar_config, cargar_yaml, ruta
 from .http import Bloqueado, Navegador, Prohibido, guardar_json
 from .consolidar import motivo_no_nuevo
@@ -121,6 +122,7 @@ from .informe import exigir_discos
 
 def main() -> int:
     config = cargar_config()
+    universo.actualizar(config)
     refs = (config.get("validacion") or {}).get("referencias") or []
     nav = Navegador(config, RAIZ)
     tax = Taxonomia(cargar_yaml(config["rutas"]["taxonomia"]))

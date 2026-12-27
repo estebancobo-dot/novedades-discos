@@ -3,7 +3,7 @@
 Web estática con los álbumes nuevos en inglés de las dos familias principales (country ·
 americana · folk y hard rock · AOR) y de las familias "en foco" de rock, pop y afines (rock y
 metal, punk y garage, indie y pop-rock, blues, synthwave y dark wave, cantautores). Recoge todo
-2026 y lo anunciado para los próximos meses, y tiene una vista "Lo mejor del año" a partir de
+2025 y 2026 y lo anunciado para los próximos meses, y tiene una vista "Lo mejor del año" a partir de
 las reseñas y de las listas de fin de año. Los datos se actualizan con una GitHub Action que se
 lanza a mano, y la web se publica en GitHub Pages.
 
@@ -20,7 +20,7 @@ lanza a mano, y la web se publica en GitHub Pages.
 | Añadir o quitar una web | `data/fuentes.yaml`: una entrada con su dirección y sus reglas (o `activa: false`). |
 | Añadir un subgénero, un alias o una familia nueva | `data/taxonomia.yaml`. La web y los filtros se adaptan solos. |
 | Cambiar la ventana (5 meses), qué es un EP, el idioma o el ritmo de peticiones | `data/config.yaml` |
-| Corregir a qué subgénero va una etiqueta | `data/mapeo_etiquetas.csv` |
+| Corregir a qué subgénero va una etiqueta | `data/correcciones_etiquetas.yaml` |
 
 Para probar una fuente nueva sin guardar nada: `python -m scraper.probar ID --texto`.
 

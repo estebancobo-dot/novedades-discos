@@ -28,9 +28,9 @@
   --o-cab: #123022; --o-fondo: #0f271c; --o-superficie: #1a3a2b; --o-hoja: #224735; --o-tinta: #fbffe9; --o-tinta-media: #e0ecc6; --o-tinta-suave: #b6cbb0; --o-linea: #ffe629; --o-acento: #ffe629; --o-acento-tinta: #14130a; --o-segundo: #ff9ed2; --o-velo: #2f5a1d; --o-borde-campo: #ffe629; --o-country: #c5dc72; --o-hardrock: #ffa59c; --o-sombra: none;
   --titulos: "Anton", Impact, "Arial Narrow", sans-serif; --peso: 400; --apretar: .005em; --radio: 0px; --pildora: 0px; --borde: 2px; --cita: var(--letra);
 }
-:root { --letra: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --gutter: 16px; --r: min(var(--radio), 8px); color-scheme: light; --fondo: var(--c-fondo); --superficie: var(--c-superficie); --tinta: var(--c-tinta); --tinta-suave: var(--c-tinta-suave); --linea: var(--c-linea); --acento: var(--c-acento); --acento-tinta: var(--c-acento-tinta); --country: var(--c-country); --hardrock: var(--c-hardrock); --borde-campo: var(--c-borde-campo); --sombra: var(--c-sombra); --fondo-cab: var(--cab); --cab: var(--c-cab); --hoja: var(--c-hoja); --tinta-media: var(--c-tinta-media); --segundo: var(--c-segundo); --velo: var(--c-velo); --tono-pct: 8%; --amb-op: .3; --amb-filtro: blur(3px) saturate(1.8) contrast(.5) brightness(1.75);  --boton: var(--acento); --boton-tinta: var(--acento-tinta); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --fondo: var(--o-fondo); --superficie: var(--o-superficie); --tinta: var(--o-tinta); --tinta-suave: var(--o-tinta-suave); --linea: var(--o-linea); --acento: var(--o-acento); --acento-tinta: var(--o-acento-tinta); --country: var(--o-country); --hardrock: var(--o-hardrock); --borde-campo: var(--o-borde-campo); --sombra: var(--o-sombra); --fondo-cab: var(--cab); --cab: var(--o-cab); --hoja: var(--o-hoja); --tinta-media: var(--o-tinta-media); --segundo: var(--o-segundo); --velo: var(--o-velo); --tono-pct: 18%; --amb-op: .5; --amb-filtro: blur(3px) saturate(1.5) brightness(.45); } }
-:root[data-theme="dark"] { color-scheme: dark; --fondo: var(--o-fondo); --superficie: var(--o-superficie); --tinta: var(--o-tinta); --tinta-suave: var(--o-tinta-suave); --linea: var(--o-linea); --acento: var(--o-acento); --acento-tinta: var(--o-acento-tinta); --country: var(--o-country); --hardrock: var(--o-hardrock); --borde-campo: var(--o-borde-campo); --sombra: var(--o-sombra); --fondo-cab: var(--cab); --cab: var(--o-cab); --hoja: var(--o-hoja); --tinta-media: var(--o-tinta-media); --segundo: var(--o-segundo); --velo: var(--o-velo); --tono-pct: 18%; --amb-op: .5; --amb-filtro: blur(3px) saturate(1.5) brightness(.45); }
+:root { --letra: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --gutter: 16px; --r: min(var(--radio), 8px); color-scheme: light; --fondo: var(--c-fondo); --superficie: var(--c-superficie); --tinta: var(--c-tinta); --tinta-suave: var(--c-tinta-suave); --linea: var(--c-linea); --acento: var(--c-acento); --acento-tinta: var(--c-acento-tinta); --country: var(--c-country); --hardrock: var(--c-hardrock); --borde-campo: var(--c-borde-campo); --sombra: var(--c-sombra); --fondo-cab: var(--cab); --cab: var(--c-cab); --hoja: var(--c-hoja); --tinta-media: var(--c-tinta-media); --segundo: var(--c-segundo); --tono-pct: 8%; --amb-op: .3; --amb-filtro: blur(3px) saturate(1.8) contrast(.5) brightness(1.75);  --boton: var(--acento); --boton-tinta: var(--acento-tinta); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --fondo: var(--o-fondo); --superficie: var(--o-superficie); --tinta: var(--o-tinta); --tinta-suave: var(--o-tinta-suave); --linea: var(--o-linea); --acento: var(--o-acento); --acento-tinta: var(--o-acento-tinta); --country: var(--o-country); --hardrock: var(--o-hardrock); --borde-campo: var(--o-borde-campo); --sombra: var(--o-sombra); --fondo-cab: var(--cab); --cab: var(--o-cab); --hoja: var(--o-hoja); --tinta-media: var(--o-tinta-media); --segundo: var(--o-segundo); --tono-pct: 18%; --amb-op: .5; --amb-filtro: blur(3px) saturate(1.5) brightness(.45); } }
+:root[data-theme="dark"] { color-scheme: dark; --fondo: var(--o-fondo); --superficie: var(--o-superficie); --tinta: var(--o-tinta); --tinta-suave: var(--o-tinta-suave); --linea: var(--o-linea); --acento: var(--o-acento); --acento-tinta: var(--o-acento-tinta); --country: var(--o-country); --hardrock: var(--o-hardrock); --borde-campo: var(--o-borde-campo); --sombra: var(--o-sombra); --fondo-cab: var(--cab); --cab: var(--o-cab); --hoja: var(--o-hoja); --tinta-media: var(--o-tinta-media); --segundo: var(--o-segundo); --tono-pct: 18%; --amb-op: .5; --amb-filtro: blur(3px) saturate(1.5) brightness(.45); }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
@@ -559,7 +559,6 @@ img.entera { object-fit: contain !important; background: var(--linea); }
 }
 /* páginas (artista): «←» y el título en lugar de familias y fechas */
 .pagina-barra { display: flex; align-items: center; gap: 6px; padding: 2px 0 8px; }
-.pagina-barra .volver { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--tinta); cursor: pointer; }
 @media (hover: hover) { .pagina-barra .volver:hover { background: var(--linea); } }
 .pagina-titulo { margin: 0; font-size: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* el disco, a pantalla completa en el móvil, con su barra superior */
@@ -696,7 +695,7 @@ dialog#ficha .ampliada .amp-x { position: absolute; top: 8px; right: 8px; width:
 
 /* N4.26: copia de seguridad de Mi música */
 .mi-copia { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; font-size: 14px; }
-.mi-copia button { font: inherit; padding: 6px 12px; border-radius: var(--r); border: 1px solid var(--borde, #ccc); background: transparent; color: inherit; cursor: pointer; }
+.mi-copia button { font: inherit; padding: 6px 12px; border-radius: var(--r); border: var(--borde) solid var(--linea); background: transparent; color: inherit; cursor: pointer; }
 .mi-copia button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 /* N9.2: el título de la tarjeta y del ranking se lee entero, hasta en 2 líneas (en vez de cortarse en una) */
@@ -858,7 +857,6 @@ small { font-size: 13px; }
 .homonimo .a-datos { margin: 0 0 6px; }
 
 @media (max-width: 559px) {
-  .a-sello { display: none; }      /* A6: el sello no cabe en la cabecera del móvil (sale en cada ficha de disco) */
   .artista-cab .b-escuchar { padding-block: 8px; min-height: 44px; }
   .artista-cab .reproductor { margin: 6px 0 0; }
 }
@@ -920,10 +918,6 @@ button.f-ins { cursor: pointer; }
 .f-cita figcaption { margin-top: 4px; font-size: 13px; color: var(--tinta-suave); display: flex; align-items: center; gap: 6px; }
 .f-cita figcaption::before { content: "—"; }
 .f-cita .nota-caja { min-width: 28px; height: 22px; font-size: 13px; }
-.f-lista .con-miniatura { display: grid; grid-template-columns: 112px 1fr; column-gap: 14px; align-items: center; }
-.f-lista .con-miniatura .portada { width: 112px; grid-row: 1 / span 3; }
-.f-lista .con-miniatura .aviso { grid-column: 2; }
-.f-lista .con-miniatura .motivo { white-space: normal; font-size: 13px; }
 
 .lista .tarjeta .t-titulo { min-height: 0; }
 
@@ -1003,7 +997,7 @@ button.f-ins { cursor: pointer; }
 .mi-importar { margin: 8px 0; font-size: 14px; }
 .mi-importar summary { cursor: pointer; display: flex; align-items: center; justify-content: center; min-height: 44px; }
 .mi-importar textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 6px; border-radius: var(--r); border: 1px solid var(--linea); background: var(--superficie); color: inherit; }
-.mi-importar button { font: inherit; padding: 6px 12px; border-radius: var(--r); border: 1px solid var(--borde, #ccc); background: transparent; color: inherit; cursor: pointer; }
+.mi-importar button { font: inherit; padding: 6px 12px; border-radius: var(--r); border: var(--borde) solid var(--linea); background: transparent; color: inherit; cursor: pointer; }
 
 /* N9.500: el punto de «Mi música» sin número no se ve (al abrir salía un punto naranja que luego desaparecía) */
 .secciones .contador-nav:empty { display: none; }
@@ -1092,7 +1086,6 @@ button.f-ins { cursor: pointer; }
   @media (max-width: 359px) { .periodos { gap: 4px; } .periodos #anio { width: 76px; padding-inline: 8px 0; } }
   .periodos .con-resenas { display: none; }      /* está en Filtros */
 }
-@media (max-width: 759px) and (prefers-reduced-motion: reduce) { .cab-fila { transition: none; } }
 .grande .discografia:not(.carril) { grid-template-columns: minmax(0, 1fr); gap: 28px 24px; }
 @media (min-width: 560px) { .grande .discografia:not(.carril) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .grande .discografia:not(.carril) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -1219,7 +1212,7 @@ body:has(#ajustes:not([hidden])) main#contenido { min-height: 0; }
 
 /* tarjeta: foto entera sin nada encima salvo «directo»; debajo título, artista, y la nota junto a la fecha */
 .t-img .portada, .tarjeta .portada, .ranking-disco .portada, .portada { border-radius: var(--radio); box-shadow: var(--sombra); }
-.t-mini, .con-miniatura .portada, .sugerencias .portada { border-radius: var(--r); box-shadow: none; }
+.t-mini, .sugerencias .portada { border-radius: var(--r); box-shadow: none; }
 
 .t-meta .nota-caja, .r-nota .nota-caja { min-width: 32px; height: 24px; font-size: 13px; border-radius: var(--r); }
 main:not(.lista):not(.grande):not(.tabla) .rejilla .tarjeta :is(.t-estilo, .interes, .t-dest) { display: none; }
@@ -1351,13 +1344,13 @@ main:not(.lista):not(.grande):not(.tabla) .ranking-lista > li:not(:first-child) 
 [data-estilo="fanzine"] :is(.t-titulo, .r-titulo, .f-titulo, .a-nombre, .semana > h2 > span:first-child, .bloque > h2 > span:first-child, .marca-enlace > span, .mes-grupo > span:first-child, .sello-ficha b, .g-nombre, .fam-titulo) { text-transform: uppercase; }
 [data-estilo="fanzine"] :is(.t-titulo, .r-titulo, .semana > h2 > span:first-child, .bloque > h2 > span:first-child, .parte > h2 > span:first-child) { padding-top: .2em; margin-top: -.2em; }      /* las tildes de las mayúsculas se cortaban: el texto va en una caja que esconde lo que sobra */
 /* fondo teñido: los avisos de color, en la tinta del texto */
-:is(.protagonista, .f-cab, .ranking-disco.con-ambiente) :is(.imprescindible, .dest-chip, .t-dest) { color: inherit; border-color: currentColor; background: none; }
+:is(.protagonista, .f-cab, .ranking-disco.con-ambiente) :is(.imprescindible, .t-dest) { color: inherit; border-color: currentColor; background: none; }
 
 .semana.previa > h2, #contenido > [data-seccion="semana"] > h2.barra-lista { margin-bottom: 0; }
 [data-seccion="semana"] > .sub-semana, .previa > .sub-semana { margin: 2px 0 12px; font-size: 14px; }
 .carril > * { align-self: start; }
 main:not(.lista):not(.grande):not(.tabla) .rejilla .t-meta { flex-wrap: nowrap; } main:not(.lista):not(.grande):not(.tabla) .rejilla .t-fecha-res { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.marca, h1, h2, h3, .pagina-titulo, .t-titulo, .r-titulo, .sello-ficha b, .g-nombre, .n-titulo { font-synthesis: none; }
+.marca, h1, h2, h3, .pagina-titulo, .t-titulo, .r-titulo, .sello-ficha b, .g-nombre { font-synthesis: none; }
 /* la primera sección va pegada a las pestañas de género: sin otra raya, y con sitio para su fecha debajo del título */
 #contenido > :is(.semana:first-child, .previa) > h2.barra-lista { border-top: 0; padding: 5px 0 5px; line-height: 1; }
 /* el alto de una fila no depende de cuáles de sus discos estén puestos: sitio para dos líneas de título (N9.633) */
@@ -1415,7 +1408,7 @@ button.ver-todo { background: none; border: 0; cursor: pointer; }
   #ficha .resena-tarjeta { scroll-snap-align: start; } #ficha .mini-tarjetas { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
 }
 /* tocar con el dedo: nada por debajo de 44 px */
-@media (max-width: 899px), (pointer: coarse) { .filtro-resenas button, .f-ins, .b-compartir, .sello-ficha, .mi-copia button, .periodos button, .a-pie button { min-height: 44px; } }
+@media (max-width: 899px), (pointer: coarse) { .filtro-resenas button, .f-ins, .b-compartir, .sello-ficha, .mi-copia button, .periodos button { min-height: 44px; } }
 select, button, input { font-family: var(--letra); }
 
 /* cada estilo coloca los discos a su manera: revista, dos grandes; vinilo, cada disco en su funda; escenario, uno por fila sobre el color de su portada; fanzine, tres pequeños y juntos */

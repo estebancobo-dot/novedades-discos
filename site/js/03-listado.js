@@ -126,8 +126,14 @@ function colocarBotonesVista(main) {
 }
 function ponerVista(v) {
   const dentro = document.activeElement?.closest?.("#contenido [data-vista], #contenido [data-vista-sel]:focus-visible");
+  const main = $("#contenido"), espera = () => main.getAttribute("aria-busy") === "true", esperaba = espera();
   VISTA = v; local.set("vista", v); if (v === "tabla") estado.tandas = 1;
-  actualizar(); if (dentro) $(dentro.matches("select") ? "#contenido [data-vista-sel]" : `#contenido [data-vista="${v}"]`)?.focus({ preventScroll: true });
+  actualizar();
+  if (!esperaba && espera()) {      // la tabla pide más discos de los que hay: la vista cambia ya con ellos y se completa al llegar el resto (antes se quedaba la de antes)
+    pintar(); main.setAttribute("aria-busy", "true");
+    if (VISTAS.actual) VISTAS.actual.ok = false;
+  }
+  if (dentro) $(dentro.matches("select") ? "#contenido [data-vista-sel]" : `#contenido [data-vista="${v}"]`)?.focus({ preventScroll: true });
 }
 function selectorOrdenVista() {
   return `<label class="orden-vista"><span>${t("orden.etiqueta")}</span><select data-orden-vista>${$("#orden").innerHTML.replace(` value="${estado.orden}"`, ` value="${estado.orden}" selected`).replace(`>${t("orden.fecha")}<`, `>${t(estado.q ? "orden.parecido" : hayBusqueda() && paginaActual()?.[0] !== "sello" ? "orden.meses" : "orden.fecha")}<`)}</select></label>`;      // lo que de verdad hace en cada lista: al buscar, lo que más se parece; en un género, por meses y dentro lo más conocido

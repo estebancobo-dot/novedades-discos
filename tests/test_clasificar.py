@@ -279,7 +279,7 @@ def test_disco_danado_no_para_la_fase(tmp_path, monkeypatch):
     (tmp_path / "descartados.json").write_text("[]")
     c.main()
     desc = json.load(open(tmp_path / "descartados.json"))
-    assert any(x["motivo"] == "clasificación: registro dañado" for x in desc)
+    assert [x["artista"] for x in desc if x["motivo"] == "clasificación: registro dañado"] == ["B"]
 
 
 def test_rnb_y_rhythm_and_blues_dan_soul_blues():

@@ -2854,7 +2854,7 @@ for (const [donde, url] of [['la portada', ''], ['un género en todas las fechas
     await p.click('#ficha .f-portada'); await p.waitForTimeout(400); const ampliada = await p.evaluate(() => document.querySelector('.ampliada img')?.naturalWidth);
     await ctx.close(); return { ficha, ampliada, pedidas: pedidas.length }; };
   const [bien, lenta, otra] = await Promise.all([probar('bien'), probar('lenta'), probar('otra', 900)]);
-  comprobar(!bien || bien.ficha === 1200 && bien.ampliada === 1200 && lenta.ficha === 800 && lenta.pedidas === 0 && otra.ficha === 800 && otra.ampliada === 800,
+  comprobar(bien && lenta && otra && bien.ficha === 1200 && bien.ampliada === 1200 && lenta.ficha === 800 && lenta.pedidas === 0 && otra.ficha === 800 && otra.ampliada === 800,
     `N9.681: la portada de 1.200 px entra sobre la nuestra en la ficha y al ampliar (${JSON.stringify(bien)}); con mala conexión no se pide (${JSON.stringify(lenta)}) y si es otra foto no se pone (${JSON.stringify(otra)})`, 'X315');
 }
 // X161 (N9.102-4.5): abrir una ficha = 1 petición a data/d/<id>.json (≤ 6 KB comprimidos) que ya trae «Parecidos» y «Más de este artista» con portada; sin trozos de mes ni años
@@ -3101,11 +3101,12 @@ if (corre('C') && art88) {
   const ctx = await ctxN9(412); const p = await ctx.newPage(); await listoArt(p, art88.nombre);
   const r = await p.evaluate(() => { const h1 = [...document.querySelectorAll('body > header h1, main h1')].filter(h => getComputedStyle(h).display !== 'none' && h.getAttribute('role') !== 'presentation' && h.closest('[role=presentation]') === null);
     const ids = [...document.querySelectorAll('main .tarjeta[data-id], main .discografia li[data-id]')].map(x => x.dataset.id);
-    const ordenes = [...document.querySelectorAll('main select:is([data-disco-orden], [data-orden-vista])')].map(x => x.getAttribute('aria-label') || x.labels[0]?.textContent.trim());
-    return { h1: h1.map(h => h.textContent.trim()), barra: document.querySelector('#tituloPagina')?.getAttribute('aria-hidden'), repetidos: ids.length - new Set(ids).size, ordenes }; });
+    return { h1: h1.map(h => h.textContent.trim()), barra: document.querySelector('#tituloPagina')?.getAttribute('aria-hidden'), repetidos: ids.length - new Set(ids).size }; });
+  await p.goto(p.url() + '&dtipo=todos', { waitUntil: 'domcontentloaded' }); await p.waitForSelector('main [data-disco-orden]', { timeout: 20000 });
+  r.ordenes = await p.evaluate(() => [...document.querySelectorAll('main select')].map(x => x.getAttribute('aria-label') || x.labels[0]?.textContent.trim()));
   comprobar(r.h1.length === 1 && r.h1[0] === art88.nombre && r.barra === 'true', `N9.88 (A4): un solo h1 con el nombre (${r.h1.join(' | ')}); el nombre de la barra va oculto a lectores (${r.barra})`, 'X125');
   comprobar(r.repetidos === 0, `N9.88 (A7): ningún disco aparece dos veces entre tarjetas y discografía (repetidos ${r.repetidos})`, 'X125');
-  comprobar(new Set(r.ordenes).size === r.ordenes.length, `N9.88 (A8): los controles de orden tienen nombres distintos (${r.ordenes.join(' | ')})`, 'X125');
+  comprobar(r.ordenes.length >= 1 && r.ordenes.every(Boolean) && new Set(r.ordenes).size === r.ordenes.length, `N9.88 (A8): los controles de orden tienen nombres distintos (${r.ordenes.join(' | ')})`, 'X125');
   await ctx.close();
 }
 // X126 (A5, A6): zonas táctiles (filas de la discografía ≥ 44 px, enlaces del pie de la cabecera ≥ 44 px, nada < 24, selectores ≥ 36) y cabecera móvil ≤ 480 px
@@ -3194,7 +3195,7 @@ if (corre('C') && arch88.length) {
       comprobar(o.enCab && dz && buscas.length === 4 && o.otras.every(e => /noopener/.test(e.rel) && e.t === '_blank' && e.h >= 44) && buscas.every(e => e.href.includes(encodeURIComponent(grp.nombre))),
         `N9.99: al final de la página, «Buscar en otras webs» (${buscas.length} búsquedas con el nombre del artista) y Deezer, todos ≥ 44 px y noopener`, 'X250'); }
     if (sinDz) { await listoArt(p, sinDz.nombre); const r = await leer();
-      comprobar(!r.foto && r.mono.length === 1 && !r.enl.some(e => e.k === 'deezer'), `N9.99: sin dato de Deezer, «${sinDz.nombre}» lleva monograma «${r.mono}» en lugar de un hueco, sin enlace a Deezer`, 'X250'); }
+      comprobar((r.foto !== (r.mono.length === 1)) && !r.enl.some(e => e.k === 'deezer') && await p.locator('a.a-foto[href*="deezer"]').count() === 0, `N9.99: sin dato de Deezer, «${sinDz.nombre}» lleva la portada de su último disco (${r.foto}) o su inicial («${r.mono}») en lugar de un hueco, sin enlace a Deezer`, 'X250'); }
     // la foto que no carga se cambia por el monograma (se simula con la petición a Deezer rota)
     if (grp) { await ctx.route(u => /api\.deezer\.com|dzcdn\.net/.test(u.href), r => r.abort()); await listoArt(p, grp.nombre); await p.waitForTimeout(800); const r = await leer();
       comprobar(!r.foto && r.mono.length === 1, `N9.99: si la foto de Deezer no carga, el monograma «${r.mono}» ocupa su sitio`, 'X250'); }

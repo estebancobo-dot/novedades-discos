@@ -127,7 +127,8 @@ class _Deezer:
         try:
             pag = self.nav.get(url, usar_cache=True, acepta="application/json")
             self.consultas += 0 if getattr(pag, "desde_cache", False) else 1
-            return json.loads(pag.texto) if pag.estado == 200 else None
+            r = json.loads(pag.texto) if pag.estado == 200 else None
+            return r if isinstance(r, dict) else None
         except (ConnectionError, ValueError):
             return None
 

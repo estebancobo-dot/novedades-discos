@@ -5,7 +5,7 @@ const sinDesborde = page => page.evaluate(() => document.documentElement.scrollW
 test('ficha: portada a todo el ancho y fotos en los otros discos', async ({ page, datos, isMobile }) => {
   await preparar(page); await abrir(page, 'mejor', datos);
   await abrirConParecidos(page);
-  const ficha = page.locator('#ficha'), otros = ficha.locator('.con-miniatura, .mini');
+  const ficha = page.locator('#ficha'), otros = ficha.locator('.mini');
   await expect(ficha).toBeVisible(); await expect(ficha).not.toHaveAttribute('aria-busy', 'true'); await expect(otros.first()).toBeAttached();
   if (isMobile) expect.soft((await ficha.locator('.f-portada').boundingBox()).width, 'ancho de la portada').toBeGreaterThanOrEqual(page.viewportSize().width - 40);
   if (isMobile && page.viewportSize().height > 700) {      // N9.569: guardar, sin bajar
