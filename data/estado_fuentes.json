@@ -5336,11 +5336,11 @@
  },
  "clasificacion": {
   "version_reglas": "00f431ef2dac",
-  "huella": "c9f4a40d845c",
+  "huella": "5dc34192b201",
   "candidatos": "6840d8094758",
   "fecha": "2026-12-27",
-  "discos": 22577,
-  "cambian_subgenero": null,
+  "discos": 22580,
+  "cambian_subgenero": 0,
   "acierto": {
    "calibracion": 81.9,
    "prueba": 64.7
@@ -5360,7 +5360,6 @@
    "clasificación: no es un disco nuevo («1991-1997» en el título)": 4,
    "clasificación: no es un disco nuevo («1972-1984» en el título)": 1,
    "clasificación: edición ampliada de «Burnout Days» (2025-01-24)": 1,
-   "clasificación: edición ampliada de «Eusexua» (2025-01-24)": 1,
    "clasificación: no es un disco nuevo («Deluxe» en el título)": 19,
    "clasificación: otra versión de «Jiminy (2023)»": 1,
    "clasificación: idioma spa (por los títulos de sus canciones)": 15,
@@ -5395,7 +5394,6 @@
    "clasificación: no es un disco nuevo («2025-02» en el título)": 1,
    "clasificación: idioma fin (por los títulos de sus canciones)": 3,
    "clasificación: edición ampliada de «Be Lucky» (2025-02-14)": 1,
-   "clasificación: edición ampliada de «Clann» (2025-04-04)": 1,
    "clasificación: edición ampliada de «WONDERLOVE» (2025-02-07)": 2,
    "clasificación: no es un disco nuevo («1996-1997» en el título)": 1,
    "clasificación: otra versión de «Oni 2 (2026)»": 1,
@@ -5579,7 +5577,6 @@
    "clasificación: otra versión de «Love on a High Floor (2026)»": 1,
    "clasificación: edición ampliada de «Therapy at the Club» (2026-08-07)": 1,
    "clasificación: no es un disco nuevo («2026-11» en el título)": 1,
-   "clasificación: edición ampliada de «Rise» (2026-05-21)": 1,
    "clasificación: no es un disco nuevo («2006-2012» en el título)": 1,
    "clasificación: idioma nor (por los títulos de sus canciones)": 1,
    "clasificación: edición ampliada de «Live from the Rainbow Theatre» (2025-04-12)": 1,
@@ -5698,6 +5695,18 @@
    "clasificación: revisado a mano, lista de canciones": 1,
    "clasificación: revisado a mano, artículo de homenaje": 1
   },
-  "historial": []
+  "historial": [
+   {
+    "fecha": "2026-12-27",
+    "version_reglas": "00f431ef2dac",
+    "huella": "c9f4a40d845c",
+    "discos": 22577,
+    "cambian_subgenero": null,
+    "acierto": {
+     "calibracion": 81.9,
+     "prueba": 64.7
+    }
+   }
+  ]
  }
 }
