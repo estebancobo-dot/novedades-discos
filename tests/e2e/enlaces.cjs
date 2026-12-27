@@ -56,7 +56,7 @@ async function uno(b, [nombre, ruta, preparar, sel], n) {
   await Promise.all(Array.from({ length: +arg('a_la_vez', 3) }, async () => { for (let x; (x = cola.shift());) res[x[0][0]].push(await uno(b, ...x)); }));
   await b.close(); let mal = 0; const fuera = {};
   for (const [k, l] of Object.entries(res)) {
-    const texto = mediana(l.map(x => x.texto)), fotos = mediana(l.map(x => x.fotos)), nada = l.every(x => x.falta || x.error), pasa = !nada && fotos != null && (!TOPE || fotos <= TOPE); if (!pasa) mal++;
+    const texto = mediana(l.map(x => x.texto)), fotos = mediana(l.map(x => x.fotos)), nada = l.every(x => x.falta || x.error), pasa = !nada && !l.some(x => x.error) && fotos != null && (!TOPE || fotos <= TOPE); if (!pasa) mal++;
     fuera[k] = { texto, fotos, todos: l.map(x => x.fotos ?? (x.error || (x.tapado ? 'tapado' : x.falta ? 'no hay' : 'no llegan'))) };
     console.log(`${pasa ? '  bien ' : '✗ FALLA'} ${k.padEnd(22)} texto ${String(texto ?? '–').padStart(5)} ms · fotos ${String(fotos ?? '–').padStart(5)} ms   (${fuera[k].todos.join(' · ')})`);
   }

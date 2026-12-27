@@ -107,6 +107,19 @@ def test_bajar_listas_conserva_la_anterior_si_un_repositorio_no_contesta(tmp_pat
 
 
 
+def test_la_lista_dice_cuales_son_pequenas(tmp_path, monkeypatch):
+    chica, buena = "c" * 16, "b" * 16
+
+    class N:
+        def get(self, url, **kw):
+            if "ediciones" in url:
+                raise ConnectionError("caido")
+            return type("R", (), {"texto": json.dumps({A: 300, chica: 450, buena: 600} if "indice" in url else {chica: "aabbcc"})})()
+    monkeypatch.setattr(portadas_anio, "ruta", lambda r: str(tmp_path / "listas.json"))
+    portadas_anio.bajar_listas(cargar_config(), N())
+    assert json.loads((tmp_path / "listas.json").read_text())["2025"] == {A: "", chica: "aabbcc||450", buena: ""}
+
+
 def test_la_web_usa_la_copia_del_anio_y_si_no_esta_sigue_como_antes(tmp_path, monkeypatch):
     from scraper import web
     from scraper.web import comun, portadas as wp
@@ -122,12 +135,17 @@ def test_la_web_usa_la_copia_del_anio_y_si_no_esta_sigue_como_antes(tmp_path, mo
     assert web.srcset_portada(f"{base}-400.avif") == f"{base}-400.avif 400w, {base}-800.avif 800w"
     assert web.tono(corta) == web.tono(f"{base}-400.avif") == "aabbcc" and wp.es_nuestra(f"{base}-400.avif")
     assert web.portada_permitida(f"{base}-400.avif", web.hosts_imagen())
-    # N9.681: igual con una de revista; las de Deezer se enseñan desde Deezer aunque hubiera una copia vieja
+    # N9.681: igual con una de revista; una foto de Deezer se enseña desde Deezer aunque hubiera una copia vieja
     i, dz_id = nombre_propia(RV), nombre_propia(dz["portada"])
     (tmp_path / "data/portadas_anio.json").write_text(json.dumps({"2025": {A: "aabbcc"}, "2026": {i: "112233", dz_id: ""}}))
     os.utime(tmp_path / "data/portadas_anio.json", (1, 1))
     propia = f"{PC['base']}2026/p/{i[:2]}/{i}"
-    assert web._portadas(RV, None) == (f"{propia}-400.avif", f"{propia}-800.avif") and web._portadas(RV, dz)[0] == web._portadas(None, dz)[0] == dz["portada"]
+    assert web._portadas(RV, None) == (f"{propia}-400.avif", f"{propia}-800.avif") == web._portadas(RV, dz) and web._portadas(None, dz)[0] == dz["portada"]
+    # mensajes 686 y 693: nuestra copia, siempre antes que Deezer; la pequeña de una revista, solo si no hay otra
+    (tmp_path / "data/portadas_anio.json").write_text(json.dumps({"2026": {i: "112233||450"}}))
+    os.utime(tmp_path / "data/portadas_anio.json", (2, 2))
+    assert web._portadas(RV, dz)[0] == dz["portada"] and web._portadas(RV, None)[0] == f"{propia}-400.avif" and web.tono(f"{propia}-400.avif") == "112233"
+    assert wp.portada_nitida(RV, dz) is None
     corta = web.compactar_portada(f"{propia}-400.avif")
     assert corta == f"pa:2026/{i}" and web.expandir_portada(corta) == f"{propia}-400.avif" and web.tono(corta) == "112233"
     assert comun._absoluta(f"{propia}-800.avif") == f"{propia}-500.jpg"
@@ -230,7 +248,7 @@ def test_la_web_pide_la_nitida_a_la_misma_edicion_que_se_copio(tmp_path, monkeyp
     (tmp_path / "data/portadas_anio.json").write_text(json.dumps({"portadas-2025": {A: "aabbcc|dig-a", B: "aabbcc", huella: "112233"}}))
     monkeypatch.setattr(wp.comun, "ruta", lambda p: str(tmp_path / p))
     assert [wp.portada_nitida(u, None) for u in (caa(A), caa(B), caa(C), bc, None)] == ["https://coverartarchive.org/release/dig-a/front-1200", None, None, "https://f4.bcbits.com/img/a123_10.jpg", None]
-    assert wp._anio_de(A) == ("portadas-2025", "aabbcc", "dig-a")
+    assert wp._anio_de(A) == ("portadas-2025", "aabbcc", "dig-a", "")
 
 
 def test_la_web_se_monta_siempre_con_las_listas_al_dia(monkeypatch, capsys):

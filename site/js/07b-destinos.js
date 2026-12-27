@@ -60,7 +60,7 @@ function loPrimero(n) {
     if (estado.vistaProx === "esperados") return ordenFama(lista.filter(d => d.fecha > HOY)).slice(0, n).map((d, i) => i ? tarjeta(d) : heroe(d)).join("");
     if (estado.diaCal) return lista.filter(d => d.fecha === estado.diaCal && d.fecha_exacta !== false).slice(0, n).map(d => tarjeta(d)).join("");
     const mes = estado.mesCal || HOY.slice(0, 7), dias = new Map(); for (const d of lista) if (d.fecha.startsWith(mes) && d.fecha_exacta !== false) { if (!dias.has(d.fecha)) dias.set(d.fecha, []); dias.get(d.fecha).push(d); }
-    return masEsperados(lista).slice(0, n).map(d => tarjeta(d)).join("") + [...dias.values()].map(caraDia).join("");
+    return [...dias.values()].map(caraDia).join("") + masEsperados(lista).slice(0, n).map(d => tarjeta(d)).join("");
   }
   if (VISTA === "tabla") return tablaDiscos(lista, estado.tabla || { campo: "fecha", dir: "desc" }).orden.slice(0, 3 * n).map(d => portadaHTML(d, false, "48px")).join("");
   if (enPortada()) { const s = lista.filter(d => d.fecha <= HOY), k = s.reduce((x, d) => d.fecha > x ? d.fecha : x, ""); return k ? rejillaFama(ordenFama(s.filter(d => d.fecha >= lunes(k))), MIN_ESTA_SEMANA, true) : ""; }
@@ -73,7 +73,9 @@ async function preparar(donde, visto = false) {
   PREPARADOS.add(k); if (a.disco) return adelantarFicha(a.disco);
   for (let i = 0, p; i < 6 && (p = comoSi(a, loQueFalta)); i++) await p;
   await new Promise(alVagar);
-  const n = EN_MOVIL.matches ? 6 : 12, l = fotosDe(comoSi(a, () => loPrimero(n))).slice(0, 8 * n);
+  const n = EN_MOVIL.matches ? 6 : 12, l = fotosDe(comoSi(a, () => loPrimero(n)));
+  // quieta, solo lo que se vería al abrir (ocho, y las de menos de 120 px cuentan la cuarta parte): con 48 por página, la de sellos bajaba 8 MB de fotos sin tocar nada (27-dic)
+  let caben = visto ? 8 : 8 * n; l.splice(l.findIndex(f => (caben -= parseInt(f.sizes) < 120 && f.sizes.endsWith("px") ? .25 : 1) < 0) >>> 0);
   if (visto) { FOTOS.previas.push(...l.map(f => ({ ...f, k }))); revisarFotos(); } else l.forEach(prepararFoto);
 }
 // Al apoyar el dedo, al pasar el ratón o al llegar con el teclado. Lo que pesa espera un momento: quien apoya el dedo para bajar no lo pide (el navegador avisa con `pointercancel`)

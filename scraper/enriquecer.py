@@ -23,6 +23,7 @@ from .fusion import fusionar_etiquetas_extra
 from .http import Navegador, guardar_json
 from .musicbrainz import artistas_conocidos
 from .portada_buscada import portada_de_bandcamp, portada_de_resena, revisar_la_de_resena
+from .portadas import es_de_deezer
 from .punto_control import registrar, volcar_unidades
 from .resenas import fusionar_resenas, leer_agregador
 from .servicios import Extras, aplicar_intervalo_con_clave, completar_con_deezer, poner_deezer, quitar_deezer
@@ -120,11 +121,12 @@ class Enriquecedor:
         """J1: la carátula de la página de su reseña; a todos, también a los que ya tienen género (N9.576). Si no, la de Bandcamp (N9.596)."""
         if self.cfg.get("portada_de_resena", True):
             revisar_la_de_resena(d, self.nav, self.roles, self.ex.cache, int(self.cfg.get("portada_resena_dias", 180)))
-        if not d.get("portada") and not (d.get("deezer") or {}).get("portada") and self.cfg.get("portada_de_resena", True):
+        falta = lambda: not d.get("portada") or es_de_deezer(d["portada"])       # mensaje 686: Deezer, la última; su foto no se puede copiar y depende de su web
+        if falta() and self.cfg.get("portada_de_resena", True):
             pr = portada_de_resena(d, self.nav, self.roles, self.ex.cache, int(self.cfg.get("portada_resena_dias", 180)))
             if pr:
                 d["portada"], d["portada_origen"] = pr, "resena"
-        if not d.get("portada") and not (d.get("deezer") or {}).get("portada") and self.bc:
+        if falta() and self.bc:
             pb = portada_de_bandcamp(d, self.bc, self.candado_bc)
             if pb:
                 d["portada"], d["portada_origen"] = pb, "bandcamp"

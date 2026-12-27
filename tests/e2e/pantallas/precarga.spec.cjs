@@ -24,21 +24,25 @@ test('lo que se ve en una pantalla quieta se abre sin pedir nada: sus datos y su
   for (const [ruta, que] of TOQUES) {
     await page.goto(ruta === 'disco' ? './' : './' + ruta); await lista2(page);
     if (ruta === 'disco') { await page.evaluate(() => abrirFicha(DATOS.discos.filter(d => d.portada && d.sello && d.fecha <= HOY && idsLista().includes(d.id))[1].id)); await expect(page.locator('#ficha')).not.toHaveAttribute('aria-busy', 'true'); await siguio(page); await page.waitForFunction(() => (!RESTO_PENDIENTE || INICIO_PENDIENTE) && LISTO_LO_VISTO && !FOTOS.previas.length && !FOTOS.enCurso.size); }
+    const cuantas = await page.evaluate(() => FOTOS.listas.size); if (cuantas > 400) mal.push(`${ruta}: ${cuantas} fotos preparadas sin tocar nada`);      // las que vienen al bajar y ocho por cada sitio adonde se puede ir; antes de preparar nada, Metal ya bajaba 410 (27-dic)
     const pedidos = [], ver = r => { if (/\/data\//.test(r.url())) pedidos.push(r.url().split('/data/')[1]); }; page.on('request', ver);
     const r = await page.evaluate(async que => { const e = [...document.querySelectorAll(que)].find(x => { const r = x.getBoundingClientRect(); return r.width && r.top >= 0 && r.top < innerHeight * 1.5 && r.left < innerWidth; }); if (!e) return { falta: true };
       const url = location.href, ya = new Set(performance.getEntriesByType('resource').map(x => x.name)), $f = document.querySelector('#ficha'), id = FICHA_ABIERTA;
+      prepararLoVisto = async () => {};      // lo que se prepara después desde la pantalla nueva no es de este toque
       e.click(); for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
       const caja = $f.open ? $f : document.querySelector('#contenido'), vistas = [...caja.querySelectorAll('img')].filter(i => { const r = i.getBoundingClientRect(); return r.width > 60 && r.top < innerHeight / 2 && r.left < innerWidth && r.bottom > 0; });
-      return { va: location.href !== url || FICHA_ABIERTA !== id, espera: caja.getAttribute('aria-busy') === 'true' || !!caja.querySelector('.a-foto-espera'), sin: vistas.slice(0, 2).map(i => i.currentSrc || i.src).filter(u => !ya.has(u)) }; }, que);
-    const enseguida = [...pedidos]; page.off('request', ver);
+      return { ficha: $f.open && FICHA_ABIERTA, va: location.href !== url || FICHA_ABIERTA !== id, espera: caja.getAttribute('aria-busy') === 'true' || !!caja.querySelector('.a-foto-espera'), sin: vistas.slice(0, 2).map(i => i.currentSrc || i.src).filter(u => !ya.has(u)) }; }, que);
+    const enseguida = pedidos.filter(u => !r.ficha || !u.startsWith('d/') || u === `d/${r.ficha}.json`);      // el disco de después también se adelanta: no es de este toque
+    page.off('request', ver);
     if (r.falta || !r.va || r.espera || r.sin?.length || enseguida.length) mal.push(JSON.stringify({ ruta, que, ...r, enseguida }));
   }
   expect(mal).toEqual([]);
 });
 
 test('lo que ya se ha bajado no se vuelve a pedir, por muchas vueltas que se den', async ({ page }) => {
-  test.setTimeout(90000); await preparar(page); const n = {}; page.on('request', r => { const m = /\/data\/(.+)$/.exec(r.url()); if (m) n[m[1]] = (n[m[1]] || 0) + 1; });
-  await page.goto('./'); await lista(page);
+  test.setTimeout(90000); await preparar(page); const n = {}; await page.goto('./'); await lista(page);      // el iPhone cuenta dos veces lo que index.html adelanta: se cuenta desde aquí, con lo ya bajado puesto a uno
+  for (const u of await page.evaluate(() => performance.getEntriesByType('resource').map(x => x.name))) { const m = /\/data\/(.+)$/.exec(u); if (m) n[m[1]] = 1; }
+  page.on('request', r => { const m = /\/data\/(.+)$/.exec(r.url()); if (m) n[m[1]] = (n[m[1]] || 0) + 1; });
   const pasos = ["irSeccion('mejor')", "irSeccion('explorar')", "irSeccion('proximos')", "irArtista('Metallica')", "irSello('Nuclear Blast')", "irSeccion('mejor', { periodo: 'listas' })", "irSeccion('novedades', { familia: 'metal' })", "irSeccion('explorar', { generos: 'sellos' })", 'abrirFicha(DATOS.discos.find(d => d.portada).id)'];
   for (const vuelta of [1, 2]) for (const x of pasos) { await page.evaluate(x); await page.waitForTimeout(vuelta === 1 ? 900 : 300); }
   expect(Object.entries(n).filter(([, v]) => v > 1)).toEqual([]);

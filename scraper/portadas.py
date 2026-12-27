@@ -15,12 +15,15 @@ def guardar_atomico(destino: str, datos: bytes) -> None:
         f.write(datos)
 
 
+def es_de_deezer(url: str | None) -> bool:
+    return "dzcdn.net/" in (url or "")
+
+
 def fuente_pequena(portada: str | None, deezer: dict | None) -> str | None:
-    """La dirección remota de la portada pequeña que enseñaría la web sin copia propia (la que da nombre a la copia). Debe coincidir con _portadas() de scraper/web."""
-    if deezer and deezer.get("portada"):
-        return deezer["portada"]
-    if not portada or not portada.startswith("http"):
-        return None
+    """La dirección de la portada de un disco, la que da nombre a su copia: la de Bandcamp o la de su reseña y, si no hay otra, la de Deezer, que no se puede copiar (mensajes 686 y
+    693: la nuestra siempre que exista, Deezer la última). Las de Cover Art Archive van antes que todas y se llaman como el disco (portadas_anio.origen)."""
+    if not portada or not portada.startswith("http") or es_de_deezer(portada):
+        return (deezer or {}).get("portada") or (portada if es_de_deezer(portada) else None)
     m = re.match(r"(https://f\d\.bcbits\.com/img/[a-z]?\d+)_\d+\.(jpg|png)", portada)
     return f"{m.group(1)}_2.{m.group(2)}" if m else portada
 
